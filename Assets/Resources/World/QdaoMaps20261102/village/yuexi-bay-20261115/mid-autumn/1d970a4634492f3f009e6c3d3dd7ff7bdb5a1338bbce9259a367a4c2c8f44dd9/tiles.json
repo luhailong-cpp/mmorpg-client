@@ -10,7 +10,7 @@
   "columns": 6,
   "rows": 5,
   "tilePixels": 1024,
-  "navigationPlanSha256": "5c01ae672ef3e930b231121c7b39901aa972ad75b058a722bacc33d9cb962bc0",
+  "navigationPlanSha256": "5605efe32e86482f345864984b8ce7ad98ec76d7cebffd0eca60c2fce42c47d9",
   "imageCommit": "8ee9f4e4b93c9ff9e9a856647512c220073408a7",
   "tiles": [
     {
@@ -347,14 +347,14 @@
   "worldRect": {
     "x": 0,
     "y": 0,
-    "width": 86.4,
-    "height": 72
+    "width": 384,
+    "height": 320
   },
   "effectiveWorldRect": {
     "x": 0.0,
     "y": 0.0,
-    "width": 72.0,
-    "height": 72.0
+    "width": 320.0,
+    "height": 320.0
   },
   "imageRect": {
     "x": 0,

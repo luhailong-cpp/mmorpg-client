@@ -1,0 +1,62 @@
+{
+  "worldRect": {
+    "x": 0.0,
+    "y": 0.0,
+    "width": 280.0,
+    "height": 200.0
+  },
+  "effectiveWorldRect": {
+    "x": 0.0,
+    "y": 12.5,
+    "width": 265.625,
+    "height": 187.5
+  },
+  "cellSize": 1.0,
+  "imageRect": {
+    "x": 0.0,
+    "y": 0.0,
+    "width": 6800.0,
+    "height": 4800.0
+  },
+  "referenceWidth": 6800,
+  "referenceHeight": 4800,
+  "walkmaskColumns": 280,
+  "walkmaskRows": 200,
+  "spawnWorld": {
+    "x": 177.5,
+    "y": 0.0,
+    "z": 117.5
+  },
+  "schemaVersion": 2,
+  "key": "map19002",
+  "sceneId": 19002,
+  "name": "地图 19002",
+  "revision": "pc19002-hd8-20261128",
+  "appearance": "mid-autumn",
+  "resourceRoot": "World/QdaoMaps20261102/map19002/pc19002-hd8-20261128/mid-autumn/59e1852f052afa7bcd29b0929b15cc96eb348c244e34a09d8fd1d4af8fe11f34/",
+  "clientOnly": false,
+  "authoritativeServerRegistered": true,
+  "artStatus": "formal_tiles_overview",
+  "layoutPixels": {
+    "width": 3584,
+    "height": 2560
+  },
+  "layoutSha256": "59e1852f052afa7bcd29b0929b15cc96eb348c244e34a09d8fd1d4af8fe11f34",
+  "layoutDerivation": "uniform-lanczos-half-scale-3584x2560",
+  "sourceImageCommit": "84e66cdbf56047ac245a583b5320a34b0a605bdf",
+  "sourceMasterPath": "designs/client-19002-festivals-20261128-v001/midautumn.png",
+  "sourceMasterSha256": "ac9b8c2983ef5d0e2bc4f2970228fe0842388ec31d1d9f7628700692c72ce74a",
+  "sourceMasterBytes": 57134035,
+  "sourceMasterRgbSha256": "3ab9927dfd1106b842008cb24586fcf4b788c76d1dfc23a990e993207c07c668",
+  "sourceDeliveryManifestSha256": "21fbe41ab198b3e97481d3737dd02d69238073fbe4473b8851feb7510a3d4d63",
+  "runtimeAssemblyRgbSha256": "30c1af16da53382039bf2a6023e066fc3b32bbf8fc1f43e936c66bba80c1c504",
+  "navigationPlanPath": "Docs/VerificationEvidence/pc19002-hd8-20261128/navigation-plan.json",
+  "navigationPlanSha256": "067de5297b699851ae02596e6e9768020a04b6113df3f59c010d3781734fd8c2",
+  "navigationSha256": "e97504ff1911224f3ed0c88c4710c5e009a2140ccbec0b22a2eb4ce221e387f3",
+  "walkmaskSha256": "d71debc8d957fae7af98d6ab8a6c1b36e08b35ae4f11fe617c218e72869166b5",
+  "walkmaskPackedSha256": "e289dab244ae9681f1a9dffbf5db51ff7ca30ef255b1544db67591eb96464f08",
+  "maskEncoding": "base64-msb-first-row-major-top-to-bottom",
+  "walkableCellCount": 6337,
+  "navigationStatus": "conservative_visible_ground",
+  "runtimeEngineAcceptance": false
+}

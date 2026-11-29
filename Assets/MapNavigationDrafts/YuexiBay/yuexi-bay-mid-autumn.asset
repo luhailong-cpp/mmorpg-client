@@ -18,9 +18,9 @@ MonoBehaviour:
     serializedVersion: 2
     x: 0
     y: 0
-    width: 86.4
-    height: 72
-  boundsConfirmed: 0
+    width: 384
+    height: 320
+  boundsConfirmed: 1
   imageWidth: 6144
   imageHeight: 5120
   backgroundTiles:

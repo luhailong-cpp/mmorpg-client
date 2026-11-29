@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 2,
+  "mapId": "map08100",
+  "sceneId": 8100,
+  "name": "地图 08100",
+  "revision": "pc08100-hd8-20261128",
+  "sourceImageCommit": "2c3a2ca6ab24c5d61bfa74cdd90ea9e2b01a2168",
+  "manifestVerifiedFiles": 33,
+  "tileVsMasterMaxDiff": 0,
+  "walkableCells": 16892,
+  "totalCells": 96000,
+  "componentCount": 1,
+  "walkmaskPackedSha256": "10c891874ff56ff8dcedae80e3895c3456958d48fbf53ca4617a9ad9a3618fa9",
+  "spawnUnity": {
+    "x": 102.5,
+    "y": 0.0,
+    "z": 47.5
+  },
+  "spawnServerZUp": {
+    "x": 47.5,
+    "y": 102.5,
+    "z": 0.0
+  },
+  "appearances": [
+    {
+      "id": "spring",
+      "resourceRoot": "World/QdaoMaps20261102/map08100/pc08100-hd8-20261128/spring/531d473a24fc96e29a505c6881618b261c9ec9e1dee6ee4455b05e78a147c984/",
+      "layoutSha256": "531d473a24fc96e29a505c6881618b261c9ec9e1dee6ee4455b05e78a147c984",
+      "artStatus": "formal_art_delivery"
+    },
+    {
+      "id": "mid-autumn",
+      "resourceRoot": "World/QdaoMaps20261102/map08100/pc08100-hd8-20261128/mid-autumn/a214a63948e73bb46a01a9124392ff01335e855986d226aa5b2244241191174b/",
+      "layoutSha256": "a214a63948e73bb46a01a9124392ff01335e855986d226aa5b2244241191174b",
+      "artStatus": "formal_art_delivery"
+    }
+  ]
+}

@@ -244,8 +244,9 @@ namespace MmorpgClient.World.CurrentMaps
             {
                 if (tile.Lease == null || !tile.Lease.Completed || tile.Quad != null) continue;
                 var texture = tile.Lease.Texture;
+                var expectedFormat = Manifest.hasAlpha ? TextureFormat.RGBA32 : TextureFormat.RGB24;
                 if (texture == null || texture.width != Manifest.tilePixels || texture.height != Manifest.tilePixels ||
-                    texture.format != TextureFormat.RGB24 || texture.mipmapCount != 1)
+                    texture.format != expectedFormat || texture.mipmapCount != 1)
                 {
                     Debug.LogError($"[CurrentMapTiles] 分片缺失或导入格式错误：{tile.Entry.resourcePath}；保留当前布局底图。");
                     Release(tile);
@@ -283,8 +284,9 @@ namespace MmorpgClient.World.CurrentMaps
         /// <summary>
         /// 按地图有效像素边界裁剪运行块渲染矩形与 UV；对落入 RGB24 透明填充区的裁切边内缩半纹素，
         /// 避免双线性采样混入填充区黑色像素，同时保持图块内部拼缝精确对齐。
+        /// 测试程序集没有 InternalsVisibleTo，所以公开供 EditMode 单测直接校验。
         /// </summary>
-        internal static bool TryComputeEffectiveTileQuad(Rect tileRect, Rect effectiveWorldRect, int tilePixels,
+        public static bool TryComputeEffectiveTileQuad(Rect tileRect, Rect effectiveWorldRect, int tilePixels,
             out Rect quadRect, out Vector2 uvOffset, out Vector2 uvScale)
         {
             if (tileRect.width <= 0f || tileRect.height <= 0f || tilePixels < 1)
@@ -337,7 +339,10 @@ namespace MmorpgClient.World.CurrentMaps
                 Release(tile);
                 return;
             }
-            var shader = Shader.Find("Unlit/Texture") ?? Shader.Find("Sprites/Default") ?? Shader.Find("UI/Default");
+            // 透明分片使用混合着色器并置于 Geometry+1，确保覆盖同在 Geometry 队列的透明底图且仍早于角色透明层。
+            var shader = Manifest.hasAlpha
+                ? Shader.Find("Sprites/Default") ?? Shader.Find("Unlit/Transparent") ?? Shader.Find("UI/Default")
+                : Shader.Find("Unlit/Texture") ?? Shader.Find("Sprites/Default") ?? Shader.Find("UI/Default");
             if (shader == null) throw new InvalidOperationException("缺少分片纹理 Shader。");
             var quad = GameObject.CreatePrimitive(PrimitiveType.Quad);
             tile.Quad = quad;
@@ -351,7 +356,7 @@ namespace MmorpgClient.World.CurrentMaps
             DestroyOwned(collider);
             tile.Material = new Material(shader) { name = quad.name, mainTexture = texture,
                 mainTextureOffset = uvOffset, mainTextureScale = uvScale,
-                renderQueue = (int)UnityEngine.Rendering.RenderQueue.Geometry };
+                renderQueue = (int)UnityEngine.Rendering.RenderQueue.Geometry + (Manifest.hasAlpha ? 1 : 0) };
             var renderer = quad.GetComponent<MeshRenderer>();
             renderer.sharedMaterial = tile.Material;
             renderer.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;

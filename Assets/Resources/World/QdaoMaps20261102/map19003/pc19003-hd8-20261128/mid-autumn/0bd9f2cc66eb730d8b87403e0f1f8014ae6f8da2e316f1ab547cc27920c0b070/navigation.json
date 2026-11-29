@@ -479,6 +479,13 @@
     "maskSha256": "b7147fb200785403321a0df54b77615ea0230bf1b0c1d6f241b86617b366ab92",
     "maskBytes": 3600,
     "engineAccepted": false,
-    "serverNavigationPublished": false
-  }
+    "serverNavigationPublished": true
+  },
+  "schemaVersion": 1,
+  "key": "map19003",
+  "sceneId": 19003,
+  "revision": "pc19003-hd8-20261128",
+  "navigationPlanPath": "Docs/VerificationEvidence/pc19003-hd8-20261128/navigation-plan.json",
+  "navigationPlanSha256": "7c6481ee9aaac0ee829ff4394430e38df400d5b0a40e62a26ab203acaaf2c8f1",
+  "authoritativeServerRegistered": true
 }

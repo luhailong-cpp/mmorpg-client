@@ -103,7 +103,7 @@ namespace MmorpgClient.Core
             LoginAuthTypes.Google => "Google",
             LoginAuthTypes.WeChatMiniGame => "微信",
             LoginAuthTypes.DouyinMiniGame => "抖音",
-            _ => "账号",
+            _ => "游戏账号",
         };
 
         public List<AccountHistoryEntry> GetEntries()

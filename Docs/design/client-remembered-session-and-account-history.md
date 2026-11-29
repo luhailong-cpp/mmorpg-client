@@ -41,8 +41,8 @@
 ## 6. 执行步骤
 
 - 步骤 1–3 已完成并通过编译及 17/17 单元测试（含真实 Windows DPAPI 往返、篡改与跨键互换验证）。
-- 步骤 4：按下方独立正文交接给异机 Codex 出图。
-- 步骤 5：收到图仓 `designs/account-session-history-ui-v1/` 成品后，按文末「本机研发导入备忘」完成换图与验收。
+- 步骤 4：已由图仓 `D:\work\image\designs\account-session-history-ui-v1\` 完成整屏预览与 11 张正式 PNG-32 切图交付。
+- 步骤 5：已导入全部 11 张切图至 `Assets/Resources/UI/Ugui/RefreshV8/` 并配齐 `textureType: 8` 及九宫格 `spriteBorder` `.meta`，已完成 `QdaoServerSelectView.AccountSession.cs` 正式素材、三态切换与「已保持登录」状态徽标接线并通过编译与单测验收。
 
 ---
 

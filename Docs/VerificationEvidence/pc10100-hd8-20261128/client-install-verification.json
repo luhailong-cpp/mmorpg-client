@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 2,
+  "imageRepo": "https://dev.azure.com/luyuacpp/image/_git/image",
+  "imageCommit": "11ef055ff2695a19d7c2e0fb0de4220efdb850ee",
+  "artPackage": "designs/pc-10100-festivals-20261128-v001",
+  "mapId": "map10100",
+  "sceneId": 10100,
+  "name": "地图 10100",
+  "clientOnly": false,
+  "hasAlpha": true,
+  "revision": "pc10100-hd8-20261128",
+  "masterPixels": [
+    4693,
+    2682
+  ],
+  "runtimeGrid": {
+    "columns": 5,
+    "rows": 3,
+    "tilePixels": 1024,
+    "canvasPixels": [
+      5120,
+      3072
+    ]
+  },
+  "edgePadding": "transparent RGBA zero (right 427 px, bottom 390 px)",
+  "reassembledRgbaMatchesMaster": true,
+  "walkableCells": 7531,
+  "totalCells": 96000,
+  "componentCount": 1,
+  "walkmaskPackedSha256": "e828d0821501c5c52f228c98ffcfb50ad25e2301d30ead7fd19bf3f3989d8ca7",
+  "spawnUnity": {
+    "x": 113.75,
+    "y": 0.0,
+    "z": 83.75
+  },
+  "spawnServerZUp": {
+    "x": 83.75,
+    "y": 113.75,
+    "z": 0.0
+  },
+  "appearances": {
+    "spring": {
+      "sourceMasterPath": "designs/pc-10100-festivals-20261128-v001/artwork/spring.png",
+      "sourceMasterSha256": "c9f61c52d46c25dd3451194b1849a70b8a5784d3bd6fded28c42c158d71d8f75",
+      "runtimeTiles": 15,
+      "runtimeBytes": 17316766,
+      "layoutBytes": 5403980,
+      "layoutSha256": "348a93ee5ee906473534670ce918ba278e728c61d861795a9ef32393f26db272",
+      "resourceRoot": "World/QdaoMaps20261102/map10100/pc10100-hd8-20261128/spring/348a93ee5ee906473534670ce918ba278e728c61d861795a9ef32393f26db272/",
+      "sourceSha256": "d3564700022d1b7e802614a939e160a6f39d4b629d75e9d692070f46315d282f",
+      "tilesManifestSha256": "9dae0bca7da5acff26806d97703ea0f04087d193b548a5304277c6bb5817fa2f",
+      "navigationSha256": "208179895120fed5924216d1f4e91c212a28695d019e92a1e49c44ed908e6430",
+      "walkmaskTextSha256": "33effe5122206d6d8d7306335f69d07e674291d2dc027ccdeebd98b7fd79459c"
+    },
+    "mid-autumn": {
+      "sourceMasterPath": "designs/pc-10100-festivals-20261128-v001/artwork/mid-autumn.png",
+      "sourceMasterSha256": "c9ea683396e88e89f5ad529cbd6976bfd60583a5d84200f7715bc58954cb4c68",
+      "runtimeTiles": 15,
+      "runtimeBytes": 17292576,
+      "layoutBytes": 5401723,
+      "layoutSha256": "dc22ecc31c53f338b8ba7251fd73e379c2e99d3f5f38dc54ad53d7e7011230ef",
+      "resourceRoot": "World/QdaoMaps20261102/map10100/pc10100-hd8-20261128/mid-autumn/dc22ecc31c53f338b8ba7251fd73e379c2e99d3f5f38dc54ad53d7e7011230ef/",
+      "sourceSha256": "7de688779b252e3d0cde33dcc35bc35b1961b129d8e604d69dcbf26de66346eb",
+      "tilesManifestSha256": "ecd24a2a53c3405341c68c7064d6c9595200628a910703b21b227ff91d35d313",
+      "navigationSha256": "208179895120fed5924216d1f4e91c212a28695d019e92a1e49c44ed908e6430",
+      "walkmaskTextSha256": "33effe5122206d6d8d7306335f69d07e674291d2dc027ccdeebd98b7fd79459c"
+    }
+  }
+}

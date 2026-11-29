@@ -1,0 +1,306 @@
+{
+  "schemaVersion": 2,
+  "deliveryStatus": "formal_runtime_tiles",
+  "key": "guideng-market",
+  "sceneId": 9,
+  "revision": "guideng-market-20261128-v001",
+  "appearance": "mid-autumn",
+  "resourceRoot": "World/QdaoMaps20261102/guideng-market/guideng-market-20261128-v001/mid-autumn/508b3ef07e57b772f946e99a6208aa04a6f0768c2aa006b310f35356d6b7f9a2/",
+  "layoutSha256": "508b3ef07e57b772f946e99a6208aa04a6f0768c2aa006b310f35356d6b7f9a2",
+  "columns": 4,
+  "rows": 3,
+  "tilePixels": 1024,
+  "worldRect": {
+    "x": 0.0,
+    "y": 0.0,
+    "width": 160.0,
+    "height": 120.0
+  },
+  "effectiveWorldRect": {
+    "x": 0.0,
+    "y": 13.3203125,
+    "width": 160.0,
+    "height": 106.6796875
+  },
+  "imageRect": {
+    "x": 0.0,
+    "y": 0.0,
+    "width": 4096.0,
+    "height": 2731.0
+  },
+  "referenceWidth": 4096,
+  "referenceHeight": 2731,
+  "sourceImageCommit": "7a3c25f9898d1bc743af5964330d5eacd304a83f",
+  "sourceMasterPath": "designs/guideng-market-festivals-20261127-v001/art/midautumn.png",
+  "sourceMasterSha256": "dabd46d010763640c4f7b37921bc35f047371e34b3ecb1a00261190eda2d3d7f",
+  "edgePadding": "edge-clamp-bottom-341",
+  "deliveredTileCount": 12,
+  "deliveredImageBytes": 18846360,
+  "navigationPlanSha256": "f47bbe0c0854a9d9f920cbc2a5208da51de6c4cb5c3301c56bce3913411d4f40",
+  "tiles": [
+    {
+      "row": 1,
+      "column": 1,
+      "resourcePath": "World/QdaoMaps20261102/guideng-market/guideng-market-20261128-v001/mid-autumn/508b3ef07e57b772f946e99a6208aa04a6f0768c2aa006b310f35356d6b7f9a2/tiles/r01_c01",
+      "sha256": "760ed1a726cf41a6b380a66def06ff66a1f2895c74ca39999be972d0f68fa104",
+      "bytes": 1780565,
+      "nativeSha256": "dabd46d010763640c4f7b37921bc35f047371e34b3ecb1a00261190eda2d3d7f",
+      "nativePixels": 2731,
+      "sourceNative": false,
+      "sourceDerived": true,
+      "edgeClamped": false,
+      "artSliceRect": [
+        0,
+        0,
+        1024,
+        1024
+      ],
+      "artSlicePixels": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "row": 1,
+      "column": 2,
+      "resourcePath": "World/QdaoMaps20261102/guideng-market/guideng-market-20261128-v001/mid-autumn/508b3ef07e57b772f946e99a6208aa04a6f0768c2aa006b310f35356d6b7f9a2/tiles/r01_c02",
+      "sha256": "ec37629b4f294baab79d4c9ed9e9f69c13c9d861075b3eef16ad7bf2385cda89",
+      "bytes": 1790254,
+      "nativeSha256": "dabd46d010763640c4f7b37921bc35f047371e34b3ecb1a00261190eda2d3d7f",
+      "nativePixels": 2731,
+      "sourceNative": false,
+      "sourceDerived": true,
+      "edgeClamped": false,
+      "artSliceRect": [
+        1024,
+        0,
+        2048,
+        1024
+      ],
+      "artSlicePixels": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "row": 1,
+      "column": 3,
+      "resourcePath": "World/QdaoMaps20261102/guideng-market/guideng-market-20261128-v001/mid-autumn/508b3ef07e57b772f946e99a6208aa04a6f0768c2aa006b310f35356d6b7f9a2/tiles/r01_c03",
+      "sha256": "671c84d7e02c063211c4663c80c0f73086f1f9a88d656d0a0393e067984f9a93",
+      "bytes": 1886368,
+      "nativeSha256": "dabd46d010763640c4f7b37921bc35f047371e34b3ecb1a00261190eda2d3d7f",
+      "nativePixels": 2731,
+      "sourceNative": false,
+      "sourceDerived": true,
+      "edgeClamped": false,
+      "artSliceRect": [
+        2048,
+        0,
+        3072,
+        1024
+      ],
+      "artSlicePixels": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "row": 1,
+      "column": 4,
+      "resourcePath": "World/QdaoMaps20261102/guideng-market/guideng-market-20261128-v001/mid-autumn/508b3ef07e57b772f946e99a6208aa04a6f0768c2aa006b310f35356d6b7f9a2/tiles/r01_c04",
+      "sha256": "e2e0df07c186ec5a95667739fca841e28f9949302c1833ad245d3c4af2742200",
+      "bytes": 1828055,
+      "nativeSha256": "dabd46d010763640c4f7b37921bc35f047371e34b3ecb1a00261190eda2d3d7f",
+      "nativePixels": 2731,
+      "sourceNative": false,
+      "sourceDerived": true,
+      "edgeClamped": false,
+      "artSliceRect": [
+        3072,
+        0,
+        4096,
+        1024
+      ],
+      "artSlicePixels": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "row": 2,
+      "column": 1,
+      "resourcePath": "World/QdaoMaps20261102/guideng-market/guideng-market-20261128-v001/mid-autumn/508b3ef07e57b772f946e99a6208aa04a6f0768c2aa006b310f35356d6b7f9a2/tiles/r02_c01",
+      "sha256": "d3558de18201b81dccd618666ea4851117095e7ccb9a187bc645da7b0a3be2e4",
+      "bytes": 1724531,
+      "nativeSha256": "dabd46d010763640c4f7b37921bc35f047371e34b3ecb1a00261190eda2d3d7f",
+      "nativePixels": 2731,
+      "sourceNative": false,
+      "sourceDerived": true,
+      "edgeClamped": false,
+      "artSliceRect": [
+        0,
+        1024,
+        1024,
+        2048
+      ],
+      "artSlicePixels": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "row": 2,
+      "column": 2,
+      "resourcePath": "World/QdaoMaps20261102/guideng-market/guideng-market-20261128-v001/mid-autumn/508b3ef07e57b772f946e99a6208aa04a6f0768c2aa006b310f35356d6b7f9a2/tiles/r02_c02",
+      "sha256": "85bc0aea0b60b2c214bd71f16a59788b6e09845eb4571e591a1235a08ac8aeb8",
+      "bytes": 1711482,
+      "nativeSha256": "dabd46d010763640c4f7b37921bc35f047371e34b3ecb1a00261190eda2d3d7f",
+      "nativePixels": 2731,
+      "sourceNative": false,
+      "sourceDerived": true,
+      "edgeClamped": false,
+      "artSliceRect": [
+        1024,
+        1024,
+        2048,
+        2048
+      ],
+      "artSlicePixels": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "row": 2,
+      "column": 3,
+      "resourcePath": "World/QdaoMaps20261102/guideng-market/guideng-market-20261128-v001/mid-autumn/508b3ef07e57b772f946e99a6208aa04a6f0768c2aa006b310f35356d6b7f9a2/tiles/r02_c03",
+      "sha256": "a835264ae2985a9679d76986e8f71d696ab2f61046623427d9100049970f7eb6",
+      "bytes": 1752796,
+      "nativeSha256": "dabd46d010763640c4f7b37921bc35f047371e34b3ecb1a00261190eda2d3d7f",
+      "nativePixels": 2731,
+      "sourceNative": false,
+      "sourceDerived": true,
+      "edgeClamped": false,
+      "artSliceRect": [
+        2048,
+        1024,
+        3072,
+        2048
+      ],
+      "artSlicePixels": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "row": 2,
+      "column": 4,
+      "resourcePath": "World/QdaoMaps20261102/guideng-market/guideng-market-20261128-v001/mid-autumn/508b3ef07e57b772f946e99a6208aa04a6f0768c2aa006b310f35356d6b7f9a2/tiles/r02_c04",
+      "sha256": "3cecfea0ed9d87696d3e711273baa59a5e86214df44175819b2871e7a683a7d8",
+      "bytes": 1832825,
+      "nativeSha256": "dabd46d010763640c4f7b37921bc35f047371e34b3ecb1a00261190eda2d3d7f",
+      "nativePixels": 2731,
+      "sourceNative": false,
+      "sourceDerived": true,
+      "edgeClamped": false,
+      "artSliceRect": [
+        3072,
+        1024,
+        4096,
+        2048
+      ],
+      "artSlicePixels": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "row": 3,
+      "column": 1,
+      "resourcePath": "World/QdaoMaps20261102/guideng-market/guideng-market-20261128-v001/mid-autumn/508b3ef07e57b772f946e99a6208aa04a6f0768c2aa006b310f35356d6b7f9a2/tiles/r03_c01",
+      "sha256": "0e70280f38bf0dbfaa115c55d189e37b0e3f38eeffb2310eeb1a8f182a673baa",
+      "bytes": 1071290,
+      "nativeSha256": "dabd46d010763640c4f7b37921bc35f047371e34b3ecb1a00261190eda2d3d7f",
+      "nativePixels": 2731,
+      "sourceNative": false,
+      "sourceDerived": true,
+      "edgeClamped": true,
+      "artSliceRect": [
+        0,
+        2048,
+        1024,
+        2731
+      ],
+      "artSlicePixels": [
+        1024,
+        683
+      ]
+    },
+    {
+      "row": 3,
+      "column": 2,
+      "resourcePath": "World/QdaoMaps20261102/guideng-market/guideng-market-20261128-v001/mid-autumn/508b3ef07e57b772f946e99a6208aa04a6f0768c2aa006b310f35356d6b7f9a2/tiles/r03_c02",
+      "sha256": "6c5abd43467ba37add28ba8b863342751d9a1a91972d183d69ae284c5a87a2bb",
+      "bytes": 1082040,
+      "nativeSha256": "dabd46d010763640c4f7b37921bc35f047371e34b3ecb1a00261190eda2d3d7f",
+      "nativePixels": 2731,
+      "sourceNative": false,
+      "sourceDerived": true,
+      "edgeClamped": true,
+      "artSliceRect": [
+        1024,
+        2048,
+        2048,
+        2731
+      ],
+      "artSlicePixels": [
+        1024,
+        683
+      ]
+    },
+    {
+      "row": 3,
+      "column": 3,
+      "resourcePath": "World/QdaoMaps20261102/guideng-market/guideng-market-20261128-v001/mid-autumn/508b3ef07e57b772f946e99a6208aa04a6f0768c2aa006b310f35356d6b7f9a2/tiles/r03_c03",
+      "sha256": "18717a54d4ba014a8e73ddd3cadcb0833f9a9a5d221320b36f342fd87d7281f8",
+      "bytes": 1197421,
+      "nativeSha256": "dabd46d010763640c4f7b37921bc35f047371e34b3ecb1a00261190eda2d3d7f",
+      "nativePixels": 2731,
+      "sourceNative": false,
+      "sourceDerived": true,
+      "edgeClamped": true,
+      "artSliceRect": [
+        2048,
+        2048,
+        3072,
+        2731
+      ],
+      "artSlicePixels": [
+        1024,
+        683
+      ]
+    },
+    {
+      "row": 3,
+      "column": 4,
+      "resourcePath": "World/QdaoMaps20261102/guideng-market/guideng-market-20261128-v001/mid-autumn/508b3ef07e57b772f946e99a6208aa04a6f0768c2aa006b310f35356d6b7f9a2/tiles/r03_c04",
+      "sha256": "045c868d6d7ec2e2f59ca1ea8702eecb8ab132a175b1e700bb4d61c4e42310e0",
+      "bytes": 1188733,
+      "nativeSha256": "dabd46d010763640c4f7b37921bc35f047371e34b3ecb1a00261190eda2d3d7f",
+      "nativePixels": 2731,
+      "sourceNative": false,
+      "sourceDerived": true,
+      "edgeClamped": true,
+      "artSliceRect": [
+        3072,
+        2048,
+        4096,
+        2731
+      ],
+      "artSlicePixels": [
+        1024,
+        683
+      ]
+    }
+  ]
+}

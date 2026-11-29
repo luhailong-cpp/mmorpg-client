@@ -22,7 +22,9 @@ namespace MmorpgClient.World.CurrentMaps
             var navigation = definition.CreateNavigation();
             if (!navigation.IsWalkable(definition.Spawn))
                 throw new InvalidOperationException($"当前地图出生点不在导航网格上：{definition.Key}");
-            var shader = Shader.Find("Unlit/Texture") ?? Shader.Find("Sprites/Default") ?? Shader.Find("UI/Default");
+            var shader = texture.format == TextureFormat.RGBA32
+                ? Shader.Find("Sprites/Default") ?? Shader.Find("Unlit/Transparent") ?? Shader.Find("UI/Default")
+                : Shader.Find("Unlit/Texture") ?? Shader.Find("Sprites/Default") ?? Shader.Find("UI/Default");
             if (shader == null) throw new InvalidOperationException("当前地图缺少可用的非光照纹理 Shader。");
             var root = new GameObject($"[CurrentMap:{definition.Key}]");
             var instance = new TianyongMapInstance(root, TianyongTheme.City, navigation);

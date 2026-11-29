@@ -22,8 +22,8 @@ namespace MmorpgClient.App
         private const string Prefix = "[CurrentMapVerify]";
         public const string YuexiBayVerifyArgument = "-yuexiBayVerify";
         private const uint YuexiBaySceneId = 3;
-        private static readonly Vector3 YuexiSouthDock = new(48.15f, 0, 21.88125f);
-        private static readonly Vector3 YuexiNorthDock = new(59.34375f, 0, 44.4375f);
+        private static readonly Vector3 YuexiSouthDock = new(214f, 0, 97.25f);
+        private static readonly Vector3 YuexiNorthDock = new(263.75f, 0, 197.5f);
 
         [Serializable]
         public sealed class SceneEvidence
@@ -372,7 +372,7 @@ namespace MmorpgClient.App
             { Finish(false, $"实际联网控制器没有停在目标码头。误差 {evidence.pathError:F3} 米。"); yield break; }
 
             // 两个码头的北侧都是水面。选择足够深的邻近点，让阻挡位移越过服务端 0.5 米回执阈值。
-            var forbidden = target + Vector3.forward * 1.5f;
+            var forbidden = target + Vector3.forward * 4f;
             if (region.IsWalkable(forbidden) || !CanUseYuexiBay())
             { Finish(false, "码头北侧水面探针有效性检查失败，或当前连接不再属于隔离开发服。"); yield break; }
 

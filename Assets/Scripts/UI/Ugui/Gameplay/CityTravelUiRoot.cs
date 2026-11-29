@@ -802,9 +802,15 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                         map.SceneConfigId == 5 ? "碧水环抱重檐水宫，石桥连廊通往太极中庭、主殿与钟鼓亭。" :
                         map.SceneConfigId == 6 ? "沧澜渔港双码头与北鱼市、船厂石阶相连，春节与中秋双景自在游历。" :
                         map.SceneConfigId == 7 ? "灵禾渡双岸木桥连通粮仓、农舍、水车坊与东西渡口，春节与中秋双景自在游历。" :
+                        map.SceneConfigId == 8 ? "云霄天宫双跨崖桥贯通山门、太极坪、练功场、荷池凉亭、主殿、钟亭与东南工坊，春节与中秋双景自在游历。" :
+                        map.SceneConfigId == 9 ? "桂灯集西南石桥通往丝绸铺、茶楼、糕点铺、北巷民居与东北木牌坊，春节与中秋双景自在游历。" :
+                        map.SceneConfigId == 10 ? "轩辕坟一层双阶贯通北侧供台、中央骨骸洞厅、西南长沟通道与东南洞口，春节与中秋双景自在游历。" :
+                        map.SceneConfigId == 8100 ? "幽洞双阶贯通北侧洞门、东北双节供台、中央石厅、西南长沟通道与东南出口，春节与中秋双景自在游历。" :
+                        map.SceneConfigId == 10100 ? "盘山石径环绕翠崖深谷，贯通左下阶梯、中央太极台、东侧折返弯与东端石门，春节与中秋双景自在游历。" :
                         map.SceneConfigId == 20000 ? "飞瀑水车映重檐，太极中庭连石桥、临水亭与南北石阶。" :
                         map.SceneConfigId == 18000 ? "冰瀑雪崖绕云峰，双石像雪池沿盘山石阶贯通圆台、浮空石径与山顶道祠。" :
-                        map.SceneConfigId == 19003 ? "弯渠木石双桥贯通东侧主院与西南药圃小院，双节景色已收录，暂未开放传送。" :
+                        map.SceneConfigId == 19002 ? "清溪双桥贯通望星阁圆台、西岸商街月洞门、西北山门与东南作坊院，春节与中秋双景自在游历。" :
+                        map.SceneConfigId == 19003 ? "弯渠木石双桥贯通东侧主院与西南药圃小院，春节与中秋双景自在游历。" :
                         map.CanTravelOnline ? "选择景色，沿石路自在游历。" : "景色已收录，此地图尚未开放传送。",
                     DayResourcePath = map.ForAppearance("normal")?.TexturePath,
                     FestivalResourcePath = map.ForAppearance("spring")?.TexturePath,

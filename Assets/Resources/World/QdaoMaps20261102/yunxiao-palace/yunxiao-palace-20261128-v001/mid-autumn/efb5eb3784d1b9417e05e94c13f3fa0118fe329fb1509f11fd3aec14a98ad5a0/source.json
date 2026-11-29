@@ -1,0 +1,56 @@
+{
+  "worldRect": {
+    "x": 0.0,
+    "y": 0.0,
+    "width": 192.0,
+    "height": 192.0
+  },
+  "effectiveWorldRect": {
+    "x": 0.0,
+    "y": 0.0,
+    "width": 192.0,
+    "height": 192.0
+  },
+  "cellSize": 0.5,
+  "imageRect": {
+    "x": 0,
+    "y": 0,
+    "width": 6144,
+    "height": 6144
+  },
+  "referenceWidth": 6144,
+  "referenceHeight": 6144,
+  "walkmaskColumns": 384,
+  "walkmaskRows": 384,
+  "spawnWorld": {
+    "x": 80.0,
+    "y": 0.0,
+    "z": 73.0
+  },
+  "schemaVersion": 2,
+  "key": "yunxiao-palace",
+  "sceneId": 8,
+  "name": "云霄天宫",
+  "revision": "yunxiao-palace-20261128-v001",
+  "appearance": "mid-autumn",
+  "resourceRoot": "World/QdaoMaps20261102/yunxiao-palace/yunxiao-palace-20261128-v001/mid-autumn/efb5eb3784d1b9417e05e94c13f3fa0118fe329fb1509f11fd3aec14a98ad5a0/",
+  "clientOnly": false,
+  "authoritativeServerRegistered": true,
+  "artStatus": "formal_tiles_overview",
+  "layoutPixels": {
+    "width": 6144,
+    "height": 6144
+  },
+  "layoutSha256": "efb5eb3784d1b9417e05e94c13f3fa0118fe329fb1509f11fd3aec14a98ad5a0",
+  "sourceSelectionPath": "Docs/VerificationEvidence/yunxiao-palace-20261128-v001/selection.json",
+  "sourceSelectionSha256": "9583311dfd815dd2fa11b3c588f0efe309b1de6df57b8dea0ed11906b7fc56f5",
+  "sourceEvidencePath": "Docs/VerificationEvidence/yunxiao-palace-20261128-v001/source-evidence/yunxiao-palace/mid-autumn/delivery.json",
+  "sourceEvidenceSha256": "738b9c6ef05e9536daabfbd9756b3e637417f57132b41bb7e760de900174fc00",
+  "navigationPlanPath": "Docs/VerificationEvidence/yunxiao-palace-20261128-v001/navigation-plan.json",
+  "navigationPlanSha256": "218a9984d18fd4c3b48a55e3582400a57a328b353c73a987f983254c44d52aa9",
+  "navigationSha256": "cacf9d11fad5c2215ecdaa67e4149f2acc247307e66d50a80de8a2d18cad9d88",
+  "walkmaskSha256": "f60e09fe6a28a2f0c3f99c22b9ab562cd098525aeb2e747e98d80c09bedf181e",
+  "walkmaskPackedSha256": "95d028637cccbc730186f3bbee400a4d1d8b2e32a3356750c7ce0c117d0d0a47",
+  "navigationStatus": "conservative_visible_ground",
+  "runtimeEngineAcceptance": false
+}

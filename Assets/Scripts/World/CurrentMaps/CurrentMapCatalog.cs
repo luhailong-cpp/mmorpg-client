@@ -110,7 +110,7 @@ namespace MmorpgClient.World.CurrentMaps
         public Rect NavigationWorldRect => WorldRect;
         public bool IsWalkable(Vector3 world) => Data.IsWalkable(world);
         public TianyongNavigationGrid CreateNavigation()
-            => new(Data.CellSize, IsWalkable, NavigationWorldRect, EffectiveWorldRect, IsYuexiBay);
+            => new(Data.CellSize, IsWalkable, NavigationWorldRect, EffectiveWorldRect);
 
         public CurrentMapDefinition ForAppearance(string appearance)
             => _authored != null ? appearance == Appearance ? this : null :

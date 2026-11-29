@@ -525,5 +525,27 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
             Assert.That(CurrentMapTileStreaming.TryComputeEffectiveTileQuad(outside, effective, 1024,
                 out _, out _, out _), Is.False);
         }
+
+        [Test]
+        public void AlphaManifestUsesTransparentBlendShaderAndGeometryPlusOneQueue()
+        {
+            var go = new GameObject("CurrentTileAlphaQuadTest");
+            var rgba = new Texture2D(2, 2, TextureFormat.RGBA32, false);
+            try
+            {
+                var stream = go.AddComponent<CurrentMapTileStreaming>();
+                var manifest = Manifest();
+                manifest.hasAlpha = true;
+                Invoke(stream, "Prepare", manifest);
+                var tile = ((Array)Field(stream, "_tiles")).GetValue(0);
+                Invoke(stream, "CreateQuad", tile, rgba);
+                var material = (Material)Field(tile, "Material");
+                Assert.That(material, Is.Not.Null);
+                Assert.That(material.shader.name, Is.Not.EqualTo("Unlit/Texture"));
+                Assert.That(material.renderQueue, Is.EqualTo((int)UnityEngine.Rendering.RenderQueue.Geometry + 1));
+                stream.ReleaseAll();
+            }
+            finally { Object.DestroyImmediate(go); Object.DestroyImmediate(rgba); }
+        }
     }
 }

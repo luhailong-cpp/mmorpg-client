@@ -16,7 +16,7 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
         {
             var main = CurrentMapCatalog.Find("main");
             Assert.That(main.SceneConfigId, Is.EqualTo(1u));
-            Assert.That(main.TexturePath, Does.StartWith(MapDeliveryContract.ResourceRoot + "biyuan-water-palace/biyuan-body-20261123/"));
+            Assert.That(main.TexturePath, Does.StartWith(MapDeliveryContract.ResourceRoot + "biyuan-water-palace/biyuan-body-20261127-v2/"));
             var texture = main.LoadTexture();
             Assert.That(texture.width, Is.EqualTo(5120));
             Assert.That(texture.height, Is.EqualTo(4096));

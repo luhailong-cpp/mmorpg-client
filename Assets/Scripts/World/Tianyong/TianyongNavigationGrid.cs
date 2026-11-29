@@ -102,7 +102,8 @@ namespace MmorpgClient.World.Tianyong
         public int Width { get; }
         public int Depth { get; }
         public bool IsAuthoredFlat => false;
-        internal bool PreciseNetworkMovement { get; }
+        /// <summary>测试程序集没有 InternalsVisibleTo，公开供 EditMode 单测校验精准移动开关。</summary>
+        public bool PreciseNetworkMovement { get; }
 
         public bool IsSegmentWalkable(Vector3 from, Vector3 to)
             => PreciseNetworkMovement ? IsMaskSegmentWalkable(from, to) : HasLineOfSight(from, to);

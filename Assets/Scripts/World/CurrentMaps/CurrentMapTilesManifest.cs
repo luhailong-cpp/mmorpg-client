@@ -11,6 +11,7 @@ namespace MmorpgClient.World.CurrentMaps
     {
         public int schemaVersion;
         public string deliveryStatus;
+        public bool hasAlpha;
         public string key;
         public uint sceneId;
         public string layoutSha256;

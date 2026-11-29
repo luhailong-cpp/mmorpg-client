@@ -19,8 +19,8 @@
       "worldRect": {
         "x": 0,
         "y": 0,
-        "width": 86.4,
-        "height": 72
+        "width": 384,
+        "height": 320
       },
       "imageRect": {
         "x": 0,
@@ -28,7 +28,7 @@
         "width": 5120,
         "height": 5120
       },
-      "cellSize": 0.5,
+      "cellSize": 1.0,
       "walkablePolygons": [
         [
           [

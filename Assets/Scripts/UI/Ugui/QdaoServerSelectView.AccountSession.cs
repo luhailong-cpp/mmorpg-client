@@ -18,12 +18,26 @@ namespace MmorpgClient.UI.Ugui
     /// </summary>
     public sealed partial class QdaoServerSelectView
     {
+        private const string HistoryPanelBgAsset = "account_history_panel_bg";
+        private const string HistoryRowNormalAsset = "account_history_row_normal";
+        private const string HistoryRowActiveAsset = "account_history_row_active";
+        private const string HistoryRowHoverAsset = "account_history_row_hover";
+        private const string HistoryDeleteNormalAsset = "account_history_delete_normal";
+        private const string HistoryDeleteHoverAsset = "account_history_delete_hover";
+        private const string KeepSignedInOffAsset = "keep_signin_checkbox_off";
+        private const string KeepSignedInOnAsset = "keep_signin_checkbox_on";
+        private const string SignOutButtonNormalAsset = "signout_button_normal";
+        private const string SignOutButtonHoverAsset = "signout_button_hover";
+        private const string SavedBadgeAsset = "account_saved_badge";
+
         private Toggle _keepSignedInToggle;
         private Button _credentialSignOutButton;
         private Button _settingsSignOutButton;
         private RectTransform _accountHistoryPanel;
         private Button[] _historySelectButtons;
+        private Image[] _historySelectImages;
         private TMP_Text[] _historySelectTexts;
+        private Image[] _historySavedBadges;
         private Button[] _historyDeleteButtons;
         private readonly List<AccountHistoryEntry> _renderedHistory = new();
         private bool _accountSessionEventsBound;
@@ -38,13 +52,15 @@ namespace MmorpgClient.UI.Ugui
         {
             if (_credentialPanel != null && _keepSignedInToggle == null)
             {
-                var toggleRoot = QdaoUguiFactory.CreateRect("KeepSignedInToggle", _credentialPanel, 990f, 604f, 700f, 46f);
-                var box = QdaoCoreFidelityArt.Panel("KeepSignedInBox", toggleRoot, 0f, 1f, 44f, 44f, "clean_tab");
-                box.raycastTarget = true;
-                var check = QdaoUguiFactory.CreateImage("KeepSignedInCheck", toggleRoot, 10f, 11f, 24f, 24f,
-                    QdaoCoreFidelityArt.Load("check"));
+                var toggleRoot = QdaoUguiFactory.CreateRect("KeepSignedInToggle", _credentialPanel, 990f, 604f, 700f, 44f);
+                var box = QdaoUguiFactory.CreateImage("KeepSignedInBox", toggleRoot, 0f, 0f, 44f, 44f,
+                    QdaoCoreFidelityArt.Load(KeepSignedInOffAsset), true);
+                box.preserveAspect = true;
+                var check = QdaoUguiFactory.CreateImage("KeepSignedInCheck", toggleRoot, 0f, 0f, 44f, 44f,
+                    QdaoCoreFidelityArt.Load(KeepSignedInOnAsset));
+                check.preserveAspect = true;
                 check.raycastTarget = false;
-                var label = Label("KeepSignedInLabel", toggleRoot, 58f, 0f, 640f, 46f,
+                var label = Label("KeepSignedInLabel", toggleRoot, 58f, 0f, 640f, 44f,
                     "保持登录（公用电脑请勿勾选）", 24f);
                 label.raycastTarget = false;
                 _keepSignedInToggle = toggleRoot.gameObject.AddComponent<Toggle>();
@@ -55,9 +71,8 @@ namespace MmorpgClient.UI.Ugui
 
             if (_credentialPanel != null && _credentialSignOutButton == null)
             {
-                _credentialSignOutButton = ArtButton("CredentialSignOutButton", _credentialPanel,
-                    1625f, 294f, 195f, 56f, "退出登录", "clean_tab", out var text);
-                text.fontSize = 26f;
+                _credentialSignOutButton = BuildSignOutButton("CredentialSignOutButton", _credentialPanel,
+                    1625f, 294f, 200f, 56f, 26f);
                 _credentialSignOutButton.gameObject.SetActive(false);
             }
 
@@ -68,11 +83,21 @@ namespace MmorpgClient.UI.Ugui
 
             if (_settingsPanel != null && _settingsSignOutButton == null)
             {
-                _settingsSignOutButton = ArtButton("SettingsSignOutButton", _settingsPanel,
-                    1375f, 650f, 260f, 70f, "退出登录", "clean_tab", out var text);
-                text.fontSize = 30f;
+                _settingsSignOutButton = BuildSignOutButton("SettingsSignOutButton", _settingsPanel,
+                    1375f, 650f, 260f, 70f, 30f);
                 _settingsSignOutButton.gameObject.SetActive(false);
             }
+        }
+
+        private Button BuildSignOutButton(string name, UnityEngine.Transform parent,
+            float x, float y, float w, float h, float fontSize)
+        {
+            var button = QdaoCoreFidelityArt.Button(name, parent, x, y, w, h, SignOutButtonNormalAsset, out _);
+            ApplyHoverSpriteSwap(button, SignOutButtonHoverAsset);
+            var text = Label(name + "Text", button.transform, 16f, 0f, w - 32f, h,
+                "退出登录", fontSize, false, TextAlignmentOptions.Center);
+            text.raycastTarget = false;
+            return button;
         }
 
         private void BuildAccountHistoryPanel()
@@ -80,42 +105,71 @@ namespace MmorpgClient.UI.Ugui
             _accountHistoryPanel = QdaoUguiFactory.CreateRect("AccountHistoryPanel", _credentialPanel,
                 1895f, 235f, 560f, 650f);
             var frame = QdaoCoreFidelityArt.Panel("AccountHistoryFrame", _accountHistoryPanel,
-                0f, 0f, 560f, 650f, "main_frame");
+                0f, 0f, 560f, 650f, HistoryPanelBgAsset);
             frame.raycastTarget = true;
 
             var title = Label("AccountHistoryTitle", _accountHistoryPanel,
-                30f, 42f, 500f, 58f, "最近登录账号", 34f, false, TextAlignmentOptions.Center);
-            QdaoCoreFidelityArt.ApplyText(title);
+                30f, 24f, 500f, 48f, "最近登录账号", 30f, true, TextAlignmentOptions.Center);
+            title.fontStyle = FontStyles.Bold;
+            title.fontWeight = FontWeight.Bold;
+            title.raycastTarget = false;
 
             _historySelectButtons = new Button[AccountHistoryStore.MaxEntries];
+            _historySelectImages = new Image[AccountHistoryStore.MaxEntries];
             _historySelectTexts = new TMP_Text[AccountHistoryStore.MaxEntries];
+            _historySavedBadges = new Image[AccountHistoryStore.MaxEntries];
             _historyDeleteButtons = new Button[AccountHistoryStore.MaxEntries];
             for (int i = 0; i < AccountHistoryStore.MaxEntries; i++)
             {
-                float y = 117f + i * 96f;
-                _historySelectButtons[i] = ArtButton("AccountHistoryRow_" + i, _accountHistoryPanel,
-                    30f, y, 420f, 80f, string.Empty, "clean_tab", out var rowText);
-                rowText.fontSize = 23f;
-                rowText.alignment = TextAlignmentOptions.MidlineLeft;
+                float y = 99f + i * 96f;
+                var rowButton = QdaoCoreFidelityArt.Button("AccountHistoryRow_" + i, _accountHistoryPanel,
+                    30f, y, 420f, 80f, HistoryRowNormalAsset, out var rowImage);
+                ApplyHoverSpriteSwap(rowButton, HistoryRowHoverAsset);
+                _historySelectButtons[i] = rowButton;
+                _historySelectImages[i] = rowImage;
+
+                var rowText = Label("AccountHistoryRowText_" + i, rowButton.transform,
+                    22f, 0f, 376f, 80f, string.Empty, 24f, false, TextAlignmentOptions.MidlineLeft);
                 rowText.overflowMode = TextOverflowModes.Ellipsis;
-                rowText.rectTransform.anchoredPosition = new Vector2(22f, 0f);
-                rowText.rectTransform.sizeDelta = new Vector2(376f, 80f);
+                rowText.raycastTarget = false;
                 _historySelectTexts[i] = rowText;
 
-                _historyDeleteButtons[i] = ArtButton("AccountHistoryDelete_" + i, _accountHistoryPanel,
-                    460f, y, 70f, 80f, "×", "clean_tab", out var delText);
-                delText.fontSize = 30f;
-                delText.rectTransform.anchoredPosition = Vector2.zero;
-                delText.rectTransform.sizeDelta = new Vector2(70f, 80f);
+                var badge = QdaoCoreFidelityArt.Panel("AccountHistorySavedBadge_" + i, rowButton.transform,
+                    282f, 23f, 120f, 34f, SavedBadgeAsset);
+                badge.raycastTarget = false;
+                var badgeText = Label("AccountHistorySavedBadgeText_" + i, badge.transform,
+                    4f, 0f, 112f, 34f, "已保持登录", 18f, true, TextAlignmentOptions.Center);
+                badgeText.raycastTarget = false;
+                badge.gameObject.SetActive(false);
+                _historySavedBadges[i] = badge;
 
-                _historySelectButtons[i].gameObject.SetActive(false);
-                _historyDeleteButtons[i].gameObject.SetActive(false);
+                var deleteButton = QdaoCoreFidelityArt.Button("AccountHistoryDelete_" + i, _accountHistoryPanel,
+                    460f, y, 70f, 80f, HistoryDeleteNormalAsset, out var deleteImage);
+                deleteImage.preserveAspect = true;
+                ApplyHoverSpriteSwap(deleteButton, HistoryDeleteHoverAsset);
+                _historyDeleteButtons[i] = deleteButton;
+
+                rowButton.gameObject.SetActive(false);
+                deleteButton.gameObject.SetActive(false);
             }
 
             var hint = Label("AccountHistoryHint", _accountHistoryPanel,
-                30f, 594f, 500f, 34f, "仅存脱敏展示记录，绝不保存密码", 20f, false, TextAlignmentOptions.Center);
+                30f, 588f, 500f, 34f, "仅存脱敏展示记录，绝不保存密码", 20f, false, TextAlignmentOptions.Center);
             hint.raycastTarget = false;
             _accountHistoryPanel.gameObject.SetActive(false);
+        }
+
+        private static void ApplyHoverSpriteSwap(Button button, string hoverAsset)
+        {
+            if (button == null) return;
+            var hover = QdaoCoreFidelityArt.Load(hoverAsset);
+            button.transition = Selectable.Transition.SpriteSwap;
+            button.spriteState = new SpriteState
+            {
+                highlightedSprite = hover,
+                selectedSprite = hover,
+                pressedSprite = hover,
+            };
         }
 
         private void BindAccountSessionEvents()
@@ -244,9 +298,12 @@ namespace MmorpgClient.UI.Ugui
 
                 var entry = _renderedHistory[i];
                 bool isSaved = saved.IsValid && string.Equals(saved.EntryKey, entry.EntryKey, StringComparison.Ordinal);
+                QdaoCoreFidelityArt.Skin(_historySelectImages[i], isSaved ? HistoryRowActiveAsset : HistoryRowNormalAsset);
                 string prefix = AccountHistoryStore.AuthTypeDisplayName(entry.AuthType);
-                string suffix = isSaved ? "（已保持登录）" : string.Empty;
-                _historySelectTexts[i].text = $"{prefix} · {entry.MaskedLabel}{suffix}";
+                _historySelectTexts[i].text = $"{prefix} · {entry.MaskedLabel}";
+                _historySelectTexts[i].rectTransform.sizeDelta = new Vector2(isSaved ? 250f : 376f, 80f);
+                if (_historySavedBadges[i] != null)
+                    _historySavedBadges[i].gameObject.SetActive(isSaved);
             }
         }
 

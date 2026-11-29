@@ -1,4 +1,5 @@
 using System;
+using System.IO;
 using UnityEditor;
 using UnityEngine;
 using MmorpgClient.World.CurrentMaps;
@@ -26,11 +27,25 @@ namespace MmorpgClient.Editor.CurrentMaps
                 MapDeliveryContract.IsResourcePath(path.Substring(prefix.Length, path.Length - prefix.Length - 4));
         }
 
+        /// <summary>按同目录 tiles.json 声明决定是否保留透明通道；未声明的既有地图保持 RGB24 不变。</summary>
+        public static bool ResolveHasAlpha(string assetPath)
+        {
+            string dir = Path.GetDirectoryName(assetPath)?.Replace('\\', '/');
+            if (string.IsNullOrEmpty(dir)) return false;
+            if (dir.EndsWith("/tiles", StringComparison.OrdinalIgnoreCase))
+                dir = Path.GetDirectoryName(dir)?.Replace('\\', '/');
+            string manifestPath = string.IsNullOrEmpty(dir) ? null : dir + "/tiles.json";
+            if (string.IsNullOrEmpty(manifestPath) || !File.Exists(manifestPath)) return false;
+            var manifest = JsonUtility.FromJson<CurrentMapTilesManifest>(File.ReadAllText(manifestPath));
+            return manifest != null && manifest.hasAlpha;
+        }
+
         private void OnPreprocessTexture()
         {
             bool modernLayout = IsModernLayoutPath(assetPath);
             if (!IsTilePath(assetPath) && !modernLayout) return;
             var importer = (TextureImporter)assetImporter;
+            bool hasAlpha = ResolveHasAlpha(assetPath);
             int pixels = modernLayout ? 8192 : MapDeliveryContract.RuntimeTilePixels;
             importer.textureType = TextureImporterType.Default;
             importer.textureShape = TextureImporterShape.Texture2D;
@@ -42,12 +57,13 @@ namespace MmorpgClient.Editor.CurrentMaps
             // 当前独立分片没有 mip 边缘扩展，不能由 Unity 自动生成独立 mip 后声称接缝通过。
             importer.mipmapEnabled = false;
             importer.sRGBTexture = true;
-            importer.alphaSource = TextureImporterAlphaSource.None;
+            importer.alphaSource = hasAlpha ? TextureImporterAlphaSource.FromInput : TextureImporterAlphaSource.None;
+            importer.alphaIsTransparency = hasAlpha;
             importer.textureCompression = TextureImporterCompression.Uncompressed;
             importer.crunchedCompression = false;
             var defaults = importer.GetDefaultPlatformTextureSettings();
             defaults.maxTextureSize = pixels;
-            defaults.format = TextureImporterFormat.RGB24;
+            defaults.format = hasAlpha ? TextureImporterFormat.RGBA32 : TextureImporterFormat.RGB24;
             defaults.textureCompression = TextureImporterCompression.Uncompressed;
             importer.SetPlatformTextureSettings(defaults);
             foreach (var platform in new[] { "Standalone", "Android", "iPhone", "WebGL" })

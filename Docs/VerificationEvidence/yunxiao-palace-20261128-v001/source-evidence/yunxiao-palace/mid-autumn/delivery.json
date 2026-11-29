@@ -1,0 +1,167 @@
+{
+  "schemaVersion": 1,
+  "key": "yunxiao-palace",
+  "sceneId": 8,
+  "revision": "yunxiao-palace-20261128-v001",
+  "appearance": "mid-autumn",
+  "layoutSha256": "efb5eb3784d1b9417e05e94c13f3fa0118fe329fb1509f11fd3aec14a98ad5a0",
+  "sourceSelectionSha256": "9583311dfd815dd2fa11b3c588f0efe309b1de6df57b8dea0ed11906b7fc56f5",
+  "navigationPlanSha256": "218a9984d18fd4c3b48a55e3582400a57a328b353c73a987f983254c44d52aa9",
+  "sourceLayoutPreview": {
+    "path": "image@0186eff1fdc20ffa4f9986865bb6e0b52b2bc8b3:designs/yunxiao-palace-festivals-20261127-v001/shared/neutral.png",
+    "sha256": "392ec185330d33085272d2b49ff3f3946dd98a7df431c35305d55e295176b924"
+  },
+  "selectionAuthority": {
+    "path": "image@0186eff1fdc20ffa4f9986865bb6e0b52b2bc8b3:designs/yunxiao-palace-festivals-20261127-v001/appearance/mid-autumn/tiles.json",
+    "sha256": "25851da888294a7bfc0933646146cd7f13f941ebfe8b9eac7732e0f6e17afc15",
+    "bytes": 11344
+  },
+  "tileEvidence": [
+    {
+      "path": "Docs/VerificationEvidence/yunxiao-palace-20261128-v001/source-evidence/yunxiao-palace/mid-autumn/r01_c01.json",
+      "sha256": "11747bea3d64465d01960f85019444bcd99df0b5f465a2c6d4fa0b44033a0951"
+    },
+    {
+      "path": "Docs/VerificationEvidence/yunxiao-palace-20261128-v001/source-evidence/yunxiao-palace/mid-autumn/r01_c02.json",
+      "sha256": "e48c98685668ec9a989631e4477d9ef00d98fc9f4db0e8eb5e39e5fa9d2433ac"
+    },
+    {
+      "path": "Docs/VerificationEvidence/yunxiao-palace-20261128-v001/source-evidence/yunxiao-palace/mid-autumn/r01_c03.json",
+      "sha256": "f6b223ad6d161cb679d9f5954949aae37a6d5dfd7c599324f5cfc1ebe1f22e50"
+    },
+    {
+      "path": "Docs/VerificationEvidence/yunxiao-palace-20261128-v001/source-evidence/yunxiao-palace/mid-autumn/r01_c04.json",
+      "sha256": "77a100703fb39522f2dadfca04feddad375776fed7424055cbb9865335e1d364"
+    },
+    {
+      "path": "Docs/VerificationEvidence/yunxiao-palace-20261128-v001/source-evidence/yunxiao-palace/mid-autumn/r01_c05.json",
+      "sha256": "195c952dc7ca11d97fb09862405f0412db710c36b40006b5a1015a14839f89a2"
+    },
+    {
+      "path": "Docs/VerificationEvidence/yunxiao-palace-20261128-v001/source-evidence/yunxiao-palace/mid-autumn/r01_c06.json",
+      "sha256": "7702e9a1eec8195bfbea98aabd77f225c87cfdcf938931d959d3c74da4b8f5f8"
+    },
+    {
+      "path": "Docs/VerificationEvidence/yunxiao-palace-20261128-v001/source-evidence/yunxiao-palace/mid-autumn/r02_c01.json",
+      "sha256": "6f4c35be92ae89e6fcff8aaf18e679d8beea7a5e20c98d94c11e562cf10fdf49"
+    },
+    {
+      "path": "Docs/VerificationEvidence/yunxiao-palace-20261128-v001/source-evidence/yunxiao-palace/mid-autumn/r02_c02.json",
+      "sha256": "7dd063d155c48ecbb4837ae0c9ba308bf9a635c0cf69f6978fb2449a92ddac72"
+    },
+    {
+      "path": "Docs/VerificationEvidence/yunxiao-palace-20261128-v001/source-evidence/yunxiao-palace/mid-autumn/r02_c03.json",
+      "sha256": "767e43f2ff731abc261b85d747e35ddd10e5642c2aecacabf00d15b795222177"
+    },
+    {
+      "path": "Docs/VerificationEvidence/yunxiao-palace-20261128-v001/source-evidence/yunxiao-palace/mid-autumn/r02_c04.json",
+      "sha256": "0f37630479847dc655a894e3abd92965686ba50d577ab2071da9af44302f8dab"
+    },
+    {
+      "path": "Docs/VerificationEvidence/yunxiao-palace-20261128-v001/source-evidence/yunxiao-palace/mid-autumn/r02_c05.json",
+      "sha256": "a01e329113e48f4c636fe6a9a4dc23e57c8a3baa40ab9dc6ab2d0d2017f018db"
+    },
+    {
+      "path": "Docs/VerificationEvidence/yunxiao-palace-20261128-v001/source-evidence/yunxiao-palace/mid-autumn/r02_c06.json",
+      "sha256": "efe071224c3d3dd786a71ec57d0bf248a5938fdeaa8a5d18ea9d0a94f28743db"
+    },
+    {
+      "path": "Docs/VerificationEvidence/yunxiao-palace-20261128-v001/source-evidence/yunxiao-palace/mid-autumn/r03_c01.json",
+      "sha256": "1e29fbf151349d29ae1882c621523224cf462aea3ebcb2cc9cc664daec138c82"
+    },
+    {
+      "path": "Docs/VerificationEvidence/yunxiao-palace-20261128-v001/source-evidence/yunxiao-palace/mid-autumn/r03_c02.json",
+      "sha256": "8ed65a8527c82e1d6fac2213570eff88e7cd7bf108fda43a8f6dd1f4601b0085"
+    },
+    {
+      "path": "Docs/VerificationEvidence/yunxiao-palace-20261128-v001/source-evidence/yunxiao-palace/mid-autumn/r03_c03.json",
+      "sha256": "00d60a96d8e8d6bcf6e06b4631e322a4351f81f29f98331db679c7952e340ab9"
+    },
+    {
+      "path": "Docs/VerificationEvidence/yunxiao-palace-20261128-v001/source-evidence/yunxiao-palace/mid-autumn/r03_c04.json",
+      "sha256": "928d1c670f1c42b688d89f99c028309655d55f3a7d3612549ea5b65bf107ebe4"
+    },
+    {
+      "path": "Docs/VerificationEvidence/yunxiao-palace-20261128-v001/source-evidence/yunxiao-palace/mid-autumn/r03_c05.json",
+      "sha256": "b60315f7e9e25d7a0e74509f6097be277b27f1c8e3ce609d4a2ded3384f7afbb"
+    },
+    {
+      "path": "Docs/VerificationEvidence/yunxiao-palace-20261128-v001/source-evidence/yunxiao-palace/mid-autumn/r03_c06.json",
+      "sha256": "e5ecb5c45cd64c6a5381189b567312c3ebae0d13c5671178db6552e27b55390c"
+    },
+    {
+      "path": "Docs/VerificationEvidence/yunxiao-palace-20261128-v001/source-evidence/yunxiao-palace/mid-autumn/r04_c01.json",
+      "sha256": "74354cbe915577a0dccbc6fd03df6e8ee2c04a313c0836aaa49d3a97831a2e41"
+    },
+    {
+      "path": "Docs/VerificationEvidence/yunxiao-palace-20261128-v001/source-evidence/yunxiao-palace/mid-autumn/r04_c02.json",
+      "sha256": "102bc9d4535911f8a9bf1d46dd1ee4e6c6f4a1b228a198d4d7e98da157adca6c"
+    },
+    {
+      "path": "Docs/VerificationEvidence/yunxiao-palace-20261128-v001/source-evidence/yunxiao-palace/mid-autumn/r04_c03.json",
+      "sha256": "ac53df9e9874c735ce5597b791c5375b042e78fd6a756126e4ec0b43c6a0f89f"
+    },
+    {
+      "path": "Docs/VerificationEvidence/yunxiao-palace-20261128-v001/source-evidence/yunxiao-palace/mid-autumn/r04_c04.json",
+      "sha256": "bbf4637b9585605d1fc0d1d2a35fc54bd03f21a431584bcf5e5f90026df4d8ee"
+    },
+    {
+      "path": "Docs/VerificationEvidence/yunxiao-palace-20261128-v001/source-evidence/yunxiao-palace/mid-autumn/r04_c05.json",
+      "sha256": "8192d3292485f0fab40c0844e454159154945faaaf317e96e876112cf0de1c02"
+    },
+    {
+      "path": "Docs/VerificationEvidence/yunxiao-palace-20261128-v001/source-evidence/yunxiao-palace/mid-autumn/r04_c06.json",
+      "sha256": "e56f9c3c1dbbd967fb9fd9797fc0611bd3a4e624ecb3f7e65c2fb2d45b5c3f66"
+    },
+    {
+      "path": "Docs/VerificationEvidence/yunxiao-palace-20261128-v001/source-evidence/yunxiao-palace/mid-autumn/r05_c01.json",
+      "sha256": "8781ea3b3817c25c91b634a468cbdb794abb7e4d57ad5ea79033b3425a83a647"
+    },
+    {
+      "path": "Docs/VerificationEvidence/yunxiao-palace-20261128-v001/source-evidence/yunxiao-palace/mid-autumn/r05_c02.json",
+      "sha256": "adaea6af3f24ea901c601446d7c7dbfe9d1b1e51c80931989128c68b037cbd33"
+    },
+    {
+      "path": "Docs/VerificationEvidence/yunxiao-palace-20261128-v001/source-evidence/yunxiao-palace/mid-autumn/r05_c03.json",
+      "sha256": "391204bbd727f0be69df53a6a53ce6add224448d91b75b0066cd71de15c30f7e"
+    },
+    {
+      "path": "Docs/VerificationEvidence/yunxiao-palace-20261128-v001/source-evidence/yunxiao-palace/mid-autumn/r05_c04.json",
+      "sha256": "b148eb75848f92c200d3ee1b7442e4757db0cbc9ee0e4cb1e8e6717245fa4d00"
+    },
+    {
+      "path": "Docs/VerificationEvidence/yunxiao-palace-20261128-v001/source-evidence/yunxiao-palace/mid-autumn/r05_c05.json",
+      "sha256": "1e527c1d8174603859466101444041c603865e413b7967b42fc199d037ccec74"
+    },
+    {
+      "path": "Docs/VerificationEvidence/yunxiao-palace-20261128-v001/source-evidence/yunxiao-palace/mid-autumn/r05_c06.json",
+      "sha256": "75d3463a8a43c0b33db7aa22dcba32c3eb28c21547f4194032e1184aa67a23db"
+    },
+    {
+      "path": "Docs/VerificationEvidence/yunxiao-palace-20261128-v001/source-evidence/yunxiao-palace/mid-autumn/r06_c01.json",
+      "sha256": "68e815f9cfaca2724eb88a2671fd337daf65e4b1d71ccddb603560da43a59234"
+    },
+    {
+      "path": "Docs/VerificationEvidence/yunxiao-palace-20261128-v001/source-evidence/yunxiao-palace/mid-autumn/r06_c02.json",
+      "sha256": "d16dd6cf40ad389672a8dd020c7c7d228509ee4fee10a1525fb57cbdabded045"
+    },
+    {
+      "path": "Docs/VerificationEvidence/yunxiao-palace-20261128-v001/source-evidence/yunxiao-palace/mid-autumn/r06_c03.json",
+      "sha256": "71eed3a17e604f9cc6bff0f3fda019382c1bd484c72635b6f2c233015ba268fb"
+    },
+    {
+      "path": "Docs/VerificationEvidence/yunxiao-palace-20261128-v001/source-evidence/yunxiao-palace/mid-autumn/r06_c04.json",
+      "sha256": "64d4b3d748a45b5d2e68c838360e08706e592c9e097646e531e25a108c1ed27a"
+    },
+    {
+      "path": "Docs/VerificationEvidence/yunxiao-palace-20261128-v001/source-evidence/yunxiao-palace/mid-autumn/r06_c05.json",
+      "sha256": "7b4db1121cf9d426bded56ceee2cd99caa1a496830bad3e365dd9d7007668fcd"
+    },
+    {
+      "path": "Docs/VerificationEvidence/yunxiao-palace-20261128-v001/source-evidence/yunxiao-palace/mid-autumn/r06_c06.json",
+      "sha256": "3cf2389b96998b32f935a335924b7962b532663ded173b8ca2fa70010fe4c1d4"
+    }
+  ],
+  "formalArtAccepted": true,
+  "authoritativeServerRegistered": true
+}

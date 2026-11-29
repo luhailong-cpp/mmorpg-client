@@ -113,7 +113,7 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
             var spring = CurrentMapCatalog.Find(5u);
             Assert.That(spring, Is.Not.Null);
             Assert.That(spring.Key, Is.EqualTo("biyuan-water-palace"));
-            Assert.That(spring.Revision, Is.EqualTo("biyuan-body-20261123"));
+            Assert.That(spring.Revision, Is.EqualTo("biyuan-body-20261127-v2"));
             Assert.That(spring.Appearance, Is.EqualTo("spring"));
             Assert.That(spring.CanTravelOnline, Is.True);
             Assert.That(CurrentMapCatalog.FindForOnline(5u), Is.SameAs(spring));
@@ -347,6 +347,369 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
         }
 
         [Test]
+        public void InstalledYunxiaoPalaceSharesNavigationAcrossFestivalsAndEnablesOnlineTravel()
+        {
+            var spring = CurrentMapCatalog.Find(8u);
+            Assert.That(spring, Is.Not.Null);
+            Assert.That(spring.Key, Is.EqualTo("yunxiao-palace"));
+            Assert.That(spring.Name, Is.EqualTo("云霄天宫"));
+            Assert.That(spring.Revision, Is.EqualTo("yunxiao-palace-20261128-v001"));
+            Assert.That(spring.Appearance, Is.EqualTo("spring"));
+            Assert.That(spring.CanTravelOnline, Is.True);
+            Assert.That(CurrentMapCatalog.FindForOnline(8u), Is.SameAs(spring));
+            Assert.That(CurrentMapCatalog.FindForOnline("yunxiao-palace"), Is.SameAs(spring));
+
+            var midAutumn = spring.ForAppearance("mid-autumn");
+            Assert.That(midAutumn, Is.Not.Null);
+            Assert.That(midAutumn.CanTravelOnline, Is.True);
+            Assert.That(spring.SharesNavigationWith(midAutumn), Is.True);
+            Assert.That(spring.ForAppearance("normal"), Is.Null);
+            Assert.That(spring.Spawn.x, Is.EqualTo(80f).Within(0.001f));
+            Assert.That(spring.Spawn.y, Is.EqualTo(0f));
+            Assert.That(spring.Spawn.z, Is.EqualTo(73f).Within(0.001f));
+            Assert.That(spring.WorldRect, Is.EqualTo(new Rect(0f, 0f, 192f, 192f)));
+            Assert.That(spring.EffectiveWorldRect, Is.EqualTo(new Rect(0f, 0f, 192f, 192f)));
+
+            var navigation = spring.CreateNavigation();
+            var destinations = new[]
+            {
+                new Vector3(20f, 0f, 6f),          // 西南入山石道
+                new Vector3(33.25f, 0f, 24f),      // 西南山门门洞
+                new Vector3(57.5f, 0f, 93.5f),     // 练功场中庭
+                new Vector3(37.5f, 0f, 117f),      // 练功房后露台
+                new Vector3(51f, 0f, 149.75f),     // 荷池拱桥
+                new Vector3(33f, 0f, 147.75f),     // 荷亭前露台
+                new Vector3(96f, 0f, 152.25f),     // 上跨崖桥
+                new Vector3(159f, 0f, 151f),       // 主殿东前场
+                new Vector3(158.25f, 0f, 109.75f), // 钟亭前平台
+                new Vector3(108f, 0f, 77.75f),     // 下跨崖桥
+                new Vector3(145f, 0f, 54f),        // 东南工坊庭院
+            };
+            foreach (var target in destinations)
+            {
+                var path = navigation.FindPath(spring.Spawn, target);
+                Assert.That(path.Count, Is.GreaterThanOrEqualTo(2), "Path missing to " + target);
+                Assert.That(Vector3.Distance(path[path.Count - 1], target), Is.LessThan(2f), "Path did not reach " + target);
+            }
+            // 战鼓、木人桩、荷花池水面、云海悬崖、主殿铜香炉、双节主殿侧边装饰、大钟亭内与工坊木箱均应阻挡。
+            Assert.That(navigation.IsWalkable(new Vector3(42f, 0f, 94.5f)), Is.False);
+            Assert.That(navigation.IsWalkable(new Vector3(63f, 0f, 99f)), Is.False);
+            Assert.That(navigation.IsWalkable(new Vector3(62f, 0f, 150f)), Is.False);
+            Assert.That(navigation.IsWalkable(new Vector3(100f, 0f, 104.5f)), Is.False);
+            Assert.That(navigation.IsWalkable(new Vector3(147.5f, 0f, 153f)), Is.False);
+            Assert.That(navigation.IsWalkable(new Vector3(169f, 0f, 156f)), Is.False);
+            Assert.That(navigation.IsWalkable(new Vector3(168.5f, 0f, 113f)), Is.False);
+            Assert.That(navigation.IsWalkable(new Vector3(169.5f, 0f, 51f)), Is.False);
+            Assert.That(navigation.IsWalkable(new Vector3(222.5f, 0f, 58.5f)), Is.False);
+
+            foreach (var appearance in new[] { spring, midAutumn })
+            {
+                var layout = appearance.LoadTexture();
+                Assert.That(layout.width, Is.EqualTo(6144));
+                Assert.That(layout.height, Is.EqualTo(6144));
+                Assert.That(layout.mipmapCount, Is.EqualTo(1));
+                foreach (var tileId in new[] { "r01_c01", "r01_c06", "r06_c01", "r06_c06" })
+                {
+                    var tile = Resources.Load<Texture2D>(appearance.ResourceFolder + "tiles/" + tileId);
+                    Assert.That(tile, Is.Not.Null);
+                    Assert.That(tile.width, Is.EqualTo(1024));
+                    Assert.That(tile.height, Is.EqualTo(1024));
+                }
+            }
+        }
+
+        [Test]
+        public void InstalledXuanyuanTombF1SharesNavigationAcrossFestivalsAndEnablesOnlineTravel()
+        {
+            var spring = CurrentMapCatalog.Find(10u);
+            Assert.That(spring, Is.Not.Null);
+            Assert.That(spring.Key, Is.EqualTo("xuanyuan-tomb-f1"));
+            Assert.That(spring.Name, Is.EqualTo("轩辕坟一层"));
+            Assert.That(spring.Revision, Is.EqualTo("xuanyuan-tomb-f1-20261128-v001"));
+            Assert.That(spring.Appearance, Is.EqualTo("spring"));
+            Assert.That(spring.CanTravelOnline, Is.True);
+            Assert.That(CurrentMapCatalog.FindForOnline(10u), Is.SameAs(spring));
+            Assert.That(CurrentMapCatalog.FindForOnline("xuanyuan-tomb-f1"), Is.SameAs(spring));
+
+            var midAutumn = spring.ForAppearance("mid-autumn");
+            Assert.That(midAutumn, Is.Not.Null);
+            Assert.That(midAutumn.CanTravelOnline, Is.True);
+            Assert.That(spring.SharesNavigationWith(midAutumn), Is.True);
+            Assert.That(spring.ForAppearance("normal"), Is.Null);
+            Assert.That(spring.Spawn.x, Is.EqualTo(90f).Within(0.001f));
+            Assert.That(spring.Spawn.y, Is.EqualTo(0f));
+            Assert.That(spring.Spawn.z, Is.EqualTo(55f).Within(0.001f));
+            Assert.That(spring.WorldRect, Is.EqualTo(new Rect(0f, 0f, 200f, 120f)));
+            Assert.That(spring.EffectiveWorldRect, Is.EqualTo(new Rect(0f, 8.9453125f, 172.9296875f, 111.0546875f)));
+
+            var navigation = spring.CreateNavigation();
+            var destinations = new[]
+            {
+                new Vector3(71.68f, 0f, 101.25f),   // 北侧供台门廊
+                new Vector3(107.42f, 0f, 92.27f),   // 东北高台
+                new Vector3(51.56f, 0f, 71.95f),    // 左侧石阶中段
+                new Vector3(130.86f, 0f, 76.05f),   // 右侧石阶中段
+                new Vector3(137.5f, 0f, 68.83f),    // 东侧下层平台
+                new Vector3(21.88f, 0f, 56.72f),    // 西侧深坑南通道
+                new Vector3(56.64f, 0f, 37.58f),    // 西南长沟外通道
+                new Vector3(143.75f, 0f, 32.89f),   // 东南洞口通道
+            };
+            foreach (var target in destinations)
+            {
+                var path = navigation.FindPath(spring.Spawn, target);
+                Assert.That(path.Count, Is.GreaterThanOrEqualTo(2), "Path missing to " + target);
+                Assert.That(Vector3.Distance(path[path.Count - 1], target), Is.LessThan(2f), "Path did not reach " + target);
+            }
+            // 双节供台、左坑、中央巨骨、前后长沟、东南双节道具、石柱与右底填充边均应阻挡。
+            Assert.That(navigation.IsWalkable(new Vector3(51.56f, 0f, 91.48f)), Is.False);
+            Assert.That(navigation.IsWalkable(new Vector3(22.46f, 0f, 66.88f)), Is.False);
+            Assert.That(navigation.IsWalkable(new Vector3(96.88f, 0f, 67.66f)), Is.False);
+            Assert.That(navigation.IsWalkable(new Vector3(54.69f, 0f, 50.08f)), Is.False);
+            Assert.That(navigation.IsWalkable(new Vector3(119.53f, 0f, 47.73f)), Is.False);
+            Assert.That(navigation.IsWalkable(new Vector3(150f, 0f, 45.78f)), Is.False);
+            Assert.That(navigation.IsWalkable(new Vector3(146.88f, 0f, 39.53f)), Is.False);
+            Assert.That(navigation.IsWalkable(new Vector3(158.79f, 0f, 34.45f)), Is.False);
+            Assert.That(navigation.IsWalkable(new Vector3(183.59f, 0f, 61.41f)), Is.False);
+            Assert.That(navigation.IsWalkable(new Vector3(78.125f, 0f, 4.375f)), Is.False);
+
+            foreach (var appearance in new[] { spring, midAutumn })
+            {
+                var layout = appearance.LoadTexture();
+                Assert.That(layout.width, Is.EqualTo(2560));
+                Assert.That(layout.height, Is.EqualTo(1536));
+                Assert.That(layout.mipmapCount, Is.EqualTo(1));
+                foreach (var tileId in new[] { "r01_c01", "r01_c05", "r03_c01", "r03_c05" })
+                {
+                    var tile = Resources.Load<Texture2D>(appearance.ResourceFolder + "tiles/" + tileId);
+                    Assert.That(tile, Is.Not.Null);
+                    Assert.That(tile.width, Is.EqualTo(1024));
+                    Assert.That(tile.height, Is.EqualTo(1024));
+                }
+            }
+        }
+
+        [Test]
+        public void InstalledMap19002SharesNavigationAcrossFestivalsAndCoversBridgesCourtyardsAndEntries()
+        {
+            var spring = CurrentMapCatalog.Find(19002u);
+            Assert.That(spring, Is.Not.Null);
+            Assert.That(spring.Key, Is.EqualTo("map19002"));
+            Assert.That(spring.Name, Is.EqualTo("地图 19002"));
+            Assert.That(spring.Revision, Is.EqualTo("pc19002-hd8-20261128"));
+            Assert.That(spring.Appearance, Is.EqualTo("spring"));
+            Assert.That(spring.CanTravelOnline, Is.True);
+            Assert.That(CurrentMapCatalog.FindForOnline(19002u), Is.SameAs(spring));
+            Assert.That(CurrentMapCatalog.FindForOnline("map19002"), Is.SameAs(spring));
+
+            var midAutumn = spring.ForAppearance("mid-autumn");
+            Assert.That(midAutumn, Is.Not.Null);
+            Assert.That(midAutumn.CanTravelOnline, Is.True);
+            Assert.That(spring.SharesNavigationWith(midAutumn), Is.True);
+            Assert.That(spring.ForAppearance("normal"), Is.Null);
+            Assert.That(spring.Spawn.x, Is.EqualTo(177.5f).Within(0.001f));
+            Assert.That(spring.Spawn.y, Is.EqualTo(0f));
+            Assert.That(spring.Spawn.z, Is.EqualTo(117.5f).Within(0.001f));
+            Assert.That(spring.WorldRect, Is.EqualTo(new Rect(0f, 0f, 280f, 200f)));
+            Assert.That(spring.EffectiveWorldRect, Is.EqualTo(new Rect(0f, 12.5f, 265.625f, 187.5f)));
+
+            var navigation = spring.CreateNavigation();
+            var destinations = new[]
+            {
+                new Vector3(175.78f, 0f, 150f),          // 望星阁圆台
+                new Vector3(201.56f, 0f, 150.78f),       // 望星阁石阶
+                new Vector3(259.375f, 0f, 123.4375f),    // 东侧大道末端
+                new Vector3(129.6875f, 0f, 116.015625f), // 中央石拱桥
+                new Vector3(75.78125f, 0f, 176.171875f), // 西北山门上院
+                new Vector3(40.625f, 0f, 120.3125f),     // 西岸商街中庭
+                new Vector3(46.09375f, 0f, 95.3125f),    // 月洞门门洞
+                new Vector3(60.15625f, 0f, 61.71875f),   // 西南木桥
+                new Vector3(134.375f, 0f, 21.875f),      // 南侧主入口大道
+                new Vector3(209.375f, 0f, 67.96875f),    // 东南作坊圆庭
+            };
+            foreach (var target in destinations)
+            {
+                var path = navigation.FindPath(spring.Spawn, target);
+                Assert.That(path.Count, Is.GreaterThanOrEqualTo(2), "Path missing to " + target);
+                Assert.That(Vector3.Distance(path[path.Count - 1], target), Is.LessThan(2f), "Path did not reach " + target);
+            }
+            // 望星阁本体、太湖石花坛、莲池水面、瀑布深潭、水井及右/底填充边均应阻挡。
+            Assert.That(navigation.IsWalkable(new Vector3(210.9375f, 0f, 170.3125f)), Is.False);
+            Assert.That(navigation.IsWalkable(new Vector3(219.53125f, 0f, 134.375f)), Is.False);
+            Assert.That(navigation.IsWalkable(new Vector3(117.1875f, 0f, 78.90625f)), Is.False);
+            Assert.That(navigation.IsWalkable(new Vector3(37.5f, 0f, 37.890625f)), Is.False);
+            Assert.That(navigation.IsWalkable(new Vector3(232.421875f, 0f, 57.8125f)), Is.False);
+            Assert.That(navigation.IsWalkable(new Vector3(273.4375f, 0f, 106.25f)), Is.False);
+            Assert.That(navigation.IsWalkable(new Vector3(132.8125f, 0f, 5.46875f)), Is.False);
+
+            foreach (var appearance in new[] { spring, midAutumn })
+            {
+                var layout = appearance.LoadTexture();
+                Assert.That(layout.width, Is.EqualTo(3584));
+                Assert.That(layout.height, Is.EqualTo(2560));
+                Assert.That(layout.mipmapCount, Is.EqualTo(1));
+                foreach (var tileId in new[] { "r01_c01", "r01_c07", "r05_c01", "r05_c07" })
+                {
+                    var tile = Resources.Load<Texture2D>(appearance.ResourceFolder + "tiles/" + tileId);
+                    Assert.That(tile, Is.Not.Null);
+                    Assert.That(tile.width, Is.EqualTo(1024));
+                    Assert.That(tile.height, Is.EqualTo(1024));
+                }
+            }
+        }
+
+        [Test]
+        public void InstalledMap08100SharesNavigationAcrossFestivalsAndCoversStairsChambersAndPortals()
+        {
+            var spring = CurrentMapCatalog.Find(8100u);
+            Assert.That(spring, Is.Not.Null);
+            Assert.That(spring.Key, Is.EqualTo("map08100"));
+            Assert.That(spring.Name, Is.EqualTo("地图 08100"));
+            Assert.That(spring.Revision, Is.EqualTo("pc08100-hd8-20261128"));
+            Assert.That(spring.Appearance, Is.EqualTo("spring"));
+            Assert.That(spring.CanTravelOnline, Is.True);
+            Assert.That(CurrentMapCatalog.FindForOnline(8100u), Is.SameAs(spring));
+            Assert.That(CurrentMapCatalog.FindForOnline("map08100"), Is.SameAs(spring));
+
+            var midAutumn = spring.ForAppearance("mid-autumn");
+            Assert.That(midAutumn, Is.Not.Null);
+            Assert.That(midAutumn.CanTravelOnline, Is.True);
+            Assert.That(spring.SharesNavigationWith(midAutumn), Is.True);
+            Assert.That(spring.ForAppearance("normal"), Is.Null);
+            Assert.That(spring.Spawn.x, Is.EqualTo(102.5f).Within(0.001f));
+            Assert.That(spring.Spawn.y, Is.EqualTo(0f));
+            Assert.That(spring.Spawn.z, Is.EqualTo(47.5f).Within(0.001f));
+            Assert.That(spring.WorldRect, Is.EqualTo(new Rect(0f, 0f, 200f, 120f)));
+            Assert.That(spring.EffectiveWorldRect, Is.EqualTo(new Rect(13.3984375f, 4.453125f, 173.1640625f, 111.1328125f)));
+
+            var navigation = spring.CreateNavigation();
+            var destinations = new[]
+            {
+                new Vector3(85f, 0f, 98.125f),       // 北洞口门廊
+                new Vector3(65f, 0f, 85.625f),       // 北殿西翼
+                new Vector3(120f, 0f, 87.5f),        // 东北供台前
+                new Vector3(65f, 0f, 67.5f),         // 左侧宽石阶中段
+                new Vector3(145f, 0f, 72.5f),        // 右侧石阶中段
+                new Vector3(35f, 0f, 52.5f),         // 西侧弯道
+                new Vector3(72.5f, 0f, 33.125f),     // 西南外道中段
+                new Vector3(110f, 0f, 20f),          // 南侧路口
+                new Vector3(145f, 0f, 32.5f),        // 东南大厅中央
+                new Vector3(170f, 0f, 33.75f),       // 东南洞口前
+            };
+            foreach (var target in destinations)
+            {
+                var path = navigation.FindPath(spring.Spawn, target);
+                Assert.That(path.Count, Is.GreaterThanOrEqualTo(2), "Path missing to " + target);
+                Assert.That(Vector3.Distance(path[path.Count - 1], target), Is.LessThan(2f), "Path did not reach " + target);
+            }
+            // 左右石台、双节供台并集、中央石雕、西小坑、左右长沟、洞口灯笼与四向留边均应阻挡。
+            Assert.That(navigation.IsWalkable(new Vector3(78.75f, 0f, 93.125f)), Is.False);
+            Assert.That(navigation.IsWalkable(new Vector3(93.125f, 0f, 97.5f)), Is.False);
+            Assert.That(navigation.IsWalkable(new Vector3(118.75f, 0f, 95f)), Is.False);
+            Assert.That(navigation.IsWalkable(new Vector3(116.25f, 0f, 96.25f)), Is.False);
+            Assert.That(navigation.IsWalkable(new Vector3(130.625f, 0f, 92.5f)), Is.False);
+            Assert.That(navigation.IsWalkable(new Vector3(110f, 0f, 63.125f)), Is.False);
+            Assert.That(navigation.IsWalkable(new Vector3(37.5f, 0f, 61.875f)), Is.False);
+            Assert.That(navigation.IsWalkable(new Vector3(80f, 0f, 42.5f)), Is.False);
+            Assert.That(navigation.IsWalkable(new Vector3(135f, 0f, 45f)), Is.False);
+            Assert.That(navigation.IsWalkable(new Vector3(172.5f, 0f, 30.625f)), Is.False);
+            Assert.That(navigation.IsWalkable(new Vector3(7.5f, 0f, 60f)), Is.False);
+            Assert.That(navigation.IsWalkable(new Vector3(192.5f, 0f, 60f)), Is.False);
+            Assert.That(navigation.IsWalkable(new Vector3(100f, 0f, 118.125f)), Is.False);
+            Assert.That(navigation.IsWalkable(new Vector3(100f, 0f, 1.875f)), Is.False);
+
+            foreach (var appearance in new[] { spring, midAutumn })
+            {
+                var layout = appearance.LoadTexture();
+                Assert.That(layout.width, Is.EqualTo(2560));
+                Assert.That(layout.height, Is.EqualTo(1536));
+                Assert.That(layout.mipmapCount, Is.EqualTo(1));
+                foreach (var tileId in new[] { "r01_c01", "r01_c05", "r03_c01", "r03_c05" })
+                {
+                    var tile = Resources.Load<Texture2D>(appearance.ResourceFolder + "tiles/" + tileId);
+                    Assert.That(tile, Is.Not.Null);
+                    Assert.That(tile.width, Is.EqualTo(1024));
+                    Assert.That(tile.height, Is.EqualTo(1024));
+                }
+            }
+        }
+
+        [Test]
+        public void InstalledMap10100SharesNavigationAcrossFestivalsAndPreservesAlpha()
+        {
+            var spring = CurrentMapCatalog.Find(10100u);
+            Assert.That(spring, Is.Not.Null);
+            Assert.That(spring.Key, Is.EqualTo("map10100"));
+            Assert.That(spring.Name, Is.EqualTo("地图 10100"));
+            Assert.That(spring.Revision, Is.EqualTo("pc10100-hd8-20261128"));
+            Assert.That(spring.Appearance, Is.EqualTo("spring"));
+            Assert.That(spring.CanTravelOnline, Is.True);
+            Assert.That(CurrentMapCatalog.FindForOnline(10100u), Is.SameAs(spring));
+            Assert.That(CurrentMapCatalog.FindForOnline("map10100"), Is.SameAs(spring));
+
+            var midAutumn = spring.ForAppearance("mid-autumn");
+            Assert.That(midAutumn, Is.Not.Null);
+            Assert.That(midAutumn.CanTravelOnline, Is.True);
+            Assert.That(spring.SharesNavigationWith(midAutumn), Is.True);
+            Assert.That(spring.ForAppearance("normal"), Is.Null);
+            Assert.That(spring.Spawn.x, Is.EqualTo(113.75f).Within(0.001f));
+            Assert.That(spring.Spawn.y, Is.EqualTo(0f));
+            Assert.That(spring.Spawn.z, Is.EqualTo(83.75f).Within(0.001f));
+            Assert.That(spring.WorldRect, Is.EqualTo(new Rect(0f, 0f, 200f, 120f)));
+            Assert.That(spring.EffectiveWorldRect, Is.EqualTo(new Rect(0f, 15.234375f, 183.3203125f, 104.765625f)));
+
+            var navigation = spring.CreateNavigation();
+            var destinations = new[]
+            {
+                new Vector3(34.25f, 0f, 36.25f),    // 左下阶梯北侧平台
+                new Vector3(33.25f, 0f, 30.25f),    // 左下阶梯南侧平台
+                new Vector3(7.25f, 0f, 52.25f),     // 西端外弯
+                new Vector3(43.25f, 0f, 45.25f),    // 西南鞭炮下方通道
+                new Vector3(56.25f, 0f, 64.25f),    // 西侧主岔口
+                new Vector3(97.75f, 0f, 106.25f),   // 北端山顶主弯
+                new Vector3(146.75f, 0f, 69.25f),   // 东侧折返北端
+                new Vector3(148.75f, 0f, 58.75f),   // 东侧折返弯头
+                new Vector3(82.25f, 0f, 26.75f),    // 南端底部大弯
+                new Vector3(175.25f, 0f, 80.25f),   // 东端石门洞口内廊
+            };
+            foreach (var target in destinations)
+            {
+                var path = navigation.FindPath(spring.Spawn, target);
+                Assert.That(path.Count, Is.GreaterThanOrEqualTo(2), "Path missing to " + target);
+                Assert.That(Vector3.Distance(path[path.Count - 1], target), Is.LessThan(2f), "Path did not reach " + target);
+            }
+            // 下沉阶梯、西谷尖峰、深谷裂隙、春节地面鞭炮/福垫、石门双柱与右/底透明补边均应阻挡。
+            Assert.That(navigation.IsWalkable(new Vector3(34.25f, 0f, 33.25f)), Is.False);
+            Assert.That(navigation.IsWalkable(new Vector3(44.25f, 0f, 64.25f)), Is.False);
+            Assert.That(navigation.IsWalkable(new Vector3(80.25f, 0f, 83.75f)), Is.False);
+            Assert.That(navigation.IsWalkable(new Vector3(78.25f, 0f, 38.75f)), Is.False);
+            Assert.That(navigation.IsWalkable(new Vector3(46.25f, 0f, 32.75f)), Is.False);
+            Assert.That(navigation.IsWalkable(new Vector3(42.75f, 0f, 47.25f)), Is.False);
+            Assert.That(navigation.IsWalkable(new Vector3(96.25f, 0f, 80.25f)), Is.False);
+            Assert.That(navigation.IsWalkable(new Vector3(116.75f, 0f, 50.75f)), Is.False);
+            Assert.That(navigation.IsWalkable(new Vector3(171.25f, 0f, 82.75f)), Is.False);
+            Assert.That(navigation.IsWalkable(new Vector3(179.75f, 0f, 80.25f)), Is.False);
+            Assert.That(navigation.IsWalkable(new Vector3(191.25f, 0f, 74.75f)), Is.False);
+            Assert.That(navigation.IsWalkable(new Vector3(90.25f, 0f, 7.75f)), Is.False);
+
+            foreach (var appearance in new[] { spring, midAutumn })
+            {
+                var layout = appearance.LoadTexture();
+                Assert.That(layout.width, Is.EqualTo(2560));
+                Assert.That(layout.height, Is.EqualTo(1536));
+                Assert.That(layout.mipmapCount, Is.EqualTo(1));
+                Assert.That(layout.format, Is.EqualTo(TextureFormat.RGBA32));
+                foreach (var tileId in new[] { "r01_c01", "r01_c05", "r03_c01", "r03_c05" })
+                {
+                    var tile = Resources.Load<Texture2D>(appearance.ResourceFolder + "tiles/" + tileId);
+                    Assert.That(tile, Is.Not.Null);
+                    Assert.That(tile.width, Is.EqualTo(1024));
+                    Assert.That(tile.height, Is.EqualTo(1024));
+                    Assert.That(tile.format, Is.EqualTo(TextureFormat.RGBA32));
+                }
+            }
+        }
+
+        [Test]
         public void InstalledWaterwheelCourtyardSharesNavigationAcrossFestivalsAndCoversBridgeStairsAndRoads()
         {
             var spring = CurrentMapCatalog.Find(20000u);
@@ -432,14 +795,14 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
             Assert.That(spring.Name, Is.EqualTo("地图 19003"));
             Assert.That(spring.Revision, Is.EqualTo("pc19003-hd8-20261128"));
             Assert.That(spring.Appearance, Is.EqualTo("spring"));
-            Assert.That(spring.CanTravelOnline, Is.False);
+            Assert.That(spring.CanTravelOnline, Is.True);
             Assert.That(CurrentMapCatalog.Find("map19003"), Is.SameAs(spring));
-            Assert.That(CurrentMapCatalog.FindForOnline(19003u), Is.Null);
-            Assert.That(CurrentMapCatalog.FindForOnline("map19003"), Is.Null);
+            Assert.That(CurrentMapCatalog.FindForOnline(19003u), Is.SameAs(spring));
+            Assert.That(CurrentMapCatalog.FindForOnline("map19003"), Is.SameAs(spring));
 
             var midAutumn = spring.ForAppearance("mid-autumn");
             Assert.That(midAutumn, Is.Not.Null);
-            Assert.That(midAutumn.CanTravelOnline, Is.False);
+            Assert.That(midAutumn.CanTravelOnline, Is.True);
             Assert.That(spring.SharesNavigationWith(midAutumn), Is.True);
             Assert.That(spring.ForAppearance("normal"), Is.Null);
             Assert.That(spring.Spawn, Is.EqualTo(new Vector3(125f, 0f, 51.25f)));
@@ -510,6 +873,60 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
                     Assert.That(tile.mipmapCount, Is.EqualTo(1));
                 }
             }
+        }
+
+        [Test]
+        public void InstalledGuidengMarketSharesNavigationAcrossFestivalsAndCoversBridgeStreetsAndAlley()
+        {
+            var spring = CurrentMapCatalog.Find(9u);
+            Assert.That(spring, Is.Not.Null);
+            Assert.That(spring.Key, Is.EqualTo("guideng-market"));
+            Assert.That(spring.Name, Is.EqualTo("桂灯集"));
+            Assert.That(spring.Revision, Is.EqualTo("guideng-market-20261128-v001"));
+            Assert.That(spring.Appearance, Is.EqualTo("spring"));
+            Assert.That(spring.CanTravelOnline, Is.True);
+            Assert.That(CurrentMapCatalog.Find("guideng-market"), Is.SameAs(spring));
+            Assert.That(CurrentMapCatalog.FindForOnline(9u), Is.SameAs(spring));
+            Assert.That(CurrentMapCatalog.FindForOnline("guideng-market"), Is.SameAs(spring));
+
+            var midAutumn = spring.ForAppearance("mid-autumn");
+            Assert.That(midAutumn, Is.Not.Null);
+            Assert.That(midAutumn.CanTravelOnline, Is.True);
+            Assert.That(spring.SharesNavigationWith(midAutumn), Is.True);
+            Assert.That(spring.ForAppearance("normal"), Is.Null);
+            Assert.That(spring.Spawn, Is.EqualTo(new Vector3(85.15625f, 0f, 62.96875f)));
+            Assert.That(spring.WorldRect, Is.EqualTo(new Rect(0f, 0f, 160f, 120f)));
+            Assert.That(spring.EffectiveWorldRect, Is.EqualTo(new Rect(0f, 13.3203125f, 160f, 106.6796875f)));
+
+            var navigation = spring.CreateNavigation();
+            var destinations = new[]
+            {
+                new Vector3(10.3515625f, 0f, 24.8828125f), // 西南石桥桥面
+                new Vector3(57.03125f, 0f, 54.9609375f),   // 丝绸铺门前
+                new Vector3(84.765625f, 0f, 98.90625f),    // 北巷民居庭院
+                new Vector3(115.625f, 0f, 73.7109375f),    // 茶楼门前街道
+                new Vector3(150.0f, 0f, 102.03125f),       // 东北木牌坊入口
+                new Vector3(71.09375f, 0f, 18.828125f),    // 陶铺南街
+                new Vector3(127.34375f, 0f, 32.890625f),   // 糕点铺南侧广场
+            };
+            foreach (var target in destinations)
+            {
+                var path = navigation.FindPath(spring.Spawn, target);
+                Assert.That(path.Count, Is.GreaterThanOrEqualTo(2), "Path missing to " + target);
+                Assert.That(Vector3.Distance(path[path.Count - 1], target), Is.LessThan(1.5f), "Path did not reach " + target);
+            }
+
+            var blocked = new[]
+            {
+                new Vector3(111.71875f, 0f, 41.484375f),   // 糕点铺门前木推车
+                new Vector3(111.71875f, 0f, 86.40625f),    // 茶楼双节装饰内部
+                new Vector3(125.0f, 0f, 46.5625f),         // 糕点铺柜台双节编辑区
+                new Vector3(17.96875f, 0f, 26.25f),        // 西南石桥东南护栏
+                new Vector3(87.5f, 0f, 84.0625f),          // 中央桂花树干
+                new Vector3(80.0f, 0f, 6.71875f),          // 底部 341px 填充区
+            };
+            foreach (var point in blocked)
+                Assert.That(navigation.IsWalkable(point), Is.False, "Expected blocked: " + point);
         }
 
         [Test]
@@ -641,26 +1058,36 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
         }
 
         [Test]
-        public void YuexiBayKeepsNarrowDockMovementWhenPublishedForOnlineTravel()
+        public void YuexiBayUsesStandardOnlineNavigationAcrossNorthDock()
         {
             var catalog = JsonUtility.FromJson<MapDeliveryCatalog>(Resources.Load<TextAsset>(MapDeliveryContract.CatalogPath).text);
             var registration = Array.Find(catalog.maps, entry => entry.sceneId == 3 && entry.revision == "yuexi-bay-20261115");
             Assert.That(registration, Is.Not.Null);
-            var from = new Vector3(59.1f, 0f, 44.375f);
-            var to = new Vector3(59.4f, 0f, 44.375f);
+            var from = new Vector3(262.5f, 0f, 197.5f);
+            var to = new Vector3(263.75f, 0f, 197.5f);
 
             registration.clientOnly = true;
             CurrentMapCatalog.ApplyDeliveries(catalog);
             var installed = CurrentMapCatalog.Find(3u);
-            Assert.That(installed.CreateNavigation().IsSegmentWalkable(from, to), Is.True);
-            var oldClearance = new TianyongNavigationGrid(.5f, installed.IsWalkable, installed.WorldRect, installed.EffectiveWorldRect);
-            Assert.That(oldClearance.IsSegmentWalkable(from, to), Is.False);
+            var installedNav = installed.CreateNavigation();
+            Assert.That(installedNav.PreciseNetworkMovement, Is.False);
+            Assert.That(installedNav.IsSegmentWalkable(from, to), Is.True);
 
             registration.clientOnly = false;
             CurrentMapCatalog.ApplyDeliveries(catalog);
             var online = CurrentMapCatalog.FindForOnline(3u);
-            Assert.That(online.CreateNavigation().IsSegmentWalkable(from, to), Is.True);
+            var onlineNav = online.CreateNavigation();
+            Assert.That(onlineNav.PreciseNetworkMovement, Is.False);
+            Assert.That(onlineNav.IsSegmentWalkable(from, to), Is.True);
             Assert.That(FestivalMapLocalTestPolicy.IsYuexiBayTarget(online, "spring"), Is.False);
+
+            // Narrow 1-cell corridors still require preciseNetworkMovement to bypass clearance inflation.
+            var narrowBounds = new Rect(0f, 0f, 4f, 4f);
+            bool NarrowWalkable(Vector3 p) => p.x >= 0f && p.x < 4f && p.z >= 1f && p.z < 1.5f;
+            var narrowFrom = new Vector3(0.5f, 0f, 1.25f);
+            var narrowTo = new Vector3(3.5f, 0f, 1.25f);
+            Assert.That(new TianyongNavigationGrid(0.5f, NarrowWalkable, narrowBounds, narrowBounds, false).IsSegmentWalkable(narrowFrom, narrowTo), Is.False);
+            Assert.That(new TianyongNavigationGrid(0.5f, NarrowWalkable, narrowBounds, narrowBounds, true).IsSegmentWalkable(narrowFrom, narrowTo), Is.True);
         }
 
         [Test]

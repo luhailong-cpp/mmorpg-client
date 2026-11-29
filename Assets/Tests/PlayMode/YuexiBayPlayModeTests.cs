@@ -18,17 +18,17 @@ namespace MmorpgClient.Tests.PlayMode
     {
         private const string ScenePath = "Assets/Scenes/World/YuexiBay.unity";
         private const string Revision = "yuexi-bay-20261115";
-        private static readonly Vector3 Spawn = new(20.19375f, 0, 36.73125f);
-        private static readonly Vector3 NorthDock = new(59.34375f, 0, 44.4375f);
-        private static readonly Vector3 SouthDock = new(48.15f, 0, 21.88125f);
-        private static readonly Vector3 NorthRoad = new(3.825f, 0, 67.275f);
+        private static readonly Vector3 Spawn = new(89.75f, 0, 163.25f);
+        private static readonly Vector3 NorthDock = new(263.75f, 0, 197.5f);
+        private static readonly Vector3 SouthDock = new(214f, 0, 97.25f);
+        private static readonly Vector3 NorthRoad = new(17f, 0, 299f);
         private static readonly (string Label, Vector3 Feet)[] Blocked =
         {
-            ("海水", new Vector3(75.9375f, 0, 40.275f)),
-            ("盐池", new Vector3(14.625f, 0, 17.2125f)),
-            ("北码头船身", new Vector3(64.40625f, 0, 42.91875f)),
-            ("春节台", new Vector3(29.8125f, 0, 55.06875f)),
-            ("中秋花灯", new Vector3(38.30625f, 0, 19.2375f)),
+            ("海水", new Vector3(337.5f, 0, 179f)),
+            ("盐池", new Vector3(65f, 0, 76.5f)),
+            ("北码头船身", new Vector3(286.25f, 0, 190.75f)),
+            ("春节台", new Vector3(132.5f, 0, 244.75f)),
+            ("中秋花灯", new Vector3(170.25f, 0, 85.5f)),
         };
 
         [UnityTest]
@@ -113,8 +113,8 @@ namespace MmorpgClient.Tests.PlayMode
         private static IEnumerator WalkToDock(TianyongPlayerController controller, Vector3 target, string label)
         {
             Assert.That(controller.SetDestination(target), Is.True, $"{label}没有接受路径。");
-            float realDeadline = Time.realtimeSinceStartup + 15f;
-            float gameDeadline = Time.time + 15f;
+            float realDeadline = Time.realtimeSinceStartup + 25f;
+            float gameDeadline = Time.time + 25f;
             do
             {
                 yield return null;
