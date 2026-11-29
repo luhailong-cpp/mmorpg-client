@@ -1,0 +1,187 @@
+{
+  "schemaVersion": 2,
+  "deliveryStatus": "formal_runtime_tiles",
+  "hasAlpha": false,
+  "key": "xuanchao-marsh",
+  "sceneId": 13,
+  "revision": "xuanchao-marsh-20261128-v001",
+  "appearance": "mid-autumn",
+  "resourceRoot": "World/QdaoMaps20261102/xuanchao-marsh/xuanchao-marsh-20261128-v001/mid-autumn/02ed4d365af0f8213b92d8394e547222078653e9aa145db4465d5d241cd01f5a/",
+  "layoutSha256": "02ed4d365af0f8213b92d8394e547222078653e9aa145db4465d5d241cd01f5a",
+  "columns": 4,
+  "rows": 4,
+  "tilePixels": 1024,
+  "worldRect": {
+    "x": 0.0,
+    "y": 0.0,
+    "width": 300.0,
+    "height": 300.0
+  },
+  "effectiveWorldRect": {
+    "x": 0.0,
+    "y": 0.0,
+    "width": 300.0,
+    "height": 300.0
+  },
+  "imageRect": {
+    "x": 0.0,
+    "y": 0.0,
+    "width": 4096.0,
+    "height": 4096.0
+  },
+  "referenceWidth": 4096,
+  "referenceHeight": 4096,
+  "sourceImageCommit": "58db7b31bc25b70175908dbb70132a0578998e34",
+  "sourceMasterPath": "designs/world-expansion-20261027/hd36-production-20261027/xuanchao-marsh/scene-v014-festivals-20261128-v001/midautumn/whole.png",
+  "sourceMasterSha256": "af43bb8eaa0d24b013e80d56ad853d9643041c91bfc3f38048b1cef85d457bb8",
+  "edgePadding": "none-full-4096x4096",
+  "deliveredTileCount": 16,
+  "deliveredImageBytes": 37234773,
+  "navigationPlanSha256": "9ce0c6385ce9999749318c0fed3228c0340afecc41ab3bcb37edd8faacaf40a8",
+  "tiles": [
+    {
+      "row": 1,
+      "column": 1,
+      "resourcePath": "World/QdaoMaps20261102/xuanchao-marsh/xuanchao-marsh-20261128-v001/mid-autumn/02ed4d365af0f8213b92d8394e547222078653e9aa145db4465d5d241cd01f5a/tiles/r01_c01",
+      "sha256": "22d1d01046ca5ae2cef918639c4e1b3ff4cb72d01cf9701896c563078254532f",
+      "bytes": 2623367,
+      "nativeSha256": "af43bb8eaa0d24b013e80d56ad853d9643041c91bfc3f38048b1cef85d457bb8",
+      "nativePixels": 1024
+    },
+    {
+      "row": 1,
+      "column": 2,
+      "resourcePath": "World/QdaoMaps20261102/xuanchao-marsh/xuanchao-marsh-20261128-v001/mid-autumn/02ed4d365af0f8213b92d8394e547222078653e9aa145db4465d5d241cd01f5a/tiles/r01_c02",
+      "sha256": "36f7bca3237b1264f4d860af656c6c76cca9649c6bd2023899d1fa3683e5256a",
+      "bytes": 2582422,
+      "nativeSha256": "af43bb8eaa0d24b013e80d56ad853d9643041c91bfc3f38048b1cef85d457bb8",
+      "nativePixels": 1024
+    },
+    {
+      "row": 1,
+      "column": 3,
+      "resourcePath": "World/QdaoMaps20261102/xuanchao-marsh/xuanchao-marsh-20261128-v001/mid-autumn/02ed4d365af0f8213b92d8394e547222078653e9aa145db4465d5d241cd01f5a/tiles/r01_c03",
+      "sha256": "3c9fbcccf8d1e716df308d50cda3eb8e8628970acf63cb043c1b60fe68181c90",
+      "bytes": 2460110,
+      "nativeSha256": "af43bb8eaa0d24b013e80d56ad853d9643041c91bfc3f38048b1cef85d457bb8",
+      "nativePixels": 1024
+    },
+    {
+      "row": 1,
+      "column": 4,
+      "resourcePath": "World/QdaoMaps20261102/xuanchao-marsh/xuanchao-marsh-20261128-v001/mid-autumn/02ed4d365af0f8213b92d8394e547222078653e9aa145db4465d5d241cd01f5a/tiles/r01_c04",
+      "sha256": "80866ec68732c613313fcdb64f37276ccf12e82b8669d8b6fcc9e8eb7ceb14d9",
+      "bytes": 2208315,
+      "nativeSha256": "af43bb8eaa0d24b013e80d56ad853d9643041c91bfc3f38048b1cef85d457bb8",
+      "nativePixels": 1024
+    },
+    {
+      "row": 2,
+      "column": 1,
+      "resourcePath": "World/QdaoMaps20261102/xuanchao-marsh/xuanchao-marsh-20261128-v001/mid-autumn/02ed4d365af0f8213b92d8394e547222078653e9aa145db4465d5d241cd01f5a/tiles/r02_c01",
+      "sha256": "21d05be13c3ea29e2feda56fbd13881051c535532199fd8d0cf15e2745e8849a",
+      "bytes": 2561320,
+      "nativeSha256": "af43bb8eaa0d24b013e80d56ad853d9643041c91bfc3f38048b1cef85d457bb8",
+      "nativePixels": 1024
+    },
+    {
+      "row": 2,
+      "column": 2,
+      "resourcePath": "World/QdaoMaps20261102/xuanchao-marsh/xuanchao-marsh-20261128-v001/mid-autumn/02ed4d365af0f8213b92d8394e547222078653e9aa145db4465d5d241cd01f5a/tiles/r02_c02",
+      "sha256": "b3917287ec3eab7311511533caea232891e2c76c2e1f8145dea16bdc35a1eb82",
+      "bytes": 2369085,
+      "nativeSha256": "af43bb8eaa0d24b013e80d56ad853d9643041c91bfc3f38048b1cef85d457bb8",
+      "nativePixels": 1024
+    },
+    {
+      "row": 2,
+      "column": 3,
+      "resourcePath": "World/QdaoMaps20261102/xuanchao-marsh/xuanchao-marsh-20261128-v001/mid-autumn/02ed4d365af0f8213b92d8394e547222078653e9aa145db4465d5d241cd01f5a/tiles/r02_c03",
+      "sha256": "c87ac49d4dda49d725cc2ee405ac8c63cb4788427c897122ceadf5b1ebd14f91",
+      "bytes": 2556904,
+      "nativeSha256": "af43bb8eaa0d24b013e80d56ad853d9643041c91bfc3f38048b1cef85d457bb8",
+      "nativePixels": 1024
+    },
+    {
+      "row": 2,
+      "column": 4,
+      "resourcePath": "World/QdaoMaps20261102/xuanchao-marsh/xuanchao-marsh-20261128-v001/mid-autumn/02ed4d365af0f8213b92d8394e547222078653e9aa145db4465d5d241cd01f5a/tiles/r02_c04",
+      "sha256": "abe021619c26c10745a36df0210d97a75e6718e44c45270e5addee9088716705",
+      "bytes": 2440685,
+      "nativeSha256": "af43bb8eaa0d24b013e80d56ad853d9643041c91bfc3f38048b1cef85d457bb8",
+      "nativePixels": 1024
+    },
+    {
+      "row": 3,
+      "column": 1,
+      "resourcePath": "World/QdaoMaps20261102/xuanchao-marsh/xuanchao-marsh-20261128-v001/mid-autumn/02ed4d365af0f8213b92d8394e547222078653e9aa145db4465d5d241cd01f5a/tiles/r03_c01",
+      "sha256": "071e5515e6388a28fffab0634c6ad3df6f4b2e0ac3aa2686e8a6bae8d4e03ea4",
+      "bytes": 2397685,
+      "nativeSha256": "af43bb8eaa0d24b013e80d56ad853d9643041c91bfc3f38048b1cef85d457bb8",
+      "nativePixels": 1024
+    },
+    {
+      "row": 3,
+      "column": 2,
+      "resourcePath": "World/QdaoMaps20261102/xuanchao-marsh/xuanchao-marsh-20261128-v001/mid-autumn/02ed4d365af0f8213b92d8394e547222078653e9aa145db4465d5d241cd01f5a/tiles/r03_c02",
+      "sha256": "907c5f44a9264c6c4ddc767e4720b8304f3b3754e0a085ebe21a1b0b11ed0d75",
+      "bytes": 2584022,
+      "nativeSha256": "af43bb8eaa0d24b013e80d56ad853d9643041c91bfc3f38048b1cef85d457bb8",
+      "nativePixels": 1024
+    },
+    {
+      "row": 3,
+      "column": 3,
+      "resourcePath": "World/QdaoMaps20261102/xuanchao-marsh/xuanchao-marsh-20261128-v001/mid-autumn/02ed4d365af0f8213b92d8394e547222078653e9aa145db4465d5d241cd01f5a/tiles/r03_c03",
+      "sha256": "98905858983646592f91cf268fa6f01c925777db57ac473e51a3c4dcba06bb67",
+      "bytes": 2017239,
+      "nativeSha256": "af43bb8eaa0d24b013e80d56ad853d9643041c91bfc3f38048b1cef85d457bb8",
+      "nativePixels": 1024
+    },
+    {
+      "row": 3,
+      "column": 4,
+      "resourcePath": "World/QdaoMaps20261102/xuanchao-marsh/xuanchao-marsh-20261128-v001/mid-autumn/02ed4d365af0f8213b92d8394e547222078653e9aa145db4465d5d241cd01f5a/tiles/r03_c04",
+      "sha256": "bf1ac1c05f2d6e1f1905fce36951b428763287087a048e44dd7eb994c5cadf84",
+      "bytes": 1712774,
+      "nativeSha256": "af43bb8eaa0d24b013e80d56ad853d9643041c91bfc3f38048b1cef85d457bb8",
+      "nativePixels": 1024
+    },
+    {
+      "row": 4,
+      "column": 1,
+      "resourcePath": "World/QdaoMaps20261102/xuanchao-marsh/xuanchao-marsh-20261128-v001/mid-autumn/02ed4d365af0f8213b92d8394e547222078653e9aa145db4465d5d241cd01f5a/tiles/r04_c01",
+      "sha256": "8fedeec05de41758acd0622e94a4110881b2a2f744f2678912659ae1944c48fc",
+      "bytes": 2563537,
+      "nativeSha256": "af43bb8eaa0d24b013e80d56ad853d9643041c91bfc3f38048b1cef85d457bb8",
+      "nativePixels": 1024
+    },
+    {
+      "row": 4,
+      "column": 2,
+      "resourcePath": "World/QdaoMaps20261102/xuanchao-marsh/xuanchao-marsh-20261128-v001/mid-autumn/02ed4d365af0f8213b92d8394e547222078653e9aa145db4465d5d241cd01f5a/tiles/r04_c02",
+      "sha256": "ea71a63fffdbfc62d3c764493c4a19aee398f500bd56cf55971b7d48bc7f8b18",
+      "bytes": 2282202,
+      "nativeSha256": "af43bb8eaa0d24b013e80d56ad853d9643041c91bfc3f38048b1cef85d457bb8",
+      "nativePixels": 1024
+    },
+    {
+      "row": 4,
+      "column": 3,
+      "resourcePath": "World/QdaoMaps20261102/xuanchao-marsh/xuanchao-marsh-20261128-v001/mid-autumn/02ed4d365af0f8213b92d8394e547222078653e9aa145db4465d5d241cd01f5a/tiles/r04_c03",
+      "sha256": "c7218fcfad255ed064b5f72e9e997e6c75c4b1c92fb668b6121ee79fd5ce8769",
+      "bytes": 1944294,
+      "nativeSha256": "af43bb8eaa0d24b013e80d56ad853d9643041c91bfc3f38048b1cef85d457bb8",
+      "nativePixels": 1024
+    },
+    {
+      "row": 4,
+      "column": 4,
+      "resourcePath": "World/QdaoMaps20261102/xuanchao-marsh/xuanchao-marsh-20261128-v001/mid-autumn/02ed4d365af0f8213b92d8394e547222078653e9aa145db4465d5d241cd01f5a/tiles/r04_c04",
+      "sha256": "8dfd655fa8cea6765b66d96cc66b35a4cdb94ebc0a0f40dd9d2ddf3c16d36ad6",
+      "bytes": 1930812,
+      "nativeSha256": "af43bb8eaa0d24b013e80d56ad853d9643041c91bfc3f38048b1cef85d457bb8",
+      "nativePixels": 1024
+    }
+  ]
+}

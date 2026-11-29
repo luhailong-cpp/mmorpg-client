@@ -534,6 +534,116 @@
           "artStatus": "formal_art_delivery"
         }
       ]
+    },
+    {
+      "key": "xuanyuan-tomb-f2",
+      "sceneId": 11,
+      "name": "轩辕坟二层",
+      "revision": "xuanyuan-tomb-f2-20261128-v001",
+      "clientOnly": false,
+      "defaultAppearance": "spring",
+      "appearances": [
+        {
+          "id": "spring",
+          "resourceRoot": "World/QdaoMaps20261102/xuanyuan-tomb-f2/xuanyuan-tomb-f2-20261128-v001/spring/a03ee5c4f900c7c6cc744c8e635296ba0076e5b52fcaac9e594efdbf0fd97d95/",
+          "layoutSha256": "a03ee5c4f900c7c6cc744c8e635296ba0076e5b52fcaac9e594efdbf0fd97d95",
+          "artStatus": "formal_art_delivery"
+        },
+        {
+          "id": "mid-autumn",
+          "resourceRoot": "World/QdaoMaps20261102/xuanyuan-tomb-f2/xuanyuan-tomb-f2-20261128-v001/mid-autumn/263947f5d1908a78d327f4a5f1515ccd6503451b5dd84cd85e79fa714e863962/",
+          "layoutSha256": "263947f5d1908a78d327f4a5f1515ccd6503451b5dd84cd85e79fa714e863962",
+          "artStatus": "formal_art_delivery"
+        }
+      ]
+    },
+    {
+      "key": "hefeng-water-pavilion",
+      "sceneId": 12,
+      "name": "荷风水榭",
+      "revision": "hefeng-water-pavilion-20261128-v002",
+      "clientOnly": false,
+      "defaultAppearance": "spring",
+      "appearances": [
+        {
+          "id": "spring",
+          "resourceRoot": "World/QdaoMaps20261102/hefeng-water-pavilion/hefeng-water-pavilion-20261128-v002/spring/79dc0ad3e52f86a55cbc6628c4e389697cdddd55a9d579dc393b57e905cdc035/",
+          "layoutSha256": "79dc0ad3e52f86a55cbc6628c4e389697cdddd55a9d579dc393b57e905cdc035",
+          "artStatus": "formal_art_delivery"
+        },
+        {
+          "id": "mid-autumn",
+          "resourceRoot": "World/QdaoMaps20261102/hefeng-water-pavilion/hefeng-water-pavilion-20261128-v002/mid-autumn/e998f9d6283703e8a926d9b52c335b593ab55a868dcd6796fd878855bc3c7892/",
+          "layoutSha256": "e998f9d6283703e8a926d9b52c335b593ab55a868dcd6796fd878855bc3c7892",
+          "artStatus": "formal_art_delivery"
+        }
+      ]
+    },
+    {
+      "key": "xuanchao-marsh",
+      "sceneId": 13,
+      "name": "玄潮泽",
+      "revision": "xuanchao-marsh-20261128-v001",
+      "clientOnly": false,
+      "defaultAppearance": "spring",
+      "appearances": [
+        {
+          "id": "spring",
+          "resourceRoot": "World/QdaoMaps20261102/xuanchao-marsh/xuanchao-marsh-20261128-v001/spring/a583a3fb66acb13c03a6c4efacfbd2e144134f93e4276dce4318a3758932fc50/",
+          "layoutSha256": "a583a3fb66acb13c03a6c4efacfbd2e144134f93e4276dce4318a3758932fc50",
+          "artStatus": "formal_art_delivery"
+        },
+        {
+          "id": "mid-autumn",
+          "resourceRoot": "World/QdaoMaps20261102/xuanchao-marsh/xuanchao-marsh-20261128-v001/mid-autumn/02ed4d365af0f8213b92d8394e547222078653e9aa145db4465d5d241cd01f5a/",
+          "layoutSha256": "02ed4d365af0f8213b92d8394e547222078653e9aa145db4465d5d241cd01f5a",
+          "artStatus": "formal_art_delivery"
+        }
+      ]
+    },
+    {
+      "key": "tingzhu-village",
+      "sceneId": 14,
+      "name": "听竹里",
+      "revision": "tingzhu-village-20261128-v001",
+      "clientOnly": false,
+      "defaultAppearance": "spring",
+      "appearances": [
+        {
+          "id": "spring",
+          "resourceRoot": "World/QdaoMaps20261102/tingzhu-village/tingzhu-village-20261128-v001/spring/971362c1188017fab78d935f71fb4148ca17edb0be5f9d5c86a2fb4847153378/",
+          "layoutSha256": "971362c1188017fab78d935f71fb4148ca17edb0be5f9d5c86a2fb4847153378",
+          "artStatus": "formal_art_delivery"
+        },
+        {
+          "id": "mid-autumn",
+          "resourceRoot": "World/QdaoMaps20261102/tingzhu-village/tingzhu-village-20261128-v001/mid-autumn/8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354/",
+          "layoutSha256": "8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354",
+          "artStatus": "formal_art_delivery"
+        }
+      ]
+    },
+    {
+      "key": "map19000",
+      "sceneId": 19000,
+      "name": "地图 19000",
+      "revision": "pc19000-hd8-20261128",
+      "clientOnly": false,
+      "defaultAppearance": "spring",
+      "appearances": [
+        {
+          "id": "spring",
+          "resourceRoot": "World/QdaoMaps20261102/map19000/pc19000-hd8-20261128/spring/e77c4fedb154a16faab2f7f5a95b63573e4e3de8ff83522ad8e84fdc7b74674f/",
+          "layoutSha256": "e77c4fedb154a16faab2f7f5a95b63573e4e3de8ff83522ad8e84fdc7b74674f",
+          "artStatus": "formal_art_delivery"
+        },
+        {
+          "id": "mid-autumn",
+          "resourceRoot": "World/QdaoMaps20261102/map19000/pc19000-hd8-20261128/mid-autumn/e00ed02587f06ff0b562e1f20c37b076b21f381f6498af36a41f50d490ea50b4/",
+          "layoutSha256": "e00ed02587f06ff0b562e1f20c37b076b21f381f6498af36a41f50d490ea50b4",
+          "artStatus": "formal_art_delivery"
+        }
+      ]
     }
   ]
 }

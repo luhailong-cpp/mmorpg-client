@@ -69,16 +69,20 @@ internal static class Program
         try
         {
             Check("128 total accepted", () => Require(Geometry() == null));
-            Check("128 by1 not limited to8 or16 axes", () => Require(Geometry(128, 1,
-                world: new MapDeliveryRect { width = 1280, height = 10 },
-                effective: new MapDeliveryRect { width = 1280, height = 10 },
-                image: new MapDeliveryRect { width = 131072, height = 1024 }, referenceWidth: 128, referenceHeight: 1) == null));
-            Check("1 by128 portrait accepted", () => Require(Geometry(1, 128,
-                world: new MapDeliveryRect { width = 10, height = 1280 },
-                effective: new MapDeliveryRect { width = 10, height = 1280 },
-                image: new MapDeliveryRect { width = 1024, height = 131072 }, referenceWidth: 1, referenceHeight: 128) == null));
-            Check("129 total rejected", () => Require(Geometry(129, 1) != null));
-            Check("16 by9 over cap rejected", () => Require(Geometry(16, 9) != null));
+            Check("12 by 12 (144) accepted", () => Require(Geometry(12, 12,
+                world: new MapDeliveryRect { width = 120, height = 120 },
+                effective: new MapDeliveryRect { width = 120, height = 120 },
+                image: new MapDeliveryRect { width = 12288, height = 12288 }, referenceWidth: 1, referenceHeight: 1) == null));
+            Check("144 by 1 not limited to 8 or 16 axes", () => Require(Geometry(144, 1,
+                world: new MapDeliveryRect { width = 1440, height = 10 },
+                effective: new MapDeliveryRect { width = 1440, height = 10 },
+                image: new MapDeliveryRect { width = 147456, height = 1024 }, referenceWidth: 144, referenceHeight: 1) == null));
+            Check("1 by 144 portrait accepted", () => Require(Geometry(1, 144,
+                world: new MapDeliveryRect { width = 10, height = 1440 },
+                effective: new MapDeliveryRect { width = 10, height = 1440 },
+                image: new MapDeliveryRect { width = 1024, height = 147456 }, referenceWidth: 1, referenceHeight: 144) == null));
+            Check("145 total rejected", () => Require(Geometry(145, 1) != null));
+            Check("17 by 9 over cap rejected", () => Require(Geometry(17, 9) != null));
             Check("zero grid rejected", () => Require(Geometry(0, 8) != null));
             Check("negative grid rejected", () => Require(Geometry(-1, 8) != null));
             Check("multiplication overflow rejected", () => Require(Geometry(int.MaxValue, int.MaxValue) != null));

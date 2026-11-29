@@ -1,0 +1,313 @@
+{
+  "schemaVersion": 2,
+  "deliveryStatus": "formal_runtime_tiles",
+  "hasAlpha": false,
+  "key": "hefeng-water-pavilion",
+  "sceneId": 12,
+  "revision": "hefeng-water-pavilion-20261128-v002",
+  "appearance": "spring",
+  "resourceRoot": "World/QdaoMaps20261102/hefeng-water-pavilion/hefeng-water-pavilion-20261128-v002/spring/79dc0ad3e52f86a55cbc6628c4e389697cdddd55a9d579dc393b57e905cdc035/",
+  "layoutSha256": "79dc0ad3e52f86a55cbc6628c4e389697cdddd55a9d579dc393b57e905cdc035",
+  "columns": 6,
+  "rows": 5,
+  "tilePixels": 1024,
+  "worldRect": {
+    "x": 0.0,
+    "y": 0.0,
+    "width": 240.0,
+    "height": 200.0
+  },
+  "effectiveWorldRect": {
+    "x": 0.0,
+    "y": 5.625,
+    "width": 234.375,
+    "height": 194.375
+  },
+  "imageRect": {
+    "x": 0.0,
+    "y": 0.0,
+    "width": 6000.0,
+    "height": 4976.0
+  },
+  "referenceWidth": 1377,
+  "referenceHeight": 1142,
+  "sourceImageCommit": "8d56f4444611f94dce5a356edcc817830692b1dd",
+  "sourceMasterPath": "designs/world-expansion-20261027/hd36-production-20261027/hefeng-water-pavilion/continuous-hd-20261128-v002/maps/spring.png",
+  "sourceMasterSha256": "996e00793ccd3c14d21fec0f2c3256a6245286ffe5ea115a4f193f3d8bef5756",
+  "edgePadding": "nearest-edge-clamp-right-144-bottom-144",
+  "deliveredTileCount": 30,
+  "deliveredImageBytes": 60480272,
+  "navigationPlanSha256": "2294f81638478ab8cbb11ef6a025482891192d111ae0e5e1746a9e5c90adfd53",
+  "tiles": [
+    {
+      "row": 1,
+      "column": 1,
+      "resourcePath": "World/QdaoMaps20261102/hefeng-water-pavilion/hefeng-water-pavilion-20261128-v002/spring/79dc0ad3e52f86a55cbc6628c4e389697cdddd55a9d579dc393b57e905cdc035/tiles/r01_c01",
+      "sha256": "6f0c0858a7e42e5e2b71d8cb4094cbe1b42ea1982ae52f2dab83560936682bea",
+      "bytes": 2320855,
+      "nativeSha256": "996e00793ccd3c14d21fec0f2c3256a6245286ffe5ea115a4f193f3d8bef5756",
+      "nativePixels": 1024
+    },
+    {
+      "row": 1,
+      "column": 2,
+      "resourcePath": "World/QdaoMaps20261102/hefeng-water-pavilion/hefeng-water-pavilion-20261128-v002/spring/79dc0ad3e52f86a55cbc6628c4e389697cdddd55a9d579dc393b57e905cdc035/tiles/r01_c02",
+      "sha256": "4b634390bde872781c83d511475f1df67be57ece1e26ec6b7f436ad260789b6a",
+      "bytes": 2258115,
+      "nativeSha256": "996e00793ccd3c14d21fec0f2c3256a6245286ffe5ea115a4f193f3d8bef5756",
+      "nativePixels": 1024
+    },
+    {
+      "row": 1,
+      "column": 3,
+      "resourcePath": "World/QdaoMaps20261102/hefeng-water-pavilion/hefeng-water-pavilion-20261128-v002/spring/79dc0ad3e52f86a55cbc6628c4e389697cdddd55a9d579dc393b57e905cdc035/tiles/r01_c03",
+      "sha256": "0e6664acb0bb0cc4c1639b91d954034713f794d72d3da4a2fb53ad4366045570",
+      "bytes": 2233245,
+      "nativeSha256": "996e00793ccd3c14d21fec0f2c3256a6245286ffe5ea115a4f193f3d8bef5756",
+      "nativePixels": 1024
+    },
+    {
+      "row": 1,
+      "column": 4,
+      "resourcePath": "World/QdaoMaps20261102/hefeng-water-pavilion/hefeng-water-pavilion-20261128-v002/spring/79dc0ad3e52f86a55cbc6628c4e389697cdddd55a9d579dc393b57e905cdc035/tiles/r01_c04",
+      "sha256": "f7e2be24fa3cfd3e1ffd3ec84db25a1e8fd5652b2e75e4628e1916c6777fca50",
+      "bytes": 2368545,
+      "nativeSha256": "996e00793ccd3c14d21fec0f2c3256a6245286ffe5ea115a4f193f3d8bef5756",
+      "nativePixels": 1024
+    },
+    {
+      "row": 1,
+      "column": 5,
+      "resourcePath": "World/QdaoMaps20261102/hefeng-water-pavilion/hefeng-water-pavilion-20261128-v002/spring/79dc0ad3e52f86a55cbc6628c4e389697cdddd55a9d579dc393b57e905cdc035/tiles/r01_c05",
+      "sha256": "5ef6218a07fbd9f905e1340561ab07f404b7765a5a46f4a484f0ec077324eb4f",
+      "bytes": 2159514,
+      "nativeSha256": "996e00793ccd3c14d21fec0f2c3256a6245286ffe5ea115a4f193f3d8bef5756",
+      "nativePixels": 1024
+    },
+    {
+      "row": 1,
+      "column": 6,
+      "resourcePath": "World/QdaoMaps20261102/hefeng-water-pavilion/hefeng-water-pavilion-20261128-v002/spring/79dc0ad3e52f86a55cbc6628c4e389697cdddd55a9d579dc393b57e905cdc035/tiles/r01_c06",
+      "sha256": "0163083252d56ffcd0807091f8dfce6f3db3a891b4166e3b1fc09c4a43d2d779",
+      "bytes": 1389032,
+      "nativeSha256": "996e00793ccd3c14d21fec0f2c3256a6245286ffe5ea115a4f193f3d8bef5756",
+      "nativePixels": 1024
+    },
+    {
+      "row": 2,
+      "column": 1,
+      "resourcePath": "World/QdaoMaps20261102/hefeng-water-pavilion/hefeng-water-pavilion-20261128-v002/spring/79dc0ad3e52f86a55cbc6628c4e389697cdddd55a9d579dc393b57e905cdc035/tiles/r02_c01",
+      "sha256": "62ce562cc164c10b669b0d693320bb48df3bab445a87178357f0a097b3ecb819",
+      "bytes": 2259509,
+      "nativeSha256": "996e00793ccd3c14d21fec0f2c3256a6245286ffe5ea115a4f193f3d8bef5756",
+      "nativePixels": 1024
+    },
+    {
+      "row": 2,
+      "column": 2,
+      "resourcePath": "World/QdaoMaps20261102/hefeng-water-pavilion/hefeng-water-pavilion-20261128-v002/spring/79dc0ad3e52f86a55cbc6628c4e389697cdddd55a9d579dc393b57e905cdc035/tiles/r02_c02",
+      "sha256": "605a77e73f28a62eb40dd1479d52f4f4dce3545860d7f3d7e7953f076476542b",
+      "bytes": 2258637,
+      "nativeSha256": "996e00793ccd3c14d21fec0f2c3256a6245286ffe5ea115a4f193f3d8bef5756",
+      "nativePixels": 1024
+    },
+    {
+      "row": 2,
+      "column": 3,
+      "resourcePath": "World/QdaoMaps20261102/hefeng-water-pavilion/hefeng-water-pavilion-20261128-v002/spring/79dc0ad3e52f86a55cbc6628c4e389697cdddd55a9d579dc393b57e905cdc035/tiles/r02_c03",
+      "sha256": "5be6904dd722f8d0551bbe32c10d5c615fb793bc3556102a07a4c3f20c975e47",
+      "bytes": 2191386,
+      "nativeSha256": "996e00793ccd3c14d21fec0f2c3256a6245286ffe5ea115a4f193f3d8bef5756",
+      "nativePixels": 1024
+    },
+    {
+      "row": 2,
+      "column": 4,
+      "resourcePath": "World/QdaoMaps20261102/hefeng-water-pavilion/hefeng-water-pavilion-20261128-v002/spring/79dc0ad3e52f86a55cbc6628c4e389697cdddd55a9d579dc393b57e905cdc035/tiles/r02_c04",
+      "sha256": "3cac71302f0dca0c9a9ab1c39cb778cb60f8b44e80f1fe9bdb1f8b551a9da4b5",
+      "bytes": 1861842,
+      "nativeSha256": "996e00793ccd3c14d21fec0f2c3256a6245286ffe5ea115a4f193f3d8bef5756",
+      "nativePixels": 1024
+    },
+    {
+      "row": 2,
+      "column": 5,
+      "resourcePath": "World/QdaoMaps20261102/hefeng-water-pavilion/hefeng-water-pavilion-20261128-v002/spring/79dc0ad3e52f86a55cbc6628c4e389697cdddd55a9d579dc393b57e905cdc035/tiles/r02_c05",
+      "sha256": "7f76e1cfe7c2375dbb1577486682965b88f0c4a4ea49cfdcf54b06610ba7a6fb",
+      "bytes": 1573134,
+      "nativeSha256": "996e00793ccd3c14d21fec0f2c3256a6245286ffe5ea115a4f193f3d8bef5756",
+      "nativePixels": 1024
+    },
+    {
+      "row": 2,
+      "column": 6,
+      "resourcePath": "World/QdaoMaps20261102/hefeng-water-pavilion/hefeng-water-pavilion-20261128-v002/spring/79dc0ad3e52f86a55cbc6628c4e389697cdddd55a9d579dc393b57e905cdc035/tiles/r02_c06",
+      "sha256": "2aefa42d8a6edcb0c7c146ccebca63e45d1e8ec664e355e91ef300d103cc4c2e",
+      "bytes": 1332870,
+      "nativeSha256": "996e00793ccd3c14d21fec0f2c3256a6245286ffe5ea115a4f193f3d8bef5756",
+      "nativePixels": 1024
+    },
+    {
+      "row": 3,
+      "column": 1,
+      "resourcePath": "World/QdaoMaps20261102/hefeng-water-pavilion/hefeng-water-pavilion-20261128-v002/spring/79dc0ad3e52f86a55cbc6628c4e389697cdddd55a9d579dc393b57e905cdc035/tiles/r03_c01",
+      "sha256": "e51c85debe7031da8d0671de2405f3617836f4019f77240935bb9d665ff76ed7",
+      "bytes": 2268465,
+      "nativeSha256": "996e00793ccd3c14d21fec0f2c3256a6245286ffe5ea115a4f193f3d8bef5756",
+      "nativePixels": 1024
+    },
+    {
+      "row": 3,
+      "column": 2,
+      "resourcePath": "World/QdaoMaps20261102/hefeng-water-pavilion/hefeng-water-pavilion-20261128-v002/spring/79dc0ad3e52f86a55cbc6628c4e389697cdddd55a9d579dc393b57e905cdc035/tiles/r03_c02",
+      "sha256": "172f157dc3fb0917b3777ec7d3264e8d25b31c7a11451267656fbf1a84865e58",
+      "bytes": 2255125,
+      "nativeSha256": "996e00793ccd3c14d21fec0f2c3256a6245286ffe5ea115a4f193f3d8bef5756",
+      "nativePixels": 1024
+    },
+    {
+      "row": 3,
+      "column": 3,
+      "resourcePath": "World/QdaoMaps20261102/hefeng-water-pavilion/hefeng-water-pavilion-20261128-v002/spring/79dc0ad3e52f86a55cbc6628c4e389697cdddd55a9d579dc393b57e905cdc035/tiles/r03_c03",
+      "sha256": "dfff8533504a2a89ce1d8e75c2dc818b3baf2efaa4d8c535645b332db89e4a55",
+      "bytes": 1967159,
+      "nativeSha256": "996e00793ccd3c14d21fec0f2c3256a6245286ffe5ea115a4f193f3d8bef5756",
+      "nativePixels": 1024
+    },
+    {
+      "row": 3,
+      "column": 4,
+      "resourcePath": "World/QdaoMaps20261102/hefeng-water-pavilion/hefeng-water-pavilion-20261128-v002/spring/79dc0ad3e52f86a55cbc6628c4e389697cdddd55a9d579dc393b57e905cdc035/tiles/r03_c04",
+      "sha256": "f840ff42dfd0b22064ef2b7289247564580680720fc7807cc4c67251817acd69",
+      "bytes": 1828696,
+      "nativeSha256": "996e00793ccd3c14d21fec0f2c3256a6245286ffe5ea115a4f193f3d8bef5756",
+      "nativePixels": 1024
+    },
+    {
+      "row": 3,
+      "column": 5,
+      "resourcePath": "World/QdaoMaps20261102/hefeng-water-pavilion/hefeng-water-pavilion-20261128-v002/spring/79dc0ad3e52f86a55cbc6628c4e389697cdddd55a9d579dc393b57e905cdc035/tiles/r03_c05",
+      "sha256": "a0a0f83236895ebed4f9f1f53642ea77c25d3a3f0674b6bea7ac513e3a569db3",
+      "bytes": 1825804,
+      "nativeSha256": "996e00793ccd3c14d21fec0f2c3256a6245286ffe5ea115a4f193f3d8bef5756",
+      "nativePixels": 1024
+    },
+    {
+      "row": 3,
+      "column": 6,
+      "resourcePath": "World/QdaoMaps20261102/hefeng-water-pavilion/hefeng-water-pavilion-20261128-v002/spring/79dc0ad3e52f86a55cbc6628c4e389697cdddd55a9d579dc393b57e905cdc035/tiles/r03_c06",
+      "sha256": "e7bc9d1371d49b6ff6fd87a145cd261e55952035f4d4308826c850557b44079d",
+      "bytes": 1541875,
+      "nativeSha256": "996e00793ccd3c14d21fec0f2c3256a6245286ffe5ea115a4f193f3d8bef5756",
+      "nativePixels": 1024
+    },
+    {
+      "row": 4,
+      "column": 1,
+      "resourcePath": "World/QdaoMaps20261102/hefeng-water-pavilion/hefeng-water-pavilion-20261128-v002/spring/79dc0ad3e52f86a55cbc6628c4e389697cdddd55a9d579dc393b57e905cdc035/tiles/r04_c01",
+      "sha256": "9d3fb082c82a975da440b8ff507bf1d11811d0a224f5cd3222a42f87a2f1f366",
+      "bytes": 2343222,
+      "nativeSha256": "996e00793ccd3c14d21fec0f2c3256a6245286ffe5ea115a4f193f3d8bef5756",
+      "nativePixels": 1024
+    },
+    {
+      "row": 4,
+      "column": 2,
+      "resourcePath": "World/QdaoMaps20261102/hefeng-water-pavilion/hefeng-water-pavilion-20261128-v002/spring/79dc0ad3e52f86a55cbc6628c4e389697cdddd55a9d579dc393b57e905cdc035/tiles/r04_c02",
+      "sha256": "9db48f9e118f9b9821895cc0e2ec28bd82b4ec8e3585dd1f1c39a0ba7c64b093",
+      "bytes": 2319185,
+      "nativeSha256": "996e00793ccd3c14d21fec0f2c3256a6245286ffe5ea115a4f193f3d8bef5756",
+      "nativePixels": 1024
+    },
+    {
+      "row": 4,
+      "column": 3,
+      "resourcePath": "World/QdaoMaps20261102/hefeng-water-pavilion/hefeng-water-pavilion-20261128-v002/spring/79dc0ad3e52f86a55cbc6628c4e389697cdddd55a9d579dc393b57e905cdc035/tiles/r04_c03",
+      "sha256": "33e915998cc261e104b2bd4e0788cb0d820ca4e18def548bd7b184347861f030",
+      "bytes": 2268188,
+      "nativeSha256": "996e00793ccd3c14d21fec0f2c3256a6245286ffe5ea115a4f193f3d8bef5756",
+      "nativePixels": 1024
+    },
+    {
+      "row": 4,
+      "column": 4,
+      "resourcePath": "World/QdaoMaps20261102/hefeng-water-pavilion/hefeng-water-pavilion-20261128-v002/spring/79dc0ad3e52f86a55cbc6628c4e389697cdddd55a9d579dc393b57e905cdc035/tiles/r04_c04",
+      "sha256": "e4091d23ec2473cdc10f1a4180770cfaf6c5b0d0a1fe183ba4e3b61e893cd715",
+      "bytes": 2248887,
+      "nativeSha256": "996e00793ccd3c14d21fec0f2c3256a6245286ffe5ea115a4f193f3d8bef5756",
+      "nativePixels": 1024
+    },
+    {
+      "row": 4,
+      "column": 5,
+      "resourcePath": "World/QdaoMaps20261102/hefeng-water-pavilion/hefeng-water-pavilion-20261128-v002/spring/79dc0ad3e52f86a55cbc6628c4e389697cdddd55a9d579dc393b57e905cdc035/tiles/r04_c05",
+      "sha256": "343e9a3d1a70197fc6be449346c870593e57495b5dab4f56c0834b15949e7dd7",
+      "bytes": 2058930,
+      "nativeSha256": "996e00793ccd3c14d21fec0f2c3256a6245286ffe5ea115a4f193f3d8bef5756",
+      "nativePixels": 1024
+    },
+    {
+      "row": 4,
+      "column": 6,
+      "resourcePath": "World/QdaoMaps20261102/hefeng-water-pavilion/hefeng-water-pavilion-20261128-v002/spring/79dc0ad3e52f86a55cbc6628c4e389697cdddd55a9d579dc393b57e905cdc035/tiles/r04_c06",
+      "sha256": "52ccbc1853fc839f61fae09c4927e30e1b44e37ab89fe7717260549e23e5dbb8",
+      "bytes": 1947633,
+      "nativeSha256": "996e00793ccd3c14d21fec0f2c3256a6245286ffe5ea115a4f193f3d8bef5756",
+      "nativePixels": 1024
+    },
+    {
+      "row": 5,
+      "column": 1,
+      "resourcePath": "World/QdaoMaps20261102/hefeng-water-pavilion/hefeng-water-pavilion-20261128-v002/spring/79dc0ad3e52f86a55cbc6628c4e389697cdddd55a9d579dc393b57e905cdc035/tiles/r05_c01",
+      "sha256": "e36b1663453aaa80f6039af9ace135b860b176a560ed3c5e761a629aa4e7aa47",
+      "bytes": 1994997,
+      "nativeSha256": "996e00793ccd3c14d21fec0f2c3256a6245286ffe5ea115a4f193f3d8bef5756",
+      "nativePixels": 1024
+    },
+    {
+      "row": 5,
+      "column": 2,
+      "resourcePath": "World/QdaoMaps20261102/hefeng-water-pavilion/hefeng-water-pavilion-20261128-v002/spring/79dc0ad3e52f86a55cbc6628c4e389697cdddd55a9d579dc393b57e905cdc035/tiles/r05_c02",
+      "sha256": "784936c011160f330932361cf825ea69d2a3b5df86cbe93d19451345794bb26f",
+      "bytes": 2003802,
+      "nativeSha256": "996e00793ccd3c14d21fec0f2c3256a6245286ffe5ea115a4f193f3d8bef5756",
+      "nativePixels": 1024
+    },
+    {
+      "row": 5,
+      "column": 3,
+      "resourcePath": "World/QdaoMaps20261102/hefeng-water-pavilion/hefeng-water-pavilion-20261128-v002/spring/79dc0ad3e52f86a55cbc6628c4e389697cdddd55a9d579dc393b57e905cdc035/tiles/r05_c03",
+      "sha256": "642f7d1039f1e3f26f5e497176eadda234d7b6dd99f0ce897fdb8e055e642260",
+      "bytes": 1962124,
+      "nativeSha256": "996e00793ccd3c14d21fec0f2c3256a6245286ffe5ea115a4f193f3d8bef5756",
+      "nativePixels": 1024
+    },
+    {
+      "row": 5,
+      "column": 4,
+      "resourcePath": "World/QdaoMaps20261102/hefeng-water-pavilion/hefeng-water-pavilion-20261128-v002/spring/79dc0ad3e52f86a55cbc6628c4e389697cdddd55a9d579dc393b57e905cdc035/tiles/r05_c04",
+      "sha256": "b8e3a9b347d762e8f8c94bf1051cb3666914416e3ac2c4bb9de57305b7fd1585",
+      "bytes": 1765699,
+      "nativeSha256": "996e00793ccd3c14d21fec0f2c3256a6245286ffe5ea115a4f193f3d8bef5756",
+      "nativePixels": 1024
+    },
+    {
+      "row": 5,
+      "column": 5,
+      "resourcePath": "World/QdaoMaps20261102/hefeng-water-pavilion/hefeng-water-pavilion-20261128-v002/spring/79dc0ad3e52f86a55cbc6628c4e389697cdddd55a9d579dc393b57e905cdc035/tiles/r05_c05",
+      "sha256": "be4eee335186d1a718e2854b50dca3086246d54309909f54fe2eb32b70789ab3",
+      "bytes": 1948008,
+      "nativeSha256": "996e00793ccd3c14d21fec0f2c3256a6245286ffe5ea115a4f193f3d8bef5756",
+      "nativePixels": 1024
+    },
+    {
+      "row": 5,
+      "column": 6,
+      "resourcePath": "World/QdaoMaps20261102/hefeng-water-pavilion/hefeng-water-pavilion-20261128-v002/spring/79dc0ad3e52f86a55cbc6628c4e389697cdddd55a9d579dc393b57e905cdc035/tiles/r05_c06",
+      "sha256": "f4f345e53ee43c82d89af462efc8142048f43d60ee13782a2f6b4652a40c11a2",
+      "bytes": 1725789,
+      "nativeSha256": "996e00793ccd3c14d21fec0f2c3256a6245286ffe5ea115a4f193f3d8bef5756",
+      "nativePixels": 1024
+    }
+  ]
+}

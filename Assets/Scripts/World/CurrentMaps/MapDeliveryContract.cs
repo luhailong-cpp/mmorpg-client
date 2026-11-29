@@ -7,7 +7,7 @@ namespace MmorpgClient.World.CurrentMaps
     public static class MapDeliveryContract
     {
         public const int RuntimeTilePixels = 1024;
-        public const int MaximumTiles = 128;
+        public const int MaximumTiles = 144;
         public const string ResourceRoot = "World/QdaoMaps20261102/";
         public const string CatalogPath = ResourceRoot + "catalog";
 
@@ -46,7 +46,7 @@ namespace MmorpgClient.World.CurrentMaps
             int referenceWidth, int referenceHeight)
         {
             if (columns < 1 || rows < 1 || (long)columns * rows > MaximumTiles)
-                return "A positive rectangular grid of at most128 tiles is required; axes are not fixed.";
+                return "A positive rectangular grid of at most 144 tiles is required; axes are not fixed.";
             if (tilePixels != RuntimeTilePixels) return "New runtime tiles must be1024 square.";
             if (!world.Valid || !effective.Valid || !image.Valid || !world.Contains(effective))
                 return "Finite positive world/effective/image rectangles are required.";

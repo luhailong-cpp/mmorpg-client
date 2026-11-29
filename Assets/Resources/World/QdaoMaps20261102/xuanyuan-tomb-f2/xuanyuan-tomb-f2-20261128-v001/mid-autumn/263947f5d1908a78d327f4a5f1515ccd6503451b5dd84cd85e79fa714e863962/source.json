@@ -1,0 +1,60 @@
+{
+  "worldRect": {
+    "x": 0.0,
+    "y": 0.0,
+    "width": 200.0,
+    "height": 120.0
+  },
+  "effectiveWorldRect": {
+    "x": 0.0,
+    "y": 11.484375,
+    "width": 177.03125,
+    "height": 108.515625
+  },
+  "cellSize": 0.5,
+  "imageRect": {
+    "x": 0.0,
+    "y": 0.0,
+    "width": 4532.0,
+    "height": 2778.0
+  },
+  "referenceWidth": 1602,
+  "referenceHeight": 982,
+  "walkmaskColumns": 400,
+  "walkmaskRows": 240,
+  "spawnWorld": {
+    "x": 93.75,
+    "y": 0.0,
+    "z": 77.25
+  },
+  "schemaVersion": 2,
+  "key": "xuanyuan-tomb-f2",
+  "sceneId": 11,
+  "name": "轩辕坟二层",
+  "revision": "xuanyuan-tomb-f2-20261128-v001",
+  "appearance": "mid-autumn",
+  "resourceRoot": "World/QdaoMaps20261102/xuanyuan-tomb-f2/xuanyuan-tomb-f2-20261128-v001/mid-autumn/263947f5d1908a78d327f4a5f1515ccd6503451b5dd84cd85e79fa714e863962/",
+  "hasAlpha": false,
+  "clientOnly": false,
+  "authoritativeServerRegistered": true,
+  "artStatus": "formal_tiles_overview",
+  "layoutPixels": {
+    "width": 2560,
+    "height": 1536
+  },
+  "layoutSha256": "263947f5d1908a78d327f4a5f1515ccd6503451b5dd84cd85e79fa714e863962",
+  "layoutDerivation": "uniform-lanczos-half-scale-rgb-2560x1536",
+  "sourceImageCommit": "0167199a4fc1638fedaf29f428d8b195170642e7",
+  "sourceMasterPath": "designs/pc-selected-map16-xuanyuan-tomb2-20261128-v001/artwork/midautumn.png",
+  "sourceMasterSha256": "1f5059f7d3cfc492ec7ed0dc0bd1edba8c17a99e484efe458998f68203088d6e",
+  "sourceMasterBytes": 14291463,
+  "navigationPlanPath": "Docs/VerificationEvidence/xuanyuan-tomb-f2-20261128-v001/navigation-plan.json",
+  "navigationPlanSha256": "d18a242d6a0d9c02670edab97c3190293630e1c82f5415f436033dd23e1d9da5",
+  "navigationSha256": "cc0c4e963cd51c7bab0958e887830b9e1914c13e9a5f073e43385ea46c1a1694",
+  "walkmaskSha256": "913bc7ff2bce51c8c926e0c3d5db4d3f16bff5d90b286b46d9a92faab4659b05",
+  "walkmaskPackedSha256": "f2bcd987fc4bff0250499956e328f0003f9d925447e2e06bd07f0bcbfdcb2555",
+  "maskEncoding": "base64-msb-first-row-major-top-to-bottom",
+  "walkableCellCount": 14389,
+  "navigationStatus": "conservative_visible_ground",
+  "runtimeEngineAcceptance": false
+}

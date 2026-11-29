@@ -1,0 +1,27 @@
+{
+  "appearances": {
+    "spring": {
+      "resourceRoot": "World/QdaoMaps20261102/tingzhu-village/tingzhu-village-20261128-v001/spring/971362c1188017fab78d935f71fb4148ca17edb0be5f9d5c86a2fb4847153378/",
+      "layoutSha256": "971362c1188017fab78d935f71fb4148ca17edb0be5f9d5c86a2fb4847153378",
+      "tileCount": 144,
+      "deliveredImageBytes": 152627970,
+      "hasAlpha": true
+    },
+    "mid-autumn": {
+      "resourceRoot": "World/QdaoMaps20261102/tingzhu-village/tingzhu-village-20261128-v001/mid-autumn/8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354/",
+      "layoutSha256": "8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354",
+      "tileCount": 144,
+      "deliveredImageBytes": 153302988,
+      "hasAlpha": true
+    }
+  },
+  "schemaVersion": 2,
+  "key": "tingzhu-village",
+  "sceneId": 14,
+  "revision": "tingzhu-village-20261128-v001",
+  "sourceImageCommit": "f9bfe2aace366ce9cb13128e25b7532fe7acd120",
+  "navigationPlanSha256": "c33a7e67a17bb7caece6ac97f46744751d571855842c36449a1f6afb2af5c30d",
+  "walkmaskPackedSha256": "63e0ec6704dd47585b80eb4d8f634c98bee5d0e4e51129d2548ab0dd44e104bb",
+  "walkableCellCount": 13728,
+  "componentCount": 1
+}

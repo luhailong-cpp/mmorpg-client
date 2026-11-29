@@ -1,0 +1,1339 @@
+{
+  "schemaVersion": 2,
+  "deliveryStatus": "formal_runtime_tiles",
+  "hasAlpha": true,
+  "key": "tingzhu-village",
+  "sceneId": 14,
+  "revision": "tingzhu-village-20261128-v001",
+  "appearance": "mid-autumn",
+  "resourceRoot": "World/QdaoMaps20261102/tingzhu-village/tingzhu-village-20261128-v001/mid-autumn/8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354/",
+  "layoutSha256": "8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354",
+  "columns": 12,
+  "rows": 12,
+  "tilePixels": 1024,
+  "worldRect": {
+    "x": 0.0,
+    "y": -9.102294921875,
+    "width": 159.102294921875,
+    "height": 159.102294921875
+  },
+  "effectiveWorldRect": {
+    "x": 0.0,
+    "y": 0.0,
+    "width": 150.0,
+    "height": 150.0
+  },
+  "imageRect": {
+    "x": 0.0,
+    "y": 0.0,
+    "width": 11585.0,
+    "height": 11585.0
+  },
+  "referenceWidth": 11585,
+  "referenceHeight": 11585,
+  "sourceImageCommit": "f9bfe2aace366ce9cb13128e25b7532fe7acd120",
+  "sourceMasterPath": "designs/tingzhu-remake-v1/maps/midautumn.png",
+  "sourceMasterSha256": "8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354",
+  "edgePadding": "transparent-rgba-zero-right-703-bottom-703",
+  "deliveredTileCount": 144,
+  "deliveredImageBytes": 153302988,
+  "navigationPlanSha256": "c33a7e67a17bb7caece6ac97f46744751d571855842c36449a1f6afb2af5c30d",
+  "tiles": [
+    {
+      "row": 1,
+      "column": 1,
+      "resourcePath": "World/QdaoMaps20261102/tingzhu-village/tingzhu-village-20261128-v001/mid-autumn/8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354/tiles/r01_c01",
+      "sha256": "7d91c215bdb69b83cd39be77bdc680321f36c7499018a5f43e5cbb6db88e6413",
+      "bytes": 593968,
+      "nativeSha256": "8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354",
+      "nativePixels": 1024
+    },
+    {
+      "row": 1,
+      "column": 2,
+      "resourcePath": "World/QdaoMaps20261102/tingzhu-village/tingzhu-village-20261128-v001/mid-autumn/8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354/tiles/r01_c02",
+      "sha256": "cef2c9c79a057d274ef83724c3f30ceda696f25314fa05a638f819d025ce4ab7",
+      "bytes": 1213517,
+      "nativeSha256": "8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354",
+      "nativePixels": 1024
+    },
+    {
+      "row": 1,
+      "column": 3,
+      "resourcePath": "World/QdaoMaps20261102/tingzhu-village/tingzhu-village-20261128-v001/mid-autumn/8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354/tiles/r01_c03",
+      "sha256": "cfed4ef8fa4d2bf829a5f32ca86fff83f0148e3d4162872fc4c86fd30500dfb4",
+      "bytes": 1220232,
+      "nativeSha256": "8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354",
+      "nativePixels": 1024
+    },
+    {
+      "row": 1,
+      "column": 4,
+      "resourcePath": "World/QdaoMaps20261102/tingzhu-village/tingzhu-village-20261128-v001/mid-autumn/8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354/tiles/r01_c04",
+      "sha256": "5956d5fcfb5ac54dd75bc30897ee7ce95ab4f36528db3d1fd1fec87c1f44f375",
+      "bytes": 1296986,
+      "nativeSha256": "8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354",
+      "nativePixels": 1024
+    },
+    {
+      "row": 1,
+      "column": 5,
+      "resourcePath": "World/QdaoMaps20261102/tingzhu-village/tingzhu-village-20261128-v001/mid-autumn/8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354/tiles/r01_c05",
+      "sha256": "3a11214b7a989357a0093cfc19e1e90fdf37c0d523e717cf42e0604a0edc1ab8",
+      "bytes": 1306682,
+      "nativeSha256": "8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354",
+      "nativePixels": 1024
+    },
+    {
+      "row": 1,
+      "column": 6,
+      "resourcePath": "World/QdaoMaps20261102/tingzhu-village/tingzhu-village-20261128-v001/mid-autumn/8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354/tiles/r01_c06",
+      "sha256": "63543a504e346582b4db1ba0073eae6c6311a5acb66d36b5ef5c29c67fef0fc6",
+      "bytes": 1209543,
+      "nativeSha256": "8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354",
+      "nativePixels": 1024
+    },
+    {
+      "row": 1,
+      "column": 7,
+      "resourcePath": "World/QdaoMaps20261102/tingzhu-village/tingzhu-village-20261128-v001/mid-autumn/8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354/tiles/r01_c07",
+      "sha256": "cab3da6e6fc5ca08b4962ed3e4ab3789f0b3f349537d8768a9325a79e2066485",
+      "bytes": 1254131,
+      "nativeSha256": "8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354",
+      "nativePixels": 1024
+    },
+    {
+      "row": 1,
+      "column": 8,
+      "resourcePath": "World/QdaoMaps20261102/tingzhu-village/tingzhu-village-20261128-v001/mid-autumn/8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354/tiles/r01_c08",
+      "sha256": "7f6e9ad52571bd1176582ed9b089fe5d0ff7326c8e7a98974575104ef55d90ef",
+      "bytes": 1284059,
+      "nativeSha256": "8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354",
+      "nativePixels": 1024
+    },
+    {
+      "row": 1,
+      "column": 9,
+      "resourcePath": "World/QdaoMaps20261102/tingzhu-village/tingzhu-village-20261128-v001/mid-autumn/8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354/tiles/r01_c09",
+      "sha256": "72faa32789ab91e5f5a8c5a1151aa9750ddde9fe5f6eb25f41f8913e55dbff76",
+      "bytes": 1314028,
+      "nativeSha256": "8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354",
+      "nativePixels": 1024
+    },
+    {
+      "row": 1,
+      "column": 10,
+      "resourcePath": "World/QdaoMaps20261102/tingzhu-village/tingzhu-village-20261128-v001/mid-autumn/8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354/tiles/r01_c10",
+      "sha256": "8edf0718a1ae9f28fe484e71d8545aac0a7c17ad64ee32d62991e4a5fa129e76",
+      "bytes": 1299540,
+      "nativeSha256": "8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354",
+      "nativePixels": 1024
+    },
+    {
+      "row": 1,
+      "column": 11,
+      "resourcePath": "World/QdaoMaps20261102/tingzhu-village/tingzhu-village-20261128-v001/mid-autumn/8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354/tiles/r01_c11",
+      "sha256": "3698a5ed8213a2dca7d022a87f7f43dc95d3d3e94aea06d834125abeb9ecb03e",
+      "bytes": 915691,
+      "nativeSha256": "8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354",
+      "nativePixels": 1024
+    },
+    {
+      "row": 1,
+      "column": 12,
+      "resourcePath": "World/QdaoMaps20261102/tingzhu-village/tingzhu-village-20261128-v001/mid-autumn/8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354/tiles/r01_c12",
+      "sha256": "d40e8913a24a40bdeae3f9feb1b0a53feb6e1f64b71b7b24647f714c003a1d1f",
+      "bytes": 64847,
+      "nativeSha256": "8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354",
+      "nativePixels": 1024
+    },
+    {
+      "row": 2,
+      "column": 1,
+      "resourcePath": "World/QdaoMaps20261102/tingzhu-village/tingzhu-village-20261128-v001/mid-autumn/8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354/tiles/r02_c01",
+      "sha256": "7fde3a9b456fe7200cae4ed4d5b4df7a23ee485890a6d9ae7b43c47b4503f991",
+      "bytes": 1329460,
+      "nativeSha256": "8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354",
+      "nativePixels": 1024
+    },
+    {
+      "row": 2,
+      "column": 2,
+      "resourcePath": "World/QdaoMaps20261102/tingzhu-village/tingzhu-village-20261128-v001/mid-autumn/8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354/tiles/r02_c02",
+      "sha256": "2aaf66d0b2af0aa5462f7393f25369ba8c302f317a430185d078b3fb8ed04203",
+      "bytes": 1306160,
+      "nativeSha256": "8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354",
+      "nativePixels": 1024
+    },
+    {
+      "row": 2,
+      "column": 3,
+      "resourcePath": "World/QdaoMaps20261102/tingzhu-village/tingzhu-village-20261128-v001/mid-autumn/8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354/tiles/r02_c03",
+      "sha256": "98522258a735255a710c90d76825fdf74a5523df5acb60c8e22fd8701bd2528a",
+      "bytes": 1370139,
+      "nativeSha256": "8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354",
+      "nativePixels": 1024
+    },
+    {
+      "row": 2,
+      "column": 4,
+      "resourcePath": "World/QdaoMaps20261102/tingzhu-village/tingzhu-village-20261128-v001/mid-autumn/8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354/tiles/r02_c04",
+      "sha256": "d2ab540352669462556a274a7265fa5c4f5f69ebfe883faf124c2ca6731e4687",
+      "bytes": 1336462,
+      "nativeSha256": "8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354",
+      "nativePixels": 1024
+    },
+    {
+      "row": 2,
+      "column": 5,
+      "resourcePath": "World/QdaoMaps20261102/tingzhu-village/tingzhu-village-20261128-v001/mid-autumn/8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354/tiles/r02_c05",
+      "sha256": "a01040ea592b0cddc9a4d6adf71d380d73da69bfef328cb155809f9f11903678",
+      "bytes": 1373784,
+      "nativeSha256": "8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354",
+      "nativePixels": 1024
+    },
+    {
+      "row": 2,
+      "column": 6,
+      "resourcePath": "World/QdaoMaps20261102/tingzhu-village/tingzhu-village-20261128-v001/mid-autumn/8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354/tiles/r02_c06",
+      "sha256": "977c99746dbaf89d176769a48ecc7ff6c47fd47ef65dae0dc394ced2f3125f4b",
+      "bytes": 1081860,
+      "nativeSha256": "8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354",
+      "nativePixels": 1024
+    },
+    {
+      "row": 2,
+      "column": 7,
+      "resourcePath": "World/QdaoMaps20261102/tingzhu-village/tingzhu-village-20261128-v001/mid-autumn/8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354/tiles/r02_c07",
+      "sha256": "75694e61241ff23f07f33cc43b8d033a7242a2af3a51469d980cb44e2cf53e41",
+      "bytes": 1185581,
+      "nativeSha256": "8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354",
+      "nativePixels": 1024
+    },
+    {
+      "row": 2,
+      "column": 8,
+      "resourcePath": "World/QdaoMaps20261102/tingzhu-village/tingzhu-village-20261128-v001/mid-autumn/8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354/tiles/r02_c08",
+      "sha256": "a32d1c5e956c4984d47c9c4e1da74b91d9e701d05690d04d513b2fa4d28a34fa",
+      "bytes": 1383928,
+      "nativeSha256": "8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354",
+      "nativePixels": 1024
+    },
+    {
+      "row": 2,
+      "column": 9,
+      "resourcePath": "World/QdaoMaps20261102/tingzhu-village/tingzhu-village-20261128-v001/mid-autumn/8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354/tiles/r02_c09",
+      "sha256": "1e5b26fc8b41aaa0c3204c90fabbc8478c9a7d7dbbc6a1ed653926994d6ca72e",
+      "bytes": 1338922,
+      "nativeSha256": "8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354",
+      "nativePixels": 1024
+    },
+    {
+      "row": 2,
+      "column": 10,
+      "resourcePath": "World/QdaoMaps20261102/tingzhu-village/tingzhu-village-20261128-v001/mid-autumn/8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354/tiles/r02_c10",
+      "sha256": "8d7892c81f4c11d0fc9d851055a2cfd5f5681230a937d2f45f2444eb605daabd",
+      "bytes": 1324126,
+      "nativeSha256": "8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354",
+      "nativePixels": 1024
+    },
+    {
+      "row": 2,
+      "column": 11,
+      "resourcePath": "World/QdaoMaps20261102/tingzhu-village/tingzhu-village-20261128-v001/mid-autumn/8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354/tiles/r02_c11",
+      "sha256": "6f8b69cdf9b8c63f0c843beb7038f9a5847adb3bdf07ddfcf1e7bd400a9ab947",
+      "bytes": 1240868,
+      "nativeSha256": "8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354",
+      "nativePixels": 1024
+    },
+    {
+      "row": 2,
+      "column": 12,
+      "resourcePath": "World/QdaoMaps20261102/tingzhu-village/tingzhu-village-20261128-v001/mid-autumn/8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354/tiles/r02_c12",
+      "sha256": "99b83d5d2897ffdcc3b7471efc9ab895a69b7dd145f8bb872449ee408771eef5",
+      "bytes": 357938,
+      "nativeSha256": "8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354",
+      "nativePixels": 1024
+    },
+    {
+      "row": 3,
+      "column": 1,
+      "resourcePath": "World/QdaoMaps20261102/tingzhu-village/tingzhu-village-20261128-v001/mid-autumn/8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354/tiles/r03_c01",
+      "sha256": "39259644c5e635f4e7721733ea45273959f480f2a959d520b91c76364544e802",
+      "bytes": 1180871,
+      "nativeSha256": "8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354",
+      "nativePixels": 1024
+    },
+    {
+      "row": 3,
+      "column": 2,
+      "resourcePath": "World/QdaoMaps20261102/tingzhu-village/tingzhu-village-20261128-v001/mid-autumn/8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354/tiles/r03_c02",
+      "sha256": "159b646f0889b8f3f625321e1a18fa257b38f72043d77c83c01d7bf2613ec695",
+      "bytes": 1270043,
+      "nativeSha256": "8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354",
+      "nativePixels": 1024
+    },
+    {
+      "row": 3,
+      "column": 3,
+      "resourcePath": "World/QdaoMaps20261102/tingzhu-village/tingzhu-village-20261128-v001/mid-autumn/8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354/tiles/r03_c03",
+      "sha256": "e9990d27cefb181d134d2b00ea88f30cb78d2000f5c32840468ca55b6a2e8d34",
+      "bytes": 1313120,
+      "nativeSha256": "8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354",
+      "nativePixels": 1024
+    },
+    {
+      "row": 3,
+      "column": 4,
+      "resourcePath": "World/QdaoMaps20261102/tingzhu-village/tingzhu-village-20261128-v001/mid-autumn/8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354/tiles/r03_c04",
+      "sha256": "c2e7383b2322662bbed6e9b77cc94c41e3e413591ab6bc5e6727266926f29c41",
+      "bytes": 1360008,
+      "nativeSha256": "8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354",
+      "nativePixels": 1024
+    },
+    {
+      "row": 3,
+      "column": 5,
+      "resourcePath": "World/QdaoMaps20261102/tingzhu-village/tingzhu-village-20261128-v001/mid-autumn/8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354/tiles/r03_c05",
+      "sha256": "3ea006c42304c25b1114057dbc2d87bcfbc03851649da06536a892985a2e0749",
+      "bytes": 1313636,
+      "nativeSha256": "8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354",
+      "nativePixels": 1024
+    },
+    {
+      "row": 3,
+      "column": 6,
+      "resourcePath": "World/QdaoMaps20261102/tingzhu-village/tingzhu-village-20261128-v001/mid-autumn/8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354/tiles/r03_c06",
+      "sha256": "c2bd005e94f27d9d8af358a33003d963a15c83f9b3fafbfe5580a9532219e370",
+      "bytes": 1012651,
+      "nativeSha256": "8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354",
+      "nativePixels": 1024
+    },
+    {
+      "row": 3,
+      "column": 7,
+      "resourcePath": "World/QdaoMaps20261102/tingzhu-village/tingzhu-village-20261128-v001/mid-autumn/8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354/tiles/r03_c07",
+      "sha256": "656880208568d967257bd08fc24a0dc663c30f4aea09fb6724b05e706860696b",
+      "bytes": 1112130,
+      "nativeSha256": "8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354",
+      "nativePixels": 1024
+    },
+    {
+      "row": 3,
+      "column": 8,
+      "resourcePath": "World/QdaoMaps20261102/tingzhu-village/tingzhu-village-20261128-v001/mid-autumn/8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354/tiles/r03_c08",
+      "sha256": "46c658408c50400a7068074c75931966d720317a443f542ecc93e2cec1e93d3f",
+      "bytes": 1153636,
+      "nativeSha256": "8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354",
+      "nativePixels": 1024
+    },
+    {
+      "row": 3,
+      "column": 9,
+      "resourcePath": "World/QdaoMaps20261102/tingzhu-village/tingzhu-village-20261128-v001/mid-autumn/8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354/tiles/r03_c09",
+      "sha256": "15e90fac4ac713a56630524cc344c03a445493e5d105530a1a3b87e8e7ad3b69",
+      "bytes": 1249954,
+      "nativeSha256": "8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354",
+      "nativePixels": 1024
+    },
+    {
+      "row": 3,
+      "column": 10,
+      "resourcePath": "World/QdaoMaps20261102/tingzhu-village/tingzhu-village-20261128-v001/mid-autumn/8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354/tiles/r03_c10",
+      "sha256": "f68482cdb8b0d8a780c7b19c907efcd0a5067c3bbfe725c94870d0490d40e53e",
+      "bytes": 1233584,
+      "nativeSha256": "8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354",
+      "nativePixels": 1024
+    },
+    {
+      "row": 3,
+      "column": 11,
+      "resourcePath": "World/QdaoMaps20261102/tingzhu-village/tingzhu-village-20261128-v001/mid-autumn/8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354/tiles/r03_c11",
+      "sha256": "ef9ac585f6fbb4a40569b4c9eef8d4d690f48268ad156f8e2f4c15dfc815c40d",
+      "bytes": 1301702,
+      "nativeSha256": "8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354",
+      "nativePixels": 1024
+    },
+    {
+      "row": 3,
+      "column": 12,
+      "resourcePath": "World/QdaoMaps20261102/tingzhu-village/tingzhu-village-20261128-v001/mid-autumn/8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354/tiles/r03_c12",
+      "sha256": "16aabbaf4c928079d840339c14775202f4cf9c9655b978ac25e34765698b6a35",
+      "bytes": 392327,
+      "nativeSha256": "8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354",
+      "nativePixels": 1024
+    },
+    {
+      "row": 4,
+      "column": 1,
+      "resourcePath": "World/QdaoMaps20261102/tingzhu-village/tingzhu-village-20261128-v001/mid-autumn/8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354/tiles/r04_c01",
+      "sha256": "92db8fe67ff1bb48df47bed38868c6d32ee75c371e1b347aa57a251e2d839c21",
+      "bytes": 1320478,
+      "nativeSha256": "8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354",
+      "nativePixels": 1024
+    },
+    {
+      "row": 4,
+      "column": 2,
+      "resourcePath": "World/QdaoMaps20261102/tingzhu-village/tingzhu-village-20261128-v001/mid-autumn/8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354/tiles/r04_c02",
+      "sha256": "6046eb80a23ba4aec5b57e0d26419e800e7281cad1d9abb448b990f007dc2293",
+      "bytes": 1342746,
+      "nativeSha256": "8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354",
+      "nativePixels": 1024
+    },
+    {
+      "row": 4,
+      "column": 3,
+      "resourcePath": "World/QdaoMaps20261102/tingzhu-village/tingzhu-village-20261128-v001/mid-autumn/8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354/tiles/r04_c03",
+      "sha256": "f1121ad9841772a55f399c89936177004557b4d7d11aacb74d9768aa58c0b58a",
+      "bytes": 1302586,
+      "nativeSha256": "8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354",
+      "nativePixels": 1024
+    },
+    {
+      "row": 4,
+      "column": 4,
+      "resourcePath": "World/QdaoMaps20261102/tingzhu-village/tingzhu-village-20261128-v001/mid-autumn/8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354/tiles/r04_c04",
+      "sha256": "5666089c3e94d5c531c7c6d1cd18713ab65f8c05bcd1280f7e4ebc03f3bfcd52",
+      "bytes": 1327474,
+      "nativeSha256": "8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354",
+      "nativePixels": 1024
+    },
+    {
+      "row": 4,
+      "column": 5,
+      "resourcePath": "World/QdaoMaps20261102/tingzhu-village/tingzhu-village-20261128-v001/mid-autumn/8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354/tiles/r04_c05",
+      "sha256": "70250c447d5c9c2e3fc75b2e84c8a7426d934ded0477d14bfb7a7b657021f4ad",
+      "bytes": 1400115,
+      "nativeSha256": "8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354",
+      "nativePixels": 1024
+    },
+    {
+      "row": 4,
+      "column": 6,
+      "resourcePath": "World/QdaoMaps20261102/tingzhu-village/tingzhu-village-20261128-v001/mid-autumn/8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354/tiles/r04_c06",
+      "sha256": "186e7ced939aea6b667c95d2cdad72c8b8f91ac68bdfffbaba28b4aedee2d3be",
+      "bytes": 1151035,
+      "nativeSha256": "8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354",
+      "nativePixels": 1024
+    },
+    {
+      "row": 4,
+      "column": 7,
+      "resourcePath": "World/QdaoMaps20261102/tingzhu-village/tingzhu-village-20261128-v001/mid-autumn/8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354/tiles/r04_c07",
+      "sha256": "659c05237fbd30ce42e0a53ea8b3dcba5c104b1950987939b8de06b52321f4c1",
+      "bytes": 1205292,
+      "nativeSha256": "8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354",
+      "nativePixels": 1024
+    },
+    {
+      "row": 4,
+      "column": 8,
+      "resourcePath": "World/QdaoMaps20261102/tingzhu-village/tingzhu-village-20261128-v001/mid-autumn/8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354/tiles/r04_c08",
+      "sha256": "4da59ec99dc15b4daabd58683c3b76c2f6a869a070a5ef588067925d10aa6e52",
+      "bytes": 1148330,
+      "nativeSha256": "8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354",
+      "nativePixels": 1024
+    },
+    {
+      "row": 4,
+      "column": 9,
+      "resourcePath": "World/QdaoMaps20261102/tingzhu-village/tingzhu-village-20261128-v001/mid-autumn/8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354/tiles/r04_c09",
+      "sha256": "f236adcd76b4cc796bc7b7b268320a982188fabe9da5c1467a7e7647e8e0713e",
+      "bytes": 1192852,
+      "nativeSha256": "8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354",
+      "nativePixels": 1024
+    },
+    {
+      "row": 4,
+      "column": 10,
+      "resourcePath": "World/QdaoMaps20261102/tingzhu-village/tingzhu-village-20261128-v001/mid-autumn/8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354/tiles/r04_c10",
+      "sha256": "390e321408115c86c1486963c18617cf35ce918af162181b0159ebaa81186c3c",
+      "bytes": 1314272,
+      "nativeSha256": "8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354",
+      "nativePixels": 1024
+    },
+    {
+      "row": 4,
+      "column": 11,
+      "resourcePath": "World/QdaoMaps20261102/tingzhu-village/tingzhu-village-20261128-v001/mid-autumn/8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354/tiles/r04_c11",
+      "sha256": "cafa07da2b77b91131598b53762f3663a2ff18688d02ad0daf80a90716bf2a1d",
+      "bytes": 1264936,
+      "nativeSha256": "8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354",
+      "nativePixels": 1024
+    },
+    {
+      "row": 4,
+      "column": 12,
+      "resourcePath": "World/QdaoMaps20261102/tingzhu-village/tingzhu-village-20261128-v001/mid-autumn/8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354/tiles/r04_c12",
+      "sha256": "f8b1f8e22c1282e1efc11b3af44f9c3dc1d0e637e7415a6f8d0bbe785339771b",
+      "bytes": 285641,
+      "nativeSha256": "8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354",
+      "nativePixels": 1024
+    },
+    {
+      "row": 5,
+      "column": 1,
+      "resourcePath": "World/QdaoMaps20261102/tingzhu-village/tingzhu-village-20261128-v001/mid-autumn/8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354/tiles/r05_c01",
+      "sha256": "cfc26e3c6d386e8c5f5c2b5e50b44025a46ae6d43912a101025293457e85d7c0",
+      "bytes": 1225697,
+      "nativeSha256": "8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354",
+      "nativePixels": 1024
+    },
+    {
+      "row": 5,
+      "column": 2,
+      "resourcePath": "World/QdaoMaps20261102/tingzhu-village/tingzhu-village-20261128-v001/mid-autumn/8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354/tiles/r05_c02",
+      "sha256": "d961439a460b29f2be05d03ede6529c7bd4d39561ecdd8ef6cc67dca0c3cd886",
+      "bytes": 1279428,
+      "nativeSha256": "8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354",
+      "nativePixels": 1024
+    },
+    {
+      "row": 5,
+      "column": 3,
+      "resourcePath": "World/QdaoMaps20261102/tingzhu-village/tingzhu-village-20261128-v001/mid-autumn/8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354/tiles/r05_c03",
+      "sha256": "d547465f4d5e2d3fcdba8c0d32ff20c9313e1d58404afdcc4d140f7dcf63520a",
+      "bytes": 1065374,
+      "nativeSha256": "8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354",
+      "nativePixels": 1024
+    },
+    {
+      "row": 5,
+      "column": 4,
+      "resourcePath": "World/QdaoMaps20261102/tingzhu-village/tingzhu-village-20261128-v001/mid-autumn/8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354/tiles/r05_c04",
+      "sha256": "55cb2d428cc633e5ac8e268ec133dd0d4469420a81013347c02e774ee175c86e",
+      "bytes": 924226,
+      "nativeSha256": "8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354",
+      "nativePixels": 1024
+    },
+    {
+      "row": 5,
+      "column": 5,
+      "resourcePath": "World/QdaoMaps20261102/tingzhu-village/tingzhu-village-20261128-v001/mid-autumn/8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354/tiles/r05_c05",
+      "sha256": "bfcb0f9f6d831948aa4f6f8d3b10e2523ea49ab93f590dec6566b79f0ed4eb24",
+      "bytes": 1153088,
+      "nativeSha256": "8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354",
+      "nativePixels": 1024
+    },
+    {
+      "row": 5,
+      "column": 6,
+      "resourcePath": "World/QdaoMaps20261102/tingzhu-village/tingzhu-village-20261128-v001/mid-autumn/8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354/tiles/r05_c06",
+      "sha256": "453c58831ecad238181469decc9ac095708dad2afea8d57e29c40b6695c121ad",
+      "bytes": 1088476,
+      "nativeSha256": "8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354",
+      "nativePixels": 1024
+    },
+    {
+      "row": 5,
+      "column": 7,
+      "resourcePath": "World/QdaoMaps20261102/tingzhu-village/tingzhu-village-20261128-v001/mid-autumn/8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354/tiles/r05_c07",
+      "sha256": "39f174fd86829b70b91932795c848f98a0d8ef0425b37ae8604cc0aed9d3727d",
+      "bytes": 1280475,
+      "nativeSha256": "8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354",
+      "nativePixels": 1024
+    },
+    {
+      "row": 5,
+      "column": 8,
+      "resourcePath": "World/QdaoMaps20261102/tingzhu-village/tingzhu-village-20261128-v001/mid-autumn/8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354/tiles/r05_c08",
+      "sha256": "39c641b4a052910ae5433854cb78e7bfbd5afe0d93534f257f3fce8ac355d8d3",
+      "bytes": 1146634,
+      "nativeSha256": "8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354",
+      "nativePixels": 1024
+    },
+    {
+      "row": 5,
+      "column": 9,
+      "resourcePath": "World/QdaoMaps20261102/tingzhu-village/tingzhu-village-20261128-v001/mid-autumn/8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354/tiles/r05_c09",
+      "sha256": "68940ef814787421ee36362152520dc8cc19dfd55625ec555a1811a55ab3f7bb",
+      "bytes": 1195185,
+      "nativeSha256": "8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354",
+      "nativePixels": 1024
+    },
+    {
+      "row": 5,
+      "column": 10,
+      "resourcePath": "World/QdaoMaps20261102/tingzhu-village/tingzhu-village-20261128-v001/mid-autumn/8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354/tiles/r05_c10",
+      "sha256": "6dc4f1397acb3c462ffc474eb5704e256273640db50d34ef6405ae51f96259ee",
+      "bytes": 1181229,
+      "nativeSha256": "8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354",
+      "nativePixels": 1024
+    },
+    {
+      "row": 5,
+      "column": 11,
+      "resourcePath": "World/QdaoMaps20261102/tingzhu-village/tingzhu-village-20261128-v001/mid-autumn/8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354/tiles/r05_c11",
+      "sha256": "addceaea697e862a69c742d0e605667b3615a20d6cc25415e8de646507453217",
+      "bytes": 1120689,
+      "nativeSha256": "8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354",
+      "nativePixels": 1024
+    },
+    {
+      "row": 5,
+      "column": 12,
+      "resourcePath": "World/QdaoMaps20261102/tingzhu-village/tingzhu-village-20261128-v001/mid-autumn/8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354/tiles/r05_c12",
+      "sha256": "2e2d7270030890bf6d504676207d79b1e196fea27e6730450bf2fe6718c93887",
+      "bytes": 363029,
+      "nativeSha256": "8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354",
+      "nativePixels": 1024
+    },
+    {
+      "row": 6,
+      "column": 1,
+      "resourcePath": "World/QdaoMaps20261102/tingzhu-village/tingzhu-village-20261128-v001/mid-autumn/8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354/tiles/r06_c01",
+      "sha256": "d431bdd539910efd116dd399fbfe80eeb2d10b723af04e2d6a7cad82f24f1cc8",
+      "bytes": 1283708,
+      "nativeSha256": "8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354",
+      "nativePixels": 1024
+    },
+    {
+      "row": 6,
+      "column": 2,
+      "resourcePath": "World/QdaoMaps20261102/tingzhu-village/tingzhu-village-20261128-v001/mid-autumn/8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354/tiles/r06_c02",
+      "sha256": "2e86da3f8bc5c76ce864356d4c3cb33724d584bd0232b308b6bdbcd01dd2cb31",
+      "bytes": 1288736,
+      "nativeSha256": "8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354",
+      "nativePixels": 1024
+    },
+    {
+      "row": 6,
+      "column": 3,
+      "resourcePath": "World/QdaoMaps20261102/tingzhu-village/tingzhu-village-20261128-v001/mid-autumn/8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354/tiles/r06_c03",
+      "sha256": "012811a29d6e9797101dc1bf4fca7b0e9efd67d2f711fe1ffec6df0056eca6e5",
+      "bytes": 1195376,
+      "nativeSha256": "8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354",
+      "nativePixels": 1024
+    },
+    {
+      "row": 6,
+      "column": 4,
+      "resourcePath": "World/QdaoMaps20261102/tingzhu-village/tingzhu-village-20261128-v001/mid-autumn/8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354/tiles/r06_c04",
+      "sha256": "dca7625956dc4d354e1d276824f0a808b0990fb485f7e73151d6468ce3d52f2f",
+      "bytes": 1012643,
+      "nativeSha256": "8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354",
+      "nativePixels": 1024
+    },
+    {
+      "row": 6,
+      "column": 5,
+      "resourcePath": "World/QdaoMaps20261102/tingzhu-village/tingzhu-village-20261128-v001/mid-autumn/8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354/tiles/r06_c05",
+      "sha256": "2c0cbf63213369b7d78d94645cd6066a45765d6cd5fb56b1dccbe6cfab494ec8",
+      "bytes": 1236237,
+      "nativeSha256": "8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354",
+      "nativePixels": 1024
+    },
+    {
+      "row": 6,
+      "column": 6,
+      "resourcePath": "World/QdaoMaps20261102/tingzhu-village/tingzhu-village-20261128-v001/mid-autumn/8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354/tiles/r06_c06",
+      "sha256": "222ab05eb755d79dad379ddb6705eaee417ae3391cfcaf835055d53f1482494d",
+      "bytes": 1215701,
+      "nativeSha256": "8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354",
+      "nativePixels": 1024
+    },
+    {
+      "row": 6,
+      "column": 7,
+      "resourcePath": "World/QdaoMaps20261102/tingzhu-village/tingzhu-village-20261128-v001/mid-autumn/8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354/tiles/r06_c07",
+      "sha256": "0f784ba277fc90b9ce3812b077b1b5f1e0bf9920e13d4cc62fa78457727e3b57",
+      "bytes": 1188061,
+      "nativeSha256": "8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354",
+      "nativePixels": 1024
+    },
+    {
+      "row": 6,
+      "column": 8,
+      "resourcePath": "World/QdaoMaps20261102/tingzhu-village/tingzhu-village-20261128-v001/mid-autumn/8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354/tiles/r06_c08",
+      "sha256": "1b345d6ca2c7ece70a1f825da99998034d3a09f494fb68c215629045be5014ad",
+      "bytes": 1180733,
+      "nativeSha256": "8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354",
+      "nativePixels": 1024
+    },
+    {
+      "row": 6,
+      "column": 9,
+      "resourcePath": "World/QdaoMaps20261102/tingzhu-village/tingzhu-village-20261128-v001/mid-autumn/8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354/tiles/r06_c09",
+      "sha256": "ea7181e911f7156e6d3ff78b27e2ffa9c68dfcbdce84aef765c62197fa1965aa",
+      "bytes": 1076675,
+      "nativeSha256": "8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354",
+      "nativePixels": 1024
+    },
+    {
+      "row": 6,
+      "column": 10,
+      "resourcePath": "World/QdaoMaps20261102/tingzhu-village/tingzhu-village-20261128-v001/mid-autumn/8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354/tiles/r06_c10",
+      "sha256": "95ffe24eda39f6ae42f1485391083388c9832654d4b4eb854eef6efd8a4783e0",
+      "bytes": 927110,
+      "nativeSha256": "8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354",
+      "nativePixels": 1024
+    },
+    {
+      "row": 6,
+      "column": 11,
+      "resourcePath": "World/QdaoMaps20261102/tingzhu-village/tingzhu-village-20261128-v001/mid-autumn/8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354/tiles/r06_c11",
+      "sha256": "21ff10432407371b36beac072e103299f1233718f166d04fed4318f29666fb93",
+      "bytes": 1010420,
+      "nativeSha256": "8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354",
+      "nativePixels": 1024
+    },
+    {
+      "row": 6,
+      "column": 12,
+      "resourcePath": "World/QdaoMaps20261102/tingzhu-village/tingzhu-village-20261128-v001/mid-autumn/8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354/tiles/r06_c12",
+      "sha256": "2c99c19f5d5c8444761ded93e6dbcad5694c89879705f1df383ee5da13f286a5",
+      "bytes": 290418,
+      "nativeSha256": "8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354",
+      "nativePixels": 1024
+    },
+    {
+      "row": 7,
+      "column": 1,
+      "resourcePath": "World/QdaoMaps20261102/tingzhu-village/tingzhu-village-20261128-v001/mid-autumn/8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354/tiles/r07_c01",
+      "sha256": "ef90b8d13d50a52ffd22e6ad17068b7892d47e1ad720d6839e109dea1f8d683e",
+      "bytes": 1242014,
+      "nativeSha256": "8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354",
+      "nativePixels": 1024
+    },
+    {
+      "row": 7,
+      "column": 2,
+      "resourcePath": "World/QdaoMaps20261102/tingzhu-village/tingzhu-village-20261128-v001/mid-autumn/8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354/tiles/r07_c02",
+      "sha256": "c0aa773fba4efea8b84b80edf9dd7aea6974452d23536f8d087aeb407265ea9c",
+      "bytes": 1404550,
+      "nativeSha256": "8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354",
+      "nativePixels": 1024
+    },
+    {
+      "row": 7,
+      "column": 3,
+      "resourcePath": "World/QdaoMaps20261102/tingzhu-village/tingzhu-village-20261128-v001/mid-autumn/8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354/tiles/r07_c03",
+      "sha256": "2259c4b0817ea7d340c76fa4da871b363b71b9fdb70c0fa5156b58c6d4c68888",
+      "bytes": 1428897,
+      "nativeSha256": "8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354",
+      "nativePixels": 1024
+    },
+    {
+      "row": 7,
+      "column": 4,
+      "resourcePath": "World/QdaoMaps20261102/tingzhu-village/tingzhu-village-20261128-v001/mid-autumn/8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354/tiles/r07_c04",
+      "sha256": "e6ddb2ab00404cde4fb43fd7b24649b2b48dab7480e8cec7ad77c7c8f801335e",
+      "bytes": 1178842,
+      "nativeSha256": "8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354",
+      "nativePixels": 1024
+    },
+    {
+      "row": 7,
+      "column": 5,
+      "resourcePath": "World/QdaoMaps20261102/tingzhu-village/tingzhu-village-20261128-v001/mid-autumn/8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354/tiles/r07_c05",
+      "sha256": "e002d4c43a4f8ca1786f5832de4ada22a481a7d46a66857509a48ef538d52b06",
+      "bytes": 1208274,
+      "nativeSha256": "8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354",
+      "nativePixels": 1024
+    },
+    {
+      "row": 7,
+      "column": 6,
+      "resourcePath": "World/QdaoMaps20261102/tingzhu-village/tingzhu-village-20261128-v001/mid-autumn/8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354/tiles/r07_c06",
+      "sha256": "3204c5aba393024dfc9b336269c9162d2bec7c6414159dd7ebc9e2cf5e9ea251",
+      "bytes": 1227041,
+      "nativeSha256": "8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354",
+      "nativePixels": 1024
+    },
+    {
+      "row": 7,
+      "column": 7,
+      "resourcePath": "World/QdaoMaps20261102/tingzhu-village/tingzhu-village-20261128-v001/mid-autumn/8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354/tiles/r07_c07",
+      "sha256": "7c1b5bc9df3d730d9795701fa625bfbc0780eaa528f8e416bf635c42fa40b04e",
+      "bytes": 1376501,
+      "nativeSha256": "8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354",
+      "nativePixels": 1024
+    },
+    {
+      "row": 7,
+      "column": 8,
+      "resourcePath": "World/QdaoMaps20261102/tingzhu-village/tingzhu-village-20261128-v001/mid-autumn/8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354/tiles/r07_c08",
+      "sha256": "7464efb8c31c46265676ab2dc29fb276bbeaef08fc4d148799d3e80ca9a8d153",
+      "bytes": 1072655,
+      "nativeSha256": "8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354",
+      "nativePixels": 1024
+    },
+    {
+      "row": 7,
+      "column": 9,
+      "resourcePath": "World/QdaoMaps20261102/tingzhu-village/tingzhu-village-20261128-v001/mid-autumn/8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354/tiles/r07_c09",
+      "sha256": "216618591485b8a40555fe3fa1b22576b0bcb125c3416dbdec6dcbc5e76b4b13",
+      "bytes": 1136115,
+      "nativeSha256": "8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354",
+      "nativePixels": 1024
+    },
+    {
+      "row": 7,
+      "column": 10,
+      "resourcePath": "World/QdaoMaps20261102/tingzhu-village/tingzhu-village-20261128-v001/mid-autumn/8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354/tiles/r07_c10",
+      "sha256": "8aa8df061c3050163c41eb6919cc320c45a3dfc0a169f4b7a38dfc3559e05d12",
+      "bytes": 1104265,
+      "nativeSha256": "8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354",
+      "nativePixels": 1024
+    },
+    {
+      "row": 7,
+      "column": 11,
+      "resourcePath": "World/QdaoMaps20261102/tingzhu-village/tingzhu-village-20261128-v001/mid-autumn/8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354/tiles/r07_c11",
+      "sha256": "d5d7f50c2e94ee4786a21dc127578bb00f290957cd90d9617022175e60426492",
+      "bytes": 929413,
+      "nativeSha256": "8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354",
+      "nativePixels": 1024
+    },
+    {
+      "row": 7,
+      "column": 12,
+      "resourcePath": "World/QdaoMaps20261102/tingzhu-village/tingzhu-village-20261128-v001/mid-autumn/8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354/tiles/r07_c12",
+      "sha256": "b2f6fdb961d3b37726200fb7697407cf8150a54a0e4ff064d0d6fab93628f176",
+      "bytes": 326767,
+      "nativeSha256": "8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354",
+      "nativePixels": 1024
+    },
+    {
+      "row": 8,
+      "column": 1,
+      "resourcePath": "World/QdaoMaps20261102/tingzhu-village/tingzhu-village-20261128-v001/mid-autumn/8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354/tiles/r08_c01",
+      "sha256": "7472e8c15ac6752af16776d253ffdc51f7176bd6f91cd1a7064acf002d15d028",
+      "bytes": 1258700,
+      "nativeSha256": "8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354",
+      "nativePixels": 1024
+    },
+    {
+      "row": 8,
+      "column": 2,
+      "resourcePath": "World/QdaoMaps20261102/tingzhu-village/tingzhu-village-20261128-v001/mid-autumn/8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354/tiles/r08_c02",
+      "sha256": "e7bf330a0771b538a454697ed83bb144e9ace547a170c666ec90a910b6a075bd",
+      "bytes": 1177349,
+      "nativeSha256": "8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354",
+      "nativePixels": 1024
+    },
+    {
+      "row": 8,
+      "column": 3,
+      "resourcePath": "World/QdaoMaps20261102/tingzhu-village/tingzhu-village-20261128-v001/mid-autumn/8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354/tiles/r08_c03",
+      "sha256": "316288b4ffca0812d30180276692e335091fd229ac7962402e66ca05cec39a03",
+      "bytes": 1027254,
+      "nativeSha256": "8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354",
+      "nativePixels": 1024
+    },
+    {
+      "row": 8,
+      "column": 4,
+      "resourcePath": "World/QdaoMaps20261102/tingzhu-village/tingzhu-village-20261128-v001/mid-autumn/8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354/tiles/r08_c04",
+      "sha256": "d94d9c4d758b9b6ff74fc69edcf2bb9edabc35f68f5bd128255db76e3e0757fe",
+      "bytes": 1074940,
+      "nativeSha256": "8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354",
+      "nativePixels": 1024
+    },
+    {
+      "row": 8,
+      "column": 5,
+      "resourcePath": "World/QdaoMaps20261102/tingzhu-village/tingzhu-village-20261128-v001/mid-autumn/8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354/tiles/r08_c05",
+      "sha256": "fe142ca85ec4d3c460ab551bbde43121ba091f1c248b6465f13399bb4920974e",
+      "bytes": 1381178,
+      "nativeSha256": "8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354",
+      "nativePixels": 1024
+    },
+    {
+      "row": 8,
+      "column": 6,
+      "resourcePath": "World/QdaoMaps20261102/tingzhu-village/tingzhu-village-20261128-v001/mid-autumn/8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354/tiles/r08_c06",
+      "sha256": "bbeb1ccc570fbc79d1ecb6a02b3ba64f4d3ebd2c72884a625f2745507b776aca",
+      "bytes": 1045673,
+      "nativeSha256": "8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354",
+      "nativePixels": 1024
+    },
+    {
+      "row": 8,
+      "column": 7,
+      "resourcePath": "World/QdaoMaps20261102/tingzhu-village/tingzhu-village-20261128-v001/mid-autumn/8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354/tiles/r08_c07",
+      "sha256": "de6647cc22419213fa1586c8f70ad9ffb536f91f871739db447ae40537974450",
+      "bytes": 1167920,
+      "nativeSha256": "8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354",
+      "nativePixels": 1024
+    },
+    {
+      "row": 8,
+      "column": 8,
+      "resourcePath": "World/QdaoMaps20261102/tingzhu-village/tingzhu-village-20261128-v001/mid-autumn/8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354/tiles/r08_c08",
+      "sha256": "f7f466d7aba8f66f20ce72de48007e69ef51a7076bd11a4b19205a5e9e39ceaf",
+      "bytes": 1315719,
+      "nativeSha256": "8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354",
+      "nativePixels": 1024
+    },
+    {
+      "row": 8,
+      "column": 9,
+      "resourcePath": "World/QdaoMaps20261102/tingzhu-village/tingzhu-village-20261128-v001/mid-autumn/8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354/tiles/r08_c09",
+      "sha256": "35741fbbaaa0e6789c14589cfc5d36a63e065412f5fa04dfeb1e24fbd76e63a3",
+      "bytes": 1294179,
+      "nativeSha256": "8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354",
+      "nativePixels": 1024
+    },
+    {
+      "row": 8,
+      "column": 10,
+      "resourcePath": "World/QdaoMaps20261102/tingzhu-village/tingzhu-village-20261128-v001/mid-autumn/8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354/tiles/r08_c10",
+      "sha256": "5f34fb3e26c2a3be0befa2a1f6b915753e3a3841acbf0bcb83c43c77c3f8624b",
+      "bytes": 1226251,
+      "nativeSha256": "8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354",
+      "nativePixels": 1024
+    },
+    {
+      "row": 8,
+      "column": 11,
+      "resourcePath": "World/QdaoMaps20261102/tingzhu-village/tingzhu-village-20261128-v001/mid-autumn/8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354/tiles/r08_c11",
+      "sha256": "b19a34e6cada4b79528645e7d5f4de9553e713dcbdb50b2de55ac3f4e3a80485",
+      "bytes": 1218605,
+      "nativeSha256": "8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354",
+      "nativePixels": 1024
+    },
+    {
+      "row": 8,
+      "column": 12,
+      "resourcePath": "World/QdaoMaps20261102/tingzhu-village/tingzhu-village-20261128-v001/mid-autumn/8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354/tiles/r08_c12",
+      "sha256": "65e8e912fdf7d31b64ec09606f77ad11a5185042a85d920ee4dcc756e88ec2c6",
+      "bytes": 402666,
+      "nativeSha256": "8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354",
+      "nativePixels": 1024
+    },
+    {
+      "row": 9,
+      "column": 1,
+      "resourcePath": "World/QdaoMaps20261102/tingzhu-village/tingzhu-village-20261128-v001/mid-autumn/8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354/tiles/r09_c01",
+      "sha256": "b466ae0725bef8f886a63d3619a30c4fc68c35f2543e9ce85002321e763bc6d4",
+      "bytes": 1239646,
+      "nativeSha256": "8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354",
+      "nativePixels": 1024
+    },
+    {
+      "row": 9,
+      "column": 2,
+      "resourcePath": "World/QdaoMaps20261102/tingzhu-village/tingzhu-village-20261128-v001/mid-autumn/8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354/tiles/r09_c02",
+      "sha256": "d0c156f869e9a072d936dc67d0e7783c1e5fa1c3814ac5dae992bd53ba067ea2",
+      "bytes": 1228174,
+      "nativeSha256": "8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354",
+      "nativePixels": 1024
+    },
+    {
+      "row": 9,
+      "column": 3,
+      "resourcePath": "World/QdaoMaps20261102/tingzhu-village/tingzhu-village-20261128-v001/mid-autumn/8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354/tiles/r09_c03",
+      "sha256": "3bc979e0a331d345e0dc188af7a70761d3c4d5ef1d8727b6e4050ec5f7cf053f",
+      "bytes": 1135563,
+      "nativeSha256": "8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354",
+      "nativePixels": 1024
+    },
+    {
+      "row": 9,
+      "column": 4,
+      "resourcePath": "World/QdaoMaps20261102/tingzhu-village/tingzhu-village-20261128-v001/mid-autumn/8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354/tiles/r09_c04",
+      "sha256": "eeb630aa87155e2bc5c033228b402c961f5a2471d1c6c995cd6571cf4d57a753",
+      "bytes": 920359,
+      "nativeSha256": "8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354",
+      "nativePixels": 1024
+    },
+    {
+      "row": 9,
+      "column": 5,
+      "resourcePath": "World/QdaoMaps20261102/tingzhu-village/tingzhu-village-20261128-v001/mid-autumn/8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354/tiles/r09_c05",
+      "sha256": "95c342b68b100e395ecde2d4932ec1bb5250aa455db29f7e60a11b43389b9354",
+      "bytes": 1137440,
+      "nativeSha256": "8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354",
+      "nativePixels": 1024
+    },
+    {
+      "row": 9,
+      "column": 6,
+      "resourcePath": "World/QdaoMaps20261102/tingzhu-village/tingzhu-village-20261128-v001/mid-autumn/8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354/tiles/r09_c06",
+      "sha256": "0e215b3eb7894dc3461e8dd075bdfb28db3520ad31653d0be43ef7569021c0f3",
+      "bytes": 1011587,
+      "nativeSha256": "8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354",
+      "nativePixels": 1024
+    },
+    {
+      "row": 9,
+      "column": 7,
+      "resourcePath": "World/QdaoMaps20261102/tingzhu-village/tingzhu-village-20261128-v001/mid-autumn/8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354/tiles/r09_c07",
+      "sha256": "9d4c98f01191251b312d9dbed1922b9a2f94be531dc3bdc7d6d31dacb358026c",
+      "bytes": 1251862,
+      "nativeSha256": "8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354",
+      "nativePixels": 1024
+    },
+    {
+      "row": 9,
+      "column": 8,
+      "resourcePath": "World/QdaoMaps20261102/tingzhu-village/tingzhu-village-20261128-v001/mid-autumn/8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354/tiles/r09_c08",
+      "sha256": "6c09c1c35c7b4335b59f93bf3d96eee6cddcd5ea58b6cc3cd98487a07bda51e1",
+      "bytes": 1302794,
+      "nativeSha256": "8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354",
+      "nativePixels": 1024
+    },
+    {
+      "row": 9,
+      "column": 9,
+      "resourcePath": "World/QdaoMaps20261102/tingzhu-village/tingzhu-village-20261128-v001/mid-autumn/8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354/tiles/r09_c09",
+      "sha256": "004f2bd32e3cf544804f08fdc825d986247dfb266c7c560517775fde7caeaed5",
+      "bytes": 1308336,
+      "nativeSha256": "8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354",
+      "nativePixels": 1024
+    },
+    {
+      "row": 9,
+      "column": 10,
+      "resourcePath": "World/QdaoMaps20261102/tingzhu-village/tingzhu-village-20261128-v001/mid-autumn/8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354/tiles/r09_c10",
+      "sha256": "cddc9214257a786ad28d8bc3bf1a230e5e5db88679161fbb1b1f832e2705b3e5",
+      "bytes": 1332327,
+      "nativeSha256": "8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354",
+      "nativePixels": 1024
+    },
+    {
+      "row": 9,
+      "column": 11,
+      "resourcePath": "World/QdaoMaps20261102/tingzhu-village/tingzhu-village-20261128-v001/mid-autumn/8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354/tiles/r09_c11",
+      "sha256": "50766f5d39b3b601968cca086940f8b0911d23545c36b33a844fab99c4f0d20f",
+      "bytes": 1294415,
+      "nativeSha256": "8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354",
+      "nativePixels": 1024
+    },
+    {
+      "row": 9,
+      "column": 12,
+      "resourcePath": "World/QdaoMaps20261102/tingzhu-village/tingzhu-village-20261128-v001/mid-autumn/8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354/tiles/r09_c12",
+      "sha256": "a90271dee89746c9290a9e41e13fd57eed5fd3b6debe44e83dc4509a4241d2fc",
+      "bytes": 341181,
+      "nativeSha256": "8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354",
+      "nativePixels": 1024
+    },
+    {
+      "row": 10,
+      "column": 1,
+      "resourcePath": "World/QdaoMaps20261102/tingzhu-village/tingzhu-village-20261128-v001/mid-autumn/8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354/tiles/r10_c01",
+      "sha256": "ec9c3ccc8c59cd0f36b0f936acff4fe5b306684e7777e4a9f329da0e4b3c0da7",
+      "bytes": 1154417,
+      "nativeSha256": "8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354",
+      "nativePixels": 1024
+    },
+    {
+      "row": 10,
+      "column": 2,
+      "resourcePath": "World/QdaoMaps20261102/tingzhu-village/tingzhu-village-20261128-v001/mid-autumn/8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354/tiles/r10_c02",
+      "sha256": "6891c02899da02d9c1571eb4cdd0a3b2cd701925650ed4f4177301cd5539f50e",
+      "bytes": 1323524,
+      "nativeSha256": "8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354",
+      "nativePixels": 1024
+    },
+    {
+      "row": 10,
+      "column": 3,
+      "resourcePath": "World/QdaoMaps20261102/tingzhu-village/tingzhu-village-20261128-v001/mid-autumn/8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354/tiles/r10_c03",
+      "sha256": "fc25abb32d31fd724528672a576a5375c263c90e7f65d7175d74bc0f53ee477f",
+      "bytes": 1274958,
+      "nativeSha256": "8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354",
+      "nativePixels": 1024
+    },
+    {
+      "row": 10,
+      "column": 4,
+      "resourcePath": "World/QdaoMaps20261102/tingzhu-village/tingzhu-village-20261128-v001/mid-autumn/8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354/tiles/r10_c04",
+      "sha256": "12386c591f768bae1338674564fa5d8f9fc3bba88562fcadc82ffd34df4ea8ca",
+      "bytes": 1321813,
+      "nativeSha256": "8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354",
+      "nativePixels": 1024
+    },
+    {
+      "row": 10,
+      "column": 5,
+      "resourcePath": "World/QdaoMaps20261102/tingzhu-village/tingzhu-village-20261128-v001/mid-autumn/8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354/tiles/r10_c05",
+      "sha256": "9477d34012af35517b54e94da9c48346e2aa51855813807cc36915f0920eaaab",
+      "bytes": 1211181,
+      "nativeSha256": "8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354",
+      "nativePixels": 1024
+    },
+    {
+      "row": 10,
+      "column": 6,
+      "resourcePath": "World/QdaoMaps20261102/tingzhu-village/tingzhu-village-20261128-v001/mid-autumn/8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354/tiles/r10_c06",
+      "sha256": "285c285ca40ec4923a2dbba4474d9f9df737d6f9df1f9989989b1ef735647fb6",
+      "bytes": 1014499,
+      "nativeSha256": "8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354",
+      "nativePixels": 1024
+    },
+    {
+      "row": 10,
+      "column": 7,
+      "resourcePath": "World/QdaoMaps20261102/tingzhu-village/tingzhu-village-20261128-v001/mid-autumn/8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354/tiles/r10_c07",
+      "sha256": "d212d3a5b9882ecca790ce18273caa52cce5a4911421f4d6c3ae7eaa0385778d",
+      "bytes": 1012462,
+      "nativeSha256": "8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354",
+      "nativePixels": 1024
+    },
+    {
+      "row": 10,
+      "column": 8,
+      "resourcePath": "World/QdaoMaps20261102/tingzhu-village/tingzhu-village-20261128-v001/mid-autumn/8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354/tiles/r10_c08",
+      "sha256": "415d7383af50ff3faa86219c8aeb3ffc11e1ddac0316bc0d9f6f87fec9f96399",
+      "bytes": 1358882,
+      "nativeSha256": "8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354",
+      "nativePixels": 1024
+    },
+    {
+      "row": 10,
+      "column": 9,
+      "resourcePath": "World/QdaoMaps20261102/tingzhu-village/tingzhu-village-20261128-v001/mid-autumn/8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354/tiles/r10_c09",
+      "sha256": "3d5a5cefce6a9bd0788a3cbe1ac017f4eda3cb182fe2c7d75b159f5d62c08f87",
+      "bytes": 1237497,
+      "nativeSha256": "8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354",
+      "nativePixels": 1024
+    },
+    {
+      "row": 10,
+      "column": 10,
+      "resourcePath": "World/QdaoMaps20261102/tingzhu-village/tingzhu-village-20261128-v001/mid-autumn/8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354/tiles/r10_c10",
+      "sha256": "02801cf2da136fda45d4a6ed3851efbb31b6cfc97756719cc4594240b0ca9302",
+      "bytes": 1293896,
+      "nativeSha256": "8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354",
+      "nativePixels": 1024
+    },
+    {
+      "row": 10,
+      "column": 11,
+      "resourcePath": "World/QdaoMaps20261102/tingzhu-village/tingzhu-village-20261128-v001/mid-autumn/8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354/tiles/r10_c11",
+      "sha256": "454d6094684617a02874b3b580b98cd9dc3df1a7873cb7ffb0ef950f4993a01c",
+      "bytes": 1327990,
+      "nativeSha256": "8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354",
+      "nativePixels": 1024
+    },
+    {
+      "row": 10,
+      "column": 12,
+      "resourcePath": "World/QdaoMaps20261102/tingzhu-village/tingzhu-village-20261128-v001/mid-autumn/8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354/tiles/r10_c12",
+      "sha256": "ba73670d3c718bad0b957946b62cf246c6eccd1308cd8755f5f3ad190360d0dc",
+      "bytes": 367778,
+      "nativeSha256": "8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354",
+      "nativePixels": 1024
+    },
+    {
+      "row": 11,
+      "column": 1,
+      "resourcePath": "World/QdaoMaps20261102/tingzhu-village/tingzhu-village-20261128-v001/mid-autumn/8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354/tiles/r11_c01",
+      "sha256": "cf0663ada9c28d7c879eac457bfd4bf7f039f0bf3a26f90f95f6e4a6aa5af4d0",
+      "bytes": 983578,
+      "nativeSha256": "8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354",
+      "nativePixels": 1024
+    },
+    {
+      "row": 11,
+      "column": 2,
+      "resourcePath": "World/QdaoMaps20261102/tingzhu-village/tingzhu-village-20261128-v001/mid-autumn/8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354/tiles/r11_c02",
+      "sha256": "73c9ddeb631bb16f10441dc3b457275f56e09dda94f955707479d59ec70bf7af",
+      "bytes": 1324468,
+      "nativeSha256": "8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354",
+      "nativePixels": 1024
+    },
+    {
+      "row": 11,
+      "column": 3,
+      "resourcePath": "World/QdaoMaps20261102/tingzhu-village/tingzhu-village-20261128-v001/mid-autumn/8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354/tiles/r11_c03",
+      "sha256": "898535070b2d9aa44947f1c5a3c2e48f89a2af39649f99bec04f88bca049e891",
+      "bytes": 1320517,
+      "nativeSha256": "8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354",
+      "nativePixels": 1024
+    },
+    {
+      "row": 11,
+      "column": 4,
+      "resourcePath": "World/QdaoMaps20261102/tingzhu-village/tingzhu-village-20261128-v001/mid-autumn/8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354/tiles/r11_c04",
+      "sha256": "10af1984214b10131c7635e2780bba23a12eeb35bdebf391bd38585b757b855b",
+      "bytes": 1322777,
+      "nativeSha256": "8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354",
+      "nativePixels": 1024
+    },
+    {
+      "row": 11,
+      "column": 5,
+      "resourcePath": "World/QdaoMaps20261102/tingzhu-village/tingzhu-village-20261128-v001/mid-autumn/8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354/tiles/r11_c05",
+      "sha256": "6fb3b121fbd8779bd772229e5f4c4a0ed891eace63abcfff2033ef702d4b999c",
+      "bytes": 1159308,
+      "nativeSha256": "8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354",
+      "nativePixels": 1024
+    },
+    {
+      "row": 11,
+      "column": 6,
+      "resourcePath": "World/QdaoMaps20261102/tingzhu-village/tingzhu-village-20261128-v001/mid-autumn/8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354/tiles/r11_c06",
+      "sha256": "c916e920bd6ac84a56fa64948ec6f9266bf9ea44a966dbda2d85a89cd9f69338",
+      "bytes": 995678,
+      "nativeSha256": "8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354",
+      "nativePixels": 1024
+    },
+    {
+      "row": 11,
+      "column": 7,
+      "resourcePath": "World/QdaoMaps20261102/tingzhu-village/tingzhu-village-20261128-v001/mid-autumn/8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354/tiles/r11_c07",
+      "sha256": "3cc62cd5c83bc83a615f4cf5f81511c2bed646244e3202fc22b1e4b6468c27cd",
+      "bytes": 1095819,
+      "nativeSha256": "8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354",
+      "nativePixels": 1024
+    },
+    {
+      "row": 11,
+      "column": 8,
+      "resourcePath": "World/QdaoMaps20261102/tingzhu-village/tingzhu-village-20261128-v001/mid-autumn/8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354/tiles/r11_c08",
+      "sha256": "f02ba1b0c7ee1bc918832a4b69b4b7ceb2bda3ac6991d8830b689844d51c25e7",
+      "bytes": 1297252,
+      "nativeSha256": "8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354",
+      "nativePixels": 1024
+    },
+    {
+      "row": 11,
+      "column": 9,
+      "resourcePath": "World/QdaoMaps20261102/tingzhu-village/tingzhu-village-20261128-v001/mid-autumn/8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354/tiles/r11_c09",
+      "sha256": "73f104c19702a7d490ba45051ffc68e923f507b5f4c5487838ca2a6bf183c1c0",
+      "bytes": 1312204,
+      "nativeSha256": "8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354",
+      "nativePixels": 1024
+    },
+    {
+      "row": 11,
+      "column": 10,
+      "resourcePath": "World/QdaoMaps20261102/tingzhu-village/tingzhu-village-20261128-v001/mid-autumn/8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354/tiles/r11_c10",
+      "sha256": "461dab452fdedf6cb1d6bd09511253200bd74130fc1a2b3f0720a428d3804588",
+      "bytes": 1376776,
+      "nativeSha256": "8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354",
+      "nativePixels": 1024
+    },
+    {
+      "row": 11,
+      "column": 11,
+      "resourcePath": "World/QdaoMaps20261102/tingzhu-village/tingzhu-village-20261128-v001/mid-autumn/8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354/tiles/r11_c11",
+      "sha256": "c101b7824fe7ec123958b7bca5646f4c51984b8511f03334323f8aeab643a35d",
+      "bytes": 1318647,
+      "nativeSha256": "8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354",
+      "nativePixels": 1024
+    },
+    {
+      "row": 11,
+      "column": 12,
+      "resourcePath": "World/QdaoMaps20261102/tingzhu-village/tingzhu-village-20261128-v001/mid-autumn/8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354/tiles/r11_c12",
+      "sha256": "9fdb2ca10ec20cf39f04a64af9cfcea7e7d7f9b35fe6bcc910cdb36df784c1ff",
+      "bytes": 156171,
+      "nativeSha256": "8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354",
+      "nativePixels": 1024
+    },
+    {
+      "row": 12,
+      "column": 1,
+      "resourcePath": "World/QdaoMaps20261102/tingzhu-village/tingzhu-village-20261128-v001/mid-autumn/8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354/tiles/r12_c01",
+      "sha256": "88478f5efb4f0a7c8c4e83b7ef18bb0e5bb5ad1d56d9dd5a18ad9dbef737653c",
+      "bytes": 4144,
+      "nativeSha256": "8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354",
+      "nativePixels": 1024
+    },
+    {
+      "row": 12,
+      "column": 2,
+      "resourcePath": "World/QdaoMaps20261102/tingzhu-village/tingzhu-village-20261128-v001/mid-autumn/8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354/tiles/r12_c02",
+      "sha256": "3f8154f4e42565cc7e62875ee01bd44d77d85192de956144bc766170ba153f05",
+      "bytes": 252261,
+      "nativeSha256": "8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354",
+      "nativePixels": 1024
+    },
+    {
+      "row": 12,
+      "column": 3,
+      "resourcePath": "World/QdaoMaps20261102/tingzhu-village/tingzhu-village-20261128-v001/mid-autumn/8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354/tiles/r12_c03",
+      "sha256": "73c730019d1d022b01ad30e3fe3508da173216e26135bc1341ce744571d3b134",
+      "bytes": 340725,
+      "nativeSha256": "8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354",
+      "nativePixels": 1024
+    },
+    {
+      "row": 12,
+      "column": 4,
+      "resourcePath": "World/QdaoMaps20261102/tingzhu-village/tingzhu-village-20261128-v001/mid-autumn/8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354/tiles/r12_c04",
+      "sha256": "3df3857647d79e14db7c6a55d88cf61d38e97c554910e87f67c0b1f32d1441d2",
+      "bytes": 360675,
+      "nativeSha256": "8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354",
+      "nativePixels": 1024
+    },
+    {
+      "row": 12,
+      "column": 5,
+      "resourcePath": "World/QdaoMaps20261102/tingzhu-village/tingzhu-village-20261128-v001/mid-autumn/8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354/tiles/r12_c05",
+      "sha256": "d48c2ab010c4d517c9f5099ce7bf4bc8a8ed0d456b85fdded656ef77014baa5f",
+      "bytes": 415284,
+      "nativeSha256": "8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354",
+      "nativePixels": 1024
+    },
+    {
+      "row": 12,
+      "column": 6,
+      "resourcePath": "World/QdaoMaps20261102/tingzhu-village/tingzhu-village-20261128-v001/mid-autumn/8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354/tiles/r12_c06",
+      "sha256": "af060f9802c662cbe79bce2260a191b2e3de932f23fcc275a579ccef1c86a5ba",
+      "bytes": 365647,
+      "nativeSha256": "8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354",
+      "nativePixels": 1024
+    },
+    {
+      "row": 12,
+      "column": 7,
+      "resourcePath": "World/QdaoMaps20261102/tingzhu-village/tingzhu-village-20261128-v001/mid-autumn/8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354/tiles/r12_c07",
+      "sha256": "0279f8c2cb4cb9418e1631fedfb309d5e42d6983ce97074e1eedc3d3cd243fad",
+      "bytes": 335994,
+      "nativeSha256": "8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354",
+      "nativePixels": 1024
+    },
+    {
+      "row": 12,
+      "column": 8,
+      "resourcePath": "World/QdaoMaps20261102/tingzhu-village/tingzhu-village-20261128-v001/mid-autumn/8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354/tiles/r12_c08",
+      "sha256": "7c4ac050e5664f2a6ca4466bbd6f96098f4ea49c51416241650402f614526d9c",
+      "bytes": 358737,
+      "nativeSha256": "8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354",
+      "nativePixels": 1024
+    },
+    {
+      "row": 12,
+      "column": 9,
+      "resourcePath": "World/QdaoMaps20261102/tingzhu-village/tingzhu-village-20261128-v001/mid-autumn/8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354/tiles/r12_c09",
+      "sha256": "2961e2728c64a6f87ceaa960a68ac82bc36d7736ccd23ca2a251604ea63f1908",
+      "bytes": 383121,
+      "nativeSha256": "8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354",
+      "nativePixels": 1024
+    },
+    {
+      "row": 12,
+      "column": 10,
+      "resourcePath": "World/QdaoMaps20261102/tingzhu-village/tingzhu-village-20261128-v001/mid-autumn/8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354/tiles/r12_c10",
+      "sha256": "79d8dbce0672dcd640fc6409a02b99c3e621a5fda27219101861c92de6d44bb3",
+      "bytes": 383982,
+      "nativeSha256": "8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354",
+      "nativePixels": 1024
+    },
+    {
+      "row": 12,
+      "column": 11,
+      "resourcePath": "World/QdaoMaps20261102/tingzhu-village/tingzhu-village-20261128-v001/mid-autumn/8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354/tiles/r12_c11",
+      "sha256": "b376391ee768b40aff0dab5eb5195a21d9066787c6532973f0bd2a0d16ee2f84",
+      "bytes": 125511,
+      "nativeSha256": "8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354",
+      "nativePixels": 1024
+    },
+    {
+      "row": 12,
+      "column": 12,
+      "resourcePath": "World/QdaoMaps20261102/tingzhu-village/tingzhu-village-20261128-v001/mid-autumn/8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354/tiles/r12_c12",
+      "sha256": "88478f5efb4f0a7c8c4e83b7ef18bb0e5bb5ad1d56d9dd5a18ad9dbef737653c",
+      "bytes": 4144,
+      "nativeSha256": "8cb4cfc3bd01838b71a0e475182367d3b16a5592572535b5ac41f400e869f354",
+      "nativePixels": 1024
+    }
+  ]
+}
