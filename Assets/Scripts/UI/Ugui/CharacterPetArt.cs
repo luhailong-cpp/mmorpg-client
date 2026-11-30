@@ -5,7 +5,7 @@ public static class CharacterPetArt
 {
     private const string Folder = "UI/Ugui/CharacterPet/";
     private static Font _font;
-    public static Font Font => _font != null ? _font : (_font = Resources.Load<Font>("Fonts/SimKai"));
+    public static Font Font => _font != null ? _font : (_font = Resources.Load<Font>(MmorpgClient.UI.Ugui.QdaoUguiTheme.PrimaryFontPath) ?? Resources.Load<Font>("Fonts/SimKai"));
 
     public static Sprite Get(string key) =>
         string.IsNullOrEmpty(key) ? null : Resources.Load<Sprite>(Folder + "Controls/" + key);

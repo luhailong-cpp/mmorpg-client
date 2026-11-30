@@ -306,11 +306,11 @@ namespace MmorpgClient.UI.EditorTools
                     var labels = panel.Root.GetComponentsInChildren<TMP_Text>(false);
                     foreach (var l in labels)
                     {
-                        Require(l.font != null && l.font.name.IndexOf("SimKai", StringComparison.OrdinalIgnoreCase) >= 0,
-                            $"{tag}: Non-SimKai TMP font on {l.name}: {l.font?.name}");
+                        Require(QdaoUguiTheme.IsPrimaryCalligraphyFont(l.font),
+                            $"{tag}: Non-calligraphy TMP font on {l.name}: {l.font?.name}");
                         Require(!l.text.Contains("▸"), $"{tag}: Unsupported glyph ▸ in {l.name}");
                     }
-                    checks.Add($"PASS: [{width}x{height}] {tag} — shell=1932x814 (1:1), legacyText=0, tmpLabels={labels.Length} (all SimKai)");
+                    checks.Add($"PASS: [{width}x{height}] {tag} — shell=1932x814 (1:1), legacyText=0, tmpLabels={labels.Length} (all calligraphy SDF)");
                 }
 
                 void Shoot(string filePrefix)

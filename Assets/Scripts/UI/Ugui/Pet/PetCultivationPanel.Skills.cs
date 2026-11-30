@@ -1,4 +1,6 @@
+using System;
 using System.Linq;
+using MmorpgClient.UI.Ugui.Guild;
 using MmorpgClient.UI.Ugui.Skills;
 using TMPro;
 using UnityEngine;
@@ -40,15 +42,15 @@ namespace MmorpgClient.UI.Ugui.Pet
                 var button = ActionButton("PetSkill" + entry.Id, list, 0f, i * 78f, listW, 72f, "", isSelected,
                     () => { _selectedSkillId = entry.Id; Render(); }, isSelected ? "pet_card_selected" : "mail_row_normal");
                 var parent = (RectTransform)button.transform;
-                var icon = Art("PetSkillIcon" + entry.Id, parent, 12f, 8f, 56f, 56f, "round_badge_taiji");
-                icon.sprite = CharacterPetArt.Skill(entry.Id, 64) ?? CharacterPetArt.Get("round_badge_taiji");
-                icon.preserveAspect = true;
+                CreateCircularMedallion(parent, "PetSkillIcon" + entry.Id, 10f, 8f, 56f,
+                    CharacterPetArt.Skill(entry.Id, 64) ?? CharacterPetArt.Get("round_badge_taiji"));
                 // pet_card_selected（guild_row_self）为浅玉绿纸底，用深玉墨绿保高对比度与帮会原图一致
-                Label("PetSkillName" + entry.Id, parent, 82f, 6f, listW - 96f, 34f, entry.Definition.name, 26f,
+                Label("PetSkillName" + entry.Id, parent, 78f, 6f, listW - 92f, 34f, entry.Definition.name, 26f,
                     isSelected ? Green : RichInk, role: QdaoUiTypographyRole.Heading);
-                Label("PetSkillSummary" + entry.Id, parent, 82f, 40f, listW - 96f, 26f,
+                Label("PetSkillSummary" + entry.Id, parent, 78f, 40f, listW - 92f, 26f,
                     entry.Definition.KindLabel + " · " + (entry.Rank > 0 ? entry.Rank + "级" : "未学习"), 19f,
                     isSelected ? SelectedInk : Muted);
+                GuildUiArt.Line(parent, "PetSkillRule" + entry.Id, 4f, 70f, listW - 8f);
             }
             if (entries.Length == 0)
                 Label("PetSkillEmpty", list, 16f, 120f, listW - 32f, 120f,
@@ -56,7 +58,7 @@ namespace MmorpgClient.UI.Ugui.Pet
                     !string.IsNullOrEmpty(state?.Error) ? state.Error : !hasAuthority ? "技能尚未同步，请刷新" : "此分类暂无技能",
                     23f, Muted, TextAlignmentOptions.Center, wrap: true);
 
-            Art("PetSkillDetailPanel", _body, detailX, bodyY, detailW, bodyH, "mail_row_normal");
+            Art("PetSkillDetailPanel", _body, detailX, bodyY, detailW, bodyH, "guild_announcement");
             if (selected != null) BuildSkillDetail(selected, state, detailX, detailW, bodyY, bodyH);
             else Label("PetSkillDetailEmpty", _body, detailX + 24f, bodyY + 120f, detailW - 48f, 120f,
                 hasAuthority ? "选择技能查看详情" : "技能信息尚未同步\n—", 25f, Muted, TextAlignmentOptions.Center, wrap: true);
@@ -68,17 +70,20 @@ namespace MmorpgClient.UI.Ugui.Pet
         private void BuildSkillDetail(SkillEntryState entry, SkillBookViewState state, float x, float width, float topY, float panelH)
         {
             var definition = entry.Definition;
-            var icon = Art("PetSelectedSkillIcon", _body, x + 22f, topY + 18f, 92f, 92f, "round_badge_taiji");
-            icon.sprite = CharacterPetArt.Skill(entry.Id, 128) ?? CharacterPetArt.Get("round_badge_taiji");
-            icon.preserveAspect = true;
-            Label("PetSelectedSkillName", _body, x + 130f, topY + 20f, width - 150f, 46f, definition.name, 33f, Green, role: QdaoUiTypographyRole.Heading);
-            Label("PetSelectedSkillKind", _body, x + 130f, topY + 68f, width - 150f, 32f, definition.KindLabel + "技能", 21f, Muted);
+            CreateCircularMedallion(_body, "PetSelectedSkillIcon", x + 22f, topY + 18f, 88f,
+                CharacterPetArt.Skill(entry.Id, 128) ?? CharacterPetArt.Get("round_badge_taiji"));
+            Label("PetSelectedSkillName", _body, x + 124f, topY + 20f, width - 146f, 46f, definition.name, 33f, Green, role: QdaoUiTypographyRole.Heading);
+            Label("PetSelectedSkillKind", _body, x + 124f, topY + 68f, width - 146f, 32f, definition.KindLabel + "技能", 21f, Muted);
+            GuildUiArt.Line(_body, "PetSkillDetailHeaderRule", x + 22f, topY + 116f, width - 44f);
 
-            float scrollY = topY + 124f;
-            float scrollH = panelH - 180f;
+            float scrollY = topY + 126f;
+            float scrollH = panelH - 186f;
             Scroll("PetSkillDetail", _body, x + 24f, scrollY, width - 48f, scrollH, out var content);
             float textWidth = width - 48f;
-            string category = string.IsNullOrEmpty(definition.category) ? definition.KindLabel : definition.KindLabel + " · " + definition.category;
+            string category = string.IsNullOrEmpty(definition.category) ||
+                string.Equals(definition.category, definition.KindLabel, StringComparison.Ordinal)
+                ? definition.KindLabel
+                : definition.KindLabel + " · " + definition.category;
             Label("PetSkillCategory", content, 0f, 0f, textWidth, 34f, "类别：" + category, 22f, Ink);
             string descText = "主要效果：" + (string.IsNullOrEmpty(definition.description) ? "—" : definition.description);
             var description = Label("PetSkillDescription", content, 0f, 40f, textWidth, 120f, descText, 22f, Ink,
@@ -97,6 +102,7 @@ namespace MmorpgClient.UI.Ugui.Pet
                 21f, Ink, TextAlignmentOptions.TopLeft, wrap: true);
             content.sizeDelta = new Vector2(textWidth, y + 76f);
 
+            GuildUiArt.Line(_body, "PetSkillDetailFooterRule", x + 22f, topY + panelH - 54f, width - 44f);
             string condition = entry.LockedReason;
             if (string.IsNullOrEmpty(condition)) condition = entry.Rank >= entry.RankLimit ? "已达当前可修习上限" :
                 $"下一级：{entry.NextRankCost} 银两 · 持有 {state.Snapshot.CurrencyBalance}";
@@ -106,7 +112,9 @@ namespace MmorpgClient.UI.Ugui.Pet
                 () => UpgradeSelected(1), null, 27f);
             _skillUpgradeTen = ActionButton("PetSkillUpgradeTen", _body, RightColX + RightColWidth - 208f, FooterSecondaryY, 208f, FooterSecondaryHeight, "修习十次", false,
                 () => UpgradeSelected(10), null, 24f);
-            _skillUpgrade.interactable = _skillUpgradeTen.interactable = !BattleLocked && SkillBookViewState.CanUpgrade(state, entry);
+            bool canUpgrade = !BattleLocked && SkillBookViewState.CanUpgrade(state, entry);
+            _skillUpgrade.interactable = _skillUpgradeTen.interactable = canUpgrade;
+            SyncSaveButtonStyle(_skillUpgrade, canUpgrade);
         }
 
         private void UpgradeSelected(uint count)

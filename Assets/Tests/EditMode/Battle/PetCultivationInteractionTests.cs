@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using MmorpgClient.Game.Pet;
 using MmorpgClient.Net;
+using MmorpgClient.UI.Ugui;
 using MmorpgClient.UI.Ugui.Pet;
 using MmorpgClient.UI.Ugui.Skills;
 using NUnit.Framework;
@@ -525,9 +526,9 @@ namespace MmorpgClient.Tests.EditMode.Battle
             foreach (var label in labels)
             {
                 Assert.That(label.font, Is.Not.Null, label.name);
-                Assert.That(label.font.name, Does.Contain("SimKai").IgnoreCase, label.name);
+                Assert.That(QdaoUguiTheme.IsPrimaryCalligraphyFont(label.font), Is.True, label.name + " -> " + label.font.name);
                 Assert.That(label.richText, Is.False, label.name);
-                Assert.That(label.text, Does.Not.Contain("▸"), label.name + " 不得包含 SimKai 缺字三角符号");
+                Assert.That(label.text, Does.Not.Contain("▸"), label.name + " 不得包含缺字三角符号");
             }
 
             for (int slot = 1; slot <= 3; slot++)
@@ -544,6 +545,12 @@ namespace MmorpgClient.Tests.EditMode.Battle
             var selectedSkillTitle = Text("PetSkillName10010");
             Assert.That(selectedSkillTitle.color.r + selectedSkillTitle.color.g + selectedSkillTitle.color.b, Is.LessThan(1.2f),
                 "选中技能行底板为浅绿，标题须用高对比深色字而非浅米色");
+            Assert.That(_root.GetComponentsInChildren<Mask>(true).Any(m => m.name == "PetSelectedSkillIconMask"), Is.True,
+                "技能详情图标须套圆形金圈裁切，消除宣纸上的黑方块感");
+            Assert.That(Text("PetSkillCategory").text, Does.Not.Contain("主动 · 主动"),
+                "技能类别与 KindLabel 相同时不得重复拼接");
+            Assert.That(Text("PetTierSummaryBadgeGlyph").text, Is.Not.Empty,
+                "左栏灵阶徽章圆盘须压印单字灵阶印记");
         }
     }
 }

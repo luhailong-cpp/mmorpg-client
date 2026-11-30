@@ -1,6 +1,6 @@
 # 宠物培养界面画质修复与 1:1 零失真重构方案（V1 样板）
 
-> **日期**：2026-11-27  
+> **日期**：2026-11-27（2026-11-30 跨机交接与霞鹜文楷字库升级详单见 → [Docs/Handoffs/UI-Fidelity-Commercial-Alignment-20261130.md](../Handoffs/UI-Fidelity-Commercial-Alignment-20261130.md)）  
 > **目标模块**：`Assets/Scripts/UI/Ugui/Pet/PetCultivationPanel*.cs`、`ProjectSettings/ProjectSettings.asset`、`Assets/Editor/QdaoUiTextureQuality.cs`、`Assets/Resources/UI/Ugui/CharacterPet/Controls/`、`Assets/Scripts/UI/Ugui/QdaoUguiTheme.cs`  
 > **对齐基准**：帮会画风「宝宝培养」（`guild_empty_shell.png` 原生 `1932×814` 1:1 比例 + `SimKai` 高清楷体 + 帮会标准控件）  
 > **双形态兼容要求**：同时满足微信/抖音小游戏（WebGL2 单线程、内置打包字体、右上角 176×72 胶囊避让、显存可控）与 iOS/Android App（IL2CPP）

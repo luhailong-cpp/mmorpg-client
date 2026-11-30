@@ -351,11 +351,14 @@ namespace MmorpgClient.UI.Ugui.Pet
                 }
             }
 
-            // 左栏：我的宝宝 + 底部当前灵阶摘要卡（对齐帮会原图左侧公告卡重心，单宠也不空旷）
+            // 左栏：我的宝宝 + 底部当前灵阶/展示宣纸卡（按宠物数自适应布局，单宠/双宠亦如帮会原图左栏般饱满有重心）
             Label("PetRosterHeadingText", _shell, LeftColX + 10f, 172f, 160f, 40f, "我的宝宝", 30f, Green, role: QdaoUiTypographyRole.Heading);
             GuildUiArt.Line(_shell, "PetRosterHeadingRule", LeftColX + 162f, 192f, LeftColWidth - 168f);
-            BuildRoster(LeftColX, LeftColWidth);
-            BuildLeftTierSummaryCard(LeftColX, LeftColWidth);
+            int petCount = _list?.Pets.Count ?? 0;
+            float rosterHeight = petCount == 1 ? 116f : petCount == 2 ? 228f : 342f;
+            BuildRoster(LeftColX, LeftColWidth, rosterHeight);
+            float cardTopY = 218f + rosterHeight + 10f;
+            BuildLeftTierSummaryCard(LeftColX, LeftColWidth, cardTopY, 688f - cardTopY);
 
             // 严守帮会原图克制原则：仅当当前宝宝真正满足突破条件（CanAscend）时亮绿主钮，否则保持沉稳次钮
             bool canAscendNow = Selected?.NextTier?.CanAscend == true;
@@ -398,11 +401,10 @@ namespace MmorpgClient.UI.Ugui.Pet
             if (_ascendVisible) BuildAscendDialog();
         }
 
-        private void BuildRoster(float x, float width)
+        private void BuildRoster(float x, float width, float viewportHeight)
         {
             const float rowHeight = 110f;
             const float rowStride = 114f;
-            const float viewportHeight = 342f; // 恰好容纳 3 只宝宝，下方留给当前灵阶宣纸卡填满重心
             Scroll("PetRoster", _shell, x, 218f, width, viewportHeight, out var content);
             int count = _list?.Pets.Count ?? 0;
             content.sizeDelta = new Vector2(width, Mathf.Max(viewportHeight, count == 0 ? viewportHeight : (count - 1) * rowStride + rowHeight));
@@ -435,26 +437,85 @@ namespace MmorpgClient.UI.Ugui.Pet
             }
         }
 
-        /// <summary>模仿帮会原图左下「帮会公告」宣纸卡：展示当前宝宝灵阶徽章、预算与下阶条件，避免少宠时左侧大面积空白。</summary>
-        private void BuildLeftTierSummaryCard(float x, float width)
+        /// <summary>模仿帮会原图左侧「大圆徽章 + 核心信息行 + 公告宣纸卡」重心：单/双宠自动展开展示当前宝宝，多宠收紧凑型灵阶摘要卡。</summary>
+        private void BuildLeftTierSummaryCard(float x, float width, float topY, float height)
         {
-            var card = Art("PetTierSummaryCard", _shell, x, 568f, width, 120f, "guild_announcement").rectTransform;
+            var card = Art("PetTierSummaryCard", _shell, x, topY, width, height, "guild_announcement").rectTransform;
             var pet = Selected;
             string artKey = pet == null ? "normal" : (!string.IsNullOrEmpty(pet.CultivationArtKey) ? pet.CultivationArtKey : TierArtKey(pet.CultivationTier));
-            Art("PetTierSummaryBadge", card, 18f, 22f, 76f, 76f, "badge-" + artKey).preserveAspect = true;
             string tierName = string.IsNullOrEmpty(pet?.CultivationTierName) ? "普通" : pet.CultivationTierName;
-            Label("PetTierSummaryTitle", card, 108f, 18f, width - 126f, 32f,
-                pet == null ? "当前灵阶 · —" : $"{pet.Name} · {tierName}灵阶", 23f, Green, role: QdaoUiTypographyRole.Heading);
-            string budgetLine = pet == null
-                ? "请先选择宝宝查看灵阶培养信息"
-                : $"等级 {pet.Level}级 · 成长 {(pet.Growth > 0 ? $"{pet.Growth / 100f:0.##}%" : "—")} · 条目预算 {(EntryState != null ? EntryState.TotalPoints + "点" : "—")}";
-            Label("PetTierSummaryMeta", card, 108f, 52f, width - 126f, 26f, budgetLine, 18f, Ink);
+            string tierGlyph = !string.IsNullOrEmpty(tierName) ? tierName.Substring(0, 1) : "普";
+            string growthText = pet != null && pet.Growth > 0 ? $"{pet.Growth / 100f:0.##}%" : "—";
+            string budgetText = EntryState != null
+                ? $"{EntryState.TotalPoints}点（剩余 {EntryState.RemainingPoints}）"
+                : "—";
             string nextHint = pet == null ? ""
                 : pet.CultivationTier >= 5 ? "已达巅峰圣兽，享满额条目预算加成"
                 : HasNextTier(pet) ? $"下阶：{pet.NextTier.NextTierName}（需 {pet.NextTier.MinPetLevel} 级 · {(pet.NextTier.CanAscend ? "已可突破" : "暂未达标")}）"
                 : "提升等级并收集悟道残页可进行灵阶突破";
-            Label("PetTierSummaryNext", card, 108f, 80f, width - 126f, 26f, nextHint, 17f,
-                pet?.NextTier?.CanAscend == true ? Green : Muted);
+            Color nextColor = pet?.NextTier?.CanAscend == true ? Green : Muted;
+
+            if (pet != null && height >= 300f)
+            {
+                // 单宠模式（高 344px）：复刻帮会原图左侧「大圆头像 + 名称/灵阶牌 + 3行紧实属性 + 底部灵阶印记」结构
+                CreateCircularMedallion(card, "PetSummaryPortrait", 22f, 18f, 120f, Portrait(pet),
+                    string.IsNullOrEmpty(pet.CultivationArtKey) ? "portrait_frame" : "ring-" + pet.CultivationArtKey);
+                Label("PetTierSummaryTitle", card, 158f, 22f, width - 178f, 40f, pet.Name, 31f, Green, role: QdaoUiTypographyRole.Heading);
+                var pill = Art("PetTierSummaryPill", card, 158f, 68f, 138f, 34f, "stat_field").rectTransform;
+                Label("PetTierSummaryPillText", pill, 6f, 0f, 126f, 34f, tierName + "灵阶", 19f, RichInk, TextAlignmentOptions.Center, role: QdaoUiTypographyRole.Heading);
+                Label("PetTierSummaryMeta", card, 158f, 108f, width - 178f, 28f,
+                    $"等级 {pet.Level}级 · {(pet.IsActive ? "当前出战" : "休息待命")}", 19f, pet.IsActive ? Green : Muted);
+
+                GuildUiArt.Line(card, "PetSummaryTopRule", 22f, 150f, width - 44f);
+                BuildSummaryInfoRow(card, "PetSummaryGrowth", 162f, width, "成长率", growthText);
+                BuildSummaryInfoRow(card, "PetSummaryBudget", 196f, width, "条目预算", budgetText);
+                BuildSummaryInfoRow(card, "PetSummaryQuality", 230f, width, "灵阶品级", $"{tierName} · 品质 {(pet.Quality > 0 ? pet.Quality.ToString() : "—")}");
+                GuildUiArt.Line(card, "PetSummaryBottomRule", 22f, 268f, width - 44f);
+
+                BuildTierSealDisc(card, "PetTierSummaryBadge", 22f, 280f, 52f, artKey, tierGlyph, 23f);
+                Label("PetTierSummaryNext", card, 86f, 280f, width - 108f, 52f, nextHint, 18f, nextColor, wrap: true);
+                return;
+            }
+
+            if (pet != null && height >= 200f)
+            {
+                // 双宠模式（高 232px）：中号头像 + 核心摘要 + 灵阶印记
+                CreateCircularMedallion(card, "PetSummaryPortrait", 20f, 14f, 88f, Portrait(pet),
+                    string.IsNullOrEmpty(pet.CultivationArtKey) ? "portrait_frame" : "ring-" + pet.CultivationArtKey);
+                Label("PetTierSummaryTitle", card, 122f, 16f, width - 142f, 34f, $"{pet.Name} · {tierName}灵阶", 25f, Green, role: QdaoUiTypographyRole.Heading);
+                Label("PetTierSummaryMeta", card, 122f, 54f, width - 142f, 26f, $"等级 {pet.Level}级 · 成长 {growthText}", 19f, Ink);
+                Label("PetTierSummaryBudgetLine", card, 122f, 82f, width - 142f, 26f, $"条目预算 {budgetText}", 18f, Muted);
+                GuildUiArt.Line(card, "PetSummaryBottomRule", 20f, 120f, width - 40f);
+                BuildTierSealDisc(card, "PetTierSummaryBadge", 20f, 138f, 58f, artKey, tierGlyph, 25f);
+                Label("PetTierSummaryNext", card, 92f, 138f, width - 112f, 64f, nextHint, 18f, nextColor, wrap: true);
+                return;
+            }
+
+            // 多宠或空列表模式（高 120px）：紧凑宣纸灵阶卡 + 清晰玉印字标
+            BuildTierSealDisc(card, "PetTierSummaryBadge", 18f, 22f, 76f, artKey, tierGlyph, 31f);
+            Label("PetTierSummaryTitle", card, 108f, 18f, width - 126f, 32f,
+                pet == null ? "当前灵阶 · —" : $"{pet.Name} · {tierName}灵阶", 23f, Green, role: QdaoUiTypographyRole.Heading);
+            string compactMeta = pet == null
+                ? "请先选择宝宝查看灵阶培养信息"
+                : $"等级 {pet.Level}级 · 成长 {growthText} · 条目预算 {(EntryState != null ? EntryState.TotalPoints + "点" : "—")}";
+            Label("PetTierSummaryMeta", card, 108f, 52f, width - 126f, 26f, compactMeta, 18f, Ink);
+            Label("PetTierSummaryNext", card, 108f, 80f, width - 126f, 26f, nextHint, 17f, nextColor);
+        }
+
+        private static void BuildSummaryInfoRow(RectTransform card, string name, float y, float width, string label, string value)
+        {
+            Label(name + "Label", card, 26f, y, 130f, 28f, label, 19f, Muted);
+            Label(name + "Value", card, 160f, y, width - 186f, 28f, value, 19f, RichInk, TextAlignmentOptions.MidlineRight);
+        }
+
+        /// <summary>在空心玉阶徽章圆盘正中压印单字篆意灵阶印记，消除无焦点浅绿空圈感。</summary>
+        private static void BuildTierSealDisc(UnityEngine.Transform parent, string name, float x, float y, float size,
+            string artKey, string glyph, float glyphSize)
+        {
+            var disc = Art(name, parent, x, y, size, size, "badge-" + artKey);
+            disc.preserveAspect = true;
+            Label(name + "Glyph", disc.rectTransform, 0f, 0f, size, size, glyph, glyphSize, Green,
+                TextAlignmentOptions.Center, role: QdaoUiTypographyRole.Heading);
         }
 
         private void BuildFourStats(float x, float width)
@@ -566,7 +627,11 @@ namespace MmorpgClient.UI.Ugui.Pet
             RefreshAscendDialogButtons();
             var skillEntry = SkillState?.Snapshot?.Find(_selectedSkillId);
             bool canLearn = !BattleLocked && SkillBookViewState.CanUpgrade(SkillState, skillEntry);
-            if (_skillUpgrade != null) _skillUpgrade.interactable = canLearn;
+            if (_skillUpgrade != null)
+            {
+                _skillUpgrade.interactable = canLearn;
+                SyncSaveButtonStyle(_skillUpgrade, canLearn);
+            }
             if (_skillUpgradeTen != null) _skillUpgradeTen.interactable = canLearn;
             if (_status != null) _status.text = BattleLocked ? (HasDraft ?
                 "战斗中只读；当前宝宝的加点草稿已保留，关闭可返回战斗。" : "战斗中只读查看；不能修改培养，关闭可返回战斗。") :
@@ -696,18 +761,22 @@ namespace MmorpgClient.UI.Ugui.Pet
             }
         }
 
-        /// <summary>将暗底方条目图裁成圆形并套手绘金圈，彻底消除贴在宣纸上的黑方块突兀感。</summary>
+        /// <summary>将暗底方条目/技能图或立绘裁成圆形并套手绘金圈，彻底消除贴在宣纸上的黑方块突兀感。</summary>
         private static void CreateCircularEntryIcon(UnityEngine.Transform parent, string name, float x, float y, float size, string key)
+            => CreateCircularMedallion(parent, name, x, y, size, CharacterPetArt.Get(key) ?? CharacterPetArt.Get("round_badge_taiji"));
+
+        private static void CreateCircularMedallion(UnityEngine.Transform parent, string name, float x, float y, float size,
+            Sprite sprite, string ringKey = "portrait_frame")
         {
-            float inner = size - 6f;
-            var maskImg = QdaoUguiFactory.CreateImage(name + "Mask", parent, x + 3f, y + 3f, inner, inner,
+            float pad = Mathf.Max(3f, Mathf.Round(size * 0.07f));
+            float inner = size - pad * 2f;
+            var maskImg = QdaoUguiFactory.CreateImage(name + "Mask", parent, x + pad, y + pad, inner, inner,
                 QdaoUguiTheme.RequireSprite(QdaoUguiTheme.StatusDotSpritePath));
             maskImg.gameObject.AddComponent<Mask>().showMaskGraphic = false;
-            var sprite = CharacterPetArt.Get(key) ?? CharacterPetArt.Get("round_badge_taiji");
             var art = QdaoUguiFactory.CreateImage(name, maskImg.transform, -2f, -2f, inner + 4f, inner + 4f, sprite);
             art.preserveAspect = true;
             art.enabled = sprite != null;
-            var ring = Art(name + "Ring", parent, x, y, size, size, "portrait_frame");
+            var ring = Art(name + "Ring", parent, x, y, size, size, ringKey);
             ring.preserveAspect = true;
         }
 
