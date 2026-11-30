@@ -22,18 +22,11 @@ namespace MmorpgClient.UI.Ugui.Pet
             bool hasPassive = hasAuthority && state.Snapshot.Entries.Any(e => e?.Definition?.IsPassive == true);
             string[] categories = hasPassive ? new[] { "主动攻击", "障碍", "辅助", "被动" } : new[] { "主动攻击", "障碍", "辅助" };
             if (_skillCategory >= categories.Length) _skillCategory = 0;
-            float categoryWidth = (width - 12f * (categories.Length - 1)) / categories.Length;
-            for (int i = 0; i < categories.Length; ++i)
-            {
-                int index = i;
-                ActionButton("PetSkillFilter" + i, _body, x + i * (categoryWidth + 12f), 220f,
-                    categoryWidth, 44f, categories[i], _skillCategory == i,
-                    () => { _skillCategory = index; Render(); }, _skillCategory == i ? "mail_tab_selected" : "button_secondary", 23f);
-            }
+            BuildInlineFilterBar("PetSkillFilter", x, 224f, width, categories, _skillCategory, idx => { _skillCategory = idx; Render(); });
 
             float listX = x, listW = Mathf.Floor((width - 20f) * .44f), detailX = listX + listW + 20f, detailW = width - listW - 20f;
-            const float bodyY = 272f;
-            const float bodyH = 392f;
+            const float bodyY = 268f;
+            const float bodyH = 396f;
             Scroll("PetSkillList", _body, listX, bodyY, listW, bodyH, out var list);
             var entries = hasAuthority ? state.Snapshot.Entries.Where(e => e?.Definition != null && SkillCategory(e.Definition) == _skillCategory).ToArray()
                 : new SkillEntryState[0];

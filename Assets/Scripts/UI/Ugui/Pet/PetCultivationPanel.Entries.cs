@@ -50,17 +50,22 @@ namespace MmorpgClient.UI.Ugui.Pet
             _entryRows.Clear(); _entryPresetButtons.Clear(); _entryBudget = null; _entryTagButton = _entryClearAll = null;
             if (EntryState == null) { BuildUnavailableEntries(x, width); return; }
 
-            Label("EntryPointsTitle", _body, x + 16f, 172f, 130f, 40f, "条目点", 32f, Green, role: QdaoUiTypographyRole.Heading);
+            Label("EntryPointsTitle", _body, x + 16f, 172f, 130f, 40f, "条目点", 30f, Green, role: QdaoUiTypographyRole.Heading);
             GuildUiArt.Line(_body, "EntryHeadingRule", x + 144f, 192f, 112f);
-            _entryBudget = Label("EntryPointsBudget", _body, x + 260f, 176f, width - 264f, 34f, "", 22f, RichInk, TextAlignmentOptions.MidlineRight, role: QdaoUiTypographyRole.Heading);
+            _entryBudget = Label("EntryPointsBudget", _body, x + 260f, 176f, width - 264f, 34f, "", 21f, RichInk, TextAlignmentOptions.MidlineRight);
 
-            // 顶部 3 套条目方案切换条 + 用途标签切换（严守安全内距与自动字号，杜绝溢框）
+            // 顶部 3 套条目方案切换条：单一浅宣纸分段条 + 浅玉选中底 + 细金分隔（告别挤成一团的厚金框与过多深绿块）
             uint activeSlot = ActiveEntryPresetSlot;
             uint activeTag = FindPresetSummary(activeSlot)?.Tag ?? 0u;
             bool pendingSwitch = _client?.HasPendingPresetSwitch(_selectedPetId) == true;
             const float tagW = 166f;
-            const float presetGap = 10f;
-            float presetW = Mathf.Floor((width - tagW - presetGap * 3f) / 3f); // 253px
+            const float barY = 216f;
+            const float barH = 40f;
+            float segStripW = width - tagW - 12f; // 779px
+            var strip = Art("EntryPresetStrip", _body, x, barY, segStripW, barH, "mail_row_normal").rectTransform;
+            GuildUiArt.Line(strip, "EntryPresetTopRule", 0f, 0f, segStripW, 1.5f);
+            GuildUiArt.Line(strip, "EntryPresetBottomRule", 0f, barH - 1.5f, segStripW, 1.5f);
+            float presetW = segStripW / 3f;
             for (uint slot = 1; slot <= 3; slot++)
             {
                 uint capturedSlot = slot;
@@ -70,69 +75,76 @@ namespace MmorpgClient.UI.Ugui.Pet
                     ? EntryState.TotalPoints - EntryState.RemainingPoints : 0u);
                 bool isActive = slot == activeSlot;
                 string label = $"{EntryPresetNames[slot - 1]} · {tagText} · {usedPts}点";
-                var btn = ActionButton("EntryPreset" + slot, _body, x + (slot - 1) * (presetW + presetGap), 216f, presetW, 44f,
-                    label, isActive, () => SwitchEntryPresetWithDraftGuard(capturedSlot, PetClient.KeepPresetTag),
-                    isActive ? "mail_tab_selected" : "button_secondary", 20f, autoSize: true);
+                float segX = (slot - 1) * presetW;
+                var plate = Rect("EntryPreset" + slot + "Plate", strip, segX, 1.5f, presetW, barH - 3f);
+                var bg = plate.gameObject.AddComponent<Image>();
+                bg.sprite = isActive ? Resources.Load<Sprite>(GuildUiArt.FidelityRoot + "guild_row_self") : null;
+                bg.type = bg.sprite != null && bg.sprite.border.sqrMagnitude > 0 ? Image.Type.Sliced : Image.Type.Simple;
+                bg.color = isActive ? Color.white : new Color(1f, 1f, 1f, 0.001f);
+                bg.raycastTarget = true;
+                var btn = plate.gameObject.AddComponent<Button>();
+                btn.targetGraphic = bg;
+                var colors = btn.colors;
+                colors.highlightedColor = new Color(0.92f, 0.96f, 0.92f, 0.85f);
+                colors.pressedColor = new Color(0.84f, 0.91f, 0.86f, 0.95f);
+                colors.disabledColor = isActive ? Color.white : new Color(0.94f, 0.93f, 0.90f, 0.72f);
+                btn.colors = colors;
+                btn.onClick.AddListener(() => SwitchEntryPresetWithDraftGuard(capturedSlot, PetClient.KeepPresetTag));
+                Label("EntryPreset" + slot + "Text", plate, 10f, 0f, presetW - 20f, barH - 4f, label, 20f,
+                    isActive ? Green : RichInk, TextAlignmentOptions.Center, autoSize: true, minSize: 15f);
                 if (isActive)
                 {
-                    var colors = btn.colors;
-                    colors.disabledColor = Color.white;
-                    btn.colors = colors;
+                    var activeLine = GuildUiArt.Line(plate, "EntryPresetActiveLine" + slot, 24f, barH - 6f, presetW - 48f, 2.5f);
+                    activeLine.color = FilterActiveRule;
                 }
+                if (slot > 1) GuildUiArt.Line(strip, "EntryPresetDiv" + slot, segX, 7f, 1.5f, barH - 14f);
                 _entryPresetButtons.Add(btn);
             }
-            _entryTagButton = ActionButton("EntryPresetTag", _body, x + width - tagW, 216f, tagW, 44f,
+            _entryTagButton = ActionButton("EntryPresetTag", _body, x + width - tagW, barY, tagW, barH,
                 pendingSwitch ? "重试确认方案" : $"用途 {PetClient.DescribePresetTag(activeTag)} ▼", false,
-                pendingSwitch ? RetryEntryPreset : ShowEntryPresetTags, null, 20f, autoSize: true);
+                pendingSwitch ? RetryEntryPreset : ShowEntryPresetTags, "stat_field", 19f, autoSize: true);
 
+            // 轻下划线分类筛选条（取代第二排粗金框按钮，留足宣纸留白）
             string[] categories = { "全部", "输出", "障碍", "辅助" };
-            float catW = (width - 36f) * 0.25f;
-            for (int i = 0; i < categories.Length; i++)
-            {
-                int index = i;
-                ActionButton("EntryFilter" + i, _body, x + i * (catW + 12f), 266f, catW, 40f, categories[i], i == _entryCategory,
-                    () => { _entryCategory = index; Render(); }, i == _entryCategory ? "mail_tab_selected" : "button_secondary", 23f);
-            }
+            BuildInlineFilterBar("EntryFilter", x, 264f, width, categories, _entryCategory, idx => { _entryCategory = idx; Render(); });
 
-            float rowW = width, current = rowW * .43f, adjust = rowW * .66f;
-            Art("EntryTableHeader", _body, x, 312f, rowW, 38f, "guild_table_header");
-            Label("EntryDirectionHeader", _body, x + 64f, 312f, 240f, 38f, "分配方向", 21f, Muted);
-            Label("EntryCurrentHeader", _body, x + current - 80f, 312f, 160f, 38f, "已保存投入", 21f, Muted, TextAlignmentOptions.Center);
-            Label("EntryDraftHeader", _body, x + adjust - 80f, 312f, 160f, 38f, "调整后", 21f, Muted, TextAlignmentOptions.Center);
-            Label("EntryBenefitHeader", _body, x + rowW - 196f, 312f, 190f, 38f, "效果 / 详情", 21f, Muted, TextAlignmentOptions.Center);
+            // 拓宽右侧效果列，完整容纳服务器「+0百分点」且与「详情」留足呼吸间距
+            float rowW = width, current = rowW * .39f, adjust = rowW * .60f;
+            Art("EntryTableHeader", _body, x, 306f, rowW, 38f, "guild_table_header");
+            Label("EntryDirectionHeader", _body, x + 64f, 306f, 240f, 38f, "分配方向", 20f, Muted);
+            Label("EntryCurrentHeader", _body, x + current - 80f, 306f, 160f, 38f, "已保存投入", 20f, Muted, TextAlignmentOptions.Center);
+            Label("EntryDraftHeader", _body, x + adjust - 80f, 306f, 160f, 38f, "调整后", 20f, Muted, TextAlignmentOptions.Center);
+            Label("EntryBenefitHeader", _body, x + rowW - 246f, 306f, 236f, 38f, "效果 / 详情", 20f, Muted, TextAlignmentOptions.Center);
 
-            const float rowHeight = 52f, rowStride = 53f, viewportHeight = 318f;
-            Scroll("PetEntries", _body, x, 352f, rowW, viewportHeight, out var content);
+            const float rowHeight = 52f, rowStride = 53f, viewportHeight = 320f;
+            Scroll("PetEntries", _body, x, 346f, rowW, viewportHeight, out var content);
             var entries = EntryState.Entries.Where(e => _entryCategory == 0 || e.Category == _entryCategory).OrderBy(e => e.Sort).ThenBy(e => e.Id).ToArray();
             content.sizeDelta = new Vector2(rowW, Mathf.Max(viewportHeight, entries.Length == 0 ? viewportHeight : (entries.Length - 1) * rowStride + rowHeight));
             for (int i = 0; i < entries.Length; i++)
             {
                 var e = entries[i];
                 var row = Art("EntryRow" + e.Id, content, 0f, i * rowStride, rowW, rowHeight, "mail_row_normal").rectTransform;
-                var icon = Art("EntryIcon" + e.Id, row, 14f, 7f, 38f, 38f, "row_" + e.Icon);
-                if (icon.sprite == null) icon.sprite = CharacterPetArt.Get("round_badge_taiji");
-                icon.preserveAspect = true;
-                icon.enabled = icon.sprite != null;
-                Label("EntryName" + e.Id, row, 64f, 8f, current - 120f, 36f, e.Cap == 0 ? e.Name + " · 未开放" : e.Name, 23f, RichInk);
-                Label("EntryCurrent" + e.Id, row, current - 44f, 8f, 88f, 36f, e.Allocated.ToString(), 22f, Ink, TextAlignmentOptions.Center);
+                CreateCircularEntryIcon(row, "EntryIcon" + e.Id, 12f, 5f, 42f, "row_" + e.Icon);
+                Label("EntryName" + e.Id, row, 64f, 8f, current - 120f, 36f, e.Cap == 0 ? e.Name + " · 未开放" : e.Name, 22f, RichInk);
+                Label("EntryCurrent" + e.Id, row, current - 44f, 8f, 88f, 36f, e.Allocated.ToString(), 21f, Ink, TextAlignmentOptions.Center);
                 var state = new EntryRow { Data = e };
                 state.Minus = ActionButton("EntryMinus" + e.Id, row, adjust - 94f, 6f, 40f, 40f, "", false, () => ChangeEntry(e.Id, -1), "step-minus-normal");
                 Art("EntryField" + e.Id, row, adjust - 46f, 8f, 74f, 36f, "stat_field");
-                state.Value = Label("EntryValue" + e.Id, row, adjust - 46f, 8f, 74f, 36f, "", 22f, RichInk, TextAlignmentOptions.Center, role: QdaoUiTypographyRole.Heading);
+                state.Value = Label("EntryValue" + e.Id, row, adjust - 46f, 8f, 74f, 36f, "", 21f, RichInk, TextAlignmentOptions.Center);
                 state.Plus = ActionButton("EntryPlus" + e.Id, row, adjust + 36f, 6f, 40f, 40f, "", false, () => ChangeEntry(e.Id, 1), "step-plus-normal");
-                state.Benefit = Label("EntryBenefit" + e.Id, row, rowW - 196f, 8f, 102f, 36f, "", 21f, Green, TextAlignmentOptions.MidlineRight, autoSize: true, minSize: 15f, role: QdaoUiTypographyRole.Heading);
-                ActionButton("EntryDetail" + e.Id, row, rowW - 86f, 8f, 78f, 36f, "详情", false,
-                    () => ShowEntryDetail(e), null, 20f, autoSize: false);
+                state.Benefit = Label("EntryBenefit" + e.Id, row, rowW - 246f, 8f, 144f, 36f, "", 20f, Green, TextAlignmentOptions.MidlineRight, autoSize: true, minSize: 16f);
+                ActionButton("EntryDetail" + e.Id, row, rowW - 88f, 9f, 78f, 34f, "详情", false,
+                    () => ShowEntryDetail(e), "stat_field", 18f, autoSize: false);
                 GuildUiArt.Line(row, "EntryRowRule" + e.Id, 4f, rowHeight - 1f, rowW - 8f);
                 _entryRows.Add(state);
             }
 
-            Label("EntryHelp", _body, x + 4f, 714f, 260f, 34f, "各方向共用条目点。", 19f, Muted);
-            _entryClearAll = ActionButton("EntryClearAll", _body, x + width - 678f, FooterSecondaryY, 180f, FooterSecondaryHeight, "一键清零", false, ClearAllEntries, null, 24f);
+            Label("EntryHelp", _body, x + 4f, 714f, 260f, 34f, "各方向共用条目点。", 18f, Muted);
+            _entryClearAll = ActionButton("EntryClearAll", _body, x + width - 678f, FooterSecondaryY, 180f, FooterSecondaryHeight, "一键清零", false, ClearAllEntries, null, 23f);
             _save = ActionButton("EntrySave", _body, x + width - 484f, FooterPrimaryY, 252f, FooterPrimaryHeight,
-                _client?.HasPendingEntries(_selectedPetId) == true ? "重试保存" : "保存分配", true, SaveEntryDraft, null, 27f);
+                _client?.HasPendingEntries(_selectedPetId) == true ? "重试保存" : "保存分配", true, SaveEntryDraft, null, 26f);
             _discard = ActionButton("EntryRestore", _body, x + width - 218f, FooterSecondaryY, 218f, FooterSecondaryHeight, "恢复当前分配", false,
-                () => { if (!CanWrite || _client.HasPendingEntries(_selectedPetId)) return; ClearEntryDraft(); _message = "已恢复服务器当前条目分配。"; _client.RequestEntries(_selectedPetId); Render(); }, null, 24f);
+                () => { if (!CanWrite || _client.HasPendingEntries(_selectedPetId)) return; ClearEntryDraft(); _message = "已恢复服务器当前条目分配。"; _client.RequestEntries(_selectedPetId); Render(); }, null, 23f);
             RefreshEntryFields();
         }
 
@@ -340,7 +352,12 @@ namespace MmorpgClient.UI.Ugui.Pet
                 _entryPresetButtons[i].interactable = CanChangeEntryPreset && !pendingSwitch && ActiveEntryPresetSlot != (uint)(i + 1);
             if (_entryTagButton != null) _entryTagButton.interactable = CanChangeEntryPreset;
             if (_entryClearAll != null) _entryClearAll.interactable = CanClearEntries;
-            if (_save != null) _save.interactable = CanWrite && !_entrySaving && !pendingSwitch && (_client.HasPendingEntries(_selectedPetId) || (HasEntryDraft && !EntryConflict && _entryPreview != null));
+            if (_save != null)
+            {
+                bool saveReady = CanWrite && !_entrySaving && !pendingSwitch && (_client.HasPendingEntries(_selectedPetId) || (HasEntryDraft && !EntryConflict && _entryPreview != null));
+                _save.interactable = saveReady;
+                SyncSaveButtonStyle(_save, saveReady);
+            }
             if (_discard != null) _discard.interactable = CanWrite && !_entrySaving && !_client.HasPendingEntries(_selectedPetId) && (HasEntryDraft || EntryConflict);
             if (pendingSwitch && CanChangeEntryPreset && _status != null) _status.text = "上次条目方案操作尚未确认，可点击「重试确认方案」。";
             else if (EntryConflict && !BattleLocked && _status != null) _status.text = "条目状态或规则已变化，草稿未覆盖服务器；请恢复当前分配后重新调整。";

@@ -38,8 +38,10 @@ namespace MmorpgClient.UI.Ugui
         private static TMP_FontAsset _font;
         private static TMP_FontAsset _symbolFallback;
         private static Material _matBase;
+        private static Material _matSmall;
         private static Material _matBody;
         private static Material _matHeading;
+        private static Material _matPrimarySmall;
         private static Material _matPrimary;
         private static Material _matTitle;
 
@@ -144,50 +146,68 @@ namespace MmorpgClient.UI.Ugui
             mat = null;
         }
 
-        public static Material ResolveTypographyMaterial(TMP_FontAsset font, QdaoUiTypographyRole role)
+        public static Material ResolveTypographyMaterial(TMP_FontAsset font, QdaoUiTypographyRole role, float fontSize = 26f)
         {
             if (font == null || font.material == null) return null;
-            if (!ReferenceEquals(_matBase, font.material) || _matBody == null || _matHeading == null || _matPrimary == null || _matTitle == null)
+            if (!ReferenceEquals(_matBase, font.material) || _matSmall == null || _matBody == null ||
+                _matHeading == null || _matPrimarySmall == null || _matPrimary == null || _matTitle == null)
             {
+                DestroyMaterial(ref _matSmall);
                 DestroyMaterial(ref _matBody);
                 DestroyMaterial(ref _matHeading);
+                DestroyMaterial(ref _matPrimarySmall);
                 DestroyMaterial(ref _matPrimary);
                 DestroyMaterial(ref _matTitle);
                 _matBase = font.material;
 
+                // 小字号（<=22px）严控膨胀防止中宫堵黑；大标题温和增厚保留笔锋
+                _matSmall = new Material(_matBase) { name = "QdaoSimKaiSmall", hideFlags = HideFlags.DontSave };
+                _matSmall.SetFloat("_FaceDilate", 0.02f);
+                _matSmall.SetFloat("_OutlineSoftness", 0.01f);
+
                 _matBody = new Material(_matBase) { name = "QdaoSimKaiBody", hideFlags = HideFlags.DontSave };
-                _matBody.SetFloat("_FaceDilate", 0.11f);
-                _matBody.SetFloat("_OutlineSoftness", 0.02f);
+                _matBody.SetFloat("_FaceDilate", 0.055f);
+                _matBody.SetFloat("_OutlineSoftness", 0.015f);
 
                 _matHeading = new Material(_matBase) { name = "QdaoSimKaiHeading", hideFlags = HideFlags.DontSave };
-                _matHeading.SetFloat("_FaceDilate", 0.21f);
+                _matHeading.SetFloat("_FaceDilate", 0.115f);
                 _matHeading.SetFloat("_OutlineSoftness", 0.02f);
 
+                _matPrimarySmall = new Material(_matBase) { name = "QdaoSimKaiPrimarySmall", hideFlags = HideFlags.DontSave };
+                _matPrimarySmall.SetFloat("_FaceDilate", 0.04f);
+                _matPrimarySmall.EnableKeyword("UNDERLAY_ON");
+                _matPrimarySmall.SetColor("_UnderlayColor", new Color(0.01f, 0.09f, 0.045f, 0.78f));
+                _matPrimarySmall.SetFloat("_UnderlayOffsetX", 0f);
+                _matPrimarySmall.SetFloat("_UnderlayOffsetY", -0.28f);
+                _matPrimarySmall.SetFloat("_UnderlayDilate", 0.04f);
+                _matPrimarySmall.SetFloat("_UnderlaySoftness", 0.16f);
+
                 _matPrimary = new Material(_matBase) { name = "QdaoSimKaiPrimary", hideFlags = HideFlags.DontSave };
-                _matPrimary.SetFloat("_FaceDilate", 0.23f);
+                _matPrimary.SetFloat("_FaceDilate", 0.12f);
                 _matPrimary.EnableKeyword("UNDERLAY_ON");
-                _matPrimary.SetColor("_UnderlayColor", new Color(0.01f, 0.09f, 0.045f, 0.86f));
+                _matPrimary.SetColor("_UnderlayColor", new Color(0.01f, 0.09f, 0.045f, 0.82f));
                 _matPrimary.SetFloat("_UnderlayOffsetX", 0f);
-                _matPrimary.SetFloat("_UnderlayOffsetY", -0.45f);
-                _matPrimary.SetFloat("_UnderlayDilate", 0.20f);
-                _matPrimary.SetFloat("_UnderlaySoftness", 0.22f);
+                _matPrimary.SetFloat("_UnderlayOffsetY", -0.36f);
+                _matPrimary.SetFloat("_UnderlayDilate", 0.08f);
+                _matPrimary.SetFloat("_UnderlaySoftness", 0.18f);
 
                 _matTitle = new Material(_matBase) { name = "QdaoSimKaiTitle", hideFlags = HideFlags.DontSave };
-                _matTitle.SetFloat("_FaceDilate", 0.29f);
+                _matTitle.SetFloat("_FaceDilate", 0.155f);
                 _matTitle.EnableKeyword("UNDERLAY_ON");
-                _matTitle.SetColor("_UnderlayColor", new Color(0.01f, 0.08f, 0.04f, 0.88f));
+                _matTitle.SetColor("_UnderlayColor", new Color(0.01f, 0.08f, 0.04f, 0.85f));
                 _matTitle.SetFloat("_UnderlayOffsetX", 0f);
-                _matTitle.SetFloat("_UnderlayOffsetY", -0.52f);
-                _matTitle.SetFloat("_UnderlayDilate", 0.26f);
-                _matTitle.SetFloat("_UnderlaySoftness", 0.24f);
+                _matTitle.SetFloat("_UnderlayOffsetY", -0.44f);
+                _matTitle.SetFloat("_UnderlayDilate", 0.11f);
+                _matTitle.SetFloat("_UnderlaySoftness", 0.20f);
             }
 
+            // 字号保护：小字绝不使用重膨胀材质，杜绝模糊堵团
             return role switch
             {
-                QdaoUiTypographyRole.Title => _matTitle,
-                QdaoUiTypographyRole.Primary => _matPrimary,
-                QdaoUiTypographyRole.Heading => _matHeading,
-                _ => _matBody,
+                QdaoUiTypographyRole.Title => fontSize >= 34f ? _matTitle : _matPrimary,
+                QdaoUiTypographyRole.Primary => fontSize < 24f ? _matPrimarySmall : _matPrimary,
+                QdaoUiTypographyRole.Heading => fontSize <= 22f ? _matSmall : fontSize < 27f ? _matBody : _matHeading,
+                _ => fontSize <= 22f ? _matSmall : _matBody,
             };
         }
 
@@ -197,19 +217,21 @@ namespace MmorpgClient.UI.Ugui
             var font = ResolveFont();
             if (font == null) return;
             text.font = font;
-            var mat = ResolveTypographyMaterial(font, role);
+            float size = text.enableAutoSizing && text.fontSizeMax > 0f ? text.fontSizeMax : text.fontSize;
+            var mat = ResolveTypographyMaterial(font, role, size);
             if (mat != null) text.fontSharedMaterial = mat;
         }
 
-        /// <summary>按字号与色相亮度自动匹配四档厚楷材质，让全量 uGUI 文本零改动即获帮会原图笔意。</summary>
+        /// <summary>按字号与色相亮度自动匹配防糊厚楷材质，让全量 uGUI 文本零改动即获帮会原图笔意。</summary>
         public static void ApplyTypographyAuto(TMP_Text text)
         {
             if (text == null) return;
             float luma = 0.299f * text.color.r + 0.587f * text.color.g + 0.114f * text.color.b;
             bool lightText = luma >= 0.72f && text.color.a > 0.2f;
+            float size = text.enableAutoSizing && text.fontSizeMax > 0f ? text.fontSizeMax : text.fontSize;
             QdaoUiTypographyRole role = lightText
-                ? (text.fontSize >= 38f ? QdaoUiTypographyRole.Title : QdaoUiTypographyRole.Primary)
-                : (text.fontSize >= 27f ? QdaoUiTypographyRole.Heading : QdaoUiTypographyRole.Body);
+                ? (size >= 38f ? QdaoUiTypographyRole.Title : QdaoUiTypographyRole.Primary)
+                : (size >= 28f ? QdaoUiTypographyRole.Heading : QdaoUiTypographyRole.Body);
             ApplyTypography(text, role);
         }
 
@@ -219,8 +241,10 @@ namespace MmorpgClient.UI.Ugui
             _font = null;
             _symbolFallback = null;
             _matBase = null;
+            DestroyMaterial(ref _matSmall);
             DestroyMaterial(ref _matBody);
             DestroyMaterial(ref _matHeading);
+            DestroyMaterial(ref _matPrimarySmall);
             DestroyMaterial(ref _matPrimary);
             DestroyMaterial(ref _matTitle);
             QdaoUguiTypography.ResetRuntimeCache();

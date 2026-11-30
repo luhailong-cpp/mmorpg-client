@@ -42,9 +42,11 @@ namespace MmorpgClient.UI.Ugui.Pet
         private static readonly Color TitleCream = new Color32(254, 250, 225, 255); // 顶部大标题玉白
         private static readonly Color Cream = new Color32(255, 252, 202, 255);      // 选中页签与绿底主钮鎏金米白
         private static readonly Color TabGoldRule = new Color32(227, 198, 129, 255);
+        private static readonly Color FilterActiveRule = new Color32(22, 92, 62, 255);
         private static readonly Color Blue = new Color32(22, 82, 136, 255);
-        private static readonly Color BackdropDim = new Color(0.02f, 0.065f, 0.05f, 0.56f);
-        private static readonly Color ModalDim = new Color(0.015f, 0.05f, 0.04f, 0.62f);
+        // 沉稳深玉暗幕，彻底压住背后主城 HUD 与右侧任务条的视觉杂音，聚焦当前窗口
+        private static readonly Color BackdropDim = new Color(0.012f, 0.042f, 0.036f, 0.84f);
+        private static readonly Color ModalDim = new Color(0.01f, 0.036f, 0.03f, 0.78f);
 
         private readonly Func<PetClient> _getClient;
         private readonly Func<ISkillBookSource> _getSkills;
@@ -316,8 +318,8 @@ namespace MmorpgClient.UI.Ugui.Pet
             _ascendConfirm = null; _ascendHint = null; _ascendDialog = _badgeDialog = null;
             _skillUpgrade = _skillUpgradeTen = null;
 
-            // 全屏柔和深玉暗幕，拦截点击穿透并衬托 1:1 原比例主底壳
-            var backdrop = Rect("PetCultivationBackdrop", _root, 0, 0, _width, 1080f);
+            // 全屏沉稳深玉暗幕（含超宽外扩余量），拦截点击穿透并彻底压暗背后杂乱主城 HUD
+            var backdrop = QdaoUguiFactory.CreateStretch("PetCultivationBackdrop", _root, new Vector4(-400f, -400f, -400f, -400f));
             var backdropImg = backdrop.gameObject.AddComponent<Image>();
             backdropImg.color = BackdropDim;
             backdropImg.raycastTarget = true;
@@ -326,7 +328,7 @@ namespace MmorpgClient.UI.Ugui.Pet
             _shell = CreateCenteredShell("PetCultivationShell", _root);
             Art("CultivationFrame", _shell, 0f, 0f, ShellNativeWidth, ShellNativeHeight, "guild_empty_shell");
             Art("CultivationFrameInput", _shell, 125f, 70f, 1660f, 712f, "shell-close-hit", true);
-            Label("CultivationTitle", _shell, 726f, 20f, 480f, 62f, "宝宝培养", 46f, TitleCream,
+            Label("CultivationTitle", _shell, 726f, 20f, 480f, 62f, "宝宝培养", 44f, TitleCream,
                 TextAlignmentOptions.Center, role: QdaoUiTypographyRole.Title);
             ActionButton("CultivationClose", _shell, 1780f, 22f, 88f, 84f, "", false, RequestClose, "shell-close-hit");
 
@@ -341,7 +343,7 @@ namespace MmorpgClient.UI.Ugui.Pet
                 var tabBtn = ActionButton("Tab" + tabs[i], _shell, 188f + i * 283f, active ? 85f : 87f, 273f, active ? 65f : 62f,
                     tabs[i], active,
                     () => { if (BattleLocked) SelectPage(page); else Navigate(() => SelectPage(page)); },
-                    active ? "mail_tab_selected" : "mail_tab_normal", 31f);
+                    active ? "mail_tab_selected" : "mail_tab_normal", 30f);
                 if (active)
                 {
                     var marker = GuildUiArt.Line(tabBtn.transform, "TabSelectedMarker", 112f, 56f, 49f, 2.5f);
@@ -349,36 +351,37 @@ namespace MmorpgClient.UI.Ugui.Pet
                 }
             }
 
-            // 左栏：我的宝宝（严格落在帮会原图左栏 183..727 内）
-            Label("PetRosterHeadingText", _shell, LeftColX + 10f, 172f, 160f, 40f, "我的宝宝", 32f, Green, role: QdaoUiTypographyRole.Heading);
+            // 左栏：我的宝宝 + 底部当前灵阶摘要卡（对齐帮会原图左侧公告卡重心，单宠也不空旷）
+            Label("PetRosterHeadingText", _shell, LeftColX + 10f, 172f, 160f, 40f, "我的宝宝", 30f, Green, role: QdaoUiTypographyRole.Heading);
             GuildUiArt.Line(_shell, "PetRosterHeadingRule", LeftColX + 162f, 192f, LeftColWidth - 168f);
             BuildRoster(LeftColX, LeftColWidth);
+            BuildLeftTierSummaryCard(LeftColX, LeftColWidth);
 
+            // 严守帮会原图克制原则：仅当当前宝宝真正满足突破条件（CanAscend）时亮绿主钮，否则保持沉稳次钮
+            bool canAscendNow = Selected?.NextTier?.CanAscend == true;
             if (_openMore != null)
             {
-                const float btnGap = 10f;
-                const float sideW = 152f;
-                float ascendW = LeftColWidth - sideW * 2f - btnGap * 2f; // 220px，给主绿钮留足金云纹呼吸空间
+                const float btnGap = 12f;
+                float sideW = canAscendNow ? 152f : 173f;
+                float ascendW = LeftColWidth - sideW * 2f - btnGap * 2f;
                 _more = ActionButton("PetMore", _shell, LeftColX, FooterSecondaryY, sideW, FooterSecondaryHeight, "更多培养", false,
-                    () => { if (!BattleLocked) Navigate(() => { Hide(); _openMore(); }); }, null, 23f);
+                    () => { if (!BattleLocked) Navigate(() => { Hide(); _openMore(); }); }, null, 22f);
                 ActionButton("PetBadgeExplain", _shell, LeftColX + sideW + btnGap, FooterSecondaryY, sideW, FooterSecondaryHeight, "五阶徽章", false,
-                    () => { _badgesVisible = true; BuildBadges(); }, null, 23f);
-                bool canAscend = HasNextTier(Selected);
+                    () => { _badgesVisible = true; BuildBadges(); }, null, 22f);
                 _ascendEntry = ActionButton("PetAscendTier", _shell, LeftColX + (sideW + btnGap) * 2f,
-                    canAscend ? FooterPrimaryY : FooterSecondaryY, ascendW, canAscend ? FooterPrimaryHeight : FooterSecondaryHeight,
-                    Selected?.CultivationTier >= 5 ? "已达巅峰" : "灵阶突破", canAscend, OpenAscendDialog, null, 25f);
+                    canAscendNow ? FooterPrimaryY : FooterSecondaryY, ascendW, canAscendNow ? FooterPrimaryHeight : FooterSecondaryHeight,
+                    Selected?.CultivationTier >= 5 ? "已达巅峰" : "灵阶突破", canAscendNow, OpenAscendDialog, null, canAscendNow ? 25f : 22f);
             }
             else
             {
                 const float btnGap = 14f;
-                const float badgeW = 246f;
-                float ascendW = LeftColWidth - badgeW - btnGap; // 284px
+                float badgeW = canAscendNow ? 246f : 265f;
+                float ascendW = LeftColWidth - badgeW - btnGap;
                 ActionButton("PetBadgeExplain", _shell, LeftColX, FooterSecondaryY, badgeW, FooterSecondaryHeight, "徽章说明", false,
-                    () => { _badgesVisible = true; BuildBadges(); }, null, 25f);
-                bool canAscend = HasNextTier(Selected);
+                    () => { _badgesVisible = true; BuildBadges(); }, null, 24f);
                 _ascendEntry = ActionButton("PetAscendTier", _shell, LeftColX + badgeW + btnGap,
-                    canAscend ? FooterPrimaryY : FooterSecondaryY, ascendW, canAscend ? FooterPrimaryHeight : FooterSecondaryHeight,
-                    Selected?.CultivationTier >= 5 ? "已达巅峰" : "灵阶突破", canAscend, OpenAscendDialog, null, 26f);
+                    canAscendNow ? FooterPrimaryY : FooterSecondaryY, ascendW, canAscendNow ? FooterPrimaryHeight : FooterSecondaryHeight,
+                    Selected?.CultivationTier >= 5 ? "已达巅峰" : "灵阶突破", canAscendNow, OpenAscendDialog, null, canAscendNow ? 26f : 24f);
             }
 
             _status = Label("PetCultivationStatus", _shell, RightColX + 4f, 673f, RightColWidth - 8f, 24f, "", 18f, Muted);
@@ -397,14 +400,14 @@ namespace MmorpgClient.UI.Ugui.Pet
 
         private void BuildRoster(float x, float width)
         {
-            const float rowHeight = 114f;
-            const float rowStride = 118f;
-            const float viewportHeight = 472f;
+            const float rowHeight = 110f;
+            const float rowStride = 114f;
+            const float viewportHeight = 342f; // 恰好容纳 3 只宝宝，下方留给当前灵阶宣纸卡填满重心
             Scroll("PetRoster", _shell, x, 218f, width, viewportHeight, out var content);
             int count = _list?.Pets.Count ?? 0;
             content.sizeDelta = new Vector2(width, Mathf.Max(viewportHeight, count == 0 ? viewportHeight : (count - 1) * rowStride + rowHeight));
             if (count == 0)
-                Label("PetRosterEmpty", content, 20f, 150f, width - 40f, 140f,
+                Label("PetRosterEmpty", content, 20f, 110f, width - 40f, 120f,
                     _client?.ListRequestPending == true ? "正在同步宝宝信息…" : "暂无宝宝\n获得宝宝后可在此培养",
                     24f, Muted, TextAlignmentOptions.Center, wrap: true);
             for (int i = 0; i < count; ++i)
@@ -414,23 +417,44 @@ namespace MmorpgClient.UI.Ugui.Pet
                 var button = ActionButton("PetItem" + i, content, 0f, i * rowStride, width, rowHeight, "", selected,
                     () => SelectPet(pet.PetId), selected ? "pet_card_selected" : "mail_row_normal");
                 var parent = (RectTransform)button.transform;
-                if (selected) Art("PetSelectedMark" + i, parent, 12f, 45f, 24f, 24f, "guild_self_mark").preserveAspect = true;
-                var portrait = Art("PetPortrait" + i, parent, 46f, 16f, 82f, 82f, "round_badge_taiji");
+                if (selected) Art("PetSelectedMark" + i, parent, 12f, 43f, 24f, 24f, "guild_self_mark").preserveAspect = true;
+                var portrait = Art("PetPortrait" + i, parent, 46f, 15f, 80f, 80f, "round_badge_taiji");
                 portrait.sprite = Portrait(pet);
                 portrait.preserveAspect = true;
-                Art("PetPortraitRing" + i, parent, 40f, 10f, 94f, 94f,
+                Art("PetPortraitRing" + i, parent, 40f, 9f, 92f, 92f,
                     string.IsNullOrEmpty(pet.CultivationArtKey) ? "portrait_frame" : "ring-" + pet.CultivationArtKey).preserveAspect = true;
-                Label("PetName" + i, parent, 148f, 14f, width - 254f, 44f, pet.Name, 31f,
+                Label("PetName" + i, parent, 146f, 13f, width - 252f, 42f, pet.Name, 29f,
                     selected ? Green : RichInk, role: QdaoUiTypographyRole.Heading);
-                Label("PetLevel" + i, parent, 148f, 62f, width - 260f, 34f,
-                    $"{pet.Level}级 · {(string.IsNullOrEmpty(pet.CultivationTierName) ? "—" : pet.CultivationTierName)}", 21f,
+                Label("PetLevel" + i, parent, 146f, 60f, width - 258f, 32f,
+                    $"{pet.Level}级 · {(string.IsNullOrEmpty(pet.CultivationTierName) ? "—" : pet.CultivationTierName)}", 20f,
                     selected ? SelectedInk : Ink);
                 // 保持 18px 精确右内距，防止边框裁字并满足布局断言
-                Label("PetState" + i, parent, width - 102f, 62f, 84f, 34f, pet.IsActive ? "出战" : "休息", 21f,
-                    pet.IsActive ? Green : Muted, TextAlignmentOptions.MidlineRight,
-                    role: pet.IsActive ? QdaoUiTypographyRole.Heading : QdaoUiTypographyRole.Body);
+                Label("PetState" + i, parent, width - 102f, 60f, 84f, 32f, pet.IsActive ? "出战" : "休息", 20f,
+                    pet.IsActive ? Green : Muted, TextAlignmentOptions.MidlineRight);
                 GuildUiArt.Line(parent, "PetRosterRule" + i, 4f, rowHeight - 2f, width - 8f);
             }
+        }
+
+        /// <summary>模仿帮会原图左下「帮会公告」宣纸卡：展示当前宝宝灵阶徽章、预算与下阶条件，避免少宠时左侧大面积空白。</summary>
+        private void BuildLeftTierSummaryCard(float x, float width)
+        {
+            var card = Art("PetTierSummaryCard", _shell, x, 568f, width, 120f, "guild_announcement").rectTransform;
+            var pet = Selected;
+            string artKey = pet == null ? "normal" : (!string.IsNullOrEmpty(pet.CultivationArtKey) ? pet.CultivationArtKey : TierArtKey(pet.CultivationTier));
+            Art("PetTierSummaryBadge", card, 18f, 22f, 76f, 76f, "badge-" + artKey).preserveAspect = true;
+            string tierName = string.IsNullOrEmpty(pet?.CultivationTierName) ? "普通" : pet.CultivationTierName;
+            Label("PetTierSummaryTitle", card, 108f, 18f, width - 126f, 32f,
+                pet == null ? "当前灵阶 · —" : $"{pet.Name} · {tierName}灵阶", 23f, Green, role: QdaoUiTypographyRole.Heading);
+            string budgetLine = pet == null
+                ? "请先选择宝宝查看灵阶培养信息"
+                : $"等级 {pet.Level}级 · 成长 {(pet.Growth > 0 ? $"{pet.Growth / 100f:0.##}%" : "—")} · 条目预算 {(EntryState != null ? EntryState.TotalPoints + "点" : "—")}";
+            Label("PetTierSummaryMeta", card, 108f, 52f, width - 126f, 26f, budgetLine, 18f, Ink);
+            string nextHint = pet == null ? ""
+                : pet.CultivationTier >= 5 ? "已达巅峰圣兽，享满额条目预算加成"
+                : HasNextTier(pet) ? $"下阶：{pet.NextTier.NextTierName}（需 {pet.NextTier.MinPetLevel} 级 · {(pet.NextTier.CanAscend ? "已可突破" : "暂未达标")}）"
+                : "提升等级并收集悟道残页可进行灵阶突破";
+            Label("PetTierSummaryNext", card, 108f, 80f, width - 126f, 26f, nextHint, 17f,
+                pet?.NextTier?.CanAscend == true ? Green : Muted);
         }
 
         private void BuildFourStats(float x, float width)
@@ -530,7 +554,12 @@ namespace MmorpgClient.UI.Ugui.Pet
                 row.Minus.interactable = CanWrite && increment > 0;
                 row.Plus.interactable = CanWrite && Remaining > 0 && after < uint.MaxValue && (row.Dimension.Cap == 0 || after < row.Dimension.Cap);
             }
-            if (_save != null) _save.interactable = _page == PetCultivationPage.FourStats && CanWrite && _draft.Count != 0;
+            if (_save != null)
+            {
+                bool saveReady = _page == PetCultivationPage.FourStats && CanWrite && _draft.Count != 0;
+                _save.interactable = saveReady;
+                if (_page == PetCultivationPage.FourStats) SyncSaveButtonStyle(_save, saveReady);
+            }
             if (_discard != null) _discard.interactable = _page == PetCultivationPage.FourStats && CanWrite && _draft.Count != 0;
             if (_more != null) _more.interactable = !BattleLocked;
             if (_ascendEntry != null) _ascendEntry.interactable = HasNextTier(Selected);
@@ -548,26 +577,20 @@ namespace MmorpgClient.UI.Ugui.Pet
 
         private void BuildUnavailableEntries(float x, float width)
         {
-            Label("EntryPointsTitle", _body, x + 16f, 172f, 130f, 40f, "条目点", 32f, Green, role: QdaoUiTypographyRole.Heading);
+            Label("EntryPointsTitle", _body, x + 16f, 172f, 130f, 40f, "条目点", 30f, Green, role: QdaoUiTypographyRole.Heading);
             GuildUiArt.Line(_body, "EntryHeadingRule", x + 144f, 192f, 112f);
             Label("EntryPointsBudget", _body, x + 260f, 176f, width - 264f, 34f, "总点数 —       已用 —       剩余 —",
-                22f, RichInk, TextAlignmentOptions.MidlineRight, role: QdaoUiTypographyRole.Heading);
+                21f, RichInk, TextAlignmentOptions.MidlineRight);
 
             string[] categories = { "全部", "输出", "障碍", "辅助" };
-            float catW = (width - 36f) * 0.25f;
-            for (int i = 0; i < categories.Length; i++)
-            {
-                int index = i;
-                ActionButton("EntryFilter" + i, _body, x + i * (catW + 12f), 220f, catW, 42f, categories[i], i == _entryCategory,
-                    () => { _entryCategory = index; Render(); }, i == _entryCategory ? "mail_tab_selected" : "button_secondary", 23f);
-            }
+            BuildInlineFilterBar("EntryFilter", x, 224f, width, categories, _entryCategory, idx => { _entryCategory = idx; Render(); });
 
-            float rowW = width, current = rowW * .43f, adjust = rowW * .68f, detail = rowW * .90f;
-            Art("EntryTableHeader", _body, x, 270f, rowW, 38f, "guild_table_header");
-            Label("EntryDirectionHeader", _body, x + 64f, 270f, 240f, 38f, "分配方向", 21f, Muted);
-            Label("EntryCurrentHeader", _body, x + current - 80f, 270f, 160f, 38f, "当前投入", 21f, Muted, TextAlignmentOptions.Center);
-            Label("EntryDraftHeader", _body, x + adjust - 80f, 270f, 160f, 38f, "调整后", 21f, Muted, TextAlignmentOptions.Center);
-            Label("EntryBenefitHeader", _body, x + detail - 70f, 270f, 140f, 38f, "操作", 21f, Muted, TextAlignmentOptions.Center);
+            float rowW = width, current = rowW * .39f, adjust = rowW * .60f, detail = rowW * .88f;
+            Art("EntryTableHeader", _body, x, 266f, rowW, 38f, "guild_table_header");
+            Label("EntryDirectionHeader", _body, x + 64f, 266f, 240f, 38f, "分配方向", 20f, Muted);
+            Label("EntryCurrentHeader", _body, x + current - 80f, 266f, 160f, 38f, "当前投入", 20f, Muted, TextAlignmentOptions.Center);
+            Label("EntryDraftHeader", _body, x + adjust - 80f, 266f, 160f, 38f, "调整后", 20f, Muted, TextAlignmentOptions.Center);
+            Label("EntryBenefitHeader", _body, x + detail - 70f, 266f, 140f, 38f, "操作", 20f, Muted, TextAlignmentOptions.Center);
 
             string[] names = { "物理伤害", "法术伤害", "封物命中", "混乱命中", "治疗效果", "护盾容量" };
             string[] icons = { "physical", "magic", "seal", "confusion", "healing", "shield" };
@@ -575,23 +598,24 @@ namespace MmorpgClient.UI.Ugui.Pet
             for (int i = 0; i < names.Length; ++i)
             {
                 if (_entryCategory != 0 && i / 2 + 1 != _entryCategory) continue;
-                var row = Art("EntryRow" + i, _body, x, 312f + visible++ * 56f, rowW, 54f, "mail_row_normal").rectTransform;
-                Art("EntryIcon" + i, row, 14f, 8f, 38f, 38f, "row_" + icons[i]).preserveAspect = true;
-                Label("EntryName" + i, row, 64f, 8f, current - 124f, 38f, names[i], 23f, RichInk);
-                Label("EntryCurrent" + i, row, current - 44f, 8f, 88f, 38f, "—", 22f, Ink, TextAlignmentOptions.Center);
+                var row = Art("EntryRow" + i, _body, x, 308f + visible++ * 56f, rowW, 54f, "mail_row_normal").rectTransform;
+                CreateCircularEntryIcon(row, "EntryIcon" + i, 12f, 6f, 42f, "row_" + icons[i]);
+                Label("EntryName" + i, row, 64f, 8f, current - 124f, 38f, names[i], 22f, RichInk);
+                Label("EntryCurrent" + i, row, current - 44f, 8f, 88f, 38f, "—", 21f, Ink, TextAlignmentOptions.Center);
                 ActionButton("EntryMinus" + i, row, adjust - 96f, 7f, 40f, 40f, "", false, null, "step-minus-disabled").interactable = false;
                 Art("EntryField" + i, row, adjust - 48f, 9f, 74f, 36f, "stat_field");
-                Label("EntryValue" + i, row, adjust - 48f, 9f, 74f, 36f, "—", 21f, Ink, TextAlignmentOptions.Center);
+                Label("EntryValue" + i, row, adjust - 48f, 9f, 74f, 36f, "—", 20f, Ink, TextAlignmentOptions.Center);
                 ActionButton("EntryPlus" + i, row, adjust + 34f, 7f, 40f, 40f, "", false, null, "step-plus-disabled").interactable = false;
-                ActionButton("EntryDetail" + i, row, rowW - 96f, 9f, 84f, 36f, "详情", false,
-                    () => { _message = "条目点尚未同步；请刷新宝宝列表获取服务器总点数、收益和上限。"; RefreshFields(); }, null, 20f);
+                ActionButton("EntryDetail" + i, row, rowW - 88f, 10f, 78f, 34f, "详情", false,
+                    () => { _message = "条目点尚未同步；请刷新宝宝列表获取服务器总点数、收益和上限。"; RefreshFields(); }, "stat_field", 18f, autoSize: false);
                 GuildUiArt.Line(row, "EntryRowRule" + i, 4f, 52f, rowW - 8f);
             }
 
-            Label("EntryHelp", _body, x + 4f, 714f, width - 500f, 34f, "各方向共用条目点；未投入也可使用已学技能。", 19f, Muted);
-            _save = ActionButton("EntrySave", _body, x + width - 484f, FooterPrimaryY, 252f, FooterPrimaryHeight, "保存分配", true, null, null, 27f);
+            Label("EntryHelp", _body, x + 4f, 714f, width - 500f, 34f, "各方向共用条目点；未投入也可使用已学技能。", 18f, Muted);
+            _save = ActionButton("EntrySave", _body, x + width - 484f, FooterPrimaryY, 252f, FooterPrimaryHeight, "保存分配", true, null, null, 26f);
             _save.interactable = false;
-            _discard = ActionButton("EntryRestore", _body, x + width - 218f, FooterSecondaryY, 218f, FooterSecondaryHeight, "恢复当前分配", false, null, null, 24f);
+            SyncSaveButtonStyle(_save, false);
+            _discard = ActionButton("EntryRestore", _body, x + width - 218f, FooterSecondaryY, 218f, FooterSecondaryHeight, "恢复当前分配", false, null, null, 23f);
             _discard.interactable = false;
         }
 
@@ -642,6 +666,77 @@ namespace MmorpgClient.UI.Ugui.Pet
             if (entry?.id == "legacy-ling-yue") return CharacterPetArt.Get("portrait_lingyue");
             if (entry?.id == "legacy-yun-jiu-jiu") return CharacterPetArt.Get("portrait_yunjiujiu");
             return QdaoPetCatalog.LoadPortrait(entry?.id) ?? CharacterPetArt.Get("round_badge_taiji");
+        }
+
+        /// <summary>清爽国风轻下划线筛选条：取代被压扁的厚金框按钮，恢复宣纸呼吸感。</summary>
+        private void BuildInlineFilterBar(string prefix, float x, float y, float width, string[] labels, int activeIndex, Action<int> onSelect)
+        {
+            const float h = 34f;
+            GuildUiArt.Line(_body, prefix + "BaseRule", x, y + h - 1f, width, 1.5f);
+            float tabW = Mathf.Min(136f, width / labels.Length);
+            for (int i = 0; i < labels.Length; i++)
+            {
+                int idx = i;
+                bool active = i == activeIndex;
+                var plate = Rect(prefix + i + "Plate", _body, x + i * tabW, y, tabW, h);
+                var hit = plate.gameObject.AddComponent<Image>();
+                hit.color = active ? new Color(0.84f, 0.90f, 0.85f, 0.55f) : new Color(1f, 1f, 1f, 0.001f);
+                hit.raycastTarget = true;
+                var btn = plate.gameObject.AddComponent<Button>();
+                btn.targetGraphic = hit;
+                btn.onClick.AddListener(() => onSelect(idx));
+                Label(prefix + i + "Text", plate, 6f, 0f, tabW - 12f, h - 3f, labels[i], active ? 22f : 21f,
+                    active ? Green : Muted, TextAlignmentOptions.Center,
+                    role: active ? QdaoUiTypographyRole.Heading : QdaoUiTypographyRole.Body);
+                if (active)
+                {
+                    var indicator = GuildUiArt.Line(plate, prefix + i + "ActiveRule", 18f, h - 3f, tabW - 36f, 3f);
+                    indicator.color = FilterActiveRule;
+                }
+            }
+        }
+
+        /// <summary>将暗底方条目图裁成圆形并套手绘金圈，彻底消除贴在宣纸上的黑方块突兀感。</summary>
+        private static void CreateCircularEntryIcon(UnityEngine.Transform parent, string name, float x, float y, float size, string key)
+        {
+            float inner = size - 6f;
+            var maskImg = QdaoUguiFactory.CreateImage(name + "Mask", parent, x + 3f, y + 3f, inner, inner,
+                QdaoUguiTheme.RequireSprite(QdaoUguiTheme.StatusDotSpritePath));
+            maskImg.gameObject.AddComponent<Mask>().showMaskGraphic = false;
+            var sprite = CharacterPetArt.Get(key) ?? CharacterPetArt.Get("round_badge_taiji");
+            var art = QdaoUguiFactory.CreateImage(name, maskImg.transform, -2f, -2f, inner + 4f, inner + 4f, sprite);
+            art.preserveAspect = true;
+            art.enabled = sprite != null;
+            var ring = Art(name + "Ring", parent, x, y, size, size, "portrait_frame");
+            ring.preserveAspect = true;
+        }
+
+        /// <summary>主保存钮仅在真正有可提交草稿时呈现深玉绿主焦点；不可点时退回柔和次级宣纸底板，不抢主焦点。</summary>
+        private static void SyncSaveButtonStyle(Button button, bool ready)
+        {
+            if (button == null) return;
+            var img = button.targetGraphic as Image;
+            if (img != null)
+            {
+                string key = ready ? "guild_button_primary" : "guild_button_secondary";
+                var sprite = Resources.Load<Sprite>(GuildUiArt.FidelityRoot + key);
+                if (sprite != null)
+                {
+                    img.sprite = sprite;
+                    img.type = sprite.border.sqrMagnitude > 0 ? Image.Type.Sliced : Image.Type.Simple;
+                }
+            }
+            float targetH = ready ? FooterPrimaryHeight : FooterSecondaryHeight;
+            var rect = (RectTransform)button.transform;
+            rect.anchoredPosition = new Vector2(rect.anchoredPosition.x, -(ready ? FooterPrimaryY : FooterSecondaryY));
+            rect.sizeDelta = new Vector2(rect.sizeDelta.x, targetH);
+            var label = button.GetComponentInChildren<TMP_Text>(true);
+            if (label != null)
+            {
+                label.rectTransform.sizeDelta = new Vector2(label.rectTransform.sizeDelta.x, Mathf.Max(20f, targetH - 4f));
+                label.color = ready ? Cream : Muted;
+                QdaoUguiTheme.ApplyTypography(label, ready ? QdaoUiTypographyRole.Primary : QdaoUiTypographyRole.Body);
+            }
         }
 
         private static RectTransform Rect(string name, UnityEngine.Transform parent, float x, float y, float w, float h)
