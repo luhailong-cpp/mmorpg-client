@@ -139,3 +139,7 @@ InitTestScene*.unity*
 # Python tool caches
 __pycache__/
 *.py[cod]
+
+# .NET test tool build outputs under tools/tests/
+/tools/tests/**/bin/
+/tools/tests/**/obj/
