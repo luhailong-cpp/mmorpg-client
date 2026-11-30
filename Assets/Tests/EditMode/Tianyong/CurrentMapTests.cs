@@ -710,6 +710,83 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
         }
 
         [Test]
+        public void InstalledBatch20261129MapsShareNavigationAcrossFestivalsAndTingzhuSupports144AlphaTiles()
+        {
+            var specs = new[]
+            {
+                (id: 11u, key: "xuanyuan-tomb-f2", name: "轩辕坟二层", rev: "xuanyuan-tomb-f2-20261128-v001", alpha: false,
+                    lw: 2560, lh: 1536, cornerTile: "r03_c05",
+                    walk: new[] { new Vector3(96.25f, 0f, 95.75f), new Vector3(21.25f, 0f, 59.25f), new Vector3(75.25f, 0f, 54.25f), new Vector3(73.25f, 0f, 23.75f), new Vector3(154.25f, 0f, 56.75f) },
+                    block: new[] { new Vector3(96.25f, 0f, 102.75f), new Vector3(115.75f, 0f, 99.75f), new Vector3(96.25f, 0f, 68.25f), new Vector3(70.25f, 0f, 34.75f), new Vector3(187.75f, 0f, 61.25f) }),
+                (id: 12u, key: "hefeng-water-pavilion", name: "荷风水榭", rev: "hefeng-water-pavilion-20261128-v002", alpha: false,
+                    lw: 3072, lh: 2560, cornerTile: "r05_c06",
+                    walk: new[] { new Vector3(131.25f, 0f, 197.25f), new Vector3(66.25f, 0f, 157.75f), new Vector3(74.25f, 0f, 123.75f), new Vector3(145.25f, 0f, 61.25f), new Vector3(133.75f, 0f, 53.75f), new Vector3(227.25f, 0f, 70.25f) },
+                    block: new[] { new Vector3(33.75f, 0f, 175.75f), new Vector3(36.75f, 0f, 117.75f), new Vector3(179.75f, 0f, 114.25f), new Vector3(158.25f, 0f, 78.75f), new Vector3(237.75f, 0f, 102.25f) }),
+                (id: 13u, key: "xuanchao-marsh", name: "玄潮泽", rev: "xuanchao-marsh-20261128-v001", alpha: false,
+                    lw: 2048, lh: 2048, cornerTile: "r04_c04",
+                    walk: new[] { new Vector3(20.5f, 0f, 9.5f), new Vector3(86.5f, 0f, 127.5f), new Vector3(172.5f, 0f, 154.5f), new Vector3(235.5f, 0f, 184.5f), new Vector3(186.5f, 0f, 261.5f) },
+                    block: new[] { new Vector3(64.5f, 0f, 264.5f), new Vector3(162.5f, 0f, 238.5f), new Vector3(108.5f, 0f, 127.5f), new Vector3(267.5f, 0f, 201.5f), new Vector3(227.5f, 0f, 94.5f) }),
+                (id: 14u, key: "tingzhu-village", name: "听竹里", rev: "tingzhu-village-20261128-v001", alpha: true,
+                    lw: 3072, lh: 3072, cornerTile: "r12_c12",
+                    walk: new[] { new Vector3(77.25f, 0f, 5.147705f), new Vector3(56.25f, 0f, 38.147705f), new Vector3(75.75f, 0f, 109.147705f), new Vector3(127.75f, 0f, 114.647705f), new Vector3(137.75f, 0f, 130.147705f), new Vector3(106.25f, 0f, 56.147705f), new Vector3(141.25f, 0f, 39.647705f) },
+                    block: new[] { new Vector3(78.75f, 0f, 129.147705f), new Vector3(124.25f, 0f, 82.647705f), new Vector3(66.25f, 0f, 17.647705f), new Vector3(132.25f, 0f, 100.647705f), new Vector3(154.25f, 0f, 72.147705f) }),
+                (id: 19000u, key: "map19000", name: "地图 19000", rev: "pc19000-hd8-20261128", alpha: false,
+                    lw: 2048, lh: 2048, cornerTile: "r04_c04",
+                    walk: new[] { new Vector3(46.25f, 0f, 117.75f), new Vector3(32.25f, 0f, 84.75f), new Vector3(126.75f, 0f, 96.75f), new Vector3(133.75f, 0f, 45.25f) },
+                    block: new[] { new Vector3(39.25f, 0f, 135.75f), new Vector3(76.75f, 0f, 122.25f), new Vector3(99.25f, 0f, 127.75f), new Vector3(124.25f, 0f, 115.25f), new Vector3(78.25f, 0f, 34.75f) }),
+                (id: 15u, key: "yunyin-estate", name: "云隐仙府", rev: "yunyin-estate-20261128-v001", alpha: true,
+                    lw: 4096, lh: 2048, cornerTile: "r02_c04",
+                    walk: new[] { new Vector3(64.25f, 0f, 18.25f), new Vector3(53.25f, 0f, 76.75f), new Vector3(69.75f, 0f, 89.25f), new Vector3(118.25f, 0f, 98.25f), new Vector3(156.25f, 0f, 91.25f), new Vector3(180.25f, 0f, 50.25f), new Vector3(196.25f, 0f, 82.25f) },
+                    block: new[] { new Vector3(54.25f, 0f, 58.25f), new Vector3(53.25f, 0f, 82.25f), new Vector3(68.25f, 0f, 96.25f), new Vector3(156.25f, 0f, 100.25f), new Vector3(184.25f, 0f, 92.25f), new Vector3(232.25f, 0f, 64.25f), new Vector3(120.25f, 0f, 2.25f) }),
+                (id: 8000u, key: "map08000", name: "地图 08000", rev: "pc08000-taiji-20261129-v001", alpha: false,
+                    lw: 4096, lh: 3072, cornerTile: "r09_c12",
+                    walk: new[] { new Vector3(96.25f, 0f, 28.25f), new Vector3(13.25f, 0f, 96.25f), new Vector3(52.25f, 0f, 52.25f), new Vector3(65.25f, 0f, 72.25f), new Vector3(166.25f, 0f, 62.25f), new Vector3(176.25f, 0f, 115.25f), new Vector3(166.25f, 0f, 138.25f), new Vector3(33.25f, 0f, 96.25f), new Vector3(70.75f, 0f, 133.25f) },
+                    block: new[] { new Vector3(32.25f, 0f, 55.25f), new Vector3(98.25f, 0f, 82.25f), new Vector3(132.25f, 0f, 95.25f), new Vector3(167.25f, 0f, 123.25f), new Vector3(159.25f, 0f, 28.25f), new Vector3(176.25f, 0f, 28.25f), new Vector3(112.25f, 0f, 64.25f), new Vector3(70.25f, 0f, 139.25f) }),
+            };
+
+            foreach (var s in specs)
+            {
+                var spring = CurrentMapCatalog.Find(s.id);
+                Assert.That(spring, Is.Not.Null, s.key);
+                Assert.That(spring.Key, Is.EqualTo(s.key));
+                Assert.That(spring.Name, Is.EqualTo(s.name));
+                Assert.That(spring.Revision, Is.EqualTo(s.rev));
+                Assert.That(spring.CanTravelOnline, Is.True);
+                Assert.That(CurrentMapCatalog.FindForOnline(s.id), Is.SameAs(spring));
+
+                var midAutumn = spring.ForAppearance("mid-autumn");
+                Assert.That(midAutumn, Is.Not.Null, s.key);
+                Assert.That(spring.SharesNavigationWith(midAutumn), Is.True, s.key);
+                var nav = spring.CreateNavigation();
+                foreach (var target in s.walk)
+                {
+                    var path = nav.FindPath(spring.Spawn, target);
+                    Assert.That(path.Count, Is.GreaterThanOrEqualTo(2), $"{s.key} path missing to {target}");
+                    Assert.That(Vector3.Distance(path[path.Count - 1], target), Is.LessThan(2f), $"{s.key} did not reach {target}");
+                }
+                foreach (var blocked in s.block)
+                    Assert.That(nav.IsWalkable(blocked), Is.False, $"{s.key} expected blocked at {blocked}");
+
+                var expectedFmt = s.alpha ? TextureFormat.RGBA32 : TextureFormat.RGB24;
+                foreach (var appearance in new[] { spring, midAutumn })
+                {
+                    var layout = appearance.LoadTexture();
+                    Assert.That(layout.width, Is.EqualTo(s.lw), s.key);
+                    Assert.That(layout.height, Is.EqualTo(s.lh), s.key);
+                    Assert.That(layout.format, Is.EqualTo(expectedFmt), s.key);
+                    foreach (var tileId in new[] { "r01_c01", s.cornerTile })
+                    {
+                        var tile = Resources.Load<Texture2D>(appearance.ResourceFolder + "tiles/" + tileId);
+                        Assert.That(tile, Is.Not.Null, $"{s.key}/{tileId}");
+                        Assert.That(tile.width, Is.EqualTo(1024));
+                        Assert.That(tile.height, Is.EqualTo(1024));
+                        Assert.That(tile.format, Is.EqualTo(expectedFmt), $"{s.key}/{tileId}");
+                    }
+                }
+            }
+        }
+
+        [Test]
         public void InstalledWaterwheelCourtyardSharesNavigationAcrossFestivalsAndCoversBridgeStairsAndRoads()
         {
             var spring = CurrentMapCatalog.Find(20000u);

@@ -644,6 +644,50 @@
           "artStatus": "formal_art_delivery"
         }
       ]
+    },
+    {
+      "key": "yunyin-estate",
+      "sceneId": 15,
+      "name": "云隐仙府",
+      "revision": "yunyin-estate-20261128-v001",
+      "clientOnly": false,
+      "defaultAppearance": "spring",
+      "appearances": [
+        {
+          "id": "spring",
+          "resourceRoot": "World/QdaoMaps20261102/yunyin-estate/yunyin-estate-20261128-v001/spring/d18e9e1be0694d14a204be227180971d5f9b20c99c6a5ac56bab45967fb6c518/",
+          "layoutSha256": "d18e9e1be0694d14a204be227180971d5f9b20c99c6a5ac56bab45967fb6c518",
+          "artStatus": "formal_art_delivery"
+        },
+        {
+          "id": "mid-autumn",
+          "resourceRoot": "World/QdaoMaps20261102/yunyin-estate/yunyin-estate-20261128-v001/mid-autumn/f069338ee6f39e2d7e63cfd1ce8d1a578b49aa38fdd799ec98ed9d9e228e27f1/",
+          "layoutSha256": "f069338ee6f39e2d7e63cfd1ce8d1a578b49aa38fdd799ec98ed9d9e228e27f1",
+          "artStatus": "formal_art_delivery"
+        }
+      ]
+    },
+    {
+      "key": "map08000",
+      "sceneId": 8000,
+      "name": "地图 08000",
+      "revision": "pc08000-taiji-20261129-v001",
+      "clientOnly": false,
+      "defaultAppearance": "spring",
+      "appearances": [
+        {
+          "id": "spring",
+          "resourceRoot": "World/QdaoMaps20261102/map08000/pc08000-taiji-20261129-v001/spring/673e163d3b40ae73dfeeff5d212f736b637928ce1de3ec4d87fd54f6fae899c5/",
+          "layoutSha256": "673e163d3b40ae73dfeeff5d212f736b637928ce1de3ec4d87fd54f6fae899c5",
+          "artStatus": "formal_art_delivery"
+        },
+        {
+          "id": "mid-autumn",
+          "resourceRoot": "World/QdaoMaps20261102/map08000/pc08000-taiji-20261129-v001/mid-autumn/0bc7e796b234e8be503433b17b5af94be80ae37c7fa12038cc4830ca59f77cf0/",
+          "layoutSha256": "0bc7e796b234e8be503433b17b5af94be80ae37c7fa12038cc4830ca59f77cf0",
+          "artStatus": "formal_art_delivery"
+        }
+      ]
     }
   ]
 }

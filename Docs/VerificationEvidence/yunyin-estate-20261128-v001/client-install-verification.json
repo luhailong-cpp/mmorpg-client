@@ -1,0 +1,27 @@
+{
+  "appearances": {
+    "spring": {
+      "resourceRoot": "World/QdaoMaps20261102/yunyin-estate/yunyin-estate-20261128-v001/spring/d18e9e1be0694d14a204be227180971d5f9b20c99c6a5ac56bab45967fb6c518/",
+      "layoutSha256": "d18e9e1be0694d14a204be227180971d5f9b20c99c6a5ac56bab45967fb6c518",
+      "tileCount": 8,
+      "deliveredImageBytes": 9879025,
+      "hasAlpha": true
+    },
+    "mid-autumn": {
+      "resourceRoot": "World/QdaoMaps20261102/yunyin-estate/yunyin-estate-20261128-v001/mid-autumn/f069338ee6f39e2d7e63cfd1ce8d1a578b49aa38fdd799ec98ed9d9e228e27f1/",
+      "layoutSha256": "f069338ee6f39e2d7e63cfd1ce8d1a578b49aa38fdd799ec98ed9d9e228e27f1",
+      "tileCount": 8,
+      "deliveredImageBytes": 9876702,
+      "hasAlpha": true
+    }
+  },
+  "schemaVersion": 2,
+  "key": "yunyin-estate",
+  "sceneId": 15,
+  "revision": "yunyin-estate-20261128-v001",
+  "sourceImageCommit": "5e793de6d2fa893e28f059ab18659f702935d18b",
+  "navigationPlanSha256": "47511e38d237a520ae7f88b47da6edd0c1377eb3698c243ffa009dbd0b552d82",
+  "walkmaskPackedSha256": "0f6cd0570f4ffbe9ec271b681f179cb4d50f6b990a9e5c2b27ad22ea5b96970d",
+  "walkableCellCount": 20563,
+  "componentCount": 1
+}

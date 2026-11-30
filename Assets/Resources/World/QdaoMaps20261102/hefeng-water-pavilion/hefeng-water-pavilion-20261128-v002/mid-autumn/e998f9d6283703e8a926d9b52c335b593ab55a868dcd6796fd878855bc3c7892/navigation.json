@@ -4,7 +4,7 @@
   "sceneId": 12,
   "revision": "hefeng-water-pavilion-20261128-v002",
   "navigationPlanPath": "Docs/VerificationEvidence/hefeng-water-pavilion-20261128-v002/navigation-plan.json",
-  "navigationPlanSha256": "2294f81638478ab8cbb11ef6a025482891192d111ae0e5e1746a9e5c90adfd53",
+  "navigationPlanSha256": "558bf022fd1ca8b75dae519e409f2f7d30c6c533d93163c0e40f11f03448269d",
   "source": {
     "worldRect": {
       "x": 0.0,
@@ -32,7 +32,7 @@
     "spawnWorld": {
       "x": 80.25,
       "y": 0.0,
-      "z": 69.75
+      "z": 70.25
     }
   },
   "stats": {
@@ -47,19 +47,19 @@
       "spawn": {
         "pixel": [
           2054,
-          3334
+          3322
         ],
         "cell": [
           160,
-          260
+          259
         ],
         "world": {
           "x": 80.25,
           "y": 0.0,
-          "z": 69.75
+          "z": 70.25
         },
         "server": {
-          "x": 69.75,
+          "x": 70.25,
           "y": 80.25,
           "z": 0.0
         },
@@ -68,19 +68,19 @@
       "north-exit": {
         "pixel": [
           3360,
-          70
+          58
         ],
         "cell": [
           262,
-          5
+          4
         ],
         "world": {
           "x": 131.25,
           "y": 0.0,
-          "z": 197.25
+          "z": 197.75
         },
         "server": {
-          "x": 197.25,
+          "x": 197.75,
           "y": 131.25,
           "z": 0.0
         },

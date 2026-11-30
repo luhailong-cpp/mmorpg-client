@@ -20,7 +20,7 @@
   "sceneId": 11,
   "revision": "xuanyuan-tomb-f2-20261128-v001",
   "sourceImageCommit": "0167199a4fc1638fedaf29f428d8b195170642e7",
-  "navigationPlanSha256": "d18a242d6a0d9c02670edab97c3190293630e1c82f5415f436033dd23e1d9da5",
+  "navigationPlanSha256": "6463e785d72b710f74826923c6e17c538658ab53a0a93b82caf8f3dee22d04ac",
   "walkmaskPackedSha256": "f2bcd987fc4bff0250499956e328f0003f9d925447e2e06bd07f0bcbfdcb2555",
   "walkableCellCount": 14389,
   "componentCount": 1

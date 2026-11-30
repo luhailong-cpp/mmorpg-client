@@ -4,7 +4,7 @@
   "sceneId": 11,
   "revision": "xuanyuan-tomb-f2-20261128-v001",
   "navigationPlanPath": "Docs/VerificationEvidence/xuanyuan-tomb-f2-20261128-v001/navigation-plan.json",
-  "navigationPlanSha256": "d18a242d6a0d9c02670edab97c3190293630e1c82f5415f436033dd23e1d9da5",
+  "navigationPlanSha256": "6463e785d72b710f74826923c6e17c538658ab53a0a93b82caf8f3dee22d04ac",
   "source": {
     "worldRect": {
       "x": 0.0,
@@ -32,7 +32,7 @@
     "spawnWorld": {
       "x": 93.75,
       "y": 0.0,
-      "z": 77.25
+      "z": 77.75
     }
   },
   "stats": {
@@ -47,19 +47,19 @@
       "spawn": {
         "pixel": [
           2400,
-          1094
+          1082
         ],
         "cell": [
           187,
-          85
+          84
         ],
         "world": {
           "x": 93.75,
           "y": 0.0,
-          "z": 77.25
+          "z": 77.75
         },
         "server": {
-          "x": 77.25,
+          "x": 77.75,
           "y": 93.75,
           "z": 0.0
         },

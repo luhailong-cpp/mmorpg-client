@@ -31,12 +31,12 @@
   "walkmaskRows": 400,
   "spawnPixel": [
     2054,
-    3334
+    3322
   ],
   "spawnWorld": {
     "x": 80.25,
     "y": 0.0,
-    "z": 69.75
+    "z": 70.25
   },
   "segmentationMethod": "dual-festival warm-tan path + corridor envelope + explicit wooden/stone bridge & pier decks - (tea stall, pavilions, railings, waterfall, lotus ponds, clamped padding)",
   "walkableCellCount": 17135,
@@ -46,19 +46,19 @@
     "spawn": {
       "pixel": [
         2054,
-        3334
+        3322
       ],
       "cell": [
         160,
-        260
+        259
       ],
       "world": {
         "x": 80.25,
         "y": 0.0,
-        "z": 69.75
+        "z": 70.25
       },
       "server": {
-        "x": 69.75,
+        "x": 70.25,
         "y": 80.25,
         "z": 0.0
       },
@@ -67,19 +67,19 @@
     "north-exit": {
       "pixel": [
         3360,
-        70
+        58
       ],
       "cell": [
         262,
-        5
+        4
       ],
       "world": {
         "x": 131.25,
         "y": 0.0,
-        "z": 197.25
+        "z": 197.75
       },
       "server": {
-        "x": 197.25,
+        "x": 197.75,
         "y": 131.25,
         "z": 0.0
       },

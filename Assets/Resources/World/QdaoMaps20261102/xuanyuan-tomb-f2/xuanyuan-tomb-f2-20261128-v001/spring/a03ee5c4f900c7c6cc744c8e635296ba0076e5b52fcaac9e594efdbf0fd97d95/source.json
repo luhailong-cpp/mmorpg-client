@@ -25,7 +25,7 @@
   "spawnWorld": {
     "x": 93.75,
     "y": 0.0,
-    "z": 77.25
+    "z": 77.75
   },
   "schemaVersion": 2,
   "key": "xuanyuan-tomb-f2",
@@ -49,8 +49,8 @@
   "sourceMasterSha256": "63e2d1c3b755e2e3119eaecc3cdc3c9829c90ee5bbcf119c737dde2fee5296e2",
   "sourceMasterBytes": 14272592,
   "navigationPlanPath": "Docs/VerificationEvidence/xuanyuan-tomb-f2-20261128-v001/navigation-plan.json",
-  "navigationPlanSha256": "d18a242d6a0d9c02670edab97c3190293630e1c82f5415f436033dd23e1d9da5",
-  "navigationSha256": "cc0c4e963cd51c7bab0958e887830b9e1914c13e9a5f073e43385ea46c1a1694",
+  "navigationPlanSha256": "6463e785d72b710f74826923c6e17c538658ab53a0a93b82caf8f3dee22d04ac",
+  "navigationSha256": "e634c0b0a475bb44b76e6b61b6dfb90a3205a79bff5a9627bfed8777bdd31417",
   "walkmaskSha256": "913bc7ff2bce51c8c926e0c3d5db4d3f16bff5d90b286b46d9a92faab4659b05",
   "walkmaskPackedSha256": "f2bcd987fc4bff0250499956e328f0003f9d925447e2e06bd07f0bcbfdcb2555",
   "maskEncoding": "base64-msb-first-row-major-top-to-bottom",

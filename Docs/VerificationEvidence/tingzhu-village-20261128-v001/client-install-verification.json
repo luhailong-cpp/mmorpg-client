@@ -20,8 +20,8 @@
   "sceneId": 14,
   "revision": "tingzhu-village-20261128-v001",
   "sourceImageCommit": "f9bfe2aace366ce9cb13128e25b7532fe7acd120",
-  "navigationPlanSha256": "c33a7e67a17bb7caece6ac97f46744751d571855842c36449a1f6afb2af5c30d",
-  "walkmaskPackedSha256": "63e0ec6704dd47585b80eb4d8f634c98bee5d0e4e51129d2548ab0dd44e104bb",
-  "walkableCellCount": 13728,
+  "navigationPlanSha256": "e5f533f7ff879a211c5c6c856f382af50885e8686d364162081add107cf9a394",
+  "walkmaskPackedSha256": "1f866cabadf4a448cd09bbed048349a2ba62242426b191c614a2ba3df7d6f41d",
+  "walkableCellCount": 13600,
   "componentCount": 1
 }

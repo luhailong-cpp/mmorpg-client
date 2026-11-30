@@ -20,7 +20,7 @@
   "sceneId": 19000,
   "revision": "pc19000-hd8-20261128",
   "sourceImageCommit": "af3c7f929630416e811bd3b5643e6c1802e0b706",
-  "navigationPlanSha256": "c58a0bb30299e1439eccf72c0a5410029a3b6aab3ed75441c9fcacdcc28f17dd",
+  "navigationPlanSha256": "541ec4aee5f350c1a04487db1c757bd5cf81a2d21a4d4eb236f1fdfaf0833d56",
   "walkmaskPackedSha256": "80dee07f0e0722a427d15edac2b05a4d11b3ca357b7cfb15f3e4e55e29ebc58e",
   "walkableCellCount": 22503,
   "componentCount": 1

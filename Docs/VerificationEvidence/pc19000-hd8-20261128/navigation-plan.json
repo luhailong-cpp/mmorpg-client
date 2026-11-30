@@ -31,12 +31,12 @@
   "walkmaskRows": 320,
   "spawnPixel": [
     1926,
-    1862
+    1850
   ],
   "spawnWorld": {
     "x": 75.25,
     "y": 0.0,
-    "z": 87.25
+    "z": 87.75
   },
   "segmentationMethod": "isometric courtyard & twin staircases polygon - union of balustrades, stair banisters, snow cliffs, bare tree, Spring #442 props & Mid-Autumn #440 props + festival diff guard",
   "walkableCellCount": 22503,
@@ -46,19 +46,19 @@
     "spawn": {
       "pixel": [
         1926,
-        1862
+        1850
       ],
       "cell": [
         150,
-        145
+        144
       ],
       "world": {
         "x": 75.25,
         "y": 0.0,
-        "z": 87.25
+        "z": 87.75
       },
       "server": {
-        "x": 87.25,
+        "x": 87.75,
         "y": 75.25,
         "z": 0.0
       },
@@ -109,19 +109,19 @@
     "west-courtyard": {
       "pixel": [
         826,
-        1926
+        1914
       ],
       "cell": [
         64,
-        150
+        149
       ],
       "world": {
         "x": 32.25,
         "y": 0.0,
-        "z": 84.75
+        "z": 85.25
       },
       "server": {
-        "x": 84.75,
+        "x": 85.25,
         "y": 32.25,
         "z": 0.0
       },
@@ -219,15 +219,15 @@
       ],
       "cell": [
         153,
-        75
+        74
       ],
       "world": {
         "x": 76.75,
         "y": 0.0,
-        "z": 122.25
+        "z": 122.75
       },
       "server": {
-        "x": 122.25,
+        "x": 122.75,
         "y": 76.75,
         "z": 0.0
       }
@@ -279,15 +279,15 @@
       ],
       "cell": [
         269,
-        100
+        99
       ],
       "world": {
         "x": 134.75,
         "y": 0.0,
-        "z": 109.75
+        "z": 110.25
       },
       "server": {
-        "x": 109.75,
+        "x": 110.25,
         "y": 134.75,
         "z": 0.0
       }
@@ -319,15 +319,15 @@
       ],
       "cell": [
         156,
-        250
+        249
       ],
       "world": {
         "x": 78.25,
         "y": 0.0,
-        "z": 34.75
+        "z": 35.25
       },
       "server": {
-        "x": 34.75,
+        "x": 35.25,
         "y": 78.25,
         "z": 0.0
       }

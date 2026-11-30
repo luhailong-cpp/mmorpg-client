@@ -1,0 +1,27 @@
+{
+  "appearances": {
+    "spring": {
+      "resourceRoot": "World/QdaoMaps20261102/map08000/pc08000-taiji-20261129-v001/spring/673e163d3b40ae73dfeeff5d212f736b637928ce1de3ec4d87fd54f6fae899c5/",
+      "layoutSha256": "673e163d3b40ae73dfeeff5d212f736b637928ce1de3ec4d87fd54f6fae899c5",
+      "tileCount": 108,
+      "deliveredImageBytes": 116674073,
+      "hasAlpha": false
+    },
+    "mid-autumn": {
+      "resourceRoot": "World/QdaoMaps20261102/map08000/pc08000-taiji-20261129-v001/mid-autumn/0bc7e796b234e8be503433b17b5af94be80ae37c7fa12038cc4830ca59f77cf0/",
+      "layoutSha256": "0bc7e796b234e8be503433b17b5af94be80ae37c7fa12038cc4830ca59f77cf0",
+      "tileCount": 108,
+      "deliveredImageBytes": 116788412,
+      "hasAlpha": false
+    }
+  },
+  "schemaVersion": 2,
+  "key": "map08000",
+  "sceneId": 8000,
+  "revision": "pc08000-taiji-20261129-v001",
+  "sourceImageCommit": "f57abaa10917edb395554aa6b04ba94df6d7b1ba",
+  "navigationPlanSha256": "df6a92de4877ffa2feba7943352297dcf9b86d88175455a0fbd82496c188eaa1",
+  "walkmaskPackedSha256": "8708003b5f6dd978dd83319245a1b7a98e0177567a0b5efb45981f17ecf9e3fc",
+  "walkableCellCount": 41904,
+  "componentCount": 1
+}

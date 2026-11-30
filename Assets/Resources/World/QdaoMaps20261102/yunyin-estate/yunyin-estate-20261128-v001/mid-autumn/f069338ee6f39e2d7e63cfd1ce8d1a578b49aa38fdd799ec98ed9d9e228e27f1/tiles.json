@@ -1,0 +1,115 @@
+{
+  "schemaVersion": 2,
+  "deliveryStatus": "formal_runtime_tiles",
+  "hasAlpha": true,
+  "key": "yunyin-estate",
+  "sceneId": 15,
+  "revision": "yunyin-estate-20261128-v001",
+  "appearance": "mid-autumn",
+  "resourceRoot": "World/QdaoMaps20261102/yunyin-estate/yunyin-estate-20261128-v001/mid-autumn/f069338ee6f39e2d7e63cfd1ce8d1a578b49aa38fdd799ec98ed9d9e228e27f1/",
+  "layoutSha256": "f069338ee6f39e2d7e63cfd1ce8d1a578b49aa38fdd799ec98ed9d9e228e27f1",
+  "columns": 4,
+  "rows": 2,
+  "tilePixels": 1024,
+  "worldRect": {
+    "x": 0.0,
+    "y": 0.0,
+    "width": 256.0,
+    "height": 128.0
+  },
+  "effectiveWorldRect": {
+    "x": 0.0,
+    "y": 6.5,
+    "width": 216.0,
+    "height": 121.5
+  },
+  "imageRect": {
+    "x": 0.0,
+    "y": 0.0,
+    "width": 3456.0,
+    "height": 1944.0
+  },
+  "referenceWidth": 3456,
+  "referenceHeight": 1944,
+  "sourceImageCommit": "5e793de6d2fa893e28f059ab18659f702935d18b",
+  "sourceMasterPath": "designs/yunhidden-immortal-estate-hd4x-20261128-v001/midautumn/map.png",
+  "sourceMasterSha256": "48a921529fe778662dc0320885f21a3b995d065f633d348de3118b435e86e24f",
+  "edgePadding": "transparent-rgba-0-0-0-0-right-640-bottom-104",
+  "deliveredTileCount": 8,
+  "deliveredImageBytes": 9876702,
+  "navigationPlanSha256": "47511e38d237a520ae7f88b47da6edd0c1377eb3698c243ffa009dbd0b552d82",
+  "tiles": [
+    {
+      "row": 1,
+      "column": 1,
+      "resourcePath": "World/QdaoMaps20261102/yunyin-estate/yunyin-estate-20261128-v001/mid-autumn/f069338ee6f39e2d7e63cfd1ce8d1a578b49aa38fdd799ec98ed9d9e228e27f1/tiles/r01_c01",
+      "sha256": "aafee48bcf772dc53fe52eb5b83d95f5a3d424e30be26a6a7a1b72c93054d97a",
+      "bytes": 1508739,
+      "nativeSha256": "48a921529fe778662dc0320885f21a3b995d065f633d348de3118b435e86e24f",
+      "nativePixels": 1024
+    },
+    {
+      "row": 1,
+      "column": 2,
+      "resourcePath": "World/QdaoMaps20261102/yunyin-estate/yunyin-estate-20261128-v001/mid-autumn/f069338ee6f39e2d7e63cfd1ce8d1a578b49aa38fdd799ec98ed9d9e228e27f1/tiles/r01_c02",
+      "sha256": "c8a97d87bad939978e0ec91da55afa96096f71eda186eeee045f0fc60469205f",
+      "bytes": 1808497,
+      "nativeSha256": "48a921529fe778662dc0320885f21a3b995d065f633d348de3118b435e86e24f",
+      "nativePixels": 1024
+    },
+    {
+      "row": 1,
+      "column": 3,
+      "resourcePath": "World/QdaoMaps20261102/yunyin-estate/yunyin-estate-20261128-v001/mid-autumn/f069338ee6f39e2d7e63cfd1ce8d1a578b49aa38fdd799ec98ed9d9e228e27f1/tiles/r01_c03",
+      "sha256": "b36e09c450672b66fd688b2af7c9e55c60a1554075a3126eb97428156ce10684",
+      "bytes": 1774269,
+      "nativeSha256": "48a921529fe778662dc0320885f21a3b995d065f633d348de3118b435e86e24f",
+      "nativePixels": 1024
+    },
+    {
+      "row": 1,
+      "column": 4,
+      "resourcePath": "World/QdaoMaps20261102/yunyin-estate/yunyin-estate-20261128-v001/mid-autumn/f069338ee6f39e2d7e63cfd1ce8d1a578b49aa38fdd799ec98ed9d9e228e27f1/tiles/r01_c04",
+      "sha256": "ab94a6f7fbfd955c86cb2d5c190906c9e3c398569e1824ce201942c0eba43859",
+      "bytes": 378867,
+      "nativeSha256": "48a921529fe778662dc0320885f21a3b995d065f633d348de3118b435e86e24f",
+      "nativePixels": 1024
+    },
+    {
+      "row": 2,
+      "column": 1,
+      "resourcePath": "World/QdaoMaps20261102/yunyin-estate/yunyin-estate-20261128-v001/mid-autumn/f069338ee6f39e2d7e63cfd1ce8d1a578b49aa38fdd799ec98ed9d9e228e27f1/tiles/r02_c01",
+      "sha256": "fde701055e1b5d1b97ee51a002c6fc37fcece5bf75fa173b41694f4c55ecd132",
+      "bytes": 1278666,
+      "nativeSha256": "48a921529fe778662dc0320885f21a3b995d065f633d348de3118b435e86e24f",
+      "nativePixels": 1024
+    },
+    {
+      "row": 2,
+      "column": 2,
+      "resourcePath": "World/QdaoMaps20261102/yunyin-estate/yunyin-estate-20261128-v001/mid-autumn/f069338ee6f39e2d7e63cfd1ce8d1a578b49aa38fdd799ec98ed9d9e228e27f1/tiles/r02_c02",
+      "sha256": "187590b3e6cdad4be82c8f85991b9a056b3c5b58afac2d6e76949b09bb819ae3",
+      "bytes": 1578227,
+      "nativeSha256": "48a921529fe778662dc0320885f21a3b995d065f633d348de3118b435e86e24f",
+      "nativePixels": 1024
+    },
+    {
+      "row": 2,
+      "column": 3,
+      "resourcePath": "World/QdaoMaps20261102/yunyin-estate/yunyin-estate-20261128-v001/mid-autumn/f069338ee6f39e2d7e63cfd1ce8d1a578b49aa38fdd799ec98ed9d9e228e27f1/tiles/r02_c03",
+      "sha256": "77a56693bd24f6333432d98ac591203a79a88352a0dd84344088aa986cee3013",
+      "bytes": 1282255,
+      "nativeSha256": "48a921529fe778662dc0320885f21a3b995d065f633d348de3118b435e86e24f",
+      "nativePixels": 1024
+    },
+    {
+      "row": 2,
+      "column": 4,
+      "resourcePath": "World/QdaoMaps20261102/yunyin-estate/yunyin-estate-20261128-v001/mid-autumn/f069338ee6f39e2d7e63cfd1ce8d1a578b49aa38fdd799ec98ed9d9e228e27f1/tiles/r02_c04",
+      "sha256": "8678e8e395242990eae30ce6290bfb3f817bd4f7a410345a602be1634a57d811",
+      "bytes": 267182,
+      "nativeSha256": "48a921529fe778662dc0320885f21a3b995d065f633d348de3118b435e86e24f",
+      "nativePixels": 1024
+    }
+  ]
+}

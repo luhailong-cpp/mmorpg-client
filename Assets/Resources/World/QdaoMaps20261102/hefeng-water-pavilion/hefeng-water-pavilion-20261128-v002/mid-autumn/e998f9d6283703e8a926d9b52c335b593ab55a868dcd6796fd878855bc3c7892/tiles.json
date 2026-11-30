@@ -37,7 +37,7 @@
   "edgePadding": "nearest-edge-clamp-right-144-bottom-144",
   "deliveredTileCount": 30,
   "deliveredImageBytes": 60480886,
-  "navigationPlanSha256": "2294f81638478ab8cbb11ef6a025482891192d111ae0e5e1746a9e5c90adfd53",
+  "navigationPlanSha256": "558bf022fd1ca8b75dae519e409f2f7d30c6c533d93163c0e40f11f03448269d",
   "tiles": [
     {
       "row": 1,

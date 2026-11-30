@@ -25,7 +25,7 @@
   "spawnWorld": {
     "x": 78.75,
     "y": 0.0,
-    "z": 49.25
+    "z": 49.147705078125
   },
   "schemaVersion": 2,
   "key": "tingzhu-village",
@@ -49,12 +49,12 @@
   "sourceMasterSha256": "971362c1188017fab78d935f71fb4148ca17edb0be5f9d5c86a2fb4847153378",
   "sourceMasterBytes": 17707819,
   "navigationPlanPath": "Docs/VerificationEvidence/tingzhu-village-20261128-v001/navigation-plan.json",
-  "navigationPlanSha256": "c33a7e67a17bb7caece6ac97f46744751d571855842c36449a1f6afb2af5c30d",
-  "navigationSha256": "9113f7b729d36954f07897bdf1de23144505e61369f915dbf0e8cd487adc509d",
-  "walkmaskSha256": "d2ced9cf75a9e514c70cc3097aec23aa2f4fbc5fcfff793659adebc3d4391fa0",
-  "walkmaskPackedSha256": "63e0ec6704dd47585b80eb4d8f634c98bee5d0e4e51129d2548ab0dd44e104bb",
+  "navigationPlanSha256": "e5f533f7ff879a211c5c6c856f382af50885e8686d364162081add107cf9a394",
+  "navigationSha256": "59ed14c3a478222efc17fec65420ced33ee0663c4781f2b2acf1629b684c460b",
+  "walkmaskSha256": "85fdb7cf5c1291e8eb816a104a1e67f9cb72b5e51d8a5ecf2eb1adddfc7aebb2",
+  "walkmaskPackedSha256": "1f866cabadf4a448cd09bbed048349a2ba62242426b191c614a2ba3df7d6f41d",
   "maskEncoding": "base64-msb-first-row-major-top-to-bottom",
-  "walkableCellCount": 13728,
+  "walkableCellCount": 13600,
   "navigationStatus": "conservative_visible_ground",
   "runtimeEngineAcceptance": false
 }

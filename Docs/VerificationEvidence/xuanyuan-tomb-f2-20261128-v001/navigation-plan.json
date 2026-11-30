@@ -31,12 +31,12 @@
   "walkmaskRows": 240,
   "spawnPixel": [
     2400,
-    1094
+    1082
   ],
   "spawnWorld": {
     "x": 93.75,
     "y": 0.0,
-    "z": 77.25
+    "z": 77.75
   },
   "segmentationMethod": "dual-festival warm-sandstone floor + local gradient filter + explicit stair bridge - (stele, NE offering table, trenches, rock ridges, bottom circular pit, outer matte)",
   "walkableCellCount": 14389,
@@ -46,19 +46,19 @@
     "spawn": {
       "pixel": [
         2400,
-        1094
+        1082
       ],
       "cell": [
         187,
-        85
+        84
       ],
       "world": {
         "x": 93.75,
         "y": 0.0,
-        "z": 77.25
+        "z": 77.75
       },
       "server": {
-        "x": 77.25,
+        "x": 77.75,
         "y": 93.75,
         "z": 0.0
       },
