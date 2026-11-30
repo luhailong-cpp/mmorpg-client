@@ -1,0 +1,27 @@
+{
+  "appearances": {
+    "spring": {
+      "resourceRoot": "World/QdaoMaps20261102/palace-gallery/palace-gallery-20261129-v001/spring/be12dd415f6c5780719a073864e021521d5d2e1ddf07992ec535a60e68f71d0d/",
+      "layoutSha256": "be12dd415f6c5780719a073864e021521d5d2e1ddf07992ec535a60e68f71d0d",
+      "tileCount": 15,
+      "deliveredImageBytes": 22443961,
+      "hasAlpha": false
+    },
+    "mid-autumn": {
+      "resourceRoot": "World/QdaoMaps20261102/palace-gallery/palace-gallery-20261129-v001/mid-autumn/1314915cd32dc6801a31ee37485f36d87f1ba48979c3c8d330475f7d6f759d1b/",
+      "layoutSha256": "1314915cd32dc6801a31ee37485f36d87f1ba48979c3c8d330475f7d6f759d1b",
+      "tileCount": 15,
+      "deliveredImageBytes": 22356766,
+      "hasAlpha": false
+    }
+  },
+  "schemaVersion": 2,
+  "key": "palace-gallery",
+  "sceneId": 16,
+  "revision": "palace-gallery-20261129-v001",
+  "sourceImageCommit": "3ca184bd07d1d7a7c7712d1234a2d1847e21972a",
+  "navigationPlanSha256": "9bc26754251d5af41a97628bfd1c7295ba4378363679194be7a57524f6e5c23d",
+  "walkmaskPackedSha256": "3123a1a3103443c96569c4a3250860dbce3cc0b800d35b6bf79cf1ec5aed9267",
+  "walkableCellCount": 42365,
+  "componentCount": 1
+}

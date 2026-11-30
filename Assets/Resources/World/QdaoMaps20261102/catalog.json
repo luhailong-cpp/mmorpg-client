@@ -231,20 +231,20 @@
       "key": "island",
       "sceneId": 2,
       "name": "八景岛",
-      "revision": "bajingbody20261114",
+      "revision": "bajing-continuous-20261127-v001",
       "clientOnly": false,
       "defaultAppearance": "spring",
       "appearances": [
         {
           "id": "spring",
-          "resourceRoot": "World/QdaoMaps20261102/island/bajingbody20261114/spring/89b2b51459c2a3f04670d6ba1c90521504795db18cc252f76cc5abb3a4d8bfd8/",
-          "layoutSha256": "89b2b51459c2a3f04670d6ba1c90521504795db18cc252f76cc5abb3a4d8bfd8",
+          "resourceRoot": "World/QdaoMaps20261102/island/bajing-continuous-20261127-v001/spring/85c5e282256b4e6b501102d84e20df366899defc1c4ca7e709fe2f6333544fed/",
+          "layoutSha256": "85c5e282256b4e6b501102d84e20df366899defc1c4ca7e709fe2f6333544fed",
           "artStatus": "formal_art_delivery"
         },
         {
           "id": "mid-autumn",
-          "resourceRoot": "World/QdaoMaps20261102/island/bajingbody20261114/mid-autumn/e8da844563db9578a192529dec6c932e2df749466565599f6379a8fbbd7e0a5c/",
-          "layoutSha256": "e8da844563db9578a192529dec6c932e2df749466565599f6379a8fbbd7e0a5c",
+          "resourceRoot": "World/QdaoMaps20261102/island/bajing-continuous-20261127-v001/mid-autumn/da3aa81a783487480b6f91d6b6d422d25fb7bb692678984a0261196e68be3de2/",
+          "layoutSha256": "da3aa81a783487480b6f91d6b6d422d25fb7bb692678984a0261196e68be3de2",
           "artStatus": "formal_art_delivery"
         }
       ]
@@ -685,6 +685,94 @@
           "id": "mid-autumn",
           "resourceRoot": "World/QdaoMaps20261102/map08000/pc08000-taiji-20261129-v001/mid-autumn/0bc7e796b234e8be503433b17b5af94be80ae37c7fa12038cc4830ca59f77cf0/",
           "layoutSha256": "0bc7e796b234e8be503433b17b5af94be80ae37c7fa12038cc4830ca59f77cf0",
+          "artStatus": "formal_art_delivery"
+        }
+      ]
+    },
+    {
+      "key": "palace-gallery",
+      "sceneId": 16,
+      "name": "宫观阶台",
+      "revision": "palace-gallery-20261129-v001",
+      "clientOnly": false,
+      "defaultAppearance": "spring",
+      "appearances": [
+        {
+          "id": "spring",
+          "resourceRoot": "World/QdaoMaps20261102/palace-gallery/palace-gallery-20261129-v001/spring/be12dd415f6c5780719a073864e021521d5d2e1ddf07992ec535a60e68f71d0d/",
+          "layoutSha256": "be12dd415f6c5780719a073864e021521d5d2e1ddf07992ec535a60e68f71d0d",
+          "artStatus": "formal_art_delivery"
+        },
+        {
+          "id": "mid-autumn",
+          "resourceRoot": "World/QdaoMaps20261102/palace-gallery/palace-gallery-20261129-v001/mid-autumn/1314915cd32dc6801a31ee37485f36d87f1ba48979c3c8d330475f7d6f759d1b/",
+          "layoutSha256": "1314915cd32dc6801a31ee37485f36d87f1ba48979c3c8d330475f7d6f759d1b",
+          "artStatus": "formal_art_delivery"
+        }
+      ]
+    },
+    {
+      "key": "map08200",
+      "sceneId": 8200,
+      "name": "地图 08200",
+      "revision": "pc08200-hd8-20261128",
+      "clientOnly": false,
+      "defaultAppearance": "spring",
+      "appearances": [
+        {
+          "id": "spring",
+          "resourceRoot": "World/QdaoMaps20261102/map08200/pc08200-hd8-20261128/spring/e1caebeadaf0b88b6fce65ece7c2ec7b630836ca25c9fcd325868c6f56f1c0a8/",
+          "layoutSha256": "e1caebeadaf0b88b6fce65ece7c2ec7b630836ca25c9fcd325868c6f56f1c0a8",
+          "artStatus": "formal_art_delivery"
+        },
+        {
+          "id": "mid-autumn",
+          "resourceRoot": "World/QdaoMaps20261102/map08200/pc08200-hd8-20261128/mid-autumn/7144414a1510731fe75fa350e7b4e5739c91ed724f8342dee143e3af2f17e068/",
+          "layoutSha256": "7144414a1510731fe75fa350e7b4e5739c91ed724f8342dee143e3af2f17e068",
+          "artStatus": "formal_art_delivery"
+        }
+      ]
+    },
+    {
+      "key": "xuanyuan-tomb-f3",
+      "sceneId": 22,
+      "name": "轩辕坟三层",
+      "revision": "xuanyuan-tomb-f3-20261128-v003",
+      "clientOnly": false,
+      "defaultAppearance": "spring",
+      "appearances": [
+        {
+          "id": "spring",
+          "resourceRoot": "World/QdaoMaps20261102/xuanyuan-tomb-f3/xuanyuan-tomb-f3-20261128-v003/spring/418873f084742985cf17f566ab141955da0f573d66d582102849aa8fc3b3bf1a/",
+          "layoutSha256": "418873f084742985cf17f566ab141955da0f573d66d582102849aa8fc3b3bf1a",
+          "artStatus": "formal_art_delivery"
+        },
+        {
+          "id": "mid-autumn",
+          "resourceRoot": "World/QdaoMaps20261102/xuanyuan-tomb-f3/xuanyuan-tomb-f3-20261128-v003/mid-autumn/382fae9a95f2ef0cd144ca4ad30fb8f51f9a9df565e27b162f2d54d6facaed57/",
+          "layoutSha256": "382fae9a95f2ef0cd144ca4ad30fb8f51f9a9df565e27b162f2d54d6facaed57",
+          "artStatus": "formal_art_delivery"
+        }
+      ]
+    },
+    {
+      "key": "beihai-beach",
+      "sceneId": 23,
+      "name": "北海沙滩",
+      "revision": "beihai-beach-20261128-v001",
+      "clientOnly": false,
+      "defaultAppearance": "spring",
+      "appearances": [
+        {
+          "id": "spring",
+          "resourceRoot": "World/QdaoMaps20261102/beihai-beach/beihai-beach-20261128-v001/spring/881094342237149c0eaa66fc6a6922524db5fe1061fcd45a4f82f1b15610c3a2/",
+          "layoutSha256": "881094342237149c0eaa66fc6a6922524db5fe1061fcd45a4f82f1b15610c3a2",
+          "artStatus": "formal_art_delivery"
+        },
+        {
+          "id": "mid-autumn",
+          "resourceRoot": "World/QdaoMaps20261102/beihai-beach/beihai-beach-20261128-v001/mid-autumn/c2903eb5dc90b6cf8d68f2f8a4550048150478134a81f83e8cd3cb0852e5e546/",
+          "layoutSha256": "c2903eb5dc90b6cf8d68f2f8a4550048150478134a81f83e8cd3cb0852e5e546",
           "artStatus": "formal_art_delivery"
         }
       ]

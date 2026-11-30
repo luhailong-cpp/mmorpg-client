@@ -1,0 +1,27 @@
+{
+  "appearances": {
+    "spring": {
+      "resourceRoot": "World/QdaoMaps20261102/xuanyuan-tomb-f3/xuanyuan-tomb-f3-20261128-v003/spring/418873f084742985cf17f566ab141955da0f573d66d582102849aa8fc3b3bf1a/",
+      "layoutSha256": "418873f084742985cf17f566ab141955da0f573d66d582102849aa8fc3b3bf1a",
+      "tileCount": 15,
+      "deliveredImageBytes": 12824808,
+      "hasAlpha": true
+    },
+    "mid-autumn": {
+      "resourceRoot": "World/QdaoMaps20261102/xuanyuan-tomb-f3/xuanyuan-tomb-f3-20261128-v003/mid-autumn/382fae9a95f2ef0cd144ca4ad30fb8f51f9a9df565e27b162f2d54d6facaed57/",
+      "layoutSha256": "382fae9a95f2ef0cd144ca4ad30fb8f51f9a9df565e27b162f2d54d6facaed57",
+      "tileCount": 15,
+      "deliveredImageBytes": 12796142,
+      "hasAlpha": true
+    }
+  },
+  "schemaVersion": 2,
+  "key": "xuanyuan-tomb-f3",
+  "sceneId": 22,
+  "revision": "xuanyuan-tomb-f3-20261128-v003",
+  "sourceImageCommit": "120b6f1b566186ef84d89ecfb406131ca12ec4c9",
+  "navigationPlanSha256": "f4dcbdabcbc3cd4dd061f93a8fb1e5ac81647814251d0ceeb3ca8db89d3457e9",
+  "walkmaskPackedSha256": "d13b0cff440ac2343e2e65eaa56c670d1dc925b6631f00a2c226dfcfd2f2a730",
+  "walkableCellCount": 19269,
+  "componentCount": 1
+}

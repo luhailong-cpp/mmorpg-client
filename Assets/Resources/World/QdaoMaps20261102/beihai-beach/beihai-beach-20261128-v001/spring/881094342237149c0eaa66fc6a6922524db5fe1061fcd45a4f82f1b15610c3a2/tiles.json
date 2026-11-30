@@ -1,0 +1,187 @@
+{
+  "schemaVersion": 2,
+  "deliveryStatus": "formal_runtime_tiles",
+  "hasAlpha": false,
+  "key": "beihai-beach",
+  "sceneId": 23,
+  "revision": "beihai-beach-20261128-v001",
+  "appearance": "spring",
+  "resourceRoot": "World/QdaoMaps20261102/beihai-beach/beihai-beach-20261128-v001/spring/881094342237149c0eaa66fc6a6922524db5fe1061fcd45a4f82f1b15610c3a2/",
+  "layoutSha256": "881094342237149c0eaa66fc6a6922524db5fe1061fcd45a4f82f1b15610c3a2",
+  "columns": 4,
+  "rows": 4,
+  "tilePixels": 1024,
+  "worldRect": {
+    "x": 0.0,
+    "y": 0.0,
+    "width": 160.0,
+    "height": 160.0
+  },
+  "effectiveWorldRect": {
+    "x": 0.0,
+    "y": 19.375,
+    "width": 156.25,
+    "height": 140.625
+  },
+  "imageRect": {
+    "x": 0.0,
+    "y": 0.0,
+    "width": 4000.0,
+    "height": 3600.0
+  },
+  "referenceWidth": 1322,
+  "referenceHeight": 1190,
+  "sourceImageCommit": "8baabcc839678ad13917e9c65e836ee0f434683c",
+  "sourceMasterPath": "designs/map19-beihai-beach/selected-festivals-20261128-v001/spring/map.png",
+  "sourceMasterSha256": "8ffbb7f801000fbe97ff9249ebf517985cf708a5d9a343f9c8ec88708301aad9",
+  "edgePadding": "edge-replicated-right-96-bottom-496",
+  "deliveredTileCount": 16,
+  "deliveredImageBytes": 18304232,
+  "navigationPlanSha256": "7dc28c9dec62914ed656fdff898d45f7c33334762bfd2d060d6a81861d0596fe",
+  "tiles": [
+    {
+      "row": 1,
+      "column": 1,
+      "resourcePath": "World/QdaoMaps20261102/beihai-beach/beihai-beach-20261128-v001/spring/881094342237149c0eaa66fc6a6922524db5fe1061fcd45a4f82f1b15610c3a2/tiles/r01_c01",
+      "sha256": "e306f1326b4f1ba44f99054eb3c36c405e7e1a04114c0e36898de69144655525",
+      "bytes": 1048545,
+      "nativeSha256": "8ffbb7f801000fbe97ff9249ebf517985cf708a5d9a343f9c8ec88708301aad9",
+      "nativePixels": 4000
+    },
+    {
+      "row": 1,
+      "column": 2,
+      "resourcePath": "World/QdaoMaps20261102/beihai-beach/beihai-beach-20261128-v001/spring/881094342237149c0eaa66fc6a6922524db5fe1061fcd45a4f82f1b15610c3a2/tiles/r01_c02",
+      "sha256": "53691c9ee2b4ab0f66bce6e1baf3d8f271aab92283e79d789660f3001d540165",
+      "bytes": 1077245,
+      "nativeSha256": "8ffbb7f801000fbe97ff9249ebf517985cf708a5d9a343f9c8ec88708301aad9",
+      "nativePixels": 4000
+    },
+    {
+      "row": 1,
+      "column": 3,
+      "resourcePath": "World/QdaoMaps20261102/beihai-beach/beihai-beach-20261128-v001/spring/881094342237149c0eaa66fc6a6922524db5fe1061fcd45a4f82f1b15610c3a2/tiles/r01_c03",
+      "sha256": "440fa63c42fc543a5b073e1197908856f2b49261f811b087dbe02ed85e8cc241",
+      "bytes": 1359313,
+      "nativeSha256": "8ffbb7f801000fbe97ff9249ebf517985cf708a5d9a343f9c8ec88708301aad9",
+      "nativePixels": 4000
+    },
+    {
+      "row": 1,
+      "column": 4,
+      "resourcePath": "World/QdaoMaps20261102/beihai-beach/beihai-beach-20261128-v001/spring/881094342237149c0eaa66fc6a6922524db5fe1061fcd45a4f82f1b15610c3a2/tiles/r01_c04",
+      "sha256": "7fad03446b7a3270213d4f7d78d1127c7f35112c4c4e9386c9a5ad5c45cd4b86",
+      "bytes": 1328752,
+      "nativeSha256": "8ffbb7f801000fbe97ff9249ebf517985cf708a5d9a343f9c8ec88708301aad9",
+      "nativePixels": 4000
+    },
+    {
+      "row": 2,
+      "column": 1,
+      "resourcePath": "World/QdaoMaps20261102/beihai-beach/beihai-beach-20261128-v001/spring/881094342237149c0eaa66fc6a6922524db5fe1061fcd45a4f82f1b15610c3a2/tiles/r02_c01",
+      "sha256": "71a4c8aca79740a6f4c3d649b08982d6cded2c2c6e81edbe1e14f9cf5d3c3dc3",
+      "bytes": 1148575,
+      "nativeSha256": "8ffbb7f801000fbe97ff9249ebf517985cf708a5d9a343f9c8ec88708301aad9",
+      "nativePixels": 4000
+    },
+    {
+      "row": 2,
+      "column": 2,
+      "resourcePath": "World/QdaoMaps20261102/beihai-beach/beihai-beach-20261128-v001/spring/881094342237149c0eaa66fc6a6922524db5fe1061fcd45a4f82f1b15610c3a2/tiles/r02_c02",
+      "sha256": "1a6b2557c20774bc9faf636c94e381ba5aa5bad04ebec4497284c77982300162",
+      "bytes": 1123211,
+      "nativeSha256": "8ffbb7f801000fbe97ff9249ebf517985cf708a5d9a343f9c8ec88708301aad9",
+      "nativePixels": 4000
+    },
+    {
+      "row": 2,
+      "column": 3,
+      "resourcePath": "World/QdaoMaps20261102/beihai-beach/beihai-beach-20261128-v001/spring/881094342237149c0eaa66fc6a6922524db5fe1061fcd45a4f82f1b15610c3a2/tiles/r02_c03",
+      "sha256": "2dc2c61e00f429806aa9d2e6e75e21d4188fd6c79d8ed1fb7ac284db555241ea",
+      "bytes": 1440537,
+      "nativeSha256": "8ffbb7f801000fbe97ff9249ebf517985cf708a5d9a343f9c8ec88708301aad9",
+      "nativePixels": 4000
+    },
+    {
+      "row": 2,
+      "column": 4,
+      "resourcePath": "World/QdaoMaps20261102/beihai-beach/beihai-beach-20261128-v001/spring/881094342237149c0eaa66fc6a6922524db5fe1061fcd45a4f82f1b15610c3a2/tiles/r02_c04",
+      "sha256": "fb0dbf329596b0d578d25b22fc599fd6e86e9a22ca19414bffdb41c2ba6cc595",
+      "bytes": 1431165,
+      "nativeSha256": "8ffbb7f801000fbe97ff9249ebf517985cf708a5d9a343f9c8ec88708301aad9",
+      "nativePixels": 4000
+    },
+    {
+      "row": 3,
+      "column": 1,
+      "resourcePath": "World/QdaoMaps20261102/beihai-beach/beihai-beach-20261128-v001/spring/881094342237149c0eaa66fc6a6922524db5fe1061fcd45a4f82f1b15610c3a2/tiles/r03_c01",
+      "sha256": "cd51233b8048a1d7500cc54f1398bec709d2bf7812fdd43a3db12a750e574815",
+      "bytes": 1278830,
+      "nativeSha256": "8ffbb7f801000fbe97ff9249ebf517985cf708a5d9a343f9c8ec88708301aad9",
+      "nativePixels": 4000
+    },
+    {
+      "row": 3,
+      "column": 2,
+      "resourcePath": "World/QdaoMaps20261102/beihai-beach/beihai-beach-20261128-v001/spring/881094342237149c0eaa66fc6a6922524db5fe1061fcd45a4f82f1b15610c3a2/tiles/r03_c02",
+      "sha256": "0da026346ac185aa6afc0387c80fb471d354293153a3453fd16d5b24af6f2c17",
+      "bytes": 1193930,
+      "nativeSha256": "8ffbb7f801000fbe97ff9249ebf517985cf708a5d9a343f9c8ec88708301aad9",
+      "nativePixels": 4000
+    },
+    {
+      "row": 3,
+      "column": 3,
+      "resourcePath": "World/QdaoMaps20261102/beihai-beach/beihai-beach-20261128-v001/spring/881094342237149c0eaa66fc6a6922524db5fe1061fcd45a4f82f1b15610c3a2/tiles/r03_c03",
+      "sha256": "cd9555925feed718cf8ef02abafa06b645486bbc3d18f6a0bf9f191f197daaae",
+      "bytes": 1525437,
+      "nativeSha256": "8ffbb7f801000fbe97ff9249ebf517985cf708a5d9a343f9c8ec88708301aad9",
+      "nativePixels": 4000
+    },
+    {
+      "row": 3,
+      "column": 4,
+      "resourcePath": "World/QdaoMaps20261102/beihai-beach/beihai-beach-20261128-v001/spring/881094342237149c0eaa66fc6a6922524db5fe1061fcd45a4f82f1b15610c3a2/tiles/r03_c04",
+      "sha256": "f01de2fda6afa1d4cab9fb42f4b9f37c15b9e06a26423293e83116440fda4835",
+      "bytes": 1415990,
+      "nativeSha256": "8ffbb7f801000fbe97ff9249ebf517985cf708a5d9a343f9c8ec88708301aad9",
+      "nativePixels": 4000
+    },
+    {
+      "row": 4,
+      "column": 1,
+      "resourcePath": "World/QdaoMaps20261102/beihai-beach/beihai-beach-20261128-v001/spring/881094342237149c0eaa66fc6a6922524db5fe1061fcd45a4f82f1b15610c3a2/tiles/r04_c01",
+      "sha256": "8716a65f79eb6ea24cc8cfac80a70f78b48578ffea6fc4ac50ac40c92596031f",
+      "bytes": 767260,
+      "nativeSha256": "8ffbb7f801000fbe97ff9249ebf517985cf708a5d9a343f9c8ec88708301aad9",
+      "nativePixels": 4000
+    },
+    {
+      "row": 4,
+      "column": 2,
+      "resourcePath": "World/QdaoMaps20261102/beihai-beach/beihai-beach-20261128-v001/spring/881094342237149c0eaa66fc6a6922524db5fe1061fcd45a4f82f1b15610c3a2/tiles/r04_c02",
+      "sha256": "4b8fd0eb64950f005cd8499b646d113988f9b07ee306893c2788cb80ddda316b",
+      "bytes": 713611,
+      "nativeSha256": "8ffbb7f801000fbe97ff9249ebf517985cf708a5d9a343f9c8ec88708301aad9",
+      "nativePixels": 4000
+    },
+    {
+      "row": 4,
+      "column": 3,
+      "resourcePath": "World/QdaoMaps20261102/beihai-beach/beihai-beach-20261128-v001/spring/881094342237149c0eaa66fc6a6922524db5fe1061fcd45a4f82f1b15610c3a2/tiles/r04_c03",
+      "sha256": "be75298e3fddd78dd86979a531a48a59f8e949d93da3cd67a1e9981268544c9f",
+      "bytes": 744000,
+      "nativeSha256": "8ffbb7f801000fbe97ff9249ebf517985cf708a5d9a343f9c8ec88708301aad9",
+      "nativePixels": 4000
+    },
+    {
+      "row": 4,
+      "column": 4,
+      "resourcePath": "World/QdaoMaps20261102/beihai-beach/beihai-beach-20261128-v001/spring/881094342237149c0eaa66fc6a6922524db5fe1061fcd45a4f82f1b15610c3a2/tiles/r04_c04",
+      "sha256": "42aedda413e708d26175a6c14f434db4f9ce9b996ac17a009d92b9aacdde1968",
+      "bytes": 707831,
+      "nativeSha256": "8ffbb7f801000fbe97ff9249ebf517985cf708a5d9a343f9c8ec88708301aad9",
+      "nativePixels": 4000
+    }
+  ]
+}
