@@ -29,6 +29,7 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
         [TestCase(16u)]
         [TestCase(22u)]
         [TestCase(23u)]
+        [TestCase(24u)]
         [TestCase(8000u)]
         [TestCase(8100u)]
         [TestCase(8200u)]
@@ -103,7 +104,7 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
                 runtime.Initialize(null, null, null, TianyongMapConfig.LoadDefault());
                 GameObject previousRoot = null;
                 TianyongNavigationGrid previousNavigation = null;
-                foreach (uint sceneId in new uint[] { 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 22, 23, 8000, 8100, 8200, 10100, 18000, 19000, 19002, 19003, 20000, 1 })
+                foreach (uint sceneId in new uint[] { 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 22, 23, 24, 8000, 8100, 8200, 10100, 18000, 19000, 19002, 19003, 20000, 1 })
                 {
                     // GameClient clears its actor world before publishing the scene notification.
                     Invoke(runtime, "HandleLocalPlayerChanged", (object)null);

@@ -1,0 +1,1123 @@
+{
+  "schemaVersion": 2,
+  "deliveryStatus": "formal_runtime_tiles",
+  "hasAlpha": false,
+  "key": "wuming-town",
+  "sceneId": 24,
+  "revision": "wuming-town-20261128-hd8",
+  "appearance": "mid-autumn",
+  "resourceRoot": "World/QdaoMaps20261102/wuming-town/wuming-town-20261128-hd8/mid-autumn/1407914f715c1f835d218cfb5fd2180d58c646de01e9a4b6c9fd76f7f2b85e52/",
+  "layoutSha256": "1407914f715c1f835d218cfb5fd2180d58c646de01e9a4b6c9fd76f7f2b85e52",
+  "columns": 10,
+  "rows": 12,
+  "tilePixels": 1024,
+  "worldRect": {
+    "x": 0.0,
+    "y": 0.0,
+    "width": 200.0,
+    "height": 240.0
+  },
+  "effectiveWorldRect": {
+    "x": 0.0,
+    "y": 0.05859375,
+    "width": 191.953125,
+    "height": 239.94140625
+  },
+  "imageRect": {
+    "x": 0.0,
+    "y": 0.0,
+    "width": 9828.0,
+    "height": 12285.0
+  },
+  "referenceWidth": 11320,
+  "referenceHeight": 14150,
+  "sourceImageCommit": "c6cb94c298fd555e83b0e3c93f680a7d67fb733b",
+  "sourceMasterPath": "designs/map41-wuming-town-festivals-20261128-hd8/mid-autumn/map.png",
+  "sourceMasterSha256": "b60f44046bc3eadfbe98a3e1c4ad343c9c112508e57c425aeb0a2a920dd6973e",
+  "edgePadding": "edge-replicated-right-412-bottom-3",
+  "deliveredTileCount": 120,
+  "deliveredImageBytes": 195098633,
+  "navigationPlanSha256": "b97e2f4dca50974c7a51e1fdafba47cedd2cf8814d9d6074ca3e0a97369a873e",
+  "tiles": [
+    {
+      "row": 1,
+      "column": 1,
+      "resourcePath": "World/QdaoMaps20261102/wuming-town/wuming-town-20261128-hd8/mid-autumn/1407914f715c1f835d218cfb5fd2180d58c646de01e9a4b6c9fd76f7f2b85e52/tiles/r01_c01",
+      "sha256": "a6304bd093d9293291327c1d6753b358e32cfb73d9bbb9f23a1f7c8671c0b55c",
+      "bytes": 1709004,
+      "nativeSha256": "b60f44046bc3eadfbe98a3e1c4ad343c9c112508e57c425aeb0a2a920dd6973e",
+      "nativePixels": 11320
+    },
+    {
+      "row": 1,
+      "column": 2,
+      "resourcePath": "World/QdaoMaps20261102/wuming-town/wuming-town-20261128-hd8/mid-autumn/1407914f715c1f835d218cfb5fd2180d58c646de01e9a4b6c9fd76f7f2b85e52/tiles/r01_c02",
+      "sha256": "6c387f9f479cc3f6884c6d0b1af0bdab68be31fa90df46814c6e40e7167c3c42",
+      "bytes": 1848515,
+      "nativeSha256": "b60f44046bc3eadfbe98a3e1c4ad343c9c112508e57c425aeb0a2a920dd6973e",
+      "nativePixels": 11320
+    },
+    {
+      "row": 1,
+      "column": 3,
+      "resourcePath": "World/QdaoMaps20261102/wuming-town/wuming-town-20261128-hd8/mid-autumn/1407914f715c1f835d218cfb5fd2180d58c646de01e9a4b6c9fd76f7f2b85e52/tiles/r01_c03",
+      "sha256": "01d1b60c86f121ee75398e864677bce2cd4f8bde3e429260497493c8b84ceb96",
+      "bytes": 1844348,
+      "nativeSha256": "b60f44046bc3eadfbe98a3e1c4ad343c9c112508e57c425aeb0a2a920dd6973e",
+      "nativePixels": 11320
+    },
+    {
+      "row": 1,
+      "column": 4,
+      "resourcePath": "World/QdaoMaps20261102/wuming-town/wuming-town-20261128-hd8/mid-autumn/1407914f715c1f835d218cfb5fd2180d58c646de01e9a4b6c9fd76f7f2b85e52/tiles/r01_c04",
+      "sha256": "8a0ea8021b4cb0d6157c8aeaa06af9312511b3edee77c767a7519449c11a4de3",
+      "bytes": 1801452,
+      "nativeSha256": "b60f44046bc3eadfbe98a3e1c4ad343c9c112508e57c425aeb0a2a920dd6973e",
+      "nativePixels": 11320
+    },
+    {
+      "row": 1,
+      "column": 5,
+      "resourcePath": "World/QdaoMaps20261102/wuming-town/wuming-town-20261128-hd8/mid-autumn/1407914f715c1f835d218cfb5fd2180d58c646de01e9a4b6c9fd76f7f2b85e52/tiles/r01_c05",
+      "sha256": "1ee66f6825318074bd7d3271bedb097b7293f94004c2ec06042266407465cd6b",
+      "bytes": 1814601,
+      "nativeSha256": "b60f44046bc3eadfbe98a3e1c4ad343c9c112508e57c425aeb0a2a920dd6973e",
+      "nativePixels": 11320
+    },
+    {
+      "row": 1,
+      "column": 6,
+      "resourcePath": "World/QdaoMaps20261102/wuming-town/wuming-town-20261128-hd8/mid-autumn/1407914f715c1f835d218cfb5fd2180d58c646de01e9a4b6c9fd76f7f2b85e52/tiles/r01_c06",
+      "sha256": "2389ae5d5979446c0538dbd2000e7a4d2060046334d075d9167f6ebf875df0c1",
+      "bytes": 1842052,
+      "nativeSha256": "b60f44046bc3eadfbe98a3e1c4ad343c9c112508e57c425aeb0a2a920dd6973e",
+      "nativePixels": 11320
+    },
+    {
+      "row": 1,
+      "column": 7,
+      "resourcePath": "World/QdaoMaps20261102/wuming-town/wuming-town-20261128-hd8/mid-autumn/1407914f715c1f835d218cfb5fd2180d58c646de01e9a4b6c9fd76f7f2b85e52/tiles/r01_c07",
+      "sha256": "8a6e83dc560e7a1ca19bfe8b29def92fca4fcb123c71de4b78dc117904d52ec2",
+      "bytes": 1812163,
+      "nativeSha256": "b60f44046bc3eadfbe98a3e1c4ad343c9c112508e57c425aeb0a2a920dd6973e",
+      "nativePixels": 11320
+    },
+    {
+      "row": 1,
+      "column": 8,
+      "resourcePath": "World/QdaoMaps20261102/wuming-town/wuming-town-20261128-hd8/mid-autumn/1407914f715c1f835d218cfb5fd2180d58c646de01e9a4b6c9fd76f7f2b85e52/tiles/r01_c08",
+      "sha256": "a0895b67084cbd39801e231b5a28ada8aff67bd2a6cdef04550413044c090c84",
+      "bytes": 1818689,
+      "nativeSha256": "b60f44046bc3eadfbe98a3e1c4ad343c9c112508e57c425aeb0a2a920dd6973e",
+      "nativePixels": 11320
+    },
+    {
+      "row": 1,
+      "column": 9,
+      "resourcePath": "World/QdaoMaps20261102/wuming-town/wuming-town-20261128-hd8/mid-autumn/1407914f715c1f835d218cfb5fd2180d58c646de01e9a4b6c9fd76f7f2b85e52/tiles/r01_c09",
+      "sha256": "9774a1a7113a90833da4b5b2bb47df9358e7bc509a5c3fd906b9126e17bc8635",
+      "bytes": 1774469,
+      "nativeSha256": "b60f44046bc3eadfbe98a3e1c4ad343c9c112508e57c425aeb0a2a920dd6973e",
+      "nativePixels": 11320
+    },
+    {
+      "row": 1,
+      "column": 10,
+      "resourcePath": "World/QdaoMaps20261102/wuming-town/wuming-town-20261128-hd8/mid-autumn/1407914f715c1f835d218cfb5fd2180d58c646de01e9a4b6c9fd76f7f2b85e52/tiles/r01_c10",
+      "sha256": "6447e2cf3ab39e198be978e5785a48abd6b9d445b2b19442537ffb595b073c81",
+      "bytes": 1108511,
+      "nativeSha256": "b60f44046bc3eadfbe98a3e1c4ad343c9c112508e57c425aeb0a2a920dd6973e",
+      "nativePixels": 11320
+    },
+    {
+      "row": 2,
+      "column": 1,
+      "resourcePath": "World/QdaoMaps20261102/wuming-town/wuming-town-20261128-hd8/mid-autumn/1407914f715c1f835d218cfb5fd2180d58c646de01e9a4b6c9fd76f7f2b85e52/tiles/r02_c01",
+      "sha256": "54a5a65fb86b96e50e9dcb55438abc2fb157cab81f868581d6c6a79f40720c24",
+      "bytes": 1750212,
+      "nativeSha256": "b60f44046bc3eadfbe98a3e1c4ad343c9c112508e57c425aeb0a2a920dd6973e",
+      "nativePixels": 11320
+    },
+    {
+      "row": 2,
+      "column": 2,
+      "resourcePath": "World/QdaoMaps20261102/wuming-town/wuming-town-20261128-hd8/mid-autumn/1407914f715c1f835d218cfb5fd2180d58c646de01e9a4b6c9fd76f7f2b85e52/tiles/r02_c02",
+      "sha256": "89a4f858dfdc3fe9549ec0788ac535cb0005c6ca93dc10a90a447a0f0fca3eea",
+      "bytes": 1768856,
+      "nativeSha256": "b60f44046bc3eadfbe98a3e1c4ad343c9c112508e57c425aeb0a2a920dd6973e",
+      "nativePixels": 11320
+    },
+    {
+      "row": 2,
+      "column": 3,
+      "resourcePath": "World/QdaoMaps20261102/wuming-town/wuming-town-20261128-hd8/mid-autumn/1407914f715c1f835d218cfb5fd2180d58c646de01e9a4b6c9fd76f7f2b85e52/tiles/r02_c03",
+      "sha256": "3a568231ad3a3958952d6b8d0f56f04eee17fafa3f66a16c909afe2d22073f10",
+      "bytes": 1575232,
+      "nativeSha256": "b60f44046bc3eadfbe98a3e1c4ad343c9c112508e57c425aeb0a2a920dd6973e",
+      "nativePixels": 11320
+    },
+    {
+      "row": 2,
+      "column": 4,
+      "resourcePath": "World/QdaoMaps20261102/wuming-town/wuming-town-20261128-hd8/mid-autumn/1407914f715c1f835d218cfb5fd2180d58c646de01e9a4b6c9fd76f7f2b85e52/tiles/r02_c04",
+      "sha256": "7e4c39e40c1a11fa2b9672b97aa4da390872e9d0284a05ca03db31cbfa2736d6",
+      "bytes": 1694854,
+      "nativeSha256": "b60f44046bc3eadfbe98a3e1c4ad343c9c112508e57c425aeb0a2a920dd6973e",
+      "nativePixels": 11320
+    },
+    {
+      "row": 2,
+      "column": 5,
+      "resourcePath": "World/QdaoMaps20261102/wuming-town/wuming-town-20261128-hd8/mid-autumn/1407914f715c1f835d218cfb5fd2180d58c646de01e9a4b6c9fd76f7f2b85e52/tiles/r02_c05",
+      "sha256": "faf2cfa09f31648e14a6afc753f8e574d708ddf7edae503e5ae0f6f7cda09c70",
+      "bytes": 1817689,
+      "nativeSha256": "b60f44046bc3eadfbe98a3e1c4ad343c9c112508e57c425aeb0a2a920dd6973e",
+      "nativePixels": 11320
+    },
+    {
+      "row": 2,
+      "column": 6,
+      "resourcePath": "World/QdaoMaps20261102/wuming-town/wuming-town-20261128-hd8/mid-autumn/1407914f715c1f835d218cfb5fd2180d58c646de01e9a4b6c9fd76f7f2b85e52/tiles/r02_c06",
+      "sha256": "31cf0a48ad06cc77560361f93a637ee409743c9841f16007ebc7ea1eff72b6a2",
+      "bytes": 1791669,
+      "nativeSha256": "b60f44046bc3eadfbe98a3e1c4ad343c9c112508e57c425aeb0a2a920dd6973e",
+      "nativePixels": 11320
+    },
+    {
+      "row": 2,
+      "column": 7,
+      "resourcePath": "World/QdaoMaps20261102/wuming-town/wuming-town-20261128-hd8/mid-autumn/1407914f715c1f835d218cfb5fd2180d58c646de01e9a4b6c9fd76f7f2b85e52/tiles/r02_c07",
+      "sha256": "42c603aa3966504e8338cee26d3bba50c312830bd6c1e56e37d51cf9857afbf9",
+      "bytes": 1762751,
+      "nativeSha256": "b60f44046bc3eadfbe98a3e1c4ad343c9c112508e57c425aeb0a2a920dd6973e",
+      "nativePixels": 11320
+    },
+    {
+      "row": 2,
+      "column": 8,
+      "resourcePath": "World/QdaoMaps20261102/wuming-town/wuming-town-20261128-hd8/mid-autumn/1407914f715c1f835d218cfb5fd2180d58c646de01e9a4b6c9fd76f7f2b85e52/tiles/r02_c08",
+      "sha256": "2ca9e867646484556540ecaf569abbf7bc85e4cac99f7eb8c8956bd193009456",
+      "bytes": 1828458,
+      "nativeSha256": "b60f44046bc3eadfbe98a3e1c4ad343c9c112508e57c425aeb0a2a920dd6973e",
+      "nativePixels": 11320
+    },
+    {
+      "row": 2,
+      "column": 9,
+      "resourcePath": "World/QdaoMaps20261102/wuming-town/wuming-town-20261128-hd8/mid-autumn/1407914f715c1f835d218cfb5fd2180d58c646de01e9a4b6c9fd76f7f2b85e52/tiles/r02_c09",
+      "sha256": "db706a0ba43fa9126f34d87687d8e9aad9edfff63c11b495fa7ec29a15c14def",
+      "bytes": 1937143,
+      "nativeSha256": "b60f44046bc3eadfbe98a3e1c4ad343c9c112508e57c425aeb0a2a920dd6973e",
+      "nativePixels": 11320
+    },
+    {
+      "row": 2,
+      "column": 10,
+      "resourcePath": "World/QdaoMaps20261102/wuming-town/wuming-town-20261128-hd8/mid-autumn/1407914f715c1f835d218cfb5fd2180d58c646de01e9a4b6c9fd76f7f2b85e52/tiles/r02_c10",
+      "sha256": "39e474b5ddd72b159149145742c0f90851caf3973b76d58421f8b50cd22f1efe",
+      "bytes": 1123373,
+      "nativeSha256": "b60f44046bc3eadfbe98a3e1c4ad343c9c112508e57c425aeb0a2a920dd6973e",
+      "nativePixels": 11320
+    },
+    {
+      "row": 3,
+      "column": 1,
+      "resourcePath": "World/QdaoMaps20261102/wuming-town/wuming-town-20261128-hd8/mid-autumn/1407914f715c1f835d218cfb5fd2180d58c646de01e9a4b6c9fd76f7f2b85e52/tiles/r03_c01",
+      "sha256": "116e87f70df1150815af4373210569d7f65af86ec08bd7437fa26961fd3d0d17",
+      "bytes": 1744367,
+      "nativeSha256": "b60f44046bc3eadfbe98a3e1c4ad343c9c112508e57c425aeb0a2a920dd6973e",
+      "nativePixels": 11320
+    },
+    {
+      "row": 3,
+      "column": 2,
+      "resourcePath": "World/QdaoMaps20261102/wuming-town/wuming-town-20261128-hd8/mid-autumn/1407914f715c1f835d218cfb5fd2180d58c646de01e9a4b6c9fd76f7f2b85e52/tiles/r03_c02",
+      "sha256": "017d5061914819f9e8dfd244e0852dc8c37c52f1c4ba9dc08f70437925d879bf",
+      "bytes": 1819843,
+      "nativeSha256": "b60f44046bc3eadfbe98a3e1c4ad343c9c112508e57c425aeb0a2a920dd6973e",
+      "nativePixels": 11320
+    },
+    {
+      "row": 3,
+      "column": 3,
+      "resourcePath": "World/QdaoMaps20261102/wuming-town/wuming-town-20261128-hd8/mid-autumn/1407914f715c1f835d218cfb5fd2180d58c646de01e9a4b6c9fd76f7f2b85e52/tiles/r03_c03",
+      "sha256": "3c998d38f65dbdf4a706e9447e4a7d577e72cf6397f246f43770b20cd8eb9664",
+      "bytes": 1720090,
+      "nativeSha256": "b60f44046bc3eadfbe98a3e1c4ad343c9c112508e57c425aeb0a2a920dd6973e",
+      "nativePixels": 11320
+    },
+    {
+      "row": 3,
+      "column": 4,
+      "resourcePath": "World/QdaoMaps20261102/wuming-town/wuming-town-20261128-hd8/mid-autumn/1407914f715c1f835d218cfb5fd2180d58c646de01e9a4b6c9fd76f7f2b85e52/tiles/r03_c04",
+      "sha256": "6c105d877f99b19541304a6d542df2d1847668b7f1f53f846d27b39279818b17",
+      "bytes": 1708900,
+      "nativeSha256": "b60f44046bc3eadfbe98a3e1c4ad343c9c112508e57c425aeb0a2a920dd6973e",
+      "nativePixels": 11320
+    },
+    {
+      "row": 3,
+      "column": 5,
+      "resourcePath": "World/QdaoMaps20261102/wuming-town/wuming-town-20261128-hd8/mid-autumn/1407914f715c1f835d218cfb5fd2180d58c646de01e9a4b6c9fd76f7f2b85e52/tiles/r03_c05",
+      "sha256": "a9c21fe0306d55db30c1f1d60c57897d475b3efa01f10a7ad016ecdf592bdbc6",
+      "bytes": 1801281,
+      "nativeSha256": "b60f44046bc3eadfbe98a3e1c4ad343c9c112508e57c425aeb0a2a920dd6973e",
+      "nativePixels": 11320
+    },
+    {
+      "row": 3,
+      "column": 6,
+      "resourcePath": "World/QdaoMaps20261102/wuming-town/wuming-town-20261128-hd8/mid-autumn/1407914f715c1f835d218cfb5fd2180d58c646de01e9a4b6c9fd76f7f2b85e52/tiles/r03_c06",
+      "sha256": "f712e294c63fc31f06a017b3fac64bccc5f41f6e164191720ef1bb911ebc4772",
+      "bytes": 1842748,
+      "nativeSha256": "b60f44046bc3eadfbe98a3e1c4ad343c9c112508e57c425aeb0a2a920dd6973e",
+      "nativePixels": 11320
+    },
+    {
+      "row": 3,
+      "column": 7,
+      "resourcePath": "World/QdaoMaps20261102/wuming-town/wuming-town-20261128-hd8/mid-autumn/1407914f715c1f835d218cfb5fd2180d58c646de01e9a4b6c9fd76f7f2b85e52/tiles/r03_c07",
+      "sha256": "5daf7b8a44b0a6d7e15c9c93e007b97d173fdc1f15a432a4c226253c0ba68ce1",
+      "bytes": 1834340,
+      "nativeSha256": "b60f44046bc3eadfbe98a3e1c4ad343c9c112508e57c425aeb0a2a920dd6973e",
+      "nativePixels": 11320
+    },
+    {
+      "row": 3,
+      "column": 8,
+      "resourcePath": "World/QdaoMaps20261102/wuming-town/wuming-town-20261128-hd8/mid-autumn/1407914f715c1f835d218cfb5fd2180d58c646de01e9a4b6c9fd76f7f2b85e52/tiles/r03_c08",
+      "sha256": "2c603191f0b4f44e1bcece1b2f07ccb69e721cddacd0da9c972db6d53cbbe189",
+      "bytes": 1797412,
+      "nativeSha256": "b60f44046bc3eadfbe98a3e1c4ad343c9c112508e57c425aeb0a2a920dd6973e",
+      "nativePixels": 11320
+    },
+    {
+      "row": 3,
+      "column": 9,
+      "resourcePath": "World/QdaoMaps20261102/wuming-town/wuming-town-20261128-hd8/mid-autumn/1407914f715c1f835d218cfb5fd2180d58c646de01e9a4b6c9fd76f7f2b85e52/tiles/r03_c09",
+      "sha256": "78afe8f4d615dd79cf02ddaa2691c4d4019cfb85eea7613a66274f2d12fa1c30",
+      "bytes": 1853586,
+      "nativeSha256": "b60f44046bc3eadfbe98a3e1c4ad343c9c112508e57c425aeb0a2a920dd6973e",
+      "nativePixels": 11320
+    },
+    {
+      "row": 3,
+      "column": 10,
+      "resourcePath": "World/QdaoMaps20261102/wuming-town/wuming-town-20261128-hd8/mid-autumn/1407914f715c1f835d218cfb5fd2180d58c646de01e9a4b6c9fd76f7f2b85e52/tiles/r03_c10",
+      "sha256": "3ee923729aa0c88aeaae61c39373459d28a1d5af1127ad8a43d19fa412e3ec97",
+      "bytes": 1149450,
+      "nativeSha256": "b60f44046bc3eadfbe98a3e1c4ad343c9c112508e57c425aeb0a2a920dd6973e",
+      "nativePixels": 11320
+    },
+    {
+      "row": 4,
+      "column": 1,
+      "resourcePath": "World/QdaoMaps20261102/wuming-town/wuming-town-20261128-hd8/mid-autumn/1407914f715c1f835d218cfb5fd2180d58c646de01e9a4b6c9fd76f7f2b85e52/tiles/r04_c01",
+      "sha256": "25c898986539b1cfdd5dba928c2452bfe863583e1390047d39727b648de8ee80",
+      "bytes": 1443324,
+      "nativeSha256": "b60f44046bc3eadfbe98a3e1c4ad343c9c112508e57c425aeb0a2a920dd6973e",
+      "nativePixels": 11320
+    },
+    {
+      "row": 4,
+      "column": 2,
+      "resourcePath": "World/QdaoMaps20261102/wuming-town/wuming-town-20261128-hd8/mid-autumn/1407914f715c1f835d218cfb5fd2180d58c646de01e9a4b6c9fd76f7f2b85e52/tiles/r04_c02",
+      "sha256": "dffe54a8d36ce9f893f98d3257fca35048e1f5bf3a3f76abb8fd30ae1b7c80bd",
+      "bytes": 1664839,
+      "nativeSha256": "b60f44046bc3eadfbe98a3e1c4ad343c9c112508e57c425aeb0a2a920dd6973e",
+      "nativePixels": 11320
+    },
+    {
+      "row": 4,
+      "column": 3,
+      "resourcePath": "World/QdaoMaps20261102/wuming-town/wuming-town-20261128-hd8/mid-autumn/1407914f715c1f835d218cfb5fd2180d58c646de01e9a4b6c9fd76f7f2b85e52/tiles/r04_c03",
+      "sha256": "63523dfe647e208771f32caa731e33d34b272624355cfad1d411a9e9fc12ac96",
+      "bytes": 1733353,
+      "nativeSha256": "b60f44046bc3eadfbe98a3e1c4ad343c9c112508e57c425aeb0a2a920dd6973e",
+      "nativePixels": 11320
+    },
+    {
+      "row": 4,
+      "column": 4,
+      "resourcePath": "World/QdaoMaps20261102/wuming-town/wuming-town-20261128-hd8/mid-autumn/1407914f715c1f835d218cfb5fd2180d58c646de01e9a4b6c9fd76f7f2b85e52/tiles/r04_c04",
+      "sha256": "1d548057fea9c2076f8fbd7726596f0f30484c8cb6a181b20c9618ca60ca5c99",
+      "bytes": 1727426,
+      "nativeSha256": "b60f44046bc3eadfbe98a3e1c4ad343c9c112508e57c425aeb0a2a920dd6973e",
+      "nativePixels": 11320
+    },
+    {
+      "row": 4,
+      "column": 5,
+      "resourcePath": "World/QdaoMaps20261102/wuming-town/wuming-town-20261128-hd8/mid-autumn/1407914f715c1f835d218cfb5fd2180d58c646de01e9a4b6c9fd76f7f2b85e52/tiles/r04_c05",
+      "sha256": "3c40db0ea39dbb53f636146576343e24eaacc34da27c7fea79d06453838cb534",
+      "bytes": 1890576,
+      "nativeSha256": "b60f44046bc3eadfbe98a3e1c4ad343c9c112508e57c425aeb0a2a920dd6973e",
+      "nativePixels": 11320
+    },
+    {
+      "row": 4,
+      "column": 6,
+      "resourcePath": "World/QdaoMaps20261102/wuming-town/wuming-town-20261128-hd8/mid-autumn/1407914f715c1f835d218cfb5fd2180d58c646de01e9a4b6c9fd76f7f2b85e52/tiles/r04_c06",
+      "sha256": "fbe82167f5ff1e050b9884970c0af8400891c38dbe6d60a9c9a8e67ef6b1ccb6",
+      "bytes": 1916887,
+      "nativeSha256": "b60f44046bc3eadfbe98a3e1c4ad343c9c112508e57c425aeb0a2a920dd6973e",
+      "nativePixels": 11320
+    },
+    {
+      "row": 4,
+      "column": 7,
+      "resourcePath": "World/QdaoMaps20261102/wuming-town/wuming-town-20261128-hd8/mid-autumn/1407914f715c1f835d218cfb5fd2180d58c646de01e9a4b6c9fd76f7f2b85e52/tiles/r04_c07",
+      "sha256": "189fab648da0b22f7bb9a7e3fde23249a381235df6b8b67d578526d86a572629",
+      "bytes": 1916943,
+      "nativeSha256": "b60f44046bc3eadfbe98a3e1c4ad343c9c112508e57c425aeb0a2a920dd6973e",
+      "nativePixels": 11320
+    },
+    {
+      "row": 4,
+      "column": 8,
+      "resourcePath": "World/QdaoMaps20261102/wuming-town/wuming-town-20261128-hd8/mid-autumn/1407914f715c1f835d218cfb5fd2180d58c646de01e9a4b6c9fd76f7f2b85e52/tiles/r04_c08",
+      "sha256": "88d71de3122da4171e3300da340dbaef95a037eaafad838b6412ae4a358bbb1f",
+      "bytes": 1897916,
+      "nativeSha256": "b60f44046bc3eadfbe98a3e1c4ad343c9c112508e57c425aeb0a2a920dd6973e",
+      "nativePixels": 11320
+    },
+    {
+      "row": 4,
+      "column": 9,
+      "resourcePath": "World/QdaoMaps20261102/wuming-town/wuming-town-20261128-hd8/mid-autumn/1407914f715c1f835d218cfb5fd2180d58c646de01e9a4b6c9fd76f7f2b85e52/tiles/r04_c09",
+      "sha256": "8c76757e05efe364851ec2514440ae655635c5c3404431d7c4f0e6823b41c3a5",
+      "bytes": 1885166,
+      "nativeSha256": "b60f44046bc3eadfbe98a3e1c4ad343c9c112508e57c425aeb0a2a920dd6973e",
+      "nativePixels": 11320
+    },
+    {
+      "row": 4,
+      "column": 10,
+      "resourcePath": "World/QdaoMaps20261102/wuming-town/wuming-town-20261128-hd8/mid-autumn/1407914f715c1f835d218cfb5fd2180d58c646de01e9a4b6c9fd76f7f2b85e52/tiles/r04_c10",
+      "sha256": "56a9a4bbbca4fff2b33d6d3f45c9ac7957e3eb1bf2b4ff937ea4c341e0e3dfa2",
+      "bytes": 1169030,
+      "nativeSha256": "b60f44046bc3eadfbe98a3e1c4ad343c9c112508e57c425aeb0a2a920dd6973e",
+      "nativePixels": 11320
+    },
+    {
+      "row": 5,
+      "column": 1,
+      "resourcePath": "World/QdaoMaps20261102/wuming-town/wuming-town-20261128-hd8/mid-autumn/1407914f715c1f835d218cfb5fd2180d58c646de01e9a4b6c9fd76f7f2b85e52/tiles/r05_c01",
+      "sha256": "fc476b2f079fc53100261c1520ada50eb2398a8ec8bce650f0fc2508379b17fd",
+      "bytes": 1616186,
+      "nativeSha256": "b60f44046bc3eadfbe98a3e1c4ad343c9c112508e57c425aeb0a2a920dd6973e",
+      "nativePixels": 11320
+    },
+    {
+      "row": 5,
+      "column": 2,
+      "resourcePath": "World/QdaoMaps20261102/wuming-town/wuming-town-20261128-hd8/mid-autumn/1407914f715c1f835d218cfb5fd2180d58c646de01e9a4b6c9fd76f7f2b85e52/tiles/r05_c02",
+      "sha256": "b66f4c88b9b791710550cbc27ba64f0bb745ab43b1b72b04b88f720e4f34c4a2",
+      "bytes": 1802061,
+      "nativeSha256": "b60f44046bc3eadfbe98a3e1c4ad343c9c112508e57c425aeb0a2a920dd6973e",
+      "nativePixels": 11320
+    },
+    {
+      "row": 5,
+      "column": 3,
+      "resourcePath": "World/QdaoMaps20261102/wuming-town/wuming-town-20261128-hd8/mid-autumn/1407914f715c1f835d218cfb5fd2180d58c646de01e9a4b6c9fd76f7f2b85e52/tiles/r05_c03",
+      "sha256": "f025df4dd1950abc4d54f7d3d7535ea074f331e06919248055c80aff64b359de",
+      "bytes": 1881112,
+      "nativeSha256": "b60f44046bc3eadfbe98a3e1c4ad343c9c112508e57c425aeb0a2a920dd6973e",
+      "nativePixels": 11320
+    },
+    {
+      "row": 5,
+      "column": 4,
+      "resourcePath": "World/QdaoMaps20261102/wuming-town/wuming-town-20261128-hd8/mid-autumn/1407914f715c1f835d218cfb5fd2180d58c646de01e9a4b6c9fd76f7f2b85e52/tiles/r05_c04",
+      "sha256": "39a21a1b6a3d6c6606cf5ff0daf486ca477260de5df90abab1228f58e468f5d5",
+      "bytes": 1762690,
+      "nativeSha256": "b60f44046bc3eadfbe98a3e1c4ad343c9c112508e57c425aeb0a2a920dd6973e",
+      "nativePixels": 11320
+    },
+    {
+      "row": 5,
+      "column": 5,
+      "resourcePath": "World/QdaoMaps20261102/wuming-town/wuming-town-20261128-hd8/mid-autumn/1407914f715c1f835d218cfb5fd2180d58c646de01e9a4b6c9fd76f7f2b85e52/tiles/r05_c05",
+      "sha256": "af1cbe81d40840308353ce657e61aaa46552786669d3d99214016beeb11640b2",
+      "bytes": 1669130,
+      "nativeSha256": "b60f44046bc3eadfbe98a3e1c4ad343c9c112508e57c425aeb0a2a920dd6973e",
+      "nativePixels": 11320
+    },
+    {
+      "row": 5,
+      "column": 6,
+      "resourcePath": "World/QdaoMaps20261102/wuming-town/wuming-town-20261128-hd8/mid-autumn/1407914f715c1f835d218cfb5fd2180d58c646de01e9a4b6c9fd76f7f2b85e52/tiles/r05_c06",
+      "sha256": "8ccf69f8eb362c0a095a024ddf0323a79c87b5651da1c2533df2b06daf61db80",
+      "bytes": 1716172,
+      "nativeSha256": "b60f44046bc3eadfbe98a3e1c4ad343c9c112508e57c425aeb0a2a920dd6973e",
+      "nativePixels": 11320
+    },
+    {
+      "row": 5,
+      "column": 7,
+      "resourcePath": "World/QdaoMaps20261102/wuming-town/wuming-town-20261128-hd8/mid-autumn/1407914f715c1f835d218cfb5fd2180d58c646de01e9a4b6c9fd76f7f2b85e52/tiles/r05_c07",
+      "sha256": "0a1af3171a69981da9a214cd0c1513296a9fc56715e2f4a733dbd3cddd9ad8ac",
+      "bytes": 1723913,
+      "nativeSha256": "b60f44046bc3eadfbe98a3e1c4ad343c9c112508e57c425aeb0a2a920dd6973e",
+      "nativePixels": 11320
+    },
+    {
+      "row": 5,
+      "column": 8,
+      "resourcePath": "World/QdaoMaps20261102/wuming-town/wuming-town-20261128-hd8/mid-autumn/1407914f715c1f835d218cfb5fd2180d58c646de01e9a4b6c9fd76f7f2b85e52/tiles/r05_c08",
+      "sha256": "d429fb0d9eaba496387cbf91767f3735f2e259ea2e03656dbf6427cd32a54ef5",
+      "bytes": 1869130,
+      "nativeSha256": "b60f44046bc3eadfbe98a3e1c4ad343c9c112508e57c425aeb0a2a920dd6973e",
+      "nativePixels": 11320
+    },
+    {
+      "row": 5,
+      "column": 9,
+      "resourcePath": "World/QdaoMaps20261102/wuming-town/wuming-town-20261128-hd8/mid-autumn/1407914f715c1f835d218cfb5fd2180d58c646de01e9a4b6c9fd76f7f2b85e52/tiles/r05_c09",
+      "sha256": "13962b1a242832594b1e12ca702b05da7168dab62b62b3172231ca6b1b1f1798",
+      "bytes": 1707905,
+      "nativeSha256": "b60f44046bc3eadfbe98a3e1c4ad343c9c112508e57c425aeb0a2a920dd6973e",
+      "nativePixels": 11320
+    },
+    {
+      "row": 5,
+      "column": 10,
+      "resourcePath": "World/QdaoMaps20261102/wuming-town/wuming-town-20261128-hd8/mid-autumn/1407914f715c1f835d218cfb5fd2180d58c646de01e9a4b6c9fd76f7f2b85e52/tiles/r05_c10",
+      "sha256": "6f04942548f25064d46a1575fa199bb5bb77c22b109b2f72ece13378587130ca",
+      "bytes": 1127687,
+      "nativeSha256": "b60f44046bc3eadfbe98a3e1c4ad343c9c112508e57c425aeb0a2a920dd6973e",
+      "nativePixels": 11320
+    },
+    {
+      "row": 6,
+      "column": 1,
+      "resourcePath": "World/QdaoMaps20261102/wuming-town/wuming-town-20261128-hd8/mid-autumn/1407914f715c1f835d218cfb5fd2180d58c646de01e9a4b6c9fd76f7f2b85e52/tiles/r06_c01",
+      "sha256": "a6f843a0d2d09959ab4c8f6d3cf9101c8b8a49e72159752d30211430804e1f83",
+      "bytes": 1548641,
+      "nativeSha256": "b60f44046bc3eadfbe98a3e1c4ad343c9c112508e57c425aeb0a2a920dd6973e",
+      "nativePixels": 11320
+    },
+    {
+      "row": 6,
+      "column": 2,
+      "resourcePath": "World/QdaoMaps20261102/wuming-town/wuming-town-20261128-hd8/mid-autumn/1407914f715c1f835d218cfb5fd2180d58c646de01e9a4b6c9fd76f7f2b85e52/tiles/r06_c02",
+      "sha256": "b809cd31c30ddbe762ad051b6f8fd082f58d2f1d39bf9f8bf91d2892c6ca9161",
+      "bytes": 1711081,
+      "nativeSha256": "b60f44046bc3eadfbe98a3e1c4ad343c9c112508e57c425aeb0a2a920dd6973e",
+      "nativePixels": 11320
+    },
+    {
+      "row": 6,
+      "column": 3,
+      "resourcePath": "World/QdaoMaps20261102/wuming-town/wuming-town-20261128-hd8/mid-autumn/1407914f715c1f835d218cfb5fd2180d58c646de01e9a4b6c9fd76f7f2b85e52/tiles/r06_c03",
+      "sha256": "b26982b4e73098e1467789414e46c4b6879bd9a1fc66551c522d304142e594bd",
+      "bytes": 1815465,
+      "nativeSha256": "b60f44046bc3eadfbe98a3e1c4ad343c9c112508e57c425aeb0a2a920dd6973e",
+      "nativePixels": 11320
+    },
+    {
+      "row": 6,
+      "column": 4,
+      "resourcePath": "World/QdaoMaps20261102/wuming-town/wuming-town-20261128-hd8/mid-autumn/1407914f715c1f835d218cfb5fd2180d58c646de01e9a4b6c9fd76f7f2b85e52/tiles/r06_c04",
+      "sha256": "0641788c7fd6e65fa2b2267f4b328432b8ffcd18c63cee6c87c70fb0802686ca",
+      "bytes": 1796926,
+      "nativeSha256": "b60f44046bc3eadfbe98a3e1c4ad343c9c112508e57c425aeb0a2a920dd6973e",
+      "nativePixels": 11320
+    },
+    {
+      "row": 6,
+      "column": 5,
+      "resourcePath": "World/QdaoMaps20261102/wuming-town/wuming-town-20261128-hd8/mid-autumn/1407914f715c1f835d218cfb5fd2180d58c646de01e9a4b6c9fd76f7f2b85e52/tiles/r06_c05",
+      "sha256": "3c7a04e8a0018b32b0e2845165b7b39604c4a0d6f850adfa83e1e2196d9b1b7a",
+      "bytes": 1755373,
+      "nativeSha256": "b60f44046bc3eadfbe98a3e1c4ad343c9c112508e57c425aeb0a2a920dd6973e",
+      "nativePixels": 11320
+    },
+    {
+      "row": 6,
+      "column": 6,
+      "resourcePath": "World/QdaoMaps20261102/wuming-town/wuming-town-20261128-hd8/mid-autumn/1407914f715c1f835d218cfb5fd2180d58c646de01e9a4b6c9fd76f7f2b85e52/tiles/r06_c06",
+      "sha256": "d422e739379aba5f13e03e87ae2ff0b606e3f82d90f4978c7584befe26104781",
+      "bytes": 1713466,
+      "nativeSha256": "b60f44046bc3eadfbe98a3e1c4ad343c9c112508e57c425aeb0a2a920dd6973e",
+      "nativePixels": 11320
+    },
+    {
+      "row": 6,
+      "column": 7,
+      "resourcePath": "World/QdaoMaps20261102/wuming-town/wuming-town-20261128-hd8/mid-autumn/1407914f715c1f835d218cfb5fd2180d58c646de01e9a4b6c9fd76f7f2b85e52/tiles/r06_c07",
+      "sha256": "2dcba1b884756432150f758f763636bd9204317b08ee9985f5a830cf4a122d19",
+      "bytes": 1761693,
+      "nativeSha256": "b60f44046bc3eadfbe98a3e1c4ad343c9c112508e57c425aeb0a2a920dd6973e",
+      "nativePixels": 11320
+    },
+    {
+      "row": 6,
+      "column": 8,
+      "resourcePath": "World/QdaoMaps20261102/wuming-town/wuming-town-20261128-hd8/mid-autumn/1407914f715c1f835d218cfb5fd2180d58c646de01e9a4b6c9fd76f7f2b85e52/tiles/r06_c08",
+      "sha256": "c3f03f5a24839f3d2bd1b6de18e20b4a8ff49216ec873f7c331cabd2704af4be",
+      "bytes": 1727367,
+      "nativeSha256": "b60f44046bc3eadfbe98a3e1c4ad343c9c112508e57c425aeb0a2a920dd6973e",
+      "nativePixels": 11320
+    },
+    {
+      "row": 6,
+      "column": 9,
+      "resourcePath": "World/QdaoMaps20261102/wuming-town/wuming-town-20261128-hd8/mid-autumn/1407914f715c1f835d218cfb5fd2180d58c646de01e9a4b6c9fd76f7f2b85e52/tiles/r06_c09",
+      "sha256": "74a6882cc3ea6fad1a14d77b780c657183fd5010a0915d4b9cd8c3ce17aaf7bb",
+      "bytes": 1823304,
+      "nativeSha256": "b60f44046bc3eadfbe98a3e1c4ad343c9c112508e57c425aeb0a2a920dd6973e",
+      "nativePixels": 11320
+    },
+    {
+      "row": 6,
+      "column": 10,
+      "resourcePath": "World/QdaoMaps20261102/wuming-town/wuming-town-20261128-hd8/mid-autumn/1407914f715c1f835d218cfb5fd2180d58c646de01e9a4b6c9fd76f7f2b85e52/tiles/r06_c10",
+      "sha256": "04796fdaac8c5fb592d9ce169414fcad31479a01609b157740efe14490829443",
+      "bytes": 1069616,
+      "nativeSha256": "b60f44046bc3eadfbe98a3e1c4ad343c9c112508e57c425aeb0a2a920dd6973e",
+      "nativePixels": 11320
+    },
+    {
+      "row": 7,
+      "column": 1,
+      "resourcePath": "World/QdaoMaps20261102/wuming-town/wuming-town-20261128-hd8/mid-autumn/1407914f715c1f835d218cfb5fd2180d58c646de01e9a4b6c9fd76f7f2b85e52/tiles/r07_c01",
+      "sha256": "c6ccb4255f0a14acaf6bb536c9e1e041fee0498ac4aca87ff94240fe98c0ab3c",
+      "bytes": 1606093,
+      "nativeSha256": "b60f44046bc3eadfbe98a3e1c4ad343c9c112508e57c425aeb0a2a920dd6973e",
+      "nativePixels": 11320
+    },
+    {
+      "row": 7,
+      "column": 2,
+      "resourcePath": "World/QdaoMaps20261102/wuming-town/wuming-town-20261128-hd8/mid-autumn/1407914f715c1f835d218cfb5fd2180d58c646de01e9a4b6c9fd76f7f2b85e52/tiles/r07_c02",
+      "sha256": "1b6a7a08bd619a7c118a8c57fb82ec1c41d5221a3c1353ee20afa7d854a7fce9",
+      "bytes": 1698435,
+      "nativeSha256": "b60f44046bc3eadfbe98a3e1c4ad343c9c112508e57c425aeb0a2a920dd6973e",
+      "nativePixels": 11320
+    },
+    {
+      "row": 7,
+      "column": 3,
+      "resourcePath": "World/QdaoMaps20261102/wuming-town/wuming-town-20261128-hd8/mid-autumn/1407914f715c1f835d218cfb5fd2180d58c646de01e9a4b6c9fd76f7f2b85e52/tiles/r07_c03",
+      "sha256": "7ade16973c676567268f13b3854e74e9b4fb734ad92e81c0577c93acec685920",
+      "bytes": 1764547,
+      "nativeSha256": "b60f44046bc3eadfbe98a3e1c4ad343c9c112508e57c425aeb0a2a920dd6973e",
+      "nativePixels": 11320
+    },
+    {
+      "row": 7,
+      "column": 4,
+      "resourcePath": "World/QdaoMaps20261102/wuming-town/wuming-town-20261128-hd8/mid-autumn/1407914f715c1f835d218cfb5fd2180d58c646de01e9a4b6c9fd76f7f2b85e52/tiles/r07_c04",
+      "sha256": "80e23c34ade51f72299045ad001fee61ea30d66f4178269edb670c4ea7c5f993",
+      "bytes": 1846578,
+      "nativeSha256": "b60f44046bc3eadfbe98a3e1c4ad343c9c112508e57c425aeb0a2a920dd6973e",
+      "nativePixels": 11320
+    },
+    {
+      "row": 7,
+      "column": 5,
+      "resourcePath": "World/QdaoMaps20261102/wuming-town/wuming-town-20261128-hd8/mid-autumn/1407914f715c1f835d218cfb5fd2180d58c646de01e9a4b6c9fd76f7f2b85e52/tiles/r07_c05",
+      "sha256": "290c53087038a5702b7ce09df26b66956e9331f3a57749378acc1171b6ddb7d8",
+      "bytes": 1876629,
+      "nativeSha256": "b60f44046bc3eadfbe98a3e1c4ad343c9c112508e57c425aeb0a2a920dd6973e",
+      "nativePixels": 11320
+    },
+    {
+      "row": 7,
+      "column": 6,
+      "resourcePath": "World/QdaoMaps20261102/wuming-town/wuming-town-20261128-hd8/mid-autumn/1407914f715c1f835d218cfb5fd2180d58c646de01e9a4b6c9fd76f7f2b85e52/tiles/r07_c06",
+      "sha256": "48a2abc8298d923e48913bdb8f2cf3c5c82a19b5cb61b74e94356218d329e6e0",
+      "bytes": 1870451,
+      "nativeSha256": "b60f44046bc3eadfbe98a3e1c4ad343c9c112508e57c425aeb0a2a920dd6973e",
+      "nativePixels": 11320
+    },
+    {
+      "row": 7,
+      "column": 7,
+      "resourcePath": "World/QdaoMaps20261102/wuming-town/wuming-town-20261128-hd8/mid-autumn/1407914f715c1f835d218cfb5fd2180d58c646de01e9a4b6c9fd76f7f2b85e52/tiles/r07_c07",
+      "sha256": "1cd11795f44ca51b67c3371d82e801653eeeeb8d74e3c7c2e75c7d26735dbef8",
+      "bytes": 1708716,
+      "nativeSha256": "b60f44046bc3eadfbe98a3e1c4ad343c9c112508e57c425aeb0a2a920dd6973e",
+      "nativePixels": 11320
+    },
+    {
+      "row": 7,
+      "column": 8,
+      "resourcePath": "World/QdaoMaps20261102/wuming-town/wuming-town-20261128-hd8/mid-autumn/1407914f715c1f835d218cfb5fd2180d58c646de01e9a4b6c9fd76f7f2b85e52/tiles/r07_c08",
+      "sha256": "c7a1462b5de9bc813eada7443b63d2fc92c19cea5aebd6d668f9c7b399773840",
+      "bytes": 1728978,
+      "nativeSha256": "b60f44046bc3eadfbe98a3e1c4ad343c9c112508e57c425aeb0a2a920dd6973e",
+      "nativePixels": 11320
+    },
+    {
+      "row": 7,
+      "column": 9,
+      "resourcePath": "World/QdaoMaps20261102/wuming-town/wuming-town-20261128-hd8/mid-autumn/1407914f715c1f835d218cfb5fd2180d58c646de01e9a4b6c9fd76f7f2b85e52/tiles/r07_c09",
+      "sha256": "d90072dcac511f59bf995c9a14ca5467b7ed334a03719b54bf5c8e36d5e1771e",
+      "bytes": 1815568,
+      "nativeSha256": "b60f44046bc3eadfbe98a3e1c4ad343c9c112508e57c425aeb0a2a920dd6973e",
+      "nativePixels": 11320
+    },
+    {
+      "row": 7,
+      "column": 10,
+      "resourcePath": "World/QdaoMaps20261102/wuming-town/wuming-town-20261128-hd8/mid-autumn/1407914f715c1f835d218cfb5fd2180d58c646de01e9a4b6c9fd76f7f2b85e52/tiles/r07_c10",
+      "sha256": "9637fb586e078c25fb501e63952263866d7544ed8a74e98ff0ef155633e1726b",
+      "bytes": 1133073,
+      "nativeSha256": "b60f44046bc3eadfbe98a3e1c4ad343c9c112508e57c425aeb0a2a920dd6973e",
+      "nativePixels": 11320
+    },
+    {
+      "row": 8,
+      "column": 1,
+      "resourcePath": "World/QdaoMaps20261102/wuming-town/wuming-town-20261128-hd8/mid-autumn/1407914f715c1f835d218cfb5fd2180d58c646de01e9a4b6c9fd76f7f2b85e52/tiles/r08_c01",
+      "sha256": "c5786fef1f8ab5deb306eea83d2df8e6f09cb271dd2334a2c6ca0d87c6116401",
+      "bytes": 1258904,
+      "nativeSha256": "b60f44046bc3eadfbe98a3e1c4ad343c9c112508e57c425aeb0a2a920dd6973e",
+      "nativePixels": 11320
+    },
+    {
+      "row": 8,
+      "column": 2,
+      "resourcePath": "World/QdaoMaps20261102/wuming-town/wuming-town-20261128-hd8/mid-autumn/1407914f715c1f835d218cfb5fd2180d58c646de01e9a4b6c9fd76f7f2b85e52/tiles/r08_c02",
+      "sha256": "0f6a4b241ddb91758be1d6efdba8c05a4672cbb69da7c3ca6a05d9256a3fe6d7",
+      "bytes": 1611008,
+      "nativeSha256": "b60f44046bc3eadfbe98a3e1c4ad343c9c112508e57c425aeb0a2a920dd6973e",
+      "nativePixels": 11320
+    },
+    {
+      "row": 8,
+      "column": 3,
+      "resourcePath": "World/QdaoMaps20261102/wuming-town/wuming-town-20261128-hd8/mid-autumn/1407914f715c1f835d218cfb5fd2180d58c646de01e9a4b6c9fd76f7f2b85e52/tiles/r08_c03",
+      "sha256": "6efec73a4cc803480369d60cbc034352cf7ea3060ed11545d7420b5d1fc4bf85",
+      "bytes": 1834218,
+      "nativeSha256": "b60f44046bc3eadfbe98a3e1c4ad343c9c112508e57c425aeb0a2a920dd6973e",
+      "nativePixels": 11320
+    },
+    {
+      "row": 8,
+      "column": 4,
+      "resourcePath": "World/QdaoMaps20261102/wuming-town/wuming-town-20261128-hd8/mid-autumn/1407914f715c1f835d218cfb5fd2180d58c646de01e9a4b6c9fd76f7f2b85e52/tiles/r08_c04",
+      "sha256": "f55e5c44550068972e745164f22e0d3c5e6b7f72528a4bc72a244bbeaa112765",
+      "bytes": 1682252,
+      "nativeSha256": "b60f44046bc3eadfbe98a3e1c4ad343c9c112508e57c425aeb0a2a920dd6973e",
+      "nativePixels": 11320
+    },
+    {
+      "row": 8,
+      "column": 5,
+      "resourcePath": "World/QdaoMaps20261102/wuming-town/wuming-town-20261128-hd8/mid-autumn/1407914f715c1f835d218cfb5fd2180d58c646de01e9a4b6c9fd76f7f2b85e52/tiles/r08_c05",
+      "sha256": "a63510fb88ef338f32912f1816141bd2d28dcf0df62333a8ad410a40f4ff68fd",
+      "bytes": 1648134,
+      "nativeSha256": "b60f44046bc3eadfbe98a3e1c4ad343c9c112508e57c425aeb0a2a920dd6973e",
+      "nativePixels": 11320
+    },
+    {
+      "row": 8,
+      "column": 6,
+      "resourcePath": "World/QdaoMaps20261102/wuming-town/wuming-town-20261128-hd8/mid-autumn/1407914f715c1f835d218cfb5fd2180d58c646de01e9a4b6c9fd76f7f2b85e52/tiles/r08_c06",
+      "sha256": "14ea34cbe90a8c7ca7c6c244914ec00d5e771850212f8743d46baa969fb0a4f6",
+      "bytes": 1594452,
+      "nativeSha256": "b60f44046bc3eadfbe98a3e1c4ad343c9c112508e57c425aeb0a2a920dd6973e",
+      "nativePixels": 11320
+    },
+    {
+      "row": 8,
+      "column": 7,
+      "resourcePath": "World/QdaoMaps20261102/wuming-town/wuming-town-20261128-hd8/mid-autumn/1407914f715c1f835d218cfb5fd2180d58c646de01e9a4b6c9fd76f7f2b85e52/tiles/r08_c07",
+      "sha256": "6bcd7367cea9c24d62058f1128ffac048b26f03c850e043ad9c1f508af97c842",
+      "bytes": 1587930,
+      "nativeSha256": "b60f44046bc3eadfbe98a3e1c4ad343c9c112508e57c425aeb0a2a920dd6973e",
+      "nativePixels": 11320
+    },
+    {
+      "row": 8,
+      "column": 8,
+      "resourcePath": "World/QdaoMaps20261102/wuming-town/wuming-town-20261128-hd8/mid-autumn/1407914f715c1f835d218cfb5fd2180d58c646de01e9a4b6c9fd76f7f2b85e52/tiles/r08_c08",
+      "sha256": "0029035aae2067ca4075fb5867c635e0ffe34c7975a91baa6be41c70234976c4",
+      "bytes": 1689274,
+      "nativeSha256": "b60f44046bc3eadfbe98a3e1c4ad343c9c112508e57c425aeb0a2a920dd6973e",
+      "nativePixels": 11320
+    },
+    {
+      "row": 8,
+      "column": 9,
+      "resourcePath": "World/QdaoMaps20261102/wuming-town/wuming-town-20261128-hd8/mid-autumn/1407914f715c1f835d218cfb5fd2180d58c646de01e9a4b6c9fd76f7f2b85e52/tiles/r08_c09",
+      "sha256": "50ca0caaceeedcf10ef8d9cb96ee42a3ba06e34079683a9045e2839b7462af21",
+      "bytes": 1795420,
+      "nativeSha256": "b60f44046bc3eadfbe98a3e1c4ad343c9c112508e57c425aeb0a2a920dd6973e",
+      "nativePixels": 11320
+    },
+    {
+      "row": 8,
+      "column": 10,
+      "resourcePath": "World/QdaoMaps20261102/wuming-town/wuming-town-20261128-hd8/mid-autumn/1407914f715c1f835d218cfb5fd2180d58c646de01e9a4b6c9fd76f7f2b85e52/tiles/r08_c10",
+      "sha256": "348ccaeaffa0b86fe5a89a7e5650ac79627218e568c73b7807fc1bd37356da51",
+      "bytes": 1093988,
+      "nativeSha256": "b60f44046bc3eadfbe98a3e1c4ad343c9c112508e57c425aeb0a2a920dd6973e",
+      "nativePixels": 11320
+    },
+    {
+      "row": 9,
+      "column": 1,
+      "resourcePath": "World/QdaoMaps20261102/wuming-town/wuming-town-20261128-hd8/mid-autumn/1407914f715c1f835d218cfb5fd2180d58c646de01e9a4b6c9fd76f7f2b85e52/tiles/r09_c01",
+      "sha256": "5b488ed1879011d4a1b2059441cb8baf54d8442a3793926fa59ba2eda1f176a0",
+      "bytes": 1436286,
+      "nativeSha256": "b60f44046bc3eadfbe98a3e1c4ad343c9c112508e57c425aeb0a2a920dd6973e",
+      "nativePixels": 11320
+    },
+    {
+      "row": 9,
+      "column": 2,
+      "resourcePath": "World/QdaoMaps20261102/wuming-town/wuming-town-20261128-hd8/mid-autumn/1407914f715c1f835d218cfb5fd2180d58c646de01e9a4b6c9fd76f7f2b85e52/tiles/r09_c02",
+      "sha256": "77d01e7185375b8c586906b99392a661755ac4686c66cee7c84f7a5157c4bb4b",
+      "bytes": 1592035,
+      "nativeSha256": "b60f44046bc3eadfbe98a3e1c4ad343c9c112508e57c425aeb0a2a920dd6973e",
+      "nativePixels": 11320
+    },
+    {
+      "row": 9,
+      "column": 3,
+      "resourcePath": "World/QdaoMaps20261102/wuming-town/wuming-town-20261128-hd8/mid-autumn/1407914f715c1f835d218cfb5fd2180d58c646de01e9a4b6c9fd76f7f2b85e52/tiles/r09_c03",
+      "sha256": "aaa3f544025f529ea2044f63042612366a0dd739174498177561c111788d7c06",
+      "bytes": 1720937,
+      "nativeSha256": "b60f44046bc3eadfbe98a3e1c4ad343c9c112508e57c425aeb0a2a920dd6973e",
+      "nativePixels": 11320
+    },
+    {
+      "row": 9,
+      "column": 4,
+      "resourcePath": "World/QdaoMaps20261102/wuming-town/wuming-town-20261128-hd8/mid-autumn/1407914f715c1f835d218cfb5fd2180d58c646de01e9a4b6c9fd76f7f2b85e52/tiles/r09_c04",
+      "sha256": "626190cc350acccfc5d79b50e8c3b3eeec595f91f997895790dacd35c771aa1f",
+      "bytes": 1749004,
+      "nativeSha256": "b60f44046bc3eadfbe98a3e1c4ad343c9c112508e57c425aeb0a2a920dd6973e",
+      "nativePixels": 11320
+    },
+    {
+      "row": 9,
+      "column": 5,
+      "resourcePath": "World/QdaoMaps20261102/wuming-town/wuming-town-20261128-hd8/mid-autumn/1407914f715c1f835d218cfb5fd2180d58c646de01e9a4b6c9fd76f7f2b85e52/tiles/r09_c05",
+      "sha256": "fd53cbd6846dc1813018b62e36579782647fc36caea833c60f9237e159a6e959",
+      "bytes": 1766150,
+      "nativeSha256": "b60f44046bc3eadfbe98a3e1c4ad343c9c112508e57c425aeb0a2a920dd6973e",
+      "nativePixels": 11320
+    },
+    {
+      "row": 9,
+      "column": 6,
+      "resourcePath": "World/QdaoMaps20261102/wuming-town/wuming-town-20261128-hd8/mid-autumn/1407914f715c1f835d218cfb5fd2180d58c646de01e9a4b6c9fd76f7f2b85e52/tiles/r09_c06",
+      "sha256": "816a5c48cfc4ef5a6219fc2cc63b1b5a058754d38e61ab95b3ca656c4ab6f18b",
+      "bytes": 1721125,
+      "nativeSha256": "b60f44046bc3eadfbe98a3e1c4ad343c9c112508e57c425aeb0a2a920dd6973e",
+      "nativePixels": 11320
+    },
+    {
+      "row": 9,
+      "column": 7,
+      "resourcePath": "World/QdaoMaps20261102/wuming-town/wuming-town-20261128-hd8/mid-autumn/1407914f715c1f835d218cfb5fd2180d58c646de01e9a4b6c9fd76f7f2b85e52/tiles/r09_c07",
+      "sha256": "d1a3bee6de945774fa483fc153de7fbc942c1952e476c5cff86d68498cb32e7f",
+      "bytes": 1713110,
+      "nativeSha256": "b60f44046bc3eadfbe98a3e1c4ad343c9c112508e57c425aeb0a2a920dd6973e",
+      "nativePixels": 11320
+    },
+    {
+      "row": 9,
+      "column": 8,
+      "resourcePath": "World/QdaoMaps20261102/wuming-town/wuming-town-20261128-hd8/mid-autumn/1407914f715c1f835d218cfb5fd2180d58c646de01e9a4b6c9fd76f7f2b85e52/tiles/r09_c08",
+      "sha256": "7e7220ddbd81334cb9c7106cfd63a7b2d63d583e420167ff7b03446dbe3421d0",
+      "bytes": 1719143,
+      "nativeSha256": "b60f44046bc3eadfbe98a3e1c4ad343c9c112508e57c425aeb0a2a920dd6973e",
+      "nativePixels": 11320
+    },
+    {
+      "row": 9,
+      "column": 9,
+      "resourcePath": "World/QdaoMaps20261102/wuming-town/wuming-town-20261128-hd8/mid-autumn/1407914f715c1f835d218cfb5fd2180d58c646de01e9a4b6c9fd76f7f2b85e52/tiles/r09_c09",
+      "sha256": "802105e940501090f2719e6e6776919be7fcfee8ab7be2621334467ffceb3714",
+      "bytes": 1794264,
+      "nativeSha256": "b60f44046bc3eadfbe98a3e1c4ad343c9c112508e57c425aeb0a2a920dd6973e",
+      "nativePixels": 11320
+    },
+    {
+      "row": 9,
+      "column": 10,
+      "resourcePath": "World/QdaoMaps20261102/wuming-town/wuming-town-20261128-hd8/mid-autumn/1407914f715c1f835d218cfb5fd2180d58c646de01e9a4b6c9fd76f7f2b85e52/tiles/r09_c10",
+      "sha256": "5cfbb420102e5b92e002b5ccafddfc485a40659c4ed0aced15c0088e2b8db072",
+      "bytes": 1078530,
+      "nativeSha256": "b60f44046bc3eadfbe98a3e1c4ad343c9c112508e57c425aeb0a2a920dd6973e",
+      "nativePixels": 11320
+    },
+    {
+      "row": 10,
+      "column": 1,
+      "resourcePath": "World/QdaoMaps20261102/wuming-town/wuming-town-20261128-hd8/mid-autumn/1407914f715c1f835d218cfb5fd2180d58c646de01e9a4b6c9fd76f7f2b85e52/tiles/r10_c01",
+      "sha256": "3fba0e6fc5da480b83ea089f9f65ceb71a1bfa2737a40ced1a602c6c260c0140",
+      "bytes": 1438396,
+      "nativeSha256": "b60f44046bc3eadfbe98a3e1c4ad343c9c112508e57c425aeb0a2a920dd6973e",
+      "nativePixels": 11320
+    },
+    {
+      "row": 10,
+      "column": 2,
+      "resourcePath": "World/QdaoMaps20261102/wuming-town/wuming-town-20261128-hd8/mid-autumn/1407914f715c1f835d218cfb5fd2180d58c646de01e9a4b6c9fd76f7f2b85e52/tiles/r10_c02",
+      "sha256": "2a4c962a31e348c2ce1c6160010c58a988a9a4d65af1ffa6936ae0a93cfcbaf6",
+      "bytes": 1778056,
+      "nativeSha256": "b60f44046bc3eadfbe98a3e1c4ad343c9c112508e57c425aeb0a2a920dd6973e",
+      "nativePixels": 11320
+    },
+    {
+      "row": 10,
+      "column": 3,
+      "resourcePath": "World/QdaoMaps20261102/wuming-town/wuming-town-20261128-hd8/mid-autumn/1407914f715c1f835d218cfb5fd2180d58c646de01e9a4b6c9fd76f7f2b85e52/tiles/r10_c03",
+      "sha256": "4d7a18a3c8e22688b5a34bf446af9a3a7e714b3a04104b6cae7d50195fa0ea14",
+      "bytes": 1780779,
+      "nativeSha256": "b60f44046bc3eadfbe98a3e1c4ad343c9c112508e57c425aeb0a2a920dd6973e",
+      "nativePixels": 11320
+    },
+    {
+      "row": 10,
+      "column": 4,
+      "resourcePath": "World/QdaoMaps20261102/wuming-town/wuming-town-20261128-hd8/mid-autumn/1407914f715c1f835d218cfb5fd2180d58c646de01e9a4b6c9fd76f7f2b85e52/tiles/r10_c04",
+      "sha256": "3c77fca72cb5fbac82e9a0429e269d0e90a6c5bb69492b9259937a83ff328583",
+      "bytes": 1622528,
+      "nativeSha256": "b60f44046bc3eadfbe98a3e1c4ad343c9c112508e57c425aeb0a2a920dd6973e",
+      "nativePixels": 11320
+    },
+    {
+      "row": 10,
+      "column": 5,
+      "resourcePath": "World/QdaoMaps20261102/wuming-town/wuming-town-20261128-hd8/mid-autumn/1407914f715c1f835d218cfb5fd2180d58c646de01e9a4b6c9fd76f7f2b85e52/tiles/r10_c05",
+      "sha256": "04c16249806eb354a96e6ad95ddf4c09daba46592304fa004a50e7ac1f635586",
+      "bytes": 1648551,
+      "nativeSha256": "b60f44046bc3eadfbe98a3e1c4ad343c9c112508e57c425aeb0a2a920dd6973e",
+      "nativePixels": 11320
+    },
+    {
+      "row": 10,
+      "column": 6,
+      "resourcePath": "World/QdaoMaps20261102/wuming-town/wuming-town-20261128-hd8/mid-autumn/1407914f715c1f835d218cfb5fd2180d58c646de01e9a4b6c9fd76f7f2b85e52/tiles/r10_c06",
+      "sha256": "632c8c2ae6d87dd921e249cc5deb793cd39a18f8b6778164345b81f5af9ba51f",
+      "bytes": 1628162,
+      "nativeSha256": "b60f44046bc3eadfbe98a3e1c4ad343c9c112508e57c425aeb0a2a920dd6973e",
+      "nativePixels": 11320
+    },
+    {
+      "row": 10,
+      "column": 7,
+      "resourcePath": "World/QdaoMaps20261102/wuming-town/wuming-town-20261128-hd8/mid-autumn/1407914f715c1f835d218cfb5fd2180d58c646de01e9a4b6c9fd76f7f2b85e52/tiles/r10_c07",
+      "sha256": "19791fdbcaab99dd158c64031124c35d1bb8175e21609b16a61db2504fcb26cf",
+      "bytes": 1617425,
+      "nativeSha256": "b60f44046bc3eadfbe98a3e1c4ad343c9c112508e57c425aeb0a2a920dd6973e",
+      "nativePixels": 11320
+    },
+    {
+      "row": 10,
+      "column": 8,
+      "resourcePath": "World/QdaoMaps20261102/wuming-town/wuming-town-20261128-hd8/mid-autumn/1407914f715c1f835d218cfb5fd2180d58c646de01e9a4b6c9fd76f7f2b85e52/tiles/r10_c08",
+      "sha256": "35b38eccc5d00c6ab4f6439b1193ced82b2e0fb674cf88baf1327dd7e018fcd3",
+      "bytes": 1771237,
+      "nativeSha256": "b60f44046bc3eadfbe98a3e1c4ad343c9c112508e57c425aeb0a2a920dd6973e",
+      "nativePixels": 11320
+    },
+    {
+      "row": 10,
+      "column": 9,
+      "resourcePath": "World/QdaoMaps20261102/wuming-town/wuming-town-20261128-hd8/mid-autumn/1407914f715c1f835d218cfb5fd2180d58c646de01e9a4b6c9fd76f7f2b85e52/tiles/r10_c09",
+      "sha256": "1dc9e1cd91d16364d7028569b10dfaaf49b12b4a34db077f9d2588e1b3c9f8d2",
+      "bytes": 1765403,
+      "nativeSha256": "b60f44046bc3eadfbe98a3e1c4ad343c9c112508e57c425aeb0a2a920dd6973e",
+      "nativePixels": 11320
+    },
+    {
+      "row": 10,
+      "column": 10,
+      "resourcePath": "World/QdaoMaps20261102/wuming-town/wuming-town-20261128-hd8/mid-autumn/1407914f715c1f835d218cfb5fd2180d58c646de01e9a4b6c9fd76f7f2b85e52/tiles/r10_c10",
+      "sha256": "93ac7dfaac47227dcc2e230d12ea8f8b70870d0493ff5b9d99f3106468aca4aa",
+      "bytes": 1078438,
+      "nativeSha256": "b60f44046bc3eadfbe98a3e1c4ad343c9c112508e57c425aeb0a2a920dd6973e",
+      "nativePixels": 11320
+    },
+    {
+      "row": 11,
+      "column": 1,
+      "resourcePath": "World/QdaoMaps20261102/wuming-town/wuming-town-20261128-hd8/mid-autumn/1407914f715c1f835d218cfb5fd2180d58c646de01e9a4b6c9fd76f7f2b85e52/tiles/r11_c01",
+      "sha256": "b67395362f3a8161c55a43ebb1768673682faf77e945fab0a8216ff6e755788e",
+      "bytes": 1412429,
+      "nativeSha256": "b60f44046bc3eadfbe98a3e1c4ad343c9c112508e57c425aeb0a2a920dd6973e",
+      "nativePixels": 11320
+    },
+    {
+      "row": 11,
+      "column": 2,
+      "resourcePath": "World/QdaoMaps20261102/wuming-town/wuming-town-20261128-hd8/mid-autumn/1407914f715c1f835d218cfb5fd2180d58c646de01e9a4b6c9fd76f7f2b85e52/tiles/r11_c02",
+      "sha256": "8b6d08e74004a593f5bac375205ac597aa52379f7e5f6d49f8bc7843af3fb769",
+      "bytes": 1496848,
+      "nativeSha256": "b60f44046bc3eadfbe98a3e1c4ad343c9c112508e57c425aeb0a2a920dd6973e",
+      "nativePixels": 11320
+    },
+    {
+      "row": 11,
+      "column": 3,
+      "resourcePath": "World/QdaoMaps20261102/wuming-town/wuming-town-20261128-hd8/mid-autumn/1407914f715c1f835d218cfb5fd2180d58c646de01e9a4b6c9fd76f7f2b85e52/tiles/r11_c03",
+      "sha256": "8b5249b81dd17df502a94c75359293742b1c0c65208e0533981864abe14a484f",
+      "bytes": 1447772,
+      "nativeSha256": "b60f44046bc3eadfbe98a3e1c4ad343c9c112508e57c425aeb0a2a920dd6973e",
+      "nativePixels": 11320
+    },
+    {
+      "row": 11,
+      "column": 4,
+      "resourcePath": "World/QdaoMaps20261102/wuming-town/wuming-town-20261128-hd8/mid-autumn/1407914f715c1f835d218cfb5fd2180d58c646de01e9a4b6c9fd76f7f2b85e52/tiles/r11_c04",
+      "sha256": "877211af90348d2e07694fe8f5a6fb9b1eef874818252f073c3e5a80e0d7921a",
+      "bytes": 1562880,
+      "nativeSha256": "b60f44046bc3eadfbe98a3e1c4ad343c9c112508e57c425aeb0a2a920dd6973e",
+      "nativePixels": 11320
+    },
+    {
+      "row": 11,
+      "column": 5,
+      "resourcePath": "World/QdaoMaps20261102/wuming-town/wuming-town-20261128-hd8/mid-autumn/1407914f715c1f835d218cfb5fd2180d58c646de01e9a4b6c9fd76f7f2b85e52/tiles/r11_c05",
+      "sha256": "660cef3d27606667de7845f267a82473a3b0ac11537197df04c18694421d9aa9",
+      "bytes": 1466296,
+      "nativeSha256": "b60f44046bc3eadfbe98a3e1c4ad343c9c112508e57c425aeb0a2a920dd6973e",
+      "nativePixels": 11320
+    },
+    {
+      "row": 11,
+      "column": 6,
+      "resourcePath": "World/QdaoMaps20261102/wuming-town/wuming-town-20261128-hd8/mid-autumn/1407914f715c1f835d218cfb5fd2180d58c646de01e9a4b6c9fd76f7f2b85e52/tiles/r11_c06",
+      "sha256": "d20fe5aae93daec89e32cefe559d4aadc6753b9c456fe9d8c18f8098f80703c3",
+      "bytes": 1484707,
+      "nativeSha256": "b60f44046bc3eadfbe98a3e1c4ad343c9c112508e57c425aeb0a2a920dd6973e",
+      "nativePixels": 11320
+    },
+    {
+      "row": 11,
+      "column": 7,
+      "resourcePath": "World/QdaoMaps20261102/wuming-town/wuming-town-20261128-hd8/mid-autumn/1407914f715c1f835d218cfb5fd2180d58c646de01e9a4b6c9fd76f7f2b85e52/tiles/r11_c07",
+      "sha256": "4400d2d0c597d5fcd4e89facf46189f7b6ff2b501cf61522af0a2bfd6f4fe665",
+      "bytes": 1539680,
+      "nativeSha256": "b60f44046bc3eadfbe98a3e1c4ad343c9c112508e57c425aeb0a2a920dd6973e",
+      "nativePixels": 11320
+    },
+    {
+      "row": 11,
+      "column": 8,
+      "resourcePath": "World/QdaoMaps20261102/wuming-town/wuming-town-20261128-hd8/mid-autumn/1407914f715c1f835d218cfb5fd2180d58c646de01e9a4b6c9fd76f7f2b85e52/tiles/r11_c08",
+      "sha256": "48b37482d8abc8ac4f5ccc598728636dbdc64586797637284b8f1543a41026d5",
+      "bytes": 1484882,
+      "nativeSha256": "b60f44046bc3eadfbe98a3e1c4ad343c9c112508e57c425aeb0a2a920dd6973e",
+      "nativePixels": 11320
+    },
+    {
+      "row": 11,
+      "column": 9,
+      "resourcePath": "World/QdaoMaps20261102/wuming-town/wuming-town-20261128-hd8/mid-autumn/1407914f715c1f835d218cfb5fd2180d58c646de01e9a4b6c9fd76f7f2b85e52/tiles/r11_c09",
+      "sha256": "b779736336ced039c12ae1e0819fbcb80f59d8de44650e0312775cffc516920d",
+      "bytes": 1566858,
+      "nativeSha256": "b60f44046bc3eadfbe98a3e1c4ad343c9c112508e57c425aeb0a2a920dd6973e",
+      "nativePixels": 11320
+    },
+    {
+      "row": 11,
+      "column": 10,
+      "resourcePath": "World/QdaoMaps20261102/wuming-town/wuming-town-20261128-hd8/mid-autumn/1407914f715c1f835d218cfb5fd2180d58c646de01e9a4b6c9fd76f7f2b85e52/tiles/r11_c10",
+      "sha256": "3c5d8daf4adbce71921e3b85675d4834328e984b18ad1b9e018bf6cf6cc5db16",
+      "bytes": 1018197,
+      "nativeSha256": "b60f44046bc3eadfbe98a3e1c4ad343c9c112508e57c425aeb0a2a920dd6973e",
+      "nativePixels": 11320
+    },
+    {
+      "row": 12,
+      "column": 1,
+      "resourcePath": "World/QdaoMaps20261102/wuming-town/wuming-town-20261128-hd8/mid-autumn/1407914f715c1f835d218cfb5fd2180d58c646de01e9a4b6c9fd76f7f2b85e52/tiles/r12_c01",
+      "sha256": "72359418bfa7df5a2b93c862d5576bacc742e5d929124c661776ae9f4dcf79db",
+      "bytes": 1617410,
+      "nativeSha256": "b60f44046bc3eadfbe98a3e1c4ad343c9c112508e57c425aeb0a2a920dd6973e",
+      "nativePixels": 11320
+    },
+    {
+      "row": 12,
+      "column": 2,
+      "resourcePath": "World/QdaoMaps20261102/wuming-town/wuming-town-20261128-hd8/mid-autumn/1407914f715c1f835d218cfb5fd2180d58c646de01e9a4b6c9fd76f7f2b85e52/tiles/r12_c02",
+      "sha256": "c27cc71da618ad689b8959c3608fcaf10ed374435bae96d1ef76865bf5e6489a",
+      "bytes": 1356336,
+      "nativeSha256": "b60f44046bc3eadfbe98a3e1c4ad343c9c112508e57c425aeb0a2a920dd6973e",
+      "nativePixels": 11320
+    },
+    {
+      "row": 12,
+      "column": 3,
+      "resourcePath": "World/QdaoMaps20261102/wuming-town/wuming-town-20261128-hd8/mid-autumn/1407914f715c1f835d218cfb5fd2180d58c646de01e9a4b6c9fd76f7f2b85e52/tiles/r12_c03",
+      "sha256": "26e8a6e84747ea6ffa9849e2eaac5f01f6a54c0d9f257094f0debd918556f2a1",
+      "bytes": 1198174,
+      "nativeSha256": "b60f44046bc3eadfbe98a3e1c4ad343c9c112508e57c425aeb0a2a920dd6973e",
+      "nativePixels": 11320
+    },
+    {
+      "row": 12,
+      "column": 4,
+      "resourcePath": "World/QdaoMaps20261102/wuming-town/wuming-town-20261128-hd8/mid-autumn/1407914f715c1f835d218cfb5fd2180d58c646de01e9a4b6c9fd76f7f2b85e52/tiles/r12_c04",
+      "sha256": "d6ecb1f480faebabbb3cda9e5d4d362ee712689188887d3393c5aadcac044dd2",
+      "bytes": 1278148,
+      "nativeSha256": "b60f44046bc3eadfbe98a3e1c4ad343c9c112508e57c425aeb0a2a920dd6973e",
+      "nativePixels": 11320
+    },
+    {
+      "row": 12,
+      "column": 5,
+      "resourcePath": "World/QdaoMaps20261102/wuming-town/wuming-town-20261128-hd8/mid-autumn/1407914f715c1f835d218cfb5fd2180d58c646de01e9a4b6c9fd76f7f2b85e52/tiles/r12_c05",
+      "sha256": "cd80ae0d7a5ff7fac4ab6bb5cc738e6155ddf3b11c9a6bb538bebee6749a9c4c",
+      "bytes": 1249489,
+      "nativeSha256": "b60f44046bc3eadfbe98a3e1c4ad343c9c112508e57c425aeb0a2a920dd6973e",
+      "nativePixels": 11320
+    },
+    {
+      "row": 12,
+      "column": 6,
+      "resourcePath": "World/QdaoMaps20261102/wuming-town/wuming-town-20261128-hd8/mid-autumn/1407914f715c1f835d218cfb5fd2180d58c646de01e9a4b6c9fd76f7f2b85e52/tiles/r12_c06",
+      "sha256": "8c8065c2c723898536b181085fcc329c781383e92d7bb1460823854deff4dca2",
+      "bytes": 1160089,
+      "nativeSha256": "b60f44046bc3eadfbe98a3e1c4ad343c9c112508e57c425aeb0a2a920dd6973e",
+      "nativePixels": 11320
+    },
+    {
+      "row": 12,
+      "column": 7,
+      "resourcePath": "World/QdaoMaps20261102/wuming-town/wuming-town-20261128-hd8/mid-autumn/1407914f715c1f835d218cfb5fd2180d58c646de01e9a4b6c9fd76f7f2b85e52/tiles/r12_c07",
+      "sha256": "637610ed22d0395f5c1508c1eb25daa0bb1e2af05bade6c00ba0f669d0fa6194",
+      "bytes": 1205131,
+      "nativeSha256": "b60f44046bc3eadfbe98a3e1c4ad343c9c112508e57c425aeb0a2a920dd6973e",
+      "nativePixels": 11320
+    },
+    {
+      "row": 12,
+      "column": 8,
+      "resourcePath": "World/QdaoMaps20261102/wuming-town/wuming-town-20261128-hd8/mid-autumn/1407914f715c1f835d218cfb5fd2180d58c646de01e9a4b6c9fd76f7f2b85e52/tiles/r12_c08",
+      "sha256": "1166875094ce4c923ed2b078fe1f714122c008b1b368dad3a24b48c16ed648c5",
+      "bytes": 1316734,
+      "nativeSha256": "b60f44046bc3eadfbe98a3e1c4ad343c9c112508e57c425aeb0a2a920dd6973e",
+      "nativePixels": 11320
+    },
+    {
+      "row": 12,
+      "column": 9,
+      "resourcePath": "World/QdaoMaps20261102/wuming-town/wuming-town-20261128-hd8/mid-autumn/1407914f715c1f835d218cfb5fd2180d58c646de01e9a4b6c9fd76f7f2b85e52/tiles/r12_c09",
+      "sha256": "af67f71e49ef9f325612309f87d7f27dc20d8484d1c4114b8249ffb226b2ee8d",
+      "bytes": 1514952,
+      "nativeSha256": "b60f44046bc3eadfbe98a3e1c4ad343c9c112508e57c425aeb0a2a920dd6973e",
+      "nativePixels": 11320
+    },
+    {
+      "row": 12,
+      "column": 10,
+      "resourcePath": "World/QdaoMaps20261102/wuming-town/wuming-town-20261128-hd8/mid-autumn/1407914f715c1f835d218cfb5fd2180d58c646de01e9a4b6c9fd76f7f2b85e52/tiles/r12_c10",
+      "sha256": "ca5ab9d44f82dd71eb08bba7c4be75a3823316ea8dd89d76fe5b21cdd214f175",
+      "bytes": 916978,
+      "nativeSha256": "b60f44046bc3eadfbe98a3e1c4ad343c9c112508e57c425aeb0a2a920dd6973e",
+      "nativePixels": 11320
+    }
+  ]
+}

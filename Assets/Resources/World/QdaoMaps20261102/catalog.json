@@ -776,6 +776,28 @@
           "artStatus": "formal_art_delivery"
         }
       ]
+    },
+    {
+      "key": "wuming-town",
+      "sceneId": 24,
+      "name": "无名小镇",
+      "revision": "wuming-town-20261128-hd8",
+      "clientOnly": false,
+      "defaultAppearance": "spring",
+      "appearances": [
+        {
+          "id": "spring",
+          "resourceRoot": "World/QdaoMaps20261102/wuming-town/wuming-town-20261128-hd8/spring/09239de4ca7a65d74a812dae5d10af48a0a23c99f961aae1a1608b47fcbea922/",
+          "layoutSha256": "09239de4ca7a65d74a812dae5d10af48a0a23c99f961aae1a1608b47fcbea922",
+          "artStatus": "formal_art_delivery"
+        },
+        {
+          "id": "mid-autumn",
+          "resourceRoot": "World/QdaoMaps20261102/wuming-town/wuming-town-20261128-hd8/mid-autumn/1407914f715c1f835d218cfb5fd2180d58c646de01e9a4b6c9fd76f7f2b85e52/",
+          "layoutSha256": "1407914f715c1f835d218cfb5fd2180d58c646de01e9a4b6c9fd76f7f2b85e52",
+          "artStatus": "formal_art_delivery"
+        }
+      ]
     }
   ]
 }

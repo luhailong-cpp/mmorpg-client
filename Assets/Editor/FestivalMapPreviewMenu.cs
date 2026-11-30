@@ -32,6 +32,7 @@ namespace MmorpgClient.Editor.CurrentMaps
         public const string YunyinEstateScenePath = "Assets/Scenes/World/YunyinEstate.unity";
         public const string PalaceGalleryScenePath = "Assets/Scenes/World/PalaceGallery.unity";
         public const string BeihaiBeachScenePath = "Assets/Scenes/World/BeihaiBeach.unity";
+        public const string WumingTownScenePath = "Assets/Scenes/World/WumingTown.unity";
         public const string YuexiBayScenePath = "Assets/Scenes/World/YuexiBayPreview.unity";
         public const string YuexiBayPlayableScenePath = "Assets/Scenes/World/YuexiBay.unity";
         public const string PcOriginalPreviewScenePath = "Assets/Scenes/World/PcOriginalMapPreview.unity";
@@ -115,6 +116,9 @@ namespace MmorpgClient.Editor.CurrentMaps
         [MenuItem("MMORPG/Maps/北海沙滩双节走图")]
         public static void OpenBeihaiBeach() => OpenScene(BeihaiBeachScenePath);
 
+        [MenuItem("MMORPG/Maps/无名小镇双节走图")]
+        public static void OpenWumingTown() => OpenScene(WumingTownScenePath);
+
         [MenuItem("MMORPG/Maps/月汐湾双节离线预览")]
         public static void OpenYuexiBayPreview() => OpenScene(YuexiBayScenePath);
 
@@ -159,6 +163,7 @@ namespace MmorpgClient.Editor.CurrentMaps
         [MenuItem("MMORPG/Maps/云隐仙府双节走图", true)]
         [MenuItem("MMORPG/Maps/宫观阶台双节走图", true)]
         [MenuItem("MMORPG/Maps/北海沙滩双节走图", true)]
+        [MenuItem("MMORPG/Maps/无名小镇双节走图", true)]
         [MenuItem("MMORPG/Maps/月汐湾双节离线预览", true)]
         [MenuItem("MMORPG/Maps/月汐湾双节走图", true)]
         [MenuItem("MMORPG/Maps/端游原图静态背景预览 (36图)", true)]

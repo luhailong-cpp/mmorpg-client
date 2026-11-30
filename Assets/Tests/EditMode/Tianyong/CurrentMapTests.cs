@@ -758,6 +758,10 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
                     lw: 1024, lh: 1024, cornerTile: "r04_c04",
                     walk: new[] { new Vector3(78.25f, 0f, 122.25f), new Vector3(88.25f, 0f, 36.25f), new Vector3(14.25f, 0f, 48.25f), new Vector3(108.25f, 0f, 132.25f), new Vector3(144.25f, 0f, 136.25f), new Vector3(118.25f, 0f, 106.25f), new Vector3(128.25f, 0f, 76.25f), new Vector3(102.25f, 0f, 53.25f), new Vector3(139.25f, 0f, 67.25f), new Vector3(148.25f, 0f, 94.25f) },
                     block: new[] { new Vector3(28.25f, 0f, 124.25f), new Vector3(24.25f, 0f, 82.25f), new Vector3(16.25f, 0f, 58.25f), new Vector3(44.25f, 0f, 54.25f), new Vector3(62.25f, 0f, 96.25f), new Vector3(68.25f, 0f, 28.25f), new Vector3(132.25f, 0f, 102.25f), new Vector3(158.25f, 0f, 80.25f), new Vector3(80.25f, 0f, 10.25f) }),
+                (id: 24u, key: "wuming-town", name: "无名小镇", rev: "wuming-town-20261128-hd8", alpha: false,
+                    lw: 2560, lh: 3072, cornerTile: "r12_c10",
+                    walk: new[] { new Vector3(55.25f, 0f, 55.25f), new Vector3(32.25f, 0f, 45.25f), new Vector3(62.25f, 0f, 42.25f), new Vector3(124.25f, 0f, 48.25f), new Vector3(174.25f, 0f, 30.25f), new Vector3(166.25f, 0f, 150.25f), new Vector3(184.25f, 0f, 166.25f), new Vector3(105.25f, 0f, 138.25f), new Vector3(134.25f, 0f, 204.25f), new Vector3(124.25f, 0f, 232.25f), new Vector3(56.25f, 0f, 198.25f) },
+                    block: new[] { new Vector3(54.25f, 0f, 222.25f), new Vector3(84.25f, 0f, 204.25f), new Vector3(136.25f, 0f, 196.25f), new Vector3(150.25f, 0f, 160.25f), new Vector3(34.25f, 0f, 136.25f), new Vector3(142.25f, 0f, 90.25f), new Vector3(148.25f, 0f, 48.25f), new Vector3(24.25f, 0f, 24.25f), new Vector3(196.25f, 0f, 120.25f), new Vector3(100.25f, 0f, 0.25f) }),
             };
 
             foreach (var s in specs)
