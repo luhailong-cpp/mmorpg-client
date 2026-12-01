@@ -169,24 +169,9 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             return x + image.rectTransform.sizeDelta.x + 2;
         }
 
-        private void SelectDestinationPage(bool gallery)
+        private void ReflowDestinationButtons()
         {
-            if (_busy || gallery == _showGallery) return;
-            var page = gallery ? _galleryDestinations : _onlineDestinations;
-            if (page.Count > 0) Select(page[0]);
-            else
-            {
-                ReflowDestinationButtons(gallery);
-                _selected = null;
-                Refresh();
-            }
-        }
-
-        private void ReflowDestinationButtons(bool gallery)
-        {
-            if (_showGallery != gallery) _zoneIndex = -1;
-            _showGallery = gallery;
-            var page = gallery ? _galleryDestinations : _onlineDestinations;
+            var page = _onlineDestinations;
             foreach (var button in _destinationButtons.Values) button.gameObject.SetActive(false);
             for (int i = 0; i < page.Count; ++i)
             {
@@ -197,14 +182,6 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             _destinationContent.sizeDelta = new Vector2(Mathf.Max(DestinationStripWidth, page.Count * DestinationSpacing), 58);
             _destinationContent.anchoredPosition = Vector2.zero;
             _destinationScroll.StopMovement();
-            SetDestinationPageArt(_onlineTab, !gallery);
-            SetDestinationPageArt(_galleryTab, gallery);
-        }
-
-        private static void SetDestinationPageArt(Button tab, bool active)
-        {
-            tab.image.sprite = WorldMapSprite(active ? "drawer_tab_active" : "drawer_tab_normal");
-            tab.GetComponentInChildren<TMP_Text>(true).color = active ? Cream : Ink;
         }
 
         private string ResolveWorldMapName(uint sceneConfigId)

@@ -504,20 +504,6 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             BeginTravel(sceneConfigId, appearance);
             return true;
         }
-
-        /// <summary>手绘地图的本机联调请求；复用正式传送状态机，不改变正式地图目的地。</summary>
-        public bool RequestLocalAuthoredTravel(uint sceneConfigId)
-        {
-            if (_game == null || !_game.InGame || !_game.IsGateReady || !CanTravelNow() || _request.IsPending ||
-                _app?.WorldMap == null || !AuthoredFestivalLocalPolicy.CanUse(_game.GatewayBaseUrl, _game.AssignedGate))
-                return false;
-            string appearance = sceneConfigId == 26000 ? "mid-autumn" : sceneConfigId == 26008 ? "spring" : null;
-            var map = CurrentMapCatalog.Find(sceneConfigId);
-            if (appearance == null || map == null || !map.IsAuthoredFlat || map.ForAppearance(appearance) == null)
-                return false;
-            BeginTravel(sceneConfigId, appearance);
-            return true;
-        }
 #endif
 
         private void BeginTravel(uint sceneConfigId, string appearance, ulong targetSceneId = 0)
@@ -675,17 +661,6 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             _gateAtRequest = null;
             if (_request.ReceiveScene(scene?.SceneConfigId ?? 0, out bool festival))
             {
-#if UNITY_EDITOR || DEVELOPMENT_BUILD
-                // 两个订阅者的回调顺序可能不同；等地图运行时完成入场，再报告手绘地图是否就绪。
-                if (AuthoredMapRegistry.IsEnabled && (scene.SceneConfigId == 26000 || scene.SceneConfigId == 26008))
-                {
-                    _status = "已收到抵达通知，正在确认地图…";
-                    StartCoroutine(ConfirmAuthoredArrival(scene.SceneConfigId, _pendingAppearance));
-                    HidePanel();
-                    Refresh();
-                    return;
-                }
-#endif
                 bool applied = _app.WorldMap != null && _app.WorldMap.TrySetAppearance(_pendingAppearance);
                 _status = applied ? "已抵达，沿着街巷自在游历吧。" : "已抵达，所选景色暂未准备好。";
                 HidePanel();
@@ -693,18 +668,6 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             else _status = "";
             Refresh();
         }
-
-#if UNITY_EDITOR || DEVELOPMENT_BUILD
-        private System.Collections.IEnumerator ConfirmAuthoredArrival(uint sceneConfigId, string appearance)
-        {
-            yield return null;
-            if (_game == null || !_game.InGame || _game.CurrentSceneConfigId != sceneConfigId) yield break;
-            var map = _app?.WorldMap;
-            bool applied = map != null && map.ActiveSceneConfigId == sceneConfigId && map.Appearance == appearance;
-            _status = applied ? "已抵达，地图已就绪。" : "已抵达，但地图未就绪，请重新进入或重连。";
-            Refresh();
-        }
-#endif
 
         /// <summary>
         /// 服务端提示到达时，如果有传送请求在途，判断这次行程是不是没成，没成就立刻收场。
@@ -830,7 +793,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                         map.SceneConfigId == 19002 ? "清溪双桥贯通望星阁圆台、西岸商街月洞门、西北山门与东南作坊院，春节与中秋双景自在游历。" :
                         map.SceneConfigId == 19003 ? "弯渠木石双桥贯通东侧主院与西南药圃小院，春节与中秋双景自在游历。" :
                         map.SceneConfigId == 23007 ? "海湾木栈码头与沙滩连三层山坡石阶，贯通西岸盘道、南北渔舍院坪与东坡村巷，春节与中秋双景自在游历。" :
-                        map.CanTravelOnline ? "选择景色，沿石路自在游历。" : "景色已收录，此地图尚未开放传送。",
+                        "选择景色，沿石路自在游历。",
                     DayResourcePath = map.ForAppearance("normal")?.TexturePath,
                     FestivalResourcePath = map.ForAppearance("spring")?.TexturePath,
                     FestivalName = "春节", DefaultAppearance = map.Appearance,
@@ -855,20 +818,6 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                 for (int i = 0; i < all.Count; ++i)
                 {
                     if (all[i] != null && all[i].Available && all[i].OnlineAvailable) result.Add(all[i]);
-                }
-            }
-            return result.ToArray();
-        }
-
-        /// <summary>筛选仅收录预览/节庆景色、尚未开放联机传送的目的地（供「览景」页签绑定）。</summary>
-        public static CityTravelDestination[] FilterGalleryDestinations(IReadOnlyList<CityTravelDestination> all)
-        {
-            var result = new List<CityTravelDestination>();
-            if (all != null)
-            {
-                for (int i = 0; i < all.Count; ++i)
-                {
-                    if (all[i] != null && all[i].Available && !all[i].OnlineAvailable) result.Add(all[i]);
                 }
             }
             return result.ToArray();

@@ -29,7 +29,6 @@ namespace MmorpgClient.World.Tianyong
         private TianyongPlayerController _playerController;
         private CurrentMapDefinition _deliveredDefinition;
         private string _deliveryStatus = string.Empty;
-        private static readonly uint[] DeliveredPreviewMapIds = { 21003, 28007, 35004 };
 
         public TianyongMapInstance Map => _map;
         public GameObject Player => _playerController != null ? _playerController.gameObject : null;
@@ -117,8 +116,8 @@ namespace MmorpgClient.World.Tianyong
             var label = _playerLabel;
             try
             {
-                bool allowed = lockDeliveredMap ? mapId == deliveredMapId : System.Array.IndexOf(DeliveredPreviewMapIds, mapId) >= 0;
-                if (!allowed)
+                bool allowed = !lockDeliveredMap || mapId == deliveredMapId;
+                if (!allowed || mapId == 0)
                     throw new System.InvalidOperationException("所选地图不在本场景的预览范围内。");
                 var installed = CurrentMapCatalog.Find(mapId);
                 var selected = installed?.ForAppearance(appearance ?? installed.Appearance);
@@ -310,8 +309,7 @@ namespace MmorpgClient.World.Tianyong
             if (!showHelp) return;
             if (deliveredMapId != 0)
             {
-                if (lockDeliveredMap) DrawSingleMapControls();
-                else DrawDeliveredMapControls();
+                DrawSingleMapControls();
                 return;
             }
             GUI.Box(new Rect(16f, 16f, 400f, 142f),
@@ -327,28 +325,6 @@ namespace MmorpgClient.World.Tianyong
             GUI.Label(new Rect(30, 106, 406, 30), _deliveryStatus);
         }
 
-        private void DrawDeliveredMapControls()
-        {
-            GUI.Box(new Rect(16, 16, 560, 300), "节庆地图离线预览");
-            GUI.Label(new Rect(30, 43, 532, 24), "WASD / 鼠标左键移动，滚轮缩放，F5 切换角色");
-            for (int i = 0; i < DeliveredPreviewMapIds.Length; i++)
-            {
-                uint id = DeliveredPreviewMapIds[i];
-                var map = CurrentMapCatalog.Find(id);
-                GUI.enabled = map != null;
-                if (GUI.Button(new Rect(30 + i * 178, 74, 170, 32), map?.Name ?? id.ToString()))
-                    SelectDeliveredMap(id);
-            }
-            GUI.enabled = true;
-            DrawDeliveredAppearanceButtons(116);
-            GUI.Label(new Rect(30, 154, 532, 24), "视觉预览（仅看图，未接入导航或联机传送）");
-            if (GUI.Button(new Rect(30, 180, 170, 32), "打开美术预览")) OpenVisualPreview(26000, "mid-autumn");
-            if (GUI.Button(new Rect(208, 180, 190, 32), "端游原图预览 (36图)")) OpenPcOriginalPreview("05000");
-            if (GUI.Button(new Rect(406, 180, 156, 32), "桂灯集双节预览"))
-                OpenPcOriginalPreview("original:guideng-market", PcOriginalMapContract.OriginalPreviewCatalogResourcePath);
-            GUI.Label(new Rect(30, 245, 532, 50), _deliveryStatus);
-        }
-
         private void DrawDeliveredAppearanceButtons(float y)
         {
             var installed = CurrentMapCatalog.Find(deliveredMapId);
@@ -362,38 +338,6 @@ namespace MmorpgClient.World.Tianyong
                     SelectDeliveredMap(deliveredMapId, appearance);
             }
             GUI.enabled = wasEnabled;
-        }
-
-        private void OpenVisualPreview(uint id, string appearance)
-        {
-#if UNITY_EDITOR || DEVELOPMENT_BUILD
-            try { FestivalMapVisualPreview.Open(this, id, appearance); }
-            catch (System.Exception error)
-            {
-                _deliveryStatus = "视觉预览无法打开：" + error.Message;
-                Debug.LogError("[FestivalVisualPreview] " + _deliveryStatus);
-            }
-#else
-            _deliveryStatus = "视觉预览仅在开发版可用。";
-#endif
-        }
-
-        private void OpenPcOriginalPreview(string mapId, string catalogPath = null)
-        {
-#if UNITY_EDITOR || DEVELOPMENT_BUILD
-            try
-            {
-                if (string.IsNullOrEmpty(catalogPath)) PcOriginalMapPreviewViewer.Open(this, mapId);
-                else PcOriginalMapPreviewViewer.Open(this, mapId, catalogPath);
-            }
-            catch (System.Exception error)
-            {
-                _deliveryStatus = "静态地图预览无法打开：" + error.Message;
-                Debug.LogError("[PcOriginalMapPreview] " + _deliveryStatus);
-            }
-#else
-            _deliveryStatus = "静态地图预览仅在开发版可用。";
-#endif
         }
 
         private void OnDestroy()

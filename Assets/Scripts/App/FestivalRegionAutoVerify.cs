@@ -106,7 +106,6 @@ namespace MmorpgClient.App
         private float _timeout = 300f;
         private int _sceneNotifications;
         private string _exception;
-        private bool _localFestival;
         private bool _localYuexiBay;
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
@@ -114,7 +113,7 @@ namespace MmorpgClient.App
         {
             var args = Environment.GetCommandLineArgs();
             if (!HasArgument(args, "-currentMapVerify") && !HasArgument(args, "-festivalMapVerify") &&
-                !HasArgument(args, "-festivalMapLocalVerify") && !HasArgument(args, YuexiBayVerifyArgument)) return;
+                !HasArgument(args, YuexiBayVerifyArgument)) return;
             if (FindAnyObjectByType<FestivalRegionAutoVerify>() != null) return;
             var go = new GameObject("[CurrentMapVerify]");
             DontDestroyOnLoad(go);
@@ -125,7 +124,6 @@ namespace MmorpgClient.App
         {
             var args = Environment.GetCommandLineArgs();
             _localYuexiBay = HasArgument(args, YuexiBayVerifyArgument);
-            _localFestival = !_localYuexiBay && HasArgument(args, "-festivalMapLocalVerify");
             _output = ArgumentValue(args, "-currentMapVerifyOut") ?? ArgumentValue(args, "-festivalMapVerifyOut")
                 ?? Path.GetFullPath("current-map-verification");
             _quit = !HasArgument(args, "-currentMapVerifyNoQuit") && !HasArgument(args, "-festivalMapVerifyNoQuit");
@@ -138,14 +136,6 @@ namespace MmorpgClient.App
             Application.logMessageReceived += HandleLog;
             Directory.CreateDirectory(_output);
             SaveReport();
-            if (_localFestival && (!(Application.isEditor || Debug.isDebugBuild) ||
-                !FestivalMapLocalTestPolicy.IsRequested(args)))
-            { Finish(false, "9 图联调验收需要 Development Build 及显式 -festivalMapLocalTest。"); return; }
-            if (_localFestival)
-            {
-                _report.scope = "local-festival-nine-maps-fifteen-appearances";
-                _report.remainingChecks = "合法移动先记录客户端行走与零纠偏；须逐图核对越界137裁决与发送前脚底的距离及authoritativeLegalEndpointConfirmed，不能仅凭整体PASS认定合法移动已获权威接受；网络越界反例可能同时命中距离/速度限制，不能单独证明精确mask校验；未覆盖缺坏导航、跨区、超时故障注入或重连；10000画面接缝待修。";
-            }
             if (_localYuexiBay)
             {
                 _report.scope = "yuexi-bay-paired-loopback";
@@ -194,28 +184,19 @@ namespace MmorpgClient.App
                 yield break;
             }
 
-            foreach (uint sceneConfigId in _localFestival ? LocalFestivalVerificationRoute(_game.CurrentSceneConfigId) : VerificationRoute(_game.CurrentSceneConfigId))
+            foreach (uint sceneConfigId in VerificationRoute(_game.CurrentSceneConfigId))
             {
                 if (_done) yield break;
                 yield return Visit(sceneConfigId);
                 if (_done) yield break;
-                if (_localFestival && CurrentMapCatalog.Find(sceneConfigId).IsModern)
-                {
-                    var current = CurrentMapCatalog.Find(sceneConfigId);
-                    foreach (string appearance in new[] { "spring", "mid-autumn" })
-                        if (appearance != current.Appearance && current.ForAppearance(appearance) != null)
-                            yield return VerifyAppearance(current, appearance);
-                }
             }
 
-            int expectedRecords = _localFestival ? 16 : 3;
+            const int expectedRecords = 3;
             if (_report.scenes.Count != expectedRecords || _report.screenshots != expectedRecords)
             { Finish(false, "场景或截图数量不完整。"); yield break; }
             foreach (var scene in _report.scenes)
                 if (!scene.passed) { Finish(false, "存在未通过的场景记录。"); yield break; }
-            Finish(true, _localFestival
-                ? "9 图真实同区入场、客户端行走与零纠偏、网络越界拒绝、15 外观及返城检查通过；权威合法移动接受与正式解锁仍待验收。"
-                : "三张当前地图真实传送、原图加载、导航一致性、移动及返城验收通过。");
+            Finish(true, "三张当前地图真实传送、原图加载、导航一致性、移动及返城验收通过。");
         }
 
 #if UNITY_EDITOR || DEVELOPMENT_BUILD
@@ -416,21 +397,6 @@ namespace MmorpgClient.App
         }
 #endif
 
-        public static uint[] LocalFestivalVerificationRoute(uint currentScene)
-        {
-            var route = new List<uint>();
-            bool startsOnFestival = false;
-            foreach (string id in FestivalMapLocalTestPolicy.MapIds)
-            {
-                uint scene = uint.Parse(id, CultureInfo.InvariantCulture);
-                if (scene == currentScene) startsOnFestival = true;
-                else route.Add(scene);
-            }
-            if (startsOnFestival) route.Add(currentScene);
-            route.Add(1u);
-            return route.ToArray();
-        }
-
         public static uint[] VerificationRoute(uint currentScene)
         {
             // Same-scene travel deliberately sends no scene notification. Visit the
@@ -449,7 +415,7 @@ namespace MmorpgClient.App
             ResetController();
             var evidence = new SceneEvidence { sceneConfigId = sceneConfigId };
             _report.scenes.Add(evidence);
-            var region = _localFestival ? CurrentMapCatalog.Find(sceneConfigId) : CurrentMapCatalog.FindForOnline(sceneConfigId);
+            var region = CurrentMapCatalog.FindForOnline(sceneConfigId);
             if (region == null) { Finish(false, "目标场景没有当前地图交付。"); yield break; }
             evidence.mapKey = region.Key;
             evidence.appearance = region.Appearance;
@@ -457,20 +423,8 @@ namespace MmorpgClient.App
             var expectedSpawn = region.Spawn;
             evidence.expectedSpawn = Coordinates(expectedSpawn);
             int notificationStart = _sceneNotifications;
-            if (_localFestival && region.IsModern)
-            {
-#if UNITY_EDITOR || DEVELOPMENT_BUILD
-                if (!CityTravelUiRoot.Instance.RequestLocalFestivalTravel(sceneConfigId, region.Appearance))
-                { Finish(false, "本机节庆联调门禁拒绝请求。"); yield break; }
-#else
-                Finish(false, "非开发构建不允许节庆联调。"); yield break;
-#endif
-            }
-            else
-            {
-                CityTravelUiRoot.Instance.Toggle();
-                CityTravelUiRoot.Instance.RequestTravel(sceneConfigId, "normal");
-            }
+            CityTravelUiRoot.Instance.Toggle();
+            CityTravelUiRoot.Instance.RequestTravel(sceneConfigId, "normal");
             float deadline = Time.realtimeSinceStartup + 80f;
             while (!_done && Time.realtimeSinceStartup < deadline)
             {
@@ -510,18 +464,18 @@ namespace MmorpgClient.App
             int acksStart = _game.MoveAckCount;
             int reconcilesStart = _game.MoveReconcileCount;
             var wasdStart = _controller.FeetPosition;
-            if (!FindStraightDirection(nav, wasdStart, out var direction, _localFestival ? 4f : 8f))
+            if (!FindStraightDirection(nav, wasdStart, out var direction, 8f))
             { Finish(false, "出生点附近找不到本轮要求的合法直路。"); yield break; }
             _controller.SetDebugDirection(direction);
-            yield return new WaitForSecondsRealtime(_localFestival ? .2f : .6f);
+            yield return new WaitForSecondsRealtime(.6f);
             if (!ControllerValid()) yield break;
             _controller.SetDebugDirection(Vector3.zero);
             yield return new WaitForSecondsRealtime(.6f);
             if (!ControllerValid()) yield break;
             evidence.wasdDistance = Distance(wasdStart, _controller.FeetPosition);
-            if (evidence.wasdDistance < (_localFestival ? .5f : 2f) || !nav.IsWalkable(_controller.FeetPosition))
+            if (evidence.wasdDistance < 2f || !nav.IsWalkable(_controller.FeetPosition))
             { Finish(false, "合法方向的 WASD 移动未生效或越出道路。"); yield break; }
-            if (!FindPathTarget(nav, _controller.FeetPosition, out var target, _localFestival ? 2f : 8f))
+            if (!FindPathTarget(nav, _controller.FeetPosition, out var target, 8f))
             { Finish(false, "找不到本轮要求距离的连通寻路目标。"); yield break; }
             evidence.pathTarget = Coordinates(target);
             if (!_controller.ClickAt(target))
@@ -546,11 +500,6 @@ namespace MmorpgClient.App
             // 此处只证明客户端行走且没有被回拉，权威接受需另取服务端/旁观者位置证据。
             if (evidence.pathError > 1.5f || !nav.IsWalkable(_controller.FeetPosition) || evidence.movementReconciles != 0)
             { Finish(false, "合法道路寻路未抵达或出现服务端回拉。"); yield break; }
-            if (_localFestival && region.IsModern)
-            {
-                yield return VerifyNetworkBoundsRejection(region, evidence);
-                if (_done) yield break;
-            }
             evidence.dayScreenshot = "scene-" + sceneConfigId + "-" + region.Appearance + ".png";
             yield return WaitForTiles(region);
             if (_done) yield break;
@@ -565,119 +514,9 @@ namespace MmorpgClient.App
             SaveReport();
         }
 
-        /// <summary>固定有限的有效范围外点；此网络反例也可能触发距离/速度限制，不单独归因导航。</summary>
-        public static Vector3 NetworkBoundsProbePoint(CurrentMapDefinition region)
-        {
-            var bounds = region.EffectiveWorldRect;
-            return new Vector3(bounds.xMax + 4f, 0f, bounds.center.y);
-        }
-
-        private IEnumerator VerifyNetworkBoundsRejection(CurrentMapDefinition region, SceneEvidence evidence)
-        {
-            if (!FestivalMapLocalTestPolicy.CanConnect(Application.isEditor || Debug.isDebugBuild,
-                FestivalMapLocalTestPolicy.IsRequested(Environment.GetCommandLineArgs()), _game.GatewayBaseUrl, _game.AssignedGate) ||
-                !FestivalMapLocalTestPolicy.IsDeliveredTarget(region, region.Appearance) || !ControllerValid())
-            { Finish(false, "网络越界反例不满足本机开发门禁。"); yield break; }
-            if (_controller.IsMoving || _game.IsMoving)
-            { Finish(false, "网络越界反例开始前角色尚未停止。"); yield break; }
-            var rejectedPoint = NetworkBoundsProbePoint(region);
-            if (!FinitePoint(rejectedPoint) || region.IsWalkable(rejectedPoint))
-            { Finish(false, "网络越界反例不是有限且已确认不可走的位置。"); yield break; }
-            SetPhase("network_bounds_" + region.SceneConfigId);
-            uint expectedSequence = 0;
-            bool received = false;
-            Vector3 serverPosition = default;
-            object gateIdentity = _game.GateConnectionIdentity;
-            ulong instance = _game.CurrentSceneId;
-            int before = _game.MoveAckCount;
-            float started = Time.realtimeSinceStartup;
-            Vector3 clientBefore = _controller.FeetPosition;
-            evidence.illegalMoveClientBefore = Coordinates(clientBefore);
-            Action<uint, Vector3> observe = (sequence, position) =>
-            {
-                if (sequence != expectedSequence) return;
-                received = true;
-                serverPosition = position;
-            };
-            _game.OnMoveAcknowledged += observe;
-            try
-            {
-                // 仅发送现有MoveStop；不改本地transform。收包由下一帧正式网络Poll派发。
-                _game.SendMoveStop(rejectedPoint, _controller.transform.eulerAngles);
-                expectedSequence = _game.LastMoveInputSequence;
-                evidence.illegalMoveInputSequence = expectedSequence;
-                evidence.illegalMoveReported = Coordinates(rejectedPoint);
-                while (!_done && !received && Time.realtimeSinceStartup - started < 5f) yield return null;
-                if (_done) yield break;
-                evidence.illegalMoveElapsedSeconds = Time.realtimeSinceStartup - started;
-                evidence.illegalMoveAckCount = _game.MoveAckCount - before;
-                if (!received)
-                { Finish(false, "网络越界报告5秒内没有收到匹配input_seq的137裁决。"); yield break; }
-                if (!ControllerValid()) yield break;
-                evidence.illegalMoveServerPosition = Coordinates(serverPosition);
-                evidence.illegalMoveClientPosition = Coordinates(_controller.FeetPosition);
-                evidence.illegalMoveServerFromClientBefore = Distance(serverPosition, clientBefore);
-                evidence.illegalMoveServerFromSpawn = Distance(serverPosition, region.Spawn);
-                evidence.illegalMoveRejected = ReferenceEquals(gateIdentity, _game.GateConnectionIdentity) &&
-                    instance == _game.CurrentSceneId && evidence.illegalMoveAckCount > 0 && FinitePoint(serverPosition) &&
-                    region.IsWalkable(serverPosition) && _controller.Navigation.IsWalkable(_controller.FeetPosition) &&
-                    Distance(serverPosition, _controller.FeetPosition) <= .25f;
-                // C++ strict mask拒绝整段越界输入并保留原位；Java trace可能合法推进到障碍前。
-                // 单独记录权威终点证据，避免给两个后端共用的拒绝测试增加错误硬阈值。
-                evidence.authoritativeLegalEndpointConfirmed = evidence.illegalMoveRejected &&
-                    evidence.illegalMoveServerFromClientBefore <= 1.5f;
-                Debug.Log($"{Prefix} NETWORK_BOUNDS scene={region.SceneConfigId} input_seq={expectedSequence} " +
-                    $"rejected={evidence.illegalMoveRejected} reported={rejectedPoint} authoritative={serverPosition} " +
-                    $"client_before={clientBefore} endpoint_error={evidence.illegalMoveServerFromClientBefore:F3} " +
-                    $"server_from_spawn={evidence.illegalMoveServerFromSpawn:F3} endpoint_confirmed={evidence.authoritativeLegalEndpointConfirmed} " +
-                    $"scope=out_of_bounds_may_also_hit_distance_or_speed_limit");
-                SaveReport();
-                if (!evidence.illegalMoveRejected)
-                    Finish(false, "网络越界裁决没有在同一连接/场景返回合法位置，或客户端未应用裁决。");
-            }
-            finally { _game.OnMoveAcknowledged -= observe; }
-        }
-
         private static bool FinitePoint(Vector3 value)
             => !float.IsNaN(value.x) && !float.IsInfinity(value.x) && !float.IsNaN(value.y) &&
                !float.IsInfinity(value.y) && !float.IsNaN(value.z) && !float.IsInfinity(value.z);
-
-        private IEnumerator VerifyAppearance(CurrentMapDefinition original, string appearance)
-        {
-#if UNITY_EDITOR || DEVELOPMENT_BUILD
-            ResetController();
-            if (!TryController(out _controller)) { Finish(false, "切景前控制器未就绪。"); yield break; }
-            var selected = original.ForAppearance(appearance);
-            ulong instance = _game.CurrentSceneId, entity = _game.World.LocalEntity;
-            var before = _controller.FeetPosition;
-            int notifications = _sceneNotifications;
-            if (!CityTravelUiRoot.Instance.RequestLocalFestivalTravel(original.SceneConfigId, appearance))
-            { Finish(false, "本机切景请求被拒绝。"); yield break; }
-            yield return WaitForTiles(selected);
-            if (_done) yield break;
-            if (!TryController(out _controller) || _game.CurrentSceneId != instance || _game.World.LocalEntity != entity ||
-                _sceneNotifications != notifications || Distance(before, _controller.FeetPosition) > .05f ||
-                !original.SharesNavigationWith(selected) || !MapReady(selected))
-            { Finish(false, "同图切景改变场景/实体/坐标/导航或贴图未就绪。"); yield break; }
-            var texture = selected.LoadTexture();
-            var evidence = new SceneEvidence
-            {
-                sceneConfigId = original.SceneConfigId, sceneInstanceId = instance.ToString(CultureInfo.InvariantCulture),
-                mapKey = original.Key, appearance = appearance, appearanceOnly = true,
-                resourcePath = selected.TexturePath, arrivedAt = Coordinates(_controller.FeetPosition),
-                nativeWidth = texture.width, nativeHeight = texture.height,
-                dayScreenshot = "scene-" + original.SceneConfigId + "-" + appearance + ".png"
-            };
-            _report.scenes.Add(evidence);
-            CaptureTileEvidence(evidence);
-            yield return Capture(evidence.dayScreenshot);
-            if (_done) yield break;
-            evidence.passed = true;
-            SaveReport();
-#else
-            Finish(false, "非开发构建不允许节庆切景联调。"); yield break;
-#endif
-        }
 
         public static Vector3 NavigationProbeCenter(TianyongNavigationGrid nav, int x, int z)
         {
@@ -834,8 +673,7 @@ namespace MmorpgClient.App
 
         private void HandleLog(string message, string trace, LogType type)
         {
-            if (!_done && (type == LogType.Exception ||
-                (_localFestival && type == LogType.Error && message.StartsWith("[CurrentMapTiles]", StringComparison.Ordinal))))
+            if (!_done && type == LogType.Exception)
                 _exception = message;
         }
 
@@ -864,7 +702,7 @@ namespace MmorpgClient.App
             if (_quit)
             {
 #if UNITY_EDITOR
-                if ((_localFestival || _localYuexiBay) && Application.isEditor)
+                if (_localYuexiBay && Application.isEditor)
                 { UnityEditor.EditorApplication.Exit(passed ? 0 : 1); return; }
 #endif
                 Application.Quit(passed ? 0 : 1);
@@ -876,7 +714,7 @@ namespace MmorpgClient.App
             _report.elapsedSeconds = Time.realtimeSinceStartup - _startTime;
             _report.sceneNotifications = _sceneNotifications;
             File.WriteAllText(Path.Combine(_output, _localYuexiBay ? "yuexi-bay-network-verification.json" :
-                _localFestival ? "festival-local-verification.json" : "current-map-verification.json"), JsonUtility.ToJson(_report, true));
+                "current-map-verification.json"), JsonUtility.ToJson(_report, true));
         }
 
         private void OnDestroy()

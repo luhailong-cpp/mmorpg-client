@@ -25,6 +25,7 @@
     <Compile Include="../../../Assets/Scripts/World/CurrentMaps/CurrentMapTilesManifest.cs" Link="CurrentMapTilesManifest.cs" />
     <Compile Include="../../../Assets/Scripts/World/CurrentMaps/CurrentMapCatalog.cs" Link="CurrentMapCatalog.cs" />
     <Compile Include="../../../Assets/Scripts/World/Tianyong/CityTileManifest.cs" Link="CityTileManifest.cs" />
+    <Compile Include="../../../Assets/Scripts/World/Tianyong/IMapNavigation.cs" Link="IMapNavigation.cs" />
     <Compile Include="../../../Assets/Scripts/World/Tianyong/TianyongNavigationGrid.cs" Link="TianyongNavigationGrid.cs" />
     <Compile Include="../../../Assets/Scripts/World/Tianyong/TianyongMapDefinition.cs" Link="TianyongMapDefinition.cs" />
   </ItemGroup>

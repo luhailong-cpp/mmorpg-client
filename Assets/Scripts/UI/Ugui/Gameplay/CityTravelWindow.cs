@@ -63,7 +63,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
         private readonly AspectRatioFitter _previewAspect;
         private readonly TMP_Text _name, _description, _current, _status, _appearanceHint, _travelLabel;
         private readonly Button _day, _festivalButton, _travel, _zoneButton;
-        private readonly Button _onlineTab, _galleryTab;
+        private readonly Button _onlineTab;
         private readonly TMP_Text _festivalLabel, _zoneLabel;
         private readonly List<Button> _appearanceButtons = new();
         private static readonly string[] AppearanceIds = { "normal", "spring", "lantern", "mid-autumn" };
@@ -75,11 +75,10 @@ namespace MmorpgClient.UI.Ugui.Gameplay
         private readonly Dictionary<CityTravelDestination, Button> _destinationButtons = new();
         private IReadOnlyList<CityTravelDestination> _destinations;
         private IReadOnlyList<CityTravelDestination> _onlineDestinations = Array.Empty<CityTravelDestination>();
-        private IReadOnlyList<CityTravelDestination> _galleryDestinations = Array.Empty<CityTravelDestination>();
         private CityTravelDestination _selected;
         private WorldMapOverviewSnapshot _overview;
         private uint _currentScene;
-        private bool _festival, _busy, _showGallery;
+        private bool _festival, _busy;
 
         public CityTravelWindow(UnityEngine.Transform parent)
         {
@@ -102,9 +101,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             WorldMapImage("TravelOptionsPaper", _travelPanel, 0, 0, 1400, 330,
                 "world_map_paper_panel").raycastTarget = true;
             _onlineTab = WorldMapButton("WorldMapTravelTab", "游历", _travelPanel, 32, 12, 190, 54,
-                "drawer_tab_active", Cream, 29, () => SelectDestinationPage(false));
-            _galleryTab = WorldMapButton("WorldMapGalleryTab", "览景", _travelPanel, 232, 12, 190, 54,
-                "drawer_tab_normal", Ink, 29, () => SelectDestinationPage(true));
+                "drawer_tab_active", Cream, 29, () => { });
             var dismiss = FidelityButton(_travelPanel, "收起", 1215, 14, 154, 50,
                 () => _travelPanel.gameObject.SetActive(false), 24);
             dismiss.name = "CloseCityTravelOptions";
@@ -165,7 +162,6 @@ namespace MmorpgClient.UI.Ugui.Gameplay
         {
             _destinations = destinations;
             _onlineDestinations = CityTravelUiRoot.FilterOnlineDestinations(destinations);
-            _galleryDestinations = CityTravelUiRoot.FilterGalleryDestinations(destinations);
             _destinationButtons.Clear();
             Clear(_destinationContent);
             if (destinations != null)
@@ -181,7 +177,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             }
 
             _selected = null;
-            ReflowDestinationButtons(false);
+            ReflowDestinationButtons();
             if (_onlineDestinations.Count > 0) Select(_onlineDestinations[0]);
             else Refresh();
         }
@@ -226,7 +222,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             SetState(currentScene, currentAppearance, _busy, "");
             if (!_busy)
             {
-                ReflowDestinationButtons(false);
+                ReflowDestinationButtons();
                 var destination = FindDestination(_onlineDestinations, currentScene);
                 if (destination != null) Select(destination);
                 else if (_onlineDestinations.Count > 0) Select(_onlineDestinations[0]);
@@ -259,8 +255,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
 
         private void Select(CityTravelDestination destination)
         {
-            if (_busy || destination == null || !destination.Available) return;
-            if (_showGallery == destination.OnlineAvailable) ReflowDestinationButtons(!destination.OnlineAvailable);
+            if (_busy || destination == null || !destination.Available || !destination.OnlineAvailable) return;
             _selected = destination;
             _appearance = destination.SceneConfigId == _currentScene && destination.TexturePath(_currentAppearance) != null
                 ? _currentAppearance : destination.DefaultAppearance;
@@ -284,15 +279,14 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             RefreshTideBanner(_overviewAgeSeconds);
             RefreshWorldMapPins();
             _onlineTab.interactable = !_busy;
-            _galleryTab.interactable = !_busy;
             foreach (var entry in _destinationButtons)
             {
                 SetTab(entry.Value, entry.Key == _selected);
-                entry.Value.interactable = !_busy && entry.Key.Available;
+                entry.Value.interactable = !_busy && entry.Key.Available && entry.Key.OnlineAvailable;
             }
             if (_selected == null)
             {
-                _name.text = _showGallery ? "暂无可览景色" : "暂无开放地图";
+                _name.text = "暂无开放地图";
                 _description.text = "";
                 _appearanceHint.text = "";
                 _preview.texture = null;
@@ -300,7 +294,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                 foreach (var button in _appearanceButtons) button.gameObject.SetActive(false);
                 _zoneButton.gameObject.SetActive(false);
                 _travel.interactable = false;
-                _travelLabel.text = "尚未开放传送";
+                _travelLabel.text = "暂未开放";
                 return;
             }
 
@@ -338,13 +332,13 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             _zoneButton.gameObject.SetActive(_selected.OnlineAvailable && _zones != null && _zones.Count > 0);
             string overviewHint = _selected.OnlineAvailable && !crossZone
                 ? WorldMapOverviewModels.FormatDestinationHint(_overview, _selected.SceneConfigId) : "";
-            string baseHint = !_selected.OnlineAvailable ? "景色已收录；此地图尚未开放传送。" : crossZone
+            string baseHint = crossZone
                 ? "将前往其他区服，途中会重新连接，请稍候片刻。"
                 : _selected.HasFestival
                     ? sameScene ? "更换此地景色，继续在原处游历。" : "选好景色，启程前往这片山海。"
                     : "沿着石路自在游历。";
             _appearanceHint.text = string.IsNullOrEmpty(overviewHint) ? baseHint : overviewHint;
-            _travelLabel.text = !_selected.OnlineAvailable ? "尚未开放传送" : _busy ? "正在传送…"
+            _travelLabel.text = _busy ? "正在传送…"
                 : crossZone ? "前往" + zone.Name + " · " + selectedName
                 : sameScene ? (_selected.HasFestival ? "应用景色" : "已在此地") : "前往" + selectedName;
             _travel.interactable = !_busy && _selected.Available && _selected.OnlineAvailable &&

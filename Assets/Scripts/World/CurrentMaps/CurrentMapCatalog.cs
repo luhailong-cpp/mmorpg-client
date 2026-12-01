@@ -42,15 +42,12 @@ namespace MmorpgClient.World.CurrentMaps
 
         public static CurrentMapDefinition Find(string key)
         {
-            if (key == "26000-mid-autumn") return AuthoredMapRegistry.Find(26000);
-            if (key == "26008-spring") return AuthoredMapRegistry.Find(26008);
             foreach (var map in All) if (string.Equals(map.Key, key, StringComparison.Ordinal)) return map;
             return null;
         }
 
         public static CurrentMapDefinition Find(uint sceneConfigId)
         {
-            if (sceneConfigId == 26000 || sceneConfigId == 26008) return AuthoredMapRegistry.Find(sceneConfigId);
             foreach (var map in All) if (map.SceneConfigId == sceneConfigId) return map;
             return null;
         }
@@ -74,54 +71,42 @@ namespace MmorpgClient.World.CurrentMaps
         private CurrentMapData _data;
         private readonly MapDeliveryRegistration _delivery;
         private readonly MapAppearanceDelivery _appearance;
-        private readonly AuthoredFestivalAssets.Map _authored;
         internal CurrentMapDefinition(MapDeliveryRegistration delivery, string appearance)
         {
             _delivery = delivery ?? throw new ArgumentNullException(nameof(delivery));
             _appearance = delivery.Find(appearance) ?? throw new InvalidOperationException("未交付的地图外观：" + appearance);
             Key = delivery.key; Name = delivery.name; SceneConfigId = delivery.sceneId;
         }
-        internal CurrentMapDefinition(AuthoredFestivalAssets.Map authored)
-        {
-            _authored = authored ?? throw new ArgumentNullException(nameof(authored));
-            authored.Validate();
-            Key = authored.mapKey; Name = authored.mapKey; SceneConfigId = authored.sceneConfigId;
-        }
         public string Key { get; }
         public string Name { get; }
         public uint SceneConfigId { get; }
-        public string AssetKey => _delivery?.AssetKey ?? Key;
-        public uint AssetSceneConfigId => _delivery?.AssetSceneId ?? SceneConfigId;
-        public bool IsModern => _delivery != null;
-        internal bool IsYuexiBay => IsModern && SceneConfigId == 3 && Key == "village" &&
+        public string AssetKey => _delivery.AssetKey;
+        public uint AssetSceneConfigId => _delivery.AssetSceneId;
+        public bool IsModern => true;
+        internal bool IsYuexiBay => SceneConfigId == 3 && Key == "village" &&
             (Revision == "yuexi-hd8x-20261128-v001" || Revision == "yuexi-bay-20261115");
-        public bool IsAuthoredFlat => _authored != null;
-        internal AuthoredFestivalAssets.Map Authored => _authored;
-        public bool CanTravelOnline => _authored == null && _delivery != null && !_delivery.clientOnly;
-        public string Appearance => _authored?.appearance ?? _appearance.id;
-        public string Revision => _authored != null ? "authored20261112" : _delivery.revision;
-        public string ResourceFolder => _authored?.textureResourceRoot ?? _appearance.resourceRoot;
-        public string ContentIdentity => Key + ":" + Revision + ":" + Appearance + ":" + (_authored?.authoringGeometryHash ?? _appearance.layoutSha256);
+        public bool CanTravelOnline => !_delivery.clientOnly;
+        public string Appearance => _appearance.id;
+        public string Revision => _delivery.revision;
+        public string ResourceFolder => _appearance.resourceRoot;
+        public string ContentIdentity => Key + ":" + Revision + ":" + Appearance + ":" + _appearance.layoutSha256;
         public string TexturePath => ResourceFolder + "layout";
         public string SourcePath => ResourceFolder + "source";
         public string MaskPath => ResourceFolder + "walkmask";
-        public Vector3 Spawn => _authored != null ? _authored.spawn : Data.Spawn;
-        public Rect WorldRect => _authored != null ? _authored.worldRect : Data.WorldRect;
-        public Rect EffectiveWorldRect => _authored != null ? _authored.worldRect : Data.EffectiveWorldRect;
+        public Vector3 Spawn => Data.Spawn;
+        public Rect WorldRect => Data.WorldRect;
+        public Rect EffectiveWorldRect => Data.EffectiveWorldRect;
         public Rect NavigationWorldRect => WorldRect;
         public bool IsWalkable(Vector3 world) => Data.IsWalkable(world);
         public TianyongNavigationGrid CreateNavigation()
             => new(Data.CellSize, IsWalkable, NavigationWorldRect, EffectiveWorldRect);
 
         public CurrentMapDefinition ForAppearance(string appearance)
-            => _authored != null ? appearance == Appearance ? this : null :
-                !MapDeliveryContract.IsAppearance(appearance) ? null :
+            => !MapDeliveryContract.IsAppearance(appearance) ? null :
                 _delivery.Find(appearance) == null ? null : new CurrentMapDefinition(_delivery, appearance);
 
         public bool SharesNavigationWith(CurrentMapDefinition other)
-            => other != null && (_authored != null || other._authored != null
-                ? _authored != null && other._authored != null && ContentIdentity == other.ContentIdentity
-                : Data.SharesNavigationWith(other.Data));
+            => other != null && Data.SharesNavigationWith(other.Data);
 
         public Texture2D LoadTexture()
         {

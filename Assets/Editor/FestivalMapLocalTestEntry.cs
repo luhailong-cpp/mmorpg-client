@@ -16,7 +16,7 @@ namespace MmorpgClient.Editor
             var arguments = Environment.GetCommandLineArgs();
             bool verifyYuexi = Array.Exists(arguments, arg => string.Equals(arg,
                 FestivalRegionAutoVerify.YuexiBayVerifyArgument, StringComparison.OrdinalIgnoreCase));
-            if (!FestivalMapLocalTestPolicy.IsRequested(arguments) && !verifyYuexi)
+            if (!verifyYuexi)
                 throw new InvalidOperationException("请通过显式联调参数打开正式 Bootstrap。");
             if (EditorApplication.isPlayingOrWillChangePlaymode) return;
             for (int i = 0; i < UnityEngine.SceneManagement.SceneManager.sceneCount; i++)
@@ -26,8 +26,7 @@ namespace MmorpgClient.Editor
             EditorApplication.ExecuteMenuItem("Window/General/Game");
             EditorApplication.delayCall += () =>
             {
-                Debug.Log(verifyYuexi ? "[FestivalMapLocalTest] 进入月汐湾联机验收。" :
-                    "[FestivalMapLocalTest] 进入正式 Bootstrap Play，左上面板可切换现有九图及已交付外观。");
+                Debug.Log("[FestivalMapLocalTest] 进入月汐湾联机验收。");
                 EditorApplication.EnterPlaymode();
             };
         }

@@ -68,15 +68,18 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
             var stream = root.AddComponent<CurrentMapTileStreaming>();
             try
             {
-                stream.Configure(CurrentMapCatalog.Find("map01001").ForAppearance("spring"));
-                Assert.That(stream.Manifest.tiles.Length, Is.EqualTo(2));
-                Invoke(stream, "SelectTiles", stream.Manifest.WorldRect, Time.unscaledTime);
+                stream.Configure(CurrentMapCatalog.Find("yunyin-estate").ForAppearance("spring"));
+                Assert.That(stream.Manifest.tiles.Length, Is.EqualTo(8));
+                var t1 = stream.Manifest.TileWorldRect(1, 1);
+                var t2 = stream.Manifest.TileWorldRect(1, 2);
+                var view = Rect.MinMaxRect(t1.xMin + 1f, t1.yMin + 1f, t2.xMax - 1f, t2.yMax - 1f);
+                Invoke(stream, "SelectTiles", view, Time.unscaledTime);
                 Assert.That(stream.VisibleTileCount, Is.EqualTo(2));
                 Assert.That(stream.LoadedVisibleTilePaths, Is.Empty, "底图与manifest存在不能冒充运行块已加载。");
                 float deadline = Time.realtimeSinceStartup + 15f;
                 while (stream.LoadedVisibleTilePaths.Length < 2 && Time.realtimeSinceStartup < deadline)
                 {
-                    Invoke(stream, "TickView", stream.Manifest.WorldRect, Time.unscaledTime);
+                    Invoke(stream, "TickView", view, Time.unscaledTime);
                     yield return null;
                 }
                 Assert.That(stream.LoadedVisibleTilePaths.Length, Is.EqualTo(2));

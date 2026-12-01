@@ -8,15 +8,9 @@ namespace MmorpgClient.World.CurrentMaps
     /// <summary>本机联调的独立门禁，不修改正式交付的 clientOnly 或 CanTravelOnline。</summary>
     public static class FestivalMapLocalTestPolicy
     {
-        public const string Argument = "-festivalMapLocalTest";
         public const string YuexiBayArgument = "-yuexiBayLocalTest";
         private const string YuexiBayGatewayPortArgument = "-yuexiBayGatewayPort";
         private const string YuexiBayGatePortArgument = "-yuexiBayGatePort";
-        public static readonly IReadOnlyList<string> MapIds = Array.AsReadOnly(new[]
-            { "01001", "01002", "05008", "10000", "19004", "21003", "23006", "28007", "35004" });
-
-        public static bool IsRequested(IReadOnlyList<string> arguments)
-            => HasArgument(arguments, Argument);
 
         private static bool HasArgument(IReadOnlyList<string> arguments, string expected)
         {
@@ -54,11 +48,8 @@ namespace MmorpgClient.World.CurrentMaps
 
         internal static bool CanUseLocalDelivery(CurrentMapDefinition definition, string appearance,
             bool developmentBuild, IReadOnlyList<string> arguments, string gateway, string assignedGate)
-        {
-            if (IsYuexiBayTarget(definition, appearance))
-                return CanUseYuexiBay(developmentBuild, arguments, gateway, assignedGate);
-            return IsDeliveredTarget(definition, appearance) && CanConnect(developmentBuild, IsRequested(arguments), gateway, assignedGate);
-        }
+            => IsYuexiBayTarget(definition, appearance) &&
+               CanUseYuexiBay(developmentBuild, arguments, gateway, assignedGate);
 
         private static bool TryReadIsolatedPort(IReadOnlyList<string> arguments, string option, out int port)
         {
@@ -72,16 +63,6 @@ namespace MmorpgClient.World.CurrentMaps
                 ++i;
             }
             return port != 0;
-        }
-
-        public static bool IsDeliveredTarget(CurrentMapDefinition definition, string appearance)
-        {
-            if (definition == null || !definition.IsModern || definition.CanTravelOnline ||
-                (appearance != "spring" && appearance != "mid-autumn") || definition.ForAppearance(appearance) == null)
-                return false;
-            foreach (string id in MapIds)
-                if (definition.Key == "map" + id && definition.SceneConfigId == uint.Parse(id)) return true;
-            return false;
         }
 
         private static bool IsLoopbackHost(string host)

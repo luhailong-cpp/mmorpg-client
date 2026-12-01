@@ -120,9 +120,6 @@ namespace MmorpgClient.World.Tianyong
         private CurrentMapDefinition FindForServerScene(uint sceneConfigId)
         {
             var installed = CurrentMapCatalog.Find(sceneConfigId);
-            if (installed != null && installed.IsAuthoredFlat &&
-                AuthoredFestivalLocalPolicy.CanUse(_client?.GatewayBaseUrl, _client?.AssignedGate))
-                return installed;
             if (installed != null && FestivalMapLocalTestPolicy.CanUseLocalDelivery(installed, installed.Appearance,
                     Application.isEditor || Debug.isDebugBuild, System.Environment.GetCommandLineArgs(),
                     _client?.GatewayBaseUrl, _client?.AssignedGate))
@@ -135,14 +132,6 @@ namespace MmorpgClient.World.Tianyong
             // The current first-enter packet may omit scene_conf_id. Only the
             // configured default map accepts that compatibility value.
             if (sceneConfigId == 0) sceneConfigId = SceneConfigId;
-            var installed = CurrentMapCatalog.Find(sceneConfigId);
-            if (installed != null && installed.IsAuthoredFlat &&
-                !AuthoredFestivalLocalPolicy.CanUse(_client?.GatewayBaseUrl, _client?.AssignedGate))
-            {
-                Debug.LogError("[CurrentMap] 手绘地图仅可连接指定本机开发服务器。");
-                UnloadMap();
-                return;
-            }
             var nextMapDefinition = FindForServerScene(sceneConfigId);
             if (nextMapDefinition == null)
             {

@@ -149,8 +149,6 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
                 Assert.That(runtime.Appearance, Is.EqualTo("spring"), "A fresh connection must reset to default appearance.");
                 Invoke(runtime, "EnterScene", 999u);
                 Assert.That(runtime.Map, Is.Null, "Unsupported scenes must never retain a different map's navigation.");
-                Invoke(runtime, "EnterScene", 21003u);
-                Assert.That(runtime.Map, Is.Null, "Client-only festival maps must not load on online EnterScene.");
             }
             finally
             {

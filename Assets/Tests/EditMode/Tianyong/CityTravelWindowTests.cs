@@ -92,11 +92,7 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
                 Assert.That(destination.OnlineAvailable, Is.True);
                 Assert.That(destination.DefaultAppearance, Is.EqualTo("spring"));
             }
-            var formal = destinations.Where(x => x.SceneConfigId == 21003 || x.SceneConfigId == 28007 || x.SceneConfigId == 35004).ToArray();
-            Assert.That(formal.Length, Is.EqualTo(3));
-            Assert.That(formal.All(x => x.Available && !x.OnlineAvailable && x.DefaultAppearance == "spring"), Is.True);
-            Assert.That(formal.Count(x => x.TexturePath("spring") != null) + formal.Count(x => x.TexturePath("mid-autumn") != null), Is.EqualTo(5));
-            Assert.That(formal.All(x => x.TexturePath("normal") == null && x.TexturePath("lantern") == null), Is.True);
+            Assert.That(destinations.All(x => x.OnlineAvailable), Is.True);
         }
 
         [Test]
@@ -143,53 +139,16 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
             Assert.That(destination.Name, Does.Contain("未开放"));
         }
 
-        [TestCase(21003u, "spring")]
-        [TestCase(21003u, "mid-autumn")]
-        [TestCase(28007u, "spring")]
-        [TestCase(35004u, "spring")]
-        [TestCase(35004u, "mid-autumn")]
-        public void ClientOnlyAppearance_IsPreviewableWithoutAnyOnlineTravelCallback(uint mapId, string appearance)
-        {
-            int calls = 0;
-            _window.TravelRequested += (_, __) => calls++;
-            _window.ZoneTravelRequested += (_, __, ___) => calls++;
-            _window.AppearanceTravelRequested += (_, __) => calls++;
-            _window.AppearanceZoneTravelRequested += (_, __, ___) => calls++;
-            _window.SetZones(new[] { new CityTravelZone { ZoneId = 2, Name = "其他区" } });
-            _window.Show(1, "normal");
-            Click("OpenCityTravelOptions");
-            Click("CityDestination_" + mapId);
-            ClickAppearance(appearance);
-            Assert.That(_window.SelectedSceneConfigId, Is.EqualTo(mapId));
-            Assert.That(_window.SelectedAppearance, Is.EqualTo(appearance));
-            Assert.That(_window.SelectedFestival, Is.True);
-            Assert.That(_window.TravelEnabled, Is.False);
-            Assert.That(FindButton("DayAppearance").gameObject.activeSelf, Is.False);
-            Assert.That(FindButton("TravelZoneCycle").gameObject.activeSelf, Is.False);
-            // Invoke disabled/hidden callbacks directly as well as checking the visual gate.
-            Click("TravelToSelectedCity");
-            Click("TravelZoneCycle");
-            Click("TravelToSelectedCity");
-            Assert.That(calls, Is.Zero);
-            var preview = _root.GetComponentsInChildren<RawImage>(true).Single(x => x.name == "SelectedMapPreview");
-            Assert.That(preview.texture, Is.Not.Null);
-            Assert.That(preview.color.a, Is.EqualTo(1f));
-            Assert.That(preview.transform.parent.GetComponent<RectTransform>().rect.width, Is.GreaterThan(0));
-            Assert.That(preview.transform.parent.GetComponent<RectTransform>().rect.height, Is.GreaterThan(0));
-            Assert.That(preview.GetComponent<AspectRatioFitter>().aspectRatio,
-                Is.EqualTo((float)preview.texture.width / preview.texture.height).Within(.00001f));
-        }
-
         [Test]
         public void PendingTravel_RejectsDirectAppearanceCallbacksAndDestinationChanges()
         {
             _window.Show(1, "normal");
-            Click("CityDestination_21003");
+            Click("CityDestination_2");
             ClickAppearance("mid-autumn");
             _window.SetState(1, "normal", true, "正在传送");
             ClickAppearance("spring");
-            Click("CityDestination_35004");
-            Assert.That(_window.SelectedSceneConfigId, Is.EqualTo(21003));
+            Click("CityDestination_5");
+            Assert.That(_window.SelectedSceneConfigId, Is.EqualTo(2));
             Assert.That(_window.SelectedAppearance, Is.EqualTo("mid-autumn"));
             Assert.That(FindAppearanceButton("mid-autumn").interactable, Is.False);
             Assert.That(_window.TravelEnabled, Is.False);
@@ -199,12 +158,12 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
         public void UndeliveredHolidayButton_CannotSelectAbsentAppearance()
         {
             _window.Show(1, "normal");
-            Click("CityDestination_28007");
+            Click("CityDestination_15000");
             var autumn = FindAppearanceButton("mid-autumn");
             Assert.That(autumn.gameObject.activeSelf, Is.False);
             autumn.onClick.Invoke();
             Assert.That(_window.SelectedAppearance, Is.EqualTo("spring"));
-            Assert.That(_window.TravelEnabled, Is.False);
+            Assert.That(_window.TravelEnabled, Is.True);
         }
 
         [Test]
@@ -337,19 +296,12 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
         }
 
         [Test]
-        public void DrawerTabs_ShowOnlyTheirOwnDestinationsAndGalleryCannotTravel()
+        public void TravelDrawer_ShowsOnlyOnlineDestinationsWithoutGalleryTab()
         {
             _window.Show(1, "normal");
             Click("OpenCityTravelOptions");
             var all = CityTravelUiRoot.CreateDestinations();
-            AssertVisibleDestinations(CityTravelUiRoot.FilterOnlineDestinations(all));
-
-            Click("WorldMapGalleryTab");
-            AssertVisibleDestinations(CityTravelUiRoot.FilterGalleryDestinations(all));
-            Assert.That(_window.TravelEnabled, Is.False);
-            Assert.That(FindButton("TravelZoneCycle").gameObject.activeInHierarchy, Is.False);
-
-            Click("WorldMapTravelTab");
+            Assert.That(_root.GetComponentsInChildren<Button>(true).Any(button => button.name == "WorldMapGalleryTab"), Is.False);
             AssertVisibleDestinations(CityTravelUiRoot.FilterOnlineDestinations(all));
             Assert.That(CityTravelUiRoot.FilterOnlineDestinations(all).Any(d => d.SceneConfigId == _window.SelectedSceneConfigId), Is.True);
         }

@@ -187,16 +187,14 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
             Assert.That(WorldMapOverviewModels.ShouldShowMapEntryTideBadge(snapshot, 5u, 0UL), Is.False);
             Assert.That(WorldMapOverviewModels.ShouldShowMapEntryTideBadge(resting, 1u, 0UL), Is.False);
 
-            // 游历 / 览景目的地分栏过滤不丢失正式图也不把 clientOnly 混入联机列表。
+            // 游历目的地过滤不丢失正式图也不把 clientOnly 混入联机列表。
             CurrentMapCatalog.ReloadDeliveries();
             try
             {
                 var all = CityTravelUiRoot.CreateDestinations();
                 var online = CityTravelUiRoot.FilterOnlineDestinations(all);
-                var gallery = CityTravelUiRoot.FilterGalleryDestinations(all);
                 Assert.That(online.Length, Is.GreaterThanOrEqualTo(3));
                 foreach (var d in online) Assert.That(d.OnlineAvailable && d.Available, Is.True);
-                foreach (var d in gallery) Assert.That(!d.OnlineAvailable && d.Available, Is.True);
             }
             finally
             {
