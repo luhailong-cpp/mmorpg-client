@@ -175,5 +175,38 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
             Assert.That(Acquire("run", "N", Manifest(Run).Replace(from, to), _ => { loads++; return Texture(); }), Is.Null);
             Assert.That(loads, Is.Zero);
         }
+
+        [Test]
+        public void ObliqueBattleClipsAndBattleDirectionMetadataLoadCleanlyWhileLegacyDefaultsToEastWest()
+        {
+            const string obliqueClips =
+                "{\"action\":\"idle\",\"direction\":\"SE\",\"frameCount\":2,\"frameDurationMs\":120,\"eventFrame\":-1}," +
+                "{\"action\":\"attack\",\"direction\":\"SE\",\"frameCount\":2,\"frameDurationMs\":30,\"eventFrame\":1}," +
+                "{\"action\":\"attack\",\"direction\":\"NW\",\"frameCount\":2,\"frameDurationMs\":30,\"eventFrame\":1}";
+            var obliqueJson = "{\"schemaVersion\":1,\"characterId\":\"" + Id +
+                "\",\"pixelsPerUnit\":52,\"pivotX\":0.5,\"pivotY\":0.08,\"frameWidth\":512,\"frameHeight\":512," +
+                "\"battleEastDirection\":\"SE\",\"battleWestDirection\":\"NW\",\"clips\":[" + obliqueClips + "]}";
+
+            var eastDir = (string)typeof(QdaoActionResources).GetMethod("ResolveBattleDirectionFromManifest",
+                BindingFlags.NonPublic | BindingFlags.Static).Invoke(null, new object[] { Id, true, obliqueJson });
+            var westDir = (string)typeof(QdaoActionResources).GetMethod("ResolveBattleDirectionFromManifest",
+                BindingFlags.NonPublic | BindingFlags.Static).Invoke(null, new object[] { Id, false, obliqueJson });
+            var legacyEast = (string)typeof(QdaoActionResources).GetMethod("ResolveBattleDirectionFromManifest",
+                BindingFlags.NonPublic | BindingFlags.Static).Invoke(null, new object[] { Id, true, Manifest(Attack) });
+            var legacyWest = (string)typeof(QdaoActionResources).GetMethod("ResolveBattleDirectionFromManifest",
+                BindingFlags.NonPublic | BindingFlags.Static).Invoke(null, new object[] { Id, false, Manifest(Attack) });
+
+            Assert.That(eastDir, Is.EqualTo("SE"));
+            Assert.That(westDir, Is.EqualTo("NW"));
+            Assert.That(legacyEast, Is.EqualTo("E"));
+            Assert.That(legacyWest, Is.EqualTo("W"));
+
+            var idleSe = Acquire("idle", "SE", obliqueJson, _ => Texture(512));
+            var attackNw = Acquire("attack", "NW", obliqueJson, _ => Texture(512));
+            Assert.That(idleSe, Is.Not.Null);
+            Assert.That(attackNw, Is.Not.Null);
+            Assert.That(idleSe.Frames.Length, Is.EqualTo(2));
+            Assert.That(attackNw.EventFrame, Is.EqualTo(1));
+        }
     }
 }

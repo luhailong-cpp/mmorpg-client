@@ -22,7 +22,7 @@ namespace MmorpgClient.UI.EditorTools
                 2048, 2048, AtlasPopulationMode.Dynamic, true);
             font.name = "LXGWWenKaiLite SDF";
             font.isMultiAtlasTexturesEnabled = true;
-            font.TryAddCharacters("宝宝培养属性加点技能条目点我的灵狐普通变异灵兽神兽圣兽灵阶突破五阶徽章更多培养出战休息帮会成员排行商店活动任务等级职业性别服务器气血法力物理伤害法术治疗效果护盾容量封主动命中修习一次十次刷新保存分配恢复当前清零详情主动攻击障碍辅助被动银两不足冷却回合持续消耗目标类别主要效果0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz，。！？：、（）·+-/%—");
+            font.TryAddCharacters("宝宝培养属性加点技能条目点我的绛铃普通变异灵兽神兽圣兽灵阶突破五阶徽章更多培养出战休息帮会成员排行商店活动任务等级职业性别服务器气血法力物理伤害法术治疗效果护盾容量封主动命中修习一次十次刷新保存分配恢复当前清零详情主动攻击障碍辅助被动银两不足冷却回合持续消耗目标类别主要效果0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz，。！？：、（）·+-/%—");
             AssetDatabase.CreateAsset(font, PrimaryAssetPath);
             font.material.name = "LXGWWenKaiLite SDF Material";
             AssetDatabase.AddObjectToAsset(font.material, font);

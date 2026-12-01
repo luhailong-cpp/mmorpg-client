@@ -101,46 +101,69 @@ namespace MmorpgClient.UI.Ugui.Jianghu
             WorldHudNavigation.Register(WorldHudEntry.JianghuDuel, (RectTransform)_entryBtn.transform, _entryBtn, _entryLabel);
             _hud.gameObject.SetActive(false);
 
-            _window = new JianghuDuelWindow(design, OpenSpiritShopGoods, PlayReplay);
-            BuildIncomingPopup(design);
+            // 独立 1920×1080 高度锁定画布：确保 1672×941 同源母壳在 1920×1080 与 2560×1080 下严格以 1.000 原生像素渲染
+            var windowCanvasGo = new GameObject("JianghuWindowCanvas", typeof(RectTransform), typeof(Canvas),
+                typeof(CanvasScaler), typeof(GraphicRaycaster));
+            windowCanvasGo.transform.SetParent(transform, false);
+            var windowCanvas = windowCanvasGo.GetComponent<Canvas>();
+            windowCanvas.renderMode = RenderMode.ScreenSpaceOverlay;
+            windowCanvas.sortingOrder = CanvasSortingOrder + 1;
+            var windowScaler = windowCanvasGo.GetComponent<CanvasScaler>();
+            windowScaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
+            windowScaler.referenceResolution = new Vector2(1920f, 1080f);
+            windowScaler.screenMatchMode = CanvasScaler.ScreenMatchMode.MatchWidthOrHeight;
+            windowScaler.matchWidthOrHeight = 1f;
+
+            _window = new JianghuDuelWindow(windowCanvasGo.transform, OpenSpiritShopGoods, PlayReplay);
+            BuildIncomingPopup(windowCanvasGo.transform);
         }
 
-        private void BuildIncomingPopup(RectTransform design)
+        private void BuildIncomingPopup(UnityEngine.Transform parent)
         {
-            _popupRoot = QdaoUguiFactory.CreateCenteredRect("JianghuIncomingPopup", design, 860f, 420f);
-            _popupRoot.anchoredPosition = new Vector2(0f, 110f);
+            _popupRoot = QdaoUguiFactory.CreateCenteredRect("JianghuIncomingPopup", parent,
+                JianghuDuelWindow.InvitePopupWidth, JianghuDuelWindow.InvitePopupHeight);
+            _popupRoot.anchoredPosition = new Vector2(0f, 64f);
             _popupRoot.gameObject.SetActive(false);
 
-            JianghuDuelWindow.CreateSkinOrFallbackArt(_popupRoot, "PopupFrameBg", "popup_frame", "main_frame", 0f, 0f, 860f, 420f);
+            var popupShell = JianghuDuelWindow.LoadMasterSprite("popup_shell_invite")
+                ?? JianghuDuelWindow.LoadOptionalSkin("popup_frame")
+                ?? GameplayUiArt.Load("main_frame");
+            var popupBg = QdaoUguiFactory.CreateImage("PopupFrameBg", _popupRoot, 0f, 0f,
+                JianghuDuelWindow.InvitePopupWidth, JianghuDuelWindow.InvitePopupHeight, popupShell);
+            popupBg.type = Image.Type.Simple;
+            popupBg.raycastTarget = false;
 
-            bool hasTitleSkin = JianghuDuelWindow.LoadOptionalSkin("title_plate") != null;
-            var plaque = JianghuDuelWindow.CreateSkinOrFallbackArt(_popupRoot, "PopupTitlePlaque", "title_plate", "title_plate",
-                190f, -34f, 480f, 96f);
-            _popupTitle = GameplayUiArt.Text(plaque.transform, "天墉生死状送达",
-                hasTitleSkin ? 104f : 48f, hasTitleSkin ? 20f : 12f,
-                hasTitleSkin ? 272f : 384f, hasTitleSkin ? 52f : 64f,
-                28f, GameplayUiArt.Cream, alignment: TextAlignmentOptions.Center);
-            _popupTitle.fontStyle = FontStyles.Bold;
-            _popupTitle.raycastTarget = false;
+            _popupTitle = QdaoUguiFactory.CreateText("PopupTitle", _popupRoot, 206f, 20f, 360f, 54f,
+                "收到江湖战书", 32f, QdaoUguiTheme.GuildTitleCream, TextAlignmentOptions.Center);
+            _popupTitle.richText = false;
+            _popupTitle.characterSpacing = 3f;
+            QdaoUguiTheme.ApplyTypography(_popupTitle, QdaoUiTypographyRole.Title);
 
-            _popupBody = GameplayUiArt.Text(_popupRoot, string.Empty, 82f, 92f, 696f, 134f, 23f, GameplayUiArt.Ink, wrap: true);
-            _popupBody.raycastTarget = false;
+            var closeHit = QdaoUguiFactory.CreateHitButton("PopupCloseHit", _popupRoot, 686f, 24f, 76f, 76f);
+            closeHit.onClick.AddListener(HandlePopupLater);
 
-            _popupTimer = GameplayUiArt.Text(_popupRoot, string.Empty, 82f, 234f, 696f, 34f, 21f, QdaoUguiTheme.Html("#A94735"),
-                alignment: TextAlignmentOptions.Center);
-            _popupTimer.raycastTarget = false;
+            _popupBody = QdaoUguiFactory.CreateText("PopupBody", _popupRoot, 96f, 106f, 588f, 128f,
+                string.Empty, 23f, QdaoUguiTheme.GuildInk, TextAlignmentOptions.TopLeft);
+            _popupBody.richText = false;
+            _popupBody.textWrappingMode = TextWrappingModes.Normal;
+            QdaoUguiTheme.ApplyTypography(_popupBody, QdaoUiTypographyRole.Body);
 
-            _popupPrimaryBtn = JianghuDuelWindow.SkinButton(_popupRoot, "PopupPrimaryBtn", "应战开打",
-                74f, 294f, 230f, 66f, HandlePopupPrimary, "btn_primary", "button_primary", true, 23f);
+            _popupTimer = QdaoUguiFactory.CreateText("PopupTimer", _popupRoot, 96f, 244f, 588f, 34f,
+                string.Empty, 22f, QdaoUguiTheme.Html("#B23322"), TextAlignmentOptions.Center);
+            _popupTimer.richText = false;
+            QdaoUguiTheme.ApplyTypography(_popupTimer, QdaoUiTypographyRole.Heading);
+
+            _popupPrimaryBtn = JianghuDuelWindow.MasterButton(_popupRoot, "PopupPrimaryBtn", "应战开打",
+                74f, 312f, 222f, 58f, HandlePopupPrimary, "btn_primary_compact", primary: true, fontSize: 24f);
             _popupPrimaryLabel = _popupPrimaryBtn.GetComponentInChildren<TMP_Text>(true);
 
-            _popupSecondaryBtn = JianghuDuelWindow.SkinButton(_popupRoot, "PopupSecondaryBtn", "婉拒战书",
-                318f, 294f, 224f, 66f, HandlePopupSecondary, "btn_secondary", "button_secondary", false, 23f);
+            _popupSecondaryBtn = JianghuDuelWindow.MasterButton(_popupRoot, "PopupSecondaryBtn", "婉拒战书",
+                306f, 312f, 196f, 58f, HandlePopupSecondary, "btn_secondary_compact", primary: false, fontSize: 24f);
             _popupSecondaryImage = _popupSecondaryBtn.GetComponent<Image>();
             _popupSecondaryLabel = _popupSecondaryBtn.GetComponentInChildren<TMP_Text>(true);
 
-            JianghuDuelWindow.SkinButton(_popupRoot, "PopupLaterBtn", "稍后查看",
-                556f, 294f, 230f, 66f, HandlePopupLater, "btn_secondary", "button_secondary", false, 23f);
+            JianghuDuelWindow.MasterButton(_popupRoot, "PopupLaterBtn", "稍后查看",
+                512f, 312f, 192f, 58f, HandlePopupLater, "btn_secondary_compact", primary: false, fontSize: 24f);
         }
 
         private void Update()
@@ -356,10 +379,13 @@ namespace MmorpgClient.UI.Ugui.Jianghu
 
         private void ApplyPopupSecondarySkin(bool isDanger)
         {
-            Sprite dangerSprite = isDanger ? JianghuDuelWindow.LoadOptionalSkin("btn_danger") : null;
+            Sprite dangerSprite = isDanger
+                ? (JianghuDuelWindow.LoadMasterSprite("btn_danger_compact") ?? JianghuDuelWindow.LoadOptionalSkin("btn_danger"))
+                : null;
             if (_popupSecondaryImage != null)
             {
                 Sprite sprite = dangerSprite
+                    ?? JianghuDuelWindow.LoadMasterSprite("btn_secondary_compact")
                     ?? JianghuDuelWindow.LoadOptionalSkin("btn_secondary")
                     ?? GameplayUiArt.Load("button_secondary");
                 if (sprite != null)
@@ -369,7 +395,11 @@ namespace MmorpgClient.UI.Ugui.Jianghu
                 }
             }
             if (_popupSecondaryLabel != null)
-                _popupSecondaryLabel.color = dangerSprite != null ? GameplayUiArt.Cream : GameplayUiArt.Ink;
+            {
+                _popupSecondaryLabel.color = dangerSprite != null ? QdaoUguiTheme.GuildTabCream : QdaoUguiTheme.GuildRichInk;
+                QdaoUguiTheme.ApplyTypography(_popupSecondaryLabel,
+                    dangerSprite != null ? QdaoUiTypographyRole.Primary : QdaoUiTypographyRole.Heading);
+            }
         }
     }
 }

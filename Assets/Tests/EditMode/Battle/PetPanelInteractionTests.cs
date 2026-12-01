@@ -71,7 +71,7 @@ namespace MmorpgClient.Tests.EditMode.Battle
             AssertDraftPointIsVisible();
             Click("CultivationHelp");
             _uiRoot.GetComponentsInChildren<TMP_InputField>(true)
-                .Single(input => input.name == "RenameInput").text = "新灵狐";
+                .Single(input => input.name == "RenameInput").text = "新绛铃";
 
             Click("RenameConfirm");
 
@@ -85,11 +85,11 @@ namespace MmorpgClient.Tests.EditMode.Battle
             Click("Discard");
             Click("CultivationHelp");
             _uiRoot.GetComponentsInChildren<TMP_InputField>(true)
-                .Single(input => input.name == "RenameInput").text = "新灵狐";
+                .Single(input => input.name == "RenameInput").text = "新绛铃";
             Click("RenameConfirm");
             var rename = _net.CallsOf(MessageIds.RenamePet).Single();
             Assert.That(((RenamePetRequest)rename.Request).PetId, Is.EqualTo(PetId));
-            Assert.That(((RenamePetRequest)rename.Request).Name, Is.EqualTo("新灵狐"));
+            Assert.That(((RenamePetRequest)rename.Request).Name, Is.EqualTo("新绛铃"));
         }
 
         [Test]
@@ -188,7 +188,7 @@ namespace MmorpgClient.Tests.EditMode.Battle
                 Assert.That(_net.CallsOf(MessageIds.SummonPet), Is.Empty);
                 _net.Calls.Clear();
             }
-            Assert.That(_client.Pets.Pets.Count, Is.EqualTo(20));
+            Assert.That(_client.Pets.Pets.Count, Is.EqualTo(8));
             Click("Summon");
             Assert.That(((SummonPetRequest)_net.CallsOf(MessageIds.SummonPet).Single().Request).PetId,
                 Is.EqualTo(SelectedPetId()));
@@ -198,7 +198,7 @@ namespace MmorpgClient.Tests.EditMode.Battle
         public void GalleryGrantCannotDiscardPendingPoints()
         {
             Click("Row0Plus");
-            OpenGallery("01-zhuling");
+            OpenGallery("04-guideng");
             Assert.That(Button("AcquirePet").interactable, Is.False);
             Button("AcquirePet").onClick.Invoke();
             Assert.That(_net.Calls, Is.Empty);
@@ -206,7 +206,7 @@ namespace MmorpgClient.Tests.EditMode.Battle
             AssertDraftPointIsVisible();
             Click("CloseGallery");
             Click("Discard");
-            OpenGallery("01-zhuling");
+            OpenGallery("04-guideng");
             Click("AcquirePet");
             Assert.That(_net.CallsOf(MessageIds.GmGrantPet), Has.Count.EqualTo(1));
         }
@@ -216,12 +216,12 @@ namespace MmorpgClient.Tests.EditMode.Battle
         {
             _list.MaxPets = 1;
             _net.PushNotify(MessageIds.NotifyPetListChanged, new PetListChangedS2C { Pets = _list });
-            OpenGallery("01-zhuling");
+            OpenGallery("04-guideng");
             Assert.That(Button("AcquirePet").interactable, Is.False);
             Button("AcquirePet").onClick.Invoke();
             Assert.That(Text("DeliveryStatus").text, Does.Contain("上限"));
             Assert.That(_net.Calls, Is.Empty);
-            OpenGallery("legacy-ling-yue");
+            OpenGallery("02-jiangling");
             Click("AcquirePet");
             Assert.That(SelectedPetId(), Is.EqualTo(PetId));
             Assert.That(_net.Calls, Is.Empty);
@@ -230,7 +230,7 @@ namespace MmorpgClient.Tests.EditMode.Battle
         [Test]
         public void GalleryShowsServerRejectionAndCannotGrantWhileDisconnected()
         {
-            OpenGallery("01-zhuling");
+            OpenGallery("04-guideng");
             Click("AcquirePet");
             _net.CallsOf(MessageIds.GmGrantPet).Single().Respond(new GmGrantPetResponse
                 { ErrorMessage = new TipInfoMessage { Id = 26016 } });
@@ -239,7 +239,7 @@ namespace MmorpgClient.Tests.EditMode.Battle
             Assert.That(_client.Busy, Is.False);
             _net.IsReady = false;
             _net.RaiseDisconnected();
-            OpenGallery("02-jiangling");
+            OpenGallery("15-landuoxian");
             Assert.That(Button("AcquirePet").interactable, Is.False);
             Button("AcquirePet").onClick.Invoke();
             Assert.That(_net.CallsOf(MessageIds.GmGrantPet), Has.Count.EqualTo(1));
@@ -290,7 +290,7 @@ namespace MmorpgClient.Tests.EditMode.Battle
         {
             var pet = new PetInfo
             {
-                PetId = PetId, PetTableId = 1, ModelId = 1001, Name = "灵狐", Level = 10,
+                PetId = PetId, PetTableId = 6, ModelId = 1006, Name = "绛铃", Level = 10,
                 Growth = 10000, RemainingPoints = 5, TotalPoints = 5,
                 Derived = new PetDerivedInfo { Health = 400, MaxHealth = 400, Defense = 12 }
             };

@@ -5,6 +5,7 @@ using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
 using MmorpgClient.Game.Battle;
+using MmorpgClient.Game.FestivalBeast;
 using MmorpgClient.Game.PlayerFeatures;
 using MmorpgClient.UI.Ugui.CoreLoop;
 using MmorpgClient.UI.Ugui.Gameplay;
@@ -54,6 +55,7 @@ namespace MmorpgClient.UI.Ugui.Battle
         private RectTransform _hudRoot;      // 主城入口按钮，独立排序 140
         private GameObject _battleLayerGo;   // 全屏底 + 战斗屏
         private RectTransform _battleRoot;
+        private RectTransform _bannerRoot;   // 场景非阻断轻量战果浮条层（无暗罩、不挡场景操作）
         private RectTransform _modalResultRoot;
         private RectTransform _modalPopupRoot;
         private Image _modalDim;
@@ -72,6 +74,7 @@ namespace MmorpgClient.UI.Ugui.Battle
         private BattleReportPanel _reportPanel;
         private BattleChallengePopup _challengePopup;
         private BattleScreen _battleScreen;
+        private BattleResultBanner _resultBanner;
         private BattleResultPanel _resultPanel;
         // 近期战斗结果补弹(服务端 docs/design/battle-result-recovery.md §7):补查到的、玩家还没看过的结果在这里排队,
         // 空闲时(没有战斗屏、观战屏,也没有结算面板在显示)逐个弹,确认一局再弹下一局;弹出时告诉补查客户端,由它确认已读。
@@ -83,6 +86,9 @@ namespace MmorpgClient.UI.Ugui.Battle
         private bool _battleOpen;
         private bool _playing;
         private bool _resultShowing;
+        private bool _bannerShowing;
+        private BattleEndS2C _lastBannerEnd;
+        private uint _lastBannerTeam;
         private BattleEndS2C _pendingEnd;
         private Coroutine _playCo;
         private Coroutine _toastCo;
@@ -205,6 +211,7 @@ namespace MmorpgClient.UI.Ugui.Battle
             StopAllCoroutines();
             _playCo = _toastCo = _spectatePlayCo = _replayPlayCo = null;
             _playing = _spectatePlaying = false;
+            HideResultBannerOnly();
             _replayPlayer = null;
             _replayOpen = false;
         }
@@ -463,6 +470,8 @@ namespace MmorpgClient.UI.Ugui.Battle
                 BattleUiWidgets.CreateStretchPanel("BattleBg", _battleRoot, BattleUiStyle.BattleBg);
             }
 
+            _bannerRoot = CreateDesignRoot("BannerRoot", _canvasGo.transform);
+
             var modalLayer = new GameObject("ModalLayer", typeof(RectTransform));
             var modalRect = (RectTransform)modalLayer.transform;
             modalRect.SetParent(_canvasGo.transform, false);
@@ -515,6 +524,8 @@ namespace MmorpgClient.UI.Ugui.Battle
                 Pet.PetUiRoot.EnsureSpawned();
                 Pet.PetUiRoot.Instance.OpenPage(Pet.PetCultivationPage.EntryPoints);
             });
+            _resultBanner = new BattleResultBanner(_bannerRoot, OnBannerDismissed, OnBannerOpenDetail,
+                OnBannerQuickAction);
             _resultPanel = new BattleResultPanel(_modalResultRoot, OnResultConfirmed, OnRecoveredWatchReplay,
                 OnOpenTrialJournalFromResult);
             _challengePopup = new BattleChallengePopup(this, _modalPopupRoot);
@@ -602,10 +613,8 @@ namespace MmorpgClient.UI.Ugui.Battle
                     _queuePanel?.SetQueueing(false);
                     EndAdoptedQueueHint("队伍匹配已结束。");
                     _channelReadyToast = null; // 本局已收尾:不再补「战斗开始 / 已重新连接」
-                    // 结算面板/回合播放还在时不收屏,等面板收起(倒计时到点自动收,或玩家提前点)。
-                    // 直连判定战斗已结束(BattleGone)时也走到这里,scene 结算的 NotifyBattleEnd 可能随后才到:
-                    // 结算面板挂在模态层,不依赖战斗屏,屏收了照样能弹(ShowResult)
-                    if (!_resultShowing && !_playing && _pendingEnd == null)
+                    // 退出战斗回到场景绝不依赖结算 UI:只要最后一回合演出未在播且无待消费终局包，立刻收起战斗屏回到场景。
+                    if (!_playing && _pendingEnd == null)
                         CloseBattle();
                     ShowNextRecoveredResult(); // 回到空闲:排着的补弹结果可以弹了
                     break;
@@ -641,6 +650,9 @@ namespace MmorpgClient.UI.Ugui.Battle
             _pendingEnd = null;
             _resultShowing = false;
             _recoveredShowingId = 0; // 开新局收起了面板上的补弹局:它弹出时已经确认过,不再排回去
+            HideResultBannerOnly();
+            CoreGameplayUiRoot.Instance?.HideBattleSettlement();
+            FestivalBeast.FestivalBeastUiRoot.Instance?.HideBattleSettlement();
             _resultPanel?.Hide();
             RefreshModalDim();
             var startState = start?.State ?? _client?.State;
@@ -713,9 +725,9 @@ namespace MmorpgClient.UI.Ugui.Battle
             {
                 var end = _pendingEnd;
                 _pendingEnd = null;
-                ShowResult(end);
+                CompleteBattleAndShowResult(end);
             }
-            else if (_client != null && _client.Phase == BattlePhase.None && !_resultShowing)
+            else if (_client != null && _client.Phase == BattlePhase.None)
             {
                 CloseBattle();
             }
@@ -725,11 +737,11 @@ namespace MmorpgClient.UI.Ugui.Battle
         {
             if (_playing)
             {
-                // 最后一回合的表现还在播,播完再弹结算
+                // 最后一回合的表现还在播,播完再退回场景并展示战果
                 _pendingEnd = end;
                 return;
             }
-            ShowResult(end);
+            CompleteBattleAndShowResult(end);
         }
 
         private void HandleChallengeInvite(Match.ChallengeInviteS2C invite)
@@ -906,6 +918,7 @@ namespace MmorpgClient.UI.Ugui.Battle
             if (_battleOpen) return; // 参战屏优先:迟到的观战帧宁可丢弃也不抢屏
             if (_replayOpen) CloseReplay();
             _spectateOpen = true;
+            HideResultBannerOnly();
             _spectatePanel?.Hide();
             _reportPanel?.Hide();
             _queuePanel?.Hide();
@@ -989,6 +1002,7 @@ namespace MmorpgClient.UI.Ugui.Battle
             _reportPanel?.Hide();
             _spectatePanel?.Hide();
             _queuePanel?.Hide();
+            HideResultBannerOnly();
 
             _replayPlayer = new BattleReplayPlayer(replay);
             var analysis = BattleReplayAnalyzer.Analyze(replay);
@@ -1148,6 +1162,7 @@ namespace MmorpgClient.UI.Ugui.Battle
             // 断线:战斗态整体作废(重连后由 NotifyBattleReconnect → 直连补签就绪 → 补拉恢复)
             _pendingEnd = null;
             _resultShowing = false;
+            HideResultBannerOnly();
             // 排着的补弹结果作废:还没弹出的没有确认,下次落地补查会再交出来。
             _recoveredShowingId = 0;
             _recoveredResults.Clear();
@@ -1210,6 +1225,7 @@ namespace MmorpgClient.UI.Ugui.Battle
             else if (_spectate?.Phase == SpectatePhase.Ended)
                 _spectate.AckEnd();
             if (_replayOpen) CloseReplay();
+            HideResultBannerOnly();
             _battleOpen = true;
             _battleLayerGo.SetActive(true);
             _battleScreen.Open(state, _client?.MyPlayerId ?? 0);
@@ -1228,12 +1244,29 @@ namespace MmorpgClient.UI.Ugui.Battle
             if (_battleLayerGo != null) _battleLayerGo.SetActive(false);
         }
 
-        private void ShowResult(BattleEndS2C end)
+        /// <summary>
+        /// 战斗结束收尾（方式 A）：
+        /// 1. 退出战斗屏回到场景绝不依赖结算 UI —— 先无条件 <see cref="CloseBattle"/>；
+        /// 2. 排位由 RankedUiRoot 在场景上接管专属结算（不打开本画布的 ModalDim）；
+        /// 3. 非排位在场景上弹出不挡走路与操作的轻量战果浮条（3 秒自动淡出，可随时点「详情」展开完整面板）。
+        /// </summary>
+        private void CompleteBattleAndShowResult(BattleEndS2C end)
         {
             uint localTeam = _battleScreen?.MyTeamIndex ?? 0;
+            CloseBattle();
+
+            if (end == null)
+            {
+                _client?.AckBattleEnd();
+                ShowNextRecoveredResult();
+                return;
+            }
+
             if (MmorpgClient.Game.UiDomainEvents.TryInterceptRankedBattleEnd(end, localTeam))
             {
                 CoreGameplayUiRoot.Instance?.HideBattleSettlement();
+                FestivalBeast.FestivalBeastUiRoot.Instance?.HideBattleSettlement();
+                HideResultBannerOnly();
                 _resultShowing = true;
                 _recoveredShowingId = 0;
                 _resultPanel?.Hide();
@@ -1241,17 +1274,100 @@ namespace MmorpgClient.UI.Ugui.Battle
                 _recovery?.NoteShown(end.BattleId);
                 return;
             }
-            _resultShowing = true;
+
+            _resultShowing = false;
             _recoveredShowingId = 0; // 现场结算盖过面板上的补弹局:它弹出时已经确认过,不再排回去
-            bool festivalRewardVisible = end != null &&
-                (FestivalBeast.FestivalBeastUiRoot.Instance?.ShowBattleSettlement(_resultPanel?.Root, end) ?? false);
-            bool coreRewardVisible = !festivalRewardVisible && end != null &&
-                (CoreGameplayUiRoot.Instance?.ShowBattleSettlement(_resultPanel?.Root) ?? false);
-            if (festivalRewardVisible) CoreGameplayUiRoot.Instance?.HideBattleSettlement();
-            _resultPanel?.Show(end, localTeam, festivalRewardVisible || coreRewardVisible);
+            CoreGameplayUiRoot.Instance?.HideBattleSettlement();
+            FestivalBeast.FestivalBeastUiRoot.Instance?.HideBattleSettlement();
+            _resultPanel?.Hide();
             RefreshModalDim();
-            // 现场结算面板展示过,也要确认已读;否则下次落地补查还会把这一局再弹一次(设计 §7 第 5 条)。
-            if (end != null) _recovery?.NoteShown(end.BattleId);
+
+            // 现场战果展示过,也要确认已读;否则下次落地补查还会把这一局再弹一次(设计 §7 第 5 条)。
+            _recovery?.NoteShown(end.BattleId);
+
+            if (_resultBanner == null || !HasLiveCanvas)
+            {
+                _client?.AckBattleEnd();
+                ShowNextRecoveredResult();
+                return;
+            }
+
+            _lastBannerEnd = end;
+            _lastBannerTeam = localTeam;
+            _bannerShowing = true;
+            bool isFestivalBeast = FestivalBeastModels.ExtractSettlement(end) != null;
+            var summary = BattleResultBannerModel.Build(end, localTeam, isFestivalBeast);
+            _resultBanner.Show(summary);
+        }
+
+        private void HideResultBannerOnly()
+        {
+            _bannerShowing = false;
+            _lastBannerEnd = null;
+            _lastBannerTeam = 0;
+            _resultBanner?.Hide();
+        }
+
+        private void OnBannerDismissed()
+        {
+            _bannerShowing = false;
+            _lastBannerEnd = null;
+            _lastBannerTeam = 0;
+            // 契约:浮条淡出或收起后 Ack(连续战斗开着时 BattleClient 自动按记忆重排)
+            _client?.AckBattleEnd();
+            ShowNextRecoveredResult();
+        }
+
+        private void OnBannerOpenDetail()
+        {
+            var end = _lastBannerEnd;
+            uint localTeam = _lastBannerTeam;
+            _bannerShowing = false;
+            _lastBannerEnd = null;
+            _lastBannerTeam = 0;
+            if (end == null || _resultPanel == null)
+            {
+                _client?.AckBattleEnd();
+                ShowNextRecoveredResult();
+                return;
+            }
+            _resultShowing = true;
+            _recoveredShowingId = 0;
+            bool festivalRewardVisible = FestivalBeast.FestivalBeastUiRoot.Instance?.ShowBattleSettlement(_resultPanel.Root, end) ?? false;
+            bool coreRewardVisible = !festivalRewardVisible &&
+                (CoreGameplayUiRoot.Instance?.ShowBattleSettlement(_resultPanel.Root) ?? false);
+            if (festivalRewardVisible) CoreGameplayUiRoot.Instance?.HideBattleSettlement();
+            _resultPanel.ShowDetail(end, localTeam, festivalRewardVisible || coreRewardVisible);
+            RefreshModalDim();
+        }
+
+        private void OnBannerQuickAction(BattleResultQuickActionKind action, uint trialJournalEntryId)
+        {
+            switch (action)
+            {
+                case BattleResultQuickActionKind.OpenDetailForPuzzle:
+                case BattleResultQuickActionKind.OpenDetailForFestival:
+                    OnBannerOpenDetail();
+                    return;
+                case BattleResultQuickActionKind.OpenTrialJournal:
+                    if (_client != null && _client.ContinuousBattle) _client.ContinuousBattle = false;
+                    OnBannerDismissed();
+                    if (trialJournalEntryId != 0u)
+                    {
+                        TrialJournalUiRoot.EnsureSpawned();
+                        TrialJournalUiRoot.Instance?.Open(focusEntryId: trialJournalEntryId);
+                    }
+                    return;
+                case BattleResultQuickActionKind.AllocateAttributes:
+                    if (_client != null && _client.ContinuousBattle) _client.ContinuousBattle = false;
+                    OnBannerDismissed();
+                    Attribute.AttributeUiRoot.EnsureSpawned();
+                    Attribute.AttributeUiRoot.Instance?.OpenPanel(true);
+                    return;
+                default:
+                    OnBannerDismissed();
+                    return;
+            }
         }
 
         /// <summary>由接管排位结算的 RankedUiRoot 在玩家点击「返回」或「同规模再排」后调用，完成收屏与 AckBattleEnd。</summary>
@@ -1319,7 +1435,7 @@ namespace MmorpgClient.UI.Ugui.Battle
 
         private void ShowNextRecoveredResult()
         {
-            if (_resultPanel == null || _resultShowing || _battleOpen || _spectateOpen || _replayOpen || _playing || _pendingEnd != null) return;
+            if (_resultPanel == null || _resultShowing || _bannerShowing || _battleOpen || _spectateOpen || _replayOpen || _playing || _pendingEnd != null) return;
             if (_client != null && _client.Phase != BattlePhase.None) return;
             if (_recoveredResults.Count == 0) return;
             var result = _recoveredResults.Dequeue();
@@ -1511,11 +1627,16 @@ namespace MmorpgClient.UI.Ugui.Battle
             RefreshModalDim();
         }
 
-        /// <summary>模态遮罩 = 挑战弹窗或结算面板任一可见。</summary>
+        /// <summary>
+        /// 模态遮罩 = 切磋挑战弹窗或本画布的完整结算详情/补弹面板可见。
+        /// 场景轻量战果浮条不开启暗罩（不挡走路操作）；排位结算（RankedUiRoot，sortingOrder 188）自带遮罩，
+        /// 绝不打开本画布（sortingOrder 200）的暗罩去反盖它。
+        /// </summary>
         public void RefreshModalDim()
         {
             if (_modalDim == null) return;
-            bool visible = (_challengePopup != null && _challengePopup.IsVisible) || _resultShowing;
+            bool visible = (_challengePopup != null && _challengePopup.IsVisible)
+                || (_resultPanel != null && _resultPanel.IsVisible);
             if (_modalDim.gameObject.activeSelf != visible)
                 _modalDim.gameObject.SetActive(visible);
         }

@@ -82,7 +82,7 @@ namespace MmorpgClient.Tests.EditMode.Guild
             _client.RegisterMyGarrison();
             Assert.That(_net.LastMessageId, Is.EqualTo(GuildServiceRpc.RegisterGuildWarGarrisonMessageId));
             var garrisonResp = new RegisterGuildWarGarrisonResponse();
-            garrisonResp.GarrisonSlots.Add(new GuildWarGarrisonSlotView { SlotIndex = 1, PlayerId = 2001UL, PlayerName = "云中客", Level = 60, PetName = "九尾灵狐" });
+            garrisonResp.GarrisonSlots.Add(new GuildWarGarrisonSlotView { SlotIndex = 1, PlayerId = 2001UL, PlayerName = "云中客", Level = 60, PetName = "绛铃" });
             _net.Reply(garrisonResp);
             Assert.That(_client.Overview.GarrisonSlots.Count, Is.EqualTo(1));
 

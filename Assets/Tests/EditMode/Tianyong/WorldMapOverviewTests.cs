@@ -349,9 +349,9 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
             Assert.That(bajing.HasValue && bajing.Value.DungeonConfigId == 202u && bajing.Value.TideDungeonConfigId == 212u, Is.True);
             Assert.That(yuexi.HasValue && yuexi.Value.DungeonConfigId == 203u && yuexi.Value.TideDungeonConfigId == 213u, Is.True);
             Assert.That(biyuan.HasValue && biyuan.Value.DungeonConfigId == 205u && biyuan.Value.TideDungeonConfigId == 215u, Is.True);
-            Assert.That(WorldMapOverviewModels.FormatHabitatSummary(2u), Does.Contain("云鹤"));
+            Assert.That(WorldMapOverviewModels.FormatHabitatSummary(2u), Does.Contain("桂灯童"));
             Assert.That(WorldMapOverviewModels.FormatHabitatSummary(3u), Does.Contain("金猊"));
-            Assert.That(WorldMapOverviewModels.FormatHabitatSummary(5u), Does.Contain("玄潮龟"));
+            Assert.That(WorldMapOverviewModels.FormatHabitatSummary(5u), Does.Contain("露华灵"));
 
             var tideOverview = new WorldMapOverviewSnapshot(
                 1u, 1000UL, 1000UL, System.Array.Empty<WorldMapOverviewItem>(),
@@ -381,7 +381,7 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
                 var desc = travelWindow.Root.GetComponentsInChildren<TMP_Text>(true)
                     .Single(t => t.name == "SelectedDestinationDescription");
                 Assert.That(desc.text, Does.Contain("可捕灵宠："));
-                Assert.That(desc.text, Does.Contain("云鹤"));
+                Assert.That(desc.text, Does.Contain("桂灯童"));
             }
             finally
             {

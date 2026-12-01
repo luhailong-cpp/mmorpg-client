@@ -30,7 +30,7 @@ class PetDeliveryTests(unittest.TestCase):
 
     def test_only_complete_snapshot_clips_activate(self):
         active, total_frames = 0, 0
-        self.assertEqual(20, len(self.delivery['pets']))
+        self.assertEqual(8, len(self.delivery['pets']))
         for pet in self.delivery['pets']:
             manifest, copies, pending = IMPORTER.build_pet(pet)
             active_keys = {(c['action'], c['direction']) for c in manifest['clips']}
@@ -43,8 +43,8 @@ class PetDeliveryTests(unittest.TestCase):
             self.assertTrue(all(not p['activated'] for p in pending))
             active += len(manifest['clips']) - 2
             total_frames += len(pet['frames'])
-        self.assertEqual(120, active)
-        self.assertEqual(1360, total_frames)
+        self.assertEqual(48, active)
+        self.assertEqual(544, total_frames)
 
     def test_missing_frame_cannot_be_enabled_by_flag(self):
         pet = copy.deepcopy(self.delivery['pets'][0])
@@ -63,7 +63,10 @@ class PetDeliveryTests(unittest.TestCase):
             IMPORTER.build_pet(pet)
 
     def test_native_1254_canvas_has_no_runtime_downscale(self):
-        pet = next(p for p in self.delivery['pets'] if p['id'] == 'legacy-yun-jiu-jiu')
+        pet = copy.deepcopy(next(p for p in self.delivery['pets'] if p['id'] == '02-jiangling'))
+        for s in pet['staticAssets']:
+            s['width'] = 1254
+            s['height'] = 1254
         manifest, _, _ = IMPORTER.build_pet(pet)
         for clip in manifest['clips']:
             size = 1254 if clip['action'] == 'idle' else 1024
@@ -73,12 +76,16 @@ class PetDeliveryTests(unittest.TestCase):
 
     def test_server_bindings_preserve_legacy_species_and_assign_new_contract(self):
         bindings = {p['id']: (p['petTableIds'], p['modelIds']) for p in self.delivery['pets'] if p['petTableIds'] or p['modelIds']}
-        expected = {'legacy-ling-yue': ([1], [1001]), 'legacy-yun-jiu-jiu': ([4], [1004])}
-        new_identities = ['01-zhuling', '02-jiangling', '03-shuangtuan', '04-guideng', '05-yanyuling',
-                          '15-landuoxian', '06-xiluo', '07-cangzhanglin', '08-zhufengli', '09-chishakui',
-                          '10-xuanchaogui', '12-yuexianshi', '16-luhualing', '14-feierling', '11-xiajiaolu',
-                          '13-yalingtong', 'legacy-hu-tuan-tuan', 'legacy-fu-xiao-hu']
-        expected.update({pid: ([table_id], [1000 + table_id]) for table_id, pid in enumerate(new_identities, 5)})
+        expected = {
+            '02-jiangling': ([6], [1006]),
+            '04-guideng': ([8], [1008]),
+            '15-landuoxian': ([10], [1010]),
+            '07-cangzhanglin': ([12], [1012]),
+            '12-yuexianshi': ([16], [1016]),
+            '16-luhualing': ([17], [1017]),
+            '14-feierling': ([18], [1018]),
+            '13-yalingtong': ([20], [1020]),
+        }
         self.assertEqual(expected, bindings)
 
     def test_source_hash_drift_fails_before_publishing_anything(self):
@@ -102,13 +109,8 @@ class PetDeliveryTests(unittest.TestCase):
             self.assertFalse((project / IMPORTER.FAMILY).exists())
 
     def test_contact_and_release_do_not_fire_on_windup_or_secondary_contact(self):
-        expected = {'01-zhuling': {('attack', 'W'): 6},
-                    '06-xiluo': {('attack', 'E'): 6, ('cast', 'W'): 9},
-                    '11-xiajiaolu': {('attack', 'E'): 6, ('cast', 'W'): 9},
-                    '15-landuoxian': {('cast', 'E'): 8, ('attack', 'W'): 6},
-                    '07-cangzhanglin': {('attack', 'E'): 6, ('cast', 'W'): 9},
-                    'legacy-fu-xiao-hu': {('cast', 'W'): 9},
-                    'legacy-ling-yue': {('attack', 'E'): -1, ('cast', 'W'): -1}}
+        expected = {'15-landuoxian': {('cast', 'E'): 8, ('attack', 'W'): 6},
+                    '07-cangzhanglin': {('attack', 'E'): 6, ('cast', 'W'): 9}}
         for pid, events in expected.items():
             pet = next(p for p in self.delivery['pets'] if p['id'] == pid)
             manifest, _, _ = IMPORTER.build_pet(pet)

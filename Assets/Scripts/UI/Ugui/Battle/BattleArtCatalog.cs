@@ -355,18 +355,18 @@ namespace MmorpgClient.UI.Ugui.Battle
             {
                 case 101: return 12; // 破阵首领 → 苍嶂麟
                 case 102: return 17; // 回春护卫 → 露华灵
-                case 103: return 15; // 护势护卫 → 玄潮龟
+                case 103: return 8;  // 护势护卫 → 桂灯童
                 case 104: return 10; // 灵障首领 → 岚铎仙
-                case 105: return 11; // 灵障护卫 → 汐螺
-                case 106: return 14; // 玄毒首领 → 赤砂魁
+                case 105: return 18; // 灵障护卫 → 绯耳灵
+                case 106: return 6;  // 玄毒首领 → 绛铃
                 case 107: return 16; // 缚灵护卫 → 月弦师
                 // 卷四·三境明雷首领与护卫复用宝宝库高清立绘
-                case 111: return 4;  // 风眼妖尊 → 云鹤
-                case 112: return 13; // 疾风护卫 → 竹风狸
+                case 111: return 10; // 风眼妖尊 → 岚铎仙
+                case 112: return 20; // 疾风护卫 → 芽铃童
                 case 113: return 2;  // 水镜妖尊 → 石灵
                 case 114: return 6;  // 钟鼓护卫 → 绛铃
                 case 115: return 3;  // 潮汐妖尊 → 金猊
-                case 116: return 1;  // 赶海护卫 → 灵狐
+                case 116: return 18; // 赶海护卫 → 绯耳灵
                 // 109(策应卫·破军)、110(策应卫·鼓噪)已接入专属 Battle/Monsters/{109,110} 帧条与头像，不再借用宝宝视觉
                 default: return 0;
             }
@@ -447,11 +447,8 @@ namespace MmorpgClient.UI.Ugui.Battle
             characterId = QdaoCharacterCatalog.ResolveVisualId(characterId);
             if (characterId == QdaoPetCatalog.UnknownIdentity || QdaoPetCatalog.Find(characterId) != null)
                 return LoadArchivedAction(characterId, action, facingEast);
-            if (action != "idle")
-            {
-                var archived = LoadArchivedAction(characterId, action, facingEast);
-                if (archived != null) return archived;
-            }
+            var archived = LoadArchivedAction(characterId, action, facingEast);
+            if (archived != null) return archived;
             var entry = QdaoCharacterCatalog.Find(characterId);
             var appearance = entry?.ResolveAppearance();
             // Registering the original identities must preserve their existing same-ID battle art
@@ -509,9 +506,13 @@ namespace MmorpgClient.UI.Ugui.Battle
 
         private static StripAnim LoadArchivedAction(string characterId, string action, bool facingEast)
         {
-            var lease = QdaoPetCatalog.Find(characterId) != null
-                ? QdaoPetCatalog.Acquire(characterId, action, facingEast ? "E" : "W")
-                : QdaoActionResources.Acquire(characterId, action, facingEast ? "E" : "W");
+            var isPet = QdaoPetCatalog.Find(characterId) != null;
+            var direction = isPet
+                ? (facingEast ? "E" : "W")
+                : QdaoActionResources.ResolveBattleDirection(characterId, facingEast);
+            var lease = isPet
+                ? QdaoPetCatalog.Acquire(characterId, action, direction)
+                : QdaoActionResources.Acquire(characterId, action, direction);
             if (lease == null) return null;
             return new StripAnim { Frames = lease.Frames, Fps = lease.Fps, Pivot = lease.Pivot,
                 EventFrame = lease.EventFrame, UseWorldGeometry = true, ActionLease = lease };

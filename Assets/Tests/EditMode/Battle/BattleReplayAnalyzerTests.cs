@@ -89,7 +89,7 @@ namespace MmorpgClient.Tests.EditMode.Battle
         {
             var start = new BattleStateS2C { BattleId = 8080, RoundIndex = 1 };
             start.Actors.Add(new BattleActorState { ActorId = MyId, Name = "破军甲", TeamIndex = 0, ClassId = 1, ActorType = eBattleActorType.BattleActorTypePlayer });
-            start.Actors.Add(new BattleActorState { ActorId = PetId, OwnerPlayerId = MyId, Name = "灵狐", TeamIndex = 0, ActorType = eBattleActorType.BattleActorTypePet });
+            start.Actors.Add(new BattleActorState { ActorId = PetId, OwnerPlayerId = MyId, Name = "绛铃", TeamIndex = 0, ActorType = eBattleActorType.BattleActorTypePet });
             start.Actors.Add(new BattleActorState { ActorId = EnemyId, Name = "玄霄乙", TeamIndex = 1, ClassId = 2, ActorType = eBattleActorType.BattleActorTypePlayer });
 
             var r1 = new TurnResultS2C { BattleId = 8080, RoundIndex = 1, State = start.Clone() };

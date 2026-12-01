@@ -101,7 +101,7 @@ namespace MmorpgClient.UI.EditorTools
                     Id = 13001, Rank = 2, RankLimit = 8, NextRankCost = 180,
                     Definition = new SkillDefinition
                     {
-                        id = 13001, name = "灵狐追击", type = "passive", category = "被动", originLabel = "追击", actionTags = 8,
+                        id = 13001, name = "灵影追击", type = "passive", category = "被动", originLabel = "追击", actionTags = 8,
                         maxRank = 8, targetTeam = "self", maxTargets = 1,
                         description = "出手后有概率触发灵影追击，并永久提升自身速度与闪避。"
                     }
@@ -380,9 +380,9 @@ namespace MmorpgClient.UI.EditorTools
         {
             var list = new PetListInfo { MaxPets = 8, ActivePetId = 900001 };
 
-            var lingyue = new PetInfo
+            var jiangling = new PetInfo
             {
-                PetId = 900001, PetTableId = 1, ModelId = 1001, Name = "灵玥", Level = 65,
+                PetId = 900001, PetTableId = 6, ModelId = 1006, Name = "绛铃", Level = 65,
                 Growth = 11850, RemainingPoints = 6, TotalPoints = 32, IsActive = true,
                 CultivationTier = 4, CultivationTierName = "神兽", CultivationArtKey = "divine",
                 Derived = new PetDerivedInfo
@@ -402,20 +402,20 @@ namespace MmorpgClient.UI.EditorTools
                     TotalPoints = 26, RemainingPoints = 22, Effective = true, ActivePresetSlot = 1
                 }
             };
-            AddDimensions(lingyue, 8, 12, 4, 8);
-            lingyue.Entries.Presets.Add(new PetEntryPresetSummary { SlotId = 1, Tag = 1, UsedPoints = 4 });
-            lingyue.Entries.Presets.Add(new PetEntryPresetSummary { SlotId = 2, Tag = 2, UsedPoints = 0 });
-            lingyue.Entries.Presets.Add(new PetEntryPresetSummary { SlotId = 3, Tag = 3, UsedPoints = 0 });
-            lingyue.Entries.Entries.Add(new PetEntryInfo { Id = 501, Sort = 1, Name = "物理伤害", Category = 1, Channel = 1, Cap = 20, PerPointBps = 50, Allocated = 0, EffectiveBps = 0, Icon = "physical" });
-            lingyue.Entries.Entries.Add(new PetEntryInfo { Id = 502, Sort = 2, Name = "法术伤害", Category = 1, Channel = 1, Cap = 20, PerPointBps = 50, Allocated = 4, EffectiveBps = 200, Icon = "magic" });
-            lingyue.Entries.Entries.Add(new PetEntryInfo { Id = 503, Sort = 3, Name = "封物命中", Category = 2, Channel = 2, Cap = 20, PerPointBps = 50, Allocated = 0, EffectiveBps = 0, Icon = "seal" });
-            lingyue.Entries.Entries.Add(new PetEntryInfo { Id = 504, Sort = 4, Name = "混乱命中", Category = 2, Channel = 2, Cap = 20, PerPointBps = 50, Allocated = 0, EffectiveBps = 0, Icon = "confusion" });
-            lingyue.Entries.Entries.Add(new PetEntryInfo { Id = 505, Sort = 5, Name = "治疗效果", Category = 3, Channel = 3, Cap = 20, PerPointBps = 50, Allocated = 0, EffectiveBps = 0, Icon = "healing" });
-            lingyue.Entries.Entries.Add(new PetEntryInfo { Id = 506, Sort = 6, Name = "护盾容量", Category = 3, Channel = 3, Cap = 20, PerPointBps = 50, Allocated = 0, EffectiveBps = 0, Icon = "shield" });
+            AddDimensions(jiangling, 8, 12, 4, 8);
+            jiangling.Entries.Presets.Add(new PetEntryPresetSummary { SlotId = 1, Tag = 1, UsedPoints = 4 });
+            jiangling.Entries.Presets.Add(new PetEntryPresetSummary { SlotId = 2, Tag = 2, UsedPoints = 0 });
+            jiangling.Entries.Presets.Add(new PetEntryPresetSummary { SlotId = 3, Tag = 3, UsedPoints = 0 });
+            jiangling.Entries.Entries.Add(new PetEntryInfo { Id = 501, Sort = 1, Name = "物理伤害", Category = 1, Channel = 1, Cap = 20, PerPointBps = 50, Allocated = 0, EffectiveBps = 0, Icon = "physical" });
+            jiangling.Entries.Entries.Add(new PetEntryInfo { Id = 502, Sort = 2, Name = "法术伤害", Category = 1, Channel = 1, Cap = 20, PerPointBps = 50, Allocated = 4, EffectiveBps = 200, Icon = "magic" });
+            jiangling.Entries.Entries.Add(new PetEntryInfo { Id = 503, Sort = 3, Name = "封物命中", Category = 2, Channel = 2, Cap = 20, PerPointBps = 50, Allocated = 0, EffectiveBps = 0, Icon = "seal" });
+            jiangling.Entries.Entries.Add(new PetEntryInfo { Id = 504, Sort = 4, Name = "混乱命中", Category = 2, Channel = 2, Cap = 20, PerPointBps = 50, Allocated = 0, EffectiveBps = 0, Icon = "confusion" });
+            jiangling.Entries.Entries.Add(new PetEntryInfo { Id = 505, Sort = 5, Name = "治疗效果", Category = 3, Channel = 3, Cap = 20, PerPointBps = 50, Allocated = 0, EffectiveBps = 0, Icon = "healing" });
+            jiangling.Entries.Entries.Add(new PetEntryInfo { Id = 506, Sort = 6, Name = "护盾容量", Category = 3, Channel = 3, Cap = 20, PerPointBps = 50, Allocated = 0, EffectiveBps = 0, Icon = "shield" });
 
-            var yunjiujiu = new PetInfo
+            var guideng = new PetInfo
             {
-                PetId = 900002, PetTableId = 4, ModelId = 1004, Name = "云啾啾", Level = 61,
+                PetId = 900002, PetTableId = 8, ModelId = 1008, Name = "桂灯童", Level = 61,
                 Growth = 11200, RemainingPoints = 4, TotalPoints = 28, IsActive = false,
                 CultivationTier = 2, CultivationTierName = "变异", CultivationArtKey = "mutant",
                 Derived = new PetDerivedInfo
@@ -424,11 +424,11 @@ namespace MmorpgClient.UI.EditorTools
                     PhysicalAttack = 1320, MagicAttack = 880, Defense = 660, Speed = 640
                 }
             };
-            AddDimensions(yunjiujiu, 6, 4, 12, 6);
+            AddDimensions(guideng, 6, 4, 12, 6);
 
-            var hutuantuan = new PetInfo
+            var landuoxian = new PetInfo
             {
-                PetId = 900003, PetTableId = 21, ModelId = 1021, Name = "葫团团", Level = 58,
+                PetId = 900003, PetTableId = 10, ModelId = 1010, Name = "岚铎仙", Level = 58,
                 Growth = 10940, RemainingPoints = 2, TotalPoints = 24, IsActive = false,
                 CultivationTier = 3, CultivationTierName = "灵兽", CultivationArtKey = "spirit",
                 Derived = new PetDerivedInfo
@@ -437,11 +437,11 @@ namespace MmorpgClient.UI.EditorTools
                     PhysicalAttack = 840, MagicAttack = 1120, Defense = 910, Speed = 495
                 }
             };
-            AddDimensions(hutuantuan, 14, 6, 2, 2);
+            AddDimensions(landuoxian, 14, 6, 2, 2);
 
-            list.Pets.Add(lingyue);
-            list.Pets.Add(yunjiujiu);
-            list.Pets.Add(hutuantuan);
+            list.Pets.Add(jiangling);
+            list.Pets.Add(guideng);
+            list.Pets.Add(landuoxian);
             return list;
         }
 

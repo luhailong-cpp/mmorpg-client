@@ -64,7 +64,6 @@ namespace MmorpgClient.UI.Ugui.Guild
         private readonly CanvasGroup _frameInput;
         private readonly Button[] _tabs = new Button[6];
         private readonly Image[] _tabMarkers = new Image[6];
-        private readonly Image[] _exactTabCaptions = new Image[6];
         private readonly Button _refresh;
         private readonly Button _openGuildWar;
         private RectTransform _modal;
@@ -107,11 +106,12 @@ namespace MmorpgClient.UI.Ugui.Guild
             _root = QdaoUguiFactory.CreateStretch("GuildWindow", parent, Vector4.zero);
             _root.gameObject.SetActive(false);
             var shade = _root.gameObject.AddComponent<Image>();
-            shade.color = new Color(.025f, .10f, .08f, .68f); shade.raycastTarget = true;
+            shade.color = new Color(0.010f, 0.036f, 0.030f, 0.86f); shade.raycastTarget = true;
             _root.gameObject.AddComponent<GameplayInputBlocker>();
+            // 1:1 原生 1932×814 整数像素渲染（右侧 17px 透明留白居中补偿 +8.5px），彻底消除 0.995x/1.327x 非整数重采样模糊
             _frame = QdaoUguiFactory.CreateCenteredRect("GuildFrame", _root, 1932, 814);
-            float scale = Mathf.Min(2560f / 1932f, 1080f / 814f);
-            _frame.localScale = new UnityEngine.Vector3(scale, scale, 1);
+            _frame.anchoredPosition = new Vector2(8f, 0f);
+            _frame.localScale = UnityEngine.Vector3.one;
             _frameInput = _frame.gameObject.AddComponent<CanvasGroup>();
             // 使用透明去底正式底板 GuildFidelity20261016/guild_empty_shell，避免旧不透明外底遮挡场景。
             var shell = Art(_frame, "guild_empty_shell", 0, 0, 1932, 814);
@@ -124,14 +124,11 @@ namespace MmorpgClient.UI.Ugui.Guild
             for (int i = 0; i < _tabs.Length; i++)
             {
                 GuildPage page = (GuildPage)i;
+                // 全部 6 枚页签统一使用霞鹜文楷动态排版，彻底消除“4 枚旧切字图片 + 2 枚动态字体”混排割裂
                 _tabs[i] = NamedButton(_frame, "GuildTab_" + page, titles[i],
-                    190 + i * 264, 87, 257, 62, () => Show(page), key: "guild_tab_normal", fontSize: 28);
+                    190 + i * 264, 87, 257, 62, () => Show(page), key: "guild_tab_normal", fontSize: 29);
                 _tabMarkers[i] = Line(_tabs[i].transform, "SelectedTabMarker", 110, 54, 37, 2);
                 _tabMarkers[i].color = QdaoUguiTheme.Html("#E3C681");
-                string originalCaption = i == 0 ? "tab-overview" : i == 1 ? "tab-members" : i == 4 ? "tab-activities" : i == 5 ? "tab-shop" : null;
-                float captionWidth = i == 0 ? 148 : i == 1 ? 72 : i == 4 ? 176 : 180;
-                if(originalCaption != null) _exactTabCaptions[i] = ExactArt(_tabs[i].transform, originalCaption, (257-captionWidth)*.5f, 10, captionWidth, 42);
-                else { var caption=_tabs[i].GetComponentInChildren<TMP_Text>();caption.fontSize=32;caption.fontStyle=FontStyles.Bold; }
             }
             _openGuildWar = GuildWarUiArt.ActionButton(_frame, "OpenGuildWar", "帮会争锋", 1516, 28, 238, 52,
                 () => GuildWarRequested?.Invoke(), danger: true, fontSize: 24);
@@ -250,10 +247,15 @@ namespace MmorpgClient.UI.Ugui.Guild
             _refresh.GetComponentInChildren<TMP_Text>().text = _client?.HasPendingEconomyWrite == true ? "恢复原请求" : "刷新";
             for (int i = 0; i < _tabs.Length; i++)
             {
-                _tabs[i].image.sprite = Load(i == (int)Page ? "guild_tab_selected" : "guild_tab_normal");
-                _tabs[i].GetComponentInChildren<TMP_Text>().color = _exactTabCaptions[i] != null ? Color.clear : i == (int)Page ? Cream : Ink;
-                if (_exactTabCaptions[i] != null) _exactTabCaptions[i].color = i == (int)Page ? Cream : Ink;
-                _tabMarkers[i].gameObject.SetActive(false);
+                bool active = i == (int)Page;
+                _tabs[i].image.sprite = Load(active ? "guild_tab_selected" : "guild_tab_normal");
+                var caption = _tabs[i].GetComponentInChildren<TMP_Text>();
+                if (caption != null)
+                {
+                    caption.color = active ? QdaoUguiTheme.GuildTabCream : QdaoUguiTheme.GuildRichInk;
+                    QdaoUguiTheme.ApplyTypography(caption, active ? QdaoUiTypographyRole.Primary : QdaoUiTypographyRole.Heading);
+                }
+                _tabMarkers[i].gameObject.SetActive(active);
             }
             RenderIdentity();
             switch (Page)
@@ -414,7 +416,7 @@ namespace MmorpgClient.UI.Ugui.Guild
                 filledClip.gameObject.AddComponent<RectMask2D>();
                 var filledText = FidelityLabel(filledClip, "GuildUpgradeFundsFilledValue", upgradeFundsText.text,
                     2, -3, 365, 27, 17, Cream, align: TextAlignmentOptions.Center);
-                filledText.font = upgradeFundsText.font;
+                QdaoUguiTheme.ApplyTypographyAuto(filledText);
                 filledText.fontStyle = upgradeFundsText.fontStyle;
             }
             Art(_rail, "guild_announcement", -2, 388, 546, 144);

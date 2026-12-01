@@ -35,8 +35,8 @@ namespace MmorpgClient.Tests.EditMode.Battle
             var pet = new PetInfo
             {
                 PetId = PetA,
-                PetTableId = 1,
-                Name = "灵狐",
+                PetTableId = 6,
+                Name = "绛铃",
                 Level = 10,
                 PoolId = 4,
                 TotalPoints = remaining + allocated,
@@ -72,7 +72,7 @@ namespace MmorpgClient.Tests.EditMode.Battle
             _net.PushNotify(MessageIds.NotifyPetListChanged, new PetListChangedS2C { Pets = MakeList() });
             _client.RequestShop();
             var response = new GetPetShopResponse { Gold = gold, NextPurchaseSequence = sequence };
-            response.Offers.Add(new PetShopOffer { PetTableId = 1, Name = "灵狐", PriceGold = price });
+            response.Offers.Add(new PetShopOffer { PetTableId = 6, Name = "绛铃", PriceGold = price });
             _net.CallsOf(MessageIds.GetPetShop).Last().Respond(response);
         }
 
@@ -80,9 +80,9 @@ namespace MmorpgClient.Tests.EditMode.Battle
         public void PurchaseTimeoutRetriesOriginalSequenceAndPriceAfterRefresh()
         {
             OpenShop();
-            _client.BuyPet(1, 500);
+            _client.BuyPet(6, 500);
             var first = _net.CallsOf(MessageIds.BuyPet).Single();
-            _client.BuyPet(1, 500);
+            _client.BuyPet(6, 500);
             Assert.That(_net.CallsOf(MessageIds.BuyPet).Count, Is.EqualTo(1));
             first.FailWith("timeout");
             Assert.That(_client.HasPendingPurchase, Is.True);
@@ -104,9 +104,9 @@ namespace MmorpgClient.Tests.EditMode.Battle
         {
             OpenShop();
             _client.BuyPet(99, 500);
-            _client.BuyPet(1, 499);
+            _client.BuyPet(6, 499);
             _client.Pets.MaxPets = (uint)_client.Pets.Pets.Count;
-            _client.BuyPet(1, 500);
+            _client.BuyPet(6, 500);
             Assert.That(_net.CallsOf(MessageIds.BuyPet), Is.Empty);
             Assert.That(_client.Busy, Is.False);
         }
@@ -115,7 +115,7 @@ namespace MmorpgClient.Tests.EditMode.Battle
         public void PurchaseDisconnectIgnoresOldResponseAndRetryKeepsOriginalRequest()
         {
             OpenShop();
-            _client.BuyPet(1, 500);
+            _client.BuyPet(6, 500);
             var old = _net.CallsOf(MessageIds.BuyPet).Single();
             _net.RaiseDisconnected();
             old.Respond(new BuyPetResponse { Pets = MakeList(), PetId = PetA, NextPurchaseSequence = 8 });

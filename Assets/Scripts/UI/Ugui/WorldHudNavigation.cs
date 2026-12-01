@@ -286,10 +286,10 @@ namespace MmorpgClient.UI.Ugui
             label.enableAutoSizing = true;
             label.fontSizeMin = 21;
             label.fontSizeMax = 30;
-            label.font = QdaoUguiTheme.ResolveFont();
             label.fontStyle = FontStyles.Bold;
             label.fontWeight = FontWeight.Bold;
             label.color = Ink;
+            QdaoUguiTheme.ApplyTypographyAuto(label);
             label.alignment = TextAlignmentOptions.MidlineLeft;
             label.textWrappingMode = TextWrappingModes.NoWrap;
             label.overflowMode = TextOverflowModes.Ellipsis;

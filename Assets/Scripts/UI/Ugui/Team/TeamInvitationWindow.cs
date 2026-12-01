@@ -345,16 +345,16 @@ namespace MmorpgClient.UI.Ugui.Team
         {
             TeamUiArt.Art(parent, "application_card", x, y, w, h);
             var input = QdaoUguiFactory.CreateInputField(name, parent, x + 16, y, w - 32, h, hint, limit);
-            input.textComponent.font = Social.SocialUiArt.BodyFont;
             input.textComponent.fontSize = 28;
             input.textComponent.richText = false;
             input.textComponent.color = Ink;
+            QdaoUguiTheme.ApplyTypographyAuto(input.textComponent);
             if (input.placeholder is TMP_Text placeholder)
             {
-                placeholder.font = Social.SocialUiArt.BodyFont;
                 placeholder.fontSize = 27;
                 placeholder.richText = false;
                 placeholder.color = Muted;
+                QdaoUguiTheme.ApplyTypographyAuto(placeholder);
             }
             return input;
         }

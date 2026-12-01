@@ -29,7 +29,7 @@ public static class AttributePanelV10Verification
     {
         "button_primary", "button_scheme", "button_secondary", "close_button", "close_tassel",
         "divider", "dropdown_arrow", "notice_icon", "paper_tile", "pet_card_normal", "pet_card_selected",
-        "portrait_frame", "portrait_fuxiaohu", "portrait_hutuantuan", "portrait_lingyue", "portrait_yunjiujiu",
+        "portrait_frame",
         "section_header", "slider_fill", "slider_thumb", "slider_track", "stat_field", "step_minus",
         "step_plate", "step_plus", "tab_horizontal", "tab_vertical_normal", "tab_vertical_selected",
         "title_character", "title_pet", "title_plate", "window_frame"
@@ -443,13 +443,15 @@ public static class AttributePanelV10Verification
     private static PetListInfo PetFixture(int count)
     {
         var data = new PetListInfo { MaxPets = 10, ActivePetId = count == 0 ? 0UL : 1UL };
-        string[] names = { "灵狐", "石灵", "金猊", "云鹤" };
+        string[] names = { "绛铃", "石灵", "金猊", "桂灯童" };
+        uint[] tableIds = { 6u, 2u, 3u, 8u };
+        uint[] modelIds = { 1006u, 1002u, 1003u, 1008u };
         string[] dimensions = { "体质", "灵力", "力量", "敏捷" };
         for (int i = 0; i < count; i++)
         {
             var pet = new PetInfo
             {
-                PetId = (ulong)(i + 1), PetTableId = (uint)(i % 4 + 1), ModelId = (uint)(1001 + i % 4),
+                PetId = (ulong)(i + 1), PetTableId = tableIds[i % 4], ModelId = modelIds[i % 4],
                 Name = names[i % 4] + (i < 4 ? string.Empty : "·" + (i + 1)), Level = 75, IsActive = i == 0,
                 Growth = 10000, RemainingPoints = 12, TotalPoints = 212, Desc = "编辑器宝宝培养视觉样例。"
             };

@@ -94,11 +94,12 @@ namespace MmorpgClient.UI.Ugui.Social
         {
             var input=QdaoUguiFactory.CreateInputField(name,parent,x,y,w,h,hint,limit);
             input.lineType=multiline?TMP_InputField.LineType.MultiLineNewline:TMP_InputField.LineType.SingleLine;
-            input.textComponent.font=QdaoUguiTheme.ResolveFont();input.textComponent.fontSize=24;
+            input.textComponent.fontSize=24;
             input.textComponent.color=Ink;input.textComponent.richText=false;
             input.textComponent.textWrappingMode=multiline?TextWrappingModes.Normal:TextWrappingModes.NoWrap;
             input.textComponent.alignment=multiline?TextAlignmentOptions.TopLeft:TextAlignmentOptions.MidlineLeft;
-            if(input.placeholder is TMP_Text hintText){hintText.font=input.textComponent.font;hintText.fontSize=24;hintText.color=Muted;hintText.richText=false;}
+            QdaoUguiTheme.ApplyTypographyAuto(input.textComponent);
+            if(input.placeholder is TMP_Text hintText){hintText.fontSize=24;hintText.color=Muted;hintText.richText=false;QdaoUguiTheme.ApplyTypographyAuto(hintText);}
             input.SetTextWithoutNotify(value??"");return input;
         }
         private void FPortrait(UnityEngine.Transform parent,ulong id,float x,float y,float size)

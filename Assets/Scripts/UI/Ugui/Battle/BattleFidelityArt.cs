@@ -94,8 +94,8 @@ namespace MmorpgClient.UI.Ugui.Battle
             {
                 if(label.name=="RoundA"||label.name=="RoundB")
                 {
-                    label.font=QdaoUguiTheme.ResolveFont();
                     if(!hasArenaRoundBase)label.color=QdaoRefreshArt.Ivory;
+                    QdaoUguiTheme.ApplyTypographyAuto(label);
                 }
                 if(label.name=="Hint"||label.name=="TargetHint"||label.name=="Phase")label.color=Ink;
             }

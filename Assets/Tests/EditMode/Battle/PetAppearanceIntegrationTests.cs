@@ -27,10 +27,8 @@ namespace MmorpgClient.Tests.EditMode.Battle
         [Serializable] private sealed class DeliveryClip { public string action, direction; }
         private static readonly string[] DeliveredPetIds =
         {
-            "01-zhuling", "02-jiangling", "03-shuangtuan", "04-guideng", "05-yanyuling",
-            "06-xiluo", "07-cangzhanglin", "08-zhufengli", "09-chishakui", "10-xuanchaogui",
-            "11-xiajiaolu", "12-yuexianshi", "13-yalingtong", "14-feierling", "15-landuoxian",
-            "16-luhualing", "legacy-hu-tuan-tuan", "legacy-fu-xiao-hu", "legacy-yun-jiu-jiu", "legacy-ling-yue"
+            "02-jiangling", "04-guideng", "07-cangzhanglin", "12-yuexianshi",
+            "13-yalingtong", "14-feierling", "15-landuoxian", "16-luhualing"
         };
 
         private GameObject Own(GameObject fixture)
@@ -138,13 +136,13 @@ namespace MmorpgClient.Tests.EditMode.Battle
                     Assert.That(clip.FrameAt((i + .5f) * frameSeconds, false), Is.SameAs(strip.Frames[i]), label);
                 }
             }
-            Assert.That(published, Is.EqualTo(40), "All twenty pets need both authored directions for every combat action.");
+            Assert.That(published, Is.EqualTo(16), "All eight kept pets need both authored directions for every combat action.");
             Assert.That(QdaoActionResources.ResidentClipCount, Is.EqualTo(baseline));
         }
 
         private static IEnumerable<TestCaseData> BoundPetCases()
         {
-            foreach (uint tableId in new uint[] { 1, 4 }.Concat(Enumerable.Range(5, 18).Select(x => (uint)x)))
+            foreach (uint tableId in new uint[] { 6, 8, 10, 12, 16, 17, 18, 20 })
             foreach (bool east in new[] { true, false })
                 yield return new TestCaseData(tableId, east);
         }
@@ -228,7 +226,7 @@ namespace MmorpgClient.Tests.EditMode.Battle
                         Assert.That(buttons.Single(x => x.name == "Preview_" + action + "Plate").interactable,
                             Is.EqualTo(Declared(entry.id, action, direction)), entry.id + "/" + action + "/" + direction);
                 }
-                preview.Select("legacy-yun-jiu-jiu");
+                preview.Select("02-jiangling");
                 foreach (var direction in new[] { "E", "W" })
                 {
                     buttons.Single(x => x.name == (direction == "E" ? "FaceEastPlate" : "FaceWestPlate")).onClick.Invoke();
@@ -236,11 +234,11 @@ namespace MmorpgClient.Tests.EditMode.Battle
                     {
                         buttons.Single(x => x.name == "Preview_" + action + "Plate").onClick.Invoke();
                         Assert.That(preview.ActiveAction, Is.EqualTo(action));
-                        Assert.That(preview.CurrentSprite.name, Does.StartWith("legacy-yun-jiu-jiu_archived_" + action + "_" + direction));
+                        Assert.That(preview.CurrentSprite.name, Does.StartWith("02-jiangling_archived_" + action + "_" + direction));
                         typeof(PetArchivePreview).GetField("_elapsed", Hidden).SetValue(preview, 2f);
                         typeof(PetArchivePreview).GetMethod("Update", Hidden).Invoke(preview, null);
                         Assert.That(preview.ActiveAction, Is.EqualTo("idle"));
-                        Assert.That(preview.CurrentSprite.name, Does.StartWith("legacy-yun-jiu-jiu_archived_idle_" + direction));
+                        Assert.That(preview.CurrentSprite.name, Does.StartWith("02-jiangling_archived_idle_" + direction));
                         Assert.That(QdaoActionResources.ResidentClipCount, Is.EqualTo(baseline + 1));
                     }
                 }
@@ -270,26 +268,30 @@ namespace MmorpgClient.Tests.EditMode.Battle
         }
 
         [Test]
-        public void CatalogHasTwentyDistinctServerBindingsAndPreservesUnmappedLegacySpecies()
+        public void CatalogHasEightDistinctServerBindingsAndPreservesUnmappedLegacySpecies()
         {
-            Assert.That(QdaoPetCatalog.Entries.Count, Is.EqualTo(20));
-            Assert.That(QdaoPetCatalog.Entries.Select(x => x.id).Distinct().Count(), Is.EqualTo(20));
-            Assert.That(QdaoPetCatalog.Resolve(1, 1001)?.id, Is.EqualTo("legacy-ling-yue"));
-            Assert.That(QdaoPetCatalog.Resolve(4, 1004)?.id, Is.EqualTo("legacy-yun-jiu-jiu"));
+            Assert.That(QdaoPetCatalog.Entries.Count, Is.EqualTo(8));
+            Assert.That(QdaoPetCatalog.Entries.Select(x => x.id).Distinct().Count(), Is.EqualTo(8));
             Assert.That(QdaoPetCatalog.Resolve(2, 1002), Is.Null, "Stone spirit has no proven new identity.");
             Assert.That(QdaoPetCatalog.Resolve(3, 1003), Is.Null);
-            Assert.That(QdaoPetCatalog.Resolve(2, 1001), Is.Null, "Table identity wins over a conflicting model.");
-            Assert.That(QdaoPetCatalog.Resolve(1, 1004), Is.Null);
-            Assert.That(QdaoPetCatalog.Resolve(0, 1001)?.id, Is.EqualTo("legacy-ling-yue"));
-            string[] added = { "01-zhuling", "02-jiangling", "03-shuangtuan", "04-guideng", "05-yanyuling",
-                "15-landuoxian", "06-xiluo", "07-cangzhanglin", "08-zhufengli", "09-chishakui",
-                "10-xuanchaogui", "12-yuexianshi", "16-luhualing", "14-feierling", "11-xiajiaolu",
-                "13-yalingtong", "legacy-hu-tuan-tuan", "legacy-fu-xiao-hu" };
-            for (uint i = 0; i < added.Length; i++)
+            Assert.That(QdaoPetCatalog.Resolve(2, 1006), Is.Null, "Table identity wins over a conflicting model.");
+            Assert.That(QdaoPetCatalog.Resolve(6, 1008), Is.Null);
+            (uint tableId, uint modelId, string id)[] kept =
             {
-                Assert.That(QdaoPetCatalog.Resolve(5 + i, 1005 + i)?.id, Is.EqualTo(added[i]));
-                Assert.That(QdaoPetCatalog.Resolve(0, 1005 + i)?.id, Is.EqualTo(added[i]));
-                Assert.That(QdaoPetCatalog.Resolve(5 + i, 1001), Is.Null);
+                (6u, 1006u, "02-jiangling"),
+                (8u, 1008u, "04-guideng"),
+                (10u, 1010u, "15-landuoxian"),
+                (12u, 1012u, "07-cangzhanglin"),
+                (16u, 1016u, "12-yuexianshi"),
+                (17u, 1017u, "16-luhualing"),
+                (18u, 1018u, "14-feierling"),
+                (20u, 1020u, "13-yalingtong"),
+            };
+            foreach (var (tableId, modelId, id) in kept)
+            {
+                Assert.That(QdaoPetCatalog.Resolve(tableId, modelId)?.id, Is.EqualTo(id));
+                Assert.That(QdaoPetCatalog.Resolve(0, modelId)?.id, Is.EqualTo(id));
+                Assert.That(QdaoPetCatalog.Resolve(tableId, 1002), Is.Null);
             }
         }
 
@@ -314,11 +316,11 @@ namespace MmorpgClient.Tests.EditMode.Battle
         public void BattlePetUsesTableIdentityAndNeverTheOwnersPlayerAppearance()
         {
             var pet = new BattleActorState { ActorId = 999, OwnerPlayerId = 17, PetId = 300,
-                PetTableId = 1, ActorType = eBattleActorType.BattleActorTypePet,
+                PetTableId = 6, ActorType = eBattleActorType.BattleActorTypePet,
                 AppearanceId = "00_reference_topright_boy", ClassId = 1 };
             int calls = 0;
             Assert.That(BattleArtCatalog.CharacterIdFor(pet, _ => { calls++; return "29_he_xiangu"; }),
-                Is.EqualTo("legacy-ling-yue"));
+                Is.EqualTo("02-jiangling"));
             Assert.That(calls, Is.Zero);
             pet.PetTableId = 2;
             Assert.That(BattleArtCatalog.CharacterIdFor(pet), Is.EqualTo(QdaoPetCatalog.UnknownIdentity));
@@ -335,10 +337,10 @@ namespace MmorpgClient.Tests.EditMode.Battle
             try
             {
                 view.Apply(new BattleActorState { ActorId = 99, ActorType = eBattleActorType.BattleActorTypePet,
-                    PetTableId = 1, OwnerPlayerId = 7, MaxHealth = 100, MaxMana = 100 });
+                    PetTableId = 6, OwnerPlayerId = 7, MaxHealth = 100, MaxMana = 100 });
                 var body = (UnityEngine.UI.Image)typeof(BattleUnitView).GetField("_body", Hidden).GetValue(view);
                 Assert.That(body.sprite != null && body.sprite.texture != null, Is.True);
-                Assert.That(body.sprite.name, Does.StartWith("legacy-ling-yue_archived_idle_"));
+                Assert.That(body.sprite.name, Does.StartWith("02-jiangling_archived_idle_"));
                 Assert.That(QdaoActionResources.ResidentClipCount, Is.EqualTo(baseline + 1));
                 view.StopAction();
                 Assert.That(body.sprite != null, Is.True);
@@ -358,7 +360,7 @@ namespace MmorpgClient.Tests.EditMode.Battle
             var net = new FakeBattleTransport();
             var client = new PetClient(net);
             var list = new PetListInfo { ActivePetId = 101 };
-            list.Pets.Add(new PetInfo { PetId = 101, PetTableId = 1, ModelId = 1001 });
+            list.Pets.Add(new PetInfo { PetId = 101, PetTableId = 6, ModelId = 1006 });
             net.PushNotify(MessageIds.NotifyPetListChanged, new PetListChangedS2C { Pets = list });
             var go = Own(new GameObject("PetGallery", typeof(RectTransform), typeof(Canvas)));
             try
@@ -395,10 +397,10 @@ namespace MmorpgClient.Tests.EditMode.Battle
                 world.SpawnActor(10, ActorKind.Npc, 1, Vector3.zero, Vector3.zero);
                 world.SetLocalPlayer(10);
                 var list = new PetListInfo { ActivePetId = 301 };
-                list.Pets.Add(new PetInfo { PetId = 301, PetTableId = 4, ModelId = 1004 });
+                list.Pets.Add(new PetInfo { PetId = 301, PetTableId = 8, ModelId = 1008 });
                 net.PushNotify(MessageIds.NotifyPetListChanged, new PetListChangedS2C { Pets = list });
                 Tick(companion);
-                Assert.That(companion.PetIdentity, Is.EqualTo("legacy-yun-jiu-jiu"));
+                Assert.That(companion.PetIdentity, Is.EqualTo("04-guideng"));
                 Assert.That(world.Actors.Count, Is.EqualTo(1));
                 foreach (var entry in QdaoPetCatalog.Entries)
                 {
@@ -443,10 +445,10 @@ namespace MmorpgClient.Tests.EditMode.Battle
                 world.SpawnActor(10, ActorKind.Npc, 1, Vector3.zero, Vector3.zero);
                 world.SetLocalPlayer(10);
                 var list = new PetListInfo { ActivePetId = 301 };
-                list.Pets.Add(new PetInfo { PetId = 301, PetTableId = 4, ModelId = 1004 });
+                list.Pets.Add(new PetInfo { PetId = 301, PetTableId = 8, ModelId = 1008 });
                 net.PushNotify(MessageIds.NotifyPetListChanged, new PetListChangedS2C { Pets = list });
                 Tick(companion);
-                Assert.That(companion.PetIdentity, Is.EqualTo("legacy-yun-jiu-jiu"));
+                Assert.That(companion.PetIdentity, Is.EqualTo("04-guideng"));
 
                 // 穿戴灵宠幻化后，大世界跟随灵宠立即切换为幻化资源键
                 list.Pets[0].CosmeticId = 1;
@@ -459,14 +461,14 @@ namespace MmorpgClient.Tests.EditMode.Battle
                 list.Pets[0].CosmeticArtKey = "missing-cosmetic-art-key";
                 net.PushNotify(MessageIds.NotifyPetListChanged, new PetListChangedS2C { Pets = list });
                 Tick(companion);
-                Assert.That(companion.PetIdentity, Is.EqualTo("legacy-yun-jiu-jiu"));
+                Assert.That(companion.PetIdentity, Is.EqualTo("04-guideng"));
 
                 // 恢复原形清空幻化后还原基础物种外观
                 list.Pets[0].CosmeticId = 0;
                 list.Pets[0].CosmeticArtKey = "";
                 net.PushNotify(MessageIds.NotifyPetListChanged, new PetListChangedS2C { Pets = list });
                 Tick(companion);
-                Assert.That(companion.PetIdentity, Is.EqualTo("legacy-yun-jiu-jiu"));
+                Assert.That(companion.PetIdentity, Is.EqualTo("04-guideng"));
             }
             finally { DestroyFixture(world.Root.gameObject); }
         }
@@ -479,7 +481,7 @@ namespace MmorpgClient.Tests.EditMode.Battle
             try
             {
                 var animator = go.AddComponent<QdaoPetSpriteAnimator>();
-                animator.SetIdentity("legacy-yun-jiu-jiu");
+                animator.SetIdentity("04-guideng");
                 Assert.That(go.TryGetComponent<SpriteRenderer>(out var renderer), Is.True);
                 Assert.That(renderer.sprite, Is.SameAs(animator.CurrentSprite));
                 Assert.That(animator.CurrentSprite != null, Is.True);
@@ -489,7 +491,7 @@ namespace MmorpgClient.Tests.EditMode.Battle
                 Assert.That(animator.CurrentSprite, Is.Null);
                 Assert.That(QdaoActionResources.ResidentClipCount, Is.EqualTo(baseline));
                 SetFixtureActive(go, true);
-                Assert.That(animator.CurrentSprite.name, Does.StartWith("legacy-yun-jiu-jiu_archived_idle_E_"));
+                Assert.That(animator.CurrentSprite.name, Does.StartWith("04-guideng_archived_idle_E_"));
                 Assert.That(QdaoActionResources.ResidentClipCount, Is.EqualTo(baseline + 1));
                 DestroyFixture(go);
                 Assert.That(QdaoActionResources.ResidentClipCount, Is.EqualTo(baseline));

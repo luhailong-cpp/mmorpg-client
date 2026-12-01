@@ -23,6 +23,8 @@ namespace MmorpgClient.World
             public float pixelsPerUnit;
             public float pivotX, pivotY;
             public int frameWidth, frameHeight;
+            public string battleEastDirection;
+            public string battleWestDirection;
             public Clip[] clips;
         }
 
@@ -93,6 +95,32 @@ namespace MmorpgClient.World
                 _entry = null;
                 if (entry != null && --entry.Users == 0) Release(entry);
             }
+        }
+
+        /// <summary>
+        /// 解析角色在战斗中的朝向槽位：默认兼容历史 E/W；3D→2D 新产线可在 manifest.json 中声明
+        /// battleEastDirection="SE" 与 battleWestDirection="NW"，让人物与 2.5D 八卦台及灵宠保持同一斜俯视空间。
+        /// </summary>
+        public static string ResolveBattleDirection(string characterId, bool facingEast, string resourceRoot = ResourceRoot)
+        {
+            var fallback = facingEast ? "E" : "W";
+            var manifest = LoadManifest(characterId, resourceRoot);
+            if (manifest == null) return fallback;
+            var authored = facingEast ? manifest.battleEastDirection : manifest.battleWestDirection;
+            if (facingEast && (authored == "SE" || authored == "E")) return authored;
+            if (!facingEast && (authored == "NW" || authored == "W")) return authored;
+            return fallback;
+        }
+
+        internal static string ResolveBattleDirectionFromManifest(string characterId, bool facingEast, string manifestJson)
+        {
+            var fallback = facingEast ? "E" : "W";
+            var manifest = ParseManifest(characterId, manifestJson);
+            if (manifest == null) return fallback;
+            var authored = facingEast ? manifest.battleEastDirection : manifest.battleWestDirection;
+            if (facingEast && (authored == "SE" || authored == "E")) return authored;
+            if (!facingEast && (authored == "NW" || authored == "W")) return authored;
+            return fallback;
         }
 
         public static Lease Acquire(string characterId, string action, string direction, string resourceRoot = ResourceRoot)
@@ -260,7 +288,8 @@ namespace MmorpgClient.World
         {
             if (action == "run") return direction == "N" || direction == "NE" || direction == "E" ||
                 direction == "SE" || direction == "S" || direction == "SW" || direction == "W" || direction == "NW";
-            return (action == "idle" || action == "attack" || action == "hit" || action == "cast") && (direction == "E" || direction == "W");
+            return (action == "idle" || action == "attack" || action == "hit" || action == "cast") &&
+                (direction == "E" || direction == "W" || direction == "SE" || direction == "NW");
         }
         private static bool ValidRoot(string root)
             => root == ResourceRoot || root == PetResourceRoot || root == QdaoRunVariants.CurrentRoot;

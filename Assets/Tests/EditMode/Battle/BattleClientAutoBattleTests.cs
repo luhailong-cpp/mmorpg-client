@@ -541,7 +541,7 @@ namespace MmorpgClient.Tests.EditMode.Battle
             };
             prep.SelfAvailableSeals.Add(new BattlePrepSealOption { SealId = 101u, EffectId = 1u, Name = "破阵锐印" });
             prep.SelfAvailableSeals.Add(new BattlePrepSealOption { SealId = 103u, EffectId = 6u, Name = "固阵守印" });
-            prep.SelfAvailablePets.Add(new BattlePrepPetOption { PetId = 5001UL, PetTableId = 1u, PetName = "灵狐", Level = 30u });
+            prep.SelfAvailablePets.Add(new BattlePrepPetOption { PetId = 5001UL, PetTableId = 6u, PetName = "绛铃", Level = 30u });
             prep.SelfAvailablePets.Add(new BattlePrepPetOption { PetId = 5002UL, PetTableId = 2u, PetName = "石灵", Level = 30u });
             prep.TeamStates.Add(new BattlePrepPlayerState
             {
@@ -549,8 +549,8 @@ namespace MmorpgClient.Tests.EditMode.Battle
                 TeamIndex = 0u,
                 SelectedSealId = 101u,
                 SelectedPetId = 5001UL,
-                SelectedPetTableId = 1u,
-                SelectedPetName = "灵狐",
+                SelectedPetTableId = 6u,
+                SelectedPetName = "绛铃",
                 Ready = false,
             });
 

@@ -348,5 +348,58 @@ namespace MmorpgClient.Tests.EditMode.Battle
             Assert.That(client.Grudges.Count, Is.EqualTo(0));
             Assert.That(client.GuildWall, Is.Null);
         }
+
+        [Test]
+        public void Master1to1SameSourceAssets_LayoutManifestAndZeroStaticDrift_AreIntact()
+        {
+            string masterDir = System.IO.Path.Combine(
+                UnityEngine.Application.dataPath,
+                "Resources", "UI", "Ugui", "JianghuDuelV1", "Master1to1");
+            string layoutPath = System.IO.Path.Combine(masterDir, "layout.json");
+            Assert.That(System.IO.File.Exists(layoutPath), Is.True, "Missing Master1to1/layout.json");
+
+            string json = System.IO.File.ReadAllText(layoutPath);
+            Assert.That(json, Does.Contain("\"masterWidth\": 1672"));
+            Assert.That(json, Does.Contain("\"masterHeight\": 941"));
+            Assert.That(json, Does.Contain("\"leftDecor\": 0"));
+            Assert.That(json, Does.Contain("\"rightDecor\": 0"));
+            Assert.That(json, Does.Contain("\"bottomMountains\": 0"));
+
+            string[] requiredPngs =
+            {
+                "shell_master_1672x941.png",
+                "frame_tab1_challenge.png",
+                "frame_tab2_grudges.png",
+                "frame_tab3_guild_wall.png",
+                "popup_shell_invite.png",
+                "popup_shell_clear.png",
+                "tab_selected.png",
+                "tab_normal.png",
+                "btn_primary_ornate.png",
+                "btn_secondary_ornate.png",
+                "btn_primary_compact.png",
+                "btn_secondary_compact.png",
+                "btn_danger_compact.png",
+                "btn_refresh_small.png",
+                "btn_replay_jade.png",
+                "input_field_bg.png",
+                "card_writ_selected.png",
+                "card_writ_normal.png",
+                "art_writ_silver_envelope.png",
+                "art_writ_gold_scroll.png",
+                "art_clear_coins.png",
+                "art_clear_charm.png",
+                "seal_win.png",
+                "seal_lose.png",
+                "seal_draw.png",
+                "avatar_frame_ring.png",
+            };
+            foreach (string png in requiredPngs)
+            {
+                string full = System.IO.Path.Combine(masterDir, png);
+                Assert.That(System.IO.File.Exists(full), Is.True, "Missing 1:1 sprite: " + png);
+                Assert.That(System.IO.File.Exists(full + ".meta"), Is.True, "Missing .meta: " + png);
+            }
+        }
     }
 }

@@ -43,9 +43,10 @@ namespace MmorpgClient.UI.Ugui.Social
         {
             Solid(parent,name+"Border",x-1,y-1,w+2,h+2,Gold);Solid(parent,name+"Paper",x,y,w,h,QdaoUguiTheme.Html("#FFF8E9"));
             var input=QdaoUguiFactory.CreateInputField(name,parent,x,y,w,h,hint,limit);input.lineType=multiline?TMP_InputField.LineType.MultiLineNewline:TMP_InputField.LineType.SingleLine;
-            input.textComponent.font=BodyFont;input.textComponent.fontSize=27;input.textComponent.richText=false;input.textComponent.color=Ink;input.textComponent.alignment=multiline?TextAlignmentOptions.TopLeft:TextAlignmentOptions.MidlineLeft;
+            input.textComponent.fontSize=27;input.textComponent.richText=false;input.textComponent.color=Ink;input.textComponent.alignment=multiline?TextAlignmentOptions.TopLeft:TextAlignmentOptions.MidlineLeft;
             input.textComponent.textWrappingMode=multiline?TextWrappingModes.Normal:TextWrappingModes.NoWrap;
-            if(input.placeholder is TMP_Text placeholder){placeholder.font=BodyFont;placeholder.fontSize=25;placeholder.color=Muted;placeholder.richText=false;}
+            QdaoUguiTheme.ApplyTypographyAuto(input.textComponent);
+            if(input.placeholder is TMP_Text placeholder){placeholder.fontSize=25;placeholder.color=Muted;placeholder.richText=false;QdaoUguiTheme.ApplyTypographyAuto(placeholder);}
             input.SetTextWithoutNotify(value??"");return input;
         }
         public static ScrollRect Scroll(UnityEngine.Transform parent,string name,float x,float y,float w,float h,out RectTransform content)

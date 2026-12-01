@@ -222,16 +222,16 @@ namespace MmorpgClient.UI.Ugui.TacticalPuzzle
                 outline.effectColor = BorderGold;
                 outline.effectDistance = new Vector2(1.4f, -1.4f);
             }
-            input.textComponent.font = QdaoUguiTheme.ResolveFont();
             input.textComponent.fontSize = 20f;
             input.textComponent.color = Ink;
             input.textComponent.richText = false;
+            QdaoUguiTheme.ApplyTypographyAuto(input.textComponent);
             if (input.placeholder is TMP_Text ph)
             {
-                ph.font = input.textComponent.font;
                 ph.fontSize = 19f;
                 ph.color = Sub;
                 ph.richText = false;
+                QdaoUguiTheme.ApplyTypographyAuto(ph);
             }
             input.SetTextWithoutNotify(value ?? "");
             return input;

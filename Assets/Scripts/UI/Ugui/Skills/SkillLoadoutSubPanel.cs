@@ -1014,7 +1014,6 @@ namespace MmorpgClient.UI.Ugui.Skills
             TextAlignmentOptions align = TextAlignmentOptions.MidlineLeft, bool bold = false)
         {
             var t = QdaoUguiFactory.CreateText(name, parent, x, y, w, h, value, size, color, align);
-            t.font = QdaoUguiTheme.ResolveFont();
             t.fontStyle = bold ? FontStyles.Bold : FontStyles.Normal;
             t.richText = false;
             t.raycastTarget = false;

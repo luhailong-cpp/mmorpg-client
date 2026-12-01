@@ -87,7 +87,7 @@ namespace MmorpgClient.Tests.EditMode.Role
                 WuxingElement = 1u,
                 SeasonSealId = 101u,
                 ActivePetTableId = 3u,
-                ActivePetName = "灵狐",
+                ActivePetName = "绛铃",
                 ActivePetElement = 3u,
                 UsedFreePreset = true,
             };

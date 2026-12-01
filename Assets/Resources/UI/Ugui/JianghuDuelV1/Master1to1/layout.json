@@ -1,0 +1,354 @@
+{
+  "schema": "qdao-ui-1to1-layout-v1",
+  "masterWidth": 1672,
+  "masterHeight": 941,
+  "masterApprovedFiles": [
+    "designs/ui-standard-references/jianghu-duel/01-challenge-approved.png",
+    "designs/ui-standard-references/jianghu-duel/02-grudges-approved.png",
+    "designs/ui-standard-references/jianghu-duel/03-guild-wall-approved.png",
+    "designs/ui-standard-references/jianghu-duel/04-popups-approved.png"
+  ],
+  "staticLockDiffMax": {
+    "leftDecor": 0,
+    "rightDecor": 0,
+    "bottomMountains": 0
+  },
+  "rects": {
+    "titleLabel": [
+      636,
+      30,
+      400,
+      62
+    ],
+    "closeHit": [
+      1544,
+      28,
+      92,
+      92
+    ],
+    "headerBar": [
+      166,
+      98,
+      1370,
+      62
+    ],
+    "tabs": [
+      [
+        159,
+        167,
+        294,
+        65
+      ],
+      [
+        461,
+        167,
+        305,
+        64
+      ],
+      [
+        774,
+        167,
+        307,
+        64
+      ]
+    ],
+    "innerFrame": [
+      153,
+      238,
+      1388,
+      580
+    ],
+    "footerBanner": [
+      166,
+      832,
+      1126,
+      62
+    ],
+    "footerClearBtn": [
+      1306,
+      830,
+      220,
+      65
+    ],
+    "popupInvite": [
+      779,
+      426
+    ],
+    "popupClear": [
+      1055,
+      460
+    ]
+  },
+  "assets": {
+    "shell_master": {
+      "file": "shell_master_1672x941.png",
+      "width": 1672,
+      "height": 941,
+      "sha256": "fa8ca411c9256b2dbb962d77d9b9c4f4c60fef079bc73fcea1278aa47314d4a4"
+    },
+    "frame_tab1_challenge": {
+      "file": "frame_tab1_challenge.png",
+      "width": 1388,
+      "height": 580,
+      "sha256": "eff03bb307f20daba5e387c1b50efa359bec1093df38c0bf5403d953e10c1956"
+    },
+    "frame_tab2_grudges": {
+      "file": "frame_tab2_grudges.png",
+      "width": 1388,
+      "height": 580,
+      "sha256": "de359da8cc09b9d0335a52d4b38d1b5d76f556a8c9b59b81faf6ca3940add3a5"
+    },
+    "frame_tab3_guild_wall": {
+      "file": "frame_tab3_guild_wall.png",
+      "width": 1388,
+      "height": 580,
+      "sha256": "3738baff7992a12da3acc296fdfd76d02de2b3560a6fec810faa4177448aab24"
+    },
+    "tab_selected": {
+      "file": "tab_selected.png",
+      "width": 299,
+      "height": 70,
+      "sha256": "65f05290ebee53ad8542d10d258d24d0ac3f95f254cecadc2063b93ef11e96d7"
+    },
+    "tab_normal": {
+      "file": "tab_normal.png",
+      "width": 309,
+      "height": 68,
+      "sha256": "81981902d9b744f204b9b950fe7d2c2bcaf30dac8cc737cb2569172e44f320bc"
+    },
+    "btn_primary_ornate": {
+      "file": "btn_primary_ornate.png",
+      "width": 271,
+      "height": 70,
+      "sha256": "2c4e012ad8cea7b54139568ec90d17327aa68a3f6c7a540e9a33740b0d503cf4"
+    },
+    "btn_secondary_ornate": {
+      "file": "btn_secondary_ornate.png",
+      "width": 247,
+      "height": 65,
+      "sha256": "622308c6a6c4ce94aa138e8d9dbecf2bf71fe1ccac6ccc1ad042d064a819d34d"
+    },
+    "btn_primary_compact": {
+      "file": "btn_primary_compact.png",
+      "width": 220,
+      "height": 62,
+      "sha256": "f9afb4a80137dc48ab4a3eed0ededd120e806e1d131a68a7faea9163ef05bddc"
+    },
+    "decor_note_line_left": {
+      "file": "decor_note_line_left.png",
+      "width": 137,
+      "height": 29,
+      "sha256": "cb13b83c15551a21078248dd21e83ce5afc97d2113ca4f3b0219ba5ee9a6c1ad"
+    },
+    "decor_note_line_right": {
+      "file": "decor_note_line_right.png",
+      "width": 149,
+      "height": 29,
+      "sha256": "cda410f2c6aa7d188c0e8b3f945315cb6b6e14327e4959d495b596d43288f423"
+    },
+    "btn_secondary_compact": {
+      "file": "btn_secondary_compact.png",
+      "width": 196,
+      "height": 61,
+      "sha256": "b426a99d8d09f43d0b141217a8b3de09302353a60f259a155708f967d65a9be9"
+    },
+    "btn_danger_compact": {
+      "file": "btn_danger_compact.png",
+      "width": 217,
+      "height": 63,
+      "sha256": "2d8679fc3771b67ee5f9a0eddfe1a948dbe1c65cd3d1bc3dd16928ad08674356"
+    },
+    "btn_refresh_small": {
+      "file": "btn_refresh_small.png",
+      "width": 166,
+      "height": 60,
+      "sha256": "570f71043d327edb164b5d9f38352b415c71ee3d712954002c612e67fce2600b"
+    },
+    "btn_replay_jade": {
+      "file": "btn_replay_jade.png",
+      "width": 129,
+      "height": 65,
+      "sha256": "e4644eb5f3fb27f310c2151d6c7d6e8048d5e54d825789c03e1aee315215d4cd"
+    },
+    "input_field_bg": {
+      "file": "input_field_bg.png",
+      "width": 485,
+      "height": 48,
+      "sha256": "c167f0fcf7275d6c3089cd567ce2bac9c716df63e60b28d30b4e94f7f78e2c29"
+    },
+    "icon_silver_coin": {
+      "file": "icon_silver_coin.png",
+      "width": 64,
+      "height": 48,
+      "sha256": "7b8904e60375d4715fcc93b181dad0459bd804440d251986275e8a7869008b2b"
+    },
+    "icon_gold_writ": {
+      "file": "icon_gold_writ.png",
+      "width": 75,
+      "height": 57,
+      "sha256": "ad222c24a525801777384d6e6071a5721dc6d6da7a9bd38f5fb655c942a82061"
+    },
+    "icon_clear_charm": {
+      "file": "icon_clear_charm.png",
+      "width": 64,
+      "height": 55,
+      "sha256": "fcde5de3ff1c32265441e3dffc55d28c713a5b72344dbbede2a5ea0f906d6848"
+    },
+    "card_writ_selected": {
+      "file": "card_writ_selected.png",
+      "width": 262,
+      "height": 213,
+      "sha256": "b58079ceca673767ed07e4ddad0ea577df6cba0611d749365182104d5ad0adad"
+    },
+    "card_writ_normal": {
+      "file": "card_writ_normal.png",
+      "width": 256,
+      "height": 212,
+      "sha256": "73d33da0973346a8462acfa20e92149d5705762b375a70fe899b3ee6cdec284e"
+    },
+    "art_writ_silver_envelope": {
+      "file": "art_writ_silver_envelope.png",
+      "width": 145,
+      "height": 97,
+      "sha256": "ca79cff0e3124220a2d8ac7e94cac0942c622d4babbbb5ddb1f019f2e133cbab"
+    },
+    "art_writ_gold_scroll": {
+      "file": "art_writ_gold_scroll.png",
+      "width": 160,
+      "height": 101,
+      "sha256": "c7a1d81a30ac386f8bb96cf83d40b8fdcd220470cc560e497b17db22844e6e11"
+    },
+    "badge_check_on": {
+      "file": "badge_check_on.png",
+      "width": 40,
+      "height": 40,
+      "sha256": "10b1f1c384778268874efbf334b44ffcf2dc18141c97f0ef2fae2b8ee53e7ac2"
+    },
+    "badge_check_off": {
+      "file": "badge_check_off.png",
+      "width": 40,
+      "height": 40,
+      "sha256": "2a1d852869eae4d5932bcd3d20cf5afab047032da38efcf94347b2135ab1ccb6"
+    },
+    "pill_cost": {
+      "file": "pill_cost.png",
+      "width": 218,
+      "height": 44,
+      "sha256": "8206d86e031fa91a7cf1a169099ac36ad4ebeb5591a4ef4c48eeab227eaa4cad"
+    },
+    "pill_tier_gold": {
+      "file": "pill_tier_gold.png",
+      "width": 204,
+      "height": 43,
+      "sha256": "63bd658a8f272c782d40e78bb5e16e17df3803db32733cdfa59ce228fa2e91bd"
+    },
+    "pill_tier_jade": {
+      "file": "pill_tier_jade.png",
+      "width": 204,
+      "height": 42,
+      "sha256": "f7584bb1da9e9ccbfbda373b762891d922ac40076e4b48a3619228c13d4bcb90"
+    },
+    "pill_state_sand": {
+      "file": "pill_state_sand.png",
+      "width": 169,
+      "height": 42,
+      "sha256": "a99bdf78d735537d3876d4d4fbb74619a1009ad8995205ac956909057541d186"
+    },
+    "badge_streak_gold": {
+      "file": "badge_streak_gold.png",
+      "width": 204,
+      "height": 47,
+      "sha256": "0db7097be5500bd54abc85d8dee377a1b939b6a67b3ccb8475166794e2598739"
+    },
+    "invite_row_bg": {
+      "file": "invite_row_bg.png",
+      "width": 722,
+      "height": 200,
+      "sha256": "45cace121d8f85dd3856b2cf2626af2a0d298d7937c74dfecedb4e716640cee7"
+    },
+    "grudge_row_bg": {
+      "file": "grudge_row_bg.png",
+      "width": 1325,
+      "height": 159,
+      "sha256": "7bf50f0f3af3820777d0634b57ea210fa5bce3d1245978d9880d0b469ce56ae2"
+    },
+    "guild_rival_card": {
+      "file": "guild_rival_card.png",
+      "width": 353,
+      "height": 142,
+      "sha256": "380186662f520cd5da8987981dede0492a9e424210a6d5c2f9cc8803792d817a"
+    },
+    "table_header_bar": {
+      "file": "table_header_bar.png",
+      "width": 989,
+      "height": 50,
+      "sha256": "5868b6414007c24b3618d783452bc546d8f78668ff9c980e6e6fefefae038c04"
+    },
+    "seal_win": {
+      "file": "seal_win.png",
+      "width": 76,
+      "height": 50,
+      "sha256": "8ccfeb129cbc7ed8660b6b7d228e636a4f77be17730afe93df63d74562be0ed7"
+    },
+    "seal_lose": {
+      "file": "seal_lose.png",
+      "width": 77,
+      "height": 52,
+      "sha256": "7fbf8ead0c64d3fc206aa6ae9c156d4ae266d87fb8add7e62b806dca11dcfba2"
+    },
+    "seal_draw": {
+      "file": "seal_draw.png",
+      "width": 76,
+      "height": 52,
+      "sha256": "e24bc8b1a88320f4d5fe4c9ddc4fc5e0d742a0597841540a913d4c80cdc1c35d"
+    },
+    "avatar_frame_ring": {
+      "file": "avatar_frame_ring.png",
+      "width": 155,
+      "height": 150,
+      "sha256": "3cec86895c82438e4ca596c9439275dcf2114845114b1962bebf00854cc1ddaa"
+    },
+    "avatar_inner_circle": {
+      "file": "avatar_inner_circle.png",
+      "width": 128,
+      "height": 128,
+      "sha256": "aaca2a7af2a5b2c789b0ae3a35257702e3e3e644f5f223d8be10ce12cb6b9546"
+    },
+    "scrollbar_track": {
+      "file": "scrollbar_track.png",
+      "width": 23,
+      "height": 492,
+      "sha256": "8c78e1387dc0c7bced818b8c462eee9cef3f36de5cea14a2f58229ca7239afb1"
+    },
+    "scrollbar_thumb": {
+      "file": "scrollbar_thumb.png",
+      "width": 17,
+      "height": 98,
+      "sha256": "9e6301992081a80efea4ee8c93ad3d4f463a653e5f72979d5cb71463cc55497b"
+    },
+    "popup_shell_invite": {
+      "file": "popup_shell_invite.png",
+      "width": 779,
+      "height": 426,
+      "sha256": "d4d3e0c421b254397669f0e62a861f512639c71642a8e833867bb0551ad0a0b5"
+    },
+    "popup_shell_clear": {
+      "file": "popup_shell_clear.png",
+      "width": 1055,
+      "height": 460,
+      "sha256": "d1d8694b7adfda855cf632b4ed333270f824e4c7880e2d16fe3ffec08c294c0a"
+    },
+    "art_clear_coins": {
+      "file": "art_clear_coins.png",
+      "width": 136,
+      "height": 116,
+      "sha256": "d72d74470501d01723d6bbaaf1f25cc157086291438c5af2a4d4df683acd367b"
+    },
+    "art_clear_charm": {
+      "file": "art_clear_charm.png",
+      "width": 114,
+      "height": 138,
+      "sha256": "f7448f05a675da5601f910597e2fe03b29aa745445853b954408b7821efbb4e3"
+    }
+  }
+}

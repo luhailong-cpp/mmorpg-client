@@ -123,8 +123,12 @@ namespace MmorpgClient.UI.Ugui.Battle
             Hide();
         }
 
-        /// <summary>展示结算。fallbackTeamIndex:结算数据缺失时用战斗屏记录的我方 team。</summary>
-        public void Show(BattleEndS2C end, uint fallbackTeamIndex, bool coreSettlementVisible = false)
+        /// <summary>
+        /// 展示结算。fallbackTeamIndex:结算数据缺失时用战斗屏记录的我方 team。
+        /// autoConfirm:true 时按钮淡入后倒数 <see cref="AutoReturnSeconds"/> 秒自动确认（不再因嵌入核心结算块而隐式关闭）。
+        /// </summary>
+        public void Show(BattleEndS2C end, uint fallbackTeamIndex, bool coreSettlementVisible = false,
+            bool autoConfirm = true, string confirmText = null)
         {
             if (end == null || _root == null) return;
             var settlement = end.Settlement;
@@ -147,9 +151,16 @@ namespace MmorpgClient.UI.Ugui.Battle
                 : settlement != null ? $"共 {settlement.TotalRounds} 回合" : string.Empty;
             var lines = voided ? BuildVoidLines() : BuildRewardLines(end);
             ConfigureActionButtons(replayBattleId: 0);
-            Present(title, titleColor, subtitle, lines, LiveConfirmText,
-                coreSettlementVisible || hintVisible || puzzleHintVisible ? 0 : AutoReturnSeconds);
+            string buttonText = string.IsNullOrEmpty(confirmText) ? LiveConfirmText : confirmText;
+            Present(title, titleColor, subtitle, lines, buttonText, autoConfirm ? AutoReturnSeconds : 0);
         }
+
+        /// <summary>
+        /// 从场景轻量战果浮条点击「详情」展开：角色此时已回到场景，按钮文案为「关闭」且不自动倒计时，
+        /// 方便玩家细看奖励明细、材料拆解与试炼志/残局操作条。
+        /// </summary>
+        public void ShowDetail(BattleEndS2C end, uint fallbackTeamIndex, bool coreSettlementVisible = false)
+            => Show(end, fallbackTeamIndex, coreSettlementVisible, autoConfirm: false, confirmText: DetailConfirmText);
 
         /// <summary>
         /// 补弹一局近期战斗结果(落地补查到的、玩家还没看过的那一局,服务端 docs/design/battle-result-recovery.md §7)。
@@ -365,6 +376,8 @@ namespace MmorpgClient.UI.Ugui.Battle
 
         /// <summary>现场结算面板的确认键:收起之后回到场景。</summary>
         public const string LiveConfirmText = "返回场景";
+        /// <summary>回到场景后从轻量浮条展开详情时的确认键文案。</summary>
+        public const string DetailConfirmText = "关闭";
         /// <summary>
         /// 现场结算的确认键淡入后,再停这么多秒自动返回场景(键上显示「返回场景(3)」倒数)。
         /// 回合制战斗打完全员自动回场景,不要求每人点一下;想早点回可以提前点。

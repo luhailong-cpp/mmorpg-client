@@ -494,7 +494,7 @@ namespace MmorpgClient.Tests.EditMode.Ranked
             season.Seals.Add(new SeasonSealOption { SealId = 101u, Name = "破阵印" });
             season.Seals.Add(new SeasonSealOption { SealId = 102u, Name = "镇魂印" });
             var pets = new PetListInfo { ActivePetId = 5001UL };
-            pets.Pets.Add(new PetInfo { PetId = 5001UL, PetTableId = 202u, Level = 40u, Name = "灵狐" });
+            pets.Pets.Add(new PetInfo { PetId = 5001UL, PetTableId = 202u, Level = 40u, Name = "绛铃" });
             pets.Pets.Add(new PetInfo { PetId = 5002UL, PetTableId = 201u, Level = 35u, Name = "金猊甲" });
             pets.Pets.Add(new PetInfo { PetId = 5003UL, PetTableId = 201u, Level = 48u, Name = "金猊乙" });
 

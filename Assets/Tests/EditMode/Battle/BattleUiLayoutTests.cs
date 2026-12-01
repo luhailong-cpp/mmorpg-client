@@ -310,6 +310,193 @@ namespace MmorpgClient.Tests.EditMode.Battle
         }
 
         [Test]
+        public void LiveResult_WithCoreSettlement_StillAutoReturns_AndDetailWaitsForPlayer()
+        {
+            var fixture = new GameObject("BattleResultCoreSettlementAutoReturnTest", typeof(RectTransform), typeof(Canvas));
+            fixture.GetComponent<Canvas>().renderMode = RenderMode.WorldSpace;
+            var autoParent = new GameObject("Auto", typeof(RectTransform)).transform;
+            var detailParent = new GameObject("Detail", typeof(RectTransform)).transform;
+            autoParent.SetParent(fixture.transform, false);
+            detailParent.SetParent(fixture.transform, false);
+            BattleResultPanel autoPanel = null, detailPanel = null;
+            try
+            {
+                int autoConfirms = 0, detailConfirms = 0;
+                autoPanel = new BattleResultPanel(autoParent, () => autoConfirms++);
+                var autoLabel = autoParent.Find("BattleResultPanel/ConfirmPlate").GetComponentInChildren<TMPro.TMP_Text>();
+                autoPanel.Show(new BattleEndS2C { Settlement = new BattleSettlementData() }, 0, coreSettlementVisible: true);
+                for (float waited = 0f; autoLabel.text == BattleResultPanel.LiveConfirmText && waited < 10f; waited += 0.05f)
+                    AdvanceTweens(0.05f);
+                Assert.AreEqual("返回场景(3)", autoLabel.text, "嵌入核心结算块不应隐式关掉 Show 的自动倒计时");
+                AdvanceTweens(BattleResultPanel.AutoReturnSeconds + 0.5f);
+                Assert.AreEqual(1, autoConfirms);
+
+                detailPanel = new BattleResultPanel(detailParent, () => detailConfirms++);
+                var detailLabel = detailParent.Find("BattleResultPanel/ConfirmPlate").GetComponentInChildren<TMPro.TMP_Text>();
+                detailPanel.ShowDetail(new BattleEndS2C { Settlement = new BattleSettlementData() }, 0, coreSettlementVisible: true);
+                AdvanceTweens(10f);
+                Assert.AreEqual(0, detailConfirms, "从场景浮条主动点「详情」展开后不自动关窗");
+                Assert.AreEqual(BattleResultPanel.DetailConfirmText, detailLabel.text);
+            }
+            finally
+            {
+                autoPanel?.Hide();
+                detailPanel?.Hide();
+                UnityEngine.Object.DestroyImmediate(fixture);
+                AdvanceTweens(0.05f);
+            }
+        }
+
+        [Test]
+        public void BattleResultBannerModel_SummarizesRewardsLevelUpAndQuickActions()
+        {
+            var victory = new BattleEndS2C
+            {
+                BattleId = 1001UL,
+                Outcome = eBattleOutcome.BattleOutcomeSideAWin,
+                LevelBefore = 1u,
+                LevelAfter = 4u,
+                ExpGain = 1000UL,
+                SilverGain = 320UL,
+                ItemsMailed = true,
+                MaterialCreditUnitsAdded = 5u,
+                MaterialTradableUnitsAdded = 1u,
+                SeasonSealPointsAdded = 2u,
+                Settlement = new BattleSettlementData
+                {
+                    BattleId = 1001UL,
+                    Outcome = eBattleOutcome.BattleOutcomeSideAWin,
+                    PlayerTeamIndex = 0u,
+                    TotalRounds = 3u,
+                    ExpGain = 800UL,
+                    GoldGain = 200UL,
+                    ItemsGained = { new BattleItemEntry { ItemTableId = 2001u, Count = 2u } },
+                },
+            };
+            var summary = BattleResultBannerModel.Build(victory, fallbackTeamIndex: 0u);
+            Assert.AreEqual(BattleResultBannerOutcomeKind.Victory, summary.OutcomeKind);
+            Assert.AreEqual("胜 利", summary.Title);
+            Assert.AreEqual("共 3 回合", summary.Subtitle);
+            StringAssert.Contains("升级 Lv.1→Lv.4", summary.SummaryLine);
+            StringAssert.Contains("经验 +1000", summary.SummaryLine);
+            StringAssert.Contains("银两 +320", summary.SummaryLine);
+            StringAssert.Contains("道具 ×2(邮件)", summary.SummaryLine);
+            StringAssert.Contains("材料 +5(含可交易1)", summary.SummaryLine);
+            StringAssert.Contains("赛季印 +2", summary.SummaryLine);
+            Assert.AreEqual(BattleResultQuickActionKind.AllocateAttributes, summary.QuickActionKind);
+            Assert.AreEqual("前往加点", summary.QuickActionLabel);
+
+            victory.Settlement.TrialFacts = new BattleTrialJournalFacts { JournalEntryId = 105u };
+            var trialSummary = BattleResultBannerModel.Build(victory, 0u);
+            Assert.AreEqual(BattleResultQuickActionKind.OpenTrialJournal, trialSummary.QuickActionKind);
+            Assert.AreEqual(105u, trialSummary.TrialJournalEntryId);
+
+            victory.Settlement.TacticalPuzzleContext = new TacticalPuzzleBattleContext { PuzzleId = 77UL };
+            var puzzleSummary = BattleResultBannerModel.Build(victory, 0u);
+            Assert.AreEqual(BattleResultQuickActionKind.OpenDetailForPuzzle, puzzleSummary.QuickActionKind);
+
+            var festivalSummary = BattleResultBannerModel.Build(new BattleEndS2C
+            {
+                BattleId = 1002UL,
+                Outcome = eBattleOutcome.BattleOutcomeSideAWin,
+                Settlement = new BattleSettlementData { Outcome = eBattleOutcome.BattleOutcomeSideAWin, PlayerTeamIndex = 0u, TotalRounds = 5u },
+            }, 0u, isFestivalBeast: true);
+            Assert.AreEqual(BattleResultQuickActionKind.OpenDetailForFestival, festivalSummary.QuickActionKind);
+
+            var voidSummary = BattleResultBannerModel.Build(new BattleEndS2C
+            {
+                BattleId = 1003UL,
+                Outcome = eBattleOutcome.BattleOutcomeVoid,
+                Settlement = new BattleSettlementData { Outcome = eBattleOutcome.BattleOutcomeVoid },
+            }, 0u);
+            Assert.AreEqual(BattleResultBannerOutcomeKind.Void, voidSummary.OutcomeKind);
+            Assert.AreEqual(BattleResultBannerModel.VoidTitle, voidSummary.Title);
+            Assert.AreEqual(BattleResultBannerModel.VoidSummaryLine, voidSummary.SummaryLine);
+            Assert.AreEqual(BattleResultQuickActionKind.None, voidSummary.QuickActionKind);
+        }
+
+        [Test]
+        public void BattleResultBanner_LayoutSafe_AutoDismisses_AndDetailCancelsCountdown()
+        {
+            Assert.IsFalse(BattleResultBanner.BannerRect.Overlaps(BattleUiRoot.ToastRect), "战果浮条不能压住全局 toast");
+            foreach (var (w, h) in Resolutions)
+            {
+                var visible = BattleUiLayout.VisibleDesignRect(w, h);
+                Assert.IsTrue(BattleUiLayout.Contains(visible, BattleResultBanner.BannerRect),
+                    $"{w}×{h}:战果浮条超出可见设计区 {visible}");
+            }
+
+            var fixture = new GameObject("BattleResultBannerTest", typeof(RectTransform), typeof(Canvas));
+            fixture.GetComponent<Canvas>().renderMode = RenderMode.WorldSpace;
+            BattleResultBanner banner = null;
+            try
+            {
+                int dismissed = 0, openedDetail = 0, quickCalls = 0;
+                BattleResultQuickActionKind quickKind = BattleResultQuickActionKind.None;
+                uint quickEntry = 0u;
+                banner = new BattleResultBanner(fixture.transform,
+                    () => dismissed++,
+                    () => openedDetail++,
+                    (kind, entry) => { quickCalls++; quickKind = kind; quickEntry = entry; });
+
+                var summary = BattleResultBannerModel.Build(new BattleEndS2C
+                {
+                    BattleId = 2001UL,
+                    Outcome = eBattleOutcome.BattleOutcomeSideAWin,
+                    LevelBefore = 1u,
+                    LevelAfter = 2u,
+                    ExpGain = 300UL,
+                    Settlement = new BattleSettlementData
+                    {
+                        Outcome = eBattleOutcome.BattleOutcomeSideAWin,
+                        PlayerTeamIndex = 0u,
+                        TotalRounds = 2u,
+                    },
+                }, 0u);
+
+                banner.Show(summary);
+                Assert.IsTrue(banner.IsVisible);
+                AdvanceTweens(0.25f); // 淡入完进入 3 秒倒计时
+                var dismissLabel = fixture.transform.Find("BattleResultBanner/BannerDismissPlate").GetComponentInChildren<TMPro.TMP_Text>();
+                Assert.AreEqual("3s", dismissLabel.text);
+                AdvanceTweens(BattleResultBanner.AutoDismissSeconds - 0.5f);
+                Assert.AreEqual(0, dismissed, "倒计时未到点不能提前消失");
+                AdvanceTweens(1.2f); // 倒计时 + 淡出完成
+                Assert.IsFalse(banner.IsVisible);
+                Assert.AreEqual(1, dismissed, "倒计时结束自动淡出并通知宿主");
+
+                // 再次展示后点「详情」，立即隐藏浮条且中止自动淡出回调
+                banner.Show(summary);
+                AdvanceTweens(0.25f);
+                fixture.transform.Find("BattleResultBanner/BannerDetailPlate").GetComponent<Button>().onClick.Invoke();
+                Assert.IsFalse(banner.IsVisible);
+                Assert.AreEqual(1, openedDetail);
+                AdvanceTweens(10f);
+                Assert.AreEqual(1, dismissed, "点「详情」后不得再触发自动淡出回调");
+
+                // 快捷按钮回调正确且不触发自动淡出回调
+                var trialSummary = new BattleResultBannerSummary(
+                    2002UL, BattleResultBannerOutcomeKind.Victory, "胜 利", "共 4 回合", "经验 +500",
+                    BattleResultQuickActionKind.OpenTrialJournal, "看试炼志", 105u);
+                banner.Show(trialSummary);
+                AdvanceTweens(0.25f);
+                fixture.transform.Find("BattleResultBanner/BannerQuickActionPlate").GetComponent<Button>().onClick.Invoke();
+                Assert.IsFalse(banner.IsVisible);
+                Assert.AreEqual(1, quickCalls);
+                Assert.AreEqual(BattleResultQuickActionKind.OpenTrialJournal, quickKind);
+                Assert.AreEqual(105u, quickEntry);
+                AdvanceTweens(10f);
+                Assert.AreEqual(1, dismissed);
+            }
+            finally
+            {
+                banner?.Hide();
+                UnityEngine.Object.DestroyImmediate(fixture);
+                AdvanceTweens(0.05f);
+            }
+        }
+
+        [Test]
         public void ProductionGroundPixels_AndUnitFeet_StayAlignedAcrossAspectRatios()
         {
             var fixture = new GameObject("BattleGroundAlignmentTest");
@@ -461,6 +648,142 @@ namespace MmorpgClient.Tests.EditMode.Battle
             Assert.That(Get<GameObject>("_canvasGo") == null, Is.True, "退出阶段不能重新创建画布");
             Assert.That(Get<bool>("_clientBound"), Is.False);
             Assert.That(Get<bool>("_spectateBound"), Is.False);
+        }
+
+        [Test]
+        public void BattleEnd_ReturnsToSceneImmediately_WithoutWaitingForSettlementUi_AndKeepsModalDimOff()
+        {
+            Invoke("BuildCanvas");
+            var transport = new FakeBattleTransport { PlayerId = 10001UL };
+            var client = new BattleClient(transport);
+            Bind(client, null);
+
+            var start = new BattleStartS2C
+            {
+                BattleId = 3001UL,
+                State = new BattleStateS2C
+                {
+                    BattleId = 3001UL,
+                    RoundIndex = 1u,
+                    Outcome = eBattleOutcome.BattleOutcomeOngoing,
+                    Actors =
+                    {
+                        new BattleActorState
+                        {
+                            ActorId = 10001UL,
+                            ActorType = eBattleActorType.BattleActorTypePlayer,
+                            TeamIndex = 0u,
+                            Name = "青云道友",
+                            MaxHealth = 1000UL,
+                            MaxMana = 300UL,
+                            Attributes = new BaseAttributesComp { Health = 1000UL, Mana = 300UL, Speed = 100UL },
+                        },
+                    },
+                    PendingActorIds = { 10001UL },
+                },
+            };
+            transport.PushNotify(MmorpgClient.Net.MessageIds.NotifyBattleStart, start);
+            Assert.That(_owner.IsBattleLayerVisible, Is.True, "开战后应进入战斗屏");
+
+            var modalDim = Get<Image>("_modalDim");
+            var banner = Get<BattleResultBanner>("_resultBanner");
+            var panel = Get<BattleResultPanel>("_resultPanel");
+            var end = new BattleEndS2C
+            {
+                BattleId = 3001UL,
+                Outcome = eBattleOutcome.BattleOutcomeSideAWin,
+                ExpGain = 666UL,
+                Settlement = new BattleSettlementData
+                {
+                    BattleId = 3001UL,
+                    Outcome = eBattleOutcome.BattleOutcomeSideAWin,
+                    PlayerTeamIndex = 0u,
+                    TotalRounds = 2u,
+                    ExpGain = 666UL,
+                },
+            };
+            transport.PushNotify(MmorpgClient.Net.MessageIds.NotifyBattleEnd, end);
+
+            Assert.That(_owner.IsBattleLayerVisible, Is.False, "战斗结束后必须立刻退回场景，不依赖结算 UI");
+            Assert.That(Get<GameObject>("_battleLayerGo").activeSelf, Is.False);
+            Assert.That(modalDim.gameObject.activeSelf, Is.False, "场景轻量浮条不开启全屏暗罩、不阻挡行走与操作");
+            Assert.That(banner.IsVisible, Is.True, "回到场景后展示轻量战果浮条");
+            Assert.That(panel.IsVisible, Is.False, "不自动弹出全屏模态结算窗");
+
+            // 点击「详情」展开完整结算窗，才开启 ModalDim，且关闭后收起遮罩
+            banner.Root.Find("BannerDetailPlate").GetComponent<Button>().onClick.Invoke();
+            Assert.That(banner.IsVisible, Is.False);
+            Assert.That(panel.IsVisible, Is.True);
+            Assert.That(modalDim.gameObject.activeSelf, Is.True);
+
+            Invoke("OnResultConfirmed");
+            Assert.That(panel.IsVisible, Is.False);
+            Assert.That(modalDim.gameObject.activeSelf, Is.False);
+        }
+
+        [Test]
+        public void RankedBattleEnd_ReturnsToSceneImmediately_AndDoesNotCoverRankedCanvasWithModalDim()
+        {
+            Invoke("BuildCanvas");
+            var transport = new FakeBattleTransport { PlayerId = 10001UL };
+            var client = new BattleClient(transport);
+            Bind(client, null);
+
+            int intercepted = 0;
+            Func<BattleEndS2C, uint, bool> onEnd = (end, _) => { intercepted++; return true; };
+            Func<PlayerBattleResult, bool> onRec = _ => false;
+            MmorpgClient.Game.UiDomainEvents.RegisterRankedSettlementHandlers(onEnd, onRec);
+            try
+            {
+                transport.PushNotify(MmorpgClient.Net.MessageIds.NotifyBattleStart, new BattleStartS2C
+                {
+                    BattleId = 3002UL,
+                    State = new BattleStateS2C
+                    {
+                        BattleId = 3002UL,
+                        RoundIndex = 1u,
+                        Outcome = eBattleOutcome.BattleOutcomeOngoing,
+                        Actors =
+                        {
+                            new BattleActorState
+                            {
+                                ActorId = 10001UL,
+                                ActorType = eBattleActorType.BattleActorTypePlayer,
+                                TeamIndex = 0u,
+                                MaxHealth = 1000UL,
+                                Attributes = new BaseAttributesComp { Health = 1000UL },
+                            },
+                        },
+                        PendingActorIds = { 10001UL },
+                    },
+                });
+                Assert.That(_owner.IsBattleLayerVisible, Is.True);
+
+                transport.PushNotify(MmorpgClient.Net.MessageIds.NotifyBattleEnd, new BattleEndS2C
+                {
+                    BattleId = 3002UL,
+                    SeasonId = 1u,
+                    Outcome = eBattleOutcome.BattleOutcomeSideAWin,
+                    Settlement = new BattleSettlementData
+                    {
+                        BattleId = 3002UL,
+                        Outcome = eBattleOutcome.BattleOutcomeSideAWin,
+                        PlayerTeamIndex = 0u,
+                        TotalRounds = 3u,
+                    },
+                });
+
+                Assert.That(intercepted, Is.EqualTo(1));
+                Assert.That(_owner.IsBattleLayerVisible, Is.False, "排位终局也必须先收起战斗屏回场景");
+                Assert.That(Get<Image>("_modalDim").gameObject.activeSelf, Is.False,
+                    "BattleUgui(order 200) 的 ModalDim 绝不能打开盖住 RankedUiRoot(order 188)");
+                Assert.That(Get<BattleResultBanner>("_resultBanner").IsVisible, Is.False);
+                Assert.That(Get<BattleResultPanel>("_resultPanel").IsVisible, Is.False);
+            }
+            finally
+            {
+                MmorpgClient.Game.UiDomainEvents.UnregisterRankedSettlementHandlers(onEnd, onRec);
+            }
         }
 
         private void Bind(BattleClient client, SpectateClient spectate) => Invoke("BindSources", client, spectate, null);

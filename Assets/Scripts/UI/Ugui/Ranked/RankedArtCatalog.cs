@@ -68,7 +68,7 @@ namespace MmorpgClient.UI.Ugui.Ranked
         public static Sprite PetPortrait(uint presetId) => presetId switch
         {
             201 => Load("pet-jinni"),
-            202 => Load("pet-linghu"),
+            202 => MmorpgClient.World.QdaoPetCatalog.LoadPortrait("02-jiangling") ?? Load("pet-shiling"),
             203 => Load("pet-shiling"),
             _ => Load("pet-shiling"),
         };

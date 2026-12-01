@@ -243,10 +243,10 @@ namespace MmorpgClient.UI.Ugui.Battle
             _formationSkin.raycastTarget = false;
             _formationSkin.gameObject.SetActive(false);
 
-            // 脚底阴影
-            _shadow = QdaoUguiFactory.CreateImage("Shadow", _root, RootWidth * 0.5f - 60f, GroundY - 22f, 120f, 44f,
+            // 脚底暖棕接触阴影（与大世界 QdaoBoySpriteAnimator.ShadowColor 及八卦台左上日光方向保持一致）
+            _shadow = QdaoUguiFactory.CreateImage("Shadow", _root, RootWidth * 0.5f - 58f, GroundY - 20f, 124f, 44f,
                 BattleArtCatalog.ShadowSprite);
-            _shadow.color = new Color(0f, 0f, 0f, 0.55f);
+            _shadow.color = new Color(0.16f, 0.12f, 0.08f, 0.60f);
 
             // 角色本体:pivot 底中,落在脚底
             _body = QdaoUguiFactory.CreateImage("Body", _root, 0f, 0f, PlayerHeight, PlayerHeight, null);
@@ -1500,8 +1500,10 @@ namespace MmorpgClient.UI.Ugui.Battle
         /// <summary>Metadata-only duration lookup, used before choosing the round's playback speed.</summary>
         public float ActionDurationSeconds(string action)
         {
+            var resourceRoot = UsesPetArt ? MmorpgClient.World.QdaoActionResources.PetResourceRoot : MmorpgClient.World.QdaoActionResources.ResourceRoot;
+            var direction = UsesPetArt ? (_facingEast ? "E" : "W") : MmorpgClient.World.QdaoActionResources.ResolveBattleDirection(CharacterId, _facingEast, resourceRoot);
             float authored = UsesMonsterArt ? 0f : MmorpgClient.World.QdaoActionResources.GetDurationSeconds(
-                CharacterId, action, _facingEast ? "E" : "W", UsesPetArt ? MmorpgClient.World.QdaoActionResources.PetResourceRoot : MmorpgClient.World.QdaoActionResources.ResourceRoot);
+                CharacterId, action, direction, resourceRoot);
             if (action == "attack") return AttackReturnStart(authored > 0f ? authored : 0.3f) + AttackReturnSeconds;
             if (action == "cast") return Mathf.Max(CastActionSeconds, authored);
             if (action == "hit") return Mathf.Max(0.25f, authored);
@@ -1510,8 +1512,10 @@ namespace MmorpgClient.UI.Ugui.Battle
 
         public float ActionEventDelaySeconds(string action)
         {
+            var resourceRoot = UsesPetArt ? MmorpgClient.World.QdaoActionResources.PetResourceRoot : MmorpgClient.World.QdaoActionResources.ResourceRoot;
+            var direction = UsesPetArt ? (_facingEast ? "E" : "W") : MmorpgClient.World.QdaoActionResources.ResolveBattleDirection(CharacterId, _facingEast, resourceRoot);
             float authored = UsesMonsterArt ? -1f : MmorpgClient.World.QdaoActionResources.GetEventTimeSeconds(
-                CharacterId, action, _facingEast ? "E" : "W", UsesPetArt ? MmorpgClient.World.QdaoActionResources.PetResourceRoot : MmorpgClient.World.QdaoActionResources.ResourceRoot);
+                CharacterId, action, direction, resourceRoot);
             return action == "attack"
                 ? authored >= 0f ? AttackApproachSeconds + authored : AttackHitDelaySeconds
                 : authored >= 0f ? authored : CastReleaseDelaySeconds;

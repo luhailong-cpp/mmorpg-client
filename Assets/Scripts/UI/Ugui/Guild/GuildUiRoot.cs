@@ -82,7 +82,20 @@ namespace MmorpgClient.UI.Ugui.Guild
                 BattleUiStyle.HudEntryWidth, BattleUiStyle.HudEntryHeight, Toggle, true, fontSize: 32);
             entry.name = "GuildEntry";
             WorldHudNavigation.Register(WorldHudEntry.Guild, (RectTransform)entry.transform, entry, entry.GetComponentInChildren<TMP_Text>());
-            _window = new GuildWindow(design);
+
+            // 独立 1920×1080 高度锁定窗口画布：确保 1932×814 帮会同源母壳在 1920×1080 与 2560×1080 下严格以 1.000 原生像素居中渲染，消除 0.995x/1.327x 模糊重采样
+            var windowCanvasGo = new GameObject("GuildWindowCanvas", typeof(RectTransform), typeof(Canvas),
+                typeof(CanvasScaler), typeof(GraphicRaycaster));
+            windowCanvasGo.transform.SetParent(transform, false);
+            var windowCanvas = windowCanvasGo.GetComponent<Canvas>();
+            windowCanvas.renderMode = RenderMode.ScreenSpaceOverlay; windowCanvas.sortingOrder = 188;
+            var windowScaler = windowCanvasGo.GetComponent<CanvasScaler>();
+            windowScaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
+            windowScaler.referenceResolution = new Vector2(1920f, 1080f);
+            windowScaler.screenMatchMode = CanvasScaler.ScreenMatchMode.MatchWidthOrHeight;
+            windowScaler.matchWidthOrHeight = 1f;
+
+            _window = new GuildWindow(windowCanvasGo.transform);
             _window.RefreshRequested += () => { if (_available) _client?.Refresh(); };
             _window.EconomyRecoveryRequested += () => { if (_available) _client?.RecoverEconomyRequest(); };
             // 榜单与建帮所在区都由服务端按玩家归属区决定，界面不再传区。

@@ -15,7 +15,7 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
     {
         private static List<PetFlipFaceDescriptor> CreateValidFaces()
         {
-            string[] names = { "烛翎", "霜团貂", "桂灯童", "竹风狸", "玄潮龟", "霞角鹿" };
+            string[] names = { "绛铃", "桂灯童", "岚铎仙", "苍嶂麟", "月弦师", "露华灵" };
             var list = new List<PetFlipFaceDescriptor>(PetFlipConstants.PairCount);
             for (int i = 0; i < PetFlipConstants.PairCount; i++)
             {
@@ -32,12 +32,12 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
         [Test]
         public void PatternToCatalogId_MatchesDeliveredSixPetMapping()
         {
-            Assert.That(PetFlipUiPresentation.GetPetCatalogId(SpiritPetCardPattern.A), Is.EqualTo("01-zhuling"));
-            Assert.That(PetFlipUiPresentation.GetPetCatalogId(SpiritPetCardPattern.B), Is.EqualTo("03-shuangtuan"));
-            Assert.That(PetFlipUiPresentation.GetPetCatalogId(SpiritPetCardPattern.C), Is.EqualTo("04-guideng"));
-            Assert.That(PetFlipUiPresentation.GetPetCatalogId(SpiritPetCardPattern.D), Is.EqualTo("08-zhufengli"));
-            Assert.That(PetFlipUiPresentation.GetPetCatalogId(SpiritPetCardPattern.E), Is.EqualTo("10-xuanchaogui"));
-            Assert.That(PetFlipUiPresentation.GetPetCatalogId(SpiritPetCardPattern.F), Is.EqualTo("11-xiajiaolu"));
+            Assert.That(PetFlipUiPresentation.GetPetCatalogId(SpiritPetCardPattern.A), Is.EqualTo("02-jiangling"));
+            Assert.That(PetFlipUiPresentation.GetPetCatalogId(SpiritPetCardPattern.B), Is.EqualTo("04-guideng"));
+            Assert.That(PetFlipUiPresentation.GetPetCatalogId(SpiritPetCardPattern.C), Is.EqualTo("15-landuoxian"));
+            Assert.That(PetFlipUiPresentation.GetPetCatalogId(SpiritPetCardPattern.D), Is.EqualTo("07-cangzhanglin"));
+            Assert.That(PetFlipUiPresentation.GetPetCatalogId(SpiritPetCardPattern.E), Is.EqualTo("12-yuexianshi"));
+            Assert.That(PetFlipUiPresentation.GetPetCatalogId(SpiritPetCardPattern.F), Is.EqualTo("16-luhualing"));
         }
 
         [Test]
@@ -51,20 +51,20 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
             Assert.That(coreReason, Is.EqualTo("missing_core_ui_sprites"));
 
             List<PetFlipFaceDescriptor> missingPortrait = CreateValidFaces();
-            missingPortrait[2] = new PetFlipFaceDescriptor(SpiritPetCardPattern.C, "04-guideng", "桂灯童", null);
+            missingPortrait[2] = new PetFlipFaceDescriptor(SpiritPetCardPattern.C, "15-landuoxian", "岚铎仙", null);
             Assert.That(PetFlipUiPresentation.ValidateAssets(true, missingPortrait, out string portraitReason), Is.False);
             Assert.That(portraitReason, Is.EqualTo("missing_pet_portrait"));
 
             List<PetFlipFaceDescriptor> missingName = CreateValidFaces();
-            missingName[3] = new PetFlipFaceDescriptor(SpiritPetCardPattern.D, "08-zhufengli", " ", new object());
+            missingName[3] = new PetFlipFaceDescriptor(SpiritPetCardPattern.D, "07-cangzhanglin", " ", new object());
             Assert.That(PetFlipUiPresentation.ValidateAssets(true, missingName, out string nameReason), Is.False);
             Assert.That(nameReason, Is.EqualTo("missing_pet_name"));
 
             // 禁止用同一占位图冒充多种灵宠图案开局。
             object sharedPlaceholder = new object();
             List<PetFlipFaceDescriptor> duplicatePlaceholder = CreateValidFaces();
-            duplicatePlaceholder[0] = new PetFlipFaceDescriptor(SpiritPetCardPattern.A, "01-zhuling", "烛翎", sharedPlaceholder);
-            duplicatePlaceholder[1] = new PetFlipFaceDescriptor(SpiritPetCardPattern.B, "03-shuangtuan", "霜团貂", sharedPlaceholder);
+            duplicatePlaceholder[0] = new PetFlipFaceDescriptor(SpiritPetCardPattern.A, "02-jiangling", "绛铃", sharedPlaceholder);
+            duplicatePlaceholder[1] = new PetFlipFaceDescriptor(SpiritPetCardPattern.B, "04-guideng", "桂灯童", sharedPlaceholder);
             Assert.That(PetFlipUiPresentation.ValidateAssets(true, duplicatePlaceholder, out string dupReason), Is.False);
             Assert.That(dupReason, Is.EqualTo("duplicate_placeholder_portrait"));
         }
@@ -129,8 +129,8 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
             var faceUp = new PetFlipCardSnapshot(1, PetFlipCardState.FaceUp, SpiritPetCardPattern.B, false);
             var matched = new PetFlipCardSnapshot(2, PetFlipCardState.Matched, SpiritPetCardPattern.C, false);
             Assert.That(PetFlipUiPresentation.FormatCardAccessibleName(faceDown, null), Is.EqualTo("PetFlipCard_0_背面"));
-            Assert.That(PetFlipUiPresentation.FormatCardAccessibleName(faceUp, "霜团貂"), Is.EqualTo("PetFlipCard_1_霜团貂_翻开"));
-            Assert.That(PetFlipUiPresentation.FormatCardAccessibleName(matched, "桂灯童"), Does.Contain("已配"));
+            Assert.That(PetFlipUiPresentation.FormatCardAccessibleName(faceUp, "桂灯童"), Is.EqualTo("PetFlipCard_1_桂灯童_翻开"));
+            Assert.That(PetFlipUiPresentation.FormatCardAccessibleName(matched, "岚铎仙"), Does.Contain("已配"));
         }
 
         [TestCase(false, 1922f, 818f)]
@@ -207,14 +207,14 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
             client.FlipCard(0);
             client.FlipCard(6);
             string afterFirstMatch = PetFlipUiPresentation.FormatBoardHint(client.GetSnapshot(), isPortrait: false);
-            Assert.That(afterFirstMatch, Does.Contain("烛翎"));
+            Assert.That(afterFirstMatch, Does.Contain("绛铃"));
 
-            // 第 2 对连配：显示二连妙手 + 霜团貂小语
+            // 第 2 对连配：显示二连妙手 + 桂灯童小语
             client.FlipCard(1);
             client.FlipCard(7);
             string afterSecondMatch = PetFlipUiPresentation.FormatBoardHint(client.GetSnapshot(), isPortrait: true);
             Assert.That(afterSecondMatch, Does.Contain("二连妙手"));
-            Assert.That(afterSecondMatch, Does.Contain("霜团貂"));
+            Assert.That(afterSecondMatch, Does.Contain("桂灯童"));
 
             // 失配优先级高于一切小语，严格显示规范失配文案
             client.FlipCard(2);
@@ -232,10 +232,10 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
         [Test]
         public void V2EightPetMappingValidationAndModeFormatting_WorkCleanly()
         {
-            Assert.That(PetFlipUiPresentation.GetPetCatalogId(SpiritPetCardPattern.G), Is.EqualTo("02-jiangling"));
-            Assert.That(PetFlipUiPresentation.GetPetCatalogId(SpiritPetCardPattern.H), Is.EqualTo("15-landuoxian"));
+            Assert.That(PetFlipUiPresentation.GetPetCatalogId(SpiritPetCardPattern.G), Is.EqualTo("14-feierling"));
+            Assert.That(PetFlipUiPresentation.GetPetCatalogId(SpiritPetCardPattern.H), Is.EqualTo("13-yalingtong"));
 
-            string[] eightNames = { "烛翎", "霜团貂", "桂灯童", "竹风狸", "玄潮龟", "霞角鹿", "绛铃", "岚铎仙" };
+            string[] eightNames = { "绛铃", "桂灯童", "岚铎仙", "苍嶂麟", "月弦师", "露华灵", "绯耳灵", "芽铃童" };
             var eightFaces = new List<PetFlipFaceDescriptor>(PetFlipConstants.MaxPairCount);
             for (int i = 0; i < PetFlipConstants.MaxPairCount; i++)
             {
@@ -265,7 +265,7 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
             Assert.That(PetFlipUiPresentation.FormatCompletionSummary(advDaily), Is.EqualTo("本局 8 次  ·  今日最佳 8 次  ·  一气呵成"));
 
             var peekCard = new PetFlipCardSnapshot(3, PetFlipCardState.FaceUp, SpiritPetCardPattern.D, true);
-            Assert.That(PetFlipUiPresentation.FormatCardAccessibleName(peekCard, "竹风狸", isSpiritEyePeek: true), Does.Contain("灵目"));
+            Assert.That(PetFlipUiPresentation.FormatCardAccessibleName(peekCard, "苍嶂麟", isSpiritEyePeek: true), Does.Contain("灵目"));
         }
 
         [TestCase(false, 1922f, 818f)]

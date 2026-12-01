@@ -700,7 +700,6 @@ namespace MmorpgClient.UI.Ugui.Battle
             else BattleRoundCounter.ApplyNineSlice(prepBg, "panel_9slice");
             _prepPanel = prepBg.rectTransform;
             _prepCanvasGroup = _prepPanel.gameObject.AddComponent<CanvasGroup>();
-            var kaiFont = QdaoUguiTheme.ResolveFont();
             Color prepInk = QdaoUguiTheme.Html("#142F21");
             Color prepSubInk = QdaoUguiTheme.Html("#363B2C");
             Color prepNoteInk = QdaoUguiTheme.Html("#71583B");
@@ -720,7 +719,7 @@ namespace MmorpgClient.UI.Ugui.Battle
             }
             _prepTitleText = QdaoUguiFactory.CreateText("PrepTitle", _prepPanel, 680f, 26f, 600f, 58f,
                 "战前明牌变阵", 42f, QdaoUguiTheme.Html("#FFF4D6"), TextAlignmentOptions.Center);
-            _prepTitleText.font = kaiFont;
+            QdaoUguiTheme.ApplyTypographyAuto(_prepTitleText);
             _prepTitleText.fontStyle = FontStyles.Bold;
             _prepTitleText.fontWeight = FontWeight.Bold;
             _prepTitleText.characterSpacing = 3f;
@@ -729,7 +728,7 @@ namespace MmorpgClient.UI.Ugui.Battle
             // 左上双行提示 [34, 54, 610, 48]
             var prepHintMain = QdaoUguiFactory.CreateText("PrepSubtitle", _prepPanel, 34f, 52f, 610f, 28f,
                 "观敌初阵，临场易印换宠", 24f, prepSubInk, TextAlignmentOptions.MidlineLeft);
-            prepHintMain.font = kaiFont;
+            QdaoUguiTheme.ApplyTypographyAuto(prepHintMain);
             prepHintMain.raycastTarget = false;
             var prepHintSub = QdaoUguiFactory.CreateText("PrepSubtitleNote", _prepPanel, 34f, 80f, 610f, 24f,
                 "（仅本场生效，不改城内默认配置）", 18f, prepNoteInk, TextAlignmentOptions.MidlineLeft);
@@ -760,7 +759,7 @@ namespace MmorpgClient.UI.Ugui.Battle
             readyDivider.color = QdaoUguiTheme.Html("#C9B58A");
             _prepTeamReadyText = QdaoUguiFactory.CreateText("PrepTeamReadyCount", _prepPanel, 1656f, 52f, 192f, 42f,
                 "本队已锁定 0/1", 23f, QdaoUguiTheme.Html("#364E32"), TextAlignmentOptions.MidlineRight);
-            _prepTeamReadyText.font = kaiFont;
+            QdaoUguiTheme.ApplyTypographyAuto(_prepTeamReadyText);
             _prepTeamReadyText.fontStyle = FontStyles.Bold;
             _prepTeamReadyText.raycastTarget = false;
             for (int i = 0; i < _prepReadyDots.Length; i++)
@@ -774,7 +773,7 @@ namespace MmorpgClient.UI.Ugui.Battle
             // 第一排：临场赛季印（y=110, h=64）
             var sealLbl = QdaoUguiFactory.CreateText("PrepSealLabel", _prepPanel, 30f, 112f, 126f, 34f,
                 "临场赛季印", 27f, prepInk, TextAlignmentOptions.Center);
-            sealLbl.font = kaiFont;
+            QdaoUguiTheme.ApplyTypographyAuto(sealLbl);
             sealLbl.fontStyle = FontStyles.Bold;
             sealLbl.fontWeight = FontWeight.Bold;
             sealLbl.raycastTarget = false;
@@ -802,12 +801,12 @@ namespace MmorpgClient.UI.Ugui.Battle
                 plaque.color = QdaoUguiTheme.Html("#F4ECD9");
                 var glyph = QdaoUguiFactory.CreateText("SealGlyph", plaque.transform, 0f, 0f, 50f, 50f,
                     "印", 24f, QdaoUguiTheme.Html("#8C764B"), TextAlignmentOptions.Center);
-                glyph.font = kaiFont;
+                QdaoUguiTheme.ApplyTypographyAuto(glyph);
                 glyph.fontStyle = FontStyles.Bold;
                 glyph.raycastTarget = false;
                 var nameTxt = QdaoUguiFactory.CreateText("SealName", btn.Rect, 76f, 14f, 160f, 36f,
                     string.Empty, 29f, QdaoUguiTheme.Html("#172D20"), TextAlignmentOptions.MidlineLeft);
-                nameTxt.font = kaiFont;
+                QdaoUguiTheme.ApplyTypographyAuto(nameTxt);
                 nameTxt.fontStyle = FontStyles.Bold;
                 nameTxt.fontWeight = FontWeight.Bold;
                 nameTxt.overflowMode = TextOverflowModes.Ellipsis;
@@ -818,7 +817,7 @@ namespace MmorpgClient.UI.Ugui.Battle
                 tagTxt.raycastTarget = false;
                 var stampTxt = QdaoUguiFactory.CreateText("SealSelectedStamp", btn.Rect, 358f, 17f, 54f, 28f,
                     "已选", 18f, QdaoUguiTheme.Html("#FFF3D9"), TextAlignmentOptions.MidlineRight);
-                stampTxt.font = kaiFont;
+                QdaoUguiTheme.ApplyTypographyAuto(stampTxt);
                 stampTxt.fontStyle = FontStyles.Bold;
                 stampTxt.raycastTarget = false;
                 stampTxt.gameObject.SetActive(false);
@@ -834,7 +833,7 @@ namespace MmorpgClient.UI.Ugui.Battle
             // 第二排：临场首发宠（y=184, h=86）
             var petLbl = QdaoUguiFactory.CreateText("PrepPetLabel", _prepPanel, 30f, 192f, 126f, 34f,
                 "临场首发宠", 27f, prepInk, TextAlignmentOptions.Center);
-            petLbl.font = kaiFont;
+            QdaoUguiTheme.ApplyTypographyAuto(petLbl);
             petLbl.fontStyle = FontStyles.Bold;
             petLbl.fontWeight = FontWeight.Bold;
             petLbl.raycastTarget = false;
@@ -863,12 +862,12 @@ namespace MmorpgClient.UI.Ugui.Battle
                 plaque.color = QdaoUguiTheme.Html("#F4ECD9");
                 var glyph = QdaoUguiFactory.CreateText("PetGlyph", plaque.transform, 0f, 0f, 62f, 62f,
                     "灵", 28f, QdaoUguiTheme.Html("#8C764B"), TextAlignmentOptions.Center);
-                glyph.font = kaiFont;
+                QdaoUguiTheme.ApplyTypographyAuto(glyph);
                 glyph.fontStyle = FontStyles.Bold;
                 glyph.raycastTarget = false;
                 var nameTxt = QdaoUguiFactory.CreateText("PetName", btn.Rect, 90f, 8f, 158f, 32f,
                     string.Empty, 27f, QdaoUguiTheme.Html("#173522"), TextAlignmentOptions.MidlineLeft);
-                nameTxt.font = kaiFont;
+                QdaoUguiTheme.ApplyTypographyAuto(nameTxt);
                 nameTxt.fontStyle = FontStyles.Bold;
                 nameTxt.fontWeight = FontWeight.Bold;
                 nameTxt.overflowMode = TextOverflowModes.Ellipsis;
@@ -900,7 +899,7 @@ namespace MmorpgClient.UI.Ugui.Battle
 
             var enemyLbl = QdaoUguiFactory.CreateText("PrepEnemyLabel", _prepPanel, 31f, 275f, 114f, 26f,
                 "敌方初阵", 24f, QdaoUguiTheme.Html("#163C27"), TextAlignmentOptions.Center);
-            enemyLbl.font = kaiFont;
+            QdaoUguiTheme.ApplyTypographyAuto(enemyLbl);
             enemyLbl.fontStyle = FontStyles.Bold;
             enemyLbl.fontWeight = FontWeight.Bold;
             enemyLbl.raycastTarget = false;
@@ -942,7 +941,7 @@ namespace MmorpgClient.UI.Ugui.Battle
 
             var teamLbl = QdaoUguiFactory.CreateText("PrepTeamLabel", _prepPanel, 31f, 304f, 114f, 44f,
                 "己方协同", 24f, QdaoUguiTheme.Html("#163C27"), TextAlignmentOptions.Center);
-            teamLbl.font = kaiFont;
+            QdaoUguiTheme.ApplyTypographyAuto(teamLbl);
             teamLbl.fontStyle = FontStyles.Bold;
             teamLbl.fontWeight = FontWeight.Bold;
             teamLbl.raycastTarget = false;
@@ -969,7 +968,7 @@ namespace MmorpgClient.UI.Ugui.Battle
                 "锁定出战", 32f, SeasonEconomyUiArt.BattleArenaJade, QdaoUguiTheme.Html("#FFF3D4"));
             if (lockNormalSprite != null) SeasonEconomyUiArt.ApplyFixedControlSprite(_prepLockButton.Plate, lockNormalSprite, SeasonEconomyUiArt.BattleArenaJade);
             else BattleRoundCounter.ApplyNineSlice(_prepLockButton.Plate, "button_9slice");
-            _prepLockButton.Label.font = kaiFont;
+            QdaoUguiTheme.ApplyTypographyAuto(_prepLockButton.Label);
             _prepLockButton.Label.fontStyle = FontStyles.Bold;
             _prepLockButton.Label.fontWeight = FontWeight.Bold;
             _prepLockButton.Button.onClick.AddListener(OnPrepLockClicked);
@@ -983,7 +982,7 @@ namespace MmorpgClient.UI.Ugui.Battle
 
             var banHeaderTitle = QdaoUguiFactory.CreateText("PrepBanTitle", _prepBanPanel, 28f, 16f, 540f, 34f,
                 "战前技能禁选（每方 3 禁 + 1 保 · 破禁化解）", 25f, QdaoUguiTheme.Html("#173F28"), TextAlignmentOptions.MidlineLeft);
-            banHeaderTitle.font = kaiFont;
+            QdaoUguiTheme.ApplyTypographyAuto(banHeaderTitle);
             banHeaderTitle.fontStyle = FontStyles.Bold;
             banHeaderTitle.raycastTarget = false;
 
@@ -1048,7 +1047,7 @@ namespace MmorpgClient.UI.Ugui.Battle
                     950f + i * 144f, 26f, 136f, 42f, BattleSkillBanModels.CategoryTabLabels[i], 21f,
                     SeasonEconomyUiArt.BattleArenaPaper, QdaoUguiTheme.Html("#172D20"));
                 SeasonEconomyUiArt.ApplySlicedControlSprite(tabBtn.Plate, tabInactiveSprite, SeasonEconomyUiArt.BattleArenaPaper);
-                tabBtn.Label.font = kaiFont;
+                QdaoUguiTheme.ApplyTypographyAuto(tabBtn.Label);
                 tabBtn.Label.fontStyle = FontStyles.Bold;
                 tabBtn.Button.onClick.AddListener(() => { _prepBanTabIndex = tabIdx; RefreshPrepBanUi(); });
                 _prepBanTabs[i] = tabBtn;
@@ -1058,7 +1057,7 @@ namespace MmorpgClient.UI.Ugui.Battle
                 1544f, 26f, 196f, 42f, "切换：点选护招", 19f,
                 SeasonEconomyUiArt.BattleArenaPaper, QdaoUguiTheme.Html("#173F28"));
             BattleRoundCounter.ApplyNineSlice(_prepBanModeButton.Plate, "button_9slice");
-            _prepBanModeButton.Label.font = kaiFont;
+            QdaoUguiTheme.ApplyTypographyAuto(_prepBanModeButton.Label);
             _prepBanModeButton.Label.fontStyle = FontStyles.Bold;
             _prepBanModeButton.Button.onClick.AddListener(TogglePrepProtectMode);
 
@@ -1066,7 +1065,7 @@ namespace MmorpgClient.UI.Ugui.Battle
                 1754f, 26f, 178f, 42f, "清空本方提名", 20f,
                 SeasonEconomyUiArt.BattleArenaPaper, QdaoUguiTheme.Html("#8E3B28"));
             BattleRoundCounter.ApplyNineSlice(_prepBanClearButton.Plate, "button_9slice");
-            _prepBanClearButton.Label.font = kaiFont;
+            QdaoUguiTheme.ApplyTypographyAuto(_prepBanClearButton.Label);
             _prepBanClearButton.Label.fontStyle = FontStyles.Bold;
             _prepBanClearButton.Button.onClick.AddListener(OnPrepBanClearClicked);
 
@@ -1104,7 +1103,7 @@ namespace MmorpgClient.UI.Ugui.Battle
             });
             var banCenterLbl = QdaoUguiFactory.CreateText("BanStripCenter", _banStripRoot, 236f, 0f, 88f, 56f,
                 "禁招", 19f, QdaoUguiTheme.Html("#FFF3D9"), TextAlignmentOptions.Center);
-            banCenterLbl.font = kaiFont;
+            QdaoUguiTheme.ApplyTypographyAuto(banCenterLbl);
             banCenterLbl.fontStyle = FontStyles.Bold;
             banCenterLbl.raycastTarget = false;
             float[] teamAX = { 48f, 100f, 152f };
@@ -1153,13 +1152,13 @@ namespace MmorpgClient.UI.Ugui.Battle
 
             _banRevealTitleText = QdaoUguiFactory.CreateText("BanRevealTitle", _banRevealRoot,
                 180f, 5f, 520f, 44f, "双方禁招与护招亮牌", 24f, QdaoUguiTheme.Html("#173F28"), TextAlignmentOptions.Center);
-            _banRevealTitleText.font = kaiFont;
+            QdaoUguiTheme.ApplyTypographyAuto(_banRevealTitleText);
             _banRevealTitleText.fontStyle = FontStyles.Bold;
             _banRevealTitleText.raycastTarget = false;
 
             _banRevealCenterText = QdaoUguiFactory.CreateText("BanRevealCenter", _banRevealRoot,
                 360f, 55f, 160f, 125f, "A 队 vs B 队", 20f, QdaoUguiTheme.Html("#6E4826"), TextAlignmentOptions.Center);
-            _banRevealCenterText.font = kaiFont;
+            QdaoUguiTheme.ApplyTypographyAuto(_banRevealCenterText);
             _banRevealCenterText.fontStyle = FontStyles.Bold;
             _banRevealCenterText.raycastTarget = false;
 
@@ -1184,7 +1183,7 @@ namespace MmorpgClient.UI.Ugui.Battle
             _spectatorPrepBanner = specBanner.rectTransform;
             _spectatorPrepText = QdaoUguiFactory.CreateText("SpectatorPrepText", _spectatorPrepBanner, 20f, 0f, 680f, 66f,
                 "战前明牌变阵中…", 30f, QdaoUguiTheme.Html("#173F28"), TextAlignmentOptions.Center);
-            _spectatorPrepText.font = kaiFont;
+            QdaoUguiTheme.ApplyTypographyAuto(_spectatorPrepText);
             _spectatorPrepText.fontStyle = FontStyles.Bold;
             _spectatorPrepText.fontWeight = FontWeight.Bold;
             _spectatorPrepText.raycastTarget = false;
@@ -3954,7 +3953,6 @@ namespace MmorpgClient.UI.Ugui.Battle
             ClearPrepTeamChips();
             if (_prepState == null || _prepTeamContent == null) return;
 
-            var kaiFont = QdaoUguiTheme.ResolveFont();
             Color readyDotColor = QdaoUguiTheme.Html("#47895B");
             Color idleDotColor = QdaoUguiTheme.Html("#E3D6B7");
             Color chipReadyDot = QdaoUguiTheme.Html("#438D55");
@@ -4002,7 +4000,7 @@ namespace MmorpgClient.UI.Ugui.Battle
 
                 var topLine = QdaoUguiFactory.CreateText("Top", chipBg.transform, padLeft + 16f, 0f, chipW - padLeft - 88f, 24f,
                     who, 22f, QdaoUguiTheme.Html("#142F21"), TextAlignmentOptions.MidlineLeft);
-                topLine.font = kaiFont;
+                QdaoUguiTheme.ApplyTypographyAuto(topLine);
                 topLine.fontStyle = FontStyles.Bold;
                 topLine.fontWeight = FontWeight.Bold;
                 topLine.overflowMode = expanded ? TextOverflowModes.Overflow : TextOverflowModes.Ellipsis;
@@ -4010,7 +4008,7 @@ namespace MmorpgClient.UI.Ugui.Battle
 
                 var stateTxt = QdaoUguiFactory.CreateText("State", chipBg.transform, chipW - 72f, 0f, 66f, 24f,
                     stateLabel, 20f, ps.Ready ? QdaoUguiTheme.Html("#3B7045") : QdaoUguiTheme.Html("#8B672C"), TextAlignmentOptions.MidlineRight);
-                stateTxt.font = kaiFont;
+                QdaoUguiTheme.ApplyTypographyAuto(stateTxt);
                 stateTxt.raycastTarget = false;
 
                 var buildTxt = QdaoUguiFactory.CreateText("Build", chipBg.transform, padLeft, 24f, chipW - padLeft - 6f, 22f,

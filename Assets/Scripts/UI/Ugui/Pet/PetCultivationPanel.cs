@@ -728,8 +728,6 @@ namespace MmorpgClient.UI.Ugui.Pet
                 if (cosmetic != null) return cosmetic;
             }
             var entry = QdaoPetCatalog.Resolve(pet.PetTableId, pet.ModelId);
-            if (entry?.id == "legacy-ling-yue") return CharacterPetArt.Get("portrait_lingyue");
-            if (entry?.id == "legacy-yun-jiu-jiu") return CharacterPetArt.Get("portrait_yunjiujiu");
             return QdaoPetCatalog.LoadPortrait(entry?.id) ?? CharacterPetArt.Get("round_badge_taiji");
         }
 

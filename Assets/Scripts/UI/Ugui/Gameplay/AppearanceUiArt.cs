@@ -348,11 +348,11 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                 label, fontSize, primary ? WarmCream : JadeInk, TextAlignmentOptions.Center);
             StretchButtonLabel(text.rectTransform, 16f);
             text.richText = false;
-            text.font = QdaoUguiTheme.ResolveFont();
             text.fontStyle = primary ? FontStyles.Bold : FontStyles.Normal;
             text.enableAutoSizing = true;
             text.fontSizeMin = Mathf.Max(16f, fontSize - 8f);
             text.fontSizeMax = fontSize;
+            QdaoUguiTheme.ApplyTypographyAuto(text);
             return btn;
         }
 

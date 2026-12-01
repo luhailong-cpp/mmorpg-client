@@ -202,7 +202,9 @@ public static class GuildUiVerification
     private static void ConfigureScaler(CanvasScaler scaler)
     {
         scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
-        scaler.referenceResolution = new Vector2(2560, 1080); scaler.screenMatchMode = CanvasScaler.ScreenMatchMode.Expand;
+        scaler.referenceResolution = new Vector2(1920, 1080);
+        scaler.screenMatchMode = CanvasScaler.ScreenMatchMode.MatchWidthOrHeight;
+        scaler.matchWidthOrHeight = 1f;
     }
     private static void Badge(UnityEngine.Transform parent) =>
         QdaoUguiFactory.CreateText("OfflineGuildBadge", parent, 200, 12, 2160, 45,

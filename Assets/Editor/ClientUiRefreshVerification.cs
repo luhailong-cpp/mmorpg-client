@@ -126,11 +126,13 @@ public static class ClientUiRefreshVerification
     private static PetListInfo PetFixture()
     {
         var data = new PetListInfo { MaxPets = 8, ActivePetId = 1 };
-        string[] names = { "灵狐", "石灵", "金猊", "云鹤" };
+        string[] names = { "绛铃", "石灵", "金猊", "桂灯童" };
+        uint[] tableIds = { 6u, 2u, 3u, 8u };
+        uint[] modelIds = { 1006u, 1002u, 1003u, 1008u };
         string[] dimensions = { "体质", "灵力", "力量", "敏捷" };
         for (uint i = 0; i < 4; i++)
         {
-            var pet = new PetInfo { PetId = i + 1, PetTableId = i + 1, ModelId = 1001 + i, Name = names[i], Level = 75, IsActive = i == 0, Growth = 10000, RemainingPoints = 12 };
+            var pet = new PetInfo { PetId = i + 1, PetTableId = tableIds[i], ModelId = modelIds[i], Name = names[i], Level = 75, IsActive = i == 0, Growth = 10000, RemainingPoints = 12 };
             pet.Derived = new PetDerivedInfo { Health = 4280, MaxHealth = 4280, Mana = 2980, MaxMana = 2980, PhysicalAttack = 1026, MagicAttack = 1850, Speed = 728, Defense = 980 };
             for (uint j = 0; j < 4; j++) pet.Dimensions.Add(new PetDimensionInfo { DimensionId = 101 + j, Name = dimensions[j], Desc = "服务器属性说明。", Allocated = 50, Value = 125, Cap = 300, Sort = j });
             data.Pets.Add(pet);

@@ -451,7 +451,7 @@ namespace MmorpgClient.Tests.EditMode.Battle
         {
             var pets = new[]
             {
-                new EquipLoadoutLinkedPetOption { PetId = 701UL, PetTableId = 1u, Name = "群攻灵狐", Active = true },
+                new EquipLoadoutLinkedPetOption { PetId = 701UL, PetTableId = 6u, Name = "群攻绛铃", Active = true },
                 new EquipLoadoutLinkedPetOption { PetId = 702UL, PetTableId = 2u, Name = "高速控宠", Active = false },
             };
             var formations = new[]
@@ -461,7 +461,7 @@ namespace MmorpgClient.Tests.EditMode.Battle
             };
 
             Assert.That(EquipLoadoutModel.FormatLinkedPetLabel(pets, 0UL), Is.EqualTo("不联动灵宠"));
-            Assert.That(EquipLoadoutModel.FormatLinkedPetLabel(pets, 701UL), Is.EqualTo("群攻灵狐"));
+            Assert.That(EquipLoadoutModel.FormatLinkedPetLabel(pets, 701UL), Is.EqualTo("群攻绛铃"));
             Assert.That(EquipLoadoutModel.FormatLinkedPetLabel(pets, 999UL), Does.Contain("已不在栏"));
             Assert.That(EquipLoadoutModel.CycleLinkedPet(pets, 0UL), Is.EqualTo(701UL));
             Assert.That(EquipLoadoutModel.CycleLinkedPet(pets, 701UL), Is.EqualTo(702UL));

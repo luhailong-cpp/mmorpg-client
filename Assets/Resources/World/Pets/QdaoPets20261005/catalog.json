@@ -2,16 +2,6 @@
   "schemaVersion": 1,
   "pets": [
     {
-      "id": "01-zhuling",
-      "displayName": "烛翎",
-      "petTableIds": [
-        5
-      ],
-      "modelIds": [
-        1005
-      ]
-    },
-    {
       "id": "02-jiangling",
       "displayName": "绛铃",
       "petTableIds": [
@@ -19,16 +9,6 @@
       ],
       "modelIds": [
         1006
-      ]
-    },
-    {
-      "id": "03-shuangtuan",
-      "displayName": "霜团貂",
-      "petTableIds": [
-        7
-      ],
-      "modelIds": [
-        1007
       ]
     },
     {
@@ -42,16 +22,6 @@
       ]
     },
     {
-      "id": "05-yanyuling",
-      "displayName": "砚羽灵",
-      "petTableIds": [
-        9
-      ],
-      "modelIds": [
-        1009
-      ]
-    },
-    {
       "id": "15-landuoxian",
       "displayName": "岚铎仙",
       "petTableIds": [
@@ -62,16 +32,6 @@
       ]
     },
     {
-      "id": "06-xiluo",
-      "displayName": "汐螺",
-      "petTableIds": [
-        11
-      ],
-      "modelIds": [
-        1011
-      ]
-    },
-    {
       "id": "07-cangzhanglin",
       "displayName": "苍嶂麟",
       "petTableIds": [
@@ -79,36 +39,6 @@
       ],
       "modelIds": [
         1012
-      ]
-    },
-    {
-      "id": "08-zhufengli",
-      "displayName": "竹风狸",
-      "petTableIds": [
-        13
-      ],
-      "modelIds": [
-        1013
-      ]
-    },
-    {
-      "id": "09-chishakui",
-      "displayName": "赤砂魁",
-      "petTableIds": [
-        14
-      ],
-      "modelIds": [
-        1014
-      ]
-    },
-    {
-      "id": "10-xuanchaogui",
-      "displayName": "玄潮龟",
-      "petTableIds": [
-        15
-      ],
-      "modelIds": [
-        1015
       ]
     },
     {
@@ -142,16 +72,6 @@
       ]
     },
     {
-      "id": "11-xiajiaolu",
-      "displayName": "霞角鹿",
-      "petTableIds": [
-        19
-      ],
-      "modelIds": [
-        1019
-      ]
-    },
-    {
       "id": "13-yalingtong",
       "displayName": "芽铃童",
       "petTableIds": [
@@ -159,46 +79,6 @@
       ],
       "modelIds": [
         1020
-      ]
-    },
-    {
-      "id": "legacy-hu-tuan-tuan",
-      "displayName": "葫团团",
-      "petTableIds": [
-        21
-      ],
-      "modelIds": [
-        1021
-      ]
-    },
-    {
-      "id": "legacy-fu-xiao-hu",
-      "displayName": "符小虎",
-      "petTableIds": [
-        22
-      ],
-      "modelIds": [
-        1022
-      ]
-    },
-    {
-      "id": "legacy-yun-jiu-jiu",
-      "displayName": "云啾啾",
-      "petTableIds": [
-        4
-      ],
-      "modelIds": [
-        1004
-      ]
-    },
-    {
-      "id": "legacy-ling-yue",
-      "displayName": "灵玥",
-      "petTableIds": [
-        1
-      ],
-      "modelIds": [
-        1001
       ]
     }
   ]

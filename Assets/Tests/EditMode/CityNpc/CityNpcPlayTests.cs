@@ -279,7 +279,7 @@ namespace MmorpgClient.Tests.EditMode.CityNpc
             var card = new CharacterCallingCardView(
                 "青莲小道", 65u, "苏青莲（青莲）", "03_lotus_healer_girl",
                 "济世护主", state.SelectedCompanionOathPhrase, 6, 9,
-                new[] { "清音济世" }, new[] { "初季登峰" }, 12, "碧玉灵狐",
+                new[] { "清音济世" }, new[] { "初季登峰" }, 12, "碧玉绛铃",
                 state.ClearedPuzzleCount, state.ClearedTaleCount, state.ArchivedErrandCount);
             string shareText = card.FormatShareText();
             Assert.That(shareText, Does.Contain("青莲小道"));

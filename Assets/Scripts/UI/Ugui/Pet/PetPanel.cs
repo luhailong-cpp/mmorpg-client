@@ -711,17 +711,9 @@ namespace MmorpgClient.UI.Ugui.Pet
                 var cosmetic = MmorpgClient.World.QdaoPetCatalog.LoadPortrait(pet.CosmeticArtKey);
                 if (cosmetic != null) return cosmetic;
             }
-            // data/Pet.xlsx: table 1/model 1001 灵狐 -> 灵玥; table 4/model 1004 云鹤 -> 云啾啾.
-            // Resolve rejects conflicting table/model pairs before the legacy same-identity portrait fallback.
             var entry = MmorpgClient.World.QdaoPetCatalog.Resolve(pet.PetTableId, pet.ModelId);
             var delivered = MmorpgClient.World.QdaoPetCatalog.LoadPortrait(entry?.id);
-            if (delivered != null) return delivered;
-            return entry?.id switch
-            {
-                "legacy-ling-yue" => LoadPainted("portrait_lingyue"),
-                "legacy-yun-jiu-jiu" => LoadPainted("portrait_yunjiujiu"),
-                _ => QdaoRefreshArt.Load("round_badge_taiji")
-            };
+            return delivered ?? QdaoRefreshArt.Load("round_badge_taiji");
         }
 
         private void RefreshDerived()

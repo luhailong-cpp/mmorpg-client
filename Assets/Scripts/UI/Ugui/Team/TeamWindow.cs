@@ -697,17 +697,17 @@ namespace MmorpgClient.UI.Ugui.Team
             Solid(frame, "TeamTargetInputPaper", 150, 270, 800, 76, QdaoUguiTheme.Html("#FFF8E9"));
             var input = QdaoUguiFactory.CreateInputField("TeamTargetInput", frame, 150, 270, 800, 76, "输入对方的玩家编号", 20);
             input.contentType = TMP_InputField.ContentType.IntegerNumber;
-            input.textComponent.font = BodyFont();
             input.textComponent.fontSize = 30;
             input.textComponent.richText = false;
             input.textComponent.color = BodyInk;
             input.textComponent.alignment = TextAlignmentOptions.MidlineLeft;
+            QdaoUguiTheme.ApplyTypographyAuto(input.textComponent);
             if (input.placeholder is TMP_Text hint)
             {
-                hint.font = BodyFont();
                 hint.fontSize = 27;
                 hint.color = BodyMuted;
                 hint.richText = false;
+                QdaoUguiTheme.ApplyTypographyAuto(hint);
             }
             var error = Label(frame, "", 150, 356, 800, 44, 25, ErrorInk);
             error.name = "TeamModalError";

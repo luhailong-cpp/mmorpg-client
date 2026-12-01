@@ -65,7 +65,7 @@ namespace MmorpgClient.UI.Ugui
                 }
                 return;
             }
-            text.font = QdaoUguiTheme.ResolveFont();
+            QdaoUguiTheme.ApplyTypographyAuto(text);
             string action = text.transform.parent != null ? text.transform.parent.name : string.Empty;
             if (text.name == "Title" || text.name == "EnterGameText" ||
                 action == "EnterSanctuary" || action == "ConfirmCreate")

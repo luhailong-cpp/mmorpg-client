@@ -106,14 +106,14 @@ namespace MmorpgClient.UI.Ugui.PetFlip
 
         private static readonly string[] PetMatchFlavorQuotes =
         {
-            "烛翎振羽：灯火照处，灵犀相通！",
-            "霜团貂甩尾：毛茸茸的一对，找得好准！",
-            "桂灯童提灯：桂香引路，再接再厉！",
-            "竹风狸轻跃：穿竹过风，眼明手快！",
-            "玄潮龟点头：稳中求胜，水到渠成！",
-            "霞角鹿踏云：霞光映双影，好记性！",
             "绛铃清响：金铃一振，双影同心！",
-            "岚铎仙拂袖：山岚散尽，灵眸如炬！"
+            "桂灯童提灯：桂香引路，再接再厉！",
+            "岚铎仙拂袖：山岚散尽，灵眸如炬！",
+            "苍嶂麟踏石：稳如磐石，气定神闲！",
+            "月弦师拨弦：清音合拍，灵犀相通！",
+            "露华灵轻舞：晨露映双影，好记性！",
+            "绯耳灵轻跃：灵耳听风，眼明手快！",
+            "芽铃童点头：新芽初绽，水到渠成！"
         };
 
         /// <summary>返回指定灵宠配对成功时的一句道家 Q 版趣味小语。</summary>
@@ -145,19 +145,19 @@ namespace MmorpgClient.UI.Ugui.PetFlip
 
         /// <summary>
         /// 逻辑枚举 <see cref="SpiritPetCardPattern"/> (0..7) 与客户端 <c>QdaoPetCatalog</c> 身份的固定映射，
-        /// A..F 对齐 <c>designs/pet-memory-ui-v1/README.md</c>，G..H 为进阶 16 张模式追加的两只现役灵宠；
+        /// 对应现役保留的 8 只灵宠（A..F 用于轻松 12 张，G..H 为进阶 16 张模式追加）；
         /// 不关联玩家真实养成宝宝实例。
         /// </summary>
         public static readonly string[] PatternToPetCatalogId =
         {
-            "01-zhuling",      // A -> 烛翎
-            "03-shuangtuan",   // B -> 霜团貂
-            "04-guideng",      // C -> 桂灯童
-            "08-zhufengli",    // D -> 竹风狸
-            "10-xuanchaogui",  // E -> 玄潮龟
-            "11-xiajiaolu",    // F -> 霞角鹿
-            "02-jiangling",    // G -> 绛铃（进阶 16 张）
-            "15-landuoxian"    // H -> 岚铎仙（进阶 16 张）
+            "02-jiangling",    // A -> 绛铃
+            "04-guideng",      // B -> 桂灯童
+            "15-landuoxian",   // C -> 岚铎仙
+            "07-cangzhanglin", // D -> 苍嶂麟
+            "12-yuexianshi",   // E -> 月弦师
+            "16-luhualing",    // F -> 露华灵
+            "14-feierling",    // G -> 绯耳灵（进阶 16 张）
+            "13-yalingtong"    // H -> 芽铃童（进阶 16 张）
         };
 
         public static string GetPetCatalogId(SpiritPetCardPattern pattern)

@@ -149,7 +149,6 @@ namespace MmorpgClient.UI.Ugui.Guild
             bool wrap = false, TextAlignmentOptions align = TextAlignmentOptions.MidlineLeft)
         {
             var tmp = QdaoUguiFactory.CreateText(name, parent, x, y, w, h, text, size, color, align);
-            tmp.font = QdaoUguiTheme.ResolveFont();
             tmp.richText = false;
             tmp.textWrappingMode = wrap ? TextWrappingModes.Normal : TextWrappingModes.NoWrap;
             tmp.overflowMode = TextOverflowModes.Ellipsis;
