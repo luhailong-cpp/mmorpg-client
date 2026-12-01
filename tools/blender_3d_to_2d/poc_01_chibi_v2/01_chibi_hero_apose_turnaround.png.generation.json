@@ -1,0 +1,32 @@
+{
+  "ok": true,
+  "used_openai_api_key": true,
+  "route": "openai_images_api",
+  "endpoint": "https://api.openai.com/v1/images/generations",
+  "model_requested": "gpt-image-2.6-sunburst",
+  "quality_requested": "max",
+  "size_requested": "1536x1024",
+  "background_requested": "transparent",
+  "key_source": "dpapi_slot_1",
+  "key_slot": 1,
+  "key_label": "account-1",
+  "key_masked": "sk-proj-...crkA",
+  "references": [],
+  "output_path": "F:\\work\\xuanming-ai-workspace\\mmorpg-client\\tools\\blender_3d_to_2d\\poc_01_chibi_v2\\01_chibi_hero_apose_turnaround.png",
+  "sha256": "84be58eef76e80032f2493d73da950e65cb4df398673be09c3e0da2cd39c0578",
+  "bytes": 2140378,
+  "created_utc": "2026-12-01T12:23:43Z",
+  "usage": {
+    "input_tokens": 466,
+    "input_tokens_details": {
+      "image_tokens": 0,
+      "text_tokens": 466
+    },
+    "output_tokens": 5488,
+    "output_tokens_details": {
+      "image_tokens": 5488,
+      "text_tokens": 0
+    },
+    "total_tokens": 5954
+  }
+}

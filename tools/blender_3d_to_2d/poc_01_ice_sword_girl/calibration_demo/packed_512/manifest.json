@@ -1,0 +1,391 @@
+{
+  "schemaVersion": 1,
+  "pipeline": "blender-3d-to-2d-v1",
+  "characterId": "01_ice_sword_girl",
+  "pixelsPerUnit": 52.0,
+  "pivotX": 0.5,
+  "pivotY": 0.08,
+  "frameWidth": 512,
+  "frameHeight": 512,
+  "cameraPitchDeg": 24.0,
+  "battleEastDirection": "SE",
+  "battleWestDirection": "NW",
+  "clips": [
+    {
+      "action": "idle",
+      "direction": "N",
+      "frameCount": 4,
+      "frameDurationMs": 120.0,
+      "frameDurationsMs": [
+        120.0,
+        120.0,
+        120.0,
+        120.0
+      ],
+      "eventFrame": -1
+    },
+    {
+      "action": "idle",
+      "direction": "NE",
+      "frameCount": 4,
+      "frameDurationMs": 120.0,
+      "frameDurationsMs": [
+        120.0,
+        120.0,
+        120.0,
+        120.0
+      ],
+      "eventFrame": -1
+    },
+    {
+      "action": "idle",
+      "direction": "E",
+      "frameCount": 4,
+      "frameDurationMs": 120.0,
+      "frameDurationsMs": [
+        120.0,
+        120.0,
+        120.0,
+        120.0
+      ],
+      "eventFrame": -1
+    },
+    {
+      "action": "idle",
+      "direction": "SE",
+      "frameCount": 4,
+      "frameDurationMs": 120.0,
+      "frameDurationsMs": [
+        120.0,
+        120.0,
+        120.0,
+        120.0
+      ],
+      "eventFrame": -1
+    },
+    {
+      "action": "idle",
+      "direction": "S",
+      "frameCount": 4,
+      "frameDurationMs": 120.0,
+      "frameDurationsMs": [
+        120.0,
+        120.0,
+        120.0,
+        120.0
+      ],
+      "eventFrame": -1
+    },
+    {
+      "action": "idle",
+      "direction": "SW",
+      "frameCount": 4,
+      "frameDurationMs": 120.0,
+      "frameDurationsMs": [
+        120.0,
+        120.0,
+        120.0,
+        120.0
+      ],
+      "eventFrame": -1
+    },
+    {
+      "action": "idle",
+      "direction": "W",
+      "frameCount": 4,
+      "frameDurationMs": 120.0,
+      "frameDurationsMs": [
+        120.0,
+        120.0,
+        120.0,
+        120.0
+      ],
+      "eventFrame": -1
+    },
+    {
+      "action": "idle",
+      "direction": "NW",
+      "frameCount": 4,
+      "frameDurationMs": 120.0,
+      "frameDurationsMs": [
+        120.0,
+        120.0,
+        120.0,
+        120.0
+      ],
+      "eventFrame": -1
+    },
+    {
+      "action": "run",
+      "direction": "N",
+      "frameCount": 4,
+      "frameDurationMs": 60.0,
+      "frameDurationsMs": [
+        60.0,
+        60.0,
+        60.0,
+        60.0
+      ],
+      "eventFrame": -1
+    },
+    {
+      "action": "run",
+      "direction": "NE",
+      "frameCount": 4,
+      "frameDurationMs": 60.0,
+      "frameDurationsMs": [
+        60.0,
+        60.0,
+        60.0,
+        60.0
+      ],
+      "eventFrame": -1
+    },
+    {
+      "action": "run",
+      "direction": "E",
+      "frameCount": 4,
+      "frameDurationMs": 60.0,
+      "frameDurationsMs": [
+        60.0,
+        60.0,
+        60.0,
+        60.0
+      ],
+      "eventFrame": -1
+    },
+    {
+      "action": "run",
+      "direction": "SE",
+      "frameCount": 4,
+      "frameDurationMs": 60.0,
+      "frameDurationsMs": [
+        60.0,
+        60.0,
+        60.0,
+        60.0
+      ],
+      "eventFrame": -1
+    },
+    {
+      "action": "run",
+      "direction": "S",
+      "frameCount": 4,
+      "frameDurationMs": 60.0,
+      "frameDurationsMs": [
+        60.0,
+        60.0,
+        60.0,
+        60.0
+      ],
+      "eventFrame": -1
+    },
+    {
+      "action": "run",
+      "direction": "SW",
+      "frameCount": 4,
+      "frameDurationMs": 60.0,
+      "frameDurationsMs": [
+        60.0,
+        60.0,
+        60.0,
+        60.0
+      ],
+      "eventFrame": -1
+    },
+    {
+      "action": "run",
+      "direction": "W",
+      "frameCount": 4,
+      "frameDurationMs": 60.0,
+      "frameDurationsMs": [
+        60.0,
+        60.0,
+        60.0,
+        60.0
+      ],
+      "eventFrame": -1
+    },
+    {
+      "action": "run",
+      "direction": "NW",
+      "frameCount": 4,
+      "frameDurationMs": 60.0,
+      "frameDurationsMs": [
+        60.0,
+        60.0,
+        60.0,
+        60.0
+      ],
+      "eventFrame": -1
+    },
+    {
+      "action": "attack",
+      "direction": "SE",
+      "frameCount": 4,
+      "frameDurationMs": 30.0,
+      "frameDurationsMs": [
+        30.0,
+        30.0,
+        30.0,
+        30.0
+      ],
+      "eventFrame": -1
+    },
+    {
+      "action": "attack",
+      "direction": "NW",
+      "frameCount": 4,
+      "frameDurationMs": 30.0,
+      "frameDurationsMs": [
+        30.0,
+        30.0,
+        30.0,
+        30.0
+      ],
+      "eventFrame": -1
+    },
+    {
+      "action": "cast",
+      "direction": "SE",
+      "frameCount": 4,
+      "frameDurationMs": 45.0,
+      "frameDurationsMs": [
+        45.0,
+        45.0,
+        45.0,
+        45.0
+      ],
+      "eventFrame": -1
+    },
+    {
+      "action": "cast",
+      "direction": "NW",
+      "frameCount": 4,
+      "frameDurationMs": 45.0,
+      "frameDurationsMs": [
+        45.0,
+        45.0,
+        45.0,
+        45.0
+      ],
+      "eventFrame": -1
+    },
+    {
+      "action": "hit",
+      "direction": "SE",
+      "frameCount": 4,
+      "frameDurationMs": 40.0,
+      "frameDurationsMs": [
+        40.0,
+        40.0,
+        40.0,
+        40.0
+      ],
+      "eventFrame": -1
+    },
+    {
+      "action": "hit",
+      "direction": "NW",
+      "frameCount": 4,
+      "frameDurationMs": 40.0,
+      "frameDurationsMs": [
+        40.0,
+        40.0,
+        40.0,
+        40.0
+      ],
+      "eventFrame": -1
+    }
+  ],
+  "frameSha256": {
+    "idle/N/01.png": "4a34f7f2a05c5a0ab2c034974b96504e9250a2607b9e05f1e23898a6e68d07d2",
+    "idle/N/02.png": "bb0ed2ef91e7bc0d115856bc7019295df7d8f33137c73cfa6144f9d1e461d5f7",
+    "idle/N/03.png": "8d9e797802b66f2ebc7fb631f883dc47549470e330f10609062fcb1994a416e7",
+    "idle/N/04.png": "bb0ed2ef91e7bc0d115856bc7019295df7d8f33137c73cfa6144f9d1e461d5f7",
+    "idle/NE/01.png": "54796c1e6611407886074c2183cf21fde747a37b953c501f37e99e6627701b15",
+    "idle/NE/02.png": "6af6d66a6a1092a561dd4c20a6f3f536353ff80fb3ace6f71ade0511f0fc4082",
+    "idle/NE/03.png": "614eb0fc4d466908ee3f3cb37f86b6a4dae29f3d16ae1115ff4b5620a7b29953",
+    "idle/NE/04.png": "6af6d66a6a1092a561dd4c20a6f3f536353ff80fb3ace6f71ade0511f0fc4082",
+    "idle/E/01.png": "35924cb30e2ff1962d3d588108da07e6a06224b0dd5b433e0ed39c572d7a34c1",
+    "idle/E/02.png": "1b461545c5e338b41783a555d100a0c6166c12186961a14eee0953c29256dcb5",
+    "idle/E/03.png": "7b409f8ee8ac4e6d1ea9f80b9dd2c4f1a89ee2d387384a527920863ea6604627",
+    "idle/E/04.png": "1b461545c5e338b41783a555d100a0c6166c12186961a14eee0953c29256dcb5",
+    "idle/SE/01.png": "b93564238510e660a463dd95b129a217ddad2c384cc28ca679f13b9d94215fe0",
+    "idle/SE/02.png": "7f88a1ec31df0fb4adaaed263a2193e3c68ddcba2c423fbbf14282b94159d6d8",
+    "idle/SE/03.png": "020a9ef3aa21e2fed6c56836ee22259dddad81458405f0f1f940428cf8c591b2",
+    "idle/SE/04.png": "7f88a1ec31df0fb4adaaed263a2193e3c68ddcba2c423fbbf14282b94159d6d8",
+    "idle/S/01.png": "a16e3f40c676e7ddd086069d467ba05a842fa0c89660d2847d8363bc0e555c4f",
+    "idle/S/02.png": "fff784dea062d0169763c3b369c2d9673089366ee0937df4c0181cc70dc2df28",
+    "idle/S/03.png": "3c09871302147f28a3e8d136e8cb0ec040b7fc385ede0e135b0d46c03f0f0c51",
+    "idle/S/04.png": "fff784dea062d0169763c3b369c2d9673089366ee0937df4c0181cc70dc2df28",
+    "idle/SW/01.png": "3c088bf3ce8e82b13c54c95004f43b3730daba0312eec933f9d2951aab0a3018",
+    "idle/SW/02.png": "2e578d8a14144788f9643b944809564fd56003573b4225ff495e73921a183cf7",
+    "idle/SW/03.png": "18c95d28875c18791655f1d2b7875ae2b144834a671bc22cfd2597629666ceb8",
+    "idle/SW/04.png": "2e578d8a14144788f9643b944809564fd56003573b4225ff495e73921a183cf7",
+    "idle/W/01.png": "344dd7cf6311e90188c08d5b3fdef930b7490109f83c82b013e96f4eac5ac621",
+    "idle/W/02.png": "ff99957c2ae74431d027feb13be18bc61e142822a98ab5aef3d26dff4ebb7b54",
+    "idle/W/03.png": "692d1f1a836695dbf1b8b60cd28b8ae9ea018e15ddefd7e7921a26df6f5b73b3",
+    "idle/W/04.png": "ff99957c2ae74431d027feb13be18bc61e142822a98ab5aef3d26dff4ebb7b54",
+    "idle/NW/01.png": "346333acb0b174efb4ccf312961983c80dde119839d3bca97f23c8b1bc9e5dc0",
+    "idle/NW/02.png": "af446e00eaf4f8fd36599fef113c50d8df6c73c2de9abc4739a3fea147927999",
+    "idle/NW/03.png": "22824fb550a89eb8e4825906cd7c015a63b6082b6ca990d1ea86d494f4d7dc94",
+    "idle/NW/04.png": "af446e00eaf4f8fd36599fef113c50d8df6c73c2de9abc4739a3fea147927999",
+    "run/N/01.png": "8da9166244c9b30ea0e93e7801cbdf4bb5e28f945120cc4f801a539c5a3b1250",
+    "run/N/02.png": "de6a2acfc768f734875e2fd8a01e65111543d1900d33282de902a008c90ab44b",
+    "run/N/03.png": "d1e9269b64616020afe17b898c2370195c3688d58dcfc851a6aaf5b1035b4e86",
+    "run/N/04.png": "de6a2acfc768f734875e2fd8a01e65111543d1900d33282de902a008c90ab44b",
+    "run/NE/01.png": "3ea32e6b6b04120f394c5f01db8839e6ebdb6baf88c0fada6b73700e343844e0",
+    "run/NE/02.png": "9509ae889d8b50ad7b6104163db912517480c40c7c5a6b9494c4534e330b41f3",
+    "run/NE/03.png": "81e15d8a56dc79682c82d45d809303f92b03c923c03d7b286a684017242e9c21",
+    "run/NE/04.png": "43f96fcc07f7657c96f44850294d419391841ec2857ce248c2a71f7de5f053f4",
+    "run/E/01.png": "c37f89f21c539e5fd97e883d261ce978d07864a805becd1dc1c69b0c0c9571f9",
+    "run/E/02.png": "ec42bffd9c41935f08b8aa69b09c8eed082697fc335ba18493b1b260538c225f",
+    "run/E/03.png": "d3898b7bd11e8096679dab2fcd3bef3c9b824571ce81d5e1d040db1dc198ca14",
+    "run/E/04.png": "334c1a489c4d65cfeea140f183e54654478a2857b0647041851a8eec0f91baf2",
+    "run/SE/01.png": "772c598e8bfc8c85176c400353138247b913ba830fb376322ce8f692be985aed",
+    "run/SE/02.png": "762b44f6c28c8247666987ce188d16eea42da3401ac71a1041cbcb44fdc81bd9",
+    "run/SE/03.png": "859b6d8aa91d384ccbd25448ed43d221d901dcd72d007a640c3ff67ef129b1d6",
+    "run/SE/04.png": "0f352f9b9cb28fba0d84477c313a3820de09cccdbba6d26dd2c0a65f1756c077",
+    "run/S/01.png": "f8b17f39af3104c97861b3112d2ebbcaa7635b8bfed1f9c5250138d0da4abecc",
+    "run/S/02.png": "c3fbbd247f3449aea08dd22b336c950ac63b1a4157ee21c2932ce9ffe8b828e7",
+    "run/S/03.png": "892ab1c2fa970e86f52735ea2bc6dbe0ee944e5ee8f9f7982f07dc43d46f924a",
+    "run/S/04.png": "2cb3ac88744187e9785d4f2239f380b2dadb41a4423f2c0f5943230240b6b7a9",
+    "run/SW/01.png": "f94b377795793f42cffc9271c1d11ad985777db85176c9917fc8098a088bcc97",
+    "run/SW/02.png": "4903941445c8c67c953757ea94420c45b25960761d3009c803cf1bbdcf673d9b",
+    "run/SW/03.png": "523b91103d06e08cd7714d26a12a2a1a81b66f9b57d7018134459707961ea1fd",
+    "run/SW/04.png": "fc4ef630abb7fd53fb3de42a1219b521d8f0d1426e7f99e7f782402ebc170e7a",
+    "run/W/01.png": "e88fad997b30d8303b2d031ad9f18abae54a6226f5ab2154fe82ea09158d483f",
+    "run/W/02.png": "d5087f6a6a1ac46dfee15a6028756a573806c88a9bbc849c5b7236b16949fdcf",
+    "run/W/03.png": "f7c1b55b32dec0022b83419d83318f15892e1434e958ddcad9a468be888f6299",
+    "run/W/04.png": "88806e1b5f1b8916ae3594f7482cfba33798ccf19ce9efa2b5e33d0c82cc7d29",
+    "run/NW/01.png": "f3402e70f7b63acbd264993da0e0fd588d206031a56845bf202d2688938f7471",
+    "run/NW/02.png": "f45a49698b7e3bb92067cc84008425e7c6a35b1361985307c8fca9af0c23d075",
+    "run/NW/03.png": "77071deb4c73acf9489a0903100cf4306fcef006dc5c4f682e9150dfcd93b478",
+    "run/NW/04.png": "05f5e5d2f72255af7ef4e01dc6c547fc7fcb8af0aa5e5c8362991db7c2cfd690",
+    "attack/SE/01.png": "b93564238510e660a463dd95b129a217ddad2c384cc28ca679f13b9d94215fe0",
+    "attack/SE/02.png": "f751b4809531c903dcb002a3bd593ecd07136b8ce3185b78fa79eea91a08cc15",
+    "attack/SE/03.png": "1010141383163665be1895dd847d3188410de0a564ea51c456b599f28c271627",
+    "attack/SE/04.png": "b93564238510e660a463dd95b129a217ddad2c384cc28ca679f13b9d94215fe0",
+    "attack/NW/01.png": "346333acb0b174efb4ccf312961983c80dde119839d3bca97f23c8b1bc9e5dc0",
+    "attack/NW/02.png": "c38d2503dddbee934e2d57e5662d61c690a93fdddb76662a3f961eee7f265e19",
+    "attack/NW/03.png": "ff39ed0c90d4fd9a513a07c1521f61b85814b40fb4e68daf5ae0b5f0593f6e1f",
+    "attack/NW/04.png": "346333acb0b174efb4ccf312961983c80dde119839d3bca97f23c8b1bc9e5dc0",
+    "cast/SE/01.png": "b93564238510e660a463dd95b129a217ddad2c384cc28ca679f13b9d94215fe0",
+    "cast/SE/02.png": "32f08a09517c6c0dc180bbeac007cc4a830ab625b550c8ed491e777dfd146f11",
+    "cast/SE/03.png": "46f18ace27d7545e601ec8da415c6646e38a9d69ef7dfa9da9eeab1180178c07",
+    "cast/SE/04.png": "b93564238510e660a463dd95b129a217ddad2c384cc28ca679f13b9d94215fe0",
+    "cast/NW/01.png": "346333acb0b174efb4ccf312961983c80dde119839d3bca97f23c8b1bc9e5dc0",
+    "cast/NW/02.png": "fe4e039d564bd8091b3cf23f14c80b02ea7f6f44cd7f63a6c6a3b8e9ef6a77ba",
+    "cast/NW/03.png": "0b7581fdebd445c31f447ab929416a6554a9517029790e4081cf868bd316b1e2",
+    "cast/NW/04.png": "346333acb0b174efb4ccf312961983c80dde119839d3bca97f23c8b1bc9e5dc0",
+    "hit/SE/01.png": "b93564238510e660a463dd95b129a217ddad2c384cc28ca679f13b9d94215fe0",
+    "hit/SE/02.png": "20c27c15d6d72092f95672588496c869cc20b0a9134ecc52b8ebbf1812862161",
+    "hit/SE/03.png": "0bfc536b5a187102bd658c6f052972a767938d10a2916ce20e125c43d4e7a2a6",
+    "hit/SE/04.png": "b93564238510e660a463dd95b129a217ddad2c384cc28ca679f13b9d94215fe0",
+    "hit/NW/01.png": "346333acb0b174efb4ccf312961983c80dde119839d3bca97f23c8b1bc9e5dc0",
+    "hit/NW/02.png": "de752b0dce34171229c3a0d72fad74401f2f03bf47529c50505d08d95e21979c",
+    "hit/NW/03.png": "8c8b79688a87b07721698c46b5b05d5994e12d943ac45ba438098c69a78f29da",
+    "hit/NW/04.png": "346333acb0b174efb4ccf312961983c80dde119839d3bca97f23c8b1bc9e5dc0"
+  }
+}

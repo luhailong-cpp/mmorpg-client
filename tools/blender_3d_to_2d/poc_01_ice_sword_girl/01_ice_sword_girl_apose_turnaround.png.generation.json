@@ -1,0 +1,34 @@
+{
+  "ok": true,
+  "used_openai_api_key": true,
+  "route": "openai_images_api",
+  "endpoint": "https://api.openai.com/v1/images/edits",
+  "model_requested": "gpt-image-2.6-sunburst",
+  "quality_requested": "max",
+  "size_requested": "1536x1024",
+  "background_requested": "transparent",
+  "key_source": "dpapi_slot_1",
+  "key_slot": 1,
+  "key_label": "account-1",
+  "key_masked": "sk-proj-...crkA",
+  "references": [
+    "F:\\work\\xuanming-ai-workspace\\mmorpg-client\\Assets\\Resources\\UI\\qdao_v3\\characters\\01_ice_sword_girl_v3.png"
+  ],
+  "output_path": "F:\\work\\xuanming-ai-workspace\\mmorpg-client\\tools\\blender_3d_to_2d\\poc_01_ice_sword_girl\\01_ice_sword_girl_apose_turnaround.png",
+  "sha256": "9f8446828547135cfea75e68b62ebb35fac71b7a26e2c57bfe07bdb4cbb82f60",
+  "bytes": 2451591,
+  "created_utc": "2026-12-01T10:47:47Z",
+  "usage": {
+    "input_tokens": 1393,
+    "input_tokens_details": {
+      "image_tokens": 1024,
+      "text_tokens": 369
+    },
+    "output_tokens": 5488,
+    "output_tokens_details": {
+      "image_tokens": 5488,
+      "text_tokens": 0
+    },
+    "total_tokens": 6881
+  }
+}

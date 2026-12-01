@@ -1,0 +1,9 @@
+{
+  "characterId": "01_ice_sword_girl",
+  "targetSize": 512,
+  "expectedFootRow": 471,
+  "scaleFactor": 1.10784,
+  "totalFrames": 88,
+  "maxIdleFootDeltaPx": 13,
+  "manifestSha256": "5ed23f7267d260eeee1576746719123d72c5b98983faa5c66c1545133d4f0f23"
+}

@@ -1,0 +1,319 @@
+{
+  "schemaVersion": 1,
+  "pipeline": "blender-3d-to-2d-v1",
+  "blenderVersion": "4.5.9 LTS",
+  "renderEngine": "BLENDER_EEVEE_NEXT",
+  "characterId": "01_ice_sword_girl",
+  "resolution": [
+    512,
+    512
+  ],
+  "cameraPitchDeg": 24.0,
+  "orthoScale": 2.65,
+  "feetPivotY": 0.08,
+  "projectedFootPixel": [
+    256.0,
+    471.04
+  ],
+  "battleEastDirection": "SE",
+  "battleWestDirection": "NW",
+  "pitchCompareFiles": [
+    "_pitch_compare/pitch_18_SE.png",
+    "_pitch_compare/pitch_18_S.png",
+    "_pitch_compare/pitch_18_NW.png",
+    "_pitch_compare/pitch_24_SE.png",
+    "_pitch_compare/pitch_24_S.png",
+    "_pitch_compare/pitch_24_NW.png",
+    "_pitch_compare/pitch_30_SE.png",
+    "_pitch_compare/pitch_30_S.png",
+    "_pitch_compare/pitch_30_NW.png"
+  ],
+  "clips": [
+    {
+      "action": "idle",
+      "direction": "N",
+      "frameCount": 4,
+      "frameDurationMs": 120.0,
+      "eventFrame": -1,
+      "files": [
+        "idle/N/01.png",
+        "idle/N/02.png",
+        "idle/N/03.png",
+        "idle/N/04.png"
+      ]
+    },
+    {
+      "action": "idle",
+      "direction": "NE",
+      "frameCount": 4,
+      "frameDurationMs": 120.0,
+      "eventFrame": -1,
+      "files": [
+        "idle/NE/01.png",
+        "idle/NE/02.png",
+        "idle/NE/03.png",
+        "idle/NE/04.png"
+      ]
+    },
+    {
+      "action": "idle",
+      "direction": "E",
+      "frameCount": 4,
+      "frameDurationMs": 120.0,
+      "eventFrame": -1,
+      "files": [
+        "idle/E/01.png",
+        "idle/E/02.png",
+        "idle/E/03.png",
+        "idle/E/04.png"
+      ]
+    },
+    {
+      "action": "idle",
+      "direction": "SE",
+      "frameCount": 4,
+      "frameDurationMs": 120.0,
+      "eventFrame": -1,
+      "files": [
+        "idle/SE/01.png",
+        "idle/SE/02.png",
+        "idle/SE/03.png",
+        "idle/SE/04.png"
+      ]
+    },
+    {
+      "action": "idle",
+      "direction": "S",
+      "frameCount": 4,
+      "frameDurationMs": 120.0,
+      "eventFrame": -1,
+      "files": [
+        "idle/S/01.png",
+        "idle/S/02.png",
+        "idle/S/03.png",
+        "idle/S/04.png"
+      ]
+    },
+    {
+      "action": "idle",
+      "direction": "SW",
+      "frameCount": 4,
+      "frameDurationMs": 120.0,
+      "eventFrame": -1,
+      "files": [
+        "idle/SW/01.png",
+        "idle/SW/02.png",
+        "idle/SW/03.png",
+        "idle/SW/04.png"
+      ]
+    },
+    {
+      "action": "idle",
+      "direction": "W",
+      "frameCount": 4,
+      "frameDurationMs": 120.0,
+      "eventFrame": -1,
+      "files": [
+        "idle/W/01.png",
+        "idle/W/02.png",
+        "idle/W/03.png",
+        "idle/W/04.png"
+      ]
+    },
+    {
+      "action": "idle",
+      "direction": "NW",
+      "frameCount": 4,
+      "frameDurationMs": 120.0,
+      "eventFrame": -1,
+      "files": [
+        "idle/NW/01.png",
+        "idle/NW/02.png",
+        "idle/NW/03.png",
+        "idle/NW/04.png"
+      ]
+    },
+    {
+      "action": "run",
+      "direction": "N",
+      "frameCount": 4,
+      "frameDurationMs": 60.0,
+      "eventFrame": -1,
+      "files": [
+        "run/N/01.png",
+        "run/N/02.png",
+        "run/N/03.png",
+        "run/N/04.png"
+      ]
+    },
+    {
+      "action": "run",
+      "direction": "NE",
+      "frameCount": 4,
+      "frameDurationMs": 60.0,
+      "eventFrame": -1,
+      "files": [
+        "run/NE/01.png",
+        "run/NE/02.png",
+        "run/NE/03.png",
+        "run/NE/04.png"
+      ]
+    },
+    {
+      "action": "run",
+      "direction": "E",
+      "frameCount": 4,
+      "frameDurationMs": 60.0,
+      "eventFrame": -1,
+      "files": [
+        "run/E/01.png",
+        "run/E/02.png",
+        "run/E/03.png",
+        "run/E/04.png"
+      ]
+    },
+    {
+      "action": "run",
+      "direction": "SE",
+      "frameCount": 4,
+      "frameDurationMs": 60.0,
+      "eventFrame": -1,
+      "files": [
+        "run/SE/01.png",
+        "run/SE/02.png",
+        "run/SE/03.png",
+        "run/SE/04.png"
+      ]
+    },
+    {
+      "action": "run",
+      "direction": "S",
+      "frameCount": 4,
+      "frameDurationMs": 60.0,
+      "eventFrame": -1,
+      "files": [
+        "run/S/01.png",
+        "run/S/02.png",
+        "run/S/03.png",
+        "run/S/04.png"
+      ]
+    },
+    {
+      "action": "run",
+      "direction": "SW",
+      "frameCount": 4,
+      "frameDurationMs": 60.0,
+      "eventFrame": -1,
+      "files": [
+        "run/SW/01.png",
+        "run/SW/02.png",
+        "run/SW/03.png",
+        "run/SW/04.png"
+      ]
+    },
+    {
+      "action": "run",
+      "direction": "W",
+      "frameCount": 4,
+      "frameDurationMs": 60.0,
+      "eventFrame": -1,
+      "files": [
+        "run/W/01.png",
+        "run/W/02.png",
+        "run/W/03.png",
+        "run/W/04.png"
+      ]
+    },
+    {
+      "action": "run",
+      "direction": "NW",
+      "frameCount": 4,
+      "frameDurationMs": 60.0,
+      "eventFrame": -1,
+      "files": [
+        "run/NW/01.png",
+        "run/NW/02.png",
+        "run/NW/03.png",
+        "run/NW/04.png"
+      ]
+    },
+    {
+      "action": "attack",
+      "direction": "SE",
+      "frameCount": 4,
+      "frameDurationMs": 30.0,
+      "eventFrame": -1,
+      "files": [
+        "attack/SE/01.png",
+        "attack/SE/02.png",
+        "attack/SE/03.png",
+        "attack/SE/04.png"
+      ]
+    },
+    {
+      "action": "attack",
+      "direction": "NW",
+      "frameCount": 4,
+      "frameDurationMs": 30.0,
+      "eventFrame": -1,
+      "files": [
+        "attack/NW/01.png",
+        "attack/NW/02.png",
+        "attack/NW/03.png",
+        "attack/NW/04.png"
+      ]
+    },
+    {
+      "action": "cast",
+      "direction": "SE",
+      "frameCount": 4,
+      "frameDurationMs": 45.0,
+      "eventFrame": -1,
+      "files": [
+        "cast/SE/01.png",
+        "cast/SE/02.png",
+        "cast/SE/03.png",
+        "cast/SE/04.png"
+      ]
+    },
+    {
+      "action": "cast",
+      "direction": "NW",
+      "frameCount": 4,
+      "frameDurationMs": 45.0,
+      "eventFrame": -1,
+      "files": [
+        "cast/NW/01.png",
+        "cast/NW/02.png",
+        "cast/NW/03.png",
+        "cast/NW/04.png"
+      ]
+    },
+    {
+      "action": "hit",
+      "direction": "SE",
+      "frameCount": 4,
+      "frameDurationMs": 40.0,
+      "eventFrame": -1,
+      "files": [
+        "hit/SE/01.png",
+        "hit/SE/02.png",
+        "hit/SE/03.png",
+        "hit/SE/04.png"
+      ]
+    },
+    {
+      "action": "hit",
+      "direction": "NW",
+      "frameCount": 4,
+      "frameDurationMs": 40.0,
+      "eventFrame": -1,
+      "files": [
+        "hit/NW/01.png",
+        "hit/NW/02.png",
+        "hit/NW/03.png",
+        "hit/NW/04.png"
+      ]
+    }
+  ]
+}
