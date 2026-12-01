@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "key": "taoliu-forest",
+  "sceneId": 25,
+  "name": "桃柳林",
+  "revision": "taoliu-forest-20261128-hd8",
+  "sourceImageCommit": "c6a726df966918bbc0d04510a5c9fc5706bc62b8",
+  "hasAlpha": false,
+  "tilePixels": 1024,
+  "columns": 5,
+  "rows": 3,
+  "navigationPlanPath": "Docs/VerificationEvidence/taoliu-forest-20261128-hd8/navigation-plan.json",
+  "navigationPlanSha256": "b4c0e21726bc47b041001b8cb820ee8152421bd0a4c4b3145591ece3c3c825ae",
+  "navigationSha256": "ae68985ce0d8685bc610b87508d3b0d764a5e871f87d80e01a536fa027326738",
+  "walkmaskSha256": "53385f6450654d61c584eeec108fd23d94b84e24383d51eb74881db3b7a20962",
+  "walkmaskPackedSha256": "d3976884571fe94f8ed29d77732cfb7896cdcc4acab37c8faaad931c2a509080",
+  "walkableCells": 5775,
+  "totalCells": 61440,
+  "componentCount": 1,
+  "spawnUnity": {
+    "x": 67.5,
+    "y": 0.0,
+    "z": 57.875
+  },
+  "spawnServer": {
+    "x": 57.875,
+    "y": 67.5,
+    "z": 0.0
+  },
+  "appearances": {
+    "spring": {
+      "resourceRoot": "World/QdaoMaps20261102/taoliu-forest/taoliu-forest-20261128-hd8/spring/cd3ba3836cb4437ec2940fb0a27e38af844572d054a3eb4586ed1908d533bb1b/",
+      "layoutSha256": "cd3ba3836cb4437ec2940fb0a27e38af844572d054a3eb4586ed1908d533bb1b",
+      "layoutPixels": [
+        2560,
+        1536
+      ],
+      "tileCount": 15,
+      "tilePixels": 1024,
+      "tileBytes": 26126989,
+      "sourceSha256": "baec48d1d2dfecabea43cc900a880841bf638bb54ef5b4b0cd4178d3ce785e11",
+      "tilesSha256": "490dcf0f865d6ac95ac00c126a63417216fe065a4b898e109dbec4c7e6f507aa"
+    },
+    "mid-autumn": {
+      "resourceRoot": "World/QdaoMaps20261102/taoliu-forest/taoliu-forest-20261128-hd8/mid-autumn/a68dc058a3cee247786b150324e32ace94b4950a1b5e1f28c500a9bbc8113e49/",
+      "layoutSha256": "a68dc058a3cee247786b150324e32ace94b4950a1b5e1f28c500a9bbc8113e49",
+      "layoutPixels": [
+        2560,
+        1536
+      ],
+      "tileCount": 15,
+      "tilePixels": 1024,
+      "tileBytes": 26069927,
+      "sourceSha256": "92640047468bc0cabcb2a291fe39046611225812075a6b14724b81f2c7d18065",
+      "tilesSha256": "2dccf1ca3b3976a9a8a4fb96a7bb92d753bb019e43f620e72855ad46ed4a1bf5"
+    }
+  }
+}

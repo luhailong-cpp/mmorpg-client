@@ -22,8 +22,8 @@ namespace MmorpgClient.App
         private const string Prefix = "[CurrentMapVerify]";
         public const string YuexiBayVerifyArgument = "-yuexiBayVerify";
         private const uint YuexiBaySceneId = 3;
-        private static readonly Vector3 YuexiSouthDock = new(214f, 0, 97.25f);
-        private static readonly Vector3 YuexiNorthDock = new(263.75f, 0, 197.5f);
+        private static readonly Vector3 YuexiSouthDock = new(148.4375f, 0, 99.125f);
+        private static readonly Vector3 YuexiNorthDock = new(181.25f, 0, 169.75f);
 
         [Serializable]
         public sealed class SceneEvidence

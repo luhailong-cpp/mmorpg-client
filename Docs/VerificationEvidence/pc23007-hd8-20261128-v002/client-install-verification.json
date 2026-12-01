@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "key": "map23007",
+  "sceneId": 23007,
+  "name": "地图 23007",
+  "revision": "pc23007-hd8-20261128-v002",
+  "sourceImageCommit": "8c014ad3bb5926b796b882268b8129f2c8aa4a60",
+  "hasAlpha": false,
+  "tilePixels": 1024,
+  "columns": 8,
+  "rows": 10,
+  "navigationPlanPath": "Docs/VerificationEvidence/pc23007-hd8-20261128-v002/navigation-plan.json",
+  "navigationPlanSha256": "27c6a1997e1618291c2e72ffb119b6645aa6de3d85ecd303bfcf48b2dd19c9c7",
+  "navigationSha256": "9825a770c53bc0d3d6ccd7419a812bbe4865d5cfeaa11199f146eadff139ca21",
+  "walkmaskSha256": "6a2bcf9c88edf045bcd5c0c84c57b6a36bd354ebe1745557e64e3ddd71c25f89",
+  "walkmaskPackedSha256": "119975ae4f9ef1c47b1ddbaabfa38b7a39d7da6b072d8f449d19267f7d272443",
+  "walkableCells": 44545,
+  "totalCells": 327680,
+  "componentCount": 1,
+  "spawnUnity": {
+    "x": 108.75,
+    "y": 0.0,
+    "z": 75.625
+  },
+  "spawnServer": {
+    "x": 75.625,
+    "y": 108.75,
+    "z": 0.0
+  },
+  "appearances": {
+    "spring": {
+      "resourceRoot": "World/QdaoMaps20261102/map23007/pc23007-hd8-20261128-v002/spring/05ee87b688f1b901dcd87fd9046835f33e85c6ca66ed1e6459b69e164a15caf8/",
+      "layoutSha256": "05ee87b688f1b901dcd87fd9046835f33e85c6ca66ed1e6459b69e164a15caf8",
+      "layoutPixels": [
+        1024,
+        1280
+      ],
+      "tileCount": 80,
+      "tilePixels": 1024,
+      "tileBytes": 112409157,
+      "sourceSha256": "6bccc08fe6e804fcd25a0dbfed694410b6cc99e49c1790448397f769d966afe2",
+      "tilesSha256": "86dc21c5031ca1569346124c06f00ad30d20b7214e3b6f1000d28c4db91253ab"
+    },
+    "mid-autumn": {
+      "resourceRoot": "World/QdaoMaps20261102/map23007/pc23007-hd8-20261128-v002/mid-autumn/9b8336852065351be7d87bbb69c6ba93d3bba507a90b5057b91f74805d058b5e/",
+      "layoutSha256": "9b8336852065351be7d87bbb69c6ba93d3bba507a90b5057b91f74805d058b5e",
+      "layoutPixels": [
+        1024,
+        1280
+      ],
+      "tileCount": 80,
+      "tilePixels": 1024,
+      "tileBytes": 112412181,
+      "sourceSha256": "3eeca175cb03642a2b90e4ce4681bf4d04155889e43c109b75f15e276ef7b0fe",
+      "tilesSha256": "cf60ad477c4551d748cd61cb83b28ae284019afbe16d79075533e526bbcb8e22"
+    }
+  }
+}

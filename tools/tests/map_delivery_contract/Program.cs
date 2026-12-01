@@ -86,6 +86,10 @@ internal static class Program
             Check("zero grid rejected", () => Require(Geometry(0, 8) != null));
             Check("negative grid rejected", () => Require(Geometry(-1, 8) != null));
             Check("multiplication overflow rejected", () => Require(Geometry(int.MaxValue, int.MaxValue) != null));
+            Check("2048 square HD runtime tiles accepted", () => Require(Geometry(9, 8, pixels: 2048,
+                world: new MapDeliveryRect { width = 288, height = 256 },
+                effective: new MapDeliveryRect { y = 29.671875f, width = 271.59375f, height = 226.328125f },
+                image: new MapDeliveryRect { width = 17382, height = 14485 }, referenceWidth: 17382, referenceHeight: 14485) == null));
             Check("old4096 not mislabeled as new runtime", () => Require(Geometry(pixels: 4096) != null));
             Check("world stretching rejected", () => Require(Geometry(world: new MapDeliveryRect { width = 80, height = 80 }) != null));
             Check("full reference ratio preserved through padding", () => Require(Geometry(8, 8,

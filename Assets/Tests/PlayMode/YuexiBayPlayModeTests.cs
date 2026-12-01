@@ -17,18 +17,18 @@ namespace MmorpgClient.Tests.PlayMode
     public sealed class YuexiBayPlayModeTests
     {
         private const string ScenePath = "Assets/Scenes/World/YuexiBay.unity";
-        private const string Revision = "yuexi-bay-20261115";
-        private static readonly Vector3 Spawn = new(89.75f, 0, 163.25f);
-        private static readonly Vector3 NorthDock = new(263.75f, 0, 197.5f);
-        private static readonly Vector3 SouthDock = new(214f, 0, 97.25f);
-        private static readonly Vector3 NorthRoad = new(17f, 0, 299f);
+        private const string Revision = "yuexi-hd8x-20261128-v001";
+        private static readonly Vector3 Spawn = new(67f, 0, 152f);
+        private static readonly Vector3 NorthDock = new(181.25f, 0, 169.75f);
+        private static readonly Vector3 SouthDock = new(148.4375f, 0, 99.125f);
+        private static readonly Vector3 NorthRoad = new(17.5f, 0, 236f);
         private static readonly (string Label, Vector3 Feet)[] Blocked =
         {
-            ("海水", new Vector3(337.5f, 0, 179f)),
-            ("盐池", new Vector3(65f, 0, 76.5f)),
-            ("北码头船身", new Vector3(286.25f, 0, 190.75f)),
-            ("春节台", new Vector3(132.5f, 0, 244.75f)),
-            ("中秋花灯", new Vector3(170.25f, 0, 85.5f)),
+            ("海水", new Vector3(226.5625f, 0, 138.8125f)),
+            ("盐池", new Vector3(42.1875f, 0, 87.25f)),
+            ("北码头船身", new Vector3(203.125f, 0, 166.9375f)),
+            ("高台木台", new Vector3(93.75f, 0, 202.875f)),
+            ("店铺双节廊亭", new Vector3(140.625f, 0, 171.625f)),
         };
 
         [UnityTest]
@@ -135,7 +135,7 @@ namespace MmorpgClient.Tests.PlayMode
             Assert.That(stream, Is.Not.Null);
             Assert.That(stream.Manifest.revision, Is.EqualTo(Revision));
             Assert.That(stream.Manifest.appearance, Is.EqualTo(appearance));
-            Assert.That(stream.Manifest.tiles.Length, Is.EqualTo(30));
+            Assert.That(stream.Manifest.tiles.Length, Is.EqualTo(72));
         }
 
         private static void AssertGroundRay(TianyongMapInstance map, Vector3 feet)

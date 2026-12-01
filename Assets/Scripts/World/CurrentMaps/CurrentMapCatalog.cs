@@ -93,7 +93,8 @@ namespace MmorpgClient.World.CurrentMaps
         public string AssetKey => _delivery?.AssetKey ?? Key;
         public uint AssetSceneConfigId => _delivery?.AssetSceneId ?? SceneConfigId;
         public bool IsModern => _delivery != null;
-        internal bool IsYuexiBay => IsModern && SceneConfigId == 3 && Key == "village" && Revision == "yuexi-bay-20261115";
+        internal bool IsYuexiBay => IsModern && SceneConfigId == 3 && Key == "village" &&
+            (Revision == "yuexi-hd8x-20261128-v001" || Revision == "yuexi-bay-20261115");
         public bool IsAuthoredFlat => _authored != null;
         internal AuthoredFestivalAssets.Map Authored => _authored;
         public bool CanTravelOnline => _authored == null && _delivery != null && !_delivery.clientOnly;

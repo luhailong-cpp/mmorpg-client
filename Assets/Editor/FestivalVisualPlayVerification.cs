@@ -30,7 +30,7 @@ namespace MmorpgClient.Editor.CurrentMaps
             (0, "biyuan-water-palace", "spring", 5, 4)
         };
         private static readonly (uint MapId, string MapKey, string Appearance, int Columns, int Rows)[] YuexiBayCases =
-            { (3, null, "spring", 6, 5), (3, null, "mid-autumn", 6, 5) };
+            { (3, null, "spring", 9, 8), (3, null, "mid-autumn", 9, 8) };
         private static bool IsYuexiBay => SessionState.GetBool(YuexiBayKey, false);
         private static (uint MapId, string MapKey, string Appearance, int Columns, int Rows)[] Cases =>
             IsYuexiBay ? YuexiBayCases : FestivalCases;

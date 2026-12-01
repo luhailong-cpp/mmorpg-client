@@ -1158,10 +1158,10 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
         public void YuexiBayUsesStandardOnlineNavigationAcrossNorthDock()
         {
             var catalog = JsonUtility.FromJson<MapDeliveryCatalog>(Resources.Load<TextAsset>(MapDeliveryContract.CatalogPath).text);
-            var registration = Array.Find(catalog.maps, entry => entry.sceneId == 3 && entry.revision == "yuexi-bay-20261115");
+            var registration = Array.Find(catalog.maps, entry => entry.sceneId == 3 && entry.revision == "yuexi-hd8x-20261128-v001");
             Assert.That(registration, Is.Not.Null);
-            var from = new Vector3(262.5f, 0f, 197.5f);
-            var to = new Vector3(263.75f, 0f, 197.5f);
+            var from = new Vector3(178.0f, 0f, 169.75f);
+            var to = new Vector3(181.25f, 0f, 169.75f);
 
             registration.clientOnly = true;
             CurrentMapCatalog.ApplyDeliveries(catalog);

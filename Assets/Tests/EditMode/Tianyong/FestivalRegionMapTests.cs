@@ -30,15 +30,21 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
         [TestCase(22u)]
         [TestCase(23u)]
         [TestCase(24u)]
+        [TestCase(25u)]
+        [TestCase(1007u)]
+        [TestCase(5000u)]
         [TestCase(8000u)]
         [TestCase(8100u)]
         [TestCase(8200u)]
+        [TestCase(9000u)]
         [TestCase(10100u)]
+        [TestCase(15000u)]
         [TestCase(18000u)]
         [TestCase(19000u)]
         [TestCase(19002u)]
         [TestCase(19003u)]
         [TestCase(20000u)]
+        [TestCase(23007u)]
         public void CurrentLayouts_KeepNativeTexturesAndMatchingPlayableGeometry(uint sceneId)
         {
             var region = CurrentMapCatalog.FindForOnline(sceneId);
@@ -104,7 +110,7 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
                 runtime.Initialize(null, null, null, TianyongMapConfig.LoadDefault());
                 GameObject previousRoot = null;
                 TianyongNavigationGrid previousNavigation = null;
-                foreach (uint sceneId in new uint[] { 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 22, 23, 24, 8000, 8100, 8200, 10100, 18000, 19000, 19002, 19003, 20000, 1 })
+                foreach (uint sceneId in new uint[] { 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 22, 23, 24, 25, 1007, 5000, 8000, 8100, 8200, 9000, 10100, 15000, 18000, 19000, 19002, 19003, 20000, 23007, 1 })
                 {
                     // GameClient clears its actor world before publishing the scene notification.
                     Invoke(runtime, "HandleLocalPlayerChanged", (object)null);
@@ -123,10 +129,11 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
                     Assert.That(controller.Navigation, Is.SameAs(runtime.Map.Navigation));
                     Assert.That(controller.Navigation.IsWalkable(controller.FeetPosition), Is.True);
                     Assert.That(Vector3.Distance(controller.FeetPosition, runtime.CurrentSpawn), Is.LessThan(.01f));
-                    Assert.That(runtime.FestivalAppearance, Is.True, "Online Qdao dual-festival maps default to spring.");
+                    Assert.That(runtime.FestivalAppearance, Is.True, "Online Qdao festival maps default to spring.");
                     var feet = controller.FeetPosition;
-                    Assert.That(runtime.TrySetAppearance("mid-autumn"), Is.True);
-                    Assert.That(runtime.Appearance, Is.EqualTo("mid-autumn"));
+                    bool hasMidAutumn = CurrentMapCatalog.FindForOnline(sceneId)?.ForAppearance("mid-autumn") != null;
+                    Assert.That(runtime.TrySetAppearance("mid-autumn"), Is.EqualTo(hasMidAutumn));
+                    Assert.That(runtime.Appearance, Is.EqualTo(hasMidAutumn ? "mid-autumn" : "spring"));
                     Assert.That(controller.Navigation, Is.SameAs(runtime.Map.Navigation));
                     Assert.That(controller.FeetPosition, Is.EqualTo(feet));
                     previousRoot = runtime.Map.Root;
