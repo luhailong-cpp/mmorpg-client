@@ -152,12 +152,22 @@ namespace MmorpgClient.Table
             }
         }
 
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        private static void ResetStaticStateOnPlayModeEnter()
+        {
+            _loading = false;
+            IsLoaded = false;
+            LastError = null;
+            OnLoaded = null;
+        }
+
         /// <summary>复位静态加载状态与全部表管理器快照，供 EditMode 单测隔离清理。</summary>
         public static void ResetForTests()
         {
             _loading = false;
             IsLoaded = false;
             LastError = null;
+            OnLoaded = null;
             TableLoader.LoadTables(_ => Array.Empty<byte>(), useBinary: true);
         }
     }

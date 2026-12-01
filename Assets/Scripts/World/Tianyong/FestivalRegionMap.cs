@@ -86,7 +86,7 @@ namespace MmorpgClient.World.Tianyong
                 meshCollider.enabled = false;
                 if (Application.isPlaying) UnityEngine.Object.Destroy(meshCollider);
                 else UnityEngine.Object.DestroyImmediate(meshCollider);
-                var shader = Shader.Find("Unlit/Texture") ?? Shader.Find("Sprites/Default");
+                var shader = Shader.Find("Universal Render Pipeline/Unlit") ?? Shader.Find("Sprites/Default") ?? Shader.Find("Unlit/Texture");
                 var material = new Material(shader) { name = $"FestivalMap:{region.Key}", mainTexture = texture };
                 material.renderQueue = (int)UnityEngine.Rendering.RenderQueue.Geometry;
                 instance._materials.Add(material);

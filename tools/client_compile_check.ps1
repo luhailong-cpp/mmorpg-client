@@ -1,4 +1,4 @@
-<#
+﻿<#
 .SYNOPSIS
   离线 Roslyn 编译体检:~2s 内验证 Assets/Scripts 运行时程序集能否编译(退出码 0 = 绿)。
 
@@ -48,7 +48,8 @@ if (-not $CscDll) {
     $CscDll = Join-Path $sdk.FullName "Roslyn\bincore\csc.dll"
 }
 if (-not $UnityRoot) {
-    $hub = Get-ChildItem "C:\Program Files\Unity\Hub\Editor" -Directory -ErrorAction SilentlyContinue |
+    $hubRoots = @("C:\Program Files\Unity\Hub\Editor", "E:\u3d")
+    $hub = $hubRoots | ForEach-Object { Get-ChildItem $_ -Directory -ErrorAction SilentlyContinue } |
         Where-Object { Test-Path (Join-Path $_.FullName "Editor\Unity.exe") } |
         Sort-Object Name -Descending | Select-Object -First 1
     if ($hub) { $UnityRoot = $hub.FullName }

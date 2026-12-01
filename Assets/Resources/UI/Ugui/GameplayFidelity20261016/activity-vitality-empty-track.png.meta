@@ -129,3 +129,9 @@ TextureImporter:
   userData: Derived approved activities pixels 20261022; no AI generation; see asset-provenance.json
   assetBundleName: 
   assetBundleVariant: 
+  script: {fileID: 21037, guid: 0000000000000000e000000000000000, type: 0}
+  blockCollection:
+    blocks: []
+  references:
+    version: 2
+    RefIds: []

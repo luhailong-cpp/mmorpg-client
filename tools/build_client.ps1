@@ -1,4 +1,4 @@
-#requires -Version 7.0
+﻿#requires -Version 7.0
 <#
 .SYNOPSIS
   使用工程中已启用的场景构建 Windows x64 客户端。
@@ -46,6 +46,7 @@ $unityVersion = $Matches[1]
 if (-not $UnityExe) {
     $candidates = @(
         (Join-Path $env:ProgramFiles "Unity/Hub/Editor/$unityVersion/Editor/Unity.exe")
+        "E:\u3d\$unityVersion\Editor\Unity.exe"
         (Join-Path (Split-Path $projectPath -Parent) "tools/Unity/$unityVersion/Editor/Unity.exe")
     )
     $UnityExe = $candidates | Where-Object { Test-Path -LiteralPath $_ -PathType Leaf } | Select-Object -First 1

@@ -630,7 +630,7 @@ namespace MmorpgClient.World.Tianyong
         {
             var shader = baseMaterial != null
                 ? baseMaterial.shader
-                : Shader.Find("Standard") ?? Shader.Find("Universal Render Pipeline/Lit") ?? Shader.Find("Unlit/Texture");
+                : Shader.Find("Universal Render Pipeline/Lit") ?? Shader.Find("Universal Render Pipeline/Unlit") ?? Shader.Find("Sprites/Default");
             var material = baseMaterial != null ? new Material(baseMaterial) : new Material(shader);
             material.name = "Tianyong_" + name;
             material.color = color;

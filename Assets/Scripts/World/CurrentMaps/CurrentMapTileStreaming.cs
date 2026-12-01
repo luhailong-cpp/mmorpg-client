@@ -339,14 +339,16 @@ namespace MmorpgClient.World.CurrentMaps
                 Release(tile);
                 return;
             }
-            // 透明分片使用混合着色器并置于 Geometry+1，确保覆盖同在 Geometry 队列的透明底图且仍早于角色透明层。
-            var shader = Manifest.hasAlpha
-                ? Shader.Find("Sprites/Default") ?? Shader.Find("Unlit/Transparent") ?? Shader.Find("UI/Default")
-                : Shader.Find("Unlit/Texture") ?? Shader.Find("Sprites/Default") ?? Shader.Find("UI/Default");
-            if (shader == null) throw new InvalidOperationException("缺少分片纹理 Shader。");
+            // 透明分片使用不依赖 unity_SpriteColor 的 URP 透明混合着色器并置于 Geometry+1，
+            // 确保覆盖同在 Geometry 队列的透明底图且仍早于角色透明层。
+            int queue = (int)UnityEngine.Rendering.RenderQueue.Geometry + (Manifest.hasAlpha ? 1 : 0);
+            var quadName = $"CurrentMapTile_r{tile.Entry.row:00}_c{tile.Entry.column:00}";
+            var material = CurrentMapSurfaceMaterial.Create(quadName, texture, Manifest.hasAlpha, queue);
+            material.mainTextureOffset = uvOffset;
+            material.mainTextureScale = uvScale;
             var quad = GameObject.CreatePrimitive(PrimitiveType.Quad);
             tile.Quad = quad;
-            quad.name = $"CurrentMapTile_r{tile.Entry.row:00}_c{tile.Entry.column:00}";
+            quad.name = quadName;
             quad.transform.SetParent(transform, false);
             quad.transform.localPosition = new Vector3(quadRect.center.x, GroundHeight, quadRect.center.y);
             quad.transform.localRotation = Quaternion.Euler(90f, 0f, 0f);
@@ -354,9 +356,7 @@ namespace MmorpgClient.World.CurrentMaps
             var collider = quad.GetComponent<Collider>();
             collider.enabled = false;
             DestroyOwned(collider);
-            tile.Material = new Material(shader) { name = quad.name, mainTexture = texture,
-                mainTextureOffset = uvOffset, mainTextureScale = uvScale,
-                renderQueue = (int)UnityEngine.Rendering.RenderQueue.Geometry + (Manifest.hasAlpha ? 1 : 0) };
+            tile.Material = material;
             var renderer = quad.GetComponent<MeshRenderer>();
             renderer.sharedMaterial = tile.Material;
             renderer.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;

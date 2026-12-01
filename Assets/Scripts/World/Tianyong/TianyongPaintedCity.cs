@@ -243,7 +243,7 @@ namespace MmorpgClient.World.Tianyong
         }
 
         private static Shader GroundShader()
-            => Shader.Find("Unlit/Texture") ?? Shader.Find("Sprites/Default") ?? Shader.Find("UI/Default");
+            => Shader.Find("Universal Render Pipeline/Unlit") ?? Shader.Find("Sprites/Default") ?? Shader.Find("UI/Default");
 
         private static GameObject CreateGroundQuad(
             string name, Transform parent, Vector3 position, Vector2 size, Material material)

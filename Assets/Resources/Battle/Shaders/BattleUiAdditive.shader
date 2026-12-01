@@ -1,5 +1,5 @@
-// 战斗 UI 叠加闪白:用贴图 alpha 做形状、顶点色做颜色,加色混合(SrcAlpha One)。
-// 供 BattleUnitView 的受击闪白覆盖层使用;UI/Default 只能乘色、无法"变白",故单独一份。
+// 战斗 UI 叠加闪白（URP HLSL）：用贴图 alpha 做形状、顶点色做颜色，加色混合(SrcAlpha One)。
+// 供 BattleUnitView 的受击闪白覆盖层使用；UI/Default 只能乘色、无法"变白"，故单独一份。
 Shader "Battle/UiAdditive"
 {
     Properties
@@ -12,6 +12,7 @@ Shader "Battle/UiAdditive"
     {
         Tags
         {
+            "RenderPipeline"="UniversalPipeline"
             "Queue"="Transparent"
             "IgnoreProjector"="True"
             "RenderType"="Transparent"
@@ -20,51 +21,54 @@ Shader "Battle/UiAdditive"
         }
 
         Cull Off
-        Lighting Off
         ZWrite Off
         ZTest [unity_GUIZTestMode]
         Blend SrcAlpha One
 
         Pass
         {
-            CGPROGRAM
+            Name "BATTLE_UI_ADDITIVE"
+            Tags { "LightMode"="SRPDefaultUnlit" }
+
+            HLSLPROGRAM
             #pragma vertex vert
             #pragma fragment frag
-            #include "UnityCG.cginc"
+            #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
 
-            struct appdata_t
+            struct Attributes
             {
-                float4 vertex   : POSITION;
-                float4 color    : COLOR;
-                float2 texcoord : TEXCOORD0;
+                float4 positionOS : POSITION;
+                half4  color      : COLOR;
+                float2 uv         : TEXCOORD0;
             };
 
-            struct v2f
+            struct Varyings
             {
-                float4 vertex   : SV_POSITION;
-                fixed4 color    : COLOR;
-                float2 texcoord : TEXCOORD0;
+                float4 positionHCS : SV_POSITION;
+                half4  color       : COLOR;
+                float2 uv          : TEXCOORD0;
             };
 
-            sampler2D _MainTex;
+            TEXTURE2D(_MainTex);
+            SAMPLER(sampler_MainTex);
             float4 _MainTex_ST;
-            fixed4 _Color;
+            half4 _Color;
 
-            v2f vert(appdata_t v)
+            Varyings vert(Attributes IN)
             {
-                v2f o;
-                o.vertex = UnityObjectToClipPos(v.vertex);
-                o.texcoord = TRANSFORM_TEX(v.texcoord, _MainTex);
-                o.color = v.color * _Color;
-                return o;
+                Varyings OUT;
+                OUT.positionHCS = TransformObjectToHClip(IN.positionOS.xyz);
+                OUT.uv = TRANSFORM_TEX(IN.uv, _MainTex);
+                OUT.color = IN.color * _Color;
+                return OUT;
             }
 
-            fixed4 frag(v2f i) : SV_Target
+            half4 frag(Varyings IN) : SV_Target
             {
-                fixed4 tex = tex2D(_MainTex, i.texcoord);
-                return fixed4(i.color.rgb, tex.a * i.color.a);
+                half4 tex = SAMPLE_TEXTURE2D(_MainTex, sampler_MainTex, IN.uv);
+                return half4(IN.color.rgb, tex.a * IN.color.a);
             }
-            ENDCG
+            ENDHLSL
         }
     }
 

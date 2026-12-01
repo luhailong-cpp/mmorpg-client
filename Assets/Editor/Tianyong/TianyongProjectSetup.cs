@@ -66,7 +66,7 @@ namespace MmorpgClient.Editor.Tianyong
 
         private static Dictionary<string, Material> CreateMaterials()
         {
-            var shader = Shader.Find("Standard") ?? Shader.Find("Universal Render Pipeline/Lit");
+            var shader = Shader.Find("Universal Render Pipeline/Lit") ?? Shader.Find("Universal Render Pipeline/Unlit") ?? Shader.Find("Standard");
             if (shader == null)
                 throw new System.InvalidOperationException(
                     "Neither the built-in Standard shader nor URP/Lit is available.");

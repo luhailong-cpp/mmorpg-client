@@ -407,15 +407,10 @@ namespace MmorpgClient.World.Tianyong
                     throw new InvalidOperationException(
                         $"总览底图尺寸不符：{candidateOverview.width}x{candidateOverview.height} != {selected.overviewWidth}x{selected.overviewHeight}");
 
-                var shader = Shader.Find("Sprites/Default") ?? Shader.Find("UI/Default");
-                if (shader == null)
-                    throw new InvalidOperationException("缺少透明背景着色器 Sprites/Default。");
-                candidateOverviewMaterial = new Material(shader)
-                {
-                    name = $"OverviewMat_{selected.mapId}_{targetAppearance}",
-                    mainTexture = candidateOverview,
-                    color = Color.white
-                };
+                candidateOverviewMaterial = CurrentMapSurfaceMaterial.CreateTransparent(
+                    $"OverviewMat_{selected.mapId}_{targetAppearance}",
+                    candidateOverview,
+                    (int)RenderQueue.Transparent);
 
                 string rootSuffix = string.IsNullOrEmpty(targetAppearance) ? "" : ":" + targetAppearance;
                 candidateRoot = new GameObject($"[PcOriginalMap:{selected.mapId}{rootSuffix}]");

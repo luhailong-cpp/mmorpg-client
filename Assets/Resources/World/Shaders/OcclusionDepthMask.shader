@@ -1,4 +1,4 @@
-// 地图前景遮挡纯深度写入着色器（无颜色输出、无贴图依赖、单变体）：
+// 地图前景遮挡纯深度写入着色器（URP HLSL、无颜色输出、无贴图依赖、单变体）：
 // 在底图之后（Queue=Geometry+10）将前景建筑/树木轮廓按接地线映射后的顶视深度写入 Z-Buffer，
 // 供角色双 Pass 着色器在 WebGL2 / GLES3 / Metal / Vulkan / DX 下精确区分未遮挡与被遮挡像素。
 Shader "World/OcclusionDepthMask"
@@ -7,6 +7,7 @@ Shader "World/OcclusionDepthMask"
     {
         Tags
         {
+            "RenderPipeline"="UniversalPipeline"
             "Queue"="Geometry+10"
             "RenderType"="Opaque"
             "IgnoreProjector"="True"
@@ -16,37 +17,39 @@ Shader "World/OcclusionDepthMask"
         ZWrite On
         ZTest LEqual
         Cull Off
-        Lighting Off
 
         Pass
         {
-            CGPROGRAM
+            Name "OCCLUSION_DEPTH_MASK"
+            Tags { "LightMode"="UniversalForward" }
+
+            HLSLPROGRAM
             #pragma vertex vert
             #pragma fragment frag
-            #include "UnityCG.cginc"
+            #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
 
-            struct appdata_t
+            struct Attributes
             {
-                float4 vertex : POSITION;
+                float4 positionOS : POSITION;
             };
 
-            struct v2f
+            struct Varyings
             {
-                float4 vertex : SV_POSITION;
+                float4 positionHCS : SV_POSITION;
             };
 
-            v2f vert(appdata_t v)
+            Varyings vert(Attributes IN)
             {
-                v2f o;
-                o.vertex = UnityObjectToClipPos(v.vertex);
-                return o;
+                Varyings OUT;
+                OUT.positionHCS = TransformObjectToHClip(IN.positionOS.xyz);
+                return OUT;
             }
 
-            fixed4 frag(v2f i) : SV_Target
+            half4 frag(Varyings IN) : SV_Target
             {
-                return 0;
+                return half4(0, 0, 0, 0);
             }
-            ENDCG
+            ENDHLSL
         }
     }
 }

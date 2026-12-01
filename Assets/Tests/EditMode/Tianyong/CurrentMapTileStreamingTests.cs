@@ -542,6 +542,8 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
                 var material = (Material)Field(tile, "Material");
                 Assert.That(material, Is.Not.Null);
                 Assert.That(material.shader.name, Is.Not.EqualTo("Unlit/Texture"));
+                Assert.That(material.shader.name, Is.Not.EqualTo("Sprites/Default"),
+                    "Unity 7 + URP 下 MeshRenderer 使用 Sprites/Default 会因 unity_SpriteColor=(0,0,0,0) 全透明隐形。");
                 Assert.That(material.renderQueue, Is.EqualTo((int)UnityEngine.Rendering.RenderQueue.Geometry + 1));
                 stream.ReleaseAll();
             }

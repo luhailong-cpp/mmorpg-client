@@ -1,4 +1,5 @@
 using System.Collections;
+using MmorpgClient.World.CurrentMaps;
 using UnityEngine;
 
 namespace MmorpgClient.World
@@ -22,7 +23,11 @@ namespace MmorpgClient.World
             ring.transform.SetParent(caster.transform, false);
             ring.transform.localPosition = UnityEngine.Vector3.zero;
             var r = ring.GetComponent<Renderer>();
-            r.material = new Material(Shader.Find("Sprites/Default")) { color = new Color(1f, 0.95f, 0.3f, 0.5f) };
+            r.material = CurrentMapSurfaceMaterial.CreateTransparent(
+                "SkillCastRing",
+                null,
+                new Color(1f, 0.95f, 0.3f, 0.5f),
+                (int)UnityEngine.Rendering.RenderQueue.Transparent);
             var driver = ring.AddComponent<RingDriver>();
             driver.maxRadius = radius;
             driver.ttl = ttl;
@@ -45,7 +50,11 @@ namespace MmorpgClient.World
             lr.SetPosition(0, from);
             lr.SetPosition(1, to);
             lr.startWidth = lr.endWidth = 0.08f;
-            lr.material = new Material(Shader.Find("Sprites/Default")) { color = color };
+            lr.material = CurrentMapSurfaceMaterial.CreateTransparent(
+                "SkillBeam",
+                null,
+                color,
+                (int)UnityEngine.Rendering.RenderQueue.Transparent);
             Object.Destroy(go, ttl);
         }
 

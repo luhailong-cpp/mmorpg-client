@@ -129,3 +129,9 @@ TextureImporter:
   userData: craft-quality-skill-v2-v5-icons-20261126
   assetBundleName: 
   assetBundleVariant: 
+  script: {fileID: 21037, guid: 0000000000000000e000000000000000, type: 0}
+  blockCollection:
+    blocks: []
+  references:
+    version: 2
+    RefIds: []

@@ -123,8 +123,8 @@ namespace MmorpgClient.World.NavigationAuthoring
             for (int i = 0; i < maxRow; i++) ys[i + 1] = checked(ys[i] + heights[i]);
             if (xs[maxColumn] != _runtimeDraft.imageWidth || ys[maxRow] != _runtimeDraft.imageHeight)
                 throw new InvalidOperationException("图块像素总尺寸与地图尺寸不一致。");
-            var shader = Shader.Find("Unlit/Texture");
-            if (shader == null) throw new InvalidOperationException("缺少 Unlit/Texture 着色器。");
+            var shader = Shader.Find("Universal Render Pipeline/Unlit") ?? Shader.Find("Sprites/Default") ?? Shader.Find("Unlit/Texture");
+            if (shader == null) throw new InvalidOperationException("缺少 URP/Unlit 或 Unlit/Texture 着色器。");
             Rect world = _runtimeDraft.worldRect;
             foreach (var tile in tiles)
             {
@@ -155,8 +155,8 @@ namespace MmorpgClient.World.NavigationAuthoring
 
         private void BuildAgent()
         {
-            var shader = Shader.Find("Unlit/Color");
-            if (shader == null) throw new InvalidOperationException("缺少 Unlit/Color 着色器。");
+            var shader = Shader.Find("Universal Render Pipeline/Unlit") ?? Shader.Find("Sprites/Default") ?? Shader.Find("Unlit/Color");
+            if (shader == null) throw new InvalidOperationException("缺少 URP/Unlit 或 Unlit/Color 着色器。");
             float tolerance = SnapTolerance();
             if (!TrySample(_runtimeDraft.spawn, out UVector3 spawnPosition))
                 throw new InvalidOperationException("出生点不在该 NavMesh 上。");
@@ -221,7 +221,7 @@ namespace MmorpgClient.World.NavigationAuthoring
 
         private void BuildPathLine()
         {
-            var shader = Shader.Find("Unlit/Color");
+            var shader = Shader.Find("Universal Render Pipeline/Unlit") ?? Shader.Find("Sprites/Default") ?? Shader.Find("Unlit/Color");
             if (shader == null) throw new InvalidOperationException("缺少路径线着色器。");
             var material = new Material(shader) { name = "NavDraftPath", color = new Color(1f, .55f, .04f, 1f) };
             _materials.Add(material);

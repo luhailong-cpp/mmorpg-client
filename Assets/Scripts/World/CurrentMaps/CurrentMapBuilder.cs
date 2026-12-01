@@ -22,10 +22,6 @@ namespace MmorpgClient.World.CurrentMaps
             var navigation = definition.CreateNavigation();
             if (!navigation.IsWalkable(definition.Spawn))
                 throw new InvalidOperationException($"当前地图出生点不在导航网格上：{definition.Key}");
-            var shader = texture.format == TextureFormat.RGBA32
-                ? Shader.Find("Sprites/Default") ?? Shader.Find("Unlit/Transparent") ?? Shader.Find("UI/Default")
-                : Shader.Find("Unlit/Texture") ?? Shader.Find("Sprites/Default") ?? Shader.Find("UI/Default");
-            if (shader == null) throw new InvalidOperationException("当前地图缺少可用的非光照纹理 Shader。");
             var root = new GameObject($"[CurrentMap:{definition.Key}]");
             var instance = new TianyongMapInstance(root, TianyongTheme.City, navigation);
             try
@@ -49,8 +45,11 @@ namespace MmorpgClient.World.CurrentMaps
                 meshCollider.enabled = false;
                 if (Application.isPlaying) UnityEngine.Object.Destroy(meshCollider);
                 else UnityEngine.Object.DestroyImmediate(meshCollider);
-                var material = new Material(shader) { name = "CurrentMap:" + definition.Key, mainTexture = texture };
-                material.renderQueue = (int)UnityEngine.Rendering.RenderQueue.Geometry;
+                var material = CurrentMapSurfaceMaterial.Create(
+                    "CurrentMap:" + definition.Key,
+                    texture,
+                    texture.format == TextureFormat.RGBA32,
+                    (int)UnityEngine.Rendering.RenderQueue.Geometry);
                 instance._materials.Add(material);
                 var renderer = ground.GetComponent<MeshRenderer>();
                 renderer.sharedMaterial = material;
@@ -72,8 +71,6 @@ namespace MmorpgClient.World.CurrentMaps
         {
             var item = definition.Authored;
             item.Validate();
-            var shader = Shader.Find("Unlit/Texture") ?? Shader.Find("Sprites/Default") ?? Shader.Find("UI/Default");
-            if (shader == null) throw new InvalidOperationException("手绘地图缺少纹理 Shader。");
             var textures = new Texture2D[item.rows, item.columns];
             for (int row = 0; row < item.rows; row++)
             for (int col = 0; col < item.columns; col++)
@@ -116,7 +113,11 @@ namespace MmorpgClient.World.CurrentMaps
                     tileCollider.enabled = false;
                     if (Application.isPlaying) UnityEngine.Object.Destroy(tileCollider);
                     else UnityEngine.Object.DestroyImmediate(tileCollider);
-                    var material = new Material(shader) { name = definition.Key + ":" + tile.name, mainTexture = textures[row, col] };
+                    var material = CurrentMapSurfaceMaterial.Create(
+                        definition.Key + ":" + tile.name,
+                        textures[row, col],
+                        textures[row, col].format == TextureFormat.RGBA32,
+                        (int)UnityEngine.Rendering.RenderQueue.Geometry);
                     instance._materials.Add(material);
                     var renderer = tile.GetComponent<MeshRenderer>();
                     renderer.sharedMaterial = material;

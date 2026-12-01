@@ -129,3 +129,9 @@ TextureImporter:
   userData: "\u88C5\u5907 UI 20261117 \u539F\u56FE\uFF1B\u6765\u6E90\u4E0E\u4F7F\u7528\u9650\u5236\u89C1 Docs/EquipmentUI-20261117-assets.json"
   assetBundleName: 
   assetBundleVariant: 
+  script: {fileID: 21037, guid: 0000000000000000e000000000000000, type: 0}
+  blockCollection:
+    blocks: []
+  references:
+    version: 2
+    RefIds: []

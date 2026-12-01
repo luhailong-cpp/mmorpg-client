@@ -1,4 +1,6 @@
+using System;
 using System.Collections.Generic;
+using MmorpgClient.World.CurrentMaps;
 using UnityEngine;
 
 namespace MmorpgClient.World.Tianyong
@@ -168,10 +170,17 @@ namespace MmorpgClient.World.Tianyong
         public static bool Add(TianyongMapInstance map, Transform parent, Cutout cutout, Texture2D tile)
         {
             if (map == null || parent == null || cutout == null || tile == null) return false;
-            var shader = Shader.Find("Sprites/Default");
-            if (shader == null || !shader.isSupported)
+            Material material;
+            try
             {
-                Debug.LogError($"[TianyongPaintedForeground] Sprites/Default is unavailable; {cutout.Name} occlusion cannot render.");
+                material = CurrentMapSurfaceMaterial.CreateTransparent(
+                    cutout.Name + "Material",
+                    tile,
+                    (int)UnityEngine.Rendering.RenderQueue.Transparent);
+            }
+            catch (InvalidOperationException error)
+            {
+                Debug.LogError($"[TianyongPaintedForeground] Transparent unlit shader is unavailable; {cutout.Name} occlusion cannot render: {error.Message}");
                 return false;
             }
 
@@ -182,12 +191,6 @@ namespace MmorpgClient.World.Tianyong
             foreground._ownedMesh = CreateMesh(cutout);
             foreground._visibilityGroup = cutout.VisibilityGroup;
             go.AddComponent<MeshFilter>().sharedMesh = foreground._ownedMesh;
-            var material = new Material(shader)
-            {
-                name = cutout.Name + "Material",
-                mainTexture = tile,
-                renderQueue = (int)UnityEngine.Rendering.RenderQueue.Transparent,
-            };
             map._materials.Add(material);
             foreground._renderer = go.AddComponent<MeshRenderer>();
             foreground._renderer.sharedMaterial = material;
