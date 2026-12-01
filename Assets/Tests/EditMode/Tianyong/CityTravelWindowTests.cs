@@ -84,7 +84,7 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
             Assert.That(destinations.Length, Is.EqualTo(CurrentMapCatalog.All.Count + (CurrentMapCatalog.Find(4u) == null ? 1 : 0)));
             Assert.That(destinations.Select(x => x.SceneConfigId).Distinct().Count(), Is.EqualTo(destinations.Length));
             Assert.That(destinations.Any(x => x.SceneConfigId == uint.MaxValue), Is.False);
-            foreach (uint id in new uint[] { 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 22, 23, 24, 25, 1007, 5000, 8000, 8100, 8200, 9000, 10100, 15000, 18000, 19000, 19002, 19003, 20000, 23007 })
+            foreach (uint id in new uint[] { 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 22, 23, 24, 25, 26, 1007, 5000, 8000, 8100, 8200, 9000, 10100, 15000, 18000, 19000, 19002, 19003, 20000, 23007 })
             {
                 var destination = destinations.Single(x => x.SceneConfigId == id);
                 Assert.That(destination.FestivalResourcePath, Does.StartWith(MapDeliveryContract.ResourceRoot));

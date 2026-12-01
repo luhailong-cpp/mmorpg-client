@@ -20,7 +20,8 @@ namespace MmorpgClient.Tests.EditMode.Net
     /// 同一条连接上换角与重发的编排(GameClient.RoleSwitch.cs 的 EnterGameOnConnection / LeaveGameOnConnection / ReloginOnConnection),
     /// 走真 TCP:客户端连一个回环假 gate,假 gate 按脚本逐条认请求、回包。<see cref="EnterGameRoleSwitchTests"/> 只测纯函数
     /// ClassifyEnterGameReply;这里测它编排起来之后实际发出的请求序列、请求号与收尾(2026-11-26,评审建议)。
-    /// 选角页上「进场失败 → 回选角」的次数上限(MaxEnterReselects)在完整登录管线里,要假网关 HTTP、验票、Login 全套,不在这里。
+    /// 选角页上「进场失败 → 回选角」的次数上限(MaxEnterReselects)在完整登录管线里,由 <see cref="EnterGameReselectCapTests"/> 从
+    /// ConnectAndEnter 起步、连回环假 gate(验票、Login 全套)钉住,不在这里。
     /// </summary>
     public sealed class EnterGameRoleSwitchFlowTests
     {

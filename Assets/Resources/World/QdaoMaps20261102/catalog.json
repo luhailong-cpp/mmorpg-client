@@ -924,6 +924,28 @@
           "artStatus": "formal_art_delivery"
         }
       ]
+    },
+    {
+      "key": "yunqi-island",
+      "sceneId": 26,
+      "name": "云栖仙岛",
+      "revision": "yunqi-island-hd8x-20261127",
+      "clientOnly": false,
+      "defaultAppearance": "spring",
+      "appearances": [
+        {
+          "id": "spring",
+          "resourceRoot": "World/QdaoMaps20261102/yunqi-island/yunqi-island-hd8x-20261127/spring/946061945d79be676302601bda5189da216e044b1b70ce2599dd3bbb8eab3980/",
+          "layoutSha256": "946061945d79be676302601bda5189da216e044b1b70ce2599dd3bbb8eab3980",
+          "artStatus": "formal_art_delivery"
+        },
+        {
+          "id": "mid-autumn",
+          "resourceRoot": "World/QdaoMaps20261102/yunqi-island/yunqi-island-hd8x-20261127/mid-autumn/dd364a2c4bb3b6c05471b896881e0bf215b9e7746e78c36889ad5ae90316c509/",
+          "layoutSha256": "dd364a2c4bb3b6c05471b896881e0bf215b9e7746e78c36889ad5ae90316c509",
+          "artStatus": "formal_art_delivery"
+        }
+      ]
     }
   ]
 }

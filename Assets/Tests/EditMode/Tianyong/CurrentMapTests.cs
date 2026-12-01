@@ -762,6 +762,10 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
                     lw: 2560, lh: 3072, cornerTile: "r12_c10",
                     walk: new[] { new Vector3(55.25f, 0f, 55.25f), new Vector3(32.25f, 0f, 45.25f), new Vector3(62.25f, 0f, 42.25f), new Vector3(124.25f, 0f, 48.25f), new Vector3(174.25f, 0f, 30.25f), new Vector3(166.25f, 0f, 150.25f), new Vector3(184.25f, 0f, 166.25f), new Vector3(105.25f, 0f, 138.25f), new Vector3(134.25f, 0f, 204.25f), new Vector3(124.25f, 0f, 232.25f), new Vector3(56.25f, 0f, 198.25f) },
                     block: new[] { new Vector3(54.25f, 0f, 222.25f), new Vector3(84.25f, 0f, 204.25f), new Vector3(136.25f, 0f, 196.25f), new Vector3(150.25f, 0f, 160.25f), new Vector3(34.25f, 0f, 136.25f), new Vector3(142.25f, 0f, 90.25f), new Vector3(148.25f, 0f, 48.25f), new Vector3(24.25f, 0f, 24.25f), new Vector3(196.25f, 0f, 120.25f), new Vector3(100.25f, 0f, 0.25f) }),
+                (id: 26u, key: "yunqi-island", name: "云栖仙岛", rev: "yunqi-island-hd8x-20261127", alpha: false,
+                    lw: 4608, lh: 4096, cornerTile: "r08_c09",
+                    walk: new[] { new Vector3(148.125f, 0f, 177.25f), new Vector3(63.75f, 0f, 206.3125f), new Vector3(52.5f, 0f, 229.125f), new Vector3(70.0f, 0f, 56.625f), new Vector3(202.65625f, 0f, 229.4375f), new Vector3(244.0625f, 0f, 246.0f), new Vector3(254.6875f, 0f, 204.4375f), new Vector3(234.0625f, 0f, 150.375f), new Vector3(200.3125f, 0f, 97.09375f), new Vector3(241.875f, 0f, 70.6875f) },
+                    block: new[] { new Vector3(65.625f, 0f, 171.625f), new Vector3(127.5f, 0f, 179.125f), new Vector3(253.4375f, 0f, 193.65625f), new Vector3(262.5f, 0f, 67.875f), new Vector3(285.625f, 0f, 143.5f), new Vector3(140.625f, 0f, 15.375f) }),
             };
 
             foreach (var s in specs)
@@ -1417,6 +1421,31 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
                 Assert.That(runtime.Map, Is.Null);
             }
             finally { Object.DestroyImmediate(root); Object.DestroyImmediate(actor); }
+        }
+
+        [TestCase(14u)]
+        [TestCase(15u)]
+        [TestCase(22u)]
+        [TestCase(10100u)]
+        [TestCase(15000u)]
+        public void AlphaDeliveredMapsAvoidSpritesDefaultOnGroundQuadAndKeepWalkableSpawn(uint sceneId)
+        {
+            var definition = CurrentMapCatalog.FindForOnline(sceneId);
+            Assert.That(definition, Is.Not.Null);
+            var parent = new GameObject($"AlphaMapGroundShaderTest_{sceneId}");
+            TianyongMapInstance map = null;
+            try
+            {
+                map = CurrentMapBuilder.Build(parent.transform, definition);
+                Assert.That(map.Navigation.IsWalkable(definition.Spawn), Is.True);
+                var ground = map.Root.transform.Find(CurrentMapBuilder.GroundName).GetComponent<MeshRenderer>();
+                Assert.That(ground, Is.Not.Null);
+                Assert.That(ground.sharedMaterial, Is.Not.Null);
+                Assert.That(ground.sharedMaterial.shader.name, Is.Not.EqualTo("Sprites/Default"),
+                    "Unity 7 + URP 下 MeshRenderer 使用 Sprites/Default 会因 unity_SpriteColor=(0,0,0,0) 全透明隐形。");
+                Assert.That(ground.sharedMaterial.renderQueue, Is.EqualTo((int)UnityEngine.Rendering.RenderQueue.Geometry));
+            }
+            finally { map?.Dispose(); Object.DestroyImmediate(parent); }
         }
 
         private static void Invoke(TianyongMapRuntime runtime, string name, params object[] arguments)

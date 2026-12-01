@@ -1,0 +1,690 @@
+{
+  "schemaVersion": 2,
+  "deliveryStatus": "formal_runtime_tiles",
+  "hasAlpha": false,
+  "key": "yunqi-island",
+  "sceneId": 26,
+  "revision": "yunqi-island-hd8x-20261127",
+  "appearance": "spring",
+  "resourceRoot": "World/QdaoMaps20261102/yunqi-island/yunqi-island-hd8x-20261127/spring/946061945d79be676302601bda5189da216e044b1b70ce2599dd3bbb8eab3980/",
+  "layoutSha256": "946061945d79be676302601bda5189da216e044b1b70ce2599dd3bbb8eab3980",
+  "columns": 9,
+  "rows": 8,
+  "tilePixels": 1024,
+  "worldRect": {
+    "x": 0.0,
+    "y": 0.0,
+    "width": 288.0,
+    "height": 256.0
+  },
+  "effectiveWorldRect": {
+    "x": 0.0,
+    "y": 29.625,
+    "width": 282.96875,
+    "height": 226.375
+  },
+  "imageRect": {
+    "x": 0.0,
+    "y": 0.0,
+    "width": 9055.0,
+    "height": 7244.0
+  },
+  "referenceWidth": 9055,
+  "referenceHeight": 7244,
+  "sourceImageCommit": "772315fcbf08fbe172d429cb24a3c72ae93d2f45",
+  "sourceMasterPath": "designs/yunqi-island-hd8x-20261127/spring/map.png",
+  "sourceMasterSha256": "545c1218a24437dd598e7e99e351bd12c2c63f7801ef8d507ece84a0e4f2311c",
+  "deliveredTileCount": 72,
+  "deliveredImageBytes": 99472542,
+  "navigationPlanSha256": "5d99accce7a4e0226baaa961b23112e23c3bfd0793d1ab8419fec72e7a9b7dca",
+  "tiles": [
+    {
+      "row": 1,
+      "column": 1,
+      "resourcePath": "World/QdaoMaps20261102/yunqi-island/yunqi-island-hd8x-20261127/spring/946061945d79be676302601bda5189da216e044b1b70ce2599dd3bbb8eab3980/tiles/r01_c01",
+      "sha256": "84020190f70589d7ef94e6447051ebd33be98afa563fea64aa533ed5da46e96b",
+      "bytes": 1246944,
+      "nativeSha256": "545c1218a24437dd598e7e99e351bd12c2c63f7801ef8d507ece84a0e4f2311c",
+      "nativePixels": 9055
+    },
+    {
+      "row": 1,
+      "column": 2,
+      "resourcePath": "World/QdaoMaps20261102/yunqi-island/yunqi-island-hd8x-20261127/spring/946061945d79be676302601bda5189da216e044b1b70ce2599dd3bbb8eab3980/tiles/r01_c02",
+      "sha256": "0dc789a72c24253144234a09d666e9948af2323b13ced9de6c8fafc0fae8c0e5",
+      "bytes": 1500042,
+      "nativeSha256": "545c1218a24437dd598e7e99e351bd12c2c63f7801ef8d507ece84a0e4f2311c",
+      "nativePixels": 9055
+    },
+    {
+      "row": 1,
+      "column": 3,
+      "resourcePath": "World/QdaoMaps20261102/yunqi-island/yunqi-island-hd8x-20261127/spring/946061945d79be676302601bda5189da216e044b1b70ce2599dd3bbb8eab3980/tiles/r01_c03",
+      "sha256": "5d2843c819a6a958b37c9071ea5c58d14e67930571485316079698005dd21b91",
+      "bytes": 1269920,
+      "nativeSha256": "545c1218a24437dd598e7e99e351bd12c2c63f7801ef8d507ece84a0e4f2311c",
+      "nativePixels": 9055
+    },
+    {
+      "row": 1,
+      "column": 4,
+      "resourcePath": "World/QdaoMaps20261102/yunqi-island/yunqi-island-hd8x-20261127/spring/946061945d79be676302601bda5189da216e044b1b70ce2599dd3bbb8eab3980/tiles/r01_c04",
+      "sha256": "67cf7a202c240bdc143be3dec350e87b286e0bbd3ca3a051c650762e1a853196",
+      "bytes": 1709299,
+      "nativeSha256": "545c1218a24437dd598e7e99e351bd12c2c63f7801ef8d507ece84a0e4f2311c",
+      "nativePixels": 9055
+    },
+    {
+      "row": 1,
+      "column": 5,
+      "resourcePath": "World/QdaoMaps20261102/yunqi-island/yunqi-island-hd8x-20261127/spring/946061945d79be676302601bda5189da216e044b1b70ce2599dd3bbb8eab3980/tiles/r01_c05",
+      "sha256": "1dec5bc98032ecabfde9f792cb140c1ea2c6b620e9308140ac2aa036210150a2",
+      "bytes": 1612129,
+      "nativeSha256": "545c1218a24437dd598e7e99e351bd12c2c63f7801ef8d507ece84a0e4f2311c",
+      "nativePixels": 9055
+    },
+    {
+      "row": 1,
+      "column": 6,
+      "resourcePath": "World/QdaoMaps20261102/yunqi-island/yunqi-island-hd8x-20261127/spring/946061945d79be676302601bda5189da216e044b1b70ce2599dd3bbb8eab3980/tiles/r01_c06",
+      "sha256": "830654a11c1a09bdbd4a9de4cff0d6272098b5a499e8cbff44ec443777f7a4e8",
+      "bytes": 1425836,
+      "nativeSha256": "545c1218a24437dd598e7e99e351bd12c2c63f7801ef8d507ece84a0e4f2311c",
+      "nativePixels": 9055
+    },
+    {
+      "row": 1,
+      "column": 7,
+      "resourcePath": "World/QdaoMaps20261102/yunqi-island/yunqi-island-hd8x-20261127/spring/946061945d79be676302601bda5189da216e044b1b70ce2599dd3bbb8eab3980/tiles/r01_c07",
+      "sha256": "2c6661bcca839782851360a9f1c691cc4f53f338544d31473857f880e0afdf73",
+      "bytes": 1474443,
+      "nativeSha256": "545c1218a24437dd598e7e99e351bd12c2c63f7801ef8d507ece84a0e4f2311c",
+      "nativePixels": 9055
+    },
+    {
+      "row": 1,
+      "column": 8,
+      "resourcePath": "World/QdaoMaps20261102/yunqi-island/yunqi-island-hd8x-20261127/spring/946061945d79be676302601bda5189da216e044b1b70ce2599dd3bbb8eab3980/tiles/r01_c08",
+      "sha256": "9aed4544429fc40fc21b5b1a46da18d0ae12bd56085e9ef5f1896aaa82178733",
+      "bytes": 1523749,
+      "nativeSha256": "545c1218a24437dd598e7e99e351bd12c2c63f7801ef8d507ece84a0e4f2311c",
+      "nativePixels": 9055
+    },
+    {
+      "row": 1,
+      "column": 9,
+      "resourcePath": "World/QdaoMaps20261102/yunqi-island/yunqi-island-hd8x-20261127/spring/946061945d79be676302601bda5189da216e044b1b70ce2599dd3bbb8eab3980/tiles/r01_c09",
+      "sha256": "2ebf422dd29349e098e9a6e6c06493ebde430688420904c00759f329fc294c47",
+      "bytes": 1375768,
+      "nativeSha256": "545c1218a24437dd598e7e99e351bd12c2c63f7801ef8d507ece84a0e4f2311c",
+      "nativePixels": 9055
+    },
+    {
+      "row": 2,
+      "column": 1,
+      "resourcePath": "World/QdaoMaps20261102/yunqi-island/yunqi-island-hd8x-20261127/spring/946061945d79be676302601bda5189da216e044b1b70ce2599dd3bbb8eab3980/tiles/r02_c01",
+      "sha256": "bd3234ff8fe24ef51230f913400c394b8497b5f30162de48675dea2b2d0b22d8",
+      "bytes": 1725171,
+      "nativeSha256": "545c1218a24437dd598e7e99e351bd12c2c63f7801ef8d507ece84a0e4f2311c",
+      "nativePixels": 9055
+    },
+    {
+      "row": 2,
+      "column": 2,
+      "resourcePath": "World/QdaoMaps20261102/yunqi-island/yunqi-island-hd8x-20261127/spring/946061945d79be676302601bda5189da216e044b1b70ce2599dd3bbb8eab3980/tiles/r02_c02",
+      "sha256": "37461f868015f43c99ff9ea3fd1fcc78279097cf7ca5d239f065fc321941b47b",
+      "bytes": 1763539,
+      "nativeSha256": "545c1218a24437dd598e7e99e351bd12c2c63f7801ef8d507ece84a0e4f2311c",
+      "nativePixels": 9055
+    },
+    {
+      "row": 2,
+      "column": 3,
+      "resourcePath": "World/QdaoMaps20261102/yunqi-island/yunqi-island-hd8x-20261127/spring/946061945d79be676302601bda5189da216e044b1b70ce2599dd3bbb8eab3980/tiles/r02_c03",
+      "sha256": "80f5b40b83eb3a2331d1bf2b188362d66e502ea21d24058468555a865ca0fd25",
+      "bytes": 1768342,
+      "nativeSha256": "545c1218a24437dd598e7e99e351bd12c2c63f7801ef8d507ece84a0e4f2311c",
+      "nativePixels": 9055
+    },
+    {
+      "row": 2,
+      "column": 4,
+      "resourcePath": "World/QdaoMaps20261102/yunqi-island/yunqi-island-hd8x-20261127/spring/946061945d79be676302601bda5189da216e044b1b70ce2599dd3bbb8eab3980/tiles/r02_c04",
+      "sha256": "0ef9244b3578dda1a17b18a828e2a8bf5b03b0ad7f2439d3605557a2430bb5b7",
+      "bytes": 1749915,
+      "nativeSha256": "545c1218a24437dd598e7e99e351bd12c2c63f7801ef8d507ece84a0e4f2311c",
+      "nativePixels": 9055
+    },
+    {
+      "row": 2,
+      "column": 5,
+      "resourcePath": "World/QdaoMaps20261102/yunqi-island/yunqi-island-hd8x-20261127/spring/946061945d79be676302601bda5189da216e044b1b70ce2599dd3bbb8eab3980/tiles/r02_c05",
+      "sha256": "7cd3b3ac549d4cff849d59af68ff92255311e605b93474912432241fb62ff1a3",
+      "bytes": 1634871,
+      "nativeSha256": "545c1218a24437dd598e7e99e351bd12c2c63f7801ef8d507ece84a0e4f2311c",
+      "nativePixels": 9055
+    },
+    {
+      "row": 2,
+      "column": 6,
+      "resourcePath": "World/QdaoMaps20261102/yunqi-island/yunqi-island-hd8x-20261127/spring/946061945d79be676302601bda5189da216e044b1b70ce2599dd3bbb8eab3980/tiles/r02_c06",
+      "sha256": "e02d5c66734f4bebaee3b6749e40fad2945fff11ddf69e25ebafae23361ca01a",
+      "bytes": 1654013,
+      "nativeSha256": "545c1218a24437dd598e7e99e351bd12c2c63f7801ef8d507ece84a0e4f2311c",
+      "nativePixels": 9055
+    },
+    {
+      "row": 2,
+      "column": 7,
+      "resourcePath": "World/QdaoMaps20261102/yunqi-island/yunqi-island-hd8x-20261127/spring/946061945d79be676302601bda5189da216e044b1b70ce2599dd3bbb8eab3980/tiles/r02_c07",
+      "sha256": "65f674ba798f9e5e101851a2988fada5e5ca8106c135034d86f357b514d3f0d5",
+      "bytes": 1678775,
+      "nativeSha256": "545c1218a24437dd598e7e99e351bd12c2c63f7801ef8d507ece84a0e4f2311c",
+      "nativePixels": 9055
+    },
+    {
+      "row": 2,
+      "column": 8,
+      "resourcePath": "World/QdaoMaps20261102/yunqi-island/yunqi-island-hd8x-20261127/spring/946061945d79be676302601bda5189da216e044b1b70ce2599dd3bbb8eab3980/tiles/r02_c08",
+      "sha256": "8a0fdae2dcf4716195b5ead4f71ce23b97aaaabd48bb0ea0f84b520c55b76953",
+      "bytes": 1659493,
+      "nativeSha256": "545c1218a24437dd598e7e99e351bd12c2c63f7801ef8d507ece84a0e4f2311c",
+      "nativePixels": 9055
+    },
+    {
+      "row": 2,
+      "column": 9,
+      "resourcePath": "World/QdaoMaps20261102/yunqi-island/yunqi-island-hd8x-20261127/spring/946061945d79be676302601bda5189da216e044b1b70ce2599dd3bbb8eab3980/tiles/r02_c09",
+      "sha256": "4aeb9814762be19d0fc19b52c6cdf464341d53c30a0eeabea5dbac43691051e5",
+      "bytes": 1518938,
+      "nativeSha256": "545c1218a24437dd598e7e99e351bd12c2c63f7801ef8d507ece84a0e4f2311c",
+      "nativePixels": 9055
+    },
+    {
+      "row": 3,
+      "column": 1,
+      "resourcePath": "World/QdaoMaps20261102/yunqi-island/yunqi-island-hd8x-20261127/spring/946061945d79be676302601bda5189da216e044b1b70ce2599dd3bbb8eab3980/tiles/r03_c01",
+      "sha256": "51c7ce644752dcd15acbe2958f26e9259c5fdf7975813d44e89acccb8edeee44",
+      "bytes": 1726556,
+      "nativeSha256": "545c1218a24437dd598e7e99e351bd12c2c63f7801ef8d507ece84a0e4f2311c",
+      "nativePixels": 9055
+    },
+    {
+      "row": 3,
+      "column": 2,
+      "resourcePath": "World/QdaoMaps20261102/yunqi-island/yunqi-island-hd8x-20261127/spring/946061945d79be676302601bda5189da216e044b1b70ce2599dd3bbb8eab3980/tiles/r03_c02",
+      "sha256": "2e9ade1d2bc98bc81fb66cfa4ebd596e3775846971e45023c154b337b38927b7",
+      "bytes": 1624546,
+      "nativeSha256": "545c1218a24437dd598e7e99e351bd12c2c63f7801ef8d507ece84a0e4f2311c",
+      "nativePixels": 9055
+    },
+    {
+      "row": 3,
+      "column": 3,
+      "resourcePath": "World/QdaoMaps20261102/yunqi-island/yunqi-island-hd8x-20261127/spring/946061945d79be676302601bda5189da216e044b1b70ce2599dd3bbb8eab3980/tiles/r03_c03",
+      "sha256": "e35749c5afc67485d37e5fd566d0a249f52be359e15dea4245f0fefcb5644b34",
+      "bytes": 1581116,
+      "nativeSha256": "545c1218a24437dd598e7e99e351bd12c2c63f7801ef8d507ece84a0e4f2311c",
+      "nativePixels": 9055
+    },
+    {
+      "row": 3,
+      "column": 4,
+      "resourcePath": "World/QdaoMaps20261102/yunqi-island/yunqi-island-hd8x-20261127/spring/946061945d79be676302601bda5189da216e044b1b70ce2599dd3bbb8eab3980/tiles/r03_c04",
+      "sha256": "e8ba352efd80776dbb700ee4156cb949bf735bd5336b7bc30f6e2cfbd97c14c1",
+      "bytes": 1609420,
+      "nativeSha256": "545c1218a24437dd598e7e99e351bd12c2c63f7801ef8d507ece84a0e4f2311c",
+      "nativePixels": 9055
+    },
+    {
+      "row": 3,
+      "column": 5,
+      "resourcePath": "World/QdaoMaps20261102/yunqi-island/yunqi-island-hd8x-20261127/spring/946061945d79be676302601bda5189da216e044b1b70ce2599dd3bbb8eab3980/tiles/r03_c05",
+      "sha256": "538dd8507f9bef4fddbaab793e74a263a5b8c76f88214f9ac57c25e6c0c6a8a0",
+      "bytes": 1514545,
+      "nativeSha256": "545c1218a24437dd598e7e99e351bd12c2c63f7801ef8d507ece84a0e4f2311c",
+      "nativePixels": 9055
+    },
+    {
+      "row": 3,
+      "column": 6,
+      "resourcePath": "World/QdaoMaps20261102/yunqi-island/yunqi-island-hd8x-20261127/spring/946061945d79be676302601bda5189da216e044b1b70ce2599dd3bbb8eab3980/tiles/r03_c06",
+      "sha256": "c1bd31e85c7f90840c78c6c2943e85b21e13ec92bef04733eb779e6bf004be70",
+      "bytes": 1562456,
+      "nativeSha256": "545c1218a24437dd598e7e99e351bd12c2c63f7801ef8d507ece84a0e4f2311c",
+      "nativePixels": 9055
+    },
+    {
+      "row": 3,
+      "column": 7,
+      "resourcePath": "World/QdaoMaps20261102/yunqi-island/yunqi-island-hd8x-20261127/spring/946061945d79be676302601bda5189da216e044b1b70ce2599dd3bbb8eab3980/tiles/r03_c07",
+      "sha256": "ee8dc2e96776de6010cc297a311a2a32ecad2e6b22398a225f14258d1e189089",
+      "bytes": 1684255,
+      "nativeSha256": "545c1218a24437dd598e7e99e351bd12c2c63f7801ef8d507ece84a0e4f2311c",
+      "nativePixels": 9055
+    },
+    {
+      "row": 3,
+      "column": 8,
+      "resourcePath": "World/QdaoMaps20261102/yunqi-island/yunqi-island-hd8x-20261127/spring/946061945d79be676302601bda5189da216e044b1b70ce2599dd3bbb8eab3980/tiles/r03_c08",
+      "sha256": "e71a42398915aeb30b3a72bfd85359fa9aa00a87e90fa6aff7ffb1ccc6044f93",
+      "bytes": 1798683,
+      "nativeSha256": "545c1218a24437dd598e7e99e351bd12c2c63f7801ef8d507ece84a0e4f2311c",
+      "nativePixels": 9055
+    },
+    {
+      "row": 3,
+      "column": 9,
+      "resourcePath": "World/QdaoMaps20261102/yunqi-island/yunqi-island-hd8x-20261127/spring/946061945d79be676302601bda5189da216e044b1b70ce2599dd3bbb8eab3980/tiles/r03_c09",
+      "sha256": "9700c792a1e372a367b437b17c59227ddd169bec5e68f974c1fa4fcb6f049ee6",
+      "bytes": 1524377,
+      "nativeSha256": "545c1218a24437dd598e7e99e351bd12c2c63f7801ef8d507ece84a0e4f2311c",
+      "nativePixels": 9055
+    },
+    {
+      "row": 4,
+      "column": 1,
+      "resourcePath": "World/QdaoMaps20261102/yunqi-island/yunqi-island-hd8x-20261127/spring/946061945d79be676302601bda5189da216e044b1b70ce2599dd3bbb8eab3980/tiles/r04_c01",
+      "sha256": "b857fc35cf41f1bedfd0bd2b94803d6074fb688919c43670de9b6ac2c45b95df",
+      "bytes": 1808563,
+      "nativeSha256": "545c1218a24437dd598e7e99e351bd12c2c63f7801ef8d507ece84a0e4f2311c",
+      "nativePixels": 9055
+    },
+    {
+      "row": 4,
+      "column": 2,
+      "resourcePath": "World/QdaoMaps20261102/yunqi-island/yunqi-island-hd8x-20261127/spring/946061945d79be676302601bda5189da216e044b1b70ce2599dd3bbb8eab3980/tiles/r04_c02",
+      "sha256": "eca3b5c29dc7ac68636b733e8fbadb3a19d95fa8e8c192856f73f9fff49731a6",
+      "bytes": 1753821,
+      "nativeSha256": "545c1218a24437dd598e7e99e351bd12c2c63f7801ef8d507ece84a0e4f2311c",
+      "nativePixels": 9055
+    },
+    {
+      "row": 4,
+      "column": 3,
+      "resourcePath": "World/QdaoMaps20261102/yunqi-island/yunqi-island-hd8x-20261127/spring/946061945d79be676302601bda5189da216e044b1b70ce2599dd3bbb8eab3980/tiles/r04_c03",
+      "sha256": "36b114f82f6872c13f3425df44523d48d53fa83b42989c40e6a818b71a487d64",
+      "bytes": 1453644,
+      "nativeSha256": "545c1218a24437dd598e7e99e351bd12c2c63f7801ef8d507ece84a0e4f2311c",
+      "nativePixels": 9055
+    },
+    {
+      "row": 4,
+      "column": 4,
+      "resourcePath": "World/QdaoMaps20261102/yunqi-island/yunqi-island-hd8x-20261127/spring/946061945d79be676302601bda5189da216e044b1b70ce2599dd3bbb8eab3980/tiles/r04_c04",
+      "sha256": "f6ef7b2bae27da7472aab801da2ded66996799aa2e39acc8edc6c171179d6986",
+      "bytes": 1695948,
+      "nativeSha256": "545c1218a24437dd598e7e99e351bd12c2c63f7801ef8d507ece84a0e4f2311c",
+      "nativePixels": 9055
+    },
+    {
+      "row": 4,
+      "column": 5,
+      "resourcePath": "World/QdaoMaps20261102/yunqi-island/yunqi-island-hd8x-20261127/spring/946061945d79be676302601bda5189da216e044b1b70ce2599dd3bbb8eab3980/tiles/r04_c05",
+      "sha256": "f7bfedbd798966feb3412551cf98cf5a306a4b54ca7d3930db4c745c2cd5640a",
+      "bytes": 1469129,
+      "nativeSha256": "545c1218a24437dd598e7e99e351bd12c2c63f7801ef8d507ece84a0e4f2311c",
+      "nativePixels": 9055
+    },
+    {
+      "row": 4,
+      "column": 6,
+      "resourcePath": "World/QdaoMaps20261102/yunqi-island/yunqi-island-hd8x-20261127/spring/946061945d79be676302601bda5189da216e044b1b70ce2599dd3bbb8eab3980/tiles/r04_c06",
+      "sha256": "1440e2d10028fbc92cceee71fe53c1316893c3264430d04869e4bfa241c164ce",
+      "bytes": 1704889,
+      "nativeSha256": "545c1218a24437dd598e7e99e351bd12c2c63f7801ef8d507ece84a0e4f2311c",
+      "nativePixels": 9055
+    },
+    {
+      "row": 4,
+      "column": 7,
+      "resourcePath": "World/QdaoMaps20261102/yunqi-island/yunqi-island-hd8x-20261127/spring/946061945d79be676302601bda5189da216e044b1b70ce2599dd3bbb8eab3980/tiles/r04_c07",
+      "sha256": "4af643900aaad2053433e8b65645b9082bea1fe6793e02803a4fb0e9887e1ae5",
+      "bytes": 1866694,
+      "nativeSha256": "545c1218a24437dd598e7e99e351bd12c2c63f7801ef8d507ece84a0e4f2311c",
+      "nativePixels": 9055
+    },
+    {
+      "row": 4,
+      "column": 8,
+      "resourcePath": "World/QdaoMaps20261102/yunqi-island/yunqi-island-hd8x-20261127/spring/946061945d79be676302601bda5189da216e044b1b70ce2599dd3bbb8eab3980/tiles/r04_c08",
+      "sha256": "006185730de061d1234bf6dccd422d746e7f42be507944f70d8a40e301c71c83",
+      "bytes": 1753271,
+      "nativeSha256": "545c1218a24437dd598e7e99e351bd12c2c63f7801ef8d507ece84a0e4f2311c",
+      "nativePixels": 9055
+    },
+    {
+      "row": 4,
+      "column": 9,
+      "resourcePath": "World/QdaoMaps20261102/yunqi-island/yunqi-island-hd8x-20261127/spring/946061945d79be676302601bda5189da216e044b1b70ce2599dd3bbb8eab3980/tiles/r04_c09",
+      "sha256": "79e6063ce4daf8d828e79ab9efb388683a08ec58c897c0d8cadf0edaf94f78f4",
+      "bytes": 1439928,
+      "nativeSha256": "545c1218a24437dd598e7e99e351bd12c2c63f7801ef8d507ece84a0e4f2311c",
+      "nativePixels": 9055
+    },
+    {
+      "row": 5,
+      "column": 1,
+      "resourcePath": "World/QdaoMaps20261102/yunqi-island/yunqi-island-hd8x-20261127/spring/946061945d79be676302601bda5189da216e044b1b70ce2599dd3bbb8eab3980/tiles/r05_c01",
+      "sha256": "181c2aada6283a27f2406ce1cf5a5823a9b3d7ae48305b788cf18ea84d52be6c",
+      "bytes": 1767513,
+      "nativeSha256": "545c1218a24437dd598e7e99e351bd12c2c63f7801ef8d507ece84a0e4f2311c",
+      "nativePixels": 9055
+    },
+    {
+      "row": 5,
+      "column": 2,
+      "resourcePath": "World/QdaoMaps20261102/yunqi-island/yunqi-island-hd8x-20261127/spring/946061945d79be676302601bda5189da216e044b1b70ce2599dd3bbb8eab3980/tiles/r05_c02",
+      "sha256": "ecb9ac4af5ed723c5d61d934b8c5e6737b5e866b08161db6901365939bf625aa",
+      "bytes": 1649515,
+      "nativeSha256": "545c1218a24437dd598e7e99e351bd12c2c63f7801ef8d507ece84a0e4f2311c",
+      "nativePixels": 9055
+    },
+    {
+      "row": 5,
+      "column": 3,
+      "resourcePath": "World/QdaoMaps20261102/yunqi-island/yunqi-island-hd8x-20261127/spring/946061945d79be676302601bda5189da216e044b1b70ce2599dd3bbb8eab3980/tiles/r05_c03",
+      "sha256": "e1e2dad4912d944f83ebd36e5f381e37d1410f8d2b5a9478e58a83e735bb0133",
+      "bytes": 1838922,
+      "nativeSha256": "545c1218a24437dd598e7e99e351bd12c2c63f7801ef8d507ece84a0e4f2311c",
+      "nativePixels": 9055
+    },
+    {
+      "row": 5,
+      "column": 4,
+      "resourcePath": "World/QdaoMaps20261102/yunqi-island/yunqi-island-hd8x-20261127/spring/946061945d79be676302601bda5189da216e044b1b70ce2599dd3bbb8eab3980/tiles/r05_c04",
+      "sha256": "ef66088acf7870267e414c6c17f1e9320a3527f8f452961c031c0f6c4b7d2ec9",
+      "bytes": 1591533,
+      "nativeSha256": "545c1218a24437dd598e7e99e351bd12c2c63f7801ef8d507ece84a0e4f2311c",
+      "nativePixels": 9055
+    },
+    {
+      "row": 5,
+      "column": 5,
+      "resourcePath": "World/QdaoMaps20261102/yunqi-island/yunqi-island-hd8x-20261127/spring/946061945d79be676302601bda5189da216e044b1b70ce2599dd3bbb8eab3980/tiles/r05_c05",
+      "sha256": "c504e45a5010535c4a8b35c70169d2376bf5ab447f35d3a370fa45feb639463d",
+      "bytes": 1455143,
+      "nativeSha256": "545c1218a24437dd598e7e99e351bd12c2c63f7801ef8d507ece84a0e4f2311c",
+      "nativePixels": 9055
+    },
+    {
+      "row": 5,
+      "column": 6,
+      "resourcePath": "World/QdaoMaps20261102/yunqi-island/yunqi-island-hd8x-20261127/spring/946061945d79be676302601bda5189da216e044b1b70ce2599dd3bbb8eab3980/tiles/r05_c06",
+      "sha256": "86bb864ffe15dc8e19b24089cacdfe06daadaa5d4636271345a6e4a98f9dddd1",
+      "bytes": 1712840,
+      "nativeSha256": "545c1218a24437dd598e7e99e351bd12c2c63f7801ef8d507ece84a0e4f2311c",
+      "nativePixels": 9055
+    },
+    {
+      "row": 5,
+      "column": 7,
+      "resourcePath": "World/QdaoMaps20261102/yunqi-island/yunqi-island-hd8x-20261127/spring/946061945d79be676302601bda5189da216e044b1b70ce2599dd3bbb8eab3980/tiles/r05_c07",
+      "sha256": "32b58d4b02812270b0a86a4024fa64264e73571df60f90e410d1a7f4dafe1110",
+      "bytes": 1605928,
+      "nativeSha256": "545c1218a24437dd598e7e99e351bd12c2c63f7801ef8d507ece84a0e4f2311c",
+      "nativePixels": 9055
+    },
+    {
+      "row": 5,
+      "column": 8,
+      "resourcePath": "World/QdaoMaps20261102/yunqi-island/yunqi-island-hd8x-20261127/spring/946061945d79be676302601bda5189da216e044b1b70ce2599dd3bbb8eab3980/tiles/r05_c08",
+      "sha256": "a6cb30c9868a69efd6e45025182dcb3640f96df84aaa33aaa465fbc578fe8c93",
+      "bytes": 1686214,
+      "nativeSha256": "545c1218a24437dd598e7e99e351bd12c2c63f7801ef8d507ece84a0e4f2311c",
+      "nativePixels": 9055
+    },
+    {
+      "row": 5,
+      "column": 9,
+      "resourcePath": "World/QdaoMaps20261102/yunqi-island/yunqi-island-hd8x-20261127/spring/946061945d79be676302601bda5189da216e044b1b70ce2599dd3bbb8eab3980/tiles/r05_c09",
+      "sha256": "a31a808fd91e749fa9c3c17d9ad355706d3bc9375c9734abafd4279ac17731d1",
+      "bytes": 1421155,
+      "nativeSha256": "545c1218a24437dd598e7e99e351bd12c2c63f7801ef8d507ece84a0e4f2311c",
+      "nativePixels": 9055
+    },
+    {
+      "row": 6,
+      "column": 1,
+      "resourcePath": "World/QdaoMaps20261102/yunqi-island/yunqi-island-hd8x-20261127/spring/946061945d79be676302601bda5189da216e044b1b70ce2599dd3bbb8eab3980/tiles/r06_c01",
+      "sha256": "4a3447fa053ade364dbcdf10a367559581878a0f9d409948156688b766fc3ee2",
+      "bytes": 1630964,
+      "nativeSha256": "545c1218a24437dd598e7e99e351bd12c2c63f7801ef8d507ece84a0e4f2311c",
+      "nativePixels": 9055
+    },
+    {
+      "row": 6,
+      "column": 2,
+      "resourcePath": "World/QdaoMaps20261102/yunqi-island/yunqi-island-hd8x-20261127/spring/946061945d79be676302601bda5189da216e044b1b70ce2599dd3bbb8eab3980/tiles/r06_c02",
+      "sha256": "a4e0637dc47cfbb28d210fd297c6147d2899f22756ac4b8826a17330efa496ef",
+      "bytes": 1811525,
+      "nativeSha256": "545c1218a24437dd598e7e99e351bd12c2c63f7801ef8d507ece84a0e4f2311c",
+      "nativePixels": 9055
+    },
+    {
+      "row": 6,
+      "column": 3,
+      "resourcePath": "World/QdaoMaps20261102/yunqi-island/yunqi-island-hd8x-20261127/spring/946061945d79be676302601bda5189da216e044b1b70ce2599dd3bbb8eab3980/tiles/r06_c03",
+      "sha256": "61c804c006cd85754c654a42be1ad82a018d13d4c638bbda99c9ba597174109c",
+      "bytes": 1610644,
+      "nativeSha256": "545c1218a24437dd598e7e99e351bd12c2c63f7801ef8d507ece84a0e4f2311c",
+      "nativePixels": 9055
+    },
+    {
+      "row": 6,
+      "column": 4,
+      "resourcePath": "World/QdaoMaps20261102/yunqi-island/yunqi-island-hd8x-20261127/spring/946061945d79be676302601bda5189da216e044b1b70ce2599dd3bbb8eab3980/tiles/r06_c04",
+      "sha256": "e33cf11ae45cb5642aedf0732097593039f3b7dbf8e213e19397a21656524fad",
+      "bytes": 1682795,
+      "nativeSha256": "545c1218a24437dd598e7e99e351bd12c2c63f7801ef8d507ece84a0e4f2311c",
+      "nativePixels": 9055
+    },
+    {
+      "row": 6,
+      "column": 5,
+      "resourcePath": "World/QdaoMaps20261102/yunqi-island/yunqi-island-hd8x-20261127/spring/946061945d79be676302601bda5189da216e044b1b70ce2599dd3bbb8eab3980/tiles/r06_c05",
+      "sha256": "5dca4fb2c78aad33d9081c5a285760d6bea17a8dd8244a6b9dd7055409f69ed2",
+      "bytes": 1581682,
+      "nativeSha256": "545c1218a24437dd598e7e99e351bd12c2c63f7801ef8d507ece84a0e4f2311c",
+      "nativePixels": 9055
+    },
+    {
+      "row": 6,
+      "column": 6,
+      "resourcePath": "World/QdaoMaps20261102/yunqi-island/yunqi-island-hd8x-20261127/spring/946061945d79be676302601bda5189da216e044b1b70ce2599dd3bbb8eab3980/tiles/r06_c06",
+      "sha256": "a292fe7bc071bdc2f4a95ce9003a32f0710b7b3bd7c203d7b21f2deee3b16ba8",
+      "bytes": 1520635,
+      "nativeSha256": "545c1218a24437dd598e7e99e351bd12c2c63f7801ef8d507ece84a0e4f2311c",
+      "nativePixels": 9055
+    },
+    {
+      "row": 6,
+      "column": 7,
+      "resourcePath": "World/QdaoMaps20261102/yunqi-island/yunqi-island-hd8x-20261127/spring/946061945d79be676302601bda5189da216e044b1b70ce2599dd3bbb8eab3980/tiles/r06_c07",
+      "sha256": "2ba569f83e15268ae41a59c5db53504810cf28c67864029017511fc554bb565f",
+      "bytes": 1682608,
+      "nativeSha256": "545c1218a24437dd598e7e99e351bd12c2c63f7801ef8d507ece84a0e4f2311c",
+      "nativePixels": 9055
+    },
+    {
+      "row": 6,
+      "column": 8,
+      "resourcePath": "World/QdaoMaps20261102/yunqi-island/yunqi-island-hd8x-20261127/spring/946061945d79be676302601bda5189da216e044b1b70ce2599dd3bbb8eab3980/tiles/r06_c08",
+      "sha256": "567b7e6f4fe8866b896fc596a45e7d09eb9089532f45222393c0023f0f08b975",
+      "bytes": 1630607,
+      "nativeSha256": "545c1218a24437dd598e7e99e351bd12c2c63f7801ef8d507ece84a0e4f2311c",
+      "nativePixels": 9055
+    },
+    {
+      "row": 6,
+      "column": 9,
+      "resourcePath": "World/QdaoMaps20261102/yunqi-island/yunqi-island-hd8x-20261127/spring/946061945d79be676302601bda5189da216e044b1b70ce2599dd3bbb8eab3980/tiles/r06_c09",
+      "sha256": "2047c1cff829df1e4c88d89c2a16a9e917a1c6f89b6cf39f6f27b8b2cb714312",
+      "bytes": 1453024,
+      "nativeSha256": "545c1218a24437dd598e7e99e351bd12c2c63f7801ef8d507ece84a0e4f2311c",
+      "nativePixels": 9055
+    },
+    {
+      "row": 7,
+      "column": 1,
+      "resourcePath": "World/QdaoMaps20261102/yunqi-island/yunqi-island-hd8x-20261127/spring/946061945d79be676302601bda5189da216e044b1b70ce2599dd3bbb8eab3980/tiles/r07_c01",
+      "sha256": "d5ff6ebb7a9aa04227a7930ac7bf4d5c9add27a4e2a246fc603f2d03f70fc478",
+      "bytes": 1486911,
+      "nativeSha256": "545c1218a24437dd598e7e99e351bd12c2c63f7801ef8d507ece84a0e4f2311c",
+      "nativePixels": 9055
+    },
+    {
+      "row": 7,
+      "column": 2,
+      "resourcePath": "World/QdaoMaps20261102/yunqi-island/yunqi-island-hd8x-20261127/spring/946061945d79be676302601bda5189da216e044b1b70ce2599dd3bbb8eab3980/tiles/r07_c02",
+      "sha256": "125d863bdf18de0938e0b942ef66b1b5716b5a97c8aa58a13a12106d99ee119d",
+      "bytes": 1374624,
+      "nativeSha256": "545c1218a24437dd598e7e99e351bd12c2c63f7801ef8d507ece84a0e4f2311c",
+      "nativePixels": 9055
+    },
+    {
+      "row": 7,
+      "column": 3,
+      "resourcePath": "World/QdaoMaps20261102/yunqi-island/yunqi-island-hd8x-20261127/spring/946061945d79be676302601bda5189da216e044b1b70ce2599dd3bbb8eab3980/tiles/r07_c03",
+      "sha256": "f34782231d4372a49eab01217ea6fc8936a4a5cafe313d7e717fbeaa4844de05",
+      "bytes": 1085605,
+      "nativeSha256": "545c1218a24437dd598e7e99e351bd12c2c63f7801ef8d507ece84a0e4f2311c",
+      "nativePixels": 9055
+    },
+    {
+      "row": 7,
+      "column": 4,
+      "resourcePath": "World/QdaoMaps20261102/yunqi-island/yunqi-island-hd8x-20261127/spring/946061945d79be676302601bda5189da216e044b1b70ce2599dd3bbb8eab3980/tiles/r07_c04",
+      "sha256": "6569cdcfdb495a96961bc5ecc88ae4b046ad08d227dc75a1338b6f546b235d43",
+      "bytes": 997745,
+      "nativeSha256": "545c1218a24437dd598e7e99e351bd12c2c63f7801ef8d507ece84a0e4f2311c",
+      "nativePixels": 9055
+    },
+    {
+      "row": 7,
+      "column": 5,
+      "resourcePath": "World/QdaoMaps20261102/yunqi-island/yunqi-island-hd8x-20261127/spring/946061945d79be676302601bda5189da216e044b1b70ce2599dd3bbb8eab3980/tiles/r07_c05",
+      "sha256": "5ce482cc998615c0dfe45d420fd40ad33bf4676179ac231555b48f05780efbba",
+      "bytes": 1206281,
+      "nativeSha256": "545c1218a24437dd598e7e99e351bd12c2c63f7801ef8d507ece84a0e4f2311c",
+      "nativePixels": 9055
+    },
+    {
+      "row": 7,
+      "column": 6,
+      "resourcePath": "World/QdaoMaps20261102/yunqi-island/yunqi-island-hd8x-20261127/spring/946061945d79be676302601bda5189da216e044b1b70ce2599dd3bbb8eab3980/tiles/r07_c06",
+      "sha256": "a741142805bfb71d70324ad9866a6b67b67598df753f9fdc6f6d7b0e47ed4efe",
+      "bytes": 1343378,
+      "nativeSha256": "545c1218a24437dd598e7e99e351bd12c2c63f7801ef8d507ece84a0e4f2311c",
+      "nativePixels": 9055
+    },
+    {
+      "row": 7,
+      "column": 7,
+      "resourcePath": "World/QdaoMaps20261102/yunqi-island/yunqi-island-hd8x-20261127/spring/946061945d79be676302601bda5189da216e044b1b70ce2599dd3bbb8eab3980/tiles/r07_c07",
+      "sha256": "ec0566651a4768e01d9f3c0b7c8bbd27733a44b0e7c37caf216afff51ed1cf05",
+      "bytes": 1569411,
+      "nativeSha256": "545c1218a24437dd598e7e99e351bd12c2c63f7801ef8d507ece84a0e4f2311c",
+      "nativePixels": 9055
+    },
+    {
+      "row": 7,
+      "column": 8,
+      "resourcePath": "World/QdaoMaps20261102/yunqi-island/yunqi-island-hd8x-20261127/spring/946061945d79be676302601bda5189da216e044b1b70ce2599dd3bbb8eab3980/tiles/r07_c08",
+      "sha256": "797e1bf0b43d552e5e79a12467ed100195243cc4343495b4b869e176b175c6cf",
+      "bytes": 1586595,
+      "nativeSha256": "545c1218a24437dd598e7e99e351bd12c2c63f7801ef8d507ece84a0e4f2311c",
+      "nativePixels": 9055
+    },
+    {
+      "row": 7,
+      "column": 9,
+      "resourcePath": "World/QdaoMaps20261102/yunqi-island/yunqi-island-hd8x-20261127/spring/946061945d79be676302601bda5189da216e044b1b70ce2599dd3bbb8eab3980/tiles/r07_c09",
+      "sha256": "a7fb6993bb5b34f8f4b239e3c37ac87f14b7e67e90f75926f49aab7589084a9d",
+      "bytes": 1040937,
+      "nativeSha256": "545c1218a24437dd598e7e99e351bd12c2c63f7801ef8d507ece84a0e4f2311c",
+      "nativePixels": 9055
+    },
+    {
+      "row": 8,
+      "column": 1,
+      "resourcePath": "World/QdaoMaps20261102/yunqi-island/yunqi-island-hd8x-20261127/spring/946061945d79be676302601bda5189da216e044b1b70ce2599dd3bbb8eab3980/tiles/r08_c01",
+      "sha256": "eddd7d7d65fd42bfde8a3233c04c34c8139603ece96a60c0de8e2117d305826a",
+      "bytes": 53916,
+      "nativeSha256": "545c1218a24437dd598e7e99e351bd12c2c63f7801ef8d507ece84a0e4f2311c",
+      "nativePixels": 9055
+    },
+    {
+      "row": 8,
+      "column": 2,
+      "resourcePath": "World/QdaoMaps20261102/yunqi-island/yunqi-island-hd8x-20261127/spring/946061945d79be676302601bda5189da216e044b1b70ce2599dd3bbb8eab3980/tiles/r08_c02",
+      "sha256": "cc92e704e4206217787941620ae53994dc71a1ae71d7c590221a448d211066f0",
+      "bytes": 53307,
+      "nativeSha256": "545c1218a24437dd598e7e99e351bd12c2c63f7801ef8d507ece84a0e4f2311c",
+      "nativePixels": 9055
+    },
+    {
+      "row": 8,
+      "column": 3,
+      "resourcePath": "World/QdaoMaps20261102/yunqi-island/yunqi-island-hd8x-20261127/spring/946061945d79be676302601bda5189da216e044b1b70ce2599dd3bbb8eab3980/tiles/r08_c03",
+      "sha256": "8cb12c6cf8fc22ece61e90fccd3d8065eb38170454104857c41bc3d4442a2f81",
+      "bytes": 65808,
+      "nativeSha256": "545c1218a24437dd598e7e99e351bd12c2c63f7801ef8d507ece84a0e4f2311c",
+      "nativePixels": 9055
+    },
+    {
+      "row": 8,
+      "column": 4,
+      "resourcePath": "World/QdaoMaps20261102/yunqi-island/yunqi-island-hd8x-20261127/spring/946061945d79be676302601bda5189da216e044b1b70ce2599dd3bbb8eab3980/tiles/r08_c04",
+      "sha256": "67e0e859e5ca5c7d43f33d62b7f76f6d54901bb131fdb87e527970ea65562100",
+      "bytes": 74563,
+      "nativeSha256": "545c1218a24437dd598e7e99e351bd12c2c63f7801ef8d507ece84a0e4f2311c",
+      "nativePixels": 9055
+    },
+    {
+      "row": 8,
+      "column": 5,
+      "resourcePath": "World/QdaoMaps20261102/yunqi-island/yunqi-island-hd8x-20261127/spring/946061945d79be676302601bda5189da216e044b1b70ce2599dd3bbb8eab3980/tiles/r08_c05",
+      "sha256": "57fdb5a2ff0fa310520dfe92cf0ef5750438e74009fb3397cba597f0458bd4b4",
+      "bytes": 63180,
+      "nativeSha256": "545c1218a24437dd598e7e99e351bd12c2c63f7801ef8d507ece84a0e4f2311c",
+      "nativePixels": 9055
+    },
+    {
+      "row": 8,
+      "column": 6,
+      "resourcePath": "World/QdaoMaps20261102/yunqi-island/yunqi-island-hd8x-20261127/spring/946061945d79be676302601bda5189da216e044b1b70ce2599dd3bbb8eab3980/tiles/r08_c06",
+      "sha256": "21707857870192b4bb4cfd986bc0e6336b71eb2c651a16e10f7bf89018e3d89c",
+      "bytes": 63489,
+      "nativeSha256": "545c1218a24437dd598e7e99e351bd12c2c63f7801ef8d507ece84a0e4f2311c",
+      "nativePixels": 9055
+    },
+    {
+      "row": 8,
+      "column": 7,
+      "resourcePath": "World/QdaoMaps20261102/yunqi-island/yunqi-island-hd8x-20261127/spring/946061945d79be676302601bda5189da216e044b1b70ce2599dd3bbb8eab3980/tiles/r08_c07",
+      "sha256": "e6c1f894057af18ccf92515ed87b502f7c27fa2c60da2f4da1fb5a8496729281",
+      "bytes": 64106,
+      "nativeSha256": "545c1218a24437dd598e7e99e351bd12c2c63f7801ef8d507ece84a0e4f2311c",
+      "nativePixels": 9055
+    },
+    {
+      "row": 8,
+      "column": 8,
+      "resourcePath": "World/QdaoMaps20261102/yunqi-island/yunqi-island-hd8x-20261127/spring/946061945d79be676302601bda5189da216e044b1b70ce2599dd3bbb8eab3980/tiles/r08_c08",
+      "sha256": "81a5b21bb0d2213d65e31471666dc9e8cc74afeab7fa8326d1a1bbb6f15a1182",
+      "bytes": 84181,
+      "nativeSha256": "545c1218a24437dd598e7e99e351bd12c2c63f7801ef8d507ece84a0e4f2311c",
+      "nativePixels": 9055
+    },
+    {
+      "row": 8,
+      "column": 9,
+      "resourcePath": "World/QdaoMaps20261102/yunqi-island/yunqi-island-hd8x-20261127/spring/946061945d79be676302601bda5189da216e044b1b70ce2599dd3bbb8eab3980/tiles/r08_c09",
+      "sha256": "ad4fd0718561f2cf1c6fcdd9429959327abe3530f1cccb3caa34bc8b991e22dd",
+      "bytes": 62230,
+      "nativeSha256": "545c1218a24437dd598e7e99e351bd12c2c63f7801ef8d507ece84a0e4f2311c",
+      "nativePixels": 9055
+    }
+  ]
+}
