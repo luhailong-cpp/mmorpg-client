@@ -1,0 +1,301 @@
+{
+  "schema": "qdao-window-shells-v3-1to1",
+  "shells": {
+    "core_wide_shell": {
+      "width": 1640,
+      "height": 704,
+      "aspect": 2.32955,
+      "titlePlaqueRaw": [
+        624,
+        39,
+        411,
+        68
+      ],
+      "titlePlaque": {
+        "x": 644,
+        "y": 49,
+        "w": 371,
+        "h": 52,
+        "nx": 0.39268,
+        "ny": 0.0696,
+        "nw": 0.22622,
+        "nh": 0.07386
+      },
+      "closeClasp": {
+        "redBox": [
+          1520,
+          39,
+          64,
+          68
+        ],
+        "hitRect": [
+          1510,
+          31,
+          84,
+          84
+        ],
+        "cx": 1552.0,
+        "cy": 73.0,
+        "diam": 68,
+        "hitDiam": 84,
+        "ncx": 0.94634,
+        "ncy": 0.10369,
+        "nhitW": 0.05122,
+        "nhitH": 0.11932
+      },
+      "parchmentRaw": {
+        "x": 126,
+        "y": 97,
+        "w": 1404,
+        "h": 546,
+        "nx": 0.07683,
+        "ny": 0.13778,
+        "nw": 0.8561,
+        "nh": 0.77557
+      },
+      "parchmentSafe": {
+        "x": 150,
+        "y": 116,
+        "w": 1356,
+        "h": 496,
+        "nx": 0.09146,
+        "ny": 0.16477,
+        "nw": 0.82683,
+        "nh": 0.70455
+      },
+      "description": "CoreLoop 7 个核心玩法大窗宽幅 1:1 母壳",
+      "masterPath": "designs/ui-windows-v3-20261201/masters/core_wide_shell.png",
+      "masterSha256": "4f0df9bb36edf0610a882fb40e375f0166267f349161ca63bfa751d2880fbc1f",
+      "trimRect": [
+        1,
+        168,
+        1518,
+        704
+      ],
+      "seamlessAddEachSide": 61,
+      "exportedSha256": "2af72d978060b18578ead66a5328d65831b37d9b4df35a4e4fb6ad1880403a19"
+    },
+    "shop_treasure_shell": {
+      "width": 2040,
+      "height": 956,
+      "aspect": 2.13389,
+      "titlePlaqueRaw": [
+        790,
+        53,
+        466,
+        73
+      ],
+      "titlePlaque": {
+        "x": 813,
+        "y": 64,
+        "w": 420,
+        "h": 55,
+        "nx": 0.39853,
+        "ny": 0.06695,
+        "nw": 0.20588,
+        "nh": 0.05753
+      },
+      "closeClasp": {
+        "redBox": [
+          1893,
+          51,
+          78,
+          78
+        ],
+        "hitRect": [
+          1884,
+          42,
+          97,
+          97
+        ],
+        "cx": 1932.0,
+        "cy": 90.0,
+        "diam": 78,
+        "hitDiam": 97,
+        "ncx": 0.94706,
+        "ncy": 0.09414,
+        "nhitW": 0.04755,
+        "nhitH": 0.10146
+      },
+      "parchmentRaw": {
+        "x": 177,
+        "y": 134,
+        "w": 1693,
+        "h": 751,
+        "nx": 0.08676,
+        "ny": 0.14017,
+        "nw": 0.8299,
+        "nh": 0.78556
+      },
+      "parchmentSafe": {
+        "x": 207,
+        "y": 149,
+        "w": 1633,
+        "h": 693,
+        "nx": 0.10147,
+        "ny": 0.15586,
+        "nw": 0.80049,
+        "nh": 0.7249
+      },
+      "description": "SpiritShopWindow / TravelPassWindow 招财宝阁 1:1 母壳",
+      "masterPath": "designs/ui-windows-v3-20261201/masters/shop_treasure_shell.png",
+      "masterSha256": "a2fd53feb51125c62661b83d51b8ba5b0983c22e3f615e25848a8334c3cbed28",
+      "trimRect": [
+        10,
+        31,
+        1512,
+        956
+      ],
+      "seamlessAddEachSide": 264,
+      "exportedSha256": "179b388a5953ae029afff2af5b7c6a23371ad1a93f253cae83fca52b275b5e24"
+    },
+    "festival_spring_shell": {
+      "width": 1960,
+      "height": 942,
+      "aspect": 2.08068,
+      "titlePlaqueRaw": [
+        713,
+        63,
+        550,
+        75
+      ],
+      "titlePlaque": {
+        "x": 740,
+        "y": 75,
+        "w": 496,
+        "h": 56,
+        "nx": 0.37755,
+        "ny": 0.07962,
+        "nw": 0.25306,
+        "nh": 0.05945
+      },
+      "closeClasp": {
+        "redBox": [
+          1842,
+          61,
+          73,
+          75
+        ],
+        "hitRect": [
+          1832,
+          52,
+          93,
+          93
+        ],
+        "cx": 1878.5,
+        "cy": 98.5,
+        "diam": 75,
+        "hitDiam": 93,
+        "ncx": 0.95842,
+        "ncy": 0.10456,
+        "nhitW": 0.04745,
+        "nhitH": 0.09873
+      },
+      "parchmentRaw": {
+        "x": 153,
+        "y": 138,
+        "w": 1673,
+        "h": 748,
+        "nx": 0.07806,
+        "ny": 0.1465,
+        "nw": 0.85357,
+        "nh": 0.79406
+      },
+      "parchmentSafe": {
+        "x": 182,
+        "y": 153,
+        "w": 1615,
+        "h": 691,
+        "nx": 0.09286,
+        "ny": 0.16242,
+        "nw": 0.82398,
+        "nh": 0.73355
+      },
+      "description": "FestivalBeastMainPanel / RulesDialog 春节庆典 1:1 母壳",
+      "masterPath": "designs/ui-windows-v3-20261201/masters/festival_spring_shell.png",
+      "masterSha256": "2008764b78ce79afdc594997ff99a0ec04420e771c28575da2471c01f9b45d97",
+      "trimRect": [
+        18,
+        27,
+        1484,
+        942
+      ],
+      "seamlessAddEachSide": 238,
+      "exportedSha256": "f92c18465aa874d1846bc0a0fd2d7f4bbf55ed4fb87827f53c816bb8a22b8658"
+    },
+    "arena_scroll_shell": {
+      "width": 1840,
+      "height": 981,
+      "aspect": 1.87564,
+      "titlePlaqueRaw": [
+        682,
+        48,
+        494,
+        79
+      ],
+      "titlePlaque": {
+        "x": 706,
+        "y": 60,
+        "w": 446,
+        "h": 60,
+        "nx": 0.3837,
+        "ny": 0.06116,
+        "nw": 0.24239,
+        "nh": 0.06116
+      },
+      "closeClasp": {
+        "redBox": [
+          1711,
+          55,
+          79,
+          82
+        ],
+        "hitRect": [
+          1700,
+          45,
+          102,
+          102
+        ],
+        "cx": 1750.5,
+        "cy": 96.0,
+        "diam": 82,
+        "hitDiam": 102,
+        "ncx": 0.95136,
+        "ncy": 0.09786,
+        "nhitW": 0.05543,
+        "nhitH": 0.10398
+      },
+      "parchmentRaw": {
+        "x": 140,
+        "y": 125,
+        "w": 1571,
+        "h": 770,
+        "nx": 0.07609,
+        "ny": 0.12742,
+        "nw": 0.8538,
+        "nh": 0.78491
+      },
+      "parchmentSafe": {
+        "x": 167,
+        "y": 140,
+        "w": 1517,
+        "h": 711,
+        "nx": 0.09076,
+        "ny": 0.14271,
+        "nw": 0.82446,
+        "nh": 0.72477
+      },
+      "description": "Tournament / Puzzle / Rank / BattleScript / Social 通用精装 1:1 母壳",
+      "masterPath": "designs/ui-windows-v3-20261201/masters/arena_scroll_shell.png",
+      "masterSha256": "7ac65a795d01b1cf017a2354784b2a9169ed1862900c1ecd65420ffdbf046e9d",
+      "trimRect": [
+        4,
+        26,
+        1510,
+        981
+      ],
+      "seamlessAddEachSide": 165,
+      "exportedSha256": "3a19cc5b85641c1d4e497b97f2ade22bc524159096f302fbcca06dabd3ce51e7"
+    }
+  }
+}

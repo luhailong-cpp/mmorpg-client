@@ -114,47 +114,57 @@ namespace MmorpgClient.UI.Ugui.Tournament
 
             Root = QdaoUguiFactory.CreateStretch("TournamentWindowRoot", fittedParent, Vector4.zero);
 
-            // 窗口本体：1640×900 居中，外留左右各 140px 与上下各 90px，天然满足小游戏右上角胶囊避让
+            // 窗口本体：1640×900 居中，外挂 1:1 精装宣纸母壳（arena_scroll_shell 1913×1020 等比居中）
             _windowPanel = QdaoUguiFactory.CreateCenteredRect("TournamentMainFrame", Root, WinW, WinH);
-            TournamentArtCatalog.SpriteBox("FrameBg", _windowPanel, 0f, 0f, WinW, WinH, "window-frame", sliced: true, raycast: true);
+            var shell = QdaoWindowShellV3.MountCenteredOnFrame(
+                _windowPanel, WinW, WinH, QdaoWindowShellKind.ArenaScroll, 1020f,
+                "群仙问道赛", () => CloseRequested?.Invoke(),
+                shellObjectName: "FrameBg",
+                titleObjectName: "TitleText",
+                closeButtonName: "CloseButton",
+                titleFontMax: 38f, titleFontMin: 22f);
+            if (shell.Mounted && shell.TitleText != null)
+            {
+                shell.TitleText.characterSpacing = 10f;
+            }
+            else if (!shell.Mounted)
+            {
+                TournamentArtCatalog.SpriteBox("FrameBg", _windowPanel, 0f, 0f, WinW, WinH, "window-frame", sliced: true, raycast: true);
+                var plaque = TournamentArtCatalog.SpriteBox("TitlePlaque", _windowPanel, (WinW - 480f) * 0.5f, -40f, 480f, 82f, "title-plate");
+                var title = TournamentArtCatalog.Label("TitleText", plaque.transform, 20f, 4f, 440f, 74f,
+                    "群仙问道赛", 42f, TournamentArtCatalog.PrimaryBtnText, TextAlignmentOptions.Center, bold: true);
+                title.characterSpacing = 12f;
+                var closeBtn = QdaoUguiFactory.CreateArtButton("CloseButton", _windowPanel, WinW - 108f, 42f, 52f, 52f,
+                    TournamentArtCatalog.Load("close-button"), out var closeImg);
+                closeImg.preserveAspect = true;
+                closeBtn.onClick.AddListener(() => CloseRequested?.Invoke());
+                TournamentArtCatalog.SpriteBox("CloseTassel", _windowPanel, WinW - 92f, 90f, 22f, 58f, "close-tassel");
+            }
 
-            // 顶部牌匾：群仙问道赛
-            var plaque = TournamentArtCatalog.SpriteBox("TitlePlaque", _windowPanel, (WinW - 480f) * 0.5f, -40f, 480f, 82f, "title-plate");
-            var title = TournamentArtCatalog.Label("TitleText", plaque.transform, 20f, 4f, 440f, 74f,
-                "群仙问道赛", 42f, TournamentArtCatalog.PrimaryBtnText, TextAlignmentOptions.Center, bold: true);
-            title.characterSpacing = 12f;
-
-            // 顶栏信息（右侧留出避让区放置关闭钮与流苏）
-            TournamentArtCatalog.SpriteBox("GameTaiji", _windowPanel, PadX, 58f, 24f, 24f, "taiji-badge", preserveAspect: true);
-            TournamentArtCatalog.Label("GameSubtitle", _windowPanel, PadX + 32f, 54f, 480f, 32f,
-                "五行奇谈 · 全服赛季战队锦标赛", 18f, TournamentArtCatalog.GoldTagText, bold: true);
-            _seasonTopLabel = TournamentArtCatalog.Label("SeasonTopLabel", _windowPanel, WinW - 580f, 54f, 380f, 32f,
+            // 顶栏信息（整齐排在居中翠玉匾下方宣纸顶栏，零重叠）
+            TournamentArtCatalog.SpriteBox("GameTaiji", _windowPanel, PadX, 74f, 22f, 22f, "taiji-badge", preserveAspect: true);
+            TournamentArtCatalog.Label("GameSubtitle", _windowPanel, PadX + 30f, 70f, 480f, 28f,
+                "五行奇谈 · 全服赛季战队锦标赛", 17f, TournamentArtCatalog.GoldTagText, bold: true);
+            _seasonTopLabel = TournamentArtCatalog.Label("SeasonTopLabel", _windowPanel, WinW - PadX - 460f, 70f, 460f, 28f,
                 "正在同步赛季信息…", 16f, TournamentArtCatalog.GoldTagText, TextAlignmentOptions.MidlineRight);
 
-            // 关闭钮与红穗（位于窗内右上角，距离画布最右边缘 >= 195px，完整避开小游戏 140px 胶囊区）
-            var closeBtn = QdaoUguiFactory.CreateArtButton("CloseButton", _windowPanel, WinW - 108f, 42f, 52f, 52f,
-                TournamentArtCatalog.Load("close-button"), out var closeImg);
-            closeImg.preserveAspect = true;
-            closeBtn.onClick.AddListener(() => CloseRequested?.Invoke());
-            TournamentArtCatalog.SpriteBox("CloseTassel", _windowPanel, WinW - 92f, 90f, 22f, 58f, "close-tassel");
-
             // 四阶段时间轴
-            _stageRailRoot = QdaoUguiFactory.CreateRect("StageRail", _windowPanel, PadX, 92f, InnerW - 60f, 70f);
-            TournamentArtCatalog.Box("StageRailDivider", _windowPanel, PadX, 166f, InnerW, 1.5f, TournamentArtCatalog.Line);
+            _stageRailRoot = QdaoUguiFactory.CreateRect("StageRail", _windowPanel, PadX, 102f, InnerW, 66f);
+            TournamentArtCatalog.Box("StageRailDivider", _windowPanel, PadX, 170f, InnerW, 1.5f, TournamentArtCatalog.Line);
 
             // 五个主分页栏
-            _tabBarRoot = QdaoUguiFactory.CreateRect("TabBar", _windowPanel, PadX, 174f, InnerW, 52f);
-            TournamentArtCatalog.Box("TabBarDivider", _windowPanel, PadX, 226f, InnerW, 2f, TournamentArtCatalog.Line);
+            _tabBarRoot = QdaoUguiFactory.CreateRect("TabBar", _windowPanel, PadX, 176f, InnerW, 50f);
+            TournamentArtCatalog.Box("TabBarDivider", _windowPanel, PadX, 228f, InnerW, 2f, TournamentArtCatalog.Line);
 
             // 主内容区
-            _pageRoot = QdaoUguiFactory.CreateRect("PageBody", _windowPanel, PadX, 236f, InnerW, 600f);
+            _pageRoot = QdaoUguiFactory.CreateRect("PageBody", _windowPanel, PadX, 234f, InnerW, 592f);
 
-            // 底栏状态提示
-            TournamentArtCatalog.Box("FooterDivider", _windowPanel, PadX, WinH - 54f, InnerW, 1.5f, TournamentArtCatalog.Line);
-            TournamentArtCatalog.SpriteBox("NoticeIcon", _windowPanel, PadX, WinH - 42f, 20f, 20f, "notice-icon", preserveAspect: true);
-            _footerStatus = TournamentArtCatalog.Label("FooterStatus", _windowPanel, PadX + 28f, WinH - 46f, 880f, 28f,
+            // 底栏状态提示（左缘避让左下灵兔花枝，稳妥落入宣纸安全带内）
+            TournamentArtCatalog.Box("FooterDivider", _windowPanel, PadX, 828f, InnerW, 1.5f, TournamentArtCatalog.Line);
+            TournamentArtCatalog.SpriteBox("NoticeIcon", _windowPanel, 132f, 838f, 20f, 20f, "notice-icon", preserveAspect: true);
+            _footerStatus = TournamentArtCatalog.Label("FooterStatus", _windowPanel, 160f, 834f, 816f, 28f,
                 "全服跨区自由组队 · 免费报名 · 绑定自用奖励", 15f, TournamentArtCatalog.Muted);
-            TournamentArtCatalog.Label("FooterRightNote", _windowPanel, WinW - PadX - 460f, WinH - 46f, 460f, 28f,
+            TournamentArtCatalog.Label("FooterRightNote", _windowPanel, WinW - PadX - 460f, 834f, 460f, 28f,
                 "每季 1 票免费助威 · 零付费报名", 14f, TournamentArtCatalog.Muted, TextAlignmentOptions.MidlineRight);
 
             // 弹窗层

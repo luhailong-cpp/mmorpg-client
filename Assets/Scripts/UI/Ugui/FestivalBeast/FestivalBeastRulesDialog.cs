@@ -31,12 +31,21 @@ namespace MmorpgClient.UI.Ugui.FestivalBeast
             FestivalBeastUiArt.Clear(transform);
 
             var frame = FestivalBeastUiArt.Rect("RulesFrameRoot", transform, FrameX, FrameY, FrameW, FrameH);
-            FestivalBeastUiArt.SlicedImage("WindowFrame", frame, 0f, 0f, FrameW, FrameH, "window_frame", FestivalBeastUiArt.Ivory, raycast: true);
-
-            FestivalBeastUiArt.SimpleImage("TitlePlate", frame, (FrameW - 560f) * 0.5f, -18f, 560f, 98f, "title_plate", FestivalBeastUiArt.DeepJade);
-            FestivalBeastUiArt.Text("TitleText", frame, (FrameW - 420f) * 0.5f, -6f, 420f, 72f,
-                "玩法说明", 38f, FestivalBeastUiArt.Ivory, bold: true, alignment: TextAlignmentOptions.Center);
-            FestivalBeastUiArt.CloseButton(frame, FrameW - 86f, 10f, _onClose);
+            var shell = QdaoWindowShellV3.MountCenteredOnFrame(
+                frame, FrameW, FrameH, QdaoWindowShellKind.FestivalSpring, 970f,
+                "玩法说明", _onClose,
+                shellObjectName: "WindowFrame",
+                titleObjectName: "TitleText",
+                closeButtonName: "CloseButton",
+                titleFontMax: 36f, titleFontMin: 22f);
+            if (!shell.Mounted)
+            {
+                FestivalBeastUiArt.SlicedImage("WindowFrame", frame, 0f, 0f, FrameW, FrameH, "window_frame", FestivalBeastUiArt.Ivory, raycast: true);
+                FestivalBeastUiArt.SimpleImage("TitlePlate", frame, (FrameW - 560f) * 0.5f, -18f, 560f, 98f, "title_plate", FestivalBeastUiArt.DeepJade);
+                FestivalBeastUiArt.Text("TitleText", frame, (FrameW - 420f) * 0.5f, -6f, 420f, 72f,
+                    "玩法说明", 38f, FestivalBeastUiArt.Ivory, bold: true, alignment: TextAlignmentOptions.Center);
+                FestivalBeastUiArt.CloseButton(frame, FrameW - 86f, 10f, _onClose);
+            }
 
             // 左侧神兽装饰
             FestivalBeastUiArt.SimpleImage("PetPedestal", frame, 58f, 180f, 430f, 480f, "pet_display", new Color(0.92f, 0.89f, 0.8f, 0.45f));

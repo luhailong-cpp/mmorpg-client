@@ -83,44 +83,63 @@ namespace MmorpgClient.UI.Ugui.TacticalPuzzle
 
         public TacticalPuzzleWindow(UnityEngine.Transform parent)
         {
-            var frame = SlicedOrTint("PuzzleWorkshopFrame", parent,
-                (DesignWidth - WindowW) * 0.5f, (DesignHeight - WindowH) * 0.5f,
-                WindowW, WindowH, LoadWindowSkin("window_frame", "panel_main"), Paper, raycast: true);
-            _windowRoot = (RectTransform)frame.transform;
+            var outer = QdaoUguiFactory.CreateRect("PuzzleWorkshopShellHost", parent, 0f, 0f, DesignWidth, DesignHeight);
+            var shell = QdaoWindowShellV3.MountCenteredOnFrame(
+                outer, DesignWidth, DesignHeight, QdaoWindowShellKind.ArenaScroll, 1020f,
+                "万象残局坊", () => CloseRequested?.Invoke(),
+                shellObjectName: "PuzzleWorkshopFrame",
+                titleObjectName: "Title",
+                closeButtonName: "CloseBtn",
+                titleFontMax: 36f, titleFontMin: 22f);
+            if (shell.Mounted)
+            {
+                _closeButton = shell.CloseButton;
+                // 等比 0.89 放缩内容容器，严格落入 arena_scroll_shell 宣纸内腔（148..1782 × 160..960），零文字变形零溢框
+                _windowRoot = QdaoUguiFactory.CreateRect("PuzzleWorkshopContent", outer, 176f, 162f, WindowW, 888f);
+                _windowRoot.pivot = new Vector2(0f, 1f);
+                _windowRoot.localScale = new UnityEngine.Vector3(0.89f, 0.89f, 1f);
+            }
+            else
+            {
+                var frame = SlicedOrTint("PuzzleWorkshopFrame", outer,
+                    (DesignWidth - WindowW) * 0.5f, (DesignHeight - WindowH) * 0.5f,
+                    WindowW, WindowH, LoadWindowSkin("window_frame", "panel_main"), Paper, raycast: true);
+                _windowRoot = (RectTransform)frame.transform;
+                Label("Title", _windowRoot, 102f, 18f, 360f, 38f, "万象残局坊", 32f, Jade, bold: true);
+                _closeButton = ActionButton("CloseBtn", _windowRoot, WindowW - 144f, 24f, 112f, 52f,
+                    "关闭", 20f, primary: false, interactable: true, () => CloseRequested?.Invoke());
+            }
 
-            // ── 顶部标题与荣誉条 ──
-            FixedIcon("EntryGlyph", _windowRoot, 32f, 22f, 58f, 58f, LoadSlice("hud_entry_puzzle"));
-            Label("Title", _windowRoot, 102f, 18f, 360f, 38f, "万象残局坊", 32f, Jade, bold: true);
-            Label("Subtitle", _windowRoot, 102f, 56f, 480f, 26f,
-                "公平模板 · 作者自证可解 · 零日常打卡零战力通胀", 17f, Sub);
+            // ── 顶部荣誉条与副标题（使用同源 WorldHudV3 暖宣纸卡片，取代纯色块）──
+            FixedIcon("EntryGlyph", _windowRoot, 32f, 10f, 54f, 54f, LoadSlice("hud_entry_puzzle"));
+            Label("Subtitle", _windowRoot, 96f, 18f, 490f, 38f,
+                "公平模板 · 作者自证可解 · 零日常零战力通胀", 19f, Sub, bold: true);
 
-            _headerHonorRoot = QdaoUguiFactory.CreateRect("HonorStrip", _windowRoot, 590f, 18f, 590f, 68f);
-            var honorBg = _headerHonorRoot.gameObject.AddComponent<Image>();
-            honorBg.color = new Color(0.95f, 0.91f, 0.82f, 0.85f);
+            _headerHonorRoot = QdaoUguiFactory.CreateRect("HonorStrip", _windowRoot, 594f, 6f, 676f, 62f);
+            var honorBg = QdaoWindowShellV3.CreatePaperCard(_headerHonorRoot, "HonorBg", 0f, 0f, 676f, 62f,
+                new Color(0.95f, 0.91f, 0.82f, 0.92f));
             honorBg.raycastTarget = false;
-            FixedIcon("HonorBadge", _headerHonorRoot, 10f, 8f, 52f, 52f, LoadSlice("honor_puzzle_master"));
-            _honorText = Label("HonorText", _headerHonorRoot, 72f, 6f, 506f, 56f,
-                "残局初窥 · 破局 0 · 发布 0 · 获赞 0", 18f, GoldInk, bold: true, wrap: true);
+            FixedIcon("HonorBadge", _headerHonorRoot, 14f, 7f, 48f, 48f, LoadSlice("honor_puzzle_master"));
+            _honorText = Label("HonorText", _headerHonorRoot, 72f, 6f, 590f, 50f,
+                "残局初窥 · 破局 0 · 发布 0 · 获赞 0", 19f, GoldInk, bold: true, wrap: true);
 
-            _createButton = ActionButton("CreatePuzzleBtn", _windowRoot, 1200f, 24f, 176f, 52f,
+            _createButton = ActionButton("CreatePuzzleBtn", _windowRoot, 1296f, 10f, 206f, 54f,
                 "创作残局", 21f, primary: true, interactable: true, () => OpenEditor(null));
-            _refreshButton = ActionButton("RefreshBtn", _windowRoot, 1388f, 24f, 118f, 52f,
+            _refreshButton = ActionButton("RefreshBtn", _windowRoot, 1518f, 10f, 210f, 54f,
                 "刷新", 20f, primary: false, interactable: true, () => RefreshRequested?.Invoke());
-            _closeButton = ActionButton("CloseBtn", _windowRoot, WindowW - 144f, 24f, 112f, 52f,
-                "关闭", 20f, primary: false, interactable: true, () => CloseRequested?.Invoke());
 
             // ── 页签与标签筛选行 ──
-            _tabsRow = QdaoUguiFactory.CreateRect("TabsRow", _windowRoot, 32f, 96f, WindowW - 64f, 50f);
-            _tagsRow = QdaoUguiFactory.CreateRect("TagsRow", _windowRoot, 32f, 154f, WindowW - 64f, 44f);
+            _tabsRow = QdaoUguiFactory.CreateRect("TabsRow", _windowRoot, 32f, 78f, WindowW - 64f, 50f);
+            _tagsRow = QdaoUguiFactory.CreateRect("TagsRow", _windowRoot, 32f, 134f, WindowW - 64f, 44f);
 
             // ── 双列残局列表 ScrollRect ──
-            var viewport = QdaoUguiFactory.CreateRect("PuzzleListViewport", _windowRoot, 32f, 208f, WindowW - 64f, 682f);
+            var viewport = QdaoUguiFactory.CreateRect("PuzzleListViewport", _windowRoot, 32f, 186f, WindowW - 64f, 646f);
             viewport.gameObject.AddComponent<RectMask2D>();
             var vpImg = viewport.gameObject.AddComponent<Image>();
             vpImg.color = new Color(1f, 1f, 1f, 0.001f);
             vpImg.raycastTarget = true;
 
-            _listContent = QdaoUguiFactory.CreateRect("PuzzleListContent", viewport, 0f, 0f, WindowW - 64f, 682f);
+            _listContent = QdaoUguiFactory.CreateRect("PuzzleListContent", viewport, 0f, 0f, WindowW - 64f, 646f);
             _listScroll = viewport.gameObject.AddComponent<ScrollRect>();
             _listScroll.viewport = viewport;
             _listScroll.content = _listContent;
@@ -129,37 +148,53 @@ namespace MmorpgClient.UI.Ugui.TacticalPuzzle
             _listScroll.movementType = ScrollRect.MovementType.Clamped;
             _listScroll.scrollSensitivity = 48f;
 
-            // ── 底栏状态提示 ──
-            _footerStatus = Label("FooterStatus", _windowRoot, 36f, 902f, WindowW - 72f, 40f,
+            // ── 底栏状态提示（避让左下灵兔花枝）──
+            _footerStatus = Label("FooterStatus", _windowRoot, 148f, 840f, WindowW - 184f, 40f,
                 "提示：每道残局皆为公平固定模板，免费随玩随停，破局后可点赞并分享给仙友。", 18f, Sub);
 
-            // ── 出题编辑器模态 ──
+            // ── 出题编辑器模态（同样套用 1:1 arena_scroll_shell）──
             _editorOverlay = QdaoUguiFactory.CreateStretch("PuzzleEditorOverlay", parent, Vector4.zero);
             var edShade = _editorOverlay.gameObject.AddComponent<Image>();
             edShade.color = new Color(0.02f, 0.06f, 0.05f, 0.72f);
             edShade.raycastTarget = true;
 
-            var edFrame = SlicedOrTint("EditorFrame", _editorOverlay,
-                (DesignWidth - 1720f) * 0.5f, (DesignHeight - 920f) * 0.5f,
-                1720f, 920f, LoadWindowSkin("window_frame", "panel_main"), Paper, raycast: true);
-            _editorBody = (RectTransform)edFrame.transform;
+            var edShell = QdaoWindowShellV3.MountCenteredOnFrame(
+                _editorOverlay, DesignWidth, DesignHeight, QdaoWindowShellKind.ArenaScroll, 1020f,
+                "万象残局坊 · 摆盘出题", CloseEditor,
+                shellObjectName: "EditorFrame",
+                titleObjectName: "EditorHeader",
+                closeButtonName: "EditorCloseBtn",
+                titleFontMax: 34f, titleFontMin: 20f);
+            if (edShell.Mounted)
+            {
+                _editorTitleLabel = edShell.TitleText;
+                _editorBody = QdaoUguiFactory.CreateRect("EditorBodyContent", _editorOverlay, 194f, 164f, 1720f, 880f);
+                _editorBody.pivot = new Vector2(0f, 1f);
+                _editorBody.localScale = new UnityEngine.Vector3(0.89f, 0.89f, 1f);
+            }
+            else
+            {
+                var edFrame = SlicedOrTint("EditorFrame", _editorOverlay,
+                    (DesignWidth - 1720f) * 0.5f, (DesignHeight - 920f) * 0.5f,
+                    1720f, 920f, LoadWindowSkin("window_frame", "panel_main"), Paper, raycast: true);
+                _editorBody = (RectTransform)edFrame.transform;
+                _editorTitleLabel = Label("EditorHeader", _editorBody, 32f, 18f, 900f, 40f,
+                    "万象残局坊 · 摆盘出题", 28f, Jade, bold: true);
+                ActionButton("EditorCloseBtn", _editorBody, 1580f, 16f, 108f, 48f,
+                    "返回", 20f, primary: false, interactable: true, CloseEditor);
+            }
 
-            _editorTitleLabel = Label("EditorHeader", _editorBody, 32f, 18f, 900f, 40f,
-                "万象残局坊 · 摆盘出题", 28f, Jade, bold: true);
-            ActionButton("EditorCloseBtn", _editorBody, 1580f, 16f, 108f, 48f,
-                "返回", 20f, primary: false, interactable: true, CloseEditor);
-
-            Label("TitleLbl", _editorBody, 34f, 70f, 110f, 44f, "残局题名：", 19f, Ink, bold: true);
-            _titleInput = InputBox("TitleInput", _editorBody, 144f, 70f, 520f, 44f,
+            Label("TitleLbl", _editorBody, 34f, 16f, 110f, 44f, "残局题名：", 19f, Ink, bold: true);
+            _titleInput = InputBox("TitleInput", _editorBody, 144f, 16f, 520f, 44f,
                 "4～20字，例如：三回合破盾反杀", "", TacticalPuzzleModels.MaxTitleRunes);
             _titleInput.onValueChanged.AddListener(v => _draftTitle = v ?? "");
 
-            Label("HintLbl", _editorBody, 690f, 70f, 110f, 44f, "破局提示：", 19f, Ink, bold: true);
-            _hintInput = InputBox("HintInput", _editorBody, 800f, 70f, 886f, 44f,
+            Label("HintLbl", _editorBody, 690f, 16f, 110f, 44f, "破局提示：", 19f, Ink, bold: true);
+            _hintInput = InputBox("HintInput", _editorBody, 800f, 16f, 886f, 44f,
                 "选填，最多40字（如：先驱散固守再集火）", "", TacticalPuzzleModels.MaxHintRunes);
             _hintInput.onValueChanged.AddListener(v => _draftHint = v ?? "");
 
-            _editorDynamicRoot = QdaoUguiFactory.CreateRect("EditorDynamic", _editorBody, 0f, 124f, 1720f, 780f);
+            _editorDynamicRoot = QdaoUguiFactory.CreateRect("EditorDynamic", _editorBody, 0f, 70f, 1720f, 780f);
             _editorOverlay.gameObject.SetActive(false);
 
             // ── 删除确认弹窗 ──
@@ -202,21 +237,22 @@ namespace MmorpgClient.UI.Ugui.TacticalPuzzle
         {
             if (_compactCloseOnLeft == compactOnLeft || _closeButton == null) return;
             _compactCloseOnLeft = compactOnLeft;
+            // V3 1:1 母壳右上朱砂圆扣位于 y=130px，已完全在微信/抖音小游戏顶部胶囊下方；无需挪动母壳关闭圆扣。
+            if (_closeButton.transform.parent != _windowRoot) return;
             var closeRect = (RectTransform)_closeButton.transform;
             var createRect = (RectTransform)_createButton.transform;
             var refreshRect = (RectTransform)_refreshButton.transform;
             if (compactOnLeft)
             {
-                // 避让小游戏右上 176×72 胶囊区，把关闭/刷新/创作左移留白
-                closeRect.anchoredPosition = new Vector2(24f, -24f);
-                createRect.anchoredPosition = new Vector2(1180f, -24f);
-                refreshRect.anchoredPosition = new Vector2(1368f, -24f);
+                closeRect.anchoredPosition = new Vector2(24f, -10f);
+                createRect.anchoredPosition = new Vector2(1180f, -10f);
+                refreshRect.anchoredPosition = new Vector2(1396f, -10f);
             }
             else
             {
-                closeRect.anchoredPosition = new Vector2(WindowW - 144f, -24f);
-                createRect.anchoredPosition = new Vector2(1200f, -24f);
-                refreshRect.anchoredPosition = new Vector2(1388f, -24f);
+                closeRect.anchoredPosition = new Vector2(WindowW - 144f, -10f);
+                createRect.anchoredPosition = new Vector2(1296f, -10f);
+                refreshRect.anchoredPosition = new Vector2(1518f, -10f);
             }
         }
 
@@ -391,7 +427,7 @@ namespace MmorpgClient.UI.Ugui.TacticalPuzzle
             {
                 Label("NotReady", _listContent, 40f, 180f, WindowW - 144f, 60f,
                     "尚未进入游戏，连接就绪后自动拉取万象残局坊。", 24f, Sub, alignment: TextAlignmentOptions.Center);
-                _listContent.sizeDelta = new Vector2(WindowW - 64f, 682f);
+                _listContent.sizeDelta = new Vector2(WindowW - 64f, 646f);
                 return;
             }
 
@@ -399,7 +435,7 @@ namespace MmorpgClient.UI.Ugui.TacticalPuzzle
             {
                 Label("Loading", _listContent, 40f, 180f, WindowW - 144f, 60f,
                     "正在拉取全服残局谱…", 24f, Jade, alignment: TextAlignmentOptions.Center);
-                _listContent.sizeDelta = new Vector2(WindowW - 64f, 682f);
+                _listContent.sizeDelta = new Vector2(WindowW - 64f, 646f);
                 return;
             }
 
@@ -411,7 +447,7 @@ namespace MmorpgClient.UI.Ugui.TacticalPuzzle
                     : "当前筛选下暂无残局，换个标签或亲手创作一局吧。";
                 Label("Empty", _listContent, 40f, 180f, WindowW - 144f, 60f,
                     emptyHint, 23f, Sub, alignment: TextAlignmentOptions.Center);
-                _listContent.sizeDelta = new Vector2(WindowW - 64f, 682f);
+                _listContent.sizeDelta = new Vector2(WindowW - 64f, 646f);
                 return;
             }
 
@@ -524,7 +560,7 @@ namespace MmorpgClient.UI.Ugui.TacticalPuzzle
                 }
             }
 
-            float contentH = Mathf.Max(682f, rows * (CardH + CardGapY) + 12f);
+            float contentH = Mathf.Max(646f, rows * (CardH + CardGapY) + 12f);
             _listContent.sizeDelta = new Vector2(WindowW - 64f, contentH);
         }
 

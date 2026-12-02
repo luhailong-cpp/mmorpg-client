@@ -68,20 +68,30 @@ namespace MmorpgClient.UI.Ugui
             scaler.referenceResolution = new Vector2(2560, 1080);
             scaler.screenMatchMode = CanvasScaler.ScreenMatchMode.Expand;
             _design = QdaoUguiFactory.CreateCenteredRect("WorldSideHudDesign", canvasObject.transform, 2560, 1080);
-            Panel = QdaoUguiFactory.CreateRect("WorldSideHudPanel", _design, 1704, 188, Width, Height);
-            var surface = QdaoUguiFactory.CreateImage("SideHudPaper", Panel, 0, 0, Width, Height,
-                QdaoUguiTheme.RequireSprite("UI/Ugui/WorldHud20261022/chrome/frame"), true);
+            Panel = QdaoUguiFactory.CreateRect("WorldSideHudPanel", _design, 24, 188, Width, Height);
+            var sideSprite = Resources.Load<Sprite>("UI/Ugui/WorldHudV3/side_frame")
+                ?? QdaoUguiTheme.RequireSprite("UI/Ugui/WorldHud20261022/chrome/frame");
+            // 卷轴底壳向左留出 20px 外挂红结与流苏，使右侧宣纸内腔与任务/组队正文 100% 居中不擦边框。
+            var surface = QdaoUguiFactory.CreateImage("SideHudPaper", Panel, -20, -4, Width + 28, Height + 8, sideSprite, true);
             surface.type = Image.Type.Sliced;
             _surface = surface.gameObject;
-            _quests = Tab("任务", 12, WorldSideHudPage.Quests);
-            _team = Tab("组队", 186, WorldSideHudPage.Team);
-            _collapse = GameplayUiArt.Button(Panel, "收起", 360, 12, 68, 44,
+            _quests = Tab("任务", 24, WorldSideHudPage.Quests);
+            _team = Tab("组队", 172, WorldSideHudPage.Team);
+            _collapse = GameplayUiArt.Button(Panel, "收起", 322, 14, 96, 44,
                 () => SetCollapsed(!IsCollapsed), fontSize: 20);
             _collapse.name = "SideHudCollapse";
+            var collapseBg = Resources.Load<Sprite>("UI/Ugui/WorldHudV3/side_collapse_btn");
+            if (collapseBg != null && _collapse.targetGraphic is Image collapseImg)
+            {
+                collapseImg.sprite = collapseBg;
+                collapseImg.type = collapseBg.border.sqrMagnitude > 0 ? Image.Type.Sliced : Image.Type.Simple;
+                collapseImg.color = Color.white;
+            }
             _collapseText = _collapse.GetComponentInChildren<TMP_Text>();
+            _collapseText.color = GameplayUiArt.Ink;
             // 窄按钮单独缩小内边距，保证“收起／展开”不会被省略。
             _collapseText.rectTransform.anchoredPosition = Vector2.zero;
-            _collapseText.rectTransform.sizeDelta = new Vector2(68, 44);
+            _collapseText.rectTransform.sizeDelta = new Vector2(96, 44);
             _questScroll = CreatePageViewport("Quest", out var questMount);
             _teamScroll = CreatePageViewport("Team", out var teamMount);
             QuestMount = questMount;
@@ -145,7 +155,7 @@ namespace MmorpgClient.UI.Ugui
             var panelSize = new Vector2(Width, IsCollapsed ? 66 : _expandedHeight);
             if (Panel.sizeDelta != panelSize) Panel.sizeDelta = panelSize;
             var surface = (RectTransform)_surface.transform;
-            var surfaceSize = new Vector2(Width, _expandedHeight);
+            var surfaceSize = new Vector2(Width + 28, _expandedHeight + 8);
             if (surface.sizeDelta != surfaceSize) surface.sizeDelta = surfaceSize;
         }
 
@@ -161,8 +171,8 @@ namespace MmorpgClient.UI.Ugui
 
         private Button Tab(string title, float x, WorldSideHudPage page)
         {
-            var button = GameplayUiArt.Button(Panel, title, x, 12, 166, 44,
-                () => SelectPage(page), fontSize: 26);
+            var button = GameplayUiArt.Button(Panel, title, x, 14, 136, 44,
+                () => SelectPage(page), fontSize: 24);
             button.name = "SideHudTab_" + page;
             return button;
         }
@@ -240,6 +250,11 @@ namespace MmorpgClient.UI.Ugui
             _quests.gameObject.SetActive(!IsCollapsed);
             _team.gameObject.SetActive(!IsCollapsed);
             _collapseText.text = IsCollapsed ? "展开" : "收起";
+            // 收起态紧贴左侧安全边缘停靠，绝不悬空飘在场景中央。
+            var collapseRect = (RectTransform)_collapse.transform;
+            collapseRect.anchoredPosition = IsCollapsed ? new Vector2(8f, -11f) : new Vector2(322f, -14f);
+            collapseRect.sizeDelta = new Vector2(IsCollapsed ? 104f : 96f, 44f);
+            _collapseText.rectTransform.sizeDelta = collapseRect.sizeDelta;
             QuestMount.gameObject.SetActive(IsPageVisible(WorldSideHudPage.Quests));
             TeamMount.gameObject.SetActive(IsPageVisible(WorldSideHudPage.Team));
             SetPageVisible(_questScroll, IsPageVisible(WorldSideHudPage.Quests));
@@ -259,15 +274,20 @@ namespace MmorpgClient.UI.Ugui
         private static void StyleTab(Button button, bool selected)
         {
             var image = (Image)button.targetGraphic;
-            image.sprite = GameplayUiArt.Load(selected ? "tab_selected" : "tab_normal");
-            image.type = image.sprite.border.sqrMagnitude > 0 ? Image.Type.Sliced : Image.Type.Simple;
+            image.sprite = Resources.Load<Sprite>(selected
+                ? "UI/Ugui/WorldHudV3/tab_selected"
+                : "UI/Ugui/WorldHudV3/side_tab_normal")
+                ?? GameplayUiArt.Load(selected ? "tab_selected" : "tab_normal");
+            image.type = image.sprite != null && image.sprite.border.sqrMagnitude > 0
+                ? Image.Type.Sliced : Image.Type.Simple;
+            image.color = Color.white;
             button.GetComponentInChildren<TMP_Text>().color = selected ? GameplayUiArt.Cream : GameplayUiArt.Ink;
         }
 
         private void FitSafeArea()
         {
             if (!_available || Screen.width <= 0 || Screen.height <= 0) return;
-            Panel.anchoredPosition = new Vector2(1704, -188);
+            Panel.anchoredPosition = new Vector2(24, -188);
             Panel.GetWorldCorners(_panelCorners);
             var safe = Screen.safeArea;
             var min = RectTransformUtility.WorldToScreenPoint(null, _panelCorners[0]);

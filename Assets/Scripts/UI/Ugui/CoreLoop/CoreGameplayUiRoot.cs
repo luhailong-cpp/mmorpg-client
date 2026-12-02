@@ -38,9 +38,10 @@ namespace MmorpgClient.UI.Ugui.CoreLoop
         private ulong _playerId;
         private object _connectionIdentity;
 
-        public const int HudCanvasSortingOrder = 137;
+        public const int HudCanvasSortingOrder = 140;
         public const int WindowCanvasSortingOrder = 188;
         public const int BattleOverlayCanvasSortingOrder = 205;
+        private const string V3Art = "UI/Ugui/WorldHudV3/";
 
         private Canvas _hudCanvas;
         private Canvas _windowCanvas;
@@ -49,6 +50,15 @@ namespace MmorpgClient.UI.Ugui.CoreLoop
         private RectTransform _windowSafeRoot;
         private RectTransform _battleSafeRoot;
         private RectTransform _hudDesign;
+        private Button _coreHubEntry;
+        private RectTransform _expStripRoot;
+        private TMP_Text _expLabel;
+        private RectTransform _expTrackRect;
+        private RectTransform _expFillRect;
+        private Button _expAllocButton;
+        private TMP_Text _expAllocLabel;
+        private RectTransform _progressPillRoot;
+        private TMP_Text _progressPillLabel;
         private RectTransform _windowLayer;
         private RectTransform _windowDesign;
         private RectTransform _battleDesign;
@@ -169,11 +179,12 @@ namespace MmorpgClient.UI.Ugui.CoreLoop
 
         private void BuildCanvas()
         {
-            // 三层独立画布：主城常驻 HUD (137 < WorldHud 139 < 所有业务窗 160..190)，
-            // 核心玩法弹窗 (188 与排位/聚宝斋同级 < 战斗屏 200)，战斗叠加与轻提示 (205 压过战斗屏且不拦截点击)。
+            // 三层独立画布：主城常驻轻控件 HUD (140 接入 WorldHudNavigation 统一四象限排布)，
+            // 核心玩法精装弹窗 (188 与排位/万象阁同级 < 战斗屏 200)，战斗叠加与轻提示 (205 压过战斗屏且不拦截点击)。
             _hudCanvas = CreateLayerCanvas("CoreHudCanvas", HudCanvasSortingOrder, interactive: true, out _hudSafeRoot);
             _hudDesign = QdaoUguiFactory.CreateCenteredRect("CoreHudDesign", _hudSafeRoot, 2560f, 1080f);
-            AddFit(_hudDesign);
+            BuildPersistentHudWidgets();
+            _hudDesign.gameObject.SetActive(false);
 
             _windowCanvas = CreateLayerCanvas("CoreWindowCanvas", WindowCanvasSortingOrder, interactive: true, out _windowSafeRoot);
             _windowLayer = QdaoUguiFactory.CreateStretch("CoreWindowLayer", _windowSafeRoot, Vector4.zero);
@@ -208,6 +219,100 @@ namespace MmorpgClient.UI.Ugui.CoreLoop
                 25f, CoreLoopUiArt.DeepJade, true, false, TextAlignmentOptions.Center);
             _marketPreviewBanner.gameObject.SetActive(false);
             ApplySafeArea();
+        }
+
+        private void BuildPersistentHudWidgets()
+        {
+            // 1. 右侧「五行玩法」常驻入口（由 WorldHudNavigation 统一换装同源 V3 横卡与图标）
+            _coreHubEntry = GameplayUiArt.Button(_hudDesign, "五行玩法", 0f, 0f, 264f, 74f,
+                OpenCoreHubModal, true, false, fontSize: 28f);
+            _coreHubEntry.name = "CoreHubEntry";
+            WorldHudNavigation.Register(WorldHudEntry.CoreHub, (RectTransform)_coreHubEntry.transform,
+                _coreHubEntry, _coreHubEntry.GetComponentInChildren<TMP_Text>(true));
+
+            // 2. 左上「道行经验迷你玉带」（440×62，同源 WorldHudV3/exp_strip + icon_level_taiji + pill_btn_jade）
+            _expStripRoot = QdaoUguiFactory.CreateRect("CoreHudExpStrip", _hudDesign, 0f, 0f, 440f, 62f);
+            var expBg = _expStripRoot.gameObject.AddComponent<Image>();
+            expBg.sprite = Resources.Load<Sprite>(V3Art + "exp_strip");
+            expBg.type = expBg.sprite != null && expBg.sprite.border.sqrMagnitude > 0f
+                ? Image.Type.Sliced : Image.Type.Simple;
+            expBg.color = expBg.sprite != null ? Color.white : new Color(0.95f, 0.92f, 0.85f, 0.95f);
+            expBg.raycastTarget = true;
+
+            var taijiIcon = QdaoUguiFactory.CreateImage("ExpTaijiIcon", _expStripRoot, 10f, 8f, 46f, 46f,
+                Resources.Load<Sprite>(V3Art + "icon_level_taiji") ?? CoreLoopUiArt.Load("badge"), false);
+            taijiIcon.preserveAspect = true;
+
+            _expLabel = CoreLoopUiArt.Text("ExpLevelText", _expStripRoot, 64f, 8f, 240f, 25f,
+                "Lv.1 · 经验 0/100", 18f, CoreLoopUiArt.DeepJade, true, false, TextAlignmentOptions.MidlineLeft);
+            _expLabel.enableAutoSizing = true;
+            _expLabel.fontSizeMin = 13f;
+            _expLabel.fontSizeMax = 18f;
+
+            var trackImg = QdaoUguiFactory.CreateImage("ExpTrack", _expStripRoot, 64f, 38f, 232f, 10f, null, false);
+            trackImg.color = new Color(0.79f, 0.77f, 0.67f, 0.92f);
+            _expTrackRect = trackImg.rectTransform;
+            var fillImg = QdaoUguiFactory.CreateImage("ExpFill", _expTrackRect, 0f, 0f, 0f, 10f, null, false);
+            fillImg.color = CoreLoopUiArt.Jade;
+            _expFillRect = fillImg.rectTransform;
+
+            var jadePill = Resources.Load<Sprite>(V3Art + "pill_btn_jade");
+            _expAllocButton = QdaoUguiFactory.CreateArtButton("ExpAllocBtn", _expStripRoot, 0f, 0f, 110f, 40f,
+                jadePill, out var allocArt);
+            var allocRect = (RectTransform)_expAllocButton.transform;
+            allocRect.anchorMin = allocRect.anchorMax = allocRect.pivot = new Vector2(1f, 0.5f);
+            allocRect.anchoredPosition = new Vector2(-16f, 0f);
+            allocRect.sizeDelta = new Vector2(110f, 40f);
+            allocArt.type = jadePill != null && jadePill.border.sqrMagnitude > 0f ? Image.Type.Sliced : Image.Type.Simple;
+            allocArt.color = jadePill != null ? Color.white : CoreLoopUiArt.Jade;
+            _expAllocButton.onClick.AddListener(OpenAttributeAllocation);
+            _expAllocLabel = CoreLoopUiArt.Text("ExpAllocLabel", _expAllocButton.transform, 8f, 0f, 94f, 40f,
+                "加点", 16f, CoreLoopUiArt.Ivory, true, false, TextAlignmentOptions.Center);
+            _expAllocLabel.enableAutoSizing = true;
+            _expAllocLabel.fontSizeMin = 13f;
+            _expAllocLabel.fontSizeMax = 16f;
+            _expAllocButton.gameObject.SetActive(false);
+            WorldHudNavigation.RegisterComposite(WorldHudEntry.PlayerExp, _expStripRoot);
+
+            // 3. 左下「轻进度胶囊」（540×58，同源 WorldHudV3/progress_pill + icon_progress_crystal + pill_btn_jade）
+            _progressPillRoot = QdaoUguiFactory.CreateRect("CoreHudProgressPill", _hudDesign, 0f, 0f, 540f, 58f);
+            var pillBg = _progressPillRoot.gameObject.AddComponent<Image>();
+            pillBg.sprite = Resources.Load<Sprite>(V3Art + "progress_pill");
+            pillBg.type = pillBg.sprite != null && pillBg.sprite.border.sqrMagnitude > 0f
+                ? Image.Type.Sliced : Image.Type.Simple;
+            pillBg.color = pillBg.sprite != null ? Color.white : new Color(0.95f, 0.92f, 0.85f, 0.95f);
+            pillBg.raycastTarget = true;
+
+            var crystal = QdaoUguiFactory.CreateImage("ProgressCrystalIcon", _progressPillRoot, 22f, 11f, 36f, 36f,
+                Resources.Load<Sprite>(V3Art + "icon_progress_crystal") ?? CoreLoopUiArt.Load("badge"), false);
+            crystal.preserveAspect = true;
+
+            _progressPillLabel = CoreLoopUiArt.Text("ProgressSummaryText", _progressPillRoot, 0f, 0f, 356f, 40f,
+                "探索材料同步中 · 赛季锐印同步中", 18f, CoreLoopUiArt.DeepJade, true, false, TextAlignmentOptions.MidlineLeft);
+            _progressPillLabel.rectTransform.anchorMin = new Vector2(0f, 0f);
+            _progressPillLabel.rectTransform.anchorMax = new Vector2(1f, 1f);
+            _progressPillLabel.rectTransform.pivot = new Vector2(0.5f, 0.5f);
+            _progressPillLabel.rectTransform.offsetMin = new Vector2(66f, 8f);
+            _progressPillLabel.rectTransform.offsetMax = new Vector2(-118f, -8f);
+            _progressPillLabel.enableAutoSizing = true;
+            _progressPillLabel.fontSizeMin = 13f;
+            _progressPillLabel.fontSizeMax = 18f;
+
+            var overviewBtn = QdaoUguiFactory.CreateArtButton("ProgressOverviewBtn", _progressPillRoot, 0f, 0f, 92f, 40f,
+                jadePill, out var overviewArt);
+            var ovRect = (RectTransform)overviewBtn.transform;
+            ovRect.anchorMin = ovRect.anchorMax = ovRect.pivot = new Vector2(1f, 0.5f);
+            ovRect.anchoredPosition = new Vector2(-20f, 0f);
+            ovRect.sizeDelta = new Vector2(92f, 40f);
+            overviewArt.type = jadePill != null && jadePill.border.sqrMagnitude > 0f ? Image.Type.Sliced : Image.Type.Simple;
+            overviewArt.color = jadePill != null ? Color.white : CoreLoopUiArt.Jade;
+            overviewBtn.onClick.AddListener(OpenCoreHubModal);
+            var overviewLbl = CoreLoopUiArt.Text("ProgressOverviewLabel", overviewBtn.transform, 6f, 0f, 80f, 40f,
+                "总览", 18f, CoreLoopUiArt.Ivory, true, false, TextAlignmentOptions.Center);
+            overviewLbl.enableAutoSizing = true;
+            overviewLbl.fontSizeMin = 14f;
+            overviewLbl.fontSizeMax = 18f;
+            WorldHudNavigation.RegisterComposite(WorldHudEntry.CoreProgressPill, _progressPillRoot);
         }
 
         private static void AddFit(RectTransform rect)
@@ -267,7 +372,7 @@ namespace MmorpgClient.UI.Ugui.CoreLoop
             _core = new CoreGameplayLoopClient(game.Battle, matchEntry, game.Ranked,
                 game.TrialJournal, game.Season, game.Features);
 
-            _mainCity = CreatePanel<CoreMainCityHubPanel>("CoreMainCityHubPanel", _hudDesign);
+            _mainCity = CreatePanel<CoreMainCityHubPanel>("CoreMainCityHubPanel", _windowDesign);
             _bossTrials = CreatePanel<BossTrialPrepPanel>("BossTrialPrepPanel", _windowDesign);
             _formalPvp = CreatePanel<FormalPvpLobbyPanel>("FormalPvpLobbyPanel", _windowDesign);
             _rotations = CreatePanel<SeasonRotationPanel>("SeasonRotationPanel", _windowDesign);
@@ -325,6 +430,8 @@ namespace MmorpgClient.UI.Ugui.CoreLoop
         {
             HideWindows();
             _mainCity?.Hide();
+            if (_hudDesign != null) _hudDesign.gameObject.SetActive(false);
+            WorldHudNavigation.SetEntryNotice(WorldHudEntry.CoreHub, false);
             _battleHud?.Hide();
             _battleDesign?.gameObject.SetActive(false);
             if (_core != null)
@@ -407,6 +514,7 @@ namespace MmorpgClient.UI.Ugui.CoreLoop
         private void RefreshAll()
         {
             if (!HasLiveSession) return;
+            RefreshHudSummary();
             if (_mainCity != null && _mainCity.IsVisible) _mainCity.Refresh();
             if (_bossTrials != null && _bossTrials.IsVisible) _bossTrials.Refresh();
             if (_formalPvp != null && _formalPvp.IsVisible) _formalPvp.Refresh();
@@ -480,16 +588,13 @@ namespace MmorpgClient.UI.Ugui.CoreLoop
 
         private void SyncVisibility()
         {
-            if (_mainCity == null || _game == null) return;
+            if (_game == null) return;
             bool battleLayer = BattleUiRoot.Instance?.IsBattleLayerVisible ?? false;
             bool world = _game.InGame && _game.IsGateReady && !battleLayer;
-            if (world)
+            if (_hudDesign != null && _hudDesign.gameObject.activeSelf != world)
+                _hudDesign.gameObject.SetActive(world);
+            if (!world)
             {
-                if (!_mainCity.IsVisible) _mainCity.Show();
-            }
-            else
-            {
-                if (_mainCity.IsVisible) _mainCity.Hide();
                 if (_windowLayer != null && _windowLayer.gameObject.activeSelf) HideWindows();
             }
 
@@ -504,10 +609,71 @@ namespace MmorpgClient.UI.Ugui.CoreLoop
             else if (_battleHud != null && _battleHud.IsVisible) _battleHud.Hide();
         }
 
+        private void RefreshHudSummary()
+        {
+            if (_core == null || _game == null) return;
+
+            // 1. 刷新左上道行经验迷你玉带
+            var expSnap = PlayerProgressionModels.BuildExpSnapshot(_game.Attributes?.Panel);
+            bool hasPoints = false;
+            if (_expStripRoot != null)
+            {
+                bool showExp = expSnap != null;
+                if (_expStripRoot.gameObject.activeSelf != showExp) _expStripRoot.gameObject.SetActive(showExp);
+                if (showExp)
+                {
+                    hasPoints = expSnap.UnallocatedPoints > 0u;
+                    if (_expLabel != null)
+                        _expLabel.text = $"Lv.{expSnap.Level} · {expSnap.CompactExpText}";
+                    float trackW = hasPoints ? 232f : 348f;
+                    if (_expLabel != null) _expLabel.rectTransform.sizeDelta = new Vector2(trackW, 25f);
+                    if (_expTrackRect != null) _expTrackRect.sizeDelta = new Vector2(trackW, 10f);
+                    if (_expFillRect != null)
+                        _expFillRect.sizeDelta = new Vector2(trackW * Mathf.Clamp01((float)expSnap.ProgressRatio), 10f);
+                    if (_expAllocButton != null)
+                    {
+                        _expAllocButton.gameObject.SetActive(hasPoints);
+                        if (hasPoints && _expAllocLabel != null)
+                            _expAllocLabel.text = $"加点 +{expSnap.UnallocatedPoints}";
+                    }
+                }
+            }
+
+            // 2. 刷新左下轻进度胶囊与右侧「五行玩法」亮金角标
+            var afkClient = AfkPassUiRoot.Instance?.Client;
+            bool afkActive = afkClient != null && afkClient.Ready && afkClient.Info != null && afkClient.Active;
+            uint unlockedLoadouts = System.Math.Max(
+                afkClient?.Info?.UnlockedLoadoutSlots ?? (afkActive ? 4u : 2u),
+                _game.Features?.EquipLoadouts?.UnlockedSchemeCount ?? 0u);
+            var view = _core.BuildMainCityHub(hasAfkPass: afkActive, unlockedLoadoutSlots: unlockedLoadouts);
+            bool materialReady = _game.Features?.EquipmentMaterialReward != null;
+            var seasonState = _game.Season?.Snapshot;
+            var journalState = _game.TrialJournal?.Snapshot;
+            bool seasonReady = seasonState?.Available == true && journalState?.Available == true;
+
+            if (_progressPillLabel != null)
+            {
+                string matPart = materialReady ? $"材料 {view.MaterialProgressValue}" : "材料 同步中";
+                string sealPart = seasonReady ? view.SeasonAndJournalValue : "锐印 同步中";
+                _progressPillLabel.text = $"{matPart} · {sealPart}";
+            }
+            WorldHudNavigation.SetEntryNotice(WorldHudEntry.CoreHub, view.ClaimableMaterialUnits > 0 || hasPoints);
+        }
+
         private bool CanOpenWorldPanel => HasLiveSession && _game.InGame && _game.IsGateReady &&
             !(BattleUiRoot.Instance?.IsBattleLayerVisible ?? false);
 
         public void OpenHub() => HideWindows();
+
+        public void OpenCoreHubModal()
+        {
+            if (!CanOpenWorldPanel || _mainCity == null) return;
+            CityPanelRegistry.HideOthers(this);
+            HideWindows();
+            _windowLayer.gameObject.SetActive(true);
+            _mainCity.Show();
+            _mainCity.Refresh();
+        }
 
         public void OpenBossTrials()
         {
@@ -786,12 +952,14 @@ namespace MmorpgClient.UI.Ugui.CoreLoop
             if (_seasonSeal != null && _seasonSeal.IsVisible) { _seasonSeal.Hide(); SyncWindowLayer(); return; }
             if (_wuxingTower != null && _wuxingTower.IsVisible) { _wuxingTower.Hide(); SyncWindowLayer(); return; }
             if (_customDuel != null && _customDuel.IsVisible) { _customDuel.Hide(); SyncWindowLayer(); return; }
+            if (_mainCity != null && _mainCity.IsVisible) { _mainCity.Hide(); SyncWindowLayer(); return; }
             HideWindows();
         }
 
         private void HideWindows()
         {
             RankedUiRoot.Instance?.CloseDrawerIfOpen();
+            _mainCity?.Hide();
             _bossTrials?.Hide();
             _formalPvp?.Hide();
             _rotations?.Hide();
@@ -805,7 +973,8 @@ namespace MmorpgClient.UI.Ugui.CoreLoop
         private void SyncWindowLayer()
         {
             if (_windowLayer == null) return;
-            _windowLayer.gameObject.SetActive((_bossTrials?.IsVisible ?? false) ||
+            _windowLayer.gameObject.SetActive((_mainCity?.IsVisible ?? false) ||
+                (_bossTrials?.IsVisible ?? false) ||
                 (_formalPvp?.IsVisible ?? false) || (_rotations?.IsVisible ?? false) ||
                 (_seasonSeal?.IsVisible ?? false) || (_wuxingTower?.IsVisible ?? false) ||
                 (_customDuel?.IsVisible ?? false) ||

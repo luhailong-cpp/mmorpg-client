@@ -98,36 +98,50 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             overlay.gameObject.AddComponent<GameplayInputBlocker>();
 
             var frame = QdaoUguiFactory.CreateCenteredRect("RewardedAdConfirmFrame", overlay, 880f, 500f);
-            GameplayUiArt.Art(frame, "main_frame", 0f, 0f, 880f, 500f);
+            var shell = QdaoWindowShellV3.MountCenteredOnFrame(
+                frame, 880f, 500f, QdaoWindowShellKind.CoreHub, 680f,
+                $"{RewardedAdModel.VideoBadgeText} {RewardedAdModel.DialogTitleText}", CloseConfirmDialog,
+                shellObjectName: "RewardedAdShellV3",
+                titleObjectName: "RewardedAdConfirmTitle",
+                closeButtonName: "RewardedAdClaspClose",
+                titleFontMax: 28f, titleFontMin: 18f);
+            if (shell.Mounted)
+            {
+                _confirmTitle = shell.TitleText;
+            }
+            else
+            {
+                GameplayUiArt.Art(frame, "main_frame", 0f, 0f, 880f, 500f);
+                _confirmTitle = GameplayUiArt.Text(frame, $"{RewardedAdModel.VideoBadgeText} {RewardedAdModel.DialogTitleText}",
+                    110f, 32f, 660f, 52f, 34f, GameplayUiArt.Ink, alignment: TextAlignmentOptions.Center);
+                _confirmTitle.fontStyle = FontStyles.Bold;
+                _confirmTitle.raycastTarget = false;
+            }
 
             var badgeSprite = AppearanceUiArt.LoadRewardedVideoBadge();
             if (badgeSprite != null)
             {
-                var badgeImg = QdaoUguiFactory.CreateImage("RewardedAdDialogBadge", frame, 58f, 34f, 44f, 44f, badgeSprite);
+                var badgeImg = QdaoUguiFactory.CreateImage("RewardedAdDialogBadge", frame, 64f, 48f, 44f, 44f, badgeSprite);
                 badgeImg.preserveAspect = true;
                 badgeImg.raycastTarget = false;
             }
 
-            _confirmTitle = GameplayUiArt.Text(frame, $"{RewardedAdModel.VideoBadgeText} {RewardedAdModel.DialogTitleText}",
-                110f, 32f, 660f, 52f, 34f, GameplayUiArt.Ink, alignment: TextAlignmentOptions.Center);
-            _confirmTitle.fontStyle = FontStyles.Bold;
-            _confirmTitle.raycastTarget = false;
-
-            _confirmBody = GameplayUiArt.Text(frame, string.Empty, 64f, 108f, 752f, 160f, 25f, GameplayUiArt.Ink, wrap: true);
+            _confirmBody = GameplayUiArt.Text(frame, string.Empty, badgeSprite != null ? 120f : 72f, 52f,
+                badgeSprite != null ? 688f : 736f, 176f, 25f, GameplayUiArt.Ink, wrap: true);
             _confirmBody.raycastTarget = false;
 
-            _confirmBalance = GameplayUiArt.Text(frame, string.Empty, 64f, 282f, 752f, 40f, 23f, GameplayUiArt.Muted);
+            _confirmBalance = GameplayUiArt.Text(frame, string.Empty, 72f, 250f, 736f, 40f, 23f, GameplayUiArt.Muted);
             _confirmBalance.raycastTarget = false;
 
-            _confirmStatus = GameplayUiArt.Text(frame, string.Empty, 64f, 328f, 752f, 40f, 22f, GameplayUiArt.Muted);
+            _confirmStatus = GameplayUiArt.Text(frame, string.Empty, 72f, 300f, 736f, 40f, 22f, GameplayUiArt.Muted);
             _confirmStatus.raycastTarget = false;
 
             var cancelBtn = GameplayUiArt.Button(frame, RewardedAdModel.CancelButtonText,
-                96f, 392f, 310f, 70f, CloseConfirmDialog, primary: false, fontSize: 27f);
+                124f, 376f, 296f, 68f, CloseConfirmDialog, primary: false, fontSize: 26f);
             cancelBtn.name = "RewardedAdConfirmCancel";
 
             _confirmWatchBtn = GameplayUiArt.Button(frame, RewardedAdModel.ConfirmWatchButtonText,
-                474f, 392f, 310f, 70f, HandleConfirmWatchClicked, primary: true, fontSize: 27f);
+                460f, 376f, 296f, 68f, HandleConfirmWatchClicked, primary: true, fontSize: 26f);
             _confirmWatchBtn.name = "RewardedAdConfirmWatch";
             _confirmWatchLabel = _confirmWatchBtn.GetComponentInChildren<TMP_Text>(true);
 

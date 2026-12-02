@@ -142,15 +142,31 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             shade.raycastTarget = true;
             _root.gameObject.AddComponent<GameplayInputBlocker>();
             var frame = QdaoUguiFactory.CreateCenteredRect("MysteryMerchantFrame", _root, FrameWidth, FrameHeight);
-            _frameArt = Art(frame, "main_frame", 0, 0, FrameWidth, FrameHeight);
-            _titleArt = Art(frame, "title_plate", 62, -21, 480, 114);
-            _title = Text(frame, TitleText, 100, -7, 400, 84, 49, Cream, alignment: TextAlignmentOptions.Center);
-            _headline = Text(frame, "", 604, 40, 1060, 58, 30, Muted);
+            var shell = QdaoWindowShellV3.MountCenteredOnFrame(
+                frame, FrameWidth, FrameHeight, QdaoWindowShellKind.ShopTreasure, 1044f,
+                TitleText, Hide,
+                shellObjectName: "MysteryMerchantShellV3",
+                titleObjectName: "MysteryMerchantTitle",
+                closeButtonName: "MysteryMerchantClaspClose",
+                titleFontMax: 38f, titleFontMin: 22f);
+            if (shell.Mounted)
+            {
+                _frameArt = shell.ShellImage;
+                _titleArt = null;
+                _title = shell.TitleText;
+            }
+            else
+            {
+                _frameArt = Art(frame, "main_frame", 0, 0, FrameWidth, FrameHeight);
+                _titleArt = Art(frame, "title_plate", 62, -21, 480, 114);
+                _title = Text(frame, TitleText, 100, -7, 400, 84, 49, Cream, alignment: TextAlignmentOptions.Center);
+            }
+            _headline = Text(frame, "", 60f, 92f, 1200f, 46f, 26f, Muted);
             _headline.name = "MysteryMerchantHeadline";
             _adRefresh = Button(frame, MmorpgClient.Game.RewardedAd.RewardedAdModel.MerchantRefreshEntryText,
-                1310, 36, 386, 62, () => AdRefreshRequested?.Invoke(), primary: false, fontSize: 20);
+                1318f, 88f, 386f, 52f, () => AdRefreshRequested?.Invoke(), primary: false, fontSize: 19f);
             _adRefresh.name = "MysteryMerchantAdRefresh";
-            RewardedAdUiRoot.AttachVideoBadge(_adRefresh.transform, 26f);
+            RewardedAdUiRoot.AttachVideoBadge(_adRefresh.transform, 24f);
             _adRefresh.gameObject.SetActive(false);
 
             _shelfArt = Art(frame, "content_panel", 56, 150, FrameWidth - 112, 632);
@@ -351,10 +367,13 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             bool crossMap = elsewhere && !string.IsNullOrEmpty(_view.TargetMapName);
             if (_crossMapSeal.gameObject.activeSelf != crossMap)
             {
-                SetShellArt(_frameArt, crossMap, "world_map_paper_panel", "main_frame");
-                SetShellArt(_titleArt, crossMap, "merchant_title_plate", "title_plate");
+                if (_titleArt != null)
+                {
+                    SetShellArt(_frameArt, crossMap, "world_map_paper_panel", "main_frame");
+                    SetShellArt(_titleArt, crossMap, "merchant_title_plate", "title_plate");
+                    _title.rectTransform.anchoredPosition = new Vector2(100, crossMap ? 15 : 7);
+                }
                 SetShellArt(_shelfArt, crossMap, "merchant_shelf_panel", "content_panel");
-                _title.rectTransform.anchoredPosition = new Vector2(100, crossMap ? 15 : 7);
                 _crossMapSeal.gameObject.SetActive(crossMap);
             }
             _travel.gameObject.SetActive(elsewhere);

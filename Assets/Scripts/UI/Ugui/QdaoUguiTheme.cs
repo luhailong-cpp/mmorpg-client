@@ -97,17 +97,42 @@ namespace MmorpgClient.UI.Ugui
                 || font.name.IndexOf("SimKai", StringComparison.OrdinalIgnoreCase) >= 0;
         }
 
+        private static bool HasValidAtlas(TMP_FontAsset font)
+        {
+            if (font == null || font.atlasTexture == null) return false;
+            var list = font.atlasTextures;
+            if (list == null || list.Length == 0) return false;
+            for (int i = 0; i < list.Length; ++i)
+                if (list[i] == null) return false;
+            return true;
+        }
+
+        private static void ProtectFontAtlas(TMP_FontAsset font)
+        {
+            if (font == null) return;
+            if (font.atlasTexture != null) font.atlasTexture.hideFlags |= HideFlags.DontUnloadUnusedAsset;
+            var list = font.atlasTextures;
+            if (list == null) return;
+            for (int i = 0; i < list.Length; ++i)
+                if (list[i] != null) list[i].hideFlags |= HideFlags.DontSave;
+        }
+
         public static TMP_FontAsset ResolveFont()
         {
-            if (_font != null)
+            if (_font != null && HasValidAtlas(_font))
+            {
+                ProtectFontAtlas(_font);
                 return _font;
+            }
+            _font = null;
 
             // 首选免费商用手写楷体 霞鹜文楷（LXGW WenKai Lite Medium，OFL-1.1），与帮会原图笔意对齐；
             // 若尚未预烘焙静态 SDF 资源，则直接从内嵌 TTF 动态构建多图集 SDF，开箱即用。
             _font = Resources.Load<TMP_FontAsset>(PrimarySdfPath);
-            if (_font != null)
+            if (_font != null && HasValidAtlas(_font))
             {
                 _font.isMultiAtlasTexturesEnabled = true;
+                ProtectFontAtlas(_font);
                 AttachFontFallbacks(_font, includeSimKaiFallback: true);
                 return _font;
             }
@@ -122,14 +147,16 @@ namespace MmorpgClient.UI.Ugui
                 _font.hideFlags = HideFlags.DontSave;
                 if (_font.material != null) _font.material.hideFlags = HideFlags.DontSave;
                 _font.isMultiAtlasTexturesEnabled = true;
+                ProtectFontAtlas(_font);
                 AttachFontFallbacks(_font, includeSimKaiFallback: true);
                 return _font;
             }
 
             _font = Resources.Load<TMP_FontAsset>(SimKaiSdfPath);
-            if (_font != null)
+            if (_font != null && HasValidAtlas(_font))
             {
                 _font.isMultiAtlasTexturesEnabled = true;
+                ProtectFontAtlas(_font);
                 AttachFontFallbacks(_font, includeSimKaiFallback: false);
                 return _font;
             }
@@ -151,6 +178,7 @@ namespace MmorpgClient.UI.Ugui
             _font.hideFlags = HideFlags.DontSave;
             if (_font.material != null) _font.material.hideFlags = HideFlags.DontSave;
             _font.isMultiAtlasTexturesEnabled = true;
+            ProtectFontAtlas(_font);
             AttachFontFallbacks(_font, includeSimKaiFallback: false);
             return _font;
         }
@@ -167,20 +195,28 @@ namespace MmorpgClient.UI.Ugui
 
             if (includeSimKaiFallback)
             {
-                if (_cjkFallback == null)
+                if (_cjkFallback == null || !HasValidAtlas(_cjkFallback))
                 {
                     _cjkFallback = Resources.Load<TMP_FontAsset>(SimKaiSdfPath);
-                    if (_cjkFallback != null) _cjkFallback.isMultiAtlasTexturesEnabled = true;
+                    if (_cjkFallback != null)
+                    {
+                        _cjkFallback.isMultiAtlasTexturesEnabled = true;
+                        ProtectFontAtlas(_cjkFallback);
+                    }
                 }
                 if (_cjkFallback != null && !ReferenceEquals(_cjkFallback, primary) &&
                     !primary.fallbackFontAssetTable.Contains(_cjkFallback))
                     primary.fallbackFontAssetTable.Add(_cjkFallback);
             }
 
-            if (_symbolFallback == null)
+            if (_symbolFallback == null || !HasValidAtlas(_symbolFallback))
             {
                 _symbolFallback = Resources.Load<TMP_FontAsset>(QdaoUguiTypography.BodyFontResourcePath);
-                if (_symbolFallback != null) _symbolFallback.isMultiAtlasTexturesEnabled = true;
+                if (_symbolFallback != null)
+                {
+                    _symbolFallback.isMultiAtlasTexturesEnabled = true;
+                    ProtectFontAtlas(_symbolFallback);
+                }
             }
             if (_symbolFallback != null && !ReferenceEquals(_symbolFallback, primary) &&
                 !primary.fallbackFontAssetTable.Contains(_symbolFallback))

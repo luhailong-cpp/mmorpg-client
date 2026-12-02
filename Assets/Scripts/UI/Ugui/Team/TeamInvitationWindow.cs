@@ -51,41 +51,56 @@ namespace MmorpgClient.UI.Ugui.Team
             shade.raycastTarget = true;
             _root.gameObject.AddComponent<GameplayInputBlocker>();
             var frame = QdaoUguiFactory.CreateCenteredRect("TeamInvitationFrame", _root, 2200, 916);
-            TeamUiArt.Art(frame, "main_frame", 0, 0, 2200, 916);
-            TeamUiArt.Art(frame, "title_plate", 680, -46, 840, 148);
-            TeamUiArt.Text(frame, "邀友同游", 778, -22, 644, 96, 60,
-                TeamUiArt.Cream, TextAlignmentOptions.Center);
-            TeamUiArt.Art(frame, "lantern", 42, -20, 52, 98, true);
-            TeamUiArt.Art(frame, "close_tassel", 2107, 91, 33, 91, true);
-            _close = Control(frame, "CloseTeamInvitations", "", 2084, 20, 76, 76, Hide, key: "close");
+            var shell = QdaoWindowShellV3.MountCenteredOnFrame(
+                frame, 2200f, 916f, QdaoWindowShellKind.CoreWide, 1044f,
+                "邀友同游", Hide,
+                shellObjectName: "TeamInvitationShellV3",
+                titleObjectName: "TeamInvitationTitle",
+                closeButtonName: "CloseTeamInvitations",
+                titleFontMax: 42f, titleFontMin: 24f);
+            if (shell.Mounted)
+            {
+                _close = shell.CloseButton;
+            }
+            else
+            {
+                TeamUiArt.Art(frame, "main_frame", 0, 0, 2200, 916);
+                TeamUiArt.Art(frame, "title_plate", 680, -46, 840, 148);
+                TeamUiArt.Text(frame, "邀友同游", 778, -22, 644, 96, 60,
+                    TeamUiArt.Cream, TextAlignmentOptions.Center);
+                TeamUiArt.Art(frame, "lantern", 42, -20, 52, 98, true);
+                TeamUiArt.Art(frame, "close_tassel", 2107, 91, 33, 91, true);
+                _close = Control(frame, "CloseTeamInvitations", "", 2084, 20, 76, 76, Hide, key: "close");
+            }
             int index = 0;
             foreach (TeamInvitationSource source in Enum.GetValues(typeof(TeamInvitationSource)))
             {
                 var captured = source;
                 _tabs[source] = Control(frame, "TeamInvitationTab_" + source, SourceName(source),
-                    88 + index++ * 330, 120, 306, 68, () => SelectSource(captured), size: 32);
+                    88 + index++ * 330, 110, 306, 62, () => SelectSource(captured), size: 30);
             }
-            Label(frame, "同道相逢 · 结伴山海", 1478, 125, 550, 54, 30, Muted, TextAlignmentOptions.MidlineRight);
-            Label(frame, "查找道友", 88, 208, 180, 54, 28, Jade);
-            _search = Input(frame, "TeamInvitationSearch", 280, 202, 1176, 66, "输入道友姓名或玩家编号", 64);
+            Label(frame, "同道相逢 · 结伴山海", 1478, 114, 620, 54, 28, Muted, TextAlignmentOptions.MidlineRight);
+            Label(frame, "查找道友", 88, 190, 180, 54, 28, Jade);
+            _search = Input(frame, "TeamInvitationSearch", 280, 184, 1176, 64, "输入道友姓名或玩家编号", 64);
             _search.onSubmit.AddListener(_ => RequestRefresh());
-            _searchButton = Control(frame, "SearchTeamInvitations", "搜索", 1480, 202, 272, 66, RequestRefresh, true);
-            _refresh = Control(frame, "RefreshTeamInvitations", "刷新", 1776, 202, 336, 66, RequestRefresh);
-            _notice = Label(frame, "", 88, 280, 2024, 48, 26, Muted);
+            _searchButton = Control(frame, "SearchTeamInvitations", "搜索", 1480, 184, 272, 64, RequestRefresh, true);
+            _refresh = Control(frame, "RefreshTeamInvitations", "刷新", 1776, 184, 336, 64, RequestRefresh);
+            _notice = Label(frame, "", 88, 258, 2024, 46, 25, Muted);
             _notice.name = "TeamInvitationNotice";
-            _list = QdaoUguiFactory.CreateRect("TeamInvitationCandidates", frame, 88, 338, 2024, 420);
-            Label(frame, "编号邀请", 88, 785, 170, 50, 26, Jade);
-            _manualId = Input(frame, "TeamInvitationPlayerId", 266, 777, 428, 62, "输入玩家编号", 20);
+            QdaoWindowShellV3.CreatePaperCard(frame, "TeamInvitationListBg", 82f, 308f, 2036f, 430f, new Color(0.96f, 0.93f, 0.85f, 0.94f));
+            _list = QdaoUguiFactory.CreateRect("TeamInvitationCandidates", frame, 88, 314, 2024, 418);
+            Label(frame, "编号邀请", 196, 756, 160, 50, 26, Jade);
+            _manualId = Input(frame, "TeamInvitationPlayerId", 364, 748, 412, 60, "输入玩家编号", 20);
             _manualId.contentType = TMP_InputField.ContentType.IntegerNumber;
-            _manualInvite = Control(frame, "InviteTeamById", "发出邀请", 714, 777, 242, 62, InviteById, true, size: 28);
-            _previous = Control(frame, "TeamInvitationPrevious", "上一页", 1334, 777, 208, 62, () => MovePage(-1), size: 26);
-            _page = Label(frame, "", 1562, 781, 268, 52, 25, Muted, TextAlignmentOptions.Center);
-            _next = Control(frame, "TeamInvitationNext", "下一页", 1850, 777, 262, 62, () => MovePage(1), size: 26);
-            _status = Label(frame, "", 88, 851, 1492, 50, 26, Muted);
+            _manualInvite = Control(frame, "InviteTeamById", "发出邀请", 794, 748, 236, 60, InviteById, true, size: 27);
+            _previous = Control(frame, "TeamInvitationPrevious", "上一页", 1334, 748, 208, 60, () => MovePage(-1), size: 26);
+            _page = Label(frame, "", 1562, 752, 268, 52, 25, Muted, TextAlignmentOptions.Center);
+            _next = Control(frame, "TeamInvitationNext", "下一页", 1850, 748, 262, 60, () => MovePage(1), size: 26);
+            _status = Label(frame, "", 212, 818, 1380, 50, 25, Muted);
             _status.name = "TeamInvitationStatus";
-            _create = Control(frame, "CreateTeamForInvitation", "创建队伍", 1614, 850, 258, 60,
-                () => { if (CanCreate) CreateRequested?.Invoke(); }, true, size: 28);
-            Control(frame, "BackFromTeamInvitations", "返回", 1894, 850, 218, 60, Hide, size: 28);
+            _create = Control(frame, "CreateTeamForInvitation", "创建队伍", 1614, 816, 258, 58,
+                () => { if (CanCreate) CreateRequested?.Invoke(); }, true, size: 27);
+            Control(frame, "BackFromTeamInvitations", "返回", 1894, 816, 218, 58, Hide, size: 27);
         }
 
         public static string SourceName(TeamInvitationSource source) => source switch

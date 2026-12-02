@@ -1,0 +1,515 @@
+{
+  "schema": "qdao-main-city-hud-v3-same-source-v1",
+  "previewMaster": {
+    "path": "designs/main-city-hud-v3-20261201/previews/01-main-city-hud-redesign-preview.png",
+    "width": 1536,
+    "height": 1024,
+    "sha256": "ee694fb31825c5acb9f2b2137ba92a2fdf7c543574830237242f44c62d87ed74"
+  },
+  "chromeMaster": {
+    "path": "designs/main-city-hud-v3-20261201/masters/02a-hud-chrome-empty-same-source.png",
+    "width": 1536,
+    "height": 1024,
+    "sha256": "b5fff50b59edf8079a295dc9c0e1faf66bcc7766f7dfd6300822a3c7bf9064a6"
+  },
+  "iconsMaster": {
+    "path": "designs/main-city-hud-v3-20261201/masters/02b-hud-icons-only-same-source.png",
+    "width": 1536,
+    "height": 1024,
+    "sha256": "9f6cbb7df6e87490d7c5e16e1be00dda9688f7c0aa823892a3c1f8754794f17a"
+  },
+  "hubShellMaster": {
+    "path": "designs/main-city-hud-v3-20261201/masters/04-core-hub-window-shell-transparent.png",
+    "width": 1536,
+    "height": 1024,
+    "sha256": "f4b9f86cea5ac84e734a5a74cef28eac3bf2ba506c305535a10570b6ffe3118b"
+  },
+  "slices": {
+    "location_plate": {
+      "kind": "chrome",
+      "sourceRect": [
+        19,
+        31,
+        339,
+        99
+      ],
+      "width": 343,
+      "height": 101,
+      "spriteBorder": {
+        "left": 92,
+        "bottom": 26,
+        "right": 48,
+        "top": 26
+      },
+      "sha256": "f4eccdc9d092c1af169dedbf812bc34d1dd01ae58f0934d5cf40c8e53d4c97b6"
+    },
+    "merchant_pill": {
+      "kind": "chrome",
+      "sourceRect": [
+        475,
+        12,
+        552,
+        179
+      ],
+      "width": 556,
+      "height": 183,
+      "spriteBorder": {
+        "left": 0,
+        "bottom": 0,
+        "right": 0,
+        "top": 0
+      },
+      "sha256": "ceda8078834e49184b6e1242ffe450d3988c4ef35a006ce1b9adb9fcaf3675e0"
+    },
+    "tab_normal": {
+      "kind": "chrome",
+      "sourceRect": [
+        1289,
+        34,
+        113,
+        91
+      ],
+      "width": 117,
+      "height": 95,
+      "spriteBorder": {
+        "left": 22,
+        "bottom": 22,
+        "right": 22,
+        "top": 22
+      },
+      "sha256": "7aa653935ae1f08264f49a1d75e14a5d047bb0fc871bc03b4125839a632ca4db"
+    },
+    "action_card": {
+      "kind": "chrome",
+      "sourceRect": [
+        1258,
+        348,
+        256,
+        90
+      ],
+      "width": 261,
+      "height": 96,
+      "spriteBorder": {
+        "left": 28,
+        "bottom": 22,
+        "right": 28,
+        "top": 22
+      },
+      "sha256": "9b6d97404f999f97e9a729a69725ae6229d0405ec4904797c3148bf9bf27ec5d"
+    },
+    "bag_plaque": {
+      "kind": "chrome",
+      "sourceRect": [
+        1272,
+        925,
+        210,
+        62
+      ],
+      "width": 215,
+      "height": 66,
+      "spriteBorder": {
+        "left": 26,
+        "bottom": 16,
+        "right": 26,
+        "top": 16
+      },
+      "sha256": "983fd1dee2ec2e2855384a445649a29d066045de55ac89966b6d93b6abc00cc8"
+    },
+    "gold_dot_badge": {
+      "kind": "badge",
+      "sourceRect": [
+        1485,
+        443,
+        32,
+        32
+      ],
+      "width": 29,
+      "height": 29,
+      "spriteBorder": {
+        "left": 0,
+        "bottom": 0,
+        "right": 0,
+        "top": 0
+      },
+      "sha256": "0ee5b98322ec6b43b46e08fc6c63e710c3155548576591d80597a5ec7f8d3263"
+    },
+    "exp_strip": {
+      "kind": "chrome",
+      "sourceRect": [
+        23,
+        131,
+        446,
+        65
+      ],
+      "width": 450,
+      "height": 68,
+      "spriteBorder": {
+        "left": 54,
+        "bottom": 16,
+        "right": 54,
+        "top": 16
+      },
+      "sha256": "df88c6eb2dae5ea6024f894bdb5bf988cd8974e45db743eea347759659096602"
+    },
+    "pill_btn_jade": {
+      "kind": "button",
+      "sourceRect": [
+        485,
+        937,
+        109,
+        51
+      ],
+      "width": 109,
+      "height": 51,
+      "spriteBorder": {
+        "left": 24,
+        "bottom": 14,
+        "right": 24,
+        "top": 14
+      },
+      "sha256": "60bac180e574963f65fbaa88868af3a9ee202b3e3abbc26561fac5ad98f83e66"
+    },
+    "progress_pill": {
+      "kind": "chrome",
+      "sourceRect": [
+        15,
+        929,
+        617,
+        69
+      ],
+      "width": 621,
+      "height": 74,
+      "spriteBorder": {
+        "left": 54,
+        "bottom": 16,
+        "right": 54,
+        "top": 16
+      },
+      "sha256": "26987261d9fc2b73f346bdb888a613ed00c1db8b94b4aa7f9f6481e65929988e"
+    },
+    "tab_selected": {
+      "kind": "chrome",
+      "sourceRect": [
+        59,
+        244,
+        112,
+        47
+      ],
+      "width": 112,
+      "height": 47,
+      "spriteBorder": {
+        "left": 18,
+        "bottom": 14,
+        "right": 18,
+        "top": 14
+      },
+      "sha256": "10d79f0a58185e4c5df843853cb48938d782b245810c1a08fc40f7f12bdd641a"
+    },
+    "side_tab_normal": {
+      "kind": "chrome",
+      "sourceRect": [
+        171,
+        244,
+        94,
+        46
+      ],
+      "width": 93,
+      "height": 44,
+      "spriteBorder": {
+        "left": 16,
+        "bottom": 12,
+        "right": 16,
+        "top": 12
+      },
+      "sha256": "3f7946e72871f83b1d3537248618083dac72010bb5e1172a2f4ad4d7b8b30f91"
+    },
+    "side_collapse_btn": {
+      "kind": "button",
+      "sourceRect": [
+        277,
+        245,
+        88,
+        44
+      ],
+      "width": 87,
+      "height": 41,
+      "spriteBorder": {
+        "left": 14,
+        "bottom": 10,
+        "right": 14,
+        "top": 10
+      },
+      "sha256": "f7ada3e59a3accec5674e275f9e4dc28bb43efa0d6cb27171bbb66b233987a1f"
+    },
+    "side_frame": {
+      "kind": "chrome",
+      "sourceRect": [
+        19,
+        215,
+        354,
+        305
+      ],
+      "width": 359,
+      "height": 309,
+      "spriteBorder": {
+        "left": 54,
+        "bottom": 72,
+        "right": 34,
+        "top": 46
+      },
+      "sha256": "d38f8fae9dab6053566628290b1db4f1e9193f1320f796fac0802757577163b6"
+    },
+    "core_hub_shell": {
+      "kind": "modal_shell",
+      "sourceRect": [
+        13,
+        13,
+        1493,
+        985
+      ],
+      "width": 1493,
+      "height": 985,
+      "spriteBorder": {
+        "left": 0,
+        "bottom": 0,
+        "right": 0,
+        "top": 0
+      },
+      "sha256": "76fd4f28cdd5c8c9b5d33a409277208c5134635ddba27734dd81400f42c579ac"
+    },
+    "icon_map": {
+      "kind": "icon",
+      "sourceRect": [
+        72,
+        44,
+        91,
+        69
+      ],
+      "width": 83,
+      "height": 61,
+      "spriteBorder": {
+        "left": 0,
+        "bottom": 0,
+        "right": 0,
+        "top": 0
+      },
+      "sha256": "7b1498872ce2c13da21eb1d61876fd3c60e611c56b82f2c57e9abda49f4c0e41"
+    },
+    "icon_cat_cultivation": {
+      "kind": "icon",
+      "sourceRect": [
+        1032,
+        45,
+        71,
+        75
+      ],
+      "width": 63,
+      "height": 68,
+      "spriteBorder": {
+        "left": 0,
+        "bottom": 0,
+        "right": 0,
+        "top": 0
+      },
+      "sha256": "ff13ded17f62d955a4fc8035b984b93eb91d32b32a8844d3a625b5a9fb66753b"
+    },
+    "icon_cat_adventure": {
+      "kind": "icon",
+      "sourceRect": [
+        1166,
+        48,
+        73,
+        68
+      ],
+      "width": 65,
+      "height": 62,
+      "spriteBorder": {
+        "left": 0,
+        "bottom": 0,
+        "right": 0,
+        "top": 0
+      },
+      "sha256": "f3614fed026c103973e8fbf6a4374ea44e0314998b059ef31ae4fcbf3c4814bf"
+    },
+    "icon_cat_social": {
+      "kind": "icon",
+      "sourceRect": [
+        1289,
+        44,
+        84,
+        78
+      ],
+      "width": 77,
+      "height": 71,
+      "spriteBorder": {
+        "left": 0,
+        "bottom": 0,
+        "right": 0,
+        "top": 0
+      },
+      "sha256": "c1c0d5a91a11c715826f333837ce3c692d2bec693196ed74bae5dfd376c4ce59"
+    },
+    "icon_cat_trade": {
+      "kind": "icon",
+      "sourceRect": [
+        1410,
+        51,
+        70,
+        63
+      ],
+      "width": 62,
+      "height": 55,
+      "spriteBorder": {
+        "left": 0,
+        "bottom": 0,
+        "right": 0,
+        "top": 0
+      },
+      "sha256": "7c801c9b1abcabf9e699c0cd336a24752ea439a87c871f9c66eb5ed39d0a0a00"
+    },
+    "icon_level_taiji": {
+      "kind": "icon",
+      "sourceRect": [
+        26,
+        128,
+        67,
+        69
+      ],
+      "width": 60,
+      "height": 61,
+      "spriteBorder": {
+        "left": 0,
+        "bottom": 0,
+        "right": 0,
+        "top": 0
+      },
+      "sha256": "c6ac8cd53168ef7b52d43c92396d647d579230945843bfa6c73923163a3c08d3"
+    },
+    "icon_battle": {
+      "kind": "icon",
+      "sourceRect": [
+        1275,
+        162,
+        109,
+        83
+      ],
+      "width": 101,
+      "height": 75,
+      "spriteBorder": {
+        "left": 0,
+        "bottom": 0,
+        "right": 0,
+        "top": 0
+      },
+      "sha256": "d6718267aa172853a48831891f4b9baf271a117e0806f844368a1620e9cd63bf"
+    },
+    "icon_spectate": {
+      "kind": "icon",
+      "sourceRect": [
+        1282,
+        251,
+        102,
+        99
+      ],
+      "width": 94,
+      "height": 91,
+      "spriteBorder": {
+        "left": 0,
+        "bottom": 0,
+        "right": 0,
+        "top": 0
+      },
+      "sha256": "6780843633a2c39db8489c7f65f353c2e421757efa697b8d1e0e96f0cf5c5b2a"
+    },
+    "icon_role": {
+      "kind": "icon",
+      "sourceRect": [
+        1272,
+        349,
+        110,
+        97
+      ],
+      "width": 103,
+      "height": 89,
+      "spriteBorder": {
+        "left": 0,
+        "bottom": 0,
+        "right": 0,
+        "top": 0
+      },
+      "sha256": "c70bcf3edf96ec5c9eb5dade122b43c87a38a863ae745212d4557355a2f4d7dd"
+    },
+    "icon_core_hub": {
+      "kind": "icon",
+      "sourceRect": [
+        1269,
+        444,
+        110,
+        98
+      ],
+      "width": 103,
+      "height": 90,
+      "spriteBorder": {
+        "left": 0,
+        "bottom": 0,
+        "right": 0,
+        "top": 0
+      },
+      "sha256": "6eed86d0fa1dcef051f69ff8661487a441936a6af54e8faafd68c4116a03b5e8"
+    },
+    "icon_city_npc": {
+      "kind": "icon",
+      "sourceRect": [
+        1271,
+        543,
+        99,
+        108
+      ],
+      "width": 92,
+      "height": 100,
+      "spriteBorder": {
+        "left": 0,
+        "bottom": 0,
+        "right": 0,
+        "top": 0
+      },
+      "sha256": "1dc4a5a83c8d88bb44d092fff1bde4299f3682d63a72e5f5f53e71797f5839db"
+    },
+    "icon_bag": {
+      "kind": "icon",
+      "sourceRect": [
+        1259,
+        765,
+        243,
+        176
+      ],
+      "width": 235,
+      "height": 169,
+      "spriteBorder": {
+        "left": 0,
+        "bottom": 0,
+        "right": 0,
+        "top": 0
+      },
+      "sha256": "cfe040286ca549c568dbd048657db42acc80d884a033e78ed134d9de5a8e48d8"
+    },
+    "icon_progress_crystal": {
+      "kind": "icon",
+      "sourceRect": [
+        44,
+        927,
+        66,
+        67
+      ],
+      "width": 58,
+      "height": 59,
+      "spriteBorder": {
+        "left": 0,
+        "bottom": 0,
+        "right": 0,
+        "top": 0
+      },
+      "sha256": "c9f8df3b000dd4f6bcaf64276406a4702b0c21ea123653be81f6693e31577c19"
+    }
+  }
+}
