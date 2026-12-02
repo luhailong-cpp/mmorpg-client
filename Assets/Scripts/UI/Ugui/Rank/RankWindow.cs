@@ -34,7 +34,7 @@ namespace MmorpgClient.UI.Ugui.Rank
             ((uint)RankBoardType.Match1V1, "PVP 1v1"),
             ((uint)RankBoardType.Match5V5, "PVP 5v5"),
         };
-        private const float TabX = 566, TabY = 34, TabWidth = 176, TabHeight = 66, TabGap = 12;
+        private const float TabX = 56, TabY = 76, TabWidth = 176, TabHeight = 54, TabGap = 12;
 
         public event Action<uint> PageRequested;
         public event Action RefreshRequested;
@@ -59,42 +59,56 @@ namespace MmorpgClient.UI.Ugui.Rank
             shade.raycastTarget = true;
             _root.gameObject.AddComponent<GameplayInputBlocker>();
             var frame = QdaoUguiFactory.CreateCenteredRect("RankFrame", _root, 1640, 924);
-            Art(frame, "main_frame", 0, 0, 1640, 924);
-            Art(frame, "title_plate", 62, -21, 480, 114);
-            _heading = Text(frame, "论剑榜", 100, -7, 400, 84, 49, Cream, alignment: TextAlignmentOptions.Center);
+            var shell = QdaoWindowShellV3.MountCenteredOnFrame(
+                frame, 1640f, 924f, QdaoWindowShellKind.ArenaScroll, 1052f,
+                "论剑榜", Hide,
+                shellObjectName: "RankShellV3",
+                titleObjectName: "RankTitleText",
+                closeButtonName: "CloseRank",
+                titleFontMax: 42f, titleFontMin: 24f);
+            if (shell.Mounted)
+            {
+                _heading = shell.TitleText;
+            }
+            else
+            {
+                Art(frame, "main_frame", 0, 0, 1640, 924);
+                Art(frame, "title_plate", 62, -21, 480, 114);
+                _heading = Text(frame, "论剑榜", 100, -7, 400, 84, 49, Cream, alignment: TextAlignmentOptions.Center);
+                var close = Button(frame, "", 1516, 28, 76, 76, Hide, key: "close");
+                close.name = "CloseRank";
+            }
             for (int i = 0; i < BoardTabs.Count; i++)
             {
                 uint boardType = BoardTabs[i].BoardType;
                 var tab = Button(frame, BoardTabs[i].Label, TabX + i * (TabWidth + TabGap), TabY, TabWidth, TabHeight,
-                    () => BoardSelected?.Invoke(boardType), key: "tab_normal", fontSize: 28);
+                    () => BoardSelected?.Invoke(boardType), key: "tab_normal", fontSize: 25);
                 tab.name = TabName(boardType);
                 _boardTabs[i] = tab;
             }
-            // 原先占满标题右侧的副标题缩到页签右边;页签已写明模式,「论剑评分」在列头。
-            Text(frame, "全服排行 · 同分先达到者在前", 1136, 40, 370, 58, 26, Muted);
-            var close = Button(frame, "", 1516, 28, 76, 76, Hide, key: "close");
-            close.name = "CloseRank";
+            // 页签与副标题统一排入居中翠玉匾下方宣纸顶栏，零重叠
+            Text(frame, "全服排行 · 同分先达到者在前", 640, 82, 920, 44, 24, Muted, alignment: TextAlignmentOptions.MidlineRight);
 
-            Art(frame, "content_panel", 56, 140, 1528, 560);
+            QdaoWindowShellV3.CreatePaperCard(frame, "RankListBg", 56f, 140f, 1528f, 560f, new Color(0.96f, 0.93f, 0.85f, 0.94f));
             Text(frame, "名次", 96, 156, 140, 46, 27, Gold);
             Text(frame, "道号", 260, 156, 560, 46, 27, Gold);
             Text(frame, "论剑评分", 1120, 156, 340, 46, 27, Gold);
             _list = QdaoUguiFactory.CreateRect("RankRows", frame, 76, 210, 1488, 470);
 
-            Art(frame, "content_panel", 56, 716, 1528, 96);
+            QdaoWindowShellV3.CreatePaperCard(frame, "RankSelfBg", 56f, 716f, 1528f, 96f, new Color(0.96f, 0.93f, 0.85f, 0.94f));
             _selfRank = Text(frame, "", 96, 736, 160, 56, 30, Gold);
             _selfName = Text(frame, "", 260, 736, 560, 56, 30);
             _selfRating = Text(frame, "", 1120, 736, 340, 56, 30, Muted);
 
-            _status = Text(frame, "", 76, 832, 470, 64, 25, Muted);
-            _refresh = Button(frame, "最新榜", 560, 828, 190, 70, () => RefreshRequested?.Invoke(), fontSize: 28);
+            _status = Text(frame, "", 76, 826, 470, 62, 24, Muted);
+            _refresh = Button(frame, "最新榜", 560, 824, 190, 66, () => RefreshRequested?.Invoke(), fontSize: 27);
             _refresh.name = "RankRefresh";
-            _around = Button(frame, "我的附近", 760, 828, 190, 70, () => AroundRequested?.Invoke(), fontSize: 28);
+            _around = Button(frame, "我的附近", 760, 824, 190, 66, () => AroundRequested?.Invoke(), fontSize: 27);
             _around.name = "RankAround";
-            _previous = Button(frame, "上一页", 970, 828, 190, 70, () => RequestPage(-1), fontSize: 28);
+            _previous = Button(frame, "上一页", 970, 824, 190, 66, () => RequestPage(-1), fontSize: 27);
             _previous.name = "RankPrevious";
-            _pageLabel = Text(frame, "1 / 1", 1170, 828, 170, 70, 29, Muted, alignment: TextAlignmentOptions.Center);
-            _next = Button(frame, "下一页", 1350, 828, 190, 70, () => RequestPage(1), fontSize: 28);
+            _pageLabel = Text(frame, "1 / 1", 1170, 824, 170, 66, 28, Muted, alignment: TextAlignmentOptions.Center);
+            _next = Button(frame, "下一页", 1350, 824, 190, 66, () => RequestPage(1), fontSize: 27);
             _next.name = "RankNext";
         }
 

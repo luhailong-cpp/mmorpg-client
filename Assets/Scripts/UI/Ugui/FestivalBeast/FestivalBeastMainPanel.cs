@@ -59,33 +59,41 @@ namespace MmorpgClient.UI.Ugui.FestivalBeast
             FestivalBeastUiArt.Clear(transform);
 
             var frame = FestivalBeastUiArt.Rect("MainFrameRoot", transform, FrameX, FrameY, FrameW, FrameH);
-            FestivalBeastUiArt.SlicedImage("WindowFrame", frame, 0f, 0f, FrameW, FrameH, "window_frame", FestivalBeastUiArt.Ivory, raycast: true);
+            string titleText = vm.IsDemoPreview ? vm.ActivityTitle + "（演示）" : vm.ActivityTitle;
+            var shell = QdaoWindowShellV3.MountCenteredOnFrame(
+                frame, FrameW, FrameH, QdaoWindowShellKind.FestivalSpring, 1030f,
+                titleText, _onClose,
+                shellObjectName: "WindowFrame",
+                titleObjectName: "TitleText",
+                closeButtonName: "CloseButton",
+                titleFontMax: 38f, titleFontMin: 22f);
+            if (!shell.Mounted)
+            {
+                FestivalBeastUiArt.SlicedImage("WindowFrame", frame, 0f, 0f, FrameW, FrameH, "window_frame", FestivalBeastUiArt.Ivory, raycast: true);
+                FestivalBeastUiArt.SimpleImage("TitlePlate", frame, (FrameW - 620f) * 0.5f, -18f, 620f, 104f, "title_plate", FestivalBeastUiArt.DeepJade);
+                FestivalBeastUiArt.Text("TitleText", frame, (FrameW - 460f) * 0.5f, -6f, 460f, 76f,
+                    titleText, 40f, FestivalBeastUiArt.Ivory, bold: true, alignment: TextAlignmentOptions.Center, autoSize: true);
+                FestivalBeastUiArt.SimpleImage("LanternLeft", frame, 58f, 18f, 58f, 62f, "festival_icon_lantern", Color.clear);
+                FestivalBeastUiArt.CloseButton(frame, FrameW - 86f, 10f, _onClose);
+            }
 
-            // 顶部：活动名牌 + 规则/刷新/关闭 + 北京时间 UTC+8 时间窗与倒计时
-            FestivalBeastUiArt.SimpleImage("TitlePlate", frame, (FrameW - 620f) * 0.5f, -18f, 620f, 104f, "title_plate", FestivalBeastUiArt.DeepJade);
-            FestivalBeastUiArt.Text("TitleText", frame, (FrameW - 460f) * 0.5f, -6f, 460f, 76f,
-                vm.IsDemoPreview ? vm.ActivityTitle + "（演示）" : vm.ActivityTitle,
-                40f, FestivalBeastUiArt.Ivory, bold: true, alignment: TextAlignmentOptions.Center, autoSize: true);
+            // 顶部信息条：阶段徽章 + 北京时间起止/倒计时 + 规则/刷新（整齐落入居中翠玉匾下方宣纸顶栏，零重叠）
+            FestivalBeastUiArt.Text("PhaseBadge", frame, 66f, 94f, 224f, 44f,
+                vm.PhaseBadgeText, 23f, FestivalBeastUiArt.DeepJade, bold: true, alignment: TextAlignmentOptions.MidlineLeft, autoSize: true);
 
-            FestivalBeastUiArt.SimpleImage("LanternLeft", frame, 58f, 18f, 58f, 62f, "festival_icon_lantern", Color.clear);
-            FestivalBeastUiArt.Text("PhaseBadge", frame, 128f, 26f, 250f, 46f,
-                vm.PhaseBadgeText, 24f, FestivalBeastUiArt.DeepJade, bold: true, alignment: TextAlignmentOptions.MidlineLeft, autoSize: true);
-
-            FestivalBeastUiArt.Button("TopRulesBtn", frame, FrameW - 365f, 22f, 130f, 54f,
-                "规则", _onOpenRules, enabled: true, primary: false, fontSize: 22f);
-            FestivalBeastUiArt.Button("TopRefreshBtn", frame, FrameW - 225f, 22f, 124f, 54f,
-                "刷新", _onRefresh, enabled: vm.ShowRefreshButton, primary: false, fontSize: 22f);
-            FestivalBeastUiArt.CloseButton(frame, FrameW - 86f, 10f, _onClose);
-
-            // 北京时间起止与倒计时条
-            FestivalBeastUiArt.SlicedImage("TimeBar", frame, 68f, 92f, FrameW - 136f, 54f, "info_row", new Color(0.95f, 0.91f, 0.82f, 0.96f));
-            FestivalBeastUiArt.Text("TimeWindowText", frame, 92f, 96f, 1040f, 46f,
-                vm.TimeWindowText, 21f, FestivalBeastUiArt.Ink, bold: false, autoSize: true);
+            FestivalBeastUiArt.SlicedImage("TimeBar", frame, 298f, 90f, 1112f, 52f, "info_row", new Color(0.95f, 0.91f, 0.82f, 0.96f));
+            FestivalBeastUiArt.Text("TimeWindowText", frame, 316f, 94f, 680f, 44f,
+                vm.TimeWindowText, 20f, FestivalBeastUiArt.Ink, bold: false, autoSize: true);
             if (!string.IsNullOrEmpty(vm.CountdownText))
             {
-                FestivalBeastUiArt.Text("CountdownText", frame, FrameW - 580f, 96f, 490f, 46f,
-                    vm.CountdownText, 22f, FestivalBeastUiArt.Cinnabar, bold: true, alignment: TextAlignmentOptions.MidlineRight, autoSize: true);
+                FestivalBeastUiArt.Text("CountdownText", frame, 1004f, 94f, 388f, 44f,
+                    vm.CountdownText, 21f, FestivalBeastUiArt.Cinnabar, bold: true, alignment: TextAlignmentOptions.MidlineRight, autoSize: true);
             }
+
+            FestivalBeastUiArt.Button("TopRulesBtn", frame, 1424f, 90f, 126f, 52f,
+                "规则", _onOpenRules, enabled: true, primary: false, fontSize: 22f);
+            FestivalBeastUiArt.Button("TopRefreshBtn", frame, 1562f, 90f, 128f, 52f,
+                "刷新", _onRefresh, enabled: vm.ShowRefreshButton, primary: false, fontSize: 22f);
 
             // 左侧：春禧兽展示台与立绘
             FestivalBeastUiArt.SimpleImage("PetPedestal", frame, 64f, 182f, 500f, 560f, "pet_display", new Color(0.92f, 0.89f, 0.8f, 0.5f));

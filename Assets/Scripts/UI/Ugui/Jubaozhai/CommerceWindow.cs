@@ -70,19 +70,29 @@ namespace MmorpgClient.UI.Ugui.Jubaozhai
             _root.gameObject.AddComponent<Image>().color = new Color(.025f, .10f, .08f, .9f);
             _root.gameObject.AddComponent<GameplayInputBlocker>();
             _frame = QdaoUguiFactory.CreateRect("CommerceFrame", _root, 180, 60, 2200, 960);
-            GameplayUiArt.Art(_frame, "main_frame", 0, 0, 2200, 960);
-            GameplayUiArt.Text(_frame, "万象阁 · 全球交易", 36, 16, 1100, 60, 36);
-            GameplayUiArt.Button(_frame, "关闭", 1990, 20, 160, 58, Hide);
+            var shell = QdaoWindowShellV3.MountCenteredOnFrame(
+                _frame, 2200f, 960f, QdaoWindowShellKind.CoreWide, 1044f,
+                "万象阁 · 全球交易", Hide,
+                shellObjectName: "CommerceShellV3",
+                titleObjectName: "CommerceTitle",
+                closeButtonName: "CommerceClose",
+                titleFontMax: 36f, titleFontMin: 22f);
+            if (!shell.Mounted)
+            {
+                GameplayUiArt.Art(_frame, "main_frame", 0, 0, 2200, 960);
+                GameplayUiArt.Text(_frame, "万象阁 · 全球交易", 36, 16, 1100, 60, 36);
+                GameplayUiArt.Button(_frame, "关闭", 1990, 20, 160, 58, Hide);
+            }
             string[] tabs = { "官方商城", "寄售", "竞拍", "材料市场", "我的订单", "上架与交易", "珍宝阁(RMB)" };
             for (int i = 0; i < tabs.Length; i++)
             {
                 int tab = i;
-                GameplayUiArt.Button(_frame, tabs[i], 36 + i * 304, 94, 294, 60, () => SelectTab(tab), fontSize: 25);
+                GameplayUiArt.Button(_frame, tabs[i], 80f + i * 292f, 114f, 282f, 54f, () => SelectTab(tab), fontSize: 24f);
             }
-            _body = QdaoUguiFactory.CreateRect("CommerceBody", _frame, 36, 174, 2120, 660);
-            _status = GameplayUiArt.Text(_frame, "", 36, 847, 1640, 72, 25);
+            _body = QdaoUguiFactory.CreateRect("CommerceBody", _frame, 80f, 176f, 2040f, 654f);
+            _status = GameplayUiArt.Text(_frame, "", 216f, 842f, 1444f, 64f, 24f);
             _status.richText = false;
-            GameplayUiArt.Button(_frame, "恢复待确认请求", 1690, 844, 450, 64, () => _client?.RetryPending(), fontSize: 26);
+            GameplayUiArt.Button(_frame, "恢复待确认请求", 1676f, 842f, 440f, 58f, () => _client?.RetryPending(), fontSize: 25f);
             _root.gameObject.SetActive(false);
         }
 

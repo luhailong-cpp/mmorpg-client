@@ -3,22 +3,29 @@ using MmorpgClient.Game.CoreLoop;
 using MmorpgClient.UI.Ugui.Gameplay;
 using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
 
 namespace MmorpgClient.UI.Ugui.CoreLoop
 {
     /// <summary>
-    /// 主城总览 HUD（对齐 01-main-city-hub.png 留空中部构图）：
-    /// 左上三项权威进度（避开顶部定位与右上导航/胶囊）、右侧四项紧凑入口条、右下四个非数值预览位；
-    /// 屏幕中央完全透明留空不挡主角与大世界，且支持一键收起/展开。
+    /// 《五行奇谈 · 玩法总览》精装宣纸模态大窗（默认隐藏，点击主城右列「五行玩法」或左下轻进度胶囊打开）：
+    /// 采用与主城 HUD 同源的 WorldHudV3/core_hub_shell（1493×985 原生 1:1 空底壳，零拉伸），
+    /// 完整保留 3 项权威进度、5 大核心玩法入口、五行阵法/道友切磋坊及 4 项零战力预览，
+    /// 不再常驻铺满主城屏幕，彻底消除大世界 UI 重叠与信息过载。
     /// </summary>
     public sealed class CoreMainCityHubPanel : MonoBehaviour
     {
+        private const string V3Art = "UI/Ugui/WorldHudV3/";
+        private const float ShellWidth = 1493f;
+        private const float ShellHeight = 985f;
+        private const float ShellOffsetX = (2560f - ShellWidth) * 0.5f; // 533.5
+        private const float ShellOffsetY = (1080f - ShellHeight) * 0.5f; // 47.5
+
         private CoreGameplayUiRoot _root;
         private CoreGameplayLoopClient _core;
         private GameClient _game;
         private bool _afkStateKnown;
         private bool _afkActive;
-        private bool _collapsed;
 
         public bool IsVisible => gameObject.activeSelf;
 
@@ -31,7 +38,13 @@ namespace MmorpgClient.UI.Ugui.CoreLoop
             Hide();
         }
 
-        public void Show() { if (IsVisible) return; gameObject.SetActive(true); Refresh(); }
+        public void Show()
+        {
+            if (IsVisible) return;
+            gameObject.SetActive(true);
+            Refresh();
+        }
+
         public void Hide() => gameObject.SetActive(false);
 
         public void Tick()
@@ -40,13 +53,16 @@ namespace MmorpgClient.UI.Ugui.CoreLoop
             bool known = client != null && client.Ready && client.Info != null;
             bool active = known && client.Active;
             if (known == _afkStateKnown && active == _afkActive) return;
-            Refresh();
+            _afkStateKnown = known;
+            _afkActive = active;
+            if (IsVisible) Refresh();
         }
 
         public void Refresh()
         {
             if (_root == null || _core == null) return;
             CoreLoopUiArt.Clear(transform);
+
             var afkClient = AfkPassUiRoot.Instance?.Client;
             _afkStateKnown = afkClient != null && afkClient.Ready && afkClient.Info != null;
             _afkActive = _afkStateKnown && afkClient.Active;
@@ -58,6 +74,7 @@ namespace MmorpgClient.UI.Ugui.CoreLoop
                 : 0u;
             uint unlockedLoadoutSlots = System.Math.Max(afkLoadoutSlots, equipLoadoutSlots);
             bool stage2Tradable = afkClient?.Info?.Stage2TradableEnabled == true || _afkActive;
+
             var view = _core.BuildMainCityHub(hasAfkPass: _afkActive, unlockedLoadoutSlots: unlockedLoadoutSlots);
             bool materialReady = _game?.Features?.EquipmentMaterialReward != null;
             var rankedProfile = _game?.Ranked?.Profile;
@@ -65,134 +82,234 @@ namespace MmorpgClient.UI.Ugui.CoreLoop
             var journalState = _game?.TrialJournal?.Snapshot;
             bool seasonJournalReady = seasonState?.Available == true && journalState?.Available == true;
 
-            // 顶部铭牌与收起键：落在 y=138..188（避开 WorldHudLayout.Location y=32..128 与右上导航 x>=1420）
-            CoreLoopUiArt.Image("HubBrandPlate", transform, 40, 138, 360, 48,
-                null, new Color(0.11f, 0.34f, 0.27f, 0.94f));
-            CoreLoopUiArt.Image("HubBrandIcon", transform, 48, 142, 40, 40, "badge", Color.clear);
-            CoreLoopUiArt.Text("HubBrandTitle", transform, 94, 142, 294, 40,
-                "五行奇谈 · 主城总览", 24, CoreLoopUiArt.Ivory, true);
-            CoreLoopUiArt.Button("HubCollapseToggle", transform, 412, 138, 118, 48,
-                _collapsed ? "展开" : "收起", () => { _collapsed = !_collapsed; Refresh(); },
-                true, false, 20);
-
-            // 角色等级、经验条与一键加点入口（落在 x=544..1140, y=138..186，避开顶栏与右上导航）
-            var expSnap = PlayerProgressionModels.BuildExpSnapshot(_game?.Attributes?.Panel);
-            if (expSnap != null)
+            // ── 1. 同源 1:1 精装无字宣纸空底壳（1493×985 原比例居中，零拉伸）─────
+            var shellRoot = QdaoUguiFactory.CreateRect("CoreHubShellRoot", transform,
+                ShellOffsetX, ShellOffsetY, ShellWidth, ShellHeight);
+            var shellSprite = Resources.Load<Sprite>(V3Art + "core_hub_shell");
+            if (shellSprite != null)
             {
-                bool hasPoints = expSnap.UnallocatedPoints > 0u;
-                float stripW = hasPoints ? 596f : 446f;
-                CoreLoopUiArt.Image("HubExpPlate", transform, 544, 138, stripW, 48,
-                    "hud-strip", new Color(.94f, .92f, .85f, .95f));
-                var expLbl = CoreLoopUiArt.Text("HubExpText", transform, 560, 141, 414, 24,
-                    $"Lv.{expSnap.Level} · {expSnap.CompactExpText}", 19, CoreLoopUiArt.DeepJade,
-                    true, false, TextAlignmentOptions.MidlineLeft);
-                expLbl.enableAutoSizing = true; expLbl.fontSizeMin = 13f; expLbl.fontSizeMax = 19f;
-                CoreLoopUiArt.Image("HubExpTrack", transform, 560, 170, 414, 7,
-                    null, new Color(.76f, .80f, .70f, .92f));
-                float expW = 414f * Mathf.Clamp01((float)expSnap.ProgressRatio);
-                if (expW > 0f)
-                    CoreLoopUiArt.Image("HubExpFill", transform, 560, 170, expW, 7,
-                        null, CoreLoopUiArt.Jade);
-                if (hasPoints)
-                    CoreLoopUiArt.Button("HubExpAllocBtn", transform, 988, 143, 138, 38,
-                        $"可加点 +{expSnap.UnallocatedPoints}", _root.OpenAttributeAllocation,
-                        true, true, 16);
+                var shellImg = QdaoUguiFactory.CreateImage("CoreHubShellBg", shellRoot,
+                    0f, 0f, ShellWidth, ShellHeight, shellSprite, raycastTarget: true);
+                shellImg.preserveAspect = true;
+            }
+            else
+            {
+                CoreLoopUiArt.Frame(transform, "五行奇谈 · 玩法总览", _root.CloseCurrent);
             }
 
-            if (_collapsed) return;
+            // 顶部居中翡翠玉匾标题（精确落在 core_hub_shell 绿玉匾内区 x=518..993, y=57..126）
+            var titleText = CoreLoopUiArt.Text("CoreHubTitle", shellRoot,
+                518f, 57f, 476f, 68f, "五行奇谈 · 玩法总览", 36f, CoreLoopUiArt.Ivory,
+                bold: true, wrap: false, alignment: TextAlignmentOptions.Center);
+            titleText.enableAutoSizing = true;
+            titleText.fontSizeMin = 24f;
+            titleText.fontSizeMax = 36f;
 
-            // 左上三项权威进度（x=40..1360, y=194..312；留空中央与右侧）
-            for (int i = 0; i < 3; ++i)
-                CoreLoopUiArt.Image("ProgressStrip" + i, transform, 40 + i * 444, 194, 430, 118,
-                    "hud-strip", new Color(.94f, .92f, .85f, .95f));
-            DrawProgress("Materials", 56,
+            // 右上朱砂圆扣关闭钮（精确对准 core_hub_shell 圆心 1392.5, 89.0，半径 40）
+            var closeBtn = QdaoUguiFactory.CreateHitButton("CoreHubClose", shellRoot, 1353f, 48f, 80f, 82f);
+            closeBtn.onClick.AddListener(_root.CloseCurrent);
+            var closeGlyph = CoreLoopUiArt.Text("CoreHubCloseGlyph", closeBtn.transform,
+                0f, 0f, 80f, 82f, "✕", 36f, CoreLoopUiArt.Ivory, true, false, TextAlignmentOptions.Center);
+            closeGlyph.raycastTarget = false;
+
+            // ── 2. 顶层：权威进度三联卡（x=188..1318, y=166..278，宽 1130）────────
+            var cardSprite = Resources.Load<Sprite>(V3Art + "action_card");
+            DrawProgressCard(shellRoot, cardSprite, "Materials", 188f, 166f, 364f, 112f,
                 materialReady ? view.MaterialProgressLabel : "材料奖励进度",
-                materialReady ? view.MaterialProgressValue : "同步中");
-            DrawProgress("FormalPvp", 500, view.FormalPvpLabel,
-                rankedProfile == null ? "同步中" : rankedProfile.CurrentProgress == null
-                    ? "暂无赛季进度" : view.FormalPvpValue);
-            DrawProgress("SeasonJournal", 944, view.SeasonAndJournalLabel,
+                materialReady ? view.MaterialProgressValue : "同步中",
+                view.ClaimableMaterialUnits > 0 ? "去领取" : null,
+                view.ClaimableMaterialUnits > 0 ? _root.OpenMaterialClaim : null,
+                null);
+
+            DrawProgressCard(shellRoot, cardSprite, "FormalPvp", 571f, 166f, 364f, 112f,
+                view.FormalPvpLabel,
+                rankedProfile == null ? "同步中"
+                    : rankedProfile.CurrentProgress == null ? "暂无赛季进度" : view.FormalPvpValue,
+                "去会武", _root.OpenFormalPvp, null);
+
+            DrawProgressCard(shellRoot, cardSprite, "SeasonJournal", 954f, 166f, 364f, 112f,
+                view.SeasonAndJournalLabel,
                 seasonJournalReady ? view.SeasonAndJournalValue
-                    : seasonState == null || journalState == null ? "同步中" : "资料暂不可用");
-            if (view.ClaimableMaterialUnits > 0)
-                CoreLoopUiArt.Button("ClaimMaterials", transform, 314, 266, 144, 38,
-                    "去领取", _root.OpenMaterialClaim, true, false, 18);
-            SeasonV1UiArt.CreateFixedIcon(transform, "SeasonSealHubIcon", 1152f, 265f, 40f, 40f,
-                SeasonV1UiArt.LoadHudSealIcon(), Color.clear);
-            CoreLoopUiArt.Button("SeasonJournalOpen", transform, 1196, 266, 160, 38,
-                "查看赛季印", _root.OpenSeasonSeal, true, false, 18);
+                    : seasonState == null || journalState == null ? "同步中" : "资料暂不可用",
+                "赛季印", _root.OpenSeasonSeal,
+                SeasonV1UiArt.LoadHudSealIcon());
 
-            // 右侧四项紧凑核心入口（x=2168..2528, y=210..636；位于 WorldSideHud 1704..2144 右侧，中部完全透空）
-            DrawEntry("BossTrial", 210, "首领试炼", "1–5 人 · 看懂机制再出手", "icon_hub_boss", _root.OpenBossTrials);
-            DrawEntry("FormalPvp", 318, "人宠会武", "本人真实养成 · 正式排位", "icon_hub_pvp", _root.OpenFormalPvp);
-            DrawEntry("SeasonRotation", 426, "首季轮换", "免费人宠 · 轻松换玩法", "icon_hub_rotation", _root.OpenRotations);
-            DrawEntry("EquipmentPets", 534, "装备／灵宠", "养成与配装 · 随时继续", "icon_hub_equip_pet", _root.OpenEquipment);
-            CoreLoopUiArt.Button("OpenPets", transform, 2434, 588, 82, 34,
-                "灵宠", _root.OpenPets, true, false, 18);
-            DrawEntry("WuxingTower", 642, "五行幻境", "六关奇策肉鸽 · 随时续打", "icon_hub_rotation", _root.OpenWuxingTower);
-            CoreLoopUiArt.Button("OpenWuxingFormations", transform, 2178, 744, 170, 38,
-                "五行阵法", _root.OpenWuxingFormations, true, false, 18);
-            CoreLoopUiArt.Button("OpenCustomDuelWide", transform, 2358, 744, 170, 38,
-                "道友切磋坊", () => _root.OpenCustomDuel(), true, false, 18);
+            // ── 3. 中区：核心玩法 2×3 对称网格（x=188..1318, y=296..666）──────────
+            DrawFeatureCard(shellRoot, cardSprite, "BossTrial", 188f, 296f, 554f, 114f,
+                "首领试炼", "1–5 人 · 看懂机制再出手", "icon_hub_boss",
+                "进入", _root.OpenBossTrials);
+            DrawFeatureCard(shellRoot, cardSprite, "FormalPvpEntry", 764f, 296f, 554f, 114f,
+                "人宠会武", "本人真实养成 · 正式排位", "icon_hub_pvp",
+                "进入", _root.OpenFormalPvp);
 
-            // 右下四个低打扰零卖数值预留位（x=1100..2528, y=884..1038；位于 WorldSideHud 底边 848 之下）
-            CoreLoopUiArt.Badge(transform, "SpendHeaderBadge", 2216, 836, 312,
+            DrawFeatureCard(shellRoot, cardSprite, "SeasonRotation", 188f, 424f, 554f, 114f,
+                "首季轮换", "免费人宠 · 轻松换玩法", "icon_hub_rotation",
+                "进入", _root.OpenRotations);
+            DrawFeatureCard(shellRoot, cardSprite, "EquipmentPets", 764f, 424f, 554f, 114f,
+                "装备／灵宠", "养成与配装 · 随时继续", "icon_hub_equip_pet",
+                "装备", _root.OpenEquipment, "灵宠", _root.OpenPets);
+
+            DrawFeatureCard(shellRoot, cardSprite, "WuxingTower", 188f, 552f, 554f, 114f,
+                "五行幻境", "六关奇策肉鸽 · 随时续打", "icon_hub_rotation",
+                "进入", _root.OpenWuxingTower,
+                customIcon: WuxingExpansionsUiArt.LoadRealmEntryIcon() ?? WuxingExpansionsUiArt.LoadFormationCompassBg());
+            DrawFeatureCard(shellRoot, cardSprite, "WuxingFormationsAndDuel", 764f, 552f, 554f, 114f,
+                "阵法与切磋", "五行阵法研习 · 道友随时约战", "icon_hub_pvp",
+                "阵法", _root.OpenWuxingFormations, "切磋坊", () => _root.OpenCustomDuel(),
+                customIcon: WuxingExpansionsUiArt.LoadFormationCompassBg() ?? Resources.Load<Sprite>(V3Art + "icon_core_hub"));
+
+            // ── 4. 底层：零战力外观与便利直达（x=226..1318，避开左下玉兔花灯，零蹭边）──
+            CoreLoopUiArt.Text("SpendSectionHeader", shellRoot, 228f, 684f, 660f, 34f,
+                "外观与省心便利（全部零战力售卖）", 21f, CoreLoopUiArt.DeepJade, true);
+            CoreLoopUiArt.Badge(shellRoot, "SpendHeaderBadge", 1006f, 680f, 312f,
                 "首测预览 · 未开直充", CoreLoopUiArt.Warning);
+
             var slots = view.SmallSpendSlots;
             if (slots == null) return;
             for (int i = 0; i < slots.Count && i < 4; ++i)
             {
                 var slot = slots[i];
                 if (slot == null) continue;
-                float x = 1100 + i * 360;
-                CoreLoopUiArt.Card(transform, "SpendSlot" + i, x, 884, 348, 152);
-                CoreLoopUiArt.Text("SpendTitle" + i, transform, x + 16, 894, 316, 34,
-                    slot.Title, 22, CoreLoopUiArt.Ink, true);
+                float x = 226f + i * 276f;
+                CreateV3PaperCard(shellRoot, cardSprite, "SpendSlot" + i, x, 728f, 264f, 156f);
+                var sTitle = CoreLoopUiArt.Text("SpendTitle" + i, shellRoot, x + 18f, 738f, 228f, 30f,
+                    slot.Title, 18f, CoreLoopUiArt.Ink, true);
+                sTitle.enableAutoSizing = true;
+                sTitle.fontSizeMin = 14f;
+                sTitle.fontSizeMax = 18f;
+
                 string subtitle = slot.SlotKey == "convenience_loadouts"
                     ? (_afkStateKnown
                         ? (_afkActive
-                            ? $"托管生效 · 共享流派 {unlockedLoadoutSlots}/7 套 · 阶段二胜局{(stage2Tradable ? "可交易" : "绑定")}"
-                            : $"离线托管 + 共享流派 +2 套（当前 {unlockedLoadoutSlots}/7 套）+ 阶段二可交易")
-                        : "轻享卡状态待同步 · 装备/战法/加点共享 7 套流派 + 阶段二可交易")
+                            ? $"托管生效 · 共享流派 {unlockedLoadoutSlots}/7 套 · 阶段二{(stage2Tradable ? "可交易" : "绑定")}"
+                            : $"离线托管 + 流派 +2 套（{unlockedLoadoutSlots}/7 套）+ 阶段二可交易")
+                        : "轻享卡状态同步中 · 共享 7 套流派")
                     : slot.Subtitle;
-                CoreLoopUiArt.Text("SpendSubtitle" + i, transform, x + 16, 930, 316, 54,
-                    subtitle, 17, CoreLoopUiArt.Muted, false, true);
+                var sSub = CoreLoopUiArt.Text("SpendSubtitle" + i, shellRoot, x + 18f, 770f, 228f, 58f,
+                    subtitle, 15f, CoreLoopUiArt.Muted, false, true);
+                sSub.overflowMode = TextOverflowModes.Ellipsis;
+
                 var slotKey = slot.SlotKey;
-                CoreLoopUiArt.Button("SpendOpen" + i, transform, x + 216, 990, 118, 36,
-                    "查看", () => OpenSpend(slotKey), true, false, 18);
-                CoreLoopUiArt.Text("SpendZeroStat" + i, transform, x + 16, 994, 192, 28,
-                    slot.PaymentEnabled ? slot.StatusBadge : "零战力售卖", 16, CoreLoopUiArt.Warning, true);
+                CoreLoopUiArt.Text("SpendZeroStat" + i, shellRoot, x + 18f, 838f, 126f, 28f,
+                    slot.PaymentEnabled ? slot.StatusBadge : "零战力售卖", 14f, CoreLoopUiArt.Warning, true);
+                CreateV3SmallButton(shellRoot, "SpendOpen" + i, x + 154f, 834f, 92f, 36f,
+                    "查看", () => OpenSpend(slotKey), primary: false, fontSize: 16f);
             }
         }
 
-        private void DrawProgress(string key, float x, string label, string value)
+        private static void CreateV3PaperCard(UnityEngine.Transform parent, Sprite cardSprite, string name,
+            float x, float y, float width, float height)
         {
-            CoreLoopUiArt.Text(key + "Label", transform, x, 204, 398, 30,
-                label, 20, CoreLoopUiArt.Muted, true);
-            CoreLoopUiArt.Text(key + "Value", transform, x, 236, 398, 42,
-                value, 24, CoreLoopUiArt.DeepJade, true, true);
+            if (cardSprite != null)
+            {
+                var img = QdaoUguiFactory.CreateImage(name, parent, x, y, width, height, cardSprite, false);
+                img.type = Image.Type.Sliced;
+                img.color = Color.white;
+            }
+            else
+            {
+                CoreLoopUiArt.Card(parent, name, x, y, width, height);
+            }
         }
 
-        private void DrawEntry(string key, float y, string title, string subtitle, string iconKey, System.Action open)
+        private static Button CreateV3SmallButton(UnityEngine.Transform parent, string name,
+            float x, float y, float width, float height, string label, System.Action onClick,
+            bool primary, float fontSize)
         {
-            const float x = 2168f;
-            const float width = 360f;
-            const float height = 96f;
-            CoreLoopUiArt.Card(transform, key + "Card", x, y, width, height);
-            var icon = key == "WuxingTower"
-                ? (WuxingExpansionsUiArt.LoadRealmEntryIcon() ?? WuxingExpansionsUiArt.LoadFormationCompassBg() ?? CoreLoopUiArt.LoadV2(iconKey))
-                : CoreLoopUiArt.LoadV2(iconKey);
+            var sprite = Resources.Load<Sprite>(primary ? V3Art + "pill_btn_jade" : V3Art + "side_collapse_btn");
+            if (sprite != null)
+            {
+                var btn = QdaoUguiFactory.CreateArtButton(name, parent, x, y, width, height, sprite, out var art);
+                art.type = sprite.border.sqrMagnitude > 0f ? Image.Type.Sliced : Image.Type.Simple;
+                art.color = Color.white;
+                if (onClick != null) btn.onClick.AddListener(() => onClick());
+                var txt = CoreLoopUiArt.Text(name + "Label", btn.transform, 8f, 0f, width - 16f, height,
+                    label, fontSize, primary ? CoreLoopUiArt.Ivory : CoreLoopUiArt.DeepJade,
+                    bold: true, wrap: false, alignment: TextAlignmentOptions.Center);
+                txt.enableAutoSizing = true;
+                txt.fontSizeMin = 13f;
+                txt.fontSizeMax = fontSize;
+                return btn;
+            }
+            return CoreLoopUiArt.Button(name, parent, x, y, width, height, label, onClick, true, primary, fontSize);
+        }
+
+        private static void DrawProgressCard(UnityEngine.Transform parent, Sprite cardSprite, string key,
+            float x, float y, float width, float height, string label, string value,
+            string actionLabel, System.Action action, Sprite trailingIcon)
+        {
+            CreateV3PaperCard(parent, cardSprite, key + "Card", x, y, width, height);
+            var lbl = CoreLoopUiArt.Text(key + "Label", parent, x + 24f, y + 14f, width - 48f, 28f,
+                label, 18f, CoreLoopUiArt.Muted, true);
+            lbl.enableAutoSizing = true;
+            lbl.fontSizeMin = 14f;
+            lbl.fontSizeMax = 18f;
+
+            float valueWidth = string.IsNullOrEmpty(actionLabel) ? width - 48f : width - 152f;
+            var val = CoreLoopUiArt.Text(key + "Value", parent, x + 24f, y + 48f, valueWidth, 46f,
+                value, 22f, CoreLoopUiArt.DeepJade, true, true);
+            val.enableAutoSizing = true;
+            val.fontSizeMin = 15f;
+            val.fontSizeMax = 22f;
+
+            if (trailingIcon != null)
+            {
+                var icon = QdaoUguiFactory.CreateImage(key + "Icon", parent, x + width - 150f, y + 54f, 34f, 34f,
+                    trailingIcon, false);
+                icon.preserveAspect = true;
+            }
+            if (!string.IsNullOrEmpty(actionLabel) && action != null)
+            {
+                CreateV3SmallButton(parent, key + "Action", x + width - 112f, y + 54f, 96f, 38f,
+                    actionLabel, action, primary: true, fontSize: 17f);
+            }
+        }
+
+        private static void DrawFeatureCard(UnityEngine.Transform parent, Sprite cardSprite, string key,
+            float x, float y, float width, float height, string title, string subtitle, string iconKey,
+            string primaryLabel, System.Action primaryAction,
+            string secondaryLabel = null, System.Action secondaryAction = null,
+            Sprite customIcon = null)
+        {
+            CreateV3PaperCard(parent, cardSprite, key + "Card", x, y, width, height);
+            var icon = customIcon ?? CoreLoopUiArt.LoadV2(iconKey);
             if (icon != null)
-                SeasonV1UiArt.CreateFixedIcon(transform, key + "Icon", x + 15, y + 20, 56, 56, icon, Color.clear);
+            {
+                var iconImg = QdaoUguiFactory.CreateImage(key + "Icon", parent, x + 18f, y + 23f, 68f, 68f, icon, false);
+                iconImg.preserveAspect = true;
+            }
             else
-                CoreLoopUiArt.Image(key + "Icon", transform, x + 14, y + 18, 58, 58,
+            {
+                CoreLoopUiArt.Image(key + "Icon", parent, x + 18f, y + 23f, 68f, 68f,
                     "badge", new Color(.82f, .9f, .82f, .8f));
-            CoreLoopUiArt.Text(key + "Title", transform, x + 82, y + 12, 184, 38,
-                title, 26, CoreLoopUiArt.DeepJade, true);
-            CoreLoopUiArt.Text(key + "Summary", transform, x + 82, y + 50, 184, 36,
-                subtitle, 16, CoreLoopUiArt.Muted, false, true);
-            CoreLoopUiArt.Button(key + "Open", transform, x + 266, y + 12, 82, 38,
-                "进入", open, true, true, 20);
+            }
+
+            bool hasSecondary = !string.IsNullOrEmpty(secondaryLabel) && secondaryAction != null;
+            float textWidth = hasSecondary ? width - 310f : width - 216f;
+            var titleLbl = CoreLoopUiArt.Text(key + "Title", parent, x + 98f, y + 18f, textWidth, 38f,
+                title, 26f, CoreLoopUiArt.DeepJade, true);
+            titleLbl.enableAutoSizing = true;
+            titleLbl.fontSizeMin = 20f;
+            titleLbl.fontSizeMax = 26f;
+
+            var sumLbl = CoreLoopUiArt.Text(key + "Summary", parent, x + 98f, y + 60f, textWidth, 38f,
+                subtitle, 17f, CoreLoopUiArt.Muted, false, true);
+            sumLbl.enableAutoSizing = true;
+            sumLbl.fontSizeMin = 13f;
+            sumLbl.fontSizeMax = 17f;
+
+            if (hasSecondary)
+            {
+                CreateV3SmallButton(parent, key + "Primary", x + width - 198f, y + 36f, 88f, 42f,
+                    primaryLabel, primaryAction, primary: true, fontSize: 18f);
+                CreateV3SmallButton(parent, key + "Secondary", x + width - 102f, y + 36f, 88f, 42f,
+                    secondaryLabel, secondaryAction, primary: false, fontSize: 18f);
+            }
+            else
+            {
+                CreateV3SmallButton(parent, key + "Open", x + width - 114f, y + 36f, 96f, 42f,
+                    primaryLabel, primaryAction, primary: true, fontSize: 19f);
+            }
         }
 
         private void OpenSpend(string slotKey)
@@ -202,6 +319,7 @@ namespace MmorpgClient.UI.Ugui.CoreLoop
                 case "wardrobe": _root.OpenSpendPreview(slotKey); break;
                 case "season_journal": _root.OpenTrialJournal(); break;
                 case "convenience_loadouts":
+                    _root.CloseCurrent();
                     if (AfkPassUiRoot.Instance != null) AfkPassUiRoot.Instance.ShowPanel();
                     else _root.OpenSpendPreview(slotKey);
                     break;

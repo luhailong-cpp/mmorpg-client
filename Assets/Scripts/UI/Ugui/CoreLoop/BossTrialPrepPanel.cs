@@ -219,18 +219,18 @@ namespace MmorpgClient.UI.Ugui.CoreLoop
                 : !teamReady ? "当前队伍信息待同步"
                 : hasTeam ? $"当前队伍 {partySize}/{team.Snapshot.Capacity} 人 · 无需凑满 5 人 · {(team.IsLeader ? "你是队长" : "请队长发起")}"
                 : "当前单人 · 可直接入场";
-            var tradableIcon = QdaoUguiFactory.CreateImage("RewardTradableBadge", transform, 295, 844, 40, 40,
+            var tradableIcon = QdaoUguiFactory.CreateImage("RewardTradableBadge", transform, 366, 844, 40, 40,
                 SeasonEconomyUiArt.LoadIcon("badge_tradable_tag"), false);
             tradableIcon.preserveAspect = true;
             tradableIcon.gameObject.SetActive(tradableIcon.sprite != null);
-            CoreLoopUiArt.Text("RewardRule", transform, tradableIcon.sprite != null ? 344 : 295, 840, 1360, 42,
+            CoreLoopUiArt.Text("RewardRule", transform, tradableIcon.sprite != null ? 414 : 366, 840, 1296, 42,
                 selectedCard.IsHardOnly
                     ? "双卫同阵（仅困难）：与困难单卫共享 15 份材料上限，额外解锁试炼志「破阵双绝」徽章。"
                     : _selectedHard
                         ? "困难胜局：基础 10 + 困难绑定加量 5（含至多 1 份可交易）；全队成员均须已解锁困难。"
                         : "普通胜局：基础材料奖励，含至多 1 份可交易。", 22, CoreLoopUiArt.Muted);
             PreBattleLoadoutQuickBar.RenderForFeatures(
-                transform, "BossTrialLoadoutQuickBar", 286f, 890f, 1422f, 62f,
+                transform, "BossTrialLoadoutQuickBar", 366f, 890f, 1342f, 62f,
                 _game?.Features, _game?.Battle?.Phase ?? BattlePhase.None, _root.ShowToast);
             CoreLoopUiArt.Button("EnterTrial", transform, 1740, 834, 420, 80,
                 enterLabel, () => _core.EnterBossTrial(selectedDungeon), canLead, true, 28, "btn_primary_gold");

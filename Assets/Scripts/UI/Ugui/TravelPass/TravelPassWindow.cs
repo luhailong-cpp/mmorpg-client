@@ -29,17 +29,17 @@ namespace MmorpgClient.UI.Ugui.TravelPass
 
         private const float FrameWidth = 1860f;
         private const float FrameHeight = 960f;
-        private const float BannerY = 144f;
-        private const float BannerHeight = 148f;
+        private const float BannerY = 152f;
+        private const float BannerHeight = 144f;
         private const float ProgressTrackX = 20f;
-        private const float ProgressTrackY = 105f;
+        private const float ProgressTrackY = 102f;
         private const float ProgressTrackWidth = 1128f;
         private const float ProgressFillMaxWidth = 1124f;
         private const float ProgressFillMinWidth = 24f;
         private const float ContentX = 56f;
-        private const float ContentY = 310f;
+        private const float ContentY = 306f;
         private const float ContentWidth = FrameWidth - 112f;
-        private const float ContentHeight = 584f;
+        private const float ContentHeight = 568f;
         private const float RowMarginX = 22f;
         private const float RowWidth = ContentWidth - RowMarginX * 2f; // 1704px，与 tier_row_*.png 像素对齐
         private const float RowColFreeX = 328f;                         // tier_row_*.png 左侧竖线位置
@@ -82,36 +82,52 @@ namespace MmorpgClient.UI.Ugui.TravelPass
             _root.gameObject.AddComponent<GameplayInputBlocker>();
 
             _frame = QdaoUguiFactory.CreateCenteredRect("TravelPassFrame", _root, FrameWidth, FrameHeight);
-            CreateSkinOrFallbackArt(_frame, "TravelPassFrameBg", "window_frame", "main_frame", 0f, 0f, FrameWidth, FrameHeight);
+            var shell = QdaoWindowShellV3.MountCenteredOnFrame(
+                _frame, FrameWidth, FrameHeight, QdaoWindowShellKind.ShopTreasure, 1044f,
+                "青云游历手记", Hide,
+                shellObjectName: "TravelPassFrameBg",
+                titleObjectName: "TravelPassTitleText",
+                closeButtonName: CloseButtonName,
+                titleFontMax: 36f, titleFontMin: 20f,
+                verticalOffset: -8f);
+            if (shell.Mounted)
+            {
+                _titleText = shell.TitleText;
+            }
+            else
+            {
+                CreateSkinOrFallbackArt(_frame, "TravelPassFrameBg", "window_frame", "main_frame", 0f, 0f, FrameWidth, FrameHeight);
+                bool hasDedicatedTitlePlate = LoadOptionalSkin("title_plate") != null;
+                var plaque = CreateSkinOrFallbackArt(_frame, "TravelPassTitlePlaque", "title_plate", "title_plate", 90f, 20f, 520f, 110f);
+                _titleText = Text(plaque.transform, "青云游历手记",
+                    hasDedicatedTitlePlate ? 86f : 76f,
+                    hasDedicatedTitlePlate ? 28f : 14f,
+                    hasDedicatedTitlePlate ? 348f : 368f,
+                    hasDedicatedTitlePlate ? 58f : 68f,
+                    32f,
+                    hasDedicatedTitlePlate ? Ink : Cream,
+                    alignment: TextAlignmentOptions.Center);
+                _titleText.fontStyle = FontStyles.Bold;
+                _titleText.raycastTarget = false;
+                var fallbackClose = Button(_frame, "关闭", 1692f, 42f, 110f, 66f, Hide, fontSize: 25f);
+                fallbackClose.name = CloseButtonName;
+            }
 
-            bool hasDedicatedTitlePlate = LoadOptionalSkin("title_plate") != null;
-            var plaque = CreateSkinOrFallbackArt(_frame, "TravelPassTitlePlaque", "title_plate", "title_plate", 90f, 20f, 520f, 110f);
-            // 重绘 title_plate 为浅宣纸心+顶部太极徽记匾额，须用深墨绿字并收束在太极徽记下方宣纸带内
-            _titleText = Text(plaque.transform, "青云游历手记",
-                hasDedicatedTitlePlate ? 86f : 76f,
-                hasDedicatedTitlePlate ? 28f : 14f,
-                hasDedicatedTitlePlate ? 348f : 368f,
-                hasDedicatedTitlePlate ? 58f : 68f,
-                32f,
-                hasDedicatedTitlePlate ? Ink : Cream,
-                alignment: TextAlignmentOptions.Center);
-            _titleText.fontStyle = FontStyles.Bold;
-            _titleText.raycastTarget = false;
-
-            // 双余额独立展示：严禁把绑定灵石混算成可解锁额度
-            _diamondText = Text(_frame, "灵石：0", 640f, 32f, 360f, 38f, 28f, Ink);
+            // 双余额独立展示：严禁把绑定灵石混算成可解锁额度；排在居中翠玉匾下方宣纸顶栏
+            _diamondText = Text(_frame, "灵石：0", 56f, 100f, 300f, 40f, 26f, Ink);
             _diamondText.name = "TravelPassDiamondBalance";
+            _diamondText.fontStyle = FontStyles.Bold;
             _diamondText.raycastTarget = false;
 
-            _bindDiamondText = Text(_frame, "绑定灵石：0（仅活动赠送，不抵扣典藏解锁）", 640f, 74f, 680f, 32f, 21f, Muted);
+            _bindDiamondText = Text(_frame, "绑定灵石：0（仅活动赠送，不抵扣典藏解锁）", 368f, 104f, 780f, 34f, 20f, Muted);
             _bindDiamondText.name = "TravelPassBindDiamondBalance";
+            _bindDiamondText.enableAutoSizing = true;
+            _bindDiamondText.fontSizeMin = 15f;
+            _bindDiamondText.fontSizeMax = 20f;
             _bindDiamondText.raycastTarget = false;
 
-            var refreshBtn = Button(_frame, "刷新", 1558f, 42f, 120f, 66f, () => _client?.RequestState(force: true), fontSize: 25f);
+            var refreshBtn = Button(_frame, "刷新", 1676f, 96f, 128f, 48f, () => _client?.RequestState(force: true), fontSize: 24f);
             refreshBtn.name = RefreshButtonName;
-
-            var closeBtn = Button(_frame, "关闭", 1692f, 42f, 110f, 66f, Hide, fontSize: 25f);
-            closeBtn.name = CloseButtonName;
 
             // 承诺条与游历进度条（严格对齐 travel_pass_banner.png 左右分栏线 x=1150）
             var bannerBg = QdaoUguiFactory.CreateImage("TravelPassBanner", _frame, ContentX, BannerY, ContentWidth, BannerHeight,
@@ -159,15 +175,17 @@ namespace MmorpgClient.UI.Ugui.TravelPass
             fillImg.gameObject.SetActive(false);
             _progressFill = fillImg.rectTransform;
 
-            _claimAllButton = Button(bannerBg.transform, "一键领取", 1188f, 41f, 240f, 66f,
-                HandleClaimAllClicked, primary: false, fontSize: 25f);
+            _claimAllButton = Button(bannerBg.transform, "一键领取", 1172f, 41f, 232f, 66f,
+                HandleClaimAllClicked, primary: false, fontSize: 24f);
             _claimAllButton.name = ClaimAllButtonName;
             _claimAllLabel = _claimAllButton.GetComponentInChildren<TMP_Text>(true);
+            if (_claimAllLabel != null) { _claimAllLabel.enableAutoSizing = true; _claimAllLabel.fontSizeMin = 15f; _claimAllLabel.fontSizeMax = 24f; }
 
-            _unlockButton = Button(bannerBg.transform, "解锁典藏 (180灵石)", 1444f, 41f, 224f, 66f,
-                OpenUnlockConfirmModal, primary: true, fontSize: 23f);
+            _unlockButton = Button(bannerBg.transform, "解锁典藏 (180灵石)", 1416f, 41f, 248f, 66f,
+                OpenUnlockConfirmModal, primary: true, fontSize: 21f);
             _unlockButton.name = UnlockButtonName;
             _unlockLabel = _unlockButton.GetComponentInChildren<TMP_Text>(true);
+            if (_unlockLabel != null) { _unlockLabel.enableAutoSizing = true; _unlockLabel.fontSizeMin = 14f; _unlockLabel.fontSizeMax = 21f; }
 
             _giftButton = Button(bannerBg.transform, "赠礼", 1676f, 41f, 64f, 66f,
                 HandleGiftTravelPassClicked, primary: false, fontSize: 18f);
@@ -191,7 +209,7 @@ namespace MmorpgClient.UI.Ugui.TravelPass
             _contentHost = QdaoUguiFactory.CreateRect("TravelPassContentHost", _frame,
                 ContentX + RowMarginX, ContentY + 18f, RowWidth, ContentHeight - 36f);
 
-            _statusText = Text(_frame, "", 60f, 900f, 1740f, 40f, 22f, Muted);
+            _statusText = Text(_frame, "", 60f, 880f, 1740f, 36f, 22f, Muted);
             _statusText.name = "TravelPassStatus";
             _statusText.raycastTarget = false;
 
@@ -203,10 +221,24 @@ namespace MmorpgClient.UI.Ugui.TravelPass
             modalDim.raycastTarget = true;
 
             var modalFrame = QdaoUguiFactory.CreateCenteredRect("TravelPassConfirmFrame", _confirmOverlay, 980f, 560f);
-            Art(modalFrame, "main_frame", 0f, 0f, 980f, 560f);
-
-            _confirmTitle = Text(modalFrame, "解锁典藏游历手记", 56f, 34f, 868f, 52f, 36f, Ink, alignment: TextAlignmentOptions.Center);
-            _confirmTitle.raycastTarget = false;
+            var confirmShell = QdaoWindowShellV3.MountCenteredOnFrame(
+                modalFrame, 980f, 560f, QdaoWindowShellKind.CoreHub, 680f,
+                "解锁典藏游历手记", CloseConfirmModal,
+                shellObjectName: "TravelPassConfirmBg",
+                titleObjectName: "TravelPassConfirmTitle",
+                closeButtonName: "TravelPassConfirmClose",
+                titleFontMax: 30f, titleFontMin: 18f,
+                verticalOffset: -8f);
+            if (confirmShell.Mounted)
+            {
+                _confirmTitle = confirmShell.TitleText;
+            }
+            else
+            {
+                Art(modalFrame, "main_frame", 0f, 0f, 980f, 560f);
+                _confirmTitle = Text(modalFrame, "解锁典藏游历手记", 56f, 34f, 868f, 52f, 36f, Ink, alignment: TextAlignmentOptions.Center);
+                _confirmTitle.raycastTarget = false;
+            }
 
             _confirmBody = Text(modalFrame, "", 64f, 108f, 852f, 206f, 26f, Ink, wrap: true);
             _confirmBody.raycastTarget = false;

@@ -58,12 +58,23 @@ namespace MmorpgClient.UI.Ugui.CoreLoop
         internal static Image Image(string name, UnityEngine.Transform parent, float x, float y, float width, float height,
             string spriteKey, Color fallback, bool raycast = false)
         {
+            if (spriteKey == "hud-strip")
+            {
+                var paperStrip = QdaoWindowShellV3.LoadPaperCard();
+                if (paperStrip != null)
+                {
+                    var stripImg = QdaoUguiFactory.CreateImage(name, parent, x, y, width, height, paperStrip, raycast);
+                    stripImg.type = paperStrip.border.sqrMagnitude > 0f ? UnityEngine.UI.Image.Type.Sliced : UnityEngine.UI.Image.Type.Simple;
+                    stripImg.color = Color.white;
+                    return stripImg;
+                }
+            }
             var sprite = FittingSprite(spriteKey, width, height);
             bool sliced = false;
             if (sprite == null && (spriteKey == "card" || spriteKey == "hud-strip"))
             {
-                sprite = Load(spriteKey == "card" ? "wide-card" : "wide-strip");
-                sliced = sprite != null;
+                sprite = QdaoWindowShellV3.LoadPaperCard() ?? Load(spriteKey == "card" ? "wide-card" : "wide-strip");
+                sliced = sprite != null && sprite.border.sqrMagnitude > 0f;
             }
             var image = QdaoUguiFactory.CreateImage(name, parent, x, y, width, height,
                 sprite, raycast);
@@ -141,14 +152,22 @@ namespace MmorpgClient.UI.Ugui.CoreLoop
             {
                 var child = parent.GetChild(i).gameObject;
                 child.SetActive(false);
-                UnityEngine.Object.Destroy(child);
+                if (Application.isPlaying) UnityEngine.Object.Destroy(child);
+                else UnityEngine.Object.DestroyImmediate(child);
             }
         }
 
         internal static void Frame(UnityEngine.Transform parent, string title, Action close)
         {
             // CoreGameplayUiRoot 的窗口层已有整屏遮罩，面板只负责有形内容。
-            // 优先使用赛季专属拆分九宫格主框（1024×768，边距左/右 130、上 160、下 125）与独立太极标题牌（640×220，0.9 倍等比挂件）。
+            // 优先使用 1:1 宽幅精装宣纸母壳（core_wide_shell 2432×1044 等比居中，内置翠玉太极标题匾与右上朱砂关闭圆扣）。
+            var mounted = QdaoWindowShellV3.MountByHeight(
+                parent, QdaoWindowShellKind.CoreWide, 64f, 18f, 1044f,
+                title, close, shellObjectName: "Frame", titleObjectName: "Title", closeButtonName: "Close",
+                titleFontMax: 38f, titleFontMin: 20f, createCloseButton: true, raycastShell: true);
+            if (mounted.Mounted)
+                return;
+
             var seasonFrame = SeasonEconomyUiArt.LoadControl(SeasonEconomyUiArt.SeasonFrame9SliceControlKey);
             if (seasonFrame != null)
                 SeasonEconomyUiArt.CreateSlicedOrSimple(parent, "Frame", 180f, 58f, 2200f, 972f, seasonFrame, Ivory, raycast: true);

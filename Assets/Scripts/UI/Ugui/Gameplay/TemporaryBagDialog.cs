@@ -51,26 +51,37 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             _input = _root.gameObject.AddComponent<EquipWishDialogInput>();
             _input.CancelRequested = Close;
             var frame = QdaoUguiFactory.CreateCenteredRect("TemporaryBagPanel", _root, 1000, 780);
-            Art(frame, "main_frame", 0, 0, 1000, 780);
-            Art(frame, "title_plate", 260, -20, 480, 114);
-            Text(frame, "临时格", 300, -5, 400, 84, 42, Cream, alignment: TextAlignmentOptions.Center);
-            _occupancy = Text(frame, "", 70, 108, 860, 46, 32, Ink, alignment: TextAlignmentOptions.Center);
+            var shell = QdaoWindowShellV3.MountCenteredOnFrame(
+                frame, 1000f, 780f, QdaoWindowShellKind.CoreHub, 920f,
+                "临时格", Close,
+                shellObjectName: "TemporaryBagShellV3",
+                titleObjectName: "TemporaryBagTitle",
+                closeButtonName: "TemporaryClaspClose",
+                titleFontMax: 36f, titleFontMin: 22f);
+            if (!shell.Mounted)
+            {
+                Art(frame, "main_frame", 0, 0, 1000, 780);
+                Art(frame, "title_plate", 260, -20, 480, 114);
+                Text(frame, "临时格", 300, -5, 400, 84, 42, Cream, alignment: TextAlignmentOptions.Center);
+            }
+            _occupancy = Text(frame, "", 70, 96, 860, 46, 32, Ink, alignment: TextAlignmentOptions.Center);
             _occupancy.name = "TemporaryOccupancy";
-            _explanation = Text(frame, "", 70, 160, 860, 82, 24, Muted, true);
+            _explanation = Text(frame, "", 70, 148, 860, 80, 24, Muted, true);
             _explanation.name = "TemporaryExplanation";
-            _list = QdaoUguiFactory.CreateRect("TemporaryRows", frame, 70, 250, 860, RowsPerPage * RowHeight);
-            _previous = Button(frame, "上一页", 560, 546, 120, 50, () => { --_page; Redraw(); }, fontSize: 24);
+            QdaoWindowShellV3.CreatePaperCard(frame, "TemporaryRowsBg", 56f, 232f, 888f, RowsPerPage * RowHeight + 16f, new Color(0.96f, 0.93f, 0.85f, 0.94f));
+            _list = QdaoUguiFactory.CreateRect("TemporaryRows", frame, 70, 240, 860, RowsPerPage * RowHeight);
+            _previous = Button(frame, "上一页", 560, 538, 120, 50, () => { --_page; Redraw(); }, fontSize: 24);
             _previous.name = "TemporaryPreviousPage";
-            _pageText = Text(frame, "", 690, 546, 110, 50, 24, Muted, alignment: TextAlignmentOptions.Center);
-            _next = Button(frame, "下一页", 810, 546, 120, 50, () => { ++_page; Redraw(); }, fontSize: 24);
+            _pageText = Text(frame, "", 690, 538, 110, 50, 24, Muted, alignment: TextAlignmentOptions.Center);
+            _next = Button(frame, "下一页", 810, 538, 120, 50, () => { ++_page; Redraw(); }, fontSize: 24);
             _next.name = "TemporaryNextPage";
-            _status = Text(frame, "", 70, 604, 860, 72, 24, Muted, true);
+            _status = Text(frame, "", 70, 594, 860, 68, 24, Muted, true);
             _status.name = "TemporaryStatus";
-            _retrieveAll = Button(frame, "全部取回", 70, 690, 300, 70, () => RetrieveAllRequested?.Invoke(), true);
+            _retrieveAll = Button(frame, "全部取回", 70, 672, 300, 68, () => RetrieveAllRequested?.Invoke(), true);
             _retrieveAll.name = "TemporaryRetrieveAll";
-            _refresh = Button(frame, "刷新", 390, 690, 240, 70, () => RefreshRequested?.Invoke());
+            _refresh = Button(frame, "刷新", 390, 672, 240, 68, () => RefreshRequested?.Invoke());
             _refresh.name = "TemporaryRefresh";
-            _close = Button(frame, "关闭", 650, 690, 280, 70, Close);
+            _close = Button(frame, "关闭", 650, 672, 280, 68, Close);
             _close.name = "TemporaryClose";
         }
 

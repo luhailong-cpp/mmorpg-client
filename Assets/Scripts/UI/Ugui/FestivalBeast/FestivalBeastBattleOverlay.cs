@@ -39,11 +39,12 @@ namespace MmorpgClient.UI.Ugui.FestivalBeast
                 screen?.SetFestivalBeastTelegraphMarker(vm.MarkedTargetActorId, vm.TargetMarkerText);
             }
 
-            // 居中避开左上回合框与顶部行动计时环（y=176，宽 1160，保持 warning_bar 源高 96px）。
-            const float barW = 1160f;
+            // 居中避开左侧观战交流抽屉（x<=720）、顶部行动计时环与 BattleCoreHudOverlay 顶部叠加条，杜绝竖向/横向碰撞。
+            const float barW = 1100f;
             const float barH = 96f;
             float barX = (2560f - barW) * 0.5f;
-            const float barY = 176f;
+            float coreBottom = CoreLoop.BattleCoreHudOverlay.ActiveTopBannerBottomY;
+            float barY = Mathf.Max(176f, coreBottom > 0f ? coreBottom + 8f : 176f);
 
             var bar = FestivalBeastUiArt.Rect("TelegraphBarRoot", transform, barX, barY, barW, barH);
             var bg = FestivalBeastUiArt.SlicedImage("WarningBar", bar, 0f, 0f, barW, barH, "warning_bar",

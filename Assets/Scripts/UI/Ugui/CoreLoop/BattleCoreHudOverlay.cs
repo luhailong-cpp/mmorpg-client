@@ -28,6 +28,11 @@ namespace MmorpgClient.UI.Ugui.CoreLoop
         private Canvas _overlayCanvas;
 #endif
 
+        public static float ActiveTopBannerBottomY { get; private set; }
+
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        private static void ResetStaticLayoutState() => ActiveTopBannerBottomY = 0f;
+
         public bool IsVisible => gameObject.activeSelf;
 
         public void Initialize(CoreGameplayUiRoot root, CoreGameplayLoopClient core, GameClient game)
@@ -45,10 +50,13 @@ namespace MmorpgClient.UI.Ugui.CoreLoop
         {
             _activeMechanicBanner = null;
             _lastEscalationStacks = 0u;
+            ActiveTopBannerBottomY = 0f;
             KillEscalationPulse();
             BattleUiRoot.Instance?.ActiveBattleScreen?.SetCoreLoopActorMarkers((IReadOnlyList<ulong>)null, 0ul);
             gameObject.SetActive(false);
         }
+
+        private void OnDisable() => ActiveTopBannerBottomY = 0f;
 
         private void KillEscalationPulse()
         {
@@ -607,7 +615,10 @@ namespace MmorpgClient.UI.Ugui.CoreLoop
                             !interrupted, false);
                     }
                 }
+                nextY += useArtStrips ? 131f : (visibleCount * 52f);
             }
+
+            ActiveTopBannerBottomY = IsVisible && nextY > 122f ? nextY : 0f;
 
             // 左下角紧凑提示：严格避开居中 TargetHintRect (x>=724) / ConfirmRect (x>=1310) / HintRect (y>=1048)
             CoreLoopUiArt.Image("PetActionHintBack", transform, 36f, 1010f, 640f, 52f,

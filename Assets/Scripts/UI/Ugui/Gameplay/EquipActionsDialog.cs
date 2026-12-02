@@ -30,10 +30,20 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             _input = _root.gameObject.AddComponent<EquipWishDialogInput>();
             _input.CancelRequested = Close;
             var frame = QdaoUguiFactory.CreateCenteredRect("EquipActionsPanel", _root, 900, 730);
-            Art(frame, "main_frame", 0, 0, 900, 730);
-            Art(frame, "title_plate", 210, -20, 480, 114);
-            Text(frame, "装备详情", 250, -5, 400, 84, 42, Cream, alignment: TextAlignmentOptions.Center);
-            _name = Text(frame, "", 70, 118, 760, 55, 34, Ink, alignment: TextAlignmentOptions.Center);
+            var shell = QdaoWindowShellV3.MountCenteredOnFrame(
+                frame, 900f, 730f, QdaoWindowShellKind.CoreHub, 860f,
+                "装备详情", Close,
+                shellObjectName: "EquipActionsShellV3",
+                titleObjectName: "EquipActionsTitle",
+                closeButtonName: "EquipClaspClose",
+                titleFontMax: 34f, titleFontMin: 22f);
+            if (!shell.Mounted)
+            {
+                Art(frame, "main_frame", 0, 0, 900, 730);
+                Art(frame, "title_plate", 210, -20, 480, 114);
+                Text(frame, "装备详情", 250, -5, 400, 84, 42, Cream, alignment: TextAlignmentOptions.Center);
+            }
+            _name = Text(frame, "", 70, 108, 760, 55, 34, Ink, alignment: TextAlignmentOptions.Center);
             _name.enableAutoSizing = true; _name.fontSizeMin = 24; _name.fontSizeMax = 34;
             var attributes = Button(frame, "查看人物属性", 100, 202, 700, 76,
                 () => { var action = _attributes; Close(); action?.Invoke(); }, true);

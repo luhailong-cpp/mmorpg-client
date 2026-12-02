@@ -34,9 +34,9 @@ namespace MmorpgClient.UI.Ugui.SpiritShop
         private const float FrameWidth = 1860f;
         private const float FrameHeight = 940f;
         private const float ContentX = 56f;
-        private const float ContentY = 238f;
+        private const float ContentY = 230f;
         private const float ContentWidth = FrameWidth - 112f;
-        private const float ContentHeight = 590f;
+        private const float ContentHeight = 594f;
 
         private static readonly Color DangerInk = QdaoUguiTheme.Html("#A94735");
         private static readonly Color GoldAccent = QdaoUguiTheme.Html("#B8893A");
@@ -84,54 +84,65 @@ namespace MmorpgClient.UI.Ugui.SpiritShop
             _root.gameObject.AddComponent<GameplayInputBlocker>();
 
             _frame = QdaoUguiFactory.CreateCenteredRect("SpiritShopFrame", _root, FrameWidth, FrameHeight);
-            CreateSkinOrFallbackArt(_frame, "SpiritShopFrameBg", "ui/window_frame", "main_frame", 0f, 0f, FrameWidth, FrameHeight);
+            var shell = QdaoWindowShellV3.MountCenteredOnFrame(
+                _frame, FrameWidth, FrameHeight, QdaoWindowShellKind.ShopTreasure, 1044f,
+                "灵石百宝阁", Hide,
+                shellObjectName: "SpiritShopFrameBg",
+                titleObjectName: "SpiritShopTitleText",
+                closeButtonName: CloseButtonName,
+                titleFontMax: 38f, titleFontMin: 22f);
+            if (!shell.Mounted)
+            {
+                CreateSkinOrFallbackArt(_frame, "SpiritShopFrameBg", "ui/window_frame", "main_frame", 0f, 0f, FrameWidth, FrameHeight);
+                bool hasDedicatedTitlePlate = LoadOptionalSkin("ui/title_plate") != null;
+                var plaque = CreateSkinOrFallbackArt(_frame, "SpiritShopTitlePlaque", "ui/title_plate", "title_plate", 56f, -20f, 480f, 110f);
+                var title = Text(plaque.transform, "灵石百宝阁",
+                    hasDedicatedTitlePlate ? 76f : 32f,
+                    hasDedicatedTitlePlate ? 24f : 10f,
+                    hasDedicatedTitlePlate ? 328f : 416f,
+                    hasDedicatedTitlePlate ? 62f : 84f,
+                    hasDedicatedTitlePlate ? 38f : 46f,
+                    hasDedicatedTitlePlate ? Ink : Cream,
+                    alignment: TextAlignmentOptions.Center);
+                title.fontStyle = FontStyles.Bold;
+                title.raycastTarget = false;
+                var fallbackClose = Button(_frame, "关闭", 1708f, 30f, 110f, 68f, Hide, fontSize: 26f);
+                fallbackClose.name = CloseButtonName;
+            }
 
-            bool hasDedicatedTitlePlate = LoadOptionalSkin("ui/title_plate") != null;
-            var plaque = CreateSkinOrFallbackArt(_frame, "SpiritShopTitlePlaque", "ui/title_plate", "title_plate", 56f, -20f, 480f, 110f);
-            // 重绘 ui/title_plate 为浅宣纸心匾额，须配深墨绿字保高对比；回退旧深青底时维持暖白字
-            var title = Text(plaque.transform, "灵石百宝阁",
-                hasDedicatedTitlePlate ? 76f : 32f,
-                hasDedicatedTitlePlate ? 24f : 10f,
-                hasDedicatedTitlePlate ? 328f : 416f,
-                hasDedicatedTitlePlate ? 62f : 84f,
-                hasDedicatedTitlePlate ? 38f : 46f,
-                hasDedicatedTitlePlate ? Ink : Cream,
-                alignment: TextAlignmentOptions.Center);
-            title.fontStyle = FontStyles.Bold;
-            title.raycastTarget = false;
-
-            // 双余额独立展示：严禁把绑定灵石混算成可购买额度（V-4）
-            _diamondText = Text(_frame, "灵石：0", 570f, 30f, 360f, 44f, 30f, Ink);
+            // 双余额独立展示：严禁把绑定灵石混算成可购买额度（V-4）；统一排在居中翠玉匾下方宣纸顶栏，零重叠
+            _diamondText = Text(_frame, "灵石：0", 56f, 94f, 268f, 42f, 26f, Ink);
             _diamondText.name = "SpiritShopDiamondBalance";
+            _diamondText.fontStyle = FontStyles.Bold;
             _diamondText.raycastTarget = false;
 
-            _bindDiamondText = Text(_frame, "绑定灵石：0（活动赠送，不可用于官方直售）", 570f, 76f, 720f, 36f, 22f, Muted);
+            _bindDiamondText = Text(_frame, "绑定灵石：0（活动赠送，不可用于官方直售）", 332f, 98f, 650f, 34f, 20f, Muted);
             _bindDiamondText.name = "SpiritShopBindDiamondBalance";
+            _bindDiamondText.enableAutoSizing = true;
+            _bindDiamondText.fontSizeMin = 15f;
+            _bindDiamondText.fontSizeMax = 20f;
             _bindDiamondText.raycastTarget = false;
 
             _adSupplyButton = Button(_frame, MmorpgClient.Game.RewardedAd.RewardedAdModel.EntryButtonText,
-                990f, 24f, 316f, 48f, () =>
+                1000f, 92f, 310f, 48f, () =>
                 {
                     RewardedAdUiRoot.Instance?.OpenConfirmForSlot(
                         MmorpgClient.Game.RewardedAd.RewardedAdModel.DefaultSlotId,
                         0u, string.Empty,
                         ok => { if (ok) _client?.RequestInfo(force: true); });
-                }, primary: false, fontSize: 19f);
+                }, primary: false, fontSize: 18f);
             _adSupplyButton.name = "SpiritShopRewardedAdSupply";
             RewardedAdUiRoot.AttachVideoBadge(_adSupplyButton.transform, 24f);
             _adSupplyButton.gameObject.SetActive(false);
 
             var rechargeSprite = LoadOptionalSkin("ui/btn_recharge_gold");
             _rechargeButton = rechargeSprite != null
-                ? CreateOptionalButton(_frame, RechargeButtonName, "充值灵石", 1320f, 30f, 240f, 68f, rechargeSprite, HandleRechargeClicked, Ink, 28f)
-                : Button(_frame, "充值灵石", 1320f, 30f, 240f, 68f, HandleRechargeClicked, primary: true, fontSize: 28f);
+                ? CreateOptionalButton(_frame, RechargeButtonName, "充值灵石", 1326f, 90f, 230f, 52f, rechargeSprite, HandleRechargeClicked, Ink, 25f)
+                : Button(_frame, "充值灵石", 1326f, 90f, 230f, 52f, HandleRechargeClicked, primary: true, fontSize: 25f);
             _rechargeButton.name = RechargeButtonName;
 
-            var refreshBtn = Button(_frame, "刷新", 1574f, 30f, 120f, 68f, () => _client?.RequestInfo(force: true), fontSize: 26f);
+            var refreshBtn = Button(_frame, "刷新", 1570f, 90f, 126f, 52f, () => _client?.RequestInfo(force: true), fontSize: 24f);
             refreshBtn.name = RefreshButtonName;
-
-            var closeBtn = Button(_frame, "关闭", 1708f, 30f, 110f, 68f, Hide, fontSize: 26f);
-            closeBtn.name = CloseButtonName;
 
             // 顶部分页：1 首套提速 / 2 精进配套 / 3 外观便利 / 4 节庆特惠（平时无限时商品自动隐藏）
             uint[] tabIds =
@@ -144,8 +155,8 @@ namespace MmorpgClient.UI.Ugui.SpiritShop
             for (int i = 0; i < tabIds.Length; i++)
             {
                 uint capturedTab = tabIds[i];
-                var btn = Button(_frame, SpiritShopModels.TabName(capturedTab), 56f + i * 280f, 146f, 260f, 72f,
-                    () => SelectTab(capturedTab), key: "tab_normal", fontSize: 30f);
+                var btn = Button(_frame, SpiritShopModels.TabName(capturedTab), 56f + i * 280f, 152f, 260f, 66f,
+                    () => SelectTab(capturedTab), key: "tab_normal", fontSize: 28f);
                 btn.name = "SpiritShopTab_" + capturedTab.ToString(CultureInfo.InvariantCulture);
                 if (capturedTab == SpiritShopModels.TabFestival) btn.gameObject.SetActive(false);
                 _tabButtons[i] = btn;
@@ -156,7 +167,7 @@ namespace MmorpgClient.UI.Ugui.SpiritShop
             _contentHost = QdaoUguiFactory.CreateRect("SpiritShopContentHost", _frame,
                 ContentX + 18f, ContentY + 18f, ContentWidth - 36f, ContentHeight - 36f);
 
-            _statusText = Text(_frame, "", 60f, 848f, 1740f, 64f, 26f, Muted);
+            _statusText = Text(_frame, "", 60f, 836f, 1740f, 60f, 25f, Muted);
             _statusText.name = "SpiritShopStatus";
             _statusText.raycastTarget = false;
 
@@ -168,10 +179,23 @@ namespace MmorpgClient.UI.Ugui.SpiritShop
             modalDim.raycastTarget = true;
 
             var modalFrame = QdaoUguiFactory.CreateCenteredRect("SpiritShopConfirmFrame", _confirmOverlay, 960f, 620f);
-            CreateSkinOrFallbackArt(modalFrame, "SpiritShopConfirmBg", "ui/window_frame", "main_frame", 0f, 0f, 960f, 620f);
-
-            _confirmTitle = Text(modalFrame, "确认购买", 56f, 32f, 848f, 52f, 36f, Ink, alignment: TextAlignmentOptions.Center);
-            _confirmTitle.raycastTarget = false;
+            var confirmShell = QdaoWindowShellV3.MountCenteredOnFrame(
+                modalFrame, 960f, 620f, QdaoWindowShellKind.CoreHub, 740f,
+                "确认购买", CloseConfirmModal,
+                shellObjectName: "SpiritShopConfirmBg",
+                titleObjectName: "SpiritShopConfirmTitle",
+                closeButtonName: "SpiritShopConfirmClose",
+                titleFontMax: 32f, titleFontMin: 20f);
+            if (confirmShell.Mounted)
+            {
+                _confirmTitle = confirmShell.TitleText;
+            }
+            else
+            {
+                CreateSkinOrFallbackArt(modalFrame, "SpiritShopConfirmBg", "ui/window_frame", "main_frame", 0f, 0f, 960f, 620f);
+                _confirmTitle = Text(modalFrame, "确认购买", 56f, 32f, 848f, 52f, 36f, Ink, alignment: TextAlignmentOptions.Center);
+                _confirmTitle.raycastTarget = false;
+            }
 
             _confirmBody = Text(modalFrame, "", 64f, 96f, 832f, 160f, 26f, Ink, wrap: true);
             _confirmBody.raycastTarget = false;

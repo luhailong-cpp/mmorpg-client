@@ -19,6 +19,7 @@ using MmorpgClient.UI.Ugui.TravelPass;
 using MmorpgClient.UI.Ugui.TrialJournal;
 using MmorpgClient.World;
 using MmorpgClient.World.Tianyong;
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 #if ENABLE_INPUT_SYSTEM
@@ -123,16 +124,12 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                 _hotspots.Add(hs);
             }
 
-            // 归元城常驻快捷「归元八友」入口按钮（位于屏幕右下安全区内，不遮挡主 HUD 与小游戏胶囊）
-            _rosterEntry = GameplayUiArt.Button(_hud, "归元八友", 2292, 976, 224, 62,
-                () => OpenNpcDialog(CityNpcCatalog.Npcs[0]), true, true, fontSize: 24);
+            // 归元城专属「归元八友」入口正式接入 WorldHudNavigation 右侧常驻列，彻底杜绝与其他 HUD 重叠
+            _rosterEntry = GameplayUiArt.Button(_hud, "归元八友", 0, 0, 264, 74,
+                () => OpenNpcDialog(CityNpcCatalog.Npcs[0]), true, true, fontSize: 28);
             _rosterEntry.name = "GuiyuanNpcRosterEntry";
-            var rosterBg = Resources.Load<Sprite>(CityNpcWindow.DedicatedArtRoot + "npc_action_btn_primary");
-            if (rosterBg != null && _rosterEntry.image != null)
-            {
-                _rosterEntry.image.sprite = rosterBg;
-                _rosterEntry.image.type = rosterBg.border.sqrMagnitude > 0f ? Image.Type.Sliced : Image.Type.Simple;
-            }
+            WorldHudNavigation.Register(WorldHudEntry.CityNpc, (RectTransform)_rosterEntry.transform,
+                _rosterEntry, _rosterEntry.GetComponentInChildren<TMP_Text>(true));
 
             _window = new CityNpcWindow(_safeRoot);
             _window.SelectNpcRequested += npc => OpenNpcDialog(npc);

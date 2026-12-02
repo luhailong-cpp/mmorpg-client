@@ -20,7 +20,7 @@ using UnityEngine.UI;
 public static class WorldHudVerification
 {
     public static string OutputDirectory { get; set; } = Path.GetFullPath(Path.Combine(
-        Application.dataPath, "../.codex-artifacts/world-hud-responsive-20261105"));
+        Application.dataPath, "../.codex-artifacts/world-hud-v3-20261201"));
 
     [Serializable] private sealed class Report
     {
@@ -46,10 +46,12 @@ public static class WorldHudVerification
         { WorldHudEntry.Spectate, "观战" }, { WorldHudEntry.Rank, "论剑榜" },
         { WorldHudEntry.Team, "组队 [T]" }, { WorldHudEntry.Guild, "帮会 [G]" },
         { WorldHudEntry.Social, "仙友会" }, { WorldHudEntry.Mail, "仙笺" },
-        { WorldHudEntry.Trade, "聚宝斋" }, { WorldHudEntry.Map, "地图 [M]" },
-        { WorldHudEntry.Channel, "10线 [L]" },
-        { WorldHudEntry.MysteryMerchant, "神秘商人 7线 09:07" },
-        { WorldHudEntry.TeamFollow, "暂离" }
+        { WorldHudEntry.Trade, "万象阁" }, { WorldHudEntry.Map, "地图" },
+        { WorldHudEntry.Channel, "1线 [L]" },
+        { WorldHudEntry.MysteryMerchant, "神秘商人 16:59 后出现" },
+        { WorldHudEntry.TeamFollow, "暂离" },
+        { WorldHudEntry.CoreHub, "五行玩法" },
+        { WorldHudEntry.CityNpc, "归元八友" }
     };
 
     private static readonly Dictionary<WorldHudCategory, WorldHudEntry[]> Members = new()
@@ -174,6 +176,18 @@ public static class WorldHudVerification
             }
             var nav = WorldHudNavigation.Instance;
             Require(nav != null && nav.Root != null, "Navigation created through production Register");
+            WorldHudNavigation.SetEntryNotice(WorldHudEntry.CoreHub, true);
+            // 注册左上经验条与左下轻进度胶囊复现完整四象限主城 HUD
+            var expOwner = CreateCanvas("Source_PlayerExp", 140);
+            var expDesign = QdaoUguiFactory.CreateCenteredRect("SourceDesign", expOwner.transform, 2560, 1080);
+            var expRect = BuildSampleExpStrip(expDesign);
+            WorldHudNavigation.RegisterComposite(WorldHudEntry.PlayerExp, expRect);
+
+            var progOwner = CreateCanvas("Source_CoreProgressPill", 140);
+            var progDesign = QdaoUguiFactory.CreateCenteredRect("SourceDesign", progOwner.transform, 2560, 1080);
+            var progRect = BuildSampleProgressPill(progDesign);
+            WorldHudNavigation.RegisterComposite(WorldHudEntry.CoreProgressPill, progRect);
+
             var sideOwner = new GameObject("HudFixtureSideHud");
             side = sideOwner.AddComponent<WorldSideHudRoot>();
             side.enabled = false;
@@ -307,6 +321,10 @@ public static class WorldHudVerification
                     AddBounds(ScreenRect((RectTransform)tab.transform), tab.name);
                 if (side.Panel.gameObject.activeInHierarchy)
                     AddBounds(ScreenRect(side.Panel), "Shared quest/team side panel");
+                if (IsVisible(expRect))
+                    AddBounds(ScreenRect(expRect), "PlayerExp");
+                if (IsVisible(progRect))
+                    AddBounds(ScreenRect(progRect), "CoreProgressPill");
                 foreach (var source in sources)
                 {
                     bool expected = IsShortcut(source.Id) || (category.HasValue && Members[category.Value].Contains(source.Id));
@@ -443,6 +461,8 @@ public static class WorldHudVerification
 
             nav.ShowCategory(WorldHudCategory.Social);
             foreach (var source in sources) source.Owner.SetActive(false);
+            expOwner.SetActive(false);
+            progOwner.SetActive(false);
             Refresh();
             Require(sources.All(source => !IsVisible(source.Rect)), "Session-owned source canvases remain hidden");
             Require(!nav.CurrentCategory.HasValue, "Loss of source availability closes the expanded group");
@@ -476,7 +496,72 @@ public static class WorldHudVerification
 
     private static bool IsShortcut(WorldHudEntry id) => id == WorldHudEntry.Bag || id == WorldHudEntry.Map || id == WorldHudEntry.Channel ||
         id == WorldHudEntry.Battle || id == WorldHudEntry.Spectate || id == WorldHudEntry.Role ||
-        id == WorldHudEntry.MysteryMerchant || id == WorldHudEntry.TeamFollow;
+        id == WorldHudEntry.MysteryMerchant || id == WorldHudEntry.TeamFollow ||
+        id == WorldHudEntry.CoreHub || id == WorldHudEntry.CityNpc;
+
+    private static RectTransform BuildSampleExpStrip(RectTransform parent)
+    {
+        var root = QdaoUguiFactory.CreateRect("SampleExpStrip", parent, 0, 0, 440, 62);
+        var bg = root.gameObject.AddComponent<Image>();
+        bg.sprite = Resources.Load<Sprite>("UI/Ugui/WorldHudV3/exp_strip");
+        bg.type = bg.sprite != null && bg.sprite.border.sqrMagnitude > 0 ? Image.Type.Sliced : Image.Type.Simple;
+        bg.color = Color.white;
+        var icon = QdaoUguiFactory.CreateImage("Icon", root, 10, 8, 46, 46,
+            Resources.Load<Sprite>("UI/Ugui/WorldHudV3/icon_level_taiji"));
+        icon.preserveAspect = true;
+        var lbl = QdaoUguiFactory.CreateText("Lbl", root, 64, 8, 240, 25, "Lv.4 · 经验 100/500",
+            18, QdaoUguiTheme.Html("#174A3D"));
+        lbl.fontStyle = FontStyles.Bold;
+        var track = QdaoUguiFactory.CreateImage("Track", root, 64, 38, 232, 10, null);
+        track.color = new Color(0.79f, 0.77f, 0.67f, 0.92f);
+        var fill = QdaoUguiFactory.CreateImage("Fill", track.rectTransform, 0, 0, 62, 10, null);
+        fill.color = QdaoUguiTheme.Html("#285D4D");
+        var btn = QdaoUguiFactory.CreateArtButton("Alloc", root, 0, 0, 110, 40,
+            Resources.Load<Sprite>("UI/Ugui/WorldHudV3/pill_btn_jade"), out var art);
+        var br = (RectTransform)btn.transform;
+        br.anchorMin = br.anchorMax = br.pivot = new Vector2(1f, 0.5f);
+        br.anchoredPosition = new Vector2(-16f, 0f);
+        br.sizeDelta = new Vector2(110f, 40f);
+        art.type = art.sprite != null && art.sprite.border.sqrMagnitude > 0 ? Image.Type.Sliced : Image.Type.Simple;
+        var btxt = QdaoUguiFactory.CreateText("AllocLbl", btn.transform, 8, 0, 94, 40, "加点 +20",
+            16, QdaoUguiTheme.Cream, TextAlignmentOptions.Center);
+        btxt.fontStyle = FontStyles.Bold;
+        return root;
+    }
+
+    private static RectTransform BuildSampleProgressPill(RectTransform parent)
+    {
+        var root = QdaoUguiFactory.CreateRect("SampleProgressPill", parent, 0, 0, 540, 58);
+        var bg = root.gameObject.AddComponent<Image>();
+        bg.sprite = Resources.Load<Sprite>("UI/Ugui/WorldHudV3/progress_pill");
+        bg.type = bg.sprite != null && bg.sprite.border.sqrMagnitude > 0 ? Image.Type.Sliced : Image.Type.Simple;
+        bg.color = Color.white;
+        var icon = QdaoUguiFactory.CreateImage("Icon", root, 22, 11, 36, 36,
+            Resources.Load<Sprite>("UI/Ugui/WorldHudV3/icon_progress_crystal"));
+        icon.preserveAspect = true;
+        var lbl = QdaoUguiFactory.CreateText("Lbl", root, 0, 0, 356, 40, "材料 0/660（待领 10） · 锐印 1/12",
+            18, QdaoUguiTheme.Html("#174A3D"));
+        lbl.fontStyle = FontStyles.Bold;
+        lbl.rectTransform.anchorMin = Vector2.zero;
+        lbl.rectTransform.anchorMax = Vector2.one;
+        lbl.rectTransform.pivot = new Vector2(0.5f, 0.5f);
+        lbl.rectTransform.offsetMin = new Vector2(66, 8);
+        lbl.rectTransform.offsetMax = new Vector2(-118, -8);
+        lbl.enableAutoSizing = true;
+        lbl.fontSizeMin = 13;
+        lbl.fontSizeMax = 18;
+        var btn = QdaoUguiFactory.CreateArtButton("Overview", root, 0, 0, 92, 40,
+            Resources.Load<Sprite>("UI/Ugui/WorldHudV3/pill_btn_jade"), out var art);
+        var br = (RectTransform)btn.transform;
+        br.anchorMin = br.anchorMax = br.pivot = new Vector2(1f, 0.5f);
+        br.anchoredPosition = new Vector2(-20f, 0f);
+        br.sizeDelta = new Vector2(92f, 40f);
+        art.type = art.sprite != null && art.sprite.border.sqrMagnitude > 0 ? Image.Type.Sliced : Image.Type.Simple;
+        var btxt = QdaoUguiFactory.CreateText("OverviewLbl", btn.transform, 6, 0, 80, 40, "总览",
+            18, QdaoUguiTheme.Cream, TextAlignmentOptions.Center);
+        btxt.fontStyle = FontStyles.Bold;
+        return root;
+    }
 
     private static bool IsVisible(RectTransform rect)
     {

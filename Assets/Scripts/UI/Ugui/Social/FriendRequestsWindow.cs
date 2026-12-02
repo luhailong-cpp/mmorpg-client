@@ -32,19 +32,29 @@ namespace MmorpgClient.UI.Ugui.Social
             shade.color = new Color(.025f, .11f, .08f, .76f); shade.raycastTarget = true;
             _root.gameObject.AddComponent<GameplayInputBlocker>();
             var frame = QdaoUguiFactory.CreateCenteredRect("FriendRequestsFrame", _root, 1800, 890);
-            Art(frame, "window_frame", 0, 0, 1800, 890);
-            Text(frame, "好 友 申 请", 100, 42, 1200, 80, 48, Jade, heading: true);
-            Button(frame, "FriendRequestsClose", "关闭", 1530, 50, 180, 62, Hide);
-            Text(frame, "添加道友", 100, 146, 190, 62, 30, Jade);
-            _target = Input(frame, "FriendTargetPlayerId", "输入玩家编号", "", 310, 146, 760, 66, limit: 20);
+            var shell = QdaoWindowShellV3.MountCenteredOnFrame(
+                frame, 1800f, 890f, QdaoWindowShellKind.ArenaScroll, 1060f,
+                "好 友 申 请", Hide,
+                shellObjectName: "FriendRequestsShellV3",
+                titleObjectName: "FriendRequestsTitle",
+                closeButtonName: "FriendRequestsClose",
+                titleFontMax: 40f, titleFontMin: 24f);
+            if (!shell.Mounted)
+            {
+                Art(frame, "window_frame", 0, 0, 1800, 890);
+                Text(frame, "好 友 申 请", 100, 42, 1200, 80, 48, Jade, heading: true);
+                Button(frame, "FriendRequestsClose", "关闭", 1530, 50, 180, 62, Hide);
+            }
+            Text(frame, "添加道友", 100, 96, 190, 62, 30, Jade);
+            _target = Input(frame, "FriendTargetPlayerId", "输入玩家编号", "", 310, 96, 760, 66, limit: 20);
             _target.contentType = TMP_InputField.ContentType.IntegerNumber;
-            _add = Button(frame, "FriendAdd", "发送申请", 1100, 146, 270, 66, Add, true);
-            _refresh = Button(frame, "FriendRequestsRefresh", "刷新申请", 1400, 146, 310, 66, () => _client?.RefreshPending());
-            _rows = QdaoUguiFactory.CreateRect("FriendRequestRows", frame, 100, 244, 1610, 480);
-            _previous = Button(frame, "FriendRequestsPrevious", "上一页", 100, 746, 200, 60, () => Move(-1));
-            _page = Text(frame, "", 330, 748, 900, 60, 26, Muted, align: TextAlignmentOptions.Center);
-            _next = Button(frame, "FriendRequestsNext", "下一页", 1500, 746, 210, 60, () => Move(1));
-            _status = Text(frame, "请进入角色后处理好友申请。", 100, 817, 1610, 50, 24, Muted,
+            _add = Button(frame, "FriendAdd", "发送申请", 1100, 96, 270, 66, Add, true);
+            _refresh = Button(frame, "FriendRequestsRefresh", "刷新申请", 1400, 96, 310, 66, () => _client?.RefreshPending());
+            _rows = QdaoUguiFactory.CreateRect("FriendRequestRows", frame, 100, 194, 1610, 480);
+            _previous = Button(frame, "FriendRequestsPrevious", "上一页", 168, 702, 200, 60, () => Move(-1));
+            _page = Text(frame, "", 390, 704, 1080, 60, 26, Muted, align: TextAlignmentOptions.Center);
+            _next = Button(frame, "FriendRequestsNext", "下一页", 1500, 702, 210, 60, () => Move(1));
+            _status = Text(frame, "请进入角色后处理好友申请。", 188, 782, 1522, 50, 24, Muted,
                 name: "FriendRequestsStatus");
         }
 
