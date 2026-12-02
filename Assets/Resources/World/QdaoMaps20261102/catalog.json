@@ -664,28 +664,6 @@
       ]
     },
     {
-      "key": "map5000",
-      "sceneId": 5000,
-      "name": "天墉城街区",
-      "revision": "streetplazav002",
-      "clientOnly": false,
-      "defaultAppearance": "spring",
-      "appearances": [
-        {
-          "id": "spring",
-          "resourceRoot": "World/QdaoMaps20261102/map5000/streetplazav002/spring/9793f298021b4e1d370bdf2e1ae7dc1ddc3da3800cafb748af0793709d4941c5/",
-          "layoutSha256": "9793f298021b4e1d370bdf2e1ae7dc1ddc3da3800cafb748af0793709d4941c5",
-          "artStatus": "formal_art_delivery"
-        },
-        {
-          "id": "mid-autumn",
-          "resourceRoot": "World/QdaoMaps20261102/map5000/streetplazav002/mid-autumn/c15d9bc2ec0b6bff4188ae79031e416eb1ba6fff029933b4dd42019963b2418f/",
-          "layoutSha256": "c15d9bc2ec0b6bff4188ae79031e416eb1ba6fff029933b4dd42019963b2418f",
-          "artStatus": "formal_art_delivery"
-        }
-      ]
-    },
-    {
       "key": "map09000",
       "sceneId": 9000,
       "name": "地图 09000",
