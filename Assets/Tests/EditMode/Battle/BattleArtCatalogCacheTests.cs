@@ -28,8 +28,8 @@ namespace MmorpgClient.Tests.EditMode.Battle
         public void CapturableMonsterUsesTheAwardedSpeciesArtAndPortrait()
         {
             var wild = new BattleActorState { ActorType = eBattleActorType.BattleActorTypeMonster,
-                MonsterTableId = 1, CapturePetTableId = 2 };
-            var pet = new BattleActorState { ActorType = eBattleActorType.BattleActorTypePet, PetTableId = 2 };
+                MonsterTableId = 1, CapturePetTableId = 12 };
+            var pet = new BattleActorState { ActorType = eBattleActorType.BattleActorTypePet, PetTableId = 12 };
             Assert.That(BattleArtCatalog.CharacterIdFor(wild), Is.EqualTo(BattleArtCatalog.CharacterIdFor(pet)));
             Assert.That(BattleArtCatalog.LoadPlayerPortrait(wild, null), Is.SameAs(BattleArtCatalog.LoadPlayerPortrait(pet, null)));
             wild.CapturePetTableId = 0;

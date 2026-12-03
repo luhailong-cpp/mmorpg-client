@@ -228,7 +228,7 @@ namespace MmorpgClient.Tests.EditMode.Battle
         {
             _state.Actors.Single(actor => actor.ActorId == MyId).Level = 10;
             var monster = _state.Actors.Single(actor => actor.ActorId == EnemyId);
-            monster.CapturePetTableId = 1;
+            monster.CapturePetTableId = 6;
             monster.CaptureMinLevel = 1;
             _screen.ApplyState(_state);
             Click("Cmd_Capture");
@@ -246,7 +246,7 @@ namespace MmorpgClient.Tests.EditMode.Battle
         public void CaptureRejectsLevelLockedAndAlreadyCapturedTargets()
         {
             var monster = _state.Actors.Single(actor => actor.ActorId == EnemyId);
-            monster.CapturePetTableId = 1;
+            monster.CapturePetTableId = 6;
             monster.CaptureMinLevel = 10;
             _state.Actors.Single(actor => actor.ActorId == MyId).Level = 1;
             _screen.ApplyState(_state);

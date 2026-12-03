@@ -58,21 +58,32 @@ namespace MmorpgClient.UI.Ugui.BattleScripts
             shade.raycastTarget = true;
             _root.gameObject.AddComponent<GameplayInputBlocker>();
             var frame = QdaoUguiFactory.CreateCenteredRect("BattleScriptFrame", _root, 1640, 924);
-            Art(frame, "main_frame", 0, 0, 1640, 924);
-            Art(frame, "title_plate", 62, -21, 480, 114);
-            Text(frame, "战斗剧本", 100, -7, 400, 84, 49, Cream, alignment: TextAlignmentOptions.Center);
-            Text(frame, "挂机、托管或超时时按剧本出招 · 手动出手不受影响", 590, 40, 860, 58, 26, Muted);
-            var close = Button(frame, "", 1516, 28, 76, 76, Hide, key: "close");
-            close.name = "CloseBattleScript";
+            var shell = QdaoWindowShellV3.MountCenteredOnFrame(
+                frame, 1640f, 924f, QdaoWindowShellKind.ArenaScroll, 1052f,
+                "战斗剧本", Hide,
+                shellObjectName: "BattleScriptShellV3",
+                titleObjectName: "BattleScriptTitleText",
+                closeButtonName: "CloseBattleScript",
+                titleFontMax: 42f, titleFontMin: 24f);
+            if (!shell.Mounted)
+            {
+                Art(frame, "main_frame", 0, 0, 1640, 924);
+                Art(frame, "title_plate", 62, -21, 480, 114);
+                Text(frame, "战斗剧本", 100, -7, 400, 84, 49, Cream, alignment: TextAlignmentOptions.Center);
+                var close = Button(frame, "", 1516, 28, 76, 76, Hide, key: "close");
+                close.name = "CloseBattleScript";
+            }
+            Text(frame, "挂机、托管或超时时按剧本出招 · 手动出手不受影响", 56, 80, 1528, 42, 24, Muted,
+                alignment: TextAlignmentOptions.Center);
 
-            // 左:本人的剧本
-            Art(frame, "content_panel", 56, 132, 760, 680);
-            _mineHeading = Text(frame, "我的剧本", 84, 144, 700, 46, 28, Gold);
+            // 左:本人的剧本（采用同源无角花暖宣纸卡，避免旧角花遮挡标题与按钮）
+            QdaoWindowShellV3.CreatePaperCard(frame, "MyScriptPanelBg", 56f, 132f, 760f, 680f, new Color(0.96f, 0.93f, 0.85f, 0.94f));
+            _mineHeading = Text(frame, "我的剧本", 84, 146, 700, 46, 28, Gold);
             _mine = QdaoUguiFactory.CreateRect("MyScriptRows", frame, 72, 196, 728, 600);
 
             // 右:玩法、当前选用、官方剧本、导入
-            Art(frame, "content_panel", 836, 132, 748, 680);
-            _modes = QdaoUguiFactory.CreateRect("PlayModes", frame, 852, 144, 716, 120);
+            QdaoWindowShellV3.CreatePaperCard(frame, "OfficialScriptPanelBg", 836f, 132f, 748f, 680f, new Color(0.96f, 0.93f, 0.85f, 0.94f));
+            _modes = QdaoUguiFactory.CreateRect("PlayModes", frame, 856, 148, 712, 118);
             _choice = Text(frame, "", 860, 272, 520, 46, 25, Muted);
             _clear = Button(frame, "清除选用", 1390, 268, 170, 54, () => ClearChoiceRequested?.Invoke(SelectedMode), fontSize: 24);
             _clear.name = "BattleScriptClearChoice";
@@ -88,9 +99,9 @@ namespace MmorpgClient.UI.Ugui.BattleScripts
             _submit = Button(frame, "提交为新剧本", 1360, 752, 200, 56, Submit, primary: true, fontSize: 24);
             _submit.name = "BattleScriptSubmit";
 
-            _status = Text(frame, "", 76, 826, 1060, 46, 25, Muted);
-            _detail = Text(frame, "", 76, 870, 1300, 40, 20, Muted);
-            _refresh = Button(frame, "刷新", 1390, 826, 190, 70, () => RefreshRequested?.Invoke(), fontSize: 28);
+            _status = Text(frame, "", 76, 820, 1060, 40, 24, Muted);
+            _detail = Text(frame, "", 76, 858, 1300, 34, 19, Muted);
+            _refresh = Button(frame, "刷新", 1390, 822, 190, 66, () => RefreshRequested?.Invoke(), fontSize: 27);
             _refresh.name = "BattleScriptRefresh";
         }
 

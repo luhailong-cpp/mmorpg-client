@@ -413,6 +413,7 @@ namespace MmorpgClient.World.Tianyong
             _map = null;
             _currentMap = null;
             _activeSceneConfigId = 0;
+            _appearance = "normal";
             _localPlayer = null;
             _cameraController?.SetTarget(null);
         }

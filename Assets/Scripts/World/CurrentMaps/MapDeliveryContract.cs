@@ -8,9 +8,11 @@ namespace MmorpgClient.World.CurrentMaps
     {
         public const int RuntimeTilePixels = 1024;
         public const int RuntimeTilePixels2048 = 2048;
-        public const int MaximumTiles = 144;
+        public const int MaximumTiles = 288;
         public const string ResourceRoot = "World/QdaoMaps20261102/";
         public const string CatalogPath = ResourceRoot + "catalog";
+        public const string SingleNativeSourceKind = "single_native_source";
+        public const string MultiSourceDerivedCanvasKind = "multi_source_derived_canvas";
 
         public static bool IsSupportedRuntimeTilePixels(int tilePixels)
             => tilePixels == RuntimeTilePixels || tilePixels == RuntimeTilePixels2048;
@@ -50,7 +52,7 @@ namespace MmorpgClient.World.CurrentMaps
             int referenceWidth, int referenceHeight)
         {
             if (columns < 1 || rows < 1 || (long)columns * rows > MaximumTiles)
-                return "A positive rectangular grid of at most 144 tiles is required; axes are not fixed.";
+                return "A positive rectangular grid of at most 288 tiles is required; axes are not fixed.";
             if (!IsSupportedRuntimeTilePixels(tilePixels)) return "New runtime tiles must be 1024 or 2048 square.";
             if (!world.Valid || !effective.Valid || !image.Valid || !world.Contains(effective))
                 return "Finite positive world/effective/image rectangles are required.";
@@ -63,7 +65,7 @@ namespace MmorpgClient.World.CurrentMaps
             double x = world.x + image.x * scale;
             // Image rectangles use north-west pixel coordinates; world y denotes Unity Z south edge.
             double y = world.y + world.height - (image.y + image.height) * scale;
-            double tolerance = Math.Max(world.width, world.height) * .00001;
+            double tolerance = Math.Max(Math.Max(world.width, world.height) * .00001, scale);
             if (Math.Abs(effective.x - x) > tolerance || Math.Abs(effective.y - y) > tolerance ||
                 Math.Abs(effective.width - image.width * scale) > tolerance ||
                 Math.Abs(effective.height - image.height * scale) > tolerance)
@@ -74,6 +76,123 @@ namespace MmorpgClient.World.CurrentMaps
                 return "The full reference aspect ratio must be preserved within one edge pixel.";
             return null;
         }
+
+        public static bool IsRelativeEvidencePath(string value)
+        {
+            if (string.IsNullOrEmpty(value) || value.StartsWith("/", StringComparison.Ordinal) ||
+                value.EndsWith("/", StringComparison.Ordinal) || value.Contains("//") || value.Contains(".."))
+                return false;
+            foreach (char c in value)
+                if (!(c >= 'a' && c <= 'z') && !(c >= 'A' && c <= 'Z') && !(c >= '0' && c <= '9') &&
+                    c != '/' && c != '-' && c != '_' && c != '.')
+                    return false;
+            return true;
+        }
+
+        public static string ValidateDerivedCanvasSource(MapDerivedCanvasSource source, int tilePixels,
+            MapDeliveryRect imageRect, int referenceWidth, int referenceHeight)
+        {
+            if (source == null)
+                return "Multi-source derived tile manifests require derivedCanvasSource.";
+            if (!IsRelativeEvidencePath(source.artMasterPath) || !IsSha256(source.artMasterSha256) ||
+                source.artMasterWidth < 1 || source.artMasterHeight < 1)
+                return "Multi-source derived canvas requires valid art master path, SHA-256 and dimensions.";
+            if (referenceWidth < 1 || referenceHeight < 1 ||
+                Math.Abs((double)source.artMasterWidth * referenceHeight - (double)source.artMasterHeight * referenceWidth) >
+                Math.Max(referenceWidth, referenceHeight))
+                return "Derived art master aspect ratio must match reference dimensions within one edge pixel.";
+            if (!IsRelativeEvidencePath(source.scaledMasterPath) || !IsSha256(source.scaledMasterSha256) ||
+                source.scaledMasterWidth < 1 || source.scaledMasterHeight < 1)
+                return "Multi-source derived canvas requires valid scaled master path, SHA-256 and dimensions.";
+            int imageWidth = (int)Math.Round(imageRect.width);
+            int imageHeight = (int)Math.Round(imageRect.height);
+            if (Math.Abs(imageRect.width - imageWidth) > 0.0001f || Math.Abs(imageRect.height - imageHeight) > 0.0001f ||
+                source.scaledMasterWidth != imageWidth || source.scaledMasterHeight != imageHeight)
+                return "Derived scaled master dimensions must match integer imageRect width and height.";
+            if (source.generationRecords == null || source.generationRecords.Length == 0)
+                return "Multi-source derived canvas requires at least one real native generation record.";
+            var seenRecords = new HashSet<string>(StringComparer.Ordinal);
+            foreach (var record in source.generationRecords)
+            {
+                if (record == null || !IsRelativeEvidencePath(record.recordPath) || !seenRecords.Add(record.recordPath) ||
+                    !IsSha256(record.nativeSha256) || record.nativeWidth < 1 || record.nativeHeight < 1 ||
+                    Math.Max(record.nativeWidth, record.nativeHeight) < RuntimeTilePixels)
+                    return "Each derived generation record requires a unique relative path, SHA-256 and native dimensions.";
+                if (string.Equals(record.nativeSha256, source.scaledMasterSha256, StringComparison.OrdinalIgnoreCase))
+                    return "Scaled export master SHA-256 must not masquerade as a native generation receipt.";
+            }
+            return null;
+        }
+
+        public static string ValidateDerivedTileSource(MapTileDerivedSource derived, MapDerivedCanvasSource canvas,
+            int row, int column, int tilePixels, MapDeliveryRect imageRect, string tileSha256)
+        {
+            if (derived == null || canvas == null)
+                return "Each derived runtime tile requires derivedFrom metadata.";
+            if (!IsSha256(derived.masterSha256) ||
+                !string.Equals(derived.masterSha256, canvas.scaledMasterSha256, StringComparison.OrdinalIgnoreCase))
+                return "Derived tile masterSha256 must match derivedCanvasSource.scaledMasterSha256.";
+            if (string.Equals(derived.masterSha256, tileSha256, StringComparison.OrdinalIgnoreCase))
+                return "Derived tile SHA-256 must not masquerade as the scaled master SHA-256.";
+            if (string.IsNullOrWhiteSpace(derived.operation))
+                return "Derived tile requires a non-empty derivation operation.";
+            int imgX0 = (int)Math.Round(imageRect.x);
+            int imgY0 = (int)Math.Round(imageRect.y);
+            int imgX1 = imgX0 + canvas.scaledMasterWidth;
+            int imgY1 = imgY0 + canvas.scaledMasterHeight;
+            int tileX0 = (column - 1) * tilePixels;
+            int tileY0 = (row - 1) * tilePixels;
+            int tileX1 = tileX0 + tilePixels;
+            int tileY1 = tileY0 + tilePixels;
+            int interX0 = Math.Max(tileX0, imgX0);
+            int interY0 = Math.Max(tileY0, imgY0);
+            int interX1 = Math.Min(tileX1, imgX1);
+            int interY1 = Math.Min(tileY1, imgY1);
+            int expectedW = Math.Max(0, interX1 - interX0);
+            int expectedH = Math.Max(0, interY1 - interY0);
+            int expectedX = expectedW > 0 ? interX0 - imgX0 : 0;
+            int expectedY = expectedH > 0 ? interY0 - imgY0 : 0;
+            var rect = derived.sourcePixelRect;
+            if (rect.x != expectedX || rect.y != expectedY || rect.width != expectedW || rect.height != expectedH)
+                return "Derived tile sourcePixelRect does not match its intersection with imageRect.";
+            long expectedEffective = (long)expectedW * expectedH;
+            long totalPixels = (long)tilePixels * tilePixels;
+            if (derived.effectivePixels != expectedEffective || derived.paddingPixels < 0 ||
+                derived.effectivePixels + derived.paddingPixels != totalPixels)
+                return "Derived tile effectivePixels and paddingPixels must sum to tilePixels squared.";
+            return null;
+        }
+    }
+
+    [Serializable]
+    public struct MapPixelRect
+    {
+        public int x, y, width, height;
+    }
+
+    [Serializable]
+    public sealed class MapGenerationRecord
+    {
+        public string recordPath, nativeSha256;
+        public int nativeWidth, nativeHeight;
+    }
+
+    [Serializable]
+    public sealed class MapDerivedCanvasSource
+    {
+        public string artMasterPath, artMasterSha256;
+        public int artMasterWidth, artMasterHeight;
+        public string scaledMasterPath, scaledMasterSha256;
+        public int scaledMasterWidth, scaledMasterHeight;
+        public MapGenerationRecord[] generationRecords;
+    }
+
+    [Serializable]
+    public sealed class MapTileDerivedSource
+    {
+        public string masterSha256, operation;
+        public MapPixelRect sourcePixelRect;
+        public long effectivePixels, paddingPixels;
     }
 
     [Serializable]

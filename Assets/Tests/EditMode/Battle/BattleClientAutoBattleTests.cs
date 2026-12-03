@@ -542,7 +542,7 @@ namespace MmorpgClient.Tests.EditMode.Battle
             prep.SelfAvailableSeals.Add(new BattlePrepSealOption { SealId = 101u, EffectId = 1u, Name = "破阵锐印" });
             prep.SelfAvailableSeals.Add(new BattlePrepSealOption { SealId = 103u, EffectId = 6u, Name = "固阵守印" });
             prep.SelfAvailablePets.Add(new BattlePrepPetOption { PetId = 5001UL, PetTableId = 6u, PetName = "绛铃", Level = 30u });
-            prep.SelfAvailablePets.Add(new BattlePrepPetOption { PetId = 5002UL, PetTableId = 2u, PetName = "石灵", Level = 30u });
+            prep.SelfAvailablePets.Add(new BattlePrepPetOption { PetId = 5002UL, PetTableId = 12u, PetName = "苍嶂麟", Level = 30u });
             prep.TeamStates.Add(new BattlePrepPlayerState
             {
                 PlayerId = MyId,
@@ -579,7 +579,7 @@ namespace MmorpgClient.Tests.EditMode.Battle
             var lockedPrep = prep.Clone();
             lockedPrep.TeamStates[0].SelectedSealId = 103u;
             lockedPrep.TeamStates[0].SelectedPetId = 5002UL;
-            lockedPrep.TeamStates[0].SelectedPetName = "石灵";
+            lockedPrep.TeamStates[0].SelectedPetName = "苍嶂麟";
             lockedPrep.TeamStates[0].Ready = true;
             prepCalls[0].Respond(new UpdateBattlePrepResponse { PrepState = lockedPrep });
             Assert.That(prepOk, Is.True);
@@ -677,7 +677,7 @@ namespace MmorpgClient.Tests.EditMode.Battle
             r1State.Actors.Add(new BattleActorState { ActorId = MyId, ActorType = eBattleActorType.BattleActorTypePlayer, TeamIndex = 0u });
             r1State.Actors.Add(new BattleActorState { ActorId = EnemyId, ActorType = eBattleActorType.BattleActorTypePlayer, TeamIndex = 1u });
             r1State.PendingActorIds.Add(MyId);
-            r1State.SelfStandbyPets.Add(new BattlePrepPetOption { PetId = 90002UL, PetTableId = 2u, PetName = "石灵", Level = 30u, Speed = 140UL });
+            r1State.SelfStandbyPets.Add(new BattlePrepPetOption { PetId = 90002UL, PetTableId = 12u, PetName = "苍嶂麟", Level = 30u, Speed = 140UL });
             _net.PushNotify(MessageIds.NotifyBattleStart, new BattleStartS2C { BattleId = TheBattleId, State = r1State });
 
             Assert.That(_client.SummonPetUnlockRound, Is.EqualTo(2u));

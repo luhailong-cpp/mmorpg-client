@@ -97,16 +97,16 @@ namespace MmorpgClient.Tests.EditMode.Battle
         {
             Click("Tab商店");
             var response = new GetPetShopResponse { Gold = 1000, NextPurchaseSequence = 1 };
-            response.Offers.Add(new PetShopOffer { PetTableId = 2, Name = "石灵", ModelId = 1002, PriceGold = 500 });
+            response.Offers.Add(new PetShopOffer { PetTableId = 12, Name = "苍嶂麟", ModelId = 1012, PriceGold = 500 });
             _net.CallsOf(MessageIds.GetPetShop).Single().Respond(response);
             Click("ShopBuy");
             Assert.That(_net.CallsOf(MessageIds.BuyPet), Is.Empty);
             Click("ShopBuy");
             var request = (BuyPetRequest)_net.CallsOf(MessageIds.BuyPet).Single().Request;
-            Assert.That(request.PetTableId, Is.EqualTo(2));
+            Assert.That(request.PetTableId, Is.EqualTo(12));
             Assert.That(request.PriceGold, Is.EqualTo(500));
             var next = _list.Clone();
-            next.Pets.Add(new PetInfo { PetId = PetId + 1, PetTableId = 2, ModelId = 1002, Name = "石灵" });
+            next.Pets.Add(new PetInfo { PetId = PetId + 1, PetTableId = 12, ModelId = 1012, Name = "苍嶂麟" });
             _net.CallsOf(MessageIds.BuyPet).Single().Respond(new BuyPetResponse
             { Pets = next, PetId = PetId + 1, Gold = 500, NextPurchaseSequence = 2 });
             Assert.That(Button("ShopBuy").gameObject.activeInHierarchy, Is.False);

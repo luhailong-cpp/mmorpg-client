@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "key": "taixuan-temple",
+  "sceneId": 27,
+  "name": "太玄道观",
+  "revision": "taixuan-temple-dual-20261127-v001",
+  "hasAlpha": true,
+  "sourceImageCommit": "15b3c1954b76ca7e2f8679d3a2499488009c3b63",
+  "navigationPlanPath": "Docs/VerificationEvidence/taixuan-temple-dual-20261127-v001/navigation-plan.json",
+  "navigationPlanSha256": "f59cdbf5053c0c19d4a24239db81bf28da8c77fd9352f5986b0f8e6c827a95f9",
+  "walkmaskPackedSha256": "e3ea4e36d651caab83fc189dd3d37d06a7cddb1f8b493dc16928d082291d211b",
+  "walkableCells": 17055,
+  "componentCount": 1,
+  "spawnWorld": {
+    "x": 82.5,
+    "y": 0.0,
+    "z": 76.25
+  },
+  "appearances": {
+    "spring": {
+      "resourceRoot": "World/QdaoMaps20261102/taixuan-temple/taixuan-temple-dual-20261127-v001/spring/d54b6eda57bd76d8a9b979bdc2e854e2649a593fb0346d697284f1582a3cb85d/",
+      "layoutSha256": "d54b6eda57bd76d8a9b979bdc2e854e2649a593fb0346d697284f1582a3cb85d",
+      "layoutPixels": [
+        4096,
+        4096
+      ],
+      "sourceSha256": "e4ad7b689ffab978c1d236395726df39aa16ac05795769bf90c6487e6dd66d5c",
+      "tilesSha256": "2bf150ed1429be786a8e4124cd5fa2ead1b9089bb64092006fd675a745dfb6ce",
+      "tileCount": 16,
+      "walkmaskSha256": "cd240ef8d483bfa749d42c2f24e1c6bdfc9396a43cfe6709d7fcd9ddcbc7add0",
+      "walkmaskPackedSha256": "e3ea4e36d651caab83fc189dd3d37d06a7cddb1f8b493dc16928d082291d211b",
+      "navigationSha256": "87fac779ee342defd610d32a53dde0d0ea965db3bb7e08e741c07c34260ecf17"
+    },
+    "mid-autumn": {
+      "resourceRoot": "World/QdaoMaps20261102/taixuan-temple/taixuan-temple-dual-20261127-v001/mid-autumn/b0ceb88fe2e7c8da5940dd9bdf5198d1ee1eef6fc068217c11fe1d0bcdbbfa9c/",
+      "layoutSha256": "b0ceb88fe2e7c8da5940dd9bdf5198d1ee1eef6fc068217c11fe1d0bcdbbfa9c",
+      "layoutPixels": [
+        4096,
+        4096
+      ],
+      "sourceSha256": "a340e4f2f873c74892c49db79adb1f9d6c387e3cd6b3d198277d4b8df62c8961",
+      "tilesSha256": "107999e2c23c67a98e8f62e15ccac080fa02c3b5b9caa75232a37da6ef81ac0a",
+      "tileCount": 16,
+      "walkmaskSha256": "cd240ef8d483bfa749d42c2f24e1c6bdfc9396a43cfe6709d7fcd9ddcbc7add0",
+      "walkmaskPackedSha256": "e3ea4e36d651caab83fc189dd3d37d06a7cddb1f8b493dc16928d082291d211b",
+      "navigationSha256": "87fac779ee342defd610d32a53dde0d0ea965db3bb7e08e741c07c34260ecf17"
+    }
+  },
+  "offlineScene": "Assets/Scenes/World/TaixuanTemple.unity"
+}

@@ -41,12 +41,12 @@ namespace MmorpgClient.Tests.EditMode.CityNpc
 
         private static readonly (float X, float Z)[] MysteryMerchantCitySpots =
         {
-            (222.5f, 58.5f),
-            (125.0f, 136.0f),
-            (116.25f, 186.0f),
-            (261.25f, 185.375f),
-            (80.0f, 53.5f),
-            (220.0f, 124.125f)
+            (176.0f, 64.0f),
+            (208.0f, 122.0f),
+            (77.5f, 120.0f),
+            (240.0f, 28.0f),
+            (40.0f, 104.0f),
+            (90.0f, 18.0f)
         };
 
         [Test]
@@ -67,9 +67,9 @@ namespace MmorpgClient.Tests.EditMode.CityNpc
                 AssertNoBannedLegacyName(npc.DefaultGreeting);
                 AssertNoBannedLegacyName(npc.AmbientBubble);
 
-                // 坐标均在归元城 biyuan-body-20261123 合法可走区域内，且与神秘商人 6 处主城点错开
+                // 坐标均在归元城 guiyuan-rebuild-20261127 合法可走区域内，且与神秘商人 6 处主城点错开
                 Assert.That(npc.WorldX, Is.InRange(30f, 300f));
-                Assert.That(npc.WorldZ, Is.InRange(20f, 260f));
+                Assert.That(npc.WorldZ, Is.InRange(20f, 145f));
                 for (int m = 0; m < MysteryMerchantCitySpots.Length; ++m)
                 {
                     float dx = npc.WorldX - MysteryMerchantCitySpots[m].X;

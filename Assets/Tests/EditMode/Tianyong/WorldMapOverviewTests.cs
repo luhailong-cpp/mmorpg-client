@@ -350,7 +350,7 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
             Assert.That(yuexi.HasValue && yuexi.Value.DungeonConfigId == 203u && yuexi.Value.TideDungeonConfigId == 213u, Is.True);
             Assert.That(biyuan.HasValue && biyuan.Value.DungeonConfigId == 205u && biyuan.Value.TideDungeonConfigId == 215u, Is.True);
             Assert.That(WorldMapOverviewModels.FormatHabitatSummary(2u), Does.Contain("桂灯童"));
-            Assert.That(WorldMapOverviewModels.FormatHabitatSummary(3u), Does.Contain("金猊"));
+            Assert.That(WorldMapOverviewModels.FormatHabitatSummary(3u), Does.Contain("绯耳灵"));
             Assert.That(WorldMapOverviewModels.FormatHabitatSummary(5u), Does.Contain("露华灵"));
 
             var tideOverview = new WorldMapOverviewSnapshot(

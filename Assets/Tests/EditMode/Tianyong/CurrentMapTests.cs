@@ -91,20 +91,22 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
         }
 
         [Test]
-        public void TemporaryMainCityReusesBiyuanAssetsAndEnablesOnlineTravel()
+        public void InstalledMainCityUsesDedicatedGuiyuanAssetsAndIndependentNavigation()
         {
             var main = CurrentMapCatalog.Find(1u);
             var biyuan = CurrentMapCatalog.Find(5u);
             Assert.That(main, Is.Not.Null);
             Assert.That(biyuan, Is.Not.Null);
             Assert.That(main.Key, Is.EqualTo("main"));
-            Assert.That(main.AssetKey, Is.EqualTo("biyuan-water-palace"));
-            Assert.That(main.AssetSceneConfigId, Is.EqualTo(5u));
+            Assert.That(main.Name, Is.EqualTo("归元城"));
+            Assert.That(main.Revision, Is.EqualTo("guiyuan-rebuild-20261127"));
+            Assert.That(main.AssetKey, Is.EqualTo("main"));
+            Assert.That(main.AssetSceneConfigId, Is.EqualTo(1u));
             Assert.That(main.CanTravelOnline, Is.True);
             Assert.That(CurrentMapCatalog.FindForOnline(1u), Is.SameAs(main));
             Assert.That(CurrentMapCatalog.FindForOnline("main"), Is.SameAs(main));
-            Assert.That(main.SharesNavigationWith(biyuan), Is.True);
-            Assert.That(main.Spawn, Is.EqualTo(biyuan.Spawn));
+            Assert.That(main.SharesNavigationWith(biyuan), Is.False);
+            Assert.That(main.Spawn, Is.EqualTo(new Vector3(150f, 0f, 64f)));
         }
 
         [Test]
@@ -564,7 +566,7 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
             Assert.That(spring, Is.Not.Null);
             Assert.That(spring.Key, Is.EqualTo("map08100"));
             Assert.That(spring.Name, Is.EqualTo("地图 08100"));
-            Assert.That(spring.Revision, Is.EqualTo("pc08100-hd8-20261128"));
+            Assert.That(spring.Revision, Is.EqualTo("pc08100-hd4x-20261202"));
             Assert.That(spring.Appearance, Is.EqualTo("spring"));
             Assert.That(spring.CanTravelOnline, Is.True);
             Assert.That(CurrentMapCatalog.FindForOnline(8100u), Is.SameAs(spring));
@@ -623,12 +625,14 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
                 Assert.That(layout.width, Is.EqualTo(2560));
                 Assert.That(layout.height, Is.EqualTo(1536));
                 Assert.That(layout.mipmapCount, Is.EqualTo(1));
-                foreach (var tileId in new[] { "r01_c01", "r01_c05", "r03_c01", "r03_c05" })
+                Assert.That(layout.format, Is.EqualTo(TextureFormat.RGBA32));
+                foreach (var tileId in new[] { "r01_c01", "r01_c10", "r06_c01", "r06_c10" })
                 {
                     var tile = Resources.Load<Texture2D>(appearance.ResourceFolder + "tiles/" + tileId);
                     Assert.That(tile, Is.Not.Null);
                     Assert.That(tile.width, Is.EqualTo(1024));
                     Assert.That(tile.height, Is.EqualTo(1024));
+                    Assert.That(tile.format, Is.EqualTo(TextureFormat.RGBA32));
                 }
             }
         }
@@ -714,58 +718,134 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
         {
             var specs = new[]
             {
-                (id: 11u, key: "xuanyuan-tomb-f2", name: "轩辕坟二层", rev: "xuanyuan-tomb-f2-20261128-v001", alpha: false,
-                    lw: 2560, lh: 1536, cornerTile: "r03_c05",
+                (id: 11u, key: "xuanyuan-tomb-f2", name: "轩辕坟二层", rev: "xuanyuan-tomb-f2-hd4x-20261202-v002", alpha: false,
+                    lw: 3072, lh: 2048, cornerTile: "r06_c09", tilePx: 1024,
                     walk: new[] { new Vector3(96.25f, 0f, 95.75f), new Vector3(21.25f, 0f, 59.25f), new Vector3(75.25f, 0f, 54.25f), new Vector3(73.25f, 0f, 23.75f), new Vector3(154.25f, 0f, 56.75f) },
                     block: new[] { new Vector3(96.25f, 0f, 102.75f), new Vector3(115.75f, 0f, 99.75f), new Vector3(96.25f, 0f, 68.25f), new Vector3(70.25f, 0f, 34.75f), new Vector3(187.75f, 0f, 61.25f) }),
                 (id: 12u, key: "hefeng-water-pavilion", name: "荷风水榭", rev: "hefeng-water-pavilion-20261128-v002", alpha: false,
-                    lw: 3072, lh: 2560, cornerTile: "r05_c06",
+                    lw: 3072, lh: 2560, cornerTile: "r05_c06", tilePx: 1024,
                     walk: new[] { new Vector3(131.25f, 0f, 197.25f), new Vector3(66.25f, 0f, 157.75f), new Vector3(74.25f, 0f, 123.75f), new Vector3(145.25f, 0f, 61.25f), new Vector3(133.75f, 0f, 53.75f), new Vector3(227.25f, 0f, 70.25f) },
                     block: new[] { new Vector3(33.75f, 0f, 175.75f), new Vector3(36.75f, 0f, 117.75f), new Vector3(179.75f, 0f, 114.25f), new Vector3(158.25f, 0f, 78.75f), new Vector3(237.75f, 0f, 102.25f) }),
                 (id: 13u, key: "xuanchao-marsh", name: "玄潮泽", rev: "xuanchao-marsh-20261128-v001", alpha: false,
-                    lw: 2048, lh: 2048, cornerTile: "r04_c04",
+                    lw: 2048, lh: 2048, cornerTile: "r04_c04", tilePx: 1024,
                     walk: new[] { new Vector3(20.5f, 0f, 9.5f), new Vector3(86.5f, 0f, 127.5f), new Vector3(172.5f, 0f, 154.5f), new Vector3(235.5f, 0f, 184.5f), new Vector3(186.5f, 0f, 261.5f) },
                     block: new[] { new Vector3(64.5f, 0f, 264.5f), new Vector3(162.5f, 0f, 238.5f), new Vector3(108.5f, 0f, 127.5f), new Vector3(267.5f, 0f, 201.5f), new Vector3(227.5f, 0f, 94.5f) }),
                 (id: 14u, key: "tingzhu-village", name: "听竹里", rev: "tingzhu-village-20261128-v001", alpha: true,
-                    lw: 3072, lh: 3072, cornerTile: "r12_c12",
+                    lw: 3072, lh: 3072, cornerTile: "r12_c12", tilePx: 1024,
                     walk: new[] { new Vector3(77.25f, 0f, 5.147705f), new Vector3(56.25f, 0f, 38.147705f), new Vector3(75.75f, 0f, 109.147705f), new Vector3(127.75f, 0f, 114.647705f), new Vector3(137.75f, 0f, 130.147705f), new Vector3(106.25f, 0f, 56.147705f), new Vector3(141.25f, 0f, 39.647705f) },
                     block: new[] { new Vector3(78.75f, 0f, 129.147705f), new Vector3(124.25f, 0f, 82.647705f), new Vector3(66.25f, 0f, 17.647705f), new Vector3(132.25f, 0f, 100.647705f), new Vector3(154.25f, 0f, 72.147705f) }),
-                (id: 19000u, key: "map19000", name: "地图 19000", rev: "pc19000-hd8-20261128", alpha: false,
-                    lw: 2048, lh: 2048, cornerTile: "r04_c04",
+                (id: 19000u, key: "map19000", name: "地图 19000", rev: "pc19000-hd4x-20261202-v001", alpha: false,
+                    lw: 2048, lh: 2048, cornerTile: "r07_c07", tilePx: 1024,
                     walk: new[] { new Vector3(46.25f, 0f, 117.75f), new Vector3(32.25f, 0f, 84.75f), new Vector3(126.75f, 0f, 96.75f), new Vector3(133.75f, 0f, 45.25f) },
                     block: new[] { new Vector3(39.25f, 0f, 135.75f), new Vector3(76.75f, 0f, 122.25f), new Vector3(99.25f, 0f, 127.75f), new Vector3(124.25f, 0f, 115.25f), new Vector3(78.25f, 0f, 34.75f) }),
                 (id: 15u, key: "yunyin-estate", name: "云隐仙府", rev: "yunyin-estate-20261128-v001", alpha: true,
-                    lw: 4096, lh: 2048, cornerTile: "r02_c04",
+                    lw: 4096, lh: 2048, cornerTile: "r02_c04", tilePx: 1024,
                     walk: new[] { new Vector3(64.25f, 0f, 18.25f), new Vector3(53.25f, 0f, 76.75f), new Vector3(69.75f, 0f, 89.25f), new Vector3(118.25f, 0f, 98.25f), new Vector3(156.25f, 0f, 91.25f), new Vector3(180.25f, 0f, 50.25f), new Vector3(196.25f, 0f, 82.25f) },
                     block: new[] { new Vector3(54.25f, 0f, 58.25f), new Vector3(53.25f, 0f, 82.25f), new Vector3(68.25f, 0f, 96.25f), new Vector3(156.25f, 0f, 100.25f), new Vector3(184.25f, 0f, 92.25f), new Vector3(232.25f, 0f, 64.25f), new Vector3(120.25f, 0f, 2.25f) }),
-                (id: 8000u, key: "map08000", name: "地图 08000", rev: "pc08000-taiji-20261129-v001", alpha: false,
-                    lw: 4096, lh: 3072, cornerTile: "r09_c12",
+                (id: 8000u, key: "map08000", name: "地图 08000", rev: "pc08000-taiji-hd4x-20261202", alpha: false,
+                    lw: 2048, lh: 1536, cornerTile: "r06_c08", tilePx: 1024,
                     walk: new[] { new Vector3(96.25f, 0f, 28.25f), new Vector3(13.25f, 0f, 96.25f), new Vector3(52.25f, 0f, 52.25f), new Vector3(65.25f, 0f, 72.25f), new Vector3(166.25f, 0f, 62.25f), new Vector3(176.25f, 0f, 115.25f), new Vector3(166.25f, 0f, 138.25f), new Vector3(33.25f, 0f, 96.25f), new Vector3(70.75f, 0f, 133.25f) },
                     block: new[] { new Vector3(32.25f, 0f, 55.25f), new Vector3(98.25f, 0f, 82.25f), new Vector3(132.25f, 0f, 95.25f), new Vector3(167.25f, 0f, 123.25f), new Vector3(159.25f, 0f, 28.25f), new Vector3(176.25f, 0f, 28.25f), new Vector3(112.25f, 0f, 64.25f), new Vector3(70.25f, 0f, 139.25f) }),
-                (id: 16u, key: "palace-gallery", name: "宫观阶台", rev: "palace-gallery-20261129-v001", alpha: false,
-                    lw: 2560, lh: 1536, cornerTile: "r03_c05",
+                (id: 16u, key: "palace-gallery", name: "宫观阶台", rev: "palace-gallery-hd4-20261202-v001", alpha: false,
+                    lw: 2560, lh: 1536, cornerTile: "r06_c10", tilePx: 1024,
                     walk: new[] { new Vector3(20.25f, 0f, 36.25f), new Vector3(58.25f, 0f, 31.25f), new Vector3(62.25f, 0f, 76.25f), new Vector3(37.25f, 0f, 90.25f), new Vector3(74.25f, 0f, 111.25f), new Vector3(93.25f, 0f, 102.25f), new Vector3(126.25f, 0f, 104.25f), new Vector3(138.25f, 0f, 76.25f), new Vector3(134.25f, 0f, 28.25f) },
                     block: new[] { new Vector3(36.25f, 0f, 16.25f), new Vector3(124.25f, 0f, 19.25f), new Vector3(38.25f, 0f, 35.25f), new Vector3(77.25f, 0f, 35.25f), new Vector3(93.25f, 0f, 112.25f), new Vector3(156.25f, 0f, 76.25f), new Vector3(186.25f, 0f, 60.25f), new Vector3(100.25f, 0f, 4.25f) }),
-                (id: 8200u, key: "map08200", name: "地图 08200", rev: "pc08200-hd8-20261128", alpha: false,
-                    lw: 1600, lh: 960, cornerTile: "r03_c05",
+                (id: 8200u, key: "map08200", name: "地图 08200", rev: "pc08200-hd4x-20261202", alpha: true,
+                    lw: 2560, lh: 1536, cornerTile: "r06_c10", tilePx: 1024,
                     walk: new[] { new Vector3(19.25f, 0f, 58.25f), new Vector3(96.25f, 0f, 98.25f), new Vector3(86.25f, 0f, 56.25f), new Vector3(118.25f, 0f, 60.25f), new Vector3(48.25f, 0f, 36.25f), new Vector3(72.25f, 0f, 22.25f), new Vector3(140.25f, 0f, 48.25f), new Vector3(158.25f, 0f, 55.25f) },
-                    block: new[] { new Vector3(10.25f, 0f, 60.25f), new Vector3(27.25f, 0f, 62.25f), new Vector3(98.25f, 0f, 86.25f), new Vector3(90.25f, 0f, 66.25f), new Vector3(134.25f, 0f, 70.25f), new Vector3(134.25f, 0f, 56.25f), new Vector3(156.25f, 0f, 62.25f), new Vector3(70.25f, 0f, 33.25f), new Vector3(188.25f, 0f, 60.25f) }),
-                (id: 22u, key: "xuanyuan-tomb-f3", name: "轩辕坟三层", rev: "xuanyuan-tomb-f3-20261128-v003", alpha: true,
-                    lw: 2560, lh: 1536, cornerTile: "r03_c05",
+                    block: new[] { new Vector3(10.25f, 0f, 60.25f), new Vector3(27.25f, 0f, 62.25f), new Vector3(98.25f, 0f, 86.25f), new Vector3(90.25f, 0f, 66.25f), new Vector3(134.25f, 0f, 70.25f), new Vector3(134.25f, 0f, 56.25f), new Vector3(156.25f, 0f, 62.25f), new Vector3(70.25f, 0f, 33.25f), new Vector3(188.25f, 0f, 60.25f), new Vector3(65.25f, 0f, 71.75f), new Vector3(93.25f, 0f, 32.75f), new Vector3(115.75f, 0f, 69.25f), new Vector3(156.25f, 0f, 54.75f) }),
+                (id: 22u, key: "xuanyuan-tomb-f3", name: "轩辕坟三层", rev: "xuanyuan-tomb-f3-hd4x-20261202-v004", alpha: true,
+                    lw: 4095, lh: 2457, cornerTile: "r06_c10", tilePx: 1024,
                     walk: new[] { new Vector3(88.25f, 0f, 22.25f), new Vector3(50.25f, 0f, 43.25f), new Vector3(16.25f, 0f, 56.25f), new Vector3(54.25f, 0f, 64.25f), new Vector3(88.25f, 0f, 81.25f), new Vector3(98.25f, 0f, 102.25f), new Vector3(108.25f, 0f, 65.25f), new Vector3(144.25f, 0f, 82.25f), new Vector3(160.25f, 0f, 64.25f), new Vector3(124.25f, 0f, 42.25f) },
                     block: new[] { new Vector3(44.25f, 0f, 80.25f), new Vector3(68.25f, 0f, 22.25f), new Vector3(80.25f, 0f, 88.25f), new Vector3(94.25f, 0f, 74.25f), new Vector3(56.25f, 0f, 56.25f), new Vector3(76.25f, 0f, 40.25f), new Vector3(136.25f, 0f, 64.25f), new Vector3(136.25f, 0f, 78.25f), new Vector3(186.25f, 0f, 60.25f) }),
-                (id: 23u, key: "beihai-beach", name: "北海沙滩", rev: "beihai-beach-20261128-v001", alpha: false,
-                    lw: 1024, lh: 1024, cornerTile: "r04_c04",
+                (id: 23u, key: "beihai-beach", name: "北海沙滩", rev: "beihai-beach-hd4x-20261202-v001", alpha: false,
+                    lw: 1024, lh: 1024, cornerTile: "r08_c08", tilePx: 1024,
                     walk: new[] { new Vector3(78.25f, 0f, 122.25f), new Vector3(88.25f, 0f, 36.25f), new Vector3(14.25f, 0f, 48.25f), new Vector3(108.25f, 0f, 132.25f), new Vector3(144.25f, 0f, 136.25f), new Vector3(118.25f, 0f, 106.25f), new Vector3(128.25f, 0f, 76.25f), new Vector3(102.25f, 0f, 53.25f), new Vector3(139.25f, 0f, 67.25f), new Vector3(148.25f, 0f, 94.25f) },
                     block: new[] { new Vector3(28.25f, 0f, 124.25f), new Vector3(24.25f, 0f, 82.25f), new Vector3(16.25f, 0f, 58.25f), new Vector3(44.25f, 0f, 54.25f), new Vector3(62.25f, 0f, 96.25f), new Vector3(68.25f, 0f, 28.25f), new Vector3(132.25f, 0f, 102.25f), new Vector3(158.25f, 0f, 80.25f), new Vector3(80.25f, 0f, 10.25f) }),
                 (id: 24u, key: "wuming-town", name: "无名小镇", rev: "wuming-town-20261128-hd8", alpha: false,
-                    lw: 2560, lh: 3072, cornerTile: "r12_c10",
+                    lw: 2560, lh: 3072, cornerTile: "r12_c10", tilePx: 1024,
                     walk: new[] { new Vector3(55.25f, 0f, 55.25f), new Vector3(32.25f, 0f, 45.25f), new Vector3(62.25f, 0f, 42.25f), new Vector3(124.25f, 0f, 48.25f), new Vector3(174.25f, 0f, 30.25f), new Vector3(166.25f, 0f, 150.25f), new Vector3(184.25f, 0f, 166.25f), new Vector3(105.25f, 0f, 138.25f), new Vector3(134.25f, 0f, 204.25f), new Vector3(124.25f, 0f, 232.25f), new Vector3(56.25f, 0f, 198.25f) },
                     block: new[] { new Vector3(54.25f, 0f, 222.25f), new Vector3(84.25f, 0f, 204.25f), new Vector3(136.25f, 0f, 196.25f), new Vector3(150.25f, 0f, 160.25f), new Vector3(34.25f, 0f, 136.25f), new Vector3(142.25f, 0f, 90.25f), new Vector3(148.25f, 0f, 48.25f), new Vector3(24.25f, 0f, 24.25f), new Vector3(196.25f, 0f, 120.25f), new Vector3(100.25f, 0f, 0.25f) }),
                 (id: 26u, key: "yunqi-island", name: "云栖仙岛", rev: "yunqi-island-hd8x-20261127", alpha: false,
-                    lw: 4608, lh: 4096, cornerTile: "r08_c09",
+                    lw: 4608, lh: 4096, cornerTile: "r08_c09", tilePx: 1024,
                     walk: new[] { new Vector3(148.125f, 0f, 177.25f), new Vector3(63.75f, 0f, 206.3125f), new Vector3(52.5f, 0f, 229.125f), new Vector3(70.0f, 0f, 56.625f), new Vector3(202.65625f, 0f, 229.4375f), new Vector3(244.0625f, 0f, 246.0f), new Vector3(254.6875f, 0f, 204.4375f), new Vector3(234.0625f, 0f, 150.375f), new Vector3(200.3125f, 0f, 97.09375f), new Vector3(241.875f, 0f, 70.6875f) },
                     block: new[] { new Vector3(65.625f, 0f, 171.625f), new Vector3(127.5f, 0f, 179.125f), new Vector3(253.4375f, 0f, 193.65625f), new Vector3(262.5f, 0f, 67.875f), new Vector3(285.625f, 0f, 143.5f), new Vector3(140.625f, 0f, 15.375f) }),
+                (id: 1u, key: "main", name: "归元城", rev: "guiyuan-rebuild-20261127", alpha: false,
+                    lw: 8192, lh: 4096, cornerTile: "r05_c10", tilePx: 1024,
+                    walk: new[] { new Vector3(35f, 0f, 132.5f), new Vector3(40f, 0f, 103.75f), new Vector3(208f, 0f, 122.5f), new Vector3(273.75f, 0f, 140.625f), new Vector3(65f, 0f, 70.625f), new Vector3(240f, 0f, 28f), new Vector3(266f, 0f, 21f), new Vector3(131f, 0f, 11f), new Vector3(29f, 0f, 20f) },
+                    block: new[] { new Vector3(56f, 0f, 96f), new Vector3(32f, 0f, 48f), new Vector3(140f, 0f, 103.75f), new Vector3(240f, 0f, 120f), new Vector3(144f, 0f, 35f), new Vector3(240f, 0f, 72f), new Vector3(53.125f, 0f, 24f) }),
+                (id: 2000u, key: "map02000", name: "地图 02000", rev: "map09-02000-hd8x-20261128-v001", alpha: false,
+                    lw: 2560, lh: 3072, cornerTile: "r12_c10", tilePx: 1024,
+                    walk: new[] { new Vector3(225f, 0f, 356f), new Vector3(80f, 0f, 256f), new Vector3(80f, 0f, 224f), new Vector3(164f, 0f, 168f), new Vector3(84f, 0f, 126f), new Vector3(50f, 0f, 134f), new Vector3(104f, 0f, 84f), new Vector3(256f, 0f, 56f) },
+                    block: new[] { new Vector3(64f, 0f, 336f), new Vector3(184f, 0f, 272f), new Vector3(168f, 0f, 216f), new Vector3(168f, 0f, 96f), new Vector3(32f, 0f, 224f), new Vector3(200f, 0f, 184f), new Vector3(56f, 0f, 72f), new Vector3(208f, 0f, 72f), new Vector3(160f, 0f, 16f) }),
+                (id: 4000u, key: "map04000", name: "地图 04000", rev: "pc04000-hd4x-20261202-v001", alpha: false,
+                    lw: 3584, lh: 4096, cornerTile: "r08_c07", tilePx: 2048,
+                    walk: new[] { new Vector3(170f, 0f, 246f), new Vector3(72f, 0f, 192f), new Vector3(104f, 0f, 192f), new Vector3(168f, 0f, 118f), new Vector3(192f, 0f, 80f), new Vector3(104f, 0f, 88f), new Vector3(48f, 0f, 80f), new Vector3(114f, 0f, 8f), new Vector3(168f, 0f, 24f) },
+                    block: new[] { new Vector3(64f, 0f, 240f), new Vector3(160f, 0f, 208f), new Vector3(176f, 0f, 160f), new Vector3(104f, 0f, 124f), new Vector3(122f, 0f, 200f), new Vector3(88f, 0f, 64f), new Vector3(32f, 0f, 24f), new Vector3(208f, 0f, 60f) }),
+                (id: 6000u, key: "map06000", name: "地图 06000", rev: "pc06000-lindi-hd4x-20261202", alpha: false,
+                    lw: 2560, lh: 1536, cornerTile: "r06_c10", tilePx: 1024,
+                    walk: new[] { new Vector3(80f, 0f, 86f), new Vector3(40f, 0f, 74f), new Vector3(127f, 0f, 72f), new Vector3(80f, 0f, 50f), new Vector3(112f, 0f, 40f), new Vector3(80f, 0f, 26f), new Vector3(64f, 0f, 19f), new Vector3(18f, 0f, 8f) },
+                    block: new[] { new Vector3(20f, 0f, 84f), new Vector3(80f, 0f, 64f), new Vector3(104f, 0f, 60f), new Vector3(80f, 0f, 40f), new Vector3(96f, 0f, 38f), new Vector3(128f, 0f, 10f), new Vector3(4f, 0f, 48f), new Vector3(156f, 0f, 48f) }),
+                (id: 11005u, key: "map11005", name: "回潮埠", rev: "original20261127", alpha: false,
+                    lw: 6140, lh: 4298, cornerTile: "r07_c10", tilePx: 1024,
+                    walk: new[] { new Vector3(39.9547f, 0f, 80.9815f), new Vector3(80.4547f, 0f, 133.9815f), new Vector3(167.4547f, 0f, 148.4815f), new Vector3(163.4547f, 0f, 80.9815f), new Vector3(150.4547f, 0f, 35.9815f), new Vector3(271.9547f, 0f, 151.9815f), new Vector3(258.4547f, 0f, 55.9815f), new Vector3(258.9547f, 0f, 42.9815f) },
+                    block: new[] { new Vector3(146.4547f, 0f, 189.9815f), new Vector3(169.9547f, 0f, 23.4815f), new Vector3(166.4547f, 0f, 119.9815f), new Vector3(316.4547f, 0f, 119.9815f) }),
+                (id: 24000u, key: "map24000", name: "地图 24000", rev: "festival24000s499m496", alpha: false,
+                    lw: 2048, lh: 2048, cornerTile: "r07_c07", tilePx: 1024,
+                    walk: new[] { new Vector3(-63.25f, 0f, 60.5f), new Vector3(-38.5f, 0f, 37.125f), new Vector3(12.375f, 0f, 11f), new Vector3(4.125f, 0f, -19.25f), new Vector3(22f, 0f, -50.875f), new Vector3(0f, 0f, -64.625f) },
+                    block: new[] { new Vector3(-16.5f, 0f, 55f), new Vector3(33f, 0f, 11f), new Vector3(-44f, 0f, 22f), new Vector3(-38.5f, 0f, -33f), new Vector3(33f, 0f, 35.75f), new Vector3(44f, 0f, -22f), new Vector3(-60.5f, 0f, -44f), new Vector3(0f, 0f, 72.875f), new Vector3(0f, 0f, -72.875f) }),
+                (id: 27u, key: "taixuan-temple", name: "太玄道观", rev: "taixuan-temple-dual-20261127-v001", alpha: true,
+                    lw: 4096, lh: 4096, cornerTile: "r04_c04", tilePx: 1024,
+                    walk: new[] { new Vector3(22.5f, 0f, 15f), new Vector3(45f, 0f, 27.5f), new Vector3(80f, 0f, 32.5f), new Vector3(77.5f, 0f, 50f), new Vector3(47.5f, 0f, 117.5f), new Vector3(117.5f, 0f, 72.5f), new Vector3(115f, 0f, 92.5f), new Vector3(116.25f, 0f, 116.25f) },
+                    block: new[] { new Vector3(55f, 0f, 50f), new Vector3(105f, 0f, 50f), new Vector3(62.5f, 0f, 46.25f), new Vector3(93.75f, 0f, 46.25f), new Vector3(32.5f, 0f, 45f), new Vector3(87.5f, 0f, 100f), new Vector3(121.25f, 0f, 125f), new Vector3(3.90625f, 0f, 80f) }),
+                (id: 60000u, key: "map60000", name: "地图 60000", rev: "pc60000-double-halls-hd4x-20261202", alpha: false,
+                    lw: 2048, lh: 1536, cornerTile: "r06_c08", tilePx: 1024,
+                    walk: new[] { new Vector3(112.5f, 0f, 42.5f), new Vector3(130f, 0f, 50f), new Vector3(30f, 0f, 35f), new Vector3(68.75f, 0f, 52.5f), new Vector3(75f, 0f, 62.5f), new Vector3(100f, 0f, 61.25f), new Vector3(47.5f, 0f, 77.5f), new Vector3(106.25f, 0f, 76.25f), new Vector3(80f, 0f, 97.5f) },
+                    block: new[] { new Vector3(90f, 0f, 75f), new Vector3(87.5f, 0f, 47.5f), new Vector3(32.5f, 0f, 80f), new Vector3(52.5f, 0f, 90f), new Vector3(135f, 0f, 80f), new Vector3(25f, 0f, 55f), new Vector3(70f, 0f, 77.5f), new Vector3(70f, 0f, 10f), new Vector3(130f, 0f, 25f) }),
+                (id: 11000u, key: "map11000", name: "地图 11000", rev: "map03-festivals-v001", alpha: false,
+                    lw: 1792, lh: 1280, cornerTile: "r05_c07", tilePx: 1024,
+                    walk: new[] { new Vector3(16f, 0f, 145f), new Vector3(144f, 0f, 135f), new Vector3(42f, 0f, 92f), new Vector3(142f, 0f, 93f), new Vector3(174f, 0f, 50f), new Vector3(168f, 0f, 27f), new Vector3(24f, 0f, 24f), new Vector3(92f, 0f, 38f) },
+                    block: new[] { new Vector3(110f, 0f, 156f), new Vector3(200f, 0f, 70f), new Vector3(78f, 0f, 128f), new Vector3(108f, 0f, 90f), new Vector3(156f, 0f, 104f), new Vector3(72f, 0f, 20f), new Vector3(216f, 0f, 80f), new Vector3(110f, 0f, 4f) }),
+                (id: 28u, key: "wulong-cavern", name: "五龙窟", rev: "map20-wulong-hd-20261202-v003", alpha: false,
+                    lw: 5120, lh: 3072, cornerTile: "r06_c10", tilePx: 1024,
+                    walk: new[] { new Vector3(12f, 0f, 43f), new Vector3(68f, 0f, 22.5f), new Vector3(114f, 0f, 46f), new Vector3(53f, 0f, 72f), new Vector3(68f, 0f, 84f), new Vector3(138f, 0f, 62f) },
+                    block: new[] { new Vector3(32f, 0f, 44f), new Vector3(66f, 0f, 44f), new Vector3(88f, 0f, 82f), new Vector3(88f, 0f, 68f), new Vector3(136f, 0f, 32f), new Vector3(152f, 0f, 48f), new Vector3(80f, 0f, 6f) }),
+                (id: 1000u, key: "map01000", name: "地图 01000", rev: "pc01000-lowland-hd16x-20261202", alpha: false,
+                    lw: 5120, lh: 3328, cornerTile: "r13_c20", tilePx: 2048,
+                    walk: new[] { new Vector3(-2f, 0f, -33f), new Vector3(118f, 0f, 4f), new Vector3(146f, 0f, 2f), new Vector3(102f, 0f, 23f), new Vector3(-22f, 0f, 82f), new Vector3(-126f, 0f, -58f), new Vector3(-114f, 0f, -86f), new Vector3(-144f, 0f, -18f), new Vector3(82f, 0f, -30f) },
+                    block: new[] { new Vector3(0f, 0f, -8f), new Vector3(-80f, 0f, 0f), new Vector3(60f, 0f, 8f), new Vector3(-64f, 0f, 52f), new Vector3(36f, 0f, 68f), new Vector3(4f, 0f, -64f), new Vector3(-72f, 0f, -78f), new Vector3(0f, 0f, 97f), new Vector3(0f, 0f, -97f) }),
+                (id: 29u, key: "fenghuang-mountain", name: "凤凰山", rev: "map04-fenghuang-hd8000-20261128", alpha: false,
+                    lw: 2048, lh: 2048, cornerTile: "r08_c08", tilePx: 1024,
+                    walk: new[] { new Vector3(104f, 0f, 20f), new Vector3(34f, 0f, 36f), new Vector3(92f, 0f, 66f), new Vector3(56f, 0f, 138f), new Vector3(156f, 0f, 130f), new Vector3(110f, 0f, 154f), new Vector3(110f, 0f, 199f), new Vector3(202f, 0f, 214f), new Vector3(242f, 0f, 224.5f) },
+                    block: new[] { new Vector3(102f, 0f, 174f), new Vector3(110f, 0f, 120f), new Vector3(88f, 0f, 80f), new Vector3(233.5f, 0f, 224.5f), new Vector3(168f, 0f, 78f), new Vector3(62f, 0f, 212f), new Vector3(24f, 0f, 220f), new Vector3(253f, 0f, 128f), new Vector3(128f, 0f, 2f) }),
+                (id: 40140u, key: "map40140", name: "地图 40140", rev: "pc40140-hd-20261128", alpha: false,
+                    lw: 2560, lh: 1536, cornerTile: "r03_c05", tilePx: 1024,
+                    walk: new[] { new Vector3(14f, 0f, 63.5f), new Vector3(37.5f, 0f, 73.5f), new Vector3(68.5f, 0f, 87.5f), new Vector3(118f, 0f, 44f), new Vector3(83f, 0f, 80.5f), new Vector3(58f, 0f, 17.5f), new Vector3(46f, 0f, 10.5f), new Vector3(90f, 0f, 30f) },
+                    block: new[] { new Vector3(24f, 0f, 66f), new Vector3(14f, 0f, 36f), new Vector3(42f, 0f, 60f), new Vector3(110f, 0f, 34f), new Vector3(116f, 0f, 74f), new Vector3(148f, 0f, 48f), new Vector3(80f, 0f, 2f) }),
+                (id: 30u, key: "map14-courtyard", name: "古庙庭院", rev: "pc08000-map14-courtyard-hd-v001", alpha: false,
+                    lw: 2048, lh: 1536, cornerTile: "r06_c08", tilePx: 1024,
+                    walk: new[] { new Vector3(5.25f, 0f, 136.75f), new Vector3(185.25f, 0f, 6.75f), new Vector3(47.25f, 0f, 6.75f), new Vector3(139.25f, 0f, 132.75f), new Vector3(111.25f, 0f, 56.75f), new Vector3(5.25f, 0f, 64.75f) },
+                    block: new[] { new Vector3(1.25f, 0f, 142.75f), new Vector3(189.25f, 0f, 2.75f), new Vector3(147.25f, 0f, 142.75f), new Vector3(43.25f, 0f, 2.75f), new Vector3(73.25f, 0f, 88.75f), new Vector3(189.25f, 0f, 78.75f) }),
+                (id: 3000u, key: "map03000", name: "地图 03000", rev: "pc03000-festivals-20261123-v001", alpha: false,
+                    lw: 2048, lh: 2048, cornerTile: "r05_c05", tilePx: 1024,
+                    walk: new[] { new Vector3(89.25f, 0f, 150.75f), new Vector3(5.25f, 0f, 32.75f), new Vector3(133.25f, 0f, 54.75f), new Vector3(17.25f, 0f, 112.75f), new Vector3(65.25f, 0f, 64.75f), new Vector3(133.25f, 0f, 112.75f) },
+                    block: new[] { new Vector3(1.25f, 0f, 158.75f), new Vector3(157.25f, 0f, 2.75f), new Vector3(157.25f, 0f, 158.75f), new Vector3(1.25f, 0f, 2.75f), new Vector3(79.25f, 0f, 80.75f), new Vector3(79.25f, 0f, 158.75f) }),
+                (id: 7001u, key: "map07001", name: "地图 07001", rev: "pc07001-festivals-20261123-v001", alpha: false,
+                    lw: 3072, lh: 2560, cornerTile: "r05_c06", tilePx: 1024,
+                    walk: new[] { new Vector3(79.25f, 0f, 148.75f), new Vector3(15.25f, 0f, 12.75f), new Vector3(183.25f, 0f, 42.75f), new Vector3(95.25f, 0f, 54.75f), new Vector3(165.25f, 0f, 128.75f), new Vector3(27.25f, 0f, 92.75f) },
+                    block: new[] { new Vector3(1.25f, 0f, 158.75f), new Vector3(189.25f, 0f, 2.75f), new Vector3(161.25f, 0f, 158.75f), new Vector3(29.25f, 0f, 2.75f), new Vector3(109.25f, 0f, 68.75f), new Vector3(81.25f, 0f, 150.75f) }),
+                (id: 8001u, key: "map08001", name: "地图 08001", rev: "pc08001-hd4x-20261124-v001", alpha: true,
+                    lw: 3584, lh: 2560, cornerTile: "r05_c07", tilePx: 1024,
+                    walk: new[] { new Vector3(105.25f, 0f, 104.75f), new Vector3(177.25f, 0f, 60.75f), new Vector3(105.25f, 0f, 22.75f), new Vector3(39.25f, 0f, 60.75f), new Vector3(129.25f, 0f, 64.75f), new Vector3(81.25f, 0f, 58.75f) },
+                    block: new[] { new Vector3(1.25f, 0f, 158.75f), new Vector3(221.25f, 0f, 2.75f), new Vector3(167.25f, 0f, 158.75f), new Vector3(55.25f, 0f, 2.75f), new Vector3(85.25f, 0f, 98.75f), new Vector3(221.25f, 0f, 90.75f) }),
+                (id: 33009u, key: "map33009", name: "地图 33009", rev: "pc33009-festivals-20261123-v001", alpha: true,
+                    lw: 2560, lh: 2048, cornerTile: "r04_c05", tilePx: 1024,
+                    walk: new[] { new Vector3(71.25f, 0f, 120.75f), new Vector3(133.25f, 0f, 40.75f), new Vector3(19.25f, 0f, 46.75f), new Vector3(135.25f, 0f, 106.75f), new Vector3(77.25f, 0f, 60.75f), new Vector3(25.25f, 0f, 104.75f) },
+                    block: new[] { new Vector3(1.25f, 0f, 126.75f), new Vector3(157.25f, 0f, 2.75f), new Vector3(129.25f, 0f, 126.75f), new Vector3(29.25f, 0f, 2.75f), new Vector3(93.25f, 0f, 52.75f), new Vector3(65.25f, 0f, 112.75f) }),
+                (id: 41081u, key: "map41081", name: "地图 41081", rev: "pc41081-festivals-20261123-v001", alpha: false,
+                    lw: 2048, lh: 1536, cornerTile: "r03_c04", tilePx: 1024,
+                    walk: new[] { new Vector3(81.25f, 0f, 88.75f), new Vector3(3.25f, 0f, 34.75f), new Vector3(69.25f, 0f, 18.75f), new Vector3(119.25f, 0f, 52.75f), new Vector3(31.25f, 0f, 78.75f), new Vector3(61.25f, 0f, 56.75f) },
+                    block: new[] { new Vector3(1.25f, 0f, 94.75f), new Vector3(125.25f, 0f, 2.75f), new Vector3(97.25f, 0f, 94.75f), new Vector3(29.25f, 0f, 2.75f), new Vector3(79.25f, 0f, 38.75f), new Vector3(49.25f, 0f, 80.75f) }),
             };
 
             foreach (var s in specs)
@@ -802,11 +882,111 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
                     {
                         var tile = Resources.Load<Texture2D>(appearance.ResourceFolder + "tiles/" + tileId);
                         Assert.That(tile, Is.Not.Null, $"{s.key}/{tileId}");
-                        Assert.That(tile.width, Is.EqualTo(1024));
-                        Assert.That(tile.height, Is.EqualTo(1024));
+                        Assert.That(tile.width, Is.EqualTo(s.tilePx));
+                        Assert.That(tile.height, Is.EqualTo(s.tilePx));
                         Assert.That(tile.format, Is.EqualTo(expectedFmt), $"{s.key}/{tileId}");
                     }
                 }
+            }
+        }
+
+        [Test]
+        public void InstalledMap23000SharesNavigationAcrossFestivalsAndPreservesFull11320x14150PixelsIn2048Tiles()
+        {
+            var spring = CurrentMapCatalog.Find(23000u);
+            Assert.That(spring, Is.Not.Null);
+            Assert.That(spring.Key, Is.EqualTo("map23000"));
+            Assert.That(spring.Name, Is.EqualTo("地图 23000"));
+            Assert.That(spring.Revision, Is.EqualTo("pc23000-hd-20261202-v003"));
+            Assert.That(spring.CanTravelOnline, Is.True);
+            Assert.That(CurrentMapCatalog.FindForOnline(23000u), Is.SameAs(spring));
+
+            var midAutumn = spring.ForAppearance("mid-autumn");
+            Assert.That(midAutumn, Is.Not.Null);
+            Assert.That(spring.SharesNavigationWith(midAutumn), Is.True);
+            var nav = spring.CreateNavigation();
+            foreach (var target in new[]
+            {
+                new Vector3(64.5f, 0f, 30.5f), new Vector3(30f, 0f, 61.5f), new Vector3(144f, 0f, 18f),
+                new Vector3(74f, 0f, 68f), new Vector3(35.5f, 0f, 106f), new Vector3(18.5f, 0f, 212f),
+                new Vector3(125f, 0f, 46f), new Vector3(135f, 0f, 77f), new Vector3(88f, 0f, 132f),
+                new Vector3(124f, 0f, 118.5f), new Vector3(112.5f, 0f, 144f), new Vector3(133f, 0f, 152f),
+                new Vector3(72f, 0f, 182.5f), new Vector3(140f, 0f, 184f),
+            })
+            {
+                var path = nav.FindPath(spring.Spawn, target);
+                Assert.That(path.Count, Is.GreaterThanOrEqualTo(2), $"map23000 path missing to {target}");
+                Assert.That(Vector3.Distance(path[path.Count - 1], target), Is.LessThan(2f), $"map23000 did not reach {target}");
+            }
+            foreach (var blocked in new[]
+            {
+                new Vector3(96f, 0f, 6f), new Vector3(93.5f, 0f, 22f), new Vector3(22f, 0f, 110f),
+                new Vector3(62f, 0f, 146.5f), new Vector3(108f, 0f, 96f), new Vector3(155f, 0f, 86f),
+                new Vector3(136f, 0f, 200f), new Vector3(184f, 0f, 112f), new Vector3(96f, 0f, 1f),
+            })
+                Assert.That(nav.IsWalkable(blocked), Is.False, $"map23000 expected blocked at {blocked}");
+
+            foreach (var appearance in new[] { spring, midAutumn })
+            {
+                var layout = appearance.LoadTexture();
+                Assert.That(layout.width, Is.EqualTo(3072));
+                Assert.That(layout.height, Is.EqualTo(3584));
+                Assert.That(layout.format, Is.EqualTo(TextureFormat.RGB24));
+                foreach (var tileId in new[] { "r01_c01", "r14_c12" })
+                {
+                    var tile = Resources.Load<Texture2D>(appearance.ResourceFolder + "tiles/" + tileId);
+                    Assert.That(tile, Is.Not.Null, $"map23000/{tileId}");
+                    Assert.That(tile.width, Is.EqualTo(2048));
+                    Assert.That(tile.height, Is.EqualTo(2048));
+                    Assert.That(tile.format, Is.EqualTo(TextureFormat.RGB24));
+                }
+            }
+        }
+
+        [Test]
+        public void InstalledMap50001SpringNavigationAndTilesContract()
+        {
+            var spring = CurrentMapCatalog.Find(50001u);
+            Assert.That(spring, Is.Not.Null);
+            Assert.That(spring.Key, Is.EqualTo("map50001"));
+            Assert.That(spring.Name, Is.EqualTo("地图 50001"));
+            Assert.That(spring.Revision, Is.EqualTo("pc50001-spring-hd-20261128-v002"));
+            Assert.That(spring.Appearance, Is.EqualTo("spring"));
+            Assert.That(spring.CanTravelOnline, Is.True);
+            Assert.That(CurrentMapCatalog.FindForOnline(50001u), Is.SameAs(spring));
+            Assert.That(spring.ForAppearance("mid-autumn"), Is.Null);
+            Assert.That(spring.ForAppearance("normal"), Is.Null);
+
+            var nav = spring.CreateNavigation();
+            foreach (var target in new[]
+            {
+                new Vector3(10f, 0f, 12f), new Vector3(26f, 0f, 24f), new Vector3(20.5f, 0f, 72.5f),
+                new Vector3(113f, 0f, 20.5f), new Vector3(110f, 0f, 70f), new Vector3(102f, 0f, 96f),
+                new Vector3(142f, 0f, 74f),
+            })
+            {
+                var path = nav.FindPath(spring.Spawn, target);
+                Assert.That(path.Count, Is.GreaterThanOrEqualTo(2), $"map50001 path missing to {target}");
+                Assert.That(Vector3.Distance(path[path.Count - 1], target), Is.LessThan(2f), $"map50001 did not reach {target}");
+            }
+            foreach (var blocked in new[]
+            {
+                new Vector3(40f, 0f, 100f), new Vector3(146f, 0f, 40f), new Vector3(68f, 0f, 8f),
+                new Vector3(122f, 0f, 94f), new Vector3(176f, 0f, 64f), new Vector3(80f, 0f, 2f),
+            })
+                Assert.That(nav.IsWalkable(blocked), Is.False, $"map50001 expected blocked at {blocked}");
+
+            var layout = spring.LoadTexture();
+            Assert.That(layout.width, Is.EqualTo(1536));
+            Assert.That(layout.height, Is.EqualTo(1024));
+            Assert.That(layout.format, Is.EqualTo(TextureFormat.RGB24));
+            foreach (var tileId in new[] { "r01_c01", "r04_c06" })
+            {
+                var tile = Resources.Load<Texture2D>(spring.ResourceFolder + "tiles/" + tileId);
+                Assert.That(tile, Is.Not.Null, $"map50001/{tileId}");
+                Assert.That(tile.width, Is.EqualTo(1024));
+                Assert.That(tile.height, Is.EqualTo(1024));
+                Assert.That(tile.format, Is.EqualTo(TextureFormat.RGB24));
             }
         }
 
@@ -1426,8 +1606,13 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
         [TestCase(14u)]
         [TestCase(15u)]
         [TestCase(22u)]
+        [TestCase(27u)]
+        [TestCase(8001u)]
+        [TestCase(8100u)]
+        [TestCase(8200u)]
         [TestCase(10100u)]
         [TestCase(15000u)]
+        [TestCase(33009u)]
         public void AlphaDeliveredMapsAvoidSpritesDefaultOnGroundQuadAndKeepWalkableSpawn(uint sceneId)
         {
             var definition = CurrentMapCatalog.FindForOnline(sceneId);

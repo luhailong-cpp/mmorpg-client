@@ -363,9 +363,9 @@ namespace MmorpgClient.UI.Ugui.Battle
                 // 卷四·三境明雷首领与护卫复用宝宝库高清立绘
                 case 111: return 10; // 风眼妖尊 → 岚铎仙
                 case 112: return 20; // 疾风护卫 → 芽铃童
-                case 113: return 2;  // 水镜妖尊 → 石灵
+                case 113: return 12; // 水镜妖尊 → 苍嶂麟
                 case 114: return 6;  // 钟鼓护卫 → 绛铃
-                case 115: return 3;  // 潮汐妖尊 → 金猊
+                case 115: return 18; // 潮汐妖尊 → 绯耳灵
                 case 116: return 18; // 赶海护卫 → 绯耳灵
                 // 109(策应卫·破军)、110(策应卫·鼓噪)已接入专属 Battle/Monsters/{109,110} 帧条与头像，不再借用宝宝视觉
                 default: return 0;

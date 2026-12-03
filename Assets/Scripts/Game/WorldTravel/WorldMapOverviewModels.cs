@@ -372,10 +372,10 @@ namespace MmorpgClient.Game.WorldTravel
                         "桂灯童、绯耳灵、芽铃童", "岚铎仙（珍稀）、绯耳灵、芽铃童");
                 case 3u:
                     return new WorldMapHabitatInfo(3u, 203u, 213u, "月汐湾 · 灵宠栖息地", "海潮猛兽",
-                        "金猊（10级）、绛铃、石灵", "苍嶂麟（珍稀）、绛铃、桂灯童");
+                        "绯耳灵、绛铃、苍嶂麟", "苍嶂麟（珍稀）、绛铃、桂灯童");
                 case 5u:
                     return new WorldMapHabitatInfo(5u, 205u, 215u, "碧渊水宫 · 灵宠栖息地", "玄水水灵",
-                        "石灵、桂灯童、露华灵", "月弦师（珍稀）、露华灵、绛铃");
+                        "苍嶂麟、桂灯童、露华灵", "月弦师（珍稀）、露华灵、绛铃");
                 default:
                     return null;
             }

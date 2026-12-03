@@ -322,7 +322,7 @@ namespace MmorpgClient.Tests.EditMode.Battle
             Assert.That(BattleArtCatalog.CharacterIdFor(pet, _ => { calls++; return "29_he_xiangu"; }),
                 Is.EqualTo("02-jiangling"));
             Assert.That(calls, Is.Zero);
-            pet.PetTableId = 2;
+            pet.PetTableId = 9999;
             Assert.That(BattleArtCatalog.CharacterIdFor(pet), Is.EqualTo(QdaoPetCatalog.UnknownIdentity));
             Assert.That(BattleArtCatalog.LoadCharacterAction(QdaoPetCatalog.UnknownIdentity, "attack", true), Is.Null);
             Assert.That(BattleArtCatalog.LoadPlayerWalk(QdaoPetCatalog.UnknownIdentity, true), Is.Null);

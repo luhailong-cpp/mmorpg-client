@@ -495,13 +495,13 @@ namespace MmorpgClient.Tests.EditMode.Ranked
             season.Seals.Add(new SeasonSealOption { SealId = 102u, Name = "镇魂印" });
             var pets = new PetListInfo { ActivePetId = 5001UL };
             pets.Pets.Add(new PetInfo { PetId = 5001UL, PetTableId = 202u, Level = 40u, Name = "绛铃" });
-            pets.Pets.Add(new PetInfo { PetId = 5002UL, PetTableId = 201u, Level = 35u, Name = "金猊甲" });
-            pets.Pets.Add(new PetInfo { PetId = 5003UL, PetTableId = 201u, Level = 48u, Name = "金猊乙" });
+            pets.Pets.Add(new PetInfo { PetId = 5002UL, PetTableId = 201u, Level = 35u, Name = "绯耳灵甲" });
+            pets.Pets.Add(new PetInfo { PetId = 5003UL, PetTableId = 201u, Level = 48u, Name = "绯耳灵乙" });
 
             var copyPlan = RankedFormatting.EvaluateFeaturedBuildCopyPlan(
                 snap.FeaturedBuilds[0], season, pets,
                 id => id == 102u ? "镇魂印" : null,
-                id => id == 201u ? "金猊" : null);
+                id => id == 201u ? "绯耳灵" : null);
             Assert.That(copyPlan.CanEquipSeal, Is.True);
             Assert.That(copyPlan.TargetSealId, Is.EqualTo(102u));
             Assert.That(copyPlan.CanSummonPet, Is.True);

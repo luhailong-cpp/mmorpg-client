@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "key": "map11000",
+  "sceneId": 11000,
+  "name": "地图 11000",
+  "revision": "map03-festivals-v001",
+  "hasAlpha": false,
+  "sourceImageCommit": "15b3c1954b76ca7e2f8679d3a2499488009c3b63",
+  "navigationPlanPath": "Docs/VerificationEvidence/map03-festivals-v001/navigation-plan.json",
+  "navigationPlanSha256": "3a4d533dcb6a8ee6cb91abd48e390940d6e61767c55840dd4b8d728227412768",
+  "walkmaskPackedSha256": "aa04dda4ace54cb0dcfbff8d1c3ed69b8e38cc4b667f2f8aaeeb1c40ae479b2f",
+  "walkableCells": 17218,
+  "componentCount": 1,
+  "spawnWorld": {
+    "x": 78.0,
+    "y": 0.0,
+    "z": 76.0
+  },
+  "appearances": {
+    "spring": {
+      "resourceRoot": "World/QdaoMaps20261102/map11000/map03-festivals-v001/spring/6d5bfc88680b8a91b6776368c6caaf2c93ef7734e6317d068efcd2e3a6d9c334/",
+      "layoutSha256": "6d5bfc88680b8a91b6776368c6caaf2c93ef7734e6317d068efcd2e3a6d9c334",
+      "layoutPixels": [
+        1792,
+        1280
+      ],
+      "sourceSha256": "127830137f052d8691610ad89f80501de6054561305ada0e1c7d38dbbe5a0c0b",
+      "tilesSha256": "cdb62d2f4fb82ab95bd62a497536dd2f5e5ba6c6873654fe0cfda157b380b2f5",
+      "tileCount": 35,
+      "walkmaskSha256": "bfadbc820efde71d6b35731be8cbdb31d01574f6875efc9dc61c19d314e348ed",
+      "walkmaskPackedSha256": "aa04dda4ace54cb0dcfbff8d1c3ed69b8e38cc4b667f2f8aaeeb1c40ae479b2f",
+      "navigationSha256": "a059ab2b74c8e6d2106fe1ec0bf758052156f2c07f9e8cef9b9fb3529ec750df"
+    },
+    "mid-autumn": {
+      "resourceRoot": "World/QdaoMaps20261102/map11000/map03-festivals-v001/mid-autumn/67d93ce508cc0c2437430f40e87a7f7e9640140456bb81b4409f083872821406/",
+      "layoutSha256": "67d93ce508cc0c2437430f40e87a7f7e9640140456bb81b4409f083872821406",
+      "layoutPixels": [
+        1792,
+        1280
+      ],
+      "sourceSha256": "65e57d3f5aa1563cf718fb6e393727fcb8838e04d8cecdd3a58db94e03723dae",
+      "tilesSha256": "7e836eb00e10e7060aa656668b5460b1993751f32e2ea8d45c5ad20e7fd0bfeb",
+      "tileCount": 35,
+      "walkmaskSha256": "bfadbc820efde71d6b35731be8cbdb31d01574f6875efc9dc61c19d314e348ed",
+      "walkmaskPackedSha256": "aa04dda4ace54cb0dcfbff8d1c3ed69b8e38cc4b667f2f8aaeeb1c40ae479b2f",
+      "navigationSha256": "a059ab2b74c8e6d2106fe1ec0bf758052156f2c07f9e8cef9b9fb3529ec750df"
+    }
+  },
+  "offlineScene": "Assets/Scenes/World/Map11000.unity"
+}

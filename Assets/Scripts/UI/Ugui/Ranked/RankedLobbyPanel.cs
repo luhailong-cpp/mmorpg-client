@@ -191,7 +191,7 @@ namespace MmorpgClient.UI.Ugui.Ranked
             CreateLabel("PetPresetHeading", _root, 675f, 668f, 150f, 36f, "宝宝战法", 27f, JadeHeading, bold: true);
             CreateLabel("PetPresetSub", _root, 804f, 670f, 520f, 32f, "与人物战法独立选择 · 零宠账号自动使用默认竞技宝宝", 18f, InkMuted);
             uint[] petIds = { 201u, 202u, 203u };
-            string[] petNames = { "破甲 · 金猊", "灵咒 · 绛铃", "护主 · 石灵" };
+            string[] petNames = { "破甲 · 绯耳灵", "灵咒 · 绛铃", "护主 · 苍嶂麟" };
             string[] petTags = { "先削防", "法攻与毒", "治疗与护罩" };
             for (int i = 0; i < 3; i++)
             {

@@ -36,7 +36,7 @@ namespace MmorpgClient.App
             public uint zone = 1;
             public bool prepareDedicatedAccount;
             public uint level = 60;
-            public uint petTableId = 1;
+            public uint petTableId = 6;
             public uint[] characterSkills = { 10010, 10040 };
             public uint[] petSkills = { 10010 };
             public int width = 2560, height = 1080;

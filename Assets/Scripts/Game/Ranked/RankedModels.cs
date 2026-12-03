@@ -437,9 +437,9 @@ namespace MmorpgClient.Game.Ranked
 
         public static string PetDefaultSpeciesName(uint presetId) => presetId switch
         {
-            201 => "金猊",
+            201 => "绯耳灵",
             202 => "绛铃",
-            203 => "石灵",
+            203 => "苍嶂麟",
             _ => "竞技灵宠",
         };
     }

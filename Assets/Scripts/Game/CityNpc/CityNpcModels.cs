@@ -371,11 +371,11 @@ namespace MmorpgClient.Game.CityNpc
             "潮起月汐，顺路捎信一并出发"
         };
 
-        /// <summary>主城已验单连通地标站位（全部取自 biyuan-body-20261123/navigation.json component=0，且与神秘商人 6 点零重合）。</summary>
+        /// <summary>主城已验单连通地标站位（全部取自 guiyuan-rebuild-20261127/navigation.json component=0，且与神秘商人 6 点零重合）。</summary>
         public static readonly IReadOnlyList<CityNpcDefinition> Npcs = new[]
         {
             new CityNpcDefinition(
-                "guiyuan_smith", "钟百炼", "器坊铸师", "西廊炉坊口", 90.0f, 94.75f,
+                "guiyuan_smith", "钟百炼", "器坊铸师", "武库前街", 187.5f, 96.0f,
                 "11_jade_fist_flat_top_boy",
                 "打铁讲究火候，换流派讲究轻快。首套装备升档、打磨品相、拆技制书，在炉坊都能原件保底。",
                 "炉火正旺，旧装原地升档绝不损强化！",
@@ -398,7 +398,7 @@ namespace MmorpgClient.Game.CityNpc
                     ["20_star_formation_master_girl"] = "星璇宗师大驾光临，这炉坊凡铁倒显得拙朴，十八星印果然气象非凡。"
                 }),
             new CityNpcDefinition(
-                "guiyuan_merchant", "宋满仓", "牙行掌柜", "南中廊市口", 118.75f, 105.0625f,
+                "guiyuan_merchant", "宋满仓", "牙行掌柜", "钱庄前街", 155.0f, 96.0f,
                 "21_lidazui_hair_cook_boy",
                 "归元城做买卖讲究明码实价、双边托管。万象阁流通可交易货，百宝阁直售永久收藏与轻便利，绝不设套路。",
                 "万象阁明码托管，游历手记零打卡随时补领！",
@@ -422,7 +422,7 @@ namespace MmorpgClient.Game.CityNpc
                     ["20_star_formation_master_girl"] = "星璇宗师不图重金只认破阵实绩，今日来市口可是替新人挑件顺手法宝？"
                 }),
             new CityNpcDefinition(
-                "guiyuan_sparring", "齐问锋", "演武执事", "中庭北阶", 121.25f, 161.0f,
+                "guiyuan_sparring", "齐问锋", "演武执事", "演武西阶", 190.0f, 52.0f,
                 "10_crimson_spear_girl",
                 "换完加点、战法和灵宠，别急着硬闯排位——先在我这儿敲两轮铁甲木桩验验出手序和伤害，或者破三道演武残局热热手。",
                 "演武木桩无损试招，三道回合残局随时破阵！",
@@ -446,7 +446,7 @@ namespace MmorpgClient.Game.CityNpc
                     ["20_star_formation_master_girl"] = "星璇宗师莅临演武阶，不妨替后辈试试这三道残局火候够不够。"
                 }),
             new CityNpcDefinition(
-                "guiyuan_elder", "玄衡子", "观星长老", "钟鼓阶前", 241.25f, 172.25f,
+                "guiyuan_elder", "玄衡子", "观星长老", "太极西坛", 125.0f, 64.0f,
                 "20_star_formation_master_girl",
                 "五行生克循环不息，战法装配讲求克制与协防。首领试炼、五行幻境与试炼志皆在此处接引，无日清枷锁，有空便来求道。",
                 "观星推演五行相生，首领试炼与幻境随时启阵。",
@@ -470,7 +470,7 @@ namespace MmorpgClient.Game.CityNpc
                     ["20_star_formation_master_girl"] = "星璇归位！观星台铜盘犹温，归元城的风，今夜随你细赏。"
                 }),
             new CityNpcDefinition(
-                "guiyuan_constable", "顾青崖", "巡城执令", "中央廊道", 193.75f, 169.4375f,
+                "guiyuan_constable", "顾青崖", "巡城执令", "北门仪道", 42.0f, 130.0f,
                 "07_moon_shadow_assassin_girl",
                 "归元城内永为和平安全区，城外三图恩怨帮战各凭本事。近来巷口又添了几桩奇谈怪事，若你有十分钟闲暇，可愿替我走一趟？",
                 "归元城永久免战；城中奇谈短案随时可查！",
@@ -493,7 +493,7 @@ namespace MmorpgClient.Game.CityNpc
                     ["20_star_formation_master_girl"] = "有星璇宗师坐镇中庭，连最棘手的悬赏逃犯也不敢靠近归元城半步。"
                 }),
             new CityNpcDefinition(
-                "guiyuan_herbalist", "温半夏", "百草堂主", "东廊药铺口", 255.3125f, 144.75f,
+                "guiyuan_herbalist", "温半夏", "百草堂主", "东市林荫", 276.0f, 108.0f,
                 "03_lotus_healer_girl",
                 "灵宠随主同修、手动出招才见灵性。药庐备齐了灵兽养护与技能条目指引，另有一桩寒霜试药奇谈，闲时不妨来搭把手。",
                 "灵宠五阶同档封顶，药庐奇谈随时可试演。",
@@ -516,7 +516,7 @@ namespace MmorpgClient.Game.CityNpc
                     ["20_star_formation_master_girl"] = "星璇夜观星象露重风凉，这包安神莲心请一定收下。"
                 }),
             new CityNpcDefinition(
-                "guiyuan_ferryman", "周行舟", "驿渡管事", "南桥渡口", 240.0f, 38.5f,
+                "guiyuan_ferryman", "周行舟", "驿渡管事", "南门通衢", 266.0f, 22.0f,
                 "19_spirit_beast_tamer_boy",
                 "归元城通八景岛、月汐湾与碧渊水宫，灵潮每时辰轮换不催人。你若正好要出海寻宠打本，顺路替街坊捎个信物也挺有意思。",
                 "三图灵潮轮转直传，不限时顺路捎物随时可接！",
@@ -539,7 +539,7 @@ namespace MmorpgClient.Game.CityNpc
                     ["20_star_formation_master_girl"] = "星璇宗师出行无需看潮候，渡口舟楫随时听候调遣。"
                 }),
             new CityNpcDefinition(
-                "guiyuan_storyteller", "莫听风", "茶肆说书人", "桥畔茶亭", 186.25f, 117.25f,
+                "guiyuan_storyteller", "莫听风", "茶肆说书人", "武坪清茗", 65.0f, 70.5f,
                 "15_water_dragon_scholar_boy",
                 "留灯院旧友、水火冰锋、清音济世——归元城最动人的不是神兵数值，是人情奇谈。来求一支今日五行签，或把你的江湖名帖挂上茶壁吧！",
                 "求支灵潮五行签，亮出你的江湖名帖与同行之约！",

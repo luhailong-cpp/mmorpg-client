@@ -382,9 +382,9 @@ namespace MmorpgClient.Game.TacticalPuzzle
             return presetId switch
             {
                 0u => "单人无宠",
-                201u => "破甲灵兽",
-                202u => "灵咒玄狐",
-                203u => "护主瑞龟",
+                201u => "破甲 · 绯耳灵",
+                202u => "灵咒 · 绛铃",
+                203u => "护主 · 苍嶂麟",
                 _ => $"灵宠#{presetId}",
             };
         }

@@ -175,16 +175,17 @@ namespace MmorpgClient.World.CurrentMaps
             float height = Manifest.worldRect.height / Manifest.rows;
             UpdatePrefetchDirection(view.center, Math.Min(width, height));
             var prefetchCenter = view.center + new Vector2(_prefetchDirection.x * width, _prefetchDirection.y * height) * .75f;
+            var renderRect = Manifest.RenderWorldRect;
             foreach (var tile in _tiles)
             {
                 tile.Wanted = false;
-                tile.Visible = tile.Rect.Overlaps(view);
+                tile.Visible = tile.Rect.Overlaps(view) && tile.Rect.Overlaps(renderRect);
             }
             _hexIndex.Query(view, _focusPoint ?? view.center, _candidates);
             foreach (int index in _candidates)
             {
                 var tile = _tiles[index];
-                if (tile.RetryAfter > now) continue;
+                if (tile.RetryAfter > now || !tile.Rect.Overlaps(renderRect)) continue;
                 bool visible = tile.Visible;
                 // 六边形确定候选区域，纹理预算独立计数；可见块优先，再预取前进方向的邻片。
                 float distance = (tile.Rect.center - (visible ? view.center : prefetchCenter)).sqrMagnitude;
@@ -333,7 +334,7 @@ namespace MmorpgClient.World.CurrentMaps
 
         private void CreateQuad(Tile tile, Texture2D texture)
         {
-            if (!TryComputeEffectiveTileQuad(tile.Rect, Manifest.EffectiveWorldRect, Manifest.tilePixels,
+            if (!TryComputeEffectiveTileQuad(tile.Rect, Manifest.RenderWorldRect, Manifest.tilePixels,
                 out var quadRect, out var uvOffset, out var uvScale))
             {
                 Release(tile);

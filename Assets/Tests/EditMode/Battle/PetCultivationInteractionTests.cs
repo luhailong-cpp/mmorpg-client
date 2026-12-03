@@ -197,9 +197,9 @@ namespace MmorpgClient.Tests.EditMode.Battle
             _inBattle = true;
             _client.Allocate(900001, new Dictionary<uint, uint> { [401] = 3 });
             _client.ResetPoints(900001); _client.Summon(900001); _client.Recall();
-            _client.Rename(900001, "新名字"); _client.GmGrantPet(1); _client.AutoAllocate(900001);
+            _client.Rename(900001, "新名字"); _client.GmGrantPet(6); _client.AutoAllocate(900001);
             Assert.That(_net.Calls, Is.Empty); Assert.That(_client.Busy, Is.False);
-            Assert.That(_client.PurchaseBlockedReason(1), Is.EqualTo(PetClient.CultivationLockedMessage));
+            Assert.That(_client.PurchaseBlockedReason(6), Is.EqualTo(PetClient.CultivationLockedMessage));
             _client.RequestList(); Assert.That(_net.CallsOf(MessageIds.GetPetList), Has.Count.EqualTo(1));
             _net.CallsOf(MessageIds.GetPetList).Single().Respond(new GetPetListResponse { Pets = _list });
             _inBattle = false; _client.Allocate(900001, new Dictionary<uint, uint> { [401] = 3 });
@@ -350,7 +350,7 @@ namespace MmorpgClient.Tests.EditMode.Battle
             var list = new PetListInfo { MaxPets = 8 };
             for (uint i = 0; i < 2; i++)
             {
-                var pet = new PetInfo { PetId = 900001 + i, PetTableId = 1, ModelId = 1001, Name = "测试宝宝" + i, Level = 12, RemainingPoints = 3 };
+                var pet = new PetInfo { PetId = 900001 + i, PetTableId = 6, ModelId = 1006, Name = "测试宝宝" + i, Level = 12, RemainingPoints = 3 };
                 string[] names = { "体质", "灵力", "力量", "敏捷" };
                 for (uint d = 0; d < 4; d++) pet.Dimensions.Add(new PetDimensionInfo { DimensionId = 401 + d,
                     Name = names[d], Allocated = 2, Value = 35, Cap = d == 0 ? 3u : 100u });

@@ -81,8 +81,16 @@ internal static class Program
                 world: new MapDeliveryRect { width = 10, height = 1440 },
                 effective: new MapDeliveryRect { width = 10, height = 1440 },
                 image: new MapDeliveryRect { width = 1024, height = 147456 }, referenceWidth: 1, referenceHeight: 144) == null));
-            Check("145 total rejected", () => Require(Geometry(145, 1) != null));
-            Check("17 by 9 over cap rejected", () => Require(Geometry(17, 9) != null));
+            Check("12 by 14 (168) 2048 HD grid accepted", () => Require(Geometry(12, 14, pixels: 2048,
+                world: new MapDeliveryRect { width = 192, height = 224 },
+                effective: new MapDeliveryRect { y = 2.90625f, width = 176.875f, height = 221.09375f },
+                image: new MapDeliveryRect { width = 22640, height = 28300 }, referenceWidth: 11320, referenceHeight: 14150) == null));
+            Check("20 by 13 (260) 2048 HD16x grid with sub-pixel rounding accepted", () => Require(Geometry(20, 13, pixels: 2048,
+                world: new MapDeliveryRect { x = -154f, y = -110f, width = 315.392f, height = 205.0048f },
+                effective: new MapDeliveryRect { x = -154f, y = -94.896484375f, width = 308f, height = 189.814453125f },
+                image: new MapDeliveryRect { x = 0, y = 11, width = 40000, height = 24652 }, referenceWidth: 10000, referenceHeight: 6163) == null));
+            Check("289 total rejected", () => Require(Geometry(289, 1) != null));
+            Check("21 by 14 over cap rejected", () => Require(Geometry(21, 14) != null));
             Check("zero grid rejected", () => Require(Geometry(0, 8) != null));
             Check("negative grid rejected", () => Require(Geometry(-1, 8) != null));
             Check("multiplication overflow rejected", () => Require(Geometry(int.MaxValue, int.MaxValue) != null));
@@ -178,6 +186,101 @@ internal static class Program
                 m.Validate(); var snapshot = m.Snapshot(); m.clientOnly = false;
                 snapshot.Validate(); Require(snapshot.clientOnly && !Map().clientOnly);
             });
+            Check("multi-source derived canvas source and padded/interior tiles validate", () =>
+            {
+                var imgRect = new MapDeliveryRect { x = 0, y = 404, width = 7168, height = 6360 };
+                var canvas = new MapDerivedCanvasSource
+                {
+                    artMasterPath = "masters/spring-499.png",
+                    artMasterSha256 = new string('b', 64),
+                    artMasterWidth = 4950,
+                    artMasterHeight = 4392,
+                    scaledMasterPath = "max-pixel/spring-499.png",
+                    scaledMasterSha256 = new string('c', 64),
+                    scaledMasterWidth = 7168,
+                    scaledMasterHeight = 6360,
+                    generationRecords = new[]
+                    {
+                        new MapGenerationRecord { recordPath = "records/generation/r1c1.generation.json", nativeSha256 = new string('d', 64), nativeWidth = 1332, nativeHeight = 1181 },
+                        new MapGenerationRecord { recordPath = "records/generation/mid497-table.generation.json", nativeSha256 = new string('e', 64), nativeWidth = 1647, nativeHeight = 955 }
+                    }
+                };
+                Require(MapDeliveryContract.ValidateDerivedCanvasSource(canvas, 1024, imgRect, 4950, 4392) == null);
+                var topPadded = new MapTileDerivedSource
+                {
+                    masterSha256 = canvas.scaledMasterSha256,
+                    operation = "lossless-crop-of-edge-extended-master",
+                    sourcePixelRect = new MapPixelRect { x = 0, y = 0, width = 1024, height = 620 },
+                    effectivePixels = 1024L * 620L,
+                    paddingPixels = 1024L * 404L
+                };
+                Require(MapDeliveryContract.ValidateDerivedTileSource(topPadded, canvas, 1, 1, 1024, imgRect, Sha) == null);
+                var interior = new MapTileDerivedSource
+                {
+                    masterSha256 = canvas.scaledMasterSha256,
+                    operation = "lossless-crop-of-edge-extended-master",
+                    sourcePixelRect = new MapPixelRect { x = 1024, y = 620, width = 1024, height = 1024 },
+                    effectivePixels = 1024L * 1024L,
+                    paddingPixels = 0L
+                };
+                Require(MapDeliveryContract.ValidateDerivedTileSource(interior, canvas, 2, 2, 1024, imgRect, Sha) == null);
+            });
+            Check("multi-source derived rejects forged scaled master as native receipt or tile sha", () =>
+            {
+                var imgRect = new MapDeliveryRect { x = 0, y = 404, width = 7168, height = 6360 };
+                var forged = new MapDerivedCanvasSource
+                {
+                    artMasterPath = "masters/spring-499.png",
+                    artMasterSha256 = new string('b', 64),
+                    artMasterWidth = 4950,
+                    artMasterHeight = 4392,
+                    scaledMasterPath = "max-pixel/spring-499.png",
+                    scaledMasterSha256 = new string('c', 64),
+                    scaledMasterWidth = 7168,
+                    scaledMasterHeight = 6360,
+                    generationRecords = new[]
+                    {
+                        new MapGenerationRecord { recordPath = "records/generation/r1c1.generation.json", nativeSha256 = new string('c', 64), nativeWidth = 7168, nativeHeight = 6360 }
+                    }
+                };
+                Require(MapDeliveryContract.ValidateDerivedCanvasSource(forged, 1024, imgRect, 4950, 4392) != null);
+                forged.generationRecords[0].nativeSha256 = new string('d', 64);
+                Require(MapDeliveryContract.ValidateDerivedCanvasSource(forged, 1024, imgRect, 4950, 4392) == null);
+                var badTile = new MapTileDerivedSource
+                {
+                    masterSha256 = forged.scaledMasterSha256,
+                    operation = "lossless-crop-of-edge-extended-master",
+                    sourcePixelRect = new MapPixelRect { x = 0, y = 0, width = 1024, height = 620 },
+                    effectivePixels = 1024L * 620L,
+                    paddingPixels = 1024L * 404L
+                };
+                Require(MapDeliveryContract.ValidateDerivedTileSource(badTile, forged, 1, 1, 1024, imgRect, forged.scaledMasterSha256) != null);
+                badTile.sourcePixelRect.height = 621;
+                Require(MapDeliveryContract.ValidateDerivedTileSource(badTile, forged, 1, 1, 1024, imgRect, Sha) != null);
+            });
+            Check("multi-source 2048 derived canvas accepts real >=1024 regional native receipts and rejects <1024 previews", () =>
+            {
+                var imgRect = new MapDeliveryRect { x = 0, y = 0, width = 16000, height = 20000 };
+                var canvas = new MapDerivedCanvasSource
+                {
+                    artMasterPath = "art/master-495.png",
+                    artMasterSha256 = new string('b', 64),
+                    artMasterWidth = 16000,
+                    artMasterHeight = 20000,
+                    scaledMasterPath = "art/master-495.png",
+                    scaledMasterSha256 = new string('c', 64),
+                    scaledMasterWidth = 16000,
+                    scaledMasterHeight = 20000,
+                    generationRecords = new[]
+                    {
+                        new MapGenerationRecord { recordPath = "source/generation.json", nativeSha256 = new string('d', 64), nativeWidth = 1254, nativeHeight = 1254 }
+                    }
+                };
+                Require(MapDeliveryContract.ValidateDerivedCanvasSource(canvas, 2048, imgRect, 8000, 10000) == null);
+                canvas.generationRecords[0].nativeWidth = 512;
+                canvas.generationRecords[0].nativeHeight = 512;
+                Require(MapDeliveryContract.ValidateDerivedCanvasSource(canvas, 2048, imgRect, 8000, 10000) != null);
+            });
             foreach (var file in new[] { "Assets/Scripts/World/CurrentMaps/MapDeliveryContract.cs",
                 "Assets/Scripts/World/CurrentMaps/CurrentMapCatalog.cs", "Assets/Scripts/World/CurrentMaps/CurrentMapTilesManifest.cs",
                 "Assets/Scripts/World/CurrentMaps/CurrentMapTileStreaming.cs", "Assets/Scripts/World/CurrentMaps/CurrentMapBuilder.cs",
@@ -195,6 +298,101 @@ internal static class Program
             Check("duplicate runtime coordinates rejected", () => { var m = ModernManifest(); m.tiles[1] = m.tiles[0]; Require(!Valid(m)); });
             Check("wrong runtime artifact dimensions rejected", () => { var m = ModernManifest(); m.tilePixels = 1254; Require(!Valid(m)); });
             Check("preview-like delivery gate rejected", () => { var m = ModernManifest(); m.deliveryStatus = "partial_native_tiles"; Require(!Valid(m)); });
+            Check("multi-source derived manifest accepted and rejects fake native fields", () =>
+            {
+                var m = new CurrentMapTilesManifest
+                {
+                    schemaVersion = 2, deliveryStatus = "formal_runtime_tiles", key = "test-map",
+                    sceneId = 21, revision = "v001", appearance = "normal", resourceRoot = Map().appearances[0].resourceRoot,
+                    layoutSha256 = Sha, tilePixels = 1024, columns = 7, rows = 7,
+                    worldRect = new UnityEngine.Rect(-77, -77, 154, 154),
+                    effectiveWorldRect = new MapDeliveryRect { x = -77, y = -68.3203125f, width = 154, height = 136.640625f },
+                    imageRect = new MapDeliveryRect { x = 0, y = 404, width = 7168, height = 6360 },
+                    referenceWidth = 4950, referenceHeight = 4392,
+                    sourceKind = MapDeliveryContract.MultiSourceDerivedCanvasKind,
+                    derivedCanvasSource = new MapDerivedCanvasSource
+                    {
+                        artMasterPath = "masters/spring-499.png", artMasterSha256 = new string('b', 64), artMasterWidth = 4950, artMasterHeight = 4392,
+                        scaledMasterPath = "max-pixel/spring-499.png", scaledMasterSha256 = new string('c', 64), scaledMasterWidth = 7168, scaledMasterHeight = 6360,
+                        generationRecords = new[] { new MapGenerationRecord { recordPath = "records/generation/r1c1.generation.json", nativeSha256 = new string('d', 64), nativeWidth = 1332, nativeHeight = 1181 } }
+                    },
+                    tiles = new CurrentMapTilesManifest.Entry[49]
+                };
+                for (int i = 0; i < 49; i++)
+                {
+                    int row = i / 7 + 1, col = i % 7 + 1;
+                    int y0 = Math.Max((row - 1) * 1024, 404), y1 = Math.Min(row * 1024, 404 + 6360);
+                    int h = Math.Max(0, y1 - y0);
+                    m.tiles[i] = new CurrentMapTilesManifest.Entry
+                    {
+                        row = row, column = col, resourcePath = m.resourceRoot + $"tiles/r{row:00}_c{col:00}",
+                        sha256 = Sha, bytes = 1024,
+                        derivedFrom = new MapTileDerivedSource
+                        {
+                            masterSha256 = m.derivedCanvasSource.scaledMasterSha256,
+                            operation = "lossless-crop-of-edge-extended-master",
+                            sourcePixelRect = new MapPixelRect { x = (col - 1) * 1024, y = y0 - 404, width = 1024, height = h },
+                            effectivePixels = 1024L * h,
+                            paddingPixels = 1024L * (1024 - h)
+                        }
+                    };
+                }
+                Require(Valid(m));
+                m.tiles[0].nativeSha256 = Sha;
+                Require(!Valid(m));
+                m.tiles[0].nativeSha256 = null;
+                m.sourceKind = "unknown_source_kind";
+                Require(!Valid(m));
+            });
+            Check("renderFullCanvas accepts full-raster art covering effective gameplay bounds", () =>
+            {
+                var m = new CurrentMapTilesManifest
+                {
+                    schemaVersion = 2, deliveryStatus = "formal_runtime_tiles", key = "test-map",
+                    sceneId = 21, revision = "v001", appearance = "normal", resourceRoot = Map().appearances[0].resourceRoot,
+                    layoutSha256 = Sha, tilePixels = 2048, columns = 7, rows = 8, renderFullCanvas = true,
+                    worldRect = new UnityEngine.Rect(0, 0, 224, 256),
+                    effectiveWorldRect = new MapDeliveryRect { x = 0.09375f, y = 0f, width = 223.8125f, height = 256f },
+                    imageRect = new MapDeliveryRect { x = 0, y = 0, width = 14336, height = 16384 },
+                    referenceWidth = 4950, referenceHeight = 5662,
+                    tiles = new CurrentMapTilesManifest.Entry[56]
+                };
+                for (int i = 0; i < 56; i++)
+                {
+                    int row = i / 7 + 1, col = i % 7 + 1;
+                    m.tiles[i] = new CurrentMapTilesManifest.Entry { row = row, column = col,
+                        resourcePath = m.resourceRoot + $"tiles/r{row:00}_c{col:00}", sha256 = Sha, nativeSha256 = Sha,
+                        nativePixels = 2048, bytes = 1024 };
+                }
+                Require(Valid(m) && m.RenderWorldRect == m.WorldRect);
+                m.artImageRect = new MapDeliveryRect { x = 0, y = 0, width = 14336, height = 16384 };
+                Require(!Valid(m));
+            });
+            Check("artImageRect separates per-appearance art bounds from shared effectiveWorldRect", () =>
+            {
+                var m = new CurrentMapTilesManifest
+                {
+                    schemaVersion = 2, deliveryStatus = "formal_runtime_tiles", key = "test-map",
+                    sceneId = 21, revision = "v001", appearance = "normal", resourceRoot = Map().appearances[0].resourceRoot,
+                    layoutSha256 = Sha, tilePixels = 1024, columns = 10, rows = 6,
+                    worldRect = new UnityEngine.Rect(0, 0, 200, 120),
+                    effectiveWorldRect = new MapDeliveryRect { x = 0, y = 8.28125f, width = 171.875f, height = 111.71875f },
+                    imageRect = new MapDeliveryRect { x = 0, y = 0, width = 8800, height = 5720 },
+                    artImageRect = new MapDeliveryRect { x = 0, y = 0, width = 8804, height = 5720 },
+                    referenceWidth = 4400, referenceHeight = 2860,
+                    tiles = new CurrentMapTilesManifest.Entry[60]
+                };
+                for (int i = 0; i < 60; i++)
+                {
+                    int row = i / 10 + 1, col = i % 10 + 1;
+                    m.tiles[i] = new CurrentMapTilesManifest.Entry { row = row, column = col,
+                        resourcePath = m.resourceRoot + $"tiles/r{row:00}_c{col:00}", sha256 = Sha, nativeSha256 = Sha,
+                        nativePixels = 1024, bytes = 1024 };
+                }
+                Require(Valid(m) && Math.Abs(m.RenderWorldRect.width - 171.953125f) < 0.001f);
+                m.artImageRect.width = 10241;
+                Require(!Valid(m));
+            });
             Check("retired schemaVersion 1 rejected", () =>
             {
                 var m = new CurrentMapTilesManifest { schemaVersion = 1, key = "main", sceneId = 1u,

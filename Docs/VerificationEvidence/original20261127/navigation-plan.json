@@ -1,0 +1,151 @@
+{
+  "schemaVersion": 1,
+  "sourceKind": "pre_built_delivery_walkmask",
+  "sourceWalkmaskPath": "designs/pc11005-original-20261127/runtime/spring/walkmask.txt",
+  "sourceWalkmaskSha256": "869534fefa1f3e82a50ce4fd9911a634b8a39d39f8c9a3973c41f546e1e6d77d",
+  "sourceWalkmaskPackedSha256": "8ec4b82be29d3f8b68da37c425f45a8ec0123e203e4df4eda9854caae627668b",
+  "handoffPackageCommit": "a44c472204fdf705e8994db9a36d29fa4c375b7e",
+  "artPackageCommit": "77abac4f00e9e4285952bc549cbb070f4d315ed8",
+  "maps": {
+    "map11005": {
+      "canvasPixels": [
+        10240,
+        7168
+      ],
+      "imageRect": {
+        "x": 128.0,
+        "y": 8.0,
+        "width": 9983.0,
+        "height": 7152.0
+      },
+      "worldRect": {
+        "x": -4.295302013422819,
+        "y": -0.2684563758389262,
+        "width": 343.6241610738255,
+        "height": 240.53691275167785
+      },
+      "effectiveWorldRect": {
+        "x": 0.0,
+        "y": 0.0,
+        "width": 335.0,
+        "height": 240.0
+      },
+      "referencePixels": [
+        6700,
+        4800
+      ],
+      "cellSize": 0.5,
+      "walkmaskColumns": 688,
+      "walkmaskRows": 482,
+      "expectedConnectedComponents": 1,
+      "spawnWorld": {
+        "x": 23.5,
+        "y": 0.0,
+        "z": 80.0
+      },
+      "landmarkWorlds": {
+        "spawn": {
+          "x": 23.5,
+          "y": 0.0,
+          "z": 80.0
+        },
+        "west_dock": {
+          "x": 39.9547,
+          "y": 0.0,
+          "z": 80.9815
+        },
+        "nw_market": {
+          "x": 80.4547,
+          "y": 0.0,
+          "z": 133.9815
+        },
+        "north_square": {
+          "x": 167.4547,
+          "y": 0.0,
+          "z": 148.4815
+        },
+        "center_bridge": {
+          "x": 163.4547,
+          "y": 0.0,
+          "z": 80.9815
+        },
+        "south_lane": {
+          "x": 150.4547,
+          "y": 0.0,
+          "z": 35.9815
+        },
+        "ne_terrace": {
+          "x": 271.9547,
+          "y": 0.0,
+          "z": 151.9815
+        },
+        "east_wharf": {
+          "x": 258.4547,
+          "y": 0.0,
+          "z": 55.9815
+        },
+        "se_courtyard": {
+          "x": 258.9547,
+          "y": 0.0,
+          "z": 42.9815
+        }
+      },
+      "blockedLandmarkWorlds": {
+        "blocked_north_water": {
+          "x": 146.4547,
+          "y": 0.0,
+          "z": 189.9815
+        },
+        "blocked_south_water": {
+          "x": 169.9547,
+          "y": 0.0,
+          "z": 23.4815
+        },
+        "blocked_center_roof": {
+          "x": 166.4547,
+          "y": 0.0,
+          "z": 119.9815
+        },
+        "blocked_east_edge": {
+          "x": 316.4547,
+          "y": 0.0,
+          "z": 119.9815
+        }
+      },
+      "connectedLandmarkPairs": [
+        [
+          "spawn",
+          "west_dock"
+        ],
+        [
+          "spawn",
+          "nw_market"
+        ],
+        [
+          "spawn",
+          "north_square"
+        ],
+        [
+          "spawn",
+          "center_bridge"
+        ],
+        [
+          "spawn",
+          "south_lane"
+        ],
+        [
+          "spawn",
+          "ne_terrace"
+        ],
+        [
+          "spawn",
+          "east_wharf"
+        ],
+        [
+          "spawn",
+          "se_courtyard"
+        ]
+      ]
+    }
+  }
+}

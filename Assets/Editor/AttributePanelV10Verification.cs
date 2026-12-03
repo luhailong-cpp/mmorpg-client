@@ -443,9 +443,9 @@ public static class AttributePanelV10Verification
     private static PetListInfo PetFixture(int count)
     {
         var data = new PetListInfo { MaxPets = 10, ActivePetId = count == 0 ? 0UL : 1UL };
-        string[] names = { "绛铃", "石灵", "金猊", "桂灯童" };
-        uint[] tableIds = { 6u, 2u, 3u, 8u };
-        uint[] modelIds = { 1006u, 1002u, 1003u, 1008u };
+        string[] names = { "绛铃", "苍嶂麟", "绯耳灵", "桂灯童" };
+        uint[] tableIds = { 6u, 12u, 18u, 8u };
+        uint[] modelIds = { 1006u, 1012u, 1018u, 1008u };
         string[] dimensions = { "体质", "灵力", "力量", "敏捷" };
         for (int i = 0; i < count; i++)
         {

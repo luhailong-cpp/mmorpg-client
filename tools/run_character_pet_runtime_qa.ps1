@@ -1,4 +1,4 @@
-#requires -Version 7.0
+﻿#requires -Version 7.0
 <#
 .SYNOPSIS
   Prepare/run a real Bootstrap player UI acceptance plan using an isolated local QA account.
@@ -103,7 +103,7 @@ if ($IncludeBattle) {
 }
 $plan = [ordered]@{
     outputDirectory=$OutputDirectory;account=$Account;passwordEnvironment=$PasswordEnvironment;
-    zone=$Zone;prepareDedicatedAccount=($PrepareDedicatedAccount.IsPresent -or $PrepareBaseOnly.IsPresent);level=60;petTableId=1;
+    zone=$Zone;prepareDedicatedAccount=($PrepareDedicatedAccount.IsPresent -or $PrepareBaseOnly.IsPresent);level=60;petTableId=6;
     characterSkills=$(if($PrepareBaseOnly){@()}else{@(10010,10040)});petSkills=$(if($PrepareBaseOnly){@()}else{@(10010)});width=2560;height=1080;steps=$steps.ToArray()
 }
 if ($PrepareBaseOnly) { $plan.characterSkills=@(); $plan.petSkills=@() }

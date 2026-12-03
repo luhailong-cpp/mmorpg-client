@@ -73,12 +73,12 @@ namespace MmorpgClient.World.Tianyong
             if (player.transform.parent == null) player.transform.SetParent(transform, true);
             player.transform.position = TianyongMapDefinition.DefaultSpawn;
 
-            // Same look as production actors: the qdao walk sprite when present
-            // and a name label parked under the feet.
+            // Same look as production actors: the qdao walk sprite (or 30fps 2D skeletal rig)
+            // when present and a name label parked under the feet.
             characterId = QdaoCharacterCatalog.ResolveVisualId(characterId);
             QdaoBoySpriteAnimator.TryAttach(player, characterId);
             _playerLabel = WorldNameplate.Create(player.transform,
-                QdaoCharacterCatalog.Find(characterId)?.Name ?? "云行客", WorldNameplate.LocalPlayerColor);
+                Qdao2DSkeletalRigCatalog.ResolveDisplayName(characterId) ?? "云行客", WorldNameplate.LocalPlayerColor);
             WorldLabelBillboard.Attach(_playerLabel.gameObject);
 
             _playerController = player.GetComponent<TianyongPlayerController>();
@@ -210,7 +210,10 @@ namespace MmorpgClient.World.Tianyong
         public bool SelectCharacter(string id)
         {
             id = QdaoCharacterCatalog.ResolveVisualId(id);
-            if (QdaoCharacterCatalog.Find(id) == null || Player == null) return false;
+            if (Player == null) return false;
+            if (Qdao2DSkeletalRigCatalog.IsPureSkeletalCharacter(id))
+                return SelectSkeletalRig(id);
+            if (QdaoCharacterCatalog.Find(id) == null) return false;
             var previousId = Player.GetComponent<QdaoBoySpriteAnimator>()?.CharacterId;
             if (!QdaoBoySpriteAnimator.TryAttach(Player, id)) return false;
             var animator = Player.GetComponent<QdaoBoySpriteAnimator>();
@@ -224,6 +227,32 @@ namespace MmorpgClient.World.Tianyong
             characterId = id;
             if (_playerLabel != null) _playerLabel.text = QdaoCharacterCatalog.Find(id).Name;
             return true;
+        }
+
+        /// <summary>在天墉城实机场景中直接切换为 30fps Unity 2D 骨骼角色（支持 01_sun_wukong / 01_ice_sword_girl）。</summary>
+        public bool SelectSkeletalRig(string rigId)
+        {
+            if (Player == null || string.IsNullOrWhiteSpace(rigId)) return false;
+            if (!QdaoBoySpriteAnimator.TryAttachSkeletalRig(Player, rigId)) return false;
+            characterId = rigId;
+            if (_playerLabel != null) _playerLabel.text = Qdao2DSkeletalRigCatalog.ResolveDisplayName(rigId) + " (2D骨骼)";
+            return true;
+        }
+
+        private void CycleSkeletalRig()
+        {
+            var ids = Qdao2DSkeletalRigCatalog.RegisteredRigIds;
+            if (ids == null || ids.Length == 0 || Player == null) return;
+            var anim = Player.GetComponent<QdaoBoySpriteAnimator>();
+            int nextIndex = 0;
+            if (anim != null && anim.UsesSkeletalRig)
+            {
+                for (int i = 0; i < ids.Length; i++)
+                {
+                    if (ids[i] == anim.CharacterId) { nextIndex = (i + 1) % ids.Length; break; }
+                }
+            }
+            SelectSkeletalRig(ids[nextIndex]);
         }
 
         /// <summary>验收截图时隐藏左上角的操作提示框。</summary>
@@ -260,6 +289,22 @@ namespace MmorpgClient.World.Tianyong
                     for (var i = 0; i < roster.Count; i++)
                         if (roster[i].Id == characterId) { index = (i + 1) % roster.Count; break; }
                     SelectCharacter(roster[index].Id);
+                }
+                else if (Input.GetKeyDown(KeyCode.F6))
+                {
+                    CycleSkeletalRig();
+                }
+                else if (Input.GetKeyDown(KeyCode.J))
+                {
+                    Player?.GetComponent<QdaoBoySpriteAnimator>()?.PlayAction("attack");
+                }
+                else if (Input.GetKeyDown(KeyCode.K))
+                {
+                    Player?.GetComponent<QdaoBoySpriteAnimator>()?.PlayAction("cast");
+                }
+                else if (Input.GetKeyDown(KeyCode.L))
+                {
+                    Player?.GetComponent<QdaoBoySpriteAnimator>()?.PlayAction("hit");
                 }
             }
 
@@ -312,8 +357,14 @@ namespace MmorpgClient.World.Tianyong
                 DrawSingleMapControls();
                 return;
             }
-            GUI.Box(new Rect(16f, 16f, 400f, 142f),
-                "归元城离线测试\nWASD / 鼠标左键移动，滚轮缩放\nF1 主城  F2 年货  F3 瑞雪  F4 灯会\nF5 切换已完成角色");
+            var activeLabel = Qdao2DSkeletalRigCatalog.ResolveDisplayName(characterId);
+            GUI.Box(new Rect(16f, 16f, 460f, 224f),
+                $"归元城离线实机验收（当前：{activeLabel}）\nWASD / 鼠标左键移动，滚轮缩放\nF1 主城  F2 年货  F3 瑞雪  F4 灯会\nF5 切换老序列帧  |  F6 轮切四大名著 8 大 2D骨骼主角\nJ 攻击  |  K 施法  |  L 受击");
+            if (GUI.Button(new Rect(28f, 142f, 212f, 34f), "F6 下一个 2D骨骼主角")) CycleSkeletalRig();
+            if (GUI.Button(new Rect(250f, 142f, 214f, 34f), "直切：孙悟空 (2D骨骼)")) SelectSkeletalRig("01_sun_wukong");
+            if (GUI.Button(new Rect(28f, 184f, 138f, 34f), "J 攻击 Attack")) Player?.GetComponent<QdaoBoySpriteAnimator>()?.PlayAction("attack");
+            if (GUI.Button(new Rect(176f, 184f, 138f, 34f), "K 施法 Cast")) Player?.GetComponent<QdaoBoySpriteAnimator>()?.PlayAction("cast");
+            if (GUI.Button(new Rect(324f, 184f, 140f, 34f), "L 受击 Hit")) Player?.GetComponent<QdaoBoySpriteAnimator>()?.PlayAction("hit");
         }
 
         private void DrawSingleMapControls()

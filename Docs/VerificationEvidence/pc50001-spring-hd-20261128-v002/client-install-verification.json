@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "key": "map50001",
+  "sceneId": 50001,
+  "name": "地图 50001",
+  "revision": "pc50001-spring-hd-20261128-v002",
+  "hasAlpha": false,
+  "sourceImageCommit": "15b3c1954b76ca7e2f8679d3a2499488009c3b63",
+  "navigationPlanPath": "Docs/VerificationEvidence/pc50001-spring-hd-20261128-v002/navigation-plan.json",
+  "navigationPlanSha256": "381911dc127ead9a3a6a5a1ce66528f3a66092cf24d4ea783d7754cf01611459",
+  "walkmaskPackedSha256": "e3515e33c32abbd85cf60bbb734fc6b7887442c63664d1bb7359eb81f0a9f7ae",
+  "walkableCells": 24622,
+  "componentCount": 1,
+  "spawnWorld": {
+    "x": 68.0,
+    "y": 0.0,
+    "z": 44.0
+  },
+  "appearances": {
+    "spring": {
+      "resourceRoot": "World/QdaoMaps20261102/map50001/pc50001-spring-hd-20261128-v002/spring/8bb453d52aa41cf6e95de260559a1db7be96b742e1fa6e8302b2a5ac0243fccb/",
+      "layoutSha256": "8bb453d52aa41cf6e95de260559a1db7be96b742e1fa6e8302b2a5ac0243fccb",
+      "layoutPixels": [
+        1536,
+        1024
+      ],
+      "sourceSha256": "199792992c36df7f0f52631cb478e066a096d7449784d5b3ce681ccb7ae458f8",
+      "tilesSha256": "4d4c99bb728b8020bd7e00938f66c1518cf50ac51199d334c707f99ea8dd254c",
+      "tileCount": 24,
+      "walkmaskSha256": "f22524f1460f6530f2f5e2b0a78a8c7f7c55cb0f98598cb29a864b2320169928",
+      "walkmaskPackedSha256": "e3515e33c32abbd85cf60bbb734fc6b7887442c63664d1bb7359eb81f0a9f7ae",
+      "navigationSha256": "391f702b6564fccf2fddb1f111119d16871d5301bc7f90d4cfacec302b598dfe"
+    }
+  },
+  "offlineScene": "Assets/Scenes/World/Map50001.unity"
+}

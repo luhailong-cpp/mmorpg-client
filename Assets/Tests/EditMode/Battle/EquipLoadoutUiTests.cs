@@ -452,7 +452,7 @@ namespace MmorpgClient.Tests.EditMode.Battle
             var pets = new[]
             {
                 new EquipLoadoutLinkedPetOption { PetId = 701UL, PetTableId = 6u, Name = "群攻绛铃", Active = true },
-                new EquipLoadoutLinkedPetOption { PetId = 702UL, PetTableId = 2u, Name = "高速控宠", Active = false },
+                new EquipLoadoutLinkedPetOption { PetId = 702UL, PetTableId = 12u, Name = "高速控宠", Active = false },
             };
             var formations = new[]
             {

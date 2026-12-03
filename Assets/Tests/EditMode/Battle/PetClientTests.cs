@@ -131,12 +131,12 @@ namespace MmorpgClient.Tests.EditMode.Battle
         [Test]
         public void GrantRequiresAuthoritativeListAndIgnoresResponseAfterDisconnect()
         {
-            _client.GmGrantPet(5);
+            _client.GmGrantPet(8);
             Assert.That(_net.Calls, Is.Empty);
             _net.PushNotify(MessageIds.NotifyPetListChanged, new PetListChangedS2C { Pets = MakeList() });
-            _client.GmGrantPet(5);
+            _client.GmGrantPet(8);
             var old = _net.CallsOf(MessageIds.GmGrantPet).Single();
-            Assert.That(((GmGrantPetRequest)old.Request).PetTableId, Is.EqualTo(5));
+            Assert.That(((GmGrantPetRequest)old.Request).PetTableId, Is.EqualTo(8));
             _net.RaiseDisconnected();
             old.Respond(new GmGrantPetResponse { Pets = MakeList(activePetId: PetA) });
             Assert.That(_client.HasList, Is.False);

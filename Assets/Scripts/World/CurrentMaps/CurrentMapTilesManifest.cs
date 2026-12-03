@@ -24,8 +24,12 @@ namespace MmorpgClient.World.CurrentMaps
         public CityTileWorldRect worldRect;
         public MapDeliveryRect effectiveWorldRect;
         public MapDeliveryRect imageRect;
+        public MapDeliveryRect artImageRect;
+        public bool renderFullCanvas;
         public int referenceWidth;
         public int referenceHeight;
+        public string sourceKind;
+        public MapDerivedCanvasSource derivedCanvasSource;
         public Entry[] tiles;
 
         [Serializable]
@@ -38,6 +42,7 @@ namespace MmorpgClient.World.CurrentMaps
             public long bytes;
             public string nativeSha256;
             public int nativePixels;
+            public MapTileDerivedSource derivedFrom;
         }
 
         [Serializable]
@@ -56,6 +61,22 @@ namespace MmorpgClient.World.CurrentMaps
 
         public Rect WorldRect => worldRect;
         public Rect EffectiveWorldRect => new Rect(effectiveWorldRect.x, effectiveWorldRect.y, effectiveWorldRect.width, effectiveWorldRect.height);
+        public bool HasArtImageRect => artImageRect.x != 0f || artImageRect.y != 0f || artImageRect.width != 0f || artImageRect.height != 0f;
+        public MapDeliveryRect ActiveArtImageRect => HasArtImageRect ? artImageRect : imageRect;
+        public Rect RenderWorldRect
+        {
+            get
+            {
+                if (renderFullCanvas) return WorldRect;
+                if (!HasArtImageRect || columns < 1 || rows < 1 || tilePixels < 1) return EffectiveWorldRect;
+                double scale = (double)worldRect.width / ((double)columns * tilePixels);
+                float x = (float)(worldRect.x + artImageRect.x * scale);
+                float y = (float)(worldRect.y + worldRect.height - (artImageRect.y + artImageRect.height) * scale);
+                return new Rect(x, y, (float)(artImageRect.width * scale), (float)(artImageRect.height * scale));
+            }
+        }
+        private MapDeliveryRect DeliveryWorldRect => new MapDeliveryRect
+        { x = worldRect.x, y = worldRect.y, width = worldRect.width, height = worldRect.height };
 
         public static CurrentMapTilesManifest Parse(string expectedKey, string sourceJson, string manifestJson,
             string expectedResourceRoot = null, string expectedRevision = null, string expectedAppearance = null)
@@ -93,13 +114,39 @@ namespace MmorpgClient.World.CurrentMaps
             else if (string.IsNullOrWhiteSpace(revision) || !MapDeliveryContract.IsAppearance(appearance) ||
                      !MapDeliveryContract.IsResourcePath(resourceRoot, true))
                 error = "新地图版本、外观或资源目录无效。";
+            else if (renderFullCanvas && HasArtImageRect)
+                error = "Full-canvas rendering and explicit artImageRect are mutually exclusive.";
+            else if (renderFullCanvas && (!DeliveryWorldRect.Contains(effectiveWorldRect) ||
+                     imageRect.x != 0 || imageRect.y != 0 ||
+                     imageRect.width != (long)columns * tilePixels || imageRect.height != (long)rows * tilePixels))
+                error = "Full-canvas art must fill the tile raster and contain the effective gameplay bounds.";
+            else if (HasArtImageRect && (!artImageRect.Valid ||
+                     !new MapDeliveryRect { width = columns * (float)tilePixels, height = rows * (float)tilePixels }.Contains(artImageRect)))
+                error = "Explicit artImageRect must be valid and stay inside the tile raster.";
             else if ((error = MapDeliveryContract.ValidateGeometry(columns, rows, tilePixels,
-                     new MapDeliveryRect { x = worldRect.x, y = worldRect.y, width = worldRect.width, height = worldRect.height },
-                     effectiveWorldRect, imageRect, referenceWidth, referenceHeight)) != null) { }
+                     DeliveryWorldRect, renderFullCanvas ? DeliveryWorldRect : effectiveWorldRect,
+                     imageRect, referenceWidth, referenceHeight)) != null) { }
             else if (tiles == null || tiles.Length != columns * rows)
                 error = "新正式地图要求完整分片，不用预览补缺。";
             else
             {
+                bool multiSourceDerived = string.Equals(sourceKind, MapDeliveryContract.MultiSourceDerivedCanvasKind, StringComparison.Ordinal);
+                bool singleNative = string.IsNullOrEmpty(sourceKind) ||
+                    string.Equals(sourceKind, MapDeliveryContract.SingleNativeSourceKind, StringComparison.Ordinal);
+                if (!multiSourceDerived && !singleNative)
+                {
+                    error = "不支持的切片来源类型。";
+                    return false;
+                }
+                var activeArtRect = ActiveArtImageRect;
+                int derivedRefW = HasArtImageRect ? (int)Math.Round(artImageRect.width) : referenceWidth;
+                int derivedRefH = HasArtImageRect ? (int)Math.Round(artImageRect.height) : referenceHeight;
+                if (multiSourceDerived)
+                {
+                    error = MapDeliveryContract.ValidateDerivedCanvasSource(derivedCanvasSource, tilePixels, activeArtRect,
+                        derivedRefW, derivedRefH);
+                    if (error != null) return false;
+                }
                 var occupied = new HashSet<int>();
                 foreach (var tile in tiles)
                 {
@@ -109,7 +156,15 @@ namespace MmorpgClient.World.CurrentMaps
                     var expectedPath = $"{resourceRoot}tiles/r{tile.row:00}_c{tile.column:00}";
                     if (tile.resourcePath != expectedPath || !IsSha256(tile.sha256) || tile.bytes <= 0)
                     { error = "分片路径、原图 SHA 或字节数无效。"; break; }
-                    if (!IsSha256(tile.nativeSha256) || tile.nativePixels < tilePixels)
+                    if (multiSourceDerived)
+                    {
+                        if (!string.IsNullOrEmpty(tile.nativeSha256) || tile.nativePixels != 0)
+                        { error = "多来源派生切片不得伪填单一原生哈希或像素尺寸。"; break; }
+                        error = MapDeliveryContract.ValidateDerivedTileSource(tile.derivedFrom, derivedCanvasSource,
+                            tile.row, tile.column, tilePixels, activeArtRect, tile.sha256);
+                        if (error != null) break;
+                    }
+                    else if (!IsSha256(tile.nativeSha256) || tile.nativePixels < tilePixels)
                     { error = "1024运行派生必须保留最高实际原生来源身份。"; break; }
                 }
             }

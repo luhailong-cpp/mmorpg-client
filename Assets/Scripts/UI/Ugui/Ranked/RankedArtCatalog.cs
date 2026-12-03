@@ -67,10 +67,10 @@ namespace MmorpgClient.UI.Ugui.Ranked
 
         public static Sprite PetPortrait(uint presetId) => presetId switch
         {
-            201 => Load("pet-jinni"),
-            202 => MmorpgClient.World.QdaoPetCatalog.LoadPortrait("02-jiangling") ?? Load("pet-shiling"),
-            203 => Load("pet-shiling"),
-            _ => Load("pet-shiling"),
+            201 => MmorpgClient.World.QdaoPetCatalog.LoadPortrait("14-feierling"),
+            202 => MmorpgClient.World.QdaoPetCatalog.LoadPortrait("02-jiangling"),
+            203 => MmorpgClient.World.QdaoPetCatalog.LoadPortrait("07-cangzhanglin"),
+            _ => MmorpgClient.World.QdaoPetCatalog.LoadPortrait("07-cangzhanglin"),
         };
 
         public static Image CreateGuildArt(string name, Transform parent, float x, float y, float w, float h,

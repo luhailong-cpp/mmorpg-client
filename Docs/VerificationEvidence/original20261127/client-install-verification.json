@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "key": "map11005",
+  "sceneId": 11005,
+  "name": "回潮埠",
+  "revision": "original20261127",
+  "hasAlpha": false,
+  "sourceImageCommit": "77abac4f00e9e4285952bc549cbb070f4d315ed8",
+  "navigationPlanPath": "Docs/VerificationEvidence/original20261127/navigation-plan.json",
+  "navigationPlanSha256": "11f495f1f72bec78586a37b273755f9761de99e041a0ae6c7e1dc04f50288876",
+  "walkmaskPackedSha256": "8ec4b82be29d3f8b68da37c425f45a8ec0123e203e4df4eda9854caae627668b",
+  "walkableCells": 34024,
+  "componentCount": 1,
+  "spawnWorld": {
+    "x": 23.5,
+    "y": 0.0,
+    "z": 80.0
+  },
+  "appearances": {
+    "spring": {
+      "resourceRoot": "World/QdaoMaps20261102/map11005/original20261127/spring/b77f485bbe5c928b404cd24a8119c61876d5fa3a0e8ef2eb2d6bdc72ba042ebb/",
+      "layoutSha256": "b77f485bbe5c928b404cd24a8119c61876d5fa3a0e8ef2eb2d6bdc72ba042ebb",
+      "layoutPixels": [
+        6140,
+        4298
+      ],
+      "sourceSha256": "b8a6b5d11ff26fc248818cccfe9044091e2c0d54a63c4a9a9f9429a58875f979",
+      "tilesSha256": "f6a1d50eb7719b8d2c7b0f78abd9ff198d681d24d904b2f4781d585475ad76a5",
+      "tileCount": 70,
+      "walkmaskSha256": "869534fefa1f3e82a50ce4fd9911a634b8a39d39f8c9a3973c41f546e1e6d77d",
+      "walkmaskPackedSha256": "8ec4b82be29d3f8b68da37c425f45a8ec0123e203e4df4eda9854caae627668b",
+      "navigationSha256": "11af71388a608940b585a21d0ec318ff4f6e47c5663ca06d193cfd8e3350b842"
+    },
+    "mid-autumn": {
+      "resourceRoot": "World/QdaoMaps20261102/map11005/original20261127/mid-autumn/482af83498548453d7b87dc9476285332dd925ec09c2d2ac7ecb22fd62e51895/",
+      "layoutSha256": "482af83498548453d7b87dc9476285332dd925ec09c2d2ac7ecb22fd62e51895",
+      "layoutPixels": [
+        6140,
+        4298
+      ],
+      "sourceSha256": "7c7870d466a64b21439a6c15c0e89de3f4f6defb916d8bef2afbcaa43a9d1e49",
+      "tilesSha256": "2e7d5ed37d601bc67107b63a60929615f3b619d3619167a4c205ce650278fb6b",
+      "tileCount": 70,
+      "walkmaskSha256": "869534fefa1f3e82a50ce4fd9911a634b8a39d39f8c9a3973c41f546e1e6d77d",
+      "walkmaskPackedSha256": "8ec4b82be29d3f8b68da37c425f45a8ec0123e203e4df4eda9854caae627668b",
+      "navigationSha256": "11af71388a608940b585a21d0ec318ff4f6e47c5663ca06d193cfd8e3350b842"
+    }
+  },
+  "offlineScene": "Assets/Scenes/World/Map11005.unity"
+}
