@@ -9,6 +9,7 @@ using MmorpgClient.UI.Ugui.SpiritShop;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+using MmorpgClient.Localization;
 #if ENABLE_INPUT_SYSTEM
 using UnityEngine.InputSystem;
 #endif
@@ -28,7 +29,7 @@ namespace MmorpgClient.UI.Ugui.Jianghu
 
         public const int CanvasSortingOrder = 189;
         public const string EntryName = "JianghuDuelEntry";
-        public const string EntryText = "生死擂";
+        public static string EntryText => UiText.Get(UiTextIds.UI_JIANGHU_0074);
 
         private GameClient _game;
         private JianghuClient _client;
@@ -134,7 +135,7 @@ namespace MmorpgClient.UI.Ugui.Jianghu
             popupBg.raycastTarget = false;
 
             _popupTitle = QdaoUguiFactory.CreateText("PopupTitle", _popupRoot, 206f, 20f, 360f, 54f,
-                "收到江湖战书", 32f, QdaoUguiTheme.GuildTitleCream, TextAlignmentOptions.Center);
+                UiText.Get(UiTextIds.UI_JIANGHU_0075), 32f, QdaoUguiTheme.GuildTitleCream, TextAlignmentOptions.Center);
             _popupTitle.richText = false;
             _popupTitle.characterSpacing = 3f;
             QdaoUguiTheme.ApplyTypography(_popupTitle, QdaoUiTypographyRole.Title);
@@ -153,16 +154,16 @@ namespace MmorpgClient.UI.Ugui.Jianghu
             _popupTimer.richText = false;
             QdaoUguiTheme.ApplyTypography(_popupTimer, QdaoUiTypographyRole.Heading);
 
-            _popupPrimaryBtn = JianghuDuelWindow.MasterButton(_popupRoot, "PopupPrimaryBtn", "应战开打",
+            _popupPrimaryBtn = JianghuDuelWindow.MasterButton(_popupRoot, "PopupPrimaryBtn", UiText.Get(UiTextIds.UI_JIANGHU_0042),
                 74f, 312f, 222f, 58f, HandlePopupPrimary, "btn_primary_compact", primary: true, fontSize: 24f);
             _popupPrimaryLabel = _popupPrimaryBtn.GetComponentInChildren<TMP_Text>(true);
 
-            _popupSecondaryBtn = JianghuDuelWindow.MasterButton(_popupRoot, "PopupSecondaryBtn", "婉拒战书",
+            _popupSecondaryBtn = JianghuDuelWindow.MasterButton(_popupRoot, "PopupSecondaryBtn", UiText.Get(UiTextIds.UI_GUILD_0100),
                 306f, 312f, 196f, 58f, HandlePopupSecondary, "btn_secondary_compact", primary: false, fontSize: 24f);
             _popupSecondaryImage = _popupSecondaryBtn.GetComponent<Image>();
             _popupSecondaryLabel = _popupSecondaryBtn.GetComponentInChildren<TMP_Text>(true);
 
-            JianghuDuelWindow.MasterButton(_popupRoot, "PopupLaterBtn", "稍后查看",
+            JianghuDuelWindow.MasterButton(_popupRoot, "PopupLaterBtn", UiText.Get(UiTextIds.UI_JIANGHU_0076),
                 512f, 312f, 192f, 58f, HandlePopupLater, "btn_secondary_compact", primary: false, fontSize: 24f);
         }
 
@@ -291,7 +292,7 @@ namespace MmorpgClient.UI.Ugui.Jianghu
         {
             var pending = _available ? _client?.PendingActionInvite : null;
             if (_entryLabel != null)
-                _entryLabel.text = pending != null ? "生死擂 · 战书" : EntryText;
+                _entryLabel.text = pending != null ? UiText.Get(UiTextIds.UI_JIANGHU_0077) : EntryText;
 
             if (_popupRoot == null) return;
             if (pending == null || IsPanelVisible || !_available)
@@ -314,37 +315,37 @@ namespace MmorpgClient.UI.Ugui.Jianghu
 
             string tierLabel = JianghuModels.FormatWritShort(pending.WritTier);
             string challenger = string.IsNullOrWhiteSpace(pending.ChallengerCaptainName)
-                ? $"道友 {pending.ChallengerCaptainId.ToString(CultureInfo.InvariantCulture)}"
+                ? UiText.Format(UiTextIds.GAME_APPEARANCE_0163,pending.ChallengerCaptainId.ToString(CultureInfo.InvariantCulture))
                 : pending.ChallengerCaptainName.Trim();
             string target = string.IsNullOrWhiteSpace(pending.TargetCaptainName)
-                ? $"道友 {pending.TargetCaptainId.ToString(CultureInfo.InvariantCulture)}"
+                ? UiText.Format(UiTextIds.GAME_APPEARANCE_0163,pending.TargetCaptainId.ToString(CultureInfo.InvariantCulture))
                 : pending.TargetCaptainName.Trim();
 
             if (kind == JianghuInviteActionKind.CaptainRespond)
             {
                 _popupTitle.text = pending.WritTier == global::Match.JianghuWritTier.GoldItem
-                    ? "金帖生死状送达"
-                    : "收到江湖战书";
+                    ? UiText.Get(UiTextIds.UI_JIANGHU_0078)
+                    : UiText.Get(UiTextIds.UI_JIANGHU_0075);
                 _popupBody.text =
-                    $"【{challenger}】向你递交了一封 [{tierLabel} · {pending.TeamSize}V{pending.TeamSize}] 天墉生死状。\n" +
-                    "双方自愿方可成局开战；若暂不方便，可点击「婉拒战书」，对双方均不产生任何消耗或惩罚。";
-                if (_popupPrimaryLabel != null) _popupPrimaryLabel.text = "应战开打";
-                if (_popupSecondaryLabel != null) _popupSecondaryLabel.text = "婉拒战书";
+                    UiText.Format(UiTextIds.UI_JIANGHU_0079,challenger,tierLabel,pending.TeamSize,pending.TeamSize) +
+                    UiText.Get(UiTextIds.UI_JIANGHU_0080);
+                if (_popupPrimaryLabel != null) _popupPrimaryLabel.text = UiText.Get(UiTextIds.UI_JIANGHU_0042);
+                if (_popupSecondaryLabel != null) _popupSecondaryLabel.text = UiText.Get(UiTextIds.UI_GUILD_0100);
                 ApplyPopupSecondarySkin(isDanger: false);
             }
             else
             {
-                _popupTitle.text = "小队全员确认";
+                _popupTitle.text = UiText.Get(UiTextIds.UI_JIANGHU_0081);
                 _popupBody.text =
-                    $"本队参与 [{tierLabel} · {pending.TeamSize}V{pending.TeamSize}] 天墉生死擂（{challenger} 对阵 {target}）。\n" +
-                    "须全队成员在 30 秒内确认同意方可成局开战；任意队员退出则整单自动作废且无任何扣费。";
-                if (_popupPrimaryLabel != null) _popupPrimaryLabel.text = "同意参战";
-                if (_popupSecondaryLabel != null) _popupSecondaryLabel.text = "退出作废";
+                    UiText.Format(UiTextIds.UI_JIANGHU_0082,tierLabel,pending.TeamSize,pending.TeamSize,challenger,target) +
+                    UiText.Get(UiTextIds.UI_JIANGHU_0083);
+                if (_popupPrimaryLabel != null) _popupPrimaryLabel.text = UiText.Get(UiTextIds.UI_JIANGHU_0043);
+                if (_popupSecondaryLabel != null) _popupSecondaryLabel.text = UiText.Get(UiTextIds.UI_JIANGHU_0044);
                 ApplyPopupSecondarySkin(isDanger: true);
             }
 
             uint remSec = JianghuModels.RemainingSeconds(JianghuModels.InviteDeadlineMs(pending), _client.EstimatedServerNowMs);
-            _popupTimer.text = remSec > 0 ? $"剩余响应时间：{remSec.ToString(CultureInfo.InvariantCulture)} 秒" : "即将超时自动作废";
+            _popupTimer.text = remSec > 0 ? UiText.Format(UiTextIds.UI_JIANGHU_0084,remSec.ToString(CultureInfo.InvariantCulture)) : UiText.Get(UiTextIds.UI_JIANGHU_0085);
             bool busy = _client.WritePending || _client.InBattle;
             _popupPrimaryBtn.interactable = !busy;
             _popupSecondaryBtn.interactable = !busy;

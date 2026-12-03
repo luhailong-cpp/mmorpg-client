@@ -7,6 +7,7 @@ using TMPro;
 using Trade;
 using UnityEngine;
 using UnityEngine.UI;
+using MmorpgClient.Localization;
 
 namespace MmorpgClient.UI.Ugui.Jubaozhai
 {
@@ -94,24 +95,24 @@ namespace MmorpgClient.UI.Ugui.Jubaozhai
                     24f + idx * 330f, 8f, 314f, 52f, () => onSelectSubTab(idx),
                     primary: selected, fontSize: 23f);
             }
-            GameplayUiArt.Text(body, "官方 7:3 小额直售 · " + OfficialShopCatalogModel.PlatformPurchaseComplianceNote(PaymentClient.Platform),
+            GameplayUiArt.Text(body, UiText.Get(UiTextIds.UI_JUBAOZHAI_0177) + OfficialShopCatalogModel.PlatformPurchaseComplianceNote(PaymentClient.Platform),
                 1360f, 8f, 740f, 54f, 19f, GameplayUiArt.Muted, wrap: true);
 
             // 左侧主推卡：仙途轻享卡（使用 PaymentCashierV1/lightcard_hero_frame 九宫底框，联动实时 AfkPassClient）
             var left = QdaoUguiFactory.CreateRect("LightCardHero", body, 24f, 74f, 700f, 504f);
             SeasonEconomyUiArt.CreateSlicedOrSimple(left, "LightCardHeroBg", 0f, 0f, 700f, 504f,
                 SeasonEconomyUiArt.LoadPaymentCashierSlice("lightcard_hero_frame"), IvoryScrim);
-            GameplayUiArt.Text(left, "仙途轻享卡  ·  ¥18 / 30 天", 36f, 28f, 628f, 44f, 29f, JadeTint);
+            GameplayUiArt.Text(left, UiText.Get(UiTextIds.UI_JUBAOZHAI_0178), 36f, 28f, 628f, 44f, 29f, JadeTint);
             var afk = AfkPassUiRoot.Instance?.Client;
             string liveState = afk == null
-                ? "状态：进入主城后可实时查询月卡剩余时长"
-                : (afk.Active ? "当前已开通：" + afk.RemainingText : "当前未开通（点击下方按钮可查看或开通）");
+                ? UiText.Get(UiTextIds.UI_JUBAOZHAI_0179)
+                : (afk.Active ? UiText.Get(UiTextIds.UI_JUBAOZHAI_0180) + afk.RemainingText : UiText.Get(UiTextIds.UI_JUBAOZHAI_0181));
             GameplayUiArt.Text(left, liveState, 36f, 78f, 628f, 40f, 22f, GameplayUiArt.Gold);
             GameplayUiArt.Text(left,
-                "· 零氪同样 100% 免费 +10 毕业，不售数值毕业资格\n"
-                + "· 月卡解锁市场可交易产出与轻度离线便利\n"
-                + "· 官方小额直售仅提供外观、匠心配套与限量绑定追赶\n"
-                + "· 严守平台合规：商城不展示扫码或第三方支付图标",
+                UiText.Get(UiTextIds.UI_JUBAOZHAI_0182)
+                + UiText.Get(UiTextIds.UI_JUBAOZHAI_0183)
+                + UiText.Get(UiTextIds.UI_JUBAOZHAI_0184)
+                + UiText.Get(UiTextIds.UI_JUBAOZHAI_0185),
                 36f, 124f, 628f, 174f, 21f, GameplayUiArt.Ink, wrap: true);
 
             var talisman = SeasonEconomyUiArt.LoadTradeSlice("icon_unseal_talisman");
@@ -126,10 +127,10 @@ namespace MmorpgClient.UI.Ugui.Jubaozhai
                 var icon2 = QdaoUguiFactory.CreateImage("ShopInheritPreview", left, 128f, 304f, 84f, 84f, inheritTalisman, false);
                 icon2.preserveAspect = true;
             }
-            GameplayUiArt.Text(left, "匠心配套亮点：解封剥离符 / 流派副套继承符\n解封仅恢复纯 T 原胚不洗白 B 料；继承无损转移高强至副套并转绑定。",
+            GameplayUiArt.Text(left, UiText.Get(UiTextIds.UI_JUBAOZHAI_0186),
                 (talisman != null || inheritTalisman != null) ? 224f : 36f, 306f,
                 (talisman != null || inheritTalisman != null) ? 440f : 628f, 92f, 19f, GameplayUiArt.Muted, wrap: true);
-            SeasonEconomyUiArt.CreateCashierButton(left, "管理 / 购买仙途轻享卡", 36f, 418f, 380f, 56f, onOpenLightCard, primary: true, fontSize: 22f);
+            SeasonEconomyUiArt.CreateCashierButton(left, UiText.Get(UiTextIds.UI_JUBAOZHAI_0187), 36f, 418f, 380f, 56f, onOpenLightCard, primary: true, fontSize: 22f);
 
             // 右侧官方在售商品列表（使用 PaymentCashierV1 商品行九宫底卡 + 礼盒图标 + 主按钮）
             var right = CreateCard(body, "OfficialSkuPanel", 748f, 74f, 1348f, 504f);
@@ -145,13 +146,13 @@ namespace MmorpgClient.UI.Ugui.Jubaozhai
             bool showingAllFallback = filtered.Count == 0 && skus != null && skus.Count > 0;
             var displayList = showingAllFallback ? skus : filtered;
             string heading = showingAllFallback
-                ? $"当前分栏「{OfficialShopCatalogModel.TabTitles[activeSubTab]}」暂无独立上架项，为您展示全部官方直售商品："
-                : $"官方直售 · {OfficialShopCatalogModel.TabTitles[activeSubTab]}";
+                ? UiText.Format(UiTextIds.UI_JUBAOZHAI_0188,OfficialShopCatalogModel.TabTitles[activeSubTab])
+                : UiText.Format(UiTextIds.UI_JUBAOZHAI_0189,OfficialShopCatalogModel.TabTitles[activeSubTab]);
             GameplayUiArt.Text(right, heading, 24f, 14f, 1300f, 38f, 22f, JadeTint);
 
             if (displayList == null || displayList.Count == 0)
             {
-                GameplayUiArt.Text(right, "当前没有可售官方商品。请稍后点击下方「刷新」向服务端重新同步。", 24f, 72f, 1280f, 70f, 24f, GameplayUiArt.Muted, wrap: true);
+                GameplayUiArt.Text(right, UiText.Get(UiTextIds.UI_JUBAOZHAI_0190), 24f, 72f, 1280f, 70f, 24f, GameplayUiArt.Muted, wrap: true);
                 return;
             }
 
@@ -179,7 +180,7 @@ namespace MmorpgClient.UI.Ugui.Jubaozhai
                 Sprite rowIcon = defaultGiftSprite;
                 if (PaymentCashierViewModel.IsUnsealTalismanSku(sku) && talisman != null)
                     rowIcon = talisman;
-                else if ((sku.Title ?? string.Empty).Contains("继承") && inheritTalisman != null)
+                else if ((sku.Title ?? string.Empty).Contains(UiText.Get(UiTextIds.UI_JUBAOZHAI_0191)) && inheritTalisman != null)
                     rowIcon = inheritTalisman;
                 float textX = 24f;
                 if (rowIcon != null)
@@ -189,9 +190,9 @@ namespace MmorpgClient.UI.Ugui.Jubaozhai
                     textX = 82f;
                 }
                 string catName = OfficialShopCatalogModel.TabTitles[(int)OfficialShopCatalogModel.ClassifySku(sku)];
-                string line = $"[{catName}] {sku.Title} · {EconomyFormat.FormatMoney(sku.PriceMinor, sku.Currency)} · 可售 {EconomyFormat.FormatInteger(sku.Available)}";
+                string line = UiText.Format(UiTextIds.UI_JUBAOZHAI_0192,catName,sku.Title,EconomyFormat.FormatMoney(sku.PriceMinor, sku.Currency),EconomyFormat.FormatInteger(sku.Available));
                 GameplayUiArt.Text(rowRect, line, textX, 6f, 990f - textX, 54f, 22f);
-                var buyBtn = SeasonEconomyUiArt.CreateCashierButton(rowRect, "在游戏内购买", 1002f, 7f, 296f, 52f, () => onBuySku(sku), primary: true, fontSize: 22f);
+                var buyBtn = SeasonEconomyUiArt.CreateCashierButton(rowRect, UiText.Get(UiTextIds.UI_JUBAOZHAI_0193), 1002f, 7f, 296f, 52f, () => onBuySku(sku), primary: true, fontSize: 22f);
                 registerWriteButton?.Invoke(buyBtn);
             }
         }
@@ -252,10 +253,10 @@ namespace MmorpgClient.UI.Ugui.Jubaozhai
             float infoW = badgeSprite != null ? 1660f : 1940f;
             GameplayUiArt.Text(card, $"{kindLabel}  ·  {stateLabel}", infoX, 38f, infoW, 44f, 30f, JadeTint);
             string designatedLine = order.DesignatedBuyerPlayerId != 0UL
-                ? $"\n指定买家角色编号：#{order.DesignatedBuyerPlayerId}"
+                ? UiText.Format(UiTextIds.UI_JUBAOZHAI_0194,order.DesignatedBuyerPlayerId)
                 : string.Empty;
             GameplayUiArt.Text(card,
-                $"订单号：{order.OrderId}\n应付金额：{amountLabel}{designatedLine}\n卖方确认：{(order.SellerConfirmed ? "是" : "否")}    买方确认：{(order.BuyerConfirmed ? "是" : "否")}",
+                UiText.Format(UiTextIds.UI_JUBAOZHAI_0195,order.OrderId,amountLabel,designatedLine,(order.SellerConfirmed ? UiText.Get(UiTextIds.UI_JUBAOZHAI_0050) : UiText.Get(UiTextIds.UI_JUBAOZHAI_0051)),(order.BuyerConfirmed ? UiText.Get(UiTextIds.UI_JUBAOZHAI_0050) : UiText.Get(UiTextIds.UI_JUBAOZHAI_0051))),
                 infoX, 90f, infoW, 128f, 24f, GameplayUiArt.Ink, wrap: true);
 
             // 仅在服务端下发了真实 PayIntentView.ExpireMs + ServerNowMs 时展示倒计时条；绝不用 90 秒轮询窗伪造过期时间。
@@ -289,31 +290,31 @@ namespace MmorpgClient.UI.Ugui.Jubaozhai
             }
 
             // 操作区（次级按钮）
-            SeasonEconomyUiArt.CreateCashierButton(card, "刷新订单", 48f, 330f, 260f, 58f, onRefreshOrder, primary: false, fontSize: 23f);
+            SeasonEconomyUiArt.CreateCashierButton(card, UiText.Get(UiTextIds.UI_JUBAOZHAI_0053), 48f, 330f, 260f, 58f, onRefreshOrder, primary: false, fontSize: 23f);
             float nextX = 334f;
             if (order.State == CommerceOrderState.WaitingConfirmation || order.State == CommerceOrderState.AwaitingPayment)
             {
-                cancelOrderButton = SeasonEconomyUiArt.CreateCashierButton(card, "取消订单", nextX, 330f, 260f, 58f, onCancelOrder, primary: false, fontSize: 23f);
+                cancelOrderButton = SeasonEconomyUiArt.CreateCashierButton(card, UiText.Get(UiTextIds.UI_JUBAOZHAI_0054), nextX, 330f, 260f, 58f, onCancelOrder, primary: false, fontSize: 23f);
                 registerWriteButton?.Invoke(cancelOrderButton);
                 nextX += 286f;
             }
-            SeasonEconomyUiArt.CreateCashierButton(card, "我的订单", nextX, 330f, 260f, 58f, onBackOrders, primary: false, fontSize: 23f);
+            SeasonEconomyUiArt.CreateCashierButton(card, UiText.Get(UiTextIds.UI_JUBAOZHAI_0007), nextX, 330f, 260f, 58f, onBackOrders, primary: false, fontSize: 23f);
 
             // 支付渠道拉起区（仅待支付态展示；严守平台合规，不渲染第三方图标或二维码）
             if (order.State == CommerceOrderState.AwaitingPayment)
             {
                 if (payment == null)
                 {
-                    GameplayUiArt.Text(card, "等待正式支付渠道确认。付款结果会由服务端同步，请稍后刷新订单。", 48f, 430f, 1940f, 64f, 24f, GameplayUiArt.Muted, wrap: true);
+                    GameplayUiArt.Text(card, UiText.Get(UiTextIds.UI_JUBAOZHAI_0012), 48f, 430f, 1940f, 64f, 24f, GameplayUiArt.Muted, wrap: true);
                 }
                 else if (isWatching)
                 {
-                    GameplayUiArt.Text(card, "正在等待支付渠道确认，请稍候；如未完成付款可停止等待后重试。", 48f, 434f, 1420f, 56f, 24f, AmberText);
-                    stopWaitButton = SeasonEconomyUiArt.CreateCashierButton(card, "停止等待", 1500f, 428f, 280f, 60f, payment.CancelWatching, primary: false, fontSize: 23f);
+                    GameplayUiArt.Text(card, UiText.Get(UiTextIds.UI_JUBAOZHAI_0013), 48f, 434f, 1420f, 56f, 24f, AmberText);
+                    stopWaitButton = SeasonEconomyUiArt.CreateCashierButton(card, UiText.Get(UiTextIds.UI_JUBAOZHAI_0014), 1500f, 428f, 280f, 60f, payment.CancelWatching, primary: false, fontSize: 23f);
                 }
                 else if (payment.Channels.Count == 0)
                 {
-                    var loadBtn = SeasonEconomyUiArt.CreateCashierButton(card, "选择支付方式", 48f, 428f, 320f, 60f, payment.ListChannels, primary: true, fontSize: 24f);
+                    var loadBtn = SeasonEconomyUiArt.CreateCashierButton(card, UiText.Get(UiTextIds.UI_JUBAOZHAI_0015), 48f, 428f, 320f, 60f, payment.ListChannels, primary: true, fontSize: 24f);
                     registerPaymentButton?.Invoke(loadBtn);
                 }
                 else
@@ -350,7 +351,7 @@ namespace MmorpgClient.UI.Ugui.Jubaozhai
             DrawPanelBackdrop(body, model.AlertMode != SellerCreditAlertMode.None ? "panel_04_credit_alerts" : "panel_03_credit_review", 0.25f);
 
             var card = CreateCard(body, "SellerCreditCard", 24f, 12f, 2072f, 560f);
-            GameplayUiArt.Text(card, $"卖家信用档案 · 服务端角色编号 #{model.SellerPlayerId}", 28f, 18f, 1200f, 48f, 30f, JadeTint);
+            GameplayUiArt.Text(card, UiText.Format(UiTextIds.UI_JUBAOZHAI_0196,model.SellerPlayerId), 28f, 18f, 1200f, 48f, 30f, JadeTint);
 
             // 信用档位玉牌徽标
             var tierSprite = SeasonEconomyUiArt.LoadTradeSlice(model.TierBadgeKey);
@@ -376,9 +377,9 @@ namespace MmorpgClient.UI.Ugui.Jubaozhai
             ulong completed = profile?.CompletedOrders ?? 0UL;
             ulong violations = profile?.ViolationCount ?? 0UL;
             GameplayUiArt.Text(card,
-                $"官方托管成交数：{EconomyFormat.FormatInteger(completed)} 笔    好评率：{model.PositiveRateText}\n"
-                + $"好评 / 中评 / 差评：{model.ReviewCountsText}    核实违约次数：{EconomyFormat.FormatInteger(violations)} 次\n"
-                + $"当前持有者起算日：{model.HolderSinceText}（过户修订号 #{profile?.OwnerRevision ?? 0}）",
+                UiText.Format(UiTextIds.UI_JUBAOZHAI_0197,EconomyFormat.FormatInteger(completed),model.PositiveRateText)
+                + UiText.Format(UiTextIds.UI_JUBAOZHAI_0198,model.ReviewCountsText,EconomyFormat.FormatInteger(violations))
+                + UiText.Format(UiTextIds.UI_JUBAOZHAI_0199,model.HolderSinceText,profile?.OwnerRevision ?? 0),
                 188f, 156f, 1820f, 124f, 24f, GameplayUiArt.Ink, wrap: true);
 
             // 运行时按实际状态单显高危警示横幅（绝不同时并排展示伪状态）
@@ -392,15 +393,15 @@ namespace MmorpgClient.UI.Ugui.Jubaozhai
             else
             {
                 GameplayUiArt.Text(card,
-                    "当前店铺无高危换人或异地换机清零记录。\n"
-                    + "说明：官方过户换人会清空历史信用重算；私下卖号/外地借号/盗号异地陌生新设备登录会直接清 0 正面信用并永久保留差评/违约黑历史。\n"
-                    + "坐高铁或切换 5G 仅换 IP 不扣分；换新机建议先连接常用 Wi-Fi 后再登录。",
+                    UiText.Get(UiTextIds.UI_JUBAOZHAI_0200)
+                    + UiText.Get(UiTextIds.UI_JUBAOZHAI_0201)
+                    + UiText.Get(UiTextIds.UI_JUBAOZHAI_0202),
                     28f, 304f, 2000f, 160f, 22f, GameplayUiArt.Muted, wrap: true);
             }
 
             GameplayUiArt.Text(card, model.AntiWashNote, 28f, 508f, 1480f, 40f, 20f, GameplayUiArt.Muted);
-            GameplayUiArt.Button(body, "刷新信用", 24f, 592f, 260f, 54f, onRefresh, fontSize: 24f);
-            GameplayUiArt.Button(body, "返回", 310f, 592f, 240f, 54f, onBack, fontSize: 24f);
+            GameplayUiArt.Button(body, UiText.Get(UiTextIds.UI_JUBAOZHAI_0203), 24f, 592f, 260f, 54f, onRefresh, fontSize: 24f);
+            GameplayUiArt.Button(body, UiText.Get(UiTextIds.UI_GAMEPLAY_0140), 310f, 592f, 240f, 54f, onBack, fontSize: 24f);
         }
 
         /// <summary>官方托管成交后 7 日内评价卖家弹窗（好评/中评/差评 + 防刷分说明）。</summary>
@@ -417,34 +418,34 @@ namespace MmorpgClient.UI.Ugui.Jubaozhai
             DrawPanelBackdrop(body, "panel_03_credit_review", 0.24f);
             var card = CreateCard(body, "SellerReviewCard", 24f, 14f, 2072f, 560f);
 
-            GameplayUiArt.Text(card, $"托管成交评价 · 订单 {order.OrderId}", 28f, 18f, 1600f, 46f, 30f, JadeTint);
+            GameplayUiArt.Text(card, UiText.Format(UiTextIds.UI_JUBAOZHAI_0204,order.OrderId), 28f, 18f, 1600f, 46f, 30f, JadeTint);
             GameplayUiArt.Text(card,
-                $"卖家角色编号 #{order.SellerPlayerId} · 成交金额 {EconomyFormat.FormatMoney(order.Amount, order.Currency)} · 官方托管成交后 7 日内可评价",
+                UiText.Format(UiTextIds.UI_JUBAOZHAI_0205,order.SellerPlayerId,EconomyFormat.FormatMoney(order.Amount, order.Currency)),
                 28f, 70f, 1980f, 42f, 23f, GameplayUiArt.Muted);
 
-            GameplayUiArt.Button(card, selectedRating == SellerReviewRating.Positive ? "✓ 好评（推荐）" : "好评",
+            GameplayUiArt.Button(card, selectedRating == SellerReviewRating.Positive ? UiText.Get(UiTextIds.UI_JUBAOZHAI_0206) : UiText.Get(UiTextIds.UI_JUBAOZHAI_0207),
                 28f, 134f, 320f, 64f, () => onSelectRating(SellerReviewRating.Positive),
                 primary: selectedRating == SellerReviewRating.Positive, fontSize: 25f);
-            GameplayUiArt.Button(card, selectedRating == SellerReviewRating.Neutral ? "✓ 中评" : "中评",
+            GameplayUiArt.Button(card, selectedRating == SellerReviewRating.Neutral ? UiText.Get(UiTextIds.UI_JUBAOZHAI_0208) : UiText.Get(UiTextIds.UI_JUBAOZHAI_0209),
                 378f, 134f, 300f, 64f, () => onSelectRating(SellerReviewRating.Neutral),
                 primary: selectedRating == SellerReviewRating.Neutral, fontSize: 25f);
-            GameplayUiArt.Button(card, selectedRating == SellerReviewRating.Negative ? "✓ 差评" : "差评",
+            GameplayUiArt.Button(card, selectedRating == SellerReviewRating.Negative ? UiText.Get(UiTextIds.UI_JUBAOZHAI_0210) : UiText.Get(UiTextIds.UI_JUBAOZHAI_0211),
                 708f, 134f, 300f, 64f, () => onSelectRating(SellerReviewRating.Negative),
                 primary: selectedRating == SellerReviewRating.Negative, fontSize: 25f);
 
-            GameplayUiArt.Text(card, "短评（选填，最多 200 字，描述本次真实交易体验）：", 28f, 226f, 1200f, 38f, 22f);
-            var commentInput = QdaoUguiFactory.CreateInputField("ReviewComment", card, 28f, 270f, 1400f, 68f, "填写短评…", 200);
+            GameplayUiArt.Text(card, UiText.Get(UiTextIds.UI_JUBAOZHAI_0212), 28f, 226f, 1200f, 38f, 22f);
+            var commentInput = QdaoUguiFactory.CreateInputField("ReviewComment", card, 28f, 270f, 1400f, 68f, UiText.Get(UiTextIds.UI_JUBAOZHAI_0213), 200);
             commentInput.SetTextWithoutNotify(currentComment ?? string.Empty);
             commentInput.textComponent.richText = false;
 
             GameplayUiArt.Text(card,
-                "防刷分规则：同账号 / 同网络 / 同设备及极小额交易不计入卖家信用分；同买家对同卖家 7 日内仅计 1 次正面评分。",
+                UiText.Get(UiTextIds.UI_JUBAOZHAI_0214),
                 28f, 360f, 1980f, 56f, 21f, GameplayUiArt.Muted, wrap: true);
 
-            var submitBtn = GameplayUiArt.Button(card, "提交评价", 28f, 444f, 360f, 62f,
+            var submitBtn = GameplayUiArt.Button(card, UiText.Get(UiTextIds.UI_JUBAOZHAI_0215), 28f, 444f, 360f, 62f,
                 () => onSubmit(selectedRating, commentInput.text ?? string.Empty), primary: true, fontSize: 25f);
             registerWriteButton?.Invoke(submitBtn);
-            GameplayUiArt.Button(card, "返回订单", 420f, 444f, 280f, 62f, onBack, fontSize: 24f);
+            GameplayUiArt.Button(card, UiText.Get(UiTextIds.UI_JUBAOZHAI_0216), 420f, 444f, 280f, 62f, onBack, fontSize: 24f);
         }
 
         /// <summary>材料市场近 7 日真实成交 p50 中位参考价条（不足 10 笔高亮隐藏）。</summary>
@@ -465,7 +466,7 @@ namespace MmorpgClient.UI.Ugui.Jubaozhai
                 GameplayUiArt.Text(card, $"{model.Headline}    |    {model.SampleText}", 20f, 6f, 1690f, 34f, 23f, JadeTint);
                 GameplayUiArt.Text(card, model.SubNotice, 20f, 40f, 1690f, 30f, 19f, GameplayUiArt.Muted);
             }
-            GameplayUiArt.Button(body, "刷新 p50", 1784f, 14f, 290f, 54f, onRefreshP50, fontSize: 22f);
+            GameplayUiArt.Button(body, UiText.Get(UiTextIds.UI_JUBAOZHAI_0217), 1784f, 14f, 290f, 54f, onRefreshP50, fontSize: 22f);
         }
 
         /// <summary>集市心愿单与到价飞鸽提醒条（使用 EconomyTradeV2 icon_wishlist_dove，仅在 p50 样本充足且 ≤ 心愿价时高亮提醒）。</summary>
@@ -489,26 +490,26 @@ namespace MmorpgClient.UI.Ugui.Jubaozhai
             }
             string statusLine;
             if (alert.BelowOrAtTarget)
-                statusLine = $"【已跌破心愿价】{itemTitle} · 心愿目标价 {EconomyFormat.FormatCurrency(alert.TargetPrice, currencyType)} · 当前 p50 {EconomyFormat.FormatCurrency(alert.CurrentP50, currencyType)}";
+                statusLine = UiText.Format(UiTextIds.UI_JUBAOZHAI_0218,itemTitle,EconomyFormat.FormatCurrency(alert.TargetPrice, currencyType),EconomyFormat.FormatCurrency(alert.CurrentP50, currencyType));
             else if (alert.HasTarget)
-                statusLine = $"集市心愿单：{itemTitle} 目标价 {EconomyFormat.FormatCurrency(alert.TargetPrice, currencyType)}"
-                    + (alert.HasValidP50 ? $"（当前 p50 {EconomyFormat.FormatCurrency(alert.CurrentP50, currencyType)}）" : "（样本满 10 笔后自动比对到价）");
+                statusLine = UiText.Format(UiTextIds.UI_JUBAOZHAI_0219,itemTitle,EconomyFormat.FormatCurrency(alert.TargetPrice, currencyType))
+                    + (alert.HasValidP50 ? UiText.Format(UiTextIds.UI_JUBAOZHAI_0220,EconomyFormat.FormatCurrency(alert.CurrentP50, currencyType)) : UiText.Get(UiTextIds.UI_JUBAOZHAI_0221));
             else
-                statusLine = "集市心愿单与到价飞鸽提醒：设置心愿目标价，当服务端近 7 日 p50 跌破或等于目标价时立即提醒。";
+                statusLine = UiText.Get(UiTextIds.UI_JUBAOZHAI_0222);
 
             GameplayUiArt.Text(card, statusLine, leftX, 14f, 1180f - leftX, 42f, 21f,
                 alert.BelowOrAtTarget ? JadeTint : GameplayUiArt.Ink);
 
-            var field = QdaoUguiFactory.CreateInputField("WishlistTargetInput", card, 1210f, 10f, 330f, 48f, "心愿目标价(银两)", 16);
+            var field = QdaoUguiFactory.CreateInputField("WishlistTargetInput", card, 1210f, 10f, 330f, 48f, UiText.Get(UiTextIds.UI_JUBAOZHAI_0223), 16);
             field.textComponent.richText = false;
             if (alert.HasTarget) field.SetTextWithoutNotify(alert.TargetPrice.ToString(System.Globalization.CultureInfo.InvariantCulture));
-            GameplayUiArt.Button(card, "设心愿价", 1560f, 10f, 230f, 48f, () =>
+            GameplayUiArt.Button(card, UiText.Get(UiTextIds.UI_JUBAOZHAI_0224), 1560f, 10f, 230f, 48f, () =>
             {
                 if (ulong.TryParse((field.text ?? string.Empty).Trim(), System.Globalization.NumberStyles.None,
                     System.Globalization.CultureInfo.InvariantCulture, out ulong price) && price > 0UL)
                     onSetTarget?.Invoke(price);
             }, primary: true, fontSize: 21f);
-            var clearBtn = GameplayUiArt.Button(card, "清除", 1810f, 10f, 210f, 48f, () => onClearTarget?.Invoke(), fontSize: 21f);
+            var clearBtn = GameplayUiArt.Button(card, UiText.Get(UiTextIds.UI_JUBAOZHAI_0225), 1810f, 10f, 210f, 48f, () => onClearTarget?.Invoke(), fontSize: 21f);
             clearBtn.interactable = alert.HasTarget;
         }
 
@@ -539,12 +540,12 @@ namespace MmorpgClient.UI.Ugui.Jubaozhai
             // 顶部信息栏：对方服务端权威角色编号 + 好友不代表官方担保 + 今日剩余额度
             var header = CreateCard(body, "TradeGuardHeader", 24f, 4f, 2072f, 88f);
             GameplayUiArt.Text(header,
-                $"当面交易 · 订单 {order.OrderId}（v{order.Version}）  |  对方服务端角色编号 #{counterpartyId}（好友不代表官方担保）",
+                UiText.Format(UiTextIds.UI_JUBAOZHAI_0226,order.OrderId,order.Version,counterpartyId),
                 20f, 8f, 1700f, 36f, 23f, JadeTint);
             GameplayUiArt.Text(header, FaceToFaceTradeDiffModel.FormatQuotaSummary(quota),
                 20f, 46f, 1700f, 34f, 21f, GameplayUiArt.Muted);
             if (counterpartyId != 0UL)
-                GameplayUiArt.Button(header, "查对方信用", 1760f, 18f, 290f, 52f, onViewCounterpartyCredit, fontSize: 22f);
+                GameplayUiArt.Button(header, UiText.Get(UiTextIds.UI_JUBAOZHAI_0227), 1760f, 18f, 290f, 52f, onViewCounterpartyCredit, fontSize: 22f);
 
             float columnsTop = 104f;
             if (diff.HasChanges)
@@ -555,7 +556,7 @@ namespace MmorpgClient.UI.Ugui.Jubaozhai
             }
             else
             {
-                GameplayUiArt.Text(body, "防骗提示：任一方修改条款会清空双方锁定；请核对千分位银两、强化等级与唯一实例号后再锁定并确认。",
+                GameplayUiArt.Text(body, UiText.Get(UiTextIds.UI_JUBAOZHAI_0228),
                     24f, 98f, 2072f, 36f, 20f, GameplayUiArt.Muted);
                 columnsTop = 140f;
             }
@@ -572,29 +573,29 @@ namespace MmorpgClient.UI.Ugui.Jubaozhai
 
             float colH = 442f - columnsTop;
             RenderTradeSideCard(body, "TradeGiveCard", 24f, columnsTop, 1020f, colH,
-                "我付出", myAssets, myItems, myPet, myServerConfirmed, localTermsLocked);
+                UiText.Get(UiTextIds.UI_JUBAOZHAI_0229), myAssets, myItems, myPet, myServerConfirmed, localTermsLocked);
             RenderTradeSideCard(body, "TradeReceiveCard", 1076f, columnsTop, 1020f, colH,
-                "我得到", theirAssets, theirItems, theirPet, theirServerConfirmed, theirServerConfirmed);
+                UiText.Get(UiTextIds.UI_JUBAOZHAI_0230), theirAssets, theirItems, theirPet, theirServerConfirmed, theirServerConfirmed);
 
             // 底部两步确认区：「锁定条款」与「最终确认」清晰分离
             var lockBtn = GameplayUiArt.Button(body,
-                localTermsLocked ? "✓ 条款已核对锁定（点击重核）" : "① 锁定条款（核对无误）",
+                localTermsLocked ? UiText.Get(UiTextIds.UI_JUBAOZHAI_0231) : UiText.Get(UiTextIds.UI_JUBAOZHAI_0232),
                 24f, 456f, 450f, 56f, onLockTerms, primary: !localTermsLocked, enabled: serverAllowsConfirm, fontSize: 23f);
             if (!serverAllowsConfirm) lockBtn.interactable = false;
 
             var finalBtn = GameplayUiArt.Button(body,
-                localTermsLocked ? "② 最终确认交易" : "② 请先锁定条款",
+                localTermsLocked ? UiText.Get(UiTextIds.UI_JUBAOZHAI_0233) : UiText.Get(UiTextIds.UI_JUBAOZHAI_0234),
                 500f, 456f, 400f, 56f, onFinalConfirm, primary: localTermsLocked, enabled: serverAllowsConfirm && localTermsLocked, fontSize: 23f);
             if (serverAllowsConfirm && localTermsLocked) registerWriteButton?.Invoke(finalBtn);
 
-            GameplayUiArt.Button(body, "刷新核对", 930f, 456f, 260f, 56f, onRefresh, fontSize: 23f);
+            GameplayUiArt.Button(body, UiText.Get(UiTextIds.UI_JUBAOZHAI_0235), 930f, 456f, 260f, 56f, onRefresh, fontSize: 23f);
             cancelButton = null;
             if (order.State == CommerceOrderState.WaitingConfirmation || order.State == CommerceOrderState.AwaitingPayment)
             {
-                cancelButton = GameplayUiArt.Button(body, "取消交易", 1216f, 456f, 260f, 56f, onCancel, fontSize: 23f);
+                cancelButton = GameplayUiArt.Button(body, UiText.Get(UiTextIds.UI_JUBAOZHAI_0236), 1216f, 456f, 260f, 56f, onCancel, fontSize: 23f);
                 registerWriteButton?.Invoke(cancelButton);
             }
-            GameplayUiArt.Button(body, "我的订单", 24f, 592f, 260f, 54f, onBackToOrders, fontSize: 24f);
+            GameplayUiArt.Button(body, UiText.Get(UiTextIds.UI_JUBAOZHAI_0007), 24f, 592f, 260f, 54f, onBackToOrders, fontSize: 24f);
         }
 
         private static void RenderTradeSideCard(
@@ -612,7 +613,7 @@ namespace MmorpgClient.UI.Ugui.Jubaozhai
             bool localLocked)
         {
             var card = CreateCard(parent, name, x, y, w, h);
-            string lockTag = serverConfirmed ? "服务端已确认" : (localLocked ? "已锁定条款" : "未锁定");
+            string lockTag = serverConfirmed ? UiText.Get(UiTextIds.UI_JUBAOZHAI_0237) : (localLocked ? UiText.Get(UiTextIds.UI_JUBAOZHAI_0238) : UiText.Get(UiTextIds.UI_JUBAOZHAI_0239));
             GameplayUiArt.Text(card, $"{title}  ·  {lockTag}", 20f, 12f, w - 110f, 38f, 26f, JadeTint);
 
             var badgeT = SeasonEconomyUiArt.LoadTradeSlice("badge_item_tradable_t");
@@ -624,9 +625,9 @@ namespace MmorpgClient.UI.Ugui.Jubaozhai
 
             ulong silver = assets?.CurrencyAmount ?? 0UL;
             uint currType = assets?.CurrencyType ?? 0u;
-            GameplayUiArt.Text(card, "货币金额：" + EconomyFormat.FormatCurrency(silver, currType),
+            GameplayUiArt.Text(card, UiText.Get(UiTextIds.UI_JUBAOZHAI_0240) + EconomyFormat.FormatCurrency(silver, currType),
                 20f, 56f, w - 40f, 38f, 24f, silver > 0UL ? GameplayUiArt.Gold : GameplayUiArt.Muted);
-            GameplayUiArt.Text(card, "物品与唯一实例：\n" + FaceToFaceTradeDiffModel.DescribeInstances(assets, instances, pet),
+            GameplayUiArt.Text(card, UiText.Get(UiTextIds.UI_JUBAOZHAI_0241) + FaceToFaceTradeDiffModel.DescribeInstances(assets, instances, pet),
                 20f, 100f, w - 40f, Math.Max(80f, h - 112f), 22f, GameplayUiArt.Ink, wrap: true);
         }
 
@@ -671,18 +672,18 @@ namespace MmorpgClient.UI.Ugui.Jubaozhai
 
             var filtered = RmbConsignmentViewModel.FilterListings(listings, activeSubTab);
             var header = CreateCard(body, "RmbTableHeader", 24f, 64f, 2056f, 44f, TableHeaderTint);
-            GameplayUiArt.Text(header, "寄售物品", 24f, 4f, 520f, 36f, 22f, JadeTint);
-            GameplayUiArt.Text(header, "寄售价格", 560f, 4f, 240f, 36f, 22f, JadeTint);
-            GameplayUiArt.Text(header, "公示规则", 820f, 4f, 520f, 36f, 22f, JadeTint);
-            GameplayUiArt.Text(header, "卖家信用", 1380f, 4f, 640f, 36f, 22f, JadeTint);
+            GameplayUiArt.Text(header, UiText.Get(UiTextIds.UI_JUBAOZHAI_0242), 24f, 4f, 520f, 36f, 22f, JadeTint);
+            GameplayUiArt.Text(header, UiText.Get(UiTextIds.UI_JUBAOZHAI_0243), 560f, 4f, 240f, 36f, 22f, JadeTint);
+            GameplayUiArt.Text(header, UiText.Get(UiTextIds.UI_JUBAOZHAI_0244), 820f, 4f, 520f, 36f, 22f, JadeTint);
+            GameplayUiArt.Text(header, UiText.Get(UiTextIds.UI_JUBAOZHAI_0019), 1380f, 4f, 640f, 36f, 22f, JadeTint);
 
             if (filtered.Count == 0)
             {
                 string emptyHint = activeSubTab == RmbConsignmentSubTab.DesignatedOnly
-                    ? "当前暂无指定买家专属的人民币托管寄售单。"
+                    ? UiText.Get(UiTextIds.UI_JUBAOZHAI_0245)
                     : (activeSubTab == RmbConsignmentSubTab.PublicNotice
-                        ? "当前暂无处于公示期的人民币托管寄售单。"
-                        : "当前暂无人民币官方托管寄售单；点击上方「上架寄售」可按当前所选资产上架。");
+                        ? UiText.Get(UiTextIds.UI_JUBAOZHAI_0246)
+                        : UiText.Get(UiTextIds.UI_JUBAOZHAI_0247));
                 GameplayUiArt.Text(body, emptyHint, 24f, 134f, 1980f, 60f, 24f, GameplayUiArt.Muted);
                 return;
             }
@@ -708,7 +709,7 @@ namespace MmorpgClient.UI.Ugui.Jubaozhai
                 rowSelectBtn.onClick.AddListener(() => onSelectListing?.Invoke(lid));
 
                 string kindLabel = string.Equals(item.AssetKind, "PET", StringComparison.OrdinalIgnoreCase)
-                    ? "宠物" : (string.Equals(item.AssetKind, "CHARACTER", StringComparison.OrdinalIgnoreCase) ? "角色" : "装备/道具");
+                    ? UiText.Get(UiTextIds.GAME_JUBAOZHAI_0130) : (string.Equals(item.AssetKind, "CHARACTER", StringComparison.OrdinalIgnoreCase) ? UiText.Get(UiTextIds.GAME_JUBAOZHAI_0129) : UiText.Get(UiTextIds.UI_JUBAOZHAI_0248));
                 GameplayUiArt.Text(row, $"{(isSelected ? "✓ " : "")}{item.Title}", 20f, 6f, 520f, 32f, 23f, isSelected ? JadeTint : GameplayUiArt.Ink);
                 GameplayUiArt.Text(row, $"#{item.ListingId} · {kindLabel} · {item.Phase}/{item.State}", 20f, 38f, 520f, 26f, 17f, GameplayUiArt.Muted);
 
@@ -720,7 +721,7 @@ namespace MmorpgClient.UI.Ugui.Jubaozhai
                 {
                     var badgeImg = QdaoUguiFactory.CreateImage($"RmbNoticeBadge_{i}", row, 820f, item.DesignatedOnly ? 2f : 12f, 240f, 38f, noticeBadge, false);
                     badgeImg.preserveAspect = true;
-                    var badgeLbl = GameplayUiArt.Text(badgeImg.transform, uniqueValuable ? "48小时全服公示" : "0–2小时快速公示",
+                    var badgeLbl = GameplayUiArt.Text(badgeImg.transform, uniqueValuable ? UiText.Get(UiTextIds.UI_JUBAOZHAI_0249) : UiText.Get(UiTextIds.UI_JUBAOZHAI_0250),
                         8f, 0f, 224f, 38f, 16f, uniqueValuable ? GameplayUiArt.Ink : GameplayUiArt.Cream);
                     badgeLbl.alignment = TextAlignmentOptions.Center;
                 }
@@ -736,12 +737,12 @@ namespace MmorpgClient.UI.Ugui.Jubaozhai
                     {
                         var desigImg = QdaoUguiFactory.CreateImage($"RmbDesignatedBadge_{i}", row, 840f, 36f, 200f, 30f, desigBadge, false);
                         desigImg.preserveAspect = true;
-                        var desigLbl = GameplayUiArt.Text(desigImg.transform, "指定买家专属", 6f, 0f, 188f, 30f, 15f, GameplayUiArt.Cream);
+                        var desigLbl = GameplayUiArt.Text(desigImg.transform, UiText.Get(UiTextIds.GAME_JUBAOZHAI_0084), 6f, 0f, 188f, 30f, 15f, GameplayUiArt.Cream);
                         desigLbl.alignment = TextAlignmentOptions.Center;
                     }
                     else
                     {
-                        GameplayUiArt.Text(row, "【指定买家专属】", 1070f, 16f, 240f, 36f, 19f, CinnabarText);
+                        GameplayUiArt.Text(row, UiText.Get(UiTextIds.UI_JUBAOZHAI_0251), 1070f, 16f, 240f, 36f, 19f, CinnabarText);
                     }
                 }
 
@@ -763,28 +764,28 @@ namespace MmorpgClient.UI.Ugui.Jubaozhai
                 }
                 else
                 {
-                    GameplayUiArt.Text(row, $"卖家 #{item.SellerPlayerId}", creditX, 16f, 340f, 36f, 21f, GameplayUiArt.Ink);
+                    GameplayUiArt.Text(row, UiText.Format(UiTextIds.UI_JUBAOZHAI_0252,item.SellerPlayerId), creditX, 16f, 340f, 36f, 21f, GameplayUiArt.Ink);
                 }
                 if (item.SellerPlayerId != 0UL)
                 {
                     ulong sid = item.SellerPlayerId;
-                    GameplayUiArt.Button(row, "查信用", 1830f, 10f, 200f, 48f, () => onViewSellerCredit?.Invoke(sid), fontSize: 20f);
+                    GameplayUiArt.Button(row, UiText.Get(UiTextIds.UI_JUBAOZHAI_0253), 1830f, 10f, 200f, 48f, () => onViewSellerCredit?.Invoke(sid), fontSize: 20f);
                 }
             }
 
             // 底部选中行确认购买 / 撤回条（与预览 01 底部操作条对齐）
             var footer = CreateCard(body, "RmbFooterBar", 24f, 492f, 2056f, 76f, TableHeaderTint);
             GameplayUiArt.Text(footer,
-                $"已选：{selectedItem.Title}（#{selectedItem.ListingId}）    {EconomyFormat.FormatMoney(selectedItem.PriceFen, "CNY")}    · 资金与公示期由官方托管担保",
+                UiText.Format(UiTextIds.UI_JUBAOZHAI_0254,selectedItem.Title,selectedItem.ListingId,EconomyFormat.FormatMoney(selectedItem.PriceFen, "CNY")),
                 24f, 16f, 1540f, 44f, 23f, JadeTint);
             if (selectedItem.SellerPlayerId == myPlayerId)
             {
-                var cancelBtn = GameplayUiArt.Button(footer, "撤回上架", 1640f, 12f, 380f, 52f, () => onCancel?.Invoke(selectedItem), fontSize: 23f);
+                var cancelBtn = GameplayUiArt.Button(footer, UiText.Get(UiTextIds.UI_JUBAOZHAI_0255), 1640f, 12f, 380f, 52f, () => onCancel?.Invoke(selectedItem), fontSize: 23f);
                 registerWriteButton?.Invoke(cancelBtn);
             }
             else
             {
-                var buyBtn = GameplayUiArt.Button(footer, "官方担保购买", 1640f, 12f, 380f, 52f, () => onBuy?.Invoke(selectedItem), primary: true, fontSize: 23f);
+                var buyBtn = GameplayUiArt.Button(footer, UiText.Get(UiTextIds.UI_JUBAOZHAI_0256), 1640f, 12f, 380f, 52f, () => onBuy?.Invoke(selectedItem), primary: true, fontSize: 23f);
                 registerWriteButton?.Invoke(buyBtn);
             }
         }
@@ -803,35 +804,35 @@ namespace MmorpgClient.UI.Ugui.Jubaozhai
             var summary = RmbConsignmentViewModel.SummarizeIncomes(incomes);
             var sumCard = CreateCard(body, "RmbIncomeSummary", 24f, 64f, 2056f, 84f, IvoryScrim);
             var col0 = CreateCard(sumCard, "RmbSumWithdrawable", 0f, 0f, 685f, 84f, SelectedRowTint);
-            GameplayUiArt.Text(col0, "可提现余额", 24f, 8f, 637f, 28f, 20f, JadeTint).alignment = TextAlignmentOptions.Center;
+            GameplayUiArt.Text(col0, UiText.Get(UiTextIds.UI_JUBAOZHAI_0257), 24f, 8f, 637f, 28f, 20f, JadeTint).alignment = TextAlignmentOptions.Center;
             GameplayUiArt.Text(col0, EconomyFormat.FormatMoney(summary.WithdrawableFen, "CNY"), 24f, 38f, 637f, 40f, 28f, JadeTint).alignment = TextAlignmentOptions.Center;
 
-            GameplayUiArt.Text(sumCard, "结算期预留", 695f, 8f, 665f, 28f, 20f, GameplayUiArt.Ink).alignment = TextAlignmentOptions.Center;
+            GameplayUiArt.Text(sumCard, UiText.Get(UiTextIds.GAME_JUBAOZHAI_0089), 695f, 8f, 665f, 28f, 20f, GameplayUiArt.Ink).alignment = TextAlignmentOptions.Center;
             GameplayUiArt.Text(sumCard, EconomyFormat.FormatMoney(summary.ReservedFen, "CNY"), 695f, 38f, 665f, 40f, 28f, GameplayUiArt.Ink).alignment = TextAlignmentOptions.Center;
 
-            GameplayUiArt.Text(sumCard, "争议冻结", 1370f, 8f, 665f, 28f, 20f, summary.DisputeFrozenFen > 0UL ? CinnabarText : GameplayUiArt.Muted).alignment = TextAlignmentOptions.Center;
+            GameplayUiArt.Text(sumCard, UiText.Get(UiTextIds.GAME_JUBAOZHAI_0088), 1370f, 8f, 665f, 28f, 20f, summary.DisputeFrozenFen > 0UL ? CinnabarText : GameplayUiArt.Muted).alignment = TextAlignmentOptions.Center;
             GameplayUiArt.Text(sumCard, EconomyFormat.FormatMoney(summary.DisputeFrozenFen, "CNY"), 1370f, 38f, 665f, 40f, 28f, summary.DisputeFrozenFen > 0UL ? CinnabarText : GameplayUiArt.Muted).alignment = TextAlignmentOptions.Center;
 
             float tableTop = 158f;
             if (summary.DisputeFrozenFen > 0UL)
             {
-                string casePart = string.IsNullOrEmpty(summary.FirstDisputeCaseId) ? "" : $"（工单 #{summary.FirstDisputeCaseId}）";
+                string casePart = string.IsNullOrEmpty(summary.FirstDisputeCaseId) ? "" : UiText.Format(UiTextIds.UI_JUBAOZHAI_0258,summary.FirstDisputeCaseId);
                 DrawAlertBanner(body, "RmbDisputeFrozenBanner", 24f, 156f, 2056f, 66f,
-                    $"存在核查争议冻结金额：{EconomyFormat.FormatMoney(summary.DisputeFrozenFen, "CNY")}{casePart}，争议结案前该部分资金自动锁止提现",
+                    UiText.Format(UiTextIds.UI_JUBAOZHAI_0259,EconomyFormat.FormatMoney(summary.DisputeFrozenFen, "CNY"),casePart),
                     highDanger: true);
                 tableTop = 230f;
             }
 
             var hdr = CreateCard(body, "RmbIncomeHeader", 24f, tableTop, 2056f, 40f, TableHeaderTint);
-            GameplayUiArt.Text(hdr, "订单编号", 24f, 4f, 520f, 32f, 20f, JadeTint);
-            GameplayUiArt.Text(hdr, "净收益", 580f, 4f, 340f, 32f, 20f, JadeTint);
-            GameplayUiArt.Text(hdr, "已提现 / 预留 / 冻结", 940f, 4f, 680f, 32f, 20f, JadeTint);
-            GameplayUiArt.Text(hdr, "结算状态", 1680f, 4f, 340f, 32f, 20f, JadeTint);
+            GameplayUiArt.Text(hdr, UiText.Get(UiTextIds.UI_JUBAOZHAI_0260), 24f, 4f, 520f, 32f, 20f, JadeTint);
+            GameplayUiArt.Text(hdr, UiText.Get(UiTextIds.UI_JUBAOZHAI_0261), 580f, 4f, 340f, 32f, 20f, JadeTint);
+            GameplayUiArt.Text(hdr, UiText.Get(UiTextIds.UI_JUBAOZHAI_0262), 940f, 4f, 680f, 32f, 20f, JadeTint);
+            GameplayUiArt.Text(hdr, UiText.Get(UiTextIds.UI_JUBAOZHAI_0263), 1680f, 4f, 340f, 32f, 20f, JadeTint);
 
             float rowsTop = tableTop + 44f;
             if (incomes == null || incomes.Count == 0)
             {
-                GameplayUiArt.Text(body, "暂无 RMB 托管收益记录。", 24f, rowsTop + 12f, 1600f, 46f, 23f, GameplayUiArt.Muted);
+                GameplayUiArt.Text(body, UiText.Get(UiTextIds.UI_JUBAOZHAI_0264), 24f, rowsTop + 12f, 1600f, 46f, 23f, GameplayUiArt.Muted);
             }
             else
             {
@@ -841,21 +842,21 @@ namespace MmorpgClient.UI.Ugui.Jubaozhai
                     var inc = incomes[i];
                     var row = CreateCard(body, $"RmbIncomeRow_{i}", 24f, rowsTop + i * 52f, 2056f, 48f, IvoryScrim);
                     string statusText = RmbConsignmentViewModel.FormatIncomeRowStatus(inc);
-                    Color statusColor = inc.DisputeFrozenFen > 0UL ? CinnabarText : (statusText == "可提现" ? JadeTint : GameplayUiArt.Ink);
+                    Color statusColor = inc.DisputeFrozenFen > 0UL ? CinnabarText : (statusText == UiText.Get(UiTextIds.GAME_JUBAOZHAI_0090) ? JadeTint : GameplayUiArt.Ink);
                     GameplayUiArt.Text(row, inc.OrderId, 24f, 8f, 520f, 34f, 21f, GameplayUiArt.Ink);
                     GameplayUiArt.Text(row, EconomyFormat.FormatMoney(inc.NetFen, "CNY"), 580f, 8f, 340f, 34f, 21f, JadeTint);
-                    string detail = $"已提 {EconomyFormat.FormatMoney(inc.PaidFen, "CNY")} · 预留 {EconomyFormat.FormatMoney(inc.ReservedFen, "CNY")}"
-                        + (inc.DisputeFrozenFen > 0UL ? $" · 冻结 {EconomyFormat.FormatMoney(inc.DisputeFrozenFen, "CNY")}({inc.DisputeCaseId})" : "");
+                    string detail = UiText.Format(UiTextIds.UI_JUBAOZHAI_0265,EconomyFormat.FormatMoney(inc.PaidFen, "CNY"),EconomyFormat.FormatMoney(inc.ReservedFen, "CNY"))
+                        + (inc.DisputeFrozenFen > 0UL ? UiText.Format(UiTextIds.UI_JUBAOZHAI_0266,EconomyFormat.FormatMoney(inc.DisputeFrozenFen, "CNY"),inc.DisputeCaseId) : "");
                     GameplayUiArt.Text(row, detail, 940f, 8f, 700f, 34f, 20f, inc.DisputeFrozenFen > 0UL ? CinnabarText : GameplayUiArt.Muted);
                     GameplayUiArt.Text(row, statusText, 1680f, 8f, 340f, 34f, 21f, statusColor);
                 }
             }
 
             var wdBar = CreateCard(body, "RmbWithdrawBar", 24f, 498f, 2056f, 74f, TableHeaderTint);
-            GameplayUiArt.Text(wdBar, "提现申请 · 提现金额（分，100分=1元）：", 24f, 16f, 640f, 40f, 22f, JadeTint);
-            var amtField = QdaoUguiFactory.CreateInputField("WithdrawFen", wdBar, 680f, 10f, 560f, 54f, "请输入提现金额（分）", 20);
+            GameplayUiArt.Text(wdBar, UiText.Get(UiTextIds.UI_JUBAOZHAI_0267), 24f, 16f, 640f, 40f, 22f, JadeTint);
+            var amtField = QdaoUguiFactory.CreateInputField("WithdrawFen", wdBar, 680f, 10f, 560f, 54f, UiText.Get(UiTextIds.UI_JUBAOZHAI_0268), 20);
             amtField.textComponent.richText = false;
-            var wdBtn = GameplayUiArt.Button(wdBar, "申请官方提现", 1640f, 10f, 380f, 54f, () =>
+            var wdBtn = GameplayUiArt.Button(wdBar, UiText.Get(UiTextIds.UI_JUBAOZHAI_0269), 1640f, 10f, 380f, 54f, () =>
             {
                 if (ulong.TryParse((amtField.text ?? "").Trim(), out ulong fen) && fen > 0UL)
                     onWithdrawFen?.Invoke(fen);

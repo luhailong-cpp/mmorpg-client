@@ -58,3 +58,11 @@
   pwsh -File tools/client_compile_check.ps1
   pwsh -File tools/run_localization_tests.ps1
   ```
+
+---
+
+## 3. 二期接入与全量硬编码清理说明（2026-12-03）
+
+- **配置表多语言自动叠加**：`TableLocalizationApplier.EnsureRegistered()` 在 `ClientLocalizationBootstrap.EnsureLoaded(...)` 启动时自动注册，启动与热切语种时无反射地将 `locale_<lang>.pb` 中 46 张业务配置表的 1,797 个多语言字段叠加生效，切回中文自动还原。
+- **服务端系统邮件与全服公告**：`UiText.ResolveServerText(raw, allowLocalizedToken)` 解析 `@@i18n:<id>|<args>` 与 `@@i18n:tbl:<Table>:<rowId>:<field>` 令牌；`MailClient` / `MailUiRoot` / `SocialState` / `SocialUiRoot` 已接入并监听 `UiText.LanguageChanged` 实时刷新；普通玩家聊天强制 `allowLocalizedToken: false` 防伪造。
+- **客户端批量抽取工具**：`tools/LocalizationExtractor.cs` + `tools/run_localization_extractor.ps1` 已自动迁移 270 个 C# 文件中的 10,625 处中文硬编码；待其他并行分支合入后可再次执行 `pwsh -File tools/run_localization_extractor.ps1 --apply` 一键清理剩余文件。

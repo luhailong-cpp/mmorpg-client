@@ -6,6 +6,7 @@ using MmorpgClient.Game.Battle;
 using MmorpgClient.Net;
 using Teampb;
 using MmorpgClient.Net.Generated;
+using MmorpgClient.Localization;
 
 namespace MmorpgClient.Game.Team
 {
@@ -16,18 +17,18 @@ namespace MmorpgClient.Game.Team
     /// </summary>
     public sealed partial class TeamClient : IDisposable
     {
-        public const string ConnectingMessage = "正在连接组队服务…";
-        public const string RecoveryMessage   = "组队请求状态尚未确认，请重新登录角色后再试。";
-        public const string SuspendedMessage  = "组队服务暂不可用，请稍后重新登录再试。";
+        public static string ConnectingMessage => UiText.Get(UiTextIds.GAME_TEAM_0012);
+        public static string RecoveryMessage => UiText.Get(UiTextIds.GAME_TEAM_0013);
+        public static string SuspendedMessage => UiText.Get(UiTextIds.GAME_TEAM_0014);
         /// <summary>每侧 5 人的 PVP 不收 4 人队(服务端回 KTeamPvpPartySizeNotAllowed);本地先拦时用同一句。</summary>
-        public const string PvpFourStackMessage = "5V5 匹配不支持 4 人队伍，请调整到 1～3 人或满 5 人。";
-        public const string PvpRatingGapMessage = "队员之间的匹配评分相差过大，不能一起匹配。";
+        public static string PvpFourStackMessage => UiText.Get(UiTextIds.GAME_TEAM_0015);
+        public static string PvpRatingGapMessage => UiText.Get(UiTextIds.GAME_TEAM_0016);
         /// <summary>
         /// TeamMatchIntent.state=6:原请求号的原件属于角色此前的归属(过户前留下的),当前角色不能恢复也不能沿它提交,
         /// 本机原意图直接释放。与服务端 authority.TeamMatchIntentForeign 同值。
         /// </summary>
         public const uint PredecessorStartIntentState = 6;
-        public const string PredecessorStartIntentMessage = "上一笔队伍开局记录属于角色此前的归属，已清除，可以重新发起。";
+        public static string PredecessorStartIntentMessage => UiText.Get(UiTextIds.GAME_TEAM_0017);
         // 与 robot 的 400ms 一致,只防连点;gate 的限流按 message_id 另算,见 MessageWindowSeconds。
         public const float  MinSendIntervalSeconds      = 0.4f;
         /// <summary>
@@ -55,19 +56,19 @@ namespace MmorpgClient.Game.Team
         private const int WriteQuota = 3;
         private const string ServerTipPrefix = "server tip=";
 
-        private const string NotInGameMessage = "请进入角色后再使用组队。";
-        private const string BusyMessage = "上一个组队请求仍在处理中，请稍候。";
+        private static string NotInGameMessage => UiText.Get(UiTextIds.GAME_TEAM_0018);
+        private static string BusyMessage => UiText.Get(UiTextIds.GAME_TEAM_0019);
         private const string TooFastMessage = "操作太快了，请稍候再试。";
-        private const string InvalidTargetMessage = "请输入有效的玩家编号。";
-        private const string MatchLockedMessage = "队伍正在进入战斗，请稍候。";
+        private static string InvalidTargetMessage => UiText.Get(UiTextIds.GAME_TEAM_0020);
+        private static string MatchLockedMessage => UiText.Get(UiTextIds.GAME_TEAM_0021);
         public DurableRequestFileStore MatchRecovery { get; set; }
         private StartTeamMatchRequest _pendingStart;
         private ulong _startRecoveryPlayer;
         private bool _startRecoveryBlocked;
         private bool _startHadUncertainAttempt;
-        private const string MatchQueuedMessage = "队伍正在匹配中，如需重新开始请先取消匹配。";
+        private static string MatchQueuedMessage => UiText.Get(UiTextIds.GAME_TEAM_0022);
         private bool _backfillIntentRecoverySupported;
-        private const string NotMemberMessage = "该玩家不在队伍中。";
+        private static string NotMemberMessage => UiText.Get(UiTextIds.GAME_TEAM_0023);
 
         private readonly IBattleTransport _net;
         private readonly Func<object> _connectionIdentity;
@@ -344,55 +345,55 @@ namespace MmorpgClient.Game.Team
         public bool Create() =>
             Send(TeamAction.Create, 0, MessageIds.CreateTeam, new CreateTeamRequest(),
                 TeamResponse.Parser, false,
-                reply => FinishWrite(TeamAction.Create, 0, reply, "队伍已创建，可邀请道友加入。"));
+                reply => FinishWrite(TeamAction.Create, 0, reply, UiText.Get(UiTextIds.GAME_TEAM_0024)));
 
         public bool ApplyJoin(ulong targetPlayerId) =>
             Send(TeamAction.Apply, targetPlayerId, MessageIds.ApplyJoinTeam,
                 new ApplyJoinTeamRequest { TargetPlayerId = targetPlayerId },
                 TeamResponse.Parser, false,
-                reply => FinishWrite(TeamAction.Apply, targetPlayerId, reply, "入队申请已提交，等待队长处理。"));
+                reply => FinishWrite(TeamAction.Apply, targetPlayerId, reply, UiText.Get(UiTextIds.GAME_TEAM_0025)));
 
         public bool HandleApplication(ulong applicantId, bool approve) =>
             Send(TeamAction.Decide, applicantId, MessageIds.HandleApplication,
                 new HandleApplicationRequest { ApplicantId = applicantId, Approve = approve, ExpectedTeamId = Snapshot.TeamId },
                 TeamResponse.Parser, false,
-                reply => FinishWrite(TeamAction.Decide, applicantId, reply, approve ? "已同意入队申请。" : "已拒绝入队申请。"));
+                reply => FinishWrite(TeamAction.Decide, applicantId, reply, approve ? UiText.Get(UiTextIds.GAME_TEAM_0026) : UiText.Get(UiTextIds.GAME_TEAM_0027)));
 
         public bool Invite(ulong targetPlayerId) =>
             Send(TeamAction.Invite, targetPlayerId, MessageIds.InviteToTeam,
                 new InviteToTeamRequest { TargetPlayerId = targetPlayerId, ExpectedTeamId = Snapshot.TeamId },
                 TeamResponse.Parser, false,
-                reply => FinishWrite(TeamAction.Invite, targetPlayerId, reply, "邀请已发出，等待对方回应。"));
+                reply => FinishWrite(TeamAction.Invite, targetPlayerId, reply, UiText.Get(UiTextIds.GAME_TEAM_0028)));
 
         public bool RespondInvite(ulong teamId, bool accept) =>
             Send(TeamAction.RespondInvite, teamId, MessageIds.RespondInvite,
                 new RespondInviteRequest { TeamId = teamId, Accept = accept },
                 TeamResponse.Parser, false,
-                reply => FinishWrite(TeamAction.RespondInvite, teamId, reply, accept ? "已加入队伍。" : "已谢绝邀请。"));
+                reply => FinishWrite(TeamAction.RespondInvite, teamId, reply, accept ? UiText.Get(UiTextIds.GAME_TEAM_0029) : UiText.Get(UiTextIds.GAME_TEAM_0030)));
 
         public bool Leave() =>
             Send(TeamAction.Leave, 0, MessageIds.LeaveTeam,
                 new LeaveTeamRequest { ExpectedTeamId = Snapshot.TeamId },
                 TeamResponse.Parser, false,
-                reply => FinishWrite(TeamAction.Leave, 0, reply, "你已离开队伍。"));
+                reply => FinishWrite(TeamAction.Leave, 0, reply, UiText.Get(UiTextIds.GAME_TEAM_0031)));
 
         public bool Kick(ulong targetPlayerId) =>
             Send(TeamAction.Kick, targetPlayerId, MessageIds.KickMember,
                 new KickMemberRequest { TargetPlayerId = targetPlayerId, ExpectedTeamId = Snapshot.TeamId },
                 TeamResponse.Parser, false,
-                reply => FinishWrite(TeamAction.Kick, targetPlayerId, reply, "已请离该队员。"));
+                reply => FinishWrite(TeamAction.Kick, targetPlayerId, reply, UiText.Get(UiTextIds.GAME_TEAM_0032)));
 
         public bool TransferLeader(ulong targetPlayerId) =>
             Send(TeamAction.Transfer, targetPlayerId, MessageIds.TransferLeader,
                 new TransferLeaderRequest { TargetPlayerId = targetPlayerId, ExpectedTeamId = Snapshot.TeamId },
                 TeamResponse.Parser, false,
-                reply => FinishWrite(TeamAction.Transfer, targetPlayerId, reply, "队长已转让。"));
+                reply => FinishWrite(TeamAction.Transfer, targetPlayerId, reply, UiText.Get(UiTextIds.GAME_TEAM_0033)));
 
         public bool Disband() =>
             Send(TeamAction.Disband, 0, MessageIds.DisbandTeam,
                 new DisbandTeamRequest { ExpectedTeamId = Snapshot.TeamId },
                 TeamResponse.Parser, false,
-                reply => FinishWrite(TeamAction.Disband, 0, reply, "队伍已解散。"));
+                reply => FinishWrite(TeamAction.Disband, 0, reply, UiText.Get(UiTextIds.GAME_TEAM_0034)));
 
         /// <summary>RPC 452：队员确认本人在本队排位中的人物与宝宝战法预设。</summary>
         public bool ConfirmRankedPreset(uint characterPresetId, uint petPresetId, uint ruleVersion = 0) =>
@@ -405,7 +406,7 @@ namespace MmorpgClient.Game.Team
                     RuleVersion = ruleVersion != 0 ? ruleVersion : Snapshot.RankedRuleVersion,
                 },
                 TeamResponse.Parser, false,
-                reply => FinishWrite(TeamAction.ConfirmRankedPreset, 0, reply, "论剑战法预设已确认。"));
+                reply => FinishWrite(TeamAction.ConfirmRankedPreset, 0, reply, UiText.Get(UiTextIds.GAME_TEAM_0035)));
 
         /// <summary>队长切换跑图跟随队形(长蛇 / 雁行 / 五行)。</summary>
         public bool SetFormation(TeamFollowFormationStyle formation) =>
@@ -414,7 +415,7 @@ namespace MmorpgClient.Game.Team
                 new SetTeamFormationRequest { ExpectedTeamId = Snapshot.TeamId, Formation = formation },
                 TeamResponse.Parser, false,
                 reply => FinishWrite(TeamAction.SetFormation, 0, reply,
-                    $"已切换跑图队形：{TeamViewMapper.FormatFormationName(formation)}。"));
+                    UiText.Format(UiTextIds.GAME_TEAM_0036,TeamViewMapper.FormatFormationName(formation))));
 
         /// <summary>队长一键召集队员归队(服务端 15 秒团队冷却)。</summary>
         public bool RecallMembers() =>
@@ -425,23 +426,23 @@ namespace MmorpgClient.Game.Team
                 reply =>
                 {
                     if (Ok(reply.ErrorMessage)) _recallAvailableAt = _clock() + RecallCooldownSeconds;
-                    FinishWrite(TeamAction.RecallMembers, 0, reply, "已向全体在线队员发送归队召集。");
+                    FinishWrite(TeamAction.RecallMembers, 0, reply, UiText.Get(UiTextIds.GAME_TEAM_0037));
                 });
 
         /// <param name="targetTeamSize">0 为直接开局；目标人数更大时等待补位，必须由服务端明确声明支持。</param>
         public bool StartMatch(uint battleConfigId, uint targetTeamSize = 0, Match.MatchMode matchMode = Match.MatchMode.PveTeam,
                                uint rankedRuleVersion = 0, uint trialVowMask = 0)
         {
-            if (MatchNetworkPreparing) { Status = "正在准备匹配网络，请稍候…"; Changed?.Invoke(); return false; }
+            if (MatchNetworkPreparing) { Status = UiText.Get(UiTextIds.GAME_TEAM_0038); Changed?.Invoke(); return false; }
             if (matchMode == Match.MatchMode.Unspecified) matchMode = Match.MatchMode.PveTeam;
             RestoreStartIntent();
-            if(_startRecoveryBlocked){Status="开局恢复记录无法读取，保留保护状态；请修复本机存储后重新登录。";Changed?.Invoke();return false;}
-            if(_pendingStart!=null&&(_pendingStart.BattleConfigId!=battleConfigId||_pendingStart.TargetTeamSize!=targetTeamSize||EffectiveMode(_pendingStart.MatchMode)!=matchMode||_pendingStart.TrialVowMask!=trialVowMask)){Status="上一笔队伍开局结果尚未确认，请先恢复原请求。";Changed?.Invoke();return false;}
+            if(_startRecoveryBlocked){Status=UiText.Get(UiTextIds.GAME_TEAM_0039);Changed?.Invoke();return false;}
+            if(_pendingStart!=null&&(_pendingStart.BattleConfigId!=battleConfigId||_pendingStart.TargetTeamSize!=targetTeamSize||EffectiveMode(_pendingStart.MatchMode)!=matchMode||_pendingStart.TrialVowMask!=trialVowMask)){Status=UiText.Get(UiTextIds.GAME_TEAM_0040);Changed?.Invoke();return false;}
             // 旧补位分支忽略 UUID。未知结果只能先读权威队列，不能盲目重发成为第二次开局。
             if (_pendingStart != null && _pendingStart.TargetTeamSize > 0 && _startHadUncertainAttempt
                 && !_backfillIntentRecoverySupported)
             {
-                Status = "上一笔队伍补位结果尚未确认，正在核实原队列。";
+                Status = UiText.Get(UiTextIds.GAME_TEAM_0041);
                 RefreshQueued = true;
                 Changed?.Invoke();
                 return false;
@@ -450,7 +451,7 @@ namespace MmorpgClient.Game.Team
             int generation = _generation; ulong teamId = Snapshot.TeamId;
             int prepareVersion = ++_matchPrepareVersion;
             MatchNetworkPreparing = true;
-            Status = "正在准备匹配网络，请稍候…";
+            Status = UiText.Get(UiTextIds.GAME_TEAM_0038);
             Changed?.Invoke();
             PrepareMatchNetwork(() =>
                 {
@@ -458,7 +459,7 @@ namespace MmorpgClient.Game.Team
                     MatchNetworkPreparing = false;
                     if (generation == _generation && Snapshot.TeamId == teamId && HasFreshView)
                         SendStartMatch(battleConfigId, targetTeamSize, matchMode, rankedRuleVersion, trialVowMask);
-                    else { Status = "队伍信息已变化，请重新发起战斗。"; Changed?.Invoke(); }
+                    else { Status = UiText.Get(UiTextIds.GAME_TEAM_0042); Changed?.Invoke(); }
                 },
                 error => { if (!_disposed && prepareVersion == _matchPrepareVersion) { MatchNetworkPreparing = false; Status = error; Changed?.Invoke(); } });
             return true;
@@ -471,7 +472,7 @@ namespace MmorpgClient.Game.Team
             var request=_pendingStart??new StartTeamMatchRequest{BattleConfigId=battleConfigId,ExpectedTeamId=Snapshot.TeamId,TargetTeamSize=targetTeamSize,MatchMode=matchMode,RankedRuleVersion=rankedRuleVersion,TrialVowMask=trialVowMask,RequestId=Guid.NewGuid().ToString("D")};
             bool backfill = EffectiveMode(request.MatchMode) == Match.MatchMode.PvpTeam || request.TargetTeamSize > Snapshot.Members.Count;
             return Send(TeamAction.StartMatch,0,MessageIds.StartTeamMatch,request,TeamResponse.Parser,false,reply=>{
-                FinishWrite(TeamAction.StartMatch,0,reply,"已发起队伍战斗，正在集合队员…");
+                FinishWrite(TeamAction.StartMatch,0,reply,UiText.Get(UiTextIds.GAME_TEAM_0043));
                 // 统一后的服务器若返回正式恢复意图，始终以它为准，包括目标人数大于当前人数的请求。
                 if (reply.MatchIntent != null) { ObserveStartIntent(reply, recovery: false); return; }
                 // 远端补位分支尚无 MatchIntent；明确成功回包已确认入队，保留队列原文案。
@@ -495,8 +496,8 @@ namespace MmorpgClient.Game.Team
                 if(request.ExpectedTeamId==0||(EffectiveMode(request.MatchMode)==Match.MatchMode.PveTeam&&request.BattleConfigId==0)||
                     (EffectiveMode(request.MatchMode)!=Match.MatchMode.PveTeam&&EffectiveMode(request.MatchMode)!=Match.MatchMode.PvpTeam)||
                     !Guid.TryParseExact(request.RequestId,"D",out var parsed)||parsed==Guid.Empty)throw new InvalidOperationException();
-                _pendingStart=request;_startHadUncertainAttempt=true;RefreshQueued=true;Status="有待确认队伍开局，正在查询原请求。";
-            }catch(Exception){_startRecoveryBlocked=true;Status="开局恢复记录损坏或无法读取，保留保护状态。";}
+                _pendingStart=request;_startHadUncertainAttempt=true;RefreshQueued=true;Status=UiText.Get(UiTextIds.GAME_TEAM_0044);
+            }catch(Exception){_startRecoveryBlocked=true;Status=UiText.Get(UiTextIds.GAME_TEAM_0045);}
         }
         /// <param name="recovery">恢复查询(GetMyTeam)的回包;false 是开战请求自己的回包。</param>
         private void ObserveStartIntent(TeamResponse response, bool recovery)
@@ -512,14 +513,14 @@ namespace MmorpgClient.Game.Team
                 if (view.BattleId == 0 && (view.State == 2 || view.State == 5 || view.State == PredecessorStartIntentState))
                 {
                     try { ClearStartIntent(); }
-                    catch (Exception) { Status = "原匹配结果已确认，本机恢复记录尚未清理。"; return; }
+                    catch (Exception) { Status = UiText.Get(UiTextIds.GAME_TEAM_0046); return; }
                     if (view.State == PredecessorStartIntentState) Status = PredecessorStartIntentMessage;
                     else if (view.State == 2)
                     {
-                        if (announce) Status = "原队伍匹配已确认入队。";
+                        if (announce) Status = UiText.Get(UiTextIds.GAME_TEAM_0047);
                         if (!MatchQueued) ExpectQueuedView();
                     }
-                    else if (announce) Status = "原队伍开局已确认中止。";
+                    else if (announce) Status = UiText.Get(UiTextIds.GAME_TEAM_0048);
                     return;
                 }
             }
@@ -536,9 +537,9 @@ namespace MmorpgClient.Game.Team
             }
             if(view!=null&&view.RequestId==_pendingStart.RequestId&&view.BattleId!=0&&view.State>=1&&view.State<=5){
                 try{ClearStartIntent();}
-                catch(Exception){Status="开局已受理，本机恢复记录尚未清理。";return;}
-                if(announce)Status=view.State==5?"原队伍开局已确认中止。":"原队伍开局已受理，正在恢复战斗。";
-            }else{RefreshQueued=true;_readRetryAt=_clock()+ReadRetryDelaySeconds;Status="队伍开局结果尚未确认；重试会使用原请求。";}
+                catch(Exception){Status=UiText.Get(UiTextIds.GAME_TEAM_0049);return;}
+                if(announce)Status=view.State==5?UiText.Get(UiTextIds.GAME_TEAM_0048):UiText.Get(UiTextIds.GAME_TEAM_0050);
+            }else{RefreshQueued=true;_readRetryAt=_clock()+ReadRetryDelaySeconds;Status=UiText.Get(UiTextIds.GAME_TEAM_0051);}
         }
         private void ClearStartIntent(){if(_pendingStart==null)return;MatchRecovery?.Clear(PlayerId,Convert.ToBase64String(_pendingStart.ToByteArray()));_pendingStart=null;_startHadUncertainAttempt=false;_backfillIntentRecoverySupported=false;}
 
@@ -563,37 +564,37 @@ namespace MmorpgClient.Game.Team
             if (tip == null || tip.Id == 0) return "";
             switch (tip.Id)
             {
-                case (uint)team_error.KTeamPlayerId: return "目标玩家无效。";
-                case (uint)team_error.KTeamMembersFull: return "队伍已满。";
-                case (uint)team_error.KTeamMemberInTeam: return "已在队伍中。";
-                case (uint)team_error.KTeamMemberNotInTeam: return "该玩家不在队伍中。";
-                case (uint)team_error.KTeamKickSelf: return "不能请离自己。";
-                case (uint)team_error.KTeamKickNotLeader: return "只有队长可以请离队员。";
-                case (uint)team_error.KTeamAppointSelf: return "不能转让给自己。";
-                case (uint)team_error.KTeamAppointLeaderNotLeader: return "只有队长可以转让队长。";
-                case (uint)team_error.KTeamNotInApplicantList: return "该申请已失效。";
-                case (uint)team_error.KTeamHasNotTeamId: return "队伍不存在或已解散。";
-                case (uint)team_error.KTeamDismissNotLeader: return "只有队长可以解散队伍。";
-                case (uint)team_error.KTeamPlayerNotFound: return "对方不在线。";
-                case (uint)team_error.KTeamNotLeader: return "只有队长可以执行此操作。";
-                case (uint)team_error.KTeamHomeZoneUnknown: return "角色区服信息异常，请重新登录。";
-                case (uint)team_error.KTeamCrossZoneDenied: return "不能与其他区服的玩家组队。";
-                case (uint)team_error.KTeamInviteNotFound: return "邀请已失效。";
-                case (uint)team_error.KTeamInviteLimit: return "对方待处理的邀请过多，请稍后再试。";
-                case (uint)team_error.KTeamInMatch: return "队伍正在进入战斗，请稍候。";
-                case (uint)team_error.KTeamMemberOffline: return "有队员不在线。";
-                case (uint)team_error.KTeamMemberInBattle: return "有队员正在战斗中。";
-                case (uint)team_error.KTeamMemberNotReady: return "有队员暂时无法开战。";
-                case (uint)team_error.KTeamDungeonNotOpen: return "该副本未开放组队。";
-                case (uint)team_error.KTeamSizeExceeded: return "队伍人数超过该副本上限。";
-                case (uint)team_error.KTeamStateChanged: return "队伍状态已变化，请重试。";
-                case (uint)team_error.KTeamInternal: return "服务器繁忙，请稍后再试。";
+                case (uint)team_error.KTeamPlayerId: return UiText.Get(UiTextIds.GAME_TEAM_0052);
+                case (uint)team_error.KTeamMembersFull: return UiText.Get(UiTextIds.GAME_TEAM_0053);
+                case (uint)team_error.KTeamMemberInTeam: return UiText.Get(UiTextIds.GAME_TEAM_0054);
+                case (uint)team_error.KTeamMemberNotInTeam: return UiText.Get(UiTextIds.GAME_TEAM_0023);
+                case (uint)team_error.KTeamKickSelf: return UiText.Get(UiTextIds.GAME_TEAM_0055);
+                case (uint)team_error.KTeamKickNotLeader: return UiText.Get(UiTextIds.GAME_TEAM_0056);
+                case (uint)team_error.KTeamAppointSelf: return UiText.Get(UiTextIds.GAME_TEAM_0057);
+                case (uint)team_error.KTeamAppointLeaderNotLeader: return UiText.Get(UiTextIds.GAME_TEAM_0058);
+                case (uint)team_error.KTeamNotInApplicantList: return UiText.Get(UiTextIds.GAME_TEAM_0059);
+                case (uint)team_error.KTeamHasNotTeamId: return UiText.Get(UiTextIds.GAME_TEAM_0060);
+                case (uint)team_error.KTeamDismissNotLeader: return UiText.Get(UiTextIds.GAME_TEAM_0061);
+                case (uint)team_error.KTeamPlayerNotFound: return UiText.Get(UiTextIds.GAME_TEAM_0062);
+                case (uint)team_error.KTeamNotLeader: return UiText.Get(UiTextIds.GAME_TEAM_0063);
+                case (uint)team_error.KTeamHomeZoneUnknown: return UiText.Get(UiTextIds.GAME_TEAM_0064);
+                case (uint)team_error.KTeamCrossZoneDenied: return UiText.Get(UiTextIds.GAME_TEAM_0065);
+                case (uint)team_error.KTeamInviteNotFound: return UiText.Get(UiTextIds.GAME_GUILD_0089);
+                case (uint)team_error.KTeamInviteLimit: return UiText.Get(UiTextIds.GAME_TEAM_0066);
+                case (uint)team_error.KTeamInMatch: return UiText.Get(UiTextIds.GAME_TEAM_0021);
+                case (uint)team_error.KTeamMemberOffline: return UiText.Get(UiTextIds.GAME_TEAM_0067);
+                case (uint)team_error.KTeamMemberInBattle: return UiText.Get(UiTextIds.GAME_TEAM_0068);
+                case (uint)team_error.KTeamMemberNotReady: return UiText.Get(UiTextIds.GAME_TEAM_0069);
+                case (uint)team_error.KTeamDungeonNotOpen: return UiText.Get(UiTextIds.GAME_TEAM_0070);
+                case (uint)team_error.KTeamSizeExceeded: return UiText.Get(UiTextIds.GAME_TEAM_0071);
+                case (uint)team_error.KTeamStateChanged: return UiText.Get(UiTextIds.GAME_TEAM_0072);
+                case (uint)team_error.KTeamInternal: return UiText.Get(UiTextIds.GAME_MYSTERYMERCHANT_0033);
                 case (uint)team_error.KTeamPvpPartySizeNotAllowed: return PvpFourStackMessage;
                 case (uint)team_error.KTeamRatingGapTooLarge: return PvpRatingGapMessage;
-                case (uint)team_error.KTeamRankedPresetUnconfirmed: return "还有队员未确认论剑战法预设。";
-                case (uint)team_error.KTeamRankedPresetInvalid: return "论剑战法预设无效或规则已更新，请重新确认。";
+                case (uint)team_error.KTeamRankedPresetUnconfirmed: return UiText.Get(UiTextIds.GAME_BATTLE_0069);
+                case (uint)team_error.KTeamRankedPresetInvalid: return UiText.Get(UiTextIds.GAME_TEAM_0073);
                 // 含保留码 4000 / 4009 / 4010 / 4012 / 4015 / 4016。
-                default: return $"组队服务暂未完成请求（{tip.Id}），请稍后重试。";
+                default: return UiText.Format(UiTextIds.GAME_TEAM_0074,tip.Id);
             }
         }
 
@@ -708,14 +709,14 @@ namespace MmorpgClient.Game.Team
             if (!ok && action == TeamAction.StartMatch && IsTip(tip, team_error.KTeamInMatch)
                 && reply.Team?.MatchState == TeamMatchState.Starting)
             {
-                Status = "队伍正在进入战斗，请稍候…";
+                Status = UiText.Get(UiTextIds.GAME_TEAM_0075);
                 return;
             }
             // 同理:重复开战回 4023 而视图在补位匹配中,不算错误。
             if (!ok && action == TeamAction.StartMatch && IsTip(tip, team_error.KTeamInMatch)
                 && reply.Team?.MatchState == TeamBackfillProtocol.QueuedState)
             {
-                Status = "队伍正在匹配中，请稍候…";
+                Status = UiText.Get(UiTextIds.GAME_TEAM_0076);
                 // 回包视图因排序规则没被应用(在途期间先到了更高版本的推送):排一次重拉,不等面板刷新。
                 if (!MatchQueued) RefreshQueued = true;
                 return;
@@ -728,7 +729,7 @@ namespace MmorpgClient.Game.Team
                     && reply.Team?.MatchState != TeamMatchState.Starting;
                 Status = action == TeamAction.StartMatch && MatchQueued
                     ? QueueDescription(Snapshot)
-                    : backfillStart ? "队伍已进入匹配队列，等待补位…" : successText;
+                    : backfillStart ? UiText.Get(UiTextIds.GAME_TEAM_0077) : successText;
                 // 补位入队成功、回包视图却没在排(服务端读票据失败时如实下发):有界核实,拿到在排的视图才能被带入排队。
                 if (backfillStart) ExpectQueuedView();
                 // 接受或谢绝都会消耗这条邀请。
@@ -736,7 +737,7 @@ namespace MmorpgClient.Game.Team
                 return;
             }
             Status = action == TeamAction.Apply && IsTip(tip, team_error.KTeamHasNotTeamId)
-                ? "该玩家当前没有队伍。请选择已有队伍的道友，或核对其玩家编号。"
+                ? UiText.Get(UiTextIds.GAME_TEAM_0078)
                 : DescribeTip(tip);
             if (IsMemberStateTip(tip)) HighlightPlayerId = TipPlayerId(tip);
             if (action == TeamAction.RespondInvite
@@ -757,7 +758,7 @@ namespace MmorpgClient.Game.Team
                     catch (Exception)
                     {
                         _startRecoveryBlocked = true;
-                        Status = "已拒绝的开局记录无法清理，请修复本机存储后重新登录。";
+                        Status = UiText.Get(UiTextIds.GAME_TEAM_0079);
                         return;
                     }
                 }
@@ -770,7 +771,7 @@ namespace MmorpgClient.Game.Team
                 }
                 if (action == TeamAction.Refresh || action == TeamAction.ListInvites)
                     _readRetryAt = _clock() + ReadRetryDelaySeconds;
-                if (!silent) Status = "组队服务暂时繁忙，请稍候再试。";
+                if (!silent) Status = UiText.Get(UiTextIds.GAME_TEAM_0080);
                 return;
             }
             if (error != null && error.StartsWith(ServerTipPrefix, StringComparison.Ordinal))
@@ -788,7 +789,7 @@ namespace MmorpgClient.Game.Team
                         catch (Exception)
                         {
                             _startRecoveryBlocked = true;
-                            Status = "已拒绝的开局记录无法清理，请修复本机存储后重新登录。";
+                            Status = UiText.Get(UiTextIds.GAME_TEAM_0079);
                             return;
                         }
                     }
@@ -859,25 +860,25 @@ namespace MmorpgClient.Game.Team
             switch (message.Reason)
             {
                 case TeamChangeReason.Disbanded:
-                    if (!HasTeam) Status = "队伍已解散。";
+                    if (!HasTeam) Status = UiText.Get(UiTextIds.GAME_TEAM_0034);
                     break;
                 case TeamChangeReason.MemberKicked:
-                    if (hadTeam && !HasTeam) Status = "你已被请离队伍。";
+                    if (hadTeam && !HasTeam) Status = UiText.Get(UiTextIds.GAME_TEAM_0081);
                     break;
                 case TeamChangeReason.MemberJoined:
-                    if (!hadTeam && HasTeam) Status = "已加入队伍。";
+                    if (!hadTeam && HasTeam) Status = UiText.Get(UiTextIds.GAME_TEAM_0029);
                     break;
                 case TeamChangeReason.LeaderTransferred:
                 case TeamChangeReason.LeaderOfflineTransferred:
-                    if (!wasLeader && IsLeader) Status = "你已成为队长。";
+                    if (!wasLeader && IsLeader) Status = UiText.Get(UiTextIds.GAME_TEAM_0082);
                     break;
                 case TeamChangeReason.MatchStarted:
-                    Status = "队长已发起战斗，正在集合…";
+                    Status = UiText.Get(UiTextIds.GAME_TEAM_0083);
                     break;
                 case TeamChangeReason.MatchFailed:
                 {
                     string text = DescribeTip(message.Tip);
-                    Status = string.IsNullOrEmpty(text) ? "队伍开战失败，请稍后再试。" : text;
+                    Status = string.IsNullOrEmpty(text) ? UiText.Get(UiTextIds.GAME_TEAM_0084) : text;
                     HighlightPlayerId = IsMemberStateTip(message.Tip) ? TipPlayerId(message.Tip) : 0;
                     break;
                 }
@@ -887,12 +888,12 @@ namespace MmorpgClient.Game.Team
                     HighlightPlayerId = 0;
                     break;
                 case TeamChangeReason.FormationChanged:
-                    Status = $"队形已切换为「{TeamViewMapper.FormatFormationName(Snapshot.FollowFormation)}」。";
+                    Status = UiText.Format(UiTextIds.GAME_TEAM_0085,TeamViewMapper.FormatFormationName(Snapshot.FollowFormation));
                     break;
                 case TeamBackfillProtocol.MatchQueuedReason:
                     Status = MatchQueued
                         ? QueueDescription(Snapshot)
-                        : "队长已发起队伍匹配，等待补位…";
+                        : UiText.Get(UiTextIds.GAME_TEAM_0086);
                     HighlightPlayerId = 0;
                     BackfillNotice?.Invoke(Status, false);
                     // 推送里的视图没在排(服务端读票据失败时如实下发):有界核实,拿到在排的视图才能被带入排队。
@@ -902,10 +903,10 @@ namespace MmorpgClient.Game.Team
                 {
                     // 主动取消带取消者(actor_id);系统撤单带原因(tip,参数里可能是出问题的队员)。
                     string text = DescribeTip(message.Tip);
-                    if (!string.IsNullOrEmpty(text)) Status = "队伍匹配已取消：" + text;
-                    else if (message.ActorId != 0 && message.ActorId == PlayerId) Status = "已取消队伍匹配。";
-                    else if (message.ActorId != 0) Status = MemberName(message.ActorId) + " 取消了队伍匹配。";
-                    else Status = "队伍匹配已取消。";
+                    if (!string.IsNullOrEmpty(text)) Status = UiText.Get(UiTextIds.GAME_TEAM_0087) + text;
+                    else if (message.ActorId != 0 && message.ActorId == PlayerId) Status = UiText.Get(UiTextIds.GAME_TEAM_0088);
+                    else if (message.ActorId != 0) Status = MemberName(message.ActorId) + UiText.Get(UiTextIds.GAME_TEAM_0089);
+                    else Status = UiText.Get(UiTextIds.GAME_TEAM_0090);
                     HighlightPlayerId = IsMemberStateTip(message.Tip) ? TipPlayerId(message.Tip) : 0;
                     BackfillNotice?.Invoke(Status, true);
                     break;
@@ -927,7 +928,7 @@ namespace MmorpgClient.Game.Team
             UpsertInvite(invite);
             _pushedInvites.Add(invite.TeamId);
             _revokedInvites.Remove(invite.TeamId);
-            Status = TeamViewMapper.DisplayName(invite.Inviter) + " 邀请你加入队伍。";
+            Status = TeamViewMapper.DisplayName(invite.Inviter) + UiText.Get(UiTextIds.GAME_TEAM_0091);
             Changed?.Invoke();
         }
 
@@ -941,7 +942,7 @@ namespace MmorpgClient.Game.Team
             switch (message.Type)
             {
                 case TeamEventType.ApplicationRejected:
-                    Status = "对方拒绝了你的入队申请。";
+                    Status = UiText.Get(UiTextIds.GAME_TEAM_0092);
                     Changed?.Invoke();
                     break;
                 case TeamEventType.InviteRevoked:
@@ -950,14 +951,14 @@ namespace MmorpgClient.Game.Team
                     _pushedInvites.Remove(message.TeamId);
                     if (RemoveInvite(message.TeamId))
                     {
-                        Status = "一条组队邀请已失效。";
+                        Status = UiText.Get(UiTextIds.GAME_TEAM_0093);
                         Changed?.Invoke();
                     }
                     break;
                 case TeamEventType.LeaderRecall:
                     if (message.ActorId != PlayerId)
                     {
-                        Status = "队长发起了集合召集，可立即归队。";
+                        Status = UiText.Get(UiTextIds.GAME_TEAM_0094);
                         LeaderRecalled?.Invoke(message.TeamId, message.ActorId);
                         Changed?.Invoke();
                     }
@@ -1085,7 +1086,7 @@ namespace MmorpgClient.Game.Team
         {
             foreach (var member in Snapshot.Members)
                 if (member != null && member.PlayerId == playerId) return TeamViewMapper.DisplayName(member);
-            return "队员";
+            return UiText.Get(UiTextIds.GAME_TEAM_0095);
         }
 
         private bool IsMember(ulong playerId)
@@ -1119,62 +1120,62 @@ namespace MmorpgClient.Game.Team
             switch (action)
             {
                 case TeamAction.Create:
-                    return HasTeam ? "你已在队伍中。" : null;
+                    return HasTeam ? UiText.Get(UiTextIds.GAME_TEAM_0096) : null;
                 case TeamAction.Apply:
                     if (target == 0 || target == PlayerId) return InvalidTargetMessage;
-                    return HasTeam ? "你已在队伍中，无法申请加入其他队伍。" : null;
+                    return HasTeam ? UiText.Get(UiTextIds.GAME_TEAM_0097) : null;
                 case TeamAction.Decide:
-                    if (!IsLeader) return "只有队长可以处理申请。";
+                    if (!IsLeader) return UiText.Get(UiTextIds.GAME_TEAM_0098);
                     if (target == 0) return InvalidTargetMessage;
                     return request is HandleApplicationRequest decide && decide.Approve && MatchStarting
                         ? MatchLockedMessage : null;
                 case TeamAction.Invite:
-                    if (!HasTeam) return "请先创建队伍。";
-                    if (!IsLeader) return "只有队长可以邀请道友。";
+                    if (!HasTeam) return UiText.Get(UiTextIds.GAME_TEAM_0099);
+                    if (!IsLeader) return UiText.Get(UiTextIds.GAME_TEAM_0100);
                     if (target == 0 || target == PlayerId) return InvalidTargetMessage;
-                    return IsMember(target) ? "对方已在队伍中。" : null;
+                    return IsMember(target) ? UiText.Get(UiTextIds.GAME_TEAM_0101) : null;
                 case TeamAction.RespondInvite:
-                    if (target == 0) return "邀请已失效。";
-                    return request is RespondInviteRequest respond && respond.Accept && HasTeam ? "你已在队伍中。" : null;
+                    if (target == 0) return UiText.Get(UiTextIds.GAME_GUILD_0089);
+                    return request is RespondInviteRequest respond && respond.Accept && HasTeam ? UiText.Get(UiTextIds.GAME_TEAM_0096) : null;
                 case TeamAction.Leave:
-                    if (!HasTeam) return "你当前不在队伍中。";
+                    if (!HasTeam) return UiText.Get(UiTextIds.GAME_TEAM_0102);
                     return MatchStarting ? MatchLockedMessage : null;
                 case TeamAction.Kick:
-                    if (!IsLeader) return "只有队长可以请离队员。";
-                    if (target == PlayerId) return "不能请离自己。";
+                    if (!IsLeader) return UiText.Get(UiTextIds.GAME_TEAM_0056);
+                    if (target == PlayerId) return UiText.Get(UiTextIds.GAME_TEAM_0055);
                     if (!IsMember(target)) return NotMemberMessage;
                     return MatchStarting ? MatchLockedMessage : null;
                 case TeamAction.Transfer:
-                    if (!IsLeader) return "只有队长可以转让队长。";
-                    if (target == PlayerId) return "不能转让给自己。";
+                    if (!IsLeader) return UiText.Get(UiTextIds.GAME_TEAM_0058);
+                    if (target == PlayerId) return UiText.Get(UiTextIds.GAME_TEAM_0057);
                     if (!IsMember(target)) return NotMemberMessage;
                     return MatchStarting ? MatchLockedMessage : null;
                 case TeamAction.Disband:
-                    if (!IsLeader) return "只有队长可以解散队伍。";
+                    if (!IsLeader) return UiText.Get(UiTextIds.GAME_TEAM_0061);
                     return MatchStarting ? MatchLockedMessage : null;
                 case TeamAction.ConfirmRankedPreset:
-                    if (!HasTeam) return "你当前不在队伍中。";
+                    if (!HasTeam) return UiText.Get(UiTextIds.GAME_TEAM_0102);
                     return MatchStarting ? MatchLockedMessage : null;
                 case TeamAction.SetFormation:
-                    if (!HasTeam) return "你当前不在队伍中。";
-                    return !IsLeader ? "只有队长可以切换跑图队形。" : null;
+                    if (!HasTeam) return UiText.Get(UiTextIds.GAME_TEAM_0102);
+                    return !IsLeader ? UiText.Get(UiTextIds.GAME_TEAM_0103) : null;
                 case TeamAction.RecallMembers:
-                    if (!HasTeam) return "你当前不在队伍中。";
-                    if (!IsLeader) return "只有队长可以发起召集。";
-                    return RecallCooldownRemainingSeconds > 0f ? "召集冷却中，请稍候再试。" : null;
+                    if (!HasTeam) return UiText.Get(UiTextIds.GAME_TEAM_0102);
+                    if (!IsLeader) return UiText.Get(UiTextIds.GAME_TEAM_0104);
+                    return RecallCooldownRemainingSeconds > 0f ? UiText.Get(UiTextIds.GAME_TEAM_0105) : null;
                 case TeamAction.StartMatch:
-                    if (!HasFreshView) return "队伍信息已过期，请先刷新。";
-                    if (!IsLeader) return "只有队长可以开始战斗。";
-                    if (!(request is StartTeamMatchRequest start)) return "匹配请求无效。";
+                    if (!HasFreshView) return UiText.Get(UiTextIds.GAME_TEAM_0106);
+                    if (!IsLeader) return UiText.Get(UiTextIds.GAME_TEAM_0107);
+                    if (!(request is StartTeamMatchRequest start)) return UiText.Get(UiTextIds.GAME_TEAM_0108);
                     var mode = EffectiveMode(start.MatchMode);
-                    if (mode != Match.MatchMode.PveTeam && mode != Match.MatchMode.PvpTeam) return "该匹配模式未开放。";
-                    if (mode == Match.MatchMode.PveTeam && start.BattleConfigId == 0) return "该副本未开放组队。";
-                    if (mode == Match.MatchMode.PvpTeam && !Snapshot.PvpMatchSupported) return "当前服务器尚未开放整队 PVP 匹配。";
-                    if (start.TargetTeamSize > 5 || (start.TargetTeamSize != 0 && start.TargetTeamSize < Snapshot.Members.Count)) return "目标人数不能小于当前队伍人数，且不超过 5 人。";
+                    if (mode != Match.MatchMode.PveTeam && mode != Match.MatchMode.PvpTeam) return UiText.Get(UiTextIds.GAME_TEAM_0109);
+                    if (mode == Match.MatchMode.PveTeam && start.BattleConfigId == 0) return UiText.Get(UiTextIds.GAME_TEAM_0070);
+                    if (mode == Match.MatchMode.PvpTeam && !Snapshot.PvpMatchSupported) return UiText.Get(UiTextIds.GAME_TEAM_0110);
+                    if (start.TargetTeamSize > 5 || (start.TargetTeamSize != 0 && start.TargetTeamSize < Snapshot.Members.Count)) return UiText.Get(UiTextIds.GAME_TEAM_0111);
                     if (mode == Match.MatchMode.PvpTeam && PvpPartySizeForbidden(start.TargetTeamSize, (uint)Snapshot.Members.Count)) return PvpFourStackMessage;
                     if (MatchQueued) return MatchQueuedMessage;
                     if (mode == Match.MatchMode.PveTeam && start.TargetTeamSize > Snapshot.Members.Count && !Snapshot.MatchFillSupported)
-                        return "当前服务器未开放队伍补位匹配。";
+                        return UiText.Get(UiTextIds.GAME_TEAM_0112);
                     return MatchStarting ? MatchLockedMessage : null;
                 default:
                     return null;   // Refresh / ListInvites 无前置条件
@@ -1189,30 +1190,30 @@ namespace MmorpgClient.Game.Team
 
         /// <summary>发出时写入 Status 的进度文案(A.6)。</summary>
         public static string QueueDescription(TeamSnapshot snapshot) => snapshot.MatchMode == Match.MatchMode.PvpTeam
-            ? $"队伍正在匹配 PVP（{snapshot.MatchTargetSize}v{snapshot.MatchTargetSize}），等待真人…"
-            : $"队伍已进入匹配队列（目标 {snapshot.MatchTargetSize} 人），等待补位…";
+            ? UiText.Format(UiTextIds.GAME_TEAM_0113,snapshot.MatchTargetSize,snapshot.MatchTargetSize)
+            : UiText.Format(UiTextIds.GAME_TEAM_0114,snapshot.MatchTargetSize);
 
         private static string ProgressText(TeamAction action, IMessage request)
         {
             switch (action)
             {
-                case TeamAction.Refresh: return "正在同步队伍…";
-                case TeamAction.ListInvites: return "正在读取邀请…";
-                case TeamAction.Create: return "正在创建队伍…";
-                case TeamAction.Apply: return "正在提交入队申请…";
+                case TeamAction.Refresh: return UiText.Get(UiTextIds.GAME_TEAM_0115);
+                case TeamAction.ListInvites: return UiText.Get(UiTextIds.GAME_TEAM_0116);
+                case TeamAction.Create: return UiText.Get(UiTextIds.GAME_TEAM_0117);
+                case TeamAction.Apply: return UiText.Get(UiTextIds.GAME_TEAM_0118);
                 case TeamAction.Decide:
-                    return request is HandleApplicationRequest decide && decide.Approve ? "正在同意申请…" : "正在拒绝申请…";
-                case TeamAction.Invite: return "正在发送邀请…";
+                    return request is HandleApplicationRequest decide && decide.Approve ? UiText.Get(UiTextIds.GAME_TEAM_0119) : UiText.Get(UiTextIds.GAME_TEAM_0120);
+                case TeamAction.Invite: return UiText.Get(UiTextIds.GAME_TEAM_0121);
                 case TeamAction.RespondInvite:
-                    return request is RespondInviteRequest respond && respond.Accept ? "正在加入队伍…" : "正在谢绝邀请…";
-                case TeamAction.Leave: return "正在离开队伍…";
-                case TeamAction.Kick: return "正在请离队员…";
-                case TeamAction.Transfer: return "正在转让队长…";
-                case TeamAction.Disband: return "正在解散队伍…";
-                case TeamAction.ConfirmRankedPreset: return "正在确认论剑战法预设…";
-                case TeamAction.SetFormation: return "正在切换跑图队形…";
-                case TeamAction.RecallMembers: return "正在向队员发送召集…";
-                case TeamAction.StartMatch: return "正在发起队伍战斗…";
+                    return request is RespondInviteRequest respond && respond.Accept ? UiText.Get(UiTextIds.GAME_TEAM_0122) : UiText.Get(UiTextIds.GAME_TEAM_0123);
+                case TeamAction.Leave: return UiText.Get(UiTextIds.GAME_TEAM_0124);
+                case TeamAction.Kick: return UiText.Get(UiTextIds.GAME_TEAM_0125);
+                case TeamAction.Transfer: return UiText.Get(UiTextIds.GAME_TEAM_0126);
+                case TeamAction.Disband: return UiText.Get(UiTextIds.GAME_TEAM_0127);
+                case TeamAction.ConfirmRankedPreset: return UiText.Get(UiTextIds.GAME_TEAM_0128);
+                case TeamAction.SetFormation: return UiText.Get(UiTextIds.GAME_TEAM_0129);
+                case TeamAction.RecallMembers: return UiText.Get(UiTextIds.GAME_TEAM_0130);
+                case TeamAction.StartMatch: return UiText.Get(UiTextIds.GAME_TEAM_0131);
                 default: return string.Empty;
             }
         }
@@ -1236,7 +1237,7 @@ namespace MmorpgClient.Game.Team
             bool replay = false;
             if (!read && action != TeamAction.StartMatch && !BindActionIntent(action, target, messageId, ref request, out replay)) return false;
             if (!read && action == TeamAction.StartMatch && (_pendingActionRequest != null || _actionRecoveryBlocked))
-            { Reject("有待确认的组队操作，请先恢复原请求。"); return false; }
+            { Reject(UiText.Get(UiTextIds.GAME_TEAM_0132)); return false; }
             float now = _clock();
             if (Busy || TooSoon(now) || !HasQuota(messageId, read, now))
             {
@@ -1256,7 +1257,7 @@ namespace MmorpgClient.Game.Team
                 if (!read && action != TeamAction.StartMatch) SaveActionIntent(action, target, messageId, request);
                 beforeSend?.Invoke();
             }
-            catch(Exception){Reject("无法保存组队原请求，尚未发送。");return false;}
+            catch(Exception){Reject(UiText.Get(UiTextIds.GAME_TEAM_0133));return false;}
 
             // 落地恢复:读取到这里一定会发出,此刻取确认委托;写操作清掉上一次读取残留的委托。
             _syncReadAck = read ? SyncReadStarted?.Invoke(action) : null;

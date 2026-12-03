@@ -1,5 +1,6 @@
 using MmorpgClient.Net;
 using MmorpgClient.Net.Generated;
+using MmorpgClient.Localization;
 
 namespace MmorpgClient.Game.PlayerFeatures
 {
@@ -25,13 +26,13 @@ namespace MmorpgClient.Game.PlayerFeatures
         /// </summary>
         public const long TemporaryRetrieveMinIntervalMs = 700;
         /// <summary>取回在途时别的背包写操作给的提示(整理、穿脱、强化等被挡下时)。</summary>
-        public const string TemporaryBusyText = "正在从临时格取回，请稍候";
+        public static string TemporaryBusyText => UiText.Get(UiTextIds.GAME_PLAYERFEATURES_0170);
 
         // 下面三句以服务端 data/tip/Tip.xlsx 的 bag_error 组为底(表改了改这里),后半句是给玩家的下一步。
-        private const string TemporaryItemNotFoundText = "临时格里没有这件物品,请刷新后再试";
-        private const string TemporaryBagFullText = "背包空间不足,无法从临时格取回";
-        private const string TemporaryRetrieveBusyText = "交接或传送途中,暂时不能从临时格取回";
-        private const string TemporaryOperation = "取回失败";
+        private static string TemporaryItemNotFoundText => UiText.Get(UiTextIds.GAME_PLAYERFEATURES_0171);
+        private static string TemporaryBagFullText => UiText.Get(UiTextIds.GAME_PLAYERFEATURES_0172);
+        private static string TemporaryRetrieveBusyText => UiText.Get(UiTextIds.GAME_PLAYERFEATURES_0173);
+        private static string TemporaryOperation => UiText.Get(UiTextIds.GAME_PLAYERFEATURES_0174);
 
         private int _temporaryRequest;
         private int _temporaryRetrieveRequest;
@@ -81,8 +82,8 @@ namespace MmorpgClient.Game.PlayerFeatures
                 {
                     if (!IsCurrent(epoch, playerId) || request != _temporaryRequest) return;
                     TemporaryLoading = false;
-                    if (HasTip(response.ErrorMessage)) { FailTemporaryRead(DescribeTip("读取临时格失败", response.ErrorMessage)); return; }
-                    if (!ValidBag(response.Bag, TemporaryBagType)) { FailTemporaryRead("服务器未返回有效的临时格数据"); return; }
+                    if (HasTip(response.ErrorMessage)) { FailTemporaryRead(DescribeTip(UiText.Get(UiTextIds.GAME_PLAYERFEATURES_0175), response.ErrorMessage)); return; }
+                    if (!ValidBag(response.Bag, TemporaryBagType)) { FailTemporaryRead(UiText.Get(UiTextIds.GAME_PLAYERFEATURES_0176)); return; }
                     _bags[TemporaryBagType] = response.Bag;
                     _temporaryReadError = string.Empty;
                     OnChanged?.Invoke();
@@ -93,8 +94,8 @@ namespace MmorpgClient.Game.PlayerFeatures
                     TemporaryLoading = false;
                     // 这条原因会显示在面板状态行:传输层的内部英文串不上屏。
                     FailTemporaryRead(TryParseEnvelopeTip(error, out uint tipId)
-                        ? DescribeTip("读取临时格失败", new TipInfoMessage { Id = tipId })
-                        : $"读取临时格失败:{NetworkErrorText}");
+                        ? DescribeTip(UiText.Get(UiTextIds.GAME_PLAYERFEATURES_0175), new TipInfoMessage { Id = tipId })
+                        : UiText.Format(UiTextIds.GAME_PLAYERFEATURES_0177,NetworkErrorText));
                 });
         }
 
@@ -104,14 +105,14 @@ namespace MmorpgClient.Game.PlayerFeatures
             if (HasPendingEquipmentCraft) { FailTemporaryAction(EquipmentCraftPendingText); return; }
             if (HasPendingMaterialReward) { FailTemporaryAction(MaterialRewardPendingText); return; }
             if (BusyTemporary) return; // 连点:上一次还没回包,不发第二个包也不报错
-            if (BusyEquip) { FailTemporaryAction("装备正在更换，请稍候"); return; }
-            if (BusySort) { FailTemporaryAction("背包正在整理，请稍候"); return; }
-            if (!takeAll && itemId == 0) { FailTemporaryAction("请先选择要取回的物品"); return; }
+            if (BusyEquip) { FailTemporaryAction(UiText.Get(UiTextIds.GAME_PLAYERFEATURES_0060)); return; }
+            if (BusySort) { FailTemporaryAction(UiText.Get(UiTextIds.GAME_PLAYERFEATURES_0059)); return; }
+            if (!takeAll && itemId == 0) { FailTemporaryAction(UiText.Get(UiTextIds.GAME_PLAYERFEATURES_0178)); return; }
             long now = _nowMs();
             // 差值为负 = 时钟被换过:放行(宁可多发一包,不能把人永久锁在间隔里)。
             if (_lastTemporaryRetrieveMs.HasValue && now >= _lastTemporaryRetrieveMs.Value
                 && now - _lastTemporaryRetrieveMs.Value < TemporaryRetrieveMinIntervalMs)
-            { FailTemporaryAction("操作太快，请稍候再试"); return; }
+            { FailTemporaryAction(UiText.Get(UiTextIds.GAME_PLAYERFEATURES_0179)); return; }
 
             int epoch = _epoch;
             int request = ++_temporaryRetrieveRequest;
@@ -137,7 +138,7 @@ namespace MmorpgClient.Game.PlayerFeatures
                     // 没有 tip 却缺快照:取回已经生效,只是没带回来,本地两份都过期了。
                     if (!ValidBag(response.Bag, CharacterBagType) || !ValidBag(response.Temporary, TemporaryBagType))
                     {
-                        FailTemporaryAndResync("服务器未返回最新的背包与临时格", epoch, playerId);
+                        FailTemporaryAndResync(UiText.Get(UiTextIds.GAME_PLAYERFEATURES_0180), epoch, playerId);
                         return;
                     }
                     // 整体覆盖人物背包与临时格:这两类此前发出、还没回来的读取到这里作废,免得更旧的读回包盖掉写回包。
@@ -176,13 +177,13 @@ namespace MmorpgClient.Game.PlayerFeatures
                     return;
                 case (uint)bag_error.KBagTemporaryRetrieveBagFull:
                     FailTemporaryAction(TemporaryBagFullText + (takeAll
-                        ? ";请先腾出人物背包空间,或改为逐件取回" : ";请先腾出人物背包空间"));
+                        ? UiText.Get(UiTextIds.GAME_PLAYERFEATURES_0181) : UiText.Get(UiTextIds.GAME_PLAYERFEATURES_0182)));
                     return;
                 case (uint)bag_error.KBagTemporaryRetrieveBusy:
-                    FailTemporaryAction(TemporaryRetrieveBusyText + ",请稍后再试");
+                    FailTemporaryAction(TemporaryRetrieveBusyText + UiText.Get(UiTextIds.GAME_PLAYERFEATURES_0183));
                     return;
                 case (uint)common_error.KRateLimitExceeded:
-                    FailTemporaryAction("操作太快，请稍候再试");
+                    FailTemporaryAction(UiText.Get(UiTextIds.GAME_PLAYERFEATURES_0179));
                     return;
                 default:
                     FailTemporaryAndResync(DescribeTip(TemporaryOperation, new TipInfoMessage { Id = tipId }), epoch, playerId);
@@ -213,7 +214,7 @@ namespace MmorpgClient.Game.PlayerFeatures
 
         private void FailTemporaryRead(string message)
         {
-            _temporaryReadError = string.IsNullOrWhiteSpace(message) ? "临时格请求失败，请重试" : message;
+            _temporaryReadError = string.IsNullOrWhiteSpace(message) ? UiText.Get(UiTextIds.GAME_PLAYERFEATURES_0184) : message;
             OnChanged?.Invoke();
             OnError?.Invoke(_temporaryReadError);
         }
@@ -221,7 +222,7 @@ namespace MmorpgClient.Game.PlayerFeatures
         /// <summary>取回失败,含发包前的本地拒绝。</summary>
         private void FailTemporaryAction(string message)
         {
-            _temporaryActionError = string.IsNullOrWhiteSpace(message) ? "取回失败，请重试" : message;
+            _temporaryActionError = string.IsNullOrWhiteSpace(message) ? UiText.Get(UiTextIds.GAME_PLAYERFEATURES_0185) : message;
             OnChanged?.Invoke();
             OnError?.Invoke(_temporaryActionError);
         }

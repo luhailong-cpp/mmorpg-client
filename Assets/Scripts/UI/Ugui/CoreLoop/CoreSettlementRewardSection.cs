@@ -3,6 +3,7 @@ using MmorpgClient.Game.CoreLoop;
 using MmorpgClient.Game.Season;
 using TMPro;
 using UnityEngine;
+using MmorpgClient.Localization;
 
 namespace MmorpgClient.UI.Ugui.CoreLoop
 {
@@ -82,22 +83,22 @@ namespace MmorpgClient.UI.Ugui.CoreLoop
                     badgeImg.preserveAspect = true;
                 }
                 CoreLoopUiArt.Text("TradableHeadlineTag", body, 648, 12, 154, 34,
-                    $"含 {view.TradableUnitsAdded} 可交易", 19, SeasonEconomyUiArt.GoldHighlight, true, false, TextAlignmentOptions.MidlineLeft);
+                    UiText.Format(UiTextIds.UI_CORELOOP_0101,view.TradableUnitsAdded), 19, SeasonEconomyUiArt.GoldHighlight, true, false, TextAlignmentOptions.MidlineLeft);
             }
             CoreLoopUiArt.Text("Detail", body, view.PvpLossIneligible ? 48 : 20, 49, view.PvpLossIneligible ? 724 : 780, 44,
                 view.DetailNote, 18, view.PvpLossIneligible ? SeasonEconomyUiArt.SoftWarnText : CoreLoopUiArt.Ink,
                 view.PvpLossIneligible, true);
 
-            DrawAmount(body, "Base", 22, "基础", view.BaseUnitsAdded);
-            DrawAmount(body, "Bonus", 202, "加量", view.BonusUnitsAdded);
-            DrawAmount(body, "Tradable", 382, "可交易", view.TradableUnitsAdded,
+            DrawAmount(body, "Base", 22, UiText.Get(UiTextIds.UI_CORELOOP_0102), view.BaseUnitsAdded);
+            DrawAmount(body, "Bonus", 202, UiText.Get(UiTextIds.UI_CORELOOP_0103), view.BonusUnitsAdded);
+            DrawAmount(body, "Tradable", 382, UiText.Get(UiTextIds.UI_CORELOOP_0094), view.TradableUnitsAdded,
                 view.TradableUnitsAdded > 0u ? SeasonEconomyUiArt.GoldHighlight : (Color?)null,
                 view.TradableUnitsAdded > 0u ? SeasonEconomyUiArt.LoadIcon("badge_tradable_tag") : null);
-            DrawAmount(body, "Bound", 562, "绑定", view.BoundUnitsAdded);
+            DrawAmount(body, "Bound", 562, UiText.Get(UiTextIds.UI_CORELOOP_0095), view.BoundUnitsAdded);
 
             string progress = view.WeeklyPhaseActive
-                ? $"精进滚存池 {view.EarnedThisWeek}/{view.WeeklyLimit}"
-                : $"永久首套 {view.LifetimeEarned}/{view.LifetimeLimit} · 账号可交易 {view.TradableEarnedTotal}/{view.TradableLifetimeLimit}";
+                ? UiText.Format(UiTextIds.UI_CORELOOP_0104,view.EarnedThisWeek,view.WeeklyLimit)
+                : UiText.Format(UiTextIds.UI_CORELOOP_0105,view.LifetimeEarned,view.LifetimeLimit,view.TradableEarnedTotal,view.TradableLifetimeLimit);
             CoreLoopUiArt.Text("Progress", body, 22, 141, 575, 22,
                 progress, 17, CoreLoopUiArt.Muted);
             CoreLoopUiArt.Image("ProgressTrack", body, 22, 166, 575, 7,
@@ -109,7 +110,7 @@ namespace MmorpgClient.UI.Ugui.CoreLoop
                 CoreLoopUiArt.Image("ProgressFill", body, 22, 166, progressWidth, 7,
                     null, CoreLoopUiArt.Jade);
             CoreLoopUiArt.Button("Claim", body, 631, 137, 168, 38,
-                "自选领取 " + view.ClaimableUnits, _root.OpenMaterialClaim,
+                UiText.Get(UiTextIds.UI_CORELOOP_0106) + view.ClaimableUnits, _root.OpenMaterialClaim,
                 view.ClaimableUnits > 0, false, 18);
 
             float cursorY = 184f;
@@ -130,7 +131,7 @@ namespace MmorpgClient.UI.Ugui.CoreLoop
                         progression.RewardSummaryLine, 16, CoreLoopUiArt.Ink, false, false, TextAlignmentOptions.MidlineLeft);
                     gainLbl.enableAutoSizing = true; gainLbl.fontSizeMin = 12f; gainLbl.fontSizeMax = 16f;
                     CoreLoopUiArt.Button("OpenAttributeAllocFromSettlement", body, 636, cursorY + (progH - 34f) * 0.5f, 168, 34,
-                        "前往加点", _root.OpenAttributeAllocation, true, true, 17);
+                        UiText.Get(UiTextIds.GAME_BATTLE_0164), _root.OpenAttributeAllocation, true, true, 17);
                 }
                 else
                 {
@@ -171,8 +172,8 @@ namespace MmorpgClient.UI.Ugui.CoreLoop
                 if (hasSeasonProgressBar)
                 {
                     string sealLine = gained
-                        ? $"{seasonProgress.SeasonName} · 赛季印进度 +{seasonProgress.PointsAdded}（{seasonProgress.ProgressAfter}/{seasonProgress.MaxPoints}）"
-                        : $"{seasonProgress.SeasonName} · 本季赛季印已满（{seasonProgress.ProgressAfter}/{seasonProgress.MaxPoints}），可随时免费切印";
+                        ? UiText.Format(UiTextIds.UI_CORELOOP_0107,seasonProgress.SeasonName,seasonProgress.PointsAdded,seasonProgress.ProgressAfter,seasonProgress.MaxPoints)
+                        : UiText.Format(UiTextIds.UI_CORELOOP_0108,seasonProgress.SeasonName,seasonProgress.ProgressAfter,seasonProgress.MaxPoints);
                     var sealLbl = CoreLoopUiArt.Text("SeasonSealSettlementLine", body, sealTextX, cursorY + 3f, sealTextW, 22,
                         sealLine, 17, CoreLoopUiArt.DeepJade, true, false, TextAlignmentOptions.MidlineLeft);
                     sealLbl.enableAutoSizing = true; sealLbl.fontSizeMin = 12f; sealLbl.fontSizeMax = 17f;
@@ -186,8 +187,8 @@ namespace MmorpgClient.UI.Ugui.CoreLoop
                     if (seasonProgress.HonorNewlyUnlocked)
                     {
                         string titleTag = string.IsNullOrWhiteSpace(seasonProgress.HonorTitleName)
-                            ? "已永久解锁本季零数值纪念徽章与称谓"
-                            : $"已永久解锁零数值纪念称谓「{seasonProgress.HonorTitleName}」";
+                            ? UiText.Get(UiTextIds.UI_CORELOOP_0109)
+                            : UiText.Format(UiTextIds.UI_CORELOOP_0110,seasonProgress.HonorTitleName);
                         CoreLoopUiArt.Text("SeasonHonorUnlockLine", body, sealTextX, subLineY, sealTextW, 19,
                             titleTag, 15, SeasonEconomyUiArt.GoldHighlight, true, false, TextAlignmentOptions.MidlineLeft);
                         subLineY += 19f;
@@ -196,9 +197,9 @@ namespace MmorpgClient.UI.Ugui.CoreLoop
                     {
                         string retroLine = seasonProgress.RetroHonorNewlyUnlocked
                             ? (string.IsNullOrWhiteSpace(seasonProgress.RetroHonorTitleName)
-                                ? $"往季追忆 · 永久解锁「{seasonProgress.RetroHonorSeasonName}」纪念徽章"
-                                : $"往季追忆 · 永久解锁「{seasonProgress.RetroHonorTitleName}」（{seasonProgress.RetroHonorSeasonName}）")
-                            : $"往季追忆 · {seasonProgress.RetroHonorSeasonName} +{seasonProgress.RetroHonorPointsAdded}（{seasonProgress.RetroHonorProgressAfter}/{seasonProgress.RetroHonorMaxPoints}）";
+                                ? UiText.Format(UiTextIds.UI_CORELOOP_0111,seasonProgress.RetroHonorSeasonName)
+                                : UiText.Format(UiTextIds.UI_CORELOOP_0112,seasonProgress.RetroHonorTitleName,seasonProgress.RetroHonorSeasonName))
+                            : UiText.Format(UiTextIds.UI_CORELOOP_0113,seasonProgress.RetroHonorSeasonName,seasonProgress.RetroHonorPointsAdded,seasonProgress.RetroHonorProgressAfter,seasonProgress.RetroHonorMaxPoints);
                         var retroLbl = CoreLoopUiArt.Text("SeasonRetroHonorLine", body, sealTextX, subLineY, sealTextW, 19,
                             retroLine, 15, seasonProgress.RetroHonorNewlyUnlocked ? SeasonEconomyUiArt.GoldHighlight : CoreLoopUiArt.DeepJade,
                             true, false, TextAlignmentOptions.MidlineLeft);
@@ -219,9 +220,9 @@ namespace MmorpgClient.UI.Ugui.CoreLoop
                     {
                         string retroLine = seasonProgress.RetroHonorNewlyUnlocked
                             ? (string.IsNullOrWhiteSpace(seasonProgress.RetroHonorTitleName)
-                                ? $"往季追忆 · 永久解锁「{seasonProgress.RetroHonorSeasonName}」纪念徽章"
-                                : $"往季追忆 · 永久解锁「{seasonProgress.RetroHonorTitleName}」（{seasonProgress.RetroHonorSeasonName}）")
-                            : $"往季追忆 · {seasonProgress.RetroHonorSeasonName} +{seasonProgress.RetroHonorPointsAdded}（{seasonProgress.RetroHonorProgressAfter}/{seasonProgress.RetroHonorMaxPoints}）";
+                                ? UiText.Format(UiTextIds.UI_CORELOOP_0111,seasonProgress.RetroHonorSeasonName)
+                                : UiText.Format(UiTextIds.UI_CORELOOP_0112,seasonProgress.RetroHonorTitleName,seasonProgress.RetroHonorSeasonName))
+                            : UiText.Format(UiTextIds.UI_CORELOOP_0113,seasonProgress.RetroHonorSeasonName,seasonProgress.RetroHonorPointsAdded,seasonProgress.RetroHonorProgressAfter,seasonProgress.RetroHonorMaxPoints);
                         var retroLbl = CoreLoopUiArt.Text("SeasonRetroHonorLine", body, sealTextX, lineY, sealTextW, 21,
                             retroLine, 16, seasonProgress.RetroHonorNewlyUnlocked ? SeasonEconomyUiArt.GoldHighlight : CoreLoopUiArt.DeepJade,
                             true, false, TextAlignmentOptions.MidlineLeft);
@@ -237,13 +238,13 @@ namespace MmorpgClient.UI.Ugui.CoreLoop
                 }
 
                 CoreLoopUiArt.Button("OpenSeasonSealFromSettlement", body, 636, cursorY + (seasonH - 32f) * 0.5f, 168, 32,
-                    "查看赛季印", _root.OpenSeasonSeal, true, false, 16);
+                    UiText.Get(UiTextIds.UI_CORELOOP_0114), _root.OpenSeasonSeal, true, false, 16);
                 cursorY += seasonH + 4f;
             }
 
             if (hasHighlights)
             {
-                var sb = new System.Text.StringBuilder("本场战法高光：");
+                var sb = new System.Text.StringBuilder(UiText.Get(UiTextIds.UI_CORELOOP_0115));
                 int count = Mathf.Min(5, highlights.Count);
                 for (int i = 0; i < count; ++i)
                 {
@@ -296,15 +297,15 @@ namespace MmorpgClient.UI.Ugui.CoreLoop
                 }
                 float reviewTextW = (reviewSprite != null ? 772f : 810f) - reviewTextX;
                 string reasonLine = string.IsNullOrEmpty(review.ModeTag)
-                    ? $"胜负复盘：{review.ReasonHeadline}"
-                    : $"[{review.ModeTag}] 复盘：{review.ReasonHeadline}";
+                    ? UiText.Format(UiTextIds.UI_CORELOOP_0116,review.ReasonHeadline)
+                    : UiText.Format(UiTextIds.UI_CORELOOP_0117,review.ModeTag,review.ReasonHeadline);
                 var reasonText = CoreLoopUiArt.Text("TacticalReviewReason", body, reviewTextX, reviewY + 6, reviewTextW, 20,
                     reasonLine, 16, reviewAccent, true, false, TextAlignmentOptions.MidlineLeft);
                 reasonText.enableAutoSizing = true;
                 reasonText.fontSizeMin = 12f;
                 reasonText.fontSizeMax = 16f;
                 var nextText = CoreLoopUiArt.Text("TacticalReviewNext", body, reviewTextX, reviewY + 26, reviewTextW, 20,
-                    "下一手建议：" + review.NextMoveTip, 15, CoreLoopUiArt.Ink, false, false, TextAlignmentOptions.MidlineLeft);
+                    UiText.Get(UiTextIds.UI_CORELOOP_0118) + review.NextMoveTip, 15, CoreLoopUiArt.Ink, false, false, TextAlignmentOptions.MidlineLeft);
                 nextText.enableAutoSizing = true;
                 nextText.fontSizeMin = 11f;
                 nextText.fontSizeMax = 15f;

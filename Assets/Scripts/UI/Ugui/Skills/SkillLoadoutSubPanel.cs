@@ -7,6 +7,7 @@ using MmorpgClient.UI.Ugui.Jubaozhai;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+using MmorpgClient.Localization;
 
 namespace MmorpgClient.UI.Ugui.Skills
 {
@@ -103,7 +104,7 @@ namespace MmorpgClient.UI.Ugui.Skills
                 _hasDraftSnapshot = true;
                 if (changedDraft)
                 {
-                    _notice = "服务器方案已更新，已重新载入当前装配。";
+                    _notice = UiText.Get(UiTextIds.UI_SKILLS_0265);
                     _noticeError = true;
                 }
             }
@@ -217,7 +218,7 @@ namespace MmorpgClient.UI.Ugui.Skills
                     if (_battleLocked || _saving) return;
                     if (_draft.IsDirty)
                     {
-                        _notice = "当前草稿有未保存改动，请先保存或重置后再切换方案。";
+                        _notice = UiText.Get(UiTextIds.UI_SKILLS_0266);
                         _noticeError = true;
                         Rebuild();
                         return;
@@ -227,8 +228,8 @@ namespace MmorpgClient.UI.Ugui.Skills
                     {
                         if (hasSaved) _draft.Reset(loadout, captured);
                         _notice = hasSaved
-                            ? $"方案{captured}当前未解锁：已存装备/战法/加点配置均永久保留（只读预览），达85级免费+1套、续租或开轻享卡即恢复，也可复制到已解锁方案。"
-                            : $"方案{captured}未解锁（装备+战法+加点三合一共享）：达 85 级满级自动永久免费 +1 套（共 3 套），也可开轻享卡 +2 套或点右侧「管理槽位」按套租用（30灵钻/套/30天，到期只锁不删）。";
+                            ? UiText.Format(UiTextIds.UI_SKILLS_0267,captured)
+                            : UiText.Format(UiTextIds.UI_SKILLS_0268,captured);
                         _noticeError = true;
                         Rebuild(resetScroll: hasSaved);
                         return;
@@ -247,20 +248,20 @@ namespace MmorpgClient.UI.Ugui.Skills
             }
 
             string rentStatus = loadout.IsRentActive
-                ? $"已开{unlockedSchemes}/{maxSchemes} · {SkillLoadoutRentPlanner.FormatRemaining(loadout.RemainingRentSeconds)}"
+                ? UiText.Format(UiTextIds.UI_SKILLS_0269,unlockedSchemes,maxSchemes,SkillLoadoutRentPlanner.FormatRemaining(loadout.RemainingRentSeconds))
                 : (loadout.LightCardActive
-                    ? $"已开{unlockedSchemes}/{maxSchemes} · 轻享卡+2"
-                    : $"已开{unlockedSchemes}/{maxSchemes} · 可按套扩展");
+                    ? UiText.Format(UiTextIds.UI_SKILLS_0270,unlockedSchemes,maxSchemes)
+                    : UiText.Format(UiTextIds.UI_SKILLS_0271,unlockedSchemes,maxSchemes));
             CreateText("LoadoutRentSummary", _contentRoot, 890f, 6f, 208f, 46f, rentStatus, 16f, JadeInk);
 
             var rentBtn = CharacterAttributeVisuals.Button("LoadoutRentBtn", _contentRoot,
-                1102f, 8f, 116f, 42f, "管理槽位", true, 18f);
+                1102f, 8f, 116f, 42f, UiText.Get(UiTextIds.UI_SKILLS_0272), true, 18f);
             StyleCustomControl(rentBtn, null, "guild_button_primary", QdaoRefreshArt.Ivory, preserveReadOnlyColor: true);
             rentBtn.SetInteractable(CanRent);
             rentBtn.Button.onClick.AddListener(() => OpenRentModal(loadout));
 
             var cardBtn = CharacterAttributeVisuals.Button("LoadoutLightCardBtn", _contentRoot,
-                1224f, 8f, 118f, 42f, loadout.LightCardActive ? "轻享卡已开" : "轻享卡+2", false, 18f);
+                1224f, 8f, 118f, 42f, loadout.LightCardActive ? UiText.Get(UiTextIds.UI_SKILLS_0273) : UiText.Get(UiTextIds.UI_SKILLS_0274), false, 18f);
             StyleCustomControl(cardBtn, null, "guild_button_secondary", Ink, preserveReadOnlyColor: true);
             cardBtn.SetInteractable(!_saving);
             cardBtn.Button.onClick.AddListener(() =>
@@ -271,7 +272,7 @@ namespace MmorpgClient.UI.Ugui.Skills
                 }
                 else
                 {
-                    _notice = "请在主城「仙途轻享卡」界面查看轻享卡附赠 2 套方案权益。";
+                    _notice = UiText.Get(UiTextIds.UI_SKILLS_0275);
                     _noticeError = false;
                     Rebuild();
                 }
@@ -280,9 +281,9 @@ namespace MmorpgClient.UI.Ugui.Skills
 
         private void BuildIdentityAndRoleRow(SkillLoadoutView loadout, bool canWrite)
         {
-            CreateText("LoadoutNameLabel", _contentRoot, 18f, 58f, 48f, 36f, "名称", 19f, Brown);
+            CreateText("LoadoutNameLabel", _contentRoot, 18f, 58f, 48f, 36f, UiText.Get(UiTextIds.UI_SKILLS_0276), 19f, Brown);
             var input = QdaoUguiFactory.CreateInputField("LoadoutNameInput", _contentRoot,
-                68f, 58f, 200f, 36f, "方案名称(1-12字)", SkillLoadoutRentPlanner.MaxNameCodePoints);
+                68f, 58f, 200f, 36f, UiText.Get(UiTextIds.UI_SKILLS_0277), SkillLoadoutRentPlanner.MaxNameCodePoints);
             if (input.targetGraphic is Image bg) bg.color = PaperLight;
             if (input.textComponent is TMP_Text txt)
             {
@@ -305,7 +306,7 @@ namespace MmorpgClient.UI.Ugui.Skills
                 if (_subHeaderText != null) _subHeaderText.text = FormatSubHeader(loadout);
             });
 
-            CreateText("LoadoutRoleTitle", _contentRoot, 278f, 58f, 48f, 36f, "用途", 19f, Brown);
+            CreateText("LoadoutRoleTitle", _contentRoot, 278f, 58f, 48f, 36f, UiText.Get(UiTextIds.UI_SKILLS_0278), 19f, Brown);
             for (uint role = 0u; role <= 4u; role++)
             {
                 uint captured = role;
@@ -323,14 +324,14 @@ namespace MmorpgClient.UI.Ugui.Skills
                 {
                     if (!CanWrite || _draft.RoleTag == captured) return;
                     _draft.SetRoleTag(captured);
-                    _notice = "用途已调整，保存后生效。";
+                    _notice = UiText.Get(UiTextIds.UI_SKILLS_0279);
                     _noticeError = false;
                     Rebuild();
                 });
             }
 
             var copyBtn = CharacterAttributeVisuals.Button("LoadoutCopyBtn", _contentRoot,
-                754f, 58f, 148f, 36f, "复制其他方案", false, 17f);
+                754f, 58f, 148f, 36f, UiText.Get(UiTextIds.UI_SKILLS_0280), false, 17f);
             StyleCustomControl(copyBtn, null, "guild_button_secondary", Ink);
             copyBtn.SetInteractable(canWrite && HasOtherCopyableScheme(loadout));
             copyBtn.Button.onClick.AddListener(() =>
@@ -351,8 +352,8 @@ namespace MmorpgClient.UI.Ugui.Skills
                 SkillLoadoutRentPlanner.ArtAttrBox, "guild_announcement", QdaoUguiTheme.Html("#F0E7D7")).rectTransform;
 
             string ptsLabel = _draft.AttributeTotalPoints > 0u
-                ? $"四维加点 · 剩 {_draft.AttributeRemaining}/{_draft.AttributeTotalPoints}"
-                : "四维加点 · 暂无可分配点";
+                ? UiText.Format(UiTextIds.UI_SKILLS_0281,_draft.AttributeRemaining,_draft.AttributeTotalPoints)
+                : UiText.Get(UiTextIds.UI_SKILLS_0282);
             CreateText("LoadoutAttrSummary", attrBox, 12f, 6f, 232f, 36f, ptsLabel, 18f, JadeInk, bold: true);
 
             bool canEditAttr = canWrite && _draft.AttributeTotalPoints > 0u;
@@ -370,7 +371,7 @@ namespace MmorpgClient.UI.Ugui.Skills
                 BuildAttrDeltaButton(attrBox, dim, 10, "+10", bx + 222f, 9f, canEditAttr && _draft.AttributeRemaining > 0u);
             }
 
-            CreateText("LoadoutTemplateTitle", attrBox, 12f, 50f, 84f, 34f, "流派模板", 17f, Brown);
+            CreateText("LoadoutTemplateTitle", attrBox, 12f, 50f, 84f, 34f, UiText.Get(UiTextIds.UI_SKILLS_0283), 17f, Brown);
             for (int i = 0; i < SkillBuildTemplates.All.Length; i++)
             {
                 int idx = i;
@@ -382,7 +383,7 @@ namespace MmorpgClient.UI.Ugui.Skills
                 pill.Button.onClick.AddListener(() =>
                 {
                     if (!CanWrite || !_draft.ApplyTemplate(idx)) return;
-                    _notice = $"已套用「{tpl.Label}」（{tpl.Summary}），保存后生效。";
+                    _notice = UiText.Format(UiTextIds.UI_SKILLS_0284,tpl.Label,tpl.Summary);
                     _noticeError = false;
                     Rebuild();
                 });
@@ -390,8 +391,8 @@ namespace MmorpgClient.UI.Ugui.Skills
 
             if (_draft.NeedsAttributeReset)
             {
-                string costText = loadout.AttributeResetCostGold > 0UL ? $"耗{loadout.AttributeResetCostGold}银两" : "免费";
-                string toggleLabel = (_draft.ResetAttributeIfNeeded ? "[已确认洗点] " : "[点此确认洗点] ") + $"下调加点({costText})";
+                string costText = loadout.AttributeResetCostGold > 0UL ? UiText.Format(UiTextIds.UI_SKILLS_0285,loadout.AttributeResetCostGold) : UiText.Get(UiTextIds.UI_SKILLS_0286);
+                string toggleLabel = (_draft.ResetAttributeIfNeeded ? UiText.Get(UiTextIds.UI_SKILLS_0287) : UiText.Get(UiTextIds.UI_SKILLS_0288)) + UiText.Format(UiTextIds.UI_SKILLS_0289,costText);
                 var resetAttrBtn = CharacterAttributeVisuals.Button("LoadoutResetAttrToggle", attrBox,
                     932f, 49f, 380f, 36f, toggleLabel, _draft.ResetAttributeIfNeeded, 16f);
                 StyleCustomControl(resetAttrBtn, null,
@@ -403,8 +404,8 @@ namespace MmorpgClient.UI.Ugui.Skills
                     if (!CanWrite) return;
                     _draft.SetResetAttributeIfNeeded(!_draft.ResetAttributeIfNeeded);
                     _notice = _draft.ResetAttributeIfNeeded
-                        ? $"已确认本次保存时洗点重配（{costText}）。"
-                        : "已取消洗点确认。";
+                        ? UiText.Format(UiTextIds.UI_SKILLS_0290,costText)
+                        : UiText.Get(UiTextIds.UI_SKILLS_0291);
                     _noticeError = false;
                     Rebuild();
                 });
@@ -412,8 +413,8 @@ namespace MmorpgClient.UI.Ugui.Skills
             else
             {
                 string attrTip = loadout.AttributeSwitchCooldownUntil > loadout.ServerNowSec
-                    ? $"属性切换冷却中（剩余 {loadout.AttributeSwitchCooldownUntil - loadout.ServerNowSec} 秒，战法可立即切）"
-                    : "战法与本方案四维加点 1:1 绑定，切换时同步生效";
+                    ? UiText.Format(UiTextIds.UI_SKILLS_0292,loadout.AttributeSwitchCooldownUntil - loadout.ServerNowSec)
+                    : UiText.Get(UiTextIds.UI_SKILLS_0293);
                 CreateText("LoadoutAttrHint", attrBox, 932f, 50f, 380f, 34f, attrTip, 16f, Brown);
             }
         }
@@ -427,7 +428,7 @@ namespace MmorpgClient.UI.Ugui.Skills
             btn.Button.onClick.AddListener(() =>
             {
                 if (!CanWrite || !_draft.AdjustAttribute(dim, delta)) return;
-                _notice = $"{SkillBuildTemplates.DimensionName(dim)}已调整，保存后生效。";
+                _notice = UiText.Format(UiTextIds.UI_SKILLS_0294,SkillBuildTemplates.DimensionName(dim));
                 _noticeError = false;
                 Rebuild();
             });
@@ -444,22 +445,22 @@ namespace MmorpgClient.UI.Ugui.Skills
             float slotW = (TableWidth - 24f) / Mathf.Max(1, totalSlots);
             int col = 0;
             for (int i = 0; i < openingCap; i++)
-                BuildSlotCard(snapshot, "开场槽", 4u, i, _draft.Opening, slots, col++, slotW);
+                BuildSlotCard(snapshot, UiText.Get(UiTextIds.UI_SKILLS_0295), 4u, i, _draft.Opening, slots, col++, slotW);
             for (int i = 0; i < passiveCap; i++)
-                BuildSlotCard(snapshot, $"被动槽 {i + 1}", 2u, i, _draft.Passive, slots, col++, slotW);
+                BuildSlotCard(snapshot, UiText.Format(UiTextIds.UI_SKILLS_0296,i + 1), 2u, i, _draft.Passive, slots, col++, slotW);
             for (int i = 0; i < pursuitCap; i++)
-                BuildSlotCard(snapshot, "追击槽", 3u, i, _draft.Pursuit, slots, col++, slotW);
+                BuildSlotCard(snapshot, UiText.Get(UiTextIds.UI_SKILLS_0297), 3u, i, _draft.Pursuit, slots, col++, slotW);
         }
 
         private void BuildLearnedPoolSection(SkillBookSnapshot snapshot, bool canWrite, float poolOffset)
         {
-            CreateText("LoadoutPoolHeading", _contentRoot, 23f, 336f, 170f, 30f, "已学战法", 25f, JadeInk, bold: true);
+            CreateText("LoadoutPoolHeading", _contentRoot, 23f, 336f, 170f, 30f, UiText.Get(UiTextIds.UI_SKILLS_0298), 25f, JadeInk, bold: true);
             AddRule("LoadoutPoolRule", _contentRoot, 180f, 351f, 1162f, 1f);
             var header = CreateGuildImage("LoadoutPoolHeader", _contentRoot, 18f, 368f, TableWidth, 34f,
                 "guild_table_header", QdaoUguiTheme.Html("#E5D8BE"));
-            CreateText("SkillHeader", header.transform, 114f, 0f, 344f, 34f, "战法", 20f, Brown);
-            CreateText("DetailsHeader", header.transform, 500f, 0f, 384f, 34f, "类型与策略", 20f, Brown);
-            CreateText("ActionHeader", header.transform, 928f, 0f, 366f, 34f, "装配状态", 20f, Brown);
+            CreateText("SkillHeader", header.transform, 114f, 0f, 344f, 34f, UiText.Get(UiTextIds.UI_GAMEPLAY_0630), 20f, Brown);
+            CreateText("DetailsHeader", header.transform, 500f, 0f, 384f, 34f, UiText.Get(UiTextIds.UI_SKILLS_0299), 20f, Brown);
+            CreateText("ActionHeader", header.transform, 928f, 0f, 366f, 34f, UiText.Get(UiTextIds.UI_SKILLS_0300), 20f, Brown);
 
             var viewport = QdaoUguiFactory.CreateRect("LoadoutPoolViewport", _contentRoot, 18f, 402f, TableWidth, ListHeight);
             viewport.gameObject.AddComponent<RectMask2D>();
@@ -478,7 +479,7 @@ namespace MmorpgClient.UI.Ugui.Skills
             if (candidates.Count == 0)
             {
                 CreateText("LoadoutPoolEmpty", poolContent, 20f, 108f, 1284f, 54f,
-                    "暂无已学战法", 22f, Brown, TextAlignmentOptions.Center);
+                    UiText.Get(UiTextIds.UI_SKILLS_0301), 22f, Brown, TextAlignmentOptions.Center);
             }
             else
             {
@@ -503,16 +504,16 @@ namespace MmorpgClient.UI.Ugui.Skills
                     icon.raycastTarget = false;
 
                     string kindTag = SlotKindLabel(slotKind);
-                    string exTag = def.exclusiveGroup > 0 ? " · 专精互斥" : string.Empty;
+                    string exTag = def.exclusiveGroup > 0 ? UiText.Get(UiTextIds.UI_SKILLS_0302) : string.Empty;
                     string targetTag = string.IsNullOrEmpty(def.SecondaryTargetLabel) ? string.Empty : " · " + def.SecondaryTargetLabel;
-                    CreateText("Title", plate.transform, 114f, 0f, 344f, RowHeight, $"{def.name}   {entry.Rank}级", 23f, foreground, bold: true);
+                    CreateText("Title", plate.transform, 114f, 0f, 344f, RowHeight, UiText.Format(UiTextIds.UI_SKILLS_0303,def.name,entry.Rank), 23f, foreground, bold: true);
                     CreateText("Meta", plate.transform, 500f, 0f, 384f, RowHeight,
                         $"{kindTag}{targetTag}{exTag}", 20f, conflictId != 0 ? Warn : foreground);
 
-                    string actionText = !canWrite ? (inDraft ? "已在方案内" : string.Empty) : inDraft ? "卸下"
-                        : conflictId != 0 ? "点击替换" : "点击装入";
+                    string actionText = !canWrite ? (inDraft ? UiText.Get(UiTextIds.UI_SKILLS_0304) : string.Empty) : inDraft ? UiText.Get(UiTextIds.UI_GAMEPLAY_0714)
+                        : conflictId != 0 ? UiText.Get(UiTextIds.UI_SKILLS_0305) : UiText.Get(UiTextIds.UI_SKILLS_0306);
                     if (entry.Equipped)
-                        CreateText("Equipped", plate.transform, 928f, 0f, 152f, RowHeight, "已装配", 20f, JadeInk);
+                        CreateText("Equipped", plate.transform, 928f, 0f, 152f, RowHeight, UiText.Get(UiTextIds.UI_SKILLS_0307), 20f, JadeInk);
                     CreateText("Action", plate.transform, 1090f, 0f, 204f, RowHeight, actionText, 20f,
                         conflictId != 0 ? Warn : foreground, TextAlignmentOptions.MidlineRight);
                 }
@@ -522,25 +523,25 @@ namespace MmorpgClient.UI.Ugui.Skills
 
         private void BuildFooterRow(SkillLoadoutView loadout, bool canWrite)
         {
-            string footerMsg = _battleLocked ? "战斗中仅可查看战法与加点装配。"
-                : _saving ? "正在提交流派方案，等待服务器确认…"
-                : _notice ?? (_draft.IsDirty ? "保存或重置草稿后可切换方案。" : string.Empty);
+            string footerMsg = _battleLocked ? UiText.Get(UiTextIds.UI_SKILLS_0308)
+                : _saving ? UiText.Get(UiTextIds.UI_SKILLS_0309)
+                : _notice ?? (_draft.IsDirty ? UiText.Get(UiTextIds.UI_SKILLS_0310) : string.Empty);
             CreateText("LoadoutFooterNotice", _contentRoot, 22f, 708f, 854f, 48f, footerMsg, 20f,
                 _noticeError || _battleLocked ? Warn : Ink);
 
-            _resetBtn = CharacterAttributeVisuals.Button("LoadoutResetBtn", _contentRoot, 892f, 710f, 196f, 48f, "重置草稿", false, 23f);
+            _resetBtn = CharacterAttributeVisuals.Button("LoadoutResetBtn", _contentRoot, 892f, 710f, 196f, 48f, UiText.Get(UiTextIds.UI_SKILLS_0311), false, 23f);
             SkillPanel.StyleGuildControl(_resetBtn, "guild_button_secondary", Ink);
             _resetBtn.SetInteractable(canWrite && _draft.IsDirty);
             _resetBtn.Button.onClick.AddListener(() =>
             {
                 if (!CanWrite) return;
                 _draft.Reset(loadout, _draft.SchemeId);
-                _notice = "已恢复所选方案的已保存战法与加点。";
+                _notice = UiText.Get(UiTextIds.UI_SKILLS_0312);
                 _noticeError = false;
                 Rebuild();
             });
 
-            var saveBtn = CharacterAttributeVisuals.Button("LoadoutSaveBtn", _contentRoot, 1102f, 708f, 240f, 52f, "保存并启用", true, 24f);
+            var saveBtn = CharacterAttributeVisuals.Button("LoadoutSaveBtn", _contentRoot, 1102f, 708f, 240f, 52f, UiText.Get(UiTextIds.UI_SKILLS_0313), true, 24f);
             SkillPanel.StyleGuildControl(saveBtn, canWrite ? "guild_button_primary" : "guild_button_secondary",
                 canWrite ? QdaoRefreshArt.Ivory : Brown, preserveReadOnlyColor: true);
             saveBtn.SetInteractable(canWrite);
@@ -553,8 +554,8 @@ namespace MmorpgClient.UI.Ugui.Skills
                 "guild_announcement", ModalBg);
             box.raycastTarget = true;
             CreateText("CopyTitle", box.transform, 18f, 8f, 650f, 32f,
-                "选择要复制到当前草稿的源方案（支持从已到期只读方案复制）：", 18f, JadeInk, bold: true);
-            var cancelBtn = CharacterAttributeVisuals.Button("LoadoutCopyCancelBtn", box.transform, 708f, 8f, 76f, 32f, "关闭", false, 16f);
+                UiText.Get(UiTextIds.UI_SKILLS_0314), 18f, JadeInk, bold: true);
+            var cancelBtn = CharacterAttributeVisuals.Button("LoadoutCopyCancelBtn", box.transform, 708f, 8f, 76f, 32f, UiText.Get(UiTextIds.COMMON_CLOSE), false, 16f);
             SkillPanel.StyleGuildControl(cancelBtn, "guild_button_secondary", Ink);
             cancelBtn.Button.onClick.AddListener(() => { _copyPickerOpen = false; Rebuild(); });
 
@@ -567,7 +568,7 @@ namespace MmorpgClient.UI.Ugui.Skills
                 if (sc == null) continue;
                 uint captured = s;
                 string name = TruncateDisplay(!string.IsNullOrEmpty(sc.Name) ? sc.Name : SkillLoadoutView.DefaultSchemeName(s), 4);
-                string label = s <= unlocked ? name : name + "(锁)";
+                string label = s <= unlocked ? name : name + UiText.Get(UiTextIds.UI_GAMEPLAY_0383);
                 var btn = CharacterAttributeVisuals.Button("LoadoutCopyFrom" + s, box.transform, x, 50f, 120f, 48f, label, false, 17f);
                 SkillPanel.StyleGuildControl(btn, "guild_tab_normal", s <= unlocked ? Ink : Brown);
                 btn.Button.onClick.AddListener(() =>
@@ -576,7 +577,7 @@ namespace MmorpgClient.UI.Ugui.Skills
                     if (_draft.CopyFromScheme(loadout, captured))
                     {
                         _copyPickerOpen = false;
-                        _notice = $"已将「{(!string.IsNullOrEmpty(sc.Name) ? sc.Name : SkillLoadoutView.DefaultSchemeName(captured))}」的战法与加点复制到当前草稿，保存后生效。";
+                        _notice = UiText.Format(UiTextIds.UI_SKILLS_0315,(!string.IsNullOrEmpty(sc.Name) ? sc.Name : SkillLoadoutView.DefaultSchemeName(captured)));
                         _noticeError = false;
                         Rebuild();
                     }
@@ -606,8 +607,8 @@ namespace MmorpgClient.UI.Ugui.Skills
                 iconImg.raycastTarget = false;
             }
             CreateText("RentModalTitle", modal.transform, titleX, 18f, 740f, 40f,
-                "方案槽位租用管理（装备+战法+加点三合一 · 7套封顶）", 25f, JadeInk, bold: true);
-            var closeBtn = CharacterAttributeVisuals.Button("LoadoutRentCloseBtn", modal.transform, 836f, 16f, 82f, 42f, "关闭", false, 19f);
+                UiText.Get(UiTextIds.UI_SKILLS_0316), 25f, JadeInk, bold: true);
+            var closeBtn = CharacterAttributeVisuals.Button("LoadoutRentCloseBtn", modal.transform, 836f, 16f, 82f, 42f, UiText.Get(UiTextIds.COMMON_CLOSE), false, 19f);
             SkillPanel.StyleGuildControl(closeBtn, "guild_button_secondary", Ink);
             closeBtn.Button.onClick.AddListener(() => { _rentModalOpen = false; Rebuild(); });
 
@@ -617,18 +618,18 @@ namespace MmorpgClient.UI.Ugui.Skills
             uint unlocked = UnlockedSchemeLimit(loadout);
 
             string freeDesc = loadout.FreeSchemes >= 3u
-                ? $"永久免费 {loadout.FreeSchemes} 套（基础2+满级85赠1）"
-                : $"永久免费 {loadout.FreeSchemes} 套（达85级再免费+1套）";
+                ? UiText.Format(UiTextIds.UI_GAMEPLAY_0654,loadout.FreeSchemes)
+                : UiText.Format(UiTextIds.UI_GAMEPLAY_0655,loadout.FreeSchemes);
             CreateText("RentStatusLine1", modal.transform, 28f, 68f, 884f, 30f,
-                $"{freeDesc}  ·  轻享卡 +{loadout.LightCardBonusSchemes} 套  ·  已租 {activeRented} 套  ·  共解锁 {unlocked}/7 套",
+                UiText.Format(UiTextIds.UI_GAMEPLAY_0656,freeDesc,loadout.LightCardBonusSchemes,activeRented,unlocked),
                 18f, Ink, bold: true);
             CreateText("RentStatusLine2", modal.transform, 28f, 100f, 884f, 28f,
-                $"当前额外槽位租期：{SkillLoadoutRentPlanner.FormatRemaining(loadout.RemainingRentSeconds)}   |   当前真实灵钻余额：{loadout.DiamondBalance}",
+                UiText.Format(UiTextIds.UI_SKILLS_0317,SkillLoadoutRentPlanner.FormatRemaining(loadout.RemainingRentSeconds),loadout.DiamondBalance),
                 18f, Brown);
             AddRule("RentRule1", modal.transform, 28f, 136f, 884f, 1f);
 
             CreateText("RentStep1Title", modal.transform, 28f, 148f, 884f, 30f,
-                $"1. 选择额外租用槽位数（单价 {loadout.RentUnitPriceDiamond} 真实灵钻/套/{loadout.RentPeriodDays}天，租期内可补差价扩容）",
+                UiText.Format(UiTextIds.UI_SKILLS_0318,loadout.RentUnitPriceDiamond,loadout.RentPeriodDays),
                 19f, JadeInk, bold: true);
 
             for (uint t = 1u; t <= SkillLoadoutRentPlanner.MaxRentedExtraSlots; t++)
@@ -638,9 +639,9 @@ namespace MmorpgClient.UI.Ugui.Skills
                 bool underActive = loadout.IsRentActive && t < minAllowed;
                 bool enabled = !overCap && !underActive;
                 bool selected = enabled && _rentTargetSlots == t;
-                string sub = overCap ? "(已达7套上限)" : underActive ? "(租期不可减)" : $"(共{Math.Min(7u, loadout.FreeSchemes + loadout.LightCardBonusSchemes + t)}套)";
+                string sub = overCap ? UiText.Get(UiTextIds.UI_SKILLS_0319) : underActive ? UiText.Get(UiTextIds.UI_SKILLS_0320) : UiText.Format(UiTextIds.UI_SKILLS_0321,Math.Min(7u, loadout.FreeSchemes + loadout.LightCardBonusSchemes + t));
                 var optBtn = CharacterAttributeVisuals.Button("LoadoutRentTarget" + t, modal.transform,
-                    28f + (t - 1u) * 178f, 186f, 170f, 64f, $"+{t} 套\n{sub}", selected, 17f);
+                    28f + (t - 1u) * 178f, 186f, 170f, 64f, UiText.Format(UiTextIds.UI_SKILLS_0322,t,sub), selected, 17f);
                 StyleCustomControl(optBtn, null,
                     selected ? "guild_tab_selected" : "guild_tab_normal",
                     selected ? QdaoRefreshArt.Ivory : (enabled ? Ink : Brown), preserveReadOnlyColor: true);
@@ -655,15 +656,15 @@ namespace MmorpgClient.UI.Ugui.Skills
             }
 
             CreateText("RentStep2Title", modal.transform, 28f, 266f, 884f, 30f,
-                $"2. 选择续期时长（统一到期日，剩余最长可叠至 {loadout.RentMaxRemainingDays} 天，无自动续费）",
+                UiText.Format(UiTextIds.UI_SKILLS_0323,loadout.RentMaxRemainingDays),
                 19f, JadeInk, bold: true);
 
             (uint periods, string text)[] periodOptions =
             {
-                (0u, "仅补差价扩容"),
-                (1u, $"+{loadout.RentPeriodDays} 天"),
-                (3u, $"+{loadout.RentPeriodDays * 3u} 天"),
-                (6u, $"+{loadout.RentPeriodDays * 6u} 天"),
+                (0u, UiText.Get(UiTextIds.UI_GAMEPLAY_0664)),
+                (1u, UiText.Format(UiTextIds.UI_GAMEPLAY_0665,loadout.RentPeriodDays)),
+                (3u, UiText.Format(UiTextIds.UI_GAMEPLAY_0665,loadout.RentPeriodDays * 3u)),
+                (6u, UiText.Format(UiTextIds.UI_GAMEPLAY_0665,loadout.RentPeriodDays * 6u)),
             };
             for (int i = 0; i < periodOptions.Length; i++)
             {
@@ -686,28 +687,28 @@ namespace MmorpgClient.UI.Ugui.Skills
             {
                 ulong newRem = quote.NewExpiresAtSec > loadout.ServerNowSec ? quote.NewExpiresAtSec - loadout.ServerNowSec : 0UL;
                 CreateText("QuoteCostLine", quoteBox.transform, 18f, 10f, 848f, 32f,
-                    $"本次应付：{quote.TotalCost} 真实灵钻（补差价 {quote.ProrateCost} + 续期 {quote.RenewCost}，仅扣真实灵钻）",
+                    UiText.Format(UiTextIds.UI_SKILLS_0324,quote.TotalCost,quote.ProrateCost,quote.RenewCost),
                     20f, JadeInk, bold: true);
                 CreateText("QuoteEffectLine", quoteBox.transform, 18f, 46f, 848f, 28f,
-                    $"生效后总计解锁 {quote.NewUnlockedSchemes}/7 套方案   |   新租期：{SkillLoadoutRentPlanner.FormatRemaining(newRem)}",
+                    UiText.Format(UiTextIds.UI_SKILLS_0325,quote.NewUnlockedSchemes,SkillLoadoutRentPlanner.FormatRemaining(newRem)),
                     18f, Ink);
             }
             else
             {
                 CreateText("QuoteErrLine", quoteBox.transform, 18f, 24f, 848f, 44f,
-                    quote.Error ?? "请选择有效的租用方案。", 19f, Warn, bold: true);
+                    quote.Error ?? UiText.Get(UiTextIds.UI_SKILLS_0326), 19f, Warn, bold: true);
             }
             CreateText("QuoteGuarantee", quoteBox.transform, 18f, 84f, 848f, 34f,
-                "零战力保障：装备+战法+加点三合一共享席位、一次开通绝不重复收费，无任何属性加成；到期只锁不删，续租立即可恢复。",
+                UiText.Get(UiTextIds.UI_SKILLS_0327),
                 16f, Brown);
 
             bool enoughDiamond = quote.Valid && loadout.DiamondBalance >= quote.TotalCost;
             if (quote.Valid && !enoughDiamond)
             {
                 CreateText("RentShortageText", modal.transform, 28f, 520f, 540f, 48f,
-                    $"真实灵钻不足（需 {quote.TotalCost}，当前 {loadout.DiamondBalance}）", 19f, Warn, bold: true);
+                    UiText.Format(UiTextIds.UI_SKILLS_0328,quote.TotalCost,loadout.DiamondBalance), 19f, Warn, bold: true);
                 var mallBtn = CharacterAttributeVisuals.Button("LoadoutRentRechargeBtn", modal.transform,
-                    590f, 518f, 322f, 52f, "前往官方灵钻商城", true, 21f);
+                    590f, 518f, 322f, 52f, UiText.Get(UiTextIds.UI_SKILLS_0329), true, 21f);
                 SkillPanel.StyleGuildControl(mallBtn, "guild_button_primary", QdaoRefreshArt.Ivory);
                 mallBtn.Button.onClick.AddListener(() =>
                 {
@@ -716,7 +717,7 @@ namespace MmorpgClient.UI.Ugui.Skills
                         JubaozhaiUiRoot.Instance.OpenOfficialMall();
                     else
                     {
-                        _notice = "请在主城聚宝斋官方商城获取真实灵钻。";
+                        _notice = UiText.Get(UiTextIds.UI_SKILLS_0330);
                         _noticeError = false;
                         Rebuild();
                     }
@@ -726,7 +727,7 @@ namespace MmorpgClient.UI.Ugui.Skills
             {
                 var confirmBtn = CharacterAttributeVisuals.Button("LoadoutRentConfirmBtn", modal.transform,
                     590f, 518f, 322f, 52f,
-                    quote.Valid ? $"确认租用（{quote.TotalCost} 真实灵钻）" : "请调整选项", true, 21f);
+                    quote.Valid ? UiText.Format(UiTextIds.UI_SKILLS_0331,quote.TotalCost) : UiText.Get(UiTextIds.UI_SKILLS_0332), true, 21f);
                 SkillPanel.StyleGuildControl(confirmBtn, quote.Valid && CanRent ? "guild_button_primary" : "guild_button_secondary",
                     quote.Valid && CanRent ? QdaoRefreshArt.Ivory : Brown, preserveReadOnlyColor: true);
                 confirmBtn.SetInteractable(quote.Valid && CanRent);
@@ -741,7 +742,7 @@ namespace MmorpgClient.UI.Ugui.Skills
             var entry = skillId != 0u ? snapshot.Find(skillId) : null;
             var def = entry?.Definition;
             bool filled = skillId != 0;
-            string skillName = def?.name ?? $"战法 #{skillId}";
+            string skillName = def?.name ?? UiText.Format(UiTextIds.UI_SKILLS_0333,skillId);
             float x = 12f + column * width;
             if (column > 0) AddRule("SlotRule" + column, parent, x, 10f, 1f, 108f);
             var plate = QdaoUguiFactory.CreateImage($"LoadoutSlot_{slotKind}_{slotIndex}", parent, x, 4f, width, 120f, null);
@@ -749,7 +750,7 @@ namespace MmorpgClient.UI.Ugui.Skills
             AddCardAction(plate, CanWrite && filled, () =>
             {
                 if (!CanWrite || !_draft.Remove(skillId)) return;
-                _notice = $"已从{slotTitle}卸下「{skillName}」，保存后生效。";
+                _notice = UiText.Format(UiTextIds.UI_SKILLS_0334,slotTitle,skillName);
                 _noticeError = false;
                 Rebuild();
             });
@@ -762,13 +763,13 @@ namespace MmorpgClient.UI.Ugui.Skills
                 icon.preserveAspect = true;
                 icon.raycastTarget = false;
                 CreateText("SlotName", plate.transform, 8f, 76f, width - 16f, 22f, skillName, 20f, JadeInk, TextAlignmentOptions.Center, bold: true);
-                string sub = def?.exclusiveGroup > 0 ? "专精互斥" : string.Empty;
-                if (CanWrite) sub = sub.Length == 0 ? "点击卸下" : sub + " · 卸下";
+                string sub = def?.exclusiveGroup > 0 ? UiText.Get(UiTextIds.UI_SKILLS_0335) : string.Empty;
+                if (CanWrite) sub = sub.Length == 0 ? UiText.Get(UiTextIds.UI_SKILLS_0336) : sub + UiText.Get(UiTextIds.UI_SKILLS_0337);
                 CreateText("SlotSub", plate.transform, 8f, 98f, width - 16f, 20f, sub, 16f, Brown, TextAlignmentOptions.Center);
             }
             else
             {
-                CreateText("SlotEmpty", plate.transform, 8f, 48f, width - 16f, 40f, "空槽", 20f, Brown, TextAlignmentOptions.Center);
+                CreateText("SlotEmpty", plate.transform, 8f, 48f, width - 16f, 40f, UiText.Get(UiTextIds.UI_BATTLE_0340), 20f, Brown, TextAlignmentOptions.Center);
             }
         }
 
@@ -816,17 +817,17 @@ namespace MmorpgClient.UI.Ugui.Skills
                 ? activeScheme.Name
                 : SkillLoadoutView.DefaultSchemeName(activeId);
             string modeHint = loadout.CustomEnabled
-                ? $"当前启用·{activeName}"
-                : "当前生效·全部已学战法";
-            return modeHint + (_draft.IsDirty ? "  [未保存]" : string.Empty);
+                ? UiText.Format(UiTextIds.UI_SKILLS_0338,activeName)
+                : UiText.Get(UiTextIds.UI_SKILLS_0339);
+            return modeHint + (_draft.IsDirty ? UiText.Get(UiTextIds.UI_SKILLS_0340) : string.Empty);
         }
 
         private static string SchemeStatusTag(SkillLoadoutView loadout, uint schemeId, bool unlocked)
         {
-            if (schemeId <= loadout.FreeSchemes) return "免";
-            if (!unlocked) return "锁";
-            if (schemeId <= loadout.FreeSchemes + loadout.LightCardBonusSchemes) return "卡";
-            return "租";
+            if (schemeId <= loadout.FreeSchemes) return UiText.Get(UiTextIds.UI_GAMEPLAY_0367);
+            if (!unlocked) return UiText.Get(UiTextIds.UI_GAMEPLAY_0368);
+            if (schemeId <= loadout.FreeSchemes + loadout.LightCardBonusSchemes) return UiText.Get(UiTextIds.UI_GAMEPLAY_0369);
+            return UiText.Get(UiTextIds.UI_GAMEPLAY_0370);
         }
 
         private static string TruncateDisplay(string text, int maxChars)
@@ -898,10 +899,10 @@ namespace MmorpgClient.UI.Ugui.Skills
             var previous = snapshot.Find(conflictId)?.Definition?.name;
             _notice = change switch
             {
-                SkillLoadoutDraft.Change.Removed => $"已卸下「{name}」。",
-                SkillLoadoutDraft.Change.Replaced => $"已将「{previous}」替换为「{name}」，保存后生效。",
-                SkillLoadoutDraft.Change.Added => $"已装入「{name}」，保存后生效。",
-                _ => $"{SlotKindLabel(entry.Definition.abilityKind)}槽已满，请先卸下一项战法。",
+                SkillLoadoutDraft.Change.Removed => UiText.Format(UiTextIds.UI_SKILLS_0341,name),
+                SkillLoadoutDraft.Change.Replaced => UiText.Format(UiTextIds.UI_SKILLS_0342,previous,name),
+                SkillLoadoutDraft.Change.Added => UiText.Format(UiTextIds.UI_SKILLS_0343,name),
+                _ => UiText.Format(UiTextIds.UI_SKILLS_0344,SlotKindLabel(entry.Definition.abilityKind)),
             };
             _noticeError = change == SkillLoadoutDraft.Change.SlotsFull;
             Rebuild();
@@ -919,7 +920,7 @@ namespace MmorpgClient.UI.Ugui.Skills
             }
             if (_draft.NeedsAttributeReset && !_draft.ResetAttributeIfNeeded)
             {
-                _notice = "本次下调了已分配加点，请先点击上方「确认洗点」后再保存。";
+                _notice = UiText.Get(UiTextIds.UI_SKILLS_0345);
                 _noticeError = true;
                 Rebuild();
                 return;
@@ -937,7 +938,7 @@ namespace MmorpgClient.UI.Ugui.Skills
                 AttributeAllocated = new Dictionary<uint, uint>(_draft.AttributeAllocated),
                 ResetAttributeIfNeeded = _draft.ResetAttributeIfNeeded,
             };
-            _source.SaveLoadout(args, (ok, message) => CompleteWrite(operation, ok, message, "战法与加点方案已保存并启用。"));
+            _source.SaveLoadout(args, (ok, message) => CompleteWrite(operation, ok, message, UiText.Get(UiTextIds.UI_SKILLS_0346)));
         }
 
         private void SubmitSwitch(uint schemeId)
@@ -945,7 +946,7 @@ namespace MmorpgClient.UI.Ugui.Skills
             if (!CanWrite || _draft.IsDirty) return;
             int operation = BeginWrite();
             _source.SwitchLoadout(schemeId, false,
-                (ok, message) => CompleteWrite(operation, ok, message, $"已启用{SkillLoadoutView.DefaultSchemeName(schemeId)}。"));
+                (ok, message) => CompleteWrite(operation, ok, message, UiText.Format(UiTextIds.UI_SKILLS_0347,SkillLoadoutView.DefaultSchemeName(schemeId))));
         }
 
         private void SubmitRent(uint targetRentedSlots, uint addPeriods, ulong expectedCost)
@@ -955,7 +956,7 @@ namespace MmorpgClient.UI.Ugui.Skills
             _source.RentLoadoutSlots(targetRentedSlots, addPeriods, expectedCost, (ok, message) =>
             {
                 if (ok) _rentModalOpen = false;
-                CompleteWrite(operation, ok, message, "方案槽位租用已生效。");
+                CompleteWrite(operation, ok, message, UiText.Get(UiTextIds.UI_SKILLS_0348));
             });
         }
 
@@ -972,7 +973,7 @@ namespace MmorpgClient.UI.Ugui.Skills
             _saving = false;
             var loadout = _state?.Snapshot?.Loadout;
             if (ok && loadout != null) _draft.Reset(loadout, ActiveSchemeId(loadout));
-            _notice = message ?? (ok ? successMessage : "流派方案操作未确认，请刷新技能信息。");
+            _notice = message ?? (ok ? successMessage : UiText.Get(UiTextIds.UI_SKILLS_0349));
             _noticeError = !ok;
             if (_root.gameObject.activeSelf) Rebuild(resetScroll: ok);
         }
@@ -999,9 +1000,9 @@ namespace MmorpgClient.UI.Ugui.Skills
 
         private static string SlotKindLabel(uint slotKind) => slotKind switch
         {
-            4u => "开场",
-            3u => "追击",
-            _ => "被动",
+            4u => UiText.Get(UiTextIds.GAME_SKILLS_0056),
+            3u => UiText.Get(UiTextIds.GAME_SKILLS_0055),
+            _ => UiText.Get(UiTextIds.UI_ATTRIBUTE_0065),
         };
 
         private static Sprite ResolveSkillIcon(SkillDefinition def) =>

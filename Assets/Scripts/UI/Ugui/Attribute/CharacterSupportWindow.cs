@@ -4,6 +4,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
+using MmorpgClient.Localization;
 
 namespace MmorpgClient.UI.Ugui.Attribute
 {
@@ -42,22 +43,22 @@ namespace MmorpgClient.UI.Ugui.Attribute
             _root.gameObject.AddComponent<MmorpgClient.World.Tianyong.GameplayInputBlocker>();
             Picture("TitlePlate", _root, 955, 54, 650, 110, "title_plate");
             Picture("Taiji", _root, 1252, 23, 56, 56, "round_badge_taiji");
-            _title = Label("Title", _root, 955, 81, 650, 58, "人物属性", 46, QdaoUguiTheme.GuildTitleCream, TextAlignmentOptions.Top);
+            _title = Label("Title", _root, 955, 81, 650, 58, UiText.Get(UiTextIds.UI_ATTRIBUTE_0053), 46, QdaoUguiTheme.GuildTitleCream, TextAlignmentOptions.Top);
             Action("Close", _root, 2350, 106, 61, 72, "", "close-jade", Hide, false);
 
             _overview = Rect("OverviewPage", _root, 0, 0, 2560, 1080);
             Picture("BaseCard", _overview, 179, 182, 799, 695, "application_card", true);
-            Plate(_overview, "基础属性", 168, 160);
+            Plate(_overview, UiText.Get(UiTextIds.UI_ATTRIBUTE_0093), 168, 160);
             _overviewPortrait = Portrait(_overview, 218, 217, 133, out _overviewPortraitRing);
             _overviewName = Label("RoleName", _overview, 380, 238, 390, 52, "—", 40, Ink);
-            _renameButton = Action("RenameRole", _overview, 782, 236, 152, 54, "改 名", "button_secondary", OpenRenamePopup);
-            _overviewLevel = Label("RoleLevel", _overview, 382, 294, 500, 34, "等级 —", 25, Muted);
+            _renameButton = Action("RenameRole", _overview, 782, 236, 152, 54, UiText.Get(UiTextIds.UI_ATTRIBUTE_0094), "button_secondary", OpenRenamePopup);
+            _overviewLevel = Label("RoleLevel", _overview, 382, 294, 500, 34, UiText.Get(UiTextIds.UI_ATTRIBUTE_0052), 25, Muted);
             var expTrack = Rect("RoleExpTrack", _overview, 382, 332, 460, 8).gameObject.AddComponent<Image>();
             expTrack.color = new Color(0.76f, 0.78f, 0.70f, 0.90f); expTrack.raycastTarget = false;
             _overviewExpFill = Rect("RoleExpFill", _overview, 382, 332, 0, 8).gameObject.AddComponent<Image>();
             _overviewExpFill.color = Green; _overviewExpFill.raycastTarget = false; _overviewExpFill.enabled = false;
-            _overviewExpText = Label("RoleExpText", _overview, 382, 342, 550, 26, "经验 —", 20, Muted);
-            string[] names = { "气血", "法力", "物理攻击", "法术攻击", "防御", "速度" };
+            _overviewExpText = Label("RoleExpText", _overview, 382, 342, 550, 26, UiText.Get(UiTextIds.UI_ATTRIBUTE_0095), 20, Muted);
+            string[] names = { UiText.Get(UiTextIds.UI_ATTRIBUTE_0096), UiText.Get(UiTextIds.UI_ATTRIBUTE_0097), UiText.Get(UiTextIds.UI_ATTRIBUTE_0098), UiText.Get(UiTextIds.UI_ATTRIBUTE_0099), UiText.Get(UiTextIds.UI_ATTRIBUTE_0100), UiText.Get(UiTextIds.UI_ATTRIBUTE_0101) };
             for (int i = 0; i < names.Length; ++i)
             {
                 float x = 215 + i % 2 * 364, y = 371 + i / 2 * 122;
@@ -65,36 +66,36 @@ namespace MmorpgClient.UI.Ugui.Attribute
                 Label("AttributeName" + i, _overview, x + 24, y + 12, 291, 36, names[i], 28, Ink);
                 _values[i] = Label("AttributeValue" + i, _overview, x + 24, y + 51, 291, 36, "—", 27, Green);
             }
-            _allocation = Action("Allocation", _overview, 215, 779, 218, 57, "四维加点", "button_secondary", OpenAllocation);
-            Action("SwitchAppearance", _overview, 455, 779, 218, 57, "易容形象", "button_secondary", OpenAppearancePanel);
+            _allocation = Action("Allocation", _overview, 215, 779, 218, 57, UiText.Get(UiTextIds.UI_ATTRIBUTE_0102), "button_secondary", OpenAllocation);
+            Action("SwitchAppearance", _overview, 455, 779, 218, 57, UiText.Get(UiTextIds.UI_ATTRIBUTE_0103), "button_secondary", OpenAppearancePanel);
             _effects = Rect("SupportEffects", _overview, 0, 0, 2560, 1080);
             Picture("EffectsCard", _effects, 1008, 182, 1369, 695, "application_card", true);
-            Plate(_effects, "辅助效果", 997, 160);
+            Plate(_effects, UiText.Get(UiTextIds.UI_ATTRIBUTE_0104), 997, 160);
             _healing = EffectRow(false, 235);
             _shield = EffectRow(true, 386);
-            Label("HealingExplanation", _effects, 1067, 568, 1240, 34, "施放治疗加成影响你为目标恢复的气血。", 25, Muted);
-            Label("ShieldExplanation", _effects, 1067, 615, 1240, 34, "护盾容量加成影响你为目标施加的护盾容量。", 25, Muted);
-            Label("SourceExplanation", _effects, 1067, 662, 1240, 62, "治疗与护盾分别结算；装备来源上限不限制被动与临时效果。未知来源显示—。", 25, Muted);
+            Label("HealingExplanation", _effects, 1067, 568, 1240, 34, UiText.Get(UiTextIds.UI_ATTRIBUTE_0105), 25, Muted);
+            Label("ShieldExplanation", _effects, 1067, 615, 1240, 34, UiText.Get(UiTextIds.UI_ATTRIBUTE_0106), 25, Muted);
+            Label("SourceExplanation", _effects, 1067, 662, 1240, 62, UiText.Get(UiTextIds.UI_ATTRIBUTE_0107), 25, Muted);
 
             _details = Rect("SupportSkillDetails", _root, 0, 0, 2560, 1080);
             Picture("SkillListCard", _details, 172, 178, 535, 706, "application_card", true);
-            Plate(_details, "人物技能", 163, 154);
+            Plate(_details, UiText.Get(UiTextIds.UI_ATTRIBUTE_0108), 163, 154);
             Picture("SkillDetailCard", _details, 732, 178, 1526, 706, "application_card", true);
-            Plate(_details, "技能详情", 723, 154);
+            Plate(_details, UiText.Get(UiTextIds.UI_ATTRIBUTE_0109), 723, 154);
             Picture("IdentityCard", _details, 188, 215, 503, 146, "mail_row_normal", true);
             _detailPortrait = Portrait(_details, 202, 223, 130, out _detailPortraitRing);
             _detailName = Label("DetailRoleName", _details, 356, 237, 310, 44, "—", 34, Green);
-            _detailLevel = Label("DetailRoleLevel", _details, 356, 292, 310, 34, "等级 —", 24, Muted);
-            Label("SkillListTitle", _details, 211, 392, 420, 40, "技能详情", 30, Green);
+            _detailLevel = Label("DetailRoleLevel", _details, 356, 292, 310, 34, UiText.Get(UiTextIds.UI_ATTRIBUTE_0052), 24, Muted);
+            Label("SkillListTitle", _details, 211, 392, 420, 40, UiText.Get(UiTextIds.UI_ATTRIBUTE_0109), 30, Green);
             _healChoice = SkillChoice(false, 443);
             _shieldChoice = SkillChoice(true, 586);
-            Action("AttributeTab", _details, 2277, 204, 112, 94, "属性", "mail_tab_normal", ShowOverview);
-            _allocationTab = Action("AllocationTab", _details, 2277, 320, 112, 94, "加点", "mail_tab_normal", OpenAllocation);
-            Action("SkillBookTab", _details, 2277, 436, 112, 94, "技能", "mail_tab_selected", () => { Hide(); SkillUiRoot.Open(); });
+            Action("AttributeTab", _details, 2277, 204, 112, 94, UiText.Get(UiTextIds.UI_ATTRIBUTE_0031), "mail_tab_normal", ShowOverview);
+            _allocationTab = Action("AllocationTab", _details, 2277, 320, 112, 94, UiText.Get(UiTextIds.UI_ATTRIBUTE_0110), "mail_tab_normal", OpenAllocation);
+            Action("SkillBookTab", _details, 2277, 436, 112, 94, UiText.Get(UiTextIds.GAME_SKILLS_0088), "mail_tab_selected", () => { Hide(); SkillUiRoot.Open(); });
             _skillIcon = Picture("SkillIcon", _details, 785, 220, 144, 144, null);
             _skillName = Label("SkillName", _details, 962, 220, 960, 56, "—", 43, Green);
             _skillCategory = Label("SkillCategory", _details, 965, 281, 960, 38, "—", 27, Muted);
-            Action("EffectSources", _details, 1972, 237, 214, 60, "效果来源", "button_secondary", () => ShowSource(_skillId == CharacterSupportModel.ShieldSkillId));
+            Action("EffectSources", _details, 1972, 237, 214, 60, UiText.Get(UiTextIds.UI_ATTRIBUTE_0111), "button_secondary", () => ShowSource(_skillId == CharacterSupportModel.ShieldSkillId));
             for (int i = 0; i < 4; ++i)
             {
                 float y = 395 + i * 75;
@@ -102,7 +103,7 @@ namespace MmorpgClient.UI.Ugui.Attribute
                 _detailLabels[i] = Label("SkillDetailLabel" + i, _details, 810, y + 16, 450, 35, "—", 25, Muted);
                 _detailValues[i] = Label("SkillDetailValue" + i, _details, 1285, y + 15, 875, 38, "—", 27, Ink);
             }
-            Plate(_details, "技能规则", 775, 718);
+            Plate(_details, UiText.Get(UiTextIds.UI_ATTRIBUTE_0112), 775, 718);
             _rules = Label("PrimaryRule", _details, 806, 784, 1400, 42, "", 28, Green);
             _rulesSecond = Label("SecondaryRule", _details, 806, 830, 1400, 38, "", 25, Ink);
             _status = Label("Status", _root, 805, 925, 1500, 52, "", 25, Muted);
@@ -110,10 +111,10 @@ namespace MmorpgClient.UI.Ugui.Attribute
             _popup = Rect("EffectSourcePopup", _root, 0, 0, 2560, 1080);
             Picture("SourceFrame", _popup, 1020, 209, 1315, 635, "window_frame", true, true, .66f);
             Picture("SourceTitlePlate", _popup, 1447, 170, 468, 79, "title_plate");
-            Label("SourceHeading", _popup, 1447, 189, 468, 43, "效果来源", 32, QdaoUguiTheme.GuildTitleCream, TextAlignmentOptions.Top);
+            Label("SourceHeading", _popup, 1447, 189, 468, 43, UiText.Get(UiTextIds.UI_ATTRIBUTE_0111), 32, QdaoUguiTheme.GuildTitleCream, TextAlignmentOptions.Top);
             Action("CloseSources", _popup, 2260, 230, 45, 53, "", "close-jade", CloseSource, false);
             _sourceTitle = Label("SourceEffectName", _popup, 1093, 284, 1000, 48, "", 36, Ink);
-            Label("ContributionLabel", _popup, 2030, 296, 199, 32, "贡献值", 23, Muted, TextAlignmentOptions.TopRight);
+            Label("ContributionLabel", _popup, 2030, 296, 199, 32, UiText.Get(UiTextIds.UI_ATTRIBUTE_0113), 23, Muted, TextAlignmentOptions.TopRight);
             var viewport = Rect("SourceViewport", _popup, 1093, 344, 1153, 300);
             var hit = viewport.gameObject.AddComponent<Image>(); hit.color = new Color(1, 1, 1, 0.001f);
             viewport.gameObject.AddComponent<RectMask2D>();
@@ -121,27 +122,27 @@ namespace MmorpgClient.UI.Ugui.Attribute
             var scroll = viewport.gameObject.AddComponent<ScrollRect>(); scroll.viewport = viewport; scroll.content = _sourceRows;
             scroll.horizontal = false; scroll.vertical = true; scroll.movementType = ScrollRect.MovementType.Clamped; scroll.scrollSensitivity = 45;
             Picture("TotalBackground", _popup, 1093, 658, 1153, 61, "mail_tab_selected", true);
-            Label("TotalLabel", _popup, 1121, 670, 700, 40, "合计", 29, Cream);
+            Label("TotalLabel", _popup, 1121, 670, 700, 40, UiText.Get(UiTextIds.UI_ATTRIBUTE_0114), 29, Cream);
             _sourceTotal = Label("SourceTotal", _popup, 1900, 670, 322, 40, "—", 29, Cream, TextAlignmentOptions.TopRight);
-            Label("SourceNote", _popup, 1121, 744, 1090, 65, "单件贡献不等于封顶后的生效值；未同步项目不按零计入合计。", 21, Muted);
+            Label("SourceNote", _popup, 1121, 744, 1090, 65, UiText.Get(UiTextIds.UI_ATTRIBUTE_0115), 21, Muted);
 
             _renamePopup = Rect("RoleRenamePopup", _root, 0, 0, 2560, 1080);
             var renameScrim = _renamePopup.gameObject.AddComponent<Image>();
             renameScrim.color = new Color(0.02f, 0.04f, 0.03f, 0.56f);
             Picture("RenameFrame", _renamePopup, 830, 310, 900, 440, "window_frame", true, true, .66f);
             Picture("RenameTitlePlate", _renamePopup, 1046, 271, 468, 79, "title_plate");
-            Label("RenameHeading", _renamePopup, 1046, 290, 468, 43, "修改角色名", 32, QdaoUguiTheme.GuildTitleCream, TextAlignmentOptions.Top);
+            Label("RenameHeading", _renamePopup, 1046, 290, 468, 43, UiText.Get(UiTextIds.UI_ATTRIBUTE_0116), 32, QdaoUguiTheme.GuildTitleCream, TextAlignmentOptions.Top);
             Action("CloseRename", _renamePopup, 1656, 331, 45, 53, "", "close-jade", HideRenamePopup, false);
             Label("RenameRuleHint", _renamePopup, 900, 376, 760, 62,
-                "需消耗背包中的「改名卡」，每次改名冷却 7 天，旧名保留保护 7 天；角色名仅限汉字、字母与数字。", 23, Muted);
+                UiText.Get(UiTextIds.UI_ATTRIBUTE_0117), 23, Muted);
             _renameInput = QdaoUguiFactory.CreateInputField("RoleRenameInput", _renamePopup, 900, 456, 760, 74,
-                "请输入新的角色名", 32, CharacterPetArt.Get("mail_row_normal"));
+                UiText.Get(UiTextIds.UI_ATTRIBUTE_0118), 32, CharacterPetArt.Get("mail_row_normal"));
             var renameBg = _renameInput.GetComponent<Image>();
             if (renameBg != null) { renameBg.type = Image.Type.Sliced; renameBg.pixelsPerUnitMultiplier = 1.15f; }
             _renameInput.textComponent.fontSize = 30f;
             _renameStatus = Label("RenameStatus", _renamePopup, 900, 548, 760, 54, string.Empty, 23, Green);
-            _renameConfirmButton = Action("ConfirmRoleRename", _renamePopup, 950, 624, 300, 62, "确认改名", "button_primary", SubmitRoleRename);
-            Action("CancelRoleRename", _renamePopup, 1310, 624, 300, 62, "取 消", "button_secondary", HideRenamePopup);
+            _renameConfirmButton = Action("ConfirmRoleRename", _renamePopup, 950, 624, 300, 62, UiText.Get(UiTextIds.UI_ATTRIBUTE_0119), "button_primary", SubmitRoleRename);
+            Action("CancelRoleRename", _renamePopup, 1310, 624, 300, 62, UiText.Get(UiTextIds.UI_ATTRIBUTE_0120), "button_secondary", HideRenamePopup);
             Hide();
         }
 
@@ -242,12 +243,12 @@ namespace MmorpgClient.UI.Ugui.Attribute
             _equippedFrameKey = tpState?.EquippedFrameKey ?? string.Empty;
             _equippedTitleKey = tpState?.EquippedTitleKey ?? string.Empty;
             _overviewName.text = _detailName.text = string.IsNullOrWhiteSpace(_identity) ? "—" : _identity;
-            string levelLine = _panel == null ? "等级 —" : CharacterSupportModel.Number(_panel.Level) + "级";
+            string levelLine = _panel == null ? UiText.Get(UiTextIds.UI_ATTRIBUTE_0052) : CharacterSupportModel.Number(_panel.Level) + UiText.Get(UiTextIds.GAME_PLAYERFEATURES_0008);
             if (!string.IsNullOrWhiteSpace(_equippedTitleKey))
                 levelLine += " · 「" + MmorpgClient.Game.TravelPass.TravelPassModels.ResolveCosmeticName(tpState, _equippedTitleKey) + "」";
             _overviewLevel.text = _detailLevel.text = levelLine;
             var expSnap = MmorpgClient.Game.CoreLoop.PlayerProgressionModels.BuildExpSnapshot(_panel);
-            _overviewExpText.text = expSnap == null ? "经验 —" : expSnap.ExpProgressText;
+            _overviewExpText.text = expSnap == null ? UiText.Get(UiTextIds.UI_ATTRIBUTE_0095) : expSnap.ExpProgressText;
             float expFillW = expSnap == null ? 0f : 460f * Mathf.Clamp01((float)expSnap.ProgressRatio);
             _overviewExpFill.rectTransform.sizeDelta = new Vector2(expFillW, 8f);
             _overviewExpFill.enabled = expFillW > 0f;
@@ -264,7 +265,7 @@ namespace MmorpgClient.UI.Ugui.Attribute
             _healing.text = CharacterSupportModel.TotalBonus(_panel, false, _lastSupport, _battleReadOnly);
             _shield.text = CharacterSupportModel.TotalBonus(_panel, true, _lastSupport, _battleReadOnly);
             bool detail = _skillId != 0 && !_sourceOpen;
-            _title.text = detail ? "人物技能" : "人物属性";
+            _title.text = detail ? UiText.Get(UiTextIds.UI_ATTRIBUTE_0108) : UiText.Get(UiTextIds.UI_ATTRIBUTE_0053);
             _overview.gameObject.SetActive(!detail); _effects.gameObject.SetActive(!_sourceOpen);
             _details.gameObject.SetActive(detail); _popup.gameObject.SetActive(_sourceOpen);
             _renamePopup.gameObject.SetActive(_renameOpen);
@@ -272,28 +273,28 @@ namespace MmorpgClient.UI.Ugui.Attribute
             if (_battleReadOnly && _renameOpen) { _renameOpen = false; _renamePopup.gameObject.SetActive(false); }
             if (detail) RefreshSkill();
             if (_sourceOpen) RefreshSources();
-            _status.text = _battleReadOnly ? "战斗中仅可查看，人物加点与技能修习已锁定。" : _panel == null ? "正在同步人物属性…" : detail ?
-                (CharacterSupportModel.FindSkill(_lastBook, _skillId) == null ? "技能信息尚未同步，可返回技能簿刷新。" : "数值来自已同步技能资料，未下发的容量不作推算。") : string.Empty;
+            _status.text = _battleReadOnly ? UiText.Get(UiTextIds.UI_ATTRIBUTE_0121) : _panel == null ? UiText.Get(UiTextIds.UI_ATTRIBUTE_0122) : detail ?
+                (CharacterSupportModel.FindSkill(_lastBook, _skillId) == null ? UiText.Get(UiTextIds.UI_ATTRIBUTE_0123) : UiText.Get(UiTextIds.UI_ATTRIBUTE_0124)) : string.Empty;
         }
         private void RefreshSkill()
         {
             bool shield = _skillId == CharacterSupportModel.ShieldSkillId;
             var entry = CharacterSupportModel.FindSkill(_lastBook, _skillId);
-            _skillName.text = entry?.Definition?.name ?? (shield ? "太清灵盾" : "青莲润生");
-            _skillCategory.text = shield ? "主动 · 护盾" : "主动 · 治疗";
+            _skillName.text = entry?.Definition?.name ?? (shield ? UiText.Get(UiTextIds.UI_ATTRIBUTE_0125) : UiText.Get(UiTextIds.UI_ATTRIBUTE_0126));
+            _skillCategory.text = shield ? UiText.Get(UiTextIds.UI_ATTRIBUTE_0127) : UiText.Get(UiTextIds.UI_ATTRIBUTE_0128);
             _skillIcon.sprite = CharacterPetArt.Skill(_skillId, 256); _skillIcon.enabled = _skillIcon.sprite != null;
-            var labels = shield ? new[] { "主要效果", "作用目标", "护盾容量 / 吸收类型", "持续回合 / 耗蓝 / 冷却" } :
-                new[] { "主要效果", "作用目标", "技能等级", "耗蓝 / 冷却" };
+            var labels = shield ? new[] { UiText.Get(UiTextIds.UI_ATTRIBUTE_0129), UiText.Get(UiTextIds.UI_ATTRIBUTE_0130), UiText.Get(UiTextIds.UI_ATTRIBUTE_0131), UiText.Get(UiTextIds.UI_ATTRIBUTE_0132) } :
+                new[] { UiText.Get(UiTextIds.UI_ATTRIBUTE_0129), UiText.Get(UiTextIds.UI_ATTRIBUTE_0130), UiText.Get(UiTextIds.UI_ATTRIBUTE_0133), UiText.Get(UiTextIds.UI_ATTRIBUTE_0134) };
             var values = CharacterSupportModel.SkillValues(_lastBook, _skillId, _lastSupport, _battleReadOnly);
             for (int i = 0; i < 4; ++i) { _detailLabels[i].text = labels[i]; _detailValues[i].text = values[i]; }
             SelectChoice(_healChoice, !shield); SelectChoice(_shieldChoice, shield);
-            _rules.text = shield ? "独立施放，占用本回合普通行动；不依赖治疗或溢出。" : "过量治疗不转为护盾。";
-            _rulesSecond.text = shield ? "参考容量不含条件法宝；各目标独立，不读取目标缺血或减疗。" :
-                "参考值不含目标增减疗、缺血封顶或条件法宝；副目标由服务器随机选取。";
+            _rules.text = shield ? UiText.Get(UiTextIds.UI_ATTRIBUTE_0135) : UiText.Get(UiTextIds.UI_ATTRIBUTE_0136);
+            _rulesSecond.text = shield ? UiText.Get(UiTextIds.UI_ATTRIBUTE_0137) :
+                UiText.Get(UiTextIds.UI_ATTRIBUTE_0138);
         }
         private void RefreshSources()
         {
-            _sourceTitle.text = _sourceShield ? "护盾容量加成" : "施放治疗加成";
+            _sourceTitle.text = _sourceShield ? UiText.Get(UiTextIds.UI_ATTRIBUTE_0139) : UiText.Get(UiTextIds.UI_ATTRIBUTE_0140);
             _sourceTotal.text = CharacterSupportModel.TotalBonus(_panel, _sourceShield, _lastSupport, _battleReadOnly);
             for (int i = _sourceRows.childCount - 1; i >= 0; --i)
             { var child = _sourceRows.GetChild(i); child.gameObject.SetActive(false); UnityEngine.Object.Destroy(child.gameObject); }
@@ -316,9 +317,9 @@ namespace MmorpgClient.UI.Ugui.Attribute
             Action(shield ? "ShieldDetail" : "HealingDetail", _effects, 1036, y, 1315, 127, "", "mail_row_normal",
                 () => ShowSkill(shield ? CharacterSupportModel.ShieldSkillId : CharacterSupportModel.HealingSkillId));
             Label(shield ? "ShieldLabel" : "HealingLabel", _effects, 1071, y + 44, 620, 44,
-                shield ? "护盾容量加成" : "施放治疗加成", 34, Ink);
+                shield ? UiText.Get(UiTextIds.UI_ATTRIBUTE_0139) : UiText.Get(UiTextIds.UI_ATTRIBUTE_0140), 34, Ink);
             var value = Label(shield ? "ShieldBonus" : "HealingBonus", _effects, 1690, y + 40, 260, 49, "—", 38, Green, TextAlignmentOptions.TopRight);
-            Action(shield ? "ShieldSources" : "HealingSources", _effects, 2041, y + 34, 253, 58, "查看来源", "button_primary", () => ShowSource(shield));
+            Action(shield ? "ShieldSources" : "HealingSources", _effects, 2041, y + 34, 253, 58, UiText.Get(UiTextIds.UI_ATTRIBUTE_0141), "button_primary", () => ShowSource(shield));
             return value;
         }
         private Button SkillChoice(bool shield, float y)
@@ -326,8 +327,8 @@ namespace MmorpgClient.UI.Ugui.Attribute
             uint id = shield ? CharacterSupportModel.ShieldSkillId : CharacterSupportModel.HealingSkillId;
             var button = Action(shield ? "ShieldSkill" : "HealSkill", _details, 188, y, 503, 124, "", "mail_row_normal", () => ShowSkill(id));
             var icon = Picture("Icon", button.transform, 19, 14, 96, 96, null); icon.sprite = CharacterPetArt.Skill(id, 128); icon.enabled = icon.sprite != null;
-            Label("Name", button.transform, 138, 20, 340, 41, shield ? "太清灵盾" : "青莲润生", 30, Green);
-            Label("Category", button.transform, 138, 67, 340, 34, shield ? "主动 · 护盾" : "主动 · 治疗", 24, Muted);
+            Label("Name", button.transform, 138, 20, 340, 41, shield ? UiText.Get(UiTextIds.UI_ATTRIBUTE_0125) : UiText.Get(UiTextIds.UI_ATTRIBUTE_0126), 30, Green);
+            Label("Category", button.transform, 138, 67, 340, 34, shield ? UiText.Get(UiTextIds.UI_ATTRIBUTE_0127) : UiText.Get(UiTextIds.UI_ATTRIBUTE_0128), 24, Muted);
             return button;
         }
         private static void SelectChoice(Button button, bool selected)

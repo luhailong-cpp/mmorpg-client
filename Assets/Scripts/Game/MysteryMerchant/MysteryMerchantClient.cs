@@ -3,6 +3,7 @@ using System.Globalization;
 using Google.Protobuf;
 using MmorpgClient.Game.Battle;
 using MmorpgClient.Net;
+using MmorpgClient.Localization;
 
 namespace MmorpgClient.Game.MysteryMerchant
 {
@@ -63,13 +64,13 @@ namespace MmorpgClient.Game.MysteryMerchant
         /// <summary>被 gate 限流(1008)之后至少再等这么久才发。</summary>
         public const float RateLimitBackoffSeconds = MinInfoIntervalSeconds;
 
-        public const string UnsupportedMessage = "当前服务器未开放神秘商人";
+        public static string UnsupportedMessage => UiText.Get(UiTextIds.GAME_MYSTERYMERCHANT_0001);
 
-        public const string InfoUnavailableMessage = "神秘商人的行踪暂时打听不到。";
-        public const string BuyPendingMessage = "正在购买…";
+        public static string InfoUnavailableMessage => UiText.Get(UiTextIds.GAME_MYSTERYMERCHANT_0002);
+        public static string BuyPendingMessage => UiText.Get(UiTextIds.GAME_MYSTERYMERCHANT_0003);
         public const string TooFastMessage = "操作太快了，请稍候再试。";
-        public const string RecoveryMessage = "网络异常，购买结果未知。请重新登录后查看背包。";
-        public const string NotConnectedMessage = "尚未连接到游戏。";
+        public static string RecoveryMessage => UiText.Get(UiTextIds.GAME_MYSTERYMERCHANT_0004);
+        public static string NotConnectedMessage => UiText.Get(UiTextIds.GAME_AFKPASS_0032);
 
         private const string ServerTipPrefix = "server tip=";
 
@@ -406,7 +407,7 @@ namespace MmorpgClient.Game.MysteryMerchant
                         if (!resent && error == RpcGuard.CircuitOpenError)
                         {
                             // 统一熔断期本地快速失败：请求未发出，结果确定未成交，不锁面板。
-                            SetStatus("神秘商人服务暂时繁忙，请稍后重试。", true);
+                            SetStatus(UiText.Get(UiTextIds.GAME_MYSTERYMERCHANT_0005), true);
                         }
                         else if (!resent && tipId != 0 && tipId != (uint)common_error.KServiceUnavailable)
                         {

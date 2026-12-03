@@ -6,13 +6,14 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
+using MmorpgClient.Localization;
 
 namespace MmorpgClient.UI.Ugui.Team
 {
     /// <summary>共用世界栏中的轻量队伍视图；只读现有队伍真值，动作回到原组队及跟随宿主。</summary>
     public sealed class TeamHudPanel : IDisposable
     {
-        public const string SummonUnavailableReason = "仅队长可一键召集队员或切换跑图阵型。";
+        public static string SummonUnavailableReason => UiText.Get(UiTextIds.UI_TEAM_0014);
         private static readonly Color HostedJade = QdaoUguiTheme.Html("#1F6F52");
         private const float RowHeight = 76;
         private const float ListHeight = 270;
@@ -39,9 +40,9 @@ namespace MmorpgClient.UI.Ugui.Team
             var title = QdaoUguiFactory.CreateImage("TeamHudTitlePlate", _root, 0, 0, 416, 44,
                 QdaoUguiTheme.RequireSprite("UI/Ugui/WorldHud20261022/chrome/tab-selected"));
             title.type = Image.Type.Sliced;
-            Label("结伴同行", "TeamHudTitle", _root, 18, 2, 380, 40, 27,
+            Label(UiText.Get(UiTextIds.UI_TEAM_0015), "TeamHudTitle", _root, 18, 2, 380, 40, 27,
                 TeamUiArt.Cream, TextAlignmentOptions.Center);
-            _summary = Label("正在同步队伍…", "TeamHudSummary", _root, 8, 48, 400, 30, 23);
+            _summary = Label(UiText.Get(UiTextIds.GAME_TEAM_0115), "TeamHudSummary", _root, 8, 48, 400, 30, 23);
             _status = Label("", "TeamHudStatus", _root, 8, 82, 400, 44, 19, GameplayUiArt.Muted);
             _status.textWrappingMode = TextWrappingModes.Normal;
             _status.alignment = TextAlignmentOptions.TopLeft;
@@ -72,15 +73,15 @@ namespace MmorpgClient.UI.Ugui.Team
             _scroll.verticalScrollbar = scrollbar;
             _scroll.verticalScrollbarVisibility = ScrollRect.ScrollbarVisibility.AutoHide;
 
-            _list = Control("列表", "TeamHudList", 0, 414, 132, OpenList);
-            _leave = Control("离队", "TeamHudLeave", 142, 414, 132, Leave);
-            _summon = Control("召集", "TeamHudSummon", 284, 414, 132, Summon, true);
+            _list = Control(UiText.Get(UiTextIds.UI_TEAM_0016), "TeamHudList", 0, 414, 132, OpenList);
+            _leave = Control(UiText.Get(UiTextIds.UI_TEAM_0017), "TeamHudLeave", 142, 414, 132, Leave);
+            _summon = Control(UiText.Get(UiTextIds.UI_TEAM_0018), "TeamHudSummon", 284, 414, 132, Summon, true);
             _summonLabel = _summon.GetComponentInChildren<TMP_Text>(true);
             AttachOptionalButtonIcon(_summon, "icon_team_recall");
             _summon.interactable = false;
             _follow = Control(TeamFollowUiRoot.LabelAway, "TeamHudFollow", 0, 474, 132, ToggleFollow);
             _followLabel = _follow.GetComponentInChildren<TMP_Text>(true);
-            _formation = Control("阵·长蛇", "TeamHudFormation", 142, 474, 132, CycleFormation);
+            _formation = Control(UiText.Get(UiTextIds.UI_TEAM_0019), "TeamHudFormation", 142, 474, 132, CycleFormation);
             _formationLabel = _formation.GetComponentInChildren<TMP_Text>(true);
             _formationIcon = AttachOptionalButtonIcon(_formation, "icon_formation_column");
             _formation.interactable = false;
@@ -157,12 +158,12 @@ namespace MmorpgClient.UI.Ugui.Team
             _shownRecallSec = recallSec;
             _summon.interactable = CanSummon;
             if (_summonLabel != null)
-                _summonLabel.text = recallSec > 0 ? $"召集 {recallSec}s" : "召集";
+                _summonLabel.text = recallSec > 0 ? UiText.Format(UiTextIds.UI_TEAM_0020,recallSec) : UiText.Get(UiTextIds.UI_TEAM_0018);
             _formation.interactable = CanLeaderControl;
             if (_formationLabel != null)
                 _formationLabel.text = hasTeam
-                    ? "阵·" + TeamViewMapper.FormatFormationShortName(_state.Snapshot.FollowFormation)
-                    : "阵型";
+                    ? UiText.Get(UiTextIds.UI_TEAM_0021) + TeamViewMapper.FormatFormationShortName(_state.Snapshot.FollowFormation)
+                    : UiText.Get(UiTextIds.UI_TEAM_0022);
             if (_formationIcon != null)
             {
                 string key = hasTeam ? FormationIconKey(_state.Snapshot.FollowFormation) : "icon_formation_column";
@@ -175,9 +176,9 @@ namespace MmorpgClient.UI.Ugui.Team
                 _footerHint.text = !hasTeam
                     ? SummonUnavailableReason
                     : CanLeaderControl
-                        ? $"当前阵型：{TeamViewMapper.FormatFormationName(_state.Snapshot.FollowFormation)} · 点击可切换或一键召集"
+                        ? UiText.Format(UiTextIds.UI_TEAM_0023,TeamViewMapper.FormatFormationName(_state.Snapshot.FollowFormation))
                         : !_state.IsLeader && _owner != null && _fresh && _state.ServiceAvailable
-                            ? $"当前阵型：{TeamViewMapper.FormatFormationName(_state.Snapshot.FollowFormation)}（队长控制）"
+                            ? UiText.Format(UiTextIds.UI_TEAM_0024,TeamViewMapper.FormatFormationName(_state.Snapshot.FollowFormation))
                             : SummonUnavailableReason;
             }
         }
@@ -191,8 +192,8 @@ namespace MmorpgClient.UI.Ugui.Team
             bool loaded = _state != null && _state.HasLoaded;
             bool hasTeam = loaded && _state.HasTeam;
             var snapshot = _state?.Snapshot;
-            _summary.text = !loaded ? "正在同步队伍…" : !hasTeam ? "尚未加入队伍" :
-                $"队伍 {snapshot.Members.Count} / {snapshot.Capacity}" + (_state.IsLeader ? " · 你是队长" : " · 队员");
+            _summary.text = !loaded ? UiText.Get(UiTextIds.GAME_TEAM_0115) : !hasTeam ? UiText.Get(UiTextIds.UI_TEAM_0025) :
+                UiText.Format(UiTextIds.UI_TEAM_0026,snapshot.Members.Count,snapshot.Capacity) + (_state.IsLeader ? UiText.Get(UiTextIds.UI_TEAM_0027) : UiText.Get(UiTextIds.UI_TEAM_0028));
             _status.text = StatusText();
             // 大窗也是查看失败原因与重新同步的入口；业务服务不可用不应封死只读导航。
             _list.interactable = _owner != null;
@@ -213,7 +214,7 @@ namespace MmorpgClient.UI.Ugui.Team
             }
             else
             {
-                Label(!loaded ? "等待服务端同步队伍资料" : "打开列表，寻找结伴同行的道友。", "TeamHudEmpty",
+                Label(!loaded ? UiText.Get(UiTextIds.UI_TEAM_0029) : UiText.Get(UiTextIds.UI_TEAM_0030), "TeamHudEmpty",
                     _rows, 26, 78, 344, 86, 24, GameplayUiArt.Muted, TextAlignmentOptions.Center)
                     .textWrappingMode = TextWrappingModes.Normal;
             }
@@ -225,17 +226,17 @@ namespace MmorpgClient.UI.Ugui.Team
 
         private string StatusText()
         {
-            if (_state == null) return "组队服务尚未连接。";
-            if (!_state.ServiceAvailable) return string.IsNullOrWhiteSpace(_state.Status) ? "组队服务尚未连接。" : _state.Status;
-            if (!_state.HasLoaded) return string.IsNullOrWhiteSpace(_state.Status) ? "正在等待首份队伍视图…" : _state.Status;
-            if (!_fresh) return string.IsNullOrWhiteSpace(_state.Status) ? "队伍信息待确认，正在重新同步；操作已暂停。" :
-                _state.Status + "（信息待确认，操作已暂停）";
-            if (_state.IsLoading) return "正在刷新队伍资料…";
-            if (_state.IsBusy) return string.IsNullOrWhiteSpace(_state.Status) ? "队伍操作处理中…" : _state.Status;
+            if (_state == null) return UiText.Get(UiTextIds.UI_TEAM_0031);
+            if (!_state.ServiceAvailable) return string.IsNullOrWhiteSpace(_state.Status) ? UiText.Get(UiTextIds.UI_TEAM_0031) : _state.Status;
+            if (!_state.HasLoaded) return string.IsNullOrWhiteSpace(_state.Status) ? UiText.Get(UiTextIds.UI_TEAM_0032) : _state.Status;
+            if (!_fresh) return string.IsNullOrWhiteSpace(_state.Status) ? UiText.Get(UiTextIds.UI_TEAM_0033) :
+                _state.Status + UiText.Get(UiTextIds.UI_TEAM_0034);
+            if (_state.IsLoading) return UiText.Get(UiTextIds.UI_TEAM_0035);
+            if (_state.IsBusy) return string.IsNullOrWhiteSpace(_state.Status) ? UiText.Get(UiTextIds.UI_TEAM_0036) : _state.Status;
             if (!string.IsNullOrWhiteSpace(_state.Status)) return _state.Status;
-            if (_state.MatchStarting) return "正在集合开战，队伍名单已锁定。";
-            if (_state.MatchQueued) return $"正在等待补位 · 目标 {_state.Snapshot.MatchTargetSize} 人";
-            return _state.HasTeam ? "队伍资料已同步" : "可在列表中创建队伍、申请或处理邀请。";
+            if (_state.MatchStarting) return UiText.Get(UiTextIds.UI_TEAM_0037);
+            if (_state.MatchQueued) return UiText.Format(UiTextIds.UI_TEAM_0038,_state.Snapshot.MatchTargetSize);
+            return _state.HasTeam ? UiText.Get(UiTextIds.UI_TEAM_0039) : UiText.Get(UiTextIds.UI_TEAM_0040);
         }
 
         private void MemberRow(TeamRole role, TeamSnapshot snapshot, float y)
@@ -244,17 +245,17 @@ namespace MmorpgClient.UI.Ugui.Team
             TeamUiArt.Art(row, "member_row", 0, 0, RowWidth, 72);
             Portrait(row, role);
             Label(TeamViewMapper.DisplayName(role), "TeamHudName_" + role.PlayerId, row, 82, 5, 214, 32, 24);
-            string level = role.Level > 0 ? $"{role.Level}级" : "等级未知";
+            string level = role.Level > 0 ? UiText.Format(UiTextIds.UI_ATTRIBUTE_0051,role.Level) : UiText.Get(UiTextIds.UI_TEAM_0041);
             string school = !string.IsNullOrWhiteSpace(role.SchoolName) ? role.SchoolName :
-                role.ClassId switch { 1 => "破军", 2 => "玄霄", 3 => "丹心", 4 => "逐风", _ => "门派未知" };
+                role.ClassId switch { 1 => UiText.Get(UiTextIds.GAME_BATTLE_0131), 2 => UiText.Get(UiTextIds.GAME_BATTLE_0132), 3 => UiText.Get(UiTextIds.GAME_BATTLE_0133), 4 => UiText.Get(UiTextIds.GAME_BATTLE_0134), _ => UiText.Get(UiTextIds.UI_TEAM_0042) };
             Label(level + " · " + school, "TeamHudDetail_" + role.PlayerId, row, 82, 38, 214, 28, 18, GameplayUiArt.Muted);
             bool leader = role.PlayerId == snapshot.LeaderId;
             bool self = role.PlayerId == snapshot.LocalPlayerId;
-            Label(leader ? (self ? "队长·自己" : "队长") : self ? "自己" : "队员", "TeamHudRole_" + role.PlayerId,
+            Label(leader ? (self ? UiText.Get(UiTextIds.UI_TEAM_0043) : UiText.Get(UiTextIds.GAME_TOURNAMENT_0101)) : self ? UiText.Get(UiTextIds.UI_BATTLE_0363) : UiText.Get(UiTextIds.GAME_TEAM_0095), "TeamHudRole_" + role.PlayerId,
                 row, 296, 6, 90, 30, 18, GameplayUiArt.Ink, TextAlignmentOptions.MidlineRight);
-            string presence = !role.OnlineStatusKnown ? "状态未知"
-                : !role.IsOnline ? (role.IsHosted ? "托管中" : "离线")
-                : role.InBattle ? "战斗中" : "在线";
+            string presence = !role.OnlineStatusKnown ? UiText.Get(UiTextIds.UI_SKILLS_0129)
+                : !role.IsOnline ? (role.IsHosted ? UiText.Get(UiTextIds.UI_SKILLS_0121) : UiText.Get(UiTextIds.UI_GUILD_0235))
+                : role.InBattle ? UiText.Get(UiTextIds.UI_SPIRITSHOP_0022) : UiText.Get(UiTextIds.UI_GUILD_0229);
             Color presenceColor = !role.OnlineStatusKnown ? GameplayUiArt.Muted
                 : role.IsOnline ? GameplayUiArt.Ink
                 : role.IsHosted ? HostedJade : GameplayUiArt.Muted;
@@ -321,7 +322,7 @@ namespace MmorpgClient.UI.Ugui.Team
                 -30, -4.2f, 120, 120, sprite);
             portrait.preserveAspect = true;
             portrait.gameObject.SetActive(sprite != null);
-            if (sprite == null) Label("待同步", "TeamHudPortraitUnknown_" + role.PlayerId,
+            if (sprite == null) Label(UiText.Get(UiTextIds.UI_TEAM_0044), "TeamHudPortraitUnknown_" + role.PlayerId,
                 row, 10, 22, 58, 28, 16, GameplayUiArt.Muted, TextAlignmentOptions.Center);
         }
 
@@ -332,8 +333,8 @@ namespace MmorpgClient.UI.Ugui.Team
             var invite = TeamUiArt.Button(row, "+", 11, 10, 52, 52, OpenList, false,
                 _owner != null && _state?.ServiceAvailable == true, fontSize: 30);
             invite.name = "TeamHudEmptySlotAction_" + index;
-            Label("空余席位", "TeamHudEmptySlotLabel", row, 82, 8, 280, 30, 23);
-            Label("打开列表邀请道友", "TeamHudEmptySlotHint", row, 82, 38, 280, 26, 18, GameplayUiArt.Muted);
+            Label(UiText.Get(UiTextIds.UI_TEAM_0045), "TeamHudEmptySlotLabel", row, 82, 8, 280, 30, 23);
+            Label(UiText.Get(UiTextIds.UI_TEAM_0046), "TeamHudEmptySlotHint", row, 82, 38, 280, 26, 18, GameplayUiArt.Muted);
         }
 
         private void RenderFollow()
@@ -347,10 +348,10 @@ namespace MmorpgClient.UI.Ugui.Team
             _followLabel.text = status == TeamFollowStatus.Away ? TeamFollowUiRoot.LabelRejoin : TeamFollowUiRoot.LabelAway;
             _followStatus.text = status switch
             {
-                TeamFollowStatus.Following => "跟随中",
-                TeamFollowStatus.Away => "已暂离",
-                TeamFollowStatus.LeaderOutOfSight => "寻队长中",
-                _ => _state?.IsLeader == true ? "队长带队" : "未跟随"
+                TeamFollowStatus.Following => UiText.Get(UiTextIds.UI_TEAM_0047),
+                TeamFollowStatus.Away => UiText.Get(UiTextIds.UI_TEAM_0048),
+                TeamFollowStatus.LeaderOutOfSight => UiText.Get(UiTextIds.UI_TEAM_0049),
+                _ => _state?.IsLeader == true ? UiText.Get(UiTextIds.UI_TEAM_0050) : UiText.Get(UiTextIds.UI_TEAM_0051)
             };
         }
 

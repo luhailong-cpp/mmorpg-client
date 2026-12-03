@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using MmorpgClient.Net;
+using MmorpgClient.Localization;
 
 
 namespace MmorpgClient.Game
@@ -10,9 +11,9 @@ namespace MmorpgClient.Game
     // 客户端只做三件事:实名窗提交、不在可玩时段时不去排队、到点前提醒。小游戏包由平台实名,服务端不会要求实名。
     public sealed partial class GameClient
     {
-        public const string RealNameRequiredMessage = "根据国家规定，需要完成实名认证才能进入游戏";
-        public const string MinorNotInPlayTimeMessage = "根据国家规定，未成年人仅可在周五、周六、周日和法定节假日20:00-21:00进行游戏";
-        public const string MinorPlayTimeOverMessage = "未成年人今日游戏时间已结束，请注意休息";
+        public static string RealNameRequiredMessage => UiText.Get(UiTextIds.GAME_GAMECLIENTANTIADDICTION_0001);
+        public static string MinorNotInPlayTimeMessage => UiText.Get(UiTextIds.GAME_GAMECLIENTANTIADDICTION_0002);
+        public static string MinorPlayTimeOverMessage => UiText.Get(UiTextIds.GAME_GAMECLIENTANTIADDICTION_0003);
 
         /// <summary>最近一次 /api/login 或 /api/real-name 带回的防沉迷状态;部署没开防沉迷时全为默认值。</summary>
         public GatewayAntiAddiction AntiAddiction { get; private set; } = new GatewayAntiAddiction();
@@ -54,14 +55,14 @@ namespace MmorpgClient.Game
             {
                 case GatewayRealNameResult.CodeOk: return null;
                 case GatewayRealNameResult.CodeAuthRejected: return ChannelCredentialRejectedMessage;
-                case GatewayRealNameResult.CodeRateLimited: return "操作过于频繁，请稍后重试";
+                case GatewayRealNameResult.CodeRateLimited: return UiText.Get(UiTextIds.GAME_GAMECLIENTANTIADDICTION_0004);
                 case GatewayRealNameResult.CodeRejected:
-                    if (r.tip == (uint)login_error.KLoginRealNameInvalid) return "姓名或身份证号有误，请核对后重试";
-                    if (r.tip == (uint)login_error.KLoginRealNamePending) return "实名认证中，请稍后重新登录";
-                    if (r.tip == (uint)login_error.KLoginRealNameTooManyAttempts) return "今日实名认证次数已达上限，请明天再试";
-                    if (r.tip == (uint)login_error.KLoginRealNameAlreadyBound) return "该账号已完成实名认证";
-                    return $"实名认证未通过(tip={r.tip})";
-                default: return "实名认证服务繁忙，请稍后重试";
+                    if (r.tip == (uint)login_error.KLoginRealNameInvalid) return UiText.Get(UiTextIds.GAME_GAMECLIENTANTIADDICTION_0005);
+                    if (r.tip == (uint)login_error.KLoginRealNamePending) return UiText.Get(UiTextIds.GAME_GAMECLIENTANTIADDICTION_0006);
+                    if (r.tip == (uint)login_error.KLoginRealNameTooManyAttempts) return UiText.Get(UiTextIds.GAME_GAMECLIENTANTIADDICTION_0007);
+                    if (r.tip == (uint)login_error.KLoginRealNameAlreadyBound) return UiText.Get(UiTextIds.GAME_GAMECLIENTANTIADDICTION_0008);
+                    return UiText.Format(UiTextIds.GAME_GAMECLIENTANTIADDICTION_0009,r.tip);
+                default: return UiText.Get(UiTextIds.GAME_GAMECLIENTANTIADDICTION_0010);
             }
         }
 
@@ -88,7 +89,7 @@ namespace MmorpgClient.Game
             int shown = Math.Max(1, (int)Math.Ceiling(remainingMs / 60_000.0));
             _minorReminderNext++;
             if (remainingMs <= 0) return;
-            Status($"未成年人今日游戏时间还剩约 {shown} 分钟，到点将自动下线");
+            Status(UiText.Format(UiTextIds.GAME_GAMECLIENTANTIADDICTION_0011,shown));
         }
     }
 }

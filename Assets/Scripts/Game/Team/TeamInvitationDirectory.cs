@@ -7,6 +7,7 @@ using MmorpgClient.Game.Battle;
 using MmorpgClient.Net;
 using MmorpgClient.Net.Generated;
 using MmorpgClient.World;
+using MmorpgClient.Localization;
 
 namespace MmorpgClient.Game.Team
 {
@@ -20,7 +21,7 @@ namespace MmorpgClient.Game.Team
     {
         public const int PageSize = 20;
         public const float RequestIntervalSeconds = 2.5f;
-        public const string RecoveryMessage = "名单请求状态尚未确认，请重新登录角色后再试。";
+        public static string RecoveryMessage => UiText.Get(UiTextIds.GAME_TEAM_0134);
         private readonly IBattleTransport _net;
         private readonly Func<object> _identity;
         private readonly Func<bool> _ready;
@@ -43,7 +44,7 @@ namespace MmorpgClient.Game.Team
         public bool HasMore => Source == TeamInvitationSource.Online && _nextCursor.Length > 0;
         public bool RequiresReconnect { get; private set; }
         public string Query { get; private set; } = "";
-        public string Status { get; private set; } = "请选择邀请来源。";
+        public string Status { get; private set; } = UiText.Get(UiTextIds.GAME_TEAM_0135);
         public event Action Changed;
 
         /// <summary>Pure data seam; callbacks run on the transport's Unity main thread.</summary>
@@ -91,7 +92,7 @@ namespace MmorpgClient.Game.Team
             _requestBusy = _queued = _appendQueued = IsLoading = false;
             Query = _nextCursor = "";
             _candidates.Clear(); _chatPlayers.Clear(); _profiles.Clear();
-            Publish(RequiresReconnect ? RecoveryMessage : "名单已清理，请刷新。");
+            Publish(RequiresReconnect ? RecoveryMessage : UiText.Get(UiTextIds.GAME_TEAM_0136));
         }
 
         private void OnDisconnected()
@@ -114,15 +115,15 @@ namespace MmorpgClient.Game.Team
             if (_disposed) return;
             ++_view; Source = source; Query = (query ?? "").Trim();
             _candidates.Clear(); _nextCursor = ""; _queued = _appendQueued = IsLoading = false;
-            if (!_ready()) { Publish("请进入角色后查看邀请名单。"); return; }
-            if (Query.Length > 64) { Publish("搜索内容最多 64 字。"); return; }
+            if (!_ready()) { Publish(UiText.Get(UiTextIds.GAME_TEAM_0137)); return; }
+            if (Query.Length > 64) { Publish(UiText.Get(UiTextIds.GAME_TEAM_0138)); return; }
             if (source == TeamInvitationSource.Nearby || source == TeamInvitationSource.Chat)
             {
                 ReadLocal(); return;
             }
             if (RequiresReconnect) { Publish(RecoveryMessage); return; }
             _queued = IsLoading = true;
-            Publish("正在读取" + SourceName(source) + "名单…");
+            Publish(UiText.Get(UiTextIds.GAME_TEAM_0139) + SourceName(source) + UiText.Get(UiTextIds.GAME_TEAM_0140));
             Drain();
         }
 
@@ -131,7 +132,7 @@ namespace MmorpgClient.Game.Team
             ObserveConnection();
             if (_disposed || !HasMore || IsLoading || !_ready() || RequiresReconnect) return;
             _queued = _appendQueued = IsLoading = true;
-            Publish("正在读取更多在线道友…");
+            Publish(UiText.Get(UiTextIds.GAME_TEAM_0141));
             Drain();
         }
 
@@ -150,12 +151,12 @@ namespace MmorpgClient.Game.Team
                     }
                 AddRows(rows, true);
                 Publish(_candidates.Count > 0
-                    ? (Source == TeamInvitationSource.Chat ? "最近聊过天的道友；发出邀请后会确认对方是否在线。" : "当前视野中的玩家，可刷新名单。")
+                    ? (Source == TeamInvitationSource.Chat ? UiText.Get(UiTextIds.GAME_TEAM_0142) : UiText.Get(UiTextIds.GAME_TEAM_0143))
                     : EmptyStatus());
             }
             catch
             {
-                _candidates.Clear(); Publish("暂未读取到" + SourceName(Source) + "名单，请刷新重试。");
+                _candidates.Clear(); Publish(UiText.Get(UiTextIds.GAME_TEAM_0144) + SourceName(Source) + UiText.Get(UiTextIds.GAME_TEAM_0145));
             }
         }
 
@@ -171,7 +172,7 @@ namespace MmorpgClient.Game.Team
                 Request(ClientPlayerFriendRpc.GetFriendListMessageId, new GetFriendListRequest(),
                     GetFriendListResponse.Parser, view, reply =>
                     {
-                        if (reply == null) { Fail("好友名单暂未返回，请刷新重试。"); return; }
+                        if (reply == null) { Fail(UiText.Get(UiTextIds.GAME_TEAM_0146)); return; }
                         if (!AcceptTip(reply.ErrorMessage)) return;
                         var rows = new List<TeamRole>();
                         foreach (var friend in reply.Friends)
@@ -190,7 +191,7 @@ namespace MmorpgClient.Game.Team
                             rows.Add(role);
                         }
                         AddRows(rows, true);
-                        Publish(_candidates.Count > 0 ? "已同步好友在线状态；离线好友暂不可邀请。" : EmptyStatus());
+                        Publish(_candidates.Count > 0 ? UiText.Get(UiTextIds.GAME_TEAM_0147) : EmptyStatus());
                     });
             }
             else if (Source == TeamInvitationSource.Online)
@@ -200,10 +201,10 @@ namespace MmorpgClient.Game.Team
                 Request(ClientPlayerFriendRpc.RecommendFriendsMessageId, request, RecommendFriendsResponse.Parser,
                     view, reply =>
                     {
-                        if (reply == null) { Fail("在线名单暂未返回，请刷新重试。"); return; }
+                        if (reply == null) { Fail(UiText.Get(UiTextIds.GAME_TEAM_0148)); return; }
                         if (!AcceptTip(reply.ErrorMessage)) return;
                         // Old servers ignore unknown protobuf fields and return ordinary random recommendations.
-                        if (!reply.OnlineDirectory) { Fail("当前服务尚未提供在线邀请名单，请更新服务后重试。"); return; }
+                        if (!reply.OnlineDirectory) { Fail(UiText.Get(UiTextIds.GAME_TEAM_0149)); return; }
                         var rows = new List<TeamRole>();
                         foreach (var entry in reply.Candidates)
                         {
@@ -220,12 +221,12 @@ namespace MmorpgClient.Game.Team
                         }
                         // Detect a broken cursor instead of presenting an endless load-more loop.
                         if (reply.NextCursor.Length > 0 && reply.NextCursor == cursor)
-                        { Fail("在线名单分页未前进，请刷新重试。"); return; }
+                        { Fail(UiText.Get(UiTextIds.GAME_TEAM_0150)); return; }
                         _nextCursor = reply.NextCursor;
                         AddRows(rows, false);
                         Publish(_candidates.Count > 0
-                            ? (HasMore ? "已读取同区在线道友，可继续加载。" : "同区在线名单已读取完毕。")
-                            : (HasMore ? "本页暂无匹配道友，请继续加载。" : EmptyStatus()));
+                            ? (HasMore ? UiText.Get(UiTextIds.GAME_TEAM_0151) : UiText.Get(UiTextIds.GAME_TEAM_0152))
+                            : (HasMore ? UiText.Get(UiTextIds.GAME_TEAM_0153) : EmptyStatus()));
                     });
             }
         }
@@ -250,7 +251,7 @@ namespace MmorpgClient.Game.Team
                 if (view == _view || RequiresReconnect && IsLoading)
                 {
                     IsLoading = false;
-                    Publish(RequiresReconnect ? RecoveryMessage : "服务器暂未接受名单请求，请稍后刷新重试。");
+                    Publish(RequiresReconnect ? RecoveryMessage : UiText.Get(UiTextIds.GAME_TEAM_0154));
                 }
                 Drain();
             });
@@ -272,7 +273,7 @@ namespace MmorpgClient.Game.Team
         private bool AcceptTip(TipInfoMessage tip)
         {
             if (tip == null || tip.Id == 0) return true;
-            Fail("名单服务未完成请求（" + tip.Id + "），请稍后刷新重试。"); return false;
+            Fail(UiText.Get(UiTextIds.GAME_TEAM_0155) + tip.Id + UiText.Get(UiTextIds.GAME_TEAM_0156)); return false;
         }
 
         private void Fail(string status) { _nextCursor = ""; Publish(status); }
@@ -312,12 +313,12 @@ namespace MmorpgClient.Game.Team
             (role.Name ?? "").IndexOf(query, StringComparison.OrdinalIgnoreCase) >= 0 ||
             role.PlayerId.ToString(CultureInfo.InvariantCulture).IndexOf(query, StringComparison.Ordinal) >= 0;
 
-        private string EmptyStatus() => Query.Length > 0 ? "未找到匹配的道友。" : Source == TeamInvitationSource.Chat
-            ? "暂无聊天玩家；请先打开聊天频道读取消息。" : Source == TeamInvitationSource.Nearby
-            ? "当前视野中没有其他玩家。" : Source == TeamInvitationSource.Friends ? "好友名单为空。" : "当前没有可邀请的在线道友。";
+        private string EmptyStatus() => Query.Length > 0 ? UiText.Get(UiTextIds.GAME_TEAM_0157) : Source == TeamInvitationSource.Chat
+            ? UiText.Get(UiTextIds.GAME_TEAM_0158) : Source == TeamInvitationSource.Nearby
+            ? UiText.Get(UiTextIds.GAME_TEAM_0159) : Source == TeamInvitationSource.Friends ? UiText.Get(UiTextIds.GAME_TEAM_0160) : UiText.Get(UiTextIds.GAME_TEAM_0161);
 
-        private static string SourceName(TeamInvitationSource source) => source == TeamInvitationSource.Friends ? "好友" :
-            source == TeamInvitationSource.Nearby ? "周围玩家" : source == TeamInvitationSource.Chat ? "聊天玩家" : "在线玩家";
+        private static string SourceName(TeamInvitationSource source) => source == TeamInvitationSource.Friends ? UiText.Get(UiTextIds.GAME_TEAM_0162) :
+            source == TeamInvitationSource.Nearby ? UiText.Get(UiTextIds.GAME_TEAM_0163) : source == TeamInvitationSource.Chat ? UiText.Get(UiTextIds.GAME_TEAM_0164) : UiText.Get(UiTextIds.GAME_TEAM_0165);
 
         private void Publish(string status) { Status = status ?? ""; Changed?.Invoke(); }
 

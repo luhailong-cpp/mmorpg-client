@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using MmorpgClient.Localization;
 
 namespace MmorpgClient.Game.TrialJournal
 {
@@ -61,7 +62,7 @@ namespace MmorpgClient.Game.TrialJournal
 
         public bool OnlineWriteEnabled { get; set; }
         public bool RedeemButtonEnabled { get; set; }
-        public string RedeemButtonText { get; set; } = "兑换所选法宝";
+        public string RedeemButtonText { get; set; } = UiText.Get(UiTextIds.GAME_TRIALJOURNAL_0077);
         public string VoucherHintText { get; set; } = "";
 
         public bool GrandmasterReached { get; set; }
@@ -99,24 +100,24 @@ namespace MmorpgClient.Game.TrialJournal
             if (!hasSnapshot)
             {
                 view.Phase = disconnected ? TrialJournalVisualPhase.Disconnected : TrialJournalVisualPhase.FirstLoad;
-                view.SeasonLabel = "五行试炼志";
-                view.RuleLabel = "规则同步中";
-                view.SyncPillText = disconnected ? "连接中断" : "首次同步中";
+                view.SeasonLabel = UiText.Get(UiTextIds.GAME_TRIALJOURNAL_0078);
+                view.RuleLabel = UiText.Get(UiTextIds.GAME_TRIALJOURNAL_0079);
+                view.SyncPillText = disconnected ? UiText.Get(UiTextIds.GAME_TRIALJOURNAL_0080) : UiText.Get(UiTextIds.GAME_TRIALJOURNAL_0081);
                 view.SyncPillTone = disconnected ? TrialJournalBannerTone.Error : TrialJournalBannerTone.Warn;
                 view.AlertText = disconnected
                     ? (string.IsNullOrEmpty(clientStatus) ? TrialJournalClient.RecoveryMessage : clientStatus)
                     : "";
                 view.AlertTone = disconnected ? TrialJournalBannerTone.Error : TrialJournalBannerTone.None;
                 view.FooterText = disconnected
-                    ? "连接中断，请恢复连接后重试。"
-                    : (string.IsNullOrEmpty(clientStatus) ? "正在读取试炼记录，请稍候。" : clientStatus);
-                view.VoucherHintText = "等待快照同步";
-                view.RedeemButtonText = "兑换所选法宝";
+                    ? UiText.Get(UiTextIds.GAME_TRIALJOURNAL_0082)
+                    : (string.IsNullOrEmpty(clientStatus) ? UiText.Get(UiTextIds.GAME_TRIALJOURNAL_0083) : clientStatus);
+                view.VoucherHintText = UiText.Get(UiTextIds.GAME_TRIALJOURNAL_0084);
+                view.RedeemButtonText = UiText.Get(UiTextIds.GAME_TRIALJOURNAL_0077);
                 view.RedeemButtonEnabled = false;
                 view.OnlineWriteEnabled = false;
-                view.GrandmasterTitle = "九天星阵，待君点亮";
-                view.GrandmasterDesc = "集齐十八枚永久道印，免费永久解锁「星阵宗师」专属形象。";
-                view.GrandmasterButtonText = "查看宗师里程碑";
+                view.GrandmasterTitle = UiText.Get(UiTextIds.GAME_TRIALJOURNAL_0085);
+                view.GrandmasterDesc = UiText.Get(UiTextIds.GAME_TRIALJOURNAL_0086);
+                view.GrandmasterButtonText = UiText.Get(UiTextIds.GAME_TRIALJOURNAL_0087);
                 view.GrandmasterButtonEnabled = false;
                 return view;
             }
@@ -134,7 +135,7 @@ namespace MmorpgClient.Game.TrialJournal
             bool anyLitOrRecorded = snapshot.TotalPermanentLitSeals > 0
                 || (seasonChapter != null && seasonChapter.LitSealCount > 0)
                 || HasAnyRecord(snapshot);
-            bool isBagFull = statusIsError && !string.IsNullOrEmpty(clientStatus) && clientStatus.Contains("背包");
+            bool isBagFull = statusIsError && !string.IsNullOrEmpty(clientStatus) && clientStatus.Contains(UiText.Get(UiTextIds.GAME_TRIALJOURNAL_0088));
             bool isRuleRevision = selectedEntry != null && selectedEntry.HasLegacyRecordOnly;
             bool isSeasonTab = activeTab == TrialJournalNavTab.Seasonal && seasonChapter != null;
 
@@ -143,17 +144,17 @@ namespace MmorpgClient.Game.TrialJournal
             view.GrandmasterRequiredSeals = gmReq;
             view.ActiveChapterLitSeals = activeChapter?.LitSealCount ?? (seasonChapter?.LitSealCount ?? 0u);
             view.ActiveChapterTotalSeals = activeChapter?.TotalSealCount ?? (seasonChapter?.TotalSealCount ?? 0u);
-            view.ActiveChapterLabel = activeChapter?.ChapterName ?? "本季试炼";
+            view.ActiveChapterLabel = activeChapter?.ChapterName ?? UiText.Get(UiTextIds.GAME_TRIALJOURNAL_0089);
             view.ClaimableMilestoneCount = TrialJournalModels.CountClaimableMilestones(snapshot);
             view.VoucherBalance = snapshot.VoucherBalance;
             view.BoundSandBalance = snapshot.BoundSandBalance;
 
             view.SeasonLabel = seasonChapter != null && !string.IsNullOrEmpty(seasonChapter.ChapterName)
                 ? $"{TrialJournalModels.SeasonDisplayName(seasonChapter.SeasonId)} · {seasonChapter.ChapterName}"
-                : "常驻试炼 · 道印篇";
+                : UiText.Get(UiTextIds.GAME_TRIALJOURNAL_0090);
             view.RuleLabel = selectedEntry != null && !string.IsNullOrEmpty(selectedEntry.RuleVersionName)
                 ? $"{selectedEntry.RuleVersionName} v{selectedEntry.RuleVersion}"
-                : "首测规则 v1";
+                : UiText.Get(UiTextIds.GAME_TRIALJOURNAL_0091);
 
             view.GrandmasterReached = grandmaster?.Reached ?? (snapshot.TotalPermanentLitSeals >= gmReq);
             view.GrandmasterClaimed = grandmaster?.Claimed ?? false;
@@ -164,75 +165,75 @@ namespace MmorpgClient.Game.TrialJournal
             if (disconnected)
             {
                 view.Phase = TrialJournalVisualPhase.Disconnected;
-                view.SyncPillText = "连接中断";
+                view.SyncPillText = UiText.Get(UiTextIds.GAME_TRIALJOURNAL_0080);
                 view.SyncPillTone = TrialJournalBannerTone.Error;
                 view.AlertText = string.IsNullOrEmpty(clientStatus)
-                    ? "连接中断，已保留上次同步内容；连接恢复后可重新请求。"
+                    ? UiText.Get(UiTextIds.GAME_TRIALJOURNAL_0092)
                     : clientStatus;
                 view.AlertTone = TrialJournalBannerTone.Error;
-                view.FooterText = "离线期间不推定领取或兑换成功。";
+                view.FooterText = UiText.Get(UiTextIds.GAME_TRIALJOURNAL_0093);
             }
             else if (isBagFull)
             {
                 view.Phase = TrialJournalVisualPhase.BagFullError;
-                view.SyncPillText = "待处理";
+                view.SyncPillText = UiText.Get(UiTextIds.GAME_TRIALJOURNAL_0094);
                 view.SyncPillTone = TrialJournalBannerTone.Error;
                 view.AlertText = clientStatus;
                 view.AlertTone = TrialJournalBannerTone.Error;
-                view.FooterText = "兑换以服务端成功回执为准，凭券仍保留。";
+                view.FooterText = UiText.Get(UiTextIds.GAME_TRIALJOURNAL_0095);
             }
             else if (snapshotPending)
             {
                 view.Phase = TrialJournalVisualPhase.Refreshing;
-                view.SyncPillText = "刷新中";
+                view.SyncPillText = UiText.Get(UiTextIds.GAME_TRIALJOURNAL_0096);
                 view.SyncPillTone = TrialJournalBannerTone.Warn;
-                view.AlertText = "正在刷新记录；上次同步的内容仍可查看，刷新完成后再更新。";
+                view.AlertText = UiText.Get(UiTextIds.GAME_TRIALJOURNAL_0097);
                 view.AlertTone = TrialJournalBannerTone.Info;
-                view.FooterText = "刷新期间保留上一份有效快照。";
+                view.FooterText = UiText.Get(UiTextIds.GAME_TRIALJOURNAL_0098);
             }
             else if (isRuleRevision)
             {
                 view.Phase = TrialJournalVisualPhase.RuleRevision;
-                view.SyncPillText = "已同步";
+                view.SyncPillText = UiText.Get(UiTextIds.GAME_TRIALJOURNAL_0099);
                 view.SyncPillTone = TrialJournalBannerTone.Info;
-                view.AlertText = "规则已更新：旧版记录留档，新版试炼按新规则计数，已点亮战法印永久保留。";
+                view.AlertText = UiText.Get(UiTextIds.GAME_TRIALJOURNAL_0100);
                 view.AlertTone = TrialJournalBannerTone.Info;
                 view.FooterText = TrialJournalModels.LegacyRecordOnlyHint;
             }
             else if (isSeasonTab)
             {
                 view.Phase = TrialJournalVisualPhase.SeasonalIsolated;
-                view.SyncPillText = "已同步";
+                view.SyncPillText = UiText.Get(UiTextIds.GAME_TRIALJOURNAL_0099);
                 view.SyncPillTone = TrialJournalBannerTone.Info;
                 uint totalPerm = snapshot.TotalPermanentSeals > 0u ? snapshot.TotalPermanentSeals : 27u;
-                view.AlertText = $"卷三季游按赛季独立归档，错过整季不影响永久卷 {totalPerm} 印与「星阵宗师」解锁。";
+                view.AlertText = UiText.Format(UiTextIds.GAME_TRIALJOURNAL_0101,totalPerm);
                 view.AlertTone = TrialJournalBannerTone.Info;
-                view.FooterText = "每季独立展示赛季道印与纪念奖励。";
+                view.FooterText = UiText.Get(UiTextIds.GAME_TRIALJOURNAL_0102);
             }
             else if (view.GrandmasterReached)
             {
                 view.Phase = TrialJournalVisualPhase.GrandmasterReached;
-                view.SyncPillText = "已同步";
+                view.SyncPillText = UiText.Get(UiTextIds.GAME_TRIALJOURNAL_0099);
                 view.SyncPillTone = TrialJournalBannerTone.Info;
                 view.AlertText = statusIsError ? clientStatus : "";
                 view.AlertTone = statusIsError ? TrialJournalBannerTone.Error : TrialJournalBannerTone.None;
                 view.FooterText = view.GrandmasterClaimed
-                    ? "已永久解锁「星阵宗师」零战力专属形象，可在易容衣柜随时切换。"
-                    : "十八印俱明；宗师里程碑 M901 已达到领取条件。";
+                    ? UiText.Get(UiTextIds.GAME_TRIALJOURNAL_0103)
+                    : UiText.Get(UiTextIds.GAME_TRIALJOURNAL_0104);
             }
             else if (!anyLitOrRecorded)
             {
                 view.Phase = TrialJournalVisualPhase.Empty;
-                view.SyncPillText = "已同步";
+                view.SyncPillText = UiText.Get(UiTextIds.GAME_TRIALJOURNAL_0099);
                 view.SyncPillTone = TrialJournalBannerTone.Info;
                 view.AlertText = statusIsError ? clientStatus : "";
                 view.AlertTone = statusIsError ? TrialJournalBannerTone.Error : TrialJournalBannerTone.None;
-                view.FooterText = "尚无试炼记录。完成首次挑战后，战法印与复盘快照会出现在这里。";
+                view.FooterText = UiText.Get(UiTextIds.GAME_TRIALJOURNAL_0105);
             }
             else
             {
                 view.Phase = TrialJournalVisualPhase.InProgress;
-                view.SyncPillText = actionPending ? "处理中" : "已同步";
+                view.SyncPillText = actionPending ? UiText.Get(UiTextIds.GAME_TRIALJOURNAL_0106) : UiText.Get(UiTextIds.GAME_TRIALJOURNAL_0099);
                 view.SyncPillTone = actionPending ? TrialJournalBannerTone.Warn : TrialJournalBannerTone.Info;
                 view.AlertText = !string.IsNullOrEmpty(clientStatus) && statusIsError ? clientStatus : "";
                 view.AlertTone = !string.IsNullOrEmpty(clientStatus) && statusIsError
@@ -240,7 +241,7 @@ namespace MmorpgClient.Game.TrialJournal
                     : TrialJournalBannerTone.None;
                 view.FooterText = !string.IsNullOrEmpty(clientStatus)
                     ? clientStatus
-                    : "提示：挑战成功后，战法印、复盘配装与里程碑会在结算后自动更新。";
+                    : UiText.Get(UiTextIds.GAME_TRIALJOURNAL_0107);
             }
 
             // 拓印券状态
@@ -248,51 +249,51 @@ namespace MmorpgClient.Game.TrialJournal
             view.RedeemButtonEnabled = canRedeem;
             if (disconnected)
             {
-                view.VoucherHintText = "离线不可兑换 · 保留上次快照";
-                view.RedeemButtonText = "连接恢复后兑换";
+                view.VoucherHintText = UiText.Get(UiTextIds.GAME_TRIALJOURNAL_0108);
+                view.RedeemButtonText = UiText.Get(UiTextIds.GAME_TRIALJOURNAL_0109);
             }
             else if (isBagFull)
             {
-                view.VoucherHintText = $"兑换失败 · 仍持有 {snapshot.VoucherBalance} 张凭券";
-                view.RedeemButtonText = "整理背包后重试";
+                view.VoucherHintText = UiText.Format(UiTextIds.GAME_TRIALJOURNAL_0110,snapshot.VoucherBalance);
+                view.RedeemButtonText = UiText.Get(UiTextIds.GAME_TRIALJOURNAL_0111);
             }
             else if (snapshot.VoucherBalance == 0)
             {
-                view.VoucherHintText = "尚未持有拓印 · 在卷一/卷二里程碑获取";
-                view.RedeemButtonText = "暂无可用凭券";
+                view.VoucherHintText = UiText.Get(UiTextIds.GAME_TRIALJOURNAL_0112);
+                view.RedeemButtonText = UiText.Get(UiTextIds.GAME_TRIALJOURNAL_0113);
             }
             else
             {
-                view.VoucherHintText = $"可兑换 {snapshot.VoucherBalance} 次 · 八件任选其一（仅自用）";
-                view.RedeemButtonText = "兑换所选法宝";
+                view.VoucherHintText = UiText.Format(UiTextIds.GAME_TRIALJOURNAL_0114,snapshot.VoucherBalance);
+                view.RedeemButtonText = UiText.Get(UiTextIds.GAME_TRIALJOURNAL_0077);
             }
 
             // 右侧 M901「星阵宗师」卡状态
             if (view.GrandmasterClaimed)
             {
-                view.GrandmasterTitle = "已入藏 · 星阵宗师";
-                view.GrandmasterDesc = "零战力专属形象已永久入藏易容衣柜，可随时免费切换或重读宗师跋文。";
-                view.GrandmasterButtonText = "阅读宗师跋文";
+                view.GrandmasterTitle = UiText.Get(UiTextIds.GAME_TRIALJOURNAL_0115);
+                view.GrandmasterDesc = UiText.Get(UiTextIds.GAME_TRIALJOURNAL_0116);
+                view.GrandmasterButtonText = UiText.Get(UiTextIds.GAME_TRIALJOURNAL_0117);
                 view.GrandmasterButtonEnabled = true;
             }
             else if (view.GrandmasterClaimable)
             {
-                view.GrandmasterTitle = "十八印俱明 · 星阵宗师";
-                view.GrandmasterDesc = "十八枚永久道印已经集齐；点击免费领取「星阵宗师」专属形象。";
-                view.GrandmasterButtonText = "领取宗师里程碑";
+                view.GrandmasterTitle = UiText.Get(UiTextIds.GAME_TRIALJOURNAL_0118);
+                view.GrandmasterDesc = UiText.Get(UiTextIds.GAME_TRIALJOURNAL_0119);
+                view.GrandmasterButtonText = UiText.Get(UiTextIds.GAME_TRIALJOURNAL_0120);
                 view.GrandmasterButtonEnabled = view.OnlineWriteEnabled;
             }
             else
             {
                 uint missing = gmReq > snapshot.TotalPermanentLitSeals ? gmReq - snapshot.TotalPermanentLitSeals : 0u;
                 uint tolerance = snapshot.TotalPermanentSeals > gmReq ? snapshot.TotalPermanentSeals - gmReq : 0u;
-                view.GrandmasterTitle = "九天星阵，待君点亮";
+                view.GrandmasterTitle = UiText.Get(UiTextIds.GAME_TRIALJOURNAL_0085);
                 view.GrandmasterDesc = missing == 0
-                    ? $"已达 {gmReq} 枚永久道印，请先完成前置同步后领取。"
+                    ? UiText.Format(UiTextIds.GAME_TRIALJOURNAL_0121,gmReq)
                     : tolerance > 0
-                        ? $"再点亮 {missing} 枚永久道印（总永久 {snapshot.TotalPermanentLitSeals}/{snapshot.TotalPermanentSeals}，留 {tolerance} 印容错），免费解锁专属形象。"
-                        : $"再点亮 {missing} 枚永久道印（总永久 {snapshot.TotalPermanentLitSeals}/{snapshot.TotalPermanentSeals}），免费解锁专属形象。";
-                view.GrandmasterButtonText = "查看全部里程碑";
+                        ? UiText.Format(UiTextIds.GAME_TRIALJOURNAL_0122,missing,snapshot.TotalPermanentLitSeals,snapshot.TotalPermanentSeals,tolerance)
+                        : UiText.Format(UiTextIds.GAME_TRIALJOURNAL_0123,missing,snapshot.TotalPermanentLitSeals,snapshot.TotalPermanentSeals);
+                view.GrandmasterButtonText = UiText.Get(UiTextIds.GAME_TRIALJOURNAL_0124);
                 view.GrandmasterButtonEnabled = !disconnected;
             }
 

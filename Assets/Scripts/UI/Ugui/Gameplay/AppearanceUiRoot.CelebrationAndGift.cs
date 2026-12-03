@@ -5,6 +5,7 @@ using MmorpgClient.Game.RewardedAd;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+using MmorpgClient.Localization;
 
 namespace MmorpgClient.UI.Ugui.Gameplay
 {
@@ -52,16 +53,16 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             _cityCelebrationPropIcon.raycastTarget = false;
 
             _cityCelebrationTitle = QdaoUguiFactory.CreateText("CityCelebrationTitle", _cityCelebrationHud,
-                110f, 14f, 520f, 36f, "全城同乐", 24f, AppearanceUiArt.WarmCream, TextAlignmentOptions.MidlineLeft);
+                110f, 14f, 520f, 36f, UiText.Get(UiTextIds.UI_GAMEPLAY_0048), 24f, AppearanceUiArt.WarmCream, TextAlignmentOptions.MidlineLeft);
             _cityCelebrationTitle.richText = false;
             _cityCelebrationTitle.fontStyle = FontStyles.Bold;
 
             _cityCelebrationSub = QdaoUguiFactory.CreateText("CityCelebrationSub", _cityCelebrationHud,
-                110f, 54f, 520f, 34f, "点击领取绑定银两红包（本周上限 3000）", 19f, AppearanceUiArt.WarmCream, TextAlignmentOptions.MidlineLeft);
+                110f, 54f, 520f, 34f, UiText.Get(UiTextIds.UI_GAMEPLAY_0049), 19f, AppearanceUiArt.WarmCream, TextAlignmentOptions.MidlineLeft);
             _cityCelebrationSub.richText = false;
 
             _cityCelebrationClaimBtn = AppearanceUiArt.ActionButton(_cityCelebrationHud, "CityCelebrationClaimBtn",
-                "领同乐绑银", 648f, 20f, 212f, 64f, HandleClaimCityCelebrationClicked, primary: true, fontSize: 22f);
+                UiText.Get(UiTextIds.UI_GAMEPLAY_0050), 648f, 20f, 212f, 64f, HandleClaimCityCelebrationClicked, primary: true, fontSize: 22f);
             _cityCelebrationClaimLabel = _cityCelebrationClaimBtn.GetComponentInChildren<TMP_Text>(true);
             _cityCelebrationHud.gameObject.SetActive(false);
         }
@@ -70,7 +71,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
         {
             // 1) 人物详情页「赠予好友」图标按钮（受 M-8 GiftingEnabled 门控）
             _charGiftBtn = AppearanceUiArt.ActionButton(mainRoot, "AppearanceCharGiftBtn",
-                "赠礼", 1978f, 594f, 114f, 56f, HandleGiftSelectedCharacterClicked, primary: false, fontSize: 20f);
+                UiText.Get(UiTextIds.UI_GAMEPLAY_0051), 1978f, 594f, 114f, 56f, HandleGiftSelectedCharacterClicked, primary: false, fontSize: 20f);
             AttachGiftIcon(_charGiftBtn);
 
             // 2) 排面页签底部「全城同乐」快捷施放条（天墉灵灯 3418 / 庆功烟花 3419 / 仙茶同乐席 3420）与「赠予好友」按钮
@@ -79,18 +80,18 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                 _showcaseCelebrationCastBar = QdaoUguiFactory.CreateRect("ShowcaseCelebrationCastBar", _cosmeticsRoot,
                     64f, 804f, 1210f, 68f);
                 var castTitle = QdaoUguiFactory.CreateText("CastTitle", _showcaseCelebrationCastBar,
-                    0f, 12f, 200f, 44f, "主城全城同乐：", 22f, AppearanceUiArt.DeepJade, TextAlignmentOptions.MidlineLeft);
+                    0f, 12f, 200f, 44f, UiText.Get(UiTextIds.UI_GAMEPLAY_0052), 22f, AppearanceUiArt.DeepJade, TextAlignmentOptions.MidlineLeft);
                 castTitle.fontStyle = FontStyles.Bold;
                 castTitle.richText = false;
-                BuildCelebrationCastButton(_showcaseCelebrationCastBar, "CastLanternBtn", 204f, 3418u, "放天墉灵灯");
-                BuildCelebrationCastButton(_showcaseCelebrationCastBar, "CastFireworkBtn", 520f, 3419u, "燃庆功烟花");
-                BuildCelebrationCastButton(_showcaseCelebrationCastBar, "CastTeaTableBtn", 836f, 3420u, "摆仙茶同乐席");
+                BuildCelebrationCastButton(_showcaseCelebrationCastBar, "CastLanternBtn", 204f, 3418u, UiText.Get(UiTextIds.UI_GAMEPLAY_0053));
+                BuildCelebrationCastButton(_showcaseCelebrationCastBar, "CastFireworkBtn", 520f, 3419u, UiText.Get(UiTextIds.UI_GAMEPLAY_0054));
+                BuildCelebrationCastButton(_showcaseCelebrationCastBar, "CastTeaTableBtn", 836f, 3420u, UiText.Get(UiTextIds.UI_GAMEPLAY_0055));
                 _showcaseCelebrationCastBar.gameObject.SetActive(false);
 
                 if (_cosmeticDetailPanel != null)
                 {
                     _cosmeticGiftBtn = AppearanceUiArt.ActionButton(_cosmeticDetailPanel, "CosmeticGiftBtn",
-                        "赠好友", 548f, 10f, 152f, 52f, HandleGiftSelectedCosmeticClicked, primary: false, fontSize: 20f);
+                        UiText.Get(UiTextIds.UI_GAMEPLAY_0056), 548f, 10f, 152f, 52f, HandleGiftSelectedCosmeticClicked, primary: false, fontSize: 20f);
                     AttachGiftIcon(_cosmeticGiftBtn);
                 }
             }
@@ -99,7 +100,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             var overlayRoot = CreateOverlayBackdrop(fittedRoot, "AppearanceCosmeticGiftOverlay");
             var card = AppearanceUiArt.Frame(overlayRoot, "GiftModalFrame", 590f, 220f, 980f, 560f);
             _giftTitleText = QdaoUguiFactory.CreateText("GiftTitle", card.transform,
-                40f, 30f, 900f, 48f, "赠予好友", 34f, AppearanceUiArt.DeepJade, TextAlignmentOptions.Center);
+                40f, 30f, 900f, 48f, UiText.Get(UiTextIds.UI_GAMEPLAY_0057), 34f, AppearanceUiArt.DeepJade, TextAlignmentOptions.Center);
             _giftTitleText.fontStyle = FontStyles.Bold;
             _giftTitleText.richText = false;
 
@@ -109,20 +110,20 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             _giftDetailText.textWrappingMode = TextWrappingModes.Normal;
 
             var idCaption = QdaoUguiFactory.CreateText("GiftTargetCaption", card.transform,
-                56f, 236f, 240f, 44f, "受赠好友编号：", 24f, AppearanceUiArt.DeepJade, TextAlignmentOptions.MidlineLeft);
+                56f, 236f, 240f, 44f, UiText.Get(UiTextIds.UI_GAMEPLAY_0058), 24f, AppearanceUiArt.DeepJade, TextAlignmentOptions.MidlineLeft);
             idCaption.richText = false;
 
             _giftTargetInput = QdaoUguiFactory.CreateInputField("GiftTargetPlayerIdInput", card.transform,
-                300f, 232f, 624f, 54f, "请输入满 7 天好友的角色 ID（数字）", 24, null);
+                300f, 232f, 624f, 54f, UiText.Get(UiTextIds.UI_GAMEPLAY_0059), 24, null);
 
             _giftStatusText = QdaoUguiFactory.CreateText("GiftStatus", card.transform,
                 56f, 304f, 868f, 92f, "", 20f, AppearanceUiArt.MutedInk, TextAlignmentOptions.TopLeft);
             _giftStatusText.richText = false;
             _giftStatusText.textWrappingMode = TextWrappingModes.Normal;
 
-            AppearanceUiArt.ActionButton(card.transform, "GiftCancelBtn", "取消",
+            AppearanceUiArt.ActionButton(card.transform, "GiftCancelBtn", UiText.Get(UiTextIds.COMMON_CANCEL),
                 210f, 438f, 240f, 74f, CloseCosmeticGiftModal, primary: false, fontSize: 26f);
-            _giftConfirmBtn = AppearanceUiArt.ActionButton(card.transform, "GiftConfirmBtn", "确认赠礼",
+            _giftConfirmBtn = AppearanceUiArt.ActionButton(card.transform, "GiftConfirmBtn", UiText.Get(UiTextIds.UI_GAMEPLAY_0060),
                 520f, 438f, 260f, 74f, HandleConfirmCosmeticGiftClicked, primary: true, fontSize: 26f);
 
             _giftOverlay = overlayRoot.gameObject;
@@ -166,26 +167,26 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             _shownCelebrationId = active.CelebrationId;
             if (_cityCelebrationPropIcon != null)
                 _cityCelebrationPropIcon.sprite = AppearanceUiArt.LoadCelebrationWorldProp(active.ItemConfigId);
-            string caster = string.IsNullOrWhiteSpace(active.CasterName) ? $"道友{active.CasterPlayerId}" : active.CasterName;
+            string caster = string.IsNullOrWhiteSpace(active.CasterName) ? UiText.Format(UiTextIds.UI_BATTLE_0228,active.CasterPlayerId) : active.CasterName;
             string itemLabel = active.ItemConfigId switch
             {
-                3418u => "天墉灵灯",
-                3419u => "庆功烟花",
-                3420u => "仙茶同乐席",
-                _ => "全城同乐",
+                3418u => UiText.Get(UiTextIds.GAME_SPIRITSHOP_0046),
+                3419u => UiText.Get(UiTextIds.GAME_SPIRITSHOP_0047),
+                3420u => UiText.Get(UiTextIds.GAME_SPIRITSHOP_0048),
+                _ => UiText.Get(UiTextIds.UI_GAMEPLAY_0048),
             };
-            _cityCelebrationTitle.text = $"{caster} 在城中施放「{itemLabel}」";
+            _cityCelebrationTitle.text = UiText.Format(UiTextIds.UI_GAMEPLAY_0061,caster,itemLabel);
             uint weeklyClaimed = _client?.Info?.CelebrationBindGoldClaimed ?? 0u;
             uint weeklyCap = _client?.Info?.CelebrationBindGoldWeeklyCap ?? 3000u;
             if (weeklyCap == 0u) weeklyCap = 3000u;
             _cityCelebrationSub.text = active.ClaimedByMe
-                ? $"已领取本场绑定银两（本周 {weeklyClaimed}/{weeklyCap}）"
-                : $"单场可领 {active.BindGoldReward} 绑定银两（本周 {weeklyClaimed}/{weeklyCap}）";
+                ? UiText.Format(UiTextIds.UI_GAMEPLAY_0062,weeklyClaimed,weeklyCap)
+                : UiText.Format(UiTextIds.UI_GAMEPLAY_0063,active.BindGoldReward,weeklyClaimed,weeklyCap);
             if (_cityCelebrationClaimBtn != null)
             {
                 _cityCelebrationClaimBtn.interactable = !active.ClaimedByMe && !(_client?.ActionPending ?? false);
                 if (_cityCelebrationClaimLabel != null)
-                    _cityCelebrationClaimLabel.text = active.ClaimedByMe ? "本场已领" : "领同乐绑银";
+                    _cityCelebrationClaimLabel.text = active.ClaimedByMe ? UiText.Get(UiTextIds.UI_GAMEPLAY_0064) : UiText.Get(UiTextIds.UI_GAMEPLAY_0050);
             }
             _cityCelebrationHud.gameObject.SetActive(true);
         }
@@ -234,11 +235,11 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             _giftTargetIdU32 = targetIdU32;
             _giftTargetIdStr = targetIdStr ?? string.Empty;
             _giftExpectedPriceDiamond = expectedPriceDiamond;
-            _giftTitleText.text = $"赠予好友 · {displayName}";
+            _giftTitleText.text = UiText.Format(UiTextIds.UI_GAMEPLAY_0065,displayName);
             _giftDetailText.text =
-                $"消耗真实充值灵石：{expectedPriceDiamond.ToString(CultureInfo.InvariantCulture)} 灵石（绝不混扣绑定灵石）\n" +
-                "规则：仅可赠予互加好友满 7 天且双向未拉黑的道友；每周送出上限 5 笔；\n" +
-                "受赠方将获得绑定永久外观或手记典藏轨，若好友已拥有将自动原路退回灵石。";
+                UiText.Format(UiTextIds.UI_GAMEPLAY_0066,expectedPriceDiamond.ToString(CultureInfo.InvariantCulture)) +
+                UiText.Get(UiTextIds.UI_GAMEPLAY_0067) +
+                UiText.Get(UiTextIds.UI_GAMEPLAY_0068);
             _giftStatusText.text = string.Empty;
             if (_giftTargetInput != null) _giftTargetInput.text = string.Empty;
             _giftOverlay.SetActive(true);
@@ -291,7 +292,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             string raw = _giftTargetInput != null ? _giftTargetInput.text.Trim() : string.Empty;
             if (!ulong.TryParse(raw, NumberStyles.None, CultureInfo.InvariantCulture, out ulong targetPlayerId) || targetPlayerId == 0ul)
             {
-                if (_giftStatusText != null) _giftStatusText.text = "请输入有效的好友角色 ID（正整数）。";
+                if (_giftStatusText != null) _giftStatusText.text = UiText.Get(UiTextIds.UI_GAMEPLAY_0069);
                 return;
             }
             if (_client == null) return;

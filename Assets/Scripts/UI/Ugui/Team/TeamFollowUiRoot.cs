@@ -6,6 +6,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
+using MmorpgClient.Localization;
 
 namespace MmorpgClient.UI.Ugui.Team
 {
@@ -35,9 +36,9 @@ namespace MmorpgClient.UI.Ugui.Team
         public const float ToggleX = TeamUiRoot.EntryX + BattleUiStyle.HudEntryWidth + 16;
         public const float ToggleY = TeamUiRoot.EntryY;
         public const float ToggleWidth = 210;
-        public const string LabelAway = "暂离";
-        public const string LabelRejoin = "归队";
-        public const string InputHint = "正在跟随队长，点「暂离」后可以自己走。";
+        public static string LabelAway => UiText.Get(UiTextIds.UI_TEAM_0001);
+        public static string LabelRejoin => UiText.Get(UiTextIds.UI_TEAM_0002);
+        public static string InputHint => UiText.Get(UiTextIds.UI_TEAM_0003);
         public const string RecallBannerName = "TeamFollowRecallBanner";
         public const string RecallAcceptName = "TeamFollowRecallAccept";
         public const float RecallBannerDurationSeconds = 12f;
@@ -181,12 +182,12 @@ namespace MmorpgClient.UI.Ugui.Team
             GameplayUiArt.ApplyOptionalAfkTeamSprite(bg, "team_recall_banner_bg");
             _recallBannerText = QdaoUguiFactory.CreateText("RecallText", rect,
                 hasCustomBanner ? 32f : 22f, 16f, hasCustomBanner ? 348f : 360f, 52f,
-                "队长发起了集合召集，是否立即归队？", 22f,
+                UiText.Get(UiTextIds.UI_TEAM_0004), 22f,
                 hasCustomBanner ? GameplayUiArt.Ink : QdaoUguiTheme.Cream, TextAlignmentOptions.MidlineLeft);
-            var accept = GameplayUiArt.Button(rect, "立即归队", 394f, 16f, 140f, 52f, AcceptLeaderRecall, true, fontSize: 22);
+            var accept = GameplayUiArt.Button(rect, UiText.Get(UiTextIds.UI_TEAM_0005), 394f, 16f, 140f, 52f, AcceptLeaderRecall, true, fontSize: 22);
             accept.name = RecallAcceptName;
             GameplayUiArt.ApplyOptionalAfkTeamSprite(accept.image, "team_recall_btn_accept");
-            var dismiss = GameplayUiArt.Button(rect, "稍后", 546f, 16f, 94f, 52f, DismissLeaderRecall, false, fontSize: 22);
+            var dismiss = GameplayUiArt.Button(rect, UiText.Get(UiTextIds.UI_TEAM_0006), 546f, 16f, 94f, 52f, DismissLeaderRecall, false, fontSize: 22);
             dismiss.name = "TeamFollowRecallDismiss";
             GameplayUiArt.ApplyOptionalAfkTeamSprite(dismiss.image, "team_recall_btn_dismiss");
             _recallBanner = rect.gameObject;
@@ -215,12 +216,12 @@ namespace MmorpgClient.UI.Ugui.Team
             if (!_available) return;
             if (_follow.Status == TeamFollowStatus.Following)
             {
-                BattleUiRoot.Instance?.ShowToast("队长发起了集合召集");
+                BattleUiRoot.Instance?.ShowToast(UiText.Get(UiTextIds.UI_TEAM_0007));
                 return;
             }
             if (_recallBanner == null) return;
             if (_recallBannerText != null)
-                _recallBannerText.text = "队长发起了集合召集，是否立即归队？";
+                _recallBannerText.text = UiText.Get(UiTextIds.UI_TEAM_0004);
             _recallBannerExpiresAt = Time.realtimeSinceStartup + RecallBannerDurationSeconds;
             _recallBanner.SetActive(true);
         }
@@ -230,7 +231,7 @@ namespace MmorpgClient.UI.Ugui.Team
             DismissLeaderRecall();
             if (!_available) return;
             _follow.SetAway(false);
-            BattleUiRoot.Instance?.ShowToast("已请求归队跟随队长");
+            BattleUiRoot.Instance?.ShowToast(UiText.Get(UiTextIds.UI_TEAM_0008));
         }
 
         private void DismissLeaderRecall()
@@ -269,9 +270,9 @@ namespace MmorpgClient.UI.Ugui.Team
         {
             if (BattleUiRoot.Instance?.IsBattleLayerVisible ?? false) return;
             if (!prev.IsSilenced && next.IsSilenced)
-                BattleUiRoot.Instance?.ShowToast("已进入受控/沉默状态，行动与技能受限", true);
+                BattleUiRoot.Instance?.ShowToast(UiText.Get(UiTextIds.UI_TEAM_0009), true);
             else if (prev.IsSilenced && !next.IsSilenced)
-                BattleUiRoot.Instance?.ShowToast("受控/沉默状态已解除");
+                BattleUiRoot.Instance?.ShowToast(UiText.Get(UiTextIds.UI_TEAM_0010));
         }
 
         private void RefreshStateBadge(MmorpgClient.Game.GameClient game)
@@ -284,9 +285,9 @@ namespace MmorpgClient.UI.Ugui.Team
             _shownStateBadgeMode = mode;
             string text = mode switch
             {
-                ProtagonistPresentationMode.Controlled => "状态：沉默受控",
-                ProtagonistPresentationMode.Mounted => "状态：骑乘中",
-                ProtagonistPresentationMode.TeamFollow => "状态：组队跟随",
+                ProtagonistPresentationMode.Controlled => UiText.Get(UiTextIds.UI_TEAM_0011),
+                ProtagonistPresentationMode.Mounted => UiText.Get(UiTextIds.UI_TEAM_0012),
+                ProtagonistPresentationMode.TeamFollow => UiText.Get(UiTextIds.UI_TEAM_0013),
                 _ => string.Empty,
             };
             bool visible = !string.IsNullOrEmpty(text);

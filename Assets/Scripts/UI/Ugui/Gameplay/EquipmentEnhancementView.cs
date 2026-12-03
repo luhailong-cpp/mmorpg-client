@@ -4,6 +4,7 @@ using System.Linq;
 using MmorpgClient.Game.PlayerFeatures;
 using UnityEngine;
 using UnityEngine.UI;
+using MmorpgClient.Localization;
 
 namespace MmorpgClient.UI.Ugui.Gameplay
 {
@@ -38,11 +39,11 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             bool willBindOnEnhance = selected != null && view.HasNextLevel && selected.EnhanceNext?.WillBindOnEnhance == true;
             bool pityGuaranteed = selected != null && view.Stage == EquipForgeStage.Ready
                 && view.HasNextLevel && selected.EnhanceNext?.PityGuaranteedNext == true;
-            EquipmentUiArt.Button(parent, "EnhancementRefresh", "刷新", 150, 1350, 420,
+            EquipmentUiArt.Button(parent, "EnhancementRefresh", UiText.Get(UiTextIds.UI_BATTLE_0456), 150, 1350, 420,
                 () => forge?.Refresh(), enabled: forge != null && view.RefreshButton.Enabled);
             string commitLabel = willBindOnEnhance
-                ? "强化（混用绑定石）"
-                : (pityGuaranteed ? view.EnhanceButton.Label + "（必成）" : view.EnhanceButton.Label);
+                ? UiText.Get(UiTextIds.UI_GAMEPLAY_0410)
+                : (pityGuaranteed ? view.EnhanceButton.Label + UiText.Get(UiTextIds.UI_GAMEPLAY_0411) : view.EnhanceButton.Label);
             var commitBtn = EquipmentUiArt.Button(parent, "EnhancementCommit", commitLabel, 3216, 1350, 600,
                 () =>
                 {
@@ -94,7 +95,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
         private static void RenderCandidates(UnityEngine.Transform parent, PlayerFeaturesClient client, List<BagItemInfo> candidates,
             ulong selectedId, Action<ulong> selectItem)
         {
-            var heading = EquipmentUiArt.Label(parent, "EnhancementInventoryTitle", "选择装备 · 全部", 40, 28, 1040, 72, 48);
+            var heading = EquipmentUiArt.Label(parent, "EnhancementInventoryTitle", UiText.Get(UiTextIds.UI_GAMEPLAY_0412), 40, 28, 1040, 72, 48);
             var kinds = candidates.Select(item => item.EquipKind).Distinct().ToList();
             var filters = new List<uint?> { null };
             filters.AddRange(kinds.Select(kind => (uint?)kind));
@@ -123,14 +124,14 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                 string name = EquipDisplay.NameWithEnhance(EquipDisplay.ItemNameOr(item.Name, item.ConfigId), item.EnhanceLevel);
                 EquipmentUiArt.Button(row, "EnhancementChoose_" + item.ItemId, name, 148, 0, tbBadge != null ? 816 : 892,
                     () => selectItem?.Invoke(item.ItemId), primary: item.ItemId == selectedId, enabled: selectItem != null);
-                string location = worn.Contains(item.ItemId) ? "已穿戴" : "行囊中";
-                string tradeTag = item.Bound ? "绑定 B" : "可交易 T";
+                string location = worn.Contains(item.ItemId) ? UiText.Get(UiTextIds.UI_GAMEPLAY_0337) : UiText.Get(UiTextIds.UI_GAMEPLAY_0338);
+                string tradeTag = item.Bound ? UiText.Get(UiTextIds.UI_GAMEPLAY_0413) : UiText.Get(UiTextIds.UI_GAMEPLAY_0414);
                 EquipmentUiArt.Label(row, "EnhancementItemLocation", location + " · " + KindName(client, item.EquipKind) + " · " + tradeTag,
                     162, 140, 862, 30, 28);
             }
 
-            string emptyText = client == null ? "进入角色后查看可强化装备" :
-                client.CharacterBag == null || client.Equipment == null ? "行囊与装备栏尚未同步" : "暂无可强化装备";
+            string emptyText = client == null ? UiText.Get(UiTextIds.UI_GAMEPLAY_0415) :
+                client.CharacterBag == null || client.Equipment == null ? UiText.Get(UiTextIds.UI_GAMEPLAY_0416) : UiText.Get(UiTextIds.UI_GAMEPLAY_0417);
             EquipmentUiArt.Label(content, "EnhancementInventoryEmpty", candidates.Count == 0 ? emptyText : string.Empty,
                 40, 52, 960, 160, 44, true);
 
@@ -146,14 +147,14 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                 }
                 content.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical, Math.Max(listHeight, visible * ListRowHeight));
                 content.anchoredPosition = Vector2.zero;
-                heading.text = "选择装备 · " + (kind.HasValue ? KindName(client, kind.Value) : "全部");
+                heading.text = UiText.Get(UiTextIds.UI_GAMEPLAY_0418) + (kind.HasValue ? KindName(client, kind.Value) : UiText.Get(UiTextIds.UI_BATTLE_0091));
                 for (int i = 0; i < buttons.Count; ++i) buttons[i].interactable = i != index;
             }
 
             for (int i = 0; i < filters.Count; ++i)
             {
                 int index = i;
-                string name = filters[i].HasValue ? KindName(client, filters[i].Value) : "全部";
+                string name = filters[i].HasValue ? KindName(client, filters[i].Value) : UiText.Get(UiTextIds.UI_BATTLE_0091);
                 buttons.Add(EquipmentUiArt.Button(parent, "EnhancementFilter_" + i, name, 15 + i % 3 * 367,
                     110 + i / 3 * 154, 355, () => Filter(index)));
             }
@@ -166,7 +167,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
         {
             if (item == null)
             {
-                EquipmentUiArt.Label(parent, "EnhancementSelectedEmpty", "从左侧选择一件装备\n查看当前属性与强化预览", 100, 360, 860, 220, 52, true);
+                EquipmentUiArt.Label(parent, "EnhancementSelectedEmpty", UiText.Get(UiTextIds.UI_GAMEPLAY_0419), 100, 360, 860, 220, 52, true);
                 return;
             }
             bool canUpgradeTier = EquipmentScreenModel.CanUpgradeTier(item) && onOpenUpgradeTier != null;
@@ -188,18 +189,18 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                     var crown = QdaoUguiFactory.CreateImage("EnhancementMaxCrown", parent, 700, 260, 140, 140, crownSprite, false);
                     crown.preserveAspect = true;
                 }
-                EquipmentUiArt.Label(parent, "EnhancementMaxStamp", $"+{item.EnhanceLevel} 满配",
+                EquipmentUiArt.Label(parent, "EnhancementMaxStamp", UiText.Format(UiTextIds.UI_GAMEPLAY_0420,item.EnhanceLevel),
                     650, 404, 260, 52, 38, false, SeasonEconomyUiArt.GoldHighlight);
             }
             if (canUpgradeTier)
             {
-                EquipmentUiArt.Button(parent, "EnhancementUpgradeTierBtn", "无损升档", 645, 520, 355,
+                EquipmentUiArt.Button(parent, "EnhancementUpgradeTierBtn", UiText.Get(UiTextIds.UI_GAMEPLAY_0421), 645, 520, 355,
                     () => onOpenUpgradeTier(item.ItemId), primary: true, enabled: !blocked);
             }
             EquipmentUiArt.Label(parent, "EnhancementSelectedLevel", view.EnhanceLevelText, 60, 748, 940, 60, 44);
             string isolationRule = item.Bound
-                ? "绑定装备 B · 可用「解封剥离符」清空绑定养成恢复纯 T 原胚"
-                : "可交易装备 T · 默认仅耗可交易强化石，防误绑";
+                ? UiText.Get(UiTextIds.UI_GAMEPLAY_0422)
+                : UiText.Get(UiTextIds.UI_GAMEPLAY_0423);
             EquipmentUiArt.Label(parent, "EnhancementTradeIsolationRule", isolationRule,
                 60, 808, 940, 46, 26, true, item.Bound ? SeasonEconomyUiArt.SoftWarnText : EquipmentUiArt.Jade);
 
@@ -209,23 +210,23 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                 src.EnhanceLevel > item.EnhanceLevel);
             if (item.Bound && onOpenUnseal != null)
             {
-                EquipmentUiArt.Button(parent, "EnhancementUnsealBtn", "解封剥离 (纯T)", 60, 862, 445,
+                EquipmentUiArt.Button(parent, "EnhancementUnsealBtn", UiText.Get(UiTextIds.UI_GAMEPLAY_0424), 60, 862, 445,
                     () => onOpenUnseal(item.ItemId), primary: false, enabled: !blocked);
             }
             if (hasHigherSource && onOpenInherit != null)
             {
-                EquipmentUiArt.Button(parent, "EnhancementInheritBtn", "流派副套继承", item.Bound ? 535 : 60, 862, 465,
+                EquipmentUiArt.Button(parent, "EnhancementInheritBtn", UiText.Get(UiTextIds.UI_GAMEPLAY_0425), item.Bound ? 535 : 60, 862, 465,
                     () => onOpenInherit(item.ItemId), primary: false, enabled: !blocked);
             }
         }
 
         private static void RenderPreview(UnityEngine.Transform parent, BagItemInfo item, EquipForgeView view)
         {
-            EquipmentUiArt.Label(parent, "EnhancementPreviewTitle", "强化详情", 48, 28, 1310, 72, 48);
+            EquipmentUiArt.Label(parent, "EnhancementPreviewTitle", UiText.Get(UiTextIds.UI_GAMEPLAY_0426), 48, 28, 1310, 72, 48);
             if (item == null || view.Stage != EquipForgeStage.Ready)
             {
                 string text = view.Stage == EquipForgeStage.Loading || view.Stage == EquipForgeStage.Missing
-                    ? view.StageText : "选择装备后显示强化效果与材料消耗";
+                    ? view.StageText : UiText.Get(UiTextIds.UI_GAMEPLAY_0427);
                 EquipmentUiArt.Label(parent, "EnhancementPreviewEmpty", text, 64, 170, 1278, 220, 46, true);
                 return;
             }
@@ -238,9 +239,9 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                 bool hasPity = item.EnhanceNext.PityLimit > 0;
                 string pitySuffix = hasPity
                     ? (item.EnhanceNext.PityGuaranteedNext
-                        ? $" · 本手保底必成 ({item.EnhanceNext.CurrentPityCount}/{item.EnhanceNext.PityLimit})"
-                        : $" · 保底 {item.EnhanceNext.CurrentPityCount}/{item.EnhanceNext.PityLimit} 必成")
-                    : (item.EnhanceNext.SuccessRate == 10000 ? " · 必成" : string.Empty);
+                        ? UiText.Format(UiTextIds.UI_GAMEPLAY_0428,item.EnhanceNext.CurrentPityCount,item.EnhanceNext.PityLimit)
+                        : UiText.Format(UiTextIds.UI_GAMEPLAY_0429,item.EnhanceNext.CurrentPityCount,item.EnhanceNext.PityLimit))
+                    : (item.EnhanceNext.SuccessRate == 10000 ? UiText.Get(UiTextIds.UI_GAMEPLAY_0430) : string.Empty);
                 string rate = view.SuccessRateText + pitySuffix;
                 if (hasPity)
                 {
@@ -249,14 +250,14 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                     SeasonEconomyUiArt.DrawPityBar(parent, "EnhancementPityBar", 48, 256, 660, 96,
                         item.EnhanceNext.CurrentPityCount, item.EnhanceNext.PityLimit, item.EnhanceNext.PityGuaranteedNext);
                     string pityRuleText = item.EnhanceNext.PityGuaranteedNext
-                        ? $"已满保底（{item.EnhanceNext.CurrentPityCount}/{item.EnhanceNext.PityLimit}）· 本次 100% 必成"
-                        : $"保底进度：{item.EnhanceNext.CurrentPityCount} / {item.EnhanceNext.PityLimit}（失败不掉级 · 永不清零）";
+                        ? UiText.Format(UiTextIds.UI_GAMEPLAY_0431,item.EnhanceNext.CurrentPityCount,item.EnhanceNext.PityLimit)
+                        : UiText.Format(UiTextIds.UI_GAMEPLAY_0432,item.EnhanceNext.CurrentPityCount,item.EnhanceNext.PityLimit);
                     EquipmentUiArt.Label(parent, "EnhancementPityDetail", pityRuleText, 728, 262, 630, 88, 36, true,
                         item.EnhanceNext.PityGuaranteedNext ? SeasonEconomyUiArt.GoldHighlight : EquipmentUiArt.Jade);
                     EquipmentUiArt.Label(parent, "EnhancementCost", view.CostText, 48, 368, 1310, 94, 42, true);
                     EquipmentUiArt.Label(parent, "EnhancementOwned", view.OwnedText, 48, 468, 1310, 94, 42, true);
                     EquipmentUiArt.Label(parent, "EnhancementFailureRule", view.FailRuleText, 48, 568, 1310, 52, 38);
-                    EquipmentUiArt.Label(parent, "EnhancementAttributesTitle", "属性预览 · 当前 → +" + item.EnhanceNext.NextLevel,
+                    EquipmentUiArt.Label(parent, "EnhancementAttributesTitle", UiText.Get(UiTextIds.UI_GAMEPLAY_0433) + item.EnhanceNext.NextLevel,
                         48, 628, 1310, 56, 42);
                     previewTop = 694;
                 }
@@ -266,7 +267,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                     EquipmentUiArt.Label(parent, "EnhancementCost", view.CostText, 48, 280, 1310, 110, 44, true);
                     EquipmentUiArt.Label(parent, "EnhancementOwned", view.OwnedText, 48, 400, 1310, 110, 44, true);
                     EquipmentUiArt.Label(parent, "EnhancementFailureRule", view.FailRuleText, 48, 520, 1310, 60, 40);
-                    EquipmentUiArt.Label(parent, "EnhancementAttributesTitle", "属性预览 · 当前 → +" + item.EnhanceNext.NextLevel,
+                    EquipmentUiArt.Label(parent, "EnhancementAttributesTitle", UiText.Get(UiTextIds.UI_GAMEPLAY_0433) + item.EnhanceNext.NextLevel,
                         48, 600, 1310, 62, 44);
                     previewTop = 686;
                 }
@@ -288,10 +289,10 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                         textX = 172f;
                     }
                 }
-                string reason = isMax ? $"已达到 +{item.EnhanceLevel} 满配顶格上限" : view.EnhanceButton.Hint;
+                string reason = isMax ? UiText.Format(UiTextIds.UI_GAMEPLAY_0434,item.EnhanceLevel) : view.EnhanceButton.Hint;
                 EquipmentUiArt.Label(parent, "EnhancementNoNextLevel", reason, textX, 220, 1358f - textX, 120, 46, true,
                     isMax ? SeasonEconomyUiArt.GoldHighlight : (Color?)null);
-                EquipmentUiArt.Label(parent, "EnhancementAttributesTitle", "当前基础属性", 48, 382, 1310, 62, 44);
+                EquipmentUiArt.Label(parent, "EnhancementAttributesTitle", UiText.Get(UiTextIds.UI_GAMEPLAY_0435), 48, 382, 1310, 62, 44);
                 previewTop = 472;
                 var currentLines = item.BaseAttrs.OrderBy(line => line.Seq).Select(EquipDisplay.FormatLine).ToList();
                 currentLines.AddRange(EquipmentScreenModel.EnhanceAffixBenefitLines(item));
@@ -307,7 +308,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
         private static string KindName(PlayerFeaturesClient client, uint kind)
         {
             var slot = client?.Equipment?.Layout?.EquipSlots.FirstOrDefault(definition => definition.EquipKind == kind);
-            return string.IsNullOrWhiteSpace(slot?.Name) ? "部位 " + kind : slot.Name;
+            return string.IsNullOrWhiteSpace(slot?.Name) ? UiText.Get(UiTextIds.UI_GAMEPLAY_0436) + kind : slot.Name;
         }
 
         private static bool WriteBlocked(PlayerFeaturesClient client, bool blocked)
@@ -316,13 +317,13 @@ namespace MmorpgClient.UI.Ugui.Gameplay
 
         private static string WriteBlockReason(PlayerFeaturesClient client, bool blocked)
         {
-            if (client == null) return "进入角色后才可强化装备";
+            if (client == null) return UiText.Get(UiTextIds.UI_GAMEPLAY_0437);
             if (client.HasPendingEquipmentCraft) return PlayerFeaturesClient.EquipmentCraftPendingText;
-            if (client.BusyEquipmentCraft) return "装备打造正在处理中，请稍候";
+            if (client.BusyEquipmentCraft) return UiText.Get(UiTextIds.UI_GAMEPLAY_0438);
             if (client.HasPendingMaterialReward) return PlayerFeaturesClient.MaterialRewardPendingText;
-            if (client.HasPendingActivityReward || client.BusyActivityReward) return "活跃奖励正在确认，请稍候";
-            if (client.BusyTemporary) return "临时物品正在取回，请稍候";
-            return blocked ? "其他资产操作正在处理中，仍可查看装备与预览" : string.Empty;
+            if (client.HasPendingActivityReward || client.BusyActivityReward) return UiText.Get(UiTextIds.UI_GAMEPLAY_0439);
+            if (client.BusyTemporary) return UiText.Get(UiTextIds.UI_GAMEPLAY_0440);
+            return blocked ? UiText.Get(UiTextIds.UI_GAMEPLAY_0441) : string.Empty;
         }
     }
 }

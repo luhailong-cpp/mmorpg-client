@@ -497,7 +497,7 @@ namespace MmorpgClient.UI.Ugui.Battle
             // ── 内容 ──
             _entryButton = BattleUiWidgets.CreateFramedTextButton("BattleEntry", _hudRoot,
                 BattleUiStyle.HudEntryX, BattleUiStyle.HudEntryY(0),
-                BattleUiStyle.HudEntryWidth, BattleUiStyle.HudEntryHeight, "战斗", BattleUiStyle.HudEntryFontSize,
+                BattleUiStyle.HudEntryWidth, BattleUiStyle.HudEntryHeight, UiText.Get(UiTextIds.UI_BATTLE_0422), BattleUiStyle.HudEntryFontSize,
                 BattleUiStyle.HudEntryAccentPlate, BattleUiStyle.HudEntryAccentFrame, BattleUiStyle.HudEntryText,
                 BattleUiStyle.HudEntryFrame);
             _entryButton.Button.onClick.AddListener(OnEntryClicked);
@@ -506,7 +506,7 @@ namespace MmorpgClient.UI.Ugui.Battle
 
             _spectateEntryButton = BattleUiWidgets.CreateFramedTextButton("SpectateEntry", _hudRoot,
                 BattleUiStyle.HudEntryX, BattleUiStyle.HudEntryY(1),
-                BattleUiStyle.HudEntryWidth, BattleUiStyle.HudEntryHeight, "观战", BattleUiStyle.HudEntryFontSize,
+                BattleUiStyle.HudEntryWidth, BattleUiStyle.HudEntryHeight, UiText.Get(UiTextIds.GAME_BATTLE_0179), BattleUiStyle.HudEntryFontSize,
                 BattleUiStyle.HudEntryPlate, BattleUiStyle.HudEntryFrameColor, BattleUiStyle.HudEntryText,
                 BattleUiStyle.HudEntryFrame);
             _spectateEntryButton.Button.onClick.AddListener(OnSpectateEntryClicked);
@@ -515,7 +515,7 @@ namespace MmorpgClient.UI.Ugui.Battle
 
             _reportEntryButton = BattleUiWidgets.CreateFramedTextButton("BattleReportEntry", _hudRoot,
                 BattleUiStyle.HudEntryX, BattleUiStyle.HudEntryY(2),
-                BattleUiStyle.HudEntryWidth, BattleUiStyle.HudEntryHeight, "战报", BattleUiStyle.HudEntryFontSize,
+                BattleUiStyle.HudEntryWidth, BattleUiStyle.HudEntryHeight, UiText.Get(UiTextIds.UI_BATTLE_0423), BattleUiStyle.HudEntryFontSize,
                 BattleUiStyle.HudEntryPlate, BattleUiStyle.HudEntryFrameColor, BattleUiStyle.HudEntryText,
                 BattleUiStyle.HudEntryFrame);
             _reportEntryButton.Button.onClick.AddListener(OnReportEntryClicked);
@@ -526,12 +526,12 @@ namespace MmorpgClient.UI.Ugui.Battle
             _spectatePanel = new SpectatePanel(this, windowRoot);
             _reportPanel = new BattleReportPanel(this, windowRoot);
             _battleScreen = new BattleScreen(this, _battleRoot);
-            _characterDetailsButton = CreateDetailsButton("BattleCharacterDetails", CharacterDetailsRect, "人物资料", () =>
+            _characterDetailsButton = CreateDetailsButton("BattleCharacterDetails", CharacterDetailsRect, UiText.Get(UiTextIds.UI_BATTLE_0018), () =>
             {
                 Attribute.AttributeUiRoot.EnsureSpawned();
                 Attribute.AttributeUiRoot.Instance.OpenPanel();
             });
-            _petDetailsButton = CreateDetailsButton("BattlePetDetails", PetDetailsRect, "宝宝资料", () =>
+            _petDetailsButton = CreateDetailsButton("BattlePetDetails", PetDetailsRect, UiText.Get(UiTextIds.UI_BATTLE_0019), () =>
             {
                 Pet.PetUiRoot.EnsureSpawned();
                 Pet.PetUiRoot.Instance.OpenPage(Pet.PetCultivationPage.EntryPoints);
@@ -607,14 +607,14 @@ namespace MmorpgClient.UI.Ugui.Battle
                 case BattlePhase.Preparing:
                     _queuePanel?.SetQueueing(false);
                     _queuePanel?.Hide();
-                    ShowToast("匹配成功,战斗准备中…");
+                    ShowToast(UiText.Get(UiTextIds.UI_BATTLE_0424));
                     break;
                 case BattlePhase.WaitingAction:
                 case BattlePhase.Resolving:
                     // 正常开局与重连(None 直接跳到 WaitingAction/Resolving)都在此打开战斗屏
                     _queuePanel?.SetQueueing(false);
                     _queuePanel?.Hide();
-                    EndAdoptedQueueHint("队伍匹配已结束。"); // 可能是凑满开战,也可能是排队中应战切磋开打
+                    EndAdoptedQueueHint(UiText.Get(UiTextIds.UI_BATTLE_0425)); // 可能是凑满开战,也可能是排队中应战切磋开打
                     EnsureBattleOpen();
                     if (_battleOpen) _battleScreen.OnPhaseChanged(phase);
                     break;
@@ -623,7 +623,7 @@ namespace MmorpgClient.UI.Ugui.Battle
                     break;
                 case BattlePhase.None:
                     _queuePanel?.SetQueueing(false);
-                    EndAdoptedQueueHint("队伍匹配已结束。");
+                    EndAdoptedQueueHint(UiText.Get(UiTextIds.UI_BATTLE_0425));
                     _channelReadyToast = null; // 本局已收尾:不再补「战斗开始 / 已重新连接」
                     // 退出战斗回到场景绝不依赖结算 UI:只要最后一回合演出未在播且无待消费终局包，立刻收起战斗屏回到场景。
                     if (!_playing && _pendingEnd == null)
@@ -672,8 +672,8 @@ namespace MmorpgClient.UI.Ugui.Battle
             // 开局包经大厅到,直连这时通常还在握手(turn-based §22 D74):「战斗开始!」推迟到就绪再弹。
             // 未就绪期间不弹「正在连接」toast —— 底部提示与相位文字已在说明,超过宽限期还有横幅,同句两处只是噪音
             string startToast = startState?.PrepState != null && startState.PrepState.Active
-                ? "战前明牌变阵（15秒）"
-                : "战斗开始!";
+                ? UiText.Get(UiTextIds.UI_BATTLE_0426)
+                : UiText.Get(UiTextIds.UI_BATTLE_0427);
             bool channelReady = _client == null || _client.IsBattleChannelReady;
             _channelReadyToast = channelReady ? null : startToast;
             if (channelReady) ShowToast(startToast);
@@ -691,7 +691,7 @@ namespace MmorpgClient.UI.Ugui.Battle
         private void HandleBattleChannelFailed(string message)
         {
             // 之后若恢复(手动重连 / 重连提示补签成功),就绪时告诉玩家已经连上
-            _channelReadyToast = "已重新连接战斗服务器";
+            _channelReadyToast = UiText.Get(UiTextIds.UI_BATTLE_0428);
             // 战斗屏开着:常驻横幅 +「重新连接」已写明原因,不再 toast 同一件事。
             // 屏没开(大厅重连后直连起不来,相位停在 None):toast 一次引起注意,主城入口随之变为「重新连接战斗」
             if (!_battleOpen) ShowToast(message, true);
@@ -764,8 +764,8 @@ namespace MmorpgClient.UI.Ugui.Battle
         private void HandleChallengeResult(Match.ChallengeResultS2C result)
         {
             string message = result != null && result.Accepted
-                ? "对方已应战,战斗即将开始"
-                : "切磋被拒绝或已超时";
+                ? UiText.Get(UiTextIds.UI_BATTLE_0429)
+                : UiText.Get(UiTextIds.UI_BATTLE_0430);
             ShowToast(message);
             _queuePanel?.SetStatus(message);
         }
@@ -783,7 +783,7 @@ namespace MmorpgClient.UI.Ugui.Battle
             else if (message == BattleClient.BattleChannelFailedText)
                 ShowToast(message, true);
             else
-                ShowToast($"错误:{message}", true);
+                ShowToast(UiText.Format(UiTextIds.UI_BATTLE_0431,message), true);
             if (_queuePanel != null && _queuePanel.IsVisible)
                 _queuePanel.SetStatus(message);
         }
@@ -799,7 +799,7 @@ namespace MmorpgClient.UI.Ugui.Battle
             _battleScreen.OnSurrenderVoteChanged(vote);
             uint round = _client?.State?.RoundIndex ?? 0u;
             if (vote != null && !vote.Active && !vote.Passed && vote.NextAllowedRound > round)
-                ShowToast($"投降表决未通过（第 {vote.NextAllowedRound} 回合后可再次发起）");
+                ShowToast(UiText.Format(UiTextIds.UI_BATTLE_0432,vote.NextAllowedRound));
         }
 
         private void HandleBattlePrepChanged(BattlePrepState prep)
@@ -821,7 +821,7 @@ namespace MmorpgClient.UI.Ugui.Battle
             switch (phase)
             {
                 case SpectatePhase.Requesting:
-                    _spectatePanel?.SetStatus("正在进入观战…");
+                    _spectatePanel?.SetStatus(UiText.Get(UiTextIds.UI_BATTLE_0433));
                     break;
                 case SpectatePhase.Watching:
                     _spectatePanel?.Hide();
@@ -912,7 +912,7 @@ namespace MmorpgClient.UI.Ugui.Battle
 
         private void HandleSpectateError(string message)
         {
-            ShowToast($"观战:{message}", true);
+            ShowToast(UiText.Format(UiTextIds.UI_BATTLE_0434,message), true);
             if (_spectatePanel != null && _spectatePanel.IsVisible)
                 _spectatePanel.SetStatus(message);
         }
@@ -992,7 +992,7 @@ namespace MmorpgClient.UI.Ugui.Battle
             if (replay?.StartState == null || _battleScreen == null || !HasLiveCanvas) return;
             if (_battleOpen)
             {
-                ShowToast("正在战斗中，暂时无法观看回放", true);
+                ShowToast(UiText.Get(UiTextIds.UI_BATTLE_0435), true);
                 return;
             }
             if (_spectateOpen)
@@ -1087,13 +1087,13 @@ namespace MmorpgClient.UI.Ugui.Battle
             string phaseText = _replayPlayer.IsFinished
                 ? _replayPlayer.BuildEndingBanner(myId)
                 : _replayPlayer.IsPaused
-                    ? $"已暂停 · 第 {shownRound} / {_replayPlayer.RecordedRounds} 回合"
-                    : $"回放播放中 · 第 {shownRound} / {_replayPlayer.RecordedRounds} 回合";
+                    ? UiText.Format(UiTextIds.UI_BATTLE_0436,shownRound,_replayPlayer.RecordedRounds)
+                    : UiText.Format(UiTextIds.UI_BATTLE_0437,shownRound,_replayPlayer.RecordedRounds);
             string hint = !string.IsNullOrEmpty(_replayPlayer.TableVersionWarning)
                 ? _replayPlayer.TableVersionWarning
                 : _replayPlayer.IsFinished
-                    ? "可点「上一回合」或输入回合号重播，或点「退出回放」"
-                    : "只读战报回放 · 支持切回合、暂停、倍速与跳过终态";
+                    ? UiText.Get(UiTextIds.UI_BATTLE_0438)
+                    : UiText.Get(UiTextIds.UI_BATTLE_0439);
             _battleScreen.UpdateReplayHud(phaseText, FormatReplayHeader(_replayPlayer), hint,
                 _replayPlayer.SpeedScale, _replayPlayer.IsPaused,
                 _replayPlayer.CurrentRoundNumber, _replayPlayer.RecordedRounds, _replayPlayer.IsFinished);
@@ -1101,9 +1101,9 @@ namespace MmorpgClient.UI.Ugui.Battle
 
         private static string FormatReplayHeader(BattleReplayPlayer player)
         {
-            if (player == null) return "战报回放";
+            if (player == null) return UiText.Get(UiTextIds.UI_BATTLE_0225);
             string mode = BattleReportClient.ModeName((Match.MatchMode)player.Replay.MatchMode);
-            return $"战报回放 · {mode} · 共 {player.RecordedRounds} 回合";
+            return UiText.Format(UiTextIds.UI_BATTLE_0440,mode,player.RecordedRounds);
         }
 
         private void SeekReplayTo(int roundNumber)
@@ -1441,7 +1441,7 @@ namespace MmorpgClient.UI.Ugui.Battle
             RefreshModalDim();
             if (_reports.FetchReplay(battleId))
             {
-                ShowToast("正在加载战报回放…");
+                ShowToast(UiText.Get(UiTextIds.UI_BATTLE_0107));
             }
         }
 
@@ -1502,14 +1502,14 @@ namespace MmorpgClient.UI.Ugui.Battle
                 case BattleEntryMode.Reconnect:
                     // 先弹提示再重连:补签结果可能同步回来,失败 toast 要盖在「正在重新连接」之上,而不是反过来。
                     // 重连发出后 IsBattleChannelFailed 立即清零,入口随之转为不可点的「连接战斗中…」(DecideEntryMode)
-                    ShowToast("正在重新连接战斗服务器…");
+                    ShowToast(UiText.Get(UiTextIds.UI_BATTLE_0441));
                     _client.RetryBattleChannel();
                     return;
                 case BattleEntryMode.ReturnToBattle:
                     // 同理先弹提示:补拉若以非传输错误失败,会经 OnError 弹「拉取战斗状态失败」,要盖在这条之上。
                     // 同局补拉在途时 RequestState 去重、不叠发(在途的那次最迟到直连调用超时 15s 收尾,之后可再点);
                     // 拉到进行中的权威态 → 相位变为 WaitingAction / Resolving → HandlePhaseChanged 开屏,入口随之隐藏
-                    ShowToast("正在恢复战斗…");
+                    ShowToast(UiText.Get(UiTextIds.UI_BATTLE_0442));
                     _client.RequestState();
                     return;
             }
@@ -1610,10 +1610,10 @@ namespace MmorpgClient.UI.Ugui.Battle
         {
             switch (mode)
             {
-                case BattleEntryMode.Reconnect: return "重新连接战斗";
-                case BattleEntryMode.Connecting: return "连接战斗中…";
-                case BattleEntryMode.ReturnToBattle: return "返回战斗";
-                default: return "战斗";
+                case BattleEntryMode.Reconnect: return UiText.Get(UiTextIds.UI_BATTLE_0443);
+                case BattleEntryMode.Connecting: return UiText.Get(UiTextIds.UI_BATTLE_0444);
+                case BattleEntryMode.ReturnToBattle: return UiText.Get(UiTextIds.UI_BATTLE_0445);
+                default: return UiText.Get(UiTextIds.UI_BATTLE_0422);
             }
         }
 

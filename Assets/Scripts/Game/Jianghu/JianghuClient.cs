@@ -4,6 +4,7 @@ using System.Globalization;
 using Google.Protobuf;
 using MmorpgClient.Game.Battle;
 using MmorpgClient.Net;
+using MmorpgClient.Localization;
 
 namespace MmorpgClient.Game.Jianghu
 {
@@ -24,8 +25,8 @@ namespace MmorpgClient.Game.Jianghu
         public const float MinWriteIntervalSeconds = 0.5f;
         public const float RateLimitBackoffSeconds = 1.5f;
 
-        public const string UnsupportedMessage = "当前服务器尚未开放天墉生死擂。";
-        public const string RecoveryMessage = "网络异常，洗尘操作结果未知。请重新连接或重登后核对余额与背包。";
+        public static string UnsupportedMessage => UiText.Get(UiTextIds.GAME_JIANGHU_0001);
+        public static string RecoveryMessage => UiText.Get(UiTextIds.GAME_JIANGHU_0002);
         public const string TooFastMessage = "操作太快了，请稍候再试。";
         private const string ServerTipPrefix = "server tip=";
 
@@ -218,14 +219,14 @@ namespace MmorpgClient.Game.Jianghu
                     if (tipId != 0)
                     {
                         GuildWall = null;
-                        GuildWallHint = "加入帮派后可查看本帮与其他帮派的生死状恩怨墙。";
+                        GuildWallHint = UiText.Get(UiTextIds.GAME_JIANGHU_0003);
                         Changed?.Invoke();
                         return;
                     }
                     GuildWall = resp;
                     _guildWallLoadedOnce = true;
                     GuildWallHint = resp == null || resp.GuildId == 0
-                        ? "当前尚未加入帮派，暂无帮派恩怨墙记录。"
+                        ? UiText.Get(UiTextIds.GAME_JIANGHU_0004)
                         : string.Empty;
                     Changed?.Invoke();
                 },
@@ -233,7 +234,7 @@ namespace MmorpgClient.Game.Jianghu
                 {
                     if (!IsCurrent(generation)) return;
                     GuildWallPending = false;
-                    GuildWallHint = "帮派恩怨墙同步失败，请稍后刷新。";
+                    GuildWallHint = UiText.Get(UiTextIds.GAME_JIANGHU_0005);
                     Changed?.Invoke();
                 });
         }
@@ -245,7 +246,7 @@ namespace MmorpgClient.Game.Jianghu
             WritePending = true;
             _nextWriteAt = _clock() + MinWriteIntervalSeconds;
             int generation = _generation;
-            SetStatus(refuse ? "正在开启闭关免战…" : "正在关闭闭关免战…", false, 0);
+            SetStatus(refuse ? UiText.Get(UiTextIds.GAME_JIANGHU_0006) : UiText.Get(UiTextIds.GAME_JIANGHU_0007), false, 0);
             Changed?.Invoke();
 
             _net.Call(_ids.SetRefuseStrangers,
@@ -265,8 +266,8 @@ namespace MmorpgClient.Game.Jianghu
                     }
                     if (resp?.Profile != null) ApplyProfile(resp.Profile);
                     SetStatus(refuse
-                        ? "已开启闭关免战，陌生人无法向你递送江湖战书。"
-                        : "已关闭闭关免战，恢复正常江湖约战状态。", false, 0);
+                        ? UiText.Get(UiTextIds.GAME_JIANGHU_0008)
+                        : UiText.Get(UiTextIds.GAME_JIANGHU_0009), false, 0);
                     Changed?.Invoke();
                     completed?.Invoke(true);
                 },
@@ -274,7 +275,7 @@ namespace MmorpgClient.Game.Jianghu
                 {
                     if (!IsCurrent(generation)) return;
                     WritePending = false;
-                    HandleSimpleTransportError(error, "切换闭关免战失败，请稍后重试。");
+                    HandleSimpleTransportError(error, UiText.Get(UiTextIds.GAME_JIANGHU_0010));
                     Changed?.Invoke();
                     completed?.Invoke(false);
                 });
@@ -309,8 +310,8 @@ namespace MmorpgClient.Game.Jianghu
             _nextWriteAt = _clock() + MinWriteIntervalSeconds;
             int generation = _generation;
             SetStatus(mode == global::JianghuClearMarkMode.ItemCharm
-                ? "正在使用清风洗尘符洗去印记…"
-                : "正在消耗银两洗去印记…", false, 0);
+                ? UiText.Get(UiTextIds.GAME_JIANGHU_0011)
+                : UiText.Get(UiTextIds.GAME_JIANGHU_0012), false, 0);
             Changed?.Invoke();
 
             var request = new global::ClearJianghuDefeatMarkRequest
@@ -342,8 +343,8 @@ namespace MmorpgClient.Game.Jianghu
                         }
                         if (resp?.Profile != null) ApplyProfile(resp.Profile);
                         SetStatus(mode == global::JianghuClearMarkMode.ItemCharm
-                            ? "清风拂尘，已抹去败绩印记并获得 30 分钟洒脱徽记。"
-                            : "已抹去当前败绩印记，重整旗鼓再战江湖。", false, 0);
+                            ? UiText.Get(UiTextIds.GAME_JIANGHU_0013)
+                            : UiText.Get(UiTextIds.GAME_JIANGHU_0014), false, 0);
                         if (resp?.Bag != null) BagReceived?.Invoke(resp.Bag);
                         Changed?.Invoke();
                         completed?.Invoke(true);
@@ -360,7 +361,7 @@ namespace MmorpgClient.Game.Jianghu
                         WritePending = false;
                         uint tipId = ParseEnvelopeTip(error);
                         if (!resent && string.Equals(error, RpcGuard.CircuitOpenError, StringComparison.Ordinal))
-                            SetStatus("洗尘服务暂时繁忙，请稍后重试。", true, 0);
+                            SetStatus(UiText.Get(UiTextIds.GAME_JIANGHU_0015), true, 0);
                         else if (!resent && tipId != 0 && tipId != (uint)global::common_error.KServiceUnavailable)
                             HandleTipFailure(tipId);
                         else
@@ -387,7 +388,7 @@ namespace MmorpgClient.Game.Jianghu
             if (!PrepareSimpleWrite(completed)) return false;
             if (targetPlayerId == 0 || targetPlayerId == _net.PlayerId)
             {
-                RejectLocally("请输入有效的对方玩家 ID，且不可向自己递送战书。",
+                RejectLocally(UiText.Get(UiTextIds.GAME_JIANGHU_0016),
                     (uint)global::common_error.KInvalidParameter);
                 completed?.Invoke(false);
                 return false;
@@ -423,7 +424,7 @@ namespace MmorpgClient.Game.Jianghu
             WritePending = true;
             _nextWriteAt = _clock() + MinWriteIntervalSeconds;
             int generation = _generation;
-            SetStatus("正在递送江湖战书…", false, 0);
+            SetStatus(UiText.Get(UiTextIds.GAME_JIANGHU_0017), false, 0);
             Changed?.Invoke();
 
             _net.Call(_ids.CreateDuelInvite, req, global::Match.CreateJianghuDuelInviteResponse.Parser,
@@ -443,12 +444,12 @@ namespace MmorpgClient.Game.Jianghu
                     {
                         UpsertInvite(resp.Invite);
                         SetStatus(resp.Invite.State == global::Match.JianghuDuelInviteState.AwaitingChallengerTeam
-                            ? "小队战书已起草，正等待同队道友 30 秒内确认参战。"
-                            : "江湖战书已送达对方，待其应战后方正式成局扣费。", false, 0);
+                            ? UiText.Get(UiTextIds.GAME_JIANGHU_0018)
+                            : UiText.Get(UiTextIds.GAME_JIANGHU_0019), false, 0);
                     }
                     else
                     {
-                        SetStatus("江湖战书已递出。", false, 0);
+                        SetStatus(UiText.Get(UiTextIds.GAME_JIANGHU_0020), false, 0);
                     }
                     Changed?.Invoke();
                     completed?.Invoke(true);
@@ -457,7 +458,7 @@ namespace MmorpgClient.Game.Jianghu
                 {
                     if (!IsCurrent(generation)) return;
                     WritePending = false;
-                    HandleSimpleTransportError(error, "递送江湖战书失败，请稍后重试。");
+                    HandleSimpleTransportError(error, UiText.Get(UiTextIds.GAME_JIANGHU_0021));
                     Changed?.Invoke();
                     completed?.Invoke(false);
                 });
@@ -478,7 +479,7 @@ namespace MmorpgClient.Game.Jianghu
             WritePending = true;
             _nextWriteAt = _clock() + MinWriteIntervalSeconds;
             int generation = _generation;
-            SetStatus(agree ? "正在确认小队参战…" : "正在退出本封战书…", false, 0);
+            SetStatus(agree ? UiText.Get(UiTextIds.GAME_JIANGHU_0022) : UiText.Get(UiTextIds.GAME_JIANGHU_0023), false, 0);
             Changed?.Invoke();
 
             _net.Call(_ids.ConfirmDuelMember,
@@ -506,7 +507,7 @@ namespace MmorpgClient.Game.Jianghu
                     {
                         RemoveInvite(duelInviteId);
                     }
-                    SetStatus(agree ? "已确认参战，等待双方集结成局。" : "已退出本封战书，整单作废且无扣费。", false, 0);
+                    SetStatus(agree ? UiText.Get(UiTextIds.GAME_JIANGHU_0024) : UiText.Get(UiTextIds.GAME_JIANGHU_0025), false, 0);
                     Changed?.Invoke();
                     completed?.Invoke(true);
                 },
@@ -514,7 +515,7 @@ namespace MmorpgClient.Game.Jianghu
                 {
                     if (!IsCurrent(generation)) return;
                     WritePending = false;
-                    HandleSimpleTransportError(error, "提交确认失败，请稍后重试。");
+                    HandleSimpleTransportError(error, UiText.Get(UiTextIds.GAME_JIANGHU_0026));
                     Changed?.Invoke();
                     completed?.Invoke(false);
                 });
@@ -535,7 +536,7 @@ namespace MmorpgClient.Game.Jianghu
             WritePending = true;
             _nextWriteAt = _clock() + MinWriteIntervalSeconds;
             int generation = _generation;
-            SetStatus(accept ? "正在应战生死状…" : "正在婉拒战书…", false, 0);
+            SetStatus(accept ? UiText.Get(UiTextIds.GAME_JIANGHU_0027) : UiText.Get(UiTextIds.GAME_JIANGHU_0028), false, 0);
             Changed?.Invoke();
 
             _net.Call(_ids.RespondDuelInvite,
@@ -559,7 +560,7 @@ namespace MmorpgClient.Game.Jianghu
                         ApplyInviteUpdate(resp.Invite, null);
                     else if (!accept)
                         RemoveInvite(duelInviteId);
-                    SetStatus(accept ? "已应战，正在进入天墉生死擂！" : "已婉拒本次战书，本单无任何消耗。", false, 0);
+                    SetStatus(accept ? UiText.Get(UiTextIds.GAME_JIANGHU_0029) : UiText.Get(UiTextIds.GAME_JIANGHU_0030), false, 0);
                     Changed?.Invoke();
                     completed?.Invoke(true);
                 },
@@ -567,7 +568,7 @@ namespace MmorpgClient.Game.Jianghu
                 {
                     if (!IsCurrent(generation)) return;
                     WritePending = false;
-                    HandleSimpleTransportError(error, "回复战书失败，请稍后重试。");
+                    HandleSimpleTransportError(error, UiText.Get(UiTextIds.GAME_JIANGHU_0031));
                     Changed?.Invoke();
                     completed?.Invoke(false);
                 });
@@ -588,7 +589,7 @@ namespace MmorpgClient.Game.Jianghu
             WritePending = true;
             _nextWriteAt = _clock() + MinWriteIntervalSeconds;
             int generation = _generation;
-            SetStatus("正在一笔勾销恩怨记录…", false, 0);
+            SetStatus(UiText.Get(UiTextIds.GAME_JIANGHU_0032), false, 0);
             Changed?.Invoke();
 
             _net.Call(_ids.DismissGrudge,
@@ -611,7 +612,7 @@ namespace MmorpgClient.Game.Jianghu
                         if (_grudges[i] != null && _grudges[i].PeerPlayerId == peerPlayerId)
                             _grudges.RemoveAt(i);
                     }
-                    SetStatus("已单向抹去该条恩怨记录，过往恩怨一笔勾销。", false, 0);
+                    SetStatus(UiText.Get(UiTextIds.GAME_JIANGHU_0033), false, 0);
                     Changed?.Invoke();
                     completed?.Invoke(true);
                 },
@@ -619,7 +620,7 @@ namespace MmorpgClient.Game.Jianghu
                 {
                     if (!IsCurrent(generation)) return;
                     WritePending = false;
-                    HandleSimpleTransportError(error, "移除恩怨记录失败，请稍后重试。");
+                    HandleSimpleTransportError(error, UiText.Get(UiTextIds.GAME_JIANGHU_0034));
                     Changed?.Invoke();
                     completed?.Invoke(false);
                 });
@@ -721,7 +722,7 @@ namespace MmorpgClient.Game.Jianghu
                 {
                     if (!IsCurrent(generation)) return;
                     ProfilePending = false;
-                    HandleSimpleTransportError(error, "读取江湖档案失败，请稍后重试。");
+                    HandleSimpleTransportError(error, UiText.Get(UiTextIds.GAME_JIANGHU_0035));
                     Changed?.Invoke();
                 });
         }
@@ -771,7 +772,7 @@ namespace MmorpgClient.Game.Jianghu
                 {
                     if (!IsCurrent(generation)) return;
                     GrudgesPending = false;
-                    HandleSimpleTransportError(error, "读取江湖恩怨录失败，请稍后重试。");
+                    HandleSimpleTransportError(error, UiText.Get(UiTextIds.GAME_JIANGHU_0036));
                     Changed?.Invoke();
                 });
         }
@@ -857,13 +858,13 @@ namespace MmorpgClient.Game.Jianghu
             }
             if (!Ready)
             {
-                RejectLocally("尚未连接到游戏。", 0);
+                RejectLocally(UiText.Get(UiTextIds.GAME_AFKPASS_0032), 0);
                 completed?.Invoke(false);
                 return false;
             }
             if (_inBattle)
             {
-                RejectLocally("战斗或观战期间无法进行江湖擂台操作。", 0);
+                RejectLocally(UiText.Get(UiTextIds.GAME_JIANGHU_0037), 0);
                 completed?.Invoke(false);
                 return false;
             }
@@ -890,7 +891,7 @@ namespace MmorpgClient.Game.Jianghu
         {
             uint tipId = ParseEnvelopeTip(error);
             if (string.Equals(error, RpcGuard.CircuitOpenError, StringComparison.Ordinal))
-                SetStatus("江湖擂台服务暂时繁忙，请稍后重试。", true, 0);
+                SetStatus(UiText.Get(UiTextIds.GAME_JIANGHU_0038), true, 0);
             else if (tipId != 0)
                 HandleTipFailure(tipId);
             else

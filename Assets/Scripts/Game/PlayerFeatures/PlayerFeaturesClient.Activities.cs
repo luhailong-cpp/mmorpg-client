@@ -2,6 +2,7 @@ using System;
 using Google.Protobuf;
 using MmorpgClient.Net;
 using MmorpgClient.Net.Generated;
+using MmorpgClient.Localization;
 
 namespace MmorpgClient.Game.PlayerFeatures
 {
@@ -34,19 +35,19 @@ namespace MmorpgClient.Game.PlayerFeatures
             if (HasPendingMaterialReward) { ActivityRewardFailure(MaterialRewardPendingText); return; }
             RestoreActivityReward(playerId);
             if (BusyActivityReward) return;
-            if (_activityRecoveryBlocked) { ActivityRewardFailure("领取恢复记录无法读取，请保留记录并联系支持"); return; }
+            if (_activityRecoveryBlocked) { ActivityRewardFailure(UiText.Get(UiTextIds.GAME_PLAYERFEATURES_0012)); return; }
             if (_pendingActivityReward != null)
             {
                 // 有未决操作时仅允许查询原意图，不能借另一个宝箱生成新UUID。
                 if (_pendingActivityReward.RuleId != ruleId || _pendingActivityReward.PeriodId != periodId
                     || _pendingActivityReward.ThresholdId != thresholdId
                     || _pendingActivityReward.ConfigurationRevision != configurationRevision)
-                { ActivityRewardFailure("上次领取结果尚未确认，请刷新活动恢复原请求"); return; }
+                { ActivityRewardFailure(UiText.Get(UiTextIds.GAME_PLAYERFEATURES_0013)); return; }
                 RecoverActivityReward();
                 return;
             }
-            if (BusyMissionAction || BusyEquip || BusySort) { ActivityRewardFailure("其他资产操作正在处理中，请稍候"); return; }
-            if (!CanSendActivityReward()) { ActivityRewardFailure("领取操作太快，请稍候重试"); return; }
+            if (BusyMissionAction || BusyEquip || BusySort) { ActivityRewardFailure(UiText.Get(UiTextIds.GAME_PLAYERFEATURES_0014)); return; }
+            if (!CanSendActivityReward()) { ActivityRewardFailure(UiText.Get(UiTextIds.GAME_PLAYERFEATURES_0015)); return; }
             var snapshot = Activities?.Vitality;
             PlayerActivityVitalityReward reward = null;
             if (snapshot != null)
@@ -54,8 +55,8 @@ namespace MmorpgClient.Game.PlayerFeatures
                     if (entry.ThresholdId == thresholdId) { reward = entry; break; }
             if (snapshot == null || !snapshot.Available || snapshot.RuleId != ruleId || snapshot.PeriodId != periodId
                 || snapshot.ConfigurationRevision != configurationRevision || reward == null || !reward.CanClaim)
-            { ActivityRewardFailure(reward?.UnavailableReason ?? snapshot?.UnavailableReason ?? "当前奖励不可领取，请刷新活动"); return; }
-            if (ActivityRewardRecovery == null) { ActivityRewardFailure("领取恢复存储未就绪，暂不能领取"); return; }
+            { ActivityRewardFailure(reward?.UnavailableReason ?? snapshot?.UnavailableReason ?? UiText.Get(UiTextIds.GAME_PLAYERFEATURES_0016)); return; }
+            if (ActivityRewardRecovery == null) { ActivityRewardFailure(UiText.Get(UiTextIds.GAME_PLAYERFEATURES_0017)); return; }
 
             var request = new ClaimActivityVitalityRewardRequest
             {
@@ -68,7 +69,7 @@ namespace MmorpgClient.Game.PlayerFeatures
                 // 同一磁盘的另一实例可能刚写入了待确认槽；重读它，不能覆盖或换UUID。
                 _activityRecoveryPlayer = 0;
                 RestoreActivityReward(playerId);
-                ActivityRewardFailure("无法保存领取恢复记录，本次领取尚未提交；请刷新确认原记录");
+                ActivityRewardFailure(UiText.Get(UiTextIds.GAME_PLAYERFEATURES_0018));
                 return;
             }
             _pendingActivityReward = request;
@@ -118,13 +119,13 @@ namespace MmorpgClient.Game.PlayerFeatures
                     || request.ConfigurationRevision == 0 || !Guid.TryParseExact(request.RequestId, "D", out var uuid) || uuid == Guid.Empty)
                     throw new InvalidOperationException();
                 _pendingActivityReward = request;
-                ActivityRewardError = "有待确认的活跃奖励，正在恢复原领取";
+                ActivityRewardError = UiText.Get(UiTextIds.GAME_PLAYERFEATURES_0019);
                 OnChanged?.Invoke();
             }
             catch (Exception)
             {
                 _activityRecoveryBlocked = true;
-                ActivityRewardError = "领取恢复记录损坏或无法读取，请保留记录并联系支持";
+                ActivityRewardError = UiText.Get(UiTextIds.GAME_PLAYERFEATURES_0020);
                 OnChanged?.Invoke();
             }
         }
@@ -150,15 +151,15 @@ namespace MmorpgClient.Game.PlayerFeatures
                     BusyActivityReward = false;
                     // snapshot表示当前周期，成功收据表示原请求。不能据新周期快照推断旧周期领取结果。
                     if (response.RequestId != request.RequestId)
-                    { DeferActivityRecovery("领取结果身份不符，请刷新恢复原请求"); return; }
+                    { DeferActivityRecovery(UiText.Get(UiTextIds.GAME_PLAYERFEATURES_0021)); return; }
                     if (response.Snapshot != null && Activities != null) Activities.Vitality = response.Snapshot;
                     // scene合同保证先查原账本，业务拒绝仅发生在提交前；传输/信封错误没有这个保证。
                     if (HasTip(response.ErrorMessage) && !TipFaults.IsFault(response.ErrorMessage.Id) && !response.Claimed)
                     {
                         try { ActivityRewardRecovery.Clear(playerId, ActivityRecord(request)); }
-                        catch (Exception) { DeferActivityRecovery("领取被拒绝，本机恢复记录尚未清理，请刷新重试"); return; }
+                        catch (Exception) { DeferActivityRecovery(UiText.Get(UiTextIds.GAME_PLAYERFEATURES_0022)); return; }
                         _pendingActivityReward = null;
-                        ActivityRewardFailure(DescribeActivityRewardTip("无法领取活跃奖励", response.ErrorMessage));
+                        ActivityRewardFailure(DescribeActivityRewardTip(UiText.Get(UiTextIds.GAME_PLAYERFEATURES_0023), response.ErrorMessage));
                         if (!IsCurrent(epoch, playerId)) return;
                         RequestActivities();
                         if (IsCurrent(epoch, playerId)) RefreshActivityAssets(epoch, playerId);
@@ -167,7 +168,7 @@ namespace MmorpgClient.Game.PlayerFeatures
                     if (response.Claimed && response.Durable && !HasTip(response.ErrorMessage))
                     {
                         try { ActivityRewardRecovery.Clear(playerId, ActivityRecord(request)); }
-                        catch (Exception) { DeferActivityRecovery("奖励已确认领取，本机恢复记录尚未清理，请刷新重试"); return; }
+                        catch (Exception) { DeferActivityRecovery(UiText.Get(UiTextIds.GAME_PLAYERFEATURES_0024)); return; }
                         _pendingActivityReward = null;
                         _activityRecoveryAtMs = 0;
                         ActivityRewardError = string.Empty;
@@ -180,8 +181,8 @@ namespace MmorpgClient.Game.PlayerFeatures
                         return;
                     }
                     DeferActivityRecovery(HasTip(response.ErrorMessage)
-                        ? DescribeTip("领取尚未确认", response.ErrorMessage)
-                        : response.Claimed ? "领取正在持久化，请稍候确认" : "领取结果尚未确认，请刷新恢复原请求");
+                        ? DescribeTip(UiText.Get(UiTextIds.GAME_PLAYERFEATURES_0025), response.ErrorMessage)
+                        : response.Claimed ? UiText.Get(UiTextIds.GAME_PLAYERFEATURES_0026) : UiText.Get(UiTextIds.GAME_PLAYERFEATURES_0027));
                 },
                 error =>
                 {
@@ -189,8 +190,8 @@ namespace MmorpgClient.Game.PlayerFeatures
                     ++_activityRewardRequest;
                     BusyActivityReward = false;
                     DeferActivityRecovery(TryParseEnvelopeTip(error, out uint tip)
-                        ? DescribeTip("领取尚未确认", new TipInfoMessage { Id = tip })
-                        : "网络异常，领取结果尚未确认；原请求已保留");
+                        ? DescribeTip(UiText.Get(UiTextIds.GAME_PLAYERFEATURES_0025), new TipInfoMessage { Id = tip })
+                        : UiText.Get(UiTextIds.GAME_PLAYERFEATURES_0028));
                 });
         }
 
@@ -225,13 +226,13 @@ namespace MmorpgClient.Game.PlayerFeatures
                 {
                     if (!Current()) return;
                     if (HasTip(response.ErrorMessage) || !ValidBag(response.Bag, CharacterBagType))
-                    { ActivityRewardFailure("人物背包同步失败，请刷新背包"); return; }
+                    { ActivityRewardFailure(UiText.Get(UiTextIds.GAME_PLAYERFEATURES_0029)); return; }
                     _bags[CharacterBagType] = response.Bag;
                     OnChanged?.Invoke();
                 },
                 error =>
                 {
-                    if (Current()) ActivityRewardFailure("人物背包暂未同步，请刷新背包");
+                    if (Current()) ActivityRewardFailure(UiText.Get(UiTextIds.GAME_PLAYERFEATURES_0030));
                 });
         }
 
@@ -242,14 +243,14 @@ namespace MmorpgClient.Game.PlayerFeatures
         /// </summary>
         private static string DescribeActivityRewardTip(string operation, TipInfoMessage tip) => tip.Id switch
         {
-            (uint)reward_error.KRewardPeriodEnded => "本期活跃已结束，不能再领取；已领到的奖励以背包为准",
-            (uint)reward_error.KRewardAlreadyClaimed => "该奖励已经领取过了",
+            (uint)reward_error.KRewardPeriodEnded => UiText.Get(UiTextIds.GAME_PLAYERFEATURES_0031),
+            (uint)reward_error.KRewardAlreadyClaimed => UiText.Get(UiTextIds.GAME_PLAYERFEATURES_0032),
             _ => DescribeTip(operation, tip),
         };
 
         private void ActivityRewardFailure(string message)
         {
-            ActivityRewardError = string.IsNullOrWhiteSpace(message) ? "奖励暂不可领取，请刷新活动" : message;
+            ActivityRewardError = string.IsNullOrWhiteSpace(message) ? UiText.Get(UiTextIds.GAME_PLAYERFEATURES_0033) : message;
             OnChanged?.Invoke();
         }
 

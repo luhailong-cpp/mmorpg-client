@@ -2,6 +2,7 @@ using System;
 using System.Globalization;
 using MmorpgClient.Game.Battle;
 using MmorpgClient.Net;
+using MmorpgClient.Localization;
 
 namespace MmorpgClient.Game.TravelPass
 {
@@ -21,13 +22,13 @@ namespace MmorpgClient.Game.TravelPass
         public const float MinWriteIntervalSeconds = 0.5f;
         public const float RateLimitBackoffSeconds = 1.5f;
 
-        public const string UnsupportedMessage = "当前服务器尚未开放游历手记。";
-        public const string StatePendingMessage = "正在同步游历手记进度…";
-        public const string UnlockPendingMessage = "正在解锁典藏手记…";
-        public const string ClaimPendingMessage = "正在领取游历奖励…";
-        public const string EquipPendingMessage = "正在切换游历纪念外显…";
+        public static string UnsupportedMessage => UiText.Get(UiTextIds.GAME_TRAVELPASS_0001);
+        public static string StatePendingMessage => UiText.Get(UiTextIds.GAME_TRAVELPASS_0002);
+        public static string UnlockPendingMessage => UiText.Get(UiTextIds.GAME_TRAVELPASS_0003);
+        public static string ClaimPendingMessage => UiText.Get(UiTextIds.GAME_TRAVELPASS_0004);
+        public static string EquipPendingMessage => UiText.Get(UiTextIds.GAME_TRAVELPASS_0005);
         public const string TooFastMessage = "操作太快了，请稍候再试。";
-        public const string RecoveryMessage = "网络异常，操作结果未知。请重新连接或重登后核对进度与背包。";
+        public static string RecoveryMessage => UiText.Get(UiTextIds.GAME_TRAVELPASS_0006);
 
         private const string ServerTipPrefix = "server tip=";
 
@@ -195,7 +196,7 @@ namespace MmorpgClient.Game.TravelPass
                             return;
                         }
                         if (response.Snapshot != null) State = response.Snapshot;
-                        SetStatus("已解锁典藏手记（永不过期），可随时领取已达成档位奖励！", false);
+                        SetStatus(UiText.Get(UiTextIds.GAME_TRAVELPASS_0007), false);
                         Changed?.Invoke();
                         PremiumUnlocked?.Invoke();
                         completed?.Invoke(true);
@@ -284,8 +285,8 @@ namespace MmorpgClient.Game.TravelPass
                         if (response.Snapshot != null) State = response.Snapshot;
                         uint claimed = response.ClaimedCount;
                         SetStatus(claimed > 1
-                            ? $"已领取 {claimed} 档游历奖励（绑定道具已入背包）。"
-                            : "已领取游历奖励（绑定道具已入背包）。", false);
+                            ? UiText.Format(UiTextIds.GAME_TRAVELPASS_0008,claimed)
+                            : UiText.Get(UiTextIds.GAME_TRAVELPASS_0009), false);
                         if (response.Bag != null) BagReceived?.Invoke(response.Bag);
                         Changed?.Invoke();
                         RewardClaimed?.Invoke(claimed);
@@ -326,7 +327,7 @@ namespace MmorpgClient.Game.TravelPass
             }
             if (!Ready)
             {
-                RejectLocally("尚未连接到游戏。");
+                RejectLocally(UiText.Get(UiTextIds.GAME_AFKPASS_0032));
                 completed?.Invoke(false);
                 return false;
             }
@@ -384,8 +385,8 @@ namespace MmorpgClient.Game.TravelPass
                     }
                     if (response.Snapshot != null) State = response.Snapshot;
                     SetStatus(string.IsNullOrEmpty(normalized)
-                        ? (cosmeticSlot == TravelPassModels.CosmeticSlotFrame ? "已卸下纪念头像框。" : "已卸下纪念称谓。")
-                        : $"已佩戴「{TravelPassModels.ResolveCosmeticName(State, normalized)}」。", false);
+                        ? (cosmeticSlot == TravelPassModels.CosmeticSlotFrame ? UiText.Get(UiTextIds.GAME_TRAVELPASS_0010) : UiText.Get(UiTextIds.GAME_TRAVELPASS_0011))
+                        : UiText.Format(UiTextIds.GAME_TRAVELPASS_0012,TravelPassModels.ResolveCosmeticName(State, normalized)), false);
                     Changed?.Invoke();
                     completed?.Invoke(true);
                 },
@@ -395,11 +396,11 @@ namespace MmorpgClient.Game.TravelPass
                     EquipPending = false;
                     uint tipId = ParseEnvelopeTip(error);
                     if (string.Equals(error, RpcGuard.CircuitOpenError, StringComparison.Ordinal))
-                        SetStatus("游历手记服务暂时繁忙，请稍后重试。", true);
+                        SetStatus(UiText.Get(UiTextIds.GAME_TRAVELPASS_0013), true);
                     else if (tipId != 0)
                         HandleWriteTip(tipId);
                     else
-                        SetStatus("外显切换失败，请稍后重试。", true);
+                        SetStatus(UiText.Get(UiTextIds.GAME_TRAVELPASS_0014), true);
                     Changed?.Invoke();
                     completed?.Invoke(false);
                 });
@@ -422,7 +423,7 @@ namespace MmorpgClient.Game.TravelPass
             }
             if (!Ready)
             {
-                RejectLocally("尚未连接到游戏。");
+                RejectLocally(UiText.Get(UiTextIds.GAME_AFKPASS_0032));
                 completed?.Invoke(false);
                 return false;
             }
@@ -443,7 +444,7 @@ namespace MmorpgClient.Game.TravelPass
             _nextWriteAt = now + MinWriteIntervalSeconds;
             SelectActivePending = true;
             int generation = _generation;
-            SetStatus("正在切换在研手记…", false);
+            SetStatus(UiText.Get(UiTextIds.GAME_TRAVELPASS_0015), false);
             Changed?.Invoke();
 
             _net.Call(_messageIds.SelectActive, new global::SelectActiveTravelPassRequest { PassId = passId },
@@ -461,7 +462,7 @@ namespace MmorpgClient.Game.TravelPass
                         return;
                     }
                     if (response.Snapshot != null) State = response.Snapshot;
-                    SetStatus($"已将「{State?.Name ?? $"第 {passId} 期"}」设为在研手记，后续战斗自动累计本期游历点。", false);
+                    SetStatus(UiText.Format(UiTextIds.GAME_TRAVELPASS_0017,State?.Name ?? UiText.Format(UiTextIds.GAME_TRAVELPASS_0016,passId)), false);
                     Changed?.Invoke();
                     completed?.Invoke(true);
                 },
@@ -471,7 +472,7 @@ namespace MmorpgClient.Game.TravelPass
                     SelectActivePending = false;
                     uint tipId = ParseEnvelopeTip(error);
                     if (tipId != 0) HandleWriteTip(tipId);
-                    else SetStatus("切换在研手记失败，请稍后重试。", true);
+                    else SetStatus(UiText.Get(UiTextIds.GAME_TRAVELPASS_0018), true);
                     Changed?.Invoke();
                     completed?.Invoke(false);
                 });
@@ -526,7 +527,7 @@ namespace MmorpgClient.Game.TravelPass
             }
             if (!Ready)
             {
-                RejectLocally("尚未连接到游戏。");
+                RejectLocally(UiText.Get(UiTextIds.GAME_AFKPASS_0032));
                 completed?.Invoke(false);
                 return false;
             }
@@ -593,11 +594,11 @@ namespace MmorpgClient.Game.TravelPass
                     }
                     else if (string.Equals(error, RpcGuard.CircuitOpenError, StringComparison.Ordinal))
                     {
-                        SetStatus("游历手记服务暂时繁忙，请稍后重试。", true);
+                        SetStatus(UiText.Get(UiTextIds.GAME_TRAVELPASS_0013), true);
                     }
                     else
                     {
-                        SetStatus("游历手记进度读取失败，请稍后重试。", true);
+                        SetStatus(UiText.Get(UiTextIds.GAME_TRAVELPASS_0019), true);
                     }
                     Changed?.Invoke();
                 });
@@ -619,7 +620,7 @@ namespace MmorpgClient.Game.TravelPass
             uint tipId = ParseEnvelopeTip(error);
             if (!resent && string.Equals(error, RpcGuard.CircuitOpenError, StringComparison.Ordinal))
             {
-                SetStatus("游历手记服务暂时繁忙，请稍后重试。", true);
+                SetStatus(UiText.Get(UiTextIds.GAME_TRAVELPASS_0013), true);
             }
             else if (!resent && tipId != 0 && tipId != (uint)common_error.KServiceUnavailable)
             {

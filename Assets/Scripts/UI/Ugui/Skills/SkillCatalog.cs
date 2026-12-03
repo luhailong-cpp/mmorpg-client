@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
+using MmorpgClient.Localization;
 
 namespace MmorpgClient.UI.Ugui.Skills
 {
@@ -17,7 +18,7 @@ namespace MmorpgClient.UI.Ugui.Skills
             EnsureLoaded();
             return Index.TryGetValue(id, out var entry) ? entry : null;
         }
-        public static string Name(uint id) => Find(id)?.name ?? $"技能{id}";
+        public static string Name(uint id) => Find(id)?.name ?? UiText.Format(UiTextIds.GAME_BATTLE_0169,id);
         public static IReadOnlyList<SkillDefinition> ForClass(uint classId)
         {
             EnsureLoaded();

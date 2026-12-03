@@ -7,6 +7,7 @@ using MmorpgClient.World;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+using MmorpgClient.Localization;
 
 namespace MmorpgClient.UI.Ugui.Tournament
 {
@@ -209,16 +210,16 @@ namespace MmorpgClient.UI.Ugui.Tournament
         /// <summary>现查 ItemTable 获取物品中文名，不缓存行引用，防热更失效。</summary>
         public static string ResolveItemName(uint itemId)
         {
-            if (itemId == 0u) return "物品";
+            if (itemId == 0u) return UiText.Get(UiTextIds.UI_GAMEPLAY_0993);
             var row = ItemTableManager.Instance.FindById(itemId);
             if (row != null && !string.IsNullOrEmpty(row.Name)) return row.Name;
             return itemId switch
             {
-                3403u => "重铸砂",
-                3406u => "悟道残页",
-                3407u => "绝学残卷",
-                20u => "灵兽口粮",
-                _ => $"道具 #{itemId}",
+                3403u => UiText.Get(UiTextIds.UI_TOURNAMENT_0001),
+                3406u => UiText.Get(UiTextIds.UI_TOURNAMENT_0002),
+                3407u => UiText.Get(UiTextIds.UI_TOURNAMENT_0003),
+                20u => UiText.Get(UiTextIds.UI_TOURNAMENT_0004),
+                _ => UiText.Format(UiTextIds.UI_TOURNAMENT_0005,itemId),
             };
         }
 
@@ -377,7 +378,7 @@ namespace MmorpgClient.UI.Ugui.Tournament
                 }
                 else
                 {
-                    Label("NeutralGlyph", root, 0f, 0f, size, size, "道", size * 0.4f, Jade,
+                    Label("NeutralGlyph", root, 0f, 0f, size, size, UiText.Get(UiTextIds.UI_GAMEPLAY_0969), size * 0.4f, Jade,
                         TextAlignmentOptions.Center, bold: true);
                 }
             }

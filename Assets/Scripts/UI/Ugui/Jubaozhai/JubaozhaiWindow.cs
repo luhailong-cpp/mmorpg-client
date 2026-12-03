@@ -7,6 +7,7 @@ using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
 using static MmorpgClient.UI.Ugui.Jubaozhai.JubaozhaiArt;
+using MmorpgClient.Localization;
 
 namespace MmorpgClient.UI.Ugui.Jubaozhai
 {
@@ -60,32 +61,32 @@ namespace MmorpgClient.UI.Ugui.Jubaozhai
             _frameInput = _frame.gameObject.AddComponent<CanvasGroup>();
             NativeArt(_frame, "native-frame", 0, 0, 1932, 814);
             NativeHit(_frame, "JubaoClose", "", 1735, 60, 65, 62, Hide);
-            _topTabs[0] = Button(_frame, "JubaoTab_Consignment", "寄售列表", 507, 136, 253, 56,
+            _topTabs[0] = Button(_frame, "JubaoTab_Consignment", UiText.Get(UiTextIds.UI_JUBAOZHAI_0272), 507, 136, 253, 56,
                 () => State.SetTab(JubaozhaiTab.Consignment), key: "tab_normal", fontSize: 30);
-            _topTabs[1] = Button(_frame, "JubaoTab_PublicNotice", "公示列表", 763, 136, 245, 56,
+            _topTabs[1] = Button(_frame, "JubaoTab_PublicNotice", UiText.Get(UiTextIds.UI_JUBAOZHAI_0273), 763, 136, 245, 56,
                 () => State.SetTab(JubaozhaiTab.PublicNotice), key: "tab_normal", fontSize: 30);
-            Button(_frame, "JubaoCommerce", "交易中心", 1027, 136, 380, 53,
+            Button(_frame, "JubaoCommerce", UiText.Get(UiTextIds.UI_JUBAOZHAI_0274), 1027, 136, 380, 53,
                 () => CommerceRequested?.Invoke(), fontSize: 27);
-            ExactButton(_frame, "JubaoEstimate", "估价", "estimate", 1418, 131, 149, 62,
-                () => ShowNotice("估价", "估价功能尚未开放，开放后可在此查看商品估价。"), fontSize: 27);
-            ExactButton(_frame, "JubaoRules", "规则", "rules", 1573, 131, 148, 62,
-                () => ShowNotice("万象阁规则", "寄售、公示、拍卖和货架规则尚未开放。交易规则以正式开放后的说明为准。"), fontSize: 27);
+            ExactButton(_frame, "JubaoEstimate", UiText.Get(UiTextIds.UI_JUBAOZHAI_0275), "estimate", 1418, 131, 149, 62,
+                () => ShowNotice(UiText.Get(UiTextIds.UI_JUBAOZHAI_0275), UiText.Get(UiTextIds.UI_JUBAOZHAI_0276)), fontSize: 27);
+            ExactButton(_frame, "JubaoRules", UiText.Get(UiTextIds.UI_FESTIVALBEAST_0005), "rules", 1573, 131, 148, 62,
+                () => ShowNotice(UiText.Get(UiTextIds.UI_JUBAOZHAI_0277), UiText.Get(UiTextIds.UI_JUBAOZHAI_0278)), fontSize: 27);
             _exactTopCaptions[0]=ExactArt(_topTabs[0].transform,"tab-consignment",69,8,159,36);
             _exactTopCaptions[1]=ExactArt(_topTabs[1].transform,"tab-public",37,9,139,42);
-            var clearSearch = Button(_frame, "JubaoClearSearch", "清空搜索", 200, 198, 263, 50,
+            var clearSearch = Button(_frame, "JubaoClearSearch", UiText.Get(UiTextIds.UI_JUBAOZHAI_0279), 200, 198, 263, 50,
                 () => { _search.SetTextWithoutNotify(""); State.SetSearch(""); }, key: "tab_normal", fontSize: 28);
             NativeArt(clearSearch.transform, "category-search", 19, 5, 35, 37);
-            _favoritesOnly = ExactButton(_frame,"JubaoFavoritesOnly","收藏","favorites-normal",199,249,264,50,
+            _favoritesOnly = ExactButton(_frame,"JubaoFavoritesOnly",UiText.Get(UiTextIds.UI_GAMEPLAY_0935),"favorites-normal",199,249,264,50,
                 () => State.SetFavoritesOnly(!State.FavoritesOnly),fontSize:29);
             _categoryScroll = NativeCategoryScroll(_frame, "JubaoCategories", 200, 304, 263, 431, out _categoryContent);
             NativeArt(_frame, "table-header", 500, 198, 1226, 51);
-            _sort = NativeHit(_frame, "JubaoSort", "默认排序 · 切换", 580, 204, 424, 39, CycleSort, 25);
-            Text(_frame, "信息", 1097, 204, 191, 39, 27, Color.clear, alignment: TextAlignmentOptions.Center);
+            _sort = NativeHit(_frame, "JubaoSort", UiText.Get(UiTextIds.UI_JUBAOZHAI_0280), 580, 204, 424, 39, CycleSort, 25);
+            Text(_frame, UiText.Get(UiTextIds.UI_JUBAOZHAI_0281), 1097, 204, 191, 39, 27, Color.clear, alignment: TextAlignmentOptions.Center);
             ExactArt(_frame,"column-info",1161,209,60,31).color=Ink;
-            Text(_frame, "剩余时间", 1517, 204, 169, 39, 27, Color.clear, alignment: TextAlignmentOptions.Center);
+            Text(_frame, UiText.Get(UiTextIds.UI_JUBAOZHAI_0282), 1517, 204, 169, 39, 27, Color.clear, alignment: TextAlignmentOptions.Center);
             ExactArt(_frame,"column-remaining",1528,209,131,31).color=Ink;
             _rowScroll = NativeCategoryScroll(_frame, "JubaoRowsViewport", 501, 247, 1224, 451, out _rows);
-            string[] sectionLabels = { "寄\n售", "拍\n卖", "货\n架" };
+            string[] sectionLabels = { UiText.Get(UiTextIds.UI_JUBAOZHAI_0283), UiText.Get(UiTextIds.UI_JUBAOZHAI_0284), UiText.Get(UiTextIds.UI_JUBAOZHAI_0285) };
             float[] sectionY = { 188, 351, 512 }, sectionHeight = { 159, 160, 147 };
             for (int i = 0; i < _sections.Length; i++)
             {
@@ -105,12 +106,12 @@ namespace MmorpgClient.UI.Ugui.Jubaozhai
             _previous = NativeButton(_frame, "JubaoPreviousPage", "", "page-previous", 985, 718, 47, 48, () => State.SetPage(State.PageNumber - 1));
             _pageLabel = Text(_frame, "1 / 1", 1036, 720, 96, 42, 25, alignment: TextAlignmentOptions.Center);
             _next = NativeButton(_frame, "JubaoNextPage", "", "page-next", 1134, 718, 47, 48, () => State.SetPage(State.PageNumber + 1));
-            _favorite = ExactButton(_frame, "JubaoFavorite", "收藏", "footer-favorite", 1294,704,171,64, ToggleSelectedFavorite, fontSize: 29);
-            _view = ExactButton(_frame, "JubaoView", "查看", "footer-view",1474,700,252,71, ShowSelectedDetails, fontSize: 36);
-            _selection = Text(_frame, "选择商品后可查看详情", 502, 771, 758, 19, 16, Muted);
+            _favorite = ExactButton(_frame, "JubaoFavorite", UiText.Get(UiTextIds.UI_GAMEPLAY_0935), "footer-favorite", 1294,704,171,64, ToggleSelectedFavorite, fontSize: 29);
+            _view = ExactButton(_frame, "JubaoView", UiText.Get(UiTextIds.UI_CORELOOP_0100), "footer-view",1474,700,252,71, ShowSelectedDetails, fontSize: 36);
+            _selection = Text(_frame, UiText.Get(UiTextIds.UI_JUBAOZHAI_0286), 502, 771, 758, 19, 16, Muted);
             _selection.gameObject.SetActive(false);
             NativeCategoryScroll(_frame, "JubaoStatusScroll", 502, 771, 1224, 26, out var statusContent);
-            _status = Text(statusContent, "万象阁尚未开放", 0, 0, 1218, 26, 20, Muted, true, TextAlignmentOptions.Center);
+            _status = Text(statusContent, UiText.Get(UiTextIds.UI_JUBAOZHAI_0287), 0, 0, 1218, 26, 20, Muted, true, TextAlignmentOptions.Center);
             State.Changed += StateChanged; Render();
         }
 
@@ -201,7 +202,7 @@ namespace MmorpgClient.UI.Ugui.Jubaozhai
             foreach (var listing in page.Items)
                 if (_remainingLabels.TryGetValue(listing.Id, out var label) && label != null) label.text = State.RemainingTime(listing);
             if (_modalRemainingText != null && _detailSnapshot != null)
-                _modalRemainingText.text = "剩余时间  " + State.RemainingTime(_detailSnapshot);
+                _modalRemainingText.text = UiText.Get(UiTextIds.UI_JUBAOZHAI_0288) + State.RemainingTime(_detailSnapshot);
         }
 
         private void StateChanged() { if (!_disposed) Render(); }
@@ -242,7 +243,7 @@ namespace MmorpgClient.UI.Ugui.Jubaozhai
             {
                 bool active = State.Subcategory == pair.Key;
                 Select(pair.Value, active, "tab_normal", "tab_selected");
-                SetButtonLabel(pair.Value, pair.Key.Length == 0 ? "全部" : pair.Key);
+                SetButtonLabel(pair.Value, pair.Key.Length == 0 ? UiText.Get(UiTextIds.UI_BATTLE_0091) : pair.Key);
                 if(_exactSubcategoryCaptions.TryGetValue(pair.Key,out var sourceCaption))
                 {
                     pair.Value.GetComponentInChildren<TMP_Text>().color=Color.clear;sourceCaption.color=active?Cream:Ink;
@@ -250,8 +251,8 @@ namespace MmorpgClient.UI.Ugui.Jubaozhai
                 }
             }
             if (!_search.isFocused) _search.SetTextWithoutNotify(State.Search);
-            _status.text = State.IsDemo ? "离线演示\n商品与价格均为样例" : State.ServerPaged ? ServerStatusText()
-                : State.ServiceAvailable ? "收藏仅在本次登录保留" : "万象阁尚未开放";
+            _status.text = State.IsDemo ? UiText.Get(UiTextIds.UI_JUBAOZHAI_0289) : State.ServerPaged ? ServerStatusText()
+                : State.ServiceAvailable ? UiText.Get(UiTextIds.UI_JUBAOZHAI_0290) : UiText.Get(UiTextIds.UI_JUBAOZHAI_0287);
             LayoutNativeStatus();
             var page = State.GetPage();
             _pageItems = page.Items;
@@ -267,7 +268,7 @@ namespace MmorpgClient.UI.Ugui.Jubaozhai
             _pageLabel.text = page.PageNumber + " / " + page.PageCount;
             _previous.interactable = page.PageNumber > 1;
             _next.interactable = page.PageNumber < page.PageCount;
-            SetButtonLabel(_favoritesOnly, "收藏");
+            SetButtonLabel(_favoritesOnly, UiText.Get(UiTextIds.UI_GAMEPLAY_0935));
             var favoriteMarker = _favoritesOnly.transform.Find("FavoriteMarker")?.GetComponent<TMP_Text>();
             if (favoriteMarker != null) { favoriteMarker.text = State.FavoritesOnly ? "✓" : "›"; favoriteMarker.color = State.FavoritesOnly ? Cream : Gold; }
             _favoritesOnly.image.sprite=QdaoUguiTheme.RequireSprite("UI/Ugui/JubaozhaiExact20261017/"+(State.FavoritesOnly?"favorites-selected":"favorites-normal"));
@@ -346,7 +347,7 @@ namespace MmorpgClient.UI.Ugui.Jubaozhai
             Text(row.transform, JubaozhaiCatalog.FormatPrice(item.Price), 226, 55, 350, 39, 30, QdaoUguiTheme.Html("#B82D25"));
             NativeSummary(row.transform, item.Summary, 590, 17, 407, 76, 27);
             _remainingLabels[item.Id] = Text(row.transform, State.RemainingTime(item), 1030, 26, 165, 48, 29, Ink, alignment: TextAlignmentOptions.Center);
-            var selected = Text(row.transform, item.Id == SelectedId ? "已选择" : State.IsFavorite(item.Id) ? "已收藏" : "", 1040, 77, 145, 24,
+            var selected = Text(row.transform, item.Id == SelectedId ? UiText.Get(UiTextIds.UI_JUBAOZHAI_0291) : State.IsFavorite(item.Id) ? UiText.Get(UiTextIds.UI_JUBAOZHAI_0292) : "", 1040, 77, 145, 24,
                 18, Gold, alignment: TextAlignmentOptions.Center);
             selected.name = "RowState";
         }
@@ -355,9 +356,9 @@ namespace MmorpgClient.UI.Ugui.Jubaozhai
         {
             Art(_rows, "empty_guide", 187, 53, 409, 341, true);
             NativeArt(_rows, "empty-bubble", 504, 128, 451, 150);
-            string title = State.FavoritesOnly ? "当前筛选下暂无收藏" : !string.IsNullOrWhiteSpace(State.Search) ? "未找到符合条件的商品" : JubaozhaiCatalog.EmptyTitle;
+            string title = State.FavoritesOnly ? UiText.Get(UiTextIds.UI_JUBAOZHAI_0293) : !string.IsNullOrWhiteSpace(State.Search) ? UiText.Get(UiTextIds.UI_JUBAOZHAI_0294) : JubaozhaiCatalog.EmptyTitle;
             Text(_rows, title, 579, 155, 316, 53, 29, alignment: TextAlignmentOptions.Center);
-            Text(_rows, !State.IsDemo && !State.ServiceAvailable ? "万象阁服务尚未连接" : JubaozhaiCatalog.EmptyDescription, 579, 210, 316, 43,
+            Text(_rows, !State.IsDemo && !State.ServiceAvailable ? UiText.Get(UiTextIds.GAME_JUBAOZHAI_0126) : JubaozhaiCatalog.EmptyDescription, 579, 210, 316, 43,
                 27, Muted, alignment: TextAlignmentOptions.Center);
         }
 
@@ -368,7 +369,7 @@ namespace MmorpgClient.UI.Ugui.Jubaozhai
             {
                 pair.Value.image.sprite = Load(pair.Key == id ? "row_selected" : "row_normal");
                 var state = pair.Value.transform.Find("RowState")?.GetComponent<TMP_Text>();
-                if (state != null) state.text = pair.Key == id ? "已选择" : State.IsFavorite(pair.Key) ? "已收藏" : "";
+                if (state != null) state.text = pair.Key == id ? UiText.Get(UiTextIds.UI_JUBAOZHAI_0291) : State.IsFavorite(pair.Key) ? UiText.Get(UiTextIds.UI_JUBAOZHAI_0292) : "";
             }
             UpdateSelection();
             BoundNavigation(_frame);
@@ -385,7 +386,7 @@ namespace MmorpgClient.UI.Ugui.Jubaozhai
             var listing = SelectedListing();
             _favorite.interactable = listing != null;
             _view.interactable = listing != null;
-            SetButtonLabel(_favorite, listing != null && State.IsFavorite(listing.Id) ? "取消收藏" : "收藏");
+            SetButtonLabel(_favorite, listing != null && State.IsFavorite(listing.Id) ? UiText.Get(UiTextIds.UI_GAMEPLAY_0934) : UiText.Get(UiTextIds.UI_GAMEPLAY_0935));
             bool isFavorite=listing!=null&&State.IsFavorite(listing.Id);
             _favorite.image.sprite=QdaoUguiTheme.RequireSprite("UI/Ugui/JubaozhaiExact20261017/"+(isFavorite?"footer-cancel":"footer-favorite"));
             var favoriteText=_favorite.GetComponentInChildren<TMP_Text>();
@@ -394,9 +395,9 @@ namespace MmorpgClient.UI.Ugui.Jubaozhai
             favoriteText.rectTransform.sizeDelta=new Vector2(96,64);
             favoriteText.fontSize=isFavorite?23:29;
 
-            if (_modalFavorite != null) SetButtonLabel(_modalFavorite, listing != null && State.IsFavorite(listing.Id) ? "取消收藏" : "收藏");
+            if (_modalFavorite != null) SetButtonLabel(_modalFavorite, listing != null && State.IsFavorite(listing.Id) ? UiText.Get(UiTextIds.UI_GAMEPLAY_0934) : UiText.Get(UiTextIds.UI_GAMEPLAY_0935));
             if (_modalStatusText != null) _modalStatusText.text = ModalStatusText();
-            _selection.text = listing == null ? "选择商品后可查看详情" : "已选择 · " + listing.Name;
+            _selection.text = listing == null ? UiText.Get(UiTextIds.UI_JUBAOZHAI_0286) : UiText.Get(UiTextIds.UI_JUBAOZHAI_0295) + listing.Name;
         }
 
         private void ToggleSelectedFavorite()
@@ -409,42 +410,42 @@ namespace MmorpgClient.UI.Ugui.Jubaozhai
         {
             var item = SelectedListing();
             if (item == null) return;
-            var panel = OpenModal("商品详情", 1220, 760);
+            var panel = OpenModal(UiText.Get(UiTextIds.UI_JUBAOZHAI_0296), 1220, 760);
             _detailSnapshot = item;
             DrawIcon(panel, item, 70, 118, 166);
             Text(panel, item.Name, 274, 124, 848, 70, 42);
-            Text(panel, "编号 " + item.Id, 276, 207, 800, 44, 27, Muted);
+            Text(panel, UiText.Get(UiTextIds.UI_JUBAOZHAI_0297) + item.Id, 276, 207, 800, 44, 27, Muted);
             Text(panel, item.Summary, 70, 310, 1040, 50, 31);
-            Text(panel, "价格  " + JubaozhaiCatalog.FormatPrice(item.Price), 70, 369, 640, 54, 36, Gold);
-            _modalRemainingText = Text(panel, "剩余时间  " + State.RemainingTime(item), 738, 369, 412, 54, 28, Muted);
+            Text(panel, UiText.Get(UiTextIds.UI_JUBAOZHAI_0298) + JubaozhaiCatalog.FormatPrice(item.Price), 70, 369, 640, 54, 36, Gold);
+            _modalRemainingText = Text(panel, UiText.Get(UiTextIds.UI_JUBAOZHAI_0288) + State.RemainingTime(item), 738, 369, 412, 54, 28, Muted);
             var detailsScroll = CreateScroll(panel, "JubaoDetailScroll", 70, 449, 1080, 132, out var details);
-            var body = Text(details, string.IsNullOrWhiteSpace(item.Details) ? "暂无更多商品说明。" : item.Details,
+            var body = Text(details, string.IsNullOrWhiteSpace(item.Details) ? UiText.Get(UiTextIds.UI_JUBAOZHAI_0299) : item.Details,
                 0, 0, 1044, 128, 28, Muted, true, TextAlignmentOptions.TopLeft);
             float textHeight = Mathf.Max(128, body.GetPreferredValues(body.text, 1044, 0).y + 10);
             body.rectTransform.sizeDelta = new Vector2(1044, textHeight);
             details.sizeDelta = new Vector2(1044, textHeight);
             detailsScroll.verticalNormalizedPosition = 1;
             _modalStatusText = Text(panel, ModalStatusText(), 72, 610, 680, 40, 24, Muted);
-            _modalFavorite = Button(panel, "JubaoModalFavorite", State.IsFavorite(item.Id) ? "取消收藏" : "收藏",
+            _modalFavorite = Button(panel, "JubaoModalFavorite", State.IsFavorite(item.Id) ? UiText.Get(UiTextIds.UI_GAMEPLAY_0934) : UiText.Get(UiTextIds.UI_GAMEPLAY_0935),
                 70, 670, 226, 62, ToggleSelectedFavorite);
-            Button(panel, "JubaoContactSeller", "联系卖家", 314, 670, 260, 62,
-                () => ShowNotice("联系卖家", "联系卖家功能尚未开放，暂时无法发起联系。"));
-            Button(panel, "JubaoPurchase", "查看可交易商品", 690, 670, 440, 62,
+            Button(panel, "JubaoContactSeller", UiText.Get(UiTextIds.UI_JUBAOZHAI_0300), 314, 670, 260, 62,
+                () => ShowNotice(UiText.Get(UiTextIds.UI_JUBAOZHAI_0300), UiText.Get(UiTextIds.UI_JUBAOZHAI_0301)));
+            Button(panel, "JubaoPurchase", UiText.Get(UiTextIds.UI_JUBAOZHAI_0302), 690, 670, 440, 62,
                 () => CommerceRequested?.Invoke(), true);
             BoundNavigation(_modal);
             // 放在弹窗建好之后:描述写回会触发重绘本弹窗,State 按条去重,不会形成请求循环。
             if (State.ServerPaged) State.RequestDetail(item.Id);
         }
 
-        private string ServerStatusText() => string.IsNullOrEmpty(State.Status) ? "收藏已同步至账号" : State.Status;
+        private string ServerStatusText() => string.IsNullOrEmpty(State.Status) ? UiText.Get(UiTextIds.UI_JUBAOZHAI_0303) : State.Status;
         // 建弹窗与 UpdateSelection 共用同一取值:本地模式结果恒定,重复赋值不改变显示。
-        private string ModalStatusText() => State.IsDemo ? "离线演示商品，仅用于界面预览" : State.ServerPaged ? ServerStatusText() : "收藏仅在本次登录保留";
+        private string ModalStatusText() => State.IsDemo ? UiText.Get(UiTextIds.UI_JUBAOZHAI_0304) : State.ServerPaged ? ServerStatusText() : UiText.Get(UiTextIds.UI_JUBAOZHAI_0290);
 
         private void ShowNotice(string title, string message)
         {
             var panel = OpenModal(title, 1000, 480);
             Text(panel, message, 90, 143, 820, 181, 34, Muted, true, TextAlignmentOptions.Center);
-            Button(panel, "JubaoNoticeConfirm", "知道了", 350, 369, 300, 67, CloseModal, true);
+            Button(panel, "JubaoNoticeConfirm", UiText.Get(UiTextIds.UI_BATTLE_0143), 350, 369, 300, 67, CloseModal, true);
             BoundNavigation(_modal);
         }
 
@@ -529,8 +530,8 @@ namespace MmorpgClient.UI.Ugui.Jubaozhai
         private void CycleSort() => State.SetSort((JubaozhaiSort)(((int)State.Sort + 1) % 5));
         private static string SortLabel(JubaozhaiSort sort) => sort switch
         {
-            JubaozhaiSort.PriceAscending => "价格从低到高", JubaozhaiSort.PriceDescending => "价格从高到低",
-            JubaozhaiSort.LevelDescending => "等级从高到低", JubaozhaiSort.RemainingTimeAscending => "剩余时间从短到长", _ => "默认排序"
+            JubaozhaiSort.PriceAscending => UiText.Get(UiTextIds.UI_JUBAOZHAI_0305), JubaozhaiSort.PriceDescending => UiText.Get(UiTextIds.UI_JUBAOZHAI_0306),
+            JubaozhaiSort.LevelDescending => UiText.Get(UiTextIds.UI_JUBAOZHAI_0307), JubaozhaiSort.RemainingTimeAscending => UiText.Get(UiTextIds.UI_JUBAOZHAI_0308), _ => UiText.Get(UiTextIds.UI_JUBAOZHAI_0309)
         };
 
         private static void DrawIcon(UnityEngine.Transform parent, JubaozhaiListing item, float x, float y, float size)
@@ -555,8 +556,8 @@ namespace MmorpgClient.UI.Ugui.Jubaozhai
                 {
                     string category = item.Category switch
                     {
-                        JubaozhaiCategory.Pet => "宠", JubaozhaiCategory.Weapon => "武",
-                        JubaozhaiCategory.Armor => "防", _ => "套"
+                        JubaozhaiCategory.Pet => UiText.Get(UiTextIds.UI_JUBAOZHAI_0310), JubaozhaiCategory.Weapon => UiText.Get(UiTextIds.UI_JUBAOZHAI_0311),
+                        JubaozhaiCategory.Armor => UiText.Get(UiTextIds.UI_JUBAOZHAI_0312), _ => UiText.Get(UiTextIds.UI_JUBAOZHAI_0313)
                     };
                     RoundBadge(parent, "JubaoCategoryBadge", category,
                         x + size * (equipment ? .942f : .115f), y + size * .644f,

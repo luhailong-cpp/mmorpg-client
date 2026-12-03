@@ -5,6 +5,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 using Image = UnityEngine.UI.Image;
+using MmorpgClient.Localization;
 
 namespace MmorpgClient.UI.Ugui.Battle
 {
@@ -128,7 +129,7 @@ namespace MmorpgClient.UI.Ugui.Battle
 
             _detailButton = BattleUiWidgets.CreateTextButton(
                 "BannerDetail", _root, DetailBtnX, 18f, DetailBtnW, 56f,
-                "详情", 20f, BattleUiStyle.ButtonPlate, BattleUiStyle.ButtonText);
+                UiText.Get(UiTextIds.UI_BATTLE_0138), 20f, BattleUiStyle.ButtonPlate, BattleUiStyle.ButtonText);
             BattleRoundCounter.ApplyNineSlice(_detailButton.Plate, "button_9slice");
             BattleFidelityArt.Button(_detailButton.Button, primary: false);
             _detailButton.Button.onClick.AddListener(HandleDetailClicked);
@@ -184,7 +185,7 @@ namespace MmorpgClient.UI.Ugui.Battle
             _group.blocksRaycasts = true;
 
             int holdSeconds = Mathf.Max(0, autoDismissSeconds);
-            _dismissButton.SetText(holdSeconds > 0 ? $"{holdSeconds}s" : "收起");
+            _dismissButton.SetText(holdSeconds > 0 ? $"{holdSeconds}s" : UiText.Get(UiTextIds.UI_BATTLE_0139));
 
             RealtimeTween.To(0f, 1f, FadeInSeconds)
                 .SetEase(RealtimeEase.CubicOut)

@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Text;
+using MmorpgClient.Localization;
 
 namespace MmorpgClient.Game.TrialJournal
 {
@@ -96,26 +97,26 @@ namespace MmorpgClient.Game.TrialJournal
 
         public static string VowShortLabel(uint vowBit) => vowBit switch
         {
-            VowBanControl => "禁控硬破",
-            VowSingleArtifact => "单宝轻装",
-            VowNoPet => "无宠孤剑",
-            VowTightRounds => "紧缩回合",
-            _ => "誓约",
+            VowBanControl => UiText.Get(UiTextIds.GAME_TRIALJOURNAL_0007),
+            VowSingleArtifact => UiText.Get(UiTextIds.GAME_TRIALJOURNAL_0008),
+            VowNoPet => UiText.Get(UiTextIds.GAME_TRIALJOURNAL_0009),
+            VowTightRounds => UiText.Get(UiTextIds.GAME_TRIALJOURNAL_0010),
+            _ => UiText.Get(UiTextIds.GAME_TRIALJOURNAL_0011),
         };
 
         public static string VowDescription(uint vowBit) => vowBit switch
         {
-            VowBanControl => "本方禁用控制技，硬解首领机制",
-            VowSingleArtifact => "本场仅首槽法宝生效",
-            VowNoPet => "本场不召唤灵宠出战",
-            VowTightRounds => "回合上限压缩约三成（至少 6 回合）",
+            VowBanControl => UiText.Get(UiTextIds.GAME_TRIALJOURNAL_0012),
+            VowSingleArtifact => UiText.Get(UiTextIds.GAME_TRIALJOURNAL_0013),
+            VowNoPet => UiText.Get(UiTextIds.GAME_TRIALJOURNAL_0014),
+            VowTightRounds => UiText.Get(UiTextIds.GAME_TRIALJOURNAL_0015),
             _ => "",
         };
 
         public static string FormatVowSummary(uint vowMask)
         {
             uint valid = vowMask & VowMaskAll;
-            if (valid == 0u) return "无誓约";
+            if (valid == 0u) return UiText.Get(UiTextIds.GAME_TRIALJOURNAL_0016);
             var parts = new List<string>(4);
             for (int i = 0; i < AllVowBits.Length; i++)
             {
@@ -137,11 +138,11 @@ namespace MmorpgClient.Game.TrialJournal
             switch (sceneConfigId)
             {
                 case 2u:
-                    entryId = 401u; dungeonConfigId = 113u; bossTitle = "风眼妖尊"; return true;
+                    entryId = 401u; dungeonConfigId = 113u; bossTitle = UiText.Get(UiTextIds.GAME_TRIALJOURNAL_0017); return true;
                 case 5u:
-                    entryId = 402u; dungeonConfigId = 114u; bossTitle = "水镜妖尊"; return true;
+                    entryId = 402u; dungeonConfigId = 114u; bossTitle = UiText.Get(UiTextIds.GAME_TRIALJOURNAL_0018); return true;
                 case 3u:
-                    entryId = 403u; dungeonConfigId = 115u; bossTitle = "潮汐妖尊"; return true;
+                    entryId = 403u; dungeonConfigId = 115u; bossTitle = UiText.Get(UiTextIds.GAME_TRIALJOURNAL_0019); return true;
                 default:
                     entryId = 0u; dungeonConfigId = 0u; bossTitle = ""; return false;
             }
@@ -149,27 +150,27 @@ namespace MmorpgClient.Game.TrialJournal
 
         public static string WildSceneName(uint sceneConfigId) => sceneConfigId switch
         {
-            2u => "八景岛",
-            3u => "月汐湾",
-            5u => "碧渊水宫",
-            _ => $"野外地图#{sceneConfigId}",
+            2u => UiText.Get(UiTextIds.GAME_GUILD_0251),
+            3u => UiText.Get(UiTextIds.GAME_GUILD_0252),
+            5u => UiText.Get(UiTextIds.GAME_GUILD_0253),
+            _ => UiText.Format(UiTextIds.GAME_TRIALJOURNAL_0020,sceneConfigId),
         };
 
         /// <summary>卷三季游奇谈对应赛季显示名（对齐 SeasonRule S1–S10 权威主题名）。</summary>
         public static string SeasonDisplayName(uint seasonId) => seasonId switch
         {
-            1u => "破阵之季",
-            2u => "玄脉之季",
-            3u => "离火之季",
-            4u => "青木之季",
-            5u => "玄水之季",
-            6u => "厚土之季",
-            7u => "庚金之季",
-            8u => "太阴之季",
-            9u => "天雷之季",
-            10u => "混元之季",
-            0u => "常驻试炼",
-            _ => $"第{seasonId}季",
+            1u => UiText.Get(UiTextIds.GAME_TRIALJOURNAL_0021),
+            2u => UiText.Get(UiTextIds.GAME_TRIALJOURNAL_0022),
+            3u => UiText.Get(UiTextIds.GAME_TRIALJOURNAL_0023),
+            4u => UiText.Get(UiTextIds.GAME_TRIALJOURNAL_0024),
+            5u => UiText.Get(UiTextIds.GAME_TRIALJOURNAL_0025),
+            6u => UiText.Get(UiTextIds.GAME_TRIALJOURNAL_0026),
+            7u => UiText.Get(UiTextIds.GAME_TRIALJOURNAL_0027),
+            8u => UiText.Get(UiTextIds.GAME_TRIALJOURNAL_0028),
+            9u => UiText.Get(UiTextIds.GAME_TRIALJOURNAL_0029),
+            10u => UiText.Get(UiTextIds.GAME_TRIALJOURNAL_0030),
+            0u => UiText.Get(UiTextIds.GAME_TRIALJOURNAL_0031),
+            _ => UiText.Format(UiTextIds.GAME_TRIALJOURNAL_0032,seasonId),
         };
 
         /// <summary>
@@ -201,13 +202,13 @@ namespace MmorpgClient.Game.TrialJournal
             var entry = FindEntry(snapshot, card.JournalEntryId);
             string title = entry != null && !string.IsNullOrEmpty(entry.DisplayName)
                 ? entry.DisplayName
-                : $"试炼格#{card.JournalEntryId}";
-            string vowText = card.VowMask != 0u ? $" · 誓约:{FormatVowSummary(card.VowMask)}" : "";
-            string partyText = card.PartySize > 1u ? $"{card.PartySize}人" : "单人";
-            string text = $"【试炼约战】{title} {partyText}{card.TotalRounds}回合{vowText} 来破纪录 {ChallengeCardTagPrefix}{card.CardId}{ChallengeCardTagSuffix}";
+                : UiText.Format(UiTextIds.GAME_TRIALJOURNAL_0033,card.JournalEntryId);
+            string vowText = card.VowMask != 0u ? UiText.Format(UiTextIds.GAME_TRIALJOURNAL_0034,FormatVowSummary(card.VowMask)) : "";
+            string partyText = card.PartySize > 1u ? UiText.Format(UiTextIds.GAME_TRIALJOURNAL_0035,card.PartySize) : UiText.Get(UiTextIds.GAME_TRIALJOURNAL_0036);
+            string text = UiText.Format(UiTextIds.GAME_TRIALJOURNAL_0037,title,partyText,card.TotalRounds,vowText,ChallengeCardTagPrefix,card.CardId,ChallengeCardTagSuffix);
             if (text.Length > 120)
             {
-                text = $"【试炼约战】{title} {card.TotalRounds}回合 {ChallengeCardTagPrefix}{card.CardId}{ChallengeCardTagSuffix}";
+                text = UiText.Format(UiTextIds.GAME_TRIALJOURNAL_0038,title,card.TotalRounds,ChallengeCardTagPrefix,card.CardId,ChallengeCardTagSuffix);
             }
             return text;
         }
@@ -244,34 +245,34 @@ namespace MmorpgClient.Game.TrialJournal
         public const uint BoundReforgeSandItemId = 3403u;
         public const uint BoundArtifactVoucherItemId = 3404u;
 
-        public const string LegacyRecordOnlyHint = "本版暂无纪录，战法印已保留";
+        public static string LegacyRecordOnlyHint => UiText.Get(UiTextIds.GAME_TRIALJOURNAL_0039);
 
         /// <summary>将服务端 trial_journal_error 与通用错误码转换为中文提示（禁止手写数字）。</summary>
         public static string DescribeTip(uint tipId) => tipId switch
         {
-            (uint)trial_journal_error.KTrialJournalUnavailable => "试炼志服务暂不可用，请稍后再试。",
-            (uint)trial_journal_error.KTrialJournalFrozen => "当前角色状态暂不可操作试炼志，请稍后再试。",
-            (uint)trial_journal_error.KTrialJournalInBattle => "战斗中暂不能领取里程碑或兑换法宝，请在结算后重试。",
-            (uint)trial_journal_error.KTrialJournalMilestoneNotFound => "目标里程碑不存在或已下线。",
-            (uint)trial_journal_error.KTrialJournalMilestoneNotReached => "尚未达标，继续点亮更多战法印后再来领取。",
-            (uint)trial_journal_error.KTrialJournalMilestoneAlreadyClaimed => "该里程碑奖励已领取。",
-            (uint)trial_journal_error.KTrialJournalBagFull => "人物背包空间不足，请先腾出空位后再试。",
-            (uint)trial_journal_error.KTrialJournalVoucherNotEnough => "自用法宝拓印不足，请在试炼志里程碑中收集。",
-            (uint)trial_journal_error.KTrialJournalArtifactInvalid => "目标法宝不可使用自用法宝拓印兑换。",
-            (uint)common_error.KRateLimitExceeded => "操作太快了，请稍候再试。",
-            (uint)common_error.KServiceUnavailable => "服务暂时不可用，请稍后再试。",
-            (uint)common_error.KInvalidParameter => "请求参数无效，请刷新页面后再试。",
-            _ => $"操作失败（{tipId}）。",
+            (uint)trial_journal_error.KTrialJournalUnavailable => UiText.Get(UiTextIds.GAME_TRIALJOURNAL_0040),
+            (uint)trial_journal_error.KTrialJournalFrozen => UiText.Get(UiTextIds.GAME_TRIALJOURNAL_0041),
+            (uint)trial_journal_error.KTrialJournalInBattle => UiText.Get(UiTextIds.GAME_TRIALJOURNAL_0042),
+            (uint)trial_journal_error.KTrialJournalMilestoneNotFound => UiText.Get(UiTextIds.GAME_TRIALJOURNAL_0043),
+            (uint)trial_journal_error.KTrialJournalMilestoneNotReached => UiText.Get(UiTextIds.GAME_TRIALJOURNAL_0044),
+            (uint)trial_journal_error.KTrialJournalMilestoneAlreadyClaimed => UiText.Get(UiTextIds.GAME_TRIALJOURNAL_0045),
+            (uint)trial_journal_error.KTrialJournalBagFull => UiText.Get(UiTextIds.GAME_TRIALJOURNAL_0046),
+            (uint)trial_journal_error.KTrialJournalVoucherNotEnough => UiText.Get(UiTextIds.GAME_TRIALJOURNAL_0047),
+            (uint)trial_journal_error.KTrialJournalArtifactInvalid => UiText.Get(UiTextIds.GAME_TRIALJOURNAL_0048),
+            (uint)common_error.KRateLimitExceeded => UiText.Get(UiTextIds.GAME_AFKPASS_0028),
+            (uint)common_error.KServiceUnavailable => UiText.Get(UiTextIds.GAME_AFKPASS_0029),
+            (uint)common_error.KInvalidParameter => UiText.Get(UiTextIds.GAME_APPEARANCE_0111),
+            _ => UiText.Format(UiTextIds.GAME_APPEARANCE_0112,tipId),
         };
 
         /// <summary>战法印槽位短标签（1=通，2=守，3=巧，4=速）。</summary>
         public static string SealSlotLabel(uint sealSlotKind) => sealSlotKind switch
         {
-            1u => "通",
-            2u => "守",
-            3u => "巧",
-            4u => "速",
-            _ => "印",
+            1u => UiText.Get(UiTextIds.GAME_TRIALJOURNAL_0049),
+            2u => UiText.Get(UiTextIds.GAME_TRIALJOURNAL_0050),
+            3u => UiText.Get(UiTextIds.GAME_TRIALJOURNAL_0051),
+            4u => UiText.Get(UiTextIds.GAME_TRIALJOURNAL_0052),
+            _ => UiText.Get(UiTextIds.GAME_TRIALJOURNAL_0053),
         };
 
         /// <summary>查找指定卷册视图。</summary>
@@ -374,25 +375,25 @@ namespace MmorpgClient.Game.TrialJournal
             var sb = new StringBuilder(64);
             if (loadout.PetTableId != 0)
             {
-                string petName = ResolveName(petNameLookup, loadout.PetTableId, $"灵宠#{loadout.PetTableId}");
-                sb.Append("灵宠·").Append(petName);
+                string petName = ResolveName(petNameLookup, loadout.PetTableId, UiText.Format(UiTextIds.GAME_CORELOOP_0389,loadout.PetTableId));
+                sb.Append(UiText.Get(UiTextIds.GAME_TRIALJOURNAL_0054)).Append(petName);
             }
             if (loadout.ArtifactEffectIds != null && loadout.ArtifactEffectIds.Count > 0)
             {
                 if (sb.Length > 0) sb.Append("  |  ");
-                sb.Append("法宝·");
+                sb.Append(UiText.Get(UiTextIds.GAME_TRIALJOURNAL_0055));
                 for (int i = 0; i < loadout.ArtifactEffectIds.Count; i++)
                 {
                     if (i > 0) sb.Append(" / ");
                     uint effectId = loadout.ArtifactEffectIds[i];
-                    sb.Append(ResolveName(artifactNameLookup, effectId, $"法宝#{effectId}"));
+                    sb.Append(ResolveName(artifactNameLookup, effectId, UiText.Format(UiTextIds.GAME_TRIALJOURNAL_0056,effectId)));
                 }
             }
             if (loadout.SeasonSealId != 0)
             {
                 if (sb.Length > 0) sb.Append("  |  ");
-                string sealName = ResolveName(seasonSealNameLookup, loadout.SeasonSealId, $"赛季印#{loadout.SeasonSealId}");
-                sb.Append("赛季印·").Append(sealName);
+                string sealName = ResolveName(seasonSealNameLookup, loadout.SeasonSealId, UiText.Format(UiTextIds.GAME_TRIALJOURNAL_0057,loadout.SeasonSealId));
+                sb.Append(UiText.Get(UiTextIds.GAME_TRIALJOURNAL_0058)).Append(sealName);
             }
             return sb.ToString();
         }
@@ -402,11 +403,11 @@ namespace MmorpgClient.Game.TrialJournal
         {
             if (coop == null || coop.BestRounds == 0) return "";
             var sb = new StringBuilder(64);
-            sb.Append(coop.BestRounds).Append("回合");
-            if (coop.PartySize > 0) sb.Append(" · ").Append(coop.PartySize).Append("人合战");
+            sb.Append(coop.BestRounds).Append(UiText.Get(UiTextIds.GAME_TRIALJOURNAL_0059));
+            if (coop.PartySize > 0) sb.Append(" · ").Append(coop.PartySize).Append(UiText.Get(UiTextIds.GAME_TRIALJOURNAL_0060));
             if (coop.TeammateNames != null && coop.TeammateNames.Count > 0)
             {
-                sb.Append("（同行：");
+                sb.Append(UiText.Get(UiTextIds.GAME_TRIALJOURNAL_0061));
                 for (int i = 0; i < coop.TeammateNames.Count; i++)
                 {
                     if (i > 0) sb.Append("、");
@@ -455,43 +456,43 @@ namespace MmorpgClient.Game.TrialJournal
             switch (raw)
             {
                 case "boss_trial:normal:rejuvenation":
-                    target = new TrialJumpTarget(TrialJumpKind.BossTrial, 101u, 1u, "rejuvenation", "单人 / 组队均可挑战");
+                    target = new TrialJumpTarget(TrialJumpKind.BossTrial, 101u, 1u, "rejuvenation", UiText.Get(UiTextIds.GAME_TRIALJOURNAL_0062));
                     return true;
                 case "boss_trial:hard:rejuvenation":
-                    target = new TrialJumpTarget(TrialJumpKind.BossTrial, 102u, 2u, "rejuvenation", "单人 / 组队均可挑战（需先通任意普通试炼）");
+                    target = new TrialJumpTarget(TrialJumpKind.BossTrial, 102u, 2u, "rejuvenation", UiText.Get(UiTextIds.GAME_TRIALJOURNAL_0063));
                     return true;
                 case "boss_trial:normal:bulwark":
-                    target = new TrialJumpTarget(TrialJumpKind.BossTrial, 103u, 1u, "bulwark", "单人 / 组队均可挑战");
+                    target = new TrialJumpTarget(TrialJumpKind.BossTrial, 103u, 1u, "bulwark", UiText.Get(UiTextIds.GAME_TRIALJOURNAL_0062));
                     return true;
                 case "boss_trial:hard:bulwark":
-                    target = new TrialJumpTarget(TrialJumpKind.BossTrial, 104u, 2u, "bulwark", "单人 / 组队均可挑战（需先通任意普通试炼）");
+                    target = new TrialJumpTarget(TrialJumpKind.BossTrial, 104u, 2u, "bulwark", UiText.Get(UiTextIds.GAME_TRIALJOURNAL_0063));
                     return true;
                 case "boss_trial:normal:barrier":
-                    target = new TrialJumpTarget(TrialJumpKind.BossTrial, 105u, 1u, "barrier", "单人 / 组队均可挑战");
+                    target = new TrialJumpTarget(TrialJumpKind.BossTrial, 105u, 1u, "barrier", UiText.Get(UiTextIds.GAME_TRIALJOURNAL_0062));
                     return true;
                 case "boss_trial:hard:barrier":
-                    target = new TrialJumpTarget(TrialJumpKind.BossTrial, 106u, 2u, "barrier", "单人 / 组队均可挑战（需先通任意普通试炼）");
+                    target = new TrialJumpTarget(TrialJumpKind.BossTrial, 106u, 2u, "barrier", UiText.Get(UiTextIds.GAME_TRIALJOURNAL_0063));
                     return true;
                 case "boss_trial:normal:venom":
-                    target = new TrialJumpTarget(TrialJumpKind.BossTrial, 107u, 1u, "venom", "单人 / 组队均可挑战");
+                    target = new TrialJumpTarget(TrialJumpKind.BossTrial, 107u, 1u, "venom", UiText.Get(UiTextIds.GAME_TRIALJOURNAL_0062));
                     return true;
                 case "boss_trial:hard:venom":
-                    target = new TrialJumpTarget(TrialJumpKind.BossTrial, 108u, 2u, "venom", "单人 / 组队均可挑战（需先通任意普通试炼）");
+                    target = new TrialJumpTarget(TrialJumpKind.BossTrial, 108u, 2u, "venom", UiText.Get(UiTextIds.GAME_TRIALJOURNAL_0063));
                     return true;
                 case "boss_trial:hard:dual_guard":
-                    target = new TrialJumpTarget(TrialJumpKind.BossTrial, 112u, 2u, "dual_guard", "单人 / 组队均可挑战（仅困难 · 需先通任意普通试炼）");
+                    target = new TrialJumpTarget(TrialJumpKind.BossTrial, 112u, 2u, "dual_guard", UiText.Get(UiTextIds.GAME_TRIALJOURNAL_0064));
                     return true;
                 case "boss_trial:normal:rescue":
-                    target = new TrialJumpTarget(TrialJumpKind.BossTrial, 109u, 1u, "rescue", "单人 / 组队均可挑战");
+                    target = new TrialJumpTarget(TrialJumpKind.BossTrial, 109u, 1u, "rescue", UiText.Get(UiTextIds.GAME_TRIALJOURNAL_0062));
                     return true;
                 case "boss_trial:wild:wind":
-                    target = new TrialJumpTarget(TrialJumpKind.BossTrial, 113u, 1u, "wild_wind", "需前往八景岛挑战明雷首领（1–5人）", 2u);
+                    target = new TrialJumpTarget(TrialJumpKind.BossTrial, 113u, 1u, "wild_wind", UiText.Get(UiTextIds.GAME_TRIALJOURNAL_0065), 2u);
                     return true;
                 case "boss_trial:wild:bell":
-                    target = new TrialJumpTarget(TrialJumpKind.BossTrial, 114u, 1u, "wild_bell", "需前往碧渊水宫挑战明雷首领（1–5人）", 5u);
+                    target = new TrialJumpTarget(TrialJumpKind.BossTrial, 114u, 1u, "wild_bell", UiText.Get(UiTextIds.GAME_TRIALJOURNAL_0066), 5u);
                     return true;
                 case "boss_trial:wild:tide":
-                    target = new TrialJumpTarget(TrialJumpKind.BossTrial, 115u, 1u, "wild_tide", "需前往月汐湾挑战明雷首领（1–5人）", 3u);
+                    target = new TrialJumpTarget(TrialJumpKind.BossTrial, 115u, 1u, "wild_tide", UiText.Get(UiTextIds.GAME_TRIALJOURNAL_0067), 3u);
                     return true;
             }
             const string polarityPrefix = "polarity_5v5:";
@@ -499,7 +500,7 @@ namespace MmorpgClient.Game.TrialJournal
                 && uint.TryParse(raw.Substring(polarityPrefix.Length), NumberStyles.None, CultureInfo.InvariantCulture, out uint polarityDungeon)
                 && polarityDungeon != 0)
             {
-                target = new TrialJumpTarget(TrialJumpKind.Polarity5v5, polarityDungeon, 0u, "polarity_5v5", "单人报名物法易势 5V5 匹配");
+                target = new TrialJumpTarget(TrialJumpKind.Polarity5v5, polarityDungeon, 0u, "polarity_5v5", UiText.Get(UiTextIds.GAME_TRIALJOURNAL_0068));
                 return true;
             }
             const string rankedPrefix = "ranked_pvp:";
@@ -507,7 +508,7 @@ namespace MmorpgClient.Game.TrialJournal
                 && uint.TryParse(raw.Substring(rankedPrefix.Length), NumberStyles.None, CultureInfo.InvariantCulture, out uint rankedDungeon)
                 && rankedDungeon != 0)
             {
-                target = new TrialJumpTarget(TrialJumpKind.RankedPvp, rankedDungeon, 0u, "ranked_pvp", "前往论剑排位界面选择档位");
+                target = new TrialJumpTarget(TrialJumpKind.RankedPvp, rankedDungeon, 0u, "ranked_pvp", UiText.Get(UiTextIds.GAME_TRIALJOURNAL_0069));
                 return true;
             }
             return false;
@@ -595,37 +596,37 @@ namespace MmorpgClient.Game.TrialJournal
             var sb = new StringBuilder(96);
             if (result.TrialNewlyLitSealIds != null && result.TrialNewlyLitSealIds.Count > 0)
             {
-                sb.Append("新点亮战法印：");
+                sb.Append(UiText.Get(UiTextIds.GAME_TRIALJOURNAL_0070));
                 var entry = FindEntry(snapshot, result.TrialJournalEntryId);
                 for (int i = 0; i < result.TrialNewlyLitSealIds.Count; i++)
                 {
                     if (i > 0) sb.Append("、");
                     uint sealId = result.TrialNewlyLitSealIds[i];
                     string title = FindSealTitle(entry, sealId);
-                    sb.Append(string.IsNullOrEmpty(title) ? $"战法印#{sealId}" : title);
+                    sb.Append(string.IsNullOrEmpty(title) ? UiText.Format(UiTextIds.GAME_TRIALJOURNAL_0071,sealId) : title);
                 }
             }
             if (result.TrialNewSoloBest)
             {
                 if (sb.Length > 0) sb.Append("  ·  ");
-                sb.Append("刷新单人破阵纪录");
-                if (result.TotalRounds > 0) sb.Append('（').Append(result.TotalRounds).Append("回合）");
+                sb.Append(UiText.Get(UiTextIds.GAME_TRIALJOURNAL_0072));
+                if (result.TotalRounds > 0) sb.Append('（').Append(result.TotalRounds).Append(UiText.Get(UiTextIds.GAME_TRIALJOURNAL_0073));
             }
             if (result.TrialNewCoopBest)
             {
                 if (sb.Length > 0) sb.Append("  ·  ");
-                sb.Append("刷新好友合战纪录");
-                if (result.TotalRounds > 0) sb.Append('（').Append(result.TotalRounds).Append("回合）");
+                sb.Append(UiText.Get(UiTextIds.GAME_TRIALJOURNAL_0074));
+                if (result.TotalRounds > 0) sb.Append('（').Append(result.TotalRounds).Append(UiText.Get(UiTextIds.GAME_TRIALJOURNAL_0073));
             }
             if (result.TrialNewVowBest && result.TrialVowMask != 0u)
             {
                 if (sb.Length > 0) sb.Append("  ·  ");
-                sb.Append("刷新誓约纪录（").Append(FormatVowSummary(result.TrialVowMask)).Append('）');
+                sb.Append(UiText.Get(UiTextIds.GAME_TRIALJOURNAL_0075)).Append(FormatVowSummary(result.TrialVowMask)).Append('）');
             }
             else if (result.TrialVowMask != 0u)
             {
                 if (sb.Length > 0) sb.Append("  ·  ");
-                sb.Append("试炼誓约：").Append(FormatVowSummary(result.TrialVowMask));
+                sb.Append(UiText.Get(UiTextIds.GAME_TRIALJOURNAL_0076)).Append(FormatVowSummary(result.TrialVowMask));
             }
             return sb.ToString();
         }

@@ -5,7 +5,10 @@ using System.Linq;
 using Google.Protobuf;
 using Mailpb;
 using MmorpgClient.Game.Battle;
+using MmorpgClient.Game.Common;
+using MmorpgClient.Localization;
 using MmorpgClient.Net;
+using MmorpgClient.Table;
 
 namespace MmorpgClient.Game.Mail
 {
@@ -48,10 +51,10 @@ namespace MmorpgClient.Game.Mail
         }
         private void Request(MailRequest request)
         {
-            if(!Current()){_state.Fail(request.Generation,"邮件连接尚未就绪，请重新进入角色。");return;}
+            if(!Current()){_state.Fail(request.Generation,UiText.Get(UiTextIds.GAME_MAIL_0001));return;}
             _uiGeneration=request.Generation;int generation=++_generation;
-            var ids=new List<ulong>();foreach(string id in request.MessageIds){if(!ulong.TryParse(id,NumberStyles.None,CultureInfo.InvariantCulture,out ulong value)||value==0){_state.Fail(request.Generation,"邮件标识无效，请刷新。");return;}ids.Add(value);}
-            if(ids.Count>100&&request.Operation!=MailOperation.ClaimAll){_state.Fail(request.Generation,"每次最多操作100封邮件，请分批领取。");return;}
+            var ids=new List<ulong>();foreach(string id in request.MessageIds){if(!ulong.TryParse(id,NumberStyles.None,CultureInfo.InvariantCulture,out ulong value)||value==0){_state.Fail(request.Generation,UiText.Get(UiTextIds.GAME_MAIL_0002));return;}ids.Add(value);}
+            if(ids.Count>100&&request.Operation!=MailOperation.ClaimAll){_state.Fail(request.Generation,UiText.Get(UiTextIds.GAME_MAIL_0003));return;}
             switch(request.Operation)
             {
                 case MailOperation.Refresh: Fetch(generation,0,new List<MailMessage>(),"");break;
@@ -60,8 +63,8 @@ namespace MmorpgClient.Game.Mail
                 case MailOperation.ClaimAll:
                     ClaimBatch(generation,ids,0,"");break;
                 case MailOperation.Delete:
-                    var delete=new DeleteMailsRequest();delete.MailIds.Add(ids);Call(generation,MessageIds.MailDeleteMails,delete,DeleteMailsResponse.Parser,r=>Fetch(generation,0,new List<MailMessage>(),r.ProtectedMailIds.Count>0?"尚未送达或未领取的附件已保留。":DescribeTip(r.ErrorMessage)));break;
-                case MailOperation.ClearRead: Call(generation,MessageIds.MailClearReadMails,new ClearReadMailsRequest(),ClearReadMailsResponse.Parser,r=>Fetch(generation,0,new List<MailMessage>(),r.ProtectedMailIds.Count>0?"需要保留的附件邮件未清理。":DescribeTip(r.ErrorMessage)));break;
+                    var delete=new DeleteMailsRequest();delete.MailIds.Add(ids);Call(generation,MessageIds.MailDeleteMails,delete,DeleteMailsResponse.Parser,r=>Fetch(generation,0,new List<MailMessage>(),r.ProtectedMailIds.Count>0?UiText.Get(UiTextIds.GAME_MAIL_0004):DescribeTip(r.ErrorMessage)));break;
+                case MailOperation.ClearRead: Call(generation,MessageIds.MailClearReadMails,new ClearReadMailsRequest(),ClearReadMailsResponse.Parser,r=>Fetch(generation,0,new List<MailMessage>(),r.ProtectedMailIds.Count>0?UiText.Get(UiTextIds.GAME_MAIL_0005):DescribeTip(r.ErrorMessage)));break;
             }
         }
         private void ClaimBatch(int generation,List<ulong> ids,int offset,string message)
@@ -69,7 +72,7 @@ namespace MmorpgClient.Game.Mail
             var request=new ClaimMailAttachmentsRequest();request.MailIds.Add(ids.Skip(offset).Take(100));
             Call(generation,MessageIds.MailClaimMailAttachments,request,ClaimMailAttachmentsResponse.Parser,response=>
             {string result=DescribeTip(response.ErrorMessage);if(result.Length==0)result=response.Results.Select(x=>DescribeTip(x.ErrorMessage)).FirstOrDefault(x=>x.Length>0)??message;
-                if(response.ErrorMessage?.Id>0||offset+100>=ids.Count){Fetch(generation,0,new List<MailMessage>(),result.Length==0?"附件状态已更新。":result);return;}
+                if(response.ErrorMessage?.Id>0||offset+100>=ids.Count){Fetch(generation,0,new List<MailMessage>(),result.Length==0?UiText.Get(UiTextIds.GAME_MAIL_0006):result);return;}
                 ClaimBatch(generation,ids,offset+100,result);});
         }
         private void Fetch(int generation,ulong before,List<MailMessage> messages,string message)
@@ -81,7 +84,7 @@ namespace MmorpgClient.Game.Mail
                 ulong next=response.NextBeforeMailId;
                 if(next!=0)
                 {
-                    if((before!=0&&next>=before)||messages.Count>=1000){_state.Fail(_uiGeneration,"邮件列表超出本次同步范围，请稍后重试。");return;}
+                    if((before!=0&&next>=before)||messages.Count>=1000){_state.Fail(_uiGeneration,UiText.Get(UiTextIds.GAME_MAIL_0007));return;}
                     Fetch(generation,next,messages,message);return;
                 }
                 var claimed=new HashSet<string>(messages.Where(m=>m.Claimed).Select(m=>m.Id),StringComparer.Ordinal);
@@ -101,24 +104,72 @@ namespace MmorpgClient.Game.Mail
             {if(completed||!Current()||generation!=_generation)return;completed=true;_waiting=false;if(!_state.IsPending(_uiGeneration))return;receive(response);},_=>
             {if(completed||!Current()||generation!=_generation)return;completed=true;_waiting=false;Quarantine();});
         }
-        private void Quarantine(){RequiresReconnect=true;++_generation;_waiting=false;_state.SetUnavailable("邮件操作结果尚未确认，请重连后刷新；附件会由服务器继续送达。");}
+        private void Quarantine(){RequiresReconnect=true;++_generation;_waiting=false;_state.SetUnavailable(UiText.Get(UiTextIds.GAME_MAIL_0008));}
         private void Disconnected(){if(_disposed)return;++_generation;_waiting=false;_state.Reset();}
         public static MailMessage Map(MailView value)
         {
-            var result=new MailMessage{Id=value.MailId.ToString(CultureInfo.InvariantCulture),Title=value.Title,Body=value.Body,Sender=value.Kind==MailKind.Guild?"帮会来信":value.Kind==MailKind.System?"系统来信":"奖励来信",Category=value.Kind==MailKind.Personal?MailCategory.Reward:MailCategory.System,SentAt=(long)Math.Min(value.SentMs/1000,(ulong)long.MaxValue),ExpiresAt=(long)Math.Min(value.ExpireMs/1000,(ulong)long.MaxValue),IsRead=value.IsRead,Claimed=value.ClaimState==MailClaimState.MailClaimClaimed,DeliveryPending=value.ClaimState==MailClaimState.MailClaimPending,RequiresManual=value.ClaimState==MailClaimState.MailClaimManual||(uint)value.ClaimState>(uint)MailClaimState.MailClaimManual};
-            if(value.Attachments!=null){foreach(var currency in value.Attachments.Currencies)result.Rewards.Add(new MailReward{Name="货币 "+currency.CurrencyType,IconKey="round_badge_lotus",Count=currency.Amount>long.MaxValue?long.MaxValue:(long)currency.Amount});foreach(var item in value.Attachments.Items)result.Rewards.Add(new MailReward{Name="物品 "+item.ConfigId,IconKey="icon-chest",Count=item.Count});}return result;
+            uint senderTextId = value.Kind == MailKind.Guild
+                ? UiTextIds.SERVER_MAIL_SENDER_GUILD
+                : value.Kind == MailKind.System
+                    ? UiTextIds.SERVER_MAIL_SENDER_SYSTEM
+                    : UiTextIds.SERVER_MAIL_SENDER_REWARD;
+            var result = new MailMessage
+            {
+                Id = value.MailId.ToString(CultureInfo.InvariantCulture),
+                RawTitle = value.Title ?? string.Empty,
+                RawBody = value.Body ?? string.Empty,
+                Title = UiText.ResolveServerText(value.Title, allowLocalizedToken: true),
+                Body = UiText.ResolveServerText(value.Body, allowLocalizedToken: true),
+                SenderTextId = senderTextId,
+                Sender = UiText.Get(senderTextId),
+                Category = value.Kind == MailKind.Personal ? MailCategory.Reward : MailCategory.System,
+                SentAt = (long)Math.Min(value.SentMs / 1000, (ulong)long.MaxValue),
+                ExpiresAt = (long)Math.Min(value.ExpireMs / 1000, (ulong)long.MaxValue),
+                IsRead = value.IsRead,
+                Claimed = value.ClaimState == MailClaimState.MailClaimClaimed,
+                DeliveryPending = value.ClaimState == MailClaimState.MailClaimPending,
+                RequiresManual = value.ClaimState == MailClaimState.MailClaimManual || (uint)value.ClaimState > (uint)MailClaimState.MailClaimManual
+            };
+            if (value.Attachments != null)
+            {
+                foreach (var currency in value.Attachments.Currencies)
+                {
+                    result.Rewards.Add(new MailReward
+                    {
+                        Name = CurrencyLabels.Name(currency.CurrencyType, UiText.Get(UiTextIds.GAME_JUBAOZHAI_0019) + currency.CurrencyType),
+                        IconKey = "round_badge_lotus",
+                        Count = currency.Amount > long.MaxValue ? long.MaxValue : (long)currency.Amount,
+                        IsCurrency = true,
+                        CurrencyType = currency.CurrencyType,
+                    });
+                }
+                foreach (var item in value.Attachments.Items)
+                {
+                    string itemName = ItemTableManager.Instance.FindById(item.ConfigId)?.Name;
+                    if (string.IsNullOrEmpty(itemName))
+                        itemName = UiText.GetTableText("Item", item.ConfigId, "name", UiText.Get(UiTextIds.GAME_MAIL_0009) + item.ConfigId);
+                    result.Rewards.Add(new MailReward
+                    {
+                        Name = itemName,
+                        IconKey = "icon-chest",
+                        Count = item.Count,
+                        ItemConfigId = item.ConfigId,
+                    });
+                }
+            }
+            return result;
         }
         public static string DescribeTip(TipInfoMessage tip)=>tip==null||tip.Id==0?"":tip.Id switch
         {
-            (uint)mail_error.KMailNotFound=>"邮件不存在或已删除。",
-            (uint)mail_error.KMailExpired=>"邮件已过期。",
-            (uint)mail_error.KMailRecipientBoxFull=>"收件箱已满，请先整理邮件。",
-            (uint)mail_error.KMailAttachmentInvalid=>"附件暂时无法领取，请联系支持。",
-            (uint)mail_error.KMailRequestConflict=>"邮件状态已变化，请刷新后再试。",
-            (uint)mail_error.KMailClaimPending=>"附件正在送达，请稍候刷新。",
-            (uint)mail_error.KMailClaimManual=>"附件需要协助处理，邮件已保留。",
-            (uint)mail_error.KMailAttachmentProtected=>"附件尚未处理完成，邮件已保留。",
-            _=>"邮件服务暂时未完成请求，请稍后重试。"
+            (uint)mail_error.KMailNotFound=>UiText.Get(UiTextIds.GAME_MAIL_0010),
+            (uint)mail_error.KMailExpired=>UiText.Get(UiTextIds.GAME_MAIL_0011),
+            (uint)mail_error.KMailRecipientBoxFull=>UiText.Get(UiTextIds.GAME_MAIL_0012),
+            (uint)mail_error.KMailAttachmentInvalid=>UiText.Get(UiTextIds.GAME_MAIL_0013),
+            (uint)mail_error.KMailRequestConflict=>UiText.Get(UiTextIds.GAME_MAIL_0014),
+            (uint)mail_error.KMailClaimPending=>UiText.Get(UiTextIds.GAME_MAIL_0015),
+            (uint)mail_error.KMailClaimManual=>UiText.Get(UiTextIds.GAME_MAIL_0016),
+            (uint)mail_error.KMailAttachmentProtected=>UiText.Get(UiTextIds.GAME_MAIL_0017),
+            _=>UiText.Get(UiTextIds.GAME_MAIL_0018)
         };
         public void Dispose(){if(_disposed)return;_disposed=true;++_generation;_state.ActionRequested-=Request;_net.Disconnected-=Disconnected;}
     }

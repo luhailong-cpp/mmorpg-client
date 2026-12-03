@@ -22,6 +22,7 @@ using MmorpgClient.World.Tianyong;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+using MmorpgClient.Localization;
 #if ENABLE_INPUT_SYSTEM
 using UnityEngine.InputSystem;
 #endif
@@ -125,7 +126,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             }
 
             // 归元城专属「归元八友」入口正式接入 WorldHudNavigation 右侧常驻列，彻底杜绝与其他 HUD 重叠
-            _rosterEntry = GameplayUiArt.Button(_hud, "归元八友", 0, 0, 264, 74,
+            _rosterEntry = GameplayUiArt.Button(_hud, UiText.Get(UiTextIds.UI_GAMEPLAY_0213), 0, 0, 264, 74,
                 () => OpenNpcDialog(CityNpcCatalog.Npcs[0]), true, true, fontSize: 28);
             _rosterEntry.name = "GuiyuanNpcRosterEntry";
             WorldHudNavigation.Register(WorldHudEntry.CityNpc, (RectTransform)_rosterEntry.transform,
@@ -390,7 +391,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             }
             if (controller.ServerDriven)
             {
-                ShowToast("当前处于组队跟随中，请暂离后再自行前往。");
+                ShowToast(UiText.Get(UiTextIds.UI_GAMEPLAY_0214));
                 return;
             }
             var npcFeet = new Vector3(npc.WorldX, 0f, npc.WorldZ);
@@ -403,7 +404,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             _approachingNpc = npc;
             _approachTarget = target;
             _approachDeadline = Time.unscaledTime + ApproachTimeoutSeconds;
-            ShowToast($"正在前往归元城 · {npc.LandmarkLabel}拜访「{npc.Name}」…");
+            ShowToast(UiText.Format(UiTextIds.UI_GAMEPLAY_0215,npc.LandmarkLabel,npc.Name));
         }
 
         private void TickApproach()
@@ -488,7 +489,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             }
             if (CityNpcCatalog.TryMatchSeriesCoopBubble(localAppearance, companionIds, ++_coopBubbleSeed, out var matched))
             {
-                ShowToast($"[{matched.SeriesName} · 同游彩蛋] {matched.Line}");
+                ShowToast(UiText.Format(UiTextIds.UI_GAMEPLAY_0216,matched.SeriesName,matched.Line));
                 var storyteller = FindActor("guiyuan_storyteller");
                 storyteller?.ShowBubble(matched.Line, 3.8f);
                 return;
@@ -506,7 +507,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             var matchEntry = TeamUiRoot.Instance?.MatchEntry ?? BattleUiRoot.Instance?.MatchEntry;
             if (matchEntry == null)
             {
-                ShowToast("战斗匹配模块尚未就绪，请稍候重试。");
+                ShowToast(UiText.Get(UiTextIds.UI_GAMEPLAY_0217));
                 return;
             }
             uint charPreset = enc.AllowsFreePreset && useFreePreset ? enc.RecommendedCharacterPresetId : 0u;
@@ -538,7 +539,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             var card = BuildCurrentCallingCard(activeId, ResolveArchiveName(activeId));
             string text = card.FormatShareText();
             GUIUtility.systemCopyBuffer = text;
-            ShowToast("已复制人物「江湖名帖」到剪贴板，可直接发给道友！");
+            ShowToast(UiText.Get(UiTextIds.UI_GAMEPLAY_0218));
         }
 
         private void DispatchShortcut(CityNpcShortcutKind kind)
@@ -643,7 +644,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                 string titleName = MmorpgClient.Game.TravelPass.TravelPassModels.ResolveCosmeticName(
                     travelPassSnap, travelPassSnap.EquippedTitleKey);
                 if (!string.IsNullOrWhiteSpace(titleName))
-                    seasonHonors.Add("游历·" + titleName);
+                    seasonHonors.Add(UiText.Get(UiTextIds.UI_GAMEPLAY_0219) + titleName);
             }
             int sealCount = (int)(_game?.TrialJournal?.Snapshot?.TotalPermanentLitSeals ?? 0u);
             string activePetName = "";
@@ -655,7 +656,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                     var p = petList.Pets[i];
                     if (p.PetId == petList.ActivePetId || p.IsActive)
                     {
-                        activePetName = !string.IsNullOrWhiteSpace(p.Name) ? p.Name : $"灵宠 #{p.PetTableId}";
+                        activePetName = !string.IsNullOrWhiteSpace(p.Name) ? p.Name : UiText.Format(UiTextIds.UI_BATTLE_0390,p.PetTableId);
                         break;
                     }
                 }
@@ -691,7 +692,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
         {
             if (AppearanceBiographyCatalog.TryGetByRawAppearanceId(rawAppearanceId, out var bio) && bio != null)
                 return string.IsNullOrEmpty(bio.Nickname) ? bio.ArchiveName : $"{bio.ArchiveName}（{bio.Nickname}）";
-            return QdaoCharacterCatalog.Find(rawAppearanceId)?.Name ?? "归元行者";
+            return QdaoCharacterCatalog.Find(rawAppearanceId)?.Name ?? UiText.Get(UiTextIds.UI_GAMEPLAY_0220);
         }
 
         private static uint ResolveActiveTideSceneId()

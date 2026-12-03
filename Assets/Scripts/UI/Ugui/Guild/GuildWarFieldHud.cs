@@ -6,6 +6,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 using static MmorpgClient.UI.Ugui.Guild.GuildWarUiArt;
+using MmorpgClient.Localization;
 
 namespace MmorpgClient.UI.Ugui.Guild
 {
@@ -159,14 +160,14 @@ namespace MmorpgClient.UI.Ugui.Guild
             Card(_capsuleRoot, "FieldCapsuleBg", 0f, 0f, 470f, 76f, PaperSoft);
             Art(_capsuleRoot, "FieldCapsuleStanceIcon", peace ? "badge_stance_peace" : "badge_stance_war", 10f, 10f, 56f, 56f, true);
             string mapName = GuildWarText.SceneName(_sceneConfigId);
-            string zoneTag = wild ? (peace ? mapName + " · 免战" : mapName + " · 帮战区") : mapName + " · 安全区";
+            string zoneTag = wild ? (peace ? mapName + UiText.Get(UiTextIds.UI_GUILD_0002) : mapName + UiText.Get(UiTextIds.UI_GUILD_0003)) : mapName + UiText.Get(UiTextIds.UI_GUILD_0004);
             Label(_capsuleRoot, "FieldCapsuleZone", zoneTag, 74f, 8f, 198f, 30f, 19f, wild ? CrimsonText : TitleJade);
-            Label(_capsuleRoot, "FieldCapsuleSub", wild ? "点异帮玩家/战旗直打" : "安全区内不可开战", 74f, 39f, 198f, 26f, 16f, LabelBrown);
+            Label(_capsuleRoot, "FieldCapsuleSub", wild ? UiText.Get(UiTextIds.UI_GUILD_0005) : UiText.Get(UiTextIds.UI_GUILD_0006), 74f, 39f, 198f, 26f, 16f, LabelBrown);
 
-            ActionButton(_capsuleRoot, "FieldCapsuleToggleStance", peace ? "切战意" : "切免战",
+            ActionButton(_capsuleRoot, "FieldCapsuleToggleStance", peace ? UiText.Get(UiTextIds.UI_GUILD_0007) : UiText.Get(UiTextIds.UI_GUILD_0008),
                 274f, 15f, 94f, 46f, () => _client.SetPeaceMode(!peace),
                 primary: peace, enabled: !busy, fontSize: 17f);
-            ActionButton(_capsuleRoot, "FieldCapsuleOpenWar", "帮战",
+            ActionButton(_capsuleRoot, "FieldCapsuleOpenWar", UiText.Get(UiTextIds.UI_GUILD_0009),
                 374f, 15f, 86f, 46f, () => OpenWarWindowRequested?.Invoke(),
                 danger: true, fontSize: 18f);
 
@@ -181,7 +182,7 @@ namespace MmorpgClient.UI.Ugui.Guild
                 if (showFeud)
                 {
                     ArtOrFallback(_leylineStripRoot, "FieldFeudBadge", "badge_feud_edict", "badge_rival_guild", 8f, 6f, 32f, 32f, true);
-                    string feudText = $"约战 {feud.IssuerWins}:{feud.TargetWins} · 剩 {GuildWarText.FormatCountdown(feud.EndsAtMs, nowMs)}";
+                    string feudText = UiText.Format(UiTextIds.UI_GUILD_0010,feud.IssuerWins,feud.TargetWins,GuildWarText.FormatCountdown(feud.EndsAtMs, nowMs));
                     Label(_leylineStripRoot, "FieldLeylineStripText", feudText, 46f, 8f, 306f, 28f, 16f, CrimsonText);
                 }
                 else
@@ -195,12 +196,12 @@ namespace MmorpgClient.UI.Ugui.Guild
                     string leyStatus = sceneLeyline == null
                         ? $"{GuildWarText.LeylineName(sceneLeylineId)}{distText}"
                         : sceneLeyline.IsUnclaimed
-                            ? $"无主灵脉{distText}"
+                            ? UiText.Format(UiTextIds.UI_GUILD_0011,distText)
                             : $"[{sceneLeyline.OwnerGuildName}] {sceneLeyline.BannerHp}/{sceneLeyline.BannerMaxHp}{distText}";
                     Label(_leylineStripRoot, "FieldLeylineStripText", leyStatus, 46f, 8f, 306f, 28f, 16f, isGold ? CrimsonText : TitleJade);
                 }
                 uint lid = sceneLeylineId;
-                ActionButton(_leylineStripRoot, "FieldLeylineFlagBtn", "灵脉旗", 358f, 5f, 104f, 34f,
+                ActionButton(_leylineStripRoot, "FieldLeylineFlagBtn", UiText.Get(UiTextIds.UI_GUILD_0012), 358f, 5f, 104f, 34f,
                     () => SelectLeylineBanner(lid), primary: _selectedLeylineId == lid, fontSize: 16f);
             }
 
@@ -218,13 +219,13 @@ namespace MmorpgClient.UI.Ugui.Guild
                     else if (t.InBattle) Art(_nearbyRoot, "NearbyMark_" + i, "badge_spectate_swords", 8f, ry + 10f, 48f, 48f, true);
                     else if (t.Streak >= 3) Art(_nearbyRoot, "NearbyMark_" + i, StreakBadgeKey(t.Streak), 8f, ry + 10f, 48f, 48f, true);
 
-                    string prefix = string.IsNullOrEmpty(t.GuildName) ? "[异帮]" : $"[{t.GuildName}]";
-                    string line = $"{prefix} {t.PlayerName}" + (t.IsRivalGuild ? "·宿敌" : string.Empty);
+                    string prefix = string.IsNullOrEmpty(t.GuildName) ? UiText.Get(UiTextIds.UI_GUILD_0013) : $"[{t.GuildName}]";
+                    string line = $"{prefix} {t.PlayerName}" + (t.IsRivalGuild ? UiText.Get(UiTextIds.UI_GUILD_0014) : string.Empty);
                     float textW = t.IsRivalGuild ? 214f : 248f;
                     Label(_nearbyRoot, "NearbyName_" + i, line, 62f, ry + 8f, textW, 28f, 18f, BodyInk);
-                    string sub = t.ActiveBountyId != 0 ? $"追杀赏金 {t.ActiveBountyRewardSilver}"
-                        : t.InBattle ? "激战中（可观战）"
-                        : t.PeaceMode ? "和平免战" : "可点击直接开战";
+                    string sub = t.ActiveBountyId != 0 ? UiText.Format(UiTextIds.UI_GUILD_0015,t.ActiveBountyRewardSilver)
+                        : t.InBattle ? UiText.Get(UiTextIds.UI_GUILD_0016)
+                        : t.PeaceMode ? UiText.Get(UiTextIds.UI_GUILD_0017) : UiText.Get(UiTextIds.UI_GUILD_0018);
                     Label(_nearbyRoot, "NearbySub_" + i, sub, 62f, ry + 36f, textW, 24f, 15f, LabelBrown);
                     if (t.IsRivalGuild)
                         Art(_nearbyRoot, "NearbyRivalBadge_" + i, "badge_rival_guild", 282f, ry + 18f, 32f, 32f, true);
@@ -232,14 +233,14 @@ namespace MmorpgClient.UI.Ugui.Guild
                     if (t.InBattle && t.BattleId != 0)
                     {
                         ulong bid = t.BattleId;
-                        ActionButton(_nearbyRoot, "NearbyWatch_" + i, "观战", 322f, ry + 12f, 136f, 44f,
+                        ActionButton(_nearbyRoot, "NearbyWatch_" + i, UiText.Get(UiTextIds.GAME_BATTLE_0179), 322f, ry + 12f, 136f, 44f,
                             () => WatchBattleRequested?.Invoke(bid), primary: true, fontSize: 18f);
                     }
                     else
                     {
                         ulong pid = t.PlayerId;
                         ulong bid = t.ActiveBountyId;
-                        ActionButton(_nearbyRoot, "NearbyAttack_" + i, bid != 0 ? "追杀" : "开战", 322f, ry + 12f, 136f, 44f,
+                        ActionButton(_nearbyRoot, "NearbyAttack_" + i, bid != 0 ? UiText.Get(UiTextIds.UI_GUILD_0019) : UiText.Get(UiTextIds.UI_GUILD_0020), 322f, ry + 12f, 136f, 44f,
                             () => _client.AttackFieldPlayer(pid, bid), danger: true, enabled: !busy && t.CanAttackNow, fontSize: 18f);
                     }
                 }
@@ -258,13 +259,13 @@ namespace MmorpgClient.UI.Ugui.Guild
 
                 float pickedTextW = picked.IsRivalGuild ? 360f : 412f;
                 Label(_targetBarRoot, "PickedTargetTitle",
-                    $"[{picked.GuildName}] {picked.PlayerName}" + (picked.IsRivalGuild ? " · 本周宿敌 (+20%)" : string.Empty),
+                    $"[{picked.GuildName}] {picked.PlayerName}" + (picked.IsRivalGuild ? UiText.Get(UiTextIds.UI_GUILD_0021) : string.Empty),
                     104f, 14f, pickedTextW, 38f, 24f, TitleJade);
                 string pickedSub = picked.ActiveBountyId != 0
-                    ? $"江湖追杀令目标 · 悬赏 {picked.ActiveBountyRewardSilver} 银两"
-                    : picked.InBattle ? "正在进行帮战对局，可实时观战"
-                    : picked.PeaceMode ? "对方已开启和平免战"
-                    : "野外任意异帮直打 · 0 秒进战零战损";
+                    ? UiText.Format(UiTextIds.UI_GUILD_0022,picked.ActiveBountyRewardSilver)
+                    : picked.InBattle ? UiText.Get(UiTextIds.UI_GUILD_0023)
+                    : picked.PeaceMode ? UiText.Get(UiTextIds.UI_GUILD_0024)
+                    : UiText.Get(UiTextIds.UI_GUILD_0025);
                 Label(_targetBarRoot, "PickedTargetSub", pickedSub, 104f, 56f, pickedTextW, 34f, 19f, LabelBrown);
                 if (picked.IsRivalGuild)
                     Art(_targetBarRoot, "PickedRivalBadge", "badge_rival_guild", 470f, 30f, 48f, 48f, true);
@@ -272,18 +273,18 @@ namespace MmorpgClient.UI.Ugui.Guild
                 if (picked.InBattle && picked.BattleId != 0)
                 {
                     ulong bid = picked.BattleId;
-                    ActionButton(_targetBarRoot, "PickedWatchBtn", "实时观战", 528f, 24f, 186f, 60f,
+                    ActionButton(_targetBarRoot, "PickedWatchBtn", UiText.Get(UiTextIds.UI_GUILD_0026), 528f, 24f, 186f, 60f,
                         () => WatchBattleRequested?.Invoke(bid), primary: true, fontSize: 22f);
                 }
                 else
                 {
                     ulong pid = picked.PlayerId;
                     ulong bountyId = picked.ActiveBountyId;
-                    ActionButton(_targetBarRoot, "PickedAttackBtn", bountyId != 0 ? "执行追杀" : "直接开战", 528f, 24f, 186f, 60f,
+                    ActionButton(_targetBarRoot, "PickedAttackBtn", bountyId != 0 ? UiText.Get(UiTextIds.UI_GUILD_0027) : UiText.Get(UiTextIds.UI_GUILD_0028), 528f, 24f, 186f, 60f,
                         () => { ClearSelection(); _client.AttackFieldPlayer(pid, bountyId); },
                         danger: true, enabled: !busy && picked.CanAttackNow, fontSize: 22f);
                 }
-                ActionButton(_targetBarRoot, "PickedCloseBtn", "取消", 726f, 24f, 96f, 60f, ClearSelection, fontSize: 20f);
+                ActionButton(_targetBarRoot, "PickedCloseBtn", UiText.Get(UiTextIds.COMMON_CANCEL), 726f, 24f, 96f, 60f, ClearSelection, fontSize: 20f);
             }
             else if (showLeylineBar)
             {
@@ -296,27 +297,27 @@ namespace MmorpgClient.UI.Ugui.Guild
                     Art(_targetBarRoot, "PickedLeylineGoldBadge", "badge_gold_leyline", 412f, 30f, 48f, 48f, true);
 
                 string leyTitle = (ley != null && !string.IsNullOrEmpty(ley.Name) ? ley.Name : GuildWarText.LeylineName(_selectedLeylineId))
-                    + (isGold ? " · 1.5x旺脉" : string.Empty);
+                    + (isGold ? UiText.Get(UiTextIds.UI_GUILD_0029) : string.Empty);
                 string leySub = ley == null
-                    ? "点击立即切入该灵脉争夺战（0 秒直打）"
+                    ? UiText.Get(UiTextIds.UI_GUILD_0030)
                     : ley.IsUnclaimed
-                        ? "无主灵脉 · 击败守卫即可插旗占领"
+                        ? UiText.Get(UiTextIds.UI_GUILD_0031)
                         : ley.ShieldUntilMs > nowMs
-                            ? $"占领帮：[{ley.OwnerGuildName}] · 护盾 {GuildWarText.FormatCountdown(ley.ShieldUntilMs, nowMs)}"
-                            : $"占领帮：[{ley.OwnerGuildName}] · 旗势 {ley.BannerHp}/{ley.BannerMaxHp} · 守旗 {ley.GarrisonCount}/5";
+                            ? UiText.Format(UiTextIds.UI_GUILD_0032,ley.OwnerGuildName,GuildWarText.FormatCountdown(ley.ShieldUntilMs, nowMs))
+                            : UiText.Format(UiTextIds.UI_GUILD_0033,ley.OwnerGuildName,ley.BannerHp,ley.BannerMaxHp,ley.GarrisonCount);
                 float leyTextW = isGold ? 314f : 368f;
                 Label(_targetBarRoot, "PickedLeylineTitle", leyTitle, 88f, 14f, leyTextW, 38f, 23f, TitleJade);
                 Label(_targetBarRoot, "PickedLeylineSub", leySub, 88f, 56f, leyTextW, 34f, 18f, LabelBrown);
 
                 uint lid = _selectedLeylineId;
-                ActionButton(_targetBarRoot, "PickedLeylineSiegeBtn", ally ? "驰援守旗" : "攻打灵脉", 472f, 24f, 150f, 60f,
+                ActionButton(_targetBarRoot, "PickedLeylineSiegeBtn", ally ? UiText.Get(UiTextIds.UI_GUILD_0034) : UiText.Get(UiTextIds.UI_GUILD_0035), 472f, 24f, 150f, 60f,
                     () => { ClearSelection(); _client.StartLeylineSiege(lid); },
                     danger: !ally, primary: ally, enabled: !busy, fontSize: 21f);
                 ulong watchId = ley?.FeaturedWatchBattleId ?? 0UL;
-                ActionButton(_targetBarRoot, "PickedLeylineWatchBtn", watchId != 0 ? "观战" : "总览", 630f, 24f, 96f, 60f,
+                ActionButton(_targetBarRoot, "PickedLeylineWatchBtn", watchId != 0 ? UiText.Get(UiTextIds.GAME_BATTLE_0179) : UiText.Get(UiTextIds.UI_CORELOOP_0060), 630f, 24f, 96f, 60f,
                     () => { ClearSelection(); if (watchId != 0) WatchBattleRequested?.Invoke(watchId); else OpenWarWindowRequested?.Invoke(); },
                     primary: watchId != 0, fontSize: 20f);
-                ActionButton(_targetBarRoot, "PickedLeylineCloseBtn", "取消", 734f, 24f, 88f, 60f, ClearSelection, fontSize: 20f);
+                ActionButton(_targetBarRoot, "PickedLeylineCloseBtn", UiText.Get(UiTextIds.COMMON_CANCEL), 734f, 24f, 88f, 60f, ClearSelection, fontSize: 20f);
             }
         }
 

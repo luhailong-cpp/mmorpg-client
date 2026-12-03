@@ -14,6 +14,7 @@ using Rankpb;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+using MmorpgClient.Localization;
 #if ENABLE_INPUT_SYSTEM
 using UnityEngine.InputSystem;
 #endif
@@ -112,7 +113,7 @@ namespace MmorpgClient.UI.Ugui.Ranked
             var hudDesign = QdaoUguiFactory.CreateCenteredRect("RankedHudDesign", canvasGo.transform, 2560f, 1080f);
             _hud = QdaoUguiFactory.CreateStretch("RankedHudRoot", hudDesign, Vector4.zero);
             QdaoUguiFactory.ConfigureHudCanvas(_hud);
-            _entry = GameplayUiArt.Button(_hud, "论剑", BattleUiStyle.HudEntryX, BattleUiStyle.HudEntryY(10),
+            _entry = GameplayUiArt.Button(_hud, UiText.Get(UiTextIds.UI_RANKED_0160), BattleUiStyle.HudEntryX, BattleUiStyle.HudEntryY(10),
                 BattleUiStyle.HudEntryWidth, BattleUiStyle.HudEntryHeight, ToggleLobby, true, fontSize: 32);
             _entry.name = "RankedEntry";
             WorldHudNavigation.Register(WorldHudEntry.Ranked, (RectTransform)_entry.transform, _entry,
@@ -397,7 +398,7 @@ namespace MmorpgClient.UI.Ugui.Ranked
             _liveRankedLoading = false;
             _drawer?.RenderLiveRankedMatches(null, loading: false);
             _drawer?.SetFeaturedBuildStatus(
-                string.IsNullOrEmpty(err) ? "实时围观列表刷新失败，请稍后重试。" : err, isError: true);
+                string.IsNullOrEmpty(err) ? UiText.Get(UiTextIds.UI_RANKED_0167) : err, isError: true);
         }
 
         private void HandleWatchLiveRanked(ulong battleId)
@@ -406,17 +407,17 @@ namespace MmorpgClient.UI.Ugui.Ranked
             var spectate = BattleUiRoot.Instance?.Spectate ?? SpectateClient.Instance;
             if (spectate == null)
             {
-                _drawer?.SetFeaturedBuildStatus("实时观战通道尚未就绪，请稍后再试。", isError: true);
+                _drawer?.SetFeaturedBuildStatus(UiText.Get(UiTextIds.UI_RANKED_0168), isError: true);
                 return;
             }
             if (spectate.Phase != SpectatePhase.None)
             {
-                _drawer?.SetFeaturedBuildStatus("当前已在观战中，请先退出当前观战。", isError: true);
+                _drawer?.SetFeaturedBuildStatus(UiText.Get(UiTextIds.UI_RANKED_0169), isError: true);
                 return;
             }
             if (_game?.Battle != null && _game.Battle.Phase != BattlePhase.None)
             {
-                _drawer?.SetFeaturedBuildStatus("排队或战斗中无法发起实时围观。", isError: true);
+                _drawer?.SetFeaturedBuildStatus(UiText.Get(UiTextIds.UI_RANKED_0170), isError: true);
                 return;
             }
             _drawer?.Hide();
@@ -432,12 +433,12 @@ namespace MmorpgClient.UI.Ugui.Ranked
             var battle = _game?.Battle;
             if (battle == null)
             {
-                BattleUiRoot.Instance?.ShowToast("战斗通道尚未就绪，暂无法发起切磋再战");
+                BattleUiRoot.Instance?.ShowToast(UiText.Get(UiTextIds.UI_RANKED_0171));
                 return;
             }
             battle.ChallengePlayer(opponentId, RankedFormatting.BuildRematchDuelRules(battleId));
-            string display = string.IsNullOrEmpty(opponentName) ? $"道友 {opponentId}" : opponentName;
-            BattleUiRoot.Instance?.ShowToast($"已向 {display} 发出不服再战切磋邀请（不计排位分），15 秒内等待应战…");
+            string display = string.IsNullOrEmpty(opponentName) ? UiText.Format(UiTextIds.GAME_APPEARANCE_0163,opponentId) : opponentName;
+            BattleUiRoot.Instance?.ShowToast(UiText.Format(UiTextIds.UI_RANKED_0172,display));
         }
 
         /// <summary>对手接受「不服再战」邀请时，如本地仍停留在论剑结算页，先优雅收起并 AckEnd 复位战斗状态。</summary>
@@ -453,12 +454,12 @@ namespace MmorpgClient.UI.Ugui.Ranked
             var reports = BattleReportClient.Instance;
             if (reports == null)
             {
-                _drawer?.SetFeaturedBuildStatus("战报回放通道尚未就绪，请稍后再试。", isError: true);
+                _drawer?.SetFeaturedBuildStatus(UiText.Get(UiTextIds.UI_RANKED_0173), isError: true);
                 return;
             }
             if (!reports.FetchReplay(battleId))
             {
-                _drawer?.SetFeaturedBuildStatus("正在加载战报回放，请稍候重试。", isError: true);
+                _drawer?.SetFeaturedBuildStatus(UiText.Get(UiTextIds.UI_RANKED_0174), isError: true);
                 return;
             }
             _drawer?.Hide();
@@ -490,9 +491,9 @@ namespace MmorpgClient.UI.Ugui.Ranked
             }
 
             if (sealSent || petSent)
-                _drawer?.SetFeaturedBuildStatus("已提交套用：" + plan.SummaryMessage, isError: false);
+                _drawer?.SetFeaturedBuildStatus(UiText.Get(UiTextIds.UI_RANKED_0175) + plan.SummaryMessage, isError: false);
             else if (plan.HasAnyWriteAction)
-                _drawer?.SetFeaturedBuildStatus("当前状态忙碌或冷却中，请稍后再试 · " + plan.SummaryMessage, isError: true);
+                _drawer?.SetFeaturedBuildStatus(UiText.Get(UiTextIds.UI_RANKED_0176) + plan.SummaryMessage, isError: true);
             else
                 _drawer?.SetFeaturedBuildStatus(plan.SummaryMessage, isError: plan.MissingSeal || plan.MissingPet);
         }
@@ -542,7 +543,7 @@ namespace MmorpgClient.UI.Ugui.Ranked
             ShowSettlementOverlay(state);
             uint entryId = result?.TrialJournalEntryId ?? 0u;
             int litCount = result?.TrialNewlyLitSealIds?.Count ?? 0;
-            _settlement?.SetTrialJournalEntry(entryId, litCount > 0 ? $"试炼印 +{litCount}" : "看试炼志");
+            _settlement?.SetTrialJournalEntry(entryId, litCount > 0 ? UiText.Format(UiTextIds.UI_RANKED_0177,litCount) : UiText.Get(UiTextIds.GAME_BATTLE_0163));
             return true;
         }
 

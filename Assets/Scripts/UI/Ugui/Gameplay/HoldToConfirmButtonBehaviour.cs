@@ -5,6 +5,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
+using MmorpgClient.Localization;
 
 namespace MmorpgClient.UI.Ugui.Gameplay
 {
@@ -20,8 +21,8 @@ namespace MmorpgClient.UI.Ugui.Gameplay
         private TMP_Text _label;
         private Image _trackImage;
         private float _fillMaxWidth;
-        private string _idleLabel = "长按 2 秒确认绑定";
-        private string _disabledLabel = "请先勾选上方风险确认";
+        private string _idleLabel = UiText.Get(UiTextIds.UI_GAMEPLAY_0795);
+        private string _disabledLabel = UiText.Get(UiTextIds.UI_GAMEPLAY_0796);
         private bool _interactable;
         private Action _onCompleted;
 
@@ -41,8 +42,8 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             _fillMaxWidth = Mathf.Max(4f, fillMaxWidth);
             _label = label;
             _trackImage = trackImage;
-            _idleLabel = string.IsNullOrEmpty(idleLabel) ? "长按 2 秒确认绑定" : idleLabel;
-            _disabledLabel = string.IsNullOrEmpty(disabledLabel) ? "请先勾选上方风险确认" : disabledLabel;
+            _idleLabel = string.IsNullOrEmpty(idleLabel) ? UiText.Get(UiTextIds.UI_GAMEPLAY_0795) : idleLabel;
+            _disabledLabel = string.IsNullOrEmpty(disabledLabel) ? UiText.Get(UiTextIds.UI_GAMEPLAY_0796) : disabledLabel;
             _interactable = interactable;
             _onCompleted = onCompleted;
             RefreshVisuals();
@@ -109,13 +110,13 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                 }
                 else if (_timer != null && _timer.Completed)
                 {
-                    _label.text = "已确认，正在重新预览…";
+                    _label.text = UiText.Get(UiTextIds.UI_GAMEPLAY_1025);
                 }
                 else if (_timer != null && _timer.IsHolding)
                 {
                     string elapsed = _timer.ElapsedSeconds.ToString("0.0", CultureInfo.InvariantCulture);
                     string total = _timer.RequiredSeconds.ToString("0.0", CultureInfo.InvariantCulture);
-                    _label.text = $"按住不松手… {elapsed}s / {total}s";
+                    _label.text = UiText.Format(UiTextIds.UI_GAMEPLAY_1026,elapsed,total);
                 }
                 else
                 {

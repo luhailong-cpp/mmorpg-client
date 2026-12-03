@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Globalization;
+using MmorpgClient.Localization;
 
 namespace MmorpgClient.Game.Appearance
 {
@@ -228,11 +229,11 @@ namespace MmorpgClient.Game.Appearance
 
         public static string ShowcaseSlotName(uint slotKind) => slotKind switch
         {
-            1u => "五行阵纹",
-            2u => "入场胜利横幅",
-            3u => "聊天气泡",
-            4u => "战报分享底纹",
-            _ => "全部排面",
+            1u => UiText.Get(UiTextIds.GAME_APPEARANCE_0175),
+            2u => UiText.Get(UiTextIds.GAME_APPEARANCE_0176),
+            3u => UiText.Get(UiTextIds.GAME_APPEARANCE_0177),
+            4u => UiText.Get(UiTextIds.GAME_APPEARANCE_0178),
+            _ => UiText.Get(UiTextIds.GAME_APPEARANCE_0179),
         };
 
         public static bool IsPetSpeciesCompatible(uint targetPetTableId, uint petTableId)
@@ -273,7 +274,7 @@ namespace MmorpgClient.Game.Appearance
                 WardrobeCategoryTab.Pet,
                 configId: 0u,
                 key: "pet_base",
-                name: "原形",
+                name: UiText.Get(UiTextIds.GAME_APPEARANCE_0180),
                 targetPetTableId: 0u,
                 visualPetTableId: targetPet?.PetTableId ?? 0u,
                 visualArtKey: targetPet?.BaseArtKey ?? string.Empty,
@@ -283,10 +284,10 @@ namespace MmorpgClient.Game.Appearance
                 telegraphFxId: string.Empty,
                 tintHex: string.Empty,
                 state: baseActive ? WardrobeCosmeticRowState.Equipped : WardrobeCosmeticRowState.BaseDefault,
-                stateLabel: baseActive ? "当前生效" : "基础外观",
+                stateLabel: baseActive ? UiText.Get(UiTextIds.GAME_APPEARANCE_0181) : UiText.Get(UiTextIds.GAME_APPEARANCE_0182),
                 mallSkuId: 0ul,
                 acquireHint: string.Empty,
-                description: "展示当前灵宠的原本仪态。"));
+                description: UiText.Get(UiTextIds.GAME_APPEARANCE_0183)));
 
             if (info.PetCosmetics == null) return rows;
             for (int i = 0; i < info.PetCosmetics.Count; i++)
@@ -309,10 +310,10 @@ namespace MmorpgClient.Game.Appearance
                     : WardrobeCosmeticRowState.LockedUnavailable;
                 string badge = state switch
                 {
-                    WardrobeCosmeticRowState.Equipped => "当前生效",
-                    WardrobeCosmeticRowState.Owned => "已拥有",
-                    _ when canVoucherUnlock => "可解锁",
-                    _ => "未拥有",
+                    WardrobeCosmeticRowState.Equipped => UiText.Get(UiTextIds.GAME_APPEARANCE_0181),
+                    WardrobeCosmeticRowState.Owned => UiText.Get(UiTextIds.GAME_APPEARANCE_0184),
+                    _ when canVoucherUnlock => UiText.Get(UiTextIds.GAME_APPEARANCE_0185),
+                    _ => UiText.Get(UiTextIds.GAME_APPEARANCE_0186),
                 };
                 rows.Add(new WardrobeCosmeticRowView(
                     WardrobeCategoryTab.Pet,
@@ -331,7 +332,7 @@ namespace MmorpgClient.Game.Appearance
                     stateLabel: badge,
                     mallSkuId: entry.MallSkuId,
                     acquireHint: entry.AcquireHint,
-                    description: string.IsNullOrWhiteSpace(entry.Desc) ? "幻化仅改变外观。" : entry.Desc,
+                    description: string.IsNullOrWhiteSpace(entry.Desc) ? UiText.Get(UiTextIds.GAME_APPEARANCE_0187) : entry.Desc,
                     cardItemId: entry.CardItemId,
                     cardItemCount: entry.CardItemCount,
                     ownedCardCount: entry.OwnedCardCount,
@@ -360,7 +361,7 @@ namespace MmorpgClient.Game.Appearance
                 WardrobeCategoryTab.SkillEffect,
                 configId: 0u,
                 key: "skill_default",
-                name: "默认表现",
+                name: UiText.Get(UiTextIds.GAME_APPEARANCE_0188),
                 targetPetTableId: 0u,
                 visualPetTableId: 0u,
                 visualArtKey: string.Empty,
@@ -370,10 +371,10 @@ namespace MmorpgClient.Game.Appearance
                 telegraphFxId: string.Empty,
                 tintHex: string.Empty,
                 state: baseActive ? WardrobeCosmeticRowState.Equipped : WardrobeCosmeticRowState.BaseDefault,
-                stateLabel: baseActive ? "当前生效" : "基础特效",
+                stateLabel: baseActive ? UiText.Get(UiTextIds.GAME_APPEARANCE_0181) : UiText.Get(UiTextIds.GAME_APPEARANCE_0189),
                 mallSkuId: 0ul,
                 acquireHint: string.Empty,
-                description: "展示该技能的默认战斗特效。"));
+                description: UiText.Get(UiTextIds.GAME_APPEARANCE_0190)));
 
             if (info.SkillVfxCosmetics == null) return rows;
             for (int i = 0; i < info.SkillVfxCosmetics.Count; i++)
@@ -396,10 +397,10 @@ namespace MmorpgClient.Game.Appearance
                     : WardrobeCosmeticRowState.LockedUnavailable;
                 string badge = state switch
                 {
-                    WardrobeCosmeticRowState.Equipped => "当前生效",
-                    WardrobeCosmeticRowState.Owned => "已拥有",
-                    _ when canVoucherUnlock => "可解锁",
-                    _ => "未拥有",
+                    WardrobeCosmeticRowState.Equipped => UiText.Get(UiTextIds.GAME_APPEARANCE_0181),
+                    WardrobeCosmeticRowState.Owned => UiText.Get(UiTextIds.GAME_APPEARANCE_0184),
+                    _ when canVoucherUnlock => UiText.Get(UiTextIds.GAME_APPEARANCE_0185),
+                    _ => UiText.Get(UiTextIds.GAME_APPEARANCE_0186),
                 };
                 rows.Add(new WardrobeCosmeticRowView(
                     WardrobeCategoryTab.SkillEffect,
@@ -418,7 +419,7 @@ namespace MmorpgClient.Game.Appearance
                     stateLabel: badge,
                     mallSkuId: entry.MallSkuId,
                     acquireHint: entry.AcquireHint,
-                    description: string.IsNullOrWhiteSpace(entry.Desc) ? "特效仅改变战斗画面。" : entry.Desc,
+                    description: string.IsNullOrWhiteSpace(entry.Desc) ? UiText.Get(UiTextIds.GAME_APPEARANCE_0191) : entry.Desc,
                     cardItemId: entry.CardItemId,
                     cardItemCount: entry.CardItemCount,
                     ownedCardCount: entry.OwnedCardCount,
@@ -435,64 +436,64 @@ namespace MmorpgClient.Game.Appearance
             bool previewOnly)
         {
             if (selected == null)
-                return new WardrobePrimaryAction(WardrobePrimaryActionKind.NoneDisabled, "暂无可用外观", false);
+                return new WardrobePrimaryAction(WardrobePrimaryActionKind.NoneDisabled, UiText.Get(UiTextIds.GAME_APPEARANCE_0192), false);
             if (busy)
-                return new WardrobePrimaryAction(WardrobePrimaryActionKind.NoneDisabled, "提交中…", false);
+                return new WardrobePrimaryAction(WardrobePrimaryActionKind.NoneDisabled, UiText.Get(UiTextIds.GAME_APPEARANCE_0193), false);
             if (previewOnly)
-                return new WardrobePrimaryAction(WardrobePrimaryActionKind.NoneDisabled, "首测预览", false, detailHint: "当前为预览模式。");
+                return new WardrobePrimaryAction(WardrobePrimaryActionKind.NoneDisabled, UiText.Get(UiTextIds.GAME_APPEARANCE_0194), false, detailHint: UiText.Get(UiTextIds.GAME_APPEARANCE_0195));
 
             if (selected.State == WardrobeCosmeticRowState.LockedPurchasable)
             {
                 if (selected.CanUnlockWithHeldVoucher)
                 {
                     if (targetPet == null)
-                        return new WardrobePrimaryAction(WardrobePrimaryActionKind.NoneDisabled, "暂无灵宠", false, detailHint: "拥有灵宠后即可解锁并穿戴幻化。");
+                        return new WardrobePrimaryAction(WardrobePrimaryActionKind.NoneDisabled, UiText.Get(UiTextIds.GAME_APPEARANCE_0196), false, detailHint: UiText.Get(UiTextIds.GAME_APPEARANCE_0197));
                     return new WardrobePrimaryAction(
                         WardrobePrimaryActionKind.UnlockWithVoucher,
-                        $"解锁并穿戴（耗{selected.CardItemCount}张符）",
+                        UiText.Format(UiTextIds.GAME_APPEARANCE_0198,selected.CardItemCount),
                         canSubmit,
-                        detailHint: $"背包持有 {selected.OwnedCardCount} 张灵宠幻化符，消耗 {selected.CardItemCount} 张永久解锁并穿戴。");
+                        detailHint: UiText.Format(UiTextIds.GAME_APPEARANCE_0199,selected.OwnedCardCount,selected.CardItemCount));
                 }
                 if (selected.SpiritShopGoodsId != 0u)
                 {
                     string hint = string.IsNullOrWhiteSpace(selected.AcquireHint)
-                        ? "前往灵石百宝阁购买「灵宠幻化符」后即可永久解锁。"
+                        ? UiText.Get(UiTextIds.GAME_APPEARANCE_0200)
                         : selected.AcquireHint;
                     return new WardrobePrimaryAction(
                         WardrobePrimaryActionKind.OpenSpiritShopVoucher,
-                        "前往百宝阁购买",
+                        UiText.Get(UiTextIds.GAME_APPEARANCE_0201),
                         canSubmit,
                         detailHint: hint,
                         spiritShopGoodsId: selected.SpiritShopGoodsId);
                 }
                 return new WardrobePrimaryAction(
                     WardrobePrimaryActionKind.OpenPermanentWardrobeMall,
-                    "前往永久衣柜",
+                    UiText.Get(UiTextIds.GAME_APPEARANCE_0202),
                     canSubmit && selected.MallSkuId != 0ul,
                     selected.MallSkuId,
-                    "前往官方商城「永久衣柜」购买后即可穿戴。");
+                    UiText.Get(UiTextIds.GAME_APPEARANCE_0203));
             }
             if (selected.State == WardrobeCosmeticRowState.LockedUnavailable)
             {
-                string hint = string.IsNullOrWhiteSpace(selected.AcquireHint) ? "暂未上架" : selected.AcquireHint;
-                return new WardrobePrimaryAction(WardrobePrimaryActionKind.NoneDisabled, "暂未上架", false, detailHint: hint);
+                string hint = string.IsNullOrWhiteSpace(selected.AcquireHint) ? UiText.Get(UiTextIds.GAME_APPEARANCE_0204) : selected.AcquireHint;
+                return new WardrobePrimaryAction(WardrobePrimaryActionKind.NoneDisabled, UiText.Get(UiTextIds.GAME_APPEARANCE_0204), false, detailHint: hint);
             }
 
             if (targetPet == null)
-                return new WardrobePrimaryAction(WardrobePrimaryActionKind.NoneDisabled, "暂无灵宠", false, detailHint: "拥有灵宠后即可穿戴幻化。");
+                return new WardrobePrimaryAction(WardrobePrimaryActionKind.NoneDisabled, UiText.Get(UiTextIds.GAME_APPEARANCE_0196), false, detailHint: UiText.Get(UiTextIds.GAME_APPEARANCE_0205));
 
             if (selected.IsBaseDefault)
             {
                 bool hasMorph = selected.State != WardrobeCosmeticRowState.Equipped;
                 return hasMorph
-                    ? new WardrobePrimaryAction(WardrobePrimaryActionKind.RestoreDefault, "恢复原形", canSubmit)
-                    : new WardrobePrimaryAction(WardrobePrimaryActionKind.NoneDisabled, "当前为原形", false);
+                    ? new WardrobePrimaryAction(WardrobePrimaryActionKind.RestoreDefault, UiText.Get(UiTextIds.GAME_APPEARANCE_0206), canSubmit)
+                    : new WardrobePrimaryAction(WardrobePrimaryActionKind.NoneDisabled, UiText.Get(UiTextIds.GAME_APPEARANCE_0207), false);
             }
 
             if (selected.State == WardrobeCosmeticRowState.Equipped)
-                return new WardrobePrimaryAction(WardrobePrimaryActionKind.RestoreDefault, "恢复原形", canSubmit);
+                return new WardrobePrimaryAction(WardrobePrimaryActionKind.RestoreDefault, UiText.Get(UiTextIds.GAME_APPEARANCE_0206), canSubmit);
 
-            return new WardrobePrimaryAction(WardrobePrimaryActionKind.EquipCosmetic, "穿戴幻化", canSubmit);
+            return new WardrobePrimaryAction(WardrobePrimaryActionKind.EquipCosmetic, UiText.Get(UiTextIds.GAME_APPEARANCE_0208), canSubmit);
         }
 
         public static WardrobePrimaryAction ResolveSkillPrimaryAction(
@@ -503,64 +504,64 @@ namespace MmorpgClient.Game.Appearance
             bool previewOnly)
         {
             if (selected == null)
-                return new WardrobePrimaryAction(WardrobePrimaryActionKind.NoneDisabled, "暂无可用特效", false);
+                return new WardrobePrimaryAction(WardrobePrimaryActionKind.NoneDisabled, UiText.Get(UiTextIds.GAME_APPEARANCE_0209), false);
             if (busy)
-                return new WardrobePrimaryAction(WardrobePrimaryActionKind.NoneDisabled, "提交中…", false);
+                return new WardrobePrimaryAction(WardrobePrimaryActionKind.NoneDisabled, UiText.Get(UiTextIds.GAME_APPEARANCE_0193), false);
             if (previewOnly)
-                return new WardrobePrimaryAction(WardrobePrimaryActionKind.NoneDisabled, "首测预览", false, detailHint: "当前为预览模式。");
+                return new WardrobePrimaryAction(WardrobePrimaryActionKind.NoneDisabled, UiText.Get(UiTextIds.GAME_APPEARANCE_0194), false, detailHint: UiText.Get(UiTextIds.GAME_APPEARANCE_0195));
 
             if (selected.State == WardrobeCosmeticRowState.LockedPurchasable)
             {
                 if (selected.CanUnlockWithHeldVoucher)
                 {
                     if (targetSkill != null && !targetSkill.Usable)
-                        return new WardrobePrimaryAction(WardrobePrimaryActionKind.NoneDisabled, "条件不足", false, detailHint: "需先习得对应可用技能后方可解锁启用。");
+                        return new WardrobePrimaryAction(WardrobePrimaryActionKind.NoneDisabled, UiText.Get(UiTextIds.GAME_APPEARANCE_0210), false, detailHint: UiText.Get(UiTextIds.GAME_APPEARANCE_0211));
                     return new WardrobePrimaryAction(
                         WardrobePrimaryActionKind.UnlockWithVoucher,
-                        $"解锁并启用（耗{selected.CardItemCount}张卷）",
+                        UiText.Format(UiTextIds.GAME_APPEARANCE_0212,selected.CardItemCount),
                         canSubmit,
-                        detailHint: $"背包持有 {selected.OwnedCardCount} 张技能特效卷，消耗 {selected.CardItemCount} 张永久解锁并启用。");
+                        detailHint: UiText.Format(UiTextIds.GAME_APPEARANCE_0213,selected.OwnedCardCount,selected.CardItemCount));
                 }
                 if (selected.SpiritShopGoodsId != 0u)
                 {
                     string hint = string.IsNullOrWhiteSpace(selected.AcquireHint)
-                        ? "前往灵石百宝阁购买「技能特效卷」后即可永久解锁。"
+                        ? UiText.Get(UiTextIds.GAME_APPEARANCE_0214)
                         : selected.AcquireHint;
                     return new WardrobePrimaryAction(
                         WardrobePrimaryActionKind.OpenSpiritShopVoucher,
-                        "前往百宝阁购买",
+                        UiText.Get(UiTextIds.GAME_APPEARANCE_0201),
                         canSubmit,
                         detailHint: hint,
                         spiritShopGoodsId: selected.SpiritShopGoodsId);
                 }
                 return new WardrobePrimaryAction(
                     WardrobePrimaryActionKind.OpenPermanentWardrobeMall,
-                    "前往永久衣柜",
+                    UiText.Get(UiTextIds.GAME_APPEARANCE_0202),
                     canSubmit && selected.MallSkuId != 0ul,
                     selected.MallSkuId,
-                    "前往官方商城「永久衣柜」购买后即可启用。");
+                    UiText.Get(UiTextIds.GAME_APPEARANCE_0215));
             }
             if (selected.State == WardrobeCosmeticRowState.LockedUnavailable)
             {
-                string hint = string.IsNullOrWhiteSpace(selected.AcquireHint) ? "暂未上架" : selected.AcquireHint;
-                return new WardrobePrimaryAction(WardrobePrimaryActionKind.NoneDisabled, "暂未上架", false, detailHint: hint);
+                string hint = string.IsNullOrWhiteSpace(selected.AcquireHint) ? UiText.Get(UiTextIds.GAME_APPEARANCE_0204) : selected.AcquireHint;
+                return new WardrobePrimaryAction(WardrobePrimaryActionKind.NoneDisabled, UiText.Get(UiTextIds.GAME_APPEARANCE_0204), false, detailHint: hint);
             }
 
             if (selected.IsBaseDefault)
             {
                 bool hasOverride = selected.State != WardrobeCosmeticRowState.Equipped;
                 return hasOverride
-                    ? new WardrobePrimaryAction(WardrobePrimaryActionKind.RestoreDefault, "恢复默认", canSubmit)
-                    : new WardrobePrimaryAction(WardrobePrimaryActionKind.NoneDisabled, "当前为默认", false);
+                    ? new WardrobePrimaryAction(WardrobePrimaryActionKind.RestoreDefault, UiText.Get(UiTextIds.GAME_APPEARANCE_0216), canSubmit)
+                    : new WardrobePrimaryAction(WardrobePrimaryActionKind.NoneDisabled, UiText.Get(UiTextIds.GAME_APPEARANCE_0217), false);
             }
 
             if (selected.State == WardrobeCosmeticRowState.Equipped)
-                return new WardrobePrimaryAction(WardrobePrimaryActionKind.RestoreDefault, "恢复默认", canSubmit);
+                return new WardrobePrimaryAction(WardrobePrimaryActionKind.RestoreDefault, UiText.Get(UiTextIds.GAME_APPEARANCE_0216), canSubmit);
 
             if (targetSkill != null && !targetSkill.Usable)
-                return new WardrobePrimaryAction(WardrobePrimaryActionKind.NoneDisabled, "条件不足", false, detailHint: "需先习得对应可用技能后方可启用。");
+                return new WardrobePrimaryAction(WardrobePrimaryActionKind.NoneDisabled, UiText.Get(UiTextIds.GAME_APPEARANCE_0210), false, detailHint: UiText.Get(UiTextIds.GAME_APPEARANCE_0218));
 
-            return new WardrobePrimaryAction(WardrobePrimaryActionKind.EquipCosmetic, "启用特效", canSubmit);
+            return new WardrobePrimaryAction(WardrobePrimaryActionKind.EquipCosmetic, UiText.Get(UiTextIds.GAME_APPEARANCE_0219), canSubmit);
         }
 
         public static List<WardrobeCosmeticRowView> BuildShowcaseRows(
@@ -582,7 +583,7 @@ namespace MmorpgClient.Game.Appearance
                 WardrobeCategoryTab.Showcase,
                 configId: 0u,
                 key: "showcase_default",
-                name: "默认排面",
+                name: UiText.Get(UiTextIds.GAME_APPEARANCE_0220),
                 targetPetTableId: 0u,
                 visualPetTableId: 0u,
                 visualArtKey: string.Empty,
@@ -592,10 +593,10 @@ namespace MmorpgClient.Game.Appearance
                 telegraphFxId: string.Empty,
                 tintHex: string.Empty,
                 state: baseActive ? WardrobeCosmeticRowState.Equipped : WardrobeCosmeticRowState.BaseDefault,
-                stateLabel: baseActive ? "当前生效" : "默认样式",
+                stateLabel: baseActive ? UiText.Get(UiTextIds.GAME_APPEARANCE_0181) : UiText.Get(UiTextIds.GAME_APPEARANCE_0221),
                 mallSkuId: 0ul,
                 acquireHint: string.Empty,
-                description: "使用当前槽位的系统默认展示样式。",
+                description: UiText.Get(UiTextIds.GAME_APPEARANCE_0222),
                 slotKind: activeSlot));
 
             if (info.ShowcaseCosmetics == null) return rows;
@@ -618,10 +619,10 @@ namespace MmorpgClient.Game.Appearance
                     : WardrobeCosmeticRowState.LockedUnavailable;
                 string badge = state switch
                 {
-                    WardrobeCosmeticRowState.Equipped => "当前生效",
-                    WardrobeCosmeticRowState.Owned => "已拥有",
-                    _ when canVoucherUnlock => "可解锁",
-                    _ => "未拥有",
+                    WardrobeCosmeticRowState.Equipped => UiText.Get(UiTextIds.GAME_APPEARANCE_0181),
+                    WardrobeCosmeticRowState.Owned => UiText.Get(UiTextIds.GAME_APPEARANCE_0184),
+                    _ when canVoucherUnlock => UiText.Get(UiTextIds.GAME_APPEARANCE_0185),
+                    _ => UiText.Get(UiTextIds.GAME_APPEARANCE_0186),
                 };
                 rows.Add(new WardrobeCosmeticRowView(
                     WardrobeCategoryTab.Showcase,
@@ -640,7 +641,7 @@ namespace MmorpgClient.Game.Appearance
                     stateLabel: badge,
                     mallSkuId: 0ul,
                     acquireHint: entry.AcquireHint,
-                    description: string.IsNullOrWhiteSpace(entry.Desc) ? "纯视觉排面装饰，不提供任何战力属性。" : entry.Desc,
+                    description: string.IsNullOrWhiteSpace(entry.Desc) ? UiText.Get(UiTextIds.GAME_APPEARANCE_0223) : entry.Desc,
                     cardItemId: entry.CardItemId,
                     cardItemCount: entry.CardItemCount,
                     ownedCardCount: entry.OwnedCardCount,
@@ -659,11 +660,11 @@ namespace MmorpgClient.Game.Appearance
             bool previewOnly)
         {
             if (selected == null)
-                return new WardrobePrimaryAction(WardrobePrimaryActionKind.NoneDisabled, "暂无可用排面", false);
+                return new WardrobePrimaryAction(WardrobePrimaryActionKind.NoneDisabled, UiText.Get(UiTextIds.GAME_APPEARANCE_0224), false);
             if (busy)
-                return new WardrobePrimaryAction(WardrobePrimaryActionKind.NoneDisabled, "提交中…", false);
+                return new WardrobePrimaryAction(WardrobePrimaryActionKind.NoneDisabled, UiText.Get(UiTextIds.GAME_APPEARANCE_0193), false);
             if (previewOnly)
-                return new WardrobePrimaryAction(WardrobePrimaryActionKind.NoneDisabled, "首测预览", false, detailHint: "当前为预览模式。");
+                return new WardrobePrimaryAction(WardrobePrimaryActionKind.NoneDisabled, UiText.Get(UiTextIds.GAME_APPEARANCE_0194), false, detailHint: UiText.Get(UiTextIds.GAME_APPEARANCE_0195));
 
             if (selected.State == WardrobeCosmeticRowState.LockedPurchasable)
             {
@@ -671,18 +672,18 @@ namespace MmorpgClient.Game.Appearance
                 {
                     return new WardrobePrimaryAction(
                         WardrobePrimaryActionKind.UnlockWithVoucher,
-                        $"解锁并启用（耗{selected.CardItemCount}张券）",
+                        UiText.Format(UiTextIds.GAME_APPEARANCE_0225,selected.CardItemCount),
                         canSubmit,
-                        detailHint: $"背包持有 {selected.OwnedCardCount} 张排面装饰券，消耗 {selected.CardItemCount} 张永久解锁并启用。");
+                        detailHint: UiText.Format(UiTextIds.GAME_APPEARANCE_0226,selected.OwnedCardCount,selected.CardItemCount));
                 }
                 if (selected.SpiritShopGoodsId != 0u)
                 {
                     string hint = string.IsNullOrWhiteSpace(selected.AcquireHint)
-                        ? "前往灵石百宝阁购买「排面装饰券」后即可永久解锁。"
+                        ? UiText.Get(UiTextIds.GAME_APPEARANCE_0227)
                         : selected.AcquireHint;
                     return new WardrobePrimaryAction(
                         WardrobePrimaryActionKind.OpenSpiritShopVoucher,
-                        "前往百宝阁购买",
+                        UiText.Get(UiTextIds.GAME_APPEARANCE_0201),
                         canSubmit,
                         detailHint: hint,
                         spiritShopGoodsId: selected.SpiritShopGoodsId);
@@ -690,22 +691,22 @@ namespace MmorpgClient.Game.Appearance
             }
             if (selected.State == WardrobeCosmeticRowState.LockedUnavailable)
             {
-                string hint = string.IsNullOrWhiteSpace(selected.AcquireHint) ? "限定外观暂未开放购买" : selected.AcquireHint;
-                return new WardrobePrimaryAction(WardrobePrimaryActionKind.NoneDisabled, "限定外观", false, detailHint: hint);
+                string hint = string.IsNullOrWhiteSpace(selected.AcquireHint) ? UiText.Get(UiTextIds.GAME_APPEARANCE_0228) : selected.AcquireHint;
+                return new WardrobePrimaryAction(WardrobePrimaryActionKind.NoneDisabled, UiText.Get(UiTextIds.GAME_APPEARANCE_0229), false, detailHint: hint);
             }
 
             if (selected.IsBaseDefault)
             {
                 bool hasOverride = selected.State != WardrobeCosmeticRowState.Equipped;
                 return hasOverride
-                    ? new WardrobePrimaryAction(WardrobePrimaryActionKind.RestoreDefault, "恢复默认", canSubmit)
-                    : new WardrobePrimaryAction(WardrobePrimaryActionKind.NoneDisabled, "当前为默认", false);
+                    ? new WardrobePrimaryAction(WardrobePrimaryActionKind.RestoreDefault, UiText.Get(UiTextIds.GAME_APPEARANCE_0216), canSubmit)
+                    : new WardrobePrimaryAction(WardrobePrimaryActionKind.NoneDisabled, UiText.Get(UiTextIds.GAME_APPEARANCE_0217), false);
             }
 
             if (selected.State == WardrobeCosmeticRowState.Equipped)
-                return new WardrobePrimaryAction(WardrobePrimaryActionKind.RestoreDefault, "恢复默认", canSubmit);
+                return new WardrobePrimaryAction(WardrobePrimaryActionKind.RestoreDefault, UiText.Get(UiTextIds.GAME_APPEARANCE_0216), canSubmit);
 
-            return new WardrobePrimaryAction(WardrobePrimaryActionKind.EquipCosmetic, "启用排面", canSubmit);
+            return new WardrobePrimaryAction(WardrobePrimaryActionKind.EquipCosmetic, UiText.Get(UiTextIds.GAME_APPEARANCE_0230), canSubmit);
         }
     }
 

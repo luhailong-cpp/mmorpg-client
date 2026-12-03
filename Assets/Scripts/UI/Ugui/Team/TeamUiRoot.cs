@@ -12,6 +12,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
+using MmorpgClient.Localization;
 #if ENABLE_INPUT_SYSTEM
 using UnityEngine.InputSystem;
 #endif
@@ -77,7 +78,7 @@ namespace MmorpgClient.UI.Ugui.Team
             _hud = QdaoUguiFactory.CreateStretch("HudRoot", design, Vector4.zero);
             QdaoUguiFactory.ConfigureHudCanvas(_hud);
             // The existing right column already fills the screen; use the free space below tracked quests.
-            _entry = GameplayUiArt.Button(_hud, "组队 [T]", EntryX, EntryY,
+            _entry = GameplayUiArt.Button(_hud, UiText.Get(UiTextIds.UI_TEAM_0094), EntryX, EntryY,
                 BattleUiStyle.HudEntryWidth, BattleUiStyle.HudEntryHeight, Toggle, true, fontSize: 32);
             _entry.name = "TeamEntry";
             _entryLabel = _entry.GetComponentInChildren<TMP_Text>();
@@ -302,9 +303,9 @@ namespace MmorpgClient.UI.Ugui.Team
             if (_entryLabel == null) return;
             int applications = State.Snapshot.Applications.Count;
             int invites = State.Invites.Count;
-            _entryLabel.text = State.IsLeader && applications > 0 ? $"组队 · {applications}条申请"
-                : State.HasLoaded && !State.HasTeam && invites > 0 ? $"组队 · {invites}条邀请"
-                : "组队 [T]";
+            _entryLabel.text = State.IsLeader && applications > 0 ? UiText.Format(UiTextIds.UI_TEAM_0095,applications)
+                : State.HasLoaded && !State.HasTeam && invites > 0 ? UiText.Format(UiTextIds.UI_TEAM_0096,invites)
+                : UiText.Get(UiTextIds.UI_TEAM_0094);
         }
 
         private void DisposeClient()

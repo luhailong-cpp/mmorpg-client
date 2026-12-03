@@ -3,6 +3,7 @@ using System.Text;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+using MmorpgClient.Localization;
 
 namespace MmorpgClient.UI.Ugui.Battle
 {
@@ -89,19 +90,19 @@ namespace MmorpgClient.UI.Ugui.Battle
 
             bool isMonster = state.ActorType == eBattleActorType.BattleActorTypeMonster;
             string name = string.IsNullOrEmpty(state.Name)
-                ? (isMonster ? $"怪物{state.MonsterTableId}" : $"玩家{state.ActorId}")
+                ? (isMonster ? UiText.Format(UiTextIds.UI_BATTLE_0301,state.MonsterTableId) : UiText.Format(UiTextIds.COMMON_PLAYER_FALLBACK_FMT,state.ActorId))
                 : state.Name;
             string selfMark = _isSelf ? "★" : string.Empty;
-            string kindMark = isMonster ? "[怪]" : "[人]";
+            string kindMark = isMonster ? UiText.Get(UiTextIds.UI_BATTLE_0446) : UiText.Get(UiTextIds.UI_BATTLE_0331);
             _title.text = $"{selfMark}{kindMark} Lv{state.Level} {name}";
 
             _hpBar.Set("HP", state.Attributes?.Health ?? 0, _maxHealth);
             _mpBar.Set("MP", state.Attributes?.Mana ?? 0, _maxMana);
 
             var marks = new StringBuilder();
-            if (state.IsDefending) marks.Append("【防】");
-            if (state.IsDead) marks.Append("【阵亡】");
-            if (state.Fled) marks.Append("【已逃离】");
+            if (state.IsDefending) marks.Append(UiText.Get(UiTextIds.UI_BATTLE_0447));
+            if (state.IsDead) marks.Append(UiText.Get(UiTextIds.UI_BATTLE_0448));
+            if (state.Fled) marks.Append(UiText.Get(UiTextIds.UI_BATTLE_0449));
             _stateText.text = marks.ToString();
 
             _buffText.text = FormatBuffs(state);
@@ -119,7 +120,7 @@ namespace MmorpgClient.UI.Ugui.Battle
         public void ShowDeadMark()
         {
             IsDead = true;
-            if (_stateText != null) _stateText.text = "【阵亡】";
+            if (_stateText != null) _stateText.text = UiText.Get(UiTextIds.UI_BATTLE_0448);
             if (_group != null) _group.alpha = 0.45f;
         }
 
@@ -180,7 +181,7 @@ namespace MmorpgClient.UI.Ugui.Battle
                 sb.Append(" B").Append(buff.BuffTableId);
                 uint stacks = buff.Stacks > 0 ? buff.Stacks : buff.Layer;
                 if (stacks > 1) sb.Append('x').Append(stacks);
-                sb.Append(buff.RemainRounds > 0 ? $"({buff.RemainRounds}回)" : "(∞)");
+                sb.Append(buff.RemainRounds > 0 ? UiText.Format(UiTextIds.UI_BATTLE_0450,buff.RemainRounds) : "(∞)");
             }
             return sb.ToString();
         }

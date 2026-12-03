@@ -6,6 +6,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
+using MmorpgClient.Localization;
 #if ENABLE_INPUT_SYSTEM
 using UnityEngine.InputSystem;
 #endif
@@ -110,7 +111,7 @@ namespace MmorpgClient.UI.Ugui.Attribute
             RefreshEntryVisibility();
             if (_clientBound && _app?.GameClient?.InGame == true && _app.GameClient.IsGateReady)
             {
-                if (allocation && BattleReadOnly) { ShowToast("战斗中仅可查看人物信息", true); return; }
+                if (allocation && BattleReadOnly) { ShowToast(UiText.Get(UiTextIds.UI_ATTRIBUTE_0062), true); return; }
                 if (allocation) { _support?.Hide(); _panel?.ShowSection(true); }
                 else { _support?.ShowOverview(); _client.RequestPanel(); }
             }
@@ -282,7 +283,7 @@ namespace MmorpgClient.UI.Ugui.Attribute
 
             _entryButton = BattleUiWidgets.CreateFramedTextButton("AttributeEntry", _hudRoot,
                 AttributeUiStyle.EntryX, AttributeUiStyle.EntryY,
-                BattleUiStyle.HudEntryWidth, BattleUiStyle.HudEntryHeight, "角色", BattleUiStyle.HudEntryFontSize,
+                BattleUiStyle.HudEntryWidth, BattleUiStyle.HudEntryHeight, UiText.Get(UiTextIds.GAME_JUBAOZHAI_0129), BattleUiStyle.HudEntryFontSize,
                 BattleUiStyle.HudEntryPlate, BattleUiStyle.HudEntryFrameColor, BattleUiStyle.HudEntryText,
                 BattleUiStyle.HudEntryFrame);
             _entryButton.Button.onClick.AddListener(OnEntryClicked);
@@ -344,7 +345,7 @@ namespace MmorpgClient.UI.Ugui.Attribute
             var game = _app?.GameClient;
             if (game == null)
             {
-                onImmediateOutcome?.Invoke(false, "尚未连接游戏服务器");
+                onImmediateOutcome?.Invoke(false, UiText.Get(UiTextIds.UI_ATTRIBUTE_0063));
                 return false;
             }
             return game.RequestRoleRename(rawName, onImmediateOutcome);

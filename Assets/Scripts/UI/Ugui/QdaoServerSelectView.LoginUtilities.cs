@@ -7,6 +7,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
+using MmorpgClient.Localization;
 
 namespace MmorpgClient.UI.Ugui
 {
@@ -38,7 +39,7 @@ namespace MmorpgClient.UI.Ugui
             "注销后将删除：账号、名下全部角色及其存档、好友关系、帮会成员身份、邮件等游戏数据。\n" +
             "将保留：支付订单与防欺诈所需的交易记录（按法规与安全要求留存）；聊天消息在 30 天内随有效期自动清除。\n" +
             "提交后有 7 天冷静期，期满自动完成注销，完成后无法恢复；冷静期内重新登录即可撤销注销。";
-        private const string AppleRevokeHint = "\n如需同时解除 Apple 授权，可在 设置 > Apple ID > 使用 Apple 登录 中移除本游戏。";
+        private static string AppleRevokeHint => UiText.Get(UiTextIds.UI_QDAOSERVERSELECTVIEWLOGINUTILITIES_0001);
 
         private bool LoginUtilityOpen => (_announcementPanel != null && _announcementPanel.gameObject.activeSelf)
             || (_settingsPanel != null && _settingsPanel.gameObject.activeSelf)
@@ -59,7 +60,7 @@ namespace MmorpgClient.UI.Ugui
 
         private void BuildLoginUtilities()
         {
-            _announcementPanel = UtilityPanel("AnnouncementPanel", "游戏公告");
+            _announcementPanel = UtilityPanel("AnnouncementPanel", UiText.Get(UiTextIds.UI_QDAOSERVERSELECTVIEWLOGINUTILITIES_0002));
             var viewport = QdaoUguiFactory.CreateRect("AnnouncementViewport", _announcementPanel, 825, 391, 910, 328);
             var hit = viewport.gameObject.AddComponent<Image>(); hit.color = Color.clear; hit.raycastTarget = true;
             viewport.gameObject.AddComponent<RectMask2D>();
@@ -74,11 +75,11 @@ namespace MmorpgClient.UI.Ugui
             _announcementScroll.vertical = true;
             _announcementScroll.movementType = ScrollRect.MovementType.Clamped;
             _announcementClose = ArtButton("AnnouncementClose", _announcementPanel, 1120, 767, 320, 80,
-                "关闭", "clean_tab", out _);
+                UiText.Get(UiTextIds.COMMON_CLOSE), "clean_tab", out _);
             _announcementPanel.gameObject.SetActive(false);
 
-            _settingsPanel = UtilityPanel("SettingsPanel", "游戏设置");
-            Label("SettingsVolumeLabel", _settingsPanel, 845, 421, 180, 65, "声音音量", 34);
+            _settingsPanel = UtilityPanel("SettingsPanel", UiText.Get(UiTextIds.UI_QDAOSERVERSELECTVIEWLOGINUTILITIES_0003));
+            Label("SettingsVolumeLabel", _settingsPanel, 845, 421, 180, 65, UiText.Get(UiTextIds.UI_QDAOSERVERSELECTVIEWLOGINUTILITIES_0004), 34);
             var sliderRoot = QdaoUguiFactory.CreateRect("SettingsVolumeSlider", _settingsPanel, 1050, 430, 520, 50);
             var track = QdaoCoreFidelityArt.Panel("VolumeTrack", sliderRoot, 0, 0, 520, 50, "clean_search");
             track.raycastTarget = true;
@@ -110,18 +111,18 @@ namespace MmorpgClient.UI.Ugui
             box.raycastTarget = true;
             var check = QdaoUguiFactory.CreateImage("FullscreenCheck", toggleRoot, 18, 16, 30, 30,
                 QdaoCoreFidelityArt.Load("check"));
-            Label("FullscreenLabel", toggleRoot, 92, 0, 310, 64, "全屏显示", 34);
+            Label("FullscreenLabel", toggleRoot, 92, 0, 310, 64, UiText.Get(UiTextIds.UI_QDAOSERVERSELECTVIEWLOGINUTILITIES_0005), 34);
             _settingsFullscreen = toggleRoot.gameObject.AddComponent<Toggle>();
             _settingsFullscreen.targetGraphic = box; _settingsFullscreen.graphic = check;
-            Label("SettingsAccountLabel", _settingsPanel, 845, 652, 180, 65, "账号管理", 34);
+            Label("SettingsAccountLabel", _settingsPanel, 845, 652, 180, 65, UiText.Get(UiTextIds.UI_QDAOSERVERSELECTVIEWLOGINUTILITIES_0006), 34);
             _settingsDeleteAccount = ArtButton("SettingsDeleteAccount", _settingsPanel, 1050, 650, 300, 70,
-                "注销账号", "clean_tab", out _);
+                UiText.Get(UiTextIds.UI_QDAOSERVERSELECTVIEWLOGINUTILITIES_0007), "clean_tab", out _);
             _settingsClose = ArtButton("SettingsClose", _settingsPanel, 1120, 767, 320, 80,
-                "完成", "clean_tab", out _);
+                UiText.Get(UiTextIds.UI_QDAOSERVERSELECTVIEWLOGINUTILITIES_0008), "clean_tab", out _);
             _settingsPanel.gameObject.SetActive(false);
 
             // 标题、正文、按钮文字都在运行时按用途填(ShowAccountDialog)。
-            _accountDialog = UtilityPanel("AccountDialog", "注销账号");
+            _accountDialog = UtilityPanel("AccountDialog", UiText.Get(UiTextIds.UI_QDAOSERVERSELECTVIEWLOGINUTILITIES_0007));
             _accountDialogTitle = _accountDialog.Find("AccountDialogTitle").GetComponent<TMP_Text>();
             _accountDialogBody = Label("AccountDialogBody", _accountDialog, 825, 380, 910, 290, "", 28);
             _accountDialogBody.alignment = TextAlignmentOptions.TopLeft;
@@ -134,14 +135,14 @@ namespace MmorpgClient.UI.Ugui
             ackBox.raycastTarget = true;
             var ackCheck = QdaoUguiFactory.CreateImage("AccountDialogAcknowledgeCheck", ackRoot, 14, 13, 28, 28,
                 QdaoCoreFidelityArt.Load("check"));
-            Label("AccountDialogAcknowledgeLabel", ackRoot, 76, 0, 800, 56, "我已阅读并了解以上说明", 28);
+            Label("AccountDialogAcknowledgeLabel", ackRoot, 76, 0, 800, 56, UiText.Get(UiTextIds.UI_QDAOSERVERSELECTVIEWLOGINUTILITIES_0009), 28);
             _accountDialogAcknowledge = ackRoot.gameObject.AddComponent<Toggle>();
             _accountDialogAcknowledge.targetGraphic = ackBox; _accountDialogAcknowledge.graphic = ackCheck;
             _accountDialogAcknowledge.isOn = false;
             _accountDialogSecondary = ArtButton("AccountDialogSecondary", _accountDialog, 930, 767, 310, 80,
-                "取消", "clean_tab", out _accountDialogSecondaryText);
+                UiText.Get(UiTextIds.COMMON_CANCEL), "clean_tab", out _accountDialogSecondaryText);
             _accountDialogPrimary = ArtButton("AccountDialogPrimary", _accountDialog, 1320, 767, 310, 80,
-                "确认注销", "clean_primary", out _accountDialogPrimaryText);
+                UiText.Get(UiTextIds.UI_QDAOSERVERSELECTVIEWLOGINUTILITIES_0010), "clean_primary", out _accountDialogPrimaryText);
             _accountDialogPrimaryText.color = QdaoCoreFidelityArt.Ivory;
             _accountDialog.gameObject.SetActive(false);
         }
@@ -193,7 +194,7 @@ namespace MmorpgClient.UI.Ugui
                     if (!string.IsNullOrWhiteSpace(item.title)) text.AppendLine(item.title);
                     text.Append(item.content ?? string.Empty);
                 }
-            _announcementBody.text = text.Length == 0 ? "暂无公告" : text.ToString();
+            _announcementBody.text = text.Length == 0 ? UiText.Get(UiTextIds.UI_QDAOSERVERSELECTVIEWLOGINUTILITIES_0011) : text.ToString();
             _announcementBody.richText = false;
             float height = _announcementBody.GetPreferredValues(_announcementBody.text, 910, Mathf.Infinity).y;
             _announcementBody.rectTransform.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical, Mathf.Max(328, height + 8));
@@ -299,7 +300,7 @@ namespace MmorpgClient.UI.Ugui
             FocusUtility(_accountDialogPrimary);
         }
 
-        private void ShowAccountMessage(string title, string body) => ShowAccountDialog(title, body, "确定", null);
+        private void ShowAccountMessage(string title, string body) => ShowAccountDialog(title, body, UiText.Get(UiTextIds.COMMON_CONFIRM), null);
 
         private void CloseAccountDialog()
         {
@@ -329,8 +330,8 @@ namespace MmorpgClient.UI.Ugui
             if (_busy || !_settingsPanel.gameObject.activeSelf || _app?.GameClient == null) return;
             CloseLoginUtilities();
             bool apple = ClientSettings.LastLoginMethod == LoginAuthTypes.Apple;
-            ShowAccountDialog("注销账号", apple ? AccountDeletionTerms + AppleRevokeHint : AccountDeletionTerms,
-                "确认注销", BeginDeletionReauth, "取消", null, acknowledge: true);
+            ShowAccountDialog(UiText.Get(UiTextIds.UI_QDAOSERVERSELECTVIEWLOGINUTILITIES_0007), apple ? AccountDeletionTerms + AppleRevokeHint : AccountDeletionTerms,
+                UiText.Get(UiTextIds.UI_QDAOSERVERSELECTVIEWLOGINUTILITIES_0010), BeginDeletionReauth, UiText.Get(UiTextIds.COMMON_CANCEL), null, acknowledge: true);
         }
 
         /// <summary>
@@ -348,7 +349,7 @@ namespace MmorpgClient.UI.Ugui
                 RequestChannelDeletion(method);
                 return;
             }
-            OpenDeletionCredentialPanel("请重新输入账号和密码以确认注销");
+            OpenDeletionCredentialPanel(UiText.Get(UiTextIds.UI_QDAOSERVERSELECTVIEWLOGINUTILITIES_0012));
         }
 
         // 账号面板切到注销用途:口令要重输,不用内存里上次登录的那份。面板上的渠道按钮也照样可用。
@@ -363,8 +364,8 @@ namespace MmorpgClient.UI.Ugui
         private void SetCredentialForDeletion(bool deletion)
         {
             _credentialForDeletion = deletion;
-            _credentialTitleText.text = deletion ? "验证账号以注销" : CredentialLoginTitle;
-            _credentialSubmitText.text = deletion ? "确认注销" : CredentialLoginSubmit;
+            _credentialTitleText.text = deletion ? UiText.Get(UiTextIds.UI_QDAOSERVERSELECTVIEWLOGINUTILITIES_0013) : CredentialLoginTitle;
+            _credentialSubmitText.text = deletion ? UiText.Get(UiTextIds.UI_QDAOSERVERSELECTVIEWLOGINUTILITIES_0010) : CredentialLoginSubmit;
         }
 
         private void SubmitPasswordDeletion()
@@ -373,7 +374,7 @@ namespace MmorpgClient.UI.Ugui
             var password = _passwordInput.text ?? string.Empty;
             if (account.Length == 0 || password.Length == 0)
             {
-                SetStatus(account.Length == 0 ? "请输入账号" : "请输入密码");
+                SetStatus(account.Length == 0 ? UiText.Get(UiTextIds.UI_QDAOSERVERSELECTVIEW_0027) : UiText.Get(UiTextIds.UI_QDAOSERVERSELECTVIEW_0028));
                 return;
             }
             ShowCredentialPanel(false);
@@ -389,7 +390,7 @@ namespace MmorpgClient.UI.Ugui
             int runId = ++_enterRunId;
             if (authType == LoginAuthTypes.Passport) ShowPassportWaitingDialog(true);
             else RefreshVisualState();
-            SetStatus("正在等待授权…");
+            SetStatus(UiText.Get(UiTextIds.UI_QDAOSERVERSELECTVIEW_0043));
             RequestChannel(authType, result =>
             {
                 if (this == null) return;
@@ -413,7 +414,7 @@ namespace MmorpgClient.UI.Ugui
             _busy = true;
             int runId = ++_enterRunId;
             RefreshVisualState();
-            SetStatus("正在提交注销申请…");
+            SetStatus(UiText.Get(UiTextIds.UI_QDAOSERVERSELECTVIEWLOGINUTILITIES_0014));
             _app.Run(_app.GameClient.RequestAccountDeletion(DeletionZoneId(), credential, authorizationCode,
                 r =>
                 {
@@ -428,7 +429,7 @@ namespace MmorpgClient.UI.Ugui
                     _busy = false;
                     SetStatus(string.Empty);
                     Debug.LogWarning($"[QdaoUgui] account deletion request: {err}");
-                    ShowAccountMessage("注销账号", "服务暂时不可用，请稍后重试。");
+                    ShowAccountMessage(UiText.Get(UiTextIds.UI_QDAOSERVERSELECTVIEWLOGINUTILITIES_0007), UiText.Get(UiTextIds.GAME_JIANGHU_0080));
                 }));
         }
 
@@ -439,13 +440,13 @@ namespace MmorpgClient.UI.Ugui
             {
                 ClearLocalAccountState(authType);
                 ShowLanding(true);
-                ShowAccountMessage("注销申请已提交",
-                    $"已申请注销，将于{GameClient.FormatAccountDeletionTime(r.execute_after)}完成。冷静期内重新登录可以撤销。");
+                ShowAccountMessage(UiText.Get(UiTextIds.UI_QDAOSERVERSELECTVIEWLOGINUTILITIES_0015),
+                    UiText.Format(UiTextIds.UI_QDAOSERVERSELECTVIEWLOGINUTILITIES_0016,GameClient.FormatAccountDeletionTime(r.execute_after)));
                 return;
             }
             if (step == GameClient.AccountDeletionStep.Blocked)
             {
-                ShowAccountMessage("暂时无法注销", "请先处理以下事项再申请：\n" + GameClient.DescribeAccountDeletionBlockers(r.blockers));
+                ShowAccountMessage(UiText.Get(UiTextIds.UI_QDAOSERVERSELECTVIEWLOGINUTILITIES_0017), UiText.Get(UiTextIds.UI_QDAOSERVERSELECTVIEWLOGINUTILITIES_0018) + GameClient.DescribeAccountDeletionBlockers(r.blockers));
                 return;
             }
             if (step == GameClient.AccountDeletionStep.Reauthorize || step == GameClient.AccountDeletionStep.CredentialRejected)
@@ -453,21 +454,21 @@ namespace MmorpgClient.UI.Ugui
                 if (authType != LoginAuthTypes.Apple && authType != LoginAuthTypes.Google &&
                     authType != LoginAuthTypes.Passport)
                 {
-                    OpenDeletionCredentialPanel("账号或密码错误");
+                    OpenDeletionCredentialPanel(UiText.Get(UiTextIds.GAME_GAMECLIENT_0056));
                     return;
                 }
                 // 渠道令牌一次性:重新拉起 SDK 取新的,不重发用过的(§3.4)。
-                ShowAccountDialog("注销账号",
-                    step == GameClient.AccountDeletionStep.Reauthorize ? "授权已失效，请重新授权。" : "登录凭证已失效，请重新验证。",
-                    "重新授权", () => { CloseAccountDialog(); RequestChannelDeletion(authType); }, "取消");
+                ShowAccountDialog(UiText.Get(UiTextIds.UI_QDAOSERVERSELECTVIEWLOGINUTILITIES_0007),
+                    step == GameClient.AccountDeletionStep.Reauthorize ? UiText.Get(UiTextIds.UI_QDAOSERVERSELECTVIEWLOGINUTILITIES_0019) : UiText.Get(UiTextIds.UI_QDAOSERVERSELECTVIEWLOGINUTILITIES_0020),
+                    UiText.Get(UiTextIds.UI_QDAOSERVERSELECTVIEWLOGINUTILITIES_0021), () => { CloseAccountDialog(); RequestChannelDeletion(authType); }, UiText.Get(UiTextIds.COMMON_CANCEL));
                 return;
             }
             if (step == GameClient.AccountDeletionStep.AlreadyExecuting) ClearLocalAccountState(authType);
-            ShowAccountMessage("注销账号", step switch
+            ShowAccountMessage(UiText.Get(UiTextIds.UI_QDAOSERVERSELECTVIEWLOGINUTILITIES_0007), step switch
             {
-                GameClient.AccountDeletionStep.AlreadyExecuting => "账号注销已在执行中。",
-                GameClient.AccountDeletionStep.RateLimited => "操作过于频繁，请稍后重试。",
-                _ => "服务暂时不可用，请稍后重试。",
+                GameClient.AccountDeletionStep.AlreadyExecuting => UiText.Get(UiTextIds.UI_QDAOSERVERSELECTVIEWLOGINUTILITIES_0022),
+                GameClient.AccountDeletionStep.RateLimited => UiText.Get(UiTextIds.UI_QDAOSERVERSELECTVIEW_0040),
+                _ => UiText.Get(UiTextIds.GAME_JIANGHU_0080),
             });
         }
 

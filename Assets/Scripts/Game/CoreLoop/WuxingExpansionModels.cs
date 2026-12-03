@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Text;
+using MmorpgClient.Localization;
 
 namespace MmorpgClient.Game.CoreLoop
 {
@@ -83,67 +84,67 @@ namespace MmorpgClient.Game.CoreLoop
         /// <summary>五行幻境 V2 15 枚机制改造型五行奇策（号段 601..643，与服务端 wuxing_expansion_rules.h 逐项一致）。</summary>
         public static readonly WuxingTowerSigilDef[] RealmBoons =
         {
-            new WuxingTowerSigilDef(601u, "破盾返元", ElementMetal, 1u, "击碎敌方护盾返还 50% 法力并追加 60% 斩击"),
-            new WuxingTowerSigilDef(602u, "绝锋连斩", ElementMetal, 2u, "暴击向另 1 名存活敌人溅射 40% 实际伤害"),
-            new WuxingTowerSigilDef(603u, "庚金斩煞", ElementMetal, 3u, "每回合己方首次直击无视 35% 防御穿透增伤"),
+            new WuxingTowerSigilDef(601u, UiText.Get(UiTextIds.GAME_CORELOOP_0279), ElementMetal, 1u, UiText.Get(UiTextIds.GAME_CORELOOP_0280)),
+            new WuxingTowerSigilDef(602u, UiText.Get(UiTextIds.GAME_CORELOOP_0281), ElementMetal, 2u, UiText.Get(UiTextIds.GAME_CORELOOP_0282)),
+            new WuxingTowerSigilDef(603u, UiText.Get(UiTextIds.GAME_CORELOOP_0283), ElementMetal, 3u, UiText.Get(UiTextIds.GAME_CORELOOP_0284)),
 
-            new WuxingTowerSigilDef(611u, "玄毒蔓延", ElementWood,  1u, "敌方持续伤害跳字向其余存活敌方传染 50%"),
-            new WuxingTowerSigilDef(612u, "生机反哺", ElementWood,  2u, "获得治疗或护盾后下 1 次直击伤害 +20%"),
-            new WuxingTowerSigilDef(613u, "灵宠协战", ElementWood,  3u, "主角攻击后出战灵宠免费追击 70% 普攻（每回合1次）"),
+            new WuxingTowerSigilDef(611u, UiText.Get(UiTextIds.GAME_CORELOOP_0285), ElementWood,  1u, UiText.Get(UiTextIds.GAME_CORELOOP_0286)),
+            new WuxingTowerSigilDef(612u, UiText.Get(UiTextIds.GAME_CORELOOP_0287), ElementWood,  2u, UiText.Get(UiTextIds.GAME_CORELOOP_0288)),
+            new WuxingTowerSigilDef(613u, UiText.Get(UiTextIds.GAME_CORELOOP_0289), ElementWood,  3u, UiText.Get(UiTextIds.GAME_CORELOOP_0290)),
 
-            new WuxingTowerSigilDef(621u, "润脉免耗", ElementWater, 1u, "每回合己方首招主动技能法力消耗降至 0"),
-            new WuxingTowerSigilDef(622u, "寒渊延控", ElementWater, 2u, "硬控/封印成功持续 +1 回合；免疫则附 2 回合 18% 易伤"),
-            new WuxingTowerSigilDef(623u, "镜花水月", ElementWater, 3u, "主角每第 3 次主动进攻技能以 55% 威力连发 1 次"),
+            new WuxingTowerSigilDef(621u, UiText.Get(UiTextIds.GAME_CORELOOP_0291), ElementWater, 1u, UiText.Get(UiTextIds.GAME_CORELOOP_0292)),
+            new WuxingTowerSigilDef(622u, UiText.Get(UiTextIds.GAME_CORELOOP_0293), ElementWater, 2u, UiText.Get(UiTextIds.GAME_CORELOOP_0294)),
+            new WuxingTowerSigilDef(623u, UiText.Get(UiTextIds.GAME_CORELOOP_0295), ElementWater, 3u, UiText.Get(UiTextIds.GAME_CORELOOP_0296)),
 
-            new WuxingTowerSigilDef(631u, "焚盾爆炎", ElementFire,  1u, "场上任意护盾碎裂对敌全体造成护盾 30% 真伤（封顶1800）"),
-            new WuxingTowerSigilDef(632u, "孤注焚天", ElementFire,  2u, "气血低于 60% 按已损气血获至高 +35% 伤害与 +20% 暴击"),
-            new WuxingTowerSigilDef(633u, "离火燃魂", ElementFire,  3u, "回合末对最高血敌人叠灼伤（至多3层，每层4%封顶1500）"),
+            new WuxingTowerSigilDef(631u, UiText.Get(UiTextIds.GAME_CORELOOP_0297), ElementFire,  1u, UiText.Get(UiTextIds.GAME_CORELOOP_0298)),
+            new WuxingTowerSigilDef(632u, UiText.Get(UiTextIds.GAME_CORELOOP_0299), ElementFire,  2u, UiText.Get(UiTextIds.GAME_CORELOOP_0300)),
+            new WuxingTowerSigilDef(633u, UiText.Get(UiTextIds.GAME_CORELOOP_0301), ElementFire,  3u, UiText.Get(UiTextIds.GAME_CORELOOP_0302)),
 
-            new WuxingTowerSigilDef(641u, "镇岳倍反", ElementEarth, 1u, "反震伤害翻倍（×200%）并附 2 回合破甲（降防15%）"),
-            new WuxingTowerSigilDef(642u, "绝境磐石", ElementEarth, 2u, "每战首次气血跌破 35% 自动获得 25% 最大气血护盾"),
-            new WuxingTowerSigilDef(643u, "坤元借力", ElementEarth, 3u, "开局获 18% 护盾，持盾攻击附当前护盾 25% 伤害（封顶1200）"),
+            new WuxingTowerSigilDef(641u, UiText.Get(UiTextIds.GAME_CORELOOP_0303), ElementEarth, 1u, UiText.Get(UiTextIds.GAME_CORELOOP_0304)),
+            new WuxingTowerSigilDef(642u, UiText.Get(UiTextIds.GAME_CORELOOP_0305), ElementEarth, 2u, UiText.Get(UiTextIds.GAME_CORELOOP_0306)),
+            new WuxingTowerSigilDef(643u, UiText.Get(UiTextIds.GAME_CORELOOP_0307), ElementEarth, 3u, UiText.Get(UiTextIds.GAME_CORELOOP_0308)),
         };
 
         public static readonly WuxingFormationDef[] Formations =
         {
-            new WuxingFormationDef(1u, "天覆阵", ElementMetal, 2u, "直伤 +5% · 速度 +2%（克地载阵）", "formation_1_tianfu"),
-            new WuxingFormationDef(2u, "地载阵", ElementEarth, 3u, "受击减伤 +6% · 开局 4% 护盾（克风扬阵）", "formation_2_dizai"),
-            new WuxingFormationDef(3u, "风扬阵", ElementWood,  4u, "速度 +6% · 治疗与护盾 +4%（克云垂阵）", "formation_3_fengyang"),
-            new WuxingFormationDef(4u, "云垂阵", ElementWater, 5u, "控制抗性 +8% · 回合初 +3% 法力（克虎翼阵）", "formation_4_yunchui"),
-            new WuxingFormationDef(5u, "虎翼阵", ElementFire,  1u, "暴击率 +4% · 出战灵宠伤害 +8%（克天覆阵）", "formation_5_huyi"),
+            new WuxingFormationDef(1u, UiText.Get(UiTextIds.GAME_CORELOOP_0309), ElementMetal, 2u, UiText.Get(UiTextIds.GAME_CORELOOP_0310), "formation_1_tianfu"),
+            new WuxingFormationDef(2u, UiText.Get(UiTextIds.GAME_CORELOOP_0311), ElementEarth, 3u, UiText.Get(UiTextIds.GAME_CORELOOP_0312), "formation_2_dizai"),
+            new WuxingFormationDef(3u, UiText.Get(UiTextIds.GAME_CORELOOP_0313), ElementWood,  4u, UiText.Get(UiTextIds.GAME_CORELOOP_0314), "formation_3_fengyang"),
+            new WuxingFormationDef(4u, UiText.Get(UiTextIds.GAME_CORELOOP_0315), ElementWater, 5u, UiText.Get(UiTextIds.GAME_CORELOOP_0316), "formation_4_yunchui"),
+            new WuxingFormationDef(5u, UiText.Get(UiTextIds.GAME_CORELOOP_0317), ElementFire,  1u, UiText.Get(UiTextIds.GAME_CORELOOP_0318), "formation_5_huyi"),
         };
 
         public static readonly WuxingTowerSigilDef[] TowerSigils =
         {
-            new WuxingTowerSigilDef(101u, "金·破锋", ElementMetal, 1u, "全队直接伤害 +8%"),
-            new WuxingTowerSigilDef(102u, "金·锐芒", ElementMetal, 2u, "暴击率 +12%，对带盾目标额外 +25% 伤害"),
-            new WuxingTowerSigilDef(103u, "金·太白", ElementMetal, 3u, "暴击伤害 +20%，直接伤害 +14%"),
+            new WuxingTowerSigilDef(101u, UiText.Get(UiTextIds.GAME_CORELOOP_0319), ElementMetal, 1u, UiText.Get(UiTextIds.GAME_CORELOOP_0320)),
+            new WuxingTowerSigilDef(102u, UiText.Get(UiTextIds.GAME_CORELOOP_0321), ElementMetal, 2u, UiText.Get(UiTextIds.GAME_CORELOOP_0322)),
+            new WuxingTowerSigilDef(103u, UiText.Get(UiTextIds.GAME_CORELOOP_0323), ElementMetal, 3u, UiText.Get(UiTextIds.GAME_CORELOOP_0324)),
 
-            new WuxingTowerSigilDef(201u, "木·生机", ElementWood,  1u, "治疗与护盾效果 +12%"),
-            new WuxingTowerSigilDef(202u, "木·灵犀", ElementWood,  2u, "出战灵宠伤害 +18%"),
-            new WuxingTowerSigilDef(203u, "木·青帝", ElementWood,  3u, "每回合初回复 5% 最大气血，灵宠伤害 +22%"),
+            new WuxingTowerSigilDef(201u, UiText.Get(UiTextIds.GAME_CORELOOP_0325), ElementWood,  1u, UiText.Get(UiTextIds.GAME_CORELOOP_0326)),
+            new WuxingTowerSigilDef(202u, UiText.Get(UiTextIds.GAME_CORELOOP_0327), ElementWood,  2u, UiText.Get(UiTextIds.GAME_CORELOOP_0328)),
+            new WuxingTowerSigilDef(203u, UiText.Get(UiTextIds.GAME_CORELOOP_0329), ElementWood,  3u, UiText.Get(UiTextIds.GAME_CORELOOP_0330)),
 
-            new WuxingTowerSigilDef(301u, "水·润泽", ElementWater, 1u, "每回合初回复 8% 最大法力"),
-            new WuxingTowerSigilDef(302u, "水·归元", ElementWater, 2u, "受击回蓝 4%，控制抗性 +15%"),
-            new WuxingTowerSigilDef(303u, "水·玄冥", ElementWater, 3u, "每回合初 +10% 法力、控制抗性 +20%、减伤 8%"),
+            new WuxingTowerSigilDef(301u, UiText.Get(UiTextIds.GAME_CORELOOP_0331), ElementWater, 1u, UiText.Get(UiTextIds.GAME_CORELOOP_0332)),
+            new WuxingTowerSigilDef(302u, UiText.Get(UiTextIds.GAME_CORELOOP_0333), ElementWater, 2u, UiText.Get(UiTextIds.GAME_CORELOOP_0334)),
+            new WuxingTowerSigilDef(303u, UiText.Get(UiTextIds.GAME_CORELOOP_0335), ElementWater, 3u, UiText.Get(UiTextIds.GAME_CORELOOP_0336)),
 
-            new WuxingTowerSigilDef(401u, "火·烈焰", ElementFire,  1u, "前 3 回合全队伤害 +14%"),
-            new WuxingTowerSigilDef(402u, "火·焚心", ElementFire,  2u, "单体直伤技能额外 +12%"),
-            new WuxingTowerSigilDef(403u, "火·业火", ElementFire,  3u, "伤害 +16%，暴击附带目标 3% 气血灼烧（上限 1500）"),
+            new WuxingTowerSigilDef(401u, UiText.Get(UiTextIds.GAME_CORELOOP_0337), ElementFire,  1u, UiText.Get(UiTextIds.GAME_CORELOOP_0338)),
+            new WuxingTowerSigilDef(402u, UiText.Get(UiTextIds.GAME_CORELOOP_0339), ElementFire,  2u, UiText.Get(UiTextIds.GAME_CORELOOP_0340)),
+            new WuxingTowerSigilDef(403u, UiText.Get(UiTextIds.GAME_CORELOOP_0341), ElementFire,  3u, UiText.Get(UiTextIds.GAME_CORELOOP_0342)),
 
-            new WuxingTowerSigilDef(501u, "土·厚土", ElementEarth, 1u, "开局获得 12% 最大气血护盾"),
-            new WuxingTowerSigilDef(502u, "土·镇岳", ElementEarth, 2u, "受击反弹 12% 实扣伤害"),
-            new WuxingTowerSigilDef(503u, "土·昆仑", ElementEarth, 3u, "开局 20% 护盾、受击减伤 12% 并反弹 15%"),
+            new WuxingTowerSigilDef(501u, UiText.Get(UiTextIds.GAME_CORELOOP_0343), ElementEarth, 1u, UiText.Get(UiTextIds.GAME_CORELOOP_0344)),
+            new WuxingTowerSigilDef(502u, UiText.Get(UiTextIds.GAME_CORELOOP_0345), ElementEarth, 2u, UiText.Get(UiTextIds.GAME_CORELOOP_0346)),
+            new WuxingTowerSigilDef(503u, UiText.Get(UiTextIds.GAME_CORELOOP_0347), ElementEarth, 3u, UiText.Get(UiTextIds.GAME_CORELOOP_0348)),
         };
 
         public static string ElementName(uint element) => element switch
         {
-            ElementMetal => "金",
-            ElementWood => "木",
-            ElementWater => "水",
-            ElementFire => "火",
-            ElementEarth => "土",
-            _ => "无",
+            ElementMetal => UiText.Get(UiTextIds.GAME_CORELOOP_0011),
+            ElementWood => UiText.Get(UiTextIds.GAME_CORELOOP_0017),
+            ElementWater => UiText.Get(UiTextIds.GAME_CORELOOP_0023),
+            ElementFire => UiText.Get(UiTextIds.GAME_CORELOOP_0029),
+            ElementEarth => UiText.Get(UiTextIds.GAME_CORELOOP_0035),
+            _ => UiText.Get(UiTextIds.GAME_BATTLE_0175),
         };
 
         public static string ElementIconKey(uint element) => element switch
@@ -158,10 +159,10 @@ namespace MmorpgClient.Game.CoreLoop
 
         public static string RarityLabel(uint rarity) => rarity switch
         {
-            1u => "凡品",
-            2u => "灵品",
-            3u => "仙品",
-            _ => "符印",
+            1u => UiText.Get(UiTextIds.GAME_CORELOOP_0349),
+            2u => UiText.Get(UiTextIds.GAME_CORELOOP_0350),
+            3u => UiText.Get(UiTextIds.GAME_CORELOOP_0351),
+            _ => UiText.Get(UiTextIds.GAME_CORELOOP_0352),
         };
 
         public static uint ElementOfClass(uint classId) => classId == 0u ? ElementNone : ((classId - 1u) % 5u) + 1u;
@@ -183,12 +184,12 @@ namespace MmorpgClient.Game.CoreLoop
             uint ownerElem = ElementOfClass(classId);
             uint petElem = ElementOfPet(petTableId);
             if (ownerElem == ElementNone || petElem == ElementNone)
-                return "出战灵宠后，若人宠五行相生则每 3 回合自动触发合击（伤害/治疗/护盾 +10%）";
+                return UiText.Get(UiTextIds.GAME_CORELOOP_0353);
             if (ElementGenerates(ownerElem, petElem))
-                return $"人宠相生已就绪：{ElementName(ownerElem)}生{ElementName(petElem)} · 第 3/6/9 回合伤害/治疗/护盾 +10%";
+                return UiText.Format(UiTextIds.GAME_CORELOOP_0354,ElementName(ownerElem),ElementName(petElem));
             if (ElementGenerates(petElem, ownerElem))
-                return $"人宠相生已就绪：{ElementName(petElem)}生{ElementName(ownerElem)} · 第 3/6/9 回合伤害/治疗/护盾 +10%";
-            return $"当前主角[{ElementName(ownerElem)}] × 灵宠[{ElementName(petElem)}]未相生（金→水→木→火→土→金）";
+                return UiText.Format(UiTextIds.GAME_CORELOOP_0354,ElementName(petElem),ElementName(ownerElem));
+            return UiText.Format(UiTextIds.GAME_CORELOOP_0355,ElementName(ownerElem),ElementName(petElem));
         }
 
         public static bool TryFindFormation(uint formationId, out WuxingFormationDef def)
@@ -203,14 +204,14 @@ namespace MmorpgClient.Game.CoreLoop
         }
 
         public static string FormationName(uint formationId) =>
-            TryFindFormation(formationId, out var def) ? def.Name : "未布阵";
+            TryFindFormation(formationId, out var def) ? def.Name : UiText.Get(UiTextIds.GAME_CORELOOP_0356);
 
         public static string FormationCounterLabel(uint myFormationId, uint enemyFormationId)
         {
             if (!TryFindFormation(myFormationId, out var mine) || !TryFindFormation(enemyFormationId, out var enemy))
                 return string.Empty;
-            if (mine.CountersId == enemy.Id) return "克制敌阵 · 直伤 +5%";
-            if (enemy.CountersId == mine.Id) return "被敌阵克制";
+            if (mine.CountersId == enemy.Id) return UiText.Get(UiTextIds.GAME_CORELOOP_0357);
+            if (enemy.CountersId == mine.Id) return UiText.Get(UiTextIds.GAME_CORELOOP_0358);
             return string.Empty;
         }
 
@@ -263,27 +264,27 @@ namespace MmorpgClient.Game.CoreLoop
 
         public static string ResonanceName(uint element) => element switch
         {
-            ElementMetal => "破军锋芒",
-            ElementWood => "生生不息",
-            ElementWater => "流云千变",
-            ElementFire => "焚城烈焰",
-            ElementEarth => "不动如山",
+            ElementMetal => UiText.Get(UiTextIds.GAME_CORELOOP_0359),
+            ElementWood => UiText.Get(UiTextIds.GAME_CORELOOP_0360),
+            ElementWater => UiText.Get(UiTextIds.GAME_CORELOOP_0361),
+            ElementFire => UiText.Get(UiTextIds.GAME_CORELOOP_0362),
+            ElementEarth => UiText.Get(UiTextIds.GAME_CORELOOP_0363),
             _ => string.Empty,
         };
 
         public static string ResonanceDescription(uint element) => element switch
         {
-            ElementMetal => "对气血 ≤ 20% 非首领（首领 ≤ 12%）直接斩杀",
-            ElementWood => "回合初敌方持续伤害额外结算 50%，己方回复 6% 气血",
-            ElementWater => "己方主动技能冷却 -1 回合（最低1），法力回复 +30%",
-            ElementFire => "己方直击附带 15% 溅射灼伤扩散至相邻敌方",
-            ElementEarth => "护盾吸收伤害同样触发反震，开局护盾不自然衰减",
+            ElementMetal => UiText.Get(UiTextIds.GAME_CORELOOP_0364),
+            ElementWood => UiText.Get(UiTextIds.GAME_CORELOOP_0365),
+            ElementWater => UiText.Get(UiTextIds.GAME_CORELOOP_0366),
+            ElementFire => UiText.Get(UiTextIds.GAME_CORELOOP_0367),
+            ElementEarth => UiText.Get(UiTextIds.GAME_CORELOOP_0368),
             _ => string.Empty,
         };
 
         public static string FormatResonanceProgressHint(IEnumerable<uint> boonIds)
         {
-            if (boonIds == null) return "集齐 3 枚同五行奇策自动激活五行奇策共鸣";
+            if (boonIds == null) return UiText.Get(UiTextIds.GAME_CORELOOP_0369);
             var counts = new uint[6];
             foreach (uint id in boonIds)
             {
@@ -293,7 +294,7 @@ namespace MmorpgClient.Game.CoreLoop
             for (uint elem = 1u; elem <= 5u; ++elem)
             {
                 if (counts[elem] >= RealmV2ResonanceThreshold)
-                    return $"已激活 {ElementName(elem)}系共鸣「{ResonanceName(elem)}」：{ResonanceDescription(elem)}";
+                    return UiText.Format(UiTextIds.GAME_CORELOOP_0370,ElementName(elem),ResonanceName(elem),ResonanceDescription(elem));
             }
             uint bestElem = ElementNone;
             uint bestCount = 0u;
@@ -305,9 +306,9 @@ namespace MmorpgClient.Game.CoreLoop
                     bestElem = elem;
                 }
             }
-            if (bestElem == ElementNone) return "集齐 3 枚同五行奇策自动激活五行奇策共鸣";
+            if (bestElem == ElementNone) return UiText.Get(UiTextIds.GAME_CORELOOP_0369);
             uint need = RealmV2ResonanceThreshold - bestCount;
-            return $"再选 {need} 枚{ElementName(bestElem)}系奇策即可激活「{ResonanceName(bestElem)}」共鸣";
+            return UiText.Format(UiTextIds.GAME_CORELOOP_0371,need,ElementName(bestElem),ResonanceName(bestElem));
         }
 
         public static bool CanUpgradeBoon(uint boonId, IEnumerable<uint> owned)
@@ -325,29 +326,29 @@ namespace MmorpgClient.Game.CoreLoop
 
         public static string RealmNodeKindLabel(uint nodeKind) => nodeKind switch
         {
-            RealmNodeNeedBranch => "待选分岔",
-            RealmNodeNormal => "普通战",
-            RealmNodeElite => "精英强敌",
-            RealmNodeBoss => "终局首领",
-            RealmNodeEvent => "奇遇事件",
-            RealmNodeRest => "秘境休整",
-            _ => "试炼节点",
+            RealmNodeNeedBranch => UiText.Get(UiTextIds.GAME_CORELOOP_0372),
+            RealmNodeNormal => UiText.Get(UiTextIds.GAME_CORELOOP_0373),
+            RealmNodeElite => UiText.Get(UiTextIds.GAME_CORELOOP_0374),
+            RealmNodeBoss => UiText.Get(UiTextIds.GAME_CORELOOP_0375),
+            RealmNodeEvent => UiText.Get(UiTextIds.GAME_CORELOOP_0376),
+            RealmNodeRest => UiText.Get(UiTextIds.GAME_CORELOOP_0377),
+            _ => UiText.Get(UiTextIds.GAME_CORELOOP_0378),
         };
 
         public static string FairCharacterPresetName(uint presetId) => presetId switch
         {
-            101u => "剑修·力",
-            102u => "法宗·灵",
-            103u => "道医·体",
-            _ => "剑修·力",
+            101u => UiText.Get(UiTextIds.BATTLE_CHALLENGE_CHAR_PRESET_101),
+            102u => UiText.Get(UiTextIds.BATTLE_CHALLENGE_CHAR_PRESET_102),
+            103u => UiText.Get(UiTextIds.BATTLE_CHALLENGE_CHAR_PRESET_103),
+            _ => UiText.Get(UiTextIds.BATTLE_CHALLENGE_CHAR_PRESET_101),
         };
 
         public static string FairPetPresetName(uint presetId) => presetId switch
         {
-            201u => "猛攻灵宠",
-            202u => "法爆灵宠",
-            203u => "护主血宠",
-            _ => "猛攻灵宠",
+            201u => UiText.Get(UiTextIds.BATTLE_CHALLENGE_PET_PRESET_201),
+            202u => UiText.Get(UiTextIds.BATTLE_CHALLENGE_PET_PRESET_202),
+            203u => UiText.Get(UiTextIds.BATTLE_CHALLENGE_PET_PRESET_203),
+            _ => UiText.Get(UiTextIds.BATTLE_CHALLENGE_PET_PRESET_201),
         };
 
         public static int CountClearedNodes(uint weeklyClearedMask, uint maxNodes = RealmV2MaxNodes)
@@ -379,16 +380,16 @@ namespace MmorpgClient.Game.CoreLoop
 
         public static string FormatCustomDuelRulesSummary(global::CustomDuelRules rules)
         {
-            if (rules == null) return "标准切磋 · 真实养成";
+            if (rules == null) return UiText.Get(UiTextIds.GAME_CORELOOP_0379);
             var tags = new List<string>(5)
             {
-                rules.UseFreePreset ? "公平 3×3 模板" : "真实养成",
+                rules.UseFreePreset ? UiText.Get(UiTextIds.GAME_CORELOOP_0380) : UiText.Get(UiTextIds.GAME_CORELOOP_0381),
             };
-            if (rules.EnablePolarityRotation) tags.Add("物法易势");
-            if (rules.RoundLimitOverride > 0u) tags.Add($"限 {rules.RoundLimitOverride} 回合");
-            if (rules.BanControlSkills) tags.Add("禁控直伤");
-            if (rules.SkillBanSlotsPerTeam > 0u) tags.Add($"每方 {rules.SkillBanSlotsPerTeam} 禁招·1 护招");
-            if (rules.AllowPublicSpectate) tags.Add("公开观战");
+            if (rules.EnablePolarityRotation) tags.Add(UiText.Get(UiTextIds.GAME_CORELOOP_0382));
+            if (rules.RoundLimitOverride > 0u) tags.Add(UiText.Format(UiTextIds.GAME_CORELOOP_0383,rules.RoundLimitOverride));
+            if (rules.BanControlSkills) tags.Add(UiText.Get(UiTextIds.GAME_CORELOOP_0384));
+            if (rules.SkillBanSlotsPerTeam > 0u) tags.Add(UiText.Format(UiTextIds.GAME_CORELOOP_0385,rules.SkillBanSlotsPerTeam));
+            if (rules.AllowPublicSpectate) tags.Add(UiText.Get(UiTextIds.GAME_CORELOOP_0386));
             return string.Join(" · ", tags);
         }
 
@@ -396,18 +397,18 @@ namespace MmorpgClient.Game.CoreLoop
         {
             if (build == null) return string.Empty;
             var sb = new StringBuilder();
-            string name = string.IsNullOrWhiteSpace(build.Name) ? $"玩家{build.PlayerId}" : build.Name;
+            string name = string.IsNullOrWhiteSpace(build.Name) ? UiText.Format(UiTextIds.COMMON_PLAYER_FALLBACK_FMT,build.PlayerId) : build.Name;
             sb.Append(name);
-            sb.Append($"（{ElementName(build.WuxingElement)}行 · {FormationName(build.FormationId)}");
-            if (build.SeasonSealId > 0u) sb.Append($" · 印#{build.SeasonSealId}");
+            sb.Append(UiText.Format(UiTextIds.GAME_CORELOOP_0387,ElementName(build.WuxingElement),FormationName(build.FormationId)));
+            if (build.SeasonSealId > 0u) sb.Append(UiText.Format(UiTextIds.GAME_CORELOOP_0388,build.SeasonSealId));
             if (build.ActivePetTableId > 0u)
             {
-                string petName = string.IsNullOrWhiteSpace(build.ActivePetName) ? $"灵宠#{build.ActivePetTableId}" : build.ActivePetName;
-                sb.Append($" · 宠:{petName}[{ElementName(build.ActivePetElement)}]");
+                string petName = string.IsNullOrWhiteSpace(build.ActivePetName) ? UiText.Format(UiTextIds.GAME_CORELOOP_0389,build.ActivePetTableId) : build.ActivePetName;
+                sb.Append(UiText.Format(UiTextIds.GAME_CORELOOP_0390,petName,ElementName(build.ActivePetElement)));
                 if (AreElementsMutuallyGenerating(build.WuxingElement, build.ActivePetElement))
-                    sb.Append("★相生");
+                    sb.Append(UiText.Get(UiTextIds.GAME_CORELOOP_0391));
             }
-            if (build.UsedFreePreset) sb.Append(" · 公平3×3");
+            if (build.UsedFreePreset) sb.Append(UiText.Get(UiTextIds.GAME_CORELOOP_0392));
             sb.Append("）");
             return sb.ToString();
         }

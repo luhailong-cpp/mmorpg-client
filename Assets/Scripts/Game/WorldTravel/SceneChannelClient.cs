@@ -4,6 +4,7 @@ using System.Globalization;
 using Google.Protobuf;
 using MmorpgClient.Game.Battle;
 using MmorpgClient.Net;
+using MmorpgClient.Localization;
 
 namespace MmorpgClient.Game.WorldTravel
 {
@@ -68,15 +69,15 @@ namespace MmorpgClient.Game.WorldTravel
         /// </summary>
         public const float LateArrivalWindowSeconds = SwitchAcceptedBudgetSeconds;
 
-        public const string ListUnavailableMessage  = "线路信息暂时获取不到。";
+        public static string ListUnavailableMessage => UiText.Get(UiTextIds.GAME_WORLDTRAVEL_0001);
         public const string TooFastMessage          = "操作太快了，请稍候再试。";
         public const string ServerBusyMessage       = "服务器繁忙，请稍后再试。";
         public const string AlreadyOnLineMessage    = "已在该线路。";
         public const string ChangingSceneMessage    = "正在切换场景，请稍候。";
         public const string SwitchRejectedMessage   = "当前无法切线（战斗中或服务器繁忙）。";
-        public const string SwitchFailedMessage     = "切线失败，请稍后再试。";
-        public const string SwitchTimeoutMessage    = "切线超时，请稍后再试。";
-        public const string WrongDestinationMessage = "未能进入所选线路。";
+        public static string SwitchFailedMessage => UiText.Get(UiTextIds.GAME_WORLDTRAVEL_0002);
+        public static string SwitchTimeoutMessage => UiText.Get(UiTextIds.GAME_WORLDTRAVEL_0003);
+        public static string WrongDestinationMessage => UiText.Get(UiTextIds.GAME_WORLDTRAVEL_0004);
 
         private const string ServerTipPrefix = "server tip=";
 
@@ -545,10 +546,10 @@ namespace MmorpgClient.Game.WorldTravel
 
         // ── 纯函数 ──────────────────────────────────────────────────────────
 
-        public static string SwitchingText(uint channelNo) => "正在切换到 " + SceneChannelModels.LineName(channelNo) + "…";
-        public static string SwitchedText(uint channelNo) => "已切换到 " + SceneChannelModels.LineName(channelNo) + "。";
-        public static string LineFullText(uint channelNo) => SceneChannelModels.LineName(channelNo) + "已满，请选择其他线路。";
-        public static string LineClosingText(uint channelNo) => SceneChannelModels.LineName(channelNo) + "正在回收，请选择其他线路。";
+        public static string SwitchingText(uint channelNo) => UiText.Get(UiTextIds.GAME_WORLDTRAVEL_0005) + SceneChannelModels.LineName(channelNo) + "…";
+        public static string SwitchedText(uint channelNo) => UiText.Get(UiTextIds.GAME_WORLDTRAVEL_0006) + SceneChannelModels.LineName(channelNo) + "。";
+        public static string LineFullText(uint channelNo) => SceneChannelModels.LineName(channelNo) + UiText.Get(UiTextIds.GAME_WORLDTRAVEL_0007);
+        public static string LineClosingText(uint channelNo) => SceneChannelModels.LineName(channelNo) + UiText.Get(UiTextIds.GAME_WORLDTRAVEL_0008);
 
         /// <summary>
         /// 切线同步拒绝码 → 给人看的文案(63 的响应体,或 gate 写在信封上的码)。
@@ -566,7 +567,7 @@ namespace MmorpgClient.Game.WorldTravel
                 case (uint)common_error.KRateLimitExceeded: return TooFastMessage;
                 case (uint)common_error.KServiceUnavailable: return ServerBusyMessage;
                 case (uint)scene_error.KEnterSceneServerBusy: return ServerBusyMessage;
-                default: return "切线失败（tip=" + tipId.ToString(CultureInfo.InvariantCulture) + "）。";
+                default: return UiText.Get(UiTextIds.GAME_WORLDTRAVEL_0009) + tipId.ToString(CultureInfo.InvariantCulture) + "）。";
             }
         }
 

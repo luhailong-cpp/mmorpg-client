@@ -4,6 +4,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 using static MmorpgClient.UI.Ugui.Jubaozhai.JubaozhaiArt;
+using MmorpgClient.Localization;
 
 namespace MmorpgClient.UI.Ugui.Jubaozhai
 {
@@ -45,8 +46,8 @@ namespace MmorpgClient.UI.Ugui.Jubaozhai
 
         private static string NativeSortLabel(JubaozhaiSort sort) => sort switch
         {
-            JubaozhaiSort.PriceAscending => "商品 ↑", JubaozhaiSort.PriceDescending => "商品 ↓",
-            JubaozhaiSort.LevelDescending => "等级 ↓", JubaozhaiSort.RemainingTimeAscending => "时间 ↑", _ => "商品 ↕"
+            JubaozhaiSort.PriceAscending => UiText.Get(UiTextIds.UI_JUBAOZHAI_0314), JubaozhaiSort.PriceDescending => UiText.Get(UiTextIds.UI_JUBAOZHAI_0315),
+            JubaozhaiSort.LevelDescending => UiText.Get(UiTextIds.UI_JUBAOZHAI_0316), JubaozhaiSort.RemainingTimeAscending => UiText.Get(UiTextIds.UI_JUBAOZHAI_0317), _ => UiText.Get(UiTextIds.UI_JUBAOZHAI_0318)
         };
 
         private static ScrollRect NativeCategoryScroll(UnityEngine.Transform parent, string name, float x, float y,

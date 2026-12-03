@@ -3,6 +3,7 @@ using System.Globalization;
 using System.IO;
 using System.Text;
 using System.Security.Cryptography;
+using MmorpgClient.Localization;
 
 namespace MmorpgClient.Net
 {
@@ -126,7 +127,7 @@ namespace MmorpgClient.Net
             catch (DirectoryNotFoundException) { return null; }
             long length;
             byte[] digest;
-            string value = "!损坏";
+            string value = UiText.Get(UiTextIds.NET_DURABLEREQUESTFILESTORE_0001);
             ulong recorded = 0;
             using (input)
             using (var hash = SHA256.Create())
@@ -143,7 +144,7 @@ namespace MmorpgClient.Net
                         string text = Unwrap(reader.ReadToEnd(), out recorded);
                         if (!string.IsNullOrEmpty(text)) value = text;
                     }
-                    catch (DecoderFallbackException) { value = "!损坏"; }
+                    catch (DecoderFallbackException) { value = UiText.Get(UiTextIds.NET_DURABLEREQUESTFILESTORE_0001); }
                 }
             }
             // 换主人之前留下的记录已作废:两个调用方都持着 .lock,就地删掉,按不存在回。读取句柄此时已关闭。
@@ -157,13 +158,13 @@ namespace MmorpgClient.Net
             {
                 var path = PathFor(player);
                 if (!File.Exists(path)) return "";
-                if (new FileInfo(path).Length > 65536) return "!损坏";
+                if (new FileInfo(path).Length > 65536) return UiText.Get(UiTextIds.NET_DURABLEREQUESTFILESTORE_0001);
                 // 不持锁,只读不删:作废记录留给下一次 Save / Clear / ReadSnapshot 在锁内处理。
                 if (Superseded(ReadRecorded(path, out string saved), CurrentRevision)) return "";
-                return string.IsNullOrEmpty(saved) ? "!损坏" : saved;
+                return string.IsNullOrEmpty(saved) ? UiText.Get(UiTextIds.NET_DURABLEREQUESTFILESTORE_0001) : saved;
             }
-            catch (IOException) { return "!无法读取"; }
-            catch (UnauthorizedAccessException) { return "!无法读取"; }
+            catch (IOException) { return UiText.Get(UiTextIds.NET_DURABLEREQUESTFILESTORE_0002); }
+            catch (UnauthorizedAccessException) { return UiText.Get(UiTextIds.NET_DURABLEREQUESTFILESTORE_0002); }
         }
         public void Save(ulong player, string value) => Commit(player, value, null);
         public void Transition(ulong player, string expected, string value)

@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using MmorpgClient.Localization;
 
 namespace MmorpgClient.Game.Battle
 {
@@ -52,7 +53,7 @@ namespace MmorpgClient.Game.Battle
             summary.EntranceVictorySkinId = actor.EntranceVictorySkinId;
             if (actor.ChargingSkillId != 0)
             {
-                summary.ChargingSkillName = resolveSkillName?.Invoke(actor.ChargingSkillId) ?? $"技能 #{actor.ChargingSkillId}";
+                summary.ChargingSkillName = resolveSkillName?.Invoke(actor.ChargingSkillId) ?? UiText.Format(UiTextIds.GAME_BATTLE_0198,actor.ChargingSkillId);
             }
 
             ulong totalShield = 0;
@@ -66,8 +67,8 @@ namespace MmorpgClient.Game.Battle
                         : totalShield + buff.RemainingCapacity;
                 }
                 string name = buff.SourceSkillId != 0
-                    ? (resolveSkillName?.Invoke(buff.SourceSkillId) ?? $"技能 #{buff.SourceSkillId}")
-                    : $"状态 #{buff.BuffTableId}";
+                    ? (resolveSkillName?.Invoke(buff.SourceSkillId) ?? UiText.Format(UiTextIds.GAME_BATTLE_0198,buff.SourceSkillId))
+                    : UiText.Format(UiTextIds.GAME_BATTLE_0199,buff.BuffTableId);
                 summary.Buffs.Add(new BattleUnitBuffDetail
                 {
                     BuffInstanceId = buff.BuffId,

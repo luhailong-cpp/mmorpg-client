@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using MmorpgClient.Net;
+using MmorpgClient.Localization;
 
 namespace MmorpgClient.Game.Pet
 {
@@ -17,10 +18,10 @@ namespace MmorpgClient.Game.Pet
 
         public static string DescribePresetTag(uint tag) => tag switch
         {
-            1 => "输出",
-            2 => "控场",
-            3 => "辅助",
-            _ => "默认",
+            1 => UiText.Get(UiTextIds.GAME_BATTLE_0166),
+            2 => UiText.Get(UiTextIds.GAME_BATTLE_0165),
+            3 => UiText.Get(UiTextIds.GAME_BATTLE_0167),
+            _ => UiText.Get(UiTextIds.GAME_PET_0048),
         };
 
         public void RequestEntries(ulong petId)
@@ -30,7 +31,7 @@ namespace MmorpgClient.Game.Pet
             _net.Call(MessageIds.GetPetEntries, new GetPetEntriesRequest { PetId = petId }, GetPetEntriesResponse.Parser,
                 response => {
                     if (generation != _entriesGeneration || owner != MyPlayerId) return;
-                    if (HasTip(response.ErrorMessage)) { OnError?.Invoke(DescribeTip("刷新条目失败", response.ErrorMessage)); return; }
+                    if (HasTip(response.ErrorMessage)) { OnError?.Invoke(DescribeTip(UiText.Get(UiTextIds.GAME_PET_0049), response.ErrorMessage)); return; }
                     PublishEntries(response.Entries, petId);
                 }, error => { if (generation == _entriesGeneration && owner == MyPlayerId) OnError?.Invoke(error); });
         }
@@ -38,7 +39,7 @@ namespace MmorpgClient.Game.Pet
         public void PreviewEntries(ulong petId, ulong stateVersion, uint configVersion, IReadOnlyDictionary<uint, uint> target,
             Action<PetEntriesInfo, string> completed)
         {
-            if (!IsReady) { completed?.Invoke(null, "连接未就绪"); return; }
+            if (!IsReady) { completed?.Invoke(null, UiText.Get(UiTextIds.GAME_PET_0050)); return; }
             int generation = _entriesGeneration; ulong owner = MyPlayerId;
             // 仅发送非零项保持紧凑载荷，省略的已知方向由服务端 ReplaceKnown 按 0 覆盖。
             var request = new PreviewPetEntriesRequest { PetId = petId, StateVersion = stateVersion, ConfigVersion = configVersion };
@@ -49,7 +50,7 @@ namespace MmorpgClient.Game.Pet
                     bool rejected = HasTip(response.ErrorMessage);
                     if (rejected) PublishEntries(response.Entries, petId);
                     completed?.Invoke(!rejected && response.Entries?.PetId == petId ? response.Entries : null,
-                        rejected ? "条目规则或状态已更新，请恢复当前分配后重试。 " + DescribeTip("", response.ErrorMessage) : null);
+                        rejected ? UiText.Get(UiTextIds.GAME_PET_0051) + DescribeTip("", response.ErrorMessage) : null);
                 }, error => { if (generation == _entriesGeneration && owner == MyPlayerId) completed?.Invoke(null, error); });
         }
 
@@ -57,9 +58,9 @@ namespace MmorpgClient.Game.Pet
             Action<bool, PetEntriesInfo, string> completed)
         {
             if (_pendingEntries != null && _entriesPlayerId != MyPlayerId) _pendingEntries = null;
-            if (_pendingEntries != null && _pendingEntries.PetId != petId) { completed?.Invoke(false, null, "请先确认另一只宝宝的上次条目保存结果。"); return; }
-            if (_pendingEntries == null && (target == null || petId == 0 || stateVersion == 0 || configVersion == 0)) { completed?.Invoke(false, null, "条目规则尚未同步。"); return; }
-            if (!BeginWrite(null)) { completed?.Invoke(false, null, CultivationWritesBlocked ? CultivationLockedMessage : "当前无法保存条目。"); return; }
+            if (_pendingEntries != null && _pendingEntries.PetId != petId) { completed?.Invoke(false, null, UiText.Get(UiTextIds.GAME_PET_0052)); return; }
+            if (_pendingEntries == null && (target == null || petId == 0 || stateVersion == 0 || configVersion == 0)) { completed?.Invoke(false, null, UiText.Get(UiTextIds.GAME_PET_0053)); return; }
+            if (!BeginWrite(null)) { completed?.Invoke(false, null, CultivationWritesBlocked ? CultivationLockedMessage : UiText.Get(UiTextIds.GAME_PET_0054)); return; }
             if (_pendingEntries == null)
             {
                 _pendingEntries = new SavePetEntriesRequest { PetId = petId, StateVersion = stateVersion, ConfigVersion = configVersion, RequestId = Guid.NewGuid().ToString("N") };
@@ -80,13 +81,13 @@ namespace MmorpgClient.Game.Pet
                         sent.Target.All(pair => pair.Value == 0 || response.Entries.Entries.Any(e => e.Id == pair.Key && e.Allocated == pair.Value));
                     if (rejected || exact) _pendingEntries = null;
                     SetBusy(false);
-                    string error = exact ? null : rejected ? "保存被拒绝：状态或规则已变化，请恢复当前分配后重试。 " + DescribeTip("", response.ErrorMessage) : "保存结果尚未确认，请重试同一请求。";
+                    string error = exact ? null : rejected ? UiText.Get(UiTextIds.GAME_PET_0055) + DescribeTip("", response.ErrorMessage) : UiText.Get(UiTextIds.GAME_PET_0056);
                     // 只有本请求的明确成功可提交草稿；随后再广播权威刷新。
                     completed?.Invoke(exact, response.Entries, error);
                     PublishEntries(response.Entries, petId);
                 }, error => {
                     if (generation != _entriesGeneration || owner != MyPlayerId) return;
-                    SetBusy(false); completed?.Invoke(false, null, "保存结果未知，可重试确认。 " + error);
+                    SetBusy(false); completed?.Invoke(false, null, UiText.Get(UiTextIds.GAME_PET_0057) + error);
                 });
         }
 
@@ -97,22 +98,22 @@ namespace MmorpgClient.Game.Pet
             if (_pendingPresetSwitch != null && _entriesPlayerId != MyPlayerId) _pendingPresetSwitch = null;
             if (_pendingEntries != null && _entriesPlayerId == MyPlayerId)
             {
-                completed?.Invoke(false, null, "请先确认未完成的条目保存结果。");
+                completed?.Invoke(false, null, UiText.Get(UiTextIds.GAME_PET_0058));
                 return;
             }
             if (_pendingPresetSwitch != null && _pendingPresetSwitch.PetId != petId)
             {
-                completed?.Invoke(false, null, "请先确认另一只宝宝的方案切换结果。");
+                completed?.Invoke(false, null, UiText.Get(UiTextIds.GAME_PET_0059));
                 return;
             }
             if (_pendingPresetSwitch == null && (petId == 0 || slotId < 1 || slotId > 3 || stateVersion == 0 || configVersion == 0))
             {
-                completed?.Invoke(false, null, "无效的宝宝条目方案或规则尚未同步。");
+                completed?.Invoke(false, null, UiText.Get(UiTextIds.GAME_PET_0060));
                 return;
             }
             if (!BeginWrite(null))
             {
-                completed?.Invoke(false, null, CultivationWritesBlocked ? CultivationLockedMessage : "当前无法切换条目方案。");
+                completed?.Invoke(false, null, CultivationWritesBlocked ? CultivationLockedMessage : UiText.Get(UiTextIds.GAME_PET_0061));
                 return;
             }
             if (_pendingPresetSwitch == null)
@@ -142,8 +143,8 @@ namespace MmorpgClient.Game.Pet
                     if (rejected || exact) _pendingPresetSwitch = null;
                     SetBusy(false);
                     string error = exact ? null : rejected
-                        ? DescribeTip("切换条目方案失败", response.ErrorMessage)
-                        : "切换方案结果尚未确认，请重试同一请求。";
+                        ? DescribeTip(UiText.Get(UiTextIds.GAME_PET_0062), response.ErrorMessage)
+                        : UiText.Get(UiTextIds.GAME_PET_0063);
                     completed?.Invoke(exact, response.Entries, error);
                     PublishEntries(response.Entries, petId);
                 },
@@ -151,7 +152,7 @@ namespace MmorpgClient.Game.Pet
                 {
                     if (generation != _entriesGeneration || owner != MyPlayerId) return;
                     SetBusy(false);
-                    completed?.Invoke(false, null, "切换方案结果未知，可重试确认。" + error);
+                    completed?.Invoke(false, null, UiText.Get(UiTextIds.GAME_PET_0064) + error);
                 });
         }
 

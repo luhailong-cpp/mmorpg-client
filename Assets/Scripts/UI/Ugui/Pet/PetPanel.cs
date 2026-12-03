@@ -6,6 +6,7 @@ using MmorpgClient.World;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+using MmorpgClient.Localization;
 
 namespace MmorpgClient.UI.Ugui.Pet
 {
@@ -105,7 +106,7 @@ namespace MmorpgClient.UI.Ugui.Pet
         private void BuildLeftColumn()
         {
             _carryText = QdaoUguiFactory.CreateText("CarryCount", _root, FidelityPetGeometry.LeftX,
-                66f, FidelityPetGeometry.LeftW, 48f, "携带数量：—", 36f,
+                66f, FidelityPetGeometry.LeftW, 48f, UiText.Get(UiTextIds.UI_PET_0174), 36f,
                 PetUiStyle.FieldLabel, TextAlignmentOptions.Center);
             var viewport = QdaoUguiFactory.CreateRect("PetRosterViewport", _root,
                 FidelityPetGeometry.LeftX, 124f, FidelityPetGeometry.LeftW, FidelityPetGeometry.RosterHeight);
@@ -124,14 +125,14 @@ namespace MmorpgClient.UI.Ugui.Pet
             scroll.scrollSensitivity = 70f;
             _emptyText = BattleUiWidgets.CreateWrappedText("EmptyRoster", _root,
                 FidelityPetGeometry.LeftX + 30f, 344f, FidelityPetGeometry.LeftW - 60f, 160f,
-                "暂无宝宝\n获得宝宝后可在此查看与培养", 32f, PetUiStyle.HintText);
+                UiText.Get(UiTextIds.UI_PET_0175), 32f, PetUiStyle.HintText);
             _emptyText.alignment = TextAlignmentOptions.Center;
 
             var help = CreateAction("CultivationHelp", _root, FidelityPetGeometry.LeftX,
-                806f, 168f, 76f, "培养说明", false);
+                806f, 168f, 76f, UiText.Get(UiTextIds.UI_PET_0176), false);
             help.Button.onClick.AddListener(ShowDetails);
             var squadBtn = CreateAction("PetSquadPresetsBtn", _root, FidelityPetGeometry.LeftX + 176f,
-                806f, 168f, 76f, "编 队", false);
+                806f, 168f, 76f, UiText.Get(UiTextIds.UI_PET_0177), false);
             var squadIcon = MmorpgClient.UI.Ugui.Gameplay.AppearanceUiArt.LoadPetSquadPresetIcon();
             if (squadIcon != null)
             {
@@ -141,7 +142,7 @@ namespace MmorpgClient.UI.Ugui.Pet
             }
             squadBtn.Button.onClick.AddListener(ShowSquadPresets);
             _summonButton = CreateAction("Summon", _root, FidelityPetGeometry.LeftX + 352f,
-                806f, 178f, 76f, "出 战", true);
+                806f, 178f, 76f, UiText.Get(UiTextIds.UI_PET_0178), true);
             _summonButton.Button.onClick.AddListener(OnSummonClicked);
 
             QdaoUguiFactory.CreateImage("RosterDivider", _root, 626f, 102f,
@@ -186,7 +187,7 @@ namespace MmorpgClient.UI.Ugui.Pet
 
         private void BuildMidColumn()
         {
-            string[] labels = { "气 血", "法 力", "物 伤", "法 伤", "速 度", "防 御" };
+            string[] labels = { UiText.Get(UiTextIds.UI_ATTRIBUTE_0008), UiText.Get(UiTextIds.UI_ATTRIBUTE_0009), UiText.Get(UiTextIds.UI_ATTRIBUTE_0010), UiText.Get(UiTextIds.UI_ATTRIBUTE_0011), UiText.Get(UiTextIds.UI_ATTRIBUTE_0012), UiText.Get(UiTextIds.UI_ATTRIBUTE_0013) };
             int[] positions = { 0, 2, 1, 3, 4, 5 };
             for (int i = 0; i < labels.Length; i++)
             {
@@ -203,9 +204,9 @@ namespace MmorpgClient.UI.Ugui.Pet
                 _statValues[i].fontSizeMax = 36f;
             }
             _levelValue = QdaoUguiFactory.CreateText("PetLevel", _root,
-                FidelityPetGeometry.MidX, 354f, 420f, 40f, "等级 —", 27f, PetUiStyle.HintText);
+                FidelityPetGeometry.MidX, 354f, 420f, 40f, UiText.Get(UiTextIds.UI_ATTRIBUTE_0052), 27f, PetUiStyle.HintText);
             _growthValue = QdaoUguiFactory.CreateText("PetGrowth", _root,
-                FidelityPetGeometry.MidX + 592f, 354f, 500f, 40f, "成长率 —", 27f, PetUiStyle.HintText);
+                FidelityPetGeometry.MidX + 592f, 354f, 500f, 40f, UiText.Get(UiTextIds.UI_PET_0179), 27f, PetUiStyle.HintText);
         }
 
         private void BuildRightColumn()
@@ -217,7 +218,7 @@ namespace MmorpgClient.UI.Ugui.Pet
             CreatePaintedPanel("PointsHeading", _root, 1010f, 398f,
                 570f, 64f, "section_header");
             QdaoUguiFactory.CreateText("PointsTitle", _root, 1030f, 398f,
-                530f, 64f, "属 性 点", 38f, PetUiStyle.FieldLabel, TextAlignmentOptions.Center);
+                530f, 64f, UiText.Get(UiTextIds.UI_PET_0180), 38f, PetUiStyle.FieldLabel, TextAlignmentOptions.Center);
 
             for (int i = 0; i < MaxRows; i++)
             {
@@ -228,23 +229,23 @@ namespace MmorpgClient.UI.Ugui.Pet
                 _rows[i].Rect.gameObject.SetActive(false);
             }
             _remainText = QdaoUguiFactory.CreateText("Remain", _root, FidelityPetGeometry.MidX,
-                666f, 700f, 58f, "未分配　—", 36f, PetUiStyle.RemainText);
+                666f, 700f, 58f, UiText.Get(UiTextIds.UI_PET_0181), 36f, PetUiStyle.RemainText);
             _resetButton = CreateAction("Reset", _root, FidelityPetGeometry.MidX,
-                730f, 316f, 72f, "一键洗点", false);
+                730f, 316f, 72f, UiText.Get(UiTextIds.UI_PET_0182), false);
             _resetButton.Button.onClick.AddListener(OnResetClicked);
             _discardButton = CreateAction("Discard", _root, FidelityPetGeometry.MidX + 344f,
-                730f, 316f, 72f, "重 置", false);
+                730f, 316f, 72f, UiText.Get(UiTextIds.UI_ATTRIBUTE_0018), false);
             _discardButton.Button.onClick.AddListener(OnDiscardClicked);
             _confirmButton = CreateAction("Confirm", _root, FidelityPetGeometry.MidX + 744f,
-                730f, 378f, 72f, "确认加点", true);
+                730f, 378f, 72f, UiText.Get(UiTextIds.UI_ATTRIBUTE_0019), true);
             _confirmButton.Button.onClick.AddListener(OnConfirmClicked);
             var resistance = CreateAction("Resistance", _root, FidelityPetGeometry.MidX,
-                814f, 316f, 72f, "抗 性", false);
+                814f, 316f, 72f, UiText.Get(UiTextIds.UI_PET_0183), false);
             resistance.SetInteractable(false);
             var resistanceHover = resistance.Rect.gameObject.AddComponent<UiPointerHoverRelay>();
-            resistanceHover.OnEnter = () => SetStatus("抗性培养暂未开放。");
+            resistanceHover.OnEnter = () => SetStatus(UiText.Get(UiTextIds.UI_PET_0184));
             _autoButton = CreateAction("Auto", _root, FidelityPetGeometry.MidX + 744f,
-                814f, 378f, 72f, "自动加点", true);
+                814f, 378f, 72f, UiText.Get(UiTextIds.UI_ATTRIBUTE_0017), true);
             _autoButton.Button.onClick.AddListener(OnAutoClicked);
             _statusText = BattleUiWidgets.CreateWrappedText("Status", _root,
                 FidelityPetGeometry.MidX + 334f, 814f, 396f, 72f, string.Empty, 24f, PetUiStyle.HintText);
@@ -267,7 +268,7 @@ namespace MmorpgClient.UI.Ugui.Pet
 
         private void BuildTabs()
         {
-            string[] names = { "属性", "加点", "技能", "商店", "图鉴", "捕捉" };
+            string[] names = { UiText.Get(UiTextIds.UI_ATTRIBUTE_0031), UiText.Get(UiTextIds.UI_ATTRIBUTE_0110), UiText.Get(UiTextIds.GAME_SKILLS_0088), UiText.Get(UiTextIds.UI_PET_0185), UiText.Get(UiTextIds.UI_PET_0186), UiText.Get(UiTextIds.UI_BATTLE_0003) };
             for (int i = 0; i < names.Length; i++)
             {
                 string label = names[i];
@@ -291,7 +292,7 @@ namespace MmorpgClient.UI.Ugui.Pet
                 {
                     tab.SetInteractable(false);
                     var hover = tab.Rect.gameObject.AddComponent<UiPointerHoverRelay>();
-                    hover.OnEnter = () => SetStatus(label + "暂未开放。");
+                    hover.OnEnter = () => SetStatus(label + UiText.Get(UiTextIds.UI_PET_0187));
                 }
             }
         }
@@ -299,13 +300,13 @@ namespace MmorpgClient.UI.Ugui.Pet
         private void OpenSkills()
         {
             var pet = FindPet(_selectedPetId);
-            if (pet == null) { SetStatus("请先选择一只宝宝。", true); return; }
+            if (pet == null) { SetStatus(UiText.Get(UiTextIds.UI_PET_0188), true); return; }
             Skills.SkillUiRoot.OpenPet(pet.PetId, pet.Name);
         }
 
         private void OpenShop()
         {
-            if (PendingDelta() > 0) { SetStatus("有未确认的加点，请先确认或重置。", true); return; }
+            if (PendingDelta() > 0) { SetStatus(UiText.Get(UiTextIds.UI_PET_0189), true); return; }
             _archivePreview.gameObject.SetActive(false);
             _detailsRoot.gameObject.SetActive(false);
             _shop.Show();
@@ -313,14 +314,14 @@ namespace MmorpgClient.UI.Ugui.Pet
 
         private void StartWildCapture()
         {
-            if (PendingDelta() > 0) { SetStatus("有未确认的加点，请先确认或重置。", true); return; }
+            if (PendingDelta() > 0) { SetStatus(UiText.Get(UiTextIds.UI_PET_0189), true); return; }
             var pets = _owner.Client;
-            if (pets?.IsReady != true || !pets.HasList) { SetStatus("请先等待宝宝列表加载完成。", true); return; }
-            if (pets.Busy || pets.HasPendingPurchase) { SetStatus("请先完成正在处理的宝宝操作。", true); return; }
-            if (pets.Pets.Pets.Count >= pets.Pets.MaxPets) { SetStatus("宝宝携带数量已满。", true); return; }
+            if (pets?.IsReady != true || !pets.HasList) { SetStatus(UiText.Get(UiTextIds.UI_PET_0190), true); return; }
+            if (pets.Busy || pets.HasPendingPurchase) { SetStatus(UiText.Get(UiTextIds.UI_PET_0191), true); return; }
+            if (pets.Pets.Pets.Count >= pets.Pets.MaxPets) { SetStatus(UiText.Get(UiTextIds.UI_PET_0192), true); return; }
             var battle = BattleUiRoot.Instance?.Client;
             if (battle == null || battle.Phase != MmorpgClient.Game.Battle.BattlePhase.None)
-            { SetStatus("当前无法进入野外捕捉，请先结束匹配或战斗。", true); return; }
+            { SetStatus(UiText.Get(UiTextIds.UI_PET_0193), true); return; }
             battle.JoinQueue(Match.MatchMode.PveSolo, 4);
             if (battle.Phase != MmorpgClient.Game.Battle.BattlePhase.None) Hide();
         }
@@ -333,7 +334,7 @@ namespace MmorpgClient.UI.Ugui.Pet
             _selectedPetId = petId;
             _shop.Hide();
             ApplyList(_owner.Client.Pets);
-            SetStatus("购买成功，已选中宝宝，点击「出战」即可参战。");
+            SetStatus(UiText.Get(UiTextIds.UI_PET_0194));
         }
 
         private void BuildSquadPresetsModal()
@@ -342,8 +343,8 @@ namespace MmorpgClient.UI.Ugui.Pet
                 1240f, 640f, "window_frame").rectTransform;
             _squadPresetsRoot.GetComponent<Image>().raycastTarget = true;
             QdaoUguiFactory.CreateText("SquadTitle", _squadPresetsRoot, 52f, 34f,
-                860f, 54f, "灵宠编队快捷预设（免费 2 套 + 轻享卡赠 1 套 + 可永久扩至 5 套）", 28f, PetUiStyle.FieldLabel);
-            var close = CreateAction("SquadClose", _squadPresetsRoot, 1028f, 28f, 160f, 62f, "关 闭", false);
+                860f, 54f, UiText.Get(UiTextIds.UI_PET_0195), 28f, PetUiStyle.FieldLabel);
+            var close = CreateAction("SquadClose", _squadPresetsRoot, 1028f, 28f, 160f, 62f, UiText.Get(UiTextIds.UI_PET_0196), false);
             close.Button.onClick.AddListener(() => _squadPresetsRoot.gameObject.SetActive(false));
             _squadPresetsList = QdaoUguiFactory.CreateRect("SquadPresetsList", _squadPresetsRoot, 48f, 108f, 1144f, 492f);
             _squadPresetsRoot.gameObject.SetActive(false);
@@ -385,34 +386,34 @@ namespace MmorpgClient.UI.Ugui.Pet
                 }
                 bool isAvailable = slot <= effective;
                 bool isLightCardTemp = slot > unlocked && slot <= effective;
-                string summary = !isAvailable ? "未解锁槽位（永久扩容 60 真实灵石，零战力）"
-                    : preset != null && preset.PetIds.Count > 0 ? $"已编入 {preset.PetIds.Count} 只灵宠（首发 #{preset.PetIds[0]}）"
-                    : (isLightCardTemp ? "轻享卡期赠槽 · 暂无预设" : "空闲预设槽 · 可一键保存当前选中灵宠");
+                string summary = !isAvailable ? UiText.Get(UiTextIds.UI_PET_0197)
+                    : preset != null && preset.PetIds.Count > 0 ? UiText.Format(UiTextIds.UI_PET_0198,preset.PetIds.Count,preset.PetIds[0])
+                    : (isLightCardTemp ? UiText.Get(UiTextIds.UI_PET_0199) : UiText.Get(UiTextIds.UI_PET_0200));
                 QdaoUguiFactory.CreateText("SlotLabel", row, 22f, 18f, 640f, 48f,
-                    $"编队 {slot} · {summary}", 24f, PetUiStyle.FieldLabel);
+                    UiText.Format(UiTextIds.UI_PET_0201,slot,summary), 24f, PetUiStyle.FieldLabel);
 
                 if (isAvailable)
                 {
-                    var saveBtn = CreateAction($"SaveSquad_{slot}", row, 678f, 14f, 210f, 56f, "保存当前宠", false);
+                    var saveBtn = CreateAction($"SaveSquad_{slot}", row, 678f, 14f, 210f, 56f, UiText.Get(UiTextIds.UI_PET_0202), false);
                     saveBtn.Button.onClick.AddListener(() =>
                     {
-                        if (_selectedPetId == 0ul) { SetStatus("请先在左侧选择一只宝宝。", true); return; }
+                        if (_selectedPetId == 0ul) { SetStatus(UiText.Get(UiTextIds.UI_PET_0203), true); return; }
                         _owner.Client?.SaveSquadPreset(capturedSlot, 0u, new[] { _selectedPetId }, summonFirst: false);
                     });
-                    var applyBtn = CreateAction($"ApplySquad_{slot}", row, 902f, 14f, 220f, 56f, "切首发参战", true);
+                    var applyBtn = CreateAction($"ApplySquad_{slot}", row, 902f, 14f, 220f, 56f, UiText.Get(UiTextIds.UI_PET_0204), true);
                     applyBtn.Button.onClick.AddListener(() =>
                     {
                         var ids = preset != null && preset.PetIds.Count > 0
                             ? (IReadOnlyList<ulong>)preset.PetIds
                             : (_selectedPetId != 0ul ? new[] { _selectedPetId } : System.Array.Empty<ulong>());
-                        if (ids.Count == 0) { SetStatus("该编队尚未保存灵宠。", true); return; }
+                        if (ids.Count == 0) { SetStatus(UiText.Get(UiTextIds.UI_PET_0205), true); return; }
                         _owner.Client?.SaveSquadPreset(capturedSlot, preset?.Tag ?? 0u, ids, summonFirst: true);
                     });
                 }
                 else if (allowIap && slot == unlocked + 1u)
                 {
                     uint capturedUnlocked = unlocked;
-                    var unlockBtn = CreateAction($"UnlockSquad_{slot}", row, 840f, 14f, 282f, 56f, "永久解锁 (60灵石)", true);
+                    var unlockBtn = CreateAction($"UnlockSquad_{slot}", row, 840f, 14f, 282f, 56f, UiText.Get(UiTextIds.UI_PET_0206), true);
                     unlockBtn.Button.onClick.AddListener(() => _owner.Client?.UnlockSquadPresetSlot(capturedUnlocked, 60ul));
                 }
             }
@@ -424,12 +425,12 @@ namespace MmorpgClient.UI.Ugui.Pet
                 1120f, 530f, "window_frame").rectTransform;
             _detailsRoot.GetComponent<Image>().raycastTarget = true;
             QdaoUguiFactory.CreateText("DetailsTitle", _detailsRoot, 52f, 36f,
-                920f, 58f, "宝宝培养", 40f, PetUiStyle.FieldLabel);
+                920f, 58f, UiText.Get(UiTextIds.UI_PET_0049), 40f, PetUiStyle.FieldLabel);
             var close = CreateAction("DetailsClose", _detailsRoot, 910f, 30f,
-                170f, 64f, "关 闭", false);
+                170f, 64f, UiText.Get(UiTextIds.UI_PET_0196), false);
             close.Button.onClick.AddListener(() => _detailsRoot.gameObject.SetActive(false));
             var morphBtn = CreateAction("DetailsMorph", _detailsRoot, 720f, 30f,
-                170f, 64f, "幻 化", false);
+                170f, 64f, UiText.Get(UiTextIds.UI_PET_0207), false);
             morphBtn.Button.onClick.AddListener(() =>
             {
                 if (_selectedPetId == 0) return;
@@ -439,11 +440,11 @@ namespace MmorpgClient.UI.Ugui.Pet
             _detailText = BattleUiWidgets.CreateWrappedText("DetailsText", _detailsRoot,
                 54f, 112f, 1000f, 220f, string.Empty, 31f, PetUiStyle.FieldLabel);
             _renameInput = QdaoUguiFactory.CreateInputField("RenameInput", _detailsRoot,
-                54f, 358f, 634f, 76f, "输入宝宝新名字", 20, LoadPainted("stat_field"));
+                54f, 358f, 634f, 76f, UiText.Get(UiTextIds.UI_PET_0208), 20, LoadPainted("stat_field"));
             SkinPainted(_renameInput.GetComponent<Image>(), "stat_field");
             _renameInput.textComponent.fontSize = 34f;
             _renameConfirm = CreateAction("RenameConfirm", _detailsRoot, 712f, 358f,
-                346f, 76f, "改 名", true);
+                346f, 76f, UiText.Get(UiTextIds.UI_ATTRIBUTE_0094), true);
             _renameConfirm.Button.onClick.AddListener(OnRenameConfirmed);
             _detailsRoot.gameObject.SetActive(false);
         }
@@ -452,11 +453,11 @@ namespace MmorpgClient.UI.Ugui.Pet
         {
             if (_archivePreview != null) _archivePreview.gameObject.SetActive(false);
             var pet = FindPet(_selectedPetId);
-            if (pet == null) { SetStatus("请先选择一只宝宝。", true); return; }
-            _detailText.text = $"{pet.Name}　等级 {pet.Level}　成长率 {pet.Growth / 100f:0.##}%\n" +
-                pet.Desc + "\n加点先预分配，确认后生效；重置撤回本次预分配，一键洗点重置已分配点数。";
+            if (pet == null) { SetStatus(UiText.Get(UiTextIds.UI_PET_0188), true); return; }
+            _detailText.text = UiText.Format(UiTextIds.UI_PET_0209,pet.Name,pet.Level,pet.Growth / 100f) +
+                pet.Desc + UiText.Get(UiTextIds.UI_PET_0210);
             _renameInput.SetTextWithoutNotify(pet.Name);
-            _renameConfirm.SetText(_list.RenameCostGold > 0 ? $"改名 · {_list.RenameCostGold} 银两" : "改 名");
+            _renameConfirm.SetText(_list.RenameCostGold > 0 ? UiText.Format(UiTextIds.UI_PET_0211,_list.RenameCostGold) : UiText.Get(UiTextIds.UI_ATTRIBUTE_0094));
             _detailsRoot.gameObject.SetActive(true);
             _detailsRoot.SetAsLastSibling();
         }
@@ -466,17 +467,17 @@ namespace MmorpgClient.UI.Ugui.Pet
             if (_owner.Client == null || (_owner.Client.Busy) || _selectedPetId == 0) return;
             if (!CanRefreshSelectedPet()) return;
             string name = (_renameInput.text ?? string.Empty).Trim();
-            if (string.IsNullOrEmpty(name)) { SetStatus("宝宝名字不能为空。", true); return; }
+            if (string.IsNullOrEmpty(name)) { SetStatus(UiText.Get(UiTextIds.UI_PET_0212), true); return; }
             _owner.Client.Rename(_selectedPetId, name);
             _detailsRoot.gameObject.SetActive(false);
-            SetStatus("正在修改宝宝名字…");
+            SetStatus(UiText.Get(UiTextIds.UI_PET_0213));
         }
 
         private void OnDiscardClicked()
         {
             RebuildRows();
             RefreshActionButtons();
-            SetStatus("已撤销本次预分配。");
+            SetStatus(UiText.Get(UiTextIds.UI_PET_0214));
         }
 
         private static void CreateValuePlate(string name, UnityEngine.Transform parent,
@@ -627,7 +628,7 @@ namespace MmorpgClient.UI.Ugui.Pet
                     _selectedPetId = pet.PetId;
                     _requestedPetTableId = 0;
                     _archivePreview.gameObject.SetActive(false);
-                    SetStatus("已领取并选中宝宝，点击「出战」即可随行参战。");
+                    SetStatus(UiText.Get(UiTextIds.UI_PET_0215));
                     break;
                 }
             }
@@ -673,13 +674,13 @@ namespace MmorpgClient.UI.Ugui.Pet
             RefreshRowRanges();
             RefreshRemainText();
             RefreshActionButtons();
-            SetStatus("已按推荐方案预分配,点「确认」生效。");
+            SetStatus(UiText.Get(UiTextIds.UI_ATTRIBUTE_0028));
         }
 
         private void RefreshPetItems()
         {
             EnsurePetItems(_list.Pets.Count);
-            _carryText.text = $"携带数量：{_list.Pets.Count}/{_list.MaxPets}";
+            _carryText.text = UiText.Format(UiTextIds.UI_PET_0216,_list.Pets.Count,_list.MaxPets);
             _emptyText.gameObject.SetActive(_list.Pets.Count == 0);
             _rosterContent.sizeDelta = new Vector2(FidelityPetGeometry.LeftW,
                 Mathf.Max(FidelityPetGeometry.RosterHeight, _list.Pets.Count *
@@ -697,9 +698,9 @@ namespace MmorpgClient.UI.Ugui.Pet
                 _petItems[i].Label.color = selected ? QdaoRefreshArt.Ivory : PetUiStyle.FieldLabel;
                 _petLevels[i].text = pet.Level.ToString();
                 _petPortraits[i].sprite = PortraitAsset(pet);
-                _petStates[i].text = pet.IsActive ? "参战" : "休息";
+                _petStates[i].text = pet.IsActive ? UiText.Get(UiTextIds.GAME_BATTLE_0178) : UiText.Get(UiTextIds.UI_PET_0060);
                 _petStates[i].color = selected ? QdaoRefreshArt.Ivory : PetUiStyle.HintText;
-                _petDescriptions[i].text = $"成长 {pet.Growth / 100f:0.##}%";
+                _petDescriptions[i].text = UiText.Format(UiTextIds.UI_PET_0217,pet.Growth / 100f);
                 _petDescriptions[i].color = selected ? QdaoRefreshArt.Ivory : PetUiStyle.HintText;
             }
         }
@@ -721,14 +722,14 @@ namespace MmorpgClient.UI.Ugui.Pet
             var pet = FindPet(_selectedPetId);
             if (pet == null)
             {
-                _levelValue.text = "等级 —";
-                _growthValue.text = "成长率 —";
+                _levelValue.text = UiText.Get(UiTextIds.UI_ATTRIBUTE_0052);
+                _growthValue.text = UiText.Get(UiTextIds.UI_PET_0179);
                 for (int i = 0; i < _statValues.Length; i++) SetStat(i, "-");
                 return;
             }
-            _levelValue.text = $"等级　{pet.Level}";
+            _levelValue.text = UiText.Format(UiTextIds.UI_PET_0218,pet.Level);
             // 成长率是万分比(10000 = 100%),服务器算好给,这里只做展示换算
-            _growthValue.text = $"成长率　{pet.Growth / 100f:0.##}%";
+            _growthValue.text = UiText.Format(UiTextIds.UI_PET_0219,pet.Growth / 100f);
 
             var derived = pet.Derived;
             if (derived == null)
@@ -830,14 +831,14 @@ namespace MmorpgClient.UI.Ugui.Pet
             var pet = FindPet(_selectedPetId);
             if (pet == null)
             {
-                _remainText.text = "未分配　—";
+                _remainText.text = UiText.Get(UiTextIds.UI_PET_0181);
                 return;
             }
             uint left = RemainingAfterPending();
             uint delta = PendingDelta();
             _remainText.text = delta > 0
-                ? $"未分配　{left}　<color=#2685B2>预分配 +{delta}</color>"
-                : $"未分配　{left}";
+                ? UiText.Format(UiTextIds.UI_PET_0220,left,delta)
+                : UiText.Format(UiTextIds.UI_PET_0221,left);
         }
 
         private void RefreshActionButtons()
@@ -850,7 +851,7 @@ namespace MmorpgClient.UI.Ugui.Pet
             _confirmButton?.SetInteractable(!busy && hasPet && delta > 0);
             _autoButton?.SetInteractable(!busy && hasPet && (pet?.RemainingPoints ?? 0) > 0);
             _resetButton?.SetInteractable(!busy && hasPet);
-            _resetButton?.SetText(pet != null && pet.ResetCostGold > 0 ? $"洗点 · {pet.ResetCostGold} 银两" : "一键洗点");
+            _resetButton?.SetText(pet != null && pet.ResetCostGold > 0 ? UiText.Format(UiTextIds.UI_PET_0222,pet.ResetCostGold) : UiText.Get(UiTextIds.UI_PET_0182));
             _discardButton?.SetInteractable(!busy && delta > 0);
             _renameConfirm?.SetInteractable(!busy && hasPet);
             if (_renameInput != null) _renameInput.interactable = !busy && hasPet;
@@ -858,7 +859,7 @@ namespace MmorpgClient.UI.Ugui.Pet
 
             // 出战按钮在"出战 / 收回"之间切:选中的就是出战中那只时按钮变收回
             bool selectedIsActive = pet != null && pet.IsActive;
-            _summonButton?.SetText(selectedIsActive ? "收 回" : "出 战");
+            _summonButton?.SetText(selectedIsActive ? UiText.Get(UiTextIds.UI_PET_0223) : UiText.Get(UiTextIds.UI_PET_0178));
             _summonButton?.SetInteractable(!busy && hasPet);
         }
 
@@ -885,17 +886,17 @@ namespace MmorpgClient.UI.Ugui.Pet
         private string ArchiveAcquireBlockedReason(string id)
         {
             var client = _owner.Client;
-            if (client == null || !client.IsReady) return "尚未进入游戏，无法领取宝宝。";
-            if (!client.HasList) return "请先等待宝宝列表加载完成。";
-            if (client.Busy) return "正在等待服务器确认，请稍候。";
-            if (PendingDelta() > 0) return "有未确认的加点，请先「确认加点」或「重置」。";
+            if (client == null || !client.IsReady) return UiText.Get(UiTextIds.UI_PET_0224);
+            if (!client.HasList) return UiText.Get(UiTextIds.UI_PET_0190);
+            if (client.Busy) return UiText.Get(UiTextIds.UI_PET_0045);
+            if (PendingDelta() > 0) return UiText.Get(UiTextIds.UI_PET_0225);
             var entry = QdaoPetCatalog.Find(id);
             if (entry?.petTableIds == null || entry.petTableIds.Length != 1 ||
                 entry.modelIds == null || entry.modelIds.Length != 1 ||
                 QdaoPetCatalog.Resolve(entry.petTableIds[0], entry.modelIds[0]) != entry)
-                return "该形象暂未配置可领取的宝宝。";
+                return UiText.Get(UiTextIds.UI_PET_0226);
             if (FindOwnedArchivePet(id) == null && client.Pets.Pets.Count >= client.Pets.MaxPets)
-                return "可携带的宝宝数量已达上限。";
+                return UiText.Get(UiTextIds.UI_PET_0227);
             return null;
         }
 
@@ -909,11 +910,11 @@ namespace MmorpgClient.UI.Ugui.Pet
                 _selectedPetId = owned.PetId;
                 ApplyList(_owner.Client.Pets);
                 _archivePreview.gameObject.SetActive(false);
-                SetStatus("已选中已有宝宝，点击「出战」即可随行参战。");
+                SetStatus(UiText.Get(UiTextIds.UI_PET_0228));
                 return;
             }
             _requestedPetTableId = QdaoPetCatalog.Find(id).petTableIds[0];
-            SetStatus("正在领取宝宝，等待服务器确认…");
+            SetStatus(UiText.Get(UiTextIds.UI_PET_0229));
             _owner.Client.GmGrantPet(_requestedPetTableId);
         }
 #endif
@@ -940,7 +941,7 @@ namespace MmorpgClient.UI.Ugui.Pet
                     // 资质是宝宝独有的一条信息,直接并进 tooltip:玩家最想知道的就是
                     // "这一点加下去,我这只宝宝比别人多长多少"
                     return dimension.Aptitude > 0
-                        ? $"{dimension.Desc}(资质 {dimension.Aptitude / 100f:0.##}%)"
+                        ? UiText.Format(UiTextIds.UI_PET_0230,dimension.Desc,dimension.Aptitude / 100f)
                         : dimension.Desc;
                 }
             }
@@ -963,7 +964,7 @@ namespace MmorpgClient.UI.Ugui.Pet
             if (petId == 0 || petId == _selectedPetId) return;
             if (PendingDelta() > 0)
             {
-                SetStatus("有未确认的加点,请先「确认加点」或「重置」。", true);
+                SetStatus(UiText.Get(UiTextIds.UI_PET_0231), true);
                 return;
             }
             _selectedPetId = petId;
@@ -980,31 +981,31 @@ namespace MmorpgClient.UI.Ugui.Pet
         private bool CanRefreshSelectedPet()
         {
             if (PendingDelta() == 0) return true;
-            SetStatus("有未确认的加点，请先「确认加点」或「重置」。", true);
+            SetStatus(UiText.Get(UiTextIds.UI_PET_0225), true);
             return false;
         }
 
         private void OnSummonClicked()
         {
             var client = _owner.Client;
-            if (client == null) { SetStatus("宝宝模块未就绪", true); return; }
+            if (client == null) { SetStatus(UiText.Get(UiTextIds.UI_PET_0232), true); return; }
             var pet = FindPet(_selectedPetId);
-            if (pet == null) { SetStatus("请先选中一只宝宝。", true); return; }
+            if (pet == null) { SetStatus(UiText.Get(UiTextIds.UI_PET_0233), true); return; }
             if (!CanRefreshSelectedPet()) return;
             if (pet.IsActive)
             {
                 client.Recall();
-                SetStatus("正在收回…");
+                SetStatus(UiText.Get(UiTextIds.UI_PET_0234));
                 return;
             }
             client.Summon(_selectedPetId);
-            SetStatus("正在出战…");
+            SetStatus(UiText.Get(UiTextIds.UI_PET_0235));
         }
 
         private void OnConfirmClicked()
         {
             var client = _owner.Client;
-            if (client == null) { SetStatus("宝宝模块未就绪", true); return; }
+            if (client == null) { SetStatus(UiText.Get(UiTextIds.UI_PET_0232), true); return; }
             var target = new Dictionary<uint, uint>();
             foreach (var row in ActiveRows())
             {
@@ -1015,29 +1016,29 @@ namespace MmorpgClient.UI.Ugui.Pet
             }
             if (target.Count == 0)
             {
-                SetStatus("没有需要提交的加点。", true);
+                SetStatus(UiText.Get(UiTextIds.UI_ATTRIBUTE_0043), true);
                 return;
             }
             client.Allocate(_selectedPetId, target);
-            SetStatus("已提交,等待服务器确认…");
+            SetStatus(UiText.Get(UiTextIds.UI_ATTRIBUTE_0044));
         }
 
         private void OnResetClicked()
         {
             var client = _owner.Client;
-            if (client == null) { SetStatus("宝宝模块未就绪", true); return; }
-            if (_selectedPetId == 0) { SetStatus("请先选择一只宝宝。", true); return; }
+            if (client == null) { SetStatus(UiText.Get(UiTextIds.UI_PET_0232), true); return; }
+            if (_selectedPetId == 0) { SetStatus(UiText.Get(UiTextIds.UI_PET_0188), true); return; }
             client.ResetPoints(_selectedPetId);
-            SetStatus("已请求洗点,等待服务器确认…");
+            SetStatus(UiText.Get(UiTextIds.UI_PET_0236));
         }
 
         private void OnAutoClicked()
         {
             var client = _owner.Client;
-            if (client == null) { SetStatus("宝宝模块未就绪", true); return; }
-            if (_selectedPetId == 0) { SetStatus("请先选中一只宝宝。", true); return; }
+            if (client == null) { SetStatus(UiText.Get(UiTextIds.UI_PET_0232), true); return; }
+            if (_selectedPetId == 0) { SetStatus(UiText.Get(UiTextIds.UI_PET_0233), true); return; }
             client.AutoAllocate(_selectedPetId);
-            SetStatus("正在计算推荐方案…");
+            SetStatus(UiText.Get(UiTextIds.UI_ATTRIBUTE_0047));
         }
 
         private void ShowTooltipFor(UiPointRow row)

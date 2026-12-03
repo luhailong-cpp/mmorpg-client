@@ -7,6 +7,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
+using MmorpgClient.Localization;
 
 namespace MmorpgClient.UI.Ugui.Pet
 {
@@ -183,7 +184,7 @@ namespace MmorpgClient.UI.Ugui.Pet
 
             _entryButton = BattleUiWidgets.CreateFramedTextButton("PetEntry", _hudRoot,
                 PetUiStyle.EntryX, PetUiStyle.EntryY,
-                BattleUiStyle.HudEntryWidth, BattleUiStyle.HudEntryHeight, "宝宝", BattleUiStyle.HudEntryFontSize,
+                BattleUiStyle.HudEntryWidth, BattleUiStyle.HudEntryHeight, UiText.Get(UiTextIds.GAME_SKILLS_0047), BattleUiStyle.HudEntryFontSize,
                 BattleUiStyle.HudEntryPlate, BattleUiStyle.HudEntryFrameColor, BattleUiStyle.HudEntryText,
                 BattleUiStyle.HudEntryFrame);
             _entryButton.Button.onClick.AddListener(OnEntryClicked);

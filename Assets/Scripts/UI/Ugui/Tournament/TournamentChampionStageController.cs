@@ -3,6 +3,7 @@ using MmorpgClient.World.Tianyong;
 using TMPro;
 using UnityEngine;
 using UnityEngine.Rendering;
+using MmorpgClient.Localization;
 
 namespace MmorpgClient.UI.Ugui.Tournament
 {
@@ -54,12 +55,12 @@ namespace MmorpgClient.UI.Ugui.Tournament
                 if (_plaqueText != null)
                 {
                     string sqName = !string.IsNullOrEmpty(champSeason.ChampionSquadName)
-                        ? champSeason.ChampionSquadName : $"战队 #{champSeason.ChampionSquadId}";
+                        ? champSeason.ChampionSquadName : UiText.Format(UiTextIds.UI_TOURNAMENT_0006,champSeason.ChampionSquadId);
                     string embName = TournamentFormatting.GetEmblemInfo(champSeason.ChampionEmblemId).Name;
                     string mvpSuffix = champSeason.FinalMvpPlayerId != 0UL && !string.IsNullOrEmpty(champSeason.FinalMvpPlayerName)
-                        ? $"\n问鼎之星 · {champSeason.FinalMvpPlayerName}"
+                        ? UiText.Format(UiTextIds.UI_TOURNAMENT_0007,champSeason.FinalMvpPlayerName)
                         : string.Empty;
-                    _plaqueText.text = $"S{champSeason.SeasonId}总冠军·[{embName}]{sqName}{mvpSuffix}";
+                    _plaqueText.text = UiText.Format(UiTextIds.UI_TOURNAMENT_0008,champSeason.SeasonId,embName,sqName,mvpSuffix);
                 }
             }
 

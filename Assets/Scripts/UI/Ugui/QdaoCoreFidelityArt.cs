@@ -1,6 +1,7 @@
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+using MmorpgClient.Localization;
 namespace MmorpgClient.UI.Ugui
 {
     internal static class QdaoCoreFidelityArt
@@ -58,7 +59,7 @@ namespace MmorpgClient.UI.Ugui
                 {
                     // The body font's line metrics are taller than SimKai's. Empty
                     // data-bound labels still need a real line box before values arrive.
-                    float preferred = text.GetPreferredValues("国", Mathf.Infinity, Mathf.Infinity).y;
+                    float preferred = text.GetPreferredValues(UiText.Get(UiTextIds.UI_QDAOCOREFIDELITYART_0001), Mathf.Infinity, Mathf.Infinity).y;
                     if (preferred > text.rectTransform.rect.height)
                         text.rectTransform.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical,
                             Mathf.Ceil(preferred + 2f));

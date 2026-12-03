@@ -6,6 +6,7 @@ using UnityEngine.EventSystems;
 using UnityEngine.UI;
 using MmorpgClient.World.Tianyong;
 using static MmorpgClient.UI.Ugui.Gameplay.GameplayUiArt;
+using MmorpgClient.Localization;
 
 namespace MmorpgClient.UI.Ugui.Gameplay
 {
@@ -53,7 +54,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             var frame = QdaoUguiFactory.CreateCenteredRect("TemporaryBagPanel", _root, 1000, 780);
             var shell = QdaoWindowShellV3.MountCenteredOnFrame(
                 frame, 1000f, 780f, QdaoWindowShellKind.CoreHub, 920f,
-                "临时格", Close,
+                UiText.Get(UiTextIds.UI_GAMEPLAY_1092), Close,
                 shellObjectName: "TemporaryBagShellV3",
                 titleObjectName: "TemporaryBagTitle",
                 closeButtonName: "TemporaryClaspClose",
@@ -62,7 +63,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             {
                 Art(frame, "main_frame", 0, 0, 1000, 780);
                 Art(frame, "title_plate", 260, -20, 480, 114);
-                Text(frame, "临时格", 300, -5, 400, 84, 42, Cream, alignment: TextAlignmentOptions.Center);
+                Text(frame, UiText.Get(UiTextIds.UI_GAMEPLAY_1092), 300, -5, 400, 84, 42, Cream, alignment: TextAlignmentOptions.Center);
             }
             _occupancy = Text(frame, "", 70, 96, 860, 46, 32, Ink, alignment: TextAlignmentOptions.Center);
             _occupancy.name = "TemporaryOccupancy";
@@ -70,18 +71,18 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             _explanation.name = "TemporaryExplanation";
             QdaoWindowShellV3.CreatePaperCard(frame, "TemporaryRowsBg", 56f, 232f, 888f, RowsPerPage * RowHeight + 16f, new Color(0.96f, 0.93f, 0.85f, 0.94f));
             _list = QdaoUguiFactory.CreateRect("TemporaryRows", frame, 70, 240, 860, RowsPerPage * RowHeight);
-            _previous = Button(frame, "上一页", 560, 538, 120, 50, () => { --_page; Redraw(); }, fontSize: 24);
+            _previous = Button(frame, UiText.Get(UiTextIds.UI_CORELOOP_0296), 560, 538, 120, 50, () => { --_page; Redraw(); }, fontSize: 24);
             _previous.name = "TemporaryPreviousPage";
             _pageText = Text(frame, "", 690, 538, 110, 50, 24, Muted, alignment: TextAlignmentOptions.Center);
-            _next = Button(frame, "下一页", 810, 538, 120, 50, () => { ++_page; Redraw(); }, fontSize: 24);
+            _next = Button(frame, UiText.Get(UiTextIds.UI_CORELOOP_0297), 810, 538, 120, 50, () => { ++_page; Redraw(); }, fontSize: 24);
             _next.name = "TemporaryNextPage";
             _status = Text(frame, "", 70, 594, 860, 68, 24, Muted, true);
             _status.name = "TemporaryStatus";
-            _retrieveAll = Button(frame, "全部取回", 70, 672, 300, 68, () => RetrieveAllRequested?.Invoke(), true);
+            _retrieveAll = Button(frame, UiText.Get(UiTextIds.UI_GAMEPLAY_1093), 70, 672, 300, 68, () => RetrieveAllRequested?.Invoke(), true);
             _retrieveAll.name = "TemporaryRetrieveAll";
-            _refresh = Button(frame, "刷新", 390, 672, 240, 68, () => RefreshRequested?.Invoke());
+            _refresh = Button(frame, UiText.Get(UiTextIds.UI_BATTLE_0456), 390, 672, 240, 68, () => RefreshRequested?.Invoke());
             _refresh.name = "TemporaryRefresh";
-            _close = Button(frame, "关闭", 650, 672, 280, 68, Close);
+            _close = Button(frame, UiText.Get(UiTextIds.COMMON_CLOSE), 650, 672, 280, 68, Close);
             _close.name = "TemporaryClose";
         }
 
@@ -150,16 +151,16 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                 ItemIcon(_list, item.IconKey, 0, y + 4, 60);
                 Text(_list, TemporaryBagModel.RowText(item), 76, y, 600, 68, 28, Ink).name = "TemporaryItem_" + item.ItemId;
                 ulong id = item.ItemId;
-                var take = Button(_list, "取回", 690, y + 6, 170, 56, () => RetrieveRequested?.Invoke(id),
+                var take = Button(_list, UiText.Get(UiTextIds.UI_GAMEPLAY_1094), 690, y + 6, 170, 56, () => RetrieveRequested?.Invoke(id),
                     enabled: canAct, fontSize: 26);
                 take.name = "TemporaryRetrieve_" + id;
                 controls.Add(take);
             }
             if (_temporary?.Layout == null)
-                Text(_list, _loading ? "正在读取临时格…" : "临时格尚未同步，请点击刷新", 0, 110, 860, 60, 28, Muted,
+                Text(_list, _loading ? UiText.Get(UiTextIds.UI_GAMEPLAY_1095) : UiText.Get(UiTextIds.UI_GAMEPLAY_1096), 0, 110, 860, 60, 28, Muted,
                     alignment: TextAlignmentOptions.Center);
             else if (items.Count == 0)
-                Text(_list, "临时格是空的", 0, 110, 860, 60, 28, Muted, alignment: TextAlignmentOptions.Center);
+                Text(_list, UiText.Get(UiTextIds.UI_GAMEPLAY_1097), 0, 110, 860, 60, 28, Muted, alignment: TextAlignmentOptions.Center);
 
             bool paged = pages > 1;
             _previous.gameObject.SetActive(paged);
@@ -173,7 +174,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             _retrieveAll.interactable = canAct && items.Count > 0;
             _refresh.interactable = !_busy && !_loading;
             bool failed = !_busy && _error.Length != 0;
-            _status.text = _busy ? "正在取回…" : failed ? _error : _loading ? "正在读取临时格…" : string.Empty;
+            _status.text = _busy ? UiText.Get(UiTextIds.UI_GAMEPLAY_1098) : failed ? _error : _loading ? UiText.Get(UiTextIds.UI_GAMEPLAY_1095) : string.Empty;
             _status.color = failed ? Alert : Muted;
 
             controls.Add(_retrieveAll);

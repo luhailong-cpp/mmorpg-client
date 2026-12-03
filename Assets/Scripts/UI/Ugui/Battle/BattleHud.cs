@@ -6,6 +6,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 using Image = UnityEngine.UI.Image;
+using MmorpgClient.Localization;
 
 namespace MmorpgClient.UI.Ugui.Battle
 {
@@ -82,8 +83,8 @@ namespace MmorpgClient.UI.Ugui.Battle
         public void SetRound(uint round, bool animate, string suffix = null, uint roundLimit = 0u)
         {
             string text = roundLimit > 0u
-                ? $"第 {round}/{roundLimit} 回合{suffix ?? string.Empty}"
-                : $"第 {round} 回合{suffix ?? string.Empty}";
+                ? UiText.Format(UiTextIds.UI_BATTLE_0010,round,roundLimit,suffix ?? string.Empty)
+                : UiText.Format(UiTextIds.UI_BATTLE_0011,round,suffix ?? string.Empty);
             int warnLevel = ResolveRoundWarningLevel(round, roundLimit);
             Color roundColor = warnLevel == 2
                 ? SeasonEconomyUiArt.BattleArenaVermilion
@@ -155,7 +156,7 @@ namespace MmorpgClient.UI.Ugui.Battle
         public BattleLogPanel(UnityEngine.Transform parent, float x, float y)
         {
             _button = BattleUiWidgets.CreateTextButton("BattleLog", parent, x, y, 170f, 54f,
-                "战斗记录", 22f, BattleUiStyle.ButtonPlate, BattleUiStyle.ButtonText);
+                UiText.Get(UiTextIds.UI_BATTLE_0012), 22f, BattleUiStyle.ButtonPlate, BattleUiStyle.ButtonText);
             BattleRoundCounter.ApplyNineSlice(_button.Plate, "button_9slice");
             _button.Button.onClick.AddListener(Toggle);
 
@@ -163,7 +164,7 @@ namespace MmorpgClient.UI.Ugui.Battle
                 PanelRect.x, PanelRect.y, PanelRect.width, PanelRect.height, BattleUiStyle.PanelBg);
             BattleRoundCounter.ApplyNineSlice(bg, "panel_9slice");
             _panel = bg.rectTransform;
-            QdaoUguiFactory.CreateText("Title", _panel, 24f, 12f, 400f, 36f, "战斗记录", 24f, BattleUiStyle.WarnText);
+            QdaoUguiFactory.CreateText("Title", _panel, 24f, 12f, 400f, 36f, UiText.Get(UiTextIds.UI_BATTLE_0012), 24f, BattleUiStyle.WarnText);
             var close = BattleUiWidgets.CreateTextButton("Close", _panel, 664f, 10f, 44f, 44f,
                 "×", 26f, BattleUiStyle.ButtonPlate, BattleUiStyle.ButtonText);
             close.Button.onClick.AddListener(() => SetVisible(false));

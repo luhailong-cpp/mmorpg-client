@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Globalization;
+using System.Text;
 using MmorpgClient.Localization.Generated;
 
 namespace MmorpgClient.Localization
@@ -163,6 +164,117 @@ namespace MmorpgClient.Localization
             {
                 return template;
             }
+        }
+
+        /// <summary>服务端系统邮件/系统公告多语言内联令牌前缀。</summary>
+        public const string WireTokenPrefix = "@@i18n:";
+
+        /// <summary>引用业务配置表单元格的多语言令牌前缀：<c>@@i18n:tbl:&lt;TableName&gt;:&lt;RowId&gt;:&lt;FieldName&gt;</c>。</summary>
+        public const string WireTableTokenPrefix = "@@i18n:tbl:";
+
+        /// <summary>按 (配置表名, 行主键 ID, 字段名) 查询业务配置表多语言译文。</summary>
+        public static bool TryGetTableText(string tableName, uint rowId, string fieldName, out string text)
+        {
+            return DefaultStore.TryGetTableText(tableName, rowId, fieldName, out text);
+        }
+
+        /// <summary>按 (配置表名, 行主键 ID, 字段名) 获取业务配置表多语言译文，未命中时回退 <paramref name="fallback"/>。</summary>
+        public static string GetTableText(string tableName, uint rowId, string fieldName, string fallback = null)
+        {
+            return DefaultStore.TryGetTableText(tableName, rowId, fieldName, out string text)
+                ? text
+                : (fallback ?? string.Empty);
+        }
+
+        /// <summary>判断字符串是否为服务端多语言内联令牌。</summary>
+        public static bool IsServerLocalizedToken(string raw)
+        {
+            return !string.IsNullOrEmpty(raw) && raw.StartsWith(WireTokenPrefix, StringComparison.Ordinal);
+        }
+
+        /// <summary>
+        /// 解析并按当前客户端语种渲染服务端下发的多语言令牌（用于系统邮件标题/正文与全服系统公告）。
+        ///
+        /// 安全边界：<paramref name="allowLocalizedToken"/> 为 <c>false</c> 时（如普通玩家聊天消息）一律原样返回，
+        /// 严禁玩家伪造 <c>@@i18n:</c> 令牌；传统纯文本邮件/公告不以前缀开头，亦自动原样返回保持 100% 向后兼容。
+        /// </summary>
+        public static string ResolveServerText(string raw, bool allowLocalizedToken = true)
+        {
+            if (string.IsNullOrEmpty(raw))
+                return string.Empty;
+            if (!allowLocalizedToken || !raw.StartsWith(WireTokenPrefix, StringComparison.Ordinal))
+                return raw;
+
+            if (raw.StartsWith(WireTableTokenPrefix, StringComparison.Ordinal))
+            {
+                string spec = raw.Substring(WireTableTokenPrefix.Length);
+                int c1 = spec.IndexOf(':');
+                int c2 = c1 > 0 ? spec.IndexOf(':', c1 + 1) : -1;
+                if (c1 > 0 && c2 > c1 + 1 && c2 + 1 < spec.Length)
+                {
+                    string tableName = spec.Substring(0, c1);
+                    string rowIdStr = spec.Substring(c1 + 1, c2 - c1 - 1);
+                    string fieldName = spec.Substring(c2 + 1);
+                    if (uint.TryParse(rowIdStr, NumberStyles.None, CultureInfo.InvariantCulture, out uint rowId) &&
+                        TryGetTableText(tableName, rowId, fieldName, out string tableText))
+                    {
+                        return tableText;
+                    }
+                }
+                return raw;
+            }
+
+            string payload = raw.Substring(WireTokenPrefix.Length);
+            List<string> parts = SplitEscapedTokenParts(payload);
+            if (parts.Count == 0 ||
+                !uint.TryParse(parts[0], NumberStyles.None, CultureInfo.InvariantCulture, out uint textId) ||
+                textId == UiTextIds.None)
+            {
+                return raw;
+            }
+
+            if (parts.Count == 1)
+                return Get(textId);
+
+            var args = new object[parts.Count - 1];
+            for (int i = 1; i < parts.Count; i++)
+            {
+                args[i - 1] = parts[i];
+            }
+            return Format(textId, args);
+        }
+
+        private static List<string> SplitEscapedTokenParts(string payload)
+        {
+            var result = new List<string>(4);
+            var sb = new StringBuilder(payload.Length);
+            for (int i = 0; i < payload.Length; i++)
+            {
+                char ch = payload[i];
+                if (ch == '\\' && i + 1 < payload.Length)
+                {
+                    char next = payload[++i];
+                    switch (next)
+                    {
+                        case '\\': sb.Append('\\'); break;
+                        case '|': sb.Append('|'); break;
+                        case 'n': sb.Append('\n'); break;
+                        case 'r': sb.Append('\r'); break;
+                        default: sb.Append('\\').Append(next); break;
+                    }
+                }
+                else if (ch == '|')
+                {
+                    result.Add(sb.ToString());
+                    sb.Length = 0;
+                }
+                else
+                {
+                    sb.Append(ch);
+                }
+            }
+            result.Add(sb.ToString());
+            return result;
         }
 
         /// <summary>向默认存储加载已解析的语种包。</summary>

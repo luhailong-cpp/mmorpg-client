@@ -8,6 +8,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 using static MmorpgClient.UI.Ugui.Gameplay.EquipmentUiArt;
+using MmorpgClient.Localization;
 
 namespace MmorpgClient.UI.Ugui.Gameplay
 {
@@ -119,8 +120,8 @@ namespace MmorpgClient.UI.Ugui.Gameplay
         {
             uint unlocked = response?.ResultUnlockedCount ?? 0u;
             _notice = unlocked > 0u
-                ? $"已同步共享流派席位（当前 {unlocked} 套）。"
-                : "共享流派席位已同步。";
+                ? UiText.Format(UiTextIds.UI_GAMEPLAY_0613,unlocked)
+                : UiText.Get(UiTextIds.UI_GAMEPLAY_0614);
             _loadoutDraftSynced = false;
             _modal = Modal.EquipLoadout;
             if (response?.Snapshot != null) SyncLoadoutDraftFromSnapshot(response.Snapshot, _loadoutSelectedSchemeId);
@@ -227,7 +228,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             bg.type = Image.Type.Simple;
             bg.preserveAspect = true;
 
-            var titleLbl = Label(_modalLayer, "EquipLoadoutTitle", "装备流派方案",
+            var titleLbl = Label(_modalLayer, "EquipLoadoutTitle", UiText.Get(UiTextIds.UI_GAMEPLAY_0615),
                 x0 + 711f * s, y0 + 26f * s, 510f * s, 66f * s, 56f, false, Cream);
             titleLbl.alignment = TextAlignmentOptions.Center;
 
@@ -237,14 +238,14 @@ namespace MmorpgClient.UI.Ugui.Gameplay
 
             if (snap == null)
             {
-                string waitText = _client?.EquipLoadoutsLoading == true ? "正在同步装备流派方案…" : "装备流派方案暂未同步，请点击刷新。";
+                string waitText = _client?.EquipLoadoutsLoading == true ? UiText.Get(UiTextIds.UI_GAMEPLAY_0401) : UiText.Get(UiTextIds.UI_GAMEPLAY_0616);
                 var waitLbl = Label(_modalLayer, "EquipLoadoutWait", waitText,
                     x0 + 420f * s, y0 + 340f * s, 1092f * s, 120f * s, 44f, true, Muted);
                 waitLbl.alignment = TextAlignmentOptions.Center;
                 CreatePaintedHotspot(_modalLayer, "EquipLoadoutRetry",
-                    x0 + 386f * s, y0 + 680f * s, 386f * s, 61f * s, "刷新方案", 34f, Ink, () => _client?.RequestEquipLoadouts());
+                    x0 + 386f * s, y0 + 680f * s, 386f * s, 61f * s, UiText.Get(UiTextIds.UI_GAMEPLAY_0617), 34f, Ink, () => _client?.RequestEquipLoadouts());
                 CreatePaintedHotspot(_modalLayer, "EquipLoadoutCloseEmpty",
-                    x0 + 1223f * s, y0 + 680f * s, 244f * s, 61f * s, "关闭", 34f, Ink, CloseModal);
+                    x0 + 1223f * s, y0 + 680f * s, 244f * s, 61f * s, UiText.Get(UiTextIds.COMMON_CLOSE), 34f, Ink, CloseModal);
                 return;
             }
 
@@ -297,10 +298,10 @@ namespace MmorpgClient.UI.Ugui.Gameplay
 
             // 左半区：八槽装备对照（底图已绘 2×4 槽位框 x=259/601, y=246+94*r, 318×84）
             string slotHeading = !editable
-                ? $"八槽装备对照（只读预览 · 到期只锁不删）"
+                ? UiText.Get(UiTextIds.UI_GAMEPLAY_0618)
                 : (currentScheme.MissingCount > 0
-                    ? $"八槽装备对照（缺失 {currentScheme.MissingCount} 槽）"
-                    : "八槽装备对照");
+                    ? UiText.Format(UiTextIds.UI_GAMEPLAY_0619,currentScheme.MissingCount)
+                    : UiText.Get(UiTextIds.UI_GAMEPLAY_0620));
             var slotsHeadLbl = Label(_modalLayer, "LoadoutSlotsHeading", slotHeading,
                 x0 + 274f * s, y0 + 191f * s, 640f * s, 40f * s, 34f, false,
                 (!editable || currentScheme.MissingCount > 0) ? Danger : Jade);
@@ -341,17 +342,17 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                 }
 
                 string slotTitle = EquipLoadoutModel.SlotLabel(sv)
-                    + (sv.Status == EquipLoadoutSlotStatus.EquipLoadoutSlotInBag ? " · 背包" : string.Empty);
+                    + (sv.Status == EquipLoadoutSlotStatus.EquipLoadoutSlotInBag ? UiText.Get(UiTextIds.UI_GAMEPLAY_0621) : string.Empty);
                 var titleRow = Label(slotRect, "SlotName", slotTitle, 89f * s, 9f * s, 214f * s, 32f * s, 28f, false, isMissing ? Danger : Jade);
                 titleRow.enableAutoSizing = true;
                 titleRow.fontSizeMin = 20f;
                 titleRow.fontSizeMax = 28f;
 
                 string subLine = isMissing
-                    ? "缺失 / 不在背包"
+                    ? UiText.Get(UiTextIds.UI_GAMEPLAY_0380)
                     : (sv.Item != null
                         ? Name(sv.Item) + (sv.Item.EnhanceMaxLevel > 0 ? $" +{sv.Item.EnhanceLevel}" : string.Empty)
-                        : "未指定装备");
+                        : UiText.Get(UiTextIds.UI_GAMEPLAY_0622));
                 var subRow = Label(slotRect, "ItemName", subLine, 89f * s, 41f * s, 218f * s, 34f * s, 26f, false,
                     isMissing ? Danger : (sv.Item != null ? Ink : Muted));
                 subRow.enableAutoSizing = true;
@@ -360,10 +361,10 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             }
 
             // 右半区标题 + 三合一席位状态 + 管理席位入口
-            Label(_modalLayer, "LoadoutConfigHeading", "方案设置",
+            Label(_modalLayer, "LoadoutConfigHeading", UiText.Get(UiTextIds.UI_GAMEPLAY_0623),
                 x0 + 1005f * s, y0 + 191f * s, 178f * s, 40f * s, 34f, false, Jade);
             var seatSummaryLbl = Label(_modalLayer, "LoadoutSeatSummary",
-                $"席位 {unlockedCount}/{maxSchemes} · 三合一共享",
+                UiText.Format(UiTextIds.UI_GAMEPLAY_0624,unlockedCount,maxSchemes),
                 x0 + 1185f * s, y0 + 193f * s, 286f * s, 38f * s, 24f, false, Muted);
             seatSummaryLbl.alignment = TextAlignmentOptions.MidlineRight;
             seatSummaryLbl.enableAutoSizing = true;
@@ -376,16 +377,16 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             if (manageSprite != null) SeasonEconomyUiArt.ApplyHorizontalSlice(manageImg, manageSprite, 48f * s);
             else manageImg.color = Jade;
             manageBtn.onClick.AddListener(() => OpenEquipLoadoutRentModal(snap));
-            var manageLbl = Label(manageBtn.transform, "Lbl", "管理席位", 8f, 0f, 168f * s - 16f, 48f * s, 24f, false, Cream);
+            var manageLbl = Label(manageBtn.transform, "Lbl", UiText.Get(UiTextIds.UI_GAMEPLAY_0625), 8f, 0f, 168f * s - 16f, 48f * s, 24f, false, Cream);
             manageLbl.alignment = TextAlignmentOptions.Center;
             manageLbl.enableAutoSizing = true;
             manageLbl.fontSizeMin = 17f;
             manageLbl.fontSizeMax = 24f;
 
-            Label(_modalLayer, "NameLbl", "方案名称", x0 + 998f * s, y0 + 252f * s, 130f * s, 49f * s, 30f, false, Ink);
+            Label(_modalLayer, "NameLbl", UiText.Get(UiTextIds.UI_GAMEPLAY_0626), x0 + 998f * s, y0 + 252f * s, 130f * s, 49f * s, 30f, false, Ink);
             _loadoutNameInput = QdaoUguiFactory.CreateInputField("LoadoutNameInput", _modalLayer,
                 x0 + 1138f * s, y0 + 250f * s, 506f * s, 52f * s,
-                $"留空默认「{EquipLoadoutModel.DefaultSchemeName(currentScheme.SchemeId)}」", EquipLoadoutModel.MaxNameCodePoints);
+                UiText.Format(UiTextIds.UI_GAMEPLAY_0627,EquipLoadoutModel.DefaultSchemeName(currentScheme.SchemeId)), EquipLoadoutModel.MaxNameCodePoints);
             var inputBg = _loadoutNameInput.GetComponent<Image>();
             if (inputBg != null) inputBg.color = new Color(1f, 1f, 1f, 0f);
             if (_loadoutNameInput.textComponent != null)
@@ -404,7 +405,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             _loadoutNameInput.text = _loadoutNameDraft;
             _loadoutNameInput.onValueChanged.AddListener(v => { if (editable) _loadoutNameDraft = v ?? string.Empty; });
 
-            Label(_modalLayer, "RoleLbl", "流派标签", x0 + 998f * s, y0 + 329f * s, 130f * s, 49f * s, 30f, false, Ink);
+            Label(_modalLayer, "RoleLbl", UiText.Get(UiTextIds.UI_GAMEPLAY_0628), x0 + 998f * s, y0 + 329f * s, 130f * s, 49f * s, 30f, false, Ink);
             var activeTagSprite = LoadEquipLoadoutSprite(EquipLoadoutModel.TabActiveKey);
             for (int idx = 0; idx < 4; ++idx)
             {
@@ -430,7 +431,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             }
 
             // 原图两道长框 (998,410,651,54) 与 (998,476,651,54) 各左右等分为两格：上排[战法|加点]，下排[灵宠|阵法]
-            string linkedSkillLabel = "战法：" + FormatLinkedOptionLabel(snap.SkillSchemes, _loadoutLinkedSkillDraft, "战法");
+            string linkedSkillLabel = UiText.Get(UiTextIds.UI_GAMEPLAY_0629) + FormatLinkedOptionLabel(snap.SkillSchemes, _loadoutLinkedSkillDraft, UiText.Get(UiTextIds.UI_GAMEPLAY_0630));
             CreatePaintedHotspot(_modalLayer, "LinkSkillCycle",
                 x0 + 998f * s, y0 + 410f * s, 318f * s, 54f * s,
                 linkedSkillLabel, 25f, Ink, () =>
@@ -444,7 +445,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                 x0 + 1322f * s, y0 + 420f * s, 2f * s, 34f * s, null, false);
             row3Div.color = new Color(0.68f, 0.59f, 0.44f, 0.55f);
 
-            string linkedAttrLabel = "加点：" + FormatLinkedOptionLabel(snap.AttributeSchemes, _loadoutLinkedAttrDraft, "加点");
+            string linkedAttrLabel = UiText.Get(UiTextIds.UI_GAMEPLAY_0631) + FormatLinkedOptionLabel(snap.AttributeSchemes, _loadoutLinkedAttrDraft, UiText.Get(UiTextIds.UI_ATTRIBUTE_0110));
             CreatePaintedHotspot(_modalLayer, "LinkAttrCycle",
                 x0 + 1331f * s, y0 + 410f * s, 318f * s, 54f * s,
                 linkedAttrLabel, 25f, Ink, () =>
@@ -454,7 +455,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                     Render();
                 }, editable, TextAlignmentOptions.MidlineLeft, 16f * s);
 
-            string linkedPetLabel = "灵宠：" + EquipLoadoutModel.FormatLinkedPetLabel(snap.Pets, _loadoutLinkedPetDraft);
+            string linkedPetLabel = UiText.Get(UiTextIds.UI_GAMEPLAY_0632) + EquipLoadoutModel.FormatLinkedPetLabel(snap.Pets, _loadoutLinkedPetDraft);
             bool petMissing = _loadoutLinkedPetDraft != 0UL && !snap.Pets.Any(p => p != null && p.PetId == _loadoutLinkedPetDraft);
             CreatePaintedHotspot(_modalLayer, "LinkPetCycle",
                 x0 + 998f * s, y0 + 476f * s, 318f * s, 54f * s,
@@ -469,7 +470,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                 x0 + 1322f * s, y0 + 486f * s, 2f * s, 34f * s, null, false);
             row4Div.color = new Color(0.68f, 0.59f, 0.44f, 0.55f);
 
-            string linkedFormationLabel = "阵法：" + EquipLoadoutModel.FormatLinkedFormationLabel(snap.Formations, _loadoutLinkedFormationDraft);
+            string linkedFormationLabel = UiText.Get(UiTextIds.UI_GAMEPLAY_0633) + EquipLoadoutModel.FormatLinkedFormationLabel(snap.Formations, _loadoutLinkedFormationDraft);
             CreatePaintedHotspot(_modalLayer, "LinkFormationCycle",
                 x0 + 1331f * s, y0 + 476f * s, 318f * s, 54f * s,
                 linkedFormationLabel, 25f, Ink, () =>
@@ -482,21 +483,21 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             // 切装同步联动开关放在「副套强化继承」左侧留白区 (998, 559, 252, 62)
             CreatePaintedHotspot(_modalLayer, "ApplyLinkedToggle",
                 x0 + 998f * s, y0 + 559f * s, 258f * s, 62f * s,
-                _loadoutApplyLinked ? "✓ 同步切战法/加点/宠/阵" : "□ 仅切换装备",
+                _loadoutApplyLinked ? UiText.Get(UiTextIds.UI_GAMEPLAY_0634) : UiText.Get(UiTextIds.UI_GAMEPLAY_0635),
                 24f, _loadoutApplyLinked ? Jade : Muted,
                 () => { _loadoutApplyLinked = !_loadoutApplyLinked; Render(); }, true, TextAlignmentOptions.MidlineLeft, 6f);
 
             var targetForInherit = FindItem(_selectedItem) ?? _client?.Equipment?.Items.FirstOrDefault(x => x.EquipProfile > 0);
             CreatePaintedHotspot(_modalLayer, "LoadoutInheritShortcut",
                 x0 + 1263f * s, y0 + 559f * s, 315f * s, 62f * s,
-                "副套强化继承", 30f, Ink, () =>
+                UiText.Get(UiTextIds.UI_GAMEPLAY_0636), 30f, Ink, () =>
                 {
                     if (targetForInherit != null) OpenInheritEnhance(targetForInherit.ItemId);
-                    else { _notice = "请先拥有一件可继承强化的副套装备"; Render(); }
+                    else { _notice = UiText.Get(UiTextIds.UI_GAMEPLAY_0637); Render(); }
                 }, targetForInherit != null && !WriteBlocked);
 
             string lockedBanner = !editable
-                ? "当前方案已锁定（到期只锁不删，配装与防误卖保护永久保留）；达85级免费+1套、开轻享卡+2套或按套续租即恢复。"
+                ? UiText.Get(UiTextIds.UI_GAMEPLAY_0638)
                 : string.Empty;
             string errOrNote = !string.IsNullOrEmpty(_client.EquipLoadoutError)
                 ? _client.EquipLoadoutError
@@ -516,7 +517,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             bool busy = _client.BusyEquipLoadout || _client.BusyEquipLoadoutUnlock || _client.BusyEquip || WriteBlocked;
             CreatePaintedHotspot(_modalLayer, "LoadoutSaveBtn",
                 x0 + 386f * s, y0 + 680f * s, 386f * s, 61f * s,
-                !editable ? "已锁定 · 只读预览" : (_client.BusyEquipLoadout ? "保存中…" : "保存当前穿着到此方案"),
+                !editable ? UiText.Get(UiTextIds.UI_GAMEPLAY_0639) : (_client.BusyEquipLoadout ? UiText.Get(UiTextIds.UI_GAMEPLAY_0640) : UiText.Get(UiTextIds.UI_GAMEPLAY_0641)),
                 30f, Ink, () =>
                 {
                     if (!editable) return;
@@ -537,14 +538,14 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             {
                 CreatePaintedHotspot(_modalLayer, "LoadoutSwitchBtn",
                     x0 + 805f * s, y0 + 679f * s, 382f * s, 64f * s,
-                    "续期 / 管理席位", 32f, Cream,
+                    UiText.Get(UiTextIds.UI_GAMEPLAY_0642), 32f, Cream,
                     () => OpenEquipLoadoutRentModal(snap), true);
             }
             else
             {
                 CreatePaintedHotspot(_modalLayer, "LoadoutSwitchBtn",
                     x0 + 805f * s, y0 + 679f * s, 382f * s, 64f * s,
-                    _client.BusyEquipLoadout ? "切换中…" : "一键切换本方案", 32f, Cream,
+                    _client.BusyEquipLoadout ? UiText.Get(UiTextIds.UI_GAMEPLAY_0643) : UiText.Get(UiTextIds.UI_GAMEPLAY_0644), 32f, Cream,
                     () => _client.SwitchEquipLoadout(currentScheme.SchemeId, _loadoutApplyLinked), !busy);
             }
 
@@ -552,14 +553,14 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             {
                 CreatePaintedHotspot(_modalLayer, "LoadoutRecoverUnlock",
                     x0 + 1223f * s, y0 + 680f * s, 244f * s, 61f * s,
-                    "确认上次记录", 28f, Jade, () => _client.RecoverEquipLoadoutUnlock(),
+                    UiText.Get(UiTextIds.UI_GAMEPLAY_0645), 28f, Jade, () => _client.RecoverEquipLoadoutUnlock(),
                     !_client.BusyEquipLoadout && !_client.BusyEquipLoadoutUnlock);
             }
             else
             {
                 CreatePaintedHotspot(_modalLayer, "LoadoutClose",
                     x0 + 1223f * s, y0 + 680f * s, 244f * s, 61f * s,
-                    "关闭", 32f, Ink, CloseModal);
+                    UiText.Get(UiTextIds.COMMON_CLOSE), 32f, Ink, CloseModal);
             }
         }
 
@@ -567,16 +568,16 @@ namespace MmorpgClient.UI.Ugui.Gameplay
         {
             const float mx = 420f, my = 80f, mw = 3126f, mh = 1420f;
             Panel(_modalLayer, "EquipLoadoutMainPaper", mx, my, mw, mh, true);
-            Label(_modalLayer, "EquipLoadoutTitle", "装备流派方案预设（7 套三合一共享）", mx + 720f, my + 44f, 1686f, 84f, 56f, false, Jade)
+            Label(_modalLayer, "EquipLoadoutTitle", UiText.Get(UiTextIds.UI_GAMEPLAY_0646), mx + 720f, my + 44f, 1686f, 84f, 56f, false, Jade)
                 .alignment = TextAlignmentOptions.Center;
 
             if (snap == null)
             {
-                string waitText = _client?.EquipLoadoutsLoading == true ? "正在同步装备流派方案…" : "装备流派方案暂未同步，请点击刷新。";
+                string waitText = _client?.EquipLoadoutsLoading == true ? UiText.Get(UiTextIds.UI_GAMEPLAY_0401) : UiText.Get(UiTextIds.UI_GAMEPLAY_0616);
                 Label(_modalLayer, "EquipLoadoutWait", waitText, mx + 360f, my + 480f, mw - 720f, 120f, 46f, true, Muted)
                     .alignment = TextAlignmentOptions.Center;
-                Button(_modalLayer, "EquipLoadoutRetry", "刷新方案", mx + 920f, my + 1230f, 520f, () => _client?.RequestEquipLoadouts(), true);
-                Button(_modalLayer, "EquipLoadoutCloseEmpty", "关闭", mx + 1680f, my + 1230f, 520f, CloseModal);
+                Button(_modalLayer, "EquipLoadoutRetry", UiText.Get(UiTextIds.UI_GAMEPLAY_0617), mx + 920f, my + 1230f, 520f, () => _client?.RequestEquipLoadouts(), true);
+                Button(_modalLayer, "EquipLoadoutCloseEmpty", UiText.Get(UiTextIds.COMMON_CLOSE), mx + 1680f, my + 1230f, 520f, CloseModal);
                 return;
             }
 
@@ -606,7 +607,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             bool editable = currentScheme.Unlocked;
 
             float leftX = mx + 120f, leftY = my + 276f;
-            string leftHeading = editable ? $"八槽装备对照（缺失 {currentScheme.MissingCount} 槽）" : "八槽装备对照（只读预览 · 到期只锁不删）";
+            string leftHeading = editable ? UiText.Format(UiTextIds.UI_GAMEPLAY_0619,currentScheme.MissingCount) : UiText.Get(UiTextIds.UI_GAMEPLAY_0618);
             Label(_modalLayer, "LoadoutSlotsHeading", leftHeading, leftX, leftY, 1380f, 54f, 38f, false, editable ? Jade : Danger);
             float cellW = 668f, cellH = 176f, cellGapX = 28f, cellGapY = 20f;
             for (int i = 0; i < currentScheme.Slots.Count && i < 8; ++i)
@@ -617,30 +618,30 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                     selected: sv.Status == EquipLoadoutSlotStatus.EquipLoadoutSlotEquipped, enabled: false);
                 Label(card.transform, "SlotName", $"{EquipLoadoutModel.SlotLabel(sv)} · {EquipLoadoutModel.SlotStatusText(sv.Status)}",
                     24f, 16f, cellW - 48f, 48f, 30f, false, sv.Status == EquipLoadoutSlotStatus.EquipLoadoutSlotMissingOrStored ? Danger : Jade);
-                Label(card.transform, "ItemName", sv.Item != null ? Name(sv.Item) : "未指定装备", 24f, 72f, cellW - 48f, 84f, 30f, true, Ink);
+                Label(card.transform, "ItemName", sv.Item != null ? Name(sv.Item) : UiText.Get(UiTextIds.UI_GAMEPLAY_0622), 24f, 72f, cellW - 48f, 84f, 30f, true, Ink);
             }
 
             float rightX = mx + 1580f, rightW = mw - 1700f;
-            Button(_modalLayer, "LoadoutManageSeatsBtn", $"管理/续期共享席位（{EquipLoadoutModel.EffectiveUnlockedSchemes(snap)}/{maxSchemes}）",
+            Button(_modalLayer, "LoadoutManageSeatsBtn", UiText.Format(UiTextIds.UI_GAMEPLAY_0647,EquipLoadoutModel.EffectiveUnlockedSchemes(snap),maxSchemes),
                 rightX, leftY, rightW, () => OpenEquipLoadoutRentModal(snap), primary: false);
             _loadoutNameInput = QdaoUguiFactory.CreateInputField("LoadoutNameInput", _modalLayer, rightX, leftY + 180f, rightW, 84f,
-                $"留空默认「{EquipLoadoutModel.DefaultSchemeName(currentScheme.SchemeId)}」", EquipLoadoutModel.MaxNameCodePoints);
+                UiText.Format(UiTextIds.UI_GAMEPLAY_0627,EquipLoadoutModel.DefaultSchemeName(currentScheme.SchemeId)), EquipLoadoutModel.MaxNameCodePoints);
             if (_loadoutNameInput.textComponent != null) _loadoutNameInput.textComponent.richText = false;
             _loadoutNameInput.interactable = editable;
             _loadoutNameInput.text = _loadoutNameDraft;
             _loadoutNameInput.onValueChanged.AddListener(v => { if (editable) _loadoutNameDraft = v ?? string.Empty; });
 
-            ChoiceRow(_modalLayer, "FallbackLinkSkill", "联动战法：" + FormatLinkedOptionLabel(snap.SkillSchemes, _loadoutLinkedSkillDraft, "战法"),
+            ChoiceRow(_modalLayer, "FallbackLinkSkill", UiText.Get(UiTextIds.UI_GAMEPLAY_0648) + FormatLinkedOptionLabel(snap.SkillSchemes, _loadoutLinkedSkillDraft, UiText.Get(UiTextIds.UI_GAMEPLAY_0630)),
                 rightX, leftY + 296f, rightW, 84f, () => { if (!editable) return; _loadoutLinkedSkillDraft = CycleLinkedScheme(snap.SkillSchemes, _loadoutLinkedSkillDraft); Render(); }, enabled: editable);
-            ChoiceRow(_modalLayer, "FallbackLinkAttr", "联动加点：" + FormatLinkedOptionLabel(snap.AttributeSchemes, _loadoutLinkedAttrDraft, "加点"),
+            ChoiceRow(_modalLayer, "FallbackLinkAttr", UiText.Get(UiTextIds.UI_GAMEPLAY_0649) + FormatLinkedOptionLabel(snap.AttributeSchemes, _loadoutLinkedAttrDraft, UiText.Get(UiTextIds.UI_ATTRIBUTE_0110)),
                 rightX, leftY + 400f, rightW, 84f, () => { if (!editable) return; _loadoutLinkedAttrDraft = CycleLinkedScheme(snap.AttributeSchemes, _loadoutLinkedAttrDraft); Render(); }, enabled: editable);
-            ChoiceRow(_modalLayer, "FallbackLinkPet", "联动灵宠：" + EquipLoadoutModel.FormatLinkedPetLabel(snap.Pets, _loadoutLinkedPetDraft),
+            ChoiceRow(_modalLayer, "FallbackLinkPet", UiText.Get(UiTextIds.UI_GAMEPLAY_0650) + EquipLoadoutModel.FormatLinkedPetLabel(snap.Pets, _loadoutLinkedPetDraft),
                 rightX, leftY + 504f, rightW, 84f, () => { if (!editable) return; _loadoutLinkedPetDraft = EquipLoadoutModel.CycleLinkedPet(snap.Pets, _loadoutLinkedPetDraft); Render(); }, enabled: editable);
-            ChoiceRow(_modalLayer, "FallbackLinkFormation", "联动阵法：" + EquipLoadoutModel.FormatLinkedFormationLabel(snap.Formations, _loadoutLinkedFormationDraft),
+            ChoiceRow(_modalLayer, "FallbackLinkFormation", UiText.Get(UiTextIds.UI_GAMEPLAY_0651) + EquipLoadoutModel.FormatLinkedFormationLabel(snap.Formations, _loadoutLinkedFormationDraft),
                 rightX, leftY + 608f, rightW, 84f, () => { if (!editable) return; _loadoutLinkedFormationDraft = EquipLoadoutModel.CycleLinkedFormation(snap.Formations, _loadoutLinkedFormationDraft); Render(); }, enabled: editable);
 
             bool busy = _client.BusyEquipLoadout || _client.BusyEquipLoadoutUnlock || _client.BusyEquip || WriteBlocked;
-            Button(_modalLayer, "LoadoutSaveBtn", !editable ? "已锁定 · 只读" : (_client.BusyEquipLoadout ? "保存中…" : "保存当前穿着到此方案"),
+            Button(_modalLayer, "LoadoutSaveBtn", !editable ? UiText.Get(UiTextIds.UI_GAMEPLAY_0652) : (_client.BusyEquipLoadout ? UiText.Get(UiTextIds.UI_GAMEPLAY_0640) : UiText.Get(UiTextIds.UI_GAMEPLAY_0641)),
                 mx + 180f, my + 1218f, 840f, () =>
                 {
                     if (!editable) return;
@@ -653,15 +654,15 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                 }, false, editable && !busy);
             if (!editable)
             {
-                Button(_modalLayer, "LoadoutSwitchBtn", "续期 / 管理席位",
+                Button(_modalLayer, "LoadoutSwitchBtn", UiText.Get(UiTextIds.UI_GAMEPLAY_0642),
                     mx + 1140f, my + 1218f, 840f, () => OpenEquipLoadoutRentModal(snap), true, true);
             }
             else
             {
-                Button(_modalLayer, "LoadoutSwitchBtn", _client.BusyEquipLoadout ? "切换中…" : "一键切换本方案",
+                Button(_modalLayer, "LoadoutSwitchBtn", _client.BusyEquipLoadout ? UiText.Get(UiTextIds.UI_GAMEPLAY_0643) : UiText.Get(UiTextIds.UI_GAMEPLAY_0644),
                     mx + 1140f, my + 1218f, 840f, () => _client.SwitchEquipLoadout(currentScheme.SchemeId, _loadoutApplyLinked), true, !busy);
             }
-            Button(_modalLayer, "LoadoutClose", "关闭", mx + 2180f, my + 1218f, 680f, CloseModal);
+            Button(_modalLayer, "LoadoutClose", UiText.Get(UiTextIds.COMMON_CLOSE), mx + 2180f, my + 1218f, 680f, CloseModal);
         }
 
         /// <summary>
@@ -683,7 +684,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                 var iconImg = QdaoUguiFactory.CreateImage("EquipRentPassIcon", _modalLayer, mx + 96f, my + 52f, 76f, 76f, passIcon, false);
                 iconImg.preserveAspect = true;
             }
-            var titleLbl = Label(_modalLayer, "EquipRentTitle", "流派席位租用管理（装备+战法+加点三合一 · 7套封顶）",
+            var titleLbl = Label(_modalLayer, "EquipRentTitle", UiText.Get(UiTextIds.UI_GAMEPLAY_0653),
                 titleX, my + 48f, mw - 240f, 84f, 50f, false, Jade);
             titleLbl.enableAutoSizing = true;
             titleLbl.fontSizeMin = 32f;
@@ -695,17 +696,17 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             uint unlocked = view.UnlockedSchemes;
 
             string freeDesc = view.FreeSchemes >= 3u
-                ? $"永久免费 {view.FreeSchemes} 套（基础2+满级85赠1）"
-                : $"永久免费 {view.FreeSchemes} 套（达85级再免费+1套）";
+                ? UiText.Format(UiTextIds.UI_GAMEPLAY_0654,view.FreeSchemes)
+                : UiText.Format(UiTextIds.UI_GAMEPLAY_0655,view.FreeSchemes);
             Label(_modalLayer, "EquipRentStatus1",
-                $"{freeDesc}  ·  轻享卡 +{view.LightCardBonusSchemes} 套  ·  已租 {activeRented} 套  ·  共解锁 {unlocked}/7 套",
+                UiText.Format(UiTextIds.UI_GAMEPLAY_0656,freeDesc,view.LightCardBonusSchemes,activeRented,unlocked),
                 mx + 108f, my + 154f, 2784f, 52f, 36f, false, Ink);
             Label(_modalLayer, "EquipRentStatus2",
-                $"当前额外席位租期：{SkillLoadoutRentPlanner.FormatRemaining(view.RemainingRentSeconds)}   |   当前真实灵石余额：{view.DiamondBalance}   |   三合一共享不重复收费",
+                UiText.Format(UiTextIds.UI_GAMEPLAY_0657,SkillLoadoutRentPlanner.FormatRemaining(view.RemainingRentSeconds),view.DiamondBalance),
                 mx + 108f, my + 214f, 2784f, 48f, 32f, false, Muted);
 
             Label(_modalLayer, "EquipRentStep1",
-                $"1. 选择额外租用席位数（单价 {view.RentUnitPriceDiamond} 真实灵石/套/{view.RentPeriodDays}天，租期内可补差价扩容）",
+                UiText.Format(UiTextIds.UI_GAMEPLAY_0658,view.RentUnitPriceDiamond,view.RentPeriodDays),
                 mx + 108f, my + 286f, 2784f, 48f, 34f, false, Jade);
 
             for (uint t = 1u; t <= SkillLoadoutRentPlanner.MaxRentedExtraSlots; ++t)
@@ -716,10 +717,10 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                 bool enabled = !overCap && !underActive && !_loadoutRentBusy;
                 bool selected = !overCap && !underActive && _loadoutRentTargetSlots == t;
                 string sub = overCap
-                    ? "已达7套上限"
+                    ? UiText.Get(UiTextIds.UI_GAMEPLAY_0659)
                     : (underActive
-                        ? "租期不可减"
-                        : $"共 {Math.Min(7u, view.FreeSchemes + view.LightCardBonusSchemes + t)} 套");
+                        ? UiText.Get(UiTextIds.UI_GAMEPLAY_0660)
+                        : UiText.Format(UiTextIds.UI_GAMEPLAY_0661,Math.Min(7u, view.FreeSchemes + view.LightCardBonusSchemes + t)));
                 var optBtn = ChoiceRow(_modalLayer, "EquipRentTarget_" + t, string.Empty,
                     mx + 108f + (t - 1u) * (528f + 36f), my + 346f, 528f, 156f, () =>
                     {
@@ -729,22 +730,22 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                         _loadoutRentError = string.Empty;
                         Render();
                     }, selected: selected, enabled: enabled);
-                var mainLbl = Label(optBtn.transform, "Main", $"+{t} 套", 16f, 18f, 496f, 64f, 42f, false, enabled ? Jade : Muted);
+                var mainLbl = Label(optBtn.transform, "Main", UiText.Format(UiTextIds.UI_GAMEPLAY_0662,t), 16f, 18f, 496f, 64f, 42f, false, enabled ? Jade : Muted);
                 mainLbl.alignment = TextAlignmentOptions.Center;
                 var subLbl = Label(optBtn.transform, "Sub", sub, 16f, 86f, 496f, 50f, 28f, false, enabled ? Ink : Muted);
                 subLbl.alignment = TextAlignmentOptions.Center;
             }
 
             Label(_modalLayer, "EquipRentStep2",
-                $"2. 选择续期时长（统一到期日，剩余最长可叠至 {view.RentMaxRemainingDays} 天，手动作单无自动续费）",
+                UiText.Format(UiTextIds.UI_GAMEPLAY_0663,view.RentMaxRemainingDays),
                 mx + 108f, my + 530f, 2784f, 48f, 34f, false, Jade);
 
             (uint periods, string text)[] periodOptions =
             {
-                (0u, "仅补差价扩容"),
-                (1u, $"+{view.RentPeriodDays} 天"),
-                (3u, $"+{view.RentPeriodDays * 3u} 天"),
-                (6u, $"+{view.RentPeriodDays * 6u} 天"),
+                (0u, UiText.Get(UiTextIds.UI_GAMEPLAY_0664)),
+                (1u, UiText.Format(UiTextIds.UI_GAMEPLAY_0665,view.RentPeriodDays)),
+                (3u, UiText.Format(UiTextIds.UI_GAMEPLAY_0665,view.RentPeriodDays * 3u)),
+                (6u, UiText.Format(UiTextIds.UI_GAMEPLAY_0665,view.RentPeriodDays * 6u)),
             };
             for (int i = 0; i < periodOptions.Length; ++i)
             {
@@ -770,26 +771,26 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             {
                 ulong newRem = quote.NewExpiresAtSec > view.ServerNowSec ? quote.NewExpiresAtSec - view.ServerNowSec : 0UL;
                 Label(quoteBox.transform, "QuoteCost",
-                    $"本次应付：{quote.TotalCost} 真实灵石（补差价 {quote.ProrateCost} + 续期 {quote.RenewCost}，仅扣非绑真实灵石）",
+                    UiText.Format(UiTextIds.UI_GAMEPLAY_0666,quote.TotalCost,quote.ProrateCost,quote.RenewCost),
                     36f, 22f, 2712f, 58f, 38f, false, Jade);
                 Label(quoteBox.transform, "QuoteEffect",
-                    $"生效后总计解锁 {quote.NewUnlockedSchemes}/7 套（装备+战法+加点同步生效）   |   新租期：{SkillLoadoutRentPlanner.FormatRemaining(newRem)}",
+                    UiText.Format(UiTextIds.UI_GAMEPLAY_0667,quote.NewUnlockedSchemes,SkillLoadoutRentPlanner.FormatRemaining(newRem)),
                     36f, 92f, 2712f, 50f, 34f, false, Ink);
             }
             else
             {
-                Label(quoteBox.transform, "QuoteErr", quote.Error ?? "请选择有效的席位与时长组合。",
+                Label(quoteBox.transform, "QuoteErr", quote.Error ?? UiText.Get(UiTextIds.UI_GAMEPLAY_0668),
                     36f, 48f, 2712f, 68f, 36f, false, Danger);
             }
             Label(quoteBox.transform, "QuoteGuarantee",
-                "零战力保障：仅提供更多流派席位，无任何属性/伤害加成；到期只锁不删，已保存配装与防误卖保护永久保留，续期后立即恢复。",
+                UiText.Get(UiTextIds.UI_GAMEPLAY_0669),
                 36f, 166f, 2712f, 104f, 28f, true, Muted);
 
             bool enoughDiamond = quote.Valid && view.DiamondBalance >= quote.TotalCost;
             string inlineMsg = !string.IsNullOrEmpty(_loadoutRentError)
                 ? _loadoutRentError
                 : (quote.Valid && !enoughDiamond
-                    ? $"真实灵石不足（需 {quote.TotalCost}，当前 {view.DiamondBalance}）"
+                    ? UiText.Format(UiTextIds.UI_GAMEPLAY_0670,quote.TotalCost,view.DiamondBalance)
                     : string.Empty);
             if (!string.IsNullOrEmpty(inlineMsg))
             {
@@ -799,7 +800,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             }
 
             Button(_modalLayer, "EquipRentLightCardBtn",
-                view.LightCardActive ? "仙途轻享卡已生效 (+2套)" : "开通仙途轻享卡 (+2套)",
+                view.LightCardActive ? UiText.Get(UiTextIds.UI_GAMEPLAY_0671) : UiText.Get(UiTextIds.UI_GAMEPLAY_0672),
                 mx + 108f, my + 1140f, 780f, () =>
                 {
                     if (AfkPassUiRoot.Instance != null)
@@ -810,12 +811,12 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                     }
                     else
                     {
-                        _loadoutRentError = "请在主城「仙途轻享卡」界面查看轻享卡附赠 2 套共享流派席位。";
+                        _loadoutRentError = UiText.Get(UiTextIds.UI_GAMEPLAY_0673);
                         Render();
                     }
                 }, primary: false, enabled: !_loadoutRentBusy);
 
-            Button(_modalLayer, "EquipRentBackBtn", "返回方案列表",
+            Button(_modalLayer, "EquipRentBackBtn", UiText.Get(UiTextIds.UI_GAMEPLAY_0674),
                 mx + 940f, my + 1140f, 540f, () =>
                 {
                     _modal = Modal.EquipLoadout;
@@ -824,7 +825,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
 
             if (quote.Valid && !enoughDiamond)
             {
-                Button(_modalLayer, "EquipRentMallBtn", "前往官方聚宝斋商城",
+                Button(_modalLayer, "EquipRentMallBtn", UiText.Get(UiTextIds.UI_GAMEPLAY_0675),
                     mx + 1532f, my + 1140f, 1360f, () =>
                     {
                         if (JubaozhaiUiRoot.Instance != null)
@@ -835,7 +836,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                         }
                         else
                         {
-                            _loadoutRentError = "请在主城聚宝斋官方商城获取真实灵石。";
+                            _loadoutRentError = UiText.Get(UiTextIds.UI_GAMEPLAY_0676);
                             Render();
                         }
                     }, primary: true, enabled: !_loadoutRentBusy);
@@ -844,8 +845,8 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             {
                 bool canSubmit = quote.Valid && !_loadoutRentBusy && !WriteBlocked && ResolveSkillLoadouts() != null;
                 string confirmText = _loadoutRentBusy
-                    ? "开通/续期中…"
-                    : (quote.Valid ? $"确认开通/续期（{quote.TotalCost} 真实灵石）" : "请调整席位或时长");
+                    ? UiText.Get(UiTextIds.UI_GAMEPLAY_0677)
+                    : (quote.Valid ? UiText.Format(UiTextIds.UI_GAMEPLAY_0678,quote.TotalCost) : UiText.Get(UiTextIds.UI_GAMEPLAY_0679));
                 Button(_modalLayer, "EquipRentConfirmBtn", confirmText,
                     mx + 1532f, my + 1140f, 1360f, () => SubmitEquipLoadoutRent(quote.TotalCost),
                     primary: true, enabled: canSubmit);
@@ -858,7 +859,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             var skills = ResolveSkillLoadouts();
             if (skills == null)
             {
-                _loadoutRentError = "流派席位服务尚未就绪，请稍后重试。";
+                _loadoutRentError = UiText.Get(UiTextIds.UI_GAMEPLAY_0680);
                 Render();
                 return;
             }
@@ -872,7 +873,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                 if (ok)
                 {
                     _notice = string.IsNullOrWhiteSpace(message)
-                        ? "共享流派席位已生效（装备+战法+加点同步更新）。"
+                        ? UiText.Get(UiTextIds.UI_GAMEPLAY_0681)
                         : message;
                     _loadoutRentError = string.Empty;
                     _loadoutDraftSynced = false;
@@ -882,7 +883,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                 else
                 {
                     _loadoutRentError = string.IsNullOrWhiteSpace(message)
-                        ? "流派席位开通未确认，请刷新查看后重试。"
+                        ? UiText.Get(UiTextIds.UI_GAMEPLAY_0682)
                         : message;
                 }
                 if (IsVisible) Render();
@@ -891,17 +892,17 @@ namespace MmorpgClient.UI.Ugui.Gameplay
 
         private static string FormatLinkedOptionLabel(IReadOnlyList<EquipLoadoutLinkedOption> options, uint selectedId, string kindName)
         {
-            if (selectedId == 0u) return $"不联动{kindName}方案";
+            if (selectedId == 0u) return UiText.Format(UiTextIds.UI_GAMEPLAY_0683,kindName);
             if (options != null)
             {
                 for (int i = 0; i < options.Count; ++i)
                 {
                     var o = options[i];
                     if (o != null && o.SchemeId == selectedId)
-                        return string.IsNullOrWhiteSpace(o.Name) ? $"{kindName}方案 {o.SchemeId}" : o.Name;
+                        return string.IsNullOrWhiteSpace(o.Name) ? UiText.Format(UiTextIds.UI_GAMEPLAY_0684,kindName,o.SchemeId) : o.Name;
                 }
             }
-            return $"{kindName}方案 {selectedId}";
+            return UiText.Format(UiTextIds.UI_GAMEPLAY_0684,kindName,selectedId);
         }
 
         private static uint CycleLinkedScheme(IReadOnlyList<EquipLoadoutLinkedOption> options, uint currentId)

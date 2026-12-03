@@ -6,6 +6,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 using static MmorpgClient.UI.Ugui.Gameplay.GameplayUiArt;
+using MmorpgClient.Localization;
 
 namespace MmorpgClient.UI.Ugui.Gameplay
 {
@@ -30,8 +31,8 @@ namespace MmorpgClient.UI.Ugui.Gameplay
         public QuestHudContent(UnityEngine.Transform mount)
         {
             Root = QdaoUguiFactory.CreateRect("QuestHudContent", mount, 0, 0, 416, 582);
-            _count = Label(Root, "仙途指引", 8, 0, 272, 34, 25);
-            _refresh = Control(Root, "QuestRefresh", "刷新", 314, 0, 94, 34,
+            _count = Label(Root, UiText.Get(UiTextIds.UI_GAMEPLAY_1060), 8, 0, 272, 34, 25);
+            _refresh = Control(Root, "QuestRefresh", UiText.Get(UiTextIds.UI_BATTLE_0456), 314, 0, 94, 34,
                 () => RefreshRequested?.Invoke(), 20);
             var viewport = QdaoUguiFactory.CreateRect("QuestCardsViewport", Root, 4, 40, 408, 430);
             var hit = viewport.gameObject.AddComponent<Image>(); hit.color = Color.clear;
@@ -42,16 +43,16 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             _scroll.horizontal = false; _scroll.vertical = true;
             _scroll.movementType = ScrollRect.MovementType.Clamped;
             _scroll.scrollSensitivity = 48;
-            Control(Root, "QuestScrollUp", "上翻", 8, 476, 80, 32,
+            Control(Root, "QuestScrollUp", UiText.Get(UiTextIds.UI_GAMEPLAY_1061), 8, 476, 80, 32,
                 () => MoveScroll(-240), 18);
-            Control(Root, "QuestScrollDown", "下翻", 94, 476, 80, 32,
+            Control(Root, "QuestScrollDown", UiText.Get(UiTextIds.UI_GAMEPLAY_1062), 94, 476, 80, 32,
                 () => MoveScroll(240), 18);
-            Control(Root, "QuestList", "任务列表", 250, 476, 158, 36,
+            Control(Root, "QuestList", UiText.Get(UiTextIds.UI_GAMEPLAY_1063), 250, 476, 158, 36,
                 () => ListRequested?.Invoke(), 22);
-            var auto = Control(Root, "QuestAutoTrackingUnavailable", "自动追踪 · 未开放", 8, 514, 210, 32, null, 18);
+            var auto = Control(Root, "QuestAutoTrackingUnavailable", UiText.Get(UiTextIds.UI_GAMEPLAY_1064), 8, 514, 210, 32, null, 18);
             auto.interactable = false;
-            Label(Root, "自动选择规则待确认", 230, 514, 178, 32, 17, Muted);
-            _status = Label(Root, "任务尚未同步", 44, 540, 328, 24, 17, Muted);
+            Label(Root, UiText.Get(UiTextIds.UI_GAMEPLAY_1065), 230, 514, 178, 32, 17, Muted);
+            _status = Label(Root, UiText.Get(UiTextIds.UI_GAMEPLAY_1066), 44, 540, 328, 24, 17, Muted);
             RenderCards();
         }
 
@@ -69,9 +70,9 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             _snapshot = snapshot; _loading = loading; _error = error; _busy = busy;
             _refresh.interactable = !loading && !busy;
             _status.text = !string.IsNullOrWhiteSpace(error)
-                ? snapshot == null ? "同步失败，请刷新重试" : "同步失败 · 显示上次记录，请刷新"
-                : loading ? snapshot == null ? "正在同步任务…" : "正在更新任务…"
-                : snapshot == null ? "任务尚未同步" : "点击任务查看详情 · 暂无定位信息";
+                ? snapshot == null ? UiText.Get(UiTextIds.UI_GAMEPLAY_1067) : UiText.Get(UiTextIds.UI_GAMEPLAY_1068)
+                : loading ? snapshot == null ? UiText.Get(UiTextIds.UI_GAMEPLAY_1069) : UiText.Get(UiTextIds.UI_GAMEPLAY_1070)
+                : snapshot == null ? UiText.Get(UiTextIds.UI_GAMEPLAY_1066) : UiText.Get(UiTextIds.UI_GAMEPLAY_1071);
             if (changed) RenderCards();
         }
 
@@ -87,12 +88,12 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                 .ThenByDescending(m => _tracking?.IsTracked(MissionKey(m)) ?? false)
                 .ThenBy(m => m.Scope).ThenBy(m => m.MissionId).ToList() ?? new List<PlayerMissionInfo>();
             _expanded.RemoveWhere(key => !missions.Any(m => MissionKey(m) == key));
-            _count.text = "仙途指引 · " + missions.Count;
+            _count.text = UiText.Get(UiTextIds.UI_GAMEPLAY_1072) + missions.Count;
             float y = 0;
             foreach (var mission in missions) y += CreateCard(mission, y) + 8;
             if (missions.Count == 0)
             {
-                string empty = _snapshot == null ? "等待任务同步" : "暂无进行中的任务\n可在任务列表查看可接任务";
+                string empty = _snapshot == null ? UiText.Get(UiTextIds.UI_GAMEPLAY_1073) : UiText.Get(UiTextIds.UI_GAMEPLAY_1074);
                 var label = Label(_cards, empty, 20, 120, 368, 110, 24, Muted);
                 label.textWrappingMode = TextWrappingModes.Normal;
             }
@@ -127,26 +128,26 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             var goals = mission.Objectives.OrderBy(g => g.ObjectiveIndex).ToList();
             if (mission.Status == (PlayerMissionStatus)4)
             {
-                next += Paragraph(card, string.IsNullOrWhiteSpace(mission.UnavailableReason) ? "任务已失败" : mission.UnavailableReason,
+                next += Paragraph(card, string.IsNullOrWhiteSpace(mission.UnavailableReason) ? UiText.Get(UiTextIds.UI_GAMEPLAY_1075) : mission.UnavailableReason,
                     next, "QuestFailure");
             }
             if (expanded)
             {
                 foreach (var goal in goals) next += Objective(card, mission, goal, next);
-                if (goals.Count == 0) next += Paragraph(card, "暂无目标记录", next, "QuestNoObjectives");
+                if (goals.Count == 0) next += Paragraph(card, UiText.Get(UiTextIds.UI_GAMEPLAY_1013), next, "QuestNoObjectives");
             }
             else if (mission.Status != (PlayerMissionStatus)4)
             {
                 var goal = goals.FirstOrDefault(g => !g.Completed) ?? goals.FirstOrDefault();
                 if (goal != null) next += Objective(card, mission, goal, next);
-                else next += Paragraph(card, mission.Status == (PlayerMissionStatus)3 ? "奖励可领取，请打开详情" : "暂无目标记录", next, "QuestNoObjectives");
+                else next += Paragraph(card, mission.Status == (PlayerMissionStatus)3 ? UiText.Get(UiTextIds.UI_GAMEPLAY_1076) : UiText.Get(UiTextIds.UI_GAMEPLAY_1013), next, "QuestNoObjectives");
             }
             if (goals.Count > 1)
-                next += Paragraph(card, $"目标 {goals.Count} 项 · 已达成 {goals.Count(g => g.Completed)} 项", next, "QuestGoalSummary");
-            var toggle = Control(card, "QuestTrack_" + key, tracked ? "取消追踪" : "追踪", 270, next, 126, 32,
+                next += Paragraph(card, UiText.Format(UiTextIds.UI_GAMEPLAY_1077,goals.Count,goals.Count(g => g.Completed)), next, "QuestGoalSummary");
+            var toggle = Control(card, "QuestTrack_" + key, tracked ? UiText.Get(UiTextIds.UI_GAMEPLAY_1020) : UiText.Get(UiTextIds.UI_GAMEPLAY_1078), 270, next, 126, 32,
                 () => _tracking?.Toggle(mission), 18);
             toggle.interactable = _tracking != null && ((int)mission.Status == 1 || (int)mission.Status == 3);
-            Control(card, "QuestExpand_" + key, expanded ? "收起目标" : "全部目标", 12, next, 126, 32,
+            Control(card, "QuestExpand_" + key, expanded ? UiText.Get(UiTextIds.UI_GAMEPLAY_1079) : UiText.Get(UiTextIds.UI_GAMEPLAY_1080), 12, next, 126, 32,
                 () => { if (!_expanded.Add(key)) _expanded.Remove(key); RenderCards(); }, 18).interactable = goals.Count > 1;
             Control(card, "QuestDetails_" + key, MissionStatus(mission.Status), 146, next, 116, 32,
                 () => DetailsRequested?.Invoke(mission.Scope, mission.MissionId), 18);
@@ -157,9 +158,9 @@ namespace MmorpgClient.UI.Ugui.Gameplay
 
         private static float Objective(UnityEngine.Transform card, PlayerMissionInfo mission, MissionObjectiveInfo goal, float y)
         {
-            string description = string.IsNullOrWhiteSpace(goal.Description) ? "目标 " + ((ulong)goal.ObjectiveIndex + 1) : goal.Description;
-            string count = goal.Target == 0 ? goal.Completed ? "已达成" : "数量待确认" : $"{goal.Progress}/{goal.Target}";
-            return Paragraph(card, (goal.Completed ? "已达成 · " : "") + description + "  " + count, y,
+            string description = string.IsNullOrWhiteSpace(goal.Description) ? UiText.Get(UiTextIds.UI_GAMEPLAY_1081) + ((ulong)goal.ObjectiveIndex + 1) : goal.Description;
+            string count = goal.Target == 0 ? goal.Completed ? UiText.Get(UiTextIds.UI_GAMEPLAY_1004) : UiText.Get(UiTextIds.UI_GAMEPLAY_1012) : $"{goal.Progress}/{goal.Target}";
+            return Paragraph(card, (goal.Completed ? UiText.Get(UiTextIds.UI_GAMEPLAY_1082) : "") + description + "  " + count, y,
                 $"QuestObjective_{mission.Scope}_{mission.MissionId}_{goal.ObjectiveIndex}");
         }
 
@@ -174,7 +175,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
         public static bool IsVisibleMission(PlayerMissionInfo mission)
             => mission != null && ((int)mission.Status == 1 || (int)mission.Status == 3 || (int)mission.Status == 4);
         public static string Category(PlayerMissionInfo mission) => mission.MissionType switch
-        { 1 => "主线", 2 => "活动", _ => mission.MissionType == 0 ? "任务" : "类型 " + mission.MissionType };
+        { 1 => UiText.Get(UiTextIds.UI_GAMEPLAY_1083), 2 => UiText.Get(UiTextIds.UI_GAMEPLAY_0869), _ => mission.MissionType == 0 ? UiText.Get(UiTextIds.UI_GAMEPLAY_0868) : UiText.Get(UiTextIds.UI_GAMEPLAY_1084) + mission.MissionType };
 
         private void MoveScroll(float amount)
         {

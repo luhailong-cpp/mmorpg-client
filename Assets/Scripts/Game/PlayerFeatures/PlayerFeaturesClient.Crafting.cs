@@ -2,13 +2,14 @@ using System;
 using Google.Protobuf;
 using MmorpgClient.Net;
 using MmorpgClient.Net.Generated;
+using MmorpgClient.Localization;
 
 namespace MmorpgClient.Game.PlayerFeatures
 {
     /// <summary>定向打造与固定词条安装共用服务端预览和持久意图；客户端不计算费用、不预扣资产。</summary>
     public sealed partial class PlayerFeaturesClient
     {
-        public const string EquipmentCraftPendingText = "装备打造结果尚未确认，请先恢复原请求";
+        public static string EquipmentCraftPendingText => UiText.Get(UiTextIds.GAME_PLAYERFEATURES_0034);
         private const int CraftAutomaticRecoveryLimit = 3;
         private const long CraftMinSendIntervalMs = 1000;
         private GetEquipmentCraftRulesResponse _craftRules;
@@ -53,7 +54,7 @@ namespace MmorpgClient.Game.PlayerFeatures
                     ++_craftRulesRequest;
                     EquipmentCraftRulesLoading = false;
                     if (HasTip(response.ErrorMessage) || response.RulesFingerprint.Length == 0)
-                    { CraftFailure(HasTip(response.ErrorMessage) ? DescribeEquipTip("读取打造规则失败", response.ErrorMessage) : "打造规则不完整，请刷新"); return; }
+                    { CraftFailure(HasTip(response.ErrorMessage) ? DescribeEquipTip(UiText.Get(UiTextIds.GAME_PLAYERFEATURES_0035), response.ErrorMessage) : UiText.Get(UiTextIds.GAME_PLAYERFEATURES_0036)); return; }
                     _craftRules = response.Clone();
                     OnChanged?.Invoke();
                 },
@@ -62,7 +63,7 @@ namespace MmorpgClient.Game.PlayerFeatures
                     if (!IsCurrent(epoch, playerId) || generation != _craftRulesRequest) return;
                     ++_craftRulesRequest;
                     EquipmentCraftRulesLoading = false;
-                    CraftFailure("打造规则暂未同步，请刷新");
+                    CraftFailure(UiText.Get(UiTextIds.GAME_PLAYERFEATURES_0037));
                 });
         }
 
@@ -114,7 +115,7 @@ namespace MmorpgClient.Game.PlayerFeatures
             int generation = ++_craftPreviewRequest;
             _craftPreview = null;
             EquipmentCraftPreviewLoading = false;
-            if (!ValidCraftChoice(choice)) { CraftFailure("请选择有效的装备或词条位置"); return; }
+            if (!ValidCraftChoice(choice)) { CraftFailure(UiText.Get(UiTextIds.GAME_PLAYERFEATURES_0038)); return; }
             int epoch = _epoch;
             var selected = choice.Clone();
             EquipmentCraftPreviewLoading = true;
@@ -129,9 +130,9 @@ namespace MmorpgClient.Game.PlayerFeatures
                     ++_craftPreviewRequest;
                     EquipmentCraftPreviewLoading = false;
                     var preview = response.Preview;
-                    if (HasTip(response.ErrorMessage)) { CraftFailure(DescribeEquipTip("打造预览失败", response.ErrorMessage)); return; }
+                    if (HasTip(response.ErrorMessage)) { CraftFailure(DescribeEquipTip(UiText.Get(UiTextIds.GAME_PLAYERFEATURES_0039), response.ErrorMessage)); return; }
                     if (preview?.Choice == null || !preview.Choice.Equals(selected) || preview.RulesFingerprint.Length == 0)
-                    { CraftFailure("打造预览身份不符，请重新选择"); return; }
+                    { CraftFailure(UiText.Get(UiTextIds.GAME_PLAYERFEATURES_0040)); return; }
                     _craftPreview = preview.Clone();
                     OnChanged?.Invoke();
                 },
@@ -140,7 +141,7 @@ namespace MmorpgClient.Game.PlayerFeatures
                     if (!IsCurrent(epoch, playerId) || generation != _craftPreviewRequest) return;
                     ++_craftPreviewRequest;
                     EquipmentCraftPreviewLoading = false;
-                    CraftFailure("打造预览暂未同步，请重试");
+                    CraftFailure(UiText.Get(UiTextIds.GAME_PLAYERFEATURES_0041));
                 });
         }
 
@@ -152,13 +153,13 @@ namespace MmorpgClient.Game.PlayerFeatures
             if (HasPendingMaterialReward) { CraftFailure(MaterialRewardPendingText); return; }
             RestoreActivityReward(playerId);
             if (CraftOtherWriteBusy || HasPendingActivityReward)
-            { CraftFailure("其他资产操作正在处理中，请稍候"); return; }
+            { CraftFailure(UiText.Get(UiTextIds.GAME_PLAYERFEATURES_0014)); return; }
             if (preview == null || _craftPreview == null || !_craftPreview.Equals(preview)
                 || !preview.Available || preview.Result == null
                 || (preview.Material == null && preview.Choice?.Operation != EquipmentCraftChoice.Types.Operation.UpgradeTier))
-            { CraftFailure("当前预览不可提交，请重新预览"); return; }
-            if (!CanSendCraft()) { CraftFailure("打造操作太快，请稍候重试"); return; }
-            if (EquipmentCraftRecovery == null) { CraftFailure("打造恢复存储未就绪，暂不能提交"); return; }
+            { CraftFailure(UiText.Get(UiTextIds.GAME_PLAYERFEATURES_0042)); return; }
+            if (!CanSendCraft()) { CraftFailure(UiText.Get(UiTextIds.GAME_PLAYERFEATURES_0043)); return; }
+            if (EquipmentCraftRecovery == null) { CraftFailure(UiText.Get(UiTextIds.GAME_PLAYERFEATURES_0044)); return; }
             if (!ClientRequestKeys.TryCreate(out ulong key)) { CraftFailure(ClientRequestKeys.UnavailableText); return; }
             var request = new CommitEquipmentCraftRequest
             {
@@ -171,7 +172,7 @@ namespace MmorpgClient.Game.PlayerFeatures
             {
                 _craftRecoveryPlayer = 0;
                 RestoreEquipmentCraft(playerId);
-                CraftFailure("无法保存打造恢复记录，本次尚未提交；请保留并恢复原记录");
+                CraftFailure(UiText.Get(UiTextIds.GAME_PLAYERFEATURES_0045));
                 return;
             }
             _pendingCraft = request;
@@ -218,7 +219,7 @@ namespace MmorpgClient.Game.PlayerFeatures
             catch (Exception)
             {
                 _craftRecoveryBlocked = true;
-                EquipmentCraftError = "打造恢复记录损坏或无法读取，请保留记录并联系支持";
+                EquipmentCraftError = UiText.Get(UiTextIds.GAME_PLAYERFEATURES_0046);
             }
         }
 
@@ -245,7 +246,7 @@ namespace MmorpgClient.Game.PlayerFeatures
                     ++_craftWriteRequest;
                     BusyEquipmentCraft = false;
                     if (response.ClientRequestId != request.ClientRequestId)
-                    { DeferCraftRecovery("打造回执身份不符，原请求已保留"); return; }
+                    { DeferCraftRecovery(UiText.Get(UiTextIds.GAME_PLAYERFEATURES_0047)); return; }
                     ++_craftRulesRequest;
                     _craftRules = null;
                     EquipmentCraftRulesLoading = false;
@@ -260,7 +261,7 @@ namespace MmorpgClient.Game.PlayerFeatures
                     if (rejected)
                     {
                         if (!ClearCraftRecord(playerId, record)) return;
-                        CraftFailure(HasTip(response.ErrorMessage) ? DescribeEquipTip("打造被拒绝", response.ErrorMessage) : "打造被拒绝，请重新预览");
+                        CraftFailure(HasTip(response.ErrorMessage) ? DescribeEquipTip(UiText.Get(UiTextIds.GAME_PLAYERFEATURES_0048), response.ErrorMessage) : UiText.Get(UiTextIds.GAME_PLAYERFEATURES_0049));
                         SendDeferredReads(epoch, playerId);
                         return;
                     }
@@ -284,22 +285,22 @@ namespace MmorpgClient.Game.PlayerFeatures
                             return;
                         }
                     }
-                    DeferCraftRecovery(applied ? "打造已受理，正在确认持久化；原请求已保留"
-                        : "打造结果尚未确认；原请求已保留，请恢复原请求");
+                    DeferCraftRecovery(applied ? UiText.Get(UiTextIds.GAME_PLAYERFEATURES_0050)
+                        : UiText.Get(UiTextIds.GAME_PLAYERFEATURES_0051));
                 },
                 error =>
                 {
                     if (!IsCurrent(epoch, playerId) || generation != _craftWriteRequest) return;
                     ++_craftWriteRequest;
                     BusyEquipmentCraft = false;
-                    DeferCraftRecovery("网络异常，打造结果尚未确认；原请求已保留");
+                    DeferCraftRecovery(UiText.Get(UiTextIds.GAME_PLAYERFEATURES_0052));
                 });
         }
 
         private bool ClearCraftRecord(ulong playerId, string record)
         {
             try { EquipmentCraftRecovery.Clear(playerId, record); }
-            catch (Exception) { DeferCraftRecovery("打造回执已收到，本机恢复记录尚未清理，请恢复原请求"); return false; }
+            catch (Exception) { DeferCraftRecovery(UiText.Get(UiTextIds.GAME_PLAYERFEATURES_0053)); return false; }
             _pendingCraft = null;
             _pendingCraftRecord = null;
             _craftRecoveryAtMs = 0;

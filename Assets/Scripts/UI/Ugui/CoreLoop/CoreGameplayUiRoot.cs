@@ -14,6 +14,7 @@ using MmorpgClient.World.Tianyong;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+using MmorpgClient.Localization;
 #if ENABLE_INPUT_SYSTEM
 using UnityEngine.InputSystem;
 #endif
@@ -215,7 +216,7 @@ namespace MmorpgClient.UI.Ugui.CoreLoop
             CoreLoopUiArt.Image("MarketPreviewPlate", _marketPreviewBanner, 430f, 24f,
                 1700f, 56f, null, new Color(0.94f, 0.91f, 0.81f, 0.95f));
             CoreLoopUiArt.Text("MarketPreviewText", _marketPreviewBanner, 455f, 28f,
-                1650f, 46f, "万象阁 · 可交易材料玩家间流通，不扣减永久 660 免费额度",
+                1650f, 46f, UiText.Get(UiTextIds.UI_CORELOOP_0056),
                 25f, CoreLoopUiArt.DeepJade, true, false, TextAlignmentOptions.Center);
             _marketPreviewBanner.gameObject.SetActive(false);
             ApplySafeArea();
@@ -224,7 +225,7 @@ namespace MmorpgClient.UI.Ugui.CoreLoop
         private void BuildPersistentHudWidgets()
         {
             // 1. 右侧「五行玩法」常驻入口（由 WorldHudNavigation 统一换装同源 V3 横卡与图标）
-            _coreHubEntry = GameplayUiArt.Button(_hudDesign, "五行玩法", 0f, 0f, 264f, 74f,
+            _coreHubEntry = GameplayUiArt.Button(_hudDesign, UiText.Get(UiTextIds.UI_CORELOOP_0057), 0f, 0f, 264f, 74f,
                 OpenCoreHubModal, true, false, fontSize: 28f);
             _coreHubEntry.name = "CoreHubEntry";
             WorldHudNavigation.Register(WorldHudEntry.CoreHub, (RectTransform)_coreHubEntry.transform,
@@ -244,7 +245,7 @@ namespace MmorpgClient.UI.Ugui.CoreLoop
             taijiIcon.preserveAspect = true;
 
             _expLabel = CoreLoopUiArt.Text("ExpLevelText", _expStripRoot, 64f, 8f, 240f, 25f,
-                "Lv.1 · 经验 0/100", 18f, CoreLoopUiArt.DeepJade, true, false, TextAlignmentOptions.MidlineLeft);
+                UiText.Get(UiTextIds.UI_CORELOOP_0058), 18f, CoreLoopUiArt.DeepJade, true, false, TextAlignmentOptions.MidlineLeft);
             _expLabel.enableAutoSizing = true;
             _expLabel.fontSizeMin = 13f;
             _expLabel.fontSizeMax = 18f;
@@ -267,7 +268,7 @@ namespace MmorpgClient.UI.Ugui.CoreLoop
             allocArt.color = jadePill != null ? Color.white : CoreLoopUiArt.Jade;
             _expAllocButton.onClick.AddListener(OpenAttributeAllocation);
             _expAllocLabel = CoreLoopUiArt.Text("ExpAllocLabel", _expAllocButton.transform, 8f, 0f, 94f, 40f,
-                "加点", 16f, CoreLoopUiArt.Ivory, true, false, TextAlignmentOptions.Center);
+                UiText.Get(UiTextIds.UI_ATTRIBUTE_0110), 16f, CoreLoopUiArt.Ivory, true, false, TextAlignmentOptions.Center);
             _expAllocLabel.enableAutoSizing = true;
             _expAllocLabel.fontSizeMin = 13f;
             _expAllocLabel.fontSizeMax = 16f;
@@ -288,7 +289,7 @@ namespace MmorpgClient.UI.Ugui.CoreLoop
             crystal.preserveAspect = true;
 
             _progressPillLabel = CoreLoopUiArt.Text("ProgressSummaryText", _progressPillRoot, 0f, 0f, 356f, 40f,
-                "探索材料同步中 · 赛季锐印同步中", 18f, CoreLoopUiArt.DeepJade, true, false, TextAlignmentOptions.MidlineLeft);
+                UiText.Get(UiTextIds.UI_CORELOOP_0059), 18f, CoreLoopUiArt.DeepJade, true, false, TextAlignmentOptions.MidlineLeft);
             _progressPillLabel.rectTransform.anchorMin = new Vector2(0f, 0f);
             _progressPillLabel.rectTransform.anchorMax = new Vector2(1f, 1f);
             _progressPillLabel.rectTransform.pivot = new Vector2(0.5f, 0.5f);
@@ -308,7 +309,7 @@ namespace MmorpgClient.UI.Ugui.CoreLoop
             overviewArt.color = jadePill != null ? Color.white : CoreLoopUiArt.Jade;
             overviewBtn.onClick.AddListener(OpenCoreHubModal);
             var overviewLbl = CoreLoopUiArt.Text("ProgressOverviewLabel", overviewBtn.transform, 6f, 0f, 80f, 40f,
-                "总览", 18f, CoreLoopUiArt.Ivory, true, false, TextAlignmentOptions.Center);
+                UiText.Get(UiTextIds.UI_CORELOOP_0060), 18f, CoreLoopUiArt.Ivory, true, false, TextAlignmentOptions.Center);
             overviewLbl.enableAutoSizing = true;
             overviewLbl.fontSizeMin = 14f;
             overviewLbl.fontSizeMax = 18f;
@@ -634,7 +635,7 @@ namespace MmorpgClient.UI.Ugui.CoreLoop
                     {
                         _expAllocButton.gameObject.SetActive(hasPoints);
                         if (hasPoints && _expAllocLabel != null)
-                            _expAllocLabel.text = $"加点 +{expSnap.UnallocatedPoints}";
+                            _expAllocLabel.text = UiText.Format(UiTextIds.UI_CORELOOP_0061,expSnap.UnallocatedPoints);
                     }
                 }
             }
@@ -653,8 +654,8 @@ namespace MmorpgClient.UI.Ugui.CoreLoop
 
             if (_progressPillLabel != null)
             {
-                string matPart = materialReady ? $"材料 {view.MaterialProgressValue}" : "材料 同步中";
-                string sealPart = seasonReady ? view.SeasonAndJournalValue : "锐印 同步中";
+                string matPart = materialReady ? UiText.Format(UiTextIds.UI_CORELOOP_0062,view.MaterialProgressValue) : UiText.Get(UiTextIds.UI_CORELOOP_0063);
+                string sealPart = seasonReady ? view.SeasonAndJournalValue : UiText.Get(UiTextIds.UI_CORELOOP_0064);
                 _progressPillLabel.text = $"{matPart} · {sealPart}";
             }
             WorldHudNavigation.SetEntryNotice(WorldHudEntry.CoreHub, view.ClaimableMaterialUnits > 0 || hasPoints);
@@ -766,7 +767,7 @@ namespace MmorpgClient.UI.Ugui.CoreLoop
         {
             _spendPreview = QdaoUguiFactory.CreateRect("CoreSpendPreview", _windowDesign,
                 0f, 0f, 2560f, 1080f);
-            CoreLoopUiArt.Frame(_spendPreview, "首测预览", CloseCurrent);
+            CoreLoopUiArt.Frame(_spendPreview, UiText.Get(UiTextIds.GAME_APPEARANCE_0194), CloseCurrent);
             CoreLoopUiArt.Card(_spendPreview, "PreviewCard", 430f, 330f, 1700f, 420f);
             _spendPreviewTitle = CoreLoopUiArt.Text("PreviewTitle", _spendPreview,
                 510f, 385f, 1540f, 80f, string.Empty, 42f, CoreLoopUiArt.DeepJade, true,
@@ -775,7 +776,7 @@ namespace MmorpgClient.UI.Ugui.CoreLoop
                 550f, 495f, 1460f, 150f, string.Empty, 31f, CoreLoopUiArt.Ink,
                 false, true, TextAlignmentOptions.Center);
             CoreLoopUiArt.Badge(_spendPreview, "PreviewBadge", 1040f, 670f, 480f,
-                "首测预览 · 未开直充", CoreLoopUiArt.Warning);
+                UiText.Get(UiTextIds.GAME_CORELOOP_0255), CoreLoopUiArt.Warning);
             _spendPreview.gameObject.SetActive(false);
         }
 
@@ -788,16 +789,16 @@ namespace MmorpgClient.UI.Ugui.CoreLoop
             switch (slotKey)
             {
                 case "wardrobe":
-                    _spendPreviewTitle.text = "衣橱外观";
-                    _spendPreviewBody.text = "道家 Q 版外观与搭配预览。首测暂不开放直充购买。";
+                    _spendPreviewTitle.text = UiText.Get(UiTextIds.UI_CORELOOP_0065);
+                    _spendPreviewBody.text = UiText.Get(UiTextIds.UI_CORELOOP_0066);
                     break;
                 case "convenience_loadouts":
-                    _spendPreviewTitle.text = "省心便利";
-                    _spendPreviewBody.text = "离线托管便利与装备/战法/加点 7 套三合一共享流派席位（2 套永久免费 + 85 级赠 1 套 + 轻享卡 +2 套 + 按套租用，到期只锁不删、零战力加成）。";
+                    _spendPreviewTitle.text = UiText.Get(UiTextIds.UI_CORELOOP_0067);
+                    _spendPreviewBody.text = UiText.Get(UiTextIds.UI_CORELOOP_0068);
                     break;
                 case "material_market":
-                    _spendPreviewTitle.text = "材料市集";
-                    _spendPreviewBody.text = "可交易打造材料与百炼石供玩家间流通；绑定材料仅供自用。流通不扣永久 660 免费额度；首测没有直充入口。";
+                    _spendPreviewTitle.text = UiText.Get(UiTextIds.UI_CORELOOP_0069);
+                    _spendPreviewBody.text = UiText.Get(UiTextIds.UI_CORELOOP_0070);
                     break;
                 default: return;
             }

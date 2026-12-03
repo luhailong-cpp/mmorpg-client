@@ -2,6 +2,7 @@ using System;
 using System.Globalization;
 using MmorpgClient.Game.Battle;
 using MmorpgClient.Net;
+using MmorpgClient.Localization;
 
 namespace MmorpgClient.Game.SpiritShop
 {
@@ -21,11 +22,11 @@ namespace MmorpgClient.Game.SpiritShop
         public const float MinBuyIntervalSeconds = 0.5f;
         public const float RateLimitBackoffSeconds = 1.5f;
 
-        public const string UnsupportedMessage = "当前服务器尚未开放灵石百宝阁。";
-        public const string InfoPendingMessage = "正在刷新百宝阁货架…";
-        public const string BuyPendingMessage = "正在购买…";
+        public static string UnsupportedMessage => UiText.Get(UiTextIds.GAME_SPIRITSHOP_0001);
+        public static string InfoPendingMessage => UiText.Get(UiTextIds.GAME_SPIRITSHOP_0002);
+        public static string BuyPendingMessage => UiText.Get(UiTextIds.GAME_MYSTERYMERCHANT_0003);
         public const string TooFastMessage = "操作太快了，请稍候再试。";
-        public const string RecoveryMessage = "网络异常，购买结果未知。请重新连接或重登后查看背包与限购额度。";
+        public static string RecoveryMessage => UiText.Get(UiTextIds.GAME_SPIRITSHOP_0003);
 
         private const string ServerTipPrefix = "server tip=";
 
@@ -257,7 +258,7 @@ namespace MmorpgClient.Game.SpiritShop
                         uint tipId = ParseEnvelopeTip(error);
                         if (!resent && string.Equals(error, RpcGuard.CircuitOpenError, StringComparison.Ordinal))
                         {
-                            SetStatus("灵石百宝阁服务暂时繁忙，请稍后重试。", true);
+                            SetStatus(UiText.Get(UiTextIds.GAME_SPIRITSHOP_0004), true);
                         }
                         else if (!resent && tipId != 0 && tipId != (uint)common_error.KServiceUnavailable)
                         {
@@ -345,11 +346,11 @@ namespace MmorpgClient.Game.SpiritShop
                     }
                     else if (string.Equals(error, RpcGuard.CircuitOpenError, StringComparison.Ordinal))
                     {
-                        SetStatus("灵石百宝阁服务暂时繁忙，请稍后重试。", true);
+                        SetStatus(UiText.Get(UiTextIds.GAME_SPIRITSHOP_0004), true);
                     }
                     else
                     {
-                        SetStatus("百宝阁货架读取失败，请稍后重试。", true);
+                        SetStatus(UiText.Get(UiTextIds.GAME_SPIRITSHOP_0005), true);
                     }
                     Changed?.Invoke();
                 });

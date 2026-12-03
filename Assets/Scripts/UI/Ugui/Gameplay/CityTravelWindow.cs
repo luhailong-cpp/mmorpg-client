@@ -7,6 +7,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 using static MmorpgClient.UI.Ugui.Gameplay.GameplayUiArt;
+using MmorpgClient.Localization;
 
 namespace MmorpgClient.UI.Ugui.Gameplay
 {
@@ -93,16 +94,16 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             travelEntry.onClick.AddListener(()=>OpenOptions());
             var trials=QdaoUguiFactory.CreateHitButton("WorldMapTrials",frame,1895,960,305,80);
             var realms=QdaoUguiFactory.CreateHitButton("WorldMapSecretRealms",frame,2218,960,304,80);
-            trials.onClick.AddListener(()=>OpenOptions("修行试炼尚未开放，可先选择游历目的地。"));
-            realms.onClick.AddListener(()=>OpenOptions("云外秘境尚未开放，可先选择游历目的地。"));
+            trials.onClick.AddListener(()=>OpenOptions(UiText.Get(UiTextIds.UI_GAMEPLAY_0287)));
+            realms.onClick.AddListener(()=>OpenOptions(UiText.Get(UiTextIds.UI_GAMEPLAY_0288)));
             BuildWorldMapOverlay(frame);
 
             _travelPanel = QdaoUguiFactory.CreateRect("WorldTravelOptions", frame, 478, 710, 1400, 330);
             WorldMapImage("TravelOptionsPaper", _travelPanel, 0, 0, 1400, 330,
                 "world_map_paper_panel").raycastTarget = true;
-            _onlineTab = WorldMapButton("WorldMapTravelTab", "游历", _travelPanel, 32, 12, 190, 54,
+            _onlineTab = WorldMapButton("WorldMapTravelTab", UiText.Get(UiTextIds.UI_GAMEPLAY_0289), _travelPanel, 32, 12, 190, 54,
                 "drawer_tab_active", Cream, 29, () => { });
-            var dismiss = FidelityButton(_travelPanel, "收起", 1215, 14, 154, 50,
+            var dismiss = FidelityButton(_travelPanel, UiText.Get(UiTextIds.UI_BATTLE_0139), 1215, 14, 154, 50,
                 () => _travelPanel.gameObject.SetActive(false), 24);
             dismiss.name = "CloseCityTravelOptions";
             _destinationList = QdaoUguiFactory.CreateRect("Destinations", _travelPanel, 446, 72, DestinationStripWidth, 58);
@@ -128,15 +129,15 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             _description=Text(_travelPanel,"",446,181,922,30,23,Ink);_description.name="SelectedDestinationDescription";_description.overflowMode=TextOverflowModes.Ellipsis;
             _appearanceHint=Text(_travelPanel,"",446,216,922,28,21,Muted);_appearanceHint.name="DestinationAppearanceHint";
             _status=Text(_travelPanel,"",446,302,922,24,21,Ink);_status.name="CityTravelStatus";
-            _day=FidelityButton(_travelPanel,"日景",446,251,94,46,()=>SelectFestival(false),25);_day.name="DayAppearance";
-            _festivalButton=FidelityButton(_travelPanel,"节庆",548,251,94,46,()=>SelectFestival(true),25);_festivalButton.name="FestivalAppearance";
+            _day=FidelityButton(_travelPanel,UiText.Get(UiTextIds.UI_GAMEPLAY_0290),446,251,94,46,()=>SelectFestival(false),25);_day.name="DayAppearance";
+            _festivalButton=FidelityButton(_travelPanel,UiText.Get(UiTextIds.UI_GAMEPLAY_0291),548,251,94,46,()=>SelectFestival(true),25);_festivalButton.name="FestivalAppearance";
             _festivalLabel=_festivalButton.GetComponentInChildren<TMP_Text>();
             _appearanceButtons.Add(_day);_appearanceButtons.Add(_festivalButton);
-            _appearanceButtons.Add(FidelityButton(_travelPanel,"元宵",650,251,94,46,()=>SelectAppearance("lantern"),25));
-            _appearanceButtons.Add(FidelityButton(_travelPanel,"中秋",752,251,94,46,()=>SelectAppearance("mid-autumn"),25));
-            _zoneButton=FidelityButton(_travelPanel,"本区",854,251,150,46,CycleZone,25);_zoneButton.name="TravelZoneCycle";
+            _appearanceButtons.Add(FidelityButton(_travelPanel,UiText.Get(UiTextIds.UI_GAMEPLAY_0292),650,251,94,46,()=>SelectAppearance("lantern"),25));
+            _appearanceButtons.Add(FidelityButton(_travelPanel,UiText.Get(UiTextIds.UI_GAMEPLAY_0293),752,251,94,46,()=>SelectAppearance("mid-autumn"),25));
+            _zoneButton=FidelityButton(_travelPanel,UiText.Get(UiTextIds.UI_GAMEPLAY_0294),854,251,150,46,CycleZone,25);_zoneButton.name="TravelZoneCycle";
             _zoneLabel=_zoneButton.GetComponentInChildren<TMP_Text>();_zoneLabel.overflowMode=TextOverflowModes.Ellipsis;_zoneButton.gameObject.SetActive(false);
-            _travel=WorldMapButton("TravelToSelectedCity", "前往", _travelPanel, 1018, 247, 350, 54,
+            _travel=WorldMapButton("TravelToSelectedCity", UiText.Get(UiTextIds.UI_GAMEPLAY_0295), _travelPanel, 1018, 247, 350, 54,
                 "drawer_tab_active", Cream, 27, () =>
             {
                 if(_selected==null||!_selected.Available||!_travel.interactable)return;var zone=SelectedZone;
@@ -248,7 +249,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             _busy = busy;
             _status.text = status ?? "";
             var current = FindDestination(_destinations, currentScene);
-            _current.text = current != null ? ResolveWorldMapName(currentScene) : "其他地图";
+            _current.text = current != null ? ResolveWorldMapName(currentScene) : UiText.Get(UiTextIds.UI_GAMEPLAY_0296);
             if(busy || !string.IsNullOrEmpty(status))_travelPanel.gameObject.SetActive(true);
             Refresh();
         }
@@ -286,7 +287,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             }
             if (_selected == null)
             {
-                _name.text = "暂无开放地图";
+                _name.text = UiText.Get(UiTextIds.UI_GAMEPLAY_0297);
                 _description.text = "";
                 _appearanceHint.text = "";
                 _preview.texture = null;
@@ -294,7 +295,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                 foreach (var button in _appearanceButtons) button.gameObject.SetActive(false);
                 _zoneButton.gameObject.SetActive(false);
                 _travel.interactable = false;
-                _travelLabel.text = "暂未开放";
+                _travelLabel.text = UiText.Get(UiTextIds.UI_GAMEPLAY_0298);
                 return;
             }
 
@@ -321,26 +322,26 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                 _appearanceButtons[i].interactable=!_busy;
                 SetTab(_appearanceButtons[i],_appearance==AppearanceIds[i]);
             }
-            _festivalLabel.text = _selected.FestivalName ?? "春节";
+            _festivalLabel.text = _selected.FestivalName ?? UiText.Get(UiTextIds.UI_GAMEPLAY_0299);
             bool sameScene = _selected.SceneConfigId == _currentScene;
             // 跨区时“同一张地图”不再等于“原地换景”：别的区服的同名地图是另一处地方，必须能前往。
             var zone = SelectedZone;
             bool crossZone = zone != null;
-            _zoneLabel.text = crossZone ? zone.Name : "本区";
+            _zoneLabel.text = crossZone ? zone.Name : UiText.Get(UiTextIds.UI_GAMEPLAY_0294);
             SetTab(_zoneButton, crossZone);
             _zoneButton.interactable = !_busy && _selected.OnlineAvailable;
             _zoneButton.gameObject.SetActive(_selected.OnlineAvailable && _zones != null && _zones.Count > 0);
             string overviewHint = _selected.OnlineAvailable && !crossZone
                 ? WorldMapOverviewModels.FormatDestinationHint(_overview, _selected.SceneConfigId) : "";
             string baseHint = crossZone
-                ? "将前往其他区服，途中会重新连接，请稍候片刻。"
+                ? UiText.Get(UiTextIds.UI_GAMEPLAY_0300)
                 : _selected.HasFestival
-                    ? sameScene ? "更换此地景色，继续在原处游历。" : "选好景色，启程前往这片山海。"
-                    : "沿着石路自在游历。";
+                    ? sameScene ? UiText.Get(UiTextIds.UI_GAMEPLAY_0301) : UiText.Get(UiTextIds.UI_GAMEPLAY_0302)
+                    : UiText.Get(UiTextIds.UI_GAMEPLAY_0303);
             _appearanceHint.text = string.IsNullOrEmpty(overviewHint) ? baseHint : overviewHint;
-            _travelLabel.text = _busy ? "正在传送…"
-                : crossZone ? "前往" + zone.Name + " · " + selectedName
-                : sameScene ? (_selected.HasFestival ? "应用景色" : "已在此地") : "前往" + selectedName;
+            _travelLabel.text = _busy ? UiText.Get(UiTextIds.GAME_GAMECLIENT_0052)
+                : crossZone ? UiText.Get(UiTextIds.UI_GAMEPLAY_0295) + zone.Name + " · " + selectedName
+                : sameScene ? (_selected.HasFestival ? UiText.Get(UiTextIds.UI_GAMEPLAY_0304) : UiText.Get(UiTextIds.UI_GAMEPLAY_0305)) : UiText.Get(UiTextIds.UI_GAMEPLAY_0295) + selectedName;
             _travel.interactable = !_busy && _selected.Available && _selected.OnlineAvailable &&
                 (crossZone || !sameScene || !string.IsNullOrEmpty(_selected.TexturePath(_currentAppearance)) && _appearance != _currentAppearance);
         }

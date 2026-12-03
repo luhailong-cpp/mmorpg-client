@@ -7,6 +7,7 @@ using MmorpgClient.Game.PlayerFeatures;
 using MmorpgClient.Net;
 using MmorpgClient.Net.Generated;
 using TradePb = Trade;
+using MmorpgClient.Localization;
 
 namespace MmorpgClient.Game.Skills
 {
@@ -19,11 +20,11 @@ namespace MmorpgClient.Game.Skills
     {
         public static SkillCraftClient Instance { get; private set; }
 
-        public const string NotInGameMessage = "尚未进入游戏，典籍制书信息未同步";
-        public const string LoadingMessage = "正在同步典籍制书信息…";
-        public const string DisconnectedMessage = "连接已断开，典籍制书信息已过期，重连后请刷新";
-        public const string PendingWriteText = "上次制书/书架操作结果尚未确认，请先重试原请求";
-        public const string BattleBlockedText = "战斗中或观战中不可进行制书、研习、拆页或修改摊位。";
+        public static string NotInGameMessage => UiText.Get(UiTextIds.GAME_SKILLS_0091);
+        public static string LoadingMessage => UiText.Get(UiTextIds.GAME_SKILLS_0092);
+        public static string DisconnectedMessage => UiText.Get(UiTextIds.GAME_SKILLS_0093);
+        public static string PendingWriteText => UiText.Get(UiTextIds.GAME_SKILLS_0094);
+        public static string BattleBlockedText => UiText.Get(UiTextIds.GAME_SKILLS_0095);
         private const int MaxAutoRecoveryAttempts = 3;
         private const long MinWriteIntervalMs = 800;
         private const uint WantedListPageSize = 50;          // trade 一页上限 50
@@ -73,17 +74,17 @@ namespace MmorpgClient.Game.Skills
             };
             public string Label => Kind switch
             {
-                PendingKind.Craft => "拓印制书",
-                PendingKind.Learn => "研习技能书",
-                PendingKind.Dismantle => "拆解技能书",
-                PendingKind.Seal => "技能书封卷入包",
-                PendingKind.Unseal => "封卷道籍开卷",
-                PendingKind.ClaimMilestone => "领取卷宗里程碑",
-                PendingKind.BatchDismantle => "批量拆解技能书",
-                PendingKind.PostWanted => "发布求书悬赏",
-                PendingKind.CancelWanted => "撤销求书悬赏",
-                PendingKind.FulfillWanted => "揭榜交书",
-                _ => "制书操作",
+                PendingKind.Craft => UiText.Get(UiTextIds.GAME_SKILLS_0096),
+                PendingKind.Learn => UiText.Get(UiTextIds.GAME_SKILLS_0097),
+                PendingKind.Dismantle => UiText.Get(UiTextIds.GAME_SKILLS_0098),
+                PendingKind.Seal => UiText.Get(UiTextIds.GAME_SKILLS_0099),
+                PendingKind.Unseal => UiText.Get(UiTextIds.GAME_SKILLS_0100),
+                PendingKind.ClaimMilestone => UiText.Get(UiTextIds.GAME_SKILLS_0101),
+                PendingKind.BatchDismantle => UiText.Get(UiTextIds.GAME_SKILLS_0102),
+                PendingKind.PostWanted => UiText.Get(UiTextIds.GAME_SKILLS_0103),
+                PendingKind.CancelWanted => UiText.Get(UiTextIds.GAME_SKILLS_0104),
+                PendingKind.FulfillWanted => UiText.Get(UiTextIds.GAME_SKILLS_0105),
+                _ => UiText.Get(UiTextIds.GAME_SKILLS_0106),
             };
         }
 
@@ -236,22 +237,22 @@ namespace MmorpgClient.Game.Skills
                     _activeRead = 0;
                     if (!status.IsOk)
                     {
-                        Fail("同步典籍制书信息失败：" + DescribeFailure(status));
+                        Fail(UiText.Get(UiTextIds.GAME_SKILLS_0107) + DescribeFailure(status));
                         return;
                     }
                     if (response == null)
                     {
-                        Fail("服务器未返回典籍制书状态，请刷新");
+                        Fail(UiText.Get(UiTextIds.GAME_SKILLS_0108));
                         return;
                     }
                     if (HasTip(response.ErrorMessage))
                     {
-                        Fail(SkillBookMapper.DescribeTip("同步典籍制书信息失败", response.ErrorMessage));
+                        Fail(SkillBookMapper.DescribeTip(UiText.Get(UiTextIds.GAME_SKILLS_0109), response.ErrorMessage));
                         return;
                     }
                     if (response.State == null)
                     {
-                        Fail("服务器未返回有效的典籍制书快照，请刷新");
+                        Fail(UiText.Get(UiTextIds.GAME_SKILLS_0110));
                         return;
                     }
                     _state = response.State.Clone();
@@ -279,17 +280,17 @@ namespace MmorpgClient.Game.Skills
                     _activeStallRead = 0;
                     if (!status.IsOk)
                     {
-                        Fail("读取名匠代打摊位失败：" + DescribeFailure(status));
+                        Fail(UiText.Get(UiTextIds.GAME_SKILLS_0111) + DescribeFailure(status));
                         return;
                     }
                     if (response == null)
                     {
-                        Fail("服务器未返回名匠摊位列表，请刷新");
+                        Fail(UiText.Get(UiTextIds.GAME_SKILLS_0112));
                         return;
                     }
                     if (HasTip(response.ErrorMessage))
                     {
-                        Fail(SkillBookMapper.DescribeTip("读取名匠代打摊位失败", response.ErrorMessage));
+                        Fail(SkillBookMapper.DescribeTip(UiText.Get(UiTextIds.GAME_SKILLS_0113), response.ErrorMessage));
                         return;
                     }
                     _proxyStalls.Clear();
@@ -312,7 +313,7 @@ namespace MmorpgClient.Game.Skills
         public void LearnBook(ulong bookId, ulong petId = 0)
         {
             if (!PrepareWrite(out ulong playerId)) return;
-            if (bookId == 0) { Fail("请选择有效的未学技能书"); return; }
+            if (bookId == 0) { Fail(UiText.Get(UiTextIds.GAME_SKILLS_0114)); return; }
             if (!ClientRequestKeys.TryCreate(out ulong key)) { Fail(ClientRequestKeys.UnavailableText); return; }
 
             var request = new LearnSkillBookRequest
@@ -328,7 +329,7 @@ namespace MmorpgClient.Game.Skills
         public void DismantleBook(ulong bookId)
         {
             if (!PrepareWrite(out ulong playerId)) return;
-            if (bookId == 0) { Fail("请选择有效的常规技能书"); return; }
+            if (bookId == 0) { Fail(UiText.Get(UiTextIds.GAME_SKILLS_0115)); return; }
             if (!ClientRequestKeys.TryCreate(out ulong key)) { Fail(ClientRequestKeys.UnavailableText); return; }
 
             var request = new DismantleSkillBookRequest
@@ -345,7 +346,7 @@ namespace MmorpgClient.Game.Skills
         private void SubmitSeal(ulong bookId, string fulfillOrderId)
         {
             if (!PrepareWrite(out ulong playerId)) return;
-            if (bookId == 0) { Fail("请选择有效的可交易常规技能书"); return; }
+            if (bookId == 0) { Fail(UiText.Get(UiTextIds.GAME_SKILLS_0116)); return; }
             if (!ClientRequestKeys.TryCreate(out ulong key)) { Fail(ClientRequestKeys.UnavailableText); return; }
 
             var request = new SealSkillBookRequest
@@ -363,7 +364,7 @@ namespace MmorpgClient.Game.Skills
         public void UnsealBook(ulong itemId)
         {
             if (!PrepareWrite(out ulong playerId)) return;
-            if (itemId == 0) { Fail("请选择有效的封卷道籍"); return; }
+            if (itemId == 0) { Fail(UiText.Get(UiTextIds.GAME_SKILLS_0117)); return; }
             if (!ClientRequestKeys.TryCreate(out ulong key)) { Fail(ClientRequestKeys.UnavailableText); return; }
 
             var request = new UnsealSkillBookRequest
@@ -387,7 +388,7 @@ namespace MmorpgClient.Game.Skills
             var stamp = Capture();
             _activeWrite = stamp.Id;
             Error = string.Empty;
-            Message = open ? "正在更新名匠代打摊位…" : "正在保存名匠设置…";
+            Message = open ? UiText.Get(UiTextIds.GAME_SKILLS_0118) : UiText.Get(UiTextIds.GAME_SKILLS_0119);
             Changed?.Invoke();
 
             var request = new SetCraftProxyStallRequest
@@ -406,24 +407,24 @@ namespace MmorpgClient.Game.Skills
                     _activeWrite = 0;
                     if (!status.IsOk)
                     {
-                        Fail("更新名匠摊位失败：" + DescribeFailure(status));
+                        Fail(UiText.Get(UiTextIds.GAME_SKILLS_0120) + DescribeFailure(status));
                         return;
                     }
                     if (response == null)
                     {
-                        Fail("服务器未返回摊位设置结果，请刷新");
+                        Fail(UiText.Get(UiTextIds.GAME_SKILLS_0121));
                         return;
                     }
                     if (response.State != null) _state = response.State.Clone();
                     if (HasTip(response.ErrorMessage))
                     {
-                        Fail(SkillBookMapper.DescribeTip("设置代打摊位失败", response.ErrorMessage));
+                        Fail(SkillBookMapper.DescribeTip(UiText.Get(UiTextIds.GAME_SKILLS_0122), response.ErrorMessage));
                         return;
                     }
                     Error = string.Empty;
                     Message = open
-                        ? "名匠代打摊位已开启（支持跨线/离线24小时接单，95% 净银两自动经邮件入账）"
-                        : "名匠代打摊位已关闭（雅号与情义设置已保存）";
+                        ? UiText.Get(UiTextIds.GAME_SKILLS_0123)
+                        : UiText.Get(UiTextIds.GAME_SKILLS_0124);
                     Changed?.Invoke();
                 });
         }
@@ -439,7 +440,7 @@ namespace MmorpgClient.Game.Skills
             var stamp = Capture();
             _activeWrite = stamp.Id;
             Error = string.Empty;
-            Message = "正在确认离线营业战报…";
+            Message = UiText.Get(UiTextIds.GAME_SKILLS_0125);
             Changed?.Invoke();
 
             SceneSkillClientPlayerRpc.AckCraftProxyDigest(_rpc, new AckCraftProxyDigestRequest(),
@@ -449,22 +450,22 @@ namespace MmorpgClient.Game.Skills
                     _activeWrite = 0;
                     if (!status.IsOk)
                     {
-                        Fail("确认营业战报失败：" + DescribeFailure(status));
+                        Fail(UiText.Get(UiTextIds.GAME_SKILLS_0126) + DescribeFailure(status));
                         return;
                     }
                     if (response == null)
                     {
-                        Fail("服务器未返回营业战报确认结果，请刷新");
+                        Fail(UiText.Get(UiTextIds.GAME_SKILLS_0127));
                         return;
                     }
                     if (response.State != null) _state = response.State.Clone();
                     if (HasTip(response.ErrorMessage))
                     {
-                        Fail(SkillBookMapper.DescribeTip("确认营业战报失败", response.ErrorMessage));
+                        Fail(SkillBookMapper.DescribeTip(UiText.Get(UiTextIds.GAME_SKILLS_0128), response.ErrorMessage));
                         return;
                     }
                     Error = string.Empty;
-                    Message = "已收下名匠营业战报，净银两收益可在邮箱领取";
+                    Message = UiText.Get(UiTextIds.GAME_SKILLS_0129);
                     Changed?.Invoke();
                     if (Current(stamp)) ProxyDigestAcked?.Invoke(response.Clone());
                 });
@@ -474,7 +475,7 @@ namespace MmorpgClient.Game.Skills
         {
             if (!PrepareWrite(out ulong playerId)) return;
             if (scrollId == 0 || (milestoneTier != 1 && milestoneTier != 2))
-            { Fail("请选择有效的卷宗里程碑"); return; }
+            { Fail(UiText.Get(UiTextIds.GAME_SKILLS_0130)); return; }
             if (!ClientRequestKeys.TryCreate(out ulong key)) { Fail(ClientRequestKeys.UnavailableText); return; }
 
             var request = new ClaimScrollCollectionMilestoneRequest
@@ -498,7 +499,7 @@ namespace MmorpgClient.Game.Skills
                     if (id != 0 && seen.Add(id)) ids.Add(id);
             }
             if (ids.Count == 0 || ids.Count > 20)
-            { Fail("请选择 1 至 20 本可拆常规技能书"); return; }
+            { Fail(UiText.Get(UiTextIds.GAME_SKILLS_0131)); return; }
             if (!ClientRequestKeys.TryCreate(out ulong key)) { Fail(ClientRequestKeys.UnavailableText); return; }
 
             var request = new BatchDismantleSkillBooksRequest
@@ -532,7 +533,7 @@ namespace MmorpgClient.Game.Skills
             {
                 if (!CurrentWantedRead(stamp)) return;
                 _activeWantedRead = 0;
-                if (!ReadWantedList("读取悬赏求书榜失败", status, response)) return;
+                if (!ReadWantedList(UiText.Get(UiTextIds.GAME_SKILLS_0132), status, response)) return;
                 if (!nextPage) _wantedOrders.Clear();
                 AppendOrders(_wantedOrders, response.Orders);
                 _wantedOrdersNextCursor = response.NextCursor ?? string.Empty;
@@ -557,7 +558,7 @@ namespace MmorpgClient.Game.Skills
             {
                 if (!Current(stamp) || stamp.Id != _activeMyWantedRead) return;
                 _activeMyWantedRead = 0;
-                if (!ReadWantedList("读取我的悬赏失败", status, response)) return;
+                if (!ReadWantedList(UiText.Get(UiTextIds.GAME_SKILLS_0133), status, response)) return;
                 _myWantedOrders.Clear();
                 AppendOrders(_myWantedOrders, response.Orders);
                 Error = string.Empty;
@@ -569,8 +570,8 @@ namespace MmorpgClient.Game.Skills
         public void PostWantedOrder(uint skillTableId, ulong rewardGold, bool requireMasterSignature = false)
         {
             if (!PrepareWrite(out ulong playerId)) return;
-            if (skillTableId == 0) { Fail("请选择要求购的常规技能"); return; }
-            if (rewardGold < 100 || rewardGold > 50000) { Fail("悬赏银两须在 100 至 50000 之间"); return; }
+            if (skillTableId == 0) { Fail(UiText.Get(UiTextIds.GAME_SKILLS_0134)); return; }
+            if (rewardGold < 100 || rewardGold > 50000) { Fail(UiText.Get(UiTextIds.GAME_SKILLS_0135)); return; }
 
             var request = new TradePb.CreateWantedSkillBookOrderRequest
             {
@@ -586,7 +587,7 @@ namespace MmorpgClient.Game.Skills
         public void CancelWantedOrder(string orderId)
         {
             if (!PrepareWrite(out ulong playerId)) return;
-            if (string.IsNullOrEmpty(orderId)) { Fail("请选择要撤销的悬赏求书单"); return; }
+            if (string.IsNullOrEmpty(orderId)) { Fail(UiText.Get(UiTextIds.GAME_SKILLS_0136)); return; }
             var request = new TradePb.CancelCommerceOrderRequest { OrderId = orderId };
             StartIdempotentWrite(playerId, new PendingRequest { Kind = PendingKind.CancelWanted, CancelWanted = request });
         }
@@ -594,14 +595,14 @@ namespace MmorpgClient.Game.Skills
         public void FulfillWantedOrderWithSealedItem(string orderId, ulong sealedItemId)
         {
             if (!PrepareWrite(out ulong playerId)) return;
-            if (string.IsNullOrEmpty(orderId) || sealedItemId == 0) { Fail("揭榜交书参数无效"); return; }
+            if (string.IsNullOrEmpty(orderId) || sealedItemId == 0) { Fail(UiText.Get(UiTextIds.GAME_SKILLS_0137)); return; }
             StartFulfillWanted(playerId, orderId, sealedItemId);
         }
 
         /// <summary>书架书揭榜:先免费封卷,拿到道具号立刻揭榜(界面上一键)。揭榜没成交时书以封卷道籍留在背包,可再开卷,不丢。</summary>
         public void FulfillWantedOrderWithBookshelfBook(string orderId, ulong bookshelfBookId)
         {
-            if (string.IsNullOrEmpty(orderId) || bookshelfBookId == 0) { Fail("揭榜交书参数无效"); return; }
+            if (string.IsNullOrEmpty(orderId) || bookshelfBookId == 0) { Fail(UiText.Get(UiTextIds.GAME_SKILLS_0137)); return; }
             SubmitSeal(bookshelfBookId, orderId);
         }
 
@@ -627,7 +628,7 @@ namespace MmorpgClient.Game.Skills
             RestorePending(_net.PlayerId);
             if (_pending == null || _recoveryBlocked || _activeWrite != 0) return;
             if (_writesBlocked?.Invoke() == true) { Notice(BattleBlockedText); return; }
-            if (!CanSendWrite()) { Notice("操作太快，请稍候重试"); return; }
+            if (!CanSendWrite()) { Notice(UiText.Get(UiTextIds.GAME_SKILLS_0138)); return; }
             SendPending(_net.PlayerId);
         }
 
@@ -649,11 +650,11 @@ namespace MmorpgClient.Game.Skills
             uint targetSkillTableId, ulong proxyMasterPlayerId)
         {
             if (!PrepareWrite(out ulong playerId)) return;
-            if (scrollId == 0) { Fail("请选择有效的典籍卷宗"); return; }
+            if (scrollId == 0) { Fail(UiText.Get(UiTextIds.GAME_SKILLS_0139)); return; }
             if (mode == CraftSkillBookRequest.Types.CraftMode.RandomRegular && targetSkillTableId != 0)
-            { Fail("随机拓印不需要指定目标技能"); return; }
+            { Fail(UiText.Get(UiTextIds.GAME_SKILLS_0140)); return; }
             if (mode != CraftSkillBookRequest.Types.CraftMode.RandomRegular && targetSkillTableId == 0)
-            { Fail("请先选择要定向拓印的目标技能"); return; }
+            { Fail(UiText.Get(UiTextIds.GAME_SKILLS_0141)); return; }
             if (!ClientRequestKeys.TryCreate(out ulong key)) { Fail(ClientRequestKeys.UnavailableText); return; }
 
             var request = new CraftSkillBookRequest
@@ -679,8 +680,8 @@ namespace MmorpgClient.Game.Skills
             if (HasPendingWrite) { Fail(PendingWriteText); return false; }
             if (_writesBlocked?.Invoke() == true) { Notice(BattleBlockedText); return false; }
             if (_activeWrite != 0 || _activeRead != 0) return false;
-            if (_state == null) { Fail("请先同步典籍制书状态后再操作"); return false; }
-            if (!CanSendWrite()) { Notice("操作太快，请稍候重试"); return false; }
+            if (_state == null) { Fail(UiText.Get(UiTextIds.GAME_SKILLS_0142)); return false; }
+            if (!CanSendWrite()) { Notice(UiText.Get(UiTextIds.GAME_SKILLS_0138)); return false; }
             return true;
         }
 
@@ -694,7 +695,7 @@ namespace MmorpgClient.Game.Skills
                 {
                     _recoveryPlayer = 0;
                     RestorePending(playerId);
-                    Fail("无法保存本机制书恢复记录，本次尚未提交");
+                    Fail(UiText.Get(UiTextIds.GAME_SKILLS_0143));
                     return false;
                 }
             }
@@ -715,7 +716,7 @@ namespace MmorpgClient.Game.Skills
             _activeRead = 0;
             _lastWriteSendMs = _nowMs();
             Error = string.Empty;
-            Message = $"正在处理{pending.Label}…";
+            Message = UiText.Format(UiTextIds.GAME_SKILLS_0144,pending.Label);
             Changed?.Invoke();
 
             switch (pending.Kind)
@@ -770,18 +771,18 @@ namespace MmorpgClient.Game.Skills
             _activeWrite = 0;
             if (!status.IsOk) { HandleTransportFailure(playerId, pending, status); return; }
             if (response == null || response.ClientRequestId != pending.ClientRequestId)
-            { DeferPending($"{pending.Label}回执身份不符，原请求已保留"); return; }
+            { DeferPending(UiText.Format(UiTextIds.GAME_SKILLS_0145,pending.Label)); return; }
             if (response.State != null) _state = response.State.Clone();
             if (!ClearPending(playerId, pending.EncodedRecord)) return;
             if (HasTip(response.ErrorMessage))
             {
-                Notice(SkillBookMapper.DescribeTip("制书未成功", response.ErrorMessage));
+                Notice(SkillBookMapper.DescribeTip(UiText.Get(UiTextIds.GAME_SKILLS_0146), response.ErrorMessage));
                 return;
             }
             Error = string.Empty;
             string bonus = response.BonusFragmentsGranted > 0
-                ? $"，巧匠/宗师额外返还 {response.BonusFragmentsGranted} 张悟道残页" : string.Empty;
-            Message = response.Replayed ? $"已恢复上次制书结果{bonus}" : $"技能书制成成功{bonus}";
+                ? UiText.Format(UiTextIds.GAME_SKILLS_0147,response.BonusFragmentsGranted) : string.Empty;
+            Message = response.Replayed ? UiText.Format(UiTextIds.GAME_SKILLS_0148,bonus) : UiText.Format(UiTextIds.GAME_SKILLS_0149,bonus);
             Changed?.Invoke();
             if (Current(stamp)) BookCrafted?.Invoke(response.Clone());
         }
@@ -793,16 +794,16 @@ namespace MmorpgClient.Game.Skills
             _activeWrite = 0;
             if (!status.IsOk) { HandleTransportFailure(playerId, pending, status); return; }
             if (response == null || response.ClientRequestId != pending.ClientRequestId)
-            { DeferPending($"{pending.Label}回执身份不符，原请求已保留"); return; }
+            { DeferPending(UiText.Format(UiTextIds.GAME_SKILLS_0145,pending.Label)); return; }
             if (response.State != null) _state = response.State.Clone();
             if (!ClearPending(playerId, pending.EncodedRecord)) return;
             if (HasTip(response.ErrorMessage))
             {
-                Notice(SkillBookMapper.DescribeTip("研习未成功", response.ErrorMessage));
+                Notice(SkillBookMapper.DescribeTip(UiText.Get(UiTextIds.GAME_SKILLS_0150), response.ErrorMessage));
                 return;
             }
             Error = string.Empty;
-            Message = response.Replayed ? "已恢复上次研习结果，技能已永久解锁" : "技能书研习成功，已永久习得";
+            Message = response.Replayed ? UiText.Get(UiTextIds.GAME_SKILLS_0151) : UiText.Get(UiTextIds.GAME_SKILLS_0152);
             Changed?.Invoke();
             if (Current(stamp)) BookLearned?.Invoke(response.Clone());
         }
@@ -814,16 +815,16 @@ namespace MmorpgClient.Game.Skills
             _activeWrite = 0;
             if (!status.IsOk) { HandleTransportFailure(playerId, pending, status); return; }
             if (response == null || response.ClientRequestId != pending.ClientRequestId)
-            { DeferPending($"{pending.Label}回执身份不符，原请求已保留"); return; }
+            { DeferPending(UiText.Format(UiTextIds.GAME_SKILLS_0145,pending.Label)); return; }
             if (response.State != null) _state = response.State.Clone();
             if (!ClearPending(playerId, pending.EncodedRecord)) return;
             if (HasTip(response.ErrorMessage))
             {
-                Notice(SkillBookMapper.DescribeTip("拆页未成功", response.ErrorMessage));
+                Notice(SkillBookMapper.DescribeTip(UiText.Get(UiTextIds.GAME_SKILLS_0153), response.ErrorMessage));
                 return;
             }
             Error = string.Empty;
-            Message = $"拆页完成，返还 {response.RefundedFragments} 张通用悟道残页";
+            Message = UiText.Format(UiTextIds.GAME_SKILLS_0154,response.RefundedFragments);
             Changed?.Invoke();
             if (Current(stamp)) BookDismantled?.Invoke(response.Clone());
         }
@@ -835,17 +836,17 @@ namespace MmorpgClient.Game.Skills
             _activeWrite = 0;
             if (!status.IsOk) { HandleTransportFailure(playerId, pending, status); return; }
             if (response == null || response.ClientRequestId != pending.ClientRequestId)
-            { DeferPending($"{pending.Label}回执身份不符，原请求已保留"); return; }
+            { DeferPending(UiText.Format(UiTextIds.GAME_SKILLS_0145,pending.Label)); return; }
             if (response.State != null) _state = response.State.Clone();
             if (!ClearPending(playerId, pending.EncodedRecord)) return;
             var chained = TakeSealThenFulfill(pending.Seal.ClientRequestId);
             if (HasTip(response.ErrorMessage))
             {
-                Notice(SkillBookMapper.DescribeTip(chained != null ? "封卷未成功，未揭榜" : "封卷未成功", response.ErrorMessage));
+                Notice(SkillBookMapper.DescribeTip(chained != null ? UiText.Get(UiTextIds.GAME_SKILLS_0155) : UiText.Get(UiTextIds.GAME_SKILLS_0156), response.ErrorMessage));
                 return;
             }
             Error = string.Empty;
-            Message = response.Replayed ? "已恢复上次封卷结果，封卷道籍已存入背包" : "封卷完成，已存入背包（可挂集市或面对面交易）";
+            Message = response.Replayed ? UiText.Get(UiTextIds.GAME_SKILLS_0157) : UiText.Get(UiTextIds.GAME_SKILLS_0158);
             Changed?.Invoke();
             if (Current(stamp)) BookSealed?.Invoke(response.Clone());
             if (chained != null && response.ItemId != 0 && Current(stamp))
@@ -867,16 +868,16 @@ namespace MmorpgClient.Game.Skills
             _activeWrite = 0;
             if (!status.IsOk) { HandleTransportFailure(playerId, pending, status); return; }
             if (response == null || response.ClientRequestId != pending.ClientRequestId)
-            { DeferPending($"{pending.Label}回执身份不符，原请求已保留"); return; }
+            { DeferPending(UiText.Format(UiTextIds.GAME_SKILLS_0145,pending.Label)); return; }
             if (response.State != null) _state = response.State.Clone();
             if (!ClearPending(playerId, pending.EncodedRecord)) return;
             if (HasTip(response.ErrorMessage))
             {
-                Notice(SkillBookMapper.DescribeTip("开卷未成功", response.ErrorMessage));
+                Notice(SkillBookMapper.DescribeTip(UiText.Get(UiTextIds.GAME_SKILLS_0159), response.ErrorMessage));
                 return;
             }
             Error = string.Empty;
-            Message = response.Replayed ? "已恢复上次开卷结果，技能书已回到书架" : "开卷完成，技能书已放入未学书架";
+            Message = response.Replayed ? UiText.Get(UiTextIds.GAME_SKILLS_0160) : UiText.Get(UiTextIds.GAME_SKILLS_0161);
             Changed?.Invoke();
             if (Current(stamp)) BookUnsealed?.Invoke(response.Clone());
         }
@@ -888,18 +889,18 @@ namespace MmorpgClient.Game.Skills
             _activeWrite = 0;
             if (!status.IsOk) { HandleTransportFailure(playerId, pending, status); return; }
             if (response == null || response.ClientRequestId != pending.ClientRequestId)
-            { DeferPending($"{pending.Label}回执身份不符，原请求已保留"); return; }
+            { DeferPending(UiText.Format(UiTextIds.GAME_SKILLS_0145,pending.Label)); return; }
             if (response.State != null) _state = response.State.Clone();
             if (!ClearPending(playerId, pending.EncodedRecord)) return;
             if (HasTip(response.ErrorMessage))
             {
-                Notice(SkillBookMapper.DescribeTip("领取里程碑未成功", response.ErrorMessage));
+                Notice(SkillBookMapper.DescribeTip(UiText.Get(UiTextIds.GAME_SKILLS_0162), response.ErrorMessage));
                 return;
             }
             Error = string.Empty;
             Message = response.Replayed
-                ? $"已恢复里程碑领奖，获得 {response.RewardedFragments} 张绑定悟道残页"
-                : $"藏经阁里程碑已领取，获得 {response.RewardedFragments} 张绑定悟道残页";
+                ? UiText.Format(UiTextIds.GAME_SKILLS_0163,response.RewardedFragments)
+                : UiText.Format(UiTextIds.GAME_SKILLS_0164,response.RewardedFragments);
             Changed?.Invoke();
             if (Current(stamp)) ScrollMilestoneClaimed?.Invoke(response.Clone());
         }
@@ -911,16 +912,16 @@ namespace MmorpgClient.Game.Skills
             _activeWrite = 0;
             if (!status.IsOk) { HandleTransportFailure(playerId, pending, status); return; }
             if (response == null || response.ClientRequestId != pending.ClientRequestId)
-            { DeferPending($"{pending.Label}回执身份不符，原请求已保留"); return; }
+            { DeferPending(UiText.Format(UiTextIds.GAME_SKILLS_0145,pending.Label)); return; }
             if (response.State != null) _state = response.State.Clone();
             if (!ClearPending(playerId, pending.EncodedRecord)) return;
             if (HasTip(response.ErrorMessage))
             {
-                Notice(SkillBookMapper.DescribeTip("批量拆页未成功", response.ErrorMessage));
+                Notice(SkillBookMapper.DescribeTip(UiText.Get(UiTextIds.GAME_SKILLS_0165), response.ErrorMessage));
                 return;
             }
             Error = string.Empty;
-            Message = $"批量拆解 {response.DismantledCount} 本常规书完成，共返还 {response.RefundedFragments} 张绑定悟道残页";
+            Message = UiText.Format(UiTextIds.GAME_SKILLS_0166,response.DismantledCount,response.RefundedFragments);
             Changed?.Invoke();
             if (Current(stamp)) BooksBatchDismantled?.Invoke(response.Clone());
         }
@@ -936,7 +937,7 @@ namespace MmorpgClient.Game.Skills
             if (!status.IsOk) { HandleTransportFailure(playerId, pending, status); return; }
             uint tip = response?.ErrorMessage?.Id ?? 0;
             if (response == null || TradeReplyUncertain(tip, response.Order != null))
-            { DeferPending($"{pending.Label}结果尚未确认，原请求已保留"); return; }
+            { DeferPending(UiText.Format(UiTextIds.GAME_SKILLS_0167,pending.Label)); return; }
             if (!ClearPending(playerId, pending.EncodedRecord)) return;
             ObservePost(pending.PostWanted, tip, response.Order);
             if (tip == 0 && Current(stamp)) WantedOrderPosted?.Invoke(response.Order.Clone());
@@ -951,17 +952,17 @@ namespace MmorpgClient.Game.Skills
             uint tip = response?.ErrorMessage?.Id ?? 0;
             if (response == null || TradeReplyUncertain(tip, response.Order != null)
                 || (response.Order != null && response.Order.OrderId != pending.CancelWanted.OrderId))
-            { DeferPending($"{pending.Label}结果尚未确认，原请求已保留"); return; }
+            { DeferPending(UiText.Format(UiTextIds.GAME_SKILLS_0167,pending.Label)); return; }
             if (!ClearPending(playerId, pending.EncodedRecord)) return;
             RefreshMyWantedOrders();
             if (tip != 0)
             {
-                Notice("撤单未成功：" + DescribeWantedTip(tip));
+                Notice(UiText.Get(UiTextIds.GAME_SKILLS_0168) + DescribeWantedTip(tip));
                 return;
             }
             Notice(response.Order.State == TradePb.CommerceOrderState.Cancelled
-                ? "已撤销求书悬赏，托管的悬赏银两已全额退回"
-                : "撤单已受理，托管的悬赏银两随后全额退回");
+                ? UiText.Get(UiTextIds.GAME_SKILLS_0169)
+                : UiText.Get(UiTextIds.GAME_SKILLS_0170));
             if (Current(stamp)) WantedOrderCanceled?.Invoke(response.Order.Clone());
         }
 
@@ -973,7 +974,7 @@ namespace MmorpgClient.Game.Skills
             if (!status.IsOk) { HandleTransportFailure(playerId, pending, status); return; }
             uint tip = response?.ErrorMessage?.Id ?? 0;
             if (response == null || TradeReplyUncertain(tip, response.Order != null))
-            { DeferPending($"{pending.Label}结果尚未确认，原请求已保留"); return; }
+            { DeferPending(UiText.Format(UiTextIds.GAME_SKILLS_0167,pending.Label)); return; }
             if (!ClearPending(playerId, pending.EncodedRecord)) return;
             ObserveFulfill(pending.FulfillWanted, tip, response.Order);
         }
@@ -984,22 +985,22 @@ namespace MmorpgClient.Game.Skills
             if (tip != 0)
             {
                 _followUp = null;
-                Notice("发布悬赏未成功：" + DescribeWantedTip(tip));
+                Notice(UiText.Get(UiTextIds.GAME_SKILLS_0171) + DescribeWantedTip(tip));
                 return;
             }
             if (order.Phase == TradePb.WantedSkillBookOrderPhase.Escrowing)
             {
                 Notice(ScheduleFollowUp(request, null)
-                    ? $"悬赏已提交，正在托管 {order.RewardGold} 银两…"
-                    : "悬赏银两仍在托管中，请稍后刷新我的悬赏查看");
+                    ? UiText.Format(UiTextIds.GAME_SKILLS_0172,order.RewardGold)
+                    : UiText.Get(UiTextIds.GAME_SKILLS_0173));
                 return;
             }
             _followUp = null;
             Notice(order.Phase switch
             {
-                TradePb.WantedSkillBookOrderPhase.Cancelled => "这张悬赏单已撤销：悬赏银两没能托管（流通银两不足），或已撤单退回",
-                TradePb.WantedSkillBookOrderPhase.Manual => "这张悬赏单转人工核对，请保留记录",
-                _ => $"悬赏已挂榜，全服可见（托管 {order.RewardGold} 银两；挂榜中随时可撤单，全额退回）",
+                TradePb.WantedSkillBookOrderPhase.Cancelled => UiText.Get(UiTextIds.GAME_SKILLS_0174),
+                TradePb.WantedSkillBookOrderPhase.Manual => UiText.Get(UiTextIds.GAME_SKILLS_0175),
+                _ => UiText.Format(UiTextIds.GAME_SKILLS_0176,order.RewardGold),
             });
             RefreshMyWantedOrders();
         }
@@ -1013,19 +1014,19 @@ namespace MmorpgClient.Game.Skills
                 if (ScheduleFollowUp(null, request))
                 {
                     Notice(order.Phase == TradePb.WantedSkillBookOrderPhase.Delivering
-                        ? $"书正交给发榜人（对方背包满时等对方腾出一格），之后到账 {order.SellerNetGold} 银两"
-                        : "交书中：正在核对封卷道籍…");
+                        ? UiText.Format(UiTextIds.GAME_SKILLS_0177,order.SellerNetGold)
+                        : UiText.Get(UiTextIds.GAME_SKILLS_0178));
                     return;
                 }
-                Notice($"交书仍在进行（成交后到账 {order.SellerNetGold} 银两），请稍后刷新背包查看");
+                Notice(UiText.Format(UiTextIds.GAME_SKILLS_0179,order.SellerNetGold));
             }
             else
             {
                 _followUp = null;
-                if (tip != 0) Notice("揭榜未成交：" + DescribeWantedTip(tip));
+                if (tip != 0) Notice(UiText.Get(UiTextIds.GAME_SKILLS_0180) + DescribeWantedTip(tip));
                 else if (order.Phase == TradePb.WantedSkillBookOrderPhase.Settled)
-                    Notice($"揭榜成交，扣 5% 集市税后实得 {order.SellerNetGold} 银两");
-                else Notice("揭榜未成交：这张悬赏单状态已变化，请刷新悬赏榜");
+                    Notice(UiText.Format(UiTextIds.GAME_SKILLS_0181,order.SellerNetGold));
+                else Notice(UiText.Get(UiTextIds.GAME_SKILLS_0182));
             }
             RefreshWantedOrders();
             WantedFulfillConcluded?.Invoke();
@@ -1083,7 +1084,7 @@ namespace MmorpgClient.Game.Skills
             if (++followUp.Polls > MaxWantedFollowUpPolls)
             {
                 _followUp = null;
-                Notice("暂时查不到结果，服务端会照常办完，请稍后刷新悬赏榜与背包查看");
+                Notice(UiText.Get(UiTextIds.GAME_SKILLS_0183));
                 return;
             }
             followUp.NextPollAtMs = _nowMs() + WantedFollowUpIntervalMs;
@@ -1095,7 +1096,7 @@ namespace MmorpgClient.Game.Skills
         private bool ReadWantedList(string what, RpcStatus status, TradePb.ListWantedSkillBookOrdersResponse response)
         {
             if (!status.IsOk) { Fail($"{what}：" + DescribeFailure(status)); return false; }
-            if (response == null) { Fail($"{what}：服务器未返回列表，请刷新"); return false; }
+            if (response == null) { Fail(UiText.Format(UiTextIds.GAME_SKILLS_0184,what)); return false; }
             if (HasTip(response.ErrorMessage)) { Fail($"{what}：" + DescribeWantedTip(response.ErrorMessage.Id)); return false; }
             return true;
         }
@@ -1116,10 +1117,10 @@ namespace MmorpgClient.Game.Skills
 
         private static string DescribeWantedTip(uint tip) => tip switch
         {
-            (uint)trade_error.KTradeWantedBookMismatch => "交上的书不符合这张悬赏单的要求，已原样退回背包",
-            (uint)trade_error.KTradeWantedOrderLimitReached => "同时最多挂 3 张悬赏求书单，请先撤掉一张再发榜",
-            (uint)trade_error.KTradeAssetNotTradable => "封卷道籍没能扣下（已绑定、正被战斗占用或已不在背包），书仍在背包",
-            (uint)trade_error.KTradeOrderStateConflict => "有人正在交书，或你对这张单已试满 3 次，请稍后刷新再试",
+            (uint)trade_error.KTradeWantedBookMismatch => UiText.Get(UiTextIds.GAME_SKILLS_0185),
+            (uint)trade_error.KTradeWantedOrderLimitReached => UiText.Get(UiTextIds.GAME_SKILLS_0186),
+            (uint)trade_error.KTradeAssetNotTradable => UiText.Get(UiTextIds.GAME_SKILLS_0187),
+            (uint)trade_error.KTradeOrderStateConflict => UiText.Get(UiTextIds.GAME_SKILLS_0188),
             _ => JubaozhaiClient.DescribeTip(tip),
         };
 
@@ -1130,11 +1131,11 @@ namespace MmorpgClient.Game.Skills
             {
                 if (!ClearPending(playerId, pending.EncodedRecord)) return;
                 if (pending.Kind == PendingKind.Seal) TakeSealThenFulfill(pending.Seal.ClientRequestId);
-                string prefix = status.Code == RpcStatusCode.NotSent ? $"{pending.Label}未发送：" : $"{pending.Label}被拒绝：";
+                string prefix = status.Code == RpcStatusCode.NotSent ? UiText.Format(UiTextIds.GAME_SKILLS_0189,pending.Label) : UiText.Format(UiTextIds.GAME_SKILLS_0190,pending.Label);
                 Fail(prefix + DescribeFailure(status));
                 return;
             }
-            DeferPending($"{pending.Label}结果尚未确认（{DescribeFailure(status)}），原请求已保留，请重试原请求");
+            DeferPending(UiText.Format(UiTextIds.GAME_SKILLS_0191,pending.Label,DescribeFailure(status)));
         }
 
         private void DeferPending(string error)
@@ -1150,7 +1151,7 @@ namespace MmorpgClient.Game.Skills
                 try { RecoveryStore.Clear(playerId, record); }
                 catch (Exception)
                 {
-                    DeferPending("操作回执已收到，本机恢复记录尚未清理，请重试原请求");
+                    DeferPending(UiText.Get(UiTextIds.GAME_SKILLS_0192));
                     return false;
                 }
             }
@@ -1176,7 +1177,7 @@ namespace MmorpgClient.Game.Skills
             catch (Exception)
             {
                 _recoveryBlocked = true;
-                Error = "制书恢复记录损坏或无法读取，请保留记录并联系支持";
+                Error = UiText.Get(UiTextIds.GAME_SKILLS_0193);
             }
         }
 
@@ -1230,7 +1231,7 @@ namespace MmorpgClient.Game.Skills
 
         private void Fail(string error)
         {
-            Error = string.IsNullOrWhiteSpace(error) ? "典籍制书请求失败，请重试" : error;
+            Error = string.IsNullOrWhiteSpace(error) ? UiText.Get(UiTextIds.GAME_SKILLS_0194) : error;
             Changed?.Invoke();
         }
 
@@ -1290,12 +1291,12 @@ namespace MmorpgClient.Game.Skills
 
         private static string DescribeFailure(RpcStatus status) => status.Code switch
         {
-            RpcStatusCode.NotSent => "连接尚未就绪",
-            RpcStatusCode.Timeout => "请求超时",
-            RpcStatusCode.Disconnected => "连接已断开",
-            RpcStatusCode.ParseError => "服务器响应无法读取",
+            RpcStatusCode.NotSent => UiText.Get(UiTextIds.GAME_SKILLS_0049),
+            RpcStatusCode.Timeout => UiText.Get(UiTextIds.GAME_SKILLS_0051),
+            RpcStatusCode.Disconnected => UiText.Get(UiTextIds.GAME_SKILLS_0050),
+            RpcStatusCode.ParseError => UiText.Get(UiTextIds.GAME_SKILLS_0052),
             RpcStatusCode.ServerTip => SkillBookMapper.DescribeTip(status.TipId),
-            _ => string.IsNullOrEmpty(status.Detail) ? "网络异常" : status.Detail,
+            _ => string.IsNullOrEmpty(status.Detail) ? UiText.Get(UiTextIds.GAME_SKILLS_0195) : status.Detail,
         };
 
         public void Dispose()

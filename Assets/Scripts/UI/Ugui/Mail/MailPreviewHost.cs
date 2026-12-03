@@ -2,6 +2,7 @@
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
+using MmorpgClient.Localization;
 #if ENABLE_INPUT_SYSTEM
 using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.UI;
@@ -23,9 +24,9 @@ namespace MmorpgClient.UI.Ugui.Mail
             MailUiRoot.ConfigureScaler(go.GetComponent<CanvasScaler>());
             var design=QdaoUguiFactory.CreateCenteredRect("DesignRoot",go.transform,2560,1080);
             MailUiArt.Art(design,"main-city",0,0,2560,1080);
-            _open=MailUiArt.Button(design,"OpenOfflineMail","打开离线仙笺",1020,490,520,100,()=>Window.Show(),true,37);
+            _open=MailUiArt.Button(design,"OpenOfflineMail",UiText.Get(UiTextIds.UI_MAIL_0001),1020,490,520,100,()=>Window.Show(),true,37);
             Window=new MailWindow(design);Window.State.LoadDemo();
-            MailUiArt.Label(design,"OfflineMailBadge","离线邮件样例 · 不连接真实账号或背包",26,11,1180,48,24,MailUiArt.Cream);
+            MailUiArt.Label(design,"OfflineMailBadge",UiText.Get(UiTextIds.UI_MAIL_0002),26,11,1180,48,24,MailUiArt.Cream);
             if(EventSystem.current==null){var events=new GameObject("MailPreviewEventSystem",typeof(EventSystem));events.transform.SetParent(transform,false);
 #if ENABLE_INPUT_SYSTEM
                 events.AddComponent<InputSystemUIInputModule>();

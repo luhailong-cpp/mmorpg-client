@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+using MmorpgClient.Localization;
 #if ENABLE_INPUT_SYSTEM
 using UnityEngine.InputSystem;
 #endif
@@ -63,10 +64,10 @@ namespace MmorpgClient.UI.Ugui
         private static readonly Color SecondaryInk = QdaoUguiTheme.Html("#6B604A");
         private static readonly Color MerchantIvory = QdaoUguiTheme.Html("#FAF2DC");
         private static readonly Color DividerGold = new Color(0.75f, 0.62f, 0.36f, 0.65f);
-        private static readonly string[] CategoryNames = { "修行", "历练", "仙友", "交易" };
+        private static readonly string[] CategoryNames = { UiText.Get(UiTextIds.UI_WORLDHUDNAVIGATION_0001), UiText.Get(UiTextIds.UI_WORLDHUDNAVIGATION_0002), UiText.Get(UiTextIds.UI_WORLDHUDNAVIGATION_0003), UiText.Get(UiTextIds.UI_WORLDHUDNAVIGATION_0004) };
         private static readonly string[] CategoryDescriptions =
         {
-            "灵宠相伴，参悟道法", "云游四方，历练仙途", "结伴同游，仙笺传情", "寄售寻宝，互通有无"
+            UiText.Get(UiTextIds.UI_WORLDHUDNAVIGATION_0005), UiText.Get(UiTextIds.UI_WORLDHUDNAVIGATION_0006), UiText.Get(UiTextIds.UI_WORLDHUDNAVIGATION_0007), UiText.Get(UiTextIds.UI_WORLDHUDNAVIGATION_0008)
         };
         private static readonly string[] CategoryV3Icons =
         {
@@ -183,7 +184,7 @@ namespace MmorpgClient.UI.Ugui
             paper.type = Image.Type.Sliced;
             paper.raycastTarget = true;
             _title = QdaoUguiFactory.CreateText("CategoryTitle", _panel, 56, 22, 340, 46,
-                "修行", 36, Ink);
+                UiText.Get(UiTextIds.UI_WORLDHUDNAVIGATION_0001), 36, Ink);
             _title.fontStyle = FontStyles.Bold;
             _description = QdaoUguiFactory.CreateText("CategoryDescription", _panel, 56, 70, 500, 30,
                 CategoryDescriptions[0], 22, SecondaryInk);
@@ -195,7 +196,7 @@ namespace MmorpgClient.UI.Ugui
             closeImage.preserveAspect = true;
             _close = (RectTransform)close.transform;
             close.onClick.AddListener(() => ShowCategory(null));
-            close.gameObject.name = "CloseCategory_收起";
+            close.gameObject.name = UiText.Get(UiTextIds.UI_WORLDHUDNAVIGATION_0009);
 
             for (int i = 0; i < 4; i++)
             {
@@ -240,21 +241,21 @@ namespace MmorpgClient.UI.Ugui
 
             var skills = QdaoUguiFactory.CreateHitButton("SkillsEntry", Root, 0, 0, TileWidth, TileHeight);
             var skillLabel = QdaoUguiFactory.CreateText("SkillsLabel", skills.transform, 0, 0,
-                TileWidth, 36, "技能", 28, QdaoCoreFidelityArt.Ink, TextAlignmentOptions.Center);
+                TileWidth, 36, UiText.Get(UiTextIds.GAME_SKILLS_0088), 28, QdaoCoreFidelityArt.Ink, TextAlignmentOptions.Center);
             skills.onClick.AddListener(Skills.SkillUiRoot.Open);
             _skills = CreateSlot(WorldHudEntry.Skills, (RectTransform)skills.transform, skills, skillLabel);
             skills.onClick.AddListener(() => ShowCategory(null));
 
             var skillCraft = QdaoUguiFactory.CreateHitButton("SkillCraftEntry", Root, 0, 0, TileWidth, TileHeight);
             var skillCraftLabel = QdaoUguiFactory.CreateText("SkillCraftLabel", skillCraft.transform, 0, 0,
-                TileWidth, 36, "典籍制书", 28, QdaoCoreFidelityArt.Ink, TextAlignmentOptions.Center);
+                TileWidth, 36, UiText.Get(UiTextIds.UI_SKILLS_0130), 28, QdaoCoreFidelityArt.Ink, TextAlignmentOptions.Center);
             skillCraft.onClick.AddListener(() => Skills.SkillUiRoot.OpenCrafting());
             _skillCraft = CreateSlot(WorldHudEntry.SkillCraft, (RectTransform)skillCraft.transform, skillCraft, skillCraftLabel);
             skillCraft.onClick.AddListener(() => ShowCategory(null));
 
             var proxyCraft = QdaoUguiFactory.CreateHitButton("ProxyCraftEntry", Root, 0, 0, TileWidth, TileHeight);
             var proxyCraftLabel = QdaoUguiFactory.CreateText("ProxyCraftLabel", proxyCraft.transform, 0, 0,
-                TileWidth, 36, "名匠代打", 28, QdaoCoreFidelityArt.Ink, TextAlignmentOptions.Center);
+                TileWidth, 36, UiText.Get(UiTextIds.UI_SKILLS_0131), 28, QdaoCoreFidelityArt.Ink, TextAlignmentOptions.Center);
             proxyCraft.onClick.AddListener(Skills.SkillUiRoot.OpenProxyStalls);
             _proxyCraft = CreateSlot(WorldHudEntry.ProxyCraft, (RectTransform)proxyCraft.transform, proxyCraft, proxyCraftLabel);
             proxyCraft.onClick.AddListener(() => ShowCategory(null));
@@ -725,24 +726,24 @@ namespace MmorpgClient.UI.Ugui
 
         private static string Purpose(WorldHudEntry id) => id switch
         {
-            WorldHudEntry.Pet => "灵宠养成", WorldHudEntry.Skills => "道法研习",
-            WorldHudEntry.Missions => "寻踪记事", WorldHudEntry.Activities => "四时雅集",
-            WorldHudEntry.Rank => "论剑题名", WorldHudEntry.Team => "结伴同行",
-            WorldHudEntry.Guild => "同门相聚", WorldHudEntry.Social => "道友往来",
-            WorldHudEntry.Mail => "尺素传情", WorldHudEntry.Trade => "寄售寻宝",
-            WorldHudEntry.BattleScript => "运筹帷幄",
-            WorldHudEntry.AfkPass => "离线托管",
-            WorldHudEntry.BattleReport => "战报复盘",
-            WorldHudEntry.Appearance => "形象切换",
-            WorldHudEntry.Ranked => "论剑排位",
+            WorldHudEntry.Pet => UiText.Get(UiTextIds.UI_WORLDHUDNAVIGATION_0010), WorldHudEntry.Skills => UiText.Get(UiTextIds.UI_WORLDHUDNAVIGATION_0011),
+            WorldHudEntry.Missions => UiText.Get(UiTextIds.UI_WORLDHUDNAVIGATION_0012), WorldHudEntry.Activities => UiText.Get(UiTextIds.UI_WORLDHUDNAVIGATION_0013),
+            WorldHudEntry.Rank => UiText.Get(UiTextIds.UI_WORLDHUDNAVIGATION_0014), WorldHudEntry.Team => UiText.Get(UiTextIds.UI_TEAM_0015),
+            WorldHudEntry.Guild => UiText.Get(UiTextIds.UI_WORLDHUDNAVIGATION_0015), WorldHudEntry.Social => UiText.Get(UiTextIds.UI_WORLDHUDNAVIGATION_0016),
+            WorldHudEntry.Mail => UiText.Get(UiTextIds.UI_WORLDHUDNAVIGATION_0017), WorldHudEntry.Trade => UiText.Get(UiTextIds.UI_WORLDHUDNAVIGATION_0018),
+            WorldHudEntry.BattleScript => UiText.Get(UiTextIds.UI_WORLDHUDNAVIGATION_0019),
+            WorldHudEntry.AfkPass => UiText.Get(UiTextIds.UI_WORLDHUDNAVIGATION_0020),
+            WorldHudEntry.BattleReport => UiText.Get(UiTextIds.UI_WORLDHUDNAVIGATION_0021),
+            WorldHudEntry.Appearance => UiText.Get(UiTextIds.UI_WORLDHUDNAVIGATION_0022),
+            WorldHudEntry.Ranked => UiText.Get(UiTextIds.UI_WORLDHUDNAVIGATION_0023),
             WorldHudEntry.PetFlip => PetFlip.PetFlipUiPresentation.EntryPurposeText,
-            WorldHudEntry.Tournament => "全服战队赛",
-            WorldHudEntry.SkillCraft => "道籍拓印",
-            WorldHudEntry.ProxyCraft => "官府托管",
-            WorldHudEntry.SpiritShop => "官方直售",
-            WorldHudEntry.JianghuDuel => "生死擂台",
-            WorldHudEntry.CoreHub => "主城玩法总览",
-            WorldHudEntry.CityNpc => "归元城街坊",
+            WorldHudEntry.Tournament => UiText.Get(UiTextIds.GAME_TOURNAMENT_0246),
+            WorldHudEntry.SkillCraft => UiText.Get(UiTextIds.UI_WORLDHUDNAVIGATION_0024),
+            WorldHudEntry.ProxyCraft => UiText.Get(UiTextIds.UI_WORLDHUDNAVIGATION_0025),
+            WorldHudEntry.SpiritShop => UiText.Get(UiTextIds.UI_WORLDHUDNAVIGATION_0026),
+            WorldHudEntry.JianghuDuel => UiText.Get(UiTextIds.UI_WORLDHUDNAVIGATION_0027),
+            WorldHudEntry.CoreHub => UiText.Get(UiTextIds.UI_WORLDHUDNAVIGATION_0028),
+            WorldHudEntry.CityNpc => UiText.Get(UiTextIds.UI_WORLDHUDNAVIGATION_0029),
             _ => string.Empty
         };
 

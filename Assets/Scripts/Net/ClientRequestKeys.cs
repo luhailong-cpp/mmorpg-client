@@ -1,5 +1,6 @@
 using System;
 using System.Security.Cryptography;
+using MmorpgClient.Localization;
 
 namespace MmorpgClient.Net
 {
@@ -13,7 +14,7 @@ namespace MmorpgClient.Net
     public static class ClientRequestKeys
     {
         /// <summary>拿不到安全随机数时给玩家看的文案(调用方原样显示,不发包)。</summary>
-        public const string UnavailableText = "无法安全生成请求编号，本次操作未发送";
+        public static string UnavailableText => UiText.Get(UiTextIds.NET_CLIENTREQUESTKEYS_0001);
 
         /// <summary>
         /// 生成一个非 0 的随机 64 位键。用密码学随机源:自增号在重装或换设备后会撞号。

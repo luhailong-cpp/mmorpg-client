@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Security.Cryptography;
 using System.Text;
+using MmorpgClient.Localization;
 
 namespace MmorpgClient.Net
 {
@@ -496,12 +497,12 @@ namespace MmorpgClient.Net
 
         public static string Describe(string error) => error switch
         {
-            "canceled" => "已取消官方通行证登录",
-            Timeout => "授权已超时，请重新点击登录",
-            PortInUse => "本地授权回调端口被占用，请关闭冲突程序后重试",
-            StateMismatch => "授权校验失败，请重试",
-            "unsupported" => "当前安装包未开启官方通行证登录",
-            _ => "通行证服务暂时不可用，请稍后重试",
+            "canceled" => UiText.Get(UiTextIds.NET_PASSPORTOAUTHPROTOCOL_0001),
+            Timeout => UiText.Get(UiTextIds.NET_PASSPORTOAUTHPROTOCOL_0002),
+            PortInUse => UiText.Get(UiTextIds.NET_PASSPORTOAUTHPROTOCOL_0003),
+            StateMismatch => UiText.Get(UiTextIds.NET_PASSPORTOAUTHPROTOCOL_0004),
+            "unsupported" => UiText.Get(UiTextIds.NET_PASSPORTOAUTHPROTOCOL_0005),
+            _ => UiText.Get(UiTextIds.NET_PASSPORTOAUTHPROTOCOL_0006),
         };
     }
 }

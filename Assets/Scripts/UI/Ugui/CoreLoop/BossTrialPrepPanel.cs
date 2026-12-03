@@ -6,6 +6,7 @@ using MmorpgClient.UI.Ugui.Gameplay;
 using MmorpgClient.UI.Ugui.Team;
 using TMPro;
 using UnityEngine;
+using MmorpgClient.Localization;
 
 namespace MmorpgClient.UI.Ugui.CoreLoop
 {
@@ -68,7 +69,7 @@ namespace MmorpgClient.UI.Ugui.CoreLoop
             }
 
             CoreLoopUiArt.Clear(transform);
-            CoreLoopUiArt.Frame(transform, "首领试炼 · 备战", _root.OpenHub);
+            CoreLoopUiArt.Frame(transform, UiText.Get(UiTextIds.UI_CORELOOP_0030), _root.OpenHub);
             SeasonEconomyUiArt.DrawSeasonLobbyTabs(transform, 0,
                 _root.OpenBossTrials, _root.OpenRotations, _root.OpenFormalPvp);
             var weeklyAffix = _core.BuildCurrentBossTrialWeeklyAffix();
@@ -85,25 +86,25 @@ namespace MmorpgClient.UI.Ugui.CoreLoop
                     textX = 360f;
                 }
                 string resetSuffix = string.IsNullOrEmpty(weeklyAffix.ResetCountdownText)
-                    ? "与既有 10/15 份奖励池共享"
-                    : $"{weeklyAffix.ResetCountdownText} · 与既有 10/15 份奖励池共享";
+                    ? UiText.Get(UiTextIds.UI_CORELOOP_0031)
+                    : UiText.Format(UiTextIds.UI_CORELOOP_0032,weeklyAffix.ResetCountdownText);
                 var affixHead = CoreLoopUiArt.Text("WeeklyAffixHead", transform, textX, 264, 1708f - textX, 32,
-                    $"本周首领试炼五行词缀 · 【{weeklyAffix.Title}】  （{resetSuffix}）",
+                    UiText.Format(UiTextIds.UI_CORELOOP_0033,weeklyAffix.Title,resetSuffix),
                     21, CoreLoopUiArt.DeepJade, true, false);
                 affixHead.enableAutoSizing = true; affixHead.fontSizeMin = 14f; affixHead.fontSizeMax = 21f;
                 var affixBody = CoreLoopUiArt.Text("WeeklyAffixBody", transform, textX, 298, 1708f - textX, 34,
-                    $"正向：{weeklyAffix.BoonText}  |  考验：{weeklyAffix.ChallengeText}  |  推荐：{weeklyAffix.RecommendedLoadoutHint}",
+                    UiText.Format(UiTextIds.UI_CORELOOP_0034,weeklyAffix.BoonText,weeklyAffix.ChallengeText,weeklyAffix.RecommendedLoadoutHint),
                     18, CoreLoopUiArt.Ink, false, false);
                 affixBody.enableAutoSizing = true; affixBody.fontSizeMin = 13f; affixBody.fontSizeMax = 18f;
             }
             else
             {
                 CoreLoopUiArt.Text("Intro", transform, 290, 275, 1410, 55,
-                    "先读机制，再选反制。单人可携出战灵宠，组队不必凑满五人。", 28,
+                    UiText.Get(UiTextIds.UI_CORELOOP_0035), 28,
                     CoreLoopUiArt.Muted, false, true);
             }
             int claimable = _game?.TrialJournal?.ClaimableMilestoneCount ?? 0;
-            string journalLabel = claimable > 0 ? $"五行试炼志 · 可领 {claimable} 项" : "五行试炼志";
+            string journalLabel = claimable > 0 ? UiText.Format(UiTextIds.UI_CORELOOP_0036,claimable) : UiText.Get(UiTextIds.GAME_TRIALJOURNAL_0078);
             CoreLoopUiArt.Button("OpenTrialJournal", transform, 1740, 268, 420, 56,
                 journalLabel, _root.OpenTrialJournal, true, claimable > 0, 24);
 
@@ -157,7 +158,7 @@ namespace MmorpgClient.UI.Ugui.CoreLoop
                 CoreLoopUiArt.Text("Mechanic" + i, transform, x + 25, 512, innerW, 105,
                     card.CoreMechanicSummary, 20, CoreLoopUiArt.Ink, false, true);
                 CoreLoopUiArt.Text("CounterLabel" + i, transform, x + 25, 620, innerW - 110f, 30,
-                    "反制提示", 22, CoreLoopUiArt.Gold, true);
+                    UiText.Get(UiTextIds.UI_CORELOOP_0037), 22, CoreLoopUiArt.Gold, true);
                 SeasonEconomyUiArt.BossCardIntentIcons(card.BossTrialKind, out string primaryIntent, out string secondaryIntent);
                 var intent1 = QdaoUguiFactory.CreateImage("BossIntentPrimary" + i, transform, x + intentX1, 612, 42, 42,
                     SeasonEconomyUiArt.LoadIcon(primaryIntent), false);
@@ -174,7 +175,7 @@ namespace MmorpgClient.UI.Ugui.CoreLoop
                 if (card.IsHardOnly)
                 {
                     CoreLoopUiArt.Button("Hard" + i, transform, x + 18, 760, cardW - 36f, 61,
-                        card.HardUnlocked ? $"困难 +{card.HardRewardUnits} · 专属徽章" : $"困难 +{card.HardRewardUnits} · 锁",
+                        card.HardUnlocked ? UiText.Format(UiTextIds.UI_CORELOOP_0038,card.HardRewardUnits) : UiText.Format(UiTextIds.UI_CORELOOP_0039,card.HardRewardUnits),
                         () => Select(index, true), card.HardUnlocked, selected && _selectedHard, 20);
                     if (!card.HardUnlocked)
                     {
@@ -187,10 +188,10 @@ namespace MmorpgClient.UI.Ugui.CoreLoop
                 {
                     float btnW = (cardW - 50f) * 0.5f;
                     CoreLoopUiArt.Button("Normal" + i, transform, x + 18, 760, btnW, 61,
-                        "普通 +" + card.NormalRewardUnits,
+                        UiText.Get(UiTextIds.UI_CORELOOP_0040) + card.NormalRewardUnits,
                         () => Select(index, false), true, selected && !_selectedHard, 20);
                     CoreLoopUiArt.Button("Hard" + i, transform, x + 32f + btnW, 760, btnW, 61,
-                        card.HardUnlocked ? "困难 +" + card.HardRewardUnits : "困难 +" + card.HardRewardUnits + " · 锁",
+                        card.HardUnlocked ? UiText.Get(UiTextIds.UI_CORELOOP_0041) + card.HardRewardUnits : UiText.Get(UiTextIds.UI_CORELOOP_0041) + card.HardRewardUnits + UiText.Get(UiTextIds.UI_CORELOOP_0042),
                         () => Select(index, true), card.HardUnlocked, selected && _selectedHard, 20);
                     if (!card.HardUnlocked)
                     {
@@ -210,25 +211,25 @@ namespace MmorpgClient.UI.Ugui.CoreLoop
             bool hasTeam = teamReady && team.HasTeam;
             int partySize = hasTeam ? team.Snapshot.Members.Count : 1;
             bool canLead = teamReady && (!hasTeam || team.IsLeader) && selectedDungeon != 0u && difficultyUnlocked;
-            string enterLabel = !difficultyUnlocked ? "尚未解锁困难难度"
-                : !teamReady ? "队伍状态同步中"
-                : hasTeam && !team.IsLeader ? "请队长发起试炼"
-                : hasTeam ? $"按当前队伍 {partySize} 人立即开战"
-                : "单人带出战灵宠立即开战";
+            string enterLabel = !difficultyUnlocked ? UiText.Get(UiTextIds.UI_CORELOOP_0043)
+                : !teamReady ? UiText.Get(UiTextIds.UI_CORELOOP_0044)
+                : hasTeam && !team.IsLeader ? UiText.Get(UiTextIds.UI_CORELOOP_0045)
+                : hasTeam ? UiText.Format(UiTextIds.UI_CORELOOP_0046,partySize)
+                : UiText.Get(UiTextIds.UI_CORELOOP_0047);
             string teamHint = !difficultyUnlocked ? selectedCard.HardLockHint
-                : !teamReady ? "当前队伍信息待同步"
-                : hasTeam ? $"当前队伍 {partySize}/{team.Snapshot.Capacity} 人 · 无需凑满 5 人 · {(team.IsLeader ? "你是队长" : "请队长发起")}"
-                : "当前单人 · 可直接入场";
+                : !teamReady ? UiText.Get(UiTextIds.UI_CORELOOP_0048)
+                : hasTeam ? UiText.Format(UiTextIds.UI_CORELOOP_0051,partySize,team.Snapshot.Capacity,(team.IsLeader ? UiText.Get(UiTextIds.UI_CORELOOP_0049) : UiText.Get(UiTextIds.UI_CORELOOP_0050)))
+                : UiText.Get(UiTextIds.UI_CORELOOP_0052);
             var tradableIcon = QdaoUguiFactory.CreateImage("RewardTradableBadge", transform, 366, 844, 40, 40,
                 SeasonEconomyUiArt.LoadIcon("badge_tradable_tag"), false);
             tradableIcon.preserveAspect = true;
             tradableIcon.gameObject.SetActive(tradableIcon.sprite != null);
             CoreLoopUiArt.Text("RewardRule", transform, tradableIcon.sprite != null ? 414 : 366, 840, 1296, 42,
                 selectedCard.IsHardOnly
-                    ? "双卫同阵（仅困难）：与困难单卫共享 15 份材料上限，额外解锁试炼志「破阵双绝」徽章。"
+                    ? UiText.Get(UiTextIds.UI_CORELOOP_0053)
                     : _selectedHard
-                        ? "困难胜局：基础 10 + 困难绑定加量 5（含至多 1 份可交易）；全队成员均须已解锁困难。"
-                        : "普通胜局：基础材料奖励，含至多 1 份可交易。", 22, CoreLoopUiArt.Muted);
+                        ? UiText.Get(UiTextIds.UI_CORELOOP_0054)
+                        : UiText.Get(UiTextIds.UI_CORELOOP_0055), 22, CoreLoopUiArt.Muted);
             PreBattleLoadoutQuickBar.RenderForFeatures(
                 transform, "BossTrialLoadoutQuickBar", 366f, 890f, 1342f, 62f,
                 _game?.Features, _game?.Battle?.Phase ?? BattlePhase.None, _root.ShowToast);

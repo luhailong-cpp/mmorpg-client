@@ -8,6 +8,7 @@ using MmorpgClient.Game.Battle;
 using MmorpgClient.Net;
 using MmorpgClient.Net.Generated;
 using Trade;
+using MmorpgClient.Localization;
 
 namespace MmorpgClient.Game.Jubaozhai
 {
@@ -93,7 +94,7 @@ namespace MmorpgClient.Game.Jubaozhai
             ++_generation; Busy = false; _orders.Clear();
             _refreshedTerminalOrders.Clear(); _refreshedTerminalMarkets.Clear();
             _sellerCredits.Clear(); _marketRefPrices.Clear(); _tradeQuotas.Clear(); _officialSkusById.Clear();
-            Status = HasPendingWrite ? "有待确认交易，请恢复原请求。" : "";
+            Status = HasPendingWrite ? UiText.Get(UiTextIds.GAME_JUBAOZHAI_0001) : "";
             Changed?.Invoke();
         }
 
@@ -101,7 +102,7 @@ namespace MmorpgClient.Game.Jubaozhai
         {
             ++_generation; Busy = false; RequiresReconnect = true;
             _officialSkusById.Clear();
-            Status = "连接已断开；交易记录已保留，重连后可恢复。";
+            Status = UiText.Get(UiTextIds.GAME_JUBAOZHAI_0002);
             Changed?.Invoke();
         }
 
@@ -188,10 +189,10 @@ namespace MmorpgClient.Game.Jubaozhai
             if (_disposed) return;
             ObserveConnection();
             bool replay = replayRecord != null;
-            if (!_net.IsReady || _net.PlayerId == 0) { SetStatus("请进入角色后操作。"); return; }
-            if (Busy) { SetStatus("正在处理，请稍候。"); return; }
-            if (RequiresReconnect) { SetStatus("请求状态未确认，请重新连接后恢复。"); return; }
-            if (write && HasPendingWrite && !replay) { SetStatus("请先恢复已有的待确认交易。"); return; }
+            if (!_net.IsReady || _net.PlayerId == 0) { SetStatus(UiText.Get(UiTextIds.GAME_JUBAOZHAI_0003)); return; }
+            if (Busy) { SetStatus(UiText.Get(UiTextIds.GAME_JUBAOZHAI_0004)); return; }
+            if (RequiresReconnect) { SetStatus(UiText.Get(UiTextIds.GAME_JUBAOZHAI_0005)); return; }
+            if (write && HasPendingWrite && !replay) { SetStatus(UiText.Get(UiTextIds.GAME_JUBAOZHAI_0006)); return; }
             ulong player = _net.PlayerId;
             string savedRequest = replayRecord;
             if (write && !replay)
@@ -199,13 +200,13 @@ namespace MmorpgClient.Game.Jubaozhai
                 // 存原始protobuf，不再造第二份业务结构或重新生成幂等号。
                 savedRequest = method.ToString(CultureInfo.InvariantCulture) + ":" + Convert.ToBase64String(request.ToByteArray());
                 try { _recovery.Save(player, savedRequest); }
-                catch (Exception) { SetStatus("交易请求未能安全保存，请检查本机存储后重试。"); return; }
+                catch (Exception) { SetStatus(UiText.Get(UiTextIds.GAME_JUBAOZHAI_0007)); return; }
             }
             if (write && replay && _recovery.Load(player) != savedRequest)
-            { SetStatus("待确认记录已变化，请重新读取后恢复。"); return; }
+            { SetStatus(UiText.Get(UiTextIds.GAME_GUILD_0064)); return; }
             int generation = ++_generation;
             object connection = _connection;
-            Busy = true; SetStatus(write ? "交易已提交，正在确认…" : "正在读取…");
+            Busy = true; SetStatus(write ? UiText.Get(UiTextIds.GAME_JUBAOZHAI_0008) : UiText.Get(UiTextIds.GAME_JUBAOZHAI_0009));
             // 传输保证主线程回调；首个成功或错误先封口，迟到结果不得改恢复记录或已发布状态。
             bool completed = false;
             _net.Call(method, request, parser, response =>
@@ -225,10 +226,10 @@ namespace MmorpgClient.Game.Jubaozhai
                 if (write && !uncertain)
                 {
                     try { _recovery.Clear(player, savedRequest); }
-                    catch (Exception) { SetStatus("服务端已回复；本机恢复记录尚未清理，可安全重查原请求。"); return; }
+                    catch (Exception) { SetStatus(UiText.Get(UiTextIds.GAME_JUBAOZHAI_0010)); return; }
                 }
-                if (uncertain) { SetStatus("服务端尚未确认最终结果，请恢复原请求。"); return; }
-                Status = tip == 0 ? "已收到服务端确认。" : JubaozhaiClient.DescribeTip(tip);
+                if (uncertain) { SetStatus(UiText.Get(UiTextIds.GAME_JUBAOZHAI_0011)); return; }
+                Status = tip == 0 ? UiText.Get(UiTextIds.GAME_JUBAOZHAI_0012) : JubaozhaiClient.DescribeTip(tip);
                 if (tip == 0 || completeReply) { Apply(response); Response?.Invoke(response); }
                 Changed?.Invoke();
             }, error =>
@@ -237,7 +238,7 @@ namespace MmorpgClient.Game.Jubaozhai
                 completed = true;
                 Busy = false;
                 if (error == JubaozhaiClient.TimeoutError) RequiresReconnect = true;
-                SetStatus(write ? "结果暂未确认；请恢复原请求，勿重复下单。" : "读取失败，请稍后重试。");
+                SetStatus(write ? UiText.Get(UiTextIds.GAME_JUBAOZHAI_0013) : UiText.Get(UiTextIds.GAME_JUBAOZHAI_0014));
             });
         }
 
@@ -251,7 +252,7 @@ namespace MmorpgClient.Game.Jubaozhai
             string saved = _recovery.Load(_net.PlayerId);
             int separator = saved.IndexOf(':');
             if (separator < 1 || !uint.TryParse(saved.Substring(0, separator), out uint method))
-            { SetStatus(string.IsNullOrEmpty(saved) ? "没有可恢复的交易请求。" : "交易恢复记录无法读取，请保留记录并联系支持。"); return; }
+            { SetStatus(string.IsNullOrEmpty(saved) ? UiText.Get(UiTextIds.GAME_JUBAOZHAI_0015) : UiText.Get(UiTextIds.GAME_JUBAOZHAI_0016)); return; }
             try
             {
                 byte[] payload = Convert.FromBase64String(saved.Substring(separator + 1));
@@ -274,10 +275,10 @@ namespace MmorpgClient.Game.Jubaozhai
                     case ClientPlayerJubaozhaiRpc.BuyRmbConsignmentMessageId: Send(method, BuyRmbConsignmentRequest.Parser.ParseFrom(payload), CommerceOrderResponse.Parser, true, saved); break;
                     case ClientPlayerJubaozhaiRpc.CancelRmbConsignmentMessageId: Send(method, CancelRmbConsignmentRequest.Parser.ParseFrom(payload), RmbConsignmentResponse.Parser, true, saved); break;
                     case ClientPlayerJubaozhaiRpc.CreateWithdrawalMessageId: Send(method, CreateWithdrawalRequest.Parser.ParseFrom(payload), WithdrawalResponse.Parser, true, saved); break;
-                    default: SetStatus("交易恢复记录版本不支持，请保留记录并联系支持。"); break;
+                    default: SetStatus(UiText.Get(UiTextIds.GAME_JUBAOZHAI_0017)); break;
                 }
             }
-            catch (Exception) { SetStatus("交易恢复记录无法读取，请保留记录并联系支持。"); }
+            catch (Exception) { SetStatus(UiText.Get(UiTextIds.GAME_JUBAOZHAI_0016)); }
         }
 
         public void ListSkus(ulong after = 0) => Send(MessageIds.JubaozhaiListOfficialSkus, new ListOfficialSkusRequest { AfterSkuId = after, Limit = 8 }, ListOfficialSkusResponse.Parser, false);

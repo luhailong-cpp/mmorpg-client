@@ -3,6 +3,7 @@ using MmorpgClient.Game.FestivalBeast;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+using MmorpgClient.Localization;
 
 namespace MmorpgClient.UI.Ugui.FestivalBeast
 {
@@ -59,7 +60,7 @@ namespace MmorpgClient.UI.Ugui.FestivalBeast
             FestivalBeastUiArt.Clear(transform);
 
             var frame = FestivalBeastUiArt.Rect("MainFrameRoot", transform, FrameX, FrameY, FrameW, FrameH);
-            string titleText = vm.IsDemoPreview ? vm.ActivityTitle + "（演示）" : vm.ActivityTitle;
+            string titleText = vm.IsDemoPreview ? vm.ActivityTitle + UiText.Get(UiTextIds.UI_FESTIVALBEAST_0004) : vm.ActivityTitle;
             var shell = QdaoWindowShellV3.MountCenteredOnFrame(
                 frame, FrameW, FrameH, QdaoWindowShellKind.FestivalSpring, 1030f,
                 titleText, _onClose,
@@ -91,15 +92,15 @@ namespace MmorpgClient.UI.Ugui.FestivalBeast
             }
 
             FestivalBeastUiArt.Button("TopRulesBtn", frame, 1424f, 90f, 126f, 52f,
-                "规则", _onOpenRules, enabled: true, primary: false, fontSize: 22f);
+                UiText.Get(UiTextIds.UI_FESTIVALBEAST_0005), _onOpenRules, enabled: true, primary: false, fontSize: 22f);
             FestivalBeastUiArt.Button("TopRefreshBtn", frame, 1562f, 90f, 128f, 52f,
-                "刷新", _onRefresh, enabled: vm.ShowRefreshButton, primary: false, fontSize: 22f);
+                UiText.Get(UiTextIds.UI_BATTLE_0456), _onRefresh, enabled: vm.ShowRefreshButton, primary: false, fontSize: 22f);
 
             // 左侧：春禧兽展示台与立绘
             FestivalBeastUiArt.SimpleImage("PetPedestal", frame, 64f, 182f, 500f, 560f, "pet_display", new Color(0.92f, 0.89f, 0.8f, 0.5f));
             FestivalBeastUiArt.SimpleImage("BeastIllustration", frame, 82f, 178f, 470f, 430f, "beast_illustration", Color.clear);
             FestivalBeastUiArt.Text("BeastNameTag", frame, 94f, 704f, 440f, 44f,
-                "春禧兽 · 专属活动神兽", 24f, FestivalBeastUiArt.DeepJade, bold: true, alignment: TextAlignmentOptions.Center, autoSize: true);
+                UiText.Get(UiTextIds.UI_FESTIVALBEAST_0006), 24f, FestivalBeastUiArt.DeepJade, bold: true, alignment: TextAlignmentOptions.Center, autoSize: true);
             if (vm.ShowClaimedPetReceipt)
             {
                 FestivalBeastUiArt.SlicedImage("ClaimReceiptCard", frame, 64f, 754f, 500f, 96f, "content_card", new Color(0.89f, 0.94f, 0.88f, 0.98f));
@@ -132,7 +133,7 @@ namespace MmorpgClient.UI.Ugui.FestivalBeast
                     done ? "progress_done" : "progress_pending", done ? FestivalBeastUiArt.DeepJade : FestivalBeastUiArt.Muted);
             }
             FestivalBeastUiArt.Text("ProgressNote", frame, rightX + 830f, 240f, 232f, 72f,
-                $"累计 {required} 胜领宠\n（非分档宝箱）", 19f, FestivalBeastUiArt.Muted, wrap: true, alignment: TextAlignmentOptions.Center);
+                UiText.Format(UiTextIds.UI_FESTIVALBEAST_0007,required), 19f, FestivalBeastUiArt.Muted, wrap: true, alignment: TextAlignmentOptions.Center);
 
             // 收益区：独立两行，严格区分「今日/当期还能赚取」与「已赚取未领取跨日余额」
             FestivalBeastUiArt.SlicedImage("EarnableRow", frame, rightX, 360f, rightW, 74f, "info_row", FestivalBeastUiArt.Ivory);
@@ -145,7 +146,7 @@ namespace MmorpgClient.UI.Ugui.FestivalBeast
             FestivalBeastUiArt.Text("AvailableText", frame, rightX + 80f, 452f, rightW - 280f, 58f,
                 vm.AvailableMaterialText, 22f, FestivalBeastUiArt.DeepJade, bold: true, wrap: true, autoSize: true);
             FestivalBeastUiArt.Button("MaterialClaimJumpBtn", frame, rightX + rightW - 186f, 455f, 168f, 52f,
-                "领取材料", _onOpenMaterialClaim, enabled: vm.CanJumpMaterialClaim, primary: false, fontSize: 21f);
+                UiText.Get(UiTextIds.UI_FESTIVALBEAST_0008), _onOpenMaterialClaim, enabled: vm.CanJumpMaterialClaim, primary: false, fontSize: 21f);
 
             // 准备区：当前出战宝宝 + 查看宝宝入口 + 点名机制短说明
             FestivalBeastUiArt.SimpleImage("PetPrepSlot", frame, rightX, 534f, rightW, 146f, "pet_info_slot", FestivalBeastUiArt.Ivory, preserveAspect: false);
@@ -158,7 +159,7 @@ namespace MmorpgClient.UI.Ugui.FestivalBeast
             FestivalBeastUiArt.Text("CombatTipText", frame, rightX + 148f, 624f, rightW - 350f, 42f,
                 vm.CombatTipText, 19f, FestivalBeastUiArt.WarnAmber, bold: true, wrap: true, autoSize: true);
             FestivalBeastUiArt.Button("ViewPetsBtn", frame, rightX + rightW - 186f, 580f, 168f, 56f,
-                "查看宝宝", _onOpenPets, enabled: true, primary: false, fontSize: 22f);
+                UiText.Get(UiTextIds.UI_FESTIVALBEAST_0009), _onOpenPets, enabled: true, primary: false, fontSize: 22f);
 
             // 状态提示行（异常 / 恢复 / 未同步）
             if (!string.IsNullOrEmpty(vm.StatusBannerText))
@@ -170,12 +171,12 @@ namespace MmorpgClient.UI.Ugui.FestivalBeast
 
             // 底部按钮行：活动规则 + 低优先级人物外观 + 严格优先级主按钮
             FestivalBeastUiArt.Button("BottomRulesBtn", frame, rightX, 748f, 210f, 76f,
-                "活动规则", _onOpenRules, enabled: true, primary: false, fontSize: 26f);
+                UiText.Get(UiTextIds.UI_FESTIVALBEAST_0010), _onOpenRules, enabled: true, primary: false, fontSize: 26f);
 
             if (vm.ShowAppearanceEntry)
             {
                 FestivalBeastUiArt.Button("AppearanceEntryBtn", frame, rightX + 228f, 756f, 178f, 60f,
-                    "人物外观", _onOpenAppearance, enabled: true, primary: false, fontSize: 21f);
+                    UiText.Get(UiTextIds.UI_FESTIVALBEAST_0011), _onOpenAppearance, enabled: true, primary: false, fontSize: 21f);
             }
 
             if (vm.PrimaryButtonKind != FestivalBeastPrimaryButtonKind.Hidden)

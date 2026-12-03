@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using MmorpgClient.World.Tianyong;
 using UnityEngine;
+using MmorpgClient.Localization;
 
 namespace MmorpgClient.World
 {
@@ -315,7 +316,7 @@ namespace MmorpgClient.World
             if (!string.IsNullOrEmpty(name)) return name;
             return v.Kind switch
             {
-                ActorKind.Player => "玩家",
+                ActorKind.Player => UiText.Get(UiTextIds.WORLD_ACTORWORLD_0001),
                 ActorKind.Npc => "NPC",
                 _ => "?",
             };

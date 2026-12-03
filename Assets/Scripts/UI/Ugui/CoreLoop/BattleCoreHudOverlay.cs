@@ -5,6 +5,7 @@ using MmorpgClient.UI.Ugui.Battle;
 using MmorpgClient.UI.Ugui.Tweening;
 using TMPro;
 using UnityEngine;
+using MmorpgClient.Localization;
 
 namespace MmorpgClient.UI.Ugui.CoreLoop
 {
@@ -163,7 +164,7 @@ namespace MmorpgClient.UI.Ugui.CoreLoop
                     uint myForm = myTeam == 0u ? liveState.TeamAFormationId : liveState.TeamBFormationId;
                     uint enemyForm = myTeam == 0u ? liveState.TeamBFormationId : liveState.TeamAFormationId;
                     string counter = WuxingExpansionModels.FormationCounterLabel(myForm, enemyForm);
-                    string fText = $"阵法：{WuxingExpansionModels.FormationName(myForm)} vs {WuxingExpansionModels.FormationName(enemyForm)}";
+                    string fText = UiText.Format(UiTextIds.UI_CORELOOP_0001,WuxingExpansionModels.FormationName(myForm),WuxingExpansionModels.FormationName(enemyForm));
                     if (!string.IsNullOrEmpty(counter)) fText += $"（{counter}）";
                     wuxingTags.Add(fText);
                 }
@@ -174,8 +175,8 @@ namespace MmorpgClient.UI.Ugui.CoreLoop
                     if (tc.RealmVersion >= WuxingExpansionModels.RealmV2Version)
                     {
                         string nodeLbl = WuxingExpansionModels.RealmNodeKindLabel(tc.NodeKind);
-                        string tag = $"五行奇策 · 第{tc.Floor}/{WuxingExpansionModels.RealmV2MaxNodes}关({nodeLbl}) · [{ley}脉] · {tc.ActiveSigilIds.Count}奇策";
-                        if (tc.UseFreePreset) tag += " · 公平3×3";
+                        string tag = UiText.Format(UiTextIds.UI_CORELOOP_0002,tc.Floor,WuxingExpansionModels.RealmV2MaxNodes,nodeLbl,ley,tc.ActiveSigilIds.Count);
+                        if (tc.UseFreePreset) tag += UiText.Get(UiTextIds.GAME_CORELOOP_0392);
                         if (tc.ActiveResonanceElement > 0u)
                         {
                             string resName = WuxingExpansionModels.ResonanceName(tc.ActiveResonanceElement);
@@ -185,7 +186,7 @@ namespace MmorpgClient.UI.Ugui.CoreLoop
                     }
                     else
                     {
-                        wuxingTags.Add($"五行幻境 · 第{tc.Floor}层 · [{ley}脉] · {tc.ActiveSigilIds.Count}符印");
+                        wuxingTags.Add(UiText.Format(UiTextIds.UI_CORELOOP_0003,tc.Floor,ley,tc.ActiveSigilIds.Count));
                     }
                 }
                 if (liveState.TacticalPuzzleContext?.Spec != null)
@@ -193,20 +194,20 @@ namespace MmorpgClient.UI.Ugui.CoreLoop
                     var pSpec = liveState.TacticalPuzzleContext.Spec;
                     if (pSpec.LeylineElement != global::TournamentLeylineElement.TournamentLeylineUnspecified)
                     {
-                        wuxingTags.Add("残局阵眼 · " + MmorpgClient.Game.TacticalPuzzle.TacticalPuzzleModels.LeylineName(pSpec.LeylineElement));
+                        wuxingTags.Add(UiText.Get(UiTextIds.UI_CORELOOP_0004) + MmorpgClient.Game.TacticalPuzzle.TacticalPuzzleModels.LeylineName(pSpec.LeylineElement));
                     }
                     if (pSpec.BannedSkillId != 0u)
                     {
-                        wuxingTags.Add("本局禁招 · " + MmorpgClient.Game.TacticalPuzzle.TacticalPuzzleModels.PresetSkillName(pSpec.BannedSkillId));
+                        wuxingTags.Add(UiText.Get(UiTextIds.UI_CORELOOP_0005) + MmorpgClient.Game.TacticalPuzzle.TacticalPuzzleModels.PresetSkillName(pSpec.BannedSkillId));
                     }
                 }
                 if (liveState.CustomDuelRules != null)
                 {
-                    wuxingTags.Add("切磋坊 · " + WuxingExpansionModels.FormatCustomDuelRulesSummary(liveState.CustomDuelRules));
+                    wuxingTags.Add(UiText.Get(UiTextIds.UI_CORELOOP_0006) + WuxingExpansionModels.FormatCustomDuelRulesSummary(liveState.CustomDuelRules));
                 }
                 if ((liveState.TrialVowMask & MmorpgClient.Game.TrialJournal.TrialJournalModels.VowMaskAll) != 0u)
                 {
-                    wuxingTags.Add("试炼誓约 · " + MmorpgClient.Game.TrialJournal.TrialJournalModels.FormatVowSummary(liveState.TrialVowMask));
+                    wuxingTags.Add(UiText.Get(UiTextIds.UI_CORELOOP_0007) + MmorpgClient.Game.TrialJournal.TrialJournalModels.FormatVowSummary(liveState.TrialVowMask));
                 }
                 if (wuxingTags.Count > 0)
                 {
@@ -224,7 +225,7 @@ namespace MmorpgClient.UI.Ugui.CoreLoop
                     CoreLoopUiArt.Image("WuxingSynergyBanner", topBanners, 880f, nextY, 800f, 40f,
                         "hud-strip", new Color(0.13f, 0.44f, 0.32f, 0.94f), raycast: false);
                     CoreLoopUiArt.Text("WuxingSynergyText", topBanners, 896f, nextY + 2f, 768f, 36f,
-                        "★ 人宠五行相生合击触发 · 本回合伤害／治疗／护盾 +10% ★",
+                        UiText.Get(UiTextIds.UI_CORELOOP_0008),
                         19f, SeasonV1UiArt.BadgeIvoryText, true, false, TextAlignmentOptions.Center);
                     nextY += 44f;
                 }
@@ -239,7 +240,7 @@ namespace MmorpgClient.UI.Ugui.CoreLoop
                     SeasonEconomyUiArt.CreateSlicedOrSimple(topBanners, "BossPhaseBadgePlate", 772f, nextY, 314f, 56f,
                         phaseSprite, CoreLoopUiArt.Warning, raycast: false);
                     var phaseLbl = CoreLoopUiArt.Text("BossPhaseBadge", topBanners, 824f, nextY + 6f, 210f, 44f,
-                        "二阶段 · 破釜决战", 22f, CoreLoopUiArt.Ivory, true, false, TextAlignmentOptions.Center);
+                        UiText.Get(UiTextIds.UI_CORELOOP_0009), 22f, CoreLoopUiArt.Ivory, true, false, TextAlignmentOptions.Center);
                     phaseLbl.enableAutoSizing = true;
                     phaseLbl.fontSizeMin = 15f;
                     phaseLbl.fontSizeMax = 22f;
@@ -249,9 +250,9 @@ namespace MmorpgClient.UI.Ugui.CoreLoop
                 else
                 {
                     string phaseLabel = CoreGameplayLoopModels.IsWildBossTrialKind(hud.BossTrialKind)
-                        ? (hud.BossTrialKind == CoreGameplayLoopModels.BossTrialKindWildWind ? "八景岛 · 明雷"
-                            : (hud.BossTrialKind == CoreGameplayLoopModels.BossTrialKindWildBell ? "碧渊水宫 · 明雷" : "月汐湾 · 明雷"))
-                        : (hud.IsBossPhaseTwo ? "二阶段 · 决战姿态" : "一阶段");
+                        ? (hud.BossTrialKind == CoreGameplayLoopModels.BossTrialKindWildWind ? UiText.Get(UiTextIds.UI_CORELOOP_0010)
+                            : (hud.BossTrialKind == CoreGameplayLoopModels.BossTrialKindWildBell ? UiText.Get(UiTextIds.UI_CORELOOP_0011) : UiText.Get(UiTextIds.UI_CORELOOP_0012)))
+                        : (hud.IsBossPhaseTwo ? UiText.Get(UiTextIds.UI_CORELOOP_0013) : UiText.Get(UiTextIds.UI_CORELOOP_0014));
                     CoreLoopUiArt.Badge(topBanners, "BossPhaseBadge", 772f, nextY, 240f,
                         phaseLabel, hud.IsBossPhaseTwo ? CoreLoopUiArt.Warning : CoreLoopUiArt.DeepJade);
                 }
@@ -259,13 +260,13 @@ namespace MmorpgClient.UI.Ugui.CoreLoop
                 if (hud.HasBossWeeklyAffix)
                     chips.Add(hud.BossWeeklyAffix.ShortChipText);
                 if (hud.IsBossExposed)
-                    chips.Add($"破绽 +{hud.BossExposedPct}%（至 R{hud.BossExposedUntilRound} 末）");
+                    chips.Add(UiText.Format(UiTextIds.UI_CORELOOP_0015,hud.BossExposedPct,hud.BossExposedUntilRound));
                 if (hud.BossMomentumStacks > 0u)
-                    chips.Add($"蓄势 {hud.BossMomentumStacks}/3（可驱散）");
+                    chips.Add(UiText.Format(UiTextIds.UI_CORELOOP_0016,hud.BossMomentumStacks));
                 if (hud.HasBossStance)
                 {
-                    string stanceName = hud.BossStanceType == 1u ? "物防联防阵" : "法防联防阵";
-                    chips.Add($"{stanceName} · 余 {hud.BossStanceRemainRounds} 回合（可驱散）");
+                    string stanceName = hud.BossStanceType == 1u ? UiText.Get(UiTextIds.UI_CORELOOP_0017) : UiText.Get(UiTextIds.UI_CORELOOP_0018);
+                    chips.Add(UiText.Format(UiTextIds.UI_CORELOOP_0019,stanceName,hud.BossStanceRemainRounds));
                 }
                 string summary = chips.Count > 0 ? string.Join("   |   ", chips) : hud.BossStatusSummaryText;
                 if (!string.IsNullOrEmpty(summary))
@@ -358,8 +359,8 @@ namespace MmorpgClient.UI.Ugui.CoreLoop
                 _lastEscalationStacks = stacks;
                 uint dmgPct = stacks * 10u;
                 uint healCut = stacks * 10u > 80u ? 80u : stacks * 10u;
-                string escTitle = stacks > 0u ? $"战意渐盛 · 第 {stacks} 层" : $"下一回合（第 {escStart} 回合）开启「战意渐盛」";
-                string escSub = stacks > 0u ? $"伤害 +{dmgPct}% · 治疗与新盾 -{healCut}%" : "伤害每回合 +10% · 治疗与新盾 -10%";
+                string escTitle = stacks > 0u ? UiText.Format(UiTextIds.UI_CORELOOP_0020,stacks) : UiText.Format(UiTextIds.UI_CORELOOP_0021,escStart);
+                string escSub = stacks > 0u ? UiText.Format(UiTextIds.UI_CORELOOP_0022,dmgPct,healCut) : UiText.Get(UiTextIds.UI_CORELOOP_0023);
                 var fireSprite = CoreLoopUiArt.LoadV2("banner_escalation_fire");
                 var escSprite = fireSprite ?? SeasonEconomyUiArt.LoadRankedPlayV2Control("escalation-badge-base")
                     ?? SeasonEconomyUiArt.LoadBattleArenaControl("escalation-cinnabar");
@@ -454,7 +455,7 @@ namespace MmorpgClient.UI.Ugui.CoreLoop
                     CoreLoopUiArt.Image("SeasonWeeklyAffixHudBack", topBanners, 960f, nextY, 640f, 34f,
                         "hud-strip", new Color(.89f, .95f, .91f, .92f), raycast: false);
                     var affixLbl = CoreLoopUiArt.Text("SeasonWeeklyAffixHudText", topBanners, 976f, nextY + 2f, 608f, 30f,
-                        $"本周环境 · {affixName}（{affixDetail}）", 17f, CoreLoopUiArt.DeepJade,
+                        UiText.Format(UiTextIds.UI_CORELOOP_0024,affixName,affixDetail), 17f, CoreLoopUiArt.DeepJade,
                         true, false, TextAlignmentOptions.Center);
                     affixLbl.enableAutoSizing = true; affixLbl.fontSizeMin = 12f; affixLbl.fontSizeMax = 17f;
                     nextY += 40f;
@@ -477,7 +478,7 @@ namespace MmorpgClient.UI.Ugui.CoreLoop
                         icon.preserveAspect = true;
                     }
                     var shortTitle = CoreLoopUiArt.Text("PolarityShort", topBanners, 1152f, nextY + 34f, 256f, 46f,
-                        phys ? "物势当令 · 物伤 +15%" : "法势当令 · 法伤 +15%", 22f,
+                        phys ? UiText.Get(UiTextIds.UI_CORELOOP_0025) : UiText.Get(UiTextIds.UI_CORELOOP_0026), 22f,
                         phys ? CoreLoopUiArt.Warning : CoreLoopUiArt.DeepJade, true, false, TextAlignmentOptions.Center);
                     shortTitle.enableAutoSizing = true;
                     shortTitle.fontSizeMin = 15f;
@@ -535,8 +536,8 @@ namespace MmorpgClient.UI.Ugui.CoreLoop
                         CoreLoopUiArt.Image("GuardHpFill", topBanners, barX + 2f, barY + 2f, Mathf.Max(2f, (barW - 4f) * hpRatio), barH - 4f,
                             null, hpRatio <= 0.3f ? CoreLoopUiArt.Warning : CoreLoopUiArt.Jade, raycast: false);
                     string guardLabel = hasGuardHp
-                        ? $"须保全 · {guardName} {guardHp}/{guardMaxHp}"
-                        : "须保全 · " + hud.ProtectedGuardBannerText;
+                        ? UiText.Format(UiTextIds.UI_CORELOOP_0027,guardName,guardHp,guardMaxHp)
+                        : UiText.Get(UiTextIds.UI_CORELOOP_0028) + hud.ProtectedGuardBannerText;
                     var guardText = CoreLoopUiArt.Text("Guard", topBanners, barX + 6f, barY, barW - 12f, barH,
                         guardLabel, 17f, CoreLoopUiArt.Ivory, true, false, TextAlignmentOptions.Center);
                     guardText.enableAutoSizing = true;
@@ -549,7 +550,7 @@ namespace MmorpgClient.UI.Ugui.CoreLoop
                     CoreLoopUiArt.Image("GuardBanner", topBanners, 770f, nextY, 1020f, 48f,
                         "hud-strip", new Color(.93f, .9f, .78f, .92f), raycast: false);
                     CoreLoopUiArt.Text("Guard", topBanners, 794f, nextY + 2f, 972f, 44f,
-                        hasGuardHp ? $"须保全 · {guardName} {guardHp}/{guardMaxHp}" : "须保全 · " + hud.ProtectedGuardBannerText,
+                        hasGuardHp ? UiText.Format(UiTextIds.UI_CORELOOP_0027,guardName,guardHp,guardMaxHp) : UiText.Get(UiTextIds.UI_CORELOOP_0028) + hud.ProtectedGuardBannerText,
                         22f, CoreLoopUiArt.DeepJade, true, false, TextAlignmentOptions.Center);
                     nextY += 54f;
                 }
@@ -624,7 +625,7 @@ namespace MmorpgClient.UI.Ugui.CoreLoop
             CoreLoopUiArt.Image("PetActionHintBack", transform, 36f, 1010f, 640f, 52f,
                 "hud-strip", new Color(.95f, .92f, .83f, .9f), raycast: false);
             CoreLoopUiArt.Text("PetActionHint", transform, 52f, 1014f, 608f, 44f,
-                "宝宝选招：攻击／障碍／辅助三类合计施放 1 招",
+                UiText.Get(UiTextIds.UI_CORELOOP_0029),
                 19f, CoreLoopUiArt.DeepJade, true, false, TextAlignmentOptions.MidlineLeft);
         }
     }

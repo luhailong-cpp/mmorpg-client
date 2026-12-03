@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using MmorpgClient.Localization;
 
 namespace MmorpgClient.Game.Appearance
 {
@@ -177,12 +178,12 @@ namespace MmorpgClient.Game.Appearance
             if (!CanBuySeriesBundle(series)) return string.Empty;
             double fold = Math.Round(series.BundleDiscountBps / 1000.0, 1, MidpointRounding.AwayFromZero);
             string foldText = Math.Abs(fold - Math.Round(fold)) < 0.05
-                ? $"{(int)Math.Round(fold)}折"
-                : $"{fold:0.0}折";
+                ? UiText.Format(UiTextIds.GAME_APPEARANCE_0165,(int)Math.Round(fold))
+                : UiText.Format(UiTextIds.GAME_APPEARANCE_0166,fold);
             ulong saved = SeriesBundleSavingsDiamond(series);
             return saved > 0
-                ? $"{foldText}补齐 · {series.BundleDiscountDiamond}灵石(省{saved})"
-                : $"{foldText}补齐 · {series.BundleDiscountDiamond}灵石";
+                ? UiText.Format(UiTextIds.GAME_APPEARANCE_0167,foldText,series.BundleDiscountDiamond,saved)
+                : UiText.Format(UiTextIds.GAME_APPEARANCE_0168,foldText,series.BundleDiscountDiamond);
         }
     }
 }

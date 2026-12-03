@@ -11,6 +11,7 @@ using MmorpgClient.World;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+using MmorpgClient.Localization;
 
 namespace MmorpgClient.UI.Ugui.Gameplay
 {
@@ -155,7 +156,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
         {
             // 顶部四类别页签：人物 / 灵宠 / 特效 / 排面
             _categoryTabBar = QdaoUguiFactory.CreateRect("WardrobeCategoryTabBar", mainRoot, 68f, 24f, 640f, 56f);
-            string[] tabLabels = { "人物", "灵宠", "特效", "排面" };
+            string[] tabLabels = { UiText.Get(UiTextIds.UI_ATTRIBUTE_0004), UiText.Get(UiTextIds.GAME_BATTLE_0168), UiText.Get(UiTextIds.UI_GAMEPLAY_0070), UiText.Get(UiTextIds.UI_GAMEPLAY_0071) };
             for (int i = 0; i < 4; i++)
             {
                 int idx = i;
@@ -187,7 +188,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             _cosmeticsRoot = QdaoUguiFactory.CreateRect("WardrobeCosmeticsRoot", mainRoot,
                 0f, 0f, AppearanceUiArt.FrameWidth, AppearanceUiArt.MainBodyHeight);
 
-            _cosmeticCompactBackBtn = CreateCosmeticTextButton(_cosmeticsRoot, "CosmeticBackToList", "< 返回列表",
+            _cosmeticCompactBackBtn = CreateCosmeticTextButton(_cosmeticsRoot, "CosmeticBackToList", UiText.Get(UiTextIds.UI_GAMEPLAY_0072),
                 847f, 68f, 190f, 52f, () =>
                 {
                     _cosmeticState.ExitCompactDetail();
@@ -201,7 +202,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             _cosmeticSectionHeader = AppearanceUiArt.FixedArt(_cosmeticsRoot, "CosmeticSectionHeader",
                 sectionSprite, 104f, 140f, 480f, 64f, AppearanceUiArt.DeepJade, preserveAspect: true);
             _cosmeticSectionTitle = QdaoUguiFactory.CreateText("Title", _cosmeticSectionHeader.transform,
-                40f, 0f, 400f, 64f, "幻化外观", 26f, AppearanceUiArt.WarmCream, TextAlignmentOptions.Center);
+                40f, 0f, 400f, 64f, UiText.Get(UiTextIds.UI_GAMEPLAY_0073), 26f, AppearanceUiArt.WarmCream, TextAlignmentOptions.Center);
             _cosmeticSectionTitle.richText = false;
             _cosmeticSectionTitle.fontStyle = FontStyles.Bold;
 
@@ -228,7 +229,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             _cosmeticEmptyLabel.textWrappingMode = TextWrappingModes.Normal;
             _cosmeticEmptyLabel.gameObject.SetActive(false);
 
-            _cosmeticRetryBtn = CreateCosmeticTextButton(_cosmeticsRoot, "CosmeticRetryBtn", "重新同步",
+            _cosmeticRetryBtn = CreateCosmeticTextButton(_cosmeticsRoot, "CosmeticRetryBtn", UiText.Get(UiTextIds.UI_GAMEPLAY_0074),
                 220f, 470f, 260f, 60f, () => _client?.RequestInfo(force: true), primary: false, fontSize: 22f);
             _cosmeticRetryBtn.gameObject.SetActive(false);
 
@@ -253,7 +254,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             _cosmeticPreviewBadge.gameObject.SetActive(false);
 
             _cosmeticPreviewMissing = QdaoUguiFactory.CreateText("CosmeticPreviewMissing", _cosmeticPreviewClip,
-                40f, 220f, 428f, 120f, "暂无预览资源", 24f, AppearanceUiArt.MutedInk, TextAlignmentOptions.Center);
+                40f, 220f, 428f, 120f, UiText.Get(UiTextIds.UI_GAMEPLAY_0075), 24f, AppearanceUiArt.MutedInk, TextAlignmentOptions.Center);
             _cosmeticPreviewMissing.richText = false;
             _cosmeticPreviewMissing.textWrappingMode = TextWrappingModes.Normal;
             _cosmeticPreviewMissing.gameObject.SetActive(false);
@@ -280,7 +281,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             _cosmeticDetailDivider = divImg.rectTransform;
 
             _cosmeticTargetCaption = QdaoUguiFactory.CreateText("TargetCaption", _cosmeticDetailPanel,
-                0f, 176f, 180f, 44f, "当前灵宠", 26f, AppearanceUiArt.MutedInk, TextAlignmentOptions.MidlineLeft);
+                0f, 176f, 180f, 44f, UiText.Get(UiTextIds.UI_GAMEPLAY_0076), 26f, AppearanceUiArt.MutedInk, TextAlignmentOptions.MidlineLeft);
             _cosmeticTargetCaption.richText = false;
 
             _cosmeticTargetValue = QdaoUguiFactory.CreateText("TargetValue", _cosmeticDetailPanel,
@@ -291,15 +292,15 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                 516f, 168f, 190f, 60f);
             _cosmeticTargetChangeBtn.onClick.AddListener(HandleCosmeticTargetChangeClicked);
             _cosmeticTargetChangeLabel = QdaoUguiFactory.CreateText("Label", _cosmeticTargetChangeBtn.transform,
-                0f, 0f, 190f, 60f, "更换灵宠 >", 22f, AppearanceUiArt.DeepJade, TextAlignmentOptions.MidlineRight);
+                0f, 0f, 190f, 60f, UiText.Get(UiTextIds.UI_GAMEPLAY_0077), 22f, AppearanceUiArt.DeepJade, TextAlignmentOptions.MidlineRight);
             _cosmeticTargetChangeLabel.richText = false;
 
             _cosmeticScopeCaption = QdaoUguiFactory.CreateText("ScopeCaption", _cosmeticDetailPanel,
-                0f, 248f, 180f, 44f, "生效范围", 26f, AppearanceUiArt.MutedInk, TextAlignmentOptions.MidlineLeft);
+                0f, 248f, 180f, 44f, UiText.Get(UiTextIds.UI_GAMEPLAY_0078), 26f, AppearanceUiArt.MutedInk, TextAlignmentOptions.MidlineLeft);
             _cosmeticScopeCaption.richText = false;
 
             _cosmeticScopeValue = QdaoUguiFactory.CreateText("ScopeValue", _cosmeticDetailPanel,
-                190f, 248f, 520f, 44f, "仅应用于当前灵宠", 26f, AppearanceUiArt.JadeInk, TextAlignmentOptions.MidlineLeft);
+                190f, 248f, 520f, 44f, UiText.Get(UiTextIds.UI_GAMEPLAY_0079), 26f, AppearanceUiArt.JadeInk, TextAlignmentOptions.MidlineLeft);
             _cosmeticScopeValue.richText = false;
 
             _cosmeticDescText = QdaoUguiFactory.CreateText("DetailDesc", _cosmeticDetailPanel,
@@ -308,11 +309,11 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             _cosmeticDescText.textWrappingMode = TextWrappingModes.Normal;
             _cosmeticDescText.lineSpacing = 6f;
 
-            _cosmeticSecondaryBtn = CreateCosmeticTextButton(_cosmeticDetailPanel, "CosmeticSecondaryBtn", "对比原形",
+            _cosmeticSecondaryBtn = CreateCosmeticTextButton(_cosmeticDetailPanel, "CosmeticSecondaryBtn", UiText.Get(UiTextIds.UI_GAMEPLAY_0080),
                 0f, 504f, 260f, 76f, HandleCosmeticSecondaryClicked, primary: false, fontSize: 26f);
             _cosmeticSecondaryLabel = _cosmeticSecondaryBtn.GetComponentInChildren<TMP_Text>(true);
 
-            _cosmeticPrimaryBtn = CreateCosmeticTextButton(_cosmeticDetailPanel, "CosmeticPrimaryBtn", "穿戴幻化",
+            _cosmeticPrimaryBtn = CreateCosmeticTextButton(_cosmeticDetailPanel, "CosmeticPrimaryBtn", UiText.Get(UiTextIds.GAME_APPEARANCE_0208),
                 286f, 498f, 354f, 86f, HandleCosmeticPrimaryClicked, primary: true, fontSize: 28f);
             _cosmeticPrimaryLabel = _cosmeticPrimaryBtn.GetComponentInChildren<TMP_Text>(true);
 
@@ -399,15 +400,15 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             }
 
             if (_windowMainTitleText != null)
-                _windowMainTitleText.text = cat == WardrobeCategoryTab.Character ? "易 容" : "衣 柜";
+                _windowMainTitleText.text = cat == WardrobeCategoryTab.Character ? UiText.Get(UiTextIds.UI_GAMEPLAY_0081) : UiText.Get(UiTextIds.UI_GAMEPLAY_0082);
             if (_windowSubTitleText != null)
             {
                 _windowSubTitleText.text = cat switch
                 {
-                    WardrobeCategoryTab.Pet => "灵宠幻化",
-                    WardrobeCategoryTab.SkillEffect => "技能特效",
-                    WardrobeCategoryTab.Showcase => "排面装饰",
-                    _ => "形象与人物志",
+                    WardrobeCategoryTab.Pet => UiText.Get(UiTextIds.UI_GAMEPLAY_0083),
+                    WardrobeCategoryTab.SkillEffect => UiText.Get(UiTextIds.UI_GAMEPLAY_0084),
+                    WardrobeCategoryTab.Showcase => UiText.Get(UiTextIds.UI_GAMEPLAY_0085),
+                    _ => UiText.Get(UiTextIds.UI_GAMEPLAY_0086),
                 };
             }
 
@@ -422,7 +423,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
 
             bool isPet = cat == WardrobeCategoryTab.Pet;
             bool isShowcase = cat == WardrobeCategoryTab.Showcase;
-            _cosmeticSectionTitle.text = isPet ? "幻化外观" : (isShowcase ? "排面装饰" : "技能特效");
+            _cosmeticSectionTitle.text = isPet ? UiText.Get(UiTextIds.UI_GAMEPLAY_0073) : (isShowcase ? UiText.Get(UiTextIds.UI_GAMEPLAY_0085) : UiText.Get(UiTextIds.UI_GAMEPLAY_0084));
 
             Func<ulong, bool> isSellableSku = skuId =>
                 _sellableMallSkuOverride != null
@@ -433,16 +434,16 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             {
                 ClearCosmeticRows();
                 _currentCosmeticRowViews = new List<WardrobeCosmeticRowView>();
-                _cosmeticEmptyLabel.text = _client?.InfoPending == true ? "正在同步衣柜外观…" : "衣柜外观同步失败";
+                _cosmeticEmptyLabel.text = _client?.InfoPending == true ? UiText.Get(UiTextIds.UI_GAMEPLAY_0087) : UiText.Get(UiTextIds.UI_GAMEPLAY_0088);
                 _cosmeticEmptyLabel.gameObject.SetActive(true);
                 _cosmeticRetryBtn.gameObject.SetActive(_client?.InfoPending != true);
                 _cosmeticRetryBtn.interactable = _client?.Ready == true;
-                _cosmeticDetailTitle.text = isPet ? "灵宠幻化" : (isShowcase ? "排面装饰" : "技能特效");
+                _cosmeticDetailTitle.text = isPet ? UiText.Get(UiTextIds.UI_GAMEPLAY_0083) : (isShowcase ? UiText.Get(UiTextIds.UI_GAMEPLAY_0085) : UiText.Get(UiTextIds.UI_GAMEPLAY_0084));
                 _cosmeticDetailState.text = "";
                 _cosmeticDescText.text = _client?.Status ?? "";
                 _cosmeticPreviewImage.enabled = false;
                 _cosmeticPreviewMissing.gameObject.SetActive(true);
-                _cosmeticPreviewMissing.text = "等待同步外观数据";
+                _cosmeticPreviewMissing.text = UiText.Get(UiTextIds.UI_GAMEPLAY_0089);
                 _cosmeticPrimaryBtn.interactable = false;
                 _cosmeticSecondaryBtn.interactable = false;
                 _cosmeticStatusText.text = _client?.Status ?? "";
@@ -480,19 +481,19 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             _cosmeticRetryBtn.gameObject.SetActive(emptyCatalog);
             if (emptyCatalog)
             {
-                _cosmeticEmptyLabel.text = isPet ? "当前暂无可展示灵宠幻化" : (isShowcase ? "当前暂无可展示排面装饰" : "当前暂无可展示技能特效");
+                _cosmeticEmptyLabel.text = isPet ? UiText.Get(UiTextIds.UI_GAMEPLAY_0090) : (isShowcase ? UiText.Get(UiTextIds.UI_GAMEPLAY_0091) : UiText.Get(UiTextIds.UI_GAMEPLAY_0092));
             }
 
             SyncCosmeticListRows(_currentCosmeticRowViews, selectedRow?.ConfigId ?? 0u);
 
             if (selectedRow == null)
             {
-                _cosmeticDetailTitle.text = isPet ? "暂无灵宠幻化" : (isShowcase ? "暂无排面装饰" : "暂无技能特效");
+                _cosmeticDetailTitle.text = isPet ? UiText.Get(UiTextIds.UI_GAMEPLAY_0093) : (isShowcase ? UiText.Get(UiTextIds.UI_GAMEPLAY_0094) : UiText.Get(UiTextIds.UI_GAMEPLAY_0095));
                 _cosmeticDetailState.text = "";
                 _cosmeticDescText.text = "";
                 _cosmeticPreviewImage.enabled = false;
                 _cosmeticPreviewMissing.gameObject.SetActive(true);
-                _cosmeticPreviewMissing.text = "暂无预览项";
+                _cosmeticPreviewMissing.text = UiText.Get(UiTextIds.UI_GAMEPLAY_0096);
                 _cosmeticPrimaryBtn.interactable = false;
                 _cosmeticSecondaryBtn.interactable = false;
                 StopVfxPreview();
@@ -528,19 +529,19 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                 ? AppearanceUiArt.TrialGreen
                 : (selected.IsOwned ? AppearanceUiArt.JadeInk : AppearanceUiArt.CrimsonInk);
 
-            _cosmeticTargetCaption.text = "装饰槽位";
+            _cosmeticTargetCaption.text = UiText.Get(UiTextIds.UI_GAMEPLAY_0097);
             _cosmeticTargetValue.text = WardrobeCosmeticModels.ShowcaseSlotName(selected.SlotKind);
             _cosmeticTargetChangeBtn.gameObject.SetActive(true);
-            _cosmeticTargetChangeLabel.text = _cosmeticState.FilterShowcaseSlotKind == 0u ? "筛选槽位 >" : "切换槽位 >";
+            _cosmeticTargetChangeLabel.text = _cosmeticState.FilterShowcaseSlotKind == 0u ? UiText.Get(UiTextIds.UI_GAMEPLAY_0098) : UiText.Get(UiTextIds.UI_GAMEPLAY_0099);
 
-            _cosmeticScopeCaption.text = "生效范围";
+            _cosmeticScopeCaption.text = UiText.Get(UiTextIds.UI_GAMEPLAY_0078);
             _cosmeticScopeValue.text = selected.SlotKind switch
             {
-                1u => "所有回合战斗与观战脚底阵纹",
-                2u => "擂台/会武入场与胜利横幅",
-                3u => "世界与频道发言气泡底板",
-                4u => "战报与残局分享卡片底纹",
-                _ => "纯视觉排面装饰（零战力）",
+                1u => UiText.Get(UiTextIds.UI_GAMEPLAY_0100),
+                2u => UiText.Get(UiTextIds.UI_GAMEPLAY_0101),
+                3u => UiText.Get(UiTextIds.UI_GAMEPLAY_0102),
+                4u => UiText.Get(UiTextIds.UI_GAMEPLAY_0103),
+                _ => UiText.Get(UiTextIds.UI_GAMEPLAY_0104),
             };
 
             bool canSubmit = _client != null && _client.Ready && !_client.RequiresReconnect && _client.IsShowcaseSupported;
@@ -557,11 +558,11 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             _cosmeticPreviewImage.color = Color.white;
             _cosmeticPreviewImage.enabled = previewSprite != null;
             _cosmeticPreviewMissing.gameObject.SetActive(previewSprite == null);
-            if (previewSprite == null) _cosmeticPreviewMissing.text = $"{selected.Name}\n系统默认排面样式";
+            if (previewSprite == null) _cosmeticPreviewMissing.text = UiText.Format(UiTextIds.UI_GAMEPLAY_0105,selected.Name);
             _cosmeticPreviewBadge.gameObject.SetActive(false);
 
             _cosmeticSecondaryBtn.interactable = true;
-            _cosmeticSecondaryLabel.text = "切换槽位";
+            _cosmeticSecondaryLabel.text = UiText.Get(UiTextIds.UI_GAMEPLAY_0106);
 
             _cosmeticPrimaryBtn.interactable = primary.Interactable;
             _cosmeticPrimaryLabel.text = primary.Label;
@@ -575,14 +576,14 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                 ? AppearanceUiArt.TrialGreen
                 : (selected.IsOwned ? AppearanceUiArt.JadeInk : AppearanceUiArt.CrimsonInk);
 
-            _cosmeticTargetCaption.text = "当前灵宠";
-            _cosmeticTargetValue.text = targetPet != null ? targetPet.Name : "暂无灵宠";
+            _cosmeticTargetCaption.text = UiText.Get(UiTextIds.UI_GAMEPLAY_0076);
+            _cosmeticTargetValue.text = targetPet != null ? targetPet.Name : UiText.Get(UiTextIds.GAME_APPEARANCE_0196);
             bool canSwitchPet = _petTargetBuffer.Count > 1;
             _cosmeticTargetChangeBtn.gameObject.SetActive(canSwitchPet);
-            _cosmeticTargetChangeLabel.text = "更换灵宠 >";
+            _cosmeticTargetChangeLabel.text = UiText.Get(UiTextIds.UI_GAMEPLAY_0077);
 
-            _cosmeticScopeCaption.text = "生效范围";
-            _cosmeticScopeValue.text = selected.TargetPetTableId == 0u ? "仅应用于当前灵宠" : "仅应用于指定种类当前灵宠";
+            _cosmeticScopeCaption.text = UiText.Get(UiTextIds.UI_GAMEPLAY_0078);
+            _cosmeticScopeValue.text = selected.TargetPetTableId == 0u ? UiText.Get(UiTextIds.UI_GAMEPLAY_0079) : UiText.Get(UiTextIds.UI_GAMEPLAY_0107);
 
             bool canSubmit = _client != null && _client.Ready && !_client.RequiresReconnect && _client.IsCosmeticsSupported;
             bool busy = _client != null && _client.ActionPending;
@@ -601,13 +602,13 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             _cosmeticPreviewImage.color = Color.white;
             _cosmeticPreviewImage.enabled = previewSprite != null;
             _cosmeticPreviewMissing.gameObject.SetActive(previewSprite == null);
-            if (previewSprite == null) _cosmeticPreviewMissing.text = $"{selected.Name}\n灵宠外观预览资源暂不可用";
+            if (previewSprite == null) _cosmeticPreviewMissing.text = UiText.Format(UiTextIds.UI_GAMEPLAY_0108,selected.Name);
             _cosmeticPreviewBadge.gameObject.SetActive(showOriginal);
-            _cosmeticPreviewBadge.text = showOriginal ? "原形对比中" : "";
+            _cosmeticPreviewBadge.text = showOriginal ? UiText.Get(UiTextIds.UI_GAMEPLAY_0109) : "";
 
             bool canCompare = targetPet != null && !selected.IsBaseDefault;
             _cosmeticSecondaryBtn.interactable = canCompare;
-            _cosmeticSecondaryLabel.text = showOriginal ? "查看幻化" : "对比原形";
+            _cosmeticSecondaryLabel.text = showOriginal ? UiText.Get(UiTextIds.UI_GAMEPLAY_0110) : UiText.Get(UiTextIds.UI_GAMEPLAY_0080);
 
             _cosmeticPrimaryBtn.interactable = primary.Interactable;
             _cosmeticPrimaryLabel.text = primary.Label;
@@ -621,14 +622,14 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                 ? AppearanceUiArt.TrialGreen
                 : (selected.IsOwned ? AppearanceUiArt.JadeInk : AppearanceUiArt.CrimsonInk);
 
-            _cosmeticTargetCaption.text = "适用技能";
+            _cosmeticTargetCaption.text = UiText.Get(UiTextIds.UI_GAMEPLAY_0111);
             _cosmeticTargetValue.text = targetSkill != null ? targetSkill.Name : ResolveSkillDisplayName(selected.SkillTableId);
             bool canSwitchSkill = _skillTargetBuffer.Count > 1;
             _cosmeticTargetChangeBtn.gameObject.SetActive(canSwitchSkill);
-            _cosmeticTargetChangeLabel.text = _cosmeticState.FilterSkillTableId == 0u ? "筛选技能 >" : "全部技能 >";
+            _cosmeticTargetChangeLabel.text = _cosmeticState.FilterSkillTableId == 0u ? UiText.Get(UiTextIds.UI_GAMEPLAY_0112) : UiText.Get(UiTextIds.UI_GAMEPLAY_0113);
 
-            _cosmeticScopeCaption.text = "生效范围";
-            _cosmeticScopeValue.text = "仅应用于对应技能";
+            _cosmeticScopeCaption.text = UiText.Get(UiTextIds.UI_GAMEPLAY_0078);
+            _cosmeticScopeValue.text = UiText.Get(UiTextIds.UI_GAMEPLAY_0114);
 
             bool canSubmit = _client != null && _client.Ready && !_client.RequiresReconnect && _client.IsCosmeticsSupported;
             bool busy = _client != null && _client.ActionPending;
@@ -651,7 +652,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             }
 
             _cosmeticSecondaryBtn.interactable = _activeVfxStrip != null && _activeVfxStrip.Count > 0;
-            _cosmeticSecondaryLabel.text = "重播特效";
+            _cosmeticSecondaryLabel.text = UiText.Get(UiTextIds.UI_GAMEPLAY_0115);
 
             _cosmeticPrimaryBtn.interactable = primary.Interactable;
             _cosmeticPrimaryLabel.text = primary.Label;
@@ -669,7 +670,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                 _cosmeticPreviewImage.sprite = null;
                 _cosmeticPreviewImage.enabled = false;
                 _cosmeticPreviewMissing.gameObject.SetActive(true);
-                _cosmeticPreviewMissing.text = "技能特效预览帧暂不可用";
+                _cosmeticPreviewMissing.text = UiText.Get(UiTextIds.UI_GAMEPLAY_0116);
                 return;
             }
             _activeVfxElapsed = 0f;
@@ -811,7 +812,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                 icon.preserveAspect = true;
                 icon.enabled = false;
                 var miss = QdaoUguiFactory.CreateText("Missing", ring.transform, 4f, 20f, 66f, 34f,
-                    "缺图", 16f, AppearanceUiArt.MutedInk, TextAlignmentOptions.Center);
+                    UiText.Get(UiTextIds.UI_GAMEPLAY_0117), 16f, AppearanceUiArt.MutedInk, TextAlignmentOptions.Center);
                 miss.richText = false;
 
                 var nameLbl = QdaoUguiFactory.CreateText("Name", btn.transform,
@@ -1027,7 +1028,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                 {
                     var eq = info.EquippedPetCosmetics[i];
                     if (eq == null || eq.PetId == 0ul) continue;
-                    _petTargetBuffer.Add(new WardrobePetTargetOption(eq.PetId, 0u, 0u, $"灵宠 #{eq.PetId}", "", eq.CosmeticId));
+                    _petTargetBuffer.Add(new WardrobePetTargetOption(eq.PetId, 0u, 0u, UiText.Format(UiTextIds.UI_BATTLE_0390,eq.PetId), "", eq.CosmeticId));
                 }
             }
         }
@@ -1077,7 +1078,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             if (skillTableId == 0u) return "—";
             var row = SkillTableManager.Instance.FindById(skillTableId);
             if (row != null && !string.IsNullOrEmpty(row.Name)) return row.Name;
-            return $"技能 #{skillTableId}";
+            return UiText.Format(UiTextIds.GAME_BATTLE_0198,skillTableId);
         }
 
         private static Sprite LoadPetArtPortrait(string artKey, uint petTableId, uint modelId)

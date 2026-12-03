@@ -4,6 +4,7 @@ using MmorpgClient.Game.CoreLoop;
 using MmorpgClient.UI.Ugui.Gameplay;
 using TMPro;
 using UnityEngine;
+using MmorpgClient.Localization;
 
 namespace MmorpgClient.UI.Ugui.CoreLoop
 {
@@ -53,45 +54,45 @@ namespace MmorpgClient.UI.Ugui.CoreLoop
             if (_root == null || _game == null) return;
             if (_targetInput != null) _targetIdDraft = _targetInput.text;
             CoreLoopUiArt.Clear(transform);
-            CoreLoopUiArt.Frame(transform, "道友切磋坊 · 自定义规则约战", _root.CloseCurrent);
+            CoreLoopUiArt.Frame(transform, UiText.Get(UiTextIds.UI_CORELOOP_0119), _root.CloseCurrent);
 
             CoreLoopUiArt.Card(transform, "DuelCard", 430f, 248f, 1700f, 676f);
             CoreLoopUiArt.Text("DuelSubtitle", transform, 470f, 266f, 1620f, 38f,
-                "零排位分 · 零药耗 · 满血蓝开战，可自由定制公平模板、物法易势、禁控与公开观战",
+                UiText.Get(UiTextIds.UI_CORELOOP_0120),
                 22f, CoreLoopUiArt.Muted, false, false, TextAlignmentOptions.Center);
 
             // 目标玩家 ID 输入
             CoreLoopUiArt.Text("TargetLabel", transform, 480f, 330f, 240f, 44f,
-                "目标道友 ID：", 24f, CoreLoopUiArt.DeepJade, true);
+                UiText.Get(UiTextIds.UI_CORELOOP_0121), 24f, CoreLoopUiArt.DeepJade, true);
             CoreLoopUiArt.Image("TargetInputBg", transform, 730f, 326f, 460f, 52f, null,
                 new Color(0.98f, 0.96f, 0.90f, 0.96f), raycast: false);
             _targetInput = QdaoUguiFactory.CreateInputField("TargetIdInput", transform, 730f, 326f, 460f, 52f,
-                "输入在线道友数字角色 ID", 24);
+                UiText.Get(UiTextIds.UI_CORELOOP_0122), 24);
             _targetInput.text = _targetIdDraft;
             _targetInput.onValueChanged.AddListener(v => _targetIdDraft = v ?? string.Empty);
 
             // 规则开关行
-            DrawRuleToggle("FreePreset", 480f, 408f, "公平 3×3 免费模板", _useFreePreset, null,
+            DrawRuleToggle("FreePreset", 480f, 408f, UiText.Get(UiTextIds.UI_CORELOOP_0123), _useFreePreset, null,
                 () =>
                 {
                     _useFreePreset = !_useFreePreset;
                     if (_useFreePreset) _enableSkillBan = false;
                     Refresh();
                 });
-            DrawRuleToggle("Polarity", 1040f, 408f, "物法易势（每 2 回合交替）", _enablePolarity, "polarity",
+            DrawRuleToggle("Polarity", 1040f, 408f, UiText.Get(UiTextIds.UI_CORELOOP_0124), _enablePolarity, "polarity",
                 () => { _enablePolarity = !_enablePolarity; Refresh(); });
-            DrawRuleToggle("BanCc", 480f, 482f, "禁控对决（纯拼直伤续航）", _banControlSkills, "ban_cc",
+            DrawRuleToggle("BanCc", 480f, 482f, UiText.Get(UiTextIds.UI_CORELOOP_0125), _banControlSkills, "ban_cc",
                 () => { _banControlSkills = !_banControlSkills; Refresh(); });
-            DrawRuleToggle("Spectate", 1040f, 482f, "允许全服公开观战", _allowPublicSpectate, "spectate",
+            DrawRuleToggle("Spectate", 1040f, 482f, UiText.Get(UiTextIds.UI_CORELOOP_0126), _allowPublicSpectate, "spectate",
                 () => { _allowPublicSpectate = !_allowPublicSpectate; Refresh(); });
             DrawRuleToggle("SkillBan", 1600f, 408f,
-                _useFreePreset ? "战前 3 禁 1 保（需关闭公平模板）" : "战前 3 禁 1 保（25 秒暗选）",
+                _useFreePreset ? UiText.Get(UiTextIds.UI_CORELOOP_0127) : UiText.Get(UiTextIds.UI_CORELOOP_0128),
                 !_useFreePreset && _enableSkillBan, null,
                 () =>
                 {
                     if (_useFreePreset)
                     {
-                        _root.ShowToast("请先关闭「公平 3×3 免费模板」后再开启战前 3 禁 1 保");
+                        _root.ShowToast(UiText.Get(UiTextIds.UI_CORELOOP_0129));
                         return;
                     }
                     _enableSkillBan = !_enableSkillBan;
@@ -103,9 +104,9 @@ namespace MmorpgClient.UI.Ugui.CoreLoop
             if (blitzIcon != null)
                 SeasonV1UiArt.CreateFixedIcon(transform, "RoundLimitIcon", 480f, 566f, 40f, 40f, blitzIcon, Color.clear);
             CoreLoopUiArt.Text("RoundLimitLbl", transform, blitzIcon != null ? 528f : 480f, 566f, 176f, 42f,
-                "回合上限：", 23f, CoreLoopUiArt.DeepJade, true);
+                UiText.Get(UiTextIds.UI_CORELOOP_0130), 23f, CoreLoopUiArt.DeepJade, true);
             uint[] limits = { 0u, 8u, 12u, 20u };
-            string[] limitLabels = { "默认", "8 回合速决", "12 回合", "20 回合" };
+            string[] limitLabels = { UiText.Get(UiTextIds.GAME_PET_0048), UiText.Get(UiTextIds.UI_CORELOOP_0131), UiText.Get(UiTextIds.UI_CORELOOP_0132), UiText.Get(UiTextIds.UI_CORELOOP_0133) };
             for (int i = 0; i < limits.Length; ++i)
             {
                 uint cap = limits[i];
@@ -118,9 +119,9 @@ namespace MmorpgClient.UI.Ugui.CoreLoop
             if (_useFreePreset)
             {
                 CoreLoopUiArt.Text("CharPresetLbl", transform, 480f, 640f, 220f, 40f,
-                    "我方人物模板：", 21f, CoreLoopUiArt.Ink, true);
+                    UiText.Get(UiTextIds.UI_CORELOOP_0134), 21f, CoreLoopUiArt.Ink, true);
                 uint[] chars = { 101u, 102u, 103u };
-                string[] charNames = { "剑修·力", "法宗·灵", "道医·体" };
+                string[] charNames = { UiText.Get(UiTextIds.BATTLE_CHALLENGE_CHAR_PRESET_101), UiText.Get(UiTextIds.BATTLE_CHALLENGE_CHAR_PRESET_102), UiText.Get(UiTextIds.BATTLE_CHALLENGE_CHAR_PRESET_103) };
                 for (int i = 0; i < chars.Length; ++i)
                 {
                     uint cid = chars[i];
@@ -129,9 +130,9 @@ namespace MmorpgClient.UI.Ugui.CoreLoop
                 }
 
                 CoreLoopUiArt.Text("PetPresetLbl", transform, 480f, 704f, 220f, 40f,
-                    "我方灵宠模板：", 21f, CoreLoopUiArt.Ink, true);
+                    UiText.Get(UiTextIds.UI_CORELOOP_0135), 21f, CoreLoopUiArt.Ink, true);
                 uint[] pets = { 201u, 202u, 203u };
-                string[] petNames = { "猛攻灵宠", "法爆灵宠", "护主血宠" };
+                string[] petNames = { UiText.Get(UiTextIds.BATTLE_CHALLENGE_PET_PRESET_201), UiText.Get(UiTextIds.BATTLE_CHALLENGE_PET_PRESET_202), UiText.Get(UiTextIds.BATTLE_CHALLENGE_PET_PRESET_203) };
                 for (int i = 0; i < pets.Length; ++i)
                 {
                     uint pid = pets[i];
@@ -149,11 +150,11 @@ namespace MmorpgClient.UI.Ugui.CoreLoop
             // 规则预览 + 发起按钮
             var previewRules = BuildRules();
             CoreLoopUiArt.Text("RulesPreview", transform, 480f, 774f, 1600f, 40f,
-                "当前约战规则：" + WuxingExpansionModels.FormatCustomDuelRulesSummary(previewRules),
+                UiText.Get(UiTextIds.UI_CORELOOP_0136) + WuxingExpansionModels.FormatCustomDuelRulesSummary(previewRules),
                 22f, CoreLoopUiArt.Warning, true, false, TextAlignmentOptions.Center);
 
             CoreLoopUiArt.Button("SendCustomDuel", transform, 1020f, 830f, 520f, 68f,
-                "发起自定义切磋邀请", SubmitChallenge, true, true, 26f);
+                UiText.Get(UiTextIds.UI_CORELOOP_0137), SubmitChallenge, true, true, 26f);
         }
 
         private void DrawRuleToggle(string key, float x, float y, string label, bool enabled, string iconKey, System.Action onClick)
@@ -163,7 +164,7 @@ namespace MmorpgClient.UI.Ugui.CoreLoop
                 SeasonV1UiArt.CreateFixedIcon(transform, key + "Icon", x, y + 6f, 40f, 40f, icon, Color.clear);
             float bx = icon != null ? x + 48f : x;
             CoreLoopUiArt.Button(key + "Toggle", transform, bx, y, 490f, 54f,
-                (enabled ? "[已开启] " : "[未开启] ") + label, onClick, true, enabled, 21f);
+                (enabled ? UiText.Get(UiTextIds.UI_CORELOOP_0138) : UiText.Get(UiTextIds.UI_CORELOOP_0139)) + label, onClick, true, enabled, 21f);
         }
 
         private global::CustomDuelRules BuildRules() => new global::CustomDuelRules
@@ -183,16 +184,16 @@ namespace MmorpgClient.UI.Ugui.CoreLoop
             string raw = (_targetInput != null ? _targetInput.text : _targetIdDraft)?.Trim() ?? string.Empty;
             if (!ulong.TryParse(raw, out ulong targetId) || targetId == 0ul)
             {
-                _root.ShowToast("请输入有效的在线道友数字角色 ID");
+                _root.ShowToast(UiText.Get(UiTextIds.UI_CORELOOP_0140));
                 return;
             }
             if (targetId == _game.PlayerId)
             {
-                _root.ShowToast("不能向自己发起切磋邀请");
+                _root.ShowToast(UiText.Get(UiTextIds.UI_CORELOOP_0141));
                 return;
             }
             _game.Battle?.ChallengePlayer(targetId, BuildRules());
-            _root.ShowToast($"已向道友 {targetId} 发送自定义切磋邀请");
+            _root.ShowToast(UiText.Format(UiTextIds.UI_CORELOOP_0142,targetId));
             _root.CloseCurrent();
         }
     }

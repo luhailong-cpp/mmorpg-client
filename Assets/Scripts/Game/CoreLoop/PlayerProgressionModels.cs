@@ -1,5 +1,6 @@
 using System;
 using System.Globalization;
+using MmorpgClient.Localization;
 
 namespace MmorpgClient.Game.CoreLoop
 {
@@ -44,16 +45,16 @@ namespace MmorpgClient.Game.CoreLoop
         }
 
         public string ExpProgressText => IsMaxLevel
-            ? string.Format(CultureInfo.InvariantCulture, "已满级 · 累计经验 {0:N0}", TotalExp)
+            ? string.Format(CultureInfo.InvariantCulture, UiText.Get(UiTextIds.GAME_CORELOOP_0268), TotalExp)
             : NextLevelExp > 0ul
-                ? string.Format(CultureInfo.InvariantCulture, "经验 {0:N0} / {1:N0}", CurrentLevelExp, NextLevelExp)
-                : string.Format(CultureInfo.InvariantCulture, "累计经验 {0:N0}", TotalExp);
+                ? string.Format(CultureInfo.InvariantCulture, UiText.Get(UiTextIds.GAME_CORELOOP_0269), CurrentLevelExp, NextLevelExp)
+                : string.Format(CultureInfo.InvariantCulture, UiText.Get(UiTextIds.GAME_CORELOOP_0270), TotalExp);
 
         public string CompactExpText => IsMaxLevel
-            ? "已满级"
+            ? UiText.Get(UiTextIds.GAME_CORELOOP_0271)
             : NextLevelExp > 0ul
-                ? string.Format(CultureInfo.InvariantCulture, "经验 {0:N0}/{1:N0}", CurrentLevelExp, NextLevelExp)
-                : string.Format(CultureInfo.InvariantCulture, "经验 {0:N0}", TotalExp);
+                ? string.Format(CultureInfo.InvariantCulture, UiText.Get(UiTextIds.GAME_CORELOOP_0272), CurrentLevelExp, NextLevelExp)
+                : string.Format(CultureInfo.InvariantCulture, UiText.Get(UiTextIds.GAME_CORELOOP_0273), TotalExp);
     }
 
     /// <summary>单局战斗结算的经验、银两与升级只读展示视图（同时适配现场 BattleEndS2C 与重登补查 PlayerBattleResult）。</summary>
@@ -93,11 +94,11 @@ namespace MmorpgClient.Game.CoreLoop
             get
             {
                 string expPart = ExpGain > 0ul
-                    ? string.Format(CultureInfo.InvariantCulture, "经验 +{0:N0}", ExpGain)
+                    ? string.Format(CultureInfo.InvariantCulture, UiText.Get(UiTextIds.GAME_CORELOOP_0274), ExpGain)
                     : string.Empty;
                 string silverPart = SilverGain > 0ul
-                    ? string.Format(CultureInfo.InvariantCulture, "银两 +{0:N0}", SilverGain)
-                    : (SilverDiminished ? "银两 +0" : string.Empty);
+                    ? string.Format(CultureInfo.InvariantCulture, UiText.Get(UiTextIds.GAME_CORELOOP_0275), SilverGain)
+                    : (SilverDiminished ? UiText.Get(UiTextIds.GAME_CORELOOP_0276) : string.Empty);
 
                 string joined;
                 if (!string.IsNullOrEmpty(expPart) && !string.IsNullOrEmpty(silverPart))
@@ -108,13 +109,13 @@ namespace MmorpgClient.Game.CoreLoop
                     joined = silverPart;
 
                 if (SilverDiminished)
-                    joined += "（本周银两已触发衰减）";
+                    joined += UiText.Get(UiTextIds.GAME_CORELOOP_0277);
                 return joined;
             }
         }
 
         public string LevelUpBannerLine => LeveledUp
-            ? string.Format(CultureInfo.InvariantCulture, "角色升级：Lv.{0} → Lv.{1}", LevelBefore, LevelAfter)
+            ? string.Format(CultureInfo.InvariantCulture, UiText.Get(UiTextIds.GAME_CORELOOP_0278), LevelBefore, LevelAfter)
             : string.Empty;
     }
 

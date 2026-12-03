@@ -9,6 +9,7 @@ using MmorpgClient.World.Tianyong;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+using MmorpgClient.Localization;
 
 namespace MmorpgClient.UI.Ugui.Gameplay
 {
@@ -34,7 +35,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
         public const string OpenBattleScriptButtonName = "AfkPassOpenBattleScript";
         public const string RecapWindowName = "HostedRecapWindow";
         public const string RecapConfirmButtonName = "HostedRecapConfirm";
-        public const string EntryText = "挂机月卡";
+        public static string EntryText => UiText.Get(UiTextIds.UI_GAMEPLAY_0004);
         /// <summary>第一次点击之后多久内的第二次点击算确认;超时要重新点。</summary>
         public const float ConfirmWindowSeconds = 5f;
         /// <summary>第一次点击之后至少过这么久,第二次点击才算确认:一次双击不该扣钱。</summary>
@@ -137,13 +138,13 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                 infoX, 274, infoW, 98, 21, GameplayUiArt.Muted, wrap: true);
 
             // 托管策略区:离队/解散自动回主城安全区 + 战斗剧本直连
-            _autoReturnButton = GameplayUiArt.Button(frame, "离队/解散自动回主城：关闭", 80, 390, 460, 62,
+            _autoReturnButton = GameplayUiArt.Button(frame, UiText.Get(UiTextIds.UI_GAMEPLAY_0005), 80, 390, 460, 62,
                 HandleAutoReturnToggle, false, fontSize: 24);
             _autoReturnButton.name = AutoReturnToggleName;
             GameplayUiArt.ApplyOptionalAfkTeamSprite(_autoReturnButton.image, "afk_pass_toggle_off");
             _autoReturnLabel = _autoReturnButton.GetComponentInChildren<TMP_Text>(true);
 
-            _battleScriptButton = GameplayUiArt.Button(frame, "配置托管剧本", 564, 390, 260, 62,
+            _battleScriptButton = GameplayUiArt.Button(frame, UiText.Get(UiTextIds.UI_GAMEPLAY_0006), 564, 390, 260, 62,
                 OpenBattleScriptPanel, false, fontSize: 24);
             _battleScriptButton.name = OpenBattleScriptButtonName;
             GameplayUiArt.ApplyOptionalAfkTeamSprite(_battleScriptButton.image, "afk_pass_btn_secondary");
@@ -157,7 +158,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             }
             float scriptX = scriptBarSprite != null ? 112f : 80f;
             float scriptW = scriptBarSprite != null ? 856f : 920f;
-            _battleScriptSummary = GameplayUiArt.Text(frame, "组队副本托管剧本：默认出招", scriptX, 464, scriptW, 48, 24, AccentJade);
+            _battleScriptSummary = GameplayUiArt.Text(frame, UiText.Get(UiTextIds.UI_GAMEPLAY_0007), scriptX, 464, scriptW, 48, 24, AccentJade);
 
             _status = GameplayUiArt.Text(frame, "", 80, 526, 920, 44, 23, GameplayUiArt.Muted);
 
@@ -168,12 +169,12 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             _planTokenIcon.raycastTarget = false;
             _planTokenIcon.gameObject.SetActive(_planTokenIcon.sprite != null);
 
-            _plan1Button = GameplayUiArt.Button(frame, "月享卡 · 30天 (300灵石)", 136, 572, 340, 46,
+            _plan1Button = GameplayUiArt.Button(frame, UiText.Get(UiTextIds.UI_GAMEPLAY_0008), 136, 572, 340, 46,
                 () => SelectPlan(1u), primary: true, fontSize: 21);
             _plan1Button.name = "AfkPassPlan1";
             _plan1Label = _plan1Button.GetComponentInChildren<TMP_Text>(true);
 
-            _plan2Button = GameplayUiArt.Button(frame, "季享卡 · 90天 (780灵石 省120)", 488, 572, 396, 46,
+            _plan2Button = GameplayUiArt.Button(frame, UiText.Get(UiTextIds.UI_GAMEPLAY_0009), 488, 572, 396, 46,
                 () => SelectPlan(2u), primary: false, fontSize: 21);
             _plan2Button.name = "AfkPassPlan2";
             _plan2Label = _plan2Button.GetComponentInChildren<TMP_Text>(true);
@@ -185,10 +186,10 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             _planFramePreview.raycastTarget = false;
             _planFramePreview.gameObject.SetActive(_planFramePreview.sprite != null);
 
-            var close = GameplayUiArt.Button(frame, "关闭", 80, 628, 240, 80, HidePanel);
+            var close = GameplayUiArt.Button(frame, UiText.Get(UiTextIds.COMMON_CLOSE), 80, 628, 240, 80, HidePanel);
             close.name = CloseButtonName;
             GameplayUiArt.ApplyOptionalAfkTeamSprite(close.image, "afk_pass_btn_secondary");
-            _buy = GameplayUiArt.Button(frame, "开通", 600, 628, 400, 80, HandleBuyClicked, true);
+            _buy = GameplayUiArt.Button(frame, UiText.Get(UiTextIds.UI_GAMEPLAY_0010), 600, 628, 400, 80, HandleBuyClicked, true);
             _buy.name = BuyButtonName;
             GameplayUiArt.ApplyOptionalAfkTeamSprite(_buy.image, "afk_pass_btn_primary");
             _buyLabel = _buy.GetComponentInChildren<TMP_Text>(true);
@@ -206,8 +207,8 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             bool hasCustomRecapBg = GameplayUiArt.TryLoadAfkTeamArt("hosted_recap_bg") != null;
             GameplayUiArt.ApplyOptionalAfkTeamSprite(GameplayUiArt.Art(frame, "main_frame", 0, 0, RecapWidth, RecapHeight), "hosted_recap_bg");
             var recapTitle = hasCustomRecapBg
-                ? GameplayUiArt.Text(frame, "离线托管收获简报", 224, 32, 470, 55, 34, GameplayUiArt.Cream, alignment: TextAlignmentOptions.Center)
-                : GameplayUiArt.Text(frame, "离线托管收获简报", 70, 40, 780, 60, 40, alignment: TextAlignmentOptions.Center);
+                ? GameplayUiArt.Text(frame, UiText.Get(UiTextIds.UI_GAMEPLAY_0011), 224, 32, 470, 55, 34, GameplayUiArt.Cream, alignment: TextAlignmentOptions.Center)
+                : GameplayUiArt.Text(frame, UiText.Get(UiTextIds.UI_GAMEPLAY_0011), 70, 40, 780, 60, 40, alignment: TextAlignmentOptions.Center);
             recapTitle.fontStyle = FontStyles.Bold;
             _recapSubtitle = GameplayUiArt.Text(frame, "", 96, 112, 728, 56, 23, GameplayUiArt.Muted,
                 alignment: TextAlignmentOptions.Center, wrap: true);
@@ -216,13 +217,13 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             _recapSilver = BuildRecapRow(frame, 322, "icon_recap_silver", AccentJade);
             _recapItems = BuildRecapRow(frame, 384, "icon_recap_item", null);
 
-            var scriptBtn = GameplayUiArt.Button(frame, "配置剧本", 70, 496, 210, 72, OpenBattleScriptFromRecap, false, fontSize: 25);
+            var scriptBtn = GameplayUiArt.Button(frame, UiText.Get(UiTextIds.UI_GAMEPLAY_0012), 70, 496, 210, 72, OpenBattleScriptFromRecap, false, fontSize: 25);
             scriptBtn.name = "HostedRecapBattleScript";
             GameplayUiArt.ApplyOptionalAfkTeamSprite(scriptBtn.image, "hosted_recap_btn_secondary");
-            var passBtn = GameplayUiArt.Button(frame, "挂机月卡", 304, 496, 210, 72, OpenPassFromRecap, false, fontSize: 25);
+            var passBtn = GameplayUiArt.Button(frame, UiText.Get(UiTextIds.UI_GAMEPLAY_0004), 304, 496, 210, 72, OpenPassFromRecap, false, fontSize: 25);
             passBtn.name = "HostedRecapOpenPass";
             GameplayUiArt.ApplyOptionalAfkTeamSprite(passBtn.image, "hosted_recap_btn_secondary");
-            _recapConfirmButton = GameplayUiArt.Button(frame, "收下确认", 548, 496, 302, 72, ConfirmRecap, true, fontSize: 28);
+            _recapConfirmButton = GameplayUiArt.Button(frame, UiText.Get(UiTextIds.UI_GAMEPLAY_0013), 548, 496, 302, 72, ConfirmRecap, true, fontSize: 28);
             _recapConfirmButton.name = RecapConfirmButtonName;
             GameplayUiArt.ApplyOptionalAfkTeamSprite(_recapConfirmButton.image, "hosted_recap_btn_confirm");
             _recapWindow.gameObject.SetActive(false);
@@ -328,11 +329,11 @@ namespace MmorpgClient.UI.Ugui.Gameplay
         {
             if (recap == null || _recapWindow == null) return;
             ulong duration = AfkPassModels.RecapDurationSeconds(recap);
-            _recapSubtitle.text = $"离线托管时长：{AfkPassModels.FormatDuration(duration)}（仅汇总实际结算收益，无额外产出）";
-            _recapBattles.text = $"完成战斗：{recap.BattleCount} 场（胜利 {recap.WinCount} 场）";
-            _recapExp.text = $"获得经验：+{recap.ExpGained}";
-            _recapSilver.text = $"获得银两：+{recap.SilverGained}";
-            _recapItems.text = $"获得物品：{recap.ItemCount} 件";
+            _recapSubtitle.text = UiText.Format(UiTextIds.UI_GAMEPLAY_0014,AfkPassModels.FormatDuration(duration));
+            _recapBattles.text = UiText.Format(UiTextIds.UI_GAMEPLAY_0015,recap.BattleCount,recap.WinCount);
+            _recapExp.text = UiText.Format(UiTextIds.UI_GAMEPLAY_0016,recap.ExpGained);
+            _recapSilver.text = UiText.Format(UiTextIds.UI_GAMEPLAY_0017,recap.SilverGained);
+            _recapItems.text = UiText.Format(UiTextIds.UI_GAMEPLAY_0018,recap.ItemCount);
         }
 
         private void ConfirmRecap()
@@ -369,27 +370,27 @@ namespace MmorpgClient.UI.Ugui.Gameplay
         private string DescribeHostedBattleScript()
         {
             var scripts = BattleScriptUiRoot.Instance?.Client;
-            if (scripts == null) return "组队副本托管剧本：未连接";
+            if (scripts == null) return UiText.Get(UiTextIds.UI_GAMEPLAY_0019);
             var list = scripts.List;
-            if (list == null) return scripts.Busy ? "组队副本托管剧本：读取中…" : "组队副本托管剧本：点击右侧查看与配置";
+            if (list == null) return scripts.Busy ? UiText.Get(UiTextIds.UI_GAMEPLAY_0020) : UiText.Get(UiTextIds.UI_GAMEPLAY_0021);
             var entry = scripts.ChoiceFor((uint)Match.MatchMode.PveTeam, 0)
                 ?? scripts.ChoiceFor((uint)Match.MatchMode.PveSolo, 0);
-            if (entry == null) return "组队副本托管剧本：默认出招（未选用自定义剧本）";
+            if (entry == null) return UiText.Get(UiTextIds.UI_GAMEPLAY_0022);
             if (entry.OfficialScriptId != 0)
             {
                 foreach (var official in list.OfficialScripts)
                     if (official.ScriptId == entry.OfficialScriptId)
-                        return $"组队副本托管剧本：官方 · {BattleScriptClient.DisplayName(official)}";
-                return $"组队副本托管剧本：官方剧本 #{entry.OfficialScriptId}";
+                        return UiText.Format(UiTextIds.UI_GAMEPLAY_0023,BattleScriptClient.DisplayName(official));
+                return UiText.Format(UiTextIds.UI_GAMEPLAY_0024,entry.OfficialScriptId);
             }
             if (entry.PlayerScriptId != 0)
             {
                 foreach (var own in list.MyScripts)
                     if (own.ScriptId == entry.PlayerScriptId)
-                        return $"组队副本托管剧本：自订 · {BattleScriptClient.DisplayName(own.Content)}";
-                return $"组队副本托管剧本：自订剧本 #{entry.PlayerScriptId}";
+                        return UiText.Format(UiTextIds.UI_GAMEPLAY_0025,BattleScriptClient.DisplayName(own.Content));
+                return UiText.Format(UiTextIds.UI_GAMEPLAY_0026,entry.PlayerScriptId);
             }
-            return "组队副本托管剧本：默认出招";
+            return UiText.Get(UiTextIds.UI_GAMEPLAY_0007);
         }
 
         private void SelectPlan(uint planId)
@@ -452,9 +453,9 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                 string currency = AfkPassModels.CurrencyName(shownCurrencyType);
                 string bonusLine = AfkPassModels.FormatPlanBonus(selectedPlan);
                 _price.text = bonusLine.Length > 0
-                    ? $"{shownPrice} {currency} / {shownPeriodDays} 天（叠加上限 {info.MaxRemainingDays} 天） · {bonusLine}"
-                    : $"{shownPrice} {currency} / {shownPeriodDays} 天，可叠加，剩余最多 {info.MaxRemainingDays} 天";
-                _balance.text = $"持有{currency}：{info.Balance}";
+                    ? UiText.Format(UiTextIds.UI_GAMEPLAY_0027,shownPrice,currency,shownPeriodDays,info.MaxRemainingDays,bonusLine)
+                    : UiText.Format(UiTextIds.UI_GAMEPLAY_0028,shownPrice,currency,shownPeriodDays,info.MaxRemainingDays);
+                _balance.text = UiText.Format(UiTextIds.UI_GAMEPLAY_0029,currency,info.Balance);
             }
             else
             {
@@ -475,9 +476,9 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                     var p1 = info.Plans[0];
                     var p2 = info.Plans[1];
                     if (_plan1Label != null)
-                        _plan1Label.text = $"{(string.IsNullOrWhiteSpace(p1.PlanName) ? "月享卡" : p1.PlanName)} · {p1.PeriodDays}天 ({p1.Price}灵石)";
+                        _plan1Label.text = UiText.Format(UiTextIds.UI_GAMEPLAY_0031,(string.IsNullOrWhiteSpace(p1.PlanName) ? UiText.Get(UiTextIds.UI_GAMEPLAY_0030) : p1.PlanName),p1.PeriodDays,p1.Price);
                     if (_plan2Label != null)
-                        _plan2Label.text = $"{(string.IsNullOrWhiteSpace(p2.PlanName) ? "季享卡" : p2.PlanName)} · {p2.PeriodDays}天 ({p2.Price}灵石)";
+                        _plan2Label.text = UiText.Format(UiTextIds.UI_GAMEPLAY_0031,(string.IsNullOrWhiteSpace(p2.PlanName) ? UiText.Get(UiTextIds.UI_GAMEPLAY_0032) : p2.PlanName),p2.PeriodDays,p2.Price);
                     GameplayUiArt.ApplyOptionalAfkTeamSprite(_plan1Button.image, _selectedPlanId == p1.PlanId ? "afk_pass_btn_primary" : "afk_pass_btn_secondary");
                     GameplayUiArt.ApplyOptionalAfkTeamSprite(_plan2Button.image, _selectedPlanId == p2.PlanId ? "afk_pass_btn_primary" : "afk_pass_btn_secondary");
                 }
@@ -498,10 +499,10 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             _buy.gameObject.SetActive(allowIap);
             _buy.interactable = canBuy;
             _confirmShown = canBuy && info != null && Time.unscaledTime - _armedAt <= ConfirmWindowSeconds;
-            string action = _client != null && _client.Active ? "续费" : "开通";
-            _buyLabel.text = pending ? $"{action}中…"
-                : _confirmShown ? $"确认{action}（{shownPrice} {AfkPassModels.CurrencyName(shownCurrencyType)}）"
-                : $"{action}（{shownPeriodDays}天）";
+            string action = _client != null && _client.Active ? UiText.Get(UiTextIds.UI_GAMEPLAY_0033) : UiText.Get(UiTextIds.UI_GAMEPLAY_0010);
+            _buyLabel.text = pending ? UiText.Format(UiTextIds.UI_GAMEPLAY_0034,action)
+                : _confirmShown ? UiText.Format(UiTextIds.UI_GAMEPLAY_0035,action,shownPrice,AfkPassModels.CurrencyName(shownCurrencyType))
+                : UiText.Format(UiTextIds.UI_GAMEPLAY_0036,action,shownPeriodDays);
 
             bool settingsReady = _client != null && _client.Ready && _client.SupportsSettings && !_client.SettingsPending && info != null;
             bool autoReturn = _client != null && _client.AutoReturnCityOnTeamEnd;
@@ -521,8 +522,8 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             {
                 _autoReturnLabel.color = hasToggleOnArt ? GameplayUiArt.Cream : GameplayUiArt.Ink;
                 _autoReturnLabel.text = _client?.SettingsPending == true
-                    ? "保存托管设置中…"
-                    : autoReturn ? "离队/解散自动回主城：已开启" : "离队/解散自动回主城：已关闭";
+                    ? UiText.Get(UiTextIds.UI_GAMEPLAY_0037)
+                    : autoReturn ? UiText.Get(UiTextIds.UI_GAMEPLAY_0038) : UiText.Get(UiTextIds.UI_GAMEPLAY_0039);
             }
             if (_battleScriptButton != null) _battleScriptButton.interactable = _available && BattleScriptUiRoot.Instance != null;
             if (_battleScriptSummary != null) _battleScriptSummary.text = DescribeHostedBattleScript();
@@ -533,7 +534,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
         {
             if (_state == null) return;
             string text = _client?.Info == null
-                ? (_client?.InfoPending ?? false ? "正在查询挂机月卡…" : "")
+                ? (_client?.InfoPending ?? false ? UiText.Get(UiTextIds.UI_GAMEPLAY_0040) : "")
                 : _client.RemainingText;
             if (text == _stateShown) return;
             _stateShown = text;

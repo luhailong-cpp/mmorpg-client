@@ -2,6 +2,7 @@ using System;
 using TMPro;
 using UnityEngine;
 using static MmorpgClient.UI.Ugui.Gameplay.EquipmentUiArt;
+using MmorpgClient.Localization;
 
 namespace MmorpgClient.UI.Ugui.Gameplay
 {
@@ -29,7 +30,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
         private void OnMaterialRewardClaimed(ClaimEquipmentMaterialRewardResponse response)
         {
             _materialSelectionReady = false;
-            _notice = "材料已领取，背包已同步";
+            _notice = UiText.Get(UiTextIds.UI_GAMEPLAY_0685);
             Render();
         }
 
@@ -74,12 +75,12 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                 _materialCraft = _materialStone = 0; _materialSelectionReady = true;
             }
             bool editable = MaterialChoiceEditable(snapshot);
-            Label(_modalLayer, "EquipmentMaterialsTitle", "材料自选", 1100, 210, 1800, 100, 66, color: Jade);
+            Label(_modalLayer, "EquipmentMaterialsTitle", UiText.Get(UiTextIds.UI_GAMEPLAY_0686), 1100, 210, 1800, 100, 66, color: Jade);
             string status = !string.IsNullOrEmpty(_client?.MaterialRewardError) ? _client.MaterialRewardError :
-                pending ? "正在确认上次材料领取，请勿重复领取" : loading ? "正在读取可分配份额…" :
-                snapshot == null ? "材料奖励尚未同步，请刷新" : !snapshot.Available ? snapshot.UnavailableReason :
-                snapshot.BatchUnits == 0 ? "暂无待领取材料。完成合格的PVE或匹配PVP可获得份额。" :
-                $"本次可分配 {snapshot.BatchUnits} 份 · 待领取共 {snapshot.AvailableUnits} 份";
+                pending ? UiText.Get(UiTextIds.UI_GAMEPLAY_0687) : loading ? UiText.Get(UiTextIds.UI_GAMEPLAY_0688) :
+                snapshot == null ? UiText.Get(UiTextIds.UI_GAMEPLAY_0689) : !snapshot.Available ? snapshot.UnavailableReason :
+                snapshot.BatchUnits == 0 ? UiText.Get(UiTextIds.UI_GAMEPLAY_0690) :
+                UiText.Format(UiTextIds.UI_GAMEPLAY_0691,snapshot.BatchUnits,snapshot.AvailableUnits);
             Label(_modalLayer, "MaterialChoiceStatus", status, 810, 332, 2350, 108, 42, true, Muted);
             if (snapshot != null && snapshot.Available)
             {
@@ -93,21 +94,21 @@ namespace MmorpgClient.UI.Ugui.Gameplay
 
                 uint batchTradable = Math.Min(snapshot.BatchUnits, snapshot.BatchTradableUnits);
                 uint batchBound = snapshot.BatchUnits - batchTradable;
-                string batchSplit = $"本批可交易 {batchTradable} 份、绑定 {batchBound} 份（可交易优先给打造材料）";
+                string batchSplit = UiText.Format(UiTextIds.UI_GAMEPLAY_0692,batchTradable,batchBound);
                 string softPillText;
                 string quotaText;
                 if (weekly)
                 {
                     string remaining = SeasonEconomyUiArt.FormatWeeklyResetRemaining(
                         snapshot.NextWeekResetAtMs, (ulong)DateTimeOffset.UtcNow.ToUnixTimeMilliseconds());
-                    softPillText = string.IsNullOrEmpty(remaining) ? "周一 05:00 +150 · 最多存4周" : "周一 +150(存4周) · " + remaining;
-                    quotaText = $"精进材料滚存池 {ledgerEarned}/{ledgerLimit} 份 · 仙途轻享卡可解锁胜局可交易产出\n" + batchSplit;
+                    softPillText = string.IsNullOrEmpty(remaining) ? UiText.Get(UiTextIds.UI_GAMEPLAY_0693) : UiText.Get(UiTextIds.UI_GAMEPLAY_0694) + remaining;
+                    quotaText = UiText.Format(UiTextIds.UI_GAMEPLAY_0695,ledgerEarned,ledgerLimit) + batchSplit;
                 }
                 else
                 {
                     uint tradableLimit = snapshot.TradableLifetimeLimit > 0u ? snapshot.TradableLifetimeLimit : 60u;
-                    softPillText = "无每日打卡 · 随时可续";
-                    quotaText = $"首套永久总池 {ledgerEarned}/{ledgerLimit} · 账号共享可交易 {snapshot.TradableEarnedTotal}/{tradableLimit}\n" + batchSplit;
+                    softPillText = UiText.Get(UiTextIds.UI_GAMEPLAY_0696);
+                    quotaText = UiText.Format(UiTextIds.UI_GAMEPLAY_0697,ledgerEarned,ledgerLimit,snapshot.TradableEarnedTotal,tradableLimit) + batchSplit;
                 }
 
                 SeasonEconomyUiArt.CreateSlicedOrSimple(_modalLayer, "MaterialPhasePill", 1490, 458, 540, 80,
@@ -134,21 +135,21 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                 RenderMaterialCard(snapshot.CraftingMaterial, true, _materialCraft, 810, editable);
                 RenderMaterialCard(snapshot.EnhancementStone, false, _materialStone, 2130, editable);
             }
-            Label(_modalLayer, "MaterialChoiceAllocated", pending ? "已提交材料分配，正在确认结果" :
-                $"已分配 {(ulong)_materialCraft + _materialStone}/{snapshot?.BatchUnits ?? 0}", 1210, 1094, 1700, 76, 48, color: Jade);
-            string reason = pending ? "领取结果确认前，分配已锁定；重新打开仍会恢复原领取。" :
+            Label(_modalLayer, "MaterialChoiceAllocated", pending ? UiText.Get(UiTextIds.UI_GAMEPLAY_0698) :
+                UiText.Format(UiTextIds.UI_GAMEPLAY_0699,(ulong)_materialCraft + _materialStone,snapshot?.BatchUnits ?? 0), 1210, 1094, 1700, 76, 48, color: Jade);
+            string reason = pending ? UiText.Get(UiTextIds.UI_GAMEPLAY_0700) :
                 !string.IsNullOrEmpty(_notice) ? _notice :
                 snapshot?.Available == true && !snapshot.CanClaim ? snapshot.UnavailableReason :
-                WriteBlocked ? WriteReason : "按需要分配打造材料与强化石（绑定与可交易分堆存放，消耗优先扣绑定）。" +
-                (snapshot?.WeeklyPhaseActive == true ? "未领取份额保留，可分批自选。" : string.Empty);
+                WriteBlocked ? WriteReason : UiText.Get(UiTextIds.UI_GAMEPLAY_0701) +
+                (snapshot?.WeeklyPhaseActive == true ? UiText.Get(UiTextIds.UI_GAMEPLAY_0702) : string.Empty);
             Label(_modalLayer, "MaterialChoiceReason", reason, 810, 1175, 2350, 90, 36, true, Muted);
-            Button(_modalLayer, "MaterialChoiceBack", "返回", 790, 1290, 580, CloseModal);
+            Button(_modalLayer, "MaterialChoiceBack", UiText.Get(UiTextIds.UI_GAMEPLAY_0140), 790, 1290, 580, CloseModal);
             if (pending)
-                Button(_modalLayer, "MaterialChoiceRecover", "确认上次结果", 1440, 1290, 760, () => _client.RetryPendingMaterialReward(), enabled: !_client.BusyMaterialReward);
+                Button(_modalLayer, "MaterialChoiceRecover", UiText.Get(UiTextIds.UI_GAMEPLAY_0610), 1440, 1290, 760, () => _client.RetryPendingMaterialReward(), enabled: !_client.BusyMaterialReward);
             else
-                Button(_modalLayer, "MaterialChoiceRefresh", "刷新", 1440, 1290, 650, () => _client?.RequestEquipmentMaterialReward(), enabled: !loading && _client != null);
+                Button(_modalLayer, "MaterialChoiceRefresh", UiText.Get(UiTextIds.UI_BATTLE_0456), 1440, 1290, 650, () => _client?.RequestEquipmentMaterialReward(), enabled: !loading && _client != null);
             bool canClaimNow = editable && _materialSelectionReady && (ulong)_materialCraft + _materialStone == _materialBatch;
-            var claimBtn = Button(_modalLayer, "MaterialChoiceClaim", pending ? "确认结果中" : "确认领取", 2280, 1290, 850, ClaimMaterials,
+            var claimBtn = Button(_modalLayer, "MaterialChoiceClaim", pending ? UiText.Get(UiTextIds.UI_GAMEPLAY_0703) : UiText.Get(UiTextIds.UI_GAMEPLAY_0704), 2280, 1290, 850, ClaimMaterials,
                 true, canClaimNow);
             if (canClaimNow)
             {
@@ -168,8 +169,8 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             if (material == null) return;
             Icon(_modalLayer, new BagItemInfo { ConfigId = material.ConfigId, Name = material.Name, IconKey = material.IconKey }, x + 25, 582, 196);
             string prefix = crafting ? "MaterialCraft" : "MaterialStone";
-            Label(_modalLayer, prefix + "Name", material.Name + " · 持有 " + material.Owned, x + 245, 582, 820, 84, 44, true);
-            Label(_modalLayer, prefix + "Usage", crafting ? "用于装备本体、首次词条和法宝兑换" : "用于四件基础装备的强化", x + 245, 672, 820, 108, 37, true, Muted);
+            Label(_modalLayer, prefix + "Name", material.Name + UiText.Get(UiTextIds.UI_GAMEPLAY_0705) + material.Owned, x + 245, 582, 820, 84, 44, true);
+            Label(_modalLayer, prefix + "Usage", crafting ? UiText.Get(UiTextIds.UI_GAMEPLAY_0706) : UiText.Get(UiTextIds.UI_GAMEPLAY_0707), x + 245, 672, 820, 108, 37, true, Muted);
             bool canSub = editable && count > 0;
             bool canAdd = editable && (ulong)_materialCraft + _materialStone < _materialBatch;
             Button(_modalLayer, prefix + "Minus5", "−5", x, 792, 355, () => AdjustMaterialBy(crafting, -5), enabled: canSub);

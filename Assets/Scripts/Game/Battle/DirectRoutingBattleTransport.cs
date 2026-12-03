@@ -1,6 +1,7 @@
 using System;
 using Google.Protobuf;
 using MmorpgClient.Net;
+using MmorpgClient.Localization;
 
 namespace MmorpgClient.Game.Battle
 {
@@ -130,7 +131,7 @@ namespace MmorpgClient.Game.Battle
             if (!_link.IsVerified)
             {
                 // 未就绪:本地快速失败,不碰大厅(gate 拒绝战斗消息,只回 1003 错误信封)
-                _log($"直连未就绪,战斗请求本地失败 message_id={messageId} link_state={_link.State} battle_id={_link.BattleId}");
+                _log(UiText.Format(UiTextIds.GAME_BATTLE_0200,messageId,_link.State,_link.BattleId));
                 onError?.Invoke(BattleDirectLink.NotReadyError);
                 return;
             }
@@ -150,7 +151,7 @@ namespace MmorpgClient.Game.Battle
             }
             if (!_link.IsVerified)
             {
-                _log($"直连未就绪,丢弃战斗单向消息 message_id={messageId} link_state={_link.State} battle_id={_link.BattleId}");
+                _log(UiText.Format(UiTextIds.GAME_BATTLE_0201,messageId,_link.State,_link.BattleId));
                 return;
             }
             _link.SendOneWay(messageId, request);

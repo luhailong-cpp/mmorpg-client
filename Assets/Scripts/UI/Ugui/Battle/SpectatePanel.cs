@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using MmorpgClient.Game.Battle;
 using TMPro;
 using UnityEngine;
+using MmorpgClient.Localization;
 
 namespace MmorpgClient.UI.Ugui.Battle
 {
@@ -49,31 +50,31 @@ namespace MmorpgClient.UI.Ugui.Battle
             _root = (RectTransform)bg.transform;
 
             QdaoUguiFactory.CreateText("Title", _root, 24f, 16f, 320f, 42f,
-                "观战", 28f, QdaoUguiTheme.Cream);
+                UiText.Get(UiTextIds.GAME_BATTLE_0179), 28f, QdaoUguiTheme.Cream);
             _closeButton = BattleUiWidgets.CreateTextButton("Close", _root, PanelW - 64f, 12f, 48f, 48f,
                 "×", 28f, BattleUiStyle.ButtonPlate, BattleUiStyle.ButtonText);
             _closeButton.Button.onClick.AddListener(Hide);
 
             _randomButton = BattleUiWidgets.CreateTextButton("WatchRandom", _root, 30f, 76f, 380f, 68f,
-                "随机观战", 24f, BattleUiStyle.ButtonPlateAccent, BattleUiStyle.ButtonText);
+                UiText.Get(UiTextIds.UI_BATTLE_0455), 24f, BattleUiStyle.ButtonPlateAccent, BattleUiStyle.ButtonText);
             _randomButton.Button.onClick.AddListener(OnRandomClicked);
 
             _refreshButton = BattleUiWidgets.CreateTextButton("Refresh", _root, 430f, 76f, 180f, 68f,
-                "刷新", 24f, BattleUiStyle.ButtonPlate, BattleUiStyle.ButtonText);
+                UiText.Get(UiTextIds.UI_BATTLE_0456), 24f, BattleUiStyle.ButtonPlate, BattleUiStyle.ButtonText);
             _refreshButton.Button.onClick.AddListener(RefreshList);
 
             _spectateChatToggleButton = BattleUiWidgets.CreateTextButton("SpectateChatToggle", _root,
                 30f, 154f, PanelW - 60f, 50f,
-                "局外人观战交流：开", 20f, BattleUiStyle.ButtonPlate, BattleUiStyle.ButtonText);
+                UiText.Get(UiTextIds.UI_BATTLE_0457), 20f, BattleUiStyle.ButtonPlate, BattleUiStyle.ButtonText);
             _spectateChatToggleButton.Button.onClick.AddListener(OnSpectateChatToggleClicked);
 
             _spectateChatHintText = QdaoUguiFactory.CreateText("SpectateChatHint", _root,
                 30f, 208f, PanelW - 60f, 30f,
-                "关闭后仍可正常观战，仅禁止观战期间局外人交流（下次进战斗生效）",
+                UiText.Get(UiTextIds.UI_BATTLE_0458),
                 16f, QdaoUguiTheme.StatusCream);
 
             _emptyText = QdaoUguiFactory.CreateText("Empty", _root, 30f, ListTop, PanelW - 60f, 60f,
-                "暂无可观战的战斗", 22f, QdaoUguiTheme.MutedBrown);
+                UiText.Get(UiTextIds.UI_BATTLE_0459), 22f, QdaoUguiTheme.MutedBrown);
 
             _statusText = BattleUiWidgets.CreateWrappedText("Status", _root,
                 30f, ListTop + MaxEntries * (EntryH + EntryGap) + 12f, PanelW - 60f, 72f,
@@ -113,9 +114,9 @@ namespace MmorpgClient.UI.Ugui.Battle
         public void RefreshList()
         {
             var spectate = _owner?.Spectate;
-            if (spectate == null) { SetStatus("观战模块未就绪"); return; }
+            if (spectate == null) { SetStatus(UiText.Get(UiTextIds.UI_BATTLE_0460)); return; }
             spectate.RefreshList(MaxEntries);
-            SetStatus("列表刷新中…");
+            SetStatus(UiText.Get(UiTextIds.UI_BATTLE_0461));
         }
 
         /// <summary>SpectateClient.OnListUpdated 转发进来的列表结果(BattleUiRoot 接线)。</summary>
@@ -140,7 +141,7 @@ namespace MmorpgClient.UI.Ugui.Battle
                 }
             }
             _emptyText.gameObject.SetActive(count == 0);
-            SetStatus(count == 0 ? string.Empty : $"共 {count} 场,点击条目进入观战");
+            SetStatus(count == 0 ? string.Empty : UiText.Format(UiTextIds.UI_BATTLE_0462,count));
         }
 
         // ── 内部 ─────────────────────────────────────────────
@@ -153,8 +154,8 @@ namespace MmorpgClient.UI.Ugui.Battle
                 BattleUiStyle.PanelBgLight, BattleUiStyle.ButtonText);
 
             // 条目双行:上行 模式 + 交流状态标记 + 开局相对时间(赛事局置顶标记),下行 玩家名单(超长省略号截断)
-            string featuredTag = summary.Featured ? "[赛事] " : string.Empty;
-            string chatTag = summary.SpectateChatEnabled ? "[可交流] " : "[静默观战] ";
+            string featuredTag = summary.Featured ? UiText.Get(UiTextIds.UI_BATTLE_0463) : string.Empty;
+            string chatTag = summary.SpectateChatEnabled ? UiText.Get(UiTextIds.UI_BATTLE_0464) : UiText.Get(UiTextIds.UI_BATTLE_0465);
             QdaoUguiFactory.CreateText("Head", entry.Rect, 16f, 8f, PanelW - 92f, 32f,
                 $"{featuredTag}{chatTag}{ModeName(summary.Mode)} · {DescribeElapsed(summary.CreatedAtMs)}",
                 20f, QdaoUguiTheme.Cream);
@@ -193,7 +194,7 @@ namespace MmorpgClient.UI.Ugui.Battle
             BindSettingClient();
             if (_boundChatClient == null)
             {
-                SetStatus("观战交流模块未就绪");
+                SetStatus(UiText.Get(UiTextIds.UI_BATTLE_0059));
                 return;
             }
             _boundChatClient.SetAllowSpectateChat(!_boundChatClient.EffectiveAllowSpectateChat);
@@ -216,8 +217,8 @@ namespace MmorpgClient.UI.Ugui.Battle
             bool allow = client == null || client.EffectiveAllowSpectateChat;
             bool saving = client != null && client.SettingSaving;
             _spectateChatToggleButton.SetText(allow
-                ? "局外人观战交流：开（点击关闭）"
-                : "局外人观战交流：关（仍可观战，点击开启）");
+                ? UiText.Get(UiTextIds.UI_BATTLE_0466)
+                : UiText.Get(UiTextIds.UI_BATTLE_0467));
             _spectateChatToggleButton.SetInteractable(!saving);
             if (_spectateChatToggleButton.Plate != null)
             {
@@ -228,22 +229,22 @@ namespace MmorpgClient.UI.Ugui.Battle
             if (_spectateChatHintText != null)
             {
                 _spectateChatHintText.text = allow
-                    ? "开启后你的公开战局支持局外人观战交流（PVP 需全员允许，下次进战斗生效）"
-                    : "已禁交流：他人仍可正常观战，但观战期间无法发言（下次进战斗生效）";
+                    ? UiText.Get(UiTextIds.UI_BATTLE_0468)
+                    : UiText.Get(UiTextIds.UI_BATTLE_0469);
             }
         }
 
         private void OnRandomClicked()
         {
             var spectate = _owner?.Spectate;
-            if (spectate == null) { SetStatus("观战模块未就绪"); return; }
+            if (spectate == null) { SetStatus(UiText.Get(UiTextIds.UI_BATTLE_0460)); return; }
             spectate.WatchRandom();
         }
 
         private void OnEntryClicked(ulong battleId)
         {
             var spectate = _owner?.Spectate;
-            if (spectate == null) { SetStatus("观战模块未就绪"); return; }
+            if (spectate == null) { SetStatus(UiText.Get(UiTextIds.UI_BATTLE_0460)); return; }
             spectate.WatchBattle(battleId);
         }
 
@@ -251,29 +252,29 @@ namespace MmorpgClient.UI.Ugui.Battle
         {
             switch (mode)
             {
-                case Match.MatchMode.PveSolo: return "PVE 单人";
-                case Match.MatchMode.PveTeam: return "PVE 组队";
+                case Match.MatchMode.PveSolo: return UiText.Get(UiTextIds.GAME_BATTLE_0128);
+                case Match.MatchMode.PveTeam: return UiText.Get(UiTextIds.GAME_BATTLE_0129);
                 case Match.MatchMode._1V1: return "PVP 1v1";
                 case Match.MatchMode._3V3: return "PVP 3v3";
                 case Match.MatchMode._5V5: return "PVP 5v5";
-                case Match.MatchMode.GuildWarPvp: return "帮战直打";
-                case Match.MatchMode.GuildWarSiege: return "帮战踢馆";
-                case Match.MatchMode.PvpChallenge: return "切磋 PK";
-                case Match.MatchMode.JianghuDuel: return "天墉生死擂";
-                default: return $"模式{(int)mode}";
+                case Match.MatchMode.GuildWarPvp: return UiText.Get(UiTextIds.GAME_BATTLE_0124);
+                case Match.MatchMode.GuildWarSiege: return UiText.Get(UiTextIds.GAME_BATTLE_0125);
+                case Match.MatchMode.PvpChallenge: return UiText.Get(UiTextIds.GAME_BATTLE_0127);
+                case Match.MatchMode.JianghuDuel: return UiText.Get(UiTextIds.UI_BATTLE_0470);
+                default: return UiText.Format(UiTextIds.GAME_BATTLE_0130,(int)mode);
             }
         }
 
         private static string DescribeElapsed(ulong createdAtMs)
         {
             long elapsedMs = BattleUiWidgets.NowUnixMs() - (long)createdAtMs;
-            if (createdAtMs == 0 || elapsedMs < 0) return "刚开局";
-            return elapsedMs < 60_000 ? "刚开局" : $"已打 {elapsedMs / 60_000} 分钟";
+            if (createdAtMs == 0 || elapsedMs < 0) return UiText.Get(UiTextIds.UI_BATTLE_0471);
+            return elapsedMs < 60_000 ? UiText.Get(UiTextIds.UI_BATTLE_0471) : UiText.Format(UiTextIds.UI_BATTLE_0472,elapsedMs / 60_000);
         }
 
         private static string FormatPlayers(Match.BattleWatchSummary summary)
         {
-            if (summary.PlayerNames == null || summary.PlayerNames.Count == 0) return "(无玩家)";
+            if (summary.PlayerNames == null || summary.PlayerNames.Count == 0) return UiText.Get(UiTextIds.UI_BATTLE_0473);
             return string.Join("、", summary.PlayerNames);
         }
     }

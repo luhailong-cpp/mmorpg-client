@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
+using MmorpgClient.Localization;
 
 namespace MmorpgClient.Game.PlayerFeatures
 {
@@ -106,21 +107,21 @@ namespace MmorpgClient.Game.PlayerFeatures
         public static string FormatEnhanceCost(EquipEnhancePreview next)
         {
             if (next == null) return string.Empty;
-            string gold = $"银两 {next.CostGold.ToString(CultureInfo.InvariantCulture)}";
+            string gold = UiText.Format(UiTextIds.GAME_PLAYERFEATURES_0001,next.CostGold.ToString(CultureInfo.InvariantCulture));
             if (next.MaterialConfigId == 0 || next.MaterialCount == 0) return gold;
             return $"{gold}、{ItemNameOr(next.MaterialName, next.MaterialConfigId)} ×{next.MaterialCount.ToString(CultureInfo.InvariantCulture)}";
         }
 
         /// <summary>物品名;为空时退回带 id 的占位,不编造名称(与 GameplayUiArt.ItemName 逐字同口径)。</summary>
         public static string ItemNameOr(string name, uint configId)
-            => string.IsNullOrWhiteSpace(name) ? $"物品 · {configId.ToString(CultureInfo.InvariantCulture)}" : name;
+            => string.IsNullOrWhiteSpace(name) ? UiText.Format(UiTextIds.GAME_PLAYERFEATURES_0002,configId.ToString(CultureInfo.InvariantCulture)) : name;
 
         /// <summary>孔位显示名;服务器没配名字时退回「孔位 N」(N 从 1 数起,孔位号从 0 起)。</summary>
         public static string SocketName(EquipGemSocketInfo socket)
         {
             if (socket == null) return string.Empty;
             return string.IsNullOrWhiteSpace(socket.Name)
-                ? $"孔位 {((ulong)socket.Socket + 1).ToString(CultureInfo.InvariantCulture)}" : socket.Name;
+                ? UiText.Format(UiTextIds.GAME_PLAYERFEATURES_0003,((ulong)socket.Socket + 1).ToString(CultureInfo.InvariantCulture)) : socket.Name;
         }
 
         /// <summary>宝石提供的属性「伤害 +30」;用于宝石物品的说明行(gem_attr)与孔位行。</summary>
@@ -136,9 +137,9 @@ namespace MmorpgClient.Game.PlayerFeatures
         {
             if (socket == null) return string.Empty;
             string name = SocketName(socket);
-            if (socket.GemConfigId == 0) return $"{name}：未镶嵌";
+            if (socket.GemConfigId == 0) return UiText.Format(UiTextIds.GAME_PLAYERFEATURES_0004,name);
             string gem = ItemNameOr(socket.GemName, socket.GemConfigId);
-            return socket.Attr == null ? $"{name}：{gem}（未生效）" : $"{name}：{gem}（{FormatGemAttr(socket.Attr)}）";
+            return socket.Attr == null ? UiText.Format(UiTextIds.GAME_PLAYERFEATURES_0005,name,gem) : $"{name}：{gem}（{FormatGemAttr(socket.Attr)}）";
         }
 
         /// <summary>
@@ -165,7 +166,7 @@ namespace MmorpgClient.Game.PlayerFeatures
 
         /// <summary>属性名;服务器缺配(空名)时退回带 id 的占位,不编造名称(与 GameplayUiArt.ItemName 同口径)。</summary>
         public static string AttrName(EquipAttrLineInfo line)
-            => string.IsNullOrWhiteSpace(line.Name) ? $"属性 · {line.AttrId}" : line.Name;
+            => string.IsNullOrWhiteSpace(line.Name) ? UiText.Format(UiTextIds.GAME_PLAYERFEATURES_0006,line.AttrId) : line.Name;
 
         /// <summary>
         /// 按 (tier, seq) 升序的稳定排序,返回新列表、不改入参。显示顺序由这两个字段显式给出,

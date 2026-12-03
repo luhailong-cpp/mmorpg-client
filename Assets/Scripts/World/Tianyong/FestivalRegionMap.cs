@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
+using MmorpgClient.Localization;
 
 namespace MmorpgClient.World.Tianyong
 {
@@ -47,9 +48,9 @@ namespace MmorpgClient.World.Tianyong
     {
         public static readonly IReadOnlyList<FestivalRegionDefinition> Regions = new[]
         {
-            new FestivalRegionDefinition(2, "penglai", "蓬莱岛", "中秋月夜", new Vector3(220f, 0f, 170f)),
-            new FestivalRegionDefinition(3, "donghai", "月汐湾", "元宵灯会", new Vector3(200f, 0f, 180f)),
-            new FestivalRegionDefinition(4, "lanxian", "青石渡", "春节迎新", new Vector3(200f, 0f, 180f)),
+            new FestivalRegionDefinition(2, "penglai", UiText.Get(UiTextIds.WORLD_TIANYONG_0001), UiText.Get(UiTextIds.WORLD_TIANYONG_0002), new Vector3(220f, 0f, 170f)),
+            new FestivalRegionDefinition(3, "donghai", UiText.Get(UiTextIds.GAME_GUILD_0252), UiText.Get(UiTextIds.UI_GUILD_0320), new Vector3(200f, 0f, 180f)),
+            new FestivalRegionDefinition(4, "lanxian", UiText.Get(UiTextIds.WORLD_TIANYONG_0003), UiText.Get(UiTextIds.WORLD_TIANYONG_0004), new Vector3(200f, 0f, 180f)),
         };
         public const string GroundName = "FestivalRegionGround";
         public static FestivalRegionDefinition Find(uint sceneConfigId)

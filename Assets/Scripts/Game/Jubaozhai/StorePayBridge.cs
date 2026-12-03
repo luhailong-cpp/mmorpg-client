@@ -5,6 +5,7 @@ using System.Threading.Tasks;
 using Paymentpb;
 using UnityEngine;
 using UnityEngine.Purchasing;
+using MmorpgClient.Localization;
 
 namespace MmorpgClient.Game.Jubaozhai
 {
@@ -42,14 +43,14 @@ namespace MmorpgClient.Game.Jubaozhai
             _store.OnPurchasesFetched += PurchasesFetched;
             _store.OnPurchasePending += PurchasePending;
             _store.OnPurchaseFailed += order => Complete(new PayLaunch
-            { Error = order.FailureReason == PurchaseFailureReason.UserCancelled ? "已取消支付。" : "应用商店没有完成这笔购买。" });
-            _store.OnPurchaseDeferred += _ => Complete(new PayLaunch { Error = "这笔购买在等待批准，批准后会自动到账。" });
+            { Error = order.FailureReason == PurchaseFailureReason.UserCancelled ? UiText.Get(UiTextIds.GAME_JUBAOZHAI_0216) : UiText.Get(UiTextIds.GAME_JUBAOZHAI_0217) });
+            _store.OnPurchaseDeferred += _ => Complete(new PayLaunch { Error = UiText.Get(UiTextIds.GAME_JUBAOZHAI_0218) });
         }
 
         private void StoreDisconnected(StoreConnectionFailureDescription _)
         {
             _connected = null;
-            Complete(new PayLaunch { Error = "应用商店连接已断开，请稍后再试。" });
+            Complete(new PayLaunch { Error = UiText.Get(UiTextIds.GAME_JUBAOZHAI_0219) });
         }
 
         // iOS StoreKit 2 启动补单只经 OnPurchasesFetched(orders.PendingOrders) 返回;
@@ -83,7 +84,7 @@ namespace MmorpgClient.Game.Jubaozhai
         public override async void Launch(CreatePayIntentResponse intent, Action<PayLaunch> done)
         {
             string productId = (_channel == PayChannel.Apple ? intent.Apple?.ProductId : intent.Google?.ProductId) ?? "";
-            if (productId.Length == 0) { done(new PayLaunch { Error = "支付参数缺失，请重试。" }); return; }
+            if (productId.Length == 0) { done(new PayLaunch { Error = UiText.Get(UiTextIds.GAME_JUBAOZHAI_0220) }); return; }
             int launch = ++_launchGeneration;
             string expectedOrderId;
             try
@@ -93,7 +94,7 @@ namespace MmorpgClient.Game.Jubaozhai
                 if (_channel == PayChannel.Apple)
                 {
                     if (_store.AppleStoreExtendedService == null || !Guid.TryParse(intent.Apple?.AppAccountToken, out var token))
-                    { done(new PayLaunch { Error = "支付参数或商店服务缺失，请重试。" }); return; }
+                    { done(new PayLaunch { Error = UiText.Get(UiTextIds.GAME_JUBAOZHAI_0221) }); return; }
                     _store.AppleStoreExtendedService.SetAppAccountToken(token);
                     expectedOrderId = token.ToString("D");
                 }
@@ -102,7 +103,7 @@ namespace MmorpgClient.Game.Jubaozhai
                     string acct = intent.Google?.ObfuscatedAccountId ?? "";
                     string prof = intent.Google?.ObfuscatedProfileId ?? "";
                     if (_store.GooglePlayStoreExtendedService == null || acct.Length == 0 || prof.Length == 0)
-                    { done(new PayLaunch { Error = "支付参数或商店服务缺失，请重试。" }); return; }
+                    { done(new PayLaunch { Error = UiText.Get(UiTextIds.GAME_JUBAOZHAI_0221) }); return; }
                     _store.GooglePlayStoreExtendedService.SetObfuscatedAccountId(acct);
                     _store.GooglePlayStoreExtendedService.SetObfuscatedProfileId(prof);
                     expectedOrderId = prof;
@@ -110,7 +111,7 @@ namespace MmorpgClient.Game.Jubaozhai
             }
             catch (Exception)
             {
-                if (launch == _launchGeneration) done(new PayLaunch { Error = "连接应用商店失败，请稍后再试。" });
+                if (launch == _launchGeneration) done(new PayLaunch { Error = UiText.Get(UiTextIds.GAME_JUBAOZHAI_0222) });
                 return;
             }
             if (launch != _launchGeneration) return;
@@ -142,14 +143,14 @@ namespace MmorpgClient.Game.Jubaozhai
         private void ProductsFetched(List<Product> products)
         {
             if (_done == null || _fetchGeneration != _launchGeneration) return;
-            if (_store.GetProductById(_productId) == null) Complete(new PayLaunch { Error = "应用商店里没有这件商品。" });
+            if (_store.GetProductById(_productId) == null) Complete(new PayLaunch { Error = UiText.Get(UiTextIds.GAME_JUBAOZHAI_0223) });
             else _store.PurchaseProduct(_productId);
         }
 
         private void ProductsFetchFailed(ProductFetchFailed _)
         {
             if (_done == null || _fetchGeneration != _launchGeneration) return;
-            Complete(new PayLaunch { Error = "读取应用商店商品失败，请稍后再试。" });
+            Complete(new PayLaunch { Error = UiText.Get(UiTextIds.GAME_JUBAOZHAI_0224) });
         }
 
         // 买到了(或商店补交):与当前拉起的商品与订单标记匹配的交给 Launch 调用方,其余排队等 PaymentClient 补交。

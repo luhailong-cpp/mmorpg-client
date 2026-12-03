@@ -8,6 +8,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 using Image = UnityEngine.UI.Image;
+using MmorpgClient.Localization;
 
 namespace MmorpgClient.UI.Ugui.Battle
 {
@@ -106,7 +107,7 @@ namespace MmorpgClient.UI.Ugui.Battle
             // 近期 PVP 战果补弹面板的可选「看回放」入口(docs/handoff/battle-report-replay-client.md §1.3)
             _watchReplayButton = BattleUiWidgets.CreateTextButton("WatchReplay", _root,
                 PanelW * 0.5f - 280f, PanelH - 116f, 240f, 76f,
-                "看回放", 26f, BattleUiStyle.ButtonPlate, BattleUiStyle.ButtonText);
+                UiText.Get(UiTextIds.UI_BATTLE_0105), 26f, BattleUiStyle.ButtonPlate, BattleUiStyle.ButtonText);
             BattleRoundCounter.ApplyNineSlice(_watchReplayButton.Plate, "button_9slice");
             _watchReplayButton.Button.onClick.AddListener(() =>
             {
@@ -148,7 +149,7 @@ namespace MmorpgClient.UI.Ugui.Battle
 
             ResolveTitle(outcome, myTeam, voided, out string title, out Color titleColor);
             string subtitle = voided ? VoidSubtitle
-                : settlement != null ? $"共 {settlement.TotalRounds} 回合" : string.Empty;
+                : settlement != null ? UiText.Format(UiTextIds.GAME_BATTLE_0142,settlement.TotalRounds) : string.Empty;
             var lines = voided ? BuildVoidLines() : BuildRewardLines(end);
             ConfigureActionButtons(replayBattleId: 0);
             string buttonText = string.IsNullOrEmpty(confirmText) ? LiveConfirmText : confirmText;
@@ -240,23 +241,23 @@ namespace MmorpgClient.UI.Ugui.Battle
             }
             else if (outcome == eBattleOutcome.BattleOutcomeDraw)
             {
-                title = "平 局";
+                title = UiText.Get(UiTextIds.GAME_BATTLE_0143);
                 color = QdaoUguiTheme.MutedBrown;
             }
             else if ((outcome == eBattleOutcome.BattleOutcomeSideAWin && myTeam == 0) ||
                      (outcome == eBattleOutcome.BattleOutcomeSideBWin && myTeam == 1))
             {
-                title = "胜 利";
+                title = UiText.Get(UiTextIds.GAME_BATTLE_0144);
                 color = QdaoUguiTheme.Html("#205B46");
             }
             else if (outcome == eBattleOutcome.BattleOutcomeOngoing)
             {
-                title = "战斗结束";
+                title = UiText.Get(UiTextIds.GAME_BATTLE_0140);
                 color = BattleFidelityArt.Ink;
             }
             else
             {
-                title = "失 败";
+                title = UiText.Get(UiTextIds.GAME_BATTLE_0145);
                 color = BattleUiStyle.DamageText;
             }
         }
@@ -367,28 +368,28 @@ namespace MmorpgClient.UI.Ugui.Battle
         /// 服务端 docs/design/battle-overflow-mail.md)。这一行告诉玩家去邮箱领,别在背包里找。
         /// 写「改由」不写「已」:收到结算时邮件多半还在寄送途中(存档提交之后才寄),邮件服务不可达时会更晚到。
         /// </summary>
-        public const string ItemsMailedLine = "背包已满，以上道具改由邮件发放，请留意邮箱";
+        public static string ItemsMailedLine => UiText.Get(UiTextIds.UI_BATTLE_0140);
 
         /// <summary>本局作废时结算面板的标题。</summary>
-        public const string VoidTitle = "本局作废";
+        public static string VoidTitle => UiText.Get(UiTextIds.GAME_BATTLE_0137);
         /// <summary>本局作废时标题下的一行(平时这里是「共 N 回合」)。</summary>
-        public const string VoidSubtitle = "战斗未能完成,不计胜负";
+        public static string VoidSubtitle => UiText.Get(UiTextIds.UI_BATTLE_0141);
 
         /// <summary>现场结算面板的确认键:收起之后回到场景。</summary>
-        public const string LiveConfirmText = "返回场景";
+        public static string LiveConfirmText => UiText.Get(UiTextIds.UI_BATTLE_0142);
         /// <summary>回到场景后从轻量浮条展开详情时的确认键文案。</summary>
-        public const string DetailConfirmText = "关闭";
+        public static string DetailConfirmText => UiText.Get(UiTextIds.COMMON_CLOSE);
         /// <summary>
         /// 现场结算的确认键淡入后,再停这么多秒自动返回场景(键上显示「返回场景(3)」倒数)。
         /// 回合制战斗打完全员自动回场景,不要求每人点一下;想早点回可以提前点。
         /// </summary>
         public const int AutoReturnSeconds = 3;
         /// <summary>补弹结果的确认键:玩家已经在场景里,只是看完。</summary>
-        public const string RecoveredConfirmText = "知道了";
+        public static string RecoveredConfirmText => UiText.Get(UiTextIds.UI_BATTLE_0143);
         /// <summary>补弹结果说明行的开头:告诉玩家这是之前没看到的一局。</summary>
-        public const string RecoveredSubtitlePrefix = "上次未查看的战斗 · ";
+        public static string RecoveredSubtitlePrefix => UiText.Get(UiTextIds.UI_BATTLE_0144);
         /// <summary>服务端只存下了一部分物品行(配置号最小的那些)时补一句。</summary>
-        public const string TruncatedLinesLine = "物品较多,只列出一部分";
+        public static string TruncatedLinesLine => UiText.Get(UiTextIds.UI_BATTLE_0145);
 
         /// <summary>
         /// 本局作废时的说明行(纯逻辑,EditMode 可测),代替奖励行:作废的 settlement 里没有任何效果,
@@ -399,9 +400,9 @@ namespace MmorpgClient.UI.Ugui.Battle
         {
             return new List<string>
             {
-                "没有奖励,也没有消耗",
-                "带进战斗的道具已原样放回",
-                "可以重新发起战斗",
+                UiText.Get(UiTextIds.UI_BATTLE_0146),
+                UiText.Get(UiTextIds.UI_BATTLE_0147),
+                UiText.Get(UiTextIds.UI_BATTLE_0148),
             };
         }
 
@@ -412,24 +413,24 @@ namespace MmorpgClient.UI.Ugui.Battle
             var lines = BuildRewardLines(end.Settlement, end.ItemsMailed);
             if (end.Settlement == null) return lines;
 
-            if (end.ExpGain > end.Settlement.ExpGain && lines.Count > 0 && lines[0].StartsWith("经验", StringComparison.Ordinal))
+            if (end.ExpGain > end.Settlement.ExpGain && lines.Count > 0 && lines[0].StartsWith(UiText.Get(UiTextIds.UI_BATTLE_0149), StringComparison.Ordinal))
             {
-                lines[0] = $"经验  +{end.ExpGain}";
+                lines[0] = UiText.Format(UiTextIds.UI_BATTLE_0150,end.ExpGain);
             }
             if (end.SilverGain > 0 && end.Settlement.CurrencyGains.Count == 0
-                && end.SilverGain > end.Settlement.GoldGain && lines.Count > 1 && lines[1].StartsWith("银两", StringComparison.Ordinal))
+                && end.SilverGain > end.Settlement.GoldGain && lines.Count > 1 && lines[1].StartsWith(UiText.Get(UiTextIds.CURRENCY_GOLD), StringComparison.Ordinal))
             {
                 lines[1] = end.BattleSilverDiminished
-                    ? $"银两  +{end.SilverGain}（本周银两已触发衰减）"
-                    : $"银两  +{end.SilverGain}";
+                    ? UiText.Format(UiTextIds.UI_BATTLE_0151,end.SilverGain)
+                    : UiText.Format(UiTextIds.UI_BATTLE_0152,end.SilverGain);
             }
             else if (end.BattleSilverDiminished)
             {
-                lines.Add("提示  本周战斗银两已触发衰减");
+                lines.Add(UiText.Get(UiTextIds.UI_BATTLE_0153));
             }
             if (end.LevelAfter > end.LevelBefore && end.LevelBefore > 0)
             {
-                lines.Insert(0, $"角色升级  Lv.{end.LevelBefore} → Lv.{end.LevelAfter}");
+                lines.Insert(0, UiText.Format(UiTextIds.UI_BATTLE_0154,end.LevelBefore,end.LevelAfter));
             }
             return lines;
         }
@@ -443,10 +444,10 @@ namespace MmorpgClient.UI.Ugui.Battle
             var lines = new List<string>();
             if (settlement == null)
             {
-                lines.Add("(未收到结算数据)");
+                lines.Add(UiText.Get(UiTextIds.UI_BATTLE_0155));
                 return lines;
             }
-            lines.Add($"经验  +{settlement.ExpGain}");
+            lines.Add(UiText.Format(UiTextIds.UI_BATTLE_0150,settlement.ExpGain));
             if (settlement.CurrencyGains.Count > 0)
             {
                 foreach (var currency in settlement.CurrencyGains)
@@ -455,26 +456,26 @@ namespace MmorpgClient.UI.Ugui.Battle
             else
             {
                 // 兼容旧结算：GoldGain 入的是 kCurrencyGold，契约 §0-1 叫“银两”。
-                lines.Add($"银两  +{settlement.GoldGain}");
+                lines.Add(UiText.Format(UiTextIds.UI_BATTLE_0152,settlement.GoldGain));
             }
             if (settlement.ItemsGained != null && settlement.ItemsGained.Count > 0)
             {
                 foreach (var item in settlement.ItemsGained)
-                    lines.Add($"获得  道具{item.ItemTableId} ×{item.Count}");
+                    lines.Add(UiText.Format(UiTextIds.UI_BATTLE_0156,item.ItemTableId,item.Count));
                 if (itemsMailed) lines.Add(ItemsMailedLine);
             }
             else
             {
-                lines.Add("获得道具  无");
+                lines.Add(UiText.Get(UiTextIds.UI_BATTLE_0157));
             }
             if (settlement.ItemsConsumed != null && settlement.ItemsConsumed.Count > 0)
             {
                 foreach (var item in settlement.ItemsConsumed)
-                    lines.Add($"消耗  道具{item.ItemTableId} ×{item.Count}");
+                    lines.Add(UiText.Format(UiTextIds.UI_BATTLE_0158,item.ItemTableId,item.Count));
             }
-            string state = $"战后状态  HP {settlement.Health} / MP {settlement.Mana}";
-            if (settlement.IsDead) state += "(阵亡)";
-            if (settlement.Fled) state += "(中途逃离)";
+            string state = UiText.Format(UiTextIds.UI_BATTLE_0159,settlement.Health,settlement.Mana);
+            if (settlement.IsDead) state += UiText.Get(UiTextIds.UI_BATTLE_0160);
+            if (settlement.Fled) state += UiText.Get(UiTextIds.UI_BATTLE_0161);
             lines.Add(state);
             return lines;
         }
@@ -489,9 +490,9 @@ namespace MmorpgClient.UI.Ugui.Battle
             ulong ms = result.FinishedAtMs != 0 ? result.FinishedAtMs : result.SettledAtMs;
             string when = ms != 0 && ms <= MaxUnixMilliseconds
                 ? DateTimeOffset.FromUnixTimeMilliseconds((long)ms).ToLocalTime()
-                      .ToString("MM-dd HH:mm", System.Globalization.CultureInfo.InvariantCulture) + " 结束 · "
+                      .ToString("MM-dd HH:mm", System.Globalization.CultureInfo.InvariantCulture) + UiText.Get(UiTextIds.UI_BATTLE_0162)
                 : string.Empty;
-            return $"{RecoveredSubtitlePrefix}{when}共 {result.TotalRounds} 回合";
+            return UiText.Format(UiTextIds.UI_BATTLE_0163,RecoveredSubtitlePrefix,when,result.TotalRounds);
         }
 
         private static readonly ulong MaxUnixMilliseconds = (ulong)DateTimeOffset.MaxValue.ToUnixTimeMilliseconds();
@@ -501,12 +502,12 @@ namespace MmorpgClient.UI.Ugui.Battle
         /// </summary>
         public static List<string> BuildRecoveredLines(PlayerBattleResult result)
         {
-            if (result == null) return new List<string> { "(未收到结算数据)" };
+            if (result == null) return new List<string> { UiText.Get(UiTextIds.UI_BATTLE_0155) };
             if (BattleResultRecoveryClient.IsVoid(result)) return BuildVoidLines();
             var lines = new List<string>();
             if (result.LevelAfter > result.LevelBefore && result.LevelBefore > 0)
-                lines.Add($"角色升级  Lv.{result.LevelBefore} → Lv.{result.LevelAfter}");
-            if (result.ExpGain > 0) lines.Add($"经验  +{result.ExpGain}");
+                lines.Add(UiText.Format(UiTextIds.UI_BATTLE_0154,result.LevelBefore,result.LevelAfter));
+            if (result.ExpGain > 0) lines.Add(UiText.Format(UiTextIds.UI_BATTLE_0150,result.ExpGain));
             if (result.Currencies.Count > 0)
             {
                 foreach (var currency in result.Currencies)
@@ -514,31 +515,31 @@ namespace MmorpgClient.UI.Ugui.Battle
             }
             else
             {
-                lines.Add("获得货币  无");
+                lines.Add(UiText.Get(UiTextIds.UI_BATTLE_0164));
             }
-            if (result.BattleSilverDiminished) lines.Add("提示  本周战斗银两已触发衰减");
+            if (result.BattleSilverDiminished) lines.Add(UiText.Get(UiTextIds.UI_BATTLE_0153));
             if (result.ItemsGained.Count > 0)
             {
                 foreach (var item in result.ItemsGained)
-                    lines.Add($"获得  道具{item.ItemTableId} ×{item.Count}");
+                    lines.Add(UiText.Format(UiTextIds.UI_BATTLE_0156,item.ItemTableId,item.Count));
                 if (result.ItemsMailed) lines.Add(ItemsMailedLine);
             }
             else
             {
-                lines.Add("获得道具  无");
+                lines.Add(UiText.Get(UiTextIds.UI_BATTLE_0157));
             }
             foreach (var item in result.ItemsConsumed)
-                lines.Add($"消耗  道具{item.ItemTableId} ×{item.Count}");
+                lines.Add(UiText.Format(UiTextIds.UI_BATTLE_0158,item.ItemTableId,item.Count));
             if (result.LinesTruncated) lines.Add(TruncatedLinesLine);
-            if (result.IsDead && result.Fled) lines.Add("战后状态  阵亡、中途逃离");
-            else if (result.IsDead) lines.Add("战后状态  阵亡");
-            else if (result.Fled) lines.Add("战后状态  中途逃离");
+            if (result.IsDead && result.Fled) lines.Add(UiText.Get(UiTextIds.UI_BATTLE_0165));
+            else if (result.IsDead) lines.Add(UiText.Get(UiTextIds.UI_BATTLE_0166));
+            else if (result.Fled) lines.Add(UiText.Get(UiTextIds.UI_BATTLE_0167));
             return lines;
         }
 
         /// <summary>货币显示名(契约 §0-1 的叫法);不认识的类型原样带编号。</summary>
         private static string CurrencyName(uint currencyType)
-            => MmorpgClient.Game.Common.CurrencyLabels.Name(currencyType, $"货币{currencyType}");
+            => MmorpgClient.Game.Common.CurrencyLabels.Name(currencyType, UiText.Format(UiTextIds.GAME_BATTLE_0157,currencyType));
 
         private void KillTweens()
         {

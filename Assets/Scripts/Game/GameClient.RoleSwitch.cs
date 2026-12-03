@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using Loginpb;
 using MmorpgClient.Net;
+using MmorpgClient.Localization;
 
 namespace MmorpgClient.Game
 {
@@ -34,7 +35,7 @@ namespace MmorpgClient.Game
         private const int MaxEnterReselects = 3;
 
         /// <summary>进场失败后回到选角时给人看的原因。</summary>
-        public const string EnterRejectedReselectHint = "进入场景失败，请重新进入或选择其他角色";
+        public static string EnterRejectedReselectHint => UiText.Get(UiTextIds.GAME_GAMECLIENTROLESWITCH_0001);
 
         // 最近一次 Login / CreatePlayer 应答里的账号角色(服务端给的顺序;CacheRoleMetadata 维护,断线清空)。回选角时据此重建本区角色列表。
         private readonly List<AccountSimplePlayer> _roleRoster = new();
@@ -119,7 +120,7 @@ namespace MmorpgClient.Game
             // 失败 tip 在发出 EnterGame 之前开始听(见 EnterGameAndWaitScene);LeaveGame 之前收到的旧 tip 不算这一次的。
             _enterFailedTipId = 0;
             _awaitingSceneEntry = true;
-            Status("正在进入游戏…");
+            Status(UiText.Get(UiTextIds.GAME_GAMECLIENT_0031));
             while (true)
             {
                 ulong boundBefore = _enterRequestPlayerId;
@@ -157,7 +158,7 @@ namespace MmorpgClient.Game
                         if (gen != _pipelineGen || !leftBound) yield break;
                         left = true;
                         _enterFailedTipId = 0;
-                        Status("正在进入游戏…");
+                        Status(UiText.Get(UiTextIds.GAME_GAMECLIENT_0031));
                         continue;
                     }
                     case EnterGameStep.LoginThenEnter:
@@ -167,7 +168,7 @@ namespace MmorpgClient.Game
                         yield return ReloginOnConnection(gen, passwordFallback, onError, done => loggedIn = done);
                         if (gen != _pipelineGen || !loggedIn) yield break;
                         relogged = true;
-                        Status("正在进入游戏…");
+                        Status(UiText.Get(UiTextIds.GAME_GAMECLIENT_0031));
                         continue;
                     }
                     default:
@@ -184,7 +185,7 @@ namespace MmorpgClient.Game
         /// </summary>
         private IEnumerator LeaveGameOnConnection(int gen, Action<string> onError, Action<bool> done)
         {
-            Status("正在退出当前角色…");
+            Status(UiText.Get(UiTextIds.GAME_GAMECLIENTROLESWITCH_0002));
             for (int attempt = 1; ; ++attempt)
             {
                 bool acknowledged = false;
@@ -208,7 +209,7 @@ namespace MmorpgClient.Game
                     continue;
                 }
                 Log($"[enter] leave game failed: {error}");
-                FailPipeline(gen, onError, "无法退出当前角色，请重新登录");
+                FailPipeline(gen, onError, UiText.Get(UiTextIds.GAME_GAMECLIENTROLESWITCH_0003));
                 done(false);
                 yield break;
             }
@@ -217,7 +218,7 @@ namespace MmorpgClient.Game
         /// <summary>LeaveGame 清掉登录态之后在同一连接上重新 Login(凭据同 ConnectAndEnter),刷新角色列表。</summary>
         private IEnumerator ReloginOnConnection(int gen, string passwordFallback, Action<string> onError, Action<bool> done)
         {
-            Status("正在验证会话…");
+            Status(UiText.Get(UiTextIds.GAME_GAMECLIENT_0022));
             LoginResponse response = null;
             string error = null;
             yield return Call(MessageIds.Login, BuildSessionLoginRequest(passwordFallback), LoginResponse.Parser,
@@ -231,7 +232,7 @@ namespace MmorpgClient.Game
             }
             if (response.ErrorMessage != null && response.ErrorMessage.Id != 0)
             {
-                FailPipeline(gen, onError, $"登录失败(tip={response.ErrorMessage.Id})");
+                FailPipeline(gen, onError, UiText.Format(UiTextIds.GAME_GAMECLIENT_0023,response.ErrorMessage.Id));
                 done(false);
                 yield break;
             }

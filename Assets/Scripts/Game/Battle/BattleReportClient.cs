@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Globalization;
 using MmorpgClient.Net.Generated;
+using MmorpgClient.Localization;
 
 namespace MmorpgClient.Game.Battle
 {
@@ -25,11 +26,11 @@ namespace MmorpgClient.Game.Battle
     {
         public const int DefaultMaxCachedReplays = 4;
 
-        public const string NotReadyMessage = "尚未进入游戏，暂时无法查看战报";
-        public const string NotFoundMessage = "这一局没有回放，或已不在你的战报列表中";
-        public const string InternalErrorMessage = "服务繁忙，请稍后重试";
-        public const string RateLimitMessage = "操作太频繁，请稍后再试";
-        public const string TransportErrorMessage = "请求失败，请稍后重试";
+        public static string NotReadyMessage => UiText.Get(UiTextIds.GAME_BATTLE_0116);
+        public static string NotFoundMessage => UiText.Get(UiTextIds.GAME_BATTLE_0117);
+        public static string InternalErrorMessage => UiText.Get(UiTextIds.COMMON_RETRY_LATER);
+        public static string RateLimitMessage => UiText.Get(UiTextIds.ROLE_RENAME_ERR_RATE_LIMITED);
+        public static string TransportErrorMessage => UiText.Get(UiTextIds.GAME_BATTLE_0118);
         private const string ServerTipPrefix = "server tip=";
 
         public static BattleReportClient Instance { get; private set; }
@@ -255,7 +256,7 @@ namespace MmorpgClient.Game.Battle
                     }
                     if (resp?.Card == null || resp.Card.CardId == 0ul)
                     {
-                        string msg = "未能生成有效约战帖，请稍后重试";
+                        string msg = UiText.Get(UiTextIds.GAME_BATTLE_0119);
                         onError?.Invoke(msg);
                         OnError?.Invoke(msg);
                         return;
@@ -309,13 +310,13 @@ namespace MmorpgClient.Game.Battle
                     if (HasTip(resp?.ErrorMessage))
                     {
                         onError?.Invoke(resp.ErrorMessage.Id == (uint)match_error.KMatchBattleReportNotFound
-                            ? "该约战帖已过期或不存在"
+                            ? UiText.Get(UiTextIds.GAME_BATTLE_0120)
                             : DescribeTip(resp.ErrorMessage.Id));
                         return;
                     }
                     if (resp?.Card == null || resp.Card.CardId == 0ul)
                     {
-                        onError?.Invoke("该约战帖已过期或不存在");
+                        onError?.Invoke(UiText.Get(UiTextIds.GAME_BATTLE_0120));
                         return;
                     }
                     var cloned = resp.Card.Clone();
@@ -357,7 +358,7 @@ namespace MmorpgClient.Game.Battle
                     if (HasTip(resp?.ErrorMessage))
                     {
                         OnError?.Invoke(resp.ErrorMessage.Id == (uint)match_error.KMatchBattleReportNotFound
-                            ? "该约战帖的回放已过期或不可用"
+                            ? UiText.Get(UiTextIds.GAME_BATTLE_0121)
                             : DescribeTip(resp.ErrorMessage.Id));
                         return;
                     }
@@ -464,26 +465,26 @@ namespace MmorpgClient.Game.Battle
             Match.MatchMode._1V1 => "PVP 1v1",
             Match.MatchMode._3V3 => "PVP 3v3",
             Match.MatchMode._5V5 => "PVP 5v5",
-            Match.MatchMode.PvpTeam => "PVP 组队",
-            Match.MatchMode.Polarity5V5 => "物法易势 5v5",
-            Match.MatchMode.GuildWarPvp => "帮战直打",
-            Match.MatchMode.GuildWarSiege => "帮战踢馆",
-            Match.MatchMode.SeasonTournament => "赛季锦标赛",
-            Match.MatchMode.PvpChallenge => "切磋 PK",
-            Match.MatchMode.PveSolo => "PVE 单人",
-            Match.MatchMode.PveTeam => "PVE 组队",
-            _ => $"模式{(int)mode}",
+            Match.MatchMode.PvpTeam => UiText.Get(UiTextIds.GAME_BATTLE_0122),
+            Match.MatchMode.Polarity5V5 => UiText.Get(UiTextIds.GAME_BATTLE_0123),
+            Match.MatchMode.GuildWarPvp => UiText.Get(UiTextIds.GAME_BATTLE_0124),
+            Match.MatchMode.GuildWarSiege => UiText.Get(UiTextIds.GAME_BATTLE_0125),
+            Match.MatchMode.SeasonTournament => UiText.Get(UiTextIds.GAME_BATTLE_0126),
+            Match.MatchMode.PvpChallenge => UiText.Get(UiTextIds.GAME_BATTLE_0127),
+            Match.MatchMode.PveSolo => UiText.Get(UiTextIds.GAME_BATTLE_0128),
+            Match.MatchMode.PveTeam => UiText.Get(UiTextIds.GAME_BATTLE_0129),
+            _ => UiText.Format(UiTextIds.GAME_BATTLE_0130,(int)mode),
         };
 
         /// <summary>职业展示名(与选角/组队 UI 同口径;0 表示未带职业,大于已知表项回落为「职业#N」)。</summary>
         public static string ClassName(uint classId) => classId switch
         {
             0 => string.Empty,
-            1 => "破军",
-            2 => "玄霄",
-            3 => "丹心",
-            4 => "逐风",
-            _ => $"职业#{classId.ToString(CultureInfo.InvariantCulture)}",
+            1 => UiText.Get(UiTextIds.GAME_BATTLE_0131),
+            2 => UiText.Get(UiTextIds.GAME_BATTLE_0132),
+            3 => UiText.Get(UiTextIds.GAME_BATTLE_0133),
+            4 => UiText.Get(UiTextIds.GAME_BATTLE_0134),
+            _ => UiText.Format(UiTextIds.GAME_BATTLE_0135,classId.ToString(CultureInfo.InvariantCulture)),
         };
 
         public static string DescribeTip(uint tipId) => tipId switch
@@ -492,7 +493,7 @@ namespace MmorpgClient.Game.Battle
             (uint)match_error.KMatchInternal => InternalErrorMessage,
             (uint)common_error.KRateLimitExceeded => RateLimitMessage,
             (uint)common_error.KServiceUnavailable => InternalErrorMessage,
-            _ => $"操作失败({tipId.ToString(CultureInfo.InvariantCulture)})",
+            _ => UiText.Format(UiTextIds.GAME_BATTLE_0136,tipId.ToString(CultureInfo.InvariantCulture)),
         };
 
         public static uint ParseEnvelopeTip(string error) => error != null

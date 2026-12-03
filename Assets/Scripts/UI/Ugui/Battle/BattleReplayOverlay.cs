@@ -5,6 +5,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 using Image = UnityEngine.UI.Image;
+using MmorpgClient.Localization;
 
 namespace MmorpgClient.UI.Ugui.Battle
 {
@@ -59,7 +60,7 @@ namespace MmorpgClient.UI.Ugui.Battle
 
             var stripTitle = QdaoUguiFactory.CreateText("HighlightTitle", _highlightRoot,
                 14f, 10f, HighlightStripRect.width - 28f, 32f,
-                "高光时刻 · 点击跳转", 18f, QdaoUguiTheme.Cream, TextAlignmentOptions.MidlineLeft);
+                UiText.Get(UiTextIds.UI_BATTLE_0065), 18f, QdaoUguiTheme.Cream, TextAlignmentOptions.MidlineLeft);
             stripTitle.fontStyle = FontStyles.Bold;
 
             _highlightList = QdaoUguiFactory.CreateRect("HighlightList", _highlightRoot,
@@ -72,7 +73,7 @@ namespace MmorpgClient.UI.Ugui.Battle
             _statsRoot = (RectTransform)statsBg.transform;
 
             QdaoUguiFactory.CreateText("Title", _statsRoot, 24f, 16f, 420f, 44f,
-                "战报数据复盘", 28f, QdaoUguiTheme.Cream);
+                UiText.Get(UiTextIds.UI_BATTLE_0066), 28f, QdaoUguiTheme.Cream);
 
             var closeBtn = BattleUiWidgets.CreateTextButton("Close", _statsRoot,
                 StatsPanelRect.width - 64f, 12f, 48f, 48f,
@@ -202,10 +203,10 @@ namespace MmorpgClient.UI.Ugui.Battle
 
             string mode = BattleReportClient.ModeName((Match.MatchMode)_analysis.MatchMode);
             _statsSummaryText.text =
-                $"{mode} · 共 {_analysis.RecordedRounds} 回合   |   A队 伤 {BattleReplayAnalyzer.FormatCompact(_analysis.TeamADamage)} / 疗 {BattleReplayAnalyzer.FormatCompact(_analysis.TeamAHealing)}   VS   B队 伤 {BattleReplayAnalyzer.FormatCompact(_analysis.TeamBDamage)} / 疗 {BattleReplayAnalyzer.FormatCompact(_analysis.TeamBHealing)}";
+                UiText.Format(UiTextIds.UI_BATTLE_0067,mode,_analysis.RecordedRounds,BattleReplayAnalyzer.FormatCompact(_analysis.TeamADamage),BattleReplayAnalyzer.FormatCompact(_analysis.TeamAHealing),BattleReplayAnalyzer.FormatCompact(_analysis.TeamBDamage),BattleReplayAnalyzer.FormatCompact(_analysis.TeamBHealing));
 
             bool hasMvp = _analysis.MvpActorId != 0 && !string.IsNullOrEmpty(_analysis.MvpName);
-            _mvpBadgeText.text = hasMvp ? $"本场 MVP · {_analysis.MvpName}" : "暂无 MVP 数据";
+            _mvpBadgeText.text = hasMvp ? UiText.Format(UiTextIds.UI_BATTLE_0068,_analysis.MvpName) : UiText.Get(UiTextIds.UI_BATTLE_0069);
 
             float viewW = StatsPanelRect.width - 64f;
             ulong maxDmg = Math.Max(1UL, _analysis.MaxActorDamage);
@@ -221,7 +222,7 @@ namespace MmorpgClient.UI.Ugui.Battle
                 _statsRows.Add(row.gameObject);
 
                 string teamTag = actor.TeamIndex == 0 ? "[A]" : "[B]";
-                string petTag = actor.IsPet ? "[宠]" : string.Empty;
+                string petTag = actor.IsPet ? UiText.Get(UiTextIds.UI_BATTLE_0070) : string.Empty;
                 string mvpTag = actor.ActorId == _analysis.MvpActorId ? " ★MVP" : string.Empty;
                 var nameText = QdaoUguiFactory.CreateText("ActorName", rect,
                     16f, 8f, 260f, 32f,
@@ -232,23 +233,23 @@ namespace MmorpgClient.UI.Ugui.Battle
 
                 var metaText = QdaoUguiFactory.CreateText("ActorMeta", rect,
                     16f, 42f, 260f, 26f,
-                    $"击败 {actor.Kills} · 暴击 {actor.CritCount} · 承伤 {BattleReplayAnalyzer.FormatCompact(actor.DamageTaken)}",
+                    UiText.Format(UiTextIds.UI_BATTLE_0071,actor.Kills,actor.CritCount,BattleReplayAnalyzer.FormatCompact(actor.DamageTaken)),
                     16f, QdaoUguiTheme.StatusCream, TextAlignmentOptions.MidlineLeft);
                 metaText.overflowMode = TextOverflowModes.Ellipsis;
 
                 // 伤害条
                 BuildStatBar(rect, "DamageBar", 290f, 12f, 380f, 22f,
                     actor.DamageDealt / (float)maxDmg, BattleReportUiArt.BarDamageFill, DamageBarColor,
-                    $"输出 {BattleReplayAnalyzer.FormatCompact(actor.DamageDealt)}");
+                    UiText.Format(UiTextIds.UI_BATTLE_0072,BattleReplayAnalyzer.FormatCompact(actor.DamageDealt)));
 
                 // 治疗/护盾条
                 BuildStatBar(rect, "HealBar", 290f, 42f, 380f, 22f,
                     actor.HealingDone / (float)maxHeal, BattleReportUiArt.BarHealFill, HealBarColor,
-                    $"治疗/盾 {BattleReplayAnalyzer.FormatCompact(actor.HealingDone)}");
+                    UiText.Format(UiTextIds.UI_BATTLE_0073,BattleReplayAnalyzer.FormatCompact(actor.HealingDone)));
 
                 var peakText = QdaoUguiFactory.CreateText("PeakHit", rect,
                     690f, 20f, viewW - 706f, 36f,
-                    actor.PeakHit > 0 ? $"单次峰值 {BattleReplayAnalyzer.FormatCompact(actor.PeakHit)}" : "—",
+                    actor.PeakHit > 0 ? UiText.Format(UiTextIds.UI_BATTLE_0074,BattleReplayAnalyzer.FormatCompact(actor.PeakHit)) : "—",
                     18f, QdaoUguiTheme.StatusCream, TextAlignmentOptions.MidlineRight);
                 peakText.overflowMode = TextOverflowModes.Ellipsis;
             }

@@ -10,6 +10,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 using static MmorpgClient.UI.Ugui.Ranked.RankedArtCatalog;
+using MmorpgClient.Localization;
 
 namespace MmorpgClient.UI.Ugui.Ranked
 {
@@ -27,7 +28,7 @@ namespace MmorpgClient.UI.Ugui.Ranked
     {
         private const int DrawerTabCount = 4;
         private const int FeaturedCardsPerPage = 3;
-        private const string DefaultFeaturedStatus = "本季高段位实时围观与热门配招：可围观正在激战的高段排位，或观摩回放并一键套用赛季印与首发宠。";
+        private static string DefaultFeaturedStatus => UiText.Get(UiTextIds.UI_RANKED_0066);
 
         private sealed class RankRowView
         {
@@ -125,7 +126,7 @@ namespace MmorpgClient.UI.Ugui.Ranked
         private int _featuredPageIndex;
 
         private RankedProfileSnapshot _profile;
-        private string _playerName = "道友";
+        private string _playerName = UiText.Get(UiTextIds.UI_ATTRIBUTE_0050);
         private uint _currentPage = 1;
         private ulong _pageCount = 1;
 
@@ -145,15 +146,15 @@ namespace MmorpgClient.UI.Ugui.Ranked
             panel.gameObject.AddComponent<Button>().transition = Selectable.Transition.None;
 
             CreateGuildArt("DrawerHeaderBar", _root, 938f, 282f, 814f, 56f, "guild_table_header");
-            CreateLabel("DrawerTitle", _root, 956f, 286f, 420f, 48f, "论剑档案", 30f, JadeHeading, bold: true);
+            CreateLabel("DrawerTitle", _root, 956f, 286f, 420f, 48f, UiText.Get(UiTextIds.UI_RANKED_0067), 30f, JadeHeading, bold: true);
 
             // 收起按钮：统一使用已验收帮会次按钮
             var collapse = CreateGuildButton("DrawerCollapse", _root, 1618f, 285f, 122f, 50f,
-                "guild_button_secondary", "收起", 21f, JadeDark, out _, out _);
+                "guild_button_secondary", UiText.Get(UiTextIds.UI_BATTLE_0139), 21f, JadeDark, out _, out _);
             collapse.onClick.AddListener(Hide);
 
             // 4 个顶栏页签：统一使用已验收帮会页签切片（guild_tab_selected / guild_tab_normal）
-            string[] tabTitles = { "排行榜", "赛季记录", "玉符与称号", "问道名局" };
+            string[] tabTitles = { UiText.Get(UiTextIds.UI_CORELOOP_0143), UiText.Get(UiTextIds.UI_CORELOOP_0144), UiText.Get(UiTextIds.UI_CORELOOP_0145), UiText.Get(UiTextIds.UI_CORELOOP_0146) };
             float[] tabXs = { 950f, 1148f, 1346f, 1544f };
             for (int i = 0; i < DrawerTabCount; i++)
             {
@@ -214,7 +215,7 @@ namespace MmorpgClient.UI.Ugui.Ranked
             Sprite portraitOverride = null)
         {
             _profile = profile;
-            _playerName = string.IsNullOrEmpty(playerName) ? "道友" : playerName;
+            _playerName = string.IsNullOrEmpty(playerName) ? UiText.Get(UiTextIds.UI_ATTRIBUTE_0050) : playerName;
             _portraitOverride = portraitOverride;
             RenderSeasonRecord();
             RenderCosmetics(cosmeticSaving, statusText);
@@ -226,7 +227,7 @@ namespace MmorpgClient.UI.Ugui.Ranked
             _profile = profile;
             if (rankClient == null)
             {
-                _rankStatusText.text = "排行榜服务未连接，请稍后重试。";
+                _rankStatusText.text = UiText.Get(UiTextIds.UI_RANKED_0068);
                 ClearRankRows();
                 return;
             }
@@ -240,13 +241,13 @@ namespace MmorpgClient.UI.Ugui.Ranked
             if (rankClient.Waiting)
                 _rankStatusText.text = RankClient.LoadingMessage;
             else if (!string.IsNullOrEmpty(rankClient.Status))
-                _rankStatusText.text = settling ? $"上季结算中 · {rankClient.Status}" : rankClient.Status;
+                _rankStatusText.text = settling ? UiText.Format(UiTextIds.UI_RANKED_0069,rankClient.Status) : rankClient.Status;
             else if (settling)
-                _rankStatusText.text = "上季结算中，当前展示既有快照，封榜后切换新季榜。";
+                _rankStatusText.text = UiText.Get(UiTextIds.UI_RANKED_0070);
             else if (!qualified)
-                _rankStatusText.text = $"完成 1 场有效论剑即可亮段上榜（{RankedFormatting.FormatAllowedSizesLabel(profile?.AllowedTeamSizes)}）。";
+                _rankStatusText.text = UiText.Format(UiTextIds.UI_RANKED_0071,RankedFormatting.FormatAllowedSizesLabel(profile?.AllowedTeamSizes));
             else
-                _rankStatusText.text = _aroundMode ? "当前展示：我的附近名次" : "当前展示：本季前 100 名（精确排名）";
+                _rankStatusText.text = _aroundMode ? UiText.Get(UiTextIds.UI_RANKED_0072) : UiText.Get(UiTextIds.UI_RANKED_0073);
 
             IList<RankEntry> entries = _aroundMode
                 ? (IList<RankEntry>)around?.Entries ?? Array.Empty<RankEntry>()
@@ -255,7 +256,7 @@ namespace MmorpgClient.UI.Ugui.Ranked
 
             _currentPage = rankClient.CurrentPage;
             _pageCount = rankClient.PageCount;
-            _rankPageText.text = _aroundMode ? "附近名次" : $"第 {_currentPage} / {_pageCount} 页";
+            _rankPageText.text = _aroundMode ? UiText.Get(UiTextIds.UI_RANKED_0074) : UiText.Format(UiTextIds.UI_RANKED_0075,_currentPage,_pageCount);
             _rankPrevBtn.interactable = !_aroundMode && !rankClient.Waiting && _currentPage > 1;
             _rankNextBtn.interactable = !_aroundMode && !rankClient.Waiting && _currentPage < _pageCount;
 
@@ -267,8 +268,8 @@ namespace MmorpgClient.UI.Ugui.Ranked
                     var e = entries[i];
                     row.Root.SetActive(true);
                     row.RankText.text = RankClient.FormatRowRank(e, limit);
-                    row.NameText.text = string.IsNullOrEmpty(e.Name) ? $"道友 {e.EntityId}" : e.Name;
-                    row.ScoreText.text = RankedFormatting.FormatRating(e.Score) + " 分";
+                    row.NameText.text = string.IsNullOrEmpty(e.Name) ? UiText.Format(UiTextIds.GAME_APPEARANCE_0163,e.EntityId) : e.Name;
+                    row.ScoreText.text = RankedFormatting.FormatRating(e.Score) + UiText.Get(UiTextIds.GAME_JUBAOZHAI_0046);
                 }
                 else
                 {
@@ -280,17 +281,17 @@ namespace MmorpgClient.UI.Ugui.Ranked
             {
                 _selfRankText.text = RankClient.FormatSelfRank(self, limit);
                 _selfNameText.text = string.IsNullOrEmpty(self.Name) ? _playerName : self.Name;
-                _selfScoreText.text = RankedFormatting.FormatRating(self.Score) + " 分";
+                _selfScoreText.text = RankedFormatting.FormatRating(self.Score) + UiText.Get(UiTextIds.GAME_JUBAOZHAI_0046);
             }
             else if (profile?.CurrentProgress != null)
             {
-                _selfRankText.text = qualified ? "榜外" : "未亮段";
+                _selfRankText.text = qualified ? UiText.Get(UiTextIds.UI_RANKED_0076) : UiText.Get(UiTextIds.UI_RANKED_0077);
                 _selfNameText.text = _playerName;
-                _selfScoreText.text = $"{RankedFormatting.FormatRating(profile.CurrentProgress.RatingCenti)} 分 · {RankedFormatting.TierDisplayName(profile.CurrentProgress.CurrentTier, qualified)}";
+                _selfScoreText.text = UiText.Format(UiTextIds.UI_RANKED_0078,RankedFormatting.FormatRating(profile.CurrentProgress.RatingCenti),RankedFormatting.TierDisplayName(profile.CurrentProgress.CurrentTier, qualified));
             }
             else
             {
-                _selfRankText.text = "暂未上榜";
+                _selfRankText.text = UiText.Get(UiTextIds.UI_RANKED_0079);
                 _selfNameText.text = _playerName;
                 _selfScoreText.text = "--";
             }
@@ -302,19 +303,19 @@ namespace MmorpgClient.UI.Ugui.Ranked
             _tabBodies[0] = body.gameObject;
 
             var topBtn = CreateGuildButton("RankFilterTop100", body, 950f, 418f, 132f, 48f,
-                "guild_tab_selected", "前 100", 20f, ButtonGoldText, out _filterTopImg, out _filterTopLabel);
+                "guild_tab_selected", UiText.Get(UiTextIds.UI_RANKED_0080), 20f, ButtonGoldText, out _filterTopImg, out _filterTopLabel);
             topBtn.onClick.AddListener(() => SetLeaderboardMode(false));
 
             var selfBtn = CreateGuildButton("RankFilterSelf", body, 1090f, 418f, 132f, 48f,
-                "guild_tab_normal", "我的附近", 20f, JadeDark, out _filterSelfImg, out _filterSelfLabel);
+                "guild_tab_normal", UiText.Get(UiTextIds.UI_RANKED_0081), 20f, JadeDark, out _filterSelfImg, out _filterSelfLabel);
             selfBtn.onClick.AddListener(() => SetLeaderboardMode(true));
 
             _rankRefreshBtn = CreateGuildButton("RankRefresh", body, 1618f, 418f, 118f, 48f,
-                "guild_button_secondary", "刷新", 20f, JadeDark, out _, out _);
+                "guild_button_secondary", UiText.Get(UiTextIds.UI_BATTLE_0456), 20f, JadeDark, out _, out _);
             _rankRefreshBtn.onClick.AddListener(() => LeaderboardRefreshRequested?.Invoke());
 
             _rankStatusText = CreateLabel("RankStatus", body, 954f, 472f, 780f, 32f,
-                "正在读取排行榜…", 19f, BronzeHint);
+                UiText.Get(UiTextIds.UI_RANKED_0082), 19f, BronzeHint);
 
             for (int i = 0; i < 5; i++)
             {
@@ -330,21 +331,21 @@ namespace MmorpgClient.UI.Ugui.Ranked
 
             // 固定本人行：采用已验收帮会高亮行（guild_row_self）
             var selfBg = CreateGuildArt("RankSelfRow", body, 950f, 799f, 786f, 72f, "guild_row_self");
-            _selfRankText = CreateLabel("SelfRank", selfBg.transform, 22f, 0f, 170f, 72f, "未亮段", 22f, JadeSelected, bold: true);
-            _selfNameText = CreateLabel("SelfName", selfBg.transform, 200f, 0f, 320f, 72f, "道友", 22f, JadeDark, bold: true);
-            _selfScoreText = CreateLabel("SelfScore", selfBg.transform, 530f, 0f, 234f, 72f, "1500 分", 22f, BronzeHint,
+            _selfRankText = CreateLabel("SelfRank", selfBg.transform, 22f, 0f, 170f, 72f, UiText.Get(UiTextIds.UI_RANKED_0077), 22f, JadeSelected, bold: true);
+            _selfNameText = CreateLabel("SelfName", selfBg.transform, 200f, 0f, 320f, 72f, UiText.Get(UiTextIds.UI_ATTRIBUTE_0050), 22f, JadeDark, bold: true);
+            _selfScoreText = CreateLabel("SelfScore", selfBg.transform, 530f, 0f, 234f, 72f, UiText.Get(UiTextIds.UI_RANKED_0083), 22f, BronzeHint,
                 TextAlignmentOptions.MidlineRight, bold: true);
 
             // 翻页栏
             _rankPrevBtn = CreateGuildButton("RankPrevPage", body, 950f, 888f, 128f, 48f,
-                "guild_button_secondary", "上一页", 19f, JadeDark, out _, out _);
+                "guild_button_secondary", UiText.Get(UiTextIds.UI_CORELOOP_0296), 19f, JadeDark, out _, out _);
             _rankPrevBtn.onClick.AddListener(() => { if (_currentPage > 1) LeaderboardPageRequested?.Invoke(_currentPage - 1); });
 
             _rankPageText = CreateLabel("RankPageNo", body, 1100f, 888f, 490f, 48f,
-                "第 1 / 1 页", 20f, InkMuted, TextAlignmentOptions.Center);
+                UiText.Get(UiTextIds.UI_RANKED_0084), 20f, InkMuted, TextAlignmentOptions.Center);
 
             _rankNextBtn = CreateGuildButton("RankNextPage", body, 1608f, 888f, 128f, 48f,
-                "guild_button_secondary", "下一页", 19f, JadeDark, out _, out _);
+                "guild_button_secondary", UiText.Get(UiTextIds.UI_CORELOOP_0297), 19f, JadeDark, out _, out _);
             _rankNextBtn.onClick.AddListener(() => { if (_currentPage < _pageCount) LeaderboardPageRequested?.Invoke(_currentPage + 1); });
         }
 
@@ -372,7 +373,7 @@ namespace MmorpgClient.UI.Ugui.Ranked
             var curCard = CreateGuildArt("SeasonCurrentCard", body, 950f, 428f, 786f, 136f, "guild_row_normal");
             CreateGuildArt("SeasonCurrentHeader", curCard.transform, 0f, 0f, 786f, 46f, "guild_table_header");
             _seasonTitleText = CreateLabel("SeasonCurTitle", curCard.transform, 28f, 6f, 730f, 36f,
-                "当前赛季加载中…", 22f, JadeHeading, bold: true);
+                UiText.Get(UiTextIds.UI_RANKED_0085), 22f, JadeHeading, bold: true);
             _seasonStatsText = CreateLabel("SeasonCurStats", curCard.transform, 28f, 54f, 730f, 72f,
                 "", 20f, InkSecondary, wrap: true);
 
@@ -380,7 +381,7 @@ namespace MmorpgClient.UI.Ugui.Ranked
             var rewardCard = CreateGuildArt("SeasonRewardCard", body, 950f, 580f, 786f, 176f, "guild_row_normal");
             CreateGuildArt("SeasonRewardHeader", rewardCard.transform, 0f, 0f, 786f, 44f, "guild_table_header");
             CreateLabel("SeasonRewardTitle", rewardCard.transform, 28f, 6f, 730f, 34f,
-                "赛季荣誉与展示奖励（永久展示外观，不加任何数值）", 20f, JadeHeading, bold: true);
+                UiText.Get(UiTextIds.UI_RANKED_0086), 20f, JadeHeading, bold: true);
             _rewardSummaryText = CreateLabel("SeasonRewardBody", rewardCard.transform, 28f, 50f, 730f, 118f,
                 "", 18f, InkSecondary, wrap: true);
 
@@ -396,9 +397,9 @@ namespace MmorpgClient.UI.Ugui.Ranked
                 pastTitleX = 50f;
             }
             CreateLabel("PastSeasonsTitle", pastCard.transform, pastTitleX, 6f, 758f - pastTitleX, 32f,
-                "宿敌账本与历届记录", 20f, JadeHeading, bold: true);
+                UiText.Get(UiTextIds.UI_RANKED_0087), 20f, JadeHeading, bold: true);
             _pastSeasonsText = CreateLabel("PastSeasonsBody", pastCard.transform, 28f, 48f, 730f, 94f,
-                "暂无宿敌交手与已封榜赛季记录。", 17f, InkMuted, wrap: true);
+                UiText.Get(UiTextIds.UI_RANKED_0088), 17f, InkMuted, wrap: true);
 
             body.gameObject.SetActive(false);
         }
@@ -407,17 +408,17 @@ namespace MmorpgClient.UI.Ugui.Ranked
         {
             if (_profile == null || !_profile.HasSeason)
             {
-                _seasonTitleText.text = "论剑档案同步中…";
-                _seasonStatsText.text = "连接就绪后将显示本季段位、积分与历届记录。";
-                _rewardSummaryText.text = "4 场：头像纹样 · 8 场：名片底纹 · 12 场：青云玉符";
-                _pastSeasonsText.text = "暂无宿敌交手与历届赛季记录。";
+                _seasonTitleText.text = UiText.Get(UiTextIds.UI_RANKED_0089);
+                _seasonStatsText.text = UiText.Get(UiTextIds.UI_RANKED_0090);
+                _rewardSummaryText.text = UiText.Get(UiTextIds.UI_RANKED_0091);
+                _pastSeasonsText.text = UiText.Get(UiTextIds.UI_RANKED_0092);
                 return;
             }
 
             var s = _profile.CurrentSeason;
             var p = _profile.CurrentProgress;
-            string stateTag = s.State == RankedSeasonState.Settling ? "上季结算中"
-                : s.State == RankedSeasonState.Closed ? "已封榜" : "进行中";
+            string stateTag = s.State == RankedSeasonState.Settling ? UiText.Get(UiTextIds.UI_RANKED_0093)
+                : s.State == RankedSeasonState.Closed ? UiText.Get(UiTextIds.UI_RANKED_0094) : UiText.Get(UiTextIds.GAME_FESTIVALBEAST_0121);
             string periodTag = FormatSeasonWindow(s.StartMs, s.EndMs);
             _seasonTitleText.text = string.IsNullOrEmpty(periodTag)
                 ? $"{s.SeasonName}（{s.SeasonKey}） · {stateTag}"
@@ -428,8 +429,8 @@ namespace MmorpgClient.UI.Ugui.Ranked
                 string peakTier = RankedFormatting.TierDisplayName(p.PeakTier, p.Qualified);
                 string openSizes = FormatOpenTeamSizes(_profile.AllowedTeamSizes);
                 _seasonStatsText.text =
-                    $"当前：{tier} {RankedFormatting.FormatRating(p.RatingCenti)} 分 · 最高：{peakTier} {RankedFormatting.FormatRating(p.PeakRatingCenti)} 分\n" +
-                    $"有效场次：{p.ValidMatches} 场（{p.Wins} 胜 / {p.Losses} 负 / {p.Draws} 平）· 当前开放 {openSizes} 共用积分";
+                    UiText.Format(UiTextIds.UI_RANKED_0095,tier,RankedFormatting.FormatRating(p.RatingCenti),peakTier,RankedFormatting.FormatRating(p.PeakRatingCenti)) +
+                    UiText.Format(UiTextIds.UI_RANKED_0096,p.ValidMatches,p.Wins,p.Losses,p.Draws,openSizes);
             }
 
             bool hasAvatar = _profile.HasEntitlement(RankedRewardKind.RankedRewardAvatarPattern);
@@ -442,11 +443,11 @@ namespace MmorpgClient.UI.Ugui.Ranked
             uint winTarget = _profile.MilestoneWinMatches;
             uint wins = p?.Wins ?? 0u;
             _rewardSummaryText.text =
-                $"· 4/8/12 场永久外观：头像纹样({(hasAvatar ? "已获" : $"{Math.Min(valid, 4u)}/4")}) · " +
-                $"名片底纹({(hasCard ? "已获" : $"{Math.Min(valid, 8u)}/8")}) · " +
-                $"青云玉符({(hasTalisman ? "已获" : $"{Math.Min(valid, 12u)}/12")})\n" +
-                $"· {winTarget} 胜永久「锋芒」称号：{(hasWinTitle ? "已取得（可于已获外观佩戴）" : $"{Math.Min(wins, winTarget)}/{winTarget}")}\n" +
-                $"· 封榜荣誉（云章 / 天枢 / 无双）：{(hasRankHonor ? "已取得永久段位徽章与称号" : "赛季封榜达云章及以上永久解锁")}";
+                UiText.Format(UiTextIds.UI_RANKED_0098,(hasAvatar ? UiText.Get(UiTextIds.UI_RANKED_0097) : $"{Math.Min(valid, 4u)}/4")) +
+                UiText.Format(UiTextIds.UI_RANKED_0099,(hasCard ? UiText.Get(UiTextIds.UI_RANKED_0097) : $"{Math.Min(valid, 8u)}/8")) +
+                UiText.Format(UiTextIds.UI_RANKED_0100,(hasTalisman ? UiText.Get(UiTextIds.UI_RANKED_0097) : $"{Math.Min(valid, 12u)}/12")) +
+                UiText.Format(UiTextIds.UI_RANKED_0102,winTarget,(hasWinTitle ? UiText.Get(UiTextIds.UI_RANKED_0101) : $"{Math.Min(wins, winTarget)}/{winTarget}")) +
+                UiText.Format(UiTextIds.UI_RANKED_0105,(hasRankHonor ? UiText.Get(UiTextIds.UI_RANKED_0103) : UiText.Get(UiTextIds.UI_RANKED_0104)));
 
             var lines = new List<string>(5);
             if (_profile.TopRivals != null && _profile.TopRivals.Count > 0)
@@ -457,21 +458,21 @@ namespace MmorpgClient.UI.Ugui.Ranked
                 {
                     var r = _profile.TopRivals[i];
                     if (r == null || r.OpponentId == 0UL) continue;
-                    string oppName = string.IsNullOrEmpty(r.OpponentName) ? $"道友{r.OpponentId}" : r.OpponentName;
+                    string oppName = string.IsNullOrEmpty(r.OpponentName) ? UiText.Format(UiTextIds.UI_BATTLE_0228,r.OpponentId) : r.OpponentName;
                     bool canRevenge = r.LastOutcome == 2u || r.Losses > r.Wins;
                     rivalParts.Add(canRevenge
-                        ? $"{oppName} {r.Wins}胜{r.Losses}负(可雪耻)"
-                        : $"{oppName} {r.Wins}胜{r.Losses}负");
+                        ? UiText.Format(UiTextIds.UI_RANKED_0106,oppName,r.Wins,r.Losses)
+                        : UiText.Format(UiTextIds.UI_RANKED_0107,oppName,r.Wins,r.Losses));
                 }
                 if (rivalParts.Count > 0)
-                    lines.Add("本季宿敌：" + string.Join(" · ", rivalParts));
+                    lines.Add(UiText.Get(UiTextIds.UI_RANKED_0108) + string.Join(" · ", rivalParts));
             }
 
             if (_profile.PastSeasons.Count == 0)
             {
                 lines.Add(s.State == RankedSeasonState.Settling
-                    ? "上季结算中：正在排空终局、封榜并落发赛季荣誉。"
-                    : "本季为首测赛季，封榜后可在此查看历届榜首与个人最终名次。");
+                    ? UiText.Get(UiTextIds.UI_RANKED_0109)
+                    : UiText.Get(UiTextIds.UI_RANKED_0110));
             }
             else
             {
@@ -480,23 +481,23 @@ namespace MmorpgClient.UI.Ugui.Ranked
                     var ps = _profile.PastSeasons[i];
                     if (ps.State == RankedSeasonState.Settling)
                     {
-                        lines.Add($"{ps.SeasonName}：上季结算中（封榜与奖励落账进行中）");
+                        lines.Add(UiText.Format(UiTextIds.UI_RANKED_0111,ps.SeasonName));
                     }
                     else if (ps.ChampionPlayerId != 0)
                     {
-                        string champName = string.IsNullOrEmpty(ps.ChampionName) ? $"道友 {ps.ChampionPlayerId}" : ps.ChampionName;
-                        lines.Add($"{ps.SeasonName}：榜首 {champName}（{RankedFormatting.FormatRating(ps.ChampionRatingCenti)} 分）");
+                        string champName = string.IsNullOrEmpty(ps.ChampionName) ? UiText.Format(UiTextIds.GAME_APPEARANCE_0163,ps.ChampionPlayerId) : ps.ChampionName;
+                        lines.Add(UiText.Format(UiTextIds.UI_RANKED_0112,ps.SeasonName,champName,RankedFormatting.FormatRating(ps.ChampionRatingCenti)));
                     }
                     else
                     {
-                        lines.Add($"{ps.SeasonName}：已封榜 · 本季无双榜首从缺");
+                        lines.Add(UiText.Format(UiTextIds.UI_RANKED_0113,ps.SeasonName));
                     }
                 }
                 if (_profile.History.Count > 0)
                 {
                     var last = _profile.History[0];
-                    string rankStr = last.FinalRank > 0 ? $"第 {last.FinalRank} 名" : "未上榜";
-                    lines.Add($"本人上季：{last.SeasonKey} · {RankedFormatting.TierDisplayName(last.CurrentTier, last.Qualified)} · {rankStr}");
+                    string rankStr = last.FinalRank > 0 ? UiText.Format(UiTextIds.UI_RANKED_0114,last.FinalRank) : UiText.Get(UiTextIds.UI_RANKED_0115);
+                    lines.Add(UiText.Format(UiTextIds.UI_RANKED_0116,last.SeasonKey,RankedFormatting.TierDisplayName(last.CurrentTier, last.Qualified),rankStr));
                 }
             }
             _pastSeasonsText.text = string.Join("\n", lines);
@@ -515,17 +516,17 @@ namespace MmorpgClient.UI.Ugui.Ranked
             _previewAvatar.preserveAspect = true;
             _previewAvatar.color = SeasonEconomyUiArt.BattleArenaJade;
             _previewAvatarGlyph = CreateLabel("PreviewAvatarGlyph", _previewAvatar.transform, 0f, 0f, 78f, 78f,
-                "道", 32f, GoldCream, TextAlignmentOptions.Center, bold: true);
+                UiText.Get(UiTextIds.UI_GAMEPLAY_0969), 32f, GoldCream, TextAlignmentOptions.Center, bold: true);
             _previewFrame = CreateArt("PreviewFrame", previewCard.transform, 24f, 14f, 94f, 94f, "frame-pattern", preserveAspect: true);
             _previewNameText = CreateLabel("PreviewPlayerName", previewCard.transform, 134f, 22f, 360f, 40f,
-                "道友", 26f, JadeDark, bold: true);
+                UiText.Get(UiTextIds.UI_ATTRIBUTE_0050), 26f, JadeDark, bold: true);
             _previewTalisman = CreateArt("PreviewTalisman", previewCard.transform, 496f, 28f, 28f, 28f, "talisman", preserveAspect: true);
             _previewSubtitleText = CreateLabel("PreviewSubtitle", previewCard.transform, 134f, 66f, 610f, 36f,
-                "所有赛季外观仅用于展示，不提供任何战斗数值", 18f, InkMuted);
+                UiText.Get(UiTextIds.UI_RANKED_0117), 18f, InkMuted);
 
             string[] iconKeys = { "frame-pattern", "namecard-pattern", "talisman", "rank-3" };
-            string[] titles = { "主题头像纹样", "主题名片底纹", "永久青云玉符", "永久「锋芒」称号" };
-            string[] subs = { "累计 4 场有效论剑解锁", "累计 8 场有效论剑解锁", "累计 12 场有效论剑解锁（支持一键隐藏）", "累计 6 胜或封榜云章以上解锁（可佩戴）" };
+            string[] titles = { UiText.Get(UiTextIds.UI_RANKED_0118), UiText.Get(UiTextIds.UI_RANKED_0119), UiText.Get(UiTextIds.UI_RANKED_0120), UiText.Get(UiTextIds.UI_RANKED_0121) };
+            string[] subs = { UiText.Get(UiTextIds.UI_RANKED_0122), UiText.Get(UiTextIds.UI_RANKED_0123), UiText.Get(UiTextIds.UI_RANKED_0124), UiText.Get(UiTextIds.UI_RANKED_0125) };
             for (int i = 0; i < 4; i++)
             {
                 int idx = i;
@@ -536,7 +537,7 @@ namespace MmorpgClient.UI.Ugui.Ranked
                 var sub = CreateLabel("CosmeticSub_" + i, rowBg.transform, 78f, 34f, 480f, 24f, subs[i], 16f, InkMuted);
 
                 var btn = CreateGuildButton("CosmeticAction_" + i, rowBg.transform, 598f, 9f, 160f, 44f,
-                    "guild_button_secondary", "未解锁", 18f, JadeDark, out var btnImg, out var btnLabel);
+                    "guild_button_secondary", UiText.Get(UiTextIds.UI_RANKED_0126), 18f, JadeDark, out var btnImg, out var btnLabel);
                 btn.onClick.AddListener(() => OnCosmeticActionClicked(idx));
                 _cosmeticRows[i] = new CosmeticRowView
                 {
@@ -547,8 +548,8 @@ namespace MmorpgClient.UI.Ugui.Ranked
 
             // 季末荣誉三卡（云章 / 天枢 / 无双，与上方 4 项永久展示外观分区展示，数据完全取自权威档案）
             CreateLabel("SeasonHonorHeading", body, 954f, 830f, 774f, 24f,
-                "季末封榜荣誉（云章 / 天枢 / 无双 · 赛季结算永久颁发）", 17f, JadeHeading, bold: true);
-            string[] honorTitles = { "云章", "天枢", "无双" };
+                UiText.Get(UiTextIds.UI_RANKED_0127), 17f, JadeHeading, bold: true);
+            string[] honorTitles = { UiText.Get(UiTextIds.UI_RANKED_0128), UiText.Get(UiTextIds.UI_RANKED_0129), UiText.Get(UiTextIds.UI_RANKED_0130) };
             string[] honorIcons = { "rank-3", "rank-4", "rank-5" };
             for (int i = 0; i < 3; i++)
             {
@@ -556,9 +557,9 @@ namespace MmorpgClient.UI.Ugui.Ranked
                 var hBg = QdaoUguiFactory.CreateImage("SeasonHonorCard_" + i, body, cardX, 856f, 254f, 64f, null, false);
                 hBg.color = SeasonEconomyUiArt.BattleArenaPaper;
                 CreateArt("SeasonHonorIcon_" + i, hBg.transform, 8f, 10f, 44f, 44f, honorIcons[i], preserveAspect: true);
-                CreateLabel("SeasonHonorTitle_" + i, hBg.transform, 58f, 8f, 188f, 24f, honorTitles[i] + " 荣誉", 18f, JadeDark, bold: true);
+                CreateLabel("SeasonHonorTitle_" + i, hBg.transform, 58f, 8f, 188f, 24f, honorTitles[i] + UiText.Get(UiTextIds.UI_RANKED_0131), 18f, JadeDark, bold: true);
                 _seasonHonorStatus[i] = CreateLabel("SeasonHonorSub_" + i, hBg.transform, 58f, 34f, 188f, 22f,
-                    "赛季封榜达标解锁", 15f, InkMuted);
+                    UiText.Get(UiTextIds.UI_RANKED_0132), 15f, InkMuted);
             }
 
             _cosmeticStatusText = CreateLabel("CosmeticStatus", body, 954f, 924f, 774f, 30f,
@@ -579,7 +580,7 @@ namespace MmorpgClient.UI.Ugui.Ranked
             {
                 _previewAvatarGlyph.gameObject.SetActive(_portraitOverride == null);
                 if (_portraitOverride == null)
-                    _previewAvatarGlyph.text = !string.IsNullOrEmpty(_playerName) ? _playerName.Substring(0, 1) : "道";
+                    _previewAvatarGlyph.text = !string.IsNullOrEmpty(_playerName) ? _playerName.Substring(0, 1) : UiText.Get(UiTextIds.UI_GAMEPLAY_0969);
             }
 
             var avatarEnt = _profile?.FindEntitlement(RankedRewardKind.RankedRewardAvatarPattern);
@@ -597,18 +598,18 @@ namespace MmorpgClient.UI.Ugui.Ranked
             _previewCardBg.gameObject.SetActive(cardEquipped);
             _previewTalisman.gameObject.SetActive(talismanEquipped);
             _previewSubtitleText.text = titleEquipped
-                ? $"当前佩戴称号：{RankedFormatting.RewardKindName(titleEnt.Kind)}（仅展示，不加战斗数值）"
-                : "所有赛季外观与称号仅用于展示，不提供任何战斗数值";
+                ? UiText.Format(UiTextIds.UI_RANKED_0133,RankedFormatting.RewardKindName(titleEnt.Kind))
+                : UiText.Get(UiTextIds.UI_RANKED_0134);
 
             UpdateCosmeticRow(0, avatarEnt != null, avatarEquipped, saving,
-                avatarEquipped ? "取消佩戴" : "佩戴", "4 场解锁");
+                avatarEquipped ? UiText.Get(UiTextIds.UI_RANKED_0135) : UiText.Get(UiTextIds.UI_GUILD_0409), UiText.Get(UiTextIds.UI_RANKED_0136));
             UpdateCosmeticRow(1, cardEnt != null, cardEquipped, saving,
-                cardEquipped ? "取消佩戴" : "佩戴", "8 场解锁");
+                cardEquipped ? UiText.Get(UiTextIds.UI_RANKED_0135) : UiText.Get(UiTextIds.UI_GUILD_0409), UiText.Get(UiTextIds.UI_RANKED_0137));
             UpdateCosmeticRow(2, talismanEnt != null, talismanEquipped, saving,
-                talismanEquipped ? "隐藏玉符" : "显示玉符", "12 场解锁");
+                talismanEquipped ? UiText.Get(UiTextIds.UI_RANKED_0138) : UiText.Get(UiTextIds.UI_RANKED_0139), UiText.Get(UiTextIds.UI_RANKED_0140));
             uint winTarget = _profile?.MilestoneWinMatches ?? RankedFormatting.DefaultMilestoneWinMatches;
             UpdateCosmeticRow(3, titleEnt != null, titleEquipped, saving,
-                titleEquipped ? "卸下称号" : "佩戴称号", $"{winTarget} 胜解锁");
+                titleEquipped ? UiText.Get(UiTextIds.UI_RANKED_0141) : UiText.Get(UiTextIds.UI_RANKED_0142), UiText.Format(UiTextIds.UI_RANKED_0143,winTarget));
 
             bool hasTierHonor = _profile?.HasEntitlement(RankedRewardKind.RankedRewardTierBadge) == true
                 || _profile?.HasEntitlement(RankedRewardKind.RankedRewardTierTitle) == true;
@@ -619,8 +620,8 @@ namespace MmorpgClient.UI.Ugui.Ranked
                 if (_seasonHonorStatus[i] == null) continue;
                 bool reachedNow = _profile?.CurrentProgress?.Qualified == true && curTier >= requiredTiers[i];
                 _seasonHonorStatus[i].text = hasTierHonor && reachedNow
-                    ? "已获段位荣誉"
-                    : reachedNow ? "当前段位已达标" : "封榜达标解锁";
+                    ? UiText.Get(UiTextIds.UI_RANKED_0144)
+                    : reachedNow ? UiText.Get(UiTextIds.UI_RANKED_0145) : UiText.Get(UiTextIds.UI_RANKED_0146);
                 _seasonHonorStatus[i].color = reachedNow ? JadeAccent : InkMuted;
             }
         }
@@ -630,7 +631,7 @@ namespace MmorpgClient.UI.Ugui.Ranked
             var row = _cosmeticRows[idx];
             row.RowBg.sprite = LoadGuildApproved(owned ? "guild_row_self" : "guild_row_normal");
             row.ActionBg.sprite = LoadGuildApproved(active ? "guild_button_primary" : "guild_button_secondary");
-            row.ActionLabel.text = saving ? "保存中…" : (owned ? ownedLabel : lockedLabel);
+            row.ActionLabel.text = saving ? UiText.Get(UiTextIds.UI_GAMEPLAY_0640) : (owned ? ownedLabel : lockedLabel);
             row.ActionLabel.color = active ? ButtonGoldText : (owned ? JadeDark : InkMuted);
             row.ActionBtn.interactable = owned && !saving;
         }
@@ -707,13 +708,13 @@ namespace MmorpgClient.UI.Ugui.Ranked
                 : (liveIconSprite != null ? 60f : 20f);
             float liveTextW = (_liveBannerHasArt ? 432f : 474f) - liveTextX;
             _liveBannerTitle = CreateLabel("LiveBannerTitle", liveBg.transform, liveTextX, 12f, liveTextW, 25f,
-                "擂台直播 · 高段排位", 17f, _liveBannerHasArt ? ButtonGoldText : JadeDark, bold: true);
+                UiText.Get(UiTextIds.UI_RANKED_0147), 17f, _liveBannerHasArt ? ButtonGoldText : JadeDark, bold: true);
             _liveBannerTitle.enableAutoSizing = true;
             _liveBannerTitle.fontSizeMin = 12f;
             _liveBannerTitle.fontSizeMax = 17f;
 
             _liveBannerBody = CreateLabel("LiveBannerBody", liveBg.transform, liveTextX, 40f, liveTextW, 24f,
-                "正在查询当前高段排位激战…", 15f, _liveBannerHasArt ? GoldSoft : InkSecondary);
+                UiText.Get(UiTextIds.UI_RANKED_0148), 15f, _liveBannerHasArt ? GoldSoft : InkSecondary);
             _liveBannerBody.enableAutoSizing = true;
             _liveBannerBody.fontSizeMin = 11f;
             _liveBannerBody.fontSizeMax = 15f;
@@ -724,11 +725,11 @@ namespace MmorpgClient.UI.Ugui.Ranked
             float btnY = _liveBannerHasArt ? 18f : 19f;
             float btnH = _liveBannerHasArt ? 40f : 38f;
             _liveCycleBtn = CreateGuildButton("LiveCycleBtn", liveBg.transform, cycleX, btnY, 78f, btnH,
-                "guild_button_secondary", "换一场", 16f, JadeDark, out _, out _liveCycleLabel);
+                "guild_button_secondary", UiText.Get(UiTextIds.UI_RANKED_0149), 16f, JadeDark, out _, out _liveCycleLabel);
             _liveRefreshBtn = CreateGuildButton("LiveRefreshBtn", liveBg.transform, refreshX, btnY, 66f, btnH,
-                "guild_button_secondary", "刷新", 16f, JadeDark, out _, out _);
+                "guild_button_secondary", UiText.Get(UiTextIds.UI_BATTLE_0456), 16f, JadeDark, out _, out _);
             _liveWatchBtn = CreateGuildButton("LiveWatchBtn", liveBg.transform, watchX, btnY, _liveBannerHasArt ? 110f : 106f, btnH,
-                "guild_button_primary", "实时围观", 16f, ButtonGoldText, out _, out _liveWatchLabel);
+                "guild_button_primary", UiText.Get(UiTextIds.UI_RANKED_0150), 16f, ButtonGoldText, out _, out _liveWatchLabel);
             _liveCycleBtn.onClick.AddListener(() =>
             {
                 if (_liveRankedMatches.Count > 1)
@@ -752,7 +753,7 @@ namespace MmorpgClient.UI.Ugui.Ranked
             _liveWatchBtn.interactable = false;
 
             _featuredEmptyText = CreateLabel("FeaturedEmpty", body, 974f, 630f, 738f, 120f,
-                "本赛季暂未产生高段位公开名局样本，完成正式人宠会武对局后将自动汇总热门配招。",
+                UiText.Get(UiTextIds.UI_RANKED_0151),
                 20f, InkMuted, TextAlignmentOptions.Center, wrap: true);
 
             var cardSprite = SeasonEconomyUiArt.LoadRankedPlayV6Asset("featured_build_card_base");
@@ -793,7 +794,7 @@ namespace MmorpgClient.UI.Ugui.Ranked
                     // 卡片底图已在 [591, 15, 150, 38] 绘好上槽金边宣纸按钮，用透明点击层叠图标与字，杜绝双框重叠
                     replayBtn = QdaoUguiFactory.CreateHitButton("FeaturedReplayBtn_" + i, bg.transform, 591f, 15f, 150f, 38f);
                     replayLbl = CreateLabel("FeaturedReplayBtn_" + i + "_Label", replayBtn.transform, 8f, 0f, 134f, 38f,
-                        "观摩名局", 18f, JadeDark, TextAlignmentOptions.Center, bold: true);
+                        UiText.Get(UiTextIds.UI_RANKED_0152), 18f, JadeDark, TextAlignmentOptions.Center, bold: true);
                     replayLbl.enableAutoSizing = true;
                     replayLbl.fontSizeMin = 13f;
                     replayLbl.fontSizeMax = 18f;
@@ -801,12 +802,12 @@ namespace MmorpgClient.UI.Ugui.Ranked
                 else
                 {
                     replayBtn = CreateGuildButton("FeaturedReplayBtn_" + i, bg.transform, 591f, 15f, 150f, 38f,
-                        "guild_button_secondary", "观摩名局", 18f, JadeDark, out _, out replayLbl);
+                        "guild_button_secondary", UiText.Get(UiTextIds.UI_RANKED_0152), 18f, JadeDark, out _, out replayLbl);
                 }
                 AttachSmallButtonIcon(replayBtn.transform, replayLbl, "ReplayIcon_" + i, replayIconSprite, 150f, 38f);
 
                 var copyBtn = CreateGuildButton("FeaturedCopyBtn_" + i, bg.transform, 591f, 67f, 150f, 38f,
-                    "guild_button_primary", "一键套用", 18f, ButtonGoldText, out _, out var copyLbl);
+                    "guild_button_primary", UiText.Get(UiTextIds.UI_RANKED_0153), 18f, ButtonGoldText, out _, out var copyLbl);
                 AttachSmallButtonIcon(copyBtn.transform, copyLbl, "CopyIcon_" + i, copyIconSprite, 150f, 38f);
 
                 var row = new FeaturedBuildRowView
@@ -837,15 +838,15 @@ namespace MmorpgClient.UI.Ugui.Ranked
             var pager = QdaoUguiFactory.CreateRect("FeaturedBuildsPager", body, 963f, 914f, 760f, 38f);
             _featuredPagerRoot = pager.gameObject;
             _featuredPrevBtn = CreateGuildButton("FeaturedPrevPage", pager, 0f, 0f, 112f, 36f,
-                "guild_button_secondary", "上一页", 16f, JadeDark, out _, out _);
+                "guild_button_secondary", UiText.Get(UiTextIds.UI_CORELOOP_0296), 16f, JadeDark, out _, out _);
             _featuredPrevBtn.onClick.AddListener(() =>
             {
                 if (_featuredPageIndex > 0) { _featuredPageIndex--; RenderFeaturedBuilds(); }
             });
             _featuredPageText = CreateLabel("FeaturedPageText", pager, 120f, 0f, 520f, 36f,
-                "第 1 / 1 页", 17f, InkMuted, TextAlignmentOptions.Center);
+                UiText.Get(UiTextIds.UI_RANKED_0084), 17f, InkMuted, TextAlignmentOptions.Center);
             _featuredNextBtn = CreateGuildButton("FeaturedNextPage", pager, 648f, 0f, 112f, 36f,
-                "guild_button_secondary", "下一页", 16f, JadeDark, out _, out _);
+                "guild_button_secondary", UiText.Get(UiTextIds.UI_CORELOOP_0297), 16f, JadeDark, out _, out _);
             _featuredNextBtn.onClick.AddListener(() =>
             {
                 int total = _profile?.FeaturedBuilds?.Count ?? 0;
@@ -861,8 +862,8 @@ namespace MmorpgClient.UI.Ugui.Ranked
         {
             if (loading)
             {
-                if (_liveBannerTitle != null) _liveBannerTitle.text = "擂台直播 · 高段排位";
-                if (_liveBannerBody != null) _liveBannerBody.text = "正在刷新当前高段排位激战…";
+                if (_liveBannerTitle != null) _liveBannerTitle.text = UiText.Get(UiTextIds.UI_RANKED_0147);
+                if (_liveBannerBody != null) _liveBannerBody.text = UiText.Get(UiTextIds.UI_RANKED_0154);
                 ApplyLiveButtonStates(canWatch: false, canCycle: false);
                 return;
             }
@@ -884,16 +885,16 @@ namespace MmorpgClient.UI.Ugui.Ranked
             if (_liveBannerTitle == null || _liveBannerBody == null) return;
             if (_liveRankedMatches.Count == 0)
             {
-                _liveBannerTitle.text = "擂台直播 · 高段排位";
-                _liveBannerBody.text = "当前暂无高段排位激战，可稍后刷新或先观摩下方回放";
+                _liveBannerTitle.text = UiText.Get(UiTextIds.UI_RANKED_0147);
+                _liveBannerBody.text = UiText.Get(UiTextIds.UI_RANKED_0155);
                 ApplyLiveButtonStates(canWatch: false, canCycle: false);
                 return;
             }
             int idx = Mathf.Clamp(_liveRankedIndex, 0, _liveRankedMatches.Count - 1);
             var current = _liveRankedMatches[idx];
             _liveBannerTitle.text = _liveRankedMatches.Count > 1
-                ? $"擂台直播 · 正在激战（{idx + 1}/{_liveRankedMatches.Count}）"
-                : "擂台直播 · 正在激战";
+                ? UiText.Format(UiTextIds.UI_RANKED_0156,idx + 1,_liveRankedMatches.Count)
+                : UiText.Get(UiTextIds.UI_RANKED_0157);
             _liveBannerBody.text = RankedFormatting.FormatLiveRankedMatchSummary(current);
             ApplyLiveButtonStates(canWatch: true, canCycle: _liveRankedMatches.Count > 1);
         }
@@ -941,7 +942,7 @@ namespace MmorpgClient.UI.Ugui.Ranked
             if (_featuredPagerRoot != null)
             {
                 _featuredPagerRoot.SetActive(total > FeaturedCardsPerPage);
-                if (_featuredPageText != null) _featuredPageText.text = $"第 {_featuredPageIndex + 1} / {pageCount} 页（共 {total} 套热门流派）";
+                if (_featuredPageText != null) _featuredPageText.text = UiText.Format(UiTextIds.UI_RANKED_0158,_featuredPageIndex + 1,pageCount,total);
                 if (_featuredPrevBtn != null) _featuredPrevBtn.interactable = _featuredPageIndex > 0;
                 if (_featuredNextBtn != null) _featuredNextBtn.interactable = _featuredPageIndex + 1 < pageCount;
             }
@@ -964,20 +965,20 @@ namespace MmorpgClient.UI.Ugui.Ranked
 
                 string playerLabel = !string.IsNullOrEmpty(b.FeaturedPlayerName)
                     ? b.FeaturedPlayerName
-                    : (b.FeaturedPlayerId != 0UL ? $"道友{b.FeaturedPlayerId}" : "高段名家");
+                    : (b.FeaturedPlayerId != 0UL ? UiText.Format(UiTextIds.UI_BATTLE_0228,b.FeaturedPlayerId) : UiText.Get(UiTextIds.UI_RANKED_0159));
                 string scaleTag = b.FeaturedTeamSize >= 1u && b.FeaturedTeamSize <= 5u
                     ? $"{b.FeaturedTeamSize}V{b.FeaturedTeamSize}"
-                    : "论剑";
+                    : UiText.Get(UiTextIds.UI_RANKED_0160);
                 string winRate = RankedFormatting.FormatWinRatePercent(b.Wins, b.Appearances);
-                row.TitleText.text = $"#{dataIdx + 1} 胜率 {winRate}（{b.Wins}胜/{b.Appearances}场）· {RankedFormatting.FormatRating(b.FeaturedRatingCenti)}分 {scaleTag} · {playerLabel}";
+                row.TitleText.text = UiText.Format(UiTextIds.UI_RANKED_0161,dataIdx + 1,winRate,b.Wins,b.Appearances,RankedFormatting.FormatRating(b.FeaturedRatingCenti),scaleTag,playerLabel);
 
                 string sealName = b.SeasonSealId != 0u
-                    ? (SeasonSealTableManager.Instance?.FindById(b.SeasonSealId)?.Name ?? $"赛季印#{b.SeasonSealId}")
-                    : "未配印";
+                    ? (SeasonSealTableManager.Instance?.FindById(b.SeasonSealId)?.Name ?? UiText.Format(UiTextIds.GAME_TRIALJOURNAL_0057,b.SeasonSealId))
+                    : UiText.Get(UiTextIds.UI_RANKED_0162);
                 string petName = b.StarterPetTableId != 0u
-                    ? (PetTableManager.Instance?.FindById(b.StarterPetTableId)?.Name ?? $"灵宠#{b.StarterPetTableId}")
-                    : "未出战宠";
-                row.LoadoutText.text = $"赛季印：{sealName}   ·   首发灵宠：{petName}";
+                    ? (PetTableManager.Instance?.FindById(b.StarterPetTableId)?.Name ?? UiText.Format(UiTextIds.GAME_CORELOOP_0389,b.StarterPetTableId))
+                    : UiText.Get(UiTextIds.UI_RANKED_0163);
+                row.LoadoutText.text = UiText.Format(UiTextIds.UI_RANKED_0164,sealName,petName);
 
                 if (b.CoreSkillIds.Count > 0)
                 {
@@ -987,15 +988,15 @@ namespace MmorpgClient.UI.Ugui.Ranked
                         uint sid = b.CoreSkillIds[s];
                         if (sid == 0u) continue;
                         string sn = SkillTableManager.Instance?.FindById(sid)?.Name;
-                        skillNames.Add(string.IsNullOrWhiteSpace(sn) ? $"技能{sid}" : sn);
+                        skillNames.Add(string.IsNullOrWhiteSpace(sn) ? UiText.Format(UiTextIds.GAME_BATTLE_0169,sid) : sn);
                     }
                     row.SkillsText.text = skillNames.Count > 0
-                        ? "核心招式：" + string.Join(" / ", skillNames)
-                        : "核心招式：默认流派";
+                        ? UiText.Get(UiTextIds.UI_RANKED_0165) + string.Join(" / ", skillNames)
+                        : UiText.Get(UiTextIds.UI_RANKED_0166);
                 }
                 else
                 {
-                    row.SkillsText.text = "核心招式：默认流派";
+                    row.SkillsText.text = UiText.Get(UiTextIds.UI_RANKED_0166);
                 }
 
                 row.ReplayBtn.interactable = b.FeaturedBattleId != 0UL;

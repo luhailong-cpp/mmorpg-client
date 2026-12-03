@@ -2,6 +2,7 @@ using System;
 using System.Globalization;
 using System.Text;
 using MmorpgClient.Net.Generated;
+using MmorpgClient.Localization;
 
 namespace MmorpgClient.Game.TravelPass
 {
@@ -138,7 +139,7 @@ namespace MmorpgClient.Game.TravelPass
 
         public static string ResolveCosmeticName(global::TravelPassSnapshot snapshot, string cosmeticKey)
         {
-            if (string.IsNullOrEmpty(cosmeticKey)) return "未佩戴";
+            if (string.IsNullOrEmpty(cosmeticKey)) return UiText.Get(UiTextIds.GAME_TRAVELPASS_0020);
             if (snapshot != null)
             {
                 for (int i = 0; i < snapshot.Tiers.Count; ++i)
@@ -154,26 +155,26 @@ namespace MmorpgClient.Game.TravelPass
             }
             return cosmeticKey switch
             {
-                "frame_travel_qingyun_s1" => "青云游历头像框",
-                "title_travel_free_s1" => "游历初成",
-                "title_travel_qingyun_s1" => "青云雅客",
-                "frame_travel_xuanshuang_s2" => "玄霜问剑头像框",
-                "title_travel_free_s2" => "问剑初成",
-                "title_travel_xuanshuang_s2" => "玄霜剑客",
-                "frame_travel_chiyan_s3" => "炽焰丹心头像框",
-                "title_travel_free_s3" => "丹心初成",
-                "title_travel_chiyan_s3" => "赤焰真君",
-                "frame_travel_canglan_s4" => "沧澜听雨头像框",
-                "title_travel_free_s4" => "听雨初成",
-                "title_travel_canglan_s4" => "沧澜雅士",
-                "frame_travel_lingmu_s5" => "灵木问道头像框",
-                "title_travel_free_s5" => "问道初成",
-                "title_travel_lingmu_s5" => "青木隐仙",
-                "frame_travel_houtu_s6" => "厚土镇岳头像框",
-                "title_travel_free_s6" => "镇岳初成",
-                "title_travel_houtu_s6" => "坤岳道宗",
-                "frame_lightcard_s1" => "轻享流光头像框",
-                "frame_lightcard_season_s1" => "季享流光头像框",
+                "frame_travel_qingyun_s1" => UiText.Get(UiTextIds.GAME_TRAVELPASS_0021),
+                "title_travel_free_s1" => UiText.Get(UiTextIds.GAME_TRAVELPASS_0022),
+                "title_travel_qingyun_s1" => UiText.Get(UiTextIds.GAME_TRAVELPASS_0023),
+                "frame_travel_xuanshuang_s2" => UiText.Get(UiTextIds.GAME_TRAVELPASS_0024),
+                "title_travel_free_s2" => UiText.Get(UiTextIds.GAME_TRAVELPASS_0025),
+                "title_travel_xuanshuang_s2" => UiText.Get(UiTextIds.GAME_TRAVELPASS_0026),
+                "frame_travel_chiyan_s3" => UiText.Get(UiTextIds.GAME_TRAVELPASS_0027),
+                "title_travel_free_s3" => UiText.Get(UiTextIds.GAME_TRAVELPASS_0028),
+                "title_travel_chiyan_s3" => UiText.Get(UiTextIds.GAME_TRAVELPASS_0029),
+                "frame_travel_canglan_s4" => UiText.Get(UiTextIds.GAME_TRAVELPASS_0030),
+                "title_travel_free_s4" => UiText.Get(UiTextIds.GAME_TRAVELPASS_0031),
+                "title_travel_canglan_s4" => UiText.Get(UiTextIds.GAME_TRAVELPASS_0032),
+                "frame_travel_lingmu_s5" => UiText.Get(UiTextIds.GAME_TRAVELPASS_0033),
+                "title_travel_free_s5" => UiText.Get(UiTextIds.GAME_SOCIAL_0079),
+                "title_travel_lingmu_s5" => UiText.Get(UiTextIds.GAME_TRAVELPASS_0034),
+                "frame_travel_houtu_s6" => UiText.Get(UiTextIds.GAME_TRAVELPASS_0035),
+                "title_travel_free_s6" => UiText.Get(UiTextIds.GAME_TRAVELPASS_0036),
+                "title_travel_houtu_s6" => UiText.Get(UiTextIds.GAME_TRAVELPASS_0037),
+                "frame_lightcard_s1" => UiText.Get(UiTextIds.GAME_AFKPASS_0010),
+                "frame_lightcard_season_s1" => UiText.Get(UiTextIds.GAME_AFKPASS_0009),
                 _ => cosmeticKey,
             };
         }
@@ -189,43 +190,43 @@ namespace MmorpgClient.Game.TravelPass
             var sb = new StringBuilder(64);
             if (itemId != 0 && itemCount > 0)
             {
-                string name = !string.IsNullOrWhiteSpace(itemName) ? itemName : $"道具#{itemId}";
-                sb.Append(name).Append('×').Append(itemCount.ToString(CultureInfo.InvariantCulture)).Append("(绑定)");
+                string name = !string.IsNullOrWhiteSpace(itemName) ? itemName : UiText.Format(UiTextIds.GAME_JUBAOZHAI_0031,itemId);
+                sb.Append(name).Append('×').Append(itemCount.ToString(CultureInfo.InvariantCulture)).Append(UiText.Get(UiTextIds.GAME_SPIRITSHOP_0049));
             }
             if (gold > 0)
             {
                 if (sb.Length > 0) sb.Append(" + ");
-                sb.Append("银两×").Append(gold.ToString(CultureInfo.InvariantCulture));
+                sb.Append(UiText.Get(UiTextIds.GAME_TRAVELPASS_0038)).Append(gold.ToString(CultureInfo.InvariantCulture));
             }
             if (!string.IsNullOrEmpty(cosmeticKey))
             {
                 if (sb.Length > 0) sb.Append(" + ");
-                string kind = cosmeticKey.StartsWith(FramePrefix, StringComparison.Ordinal) ? "头像框·" : "称谓·";
+                string kind = cosmeticKey.StartsWith(FramePrefix, StringComparison.Ordinal) ? UiText.Get(UiTextIds.GAME_TRAVELPASS_0039) : UiText.Get(UiTextIds.GAME_TRAVELPASS_0040);
                 string name = !string.IsNullOrWhiteSpace(cosmeticName) ? cosmeticName : cosmeticKey;
-                sb.Append(kind).Append(name).Append("(零战力)");
+                sb.Append(kind).Append(name).Append(UiText.Get(UiTextIds.GAME_TRAVELPASS_0041));
             }
             return sb.Length == 0 ? "—" : sb.ToString();
         }
 
         public static string DescribeTip(uint tipId) => tipId switch
         {
-            (uint)travel_pass_error.KTravelPassUnavailable => "游历手记暂不可用，请稍后再试。",
-            (uint)travel_pass_error.KTravelPassNotOpen => "本期游历手记尚未开放或已结束解锁窗口。",
-            (uint)travel_pass_error.KTravelPassAlreadyUnlocked => "本期典藏手记已解锁，无需重复购买。",
-            (uint)travel_pass_error.KTravelPassPriceChanged => "手记配置或价格已更新，已为您刷新最新页面。",
-            (uint)travel_pass_error.KTravelPassCurrencyNotEnough => "灵石不足，请先充值灵石（活动赠送绑定灵石不可用于解锁典藏手记）。",
-            (uint)travel_pass_error.KTravelPassNotReached => "尚未达到该档位所需游历点，继续正常游玩即可自动累计。",
-            (uint)travel_pass_error.KTravelPassPremiumRequired => "该奖励属于典藏轨，解锁典藏手记后即可随时补领。",
-            (uint)travel_pass_error.KTravelPassNothingToClaim => "当前没有可领取的档位奖励。",
-            (uint)travel_pass_error.KTravelPassBagFull => "背包空间不足，请先清理背包后再领取。",
-            (uint)travel_pass_error.KTravelPassItemBlocked => "该档位物品当前被限制发放，请稍后再试。",
-            (uint)travel_pass_error.KTravelPassFrozen => "角色当前状态暂不可操作，请稍后再试。",
-            (uint)travel_pass_error.KTravelPassInBattle => "战斗或观战中暂不可操作，请结束后再试。",
-            (uint)travel_pass_error.KTravelPassCosmeticNotOwned => "尚未解锁该游历纪念外观。",
-            (uint)common_error.KRateLimitExceeded => "操作太快了，请稍候再试。",
-            (uint)common_error.KServiceUnavailable => "游历手记服务暂时繁忙，请稍后再试。",
-            (uint)common_error.KInvalidParameter => "请求参数无效，已为您重新同步进度。",
-            _ => $"操作失败（错误码 {tipId}）。",
+            (uint)travel_pass_error.KTravelPassUnavailable => UiText.Get(UiTextIds.GAME_TRAVELPASS_0042),
+            (uint)travel_pass_error.KTravelPassNotOpen => UiText.Get(UiTextIds.GAME_TRAVELPASS_0043),
+            (uint)travel_pass_error.KTravelPassAlreadyUnlocked => UiText.Get(UiTextIds.GAME_TRAVELPASS_0044),
+            (uint)travel_pass_error.KTravelPassPriceChanged => UiText.Get(UiTextIds.GAME_TRAVELPASS_0045),
+            (uint)travel_pass_error.KTravelPassCurrencyNotEnough => UiText.Get(UiTextIds.GAME_TRAVELPASS_0046),
+            (uint)travel_pass_error.KTravelPassNotReached => UiText.Get(UiTextIds.GAME_TRAVELPASS_0047),
+            (uint)travel_pass_error.KTravelPassPremiumRequired => UiText.Get(UiTextIds.GAME_TRAVELPASS_0048),
+            (uint)travel_pass_error.KTravelPassNothingToClaim => UiText.Get(UiTextIds.GAME_TRAVELPASS_0049),
+            (uint)travel_pass_error.KTravelPassBagFull => UiText.Get(UiTextIds.GAME_TRAVELPASS_0050),
+            (uint)travel_pass_error.KTravelPassItemBlocked => UiText.Get(UiTextIds.GAME_TRAVELPASS_0051),
+            (uint)travel_pass_error.KTravelPassFrozen => UiText.Get(UiTextIds.GAME_TRAVELPASS_0052),
+            (uint)travel_pass_error.KTravelPassInBattle => UiText.Get(UiTextIds.GAME_TRAVELPASS_0053),
+            (uint)travel_pass_error.KTravelPassCosmeticNotOwned => UiText.Get(UiTextIds.GAME_TRAVELPASS_0054),
+            (uint)common_error.KRateLimitExceeded => UiText.Get(UiTextIds.GAME_AFKPASS_0028),
+            (uint)common_error.KServiceUnavailable => UiText.Get(UiTextIds.GAME_TRAVELPASS_0055),
+            (uint)common_error.KInvalidParameter => UiText.Get(UiTextIds.GAME_TRAVELPASS_0056),
+            _ => UiText.Format(UiTextIds.GAME_TRAVELPASS_0057,tipId),
         };
 
         public static bool TipMeansStale(uint tipId) =>

@@ -4,6 +4,7 @@ using Google.Protobuf;
 using Match;
 using MmorpgClient.Game.Battle;
 using MmorpgClient.Net.Generated;
+using MmorpgClient.Localization;
 
 namespace MmorpgClient.Game.BattleScripts
 {
@@ -18,13 +19,13 @@ namespace MmorpgClient.Game.BattleScripts
     /// </summary>
     public sealed class BattleScriptClient : IDisposable
     {
-        public const string LoadingMessage = "正在处理，请稍候…";
-        public const string NotInGameMessage = "请进入角色后再打开战斗剧本。";
-        public const string RecoveryMessage = "上一次操作的结果尚未确认，请先刷新列表。";
-        public const string TransportFailureMessage = "请求未完成，请稍后重试。";
-        public const string SubmittedMessage = "已提交，等待审核。审核通过前，对局继续用上一份通过的版本。";
-        public const string DeletedMessage = "剧本已删除，选用了它的玩法已一并清除。";
-        public const string LoadoutSavedMessage = "选用已保存，下一局起生效。";
+        public static string LoadingMessage => UiText.Get(UiTextIds.GAME_BATTLESCRIPTS_0001);
+        public static string NotInGameMessage => UiText.Get(UiTextIds.GAME_BATTLESCRIPTS_0002);
+        public static string RecoveryMessage => UiText.Get(UiTextIds.GAME_BATTLESCRIPTS_0003);
+        public static string TransportFailureMessage => UiText.Get(UiTextIds.GAME_BATTLESCRIPTS_0004);
+        public static string SubmittedMessage => UiText.Get(UiTextIds.GAME_BATTLESCRIPTS_0005);
+        public static string DeletedMessage => UiText.Get(UiTextIds.GAME_BATTLESCRIPTS_0006);
+        public static string LoadoutSavedMessage => UiText.Get(UiTextIds.GAME_BATTLESCRIPTS_0007);
         public const string TimeoutError = "rpc timeout";
         public const string ServerTipPrefix = "server tip=";
 
@@ -90,7 +91,7 @@ namespace MmorpgClient.Game.BattleScripts
             error = "";
             if (string.IsNullOrWhiteSpace(json))
             {
-                error = "请粘贴剧本内容。";
+                error = UiText.Get(UiTextIds.GAME_BATTLESCRIPTS_0008);
                 return false;
             }
             try
@@ -100,11 +101,11 @@ namespace MmorpgClient.Game.BattleScripts
             }
             catch (InvalidProtocolBufferException e)
             {
-                error = "剧本格式不对：" + e.Message;
+                error = UiText.Get(UiTextIds.GAME_BATTLESCRIPTS_0009) + e.Message;
             }
             catch (InvalidJsonException e)
             {
-                error = "剧本不是合法的 JSON：" + e.Message;
+                error = UiText.Get(UiTextIds.GAME_BATTLESCRIPTS_0010) + e.Message;
             }
             return false;
         }
@@ -112,7 +113,7 @@ namespace MmorpgClient.Game.BattleScripts
         /// <summary>新建(scriptId = 0)或改写本人的剧本。改写要带当前版本号,别处改过会被拒。</summary>
         public void Submit(ulong scriptId, uint expectedRevision, global::BattleScript script)
         {
-            if (script == null) { Show("请先导入剧本。"); return; }
+            if (script == null) { Show(UiText.Get(UiTextIds.GAME_BATTLESCRIPTS_0011)); return; }
             uint limit = _list?.MaxScriptBytes ?? 0;
             if (limit > 0 && script.CalculateSize() > limit)
             {
@@ -317,7 +318,7 @@ namespace MmorpgClient.Game.BattleScripts
 
         /// <summary>剧本的显示名:服务端不改名字,空名显示「未命名剧本」。</summary>
         public static string DisplayName(global::BattleScript script)
-            => string.IsNullOrWhiteSpace(script?.Name) ? "未命名剧本" : script.Name;
+            => string.IsNullOrWhiteSpace(script?.Name) ? UiText.Get(UiTextIds.GAME_BATTLESCRIPTS_0012) : script.Name;
 
         /// <summary>本人剧本的审核状态文字。</summary>
         public static string DescribeReview(PlayerBattleScriptView view)
@@ -325,31 +326,31 @@ namespace MmorpgClient.Game.BattleScripts
             if (view == null) return "";
             string current = view.ReviewState switch
             {
-                BattleScriptReviewState.BattleScriptReviewPending => "审核中",
-                BattleScriptReviewState.BattleScriptReviewApproved => "已通过",
+                BattleScriptReviewState.BattleScriptReviewPending => UiText.Get(UiTextIds.GAME_BATTLESCRIPTS_0013),
+                BattleScriptReviewState.BattleScriptReviewApproved => UiText.Get(UiTextIds.GAME_BATTLESCRIPTS_0014),
                 BattleScriptReviewState.BattleScriptReviewRejected => string.IsNullOrWhiteSpace(view.RejectReason)
-                    ? "已驳回" : "已驳回：" + view.RejectReason,
+                    ? UiText.Get(UiTextIds.GAME_BATTLESCRIPTS_0015) : UiText.Get(UiTextIds.GAME_BATTLESCRIPTS_0016) + view.RejectReason,
                 _ => "",
             };
             if (view.ApprovedRevision != 0 && view.ApprovedRevision != view.Revision)
-                current += " · 生效第 " + view.ApprovedRevision.ToString(CultureInfo.InvariantCulture) + " 版";
+                current += UiText.Get(UiTextIds.GAME_BATTLESCRIPTS_0017) + view.ApprovedRevision.ToString(CultureInfo.InvariantCulture) + UiText.Get(UiTextIds.GAME_BATTLESCRIPTS_0018);
             return current;
         }
 
         public static string DescribeTip(uint tipId) => tipId switch
         {
-            (uint)match_error.KMatchBattleScriptInvalid => "剧本内容不合法，请按提示修改后再提交。",
-            (uint)match_error.KMatchBattleScriptNotFound => "剧本不存在或已删除。",
-            (uint)match_error.KMatchBattleScriptLimitReached => "剧本数量已达上限，请先删除不用的剧本。",
-            (uint)match_error.KMatchBattleScriptRevisionConflict => "剧本已在别处修改，请刷新后再试。",
-            (uint)match_error.KMatchBattleScriptNotApproved => "剧本还没有通过审核，暂时不能选用。",
-            (uint)match_error.KMatchBattleScriptTooLarge => "剧本太长，请精简规则或文字说明。",
-            (uint)match_error.KMatchBattleScriptLoadoutInvalid => "这个玩法不能选用该剧本(评分对局只能用官方剧本)。",
-            (uint)match_error.KMatchBattleScriptLoadoutFull => "选用的玩法条目已达上限，请先清除不用的条目。",
-            (uint)match_error.KMatchInternal => "服务繁忙，请稍后重试。",
-            (uint)common_error.KRateLimitExceeded => "操作太快，请稍后再试。",
-            (uint)common_error.KServiceUnavailable => "战斗剧本暂时不可用，请稍后再试。",
-            _ => "操作失败(" + tipId.ToString(CultureInfo.InvariantCulture) + ")。",
+            (uint)match_error.KMatchBattleScriptInvalid => UiText.Get(UiTextIds.GAME_BATTLESCRIPTS_0019),
+            (uint)match_error.KMatchBattleScriptNotFound => UiText.Get(UiTextIds.GAME_BATTLESCRIPTS_0020),
+            (uint)match_error.KMatchBattleScriptLimitReached => UiText.Get(UiTextIds.GAME_BATTLESCRIPTS_0021),
+            (uint)match_error.KMatchBattleScriptRevisionConflict => UiText.Get(UiTextIds.GAME_BATTLESCRIPTS_0022),
+            (uint)match_error.KMatchBattleScriptNotApproved => UiText.Get(UiTextIds.GAME_BATTLESCRIPTS_0023),
+            (uint)match_error.KMatchBattleScriptTooLarge => UiText.Get(UiTextIds.GAME_BATTLESCRIPTS_0024),
+            (uint)match_error.KMatchBattleScriptLoadoutInvalid => UiText.Get(UiTextIds.GAME_BATTLESCRIPTS_0025),
+            (uint)match_error.KMatchBattleScriptLoadoutFull => UiText.Get(UiTextIds.GAME_BATTLESCRIPTS_0026),
+            (uint)match_error.KMatchInternal => UiText.Get(UiTextIds.GAME_BATTLESCRIPTS_0027),
+            (uint)common_error.KRateLimitExceeded => UiText.Get(UiTextIds.GAME_BATTLESCRIPTS_0028),
+            (uint)common_error.KServiceUnavailable => UiText.Get(UiTextIds.GAME_BATTLESCRIPTS_0029),
+            _ => UiText.Get(UiTextIds.GAME_BATTLESCRIPTS_0030) + tipId.ToString(CultureInfo.InvariantCulture) + ")。",
         };
 
         public static uint ParseEnvelopeTip(string error) => error != null

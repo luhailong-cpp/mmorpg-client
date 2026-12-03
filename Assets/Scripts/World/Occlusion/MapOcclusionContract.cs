@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using MmorpgClient.World.NavigationAuthoring;
 using UnityEngine;
+using MmorpgClient.Localization;
 
 namespace MmorpgClient.World.Occlusion
 {
@@ -201,14 +202,14 @@ namespace MmorpgClient.World.Occlusion
                     if (string.IsNullOrWhiteSpace(item.id) || !occluderIds.Add(item.id))
                         throw new InvalidOperationException($"遮挡物标识缺失或重复：{item.id ?? $"#{i + 1}"}");
 
-                    ValidatePixelPolygon($"遮挡物 {item.id}", item.polygonPixels, imageWidth, imageHeight);
+                    ValidatePixelPolygon(UiText.Format(UiTextIds.WORLD_OCCLUSION_0001,item.id), item.polygonPixels, imageWidth, imageHeight);
 
                     if (item.baselinePixels != null && item.baselinePixels.Length > 0)
                     {
                         if (item.baselinePixels.Length != 2)
                             throw new InvalidOperationException($"遮挡物 {item.id} 的接地线必须包含 2 个端点。");
                         for (int b = 0; b < item.baselinePixels.Length; b++)
-                            ValidatePixelPoint($"遮挡物 {item.id} 接地线端点", item.baselinePixels[b], imageWidth, imageHeight);
+                            ValidatePixelPoint(UiText.Format(UiTextIds.WORLD_OCCLUSION_0002,item.id), item.baselinePixels[b], imageWidth, imageHeight);
                     }
                 }
             }
@@ -228,7 +229,7 @@ namespace MmorpgClient.World.Occlusion
                     if (!IsFinite(zone.fadeDurationSec) || zone.fadeDurationSec < 0f || zone.fadeDurationSec > 30f)
                         throw new InvalidOperationException($"半透明区域 {zone.id} 的渐变时长必须在 0 到 30 秒之间。");
 
-                    ValidatePixelPolygon($"半透明区域 {zone.id}", zone.polygonPixels, imageWidth, imageHeight);
+                    ValidatePixelPolygon(UiText.Format(UiTextIds.WORLD_OCCLUSION_0003,zone.id), zone.polygonPixels, imageWidth, imageHeight);
                 }
             }
         }

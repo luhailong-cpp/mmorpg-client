@@ -6,6 +6,7 @@ using UnityEngine.EventSystems;
 using UnityEngine.UI;
 using MmorpgClient.World.Tianyong;
 using static MmorpgClient.UI.Ugui.Gameplay.GameplayUiArt;
+using MmorpgClient.Localization;
 
 namespace MmorpgClient.UI.Ugui.Gameplay
 {
@@ -49,7 +50,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             _input.CancelRequested = CancelTopLayer;
             _frame = QdaoUguiFactory.CreateCenteredRect("EquipForgePanel", _root, Width, Height);
             EquipUiSkin.Art(_frame, "wish_panel", 0, 0, Width, Height, EquipUiSkin.Paper, true);
-            Label(_frame, "EquipForgeHeading", "强化 / 镶嵌", 260, 54, 960, 74, 44,
+            Label(_frame, "EquipForgeHeading", UiText.Get(UiTextIds.UI_GAMEPLAY_0308), 260, 54, 960, 74, 44,
                 EquipUiSkin.HeaderText, alignment: TextAlignmentOptions.Center);
             _close = EquipUiSkin.Button(_frame, "EquipForgeClose", "", Width - 113, 24, 80, 80,
                 Close, artKey: "close");
@@ -63,30 +64,30 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                 EquipUiSkin.Muted, true, TextAlignmentOptions.Center);
             _stage.alignment = TextAlignmentOptions.Center;
             _ready = QdaoUguiFactory.CreateRect("EquipForgeReady", _frame, 0, 0, Width, Height);
-            Label(_ready, "EquipForgeEnhanceHeading", "装备强化", 84, 318, 620, 42, 34, EquipUiSkin.Jade);
-            Label(_ready, "EquipForgeSocketsHeading", "宝石镶嵌", 758, 318, 638, 42, 34, EquipUiSkin.Jade);
+            Label(_ready, "EquipForgeEnhanceHeading", UiText.Get(UiTextIds.UI_GAMEPLAY_0320), 84, 318, 620, 42, 34, EquipUiSkin.Jade);
+            Label(_ready, "EquipForgeSocketsHeading", UiText.Get(UiTextIds.UI_GAMEPLAY_0321), 758, 318, 638, 42, 34, EquipUiSkin.Jade);
             _level = Label(_ready, "EquipForgeLevel", "", 84, 366, 620, 38, 30, EquipUiSkin.Ink);
             _rate = Label(_ready, "EquipForgeSuccessRate", "", 84, 410, 284, 36, 28, EquipUiSkin.Jade);
             _fail = Label(_ready, "EquipForgeFailRule", "", 378, 410, 326, 36, 27, EquipUiSkin.Gold);
             _cost = Label(_ready, "EquipForgeCost", "", 84, 454, 620, 62, 28, EquipUiSkin.Ink, true);
             _owned = Label(_ready, "EquipForgeOwned", "", 84, 524, 620, 62, 27, EquipUiSkin.Muted, true);
             Fit(_cost, 23, 28); Fit(_owned, 23, 27);
-            Label(_ready, "EquipForgePreviewHeading", "属性预览", 84, 596, 288, 34, 27, EquipUiSkin.Jade);
+            Label(_ready, "EquipForgePreviewHeading", UiText.Get(UiTextIds.UI_GAMEPLAY_0322), 84, 596, 288, 34, 27, EquipUiSkin.Jade);
             _preview = QdaoUguiFactory.CreateRect("EquipForgePreview", _ready, 84, 640, 620, 96);
-            _previewPrevious = EquipUiSkin.Button(_ready, "EquipForgePreviewPrevious", "上一页", 398, 592, 100, 42,
+            _previewPrevious = EquipUiSkin.Button(_ready, "EquipForgePreviewPrevious", UiText.Get(UiTextIds.UI_CORELOOP_0296), 398, 592, 100, 42,
                 () => ChangePreviewPage(-1), fontSize: 22);
             _previewPageLabel = Label(_ready, "EquipForgePreviewPage", "", 500, 592, 100, 42, 22,
                 EquipUiSkin.Muted, alignment: TextAlignmentOptions.Center);
-            _previewNext = EquipUiSkin.Button(_ready, "EquipForgePreviewNext", "下一页", 604, 592, 100, 42,
+            _previewNext = EquipUiSkin.Button(_ready, "EquipForgePreviewNext", UiText.Get(UiTextIds.UI_CORELOOP_0297), 604, 592, 100, 42,
                 () => ChangePreviewPage(1), fontSize: 22);
             _socketScroll = SocketScroll(_ready, out _sockets);
             _enhanceHint = Label(_ready, "EquipForgeEnhanceHint", "", 84, 742, 620, 38, 24, EquipUiSkin.Muted, true);
             Fit(_enhanceHint, 20, 24);
-            _enhance = EquipUiSkin.Button(_ready, "EquipForgeEnhance", "强化", 84, 789, 300, 68, () => _forge.Enhance(), true);
+            _enhance = EquipUiSkin.Button(_ready, "EquipForgeEnhance", UiText.Get(UiTextIds.UI_GAMEPLAY_0323), 84, 789, 300, 68, () => _forge.Enhance(), true);
             _refreshHint = Label(_frame, "EquipForgeRefreshHint", "", 760, 742, 636, 38, 24, EquipUiSkin.Muted, true);
             Fit(_refreshHint, 20, 24);
-            _refresh = EquipUiSkin.Button(_frame, "EquipForgeRefresh", "刷新", 798, 789, 280, 68, _forge.Refresh);
-            _back = EquipUiSkin.Button(_frame, "EquipForgeBack", "返回装备", 1116, 789, 280, 68, Close);
+            _refresh = EquipUiSkin.Button(_frame, "EquipForgeRefresh", UiText.Get(UiTextIds.UI_BATTLE_0456), 798, 789, 280, 68, _forge.Refresh);
+            _back = EquipUiSkin.Button(_frame, "EquipForgeBack", UiText.Get(UiTextIds.UI_GAMEPLAY_0311), 1116, 789, 280, 68, Close);
 
             _pickerLayer = QdaoUguiFactory.CreateStretch("EquipForgeGemPicker", _root, Vector4.zero);
             Shade(_pickerLayer, .68f);
@@ -98,19 +99,19 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             _pickerContext = Label(pickerFrame, "EquipForgePickerContext", "", 76, 139, 1008, 35, 27,
                 EquipUiSkin.Muted, alignment: TextAlignmentOptions.Center);
             Fit(_pickerContext, 23, 27);
-            Label(pickerFrame, "EquipForgePickerInstruction", "选中后立即镶嵌。", 76, 177, 1008, 27, 23,
+            Label(pickerFrame, "EquipForgePickerInstruction", UiText.Get(UiTextIds.UI_GAMEPLAY_0324), 76, 177, 1008, 27, 23,
                 EquipUiSkin.Muted, alignment: TextAlignmentOptions.Center);
             _pickerList = QdaoUguiFactory.CreateRect("EquipForgeGemOptions", pickerFrame, 76, 216, 1008, 384);
-            _pickerPrevious = EquipUiSkin.Button(pickerFrame, "EquipForgeGemPrevious", "上一页", 76, 596, 160, 48,
+            _pickerPrevious = EquipUiSkin.Button(pickerFrame, "EquipForgeGemPrevious", UiText.Get(UiTextIds.UI_CORELOOP_0296), 76, 596, 160, 48,
                 () => ChangeGemPage(-1), fontSize: 25);
             _pickerPageLabel = Label(pickerFrame, "EquipForgeGemPage", "", 256, 596, 648, 48, 25,
                 EquipUiSkin.Muted, alignment: TextAlignmentOptions.Center);
-            _pickerNext = EquipUiSkin.Button(pickerFrame, "EquipForgeGemNext", "下一页", 924, 596, 160, 48,
+            _pickerNext = EquipUiSkin.Button(pickerFrame, "EquipForgeGemNext", UiText.Get(UiTextIds.UI_CORELOOP_0297), 924, 596, 160, 48,
                 () => ChangeGemPage(1), fontSize: 25);
             _pickerHint = Label(pickerFrame, "EquipForgePickerHint", "", 76, 654, 1008, 40, 24,
                 EquipUiSkin.Muted, true, TextAlignmentOptions.Center);
             _pickerHint.alignment = TextAlignmentOptions.Center;
-            _cancelInlay = EquipUiSkin.Button(pickerFrame, "EquipForgeCancelInlay", "取消", 430, 702, 300, 58,
+            _cancelInlay = EquipUiSkin.Button(pickerFrame, "EquipForgeCancelInlay", UiText.Get(UiTextIds.COMMON_CANCEL), 430, 702, 300, 58,
                 _forge.CancelInlay);
             _pickerLayer.gameObject.SetActive(false);
 
@@ -126,9 +127,9 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             _confirmHint = Label(confirmFrame, "EquipForgeConfirmHint", "", 80, 376, 900, 52, 25,
                 EquipUiSkin.Muted, true, TextAlignmentOptions.Center);
             _confirmHint.alignment = TextAlignmentOptions.Center;
-            _cancelConfirm = EquipUiSkin.Button(confirmFrame, "EquipForgeCancelConfirm", "取消", 110, 474, 360, 70,
+            _cancelConfirm = EquipUiSkin.Button(confirmFrame, "EquipForgeCancelConfirm", UiText.Get(UiTextIds.COMMON_CANCEL), 110, 474, 360, 70,
                 _forge.CancelConfirm);
-            _confirmEnhance = EquipUiSkin.Button(confirmFrame, "EquipForgeConfirmEnhance", "确认强化", 590, 474, 360, 70,
+            _confirmEnhance = EquipUiSkin.Button(confirmFrame, "EquipForgeConfirmEnhance", UiText.Get(UiTextIds.UI_GAMEPLAY_0325), 590, 474, 360, 70,
                 () => _forge.ConfirmEnhance(), true);
             _confirmLayer.gameObject.SetActive(false);
             _forge.Changed += OnChanged;
@@ -294,7 +295,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             Clear(_pickerList); _gemButtons.Clear();
             if (picker == null) { _pickerSocket = null; return; }
             if (_pickerSocket != picker.Socket) { _pickerSocket = picker.Socket; _gemPage = 0; }
-            _pickerTitle.text = "选择宝石"; _pickerContext.text = picker.Title; _pickerHint.text = picker.Hint;
+            _pickerTitle.text = UiText.Get(UiTextIds.UI_GAMEPLAY_0326); _pickerContext.text = picker.Title; _pickerHint.text = picker.Hint;
             int pages = Math.Max(1, (picker.Options.Count + GemsPerPage - 1) / GemsPerPage);
             _gemPage = Math.Max(0, Math.Min(pages - 1, _gemPage));
             for (int i = 0; i < GemsPerPage && _gemPage * GemsPerPage + i < picker.Options.Count; i++)
@@ -315,7 +316,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                 _gemButtons.Add(button);
             }
             _pickerPrevious.gameObject.SetActive(pages > 1); _pickerNext.gameObject.SetActive(pages > 1);
-            _pickerPageLabel.text = $"第 {_gemPage + 1} / {pages} 页 · 共 {picker.Options.Count} 种宝石";
+            _pickerPageLabel.text = UiText.Format(UiTextIds.UI_GAMEPLAY_0327,_gemPage + 1,pages,picker.Options.Count);
             _pickerPrevious.interactable = _gemPage > 0; _pickerNext.interactable = _gemPage + 1 < pages;
         }
 

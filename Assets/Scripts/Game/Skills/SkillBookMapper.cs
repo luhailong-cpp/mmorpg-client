@@ -1,5 +1,6 @@
 using System;
 using Ui = MmorpgClient.UI.Ugui.Skills;
+using MmorpgClient.Localization;
 
 namespace MmorpgClient.Game.Skills
 {
@@ -12,7 +13,7 @@ namespace MmorpgClient.Game.Skills
     /// </summary>
     public static class SkillBookMapper
     {
-        public const string CharacterTitle = "角色技能";
+        public static string CharacterTitle => UiText.Get(UiTextIds.GAME_SKILLS_0054);
 
         /// <summary>服务端 target_team(1 敌方 / 2 友方 / 3 自身)→ UI 元数据写法;认不出的给空串(UI 显示"—")。</summary>
         public static string TargetTeamName(uint targetTeam) => targetTeam switch
@@ -82,7 +83,7 @@ namespace MmorpgClient.Game.Skills
                         className = local?.className,
                         name = row.Name,
                         type = row.Passive ? "passive" : "active",
-                        originLabel = row.AbilityKind == 3 ? "追击" : row.AbilityKind == 4 ? "开场" : null,
+                        originLabel = row.AbilityKind == 3 ? UiText.Get(UiTextIds.GAME_SKILLS_0055) : row.AbilityKind == 4 ? UiText.Get(UiTextIds.GAME_SKILLS_0056) : null,
                         category = row.Category,
                         actionTags = row.ActionTags,
                         unlockLevel = row.UnlockLevel,
@@ -166,40 +167,40 @@ namespace MmorpgClient.Game.Skills
         /// </summary>
         public static string DescribeTip(uint tipId) => tipId switch
         {
-            (uint)skill_error.KSkillNotInClass => "该技能不属于当前职业",
-            (uint)skill_error.KSkillRankChanged => "技能等级已变化,请刷新后再试",
-            (uint)skill_error.KSkillUpgradeCountInvalid => "修习次数只能是 1 次或 10 次",
-            (uint)skill_error.KSkillLevelNotEnough => "角色等级不足,暂不能继续修习",
-            (uint)skill_error.KSkillMaxRankReached => "技能已修至最高重",
-            (uint)skill_error.KSkillGoldNotEnough => "银两不足",
-            (uint)skill_error.KSkillUpgradeBusy => "战斗中或角色迁移中不能修习技能",
-            (uint)skill_error.KSkillScrollInvalid => "所选卷宗或目标技能无效",
-            (uint)skill_error.KSkillBookNotFound => "未找到该未学技能书，请刷新书架",
-            (uint)skill_error.KSkillBookNotDismantlable => "稀世绝学书不可拆页，仅常规技能书可拆解返页",
-            (uint)skill_error.KSkillCraftMaterialNotEnough => "制书所需残页、残卷或天工秘墨不足",
-            (uint)skill_error.KSkillCraftRevisionChanged => "书架状态已变化，请刷新后再试",
-            (uint)skill_error.KSkillCraftBookRequired => "请先在「典籍制书」中制成并研习该技能书",
-            (uint)skill_error.KSkillAlreadyBookUnlocked => "该技能已通过技能书永久解锁",
-            (uint)skill_error.KSkillProxyStallRequiresMaster => "铸器或制卷达到宗师后方可开设代打摊位",
-            (uint)skill_error.KSkillProxyFeeInvalid => "代打手工费须在 50 至 100 银两之间",
-            (uint)skill_error.KSkillLoadoutSlotLimitReached => "该战法分类的装配槽位已满",
-            (uint)skill_error.KSkillLoadoutConflict => "所选战法存在互斥冲突，不可同时装配",
-            (uint)skill_error.KSkillLoadoutNotLearned => "请先修习该战法后再进行装配",
-            (uint)skill_error.KSkillLoadoutSchemeInvalid => "无效的战法流派方案",
-            (uint)skill_error.KSkillLoadoutVersionChanged => "战法装配状态已变化，请刷新后再试",
-            (uint)skill_error.KSkillLoadoutNameInvalid => "流派方案名称不合法或包含敏感词",
-            (uint)skill_error.KSkillLoadoutRentPriceChanged => "方案槽位租用价格已变化，请刷新后再试",
-            (uint)skill_error.KSkillLoadoutRentDiamondNotEnough => "灵石不足，无法开通或续期方案槽位",
-            (uint)skill_error.KSkillLoadoutRentStackLimit => "方案槽位剩余租期已达上限，暂不能继续续期",
-            (uint)skill_error.KSkillLoadoutRentSlotsInvalid => "所选方案槽位数量超出可租上限或不可在租期内缩减",
-            (uint)skill_error.KSkillLoadoutAttributeInvalid => "所选四维属性加点超出可用点数或配置不合法",
-            (uint)skill_error.KSkillLoadoutAttributeResetRequired => "本次加点低于已分配值，需确认洗点后方可保存",
-            (uint)attribute_error.KAttributeGoldNotEnough => "银两不足，无法完成洗点重配",
-            (uint)equip_error.KEquipProxyMasterUnavailable => "该名匠代打摊位当前不可用，请刷新列表",
-            (uint)season_error.KSeasonSkillNoUpgrade => "本季全员免费生效，随角色等级自动成长，季末随赛季轮换",
-            (uint)common_error.KInvalidTableId => "技能不存在",
-            (uint)common_error.KServiceUnavailable => "技能服务暂不可用,请稍后再试",
-            (uint)common_error.KEntityIsNull => "角色尚未就绪",
+            (uint)skill_error.KSkillNotInClass => UiText.Get(UiTextIds.GAME_SKILLS_0057),
+            (uint)skill_error.KSkillRankChanged => UiText.Get(UiTextIds.GAME_SKILLS_0058),
+            (uint)skill_error.KSkillUpgradeCountInvalid => UiText.Get(UiTextIds.GAME_SKILLS_0006),
+            (uint)skill_error.KSkillLevelNotEnough => UiText.Get(UiTextIds.GAME_SKILLS_0059),
+            (uint)skill_error.KSkillMaxRankReached => UiText.Get(UiTextIds.GAME_SKILLS_0060),
+            (uint)skill_error.KSkillGoldNotEnough => UiText.Get(UiTextIds.GAME_ATTRIBUTE_0022),
+            (uint)skill_error.KSkillUpgradeBusy => UiText.Get(UiTextIds.GAME_SKILLS_0061),
+            (uint)skill_error.KSkillScrollInvalid => UiText.Get(UiTextIds.GAME_SKILLS_0062),
+            (uint)skill_error.KSkillBookNotFound => UiText.Get(UiTextIds.GAME_SKILLS_0063),
+            (uint)skill_error.KSkillBookNotDismantlable => UiText.Get(UiTextIds.GAME_SKILLS_0064),
+            (uint)skill_error.KSkillCraftMaterialNotEnough => UiText.Get(UiTextIds.GAME_SKILLS_0065),
+            (uint)skill_error.KSkillCraftRevisionChanged => UiText.Get(UiTextIds.GAME_SKILLS_0066),
+            (uint)skill_error.KSkillCraftBookRequired => UiText.Get(UiTextIds.GAME_SKILLS_0067),
+            (uint)skill_error.KSkillAlreadyBookUnlocked => UiText.Get(UiTextIds.GAME_SKILLS_0068),
+            (uint)skill_error.KSkillProxyStallRequiresMaster => UiText.Get(UiTextIds.GAME_SKILLS_0069),
+            (uint)skill_error.KSkillProxyFeeInvalid => UiText.Get(UiTextIds.GAME_SKILLS_0070),
+            (uint)skill_error.KSkillLoadoutSlotLimitReached => UiText.Get(UiTextIds.GAME_SKILLS_0071),
+            (uint)skill_error.KSkillLoadoutConflict => UiText.Get(UiTextIds.GAME_SKILLS_0072),
+            (uint)skill_error.KSkillLoadoutNotLearned => UiText.Get(UiTextIds.GAME_SKILLS_0073),
+            (uint)skill_error.KSkillLoadoutSchemeInvalid => UiText.Get(UiTextIds.GAME_SKILLS_0074),
+            (uint)skill_error.KSkillLoadoutVersionChanged => UiText.Get(UiTextIds.GAME_SKILLS_0075),
+            (uint)skill_error.KSkillLoadoutNameInvalid => UiText.Get(UiTextIds.GAME_SKILLS_0076),
+            (uint)skill_error.KSkillLoadoutRentPriceChanged => UiText.Get(UiTextIds.GAME_SKILLS_0077),
+            (uint)skill_error.KSkillLoadoutRentDiamondNotEnough => UiText.Get(UiTextIds.GAME_SKILLS_0078),
+            (uint)skill_error.KSkillLoadoutRentStackLimit => UiText.Get(UiTextIds.GAME_SKILLS_0079),
+            (uint)skill_error.KSkillLoadoutRentSlotsInvalid => UiText.Get(UiTextIds.GAME_SKILLS_0080),
+            (uint)skill_error.KSkillLoadoutAttributeInvalid => UiText.Get(UiTextIds.GAME_SKILLS_0081),
+            (uint)skill_error.KSkillLoadoutAttributeResetRequired => UiText.Get(UiTextIds.GAME_SKILLS_0082),
+            (uint)attribute_error.KAttributeGoldNotEnough => UiText.Get(UiTextIds.GAME_SKILLS_0083),
+            (uint)equip_error.KEquipProxyMasterUnavailable => UiText.Get(UiTextIds.GAME_PLAYERFEATURES_0121),
+            (uint)season_error.KSeasonSkillNoUpgrade => UiText.Get(UiTextIds.GAME_SKILLS_0084),
+            (uint)common_error.KInvalidTableId => UiText.Get(UiTextIds.GAME_SKILLS_0085),
+            (uint)common_error.KServiceUnavailable => UiText.Get(UiTextIds.GAME_SKILLS_0086),
+            (uint)common_error.KEntityIsNull => UiText.Get(UiTextIds.GAME_SKILLS_0087),
             // 扣银两失败透传的资产段码(冻结 / 余额被并发花掉)客户端没有生成枚举,按全仓口径显示编号,不手抄数字
             _ => $"tip={tipId}",
         };
@@ -213,9 +214,9 @@ namespace MmorpgClient.Game.Skills
         /// <summary>修习结果的一句话:实际修成几重;少于请求次数时带上停止原因。</summary>
         public static string DescribeUpgrade(string skillName, uint upgradedCount, uint stopTipId)
         {
-            string name = string.IsNullOrEmpty(skillName) ? "技能" : $"【{skillName}】";
-            string done = $"{name}修习成功,提升 {upgradedCount} 重";
-            return stopTipId == 0 ? done : $"{done}(已停止:{DescribeTip(stopTipId)})";
+            string name = string.IsNullOrEmpty(skillName) ? UiText.Get(UiTextIds.GAME_SKILLS_0088) : $"【{skillName}】";
+            string done = UiText.Format(UiTextIds.GAME_SKILLS_0089,name,upgradedCount);
+            return stopTipId == 0 ? done : UiText.Format(UiTextIds.GAME_SKILLS_0090,done,DescribeTip(stopTipId));
         }
     }
 }

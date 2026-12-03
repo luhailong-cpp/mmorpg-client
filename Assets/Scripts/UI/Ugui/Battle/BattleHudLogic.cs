@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 using MmorpgClient.Game.Battle;
+using MmorpgClient.Localization;
 
 namespace MmorpgClient.UI.Ugui.Battle
 {
@@ -214,28 +215,28 @@ namespace MmorpgClient.UI.Ugui.Battle
         {
             var list = new List<(string, Rect)>();
             for (int i = 0; i < BattleHudLogic.CommandCount; i++)
-                list.Add(($"命令环[{(BattleCommand)i}]", BattleCommandRing.ButtonRect(i)));
+                list.Add((UiText.Format(UiTextIds.UI_BATTLE_0013,(BattleCommand)i), BattleCommandRing.ButtonRect(i)));
             for (int i = 0; i < BattleCommandRing.AutoKeyCount; i++)
-                list.Add(($"自动三键[{(AutoBattleCommand)i}]", BattleCommandRing.AutoKeyRect(i)));
+                list.Add((UiText.Format(UiTextIds.UI_BATTLE_0014,(AutoBattleCommand)i), BattleCommandRing.AutoKeyRect(i)));
             for (int i = 0; i < BattlePartyCards.MaxCards; i++)
-                list.Add(($"角色卡[{i}]", BattlePartyCards.CardRect(i)));
-            list.Add(("回合框", new Rect(BattleScreen.RoundCounterX, BattleScreen.RoundCounterY, BattleRoundCounter.Width, BattleRoundCounter.Height)));
-            list.Add(("战斗记录键", BattleScreen.LogButtonRect));
-            list.Add(("人物资料", BattleUiRoot.CharacterDetailsRect));
-            list.Add(("宝宝资料", BattleUiRoot.PetDetailsRect));
-            list.Add(("计时环", BattleScreen.TimerRect));
-            list.Add(("退出观战", BattleScreen.StopWatchRect));
-            list.Add(("回放上一回合", BattleScreen.ReplayPrevRect));
-            list.Add(("回放暂停", BattleScreen.ReplayPauseRect));
-            list.Add(("回放下一回合", BattleScreen.ReplayNextRect));
-            list.Add(("回放倍速", BattleScreen.ReplaySpeedRect));
-            list.Add(("回放跳过", BattleScreen.ReplaySkipRect));
-            list.Add(("回放回合输入", BattleScreen.ReplayJumpInputRect));
-            list.Add(("回放跳转", BattleScreen.ReplayJumpRect));
-            list.Add(("确认行动", BattleScreen.ConfirmRect));
-            list.Add(("取消", BattleScreen.CancelRect));
-            list.Add(("重新连接", BattleScreen.ReconnectRect));
-            list.Add(("行动预告条", new Rect((QdaoUguiTheme.DesignWidth - BattleActionOrderBar.FullWidth) * 0.5f,
+                list.Add((UiText.Format(UiTextIds.UI_BATTLE_0015,i), BattlePartyCards.CardRect(i)));
+            list.Add((UiText.Get(UiTextIds.UI_BATTLE_0016), new Rect(BattleScreen.RoundCounterX, BattleScreen.RoundCounterY, BattleRoundCounter.Width, BattleRoundCounter.Height)));
+            list.Add((UiText.Get(UiTextIds.UI_BATTLE_0017), BattleScreen.LogButtonRect));
+            list.Add((UiText.Get(UiTextIds.UI_BATTLE_0018), BattleUiRoot.CharacterDetailsRect));
+            list.Add((UiText.Get(UiTextIds.UI_BATTLE_0019), BattleUiRoot.PetDetailsRect));
+            list.Add((UiText.Get(UiTextIds.UI_BATTLE_0020), BattleScreen.TimerRect));
+            list.Add((UiText.Get(UiTextIds.UI_BATTLE_0021), BattleScreen.StopWatchRect));
+            list.Add((UiText.Get(UiTextIds.UI_BATTLE_0022), BattleScreen.ReplayPrevRect));
+            list.Add((UiText.Get(UiTextIds.UI_BATTLE_0023), BattleScreen.ReplayPauseRect));
+            list.Add((UiText.Get(UiTextIds.UI_BATTLE_0024), BattleScreen.ReplayNextRect));
+            list.Add((UiText.Get(UiTextIds.UI_BATTLE_0025), BattleScreen.ReplaySpeedRect));
+            list.Add((UiText.Get(UiTextIds.UI_BATTLE_0026), BattleScreen.ReplaySkipRect));
+            list.Add((UiText.Get(UiTextIds.UI_BATTLE_0027), BattleScreen.ReplayJumpInputRect));
+            list.Add((UiText.Get(UiTextIds.UI_BATTLE_0028), BattleScreen.ReplayJumpRect));
+            list.Add((UiText.Get(UiTextIds.UI_BATTLE_0029), BattleScreen.ConfirmRect));
+            list.Add((UiText.Get(UiTextIds.COMMON_CANCEL), BattleScreen.CancelRect));
+            list.Add((UiText.Get(UiTextIds.UI_BATTLE_0030), BattleScreen.ReconnectRect));
+            list.Add((UiText.Get(UiTextIds.UI_BATTLE_0031), new Rect((QdaoUguiTheme.DesignWidth - BattleActionOrderBar.FullWidth) * 0.5f,
                 BattleActionOrderBar.Top, BattleActionOrderBar.FullWidth, BattleActionOrderBar.TileHeight)));
             return list;
         }

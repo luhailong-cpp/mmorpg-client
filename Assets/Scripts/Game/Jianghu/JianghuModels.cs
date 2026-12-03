@@ -1,6 +1,7 @@
 using System;
 using System.Globalization;
 using MmorpgClient.Net.Generated;
+using MmorpgClient.Localization;
 
 namespace MmorpgClient.Game.Jianghu
 {
@@ -115,48 +116,48 @@ namespace MmorpgClient.Game.Jianghu
         {
             if (profile == null || !profile.HasActiveDefeatMark) return string.Empty;
             string winner = string.IsNullOrWhiteSpace(profile.DefeatMarkWinnerName)
-                ? "无名道友"
+                ? UiText.Get(UiTextIds.GAME_JIANGHU_0039)
                 : profile.DefeatMarkWinnerName.Trim();
             return profile.DefeatMarkIsGuildName
-                ? $"惜败于【{winner}】"
-                : $"惜败于 {winner}";
+                ? UiText.Format(UiTextIds.GAME_JIANGHU_0040,winner)
+                : UiText.Format(UiTextIds.GAME_JIANGHU_0041,winner);
         }
 
-        public static string FormatClearBadge() => "清风拂尘";
+        public static string FormatClearBadge() => UiText.Get(UiTextIds.GAME_JIANGHU_0042);
 
         public static string FormatWritTier(global::Match.JianghuWritTier tier, ulong silverWritCost = DefaultSilverWritCost)
         {
             ulong cost = silverWritCost > 0 ? silverWritCost : DefaultSilverWritCost;
             return tier == global::Match.JianghuWritTier.GoldItem
-                ? "金帖生死状（道具 ×1）"
-                : $"普通战书（{cost.ToString(CultureInfo.InvariantCulture)} 银两）";
+                ? UiText.Get(UiTextIds.GAME_JIANGHU_0043)
+                : UiText.Format(UiTextIds.GAME_JIANGHU_0044,cost.ToString(CultureInfo.InvariantCulture));
         }
 
         public static string FormatWritShort(global::Match.JianghuWritTier tier)
-            => tier == global::Match.JianghuWritTier.GoldItem ? "金帖" : "普通";
+            => tier == global::Match.JianghuWritTier.GoldItem ? UiText.Get(UiTextIds.GAME_JIANGHU_0045) : UiText.Get(UiTextIds.GAME_JIANGHU_0046);
 
         public static string FormatWritShort(uint rawTier)
-            => rawTier == (uint)global::Match.JianghuWritTier.GoldItem ? "金帖" : "普通";
+            => rawTier == (uint)global::Match.JianghuWritTier.GoldItem ? UiText.Get(UiTextIds.GAME_JIANGHU_0045) : UiText.Get(UiTextIds.GAME_JIANGHU_0046);
 
         public static string FormatInviteState(global::Match.JianghuDuelInviteState state) => state switch
         {
-            global::Match.JianghuDuelInviteState.AwaitingChallengerTeam => "等待发起小队全员确认",
-            global::Match.JianghuDuelInviteState.PendingTarget => "已送达，等待对方应战",
-            global::Match.JianghuDuelInviteState.AwaitingTargetTeam => "对方已应战，等待全员确认",
-            global::Match.JianghuDuelInviteState.Matched => "生死状已立，正在步入擂台",
-            global::Match.JianghuDuelInviteState.Declined => "对方暂未应战",
-            global::Match.JianghuDuelInviteState.Aborted => "本封战书已作废（无消耗）",
-            _ => "状态同步中",
+            global::Match.JianghuDuelInviteState.AwaitingChallengerTeam => UiText.Get(UiTextIds.GAME_JIANGHU_0047),
+            global::Match.JianghuDuelInviteState.PendingTarget => UiText.Get(UiTextIds.GAME_JIANGHU_0048),
+            global::Match.JianghuDuelInviteState.AwaitingTargetTeam => UiText.Get(UiTextIds.GAME_JIANGHU_0049),
+            global::Match.JianghuDuelInviteState.Matched => UiText.Get(UiTextIds.GAME_JIANGHU_0050),
+            global::Match.JianghuDuelInviteState.Declined => UiText.Get(UiTextIds.GAME_JIANGHU_0051),
+            global::Match.JianghuDuelInviteState.Aborted => UiText.Get(UiTextIds.GAME_JIANGHU_0052),
+            _ => UiText.Get(UiTextIds.GAME_JIANGHU_0053),
         };
 
         public static string FormatStatusReason(string reasonCode) => reasonCode switch
         {
-            "matched" => "双方已立状成局，即将进入天墉生死擂。",
-            "declined" => "对方未接受本次江湖战书，本单未扣除银两或道具。",
-            "expired" => "江湖战书已超时作废，未产生任何消耗。",
-            "member_declined" => "有同队道友未确认参战，本封战书已自动作废（零扣费）。",
-            "team_changed" => "队伍成员变动，本封战书已自动作废（零扣费）。",
-            _ => "江湖战书状态已更新。",
+            "matched" => UiText.Get(UiTextIds.GAME_JIANGHU_0054),
+            "declined" => UiText.Get(UiTextIds.GAME_JIANGHU_0055),
+            "expired" => UiText.Get(UiTextIds.GAME_JIANGHU_0056),
+            "member_declined" => UiText.Get(UiTextIds.GAME_JIANGHU_0057),
+            "team_changed" => UiText.Get(UiTextIds.GAME_JIANGHU_0058),
+            _ => UiText.Get(UiTextIds.GAME_JIANGHU_0059),
         };
 
         public static bool IsInviteTerminal(global::Match.JianghuDuelInviteState state)
@@ -210,17 +211,17 @@ namespace MmorpgClient.Game.Jianghu
         public static string FormatStreakBadge(uint winStreak, uint loseStreak)
         {
             if (winStreak >= StreakHighlightThreshold)
-                return $"宿敌连胜 ×{winStreak.ToString(CultureInfo.InvariantCulture)}";
+                return UiText.Format(UiTextIds.GAME_JIANGHU_0060,winStreak.ToString(CultureInfo.InvariantCulture));
             if (loseStreak > 0)
-                return "待雪耻";
+                return UiText.Get(UiTextIds.GAME_JIANGHU_0061);
             return string.Empty;
         }
 
         public static string FormatOutcome(uint outcome) => outcome switch
         {
-            1 => "胜",
-            2 => "负",
-            3 => "平",
+            1 => UiText.Get(UiTextIds.GAME_JIANGHU_0062),
+            2 => UiText.Get(UiTextIds.GAME_JIANGHU_0063),
+            3 => UiText.Get(UiTextIds.GAME_JIANGHU_0064),
             _ => "—",
         };
 
@@ -228,40 +229,40 @@ namespace MmorpgClient.Game.Jianghu
         {
             if (tipId == 0) return string.Empty;
             if (tipId == (uint)global::jianghu_error.KJianghuDuelDisabled)
-                return "天墉生死擂暂未开启。";
+                return UiText.Get(UiTextIds.GAME_JIANGHU_0065);
             if (tipId == (uint)global::jianghu_error.KJianghuBlockedByPeer)
-                return "对方暂不接收你的江湖战书。";
+                return UiText.Get(UiTextIds.GAME_JIANGHU_0066);
             if (tipId == (uint)global::jianghu_error.KJianghuTargetRefusesStrangers)
-                return "对方当前处于闭关免战状态，暂不接陌生人战书。";
+                return UiText.Get(UiTextIds.GAME_JIANGHU_0067);
             if (tipId == (uint)global::jianghu_error.KJianghuSelfRefusesStrangers)
-                return "你当前已开启闭关免战，需先关闭后方可向陌生人下达战书。";
+                return UiText.Get(UiTextIds.GAME_JIANGHU_0068);
             if (tipId == (uint)global::jianghu_error.KJianghuSameTargetCooldown)
-                return "刚向该道友递过战书，请稍候冷却结束后再试。";
+                return UiText.Get(UiTextIds.GAME_JIANGHU_0069);
             if (tipId == (uint)global::jianghu_error.KJianghuDailyInviteLimitReached)
-                return "今日向陌生人递送江湖战书的次数已达上限。";
+                return UiText.Get(UiTextIds.GAME_JIANGHU_0070);
             if (tipId == (uint)global::jianghu_error.KJianghuTeamSizeMismatch)
-                return "双方小队人数需保持一致（支持 1V1 至 5V5 等人数对决）。";
+                return UiText.Get(UiTextIds.GAME_JIANGHU_0071);
             if (tipId == (uint)global::jianghu_error.KJianghuTeamChangedAborted)
-                return "队伍成员发生变动，本封战书已自动作废（零扣费）。";
+                return UiText.Get(UiTextIds.GAME_JIANGHU_0072);
             if (tipId == (uint)global::jianghu_error.KJianghuInsufficientWritOrSilver)
-                return "银两或对应道具不足，可调整方式或前往百宝阁置办。";
+                return UiText.Get(UiTextIds.GAME_JIANGHU_0073);
             if (tipId == (uint)global::jianghu_error.KJianghuInvitePendingOrExpired)
-                return "该封战书已处理或已过期。";
+                return UiText.Get(UiTextIds.GAME_JIANGHU_0074);
             if (tipId == (uint)global::jianghu_error.KJianghuNotInviteParticipant)
-                return "你不在本封生死状的参战名单中。";
+                return UiText.Get(UiTextIds.GAME_JIANGHU_0075);
             if (tipId == (uint)global::jianghu_error.KJianghuNoActiveDefeatMark)
-                return "当前无生效中的败绩印记，无需洗尘。";
+                return UiText.Get(UiTextIds.GAME_JIANGHU_0076);
             if (tipId == (uint)global::jianghu_error.KJianghuGrudgeNotFound)
-                return "该条江湖恩怨记录已不在列表中。";
+                return UiText.Get(UiTextIds.GAME_JIANGHU_0077);
             if (tipId == (uint)global::jianghu_error.KJianghuServiceBusy)
-                return "天墉擂台司当前繁忙，请稍后再试。";
+                return UiText.Get(UiTextIds.GAME_JIANGHU_0078);
             if (tipId == (uint)global::common_error.KRateLimitExceeded)
-                return "操作过于频繁，请稍后再试。";
+                return UiText.Get(UiTextIds.GAME_JIANGHU_0079);
             if (tipId == (uint)global::common_error.KServiceUnavailable)
-                return "服务暂时不可用，请稍后重试。";
+                return UiText.Get(UiTextIds.GAME_JIANGHU_0080);
             if (tipId == (uint)global::common_error.KInvalidParameter)
-                return "请求参数无效，请核对目标与人数后重试。";
-            return $"操作未完成（提示码 {tipId.ToString(CultureInfo.InvariantCulture)}）。";
+                return UiText.Get(UiTextIds.GAME_JIANGHU_0081);
+            return UiText.Format(UiTextIds.GAME_JIANGHU_0082,tipId.ToString(CultureInfo.InvariantCulture));
         }
     }
 }

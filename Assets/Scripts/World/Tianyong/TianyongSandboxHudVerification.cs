@@ -11,6 +11,7 @@ using MmorpgClient.UI.Ugui.Attribute;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+using MmorpgClient.Localization;
 
 namespace MmorpgClient.World.Tianyong
 {
@@ -323,10 +324,10 @@ namespace MmorpgClient.World.Tianyong
             {
                 var cases = new[]
                 {
-                    (Name: "short", Text: "云行客", Enabled: true, Visible: true),
-                    (Name: "long_cjk", Text: "天墉城的远行旅人", Enabled: true, Visible: true),
+                    (Name: "short", Text: UiText.Get(UiTextIds.WORLD_TIANYONG_0027), Enabled: true, Visible: true),
+                    (Name: "long_cjk", Text: UiText.Get(UiTextIds.WORLD_TIANYONG_0028), Enabled: true, Visible: true),
                     (Name: "empty", Text: "", Enabled: true, Visible: false),
-                    (Name: "disabled", Text: "云行客", Enabled: false, Visible: false),
+                    (Name: "disabled", Text: UiText.Get(UiTextIds.WORLD_TIANYONG_0027), Enabled: false, Visible: false),
                     (Name: "restored", Text: originalName, Enabled: originallyEnabled,
                         Visible: originallyEnabled && !string.IsNullOrWhiteSpace(originalName)),
                 };

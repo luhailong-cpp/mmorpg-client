@@ -6,6 +6,7 @@ using MmorpgClient.UI.Ugui.Guild;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+using MmorpgClient.Localization;
 
 namespace MmorpgClient.UI.Ugui.Pet
 {
@@ -17,7 +18,7 @@ namespace MmorpgClient.UI.Ugui.Pet
         private bool _entrySaving;
         private readonly List<EntryRow> _entryRows = new();
         private readonly List<Button> _entryPresetButtons = new();
-        private static readonly string[] EntryPresetNames = { "方案一", "方案二", "方案三" };
+        private static readonly string[] EntryPresetNames = { UiText.Get(UiTextIds.UI_ATTRIBUTE_0007), UiText.Get(UiTextIds.UI_PET_0120), UiText.Get(UiTextIds.UI_PET_0121) };
         private Button _entryTagButton, _entryClearAll;
         private TMP_Text _entryBudget;
         private RectTransform _entryDetailDialog, _entryTagDialog;
@@ -50,7 +51,7 @@ namespace MmorpgClient.UI.Ugui.Pet
             _entryRows.Clear(); _entryPresetButtons.Clear(); _entryBudget = null; _entryTagButton = _entryClearAll = null;
             if (EntryState == null) { BuildUnavailableEntries(x, width); return; }
 
-            Label("EntryPointsTitle", _body, x + 16f, 172f, 130f, 40f, "条目点", 30f, Green, role: QdaoUiTypographyRole.Heading);
+            Label("EntryPointsTitle", _body, x + 16f, 172f, 130f, 40f, UiText.Get(UiTextIds.UI_PET_0050), 30f, Green, role: QdaoUiTypographyRole.Heading);
             GuildUiArt.Line(_body, "EntryHeadingRule", x + 144f, 192f, 112f);
             _entryBudget = Label("EntryPointsBudget", _body, x + 260f, 176f, width - 264f, 34f, "", 21f, RichInk, TextAlignmentOptions.MidlineRight);
 
@@ -74,7 +75,7 @@ namespace MmorpgClient.UI.Ugui.Pet
                 uint usedPts = summary?.UsedPoints ?? (slot == activeSlot && EntryState.TotalPoints > EntryState.RemainingPoints
                     ? EntryState.TotalPoints - EntryState.RemainingPoints : 0u);
                 bool isActive = slot == activeSlot;
-                string label = $"{EntryPresetNames[slot - 1]} · {tagText} · {usedPts}点";
+                string label = UiText.Format(UiTextIds.UI_PET_0122,EntryPresetNames[slot - 1],tagText,usedPts);
                 float segX = (slot - 1) * presetW;
                 var plate = Rect("EntryPreset" + slot + "Plate", strip, segX, 1.5f, presetW, barH - 3f);
                 var bg = plate.gameObject.AddComponent<Image>();
@@ -101,20 +102,20 @@ namespace MmorpgClient.UI.Ugui.Pet
                 _entryPresetButtons.Add(btn);
             }
             _entryTagButton = ActionButton("EntryPresetTag", _body, x + width - tagW, barY, tagW, barH,
-                pendingSwitch ? "重试确认方案" : $"用途 {PetClient.DescribePresetTag(activeTag)} ▼", false,
+                pendingSwitch ? UiText.Get(UiTextIds.UI_PET_0123) : UiText.Format(UiTextIds.UI_PET_0124,PetClient.DescribePresetTag(activeTag)), false,
                 pendingSwitch ? RetryEntryPreset : ShowEntryPresetTags, "stat_field", 19f, autoSize: true);
 
             // 轻下划线分类筛选条（取代第二排粗金框按钮，留足宣纸留白）
-            string[] categories = { "全部", "输出", "障碍", "辅助" };
+            string[] categories = { UiText.Get(UiTextIds.UI_BATTLE_0091), UiText.Get(UiTextIds.GAME_BATTLE_0166), UiText.Get(UiTextIds.UI_BATTLE_0176), UiText.Get(UiTextIds.GAME_BATTLE_0167) };
             BuildInlineFilterBar("EntryFilter", x, 264f, width, categories, _entryCategory, idx => { _entryCategory = idx; Render(); });
 
             // 拓宽右侧效果列，完整容纳服务器「+0百分点」且与「详情」留足呼吸间距
             float rowW = width, current = rowW * .39f, adjust = rowW * .60f;
             Art("EntryTableHeader", _body, x, 306f, rowW, 38f, "guild_table_header");
-            Label("EntryDirectionHeader", _body, x + 64f, 306f, 240f, 38f, "分配方向", 20f, Muted);
-            Label("EntryCurrentHeader", _body, x + current - 80f, 306f, 160f, 38f, "已保存投入", 20f, Muted, TextAlignmentOptions.Center);
-            Label("EntryDraftHeader", _body, x + adjust - 80f, 306f, 160f, 38f, "调整后", 20f, Muted, TextAlignmentOptions.Center);
-            Label("EntryBenefitHeader", _body, x + rowW - 246f, 306f, 236f, 38f, "效果 / 详情", 20f, Muted, TextAlignmentOptions.Center);
+            Label("EntryDirectionHeader", _body, x + 64f, 306f, 240f, 38f, UiText.Get(UiTextIds.UI_PET_0104), 20f, Muted);
+            Label("EntryCurrentHeader", _body, x + current - 80f, 306f, 160f, 38f, UiText.Get(UiTextIds.UI_PET_0125), 20f, Muted, TextAlignmentOptions.Center);
+            Label("EntryDraftHeader", _body, x + adjust - 80f, 306f, 160f, 38f, UiText.Get(UiTextIds.UI_PET_0086), 20f, Muted, TextAlignmentOptions.Center);
+            Label("EntryBenefitHeader", _body, x + rowW - 246f, 306f, 236f, 38f, UiText.Get(UiTextIds.UI_PET_0126), 20f, Muted, TextAlignmentOptions.Center);
 
             const float rowHeight = 52f, rowStride = 53f, viewportHeight = 320f;
             Scroll("PetEntries", _body, x, 346f, rowW, viewportHeight, out var content);
@@ -125,7 +126,7 @@ namespace MmorpgClient.UI.Ugui.Pet
                 var e = entries[i];
                 var row = Art("EntryRow" + e.Id, content, 0f, i * rowStride, rowW, rowHeight, "mail_row_normal").rectTransform;
                 CreateCircularEntryIcon(row, "EntryIcon" + e.Id, 12f, 5f, 42f, "row_" + e.Icon);
-                Label("EntryName" + e.Id, row, 64f, 8f, current - 120f, 36f, e.Cap == 0 ? e.Name + " · 未开放" : e.Name, 22f, RichInk);
+                Label("EntryName" + e.Id, row, 64f, 8f, current - 120f, 36f, e.Cap == 0 ? e.Name + UiText.Get(UiTextIds.UI_PET_0127) : e.Name, 22f, RichInk);
                 Label("EntryCurrent" + e.Id, row, current - 44f, 8f, 88f, 36f, e.Allocated.ToString(), 21f, Ink, TextAlignmentOptions.Center);
                 var state = new EntryRow { Data = e };
                 state.Minus = ActionButton("EntryMinus" + e.Id, row, adjust - 94f, 6f, 40f, 40f, "", false, () => ChangeEntry(e.Id, -1), "step-minus-normal");
@@ -133,18 +134,18 @@ namespace MmorpgClient.UI.Ugui.Pet
                 state.Value = Label("EntryValue" + e.Id, row, adjust - 46f, 8f, 74f, 36f, "", 21f, RichInk, TextAlignmentOptions.Center);
                 state.Plus = ActionButton("EntryPlus" + e.Id, row, adjust + 36f, 6f, 40f, 40f, "", false, () => ChangeEntry(e.Id, 1), "step-plus-normal");
                 state.Benefit = Label("EntryBenefit" + e.Id, row, rowW - 246f, 8f, 144f, 36f, "", 20f, Green, TextAlignmentOptions.MidlineRight, autoSize: true, minSize: 16f);
-                ActionButton("EntryDetail" + e.Id, row, rowW - 88f, 9f, 78f, 34f, "详情", false,
+                ActionButton("EntryDetail" + e.Id, row, rowW - 88f, 9f, 78f, 34f, UiText.Get(UiTextIds.UI_BATTLE_0138), false,
                     () => ShowEntryDetail(e), "stat_field", 18f, autoSize: false);
                 GuildUiArt.Line(row, "EntryRowRule" + e.Id, 4f, rowHeight - 1f, rowW - 8f);
                 _entryRows.Add(state);
             }
 
-            Label("EntryHelp", _body, x + 4f, 714f, 260f, 34f, "各方向共用条目点。", 18f, Muted);
-            _entryClearAll = ActionButton("EntryClearAll", _body, x + width - 678f, FooterSecondaryY, 180f, FooterSecondaryHeight, "一键清零", false, ClearAllEntries, null, 23f);
+            Label("EntryHelp", _body, x + 4f, 714f, 260f, 34f, UiText.Get(UiTextIds.UI_PET_0128), 18f, Muted);
+            _entryClearAll = ActionButton("EntryClearAll", _body, x + width - 678f, FooterSecondaryY, 180f, FooterSecondaryHeight, UiText.Get(UiTextIds.UI_PET_0129), false, ClearAllEntries, null, 23f);
             _save = ActionButton("EntrySave", _body, x + width - 484f, FooterPrimaryY, 252f, FooterPrimaryHeight,
-                _client?.HasPendingEntries(_selectedPetId) == true ? "重试保存" : "保存分配", true, SaveEntryDraft, null, 26f);
-            _discard = ActionButton("EntryRestore", _body, x + width - 218f, FooterSecondaryY, 218f, FooterSecondaryHeight, "恢复当前分配", false,
-                () => { if (!CanWrite || _client.HasPendingEntries(_selectedPetId)) return; ClearEntryDraft(); _message = "已恢复服务器当前条目分配。"; _client.RequestEntries(_selectedPetId); Render(); }, null, 23f);
+                _client?.HasPendingEntries(_selectedPetId) == true ? UiText.Get(UiTextIds.UI_PET_0130) : UiText.Get(UiTextIds.UI_PET_0113), true, SaveEntryDraft, null, 26f);
+            _discard = ActionButton("EntryRestore", _body, x + width - 218f, FooterSecondaryY, 218f, FooterSecondaryHeight, UiText.Get(UiTextIds.UI_PET_0091), false,
+                () => { if (!CanWrite || _client.HasPendingEntries(_selectedPetId)) return; ClearEntryDraft(); _message = UiText.Get(UiTextIds.UI_PET_0131); _client.RequestEntries(_selectedPetId); Render(); }, null, 23f);
             RefreshEntryFields();
         }
 
@@ -179,7 +180,7 @@ namespace MmorpgClient.UI.Ugui.Pet
             var panel = Art("EntryPresetTagsFrame", _entryTagDialog, Mathf.Round((_width - boxWidth) * 0.5f), 392f, boxWidth, 295f, "guild_announcement", true).rectTransform;
             uint slot = ActiveEntryPresetSlot;
             uint activeTag = FindPresetSummary(slot)?.Tag ?? 0;
-            Label("EntryPresetTagsTitle", panel, 40f, 26f, boxWidth - 80f, 52f, $"{EntryPresetNames[slot - 1]}用途", 32f, Green, TextAlignmentOptions.Center);
+            Label("EntryPresetTagsTitle", panel, 40f, 26f, boxWidth - 80f, 52f, UiText.Format(UiTextIds.UI_PET_0132,EntryPresetNames[slot - 1]), 32f, Green, TextAlignmentOptions.Center);
             GuildUiArt.Line(panel, "EntryPresetTagsRule", 50f, 86f, boxWidth - 100f);
             for (uint tag = 0; tag < 4; ++tag)
             {
@@ -199,7 +200,7 @@ namespace MmorpgClient.UI.Ugui.Pet
                     button.colors = colors;
                 }
             }
-            ActionButton("EntryPresetTagsClose", panel, 230f, 202f, 190f, 54f, "返回", false,
+            ActionButton("EntryPresetTagsClose", panel, 230f, 202f, 190f, 54f, UiText.Get(UiTextIds.UI_GAMEPLAY_0140), false,
                 () => _entryTagDialog.gameObject.SetActive(false), null, 24f);
         }
 
@@ -216,8 +217,8 @@ namespace MmorpgClient.UI.Ugui.Pet
             ulong pet = _selectedPetId;
             bool isRetry = client.HasPendingPresetSwitch(pet);
             _entrySaving = true;
-            _message = isRetry ? "正在确认上次方案操作…" : tag == PetClient.KeepPresetTag
-                ? $"正在切换至{EntryPresetNames[slotId - 1]}…" : "正在更新方案用途标签…";
+            _message = isRetry ? UiText.Get(UiTextIds.UI_PET_0133) : tag == PetClient.KeepPresetTag
+                ? UiText.Format(UiTextIds.UI_PET_0134,EntryPresetNames[slotId - 1]) : UiText.Get(UiTextIds.UI_PET_0135);
             RefreshFields();
             client.SwitchEntryPreset(pet, slotId, tag, EntryState.StateVersion, EntryState.ConfigVersion,
                 (success, _, error) =>
@@ -227,11 +228,11 @@ namespace MmorpgClient.UI.Ugui.Pet
                     if (success)
                     {
                         ClearEntryDraft();
-                        _message = isRetry ? "上次方案操作已确认。" : tag == PetClient.KeepPresetTag
-                            ? $"已切换至{EntryPresetNames[slotId - 1]}。"
-                            : $"{EntryPresetNames[slotId - 1]}用途已更新为「{PetClient.DescribePresetTag(tag)}」。";
+                        _message = isRetry ? UiText.Get(UiTextIds.UI_PET_0136) : tag == PetClient.KeepPresetTag
+                            ? UiText.Format(UiTextIds.UI_PET_0137,EntryPresetNames[slotId - 1])
+                            : UiText.Format(UiTextIds.UI_PET_0138,EntryPresetNames[slotId - 1],PetClient.DescribePresetTag(tag));
                     }
-                    else _message = error ?? "切换方案未成功，请重试。";
+                    else _message = error ?? UiText.Get(UiTextIds.UI_PET_0139);
                     Render();
                 });
         }
@@ -250,7 +251,7 @@ namespace MmorpgClient.UI.Ugui.Pet
             ulong pet = _selectedPetId;
             var baseline = EntryState;
             _entrySaving = true;
-            _message = "正在清零当前方案条目点…";
+            _message = UiText.Get(UiTextIds.UI_PET_0140);
             RefreshFields();
             client.SaveEntries(pet, baseline.StateVersion, baseline.ConfigVersion, new Dictionary<uint, uint>(),
                 (success, authority, error) =>
@@ -261,10 +262,10 @@ namespace MmorpgClient.UI.Ugui.Pet
                     {
                         ClearEntryDraft();
                         _message = authority?.UnknownUsedPoints > 0
-                            ? "可调整的条目点已清零，旧规则的条目点由服务器保留。"
-                            : "已免费清零当前方案条目点。";
+                            ? UiText.Get(UiTextIds.UI_PET_0141)
+                            : UiText.Get(UiTextIds.UI_PET_0142);
                     }
-                    else _message = error ?? "清零未成功，请重试。";
+                    else _message = error ?? UiText.Get(UiTextIds.UI_PET_0143);
                     Render();
                 });
         }
@@ -278,9 +279,9 @@ namespace MmorpgClient.UI.Ugui.Pet
             dim.raycastTarget = true;
             var panel = Art("PetEntryDetailFrame", _entryDetailDialog, Mathf.Round((_width - 900f) * 0.5f), 265f, 900f, 550f, "guild_announcement", true).rectTransform;
             Label("PetEntryDetailTitle", panel, 60f, 36f, 780f, 56f, entry.Name, 34f, Green, TextAlignmentOptions.Center);
-            string unit = entry.Channel == 5 || entry.Channel == 6 || entry.Channel >= 8 ? "个百分点" : "%";
+            string unit = entry.Channel == 5 || entry.Channel == 6 || entry.Channel >= 8 ? UiText.Get(UiTextIds.UI_GAMEPLAY_0538) : "%";
             Label("PetEntryDetailParameters", panel, 65f, 106f, 770f, 48f,
-                $"单项上限 {entry.Cap} 点    每点 +{entry.PerPointBps / 100f:0.##}{unit}    已保存 {entry.Allocated} 点",
+                UiText.Format(UiTextIds.UI_PET_0144,entry.Cap,entry.PerPointBps / 100f,unit,entry.Allocated),
                 24f, Green, TextAlignmentOptions.Center);
             Scroll("PetEntryDetailBody", panel, 70f, 174f, 760f, 244f, out var body);
             var description = Label("PetEntryDetailDescription", body, 0f, 0f, 760f, 244f, entry.Desc, 25f, Ink,
@@ -289,7 +290,7 @@ namespace MmorpgClient.UI.Ugui.Pet
             float height = Mathf.Max(244f, description.GetPreferredValues(entry.Desc ?? "", 760f, float.PositiveInfinity).y + 16f);
             description.rectTransform.sizeDelta = new Vector2(760f, height);
             body.sizeDelta = new Vector2(760f, height);
-            ActionButton("PetEntryDetailClose", panel, 335f, 448f, 230f, 58f, "关闭", true,
+            ActionButton("PetEntryDetailClose", panel, 335f, 448f, 230f, 58f, UiText.Get(UiTextIds.COMMON_CLOSE), true,
                 () => _entryDetailDialog.gameObject.SetActive(false), null, 25f);
         }
 
@@ -302,14 +303,14 @@ namespace MmorpgClient.UI.Ugui.Pet
             if (delta < 0 && current == 0) return;
             if (_entryBaseline == null) { _entryBaseline = EntryState.Clone(); foreach (var row in _entryBaseline.Entries) _entryTarget[row.Id] = row.Allocated; }
             _entryTarget[id] = delta > 0 ? current + 1 : current - 1; _entryPreview = null;
-            if (!HasEntryDraft) { ClearEntryDraft(); _message = "已恢复当前分配。"; RefreshFields(); return; }
+            if (!HasEntryDraft) { ClearEntryDraft(); _message = UiText.Get(UiTextIds.UI_PET_0145); RefreshFields(); return; }
             int revision = ++_entryPreviewVersion; ulong pet = _selectedPetId;
-            _message = "正在获取服务器收益预览…"; RefreshFields();
+            _message = UiText.Get(UiTextIds.UI_PET_0146); RefreshFields();
             _client.PreviewEntries(pet, _entryBaseline.StateVersion, _entryBaseline.ConfigVersion, new Dictionary<uint, uint>(_entryTarget),
                 (preview, error) =>
                 {
                     if (_disposed || revision != _entryPreviewVersion || pet != _selectedPetId) return;
-                    _entryPreview = preview; _message = error ?? "预览已同步；确认保存后生效。"; RefreshFields();
+                    _entryPreview = preview; _message = error ?? UiText.Get(UiTextIds.UI_PET_0147); RefreshFields();
                 });
         }
 
@@ -319,14 +320,14 @@ namespace MmorpgClient.UI.Ugui.Pet
             bool retry = _client.HasPendingEntries(_selectedPetId);
             if (!retry && (!HasEntryDraft || EntryConflict || _entryPreview == null)) return;
             var baseline = _entryBaseline ?? EntryState; ulong pet = _selectedPetId;
-            _entrySaving = true; _message = "正在保存条目分配…"; RefreshFields();
+            _entrySaving = true; _message = UiText.Get(UiTextIds.UI_PET_0148); RefreshFields();
             _client.SaveEntries(pet, baseline.StateVersion, baseline.ConfigVersion, new Dictionary<uint, uint>(_entryTarget),
                 (success, authority, error) =>
                 {
                     if (_disposed || pet != _selectedPetId) return;
                     _entrySaving = false;
-                    if (success) { ClearEntryDraft(); _message = "条目分配已保存。"; }
-                    else _message = error ?? "保存未成功，草稿已保留。";
+                    if (success) { ClearEntryDraft(); _message = UiText.Get(UiTextIds.UI_PET_0149); }
+                    else _message = error ?? UiText.Get(UiTextIds.UI_PET_0150);
                     Render();
                 });
         }
@@ -336,7 +337,7 @@ namespace MmorpgClient.UI.Ugui.Pet
             if (_page != PetCultivationPage.EntryPoints || EntryState == null) return;
             ulong used = EntryUsed;
             if (_entryBudget != null)
-                _entryBudget.text = $"总点数 {EntryState.TotalPoints}     已用 {used}     剩余 {(used <= EntryState.TotalPoints ? EntryState.TotalPoints - used : 0)}";
+                _entryBudget.text = UiText.Format(UiTextIds.UI_PET_0151,EntryState.TotalPoints,used,(used <= EntryState.TotalPoints ? EntryState.TotalPoints - used : 0));
             foreach (var row in _entryRows)
             {
                 uint value = EntryTarget(row.Data.Id);
@@ -344,8 +345,8 @@ namespace MmorpgClient.UI.Ugui.Pet
                 row.Minus.interactable = EntryEditable && value > 0;
                 row.Plus.interactable = EntryEditable && value < row.Data.Cap && used < EntryState.TotalPoints;
                 var preview = (_entryPreview ?? (!HasEntryDraft ? EntryState : null))?.Entries.FirstOrDefault(e => e.Id == row.Data.Id);
-                row.Benefit.text = row.Data.Cap == 0 ? "未开放" : preview == null ? "预览 —" :
-                    $"+{preview.EffectiveBps / 100f:0.##}{(row.Data.Channel == 5 || row.Data.Channel == 6 || row.Data.Channel >= 8 ? "百分点" : "%")}";
+                row.Benefit.text = row.Data.Cap == 0 ? UiText.Get(UiTextIds.UI_GUILD_0378) : preview == null ? UiText.Get(UiTextIds.UI_PET_0152) :
+                    $"+{preview.EffectiveBps / 100f:0.##}{(row.Data.Channel == 5 || row.Data.Channel == 6 || row.Data.Channel >= 8 ? UiText.Get(UiTextIds.UI_PET_0153) : "%")}";
             }
             bool pendingSwitch = _client?.HasPendingPresetSwitch(_selectedPetId) == true;
             for (int i = 0; i < _entryPresetButtons.Count; i++)
@@ -359,8 +360,8 @@ namespace MmorpgClient.UI.Ugui.Pet
                 SyncSaveButtonStyle(_save, saveReady);
             }
             if (_discard != null) _discard.interactable = CanWrite && !_entrySaving && !_client.HasPendingEntries(_selectedPetId) && (HasEntryDraft || EntryConflict);
-            if (pendingSwitch && CanChangeEntryPreset && _status != null) _status.text = "上次条目方案操作尚未确认，可点击「重试确认方案」。";
-            else if (EntryConflict && !BattleLocked && _status != null) _status.text = "条目状态或规则已变化，草稿未覆盖服务器；请恢复当前分配后重新调整。";
+            if (pendingSwitch && CanChangeEntryPreset && _status != null) _status.text = UiText.Get(UiTextIds.UI_PET_0154);
+            else if (EntryConflict && !BattleLocked && _status != null) _status.text = UiText.Get(UiTextIds.UI_PET_0155);
         }
     }
 }

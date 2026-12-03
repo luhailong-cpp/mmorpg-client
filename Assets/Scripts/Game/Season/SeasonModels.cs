@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Globalization;
 using MmorpgClient.Net.Generated;
 using MmorpgClient.Table;
+using MmorpgClient.Localization;
 
 namespace MmorpgClient.Game.Season
 {
@@ -137,24 +138,24 @@ namespace MmorpgClient.Game.Season
         /// <summary>将服务端 season_error 与通用错误码转换为中文提示。</summary>
         public static string DescribeTip(uint tipId) => tipId switch
         {
-            (uint)season_error.KSeasonNotOpen => "当前暂无进行中的赛季。",
-            (uint)season_error.KSeasonMismatch => "赛季已切换，请刷新页面后重试。",
-            (uint)season_error.KSeasonSealInvalid => "所选赛季印无效或不属于本季。",
-            (uint)season_error.KSeasonSealAlreadyEquipped => "已装备该赛季印。",
-            (uint)season_error.KSeasonSealAlreadyMax => "本季赛季印进度已满，无需继续追赶。",
-            (uint)season_error.KSeasonCatchupDisabled => "当前未开放赛季印追赶。",
-            (uint)season_error.KSeasonCatchupPriceChanged => "赛季印追赶定价已刷新，请确认最新报价后重试。",
-            (uint)season_error.KSeasonCatchupCurrencyNotEnough => "所需货币不足，无法追赶赛季印进度。",
-            (uint)season_error.KSeasonFrozen => "当前角色状态暂不可操作赛季印，请稍后再试。",
-            (uint)season_error.KSeasonInBattle => "战斗中不可切换或追赶赛季印，请在结算后重试。",
-            (uint)season_error.KSeasonSkillNoUpgrade => "赛季技能随赛季自动生效，无需单独升级。",
-            (uint)season_error.KSeasonUnavailable => "赛季服务暂不可用，请稍后再试。",
-            (uint)season_error.KSeasonHonorAlreadyUnlocked => "该赛季永久徽章已解锁，无需再设为追忆目标。",
-            (uint)season_error.KSeasonHonorTargetInvalid => "所选往季徽章追忆目标无效，请重新选择。",
-            (uint)common_error.KRateLimitExceeded => "操作太快了，请稍候再试。",
-            (uint)common_error.KServiceUnavailable => "服务暂时不可用，请稍后再试。",
-            (uint)common_error.KInvalidParameter => "请求参数无效，请刷新页面后再试。",
-            _ => $"赛季操作失败（{tipId}）。",
+            (uint)season_error.KSeasonNotOpen => UiText.Get(UiTextIds.GAME_SEASON_0044),
+            (uint)season_error.KSeasonMismatch => UiText.Get(UiTextIds.GAME_SEASON_0045),
+            (uint)season_error.KSeasonSealInvalid => UiText.Get(UiTextIds.GAME_SEASON_0046),
+            (uint)season_error.KSeasonSealAlreadyEquipped => UiText.Get(UiTextIds.GAME_SEASON_0047),
+            (uint)season_error.KSeasonSealAlreadyMax => UiText.Get(UiTextIds.GAME_SEASON_0048),
+            (uint)season_error.KSeasonCatchupDisabled => UiText.Get(UiTextIds.GAME_SEASON_0049),
+            (uint)season_error.KSeasonCatchupPriceChanged => UiText.Get(UiTextIds.GAME_SEASON_0050),
+            (uint)season_error.KSeasonCatchupCurrencyNotEnough => UiText.Get(UiTextIds.GAME_SEASON_0051),
+            (uint)season_error.KSeasonFrozen => UiText.Get(UiTextIds.GAME_SEASON_0052),
+            (uint)season_error.KSeasonInBattle => UiText.Get(UiTextIds.GAME_SEASON_0053),
+            (uint)season_error.KSeasonSkillNoUpgrade => UiText.Get(UiTextIds.GAME_SEASON_0054),
+            (uint)season_error.KSeasonUnavailable => UiText.Get(UiTextIds.GAME_SEASON_0055),
+            (uint)season_error.KSeasonHonorAlreadyUnlocked => UiText.Get(UiTextIds.GAME_SEASON_0056),
+            (uint)season_error.KSeasonHonorTargetInvalid => UiText.Get(UiTextIds.GAME_SEASON_0057),
+            (uint)common_error.KRateLimitExceeded => UiText.Get(UiTextIds.GAME_AFKPASS_0028),
+            (uint)common_error.KServiceUnavailable => UiText.Get(UiTextIds.GAME_AFKPASS_0029),
+            (uint)common_error.KInvalidParameter => UiText.Get(UiTextIds.GAME_APPEARANCE_0111),
+            _ => UiText.Format(UiTextIds.GAME_SEASON_0058,tipId),
         };
 
         /// <summary>万分比转展示百分比（600 -> "6%"，450 -> "4.5%"）。</summary>
@@ -190,24 +191,24 @@ namespace MmorpgClient.Game.Season
         /// <summary>按服务端墙钟格式化赛季剩余时间；endsAtMs == 0 表示首测常开。</summary>
         public static string FormatSeasonTimeLabel(ulong endsAtMs, ulong serverNowMs)
         {
-            if (endsAtMs == 0UL) return "首测常开";
-            if (endsAtMs <= serverNowMs) return "本季已结束";
+            if (endsAtMs == 0UL) return UiText.Get(UiTextIds.GAME_SEASON_0059);
+            if (endsAtMs <= serverNowMs) return UiText.Get(UiTextIds.GAME_SEASON_0060);
             ulong remainingSec = (endsAtMs - serverNowMs) / 1000UL;
             ulong days = remainingSec / 86400UL;
             ulong hours = (remainingSec % 86400UL) / 3600UL;
             ulong minutes = (remainingSec % 3600UL) / 60UL;
-            if (days > 0UL) return hours > 0UL ? $"剩余 {days}天{hours}时" : $"剩余 {days}天";
-            if (hours > 0UL) return $"剩余 {hours}小时";
-            return $"剩余 {Math.Max(1UL, minutes)}分";
+            if (days > 0UL) return hours > 0UL ? UiText.Format(UiTextIds.GAME_SEASON_0061,days,hours) : UiText.Format(UiTextIds.GAME_SEASON_0062,days);
+            if (hours > 0UL) return UiText.Format(UiTextIds.GAME_SEASON_0063,hours);
+            return UiText.Format(UiTextIds.GAME_SEASON_0064,Math.Max(1UL, minutes));
         }
 
         public static string DescribeProgressBreakdown(global::SeasonStateSnapshot state)
-            => state == null ? string.Empty : $"战斗 {state.BattlePoints} 点 + 追赶 {state.CatchupPoints} 点";
+            => state == null ? string.Empty : UiText.Format(UiTextIds.GAME_SEASON_0065,state.BattlePoints,state.CatchupPoints);
 
         public static string DescribeSourceRuleLine(global::SeasonStateSnapshot state)
             => state == null
                 ? string.Empty
-                : $"正规排位胜+{state.PvpWinPoints}/完赛+{state.PvpOtherPoints} · 首领试炼胜+{state.PveWinPoints} · 无每日上限";
+                : UiText.Format(UiTextIds.GAME_SEASON_0066,state.PvpWinPoints,state.PvpOtherPoints,state.PveWinPoints);
 
         /// <summary>将表内 icon_key 规范化为 Unity Resources 相对路径，阻断越界路径。</summary>
         public static string NormalizeIconResource(string iconKey, string fallbackPrefix, uint id)
@@ -276,12 +277,12 @@ namespace MmorpgClient.Game.Season
         /// <summary>按服务端无限期号快照格式化赛季横幅标题（单季常开 / 无限循环期号轮次）。</summary>
         public static string FormatSeasonTermBanner(global::SeasonStateSnapshot state)
         {
-            if (state == null || string.IsNullOrWhiteSpace(state.SeasonName)) return "单槽赛季印";
+            if (state == null || string.IsNullOrWhiteSpace(state.SeasonName)) return UiText.Get(UiTextIds.GAME_SEASON_0067);
             if (state.CyclePoolSize > 0u && state.SeasonTerm > 0u)
-                return $"第 {Math.Max(1u, state.CycleIndex)} 轮 · 第 {state.SeasonTerm} 届 · {state.SeasonName}";
+                return UiText.Format(UiTextIds.GAME_SEASON_0068,Math.Max(1u, state.CycleIndex),state.SeasonTerm,state.SeasonName);
             if (state.SeasonTerm > 1u)
-                return $"第 {state.SeasonTerm} 届 · {state.SeasonName}";
-            return $"{state.SeasonName} · 单槽赛季印";
+                return UiText.Format(UiTextIds.GAME_SEASON_0069,state.SeasonTerm,state.SeasonName);
+            return UiText.Format(UiTextIds.GAME_SEASON_0070,state.SeasonName);
         }
 
         /// <summary>格式化战斗内赛季印触发飘字/战报短句（现查 SeasonSealTable，缺表优雅降级）。</summary>
@@ -291,23 +292,23 @@ namespace MmorpgClient.Game.Season
             string sealName = sealNameLookup != null
                 ? sealNameLookup(seasonSealId)
                 : SeasonSealTableManager.Instance?.FindById(seasonSealId)?.Name;
-            if (string.IsNullOrWhiteSpace(sealName)) sealName = "赛季印";
+            if (string.IsNullOrWhiteSpace(sealName)) sealName = UiText.Get(UiTextIds.GAME_CORELOOP_0251);
             return effectId switch
             {
-                1u or 2u => value > 0 ? $"{sealName} · 破盾 -{value}" : $"{sealName} · 破盾触发",
-                4u => value > 0 ? $"{sealName} · 急救增疗 +{value}" : $"{sealName} · 急救增疗",
-                5u => value > 0 ? $"{sealName} · 首盾增容 +{value}" : $"{sealName} · 首盾增容",
-                6u => value > 0 ? $"{sealName} · 减伤 -{value}" : $"{sealName} · 护阵减伤",
-                7u => value > 0 ? $"{sealName} · 回蓝 +{value}" : $"{sealName} · 聚息回蓝",
-                101u => value > 0 ? $"技印共鸣 · {sealName}碎盾返蓝 +{value}" : $"技印共鸣 · {sealName}碎盾返蓝",
-                102u => value > 0 ? $"技印共鸣 · {sealName}破甲 +{value}回合" : $"技印共鸣 · {sealName}破甲延长",
-                103u => value > 0 ? $"技印共鸣 · {sealName}护盾 +{value}" : $"技印共鸣 · {sealName}灵障增盾",
-                104u => value > 0 ? $"技印共鸣 · {sealName}省蓝 -{value}" : $"技印共鸣 · {sealName}蓄势省蓝",
-                105u => value > 0 ? $"技印共鸣 · {sealName}急救返蓝 +{value}" : $"技印共鸣 · {sealName}急救返蓝",
-                106u => value > 0 ? $"技印共鸣 · {sealName}首盾回蓝 +{value}" : $"技印共鸣 · {sealName}首盾回蓝",
-                107u => value > 0 ? $"技印共鸣 · {sealName}增疗 +{value}" : $"技印共鸣 · {sealName}守印增疗",
-                108u => value > 0 ? $"技印共鸣 · {sealName}增盾 +{value}" : $"技印共鸣 · {sealName}防御增盾",
-                _ => value > 0 ? $"{sealName}触发 ({value})" : $"{sealName}触发",
+                1u or 2u => value > 0 ? UiText.Format(UiTextIds.GAME_SEASON_0071,sealName,value) : UiText.Format(UiTextIds.GAME_SEASON_0072,sealName),
+                4u => value > 0 ? UiText.Format(UiTextIds.GAME_SEASON_0073,sealName,value) : UiText.Format(UiTextIds.GAME_SEASON_0074,sealName),
+                5u => value > 0 ? UiText.Format(UiTextIds.GAME_SEASON_0075,sealName,value) : UiText.Format(UiTextIds.GAME_SEASON_0076,sealName),
+                6u => value > 0 ? UiText.Format(UiTextIds.GAME_SEASON_0077,sealName,value) : UiText.Format(UiTextIds.GAME_SEASON_0078,sealName),
+                7u => value > 0 ? UiText.Format(UiTextIds.GAME_SEASON_0079,sealName,value) : UiText.Format(UiTextIds.GAME_SEASON_0080,sealName),
+                101u => value > 0 ? UiText.Format(UiTextIds.GAME_SEASON_0081,sealName,value) : UiText.Format(UiTextIds.GAME_SEASON_0082,sealName),
+                102u => value > 0 ? UiText.Format(UiTextIds.GAME_SEASON_0083,sealName,value) : UiText.Format(UiTextIds.GAME_SEASON_0084,sealName),
+                103u => value > 0 ? UiText.Format(UiTextIds.GAME_SEASON_0085,sealName,value) : UiText.Format(UiTextIds.GAME_SEASON_0086,sealName),
+                104u => value > 0 ? UiText.Format(UiTextIds.GAME_SEASON_0087,sealName,value) : UiText.Format(UiTextIds.GAME_SEASON_0088,sealName),
+                105u => value > 0 ? UiText.Format(UiTextIds.GAME_SEASON_0089,sealName,value) : UiText.Format(UiTextIds.GAME_SEASON_0090,sealName),
+                106u => value > 0 ? UiText.Format(UiTextIds.GAME_SEASON_0091,sealName,value) : UiText.Format(UiTextIds.GAME_SEASON_0092,sealName),
+                107u => value > 0 ? UiText.Format(UiTextIds.GAME_SEASON_0093,sealName,value) : UiText.Format(UiTextIds.GAME_SEASON_0094,sealName),
+                108u => value > 0 ? UiText.Format(UiTextIds.GAME_SEASON_0095,sealName,value) : UiText.Format(UiTextIds.GAME_SEASON_0096,sealName),
+                _ => value > 0 ? UiText.Format(UiTextIds.GAME_SEASON_0097,sealName,value) : UiText.Format(UiTextIds.GAME_SEASON_0098,sealName),
             };
         }
 
@@ -326,10 +327,10 @@ namespace MmorpgClient.Game.Season
             if (seasonId != 1u) return string.Empty;
             return sealId switch
             {
-                101u => "技印共鸣 · 搭配「破阵裂锋」碎盾返还 30% 法力消耗",
-                102u => "技印共鸣 · 搭配「破阵灵雷」破盾使减防延长 +1 回合",
-                103u => "技印共鸣 · 触发减伤次轮施放「固阵灵障」护盾 +10%（每场1次）",
-                104u => "技印共鸣 · 防御回蓝次轮施放「破阵蓄势」耗蓝减半",
+                101u => UiText.Get(UiTextIds.GAME_SEASON_0099),
+                102u => UiText.Get(UiTextIds.GAME_SEASON_0100),
+                103u => UiText.Get(UiTextIds.GAME_SEASON_0101),
+                104u => UiText.Get(UiTextIds.GAME_SEASON_0102),
                 _ => string.Empty,
             };
         }
@@ -347,61 +348,61 @@ namespace MmorpgClient.Game.Season
             string sealName = sealNameLookup != null
                 ? sealNameLookup(sealId)
                 : SeasonSealTableManager.Instance?.FindById(sealId)?.Name;
-            if (string.IsNullOrWhiteSpace(sealName)) sealName = "赛季印";
+            if (string.IsNullOrWhiteSpace(sealName)) sealName = UiText.Get(UiTextIds.GAME_CORELOOP_0251);
             uint effectId = SeasonSealTableManager.Instance?.FindById(sealId)?.EffectId ?? 0u;
             string metric = (effectId, sealId) switch
             {
                 (1u or 2u, _) or (_, 101u or 102u) => contributionValue > 0UL
-                    ? $"累计削盾 {contributionValue.ToString("N0", CultureInfo.InvariantCulture)}"
-                    : $"触发破盾 ×{triggerCount}",
+                    ? UiText.Format(UiTextIds.GAME_SEASON_0103,contributionValue.ToString("N0", CultureInfo.InvariantCulture))
+                    : UiText.Format(UiTextIds.GAME_SEASON_0104,triggerCount),
                 (4u, _) => contributionValue > 0UL
-                    ? $"急救增疗 {contributionValue.ToString("N0", CultureInfo.InvariantCulture)}"
-                    : $"触发急救增疗 ×{triggerCount}",
+                    ? UiText.Format(UiTextIds.GAME_SEASON_0105,contributionValue.ToString("N0", CultureInfo.InvariantCulture))
+                    : UiText.Format(UiTextIds.GAME_SEASON_0106,triggerCount),
                 (5u, _) => contributionValue > 0UL
-                    ? $"首盾增容 {contributionValue.ToString("N0", CultureInfo.InvariantCulture)}"
-                    : $"触发首盾增容 ×{triggerCount}",
+                    ? UiText.Format(UiTextIds.GAME_SEASON_0107,contributionValue.ToString("N0", CultureInfo.InvariantCulture))
+                    : UiText.Format(UiTextIds.GAME_SEASON_0108,triggerCount),
                 (6u, _) or (_, 103u) => contributionValue > 0UL
-                    ? $"护阵减伤/增效 {contributionValue.ToString("N0", CultureInfo.InvariantCulture)}"
-                    : $"触发护阵 ×{triggerCount}",
+                    ? UiText.Format(UiTextIds.GAME_SEASON_0109,contributionValue.ToString("N0", CultureInfo.InvariantCulture))
+                    : UiText.Format(UiTextIds.GAME_SEASON_0110,triggerCount),
                 (7u, _) or (_, 104u) => contributionValue > 0UL
-                    ? $"回蓝/省蓝 {contributionValue.ToString("N0", CultureInfo.InvariantCulture)}"
-                    : $"触发聚息 ×{triggerCount}",
+                    ? UiText.Format(UiTextIds.GAME_SEASON_0111,contributionValue.ToString("N0", CultureInfo.InvariantCulture))
+                    : UiText.Format(UiTextIds.GAME_SEASON_0112,triggerCount),
                 _ => contributionValue > 0UL
-                    ? $"累计贡献 {contributionValue.ToString("N0", CultureInfo.InvariantCulture)}"
-                    : $"触发 ×{triggerCount}",
+                    ? UiText.Format(UiTextIds.GAME_SEASON_0113,contributionValue.ToString("N0", CultureInfo.InvariantCulture))
+                    : UiText.Format(UiTextIds.GAME_SEASON_0114,triggerCount),
             };
             return resonanceCount > 0u
-                ? $"本场{sealName}{metric} · 技印共鸣 ×{resonanceCount}"
-                : $"本场{sealName}{metric}";
+                ? UiText.Format(UiTextIds.GAME_SEASON_0115,sealName,metric,resonanceCount)
+                : UiText.Format(UiTextIds.GAME_SEASON_0116,sealName,metric);
         }
 
         /// <summary>格式化战斗内永久法宝触发飘字/战报短句。</summary>
         public static string FormatArtifactTriggerText(uint artifactEffectId, long value)
             => artifactEffectId switch
             {
-                1u or 2u => value > 0 ? $"法宝破盾 -{value}" : "法宝破盾触发",
-                6u => value > 0 ? $"法宝减伤 -{value}" : "法宝减伤触发",
-                7u => value > 0 ? $"法宝回蓝 +{value}" : "法宝回蓝触发",
-                _ => value > 0 ? $"法宝触发 ({value})" : "法宝触发",
+                1u or 2u => value > 0 ? UiText.Format(UiTextIds.GAME_SEASON_0117,value) : UiText.Get(UiTextIds.GAME_SEASON_0118),
+                6u => value > 0 ? UiText.Format(UiTextIds.GAME_SEASON_0119,value) : UiText.Get(UiTextIds.GAME_SEASON_0120),
+                7u => value > 0 ? UiText.Format(UiTextIds.GAME_SEASON_0121,value) : UiText.Get(UiTextIds.GAME_SEASON_0122),
+                _ => value > 0 ? UiText.Format(UiTextIds.GAME_SEASON_0123,value) : UiText.Get(UiTextIds.GAME_SEASON_0124),
             };
 
         /// <summary>按权威周词缀编号返回战斗 HUD 简洁名称（0 = 无）。</summary>
         public static string DescribeWeeklyAffixShort(uint affixId) => affixId switch
         {
-            1u => "护盾过载周",
-            2u => "灵息充盈周",
-            3u => "先机守势周",
-            4u => "锋芒竞速周",
+            1u => UiText.Get(UiTextIds.GAME_SEASON_0125),
+            2u => UiText.Get(UiTextIds.GAME_SEASON_0126),
+            3u => UiText.Get(UiTextIds.GAME_SEASON_0127),
+            4u => UiText.Get(UiTextIds.GAME_SEASON_0128),
             _ => string.Empty,
         };
 
         /// <summary>按权威周词缀编号返回全员对称效果简述（供战斗 HUD 与排位摘要使用）。</summary>
         public static string DescribeWeeklyAffixDetail(uint affixId) => affixId switch
         {
-            1u => "全员对称：双方技能护盾 +15%",
-            2u => "全员对称：普通防御额外回蓝 +3%",
-            3u => "全员对称：前 2 回合受到直伤 -8%",
-            4u => "全员对称：攻击无盾目标直伤 +5%",
+            1u => UiText.Get(UiTextIds.GAME_SEASON_0129),
+            2u => UiText.Get(UiTextIds.GAME_SEASON_0130),
+            3u => UiText.Get(UiTextIds.GAME_SEASON_0131),
+            4u => UiText.Get(UiTextIds.GAME_SEASON_0132),
             _ => string.Empty,
         };
 
@@ -478,7 +479,7 @@ namespace MmorpgClient.Game.Season
                     }
                 }
             }
-            if (string.IsNullOrWhiteSpace(seasonName)) seasonName = "本季赛季印";
+            if (string.IsNullOrWhiteSpace(seasonName)) seasonName = UiText.Get(UiTextIds.GAME_SEASON_0133);
 
             string retroSeasonName = string.Empty;
             string retroTitleName = string.Empty;
@@ -516,7 +517,7 @@ namespace MmorpgClient.Game.Season
                         }
                     }
                 }
-                if (string.IsNullOrWhiteSpace(retroSeasonName)) retroSeasonName = $"第 {rsid} 季";
+                if (string.IsNullOrWhiteSpace(retroSeasonName)) retroSeasonName = UiText.Format(UiTextIds.GAME_SEASON_0134,rsid);
             }
 
             return new SeasonSettlementProgressView(
@@ -572,15 +573,15 @@ namespace MmorpgClient.Game.Season
                     manaSeal = seal;
             }
 
-            string offenseSkills = JoinSkillNamesByTarget(state, targetTeam: 1u, fallback: "本季输出技");
-            string supportSkills = JoinSkillNamesByTarget(state, targetTeam: 2u, fallback: "本季增益/护盾技");
+            string offenseSkills = JoinSkillNamesByTarget(state, targetTeam: 1u, fallback: UiText.Get(UiTextIds.GAME_SEASON_0135));
+            string supportSkills = JoinSkillNamesByTarget(state, targetTeam: 2u, fallback: UiText.Get(UiTextIds.GAME_SEASON_0136));
 
             var list = new List<SeasonBuildPresetView>(3);
             if (offenseSeal != null)
             {
                 list.Add(new SeasonBuildPresetView(
                     "breaker",
-                    "破盾强攻流",
+                    UiText.Get(UiTextIds.GAME_SEASON_0137),
                     offenseSeal.SealId,
                     offenseSeal.Name,
                     offenseSkills,
@@ -591,7 +592,7 @@ namespace MmorpgClient.Game.Season
             {
                 list.Add(new SeasonBuildPresetView(
                     "guard",
-                    "稳守反击流",
+                    UiText.Get(UiTextIds.GAME_SEASON_0138),
                     guardSeal.SealId,
                     guardSeal.Name,
                     supportSkills,
@@ -602,7 +603,7 @@ namespace MmorpgClient.Game.Season
             {
                 list.Add(new SeasonBuildPresetView(
                     "sustain",
-                    "蓄息拉扯流",
+                    UiText.Get(UiTextIds.GAME_SEASON_0139),
                     manaSeal.SealId,
                     manaSeal.Name,
                     supportSkills,

@@ -52,6 +52,7 @@ namespace MmorpgClient.Localization
         /// </summary>
         public static void EnsureLoaded(MonoBehaviour coroutineHost)
         {
+            TableLocalizationApplier.EnsureRegistered();
             if (_bootstrapped || _switching) return;
             _bootstrapped = true;
 
@@ -125,6 +126,33 @@ namespace MmorpgClient.Localization
             bool ok = TryLoadLanguageFromDirectory(DefaultStreamingLocalizationDir, targetLang, persistPreference);
             onCompleted?.Invoke(ok);
 #endif
+        }
+
+        /// <summary>按 <see cref="UiLanguageCatalog.All"/> 顺序切换到下一种语种，便于设置页或调试快捷切换。</summary>
+        public static string SwitchToNextLanguage(
+            MonoBehaviour coroutineHost,
+            Action<bool> onCompleted = null,
+            bool persistPreference = true)
+        {
+            var all = UiLanguageCatalog.All;
+            if (all == null || all.Count == 0)
+            {
+                onCompleted?.Invoke(false);
+                return UiLanguageCatalog.DefaultLanguage;
+            }
+            string current = UiText.CurrentLanguage;
+            int nextIndex = 0;
+            for (int i = 0; i < all.Count; i++)
+            {
+                if (string.Equals(all[i].Code, current, StringComparison.OrdinalIgnoreCase))
+                {
+                    nextIndex = (i + 1) % all.Count;
+                    break;
+                }
+            }
+            string nextCode = all[nextIndex].Code;
+            SwitchLanguage(nextCode, coroutineHost, onCompleted, persistPreference);
+            return nextCode;
         }
 
         /// <summary>从本地目录同步加载指定语种包（适用于桌面/Editor/iOS 与本地工具测试）。</summary>

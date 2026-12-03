@@ -28,6 +28,7 @@ using UnityEngine;
 // emitted into the global namespace by protoc. Loginpb.* lives in the
 // `Loginpb` namespace because login.proto declares `package loginpb;`.
 using Loginpb;
+using MmorpgClient.Localization;
 
 namespace MmorpgClient.Game
 {
@@ -703,7 +704,7 @@ namespace MmorpgClient.Game
             if (_travelPending && Time.realtimeSinceStartup > _travelDeadline)
             {
                 _travelPending = false;
-                Status("传送超时,请稍后重试");
+                Status(UiText.Get(UiTextIds.GAME_GAMECLIENT_0001));
             }
             SyncPetFlipHostState();
             var nowRealtime = Time.realtimeSinceStartup;
@@ -780,22 +781,22 @@ namespace MmorpgClient.Game
         }
 
         /// <summary>本区暂停创建新角色时给玩家的文案:服务端建角被拒(tip kLoginZoneCreateRoleClosed)与排队前的预判共用。</summary>
-        public const string ZoneCreateRoleClosedMessage = "该区服已暂停创建新角色，请选择其他区服";
+        public static string ZoneCreateRoleClosedMessage => UiText.Get(UiTextIds.GAME_GAMECLIENT_0002);
 
         /// <summary>渠道(Apple / Google / 小游戏等)凭证被网关拒绝(code 401)时的文案:要重新向渠道授权,不是口令错。</summary>
-        public const string ChannelCredentialRejectedMessage = "登录授权已失效，请重新登录";
+        public static string ChannelCredentialRejectedMessage => UiText.Get(UiTextIds.GAME_GAMECLIENT_0003);
 
         /// <summary>没挂冷静期界面的调用方(调试自动驾驶等)进区时,账号在注销中给的失败文案。</summary>
-        public const string AccountDeletionPendingMessage = "账号正在注销中，冷静期内可在登录页撤销后再进入";
+        public static string AccountDeletionPendingMessage => UiText.Get(UiTextIds.GAME_GAMECLIENT_0004);
 
         /// <summary>冷静期满、注销开始执行时在线设备被踢下线的文案(踢线原因 kLoginAccountDeletionInProgress)。</summary>
-        public const string AccountDeletionExecutingMessage = "账号注销正在执行，已无法撤销";
+        public static string AccountDeletionExecutingMessage => UiText.Get(UiTextIds.GAME_GAMECLIENT_0005);
 
         /// <summary>
         /// 官方通行证里改了密码(含找回密码)、账号被停用或删除之后的文案(服务端 docs/design/official-passport-registration.md §3.6):
         /// 在线设备被踢下线(踢线原因 kLoginPassportCredentialChanged),或用改密之前拿到的授权去登录被拒。令牌已作废,要重新登录。
         /// </summary>
-        public const string PassportCredentialChangedMessage = "账号在官方通行证修改了密码或已被停用，请重新登录";
+        public static string PassportCredentialChangedMessage => UiText.Get(UiTextIds.GAME_GAMECLIENT_0006);
 
         /// <summary>
         /// 排队之前能不能断定「这个账号在所选区要新建角色、而这个区已暂停创角」。能断定就不必去排队:
@@ -874,7 +875,7 @@ namespace MmorpgClient.Game
             }
             CancelReconnect();
             int gen = ++_pipelineGen;
-            Status("正在恢复登录状态…");
+            Status(UiText.Get(UiTextIds.GAME_GAMECLIENT_0007));
             GatewayRefreshTokenResult refreshed = null;
             string refreshErr = null;
             yield return _http.RefreshToken(refreshToken, x => refreshed = x, e => refreshErr = e);
@@ -883,13 +884,13 @@ namespace MmorpgClient.Game
             if (refreshErr != null || refreshed == null)
             {
                 Log($"remembered session refresh failed: {refreshErr ?? "empty response"}");
-                onError("连接登录服务失败，请稍后重试");
+                onError(UiText.Get(UiTextIds.GAME_GAMECLIENT_0008));
                 yield break;
             }
             if (refreshed.code == GatewayLoginResult.CodeInternal)
             {
                 Log($"remembered session refresh internal error: {refreshed.message}");
-                onError("登录服务暂时繁忙，请稍后重试");
+                onError(UiText.Get(UiTextIds.GAME_GAMECLIENT_0009));
                 yield break;
             }
             if (refreshed.code != GatewayLoginResult.CodeOk || string.IsNullOrEmpty(refreshed.access_token))
@@ -929,7 +930,7 @@ namespace MmorpgClient.Game
             Account = credential.IsPassword ? credential.Account : string.Empty;
 
             // ── 1. HTTP login (issues access/refresh tokens + player list) ──
-            Status("正在登录账号…");
+            Status(UiText.Get(UiTextIds.GAME_GAMECLIENT_0010));
             GatewayLoginResult loginHttp = null;
             // 第 1、2 步共用一个排队总预算(服务端 open-server-rate-limit-design.md §11.5 第 7 条)与无票 429 的重试次数。
             double queueDeadline = QueueNowSeconds + QueueWaitBudgetSeconds;
@@ -945,7 +946,7 @@ namespace MmorpgClient.Game
 
                 if (r.code == GatewayLoginResult.CodeQueueing)
                 {
-                    Status($"登录排队中… 前方约 {Math.Max(0, r.queue_pos)} 人");
+                    Status(UiText.Format(UiTextIds.GAME_GAMECLIENT_0011,Math.Max(0, r.queue_pos)));
                     yield return WaitQueueMs(gen, QueueRetryDelayMs(r.retry_after_ms), queueDeadline);
                     if (gen != _pipelineGen) yield break;
                     continue;
@@ -954,7 +955,7 @@ namespace MmorpgClient.Game
                 if (r.code == GatewayLoginResult.CodeRateLimited && rateLimitedRetries < RateLimitedMaxRetries)
                 {
                     long waitMs = QueueRetryDelayMs(RateLimitedBackoffMs(++rateLimitedRetries));
-                    Status($"操作过于频繁,{waitMs / 1000} 秒后重试…");
+                    Status(UiText.Format(UiTextIds.GAME_GAMECLIENT_0012,waitMs / 1000));
                     yield return WaitQueueMs(gen, waitMs, queueDeadline);
                     if (gen != _pipelineGen) yield break;
                     continue;
@@ -983,7 +984,7 @@ namespace MmorpgClient.Game
             {
                 // 第三方登录没有口令可回退:gate 上只能凭 access token 绑定会话,而渠道凭证已被这一次登录用掉。
                 // 服务端签发失败时回的是故障码(走不到这里),这里只兜住异常的成功回包。
-                onError("登录失败:服务器没有签发登录凭证,请重新登录");
+                onError(UiText.Get(UiTextIds.GAME_GAMECLIENT_0013));
                 yield break;
             }
             Log($"http login ok, players={loginHttp.players?.Length ?? 0}");
@@ -1042,7 +1043,7 @@ namespace MmorpgClient.Game
             // 持票轮询按服务端 docs/design/open-server-rate-limit-design.md §11.5,与 robot 的 AssignGateWithQueue 同口径:
             // 持 queue_token 只查 /api/queue-status;查询本身失败(网络 / HTTP 非 200 / code=500)才带原票立即重调一次
             // assign-gate 恢复,恢复回 100 / 429 / 500 或自身失败都保票、按退避回到查询;503 zone_* / 404 是终态;410 丢票、不带票重排。
-            Status("正在分配服务器…");
+            Status(UiText.Get(UiTextIds.GAME_GAMECLIENT_0014));
             AssignGateResult assigned = null;
             string queueToken = null;
             // queue-status 连续失败的次数,定持票等待的退避下限:查询的非失败回包清零,恢复重入的回包不清零,丢票时清零。
@@ -1111,7 +1112,7 @@ namespace MmorpgClient.Game
                 if (holdingToken && (err != null || r.code == AssignGateResult.CodeRateLimited || r.code == AssignGateResult.CodeInternal))
                 {
                     Log($"assign-gate re-entry did not resume ({err ?? "code=" + r.code + " error=" + r.error}); keeping the queue token");
-                    Status("网络波动,排队位置保留中,稍候重试…");
+                    Status(UiText.Get(UiTextIds.GAME_GAMECLIENT_0015));
                     yield return WaitQueueMs(gen, QueueRetryDelayMs(err == null ? r.retry_after_ms : 0, statusFailures), queueDeadline);
                     if (gen != _pipelineGen) yield break;
                     continue;
@@ -1122,8 +1123,8 @@ namespace MmorpgClient.Game
                         queueToken = r.queue_token;
                     OnQueueUpdate?.Invoke(r);
                     Status(r.queue_source == "login"
-                        ? $"排队中… {r.queue_rank + 1}/{Math.Max(r.queue_total, r.queue_rank + 1)}"
-                        : holdingToken ? "网络波动,排队位置保留中,稍候重试…" : "服务器繁忙,稍候重试…");
+                        ? UiText.Format(UiTextIds.GAME_GAMECLIENT_0016,r.queue_rank + 1,Math.Max(r.queue_total, r.queue_rank + 1))
+                        : holdingToken ? UiText.Get(UiTextIds.GAME_GAMECLIENT_0015) : UiText.Get(UiTextIds.GAME_GAMECLIENT_0017));
                     yield return WaitQueueMs(gen, QueueRetryDelayMs(r.retry_after_ms, statusFailures), queueDeadline);
                     if (gen != _pipelineGen) yield break;
                     continue;
@@ -1133,14 +1134,14 @@ namespace MmorpgClient.Game
                     // Queue slot lost (e.g. client slept) — restart from assign-gate.
                     queueToken = null;
                     statusFailures = 0;
-                    Status("排队已过期,重新排队…");
+                    Status(UiText.Get(UiTextIds.GAME_GAMECLIENT_0018));
                     continue;
                 }
                 // 无票 429(IP 桶或账号冷却):按 30、60、120 秒退避重调,与第 1 步共用次数上限(§11.5「未持有 queue_token」)。
                 if (r.code == AssignGateResult.CodeRateLimited && rateLimitedRetries < RateLimitedMaxRetries)
                 {
                     long waitMs = QueueRetryDelayMs(RateLimitedBackoffMs(++rateLimitedRetries));
-                    Status($"操作过于频繁,{waitMs / 1000} 秒后重试…");
+                    Status(UiText.Format(UiTextIds.GAME_GAMECLIENT_0012,waitMs / 1000));
                     yield return WaitQueueMs(gen, waitMs, queueDeadline);
                     if (gen != _pipelineGen) yield break;
                     continue;
@@ -1240,7 +1241,7 @@ namespace MmorpgClient.Game
             // 世代已经翻篇:预建的连接没人接管了,必须自己关掉,否则泄漏一条 TCP + 两个线程。
             if (gen != _pipelineGen) { preConnected?.Dispose(); yield break; }
             _pipelineTicketAccepted = false;
-            Status("正在连接服务器…");
+            Status(UiText.Get(UiTextIds.GAME_GAMECLIENT_0019));
             if (preConnected != null)
             {
                 AdoptGate(preConnected);
@@ -1291,13 +1292,13 @@ namespace MmorpgClient.Game
             }
             if (verify == PipelineWaitOutcome.RejectedByServer)
             {
-                FailPipeline(gen, onError, "登录凭证校验未通过,请重新登录");
+                FailPipeline(gen, onError, UiText.Get(UiTextIds.GAME_GAMECLIENT_0020));
                 yield break;
             }
             if (verify == PipelineWaitOutcome.ConnectionLost)
             {
                 Log("[gate] connection lost while waiting for token verify");
-                FailPipeline(gen, onError, "验证登录凭证时连接已断开");
+                FailPipeline(gen, onError, UiText.Get(UiTextIds.GAME_GAMECLIENT_0021));
                 yield break;
             }
             if (verify == PipelineWaitOutcome.TimedOut) { FailPipeline(gen, onError, "token verify timeout"); yield break; }
@@ -1311,7 +1312,7 @@ namespace MmorpgClient.Game
             // zone's login service (writes login_session:{sid} -> account).
             // Prefer token re-auth so the password never rides the game TCP;
             // fall back to password when the HTTP step didn't issue tokens.
-            Status("正在验证会话…");
+            Status(UiText.Get(UiTextIds.GAME_GAMECLIENT_0022));
             var loginReq = BuildSessionLoginRequest(passwordFallback);
 
             LoginResponse loginResp = null;
@@ -1323,7 +1324,7 @@ namespace MmorpgClient.Game
             if (loginResp.ErrorMessage != null && loginResp.ErrorMessage.Id != 0)
             {
                 // gate 上的 Login 是防沉迷的拦截点(没实名、未成年人不在可玩时段),这两种给明确文案。
-                FailPipeline(gen, onError, DescribeAntiAddictionTip(loginResp.ErrorMessage.Id) ?? $"登录失败(tip={loginResp.ErrorMessage.Id})");
+                FailPipeline(gen, onError, DescribeAntiAddictionTip(loginResp.ErrorMessage.Id) ?? UiText.Format(UiTextIds.GAME_GAMECLIENT_0023,loginResp.ErrorMessage.Id));
                 yield break;
             }
             if (!string.IsNullOrEmpty(loginResp.AccessToken))
@@ -1365,14 +1366,14 @@ namespace MmorpgClient.Game
                             yield return PlayerChooser(zoneId, zonePlayers, choice);
                             if (gen != _pipelineGen) yield break;
                             if (choice.Cancelled)
-                            { FailPipeline(gen, onError, "已返回选服"); yield break; }
+                            { FailPipeline(gen, onError, UiText.Get(UiTextIds.GAME_GAMECLIENT_0024)); yield break; }
                             if (!choice.CreateNew) { playerId = choice.SelectedPlayerId; break; }
 
                             // A deliberate profession default is UI state, not a stable server identity.
                             // Resolve it once for this request; leave choice unchanged for rejection/reopen.
                             if (!TryResolveCreationAppearance(choice.ClassId, choice.Gender, choice.AppearanceId, out var requestAppearance))
                             {
-                                choice.RejectHint = "所选人物暂不可新建，请选择其他人物";
+                                choice.RejectHint = UiText.Get(UiTextIds.GAME_GAMECLIENT_0025);
                                 choice.CreateNew = false;
                                 continue;
                             }
@@ -1393,7 +1394,7 @@ namespace MmorpgClient.Game
                             break;
                         }
                         if (playerId == 0)
-                        { FailPipeline(gen, onError, "未选择角色"); yield break; }
+                        { FailPipeline(gen, onError, UiText.Get(UiTextIds.GAME_GAMECLIENT_0026)); yield break; }
                         // 记住该区最近进入的角色(选角屏用来标注 [上次])
                         if (!_redirecting && zoneId != 0)
                             MmorpgClient.Core.ClientSettings.SetLastPlayer(zoneId, playerId);
@@ -1425,7 +1426,7 @@ namespace MmorpgClient.Game
                 }
             }
             if (playerId == 0)
-            { FailPipeline(gen, onError, "未选择角色"); yield break; }
+            { FailPipeline(gen, onError, UiText.Get(UiTextIds.GAME_GAMECLIENT_0026)); yield break; }
 
             // 记住该区最近进入的角色(选角屏用来标注 [上次])
             if (!_redirecting && zoneId != 0)
@@ -1458,7 +1459,7 @@ namespace MmorpgClient.Game
             Google.Protobuf.Collections.RepeatedField<AccountSimplePlayerWrapper> known,
             Action<ulong> onCreated, Action<string> onRetryableReject, Action<string> onError)
         {
-            Status("正在创建角色…");
+            Status(UiText.Get(UiTextIds.GAME_GAMECLIENT_0027));
             var knownIds = new HashSet<ulong>();
             foreach (var w in known)
                 if (w.Player != null) knownIds.Add(w.Player.PlayerId);
@@ -1496,20 +1497,20 @@ namespace MmorpgClient.Game
                     FailPipeline(gen, onError, ZoneCreateRoleClosedMessage);
                     yield break;
                 }
-                FailPipeline(gen, onError, $"创建角色失败(tip={tipId})");
+                FailPipeline(gen, onError, UiText.Format(UiTextIds.GAME_GAMECLIENT_0028,tipId));
                 yield break;
             }
 
             CacheRoleMetadata(cpResp.Players);
             ulong newId = FindCreatedPlayer(cpResp.Players, knownIds, name, classId, gender);
             if (newId == 0)
-            { FailPipeline(gen, onError, "创角响应中没有唯一匹配的角色，请重新登录确认"); yield break; }
+            { FailPipeline(gen, onError, UiText.Get(UiTextIds.GAME_GAMECLIENT_0029)); yield break; }
 
             // Validate the server-owned saved ID, not its display-only compatibility alias.
             if (!string.IsNullOrEmpty(appearanceId) &&
                 (!_knownRoles.TryGetValue(newId, out var createdRole) || createdRole.AppearanceId != appearanceId))
             {
-                FailPipeline(gen, onError, "服务器未保存所选外观，请更新服务端后重新登录确认角色");
+                FailPipeline(gen, onError, UiText.Get(UiTextIds.GAME_GAMECLIENT_0030));
                 yield break;
             }
             Log($"created new player {newId} class={classId} gender={gender} name={ResolveRoleName(newId)} appearance={ResolveCharacterId(newId)}");
@@ -1552,7 +1553,7 @@ namespace MmorpgClient.Game
         private IEnumerator EnterGameAndWaitScene(int gen, ulong playerId, Action onSuccess, Action<string> onError,
             string passwordFallback = null, Action<string> onReselect = null)
         {
-            Status("正在进入游戏…");
+            Status(UiText.Get(UiTextIds.GAME_GAMECLIENT_0031));
             _enteredScene = false;
             // 在**发出** EnterGame 之前就开始听失败 tip:login 的异步链与 gRPC 应答走的是两条通道
             // (tip 经 Kafka → gate 推送),快速失败时 tip 可能先于应答到达,晚置位就漏掉了。
@@ -1570,7 +1571,7 @@ namespace MmorpgClient.Game
             var egResp = outcome.Response;
             if (egResp == null) yield break; // 管线已收口(EnterGameOnConnection 里 FailPipeline 过)
             if (egResp.ErrorMessage != null && egResp.ErrorMessage.Id != 0)
-            { FailPipeline(gen, onError, $"进入游戏失败(tip={egResp.ErrorMessage.Id})"); yield break; }
+            { FailPipeline(gen, onError, UiText.Format(UiTextIds.GAME_GAMECLIENT_0032,egResp.ErrorMessage.Id)); yield break; }
             // 先于 PlayerId 置位:读本机待确认记录的地方一看到这名角色,拿到的就是它的归属修订号(沿用在途进场时应答是合成的,为 0 = 未知)。
             OwnerRevision = egResp.OwnerRevision;
             PlayerId = egResp.PlayerId != 0 ? egResp.PlayerId : playerId;
@@ -1624,7 +1625,7 @@ namespace MmorpgClient.Game
             if (entry == PipelineWaitOutcome.ConnectionLost)
             {
                 Log("[enter] connection lost while waiting for scene entry");
-                FailPipeline(gen, onError, "等待进入场景时连接已断开");
+                FailPipeline(gen, onError, UiText.Get(UiTextIds.GAME_GAMECLIENT_0033));
                 yield break;
             }
             if (entry == PipelineWaitOutcome.TimedOut)
@@ -1632,14 +1633,14 @@ namespace MmorpgClient.Game
                 // 兜底:服务端的失败通知是 best-effort(推不到就只有这条超时)。
                 // Stop polling this gate before surfacing the timeout so a
                 // late NotifyEnterScene cannot split InGame from the UI state.
-                FailPipeline(gen, onError, "等待进入场景超时");
+                FailPipeline(gen, onError, UiText.Get(UiTextIds.GAME_GAMECLIENT_0034));
                 yield break;
             }
 
             _awaitingSceneEntry = false;
             InGame = true;
             SyncPetFlipHostState();
-            Status("进入游戏成功");
+            Status(UiText.Get(UiTextIds.GAME_GAMECLIENT_0035));
             onSuccess();
         }
 
@@ -1828,7 +1829,7 @@ namespace MmorpgClient.Game
         private void FailRedirect(string target, string reason)
         {
             LogError($"[gate] redirect to {target} failed: {reason}");
-            const string text = "切换服务器失败,请重新登录";
+            string text = UiText.Get(UiTextIds.GAME_GAMECLIENT_0036);
             Status(text);
             // 文案随断线通知带出去:选服界面的断线处理器排在 Status 之后执行,不带的话会被
             // "与服务器的连接已断开"盖掉(见 DisconnectReason)。
@@ -1922,7 +1923,7 @@ namespace MmorpgClient.Game
                 _retiredGate = stale;
             }
 
-            Status("正在切换服务器…");
+            Status(UiText.Get(UiTextIds.GAME_GAMECLIENT_0037));
             Log($"[gate] redirect to {target} hop={hop}/{MaxRedirectHops} " +
                 $"token_payload={ev.TokenPayload.Length}B deadline={ev.TokenDeadline}");
             try
@@ -1999,8 +2000,8 @@ namespace MmorpgClient.Game
                         // 其余失败的 e 是面向开发者的内部诊断串(token verify: … 等),只进上面的 LogError。
                         // 文案随断线通知带出去,免得被选服界面的"连接已断开"盖掉(见 DisconnectReason)。
                         string text = _enterRejectedByServer
-                            ? $"切换服务器失败,请重新登录({e})"
-                            : "切换服务器失败,请重新登录";
+                            ? UiText.Format(UiTextIds.GAME_GAMECLIENT_0038,e)
+                            : UiText.Get(UiTextIds.GAME_GAMECLIENT_0036);
                         Status(text);
                         DisconnectInternal(notify: true, forceNotification: true, reason: text);
                     },
@@ -2059,28 +2060,28 @@ namespace MmorpgClient.Game
         /// </summary>
         public static string DescribeTravelTip(uint tipId) => tipId switch
         {
-            (uint)scene_error.KZoneTravelTargetZoneNotFound => "目标区不存在或未开放。",
-            (uint)scene_error.KZoneTravelInBattle => "战斗中无法传送,请先结束战斗。",
-            (uint)scene_error.KZoneTravelInTeam => "队伍中无法跨区传送,请先退出队伍。",
-            (uint)scene_error.KZoneTravelTargetBusy => "目标区暂时繁忙,请稍后再试。",
-            (uint)scene_error.KEnterSceneFailed => "进入场景失败,请稍后再试。",
+            (uint)scene_error.KZoneTravelTargetZoneNotFound => UiText.Get(UiTextIds.GAME_GAMECLIENT_0039),
+            (uint)scene_error.KZoneTravelInBattle => UiText.Get(UiTextIds.GAME_GAMECLIENT_0040),
+            (uint)scene_error.KZoneTravelInTeam => UiText.Get(UiTextIds.GAME_GAMECLIENT_0041),
+            (uint)scene_error.KZoneTravelTargetBusy => UiText.Get(UiTextIds.GAME_GAMECLIENT_0042),
+            (uint)scene_error.KEnterSceneFailed => UiText.Get(UiTextIds.GAME_GAMECLIENT_0043),
             // 以下都是同步拒绝(走响应体),不属于 IsTravelFailureTip 认的"受理后失败",所以不进那个判据:
             // 在途期间一条同码的推送若被当成失败,会把一次还没结束的传送判死。
-            (uint)scene_error.KEnterSceneSceneNotFound => "目标地图不存在或未开放。",
-            (uint)scene_error.KEnterSceneChangingScene => "正在切换场景,请稍候再试。",
+            (uint)scene_error.KEnterSceneSceneNotFound => UiText.Get(UiTextIds.GAME_GAMECLIENT_0044),
+            (uint)scene_error.KEnterSceneChangingScene => UiText.Get(UiTextIds.GAME_GAMECLIENT_0045),
             // 服务端还挂着一次归属交接(跨区传送,或同 zone 跨节点换图的冻结)时又收到 TravelToZone。
             // 客户端自己的在途闸在 TravelToZone 的 RPC 超时(RpcTimeoutSec)后就放开了,服务端交接可能
             // 仍在进行,这时再点一次就会收到它。
-            (uint)cross_server_error.KSceneTransferInProgress => "上一次传送仍在处理中,请稍后再试。",
+            (uint)cross_server_error.KSceneTransferInProgress => UiText.Get(UiTextIds.GAME_GAMECLIENT_0046),
             // TravelToZone 不是 GM 消息,这条 RPC 上的 kFeatureUnavailable 只来自服务端的"实体退出中"闸
             // (停机 / 排空 / 身份冲突时,连接还在但实体正在退出),说成"暂时无法传送"不算编造原因。
-            (uint)common_error.KFeatureUnavailable => "当前无法传送,请稍后再试。",
+            (uint)common_error.KFeatureUnavailable => UiText.Get(UiTextIds.GAME_GAMECLIENT_0047),
             // 换图 / 进镜像副本的请求在服务端内部没拿到结果(scene_manager 不可达或超时)。结果未知:
             // 多数情况没换成、留在原地,少数情况稍后仍会被搬过去 —— 所以文案只说"繁忙、稍后再试",
             // 不说"失败";也**不**进 IsTravelFailureTip(那是"确定没成"的判据,跨区传送的失败不发这个码)。
             // 服务端:docs/design/grpc-client-deadline-failure-callback.md §5。
-            (uint)scene_error.KEnterSceneServerBusy => "服务器繁忙,请稍后再试。",
-            _ => $"传送失败(tip={tipId})",
+            (uint)scene_error.KEnterSceneServerBusy => UiText.Get(UiTextIds.GAME_GAMECLIENT_0048),
+            _ => UiText.Format(UiTextIds.GAME_GAMECLIENT_0049,tipId),
         };
 
         /// <summary>
@@ -2129,7 +2130,7 @@ namespace MmorpgClient.Game
             : reasonId == (uint)login_error.KLoginAccountDeletionInProgress ? AccountDeletionExecutingMessage
             // 官方通行证改密 / 停用(§3.6):令牌已作废,自动重连也进不来,不重连。
             : reasonId == (uint)login_error.KLoginPassportCredentialChanged ? PassportCredentialChangedMessage
-            : IsTravelFailureTip(reasonId) ? DescribeTravelTip(reasonId) + "请重新登录。" : null;
+            : IsTravelFailureTip(reasonId) ? DescribeTravelTip(reasonId) + UiText.Get(UiTextIds.GAME_GAMECLIENT_0050) : null;
 
         /// <summary>
         /// 重定向后第二条腿要沿用的角色:已进游戏(PlayerId 非 0)取当前角色;EnterGame 应答还没回来时
@@ -2211,8 +2212,8 @@ namespace MmorpgClient.Game
         /// </summary>
         public string BeginZoneTravel(float budgetSec)
         {
-            if (!InGame || !IsGateReady) return "尚未进入游戏";
-            if (_redirecting || _travelPending) return "正在传送中";
+            if (!InGame || !IsGateReady) return UiText.Get(UiTextIds.GAME_ATTRIBUTE_0038);
+            if (_redirecting || _travelPending) return UiText.Get(UiTextIds.GAME_GAMECLIENT_0051);
             _travelPending = true;
             _travelDeadline = Time.realtimeSinceStartup + budgetSec;
             // 玩家主动传送是一次新的意图起点,不是"被服务端踢皮球"。MaxRedirectHops 防的是配置环路
@@ -2220,7 +2221,7 @@ namespace MmorpgClient.Game
             // 并强制断线 —— 而那一刻服务端已经 INCR 了 owner_epoch、销毁了源端实体。
             // robot/pkg/redirect.go 是同款计数,两边要保持同一语义。
             _redirectHops = 0;
-            Status("正在传送…");
+            Status(UiText.Get(UiTextIds.GAME_GAMECLIENT_0052));
             return null;
         }
 
@@ -2404,14 +2405,14 @@ namespace MmorpgClient.Game
         // 排队总预算(第 7 条):与排队令牌的 24 小时绝对寿命一致,再等服务端也只会回 410。
         // access token 只有 2 小时,排队循环里快到期就换新(AccessTokenExpiresSoon),不靠预算兜。
         private const double QueueWaitBudgetSeconds = 24 * 60 * 60;
-        private const string QueueBudgetExceededMessage = "排队超时,请重新登录";
+        private static string QueueBudgetExceededMessage => UiText.Get(UiTextIds.GAME_GAMECLIENT_0053);
         // 排队中换 access token 失败(网络 / 500)后隔多久再试;与局内 MaybeRefreshToken 的冷却相同。
         private const double QueueTokenRefreshRetrySeconds = 60;
         // access token 剩不到这么久就换新(局内 MaybeRefreshToken 与排队循环共用)。
         private const long AccessTokenRefreshMarginSeconds = 10 * 60;
         // 无票 429 最多重试几次(30、60、120 秒各一次),之后报错交玩家,不无限重试。
         private const int RateLimitedMaxRetries = 3;
-        private const string LoginExpiredMessage = "登录已失效,请重新登录";
+        private static string LoginExpiredMessage => UiText.Get(UiTextIds.GAME_GAMECLIENT_0054);
 
         private static long QueueRetryDelayMs(long serverRetryAfterMs, int consecutiveFailures = 0)
         {
@@ -2459,11 +2460,11 @@ namespace MmorpgClient.Game
 
         public static string DescribeLoginCode(GatewayLoginResult r) => r.code switch
         {
-            GatewayLoginResult.CodeQueueTimeout => "排队超时,请稍后重试",
-            GatewayLoginResult.CodeAuthRejected => "账号或密码错误",
-            GatewayLoginResult.CodeRateLimited  => "操作过于频繁,请稍后重试",
-            GatewayLoginResult.CodeInternal     => $"服务器异常,请稍后重试({LoginCodeDetail(r)})",
-            _ => $"登录失败({LoginCodeDetail(r)})",
+            GatewayLoginResult.CodeQueueTimeout => UiText.Get(UiTextIds.GAME_GAMECLIENT_0055),
+            GatewayLoginResult.CodeAuthRejected => UiText.Get(UiTextIds.GAME_GAMECLIENT_0056),
+            GatewayLoginResult.CodeRateLimited  => UiText.Get(UiTextIds.GAME_GAMECLIENT_0057),
+            GatewayLoginResult.CodeInternal     => UiText.Format(UiTextIds.GAME_GAMECLIENT_0058,LoginCodeDetail(r)),
+            _ => UiText.Format(UiTextIds.GAME_GAMECLIENT_0059,LoginCodeDetail(r)),
         };
 
         private static string LoginCodeDetail(GatewayLoginResult r)
@@ -2472,18 +2473,18 @@ namespace MmorpgClient.Game
         public static string DescribeAssignCode(AssignGateResult r) => r.code switch
         {
             AssignGateResult.CodeAuthRejected    => LoginExpiredMessage,
-            AssignGateResult.CodeZoneNotFound    => "该区服不存在",
+            AssignGateResult.CodeZoneNotFound    => UiText.Get(UiTextIds.GAME_GAMECLIENT_0060),
             AssignGateResult.CodeZoneUnavailable => DescribeZoneUnavailable(r.error),
-            AssignGateResult.CodeRateLimited     => "操作过于频繁,请稍后重试",
-            _ => $"分配服务器失败({(string.IsNullOrEmpty(r.error) ? r.code.ToString() : r.error)})",
+            AssignGateResult.CodeRateLimited     => UiText.Get(UiTextIds.GAME_GAMECLIENT_0057),
+            _ => UiText.Format(UiTextIds.GAME_GAMECLIENT_0061,(string.IsNullOrEmpty(r.error) ? r.code.ToString() : r.error)),
         };
 
         private static string DescribeZoneUnavailable(string tag) => tag switch
         {
-            "zone_maintenance" => "该区服正在维护中",
-            "zone_closed"      => "该区服已关闭",
-            "zone_not_open"    => "该区服尚未开放",
-            _ => "该区服暂不可用",
+            "zone_maintenance" => UiText.Get(UiTextIds.GAME_GAMECLIENT_0062),
+            "zone_closed"      => UiText.Get(UiTextIds.GAME_GAMECLIENT_0063),
+            "zone_not_open"    => UiText.Get(UiTextIds.GAME_GAMECLIENT_0064),
+            _ => UiText.Get(UiTextIds.GAME_GAMECLIENT_0065),
         };
 
         // ── 账号注销(服务端 docs/design/account-deletion.md §5.2):接口结论 → 界面下一步 ──
@@ -2537,15 +2538,15 @@ namespace MmorpgClient.Game
         public static string DescribeAccountDeletionBlocker(string reason)
         {
             reason ??= string.Empty;
-            if (reason == "guild_leader") return "请先转让帮主或解散帮会";
-            if (reason == "role_listed") return "角色正在寄售";
-            if (reason == "trade_commerce") return "交易行还有未完成的订单或挂单";
-            if (reason.StartsWith("team_", StringComparison.Ordinal)) return "请先退出队伍或处理组队邀请/申请";
-            if (reason.StartsWith("match_", StringComparison.Ordinal)) return "请先结束匹配、观战或切磋";
+            if (reason == "guild_leader") return UiText.Get(UiTextIds.GAME_GAMECLIENT_0066);
+            if (reason == "role_listed") return UiText.Get(UiTextIds.GAME_GAMECLIENT_0067);
+            if (reason == "trade_commerce") return UiText.Get(UiTextIds.GAME_GAMECLIENT_0068);
+            if (reason.StartsWith("team_", StringComparison.Ordinal)) return UiText.Get(UiTextIds.GAME_GAMECLIENT_0069);
+            if (reason.StartsWith("match_", StringComparison.Ordinal)) return UiText.Get(UiTextIds.GAME_GAMECLIENT_0070);
             if (reason.EndsWith("_asset_op", StringComparison.Ordinal) || reason == "player_inbox_item" ||
                 reason.StartsWith("guild_trial_", StringComparison.Ordinal))
-                return "有物品或奖励还在处理，请稍后再试";
-            return "有未完成的游戏内事务";
+                return UiText.Get(UiTextIds.GAME_GAMECLIENT_0071);
+            return UiText.Get(UiTextIds.GAME_GAMECLIENT_0072);
         }
 
         /// <summary>挂起清单 → 去重后逐行的文案(多名角色同一原因只列一次);清单为空时给一条兜底。</summary>
@@ -2567,7 +2568,7 @@ namespace MmorpgClient.Game
             => unixSeconds > 0 && unixSeconds < 253402214400L // 9999-12-31,再大 DateTimeOffset 换算会抛
                 ? DateTimeOffset.FromUnixTimeSeconds(unixSeconds).ToLocalTime()
                     .ToString("yyyy-MM-dd HH:mm", System.Globalization.CultureInfo.InvariantCulture)
-                : "近期";
+                : UiText.Get(UiTextIds.GAME_GAMECLIENT_0073);
 
         private void FailPipeline(int gen, Action<string> onError, string message)
         {

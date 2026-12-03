@@ -5,6 +5,7 @@ using Guildpb;
 using MmorpgClient.Game.Battle;
 using MmorpgClient.Net;
 using MmorpgClient.Net.Generated;
+using MmorpgClient.Localization;
 
 namespace MmorpgClient.Game.Guild
 {
@@ -51,7 +52,7 @@ namespace MmorpgClient.Game.Guild
         public bool ActionInFlight { get; private set; }
         public bool SettlementPolling => _pollingBattleId != 0;
         public bool FeatureUnavailable { get; private set; }
-        public string Status { get; private set; } = "点击刷新获取帮会争锋战况。";
+        public string Status { get; private set; } = UiText.Get(UiTextIds.GAME_GUILD_0206);
         public string LastError { get; private set; } = string.Empty;
         public uint LastErrorTipId { get; private set; }
 
@@ -121,7 +122,7 @@ namespace MmorpgClient.Game.Guild
             StopSettlementPolling();
             _serverAnchorMs = 0;
             _serverAnchorMonoMs = 0;
-            Status = "点击刷新获取帮会争锋战况。";
+            Status = UiText.Get(UiTextIds.GAME_GUILD_0206);
             LastError = string.Empty;
             LastErrorTipId = 0;
             Changed?.Invoke();
@@ -137,12 +138,12 @@ namespace MmorpgClient.Game.Guild
         public void RefreshOverview()
         {
             ObserveConnection();
-            if (!EnsureReady("请进入角色后再查看帮会争锋。")) return;
+            if (!EnsureReady(UiText.Get(UiTextIds.GAME_GUILD_0207))) return;
             if (OverviewLoading) return;
             OverviewLoading = true;
             LastError = string.Empty;
             LastErrorTipId = 0;
-            Status = "正在同步帮会争锋战况…";
+            Status = UiText.Get(UiTextIds.GAME_GUILD_0208);
             Changed?.Invoke();
 
             int gen = _generation;
@@ -163,7 +164,7 @@ namespace MmorpgClient.Game.Guild
                     FeatureUnavailable = false;
                     AnchorServerTime(resp.ServerTimeMs);
                     Overview = new GuildWarOverviewSnapshot(resp);
-                    Status = "帮会争锋战况已同步。";
+                    Status = UiText.Get(UiTextIds.GAME_GUILD_0209);
                     Changed?.Invoke();
                 },
                 err =>
@@ -177,19 +178,19 @@ namespace MmorpgClient.Game.Guild
         public void SetPeaceMode(bool enabled)
         {
             var req = new SetGuildWarStanceRequest { SetPeaceMode = enabled };
-            SendStance(req, enabled ? "已切换为和平免战模式。" : "已切换为战意模式，全天直打已就绪。");
+            SendStance(req, enabled ? UiText.Get(UiTextIds.GAME_GUILD_0210) : UiText.Get(UiTextIds.GAME_GUILD_0211));
         }
 
         public void SetOpenChallenge(bool enabled)
         {
             var req = new SetGuildWarStanceRequest { SetOpenChallenge = enabled };
-            SendStance(req, enabled ? "已开启挂牌迎战。" : "已关闭挂牌迎战。");
+            SendStance(req, enabled ? UiText.Get(UiTextIds.GAME_GUILD_0212) : UiText.Get(UiTextIds.GAME_GUILD_0213));
         }
 
         private void SendStance(SetGuildWarStanceRequest req, string successText)
         {
             ObserveConnection();
-            if (!EnsureReady("请进入角色后再切换战意状态。")) return;
+            if (!EnsureReady(UiText.Get(UiTextIds.GAME_GUILD_0214))) return;
             if (ActionInFlight) return;
             ActionInFlight = true;
             LastError = string.Empty;
@@ -219,14 +220,14 @@ namespace MmorpgClient.Game.Guild
                 });
         }
 
-        public void RegisterMyGarrison() => SendGarrison(1u, 0UL, "守旗阵快照已登记更新（独立托管，不占用本人战斗）。");
-        public void RemoveGarrison(ulong targetPlayerId = 0) => SendGarrison(2u, targetPlayerId, "已撤下守旗阵槽位。");
-        public void PromoteGarrison(ulong targetPlayerId) => SendGarrison(3u, targetPlayerId, "已置顶该守旗阵槽位。");
+        public void RegisterMyGarrison() => SendGarrison(1u, 0UL, UiText.Get(UiTextIds.GAME_GUILD_0215));
+        public void RemoveGarrison(ulong targetPlayerId = 0) => SendGarrison(2u, targetPlayerId, UiText.Get(UiTextIds.GAME_GUILD_0216));
+        public void PromoteGarrison(ulong targetPlayerId) => SendGarrison(3u, targetPlayerId, UiText.Get(UiTextIds.GAME_GUILD_0217));
 
         private void SendGarrison(uint action, ulong targetPlayerId, string successText)
         {
             ObserveConnection();
-            if (!EnsureReady("请进入角色后再管理守旗阵。")) return;
+            if (!EnsureReady(UiText.Get(UiTextIds.GAME_GUILD_0218))) return;
             if (ActionInFlight) return;
             ActionInFlight = true;
             LastError = string.Empty;
@@ -301,13 +302,13 @@ namespace MmorpgClient.Game.Guild
         private void StartBattle(StartGuildWarBattleRequest req)
         {
             ObserveConnection();
-            if (!EnsureReady("请进入角色后再发起帮战。")) return;
+            if (!EnsureReady(UiText.Get(UiTextIds.GAME_GUILD_0219))) return;
             if (ActionInFlight) return;
             ActionInFlight = true;
             LastConflictBattleId = 0;
             LastError = string.Empty;
             LastErrorTipId = 0;
-            Status = "正在直连帮战对局…";
+            Status = UiText.Get(UiTextIds.GAME_GUILD_0220);
             Changed?.Invoke();
 
             int gen = _generation;
@@ -331,7 +332,7 @@ namespace MmorpgClient.Game.Guild
                         return;
                     }
                     LastLaunchedBattleId = resp.BattleId;
-                    Status = "已开启" + GuildWarText.BattleKindLabel(resp.WarBattleKind) + "！";
+                    Status = UiText.Get(UiTextIds.GAME_GUILD_0221) + GuildWarText.BattleKindLabel(resp.WarBattleKind) + "！";
                     Changed?.Invoke();
                     if (resp.BattleId != 0) BattleLaunched?.Invoke(resp.BattleId, resp.WarBattleKind);
                 },
@@ -346,7 +347,7 @@ namespace MmorpgClient.Game.Guild
         public void ClaimMilestone(uint milestoneId)
         {
             ObserveConnection();
-            if (!EnsureReady("请进入角色后再领取战功宝箱。")) return;
+            if (!EnsureReady(UiText.Get(UiTextIds.GAME_GUILD_0222))) return;
             if (ActionInFlight || milestoneId == 0) return;
             ActionInFlight = true;
             LastError = string.Empty;
@@ -365,8 +366,8 @@ namespace MmorpgClient.Game.Guild
                     if (HasError(resp?.ErrorMessage)) { ApplyError(resp.ErrorMessage); return; }
                     if (Overview != null && resp.Milestone != null) Overview = Overview.WithMilestone(resp.Milestone);
                     Status = resp.AssetOrderStatus == GuildAssetOrderStatus.Pending
-                        ? "战功宝箱已登记发放，若背包已满请腾出空位后自动到账。"
-                        : "已领取本周战功宝箱！";
+                        ? UiText.Get(UiTextIds.GAME_GUILD_0223)
+                        : UiText.Get(UiTextIds.GAME_GUILD_0224);
                     Changed?.Invoke();
                 },
                 err =>
@@ -380,7 +381,7 @@ namespace MmorpgClient.Game.Guild
         public void ClaimDividend()
         {
             ObserveConnection();
-            if (!EnsureReady("请进入角色后再领取灵脉分红。")) return;
+            if (!EnsureReady(UiText.Get(UiTextIds.GAME_GUILD_0225))) return;
             if (ActionInFlight) return;
             ActionInFlight = true;
             LastError = string.Empty;
@@ -399,8 +400,8 @@ namespace MmorpgClient.Game.Guild
                     if (HasError(resp?.ErrorMessage)) { ApplyError(resp.ErrorMessage); return; }
                     if (Overview != null && resp.Dividend != null) Overview = Overview.WithDividend(resp.Dividend);
                     Status = resp.AssetOrderStatus == GuildAssetOrderStatus.Pending
-                        ? $"已登记领取 {resp.ClaimedCount} 份灵脉分红，正在确认入账。"
-                        : $"已领取 {resp.ClaimedCount} 份灵脉分红！";
+                        ? UiText.Format(UiTextIds.GAME_GUILD_0226,resp.ClaimedCount)
+                        : UiText.Format(UiTextIds.GAME_GUILD_0227,resp.ClaimedCount);
                     Changed?.Invoke();
                 },
                 err =>
@@ -414,7 +415,7 @@ namespace MmorpgClient.Game.Guild
         public void PostBounty(ulong targetPlayerId, GuildWarBountyTier tier, bool publicBoard)
         {
             ObserveConnection();
-            if (!EnsureReady("请进入角色后再发布追杀令。")) return;
+            if (!EnsureReady(UiText.Get(UiTextIds.GAME_GUILD_0228))) return;
             if (ActionInFlight || targetPlayerId == 0 || tier == GuildWarBountyTier.Unspecified) return;
             ActionInFlight = true;
             LastError = string.Empty;
@@ -440,8 +441,8 @@ namespace MmorpgClient.Game.Guild
                     if (Overview != null && resp.Bounty != null)
                         Overview = Overview.WithUpsertedBounty(new GuildWarBountySnapshot(resp.Bounty));
                     Status = resp.Bounty != null && resp.Bounty.Status == GuildWarBountyStatus.EscrowPending
-                        ? "追杀令已提交，赏金托管扣款确认中…"
-                        : "江湖追杀令已发布！";
+                        ? UiText.Get(UiTextIds.GAME_GUILD_0229)
+                        : UiText.Get(UiTextIds.GAME_GUILD_0230);
                     Changed?.Invoke();
                 },
                 err =>
@@ -455,7 +456,7 @@ namespace MmorpgClient.Game.Guild
         public void TrackBounty(ulong bountyId)
         {
             ObserveConnection();
-            if (!EnsureReady("请进入角色后再追踪追杀目标。")) return;
+            if (!EnsureReady(UiText.Get(UiTextIds.GAME_GUILD_0231))) return;
             if (ActionInFlight || bountyId == 0) return;
             ActionInFlight = true;
             LastError = string.Empty;
@@ -484,10 +485,10 @@ namespace MmorpgClient.Game.Guild
                         }
                     }
                     Status = !resp.TargetOnline
-                        ? "目标当前暂未露面（离线）。"
+                        ? UiText.Get(UiTextIds.GAME_GUILD_0232)
                         : resp.InSafeZone
-                            ? "目标正藏身归元城安全区。"
-                            : $"目标正在【{GuildWarText.SceneName(resp.SceneConfigId)} · {resp.ChannelNo}线】出没！";
+                            ? UiText.Get(UiTextIds.GAME_GUILD_0233)
+                            : UiText.Format(UiTextIds.GAME_GUILD_0234,GuildWarText.SceneName(resp.SceneConfigId),resp.ChannelNo);
                     Changed?.Invoke();
                 },
                 err =>
@@ -501,7 +502,7 @@ namespace MmorpgClient.Game.Guild
         public void QueryBattleResult(ulong battleId)
         {
             ObserveConnection();
-            if (!EnsureReady("请进入角色后再查询帮战结算。")) return;
+            if (!EnsureReady(UiText.Get(UiTextIds.GAME_GUILD_0235))) return;
             if (battleId == 0) return;
             _pollingBattleId = battleId;
             _pollAttemptIndex = 0;
@@ -540,7 +541,7 @@ namespace MmorpgClient.Game.Guild
         public void IssueFeud(ulong targetGuildId)
         {
             ObserveConnection();
-            if (!EnsureReady("请进入角色后再下发宿敌约战战书。")) return;
+            if (!EnsureReady(UiText.Get(UiTextIds.GAME_GUILD_0236))) return;
             if (ActionInFlight || targetGuildId == 0) return;
             ActionInFlight = true;
             LastError = string.Empty;
@@ -558,7 +559,7 @@ namespace MmorpgClient.Game.Guild
                     ActionInFlight = false;
                     if (HasError(resp?.ErrorMessage)) { ApplyError(resp.ErrorMessage); return; }
                     if (Overview != null) Overview = Overview.WithFeud(resp.Feud, resp.NextIssueAtMs);
-                    Status = "已向敌帮下发 2 小时宿敌约战战书，等待对方管理 15 分钟内应战！";
+                    Status = UiText.Get(UiTextIds.GAME_GUILD_0237);
                     Changed?.Invoke();
                 },
                 err =>
@@ -572,7 +573,7 @@ namespace MmorpgClient.Game.Guild
         public void RespondFeud(ulong feudId, bool accept)
         {
             ObserveConnection();
-            if (!EnsureReady("请进入角色后再应答宿敌约战战书。")) return;
+            if (!EnsureReady(UiText.Get(UiTextIds.GAME_GUILD_0238))) return;
             if (ActionInFlight || feudId == 0) return;
             ActionInFlight = true;
             LastError = string.Empty;
@@ -590,7 +591,7 @@ namespace MmorpgClient.Game.Guild
                     ActionInFlight = false;
                     if (HasError(resp?.ErrorMessage)) { ApplyError(resp.ErrorMessage); return; }
                     if (Overview != null) Overview = Overview.WithFeud(resp.Feud);
-                    Status = accept ? "已接战！2 小时宿敌约战正式打响（收益 +25% · 前 3 场免递减）！" : "已婉拒/撤回约战战书。";
+                    Status = accept ? UiText.Get(UiTextIds.GAME_GUILD_0239) : UiText.Get(UiTextIds.GAME_GUILD_0240);
                     Changed?.Invoke();
                 },
                 err =>
@@ -636,14 +637,14 @@ namespace MmorpgClient.Game.Guild
                     if (snap.Settled)
                     {
                         StopSettlementPolling();
-                        Status = "帮战结算已确认入账。";
+                        Status = UiText.Get(UiTextIds.GAME_GUILD_0241);
                         Changed?.Invoke();
                         SettlementOpened?.Invoke(snap);
                     }
                     else
                     {
                         ScheduleNextSettlementPoll();
-                        Status = "部分帮战奖励确认中，正在自动同步…";
+                        Status = UiText.Get(UiTextIds.GAME_GUILD_0242);
                         Changed?.Invoke();
                         if (_pollAttemptIndex == 1) SettlementOpened?.Invoke(snap);
                     }
@@ -662,7 +663,7 @@ namespace MmorpgClient.Game.Guild
             if (_pollAttemptIndex >= SettlementBackoffSeconds.Length)
             {
                 StopSettlementPolling();
-                Status = "结算同步超时，请稍后点刷新查看。";
+                Status = UiText.Get(UiTextIds.GAME_GUILD_0243);
                 return;
             }
             long delayMs = (long)(SettlementBackoffSeconds[_pollAttemptIndex] * 1000d);
@@ -746,7 +747,7 @@ namespace MmorpgClient.Game.Guild
         private void ApplyTransportError(string error)
         {
             LastErrorTipId = 0;
-            LastError = string.IsNullOrWhiteSpace(error) ? "网络通信异常，请稍后重试。" : "网络通信异常：" + error;
+            LastError = string.IsNullOrWhiteSpace(error) ? UiText.Get(UiTextIds.GAME_GUILD_0244) : UiText.Get(UiTextIds.GAME_GUILD_0245) + error;
             Status = LastError;
             Changed?.Invoke();
         }

@@ -5,6 +5,7 @@ using MmorpgClient.Table;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+using MmorpgClient.Localization;
 
 namespace MmorpgClient.UI.Ugui
 {
@@ -121,7 +122,7 @@ namespace MmorpgClient.UI.Ugui
             var bg = CreateFixedIcon(parent, name, x, y, size, size,
                 LoadControl("season_badge_corner"), new Color(0.68f, 0.22f, 0.16f, 0.96f), false);
             var label = QdaoUguiFactory.CreateText(name + "Text", bg.transform,
-                0f, 0f, size, size, "季", Mathf.Max(11f, size * 0.56f), BadgeIvoryText, TextAlignmentOptions.Center);
+                0f, 0f, size, size, UiText.Get(UiTextIds.UI_SEASONV1UIART_0001), Mathf.Max(11f, size * 0.56f), BadgeIvoryText, TextAlignmentOptions.Center);
             label.fontStyle = FontStyles.Bold;
             label.raycastTarget = false;
             return bg.rectTransform;

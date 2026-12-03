@@ -2,6 +2,7 @@ using System;
 using System.IO;
 using System.IO.Compression;
 using Google.Protobuf;
+using MmorpgClient.Localization;
 
 namespace MmorpgClient.Game.Battle
 {
@@ -52,9 +53,9 @@ namespace MmorpgClient.Game.Battle
         public const int MaxRawBytes = 1 << 20;      // 1 MiB
         public const int MaxPayloadBytes = 512 << 10; // 512 KiB
 
-        public const string UpgradeRequiredMessage = "请更新客户端后查看";
-        public const string UnsupportedCodecMessage = "当前客户端不支持该回放编码，无法播放";
-        public const string CorruptReplayMessage = "回放数据损坏";
+        public static string UpgradeRequiredMessage => UiText.Get(UiTextIds.GAME_BATTLE_0102);
+        public static string UnsupportedCodecMessage => UiText.Get(UiTextIds.GAME_BATTLE_0103);
+        public static string CorruptReplayMessage => UiText.Get(UiTextIds.GAME_BATTLE_0104);
 
         public static BattleReplayDecodeResult Decode(BattleReplayEnvelope envelope)
         {

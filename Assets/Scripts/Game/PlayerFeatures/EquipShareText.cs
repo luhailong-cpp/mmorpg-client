@@ -1,6 +1,7 @@
 using System.Globalization;
 using System.Text;
 using MmorpgClient.Game.Social;
+using MmorpgClient.Localization;
 
 namespace MmorpgClient.Game.PlayerFeatures
 {
@@ -13,12 +14,12 @@ namespace MmorpgClient.Game.PlayerFeatures
                 return string.Empty;
 
             string name = string.IsNullOrWhiteSpace(item.Name)
-                ? "装备 #" + item.ConfigId.ToString(CultureInfo.InvariantCulture) : item.Name.Trim();
+                ? UiText.Get(UiTextIds.GAME_PLAYERFEATURES_0007) + item.ConfigId.ToString(CultureInfo.InvariantCulture) : item.Name.Trim();
             var text = new StringBuilder("【").Append(name).Append("】 ")
-                .Append(item.EquipLevel.ToString(CultureInfo.InvariantCulture)).Append("级");
-            if (item.EquipClass == 0) text.Append(" · 职业不限");
+                .Append(item.EquipLevel.ToString(CultureInfo.InvariantCulture)).Append(UiText.Get(UiTextIds.GAME_PLAYERFEATURES_0008));
+            if (item.EquipClass == 0) text.Append(UiText.Get(UiTextIds.GAME_PLAYERFEATURES_0009));
             else text.Append(" · ").Append(string.IsNullOrWhiteSpace(item.EquipClassName)
-                ? "职业 #" + item.EquipClass.ToString(CultureInfo.InvariantCulture) : item.EquipClassName.Trim());
+                ? UiText.Get(UiTextIds.GAME_PLAYERFEATURES_0010) + item.EquipClass.ToString(CultureInfo.InvariantCulture) : item.EquipClassName.Trim());
 
             foreach (var line in EquipDisplay.LinesOf(item))
                 text.Append("；").Append(EquipDisplay.FormatLine(line));

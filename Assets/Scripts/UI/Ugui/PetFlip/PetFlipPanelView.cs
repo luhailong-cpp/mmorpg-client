@@ -5,6 +5,7 @@ using MmorpgClient.UI.Ugui.Tweening;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+using MmorpgClient.Localization;
 
 namespace MmorpgClient.UI.Ugui.PetFlip
 {
@@ -169,7 +170,7 @@ namespace MmorpgClient.UI.Ugui.PetFlip
             _entryPreviewCardBack = QdaoUguiFactory.CreateImage("EntryCardBackPreview", _entryRoot.transform, 854f, 231f, 214f, 287f, null);
             _entryPreviewCardBack.preserveAspect = true;
             _entryRightNote = CreateNoteCard("EntryBestNote", _entryRoot.transform);
-            _entryBestTitle = CreateCenteredLabel("Title", _entryRightNote, "本机最佳", 32f, PetFlipArtCatalog.JadeText, bold: true);
+            _entryBestTitle = CreateCenteredLabel("Title", _entryRightNote, UiText.Get(UiTextIds.UI_PETFLIP_0001), 32f, PetFlipArtCatalog.JadeText, bold: true);
             _entryBestValue = CreateCenteredLabel("Value", _entryRightNote, PetFlipUiPresentation.NoRecordText, 44f, PetFlipArtCatalog.GoldText, bold: true);
             _entryBestSub = CreateCenteredLabel("Sub", _entryRightNote, PetFlipUiPresentation.EntryCountRuleText, 21f, PetFlipArtCatalog.JadeText, bold: false);
             _entryHelpText = CreateCenteredLabel("EntryHelp", _entryRoot.transform, PetFlipUiPresentation.EntryHelpText, 24f, PetFlipArtCatalog.JadeText, bold: false, wrap: true);
@@ -189,15 +190,15 @@ namespace MmorpgClient.UI.Ugui.PetFlip
             // 2. 牌盘页
             _boardRoot = CreateLayer("BoardPage", FrameRoot);
             _boardLeftNote = CreateNoteCard("BoardRulesNote", _boardRoot.transform);
-            var boardRulesTitle = CreateCenteredLabel("Title", _boardLeftNote, "玩法", 31f, PetFlipArtCatalog.JadeText, bold: true);
+            var boardRulesTitle = CreateCenteredLabel("Title", _boardLeftNote, UiText.Get(UiTextIds.UI_PETFLIP_0002), 31f, PetFlipArtCatalog.JadeText, bold: true);
             Place(boardRulesTitle.rectTransform, 20f, 17f, 230f, 52f);
-            var boardRulesBody = CreateCenteredLabel("Body", _boardLeftNote, "翻开两张相同灵宠\n就能配成一对", 23f, PetFlipArtCatalog.JadeText, bold: false, wrap: true);
+            var boardRulesBody = CreateCenteredLabel("Body", _boardLeftNote, UiText.Get(UiTextIds.UI_PETFLIP_0003), 23f, PetFlipArtCatalog.JadeText, bold: false, wrap: true);
             Place(boardRulesBody.rectTransform, 18f, 80f, 234f, 100f);
             _boardRulesFoot = CreateCenteredLabel("Foot", _boardLeftNote, PetFlipUiPresentation.BoardNoLimitText, 20f, PetFlipArtCatalog.GoldText, bold: false);
             Place(_boardRulesFoot.rectTransform, 20f, 191f, 230f, 43f);
 
             _boardRightNote = CreateNoteCard("BoardBestNote", _boardRoot.transform);
-            _boardBestTitle = CreateCenteredLabel("Title", _boardRightNote, "本机最佳", 31f, PetFlipArtCatalog.JadeText, bold: true);
+            _boardBestTitle = CreateCenteredLabel("Title", _boardRightNote, UiText.Get(UiTextIds.UI_PETFLIP_0001), 31f, PetFlipArtCatalog.JadeText, bold: true);
             Place(_boardBestTitle.rectTransform, 20f, 17f, 230f, 52f);
             _boardBestValue = CreateCenteredLabel("Value", _boardRightNote, PetFlipUiPresentation.NoRecordText, 42f, PetFlipArtCatalog.GoldText, bold: true);
             Place(_boardBestValue.rectTransform, 16f, 82f, 238f, 70f);
@@ -447,17 +448,17 @@ namespace MmorpgClient.UI.Ugui.PetFlip
             switch (CurrentPage)
             {
                 case PetFlipUiPage.Loading:
-                    _leftPillText.text = "资源载入";
-                    _rightPillText.text = "请稍候";
+                    _leftPillText.text = UiText.Get(UiTextIds.UI_PETFLIP_0004);
+                    _rightPillText.text = UiText.Get(UiTextIds.UI_PETFLIP_0005);
                     _statusIcon.text = "…";
                     _statusTitle.text = PetFlipUiPresentation.LoadingText;
-                    _statusSubtext.text = "请勿重复开始";
-                    SetPrimaryAction("载入中…", interactive: false);
+                    _statusSubtext.text = UiText.Get(UiTextIds.UI_PETFLIP_0006);
+                    SetPrimaryAction(UiText.Get(UiTextIds.UI_PETFLIP_0007), interactive: false);
                     break;
 
                 case PetFlipUiPage.LoadFailed:
-                    _leftPillText.text = "资源载入";
-                    _rightPillText.text = "尚未开始";
+                    _leftPillText.text = UiText.Get(UiTextIds.UI_PETFLIP_0004);
+                    _rightPillText.text = UiText.Get(UiTextIds.UI_PETFLIP_0008);
                     _statusIcon.text = "！";
                     _statusTitle.text = PetFlipUiPresentation.LoadFailedTitleText;
                     _statusSubtext.text = PetFlipUiPresentation.LoadFailedSubtext;
@@ -569,7 +570,7 @@ namespace MmorpgClient.UI.Ugui.PetFlip
             _boardBestValue.text = PetFlipUiPresentation.FormatBestText(snapshot.LocalRecord);
             _boardRulesFoot.text = snapshot.Mode == PetFlipGameMode.DailyChallenge
                 ? PetFlipUiPresentation.FormatDailyDateLabel(snapshot.DailyDateKey)
-                : (snapshot.Mode == PetFlipGameMode.SpiritEye ? "免费灵目 · 不限时" : PetFlipUiPresentation.BoardNoLimitText);
+                : (snapshot.Mode == PetFlipGameMode.SpiritEye ? UiText.Get(UiTextIds.UI_PETFLIP_0009) : PetFlipUiPresentation.BoardNoLimitText);
 
             bool showUnsaved = PetFlipUiPresentation.ShouldShowUnsavedNotice(snapshot);
             _boardHintText.text = PetFlipUiPresentation.FormatBoardHint(snapshot, isPortrait: false, spiritEyeArmed: _spiritEyeArmed);
@@ -586,17 +587,17 @@ namespace MmorpgClient.UI.Ugui.PetFlip
                 if (snapshot.CanUseSpiritEye)
                 {
                     string spiritLabel = _spiritEyeArmed
-                        ? "取消灵目·点暗牌"
-                        : $"灵目窥牌 ({snapshot.RemainingSpiritEyeCharges})";
+                        ? UiText.Get(UiTextIds.UI_PETFLIP_0010)
+                        : UiText.Format(UiTextIds.UI_PETFLIP_0011,snapshot.RemainingSpiritEyeCharges);
                     SetPrimaryAction(spiritLabel, interactive: true);
                 }
                 else if (snapshot.HandState == PetFlipHandState.SpiritEyePeeking)
                 {
-                    SetPrimaryAction("灵目窥看中", interactive: false);
+                    SetPrimaryAction(UiText.Get(UiTextIds.UI_PETFLIP_0012), interactive: false);
                 }
                 else
                 {
-                    SetPrimaryAction("灵目已用 · 不限时", interactive: false);
+                    SetPrimaryAction(UiText.Get(UiTextIds.UI_PETFLIP_0013), interactive: false);
                 }
             }
             else
@@ -787,7 +788,7 @@ namespace MmorpgClient.UI.Ugui.PetFlip
 
         private CardSlotView BuildCardSlot(Transform parent, int slotIndex)
         {
-            var root = QdaoUguiFactory.CreateRect($"PetFlipCard_{slotIndex}_背面", parent, 0f, 0f, 112f, 144f);
+            var root = QdaoUguiFactory.CreateRect(UiText.Format(UiTextIds.UI_PETFLIP_0014,slotIndex), parent, 0f, 0f, 112f, 144f);
             root.pivot = new Vector2(0.5f, 0.5f);
 
             var hit = root.gameObject.AddComponent<Image>();

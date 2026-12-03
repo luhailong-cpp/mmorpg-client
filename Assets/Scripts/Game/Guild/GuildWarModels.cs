@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Globalization;
 using Guildpb;
 using MmorpgClient.Net.Generated;
+using MmorpgClient.Localization;
 
 namespace MmorpgClient.Game.Guild
 {
@@ -758,48 +759,48 @@ namespace MmorpgClient.Game.Guild
     {
         public static string LeylineName(uint leylineId) => leylineId switch
         {
-            1 => "八景岛 · 灵脉",
-            2 => "碧渊水宫 · 灵脉",
-            3 => "月汐湾 · 灵脉",
-            _ => "未占灵脉",
+            1 => UiText.Get(UiTextIds.GAME_GUILD_0246),
+            2 => UiText.Get(UiTextIds.GAME_GUILD_0247),
+            3 => UiText.Get(UiTextIds.GAME_GUILD_0248),
+            _ => UiText.Get(UiTextIds.GAME_GUILD_0249),
         };
 
         public static string SceneName(uint sceneConfigId) => sceneConfigId switch
         {
-            1 => "归元城（安全区）",
-            2 => "八景岛",
-            3 => "月汐湾",
-            5 => "碧渊水宫",
-            _ => sceneConfigId == 0 ? "行踪不明" : "野外区域#" + sceneConfigId.ToString(CultureInfo.InvariantCulture),
+            1 => UiText.Get(UiTextIds.GAME_GUILD_0250),
+            2 => UiText.Get(UiTextIds.GAME_GUILD_0251),
+            3 => UiText.Get(UiTextIds.GAME_GUILD_0252),
+            5 => UiText.Get(UiTextIds.GAME_GUILD_0253),
+            _ => sceneConfigId == 0 ? UiText.Get(UiTextIds.GAME_GUILD_0254) : UiText.Get(UiTextIds.GAME_GUILD_0255) + sceneConfigId.ToString(CultureInfo.InvariantCulture),
         };
 
         public static string BattleKindLabel(GuildWarBattleKind kind) => kind switch
         {
-            GuildWarBattleKind.PanelPvp => "真人直打",
-            GuildWarBattleKind.GarrisonSiege => "守旗踢馆",
-            GuildWarBattleKind.FieldRoad => "野外路遇",
-            GuildWarBattleKind.LeylinePvp => "灵脉攻防",
-            GuildWarBattleKind.BountyHunt => "追杀结单",
-            _ => "帮会争锋",
+            GuildWarBattleKind.PanelPvp => UiText.Get(UiTextIds.GAME_GUILD_0256),
+            GuildWarBattleKind.GarrisonSiege => UiText.Get(UiTextIds.GAME_GUILD_0257),
+            GuildWarBattleKind.FieldRoad => UiText.Get(UiTextIds.GAME_GUILD_0258),
+            GuildWarBattleKind.LeylinePvp => UiText.Get(UiTextIds.GAME_GUILD_0259),
+            GuildWarBattleKind.BountyHunt => UiText.Get(UiTextIds.GAME_GUILD_0260),
+            _ => UiText.Get(UiTextIds.GAME_GUILD_0261),
         };
 
         public static string BountyTierLabel(GuildWarBountyTier tier) => tier switch
         {
-            GuildWarBountyTier.NormalSilver => "普通追杀令（5,000 银两 · 10%税）",
-            GuildWarBountyTier.HeavySilver => "重金追杀令（15,000 银两 · 10%税）",
-            GuildWarBountyTier.GuildPublic => "帮会公费追杀令（2,000 帮会资金）",
-            _ => "追杀令",
+            GuildWarBountyTier.NormalSilver => UiText.Get(UiTextIds.GAME_GUILD_0262),
+            GuildWarBountyTier.HeavySilver => UiText.Get(UiTextIds.GAME_GUILD_0263),
+            GuildWarBountyTier.GuildPublic => UiText.Get(UiTextIds.GAME_GUILD_0264),
+            _ => UiText.Get(UiTextIds.GAME_GUILD_0265),
         };
 
         public static string BountyStatusLabel(GuildWarBountyStatus status) => status switch
         {
-            GuildWarBountyStatus.EscrowPending => "扣款确认中",
-            GuildWarBountyStatus.Active => "追杀中",
-            GuildWarBountyStatus.Completed => "已销单",
-            GuildWarBountyStatus.TornByTarget => "已被反杀撕单",
-            GuildWarBountyStatus.Expired => "已过期退本",
-            GuildWarBountyStatus.EscrowFailed => "扣款未成，已作废",
-            _ => "未知状态",
+            GuildWarBountyStatus.EscrowPending => UiText.Get(UiTextIds.GAME_GUILD_0266),
+            GuildWarBountyStatus.Active => UiText.Get(UiTextIds.GAME_GUILD_0267),
+            GuildWarBountyStatus.Completed => UiText.Get(UiTextIds.GAME_GUILD_0268),
+            GuildWarBountyStatus.TornByTarget => UiText.Get(UiTextIds.GAME_GUILD_0269),
+            GuildWarBountyStatus.Expired => UiText.Get(UiTextIds.GAME_GUILD_0270),
+            GuildWarBountyStatus.EscrowFailed => UiText.Get(UiTextIds.GAME_GUILD_0271),
+            _ => UiText.Get(UiTextIds.GAME_GUILD_0272),
         };
 
         public static string FormatCountdown(ulong targetMs, ulong nowMs)
@@ -820,23 +821,23 @@ namespace MmorpgClient.Game.Guild
             return alert.Kind switch
             {
                 GuildWarAlertKind.LeylineUnderSiege =>
-                    $"本帮【{LeylineName(alert.LeylineId)}】正被【{alert.AttackerGuildName}】踢馆（剩余旗势 {alert.BannerHpPercent}%）",
+                    UiText.Format(UiTextIds.GAME_GUILD_0273,LeylineName(alert.LeylineId),alert.AttackerGuildName,alert.BannerHpPercent),
                 GuildWarAlertKind.LeylineCaptured =>
-                    $"【{alert.AttackerGuildName}】攻占了【{LeylineName(alert.LeylineId)}】！",
+                    UiText.Format(UiTextIds.GAME_GUILD_0274,alert.AttackerGuildName,LeylineName(alert.LeylineId)),
                 GuildWarAlertKind.PursuerEnteredMap =>
-                    $"【{alert.AttackerGuildName}】的追兵已踏入【{SceneName(alert.SceneConfigId)} · {alert.ChannelNo}线】，请小心迎战或暂避！",
+                    UiText.Format(UiTextIds.GAME_GUILD_0275,alert.AttackerGuildName,SceneName(alert.SceneConfigId),alert.ChannelNo),
                 GuildWarAlertKind.BountyResolved =>
-                    $"江湖追杀令已结案：{alert.ActorName} 与 {alert.TargetName} 交锋分出胜负。",
+                    UiText.Format(UiTextIds.GAME_GUILD_0276,alert.ActorName,alert.TargetName),
                 GuildWarAlertKind.StreakBounty => alert.RewardSilver > 0
-                    ? $"终结连胜！【{alert.AttackerGuildName}·{alert.ActorName}】斩落【{alert.DefenderGuildName}·{alert.TargetName}】{alert.StreakCount}连胜，喜提悬赏 {alert.RewardSilver} 银两！"
-                    : $"连胜封神！【{alert.AttackerGuildName}·{alert.ActorName}】已达 {alert.StreakCount} 连胜，击破享高额悬赏！",
+                    ? UiText.Format(UiTextIds.GAME_GUILD_0277,alert.AttackerGuildName,alert.ActorName,alert.DefenderGuildName,alert.TargetName,alert.StreakCount,alert.RewardSilver)
+                    : UiText.Format(UiTextIds.GAME_GUILD_0278,alert.AttackerGuildName,alert.ActorName,alert.StreakCount),
                 GuildWarAlertKind.FeudChallenge =>
-                    $"宿敌战书！【{alert.AttackerGuildName}】向本帮下发 2 小时帮会约战战书，帮主/长老 15 分钟内可接战应战！",
+                    UiText.Format(UiTextIds.GAME_GUILD_0279,alert.AttackerGuildName),
                 GuildWarAlertKind.FeudStarted =>
-                    $"宿敌约战打响！【{alert.AttackerGuildName}】VS【{alert.DefenderGuildName}】2 小时约战开启（收益 +25% · 前 3 场免递减）！",
+                    UiText.Format(UiTextIds.GAME_GUILD_0280,alert.AttackerGuildName,alert.DefenderGuildName),
                 GuildWarAlertKind.FeudEnded =>
-                    $"宿敌约战收官：【{alert.AttackerGuildName}】{alert.IssuerWins}:{alert.TargetWins}【{alert.DefenderGuildName}】！",
-                _ => "帮会争锋战况已更新。",
+                    UiText.Format(UiTextIds.GAME_GUILD_0281,alert.AttackerGuildName,alert.IssuerWins,alert.TargetWins,alert.DefenderGuildName),
+                _ => UiText.Get(UiTextIds.GAME_GUILD_0282),
             };
         }
 
@@ -844,46 +845,46 @@ namespace MmorpgClient.Game.Guild
         {
             if (tip == null || tip.Id == 0) return string.Empty;
             if (tip.Id == (uint)common_error.KFeatureUnavailable)
-                return "帮会全天帮战服务当前尚未开启，请稍后关注帮会公告。";
+                return UiText.Get(UiTextIds.GAME_GUILD_0283);
             if (tip.Id == (uint)common_error.KServiceUnavailable)
-                return "帮战服务暂不可用，请稍后重试。";
+                return UiText.Get(UiTextIds.GAME_GUILD_0284);
             if (tip.Id == (uint)common_error.KInvalidParameter)
-                return "请求参数无效，请刷新页面后重试。";
+                return UiText.Get(UiTextIds.GAME_FESTIVALBEAST_0039);
             return (guild_error)tip.Id switch
             {
-                guild_error.KGuildNotInGuild => "请先加入帮会后再参与帮会争锋。",
-                guild_error.KGuildNoPermission => "权限不足，仅帮主或长老可执行此操作。",
-                guild_error.KGuildWarNotOpen => "当前暂未开启帮会全天帮战。",
-                guild_error.KGuildWarLevelTooLow => "角色等级尚未达到帮战参与门槛。",
-                guild_error.KGuildWarSameGuild => "不能对本帮同道发起帮战或追杀令。",
-                guild_error.KGuildWarTargetPeaceMode => "对方当前处于和平免战模式，无法发起帮战。",
-                guild_error.KGuildWarSelfPeaceMode => "你当前处于和平免战模式，请先切换为战意模式。",
-                guild_error.KGuildWarPeaceCooldown => "脱战满 60 秒后方可切换和平免战（或返回归元城立即生效）。",
-                guild_error.KGuildWarTargetProtected => "对方处于战后 10 秒保护期，请稍后再试。",
-                guild_error.KGuildWarTargetInBattle => "目标刚刚进入激战，你可以选择实时观战或换个目标。",
-                guild_error.KGuildWarTargetOffline => "目标当前离线，暂无法迎战。",
-                guild_error.KGuildWarSafeZone => "归元城主城为永久安全区，不可强制点战。",
-                guild_error.KGuildWarTeamInvalid => "队伍成员状态不符合帮战要求（需全员同帮、达级且未开免战）。",
-                guild_error.KGuildWarTeamSizeExceedsRoadLimit => "野外普通路段人数差受限，请前往灵脉战区集结或调整队伍人数。",
-                guild_error.KGuildWarLeylineNotFound => "指定灵脉不存在，请刷新战况。",
-                guild_error.KGuildWarGarrisonFull => "本帮 5 个守旗阵槽位已满，可由帮主或长老调整槽位。",
-                guild_error.KGuildWarGarrisonCooldown => "守旗阵快照刷新冷却 60 秒中，请稍后再试。",
-                guild_error.KGuildWarMilestoneLocked => "未达本周战功档位或个人战功门槛，暂不可领取。",
-                guild_error.KGuildWarMilestoneClaimed => "本周已领取该档位战功宝箱。",
-                guild_error.KGuildWarDividendEmpty => "当前暂无可领取的灵脉分红（或已达本周个人领取上限）。",
-                guild_error.KGuildWarBountyInvalidTarget => "该目标不符合追杀令发布条件。",
-                guild_error.KGuildWarBountyAlreadyActive => "该目标当前已有生效中的追杀令（同目标同时限 1 单）。",
-                guild_error.KGuildWarBountyLimit => "追杀令发布次数已达上限，请明日再试。",
-                guild_error.KGuildWarBountyNotFound => "未找到对应追杀令，可能已结单或过期。",
-                guild_error.KGuildWarTrackCooldown => "追踪行踪冷却 15 秒中，请稍后再试。",
-                guild_error.KGuildWarServiceBusy => "帮战服务繁忙，本次未扣费，请稍后重试。",
-                guild_error.KGuildWarFeudCooldown => "本帮宿敌约战战书仍在 24 小时冷却中，请稍后再发。",
-                guild_error.KGuildWarFeudAlreadyActive => "本帮或对方帮会已有进行中或待应答的约战战书。",
-                guild_error.KGuildWarFeudNotFound => "约战战书不存在、已过期或已处理。",
-                guild_error.KGuildWarFeudInvalidTarget => "不能对本帮或不存在的帮会下发约战战书。",
+                guild_error.KGuildNotInGuild => UiText.Get(UiTextIds.GAME_GUILD_0285),
+                guild_error.KGuildNoPermission => UiText.Get(UiTextIds.GAME_GUILD_0286),
+                guild_error.KGuildWarNotOpen => UiText.Get(UiTextIds.GAME_GUILD_0287),
+                guild_error.KGuildWarLevelTooLow => UiText.Get(UiTextIds.GAME_GUILD_0288),
+                guild_error.KGuildWarSameGuild => UiText.Get(UiTextIds.GAME_GUILD_0289),
+                guild_error.KGuildWarTargetPeaceMode => UiText.Get(UiTextIds.GAME_GUILD_0290),
+                guild_error.KGuildWarSelfPeaceMode => UiText.Get(UiTextIds.GAME_GUILD_0291),
+                guild_error.KGuildWarPeaceCooldown => UiText.Get(UiTextIds.GAME_GUILD_0292),
+                guild_error.KGuildWarTargetProtected => UiText.Get(UiTextIds.GAME_GUILD_0293),
+                guild_error.KGuildWarTargetInBattle => UiText.Get(UiTextIds.GAME_GUILD_0294),
+                guild_error.KGuildWarTargetOffline => UiText.Get(UiTextIds.GAME_GUILD_0295),
+                guild_error.KGuildWarSafeZone => UiText.Get(UiTextIds.GAME_GUILD_0296),
+                guild_error.KGuildWarTeamInvalid => UiText.Get(UiTextIds.GAME_GUILD_0297),
+                guild_error.KGuildWarTeamSizeExceedsRoadLimit => UiText.Get(UiTextIds.GAME_GUILD_0298),
+                guild_error.KGuildWarLeylineNotFound => UiText.Get(UiTextIds.GAME_GUILD_0299),
+                guild_error.KGuildWarGarrisonFull => UiText.Get(UiTextIds.GAME_GUILD_0300),
+                guild_error.KGuildWarGarrisonCooldown => UiText.Get(UiTextIds.GAME_GUILD_0301),
+                guild_error.KGuildWarMilestoneLocked => UiText.Get(UiTextIds.GAME_GUILD_0302),
+                guild_error.KGuildWarMilestoneClaimed => UiText.Get(UiTextIds.GAME_GUILD_0303),
+                guild_error.KGuildWarDividendEmpty => UiText.Get(UiTextIds.GAME_GUILD_0304),
+                guild_error.KGuildWarBountyInvalidTarget => UiText.Get(UiTextIds.GAME_GUILD_0305),
+                guild_error.KGuildWarBountyAlreadyActive => UiText.Get(UiTextIds.GAME_GUILD_0306),
+                guild_error.KGuildWarBountyLimit => UiText.Get(UiTextIds.GAME_GUILD_0307),
+                guild_error.KGuildWarBountyNotFound => UiText.Get(UiTextIds.GAME_GUILD_0308),
+                guild_error.KGuildWarTrackCooldown => UiText.Get(UiTextIds.GAME_GUILD_0309),
+                guild_error.KGuildWarServiceBusy => UiText.Get(UiTextIds.GAME_GUILD_0310),
+                guild_error.KGuildWarFeudCooldown => UiText.Get(UiTextIds.GAME_GUILD_0311),
+                guild_error.KGuildWarFeudAlreadyActive => UiText.Get(UiTextIds.GAME_GUILD_0312),
+                guild_error.KGuildWarFeudNotFound => UiText.Get(UiTextIds.GAME_GUILD_0313),
+                guild_error.KGuildWarFeudInvalidTarget => UiText.Get(UiTextIds.GAME_GUILD_0314),
                 _ => TipFaults.IsFault(tip.Id)
-                    ? $"帮战服务繁忙（错误码 {tip.Id}），请稍后重试。"
-                    : $"帮战操作未完成（错误码 {tip.Id}）。",
+                    ? UiText.Format(UiTextIds.GAME_GUILD_0315,tip.Id)
+                    : UiText.Format(UiTextIds.GAME_GUILD_0316,tip.Id),
             };
         }
     }

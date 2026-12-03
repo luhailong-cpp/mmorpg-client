@@ -5,6 +5,7 @@ using MmorpgClient.UI.Ugui.Skills;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+using MmorpgClient.Localization;
 
 namespace MmorpgClient.UI.Ugui.Pet
 {
@@ -14,15 +15,15 @@ namespace MmorpgClient.UI.Ugui.Pet
 
         private void BuildSkills(float x, float width)
         {
-            Label("PetSkillsTitle", _body, x + 16f, 172f, width - 178f, 40f, "宝宝技能", 32f, Green, role: QdaoUiTypographyRole.Heading);
+            Label("PetSkillsTitle", _body, x + 16f, 172f, width - 178f, 40f, UiText.Get(UiTextIds.UI_PET_0156), 32f, Green, role: QdaoUiTypographyRole.Heading);
             var state = SkillState;
             bool hasAuthority = state?.IsConnected == true && !state.IsReadOnly && state.Snapshot != null;
-            var refresh = ActionButton("PetSkillsRefresh", _body, x + width - 132f, 170f, 132f, 42f, "刷新", false,
+            var refresh = ActionButton("PetSkillsRefresh", _body, x + width - 132f, 170f, 132f, 42f, UiText.Get(UiTextIds.UI_BATTLE_0456), false,
                 RefreshSkills, null, 22f);
             refresh.interactable = _client?.IsReady == true && Selected != null && state?.IsLoading != true && state?.IsBusy != true;
 
             bool hasPassive = hasAuthority && state.Snapshot.Entries.Any(e => e?.Definition?.IsPassive == true);
-            string[] categories = hasPassive ? new[] { "主动攻击", "障碍", "辅助", "被动" } : new[] { "主动攻击", "障碍", "辅助" };
+            string[] categories = hasPassive ? new[] { UiText.Get(UiTextIds.UI_PET_0157), UiText.Get(UiTextIds.UI_BATTLE_0176), UiText.Get(UiTextIds.GAME_BATTLE_0167), UiText.Get(UiTextIds.UI_ATTRIBUTE_0065) } : new[] { UiText.Get(UiTextIds.UI_PET_0157), UiText.Get(UiTextIds.UI_BATTLE_0176), UiText.Get(UiTextIds.GAME_BATTLE_0167) };
             if (_skillCategory >= categories.Length) _skillCategory = 0;
             BuildInlineFilterBar("PetSkillFilter", x, 224f, width, categories, _skillCategory, idx => { _skillCategory = idx; Render(); });
 
@@ -48,22 +49,22 @@ namespace MmorpgClient.UI.Ugui.Pet
                 Label("PetSkillName" + entry.Id, parent, 78f, 6f, listW - 92f, 34f, entry.Definition.name, 26f,
                     isSelected ? Green : RichInk, role: QdaoUiTypographyRole.Heading);
                 Label("PetSkillSummary" + entry.Id, parent, 78f, 40f, listW - 92f, 26f,
-                    entry.Definition.KindLabel + " · " + (entry.Rank > 0 ? entry.Rank + "级" : "未学习"), 19f,
+                    entry.Definition.KindLabel + " · " + (entry.Rank > 0 ? entry.Rank + UiText.Get(UiTextIds.GAME_PLAYERFEATURES_0008) : UiText.Get(UiTextIds.UI_ATTRIBUTE_0091)), 19f,
                     isSelected ? SelectedInk : Muted);
                 GuildUiArt.Line(parent, "PetSkillRule" + entry.Id, 4f, 70f, listW - 8f);
             }
             if (entries.Length == 0)
                 Label("PetSkillEmpty", list, 16f, 120f, listW - 32f, 120f,
-                    Selected == null ? "请先选择宝宝" : state?.IsLoading == true ? "正在同步技能…" :
-                    !string.IsNullOrEmpty(state?.Error) ? state.Error : !hasAuthority ? "技能尚未同步，请刷新" : "此分类暂无技能",
+                    Selected == null ? UiText.Get(UiTextIds.UI_PET_0087) : state?.IsLoading == true ? UiText.Get(UiTextIds.UI_PET_0158) :
+                    !string.IsNullOrEmpty(state?.Error) ? state.Error : !hasAuthority ? UiText.Get(UiTextIds.UI_PET_0159) : UiText.Get(UiTextIds.UI_PET_0160),
                     23f, Muted, TextAlignmentOptions.Center, wrap: true);
 
             Art("PetSkillDetailPanel", _body, detailX, bodyY, detailW, bodyH, "guild_announcement");
             if (selected != null) BuildSkillDetail(selected, state, detailX, detailW, bodyY, bodyH);
             else Label("PetSkillDetailEmpty", _body, detailX + 24f, bodyY + 120f, detailW - 48f, 120f,
-                hasAuthority ? "选择技能查看详情" : "技能信息尚未同步\n—", 25f, Muted, TextAlignmentOptions.Center, wrap: true);
+                hasAuthority ? UiText.Get(UiTextIds.UI_PET_0161) : UiText.Get(UiTextIds.UI_PET_0162), 25f, Muted, TextAlignmentOptions.Center, wrap: true);
 
-            Label("PetSkillTurnRule", _body, x + 4f, 710f, 360f, 36f, "每回合合计选择一招", 19f, Muted);
+            Label("PetSkillTurnRule", _body, x + 4f, 710f, 360f, 36f, UiText.Get(UiTextIds.UI_PET_0163), 19f, Muted);
             if (state != null) _message = state.Error ?? state.Message;
         }
 
@@ -73,7 +74,7 @@ namespace MmorpgClient.UI.Ugui.Pet
             CreateCircularMedallion(_body, "PetSelectedSkillIcon", x + 22f, topY + 18f, 88f,
                 CharacterPetArt.Skill(entry.Id, 128) ?? CharacterPetArt.Get("round_badge_taiji"));
             Label("PetSelectedSkillName", _body, x + 124f, topY + 20f, width - 146f, 46f, definition.name, 33f, Green, role: QdaoUiTypographyRole.Heading);
-            Label("PetSelectedSkillKind", _body, x + 124f, topY + 68f, width - 146f, 32f, definition.KindLabel + "技能", 21f, Muted);
+            Label("PetSelectedSkillKind", _body, x + 124f, topY + 68f, width - 146f, 32f, definition.KindLabel + UiText.Get(UiTextIds.GAME_SKILLS_0088), 21f, Muted);
             GuildUiArt.Line(_body, "PetSkillDetailHeaderRule", x + 22f, topY + 116f, width - 44f);
 
             float scrollY = topY + 126f;
@@ -84,8 +85,8 @@ namespace MmorpgClient.UI.Ugui.Pet
                 string.Equals(definition.category, definition.KindLabel, StringComparison.Ordinal)
                 ? definition.KindLabel
                 : definition.KindLabel + " · " + definition.category;
-            Label("PetSkillCategory", content, 0f, 0f, textWidth, 34f, "类别：" + category, 22f, Ink);
-            string descText = "主要效果：" + (string.IsNullOrEmpty(definition.description) ? "—" : definition.description);
+            Label("PetSkillCategory", content, 0f, 0f, textWidth, 34f, UiText.Get(UiTextIds.UI_PET_0164) + category, 22f, Ink);
+            string descText = UiText.Get(UiTextIds.UI_PET_0165) + (string.IsNullOrEmpty(definition.description) ? "—" : definition.description);
             var description = Label("PetSkillDescription", content, 0f, 40f, textWidth, 120f, descText, 22f, Ink,
                 TextAlignmentOptions.TopLeft, wrap: true);
             description.ForceMeshUpdate();
@@ -93,24 +94,24 @@ namespace MmorpgClient.UI.Ugui.Pet
             description.rectTransform.sizeDelta = new Vector2(textWidth, descriptionHeight);
             float y = 40f + descriptionHeight + 10f;
             string targets = definition.TargetLabel == "—" || (!definition.IsPassive && definition.targetTeam != "self" && definition.maxTargets == 0) ? "—" :
-                definition.TargetLabel + (definition.IsPassive || definition.targetTeam == "self" ? "" : " " + definition.maxTargets + " 个");
-            Label("PetSkillTargets", content, 0f, y, textWidth, 34f, "目标：" + targets, 22f, Ink);
+                definition.TargetLabel + (definition.IsPassive || definition.targetTeam == "self" ? "" : " " + definition.maxTargets + UiText.Get(UiTextIds.UI_ATTRIBUTE_0079));
+            Label("PetSkillTargets", content, 0f, y, textWidth, 34f, UiText.Get(UiTextIds.UI_PET_0166) + targets, 22f, Ink);
             y += 42f;
-            string mana = definition.IsPassive ? "无消耗" : $"{definition.manaPercent * 100:0.##}% 法力";
+            string mana = definition.IsPassive ? UiText.Get(UiTextIds.UI_PET_0167) : UiText.Format(UiTextIds.UI_PET_0168,definition.manaPercent * 100);
             Label("PetSkillParameters", content, 0f, y, textWidth, 68f,
-                $"等级：{entry.Rank}/{entry.RankLimit}    耗蓝：{mana}\n冷却：{definition.cooldownRounds} 回合    持续：{(definition.durationRounds == 0 ? "—" : definition.durationRounds + " 回合")}",
+                UiText.Format(UiTextIds.UI_PET_0169,entry.Rank,entry.RankLimit,mana,definition.cooldownRounds,(definition.durationRounds == 0 ? "—" : definition.durationRounds + UiText.Get(UiTextIds.UI_ATTRIBUTE_0069))),
                 21f, Ink, TextAlignmentOptions.TopLeft, wrap: true);
             content.sizeDelta = new Vector2(textWidth, y + 76f);
 
             GuildUiArt.Line(_body, "PetSkillDetailFooterRule", x + 22f, topY + panelH - 54f, width - 44f);
             string condition = entry.LockedReason;
-            if (string.IsNullOrEmpty(condition)) condition = entry.Rank >= entry.RankLimit ? "已达当前可修习上限" :
-                $"下一级：{entry.NextRankCost} 银两 · 持有 {state.Snapshot.CurrencyBalance}";
+            if (string.IsNullOrEmpty(condition)) condition = entry.Rank >= entry.RankLimit ? UiText.Get(UiTextIds.UI_PET_0170) :
+                UiText.Format(UiTextIds.UI_PET_0171,entry.NextRankCost,state.Snapshot.CurrencyBalance);
             Label("PetSkillLearnCondition", _body, x + 24f, topY + panelH - 46f, width - 48f, 36f, condition, 19f, Muted);
 
-            _skillUpgrade = ActionButton("PetSkillUpgrade", _body, RightColX + RightColWidth - 472f, FooterPrimaryY, 250f, FooterPrimaryHeight, "修习一次", true,
+            _skillUpgrade = ActionButton("PetSkillUpgrade", _body, RightColX + RightColWidth - 472f, FooterPrimaryY, 250f, FooterPrimaryHeight, UiText.Get(UiTextIds.UI_PET_0172), true,
                 () => UpgradeSelected(1), null, 27f);
-            _skillUpgradeTen = ActionButton("PetSkillUpgradeTen", _body, RightColX + RightColWidth - 208f, FooterSecondaryY, 208f, FooterSecondaryHeight, "修习十次", false,
+            _skillUpgradeTen = ActionButton("PetSkillUpgradeTen", _body, RightColX + RightColWidth - 208f, FooterSecondaryY, 208f, FooterSecondaryHeight, UiText.Get(UiTextIds.UI_PET_0173), false,
                 () => UpgradeSelected(10), null, 24f);
             bool canUpgrade = !BattleLocked && SkillBookViewState.CanUpgrade(state, entry);
             _skillUpgrade.interactable = _skillUpgradeTen.interactable = canUpgrade;

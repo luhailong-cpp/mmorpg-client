@@ -3,6 +3,7 @@ using MmorpgClient.UI.Ugui.Guild;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+using MmorpgClient.Localization;
 
 namespace MmorpgClient.UI.Ugui.Pet
 {
@@ -17,7 +18,7 @@ namespace MmorpgClient.UI.Ugui.Pet
         private Button _ascendConfirm;
         private TMP_Text _ascendHint;
         private string _ascendError;
-        private const string MaxTierLabel = "已达巅峰 · 圣兽（条目预算 +8）";
+        private static string MaxTierLabel => UiText.Get(UiTextIds.UI_PET_0014);
 
         private static bool HasNextTier(PetInfo pet) => pet?.NextTier?.NextTier > 0 && pet.CultivationTier < 5;
         private bool CanConfirmAscend(PetInfo pet) => CanWrite && !HasDraft && !_ascendPending && HasNextTier(pet) &&
@@ -43,7 +44,7 @@ namespace MmorpgClient.UI.Ugui.Pet
             var shell = CreateCenteredShell("PetBadgeShell", _badgeDialog);
             Art("PetBadgeFrame", shell, 0f, 0f, ShellNativeWidth, ShellNativeHeight, "guild_empty_shell");
             Art("PetBadgeFrameInput", shell, 125f, 70f, 1660f, 712f, "shell-close-hit", true);
-            Label("PetBadgeTitle", shell, 676f, 20f, 580f, 62f, "五阶徽章与头像框", 44f, TitleCream,
+            Label("PetBadgeTitle", shell, 676f, 20f, 580f, 62f, UiText.Get(UiTextIds.UI_PET_0015), 44f, TitleCream,
                 TextAlignmentOptions.Center, role: QdaoUiTypographyRole.Title);
             ActionButton("PetBadgeClose", shell, 1780f, 22f, 88f, 84f, "", false,
                 () => { _badgesVisible = false; _badgeDialog.gameObject.SetActive(false); }, "shell-close-hit");
@@ -54,7 +55,7 @@ namespace MmorpgClient.UI.Ugui.Pet
             Art("PetBadgePaper", shell, startX, 114f, galleryW, 646f, "guild_announcement");
 
             string[] ids = { "normal", "mutant", "spirit", "divine", "sacred" };
-            string[] names = { "普通", "变异", "灵兽", "神兽", "圣兽" };
+            string[] names = { UiText.Get(UiTextIds.GAME_JIANGHU_0046), UiText.Get(UiTextIds.GAME_JUBAOZHAI_0138), UiText.Get(UiTextIds.GAME_JUBAOZHAI_0137), UiText.Get(UiTextIds.GAME_JUBAOZHAI_0139), UiText.Get(UiTextIds.UI_PET_0016) };
             float columnW = (galleryW - 40f) / 5f;
             for (int i = 0; i < ids.Length; i++)
             {
@@ -67,7 +68,7 @@ namespace MmorpgClient.UI.Ugui.Pet
                 const float badgeSize = 148f;
                 const float ringSize = 180f;
                 Art("BadgeArt" + i, panel, (columnW - badgeSize) * 0.5f, 78f, badgeSize, badgeSize, "badge-" + ids[i]).preserveAspect = true;
-                Label("BadgeCaption" + i, panel, 16f, 232f, columnW - 32f, 30f, "徽章", 23f, RichInk, TextAlignmentOptions.Center, role: QdaoUiTypographyRole.Heading);
+                Label("BadgeCaption" + i, panel, 16f, 232f, columnW - 32f, 30f, UiText.Get(UiTextIds.UI_PET_0017), 23f, RichInk, TextAlignmentOptions.Center, role: QdaoUiTypographyRole.Heading);
                 GuildUiArt.Line(panel, "BadgeArtRule" + i, 34f, 268f, columnW - 68f);
                 float portraitSize = ringSize * .74f;
                 var portrait = Art("BadgePetPortrait" + i, panel, (columnW - portraitSize) * 0.5f,
@@ -75,7 +76,7 @@ namespace MmorpgClient.UI.Ugui.Pet
                 portrait.sprite = Selected == null ? CharacterPetArt.Get("round_badge_taiji") : Portrait(Selected);
                 portrait.preserveAspect = true;
                 Art("BadgeRing" + i, panel, (columnW - ringSize) * 0.5f, 282f, ringSize, ringSize, "ring-" + ids[i]).preserveAspect = true;
-                Label("BadgeRingCaption" + i, panel, 16f, 468f, columnW - 32f, 32f, "头像框", 23f, RichInk, TextAlignmentOptions.Center, role: QdaoUiTypographyRole.Heading);
+                Label("BadgeRingCaption" + i, panel, 16f, 468f, columnW - 32f, 32f, UiText.Get(UiTextIds.UI_PET_0018), 23f, RichInk, TextAlignmentOptions.Center, role: QdaoUiTypographyRole.Heading);
             }
 
             GuildUiArt.Line(shell, "PetBadgeFooterRule", startX + 28f, 654f, galleryW - 56f);
@@ -84,15 +85,15 @@ namespace MmorpgClient.UI.Ugui.Pet
             bool primaryAscend = Selected?.NextTier?.CanAscend == true;
             float buttonWidth = isMaxTier ? 410f : 268f;
             Label("PetBadgeCurrent", shell, startX + 34f, 670f, galleryW - buttonWidth - 82f, 34f,
-                "当前阶：" + (string.IsNullOrEmpty(Selected?.CultivationTierName) ? "—" : Selected.CultivationTierName) +
-                "  ·  品质：" + quality + "  ·  当前预览：" + names[_previewBadge],
+                UiText.Get(UiTextIds.UI_PET_0019) + (string.IsNullOrEmpty(Selected?.CultivationTierName) ? "—" : Selected.CultivationTierName) +
+                UiText.Get(UiTextIds.UI_PET_0020) + quality + UiText.Get(UiTextIds.UI_PET_0021) + names[_previewBadge],
                 23f, RichInk, role: QdaoUiTypographyRole.Heading);
             Label("PetBadgeExplanation", shell, startX + 34f, 706f, galleryW - buttonWidth - 82f, 28f,
-                "当前阶由服务器独立身份确定；样式预览不改变宝宝身份、点数或成长。", 19f, Muted);
+                UiText.Get(UiTextIds.UI_PET_0022), 19f, Muted);
 
             var openAscend = ActionButton("PetBadgeOpenAscend", shell, startX + galleryW - buttonWidth - 24f,
                 primaryAscend ? 670f : 675f, buttonWidth, primaryAscend ? FooterPrimaryHeight : FooterSecondaryHeight,
-                isMaxTier ? MaxTierLabel : "灵阶突破",
+                isMaxTier ? MaxTierLabel : UiText.Get(UiTextIds.UI_PET_0023),
                 primaryAscend,
                 () =>
                 {
@@ -129,41 +130,41 @@ namespace MmorpgClient.UI.Ugui.Pet
             const float boxW = 900f, boxH = 600f;
             var panel = Art("PetAscendFrame", _ascendDialog, Mathf.Round((_width - boxW) * 0.5f), 240f, boxW, boxH, "guild_announcement", true).rectTransform;
             Art("PetAscendTitlePlate", panel, 223f, 24f, 454f, 62f, "guild_tab_selected");
-            Label("PetAscendTitle", panel, 238f, 24f, 424f, 62f, $"{pet.Name} · 灵阶突破", 34f, TitleCream,
+            Label("PetAscendTitle", panel, 238f, 24f, 424f, 62f, UiText.Format(UiTextIds.UI_PET_0024,pet.Name), 34f, TitleCream,
                 TextAlignmentOptions.Center, autoSize: true, minSize: 22f, role: QdaoUiTypographyRole.Primary);
             ActionButton("PetAscendClose", panel, boxW - 76f, 16f, 58f, 58f, "", false,
                 () => { _ascendVisible = false; _ascendDialog.gameObject.SetActive(false); }, "guild_close");
 
             var next = pet.NextTier;
             string curKey = string.IsNullOrEmpty(pet.CultivationArtKey) ? TierArtKey(pet.CultivationTier) : pet.CultivationArtKey;
-            string curName = string.IsNullOrEmpty(pet.CultivationTierName) ? "普通" : pet.CultivationTierName;
+            string curName = string.IsNullOrEmpty(pet.CultivationTierName) ? UiText.Get(UiTextIds.GAME_JIANGHU_0046) : pet.CultivationTierName;
 
             Art("PetAscendCurBadge", panel, 182f, 106f, 136f, 136f, "badge-" + curKey).preserveAspect = true;
-            Label("PetAscendCurName", panel, 150f, 246f, 200f, 34f, $"当前：{curName}", 24f, RichInk, TextAlignmentOptions.Center, role: QdaoUiTypographyRole.Heading);
+            Label("PetAscendCurName", panel, 150f, 246f, 200f, 34f, UiText.Format(UiTextIds.UI_PET_0025,curName), 24f, RichInk, TextAlignmentOptions.Center, role: QdaoUiTypographyRole.Heading);
             // SimKai 原生支持 ─ (U+2500) 与 → (U+2192)，杜绝缺失字形豆腐块
             Label("PetAscendArrow", panel, 386f, 152f, 128f, 46f, "──→", 34f, Green, TextAlignmentOptions.Center, role: QdaoUiTypographyRole.Heading);
             string nextKey = string.IsNullOrEmpty(next.NextArtKey) ? TierArtKey(next.NextTier) : next.NextArtKey;
             Art("PetAscendNextBadge", panel, boxW - 318f, 106f, 136f, 136f, "badge-" + nextKey).preserveAspect = true;
-            Label("PetAscendNextName", panel, boxW - 350f, 246f, 200f, 34f, $"突破至：{next.NextTierName}", 24f, Green, TextAlignmentOptions.Center, role: QdaoUiTypographyRole.Heading);
+            Label("PetAscendNextName", panel, boxW - 350f, 246f, 200f, 34f, UiText.Format(UiTextIds.UI_PET_0026,next.NextTierName), 24f, Green, TextAlignmentOptions.Center, role: QdaoUiTypographyRole.Heading);
 
             var infoPlate = Art("PetAscendInfoCard", panel, 68f, 294f, boxW - 136f, 204f, "mail_row_normal").rectTransform;
             string curTotal = EntryState?.TotalPoints.ToString() ?? "—";
             Art("PetAscendRequirementsHeader", infoPlate, 0f, 0f, boxW - 136f, 38f, "guild_table_header");
-            Label("PetAscendRequirementsTitle", infoPlate, 28f, 0f, boxW - 192f, 38f, "突破条件", 22f, Muted);
+            Label("PetAscendRequirementsTitle", infoPlate, 28f, 0f, boxW - 192f, 38f, UiText.Get(UiTextIds.UI_PET_0027), 22f, Muted);
             Label("PetAscendReqLevel", infoPlate, 28f, 42f, boxW - 192f, 34f,
-                $"宝宝等级要求：{pet.Level} / {next.MinPetLevel} 级", 22f, pet.Level >= next.MinPetLevel ? RichInk : new Color32(158, 56, 40, 255));
+                UiText.Format(UiTextIds.UI_PET_0028,pet.Level,next.MinPetLevel), 22f, pet.Level >= next.MinPetLevel ? RichInk : new Color32(158, 56, 40, 255));
             GuildUiArt.Line(infoPlate, "PetAscendLevelRule", 18f, 78f, boxW - 172f);
             Label("PetAscendReqItem", infoPlate, 28f, 80f, boxW - 192f, 34f,
-                $"悟道残页：{next.OwnedItemCount} / {next.CostItemCount}", 22f, next.OwnedItemCount >= next.CostItemCount ? RichInk : new Color32(158, 56, 40, 255));
+                UiText.Format(UiTextIds.UI_PET_0029,next.OwnedItemCount,next.CostItemCount), 22f, next.OwnedItemCount >= next.CostItemCount ? RichInk : new Color32(158, 56, 40, 255));
             GuildUiArt.Line(infoPlate, "PetAscendMaterialRule", 18f, 116f, boxW - 172f);
             Label("PetAscendReqGold", infoPlate, 28f, 118f, boxW - 192f, 34f,
-                $"消耗银两：{next.CostGold:N0} · 条目总预算：{curTotal} → {20UL + next.BonusEntryPoints} 点", 22f, RichInk);
+                UiText.Format(UiTextIds.UI_PET_0030,next.CostGold,curTotal,20UL + next.BonusEntryPoints), 22f, RichInk);
             _ascendHint = Label("PetAscendBlockHint", infoPlate, 28f, 158f, boxW - 192f, 36f, "", 20f, Muted);
 
             bool pendingRetry = _client?.HasPendingTierAscension(pet.PetId) == true;
             _ascendConfirm = ActionButton("PetAscendConfirm", panel, 188f, 512f, 260f, FooterPrimaryHeight,
-                pendingRetry ? "重试突破" : "确认突破", true, ExecuteAscendTier, null, 27f);
-            ActionButton("PetAscendCancel", panel, 472f, 517f, 229f, FooterSecondaryHeight, "取消", false,
+                pendingRetry ? UiText.Get(UiTextIds.UI_PET_0031) : UiText.Get(UiTextIds.UI_PET_0032), true, ExecuteAscendTier, null, 27f);
+            ActionButton("PetAscendCancel", panel, 472f, 517f, 229f, FooterSecondaryHeight, UiText.Get(UiTextIds.COMMON_CANCEL), false,
                 () => { _ascendVisible = false; _ascendDialog.gameObject.SetActive(false); }, null, 25f);
             RefreshAscendDialogButtons();
         }
@@ -176,15 +177,15 @@ namespace MmorpgClient.UI.Ugui.Pet
             bool retry = pet != null && _client?.HasPendingTierAscension(pet.PetId) == true;
             _ascendConfirm.interactable = CanConfirmAscend(pet);
             if (_ascendHint == null || next == null) return;
-            _ascendHint.text = BattleLocked ? "战斗中不可进行灵阶突破。"
-                : HasDraft ? "请先保存或放弃培养草稿，再进行灵阶突破。"
-                : _ascendPending ? "正在提交灵阶突破，等待服务器确认…"
+            _ascendHint.text = BattleLocked ? UiText.Get(UiTextIds.UI_PET_0033)
+                : HasDraft ? UiText.Get(UiTextIds.UI_PET_0034)
+                : _ascendPending ? UiText.Get(UiTextIds.UI_PET_0035)
                 : _ascendError != null ? _ascendError
-                : retry ? "上次突破结果尚未确认，可重试原请求。"
+                : retry ? UiText.Get(UiTextIds.UI_PET_0036)
                 : !next.CanAscend && next.BlockTipId != 0 ? PetClient.DescribeTip("", new TipInfoMessage { Id = next.BlockTipId })
-                : !next.CanAscend ? "尚未满足突破条件。"
-                : !CanWrite ? "当前无法进行灵阶突破。"
-                : "确认后将消耗上述材料和银两。";
+                : !next.CanAscend ? UiText.Get(UiTextIds.UI_PET_0037)
+                : !CanWrite ? UiText.Get(UiTextIds.GAME_PET_0035)
+                : UiText.Get(UiTextIds.UI_PET_0038);
             _ascendHint.color = _ascendConfirm.interactable && _ascendError == null ? Muted : new Color32(158, 56, 40, 255);
         }
 
@@ -196,7 +197,7 @@ namespace MmorpgClient.UI.Ugui.Pet
             ulong petId = pet.PetId;
             _ascendError = null;
             _ascendPending = true;
-            _message = "正在提交灵阶突破，等待服务器确认…";
+            _message = UiText.Get(UiTextIds.UI_PET_0035);
             RefreshFields();
             client.AscendTier(petId, pet.CultivationTier, (success, newTier, _, error) =>
             {
@@ -206,11 +207,11 @@ namespace MmorpgClient.UI.Ugui.Pet
                 if (success)
                 {
                     _ascendVisible = false;
-                    _message = $"灵阶突破成功！已升至 {Selected?.CultivationTierName ?? $"第{newTier}阶"}。";
+                    _message = UiText.Format(UiTextIds.UI_PET_0040,Selected?.CultivationTierName ?? UiText.Format(UiTextIds.UI_PET_0039,newTier));
                 }
                 else
                 {
-                    _message = _ascendError = error ?? "灵阶突破未成功，请重试。";
+                    _message = _ascendError = error ?? UiText.Get(UiTextIds.UI_PET_0041);
                 }
                 Render();
             });

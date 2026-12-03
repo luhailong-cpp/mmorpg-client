@@ -4,6 +4,7 @@ using System.Globalization;
 using System.Text;
 using MmorpgClient.Net;
 using MmorpgClient.Table;
+using MmorpgClient.Localization;
 
 namespace MmorpgClient.Game.SpiritShop
 {
@@ -219,11 +220,11 @@ namespace MmorpgClient.Game.SpiritShop
 
         public static string TabName(uint tabId) => tabId switch
         {
-            TabStarterPacks => "首套提速",
-            TabAdvancement => "精进配套",
-            TabAppearanceAndConvenience => "外观便利",
-            TabFestival => "节庆特惠",
-            _ => "百宝阁",
+            TabStarterPacks => UiText.Get(UiTextIds.GAME_SPIRITSHOP_0006),
+            TabAdvancement => UiText.Get(UiTextIds.GAME_SPIRITSHOP_0007),
+            TabAppearanceAndConvenience => UiText.Get(UiTextIds.GAME_SPIRITSHOP_0008),
+            TabFestival => UiText.Get(UiTextIds.GAME_SPIRITSHOP_0009),
+            _ => UiText.Get(UiTextIds.GAME_SPIRITSHOP_0010),
         };
 
         public static bool IsChooseOne(global::SpiritShopGoodsView goods)
@@ -250,23 +251,23 @@ namespace MmorpgClient.Game.SpiritShop
             fold = Math.Max(0.1, Math.Min(9.9, fold));
             double roundedInt = Math.Round(fold);
             if (Math.Abs(fold - roundedInt) < 0.05)
-                return $"{((int)roundedInt).ToString(CultureInfo.InvariantCulture)}折";
-            return $"{fold.ToString("0.0", CultureInfo.InvariantCulture)}折";
+                return UiText.Format(UiTextIds.GAME_APPEARANCE_0165,((int)roundedInt).ToString(CultureInfo.InvariantCulture));
+            return UiText.Format(UiTextIds.GAME_APPEARANCE_0165,fold.ToString("0.0", CultureInfo.InvariantCulture));
         }
 
         public static string FormatRemainingTime(ulong endTimeMs, ulong serverNowMs)
         {
             if (endTimeMs == 0) return string.Empty;
-            if (serverNowMs == 0 || serverNowMs >= endTimeMs) return "活动已结束";
+            if (serverNowMs == 0 || serverNowMs >= endTimeMs) return UiText.Get(UiTextIds.GAME_SPIRITSHOP_0011);
             ulong sec = (endTimeMs - serverNowMs) / 1000UL;
             ulong days = sec / 86400UL;
             ulong hours = (sec % 86400UL) / 3600UL;
             ulong mins = (sec % 3600UL) / 60UL;
             ulong remSec = sec % 60UL;
-            if (days > 0) return $"剩余 {days}天{hours}小时";
-            if (hours > 0) return $"剩余 {hours}小时{mins}分";
-            if (mins > 0) return $"剩余 {mins}分{remSec}秒";
-            return $"剩余 {Math.Max(1UL, remSec)}秒";
+            if (days > 0) return UiText.Format(UiTextIds.GAME_SPIRITSHOP_0012,days,hours);
+            if (hours > 0) return UiText.Format(UiTextIds.GAME_SPIRITSHOP_0013,hours,mins);
+            if (mins > 0) return UiText.Format(UiTextIds.GAME_SPIRITSHOP_0014,mins,remSec);
+            return UiText.Format(UiTextIds.GAME_SPIRITSHOP_0015,Math.Max(1UL, remSec));
         }
 
         public static string CurrencyName(uint currencyType) => MmorpgClient.Game.Common.CurrencyLabels.Name(currencyType);
@@ -371,36 +372,36 @@ namespace MmorpgClient.Game.SpiritShop
 
         public static string DescribeBlock(SpiritShopBuyBlock block) => block switch
         {
-            SpiritShopBuyBlock.NotReady => "尚未连接到游戏。",
-            SpiritShopBuyBlock.InBattle => "战斗或观战中无法购买，请结束后再试。",
-            SpiritShopBuyBlock.InvalidGoods => "该商品已下架或暂不出售。",
-            SpiritShopBuyBlock.InvalidCount => "购买数量不合法。",
-            SpiritShopBuyBlock.LimitReached => "该商品已达限购上限。",
-            SpiritShopBuyBlock.GroupLimitReached => "该类提速包已达终身限购总额。",
-            SpiritShopBuyBlock.SaleEnded => "该限时商品活动已结束，请刷新货架。",
+            SpiritShopBuyBlock.NotReady => UiText.Get(UiTextIds.GAME_AFKPASS_0032),
+            SpiritShopBuyBlock.InBattle => UiText.Get(UiTextIds.GAME_SPIRITSHOP_0016),
+            SpiritShopBuyBlock.InvalidGoods => UiText.Get(UiTextIds.GAME_SPIRITSHOP_0017),
+            SpiritShopBuyBlock.InvalidCount => UiText.Get(UiTextIds.GAME_SPIRITSHOP_0018),
+            SpiritShopBuyBlock.LimitReached => UiText.Get(UiTextIds.GAME_SPIRITSHOP_0019),
+            SpiritShopBuyBlock.GroupLimitReached => UiText.Get(UiTextIds.GAME_SPIRITSHOP_0020),
+            SpiritShopBuyBlock.SaleEnded => UiText.Get(UiTextIds.GAME_SPIRITSHOP_0021),
             _ => string.Empty,
         };
 
         public static string DescribeTip(uint tipId) => tipId switch
         {
-            (uint)spirit_shop_error.KSpiritShopUnavailable => "灵石百宝阁暂不可用，请稍后再试。",
-            (uint)spirit_shop_error.KSpiritShopGoodsOffShelf => "该商品已下架或暂不出售。",
-            (uint)spirit_shop_error.KSpiritShopPriceChanged => "商品价格或内容已更新，已为您刷新货架。",
-            (uint)spirit_shop_error.KSpiritShopInvalidCount => "购买数量不合法。",
-            (uint)spirit_shop_error.KSpiritShopLimitReached => "该商品已达限购上限。",
-            (uint)spirit_shop_error.KSpiritShopGroupLimitReached => "该类提速包已达终身限购总额。",
-            (uint)spirit_shop_error.KSpiritShopCurrencyNotEnough => "灵石不足，请先充值灵石（活动赠送绑定灵石不可用于官方直售）。",
-            (uint)spirit_shop_error.KSpiritShopBagFull => "背包空间不足，请清理后再试。",
-            (uint)spirit_shop_error.KSpiritShopFrozen => "角色当前状态无法购买，请稍后再试。",
-            (uint)spirit_shop_error.KSpiritShopInBattle => "战斗中无法购买，请待战斗结束后再试。",
-            (uint)spirit_shop_error.KSpiritShopItemBlocked => "该物品当前被禁止获取。",
-            (uint)spirit_shop_error.KSpiritShopNotInSaleWindow => "该商品暂未开售或活动已结束。",
-            (uint)spirit_shop_error.KSpiritShopLevelNotMet => "角色等级未满足该商品购买条件。",
-            (uint)spirit_shop_error.KSpiritShopInvalidChoice => "所选礼盒物品无效，请重新选择。",
-            (uint)common_error.KRateLimitExceeded => "操作太快了，请稍候再试。",
-            (uint)common_error.KServiceUnavailable => "百宝阁服务暂时不可用，请稍后再试。",
-            (uint)common_error.KInvalidParameter => "请求参数无效，请刷新货架后重试。",
-            _ => $"购买失败（错误码 {tipId}）。",
+            (uint)spirit_shop_error.KSpiritShopUnavailable => UiText.Get(UiTextIds.GAME_SPIRITSHOP_0022),
+            (uint)spirit_shop_error.KSpiritShopGoodsOffShelf => UiText.Get(UiTextIds.GAME_SPIRITSHOP_0017),
+            (uint)spirit_shop_error.KSpiritShopPriceChanged => UiText.Get(UiTextIds.GAME_SPIRITSHOP_0023),
+            (uint)spirit_shop_error.KSpiritShopInvalidCount => UiText.Get(UiTextIds.GAME_SPIRITSHOP_0018),
+            (uint)spirit_shop_error.KSpiritShopLimitReached => UiText.Get(UiTextIds.GAME_SPIRITSHOP_0019),
+            (uint)spirit_shop_error.KSpiritShopGroupLimitReached => UiText.Get(UiTextIds.GAME_SPIRITSHOP_0020),
+            (uint)spirit_shop_error.KSpiritShopCurrencyNotEnough => UiText.Get(UiTextIds.GAME_SPIRITSHOP_0024),
+            (uint)spirit_shop_error.KSpiritShopBagFull => UiText.Get(UiTextIds.GAME_SPIRITSHOP_0025),
+            (uint)spirit_shop_error.KSpiritShopFrozen => UiText.Get(UiTextIds.GAME_SPIRITSHOP_0026),
+            (uint)spirit_shop_error.KSpiritShopInBattle => UiText.Get(UiTextIds.GAME_SPIRITSHOP_0027),
+            (uint)spirit_shop_error.KSpiritShopItemBlocked => UiText.Get(UiTextIds.GAME_SPIRITSHOP_0028),
+            (uint)spirit_shop_error.KSpiritShopNotInSaleWindow => UiText.Get(UiTextIds.GAME_SPIRITSHOP_0029),
+            (uint)spirit_shop_error.KSpiritShopLevelNotMet => UiText.Get(UiTextIds.GAME_SPIRITSHOP_0030),
+            (uint)spirit_shop_error.KSpiritShopInvalidChoice => UiText.Get(UiTextIds.GAME_SPIRITSHOP_0031),
+            (uint)common_error.KRateLimitExceeded => UiText.Get(UiTextIds.GAME_AFKPASS_0028),
+            (uint)common_error.KServiceUnavailable => UiText.Get(UiTextIds.GAME_SPIRITSHOP_0032),
+            (uint)common_error.KInvalidParameter => UiText.Get(UiTextIds.GAME_SPIRITSHOP_0033),
+            _ => UiText.Format(UiTextIds.GAME_SPIRITSHOP_0034,tipId),
         };
 
         public static bool TipMeansStale(uint tipId) =>
@@ -419,21 +420,21 @@ namespace MmorpgClient.Game.SpiritShop
             if (row != null && !string.IsNullOrWhiteSpace(row.Name)) return row.Name;
             return itemConfigId switch
             {
-                ItemCraftMaterial => "打造材料",
-                ItemRefineStone => "百炼石",
-                ItemRenameCard => "角色改名卡",
-                ItemAppearanceCard => "角色形象卡",
-                ItemStarGuaranteeCharm => "定星保底符",
-                ItemCelestialInk => "天工秘墨",
-                ItemUnsealTalisman => "解封剥离符",
-                ItemInheritTalisman => "流派副套继承符",
-                ItemPetMorphCard => "灵宠幻化符",
-                ItemSkillVfxCard => "技能特效卷",
-                ItemShowcaseVoucher => "排面装饰券",
-                ItemCityLantern => "天墉灵灯",
-                ItemCityFirework => "庆功烟花",
-                ItemCityTeaTable => "仙茶同乐席",
-                _ => $"道具#{itemConfigId}",
+                ItemCraftMaterial => UiText.Get(UiTextIds.GAME_SPIRITSHOP_0035),
+                ItemRefineStone => UiText.Get(UiTextIds.GAME_SPIRITSHOP_0036),
+                ItemRenameCard => UiText.Get(UiTextIds.GAME_SPIRITSHOP_0037),
+                ItemAppearanceCard => UiText.Get(UiTextIds.GAME_SPIRITSHOP_0038),
+                ItemStarGuaranteeCharm => UiText.Get(UiTextIds.GAME_SPIRITSHOP_0039),
+                ItemCelestialInk => UiText.Get(UiTextIds.GAME_SPIRITSHOP_0040),
+                ItemUnsealTalisman => UiText.Get(UiTextIds.GAME_SPIRITSHOP_0041),
+                ItemInheritTalisman => UiText.Get(UiTextIds.GAME_SPIRITSHOP_0042),
+                ItemPetMorphCard => UiText.Get(UiTextIds.GAME_SPIRITSHOP_0043),
+                ItemSkillVfxCard => UiText.Get(UiTextIds.GAME_SPIRITSHOP_0044),
+                ItemShowcaseVoucher => UiText.Get(UiTextIds.GAME_SPIRITSHOP_0045),
+                ItemCityLantern => UiText.Get(UiTextIds.GAME_SPIRITSHOP_0046),
+                ItemCityFirework => UiText.Get(UiTextIds.GAME_SPIRITSHOP_0047),
+                ItemCityTeaTable => UiText.Get(UiTextIds.GAME_SPIRITSHOP_0048),
+                _ => UiText.Format(UiTextIds.GAME_JUBAOZHAI_0031,itemConfigId),
             };
         }
 
@@ -442,7 +443,7 @@ namespace MmorpgClient.Game.SpiritShop
             if (item == null || item.ItemConfigId == 0) return string.Empty;
             uint safeCount = Math.Max(1u, count);
             ulong total = (ulong)item.ItemCount * safeCount;
-            string suffix = item.Bound ? "(绑定)" : string.Empty;
+            string suffix = item.Bound ? UiText.Get(UiTextIds.GAME_SPIRITSHOP_0049) : string.Empty;
             return $"{ResolveItemName(item.ItemConfigId)}×{total.ToString(CultureInfo.InvariantCulture)}{suffix}";
         }
 
@@ -455,7 +456,7 @@ namespace MmorpgClient.Game.SpiritShop
                 if (chosenIndex >= 0 && chosenIndex < goods.Items.Count)
                     return FormatSingleItem(goods.Items[chosenIndex], safeCount);
                 var sbChoice = new StringBuilder(96);
-                sbChoice.Append("任选 1 项：");
+                sbChoice.Append(UiText.Get(UiTextIds.GAME_SPIRITSHOP_0050));
                 bool first = true;
                 for (int i = 0; i < goods.Items.Count; i++)
                 {
@@ -483,21 +484,21 @@ namespace MmorpgClient.Game.SpiritShop
             if (goods == null) return string.Empty;
             if (goods.LimitGroupId > 0 && group != null)
             {
-                string cycle = group.ResetKind == 1 ? "本周" : "终身";
-                return $"{cycle}共享限购：已用 {group.UsedWeight}/{group.MaxWeight}（本次占 {goods.LimitGroupWeight}/份）";
+                string cycle = group.ResetKind == 1 ? UiText.Get(UiTextIds.GAME_SPIRITSHOP_0051) : UiText.Get(UiTextIds.GAME_SPIRITSHOP_0052);
+                return UiText.Format(UiTextIds.GAME_SPIRITSHOP_0053,cycle,group.UsedWeight,group.MaxWeight,goods.LimitGroupWeight);
             }
             if (goods.LimitCount > 0)
             {
-                string cycle = goods.LimitResetKind == 1 ? "本周" : "终身";
-                return $"{cycle}限购：{goods.BoughtCount}/{goods.LimitCount} 份";
+                string cycle = goods.LimitResetKind == 1 ? UiText.Get(UiTextIds.GAME_SPIRITSHOP_0051) : UiText.Get(UiTextIds.GAME_SPIRITSHOP_0052);
+                return UiText.Format(UiTextIds.GAME_SPIRITSHOP_0054,cycle,goods.BoughtCount,goods.LimitCount);
             }
-            return "不限购（单次最多 " + EffectiveMaxBuyPerRequest(goods) + " 份）";
+            return UiText.Get(UiTextIds.GAME_SPIRITSHOP_0055) + EffectiveMaxBuyPerRequest(goods) + UiText.Get(UiTextIds.GAME_SPIRITSHOP_0056);
         }
 
         public static string PurchasedText(global::SpiritShopGoodsView goods, uint count)
         {
-            string name = !string.IsNullOrWhiteSpace(goods?.Name) ? goods.Name : "商品";
-            return count <= 1 ? $"已购买「{name}」，物品已发放至背包。" : $"已购买「{name}」×{count}，物品已发放至背包。";
+            string name = !string.IsNullOrWhiteSpace(goods?.Name) ? goods.Name : UiText.Get(UiTextIds.GAME_SPIRITSHOP_0057);
+            return count <= 1 ? UiText.Format(UiTextIds.GAME_SPIRITSHOP_0058,name) : UiText.Format(UiTextIds.GAME_SPIRITSHOP_0059,name,count);
         }
     }
 }

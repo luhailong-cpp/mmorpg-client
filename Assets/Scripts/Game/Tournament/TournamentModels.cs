@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Globalization;
 using Match;
+using MmorpgClient.Localization;
 
 namespace MmorpgClient.Game.Tournament
 {
@@ -12,41 +13,41 @@ namespace MmorpgClient.Game.Tournament
     {
         public static string StageDisplayName(TournamentStage stage) => stage switch
         {
-            TournamentStage.Registration => "赛季报名",
-            TournamentStage.Qualifier => "宽窗海选",
-            TournamentStage.Knockout => "全服淘汰赛",
-            TournamentStage.Settled => "封榜发奖",
-            _ => "未开启",
+            TournamentStage.Registration => UiText.Get(UiTextIds.GAME_TOURNAMENT_0090),
+            TournamentStage.Qualifier => UiText.Get(UiTextIds.GAME_TOURNAMENT_0091),
+            TournamentStage.Knockout => UiText.Get(UiTextIds.GAME_TOURNAMENT_0092),
+            TournamentStage.Settled => UiText.Get(UiTextIds.GAME_TOURNAMENT_0093),
+            _ => UiText.Get(UiTextIds.GAME_TOURNAMENT_0094),
         };
 
         public static string SquadStateDisplayName(TournamentSquadState state) => state switch
         {
-            TournamentSquadState.Draft => "筹备中",
-            TournamentSquadState.Registered => "已锁定报名",
-            TournamentSquadState.Eliminated => "已止步",
-            TournamentSquadState.Champion => "全服总冠军",
-            TournamentSquadState.Disbanded => "已解散",
-            _ => "未入队",
+            TournamentSquadState.Draft => UiText.Get(UiTextIds.GAME_TOURNAMENT_0095),
+            TournamentSquadState.Registered => UiText.Get(UiTextIds.GAME_TOURNAMENT_0096),
+            TournamentSquadState.Eliminated => UiText.Get(UiTextIds.GAME_TOURNAMENT_0097),
+            TournamentSquadState.Champion => UiText.Get(UiTextIds.GAME_TOURNAMENT_0098),
+            TournamentSquadState.Disbanded => UiText.Get(UiTextIds.GAME_TOURNAMENT_0099),
+            _ => UiText.Get(UiTextIds.GAME_TOURNAMENT_0100),
         };
 
         public static string MemberRoleDisplayName(TournamentMemberRole role) => role switch
         {
-            TournamentMemberRole.Captain => "队长",
-            TournamentMemberRole.Starter => "首发",
-            TournamentMemberRole.Substitute => "替补",
-            _ => "成员",
+            TournamentMemberRole.Captain => UiText.Get(UiTextIds.GAME_TOURNAMENT_0101),
+            TournamentMemberRole.Starter => UiText.Get(UiTextIds.GAME_TOURNAMENT_0102),
+            TournamentMemberRole.Substitute => UiText.Get(UiTextIds.GAME_TOURNAMENT_0103),
+            _ => UiText.Get(UiTextIds.GAME_TOURNAMENT_0104),
         };
 
         public static string MatchStateDisplayName(TournamentMatchState state) => state switch
         {
-            TournamentMatchState.WaitingOpponent => "等待就绪",
-            TournamentMatchState.Ready => "备战中",
-            TournamentMatchState.InBattle => "激战中",
-            TournamentMatchState.Finished => "已决出",
-            TournamentMatchState.Bye => "轮空晋级",
-            TournamentMatchState.Forfeit => "超时裁决",
-            TournamentMatchState.Intermission => "局间换阵",
-            _ => "待开赛",
+            TournamentMatchState.WaitingOpponent => UiText.Get(UiTextIds.GAME_TOURNAMENT_0105),
+            TournamentMatchState.Ready => UiText.Get(UiTextIds.GAME_TOURNAMENT_0106),
+            TournamentMatchState.InBattle => UiText.Get(UiTextIds.GAME_TOURNAMENT_0107),
+            TournamentMatchState.Finished => UiText.Get(UiTextIds.GAME_TOURNAMENT_0108),
+            TournamentMatchState.Bye => UiText.Get(UiTextIds.GAME_TOURNAMENT_0109),
+            TournamentMatchState.Forfeit => UiText.Get(UiTextIds.GAME_TOURNAMENT_0110),
+            TournamentMatchState.Intermission => UiText.Get(UiTextIds.GAME_TOURNAMENT_0111),
+            _ => UiText.Get(UiTextIds.GAME_TOURNAMENT_0112),
         };
 
         /// <summary>V2 五行地脉展示元数据（文字说明与配色解耦，绝不单靠颜色区分）。</summary>
@@ -75,11 +76,11 @@ namespace MmorpgClient.Game.Tournament
 
         public static readonly TournamentLeylineInfo[] AllLeylines =
         {
-            new TournamentLeylineInfo(TournamentLeylineElement.TournamentLeylineMetal, "金锐", "金锐灵脉", "全体暴击率 +5%，破防直伤 +4%", "v2-a-element-metal"),
-            new TournamentLeylineInfo(TournamentLeylineElement.TournamentLeylineWood,  "木生", "木生灵脉", "全体治疗与护盾效果 +10%", "v2-a-element-wood"),
-            new TournamentLeylineInfo(TournamentLeylineElement.TournamentLeylineWater, "水润", "水润灵脉", "每回合初恢复 5% 法力，控制抗性 +8%", "v2-a-element-water"),
-            new TournamentLeylineInfo(TournamentLeylineElement.TournamentLeylineFire,  "火炽", "火炽灵脉", "全体技能与普攻伤害 +6%", "v2-a-element-fire"),
-            new TournamentLeylineInfo(TournamentLeylineElement.TournamentLeylineEarth, "土厚", "土厚灵脉", "全体受击伤害 -5%，首回合开场护盾 +8%", "v2-a-element-earth"),
+            new TournamentLeylineInfo(TournamentLeylineElement.TournamentLeylineMetal, UiText.Get(UiTextIds.GAME_TOURNAMENT_0113), UiText.Get(UiTextIds.GAME_TOURNAMENT_0114), UiText.Get(UiTextIds.GAME_TOURNAMENT_0115), "v2-a-element-metal"),
+            new TournamentLeylineInfo(TournamentLeylineElement.TournamentLeylineWood,  UiText.Get(UiTextIds.GAME_TOURNAMENT_0116), UiText.Get(UiTextIds.GAME_TOURNAMENT_0117), UiText.Get(UiTextIds.GAME_TOURNAMENT_0118), "v2-a-element-wood"),
+            new TournamentLeylineInfo(TournamentLeylineElement.TournamentLeylineWater, UiText.Get(UiTextIds.GAME_TOURNAMENT_0119), UiText.Get(UiTextIds.GAME_TOURNAMENT_0120), UiText.Get(UiTextIds.GAME_TOURNAMENT_0121), "v2-a-element-water"),
+            new TournamentLeylineInfo(TournamentLeylineElement.TournamentLeylineFire,  UiText.Get(UiTextIds.GAME_TOURNAMENT_0122), UiText.Get(UiTextIds.GAME_TOURNAMENT_0123), UiText.Get(UiTextIds.GAME_TOURNAMENT_0124), "v2-a-element-fire"),
+            new TournamentLeylineInfo(TournamentLeylineElement.TournamentLeylineEarth, UiText.Get(UiTextIds.GAME_TOURNAMENT_0125), UiText.Get(UiTextIds.GAME_TOURNAMENT_0126), UiText.Get(UiTextIds.GAME_TOURNAMENT_0127), "v2-a-element-earth"),
         };
 
         public static TournamentLeylineInfo GetLeylineInfo(TournamentLeylineElement element) => element switch
@@ -89,7 +90,7 @@ namespace MmorpgClient.Game.Tournament
             TournamentLeylineElement.TournamentLeylineWater => AllLeylines[2],
             TournamentLeylineElement.TournamentLeylineFire => AllLeylines[3],
             TournamentLeylineElement.TournamentLeylineEarth => AllLeylines[4],
-            _ => new TournamentLeylineInfo(TournamentLeylineElement.TournamentLeylineUnspecified, "无脉", "常规赛场", "本场未启用五行灵脉加成", string.Empty),
+            _ => new TournamentLeylineInfo(TournamentLeylineElement.TournamentLeylineUnspecified, UiText.Get(UiTextIds.GAME_TOURNAMENT_0128), UiText.Get(UiTextIds.GAME_TOURNAMENT_0129), UiText.Get(UiTextIds.GAME_TOURNAMENT_0130), string.Empty),
         };
 
         /// <summary>V2 观战预设喝彩条目（严格白名单 1..6，与服务端及 phrase-01..06 完整对应）。</summary>
@@ -111,12 +112,12 @@ namespace MmorpgClient.Game.Tournament
 
         public static readonly TournamentSpectateCheerPreset[] SpectateCheerPresets =
         {
-            new TournamentSpectateCheerPreset(1u, "道友加油", "v2-c-phrase-01", false),
-            new TournamentSpectateCheerPreset(2u, "稳住阵脚", "v2-c-phrase-02", false),
-            new TournamentSpectateCheerPreset(3u, "妙法天成", "v2-c-phrase-03", true),
-            new TournamentSpectateCheerPreset(4u, "配合无间", "v2-c-phrase-04", false),
-            new TournamentSpectateCheerPreset(5u, "逆转乾坤", "v2-c-phrase-05", false),
-            new TournamentSpectateCheerPreset(6u, "一战封神", "v2-c-phrase-06", false),
+            new TournamentSpectateCheerPreset(1u, UiText.Get(UiTextIds.GAME_TOURNAMENT_0131), "v2-c-phrase-01", false),
+            new TournamentSpectateCheerPreset(2u, UiText.Get(UiTextIds.GAME_TOURNAMENT_0132), "v2-c-phrase-02", false),
+            new TournamentSpectateCheerPreset(3u, UiText.Get(UiTextIds.GAME_TOURNAMENT_0133), "v2-c-phrase-03", true),
+            new TournamentSpectateCheerPreset(4u, UiText.Get(UiTextIds.GAME_TOURNAMENT_0134), "v2-c-phrase-04", false),
+            new TournamentSpectateCheerPreset(5u, UiText.Get(UiTextIds.GAME_TOURNAMENT_0135), "v2-c-phrase-05", false),
+            new TournamentSpectateCheerPreset(6u, UiText.Get(UiTextIds.GAME_TOURNAMENT_0136), "v2-c-phrase-06", false),
         };
 
         public static bool TryGetCheerPreset(uint phraseId, out TournamentSpectateCheerPreset preset)
@@ -149,10 +150,10 @@ namespace MmorpgClient.Game.Tournament
 
         public static string MatchPhaseDisplayName(TournamentMatchPhase phase) => phase switch
         {
-            TournamentMatchPhase.Qualifier => "海选赛",
-            TournamentMatchPhase.Knockout => "淘汰赛",
-            TournamentMatchPhase.Warmup => "热身演练",
-            _ => "赛程",
+            TournamentMatchPhase.Qualifier => UiText.Get(UiTextIds.GAME_TOURNAMENT_0137),
+            TournamentMatchPhase.Knockout => UiText.Get(UiTextIds.GAME_TOURNAMENT_0138),
+            TournamentMatchPhase.Warmup => UiText.Get(UiTextIds.GAME_TOURNAMENT_0139),
+            _ => UiText.Get(UiTextIds.GAME_TOURNAMENT_0140),
         };
 
         /// <summary>V3 官方预设 8 枚道家战队纹章元数据（严格白名单 1..8，零玩家自由上传图片）。</summary>
@@ -174,14 +175,14 @@ namespace MmorpgClient.Game.Tournament
 
         public static readonly TournamentEmblemInfo[] AllEmblems =
         {
-            new TournamentEmblemInfo(1u, "青剑", "剑", "v3-g-emblem-01"),
-            new TournamentEmblemInfo(2u, "太极", "极", "v3-g-emblem-02"),
-            new TournamentEmblemInfo(3u, "丹炉", "炉", "v3-g-emblem-03"),
-            new TournamentEmblemInfo(4u, "青莲", "莲", "v3-g-emblem-04"),
-            new TournamentEmblemInfo(5u, "玄鹤", "鹤", "v3-g-emblem-05"),
-            new TournamentEmblemInfo(6u, "雷印", "雷", "v3-g-emblem-06"),
-            new TournamentEmblemInfo(7u, "八卦", "卦", "v3-g-emblem-07"),
-            new TournamentEmblemInfo(8u, "云鼎", "鼎", "v3-g-emblem-08"),
+            new TournamentEmblemInfo(1u, UiText.Get(UiTextIds.GAME_TOURNAMENT_0141), UiText.Get(UiTextIds.GAME_JUBAOZHAI_0144), "v3-g-emblem-01"),
+            new TournamentEmblemInfo(2u, UiText.Get(UiTextIds.GAME_TOURNAMENT_0142), UiText.Get(UiTextIds.GAME_TOURNAMENT_0143), "v3-g-emblem-02"),
+            new TournamentEmblemInfo(3u, UiText.Get(UiTextIds.GAME_TOURNAMENT_0144), UiText.Get(UiTextIds.GAME_TOURNAMENT_0145), "v3-g-emblem-03"),
+            new TournamentEmblemInfo(4u, UiText.Get(UiTextIds.GAME_TOURNAMENT_0146), UiText.Get(UiTextIds.GAME_TOURNAMENT_0147), "v3-g-emblem-04"),
+            new TournamentEmblemInfo(5u, UiText.Get(UiTextIds.GAME_TOURNAMENT_0148), UiText.Get(UiTextIds.GAME_TOURNAMENT_0149), "v3-g-emblem-05"),
+            new TournamentEmblemInfo(6u, UiText.Get(UiTextIds.GAME_TOURNAMENT_0150), UiText.Get(UiTextIds.GAME_TOURNAMENT_0151), "v3-g-emblem-06"),
+            new TournamentEmblemInfo(7u, UiText.Get(UiTextIds.GAME_TOURNAMENT_0152), UiText.Get(UiTextIds.GAME_TOURNAMENT_0153), "v3-g-emblem-07"),
+            new TournamentEmblemInfo(8u, UiText.Get(UiTextIds.GAME_TOURNAMENT_0154), UiText.Get(UiTextIds.GAME_TOURNAMENT_0155), "v3-g-emblem-08"),
         };
 
         public static uint NormalizeEmblemId(uint emblemId) =>
@@ -192,9 +193,9 @@ namespace MmorpgClient.Game.Tournament
 
         public static string PredictionResultDisplayName(uint resultState) => resultState switch
         {
-            1u => "猜中",
-            2u => "未中",
-            _ => "待结算",
+            1u => UiText.Get(UiTextIds.GAME_TOURNAMENT_0156),
+            2u => UiText.Get(UiTextIds.GAME_TOURNAMENT_0157),
+            _ => UiText.Get(UiTextIds.GAME_TOURNAMENT_0158),
         };
 
         /// <summary>V4 模块 J：战队单赛季纯荣誉铭牌元数据（6 枚，对应 honor_bits bit0..5，零战力加成）。</summary>
@@ -220,12 +221,12 @@ namespace MmorpgClient.Game.Tournament
 
         public static readonly TournamentHonorInfo[] AllHonors =
         {
-            new TournamentHonorInfo(0, "问道初成", "初", "本季海选完赛达标", "v4-j-honor-01"),
-            new TournamentHonorInfo(1, "连胜破竹", "胜", "本季海选累计 3 胜及以上", "v4-j-honor-02"),
-            new TournamentHonorInfo(2, "不败金身", "稳", "本季海选完赛 ≥3 场且 0 负", "v4-j-honor-03"),
-            new TournamentHonorInfo(3, "逆转乾坤", "逆", "赢下打满 3 局的 BO3 淘汰赛", "v4-j-honor-04"),
-            new TournamentHonorInfo(4, "零封强敌", "封", "淘汰赛 BO3 以 2:0 零封对手", "v4-j-honor-05"),
-            new TournamentHonorInfo(5, "问鼎群仙", "鼎", "夺得本赛季全服总冠军", "v4-j-honor-06"),
+            new TournamentHonorInfo(0, UiText.Get(UiTextIds.GAME_SOCIAL_0079), UiText.Get(UiTextIds.GAME_TOURNAMENT_0159), UiText.Get(UiTextIds.GAME_TOURNAMENT_0160), "v4-j-honor-01"),
+            new TournamentHonorInfo(1, UiText.Get(UiTextIds.GAME_TOURNAMENT_0161), UiText.Get(UiTextIds.GAME_JIANGHU_0062), UiText.Get(UiTextIds.GAME_TOURNAMENT_0162), "v4-j-honor-02"),
+            new TournamentHonorInfo(2, UiText.Get(UiTextIds.GAME_TOURNAMENT_0163), UiText.Get(UiTextIds.GAME_TOURNAMENT_0164), UiText.Get(UiTextIds.GAME_TOURNAMENT_0165), "v4-j-honor-03"),
+            new TournamentHonorInfo(3, UiText.Get(UiTextIds.GAME_TOURNAMENT_0135), UiText.Get(UiTextIds.GAME_TOURNAMENT_0166), UiText.Get(UiTextIds.GAME_TOURNAMENT_0167), "v4-j-honor-04"),
+            new TournamentHonorInfo(4, UiText.Get(UiTextIds.GAME_TOURNAMENT_0168), UiText.Get(UiTextIds.GAME_TOURNAMENT_0169), UiText.Get(UiTextIds.GAME_TOURNAMENT_0170), "v4-j-honor-05"),
+            new TournamentHonorInfo(5, UiText.Get(UiTextIds.GAME_TOURNAMENT_0171), UiText.Get(UiTextIds.GAME_TOURNAMENT_0155), UiText.Get(UiTextIds.GAME_TOURNAMENT_0172), "v4-j-honor-06"),
         };
 
         public static bool HasHonorBit(uint honorBits, int bitIndex) =>
@@ -243,63 +244,63 @@ namespace MmorpgClient.Game.Tournament
 
         public static string HighlightTagDisplayName(TournamentHighlightTag tag) => tag switch
         {
-            TournamentHighlightTag.Final => "总决赛巅峰局",
-            TournamentHighlightTag.Bo3Thriller => "决胜三局激战",
-            TournamentHighlightTag.ThirdPlace => "季军争夺战",
-            TournamentHighlightTag.HighMvp => "高光问鼎局",
-            _ => "本季名局",
+            TournamentHighlightTag.Final => UiText.Get(UiTextIds.GAME_TOURNAMENT_0173),
+            TournamentHighlightTag.Bo3Thriller => UiText.Get(UiTextIds.GAME_TOURNAMENT_0174),
+            TournamentHighlightTag.ThirdPlace => UiText.Get(UiTextIds.GAME_TOURNAMENT_0175),
+            TournamentHighlightTag.HighMvp => UiText.Get(UiTextIds.GAME_TOURNAMENT_0176),
+            _ => UiText.Get(UiTextIds.GAME_TOURNAMENT_0177),
         };
 
         public static string FormatMvpMetrics(TournamentMatchView match)
         {
             if (match == null || match.MvpPlayerId == 0UL) return string.Empty;
             return string.Format(CultureInfo.InvariantCulture,
-                "战功 {0} · 输出 {1:N0} · 治疗 {2:N0} · 硬控 {3} 次",
+                UiText.Get(UiTextIds.GAME_TOURNAMENT_0178),
                 match.MvpScore, match.MvpDamage, match.MvpHealing, match.MvpControls);
         }
 
         public static string RewardTierDisplayName(TournamentRewardTierKind tier) => tier switch
         {
-            TournamentRewardTierKind.TournamentRewardTierChampion => "全服总冠军",
-            TournamentRewardTierKind.TournamentRewardTierRunnerUp => "全服亚军",
-            TournamentRewardTierKind.TournamentRewardTierThirdPlace => "全服季军",
-            TournamentRewardTierKind.TournamentRewardTierTop4 => "全服四强",
-            TournamentRewardTierKind.TournamentRewardTierTop8 => "全服八强",
-            TournamentRewardTierKind.TournamentRewardTierTop16 => "全服十六强",
-            TournamentRewardTierKind.TournamentRewardTierParticipant => "参赛保底",
-            TournamentRewardTierKind.TournamentRewardTierCheer => "免费助威命中",
-            TournamentRewardTierKind.TournamentRewardTierPrediction => "神机问道纪念",
-            _ => "赛季奖励",
+            TournamentRewardTierKind.TournamentRewardTierChampion => UiText.Get(UiTextIds.GAME_TOURNAMENT_0098),
+            TournamentRewardTierKind.TournamentRewardTierRunnerUp => UiText.Get(UiTextIds.GAME_TOURNAMENT_0179),
+            TournamentRewardTierKind.TournamentRewardTierThirdPlace => UiText.Get(UiTextIds.GAME_TOURNAMENT_0180),
+            TournamentRewardTierKind.TournamentRewardTierTop4 => UiText.Get(UiTextIds.GAME_TOURNAMENT_0181),
+            TournamentRewardTierKind.TournamentRewardTierTop8 => UiText.Get(UiTextIds.GAME_TOURNAMENT_0182),
+            TournamentRewardTierKind.TournamentRewardTierTop16 => UiText.Get(UiTextIds.GAME_TOURNAMENT_0183),
+            TournamentRewardTierKind.TournamentRewardTierParticipant => UiText.Get(UiTextIds.GAME_TOURNAMENT_0184),
+            TournamentRewardTierKind.TournamentRewardTierCheer => UiText.Get(UiTextIds.GAME_TOURNAMENT_0185),
+            TournamentRewardTierKind.TournamentRewardTierPrediction => UiText.Get(UiTextIds.GAME_TOURNAMENT_0186),
+            _ => UiText.Get(UiTextIds.GAME_TOURNAMENT_0187),
         };
 
         public static string RewardDeliveryDisplayName(TournamentRewardDeliveryState state) => state switch
         {
-            TournamentRewardDeliveryState.TournamentRewardDeliveryClaimable => "可领取",
-            TournamentRewardDeliveryState.TournamentRewardDeliveryClaimed => "已发至邮箱",
-            TournamentRewardDeliveryState.TournamentRewardDeliveryAbandoned => "待核查",
-            _ => "未结算",
+            TournamentRewardDeliveryState.TournamentRewardDeliveryClaimable => UiText.Get(UiTextIds.GAME_TOURNAMENT_0188),
+            TournamentRewardDeliveryState.TournamentRewardDeliveryClaimed => UiText.Get(UiTextIds.GAME_TOURNAMENT_0189),
+            TournamentRewardDeliveryState.TournamentRewardDeliveryAbandoned => UiText.Get(UiTextIds.GAME_TOURNAMENT_0190),
+            _ => UiText.Get(UiTextIds.GAME_TOURNAMENT_0191),
         };
 
         /// <summary>按淘汰赛总规模与当前轮次（1起）生成标准中文轮次名。</summary>
         public static string KnockoutRoundTitle(uint knockoutTeamCount, uint roundIndex)
         {
-            if (knockoutTeamCount < 2 || roundIndex == 0) return "淘汰赛";
+            if (knockoutTeamCount < 2 || roundIndex == 0) return UiText.Get(UiTextIds.GAME_TOURNAMENT_0138);
             uint remaining = knockoutTeamCount;
             for (uint r = 1; r < roundIndex && remaining > 2; r++) remaining /= 2u;
             return remaining switch
             {
-                2u => "全服总决赛",
-                4u => "半决赛",
-                8u => "八强赛",
-                16u => "十六强赛",
-                _ => $"第 {roundIndex} 轮",
+                2u => UiText.Get(UiTextIds.GAME_TOURNAMENT_0192),
+                4u => UiText.Get(UiTextIds.GAME_TOURNAMENT_0193),
+                8u => UiText.Get(UiTextIds.GAME_TOURNAMENT_0194),
+                16u => UiText.Get(UiTextIds.GAME_TOURNAMENT_0195),
+                _ => UiText.Format(UiTextIds.GAME_TOURNAMENT_0196,roundIndex),
             };
         }
 
         public static string KnockoutMatchTitle(uint knockoutTeamCount, TournamentMatchView match)
         {
-            if (match == null) return "淘汰赛";
-            if (match.IsThirdPlace) return "季军争夺战";
+            if (match == null) return UiText.Get(UiTextIds.GAME_TOURNAMENT_0138);
+            if (match.IsThirdPlace) return UiText.Get(UiTextIds.GAME_TOURNAMENT_0175);
             return KnockoutRoundTitle(knockoutTeamCount, match.RoundIndex);
         }
 
@@ -311,16 +312,16 @@ namespace MmorpgClient.Game.Tournament
             ulong hours = (totalSec % 86400UL) / 3600UL;
             ulong minutes = (totalSec % 3600UL) / 60UL;
             ulong seconds = totalSec % 60UL;
-            if (days > 0) return $"{days}天{hours}小时";
-            if (hours > 0) return $"{hours}小时{minutes:00}分";
+            if (days > 0) return UiText.Format(UiTextIds.GAME_TOURNAMENT_0197,days,hours);
+            if (hours > 0) return UiText.Format(UiTextIds.GAME_TOURNAMENT_0198,hours,minutes);
             return $"{minutes:00}:{seconds:00}";
         }
 
         public static string FormatRecord(TournamentSquadView squad)
         {
-            if (squad == null) return "0胜 0平 0负 · 0分";
+            if (squad == null) return UiText.Get(UiTextIds.GAME_TOURNAMENT_0199);
             return string.Format(CultureInfo.InvariantCulture,
-                "{0}胜 {1}平 {2}负 · {3}分",
+                UiText.Get(UiTextIds.GAME_TOURNAMENT_0200),
                 squad.QualifierWins, squad.QualifierDraws, squad.QualifierLosses, squad.QualifierPoints);
         }
     }

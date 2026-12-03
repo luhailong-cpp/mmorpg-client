@@ -7,6 +7,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 using static MmorpgClient.UI.Ugui.Gameplay.GameplayUiArt;
+using MmorpgClient.Localization;
 
 namespace MmorpgClient.UI.Ugui.Gameplay
 {
@@ -123,10 +124,10 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             panelBg.raycastTarget = true;
 
             // 顶部玉匾（x=603, y=14, w=354, h=94）
-            _plaqueTitle = Text(_fittedRoot, "归元城 · 街坊见闻", 612, 26, 336, 70, 29, Cream, alignment: TextAlignmentOptions.Center);
+            _plaqueTitle = Text(_fittedRoot, UiText.Get(UiTextIds.UI_GAMEPLAY_0221), 612, 26, 336, 70, 29, Cream, alignment: TextAlignmentOptions.Center);
 
             // 关闭按钮（常规右上角；窄横屏/小游戏胶囊避让时切到左上角）
-            _closeButton = DedicatedButton(_fittedRoot, "关闭", 1408, 42, 112, 50, Hide, primary: false, fontSize: 22);
+            _closeButton = DedicatedButton(_fittedRoot, UiText.Get(UiTextIds.COMMON_CLOSE), 1408, 42, 112, 50, Hide, primary: false, fontSize: 22);
 
             // 左侧立绘龛（x=69, y=114, w=498, h=616）：8 位 1024×1024 独立全身立绘 + npc_name_ribbon + 寻路按钮
             _portrait = QdaoUguiFactory.CreateImage("NpcPortrait", _fittedRoot, 88, 126, 460, 444, null);
@@ -136,7 +137,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             CreateOptionalArt(_fittedRoot, "npc_name_ribbon", "tab_selected", 108, 574, 420, 68, true);
             _npcNameRibbonText = Text(_fittedRoot, "", 138, 574, 360, 68, 25, Cream, alignment: TextAlignmentOptions.Center);
             _npcLandmarkText = Text(_fittedRoot, "", 96, 646, 444, 28, 18, Muted, alignment: TextAlignmentOptions.Center);
-            DedicatedButton(_fittedRoot, "自动寻路前往", 178, 676, 280, 48, () =>
+            DedicatedButton(_fittedRoot, UiText.Get(UiTextIds.UI_GAMEPLAY_0222), 178, 676, 280, 48, () =>
             {
                 if (_currentNpc != null) WalkToNpcRequested?.Invoke(_currentNpc);
             }, primary: false, fontSize: 20);
@@ -277,16 +278,16 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                          ?? QdaoCharacterCatalog.LoadPortrait(_currentNpc.FallbackAppearanceId);
             _portrait.sprite = sprite;
             _portrait.enabled = sprite != null;
-            _plaqueTitle.text = $"归元城 · {_currentNpc.Name}";
+            _plaqueTitle.text = UiText.Format(UiTextIds.UI_GAMEPLAY_0223,_currentNpc.Name);
             _npcNameRibbonText.text = $"{_currentNpc.Name} · {_currentNpc.RoleTitle}";
-            _npcLandmarkText.text = $"常驻：归元城 · {_currentNpc.LandmarkLabel}";
+            _npcLandmarkText.text = UiText.Format(UiTextIds.UI_GAMEPLAY_0224,_currentNpc.LandmarkLabel);
 
             // 9×8 看人下菜碟台词
             bool matchedChar = _currentNpc.TryGetCharacterGreeting(_lastAppearanceId, out string greeting);
-            string charTitle = string.IsNullOrWhiteSpace(_lastArchiveName) ? "当前人物" : _lastArchiveName;
+            string charTitle = string.IsNullOrWhiteSpace(_lastArchiveName) ? UiText.Get(UiTextIds.UI_GAMEPLAY_0225) : _lastArchiveName;
             _characterTag.text = matchedChar
-                ? $"★ 人物专属互动（当前身披：{charTitle}）"
-                : "归元城见闻（换上不同人物或免费试用可触发不同专属对白）";
+                ? UiText.Format(UiTextIds.UI_GAMEPLAY_0226,charTitle)
+                : UiText.Get(UiTextIds.UI_GAMEPLAY_0227);
             _greetingBody.text = greeting;
 
             // 快捷系统直达按钮行（不强迫跑腿，HUD 原入口照常可用）
@@ -340,33 +341,33 @@ namespace MmorpgClient.UI.Ugui.Gameplay
         private void RenderAmbientGuidance()
         {
             CreateDedicatedIcon(_featureBody, "icon_sparring_dummy", 4f, 8f, 44f);
-            Text(_featureBody, "【齐问锋 · 演武场】零消耗无损试招木桩（2 档）+ 回合残局考题（3 关，支持免费 3×3 预设）。", 58f, 12f, 774f, 40f, 19, Ink, true);
+            Text(_featureBody, UiText.Get(UiTextIds.UI_GAMEPLAY_0228), 58f, 12f, 774f, 40f, 19, Ink, true);
 
             CreateDedicatedIcon(_featureBody, "icon_character_tale", 4f, 64f, 44f);
-            Text(_featureBody, "【顾青崖 / 温半夏 / 周行舟】3 篇不限时「归元人物奇谈」与 3 条野外「顺路捎物」，零日常打卡。", 58f, 68f, 774f, 40f, 19, Ink, true);
+            Text(_featureBody, UiText.Get(UiTextIds.UI_GAMEPLAY_0229), 58f, 68f, 774f, 40f, 19, Ink, true);
 
             CreateDedicatedIcon(_featureBody, "icon_fortune_tube", 4f, 120f, 44f);
-            Text(_featureBody, "【莫听风 · 桥畔茶亭】求取灵潮五行签文（纯视觉吉签）、生成人物「江湖名帖」与设定纯外观「同行之约」。", 58f, 124f, 774f, 44f, 19, Ink, true);
+            Text(_featureBody, UiText.Get(UiTextIds.UI_GAMEPLAY_0230), 58f, 124f, 774f, 44f, 19, Ink, true);
 
-            Text(_actionDeckRow, "提示：点击下方任意归元城街坊可直达互动，或通过下方快捷按钮打开既有系统。", 4f, 16f, 850f, 38f, 19, Muted);
+            Text(_actionDeckRow, UiText.Get(UiTextIds.UI_GAMEPLAY_0231), 4f, 16f, 850f, 38f, 19, Muted);
         }
 
         private void RenderSparringAndPuzzles()
         {
             // 上方功能切换：演武木桩 / 回合残局 / 万象残局坊（玩家自创工坊）
-            DedicatedButtonWithIcon(_actionDeckRow, "icon_sparring_dummy", "演武木桩 (2)", 0f, 4f, 196f, 56f, () =>
+            DedicatedButtonWithIcon(_actionDeckRow, "icon_sparring_dummy", UiText.Get(UiTextIds.UI_GAMEPLAY_0232), 0f, 4f, 196f, 56f, () =>
             {
                 _sparringShowPuzzles = false;
                 RenderFeatureBody();
             }, primary: !_sparringShowPuzzles, fontSize: 19);
 
-            DedicatedButtonWithIcon(_actionDeckRow, "icon_tactical_puzzle", "官方残局 (3)", 204f, 4f, 196f, 56f, () =>
+            DedicatedButtonWithIcon(_actionDeckRow, "icon_tactical_puzzle", UiText.Get(UiTextIds.UI_GAMEPLAY_0233), 204f, 4f, 196f, 56f, () =>
             {
                 _sparringShowPuzzles = true;
                 RenderFeatureBody();
             }, primary: _sparringShowPuzzles, fontSize: 19);
 
-            var workshopBtn = DedicatedButton(_actionDeckRow, "万象残局坊", 408f, 4f, 206f, 56f, () =>
+            var workshopBtn = DedicatedButton(_actionDeckRow, UiText.Get(UiTextIds.UI_GAMEPLAY_0234), 408f, 4f, 206f, 56f, () =>
             {
                 Hide();
                 MmorpgClient.UI.Ugui.TacticalPuzzle.TacticalPuzzleUiRoot.EnsureSpawned();
@@ -388,7 +389,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
 
             if (_sparringShowPuzzles)
             {
-                string toggleLabel = _useFreePresetForOptional ? "残局：借免费预设" : "残局：本人养成";
+                string toggleLabel = _useFreePresetForOptional ? UiText.Get(UiTextIds.UI_GAMEPLAY_0235) : UiText.Get(UiTextIds.UI_GAMEPLAY_0236);
                 DedicatedButton(_actionDeckRow, toggleLabel, 622f, 4f, 238f, 56f, () =>
                 {
                     _useFreePresetForOptional = !_useFreePresetForOptional;
@@ -397,7 +398,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             }
             else
             {
-                Text(_actionDeckRow, "木桩校验真实加点；残局坊支持玩家自创公平残局。", 624f, 8f, 238f, 48f, 16, Muted, true);
+                Text(_actionDeckRow, UiText.Get(UiTextIds.UI_GAMEPLAY_0237), 624f, 8f, 238f, 48f, 16, Muted, true);
             }
 
             var all = CityNpcCatalog.FindEncountersForNpc("guiyuan_sparring");
@@ -412,7 +413,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                 string iconKey = isDummy ? "icon_sparring_dummy" : "icon_tactical_puzzle";
                 CreateDedicatedIcon(_featureBody, iconKey, 4f, y + 6f, 46f);
 
-                string badge = isDummy ? "[无损验招]" : (cleared ? $"[已破 · {enc.ClearBadgeName}]" : "[未破阵]");
+                string badge = isDummy ? UiText.Get(UiTextIds.UI_GAMEPLAY_0238) : (cleared ? UiText.Format(UiTextIds.UI_GAMEPLAY_0239,enc.ClearBadgeName) : UiText.Get(UiTextIds.UI_GAMEPLAY_0240));
                 Text(_featureBody, $"{enc.Title}  {badge}", 60f, y, 580f, 28f, 20, cleared ? Gold : Ink);
                 string desc;
                 if (isDummy && _lastState != null && _lastState.TryGetDummyRecord(enc.DungeonConfigId, out var dummyRec))
@@ -426,7 +427,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                 Text(_featureBody, desc, 60f, y + 28f, 584f, isDummy ? 56f : 38f, 16,
                     isDummy && _lastState != null && _lastState.TryGetDummyRecord(enc.DungeonConfigId, out _) ? Ink : Muted, true);
 
-                string btnLabel = isDummy ? "本人试招" : (_useFreePresetForOptional ? "预设破局" : "本人破局");
+                string btnLabel = isDummy ? UiText.Get(UiTextIds.UI_GAMEPLAY_0241) : (_useFreePresetForOptional ? UiText.Get(UiTextIds.UI_GAMEPLAY_0242) : UiText.Get(UiTextIds.UI_GAMEPLAY_0243));
                 DedicatedButton(_featureBody, btnLabel, 658f, y + 8f, 178f, 48f,
                     () => StartEncounterRequested?.Invoke(enc, !isDummy && _useFreePresetForOptional),
                     primary: isDummy || !cleared, fontSize: 19);
@@ -443,7 +444,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             bool cleared = _lastState?.IsTaleCleared(tale.DungeonConfigId) ?? false;
 
             CreateDedicatedIcon(_featureBody, "icon_character_tale", 4f, 4f, 50f);
-            Text(_featureBody, $"{tale.Title}  {(cleared ? $"【已达 · {tale.ClearBadgeName}】" : "【不限时奇谈】")}",
+            Text(_featureBody, $"{tale.Title}  {(cleared ? UiText.Format(UiTextIds.UI_GAMEPLAY_0244,tale.ClearBadgeName) : UiText.Get(UiTextIds.UI_GAMEPLAY_0245))}",
                 64f, 4f, 770f, 30f, 21, Gold);
             Text(_featureBody, tale.Subtitle, 64f, 34f, 770f, 24f, 17, Muted);
 
@@ -453,13 +454,13 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                 : tale.StoryIntro;
             Text(_featureBody, bodyText, 8f, 66f, 824f, 152f, 19, Ink, true);
 
-            DedicatedButton(_actionDeckRow, "本人阵容开战", 0f, 4f, 240f, 56f,
+            DedicatedButton(_actionDeckRow, UiText.Get(UiTextIds.UI_GAMEPLAY_0246), 0f, 4f, 240f, 56f,
                 () => StartEncounterRequested?.Invoke(tale, false), primary: !cleared, fontSize: 20);
-            DedicatedButton(_actionDeckRow, "免费预设试演（跳过对白）", 252f, 4f, 340f, 56f,
+            DedicatedButton(_actionDeckRow, UiText.Get(UiTextIds.UI_GAMEPLAY_0247), 252f, 4f, 340f, 56f,
                 () => StartEncounterRequested?.Invoke(tale, true), primary: true, fontSize: 19);
             if (cleared)
             {
-                DedicatedButton(_actionDeckRow, showEpilogue ? "看奇谈引子" : "读隐藏续篇", 604f, 4f, 240f, 56f, () =>
+                DedicatedButton(_actionDeckRow, showEpilogue ? UiText.Get(UiTextIds.UI_GAMEPLAY_0248) : UiText.Get(UiTextIds.UI_GAMEPLAY_0249), 604f, 4f, 240f, 56f, () =>
                 {
                     _expandedStoryDungeonId = showEpilogue ? 0u : tale.DungeonConfigId;
                     RenderFeatureBody();
@@ -469,13 +470,13 @@ namespace MmorpgClient.UI.Ugui.Gameplay
 
         private void RenderErrandsAndFerryTale()
         {
-            DedicatedButtonWithIcon(_actionDeckRow, "icon_errand_parcel", "顺路捎物 (3)", 0f, 4f, 244f, 56f, () =>
+            DedicatedButtonWithIcon(_actionDeckRow, "icon_errand_parcel", UiText.Get(UiTextIds.UI_GAMEPLAY_0250), 0f, 4f, 244f, 56f, () =>
             {
                 _ferryShowTale = false;
                 RenderFeatureBody();
             }, primary: !_ferryShowTale, fontSize: 20);
 
-            DedicatedButtonWithIcon(_actionDeckRow, "icon_character_tale", "渡口奇谈《月汐渡口》", 256f, 4f, 324f, 56f, () =>
+            DedicatedButtonWithIcon(_actionDeckRow, "icon_character_tale", UiText.Get(UiTextIds.UI_GAMEPLAY_0251), 256f, 4f, 324f, 56f, () =>
             {
                 _ferryShowTale = true;
                 RenderFeatureBody();
@@ -489,19 +490,19 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                     var tale = tales[0];
                     bool cleared = _lastState?.IsTaleCleared(tale.DungeonConfigId) ?? false;
                     CreateDedicatedIcon(_featureBody, "icon_character_tale", 4f, 4f, 48f);
-                    Text(_featureBody, $"{tale.Title} {(cleared ? $"【已达 · {tale.ClearBadgeName}】" : "【3 分钟渡口奇谈】")}",
+                    Text(_featureBody, $"{tale.Title} {(cleared ? UiText.Format(UiTextIds.UI_GAMEPLAY_0244,tale.ClearBadgeName) : UiText.Get(UiTextIds.UI_GAMEPLAY_0252))}",
                         62f, 6f, 770f, 28f, 20, Gold);
                     string body = cleared ? $"【{tale.HiddenEpilogueTitle}】{tale.HiddenEpilogueBody}" : tale.StoryIntro;
                     Text(_featureBody, body, 8f, 58f, 824f, 104f, 18, Ink, true);
-                    DedicatedButton(_featureBody, "本人开战", 8f, 170f, 210f, 50f,
+                    DedicatedButton(_featureBody, UiText.Get(UiTextIds.UI_GAMEPLAY_0253), 8f, 170f, 210f, 50f,
                         () => StartEncounterRequested?.Invoke(tale, false), primary: false, fontSize: 19);
-                    DedicatedButton(_featureBody, "免费预设试演", 232f, 170f, 240f, 50f,
+                    DedicatedButton(_featureBody, UiText.Get(UiTextIds.UI_GAMEPLAY_0254), 232f, 170f, 240f, 50f,
                         () => StartEncounterRequested?.Invoke(tale, true), primary: true, fontSize: 19);
                 }
                 return;
             }
 
-            Text(_actionDeckRow, "永不过期，去对应野外图寻宠或逛灵潮自动送达。", 592f, 14f, 270f, 42f, 17, Muted, true);
+            Text(_actionDeckRow, UiText.Get(UiTextIds.UI_GAMEPLAY_0255), 592f, 14f, 270f, 42f, 17, Muted, true);
             float y = 4f;
             for (int i = 0; i < CityNpcCatalog.Errands.Count; ++i)
             {
@@ -510,10 +511,10 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                 CreateDedicatedIcon(_featureBody, "icon_errand_parcel", 4f, y + 6f, 44f);
                 string tag = st switch
                 {
-                    CityNpcErrandStatus.Active => $"[前往{err.TargetSceneName}自动送达]",
-                    CityNpcErrandStatus.ReadyToArchive => "[已送达 · 可归档]",
-                    CityNpcErrandStatus.Archived => "[已归档见闻]",
-                    _ => "[可接取]"
+                    CityNpcErrandStatus.Active => UiText.Format(UiTextIds.UI_GAMEPLAY_0256,err.TargetSceneName),
+                    CityNpcErrandStatus.ReadyToArchive => UiText.Get(UiTextIds.UI_GAMEPLAY_0257),
+                    CityNpcErrandStatus.Archived => UiText.Get(UiTextIds.UI_GAMEPLAY_0258),
+                    _ => UiText.Get(UiTextIds.UI_GAMEPLAY_0259)
                 };
                 Text(_featureBody, $"{err.Title}  {tag}", 58f, y, 596f, 26f, 19, st == CityNpcErrandStatus.ReadyToArchive ? Gold : Ink);
                 Text(_featureBody, st == CityNpcErrandStatus.Archived ? err.CompletionNote : err.ParcelDesc,
@@ -521,17 +522,17 @@ namespace MmorpgClient.UI.Ugui.Gameplay
 
                 if (st == CityNpcErrandStatus.Available)
                 {
-                    DedicatedButton(_featureBody, "顺路接单", 666f, y + 8f, 170f, 46f,
+                    DedicatedButton(_featureBody, UiText.Get(UiTextIds.UI_GAMEPLAY_0260), 666f, y + 8f, 170f, 46f,
                         () => AcceptErrandRequested?.Invoke(err.Id), primary: false, fontSize: 18);
                 }
                 else if (st == CityNpcErrandStatus.ReadyToArchive)
                 {
-                    DedicatedButton(_featureBody, "归档见闻", 666f, y + 8f, 170f, 46f,
+                    DedicatedButton(_featureBody, UiText.Get(UiTextIds.UI_GAMEPLAY_0261), 666f, y + 8f, 170f, 46f,
                         () => ArchiveErrandRequested?.Invoke(err.Id), primary: true, fontSize: 18);
                 }
                 else if (st == CityNpcErrandStatus.Active)
                 {
-                    DedicatedButton(_featureBody, "打开灵潮图", 666f, y + 8f, 170f, 46f,
+                    DedicatedButton(_featureBody, UiText.Get(UiTextIds.UI_GAMEPLAY_0262), 666f, y + 8f, 170f, 46f,
                         () => ShortcutRequested?.Invoke(CityNpcShortcutKind.WorldMap), primary: false, fontSize: 18);
                 }
                 y += 74f;
@@ -544,40 +545,40 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             CreateDedicatedIcon(_featureBody, "icon_fortune_tube", 4f, 8f, 52f);
             if (_lastState?.LastFortune is WuxingFortuneResult f)
             {
-                Text(_featureBody, $"今日五行签：{f.ElementName} · {f.SignGrade}（纯视觉零战力）", 66f, 6f, 766f, 28f, 20, Gold);
+                Text(_featureBody, UiText.Format(UiTextIds.UI_GAMEPLAY_0263,f.ElementName,f.SignGrade), 66f, 6f, 766f, 28f, 20, Gold);
                 Text(_featureBody, $"{f.Verse}  {f.OverheadTag}", 66f, 36f, 766f, 46f, 18, Ink, true);
             }
             else
             {
                 string tideTip = _lastActiveTideSceneId > 1u
-                    ? $"当期灵潮正涌「{CityNpcCatalog.ResolveMapDisplayName(_lastActiveTideSceneId)}」，点击下方求取今日五行吉签。"
-                    : "求取今日五行吉签，附带 30 分钟纯视觉头顶吉签气泡（零数值、不打卡不亏）。";
-                Text(_featureBody, "灵潮五行签文（纯趣味零战力）", 66f, 6f, 766f, 28f, 20, Gold);
+                    ? UiText.Format(UiTextIds.UI_GAMEPLAY_0264,CityNpcCatalog.ResolveMapDisplayName(_lastActiveTideSceneId))
+                    : UiText.Get(UiTextIds.UI_GAMEPLAY_0265);
+                Text(_featureBody, UiText.Get(UiTextIds.UI_GAMEPLAY_0266), 66f, 6f, 766f, 28f, 20, Gold);
                 Text(_featureBody, tideTip, 66f, 36f, 766f, 46f, 18, Muted, true);
             }
 
             CreateDedicatedIcon(_featureBody, "icon_calling_card", 4f, 110f, 52f);
-            Text(_featureBody, "人物江湖名帖与纯外观「同行之约」", 66f, 108f, 766f, 28f, 20, Gold);
+            Text(_featureBody, UiText.Get(UiTextIds.UI_GAMEPLAY_0267), 66f, 108f, 766f, 28f, 20, Gold);
             if (_lastCallingCard != null)
             {
                 string summary =
-                    $"{_lastCallingCard.RoleName}（Lv.{_lastCallingCard.Level}）｜流派：{_lastCallingCard.BuildStyleTag}｜" +
-                    $"衣柜：{_lastCallingCard.OwnedCharacterCount}/{Math.Max(1, _lastCallingCard.TotalCharacterCount)}｜" +
-                    $"战法印：{_lastCallingCard.TrialSealCount} 枚\n同行之约：「{_lastCallingCard.CompanionOathPhrase}」";
+                    UiText.Format(UiTextIds.UI_GAMEPLAY_0268,_lastCallingCard.RoleName,_lastCallingCard.Level,_lastCallingCard.BuildStyleTag) +
+                    UiText.Format(UiTextIds.UI_GAMEPLAY_0269,_lastCallingCard.OwnedCharacterCount,Math.Max(1, _lastCallingCard.TotalCharacterCount)) +
+                    UiText.Format(UiTextIds.UI_GAMEPLAY_0270,_lastCallingCard.TrialSealCount,_lastCallingCard.CompanionOathPhrase);
                 var sumText = Text(_featureBody, summary, 66f, 138f, 766f, 74f, 18, Ink, true);
                 sumText.richText = false;
             }
 
-            DedicatedButtonWithIcon(_actionDeckRow, "icon_fortune_tube", "求取五行签牌", 0f, 4f, 276f, 56f, () =>
+            DedicatedButtonWithIcon(_actionDeckRow, "icon_fortune_tube", UiText.Get(UiTextIds.UI_GAMEPLAY_0271), 0f, 4f, 276f, 56f, () =>
             {
                 DrawFortuneRequested?.Invoke();
                 OpenFortuneModal();
             }, primary: true, fontSize: 20);
 
-            DedicatedButtonWithIcon(_actionDeckRow, "icon_calling_card", "展开江湖名帖", 290f, 4f, 276f, 56f,
+            DedicatedButtonWithIcon(_actionDeckRow, "icon_calling_card", UiText.Get(UiTextIds.UI_GAMEPLAY_0272), 290f, 4f, 276f, 56f,
                 OpenCallingCardModal, primary: true, fontSize: 20);
 
-            DedicatedButton(_actionDeckRow, "换一句同行之约", 580f, 4f, 276f, 56f,
+            DedicatedButton(_actionDeckRow, UiText.Get(UiTextIds.UI_GAMEPLAY_0273), 580f, 4f, 276f, 56f,
                 () => CycleCompanionOathRequested?.Invoke(), primary: false, fontSize: 19);
         }
 
@@ -592,7 +593,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             if (_lastState?.LastFortune is WuxingFortuneResult f)
             {
                 // 顶部圆形玉徽（cx=240, cy=102, r=43）：显示五行主字（金/木/水/火/土）
-                string elemGlyph = string.IsNullOrEmpty(f.ElementName) ? "吉" : f.ElementName.Substring(0, 1);
+                string elemGlyph = string.IsNullOrEmpty(f.ElementName) ? UiText.Get(UiTextIds.UI_GAMEPLAY_0274) : f.ElementName.Substring(0, 1);
                 Text(_fortuneCardBody, elemGlyph, 20f + 190f, 52f, 100f, 100f, 46, Cream, alignment: TextAlignmentOptions.Center);
 
                 // 中间宣纸签辞区（x=114..366, y=184..549）
@@ -600,17 +601,17 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                 Text(_fortuneCardBody, f.ElementName, 20f + 114f, 244f, 252f, 34f, 23, Ink, alignment: TextAlignmentOptions.Center);
                 Text(_fortuneCardBody, f.Verse, 20f + 118f, 294f, 244f, 110f, 21, Ink, true, TextAlignmentOptions.Center);
                 Text(_fortuneCardBody, f.TravelHint, 20f + 118f, 412f, 244f, 84f, 18, Muted, true, TextAlignmentOptions.Center);
-                Text(_fortuneCardBody, $"头顶吉签（30 分钟纯视觉）\n{f.OverheadTag}",
+                Text(_fortuneCardBody, UiText.Format(UiTextIds.UI_GAMEPLAY_0275,f.OverheadTag),
                     20f + 118f, 500f, 244f, 54f, 17, Gold, true, TextAlignmentOptions.Center);
             }
 
-            DedicatedButton(_fortuneCardBody, "重抽今日签", 34f, 696f, 216f, 58f, () =>
+            DedicatedButton(_fortuneCardBody, UiText.Get(UiTextIds.UI_GAMEPLAY_0276), 34f, 696f, 216f, 58f, () =>
             {
                 DrawFortuneRequested?.Invoke();
                 RenderFortuneModal();
             }, primary: true, fontSize: 21);
 
-            DedicatedButton(_fortuneCardBody, "收起签牌", 270f, 696f, 216f, 58f,
+            DedicatedButton(_fortuneCardBody, UiText.Get(UiTextIds.UI_GAMEPLAY_0277), 270f, 696f, 216f, 58f,
                 () => _fortuneModal.gameObject.SetActive(false), primary: false, fontSize: 21);
         }
 
@@ -622,7 +623,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             cardImg.raycastTarget = true;
 
             // 顶部玉匾（x=384, y=12, w=472, h=84）
-            Text(_callingCardBody, "五行奇谈 · 人物江湖名帖", 392f, 22f, 456f, 64f, 30, Cream, alignment: TextAlignmentOptions.Center);
+            Text(_callingCardBody, UiText.Get(UiTextIds.UI_GAMEPLAY_0278), 392f, 22f, 456f, 64f, 30, Cream, alignment: TextAlignmentOptions.Center);
 
             var card = _lastCallingCard;
             if (card != null)
@@ -640,34 +641,34 @@ namespace MmorpgClient.UI.Ugui.Gameplay
 
                 // 右侧三道横线分栏（paperInset x=453, y=120, w=714, h=502；分隔线 y=236 / 368 / 500）
                 var row1 = Text(_callingCardBody,
-                    $"身披人物：{card.CharacterArchiveName}\n流派气质：{card.BuildStyleTag}   ｜   得意灵宠：{card.ActivePetName}",
+                    UiText.Format(UiTextIds.UI_GAMEPLAY_0279,card.CharacterArchiveName,card.BuildStyleTag,card.ActivePetName),
                     482f, 138f, 656f, 86f, 22, Ink, true);
                 row1.richText = false;
 
-                string seriesText = card.CompletedSeriesBadges.Count > 0 ? string.Join("、", card.CompletedSeriesBadges) : "尚未集齐收藏系列";
+                string seriesText = card.CompletedSeriesBadges.Count > 0 ? string.Join("、", card.CompletedSeriesBadges) : UiText.Get(UiTextIds.UI_GAMEPLAY_0280);
                 Text(_callingCardBody,
-                    $"衣柜收藏：{card.OwnedCharacterCount}/{Math.Max(1, card.TotalCharacterCount)}   ｜   试炼战法印：{card.TrialSealCount} 枚\n系列印章：{seriesText}",
+                    UiText.Format(UiTextIds.UI_GAMEPLAY_0281,card.OwnedCharacterCount,Math.Max(1, card.TotalCharacterCount),card.TrialSealCount,seriesText),
                     482f, 254f, 656f, 96f, 21, Ink, true);
 
-                string honorText = card.SeasonHonorTitles.Count > 0 ? string.Join("、", card.SeasonHonorTitles) : "待解锁赛季永久铭牌";
+                string honorText = card.SeasonHonorTitles.Count > 0 ? string.Join("、", card.SeasonHonorTitles) : UiText.Get(UiTextIds.UI_GAMEPLAY_0282);
                 Text(_callingCardBody,
-                    $"赛季铭牌：{honorText}\n演武残局：{card.ClearedPuzzleCount}/3   ｜   归元奇谈：{card.ClearedTaleCount}/3   ｜   顺路见闻：{card.ArchivedErrandCount}/3",
+                    UiText.Format(UiTextIds.UI_GAMEPLAY_0283,honorText,card.ClearedPuzzleCount,card.ClearedTaleCount,card.ArchivedErrandCount),
                     482f, 386f, 656f, 98f, 21, Ink, true);
 
-                Text(_callingCardBody, $"同行之约：「{card.CompanionOathPhrase}」",
+                Text(_callingCardBody, UiText.Format(UiTextIds.UI_GAMEPLAY_0284,card.CompanionOathPhrase),
                     482f, 522f, 656f, 74f, 24, Gold, true, TextAlignmentOptions.Center);
             }
 
-            DedicatedButton(_callingCardBody, "换一句同行之约", 210f, 732f, 260f, 56f, () =>
+            DedicatedButton(_callingCardBody, UiText.Get(UiTextIds.UI_GAMEPLAY_0273), 210f, 732f, 260f, 56f, () =>
             {
                 CycleCompanionOathRequested?.Invoke();
                 RenderCallingCardModal();
             }, primary: false, fontSize: 20);
 
-            DedicatedButton(_callingCardBody, "复制江湖名帖", 490f, 732f, 260f, 56f,
+            DedicatedButton(_callingCardBody, UiText.Get(UiTextIds.UI_GAMEPLAY_0285), 490f, 732f, 260f, 56f,
                 () => CopyCallingCardRequested?.Invoke(), primary: true, fontSize: 21);
 
-            DedicatedButton(_callingCardBody, "关闭名帖", 770f, 732f, 260f, 56f,
+            DedicatedButton(_callingCardBody, UiText.Get(UiTextIds.UI_GAMEPLAY_0286), 770f, 732f, 260f, 56f,
                 () => _callingCardModal.gameObject.SetActive(false), primary: false, fontSize: 20);
         }
 

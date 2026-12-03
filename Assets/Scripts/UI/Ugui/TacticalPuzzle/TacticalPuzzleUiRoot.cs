@@ -9,6 +9,7 @@ using MmorpgClient.UI.Ugui.Social;
 using MmorpgClient.World.Tianyong;
 using UnityEngine;
 using UnityEngine.UI;
+using MmorpgClient.Localization;
 #if ENABLE_INPUT_SYSTEM
 using UnityEngine.InputSystem;
 #endif
@@ -164,7 +165,7 @@ namespace MmorpgClient.UI.Ugui.TacticalPuzzle
                 ShowToast(TacticalPuzzleClient.NotConnectedMessage);
                 return;
             }
-            ShowToast("正在拉取作者标准解法录像…");
+            ShowToast(UiText.Get(UiTextIds.UI_TACTICALPUZZLE_0014));
             _client.RequestSolutionReplay(puzzleId, expectedRevision,
                 replay => PlaySolutionReplay(replay),
                 err => ShowToast(err));
@@ -185,7 +186,7 @@ namespace MmorpgClient.UI.Ugui.TacticalPuzzle
             Hide();
             if (SocialUiRoot.Instance == null || !SocialUiRoot.Instance.TryComposeTacticalPuzzleCard(draft))
             {
-                ShowToast("残局约战卡已生成，请打开仙友会世界频道发送。");
+                ShowToast(UiText.Get(UiTextIds.UI_TACTICALPUZZLE_0015));
             }
         }
 

@@ -7,6 +7,7 @@ using MmorpgClient.Game;
 using MmorpgClient.Net;
 using UnityEngine;
 using UnityEngine.UI;
+using MmorpgClient.Localization;
 
 namespace MmorpgClient.UI.Ugui
 {
@@ -28,12 +29,12 @@ namespace MmorpgClient.UI.Ugui
     {
         private static readonly string[] TopTabLabels =
         {
-            "最近登录", "推荐服务器", "全部区服"
+            UiText.Get(UiTextIds.UI_QDAOSERVERSELECTVIEW_0001), UiText.Get(UiTextIds.UI_QDAOSERVERSELECTVIEW_0002), UiText.Get(UiTextIds.UI_QDAOSERVERSELECTVIEW_0003)
         };
 
         private static readonly string[] CategoryLabels =
         {
-            "近期", "推荐", "全部", "新服", "流畅", "维护"
+            UiText.Get(UiTextIds.GAME_GAMECLIENT_0073), UiText.Get(UiTextIds.UI_QDAOSERVERSELECTVIEW_0004), UiText.Get(UiTextIds.UI_BATTLE_0091), UiText.Get(UiTextIds.UI_QDAOSERVERSELECTVIEW_0005), UiText.Get(UiTextIds.GAME_WORLDTRAVEL_0012), UiText.Get(UiTextIds.UI_QDAOSERVERSELECTVIEW_0006)
         };
 
         /// <summary>Zone cards shown per page (matches the 4x2 grid in the art).</summary>
@@ -191,7 +192,7 @@ namespace MmorpgClient.UI.Ugui
             RefreshFontReferences();
             RebuildFilteredList();
             RefreshVisualState();
-            SetStatus("正在获取区服列表…");
+            SetStatus(UiText.Get(UiTextIds.UI_QDAOSERVERSELECTVIEW_0007));
             _app?.Run(LoadServerList());
             _app?.Run(LoadAnnouncements());
             ShowLanding(true);
@@ -203,7 +204,7 @@ namespace MmorpgClient.UI.Ugui
         public void ShowCredentialForPreview()
         {
             ShowCredentialPanel(true);
-            SetStatus("请输入账号和密码");
+            SetStatus(UiText.Get(UiTextIds.UI_QDAOSERVERSELECTVIEW_0008));
         }
 
         public void PrepareForPreview()
@@ -223,7 +224,7 @@ namespace MmorpgClient.UI.Ugui
         private void BuildPreviewList()
         {
             _filtered.Clear();
-            var names = new[] { "青云一服", "蓬莱二服", "昆仑三服", "太和四服", "玉虚五服", "灵溪六服", "云梦七服", "天清八服" };
+            var names = new[] { UiText.Get(UiTextIds.UI_QDAOSERVERSELECTVIEW_0009), UiText.Get(UiTextIds.UI_QDAOSERVERSELECTVIEW_0010), UiText.Get(UiTextIds.UI_QDAOSERVERSELECTVIEW_0011), UiText.Get(UiTextIds.UI_QDAOSERVERSELECTVIEW_0012), UiText.Get(UiTextIds.UI_QDAOSERVERSELECTVIEW_0013), UiText.Get(UiTextIds.UI_QDAOSERVERSELECTVIEW_0014), UiText.Get(UiTextIds.UI_QDAOSERVERSELECTVIEW_0015), UiText.Get(UiTextIds.UI_QDAOSERVERSELECTVIEW_0016) };
             for (var i = 0; i < PageSize; i++)
             {
                 _filtered.Add(new ServerListZone
@@ -274,7 +275,7 @@ namespace MmorpgClient.UI.Ugui
                     EnsureDefaultSelection();
                     RebuildFilteredList();
                     RefreshVisualState();
-                    SetStatus(session.Zones.Count == 0 ? "暂无可用区服" : FormatSavedSessionIdleStatus());
+                    SetStatus(session.Zones.Count == 0 ? UiText.Get(UiTextIds.UI_QDAOSERVERSELECTVIEW_0017) : FormatSavedSessionIdleStatus());
                 },
                 err =>
                 {
@@ -282,7 +283,7 @@ namespace MmorpgClient.UI.Ugui
                     _serverListLoading = false;
                     _serverListFailed = true;
                     RefreshVisualState();
-                    SetStatus("获取区服列表失败,请点刷新重试");
+                    SetStatus(UiText.Get(UiTextIds.UI_QDAOSERVERSELECTVIEW_0018));
                     Debug.LogWarning($"[QdaoUgui] server-list: {err}");
                 });
         }
@@ -497,7 +498,7 @@ namespace MmorpgClient.UI.Ugui
             _queueUpdateHandler = r =>
             {
                 if (r.queue_source == "login")
-                    SetStatus($"排队中… 第 {r.queue_rank + 1} 位 / 共 {Math.Max(r.queue_total, r.queue_rank + 1)} 人");
+                    SetStatus(UiText.Format(UiTextIds.UI_QDAOSERVERSELECTVIEW_0019,r.queue_rank + 1,Math.Max(r.queue_total, r.queue_rank + 1)));
             };
             _disconnectedHandler = () =>
             {
@@ -509,7 +510,7 @@ namespace MmorpgClient.UI.Ugui
                 // 失败流程主动断线时带着明确的原因(例如"切换服务器失败…(进入场景失败…)"),原样显示;
                 // 以前这里一律写"连接已断开",会把刚显示出来的失败文案盖掉,玩家看不到为什么被打回选服。
                 var reason = _boundGameClient?.DisconnectReason;
-                SetStatus(string.IsNullOrEmpty(reason) ? "与服务器的连接已断开" : reason);
+                SetStatus(string.IsNullOrEmpty(reason) ? UiText.Get(UiTextIds.UI_QDAOSERVERSELECTVIEW_0020) : reason);
             };
 
             _clientEventsBound = true;
@@ -600,7 +601,7 @@ namespace MmorpgClient.UI.Ugui
             if (!silent)
             {
                 var z = FindZone(zoneId);
-                SetStatus(z == null ? string.Empty : $"已选择：{ZoneDisplayName(z)}");
+                SetStatus(z == null ? string.Empty : UiText.Format(UiTextIds.UI_QDAOSERVERSELECTVIEW_0021,ZoneDisplayName(z)));
             }
         }
 
@@ -667,20 +668,20 @@ namespace MmorpgClient.UI.Ugui
         private void OnRefreshClicked()
         {
             if (_busy || _serverListLoading) return;
-            SetStatus("正在刷新区服列表…");
+            SetStatus(UiText.Get(UiTextIds.UI_QDAOSERVERSELECTVIEW_0022));
             _app?.Run(LoadServerList());
         }
 
         /// <summary>进区前的区服校验(口令登录与渠道登录共用):进不了时在状态栏说明原因并返回 null。</summary>
         private ServerListZone ResolveEnterableZone()
         {
-            if (_busy) { SetStatus("正在进入中,请稍候…"); return null; }
-            if (_serverListLoading) { SetStatus("正在获取区服列表，请稍候…"); return null; }
+            if (_busy) { SetStatus(UiText.Get(UiTextIds.UI_QDAOSERVERSELECTVIEW_0023)); return null; }
+            if (_serverListLoading) { SetStatus(UiText.Get(UiTextIds.UI_QDAOSERVERSELECTVIEW_0024)); return null; }
             var zone = FindRenderedZone(_selectedZoneId);
-            if (zone == null) { SetStatus("请先选择区服"); return null; }
-            if (zone.status == "MAINTENANCE") { SetStatus(FallbackMsg(zone.maintenance_msg, "该区服正在维护中")); return null; }
-            if (zone.status == "CLOSED") { SetStatus(FallbackMsg(zone.maintenance_msg, "该区服已关闭")); return null; }
-            if (zone.status == "PREVIEW") { SetStatus($"该区服尚未开放{OpenTimeSuffix(zone)}"); return null; }
+            if (zone == null) { SetStatus(UiText.Get(UiTextIds.UI_QDAOSERVERSELECTVIEW_0025)); return null; }
+            if (zone.status == "MAINTENANCE") { SetStatus(FallbackMsg(zone.maintenance_msg, UiText.Get(UiTextIds.GAME_GAMECLIENT_0062))); return null; }
+            if (zone.status == "CLOSED") { SetStatus(FallbackMsg(zone.maintenance_msg, UiText.Get(UiTextIds.GAME_GAMECLIENT_0063))); return null; }
+            if (zone.status == "PREVIEW") { SetStatus(UiText.Format(UiTextIds.UI_QDAOSERVERSELECTVIEW_0026,OpenTimeSuffix(zone))); return null; }
             return zone;
         }
 
@@ -714,13 +715,13 @@ namespace MmorpgClient.UI.Ugui
                 {
                     _accountInput.Select();
                     _accountInput.ActivateInputField();
-                    SetStatus("请输入账号");
+                    SetStatus(UiText.Get(UiTextIds.UI_QDAOSERVERSELECTVIEW_0027));
                 }
                 else
                 {
                     _passwordInput.Select();
                     _passwordInput.ActivateInputField();
-                    SetStatus("请输入密码");
+                    SetStatus(UiText.Get(UiTextIds.UI_QDAOSERVERSELECTVIEW_0028));
                 }
                 return;
             }
@@ -806,11 +807,11 @@ namespace MmorpgClient.UI.Ugui
         private void ShowDeletionPending(uint zoneId, uint state, long executeAfter)
         {
             if (state == 1)
-                ShowAccountDialog("账号注销中",
-                    $"账号将于{GameClient.FormatAccountDeletionTime(executeAfter)}完成注销，冷静期内可撤销。",
-                    "撤销注销", () => CancelDeletion(zoneId), "退出", ExitDeletionPending);
+                ShowAccountDialog(UiText.Get(UiTextIds.UI_QDAOSERVERSELECTVIEW_0029),
+                    UiText.Format(UiTextIds.UI_QDAOSERVERSELECTVIEW_0030,GameClient.FormatAccountDeletionTime(executeAfter)),
+                    UiText.Get(UiTextIds.UI_QDAOSERVERSELECTVIEW_0031), () => CancelDeletion(zoneId), UiText.Get(UiTextIds.UI_QDAOSERVERSELECTVIEW_0032), ExitDeletionPending);
             else
-                ShowAccountDialog("账号注销中", "账号注销正在执行，已无法撤销。", "退出", ExitDeletionPending);
+                ShowAccountDialog(UiText.Get(UiTextIds.UI_QDAOSERVERSELECTVIEW_0029), UiText.Get(UiTextIds.UI_QDAOSERVERSELECTVIEW_0033), UiText.Get(UiTextIds.UI_QDAOSERVERSELECTVIEW_0032), ExitDeletionPending);
         }
 
         // 不撤销就退回登录页;冷静期内签发的令牌只用于撤销,不留着。
@@ -827,7 +828,7 @@ namespace MmorpgClient.UI.Ugui
             _busy = true;
             int runId = ++_enterRunId;
             RefreshVisualState();
-            SetStatus("正在撤销注销…");
+            SetStatus(UiText.Get(UiTextIds.UI_QDAOSERVERSELECTVIEW_0034));
             _app.Run(_app.GameClient.CancelAccountDeletion(zoneId,
                 r =>
                 {
@@ -837,20 +838,20 @@ namespace MmorpgClient.UI.Ugui
                     switch (GameClient.ClassifyAccountDeletion(r))
                     {
                         case GameClient.AccountDeletionStep.Cancelled:
-                            ShowAccountMessage("已撤销注销", "账号已恢复正常，请再次点击进入游戏。");
+                            ShowAccountMessage(UiText.Get(UiTextIds.UI_QDAOSERVERSELECTVIEW_0035), UiText.Get(UiTextIds.UI_QDAOSERVERSELECTVIEW_0036));
                             break;
                         case GameClient.AccountDeletionStep.AlreadyExecuting:
                             _app.GameClient.SetTokens(null, null, 0);
-                            ShowAccountMessage("无法撤销", "账号注销已在执行，无法撤销。");
+                            ShowAccountMessage(UiText.Get(UiTextIds.UI_QDAOSERVERSELECTVIEW_0037), UiText.Get(UiTextIds.UI_QDAOSERVERSELECTVIEW_0038));
                             break;
                         case GameClient.AccountDeletionStep.CredentialRejected:
-                            ShowAccountMessage("无法撤销", "登录已失效，请重新登录后再撤销。");
+                            ShowAccountMessage(UiText.Get(UiTextIds.UI_QDAOSERVERSELECTVIEW_0037), UiText.Get(UiTextIds.UI_QDAOSERVERSELECTVIEW_0039));
                             break;
                         case GameClient.AccountDeletionStep.RateLimited:
-                            ShowAccountMessage("无法撤销", "操作过于频繁，请稍后重试。");
+                            ShowAccountMessage(UiText.Get(UiTextIds.UI_QDAOSERVERSELECTVIEW_0037), UiText.Get(UiTextIds.UI_QDAOSERVERSELECTVIEW_0040));
                             break;
                         default:
-                            ShowAccountMessage("无法撤销", "服务暂时不可用，请稍后重试。");
+                            ShowAccountMessage(UiText.Get(UiTextIds.UI_QDAOSERVERSELECTVIEW_0037), UiText.Get(UiTextIds.GAME_JIANGHU_0080));
                             break;
                     }
                 },
@@ -860,7 +861,7 @@ namespace MmorpgClient.UI.Ugui
                     _busy = false;
                     SetStatus(string.Empty);
                     Debug.LogWarning($"[QdaoUgui] cancel account deletion: {err}");
-                    ShowAccountMessage("无法撤销", "服务暂时不可用，请稍后重试。");
+                    ShowAccountMessage(UiText.Get(UiTextIds.UI_QDAOSERVERSELECTVIEW_0037), UiText.Get(UiTextIds.GAME_JIANGHU_0080));
                 }));
         }
 
@@ -872,7 +873,7 @@ namespace MmorpgClient.UI.Ugui
         {
             if (this == null || runId != _enterRunId) yield break;
             _entryNoticeOpen = true;
-            ShowAccountMessage("提示", $"你之前的账号已于{GameClient.FormatAccountDeletionTime(deletedAt)}注销完成，现在登录的是新账号。");
+            ShowAccountMessage(UiText.Get(UiTextIds.UI_QDAOSERVERSELECTVIEW_0041), UiText.Format(UiTextIds.UI_QDAOSERVERSELECTVIEW_0042,GameClient.FormatAccountDeletionTime(deletedAt)));
             while (this != null && runId == _enterRunId && AccountDialogOpen) yield return null;
             _entryNoticeOpen = false;
             if (this == null) yield break;
@@ -906,7 +907,7 @@ namespace MmorpgClient.UI.Ugui
             {
                 RefreshVisualState();
             }
-            SetStatus("正在等待授权…");
+            SetStatus(UiText.Get(UiTextIds.UI_QDAOSERVERSELECTVIEW_0043));
             RequestChannel(authType, result =>
             {
                 if (this == null) return;
@@ -972,9 +973,9 @@ namespace MmorpgClient.UI.Ugui
             _prevPageButton.interactable = canInteract && _page > 0;
             _nextPageButton.interactable = canInteract && _page < pageCount - 1;
             _emptyListText.gameObject.SetActive(_filtered.Count == 0);
-            _emptyListText.text = _serverListLoading ? "正在获取区服列表…"
-                : _serverListFailed ? "暂时无法获取服务器\n点击刷新重试"
-                : "没有匹配的服务器\n请修改搜索或切换分类";
+            _emptyListText.text = _serverListLoading ? UiText.Get(UiTextIds.UI_QDAOSERVERSELECTVIEW_0007)
+                : _serverListFailed ? UiText.Get(UiTextIds.UI_QDAOSERVERSELECTVIEW_0044)
+                : UiText.Get(UiTextIds.UI_QDAOSERVERSELECTVIEW_0045);
             for (var slot = 0; slot < PageSize; slot++)
             {
                 int index = _page * PageSize + slot;
@@ -990,7 +991,7 @@ namespace MmorpgClient.UI.Ugui
                 QdaoCoreFidelityArt.Skin(_serverCardImages[slot], "server_card_wide_" +
                     (closed ? "disabled" : selected ? "selected" : "normal"));
                 _serverNames[slot].text = CardDisplayName(zone);
-                _serverSubtitles[slot].text = ZoneSubtitle(zone) + (selected ? " · 已选择" : string.Empty);
+                _serverSubtitles[slot].text = ZoneSubtitle(zone) + (selected ? UiText.Get(UiTextIds.UI_QDAOSERVERSELECTVIEW_0046) : string.Empty);
                 var ink = selected && !closed ? QdaoRefreshArt.Ivory : QdaoRefreshArt.Ink;
                 _serverNames[slot].color = ink;
                 _serverSubtitles[slot].color = ink;
@@ -1002,11 +1003,11 @@ namespace MmorpgClient.UI.Ugui
             var chosen = FindRenderedZone(_selectedZoneId);
             bool enterable = chosen != null && chosen.status != "MAINTENANCE" &&
                 chosen.status != "CLOSED" && chosen.status != "PREVIEW";
-            _selectedText.text = chosen == null ? "当前选择：请选择区服" : $"当前选择：{CardDisplayName(chosen)}";
+            _selectedText.text = chosen == null ? UiText.Get(UiTextIds.UI_QDAOSERVERSELECTVIEW_0047) : UiText.Format(UiTextIds.UI_QDAOSERVERSELECTVIEW_0048,CardDisplayName(chosen));
             var session = _app?.Session;
             var last = session != null && session.RecentZoneIds.Count > 0 ? FindZone(session.RecentZoneIds[0]) : null;
-            _lastLoginText.text = last == null ? string.Empty : $"最近登录：{CardDisplayName(last)}";
-            _enterText.text = _busy ? "进入中…" : "进入选角";
+            _lastLoginText.text = last == null ? string.Empty : UiText.Format(UiTextIds.UI_QDAOSERVERSELECTVIEW_0049,CardDisplayName(last));
+            _enterText.text = _busy ? UiText.Get(UiTextIds.UI_QDAOSERVERSELECTVIEW_0050) : UiText.Get(UiTextIds.UI_QDAOSERVERSELECTVIEW_0051);
             ApplyExactServerPresentation();
             _searchInput.interactable = canInteract;
             _accountInput.interactable = canInteract;
@@ -1033,10 +1034,10 @@ namespace MmorpgClient.UI.Ugui
         }
 
         private static string ZoneDisplayName(ServerListZone z)
-            => string.IsNullOrEmpty(z.name) ? $"{z.zone_id}区" : $"{z.zone_id}区·{z.name}";
+            => string.IsNullOrEmpty(z.name) ? UiText.Format(UiTextIds.UI_QDAOSERVERSELECTVIEW_0052,z.zone_id) : UiText.Format(UiTextIds.UI_QDAOSERVERSELECTVIEW_0053,z.zone_id,z.name);
 
         private static string CardDisplayName(ServerListZone z)
-            => string.IsNullOrEmpty(z.name) ? $"{z.zone_id}区" : z.name;
+            => string.IsNullOrEmpty(z.name) ? UiText.Format(UiTextIds.UI_QDAOSERVERSELECTVIEW_0052,z.zone_id) : z.name;
 
         private static string FallbackMsg(string preferred, string fallback)
             => string.IsNullOrEmpty(preferred) ? fallback : preferred;
@@ -1045,7 +1046,7 @@ namespace MmorpgClient.UI.Ugui
         {
             if (z.open_time <= 0) return string.Empty;
             var t = DateTimeOffset.FromUnixTimeSeconds(z.open_time).ToLocalTime();
-            return $",{t:MM-dd HH:mm} 开服";
+            return UiText.Format(UiTextIds.UI_QDAOSERVERSELECTVIEW_0054,t);
         }
 
         private static Color StatusDotColor(ServerListZone z) => z.status switch
@@ -1065,21 +1066,21 @@ namespace MmorpgClient.UI.Ugui
         {
             switch (z.status)
             {
-                case "MAINTENANCE": return FallbackMsg(z.maintenance_msg, "维护中");
-                case "CLOSED":      return FallbackMsg(z.maintenance_msg, "已关闭");
-                case "PREVIEW":     return $"未开放{OpenTimeSuffix(z)}";
+                case "MAINTENANCE": return FallbackMsg(z.maintenance_msg, UiText.Get(UiTextIds.UI_QDAOSERVERSELECTVIEW_0055));
+                case "CLOSED":      return FallbackMsg(z.maintenance_msg, UiText.Get(UiTextIds.UI_JIANGHU_0005));
+                case "PREVIEW":     return UiText.Format(UiTextIds.UI_QDAOSERVERSELECTVIEW_0056,OpenTimeSuffix(z));
             }
             string load = z.load_level switch
             {
-                "FULL"  => "爆满",
-                "BUSY"  => "繁忙",
-                "SMOOTH"=> "流畅",
-                _       => "在线",
+                "FULL"  => UiText.Get(UiTextIds.GAME_WORLDTRAVEL_0014),
+                "BUSY"  => UiText.Get(UiTextIds.GAME_WORLDTRAVEL_0013),
+                "SMOOTH"=> UiText.Get(UiTextIds.GAME_WORLDTRAVEL_0012),
+                _       => UiText.Get(UiTextIds.UI_GUILD_0229),
             };
             var tags = new List<string> { load };
-            if (z.recommended) tags.Add("推荐");
-            if (z.is_new) tags.Add("新服");
-            if (z.create_role_closed) tags.Add("暂停创角");
+            if (z.recommended) tags.Add(UiText.Get(UiTextIds.UI_QDAOSERVERSELECTVIEW_0004));
+            if (z.is_new) tags.Add(UiText.Get(UiTextIds.UI_QDAOSERVERSELECTVIEW_0005));
+            if (z.create_role_closed) tags.Add(UiText.Get(UiTextIds.UI_QDAOSERVERSELECTVIEW_0057));
             return string.Join(" · ", tags);
         }
 

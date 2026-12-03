@@ -10,6 +10,7 @@ using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
 using static MmorpgClient.UI.Ugui.Guild.GuildUiArt;
+using MmorpgClient.Localization;
 
 namespace MmorpgClient.UI.Ugui.Guild
 {
@@ -118,9 +119,9 @@ namespace MmorpgClient.UI.Ugui.Guild
             shell.name = "GuildShell";
             shell.type = Image.Type.Simple;
             shell.raycastTarget = false;
-            FidelityLabel(_frame, "GuildTitle", "帮  会", 836, 28, 260, 55, 39, Color.clear, align: TextAlignmentOptions.Center);
+            FidelityLabel(_frame, "GuildTitle", UiText.Get(UiTextIds.UI_GUILD_0185), 836, 28, 260, 55, 39, Color.clear, align: TextAlignmentOptions.Center);
             ExactArt(_frame,"title",879,31,183,55);
-            string[] titles = { "帮会总览", "帮会成员", "帮会排行", "帮会捐献", "帮会活动", "帮会商店" };
+            string[] titles = { UiText.Get(UiTextIds.UI_GUILD_0186), UiText.Get(UiTextIds.UI_GUILD_0187), UiText.Get(UiTextIds.UI_GUILD_0188), UiText.Get(UiTextIds.UI_GUILD_0189), UiText.Get(UiTextIds.UI_GUILD_0190), UiText.Get(UiTextIds.UI_GUILD_0191) };
             for (int i = 0; i < _tabs.Length; i++)
             {
                 GuildPage page = (GuildPage)i;
@@ -130,13 +131,13 @@ namespace MmorpgClient.UI.Ugui.Guild
                 _tabMarkers[i] = Line(_tabs[i].transform, "SelectedTabMarker", 110, 54, 37, 2);
                 _tabMarkers[i].color = QdaoUguiTheme.Html("#E3C681");
             }
-            _openGuildWar = GuildWarUiArt.ActionButton(_frame, "OpenGuildWar", "帮会争锋", 1516, 28, 238, 52,
+            _openGuildWar = GuildWarUiArt.ActionButton(_frame, "OpenGuildWar", UiText.Get(UiTextIds.GAME_GUILD_0261), 1516, 28, 238, 52,
                 () => GuildWarRequested?.Invoke(), danger: true, fontSize: 24);
             _openGuildWar.gameObject.SetActive(false);
             NamedButton(_frame, "CloseGuild", "", 1782, 25, 83, 78, Hide, key: "guild_close");
             _rail = QdaoUguiFactory.CreateRect("GuildIdentity", _frame, 183, 171, 544, 595);
             _body = QdaoUguiFactory.CreateRect("GuildContent", _frame, 795, 175, 957, 503);
-            FidelityLabel(_frame, "GuildContributionFooterLabel", "可用 / 累计帮贡", 798, 704, 315, 22, 17, Muted);
+            FidelityLabel(_frame, "GuildContributionFooterLabel", UiText.Get(UiTextIds.UI_GUILD_0192), 798, 704, 315, 22, 17, Muted);
             _summary = FidelityLabel(_frame, "GuildMyContribution", "", 798, 728, 315, 34, 23, Ink);
             // Dedicated ivory gap: entries end at678; status ends703; contribution/actions start704.
             var statusViewport = QdaoUguiFactory.CreateRect("GuildRuntimeStatusViewport", _frame, 798, 678, 540, 25);
@@ -151,8 +152,8 @@ namespace MmorpgClient.UI.Ugui.Guild
             _statusScroll.horizontal = true; _statusScroll.vertical = false;
             _statusScroll.movementType = ScrollRect.MovementType.Clamped;
             _statusScroll.scrollSensitivity = 36;
-            NamedButton(_frame, "GuildFooterMembers", "查看同道", 1122, 704, 229, 58, () => Show(GuildPage.Members), fontSize: 27);
-            _refresh = NamedButton(_frame, "RefreshGuild", "刷新帮会", 1365, 692, 414, 80, RefreshCurrentPage, true, fontSize: 33);
+            NamedButton(_frame, "GuildFooterMembers", UiText.Get(UiTextIds.UI_GUILD_0193), 1122, 704, 229, 58, () => Show(GuildPage.Members), fontSize: 27);
+            _refresh = NamedButton(_frame, "RefreshGuild", UiText.Get(UiTextIds.UI_GUILD_0194), 1365, 692, 414, 80, RefreshCurrentPage, true, fontSize: 33);
         }
         // Existing five page renderers retain their original coordinate system and
         // every real callback. Only their uniform presentation scale changes.
@@ -236,15 +237,15 @@ namespace MmorpgClient.UI.Ugui.Guild
             if (selected != null && (selected.transform.IsChildOf(_body) || selected.transform.IsChildOf(_rail))) focusName = selected.name;
             Clear(_rail); Clear(_body); _activityReset = null;
             ConfigureFidelityBody();
-            _status.text = _client?.Status ?? "进入角色后，可在此与同道相聚。";
+            _status.text = _client?.Status ?? UiText.Get(UiTextIds.UI_GUILD_0195);
             // Preserve the complete authoritative message; long status is draggable/wheel-scrollable.
             _status.rectTransform.sizeDelta = new Vector2(Mathf.Max(540, _status.GetPreferredValues(_status.text).x + 8), 25);
             _statusScroll.horizontalNormalizedPosition = 0;
-            _summary.text = _client?.Info == null ? "结一方同道 · 守一盏人间灯" :
+            _summary.text = _client?.Info == null ? UiText.Get(UiTextIds.UI_GUILD_0196) :
                 GuildClient.FormatAmount(MyContributionBalance(_client.Info)) + " / " + GuildClient.FormatAmount(MyContributionTotal(_client.Info));
             _refresh.interactable = !Busy;
             if (_openGuildWar != null) _openGuildWar.gameObject.SetActive(_client?.Info != null);
-            _refresh.GetComponentInChildren<TMP_Text>().text = _client?.HasPendingEconomyWrite == true ? "恢复原请求" : "刷新";
+            _refresh.GetComponentInChildren<TMP_Text>().text = _client?.HasPendingEconomyWrite == true ? UiText.Get(UiTextIds.UI_GUILD_0197) : UiText.Get(UiTextIds.UI_BATTLE_0456);
             for (int i = 0; i < _tabs.Length; i++)
             {
                 bool active = i == (int)Page;
@@ -360,36 +361,36 @@ namespace MmorpgClient.UI.Ugui.Guild
             if (honor != null && (honor.OccupiedLeylineId != 0 || honor.WeeklyMvps.Count > 0))
             {
                 string honorTag = honor.OccupiedLeylineId != 0
-                    ? "镇守·" + GuildWarText.LeylineName(honor.OccupiedLeylineId)
-                    : "争锋功臣";
+                    ? UiText.Get(UiTextIds.UI_GUILD_0198) + GuildWarText.LeylineName(honor.OccupiedLeylineId)
+                    : UiText.Get(UiTextIds.UI_GUILD_0199);
                 if (honor.WeeklyMvps.Count > 0) honorTag += " | " + string.Join("·", honor.WeeklyMvps);
                 GuildWarUiArt.Art(_rail, "GuildBannerHonorBg", "tag_exclusive_bg", 16f, 146f, 232f, 34f);
                 GuildWarUiArt.Label(_rail, "GuildBannerHonorText", honorTag, 22f, 148f, 220f, 30f, 15f,
                     GuildWarUiArt.LightText, align: TextAlignmentOptions.Center);
             }
             var info = _client?.Info;
-            var name = FidelityLabel(_rail, "GuildName", info?.Name ?? "静候同道", 268, 12, 258, 78, 37, Ink, true);
+            var name = FidelityLabel(_rail, "GuildName", info?.Name ?? UiText.Get(UiTextIds.UI_GUILD_0200), 268, 12, 258, 78, 37, Ink, true);
             name.enableAutoSizing = true; name.fontSizeMin = 20; name.fontSizeMax = 37;
             if (info == null)
             {
-                FidelityLabel(_rail, "GuildNoMembership", "灯火可亲，同道可期。\n找到一处归属，携手闯荡山海。", 20, 218, 492, 160, 27, Muted, true);
-                NamedButton(_rail, "BrowseGuilds", "寻找帮会", 135, 539, 260, 58, () => Show(GuildPage.Ranking), true, fontSize: 27);
+                FidelityLabel(_rail, "GuildNoMembership", UiText.Get(UiTextIds.UI_GUILD_0201), 20, 218, 492, 160, 27, Muted, true);
+                NamedButton(_rail, "BrowseGuilds", UiText.Get(UiTextIds.UI_GUILD_0202), 135, 539, 260, 58, () => Show(GuildPage.Ranking), true, fontSize: 27);
                 return;
             }
             Art(_rail, "guild_level_plate", 274, 74, 171, 55);
-            FidelityLabel(_rail, "GuildLevel", info.Level + " 级帮会", 283, 79, 153, 44, 25, Ink, align: TextAlignmentOptions.Center);
+            FidelityLabel(_rail, "GuildLevel", info.Level + UiText.Get(UiTextIds.UI_GUILD_0203), 283, 79, 153, 44, 25, Ink, align: TextAlignmentOptions.Center);
             if (_client.IsLeader)
             {
-                NamedButton(_rail, "RenameGuild", "改名", 453, 81, 74, 42, ShowRename, enabled: !Busy, fontSize: 21);
-                NamedButton(_rail, "CustomizeGuildEmblem", "帮徽", 16, 108, 74, 38, ShowGuildEmblemModal, enabled: !Busy, fontSize: 19);
+                NamedButton(_rail, "RenameGuild", UiText.Get(UiTextIds.UI_GUILD_0204), 453, 81, 74, 42, ShowRename, enabled: !Busy, fontSize: 21);
+                NamedButton(_rail, "CustomizeGuildEmblem", UiText.Get(UiTextIds.UI_GUILD_0205), 16, 108, 74, 38, ShowGuildEmblemModal, enabled: !Busy, fontSize: 19);
             }
             if (_client.IsOfficerOrLeader)
-                NamedButton(_rail, "UpgradeGuild", info.UpgradeCostFunds == 0 ? "已满级" : "升级", 265, 139, 115, 40,
+                NamedButton(_rail, "UpgradeGuild", info.UpgradeCostFunds == 0 ? UiText.Get(UiTextIds.GAME_CORELOOP_0271) : UiText.Get(UiTextIds.UI_GUILD_0206), 265, 139, 115, 40,
                     ShowUpgrade, enabled: _client.CanUpgrade && !Busy, fontSize: 22);
             if (_client.CanEditAnnouncement)
-                NamedButton(_rail, "EditGuildAnnouncement", "编辑公告", 391, 139, 134, 40, ShowAnnouncement, enabled: !Busy, fontSize: 21);
+                NamedButton(_rail, "EditGuildAnnouncement", UiText.Get(UiTextIds.UI_GUILD_0207), 391, 139, 134, 40, ShowAnnouncement, enabled: !Busy, fontSize: 21);
             string leader = string.IsNullOrWhiteSpace(info.LeaderName) ? info.LeaderId.ToString() : info.LeaderName;
-            string[] labels = { "帮主", "帮会编号", "成员", "帮会资金" };
+            string[] labels = { UiText.Get(UiTextIds.UI_GUILD_0208), UiText.Get(UiTextIds.UI_GUILD_0209), UiText.Get(UiTextIds.GAME_TOURNAMENT_0104), UiText.Get(UiTextIds.UI_GUILD_0210) };
             string[] values = { leader, info.GuildId.ToString(), info.Members.Count + " / " + info.MaxMembers, GuildClient.FormatAmount(info.Funds) };
             for (int i = 0; i < labels.Length; i++)
             {
@@ -402,11 +403,11 @@ namespace MmorpgClient.UI.Ugui.Guild
                 if (i == 3) _rail.Find("GuildDetailValue_" + i).name = "GuildFunds";
                 Line(_rail, "GuildDetailRule_" + i, 15, y + 34, 511, 1);
             }
-            FidelityLabel(_rail, "GuildUpgradeFundsLabel", "升级资金", 16, 340, 119, 31, 21, Ink);
+            FidelityLabel(_rail, "GuildUpgradeFundsLabel", UiText.Get(UiTextIds.UI_GUILD_0211), 16, 340, 119, 31, 21, Ink);
             Art(_rail, "guild_progress_track", 135, 338, 392, 37);
             double ratio = info.UpgradeCostFunds == 0 ? 1 : Math.Min(1d, (double)info.Funds / info.UpgradeCostFunds);
             if (ratio > 0) Art(_rail, "guild_progress_fill", 147, 346, (float)(368 * ratio), 21);
-            var upgradeFundsText = FidelityLabel(_rail, "GuildUpgradeFundsValue", info.UpgradeCostFunds == 0 ? "已满级" :
+            var upgradeFundsText = FidelityLabel(_rail, "GuildUpgradeFundsValue", info.UpgradeCostFunds == 0 ? UiText.Get(UiTextIds.GAME_CORELOOP_0271) :
                 GuildClient.FormatAmount(info.Funds) + " / " + GuildClient.FormatAmount(info.UpgradeCostFunds), 149, 343, 365, 27, 17,
                 Ink, align: TextAlignmentOptions.Center);
             if (ratio > 0)
@@ -420,15 +421,15 @@ namespace MmorpgClient.UI.Ugui.Guild
                 filledText.fontStyle = upgradeFundsText.fontStyle;
             }
             Art(_rail, "guild_announcement", -2, 388, 546, 144);
-            FidelityLabel(_rail, "GuildAnnouncementHeading", "帮会公告", 37, 396, 471, 36, 27, Color.clear);
+            FidelityLabel(_rail, "GuildAnnouncementHeading", UiText.Get(UiTextIds.UI_GUILD_0212), 37, 396, 471, 36, 27, Color.clear);
             ExactArt(_rail,"announcement-heading",39,400,125,33).color=Ink;
-            FidelityLabel(_rail, "GuildAnnouncementExcerpt", string.IsNullOrWhiteSpace(info.Announcement) ? "同道相伴，诸事顺遂。" : info.Announcement,
+            FidelityLabel(_rail, "GuildAnnouncementExcerpt", string.IsNullOrWhiteSpace(info.Announcement) ? UiText.Get(UiTextIds.UI_GUILD_0213) : info.Announcement,
                 39, 438, 466, 78, 23, Ink, true);
-            NamedButton(_rail, "GuildMembersEntry", "同道", 0, 540, 146, 58, () => Show(GuildPage.Members), fontSize: 25);
-            NamedButton(_rail, "ReadGuildAnnouncement", "查看公告", 158, 539, 229, 58, ShowReadAnnouncement, fontSize: 26);
-            NamedButton(_rail, "LeaveOrDisbandGuild", _client.IsLeader ? "解散帮会" : "退出帮会", 398, 540, 145, 58,
-                () => Confirm(_client.IsLeader ? "确认解散帮会" : "确认退出帮会",
-                    _client.IsLeader ? "解散后所有成员都将离开帮会，此操作无法恢复。" : "退出后将失去当前帮会身份。确认要离开同道吗？",
+            NamedButton(_rail, "GuildMembersEntry", UiText.Get(UiTextIds.UI_GUILD_0214), 0, 540, 146, 58, () => Show(GuildPage.Members), fontSize: 25);
+            NamedButton(_rail, "ReadGuildAnnouncement", UiText.Get(UiTextIds.UI_GUILD_0215), 158, 539, 229, 58, ShowReadAnnouncement, fontSize: 26);
+            NamedButton(_rail, "LeaveOrDisbandGuild", _client.IsLeader ? UiText.Get(UiTextIds.UI_GUILD_0216) : UiText.Get(UiTextIds.UI_GUILD_0217), 398, 540, 145, 58,
+                () => Confirm(_client.IsLeader ? UiText.Get(UiTextIds.UI_GUILD_0218) : UiText.Get(UiTextIds.UI_GUILD_0219),
+                    _client.IsLeader ? UiText.Get(UiTextIds.UI_GUILD_0220) : UiText.Get(UiTextIds.UI_GUILD_0221),
                     () => { if (_client.IsLeader) DisbandRequested?.Invoke(); else LeaveRequested?.Invoke(); }), enabled: !Busy, fontSize: 22);
         }
         private void RenderOverview()
@@ -436,36 +437,36 @@ namespace MmorpgClient.UI.Ugui.Guild
             var info = _client?.Info;
             if (info == null)
             {
-                Heading(_body, "一盏灯火，一处归属", 24, 56, 1100, 88, 54);
-                Text(_body, _client?.HasLoaded == true ? "你尚未加入帮会。可以浏览帮会排行，或创建自己的帮会。"
-                    : _client?.RequiresReconnect == true ? GuildClient.RecoveryMessage : "正在等候帮会信息。若服务暂未响应，可点击右下角刷新。", 24, 178, 1090, 140, 32, Muted, true);
+                Heading(_body, UiText.Get(UiTextIds.UI_GUILD_0222), 24, 56, 1100, 88, 54);
+                Text(_body, _client?.HasLoaded == true ? UiText.Get(UiTextIds.UI_GUILD_0223)
+                    : _client?.RequiresReconnect == true ? GuildClient.RecoveryMessage : UiText.Get(UiTextIds.UI_GUILD_0224), 24, 178, 1090, 140, 32, Muted, true);
                 Art(_body, "lantern", 1250, 54, 154, 275, true);
-                NamedButton(_body, "OpenGuildRanking", "寻找帮会", 24, 354, 350, 88, () => Show(GuildPage.Ranking), true);
-                NamedButton(_body, "OpenCreateGuild", "创建帮会", 412, 354, 350, 88, ShowCreate,
+                NamedButton(_body, "OpenGuildRanking", UiText.Get(UiTextIds.UI_GUILD_0202), 24, 354, 350, 88, () => Show(GuildPage.Ranking), true);
+                NamedButton(_body, "OpenCreateGuild", UiText.Get(UiTextIds.UI_GUILD_0225), 412, 354, 350, 88, ShowCreate,
                     enabled: _client?.HasLoaded == true && !Busy);
                 Line(_body, "EmptyStateRule", 24, 504, 1460);
                 // MyApplications 为 null 只表示“还没拉过”,不能当成“没有申请”:此时仍显示原文案。
                 var pending = _client?.MyApplications;
                 Text(_body, pending != null && pending.Count > 0
-                    ? "已提交 " + pending.Count + " 份入帮申请，等待审批中。"
-                    : "成员信息、公告和排行将随帮会更新。", 24, 532, 1460, 55, 28, Muted);
+                    ? UiText.Get(UiTextIds.UI_GUILD_0226) + pending.Count + UiText.Get(UiTextIds.UI_GUILD_0227)
+                    : UiText.Get(UiTextIds.UI_GUILD_0228), 24, 532, 1460, 55, 28, Muted);
                 return;
             }
-            FidelityLabel(_body, "GuildOverviewMembersTitle", "帮会成员", 10, 0, 440, 41, 33, Color.clear);
+            FidelityLabel(_body, "GuildOverviewMembersTitle", UiText.Get(UiTextIds.UI_GUILD_0187), 10, 0, 440, 41, 33, Color.clear);
             ExactArt(_body,"members-heading",9,-4,149,42).color=Ink;
             int online = 0;
             foreach (var member in info.Members) if (member.Online) online++;
-            FidelityLabel(_body, "GuildOverviewOnlineLabel", "在线", 676, 4, 77, 36, 25, Color.clear);
+            FidelityLabel(_body, "GuildOverviewOnlineLabel", UiText.Get(UiTextIds.UI_GUILD_0229), 676, 4, 77, 36, 25, Color.clear);
             ExactArt(_body,"online-heading",799,1,65,35).color=Ink;
             FidelityLabel(_body,"GuildOnlineFraction",online+"/"+info.Members.Count,875,0,72,36,26,Ink,align:TextAlignmentOptions.MidlineRight);
-            FidelityLabel(_body, "GuildOnlineCount", online + " 位", 753, 4, 95, 36, 25, Color.clear, align: TextAlignmentOptions.MidlineRight);
+            FidelityLabel(_body, "GuildOnlineCount", online + UiText.Get(UiTextIds.UI_GUILD_0230), 753, 4, 95, 36, 25, Color.clear, align: TextAlignmentOptions.MidlineRight);
             FidelityLabel(_body, "GuildOverviewOnlineTotal", " / " + info.Members.Count, 848, 4, 99, 36, 25, Color.clear);
             ExactArt(_body,"table-header",-1,42,957,40);
-            FidelityLabel(_body, "GuildOverviewMemberColumn", "成员", 142, 43, 280, 36, 23, Color.clear);
-            FidelityLabel(_body,"GuildOverviewLevelColumn","等级",349,43,110,36,23,Color.clear);
-            FidelityLabel(_body, "GuildOverviewRoleColumn", "职位", 490, 43, 110, 36, 23, Color.clear);
-            FidelityLabel(_body, "GuildOverviewContributionColumn", "累计帮贡", 655, 43, 193, 36, 23, Muted);
-            FidelityLabel(_body, "GuildOverviewOnlineColumn", "状态", 824, 43, 121, 36, 23, Color.clear);
+            FidelityLabel(_body, "GuildOverviewMemberColumn", UiText.Get(UiTextIds.GAME_TOURNAMENT_0104), 142, 43, 280, 36, 23, Color.clear);
+            FidelityLabel(_body,"GuildOverviewLevelColumn",UiText.Get(UiTextIds.UI_GUILD_0231),349,43,110,36,23,Color.clear);
+            FidelityLabel(_body, "GuildOverviewRoleColumn", UiText.Get(UiTextIds.UI_GUILD_0232), 490, 43, 110, 36, 23, Color.clear);
+            FidelityLabel(_body, "GuildOverviewContributionColumn", UiText.Get(UiTextIds.UI_GUILD_0233), 655, 43, 193, 36, 23, Muted);
+            FidelityLabel(_body, "GuildOverviewOnlineColumn", UiText.Get(UiTextIds.UI_GUILD_0234), 824, 43, 121, 36, 23, Color.clear);
             var members = new List<GuildMember>(info.Members);
             members.Sort((a,b) => { int rank = b.Role.CompareTo(a.Role); return rank != 0 ? rank : a.PlayerId.CompareTo(b.PlayerId); });
             for (int i = 0; i < Math.Min(5, members.Count); i++)
@@ -486,13 +487,13 @@ namespace MmorpgClient.UI.Ugui.Guild
                 var dot = QdaoUguiFactory.CreateImage("GuildOnlineDot_" + i, _body, 829, y + 23, 16, 16,
                     QdaoUguiTheme.LoadSprite(QdaoUguiTheme.StatusDotSpritePath));
                 dot.color = QdaoUguiTheme.Html(member.Online ? "#409951" : "#928772");
-                FidelityLabel(_body, "GuildOverviewMemberOnline_" + i, member.Online ? "在线" : "离线", 859, y + 6, 91, 43, 24, member.Online ? Ink : Muted);
+                FidelityLabel(_body, "GuildOverviewMemberOnline_" + i, member.Online ? UiText.Get(UiTextIds.UI_GUILD_0229) : UiText.Get(UiTextIds.UI_GUILD_0235), 859, y + 6, 91, 43, 24, member.Online ? Ink : Muted);
             }
-            if (members.Count == 0) FidelityLabel(_body, "GuildOverviewNoMembers", "暂无同道信息", 70, 151, 810, 78, 30, Muted, align: TextAlignmentOptions.Center);
-            FidelityOverviewEntry("GuildOverviewDonate", "帮会捐献", "guild_entry_donate", GuildPage.Donate, 0, 218);
-            FidelityOverviewEntry("GuildOverviewRanking", "帮会排行", "guild_entry_scroll", GuildPage.Ranking, 231, 220);
-            FidelityOverviewEntry("GuildOverviewActivities", "帮会活动", "guild_entry_activity", GuildPage.Activities, 469, 219);
-            FidelityOverviewEntry("GuildOverviewShop", "帮会商店", "guild_entry_shop", GuildPage.Shop, 701, 245);
+            if (members.Count == 0) FidelityLabel(_body, "GuildOverviewNoMembers", UiText.Get(UiTextIds.UI_GUILD_0236), 70, 151, 810, 78, 30, Muted, align: TextAlignmentOptions.Center);
+            FidelityOverviewEntry("GuildOverviewDonate", UiText.Get(UiTextIds.UI_GUILD_0189), "guild_entry_donate", GuildPage.Donate, 0, 218);
+            FidelityOverviewEntry("GuildOverviewRanking", UiText.Get(UiTextIds.UI_GUILD_0188), "guild_entry_scroll", GuildPage.Ranking, 231, 220);
+            FidelityOverviewEntry("GuildOverviewActivities", UiText.Get(UiTextIds.UI_GUILD_0190), "guild_entry_activity", GuildPage.Activities, 469, 219);
+            FidelityOverviewEntry("GuildOverviewShop", UiText.Get(UiTextIds.UI_GUILD_0191), "guild_entry_shop", GuildPage.Shop, 701, 245);
         }
         private void FidelityOverviewEntry(string name, string label, string key, GuildPage page, float x, float width)
         {
@@ -534,20 +535,20 @@ namespace MmorpgClient.UI.Ugui.Guild
         }
         private void RenderMemberToolbar(GuildInfo info, bool applications)
         {
-            NamedButton(_body, "OnlineGuildMembers", _onlineOnly ? "已选：仅在线" : "显示全部成员", 0, 0, 295, 66,
+            NamedButton(_body, "OnlineGuildMembers", _onlineOnly ? UiText.Get(UiTextIds.UI_GUILD_0237) : UiText.Get(UiTextIds.UI_GUILD_0238), 0, 0, 295, 66,
                 () => { _onlineOnly = !_onlineOnly; _memberPage = 0; Render(); }, _onlineOnly, fontSize: 27);
             // Text() 会把字号抬到至少 30(保 1280 缩放下可读),传 26 也不会变小;8 个字约 240 宽,
             // 所以标签从 230 放宽到 260,输入框右移 30、收窄 30,右缘 1026 不动。
-            Text(_body, "按名字或编号查找", 316, 3, 260, 58, 27, Muted);
-            var search = Input(_body, "GuildMemberSearch", 586, 0, 440, 66, "输入名字或编号", 20);
+            Text(_body, UiText.Get(UiTextIds.UI_GUILD_0239), 316, 3, 260, 58, 27, Muted);
+            var search = Input(_body, "GuildMemberSearch", 586, 0, 440, 66, UiText.Get(UiTextIds.UI_GUILD_0240), 20);
             search.SetTextWithoutNotify(_memberSearch);
-            NamedButton(_body, "SearchGuildMembers", "查找", 1040, 0, 196, 66,
+            NamedButton(_body, "SearchGuildMembers", UiText.Get(UiTextIds.UI_GUILD_0241), 1040, 0, 196, 66,
                 () => { _memberSearch = search.text.Trim(); _memberPage = 0; Render(); }, fontSize: 27);
             if (!_client.IsOfficerOrLeader) return;
             // 角标数字来自 GetPlayerGuild / 写响应带回的快照;收到 ApplicationReceived 推送且列表不可见时,
             // GuildClient.DrainQueued 会改发一次 Refresh 让这个数字自己更新(§17.3)。
             NamedButton(_body, "GuildApplicationsToggle",
-                applications ? "返回成员" : "入帮申请 " + info.PendingApplicationCount, 1252, 0, 256, 66,
+                applications ? UiText.Get(UiTextIds.UI_GUILD_0242) : UiText.Get(UiTextIds.UI_GUILD_0243) + info.PendingApplicationCount, 1252, 0, 256, 66,
                 () =>
                 {
                     _showApplications = !_showApplications;
@@ -568,7 +569,7 @@ namespace MmorpgClient.UI.Ugui.Guild
             int pages = Math.Max(1, (members.Count + MembersPerPage - 1) / MembersPerPage);
             _memberPage = Math.Max(0, Math.Min(_memberPage, pages - 1));
             if (members.Count == 0)
-                Text(_body, "没有符合条件的同道。", 30, 210, 1400, 100, 38, Muted, alignment: TextAlignmentOptions.Center);
+                Text(_body, UiText.Get(UiTextIds.UI_GUILD_0244), 30, 210, 1400, 100, 38, Muted, alignment: TextAlignmentOptions.Center);
             for (int i = 0; i < MembersPerPage && _memberPage * MembersPerPage + i < members.Count; i++)
             {
                 var member = members[_memberPage * MembersPerPage + i];
@@ -577,38 +578,38 @@ namespace MmorpgClient.UI.Ugui.Guild
                 // 确认框与列表用同一份文案;空名兜底规则只在 MemberDisplayName 一处。
                 string display = MemberDisplayName(member);
                 GuildField(_body, "GuildListRow", 0, y, 1508, 78);
-                Text(_body, display + (id == _client.PlayerId ? "（我）" : ""), 90, y + 12, 420, 56, 29);
+                Text(_body, display + (id == _client.PlayerId ? UiText.Get(UiTextIds.UI_GUILD_0245) : ""), 90, y + 12, 420, 56, 29);
                 Text(_body, RoleName(member.Role), 524, y + 12, 150, 56, 29, Gold);
-                Text(_body, "贡献  " + member.ContributionTotal, 686, y + 12, 260, 56, 28, Muted);
-                Text(_body, member.Online ? "在线" : "离线", 958, y + 10, 120, 56, 28, member.Online ? Ink : Muted);
+                Text(_body, UiText.Get(UiTextIds.UI_GUILD_0246) + member.ContributionTotal, 686, y + 12, 260, 56, 28, Muted);
+                Text(_body, member.Online ? UiText.Get(UiTextIds.UI_GUILD_0229) : UiText.Get(UiTextIds.UI_GUILD_0235), 958, y + 10, 120, 56, 28, member.Online ? Ink : Muted);
                 if (_client.CanAssignRoles && id != _client.PlayerId)
                 {
                     if (member.Role == GuildRoles.Member)
-                        NamedButton(_body, "GuildMemberPromote_" + id, "任长老", 1096, y + 9, 128, 60,
-                            () => Confirm("确认任命长老", "任命 " + display + " 为长老。当前长老 " + info.OfficerCount + "/" + info.MaxOfficers + "。",
+                        NamedButton(_body, "GuildMemberPromote_" + id, UiText.Get(UiTextIds.UI_GUILD_0247), 1096, y + 9, 128, 60,
+                            () => Confirm(UiText.Get(UiTextIds.UI_GUILD_0248), UiText.Get(UiTextIds.UI_GUILD_0249) + display + UiText.Get(UiTextIds.UI_GUILD_0250) + info.OfficerCount + "/" + info.MaxOfficers + "。",
                                 () => RoleRequested?.Invoke(id, GuildRoles.Officer)),
                             enabled: !Busy && info.OfficerCount < info.MaxOfficers, fontSize: 26);
                     else if (member.Role == GuildRoles.Officer)
-                        NamedButton(_body, "GuildMemberDemote_" + id, "免长老", 1096, y + 9, 128, 60,
-                            () => Confirm("确认免去长老", display + " 将恢复为帮众。",
+                        NamedButton(_body, "GuildMemberDemote_" + id, UiText.Get(UiTextIds.UI_GUILD_0251), 1096, y + 9, 128, 60,
+                            () => Confirm(UiText.Get(UiTextIds.UI_GUILD_0252), display + UiText.Get(UiTextIds.UI_GUILD_0253),
                                 () => RoleRequested?.Invoke(id, GuildRoles.Member)),
                             enabled: !Busy, fontSize: 26);
-                    NamedButton(_body, "GuildMemberTransfer_" + id, "转让", 1232, y + 9, 128, 60,
-                        () => Confirm("确认转让帮主", "转让后 " + display + " 成为帮主，你将成为长老（长老已满则为帮众）。此操作无法撤回。",
+                    NamedButton(_body, "GuildMemberTransfer_" + id, UiText.Get(UiTextIds.UI_GUILD_0254), 1232, y + 9, 128, 60,
+                        () => Confirm(UiText.Get(UiTextIds.UI_GUILD_0255), UiText.Get(UiTextIds.UI_GUILD_0256) + display + UiText.Get(UiTextIds.UI_GUILD_0257),
                             () => TransferRequested?.Invoke(id)), enabled: !Busy, fontSize: 26);
                 }
                 // 服务端仍按 MySQL 里的职位复核;这里只是提前收起点不动的按钮。
                 if (_client.CanKick(member))
-                    NamedButton(_body, "GuildMemberKick_" + id, "请离", 1368, y + 9, 128, 60,
-                        () => Confirm("确认请离成员", display + " 将被请离帮会。", () => KickRequested?.Invoke(id)),
+                    NamedButton(_body, "GuildMemberKick_" + id, UiText.Get(UiTextIds.UI_GUILD_0258), 1368, y + 9, 128, 60,
+                        () => Confirm(UiText.Get(UiTextIds.UI_GUILD_0259), display + UiText.Get(UiTextIds.UI_GUILD_0260), () => KickRequested?.Invoke(id)),
                         enabled: !Busy, fontSize: 26);
             }
             // 按钮不出现或点不动时要说清原因,别让玩家以为界面坏了。三种情形互斥,只会出现一条。
             string hint = _client.CanAssignRoles && info.OfficerCount >= info.MaxOfficers
-                ? "长老已满（" + info.OfficerCount + "/" + info.MaxOfficers + "），需先免去现有长老才能任命。"
+                ? UiText.Get(UiTextIds.UI_GUILD_0261) + info.OfficerCount + "/" + info.MaxOfficers + UiText.Get(UiTextIds.UI_GUILD_0262)
                 : _client.IsOfficerOrLeader && !_client.CanAssignRoles
-                    ? "长老可请离帮众；任免长老与转让帮主仅帮主可用。"
-                    : !_client.IsOfficerOrLeader ? "帮众可查看同道名册；管理操作仅帮主或长老可用。" : null;
+                    ? UiText.Get(UiTextIds.UI_GUILD_0263)
+                    : !_client.IsOfficerOrLeader ? UiText.Get(UiTextIds.UI_GUILD_0264) : null;
             if (hint != null) Text(_body, hint, 0, 545, 800, 64, 28, Muted).name = "GuildMemberActionHint";
             Pager(_body, "Members", _memberPage + 1, pages, delta => { _memberPage += delta; Render(); }, true);
         }
@@ -618,9 +619,9 @@ namespace MmorpgClient.UI.Ugui.Guild
             var applicants = _client.Applicants;
             int count = applicants?.Count ?? 0;
             if (applicants == null)
-                Text(_body, "正在读取入帮申请…", 30, 210, 1400, 100, 38, Muted, alignment: TextAlignmentOptions.Center);
+                Text(_body, UiText.Get(UiTextIds.UI_GUILD_0265), 30, 210, 1400, 100, 38, Muted, alignment: TextAlignmentOptions.Center);
             else if (count == 0)
-                Text(_body, "暂无待审申请。", 30, 210, 1400, 100, 38, Muted, alignment: TextAlignmentOptions.Center);
+                Text(_body, UiText.Get(UiTextIds.UI_GUILD_0266), 30, 210, 1400, 100, 38, Muted, alignment: TextAlignmentOptions.Center);
             int pages = Math.Max(1, (count + MembersPerPage - 1) / MembersPerPage);
             _applicationPage = Math.Max(0, Math.Min(_applicationPage, pages - 1));
             long nowMs = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
@@ -631,15 +632,15 @@ namespace MmorpgClient.UI.Ugui.Guild
                 ulong id = applicant.PlayerId;
                 GuildField(_body, "GuildListRow", 0, y, 1508, 78);
                 Text(_body, MemberDisplayName(id, applicant.Name), 90, y + 12, 520, 56, 29);
-                Text(_body, applicant.Online ? "在线" : "离线", 630, y + 12, 140, 56, 28, applicant.Online ? Ink : Muted);
+                Text(_body, applicant.Online ? UiText.Get(UiTextIds.UI_GUILD_0229) : UiText.Get(UiTextIds.UI_GUILD_0235), 630, y + 12, 140, 56, 28, applicant.Online ? Ink : Muted);
                 // expire_ms 是服务端时钟,本地时钟有偏差也只影响这一行的展示;服务端过期判定与它无关。
                 // 不足一小时按 1 小时显示,避免出现“剩余 0 小时”。
-                Text(_body, "剩余 " + Math.Max(1, (int)Math.Ceiling(((long)applicant.ExpireMs - nowMs) / 3600000.0)) + " 小时",
+                Text(_body, UiText.Get(UiTextIds.GAME_AFKPASS_0014) + Math.Max(1, (int)Math.Ceiling(((long)applicant.ExpireMs - nowMs) / 3600000.0)) + UiText.Get(UiTextIds.UI_GUILD_0267),
                     790, y + 12, 280, 56, 28, Muted);
                 // 审批可反复进行(拒绝后对方还能再申请),不加确认框。
-                NamedButton(_body, "GuildApplicationReject_" + id, "拒绝", 1100, y + 7, 190, 64,
+                NamedButton(_body, "GuildApplicationReject_" + id, UiText.Get(UiTextIds.BATTLE_CHALLENGE_DECLINE), 1100, y + 7, 190, 64,
                     () => ReviewRequested?.Invoke(id, false), enabled: !Busy, fontSize: 27);
-                NamedButton(_body, "GuildApplicationApprove_" + id, "同意", 1306, y + 7, 190, 64,
+                NamedButton(_body, "GuildApplicationApprove_" + id, UiText.Get(UiTextIds.UI_GUILD_0268), 1306, y + 7, 190, 64,
                     () => ReviewRequested?.Invoke(id, true), true, !Busy, fontSize: 27);
             }
             Pager(_body, "Applications", _applicationPage + 1, pages, delta => { _applicationPage += delta; Render(); }, true);
@@ -647,9 +648,9 @@ namespace MmorpgClient.UI.Ugui.Guild
         private void RenderRanking()
         {
             var rank = _client?.Rank;
-            Heading(_body, "同道云集 · 本区帮会排行", 16, 0, 1440, 68, 39);
+            Heading(_body, UiText.Get(UiTextIds.UI_GUILD_0269), 16, 0, 1440, 68, 39);
             if (rank == null || rank.Entries.Count == 0)
-                Text(_body, _client?.RequiresReconnect == true ? GuildClient.RecoveryMessage : Busy ? "正在等待帮会排行…" : "当前暂无排行，点击刷新或稍后再来。", 22, 240, 1440, 120, 34, Muted,
+                Text(_body, _client?.RequiresReconnect == true ? GuildClient.RecoveryMessage : Busy ? UiText.Get(UiTextIds.UI_GUILD_0270) : UiText.Get(UiTextIds.UI_GUILD_0271), 22, 240, 1440, 120, 34, Muted,
                     alignment: TextAlignmentOptions.Center);
             if (rank != null)
                 for (int i = 0; i < rank.Entries.Count && i < 5; i++)
@@ -659,21 +660,21 @@ namespace MmorpgClient.UI.Ugui.Guild
                     GuildField(_body, "GuildListRow", 0, y, 1508, 78);
                     Text(_body, entry.Rank.ToString("D2"), 38, y + 12, 96, 56, 31, Gold);
                     Text(_body, entry.Name, 135, y + 12, 530, 56, 31);
-                    Text(_body, "Lv." + entry.Level + " · " + entry.MemberCount + " 人", 690, y + 12, 320, 56, 28, Muted);
-                    Text(_body, "积分 " + entry.Score, 1020, y + 12, 260, 56, 26, Muted);
+                    Text(_body, "Lv." + entry.Level + " · " + entry.MemberCount + UiText.Get(UiTextIds.UI_GUILD_0272), 690, y + 12, 320, 56, 28, Muted);
+                    Text(_body, UiText.Get(UiTextIds.UI_GUILD_0273) + entry.Score, 1020, y + 12, 260, 56, 26, Muted);
                     ulong id = entry.GuildId; string name = entry.Name;
                     // MyApplications 未加载时 HasApplied 恒为 false,按钮先显示“申请”;Browse 的回调已经
                     // 排队拉本人申请(§17.4),下一帧 DrainQueued 拉回来后这里会自己换成“撤回申请”。
                     bool applied = _client?.HasApplied(id) == true;
                     Action click;
                     if (applied)
-                        click = () => Confirm("确认撤回申请", "帮会名称：" + name + "\n撤回后可重新申请。",
+                        click = () => Confirm(UiText.Get(UiTextIds.UI_GUILD_0274), UiText.Get(UiTextIds.UI_GUILD_0275) + name + UiText.Get(UiTextIds.UI_GUILD_0276),
                             () => CancelApplicationRequested?.Invoke(id));
                     else
-                        click = () => Confirm("确认申请加入", "帮会名称：" + name + "\n申请需帮主或长老审批，逾期未处理将自动失效。",
+                        click = () => Confirm(UiText.Get(UiTextIds.UI_GUILD_0277), UiText.Get(UiTextIds.UI_GUILD_0275) + name + UiText.Get(UiTextIds.UI_GUILD_0278),
                             () => ApplyRequested?.Invoke(id));
                     NamedButton(_body, "ApplyGuild_" + id,
-                        _client?.Info?.GuildId == id ? "我的帮会" : applied ? "撤回申请" : "申请",
+                        _client?.Info?.GuildId == id ? UiText.Get(UiTextIds.UI_GUILD_0279) : applied ? UiText.Get(UiTextIds.UI_GUILD_0280) : UiText.Get(UiTextIds.UI_GUILD_0281),
                         1280, y + 7, 210, 64, click,
                         true, enabled: _client?.HasLoaded == true && _client.Info == null && !Busy, fontSize: 27);
                 }
@@ -690,10 +691,10 @@ namespace MmorpgClient.UI.Ugui.Guild
         {
             var info = _client?.Info;
             if (info == null) { RenderOverview(); return; }
-            Heading(_body, "帮会捐献", 12, 0, 1450, 64, 42);
-            Text(_body, "聚沙成塔，随缘添香。每周一 05:00 重置次数，帮战亦可获取大量资金与帮贡。", 12, 80, 1450, 58, 30, Muted);
+            Heading(_body, UiText.Get(UiTextIds.UI_GUILD_0189), 12, 0, 1450, 64, 42);
+            Text(_body, UiText.Get(UiTextIds.UI_GUILD_0282), 12, 80, 1450, 58, 30, Muted);
             var donations = _client.Donations;
-            string[] titles = { "银两捐献", "灵石捐献", "建设物资" };
+            string[] titles = { UiText.Get(UiTextIds.UI_GUILD_0283), UiText.Get(UiTextIds.UI_GUILD_0284), UiText.Get(UiTextIds.UI_GUILD_0285) };
             string[] icons = { "furnace", "crest", "scroll" };
             for (int i = 0; i < 3; i++)
             {
@@ -704,8 +705,8 @@ namespace MmorpgClient.UI.Ugui.Guild
                 if (i == 2)
                 {
                     // 道具捐献放 v1.1(契约 §0-1);按钮名沿用旧的 GuildUnavailable_Donate_2,离线截图与测试都认它。
-                    Text(_body, "物资捐献将在后续版本开放。", x + 34, 270, 416, 120, 28, Muted, true);
-                    NamedButton(_body, "GuildUnavailable_Donate_2", "暂未开放", x + 66, 484, 352, 64, null, enabled: false, fontSize: 28);
+                    Text(_body, UiText.Get(UiTextIds.UI_GUILD_0286), x + 34, 270, 416, 120, 28, Muted, true);
+                    NamedButton(_body, "GuildUnavailable_Donate_2", UiText.Get(UiTextIds.UI_GAMEPLAY_0298), x + 66, 484, 352, 64, null, enabled: false, fontSize: 28);
                     continue;
                 }
                 if (donations != null) RenderDonateOptions(donations, (uint)i, x);
@@ -714,17 +715,17 @@ namespace MmorpgClient.UI.Ugui.Guild
             // 隔离(请求超时,待重新登录)时没有请求在途,不能写"读取中";判断顺序同排行页、总览空态。
             if (donations == null)
                 footer = _client.RequiresReconnect ? GuildClient.RecoveryMessage
-                    : _client.Busy ? "正在读取捐献信息…" : "点击右下角刷新读取捐献信息。";
+                    : _client.Busy ? UiText.Get(UiTextIds.UI_GUILD_0287) : UiText.Get(UiTextIds.UI_GUILD_0288);
             // 带上第一笔的暂时原因,不许诺"自动入账":结算中的单也可能以未成功 / 撤销收尾(余额不足未落盘时多半如此),
             // 写法与状态栏同一口径(GuildClient.DonationPendingReasonText)。
             else if (donations.PendingDonations.Count > 0)
-                footer = donations.PendingDonations.Count + " 笔捐献结算中："
+                footer = donations.PendingDonations.Count + UiText.Get(UiTextIds.GAME_GUILD_0042)
                     + GuildClient.DonationPendingReasonText(donations.PendingDonations[0].ReasonTipId);
             else if (donations.RecentResults.Count > 0)
-                footer = "最近一笔：" + GuildClient.DonationResultText(donations.RecentResults[0]);
+                footer = UiText.Get(UiTextIds.UI_GUILD_0289) + GuildClient.DonationResultText(donations.RecentResults[0]);
             else
-                footer = "可用帮贡 " + GuildClient.FormatAmount(donations.ContributionBalance)
-                    + "（累计 " + GuildClient.FormatAmount(donations.ContributionTotal) + "） · 帮会资金 " + GuildClient.FormatAmount(info.Funds);
+                footer = UiText.Get(UiTextIds.UI_GUILD_0290) + GuildClient.FormatAmount(donations.ContributionBalance)
+                    + UiText.Get(UiTextIds.UI_GUILD_0291) + GuildClient.FormatAmount(donations.ContributionTotal) + UiText.Get(UiTextIds.UI_GUILD_0292) + GuildClient.FormatAmount(info.Funds);
             // 与 RenderUnavailable 的页脚同几何:底边 610 正好贴到正文区底部。
             FooterText(footer, 14, 564, 1480, 46).name = "GuildDonateFooter";
         }
@@ -736,7 +737,7 @@ namespace MmorpgClient.UI.Ugui.Guild
                 if (option.CurrencyType == currencyType && options.Count < 2) options.Add(option);
             if (options.Count == 0 && currencyType == 1u)
             {
-                Text(_body, "已取消灵石捐献，帮会建设靠全员游玩共建。", x + 34, 270, 416, 120, 28, Muted, true);
+                Text(_body, UiText.Get(UiTextIds.UI_GUILD_0293), x + 34, 270, 416, 120, 28, Muted, true);
                 return;
             }
             string currency = CurrencyName(currencyType);
@@ -746,19 +747,19 @@ namespace MmorpgClient.UI.Ugui.Guild
                 // 两行各 46 高、行距 48;第二个选项底边 262+106+48+46 = 462,不压 484 的按钮。
                 float y0 = 262 + j * 106;
                 Text(_body, option.Name + "：" + GuildClient.FormatAmount(option.CostAmount), x + 24, y0, 300, 46, 30);
-                Text(_body, option.Unlocked ? "本周 " + option.UsedToday + "/" + option.DailyLimit : "Lv." + option.MinGuildLevel + " 解锁",
+                Text(_body, option.Unlocked ? UiText.Get(UiTextIds.UI_GUILD_0294) + option.UsedToday + "/" + option.DailyLimit : "Lv." + option.MinGuildLevel + UiText.Get(UiTextIds.UI_GUILD_0295),
                     x + 310, y0, 150, 46, 30, option.Unlocked ? Muted : Gold, alignment: TextAlignmentOptions.MidlineRight);
-                Text(_body, "帮贡 +" + option.ContributionGain + " · 资金 +" + GuildClient.FormatAmount(option.FundsGain),
+                Text(_body, UiText.Get(UiTextIds.UI_GUILD_0296) + option.ContributionGain + UiText.Get(UiTextIds.UI_GUILD_0297) + GuildClient.FormatAmount(option.FundsGain),
                     x + 24, y0 + 48, 436, 46, 30, Muted);
                 uint id = option.DonateId;
-                string description = option.Name + "：消耗 " + GuildClient.FormatAmount(option.CostAmount) + " " + currency
-                    + "，获得帮贡 +" + option.ContributionGain + "，帮会资金 +" + GuildClient.FormatAmount(option.FundsGain) + "。";
+                string description = option.Name + UiText.Get(UiTextIds.UI_GUILD_0298) + GuildClient.FormatAmount(option.CostAmount) + " " + currency
+                    + UiText.Get(UiTextIds.UI_GUILD_0299) + option.ContributionGain + UiText.Get(UiTextIds.GAME_GUILD_0046) + GuildClient.FormatAmount(option.FundsGain) + "。";
                 // 一个选项独占宽按钮;两个并排,标签取名称去掉货币前缀("小捐" / "大捐")。
-                string label = options.Count == 1 ? "捐献" : option.Name.Length > 2 ? option.Name.Substring(2) : option.Name;
+                string label = options.Count == 1 ? UiText.Get(UiTextIds.UI_GUILD_0300) : option.Name.Length > 2 ? option.Name.Substring(2) : option.Name;
                 bool enabled = option.Unlocked && option.UsedToday < option.DailyLimit && !Busy;
                 float bx = options.Count == 1 ? x + 66 : x + 24 + j * 224, bw = options.Count == 1 ? 352 : 212;
                 NamedButton(_body, "GuildDonate_" + id, label, bx, 484, bw, 64,
-                    () => Confirm("确认捐献", description, () => DonateRequested?.Invoke(id)), true, enabled, fontSize: 28);
+                    () => Confirm(UiText.Get(UiTextIds.UI_GUILD_0301), description, () => DonateRequested?.Invoke(id)), true, enabled, fontSize: 28);
             }
         }
         /// <summary>与服务端 CurrencyType 同序,契约 §0-1 的叫法。</summary>
@@ -770,7 +771,7 @@ namespace MmorpgClient.UI.Ugui.Guild
             var info = _client?.Info;
             if (info == null) { RenderOverview(); return; }
             var shop = _client.Shop;
-            string[] categories = { "修行补给", "帮会珍藏", "节庆好礼" };
+            string[] categories = { UiText.Get(UiTextIds.UI_GUILD_0302), UiText.Get(UiTextIds.UI_GUILD_0303), UiText.Get(UiTextIds.UI_GUILD_0304) };
             for (int c = 1; c <= categories.Length; c++)
             {
                 int category = c;
@@ -779,13 +780,13 @@ namespace MmorpgClient.UI.Ugui.Guild
             }
             // 余额以商店快照(MySQL 直读)为准;还没拉到时先显示帮会快照里的,免得这一格空着。
             ulong balance = shop?.ContributionBalance ?? MyContributionBalance(info);
-            Text(_body, "可用帮贡 " + GuildClient.FormatAmount(balance), 960, 3, 548, 58, 30, Gold,
+            Text(_body, UiText.Get(UiTextIds.UI_GUILD_0290) + GuildClient.FormatAmount(balance), 960, 3, 548, 58, 30, Gold,
                 alignment: TextAlignmentOptions.MidlineRight).name = "GuildShopBalance";
             if (shop == null)
             {
                 // 同捐献页:隔离时没有请求在途,提示重新登录而不是"读取中"。
                 Text(_body, _client.RequiresReconnect ? GuildClient.RecoveryMessage
-                    : _client.Busy ? "正在读取帮会商店…" : "点击右下角刷新读取帮会商店。", 30, 210, 1400, 100, 38, Muted,
+                    : _client.Busy ? UiText.Get(UiTextIds.UI_GUILD_0305) : UiText.Get(UiTextIds.UI_GUILD_0306), 30, 210, 1400, 100, 38, Muted,
                     alignment: TextAlignmentOptions.Center).name = "GuildShopPlaceholder";
                 return;
             }
@@ -795,7 +796,7 @@ namespace MmorpgClient.UI.Ugui.Guild
             int pages = Math.Max(1, (goods.Count + GoodsPerPage - 1) / GoodsPerPage);
             _shopPage = Math.Max(0, Math.Min(_shopPage, pages - 1));
             if (goods.Count == 0)
-                Text(_body, "本类暂无可兑换的物品。", 30, 210, 1400, 100, 38, Muted, alignment: TextAlignmentOptions.Center);
+                Text(_body, UiText.Get(UiTextIds.UI_GUILD_0307), 30, 210, 1400, 100, 38, Muted, alignment: TextAlignmentOptions.Center);
             string icon = _shopCategory == 1 ? "pill" : _shopCategory == 2 ? "talisman" : "scroll";
             for (int k = 0; k < GoodsPerPage && _shopPage * GoodsPerPage + k < goods.Count; k++)
             {
@@ -807,27 +808,27 @@ namespace MmorpgClient.UI.Ugui.Guild
                 if (IsGuildWarExclusiveGoods(id))
                 {
                     GuildWarUiArt.Art(_body, "GuildShopWarTag_" + id, "tag_exclusive_bg", x + 332f, y + 8f, 140f, 34f);
-                    GuildWarUiArt.Label(_body, "GuildShopWarTagText_" + id, "帮战限定", x + 336f, y + 10f, 132f, 30f, 17f,
+                    GuildWarUiArt.Label(_body, "GuildShopWarTagText_" + id, UiText.Get(UiTextIds.UI_GUILD_0172), x + 336f, y + 10f, 132f, 30f, 17f,
                         GuildWarUiArt.LightText, align: TextAlignmentOptions.Center);
                 }
                 // 单行正文框高 ≥ 46(见 RenderDonate 上方注释)。纵向 8..56 / 56..102 / 102..148 / 154..200,
                 // 底边 200 < 卡高 218;帮贡与限购两行右缘 x+290,不压 x+300 起的兑换键。
                 Text(_body, item.Name, x + 108, y + 8, 356, 48, 30);
-                Text(_body, "每份 ×" + item.ItemCount, x + 108, y + 56, 356, 46, 30, Muted);
-                Text(_body, "帮贡 " + GuildClient.FormatAmount(item.CostContribution), x + 20, y + 102, 270, 46, 30, Gold);
+                Text(_body, UiText.Get(UiTextIds.UI_GAMEPLAY_1051) + item.ItemCount, x + 108, y + 56, 356, 46, 30, Muted);
+                Text(_body, UiText.Get(UiTextIds.UI_GUILD_0308) + GuildClient.FormatAmount(item.CostContribution), x + 20, y + 102, 270, 46, 30, Gold);
                 Text(_body, ShopLimitText(item), x + 20, y + 154, 270, 46, 30, Muted);
                 bool enabled = item.Unlocked && (item.LimitPeriod == 0 || item.UsedCount < item.LimitCount)
                     && balance >= item.CostContribution && !Busy;
                 string name = item.Name; ulong cost = item.CostContribution; uint count = item.ItemCount;
                 // 本期每次 1 份;多份兑换(max_buy_count)留给后续的数量选择器。
-                NamedButton(_body, "GuildShopBuy_" + id, "兑换", x + 300, y + 146, 164, 58,
-                    () => Confirm("确认兑换", "消耗帮贡 " + GuildClient.FormatAmount(cost) + " 兑换 " + name + " ×" + count + "？",
+                NamedButton(_body, "GuildShopBuy_" + id, UiText.Get(UiTextIds.UI_GAMEPLAY_0588), x + 300, y + 146, 164, 58,
+                    () => Confirm(UiText.Get(UiTextIds.UI_GUILD_0309), UiText.Get(UiTextIds.UI_GUILD_0310) + GuildClient.FormatAmount(cost) + UiText.Get(UiTextIds.UI_GUILD_0311) + name + " ×" + count + "？",
                         () => ShopBuyRequested?.Invoke(id)), true, enabled, fontSize: 27);
             }
             Pager(_body, "Shop", _shopPage + 1, pages, delta => { _shopPage += delta; Render(); }, true);
             string footer = shop.PendingOrders.Count > 0
-                ? "待发放 " + shop.PendingOrders.Count + " 单：" + GuildClient.AssetReasonText(shop.PendingOrders[0].ReasonTipId)
-                : shop.RecentOrders.Count > 0 ? "最近一单：" + ShopFooterResultText(shop.RecentOrders[0]) : "";
+                ? UiText.Get(UiTextIds.UI_GUILD_0312) + shop.PendingOrders.Count + UiText.Get(UiTextIds.UI_GUILD_0313) + GuildClient.AssetReasonText(shop.PendingOrders[0].ReasonTipId)
+                : shop.RecentOrders.Count > 0 ? UiText.Get(UiTextIds.GAME_GUILD_0054) + ShopFooterResultText(shop.RecentOrders[0]) : "";
             FooterText(footer, 0, 545, 800, 64).name = "GuildShopFooter";
         }
         /// <summary>
@@ -838,8 +839,8 @@ namespace MmorpgClient.UI.Ugui.Guild
         /// </summary>
         public static string ShopFooterResultText(GuildShopOrderView order)
         {
-            if (order?.Status == GuildAssetOrderStatus.Rejected) return "兑换失败，帮贡与限购已退回";
-            if (order?.Status == GuildAssetOrderStatus.AppliedPartial) return "只发放了一部分，客服将补偿";
+            if (order?.Status == GuildAssetOrderStatus.Rejected) return UiText.Get(UiTextIds.UI_GUILD_0314);
+            if (order?.Status == GuildAssetOrderStatus.AppliedPartial) return UiText.Get(UiTextIds.UI_GUILD_0315);
             return GuildClient.ShopResultText(order);
         }
         /// <summary>限购文案:未解锁先说等级,再按周期说用量。</summary>
@@ -848,14 +849,14 @@ namespace MmorpgClient.UI.Ugui.Guild
 
         public static string ShopLimitText(GuildShopGoodsView item)
         {
-            if (!item.Unlocked) return "帮会 Lv." + item.RequiredGuildLevel + " 解锁";
+            if (!item.Unlocked) return UiText.Get(UiTextIds.UI_GUILD_0316) + item.RequiredGuildLevel + UiText.Get(UiTextIds.UI_GUILD_0295);
             return item.LimitPeriod switch
             {
-                0 => "不限购",
-                1 => "今日 " + item.UsedCount + "/" + item.LimitCount,
-                2 => "本周 " + item.UsedCount + "/" + item.LimitCount,
-                3 => "终身 " + item.UsedCount + "/" + item.LimitCount,
-                _ => "限购 " + item.UsedCount + "/" + item.LimitCount,
+                0 => UiText.Get(UiTextIds.UI_GUILD_0317),
+                1 => UiText.Get(UiTextIds.UI_GUILD_0318) + item.UsedCount + "/" + item.LimitCount,
+                2 => UiText.Get(UiTextIds.UI_GUILD_0294) + item.UsedCount + "/" + item.LimitCount,
+                3 => UiText.Get(UiTextIds.UI_GUILD_0319) + item.UsedCount + "/" + item.LimitCount,
+                _ => UiText.Get(UiTextIds.UI_GAMEPLAY_1053) + item.UsedCount + "/" + item.LimitCount,
             };
         }
         // ── 活动(B6a,服务端 06-activities.md §6.38)──────────────────────────
@@ -868,21 +869,21 @@ namespace MmorpgClient.UI.Ugui.Guild
         //     按钮 482..546,页脚 564..610(正好贴到正文区底部,与捐献页页脚同几何)。
         //   · 历练卡片(B6b)没有多余的一行可用:有在途状态时"我的状态"的第二行写它的短结论(TrialLine,最长 9 个汉字),
         //     完整的一句(带人名的原因)写在底部状态栏。按钮字号是 32 加粗,352 宽的按钮文字区 316,标签都在 6 个汉字以内。
-        private static readonly string[] ActivityTitles = { "元宵灯会", "中秋团圆", "同道历练" };
+        private static readonly string[] ActivityTitles = { UiText.Get(UiTextIds.UI_GUILD_0320), UiText.Get(UiTextIds.UI_GUILD_0321), UiText.Get(UiTextIds.UI_GUILD_0322) };
         private static readonly string[] ActivityIcons = { "lantern", "crest", "sword" };
 
         private void RenderActivities()
         {
-            Heading(_body, "帮会活动", 12, 0, 480, 56, 40);
+            Heading(_body, UiText.Get(UiTextIds.UI_GUILD_0190), 12, 0, 480, 56, 40);
             var info = _client?.Info;
             if (info == null)
             {
                 // 未入帮有自己的空态(不像捐献 / 商店那样落回总览):活动是吸引人入帮的理由,这里直接给"寻找帮会"。
                 // 还没读到帮会状态、或已隔离时不能说"加入帮会后…":判断顺序同总览空态。
-                Text(_body, _client?.HasLoaded == true ? "加入帮会后可参与帮会活动。"
-                    : _client?.RequiresReconnect == true ? GuildClient.RecoveryMessage : "正在等候帮会信息。若服务暂未响应，可点击右下角刷新。",
+                Text(_body, _client?.HasLoaded == true ? UiText.Get(UiTextIds.GAME_GUILD_0082)
+                    : _client?.RequiresReconnect == true ? GuildClient.RecoveryMessage : UiText.Get(UiTextIds.UI_GUILD_0224),
                     12, 166, 1450, 58, 30, Muted).name = "GuildActivityPlaceholder";
-                NamedButton(_body, "BrowseGuildsFromActivities", "寻找帮会", 12, 240, 350, 76, () => Show(GuildPage.Ranking), true);
+                NamedButton(_body, "BrowseGuildsFromActivities", UiText.Get(UiTextIds.UI_GUILD_0202), 12, 240, 350, 76, () => Show(GuildPage.Ranking), true);
                 return;
             }
             var activities = _client.Activities;
@@ -893,7 +894,7 @@ namespace MmorpgClient.UI.Ugui.Guild
                 // 自动拉过却仍没有快照(服务端拒绝)时请玩家点刷新,原因在状态栏。
                 bool loading = _client.Busy || _client.ActivitiesQueued || !_autoActivities;
                 Text(_body, _client.RequiresReconnect ? GuildClient.RecoveryMessage
-                    : loading ? "正在读取帮会活动…" : "点击右下角刷新读取帮会活动。", 30, 210, 1400, 100, 38, Muted,
+                    : loading ? UiText.Get(UiTextIds.UI_GUILD_0323) : UiText.Get(UiTextIds.UI_GUILD_0324), 30, 210, 1400, 100, 38, Muted,
                     alignment: TextAlignmentOptions.Center).name = "GuildActivityPlaceholder";
                 return;
             }
@@ -901,7 +902,7 @@ namespace MmorpgClient.UI.Ugui.Guild
             _activityReset.name = "GuildActivityReset";
             for (int i = 0; i < 3; i++)
                 RenderActivityCard(FindActivity(activities, (GuildActivityType)(i + 1)), i, info);
-            Text(_body, "活动奖励中的物品经背包发放，离线或背包满时稍后自动到账。", 14, 564, 1480, 46, 30, Muted).name = "GuildActivityFooter";
+            Text(_body, UiText.Get(UiTextIds.UI_GUILD_0325), 14, 564, 1480, 46, 30, Muted).name = "GuildActivityFooter";
         }
 
         /// <summary>第 index 张卡片(type = index + 1)。view 为 null = 服务端没下发这种活动(配表没有可见行)。</summary>
@@ -916,8 +917,8 @@ namespace MmorpgClient.UI.Ugui.Guild
             string actionName = "GuildActivityAction_" + (index + 1);
             if (view == null)
             {
-                Text(_body, "暂无活动", x + 136, 138, 324, 46, 30, Muted).name = "GuildActivityState_" + index;
-                NamedButton(_body, actionName, "暂无活动", x + 66, 482, 352, 64, null, enabled: false, fontSize: 28);
+                Text(_body, UiText.Get(UiTextIds.UI_GUILD_0326), x + 136, 138, 324, 46, 30, Muted).name = "GuildActivityState_" + index;
+                NamedButton(_body, actionName, UiText.Get(UiTextIds.UI_GUILD_0326), x + 66, 482, 352, 64, null, enabled: false, fontSize: 28);
                 return;
             }
             Text(_body, ActivityStateText(view, info.Level), x + 136, 138, 348, 46, 30, Muted).name = "GuildActivityState_" + index;
@@ -939,11 +940,11 @@ namespace MmorpgClient.UI.Ugui.Guild
             switch (view.Type)
             {
                 case GuildActivityType.Lantern:
-                    label = open ? "点亮花灯" : ActivityBlockedLabel(view, "今日已点灯");
+                    label = open ? UiText.Get(UiTextIds.UI_GUILD_0327) : ActivityBlockedLabel(view, UiText.Get(UiTextIds.UI_GUILD_0328));
                     if (open) click = () => LanternRequested?.Invoke(id);
                     break;
                 case GuildActivityType.Reunion:
-                    label = open ? "领取团圆礼" : ActivityBlockedLabel(view, "今日已领取");
+                    label = open ? UiText.Get(UiTextIds.UI_GUILD_0329) : ActivityBlockedLabel(view, UiText.Get(UiTextIds.UI_GUILD_0330));
                     if (open) click = () => ReunionRequested?.Invoke(id);
                     break;
                 default:
@@ -971,19 +972,19 @@ namespace MmorpgClient.UI.Ugui.Guild
             click = null;
             ulong me = _client.PlayerId;
             GuildTrialLobbyView lobby = view.TrialLobby;
-            if (view.MyTrialBattleId != 0) { label = "历练进行中"; return; }
+            if (view.MyTrialBattleId != 0) { label = UiText.Get(UiTextIds.UI_GUILD_0331); return; }
             if (lobby != null && lobby.State == GuildTrialLobbyState.Pending && lobby.MemberPlayerIds.Contains(me))
             {
                 // 锁定画出按钮这一刻看到的房间:点下去时视图里的房间可能已经换了一个。
                 ulong lobbyId = lobby.LobbyId;
-                if (lobby.InitiatorPlayerId == me) { label = "取消邀请"; click = () => TrialInviteResponded?.Invoke(lobbyId, false); }
-                else if (!lobby.AcceptedPlayerIds.Contains(me)) { label = "响应邀请"; click = () => ShowTrialInvite(view); }
-                else label = "等待同道";
+                if (lobby.InitiatorPlayerId == me) { label = UiText.Get(UiTextIds.UI_GUILD_0332); click = () => TrialInviteResponded?.Invoke(lobbyId, false); }
+                else if (!lobby.AcceptedPlayerIds.Contains(me)) { label = UiText.Get(UiTextIds.UI_GUILD_0333); click = () => ShowTrialInvite(view); }
+                else label = UiText.Get(UiTextIds.UI_GUILD_0334);
                 return;
             }
-            if (lobby != null && lobby.State == GuildTrialLobbyState.Launching) { label = "正在开战"; return; }
-            if (view.BlockedTipId != 0) { label = ActivityBlockedLabel(view, "今日次数已满"); return; }
-            label = "组队历练";
+            if (lobby != null && lobby.State == GuildTrialLobbyState.Launching) { label = UiText.Get(UiTextIds.UI_GUILD_0335); return; }
+            if (view.BlockedTipId != 0) { label = ActivityBlockedLabel(view, UiText.Get(UiTextIds.UI_GUILD_0336)); return; }
+            label = UiText.Get(UiTextIds.UI_GUILD_0337);
             click = () => { _trialSelected.Clear(); _trialPage = 0; ShowTrialPicker(view); };
         }
 
@@ -997,16 +998,16 @@ namespace MmorpgClient.UI.Ugui.Guild
         /// </summary>
         public static string TrialLine(GuildActivityView view, ulong me)
         {
-            if (view.MyTrialBattleId != 0) return "历练进行中";
+            if (view.MyTrialBattleId != 0) return UiText.Get(UiTextIds.UI_GUILD_0331);
             GuildTrialLobbyView lobby = view.TrialLobby;
             if (lobby == null) return null;
             switch (lobby.State)
             {
                 case GuildTrialLobbyState.Pending:
-                    return AwaitsResponse(lobby, me) ? "收到邀请，待你响应"
-                        : "等待同道确认 " + lobby.AcceptedPlayerIds.Count + "/" + lobby.MemberPlayerIds.Count;
-                case GuildTrialLobbyState.Launching: return "正在开战…";
-                case GuildTrialLobbyState.Launched: return "历练已开启";
+                    return AwaitsResponse(lobby, me) ? UiText.Get(UiTextIds.UI_GUILD_0338)
+                        : UiText.Get(UiTextIds.UI_GUILD_0339) + lobby.AcceptedPlayerIds.Count + "/" + lobby.MemberPlayerIds.Count;
+                case GuildTrialLobbyState.Launching: return UiText.Get(UiTextIds.UI_GUILD_0340);
+                case GuildTrialLobbyState.Launched: return UiText.Get(UiTextIds.UI_GUILD_0341);
                 case GuildTrialLobbyState.Ended: return TrialEndLabel(lobby);
                 default: return null;
             }
@@ -1020,13 +1021,13 @@ namespace MmorpgClient.UI.Ugui.Guild
                 case (uint)guild_error.KGuildTrialInviteDeclined:
                     // 参数是婉拒者的编号;他就是发起人时是"取消"。
                     return lobby.EndParameters.Count > 0
-                        && lobby.EndParameters[0] == lobby.InitiatorPlayerId.ToString(CultureInfo.InvariantCulture) ? "邀请已取消" : "邀请被婉拒";
-                case (uint)guild_error.KGuildTrialInviteExpired: return "邀请已过期";
-                case (uint)guild_error.KGuildTrialTeamInvalid: return "队伍有变，未能开战";
-                case (uint)guild_error.KGuildTrialServiceBusy: return "服务繁忙，未能开战";
-                case (uint)guild_error.KGuildActivityAlreadyClaimed: return "发起人次数已满";
-                case (uint)guild_error.KGuildActivityNotOpen: return "活动已关闭";
-                default: return "邀请已结束";
+                        && lobby.EndParameters[0] == lobby.InitiatorPlayerId.ToString(CultureInfo.InvariantCulture) ? UiText.Get(UiTextIds.UI_GUILD_0342) : UiText.Get(UiTextIds.UI_GUILD_0343);
+                case (uint)guild_error.KGuildTrialInviteExpired: return UiText.Get(UiTextIds.UI_GUILD_0344);
+                case (uint)guild_error.KGuildTrialTeamInvalid: return UiText.Get(UiTextIds.UI_GUILD_0345);
+                case (uint)guild_error.KGuildTrialServiceBusy: return UiText.Get(UiTextIds.UI_GUILD_0346);
+                case (uint)guild_error.KGuildActivityAlreadyClaimed: return UiText.Get(UiTextIds.UI_GUILD_0347);
+                case (uint)guild_error.KGuildActivityNotOpen: return UiText.Get(UiTextIds.UI_GUILD_0348);
+                default: return UiText.Get(UiTextIds.UI_GUILD_0349);
             }
         }
 
@@ -1063,16 +1064,16 @@ namespace MmorpgClient.UI.Ugui.Guild
             GuildTrialLobbyView lobby = view?.TrialLobby;
             if (_client == null || !AwaitsResponse(lobby, _client.PlayerId)) return;
             ulong lobbyId = lobby.LobbyId;
-            string description = _client.MemberDisplayName(lobby.InitiatorPlayerId) + " 邀请你同往历练（队伍共 "
-                + lobby.MemberPlayerIds.Count + " 人）。";
-            if (view.DailyLimit > 0 && view.MyUsedCount >= view.DailyLimit) description += "你今日次数已满，胜利不再得奖。";
-            var frame = Modal("同道历练邀请", description);
+            string description = _client.MemberDisplayName(lobby.InitiatorPlayerId) + UiText.Get(UiTextIds.UI_GUILD_0350)
+                + lobby.MemberPlayerIds.Count + UiText.Get(UiTextIds.UI_GUILD_0351);
+            if (view.DailyLimit > 0 && view.MyUsedCount >= view.DailyLimit) description += UiText.Get(UiTextIds.UI_GUILD_0352);
+            var frame = Modal(UiText.Get(UiTextIds.UI_GUILD_0353), description);
             _inviteModalLobbyId = lobbyId; _openInviteLobbyId = lobbyId; _openInviteExpireMs = lobby.ExpireAtMs;
             _inviteCountdown = Text(frame, InviteCountdownText(), 66, 270, 968, 46, 30, Muted);
             _inviteCountdown.name = "GuildTrialInviteCountdown";
-            _inviteDecline = NamedButton(frame, "DeclineGuildTrial", "婉拒", 66, 460, 300, 82,
+            _inviteDecline = NamedButton(frame, "DeclineGuildTrial", UiText.Get(UiTextIds.UI_GUILD_0354), 66, 460, 300, 82,
                 () => RespondToInvite(lobbyId, false), enabled: !Busy);
-            _inviteAccept = NamedButton(frame, "AcceptGuildTrial", "同意", 692, 460, 340, 82,
+            _inviteAccept = NamedButton(frame, "AcceptGuildTrial", UiText.Get(UiTextIds.UI_GUILD_0268), 692, 460, 340, 82,
                 () => RespondToInvite(lobbyId, true), true, !Busy);
             // 不给默认焦点:这个框会自己弹出来,玩家手上正按着的回车 / 空格不该替他同意或婉拒(婉拒会解散整个房间)。
             EventSystem.current?.SetSelectedGameObject(null);
@@ -1093,9 +1094,9 @@ namespace MmorpgClient.UI.Ugui.Guild
         private string InviteCountdownText()
         {
             ulong now = _client?.ActivityServerNowMs ?? 0;
-            if (_openInviteExpireMs == 0 || now == 0) return "请尽快响应，邀请超时后自动失效。";
-            if (now >= _openInviteExpireMs) return "邀请已到期，正在确认…";
-            return "请在 " + (_openInviteExpireMs - now + 999) / 1000 + " 秒内响应，超时邀请自动失效。";
+            if (_openInviteExpireMs == 0 || now == 0) return UiText.Get(UiTextIds.UI_GUILD_0355);
+            if (now >= _openInviteExpireMs) return UiText.Get(UiTextIds.UI_GUILD_0356);
+            return UiText.Get(UiTextIds.UI_GUILD_0357) + (_openInviteExpireMs - now + 999) / 1000 + UiText.Get(UiTextIds.UI_GUILD_0358);
         }
 
         /// <summary>
@@ -1163,10 +1164,10 @@ namespace MmorpgClient.UI.Ugui.Guild
             int pages = Math.Max(1, (candidates.Count + TrialMembersPerPage - 1) / TrialMembersPerPage);
             _trialPage = Math.Max(0, Math.Min(_trialPage, pages - 1));
             string range = _trialMinOthers == _trialMaxOthers ? _trialMaxOthers.ToString() : _trialMinOthers + "–" + _trialMaxOthers;
-            var frame = Modal("同道历练", "选择 " + range + " 位在线同道，对方同意后开战。已选 " + _trialSelected.Count + " 位。"
-                + (pages > 1 ? "（第 " + (_trialPage + 1) + "/" + pages + " 页）" : ""));
+            var frame = Modal(UiText.Get(UiTextIds.UI_GUILD_0322), UiText.Get(UiTextIds.UI_GUILD_0359) + range + UiText.Get(UiTextIds.UI_GUILD_0360) + _trialSelected.Count + UiText.Get(UiTextIds.UI_GUILD_0361)
+                + (pages > 1 ? UiText.Get(UiTextIds.UI_GUILD_0362) + (_trialPage + 1) + "/" + pages + UiText.Get(UiTextIds.UI_GUILD_0363) : ""));
             if (candidates.Count == 0)
-                Text(frame, "暂无在线同道，邀请帮会成员上线后再来。", 66, 260, 968, 60, 30, Muted).name = "GuildTrialPickerEmpty";
+                Text(frame, UiText.Get(UiTextIds.UI_GUILD_0364), 66, 260, 968, 60, 30, Muted).name = "GuildTrialPickerEmpty";
             for (int k = 0; k < TrialMembersPerPage && _trialPage * TrialMembersPerPage + k < candidates.Count; k++)
             {
                 var member = candidates[_trialPage * TrialMembersPerPage + k];
@@ -1185,13 +1186,13 @@ namespace MmorpgClient.UI.Ugui.Guild
                 // 只在超宽时往下缩,下限仍是正文的 30 号。
                 caption.enableAutoSizing = true; caption.fontSizeMin = 30; caption.fontSizeMax = caption.fontSize;
             }
-            NamedButton(frame, "GuildTrialPrevious", "上页", 390, 470, 130, 60,
+            NamedButton(frame, "GuildTrialPrevious", UiText.Get(UiTextIds.UI_GUILD_0365), 390, 470, 130, 60,
                 () => { _trialPage--; ShowTrialPicker(view); }, enabled: _trialPage > 0, fontSize: 30);
-            NamedButton(frame, "GuildTrialNext", "下页", 540, 470, 130, 60,
+            NamedButton(frame, "GuildTrialNext", UiText.Get(UiTextIds.UI_GUILD_0366), 540, 470, 130, 60,
                 () => { _trialPage++; ShowTrialPicker(view); }, enabled: _trialPage < pages - 1, fontSize: 30);
-            NamedButton(frame, "CancelGuildTrial", "取消", 66, 460, 300, 82,
+            NamedButton(frame, "CancelGuildTrial", UiText.Get(UiTextIds.COMMON_CANCEL), 66, 460, 300, 82,
                 () => { _trialSelected.Clear(); _trialPage = 0; CloseModal(); });
-            _trialConfirm = NamedButton(frame, "ConfirmGuildTrial", "发出邀请", 692, 460, 340, 82,
+            _trialConfirm = NamedButton(frame, "ConfirmGuildTrial", UiText.Get(UiTextIds.UI_GUILD_0367), 692, 460, 340, 82,
                 () => ConfirmTrial(view), true, TrialSelectionValid() && !Busy);
         }
 
@@ -1231,10 +1232,10 @@ namespace MmorpgClient.UI.Ugui.Guild
         private string ActivityResetText()
         {
             ulong reset = _client?.ActivityNextResetMs ?? 0, now = _client?.ActivityServerNowMs ?? 0;
-            if (reset == 0 || now == 0) return "每日 05:00 重置参与次数。";
-            if (now >= reset) return "每日 05:00 重置 · 已到重置时间，请刷新";
+            if (reset == 0 || now == 0) return UiText.Get(UiTextIds.UI_GUILD_0368);
+            if (now >= reset) return UiText.Get(UiTextIds.UI_GUILD_0369);
             ulong minutes = (reset - now + 59999) / 60000;
-            return "每日 05:00 重置 · 距下次重置 " + minutes / 60 + " 小时 " + minutes % 60 + " 分";
+            return UiText.Get(UiTextIds.UI_GUILD_0370) + minutes / 60 + UiText.Get(UiTextIds.UI_GUILD_0371) + minutes % 60 + UiText.Get(UiTextIds.GAME_JUBAOZHAI_0046);
         }
 
         /// <summary>
@@ -1248,12 +1249,12 @@ namespace MmorpgClient.UI.Ugui.Guild
                 case GuildActivityState.Open:
                     bool always = view.StartAtMs == 0 && view.EndAtMs == 0; // 0 / 0 = 常开(仅开发配表)
                     if (view.MinGuildLevel > guildLevel)
-                        return (always ? "常开" : "进行中") + " · 需帮会 " + view.MinGuildLevel + " 级";
-                    return always ? "常开" : view.EndAtMs == 0 ? "进行中" : "至 " + ActivityTime(view.EndAtMs) + " 结束";
+                        return (always ? UiText.Get(UiTextIds.UI_GUILD_0372) : UiText.Get(UiTextIds.GAME_FESTIVALBEAST_0121)) + UiText.Get(UiTextIds.UI_GUILD_0373) + view.MinGuildLevel + UiText.Get(UiTextIds.UI_GUILD_0374);
+                    return always ? UiText.Get(UiTextIds.UI_GUILD_0372) : view.EndAtMs == 0 ? UiText.Get(UiTextIds.GAME_FESTIVALBEAST_0121) : UiText.Get(UiTextIds.UI_GUILD_0375) + ActivityTime(view.EndAtMs) + UiText.Get(UiTextIds.UI_GUILD_0376);
                 case GuildActivityState.Upcoming:
-                    return view.StartAtMs == 0 ? "即将开启" : ActivityTime(view.StartAtMs) + " 开启";
-                case GuildActivityState.Ended: return "已结束";
-                default: return "未开放";
+                    return view.StartAtMs == 0 ? UiText.Get(UiTextIds.GAME_FESTIVALBEAST_0120) : ActivityTime(view.StartAtMs) + UiText.Get(UiTextIds.UI_GUILD_0377);
+                case GuildActivityState.Ended: return UiText.Get(UiTextIds.GAME_FESTIVALBEAST_0125);
+                default: return UiText.Get(UiTextIds.UI_GUILD_0378);
             }
         }
         // DateTimeOffset 只到公元 9999 年末(UTC 上限 253402300799999 毫秒),而这里要先加 8 小时再格式化:ToOffset 是在
@@ -1268,9 +1269,9 @@ namespace MmorpgClient.UI.Ugui.Guild
         /// <summary>进度一行:灯会 = 本档期点灯人次;团圆 = 锁存前的合格在线人数;历练 = 今日已计资金的胜场。</summary>
         public static string ActivityProgressText(GuildActivityView view) => view.Type switch
         {
-            GuildActivityType.Lantern => "本期点灯 " + view.Progress + " / " + view.GuildThreshold,
-            GuildActivityType.Reunion => view.ThresholdReached ? "本期已团圆" : "同时在线 " + view.Progress + " / " + view.GuildThreshold,
-            _ => "今日资金胜场 " + view.Progress + " / " + view.GuildThreshold,
+            GuildActivityType.Lantern => UiText.Get(UiTextIds.UI_GUILD_0379) + view.Progress + " / " + view.GuildThreshold,
+            GuildActivityType.Reunion => view.ThresholdReached ? UiText.Get(UiTextIds.UI_GUILD_0380) : UiText.Get(UiTextIds.UI_GUILD_0381) + view.Progress + " / " + view.GuildThreshold,
+            _ => UiText.Get(UiTextIds.UI_GUILD_0382) + view.Progress + " / " + view.GuildThreshold,
         };
 
         /// <summary>
@@ -1279,23 +1280,23 @@ namespace MmorpgClient.UI.Ugui.Guild
         /// </summary>
         public static string ActivityRewardText(GuildActivityView view)
         {
-            var text = new StringBuilder("帮贡 +").Append(GuildClient.FormatAmount(view.PersonalContribution));
+            var text = new StringBuilder(UiText.Get(UiTextIds.UI_GUILD_0296)).Append(GuildClient.FormatAmount(view.PersonalContribution));
             if (view.GuildFunds > 0)
             {
                 string funds = GuildClient.FormatAmount(view.GuildFunds);
-                if (view.Type == GuildActivityType.Trial) text.Append(" · 胜利帮会资金 +").Append(funds);
-                else if (view.FundsGranted) text.Append(" · 帮会资金 +").Append(funds).Append(" 已入库");
-                else text.Append(" · 达成后帮会资金 +").Append(funds);
+                if (view.Type == GuildActivityType.Trial) text.Append(UiText.Get(UiTextIds.UI_GUILD_0383)).Append(funds);
+                else if (view.FundsGranted) text.Append(UiText.Get(UiTextIds.UI_GUILD_0384)).Append(funds).Append(UiText.Get(UiTextIds.UI_GUILD_0385));
+                else text.Append(UiText.Get(UiTextIds.UI_GUILD_0386)).Append(funds);
             }
             if (view.RewardItems.Count > 0)
             {
-                text.Append(" · 物品 ");
+                text.Append(UiText.Get(UiTextIds.UI_GUILD_0387));
                 for (int i = 0; i < view.RewardItems.Count && i < 2; i++)
                 {
                     if (i > 0) text.Append("、");
                     text.Append('#').Append(view.RewardItems[i].ItemId).Append('×').Append(view.RewardItems[i].Count);
                 }
-                if (view.RewardItems.Count > 2) text.Append(" 等 ").Append(view.RewardItems.Count).Append(" 种");
+                if (view.RewardItems.Count > 2) text.Append(UiText.Get(UiTextIds.UI_GUILD_0388)).Append(view.RewardItems.Count).Append(UiText.Get(UiTextIds.UI_GUILD_0389));
             }
             return text.ToString();
         }
@@ -1309,11 +1310,11 @@ namespace MmorpgClient.UI.Ugui.Guild
             string text = ActivityUsageText(view);
             if (view.MyPendingRewardCount > 0)
                 return text + " · " + GuildClient.AssetReasonText(view.MyPendingReasonTipId) + "(" + view.MyPendingRewardCount + ")";
-            return view.MyLastRewardRejectTipId != 0 ? text + " · 上次物品发放失败" : text;
+            return view.MyLastRewardRejectTipId != 0 ? text + UiText.Get(UiTextIds.UI_GUILD_0390) : text;
         }
 
         /// <summary>本人今日已参与(得奖)次数 / 每日上限。</summary>
-        public static string ActivityUsageText(GuildActivityView view) => "今日 " + view.MyUsedCount + " / " + view.DailyLimit;
+        public static string ActivityUsageText(GuildActivityView view) => UiText.Get(UiTextIds.UI_GUILD_0318) + view.MyUsedCount + " / " + view.DailyLimit;
 
         /// <summary>不可参与时的按钮标签(按钮一律不可点)。claimed = 该活动"今日次数已用完"的说法。</summary>
         public static string ActivityBlockedLabel(GuildActivityView view, string claimed)
@@ -1322,11 +1323,11 @@ namespace MmorpgClient.UI.Ugui.Guild
             {
                 case (uint)guild_error.KGuildActivityAlreadyClaimed: return claimed;
                 case (uint)guild_error.KGuildActivityNotOpen:
-                    return view.State == GuildActivityState.Upcoming ? "尚未开启" : view.State == GuildActivityState.Ended ? "已结束" : "未开放";
-                case (uint)guild_error.KGuildActivityLevelTooLow: return "帮会等级不足";
-                case (uint)guild_error.KGuildActivityJoinTooRecent: return "入帮时间不足";
-                case (uint)guild_error.KGuildActivityThresholdNotReached: return "人数未齐";
-                default: return "暂不可参与";
+                    return view.State == GuildActivityState.Upcoming ? UiText.Get(UiTextIds.UI_GUILD_0391) : view.State == GuildActivityState.Ended ? UiText.Get(UiTextIds.GAME_FESTIVALBEAST_0125) : UiText.Get(UiTextIds.UI_GUILD_0378);
+                case (uint)guild_error.KGuildActivityLevelTooLow: return UiText.Get(UiTextIds.UI_GUILD_0392);
+                case (uint)guild_error.KGuildActivityJoinTooRecent: return UiText.Get(UiTextIds.UI_GUILD_0393);
+                case (uint)guild_error.KGuildActivityThresholdNotReached: return UiText.Get(UiTextIds.UI_GUILD_0394);
+                default: return UiText.Get(UiTextIds.UI_GUILD_0395);
             }
         }
 
@@ -1352,8 +1353,8 @@ namespace MmorpgClient.UI.Ugui.Guild
             // 文案按打开这一刻的等级写死,确认时也带这一刻的等级:确认框开着时推送可能把快照刷成新等级
             // (别的长老先升了),按点确认那一刻的等级发会按下一级的花费再扣一次(GuildClient.Upgrade 注释)。
             uint level = info.Level;
-            Confirm("升级帮会", "需要帮会资金 " + GuildClient.FormatAmount(info.UpgradeCostFunds) + "（当前 " + GuildClient.FormatAmount(info.Funds)
-                + "）。\n升级后帮会升至 Lv." + (level + 1) + "，成员上限提升。", () => UpgradeRequested?.Invoke(level));
+            Confirm(UiText.Get(UiTextIds.UI_GUILD_0396), UiText.Get(UiTextIds.UI_GUILD_0397) + GuildClient.FormatAmount(info.UpgradeCostFunds) + UiText.Get(UiTextIds.UI_GUILD_0398) + GuildClient.FormatAmount(info.Funds)
+                + UiText.Get(UiTextIds.UI_GUILD_0399) + (level + 1) + UiText.Get(UiTextIds.UI_GUILD_0400), () => UpgradeRequested?.Invoke(level));
         }
         private void RenderUnavailable(string title, string subtitle, string[] titles, string[] descriptions)
         {
@@ -1368,28 +1369,28 @@ namespace MmorpgClient.UI.Ugui.Guild
                 GuildIcon(_body, icons[i], x + 186, 190, 112);
                 Heading(_body, titles[i], x + 30, 299, 424, 66, 36, alignment: TextAlignmentOptions.Center);
                 Text(_body, descriptions[i], x + 34, 377, 416, 94, 28, Muted, true);
-                NamedButton(_body, "GuildUnavailable_" + Page + "_" + i, "暂未开放", x + 66, 484, 352, 64, null,
+                NamedButton(_body, "GuildUnavailable_" + Page + "_" + i, UiText.Get(UiTextIds.UI_GAMEPLAY_0298), x + 66, 484, 352, 64, null,
                     enabled: false, fontSize: 28);
             }
-            Text(_body, "开放后可在此查看规则与参与条件。", 14, 564, 1480, 46, 30, Muted);
+            Text(_body, UiText.Get(UiTextIds.UI_GUILD_0401), 14, 564, 1480, 46, 30, Muted);
         }
         private void Pager(UnityEngine.Transform parent, string prefix, int page, int pages, Action<int> changed, bool enabled)
         {
-            NamedButton(parent, prefix + "Previous", "上一页", 820, 545, 210, 64, () => changed(-1), enabled: enabled && page > 1, fontSize: 27);
+            NamedButton(parent, prefix + "Previous", UiText.Get(UiTextIds.UI_CORELOOP_0296), 820, 545, 210, 64, () => changed(-1), enabled: enabled && page > 1, fontSize: 27);
             Text(parent, page + " / " + pages, 1046, 545, 212, 64, 29, Muted, alignment: TextAlignmentOptions.Center);
-            NamedButton(parent, prefix + "Next", "下一页", 1274, 545, 234, 64, () => changed(1), enabled: enabled && page < pages, fontSize: 27);
+            NamedButton(parent, prefix + "Next", UiText.Get(UiTextIds.UI_CORELOOP_0297), 1274, 545, 234, 64, () => changed(1), enabled: enabled && page < pages, fontSize: 27);
         }
         private void ShowCreate()
         {
             if (Busy || _client?.HasLoaded != true || _client.Info != null) return;
-            var frame = Modal("创建帮会", "为同道起一个名字，点亮属于你们的灯火。");
-            Heading(frame, "帮会名称", 66, 212, 970, 54, 30);
-            var input = Input(frame, "NewGuildName", 66, 280, 968, 82, "1–24 字帮会名称", GuildClient.MaxNameLength);
-            var submit = NamedButton(frame, "ConfirmCreateGuild", "确认创建", 692, 460, 340, 82,
+            var frame = Modal(UiText.Get(UiTextIds.UI_GUILD_0225), UiText.Get(UiTextIds.UI_GUILD_0402));
+            Heading(frame, UiText.Get(UiTextIds.UI_GUILD_0403), 66, 212, 970, 54, 30);
+            var input = Input(frame, "NewGuildName", 66, 280, 968, 82, UiText.Get(UiTextIds.UI_GUILD_0404), GuildClient.MaxNameLength);
+            var submit = NamedButton(frame, "ConfirmCreateGuild", UiText.Get(UiTextIds.UI_GUILD_0405), 692, 460, 340, 82,
                 () => { string name = input.text.Trim(); if (name.Length == 0) return; CloseModal(); CreateRequested?.Invoke(name); },
                 true, enabled: false);
             input.onValueChanged.AddListener(value => submit.interactable = value.Trim().Length > 0);
-            NamedButton(frame, "CancelCreateGuild", "取消", 66, 460, 300, 82, CloseModal);
+            NamedButton(frame, "CancelCreateGuild", UiText.Get(UiTextIds.COMMON_CANCEL), 66, 460, 300, 82, CloseModal);
             EventSystem.current?.SetSelectedGameObject(input.gameObject);
         }
         private void ShowGuildEmblemModal()
@@ -1397,7 +1398,7 @@ namespace MmorpgClient.UI.Ugui.Guild
             if (Busy || _client?.IsLeader != true || _client.Info == null) return;
             var info = _client.Info;
             bool allowIap = MmorpgClient.Game.RewardedAd.ClientDistributionPolicy.Current.IapEnabled;
-            var frame = Modal("帮会定制帮徽", "仅帮主个人真实灵石买断（绝不动帮会资金，零战力加成）；已解锁帮徽免费切换。");
+            var frame = Modal(UiText.Get(UiTextIds.UI_GUILD_0406), UiText.Get(UiTextIds.UI_GUILD_0407));
             ulong bits = info.UnlockedEmblemBits;
             for (uint id = 1u; id <= 6u; id++)
             {
@@ -1413,7 +1414,7 @@ namespace MmorpgClient.UI.Ugui.Guild
                 var icon = QdaoUguiFactory.CreateImage($"GuildEmblemPreview_{id}", frame, cx, cy, 88f, 88f, iconSprite);
                 icon.preserveAspect = true;
                 icon.raycastTarget = false;
-                string btnText = equipped ? "已佩戴" : unlocked ? "佩戴" : $"买断 {price}灵石";
+                string btnText = equipped ? UiText.Get(UiTextIds.UI_GUILD_0408) : unlocked ? UiText.Get(UiTextIds.UI_GUILD_0409) : UiText.Format(UiTextIds.UI_GUILD_0410,price);
                 bool canClick = !equipped && (unlocked || allowIap);
                 if (unlocked || allowIap)
                 {
@@ -1427,64 +1428,64 @@ namespace MmorpgClient.UI.Ugui.Guild
                 }
                 else
                 {
-                    Text(frame, "暂未开放", cx + 96f, cy + 26f, 200f, 36f, 20, Muted);
+                    Text(frame, UiText.Get(UiTextIds.UI_GAMEPLAY_0298), cx + 96f, cy + 26f, 200f, 36f, 20, Muted);
                 }
             }
             if (info.EmblemSkinId != 0u)
-                NamedButton(frame, "ResetDefaultGuildEmblem", "恢复默认帮徽", 66, 460, 300, 82,
+                NamedButton(frame, "ResetDefaultGuildEmblem", UiText.Get(UiTextIds.UI_GUILD_0411), 66, 460, 300, 82,
                     () => { CloseModal(); EquipEmblemRequested?.Invoke(0u); });
-            NamedButton(frame, "CloseGuildEmblemModal", "关闭", 692, 460, 340, 82, CloseModal, true);
+            NamedButton(frame, "CloseGuildEmblemModal", UiText.Get(UiTextIds.COMMON_CLOSE), 692, 460, 340, 82, CloseModal, true);
         }
 
         private void ShowRename()
         {
             if (Busy || _client?.IsLeader != true || _client.Info == null) return;
-            var frame = Modal("帮会改名", "每次改名需消耗帮会资金，冷却 7 天，旧名保留保护 7 天。");
-            Heading(frame, "新帮会名称", 66, 212, 970, 54, 30);
-            var input = Input(frame, "RenameGuildName", 66, 280, 968, 82, "1–24 字新帮会名称", GuildClient.MaxNameLength);
-            var submit = NamedButton(frame, "ConfirmRenameGuild", "确认改名", 692, 460, 340, 82,
+            var frame = Modal(UiText.Get(UiTextIds.UI_GUILD_0412), UiText.Get(UiTextIds.UI_GUILD_0413));
+            Heading(frame, UiText.Get(UiTextIds.UI_GUILD_0414), 66, 212, 970, 54, 30);
+            var input = Input(frame, "RenameGuildName", 66, 280, 968, 82, UiText.Get(UiTextIds.UI_GUILD_0415), GuildClient.MaxNameLength);
+            var submit = NamedButton(frame, "ConfirmRenameGuild", UiText.Get(UiTextIds.UI_ATTRIBUTE_0119), 692, 460, 340, 82,
                 () => { string name = input.text.Trim(); if (name.Length == 0) return; CloseModal(); RenameRequested?.Invoke(name); },
                 true, enabled: false);
             input.onValueChanged.AddListener(value => submit.interactable = value.Trim().Length > 0);
-            NamedButton(frame, "CancelRenameGuild", "取消", 66, 460, 300, 82, CloseModal);
+            NamedButton(frame, "CancelRenameGuild", UiText.Get(UiTextIds.COMMON_CANCEL), 66, 460, 300, 82, CloseModal);
             EventSystem.current?.SetSelectedGameObject(input.gameObject);
         }
         private void ShowReadAnnouncement()
         {
             if (_client?.Info == null) return;
-            var frame = Modal("帮会公告", "上下滚动可查看完整内容。");
+            var frame = Modal(UiText.Get(UiTextIds.UI_GUILD_0212), UiText.Get(UiTextIds.UI_GUILD_0416));
             var input = Input(frame, "ReadOnlyGuildAnnouncement", 66, 228, 968, 196, "", 0);
             input.lineType = TMP_InputField.LineType.MultiLineNewline;
             input.readOnly = true;
             input.textComponent.textWrappingMode = TextWrappingModes.Normal;
             input.textComponent.alignment = TextAlignmentOptions.TopLeft;
-            input.SetTextWithoutNotify(string.IsNullOrWhiteSpace(_client.Info.Announcement) ? "帮会尚未发布公告。" : _client.Info.Announcement);
-            var close = NamedButton(frame, "CloseReadGuildAnnouncement", "知道了", 692, 460, 340, 82, CloseModal, true);
+            input.SetTextWithoutNotify(string.IsNullOrWhiteSpace(_client.Info.Announcement) ? UiText.Get(UiTextIds.UI_GUILD_0417) : _client.Info.Announcement);
+            var close = NamedButton(frame, "CloseReadGuildAnnouncement", UiText.Get(UiTextIds.UI_BATTLE_0143), 692, 460, 340, 82, CloseModal, true);
             EventSystem.current?.SetSelectedGameObject(input.gameObject);
         }
         private void ShowAnnouncement()
         {
             if (Busy || _client?.CanEditAnnouncement != true) return;
-            var frame = Modal("编辑帮会公告", "帮主与长老可编辑公告，最多 " + GuildClient.MaxAnnouncementChars + " 字。");
-            Heading(frame, "公告内容", 66, 192, 968, 48, 29);
-            var input = Input(frame, "GuildAnnouncementInput", 66, 247, 968, 176, "写下给同道的话", GuildClient.MaxAnnouncementChars);
+            var frame = Modal(UiText.Get(UiTextIds.UI_GUILD_0418), UiText.Get(UiTextIds.UI_GUILD_0419) + GuildClient.MaxAnnouncementChars + UiText.Get(UiTextIds.UI_GUILD_0420));
+            Heading(frame, UiText.Get(UiTextIds.UI_GUILD_0421), 66, 192, 968, 48, 29);
+            var input = Input(frame, "GuildAnnouncementInput", 66, 247, 968, 176, UiText.Get(UiTextIds.UI_GUILD_0422), GuildClient.MaxAnnouncementChars);
             input.lineType = TMP_InputField.LineType.MultiLineNewline;
             input.textComponent.textWrappingMode = TextWrappingModes.Normal;
             input.textComponent.alignment = TextAlignmentOptions.TopLeft;
             input.SetTextWithoutNotify(_client.Info.Announcement);
-            NamedButton(frame, "SaveGuildAnnouncement", "保存公告", 692, 460, 340, 82,
+            NamedButton(frame, "SaveGuildAnnouncement", UiText.Get(UiTextIds.UI_GUILD_0423), 692, 460, 340, 82,
                 () => { string text = input.text; CloseModal(); AnnouncementRequested?.Invoke(text); }, true);
-            NamedButton(frame, "CancelGuildAnnouncement", "取消", 66, 460, 300, 82, CloseModal);
+            NamedButton(frame, "CancelGuildAnnouncement", UiText.Get(UiTextIds.COMMON_CANCEL), 66, 460, 300, 82, CloseModal);
             EventSystem.current?.SetSelectedGameObject(input.gameObject);
         }
         private void Confirm(string title, string description, Action action)
         {
             if (Busy) return;
             var frame = Modal(title, description);
-            Text(frame, "请确认后再继续。", 66, 270, 968, 96, 31, Muted, true);
-            var cancel = NamedButton(frame, "CancelGuildAction", "取消", 66, 460, 300, 82, CloseModal);
+            Text(frame, UiText.Get(UiTextIds.UI_GUILD_0424), 66, 270, 968, 96, 31, Muted, true);
+            var cancel = NamedButton(frame, "CancelGuildAction", UiText.Get(UiTextIds.COMMON_CANCEL), 66, 460, 300, 82, CloseModal);
             EventSystem.current?.SetSelectedGameObject(cancel.gameObject);
-            NamedButton(frame, "ConfirmGuildAction", "确认", 692, 460, 340, 82,
+            NamedButton(frame, "ConfirmGuildAction", UiText.Get(UiTextIds.UI_CORELOOP_0287), 692, 460, 340, 82,
                 () => { CloseModal(); action?.Invoke(); }, true);
         }
         private RectTransform Modal(string title, string description)
@@ -1557,7 +1558,7 @@ namespace MmorpgClient.UI.Ugui.Guild
             button.name = name; return button;
         }
         // 2(副帮主)不启用,与 GuildRoles.Rank 一致落到默认的“帮众”。
-        public static string RoleName(uint role) => role switch { 1 => "长老", 3 => "帮主", _ => "帮众" };
+        public static string RoleName(uint role) => role switch { 1 => UiText.Get(UiTextIds.UI_GUILD_0425), 3 => UiText.Get(UiTextIds.UI_GUILD_0208), _ => UiText.Get(UiTextIds.UI_GUILD_0426) };
 
         /// <summary>
         /// 帮会里显示一个角色:有名字显示名字,空名或纯空白回落“道友 · 编号”。

@@ -7,6 +7,7 @@ using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
 using static MmorpgClient.UI.Ugui.Mail.MailFidelityArt;
+using MmorpgClient.Localization;
 
 namespace MmorpgClient.UI.Ugui.Mail
 {
@@ -49,10 +50,10 @@ namespace MmorpgClient.UI.Ugui.Mail
             _frameGroup=Frame.gameObject.AddComponent<CanvasGroup>();
             Art(Frame,"mail_empty_frame",0,0,1932,814);
             // 透明去底后的 mail_empty_frame 标题牌为空底，由原生文字渲染标题与副标题。
-            Label(Frame,"MailTitle","仙  笺",837,37,250,50,32,Cream,title:true,align:TextAlignmentOptions.Center);
-            Label(Frame,"MailSubtitle","邮件",875,84,174,27,19,Cream,title:true,align:TextAlignmentOptions.Center);
+            Label(Frame,"MailTitle",UiText.Get(UiTextIds.UI_MAIL_0006),837,37,250,50,32,Cream,title:true,align:TextAlignmentOptions.Center);
+            Label(Frame,"MailSubtitle",UiText.Get(UiTextIds.UI_MAIL_0007),875,84,174,27,19,Cream,title:true,align:TextAlignmentOptions.Center);
             _close=Button(Frame,"CloseMail","",1691,48,78,69,Hide,key:"mail_close");
-            string[] names={"全部","系统","活动","奖励"};
+            string[] names={UiText.Get(UiTextIds.UI_BATTLE_0091),UiText.Get(UiTextIds.GAME_SOCIAL_0054),UiText.Get(UiTextIds.UI_GAMEPLAY_0869),UiText.Get(UiTextIds.UI_MAIL_0008)};
             float[] tabX={226,374,499,625};
             float[] tabW={147,124,125,128};
             for(int i=0;i<4;i++)
@@ -68,21 +69,21 @@ namespace MmorpgClient.UI.Ugui.Mail
                 Art(_tabs[i].transform,icons[i],i==0?17:12,12,30,32,true);
             }
             Art(Frame,"mail_envelope_read",237,163,32,25,true).name="MailInboxGlyph";
-            _summary=Label(Frame,"MailSummary","未读",276,151,65,40,24,Ink);
+            _summary=Label(Frame,"MailSummary",UiText.Get(UiTextIds.UI_MAIL_0009),276,151,65,40,24,Ink);
             _unreadCount=Label(Frame,"MailUnreadCount","",337,151,52,40,26,QdaoUguiTheme.Html("#B33324"));
             _inboxCount=Label(Frame,"MailInboxCount","",553,153,176,36,23,Ink,align:TextAlignmentOptions.MidlineRight);
             ListScroll=Scroll(Frame,"MailListScroll",211,200,542,486,out _listContent);
-            _all=Button(Frame,"MailClaimAll","一键领取",232,696,297,70,
+            _all=Button(Frame,"MailClaimAll",UiText.Get(UiTextIds.UI_MAIL_0010),232,696,297,70,
                 ()=>{if(DialogIsOpen)return;_notice="";State.ClaimAll();},true,27,key:"mail_button_all");
             SetCaptionArea(_all,110,175);
-            _clean=Button(Frame,"MailClearRead","清理已读",542,698,191,66,ConfirmClean,size:24,key:"mail_button_clean");
+            _clean=Button(Frame,"MailClearRead",UiText.Get(UiTextIds.UI_MAIL_0011),542,698,191,66,ConfirmClean,size:24,key:"mail_button_clean");
             SetCaptionArea(_clean,54,130);
             _title=Label(Frame,"MailDetailTitle","",797,115,883,55,33,Ink,title:true);
             _meta=Label(Frame,"MailDetailMeta","",798,169,660,37,20,Ink);
             _status=Label(Frame,"MailDetailStatus","",1467,174,241,31,17,Muted,align:TextAlignmentOptions.MidlineRight);
             _systemLetterFrame=Art(Frame,"mail_system_letter_frame",783,205,933,319);
             BodyScroll=Scroll(Frame,"MailBodyScroll",783,205,938,354,out _bodyContent);
-            _attachmentHeading=Label(Frame,"AttachmentHeading","随信附赠",1180,555,112,32,17,Muted,align:TextAlignmentOptions.Center);
+            _attachmentHeading=Label(Frame,"AttachmentHeading",UiText.Get(UiTextIds.UI_MAIL_0012),1180,555,112,32,17,Muted,align:TextAlignmentOptions.Center);
             _expiry=Label(Frame,"MailExpiry","",838,729,306,41,22,Ink);
             var rewardScrollRoot=QdaoUguiFactory.CreateRect("MailRewardScroll",Frame,813,585,830,122);
             rewardScrollRoot.gameObject.AddComponent<Image>().color=new Color(1,1,1,.001f);
@@ -93,13 +94,13 @@ namespace MmorpgClient.UI.Ugui.Mail
             viewport.gameObject.AddComponent<RectMask2D>();
             _rewards=QdaoUguiFactory.CreateRect("MailRewards",viewport,0,0,830,122);
             RewardScroll.content=_rewards;RewardScroll.viewport=viewport;
-            _event=Button(Frame,"MailOpenActivity","前往活动",1156,716,168,56,OpenActivity,size:23,key:"mail_button_event");
-            _claim=Button(Frame,"MailClaimSelected","领取附件",1326,709,234,66,
+            _event=Button(Frame,"MailOpenActivity",UiText.Get(UiTextIds.UI_MAIL_0013),1156,716,168,56,OpenActivity,size:23,key:"mail_button_event");
+            _claim=Button(Frame,"MailClaimSelected",UiText.Get(UiTextIds.UI_MAIL_0014),1326,709,234,66,
                 ()=>{if(DialogIsOpen)return;_notice="";State.ClaimSelected();},true,27,key:"mail_button_claim");
-            _delete=Button(Frame,"MailDelete","删除",1560,716,154,56,ConfirmDelete,size:23,key:"mail_button_delete");
+            _delete=Button(Frame,"MailDelete",UiText.Get(UiTextIds.UI_BATTLE_0135),1560,716,154,56,ConfirmDelete,size:23,key:"mail_button_delete");
             SetCaptionArea(_delete,50,96);
             _footer=Label(Frame,"MailFooter","",795,773,917,25,14,Muted);
-            _refresh=Button(Frame,"MailRefresh","刷新",665,156,66,31,
+            _refresh=Button(Frame,"MailRefresh",UiText.Get(UiTextIds.UI_BATTLE_0456),665,156,66,31,
                 ()=>{if(!DialogIsOpen)State.Refresh();},size:17,key:"mail_tab_normal");
             State.Changed+=Changed;
         }
@@ -143,22 +144,22 @@ namespace MmorpgClient.UI.Ugui.Mail
                 var allGlyph=tab.transform.Find("mail_category_all");
                 if(allGlyph!=null)allGlyph.gameObject.SetActive(active);
             }
-            _summary.text="未读";_unreadCount.text=State.UnreadCount.ToString();
-            _inboxCount.text="邮件 "+State.Messages.Count;
+            _summary.text=UiText.Get(UiTextIds.UI_MAIL_0009);_unreadCount.text=State.UnreadCount.ToString();
+            _inboxCount.text=UiText.Get(UiTextIds.UI_MAIL_0015)+State.Messages.Count;
             var messages=State.VisibleMessages;
             _listContent.sizeDelta=new Vector2(_listContent.sizeDelta.x,Mathf.Max(486,messages.Count*80));
             for(int i=0;i<messages.Count;i++)RenderRow(messages[i],i);
             if(messages.Count==0)
-                Label(_listContent,"MailListEmpty","暂无邮件",30,202,470,55,24,Muted,align:TextAlignmentOptions.Center);
+                Label(_listContent,"MailListEmpty",UiText.Get(UiTextIds.UI_MAIL_0016),30,202,470,55,24,Muted,align:TextAlignmentOptions.Center);
             var mail=State.Selected;
             bool changed=mail?.Id!=_renderedId;_renderedId=mail?.Id;
-            _title.text=mail?.Title??"云中无新笺";
-            _meta.text=mail==null?"":$"寄件人：{mail.Sender}    {Date(mail.SentAt)}";
+            _title.text=mail?.Title??UiText.Get(UiTextIds.UI_MAIL_0017);
+            _meta.text=mail==null?"":UiText.Format(UiTextIds.UI_MAIL_0018,mail.Sender,Date(mail.SentAt));
             _status.text=mail==null?"":Status(mail);
             _expiry.text=mail==null?"":Expiry(mail);
             _claim.gameObject.SetActive(mail?.Rewards.Count>0);
             _claim.interactable=State.CanClaimSelected;
-            SetLabel(_claim,mail==null?"领取附件":mail.RequiresManual?"等待协助":mail.DeliveryPending?"正在送达":State.IsExpired(mail)?"已过期":mail.Claimed?"已领取":"领取附件");
+            SetLabel(_claim,mail==null?UiText.Get(UiTextIds.UI_MAIL_0014):mail.RequiresManual?UiText.Get(UiTextIds.UI_MAIL_0019):mail.DeliveryPending?UiText.Get(UiTextIds.UI_MAIL_0020):State.IsExpired(mail)?UiText.Get(UiTextIds.UI_MAIL_0021):mail.Claimed?UiText.Get(UiTextIds.UI_CORELOOP_0292):UiText.Get(UiTextIds.UI_MAIL_0014));
             _event.gameObject.SetActive(mail!=null&&!string.IsNullOrEmpty(mail.ActivityId));
             _event.interactable=mail!=null&&!State.IsExpired(mail)&&(State.IsDemo||ActivityRequested!=null);
             _delete.gameObject.SetActive(mail!=null);
@@ -170,18 +171,18 @@ namespace MmorpgClient.UI.Ugui.Mail
             _inboxCount.rectTransform.anchoredPosition=new Vector2(553,-153);
             if(_refresh.gameObject.activeSelf)_inboxCount.rectTransform.sizeDelta=new Vector2(100,36);
             else _inboxCount.rectTransform.sizeDelta=new Vector2(176,36);
-            _attachmentHeading.text=mail?.Rewards.Count>7?"随信附赠 · 左右滑动":mail?.Rewards.Count>0?"随信附赠":"仙笺寄语";
+            _attachmentHeading.text=mail?.Rewards.Count>7?UiText.Get(UiTextIds.UI_MAIL_0022):mail?.Rewards.Count>0?UiText.Get(UiTextIds.UI_MAIL_0012):UiText.Get(UiTextIds.UI_MAIL_0023);
             ConfigureLetterLayout(mail);
             if(mail!=null){RenderBody(mail);RenderRewards(mail);}
             else
             {
-                Label(_bodyContent,"MailUnavailableTitle",State.ServiceAvailable||State.IsDemo?"仙笺已整理妥当":"邮件暂未开放",
+                Label(_bodyContent,"MailUnavailableTitle",State.ServiceAvailable||State.IsDemo?UiText.Get(UiTextIds.UI_MAIL_0024):UiText.Get(UiTextIds.UI_MAIL_0025),
                     50,105,800,65,32,Ink,title:true,align:TextAlignmentOptions.Center);
-                Label(_bodyContent,"MailUnavailableHint",State.ServiceAvailable||State.IsDemo?"道友，暂时没有需要查收的邮件。":"请稍后再来查收仙笺。",
+                Label(_bodyContent,"MailUnavailableHint",State.ServiceAvailable||State.IsDemo?UiText.Get(UiTextIds.UI_MAIL_0026):UiText.Get(UiTextIds.UI_MAIL_0027),
                     50,184,800,54,22,Muted,align:TextAlignmentOptions.Center);
                 _bodyContent.sizeDelta=new Vector2(_bodyContent.sizeDelta.x,354);
             }
-            _footer.text=!string.IsNullOrEmpty(_notice)?_notice:!string.IsNullOrEmpty(State.Status)?State.Status:"阅读不会领取附件，记得在有效期内查收。";
+            _footer.text=!string.IsNullOrEmpty(_notice)?_notice:!string.IsNullOrEmpty(State.Status)?State.Status:UiText.Get(UiTextIds.UI_MAIL_0028);
             ListScroll.verticalNormalizedPosition=listPosition;
             BodyScroll.verticalNormalizedPosition=changed?1:bodyPosition;
             RewardScroll.horizontalNormalizedPosition=changed?0:rewardPosition;
@@ -243,7 +244,7 @@ namespace MmorpgClient.UI.Ugui.Mail
             string greeting="",signature="";
             if(end>0&&paragraphs[0].Length<=40&&(paragraphs[0].EndsWith("：",StringComparison.Ordinal)||paragraphs[0].EndsWith(":",StringComparison.Ordinal)))
                 greeting=paragraphs[start++];
-            if(end>start&&paragraphs[end-1].Length<=48&&(paragraphs[end-1].EndsWith("敬上",StringComparison.Ordinal)||paragraphs[end-1].EndsWith("手书",StringComparison.Ordinal)||paragraphs[end-1].EndsWith("谨启",StringComparison.Ordinal)))
+            if(end>start&&paragraphs[end-1].Length<=48&&(paragraphs[end-1].EndsWith(UiText.Get(UiTextIds.UI_MAIL_0029),StringComparison.Ordinal)||paragraphs[end-1].EndsWith(UiText.Get(UiTextIds.UI_MAIL_0030),StringComparison.Ordinal)||paragraphs[end-1].EndsWith(UiText.Get(UiTextIds.UI_MAIL_0031),StringComparison.Ordinal)))
                 signature=paragraphs[--end];
             float top=string.IsNullOrEmpty(greeting)?32:85;
             if(!string.IsNullOrEmpty(greeting))Label(_bodyContent,"MailLetterGreeting",greeting,40,28,832,45,27,Ink,title:true);
@@ -260,7 +261,7 @@ namespace MmorpgClient.UI.Ugui.Mail
                 bottom=signatureTop+43;
             }
             // The approved red stamp belongs to this actual sender; never apply it to other senders.
-            if(string.Equals(mail.Sender,"天机阁",StringComparison.Ordinal))
+            if(string.Equals(mail.Sender,UiText.Get(UiTextIds.UI_MAIL_0032),StringComparison.Ordinal))
                 Art(_bodyContent,"mail_tianji_seal",848,192,37,56);
             _bodyContent.sizeDelta=new Vector2(_bodyContent.sizeDelta.x,Mathf.Max(319,bottom+16));
         }
@@ -292,7 +293,7 @@ namespace MmorpgClient.UI.Ugui.Mail
             _rewards.sizeDelta=new Vector2(Mathf.Max(830,required),plain?138:122);
             if(mail.Rewards.Count==0)
             {
-                Label(_rewards,"MailNoAttachments","这是一封通知邮件，没有附件。",20,24,790,54,21,Muted,align:TextAlignmentOptions.Center);
+                Label(_rewards,"MailNoAttachments",UiText.Get(UiTextIds.UI_MAIL_0033),20,24,790,54,21,Muted,align:TextAlignmentOptions.Center);
                 return;
             }
             float start=required<=830?(830-required)*.5f:0;
@@ -306,18 +307,18 @@ namespace MmorpgClient.UI.Ugui.Mail
                 if(mail.Claimed)Art(_rewards,"mail_category_all",x+12,-4,34,34,true).name="RewardClaimed_"+i;
             }
         }
-        private string Status(MailMessage mail)=>mail.RequiresManual?"附件需要协助，已保留":mail.DeliveryPending?"附件正在送达":State.IsExpired(mail)?"已过期":mail.Claimed?"已领取":mail.Rewards.Count>0?"待领取":"无附件";
-        private static string CategoryLabel(MailCategory category)=>category switch{MailCategory.Event=>"活动",MailCategory.Reward=>"奖励",_=>"系统"};
+        private string Status(MailMessage mail)=>mail.RequiresManual?UiText.Get(UiTextIds.UI_MAIL_0034):mail.DeliveryPending?UiText.Get(UiTextIds.UI_MAIL_0035):State.IsExpired(mail)?UiText.Get(UiTextIds.UI_MAIL_0021):mail.Claimed?UiText.Get(UiTextIds.UI_CORELOOP_0292):mail.Rewards.Count>0?UiText.Get(UiTextIds.UI_MAIL_0036):UiText.Get(UiTextIds.UI_MAIL_0037);
+        private static string CategoryLabel(MailCategory category)=>category switch{MailCategory.Event=>UiText.Get(UiTextIds.UI_GAMEPLAY_0869),MailCategory.Reward=>UiText.Get(UiTextIds.UI_MAIL_0008),_=>UiText.Get(UiTextIds.GAME_SOCIAL_0054)};
         private static string Date(long unix,bool dayOnly=false)
-        {try{return DateTimeOffset.FromUnixTimeSeconds(unix).ToLocalTime().ToString(dayOnly?"MM-dd":"MM-dd HH:mm");}catch{return "日期待同步";}}
-        private string Expiry(MailMessage mail)=>mail.ExpiresAt<=0?"长期保留":State.IsExpired(mail)?"已过期 · 附件失效":
-            Math.Ceiling((mail.ExpiresAt-State.Now)/86400d)+" 天后到期";
+        {try{return DateTimeOffset.FromUnixTimeSeconds(unix).ToLocalTime().ToString(dayOnly?"MM-dd":"MM-dd HH:mm");}catch{return UiText.Get(UiTextIds.UI_MAIL_0038);}}
+        private string Expiry(MailMessage mail)=>mail.ExpiresAt<=0?UiText.Get(UiTextIds.UI_MAIL_0039):State.IsExpired(mail)?UiText.Get(UiTextIds.UI_MAIL_0040):
+            Math.Ceiling((mail.ExpiresAt-State.Now)/86400d)+UiText.Get(UiTextIds.UI_MAIL_0041);
         private void ConfirmDelete()
         {
             if(DialogIsOpen)return;var mail=State.Selected;if(mail==null)return;
-            if(State.HasValidAttachments(mail)){_notice="这封邮件还有可领取的附件，请先领取再删除。";Render();return;}
-            string id=mail.Id;ShowDialog("删除邮件","确定删除「"+mail.Title+"」吗？\n\n删除后，这封邮件将不再显示。",()=>{
-                if(State.SelectedId!=id||!State.CanDeleteSelected){_notice="邮件状态已变化，请重新确认。";Render();return;}
+            if(State.HasValidAttachments(mail)){_notice=UiText.Get(UiTextIds.GAME_MAIL_0048);Render();return;}
+            string id=mail.Id;ShowDialog(UiText.Get(UiTextIds.UI_MAIL_0042),UiText.Get(UiTextIds.UI_MAIL_0043)+mail.Title+UiText.Get(UiTextIds.UI_MAIL_0044),()=>{
+                if(State.SelectedId!=id||!State.CanDeleteSelected){_notice=UiText.Get(UiTextIds.UI_MAIL_0045);Render();return;}
                 _notice="";State.DeleteSelected();
             });
         }
@@ -325,9 +326,9 @@ namespace MmorpgClient.UI.Ugui.Mail
         {
             if(DialogIsOpen||!State.CanAct)return;
             var ids=State.Messages.Where(m=>m.IsRead&&!State.HasValidAttachments(m)).Select(m=>m.Id).OrderBy(x=>x).ToArray();
-            if(ids.Length==0)return;ShowDialog("清理已读",$"将清理 {ids.Length} 封已读邮件。\n\n含有效待领附件的邮件会保留。",()=>{
+            if(ids.Length==0)return;ShowDialog(UiText.Get(UiTextIds.UI_MAIL_0011),UiText.Format(UiTextIds.UI_MAIL_0046,ids.Length),()=>{
                 var latest=State.Messages.Where(m=>m.IsRead&&!State.HasValidAttachments(m)).Select(m=>m.Id).OrderBy(x=>x);
-                if(!ids.SequenceEqual(latest)){_notice="邮件状态已变化，请重新确认。";Render();return;}
+                if(!ids.SequenceEqual(latest)){_notice=UiText.Get(UiTextIds.UI_MAIL_0045);Render();return;}
                 _notice="";State.ClearRead();
             });
         }
@@ -335,7 +336,7 @@ namespace MmorpgClient.UI.Ugui.Mail
         {
             var mail=State.Selected;if(DialogIsOpen||mail==null||State.IsExpired(mail))return;
             if(!State.IsDemo){ActivityRequested?.Invoke(mail.ActivityId);return;}
-            ShowDialog("月满仙山 · 玉兔送福","与道友共赏一轮明月，提一盏花灯，在桂香与云海间赴团圆之约。\n\n月下祈福 · 花灯游园 · 玉兔寻宝",null,mail.BannerKey);
+            ShowDialog(UiText.Get(UiTextIds.GAME_MAIL_0019),UiText.Get(UiTextIds.UI_MAIL_0047),null,mail.BannerKey);
         }
         private void ShowDialog(string title,string message,Action confirm,string banner=null)
         {
@@ -350,9 +351,9 @@ namespace MmorpgClient.UI.Ugui.Mail
             if(activity){var crop=QdaoUguiFactory.CreateRect("MailDialogActivityArt",panel,78,126,944,295);crop.gameObject.AddComponent<RectMask2D>();
                 var sprite=Load(banner);if(sprite!=null)QdaoUguiFactory.CreateAspectFillImage("ActivityArtwork",crop,sprite,sprite.rect.width/sprite.rect.height);top=443;}
             Label(panel,"MailDialogMessage",message,84,top,932,activity?137:182,28,Ink,true,align:TextAlignmentOptions.TopLeft);
-            if(activity)Label(panel,"MailActivityPreviewNotice","离线设计样例 · 非真实开放活动",84,620,925,43,22,Muted);
-            var cancel=Button(panel,"MailDialogCancel",confirm==null?"返回仙笺":"取消",confirm==null?423:586,height-91,236,61,()=>CloseDialog(),confirm==null,28);
-            if(confirm!=null)Button(panel,"MailDialogConfirm","确认",840,height-91,181,61,()=>{CloseDialog();confirm();},true,28);
+            if(activity)Label(panel,"MailActivityPreviewNotice",UiText.Get(UiTextIds.UI_MAIL_0048),84,620,925,43,22,Muted);
+            var cancel=Button(panel,"MailDialogCancel",confirm==null?UiText.Get(UiTextIds.UI_MAIL_0049):UiText.Get(UiTextIds.COMMON_CANCEL),confirm==null?423:586,height-91,236,61,()=>CloseDialog(),confirm==null,28);
+            if(confirm!=null)Button(panel,"MailDialogConfirm",UiText.Get(UiTextIds.UI_CORELOOP_0287),840,height-91,181,61,()=>{CloseDialog();confirm();},true,28);
             if(EventSystem.current!=null)EventSystem.current.SetSelectedGameObject(cancel.gameObject);
         }
         private void CloseDialog(bool restore=true)

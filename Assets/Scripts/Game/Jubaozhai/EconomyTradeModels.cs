@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Globalization;
 using Paymentpb;
 using Trade;
+using MmorpgClient.Localization;
 
 namespace MmorpgClient.Game.Jubaozhai
 {
@@ -15,10 +16,10 @@ namespace MmorpgClient.Game.Jubaozhai
             => amount.ToString("#,0", CultureInfo.InvariantCulture);
 
         public static string FormatSilver(ulong amount)
-            => FormatInteger(amount) + " 银两";
+            => FormatInteger(amount) + UiText.Get(UiTextIds.GAME_JUBAOZHAI_0018);
 
         public static string CurrencyName(uint type)
-            => MmorpgClient.Game.Common.CurrencyLabels.Name(type, "货币 " + type.ToString(CultureInfo.InvariantCulture));
+            => MmorpgClient.Game.Common.CurrencyLabels.Name(type, UiText.Get(UiTextIds.GAME_JUBAOZHAI_0019) + type.ToString(CultureInfo.InvariantCulture));
 
         public static string FormatCurrency(ulong amount, uint currencyType)
             => FormatInteger(amount) + " " + CurrencyName(currencyType);
@@ -29,7 +30,7 @@ namespace MmorpgClient.Game.Jubaozhai
             switch (code)
             {
                 case "CNY":
-                    return FormatInteger(amount / 100UL) + "." + (amount % 100UL).ToString("D2", CultureInfo.InvariantCulture) + " 元";
+                    return FormatInteger(amount / 100UL) + "." + (amount % 100UL).ToString("D2", CultureInfo.InvariantCulture) + UiText.Get(UiTextIds.GAME_JUBAOZHAI_0020);
                 case "USD":
                 case "EUR":
                 case "HKD":
@@ -44,11 +45,11 @@ namespace MmorpgClient.Game.Jubaozhai
                 case "GOLD":
                     return FormatSilver(amount);
                 case "1":
-                    return FormatInteger(amount) + " 灵石";
+                    return FormatInteger(amount) + UiText.Get(UiTextIds.GAME_JUBAOZHAI_0021);
                 case "2":
-                    return FormatInteger(amount) + " 绑定灵石";
+                    return FormatInteger(amount) + UiText.Get(UiTextIds.GAME_JUBAOZHAI_0022);
                 case "3":
-                    return FormatInteger(amount) + " 绑定银两";
+                    return FormatInteger(amount) + UiText.Get(UiTextIds.GAME_JUBAOZHAI_0023);
                 default:
                     return FormatInteger(amount) + (code.Length == 0 ? string.Empty : " " + code);
             }
@@ -60,12 +61,12 @@ namespace MmorpgClient.Game.Jubaozhai
             string hex = instanceId <= 0xFFFFUL
                 ? instanceId.ToString("X4", CultureInfo.InvariantCulture)
                 : instanceId.ToString("X", CultureInfo.InvariantCulture);
-            return "实例#" + hex;
+            return UiText.Get(UiTextIds.GAME_JUBAOZHAI_0024) + hex;
         }
 
         public static string FormatDateCn(ulong unixMs)
         {
-            if (unixMs == 0UL) return "未记录";
+            if (unixMs == 0UL) return UiText.Get(UiTextIds.GAME_JUBAOZHAI_0025);
             try
             {
                 var dt = DateTimeOffset.FromUnixTimeMilliseconds((long)unixMs).ToOffset(TimeSpan.FromHours(8));
@@ -73,7 +74,7 @@ namespace MmorpgClient.Game.Jubaozhai
             }
             catch (ArgumentOutOfRangeException)
             {
-                return "未记录";
+                return UiText.Get(UiTextIds.GAME_JUBAOZHAI_0025);
             }
         }
     }
@@ -125,7 +126,7 @@ namespace MmorpgClient.Game.Jubaozhai
             uint afterCurrType = afterCounterAssets?.CurrencyType ?? 0u;
             if (beforeCurrency != afterCurrency || beforeCurrType != afterCurrType)
             {
-                diffs.Add($"对方{EconomyFormat.CurrencyName(afterCurrType)}变更："
+                diffs.Add(UiText.Format(UiTextIds.GAME_JUBAOZHAI_0026,EconomyFormat.CurrencyName(afterCurrType))
                     + $"{EconomyFormat.FormatCurrency(beforeCurrency, beforeCurrType)} → "
                     + $"{EconomyFormat.FormatCurrency(afterCurrency, afterCurrType)}");
             }
@@ -134,7 +135,7 @@ namespace MmorpgClient.Game.Jubaozhai
             string afterItemsText = DescribeInstances(afterCounterAssets, afterCounterItems, afterCounterPet);
             if (!string.Equals(beforeItemsText, afterItemsText, StringComparison.Ordinal))
             {
-                diffs.Add($"对方物品变更：{beforeItemsText} → {afterItemsText}");
+                diffs.Add(UiText.Format(UiTextIds.GAME_JUBAOZHAI_0027,beforeItemsText,afterItemsText));
             }
 
             bool versionChanged = current.Order.Version > previous.Order.Version;
@@ -145,20 +146,20 @@ namespace MmorpgClient.Game.Jubaozhai
 
             if (diffs.Count == 0 && (versionChanged || confirmationChanged))
             {
-                diffs.Add($"订单版本已更新（v{previous.Order.Version} → v{current.Order.Version}），请重新核对双方条款。");
+                diffs.Add(UiText.Format(UiTextIds.GAME_JUBAOZHAI_0028,previous.Order.Version,current.Order.Version));
             }
 
             return new FaceToFaceTradeDiffResult(
                 hasChanges: true,
                 lockCleared: true,
                 diffLines: diffs,
-                bannerText: "任一方修改条款：双方锁定已清空，请重新核对金额、强化等级与实例号后再确认。");
+                bannerText: UiText.Get(UiTextIds.GAME_JUBAOZHAI_0029));
         }
 
         public static string DescribeOfferItem(TradeOfferInstance item)
         {
-            if (item == null) return "道具";
-            string name = string.IsNullOrWhiteSpace(item.Name) ? $"道具#{item.ConfigId}" : item.Name;
+            if (item == null) return UiText.Get(UiTextIds.GAME_JUBAOZHAI_0030);
+            string name = string.IsNullOrWhiteSpace(item.Name) ? UiText.Format(UiTextIds.GAME_JUBAOZHAI_0031,item.ConfigId) : item.Name;
             string levelPart = item.Level > 0 ? $" +{item.Level}" : string.Empty;
             string countPart = item.Count > 1 ? $" × {EconomyFormat.FormatInteger(item.Count)}" : string.Empty;
             string instPart = item.InstanceId != 0UL ? $" ({EconomyFormat.FormatInstanceTag(item.InstanceId)})" : string.Empty;
@@ -187,33 +188,33 @@ namespace MmorpgClient.Game.Jubaozhai
             {
                 foreach (var kv in assets.Items)
                     if (!describedConfigs.Contains(kv.Key))
-                        parts.Add($"材料#{kv.Key} × {EconomyFormat.FormatInteger(kv.Value)}");
+                        parts.Add(UiText.Format(UiTextIds.GAME_JUBAOZHAI_0032,kv.Key,EconomyFormat.FormatInteger(kv.Value)));
                 foreach (var guid in assets.ItemUuids)
                     if (!describedGuids.Contains(guid))
-                        parts.Add($"独立道具 ({EconomyFormat.FormatInstanceTag(guid)})");
+                        parts.Add(UiText.Format(UiTextIds.GAME_JUBAOZHAI_0033,EconomyFormat.FormatInstanceTag(guid)));
             }
             if (pet != null && pet.InstanceId != 0UL)
             {
-                string petName = string.IsNullOrWhiteSpace(pet.Name) ? $"宠物#{pet.InstanceId}" : pet.Name;
+                string petName = string.IsNullOrWhiteSpace(pet.Name) ? UiText.Format(UiTextIds.GAME_JUBAOZHAI_0034,pet.InstanceId) : pet.Name;
                 parts.Add($"{petName} Lv.{pet.Level} ({EconomyFormat.FormatInstanceTag(pet.InstanceId)})");
             }
             else if (assets != null && assets.PetId != 0UL)
             {
-                parts.Add($"宠物 ({EconomyFormat.FormatInstanceTag(assets.PetId)})");
+                parts.Add(UiText.Format(UiTextIds.GAME_JUBAOZHAI_0035,EconomyFormat.FormatInstanceTag(assets.PetId)));
             }
-            return parts.Count == 0 ? "无" : string.Join("、", parts);
+            return parts.Count == 0 ? UiText.Get(UiTextIds.GAME_BATTLE_0175) : string.Join("、", parts);
         }
 
         public static string FormatQuotaSummary(GetPlayerTradeQuotaResponse quota)
         {
             if (quota == null)
-                return "正在读取当面交易防骗额度…";
+                return UiText.Get(UiTextIds.GAME_JUBAOZHAI_0036);
             string scope = quota.Mode == "acquaintance_locked"
-                ? "方案B：熟人好友锁 + 参考价偏离保护"
-                : "方案A：低价耗材与单日小额银两互助";
+                ? UiText.Get(UiTextIds.GAME_JUBAOZHAI_0037)
+                : UiText.Get(UiTextIds.GAME_JUBAOZHAI_0038);
             if (quota.DailyCurrencyLimit == 0UL)
-                return $"{scope} · 当前无单日银两限额配置";
-            return $"{scope} · 今日剩余额度：{EconomyFormat.FormatCurrency(quota.DailyCurrencyRemaining, quota.CurrencyType)} / {EconomyFormat.FormatCurrency(quota.DailyCurrencyLimit, quota.CurrencyType)}";
+                return UiText.Format(UiTextIds.GAME_JUBAOZHAI_0039,scope);
+            return UiText.Format(UiTextIds.GAME_JUBAOZHAI_0040,scope,EconomyFormat.FormatCurrency(quota.DailyCurrencyRemaining, quota.CurrencyType),EconomyFormat.FormatCurrency(quota.DailyCurrencyLimit, quota.CurrencyType));
         }
     }
 
@@ -272,7 +273,7 @@ namespace MmorpgClient.Game.Jubaozhai
             AlertMode = alertMode;
             AlertBannerText = alertBannerText;
             AlertDetailText = alertDetailText;
-            AntiWashNote = "同号 / 同网 / 同设备及极小额交易不计信用分；7 日限 1 次。";
+            AntiWashNote = UiText.Get(UiTextIds.GAME_JUBAOZHAI_0041);
         }
 
         public static SellerCreditDisplayModel FromProto(SellerCreditView view)
@@ -280,20 +281,20 @@ namespace MmorpgClient.Game.Jubaozhai
             if (view == null)
             {
                 return new SellerCreditDisplayModel(
-                    0UL, "3.0★", "60 分", "标准档", "badge_tier_standard",
-                    "暂无评价", "0 / 0 / 0", "未记录", "3.0★ / 60 分 · 标准档",
+                    0UL, "3.0★", UiText.Get(UiTextIds.GAME_JUBAOZHAI_0042), UiText.Get(UiTextIds.GAME_JUBAOZHAI_0043), "badge_tier_standard",
+                    UiText.Get(UiTextIds.GAME_JUBAOZHAI_0044), "0 / 0 / 0", UiText.Get(UiTextIds.GAME_JUBAOZHAI_0025), UiText.Get(UiTextIds.GAME_JUBAOZHAI_0045),
                     ComputeStarSlices(30u), SellerCreditAlertMode.None, string.Empty, string.Empty);
             }
 
             uint tenths = view.StarRatingTenths == 0u ? 10u : Math.Min(50u, view.StarRatingTenths);
             string starText = (tenths / 10.0).ToString("0.0", CultureInfo.InvariantCulture) + "★";
-            string scoreText = view.CreditScore.ToString(CultureInfo.InvariantCulture) + " 分";
+            string scoreText = view.CreditScore.ToString(CultureInfo.InvariantCulture) + UiText.Get(UiTextIds.GAME_JUBAOZHAI_0046);
             string tierKey = MapTierBadgeKey(view.RiskTier, view.EnvCreditCleared, view.OwnershipChanged);
             string tierLabel = MapTierLabel(tierKey);
 
             ulong totalReviews = view.PositiveReviews + view.NeutralReviews + view.NegativeReviews;
             string positiveRate = totalReviews == 0UL
-                ? "暂无评价"
+                ? UiText.Get(UiTextIds.GAME_JUBAOZHAI_0044)
                 : (view.PositiveRateBps / 100.0).ToString("0.0", CultureInfo.InvariantCulture) + "%";
             string counts = $"{EconomyFormat.FormatInteger(view.PositiveReviews)} / {EconomyFormat.FormatInteger(view.NeutralReviews)} / {EconomyFormat.FormatInteger(view.NegativeReviews)}";
             string holderSince = EconomyFormat.FormatDateCn(view.EpochStartedAtMs > 0UL ? view.EpochStartedAtMs : view.OwnershipChangedAtMs);
@@ -304,15 +305,15 @@ namespace MmorpgClient.Game.Jubaozhai
             if (view.EnvCreditCleared)
             {
                 alertMode = SellerCreditAlertMode.RemoteNewDevice;
-                alertBanner = "检测到异地陌生新设备登录，历史正面信用已直接清 0";
-                alertDetail = $"当前已落至 {starText} / {scoreText}（{tierLabel}）。原有差评（{view.NegativeReviews}）与核实违约（{view.ViolationCount}）黑历史永久保留，不得洗白。\n"
-                    + "说明：坐高铁或切换 5G 仅换 IP 不扣分；换新机建议先连接常用 Wi-Fi 后再登录。";
+                alertBanner = UiText.Get(UiTextIds.GAME_JUBAOZHAI_0047);
+                alertDetail = UiText.Format(UiTextIds.GAME_JUBAOZHAI_0048,starText,scoreText,tierLabel,view.NegativeReviews,view.ViolationCount)
+                    + UiText.Get(UiTextIds.GAME_JUBAOZHAI_0049);
             }
             else if (view.OwnershipChanged)
             {
                 alertMode = SellerCreditAlertMode.OfficialTransfer;
-                alertBanner = "持有者已变更，历史信用已清空重算";
-                alertDetail = $"当前状态：{starText} / {scoreText}（{tierLabel}）。官方过户后自新持有者起算日（{holderSince}）重新累计，过户前正面信用不沿用。";
+                alertBanner = UiText.Get(UiTextIds.GAME_JUBAOZHAI_0050);
+                alertDetail = UiText.Format(UiTextIds.GAME_JUBAOZHAI_0051,starText,scoreText,tierLabel,holderSince);
             }
 
             string summary = $"{starText} / {scoreText} · {tierLabel}";
@@ -354,10 +355,10 @@ namespace MmorpgClient.Game.Jubaozhai
 
         private static string MapTierLabel(string badgeKey) => badgeKey switch
         {
-            "badge_tier_trusted" => "守信档",
-            "badge_tier_restricted" => "受限档",
-            "badge_tier_new_transfer" => "换人新店保护期",
-            _ => "标准档",
+            "badge_tier_trusted" => UiText.Get(UiTextIds.GAME_JUBAOZHAI_0052),
+            "badge_tier_restricted" => UiText.Get(UiTextIds.GAME_JUBAOZHAI_0053),
+            "badge_tier_new_transfer" => UiText.Get(UiTextIds.GAME_JUBAOZHAI_0054),
+            _ => UiText.Get(UiTextIds.GAME_JUBAOZHAI_0043),
         };
     }
 
@@ -388,9 +389,9 @@ namespace MmorpgClient.Game.Jubaozhai
             {
                 return new MarketP50DisplayModel(
                     true,
-                    "正在查询近 7 日真实成交 p50 中位参考价…",
-                    "有效样本量：待同步",
-                    "样本不足 10 笔时将自动隐藏参考行情。");
+                    UiText.Get(UiTextIds.GAME_JUBAOZHAI_0055),
+                    UiText.Get(UiTextIds.GAME_JUBAOZHAI_0056),
+                    UiText.Get(UiTextIds.GAME_JUBAOZHAI_0057));
             }
 
             uint windowDays = p50.WindowDays == 0u ? 7u : p50.WindowDays;
@@ -399,23 +400,23 @@ namespace MmorpgClient.Game.Jubaozhai
             {
                 return new MarketP50DisplayModel(
                     true,
-                    "样本不足 10 笔，隐藏参考行情",
-                    $"近 {windowDays} 日有效样本量：{EconomyFormat.FormatInteger(p50.SampleCount)} 笔",
-                    "为防少量异常单误导定价，有效样本满 10 笔后才展示中位参考价。");
+                    UiText.Get(UiTextIds.GAME_JUBAOZHAI_0058),
+                    UiText.Format(UiTextIds.GAME_JUBAOZHAI_0059,windowDays,EconomyFormat.FormatInteger(p50.SampleCount)),
+                    UiText.Get(UiTextIds.GAME_JUBAOZHAI_0060));
             }
 
             return new MarketP50DisplayModel(
                 false,
-                $"近 {windowDays} 日真实成交 p50 中位参考价：{EconomyFormat.FormatCurrency(p50.MedianUnitPrice, p50.CurrencyType)}",
-                $"有效样本量：{EconomyFormat.FormatInteger(p50.SampleCount)} 笔",
-                "价格源自服务端真实成交记录，仅作参考，最终以实时盘口为准。");
+                UiText.Format(UiTextIds.GAME_JUBAOZHAI_0061,windowDays,EconomyFormat.FormatCurrency(p50.MedianUnitPrice, p50.CurrencyType)),
+                UiText.Format(UiTextIds.GAME_JUBAOZHAI_0062,EconomyFormat.FormatInteger(p50.SampleCount)),
+                UiText.Get(UiTextIds.GAME_JUBAOZHAI_0063));
         }
 
         public static string DescribeNoticeTier(bool isUniqueValuable, ulong rmbPriceFen = 0UL)
         {
             if (!isUniqueValuable && rmbPriceFen <= QuickNoticeMaxFen)
-                return "小额标准品：0–2 小时快速公示";
-            return "唯一贵重品：48 小时公示";
+                return UiText.Get(UiTextIds.GAME_JUBAOZHAI_0064);
+            return UiText.Get(UiTextIds.GAME_JUBAOZHAI_0065);
         }
     }
 
@@ -487,20 +488,20 @@ namespace MmorpgClient.Game.Jubaozhai
     {
         public static readonly string[] TabTitles =
         {
-            "仙途轻享卡",
-            "永久衣柜",
-            "匠心配套",
-            "限量追赶包",
+            UiText.Get(UiTextIds.GAME_JUBAOZHAI_0066),
+            UiText.Get(UiTextIds.GAME_JUBAOZHAI_0067),
+            UiText.Get(UiTextIds.GAME_JUBAOZHAI_0068),
+            UiText.Get(UiTextIds.GAME_JUBAOZHAI_0069),
         };
 
         public static OfficialShopTab ClassifySku(OfficialSkuView sku)
         {
             string title = (sku?.Title ?? string.Empty).Trim();
-            if (title.Contains("轻享卡") || title.Contains("月卡") || title.Contains("挂机卡"))
+            if (title.Contains(UiText.Get(UiTextIds.GAME_JUBAOZHAI_0070)) || title.Contains(UiText.Get(UiTextIds.GAME_JUBAOZHAI_0071)) || title.Contains(UiText.Get(UiTextIds.GAME_JUBAOZHAI_0072)))
                 return OfficialShopTab.LightCard;
-            if (title.Contains("外观") || title.Contains("衣柜") || title.Contains("时装") || title.Contains("形象"))
+            if (title.Contains(UiText.Get(UiTextIds.GAME_JUBAOZHAI_0073)) || title.Contains(UiText.Get(UiTextIds.GAME_JUBAOZHAI_0074)) || title.Contains(UiText.Get(UiTextIds.GAME_JUBAOZHAI_0075)) || title.Contains(UiText.Get(UiTextIds.GAME_JUBAOZHAI_0076)))
                 return OfficialShopTab.PermanentWardrobe;
-            if (title.Contains("追赶") || title.Contains("礼匣") || title.Contains("首套"))
+            if (title.Contains(UiText.Get(UiTextIds.GAME_JUBAOZHAI_0077)) || title.Contains(UiText.Get(UiTextIds.GAME_JUBAOZHAI_0078)) || title.Contains(UiText.Get(UiTextIds.GAME_JUBAOZHAI_0079)))
                 return OfficialShopTab.CatchupBundle;
             return OfficialShopTab.ArtisanSupport;
         }
@@ -521,8 +522,8 @@ namespace MmorpgClient.Game.Jubaozhai
         public static string PlatformPurchaseComplianceNote(PayClientPlatform platform)
         {
             return platform == PayClientPlatform.IosApp
-                ? "iOS 端仅支持 App Store 应用内购买（IAP），不展示任何外部扫码或第三方支付入口。"
-                : "商城内不展示第三方扫码外链图标；创建订单后将按当前发行平台调起官方合规收银台。";
+                ? UiText.Get(UiTextIds.GAME_JUBAOZHAI_0080)
+                : UiText.Get(UiTextIds.GAME_JUBAOZHAI_0081);
         }
     }
 
@@ -556,11 +557,11 @@ namespace MmorpgClient.Game.Jubaozhai
     {
         public static readonly string[] SubTabTitles =
         {
-            "全服寄售",
-            "公示中",
-            "指定买家专属",
-            "上架寄售",
-            "我的收益与提现",
+            UiText.Get(UiTextIds.GAME_JUBAOZHAI_0082),
+            UiText.Get(UiTextIds.GAME_JUBAOZHAI_0083),
+            UiText.Get(UiTextIds.GAME_JUBAOZHAI_0084),
+            UiText.Get(UiTextIds.GAME_JUBAOZHAI_0085),
+            UiText.Get(UiTextIds.GAME_JUBAOZHAI_0086),
         };
 
         public static bool IsUniqueValuable(RmbConsignmentView item)
@@ -620,11 +621,11 @@ namespace MmorpgClient.Game.Jubaozhai
 
         public static string FormatIncomeRowStatus(RmbSellerIncome inc)
         {
-            if (inc == null) return "未知";
-            if (inc.DisputeFrozenFen > 0UL) return "争议冻结";
-            if (inc.ReservedFen > 0UL) return "结算期预留";
+            if (inc == null) return UiText.Get(UiTextIds.GAME_JUBAOZHAI_0087);
+            if (inc.DisputeFrozenFen > 0UL) return UiText.Get(UiTextIds.GAME_JUBAOZHAI_0088);
+            if (inc.ReservedFen > 0UL) return UiText.Get(UiTextIds.GAME_JUBAOZHAI_0089);
             ulong unavailable = inc.PaidFen + inc.ReservedFen + inc.DisputeFrozenFen;
-            return inc.NetFen > unavailable ? "可提现" : "已结清";
+            return inc.NetFen > unavailable ? UiText.Get(UiTextIds.GAME_JUBAOZHAI_0090) : UiText.Get(UiTextIds.GAME_JUBAOZHAI_0091);
         }
     }
 
@@ -763,20 +764,20 @@ namespace MmorpgClient.Game.Jubaozhai
 
         public static string FormatCountdownText(ulong remainingMs)
         {
-            if (remainingMs == 0UL) return "支付时限已到，请刷新订单确认最新状态";
+            if (remainingMs == 0UL) return UiText.Get(UiTextIds.GAME_JUBAOZHAI_0092);
             ulong totalSeconds = (remainingMs + 999UL) / 1000UL;
             ulong hours = totalSeconds / 3600UL;
             ulong minutes = (totalSeconds % 3600UL) / 60UL;
             ulong seconds = totalSeconds % 60UL;
             if (hours > 0UL)
-                return $"剩余支付时间：{hours}时{minutes:D2}分{seconds:D2}秒";
-            return $"剩余支付时间：{minutes:D2}分{seconds:D2}秒";
+                return UiText.Format(UiTextIds.GAME_JUBAOZHAI_0093,hours,minutes,seconds);
+            return UiText.Format(UiTextIds.GAME_JUBAOZHAI_0094,minutes,seconds);
         }
 
         public static bool IsUnsealTalismanSku(OfficialSkuView sku)
         {
             string title = sku?.Title ?? string.Empty;
-            return title.Contains("解封") || title.Contains("剥离");
+            return title.Contains(UiText.Get(UiTextIds.GAME_JUBAOZHAI_0095)) || title.Contains(UiText.Get(UiTextIds.GAME_JUBAOZHAI_0096));
         }
 
         public static bool IsSkuRowHighlighted(OfficialSkuView sku, ulong selectedSkuId, int rowIndex)

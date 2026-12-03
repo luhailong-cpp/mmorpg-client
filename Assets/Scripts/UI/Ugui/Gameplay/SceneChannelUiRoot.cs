@@ -9,6 +9,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
+using MmorpgClient.Localization;
 #if ENABLE_INPUT_SYSTEM
 using UnityEngine.InputSystem;
 #endif
@@ -32,7 +33,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
         /// <summary>主画布排序:在背包任务活动(180)之上、地图窗(185)之下。</summary>
         public const int CanvasSortingOrder = 184;
         public const string EntryName = "SceneChannelEntry";
-        public const string SwitchingEntryText = "切换中…";
+        public static string SwitchingEntryText => UiText.Get(UiTextIds.UI_GAMEPLAY_0643);
         /// <summary>角标线名后面的快捷键提示,写法与其它 HUD 入口一致(「组队 [T]」「帮会 [G]」)。</summary>
         public const string EntryHotkeyHint = " [L]";
         /// <summary>

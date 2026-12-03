@@ -4,6 +4,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 using static MmorpgClient.UI.Ugui.Gameplay.GameplayUiArt;
+using MmorpgClient.Localization;
 
 namespace MmorpgClient.UI.Ugui.Gameplay
 {
@@ -79,7 +80,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                 EquipUiSkin.Jade).name = "TooltipState";
             if (share != null)
             {
-                var shareButton = EquipUiSkin.Button(_root, "EquipShare", "分享", Width - Pad - 72, 108, 72, 36, share, fontSize: 22);
+                var shareButton = EquipUiSkin.Button(_root, "EquipShare", UiText.Get(UiTextIds.UI_GAMEPLAY_0317), Width - Pad - 72, 108, 72, 36, share, fontSize: 22);
                 // HTML .share-action has 4px horizontal padding; the generic button uses 12px.
                 var shareLabel = shareButton.GetComponentInChildren<TMP_Text>();
                 shareLabel.rectTransform.anchoredPosition = new Vector2(4, 0);
@@ -113,7 +114,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                 headerY += 28;
             }
             float sectionY = Mathf.Max(216, headerY + 8);
-            Text(_root, "装备属性", Pad, sectionY, 104, 22, 20, MutedColor).name = "TooltipAttributesHeading";
+            Text(_root, UiText.Get(UiTextIds.UI_GAMEPLAY_0318), Pad, sectionY, 104, 22, 20, MutedColor).name = "TooltipAttributesHeading";
             Rule(Pad + 112, sectionY + 11, inner - 112, 1);
             float bodyY = sectionY + 28;
 
@@ -161,7 +162,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                 list.viewport = viewport; list.content = content; list.horizontal = false;
                 list.movementType = ScrollRect.MovementType.Clamped; list.scrollSensitivity = 35; list.inertia = false;
                 bodyParent = content; rowX = 0; rowY = 0;
-                Text(_root, $"共 {data.Lines.Count} 条 · 滚动查看全部", Pad, bodyY + viewportHeight + 2, inner, 26, 21,
+                Text(_root, UiText.Format(UiTextIds.UI_GAMEPLAY_0319,data.Lines.Count), Pad, bodyY + viewportHeight + 2, inner, 26, 21,
                     MutedColor, alignment: TextAlignmentOptions.Center).name = "TooltipScrollHint";
             }
             for (int i = 0; i < data.Lines.Count; i++)
@@ -189,7 +190,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             float actionY = height - BottomPad - ActionHeight;
             float actionWidth = more == null ? inner : (inner - 12) / 2;
             if (more != null)
-                EquipUiSkin.Button(_root, "EquipMore", "更多", Pad, actionY, actionWidth, ActionHeight, more);
+                EquipUiSkin.Button(_root, "EquipMore", UiText.Get(UiTextIds.UI_ATTRIBUTE_0002), Pad, actionY, actionWidth, ActionHeight, more);
             EquipUiSkin.Button(_root, ActionName, data.ActionLabel,
                 more == null ? Pad : Pad + actionWidth + 12, actionY, actionWidth, ActionHeight,
                 action, true, data.ActionEnabled && action != null);

@@ -13,6 +13,7 @@ using MmorpgClient.World.Tianyong;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+using MmorpgClient.Localization;
 #if ENABLE_INPUT_SYSTEM
 using UnityEngine.InputSystem;
 #endif
@@ -129,7 +130,7 @@ namespace MmorpgClient.UI.Ugui.Tournament
             var hudDesign = QdaoUguiFactory.CreateCenteredRect("TournamentHudDesign", canvasGo.transform, 2560f, 1080f);
             _hud = QdaoUguiFactory.CreateStretch("TournamentHudRoot", hudDesign, Vector4.zero);
             QdaoUguiFactory.ConfigureHudCanvas(_hud);
-            _entryButton = GameplayUiArt.Button(_hud, "群仙问道赛", BattleUiStyle.HudEntryX, BattleUiStyle.HudEntryY(11),
+            _entryButton = GameplayUiArt.Button(_hud, UiText.Get(UiTextIds.GAME_CORELOOP_0215), BattleUiStyle.HudEntryX, BattleUiStyle.HudEntryY(11),
                 BattleUiStyle.HudEntryWidth, BattleUiStyle.HudEntryHeight, Toggle, true, fontSize: 30);
             _entryButton.name = "TournamentEntry";
             _entryLabel = _entryButton.GetComponentInChildren<TMP_Text>(true);
@@ -421,7 +422,7 @@ namespace MmorpgClient.UI.Ugui.Tournament
         private void HandleMatchBattleLaunched(ulong battleId)
         {
             if (battleId == 0UL) return;
-            _window?.ShowToast("对手已就绪，正在进入全服赛场…", isError: false, Time.realtimeSinceStartup);
+            _window?.ShowToast(UiText.Get(UiTextIds.GAME_TOURNAMENT_0036), isError: false, Time.realtimeSinceStartup);
             Hide();
         }
 
@@ -431,7 +432,7 @@ namespace MmorpgClient.UI.Ugui.Tournament
             var spectate = SpectateClient.Instance;
             if (spectate == null)
             {
-                _window?.ShowToast("观战通道尚未就绪，请稍后再试。", isError: true, Time.realtimeSinceStartup);
+                _window?.ShowToast(UiText.Get(UiTextIds.UI_TOURNAMENT_0026), isError: true, Time.realtimeSinceStartup);
                 return;
             }
             Hide();
@@ -444,7 +445,7 @@ namespace MmorpgClient.UI.Ugui.Tournament
             var reports = BattleReportClient.Instance;
             if (reports == null)
             {
-                _window?.ShowToast("战报回放通道尚未就绪，请稍后再试。", isError: true, Time.realtimeSinceStartup);
+                _window?.ShowToast(UiText.Get(UiTextIds.UI_RANKED_0173), isError: true, Time.realtimeSinceStartup);
                 return;
             }
             Hide();
@@ -599,8 +600,8 @@ namespace MmorpgClient.UI.Ugui.Tournament
                 if (info == null)
                 {
                     status = _guildObserved == null
-                        ? "帮会服务未就绪，可直接输入角色 ID 邀请。"
-                        : (_guildObserved.Busy ? "正在同步同帮成员名单…" : (_guildObserved.HasLoaded ? "你尚未加入帮会。" : "点击「刷新」读取同帮成员。"));
+                        ? UiText.Get(UiTextIds.UI_TOURNAMENT_0027)
+                        : (_guildObserved.Busy ? UiText.Get(UiTextIds.UI_TOURNAMENT_0028) : (_guildObserved.HasLoaded ? UiText.Get(UiTextIds.GAME_GUILD_0148) : UiText.Get(UiTextIds.UI_TOURNAMENT_0029)));
                 }
                 else
                 {
@@ -611,16 +612,16 @@ namespace MmorpgClient.UI.Ugui.Tournament
                         raw.Add(new TournamentInviteCandidate(
                             m.PlayerId,
                             GuildClient.DisplayName(m.PlayerId, m.Name),
-                            "同帮",
+                            UiText.Get(UiTextIds.UI_TOURNAMENT_0030),
                             m.Online,
                             onlineStatusKnown: true));
                     }
-                    status = raw.Count > 0 ? $"帮会「{info.Name}」成员名单，点击即可发起跨区邀请。" : "当前帮会暂无其他可邀请成员。";
+                    status = raw.Count > 0 ? UiText.Format(UiTextIds.UI_TOURNAMENT_0031,info.Name) : UiText.Get(UiTextIds.UI_TOURNAMENT_0032);
                 }
             }
             else
             {
-                string tag = _model.InviteSource == TournamentInviteQuickSource.Nearby ? "附近" : "好友";
+                string tag = _model.InviteSource == TournamentInviteQuickSource.Nearby ? UiText.Get(UiTextIds.UI_TOURNAMENT_0033) : UiText.Get(UiTextIds.GAME_TEAM_0162);
                 if (_inviteDirectory != null)
                 {
                     for (int i = 0; i < _inviteDirectory.Candidates.Count; i++)
@@ -639,7 +640,7 @@ namespace MmorpgClient.UI.Ugui.Tournament
                 }
                 else
                 {
-                    status = "名单服务尚未就绪，可直接在上方输入角色 ID 邀请。";
+                    status = UiText.Get(UiTextIds.UI_TOURNAMENT_0034);
                 }
             }
             ulong selfId = _client?.PlayerId ?? _playerId;
@@ -650,12 +651,12 @@ namespace MmorpgClient.UI.Ugui.Tournament
         {
             if (_entryLabel == null) return;
             var ov = _client?.Overview;
-            string text = "群仙问道赛";
+            string text = UiText.Get(UiTextIds.GAME_CORELOOP_0215);
             if (ov != null && ov.HasSeason && ov.IsEnabled)
             {
-                if (ov.HasClaimableReward) text = "群仙问道赛 · 领奖";
-                else if (!ov.HasSquad && ov.HasPendingInvites) text = "群仙问道赛 · 邀";
-                else if (ov.Season.Stage == Match.TournamentStage.Knockout && ov.FeaturedMatches.Count > 0) text = "群仙问道赛 · 直播";
+                if (ov.HasClaimableReward) text = UiText.Get(UiTextIds.UI_TOURNAMENT_0035);
+                else if (!ov.HasSquad && ov.HasPendingInvites) text = UiText.Get(UiTextIds.UI_TOURNAMENT_0036);
+                else if (ov.Season.Stage == Match.TournamentStage.Knockout && ov.FeaturedMatches.Count > 0) text = UiText.Get(UiTextIds.UI_TOURNAMENT_0037);
             }
             if (!string.Equals(_lastHudLabel, text, System.StringComparison.Ordinal))
             {

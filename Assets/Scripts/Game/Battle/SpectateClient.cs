@@ -2,6 +2,7 @@ using System;
 using Google.Protobuf;
 using MmorpgClient.Net;
 using MmorpgClient.Net.Generated;
+using MmorpgClient.Localization;
 
 namespace MmorpgClient.Game.Battle
 {
@@ -155,7 +156,7 @@ namespace MmorpgClient.Game.Battle
                 ulong battleId = _battleId;
                 var delivery = _delivery;
                 bool lobbySubscribed = _lobbySubscribed;
-                OnError?.Invoke("观战首帧超时,已退出观战");
+                OnError?.Invoke(UiText.Get(UiTextIds.GAME_BATTLE_0202));
                 ClearWatchContext();
                 SetPhase(SpectatePhase.None);
                 if (delivery == Match.eSpectateDelivery.SpectateDeliveryLobby)
@@ -220,7 +221,7 @@ namespace MmorpgClient.Game.Battle
         {
             if (Phase != SpectatePhase.None)
             {
-                OnError?.Invoke("当前状态不能发起观战(需先退出当前观战)");
+                OnError?.Invoke(UiText.Get(UiTextIds.GAME_BATTLE_0203));
                 return;
             }
 
@@ -259,7 +260,7 @@ namespace MmorpgClient.Game.Battle
                     if (Phase != SpectatePhase.Requesting) return;
                     if (HasTip(resp.ErrorMessage))
                     {
-                        OnError?.Invoke(DescribeTip("观战请求失败", resp.ErrorMessage));
+                        OnError?.Invoke(DescribeTip(UiText.Get(UiTextIds.GAME_BATTLE_0204), resp.ErrorMessage));
                         ClearWatchContext();
                         SetPhase(SpectatePhase.None);
                         return;
@@ -272,7 +273,7 @@ namespace MmorpgClient.Game.Battle
                     {
                         if (_battleId == 0 || resp.SpectateTicket == null || resp.SpectateTicket.IsEmpty)
                         {
-                            OnError?.Invoke("观战请求失败:观战凭证无效");
+                            OnError?.Invoke(UiText.Get(UiTextIds.GAME_BATTLE_0205));
                             ClearWatchContext();
                             SetPhase(SpectatePhase.None);
                             return;
@@ -284,7 +285,7 @@ namespace MmorpgClient.Game.Battle
                 {
                     if (_watchRequestId != req.RequestId) return;
                     if (Phase != SpectatePhase.Requesting) return;
-                    OnError?.Invoke($"观战请求失败:{err}");
+                    OnError?.Invoke(UiText.Format(UiTextIds.GAME_BATTLE_0206,err));
                     ClearWatchContext();
                     SetPhase(SpectatePhase.None);
                 });
@@ -299,7 +300,7 @@ namespace MmorpgClient.Game.Battle
         {
             if (Phase != SpectatePhase.Requesting && Phase != SpectatePhase.Watching)
             {
-                OnError?.Invoke("当前不在观战中");
+                OnError?.Invoke(UiText.Get(UiTextIds.GAME_BATTLE_0207));
                 return;
             }
 
@@ -339,7 +340,7 @@ namespace MmorpgClient.Game.Battle
             };
             _net.Call(MessageIds.ListWatchableBattles, req, Match.ListWatchableBattlesResponse.Parser,
                 resp => OnListUpdated?.Invoke(resp),
-                err => OnError?.Invoke($"拉取观战列表失败:{err}"));
+                err => OnError?.Invoke(UiText.Format(UiTextIds.GAME_BATTLE_0208,err)));
         }
 
         /// <summary>UI 收尾(结束面板收起)后调用(契约):Ended → None。迟到 Ack 丢弃。</summary>
@@ -471,13 +472,13 @@ namespace MmorpgClient.Game.Battle
             switch (kind)
             {
                 case BattleLinkCloseKind.BattleGone:
-                    text = "该战斗已结束,已退出观战";
+                    text = UiText.Get(UiTextIds.GAME_BATTLE_0209);
                     break;
                 case BattleLinkCloseKind.Unreachable:
-                    text = "无法连接战斗服务器,已退出观战";
+                    text = UiText.Get(UiTextIds.GAME_BATTLE_0210);
                     break;
                 case BattleLinkCloseKind.Superseded:
-                    text = "已切换到其他战斗,观战结束";
+                    text = UiText.Get(UiTextIds.GAME_BATTLE_0211);
                     break;
                 default:
                     return;
@@ -515,7 +516,7 @@ namespace MmorpgClient.Game.Battle
                     }
                     if (HasTip(resp.ErrorMessage))
                     {
-                        OnError?.Invoke(DescribeTip("观战订阅失败", resp.ErrorMessage));
+                        OnError?.Invoke(DescribeTip(UiText.Get(UiTextIds.GAME_BATTLE_0212), resp.ErrorMessage));
                         ClearWatchContext();
                         State = null;
                         ObserverCount = 0;
@@ -528,7 +529,7 @@ namespace MmorpgClient.Game.Battle
                 {
                     if (_watchRequestId != requestId) return;
                     if (Phase != SpectatePhase.Requesting && Phase != SpectatePhase.Watching) return;
-                    OnError?.Invoke($"观战订阅失败:{err}");
+                    OnError?.Invoke(UiText.Format(UiTextIds.GAME_BATTLE_0213,err));
                     ClearWatchContext();
                     State = null;
                     ObserverCount = 0;
@@ -543,9 +544,9 @@ namespace MmorpgClient.Game.Battle
                 resp =>
                 {
                     if (HasTip(resp.ErrorMessage))
-                        OnError?.Invoke(DescribeTip("退订观战失败", resp.ErrorMessage));
+                        OnError?.Invoke(DescribeTip(UiText.Get(UiTextIds.GAME_BATTLE_0214), resp.ErrorMessage));
                 },
-                err => OnError?.Invoke($"退订观战失败:{err}"));
+                err => OnError?.Invoke(UiText.Format(UiTextIds.GAME_BATTLE_0215,err)));
         }
 
         /// <summary>
@@ -567,9 +568,9 @@ namespace MmorpgClient.Game.Battle
                 resp =>
                 {
                     if (HasTip(resp.ErrorMessage))
-                        OnError?.Invoke(DescribeTip("退出观战失败", resp.ErrorMessage));
+                        OnError?.Invoke(DescribeTip(UiText.Get(UiTextIds.GAME_BATTLE_0216), resp.ErrorMessage));
                 },
-                err => OnError?.Invoke($"退出观战失败:{err}"));
+                err => OnError?.Invoke(UiText.Format(UiTextIds.GAME_BATTLE_0217,err)));
         }
 
         private void ClearWatchContext()
@@ -597,9 +598,9 @@ namespace MmorpgClient.Game.Battle
             switch ((match_error)tip.Id)
             {
                 case match_error.KMatchSpectateFull:
-                    return $"{what}:观战人数已满(tip={tip.Id})";
+                    return UiText.Format(UiTextIds.GAME_BATTLE_0218,what,tip.Id);
                 case match_error.KMatchSpectateTicketInvalid:
-                    return $"{what}:观战凭证无效(tip={tip.Id})";
+                    return UiText.Format(UiTextIds.GAME_BATTLE_0219,what,tip.Id);
                 default:
                     return $"{what}(tip={tip.Id})";
             }
@@ -608,27 +609,27 @@ namespace MmorpgClient.Game.Battle
         /// <summary>观战结束原因文案(契约 §6.1:处理 SOURCE_LOST,未知枚举值按 ABORTED 处理)。</summary>
         public static string DescribeEndReason(SpectateEndS2C end)
         {
-            if (end == null) return "观战结束";
+            if (end == null) return UiText.Get(UiTextIds.GAME_BATTLE_0220);
             switch (end.Reason)
             {
                 case eSpectateEndReason.SpectateEndRemoved:
-                    return "观战结束:你已进入排队/战斗,被移出观战";
+                    return UiText.Get(UiTextIds.GAME_BATTLE_0221);
                 case eSpectateEndReason.SpectateEndSourceLost:
-                    return "观战结束:战斗服务器连接中断";
+                    return UiText.Get(UiTextIds.GAME_BATTLE_0222);
                 case eSpectateEndReason.SpectateEndNone:
                 case eSpectateEndReason.SpectateEndBattleFinished:
                     // 观战屏固定 team 0 在下排(OpenSpectate 契约),按此翻译胜负方
                     switch (end.Outcome)
                     {
-                        case eBattleOutcome.BattleOutcomeSideAWin: return "观战结束:下方队伍获胜";
-                        case eBattleOutcome.BattleOutcomeSideBWin: return "观战结束:上方队伍获胜";
-                        case eBattleOutcome.BattleOutcomeDraw: return "观战结束:平局";
-                        default: return "观战结束";
+                        case eBattleOutcome.BattleOutcomeSideAWin: return UiText.Get(UiTextIds.GAME_BATTLE_0223);
+                        case eBattleOutcome.BattleOutcomeSideBWin: return UiText.Get(UiTextIds.GAME_BATTLE_0224);
+                        case eBattleOutcome.BattleOutcomeDraw: return UiText.Get(UiTextIds.GAME_BATTLE_0225);
+                        default: return UiText.Get(UiTextIds.GAME_BATTLE_0220);
                     }
                 case eSpectateEndReason.SpectateEndBattleAborted:
                 default:
                     // 契约 §6.1:未知枚举值按作废处理
-                    return "观战结束:战斗已作废";
+                    return UiText.Get(UiTextIds.GAME_BATTLE_0226);
             }
         }
     }

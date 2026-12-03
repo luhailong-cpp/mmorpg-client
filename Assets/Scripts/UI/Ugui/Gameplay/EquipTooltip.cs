@@ -2,6 +2,7 @@ using System;
 using MmorpgClient.Game.PlayerFeatures;
 using UnityEngine;
 using static MmorpgClient.UI.Ugui.Gameplay.GameplayUiArt;
+using MmorpgClient.Localization;
 
 namespace MmorpgClient.UI.Ugui.Gameplay
 {
@@ -18,11 +19,11 @@ namespace MmorpgClient.UI.Ugui.Gameplay
         public static EquipDetailCardData BuildData(BagItemInfo item, bool worn, bool actionEnabled, uint characterLevel)
         {
             var data = new EquipDetailCardData {
-                Name = EquipDisplay.NameWithEnhance(ItemName(item), item.EnhanceLevel), IconKey = item.IconKey, State = worn ? "已装备" : "未装备",
+                Name = EquipDisplay.NameWithEnhance(ItemName(item), item.EnhanceLevel), IconKey = item.IconKey, State = worn ? UiText.Get(UiTextIds.UI_GAMEPLAY_0850) : UiText.Get(UiTextIds.UI_GAMEPLAY_0851),
                 LevelRequirement = EquipBagModel.LevelRequirement(item),
                 ClassRequirement = EquipBagModel.ClassRequirement(item),
                 LevelUnmet = EquipBagModel.LevelUnmet(item, characterLevel), Description = item.Description,
-                ActionLabel = worn ? "卸下" : "装备", ActionEnabled = actionEnabled,
+                ActionLabel = worn ? UiText.Get(UiTextIds.UI_GAMEPLAY_0714) : UiText.Get(UiTextIds.UI_ATTRIBUTE_0064), ActionEnabled = actionEnabled,
                 ItemLevelText = item.EquipLevel == 0 ? "" : item.EquipLevel.ToString(),
             };
             foreach (var line in EquipDisplay.LinesOf(item))

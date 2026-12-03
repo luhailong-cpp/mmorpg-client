@@ -2,13 +2,14 @@ using System;
 using Google.Protobuf;
 using MmorpgClient.Net;
 using MmorpgClient.Net.Generated;
+using MmorpgClient.Localization;
 
 namespace MmorpgClient.Game.PlayerFeatures
 {
     /// <summary>材料自选领取：分配来自玩家，额度来自服务端，提交前持久保存完整原意图。</summary>
     public sealed partial class PlayerFeaturesClient
     {
-        public const string MaterialRewardPendingText = "材料领取结果尚未确认，请先恢复原请求";
+        public static string MaterialRewardPendingText => UiText.Get(UiTextIds.GAME_PLAYERFEATURES_0152);
         private const int MaterialAutomaticRecoveryLimit = 3;
         private const long MaterialMinSendIntervalMs = 1000;
         private EquipmentMaterialRewardSnapshot _materialReward;
@@ -45,7 +46,7 @@ namespace MmorpgClient.Game.PlayerFeatures
                     ++_materialReadRequest;
                     MaterialRewardLoading = false;
                     if (HasTip(response.ErrorMessage) || response.Snapshot == null)
-                    { MaterialFailure(HasTip(response.ErrorMessage) ? DescribeTip("读取材料额度失败", response.ErrorMessage) : "材料额度未同步，请刷新"); return; }
+                    { MaterialFailure(HasTip(response.ErrorMessage) ? DescribeTip(UiText.Get(UiTextIds.GAME_PLAYERFEATURES_0153), response.ErrorMessage) : UiText.Get(UiTextIds.GAME_PLAYERFEATURES_0154)); return; }
                     _materialReward = response.Snapshot.Clone();
                     OnChanged?.Invoke();
                 },
@@ -54,7 +55,7 @@ namespace MmorpgClient.Game.PlayerFeatures
                     if (!IsCurrent(epoch, playerId) || generation != _materialReadRequest) return;
                     ++_materialReadRequest;
                     MaterialRewardLoading = false;
-                    MaterialFailure("材料额度暂未同步，请刷新");
+                    MaterialFailure(UiText.Get(UiTextIds.GAME_PLAYERFEATURES_0155));
                 });
         }
 
@@ -67,7 +68,7 @@ namespace MmorpgClient.Game.PlayerFeatures
             RestoreActivityReward(playerId);
             if (!IsCurrent(epoch, playerId)) return;
             if (HasPendingEquipmentCraft || HasPendingActivityReward || MaterialOtherWriteBusy)
-            { MaterialFailure("其他资产操作尚未确认，请先完成原操作"); return; }
+            { MaterialFailure(UiText.Get(UiTextIds.GAME_PLAYERFEATURES_0156)); return; }
             var snapshot = _materialReward;
             ulong total = (ulong)craftingMaterialCount + enhancementStoneCount;
             if (MaterialRewardLoading || snapshot == null || !snapshot.Available || !snapshot.CanClaim
@@ -76,9 +77,9 @@ namespace MmorpgClient.Game.PlayerFeatures
                 || snapshot.CraftingMaterial == null || snapshot.EnhancementStone == null
                 || snapshot.CraftingMaterial.ConfigId == 0 || snapshot.EnhancementStone.ConfigId == 0
                 || snapshot.CraftingMaterial.ConfigId == snapshot.EnhancementStone.ConfigId)
-            { MaterialFailure("请按当前可领取份数分配两种材料，并刷新确认额度"); return; }
-            if (!CanSendMaterialReward()) { MaterialFailure("材料领取操作太快，请稍候重试"); return; }
-            if (MaterialRewardRecovery == null) { MaterialFailure("材料领取恢复存储未就绪，暂不能提交"); return; }
+            { MaterialFailure(UiText.Get(UiTextIds.GAME_PLAYERFEATURES_0157)); return; }
+            if (!CanSendMaterialReward()) { MaterialFailure(UiText.Get(UiTextIds.GAME_PLAYERFEATURES_0158)); return; }
+            if (MaterialRewardRecovery == null) { MaterialFailure(UiText.Get(UiTextIds.GAME_PLAYERFEATURES_0159)); return; }
             if (!ClientRequestKeys.TryCreate(out ulong key)) { MaterialFailure(ClientRequestKeys.UnavailableText); return; }
             var request = new ClaimEquipmentMaterialRewardRequest
             {
@@ -91,7 +92,7 @@ namespace MmorpgClient.Game.PlayerFeatures
             {
                 _materialRecoveryPlayer = 0;
                 RestoreMaterialReward(playerId);
-                MaterialFailure("无法保存材料领取记录，本次尚未提交；请保留并恢复原记录");
+                MaterialFailure(UiText.Get(UiTextIds.GAME_PLAYERFEATURES_0160));
                 return;
             }
             _pendingMaterialReward = request;
@@ -142,7 +143,7 @@ namespace MmorpgClient.Game.PlayerFeatures
             catch (Exception)
             {
                 _materialRecoveryBlocked = true;
-                MaterialRewardError = "材料领取记录损坏或无法读取，请保留记录并联系支持";
+                MaterialRewardError = UiText.Get(UiTextIds.GAME_PLAYERFEATURES_0161);
             }
         }
 
@@ -167,7 +168,7 @@ namespace MmorpgClient.Game.PlayerFeatures
                     ++_materialWriteRequest;
                     BusyMaterialReward = false;
                     if (response.ClientRequestId != request.ClientRequestId)
-                    { DeferMaterialRecovery("材料领取回执身份不符，原请求已保留"); return; }
+                    { DeferMaterialRecovery(UiText.Get(UiTextIds.GAME_PLAYERFEATURES_0162)); return; }
                     ++_materialReadRequest;
                     MaterialRewardLoading = false;
                     bool applied = response.Outcome == ClaimEquipmentMaterialRewardResponse.Types.Outcome.Applied
@@ -178,7 +179,7 @@ namespace MmorpgClient.Game.PlayerFeatures
                     {
                         if (!ClearMaterialRecord(playerId, record)) return;
                         _materialReward = response.Snapshot?.Clone();
-                        MaterialFailure(HasTip(response.ErrorMessage) ? DescribeTip("材料领取被拒绝", response.ErrorMessage) : "材料领取被拒绝，请刷新后重新分配");
+                        MaterialFailure(HasTip(response.ErrorMessage) ? DescribeTip(UiText.Get(UiTextIds.GAME_PLAYERFEATURES_0163), response.ErrorMessage) : UiText.Get(UiTextIds.GAME_PLAYERFEATURES_0164));
                         SendDeferredReads(epoch, playerId);
                         return;
                     }
@@ -204,25 +205,25 @@ namespace MmorpgClient.Game.PlayerFeatures
                         && response.ErrorMessage?.Id == (uint)common_error.KServiceUnavailable
                         && response.Snapshot?.Available == true)
                     {
-                        DeferMaterialRecovery("正在核验账号可交易额度，请稍后刷新再领");
+                        DeferMaterialRecovery(UiText.Get(UiTextIds.GAME_PLAYERFEATURES_0165));
                         return;
                     }
-                    DeferMaterialRecovery(applied ? "材料已受理，正在确认持久化；原请求已保留"
-                        : "材料领取结果尚未确认；请恢复原请求");
+                    DeferMaterialRecovery(applied ? UiText.Get(UiTextIds.GAME_PLAYERFEATURES_0166)
+                        : UiText.Get(UiTextIds.GAME_PLAYERFEATURES_0167));
                 },
                 error =>
                 {
                     if (!IsCurrent(epoch, playerId) || generation != _materialWriteRequest) return;
                     ++_materialWriteRequest;
                     BusyMaterialReward = false;
-                    DeferMaterialRecovery("网络异常，材料领取结果尚未确认；原请求已保留");
+                    DeferMaterialRecovery(UiText.Get(UiTextIds.GAME_PLAYERFEATURES_0168));
                 });
         }
 
         private bool ClearMaterialRecord(ulong playerId, string record)
         {
             try { MaterialRewardRecovery.Clear(playerId, record); }
-            catch (Exception) { DeferMaterialRecovery("材料领取回执已收到，本机原记录尚未清理，请恢复原请求"); return false; }
+            catch (Exception) { DeferMaterialRecovery(UiText.Get(UiTextIds.GAME_PLAYERFEATURES_0169)); return false; }
             _pendingMaterialReward = null;
             _pendingMaterialRecord = null;
             _materialRecoveryAtMs = 0;

@@ -4,6 +4,7 @@ using MmorpgClient.Game.Battle;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+using MmorpgClient.Localization;
 
 namespace MmorpgClient.UI.Ugui.Battle
 {
@@ -25,7 +26,7 @@ namespace MmorpgClient.UI.Ugui.Battle
         public const string SendBtnBgResourcePath = "UI/Ugui/BattleSpectateChatV1/spectate_chat_send_btn_bg";
         private const int VisibleLineLimit = 40;
         private const float ViewportHeight = 248f;
-        private static readonly string[] QuickPhrases = { "好预判！", "保一手宝宝", "极限翻盘！", "稳住别浪" };
+        private static readonly string[] QuickPhrases = { UiText.Get(UiTextIds.UI_BATTLE_0399), UiText.Get(UiTextIds.UI_BATTLE_0400), UiText.Get(UiTextIds.UI_BATTLE_0401), UiText.Get(UiTextIds.UI_BATTLE_0402) };
         private static readonly Color ParchmentInputBg = new Color(0.90f, 0.85f, 0.75f, 0.90f);
         private static readonly Color ParchmentChipBg = new Color(0.86f, 0.81f, 0.71f, 0.92f);
         private static readonly Color ParchmentSeparatorColor = new Color(0.75f, 0.65f, 0.50f, 0.55f);
@@ -72,7 +73,7 @@ namespace MmorpgClient.UI.Ugui.Battle
             _toggleButton = BattleUiWidgets.CreateTextButton("BattleSpectateChatBtn", parent,
                 BattleScreen.SpectateChatButtonRect.x, BattleScreen.SpectateChatButtonRect.y,
                 BattleScreen.SpectateChatButtonRect.width, BattleScreen.SpectateChatButtonRect.height,
-                "观战交流", 20f, BattleUiStyle.ButtonPlate, QdaoUguiTheme.Cream);
+                UiText.Get(UiTextIds.UI_BATTLE_0403), 20f, BattleUiStyle.ButtonPlate, QdaoUguiTheme.Cream);
             ApplyToggleVisual(open: true);
             _toggleButton.Button.onClick.AddListener(OnToggleButtonClicked);
             _toggleButton.SetVisible(false);
@@ -92,9 +93,9 @@ namespace MmorpgClient.UI.Ugui.Battle
             _panel = bg.rectTransform;
 
             _titleText = QdaoUguiFactory.CreateText("Title", _panel, 24f, 8f, 456f, 38f,
-                "观战交流（全房公开）", 21f, hasCustomDrawer ? QdaoUguiTheme.Cream : BattleUiStyle.WarnText);
+                UiText.Get(UiTextIds.UI_BATTLE_0404), 21f, hasCustomDrawer ? QdaoUguiTheme.Cream : BattleUiStyle.WarnText);
             _muteButton = BattleUiWidgets.CreateTextButton("MuteBattle", _panel, PanelRect.width - 152f, 9f, 88f, 36f,
-                "静音本局", 16f, hasCustomDrawer ? new Color(0f, 0f, 0f, 0.18f) : BattleUiStyle.ButtonPlate, QdaoUguiTheme.Cream);
+                UiText.Get(UiTextIds.UI_BATTLE_0405), 16f, hasCustomDrawer ? new Color(0f, 0f, 0f, 0.18f) : BattleUiStyle.ButtonPlate, QdaoUguiTheme.Cream);
             _muteButton.Button.onClick.AddListener(OnMuteClicked);
             var close = BattleUiWidgets.CreateTextButton("Close", _panel, PanelRect.width - 58f, 7f, 44f, 40f,
                 "×", 24f, hasCustomDrawer ? new Color(0f, 0f, 0f, 0f) : BattleUiStyle.ButtonPlate, QdaoUguiTheme.Cream);
@@ -156,7 +157,7 @@ namespace MmorpgClient.UI.Ugui.Battle
                 22f, 392f, PanelRect.width - 178f, 56f,
                 hasCustomDrawer ? ParchmentInputBg : BattleUiStyle.PanelBgLight);
             _input = QdaoUguiFactory.CreateInputField("ChatInput", inputPlate.transform,
-                0f, 0f, PanelRect.width - 178f, 56f, "发句话和大家聊聊（≤60字）…", 19);
+                0f, 0f, PanelRect.width - 178f, 56f, UiText.Get(UiTextIds.UI_BATTLE_0406), 19);
             _input.characterLimit = 60;
             if (hasCustomDrawer)
             {
@@ -167,7 +168,7 @@ namespace MmorpgClient.UI.Ugui.Battle
 
             _sendButton = BattleUiWidgets.CreateTextButton("Send", _panel,
                 PanelRect.width - 146f, 392f, 124f, 56f,
-                "发送", 21f, _hasCustomSendSprite ? Color.white : BattleUiStyle.ButtonPlateAccent, QdaoUguiTheme.Cream);
+                UiText.Get(UiTextIds.UI_BATTLE_0407), 21f, _hasCustomSendSprite ? Color.white : BattleUiStyle.ButtonPlateAccent, QdaoUguiTheme.Cream);
             if (_hasCustomSendSprite)
             {
                 _sendButton.Plate.sprite = sendSprite;
@@ -220,7 +221,7 @@ namespace MmorpgClient.UI.Ugui.Battle
                 if (_isSpectating)
                 {
                     ApplyToggleVisual(open: false);
-                    _toggleButton.SetText("静默观战·禁交流");
+                    _toggleButton.SetText(UiText.Get(UiTextIds.UI_BATTLE_0408));
                 }
                 return;
             }
@@ -310,7 +311,7 @@ namespace MmorpgClient.UI.Ugui.Battle
             if (_isReplay || _battleId == 0UL) return;
             if (!_chatEnabled)
             {
-                _showToast?.Invoke("本场战斗已关闭观战交流，仍可正常观战");
+                _showToast?.Invoke(UiText.Get(UiTextIds.UI_BATTLE_0409));
                 return;
             }
             SetDrawerVisible(!IsDrawerVisible);
@@ -365,7 +366,7 @@ namespace MmorpgClient.UI.Ugui.Battle
             {
                 if (_boundClient != null) _lastReadSeq = _boundClient.LatestSeq;
                 SetDrawerVisible(false);
-                _showToast?.Invoke("已在本局本地静音观战交流（不影响其他玩家，可随时重新打开）");
+                _showToast?.Invoke(UiText.Get(UiTextIds.UI_BATTLE_0410));
             }
             else
             {
@@ -392,7 +393,7 @@ namespace MmorpgClient.UI.Ugui.Battle
                 if (_isSpectating)
                 {
                     ApplyToggleVisual(open: false);
-                    _toggleButton.SetText("静默观战·禁交流");
+                    _toggleButton.SetText(UiText.Get(UiTextIds.UI_BATTLE_0408));
                 }
                 return;
             }
@@ -411,15 +412,15 @@ namespace MmorpgClient.UI.Ugui.Battle
                 unread = _boundClient.LatestSeq - _lastReadSeq;
             }
             _toggleButton.SetText(_localMuted
-                ? "观战交流·静"
-                : (unread > 0UL ? $"观战交流 ({Math.Min(unread, 99UL)})" : "观战交流"));
-            _muteButton?.SetText(_localMuted ? "取消静音" : "静音本局");
+                ? UiText.Get(UiTextIds.UI_BATTLE_0411)
+                : (unread > 0UL ? UiText.Format(UiTextIds.UI_BATTLE_0412,Math.Min(unread, 99UL)) : UiText.Get(UiTextIds.UI_BATTLE_0403)));
+            _muteButton?.SetText(_localMuted ? UiText.Get(UiTextIds.UI_BATTLE_0413) : UiText.Get(UiTextIds.UI_BATTLE_0405));
 
             if (_titleText != null)
             {
                 _titleText.text = _boundClient != null && _boundClient.BattleEnded
-                    ? "观战交流（本局已结束）"
-                    : "观战交流（全房公开 · 不含队内私密）";
+                    ? UiText.Get(UiTextIds.UI_BATTLE_0414)
+                    : UiText.Get(UiTextIds.UI_BATTLE_0415);
             }
 
             RefreshMessagesText();
@@ -432,7 +433,7 @@ namespace MmorpgClient.UI.Ugui.Battle
             var msgs = _boundClient?.Messages;
             if (msgs == null || msgs.Count == 0)
             {
-                _messagesText.text = "本局已开放局外人观战交流（全房公开，队内战术频道完全隔离），点下方短语或输入内容聊聊吧。";
+                _messagesText.text = UiText.Get(UiTextIds.UI_BATTLE_0416);
                 if (_scrollContent != null) _scrollContent.sizeDelta = new Vector2(_scrollContent.sizeDelta.x, ViewportHeight);
                 return;
             }
@@ -480,17 +481,17 @@ namespace MmorpgClient.UI.Ugui.Battle
             if (_statusText != null)
             {
                 if (ended)
-                    _statusText.text = "本场战斗已结束，观战交流已关闭";
+                    _statusText.text = UiText.Get(UiTextIds.UI_BATTLE_0417);
                 else if (!string.IsNullOrEmpty(_boundClient.LastError))
                     _statusText.text = _boundClient.LastError;
                 else if (_boundClient.Sending)
-                    _statusText.text = "发送中…";
+                    _statusText.text = UiText.Get(UiTextIds.UI_BATTLE_0418);
                 else if (cd > 0.05)
-                    _statusText.text = $"发言冷却 {Mathf.CeilToInt((float)cd)} 秒";
+                    _statusText.text = UiText.Format(UiTextIds.UI_BATTLE_0419,Mathf.CeilToInt((float)cd));
                 else if (_localMuted)
-                    _statusText.text = "本局已本地静音 · 点右上角「取消静音」恢复自动刷新";
+                    _statusText.text = UiText.Get(UiTextIds.UI_BATTLE_0420);
                 else
-                    _statusText.text = "全房公开交流 · 双方与观众同步可见";
+                    _statusText.text = UiText.Get(UiTextIds.UI_BATTLE_0421);
             }
         }
     }

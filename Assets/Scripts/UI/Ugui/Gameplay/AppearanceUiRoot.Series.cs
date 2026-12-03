@@ -7,6 +7,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
+using MmorpgClient.Localization;
 
 namespace MmorpgClient.UI.Ugui.Gameplay
 {
@@ -99,7 +100,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                 AppearanceUiArt.LoadSeries("series_badge_dim") ?? AppearanceUiArt.LoadTeam("badge_leader"),
                 436f, 152f, 244f, 44f, AppearanceUiArt.SeriesDimBg);
             _seriesSummaryLabel = QdaoUguiFactory.CreateText("SeriesSummaryLabel", summaryPlate.transform,
-                36f, 0f, 172f, 44f, "集齐系列 0/0", 20f, AppearanceUiArt.DeepJade, TextAlignmentOptions.Center);
+                36f, 0f, 172f, 44f, UiText.Get(UiTextIds.UI_GAMEPLAY_0195), 20f, AppearanceUiArt.DeepJade, TextAlignmentOptions.Center);
             _seriesSummaryLabel.richText = false;
             _seriesSummaryLabel.textWrappingMode = TextWrappingModes.NoWrap;
             _seriesSummaryLabel.fontStyle = FontStyles.Bold;
@@ -133,7 +134,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             _seriesSealFallbackBg = QdaoUguiFactory.CreateImage("SeriesSealFallbackBg", sealBox, 0f, 0f, 68f, 68f, null);
             _seriesSealFallbackBg.color = AppearanceUiArt.SeriesDimBg;
             _seriesSealFallbackLabel = QdaoUguiFactory.CreateText("SeriesSealFallbackLabel", sealBox,
-                4f, 4f, 60f, 60f, "未", 28f, AppearanceUiArt.MutedInk, TextAlignmentOptions.Center);
+                4f, 4f, 60f, 60f, UiText.Get(UiTextIds.UI_GAMEPLAY_0196), 28f, AppearanceUiArt.MutedInk, TextAlignmentOptions.Center);
             _seriesSealFallbackLabel.richText = false;
             _seriesSealFallbackLabel.fontStyle = FontStyles.Bold;
             _seriesSealIcon = QdaoUguiFactory.CreateImage("SeriesSealIcon", sealBox, 0f, 0f, 68f, 68f, null);
@@ -166,7 +167,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             _seriesBannerDesc.overflowMode = TextOverflowModes.Ellipsis;
 
             _seriesEpilogueBtn = AppearanceUiArt.ActionButton(bannerCard.transform, "AppearanceReadSeriesEpilogue",
-                "集齐解锁合篇", 360f, 24f, 232f, 50f, HandleReadSeriesEpilogueClicked, primary: false, fontSize: 18f);
+                UiText.Get(UiTextIds.UI_GAMEPLAY_0197), 360f, 24f, 232f, 50f, HandleReadSeriesEpilogueClicked, primary: false, fontSize: 18f);
             _seriesEpilogueBtnLabel = _seriesEpilogueBtn.GetComponentInChildren<TMP_Text>(true);
             if (_seriesEpilogueBtnLabel != null)
             {
@@ -179,7 +180,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             }
 
             _seriesBundleBtn = AppearanceUiArt.ActionButton(bannerCard.transform, "AppearanceBuySeriesBundle",
-                "8.5折补齐", 360f, 24f, 232f, 50f, HandleBuySeriesBundleClicked, primary: true, fontSize: 17f);
+                UiText.Get(UiTextIds.UI_GAMEPLAY_0198), 360f, 24f, 232f, 50f, HandleBuySeriesBundleClicked, primary: true, fontSize: 17f);
             _seriesBundleBtnLabel = _seriesBundleBtn.GetComponentInChildren<TMP_Text>(true);
             if (_seriesBundleBtnLabel != null)
             {
@@ -210,7 +211,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             AppearanceUiArt.Frame(box, "SeriesEpilogueFrameBg", 0f, 0f, w, h);
 
             _seriesEpilogueBackBtn = AppearanceUiArt.ActionButton(box, "AppearanceSeriesEpilogueBack",
-                "返回", 64f, 36f, 160f, 56f, HandleCloseSeriesEpilogue, primary: false, fontSize: 25f);
+                UiText.Get(UiTextIds.UI_GAMEPLAY_0140), 64f, 36f, 160f, 56f, HandleCloseSeriesEpilogue, primary: false, fontSize: 25f);
 
             // 顶栏居中点亮印章（84x84，与合篇效果图保持一致）
             var sealHolder = QdaoUguiFactory.CreateRect("SeriesEpilogueSealSlot", box, (w - 84f) * 0.5f, 14f, 84f, 84f);
@@ -218,7 +219,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             _seriesEpilogueSealFallbackBg = epilogueBgRect.gameObject.AddComponent<Image>();
             _seriesEpilogueSealFallbackBg.color = AppearanceUiArt.SeriesLitBg;
             _seriesEpilogueSealFallbackLabel = QdaoUguiFactory.CreateText("SeriesEpilogueSealFallbackLabel", sealHolder,
-                0f, 0f, 84f, 84f, "印", 32f, AppearanceUiArt.WarmCream, TextAlignmentOptions.Center);
+                0f, 0f, 84f, 84f, UiText.Get(UiTextIds.GAME_TRIALJOURNAL_0053), 32f, AppearanceUiArt.WarmCream, TextAlignmentOptions.Center);
             _seriesEpilogueSealFallbackLabel.rectTransform.anchorMin = Vector2.zero;
             _seriesEpilogueSealFallbackLabel.rectTransform.anchorMax = Vector2.one;
             _seriesEpilogueSealFallbackLabel.rectTransform.offsetMin = Vector2.zero;
@@ -298,7 +299,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             _lastEpilogueBodyFontSize = _seriesEpilogueBodyText.fontSize;
 
             _seriesEpilogueFinishBtn = AppearanceUiArt.ActionButton(box, "AppearanceSeriesEpilogueFinish",
-                "读完返回", (w - 300f) * 0.5f, 728f, 300f, 64f, HandleCloseSeriesEpilogue, primary: true, fontSize: 27f);
+                UiText.Get(UiTextIds.UI_GAMEPLAY_0142), (w - 300f) * 0.5f, 728f, 300f, 64f, HandleCloseSeriesEpilogue, primary: true, fontSize: 27f);
 
             _seriesEpilogueControls = new Selectable[]
             {
@@ -348,7 +349,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
 
             int completedCount = AppearanceSeriesModels.CountCompletedSeries(info);
             if (_seriesSummaryLabel != null)
-                _seriesSummaryLabel.text = $"集齐系列 {completedCount}/{info.SeriesProgress.Count}";
+                _seriesSummaryLabel.text = UiText.Format(UiTextIds.UI_GAMEPLAY_0199,completedCount,info.SeriesProgress.Count);
 
             SyncSeriesTabButtons(info);
             RenderSelectedSeriesBanner(info);
@@ -371,7 +372,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                 bool selected = tab.SeriesId == _state.SelectedSeriesId;
                 if (tab.SeriesId == AppearanceSeriesModels.AllSeriesId)
                 {
-                    tab.Label.text = "全部";
+                    tab.Label.text = UiText.Get(UiTextIds.UI_BATTLE_0091);
                     AppearanceUiArt.ApplySeriesTab(tab.Background, tab.Label, selected, completed: false, SeriesTabHeight);
                 }
                 else
@@ -379,7 +380,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                     var series = AppearanceSeriesModels.FindSeries(info, tab.SeriesId);
                     bool completed = series != null && series.Completed && series.TotalCount > 0;
                     string label = series != null
-                        ? (completed ? $"{series.Name} {series.OwnedCount}/{series.TotalCount} 印"
+                        ? (completed ? UiText.Format(UiTextIds.UI_GAMEPLAY_0200,series.Name,series.OwnedCount,series.TotalCount)
                             : $"{series.Name} {series.OwnedCount}/{series.TotalCount}")
                         : "";
                     tab.Label.text = label;
@@ -396,7 +397,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             float[] widths = AppearanceSeriesModels.ComputeSeriesTabWidths(
                 info.SeriesProgress, AppearanceSeriesModels.DefaultTabViewportWidth, gap);
 
-            AddSeriesTab(AppearanceSeriesModels.AllSeriesId, "全部", widths[0], ref x, gap);
+            AddSeriesTab(AppearanceSeriesModels.AllSeriesId, UiText.Get(UiTextIds.UI_BATTLE_0091), widths[0], ref x, gap);
             for (int i = 0; i < info.SeriesProgress.Count; i++)
             {
                 var s = info.SeriesProgress[i];
@@ -462,15 +463,15 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             bool completed = series.Completed && series.TotalCount > 0;
             ApplySealVisual(_seriesSealIcon, _seriesSealFallbackBg, _seriesSealFallbackLabel, series.SeriesKey, completed);
 
-            _seriesBannerTitle.text = $"{series.Name} · 已收集 {series.OwnedCount}/{series.TotalCount}";
+            _seriesBannerTitle.text = UiText.Format(UiTextIds.UI_GAMEPLAY_0201,series.Name,series.OwnedCount,series.TotalCount);
             AppearanceUiArt.ApplySeriesBadge(_seriesBannerBadgeBg, _seriesBannerBadgeLabel,
                 series.CompletionBadgeName, completed, SeriesBadgeHeight);
 
             string desc = LookupSeriesDescription(series.SeriesId);
             if (string.IsNullOrWhiteSpace(desc))
                 desc = completed
-                    ? "已点亮本系列纯外观印章，可随时重读合篇故事"
-                    : "集齐本系列可点亮印章并解锁合篇故事（纯外观收藏）";
+                    ? UiText.Get(UiTextIds.UI_GAMEPLAY_0202)
+                    : UiText.Get(UiTextIds.UI_GAMEPLAY_0203);
             _seriesBannerDesc.text = desc;
 
             bool epilogueUnlocked = AppearanceSeriesModels.TryGetUnlockedEpilogue(
@@ -492,8 +493,8 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                     bool confirming = _pendingBundleConfirmSeriesId == series.SeriesId;
                     if (_seriesBundleBtnLabel != null)
                     {
-                        _seriesBundleBtnLabel.text = _client.ActionPending ? "补齐中…"
-                            : confirming ? $"再点确认 · {series.BundleDiscountDiamond}灵石"
+                        _seriesBundleBtnLabel.text = _client.ActionPending ? UiText.Get(UiTextIds.UI_GAMEPLAY_0204)
+                            : confirming ? UiText.Format(UiTextIds.UI_GAMEPLAY_0205,series.BundleDiscountDiamond)
                             : AppearanceSeriesModels.FormatSeriesBundleLabel(series);
                         _seriesBundleBtnLabel.color = AppearanceUiArt.WarmCream;
                         _seriesBundleBtnLabel.fontStyle = FontStyles.Bold;
@@ -520,10 +521,10 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                     epilogueUnlocked ? AppearanceUiArt.DeepJade : AppearanceUiArt.SeriesDimBg);
             }
             string titleHint = !string.IsNullOrWhiteSpace(series.EpilogueTitle)
-                ? $"《{series.EpilogueTitle}》" : "合篇";
+                ? $"《{series.EpilogueTitle}》" : UiText.Get(UiTextIds.UI_GAMEPLAY_0206);
             _seriesEpilogueBtnLabel.text = epilogueUnlocked
-                ? $"读合篇 · {epilogue.EpilogueTitle}"
-                : $"集齐解锁{titleHint}";
+                ? UiText.Format(UiTextIds.UI_GAMEPLAY_0207,epilogue.EpilogueTitle)
+                : UiText.Format(UiTextIds.UI_GAMEPLAY_0208,titleHint);
             _seriesEpilogueBtnLabel.color = epilogueUnlocked ? AppearanceUiArt.WarmCream : AppearanceUiArt.MutedInk;
             _seriesEpilogueBtnLabel.fontStyle = epilogueUnlocked ? FontStyles.Bold : FontStyles.Normal;
         }
@@ -539,12 +540,12 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                     epilogue.SeriesKey, completed: true);
                 _seriesEpilogueTitleText.text = $"《{epilogue.EpilogueTitle}》";
                 string badgePart = string.IsNullOrWhiteSpace(epilogue.BadgeName)
-                    ? "" : $" · 集齐印章「{epilogue.BadgeName}」";
-                _seriesEpilogueMetaText.text = $"{epilogue.SeriesName}{badgePart} · 纯外观叙事收藏";
+                    ? "" : UiText.Format(UiTextIds.UI_GAMEPLAY_0209,epilogue.BadgeName);
+                _seriesEpilogueMetaText.text = UiText.Format(UiTextIds.UI_GAMEPLAY_0210,epilogue.SeriesName,badgePart);
                 string desc = LookupSeriesDescription(epilogue.SeriesId);
                 _seriesEpilogueDescLabel.text = string.IsNullOrWhiteSpace(desc)
-                    ? $"【{epilogue.SeriesName}】已集齐本系列全部角色。"
-                    : $"【系列简介】{desc}";
+                    ? UiText.Format(UiTextIds.UI_GAMEPLAY_0211,epilogue.SeriesName)
+                    : UiText.Format(UiTextIds.UI_GAMEPLAY_0212,desc);
                 _seriesEpilogueBodyText.text = epilogue.EpilogueBody;
                 RefreshSeriesEpilogueScrollLayout();
             }
@@ -823,7 +824,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             if (fallbackLabel != null)
             {
                 fallbackLabel.gameObject.SetActive(showFallback);
-                fallbackLabel.text = completed ? "印" : "未";
+                fallbackLabel.text = completed ? UiText.Get(UiTextIds.GAME_TRIALJOURNAL_0053) : UiText.Get(UiTextIds.UI_GAMEPLAY_0196);
                 fallbackLabel.color = completed ? AppearanceUiArt.WarmCream : AppearanceUiArt.MutedInk;
             }
         }

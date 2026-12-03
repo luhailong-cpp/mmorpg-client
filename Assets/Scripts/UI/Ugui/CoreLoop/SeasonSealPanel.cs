@@ -5,6 +5,7 @@ using MmorpgClient.UI.Ugui.Skills;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+using MmorpgClient.Localization;
 
 namespace MmorpgClient.UI.Ugui.CoreLoop
 {
@@ -86,22 +87,22 @@ namespace MmorpgClient.UI.Ugui.CoreLoop
             CoreLoopUiArt.Clear(transform);
             string frameTitle = _activeTab switch
             {
-                1 => "五行阵法 · 人宠相生",
-                3 => "十季荣誉墙 · 往季追忆",
+                1 => UiText.Get(UiTextIds.UI_CORELOOP_0215),
+                3 => UiText.Get(UiTextIds.UI_CORELOOP_0216),
                 0 when snapshot != null && snapshot.Available && !string.IsNullOrWhiteSpace(snapshot.SeasonName)
-                    => $"{snapshot.SeasonName} · 赛季印",
-                _ => "赛季印 · 试炼志",
+                    => UiText.Format(UiTextIds.UI_CORELOOP_0217,snapshot.SeasonName),
+                _ => UiText.Get(UiTextIds.UI_CORELOOP_0218),
             };
             CoreLoopUiArt.Frame(transform, frameTitle, _root.CloseCurrent);
 
             CoreLoopUiArt.Button("SeasonTab", transform, 295f, 246f, 150f, 48f,
-                "赛季印", Show, true, _activeTab == 0, 21f, _activeTab == 0 ? "tab_active" : "tab_normal");
+                UiText.Get(UiTextIds.GAME_CORELOOP_0251), Show, true, _activeTab == 0, 21f, _activeTab == 0 ? "tab_active" : "tab_normal");
             CoreLoopUiArt.Button("HonorsTab", transform, 453f, 246f, 150f, 48f,
-                "荣誉墙", ShowHonorsWall, true, _activeTab == 3, 21f, _activeTab == 3 ? "tab_active" : "tab_normal");
+                UiText.Get(UiTextIds.UI_CORELOOP_0219), ShowHonorsWall, true, _activeTab == 3, 21f, _activeTab == 3 ? "tab_active" : "tab_normal");
             CoreLoopUiArt.Button("FormationTab", transform, 611f, 246f, 155f, 48f,
-                "五行阵法", ShowFormations, true, _activeTab == 1, 21f, _activeTab == 1 ? "tab_active" : "tab_normal");
+                UiText.Get(UiTextIds.UI_CORELOOP_0220), ShowFormations, true, _activeTab == 1, 21f, _activeTab == 1 ? "tab_active" : "tab_normal");
             CoreLoopUiArt.Button("JournalTab", transform, 774f, 246f, 146f, 48f,
-                "试炼志", () => _root.OpenTrialJournal(), true, _activeTab == 2, 21f, _activeTab == 2 ? "tab_active" : "tab_normal");
+                UiText.Get(UiTextIds.UI_CORELOOP_0221), () => _root.OpenTrialJournal(), true, _activeTab == 2, 21f, _activeTab == 2 ? "tab_active" : "tab_normal");
 
             if (_activeTab == 1)
             {
@@ -117,10 +118,10 @@ namespace MmorpgClient.UI.Ugui.CoreLoop
             if (snapshot == null)
             {
                 CoreLoopUiArt.Text("Loading", transform, 400f, 420f, 1760f, 120f,
-                    season?.StatePending == true ? "正在同步赛季印数据…" : (season?.Status ?? "正在同步赛季印…"),
+                    season?.StatePending == true ? UiText.Get(UiTextIds.UI_CORELOOP_0222) : (season?.Status ?? UiText.Get(UiTextIds.UI_CORELOOP_0223)),
                     34f, CoreLoopUiArt.Muted, false, true, TextAlignmentOptions.Center);
                 CoreLoopUiArt.Button("Retry", transform, 1070f, 575f, 420f, 68f,
-                    "刷新赛季资料", () => season?.RequestState(true), season?.StatePending != true, true, 26f);
+                    UiText.Get(UiTextIds.UI_CORELOOP_0224), () => season?.RequestState(true), season?.StatePending != true, true, 26f);
                 return;
             }
 
@@ -134,12 +135,12 @@ namespace MmorpgClient.UI.Ugui.CoreLoop
             if (!snapshot.Available)
             {
                 CoreLoopUiArt.Text("Unavailable", transform, 400f, 340f, 1760f, 80f,
-                    string.IsNullOrWhiteSpace(snapshot.UnavailableReason) ? "当前暂无进行中的赛季" : snapshot.UnavailableReason,
+                    string.IsNullOrWhiteSpace(snapshot.UnavailableReason) ? UiText.Get(UiTextIds.UI_CORELOOP_0225) : snapshot.UnavailableReason,
                     34f, CoreLoopUiArt.Muted, false, true, TextAlignmentOptions.Center);
                 if (snapshot.Honors.Count > 0)
                     DrawHonorsStrip(snapshot, 434f);
                 CoreLoopUiArt.Button("Retry", transform, 1070f, snapshot.Honors.Count > 0 ? 730f : 520f, 420f, 68f,
-                    "刷新赛季资料", () => season?.RequestState(true), season?.StatePending != true, true, 26f);
+                    UiText.Get(UiTextIds.UI_CORELOOP_0224), () => season?.RequestState(true), season?.StatePending != true, true, 26f);
                 return;
             }
 
@@ -219,14 +220,14 @@ namespace MmorpgClient.UI.Ugui.CoreLoop
 
             // 右侧：轻属性区（只展示气血与防御，明文注明不含速度与控制）
             CoreLoopUiArt.Card(transform, "LightStatsCard", 872f, y, 1393f, h);
-            string hpLine = $"气血加成  +{SeasonModels.FormatBpsOneDecimal(snapshot.CurrentMaxHealthBps)}（满级 +{SeasonModels.FormatBpsOneDecimal(snapshot.CapMaxHealthBps)}）";
-            string defLine = $"防御加成  +{SeasonModels.FormatBpsOneDecimal(snapshot.CurrentDefenseBps)}（满级 +{SeasonModels.FormatBpsOneDecimal(snapshot.CapDefenseBps)}）";
+            string hpLine = UiText.Format(UiTextIds.UI_CORELOOP_0226,SeasonModels.FormatBpsOneDecimal(snapshot.CurrentMaxHealthBps),SeasonModels.FormatBpsOneDecimal(snapshot.CapMaxHealthBps));
+            string defLine = UiText.Format(UiTextIds.UI_CORELOOP_0227,SeasonModels.FormatBpsOneDecimal(snapshot.CurrentDefenseBps),SeasonModels.FormatBpsOneDecimal(snapshot.CapDefenseBps));
             CoreLoopUiArt.Text("HealthBonus", transform, 902f, y + 12f, 650f, 42f,
                 hpLine, 27f, CoreLoopUiArt.DeepJade, true);
             CoreLoopUiArt.Text("DefenseBonus", transform, 1582f, y + 12f, 655f, 42f,
                 defLine, 27f, CoreLoopUiArt.DeepJade, true);
             CoreLoopUiArt.Text("NoSpeedNote", transform, 902f, y + 56f, 1335f, 28f,
-                "──  不含速度、暴击与控制属性  ──", 20f, CoreLoopUiArt.Muted,
+                UiText.Get(UiTextIds.UI_CORELOOP_0228), 20f, CoreLoopUiArt.Muted,
                 false, false, TextAlignmentOptions.Center);
             CoreLoopUiArt.Text("SourceRuleLine", transform, 902f, y + 88f, 1335f, 30f,
                 BuildRuleAndHonorLine(snapshot), 20f, CoreLoopUiArt.Warning,
@@ -241,8 +242,8 @@ namespace MmorpgClient.UI.Ugui.CoreLoop
                 return baseRule;
             int unlockedTotal = SeasonModels.CountUnlockedHonors(snapshot);
             string honorTag = currentHonor.Unlocked
-                ? $"永久称谓「{currentHonor.HonorTitleName}」已解锁（零数值 · 累计 {unlockedTotal} 枚）"
-                : $"满级赠永久零数值称谓「{currentHonor.HonorTitleName}」";
+                ? UiText.Format(UiTextIds.UI_CORELOOP_0229,currentHonor.HonorTitleName,unlockedTotal)
+                : UiText.Format(UiTextIds.UI_CORELOOP_0230,currentHonor.HonorTitleName);
             return $"{baseRule}  |  {honorTag}";
         }
 
@@ -254,7 +255,7 @@ namespace MmorpgClient.UI.Ugui.CoreLoop
             CoreLoopUiArt.Card(transform, "WeeklyAffixCard", 295f, y, 760f, 56f);
             if (hasAffix)
             {
-                string title = $"第 {affix.WeekIndex} 周 · {affix.Name}";
+                string title = UiText.Format(UiTextIds.UI_CORELOOP_0231,affix.WeekIndex,affix.Name);
                 string desc = !string.IsNullOrWhiteSpace(affix.Description)
                     ? affix.Description
                     : SeasonModels.DescribeWeeklyAffixDetail(affix.AffixId);
@@ -267,7 +268,7 @@ namespace MmorpgClient.UI.Ugui.CoreLoop
             else
             {
                 CoreLoopUiArt.Text("WeeklyAffixEmpty", transform, 312f, y + 14f, 728f, 28f,
-                    "本周全员对称环境：常规平衡对局", 18f, CoreLoopUiArt.Muted);
+                    UiText.Get(UiTextIds.UI_CORELOOP_0232), 18f, CoreLoopUiArt.Muted);
             }
 
             var presets = SeasonModels.BuildRecommendedLoadouts(snapshot);
@@ -281,7 +282,7 @@ namespace MmorpgClient.UI.Ugui.CoreLoop
                 var p = presets[i];
                 float x = startX + i * (cardW + gap);
                 CoreLoopUiArt.Card(transform, "PresetCard_" + p.PresetKey, x, y, cardW, 56f, selected: p.RecommendedThisWeek);
-                string header = p.RecommendedThisWeek ? $"{p.Title} ★本周" : p.Title;
+                string header = p.RecommendedThisWeek ? UiText.Format(UiTextIds.UI_CORELOOP_0233,p.Title) : p.Title;
                 var hLbl = CoreLoopUiArt.Text("PresetTitle_" + p.PresetKey, transform, x + 10f, y + 4f, cardW - 108f, 24f,
                     header, 17f, p.RecommendedThisWeek ? SeasonEconomyUiArt.GoldHighlight : CoreLoopUiArt.DeepJade, true);
                 hLbl.enableAutoSizing = true; hLbl.fontSizeMin = 12f; hLbl.fontSizeMax = 17f;
@@ -293,7 +294,7 @@ namespace MmorpgClient.UI.Ugui.CoreLoop
                 uint sealId = p.SealId;
                 bool canApply = !busy && snapshot.CanSwitchSeal && !p.IsCurrentlyEquipped;
                 CoreLoopUiArt.Button("ApplyPreset_" + p.PresetKey, transform, x + cardW - 94f, y + 10f, 84f, 36f,
-                    p.IsCurrentlyEquipped ? "已配" : "一键配",
+                    p.IsCurrentlyEquipped ? UiText.Get(UiTextIds.UI_CORELOOP_0234) : UiText.Get(UiTextIds.UI_CORELOOP_0235),
                     () => season.EquipSeal(sealId), canApply, p.RecommendedThisWeek && !p.IsCurrentlyEquipped, 15f);
             }
         }
@@ -305,7 +306,7 @@ namespace MmorpgClient.UI.Ugui.CoreLoop
             float panelH = 48f + rows * 108f;
             CoreLoopUiArt.Card(transform, "SeasonHonorsBar", 295f, y, 1970f, panelH);
             CoreLoopUiArt.Text("SeasonHonorsTitle", transform, 320f, y + 10f, 1920f, 30f,
-                $"历季永久纪念印记与称谓（已解锁 {SeasonModels.CountUnlockedHonors(snapshot)}/{snapshot.Honors.Count} · 零战斗属性 · 永不收回）",
+                UiText.Format(UiTextIds.UI_CORELOOP_0236,SeasonModels.CountUnlockedHonors(snapshot),snapshot.Honors.Count),
                 22f, CoreLoopUiArt.DeepJade, true);
             for (int i = 0; i < count; ++i)
             {
@@ -321,8 +322,8 @@ namespace MmorpgClient.UI.Ugui.CoreLoop
                     h.Unlocked ? CoreLoopUiArt.Gold : CoreLoopUiArt.Muted);
                 if (!h.Unlocked) badgeImg.color = new Color(0.72f, 0.72f, 0.72f, 0.52f);
                 string statusText = h.Unlocked
-                    ? $"「{h.HonorTitleName}」已解锁"
-                    : $"进度 {h.ProgressPoints}/{h.MaxPoints}";
+                    ? UiText.Format(UiTextIds.UI_CORELOOP_0237,h.HonorTitleName)
+                    : UiText.Format(UiTextIds.UI_CORELOOP_0238,h.ProgressPoints,h.MaxPoints);
                 var nameLbl = CoreLoopUiArt.Text("HonorName_" + h.SeasonId, transform, x + 74f, iy + 10f, 300f, 28f,
                     $"S{h.SeasonId} · {h.SeasonName}", 19f, CoreLoopUiArt.Ink, true);
                 nameLbl.enableAutoSizing = true; nameLbl.fontSizeMin = 13f; nameLbl.fontSizeMax = 19f;
@@ -349,20 +350,20 @@ namespace MmorpgClient.UI.Ugui.CoreLoop
 
             CoreLoopUiArt.Card(transform, "HonorsWallSummary", 295f, 314f, 1970f, 76f);
             CoreLoopUiArt.Text("HonorsWallHeadline", transform, 320f, 322f, 1620f, 30f,
-                $"已永久解锁 {unlockedTotal}/{total} 枚纪念徽章与称谓（纯荣誉零战斗属性 · 跨轮次永不收回 · 全靠免费对局获取）",
+                UiText.Format(UiTextIds.UI_CORELOOP_0239,unlockedTotal,total),
                 21f, CoreLoopUiArt.DeepJade, true);
             string retroSummary = retroTarget != null
-                ? $"满级后免费追忆目标：S{retroTarget.SeasonId} {retroTarget.SeasonName}「{retroTarget.HonorTitleName}」（{retroTarget.ProgressPoints}/{retroTarget.MaxPoints} · {(snapshot.RetroHonorTargetExplicit ? "已手动指定" : "自动顺延")}）"
+                ? UiText.Format(UiTextIds.UI_CORELOOP_0242,retroTarget.SeasonId,retroTarget.SeasonName,retroTarget.HonorTitleName,retroTarget.ProgressPoints,retroTarget.MaxPoints,(snapshot.RetroHonorTargetExplicit ? UiText.Get(UiTextIds.UI_CORELOOP_0240) : UiText.Get(UiTextIds.UI_CORELOOP_0241)))
                 : (total > 0 && unlockedTotal >= total
-                    ? "全部十季永久纪念徽章均已集齐！"
-                    : "本季进度满 12/12 后，继续排位或首领试炼将自动免费累计未解锁往季徽章");
+                    ? UiText.Get(UiTextIds.UI_CORELOOP_0243)
+                    : UiText.Get(UiTextIds.UI_CORELOOP_0244));
             var subLbl = CoreLoopUiArt.Text("HonorsWallRetroLine", transform, 320f, 354f, 1620f, 28f,
                 retroSummary, 18f, retroTarget != null ? SeasonEconomyUiArt.GoldHighlight : CoreLoopUiArt.Muted,
                 retroTarget != null);
             subLbl.enableAutoSizing = true; subLbl.fontSizeMin = 13f; subLbl.fontSizeMax = 18f;
 
             CoreLoopUiArt.Button("ResetRetroHonorAuto", transform, 2006f, 327f, 236f, 50f,
-                "恢复自动顺延", () => season.SetRetroHonorTarget(0u),
+                UiText.Get(UiTextIds.UI_CORELOOP_0245), () => season.SetRetroHonorTarget(0u),
                 !busy && snapshot.CanSwitchSeal && snapshot.RetroHonorTargetExplicit, false, 20f);
 
             const float cardW = 382f;
@@ -393,13 +394,13 @@ namespace MmorpgClient.UI.Ugui.CoreLoop
                 sName.enableAutoSizing = true; sName.fontSizeMin = 15f; sName.fontSizeMax = 21f;
 
                 var tName = CoreLoopUiArt.Text("HonorWallTitle_" + h.SeasonId, transform, cx + 108f, cy + 48f, 258f, 26f,
-                    $"称谓「{h.HonorTitleName}」", 17f, h.Unlocked ? SeasonEconomyUiArt.GoldHighlight : CoreLoopUiArt.Ink, h.Unlocked);
+                    UiText.Format(UiTextIds.UI_CORELOOP_0246,h.HonorTitleName), 17f, h.Unlocked ? SeasonEconomyUiArt.GoldHighlight : CoreLoopUiArt.Ink, h.Unlocked);
                 tName.enableAutoSizing = true; tName.fontSizeMin = 13f; tName.fontSizeMax = 17f;
 
-                string tagText = h.Unlocked ? "永久已解锁"
-                    : h.IsCurrentSeason ? "本季进行中"
-                    : isRetro ? "当前追忆目标"
-                    : "往季未解锁";
+                string tagText = h.Unlocked ? UiText.Get(UiTextIds.UI_CORELOOP_0247)
+                    : h.IsCurrentSeason ? UiText.Get(UiTextIds.UI_CORELOOP_0248)
+                    : isRetro ? UiText.Get(UiTextIds.UI_CORELOOP_0249)
+                    : UiText.Get(UiTextIds.UI_CORELOOP_0250);
                 Color tagColor = h.Unlocked ? SeasonEconomyUiArt.GoldHighlight
                     : (h.IsCurrentSeason || isRetro) ? CoreLoopUiArt.Jade
                     : CoreLoopUiArt.Muted;
@@ -409,7 +410,7 @@ namespace MmorpgClient.UI.Ugui.CoreLoop
                 uint maxPts = h.MaxPoints > 0u ? h.MaxPoints : 12u;
                 uint curPts = h.Unlocked ? maxPts : System.Math.Min(h.ProgressPoints, maxPts);
                 CoreLoopUiArt.Text("HonorWallProg_" + h.SeasonId, transform, cx + 16f, cy + 114f, 350f, 24f,
-                    $"累计进度 {curPts} / {maxPts}", 16f, CoreLoopUiArt.Ink);
+                    UiText.Format(UiTextIds.UI_CORELOOP_0251,curPts,maxPts), 16f, CoreLoopUiArt.Ink);
                 CoreLoopUiArt.Image("HonorWallTrack_" + h.SeasonId, transform, cx + 16f, cy + 144f, 350f, 12f,
                     null, new Color(0.76f, 0.80f, 0.72f, 0.92f));
                 float ratio = SeasonEconomyUiArt.ComputeProgressRatio(curPts, maxPts);
@@ -422,27 +423,27 @@ namespace MmorpgClient.UI.Ugui.CoreLoop
                 if (h.Unlocked)
                 {
                     SeasonV1UiArt.CreateBadgePill(transform, "HonorWallDone_" + h.SeasonId,
-                        cx + 16f, cy + 178f, 350f, 48f, "season_badge_equipped", "永久已解锁（永不收回）", 18f,
+                        cx + 16f, cy + 178f, 350f, 48f, "season_badge_equipped", UiText.Get(UiTextIds.UI_CORELOOP_0252), 18f,
                         CoreLoopUiArt.DeepJade, SeasonV1UiArt.BadgeIvoryText);
                 }
                 else if (h.IsCurrentSeason)
                 {
                     SeasonV1UiArt.CreateBadgePill(transform, "HonorWallCur_" + h.SeasonId,
-                        cx + 16f, cy + 178f, 350f, 48f, "season_badge_free", "本季免费累计", 18f,
+                        cx + 16f, cy + 178f, 350f, 48f, "season_badge_free", UiText.Get(UiTextIds.UI_CORELOOP_0253), 18f,
                         new Color(0.84f, 0.92f, 0.85f, 0.96f), CoreLoopUiArt.DeepJade);
                 }
                 else if (isRetro)
                 {
                     SeasonV1UiArt.CreateBadgePill(transform, "HonorWallActive_" + h.SeasonId,
                         cx + 16f, cy + 178f, 350f, 48f, "season_badge_equipped",
-                        snapshot.RetroHonorTargetExplicit ? "追忆中（已指定）" : "追忆中（自动顺延）", 18f,
+                        snapshot.RetroHonorTargetExplicit ? UiText.Get(UiTextIds.UI_CORELOOP_0254) : UiText.Get(UiTextIds.UI_CORELOOP_0255), 18f,
                         CoreLoopUiArt.Jade, SeasonV1UiArt.BadgeIvoryText);
                 }
                 else
                 {
                     uint capturedSid = h.SeasonId;
                     CoreLoopUiArt.Button("SetRetroTarget_" + capturedSid, transform, cx + 16f, cy + 178f, 350f, 48f,
-                        "设为追忆目标", () => season.SetRetroHonorTarget(capturedSid),
+                        UiText.Get(UiTextIds.UI_CORELOOP_0256), () => season.SetRetroHonorTarget(capturedSid),
                         !busy && snapshot.CanSwitchSeal, true, 19f);
                 }
             }
@@ -476,10 +477,10 @@ namespace MmorpgClient.UI.Ugui.CoreLoop
             }
 
             string switchHint = snapshot.CanSwitchSeal
-                ? "战外免费自由切换"
+                ? UiText.Get(UiTextIds.UI_CORELOOP_0257)
                 : (!string.IsNullOrWhiteSpace(snapshot.ActionUnavailableReason)
                     ? snapshot.ActionUnavailableReason
-                    : "当前暂不可切换或追赶赛季印");
+                    : UiText.Get(UiTextIds.UI_CORELOOP_0258));
             CoreLoopUiArt.Text("SwitchHint", transform, 295f, 786f, 1970f, 28f,
                 switchHint, 21f, snapshot.CanSwitchSeal ? CoreLoopUiArt.Muted : CoreLoopUiArt.Warning,
                 false, false, TextAlignmentOptions.Center);
@@ -488,7 +489,7 @@ namespace MmorpgClient.UI.Ugui.CoreLoop
             CoreLoopUiArt.Card(transform, "CatchupBar", 295f, 818f, 1970f, 66f);
             string currencyName = SeasonModels.CurrencyName(snapshot.CatchupCurrencyType);
             CoreLoopUiArt.Text("CurrencyBalance", transform, 324f, 830f, 620f, 42f,
-                $"{currencyName}余额：{snapshot.CurrencyBalance:N0}", 26f, CoreLoopUiArt.Ink, true);
+                UiText.Format(UiTextIds.UI_CORELOOP_0259,currencyName,snapshot.CurrencyBalance), 26f, CoreLoopUiArt.Ink, true);
 
             if (snapshot.CatchupPricePerPoint > 0UL)
             {
@@ -498,19 +499,19 @@ namespace MmorpgClient.UI.Ugui.CoreLoop
                 bool canOpenFull = !busy && hasFullQuote;
 
                 CoreLoopUiArt.Button("CatchupOne", transform, 1080f, 825f, 470f, 52f,
-                    $"补 1 点（{snapshot.CatchupPricePerPoint} {currencyName}）",
+                    UiText.Format(UiTextIds.UI_CORELOOP_0260,snapshot.CatchupPricePerPoint,currencyName),
                     () => OpenCatchupConfirm(oneQuote), canOpenOne, false, 23f);
 
                 ulong fullPrice = hasFullQuote ? fullQuote.TotalPrice : snapshot.CatchupRemainingTotalPrice;
                 uint rem = SeasonModels.RemainingCatchupPoints(snapshot);
                 CoreLoopUiArt.Button("CatchupFull", transform, 1575f, 825f, 665f, 52f,
-                    $"一键补满剩余 {rem} 点（{fullPrice} {currencyName}）",
+                    UiText.Format(UiTextIds.UI_CORELOOP_0261,rem,fullPrice,currencyName),
                     () => OpenCatchupConfirm(fullQuote), canOpenFull, true, 23f);
             }
             else
             {
                 CoreLoopUiArt.Text("CatchupDisabled", transform, 1080f, 830f, 1160f, 42f,
-                    "本季仅通过正规排位与首领试炼免费累计进度", 23f, CoreLoopUiArt.Muted,
+                    UiText.Get(UiTextIds.UI_CORELOOP_0262), 23f, CoreLoopUiArt.Muted,
                     false, false, TextAlignmentOptions.MidlineRight);
             }
 
@@ -534,7 +535,7 @@ namespace MmorpgClient.UI.Ugui.CoreLoop
             var previewHeader = SeasonV1UiArt.CreateHorizontalSlice(transform, "FreeSkillsHeader",
                 1280f, 512f, 985f, 44f, "season_banner", CoreLoopUiArt.DeepJade);
             var previewTitle = CoreLoopUiArt.Text("FreeSkillsHeaderTitle", previewHeader.transform,
-                20f, 0f, 945f, 44f, "本季免费技能预览", 23f, SeasonV1UiArt.BadgeIvoryText,
+                20f, 0f, 945f, 44f, UiText.Get(UiTextIds.UI_CORELOOP_0263), 23f, SeasonV1UiArt.BadgeIvoryText,
                 true, false, TextAlignmentOptions.Center);
             previewTitle.raycastTarget = false;
 
@@ -554,15 +555,15 @@ namespace MmorpgClient.UI.Ugui.CoreLoop
             string maxedMsg;
             if (retroTarget != null)
             {
-                maxedMsg = $"本季已满 · 继续免费对局自动追忆「{retroTarget.SeasonName} · {retroTarget.HonorTitleName}」（{retroTarget.ProgressPoints}/{retroTarget.MaxPoints}）";
+                maxedMsg = UiText.Format(UiTextIds.UI_CORELOOP_0264,retroTarget.SeasonName,retroTarget.HonorTitleName,retroTarget.ProgressPoints,retroTarget.MaxPoints);
             }
             else if (currentHonor != null && currentHonor.Unlocked && !string.IsNullOrWhiteSpace(currentHonor.HonorTitleName))
             {
-                maxedMsg = $"本季进度已满 · 已永久解锁零数值纪念称谓「{currentHonor.HonorTitleName}」，可随时免费切换赛季印";
+                maxedMsg = UiText.Format(UiTextIds.UI_CORELOOP_0265,currentHonor.HonorTitleName);
             }
             else
             {
-                maxedMsg = "本季进度已满，可随时免费切换赛季印";
+                maxedMsg = UiText.Get(UiTextIds.UI_CORELOOP_0266);
             }
             CoreLoopUiArt.Card(transform, "MaxedNoticeBar", 295f, 814f, 1970f, 64f);
             if (currentHonor != null && currentHonor.Unlocked)
@@ -579,7 +580,7 @@ namespace MmorpgClient.UI.Ugui.CoreLoop
             maxedLbl.fontSizeMax = 23f;
 
             CoreLoopUiArt.Button("OpenHonorsWallFromMaxed", transform, 2028f, 821f, 220f, 50f,
-                "十季荣誉墙", ShowHonorsWall, true, retroTarget != null, 20f);
+                UiText.Get(UiTextIds.UI_CORELOOP_0267), ShowHonorsWall, true, retroTarget != null, 20f);
 
             DrawMaxedFreeSkillsFooter(snapshot, 886f);
         }
@@ -637,7 +638,7 @@ namespace MmorpgClient.UI.Ugui.CoreLoop
             if (isEquipped)
             {
                 SeasonV1UiArt.CreateBadgePill(transform, "SealEquipped_" + seal.SealId,
-                    actionX, actionY, rightW, 48f, "season_badge_equipped", "当前佩戴", 22f,
+                    actionX, actionY, rightW, 48f, "season_badge_equipped", UiText.Get(UiTextIds.UI_CORELOOP_0268), 22f,
                     CoreLoopUiArt.DeepJade, SeasonV1UiArt.BadgeIvoryText);
             }
             else
@@ -645,7 +646,7 @@ namespace MmorpgClient.UI.Ugui.CoreLoop
                 uint capturedId = seal.SealId;
                 bool canSwitch = !busy && snapshot.CanSwitchSeal;
                 CoreLoopUiArt.Button("EquipSeal_" + capturedId, transform,
-                    actionX, actionY, rightW, 48f, "切换",
+                    actionX, actionY, rightW, 48f, UiText.Get(UiTextIds.UI_CORELOOP_0269),
                     () => season.EquipSeal(capturedId), canSwitch, false, 22f);
             }
         }
@@ -656,15 +657,15 @@ namespace MmorpgClient.UI.Ugui.CoreLoop
             var tag = SeasonV1UiArt.CreateHorizontalSlice(transform, "FreeSkillsTag",
                 307f, y + 5f, 470f, 40f, "season_banner", CoreLoopUiArt.DeepJade);
             var tagText = CoreLoopUiArt.Text("FreeSkillsTagText", tag.transform,
-                16f, 0f, 438f, 40f, $"本季 {snapshot.SeasonSkills.Count} 个免费技能（已自动生效）", 21f,
+                16f, 0f, 438f, 40f, UiText.Format(UiTextIds.UI_CORELOOP_0270,snapshot.SeasonSkills.Count), 21f,
                 SeasonV1UiArt.BadgeIvoryText, true, false, TextAlignmentOptions.Center);
             tagText.raycastTarget = false;
 
             CoreLoopUiArt.Text("FreeSkillsSummary", transform, 796f, y + 6f, 1140f, 38f,
-                "全员免费自动生效 · 随等级成长 · 不花银两修习 · 季末随赛季轮换", 20f, CoreLoopUiArt.Ink);
+                UiText.Get(UiTextIds.UI_CORELOOP_0271), 20f, CoreLoopUiArt.Ink);
 
             CoreLoopUiArt.Button("ToggleSkillsPreview", transform, 1966f, y + 6f, 286f, 38f,
-                "展开技能预览 ▾", () => { _skillsExpanded = true; Refresh(); }, true, false, 20f);
+                UiText.Get(UiTextIds.UI_CORELOOP_0272), () => { _skillsExpanded = true; Refresh(); }, true, false, 20f);
         }
 
         private void DrawMaxedFreeSkillsFooter(global::SeasonStateSnapshot snapshot, float y)
@@ -673,16 +674,16 @@ namespace MmorpgClient.UI.Ugui.CoreLoop
             var tag = SeasonV1UiArt.CreateHorizontalSlice(transform, "MaxedSkillsTag",
                 307f, y + 6f, 360f, 40f, "season_banner", CoreLoopUiArt.DeepJade);
             var tagText = CoreLoopUiArt.Text("MaxedSkillsTagText", tag.transform,
-                14f, 0f, 332f, 40f, $"本季 {snapshot.SeasonSkills.Count} 个免费技能", 21f,
+                14f, 0f, 332f, 40f, UiText.Format(UiTextIds.UI_CORELOOP_0273,snapshot.SeasonSkills.Count), 21f,
                 SeasonV1UiArt.BadgeIvoryText, true, false, TextAlignmentOptions.Center);
             tagText.raycastTarget = false;
 
             CoreLoopUiArt.Text("MaxedSkillsBullets", transform, 688f, y + 7f, 1280f, 38f,
-                "✓ 免费自动生效    ✓ 随等级成长    ✓ 无需银两修习    ✓ 季末轮换",
+                UiText.Get(UiTextIds.UI_CORELOOP_0274),
                 21f, CoreLoopUiArt.DeepJade, true);
 
             CoreLoopUiArt.Button("OpenSkillBookFromSeason", transform, 1995f, y + 7f, 256f, 38f,
-                "打开技能书", OpenSkillBook, true, false, 20f);
+                UiText.Get(UiTextIds.UI_CORELOOP_0275), OpenSkillBook, true, false, 20f);
         }
 
         private void DrawExpandedSkillsView(global::SeasonStateSnapshot snapshot)
@@ -690,16 +691,16 @@ namespace MmorpgClient.UI.Ugui.CoreLoop
             var header = SeasonV1UiArt.CreateHorizontalSlice(transform, "ExpandedSkillsHeader",
                 295f, 456f, 1970f, 54f, "season_banner", CoreLoopUiArt.DeepJade);
             var title = CoreLoopUiArt.Text("ExpandedSkillsTitle", header.transform,
-                24f, 0f, 1500f, 54f, $"本季免费限定技能（共 {snapshot.SeasonSkills.Count} 项 · 随角色等级自动成长）",
+                24f, 0f, 1500f, 54f, UiText.Format(UiTextIds.UI_CORELOOP_0276,snapshot.SeasonSkills.Count),
                 25f, SeasonV1UiArt.BadgeIvoryText, true);
             title.raycastTarget = false;
 
             DrawSkillsGrid(snapshot, 295f, 524f, 972f, 152f, 26f, 18f);
 
             CoreLoopUiArt.Button("CollapseSkillsPreview", transform, 1650f, 868f, 290f, 54f,
-                "返回赛季印 ▴", () => { _skillsExpanded = false; Refresh(); }, true, false, 23f);
+                UiText.Get(UiTextIds.UI_CORELOOP_0277), () => { _skillsExpanded = false; Refresh(); }, true, false, 23f);
             CoreLoopUiArt.Button("OpenSkillBookExpanded", transform, 1960f, 868f, 305f, 54f,
-                "前往技能书查看", OpenSkillBook, true, true, 23f);
+                UiText.Get(UiTextIds.UI_CORELOOP_0278), OpenSkillBook, true, true, 23f);
         }
 
         private void DrawSkillsGrid(
@@ -734,14 +735,14 @@ namespace MmorpgClient.UI.Ugui.CoreLoop
                     textX, y + 10f, Mathf.Max(120f, textW - 148f), 34f,
                     skill.Name, 24f, CoreLoopUiArt.DeepJade, true);
 
-                string badgeText = skill.Unlocked ? "本季免费" : $"{skill.UnlockLevel}级解锁";
+                string badgeText = skill.Unlocked ? UiText.Get(UiTextIds.UI_CORELOOP_0279) : UiText.Format(UiTextIds.UI_CORELOOP_0280,skill.UnlockLevel);
                 SeasonV1UiArt.CreateBadgePill(transform, "SeasonSkillFreeBadge_" + skill.SkillTableId,
                     x + cardW - 144f, y + 10f, 130f, 34f, "season_badge_free", badgeText, 17f,
                     CoreLoopUiArt.Jade, SeasonV1UiArt.BadgeIvoryText);
 
                 string rankText = skill.Unlocked
-                    ? $"已自动生效 · {skill.EffectiveRank}/{skill.MaxRank}重"
-                    : $"未解锁（需 {skill.UnlockLevel} 级）";
+                    ? UiText.Format(UiTextIds.UI_CORELOOP_0281,skill.EffectiveRank,skill.MaxRank)
+                    : UiText.Format(UiTextIds.UI_CORELOOP_0282,skill.UnlockLevel);
                 CoreLoopUiArt.Text("SeasonSkillRank_" + skill.SkillTableId, transform,
                     textX, y + 44f, textW, 24f, rankText, 17f, CoreLoopUiArt.Jade);
 
@@ -769,7 +770,7 @@ namespace MmorpgClient.UI.Ugui.CoreLoop
             var banner = SeasonV1UiArt.CreateHorizontalSlice(transform, "CatchupModalBanner",
                 mx + 180f, my + 20f, 660f, 70f, "season_banner", CoreLoopUiArt.DeepJade);
             var title = CoreLoopUiArt.Text("CatchupModalTitle", banner.transform,
-                20f, 0f, 620f, 70f, "灵石轻追赶", 32f, SeasonV1UiArt.BadgeIvoryText,
+                20f, 0f, 620f, 70f, UiText.Get(UiTextIds.UI_CORELOOP_0283), 32f, SeasonV1UiArt.BadgeIvoryText,
                 true, false, TextAlignmentOptions.Center);
             title.raycastTarget = false;
 
@@ -781,7 +782,7 @@ namespace MmorpgClient.UI.Ugui.CoreLoop
             bool affordable = snapshot.CurrencyBalance >= quote.TotalPrice;
             CoreLoopUiArt.Card(transform, "CatchupCostBox", mx + 120f, my + 120f, mw - 240f, 92f);
             CoreLoopUiArt.Text("CatchupCostText", transform, mx + 140f, my + 132f, mw - 280f, 68f,
-                $"消耗  {quote.TotalPrice:N0} {currencyName}", 38f,
+                UiText.Format(UiTextIds.UI_CORELOOP_0284,quote.TotalPrice,currencyName), 38f,
                 affordable ? CoreLoopUiArt.DeepJade : CoreLoopUiArt.Warning, true, false, TextAlignmentOptions.Center);
 
             SeasonV1UiArt.CreateBadgePill(transform, "CatchupProgressArrow",
@@ -792,16 +793,16 @@ namespace MmorpgClient.UI.Ugui.CoreLoop
             CoreLoopUiArt.Card(transform, "CatchupPromiseBox", mx + 90f, my + 322f, mw - 180f, 78f);
             CoreLoopUiArt.Text("CatchupPromiseText", transform, mx + 106f, my + 332f, mw - 212f, 58f,
                 affordable
-                    ? "付费追赶与免费玩法同封顶上限，满级后不可再买"
-                    : $"{currencyName}余额不足（当前 {snapshot.CurrencyBalance:N0}，需要 {quote.TotalPrice:N0}）",
+                    ? UiText.Get(UiTextIds.UI_CORELOOP_0285)
+                    : UiText.Format(UiTextIds.UI_CORELOOP_0286,currencyName,snapshot.CurrencyBalance,quote.TotalPrice),
                 23f, affordable ? CoreLoopUiArt.Ink : CoreLoopUiArt.Warning, false, true, TextAlignmentOptions.Center);
 
             CoreLoopUiArt.Button("CatchupConfirmCancel", transform, mx + 120f, my + 436f, 350f, 76f,
-                "取消", () => { _pendingCatchupQuote = null; Refresh(); }, !busy, false, 28f);
+                UiText.Get(UiTextIds.COMMON_CANCEL), () => { _pendingCatchupQuote = null; Refresh(); }, !busy, false, 28f);
 
             var capturedQuote = quote;
             CoreLoopUiArt.Button("CatchupConfirmSubmit", transform, mx + mw - 470f, my + 436f, 350f, 76f,
-                "确认", () =>
+                UiText.Get(UiTextIds.UI_CORELOOP_0287), () =>
                 {
                     _pendingCatchupQuote = null;
                     season.CatchupSeal(capturedQuote.RequestPoints);
@@ -840,18 +841,18 @@ namespace MmorpgClient.UI.Ugui.CoreLoop
             if (snapshot == null || !snapshot.Available)
             {
                 CoreLoopUiArt.Text("JournalUnavailable", transform, 350f, 390f, 1840f, 100f,
-                    snapshot?.UnavailableReason ?? "正在同步试炼志…", 32f,
+                    snapshot?.UnavailableReason ?? UiText.Get(UiTextIds.UI_CORELOOP_0288), 32f,
                     CoreLoopUiArt.Muted, false, true, TextAlignmentOptions.Center);
                 CoreLoopUiArt.Button("JournalRetry", transform, 1060f, 555f, 420f, 70f,
-                    "刷新试炼志", () => journal?.RequestSnapshot(true), true, true, 27f);
+                    UiText.Get(UiTextIds.UI_CORELOOP_0289), () => journal?.RequestSnapshot(true), true, true, 27f);
                 return;
             }
 
             CoreLoopUiArt.Text("JournalProgress", transform, 315f, 320f, 1480f, 60f,
-                $"永久点亮 {snapshot.TotalPermanentLitSeals}/{snapshot.TotalPermanentSeals} · 可领里程碑 {journal.ClaimableMilestoneCount}",
+                UiText.Format(UiTextIds.UI_CORELOOP_0290,snapshot.TotalPermanentLitSeals,snapshot.TotalPermanentSeals,journal.ClaimableMilestoneCount),
                 30f, CoreLoopUiArt.DeepJade, true);
             CoreLoopUiArt.Button("OpenFullJournal", transform, 1825f, 322f, 420f, 56f,
-                "打开完整三卷试炼志与法宝兑换", _root.OpenTrialJournal, true, false, 21f);
+                UiText.Get(UiTextIds.UI_CORELOOP_0291), _root.OpenTrialJournal, true, false, 21f);
             var milestones = snapshot.Milestones;
             int pageCount = Mathf.Max(1, (milestones.Count + 3) / 4);
             _milestonePage = Mathf.Clamp(_milestonePage, 0, pageCount - 1);
@@ -867,26 +868,26 @@ namespace MmorpgClient.UI.Ugui.CoreLoop
                 CoreLoopUiArt.Text("MilestoneName" + index, transform, x + 22f, y + 12f, 720f, 42f,
                     milestone.Title, 27f, CoreLoopUiArt.DeepJade, true);
                 CoreLoopUiArt.Badge(transform, "MilestoneStatus" + index, x + 718f, y + 13f, 195f,
-                    milestone.Claimed ? "已领取" : milestone.Claimable ? "可领取" : "未达成",
+                    milestone.Claimed ? UiText.Get(UiTextIds.UI_CORELOOP_0292) : milestone.Claimable ? UiText.Get(UiTextIds.GAME_TOURNAMENT_0188) : UiText.Get(UiTextIds.UI_CORELOOP_0293),
                     milestone.Claimable ? CoreLoopUiArt.Jade : CoreLoopUiArt.Muted);
                 CoreLoopUiArt.Text("MilestoneDesc" + index, transform, x + 22f, y + 59f, 880f, 53f,
                     milestone.Desc, 21f, CoreLoopUiArt.Ink, false, true);
                 CoreLoopUiArt.Text("MilestoneSeals" + index, transform, x + 22f, y + 119f, 510f, 32f,
-                    $"战法印 {milestone.CurrentSeals}/{milestone.RequiredSeals} · 绑定砂 {milestone.BoundSandCount} · 拓印券 {milestone.BoundArtifactVoucherCount}",
+                    UiText.Format(UiTextIds.UI_CORELOOP_0294,milestone.CurrentSeals,milestone.RequiredSeals,milestone.BoundSandCount,milestone.BoundArtifactVoucherCount),
                     20f, CoreLoopUiArt.Muted);
                 uint milestoneId = milestone.MilestoneId;
                 CoreLoopUiArt.Button("ClaimMilestone" + index, transform, x + 707f, y + 139f, 208f, 52f,
-                    milestone.Claimed ? "已领取" : "领取里程碑",
+                    milestone.Claimed ? UiText.Get(UiTextIds.UI_CORELOOP_0292) : UiText.Get(UiTextIds.UI_CORELOOP_0295),
                     () => journal.ClaimMilestone(milestoneId),
                     milestone.Claimable && snapshot.CanOperate, true, 23f);
             }
             CoreLoopUiArt.Button("PrevMilestonePage", transform, 835f, 860f, 210f, 59f,
-                "上一页", () => { --_milestonePage; Refresh(); }, _milestonePage > 0, false, 23f);
+                UiText.Get(UiTextIds.UI_CORELOOP_0296), () => { --_milestonePage; Refresh(); }, _milestonePage > 0, false, 23f);
             CoreLoopUiArt.Text("MilestonePage", transform, 1075f, 867f, 270f, 45f,
                 $"{_milestonePage + 1} / {pageCount}", 25f, CoreLoopUiArt.Muted,
                 false, false, TextAlignmentOptions.Center);
             CoreLoopUiArt.Button("NextMilestonePage", transform, 1370f, 860f, 210f, 59f,
-                "下一页", () => { ++_milestonePage; Refresh(); }, _milestonePage + 1 < pageCount, false, 23f);
+                UiText.Get(UiTextIds.UI_CORELOOP_0297), () => { ++_milestonePage; Refresh(); }, _milestonePage + 1 < pageCount, false, 23f);
             if (!string.IsNullOrEmpty(journal.Status))
                 CoreLoopUiArt.Text("JournalStatus", transform, 330f, 928f, 1840f, 34f,
                     journal.Status, 21f, journal.StatusIsError ? CoreLoopUiArt.Warning : CoreLoopUiArt.Jade);
@@ -928,10 +929,10 @@ namespace MmorpgClient.UI.Ugui.CoreLoop
                 WuxingExpansionModels.DescribeSynergy(myClassId, activePetTableId),
                 23f, synergyReady ? CoreLoopUiArt.DeepJade : CoreLoopUiArt.Ink, true);
             CoreLoopUiArt.Text("FormationCounterRule", transform, synTextX, 364f, 1520f, 32f,
-                "五阵循环互克（+5% 直伤）：天覆(金) → 地载(土) → 风扬(木) → 云垂(水) → 虎翼(火) → 天覆(金) · 全员免费自由切换",
+                UiText.Get(UiTextIds.UI_CORELOOP_0298),
                 19f, CoreLoopUiArt.Muted, false);
             CoreLoopUiArt.Button("UnequipFormation", transform, 1990f, 332f, 245f, 54f,
-                equipped == 0u ? "当前未布阵" : "卸下当前阵法",
+                equipped == 0u ? UiText.Get(UiTextIds.UI_CORELOOP_0299) : UiText.Get(UiTextIds.UI_CORELOOP_0300),
                 () => season?.EquipFormation(0u), !busy && equipped != 0u, false, 20f);
 
             // 左侧：1:1 八卦五行阵盘（formation_compass_bg.png），5 枚阵法徽章精准落入外环五槽
@@ -947,7 +948,7 @@ namespace MmorpgClient.UI.Ugui.CoreLoop
             CoreLoopUiArt.Text("CompassCenterName", transform, compassX + 148f, compassY + 190f, 164f, 38f,
                 WuxingExpansionModels.FormationName(equipped), 22f, CoreLoopUiArt.DeepJade, true, false, TextAlignmentOptions.Center);
             CoreLoopUiArt.Text("CompassCenterSub", transform, compassX + 148f, compassY + 230f, 164f, 44f,
-                equipped > 0u ? "当前已布设" : "点击外环布阵", 16f, CoreLoopUiArt.Muted, false, true, TextAlignmentOptions.Center);
+                equipped > 0u ? UiText.Get(UiTextIds.UI_CORELOOP_0301) : UiText.Get(UiTextIds.UI_CORELOOP_0302), 16f, CoreLoopUiArt.Muted, false, true, TextAlignmentOptions.Center);
 
             var formations = WuxingExpansionModels.Formations;
             // 五槽中心比例（顺时针：顶/右上/右下/左下/左上，精确对齐重绘 512×512 formation_compass_bg.png 五圆槽质心）
@@ -998,13 +999,13 @@ namespace MmorpgClient.UI.Ugui.CoreLoop
                 CoreLoopUiArt.Text("FormName" + def.Id, transform, 980f, fy + 10f, 200f, 38f,
                     def.Name, 25f, CoreLoopUiArt.DeepJade, true, false, TextAlignmentOptions.MidlineLeft);
                 CoreLoopUiArt.Text("FormElemText" + def.Id, transform, 980f, fy + 50f, 200f, 28f,
-                    $"{WuxingExpansionModels.ElementName(def.Element)}行阵法", 16f, CoreLoopUiArt.Muted, false, false, TextAlignmentOptions.MidlineLeft);
+                    UiText.Format(UiTextIds.UI_CORELOOP_0303,WuxingExpansionModels.ElementName(def.Element)), 16f, CoreLoopUiArt.Muted, false, false, TextAlignmentOptions.MidlineLeft);
                 CoreLoopUiArt.Text("FormBonus" + def.Id, transform, 1188f, fy + 14f, 800f, 64f,
                     def.BonusSummary, 20f, CoreLoopUiArt.Ink, false, true, TextAlignmentOptions.MidlineLeft);
 
                 uint capturedId = def.Id;
                 CoreLoopUiArt.Button("EquipFormBtn" + def.Id, transform, 2006f, fy + 19f, 236f, 54f,
-                    isEquipped ? "当前已布设" : "免费布设",
+                    isEquipped ? UiText.Get(UiTextIds.UI_CORELOOP_0301) : UiText.Get(UiTextIds.UI_CORELOOP_0304),
                     () => season?.EquipFormation(capturedId), !busy && !isEquipped, !isEquipped, 21f);
             }
 

@@ -5,6 +5,7 @@ using Match;
 using MmorpgClient.Game.Battle;
 using MmorpgClient.Net;
 using MmorpgClient.Net.Generated;
+using MmorpgClient.Localization;
 
 namespace MmorpgClient.Game.Ranked
 {
@@ -20,12 +21,12 @@ namespace MmorpgClient.Game.Ranked
     {
         public static RankedClient Instance { get; private set; }
 
-        public const string NotInGameMessage = "请进入角色后再使用论剑排位。";
-        public const string LoadingMessage = "正在同步论剑档案…";
-        public const string SavingPresetMessage = "正在保存战法预设…";
-        public const string SavingCosmeticMessage = "正在更新外观展示…";
-        public const string SettlingSeasonMessage = "上季结算中，请稍后再试。";
-        public const string PendingRatingMessage = "积分待确认，正在查询权威落账…";
+        public static string NotInGameMessage => UiText.Get(UiTextIds.GAME_RANKED_0001);
+        public static string LoadingMessage => UiText.Get(UiTextIds.GAME_RANKED_0002);
+        public static string SavingPresetMessage => UiText.Get(UiTextIds.GAME_RANKED_0003);
+        public static string SavingCosmeticMessage => UiText.Get(UiTextIds.GAME_RANKED_0004);
+        public static string SettlingSeasonMessage => UiText.Get(UiTextIds.GAME_RANKED_0005);
+        public static string PendingRatingMessage => UiText.Get(UiTextIds.GAME_RANKED_0006);
         public static readonly IReadOnlyList<float> ResultPollDelaysSeconds = new[] { 2f, 3f, 5f, 8f, 10f, 12f };
 
         private readonly IBattleTransport _net;
@@ -201,7 +202,7 @@ namespace MmorpgClient.Game.Ranked
                 {
                     if (!IsCurrent(gen, player)) return;
                     ProfileLoading = false;
-                    LastError = DescribeTransport("读取论剑档案失败", err);
+                    LastError = DescribeTransport(UiText.Get(UiTextIds.GAME_RANKED_0007), err);
                     Status = LastError;
                     Changed?.Invoke();
                 });
@@ -251,14 +252,14 @@ namespace MmorpgClient.Game.Ranked
                     if (Profile != null && resp?.SelectedPresets != null)
                         Profile = Profile.WithPresets(resp.SelectedPresets);
                     LastError = string.Empty;
-                    Status = "战法预设已保存。";
+                    Status = UiText.Get(UiTextIds.GAME_RANKED_0008);
                     Changed?.Invoke();
                 },
                 err =>
                 {
                     if (!IsCurrent(gen, player)) return;
                     PresetSaving = false;
-                    LastError = DescribeTransport("保存战法预设失败", err);
+                    LastError = DescribeTransport(UiText.Get(UiTextIds.GAME_RANKED_0009), err);
                     Status = LastError;
                     Changed?.Invoke();
                 });
@@ -302,14 +303,14 @@ namespace MmorpgClient.Game.Ranked
                     if (Profile != null && resp?.Loadout != null)
                         Profile = Profile.WithCosmetic(resp.Loadout);
                     LastError = string.Empty;
-                    Status = "展示外观已更新。";
+                    Status = UiText.Get(UiTextIds.GAME_RANKED_0010);
                     Changed?.Invoke();
                 },
                 err =>
                 {
                     if (!IsCurrent(gen, player)) return;
                     CosmeticSaving = false;
-                    LastError = DescribeTransport("更新展示外观失败", err);
+                    LastError = DescribeTransport(UiText.Get(UiTextIds.GAME_RANKED_0011), err);
                     Status = LastError;
                     Changed?.Invoke();
                 });
@@ -457,25 +458,25 @@ namespace MmorpgClient.Game.Ranked
                 case (uint)match_error.KMatchRankedSeasonSettling:
                     return SettlingSeasonMessage;
                 case (uint)match_error.KMatchRankedPresetInvalid:
-                    return "所选战法预设无效，请重新选择。";
+                    return UiText.Get(UiTextIds.GAME_RANKED_0012);
                 case (uint)match_error.KMatchRankedRuleVersionMismatch:
-                    return "论剑规则版本已更新，请刷新档案后重试。";
+                    return UiText.Get(UiTextIds.GAME_RANKED_0013);
                 case (uint)match_error.KMatchBattleSurrenderNotAllowed:
-                    return "当前战斗模式不支持投降。";
+                    return UiText.Get(UiTextIds.GAME_BATTLE_0049);
                 case (uint)match_error.KMatchBattleSurrenderTooEarly:
-                    return "需满第 5 回合后方可发起投降。";
+                    return UiText.Get(UiTextIds.GAME_BATTLE_0050);
                 case (uint)match_error.KMatchBattleSurrenderCooldown:
-                    return "投降表决冷却中，请稍后再试。";
+                    return UiText.Get(UiTextIds.GAME_BATTLE_0051);
                 case (uint)match_error.KMatchBattleSurrenderAlreadyVoted:
-                    return "你已参与本轮投降表决。";
+                    return UiText.Get(UiTextIds.GAME_BATTLE_0052);
                 case (uint)common_error.KRateLimitExceeded:
-                    return "操作过于频繁，请稍后再试。";
+                    return UiText.Get(UiTextIds.GAME_JIANGHU_0079);
                 case (uint)common_error.KServiceUnavailable:
-                    return "论剑服务暂时繁忙，请稍后再试。";
+                    return UiText.Get(UiTextIds.GAME_RANKED_0014);
                 case (uint)common_error.KInvalidParameter:
-                    return "请求参数无效，请刷新后重试。";
+                    return UiText.Get(UiTextIds.GAME_RANKED_0015);
                 default:
-                    return $"论剑请求未完成（tip={tip.Id}），请稍后重试。";
+                    return UiText.Format(UiTextIds.GAME_RANKED_0016,tip.Id);
             }
         }
 
@@ -552,7 +553,7 @@ namespace MmorpgClient.Game.Ranked
                     if (ActiveSettlement != null && ActiveSettlement.BattleId == battleId)
                     {
                         ActiveSettlement.RatingLoading = false;
-                        ActiveSettlement.RatingError = DescribeTransport("查询排位结算失败", err);
+                        ActiveSettlement.RatingError = DescribeTransport(UiText.Get(UiTextIds.GAME_RANKED_0017), err);
                         ScheduleNextResultPoll(battleId);
                         Changed?.Invoke();
                     }
@@ -577,17 +578,17 @@ namespace MmorpgClient.Game.Ranked
         {
             if (_guard.IsCircuitOpen(messageId))
             {
-                FailLocal("论剑服务暂时繁忙，请稍后再试。");
+                FailLocal(UiText.Get(UiTextIds.GAME_RANKED_0014));
                 return false;
             }
             if (_guard.IsRateLimited(messageId))
             {
-                FailLocal("操作过于频繁，请稍后再试。");
+                FailLocal(UiText.Get(UiTextIds.GAME_JIANGHU_0079));
                 return false;
             }
             if (_ownsGuard && !_guard.TryBeginCall(messageId, out _))
             {
-                FailLocal("操作过于频繁，请稍后再试。");
+                FailLocal(UiText.Get(UiTextIds.GAME_JIANGHU_0079));
                 return false;
             }
             return true;
@@ -617,7 +618,7 @@ namespace MmorpgClient.Game.Ranked
         private static string DescribeTransport(string prefix, string err)
         {
             if (string.IsNullOrEmpty(err)) return prefix;
-            if (err == RpcGuard.CircuitOpenError) return "论剑服务暂时繁忙，请稍后再试。";
+            if (err == RpcGuard.CircuitOpenError) return UiText.Get(UiTextIds.GAME_RANKED_0014);
             const string serverTip = "server tip=";
             if (err.StartsWith(serverTip, StringComparison.Ordinal)
                 && uint.TryParse(err.Substring(serverTip.Length), NumberStyles.None, CultureInfo.InvariantCulture, out uint tipId))

@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
 using UnityEngine;
+using MmorpgClient.Localization;
 
 namespace MmorpgClient.UI.Ugui.Gameplay
 {
@@ -69,7 +70,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                 _document = saved;
             }
             catch (Exception exception) when (IsStorageFailure(exception))
-            { Error = "收藏偏好读取失败，可重新收藏"; }
+            { Error = UiText.Get(UiTextIds.UI_GAMEPLAY_0001); }
         }
 
         public bool Contains(uint activityId, string definitionKey) => !string.IsNullOrEmpty(definitionKey) &&
@@ -82,7 +83,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             if (existing != null) _document.favorites.Remove(existing);
             else
             {
-                if (_document.favorites.Count >= MaximumFavorites) { Error = "收藏已满，请先移除失效收藏"; return false; }
+                if (_document.favorites.Count >= MaximumFavorites) { Error = UiText.Get(UiTextIds.UI_GAMEPLAY_0002); return false; }
                 _document.favorites.Add(new Favorite { activityId = activityId, definitionKey = definitionKey, displayName = displayName ?? string.Empty });
             }
             return Save();
@@ -99,7 +100,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
         {
             try { _write(_storageKey, JsonUtility.ToJson(_document)); Error = string.Empty; return true; }
             catch (Exception exception) when (IsStorageFailure(exception))
-            { Error = "收藏偏好保存失败，本次更改仅在当前窗口有效"; return false; }
+            { Error = UiText.Get(UiTextIds.UI_GAMEPLAY_0003); return false; }
         }
 
         private static bool IsStorageFailure(Exception exception) => exception is ArgumentException ||

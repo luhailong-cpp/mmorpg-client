@@ -12,6 +12,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
+using MmorpgClient.Localization;
 #if ENABLE_INPUT_SYSTEM
 using UnityEngine.InputSystem;
 #endif
@@ -31,7 +32,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
 
         public const int CanvasSortingOrder = 184;
         public const string EntryName = "AppearanceEntry";
-        public const string EntryText = "易容形象";
+        public static string EntryText => UiText.Get(UiTextIds.UI_ATTRIBUTE_0103);
 
         private const float BadgeHeight = 52f;
         private const float StoryViewportWidth = 1144f;
@@ -295,12 +296,12 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             var titlePlate = AppearanceUiArt.TitlePlate(mainRoot, "AppearanceTitlePlate",
                 722f, -60f, 716f, 145f);
             var mainTitle = QdaoUguiFactory.CreateText("TitleMain", titlePlate.transform,
-                68f, 44f, 580f, 54f, "易 容", 42f, AppearanceUiArt.WarmCream, TextAlignmentOptions.Center);
+                68f, 44f, 580f, 54f, UiText.Get(UiTextIds.UI_GAMEPLAY_0081), 42f, AppearanceUiArt.WarmCream, TextAlignmentOptions.Center);
             mainTitle.richText = false;
             mainTitle.fontStyle = FontStyles.Bold;
             _windowMainTitleText = mainTitle;
             var subTitle = QdaoUguiFactory.CreateText("TitleSub", titlePlate.transform,
-                228f, 110f, 260f, 26f, "形象与人物志", 18f, AppearanceUiArt.WarmCream, TextAlignmentOptions.Center);
+                228f, 110f, 260f, 26f, UiText.Get(UiTextIds.UI_GAMEPLAY_0086), 18f, AppearanceUiArt.WarmCream, TextAlignmentOptions.Center);
             subTitle.richText = false;
             subTitle.enableAutoSizing = true;
             subTitle.fontSizeMin = 13f;
@@ -313,7 +314,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
 
             var ruleBanner = QdaoUguiFactory.CreateText("AppearanceRuleBanner", mainRoot,
                 180f, 92f, 1800f, 34f,
-                "已拥有的形象可随时免费切换；未拥有且支持兑换的形象消耗 1 张角色形象卡永久解锁（保留原形象）；未拥有可免费试用 1 小时",
+                UiText.Get(UiTextIds.UI_GAMEPLAY_0118),
                 22f, AppearanceUiArt.MutedInk, TextAlignmentOptions.Center);
             ruleBanner.richText = false;
 
@@ -323,7 +324,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             var listHeader = AppearanceUiArt.SectionHeader(mainRoot, "AppearanceListHeader",
                 68f, 148f, 340f, 52f);
             _listCountLabel = QdaoUguiFactory.CreateText("AppearanceListCount", listHeader.transform,
-                58f, 0f, 224f, 52f, "可选形象", 20f, AppearanceUiArt.WarmCream, TextAlignmentOptions.Center);
+                58f, 0f, 224f, 52f, UiText.Get(UiTextIds.UI_GAMEPLAY_0119), 20f, AppearanceUiArt.WarmCream, TextAlignmentOptions.Center);
             _listCountLabel.richText = false;
             _listCountLabel.fontStyle = FontStyles.Bold;
             _listCountLabel.enableAutoSizing = true;
@@ -358,7 +359,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             var missingCard = AppearanceUiArt.BorderedParchmentCard(mainRoot, "AppearancePortraitMissing",
                 832f, 386f, 360f, 144f, AppearanceUiArt.PortraitPlaceholderBg, AppearanceUiArt.ParchmentBorder);
             var missingText = QdaoUguiFactory.CreateText("MissingLabel", missingCard.transform,
-                20f, 18f, 320f, 108f, "暂无该角色立绘\n背景与故事仍可正常浏览", 24f,
+                20f, 18f, 320f, 108f, UiText.Get(UiTextIds.UI_GAMEPLAY_0120), 24f,
                 AppearanceUiArt.MutedInk, TextAlignmentOptions.Center);
             missingText.richText = false;
             missingText.textWrappingMode = TextWrappingModes.Normal;
@@ -376,13 +377,13 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             _trialCountdownText.fontSizeMin = 15f;
             _trialCountdownText.fontSizeMax = 20f;
             _cancelTrialBtn = AppearanceUiArt.ActionButton(trialBar.transform, "AppearanceCancelTrial",
-                "恢复原形象", 382f, 16f, 130f, 44f, HandleCancelTrialClicked, primary: false, fontSize: 18f);
+                UiText.Get(UiTextIds.UI_GAMEPLAY_0121), 382f, 16f, 130f, 44f, HandleCancelTrialClicked, primary: false, fontSize: 18f);
             _trialBannerRoot = trialBar.gameObject;
             _trialBannerRoot.SetActive(false);
 
             // 右栏：人物标题、描述、状态、新增「人物背景 + 读故事」、角色形象卡槽、底部双按钮
             _previewName = QdaoUguiFactory.CreateText("AppearancePreviewName", mainRoot,
-                1340f, 144f, 444f, 54f, "请选择角色形象", 40f, AppearanceUiArt.DeepJade, TextAlignmentOptions.MidlineLeft);
+                1340f, 144f, 444f, 54f, UiText.Get(UiTextIds.UI_GAMEPLAY_0122), 40f, AppearanceUiArt.DeepJade, TextAlignmentOptions.MidlineLeft);
             _previewName.richText = false;
             _previewName.fontStyle = FontStyles.Bold;
             _previewName.textWrappingMode = TextWrappingModes.Normal;
@@ -406,7 +407,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             var bioCard = AppearanceUiArt.BorderedParchmentCard(mainRoot, "AppearanceBiographySection",
                 1338f, 282f, 756f, 228f, AppearanceUiArt.ParchmentInner, AppearanceUiArt.ParchmentBorder);
             var bioTitle = QdaoUguiFactory.CreateText("BiographyHeading", bioCard.transform,
-                22f, 14f, 140f, 34f, "人物背景", 26f, AppearanceUiArt.DeepJade, TextAlignmentOptions.MidlineLeft);
+                22f, 14f, 140f, 34f, UiText.Get(UiTextIds.UI_GAMEPLAY_0123), 26f, AppearanceUiArt.DeepJade, TextAlignmentOptions.MidlineLeft);
             bioTitle.richText = false;
             bioTitle.fontStyle = FontStyles.Bold;
 
@@ -415,7 +416,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             _biographyIdentity.richText = false;
 
             _readStoryBtn = AppearanceUiArt.ActionButton(bioCard.transform, "AppearanceReadStory",
-                "读故事", 572f, 10f, 164f, 46f, HandleReadStoryClicked, primary: false, fontSize: 23f);
+                UiText.Get(UiTextIds.UI_GAMEPLAY_0124), 572f, 10f, 164f, 46f, HandleReadStoryClicked, primary: false, fontSize: 23f);
 
             var bioDivider = QdaoUguiFactory.CreateImage("BiographyDivider", bioCard.transform,
                 22f, 58f, 712f, 2f, null);
@@ -441,12 +442,12 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                 AppearanceUiArt.LoadCardIcon(), 22f, 20f, 96f, 96f, Color.white, preserveAspect: true);
 
             _cardInfoLine1 = QdaoUguiFactory.CreateText("CardOwnedLine", cardSlot.transform,
-                136f, 24f, 386f, 40f, "角色形象卡  背包持有：—", 25f, AppearanceUiArt.JadeInk, TextAlignmentOptions.MidlineLeft);
+                136f, 24f, 386f, 40f, UiText.Get(UiTextIds.UI_GAMEPLAY_0125), 25f, AppearanceUiArt.JadeInk, TextAlignmentOptions.MidlineLeft);
             _cardInfoLine1.richText = false;
             _cardInfoLine1.fontStyle = FontStyles.Bold;
 
             _cardInfoLine2 = QdaoUguiFactory.CreateText("CardRuleLine", cardSlot.transform,
-                136f, 68f, 388f, 46f, "消耗 1 张永久解锁新形象（保留原形象，已拥有免费切换）", 19f, AppearanceUiArt.MutedInk, TextAlignmentOptions.MidlineLeft);
+                136f, 68f, 388f, 46f, UiText.Get(UiTextIds.UI_GAMEPLAY_0126), 19f, AppearanceUiArt.MutedInk, TextAlignmentOptions.MidlineLeft);
             _cardInfoLine2.richText = false;
             _cardInfoLine2.textWrappingMode = TextWrappingModes.Normal;
             _cardInfoLine2.enableAutoSizing = true;
@@ -454,21 +455,21 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             _cardInfoLine2.fontSizeMax = 19f;
 
             _buyMallBtn = AppearanceUiArt.GoldMallButton(cardSlot.transform, "AppearanceOpenMall",
-                "商城购买 ¥10", 534f, 34f, 202f, 68f, HandleOpenMallClicked, fontSize: 23f);
+                UiText.Get(UiTextIds.UI_GAMEPLAY_0127), 534f, 34f, 202f, 68f, HandleOpenMallClicked, fontSize: 23f);
             _buyMallLabel = _buyMallBtn.GetComponentInChildren<TMP_Text>(true);
             _corePreviewBadge = QdaoUguiFactory.CreateText("CorePreviewBadge", cardSlot.transform,
-                534f, 34f, 202f, 68f, "首测预览\n未开直充", 20f,
+                534f, 34f, 202f, 68f, UiText.Get(UiTextIds.UI_GAMEPLAY_0128), 20f,
                 AppearanceUiArt.JadeInk, TextAlignmentOptions.Center);
             _corePreviewBadge.gameObject.SetActive(false);
 
             // 底部双主操作按钮（固定位置，绝不被人物背景挤压）
             _trialBtn = AppearanceUiArt.ActionButton(mainRoot, "AppearanceStartTrial",
-                "免费试用 1 小时", 1338f, 676f, 314f, 78f, HandleStartTrialClicked, primary: false, fontSize: 26f);
+                UiText.Get(UiTextIds.UI_GAMEPLAY_0129), 1338f, 676f, 314f, 78f, HandleStartTrialClicked, primary: false, fontSize: 26f);
             _trialBtnImage = _trialBtn.GetComponent<Image>();
             _trialLabel = _trialBtn.GetComponentInChildren<TMP_Text>(true);
 
             _switchBtn = AppearanceUiArt.ActionButton(mainRoot, "AppearanceConfirmSwitch",
-                "切换永久形象（耗1张卡）", 1670f, 676f, 424f, 78f, HandleSwitchClicked, primary: true, fontSize: 26f);
+                UiText.Get(UiTextIds.UI_GAMEPLAY_0130), 1670f, 676f, 424f, 78f, HandleSwitchClicked, primary: true, fontSize: 26f);
             _switchLabel = _switchBtn.GetComponentInChildren<TMP_Text>(true);
 
             _status = QdaoUguiFactory.CreateText("AppearanceStatus", mainRoot,
@@ -510,7 +511,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                 AppearanceUiArt.LoadGameplay("title_plate"), (w - 420f) * 0.5f, -24f, 420f, 84f,
                 AppearanceUiArt.DeepJade, preserveAspect: false);
             var title = QdaoUguiFactory.CreateText("ConfirmTitle", titlePlate.transform,
-                20f, 16f, 380f, 50f, "确认易容", 34f, AppearanceUiArt.WarmCream, TextAlignmentOptions.Center);
+                20f, 16f, 380f, 50f, UiText.Get(UiTextIds.UI_GAMEPLAY_0131), 34f, AppearanceUiArt.WarmCream, TextAlignmentOptions.Center);
             title.richText = false;
             title.fontStyle = FontStyles.Bold;
             _confirmCloseBtn = AppearanceUiArt.CloseButton(box, "AppearanceConfirmClose", w - 80f, 14f, 64f, HandleDismissOverlay);
@@ -521,7 +522,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             _confirmOldPortrait = QdaoUguiFactory.CreateImage("OldPortrait", oldFrame.transform, 10f, 10f, 170f, 170f, null);
             _confirmOldPortrait.preserveAspect = true;
             var oldMiss = QdaoUguiFactory.CreateText("OldMissing", oldFrame.transform, 10f, 68f, 170f, 54f,
-                "暂无立绘", 22f, AppearanceUiArt.MutedInk, TextAlignmentOptions.Center);
+                UiText.Get(UiTextIds.UI_GAMEPLAY_0132), 22f, AppearanceUiArt.MutedInk, TextAlignmentOptions.Center);
             oldMiss.richText = false;
             _confirmOldMissing = oldMiss.gameObject;
             _confirmOldName = QdaoUguiFactory.CreateText("OldName", box, 98f, 286f, 290f, 36f,
@@ -538,7 +539,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             _confirmNewPortrait = QdaoUguiFactory.CreateImage("NewPortrait", newFrame.transform, 10f, 10f, 170f, 170f, null);
             _confirmNewPortrait.preserveAspect = true;
             var newMiss = QdaoUguiFactory.CreateText("NewMissing", newFrame.transform, 10f, 68f, 170f, 54f,
-                "暂无立绘", 22f, AppearanceUiArt.MutedInk, TextAlignmentOptions.Center);
+                UiText.Get(UiTextIds.UI_GAMEPLAY_0132), 22f, AppearanceUiArt.MutedInk, TextAlignmentOptions.Center);
             newMiss.richText = false;
             _confirmNewMissing = newMiss.gameObject;
             _confirmNewName = QdaoUguiFactory.CreateText("NewName", box, 592f, 286f, 290f, 36f,
@@ -552,9 +553,9 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             _confirmBodyText.lineSpacing = 8f;
 
             _confirmCancelBtn = AppearanceUiArt.ActionButton(box, "AppearanceConfirmCancel",
-                "再想想", 170f, 454f, 280f, 68f, HandleDismissOverlay, primary: false, fontSize: 26f);
+                UiText.Get(UiTextIds.UI_GAMEPLAY_0133), 170f, 454f, 280f, 68f, HandleDismissOverlay, primary: false, fontSize: 26f);
             _confirmSubmitBtn = AppearanceUiArt.ActionButton(box, "AppearanceConfirmSubmit",
-                "确认切换", 530f, 454f, 280f, 68f, HandleConfirmSwitchSubmit, primary: true, fontSize: 26f);
+                UiText.Get(UiTextIds.UI_GAMEPLAY_0134), 530f, 454f, 280f, 68f, HandleConfirmSwitchSubmit, primary: true, fontSize: 26f);
 
             _confirmControls = new Selectable[] { _confirmCancelBtn, _confirmSubmitBtn, _confirmCloseBtn };
             _confirmOverlay = root.gameObject;
@@ -573,7 +574,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                 AppearanceUiArt.LoadGameplay("title_plate"), (w - 420f) * 0.5f, -24f, 420f, 84f,
                 AppearanceUiArt.DeepJade, preserveAspect: false);
             var title = QdaoUguiFactory.CreateText("NoCardTitle", titlePlate.transform,
-                20f, 16f, 380f, 50f, "形象卡不足", 34f, AppearanceUiArt.WarmCream, TextAlignmentOptions.Center);
+                20f, 16f, 380f, 50f, UiText.Get(UiTextIds.UI_GAMEPLAY_0135), 34f, AppearanceUiArt.WarmCream, TextAlignmentOptions.Center);
             title.richText = false;
             title.fontStyle = FontStyles.Bold;
 
@@ -585,7 +586,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                 AppearanceUiArt.LoadCardIcon(), 44f, 32f, 132f, 132f, Color.white, preserveAspect: true);
 
             var itemName = QdaoUguiFactory.CreateText("NoCardItemName", showcase.transform,
-                208f, 24f, 420f, 44f, "角色形象卡", 32f, AppearanceUiArt.DeepJade, TextAlignmentOptions.MidlineLeft);
+                208f, 24f, 420f, 44f, UiText.Get(UiTextIds.GAME_SPIRITSHOP_0038), 32f, AppearanceUiArt.DeepJade, TextAlignmentOptions.MidlineLeft);
             itemName.richText = false;
             itemName.fontStyle = FontStyles.Bold;
 
@@ -593,23 +594,23 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                 AppearanceUiArt.LoadAppearance("appearance_badge_trialing"),
                 208f, 78f, 300f, 48f, AppearanceUiArt.CrimsonInk);
             _noCardPriceBadgeLabel = QdaoUguiFactory.CreateText("NoCardPriceLabel", priceTag.transform,
-                16f, 0f, 268f, 48f, "官方商城 · 10元 / 张", 22f, AppearanceUiArt.WarmCream, TextAlignmentOptions.Center);
+                16f, 0f, 268f, 48f, UiText.Get(UiTextIds.UI_GAMEPLAY_0136), 22f, AppearanceUiArt.WarmCream, TextAlignmentOptions.Center);
             _noCardPriceBadgeLabel.richText = false;
 
             _noCardOwnedLabel = QdaoUguiFactory.CreateText("NoCardOwned", showcase.transform,
-                208f, 136f, 420f, 36f, "背包当前持有：0 张", 23f, AppearanceUiArt.MutedInk, TextAlignmentOptions.MidlineLeft);
+                208f, 136f, 420f, 36f, UiText.Get(UiTextIds.UI_GAMEPLAY_0137), 23f, AppearanceUiArt.MutedInk, TextAlignmentOptions.MidlineLeft);
             _noCardOwnedLabel.richText = false;
 
             var note = QdaoUguiFactory.CreateText("NoCardNote", box, 90f, 314f, w - 180f, 76f,
-                "背包中暂无角色形象卡，前往官方商城购买后即可永久解锁并切换角色形象。",
+                UiText.Get(UiTextIds.UI_GAMEPLAY_0138),
                 24f, AppearanceUiArt.JadeInk, TextAlignmentOptions.Center);
             note.richText = false;
             note.textWrappingMode = TextWrappingModes.Normal;
 
             _noCardCancelBtn = AppearanceUiArt.ActionButton(box, "AppearanceNoCardCancel",
-                "取消", 150f, 412f, 260f, 68f, HandleDismissOverlay, primary: false, fontSize: 26f);
+                UiText.Get(UiTextIds.COMMON_CANCEL), 150f, 412f, 260f, 68f, HandleDismissOverlay, primary: false, fontSize: 26f);
             _noCardMallBtn = AppearanceUiArt.GoldMallButton(box, "AppearanceNoCardGoMall",
-                "前往官方商城", 480f, 412f, 300f, 68f, HandleOpenMallClicked, fontSize: 26f);
+                UiText.Get(UiTextIds.UI_GAMEPLAY_0139), 480f, 412f, 300f, 68f, HandleOpenMallClicked, fontSize: 26f);
 
             _noCardControls = new Selectable[] { _noCardCancelBtn, _noCardMallBtn, _noCardCloseBtn };
             _noCardOverlay = root.gameObject;
@@ -626,7 +627,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
 
             // 顶部：返回、人物名与故事篇名、独立跳过按钮
             _storyBackBtn = AppearanceUiArt.ActionButton(box, "AppearanceStoryBack",
-                "返回", 76f, 46f, 160f, 60f, () => HandleCloseStory(AppearanceStoryCloseReason.Back),
+                UiText.Get(UiTextIds.UI_GAMEPLAY_0140), 76f, 46f, 160f, 60f, () => HandleCloseStory(AppearanceStoryCloseReason.Back),
                 primary: false, fontSize: 25f);
 
             _storyTitleText = QdaoUguiFactory.CreateText("StoryTitle", box,
@@ -639,7 +640,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             _storyCharacterText.richText = false;
 
             _storySkipBtn = AppearanceUiArt.ActionButton(box, "AppearanceStorySkip",
-                "跳过", w - 236f, 46f, 160f, 60f, () => HandleCloseStory(AppearanceStoryCloseReason.Skip),
+                UiText.Get(UiTextIds.UI_GAMEPLAY_0141), w - 236f, 46f, 160f, 60f, () => HandleCloseStory(AppearanceStoryCloseReason.Skip),
                 primary: false, fontSize: 25f);
 
             // 中间：可纵向滚动故事正文（支持字体放大与触屏/滚轮滚动）
@@ -686,7 +687,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
 
             // 底部：查看形象（在 BuildReadingOverlays 挂载）+ 读完返回
             _storyFinishBtn = AppearanceUiArt.ActionButton(box, "AppearanceStoryFinish",
-                "读完返回", 668f, 706f, 320f, 68f,
+                UiText.Get(UiTextIds.UI_GAMEPLAY_0142), 668f, 706f, 320f, 68f,
                 () => HandleCloseStory(AppearanceStoryCloseReason.Finished), primary: true, fontSize: 27f);
 
             _storyControls = new Selectable[] { _storyBackBtn, _storyFinishBtn, _storySkipBtn };
@@ -1070,8 +1071,8 @@ namespace MmorpgClient.UI.Ugui.Gameplay
 
             if (info == null)
             {
-                _listCountLabel.text = "可选形象";
-                _previewName.text = _client?.InfoPending == true ? "正在读取形象" : "读取形象失败";
+                _listCountLabel.text = UiText.Get(UiTextIds.UI_GAMEPLAY_0119);
+                _previewName.text = _client?.InfoPending == true ? UiText.Get(UiTextIds.UI_GAMEPLAY_0143) : UiText.Get(UiTextIds.UI_GAMEPLAY_0144);
                 _previewArchiveTag.text = "";
                 _previewDesc.text = "";
                 _previewStatus.text = "";
@@ -1079,8 +1080,8 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                 _previewMissingBox.SetActive(false);
                 _trialBannerRoot.SetActive(false);
                 HideBiographySection();
-                _cardInfoLine1.text = "角色形象卡  背包持有：—";
-                _cardInfoLine2.text = "消耗 1 张永久解锁新形象（保留原形象，已拥有免费切换）";
+                _cardInfoLine1.text = UiText.Get(UiTextIds.UI_GAMEPLAY_0125);
+                _cardInfoLine2.text = UiText.Get(UiTextIds.UI_GAMEPLAY_0126);
                 _trialBtn.interactable = false;
                 _switchBtn.interactable = false;
                 _buyMallBtn.interactable = false;
@@ -1100,7 +1101,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                 var e = info.Appearances[i];
                 if (e.Owned || e.AppearanceId == info.PermanentAppearanceId) ownedTotal++;
             }
-            _listCountLabel.text = $"角色衣柜 · 已收集 {ownedTotal}/{info.Appearances.Count}";
+            _listCountLabel.text = UiText.Format(UiTextIds.UI_GAMEPLAY_0145,ownedTotal,info.Appearances.Count);
             _readOnlyRetryButton.gameObject.SetActive(info.Appearances.Count == 0);
             _readOnlyRetryButton.interactable = _client.Ready && !_client.InfoPending;
             CharacterAppearanceEntry selected = FindEntry(info, _state.SelectedAppearanceId);
@@ -1122,38 +1123,38 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                 if (isTrialing)
                 {
                     string permanentName = ResolveEntryName(info, info.PermanentAppearanceId);
-                    _previewStatus.text = $"当前正在免费试用该形象，到期将自动恢复为【{permanentName}】";
+                    _previewStatus.text = UiText.Format(UiTextIds.UI_GAMEPLAY_0146,permanentName);
                     _previewStatus.color = AppearanceUiArt.CrimsonInk;
                 }
                 else if (isPermanent)
                 {
-                    _previewStatus.text = "状态：使用中（永久已拥有）";
+                    _previewStatus.text = UiText.Get(UiTextIds.UI_GAMEPLAY_0147);
                     _previewStatus.color = AppearanceUiArt.TrialGreen;
                 }
                 else if (isOwned)
                 {
-                    _previewStatus.text = "状态：已永久拥有（可随时免费切换，0 消耗）";
+                    _previewStatus.text = UiText.Get(UiTextIds.UI_GAMEPLAY_0148);
                     _previewStatus.color = AppearanceUiArt.TrialGreen;
                 }
                 else if (!selected.CardUnlockable)
                 {
                     _previewStatus.text = selected.TrialUsed
                         ? (lightCardTrialRemaining > 0
-                            ? $"状态：未获得（专属玩法解锁；轻享卡本周剩余 {lightCardTrialRemaining}/{info.LightCardTrialQuota} 次随心试穿）"
-                            : "状态：未获得（专属玩法/活动解锁，已试用过）")
-                        : "状态：未获得（专属玩法/活动解锁，可免费试用 1 小时）";
+                            ? UiText.Format(UiTextIds.UI_GAMEPLAY_0149,lightCardTrialRemaining,info.LightCardTrialQuota)
+                            : UiText.Get(UiTextIds.UI_GAMEPLAY_0150))
+                        : UiText.Get(UiTextIds.UI_GAMEPLAY_0151);
                     _previewStatus.color = lightCardTrialRemaining > 0 || !selected.TrialUsed ? AppearanceUiArt.TrialGreen : AppearanceUiArt.MutedInk;
                 }
                 else if (selected.TrialUsed)
                 {
                     _previewStatus.text = lightCardTrialRemaining > 0
-                        ? $"状态：未获得（轻享卡本周剩余 {lightCardTrialRemaining}/{info.LightCardTrialQuota} 次随心试穿，或耗形象卡永久解锁）"
-                        : "状态：未获得（已免费试用过，消耗形象卡可永久解锁）";
+                        ? UiText.Format(UiTextIds.UI_GAMEPLAY_0152,lightCardTrialRemaining,info.LightCardTrialQuota)
+                        : UiText.Get(UiTextIds.UI_GAMEPLAY_0153);
                     _previewStatus.color = lightCardTrialRemaining > 0 ? AppearanceUiArt.TrialGreen : AppearanceUiArt.MutedInk;
                 }
                 else
                 {
-                    _previewStatus.text = "状态：未获得（可免费试用 1 小时 / 消耗形象卡永久解锁）";
+                    _previewStatus.text = UiText.Get(UiTextIds.UI_GAMEPLAY_0154);
                     _previewStatus.color = AppearanceUiArt.TrialGreen;
                 }
 
@@ -1169,12 +1170,12 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                 else
                 {
                     HideBiographySection();
-                    _previewArchiveTag.text = "暂无人物志";
+                    _previewArchiveTag.text = UiText.Get(UiTextIds.UI_GAMEPLAY_0155);
                 }
             }
             else
             {
-                _previewName.text = "暂无可展示形象";
+                _previewName.text = UiText.Get(UiTextIds.UI_GAMEPLAY_0156);
                 _previewDesc.text = "";
                 _previewStatus.text = "";
                 ClearPreviewPortrait();
@@ -1183,10 +1184,10 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             }
 
             uint requiredCards = info.CardItemCount > 0 ? info.CardItemCount : 1u;
-            string priceText = info.MallPriceFen > 0 ? AppearanceModels.FormatPriceYuan(info.MallPriceFen) : "价格待同步";
-            _cardInfoLine1.text = $"角色形象卡  背包持有：{info.OwnedCardCount} 张";
-            _cardInfoLine2.text = $"消耗 {requiredCards} 张永久解锁新形象（保留原形象，已拥有免费切换）";
-            _buyMallLabel.text = $"商城购买 {priceText}";
+            string priceText = info.MallPriceFen > 0 ? AppearanceModels.FormatPriceYuan(info.MallPriceFen) : UiText.Get(UiTextIds.UI_GAMEPLAY_0157);
+            _cardInfoLine1.text = UiText.Format(UiTextIds.UI_GAMEPLAY_0158,info.OwnedCardCount);
+            _cardInfoLine2.text = UiText.Format(UiTextIds.UI_GAMEPLAY_0159,requiredCards);
+            _buyMallLabel.text = UiText.Format(UiTextIds.UI_GAMEPLAY_0160,priceText);
             _buyMallBtn.interactable = _client.Ready && !_client.RequiresReconnect &&
                 ((info.MallSkuId != 0 && info.MallPriceFen > 0)
                     || (MmorpgClient.UI.Ugui.SpiritShop.SpiritShopUiRoot.Instance?.Client?.IsSupported == true));
@@ -1212,12 +1213,12 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                 var trialSprite = AppearanceUiArt.LoadGameplay(trialEnabled ? "button_secondary" : "button_disabled");
                 if (trialSprite != null) _trialBtnImage.sprite = trialSprite;
             }
-            _trialLabel.text = isTargetPermanent ? "当前使用中"
-                : isTargetOwned ? "已拥有（免费切换）"
-                : isTargetTrialing ? "正在免费试用中"
-                : canUseLightCardTrial ? $"轻享试穿 ({extraTrialLeft}/{info.LightCardTrialQuota})"
-                : isTargetTrialUsed ? "该形象已试用过"
-                : "免费试用 1 小时";
+            _trialLabel.text = isTargetPermanent ? UiText.Get(UiTextIds.UI_GAMEPLAY_0161)
+                : isTargetOwned ? UiText.Get(UiTextIds.UI_GAMEPLAY_0162)
+                : isTargetTrialing ? UiText.Get(UiTextIds.UI_GAMEPLAY_0163)
+                : canUseLightCardTrial ? UiText.Format(UiTextIds.UI_GAMEPLAY_0164,extraTrialLeft,info.LightCardTrialQuota)
+                : isTargetTrialUsed ? UiText.Get(UiTextIds.UI_GAMEPLAY_0165)
+                : UiText.Get(UiTextIds.UI_GAMEPLAY_0129);
             _trialLabel.color = trialEnabled ? AppearanceUiArt.JadeInk : AppearanceUiArt.MutedInk;
             if (_adTrialBtn != null)
             {
@@ -1230,11 +1231,11 @@ namespace MmorpgClient.UI.Ugui.Gameplay
 
             bool canSwitch = !busy && selected != null && !isTargetPermanent && (isTargetOwned || isTargetCardUnlockable);
             _switchBtn.interactable = canSwitch;
-            _switchLabel.text = _client.ActionPending ? "处理中…"
-                : isTargetPermanent ? "当前使用中"
-                : isTargetOwned ? "免费切换"
-                : !isTargetCardUnlockable ? "专属玩法解锁"
-                : $"解锁并切换（耗{requiredCards}张卡）";
+            _switchLabel.text = _client.ActionPending ? UiText.Get(UiTextIds.UI_GAMEPLAY_0166)
+                : isTargetPermanent ? UiText.Get(UiTextIds.UI_GAMEPLAY_0161)
+                : isTargetOwned ? UiText.Get(UiTextIds.UI_GAMEPLAY_0167)
+                : !isTargetCardUnlockable ? UiText.Get(UiTextIds.UI_GAMEPLAY_0168)
+                : UiText.Format(UiTextIds.UI_GAMEPLAY_0169,requiredCards);
 
             UpdateStatusText();
             RenderSeriesUi(info);
@@ -1269,18 +1270,18 @@ namespace MmorpgClient.UI.Ugui.Gameplay
 
                 ApplyOverlayPortrait(_confirmOldPortrait, _confirmOldMissing, oldId);
                 ApplyOverlayPortrait(_confirmNewPortrait, _confirmNewMissing, newId);
-                _confirmOldName.text = $"原形象 · {oldName}";
-                _confirmNewName.text = $"新形象 · {newName}";
+                _confirmOldName.text = UiText.Format(UiTextIds.UI_GAMEPLAY_0170,oldName);
+                _confirmNewName.text = UiText.Format(UiTextIds.UI_GAMEPLAY_0171,newName);
                 _confirmBodyText.text =
-                    $"将消耗 {requiredCards} 张【角色形象卡】，永久解锁并切换为【{newName}】。\n" +
-                    $"原形象【{oldName}】将保留在你的角色衣柜中，之后可随时免费切换。";
+                    UiText.Format(UiTextIds.UI_GAMEPLAY_0172,requiredCards,newName) +
+                    UiText.Format(UiTextIds.UI_GAMEPLAY_0173,oldName);
                 _confirmSubmitBtn.interactable = _client != null && _client.Ready && !_client.ActionPending;
             }
 
             if (_state.IsNoCardGuideOpen && info != null)
             {
-                _noCardPriceBadgeLabel.text = $"官方商城 · {priceText} / 张";
-                _noCardOwnedLabel.text = $"背包当前持有：{info.OwnedCardCount} 张";
+                _noCardPriceBadgeLabel.text = UiText.Format(UiTextIds.UI_GAMEPLAY_0174,priceText);
+                _noCardOwnedLabel.text = UiText.Format(UiTextIds.UI_GAMEPLAY_0175,info.OwnedCardCount);
                 _noCardMallBtn.interactable = _client.Ready && !_client.RequiresReconnect &&
                     info.MallSkuId != 0 && info.MallPriceFen > 0;
             }
@@ -1289,7 +1290,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             {
                 _storyTitleText.text = bio.StoryTitle;
                 _storyCharacterText.text = $"{bio.DisplayArchiveName} · {bio.OriginalTitle}";
-                _storyRecapLabel.text = $"【人物背景】{bio.BackgroundSummary}";
+                _storyRecapLabel.text = UiText.Format(UiTextIds.UI_GAMEPLAY_0176,bio.BackgroundSummary);
                 _storyBodyText.text = bio.StoryBody;
                 RefreshStoryScrollLayout();
             }
@@ -1393,13 +1394,13 @@ namespace MmorpgClient.UI.Ugui.Gameplay
 
                 if (AppearanceBiographyCatalog.TryGetByRawAppearanceId(entry.AppearanceId, out var bio))
                 {
-                    row.SubText.text = $"人物背景 · {bio.ArchiveName}";
+                    row.SubText.text = UiText.Format(UiTextIds.UI_GAMEPLAY_0177,bio.ArchiveName);
                     row.SubText.color = AppearanceUiArt.TrialGreen;
                 }
                 else
                 {
                     var series = AppearanceSeriesModels.FindSeries(info, entry.SeriesId);
-                    row.SubText.text = series != null ? $"系列 · {series.Name}" : "暂无人物志";
+                    row.SubText.text = series != null ? UiText.Format(UiTextIds.UI_GAMEPLAY_0178,series.Name) : UiText.Get(UiTextIds.UI_GAMEPLAY_0155);
                     row.SubText.color = AppearanceUiArt.MutedInk;
                 }
 
@@ -1463,7 +1464,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                 avatarImg.preserveAspect = true;
                 avatarImg.enabled = false;
                 var avatarMiss = QdaoUguiFactory.CreateText("AvatarMissing", avatarFrame.transform, 4f, 22f, 70f, 34f,
-                    "缺图", 18f, AppearanceUiArt.MutedInk, TextAlignmentOptions.Center);
+                    UiText.Get(UiTextIds.UI_GAMEPLAY_0117), 18f, AppearanceUiArt.MutedInk, TextAlignmentOptions.Center);
                 avatarMiss.richText = false;
 
                 var nameLabel = QdaoUguiFactory.CreateText("Name", btn.transform,
@@ -1542,7 +1543,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             if (_loadedPreviewPortraitSprite == null)
             {
                 var label = _previewMissingBox.GetComponentInChildren<TMP_Text>(true);
-                if (label != null) label.text = _previewName.text + "\n形象资源暂不可用";
+                if (label != null) label.text = _previewName.text + UiText.Get(UiTextIds.UI_GAMEPLAY_0179);
             }
         }
 
@@ -1602,16 +1603,16 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                 if (_compactLayout && !viewingTrialTarget && _client?.Info != null)
                 {
                     string trialName = ResolveEntryName(_client.Info, _client.Info.TrialAppearanceId);
-                    _trialCountdownText.text = $"试用 {trialName} · 剩 {countdown}";
+                    _trialCountdownText.text = UiText.Format(UiTextIds.UI_GAMEPLAY_0180,trialName,countdown);
                 }
                 else
                 {
                     _trialCountdownText.text = _compactLayout
-                        ? $"试用中 · 剩 {countdown}"
-                        : $"试用中 · 剩余 {countdown}";
+                        ? UiText.Format(UiTextIds.UI_GAMEPLAY_0181,countdown)
+                        : UiText.Format(UiTextIds.UI_GAMEPLAY_0182,countdown);
                 }
                 if (_compactLayout && viewingTrialTarget && _previewStatus != null)
-                    _previewStatus.text = "试用中 · 剩余 " + countdown;
+                    _previewStatus.text = UiText.Get(UiTextIds.UI_GAMEPLAY_0183) + countdown;
             }
             if (activeChanged) MarkReadingLayoutDirty();
         }

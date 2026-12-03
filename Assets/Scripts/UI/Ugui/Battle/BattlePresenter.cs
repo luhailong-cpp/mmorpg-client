@@ -5,6 +5,7 @@ using MmorpgClient.UI.Ugui.Tweening;
 using UnityEngine;
 using MmorpgClient.Game.Battle.Presentation;
 using Image = UnityEngine.UI.Image;
+using MmorpgClient.Localization;
 
 namespace MmorpgClient.UI.Ugui.Battle
 {
@@ -363,13 +364,13 @@ namespace MmorpgClient.UI.Ugui.Battle
                 {
                     string skillName = SkillUiRoot.FindPresentation(beat.SkillId)?.name ?? SkillCatalog.Name(beat.SkillId);
                     if (IsMirrorCast(beat))
-                        PlayCast(beat, actor, $"复制施放【{skillName}】", $"【复制】{skillName}");
+                        PlayCast(beat, actor, UiText.Format(UiTextIds.UI_BATTLE_0032,skillName), UiText.Format(UiTextIds.UI_BATTLE_0033,skillName));
                     else
-                        PlayCast(beat, actor, $"施放 {skillName}");
+                        PlayCast(beat, actor, UiText.Format(UiTextIds.UI_BATTLE_0034,skillName));
                     break;
                 }
                 case BeatKind.Item:
-                    PlayCast(beat, actor, $"使用 道具{beat.ItemId}");
+                    PlayCast(beat, actor, UiText.Format(UiTextIds.UI_BATTLE_0035,beat.ItemId));
                     break;
                 case BeatKind.Death:
                     Log($"{Name(beat.ActorId)} 阵亡");
@@ -629,7 +630,7 @@ namespace MmorpgClient.UI.Ugui.Battle
                                 : DamageNumberFocusMode.None;
                             view.ShowNumber(target.Value, target.IsCrit ? NumberKind.Crit : NumberKind.Normal, groupX, delay, focusMode);
                         }
-                        string focusTag = target.IsPrimaryFocus ? "(聚火)" : target.IsSplashReduced ? "(溅射60%)" : string.Empty;
+                        string focusTag = target.IsPrimaryFocus ? UiText.Get(UiTextIds.UI_BATTLE_0036) : target.IsSplashReduced ? UiText.Get(UiTextIds.UI_BATTLE_0037) : string.Empty;
                         Log($"{Name(target.ActorId)} 受到 {target.Value} 伤害{(target.IsCrit ? "(暴击)" : string.Empty)}{focusTag}");
                         if (target.IsCrit) anyCrit = true;
                         break;
@@ -662,7 +663,7 @@ namespace MmorpgClient.UI.Ugui.Battle
                         Log($"{Name(target.ActorId)} 闪避");
                         break;
                     case TargetEffect.Resist:
-                        const string resistLabel = "不可复制/免疫";
+                        string resistLabel = UiText.Get(UiTextIds.UI_BATTLE_0038);
                         view?.SpawnFloatText(resistLabel, BattleUiStyle.WarnText, false);
                         Log($"{Name(target.ActorId)} {resistLabel}");
                         break;
@@ -698,7 +699,7 @@ namespace MmorpgClient.UI.Ugui.Battle
                         Log($"{Name(target.ActorId)} {(target.Value == 0 ? "返回战场" : "离场")}");
                         break;
                     case TargetEffect.Shield:
-                        view?.SpawnFloatText($"护盾 {target.ShieldAfter}", BattleUiStyle.WarnText, false);
+                        view?.SpawnFloatText(UiText.Format(UiTextIds.UI_BATTLE_0039,target.ShieldAfter), BattleUiStyle.WarnText, false);
                         Log($"{Name(target.ActorId)} 护盾剩余 {target.ShieldAfter}");
                         break;
                 }
@@ -766,7 +767,7 @@ namespace MmorpgClient.UI.Ugui.Battle
         private string Name(ulong actorId)
         {
             string name = _resolveName?.Invoke(actorId);
-            return string.IsNullOrEmpty(name) ? $"单位{actorId}" : name;
+            return string.IsNullOrEmpty(name) ? UiText.Format(UiTextIds.GAME_BATTLE_0089,actorId) : name;
         }
 
         private void Log(string line)

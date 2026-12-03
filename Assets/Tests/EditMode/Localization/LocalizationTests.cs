@@ -1,11 +1,16 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using Chatpb;
+using Mailpb;
 using MmorpgClient.Core;
 using MmorpgClient.Game.Common;
+using MmorpgClient.Game.Mail;
 using MmorpgClient.Game.Role;
+using MmorpgClient.Game.Social;
 using MmorpgClient.Localization;
 using MmorpgClient.Localization.Generated;
+using MmorpgClient.Table;
 using NUnit.Framework;
 
 namespace MmorpgClient.Tests.EditMode.Localization
@@ -209,6 +214,107 @@ namespace MmorpgClient.Tests.EditMode.Localization
             Assert.That(UiLanguageCatalog.NormalizeOrDefault(null), Is.EqualTo(UiLanguageCatalog.DefaultLanguage));
             Assert.That(UiLanguageCatalog.BinaryFileName("en"), Is.EqualTo("locale_en.pb"));
             Assert.That(UiLanguageCatalog.BinaryFileName("unknown"), Is.EqualTo("locale_zh_cn.pb"));
+        }
+
+        [Test]
+        public void ConfigTableLocalizationAppliesAndHotSwitchesAcrossRealTables()
+        {
+            string tablesDir = Path.Combine(Path.GetDirectoryName(_localizationDir), "Tables");
+            PetTableManager.Instance.Load(tablesDir, useBinary: true);
+            EquipSlotTableManager.Instance.Load(tablesDir, useBinary: true);
+
+            byte[] zhBytes = File.ReadAllBytes(Path.Combine(_localizationDir, UiLanguageCatalog.BinaryFileName(UiLanguageCatalog.ZhCn)));
+            byte[] enBytes = File.ReadAllBytes(Path.Combine(_localizationDir, UiLanguageCatalog.BinaryFileName(UiLanguageCatalog.En)));
+
+            UiText.LoadPackBytes(zhBytes);
+            int zhApplied = TableLocalizationApplier.ApplyToLoadedTables();
+            Assert.That(zhApplied, Is.GreaterThan(0));
+            Assert.That(PetTableManager.Instance.FindById(6u).Name, Is.EqualTo("绛铃"));
+            Assert.That(EquipSlotTableManager.Instance.FindById(3u).Name, Is.EqualTo("武器"));
+
+            UiText.LoadPackBytes(enBytes);
+            TableLocalizationApplier.ApplyToLoadedTables();
+            Assert.That(PetTableManager.Instance.FindById(6u).Name, Is.EqualTo("Crimson Bell"));
+            Assert.That(EquipSlotTableManager.Instance.FindById(3u).Name, Is.EqualTo("Weapon"));
+
+            UiText.LoadPackBytes(zhBytes);
+            TableLocalizationApplier.ApplyToLoadedTables();
+            Assert.That(PetTableManager.Instance.FindById(6u).Name, Is.EqualTo("绛铃"));
+            Assert.That(EquipSlotTableManager.Instance.FindById(3u).Name, Is.EqualTo("武器"));
+        }
+
+        [Test]
+        public void ServerSystemMailAndNoticeTokensResolveAndPreventPlayerSpoofing()
+        {
+            byte[] zhBytes = File.ReadAllBytes(Path.Combine(_localizationDir, UiLanguageCatalog.BinaryFileName(UiLanguageCatalog.ZhCn)));
+            byte[] enBytes = File.ReadAllBytes(Path.Combine(_localizationDir, UiLanguageCatalog.BinaryFileName(UiLanguageCatalog.En)));
+            UiText.LoadPackBytes(zhBytes);
+
+            // 1. 服务端系统邮件（模板令牌 + 配置表单元格令牌 + 传统纯文本向后兼容）
+            var rankMail = MailClient.Map(new MailView
+            {
+                MailId = 1001UL,
+                Kind = MailKind.System,
+                Title = "@@i18n:201001",
+                Body = "@@i18n:201002",
+            });
+            var tourneyMail = MailClient.Map(new MailView
+            {
+                MailId = 1002UL,
+                Kind = MailKind.Personal,
+                Title = "@@i18n:tbl:TournamentReward:1:mail_title",
+                Body = "@@i18n:tbl:TournamentReward:1:mail_body",
+            });
+            var legacyMail = MailClient.Map(new MailView
+            {
+                MailId = 1003UL,
+                Kind = MailKind.System,
+                Title = "传统中文活动标题",
+                Body = "传统中文活动正文",
+            });
+
+            Assert.That(rankMail.Title, Is.EqualTo("排行榜结算奖励"));
+            Assert.That(rankMail.Sender, Is.EqualTo("系统来信"));
+            Assert.That(tourneyMail.Title, Is.EqualTo("群仙问道赛·全服总冠军奖励"));
+            Assert.That(legacyMail.Title, Is.EqualTo("传统中文活动标题"));
+
+            // 2. 服务端全服系统公告（Sender=0 展开令牌）vs 普通玩家聊天（严禁展开防伪造）
+            var social = new SocialState();
+            social.Reset(888UL);
+            social.ApplyPushed(SocialChannel.World, new ChatMessage
+            {
+                SenderPlayerId = 0UL,
+                Channel = ChatChannelType.World,
+                Content = "@@i18n:200004|青风\\|一|墨渊|3|3",
+                SendTimeMs = 1000L,
+            });
+            social.ApplyPushed(SocialChannel.World, new ChatMessage
+            {
+                SenderPlayerId = 999UL,
+                Channel = ChatChannelType.World,
+                Content = "@@i18n:200004|伪造者|目标|3|3",
+                SendTimeMs = 2000L,
+            });
+
+            var worldMsgs = social.Messages(SocialChannel.World);
+            Assert.That(worldMsgs[0].Text, Is.EqualTo("【金帖生死状】青风|一 向 墨渊 掷出金帖生死状（3V3），名动天墉，点击观战！"));
+            Assert.That(worldMsgs[1].Text, Is.EqualTo("@@i18n:200004|伪造者|目标|3|3"));
+
+            // 3. 热切英文后，已有系统邮件与系统公告同步刷新，普通玩家消息不变
+            UiText.LoadPackBytes(enBytes);
+            rankMail.RefreshLocalized();
+            tourneyMail.RefreshLocalized();
+            legacyMail.RefreshLocalized();
+            social.RefreshLocalizedMessages();
+
+            Assert.That(rankMail.Title, Is.EqualTo("Ranking Settlement Reward"));
+            Assert.That(rankMail.Sender, Is.EqualTo("System Mail"));
+            Assert.That(tourneyMail.Title, Is.EqualTo("Immortal Tournament · Grand Champion Reward"));
+            Assert.That(legacyMail.Title, Is.EqualTo("传统中文活动标题"));
+            Assert.That(social.Messages(SocialChannel.World)[0].Text,
+                Is.EqualTo("[Golden Duel] 青风|一 issued a Golden Challenge to 墨渊 (3v3)! Tap to spectate!"));
+            Assert.That(social.Messages(SocialChannel.World)[1].Text,
+                Is.EqualTo("@@i18n:200004|伪造者|目标|3|3"));
         }
 
         private static string FindStreamingLocalizationDir()

@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using MmorpgClient.Game;
 using UnityEngine;
+using MmorpgClient.Localization;
 
 namespace MmorpgClient.World.Tianyong
 {
@@ -262,7 +263,7 @@ namespace MmorpgClient.World.Tianyong
             float now = Time.realtimeSinceStartup;
             if (now < _nextControlledHintAt) return;
             _nextControlledHintAt = now + ControlledHintIntervalSeconds;
-            const string message = "当前处于沉默/受控状态，无法自由移动";
+            string message = UiText.Get(UiTextIds.WORLD_TIANYONG_0025);
             NavigationRejected?.Invoke(message);
             UiDomainEvents.PublishToast(message, isError: true);
         }
@@ -518,7 +519,7 @@ namespace MmorpgClient.World.Tianyong
                 _alreadyAtApproachTarget = true;
                 return false;
             }
-            if (_navigation.IsAuthoredFlat) NavigationRejected?.Invoke("目标不可到达");
+            if (_navigation.IsAuthoredFlat) NavigationRejected?.Invoke(UiText.Get(UiTextIds.WORLD_TIANYONG_0026));
             return false;
         }
 
@@ -677,7 +678,7 @@ namespace MmorpgClient.World.Tianyong
                 }
                 if (_navigation != null && _navigation.IsAuthoredFlat && !_serverDriven)
                 {
-                    const string message = "目标不可到达";
+                    string message = UiText.Get(UiTextIds.WORLD_TIANYONG_0026);
                     NavigationRejected?.Invoke(message);
                     UiDomainEvents.PublishToast(message, isError: true);
                 }

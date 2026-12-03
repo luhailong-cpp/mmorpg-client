@@ -7,6 +7,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 using static MmorpgClient.UI.Ugui.Gameplay.GameplayUiArt;
+using MmorpgClient.Localization;
 
 namespace MmorpgClient.UI.Ugui.Rank
 {
@@ -30,7 +31,7 @@ namespace MmorpgClient.UI.Ugui.Rank
         /// </summary>
         public static readonly IReadOnlyList<(uint BoardType, string Label)> BoardTabs = new[]
         {
-            ((uint)RankBoardType.MatchPvpTeam, "PVP 匹配"),
+            ((uint)RankBoardType.MatchPvpTeam, UiText.Get(UiTextIds.UI_RANK_0002)),
             ((uint)RankBoardType.Match1V1, "PVP 1v1"),
             ((uint)RankBoardType.Match5V5, "PVP 5v5"),
         };
@@ -61,7 +62,7 @@ namespace MmorpgClient.UI.Ugui.Rank
             var frame = QdaoUguiFactory.CreateCenteredRect("RankFrame", _root, 1640, 924);
             var shell = QdaoWindowShellV3.MountCenteredOnFrame(
                 frame, 1640f, 924f, QdaoWindowShellKind.ArenaScroll, 1052f,
-                "论剑榜", Hide,
+                UiText.Get(UiTextIds.UI_RANK_0003), Hide,
                 shellObjectName: "RankShellV3",
                 titleObjectName: "RankTitleText",
                 closeButtonName: "CloseRank",
@@ -74,7 +75,7 @@ namespace MmorpgClient.UI.Ugui.Rank
             {
                 Art(frame, "main_frame", 0, 0, 1640, 924);
                 Art(frame, "title_plate", 62, -21, 480, 114);
-                _heading = Text(frame, "论剑榜", 100, -7, 400, 84, 49, Cream, alignment: TextAlignmentOptions.Center);
+                _heading = Text(frame, UiText.Get(UiTextIds.UI_RANK_0003), 100, -7, 400, 84, 49, Cream, alignment: TextAlignmentOptions.Center);
                 var close = Button(frame, "", 1516, 28, 76, 76, Hide, key: "close");
                 close.name = "CloseRank";
             }
@@ -87,12 +88,12 @@ namespace MmorpgClient.UI.Ugui.Rank
                 _boardTabs[i] = tab;
             }
             // 页签与副标题统一排入居中翠玉匾下方宣纸顶栏，零重叠
-            Text(frame, "全服排行 · 同分先达到者在前", 640, 82, 920, 44, 24, Muted, alignment: TextAlignmentOptions.MidlineRight);
+            Text(frame, UiText.Get(UiTextIds.UI_RANK_0004), 640, 82, 920, 44, 24, Muted, alignment: TextAlignmentOptions.MidlineRight);
 
             QdaoWindowShellV3.CreatePaperCard(frame, "RankListBg", 56f, 140f, 1528f, 560f, new Color(0.96f, 0.93f, 0.85f, 0.94f));
-            Text(frame, "名次", 96, 156, 140, 46, 27, Gold);
-            Text(frame, "道号", 260, 156, 560, 46, 27, Gold);
-            Text(frame, "论剑评分", 1120, 156, 340, 46, 27, Gold);
+            Text(frame, UiText.Get(UiTextIds.UI_RANK_0005), 96, 156, 140, 46, 27, Gold);
+            Text(frame, UiText.Get(UiTextIds.UI_RANK_0006), 260, 156, 560, 46, 27, Gold);
+            Text(frame, UiText.Get(UiTextIds.UI_RANK_0007), 1120, 156, 340, 46, 27, Gold);
             _list = QdaoUguiFactory.CreateRect("RankRows", frame, 76, 210, 1488, 470);
 
             QdaoWindowShellV3.CreatePaperCard(frame, "RankSelfBg", 56f, 716f, 1528f, 96f, new Color(0.96f, 0.93f, 0.85f, 0.94f));
@@ -101,14 +102,14 @@ namespace MmorpgClient.UI.Ugui.Rank
             _selfRating = Text(frame, "", 1120, 736, 340, 56, 30, Muted);
 
             _status = Text(frame, "", 76, 826, 470, 62, 24, Muted);
-            _refresh = Button(frame, "最新榜", 560, 824, 190, 66, () => RefreshRequested?.Invoke(), fontSize: 27);
+            _refresh = Button(frame, UiText.Get(UiTextIds.UI_RANK_0008), 560, 824, 190, 66, () => RefreshRequested?.Invoke(), fontSize: 27);
             _refresh.name = "RankRefresh";
-            _around = Button(frame, "我的附近", 760, 824, 190, 66, () => AroundRequested?.Invoke(), fontSize: 27);
+            _around = Button(frame, UiText.Get(UiTextIds.UI_RANKED_0081), 760, 824, 190, 66, () => AroundRequested?.Invoke(), fontSize: 27);
             _around.name = "RankAround";
-            _previous = Button(frame, "上一页", 970, 824, 190, 66, () => RequestPage(-1), fontSize: 27);
+            _previous = Button(frame, UiText.Get(UiTextIds.UI_CORELOOP_0296), 970, 824, 190, 66, () => RequestPage(-1), fontSize: 27);
             _previous.name = "RankPrevious";
             _pageLabel = Text(frame, "1 / 1", 1170, 824, 170, 66, 28, Muted, alignment: TextAlignmentOptions.Center);
-            _next = Button(frame, "下一页", 1350, 824, 190, 66, () => RequestPage(1), fontSize: 27);
+            _next = Button(frame, UiText.Get(UiTextIds.UI_CORELOOP_0297), 1350, 824, 190, 66, () => RequestPage(1), fontSize: 27);
             _next.name = "RankNext";
         }
 
@@ -150,8 +151,8 @@ namespace MmorpgClient.UI.Ugui.Rank
             RenderSelf(around?.Self ?? page?.Self, rankLimit);
             uint current = _client?.CurrentPage ?? 1;
             ulong pages = _client?.PageCount ?? 1UL;
-            _pageLabel.text = around != null ? "我的附近" : current + " / " + pages;
-            _heading.text = page?.State == RankGenerationState.RankGenerationSealed ? "论剑榜 · 已结算" : "论剑榜";
+            _pageLabel.text = around != null ? UiText.Get(UiTextIds.UI_RANKED_0081) : current + " / " + pages;
+            _heading.text = page?.State == RankGenerationState.RankGenerationSealed ? UiText.Get(UiTextIds.UI_RANK_0009) : UiText.Get(UiTextIds.UI_RANK_0003);
             _previous.interactable = !busy && page != null && current > 1;
             _next.interactable = !busy && page != null && current < pages && current < uint.MaxValue;
             _refresh.interactable = !busy;
@@ -179,15 +180,15 @@ namespace MmorpgClient.UI.Ugui.Rank
 
         /// <summary>服务端名字留空(补全失败 / 未登记)时回落成"道友 · 编号",不显示空行。</summary>
         public static string DisplayName(RankEntry entry) =>
-            string.IsNullOrWhiteSpace(entry.Name) ? "道友 · " + entry.EntityId : entry.Name;
+            string.IsNullOrWhiteSpace(entry.Name) ? UiText.Get(UiTextIds.GAME_GUILD_0118) + entry.EntityId : entry.Name;
 
         private void RenderSelf(RankEntry self, ulong rankLimit)
         {
             // 不在榜上:没有 self,或名次为 0 而又不是「排在精确名次上限之后」。
             if (self == null || (self.Rank == 0 && !self.BeyondRankLimit))
             {
-                _selfRank.text = "我的名次";
-                _selfName.text = _client?.Page == null && _client?.Around == null ? "" : "暂未上榜";
+                _selfRank.text = UiText.Get(UiTextIds.UI_RANK_0010);
+                _selfName.text = _client?.Page == null && _client?.Around == null ? "" : UiText.Get(UiTextIds.UI_RANKED_0079);
                 _selfRating.text = "";
                 return;
             }

@@ -10,6 +10,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
+using MmorpgClient.Localization;
 #if ENABLE_INPUT_SYSTEM
 using UnityEngine.InputSystem;
 #endif
@@ -50,7 +51,7 @@ namespace MmorpgClient.UI.Ugui.Mail
             ConfigureScaler(go.GetComponent<CanvasScaler>());
             var design=QdaoUguiFactory.CreateCenteredRect("DesignRoot",go.transform,2560,1080);
             _hud=QdaoUguiFactory.CreateStretch("HudRoot",design,Vector4.zero);QdaoUguiFactory.ConfigureHudCanvas(_hud);
-            var entry=GameplayUiArt.Button(_hud,"仙笺 [N]",EntryX,EntryY,BattleUiStyle.HudEntryWidth,BattleUiStyle.HudEntryHeight,Toggle,true,fontSize:32);
+            var entry=GameplayUiArt.Button(_hud,UiText.Get(UiTextIds.UI_MAIL_0003),EntryX,EntryY,BattleUiStyle.HudEntryWidth,BattleUiStyle.HudEntryHeight,Toggle,true,fontSize:32);
             entry.name="MailEntry";
             WorldHudNavigation.Register(WorldHudEntry.Mail,(RectTransform)entry.transform,entry,entry.GetComponentInChildren<TMP_Text>());
             _window=new MailWindow(design);_hud.gameObject.SetActive(false);
@@ -79,7 +80,7 @@ namespace MmorpgClient.UI.Ugui.Mail
             {
                 bool unseen=_client?.HasUnseenNotice==true;int unread=State.UnreadCount;
                 if(unseen!=_shownUnseen||unread!=_shownUnread)
-                {_shownUnseen=unseen;_shownUnread=unread;_entryText.text=unseen?"仙笺 [N] · 新":unread>0?$"仙笺 [N] · {unread}":"仙笺 [N]";}
+                {_shownUnseen=unseen;_shownUnread=unread;_entryText.text=unseen?UiText.Get(UiTextIds.UI_MAIL_0004):unread>0?UiText.Format(UiTextIds.UI_MAIL_0005,unread):UiText.Get(UiTextIds.UI_MAIL_0003);}
             }
             if(!_available){HidePanel();return;}
             if(IsTyping()||(!_window.IsVisible&&GameplayInputGate.IsKeyboardBlocked))return;
@@ -108,7 +109,14 @@ namespace MmorpgClient.UI.Ugui.Mail
         private void ResetSession(){DisposeClient();_player=0;_gate=null;_available=false;_window?.ResetSession();if(_hud!=null)_hud.gameObject.SetActive(false);}
         private void UnbindGame(){if(_game!=null)_game.OnDisconnected-=ResetSession;_game=null;ResetSession();}
         public static bool IsTyping()=>CityPanelRegistry.IsTyping();
-        private void OnDisable(){HidePanel();UnbindGame();}
+        private void OnEnable(){UiText.LanguageChanged+=HandleLanguageChanged;}
+        private void OnDisable(){UiText.LanguageChanged-=HandleLanguageChanged;HidePanel();UnbindGame();}
+        private void HandleLanguageChanged(string _)
+        {
+            if(this==null)return;
+            _shownUnread=-1;
+            State?.RefreshLocalizedMessages();
+        }
         private void OnDestroy()
         {
             CityPanelRegistry.Unregister(this);

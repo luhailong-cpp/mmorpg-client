@@ -7,6 +7,7 @@ using MmorpgClient.World.Tianyong;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+using MmorpgClient.Localization;
 
 namespace MmorpgClient.UI.Ugui.SpiritShop
 {
@@ -23,7 +24,7 @@ namespace MmorpgClient.UI.Ugui.SpiritShop
 
         public const int CanvasSortingOrder = 185;
         public const string EntryName = "SpiritShopEntry";
-        public const string EntryText = "百宝阁";
+        public static string EntryText => UiText.Get(UiTextIds.GAME_SPIRITSHOP_0010);
 
         private GameClient _game;
         private SpiritShopClient _client;

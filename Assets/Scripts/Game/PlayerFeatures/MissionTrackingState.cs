@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using MmorpgClient.Localization;
 
 namespace MmorpgClient.Game.PlayerFeatures
 {
@@ -19,7 +20,7 @@ namespace MmorpgClient.Game.PlayerFeatures
         public IReadOnlyCollection<ulong> TrackedKeys => _readOnlyTracked;
         public ulong CurrentKey { get; private set; }
         public bool AutoTrackingAvailable => false;
-        public string AutoTrackingUnavailableReason => "自动追踪规则尚未开放，可手动选择任务";
+        public string AutoTrackingUnavailableReason => UiText.Get(UiTextIds.GAME_PLAYERFEATURES_0011);
 
         public static ulong Key(PlayerMissionInfo mission) => mission == null ? 0 :
             ((ulong)mission.Scope << 32) | mission.MissionId;

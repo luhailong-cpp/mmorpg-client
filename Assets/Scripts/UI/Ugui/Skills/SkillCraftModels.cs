@@ -5,6 +5,7 @@ using System.Linq;
 using Google.Protobuf;
 using MmorpgClient.Game.PlayerFeatures;
 using TradePb = Trade;
+using MmorpgClient.Localization;
 
 namespace MmorpgClient.UI.Ugui.Skills
 {
@@ -29,11 +30,11 @@ namespace MmorpgClient.UI.Ugui.Skills
 
         public static string FormatMastery(SkillCraftMasterySnapshot mastery, bool isScroll)
         {
-            string title = isScroll ? "制卷手艺" : "铸器手艺";
-            if (mastery == null || mastery.Tier == 0) return $"{title}：未同步";
-            string tierName = string.IsNullOrWhiteSpace(mastery.TierName) ? $"档位 {mastery.Tier}" : mastery.TierName;
-            string rateLabel = isScroll ? "额外返页率" : "极品率";
-            string progress = mastery.NextTierExp == 0 ? "已满宗师" : $"{mastery.Exp}/{mastery.NextTierExp}";
+            string title = isScroll ? UiText.Get(UiTextIds.UI_SKILLS_0055) : UiText.Get(UiTextIds.UI_SKILLS_0056);
+            if (mastery == null || mastery.Tier == 0) return UiText.Format(UiTextIds.UI_SKILLS_0057,title);
+            string tierName = string.IsNullOrWhiteSpace(mastery.TierName) ? UiText.Format(UiTextIds.UI_GAMEPLAY_0480,mastery.Tier) : mastery.TierName;
+            string rateLabel = isScroll ? UiText.Get(UiTextIds.UI_SKILLS_0058) : UiText.Get(UiTextIds.UI_SKILLS_0059);
+            string progress = mastery.NextTierExp == 0 ? UiText.Get(UiTextIds.UI_GAMEPLAY_0481) : $"{mastery.Exp}/{mastery.NextTierExp}";
             return $"{title} · {tierName}（{rateLabel} {EquipDisplay.FormatSuccessRate(mastery.BonusRateBps)} · {progress}）";
         }
 
@@ -41,13 +42,13 @@ namespace MmorpgClient.UI.Ugui.Skills
             ulong proxyFeeGold, out string reason)
         {
             reason = string.Empty;
-            if (state == null || scroll == null) { reason = "卷宗信息未同步"; return false; }
-            if (scroll.RarityTier != 0) { reason = "稀世绝学卷仅支持定向制书"; return false; }
+            if (state == null || scroll == null) { reason = UiText.Get(UiTextIds.UI_SKILLS_0060); return false; }
+            if (scroll.RarityTier != 0) { reason = UiText.Get(UiTextIds.UI_SKILLS_0061); return false; }
             if (state.FragmentOwned < scroll.RandomFragmentCount)
-            { reason = $"悟道残页不足（需 {scroll.RandomFragmentCount}，持有 {state.FragmentOwned}）"; return false; }
+            { reason = UiText.Format(UiTextIds.UI_SKILLS_0062,scroll.RandomFragmentCount,state.FragmentOwned); return false; }
             ulong totalGold = scroll.RandomGoldCost + proxyFeeGold;
             if (state.GoldBalance < totalGold)
-            { reason = $"银两不足（需 {totalGold}，持有 {state.GoldBalance}）"; return false; }
+            { reason = UiText.Format(UiTextIds.UI_SKILLS_0063,totalGold,state.GoldBalance); return false; }
             return true;
         }
 
@@ -55,15 +56,15 @@ namespace MmorpgClient.UI.Ugui.Skills
             uint targetSkillId, ulong proxyFeeGold, out string reason)
         {
             reason = string.Empty;
-            if (state == null || scroll == null) { reason = "卷宗信息未同步"; return false; }
-            if (scroll.RarityTier != 0) { reason = "稀世绝学卷请使用稀世定向制书"; return false; }
+            if (state == null || scroll == null) { reason = UiText.Get(UiTextIds.UI_SKILLS_0060); return false; }
+            if (scroll.RarityTier != 0) { reason = UiText.Get(UiTextIds.UI_SKILLS_0064); return false; }
             if (targetSkillId == 0 || !scroll.SkillTableIds.Contains(targetSkillId))
-            { reason = "请先在本卷宗内选择目标技能"; return false; }
+            { reason = UiText.Get(UiTextIds.UI_SKILLS_0065); return false; }
             if (state.FragmentOwned < scroll.TargetedFragmentCount)
-            { reason = $"悟道残页不足（需 {scroll.TargetedFragmentCount}，持有 {state.FragmentOwned}）"; return false; }
+            { reason = UiText.Format(UiTextIds.UI_SKILLS_0062,scroll.TargetedFragmentCount,state.FragmentOwned); return false; }
             ulong totalGold = scroll.TargetedGoldCost + proxyFeeGold;
             if (state.GoldBalance < totalGold)
-            { reason = $"银两不足（需 {totalGold}，持有 {state.GoldBalance}）"; return false; }
+            { reason = UiText.Format(UiTextIds.UI_SKILLS_0063,totalGold,state.GoldBalance); return false; }
             return true;
         }
 
@@ -71,17 +72,17 @@ namespace MmorpgClient.UI.Ugui.Skills
             uint targetSkillId, ulong proxyFeeGold, out string reason)
         {
             reason = string.Empty;
-            if (state == null || scroll == null) { reason = "卷宗信息未同步"; return false; }
-            if (scroll.RarityTier != 1) { reason = "该卷宗不是稀世绝学卷"; return false; }
+            if (state == null || scroll == null) { reason = UiText.Get(UiTextIds.UI_SKILLS_0060); return false; }
+            if (scroll.RarityTier != 1) { reason = UiText.Get(UiTextIds.UI_SKILLS_0066); return false; }
             if (targetSkillId == 0 || !scroll.SkillTableIds.Contains(targetSkillId))
-            { reason = "请先选择要定向合成的稀世绝学"; return false; }
+            { reason = UiText.Get(UiTextIds.UI_SKILLS_0067); return false; }
             if (state.RareScrollOwned < scroll.RareScrollCount)
-            { reason = $"绝学残卷不足（需 {scroll.RareScrollCount}，持有 {state.RareScrollOwned}）"; return false; }
+            { reason = UiText.Format(UiTextIds.UI_SKILLS_0068,scroll.RareScrollCount,state.RareScrollOwned); return false; }
             if (state.RareInkOwned < scroll.RareInkCount)
-            { reason = $"天工秘墨不足（需 {scroll.RareInkCount}，持有 {state.RareInkOwned}；可玩法长线积累或官方商城直购）"; return false; }
+            { reason = UiText.Format(UiTextIds.UI_SKILLS_0069,scroll.RareInkCount,state.RareInkOwned); return false; }
             ulong totalGold = scroll.RareGoldCost + proxyFeeGold;
             if (state.GoldBalance < totalGold)
-            { reason = $"银两不足（需 {totalGold}，持有 {state.GoldBalance}）"; return false; }
+            { reason = UiText.Format(UiTextIds.UI_SKILLS_0063,totalGold,state.GoldBalance); return false; }
             return true;
         }
 
@@ -96,40 +97,40 @@ namespace MmorpgClient.UI.Ugui.Skills
             string skillName = !string.IsNullOrWhiteSpace(sealedInfo.SkillName)
                 ? sealedInfo.SkillName
                 : skillNameResolver?.Invoke(sealedInfo.SkillTableId);
-            if (string.IsNullOrWhiteSpace(skillName)) skillName = $"技能 · {sealedInfo.SkillTableId}";
+            if (string.IsNullOrWhiteSpace(skillName)) skillName = UiText.Format(UiTextIds.UI_GAMEPLAY_0445,sealedInfo.SkillTableId);
             string scrollName = !string.IsNullOrWhiteSpace(sealedInfo.ScrollName)
                 ? sealedInfo.ScrollName
-                : (sealedInfo.ScrollId != 0 ? $"卷宗 · {sealedInfo.ScrollId.ToString(CultureInfo.InvariantCulture)}" : "常规卷宗");
-            string bind = item.Bound ? "仅自用" : "可交易";
+                : (sealedInfo.ScrollId != 0 ? UiText.Format(UiTextIds.UI_SKILLS_0070,sealedInfo.ScrollId.ToString(CultureInfo.InvariantCulture)) : UiText.Get(UiTextIds.UI_GAMEPLAY_0446));
+            string bind = item.Bound ? UiText.Get(UiTextIds.UI_GAMEPLAY_0743) : UiText.Get(UiTextIds.UI_CORELOOP_0094);
             string signer = string.IsNullOrWhiteSpace(sealedInfo.CrafterName) ? string.Empty
-                : $" · {FormatCrafterSignature(sealedInfo.CrafterName)} 亲手撰";
-            return $"【背包封卷】{skillName}（{scrollName} · {bind}{signer}）";
+                : UiText.Format(UiTextIds.UI_SKILLS_0071,FormatCrafterSignature(sealedInfo.CrafterName));
+            return UiText.Format(UiTextIds.UI_SKILLS_0072,skillName,scrollName,bind,signer);
         }
 
         public static string FormatCrafterSignature(string crafterName)
         {
             if (string.IsNullOrWhiteSpace(crafterName)) return string.Empty;
-            return crafterName.Contains("·") ? crafterName : $"宗师·{crafterName}";
+            return crafterName.Contains("·") ? crafterName : UiText.Format(UiTextIds.UI_SKILLS_0073,crafterName);
         }
 
         public static string ShowcaseTagName(uint tag) => tag switch
         {
-            1 => "专攻极品铸器",
-            2 => "专攻典籍制卷",
-            3 => "平价快单接单",
-            4 => "双绝天工名匠",
-            _ => "综合宗师",
+            1 => UiText.Get(UiTextIds.UI_SKILLS_0074),
+            2 => UiText.Get(UiTextIds.UI_SKILLS_0075),
+            3 => UiText.Get(UiTextIds.UI_SKILLS_0076),
+            4 => UiText.Get(UiTextIds.UI_SKILLS_0077),
+            _ => UiText.Get(UiTextIds.UI_SKILLS_0078),
         };
 
         public static string CraftTitleName(uint titleId) => titleId switch
         {
-            1 => "铸器宗师",
-            2 => "百炼宗师",
-            3 => "天工神匠",
-            4 => "制卷宗师",
-            5 => "万卷书圣",
-            6 => "双绝天工",
-            _ => "默认宗师",
+            1 => UiText.Get(UiTextIds.UI_SKILLS_0079),
+            2 => UiText.Get(UiTextIds.UI_SKILLS_0080),
+            3 => UiText.Get(UiTextIds.UI_SKILLS_0081),
+            4 => UiText.Get(UiTextIds.UI_SKILLS_0082),
+            5 => UiText.Get(UiTextIds.UI_SKILLS_0083),
+            6 => UiText.Get(UiTextIds.UI_SKILLS_0084),
+            _ => UiText.Get(UiTextIds.UI_SKILLS_0085),
         };
 
         public static bool CanOpenProxyStall(SkillCraftingStateSnapshot state) => state != null &&
@@ -144,7 +145,7 @@ namespace MmorpgClient.UI.Ugui.Skills
             if (scrollId == 0) return string.Empty;
             var scroll = state?.Scrolls.FirstOrDefault(s => s != null && s.ScrollId == scrollId);
             if (scroll != null && !string.IsNullOrWhiteSpace(scroll.Name)) return scroll.Name;
-            return $"卷宗 · {scrollId.ToString(CultureInfo.InvariantCulture)}";
+            return UiText.Format(UiTextIds.UI_SKILLS_0070,scrollId.ToString(CultureInfo.InvariantCulture));
         }
 
         public static uint DismantleRefundOf(SkillCraftingStateSnapshot state, CraftedSkillBookEntry book)
@@ -159,12 +160,12 @@ namespace MmorpgClient.UI.Ugui.Skills
         {
             if (book == null) return string.Empty;
             string skillName = skillNameResolver?.Invoke(book.SkillTableId);
-            if (string.IsNullOrWhiteSpace(skillName)) skillName = $"技能 · {book.SkillTableId}";
+            if (string.IsNullOrWhiteSpace(skillName)) skillName = UiText.Format(UiTextIds.UI_GAMEPLAY_0445,book.SkillTableId);
             string scrollName = ScrollNameOf(state, book.ScrollId);
-            string rarity = book.RarityTier == 1 ? "稀世绝学" : "常规";
-            string bind = book.Bound ? "仅自用" : "可交易";
+            string rarity = book.RarityTier == 1 ? UiText.Get(UiTextIds.UI_SKILLS_0086) : UiText.Get(UiTextIds.UI_SKILLS_0087);
+            string bind = book.Bound ? UiText.Get(UiTextIds.UI_GAMEPLAY_0743) : UiText.Get(UiTextIds.UI_CORELOOP_0094);
             string signer = string.IsNullOrWhiteSpace(book.CrafterName) ? string.Empty
-                : $" · {FormatCrafterSignature(book.CrafterName)} 亲手撰";
+                : UiText.Format(UiTextIds.UI_SKILLS_0071,FormatCrafterSignature(book.CrafterName));
             return $"{skillName}（{scrollName} · {rarity} · {bind}{signer}）";
         }
 
@@ -220,9 +221,9 @@ namespace MmorpgClient.UI.Ugui.Skills
 
         public static string HotRankLabel(uint rank) => rank switch
         {
-            1 => "榜首",
-            2 => "榜眼",
-            3 => "探花",
+            1 => UiText.Get(UiTextIds.UI_SKILLS_0088),
+            2 => UiText.Get(UiTextIds.UI_SKILLS_0089),
+            3 => UiText.Get(UiTextIds.UI_SKILLS_0090),
             _ => string.Empty,
         };
 
@@ -239,18 +240,18 @@ namespace MmorpgClient.UI.Ugui.Skills
 
         public static string FormatDigestLines(CraftProxyDigestSummary digest)
         {
-            if (digest == null) return "暂无未读名匠代打营业战报。";
+            if (digest == null) return UiText.Get(UiTextIds.UI_SKILLS_0091);
             var lines = new List<string>
             {
-                $"离线/跨线期间共接单：{digest.OrdersCompleted} 单",
-                $"产出金标极品：{digest.SupremeForgedCount} 件  |  撰出稀世绝学：{digest.RareBooksCraftedCount} 本",
-                $"累计税后净收益（95%）：{digest.NetGoldEarned} 银两（已自动寄往邮箱，随时可领）",
+                UiText.Format(UiTextIds.UI_SKILLS_0092,digest.OrdersCompleted),
+                UiText.Format(UiTextIds.UI_SKILLS_0093,digest.SupremeForgedCount,digest.RareBooksCraftedCount),
+                UiText.Format(UiTextIds.UI_SKILLS_0094,digest.NetGoldEarned),
             };
             if (!string.IsNullOrWhiteSpace(digest.LastBuyerName))
-                lines.Add($"最近下单侠士：{digest.LastBuyerName}");
+                lines.Add(UiText.Format(UiTextIds.UI_SKILLS_0095,digest.LastBuyerName));
             var titles = DecodeUnlockedTitleNames(digest.NewlyUnlockedTitleMask);
             if (titles.Count > 0)
-                lines.Add($"新解锁零属性名匠雅号：{string.Join("、", titles)}（可在摊位设置中免费佩戴）");
+                lines.Add(UiText.Format(UiTextIds.UI_SKILLS_0096,string.Join("、", titles)));
             return string.Join("\n", lines);
         }
 
@@ -265,27 +266,27 @@ namespace MmorpgClient.UI.Ugui.Skills
         public static string DescribeProxyStall(CraftProxyStallInfo stall)
         {
             if (stall == null) return string.Empty;
-            string name = string.IsNullOrWhiteSpace(stall.MasterName) ? $"宗师#{stall.MasterPlayerId}" : stall.MasterName;
+            string name = string.IsNullOrWhiteSpace(stall.MasterName) ? UiText.Format(UiTextIds.UI_SKILLS_0097,stall.MasterPlayerId) : stall.MasterName;
             string displayName = stall.EquippedCraftTitleId != 0
                 ? $"{CraftTitleName(stall.EquippedCraftTitleId)}·{name}"
                 : name;
             var parts = new List<string>();
-            if (stall.HotRank >= 1 && stall.HotRank <= 3) parts.Add($"【热榜{HotRankLabel(stall.HotRank)}】");
+            if (stall.HotRank >= 1 && stall.HotRank <= 3) parts.Add(UiText.Format(UiTextIds.UI_SKILLS_0098,HotRankLabel(stall.HotRank)));
             parts.Add($"{displayName}【{ShowcaseTagName(stall.MasterShowcaseTag)}】");
-            if (stall.ViewerGetsFreeProxy) parts.Add("★同队0费情义代打");
-            else if (stall.TeamFreeProxy) parts.Add("支持同队免税");
-            string repPart = $"口碑 {stall.ProxyOrdersCompleted} 单 · 极品 {stall.SupremeForgedCount} · 稀世 {stall.RareBooksCraftedCount}";
-            if (stall.Recent24HOrders > 0) repPart += $" · 近24h {stall.Recent24HOrders}单/{stall.Recent24HSupreme}极品";
+            if (stall.ViewerGetsFreeProxy) parts.Add(UiText.Get(UiTextIds.UI_SKILLS_0099));
+            else if (stall.TeamFreeProxy) parts.Add(UiText.Get(UiTextIds.UI_SKILLS_0100));
+            string repPart = UiText.Format(UiTextIds.UI_SKILLS_0101,stall.ProxyOrdersCompleted,stall.SupremeForgedCount,stall.RareBooksCraftedCount);
+            if (stall.Recent24HOrders > 0) repPart += UiText.Format(UiTextIds.UI_SKILLS_0102,stall.Recent24HOrders,stall.Recent24HSupreme);
             parts.Add(repPart);
             if (stall.ForgeMasteryTier >= MasterTier && stall.ProxyForgeFeeGold > 0)
             {
-                string feeText = stall.ViewerGetsFreeProxy ? "同队免费" : $"{stall.ProxyForgeFeeGold} 银两";
-                parts.Add($"铸器({EquipDisplay.FormatSuccessRate(stall.TopQualityRateBps)}·{feeText})");
+                string feeText = stall.ViewerGetsFreeProxy ? UiText.Get(UiTextIds.UI_SKILLS_0103) : UiText.Format(UiTextIds.UI_GAMEPLAY_0776,stall.ProxyForgeFeeGold);
+                parts.Add(UiText.Format(UiTextIds.UI_SKILLS_0104,EquipDisplay.FormatSuccessRate(stall.TopQualityRateBps),feeText));
             }
             if (stall.ScrollMasteryTier >= MasterTier && stall.ProxyScrollFeeGold > 0)
             {
-                string feeText = stall.ViewerGetsFreeProxy ? "同队免费" : $"{stall.ProxyScrollFeeGold} 银两";
-                parts.Add($"制卷({EquipDisplay.FormatSuccessRate(stall.ScrollBonusRateBps)}·{feeText})");
+                string feeText = stall.ViewerGetsFreeProxy ? UiText.Get(UiTextIds.UI_SKILLS_0103) : UiText.Format(UiTextIds.UI_GAMEPLAY_0776,stall.ProxyScrollFeeGold);
+                parts.Add(UiText.Format(UiTextIds.UI_SKILLS_0105,EquipDisplay.FormatSuccessRate(stall.ScrollBonusRateBps),feeText));
             }
             return string.Join(" | ", parts);
         }
@@ -370,12 +371,12 @@ namespace MmorpgClient.UI.Ugui.Skills
 
         public static readonly BuildBookArchetype[] BuildArchetypes =
         {
-            new BuildBookArchetype("物理破阵流", "前期横戈速推 + 中后期愈战破甲收割", 10002u, 10039u, 12001u, 12020u, 12024u),
-            new BuildBookArchetype("法术爆发流", "群法压血 + 深谋叠伤 + 玄镜/法反博弈", 10008u, 10041u, 12002u, 12021u, 12019u),
-            new BuildBookArchetype("反击铁壁流", "灵鼎护元援护抗压 + 反戈承锋越打越痛", 10014u, 10036u, 12003u, 12009u, 12022u, 12023u),
-            new BuildBookArchetype("毒火持续流", "蔓毒焚心铺场 + 蚀骨愈深叠伤 + 毒火引爆", 10019u, 10029u, 10030u, 10031u, 12025u),
-            new BuildBookArchetype("护盾治疗流", "太清灵盾厚泽叠盾 + 青莲/生生不息保核", 10010u, 10012u, 10040u, 10026u, 12005u, 12027u),
-            new BuildBookArchetype("控场解控流", "双封锁招 + 清心驱散 + 磐石道心抗控", 10021u, 10022u, 10033u, 10034u, 12026u),
+            new BuildBookArchetype(UiText.Get(UiTextIds.UI_SKILLS_0106), UiText.Get(UiTextIds.UI_SKILLS_0107), 10002u, 10039u, 12001u, 12020u, 12024u),
+            new BuildBookArchetype(UiText.Get(UiTextIds.UI_SKILLS_0108), UiText.Get(UiTextIds.UI_SKILLS_0109), 10008u, 10041u, 12002u, 12021u, 12019u),
+            new BuildBookArchetype(UiText.Get(UiTextIds.UI_SKILLS_0110), UiText.Get(UiTextIds.UI_SKILLS_0111), 10014u, 10036u, 12003u, 12009u, 12022u, 12023u),
+            new BuildBookArchetype(UiText.Get(UiTextIds.UI_SKILLS_0112), UiText.Get(UiTextIds.UI_SKILLS_0113), 10019u, 10029u, 10030u, 10031u, 12025u),
+            new BuildBookArchetype(UiText.Get(UiTextIds.UI_SKILLS_0114), UiText.Get(UiTextIds.UI_SKILLS_0115), 10010u, 10012u, 10040u, 10026u, 12005u, 12027u),
+            new BuildBookArchetype(UiText.Get(UiTextIds.UI_SKILLS_0116), UiText.Get(UiTextIds.UI_SKILLS_0117), 10021u, 10022u, 10033u, 10034u, 12026u),
         };
 
         public readonly struct MissingSkillTarget
@@ -427,28 +428,28 @@ namespace MmorpgClient.UI.Ugui.Skills
         {
             if (order == null) return string.Empty;
             string skill = ResolveWantedSkillName(order, skillNameResolver);
-            string sig = order.RequireMasterSignature ? " · 须宗师署名" : string.Empty;
-            string poster = string.IsNullOrWhiteSpace(order.PosterName) ? $"道友#{order.PosterPlayerId}" : order.PosterName;
-            return $"求购【{skill}】{sig} | 悬赏 {order.RewardGold} 银两（揭榜净得 {order.SellerNetGold} 银两） | 发榜：{poster}";
+            string sig = order.RequireMasterSignature ? UiText.Get(UiTextIds.UI_SKILLS_0118) : string.Empty;
+            string poster = string.IsNullOrWhiteSpace(order.PosterName) ? UiText.Format(UiTextIds.UI_SKILLS_0119,order.PosterPlayerId) : order.PosterName;
+            return UiText.Format(UiTextIds.UI_SKILLS_0120,skill,sig,order.RewardGold,order.SellerNetGold,poster);
         }
 
         public static string ResolveWantedSkillName(TradePb.WantedSkillBookOrderView order, Func<uint, string> skillNameResolver = null)
             => order == null ? string.Empty
                 : !string.IsNullOrWhiteSpace(order.SkillName) ? order.SkillName
-                : (skillNameResolver?.Invoke(order.SkillTableId) ?? $"技能 · {order.SkillTableId}");
+                : (skillNameResolver?.Invoke(order.SkillTableId) ?? UiText.Format(UiTextIds.UI_GAMEPLAY_0445,order.SkillTableId));
 
         /// <summary>求购单阶段文案(服务端按合同状态推导的 WantedSkillBookOrderPhase)。</summary>
         public static string DescribeWantedPhase(TradePb.WantedSkillBookOrderPhase phase) => phase switch
         {
-            TradePb.WantedSkillBookOrderPhase.Escrowing => "托管中",
-            TradePb.WantedSkillBookOrderPhase.Open => "挂榜中",
-            TradePb.WantedSkillBookOrderPhase.Fulfilling => "交易中",
-            TradePb.WantedSkillBookOrderPhase.Delivering => "交付中",
-            TradePb.WantedSkillBookOrderPhase.Settled => "已成交",
-            TradePb.WantedSkillBookOrderPhase.Cancelling => "撤单中",
-            TradePb.WantedSkillBookOrderPhase.Cancelled => "已撤单",
-            TradePb.WantedSkillBookOrderPhase.Manual => "转人工核对",
-            _ => "状态未知",
+            TradePb.WantedSkillBookOrderPhase.Escrowing => UiText.Get(UiTextIds.UI_SKILLS_0121),
+            TradePb.WantedSkillBookOrderPhase.Open => UiText.Get(UiTextIds.UI_SKILLS_0122),
+            TradePb.WantedSkillBookOrderPhase.Fulfilling => UiText.Get(UiTextIds.UI_SKILLS_0123),
+            TradePb.WantedSkillBookOrderPhase.Delivering => UiText.Get(UiTextIds.UI_SKILLS_0124),
+            TradePb.WantedSkillBookOrderPhase.Settled => UiText.Get(UiTextIds.UI_SKILLS_0125),
+            TradePb.WantedSkillBookOrderPhase.Cancelling => UiText.Get(UiTextIds.UI_SKILLS_0126),
+            TradePb.WantedSkillBookOrderPhase.Cancelled => UiText.Get(UiTextIds.UI_SKILLS_0127),
+            TradePb.WantedSkillBookOrderPhase.Manual => UiText.Get(UiTextIds.UI_SKILLS_0128),
+            _ => UiText.Get(UiTextIds.UI_SKILLS_0129),
         };
 
         /// <summary>只有托管中与挂榜中可撤;有人交书(交易中)或交付中撤不了。</summary>

@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Globalization;
+using MmorpgClient.Localization;
 
 namespace MmorpgClient.Game.WorldTravel
 {
@@ -187,19 +188,19 @@ namespace MmorpgClient.Game.WorldTravel
 
         /// <summary>线名「N线」;线号为 0(目录里找不到当前线)时退回「线路」。</summary>
         public static string LineName(uint channelNo) =>
-            channelNo == 0 ? "线路" : channelNo.ToString(CultureInfo.InvariantCulture) + "线";
+            channelNo == 0 ? UiText.Get(UiTextIds.GAME_WORLDTRAVEL_0010) : channelNo.ToString(CultureInfo.InvariantCulture) + UiText.Get(UiTextIds.GAME_WORLDTRAVEL_0011);
 
         /// <summary>状态文案。用词与选服界面一致:繁忙,不是拥挤。</summary>
         public static string LoadText(SceneChannelLoad load)
         {
             switch (load)
             {
-                case SceneChannelLoad.Smooth: return "流畅";
-                case SceneChannelLoad.Busy: return "繁忙";
-                case SceneChannelLoad.Full: return "爆满";
-                case SceneChannelLoad.Closing: return "回收中";
-                case SceneChannelLoad.Unavailable: return "暂不可用";
-                default: return "未知";
+                case SceneChannelLoad.Smooth: return UiText.Get(UiTextIds.GAME_WORLDTRAVEL_0012);
+                case SceneChannelLoad.Busy: return UiText.Get(UiTextIds.GAME_WORLDTRAVEL_0013);
+                case SceneChannelLoad.Full: return UiText.Get(UiTextIds.GAME_WORLDTRAVEL_0014);
+                case SceneChannelLoad.Closing: return UiText.Get(UiTextIds.GAME_WORLDTRAVEL_0015);
+                case SceneChannelLoad.Unavailable: return UiText.Get(UiTextIds.GAME_WORLDTRAVEL_0016);
+                default: return UiText.Get(UiTextIds.GAME_JUBAOZHAI_0087);
             }
         }
 
@@ -220,26 +221,26 @@ namespace MmorpgClient.Game.WorldTravel
             switch (reason)
             {
                 case SceneChannelBlockReason.None: return "";
-                case SceneChannelBlockReason.NotReady: return "线路信息尚未就绪，请稍候。";
+                case SceneChannelBlockReason.NotReady: return UiText.Get(UiTextIds.GAME_WORLDTRAVEL_0017);
                 // 宿主把「排队匹配中」也算进 InBattle(口径同地图窗能否传送),所以文案两种情况都要说得通。
-                case SceneChannelBlockReason.InBattle: return "战斗或匹配中无法切线。";
-                case SceneChannelBlockReason.Travelling: return "正在传送，请稍候。";
-                case SceneChannelBlockReason.Switching: return "正在切线，请稍候。";
-                case SceneChannelBlockReason.TeamMember: return "队伍中由队长切线，或先离队。";
-                case SceneChannelBlockReason.SwitchDisabled: return "服务器暂未开放切线。";
+                case SceneChannelBlockReason.InBattle: return UiText.Get(UiTextIds.GAME_WORLDTRAVEL_0018);
+                case SceneChannelBlockReason.Travelling: return UiText.Get(UiTextIds.GAME_WORLDTRAVEL_0019);
+                case SceneChannelBlockReason.Switching: return UiText.Get(UiTextIds.GAME_WORLDTRAVEL_0020);
+                case SceneChannelBlockReason.TeamMember: return UiText.Get(UiTextIds.GAME_WORLDTRAVEL_0021);
+                case SceneChannelBlockReason.SwitchDisabled: return UiText.Get(UiTextIds.GAME_WORLDTRAVEL_0022);
                 case SceneChannelBlockReason.CoolingDown:
                 {
                     int seconds = CooldownSecondsCeil(cooldownRemainingSeconds);
                     return seconds > 0
-                        ? "切线冷却中，" + seconds.ToString(CultureInfo.InvariantCulture) + "秒后可再次切线。"
-                        : "切线冷却中，请稍候。";
+                        ? UiText.Get(UiTextIds.GAME_WORLDTRAVEL_0023) + seconds.ToString(CultureInfo.InvariantCulture) + UiText.Get(UiTextIds.GAME_WORLDTRAVEL_0024)
+                        : UiText.Get(UiTextIds.GAME_WORLDTRAVEL_0025);
                 }
-                case SceneChannelBlockReason.LineMissing: return "该线路已不存在，请重新选择。";
-                case SceneChannelBlockReason.CurrentLine: return "已在该线路。";
-                case SceneChannelBlockReason.Full: return "该线路已满，请选择其他线路。";
-                case SceneChannelBlockReason.Closing: return "该线路正在回收，无法进入。";
-                case SceneChannelBlockReason.Unavailable: return "该线路暂不可用。";
-                default: return "该线路状态未知，暂时无法进入。";
+                case SceneChannelBlockReason.LineMissing: return UiText.Get(UiTextIds.GAME_WORLDTRAVEL_0026);
+                case SceneChannelBlockReason.CurrentLine: return UiText.Get(UiTextIds.GAME_WORLDTRAVEL_0027);
+                case SceneChannelBlockReason.Full: return UiText.Get(UiTextIds.GAME_WORLDTRAVEL_0028);
+                case SceneChannelBlockReason.Closing: return UiText.Get(UiTextIds.GAME_WORLDTRAVEL_0029);
+                case SceneChannelBlockReason.Unavailable: return UiText.Get(UiTextIds.GAME_WORLDTRAVEL_0030);
+                default: return UiText.Get(UiTextIds.GAME_WORLDTRAVEL_0031);
             }
         }
 

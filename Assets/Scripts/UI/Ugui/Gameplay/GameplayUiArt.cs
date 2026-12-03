@@ -2,6 +2,7 @@ using System;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+using MmorpgClient.Localization;
 
 namespace MmorpgClient.UI.Ugui.Gameplay
 {
@@ -79,18 +80,18 @@ namespace MmorpgClient.UI.Ugui.Gameplay
 
         public static ulong MissionKey(PlayerMissionInfo mission) => ((ulong)mission.Scope << 32) | mission.MissionId;
         public static string MissionName(PlayerMissionInfo mission) =>
-            string.IsNullOrWhiteSpace(mission.Name) ? $"任务 · {mission.MissionId}" : mission.Name;
+            string.IsNullOrWhiteSpace(mission.Name) ? UiText.Format(UiTextIds.UI_GAMEPLAY_0862,mission.MissionId) : mission.Name;
         public static string ActivityName(PlayerActivityInfo activity) =>
-            string.IsNullOrWhiteSpace(activity.Name) ? $"活动 · {activity.ActivityId}" : activity.Name;
+            string.IsNullOrWhiteSpace(activity.Name) ? UiText.Format(UiTextIds.UI_GAMEPLAY_0863,activity.ActivityId) : activity.Name;
         public static string ItemName(BagItemInfo item) =>
-            string.IsNullOrWhiteSpace(item.Name) ? $"物品 · {item.ConfigId}" : item.Name;
+            string.IsNullOrWhiteSpace(item.Name) ? UiText.Format(UiTextIds.GAME_PLAYERFEATURES_0002,item.ConfigId) : item.Name;
         public static string MissionStatus(PlayerMissionStatus status) => (int)status switch
         {
-            1 => "进行中", 2 => "已完成", 3 => "可领取", 4 => "已失败", _ => "待开启"
+            1 => UiText.Get(UiTextIds.GAME_FESTIVALBEAST_0121), 2 => UiText.Get(UiTextIds.UI_GAMEPLAY_0864), 3 => UiText.Get(UiTextIds.GAME_TOURNAMENT_0188), 4 => UiText.Get(UiTextIds.UI_GAMEPLAY_0865), _ => UiText.Get(UiTextIds.UI_GAMEPLAY_0866)
         };
         public static string ActivityStatus(PlayerActivityStatus status) => (int)status switch
         {
-            1 => "即将开启", 2 => "进行中", 3 => "已结束", _ => "待开放"
+            1 => UiText.Get(UiTextIds.GAME_FESTIVALBEAST_0120), 2 => UiText.Get(UiTextIds.GAME_FESTIVALBEAST_0121), 3 => UiText.Get(UiTextIds.GAME_FESTIVALBEAST_0125), _ => UiText.Get(UiTextIds.UI_GAMEPLAY_0867)
         };
 
         // Icon paths are optional presentation metadata, scoped to game UI resources.

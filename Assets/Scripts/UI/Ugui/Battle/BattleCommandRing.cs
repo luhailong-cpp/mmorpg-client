@@ -4,6 +4,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 using Image = UnityEngine.UI.Image;
+using MmorpgClient.Localization;
 
 namespace MmorpgClient.UI.Ugui.Battle
 {
@@ -47,7 +48,7 @@ namespace MmorpgClient.UI.Ugui.Battle
         public const float AutoKeyGap = 16f;
         public const int AutoKeyCount = 3;
 
-        private static readonly string[] Labels = { "攻击", "法术", "防御", "道具", "捕捉", "逃跑", "自动" };
+        private static readonly string[] Labels = { UiText.Get(UiTextIds.UI_BATTLE_0001), UiText.Get(UiTextIds.UI_BATTLE_0002), UiText.Get(UiTextIds.UI_ATTRIBUTE_0100), UiText.Get(UiTextIds.GAME_JUBAOZHAI_0030), UiText.Get(UiTextIds.UI_BATTLE_0003), UiText.Get(UiTextIds.UI_BATTLE_0004), UiText.Get(UiTextIds.UI_BATTLE_0005) };
 
         /// <summary>命令环第 index 键的矩形(设计坐标,y 向下)。</summary>
         public static Rect ButtonRect(int index)
@@ -101,7 +102,7 @@ namespace MmorpgClient.UI.Ugui.Battle
 
             // 自动战斗三键(金框方形),横排在右下
             _autoRoot = QdaoUguiFactory.CreateRect("AutoKeys", parent, 0f, 0f, QdaoUguiTheme.DesignWidth, QdaoUguiTheme.DesignHeight);
-            string[] autoLabels = { "角色", "宠物", "取消自动" };
+            string[] autoLabels = { UiText.Get(UiTextIds.GAME_JUBAOZHAI_0129), UiText.Get(UiTextIds.GAME_JUBAOZHAI_0130), UiText.Get(UiTextIds.UI_BATTLE_0006) };
             for (int i = 0; i < autoLabels.Length; i++)
             {
                 var command = (AutoBattleCommand)i;
@@ -155,8 +156,8 @@ namespace MmorpgClient.UI.Ugui.Battle
                 }
                 _buttons[i].SetInteractable(interactable);
             }
-            _buttons[(int)BattleCommand.Auto].SetText(autoOn ? "自动:开" : "自动");
-            _buttons[(int)BattleCommand.Capture].SetText(canRecallPet ? "召回" : "捕捉");
+            _buttons[(int)BattleCommand.Auto].SetText(autoOn ? UiText.Get(UiTextIds.UI_BATTLE_0007) : UiText.Get(UiTextIds.UI_BATTLE_0005));
+            _buttons[(int)BattleCommand.Capture].SetText(canRecallPet ? UiText.Get(UiTextIds.UI_BATTLE_0008) : UiText.Get(UiTextIds.UI_BATTLE_0003));
         }
 
         public void SetAutoKeysInteractable(bool interactable)

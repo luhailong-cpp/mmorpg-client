@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using MmorpgClient.Localization;
 
 namespace MmorpgClient.Game.Battle
 {
@@ -67,7 +68,7 @@ namespace MmorpgClient.Game.Battle
             ActorId = actorId;
             OwnerPlayerId = ownerPlayerId;
             TeamIndex = teamIndex;
-            Name = string.IsNullOrWhiteSpace(name) ? $"单位{actorId}" : name;
+            Name = string.IsNullOrWhiteSpace(name) ? UiText.Format(UiTextIds.GAME_BATTLE_0089,actorId) : name;
             ClassId = classId;
             IsPet = isPet;
         }
@@ -431,18 +432,18 @@ namespace MmorpgClient.Game.Battle
             }
 
             if (firstBloodRound > 0)
-                TryPut(firstBloodRound, BattleReplayHighlightKind.FirstBlood, "首杀", $"R{firstBloodRound} 首杀", 1);
+                TryPut(firstBloodRound, BattleReplayHighlightKind.FirstBlood, UiText.Get(UiTextIds.GAME_BATTLE_0090), UiText.Format(UiTextIds.GAME_BATTLE_0091,firstBloodRound), 1);
             if (multiKillRound > 0)
-                TryPut(multiKillRound, BattleReplayHighlightKind.MultiKill, "连斩", $"R{multiKillRound} {maxKillsInRound}连倒", (ulong)maxKillsInRound);
+                TryPut(multiKillRound, BattleReplayHighlightKind.MultiKill, UiText.Get(UiTextIds.GAME_BATTLE_0092), UiText.Format(UiTextIds.GAME_BATTLE_0093,multiKillRound,maxKillsInRound), (ulong)maxKillsInRound);
             if (peakBurstRound > 0 && peakBurstDamage > 0)
-                TryPut(peakBurstRound, BattleReplayHighlightKind.PeakBurst, "爆发", $"R{peakBurstRound} 爆发 {FormatCompact(peakBurstDamage)}", peakBurstDamage);
+                TryPut(peakBurstRound, BattleReplayHighlightKind.PeakBurst, UiText.Get(UiTextIds.GAME_BATTLE_0094), UiText.Format(UiTextIds.GAME_BATTLE_0095,peakBurstRound,FormatCompact(peakBurstDamage)), peakBurstDamage);
             if (clutchHealRound > 0 && (clutchHadRevive || peakRoundHeal > 0))
             {
-                string healText = clutchHadRevive ? $"R{clutchHealRound} 复活逆转" : $"R{clutchHealRound} 回春 {FormatCompact(peakRoundHeal)}";
-                TryPut(clutchHealRound, BattleReplayHighlightKind.ClutchHeal, "续航", healText, peakRoundHeal);
+                string healText = clutchHadRevive ? UiText.Format(UiTextIds.GAME_BATTLE_0096,clutchHealRound) : UiText.Format(UiTextIds.GAME_BATTLE_0097,clutchHealRound,FormatCompact(peakRoundHeal));
+                TryPut(clutchHealRound, BattleReplayHighlightKind.ClutchHeal, UiText.Get(UiTextIds.GAME_BATTLE_0098), healText, peakRoundHeal);
             }
             if (replay.EndReason != eBattleReplayEndReason.BattleReplayEndDeadlineDraw && !replay.Truncated)
-                TryPut(roundCount, BattleReplayHighlightKind.DecidingTurn, "决胜", $"R{roundCount} 决胜回合", 0);
+                TryPut(roundCount, BattleReplayHighlightKind.DecidingTurn, UiText.Get(UiTextIds.GAME_BATTLE_0099), UiText.Format(UiTextIds.GAME_BATTLE_0100,roundCount), 0);
 
             var sorted = new List<BattleReplayHighlight>(byRound.Values);
             sorted.Sort((a, b) => a.RoundNumber.CompareTo(b.RoundNumber));
@@ -473,7 +474,7 @@ namespace MmorpgClient.Game.Battle
 
         public static string FormatCompact(ulong value)
         {
-            if (value >= 100_000UL) return $"{value / 10000.0:0.#}万";
+            if (value >= 100_000UL) return UiText.Format(UiTextIds.GAME_BATTLE_0101,value / 10000.0);
             return value.ToString();
         }
     }

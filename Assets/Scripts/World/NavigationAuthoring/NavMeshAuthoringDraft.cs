@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.AI;
+using MmorpgClient.Localization;
 
 namespace MmorpgClient.World.NavigationAuthoring
 {
@@ -34,7 +35,7 @@ namespace MmorpgClient.World.NavigationAuthoring
         // 仅服务端使用：Unity未公开可对应配置的垂直体素高度。
         public const float ServerCellHeight = .2f;
 
-        public string mapKey = "new-map", displayName = "新地图";
+        public string mapKey = "new-map", displayName = UiText.Get(UiTextIds.WORLD_NAVIGATIONAUTHORING_0001);
         public Rect worldRect = new Rect(0, 0, 300, 300);
         public bool boundsConfirmed;
         public int imageWidth, imageHeight;

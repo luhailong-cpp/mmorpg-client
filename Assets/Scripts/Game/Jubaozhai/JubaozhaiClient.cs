@@ -5,6 +5,7 @@ using Google.Protobuf;
 using MmorpgClient.Game.Battle;
 using MmorpgClient.Net;
 using TradePb = Trade;
+using MmorpgClient.Localization;
 
 namespace MmorpgClient.Game.Jubaozhai
 {
@@ -20,12 +21,12 @@ namespace MmorpgClient.Game.Jubaozhai
     /// </summary>
     public sealed class JubaozhaiClient : IDisposable
     {
-        public const string RecoveryMessage = "万象阁请求状态尚未确认，请重新登录角色后再试。";
-        public const string LoadingMessage = "正在读取万象阁，请稍候…";
-        public const string BusyMessage = "请稍候再试";
-        public const string AuctionDisabledMessage = "拍卖尚未开放";
-        public const string NotInGameMessage = "请进入角色后再打开万象阁。";
-        public const string TransportFailureMessage = "万象阁请求未完成，请稍后重试。";
+        public static string RecoveryMessage => UiText.Get(UiTextIds.GAME_JUBAOZHAI_0097);
+        public static string LoadingMessage => UiText.Get(UiTextIds.GAME_JUBAOZHAI_0098);
+        public static string BusyMessage => UiText.Get(UiTextIds.GAME_JUBAOZHAI_0099);
+        public static string AuctionDisabledMessage => UiText.Get(UiTextIds.GAME_JUBAOZHAI_0100);
+        public static string NotInGameMessage => UiText.Get(UiTextIds.GAME_JUBAOZHAI_0101);
+        public static string TransportFailureMessage => UiText.Get(UiTextIds.GAME_JUBAOZHAI_0102);
         // 与 GameClient.Call 超时分支 onError("rpc timeout") 的文字逐字一致;两边改动必须同步。
         public const string TimeoutError = "rpc timeout";
 
@@ -137,25 +138,25 @@ namespace MmorpgClient.Game.Jubaozhai
         /// <summary>业务 tip 的中文文案;未收录的编号给出带编号的兜底文案。</summary>
         public static string DescribeTip(uint tipId) => tipId switch
         {
-            (uint)trade_error.KTradeListingNotFound => "商品已下架或不存在，请刷新列表。",
-            (uint)trade_error.KTradeHomeZoneUnknown => "角色所属区服尚未确认，暂时无法使用万象阁，请联系管理员。",
-            (uint)trade_error.KTradeFavoriteLimitReached => "收藏数量已达上限，请先取消部分收藏。",
-            (uint)trade_error.KTradeFeatureDisabled => "该功能尚未开放。",
-            (uint)trade_error.KTradeOrderNotFound => "订单不存在或当前角色无权查看。",
-            (uint)trade_error.KTradeOrderStateConflict => "订单状态已变化，请刷新后重试。",
-            (uint)trade_error.KTradeRequestConflict => "请求编号已用于另一份交易，请先核查原订单。",
-            (uint)trade_error.KTradeOrderLimit => "未完成交易数量已达上限，请先处理已有订单。",
-            (uint)trade_error.KTradeCannotTradeSelf => "不能与自己交易。",
-            (uint)trade_error.KTradeCounterpartyUnknown => "交易对象不存在或尚未就绪。",
-            (uint)trade_error.KTradeInsufficientAsset => "可用资产不足，请刷新背包和余额。",
-            (uint)trade_error.KTradeBidTooLow => "出价未达到当前最低价格，请刷新竞拍。",
-            (uint)trade_error.KTradeAuctionEnded => "竞拍已结束，请查看成交或退款状态。",
-            (uint)trade_error.KTradeAssetDeliveryPending => "资产正在确认到账，请稍后刷新订单。",
-            (uint)trade_error.KTradeManualReview => "该交易正在核查，请保留订单记录。",
-            (uint)trade_error.KTradeAssetNotTradable => "所选资产当前不可交易。",
-            (uint)common_error.KInvalidParameter => "请求参数有误，请调整筛选条件后重试。",
-            (uint)common_error.KServiceUnavailable => "万象阁服务暂时不可用，请稍后重试。",
-            _ => $"万象阁暂未完成请求（{tipId}），请稍后重试。"
+            (uint)trade_error.KTradeListingNotFound => UiText.Get(UiTextIds.GAME_JUBAOZHAI_0103),
+            (uint)trade_error.KTradeHomeZoneUnknown => UiText.Get(UiTextIds.GAME_JUBAOZHAI_0104),
+            (uint)trade_error.KTradeFavoriteLimitReached => UiText.Get(UiTextIds.GAME_JUBAOZHAI_0105),
+            (uint)trade_error.KTradeFeatureDisabled => UiText.Get(UiTextIds.GAME_JUBAOZHAI_0106),
+            (uint)trade_error.KTradeOrderNotFound => UiText.Get(UiTextIds.GAME_JUBAOZHAI_0107),
+            (uint)trade_error.KTradeOrderStateConflict => UiText.Get(UiTextIds.GAME_JUBAOZHAI_0108),
+            (uint)trade_error.KTradeRequestConflict => UiText.Get(UiTextIds.GAME_JUBAOZHAI_0109),
+            (uint)trade_error.KTradeOrderLimit => UiText.Get(UiTextIds.GAME_JUBAOZHAI_0110),
+            (uint)trade_error.KTradeCannotTradeSelf => UiText.Get(UiTextIds.GAME_JUBAOZHAI_0111),
+            (uint)trade_error.KTradeCounterpartyUnknown => UiText.Get(UiTextIds.GAME_JUBAOZHAI_0112),
+            (uint)trade_error.KTradeInsufficientAsset => UiText.Get(UiTextIds.GAME_JUBAOZHAI_0113),
+            (uint)trade_error.KTradeBidTooLow => UiText.Get(UiTextIds.GAME_JUBAOZHAI_0114),
+            (uint)trade_error.KTradeAuctionEnded => UiText.Get(UiTextIds.GAME_JUBAOZHAI_0115),
+            (uint)trade_error.KTradeAssetDeliveryPending => UiText.Get(UiTextIds.GAME_JUBAOZHAI_0116),
+            (uint)trade_error.KTradeManualReview => UiText.Get(UiTextIds.GAME_JUBAOZHAI_0117),
+            (uint)trade_error.KTradeAssetNotTradable => UiText.Get(UiTextIds.GAME_JUBAOZHAI_0118),
+            (uint)common_error.KInvalidParameter => UiText.Get(UiTextIds.GAME_JUBAOZHAI_0119),
+            (uint)common_error.KServiceUnavailable => UiText.Get(UiTextIds.GAME_JUBAOZHAI_0120),
+            _ => UiText.Format(UiTextIds.GAME_JUBAOZHAI_0121,tipId)
         };
 
         private void OnFavoriteRequested(string id, bool favorite)

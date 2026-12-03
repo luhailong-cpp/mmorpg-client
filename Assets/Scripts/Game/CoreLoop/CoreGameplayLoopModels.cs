@@ -5,6 +5,7 @@ using MmorpgClient.Game.Ranked;
 using MmorpgClient.Game.Season;
 using MmorpgClient.Game.Team;
 using MmorpgClient.Game.TrialJournal;
+using MmorpgClient.Localization;
 
 namespace MmorpgClient.Game.CoreLoop
 {
@@ -286,13 +287,13 @@ namespace MmorpgClient.Game.CoreLoop
 
         public static string FormatResetCountdown(ulong nowMs, ulong nextResetMs)
         {
-            if (nextResetMs <= nowMs) return "即将轮换";
+            if (nextResetMs <= nowMs) return UiText.Get(UiTextIds.GAME_CORELOOP_0007);
             ulong remainSec = (nextResetMs - nowMs) / 1000UL;
             ulong days = remainSec / 86400UL;
             ulong hours = (remainSec % 86400UL) / 3600UL;
-            if (days > 0UL) return $"{days}天{hours}小时后轮换";
+            if (days > 0UL) return UiText.Format(UiTextIds.GAME_CORELOOP_0008,days,hours);
             ulong mins = (remainSec % 3600UL) / 60UL;
-            return hours > 0UL ? $"{hours}小时{mins}分后轮换" : $"{Math.Max(1UL, mins)}分钟后轮换";
+            return hours > 0UL ? UiText.Format(UiTextIds.GAME_CORELOOP_0009,hours,mins) : UiText.Format(UiTextIds.GAME_CORELOOP_0010,Math.Max(1UL, mins));
         }
 
         public static BossTrialWeeklyAffixView Describe(uint affixId, ulong nowMs = 0ul, ulong explicitNextResetMs = 0ul)
@@ -307,39 +308,39 @@ namespace MmorpgClient.Game.CoreLoop
             return affixId switch
             {
                 1u => new BossTrialWeeklyAffixView(
-                    1u, "metal", "金", "金 · 锋芒破阵周",
-                    "攻破绽暴击 +15% · 主目标聚火 +10%",
-                    "敌方开局获 8% 金甲护盾",
-                    "破绽爆发/破甲方案 + 单点破盾宠",
-                    "周常【金·锋芒破阵】破绽暴+15%/主点+10% · 敌开局8%盾",
+                    1u, "metal", UiText.Get(UiTextIds.GAME_CORELOOP_0011), UiText.Get(UiTextIds.GAME_CORELOOP_0012),
+                    UiText.Get(UiTextIds.GAME_CORELOOP_0013),
+                    UiText.Get(UiTextIds.GAME_CORELOOP_0014),
+                    UiText.Get(UiTextIds.GAME_CORELOOP_0015),
+                    UiText.Get(UiTextIds.GAME_CORELOOP_0016),
                     countdown),
                 2u => new BossTrialWeeklyAffixView(
-                    2u, "wood", "木", "木 · 灵脉涤尘周",
-                    "驱散/净化回 12% 法力 · 全队两回合 +10% 伤害",
-                    "首领第 2/5/8 回合末未受控且未断疗时回 4% 血",
-                    "驱散 A34 / 断脉 A35 方案 + 净化灵宠",
-                    "周常【木·灵脉涤尘】驱散回蓝12%/全伤+10% · 首领周期回血",
+                    2u, "wood", UiText.Get(UiTextIds.GAME_CORELOOP_0017), UiText.Get(UiTextIds.GAME_CORELOOP_0018),
+                    UiText.Get(UiTextIds.GAME_CORELOOP_0019),
+                    UiText.Get(UiTextIds.GAME_CORELOOP_0020),
+                    UiText.Get(UiTextIds.GAME_CORELOOP_0021),
+                    UiText.Get(UiTextIds.GAME_CORELOOP_0022),
                     countdown),
                 3u => new BossTrialWeeklyAffixView(
-                    3u, "water", "水", "水 · 蓄势聚灵周",
-                    "明牌蓄力技与毒火伤害 +20% · 对应技能耗蓝 -20%",
-                    "首领偶数回合末未被控锁时额外 +1 层蓄势",
-                    "蓄力爆发(E01/E02)/毒火方案 + 驱散副手",
-                    "周常【水·蓄势聚灵】蓄力/毒火+20%省蓝20% · 首领偶回蓄势",
+                    3u, "water", UiText.Get(UiTextIds.GAME_CORELOOP_0023), UiText.Get(UiTextIds.GAME_CORELOOP_0024),
+                    UiText.Get(UiTextIds.GAME_CORELOOP_0025),
+                    UiText.Get(UiTextIds.GAME_CORELOOP_0026),
+                    UiText.Get(UiTextIds.GAME_CORELOOP_0027),
+                    UiText.Get(UiTextIds.GAME_CORELOOP_0028),
                     countdown),
                 4u => new BossTrialWeeklyAffixView(
-                    4u, "fire", "火", "火 · 烈焰连携周",
-                    "灵宠直攻/人物追击 +18% · 打破绽附 3% 灼伤(封顶1200)",
-                    "首领 <=60% 气血提前进入二阶段破釜",
-                    "猛攻/连击灵宠方案 + 追击爆发方案",
-                    "周常【火·烈焰连携】宠/追击+18%破绽灼伤 · 首领60%破釜",
+                    4u, "fire", UiText.Get(UiTextIds.GAME_CORELOOP_0029), UiText.Get(UiTextIds.GAME_CORELOOP_0030),
+                    UiText.Get(UiTextIds.GAME_CORELOOP_0031),
+                    UiText.Get(UiTextIds.GAME_CORELOOP_0032),
+                    UiText.Get(UiTextIds.GAME_CORELOOP_0033),
+                    UiText.Get(UiTextIds.GAME_CORELOOP_0034),
                     countdown),
                 5u => new BossTrialWeeklyAffixView(
-                    5u, "earth", "土", "土 · 守御反震周",
-                    "化劲破绽赐全队 8% 护盾 · 下回合全伤 +12%",
-                    "首领慢重劈与强法重击基础伤害 +12%",
-                    "守御/双罩/反震方案 + 护主铁壁宠",
-                    "周常【土·守御反震】化劲赐全队8%盾/+12%伤 · 重劈+12%",
+                    5u, "earth", UiText.Get(UiTextIds.GAME_CORELOOP_0035), UiText.Get(UiTextIds.GAME_CORELOOP_0036),
+                    UiText.Get(UiTextIds.GAME_CORELOOP_0037),
+                    UiText.Get(UiTextIds.GAME_CORELOOP_0038),
+                    UiText.Get(UiTextIds.GAME_CORELOOP_0039),
+                    UiText.Get(UiTextIds.GAME_CORELOOP_0040),
                     countdown),
                 _ => null,
             };
@@ -564,7 +565,7 @@ namespace MmorpgClient.Game.CoreLoop
         public const uint BossTrialKindWildTide = 14u;
         public const uint TelegraphKindWildWindGust = 10u;
 
-        public const string HardLockDefaultHint = "通关任意一只普通首领试炼后开放困难难度";
+        public static string HardLockDefaultHint => UiText.Get(UiTextIds.GAME_CORELOOP_0041);
 
         public static bool IsWildBossTrialKind(uint bossTrialKind) =>
             bossTrialKind >= BossTrialKindWildWind && bossTrialKind <= BossTrialKindWildTide;
@@ -604,27 +605,27 @@ namespace MmorpgClient.Game.CoreLoop
             {
                 new BossTrialCardView(
                     1u, Boss1RejuvenateNormalDungeonId, Boss1RejuvenateHardDungeonId,
-                    "重甲首领 · 回春阵", "回春护卫",
-                    "群攻主点 100% / 溅射 60%；化解重劈触发破绽 +35%，打断或击杀回春触发 6% 反噬破绽。",
-                    "点名重劈按防御/护盾化劲；优先集火或控断回春护卫，困难模式可用断脉咒压制净化。",
+                    UiText.Get(UiTextIds.GAME_CORELOOP_0042), UiText.Get(UiTextIds.GAME_CORELOOP_0043),
+                    UiText.Get(UiTextIds.GAME_CORELOOP_0044),
+                    UiText.Get(UiTextIds.GAME_CORELOOP_0045),
                     10u, 15u, hardUnlocked, lockHint),
                 new BossTrialCardView(
                     2u, Boss1StanceNormalDungeonId, Boss1StanceHardDungeonId,
-                    "重甲首领 · 护势阵", "护势护卫",
-                    "护势联防阵庇护全体敌方（35%/40%），同系直伤触发轻反制叠蓄势；困难按前 2 回合顺势应变。",
-                    "避开当前护势系直伤，或用驱散技能破阵触发「崩势」令首领与护卫同时陷入破绽 +35%。",
+                    UiText.Get(UiTextIds.GAME_CORELOOP_0046), UiText.Get(UiTextIds.GAME_CORELOOP_0047),
+                    UiText.Get(UiTextIds.GAME_CORELOOP_0048),
+                    UiText.Get(UiTextIds.GAME_CORELOOP_0049),
                     10u, 15u, hardUnlocked, lockHint),
                 new BossTrialCardView(
                     3u, Boss2ShieldNormalDungeonId, Boss2ShieldHardDungeonId,
-                    "玄盾首领", "灵障护卫",
-                    "灵障护卫周期蓄盾，击破护盾立即触发「碎障破绽 +35%」；首领预告慢速法术重击，化解同样触发破绽。",
-                    "主点首领聚火破盾打爆发；被法术重击点名时一键化劲防御或控断灵障护卫。",
+                    UiText.Get(UiTextIds.GAME_CORELOOP_0050), UiText.Get(UiTextIds.GAME_CORELOOP_0051),
+                    UiText.Get(UiTextIds.GAME_CORELOOP_0052),
+                    UiText.Get(UiTextIds.GAME_CORELOOP_0053),
                     10u, 15u, hardUnlocked, lockHint),
                 new BossTrialCardView(
                     4u, Boss3PoisonNormalDungeonId, Boss3PoisonHardDungeonId,
-                    "幽毒首领", "玄毒护卫",
-                    "玄毒护卫封灵吸蓝，首领预告慢速群体玄毒；全员防御/护盾或控断触发破绽 +35%（半数化劲 +20%）。",
-                    "群体玄毒当回合用一键化劲防御或控场打断触发破绽窗口；及时净化破甲与控断缚灵护卫。",
+                    UiText.Get(UiTextIds.GAME_CORELOOP_0054), UiText.Get(UiTextIds.GAME_CORELOOP_0055),
+                    UiText.Get(UiTextIds.GAME_CORELOOP_0056),
+                    UiText.Get(UiTextIds.GAME_CORELOOP_0057),
                     10u, 15u, hardUnlocked, lockHint),
             };
         }
@@ -636,9 +637,9 @@ namespace MmorpgClient.Game.CoreLoop
             string lockHint = hardUnlocked ? "" : HardLockDefaultHint;
             return new BossTrialCardView(
                 BossTrialKindDualGuard, 0u, Boss1DualGuardHardDungeonId,
-                "重甲首领 · 双卫同阵", "回春 + 护势",
-                "仅困难开放：回春与护势双核心护卫（75% 血）同场错峰运转（R1 护势 / R2 重劈 / R3 回春），3–5 人追加破军卫与裂地双劈。",
-                "开局按需先断回春或先崩护势，双卫全灭或首领半血转二阶段决战姿态；胜局 15 份材料并解锁试炼志专属「破阵双绝」徽章。",
+                UiText.Get(UiTextIds.GAME_CORELOOP_0058), UiText.Get(UiTextIds.GAME_CORELOOP_0059),
+                UiText.Get(UiTextIds.GAME_CORELOOP_0060),
+                UiText.Get(UiTextIds.GAME_CORELOOP_0061),
                 0u, 15u, hardUnlocked, lockHint);
         }
 
@@ -668,21 +669,21 @@ namespace MmorpgClient.Game.CoreLoop
                 if (special)
                 {
                     status = open ? PvpScaleSlotStatus.SpecialModeOpen : PvpScaleSlotStatus.SpecialModeClosed;
-                    badge = open ? "特殊玩法 · 开放中" : "特殊玩法 · 暂未开放";
+                    badge = open ? UiText.Get(UiTextIds.GAME_CORELOOP_0062) : UiText.Get(UiTextIds.GAME_CORELOOP_0063);
                 }
                 else
                 {
                     status = open ? PvpScaleSlotStatus.Open : PvpScaleSlotStatus.PrimaryUpcoming;
-                    badge = open ? "常驻 · 开放中" : "即将开放";
+                    badge = open ? UiText.Get(UiTextIds.GAME_CORELOOP_0064) : UiText.Get(UiTextIds.GAME_CORELOOP_0065);
                 }
 
                 string blocked = "";
                 if (!open)
-                    blocked = special ? $"{size}V{size} 为特殊玩法模式，当前未开放" : $"{size}V{size} 暂未开放";
+                    blocked = special ? UiText.Format(UiTextIds.GAME_CORELOOP_0066,size,size) : UiText.Format(UiTextIds.GAME_CORELOOP_0067,size,size);
                 else if (size < partySize)
-                    blocked = $"当前队伍已有 {partySize} 人";
+                    blocked = UiText.Format(UiTextIds.GAME_CORELOOP_0068,partySize);
                 else if (TeamClient.PvpPartySizeForbidden(size, partySize))
-                    blocked = "再邀一位好友即可报名";
+                    blocked = UiText.Get(UiTextIds.GAME_BATTLE_0068);
 
                 result.Add(new PvpScaleSlotView(
                     size,
@@ -722,10 +723,10 @@ namespace MmorpgClient.Game.CoreLoop
             {
                 new RotationCardView(
                     "guard_rescue",
-                    "护卫救援",
-                    "首季前 4 周 · 娱乐轮换（PVE 1–5 人）",
-                    "借用免费 3×3 人宠出战；击败首领同时保全回春护卫（不计正式评分）。",
-                    "合格胜局：基础 10 份（含至多 1 份可交易）",
+                    UiText.Get(UiTextIds.GAME_CORELOOP_0069),
+                    UiText.Get(UiTextIds.GAME_CORELOOP_0070),
+                    UiText.Get(UiTextIds.GAME_CORELOOP_0071),
+                    UiText.Get(UiTextIds.GAME_CORELOOP_0072),
                     GuardRescueDungeonId,
                     isPvp: false,
                     fixedTeamSize: 0u,
@@ -733,10 +734,10 @@ namespace MmorpgClient.Game.CoreLoop
                     activeNow: rescueActive),
                 new RotationCardView(
                     "polarity_5v5",
-                    "物法易势 5V5",
-                    "首季后 4 周 · 娱乐轮换（仅 5V5）",
-                    "免费 3×3 人宠公平 5V5 团战，每 2 回合切换物势/法势（不计正式评分，不与正式自养排位混用）。",
-                    "胜 15 份（含至多 1 份可交易）；有效负/平 10 份全绑定",
+                    UiText.Get(UiTextIds.GAME_CORELOOP_0073),
+                    UiText.Get(UiTextIds.GAME_CORELOOP_0074),
+                    UiText.Get(UiTextIds.GAME_CORELOOP_0075),
+                    UiText.Get(UiTextIds.GAME_CORELOOP_0076),
                     Polarity5v5DungeonId,
                     isPvp: true,
                     fixedTeamSize: 5u,
@@ -760,7 +761,7 @@ namespace MmorpgClient.Game.CoreLoop
                 string statusTag = TelegraphStatusLabel(t.Status);
                 string detail = !string.IsNullOrEmpty(t.Label)
                     ? t.Label
-                    : $"第 {t.ExecuteRound} 回合 · {title}（{statusTag}）";
+                    : UiText.Format(UiTextIds.GAME_CORELOOP_0077,t.ExecuteRound,title,statusTag);
                 IReadOnlyList<ulong> multiTargets = null;
                 if (t.TargetActorIds != null && t.TargetActorIds.Count > 0)
                 {
@@ -777,18 +778,18 @@ namespace MmorpgClient.Game.CoreLoop
             if (state.ActivePolarity == 1u)
             {
                 polarityBanner = state.NextPolaritySwitchRound > 0
-                    ? $"当前物势：物理直伤 +15%（第 {state.NextPolaritySwitchRound} 回合切换法势）"
-                    : "当前物势：物理直伤 +15%";
+                    ? UiText.Format(UiTextIds.GAME_CORELOOP_0078,state.NextPolaritySwitchRound)
+                    : UiText.Get(UiTextIds.GAME_CORELOOP_0079);
             }
             else if (state.ActivePolarity == 2u)
             {
                 polarityBanner = state.NextPolaritySwitchRound > 0
-                    ? $"当前法势：法术直伤 +15%（第 {state.NextPolaritySwitchRound} 回合切换物势）"
-                    : "当前法势：法术直伤 +15%";
+                    ? UiText.Format(UiTextIds.GAME_CORELOOP_0080,state.NextPolaritySwitchRound)
+                    : UiText.Get(UiTextIds.GAME_CORELOOP_0081);
             }
 
             string guardBanner = state.ProtectedGuardActorId != 0
-                ? "救援目标：8 回合内击败首领并保全友方护卫存活（阵亡即失败）"
+                ? UiText.Get(UiTextIds.GAME_CORELOOP_0082)
                 : "";
 
             string bossPhaseBanner = "";
@@ -797,48 +798,48 @@ namespace MmorpgClient.Game.CoreLoop
             {
                 if (state.BossTrialKind == BossTrialKindWildWind)
                 {
-                    bossPhaseBanner = "八景岛 · 风眼引风（每 3 回合蓄风点名，防御或护盾化劲免倒地）";
-                    bossStatusSummary = "风眼蓄风点名时使用一键化劲防御或套盾，可点亮「御风」战法印";
+                    bossPhaseBanner = UiText.Get(UiTextIds.GAME_CORELOOP_0083);
+                    bossStatusSummary = UiText.Get(UiTextIds.GAME_CORELOOP_0084);
                 }
                 else if (state.BossTrialKind == BossTrialKindWildBell)
                 {
                     bool yang = IsWildBellYangRound(state.RoundIndex);
                     bossPhaseBanner = yang
-                        ? "碧渊水宫 · 阳钟期（物理直伤 +20%，阴鼓期换法术点亮「和鸣」）"
-                        : "碧渊水宫 · 阴鼓期（法术直伤 +20%，阳钟期换物理点亮「和鸣」）";
+                        ? UiText.Get(UiTextIds.GAME_CORELOOP_0085)
+                        : UiText.Get(UiTextIds.GAME_CORELOOP_0086);
                     bossStatusSummary = yang
-                        ? "当前阳钟（物理直伤 +20% · 每 2 回合切换阴鼓）"
-                        : "当前阴鼓（法术直伤 +20% · 每 2 回合切换阳钟）";
+                        ? UiText.Get(UiTextIds.GAME_CORELOOP_0087)
+                        : UiText.Get(UiTextIds.GAME_CORELOOP_0088);
                 }
                 else
                 {
                     bool ebb = IsWildTideEbbRound(state.RoundIndex);
                     bossPhaseBanner = ebb
-                        ? "月汐湾 · 退潮窗口（首领承伤 +20%，本窗口终结点亮「赶潮」）"
-                        : "月汐湾 · 涨潮期（首领承伤 -25%，蓄势待退潮抢杀）";
+                        ? UiText.Get(UiTextIds.GAME_CORELOOP_0089)
+                        : UiText.Get(UiTextIds.GAME_CORELOOP_0090);
                     bossStatusSummary = ebb
-                        ? "当前退潮窗口（首领承伤 +20% · 抢本窗口终结得「赶潮」）"
-                        : "当前涨潮期（首领承伤 -25% · 每 2 回合切换退潮）";
+                        ? UiText.Get(UiTextIds.GAME_CORELOOP_0091)
+                        : UiText.Get(UiTextIds.GAME_CORELOOP_0092);
                 }
             }
             else if (IsBossTrialKind(state.BossTrialKind))
             {
                 bossPhaseBanner = state.BossPhase >= 2u
-                    ? "二阶段 · 决战姿态（破釜）：首领易伤 +15%，重劈每 2 回合循环"
-                    : "一阶段 · 破阵迎敌（群攻主点 100% / 溅射 60%）";
+                    ? UiText.Get(UiTextIds.GAME_CORELOOP_0093)
+                    : UiText.Get(UiTextIds.GAME_CORELOOP_0094);
                 var parts = new List<string>(4);
                 if (state.BossExposedPct > 0u)
                 {
                     parts.Add(state.BossExposedUntilRound > 0u
-                        ? $"破绽 +{state.BossExposedPct}%（至第 {state.BossExposedUntilRound} 回合末）"
-                        : $"破绽 +{state.BossExposedPct}%");
+                        ? UiText.Format(UiTextIds.GAME_CORELOOP_0095,state.BossExposedPct,state.BossExposedUntilRound)
+                        : UiText.Format(UiTextIds.GAME_CORELOOP_0096,state.BossExposedPct));
                 }
                 if (state.BossMomentumStacks > 0u)
-                    parts.Add($"蓄势 {state.BossMomentumStacks}/3（重劈 +{state.BossMomentumStacks * 12u}%）");
+                    parts.Add(UiText.Format(UiTextIds.GAME_CORELOOP_0097,state.BossMomentumStacks,state.BossMomentumStacks * 12u));
                 if (state.BossStanceType == 1u && state.BossStanceRemainRounds > 0u)
-                    parts.Add($"物防联防阵（余 {state.BossStanceRemainRounds} 回合，可驱散崩势）");
+                    parts.Add(UiText.Format(UiTextIds.GAME_CORELOOP_0098,state.BossStanceRemainRounds));
                 else if (state.BossStanceType == 2u && state.BossStanceRemainRounds > 0u)
-                    parts.Add($"法防联防阵（余 {state.BossStanceRemainRounds} 回合，可驱散崩势）");
+                    parts.Add(UiText.Format(UiTextIds.GAME_CORELOOP_0099,state.BossStanceRemainRounds));
                 bossStatusSummary = parts.Count > 0 ? string.Join("  ·  ", parts) : "";
             }
 
@@ -865,17 +866,17 @@ namespace MmorpgClient.Game.CoreLoop
 
         public static string TelegraphIntentTitle(uint intentKind) => intentKind switch
         {
-            1u => "慢动作重劈",
-            2u => "回春治疗",
-            3u => "物防护势",
-            4u => "法防护势",
-            5u => "灵障蓄盾",
-            6u => "玄毒封灵",
-            7u => "灵障法术重击",
-            8u => "玄毒群体冲击",
-            9u => "春禧重击",
-            TelegraphKindWildWindGust => "风眼强袭",
-            _ => "首领蓄力",
+            1u => UiText.Get(UiTextIds.GAME_CORELOOP_0100),
+            2u => UiText.Get(UiTextIds.GAME_CORELOOP_0101),
+            3u => UiText.Get(UiTextIds.GAME_CORELOOP_0102),
+            4u => UiText.Get(UiTextIds.GAME_CORELOOP_0103),
+            5u => UiText.Get(UiTextIds.GAME_CORELOOP_0104),
+            6u => UiText.Get(UiTextIds.GAME_CORELOOP_0105),
+            7u => UiText.Get(UiTextIds.GAME_CORELOOP_0106),
+            8u => UiText.Get(UiTextIds.GAME_CORELOOP_0107),
+            9u => UiText.Get(UiTextIds.GAME_CORELOOP_0108),
+            TelegraphKindWildWindGust => UiText.Get(UiTextIds.GAME_CORELOOP_0109),
+            _ => UiText.Get(UiTextIds.GAME_CORELOOP_0110),
         };
 
         /// <summary>
@@ -943,20 +944,20 @@ namespace MmorpgClient.Game.CoreLoop
             if (ev == null || ev.EventType != eBattleEventType.BattleEventBossMechanic) return null;
             return ev.MechanicKind switch
             {
-                1u => new BossMechanicBannerView(1u, $"化劲破绽 +{ev.Value}%", "成功化解首领慢速重劈，全队爆发窗口开启", ev.Value, true),
-                2u => new BossMechanicBannerView(2u, "断疗反噬 · 破绽 +35%", $"中断回春灵力反噬首领 {ev.Value} 点气血", ev.Value, true),
-                3u => new BossMechanicBannerView(3u, $"崩势破盾 · 破绽 +{ev.Value}%",
-                    ev.Value >= 35ul ? "破除敌方护势或灵障，首领陷入完整破绽窗口" : "控断敌方护卫蓄力，首领陷入破绽窗口", ev.Value, true),
-                4u => new BossMechanicBannerView(4u, "阵脚震荡", ev.Value > 1ul ? $"鼓噪卫阵亡震荡首领 {ev.Value} 点气血并清空蓄势" : "破军卫阵亡削减首领 1 层蓄势", ev.Value, true),
-                5u => new BossMechanicBannerView(5u, "决战姿态 · 破釜", "首领易伤 +15%，慢速重劈加快为每 2 回合循环", ev.Value, false),
-                6u => new BossMechanicBannerView(6u, $"首领蓄势 {ev.Value}/3", $"下一次重劈伤害额外 +{ev.Value * 12ul}%（可驱散）", ev.Value, false),
-                7u => new BossMechanicBannerView(7u, "破军破甲 -20%", "目标防御降低 20%（持续 2 回合，可净化）", ev.Value, false),
-                8u => new BossMechanicBannerView(8u, "回春净益", "困难回春顺手清除了首领 1 项减益状态", ev.Value, false),
-                9u => new BossMechanicBannerView(9u, "断脉气馁 -15%", "回春被断脉咒压制，首领下回合物攻降低 15%", ev.Value, true),
-                10u => new BossMechanicBannerView(10u, "周常五行词缀生效",
-                    ev.Value > 0ul ? $"触发本周首领试炼五行机制（效果 +{ev.Value}）" : "触发本周首领试炼五行机制",
+                1u => new BossMechanicBannerView(1u, UiText.Format(UiTextIds.GAME_CORELOOP_0111,ev.Value), UiText.Get(UiTextIds.GAME_CORELOOP_0112), ev.Value, true),
+                2u => new BossMechanicBannerView(2u, UiText.Get(UiTextIds.GAME_CORELOOP_0113), UiText.Format(UiTextIds.GAME_CORELOOP_0114,ev.Value), ev.Value, true),
+                3u => new BossMechanicBannerView(3u, UiText.Format(UiTextIds.GAME_CORELOOP_0115,ev.Value),
+                    ev.Value >= 35ul ? UiText.Get(UiTextIds.GAME_CORELOOP_0116) : UiText.Get(UiTextIds.GAME_CORELOOP_0117), ev.Value, true),
+                4u => new BossMechanicBannerView(4u, UiText.Get(UiTextIds.GAME_CORELOOP_0118), ev.Value > 1ul ? UiText.Format(UiTextIds.GAME_CORELOOP_0119,ev.Value) : UiText.Get(UiTextIds.GAME_CORELOOP_0120), ev.Value, true),
+                5u => new BossMechanicBannerView(5u, UiText.Get(UiTextIds.GAME_CORELOOP_0121), UiText.Get(UiTextIds.GAME_CORELOOP_0122), ev.Value, false),
+                6u => new BossMechanicBannerView(6u, UiText.Format(UiTextIds.GAME_CORELOOP_0123,ev.Value), UiText.Format(UiTextIds.GAME_CORELOOP_0124,ev.Value * 12ul), ev.Value, false),
+                7u => new BossMechanicBannerView(7u, UiText.Get(UiTextIds.GAME_CORELOOP_0125), UiText.Get(UiTextIds.GAME_CORELOOP_0126), ev.Value, false),
+                8u => new BossMechanicBannerView(8u, UiText.Get(UiTextIds.GAME_CORELOOP_0127), UiText.Get(UiTextIds.GAME_CORELOOP_0128), ev.Value, false),
+                9u => new BossMechanicBannerView(9u, UiText.Get(UiTextIds.GAME_CORELOOP_0129), UiText.Get(UiTextIds.GAME_CORELOOP_0130), ev.Value, true),
+                10u => new BossMechanicBannerView(10u, UiText.Get(UiTextIds.GAME_CORELOOP_0131),
+                    ev.Value > 0ul ? UiText.Format(UiTextIds.GAME_CORELOOP_0132,ev.Value) : UiText.Get(UiTextIds.GAME_CORELOOP_0133),
                     ev.Value, true),
-                _ => new BossMechanicBannerView(ev.MechanicKind, "首领机制触发", "", ev.Value, false),
+                _ => new BossMechanicBannerView(ev.MechanicKind, UiText.Get(UiTextIds.GAME_CORELOOP_0134), "", ev.Value, false),
             };
         }
 
@@ -967,17 +968,17 @@ namespace MmorpgClient.Game.CoreLoop
             var facts = settlement.TrialFacts;
             var badges = new List<BossTrialHighlightBadge>(5);
             if (facts.CleaveParryCount > 0u)
-                badges.Add(new BossTrialHighlightBadge("cleave_parry", $"化劲破招 ×{facts.CleaveParryCount}", "成功化解首领慢速重劈触发破绽窗口"));
+                badges.Add(new BossTrialHighlightBadge("cleave_parry", UiText.Format(UiTextIds.GAME_CORELOOP_0135,facts.CleaveParryCount), UiText.Get(UiTextIds.GAME_CORELOOP_0136)));
             if (facts.HealInterruptBacklashCount > 0u)
-                badges.Add(new BossTrialHighlightBadge("heal_backlash", $"断疗反噬 ×{facts.HealInterruptBacklashCount}", "控断或击杀回春护卫反噬首领气血"));
+                badges.Add(new BossTrialHighlightBadge("heal_backlash", UiText.Format(UiTextIds.GAME_CORELOOP_0137,facts.HealInterruptBacklashCount), UiText.Get(UiTextIds.GAME_CORELOOP_0138)));
             if (facts.StanceBreakCount > 0u)
-                badges.Add(new BossTrialHighlightBadge("stance_break", $"崩势破盾 ×{facts.StanceBreakCount}", "驱散或控断护势联防阵触发双破绽"));
+                badges.Add(new BossTrialHighlightBadge("stance_break", UiText.Format(UiTextIds.GAME_CORELOOP_0139,facts.StanceBreakCount), UiText.Get(UiTextIds.GAME_CORELOOP_0140)));
             if (facts.AllSelfCleavesParried)
-                badges.Add(new BossTrialHighlightBadge("parry_master", "化劲宗师", "本场被重劈点名 100% 合法化解"));
+                badges.Add(new BossTrialHighlightBadge("parry_master", UiText.Get(UiTextIds.GAME_CORELOOP_0141), UiText.Get(UiTextIds.GAME_CORELOOP_0142)));
             bool won = (settlement.Outcome == eBattleOutcome.BattleOutcomeSideAWin && settlement.PlayerTeamIndex == 0u)
                 || (settlement.Outcome == eBattleOutcome.BattleOutcomeSideBWin && settlement.PlayerTeamIndex == 1u);
             if (won && facts.InitialHumanCount == 1u && !settlement.Fled)
-                badges.Add(new BossTrialHighlightBadge("solo_clear", "单骑破阵", "单人携宠独立攻克首领试炼"));
+                badges.Add(new BossTrialHighlightBadge("solo_clear", UiText.Get(UiTextIds.GAME_CORELOOP_0143), UiText.Get(UiTextIds.GAME_CORELOOP_0144)));
             return badges;
         }
 
@@ -994,9 +995,9 @@ namespace MmorpgClient.Game.CoreLoop
                 return end.MaterialPvpLossIneligible
                     ? new BattleTacticalReviewView(
                         false,
-                        "对抗复盘",
-                        "本局未满足有效对抗门槛",
-                        "打满至少 3 回合、2 次手动操作并产生有效伤害/治疗/控制，负场也可领取绑定材料。")
+                        UiText.Get(UiTextIds.GAME_CORELOOP_0145),
+                        UiText.Get(UiTextIds.GAME_CORELOOP_0146),
+                        UiText.Get(UiTextIds.GAME_CORELOOP_0147))
                     : null;
             }
 
@@ -1005,17 +1006,17 @@ namespace MmorpgClient.Game.CoreLoop
             {
                 return new BattleTacticalReviewView(
                     false,
-                    "对局作废",
-                    "本局已由服务端判定作废，不计胜负与奖励扣次",
-                    "可立即重新发起挑战或匹配，无任何进度损失。");
+                    UiText.Get(UiTextIds.GAME_CORELOOP_0148),
+                    UiText.Get(UiTextIds.GAME_CORELOOP_0149),
+                    UiText.Get(UiTextIds.GAME_CORELOOP_0150));
             }
             if (s.Fled)
             {
                 return new BattleTacticalReviewView(
                     false,
-                    "主动撤离",
-                    "主动撤离提前结束了本局战斗",
-                    "调整装备词条、灵宠技能或赛季印后可随时重开，无次数惩罚。");
+                    UiText.Get(UiTextIds.GAME_CORELOOP_0151),
+                    UiText.Get(UiTextIds.GAME_CORELOOP_0152),
+                    UiText.Get(UiTextIds.GAME_CORELOOP_0153));
             }
 
             bool won = (outcome == eBattleOutcome.BattleOutcomeSideAWin && s.PlayerTeamIndex == 0u)
@@ -1030,47 +1031,47 @@ namespace MmorpgClient.Game.CoreLoop
             {
                 if (IsWildBossTrialKind(bossKind))
                 {
-                    string wildTag = bossKind == BossTrialKindWildWind ? "卷四明雷 · 八景岛"
-                        : (bossKind == BossTrialKindWildBell ? "卷四明雷 · 碧渊水宫" : "卷四明雷 · 月汐湾");
+                    string wildTag = bossKind == BossTrialKindWildWind ? UiText.Get(UiTextIds.GAME_CORELOOP_0154)
+                        : (bossKind == BossTrialKindWildBell ? UiText.Get(UiTextIds.GAME_CORELOOP_0155) : UiText.Get(UiTextIds.GAME_CORELOOP_0156));
                     if (won)
                     {
                         string wildReason = bossKind == BossTrialKindWildWind
-                            ? (f != null && !f.BossWindHitUnprotectedDeath ? "稳健化解风眼强袭，无人未防护倒地过关" : $"历时 {s.TotalRounds} 回合攻克八景岛明雷")
+                            ? (f != null && !f.BossWindHitUnprotectedDeath ? UiText.Get(UiTextIds.GAME_CORELOOP_0157) : UiText.Format(UiTextIds.GAME_CORELOOP_0158,s.TotalRounds))
                             : (bossKind == BossTrialKindWildBell
-                                ? (f != null && f.DealtYangBellPhysicalDamage && f.DealtYinDrumMagicDamage ? "阳钟物理与阴鼓法术双系应律破阵" : $"历时 {s.TotalRounds} 回合攻克碧渊水宫明雷")
-                                : (f != null && f.FinishedInEbbTide ? "精准把握退潮窗口完成终结收官" : $"历时 {s.TotalRounds} 回合攻克月汐湾明雷"));
+                                ? (f != null && f.DealtYangBellPhysicalDamage && f.DealtYinDrumMagicDamage ? UiText.Get(UiTextIds.GAME_CORELOOP_0159) : UiText.Format(UiTextIds.GAME_CORELOOP_0160,s.TotalRounds))
+                                : (f != null && f.FinishedInEbbTide ? UiText.Get(UiTextIds.GAME_CORELOOP_0161) : UiText.Format(UiTextIds.GAME_CORELOOP_0162,s.TotalRounds)));
                         return new BattleTacticalReviewView(true, wildTag, wildReason,
-                            "可在试炼志勾选自选试炼誓约发起进阶挑战，或一键生成约战帖分享录像给好友。");
+                            UiText.Get(UiTextIds.GAME_CORELOOP_0163));
                     }
                     string wildTip = bossKind == BossTrialKindWildWind
-                        ? "首领每 3 回合蓄风点名，点名回合使用一键化劲防御或护盾化解风眼强袭。"
+                        ? UiText.Get(UiTextIds.GAME_CORELOOP_0164)
                         : (bossKind == BossTrialKindWildBell
-                            ? "按阳钟（物伤 +20%）与阴鼓（法伤 +20%）节拍切换输出，兼顾双系伤害点亮「和鸣」。"
-                            : "涨潮期首领承伤 -25%，可先稳血蓄势，留爆发在退潮期（承伤 +20%）收官。");
-                    return new BattleTacticalReviewView(false, wildTag, $"本场第 {s.TotalRounds} 回合失利", wildTip);
+                            ? UiText.Get(UiTextIds.GAME_CORELOOP_0165)
+                            : UiText.Get(UiTextIds.GAME_CORELOOP_0166));
+                    return new BattleTacticalReviewView(false, wildTag, UiText.Format(UiTextIds.GAME_CORELOOP_0167,s.TotalRounds), wildTip);
                 }
-                string tag = s.BattleDifficulty >= 2u ? "首领试炼 · 困难" : "首领试炼 · 普通";
+                string tag = s.BattleDifficulty >= 2u ? UiText.Get(UiTextIds.GAME_CORELOOP_0168) : UiText.Get(UiTextIds.GAME_CORELOOP_0169);
                 if (won)
                 {
                     string reason;
                     if (f != null && f.AllSelfCleavesParried && f.CleaveParryCount > 0u)
-                        reason = $"全程零漏防，化劲破招 {f.CleaveParryCount} 次打满爆发窗口";
+                        reason = UiText.Format(UiTextIds.GAME_CORELOOP_0170,f.CleaveParryCount);
                     else if (f != null && f.HealInterruptBacklashCount > 0u)
-                        reason = $"精准控断回春触发 {f.HealInterruptBacklashCount} 次反噬破绽";
+                        reason = UiText.Format(UiTextIds.GAME_CORELOOP_0171,f.HealInterruptBacklashCount);
                     else if (f != null && f.StanceBreakCount > 0u)
-                        reason = $"成功崩势破盾 {f.StanceBreakCount} 次压制首领联防";
+                        reason = UiText.Format(UiTextIds.GAME_CORELOOP_0172,f.StanceBreakCount);
                     else if (f != null && f.CleaveParryCount > 0u)
-                        reason = $"通过 {f.CleaveParryCount} 次化劲破招稳步建立胜势";
+                        reason = UiText.Format(UiTextIds.GAME_CORELOOP_0173,f.CleaveParryCount);
                     else if (f != null && !f.SelfOrPetEverDied)
-                        reason = $"人宠全员零阵亡，历时 {s.TotalRounds} 回合稳健过关";
+                        reason = UiText.Format(UiTextIds.GAME_CORELOOP_0174,s.TotalRounds);
                     else
-                        reason = $"历时 {s.TotalRounds} 回合攻克首领试炼";
+                        reason = UiText.Format(UiTextIds.GAME_CORELOOP_0175,s.TotalRounds);
 
                     string next = s.BattleDifficulty <= 1u
-                        ? "已可挑战困难难度（+15 份材料，含可交易份额）或尝试「困难·双卫同阵」。"
+                        ? UiText.Get(UiTextIds.GAME_CORELOOP_0176)
                         : (bossKind != 8u
-                            ? "可前往「困难·双卫同阵」或携本套自养阵容进入正式人宠会武检验战力。"
-                            : "高难双卫已克！可在试炼志领奖，或携带本套装备征战正式人宠会武。");
+                            ? UiText.Get(UiTextIds.GAME_CORELOOP_0177)
+                            : UiText.Get(UiTextIds.GAME_CORELOOP_0178));
                     return new BattleTacticalReviewView(true, tag, reason, next);
                 }
 
@@ -1079,62 +1080,62 @@ namespace MmorpgClient.Game.CoreLoop
                     return new BattleTacticalReviewView(
                         false,
                         tag,
-                        $"回春护卫累计回血 {f.BossGuardHealTotal}，拖慢了推进节奏",
-                        "优先主点聚火回春护卫，或在预告回合用封灵/眩晕打断，直接触发 6% 反噬与破绽 +35%。");
+                        UiText.Format(UiTextIds.GAME_CORELOOP_0179,f.BossGuardHealTotal),
+                        UiText.Get(UiTextIds.GAME_CORELOOP_0180));
                 }
                 if ((bossKind == 2u || bossKind == 8u) && f != null && !f.GuardStanceDispelled && f.StanceBreakCount == 0u)
                 {
                     return new BattleTacticalReviewView(
                         false,
                         tag,
-                        "未能及时破除护势联防阵，伤害被高额减免",
-                        "携带驱散技（A34）或留控打断护卫蓄力，崩势瞬间触发全队破绽窗口。");
+                        UiText.Get(UiTextIds.GAME_CORELOOP_0181),
+                        UiText.Get(UiTextIds.GAME_CORELOOP_0182));
                 }
                 if (bossKind == 3u && f != null && !f.SelfTriggeredShieldBreak)
                 {
                     return new BattleTacticalReviewView(
                         false,
                         tag,
-                        "灵障护盾未能及时击破，压血节奏受阻",
-                        "选用破盾单点技能，或在点名回合用「一键化劲防御」借破绽集中爆盾。");
+                        UiText.Get(UiTextIds.GAME_CORELOOP_0183),
+                        UiText.Get(UiTextIds.GAME_CORELOOP_0184));
                 }
                 if (bossKind == 4u && f != null && !f.SelfTriggeredAntiControlOrSeasonSkill)
                 {
                     return new BattleTacticalReviewView(
                         false,
                         tag,
-                        "玄毒与封灵持续打乱了队伍出手节奏",
-                        "装备净化/解控技能或切换防控赛季印，群攻预告回合人宠同步化劲防御。");
+                        UiText.Get(UiTextIds.GAME_CORELOOP_0185),
+                        UiText.Get(UiTextIds.GAME_CORELOOP_0186));
                 }
                 if (f != null && f.CleaveParryCount == 0u)
                 {
                     return new BattleTacticalReviewView(
                         false,
                         tag,
-                        "未在慢速重劈点名回合化劲破招，错失 +35% 破绽窗口",
-                        "看到「本回合发动」红框点名时直接点「一键化劲防御」，减伤同时开启全队爆发。");
+                        UiText.Get(UiTextIds.GAME_CORELOOP_0187),
+                        UiText.Get(UiTextIds.GAME_CORELOOP_0188));
                 }
                 if (s.TotalRounds >= 12u)
                 {
                     return new BattleTacticalReviewView(
                         false,
                         tag,
-                        $"苦战 {s.TotalRounds} 回合未能抢在回合上限前击杀首领",
-                        "群攻主点聚火（主目标 100%）压低护卫并抓住破绽爆发，或先用材料升级武器词条。");
+                        UiText.Format(UiTextIds.GAME_CORELOOP_0189,s.TotalRounds),
+                        UiText.Get(UiTextIds.GAME_CORELOOP_0190));
                 }
                 if (f != null && f.SelfOrPetEverDied)
                 {
                     return new BattleTacticalReviewView(
                         false,
                         tag,
-                        "战中出现人宠阵亡，中后期输出或续航断档",
-                        "及时净化破军破甲，首领进二阶段加快重劈时提前稳住主力人宠血线。");
+                        UiText.Get(UiTextIds.GAME_CORELOOP_0191),
+                        UiText.Get(UiTextIds.GAME_CORELOOP_0192));
                 }
                 return new BattleTacticalReviewView(
                     false,
                     tag,
-                    $"历时 {s.TotalRounds} 回合惜败首领试炼",
-                    "按顶部预告做好点名化劲防御与护卫反制，或先打普通难度攒材料强化装备。");
+                    UiText.Format(UiTextIds.GAME_CORELOOP_0193,s.TotalRounds),
+                    UiText.Get(UiTextIds.GAME_CORELOOP_0194));
             }
 
             // 2. 娱乐轮换：护卫救援（109，boss_trial_kind = 5）
@@ -1144,23 +1145,23 @@ namespace MmorpgClient.Game.CoreLoop
                 {
                     return new BattleTacticalReviewView(
                         true,
-                        "轮换 · 护卫救援",
-                        $"成功护送友方护卫存活至终局（共 {s.TotalRounds} 回合）",
-                        "可换用其他免费 3×3 人宠组合试玩，或挑战正式人宠会武检验自养阵容。");
+                        UiText.Get(UiTextIds.GAME_CORELOOP_0195),
+                        UiText.Format(UiTextIds.GAME_CORELOOP_0196,s.TotalRounds),
+                        UiText.Get(UiTextIds.GAME_CORELOOP_0197));
                 }
                 if (f != null && !f.GuardSurvived)
                 {
                     return new BattleTacticalReviewView(
                         false,
-                        "轮换 · 护卫救援",
-                        "友方护卫未能保全导致失利",
-                        "优先单点集火威胁护卫的首领，并换用带护盾/治疗的免费预设稳守护卫血线。");
+                        UiText.Get(UiTextIds.GAME_CORELOOP_0195),
+                        UiText.Get(UiTextIds.GAME_CORELOOP_0198),
+                        UiText.Get(UiTextIds.GAME_CORELOOP_0199));
                 }
                 return new BattleTacticalReviewView(
                     false,
-                    "轮换 · 护卫救援",
-                    $"护卫救援历时 {s.TotalRounds} 回合惜败",
-                    "尝试铁御或灵疗免费预设，控住敌方爆发并配合队友保全护卫。");
+                    UiText.Get(UiTextIds.GAME_CORELOOP_0195),
+                    UiText.Format(UiTextIds.GAME_CORELOOP_0200,s.TotalRounds),
+                    UiText.Get(UiTextIds.GAME_CORELOOP_0201));
             }
 
             // 3. 娱乐轮换：物法易势 5V5（110，boss_trial_kind = 6 或 MatchMode.Polarity5V5）
@@ -1170,39 +1171,39 @@ namespace MmorpgClient.Game.CoreLoop
                 {
                     return new BattleTacticalReviewView(
                         false,
-                        "轮换 · 物法易势 5V5",
-                        "未达有效对抗门槛（需 ≥3 回合、≥2 手动且有有效贡献）",
-                        "手动跟随顶部物势/法势横幅出手，打满门槛即可正常领取绑定材料。");
+                        UiText.Get(UiTextIds.GAME_CORELOOP_0202),
+                        UiText.Get(UiTextIds.GAME_CORELOOP_0203),
+                        UiText.Get(UiTextIds.GAME_CORELOOP_0204));
                 }
                 if (s.Surrendered)
                 {
                     return new BattleTacticalReviewView(
                         false,
-                        "轮换 · 物法易势 5V5",
-                        "己方全队体面认输提前结束了本局团战",
-                        "免费 3×3 预设可随时更换，下局紧跟每 2 回合的物/法易势切换集火目标。");
+                        UiText.Get(UiTextIds.GAME_CORELOOP_0202),
+                        UiText.Get(UiTextIds.GAME_CORELOOP_0205),
+                        UiText.Get(UiTextIds.GAME_CORELOOP_0206));
                 }
                 if (won)
                 {
                     return new BattleTacticalReviewView(
                         true,
-                        "轮换 · 物法易势 5V5",
-                        $"顺势配合拿下 5V5 团战胜利（共 {s.TotalRounds} 回合）",
-                        "状态正好！可以去正式人宠会武亮出你的真实养成阵容冲刺段位。");
+                        UiText.Get(UiTextIds.GAME_CORELOOP_0202),
+                        UiText.Format(UiTextIds.GAME_CORELOOP_0207,s.TotalRounds),
+                        UiText.Get(UiTextIds.GAME_CORELOOP_0208));
                 }
                 if (f != null && !(f.TeamDealtPhysicalDirectDamage && f.TeamDealtMagicDirectDamage))
                 {
                     return new BattleTacticalReviewView(
                         false,
-                        "轮换 · 物法易势 5V5",
-                        "队伍伤害类型较单一，逆势回合输出受压",
-                        "人宠分别覆盖物理与法术输出，每 2 回合顺着当前强势势头集中爆发。");
+                        UiText.Get(UiTextIds.GAME_CORELOOP_0202),
+                        UiText.Get(UiTextIds.GAME_CORELOOP_0209),
+                        UiText.Get(UiTextIds.GAME_CORELOOP_0210));
                 }
                 return new BattleTacticalReviewView(
                     false,
-                    "轮换 · 物法易势 5V5",
-                    draw ? $"势均力敌战满 {s.TotalRounds} 回合平局" : $"团战历时 {s.TotalRounds} 回合惜败",
-                    "在换势回合留好爆发技能，与队友集火同一残血目标打破僵局。");
+                    UiText.Get(UiTextIds.GAME_CORELOOP_0202),
+                    draw ? UiText.Format(UiTextIds.GAME_CORELOOP_0211,s.TotalRounds) : UiText.Format(UiTextIds.GAME_CORELOOP_0212,s.TotalRounds),
+                    UiText.Get(UiTextIds.GAME_CORELOOP_0213));
             }
 
             // 4. 正式人宠会武 / 竞技 PVP
@@ -1215,24 +1216,24 @@ namespace MmorpgClient.Game.CoreLoop
                 || matchMode == (uint)MatchMode.SeasonTournament;
             if (isFormalPvp)
             {
-                string tag = matchMode == (uint)MatchMode.GuildWarPvp ? "帮会切磋"
-                    : matchMode == (uint)MatchMode.SeasonTournament ? "群仙问道赛"
-                    : "正式人宠会武";
+                string tag = matchMode == (uint)MatchMode.GuildWarPvp ? UiText.Get(UiTextIds.GAME_CORELOOP_0214)
+                    : matchMode == (uint)MatchMode.SeasonTournament ? UiText.Get(UiTextIds.GAME_CORELOOP_0215)
+                    : UiText.Get(UiTextIds.GAME_CORELOOP_0216);
                 if (end.MaterialPvpLossIneligible)
                 {
                     return new BattleTacticalReviewView(
                         false,
                         tag,
-                        "未达有效对抗门槛，本次未发放负场绑定材料（不扣 660 额度）",
-                        "至少打满 3 回合、2 次手动操作并产生有效伤害/治疗/控制即可正常计入。");
+                        UiText.Get(UiTextIds.GAME_CORELOOP_0217),
+                        UiText.Get(UiTextIds.GAME_CORELOOP_0218));
                 }
                 if (s.Surrendered)
                 {
                     return new BattleTacticalReviewView(
                         false,
                         tag,
-                        $"第 {s.TotalRounds} 回合全队体面认输，已正常结算场次与绑定材料",
-                        "用已获材料精进词条或免费切换赛季印，下局针对对手核心人宠抢占先手。");
+                        UiText.Format(UiTextIds.GAME_CORELOOP_0219,s.TotalRounds),
+                        UiText.Get(UiTextIds.GAME_CORELOOP_0220));
                 }
                 if (won)
                 {
@@ -1240,27 +1241,27 @@ namespace MmorpgClient.Game.CoreLoop
                         true,
                         tag,
                         s.TotalRounds >= 12u
-                            ? $"鏖战至「战意渐盛」阶段拿下胜利（{s.TotalRounds} 回合）"
-                            : $"人宠协同配合拿下正式对局胜利（{s.TotalRounds} 回合）",
-                        "趁手感火热继续上分，或前往打造页/万象阁进一步优化装备词条。");
+                            ? UiText.Format(UiTextIds.GAME_CORELOOP_0221,s.TotalRounds)
+                            : UiText.Format(UiTextIds.GAME_CORELOOP_0222,s.TotalRounds),
+                        UiText.Get(UiTextIds.GAME_CORELOOP_0223));
                 }
                 if (draw)
                 {
                     return new BattleTacticalReviewView(
                         false,
                         tag,
-                        $"双方拉锯至 {s.TotalRounds} 回合达成平局",
-                        "在第 12 回合「战意渐盛」开启后集中爆发并压制对手治疗，抢先击倒核心宠。");
+                        UiText.Format(UiTextIds.GAME_CORELOOP_0224,s.TotalRounds),
+                        UiText.Get(UiTextIds.GAME_CORELOOP_0225));
                 }
                 return new BattleTacticalReviewView(
                     false,
                     tag,
                     s.TotalRounds >= 12u
-                        ? $"拉锯至第 {s.TotalRounds} 回合「战意渐盛」阶段惜败"
-                        : $"历时 {s.TotalRounds} 回合惜败对手",
+                        ? UiText.Format(UiTextIds.GAME_CORELOOP_0226,s.TotalRounds)
+                        : UiText.Format(UiTextIds.GAME_CORELOOP_0227,s.TotalRounds),
                     (f != null && !f.SelfTriggeredAntiControlOrSeasonSkill)
-                        ? "尝试切换解控或爆发类赛季印，开局优先控住或集火对手关键灵宠。"
-                        : "调整人宠集火顺序，或用本局绑定材料在打造页优化装备词条后再战。");
+                        ? UiText.Get(UiTextIds.GAME_CORELOOP_0228)
+                        : UiText.Get(UiTextIds.GAME_CORELOOP_0229));
             }
 
             return null;
@@ -1268,12 +1269,12 @@ namespace MmorpgClient.Game.CoreLoop
 
         public static string TelegraphStatusLabel(uint status) => status switch
         {
-            1u => "即将发动",
-            2u => "本回合发动",
-            3u => "已发动",
-            4u => "已受控打断",
-            5u => "目标失效",
-            _ => "预告中",
+            1u => UiText.Get(UiTextIds.GAME_CORELOOP_0230),
+            2u => UiText.Get(UiTextIds.GAME_CORELOOP_0231),
+            3u => UiText.Get(UiTextIds.GAME_CORELOOP_0232),
+            4u => UiText.Get(UiTextIds.GAME_CORELOOP_0233),
+            5u => UiText.Get(UiTextIds.GAME_CORELOOP_0234),
+            _ => UiText.Get(UiTextIds.GAME_CORELOOP_0235),
         };
 
         /// <summary>从终局推送与材料账本快照生成结算页材料拆解视图。</summary>
@@ -1302,26 +1303,26 @@ namespace MmorpgClient.Game.CoreLoop
             string detail;
             if (ineligible)
             {
-                headline = "材料自选额度 +0（未达有效对抗门槛）";
-                detail = "需打满至少 3 回合、至少 2 回合手动操作且有有效战斗贡献才可领取负/平场绑定材料；本次不扣除永久 660 额度。";
+                headline = UiText.Get(UiTextIds.GAME_CORELOOP_0236);
+                detail = UiText.Get(UiTextIds.GAME_CORELOOP_0237);
             }
             else if (total == 0u)
             {
-                headline = "本局无材料额度新增";
+                headline = UiText.Get(UiTextIds.GAME_CORELOOP_0238);
                 if (weeklyActive && earnedWeek >= weeklyLimit)
-                    headline = $"精进材料滚存池已达上限（{earnedWeek}/{weeklyLimit}）";
+                    headline = UiText.Format(UiTextIds.GAME_CORELOOP_0239,earnedWeek,weeklyLimit);
                 else if (!weeklyActive && lifetimeEarned >= lifetimeLimit)
-                    headline = $"首套永久材料额度已满（{lifetimeEarned}/{lifetimeLimit}）";
-                detail = "正式评分、试炼志与赛季印进度不受材料封顶影响。";
+                    headline = UiText.Format(UiTextIds.GAME_CORELOOP_0240,lifetimeEarned,lifetimeLimit);
+                detail = UiText.Get(UiTextIds.GAME_CORELOOP_0241);
             }
             else
             {
                 headline = bonusUnits > 0u
-                    ? $"材料自选额度 +{total}（基础 {baseUnits} + 加量 {bonusUnits}）"
-                    : $"材料自选额度 +{total}";
+                    ? UiText.Format(UiTextIds.GAME_CORELOOP_0242,total,baseUnits,bonusUnits)
+                    : UiText.Format(UiTextIds.GAME_CORELOOP_0243,total);
                 detail = tradable > 0u
-                    ? $"其中 {tradable} 份可交易、{bound} 份仅自用（全额可用于打造/百炼石）。"
-                    : $"全部 {bound} 份仅自用（可用于打造材料或百炼石自选领取）。";
+                    ? UiText.Format(UiTextIds.GAME_CORELOOP_0244,tradable,bound)
+                    : UiText.Format(UiTextIds.GAME_CORELOOP_0245,bound);
             }
 
             return new CoreSettlementRewardView(
@@ -1347,67 +1348,67 @@ namespace MmorpgClient.Game.CoreLoop
             if (materialLedger != null && materialLedger.WeeklyPhaseActive)
             {
                 uint weekLimit = materialLedger.WeeklyLimit != 0 ? materialLedger.WeeklyLimit : 150u;
-                matLabel = "精进滚存池";
-                matValue = $"{materialLedger.EarnedThisWeek}/{weekLimit}（待领 {claimable}）";
+                matLabel = UiText.Get(UiTextIds.GAME_CORELOOP_0246);
+                matValue = UiText.Format(UiTextIds.GAME_CORELOOP_0247,materialLedger.EarnedThisWeek,weekLimit,claimable);
             }
             else
             {
                 uint lifeLimit = materialLedger != null && materialLedger.LifetimeLimit != 0 ? materialLedger.LifetimeLimit : 660u;
                 uint lifeEarned = materialLedger?.LifetimeEarned ?? 0u;
-                matLabel = "永久首套材料 · 账号可交易";
-                matValue = $"{lifeEarned}/{lifeLimit}（待领 {claimable}）";
+                matLabel = UiText.Get(UiTextIds.GAME_CORELOOP_0248);
+                matValue = UiText.Format(UiTextIds.GAME_CORELOOP_0247,lifeEarned,lifeLimit,claimable);
             }
 
             string pvpValue = rankedProfile?.CurrentProgress != null
-                ? $"{RankedFormatting.TierDisplayName(rankedProfile.CurrentProgress.CurrentTier, rankedProfile.CurrentProgress.Qualified)} · {RankedFormatting.FormatRating(rankedProfile.CurrentProgress.RatingCenti)} 分"
-                : "未亮段 · 1500 分";
+                ? UiText.Format(UiTextIds.GAME_CORELOOP_0249,RankedFormatting.TierDisplayName(rankedProfile.CurrentProgress.CurrentTier, rankedProfile.CurrentProgress.Qualified),RankedFormatting.FormatRating(rankedProfile.CurrentProgress.RatingCenti))
+                : UiText.Get(UiTextIds.GAME_CORELOOP_0250);
 
             var equippedSeal = SeasonModels.FindEquippedSeal(seasonState);
             string sealPart = seasonState != null && seasonState.Available
-                ? $"{(equippedSeal != null ? equippedSeal.Name : "赛季印")} {seasonState.ProgressPoints}/{seasonState.MaxPoints}"
-                : "赛季印待同步";
+                ? $"{(equippedSeal != null ? equippedSeal.Name : UiText.Get(UiTextIds.GAME_CORELOOP_0251))} {seasonState.ProgressPoints}/{seasonState.MaxPoints}"
+                : UiText.Get(UiTextIds.GAME_CORELOOP_0252);
             int claimableMilestones = TrialJournalModels.CountClaimableMilestones(trialJournal);
-            string journalPart = claimableMilestones > 0 ? $" · 试炼志可领 {claimableMilestones}" : "";
+            string journalPart = claimableMilestones > 0 ? UiText.Format(UiTextIds.GAME_CORELOOP_0253,claimableMilestones) : "";
 
-            string payTag = paymentEnabled ? "可选 · 零数值" : "首测预览 · 未开直充";
+            string payTag = paymentEnabled ? UiText.Get(UiTextIds.GAME_CORELOOP_0254) : UiText.Get(UiTextIds.GAME_CORELOOP_0255);
             var slots = new[]
             {
                 new SmallSpendSlotView(
                     "wardrobe",
-                    "易容衣橱与灵宠外观",
-                    "角色外观（易容卡 3402）、灵宠皮肤与战斗施法特效（零战斗数值）",
+                    UiText.Get(UiTextIds.GAME_CORELOOP_0256),
+                    UiText.Get(UiTextIds.GAME_CORELOOP_0257),
                     payTag,
                     paymentEnabled,
                     zeroStatGuarantee: true),
                 new SmallSpendSlotView(
                     "season_journal",
-                    "赛季手记 · 外观里程碑",
-                    "记录本季人宠会武与试炼志外观收藏，不含任何装备属性或额外材料",
+                    UiText.Get(UiTextIds.GAME_CORELOOP_0258),
+                    UiText.Get(UiTextIds.GAME_CORELOOP_0259),
                     payTag,
                     paymentEnabled,
                     zeroStatGuarantee: true),
                 new SmallSpendSlotView(
                     "convenience_loadouts",
-                    "轻享省心卡与配装槽位",
+                    UiText.Get(UiTextIds.GAME_CORELOOP_0260),
                     hasAfkPass
-                        ? $"省心托管生效中 · 装备/战法/加点共享流派席位 {unlockedLoadoutSlots}/7 套（纯便利零数值）"
-                        : $"离线托管便利 + 装备/战法/加点共享流派席位 +2 套（当前 {unlockedLoadoutSlots}/7 套）",
-                    hasAfkPass ? "已生效" : payTag,
+                        ? UiText.Format(UiTextIds.GAME_CORELOOP_0261,unlockedLoadoutSlots)
+                        : UiText.Format(UiTextIds.GAME_CORELOOP_0262,unlockedLoadoutSlots),
+                    hasAfkPass ? UiText.Get(UiTextIds.GAME_CORELOOP_0263) : payTag,
                     paymentEnabled,
                     zeroStatGuarantee: true),
                 new SmallSpendSlotView(
                     "material_market",
-                    "万象阁 · 材料次要来源",
-                    "玩家间自由交易可交易打造材料与百炼石，不扣减永久 660 免费奖励",
-                    "玩家流通",
+                    UiText.Get(UiTextIds.GAME_CORELOOP_0264),
+                    UiText.Get(UiTextIds.GAME_CORELOOP_0265),
+                    UiText.Get(UiTextIds.GAME_CORELOOP_0266),
                     paymentEnabled,
                     zeroStatGuarantee: true),
             };
 
             return new MainCityHubView(
                 matLabel, matValue, claimable,
-                "正式人宠会武", pvpValue,
-                "赛季印与试炼志", sealPart + journalPart,
+                UiText.Get(UiTextIds.GAME_CORELOOP_0216), pvpValue,
+                UiText.Get(UiTextIds.GAME_CORELOOP_0267), sealPart + journalPart,
                 slots);
         }
     }

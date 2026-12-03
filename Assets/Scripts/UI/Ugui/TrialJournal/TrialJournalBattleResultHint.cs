@@ -8,6 +8,7 @@ using MmorpgClient.UI.Ugui.Social;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+using MmorpgClient.Localization;
 
 namespace MmorpgClient.UI.Ugui.TrialJournal
 {
@@ -45,7 +46,7 @@ namespace MmorpgClient.UI.Ugui.TrialJournal
             _root = (RectTransform)plate.transform;
 
             TrialJournalUiArt.SealMedallion("SealMedallion", _root,
-                18f, 15f, 52f, lit: true, "印", 24f);
+                18f, 15f, 52f, lit: true, UiText.Get(UiTextIds.GAME_TRIALJOURNAL_0053), 24f);
 
             _headline = TrialJournalUiArt.Label("Headline", _root, 88f, 14f, 512f, 30f,
                 "", 20f, TrialJournalUiArt.Jade, bold: true);
@@ -53,13 +54,13 @@ namespace MmorpgClient.UI.Ugui.TrialJournal
                 "", 16f, TrialJournalUiArt.Sub);
 
             _shareButton = TrialJournalUiArt.SpriteButton("ShareTrialChallenge", _root,
-                476f, 15f, 134f, 52f, "发帖约战", 18f,
+                476f, 15f, 134f, 52f, UiText.Get(UiTextIds.UI_TRIALJOURNAL_0001), 18f,
                 primary: true, interactable: true,
                 onClick: HandleShareClicked);
             _shareButton.gameObject.SetActive(false);
 
             _openButton = TrialJournalUiArt.SpriteButton("OpenTrialJournal", _root,
-                620f, 15f, 180f, 52f, "看试炼志", 19f,
+                620f, 15f, 180f, 52f, UiText.Get(UiTextIds.GAME_BATTLE_0163), 19f,
                 primary: false, interactable: true,
                 onClick: () =>
                 {
@@ -79,16 +80,16 @@ namespace MmorpgClient.UI.Ugui.TrialJournal
             var entry = TrialJournalModels.FindEntry(snapshot, _entryId);
             string entryName = entry != null && !string.IsNullOrEmpty(entry.DisplayName)
                 ? entry.DisplayName
-                : $"试炼格#{_entryId}";
+                : UiText.Format(UiTextIds.GAME_TRIALJOURNAL_0033,_entryId);
             int newlyLit = result.TrialNewlyLitSealIds?.Count ?? 0;
-            _headline.text = newlyLit > 0 ? $"{entryName} · 战法印 +{newlyLit}" : $"{entryName} · 试炼结算";
+            _headline.text = newlyLit > 0 ? UiText.Format(UiTextIds.UI_TRIALJOURNAL_0002,entryName,newlyLit) : UiText.Format(UiTextIds.UI_TRIALJOURNAL_0003,entryName);
 
             string summary = TrialJournalModels.FormatBattleResultSummary(result, snapshot);
             if (string.IsNullOrEmpty(summary))
             {
                 summary = snapshot != null && snapshot.Available
-                    ? $"永久道印 {snapshot.TotalPermanentLitSeals}/{snapshot.TotalPermanentSeals} · 点击查看复盘与里程碑"
-                    : "点击查看试炼志复盘与里程碑进度";
+                    ? UiText.Format(UiTextIds.UI_TRIALJOURNAL_0004,snapshot.TotalPermanentLitSeals,snapshot.TotalPermanentSeals)
+                    : UiText.Get(UiTextIds.UI_TRIALJOURNAL_0005);
             }
             _subtitle.text = summary;
 
@@ -117,16 +118,16 @@ namespace MmorpgClient.UI.Ugui.TrialJournal
             var entry = TrialJournalModels.FindEntry(snapshot, _entryId);
             string entryName = entry != null && !string.IsNullOrEmpty(entry.DisplayName)
                 ? entry.DisplayName
-                : $"试炼格#{_entryId}";
+                : UiText.Format(UiTextIds.GAME_TRIALJOURNAL_0033,_entryId);
             uint vowMask = settlement.TrialFacts.ChallengeVowMask & TrialJournalModels.VowMaskAll;
             _headline.text = vowMask != 0u
-                ? $"{entryName} · {TrialJournalModels.CountVows(vowMask)}誓约记档"
-                : $"{entryName} · 试炼志已记档";
+                ? UiText.Format(UiTextIds.UI_TRIALJOURNAL_0006,entryName,TrialJournalModels.CountVows(vowMask))
+                : UiText.Format(UiTextIds.UI_TRIALJOURNAL_0007,entryName);
             _subtitle.text = vowMask != 0u
-                ? $"生效誓约：{TrialJournalModels.FormatVowSummary(vowMask)}"
+                ? UiText.Format(UiTextIds.UI_TRIALJOURNAL_0008,TrialJournalModels.FormatVowSummary(vowMask))
                 : (snapshot != null && snapshot.Available
-                    ? $"永久道印 {snapshot.TotalPermanentLitSeals}/{snapshot.TotalPermanentSeals} · 战法印与纪录将在返回后同步"
-                    : "战法印、配装复盘与里程碑已在结算同步");
+                    ? UiText.Format(UiTextIds.UI_TRIALJOURNAL_0009,snapshot.TotalPermanentLitSeals,snapshot.TotalPermanentSeals)
+                    : UiText.Get(UiTextIds.UI_TRIALJOURNAL_0010));
 
             var mode = (Match.MatchMode)settlement.MatchMode;
             bool isPveTrial = mode == Match.MatchMode.PveSolo || mode == Match.MatchMode.PveTeam;
@@ -169,7 +170,7 @@ namespace MmorpgClient.UI.Ugui.TrialJournal
             var reports = BattleReportClient.Instance;
             if (reports == null)
             {
-                CoreGameplayUiRoot.Instance?.ShowToast("约战分享模块尚未就绪，请稍候重试。");
+                CoreGameplayUiRoot.Instance?.ShowToast(UiText.Get(UiTextIds.UI_TRIALJOURNAL_0011));
                 return;
             }
             reports.CreateTrialChallengeCard(_shareBattleId,
@@ -180,7 +181,7 @@ namespace MmorpgClient.UI.Ugui.TrialJournal
                     BattleUiRoot.Instance?.FinishCoreSettlementForMaterialClaim();
                     if (SocialUiRoot.Instance == null || !SocialUiRoot.Instance.TryComposeTrialChallengeCard(draft))
                     {
-                        CoreGameplayUiRoot.Instance?.ShowToast("约战帖已生成，请打开仙友会世界频道发送。");
+                        CoreGameplayUiRoot.Instance?.ShowToast(UiText.Get(UiTextIds.UI_TRIALJOURNAL_0012));
                     }
                 },
                 err =>

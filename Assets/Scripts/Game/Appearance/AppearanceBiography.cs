@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using MmorpgClient.Table;
+using MmorpgClient.Localization;
 
 namespace MmorpgClient.Game.Appearance
 {
@@ -50,130 +51,130 @@ namespace MmorpgClient.Game.Appearance
         {
             new AppearanceBiography(
                 rawAppearanceId: "00_reference_topright_boy",
-                archiveName: "陆照禾",
-                nickname: "阿禾",
-                originalTitle: "金发带Q道童",
+                archiveName: UiText.Get(UiTextIds.GAME_APPEARANCE_0001),
+                nickname: UiText.Get(UiTextIds.GAME_APPEARANCE_0002),
+                originalTitle: UiText.Get(UiTextIds.GAME_APPEARANCE_0003),
                 backgroundSummary:
-                    "母亲在归元城开面铺，祖母膝盖疼，把留灯院的钥匙交给阿禾。金葫芦里装的是井水。他记得谁吃面不放葱，却老忘了自己也能开口求人。",
-                storyTitle: "第四只碗",
+                    UiText.Get(UiTextIds.GAME_APPEARANCE_0004),
+                storyTitle: UiText.Get(UiTextIds.GAME_APPEARANCE_0005),
                 storyBody:
-                    "屋顶又漏了。阿禾一手举着碗，一手还端着给巷口送的面。\n\n" +
-                    "停云扶住门框：“你还要走？”\n\n" +
-                    "他迟疑了一下：“能替我看一会儿院子吗？”\n\n" +
-                    "她把第四只碗往左挪了半寸：“成。回来带葱。”"),
+                    UiText.Get(UiTextIds.GAME_APPEARANCE_0006) +
+                    UiText.Get(UiTextIds.GAME_APPEARANCE_0007) +
+                    UiText.Get(UiTextIds.GAME_APPEARANCE_0008) +
+                    UiText.Get(UiTextIds.GAME_APPEARANCE_0009)),
 
             new AppearanceBiography(
                 rawAppearanceId: "01_ice_sword_girl",
-                archiveName: "霜见雪",
+                archiveName: UiText.Get(UiTextIds.GAME_APPEARANCE_0010),
                 nickname: "",
-                originalTitle: "冰剑少女",
+                originalTitle: UiText.Get(UiTextIds.GAME_APPEARANCE_0011),
                 backgroundSummary:
-                    "出身北境玄霜剑阁，剑鞘上系着半截冻裂的旧流苏。性子清冷少言，练剑从不避风雪，却会悄悄把演武台边结冰的石阶扫净，免得旁人滑倒。",
-                storyTitle: "霜阶扫雪",
+                    UiText.Get(UiTextIds.GAME_APPEARANCE_0012),
+                storyTitle: UiText.Get(UiTextIds.GAME_APPEARANCE_0013),
                 storyBody:
-                    "卯时的演武台结着一层薄霜，霜见雪收剑归鞘，顺手抄起廊角那把秃头竹帚。\n\n" +
-                    "许炽揉着眼走上石阶：“你每日练完剑，还要替杂役扫地？”\n\n" +
-                    "她头也不抬，把最后一道暗冰扫进排水沟：“昨日你踩滑，险些撞翻沈澄的茶壶。”\n\n" +
-                    "许炽噎了一下，抓起火符烘暖石面：“那明日我早来半刻，烤干了省得你扫。”她停了停帚：“别把青石烤裂。”"),
+                    UiText.Get(UiTextIds.GAME_APPEARANCE_0014) +
+                    UiText.Get(UiTextIds.GAME_APPEARANCE_0015) +
+                    UiText.Get(UiTextIds.GAME_APPEARANCE_0016) +
+                    UiText.Get(UiTextIds.GAME_APPEARANCE_0017)),
 
             new AppearanceBiography(
                 rawAppearanceId: "02_fire_talisman_boy",
-                archiveName: "许炽",
-                nickname: "小炽",
-                originalTitle: "火符少年",
+                archiveName: UiText.Get(UiTextIds.GAME_APPEARANCE_0018),
+                nickname: UiText.Get(UiTextIds.GAME_APPEARANCE_0019),
+                originalTitle: UiText.Get(UiTextIds.GAME_APPEARANCE_0020),
                 backgroundSummary:
-                    "归元城南朱砂坊的学徒，衣袖总沾着洗不净的红墨。画符讲究一气呵成，常因性子太急烧焦符角，偏偏烤栗子与暖炉火候拿捏得极准。",
-                storyTitle: "焦边朱砂",
+                    UiText.Get(UiTextIds.GAME_APPEARANCE_0021),
+                storyTitle: UiText.Get(UiTextIds.GAME_APPEARANCE_0022),
                 storyBody:
-                    "案头摞着半尺画废的赤符，边缘全卷着焦黑的边。许炽盯着最后一笔叹气：“又收不住火。”\n\n" +
-                    "沈澄递过一碗放凉的井水：“你下笔只想着破邪，没留半寸回旋的余地。”\n\n" +
-                    "许炽蘸了点墨，重新压稳腕力，这一回朱砂顺着黄纸一气贯通，符尾只腾起一缕温热的细烟。\n\n" +
-                    "他咧嘴笑起来，转身把废符拢进小炉：“不白费，正好留着给你们烤一兜糖栗子。”"),
+                    UiText.Get(UiTextIds.GAME_APPEARANCE_0023) +
+                    UiText.Get(UiTextIds.GAME_APPEARANCE_0024) +
+                    UiText.Get(UiTextIds.GAME_APPEARANCE_0025) +
+                    UiText.Get(UiTextIds.GAME_APPEARANCE_0026)),
 
             new AppearanceBiography(
                 rawAppearanceId: "03_lotus_healer_girl",
-                archiveName: "苏青莲",
+                archiveName: UiText.Get(UiTextIds.GAME_APPEARANCE_0027),
                 nickname: "",
-                originalTitle: "莲花医者",
+                originalTitle: UiText.Get(UiTextIds.GAME_APPEARANCE_0028),
                 backgroundSummary:
-                    "归元城西药庐的掌勺医者，案头常年养着一钵清露青莲。诊脉细心、记性极好，谁怕苦药、谁爱忘按时换敷，她都在药包绳结上打了暗记。",
-                storyTitle: "药包双结",
+                    UiText.Get(UiTextIds.GAME_APPEARANCE_0029),
+                storyTitle: UiText.Get(UiTextIds.GAME_APPEARANCE_0030),
                 storyBody:
-                    "暮色沉下来，药庐最后一位扭伤脚踝的脚夫刚被送出门。苏青莲解开围裙，顺手往桌上多放了一颗话梅。\n\n" +
-                    "林知音抱着瑶琴凑过来：“这副安神散怎么系了两道活结？”\n\n" +
-                    "“那位阿婆眼神不好，摸见双结便知是睡前那一包。”苏青莲吹熄药炉余火，“单结的才是晨起喝的。”\n\n" +
-                    "林知音替她拢起晒干的莲心：“难怪街坊都说，你开的药还没入口，心就先安了一半。”"),
+                    UiText.Get(UiTextIds.GAME_APPEARANCE_0031) +
+                    UiText.Get(UiTextIds.GAME_APPEARANCE_0032) +
+                    UiText.Get(UiTextIds.GAME_APPEARANCE_0033) +
+                    UiText.Get(UiTextIds.GAME_APPEARANCE_0034)),
 
             new AppearanceBiography(
                 rawAppearanceId: "05_celestial_musician_girl",
-                archiveName: "林知音",
+                archiveName: UiText.Get(UiTextIds.GAME_APPEARANCE_0035),
                 nickname: "",
-                originalTitle: "天音少女",
+                originalTitle: UiText.Get(UiTextIds.GAME_APPEARANCE_0036),
                 backgroundSummary:
-                    "游历九州的抚琴弟子，随身一床七弦松木瑶琴。不爱在酒楼高台炫技，更常坐到城西药庐的竹廊下试弦，说是檐风与药香最衬清越泛音。",
-                storyTitle: "廊下试弦",
+                    UiText.Get(UiTextIds.GAME_APPEARANCE_0037),
+                storyTitle: UiText.Get(UiTextIds.GAME_APPEARANCE_0038),
                 storyBody:
-                    "夏雨初歇，琴弦受潮略松。林知音坐在药庐长廊下，一寸一寸调着徽位，拨出三声散音。\n\n" +
-                    "里屋正熬药的苏青莲探出头：“方才那段慢了一拍，是换了新弦？”\n\n" +
-                    "“不是新弦。”林知音指尖轻按七徽，看向檐下避雨的一排灰雀，“雨声太急，我放慢些，免得把它们惊飞。”\n\n" +
-                    "廊外水珠顺着瓦当落进青莲钵，正好接上她下一记清脆的泛音。"),
+                    UiText.Get(UiTextIds.GAME_APPEARANCE_0039) +
+                    UiText.Get(UiTextIds.GAME_APPEARANCE_0040) +
+                    UiText.Get(UiTextIds.GAME_APPEARANCE_0041) +
+                    UiText.Get(UiTextIds.GAME_APPEARANCE_0042)),
 
             new AppearanceBiography(
                 rawAppearanceId: "09_bamboo_archer_girl",
-                archiveName: "桑听雨",
+                archiveName: UiText.Get(UiTextIds.GAME_APPEARANCE_0043),
                 nickname: "",
-                originalTitle: "竹弓少女",
+                originalTitle: UiText.Get(UiTextIds.GAME_APPEARANCE_0044),
                 backgroundSummary:
-                    "月汐湾竹器人家的女儿，想去八景岛画潮汐鸟谱。家里早备好行李，她却把船票让给了别人。竹筒里还留着旧票角，和一张没落过笔的纸。",
-                storyTitle: "没有画的那一页",
+                    UiText.Get(UiTextIds.GAME_APPEARANCE_0045),
+                storyTitle: UiText.Get(UiTextIds.GAME_APPEARANCE_0046),
                 storyBody:
-                    "阿禾调好了青色：“岛上的鸟脚也是青的吗？”\n\n" +
-                    "听雨看看他摊开的画纸：“岸边这只青。岛上的……替我空一页吧。”\n\n" +
-                    "饭后她独自走到渡口，问船家，一个人带行李该坐哪一边。"),
+                    UiText.Get(UiTextIds.GAME_APPEARANCE_0047) +
+                    UiText.Get(UiTextIds.GAME_APPEARANCE_0048) +
+                    UiText.Get(UiTextIds.GAME_APPEARANCE_0049)),
 
             new AppearanceBiography(
                 rawAppearanceId: "10_crimson_spear_girl",
-                archiveName: "祝停云",
+                archiveName: UiText.Get(UiTextIds.GAME_APPEARANCE_0050),
                 nickname: "",
-                originalTitle: "赤枪少女",
+                originalTitle: UiText.Get(UiTextIds.GAME_APPEARANCE_0051),
                 backgroundSummary:
-                    "月汐湾摆渡人家的女儿。父亲掌舵，母亲修船，她把旧船绳编进枪穗，想挣来修船的钱，也想堂堂正正赢一场。败局册里记给自己的问题，字总是特别小。",
-                storyTitle: "纸也赢过一回",
+                    UiText.Get(UiTextIds.GAME_APPEARANCE_0052),
+                storyTitle: UiText.Get(UiTextIds.GAME_APPEARANCE_0053),
                 storyBody:
-                    "她连输三场回院，枪穗往砚台里滴水。\n\n" +
-                    "沈澄写“惜败”，她说：“去掉惜字。”\n\n" +
-                    "自己把“对手拖”划成“我又急了”。\n\n" +
-                    "吃到半碗面，她拿筷子比了两步：“什么时候该等？”\n\n" +
-                    "他抬眼：“昨天谁说我纸上谈兵？”\n\n" +
-                    "“今天纸赢了。你讲。”"),
+                    UiText.Get(UiTextIds.GAME_APPEARANCE_0054) +
+                    UiText.Get(UiTextIds.GAME_APPEARANCE_0055) +
+                    UiText.Get(UiTextIds.GAME_APPEARANCE_0056) +
+                    UiText.Get(UiTextIds.GAME_APPEARANCE_0057) +
+                    UiText.Get(UiTextIds.GAME_APPEARANCE_0058) +
+                    UiText.Get(UiTextIds.GAME_APPEARANCE_0059)),
 
             new AppearanceBiography(
                 rawAppearanceId: "15_water_dragon_scholar_boy",
-                archiveName: "沈澄",
+                archiveName: UiText.Get(UiTextIds.GAME_APPEARANCE_0060),
                 nickname: "",
-                originalTitle: "水龙书生",
+                originalTitle: UiText.Get(UiTextIds.GAME_APPEARANCE_0061),
                 backgroundSummary:
-                    "常驻八景岛与归元城之间的沧澜院书生，一柄素面折扇能引水势也能记战局。待人温和有礼，爱把各家招式的破绽抄进袖珍册页，却最怕别人在茶凉前催他下棋。",
-                storyTitle: "半盏未凉",
+                    UiText.Get(UiTextIds.GAME_APPEARANCE_0062),
+                storyTitle: UiText.Get(UiTextIds.GAME_APPEARANCE_0063),
                 storyBody:
-                    "八景岛石亭风大，沈澄拿镇纸压住刚画好的阵势图，顺手替对面续了半盏清茶。\n\n" +
-                    "霜见雪瞄了一眼图上密密麻麻的批注：“你连许炽收势慢半息都记下来了？”\n\n" +
-                    "“好记性不如烂笔头。”沈澄合扇轻敲掌心，“昨日在归元城留灯院，祝姑娘拿筷子比步法，倒让我又看清两处变招。”\n\n" +
-                    "亭外水汽漫过栏杆，他端起茶盏浅啜一口：“趁热喝吧，茶凉了，棋局就不好看了。”"),
+                    UiText.Get(UiTextIds.GAME_APPEARANCE_0064) +
+                    UiText.Get(UiTextIds.GAME_APPEARANCE_0065) +
+                    UiText.Get(UiTextIds.GAME_APPEARANCE_0066) +
+                    UiText.Get(UiTextIds.GAME_APPEARANCE_0067)),
 
             new AppearanceBiography(
                 rawAppearanceId: "20_star_formation_master_girl",
-                archiveName: "星璇",
+                archiveName: UiText.Get(UiTextIds.GAME_APPEARANCE_0068),
                 nickname: "",
-                originalTitle: "星阵宗师",
+                originalTitle: UiText.Get(UiTextIds.GAME_APPEARANCE_0069),
                 backgroundSummary:
-                    "观星台守阵人，袖中星盘刻满五行生克轨迹。不以重金易道，唯认破阵历练之实；凡在五行试炼志积满十八枚战法印者，方得她亲授观星同游之约。",
-                storyTitle: "十八星印",
+                    UiText.Get(UiTextIds.GAME_APPEARANCE_0070),
+                storyTitle: UiText.Get(UiTextIds.GAME_APPEARANCE_0071),
                 storyBody:
-                    "观星台夜露微凉，星璇俯身拨正铜盘上最后一枚星子，抬眸望向石阶尽头。\n\n" +
-                    "“破阵、御障、回春、易势——十八枚战法印，倒真叫你一枚不落地集齐了。”\n\n" +
-                    "她合上星图卷轴，并未赠出半件神兵，只将一枚素净的玉星挂回腰间：“阵法在心，不在器物。这一路你走过的每一局，自己已是最好的凭据。”\n\n" +
-                    "星盘轻转半圈，檐外星河倒映在台面水镜中：“既已过关，今夜归元城的风，便由你换副模样去看看。”"),
+                    UiText.Get(UiTextIds.GAME_APPEARANCE_0072) +
+                    UiText.Get(UiTextIds.GAME_APPEARANCE_0073) +
+                    UiText.Get(UiTextIds.GAME_APPEARANCE_0074) +
+                    UiText.Get(UiTextIds.GAME_APPEARANCE_0075)),
         };
 
         private static readonly Dictionary<string, AppearanceBiography> FallbackByRawId = BuildFallbackIndex();

@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using MmorpgClient.World;
 using Teampb;
+using MmorpgClient.Localization;
 
 namespace MmorpgClient.Game.Team
 {
@@ -165,24 +166,24 @@ namespace MmorpgClient.Game.Team
         /// <summary>显示名:服务端 name 尚未接线,空名时用玩家编号兜底,否则队长无法区分队员。</summary>
         public static string DisplayName(TeamRole role)
         {
-            if (role == null) return "无名道友";
+            if (role == null) return UiText.Get(UiTextIds.GAME_JIANGHU_0039);
             if (!string.IsNullOrWhiteSpace(role.Name)) return role.Name;
-            if (role.PlayerId != 0) return $"道友 {role.PlayerId}";
-            return "无名道友";
+            if (role.PlayerId != 0) return UiText.Format(UiTextIds.GAME_APPEARANCE_0163,role.PlayerId);
+            return UiText.Get(UiTextIds.GAME_JIANGHU_0039);
         }
 
         public static string FormatFormationName(TeamFollowFormationStyle style) => style switch
         {
-            TeamFollowFormationStyle.TeamFollowFormationEchelon => "雁行两翼",
-            TeamFollowFormationStyle.TeamFollowFormationWuxing => "五行聚阵",
-            _ => "长蛇纵队",
+            TeamFollowFormationStyle.TeamFollowFormationEchelon => UiText.Get(UiTextIds.GAME_TEAM_0171),
+            TeamFollowFormationStyle.TeamFollowFormationWuxing => UiText.Get(UiTextIds.GAME_TEAM_0172),
+            _ => UiText.Get(UiTextIds.GAME_TEAM_0173),
         };
 
         public static string FormatFormationShortName(TeamFollowFormationStyle style) => style switch
         {
-            TeamFollowFormationStyle.TeamFollowFormationEchelon => "雁行",
-            TeamFollowFormationStyle.TeamFollowFormationWuxing => "五行",
-            _ => "长蛇",
+            TeamFollowFormationStyle.TeamFollowFormationEchelon => UiText.Get(UiTextIds.GAME_TEAM_0174),
+            TeamFollowFormationStyle.TeamFollowFormationWuxing => UiText.Get(UiTextIds.GAME_TEAM_0175),
+            _ => UiText.Get(UiTextIds.GAME_TEAM_0176),
         };
 
         public static TeamFollowFormationStyle NextFormation(TeamFollowFormationStyle current) => current switch

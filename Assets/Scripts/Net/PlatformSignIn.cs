@@ -1,5 +1,6 @@
 using System;
 using UnityEngine;
+using MmorpgClient.Localization;
 #if UNITY_IOS && !UNITY_EDITOR
 using System.Runtime.InteropServices;
 #endif
@@ -146,10 +147,10 @@ namespace MmorpgClient.Net
         /// <summary>失败原因 → 给玩家看的文案。</summary>
         public static string DescribeFailure(string error) => error switch
         {
-            ErrorCanceled => "已取消授权",
-            ErrorNoAccount => "这台设备上没有可用的 Google 账号，请先在系统设置里登录 Google 账号",
-            ErrorUnsupported => "当前设备不支持这种登录方式",
-            _ => "授权失败，请稍后重试",
+            ErrorCanceled => UiText.Get(UiTextIds.NET_PLATFORMSIGNIN_0001),
+            ErrorNoAccount => UiText.Get(UiTextIds.NET_PLATFORMSIGNIN_0002),
+            ErrorUnsupported => UiText.Get(UiTextIds.NET_PLATFORMSIGNIN_0003),
+            _ => UiText.Get(UiTextIds.NET_PLATFORMSIGNIN_0004),
         };
 
         [Serializable]

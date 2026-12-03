@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Text;
+using MmorpgClient.Localization;
 
 namespace MmorpgClient.Game.CityNpc
 {
@@ -105,7 +106,7 @@ namespace MmorpgClient.Game.CityNpc
             var current = GetErrandStatus(errandId);
             if (current != CityNpcErrandStatus.Available) return false;
             _errandStatus[errandId] = CityNpcErrandStatus.Active;
-            _lastBannerNotice = $"已接取顺路捎物「{def.Title}」，下次前往{def.TargetSceneName}自动送达。";
+            _lastBannerNotice = UiText.Format(UiTextIds.GAME_CITYNPC_0001,def.Title,def.TargetSceneName);
             Persist();
             ToastRequested?.Invoke(_lastBannerNotice);
             Changed?.Invoke();
@@ -123,7 +124,7 @@ namespace MmorpgClient.Game.CityNpc
                 if (def.TargetSceneConfigId == sceneConfigId && GetErrandStatus(def.Id) == CityNpcErrandStatus.Active)
                 {
                     _errandStatus[def.Id] = CityNpcErrandStatus.ReadyToArchive;
-                    _lastBannerNotice = $"顺路捎物「{def.Title}」已送达{def.TargetSceneName}！回归元城找周行舟即可归档见闻。";
+                    _lastBannerNotice = UiText.Format(UiTextIds.GAME_CITYNPC_0002,def.Title,def.TargetSceneName);
                     ToastRequested?.Invoke(_lastBannerNotice);
                     updated = true;
                 }
@@ -141,7 +142,7 @@ namespace MmorpgClient.Game.CityNpc
             var def = CityNpcCatalog.FindErrand(errandId);
             if (def == null || GetErrandStatus(errandId) != CityNpcErrandStatus.ReadyToArchive) return false;
             _errandStatus[errandId] = CityNpcErrandStatus.Archived;
-            _lastBannerNotice = $"见闻归档：{def.CompletionNote}";
+            _lastBannerNotice = UiText.Format(UiTextIds.GAME_CITYNPC_0003,def.CompletionNote);
             Persist();
             ToastRequested?.Invoke(_lastBannerNotice);
             Changed?.Invoke();
@@ -186,7 +187,7 @@ namespace MmorpgClient.Game.CityNpc
                     showDelta,
                     deltaPct);
                 _dummyRecords[def.DungeonConfigId] = rec;
-                _lastBannerNotice = $"演武回执（{def.Title}）：{rec.FormatCompactSummary()}";
+                _lastBannerNotice = UiText.Format(UiTextIds.GAME_CITYNPC_0004,def.Title,rec.FormatCompactSummary());
                 Persist();
                 ToastRequested?.Invoke(_lastBannerNotice);
                 Changed?.Invoke();
@@ -200,7 +201,7 @@ namespace MmorpgClient.Game.CityNpc
 
             if (def.Category == CityNpcEncounterCategory.TacticalPuzzle && _clearedPuzzles.Add(def.DungeonConfigId))
             {
-                _lastBannerNotice = $"残局破阵成功！点亮印记「{def.ClearBadgeName}」。";
+                _lastBannerNotice = UiText.Format(UiTextIds.GAME_CITYNPC_0005,def.ClearBadgeName);
                 Persist();
                 ToastRequested?.Invoke(_lastBannerNotice);
                 Changed?.Invoke();
@@ -208,7 +209,7 @@ namespace MmorpgClient.Game.CityNpc
             }
             if (def.Category == CityNpcEncounterCategory.CharacterTale && _clearedTales.Add(def.DungeonConfigId))
             {
-                _lastBannerNotice = $"奇谈见闻达成！已解锁隐藏续篇「{def.HiddenEpilogueTitle}」。";
+                _lastBannerNotice = UiText.Format(UiTextIds.GAME_CITYNPC_0006,def.HiddenEpilogueTitle);
                 Persist();
                 ToastRequested?.Invoke(_lastBannerNotice);
                 Changed?.Invoke();
@@ -222,7 +223,7 @@ namespace MmorpgClient.Game.CityNpc
             var fortune = CityNpcCatalog.DrawWuxingFortune(_playerId, serverNowMs, tideSceneConfigId);
             _lastFortune = fortune;
             _fortuneOverheadExpiresAtSec = localMonotonicNowSec + 1800d; // 30 分钟纯视觉吉签气泡
-            _lastBannerNotice = $"求得「{fortune.ElementName} · {fortune.SignGrade}」：{fortune.Verse}";
+            _lastBannerNotice = UiText.Format(UiTextIds.GAME_CITYNPC_0007,fortune.ElementName,fortune.SignGrade,fortune.Verse);
             ToastRequested?.Invoke(_lastBannerNotice);
             Changed?.Invoke();
             return fortune;
@@ -238,7 +239,7 @@ namespace MmorpgClient.Game.CityNpc
         {
             if (CityNpcCatalog.CompanionOathPresets.Count == 0) return;
             _selectedCompanionOathIndex = (_selectedCompanionOathIndex + 1) % CityNpcCatalog.CompanionOathPresets.Count;
-            _lastBannerNotice = $"同行之约已更新：「{SelectedCompanionOathPhrase}」";
+            _lastBannerNotice = UiText.Format(UiTextIds.GAME_CITYNPC_0008,SelectedCompanionOathPhrase);
             Persist();
             Changed?.Invoke();
         }

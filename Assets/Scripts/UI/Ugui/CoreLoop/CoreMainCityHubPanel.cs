@@ -4,6 +4,7 @@ using MmorpgClient.UI.Ugui.Gameplay;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+using MmorpgClient.Localization;
 
 namespace MmorpgClient.UI.Ugui.CoreLoop
 {
@@ -94,12 +95,12 @@ namespace MmorpgClient.UI.Ugui.CoreLoop
             }
             else
             {
-                CoreLoopUiArt.Frame(transform, "五行奇谈 · 玩法总览", _root.CloseCurrent);
+                CoreLoopUiArt.Frame(transform, UiText.Get(UiTextIds.UI_CORELOOP_0071), _root.CloseCurrent);
             }
 
             // 顶部居中翡翠玉匾标题（精确落在 core_hub_shell 绿玉匾内区 x=518..993, y=57..126）
             var titleText = CoreLoopUiArt.Text("CoreHubTitle", shellRoot,
-                518f, 57f, 476f, 68f, "五行奇谈 · 玩法总览", 36f, CoreLoopUiArt.Ivory,
+                518f, 57f, 476f, 68f, UiText.Get(UiTextIds.UI_CORELOOP_0071), 36f, CoreLoopUiArt.Ivory,
                 bold: true, wrap: false, alignment: TextAlignmentOptions.Center);
             titleText.enableAutoSizing = true;
             titleText.fontSizeMin = 24f;
@@ -115,54 +116,54 @@ namespace MmorpgClient.UI.Ugui.CoreLoop
             // ── 2. 顶层：权威进度三联卡（x=188..1318, y=166..278，宽 1130）────────
             var cardSprite = Resources.Load<Sprite>(V3Art + "action_card");
             DrawProgressCard(shellRoot, cardSprite, "Materials", 188f, 166f, 364f, 112f,
-                materialReady ? view.MaterialProgressLabel : "材料奖励进度",
-                materialReady ? view.MaterialProgressValue : "同步中",
-                view.ClaimableMaterialUnits > 0 ? "去领取" : null,
+                materialReady ? view.MaterialProgressLabel : UiText.Get(UiTextIds.UI_CORELOOP_0072),
+                materialReady ? view.MaterialProgressValue : UiText.Get(UiTextIds.UI_CORELOOP_0073),
+                view.ClaimableMaterialUnits > 0 ? UiText.Get(UiTextIds.UI_CORELOOP_0074) : null,
                 view.ClaimableMaterialUnits > 0 ? _root.OpenMaterialClaim : null,
                 null);
 
             DrawProgressCard(shellRoot, cardSprite, "FormalPvp", 571f, 166f, 364f, 112f,
                 view.FormalPvpLabel,
-                rankedProfile == null ? "同步中"
-                    : rankedProfile.CurrentProgress == null ? "暂无赛季进度" : view.FormalPvpValue,
-                "去会武", _root.OpenFormalPvp, null);
+                rankedProfile == null ? UiText.Get(UiTextIds.UI_CORELOOP_0073)
+                    : rankedProfile.CurrentProgress == null ? UiText.Get(UiTextIds.UI_CORELOOP_0075) : view.FormalPvpValue,
+                UiText.Get(UiTextIds.UI_CORELOOP_0076), _root.OpenFormalPvp, null);
 
             DrawProgressCard(shellRoot, cardSprite, "SeasonJournal", 954f, 166f, 364f, 112f,
                 view.SeasonAndJournalLabel,
                 seasonJournalReady ? view.SeasonAndJournalValue
-                    : seasonState == null || journalState == null ? "同步中" : "资料暂不可用",
-                "赛季印", _root.OpenSeasonSeal,
+                    : seasonState == null || journalState == null ? UiText.Get(UiTextIds.UI_CORELOOP_0073) : UiText.Get(UiTextIds.UI_CORELOOP_0077),
+                UiText.Get(UiTextIds.GAME_CORELOOP_0251), _root.OpenSeasonSeal,
                 SeasonV1UiArt.LoadHudSealIcon());
 
             // ── 3. 中区：核心玩法 2×3 对称网格（x=188..1318, y=296..666）──────────
             DrawFeatureCard(shellRoot, cardSprite, "BossTrial", 188f, 296f, 554f, 114f,
-                "首领试炼", "1–5 人 · 看懂机制再出手", "icon_hub_boss",
-                "进入", _root.OpenBossTrials);
+                UiText.Get(UiTextIds.UI_CORELOOP_0078), UiText.Get(UiTextIds.UI_CORELOOP_0079), "icon_hub_boss",
+                UiText.Get(UiTextIds.UI_CORELOOP_0080), _root.OpenBossTrials);
             DrawFeatureCard(shellRoot, cardSprite, "FormalPvpEntry", 764f, 296f, 554f, 114f,
-                "人宠会武", "本人真实养成 · 正式排位", "icon_hub_pvp",
-                "进入", _root.OpenFormalPvp);
+                UiText.Get(UiTextIds.UI_CORELOOP_0081), UiText.Get(UiTextIds.UI_CORELOOP_0082), "icon_hub_pvp",
+                UiText.Get(UiTextIds.UI_CORELOOP_0080), _root.OpenFormalPvp);
 
             DrawFeatureCard(shellRoot, cardSprite, "SeasonRotation", 188f, 424f, 554f, 114f,
-                "首季轮换", "免费人宠 · 轻松换玩法", "icon_hub_rotation",
-                "进入", _root.OpenRotations);
+                UiText.Get(UiTextIds.UI_CORELOOP_0083), UiText.Get(UiTextIds.UI_CORELOOP_0084), "icon_hub_rotation",
+                UiText.Get(UiTextIds.UI_CORELOOP_0080), _root.OpenRotations);
             DrawFeatureCard(shellRoot, cardSprite, "EquipmentPets", 764f, 424f, 554f, 114f,
-                "装备／灵宠", "养成与配装 · 随时继续", "icon_hub_equip_pet",
-                "装备", _root.OpenEquipment, "灵宠", _root.OpenPets);
+                UiText.Get(UiTextIds.UI_CORELOOP_0085), UiText.Get(UiTextIds.UI_CORELOOP_0086), "icon_hub_equip_pet",
+                UiText.Get(UiTextIds.UI_ATTRIBUTE_0064), _root.OpenEquipment, UiText.Get(UiTextIds.GAME_BATTLE_0168), _root.OpenPets);
 
             DrawFeatureCard(shellRoot, cardSprite, "WuxingTower", 188f, 552f, 554f, 114f,
-                "五行幻境", "六关奇策肉鸽 · 随时续打", "icon_hub_rotation",
-                "进入", _root.OpenWuxingTower,
+                UiText.Get(UiTextIds.UI_CORELOOP_0087), UiText.Get(UiTextIds.UI_CORELOOP_0088), "icon_hub_rotation",
+                UiText.Get(UiTextIds.UI_CORELOOP_0080), _root.OpenWuxingTower,
                 customIcon: WuxingExpansionsUiArt.LoadRealmEntryIcon() ?? WuxingExpansionsUiArt.LoadFormationCompassBg());
             DrawFeatureCard(shellRoot, cardSprite, "WuxingFormationsAndDuel", 764f, 552f, 554f, 114f,
-                "阵法与切磋", "五行阵法研习 · 道友随时约战", "icon_hub_pvp",
-                "阵法", _root.OpenWuxingFormations, "切磋坊", () => _root.OpenCustomDuel(),
+                UiText.Get(UiTextIds.UI_CORELOOP_0089), UiText.Get(UiTextIds.UI_CORELOOP_0090), "icon_hub_pvp",
+                UiText.Get(UiTextIds.UI_CORELOOP_0091), _root.OpenWuxingFormations, UiText.Get(UiTextIds.UI_CORELOOP_0092), () => _root.OpenCustomDuel(),
                 customIcon: WuxingExpansionsUiArt.LoadFormationCompassBg() ?? Resources.Load<Sprite>(V3Art + "icon_core_hub"));
 
             // ── 4. 底层：零战力外观与便利直达（x=226..1318，避开左下玉兔花灯，零蹭边）──
             CoreLoopUiArt.Text("SpendSectionHeader", shellRoot, 228f, 684f, 660f, 34f,
-                "外观与省心便利（全部零战力售卖）", 21f, CoreLoopUiArt.DeepJade, true);
+                UiText.Get(UiTextIds.UI_CORELOOP_0093), 21f, CoreLoopUiArt.DeepJade, true);
             CoreLoopUiArt.Badge(shellRoot, "SpendHeaderBadge", 1006f, 680f, 312f,
-                "首测预览 · 未开直充", CoreLoopUiArt.Warning);
+                UiText.Get(UiTextIds.GAME_CORELOOP_0255), CoreLoopUiArt.Warning);
 
             var slots = view.SmallSpendSlots;
             if (slots == null) return;
@@ -181,9 +182,9 @@ namespace MmorpgClient.UI.Ugui.CoreLoop
                 string subtitle = slot.SlotKey == "convenience_loadouts"
                     ? (_afkStateKnown
                         ? (_afkActive
-                            ? $"托管生效 · 共享流派 {unlockedLoadoutSlots}/7 套 · 阶段二{(stage2Tradable ? "可交易" : "绑定")}"
-                            : $"离线托管 + 流派 +2 套（{unlockedLoadoutSlots}/7 套）+ 阶段二可交易")
-                        : "轻享卡状态同步中 · 共享 7 套流派")
+                            ? UiText.Format(UiTextIds.UI_CORELOOP_0096,unlockedLoadoutSlots,(stage2Tradable ? UiText.Get(UiTextIds.UI_CORELOOP_0094) : UiText.Get(UiTextIds.UI_CORELOOP_0095)))
+                            : UiText.Format(UiTextIds.UI_CORELOOP_0097,unlockedLoadoutSlots))
+                        : UiText.Get(UiTextIds.UI_CORELOOP_0098))
                     : slot.Subtitle;
                 var sSub = CoreLoopUiArt.Text("SpendSubtitle" + i, shellRoot, x + 18f, 770f, 228f, 58f,
                     subtitle, 15f, CoreLoopUiArt.Muted, false, true);
@@ -191,9 +192,9 @@ namespace MmorpgClient.UI.Ugui.CoreLoop
 
                 var slotKey = slot.SlotKey;
                 CoreLoopUiArt.Text("SpendZeroStat" + i, shellRoot, x + 18f, 838f, 126f, 28f,
-                    slot.PaymentEnabled ? slot.StatusBadge : "零战力售卖", 14f, CoreLoopUiArt.Warning, true);
+                    slot.PaymentEnabled ? slot.StatusBadge : UiText.Get(UiTextIds.UI_CORELOOP_0099), 14f, CoreLoopUiArt.Warning, true);
                 CreateV3SmallButton(shellRoot, "SpendOpen" + i, x + 154f, 834f, 92f, 36f,
-                    "查看", () => OpenSpend(slotKey), primary: false, fontSize: 16f);
+                    UiText.Get(UiTextIds.UI_CORELOOP_0100), () => OpenSpend(slotKey), primary: false, fontSize: 16f);
             }
         }
 

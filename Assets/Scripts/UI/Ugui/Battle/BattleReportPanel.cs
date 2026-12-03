@@ -8,6 +8,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 using Image = UnityEngine.UI.Image;
+using MmorpgClient.Localization;
 
 namespace MmorpgClient.UI.Ugui.Battle
 {
@@ -72,38 +73,38 @@ namespace MmorpgClient.UI.Ugui.Battle
             _root = (RectTransform)bg.transform;
 
             QdaoUguiFactory.CreateText("Title", _root, 24f, 16f, 360f, 44f,
-                "PVP 战报", 28f, QdaoUguiTheme.Cream);
+                UiText.Get(UiTextIds.UI_BATTLE_0075), 28f, QdaoUguiTheme.Cream);
 
             _closeButton = BattleUiWidgets.CreateTextButton("Close", _root, PanelW - 64f, 12f, 48f, 48f,
                 "×", 28f, BattleUiStyle.ButtonPlate, BattleUiStyle.ButtonText);
             _closeButton.Button.onClick.AddListener(Hide);
 
             _refreshButton = BattleUiWidgets.CreateTextButton("Refresh", _root, 30f, 78f, 152f, 46f,
-                "刷新战报", 20f, BattleUiStyle.ButtonPlateAccent, BattleUiStyle.ButtonText);
+                UiText.Get(UiTextIds.UI_BATTLE_0076), 20f, BattleUiStyle.ButtonPlateAccent, BattleUiStyle.ButtonText);
             _refreshButton.Button.onClick.AddListener(RefreshList);
 
             _statsText = QdaoUguiFactory.CreateText("StatsSummary", _root, 196f, 82f, PanelW - 226f, 38f,
-                "保留最近 100 场 PVP 对局，点击「看回放」复盘", 18f, QdaoUguiTheme.StatusCream);
+                UiText.Get(UiTextIds.UI_BATTLE_0077), 18f, QdaoUguiTheme.StatusCream);
             _statsText.overflowMode = TextOverflowModes.Ellipsis;
 
             _filterAllButton = BattleUiWidgets.CreateTextButton("FilterAll", _root, 30f, 134f, 96f, 40f,
-                "√ 全部", 18f, BattleUiStyle.ButtonPlateAccent, BattleUiStyle.ButtonText);
+                UiText.Get(UiTextIds.UI_BATTLE_0078), 18f, BattleUiStyle.ButtonPlateAccent, BattleUiStyle.ButtonText);
             _filterAllButton.Button.onClick.AddListener(() => SetVerdictFilter(BattleReportVerdictFilter.All));
 
             _filterWinButton = BattleUiWidgets.CreateTextButton("FilterWin", _root, 134f, 134f, 96f, 40f,
-                "胜局", 18f, BattleUiStyle.ButtonPlate, BattleUiStyle.ButtonText);
+                UiText.Get(UiTextIds.UI_BATTLE_0079), 18f, BattleUiStyle.ButtonPlate, BattleUiStyle.ButtonText);
             _filterWinButton.Button.onClick.AddListener(() => SetVerdictFilter(BattleReportVerdictFilter.Win));
 
             _filterLoseButton = BattleUiWidgets.CreateTextButton("FilterLose", _root, 238f, 134f, 96f, 40f,
-                "败局", 18f, BattleUiStyle.ButtonPlate, BattleUiStyle.ButtonText);
+                UiText.Get(UiTextIds.UI_BATTLE_0080), 18f, BattleUiStyle.ButtonPlate, BattleUiStyle.ButtonText);
             _filterLoseButton.Button.onClick.AddListener(() => SetVerdictFilter(BattleReportVerdictFilter.Lose));
 
             _filterModeButton = BattleUiWidgets.CreateTextButton("FilterMode", _root, 348f, 134f, 224f, 40f,
-                "模式：全部", 18f, BattleUiStyle.ButtonPlate, BattleUiStyle.ButtonText);
+                UiText.Get(UiTextIds.UI_BATTLE_0081), 18f, BattleUiStyle.ButtonPlate, BattleUiStyle.ButtonText);
             _filterModeButton.Button.onClick.AddListener(CycleModeFilter);
 
             _bookmarksToggleButton = BattleUiWidgets.CreateTextButton("BookmarksToggle", _root, 586f, 134f, 210f, 40f,
-                "配装收藏夹", 18f, BattleUiStyle.ButtonPlate, BattleUiStyle.ButtonText);
+                UiText.Get(UiTextIds.UI_BATTLE_0082), 18f, BattleUiStyle.ButtonPlate, BattleUiStyle.ButtonText);
             _bookmarksToggleButton.Button.onClick.AddListener(() =>
             {
                 _showingBookmarks = !_showingBookmarks;
@@ -129,7 +130,7 @@ namespace MmorpgClient.UI.Ugui.Battle
             _scroll.inertia = false;
 
             _emptyText = QdaoUguiFactory.CreateText("Empty", _root, 30f, ListTop + 24f, ListWidth, 60f,
-                "暂无 PVP 战报", 22f, QdaoUguiTheme.MutedBrown, TextAlignmentOptions.Center);
+                UiText.Get(UiTextIds.UI_BATTLE_0083), 22f, QdaoUguiTheme.MutedBrown, TextAlignmentOptions.Center);
 
             _statusText = BattleUiWidgets.CreateWrappedText("Status", _root,
                 30f, PanelH - 78f, ListWidth, 62f,
@@ -178,10 +179,10 @@ namespace MmorpgClient.UI.Ugui.Battle
         public void RefreshList()
         {
             var reports = _owner?.Reports;
-            if (reports == null) { SetStatus("战报模块未就绪"); return; }
+            if (reports == null) { SetStatus(UiText.Get(UiTextIds.UI_BATTLE_0084)); return; }
             if (reports.RefreshList())
             {
-                SetStatus("正在刷新战报列表…");
+                SetStatus(UiText.Get(UiTextIds.UI_BATTLE_0085));
             }
             RefreshInteractable();
         }
@@ -256,23 +257,23 @@ namespace MmorpgClient.UI.Ugui.Battle
             var stats = BattleReplayAnalyzer.ComputeListStats(_allReports, _myPlayerId);
             if (stats.Total == 0)
             {
-                _statsText.text = "保留最近 100 场 PVP 对局，点击「看回放」复盘";
+                _statsText.text = UiText.Get(UiTextIds.UI_BATTLE_0077);
                 return;
             }
             string streak = stats.CurrentStreak >= 2
-                ? $" · {stats.CurrentStreak}连胜"
+                ? UiText.Format(UiTextIds.UI_BATTLE_0086,stats.CurrentStreak)
                 : stats.CurrentStreak <= -2
-                    ? $" · {-stats.CurrentStreak}连败"
+                    ? UiText.Format(UiTextIds.UI_BATTLE_0087,-stats.CurrentStreak)
                     : string.Empty;
-            string drawPart = stats.Draws > 0 ? $" {stats.Draws}平" : string.Empty;
-            _statsText.text = $"近 {stats.Total} 场 · 胜率 {stats.WinRatePercent}% · {stats.Wins}胜 {stats.Losses}负{drawPart}{streak}";
+            string drawPart = stats.Draws > 0 ? UiText.Format(UiTextIds.UI_BATTLE_0088,stats.Draws) : string.Empty;
+            _statsText.text = UiText.Format(UiTextIds.UI_BATTLE_0089,stats.Total,stats.WinRatePercent,stats.Wins,stats.Losses,drawPart,streak);
         }
 
         private void RenderFiltered()
         {
             ClearRows();
             if (_bookmarksToggleButton != null)
-                _bookmarksToggleButton.SetText(_showingBookmarks ? "√ 返回战报" : "配装收藏夹");
+                _bookmarksToggleButton.SetText(_showingBookmarks ? UiText.Get(UiTextIds.UI_BATTLE_0090) : UiText.Get(UiTextIds.UI_BATTLE_0082));
 
             if (_inspectedReplay != null)
             {
@@ -297,33 +298,33 @@ namespace MmorpgClient.UI.Ugui.Battle
             _content.anchoredPosition = Vector2.zero;
             _scroll.verticalNormalizedPosition = 1f;
 
-            _filterAllButton?.SetText(_verdictFilter == BattleReportVerdictFilter.All ? "√ 全部" : "全部");
-            _filterWinButton?.SetText(_verdictFilter == BattleReportVerdictFilter.Win ? "√ 胜局" : "胜局");
-            _filterLoseButton?.SetText(_verdictFilter == BattleReportVerdictFilter.Lose ? "√ 败局" : "败局");
+            _filterAllButton?.SetText(_verdictFilter == BattleReportVerdictFilter.All ? UiText.Get(UiTextIds.UI_BATTLE_0078) : UiText.Get(UiTextIds.UI_BATTLE_0091));
+            _filterWinButton?.SetText(_verdictFilter == BattleReportVerdictFilter.Win ? UiText.Get(UiTextIds.UI_BATTLE_0092) : UiText.Get(UiTextIds.UI_BATTLE_0079));
+            _filterLoseButton?.SetText(_verdictFilter == BattleReportVerdictFilter.Lose ? UiText.Get(UiTextIds.UI_BATTLE_0093) : UiText.Get(UiTextIds.UI_BATTLE_0080));
             _filterModeButton?.SetText(_modeFilter == Match.MatchMode.Unspecified
-                ? "模式：全部"
-                : $"模式：{BattleReportClient.ModeName(_modeFilter)}");
+                ? UiText.Get(UiTextIds.UI_BATTLE_0081)
+                : UiText.Format(UiTextIds.UI_BATTLE_0094,BattleReportClient.ModeName(_modeFilter)));
 
             bool filtered = _verdictFilter != BattleReportVerdictFilter.All || _modeFilter != Match.MatchMode.Unspecified;
             if (_inspectedReplay != null)
             {
-                _emptyText.text = "该场旧战报未记录公开配装摘要";
+                _emptyText.text = UiText.Get(UiTextIds.UI_BATTLE_0095);
                 _emptyText.gameObject.SetActive(_inspectedReplay.ActorBuilds.Count == 0);
             }
             else if (_showingBookmarks)
             {
-                _emptyText.text = "暂无收藏配装，点击战报「看配装」即可一键收藏";
+                _emptyText.text = UiText.Get(UiTextIds.UI_BATTLE_0096);
                 _emptyText.gameObject.SetActive(_rows.Count == 0);
             }
             else
             {
-                _emptyText.text = _allReports.Count == 0 ? "暂无 PVP 战报" : "当前筛选条件下暂无战报";
+                _emptyText.text = _allReports.Count == 0 ? UiText.Get(UiTextIds.UI_BATTLE_0083) : UiText.Get(UiTextIds.UI_BATTLE_0097);
                 _emptyText.gameObject.SetActive(_rows.Count == 0);
                 SetStatus(_allReports.Count == 0
                     ? string.Empty
                     : filtered
-                        ? $"已筛选 {_rows.Count} / {_allReports.Count} 场战报"
-                        : $"共 {_rows.Count} 场战报");
+                        ? UiText.Format(UiTextIds.UI_BATTLE_0098,_rows.Count,_allReports.Count)
+                        : UiText.Format(UiTextIds.UI_BATTLE_0099,_rows.Count));
             }
             RefreshInteractable();
             BattleFidelityArt.ApplyPanel(_root);
@@ -341,13 +342,13 @@ namespace MmorpgClient.UI.Ugui.Battle
 
         public static string FormatMembers(Match.BattleReportSummary summary)
         {
-            if (summary == null || summary.Members.Count == 0) return "(无成员快照)";
+            if (summary == null || summary.Members.Count == 0) return UiText.Get(UiTextIds.UI_BATTLE_0100);
             var teamA = new List<string>();
             var teamB = new List<string>();
             foreach (var member in summary.Members)
             {
                 if (member == null) continue;
-                string name = string.IsNullOrWhiteSpace(member.Name) ? $"玩家{member.PlayerId}" : member.Name;
+                string name = string.IsNullOrWhiteSpace(member.Name) ? UiText.Format(UiTextIds.COMMON_PLAYER_FALLBACK_FMT,member.PlayerId) : member.Name;
                 string className = BattleReportClient.ClassName(member.ClassId);
                 string item = !string.IsNullOrEmpty(className) && member.Level > 0
                     ? $"{name}({className} Lv.{member.Level})"
@@ -359,8 +360,8 @@ namespace MmorpgClient.UI.Ugui.Battle
                 if (member.TeamIndex == 0) teamA.Add(item);
                 else teamB.Add(item);
             }
-            string left = teamA.Count > 0 ? string.Join("、", teamA) : "A队";
-            string right = teamB.Count > 0 ? string.Join("、", teamB) : "B队";
+            string left = teamA.Count > 0 ? string.Join("、", teamA) : UiText.Get(UiTextIds.UI_BATTLE_0101);
+            string right = teamB.Count > 0 ? string.Join("、", teamB) : UiText.Get(UiTextIds.UI_BATTLE_0102);
             return $"{left}  VS  {right}";
         }
 
@@ -376,9 +377,9 @@ namespace MmorpgClient.UI.Ugui.Battle
 
         public static string VerdictLabel(BattleReportVerdict verdict) => verdict switch
         {
-            BattleReportVerdict.Win => "胜",
-            BattleReportVerdict.Lose => "负",
-            BattleReportVerdict.Draw => "平",
+            BattleReportVerdict.Win => UiText.Get(UiTextIds.GAME_JIANGHU_0062),
+            BattleReportVerdict.Lose => UiText.Get(UiTextIds.GAME_JIANGHU_0063),
+            BattleReportVerdict.Draw => UiText.Get(UiTextIds.GAME_JIANGHU_0064),
             _ => "—",
         };
 
@@ -415,7 +416,7 @@ namespace MmorpgClient.UI.Ugui.Battle
             float textX = 88f;
             float textW = ListWidth - textX - 178f;
             var head = QdaoUguiFactory.CreateText("Head", rowRect, textX, 10f, textW, 30f,
-                $"{BattleReportClient.ModeName(summary.Mode)} · {FormatTimestamp(summary.FinishedAtMs)} · 共 {summary.TotalRounds} 回合",
+                UiText.Format(UiTextIds.UI_BATTLE_0103,BattleReportClient.ModeName(summary.Mode),FormatTimestamp(summary.FinishedAtMs),summary.TotalRounds),
                 20f, QdaoUguiTheme.Cream);
             head.textWrappingMode = TextWrappingModes.NoWrap;
             head.overflowMode = TextOverflowModes.Ellipsis;
@@ -430,7 +431,7 @@ namespace MmorpgClient.UI.Ugui.Battle
             bool hasReplay = summary.HasReplay;
             var buildButton = BattleUiWidgets.CreateTextButton("InspectBuild", rowRect,
                 ListWidth - 294f, 30f, 124f, 56f,
-                "看配装", 18f,
+                UiText.Get(UiTextIds.UI_BATTLE_0104), 18f,
                 hasReplay ? BattleUiStyle.ButtonPlate : BattleUiStyle.ButtonPlate,
                 BattleUiStyle.ButtonText);
             buildButton.SetInteractable(hasReplay);
@@ -443,7 +444,7 @@ namespace MmorpgClient.UI.Ugui.Battle
 
             var watchButton = BattleUiWidgets.CreateTextButton("WatchReplay", rowRect,
                 ListWidth - 160f, 30f, 144f, 56f,
-                hasReplay ? "看回放" : "无回放", 20f,
+                hasReplay ? UiText.Get(UiTextIds.UI_BATTLE_0105) : UiText.Get(UiTextIds.UI_BATTLE_0106), 20f,
                 hasReplay ? BattleUiStyle.ButtonPlateAccent : BattleUiStyle.ButtonPlate,
                 BattleUiStyle.ButtonText);
             watchButton.SetInteractable(hasReplay);
@@ -500,10 +501,10 @@ namespace MmorpgClient.UI.Ugui.Battle
         private void OnWatchClicked(ulong battleId)
         {
             var reports = _owner?.Reports;
-            if (reports == null) { SetStatus("战报模块未就绪"); return; }
+            if (reports == null) { SetStatus(UiText.Get(UiTextIds.UI_BATTLE_0084)); return; }
             if (reports.FetchReplay(battleId))
             {
-                SetStatus("正在加载战报回放…");
+                SetStatus(UiText.Get(UiTextIds.UI_BATTLE_0107));
             }
             RefreshInteractable();
         }
@@ -511,7 +512,7 @@ namespace MmorpgClient.UI.Ugui.Battle
         private void OnInspectBuildClicked(ulong battleId)
         {
             var reports = _owner?.Reports;
-            if (reports == null) { SetStatus("战报模块未就绪"); return; }
+            if (reports == null) { SetStatus(UiText.Get(UiTextIds.UI_BATTLE_0084)); return; }
             if (reports.FetchReplay(battleId, replay =>
             {
                 _inspectedReplay = replay;
@@ -519,7 +520,7 @@ namespace MmorpgClient.UI.Ugui.Battle
                 RenderFiltered();
             }))
             {
-                SetStatus("正在加载该局公开配装摘要…");
+                SetStatus(UiText.Get(UiTextIds.UI_BATTLE_0108));
             }
             RefreshInteractable();
         }
@@ -531,11 +532,11 @@ namespace MmorpgClient.UI.Ugui.Battle
             var hRect = (RectTransform)headerRow.transform;
             _rows.Add(headerRow.gameObject);
             QdaoUguiFactory.CreateText("InspectTitle", hRect, 18f, 14f, ListWidth - 200f, 38f,
-                $"对局 #{replay.BattleId} 公开脱敏配装（共 {replay.ActorBuilds.Count} 人）", 21f, QdaoUguiTheme.Cream);
+                UiText.Format(UiTextIds.UI_BATTLE_0109,replay.BattleId,replay.ActorBuilds.Count), 21f, QdaoUguiTheme.Cream);
             QdaoUguiFactory.CreateText("InspectSub", hRect, 18f, 58f, ListWidth - 200f, 34f,
-                "仅展示公开阵法、五行、赛季印与出战灵宠，不含私密属性与背包", 16f, QdaoUguiTheme.StatusCream);
+                UiText.Get(UiTextIds.UI_BATTLE_0110), 16f, QdaoUguiTheme.StatusCream);
             var backBtn = BattleUiWidgets.CreateTextButton("BackToReports", hRect, ListWidth - 168f, 30f, 152f, 54f,
-                "返回列表", 18f, BattleUiStyle.ButtonPlate, BattleUiStyle.ButtonText);
+                UiText.Get(UiTextIds.UI_BATTLE_0111), 18f, BattleUiStyle.ButtonPlate, BattleUiStyle.ButtonText);
             backBtn.Button.onClick.AddListener(() => { _inspectedReplay = null; RenderFiltered(); });
 
             if (replay.StartState != null && BattleSkillBanModels.HasAnyBanOrProtectReveal(replay.StartState))
@@ -546,10 +547,10 @@ namespace MmorpgClient.UI.Ugui.Battle
                 var bRect = (RectTransform)banRow.transform;
                 _rows.Add(banRow.gameObject);
                 string counterNote = replay.StartState.CounteredBanSkillIds.Count > 0
-                    ? $" · 破禁化解 {replay.StartState.CounteredBanSkillIds.Count} 招"
+                    ? UiText.Format(UiTextIds.UI_BATTLE_0112,replay.StartState.CounteredBanSkillIds.Count)
                     : string.Empty;
                 QdaoUguiFactory.CreateText("InspectBanTitle", bRect, 18f, 14f, ListWidth - 36f, 34f,
-                    $"本局战前禁选（生效禁招 {replay.StartState.BannedSkillIds.Count} 招{counterNote} · 双方对称生效）",
+                    UiText.Format(UiTextIds.UI_BATTLE_0113,replay.StartState.BannedSkillIds.Count,counterNote),
                     19f, QdaoUguiTheme.Cream);
                 QdaoUguiFactory.CreateText("InspectBanDetail", bRect, 18f, 56f, ListWidth - 36f, 44f,
                     BattleSkillBanModels.FormatTeamBansSummary(replay.StartState),
@@ -566,32 +567,32 @@ namespace MmorpgClient.UI.Ugui.Battle
                 var rRect = (RectTransform)row.transform;
                 _rows.Add(row.gameObject);
 
-                string teamTag = build.TeamIndex == 0u ? "[A队]" : "[B队]";
+                string teamTag = build.TeamIndex == 0u ? UiText.Get(UiTextIds.UI_BATTLE_0114) : UiText.Get(UiTextIds.UI_BATTLE_0115);
                 QdaoUguiFactory.CreateText("BuildHead", rRect, 18f, 14f, ListWidth - 200f, 34f,
                     $"{teamTag} {WuxingExpansionModels.FormatBuildSummary(build)}", 18f, QdaoUguiTheme.Cream);
                 QdaoUguiFactory.CreateText("BuildSkills", rRect, 18f, 56f, ListWidth - 200f, 44f,
-                    $"技能数：{build.SkillTableIds.Count} · 幻境符印：{build.WuxingSigilIds.Count} 枚", 16f, QdaoUguiTheme.StatusCream);
+                    UiText.Format(UiTextIds.UI_BATTLE_0116,build.SkillTableIds.Count,build.WuxingSigilIds.Count), 16f, QdaoUguiTheme.StatusCream);
 
                 var captured = build;
                 ulong battleId = replay.BattleId;
                 var saveBtn = BattleUiWidgets.CreateTextButton("SaveBookmark", rRect, ListWidth - 312f, 30f, 144f, 54f,
-                    "一键收藏", 17f, BattleUiStyle.ButtonPlateAccent, BattleUiStyle.ButtonText);
+                    UiText.Get(UiTextIds.UI_BATTLE_0117), 17f, BattleUiStyle.ButtonPlateAccent, BattleUiStyle.ButtonText);
                 saveBtn.Button.onClick.AddListener(() => SubmitSaveBookmark(captured, battleId, pinReplay: false));
 
                 var pinBtn = BattleUiWidgets.CreateTextButton("SavePinBookmark", rRect, ListWidth - 160f, 30f, 148f, 54f,
-                    "收藏并置顶", 17f, BattleUiStyle.ButtonPlate, BattleUiStyle.ButtonText);
+                    UiText.Get(UiTextIds.UI_BATTLE_0118), 17f, BattleUiStyle.ButtonPlate, BattleUiStyle.ButtonText);
                 pinBtn.Button.onClick.AddListener(() => SubmitSaveBookmark(captured, battleId, pinReplay: true));
             }
-            SetStatus($"正在查看战报 #{replay.BattleId} 的公开配装");
+            SetStatus(UiText.Format(UiTextIds.UI_BATTLE_0119,replay.BattleId));
         }
 
         private void SubmitSaveBookmark(global::BattleActorBuildSummary captured, ulong battleId, bool pinReplay)
         {
             var season = SeasonClient.Instance;
-            if (season == null) { SetStatus("赛季模块未就绪"); return; }
+            if (season == null) { SetStatus(UiText.Get(UiTextIds.UI_BATTLE_0120)); return; }
             var bm = new global::SavedBattleBuildBookmarkView
             {
-                Title = string.IsNullOrWhiteSpace(captured.Name) ? $"战报#{battleId}" : $"{captured.Name}的配装",
+                Title = string.IsNullOrWhiteSpace(captured.Name) ? UiText.Format(UiTextIds.UI_BATTLE_0121,battleId) : UiText.Format(UiTextIds.UI_BATTLE_0122,captured.Name),
                 SourceBattleId = battleId,
                 SourcePlayerId = captured.PlayerId,
                 SourcePlayerName = captured.Name ?? string.Empty,
@@ -605,7 +606,7 @@ namespace MmorpgClient.UI.Ugui.Battle
             for (int s = 0; s < captured.SkillTableIds.Count; ++s) bm.SkillTableIds.Add(captured.SkillTableIds[s]);
             for (int g = 0; g < captured.WuxingSigilIds.Count; ++g) bm.WuxingSigilIds.Add(captured.WuxingSigilIds[g]);
             season.SaveBattleBuildBookmark(bm);
-            SetStatus(pinReplay ? $"已提交永久置顶收藏：{bm.Title}" : $"已提交收藏：{bm.Title}");
+            SetStatus(pinReplay ? UiText.Format(UiTextIds.UI_BATTLE_0123,bm.Title) : UiText.Format(UiTextIds.UI_BATTLE_0124,bm.Title));
         }
 
         private void RenderBookmarksView()
@@ -632,15 +633,15 @@ namespace MmorpgClient.UI.Ugui.Battle
                     img.raycastTarget = false;
                 }
                 QdaoUguiFactory.CreateText("ExpandDesc", eRect, 74f, 16f, ListWidth - 340f, 40f,
-                    $"收藏夹容量：{count}/{cap}（最高可扩至 {maxCap} 槽，永久生效，零战力）", 17f, QdaoUguiTheme.Cream);
+                    UiText.Format(UiTextIds.UI_BATTLE_0125,count,cap,maxCap), 17f, QdaoUguiTheme.Cream);
                 uint capturedCap = cap;
                 ulong capturedPrice = expandPrice;
                 var expBtn = BattleUiWidgets.CreateTextButton("ExpandSavedBuildsBtn", eRect, ListWidth - 244f, 12f, 228f, 48f,
-                    $"扩容+12槽 ({expandPrice}灵石)", 16f, BattleUiStyle.ButtonPlateAccent, BattleUiStyle.ButtonText);
+                    UiText.Format(UiTextIds.UI_BATTLE_0126,expandPrice), 16f, BattleUiStyle.ButtonPlateAccent, BattleUiStyle.ButtonText);
                 expBtn.Button.onClick.AddListener(() =>
                 {
                     season.ExpandSavedBuildSlots(capturedCap, capturedPrice);
-                    SetStatus($"已提交收藏夹扩容请求（{capturedCap} → {Math.Min(maxCap, capturedCap + 12u)} 槽）");
+                    SetStatus(UiText.Format(UiTextIds.UI_BATTLE_0127,capturedCap,Math.Min(maxCap, capturedCap + 12u)));
                 });
             }
 
@@ -655,10 +656,10 @@ namespace MmorpgClient.UI.Ugui.Battle
                 var rRect = (RectTransform)row.transform;
                 _rows.Add(row.gameObject);
 
-                string pinTag = bm.PinReplay ? "★[置顶] " : string.Empty;
+                string pinTag = bm.PinReplay ? UiText.Get(UiTextIds.UI_BATTLE_0128) : string.Empty;
                 QdaoUguiFactory.CreateText("BmTitle", rRect, 18f, 12f, ListWidth - 340f, 34f,
                     $"{pinTag}{bm.Title} · {WuxingExpansionModels.FormationName(bm.FormationId)}", 19f, QdaoUguiTheme.Cream);
-                string detail = $"来源：{bm.SourcePlayerName} · 印#{bm.SeasonSealId} · 宠：{bm.ActivePetName}";
+                string detail = UiText.Format(UiTextIds.UI_BATTLE_0129,bm.SourcePlayerName,bm.SeasonSealId,bm.ActivePetName);
                 QdaoUguiFactory.CreateText("BmDetail", rRect, 18f, 52f, ListWidth - 340f, 44f,
                     detail, 16f, QdaoUguiTheme.StatusCream);
 
@@ -666,7 +667,7 @@ namespace MmorpgClient.UI.Ugui.Battle
                 uint sealId = bm.SeasonSealId;
                 ulong bmId = bm.BookmarkId;
                 var applyBtn = BattleUiWidgets.CreateTextButton("ApplyBm", rRect, ListWidth - 310f, 30f, 154f, 54f,
-                    "套用阵/印", 17f, BattleUiStyle.ButtonPlateAccent, BattleUiStyle.ButtonText);
+                    UiText.Get(UiTextIds.UI_BATTLE_0130), 17f, BattleUiStyle.ButtonPlateAccent, BattleUiStyle.ButtonText);
                 applyBtn.Button.onClick.AddListener(() =>
                 {
                     if (season == null) return;
@@ -674,28 +675,28 @@ namespace MmorpgClient.UI.Ugui.Battle
                     if (needFormation)
                     {
                         season.EquipFormation(formId);
-                        SetStatus($"已切换阵法：{WuxingExpansionModels.FormationName(formId)}" +
-                            (sealId > 0u ? "（再点一次可套用赛季印）" : string.Empty));
+                        SetStatus(UiText.Format(UiTextIds.UI_BATTLE_0131,WuxingExpansionModels.FormationName(formId)) +
+                            (sealId > 0u ? UiText.Get(UiTextIds.UI_BATTLE_0132) : string.Empty));
                     }
                     else if (sealId > 0u)
                     {
                         season.EquipSeal(sealId);
-                        SetStatus($"已套用赛季印 #{sealId}");
+                        SetStatus(UiText.Format(UiTextIds.UI_BATTLE_0133,sealId));
                     }
                     else
                     {
-                        SetStatus("当前阵法与赛季印已与该收藏一致");
+                        SetStatus(UiText.Get(UiTextIds.UI_BATTLE_0134));
                     }
                 });
                 var delBtn = BattleUiWidgets.CreateTextButton("DelBm", rRect, ListWidth - 144f, 30f, 128f, 54f,
-                    "删除", 17f, BattleUiStyle.ButtonPlate, BattleUiStyle.ButtonText);
+                    UiText.Get(UiTextIds.UI_BATTLE_0135), 17f, BattleUiStyle.ButtonPlate, BattleUiStyle.ButtonText);
                 delBtn.Button.onClick.AddListener(() =>
                 {
                     season?.DeleteBattleBuildBookmark(bmId);
-                    SetStatus("已请求删除收藏配装，请稍候刷新");
+                    SetStatus(UiText.Get(UiTextIds.UI_BATTLE_0136));
                 });
             }
-            SetStatus($"配装收藏夹：{count} / {cap}（上限 {maxCap}，带★标记永久置顶防淘汰）");
+            SetStatus(UiText.Format(UiTextIds.UI_BATTLE_0137,count,cap,maxCap));
         }
 
         private void ClearRows()

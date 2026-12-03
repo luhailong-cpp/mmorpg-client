@@ -2,6 +2,7 @@ using System;
 using MmorpgClient.Game.FestivalBeast;
 using TMPro;
 using UnityEngine;
+using MmorpgClient.Localization;
 
 namespace MmorpgClient.UI.Ugui.FestivalBeast
 {
@@ -74,19 +75,19 @@ namespace MmorpgClient.UI.Ugui.FestivalBeast
                 FestivalBeastUiArt.Button("ClaimBeastBtn", body, btnX, 16f, btnW, 64f,
                     vm.ClaimBeastButtonText, _onClaimBeast, enabled: vm.ClaimBeastButtonEnabled, primary: true, fontSize: 23f);
                 FestivalBeastUiArt.Button("BackActivityBtn", body, btnX, 96f, btnW, 56f,
-                    "返回活动", _onOpenActivity, enabled: true, primary: false, fontSize: 20f);
+                    UiText.Get(UiTextIds.UI_FESTIVALBEAST_0013), _onOpenActivity, enabled: true, primary: false, fontSize: 20f);
             }
             else if (vm.ShowMaterialJumpButton)
             {
                 FestivalBeastUiArt.Button("OpenActivityBtn", body, btnX, 16f, btnW, 60f,
-                    vm.ShowRetryButton ? "返回活动" : "查看活动", _onOpenActivity, enabled: true, primary: true, fontSize: 21f);
+                    vm.ShowRetryButton ? UiText.Get(UiTextIds.UI_FESTIVALBEAST_0013) : UiText.Get(UiTextIds.UI_FESTIVALBEAST_0014), _onOpenActivity, enabled: true, primary: true, fontSize: 21f);
                 FestivalBeastUiArt.Button("ClaimMaterialBtn", body, btnX, 92f, btnW, 56f,
-                    "领取材料", _onOpenMaterialClaim, enabled: true, primary: false, fontSize: 20f);
+                    UiText.Get(UiTextIds.UI_FESTIVALBEAST_0008), _onOpenMaterialClaim, enabled: true, primary: false, fontSize: 20f);
             }
             else
             {
                 FestivalBeastUiArt.Button("OpenActivityBtn", body, btnX, 56f, btnW, 64f,
-                    "返回活动", _onOpenActivity, enabled: !vm.IsSettlingOrUnknown, primary: false, fontSize: 22f);
+                    UiText.Get(UiTextIds.UI_FESTIVALBEAST_0013), _onOpenActivity, enabled: !vm.IsSettlingOrUnknown, primary: false, fontSize: 22f);
             }
         }
     }

@@ -5,6 +5,7 @@ using Match;
 using MmorpgClient.Game.Battle;
 using MmorpgClient.Net;
 using MmorpgClient.Net.Generated;
+using MmorpgClient.Localization;
 
 namespace MmorpgClient.Game.Tournament
 {
@@ -19,9 +20,9 @@ namespace MmorpgClient.Game.Tournament
     {
         public static TournamentClient Instance { get; private set; }
 
-        public const string NotInGameMessage = "请进入角色后再参与群仙问道赛。";
-        public const string LoadingOverviewMessage = "正在同步群仙问道赛信息…";
-        public const string LoadingStandingsMessage = "正在拉取全服积分榜与对阵树…";
+        public static string NotInGameMessage => UiText.Get(UiTextIds.GAME_TOURNAMENT_0001);
+        public static string LoadingOverviewMessage => UiText.Get(UiTextIds.GAME_TOURNAMENT_0002);
+        public static string LoadingStandingsMessage => UiText.Get(UiTextIds.GAME_TOURNAMENT_0003);
 
         private readonly IBattleTransport _net;
         private readonly Func<object> _connectionIdentity;
@@ -182,7 +183,7 @@ namespace MmorpgClient.Game.Tournament
                 {
                     if (!IsCurrent(gen, player)) return;
                     _overviewLoading = false;
-                    FailTransport("读取赛事总览失败", err);
+                    FailTransport(UiText.Get(UiTextIds.GAME_TOURNAMENT_0004), err);
                 });
             return true;
         }
@@ -193,16 +194,16 @@ namespace MmorpgClient.Game.Tournament
             string trimmed = (squadName ?? string.Empty).Trim();
             if (string.IsNullOrEmpty(trimmed))
             {
-                FailLocal("请输入 2 至 12 字战队名称。");
+                FailLocal(UiText.Get(UiTextIds.GAME_TOURNAMENT_0005));
                 return false;
             }
             uint effEmblem = emblemId == 0u ? 1u : emblemId;
             if (effEmblem > 8u)
             {
-                FailLocal("所选道家战旗编号无效，请重新择选。");
+                FailLocal(UiText.Get(UiTextIds.GAME_TOURNAMENT_0006));
                 return false;
             }
-            if (!BeginMutation(MatchServiceRpc.CreateTournamentSquadMessageId, "正在创建战队…", out int gen, out ulong player))
+            if (!BeginMutation(MatchServiceRpc.CreateTournamentSquadMessageId, UiText.Get(UiTextIds.GAME_TOURNAMENT_0007), out int gen, out ulong player))
                 return false;
 
             _net.Call(MatchServiceRpc.CreateTournamentSquadMessageId,
@@ -220,14 +221,14 @@ namespace MmorpgClient.Game.Tournament
                     if (Overview != null && resp?.Squad != null)
                         Overview = Overview.WithSquad(resp.Squad);
                     LastError = string.Empty;
-                    Status = "战队创建成功，快去邀请同伴吧。";
+                    Status = UiText.Get(UiTextIds.GAME_TOURNAMENT_0008);
                     Changed?.Invoke();
                 },
                 err =>
                 {
                     if (!IsCurrent(gen, player)) return;
                     _mutating = false;
-                    FailTransport("创建战队失败", err);
+                    FailTransport(UiText.Get(UiTextIds.GAME_TOURNAMENT_0009), err);
                 });
             return true;
         }
@@ -237,10 +238,10 @@ namespace MmorpgClient.Game.Tournament
         {
             if (targetPlayerId == 0UL || targetPlayerId == PlayerId)
             {
-                FailLocal("请输入有效的受邀玩家编号。");
+                FailLocal(UiText.Get(UiTextIds.GAME_TOURNAMENT_0010));
                 return false;
             }
-            if (!BeginMutation(MatchServiceRpc.InviteTournamentMemberMessageId, "正在发送战队邀请…", out int gen, out ulong player))
+            if (!BeginMutation(MatchServiceRpc.InviteTournamentMemberMessageId, UiText.Get(UiTextIds.GAME_TOURNAMENT_0011), out int gen, out ulong player))
                 return false;
 
             _net.Call(MatchServiceRpc.InviteTournamentMemberMessageId,
@@ -256,14 +257,14 @@ namespace MmorpgClient.Game.Tournament
                         return;
                     }
                     LastError = string.Empty;
-                    Status = "战队邀请已发出。";
+                    Status = UiText.Get(UiTextIds.GAME_TOURNAMENT_0012);
                     Changed?.Invoke();
                 },
                 err =>
                 {
                     if (!IsCurrent(gen, player)) return;
                     _mutating = false;
-                    FailTransport("发送邀请失败", err);
+                    FailTransport(UiText.Get(UiTextIds.GAME_TOURNAMENT_0013), err);
                 });
             return true;
         }
@@ -273,11 +274,11 @@ namespace MmorpgClient.Game.Tournament
         {
             if (squadId == 0UL)
             {
-                FailLocal("无效的战队邀请。");
+                FailLocal(UiText.Get(UiTextIds.GAME_TOURNAMENT_0014));
                 return false;
             }
             if (!BeginMutation(MatchServiceRpc.RespondTournamentInviteMessageId,
-                    accept ? "正在加入战队…" : "正在处理邀请…", out int gen, out ulong player))
+                    accept ? UiText.Get(UiTextIds.GAME_TOURNAMENT_0015) : UiText.Get(UiTextIds.GAME_TOURNAMENT_0016), out int gen, out ulong player))
                 return false;
 
             _net.Call(MatchServiceRpc.RespondTournamentInviteMessageId,
@@ -295,14 +296,14 @@ namespace MmorpgClient.Game.Tournament
                     if (Overview != null)
                         Overview = Overview.WithSquad(accept ? resp?.Squad : Overview.MySquad, removeInviteSquadId: squadId);
                     LastError = string.Empty;
-                    Status = accept ? "已加入战队。" : "已拒绝邀请。";
+                    Status = accept ? UiText.Get(UiTextIds.GAME_TOURNAMENT_0017) : UiText.Get(UiTextIds.GAME_TOURNAMENT_0018);
                     Changed?.Invoke();
                 },
                 err =>
                 {
                     if (!IsCurrent(gen, player)) return;
                     _mutating = false;
-                    FailTransport("处理邀请失败", err);
+                    FailTransport(UiText.Get(UiTextIds.GAME_TOURNAMENT_0019), err);
                 });
             return true;
         }
@@ -312,7 +313,7 @@ namespace MmorpgClient.Game.Tournament
         {
             bool isKick = targetPlayerId != 0UL && targetPlayerId != PlayerId;
             if (!BeginMutation(MatchServiceRpc.LeaveTournamentSquadMessageId,
-                    isKick ? "正在移出队员…" : "正在离开战队…", out int gen, out ulong player))
+                    isKick ? UiText.Get(UiTextIds.GAME_TOURNAMENT_0020) : UiText.Get(UiTextIds.GAME_TOURNAMENT_0021), out int gen, out ulong player))
                 return false;
 
             _net.Call(MatchServiceRpc.LeaveTournamentSquadMessageId,
@@ -334,15 +335,15 @@ namespace MmorpgClient.Game.Tournament
                     }
                     LastError = string.Empty;
                     Status = resp != null && resp.SquadDisbanded
-                        ? "战队已解散。"
-                        : (isKick ? "已移出该队员。" : "已离开战队。");
+                        ? UiText.Get(UiTextIds.GAME_TOURNAMENT_0022)
+                        : (isKick ? UiText.Get(UiTextIds.GAME_TOURNAMENT_0023) : UiText.Get(UiTextIds.GAME_TOURNAMENT_0024));
                     Changed?.Invoke();
                 },
                 err =>
                 {
                     if (!IsCurrent(gen, player)) return;
                     _mutating = false;
-                    FailTransport(isKick ? "移出队员失败" : "退队失败", err);
+                    FailTransport(isKick ? UiText.Get(UiTextIds.GAME_TOURNAMENT_0025) : UiText.Get(UiTextIds.GAME_TOURNAMENT_0026), err);
                 });
             return true;
         }
@@ -352,10 +353,10 @@ namespace MmorpgClient.Game.Tournament
         {
             if (starterPlayerIds == null || starterPlayerIds.Count == 0)
             {
-                FailLocal("请勾选完整首发阵容。");
+                FailLocal(UiText.Get(UiTextIds.GAME_TOURNAMENT_0027));
                 return false;
             }
-            if (!BeginMutation(MatchServiceRpc.UpdateTournamentLineupMessageId, "正在保存首发阵容…", out int gen, out ulong player))
+            if (!BeginMutation(MatchServiceRpc.UpdateTournamentLineupMessageId, UiText.Get(UiTextIds.GAME_TOURNAMENT_0028), out int gen, out ulong player))
                 return false;
 
             var req = new UpdateTournamentLineupRequest();
@@ -376,14 +377,14 @@ namespace MmorpgClient.Game.Tournament
                     if (Overview != null && resp?.Squad != null)
                         Overview = Overview.WithSquad(resp.Squad);
                     LastError = string.Empty;
-                    Status = "首发阵容已更新。";
+                    Status = UiText.Get(UiTextIds.GAME_TOURNAMENT_0029);
                     Changed?.Invoke();
                 },
                 err =>
                 {
                     if (!IsCurrent(gen, player)) return;
                     _mutating = false;
-                    FailTransport("更新阵容失败", err);
+                    FailTransport(UiText.Get(UiTextIds.GAME_TOURNAMENT_0030), err);
                 });
             return true;
         }
@@ -391,7 +392,7 @@ namespace MmorpgClient.Game.Tournament
         /// <summary>RPC 471：队长确认锁定本赛季报名（锁后本季不可更换名册成员）。</summary>
         public bool RegisterSquad()
         {
-            if (!BeginMutation(MatchServiceRpc.RegisterTournamentSquadMessageId, "正在锁定赛季报名…", out int gen, out ulong player))
+            if (!BeginMutation(MatchServiceRpc.RegisterTournamentSquadMessageId, UiText.Get(UiTextIds.GAME_TOURNAMENT_0031), out int gen, out ulong player))
                 return false;
 
             _net.Call(MatchServiceRpc.RegisterTournamentSquadMessageId,
@@ -409,14 +410,14 @@ namespace MmorpgClient.Game.Tournament
                     if (Overview != null && resp?.Squad != null)
                         Overview = Overview.WithSquad(resp.Squad);
                     LastError = string.Empty;
-                    Status = "战队已锁定报名，预祝旗开得胜。";
+                    Status = UiText.Get(UiTextIds.GAME_TOURNAMENT_0032);
                     Changed?.Invoke();
                 },
                 err =>
                 {
                     if (!IsCurrent(gen, player)) return;
                     _mutating = false;
-                    FailTransport("锁定报名失败", err);
+                    FailTransport(UiText.Get(UiTextIds.GAME_TOURNAMENT_0033), err);
                 });
             return true;
         }
@@ -451,7 +452,7 @@ namespace MmorpgClient.Game.Tournament
                 {
                     if (!IsCurrent(gen, player)) return;
                     _standingsLoading = false;
-                    FailTransport("拉取全服榜失败", err);
+                    FailTransport(UiText.Get(UiTextIds.GAME_TOURNAMENT_0034), err);
                 });
             return true;
         }
@@ -459,7 +460,7 @@ namespace MmorpgClient.Game.Tournament
         /// <summary>RPC 473：发起海选匹配（matchId=0）或淘汰赛备战开打（传本场 matchId）。</summary>
         public bool StartMatch(ulong matchId = 0UL, IReadOnlyList<ulong> lineupPlayerIds = null)
         {
-            if (!BeginMutation(MatchServiceRpc.StartTournamentMatchMessageId, "正在提交赛前备战…", out int gen, out ulong player))
+            if (!BeginMutation(MatchServiceRpc.StartTournamentMatchMessageId, UiText.Get(UiTextIds.GAME_TOURNAMENT_0035), out int gen, out ulong player))
                 return false;
 
             var req = new StartTournamentMatchRequest { MatchId = matchId };
@@ -486,19 +487,19 @@ namespace MmorpgClient.Game.Tournament
                     if (resp != null && resp.BattleId != 0UL)
                     {
                         LastLaunchedBattleId = resp.BattleId;
-                        Status = "对手已就绪，正在进入全服赛场…";
+                        Status = UiText.Get(UiTextIds.GAME_TOURNAMENT_0036);
                         Changed?.Invoke();
                         MatchBattleLaunched?.Invoke(resp.BattleId);
                         return;
                     }
-                    Status = "备战已就绪，正在等待对手入场…";
+                    Status = UiText.Get(UiTextIds.GAME_TOURNAMENT_0037);
                     Changed?.Invoke();
                 },
                 err =>
                 {
                     if (!IsCurrent(gen, player)) return;
                     _mutating = false;
-                    FailTransport("发起锦标赛对局失败", err);
+                    FailTransport(UiText.Get(UiTextIds.GAME_TOURNAMENT_0038), err);
                 });
             return true;
         }
@@ -508,10 +509,10 @@ namespace MmorpgClient.Game.Tournament
         {
             if (squadId == 0UL)
             {
-                FailLocal("请选择一支已报名战队。");
+                FailLocal(UiText.Get(UiTextIds.GAME_TOURNAMENT_0039));
                 return false;
             }
-            if (!BeginMutation(MatchServiceRpc.CheerTournamentSquadMessageId, "正在送出免费助威…", out int gen, out ulong player))
+            if (!BeginMutation(MatchServiceRpc.CheerTournamentSquadMessageId, UiText.Get(UiTextIds.GAME_TOURNAMENT_0040), out int gen, out ulong player))
                 return false;
 
             _net.Call(MatchServiceRpc.CheerTournamentSquadMessageId,
@@ -530,14 +531,14 @@ namespace MmorpgClient.Game.Tournament
                     if (Overview != null) Overview = Overview.WithCheered(squadId, targetName);
                     if (Standings != null && resp != null) Standings = Standings.WithCheerCount(squadId, resp.SquadCheerCount);
                     LastError = string.Empty;
-                    Status = "免费助威成功。";
+                    Status = UiText.Get(UiTextIds.GAME_TOURNAMENT_0041);
                     Changed?.Invoke();
                 },
                 err =>
                 {
                     if (!IsCurrent(gen, player)) return;
                     _mutating = false;
-                    FailTransport("助威失败", err);
+                    FailTransport(UiText.Get(UiTextIds.GAME_TOURNAMENT_0042), err);
                 });
             return true;
         }
@@ -545,7 +546,7 @@ namespace MmorpgClient.Game.Tournament
         /// <summary>RPC 475：领取/核对赛季绑定奖励与荣耀称号（自动幂等投递邮箱）。</summary>
         public bool ClaimReward(uint seasonId = 0u)
         {
-            if (!BeginMutation(MatchServiceRpc.ClaimTournamentRewardMessageId, "正在领取赛季奖励…", out int gen, out ulong player))
+            if (!BeginMutation(MatchServiceRpc.ClaimTournamentRewardMessageId, UiText.Get(UiTextIds.GAME_TOURNAMENT_0043), out int gen, out ulong player))
                 return false;
 
             _net.Call(MatchServiceRpc.ClaimTournamentRewardMessageId,
@@ -564,14 +565,14 @@ namespace MmorpgClient.Game.Tournament
                         return;
                     }
                     LastError = string.Empty;
-                    Status = "赛季奖励已发至邮箱，请前往查收。";
+                    Status = UiText.Get(UiTextIds.GAME_TOURNAMENT_0044);
                     Changed?.Invoke();
                 },
                 err =>
                 {
                     if (!IsCurrent(gen, player)) return;
                     _mutating = false;
-                    FailTransport("领取赛季奖励失败", err);
+                    FailTransport(UiText.Get(UiTextIds.GAME_TOURNAMENT_0045), err);
                 });
             return true;
         }
@@ -588,7 +589,7 @@ namespace MmorpgClient.Game.Tournament
             }
             if (battleId == 0UL || phraseId < 1u || phraseId > 6u || side > 1u)
             {
-                FailLocal("无效的喝彩选项。");
+                FailLocal(UiText.Get(UiTextIds.GAME_TOURNAMENT_0046));
                 return false;
             }
             if (_cheerSending) return false;
@@ -631,7 +632,7 @@ namespace MmorpgClient.Game.Tournament
                     if (!IsCurrent(gen, player)) return;
                     _cheerSending = false;
                     LastErrorTipId = TryExtractServerTipId(err);
-                    LastError = DescribeTransport("发送观战喝彩失败", err);
+                    LastError = DescribeTransport(UiText.Get(UiTextIds.GAME_TOURNAMENT_0047), err);
                     Status = LastError;
                     SpectateCheerChanged?.Invoke();
                 });
@@ -684,10 +685,10 @@ namespace MmorpgClient.Game.Tournament
         {
             if (emblemId < 1u || emblemId > 8u)
             {
-                FailLocal("所选道家战旗编号无效，请重新择选。");
+                FailLocal(UiText.Get(UiTextIds.GAME_TOURNAMENT_0006));
                 return false;
             }
-            if (!BeginMutation(MatchServiceRpc.UpdateTournamentSquadEmblemMessageId, "正在更换战队战旗…", out int gen, out ulong player))
+            if (!BeginMutation(MatchServiceRpc.UpdateTournamentSquadEmblemMessageId, UiText.Get(UiTextIds.GAME_TOURNAMENT_0048), out int gen, out ulong player))
                 return false;
 
             _net.Call(MatchServiceRpc.UpdateTournamentSquadEmblemMessageId,
@@ -705,14 +706,14 @@ namespace MmorpgClient.Game.Tournament
                     if (Overview != null && resp?.Squad != null)
                         Overview = Overview.WithSquad(resp.Squad);
                     LastError = string.Empty;
-                    Status = "战队战旗已更换。";
+                    Status = UiText.Get(UiTextIds.GAME_TOURNAMENT_0049);
                     Changed?.Invoke();
                 },
                 err =>
                 {
                     if (!IsCurrent(gen, player)) return;
                     _mutating = false;
-                    FailTransport("更换战队战旗失败", err);
+                    FailTransport(UiText.Get(UiTextIds.GAME_TOURNAMENT_0050), err);
                 });
             return true;
         }
@@ -723,7 +724,7 @@ namespace MmorpgClient.Game.Tournament
             TournamentLeylineElement leylineElement = TournamentLeylineElement.TournamentLeylineUnspecified,
             IReadOnlyList<ulong> lineupPlayerIds = null)
         {
-            if (!BeginMutation(MatchServiceRpc.StartTournamentWarmupMessageId, "正在发起零积分热身约战…", out int gen, out ulong player))
+            if (!BeginMutation(MatchServiceRpc.StartTournamentWarmupMessageId, UiText.Get(UiTextIds.GAME_TOURNAMENT_0051), out int gen, out ulong player))
                 return false;
 
             var req = new StartTournamentWarmupRequest
@@ -752,21 +753,21 @@ namespace MmorpgClient.Game.Tournament
                     if (resp != null && resp.BattleId != 0UL)
                     {
                         LastLaunchedBattleId = resp.BattleId;
-                        Status = "热身对手已就绪，正在进入零积分演武场…";
+                        Status = UiText.Get(UiTextIds.GAME_TOURNAMENT_0052);
                         Changed?.Invoke();
                         MatchBattleLaunched?.Invoke(resp.BattleId);
                         return;
                     }
                     Status = targetSquadId != 0UL
-                        ? $"已向战队 #{targetSquadId} 发起零积分热身约战，等待对方应战…"
-                        : "已进入零积分热身池，等待同道应战…";
+                        ? UiText.Format(UiTextIds.GAME_TOURNAMENT_0053,targetSquadId)
+                        : UiText.Get(UiTextIds.GAME_TOURNAMENT_0054);
                     Changed?.Invoke();
                 },
                 err =>
                 {
                     if (!IsCurrent(gen, player)) return;
                     _mutating = false;
-                    FailTransport("发起热身约战失败", err);
+                    FailTransport(UiText.Get(UiTextIds.GAME_TOURNAMENT_0055), err);
                 });
             return true;
         }
@@ -776,10 +777,10 @@ namespace MmorpgClient.Game.Tournament
         {
             if (matchId == 0UL || predictedSquadId == 0UL)
             {
-                FailLocal("请选择有效的淘汰赛对局与战队。");
+                FailLocal(UiText.Get(UiTextIds.GAME_TOURNAMENT_0056));
                 return false;
             }
-            if (!BeginMutation(MatchServiceRpc.PredictTournamentMatchMessageId, "正在提交免费预测…", out int gen, out ulong player))
+            if (!BeginMutation(MatchServiceRpc.PredictTournamentMatchMessageId, UiText.Get(UiTextIds.GAME_TOURNAMENT_0057), out int gen, out ulong player))
                 return false;
 
             _net.Call(MatchServiceRpc.PredictTournamentMatchMessageId,
@@ -801,14 +802,14 @@ namespace MmorpgClient.Game.Tournament
                         Standings = Standings.WithMatchPrediction(mid, pid, resp.PredictCountA, resp.PredictCountB);
                     }
                     LastError = string.Empty;
-                    Status = "免费预测已记录，静待赛果揭晓。";
+                    Status = UiText.Get(UiTextIds.GAME_TOURNAMENT_0058);
                     Changed?.Invoke();
                 },
                 err =>
                 {
                     if (!IsCurrent(gen, player)) return;
                     _mutating = false;
-                    FailTransport("提交免费预测失败", err);
+                    FailTransport(UiText.Get(UiTextIds.GAME_TOURNAMENT_0059), err);
                 });
             return true;
         }
@@ -817,7 +818,7 @@ namespace MmorpgClient.Game.Tournament
         public bool RequestPredictionBoard(uint seasonId = 0u)
         {
             if (!BeginQuery(MatchServiceRpc.GetTournamentPredictionBoardMessageId, ref _predictionBoardLoading,
-                    "正在拉取神机问道榜…", out int gen, out ulong player))
+                    UiText.Get(UiTextIds.GAME_TOURNAMENT_0060), out int gen, out ulong player))
                 return false;
 
             _net.Call(MatchServiceRpc.GetTournamentPredictionBoardMessageId,
@@ -841,7 +842,7 @@ namespace MmorpgClient.Game.Tournament
                 {
                     if (!IsCurrent(gen, player)) return;
                     _predictionBoardLoading = false;
-                    FailTransport("拉取神机问道榜失败", err);
+                    FailTransport(UiText.Get(UiTextIds.GAME_TOURNAMENT_0061), err);
                 });
             return true;
         }
@@ -851,10 +852,10 @@ namespace MmorpgClient.Game.Tournament
         {
             if (matchId == 0UL || leyline == TournamentLeylineElement.TournamentLeylineUnspecified)
             {
-                FailLocal("请选择有效的淘汰赛对局与五行灵脉。");
+                FailLocal(UiText.Get(UiTextIds.GAME_TOURNAMENT_0062));
                 return false;
             }
-            if (!BeginMutation(MatchServiceRpc.BanTournamentLeylineMessageId, "正在提交灵脉禁选…", out int gen, out ulong player))
+            if (!BeginMutation(MatchServiceRpc.BanTournamentLeylineMessageId, UiText.Get(UiTextIds.GAME_TOURNAMENT_0063), out int gen, out ulong player))
                 return false;
 
             _net.Call(MatchServiceRpc.BanTournamentLeylineMessageId,
@@ -877,14 +878,14 @@ namespace MmorpgClient.Game.Tournament
                             Standings = Standings.WithUpdatedMatch(resp.Match);
                     }
                     LastError = string.Empty;
-                    Status = $"已禁选{TournamentFormatting.GetLeylineInfo(leyline).FullName}，BO3 灵脉序列已更新。";
+                    Status = UiText.Format(UiTextIds.GAME_TOURNAMENT_0064,TournamentFormatting.GetLeylineInfo(leyline).FullName);
                     Changed?.Invoke();
                 },
                 err =>
                 {
                     if (!IsCurrent(gen, player)) return;
                     _mutating = false;
-                    FailTransport("提交灵脉禁选失败", err);
+                    FailTransport(UiText.Get(UiTextIds.GAME_TOURNAMENT_0065), err);
                 });
             return true;
         }
@@ -893,7 +894,7 @@ namespace MmorpgClient.Game.Tournament
         public bool RequestHighlights(uint seasonId = 0u)
         {
             if (!BeginQuery(MatchServiceRpc.GetTournamentHighlightsMessageId, ref _highlightsLoading,
-                    "正在拉取本季名局录…", out int gen, out ulong player))
+                    UiText.Get(UiTextIds.GAME_TOURNAMENT_0066), out int gen, out ulong player))
                 return false;
 
             _net.Call(MatchServiceRpc.GetTournamentHighlightsMessageId,
@@ -917,7 +918,7 @@ namespace MmorpgClient.Game.Tournament
                 {
                     if (!IsCurrent(gen, player)) return;
                     _highlightsLoading = false;
-                    FailTransport("拉取本季名局录失败", err);
+                    FailTransport(UiText.Get(UiTextIds.GAME_TOURNAMENT_0067), err);
                 });
             return true;
         }
@@ -928,55 +929,55 @@ namespace MmorpgClient.Game.Tournament
             switch (tip.Id)
             {
                 case (uint)match_error.KMatchTournamentNotOpen:
-                    return "群仙问道赛暂未开启，敬请期待。";
+                    return UiText.Get(UiTextIds.GAME_TOURNAMENT_0068);
                 case (uint)match_error.KMatchTournamentStageClosed:
-                    return "当前赛季阶段不支持此操作，请刷新赛事状态。";
+                    return UiText.Get(UiTextIds.GAME_TOURNAMENT_0069);
                 case (uint)match_error.KMatchTournamentSquadNameInvalid:
-                    return "战队名称不合规或本赛季已被占用，请更换 2–12 字名称。";
+                    return UiText.Get(UiTextIds.GAME_TOURNAMENT_0070);
                 case (uint)match_error.KMatchTournamentAlreadyInSquad:
-                    return "本赛季每人仅限加入一支战队。";
+                    return UiText.Get(UiTextIds.GAME_TOURNAMENT_0071);
                 case (uint)match_error.KMatchTournamentSquadNotFound:
-                    return "未找到目标战队或已解散。";
+                    return UiText.Get(UiTextIds.GAME_TOURNAMENT_0072);
                 case (uint)match_error.KMatchTournamentNotCaptain:
-                    return "只有战队队长可执行此操作。";
+                    return UiText.Get(UiTextIds.GAME_TOURNAMENT_0073);
                 case (uint)match_error.KMatchTournamentSquadFull:
-                    return "战队名册人数已满。";
+                    return UiText.Get(UiTextIds.GAME_TOURNAMENT_0074);
                 case (uint)match_error.KMatchTournamentSquadLocked:
-                    return "战队已锁定本赛季报名，不可变更名册成员。";
+                    return UiText.Get(UiTextIds.GAME_TOURNAMENT_0075);
                 case (uint)match_error.KMatchTournamentInviteNotFound:
-                    return "该战队邀请不存在或已过期。";
+                    return UiText.Get(UiTextIds.GAME_TOURNAMENT_0076);
                 case (uint)match_error.KMatchTournamentMemberNotEnough:
-                    return "战队人数不足首发要求，请先邀请同伴加入。";
+                    return UiText.Get(UiTextIds.GAME_TOURNAMENT_0077);
                 case (uint)match_error.KMatchTournamentLineupInvalid:
-                    return "出战首发阵容人数或成员不合法，请重新选择。";
+                    return UiText.Get(UiTextIds.GAME_TOURNAMENT_0078);
                 case (uint)match_error.KMatchTournamentQualifierLimit:
-                    return "本季海选场次已打满，静待全服淘汰赛开启。";
+                    return UiText.Get(UiTextIds.GAME_TOURNAMENT_0079);
                 case (uint)match_error.KMatchTournamentMatchNotReady:
-                    return "当前暂无可开战的赛程或对手尚未就绪。";
+                    return UiText.Get(UiTextIds.GAME_TOURNAMENT_0080);
                 case (uint)match_error.KMatchTournamentAlreadyCheered:
-                    return "本赛季免费助威机会已使用（每人每季 1 票）。";
+                    return UiText.Get(UiTextIds.GAME_TOURNAMENT_0081);
                 case (uint)match_error.KMatchTournamentRewardUnavailable:
-                    return "暂无可领取的赛季奖励或奖励已发放。";
+                    return UiText.Get(UiTextIds.GAME_TOURNAMENT_0082);
                 case (uint)match_error.KMatchTournamentSpectateCheerCooldown:
-                    return "喝彩过于频繁，请稍候片刻再为道友加油。";
+                    return UiText.Get(UiTextIds.GAME_TOURNAMENT_0083);
                 case (uint)match_error.KMatchTournamentSpectateCheerInvalid:
-                    return "当前对局不支持该喝彩选项，请稍后重试。";
+                    return UiText.Get(UiTextIds.GAME_TOURNAMENT_0084);
                 case (uint)match_error.KMatchTournamentEmblemInvalid:
-                    return "所选道家战旗编号无效，请重新择选。";
+                    return UiText.Get(UiTextIds.GAME_TOURNAMENT_0006);
                 case (uint)match_error.KMatchTournamentPredictionClosed:
-                    return "该场淘汰赛已开战或已封盘，暂不可更改预测。";
+                    return UiText.Get(UiTextIds.GAME_TOURNAMENT_0085);
                 case (uint)match_error.KMatchTournamentPredictionTargetInvalid:
-                    return "预测目标须为本场对阵双方之一。";
+                    return UiText.Get(UiTextIds.GAME_TOURNAMENT_0086);
                 case (uint)match_error.KMatchTournamentWarmupUnavailable:
-                    return "当前阶段暂不支持热身约战，请确认处于报名或海选期且人数达标。";
+                    return UiText.Get(UiTextIds.GAME_TOURNAMENT_0087);
                 case (uint)common_error.KRateLimitExceeded:
-                    return "操作过于频繁，请稍后再试。";
+                    return UiText.Get(UiTextIds.GAME_JIANGHU_0079);
                 case (uint)common_error.KServiceUnavailable:
-                    return "赛事服务暂时繁忙，请稍后再试。";
+                    return UiText.Get(UiTextIds.GAME_TOURNAMENT_0088);
                 case (uint)common_error.KInvalidParameter:
-                    return "请求参数无效，请刷新后重试。";
+                    return UiText.Get(UiTextIds.GAME_RANKED_0015);
                 default:
-                    return $"锦标赛请求未完成（tip={tip.Id}），请稍后重试。";
+                    return UiText.Format(UiTextIds.GAME_TOURNAMENT_0089,tip.Id);
             }
         }
 
@@ -1032,17 +1033,17 @@ namespace MmorpgClient.Game.Tournament
         {
             if (_guard.IsCircuitOpen(messageId))
             {
-                FailLocal("赛事服务暂时繁忙，请稍后再试。");
+                FailLocal(UiText.Get(UiTextIds.GAME_TOURNAMENT_0088));
                 return false;
             }
             if (_guard.IsRateLimited(messageId))
             {
-                FailLocal("操作过于频繁，请稍后再试。");
+                FailLocal(UiText.Get(UiTextIds.GAME_JIANGHU_0079));
                 return false;
             }
             if (_ownsGuard && !_guard.TryBeginCall(messageId, out _))
             {
-                FailLocal("操作过于频繁，请稍后再试。");
+                FailLocal(UiText.Get(UiTextIds.GAME_JIANGHU_0079));
                 return false;
             }
             return true;
@@ -1113,7 +1114,7 @@ namespace MmorpgClient.Game.Tournament
         private static string DescribeTransport(string prefix, string err)
         {
             if (string.IsNullOrEmpty(err)) return prefix;
-            if (err == RpcGuard.CircuitOpenError) return "赛事服务暂时繁忙，请稍后再试。";
+            if (err == RpcGuard.CircuitOpenError) return UiText.Get(UiTextIds.GAME_TOURNAMENT_0088);
             const string serverTip = "server tip=";
             if (err.StartsWith(serverTip, StringComparison.Ordinal)
                 && uint.TryParse(err.Substring(serverTip.Length), NumberStyles.None, CultureInfo.InvariantCulture, out uint tipId))

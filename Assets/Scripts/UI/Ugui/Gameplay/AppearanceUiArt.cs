@@ -2,6 +2,7 @@ using System;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+using MmorpgClient.Localization;
 
 namespace MmorpgClient.UI.Ugui.Gameplay
 {
@@ -410,32 +411,32 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             switch (kind)
             {
                 case AppearanceBadgeKind.CurrentPermanent:
-                    text = "使用中";
+                    text = UiText.Get(UiTextIds.UI_GAMEPLAY_0041);
                     fallbackBg = DeepJade;
                     ink = WarmCream;
                     break;
                 case AppearanceBadgeKind.Trialing:
-                    text = "试用中";
+                    text = UiText.Get(UiTextIds.UI_GAMEPLAY_0042);
                     fallbackBg = CrimsonInk;
                     ink = WarmCream;
                     break;
                 case AppearanceBadgeKind.Owned:
-                    text = "已获得";
+                    text = UiText.Get(UiTextIds.UI_GAMEPLAY_0043);
                     fallbackBg = TrialGreen;
                     ink = WarmCream;
                     break;
                 case AppearanceBadgeKind.ExclusiveLocked:
-                    text = "玩法解锁";
+                    text = UiText.Get(UiTextIds.UI_GAMEPLAY_0044);
                     fallbackBg = QdaoUguiTheme.Html("#DDD2BE");
                     ink = MutedInk;
                     break;
                 case AppearanceBadgeKind.TrialFree:
-                    text = "可试用1小时";
+                    text = UiText.Get(UiTextIds.UI_GAMEPLAY_0045);
                     fallbackBg = QdaoUguiTheme.Html("#C8D8B9");
                     ink = JadeInk;
                     break;
                 default:
-                    text = "未获得";
+                    text = UiText.Get(UiTextIds.UI_GAMEPLAY_0046);
                     fallbackBg = QdaoUguiTheme.Html("#DDD2BE");
                     ink = MutedInk;
                     break;
@@ -469,7 +470,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             var sprite = LoadSeries(completed ? "series_badge_lit" : "series_badge_dim")
                 ?? LoadTeam(completed ? "badge_self" : "badge_leader");
             ApplyHorizontalSlice(bg, sprite, targetHeight, completed ? SeriesLitBg : SeriesDimBg);
-            string display = string.IsNullOrWhiteSpace(badgeName) ? "系列印章" : badgeName;
+            string display = string.IsNullOrWhiteSpace(badgeName) ? UiText.Get(UiTextIds.UI_GAMEPLAY_0047) : badgeName;
             label.text = display;
             label.color = completed ? WarmCream : MutedInk;
             label.fontStyle = completed ? FontStyles.Bold : FontStyles.Normal;

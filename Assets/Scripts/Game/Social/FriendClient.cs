@@ -4,6 +4,7 @@ using Friendpb;
 using Google.Protobuf;
 using MmorpgClient.Game.Battle;
 using MmorpgClient.Net.Generated;
+using MmorpgClient.Localization;
 
 namespace MmorpgClient.Game.Social
 {
@@ -23,7 +24,7 @@ namespace MmorpgClient.Game.Social
         public bool Busy { get; private set; }
         public bool HasFreshPending { get; private set; }
         public ulong LastSubmittedRequestId { get; private set; }
-        public string Status { get; private set; } = "请刷新好友申请。";
+        public string Status { get; private set; } = UiText.Get(UiTextIds.GAME_SOCIAL_0001);
         public event Action Changed;
 
         /// <summary>
@@ -82,7 +83,7 @@ namespace MmorpgClient.Game.Social
             Busy = HasFreshPending = _refreshQueued = _hasLoaded = false;
             LastSubmittedRequestId = 0;
             _pending.Clear();
-            Publish("会话已更新，请刷新好友申请。");
+            Publish(UiText.Get(UiTextIds.GAME_SOCIAL_0002));
         }
 
         private void Disconnected()
@@ -117,8 +118,8 @@ namespace MmorpgClient.Game.Social
                     _pending.Clear(); _pending.AddRange(next);
                     _hasLoaded = HasFreshPending = true;
                     syncAck?.Invoke();
-                    Publish(missingId ? "部分申请缺少编号，请刷新后再处理。"
-                        : next.Count == 0 ? "暂无待处理的好友申请。" : "好友申请已从服务器更新。");
+                    Publish(missingId ? UiText.Get(UiTextIds.GAME_SOCIAL_0003)
+                        : next.Count == 0 ? UiText.Get(UiTextIds.GAME_SOCIAL_0004) : UiText.Get(UiTextIds.GAME_SOCIAL_0005));
                 });
         }
 
@@ -126,7 +127,7 @@ namespace MmorpgClient.Game.Social
         {
             ObserveConnection();
             if (targetPlayerId == 0 || targetPlayerId == _player)
-            { Publish("请输入其他道友的玩家编号。"); return false; }
+            { Publish(UiText.Get(UiTextIds.GAME_SOCIAL_0006)); return false; }
             if (!Ready()) return false;
             LastSubmittedRequestId = 0;
             Call(ClientPlayerFriendRpc.AddFriendMessageId,
@@ -134,10 +135,10 @@ namespace MmorpgClient.Game.Social
                 {
                     if (!Accept(response.ErrorMessage)) return;
                     if (response.RequestId == 0)
-                    { Publish("服务器未返回申请编号，请刷新核对后重试。"); return; }
+                    { Publish(UiText.Get(UiTextIds.GAME_SOCIAL_0007)); return; }
                     // 重复 pending 返回相同编号也属于成功，不生成第二个本地申请或关系。
                     LastSubmittedRequestId = response.RequestId;
-                    Publish("好友申请已提交，等待对方处理。");
+                    Publish(UiText.Get(UiTextIds.GAME_SOCIAL_0008));
                 });
             return true;
         }
@@ -152,7 +153,7 @@ namespace MmorpgClient.Game.Social
             var request = _pending.Find(item => item.RequestId == requestId);
             if (requestId == 0 || request == null || !HasFreshPending)
             {
-                Publish("这份申请已失效或缺少编号，正在刷新申请列表。");
+                Publish(UiText.Get(UiTextIds.GAME_SOCIAL_0009));
                 RefreshPending();
                 return false;
             }
@@ -173,7 +174,7 @@ namespace MmorpgClient.Game.Social
         {
             if (!Accept(error)) return;
             // 不按 sender 删除：同一人可能已有新一代申请，始终重拉权威列表再展示。
-            Publish("服务器已确认处理，正在刷新申请列表。");
+            Publish(UiText.Get(UiTextIds.GAME_SOCIAL_0010));
             _refreshQueued = true;
         }
 
@@ -182,24 +183,24 @@ namespace MmorpgClient.Game.Social
             ObserveConnection();
             if (_disposed || !_ready() || content == null) return;
             try { FriendEventS2C.Parser.ParseFrom(content.SerializedMessage); }
-            catch (InvalidProtocolBufferException) { Publish("好友通知无法读取，请手动刷新申请。"); return; }
+            catch (InvalidProtocolBufferException) { Publish(UiText.Get(UiTextIds.GAME_SOCIAL_0011)); return; }
             // 推送不携带权威申请代次，不在本地新增、删除或接受申请。
             if (_hasLoaded) RefreshPending();
-            else Publish("好友状态有更新，请刷新申请列表。");
+            else Publish(UiText.Get(UiTextIds.GAME_SOCIAL_0012));
         }
 
         private bool Ready()
         {
             if (_disposed || Busy) return false;
             if (!_ready() || !_net.IsReady || _net.PlayerId == 0)
-            { Publish("请进入角色后处理好友申请。"); return false; }
+            { Publish(UiText.Get(UiTextIds.GAME_SOCIAL_0013)); return false; }
             return true;
         }
 
         private bool Accept(TipInfoMessage error)
         {
             if (error == null || error.Id == 0) return true;
-            Publish("好友服务未完成请求（" + error.Id + "），请刷新列表核对。");
+            Publish(UiText.Get(UiTextIds.GAME_SOCIAL_0014) + error.Id + UiText.Get(UiTextIds.GAME_SOCIAL_0015));
             return false;
         }
 
@@ -207,7 +208,7 @@ namespace MmorpgClient.Game.Social
         {
             int session = _session, operation = ++_operation;
             ulong player = _player; object connection = _connection;
-            Busy = true; Publish("正在同步好友申请…");
+            Busy = true; Publish(UiText.Get(UiTextIds.GAME_SOCIAL_0016));
             _net.Call(id, request, parser, response =>
             {
                 if (!Current(session, operation, player, connection)) return;
@@ -216,7 +217,7 @@ namespace MmorpgClient.Game.Social
             {
                 if (!Current(session, operation, player, connection)) return;
                 Busy = false; HasFreshPending = false; _refreshQueued = false;
-                Publish("请求结果尚未确认，请刷新好友申请核对；不会自动重复处理。");
+                Publish(UiText.Get(UiTextIds.GAME_SOCIAL_0017));
             });
         }
 

@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
 using MmorpgClient.UI.Ugui.Skills;
+using MmorpgClient.Localization;
 
 namespace MmorpgClient.UI.Ugui.Attribute
 {
@@ -52,27 +53,27 @@ namespace MmorpgClient.UI.Ugui.Attribute
             {
                 foreach (var source in part.Sources)
                 {
-                    string kind = source.Kind == 1 ? "装备" : source.Kind == 2 ? "被动" : source.Kind == 3 ? "临时" : "条件法宝";
+                    string kind = source.Kind == 1 ? UiText.Get(UiTextIds.UI_ATTRIBUTE_0064) : source.Kind == 2 ? UiText.Get(UiTextIds.UI_ATTRIBUTE_0065) : source.Kind == 3 ? UiText.Get(UiTextIds.UI_ATTRIBUTE_0066) : UiText.Get(UiTextIds.UI_ATTRIBUTE_0067);
                     string value = Percent(source.Conditional ? source.RawBonusBps : source.EffectiveBonusBps);
                     string detail = source.Reason;
                     if (!source.Conditional && source.RawBonusBps != source.EffectiveBonusBps)
                     {
-                        string rawText = "原始 " + Percent(source.RawBonusBps);
+                        string rawText = UiText.Get(UiTextIds.UI_ATTRIBUTE_0068) + Percent(source.RawBonusBps);
                         detail = string.IsNullOrEmpty(detail) ? rawText : rawText + "；" + detail;
                     }
                     if (source.Kind == 3 && !source.Infinite)
                     {
-                        string roundsText = "剩余 " + Number(source.RemainRounds) + " 回合";
+                        string roundsText = UiText.Get(UiTextIds.GAME_AFKPASS_0014) + Number(source.RemainRounds) + UiText.Get(UiTextIds.UI_ATTRIBUTE_0069);
                         detail = string.IsNullOrEmpty(detail) ? roundsText : roundsText + "；" + detail;
                     }
                     lines.Add(new SourceLine(kind + " · " + source.Name, value, detail));
                 }
-                lines.Add(new SourceLine("装备同类来源上限", part.EquipmentCapBps > 0 ? Percent(part.EquipmentCapBps) : Unknown, "仅限制装备层；条件法宝不计常驻总计。"));
-                if (!part.Complete) lines.Add(new SourceLine("完整来源", "尚未同步"));
-                else if (part.Sources.Count == 0) lines.Insert(0, new SourceLine("当前无适用加成来源", "0%"));
+                lines.Add(new SourceLine(UiText.Get(UiTextIds.UI_ATTRIBUTE_0070), part.EquipmentCapBps > 0 ? Percent(part.EquipmentCapBps) : Unknown, UiText.Get(UiTextIds.UI_ATTRIBUTE_0071)));
+                if (!part.Complete) lines.Add(new SourceLine(UiText.Get(UiTextIds.UI_ATTRIBUTE_0072), UiText.Get(UiTextIds.UI_ATTRIBUTE_0073)));
+                else if (part.Sources.Count == 0) lines.Insert(0, new SourceLine(UiText.Get(UiTextIds.UI_ATTRIBUTE_0074), "0%"));
                 return lines;
             }
-            if (battle) return new[] { new SourceLine("战斗实时来源", "尚未同步") };
+            if (battle) return new[] { new SourceLine(UiText.Get(UiTextIds.UI_ATTRIBUTE_0075), UiText.Get(UiTextIds.UI_ATTRIBUTE_0073)) };
             uint effect = shield ? 6u : 5u;
             if (equipment != null)
                 foreach (var item in equipment.Items.OrderBy(i => i.ItemId))
@@ -80,12 +81,12 @@ namespace MmorpgClient.UI.Ugui.Attribute
                     {
                         var affix = slot.Selected;
                         if (affix == null || affix.Effect != effect || affix.Unit != 1) continue;
-                        string name = string.IsNullOrWhiteSpace(item.Name) ? "装备 #" + Number(item.ItemId) : item.Name;
+                        string name = string.IsNullOrWhiteSpace(item.Name) ? UiText.Get(UiTextIds.GAME_PLAYERFEATURES_0007) + Number(item.ItemId) : item.Name;
                         lines.Add(new SourceLine(name + " · " + affix.Name, Percent(affix.ValueBps)));
                     }
-            lines.Add(new SourceLine("装备生效值（含来源上限）", EquipmentBonus(panel, shield)));
-            lines.Add(new SourceLine("被动", "尚未同步"));
-            lines.Add(new SourceLine("临时状态", "尚未同步"));
+            lines.Add(new SourceLine(UiText.Get(UiTextIds.UI_ATTRIBUTE_0076), EquipmentBonus(panel, shield)));
+            lines.Add(new SourceLine(UiText.Get(UiTextIds.UI_ATTRIBUTE_0065), UiText.Get(UiTextIds.UI_ATTRIBUTE_0073)));
+            lines.Add(new SourceLine(UiText.Get(UiTextIds.UI_ATTRIBUTE_0077), UiText.Get(UiTextIds.UI_ATTRIBUTE_0073)));
             return lines;
         }
         public static SkillEntryState FindSkill(SkillBookViewState state, uint id) =>
@@ -97,22 +98,22 @@ namespace MmorpgClient.UI.Ugui.Attribute
             var skill = entry?.Definition;
             if (skill == null) return new[] { Unknown, Unknown, Unknown, Unknown };
             string targets = skill.maxTargets == 0 || skill.TargetLabel == Unknown ? Unknown :
-                skill.TargetLabel + "最多 " + Number(skill.maxTargets) + " 个";
-            string mana = (skill.manaPercent * 100).ToString("0.##", CultureInfo.InvariantCulture) + "% 最大法力";
-            string cooldown = Number(skill.cooldownRounds) + " 回合";
+                skill.TargetLabel + UiText.Get(UiTextIds.UI_ATTRIBUTE_0078) + Number(skill.maxTargets) + UiText.Get(UiTextIds.UI_ATTRIBUTE_0079);
+            string mana = (skill.manaPercent * 100).ToString("0.##", CultureInfo.InvariantCulture) + UiText.Get(UiTextIds.UI_ATTRIBUTE_0080);
+            string cooldown = Number(skill.cooldownRounds) + UiText.Get(UiTextIds.UI_ATTRIBUTE_0069);
             var preview = current?.Previews.FirstOrDefault(p => p.SkillTableId == id);
             if (!battle && preview == null) preview = skill.supportPreview;
             bool known = preview?.Complete == true && preview.SkillTableId == id &&
                 !double.IsNaN(preview.BaseValue) && !double.IsInfinity(preview.BaseValue);
-            if (known) mana = Number(preview.ManaCost) + " 法力";
-            string amount = known ? Number(preview.ReferenceValue) + "（基础 " +
+            if (known) mana = Number(preview.ManaCost) + UiText.Get(UiTextIds.UI_ATTRIBUTE_0081);
+            string amount = known ? Number(preview.ReferenceValue) + UiText.Get(UiTextIds.UI_ATTRIBUTE_0082) +
                 preview.BaseValue.ToString("0.##", CultureInfo.InvariantCulture) + "）" : Unknown;
             if (id == ShieldSkillId)
-                return new[] { known && !preview.Learned ? "未学习 · 第1重独立护盾参考" : "为各目标提供独立容量的护盾", targets, (known ? amount : "容量未同步") + " / 直接伤害",
-                    (skill.durationRounds == 0 ? Unknown : Number(skill.durationRounds) + " 回合") + " / " + mana + " / " + cooldown };
-            return new[] { known ? "单目标参考 " + amount : "恢复目标气血", targets,
-                known ? preview.Learned ? Number(preview.ReferenceRank) + " 重（当前生效）" : "未学习 · 第1重参考" :
-                    entry.Rank == 0 ? "未学习" : Number(entry.Rank) + " 重", mana + " / " + cooldown };
+                return new[] { known && !preview.Learned ? UiText.Get(UiTextIds.UI_ATTRIBUTE_0083) : UiText.Get(UiTextIds.UI_ATTRIBUTE_0084), targets, (known ? amount : UiText.Get(UiTextIds.UI_ATTRIBUTE_0085)) + UiText.Get(UiTextIds.UI_ATTRIBUTE_0086),
+                    (skill.durationRounds == 0 ? Unknown : Number(skill.durationRounds) + UiText.Get(UiTextIds.UI_ATTRIBUTE_0069)) + " / " + mana + " / " + cooldown };
+            return new[] { known ? UiText.Get(UiTextIds.UI_ATTRIBUTE_0087) + amount : UiText.Get(UiTextIds.UI_ATTRIBUTE_0088), targets,
+                known ? preview.Learned ? Number(preview.ReferenceRank) + UiText.Get(UiTextIds.UI_ATTRIBUTE_0089) : UiText.Get(UiTextIds.UI_ATTRIBUTE_0090) :
+                    entry.Rank == 0 ? UiText.Get(UiTextIds.UI_ATTRIBUTE_0091) : Number(entry.Rank) + UiText.Get(UiTextIds.UI_ATTRIBUTE_0092), mana + " / " + cooldown };
         }
     }
 }

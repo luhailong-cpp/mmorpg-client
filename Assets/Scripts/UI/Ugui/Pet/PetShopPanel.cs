@@ -6,6 +6,7 @@ using MmorpgClient.World;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+using MmorpgClient.Localization;
 
 namespace MmorpgClient.UI.Ugui.Pet
 {
@@ -31,10 +32,10 @@ namespace MmorpgClient.UI.Ugui.Pet
             plate.color = PetUiStyle.WindowPaper;
             plate.raycastTarget = true;
             QdaoUguiFactory.CreateText("ShopTitle", _root, 36f, 20f, 900f, 52f,
-                "宠物商店", 38f, PetUiStyle.FieldLabel);
-            _refresh = Button("ShopRefresh", _root, 1500f, 20f, 180f, 52f, "刷新");
+                UiText.Get(UiTextIds.UI_PET_0247), 38f, PetUiStyle.FieldLabel);
+            _refresh = Button("ShopRefresh", _root, 1500f, 20f, 180f, 52f, UiText.Get(UiTextIds.UI_BATTLE_0456));
             _refresh.Button.onClick.AddListener(() => { _confirming = false; _client()?.RequestShop(); });
-            Button("ShopClose", _root, 1730f, 20f, 150f, 52f, "关闭").Button.onClick.AddListener(() =>
+            Button("ShopClose", _root, 1730f, 20f, 150f, 52f, UiText.Get(UiTextIds.COMMON_CLOSE)).Button.onClick.AddListener(() =>
             {
                 Hide();
                 close?.Invoke();
@@ -54,8 +55,8 @@ namespace MmorpgClient.UI.Ugui.Pet
             _portrait = QdaoUguiFactory.CreateImage("ShopPortrait", _root, 1180f, 150f, 300f, 260f, null);
             _portrait.preserveAspect = true;
             _details = BattleUiWidgets.CreateWrappedText("ShopDetails", _root, 1010f, 435f, 830f, 185f,
-                "请选择宝宝", 30f, PetUiStyle.FieldLabel);
-            _buy = Button("ShopBuy", _root, 1070f, 650f, 720f, 70f, "购买");
+                UiText.Get(UiTextIds.UI_PET_0248), 30f, PetUiStyle.FieldLabel);
+            _buy = Button("ShopBuy", _root, 1070f, 650f, 720f, 70f, UiText.Get(UiTextIds.UI_GAMEPLAY_1034));
             _buy.Button.onClick.AddListener(BuySelected);
             _status = QdaoUguiFactory.CreateText("ShopStatus", _root, 36f, 765f, 1810f, 55f,
                 string.Empty, 26f, PetUiStyle.HintText);
@@ -87,7 +88,7 @@ namespace MmorpgClient.UI.Ugui.Pet
         {
             var client = _client();
             var shop = client?.Shop;
-            _balance.text = shop == null ? "银两　—" : $"银两　{shop.Gold:N0}";
+            _balance.text = shop == null ? UiText.Get(UiTextIds.UI_PET_0249) : UiText.Format(UiTextIds.UI_PET_0250,shop.Gold);
             int count = shop?.Offers.Count ?? 0;
             while (_rows.Count < count)
             {
@@ -101,31 +102,31 @@ namespace MmorpgClient.UI.Ugui.Pet
                 _rows[i].SetVisible(i < count);
                 if (i >= count) continue;
                 var offer = shop.Offers[i];
-                _rows[i].SetText($"{offer.Name}　{offer.PriceGold:N0} 银两　{offer.UnlockLevel}级");
+                _rows[i].SetText(UiText.Format(UiTextIds.UI_PET_0251,offer.Name,offer.PriceGold,offer.UnlockLevel));
                 _rows[i].SetInteractable(client.IsReady && !client.Busy && !client.HasPendingPurchase);
             }
             _content.sizeDelta = new Vector2(880f, Mathf.Max(570f, count * 90f));
             _refresh.SetInteractable(client?.IsReady == true && !client.Busy && !client.ShopRequestPending);
             var selected = client?.FindShopOffer(_selectedId);
             if (selected == null && count > 0) { _selectedId = shop.Offers[0].PetTableId; selected = shop.Offers[0]; }
-            _details.text = selected == null ? "当前没有在售宝宝" :
-                $"{selected.Name}\n{selected.Desc}\n携带等级　{selected.UnlockLevel}级\n价格　{selected.PriceGold:N0} 银两";
+            _details.text = selected == null ? UiText.Get(UiTextIds.UI_PET_0252) :
+                UiText.Format(UiTextIds.UI_PET_0253,selected.Name,selected.Desc,selected.UnlockLevel,selected.PriceGold);
             _portrait.sprite = selected == null ? null : QdaoPetCatalog.LoadPortrait(
                 QdaoPetCatalog.Resolve(selected.PetTableId, selected.ModelId)?.id);
             _portrait.enabled = _portrait.sprite != null;
             if (client?.HasPendingPurchase == true)
             {
-                _buy.SetText(client.Busy ? "正在确认购买…" : "重试上次购买");
+                _buy.SetText(client.Busy ? UiText.Get(UiTextIds.UI_PET_0254) : UiText.Get(UiTextIds.UI_PET_0255));
                 _buy.SetInteractable(client.IsReady && !client.Busy);
                 return;
             }
             if (_confirming && selected?.PriceGold != _confirmedPrice) _confirming = false;
-            _buy.SetText(_confirming ? $"确认购买　{_confirmedPrice:N0} 银两" : "购买");
-            string reason = client == null ? "宠物模块尚未就绪" : client.PurchaseBlockedReason(_selectedId);
+            _buy.SetText(_confirming ? UiText.Format(UiTextIds.UI_PET_0256,_confirmedPrice) : UiText.Get(UiTextIds.UI_GAMEPLAY_1034));
+            string reason = client == null ? UiText.Get(UiTextIds.UI_PET_0257) : client.PurchaseBlockedReason(_selectedId);
             _buy.SetInteractable(reason == null);
-            if (client?.ShopRequestPending == true) SetNotice("正在读取商店…", false);
+            if (client?.ShopRequestPending == true) SetNotice(UiText.Get(UiTextIds.UI_PET_0258), false);
             else if (reason != null) SetNotice(reason, false);
-            else SetNotice(_confirming ? "请确认宝宝和价格，再次点击购买。" : "购买后可回到宝宝列表选择出战。", false);
+            else SetNotice(_confirming ? UiText.Get(UiTextIds.UI_PET_0259) : UiText.Get(UiTextIds.UI_PET_0260), false);
         }
 
         private void Select(int index)

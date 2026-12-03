@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using MmorpgClient.Game.PlayerFeatures;
+using MmorpgClient.Localization;
 
 namespace MmorpgClient.UI.Ugui.Gameplay
 {
@@ -114,7 +115,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
 
         /// <summary>部位名;服务器缺配(空名)时退回带槽号的占位,不编造名称。</summary>
         public static string SlotName(uint slot, string name)
-            => string.IsNullOrWhiteSpace(name) ? $"栏位 {slot}" : name;
+            => string.IsNullOrWhiteSpace(name) ? UiText.Format(UiTextIds.UI_GAMEPLAY_0312,slot) : name;
 
         /// <summary>
         /// 查询服务器定义的目标装备槽；未知槽或容量外的定义不提供穿戴候选。
@@ -184,14 +185,14 @@ namespace MmorpgClient.UI.Ugui.Gameplay
         }
 
         /// <summary>等级要求行。全角冒号与 EquipDisplay 的基础属性行同口径。</summary>
-        public static string LevelRequirement(BagItemInfo item) => $"角色要求：等级 {item.EquipLevel}";
+        public static string LevelRequirement(BagItemInfo item) => UiText.Format(UiTextIds.UI_GAMEPLAY_0313,item.EquipLevel);
 
         /// <summary>职业要求行:不限显示「无」;有限制但服务器没给职业名时退回带 id 的占位。</summary>
         public static string ClassRequirement(BagItemInfo item)
         {
-            string name = item.EquipClass == 0 ? "无" :
-                string.IsNullOrWhiteSpace(item.EquipClassName) ? $"职业 · {item.EquipClass}" : item.EquipClassName;
-            return $"职业要求：{name}";
+            string name = item.EquipClass == 0 ? UiText.Get(UiTextIds.GAME_BATTLE_0175) :
+                string.IsNullOrWhiteSpace(item.EquipClassName) ? UiText.Format(UiTextIds.UI_GAMEPLAY_0314,item.EquipClass) : item.EquipClassName;
+            return UiText.Format(UiTextIds.UI_GAMEPLAY_0315,name);
         }
 
         /// <summary>
@@ -283,7 +284,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
         {
             if (item == null) return null;
             ulong held = HeldCountOf(characterBag, item.ConfigId);
-            return held == 0 ? null : $"战斗结算中  {held}（结算后可交易）";
+            return held == 0 ? null : UiText.Format(UiTextIds.UI_GAMEPLAY_0316,held);
         }
 
         /// <summary>

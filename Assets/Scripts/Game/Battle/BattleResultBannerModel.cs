@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using MmorpgClient.Game.Common;
+using MmorpgClient.Localization;
 
 namespace MmorpgClient.Game.Battle
 {
@@ -63,9 +64,9 @@ namespace MmorpgClient.Game.Battle
     /// </summary>
     public static class BattleResultBannerModel
     {
-        public const string VoidTitle = "本局作废";
-        public const string VoidSubtitle = "不计胜负";
-        public const string VoidSummaryLine = "没有奖励，也没有消耗，可重新发起战斗";
+        public static string VoidTitle => UiText.Get(UiTextIds.GAME_BATTLE_0137);
+        public static string VoidSubtitle => UiText.Get(UiTextIds.GAME_BATTLE_0138);
+        public static string VoidSummaryLine => UiText.Get(UiTextIds.GAME_BATTLE_0139);
 
         public static BattleResultBannerSummary Build(
             BattleEndS2C end,
@@ -77,9 +78,9 @@ namespace MmorpgClient.Game.Battle
                 return new BattleResultBannerSummary(
                     0UL,
                     BattleResultBannerOutcomeKind.Neutral,
-                    "战斗结束",
+                    UiText.Get(UiTextIds.GAME_BATTLE_0140),
                     string.Empty,
-                    "已返回场景",
+                    UiText.Get(UiTextIds.GAME_BATTLE_0141),
                     BattleResultQuickActionKind.None,
                     string.Empty,
                     0u);
@@ -93,7 +94,7 @@ namespace MmorpgClient.Game.Battle
             ResolveOutcome(outcome, myTeam, voided, out var outcomeKind, out string title);
             string subtitle = voided
                 ? VoidSubtitle
-                : settlement != null ? $"共 {settlement.TotalRounds} 回合" : string.Empty;
+                : settlement != null ? UiText.Format(UiTextIds.GAME_BATTLE_0142,settlement.TotalRounds) : string.Empty;
 
             if (voided)
             {
@@ -139,24 +140,24 @@ namespace MmorpgClient.Game.Battle
             if (outcome == eBattleOutcome.BattleOutcomeDraw)
             {
                 kind = BattleResultBannerOutcomeKind.Draw;
-                title = "平 局";
+                title = UiText.Get(UiTextIds.GAME_BATTLE_0143);
                 return;
             }
             if ((outcome == eBattleOutcome.BattleOutcomeSideAWin && myTeam == 0u) ||
                 (outcome == eBattleOutcome.BattleOutcomeSideBWin && myTeam == 1u))
             {
                 kind = BattleResultBannerOutcomeKind.Victory;
-                title = "胜 利";
+                title = UiText.Get(UiTextIds.GAME_BATTLE_0144);
                 return;
             }
             if (outcome == eBattleOutcome.BattleOutcomeOngoing)
             {
                 kind = BattleResultBannerOutcomeKind.Neutral;
-                title = "战斗结束";
+                title = UiText.Get(UiTextIds.GAME_BATTLE_0140);
                 return;
             }
             kind = BattleResultBannerOutcomeKind.Defeat;
-            title = "失 败";
+            title = UiText.Get(UiTextIds.GAME_BATTLE_0145);
         }
 
         private static string BuildSummaryLine(BattleEndS2C end, BattleSettlementData settlement)
@@ -164,11 +165,11 @@ namespace MmorpgClient.Game.Battle
             var parts = new List<string>(6);
 
             if (end.LevelAfter > end.LevelBefore && end.LevelBefore > 0u)
-                parts.Add($"升级 Lv.{end.LevelBefore}→Lv.{end.LevelAfter}");
+                parts.Add(UiText.Format(UiTextIds.GAME_BATTLE_0146,end.LevelBefore,end.LevelAfter));
 
             ulong expGain = settlement != null ? Math.Max(end.ExpGain, settlement.ExpGain) : end.ExpGain;
             if (expGain > 0UL)
-                parts.Add($"经验 +{expGain}");
+                parts.Add(UiText.Format(UiTextIds.GAME_BATTLE_0147,expGain));
 
             AppendCurrencyParts(parts, end, settlement);
 
@@ -177,30 +178,30 @@ namespace MmorpgClient.Game.Battle
                 ulong totalItems = 0UL;
                 for (int i = 0; i < settlement.ItemsGained.Count; i++)
                     totalItems += settlement.ItemsGained[i].Count;
-                string itemText = totalItems > 0UL ? $"道具 ×{totalItems}" : $"道具 {settlement.ItemsGained.Count} 项";
-                if (end.ItemsMailed) itemText += "(邮件)";
+                string itemText = totalItems > 0UL ? UiText.Format(UiTextIds.GAME_BATTLE_0148,totalItems) : UiText.Format(UiTextIds.GAME_BATTLE_0149,settlement.ItemsGained.Count);
+                if (end.ItemsMailed) itemText += UiText.Get(UiTextIds.GAME_BATTLE_0150);
                 parts.Add(itemText);
             }
 
             if (end.MaterialCreditUnitsAdded > 0u)
             {
                 string matText = end.MaterialTradableUnitsAdded > 0u
-                    ? $"材料 +{end.MaterialCreditUnitsAdded}(含可交易{end.MaterialTradableUnitsAdded})"
-                    : $"材料 +{end.MaterialCreditUnitsAdded}";
+                    ? UiText.Format(UiTextIds.GAME_BATTLE_0151,end.MaterialCreditUnitsAdded,end.MaterialTradableUnitsAdded)
+                    : UiText.Format(UiTextIds.GAME_BATTLE_0152,end.MaterialCreditUnitsAdded);
                 parts.Add(matText);
             }
 
             if (end.SeasonSealPointsAdded > 0u)
-                parts.Add($"赛季印 +{end.SeasonSealPointsAdded}");
+                parts.Add(UiText.Format(UiTextIds.GAME_BATTLE_0153,end.SeasonSealPointsAdded));
 
             if (settlement != null)
             {
-                if (settlement.Fled) parts.Add("中途逃离");
-                else if (settlement.IsDead) parts.Add("战后阵亡");
+                if (settlement.Fled) parts.Add(UiText.Get(UiTextIds.GAME_BATTLE_0154));
+                else if (settlement.IsDead) parts.Add(UiText.Get(UiTextIds.GAME_BATTLE_0155));
             }
 
             if (parts.Count == 0)
-                return "已返回场景，可点「详情」查看完整战果";
+                return UiText.Get(UiTextIds.GAME_BATTLE_0156);
 
             return string.Join(" · ", parts);
         }
@@ -214,22 +215,22 @@ namespace MmorpgClient.Game.Battle
                 {
                     var gain = settlement.CurrencyGains[i];
                     if (gain == null || gain.Amount == 0UL) continue;
-                    string name = CurrencyLabels.Name(gain.CurrencyType, $"货币{gain.CurrencyType}");
+                    string name = CurrencyLabels.Name(gain.CurrencyType, UiText.Format(UiTextIds.GAME_BATTLE_0157,gain.CurrencyType));
                     parts.Add($"{name} +{gain.Amount}");
                     added++;
                 }
-                if (end.BattleSilverDiminished) parts.Add("银两衰减");
+                if (end.BattleSilverDiminished) parts.Add(UiText.Get(UiTextIds.GAME_BATTLE_0158));
                 return;
             }
 
             ulong silver = settlement != null ? Math.Max(end.SilverGain, settlement.GoldGain) : end.SilverGain;
             if (silver > 0UL)
             {
-                parts.Add(end.BattleSilverDiminished ? $"银两 +{silver}(衰减)" : $"银两 +{silver}");
+                parts.Add(end.BattleSilverDiminished ? UiText.Format(UiTextIds.GAME_BATTLE_0159,silver) : UiText.Format(UiTextIds.GAME_BATTLE_0160,silver));
             }
             else if (end.BattleSilverDiminished)
             {
-                parts.Add("银两衰减");
+                parts.Add(UiText.Get(UiTextIds.GAME_BATTLE_0158));
             }
         }
 
@@ -246,25 +247,25 @@ namespace MmorpgClient.Game.Battle
             if (hasPuzzle)
             {
                 kind = BattleResultQuickActionKind.OpenDetailForPuzzle;
-                label = "残局操作";
+                label = UiText.Get(UiTextIds.GAME_BATTLE_0161);
                 return;
             }
             if (isFestivalBeast)
             {
                 kind = BattleResultQuickActionKind.OpenDetailForFestival;
-                label = "活动领奖";
+                label = UiText.Get(UiTextIds.GAME_BATTLE_0162);
                 return;
             }
             if (journalEntryId != 0u)
             {
                 kind = BattleResultQuickActionKind.OpenTrialJournal;
-                label = "看试炼志";
+                label = UiText.Get(UiTextIds.GAME_BATTLE_0163);
                 return;
             }
             if (end.LevelAfter > end.LevelBefore && end.LevelBefore > 0u)
             {
                 kind = BattleResultQuickActionKind.AllocateAttributes;
-                label = "前往加点";
+                label = UiText.Get(UiTextIds.GAME_BATTLE_0164);
                 return;
             }
 

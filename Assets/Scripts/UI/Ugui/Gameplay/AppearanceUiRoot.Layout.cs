@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+using MmorpgClient.Localization;
 
 namespace MmorpgClient.UI.Ugui.Gameplay
 {
@@ -43,7 +44,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             var main = _mainPanelGroup.transform;
             _wideCardSprite = main.Find("AppearanceCardSlot")?.GetComponent<Image>()?.sprite;
             _wideCancelTrialParent = _cancelTrialBtn.transform.parent;
-            var back = AppearanceUiArt.ActionButton(main, "AppearanceBackToList", "返回形象列表",
+            var back = AppearanceUiArt.ActionButton(main, "AppearanceBackToList", UiText.Get(UiTextIds.UI_GAMEPLAY_0184),
                 40, 80, 300, 76, () =>
                 {
                     _compactDetail = false;
@@ -54,7 +55,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                 }, fontSize: 28);
             back.gameObject.SetActive(false);
             _compactListStatus = ReadingLabel(main, "CompactListStatus", "", 90, 260, 1000, 140, 32, true);
-            _compactListRetry = AppearanceUiArt.ActionButton(main, "CompactListRetry", "重新读取形象", 380, 420, 420, 76,
+            _compactListRetry = AppearanceUiArt.ActionButton(main, "CompactListRetry", UiText.Get(UiTextIds.UI_GAMEPLAY_0185), 380, 420, 420, 76,
                 () => _client?.RequestInfo(force: true), fontSize: 28);
             _compactListStatus.gameObject.SetActive(false); _compactListRetry.gameObject.SetActive(false);
             _compactBioViewport = QdaoUguiFactory.CreateRect("CompactBiographyViewport", _biographySection.transform, 22, 78, 676, 64);
@@ -144,8 +145,8 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             _compactListStatus.gameObject.SetActive(listEmpty);
             _compactListRetry.gameObject.SetActive(listEmpty && _client?.InfoPending != true);
             _compactListRetry.interactable = _client?.Ready == true;
-            if (listEmpty) _compactListStatus.text = _client?.InfoPending == true ? "正在读取形象" :
-                _client?.Info != null ? "暂无可展示形象" : "读取形象失败\n" + (_client?.Status ?? "");
+            if (listEmpty) _compactListStatus.text = _client?.InfoPending == true ? UiText.Get(UiTextIds.UI_GAMEPLAY_0143) :
+                _client?.Info != null ? UiText.Get(UiTextIds.UI_GAMEPLAY_0156) : UiText.Get(UiTextIds.UI_GAMEPLAY_0186) + (_client?.Status ?? "");
             _windowFit.referenceSize = compact ? new Vector2(1180, 650) : new Vector2(AppearanceUiArt.FrameWidth, AppearanceUiArt.FrameHeight);
             if (compact)
             {

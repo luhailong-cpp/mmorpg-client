@@ -6,6 +6,7 @@ using MmorpgClient.UI.Ugui.Battle;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+using MmorpgClient.Localization;
 
 namespace MmorpgClient.UI.Ugui.Attribute
 {
@@ -102,7 +103,7 @@ namespace MmorpgClient.UI.Ugui.Attribute
             float x = CharacterAttributeVisuals.LeftX;
             float w = CharacterAttributeVisuals.LeftW;
             _schemeButton = CharacterAttributeVisuals.Button("SchemeButton", _root, x, 76f, w, 88f,
-                "方案一");
+                UiText.Get(UiTextIds.UI_ATTRIBUTE_0007));
             CharacterAttributeVisuals.Skin(_schemeButton.Plate, "button_scheme");
             CharacterAttributeVisuals.Panel("SchemeArrow", _schemeButton.Rect,
                 w - 66f, 32f, 36f, 27f, "dropdown_arrow");
@@ -110,13 +111,13 @@ namespace MmorpgClient.UI.Ugui.Attribute
             _schemeDropdown = QdaoUguiFactory.CreateRect("SchemeDropdown", _root, x, 166f, w, 0f);
             _schemeDropdown.gameObject.SetActive(false);
 
-            string[] labels = { "气 血", "法 力", "物 伤", "法 伤", "速 度", "防 御" };
+            string[] labels = { UiText.Get(UiTextIds.UI_ATTRIBUTE_0008), UiText.Get(UiTextIds.UI_ATTRIBUTE_0009), UiText.Get(UiTextIds.UI_ATTRIBUTE_0010), UiText.Get(UiTextIds.UI_ATTRIBUTE_0011), UiText.Get(UiTextIds.UI_ATTRIBUTE_0012), UiText.Get(UiTextIds.UI_ATTRIBUTE_0013) };
             for (int i = 0; i < labels.Length; i++)
                 _statValues[i] = CharacterAttributeVisuals.Stat($"Stat{i}", _root,
                     x, 194f + i * 88f, w, labels[i]);
 
             _createSchemeButton = CharacterAttributeVisuals.Button("CreateScheme", _root,
-                x, 792f, w, 96f, "开启新方案", true);
+                x, 792f, w, 96f, UiText.Get(UiTextIds.UI_ATTRIBUTE_0014), true);
             _createSchemeButton.Button.onClick.AddListener(OnCreateSchemeClicked);
             _createSchemeButton.SetInteractable(false);
 
@@ -132,7 +133,7 @@ namespace MmorpgClient.UI.Ugui.Attribute
 
             // The latest accepted image has one attribute-points tab; no affinity page.
             var tab = CharacterAttributeVisuals.Button("AttributePoolTab", _allocationRoot,
-                x, 98f, 356f, 80f, "属性点", true);
+                x, 98f, 356f, 80f, UiText.Get(UiTextIds.UI_ATTRIBUTE_0015), true);
             CharacterAttributeVisuals.Skin(tab.Plate, "tab_horizontal");
             tab.Button.onClick.AddListener(() => OnTabClicked(0));
             _tabs.Add(tab);
@@ -140,9 +141,9 @@ namespace MmorpgClient.UI.Ugui.Attribute
 
             CharacterAttributeVisuals.Panel("RemainNotice", _allocationRoot, x, 221f, 47f, 47f, "notice_icon");
             _remainText = QdaoUguiFactory.CreateText("Remain", _allocationRoot, x + 64f, 210f, w - 364f, 68f,
-                "正在读取属性…", 34f, AttributeUiStyle.RemainText);
+                UiText.Get(UiTextIds.UI_ATTRIBUTE_0016), 34f, AttributeUiStyle.RemainText);
             _autoButton = CharacterAttributeVisuals.Button("Auto", _allocationRoot,
-                x + w - 276f, 204f, 276f, 80f, "自动加点", false, 30f);
+                x + w - 276f, 204f, 276f, 80f, UiText.Get(UiTextIds.UI_ATTRIBUTE_0017), false, 30f);
             _autoButton.Button.onClick.AddListener(OnAutoClicked);
 
             // Extra server-defined dimensions scroll within the same four-row visual space.
@@ -178,10 +179,10 @@ namespace MmorpgClient.UI.Ugui.Attribute
             _statusText = BattleUiWidgets.CreateWrappedText("Status", _root, x, 726f,
                 w, 60f, string.Empty, 26f, AttributeUiStyle.HintText);
             _resetButton = CharacterAttributeVisuals.Button("Reset", _allocationRoot,
-                x + 44f, 792f, 356f, 96f, "重 置");
+                x + 44f, 792f, 356f, 96f, UiText.Get(UiTextIds.UI_ATTRIBUTE_0018));
             _resetButton.Button.onClick.AddListener(OnResetClicked);
             _confirmButton = CharacterAttributeVisuals.Button("Confirm", _allocationRoot,
-                x + w - 590f, 792f, 488f, 96f, "确认加点", true, 38f);
+                x + w - 590f, 792f, 488f, 96f, UiText.Get(UiTextIds.UI_ATTRIBUTE_0019), true, 38f);
             _confirmButton.Button.onClick.AddListener(OnConfirmClicked);
             _autoButton.SetInteractable(false);
             _resetButton.SetInteractable(false);
@@ -189,8 +190,8 @@ namespace MmorpgClient.UI.Ugui.Attribute
 
             _overviewRoot = QdaoUguiFactory.CreateRect("OverviewPage", _root, x, 104f, w, 602f);
             QdaoUguiFactory.CreateText("OverviewHeading", _overviewRoot, 0f, 0f, w, 88f,
-                "属 性 总 览", 40f, QdaoRefreshArt.Ink);
-            string[] labels = { "气 血", "法 力", "物 伤", "法 伤", "速 度", "防 御" };
+                UiText.Get(UiTextIds.UI_ATTRIBUTE_0020), 40f, QdaoRefreshArt.Ink);
+            string[] labels = { UiText.Get(UiTextIds.UI_ATTRIBUTE_0008), UiText.Get(UiTextIds.UI_ATTRIBUTE_0009), UiText.Get(UiTextIds.UI_ATTRIBUTE_0010), UiText.Get(UiTextIds.UI_ATTRIBUTE_0011), UiText.Get(UiTextIds.UI_ATTRIBUTE_0012), UiText.Get(UiTextIds.UI_ATTRIBUTE_0013) };
             for (int i = 0; i < labels.Length; i++)
                 _overviewValues[i] = CharacterAttributeVisuals.Stat($"OverviewStat{i}", _overviewRoot,
                     (i % 2) * 602f, 152f + (i / 2) * 126f, 570f, labels[i]);
@@ -199,7 +200,7 @@ namespace MmorpgClient.UI.Ugui.Attribute
             // 战斗属性的名称、数值、顺序及百分比单位均以服务器面板为准。
             _combatRoot = QdaoUguiFactory.CreateRect("CombatPage", _root, x, 104f, w, 602f);
             QdaoUguiFactory.CreateText("CombatHeading", _combatRoot, 0f, 0f, w - 280f, 88f,
-                "战 斗 属 性", 40f, QdaoRefreshArt.Ink);
+                UiText.Get(UiTextIds.UI_ATTRIBUTE_0021), 40f, QdaoRefreshArt.Ink);
             var viewportCombat = QdaoUguiFactory.CreateRect("CombatViewport", _combatRoot, 0f, 104f, w, CombatViewportH);
             var combatHit = viewportCombat.gameObject.AddComponent<Image>();
             combatHit.color = new Color(1f, 1f, 1f, 0.001f);
@@ -217,22 +218,22 @@ namespace MmorpgClient.UI.Ugui.Attribute
 
             // 三页共用标题行右侧入口，不挤占属性行和既有侧页签。
             var equipment = CharacterAttributeVisuals.Button("EquipmentEntry", _root,
-                x + w - 260f, 98f, 260f, 80f, "装 备");
+                x + w - 260f, 98f, 260f, 80f, UiText.Get(UiTextIds.UI_ATTRIBUTE_0022));
             equipment.Button.onClick.AddListener(() =>
             {
                 var gameplay = Gameplay.GameplayUiRoot.Instance;
-                if (gameplay == null) { SetStatus("装备界面尚未就绪，请稍后重试", true); return; }
+                if (gameplay == null) { SetStatus(UiText.Get(UiTextIds.UI_ATTRIBUTE_0023), true); return; }
                 gameplay.OpenEquipment();
             });
         }
 
         private void BuildSideNavigation()
         {
-            _attributeNavigation = CharacterAttributeVisuals.SideTab("AttributeTab", _root, 116f, "属\n性", false);
-            _allocationNavigation = CharacterAttributeVisuals.SideTab("AllocationTab", _root, 302f, "加\n点", true);
-            var skill = CharacterAttributeVisuals.SideTab("SkillTab", _root, 488f, "技\n能", false);
+            _attributeNavigation = CharacterAttributeVisuals.SideTab("AttributeTab", _root, 116f, UiText.Get(UiTextIds.UI_ATTRIBUTE_0024), false);
+            _allocationNavigation = CharacterAttributeVisuals.SideTab("AllocationTab", _root, 302f, UiText.Get(UiTextIds.UI_ATTRIBUTE_0025), true);
+            var skill = CharacterAttributeVisuals.SideTab("SkillTab", _root, 488f, UiText.Get(UiTextIds.UI_ATTRIBUTE_0026), false);
             skill.Button.onClick.AddListener(Skills.SkillUiRoot.Open);
-            _combatNavigation = CharacterAttributeVisuals.SideTab("CombatTab", _root, 674f, "战\n斗", false);
+            _combatNavigation = CharacterAttributeVisuals.SideTab("CombatTab", _root, 674f, UiText.Get(UiTextIds.UI_ATTRIBUTE_0027), false);
             _combatNavigation.SetVisible(false);
             _attributeNavigation.Button.onClick.AddListener(() => _owner.OpenPanel(false));
             _allocationNavigation.Button.onClick.AddListener(() => ShowPage(PanelPage.Allocation));
@@ -314,12 +315,12 @@ namespace MmorpgClient.UI.Ugui.Attribute
             Gameplay.GameplayUiArt.Clear(_combatRows);
             _combatNavigation.SetVisible(false);
             ShowPage(PanelPage.Allocation);
-            _schemeButton.SetText("方案一");
+            _schemeButton.SetText(UiText.Get(UiTextIds.UI_ATTRIBUTE_0007));
             _schemeButton.SetInteractable(false);
             _createSchemeButton.SetInteractable(false);
             RefreshTabs();
             RefreshActionButtons();
-            _remainText.text = "正在读取属性…";
+            _remainText.text = UiText.Get(UiTextIds.UI_ATTRIBUTE_0016);
             SetStatus(string.Empty);
         }
 
@@ -378,13 +379,13 @@ namespace MmorpgClient.UI.Ugui.Attribute
             RefreshRowRanges();
             RefreshRemainText();
             RefreshActionButtons();
-            SetStatus("已按推荐方案预分配,点「确认」生效。");
+            SetStatus(UiText.Get(UiTextIds.UI_ATTRIBUTE_0028));
         }
 
         private void RefreshSchemeButton()
         {
             if (_panel == null) return;
-            var name = "方案一";
+            var name = UiText.Get(UiTextIds.UI_ATTRIBUTE_0007);
             foreach (var scheme in _panel.Schemes)
             {
                 if (scheme.SchemeId == _panel.ActiveSchemeId)
@@ -398,8 +399,8 @@ namespace MmorpgClient.UI.Ugui.Attribute
             bool canCreate = _panel.Schemes.Count < _panel.MaxSchemes;
             _createSchemeButton?.SetInteractable(canCreate && !(_owner.Client?.Busy ?? false));
             _createSchemeButton?.SetText(canCreate && _panel.CreateSchemeCostGold > 0
-                ? $"开启新方案({_panel.CreateSchemeCostGold} 银两)"
-                : "开启新方案");
+                ? UiText.Format(UiTextIds.UI_ATTRIBUTE_0029,_panel.CreateSchemeCostGold)
+                : UiText.Get(UiTextIds.UI_ATTRIBUTE_0014));
         }
 
         private void RefreshDerived()
@@ -424,7 +425,7 @@ namespace MmorpgClient.UI.Ugui.Attribute
                 var line = lines[i];
                 float x = (i % 2) * 602f, y = (i / 2) * CombatRowPitch;
                 var name = QdaoUguiFactory.CreateText($"CombatName_{i}", _combatRows, x, y, 296f, 56f,
-                    string.IsNullOrWhiteSpace(line.Name) ? $"战斗属性 · {line.CombatId}" : line.Name, 30f, QdaoRefreshArt.Ink);
+                    string.IsNullOrWhiteSpace(line.Name) ? UiText.Format(UiTextIds.UI_ATTRIBUTE_0030,line.CombatId) : line.Name, 30f, QdaoRefreshArt.Ink);
                 name.richText = false;
                 CharacterAttributeVisuals.Panel($"CombatValuePlate_{i}", _combatRows, x + 310f, y, 260f, 56f, "stat_field");
                 var value = QdaoUguiFactory.CreateText($"CombatValue_{i}", _combatRows, x + 330f, y, 220f, 56f,
@@ -451,10 +452,10 @@ namespace MmorpgClient.UI.Ugui.Attribute
         {
             if (_panel == null) return null;
             foreach (var pool in _panel.Pools)
-                if (!string.IsNullOrEmpty(pool.Name) && pool.Name.Contains("属性")) return pool;
+                if (!string.IsNullOrEmpty(pool.Name) && pool.Name.Contains(UiText.Get(UiTextIds.UI_ATTRIBUTE_0031))) return pool;
             foreach (var pool in _panel.Pools)
                 if (string.IsNullOrEmpty(pool.Name) ||
-                    (!pool.Name.Contains("相性") && !pool.Name.Contains("仙魔"))) return pool;
+                    (!pool.Name.Contains(UiText.Get(UiTextIds.UI_ATTRIBUTE_0032)) && !pool.Name.Contains(UiText.Get(UiTextIds.UI_ATTRIBUTE_0033)))) return pool;
             return null;
         }
 
@@ -462,8 +463,8 @@ namespace MmorpgClient.UI.Ugui.Attribute
         {
             var pool = FindPool(_activePoolId);
             _tabPoolIds[0] = pool?.PoolId ?? 0;
-            _tabs[0].SetText(pool == null ? "属性点" :
-                pool.Unlocked ? pool.Name : $"{pool.Name}({pool.UnlockLevel}级)");
+            _tabs[0].SetText(pool == null ? UiText.Get(UiTextIds.UI_ATTRIBUTE_0015) :
+                pool.Unlocked ? pool.Name : UiText.Format(UiTextIds.UI_ATTRIBUTE_0034,pool.Name,pool.UnlockLevel));
             _tabs[0].SetInteractable(pool != null && pool.Unlocked);
             CharacterAttributeVisuals.Skin(_tabs[0].Plate, "tab_horizontal");
             _tabs[0].Label.color = pool != null && !pool.Unlocked ? AttributeUiStyle.TabLockedText : QdaoRefreshArt.Ivory;
@@ -538,18 +539,18 @@ namespace MmorpgClient.UI.Ugui.Attribute
         {
             var pool = FindPool(_activePoolId);
             if (_remainText == null) return;
-            if (pool == null) { _remainText.text = "暂无可分配属性点"; return; }
+            if (pool == null) { _remainText.text = UiText.Get(UiTextIds.UI_ATTRIBUTE_0035); return; }
             uint left = RemainingAfterPending();
-            string poolName = string.IsNullOrEmpty(pool.Name) ? "点数" : pool.Name;
+            string poolName = string.IsNullOrEmpty(pool.Name) ? UiText.Get(UiTextIds.UI_ATTRIBUTE_0036) : pool.Name;
             if (!pool.Unlocked)
             {
-                _remainText.text = $"{poolName} 需 {pool.UnlockLevel} 级解锁";
+                _remainText.text = UiText.Format(UiTextIds.UI_ATTRIBUTE_0037,poolName,pool.UnlockLevel);
                 return;
             }
             uint delta = PendingDelta();
             _remainText.text = delta > 0
-                ? $"剩余{poolName} {left}(待分配 {delta})"
-                : $"剩余{poolName} {left}";
+                ? UiText.Format(UiTextIds.UI_ATTRIBUTE_0038,poolName,left,delta)
+                : UiText.Format(UiTextIds.UI_ATTRIBUTE_0039,poolName,left);
         }
 
         private void RefreshActionButtons()
@@ -562,7 +563,7 @@ namespace MmorpgClient.UI.Ugui.Attribute
             _confirmButton?.SetInteractable(!busy && unlocked && delta > 0);
             _autoButton?.SetInteractable(!busy && unlocked && (pool?.Remaining ?? 0) > 0);
             _resetButton?.SetInteractable(!busy && unlocked);
-            _resetButton?.SetText(pool != null && pool.ResetCostGold > 0 ? $"重置({pool.ResetCostGold} 银两)" : "重 置");
+            _resetButton?.SetText(pool != null && pool.ResetCostGold > 0 ? UiText.Format(UiTextIds.UI_ATTRIBUTE_0040,pool.ResetCostGold) : UiText.Get(UiTextIds.UI_ATTRIBUTE_0018));
             RefreshSchemeButton();
             ApplyFidelityLayout();
         }
@@ -613,7 +614,7 @@ namespace MmorpgClient.UI.Ugui.Attribute
             if (poolId == 0 || poolId == _activePoolId) return;
             if (PendingDelta() > 0)
             {
-                SetStatus("有未确认的加点,请先「确认」或「重置」。", true);
+                SetStatus(UiText.Get(UiTextIds.UI_ATTRIBUTE_0041), true);
                 return;
             }
             _activePoolId = poolId;
@@ -626,7 +627,7 @@ namespace MmorpgClient.UI.Ugui.Attribute
         private void OnConfirmClicked()
         {
             var client = _owner.Client;
-            if (client == null) { SetStatus("属性模块未就绪", true); return; }
+            if (client == null) { SetStatus(UiText.Get(UiTextIds.UI_ATTRIBUTE_0042), true); return; }
             var target = new Dictionary<uint, uint>();
             foreach (var row in ActiveRows())
             {
@@ -637,48 +638,48 @@ namespace MmorpgClient.UI.Ugui.Attribute
             }
             if (target.Count == 0)
             {
-                SetStatus("没有需要提交的加点。", true);
+                SetStatus(UiText.Get(UiTextIds.UI_ATTRIBUTE_0043), true);
                 return;
             }
             client.Allocate(_activePoolId, target);
-            SetStatus("已提交,等待服务器确认…");
+            SetStatus(UiText.Get(UiTextIds.UI_ATTRIBUTE_0044));
         }
 
         private void OnResetClicked()
         {
             var client = _owner.Client;
-            if (client == null) { SetStatus("属性模块未就绪", true); return; }
+            if (client == null) { SetStatus(UiText.Get(UiTextIds.UI_ATTRIBUTE_0042), true); return; }
             if (PendingDelta() > 0)
             {
                 // 先撤未提交的本地增量,不必花钱洗点
                 RebuildRows();
                 RefreshActionButtons();
-                SetStatus("已撤销未确认的加点。");
+                SetStatus(UiText.Get(UiTextIds.UI_ATTRIBUTE_0045));
                 return;
             }
             client.ResetPool(_activePoolId);
-            SetStatus("已请求重置,等待服务器确认…");
+            SetStatus(UiText.Get(UiTextIds.UI_ATTRIBUTE_0046));
         }
 
         private void OnAutoClicked()
         {
             var client = _owner.Client;
-            if (client == null) { SetStatus("属性模块未就绪", true); return; }
+            if (client == null) { SetStatus(UiText.Get(UiTextIds.UI_ATTRIBUTE_0042), true); return; }
             client.AutoAllocate(_activePoolId);
-            SetStatus("正在计算推荐方案…");
+            SetStatus(UiText.Get(UiTextIds.UI_ATTRIBUTE_0047));
         }
 
         private void OnCreateSchemeClicked()
         {
             var client = _owner.Client;
-            if (client == null) { SetStatus("属性模块未就绪", true); return; }
+            if (client == null) { SetStatus(UiText.Get(UiTextIds.UI_ATTRIBUTE_0042), true); return; }
             if (PendingDelta() > 0)
             {
-                SetStatus("有未确认的加点,请先「确认」或「重置」。", true);
+                SetStatus(UiText.Get(UiTextIds.UI_ATTRIBUTE_0041), true);
                 return;
             }
             client.CreateScheme(string.Empty); // 空名 = 服务器按「方案N」命名
-            SetStatus("正在开启新方案…");
+            SetStatus(UiText.Get(UiTextIds.UI_ATTRIBUTE_0048));
         }
 
         private void ToggleSchemeList()
@@ -720,15 +721,15 @@ namespace MmorpgClient.UI.Ugui.Attribute
         {
             CloseSchemeList();
             var client = _owner.Client;
-            if (client == null) { SetStatus("属性模块未就绪", true); return; }
+            if (client == null) { SetStatus(UiText.Get(UiTextIds.UI_ATTRIBUTE_0042), true); return; }
             if (_panel != null && schemeId == _panel.ActiveSchemeId) return;
             if (PendingDelta() > 0)
             {
-                SetStatus("有未确认的加点,请先「确认」或「重置」。", true);
+                SetStatus(UiText.Get(UiTextIds.UI_ATTRIBUTE_0041), true);
                 return;
             }
             client.SwitchScheme(schemeId);
-            SetStatus("正在切换方案…");
+            SetStatus(UiText.Get(UiTextIds.UI_ATTRIBUTE_0049));
         }
 
         private void ShowTooltipFor(UiPointRow row)

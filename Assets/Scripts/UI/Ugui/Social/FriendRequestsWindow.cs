@@ -7,6 +7,7 @@ using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
 using static MmorpgClient.UI.Ugui.Social.SocialUiArt;
+using MmorpgClient.Localization;
 
 namespace MmorpgClient.UI.Ugui.Social
 {
@@ -34,7 +35,7 @@ namespace MmorpgClient.UI.Ugui.Social
             var frame = QdaoUguiFactory.CreateCenteredRect("FriendRequestsFrame", _root, 1800, 890);
             var shell = QdaoWindowShellV3.MountCenteredOnFrame(
                 frame, 1800f, 890f, QdaoWindowShellKind.ArenaScroll, 1060f,
-                "好 友 申 请", Hide,
+                UiText.Get(UiTextIds.UI_SOCIAL_0001), Hide,
                 shellObjectName: "FriendRequestsShellV3",
                 titleObjectName: "FriendRequestsTitle",
                 closeButtonName: "FriendRequestsClose",
@@ -42,19 +43,19 @@ namespace MmorpgClient.UI.Ugui.Social
             if (!shell.Mounted)
             {
                 Art(frame, "window_frame", 0, 0, 1800, 890);
-                Text(frame, "好 友 申 请", 100, 42, 1200, 80, 48, Jade, heading: true);
-                Button(frame, "FriendRequestsClose", "关闭", 1530, 50, 180, 62, Hide);
+                Text(frame, UiText.Get(UiTextIds.UI_SOCIAL_0001), 100, 42, 1200, 80, 48, Jade, heading: true);
+                Button(frame, "FriendRequestsClose", UiText.Get(UiTextIds.COMMON_CLOSE), 1530, 50, 180, 62, Hide);
             }
-            Text(frame, "添加道友", 100, 96, 190, 62, 30, Jade);
-            _target = Input(frame, "FriendTargetPlayerId", "输入玩家编号", "", 310, 96, 760, 66, limit: 20);
+            Text(frame, UiText.Get(UiTextIds.UI_SOCIAL_0002), 100, 96, 190, 62, 30, Jade);
+            _target = Input(frame, "FriendTargetPlayerId", UiText.Get(UiTextIds.UI_SOCIAL_0003), "", 310, 96, 760, 66, limit: 20);
             _target.contentType = TMP_InputField.ContentType.IntegerNumber;
-            _add = Button(frame, "FriendAdd", "发送申请", 1100, 96, 270, 66, Add, true);
-            _refresh = Button(frame, "FriendRequestsRefresh", "刷新申请", 1400, 96, 310, 66, () => _client?.RefreshPending());
+            _add = Button(frame, "FriendAdd", UiText.Get(UiTextIds.UI_SOCIAL_0004), 1100, 96, 270, 66, Add, true);
+            _refresh = Button(frame, "FriendRequestsRefresh", UiText.Get(UiTextIds.UI_SOCIAL_0005), 1400, 96, 310, 66, () => _client?.RefreshPending());
             _rows = QdaoUguiFactory.CreateRect("FriendRequestRows", frame, 100, 194, 1610, 480);
-            _previous = Button(frame, "FriendRequestsPrevious", "上一页", 168, 702, 200, 60, () => Move(-1));
+            _previous = Button(frame, "FriendRequestsPrevious", UiText.Get(UiTextIds.UI_CORELOOP_0296), 168, 702, 200, 60, () => Move(-1));
             _page = Text(frame, "", 390, 704, 1080, 60, 26, Muted, align: TextAlignmentOptions.Center);
-            _next = Button(frame, "FriendRequestsNext", "下一页", 1500, 702, 210, 60, () => Move(1));
-            _status = Text(frame, "请进入角色后处理好友申请。", 188, 782, 1522, 50, 24, Muted,
+            _next = Button(frame, "FriendRequestsNext", UiText.Get(UiTextIds.UI_CORELOOP_0297), 1500, 702, 210, 60, () => Move(1));
+            _status = Text(frame, UiText.Get(UiTextIds.GAME_SOCIAL_0013), 188, 782, 1522, 50, 24, Muted,
                 name: "FriendRequestsStatus");
         }
 
@@ -87,7 +88,7 @@ namespace MmorpgClient.UI.Ugui.Social
         private void Add()
         {
             if (!ulong.TryParse(_target.text, NumberStyles.None, CultureInfo.InvariantCulture, out ulong target) || target == 0)
-            { _status.text = "请输入有效的玩家编号。"; return; }
+            { _status.text = UiText.Get(UiTextIds.GAME_TEAM_0020); return; }
             _client?.AddFriend(target);
         }
 
@@ -99,15 +100,15 @@ namespace MmorpgClient.UI.Ugui.Social
             Clear(_rows);
             int count = _client?.Pending.Count ?? 0, pages = Math.Max(1, (count + PageSize - 1) / PageSize);
             _pageIndex = Math.Max(0, Math.Min(_pageIndex, pages - 1));
-            _status.text = _client?.Status ?? "请进入角色后处理好友申请。";
-            _page.text = $"第 {_pageIndex + 1} / {pages} 页 · 共 {count} 份申请";
+            _status.text = _client?.Status ?? UiText.Get(UiTextIds.GAME_SOCIAL_0013);
+            _page.text = UiText.Format(UiTextIds.UI_SOCIAL_0006,_pageIndex + 1,pages,count);
             bool available = _client != null && !_client.Busy;
             _add.interactable = _refresh.interactable = available;
             _previous.interactable = _pageIndex > 0;
             _next.interactable = _pageIndex + 1 < pages;
             if (count == 0)
             {
-                Text(_rows, _client?.Busy == true ? "正在读取服务器申请…" : "暂无待处理申请，请刷新查看。",
+                Text(_rows, _client?.Busy == true ? UiText.Get(UiTextIds.UI_SOCIAL_0007) : UiText.Get(UiTextIds.UI_SOCIAL_0008),
                     40, 120, 1500, 130, 34, Muted, align: TextAlignmentOptions.Center);
                 return;
             }
@@ -115,13 +116,13 @@ namespace MmorpgClient.UI.Ugui.Social
             {
                 var request = _client.Pending[index].Clone();
                 float y = row * 94;
-                Text(_rows, "道友 " + request.FromPlayerId, 10, y + 2, 850, 46, 28, Jade);
-                Text(_rows, request.RequestId == 0 ? "申请编号缺失，请刷新" : "待处理好友申请", 10, y + 48,
+                Text(_rows, UiText.Get(UiTextIds.GAME_SOCIAL_0056) + request.FromPlayerId, 10, y + 2, 850, 46, 28, Jade);
+                Text(_rows, request.RequestId == 0 ? UiText.Get(UiTextIds.UI_SOCIAL_0009) : UiText.Get(UiTextIds.UI_SOCIAL_0010), 10, y + 48,
                     850, 36, 20, Muted);
                 bool actionable = available && _client.HasFreshPending && request.RequestId != 0;
-                Button(_rows, "AcceptFriend_" + request.RequestId, "同意", 1080, y + 16, 220, 62,
+                Button(_rows, "AcceptFriend_" + request.RequestId, UiText.Get(UiTextIds.UI_GUILD_0268), 1080, y + 16, 220, 62,
                     () => _client?.AcceptFriend(request.RequestId), true, enabled: actionable);
-                Button(_rows, "RejectFriend_" + request.RequestId, "拒绝", 1330, y + 16, 220, 62,
+                Button(_rows, "RejectFriend_" + request.RequestId, UiText.Get(UiTextIds.BATTLE_CHALLENGE_DECLINE), 1330, y + 16, 220, 62,
                     () => _client?.RejectFriend(request.RequestId), enabled: actionable);
                 Line(_rows, 0, y + 90, 1580);
             }

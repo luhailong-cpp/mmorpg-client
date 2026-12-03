@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using MmorpgClient.Localization;
 
 namespace MmorpgClient.Game.Mail
 {
@@ -13,7 +14,7 @@ namespace MmorpgClient.Game.Mail
         private int _generation, _pending, _expiredCount;
         private long _started;
         private MailOperation _pendingOperation;
-        public const string UnavailableMessage = "邮件暂未开放，敬请期待。";
+        public static string UnavailableMessage => UiText.Get(UiTextIds.GAME_MAIL_0042);
         public bool IsDemo { get; private set; }
         public bool ServiceAvailable { get; private set; }
         public bool IsBusy => _pending != 0;
@@ -42,7 +43,7 @@ namespace MmorpgClient.Game.Mail
         public bool CanClaimSelected => CanAct && HasValidAttachments(Selected);
         public bool CanDeleteSelected => CanAct && Selected != null && !Protected(Selected);
         // 由真实网络适配器在绑定角色及连接后启用；首份权威快照仍须通过Refresh取得。
-        public void BeginOnline(){if(PlayerId==0)return;ServiceAvailable=true;IsDemo=false;Status="正在读取邮件…";Changed?.Invoke();}
+        public void BeginOnline(){if(PlayerId==0)return;ServiceAvailable=true;IsDemo=false;Status=UiText.Get(UiTextIds.GAME_MAIL_0043);Changed?.Invoke();}
 
         public void Reset(ulong playerId = 0)
         {
@@ -54,13 +55,24 @@ namespace MmorpgClient.Game.Mail
         public void LoadDemo()
         {
             Invalidate(); RequiresRefresh = false; _messages = MailDemoData.Create(Now); IsDemo = true; ServiceAvailable = false;
-            Category = MailCategory.All; SelectedId = "midautumn"; Status = "查看邮件不会自动领取，记得在到期前领取附件。";
+            Category = MailCategory.All; SelectedId = "midautumn"; Status = UiText.Get(UiTextIds.GAME_MAIL_0044);
             _expiredCount = _messages.Count(IsExpired); Changed?.Invoke();
         }
         public void SetSnapshot(IEnumerable<MailMessage> messages)
         {
             var next = Copy(messages); Invalidate(); RequiresRefresh = false; _messages = next; IsDemo = false; ServiceAvailable = true;
             EnsureSelection(); Status = ""; _expiredCount = _messages.Count(IsExpired); Changed?.Invoke();
+        }
+
+        /// <summary>运行期切换语种后按原始服务端多语言令牌即时重算已加载邮件的标题、正文与发件人。</summary>
+        public void RefreshLocalizedMessages()
+        {
+            if (_messages.Count == 0) return;
+            for (int i = 0; i < _messages.Count; i++)
+            {
+                _messages[i]?.RefreshLocalized();
+            }
+            Changed?.Invoke();
         }
         private static List<MailMessage> Copy(IEnumerable<MailMessage> source)
         {
@@ -88,7 +100,7 @@ namespace MmorpgClient.Game.Mail
         public int ClaimSelected()
         {
             var m = Selected;
-            if (!HasValidAttachments(m)) { Status = IsExpired(m) ? "邮件已过期，附件无法领取。" : "没有可领取的附件。"; Changed?.Invoke(); return 0; }
+            if (!HasValidAttachments(m)) { Status = IsExpired(m) ? UiText.Get(UiTextIds.GAME_MAIL_0045) : UiText.Get(UiTextIds.GAME_MAIL_0046); Changed?.Invoke(); return 0; }
             return Request(MailOperation.Claim, new[] { m.Id });
         }
         public int ClaimAll() => Request(MailOperation.ClaimAll, _messages.Where(HasValidAttachments).Select(m => m.Id));
@@ -96,7 +108,7 @@ namespace MmorpgClient.Game.Mail
         {
             var m = Selected;
             if (m == null) return 0;
-            if (Protected(m)) { Status = m.RequiresManual?"附件需要协助处理，邮件已保留。":m.DeliveryPending?"附件正在送达，邮件已保留。":"这封邮件还有可领取的附件，请先领取再删除。"; Changed?.Invoke(); return 0; }
+            if (Protected(m)) { Status = m.RequiresManual?UiText.Get(UiTextIds.GAME_MAIL_0016):m.DeliveryPending?UiText.Get(UiTextIds.GAME_MAIL_0047):UiText.Get(UiTextIds.GAME_MAIL_0048); Changed?.Invoke(); return 0; }
             return Request(MailOperation.Delete, new[] { m.Id });
         }
         public int ClearRead() => Request(MailOperation.ClearRead, _messages.Where(m => m.IsRead && !Protected(m)).Select(m => m.Id));
@@ -109,7 +121,7 @@ namespace MmorpgClient.Game.Mail
             if (ids.Length == 0 && operation != MailOperation.Refresh) return 0;
             if (IsDemo) { ApplyDemo(operation, ids); return 1; }
             if (ActionRequested == null) { SetUnavailable(); return 0; }
-            _pending = NextGeneration(); _pendingOperation = operation; _started = _timeoutClock(); Status = "正在同步邮件，请稍候…";
+            _pending = NextGeneration(); _pendingOperation = operation; _started = _timeoutClock(); Status = UiText.Get(UiTextIds.GAME_MAIL_0049);
             var request = new MailRequest(_pending, operation, ids); Changed?.Invoke();
             ActionRequested(request); return request.Generation;
         }
@@ -125,17 +137,17 @@ namespace MmorpgClient.Game.Mail
                 case MailOperation.ClaimAll:
                     affected.RemoveAll(m => !HasValidAttachments(m));
                     foreach (var m in affected) m.Claimed = true;
-                    Status = $"已领取 {affected.Count} 封邮件，共 {affected.Sum(m => m.Rewards.Count)} 项附件。";
+                    Status = UiText.Format(UiTextIds.GAME_MAIL_0050,affected.Count,affected.Sum(m => m.Rewards.Count));
                     break;
                 case MailOperation.Delete:
                 case MailOperation.ClearRead:
                     affected.RemoveAll(Protected);
                     foreach (var m in affected) _messages.Remove(m);
                     Status = operation == MailOperation.ClearRead
-                        ? $"已清理 {affected.Count} 封已读邮件，待领附件已保留。" : "邮件已删除。";
+                        ? UiText.Format(UiTextIds.GAME_MAIL_0051,affected.Count) : UiText.Get(UiTextIds.GAME_MAIL_0052);
                     EnsureSelection();
                     break;
-                case MailOperation.Refresh: Status = "当前为独立离线样例。"; break;
+                case MailOperation.Refresh: Status = UiText.Get(UiTextIds.GAME_MAIL_0053); break;
             }
             Changed?.Invoke();
         }
@@ -148,11 +160,11 @@ namespace MmorpgClient.Game.Mail
         public bool Fail(int generation, string message)
         {
             if (generation == 0 || generation != _pending) return false;
-            Invalidate(); Status = message ?? "请求失败，请重试。"; Changed?.Invoke(); return true;
+            Invalidate(); Status = message ?? UiText.Get(UiTextIds.GAME_MAIL_0054); Changed?.Invoke(); return true;
         }
         public void Tick()
         {
-            if (IsBusy && _timeoutClock() - _started >= 10) { RequiresRefresh = RequiresRefresh || (_pendingOperation != MailOperation.Read && _pendingOperation != MailOperation.Refresh); Fail(_pending, RequiresRefresh ? "操作结果尚未确认，请刷新邮件后再试。" : "邮件请求超时，请稍后刷新。"); return; }
+            if (IsBusy && _timeoutClock() - _started >= 10) { RequiresRefresh = RequiresRefresh || (_pendingOperation != MailOperation.Read && _pendingOperation != MailOperation.Refresh); Fail(_pending, RequiresRefresh ? UiText.Get(UiTextIds.GAME_MAIL_0055) : UiText.Get(UiTextIds.GAME_MAIL_0056)); return; }
             int count = _messages.Count(IsExpired);
             if (count != _expiredCount) { _expiredCount = count; Changed?.Invoke(); }
         }

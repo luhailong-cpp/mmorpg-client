@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Globalization;
 using MmorpgClient.Game.PlayerFeatures;
+using MmorpgClient.Localization;
 
 namespace MmorpgClient.UI.Ugui.Gameplay
 {
@@ -14,10 +15,10 @@ namespace MmorpgClient.UI.Ugui.Gameplay
         public const uint NearlyFullPercent = 90;
 
         /// <summary>平时的说明。</summary>
-        public const string Explanation = "人物背包放不下的战斗掉落会暂存在这里，取回后放入人物背包。";
+        public static string Explanation => UiText.Get(UiTextIds.UI_GAMEPLAY_1099);
 
         /// <summary>快满了(≥ 90%,未满)。</summary>
-        public const string NearlyFullExplanation = "临时格快满了，请及时把物品取回人物背包。";
+        public static string NearlyFullExplanation => UiText.Get(UiTextIds.UI_GAMEPLAY_1100);
 
         /// <summary>
         /// 已满。与服务端 2026-11-12 起的结算规则一致(docs/design/battle-overflow-mail.md):战斗掉落先进人物背包,
@@ -28,7 +29,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             + "邮件暂时无法发出时，那一局的结算会延后，取回物品腾出空间后自动补发。";
 
         /// <summary>临时格由不满变满时的飘字(每次只提示一次)。</summary>
-        public const string FullToast = "临时格已满，请在背包「工具 → 临时格」中取回物品";
+        public static string FullToast => UiText.Get(UiTextIds.UI_GAMEPLAY_1101);
 
         /// <summary>已用格数;没有快照时为 0。</summary>
         public static int Used(BagInfo temporary) => temporary?.Layout?.Slots.Count ?? 0;
@@ -50,13 +51,13 @@ namespace MmorpgClient.UI.Ugui.Gameplay
 
         /// <summary>「临时格 12/20」;还没拉到快照时「临时格 —」。</summary>
         public static string OccupancyText(BagInfo temporary)
-            => temporary?.Layout == null ? "临时格 —" : "临时格 " + Count(temporary);
+            => temporary?.Layout == null ? UiText.Get(UiTextIds.UI_GAMEPLAY_1102) : UiText.Get(UiTextIds.UI_GAMEPLAY_1103) + Count(temporary);
 
         /// <summary>背包页状态行上的一句提醒;不到 90% 或还没拉到快照时为 null(不显示)。</summary>
         public static string BagPageNotice(BagInfo temporary)
         {
-            if (IsFull(temporary)) return $"临时格已满（{Count(temporary)}），请在「工具」中取回";
-            if (IsNearlyFull(temporary)) return $"临时格快满了（{Count(temporary)}），请及时取回";
+            if (IsFull(temporary)) return UiText.Format(UiTextIds.UI_GAMEPLAY_1104,Count(temporary));
+            if (IsNearlyFull(temporary)) return UiText.Format(UiTextIds.UI_GAMEPLAY_1105,Count(temporary));
             return null;
         }
 

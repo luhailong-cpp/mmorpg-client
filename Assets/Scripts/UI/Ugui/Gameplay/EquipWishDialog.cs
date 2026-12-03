@@ -6,6 +6,7 @@ using UnityEngine.EventSystems;
 using UnityEngine.UI;
 using MmorpgClient.World.Tianyong;
 using static MmorpgClient.UI.Ugui.Gameplay.GameplayUiArt;
+using MmorpgClient.Localization;
 
 namespace MmorpgClient.UI.Ugui.Gameplay
 {
@@ -39,27 +40,27 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             _input.CancelRequested = Cancel;
             _frame = QdaoUguiFactory.CreateCenteredRect("WishPanel", _root, Width, Height);
             EquipUiSkin.Art(_frame, "wish_panel", 0, 0, Width, Height, QdaoUguiTheme.PanelPaper, true);
-            _title = Text(_frame, "选择期望属性", 260, 54, 960, 74, 44, Cream,
+            _title = Text(_frame, UiText.Get(UiTextIds.UI_GAMEPLAY_0852), 260, 54, 960, 74, 44, Cream,
                 alignment: TextAlignmentOptions.Center);
             _close = EquipUiSkin.Button(_frame, "CloseWishDialog", "", Width - 113, 24, 80, 80,
                 Cancel, artKey: "close");
-            _subtitle = Text(_frame, "可选择多项属性", 84, 140, 1312, 28, 24, EquipUiSkin.Muted,
+            _subtitle = Text(_frame, UiText.Get(UiTextIds.UI_GAMEPLAY_0853), 84, 140, 1312, 28, 24, EquipUiSkin.Muted,
                 alignment: TextAlignmentOptions.Center);
             _subtitle.name = "WishSelectionSubtitle";
             _list = QdaoUguiFactory.CreateRect("WishOptions", _frame, 84, 178, 1312, 490);
             _summary = Text(_frame, "", 84, 684, 910, 38, 28, EquipUiSkin.Jade);
-            _previous = EquipUiSkin.Button(_frame, "WishPreviousPage", "上一页", 994, 681, 120, 44,
+            _previous = EquipUiSkin.Button(_frame, "WishPreviousPage", UiText.Get(UiTextIds.UI_CORELOOP_0296), 994, 681, 120, 44,
                 () => ChangePage(-1), fontSize: 24);
             _pageLabel = Text(_frame, "", 1122, 681, 126, 44, 24, Muted, alignment: TextAlignmentOptions.Center);
-            _next = EquipUiSkin.Button(_frame, "WishNextPage", "下一页", 1260, 681, 136, 44,
+            _next = EquipUiSkin.Button(_frame, "WishNextPage", UiText.Get(UiTextIds.UI_CORELOOP_0297), 1260, 681, 136, 44,
                 () => ChangePage(1), fontSize: 24);
-            _hint = Text(_frame, "勾选后确认，可随时重新调整。", 84, 729, 1312, 35, 26, Muted,
+            _hint = Text(_frame, UiText.Get(UiTextIds.UI_GAMEPLAY_0854), 84, 729, 1312, 35, 26, Muted,
                 alignment: TextAlignmentOptions.Center);
             _hint.name = "WishSelectionHint";
-            _clear = EquipUiSkin.Button(_frame, "ClearWishSelection", "全部清除", 84, 789, 280, 68,
+            _clear = EquipUiSkin.Button(_frame, "ClearWishSelection", UiText.Get(UiTextIds.UI_GAMEPLAY_0855), 84, 789, 280, 68,
                 () => { _selection.Clear(); RenderOptions(); FocusFirst(); });
-            _cancel = EquipUiSkin.Button(_frame, "CancelWishSelection", "取消", 798, 789, 280, 68, Cancel);
-            _confirm = EquipUiSkin.Button(_frame, "ConfirmWishSelection", "确认选择", 1116, 789, 280, 68,
+            _cancel = EquipUiSkin.Button(_frame, "CancelWishSelection", UiText.Get(UiTextIds.COMMON_CANCEL), 798, 789, 280, 68, Cancel);
+            _confirm = EquipUiSkin.Button(_frame, "ConfirmWishSelection", UiText.Get(UiTextIds.UI_GAMEPLAY_0856), 1116, 789, 280, 68,
                 Confirm, true);
         }
 
@@ -71,9 +72,9 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             _selection.Reset(options, selected); _page = 0;
             _confirmed = confirmed; _cancelled = cancelled;
             _unavailableMessage = unavailableMessage;
-            _subtitle.text = _selection.CanConfirm ? "可选择多项属性" : "暂无可选属性";
-            _hint.text = string.IsNullOrEmpty(unavailableMessage) ? "勾选后确认，可随时重新调整。" : "返回装备可继续查看属性、穿戴或卸下。";
-            _title.text = string.IsNullOrWhiteSpace(title) ? "选择期望属性" : title;
+            _subtitle.text = _selection.CanConfirm ? UiText.Get(UiTextIds.UI_GAMEPLAY_0853) : UiText.Get(UiTextIds.UI_GAMEPLAY_0857);
+            _hint.text = string.IsNullOrEmpty(unavailableMessage) ? UiText.Get(UiTextIds.UI_GAMEPLAY_0854) : UiText.Get(UiTextIds.UI_GAMEPLAY_0858);
+            _title.text = string.IsNullOrWhiteSpace(title) ? UiText.Get(UiTextIds.UI_GAMEPLAY_0852) : title;
             _root.SetAsLastSibling(); _root.gameObject.SetActive(true);
             RenderOptions(); FocusFirst();
         }
@@ -145,7 +146,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             }
             if (options.Count == 0)
             {
-                var unavailable = Text(_list, _unavailableMessage ?? "尚未提供可选属性\n请等待该装备的属性范围同步后再选择", 70, 125, 1172, 170, 34,
+                var unavailable = Text(_list, _unavailableMessage ?? UiText.Get(UiTextIds.UI_GAMEPLAY_0859), 70, 125, 1172, 170, 34,
                     Muted, true, TextAlignmentOptions.Center);
                 unavailable.name = "WishOptionsUnavailable";
                 unavailable.alignment = TextAlignmentOptions.Center;
@@ -160,7 +161,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
 
         private void UpdateSummary()
         {
-            _summary.text = _selection.CanConfirm ? $"已选 {_selection.Count} 项  /  可选 {_selection.Options.Count} 项" : "可选属性尚未提供";
+            _summary.text = _selection.CanConfirm ? UiText.Format(UiTextIds.UI_GAMEPLAY_0860,_selection.Count,_selection.Options.Count) : UiText.Get(UiTextIds.UI_GAMEPLAY_0861);
             _confirm.interactable = _selection.CanConfirm && _confirmed != null;
             _clear.interactable = _selection.CanConfirm;
         }

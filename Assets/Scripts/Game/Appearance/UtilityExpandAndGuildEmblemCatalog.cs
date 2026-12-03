@@ -1,3 +1,4 @@
+using MmorpgClient.Localization;
 namespace MmorpgClient.Game.Appearance
 {
     /// <summary>
@@ -28,12 +29,12 @@ namespace MmorpgClient.Game.Appearance
 
         public static readonly GuildEmblemEntry[] GuildEmblems =
         {
-            new GuildEmblemEntry(1u, "玄铁战盾", 180ul, "UI/Ugui/GuildEmblemsV1/guild_emblem_01"),
-            new GuildEmblemEntry(2u, "青莲雅印", 180ul, "UI/Ugui/GuildEmblemsV1/guild_emblem_02"),
-            new GuildEmblemEntry(3u, "星宿罗盘", 180ul, "UI/Ugui/GuildEmblemsV1/guild_emblem_03"),
-            new GuildEmblemEntry(4u, "朱雀焚羽", 300ul, "UI/Ugui/GuildEmblemsV1/guild_emblem_04"),
-            new GuildEmblemEntry(5u, "金龙盘柱", 300ul, "UI/Ugui/GuildEmblemsV1/guild_emblem_05"),
-            new GuildEmblemEntry(6u, "太极阴阳", 300ul, "UI/Ugui/GuildEmblemsV1/guild_emblem_06"),
+            new GuildEmblemEntry(1u, UiText.Get(UiTextIds.GAME_APPEARANCE_0169), 180ul, "UI/Ugui/GuildEmblemsV1/guild_emblem_01"),
+            new GuildEmblemEntry(2u, UiText.Get(UiTextIds.GAME_APPEARANCE_0170), 180ul, "UI/Ugui/GuildEmblemsV1/guild_emblem_02"),
+            new GuildEmblemEntry(3u, UiText.Get(UiTextIds.GAME_APPEARANCE_0171), 180ul, "UI/Ugui/GuildEmblemsV1/guild_emblem_03"),
+            new GuildEmblemEntry(4u, UiText.Get(UiTextIds.GAME_APPEARANCE_0172), 300ul, "UI/Ugui/GuildEmblemsV1/guild_emblem_04"),
+            new GuildEmblemEntry(5u, UiText.Get(UiTextIds.GAME_APPEARANCE_0173), 300ul, "UI/Ugui/GuildEmblemsV1/guild_emblem_05"),
+            new GuildEmblemEntry(6u, UiText.Get(UiTextIds.GAME_APPEARANCE_0174), 300ul, "UI/Ugui/GuildEmblemsV1/guild_emblem_06"),
         };
 
         public static bool IsEmblemUnlocked(ulong unlockedBits, uint emblemId)

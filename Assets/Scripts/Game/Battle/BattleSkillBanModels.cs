@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using MmorpgClient.Table;
 using UnityEngine;
+using MmorpgClient.Localization;
 
 namespace MmorpgClient.Game.Battle
 {
@@ -16,7 +17,7 @@ namespace MmorpgClient.Game.Battle
         public const int CategoryCount = 4;
 
         /// <summary>对应 SkillTable.ban_pool_category = 1..4 的 4 个固定页签文案。</summary>
-        public static readonly string[] CategoryTabLabels = { "控场", "输出", "辅助", "灵宠" };
+        public static readonly string[] CategoryTabLabels = { UiText.Get(UiTextIds.GAME_BATTLE_0165), UiText.Get(UiTextIds.GAME_BATTLE_0166), UiText.Get(UiTextIds.GAME_BATTLE_0167), UiText.Get(UiTextIds.GAME_BATTLE_0168) };
 
         private const string PrefKeyPrefix = "qdao_prep_skill_bans_v1_";
         private const string ProtectPrefKeyPrefix = "qdao_prep_skill_protect_v2_";
@@ -144,7 +145,7 @@ namespace MmorpgClient.Game.Battle
             if (skillId == 0u) return string.Empty;
             var row = SkillTableManager.Instance?.FindById(skillId);
             if (row != null && !string.IsNullOrWhiteSpace(row.Name)) return row.Name;
-            return $"技能{skillId}";
+            return UiText.Format(UiTextIds.GAME_BATTLE_0169,skillId);
         }
 
         /// <summary>切换一条禁招提名（已选则取消，未选且未满槽则追加）；满槽再点返回 false。</summary>
@@ -226,7 +227,7 @@ namespace MmorpgClient.Game.Battle
             Func<uint, string> lookup = nameLookup ?? ResolveSkillName;
             string aText = FormatSkillList(teamABans, lookup);
             string bText = FormatSkillList(teamBBans, lookup);
-            return $"A队禁：{aText}  |  B队禁：{bText}";
+            return UiText.Format(UiTextIds.GAME_BATTLE_0170,aText,bText);
         }
 
         /// <summary>战前禁选 V2：格式化含双方禁招、双方护招、破禁化解与双边同禁的完整摘要。</summary>
@@ -236,13 +237,13 @@ namespace MmorpgClient.Game.Battle
             Func<uint, string> lookup = nameLookup ?? ResolveSkillName;
             string aText = FormatSkillList(state.TeamABannedSkillIds, lookup);
             string bText = FormatSkillList(state.TeamBBannedSkillIds, lookup);
-            string aProt = state.TeamAProtectedSkillId != 0u ? $" / 护：{lookup(state.TeamAProtectedSkillId)}" : string.Empty;
-            string bProt = state.TeamBProtectedSkillId != 0u ? $" / 护：{lookup(state.TeamBProtectedSkillId)}" : string.Empty;
+            string aProt = state.TeamAProtectedSkillId != 0u ? UiText.Format(UiTextIds.GAME_BATTLE_0171,lookup(state.TeamAProtectedSkillId)) : string.Empty;
+            string bProt = state.TeamBProtectedSkillId != 0u ? UiText.Format(UiTextIds.GAME_BATTLE_0171,lookup(state.TeamBProtectedSkillId)) : string.Empty;
             var sb = new System.Text.StringBuilder();
-            sb.Append($"A队禁：{aText}{aProt}  |  B队禁：{bText}{bProt}");
+            sb.Append(UiText.Format(UiTextIds.GAME_BATTLE_0172,aText,aProt,bText,bProt));
             if (state.CounteredBanSkillIds.Count > 0)
             {
-                sb.Append($"  ·  破禁化解：{FormatSkillList(state.CounteredBanSkillIds, lookup)}");
+                sb.Append(UiText.Format(UiTextIds.GAME_BATTLE_0173,FormatSkillList(state.CounteredBanSkillIds, lookup)));
             }
             var doubles = new List<uint>();
             for (int i = 0; i < state.TeamABannedSkillIds.Count; i++)
@@ -252,20 +253,20 @@ namespace MmorpgClient.Game.Battle
             }
             if (doubles.Count > 0)
             {
-                sb.Append($"  ·  双边同禁：{FormatSkillList(doubles, lookup)}");
+                sb.Append(UiText.Format(UiTextIds.GAME_BATTLE_0174,FormatSkillList(doubles, lookup)));
             }
             return sb.ToString();
         }
 
         private static string FormatSkillList(IReadOnlyList<uint> ids, Func<uint, string> lookup)
         {
-            if (ids == null || ids.Count == 0) return "无";
+            if (ids == null || ids.Count == 0) return UiText.Get(UiTextIds.GAME_BATTLE_0175);
             var names = new List<string>(ids.Count);
             for (int i = 0; i < ids.Count; i++)
             {
                 if (ids[i] != 0u) names.Add(lookup(ids[i]));
             }
-            return names.Count > 0 ? string.Join("、", names) : "无";
+            return names.Count > 0 ? string.Join("、", names) : UiText.Get(UiTextIds.GAME_BATTLE_0175);
         }
 
         /// <summary>

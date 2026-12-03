@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
+using MmorpgClient.Localization;
 
 namespace MmorpgClient.Game.Team
 {
@@ -64,7 +65,7 @@ namespace MmorpgClient.Game.Team
             }
 
             Snapshot = new TeamSnapshot();
-            Status = "组队服务尚未连接";
+            Status = UiText.Get(UiTextIds.GAME_TEAM_0166);
         }
 
         public void Reset(ulong localPlayerId = 0)
@@ -80,7 +81,7 @@ namespace MmorpgClient.Game.Team
             _invites.Clear();
             HighlightPlayerId = 0;
             ServiceAvailable = false;
-            Status = "组队服务尚未连接";
+            Status = UiText.Get(UiTextIds.GAME_TEAM_0166);
             Changed?.Invoke();
         }
 
@@ -88,7 +89,7 @@ namespace MmorpgClient.Game.Team
         {
             InvalidatePending();
             ServiceAvailable = false;
-            Status = status ?? "组队服务暂不可用";
+            Status = status ?? UiText.Get(UiTextIds.GAME_TEAM_0167);
             Changed?.Invoke();
         }
 
@@ -96,7 +97,7 @@ namespace MmorpgClient.Game.Team
         public void SetConnected()
         {
             ServiceAvailable = true;
-            Status = "正在同步队伍…";
+            Status = UiText.Get(UiTextIds.GAME_TEAM_0115);
             Changed?.Invoke();
         }
 
@@ -155,7 +156,7 @@ namespace MmorpgClient.Game.Team
             if (!ServiceAvailable || IsBusy) return 0;
             IsLoading = true;
             PendingAction = TeamAction.Refresh;
-            Status = "正在刷新组队信息…";
+            Status = UiText.Get(UiTextIds.GAME_TEAM_0168);
             return BeginRequest();
         }
 
@@ -169,7 +170,7 @@ namespace MmorpgClient.Game.Team
             PendingPlayerId = playerId;
             PendingAction = TeamAction.Decide;
             PendingTarget = playerId;
-            Status = approve ? "正在同意申请…" : "正在拒绝申请…";
+            Status = approve ? UiText.Get(UiTextIds.GAME_TEAM_0119) : UiText.Get(UiTextIds.GAME_TEAM_0120);
             return BeginRequest();
         }
 
@@ -206,7 +207,7 @@ namespace MmorpgClient.Game.Team
         {
             if (!MatchesPending(generation)) return false;
             InvalidatePending();
-            Status = status ?? "请求失败，请重试";
+            Status = status ?? UiText.Get(UiTextIds.GAME_TEAM_0169);
             Changed?.Invoke();
             return true;
         }
@@ -215,7 +216,7 @@ namespace MmorpgClient.Game.Team
         {
             // Mirrored busy state carries no token and must never time out here.
             if (!IsBusy || _pendingGeneration == 0 || now - _startedAt < RequestTimeoutSeconds) return false;
-            return Fail(_pendingGeneration, "请求超时，请重试");
+            return Fail(_pendingGeneration, UiText.Get(UiTextIds.GAME_TEAM_0170));
         }
 
         private int BeginRequest()

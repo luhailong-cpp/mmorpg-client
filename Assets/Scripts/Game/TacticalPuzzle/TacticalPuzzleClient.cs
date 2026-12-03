@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using MmorpgClient.Game.Battle;
 using MmorpgClient.Net.Generated;
+using MmorpgClient.Localization;
 
 namespace MmorpgClient.Game.TacticalPuzzle
 {
@@ -54,10 +55,10 @@ namespace MmorpgClient.Game.TacticalPuzzle
         public const float MinActionIntervalSeconds = 0.6f;
         public const int MaxCachedReplays = 4;
 
-        public const string UnsupportedMessage = "当前服务器暂未开放万象残局坊。";
-        public const string NotConnectedMessage = "尚未进入游戏，暂时无法操作残局坊。";
+        public static string UnsupportedMessage => UiText.Get(UiTextIds.GAME_TACTICALPUZZLE_0001);
+        public static string NotConnectedMessage => UiText.Get(UiTextIds.GAME_TACTICALPUZZLE_0002);
         public const string TooFastMessage = "操作太快了，请稍候再试。";
-        public const string TransportErrorMessage = "网络波动，请稍后重试。";
+        public static string TransportErrorMessage => UiText.Get(UiTextIds.GAME_TACTICALPUZZLE_0003);
 
         private readonly IBattleTransport _net;
         private readonly TacticalPuzzleMessageIds _ids;
@@ -324,7 +325,7 @@ namespace MmorpgClient.Game.TacticalPuzzle
                 TagMask = tagMask & TacticalPuzzleModels.ValidTagMask,
                 Spec = spec.Clone(),
             };
-            SetStatus("正在保存残局草稿…", false);
+            SetStatus(UiText.Get(UiTextIds.GAME_TACTICALPUZZLE_0004), false);
             Changed?.Invoke();
 
             _net.Call(_ids.SaveDraft, req, Match.SaveTacticalPuzzleDraftResponse.Parser,
@@ -350,7 +351,7 @@ namespace MmorpgClient.Game.TacticalPuzzle
                         InvalidateReplayForPuzzle(saved.PuzzleId);
                     }
                     _listDirty = true;
-                    string ok = "残局草稿已保存。须本人亲手通关 1 次后自动发布全服。";
+                    string ok = UiText.Get(UiTextIds.GAME_TACTICALPUZZLE_0005);
                     SetStatus(ok, false);
                     Notice?.Invoke(ok);
                     Changed?.Invoke();
@@ -374,7 +375,7 @@ namespace MmorpgClient.Game.TacticalPuzzle
             if (puzzleId == 0ul) return false;
             if (!PrepareWriteAction(onError, out int generation)) return false;
 
-            SetStatus("正在删除残局…", false);
+            SetStatus(UiText.Get(UiTextIds.GAME_TACTICALPUZZLE_0006), false);
             Changed?.Invoke();
 
             _net.Call(_ids.Delete,
@@ -401,7 +402,7 @@ namespace MmorpgClient.Game.TacticalPuzzle
                         if (_puzzles[i].PuzzleId == puzzleId) _puzzles.RemoveAt(i);
                     }
                     _listDirty = true;
-                    string ok = "已删除该残局。";
+                    string ok = UiText.Get(UiTextIds.GAME_TACTICALPUZZLE_0007);
                     SetStatus(ok, false);
                     Notice?.Invoke(ok);
                     Changed?.Invoke();
@@ -429,7 +430,7 @@ namespace MmorpgClient.Game.TacticalPuzzle
             if (puzzleId == 0ul) return false;
             if (!PrepareWriteAction(onError, out int generation)) return false;
 
-            string pendingText = isAuthorVerify ? "正在进入残局作者自证战…" : "正在进入残局破局战…";
+            string pendingText = isAuthorVerify ? UiText.Get(UiTextIds.GAME_TACTICALPUZZLE_0008) : UiText.Get(UiTextIds.GAME_TACTICALPUZZLE_0009);
             SetStatus(pendingText, false);
             Changed?.Invoke();
 
@@ -498,7 +499,7 @@ namespace MmorpgClient.Game.TacticalPuzzle
                     uint newLikes = resp?.LikeCount ?? 0u;
                     bool selfLiked = resp?.SelfLiked ?? true;
                     ApplyLikeToCaches(puzzleId, newLikes, selfLiked);
-                    string ok = "已为这道奇局点赞！";
+                    string ok = UiText.Get(UiTextIds.GAME_TACTICALPUZZLE_0010);
                     SetStatus(ok, false);
                     Notice?.Invoke(ok);
                     Changed?.Invoke();
@@ -538,7 +539,7 @@ namespace MmorpgClient.Game.TacticalPuzzle
             }
             if (ReplayPending)
             {
-                string busy = "正在加载标准解法录像，请稍候。";
+                string busy = UiText.Get(UiTextIds.GAME_TACTICALPUZZLE_0011);
                 Notice?.Invoke(busy);
                 onError?.Invoke(busy);
                 return false;
@@ -572,7 +573,7 @@ namespace MmorpgClient.Game.TacticalPuzzle
                     var decoded = BattleReplayDecoder.Decode(resp?.Replay);
                     if (!decoded.Success || decoded.Replay == null)
                     {
-                        string msg = string.IsNullOrEmpty(decoded.Message) ? "标准解法录像解析失败。" : decoded.Message;
+                        string msg = string.IsNullOrEmpty(decoded.Message) ? UiText.Get(UiTextIds.GAME_TACTICALPUZZLE_0012) : decoded.Message;
                         SetStatus(msg, true);
                         Notice?.Invoke(msg);
                         onError?.Invoke(msg);

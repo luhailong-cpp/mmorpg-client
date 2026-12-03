@@ -5,6 +5,7 @@ using MmorpgClient.Game.Battle;
 using MmorpgClient.Net;
 using MmorpgClient.Net.Generated;
 using Paymentpb;
+using MmorpgClient.Localization;
 
 namespace MmorpgClient.Game.Jubaozhai
 {
@@ -157,31 +158,31 @@ namespace MmorpgClient.Game.Jubaozhai
 
         public static string ChannelName(PayChannel channel) => channel switch
         {
-            PayChannel.WechatPay or PayChannel.WechatMinigame => "微信支付",
-            PayChannel.Alipay => "支付宝",
-            PayChannel.DouyinMinigame => "抖音支付",
+            PayChannel.WechatPay or PayChannel.WechatMinigame => UiText.Get(UiTextIds.GAME_JUBAOZHAI_0178),
+            PayChannel.Alipay => UiText.Get(UiTextIds.GAME_JUBAOZHAI_0179),
+            PayChannel.DouyinMinigame => UiText.Get(UiTextIds.GAME_JUBAOZHAI_0180),
             PayChannel.Apple => "App Store",
             PayChannel.Google => "Google Play",
-            PayChannel.Devpay => "联调支付",
-            _ => "其他方式"
+            PayChannel.Devpay => UiText.Get(UiTextIds.GAME_JUBAOZHAI_0181),
+            _ => UiText.Get(UiTextIds.GAME_JUBAOZHAI_0182)
         };
 
         public static string DescribeTip(uint tip) => tip switch
         {
-            (uint)payment_error.KPaymentChannelUnavailable => "该支付方式当前不可用。",
-            (uint)payment_error.KPaymentOrderNotFound => "订单不存在。",
-            (uint)payment_error.KPaymentOrderNotPayable => "订单当前不能付款，请刷新订单。",
-            (uint)payment_error.KPaymentOrderExpired => "订单已超过支付时限，请重新下单。",
-            (uint)payment_error.KPaymentChannelMismatch => "这笔订单已选择其他支付方式，如需更换请重新下单。",
-            (uint)payment_error.KPaymentCurrencyUnsupported => "该支付方式不支持这笔订单的币种。",
-            (uint)payment_error.KPaymentBusy => "支付服务繁忙，请稍后再试。",
-            (uint)payment_error.KPaymentLoginRequired => "请重新登录后再支付。",
+            (uint)payment_error.KPaymentChannelUnavailable => UiText.Get(UiTextIds.GAME_JUBAOZHAI_0183),
+            (uint)payment_error.KPaymentOrderNotFound => UiText.Get(UiTextIds.GAME_JUBAOZHAI_0184),
+            (uint)payment_error.KPaymentOrderNotPayable => UiText.Get(UiTextIds.GAME_JUBAOZHAI_0185),
+            (uint)payment_error.KPaymentOrderExpired => UiText.Get(UiTextIds.GAME_JUBAOZHAI_0186),
+            (uint)payment_error.KPaymentChannelMismatch => UiText.Get(UiTextIds.GAME_JUBAOZHAI_0187),
+            (uint)payment_error.KPaymentCurrencyUnsupported => UiText.Get(UiTextIds.GAME_JUBAOZHAI_0188),
+            (uint)payment_error.KPaymentBusy => UiText.Get(UiTextIds.GAME_JUBAOZHAI_0189),
+            (uint)payment_error.KPaymentLoginRequired => UiText.Get(UiTextIds.GAME_JUBAOZHAI_0190),
             // 未成年人充值限额(服务端 docs/design/real-name-anti-addiction.md §5.6),文案与 Tip.xlsx 一致。
-            (uint)payment_error.KPaymentRealNameRequired => "请先完成实名认证再充值。",
-            (uint)payment_error.KPaymentMinorNotAllowed => "根据国家规定，未满8周岁的用户不能充值。",
-            (uint)payment_error.KPaymentMinorSingleLimit => "超过未成年人单次充值上限：未满16周岁50元，未满18周岁100元。",
-            (uint)payment_error.KPaymentMinorDailyLimit => "今日充值已达未成年人单日上限，待付款的订单过期后才释放额度。",
-            (uint)payment_error.KPaymentMinorMonthlyLimit => "本月充值已达未成年人上限：未满16周岁200元，未满18周岁400元；待付款的订单过期后才释放额度。",
+            (uint)payment_error.KPaymentRealNameRequired => UiText.Get(UiTextIds.GAME_JUBAOZHAI_0191),
+            (uint)payment_error.KPaymentMinorNotAllowed => UiText.Get(UiTextIds.GAME_JUBAOZHAI_0192),
+            (uint)payment_error.KPaymentMinorSingleLimit => UiText.Get(UiTextIds.GAME_JUBAOZHAI_0193),
+            (uint)payment_error.KPaymentMinorDailyLimit => UiText.Get(UiTextIds.GAME_JUBAOZHAI_0194),
+            (uint)payment_error.KPaymentMinorMonthlyLimit => UiText.Get(UiTextIds.GAME_JUBAOZHAI_0195),
             _ => JubaozhaiClient.DescribeTip(tip)
         };
 
@@ -189,10 +190,10 @@ namespace MmorpgClient.Game.Jubaozhai
         public void ListChannels()
         {
             if (_disposed || ChannelsLoading) return;
-            if (!_net.IsReady || _net.PlayerId == 0) { SetStatus("请进入角色后操作。"); return; }
+            if (!_net.IsReady || _net.PlayerId == 0) { SetStatus(UiText.Get(UiTextIds.GAME_JUBAOZHAI_0003)); return; }
             int generation = ++_channelsGeneration;
             ChannelsLoading = true;
-            SetStatus("正在读取支付方式…");
+            SetStatus(UiText.Get(UiTextIds.GAME_JUBAOZHAI_0196));
             _net.Call(ClientPlayerPaymentRpc.ListPayChannelsMessageId, new ListPayChannelsRequest { Platform = Platform },
                 ListPayChannelsResponse.Parser, response =>
                 {
@@ -203,14 +204,14 @@ namespace MmorpgClient.Game.Jubaozhai
                     else
                     {
                         Channels = new List<PayChannel>(response.Channels);
-                        Status = Channels.Count == 0 ? "当前平台没有开放的支付方式。" : "";
+                        Status = Channels.Count == 0 ? UiText.Get(UiTextIds.GAME_JUBAOZHAI_0197) : "";
                     }
                     Changed?.Invoke();
                 }, _ =>
                 {
                     if (generation != _channelsGeneration) return;
                     ChannelsLoading = false;
-                    Status = "读取支付方式失败，请稍后重试。";
+                    Status = UiText.Get(UiTextIds.GAME_JUBAOZHAI_0198);
                     Changed?.Invoke();
                 });
         }
@@ -219,10 +220,10 @@ namespace MmorpgClient.Game.Jubaozhai
         public void Pay(string orderId, PayChannel channel)
         {
             if (_disposed) return;
-            if (Busy || _pollOrder.Length != 0) { SetStatus("上一笔支付还在确认，请稍候。"); return; }
-            if (!_bridges.TryGetValue(channel, out var bridge)) { SetStatus("这个版本还没有接入该支付方式。"); return; }
+            if (Busy || _pollOrder.Length != 0) { SetStatus(UiText.Get(UiTextIds.GAME_JUBAOZHAI_0199)); return; }
+            if (!_bridges.TryGetValue(channel, out var bridge)) { SetStatus(UiText.Get(UiTextIds.GAME_JUBAOZHAI_0200)); return; }
             int preparing = ++_generation;
-            Busy = true; SetStatus("正在准备支付…");
+            Busy = true; SetStatus(UiText.Get(UiTextIds.GAME_JUBAOZHAI_0201));
             try
             {
                 bridge.Prepare(loginCode =>
@@ -231,12 +232,12 @@ namespace MmorpgClient.Game.Jubaozhai
                     Busy = false;
                     Call(ClientPlayerPaymentRpc.CreatePayIntentMessageId, new CreatePayIntentRequest
                     { OrderId = orderId, Channel = channel, Platform = Platform, LoginCode = loginCode ?? "", DeviceOs = DeviceOs },
-                        CreatePayIntentResponse.Parser, r => r.ErrorMessage, "正在创建支付…", intent =>
+                        CreatePayIntentResponse.Parser, r => r.ErrorMessage, UiText.Get(UiTextIds.GAME_JUBAOZHAI_0202), intent =>
                         {
                             RecordIntentDeadline(orderId, intent.Intent, intent.ServerNowMs);
                             if (Finished(orderId, intent.Intent)) return;
                             int launching = ++_generation;
-                            Busy = true; Status = "请在支付界面完成付款…";
+                            Busy = true; Status = UiText.Get(UiTextIds.GAME_JUBAOZHAI_0203);
                             try
                             {
                                 bridge.Launch(intent, result =>
@@ -255,14 +256,14 @@ namespace MmorpgClient.Game.Jubaozhai
                             }
                             catch (Exception)
                             {
-                                if (launching == _generation) { Busy = false; SetStatus("拉起支付组件失败，请稍后重试。"); }
+                                if (launching == _generation) { Busy = false; SetStatus(UiText.Get(UiTextIds.GAME_JUBAOZHAI_0204)); }
                             }
                         });
                 });
             }
             catch (Exception)
             {
-                if (preparing == _generation) { Busy = false; SetStatus("准备支付组件失败，请稍后重试。"); }
+                if (preparing == _generation) { Busy = false; SetStatus(UiText.Get(UiTextIds.GAME_JUBAOZHAI_0205)); }
             }
         }
 
@@ -275,7 +276,7 @@ namespace MmorpgClient.Game.Jubaozhai
             if (!_net.IsReady || _net.PlayerId == 0)
             {
                 EnqueueDeferred(orderId, channel, purchase, previousAttempts, 0);
-                SetStatus("连接尚未就绪，重连后将自动核验购买凭证。");
+                SetStatus(UiText.Get(UiTextIds.GAME_JUBAOZHAI_0206));
                 return;
             }
             _submittingReceipt = new PendingReceipt { OrderId = orderId ?? "", Channel = channel, Purchase = purchase, Attempts = previousAttempts };
@@ -283,7 +284,7 @@ namespace MmorpgClient.Game.Jubaozhai
             {
                 Channel = channel, OrderId = orderId ?? "", AppleTransactionId = purchase.AppleTransactionId ?? "",
                 GooglePurchaseToken = purchase.GooglePurchaseToken ?? "", GoogleProductId = purchase.GoogleProductId ?? ""
-            }, SubmitPurchaseResponse.Parser, r => r.ErrorMessage, "正在核验购买凭证…", r =>
+            }, SubmitPurchaseResponse.Parser, r => r.ErrorMessage, UiText.Get(UiTextIds.GAME_JUBAOZHAI_0207), r =>
             {
                 _submittingReceipt = null;
                 RecordIntentDeadline(orderId, r.Intent, r.ServerNowMs);
@@ -324,10 +325,10 @@ namespace MmorpgClient.Game.Jubaozhai
             string orderId = _pollOrder;
             _nextPoll = now + PollIntervalSeconds;
             Call(ClientPlayerPaymentRpc.GetPayIntentMessageId, new GetPayIntentRequest { OrderId = orderId },
-                GetPayIntentResponse.Parser, r => r.ErrorMessage, "正在确认支付结果…", r =>
+                GetPayIntentResponse.Parser, r => r.ErrorMessage, UiText.Get(UiTextIds.GAME_JUBAOZHAI_0208), r =>
                 {
                     RecordIntentDeadline(orderId, r.Intent, r.ServerNowMs);
-                    if (!Finished(orderId, r.Intent) && !StopWatchingIfOverdue()) Status = "等待支付结果…";
+                    if (!Finished(orderId, r.Intent) && !StopWatchingIfOverdue()) Status = UiText.Get(UiTextIds.GAME_JUBAOZHAI_0209);
                 }, tip =>
                 {
                     if (IsTerminalPollTip(tip)) _pollOrder = "";
@@ -341,7 +342,7 @@ namespace MmorpgClient.Game.Jubaozhai
             if (_disposed || Busy || _pollOrder.Length == 0) return;
             _pollOrder = "";
             _launchFailure = "";
-            SetStatus("已停止等待；如已付款，稍后在订单里刷新即可，请勿重复支付。");
+            SetStatus(UiText.Get(UiTextIds.GAME_JUBAOZHAI_0210));
         }
 
         // SDK 报失败(多半是玩家放弃)时只查一次;正常返回时查满一个窗口。
@@ -350,14 +351,14 @@ namespace MmorpgClient.Game.Jubaozhai
             _pollOrder = orderId; _launchFailure = launchFailure;
             _nextPoll = _now;
             _pollUntil = launchFailure.Length == 0 ? _now + PollWindowSeconds : _now;
-            SetStatus(launchFailure.Length == 0 ? "等待支付结果…" : launchFailure);
+            SetStatus(launchFailure.Length == 0 ? UiText.Get(UiTextIds.GAME_JUBAOZHAI_0209) : launchFailure);
         }
 
         private bool StopWatchingIfOverdue()
         {
             if (_pollOrder.Length == 0 || _now < _pollUntil) return false;
             _pollOrder = "";
-            Status = _launchFailure.Length != 0 ? _launchFailure : "还没有收到付款结果；如已付款，稍后在订单里刷新即可，请勿重复支付。";
+            Status = _launchFailure.Length != 0 ? _launchFailure : UiText.Get(UiTextIds.GAME_JUBAOZHAI_0211);
             return true;
         }
 
@@ -365,7 +366,7 @@ namespace MmorpgClient.Game.Jubaozhai
         {
             if (intent == null || (intent.State != PayIntentState.Paid && intent.State != PayIntentState.Closed)) return false;
             _pollOrder = "";
-            Status = intent.State == PayIntentState.Paid ? "支付成功，正在发货。" : "这笔支付已关闭；如已扣款会原路退回。";
+            Status = intent.State == PayIntentState.Paid ? UiText.Get(UiTextIds.GAME_JUBAOZHAI_0212) : UiText.Get(UiTextIds.GAME_JUBAOZHAI_0213);
             string settledOrder = !string.IsNullOrEmpty(intent.OrderId) ? intent.OrderId : orderId;
             if (!string.IsNullOrEmpty(settledOrder))
             {
@@ -419,7 +420,7 @@ namespace MmorpgClient.Game.Jubaozhai
             Action<T> ok, Action<uint> failed = null) where T : IMessage<T>
         {
             if (_disposed) return;
-            if (!_net.IsReady || _net.PlayerId == 0) { SetStatus("请进入角色后操作。"); return; }
+            if (!_net.IsReady || _net.PlayerId == 0) { SetStatus(UiText.Get(UiTextIds.GAME_JUBAOZHAI_0003)); return; }
             int generation = ++_generation;
             Busy = true; SetStatus(busyText);
             _net.Call(method, request, parser, response =>
@@ -434,7 +435,7 @@ namespace MmorpgClient.Game.Jubaozhai
             {
                 if (generation != _generation) return;
                 Busy = false;
-                Status = "支付服务暂时没有应答；如已付款，稍后在订单里刷新即可，请勿重复支付。";
+                Status = UiText.Get(UiTextIds.GAME_JUBAOZHAI_0214);
                 failed?.Invoke(0);
                 Changed?.Invoke();
             });
@@ -520,7 +521,7 @@ namespace MmorpgClient.Game.Jubaozhai
             _intentDeadlines.Clear();
             RequeueInflightReceipt();
             CancelBridges();
-            SetStatus("连接已断开；如已付款，重连后在订单里刷新即可，请勿重复支付。");
+            SetStatus(UiText.Get(UiTextIds.GAME_JUBAOZHAI_0215));
         }
 
         public void Dispose()

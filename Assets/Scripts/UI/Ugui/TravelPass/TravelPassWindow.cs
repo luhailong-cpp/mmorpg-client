@@ -9,6 +9,7 @@ using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
 using static MmorpgClient.UI.Ugui.Gameplay.GameplayUiArt;
+using MmorpgClient.Localization;
 
 namespace MmorpgClient.UI.Ugui.TravelPass
 {
@@ -84,7 +85,7 @@ namespace MmorpgClient.UI.Ugui.TravelPass
             _frame = QdaoUguiFactory.CreateCenteredRect("TravelPassFrame", _root, FrameWidth, FrameHeight);
             var shell = QdaoWindowShellV3.MountCenteredOnFrame(
                 _frame, FrameWidth, FrameHeight, QdaoWindowShellKind.ShopTreasure, 1044f,
-                "青云游历手记", Hide,
+                UiText.Get(UiTextIds.UI_TRAVELPASS_0001), Hide,
                 shellObjectName: "TravelPassFrameBg",
                 titleObjectName: "TravelPassTitleText",
                 closeButtonName: CloseButtonName,
@@ -99,7 +100,7 @@ namespace MmorpgClient.UI.Ugui.TravelPass
                 CreateSkinOrFallbackArt(_frame, "TravelPassFrameBg", "window_frame", "main_frame", 0f, 0f, FrameWidth, FrameHeight);
                 bool hasDedicatedTitlePlate = LoadOptionalSkin("title_plate") != null;
                 var plaque = CreateSkinOrFallbackArt(_frame, "TravelPassTitlePlaque", "title_plate", "title_plate", 90f, 20f, 520f, 110f);
-                _titleText = Text(plaque.transform, "青云游历手记",
+                _titleText = Text(plaque.transform, UiText.Get(UiTextIds.UI_TRAVELPASS_0001),
                     hasDedicatedTitlePlate ? 86f : 76f,
                     hasDedicatedTitlePlate ? 28f : 14f,
                     hasDedicatedTitlePlate ? 348f : 368f,
@@ -109,24 +110,24 @@ namespace MmorpgClient.UI.Ugui.TravelPass
                     alignment: TextAlignmentOptions.Center);
                 _titleText.fontStyle = FontStyles.Bold;
                 _titleText.raycastTarget = false;
-                var fallbackClose = Button(_frame, "关闭", 1692f, 42f, 110f, 66f, Hide, fontSize: 25f);
+                var fallbackClose = Button(_frame, UiText.Get(UiTextIds.COMMON_CLOSE), 1692f, 42f, 110f, 66f, Hide, fontSize: 25f);
                 fallbackClose.name = CloseButtonName;
             }
 
             // 双余额独立展示：严禁把绑定灵石混算成可解锁额度；排在居中翠玉匾下方宣纸顶栏
-            _diamondText = Text(_frame, "灵石：0", 56f, 100f, 300f, 40f, 26f, Ink);
+            _diamondText = Text(_frame, UiText.Get(UiTextIds.UI_SPIRITSHOP_0002), 56f, 100f, 300f, 40f, 26f, Ink);
             _diamondText.name = "TravelPassDiamondBalance";
             _diamondText.fontStyle = FontStyles.Bold;
             _diamondText.raycastTarget = false;
 
-            _bindDiamondText = Text(_frame, "绑定灵石：0（仅活动赠送，不抵扣典藏解锁）", 368f, 104f, 780f, 34f, 20f, Muted);
+            _bindDiamondText = Text(_frame, UiText.Get(UiTextIds.UI_TRAVELPASS_0002), 368f, 104f, 780f, 34f, 20f, Muted);
             _bindDiamondText.name = "TravelPassBindDiamondBalance";
             _bindDiamondText.enableAutoSizing = true;
             _bindDiamondText.fontSizeMin = 15f;
             _bindDiamondText.fontSizeMax = 20f;
             _bindDiamondText.raycastTarget = false;
 
-            var refreshBtn = Button(_frame, "刷新", 1676f, 96f, 128f, 48f, () => _client?.RequestState(force: true), fontSize: 24f);
+            var refreshBtn = Button(_frame, UiText.Get(UiTextIds.UI_BATTLE_0456), 1676f, 96f, 128f, 48f, () => _client?.RequestState(force: true), fontSize: 24f);
             refreshBtn.name = RefreshButtonName;
 
             // 承诺条与游历进度条（严格对齐 travel_pass_banner.png 左右分栏线 x=1150）
@@ -138,7 +139,7 @@ namespace MmorpgClient.UI.Ugui.TravelPass
             bannerBg.raycastTarget = false;
             _bannerBg = bannerBg;
 
-            _selectActiveButton = Button(bannerBg.transform, "设为在研", 968f, 12f, 180f, 44f,
+            _selectActiveButton = Button(bannerBg.transform, UiText.Get(UiTextIds.UI_TRAVELPASS_0003), 968f, 12f, 180f, 44f,
                 () =>
                 {
                     var cur = _client?.State;
@@ -149,12 +150,12 @@ namespace MmorpgClient.UI.Ugui.TravelPass
             _selectActiveButton.gameObject.SetActive(false);
 
             var promise = Text(bannerBg.transform,
-                "零日常 · 零签到 · 正常游玩自动累计游历点 · 先玩后买随时补领 · 解锁典藏永不过期 · 绑定仅自用零战力突破",
+                UiText.Get(UiTextIds.UI_TRAVELPASS_0004),
                 ProgressTrackX, 16f, 1120f, 34f, 19f, JadeAccent);
             promise.fontStyle = FontStyles.Bold;
             promise.raycastTarget = false;
 
-            _progressText = Text(bannerBg.transform, "游历点：0 / 300（常规胜 +20 · 高难/竞技胜 +30 · 有效竞技 +15）",
+            _progressText = Text(bannerBg.transform, UiText.Get(UiTextIds.UI_TRAVELPASS_0005),
                 ProgressTrackX, 58f, 1120f, 36f, 23f, Ink);
             _progressText.name = "TravelPassProgressLabel";
             _progressText.raycastTarget = false;
@@ -175,19 +176,19 @@ namespace MmorpgClient.UI.Ugui.TravelPass
             fillImg.gameObject.SetActive(false);
             _progressFill = fillImg.rectTransform;
 
-            _claimAllButton = Button(bannerBg.transform, "一键领取", 1172f, 41f, 232f, 66f,
+            _claimAllButton = Button(bannerBg.transform, UiText.Get(UiTextIds.UI_MAIL_0010), 1172f, 41f, 232f, 66f,
                 HandleClaimAllClicked, primary: false, fontSize: 24f);
             _claimAllButton.name = ClaimAllButtonName;
             _claimAllLabel = _claimAllButton.GetComponentInChildren<TMP_Text>(true);
             if (_claimAllLabel != null) { _claimAllLabel.enableAutoSizing = true; _claimAllLabel.fontSizeMin = 15f; _claimAllLabel.fontSizeMax = 24f; }
 
-            _unlockButton = Button(bannerBg.transform, "解锁典藏 (180灵石)", 1416f, 41f, 248f, 66f,
+            _unlockButton = Button(bannerBg.transform, UiText.Get(UiTextIds.UI_TRAVELPASS_0006), 1416f, 41f, 248f, 66f,
                 OpenUnlockConfirmModal, primary: true, fontSize: 21f);
             _unlockButton.name = UnlockButtonName;
             _unlockLabel = _unlockButton.GetComponentInChildren<TMP_Text>(true);
             if (_unlockLabel != null) { _unlockLabel.enableAutoSizing = true; _unlockLabel.fontSizeMin = 14f; _unlockLabel.fontSizeMax = 21f; }
 
-            _giftButton = Button(bannerBg.transform, "赠礼", 1676f, 41f, 64f, 66f,
+            _giftButton = Button(bannerBg.transform, UiText.Get(UiTextIds.UI_GAMEPLAY_0051), 1676f, 41f, 64f, 66f,
                 HandleGiftTravelPassClicked, primary: false, fontSize: 18f);
             _giftButton.name = "TravelPassGiftFriend";
             var giftSprite = AppearanceUiArt.LoadFriendGiftIcon();
@@ -223,7 +224,7 @@ namespace MmorpgClient.UI.Ugui.TravelPass
             var modalFrame = QdaoUguiFactory.CreateCenteredRect("TravelPassConfirmFrame", _confirmOverlay, 980f, 560f);
             var confirmShell = QdaoWindowShellV3.MountCenteredOnFrame(
                 modalFrame, 980f, 560f, QdaoWindowShellKind.CoreHub, 680f,
-                "解锁典藏游历手记", CloseConfirmModal,
+                UiText.Get(UiTextIds.UI_TRAVELPASS_0007), CloseConfirmModal,
                 shellObjectName: "TravelPassConfirmBg",
                 titleObjectName: "TravelPassConfirmTitle",
                 closeButtonName: "TravelPassConfirmClose",
@@ -236,7 +237,7 @@ namespace MmorpgClient.UI.Ugui.TravelPass
             else
             {
                 Art(modalFrame, "main_frame", 0f, 0f, 980f, 560f);
-                _confirmTitle = Text(modalFrame, "解锁典藏游历手记", 56f, 34f, 868f, 52f, 36f, Ink, alignment: TextAlignmentOptions.Center);
+                _confirmTitle = Text(modalFrame, UiText.Get(UiTextIds.UI_TRAVELPASS_0007), 56f, 34f, 868f, 52f, 36f, Ink, alignment: TextAlignmentOptions.Center);
                 _confirmTitle.raycastTarget = false;
             }
 
@@ -246,17 +247,17 @@ namespace MmorpgClient.UI.Ugui.TravelPass
             _confirmNotice = Text(modalFrame, "", 64f, 326f, 852f, 86f, 23f, DangerInk, wrap: true);
             _confirmNotice.raycastTarget = false;
 
-            var cancelBtn = Button(modalFrame, "先玩着看看", 64f, 442f, 240f, 74f, CloseConfirmModal, fontSize: 26f);
+            var cancelBtn = Button(modalFrame, UiText.Get(UiTextIds.UI_TRAVELPASS_0008), 64f, 442f, 240f, 74f, CloseConfirmModal, fontSize: 26f);
             cancelBtn.name = ConfirmCancelButtonName;
 
-            _confirmRechargeButton = Button(modalFrame, "前往充值", 332f, 442f, 240f, 74f, () =>
+            _confirmRechargeButton = Button(modalFrame, UiText.Get(UiTextIds.UI_SPIRITSHOP_0005), 332f, 442f, 240f, 74f, () =>
             {
                 CloseConfirmModal();
                 HandleRechargeClicked();
             }, fontSize: 26f);
             _confirmRechargeButton.name = ConfirmRechargeButtonName;
 
-            _confirmUnlockButton = Button(modalFrame, "确认解锁典藏", 600f, 442f, 316f, 74f, ExecuteConfirmUnlock, primary: true, fontSize: 27f);
+            _confirmUnlockButton = Button(modalFrame, UiText.Get(UiTextIds.UI_TRAVELPASS_0009), 600f, 442f, 316f, 74f, ExecuteConfirmUnlock, primary: true, fontSize: 27f);
             _confirmUnlockButton.name = ConfirmUnlockButtonName;
         }
 
@@ -299,7 +300,7 @@ namespace MmorpgClient.UI.Ugui.TravelPass
             if (_disposed || _root == null || !_root.gameObject.activeSelf) return;
 
             var snap = _client?.State;
-            _titleText.text = !string.IsNullOrWhiteSpace(snap?.Name) ? snap.Name : "青云游历手记";
+            _titleText.text = !string.IsNullOrWhiteSpace(snap?.Name) ? snap.Name : UiText.Get(UiTextIds.UI_TRAVELPASS_0001);
             if (_bannerBg != null)
             {
                 Sprite bannerSprite = AppearanceUiArt.LoadTravelPassBanner(snap?.PassId ?? 0u, snap?.BannerAssetKey)
@@ -316,19 +317,19 @@ namespace MmorpgClient.UI.Ugui.TravelPass
                 if (showBookshelfSwitch)
                 {
                     if (_selectActiveLabel != null)
-                        _selectActiveLabel.text = isActiveBook ? "★ 当前在研" : "设为在研";
+                        _selectActiveLabel.text = isActiveBook ? UiText.Get(UiTextIds.UI_TRAVELPASS_0010) : UiText.Get(UiTextIds.UI_TRAVELPASS_0003);
                     _selectActiveButton.interactable = !isActiveBook && snap.OpenForProgress && !(_client?.AnyWritePending ?? false);
                 }
             }
-            _diamondText.text = $"灵石：{(snap?.DiamondBalance ?? 0).ToString(CultureInfo.InvariantCulture)}";
-            _bindDiamondText.text = $"绑定灵石：{(snap?.BindDiamondBalance ?? 0).ToString(CultureInfo.InvariantCulture)}（仅活动赠送，不抵扣典藏解锁）";
+            _diamondText.text = UiText.Format(UiTextIds.UI_SPIRITSHOP_0006,(snap?.DiamondBalance ?? 0).ToString(CultureInfo.InvariantCulture));
+            _bindDiamondText.text = UiText.Format(UiTextIds.UI_TRAVELPASS_0011,(snap?.BindDiamondBalance ?? 0).ToString(CultureInfo.InvariantCulture));
 
             uint pts = snap?.ProgressPoints ?? 0u;
             uint maxPts = snap != null && snap.MaxPoints > 0 ? snap.MaxPoints : 300u;
             uint pvePts = snap != null && snap.PveWinPoints > 0 ? snap.PveWinPoints : 20u;
             uint hardPts = snap != null && snap.HardOrPvpWinPoints > 0 ? snap.HardOrPvpWinPoints : 30u;
             uint qualPts = snap != null && snap.PvpQualifiedOtherPoints > 0 ? snap.PvpQualifiedOtherPoints : 15u;
-            _progressText.text = $"游历点：{pts} / {maxPts}（常规胜 +{pvePts} · 高难/竞技胜 +{hardPts} · 有效竞技 +{qualPts}）";
+            _progressText.text = UiText.Format(UiTextIds.UI_TRAVELPASS_0012,pts,maxPts,pvePts,hardPts,qualPts);
 
             float ratio = maxPts > 0 ? Mathf.Clamp01((float)pts / maxPts) : 0f;
             float fillW = ProgressFillMaxWidth * ratio;
@@ -341,7 +342,7 @@ namespace MmorpgClient.UI.Ugui.TravelPass
             bool inBattle = _client?.InBattle ?? false;
 
             if (_claimAllLabel != null)
-                _claimAllLabel.text = claimable > 0 ? $"一键领取 ({claimable})" : "暂无可领奖励";
+                _claimAllLabel.text = claimable > 0 ? UiText.Format(UiTextIds.UI_TRAVELPASS_0013,claimable) : UiText.Get(UiTextIds.UI_TRAVELPASS_0014);
             _claimAllButton.interactable = snap != null && snap.Available && claimable > 0 && !busy && !inBattle;
 
             var distPolicy = ClientDistributionPolicy.Current;
@@ -349,13 +350,13 @@ namespace MmorpgClient.UI.Ugui.TravelPass
             _unlockButton.gameObject.SetActive(showIap || (snap != null && snap.PremiumUnlocked));
             if (snap != null && snap.PremiumUnlocked)
             {
-                if (_unlockLabel != null) _unlockLabel.text = "已解锁典藏 · 永不过期";
+                if (_unlockLabel != null) _unlockLabel.text = UiText.Get(UiTextIds.UI_TRAVELPASS_0015);
                 _unlockButton.interactable = false;
             }
             else if (showIap)
             {
                 ulong price = snap != null && snap.PremiumPrice > 0 ? snap.PremiumPrice : 180UL;
-                if (_unlockLabel != null) _unlockLabel.text = $"解锁典藏 ({price}灵石)";
+                if (_unlockLabel != null) _unlockLabel.text = UiText.Format(UiTextIds.UI_TRAVELPASS_0016,price);
                 _unlockButton.interactable = snap != null && snap.Available && snap.OpenForUnlock && !busy && !inBattle;
             }
             if (_giftButton != null)
@@ -382,7 +383,7 @@ namespace MmorpgClient.UI.Ugui.TravelPass
             bool isErr = _client?.StatusIsError ?? false;
             if (string.IsNullOrEmpty(msg) && _client != null && _client.InBattle)
             {
-                msg = "战斗或观战期间仅可浏览游历手记，结束后即可领取或解锁。";
+                msg = UiText.Get(UiTextIds.UI_TRAVELPASS_0017);
                 isErr = false;
             }
             _statusText.text = msg;
@@ -403,14 +404,14 @@ namespace MmorpgClient.UI.Ugui.TravelPass
             }
             if (snap == null)
             {
-                string tip = _client.StatePending ? TravelPassClient.StatePendingMessage : "正在等待游历手记进度同步…";
+                string tip = _client.StatePending ? TravelPassClient.StatePendingMessage : UiText.Get(UiTextIds.UI_TRAVELPASS_0018);
                 Text(_contentHost, tip, 40f, 120f, viewW - 80f, 90f,
                     30f, Muted, alignment: TextAlignmentOptions.Center).raycastTarget = false;
                 return;
             }
             if (!snap.Available)
             {
-                string reason = string.IsNullOrWhiteSpace(snap.UnavailableReason) ? "当前暂未开启游历手记。" : snap.UnavailableReason;
+                string reason = string.IsNullOrWhiteSpace(snap.UnavailableReason) ? UiText.Get(UiTextIds.UI_TRAVELPASS_0019) : snap.UnavailableReason;
                 Text(_contentHost, reason, 40f, 120f, viewW - 80f, 90f,
                     30f, Muted, alignment: TextAlignmentOptions.Center).raycastTarget = false;
                 return;
@@ -425,9 +426,9 @@ namespace MmorpgClient.UI.Ugui.TravelPass
 
             // 顶部表头（三列坐标严格对齐 tier_row_*.png 竖线 x=328、x=1016）
             var header = QdaoUguiFactory.CreateRect("TravelPassHeaderRow", _contentHost, 0f, headerY, viewW, 38f);
-            Text(header, "档位 / 游历点", 20f, 2f, RowColFreeX - 36f, 34f, 24f, Ink, alignment: TextAlignmentOptions.Center).raycastTarget = false;
-            Text(header, "免费游历轨（零门槛全员可领）", RowColFreeX + 20f, 2f, RowColPremiumX - RowColFreeX - 40f, 34f, 24f, JadeAccent).raycastTarget = false;
-            Text(header, "典藏进阶轨（180灵石 · 先玩后买 · 永不过期 · 零战力突破）", RowColPremiumX + 20f, 2f, viewW - RowColPremiumX - 36f, 34f, 23f, GoldAccent).raycastTarget = false;
+            Text(header, UiText.Get(UiTextIds.UI_TRAVELPASS_0020), 20f, 2f, RowColFreeX - 36f, 34f, 24f, Ink, alignment: TextAlignmentOptions.Center).raycastTarget = false;
+            Text(header, UiText.Get(UiTextIds.UI_TRAVELPASS_0021), RowColFreeX + 20f, 2f, RowColPremiumX - RowColFreeX - 40f, 34f, 24f, JadeAccent).raycastTarget = false;
+            Text(header, UiText.Get(UiTextIds.UI_TRAVELPASS_0022), RowColPremiumX + 20f, 2f, viewW - RowColPremiumX - 36f, 34f, 23f, GoldAccent).raycastTarget = false;
 
             float scrollTop = headerY + 42f;
             float cosmeticBarH = snap.UnlockedCosmeticKeys.Count > 0 ? 74f : 0f;
@@ -478,7 +479,7 @@ namespace MmorpgClient.UI.Ugui.TravelPass
             {
                 var book = snap.Bookshelf[i];
                 bool viewing = book.PassId == snap.PassId;
-                string shortName = !string.IsNullOrWhiteSpace(book.Name) ? book.Name : $"第{book.PassId}期";
+                string shortName = !string.IsNullOrWhiteSpace(book.Name) ? book.Name : UiText.Format(UiTextIds.UI_TRAVELPASS_0023,book.PassId);
                 int dotIdx = shortName.IndexOf('·');
                 if (dotIdx > 0) shortName = shortName.Substring(0, dotIdx).Trim();
                 string prefix = book.IsActive ? "★" : "";
@@ -513,7 +514,7 @@ namespace MmorpgClient.UI.Ugui.TravelPass
             rowBg.raycastTarget = false;
 
             // 左栏（0..328）：档位与所需点数
-            string tierBadge = $"第 {tier.TierIndex} 档\n{tier.RequiredPoints} 游历点";
+            string tierBadge = UiText.Format(UiTextIds.UI_TRAVELPASS_0024,tier.TierIndex,tier.RequiredPoints);
             var badgeTxt = Text(rowBg.transform, tierBadge, 20f, 10f, RowColFreeX - 36f, h - 20f, 24f,
                 tier.Reached ? JadeAccent : Muted, alignment: TextAlignmentOptions.Center, wrap: true);
             badgeTxt.fontStyle = tier.Reached ? FontStyles.Bold : FontStyles.Normal;
@@ -548,7 +549,7 @@ namespace MmorpgClient.UI.Ugui.TravelPass
             Text(freeHost, freeSummary, freeTextX, hasRowArt ? 14f : 8f, freeTextWidth, h - 28f, 22f, Ink, wrap: true).raycastTarget = false;
 
             uint capturedTier = tier.TierIndex;
-            string freeBtnLabel = tier.FreeClaimed ? "已领取" : tier.FreeCanClaim ? "领取" : "未达成";
+            string freeBtnLabel = tier.FreeClaimed ? UiText.Get(UiTextIds.UI_CORELOOP_0292) : tier.FreeCanClaim ? UiText.Get(UiTextIds.UI_TRAVELPASS_0025) : UiText.Get(UiTextIds.UI_CORELOOP_0293);
             var freeBtn = Button(freeHost, freeBtnLabel, freeBtnX, hasRowArt ? 22f : 14f, 144f, 48f,
                 () => _client?.ClaimReward(capturedTier, false),
                 primary: tier.FreeCanClaim, enabled: tier.FreeCanClaim && !busy && !inBattle, fontSize: 22f);
@@ -592,10 +593,10 @@ namespace MmorpgClient.UI.Ugui.TravelPass
                 tier.PremiumCosmeticKey, tier.PremiumCosmeticName);
             Text(premHost, premSummary, premTextX, hasRowArt ? 14f : 8f, premTextWidth, h - 28f, 22f, Ink, wrap: true).raycastTarget = false;
 
-            string premBtnLabel = tier.PremiumClaimed ? "已领取"
-                : tier.PremiumCanClaim ? "领取"
-                : !snap.PremiumUnlocked ? (tier.Reached ? "解锁可领" : "典藏专属")
-                : "未达成";
+            string premBtnLabel = tier.PremiumClaimed ? UiText.Get(UiTextIds.UI_CORELOOP_0292)
+                : tier.PremiumCanClaim ? UiText.Get(UiTextIds.UI_TRAVELPASS_0025)
+                : !snap.PremiumUnlocked ? (tier.Reached ? UiText.Get(UiTextIds.UI_TRAVELPASS_0026) : UiText.Get(UiTextIds.UI_TRAVELPASS_0027))
+                : UiText.Get(UiTextIds.UI_CORELOOP_0293);
             var premBtn = Button(premHost, premBtnLabel, premBtnX, hasRowArt ? 22f : 14f, 144f, 48f,
                 () => _client?.ClaimReward(capturedTier, true),
                 primary: tier.PremiumCanClaim, enabled: tier.PremiumCanClaim && !busy && !inBattle, fontSize: 21f);
@@ -616,7 +617,7 @@ namespace MmorpgClient.UI.Ugui.TravelPass
             bar.color = new Color(0.91f, 0.88f, 0.79f, 0.92f);
             bar.raycastTarget = false;
 
-            Text(bar.transform, "游历纪念外显（零战力 · 免费切换）：", 18f, 14f, 380f, 38f, 22f, JadeAccent).raycastTarget = false;
+            Text(bar.transform, UiText.Get(UiTextIds.UI_TRAVELPASS_0028), 18f, 14f, 380f, 38f, 22f, JadeAccent).raycastTarget = false;
 
             float cursorX = 406f;
             for (int i = 0; i < snap.UnlockedCosmeticKeys.Count; ++i)
@@ -627,7 +628,7 @@ namespace MmorpgClient.UI.Ugui.TravelPass
                 bool equipped = (slot == TravelPassModels.CosmeticSlotFrame && string.Equals(snap.EquippedFrameKey, key, StringComparison.Ordinal))
                     || (slot == TravelPassModels.CosmeticSlotTitle && string.Equals(snap.EquippedTitleKey, key, StringComparison.Ordinal));
                 string displayName = TravelPassModels.ResolveCosmeticName(snap, key);
-                string btnText = equipped ? $"已佩戴：{displayName}（点此卸下）" : $"佩戴：{displayName}";
+                string btnText = equipped ? UiText.Format(UiTextIds.UI_TRAVELPASS_0029,displayName) : UiText.Format(UiTextIds.UI_TRAVELPASS_0030,displayName);
                 Sprite cosSprite = LoadOptionalSkin(key);
                 float iconOffset = cosSprite != null ? 54f : 0f;
                 float btnW = Math.Min(360f, Math.Max(220f, btnText.Length * 22f + 36f));
@@ -682,15 +683,15 @@ namespace MmorpgClient.UI.Ugui.TravelPass
             bool shortBalance = diamond < price;
             uint retro = snap.RetroactivePremiumCount;
 
-            _confirmTitle.text = $"解锁「{snap.Name}」典藏轨";
+            _confirmTitle.text = UiText.Format(UiTextIds.UI_TRAVELPASS_0031,snap.Name);
             _confirmBody.text =
-                $"解锁费用：{price.ToString(CultureInfo.InvariantCulture)} 灵石（约 ¥{price / 10}，仅扣除充值灵石，当前持有 {diamond.ToString(CultureInfo.InvariantCulture)}）\n" +
-                $"先玩后买：当前已达成 {snap.ProgressPoints}/{snap.MaxPoints} 游历点，解锁后可立即补领 {retro} 档典藏奖励。\n" +
-                $"永不过期：解锁后即使活动窗口结束，已解锁手记的进度与领奖永久保留，无过期压力。";
+                UiText.Format(UiTextIds.UI_TRAVELPASS_0032,price.ToString(CultureInfo.InvariantCulture),price / 10,diamond.ToString(CultureInfo.InvariantCulture)) +
+                UiText.Format(UiTextIds.UI_TRAVELPASS_0033,snap.ProgressPoints,snap.MaxPoints,retro) +
+                UiText.Get(UiTextIds.UI_TRAVELPASS_0034);
 
             _confirmNotice.text = shortBalance
-                ? "提示：当前充值灵石余额不足，请先点击「前往充值」补足灵石；\n全部典藏奖励均为绑定仅自用，0 战力上限突破，不破坏交易行与竞技公平。"
-                : "公平承诺：全部典藏奖励均为绑定仅自用（不可挂集市或交易），0 战力上限突破。确认价格无误后点击「确认解锁典藏」。";
+                ? UiText.Get(UiTextIds.UI_TRAVELPASS_0035)
+                : UiText.Get(UiTextIds.UI_TRAVELPASS_0036);
 
             if (_confirmRechargeButton != null)
                 _confirmRechargeButton.gameObject.SetActive(shortBalance);
@@ -712,12 +713,12 @@ namespace MmorpgClient.UI.Ugui.TravelPass
             var snap = _client?.State;
             if (snap == null || !snap.Available || snap.PassId == 0u) return;
             ulong price = snap.PremiumPrice > 0 ? snap.PremiumPrice : 180UL;
-            string name = !string.IsNullOrWhiteSpace(snap.Name) ? snap.Name : $"游历手记第{snap.PassId}期";
+            string name = !string.IsNullOrWhiteSpace(snap.Name) ? snap.Name : UiText.Format(UiTextIds.UI_TRAVELPASS_0037,snap.PassId);
             AppearanceUiRoot.Instance?.OpenCosmeticGiftModal(
                 global::CosmeticGiftTargetKind.CosmeticGiftTargetTravelPass,
                 snap.PassId,
                 string.Empty,
-                $"{name}·典藏券",
+                UiText.Format(UiTextIds.UI_TRAVELPASS_0038,name),
                 price);
         }
 

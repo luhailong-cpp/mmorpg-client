@@ -1,4 +1,5 @@
 using UnityEngine;
+using MmorpgClient.Localization;
 
 namespace MmorpgClient.World.Tianyong
 {
@@ -19,7 +20,7 @@ namespace MmorpgClient.World.Tianyong
     public sealed class MysteryMerchantNpc : MonoBehaviour
     {
         public const string ObjectName = "[MysteryMerchantNpc]";
-        public const string DisplayName = "神秘商人";
+        public static string DisplayName => UiText.Get(UiTextIds.GAME_MYSTERYMERCHANT_0006);
         /// <summary>顶替用的角色形象 id(QdaoCharacterCatalog:23_lantern_courier「灯穗小使」)。</summary>
         public const string AppearanceId = "23_lantern_courier";
         /// <summary>点击热区按这个世界尺寸估算(角色帧高约 9.8 单位,人物本身约占中间一半宽)。</summary>

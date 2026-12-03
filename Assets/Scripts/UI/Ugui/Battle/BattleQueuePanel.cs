@@ -1,6 +1,7 @@
 using MmorpgClient.Game.Battle;
 using TMPro;
 using UnityEngine;
+using MmorpgClient.Localization;
 
 namespace MmorpgClient.UI.Ugui.Battle
 {
@@ -59,7 +60,7 @@ namespace MmorpgClient.UI.Ugui.Battle
             _root = (RectTransform)bg.transform;
 
             QdaoUguiFactory.CreateText("Title", _root, 24f, 16f, 320f, 42f,
-                "回合战斗", 28f, QdaoUguiTheme.Cream);
+                UiText.Get(UiTextIds.UI_BATTLE_0040), 28f, QdaoUguiTheme.Cream);
             _closeButton = BattleUiWidgets.CreateTextButton("Close", _root, 456f, 12f, 48f, 48f,
                 "×", 28f, BattleUiStyle.ButtonPlate, BattleUiStyle.ButtonText);
             _closeButton.Button.onClick.AddListener(Hide);
@@ -85,40 +86,40 @@ namespace MmorpgClient.UI.Ugui.Battle
             RefreshMatchSelection();
 
             _pvpButton = BattleUiWidgets.CreateTextButton("JoinPvp", _root, 30f, 256f, 460f, 74f,
-                "匹配 PVP(1v1)", 24f, BattleUiStyle.ButtonPlate, BattleUiStyle.ButtonText);
+                UiText.Get(UiTextIds.UI_BATTLE_0041), 24f, BattleUiStyle.ButtonPlate, BattleUiStyle.ButtonText);
             _pvpButton.Button.onClick.AddListener(OnJoinPvpClicked);
 
             _matchHint = BattleUiWidgets.CreateWrappedText("MatchHint", _root, 30f, 344f, 460f, 80f,
-                "PVE 按现有人数立即开战；PVP 等待真人，已组队由队长发起。", 18f, QdaoUguiTheme.StatusCream);
+                UiText.Get(UiTextIds.UI_BATTLE_0042), 18f, QdaoUguiTheme.StatusCream);
 
             _queueText = QdaoUguiFactory.CreateText("QueueText", _root, 30f, 436f, 460f, 40f,
                 string.Empty, 20f, BattleUiStyle.WarnText);
 
             _cancelButton = BattleUiWidgets.CreateTextButton("CancelQueue", _root, 30f, 480f, 460f, 64f,
-                "取消排队", 22f, BattleUiStyle.ButtonPlateAccent, BattleUiStyle.ButtonText);
+                UiText.Get(UiTextIds.UI_BATTLE_0043), 22f, BattleUiStyle.ButtonPlateAccent, BattleUiStyle.ButtonText);
             _cancelButton.Button.onClick.AddListener(OnCancelClicked);
 
             _continuousButton = BattleUiWidgets.CreateTextButton("Continuous", _root, 30f, 556f, 224f, 56f,
-                "连续战斗:关", 20f, BattleUiStyle.ButtonPlate, BattleUiStyle.ButtonText);
+                UiText.Get(UiTextIds.UI_BATTLE_0044), 20f, BattleUiStyle.ButtonPlate, BattleUiStyle.ButtonText);
             _continuousButton.Button.onClick.AddListener(OnContinuousClicked);
 
             _spectateChatButton = BattleUiWidgets.CreateTextButton("SpectateChatPref", _root, 266f, 556f, 224f, 56f,
-                "观战交流:开", 20f, BattleUiStyle.ButtonPlate, BattleUiStyle.ButtonText);
+                UiText.Get(UiTextIds.UI_BATTLE_0045), 20f, BattleUiStyle.ButtonPlate, BattleUiStyle.ButtonText);
             _spectateChatButton.Button.onClick.AddListener(OnSpectateChatToggleClicked);
 
             QdaoUguiFactory.CreateText("DuelDivider", _root, 30f, 636f, 460f, 30f,
-                "── 切磋 PK ──", 20f, QdaoUguiTheme.MutedBrown, TextAlignmentOptions.Center);
+                UiText.Get(UiTextIds.UI_BATTLE_0046), 20f, QdaoUguiTheme.MutedBrown, TextAlignmentOptions.Center);
             QdaoUguiFactory.CreateText("DuelHint", _root, 30f, 672f, 460f, 30f,
-                "暂无场景点选目标,请输入对方玩家ID:", 18f, QdaoUguiTheme.StatusCream);
+                UiText.Get(UiTextIds.UI_BATTLE_0047), 18f, QdaoUguiTheme.StatusCream);
 
             var inputPlate = BattleUiWidgets.CreatePanel("DuelInputPlate", _root,
                 30f, 710f, 296f, 56f, BattleUiStyle.PanelBgLight);
             _targetInput = QdaoUguiFactory.CreateInputField("DuelInput", inputPlate.transform,
-                0f, 0f, 296f, 56f, "对方玩家ID", 20);
+                0f, 0f, 296f, 56f, UiText.Get(UiTextIds.UI_BATTLE_0048), 20);
             _targetInput.contentType = TMP_InputField.ContentType.IntegerNumber;
 
             _duelButton = BattleUiWidgets.CreateTextButton("Duel", _root, 342f, 710f, 148f, 56f,
-                "发起切磋", 20f, BattleUiStyle.ButtonPlate, BattleUiStyle.ButtonText);
+                UiText.Get(UiTextIds.UI_BATTLE_0049), 20f, BattleUiStyle.ButtonPlate, BattleUiStyle.ButtonText);
             _duelButton.Button.onClick.AddListener(OnDuelClicked);
 
             _statusText = BattleUiWidgets.CreateWrappedText("Status", _root, 30f, 784f, 460f, 110f,
@@ -200,9 +201,9 @@ namespace MmorpgClient.UI.Ugui.Battle
                 ? _serverQueuedSeconds + (uint)Mathf.Max(0f, Time.realtimeSinceStartup - _serverStatusAt)
                 : (uint)Mathf.Max(0f, Time.realtimeSinceStartup - _queueStartRealtime);
             string estimate = (_serverStatusAt >= 0f && _serverEstimateSeconds > 0)
-                ? $"{_serverEstimateSeconds} 秒"
+                ? UiText.Format(UiTextIds.UI_BATTLE_0050,_serverEstimateSeconds)
                 : "--";
-            _queueText.text = $"排队中… 已等 {waited} 秒 / 预计 {estimate}";
+            _queueText.text = UiText.Format(UiTextIds.UI_BATTLE_0051,waited,estimate);
         }
 
         // ── 交互 ─────────────────────────────────────────────
@@ -236,22 +237,22 @@ namespace MmorpgClient.UI.Ugui.Battle
                     button.SetText((selected ? "√" : "") + $"{size}v{size}");
                     button.SetInteractable(!_queueing && entry?.Pending != true && (entry?.PvpSizeAllowed(size) ?? size >= members));
                 }
-            _pveButton?.SetText($"PVE（{members}人 · 立即开战）");
-            _pvpButton?.SetText($"匹配 PVP（{_pvpTeamSize}v{_pvpTeamSize} · 真人）");
+            _pveButton?.SetText(UiText.Format(UiTextIds.UI_BATTLE_0052,members));
+            _pvpButton?.SetText(UiText.Format(UiTextIds.UI_BATTLE_0053,_pvpTeamSize,_pvpTeamSize));
             bool ready = !_queueing && entry?.CanStartNow == true;
             _pveButton?.SetInteractable(ready);
             _pvpButton?.SetInteractable(ready);
             _cancelButton?.SetInteractable(_queueing && (entry?.CanCancelNow ?? true));
-            if (_matchHint != null) _matchHint.text = entry == null ? "正在同步战斗与队伍模块，请稍候…"
+            if (_matchHint != null) _matchHint.text = entry == null ? UiText.Get(UiTextIds.UI_BATTLE_0054)
                 : !entry.CanStartNow ? entry.StartBlockedReason
-                : members < 5 && entry?.PvpSizeAllowed(5) == false ? "4 人队可以打 4v4；5v5 需要 1～3 人或满 5 人。"
-                : "上方人数为 PVP 每方目标。PVE 按现有人数开战；PVP 等待真人，队伍一起入场。";
+                : members < 5 && entry?.PvpSizeAllowed(5) == false ? UiText.Get(UiTextIds.UI_BATTLE_0055)
+                : UiText.Get(UiTextIds.UI_BATTLE_0056);
         }
 
         private void OnJoinPveClicked()
         {
             var entry = _owner?.MatchEntry;
-            if (entry == null) { SetStatus("正在同步战斗与队伍模块，请稍候…"); return; }
+            if (entry == null) { SetStatus(UiText.Get(UiTextIds.UI_BATTLE_0054)); return; }
             entry.StartPve();
             SetStatus(entry.Status);
         }
@@ -266,7 +267,7 @@ namespace MmorpgClient.UI.Ugui.Battle
                 return;
             }
             var entry = _owner?.MatchEntry;
-            if (entry == null) { SetStatus("正在同步战斗与队伍模块，请稍候…"); return; }
+            if (entry == null) { SetStatus(UiText.Get(UiTextIds.UI_BATTLE_0054)); return; }
             entry.StartPvp(_pvpTeamSize);
             SetStatus(entry.Status);
         }
@@ -274,7 +275,7 @@ namespace MmorpgClient.UI.Ugui.Battle
         private void OnContinuousClicked()
         {
             var client = _owner?.Client;
-            if (client == null) { SetStatus("战斗模块未就绪"); return; }
+            if (client == null) { SetStatus(UiText.Get(UiTextIds.UI_BATTLE_0057)); return; }
             client.ContinuousBattle = !client.ContinuousBattle;
             RefreshContinuousButton();
         }
@@ -282,7 +283,7 @@ namespace MmorpgClient.UI.Ugui.Battle
         private void RefreshContinuousButton()
         {
             bool on = _owner?.Client != null && _owner.Client.ContinuousBattle;
-            _continuousButton?.SetText(on ? "连续战斗:开" : "连续战斗:关");
+            _continuousButton?.SetText(on ? UiText.Get(UiTextIds.UI_BATTLE_0058) : UiText.Get(UiTextIds.UI_BATTLE_0044));
         }
 
         private void BindSettingClient()
@@ -311,7 +312,7 @@ namespace MmorpgClient.UI.Ugui.Battle
             BindSettingClient();
             if (_boundChatClient == null)
             {
-                SetStatus("观战交流模块未就绪");
+                SetStatus(UiText.Get(UiTextIds.UI_BATTLE_0059));
                 return;
             }
             _boundChatClient.SetAllowSpectateChat(!_boundChatClient.EffectiveAllowSpectateChat);
@@ -333,41 +334,41 @@ namespace MmorpgClient.UI.Ugui.Battle
             var client = _boundChatClient ?? BattleSpectateChatClient.Instance;
             bool allow = client == null || client.EffectiveAllowSpectateChat;
             bool saving = client != null && client.SettingSaving;
-            _spectateChatButton.SetText(allow ? "观战交流:开" : "观战交流:关");
+            _spectateChatButton.SetText(allow ? UiText.Get(UiTextIds.UI_BATTLE_0045) : UiText.Get(UiTextIds.UI_BATTLE_0060));
             _spectateChatButton.SetInteractable(!saving);
         }
 
         private void OnCancelClicked()
         {
             var client = _owner?.Client;
-            if (client == null) { SetStatus("战斗模块未就绪"); return; }
+            if (client == null) { SetStatus(UiText.Get(UiTextIds.UI_BATTLE_0057)); return; }
             var entry = _owner?.MatchEntry;
             if (entry != null)
             {
                 if (!entry.Cancel()) { SetStatus(entry.Status); return; }
-                SetStatus("已请求取消排队…");
+                SetStatus(UiText.Get(UiTextIds.UI_BATTLE_0061));
                 return;
             }
-            SetStatus("已请求取消排队…");
+            SetStatus(UiText.Get(UiTextIds.UI_BATTLE_0061));
             client.CancelQueue();
         }
 
         private void OnDuelClicked()
         {
             var client = _owner?.Client;
-            if (client == null) { SetStatus("战斗模块未就绪"); return; }
+            if (client == null) { SetStatus(UiText.Get(UiTextIds.UI_BATTLE_0057)); return; }
             string raw = (_targetInput != null ? _targetInput.text : string.Empty)?.Trim();
             if (string.IsNullOrEmpty(raw) || !ulong.TryParse(raw, out ulong target) || target == 0)
             {
-                SetStatus("请输入有效的目标玩家ID");
+                SetStatus(UiText.Get(UiTextIds.UI_BATTLE_0062));
                 return;
             }
             if (target == client.MyPlayerId)
             {
-                SetStatus("不能挑战自己");
+                SetStatus(UiText.Get(UiTextIds.UI_BATTLE_0063));
                 return;
             }
-            SetStatus($"已向玩家 {target} 发起切磋,等待对方应答…");
+            SetStatus(UiText.Format(UiTextIds.UI_BATTLE_0064,target));
             client.ChallengePlayer(target);
         }
 

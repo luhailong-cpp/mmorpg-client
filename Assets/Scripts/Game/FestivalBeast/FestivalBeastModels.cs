@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Globalization;
+using MmorpgClient.Localization;
 
 namespace MmorpgClient.Game.FestivalBeast
 {
@@ -41,11 +42,11 @@ namespace MmorpgClient.Game.FestivalBeast
 
         public string StatusLabel => Status switch
         {
-            FestivalBeastModels.TelegraphStatusUpcoming => "下回合重击预告",
-            FestivalBeastModels.TelegraphStatusExecuting => "本回合蓄力重击（后置）",
-            FestivalBeastModels.TelegraphStatusExecuted => "重击已兑现",
-            FestivalBeastModels.TelegraphStatusCancelledByControl => "重击已因控制取消",
-            FestivalBeastModels.TelegraphStatusCancelledTargetInvalid => "目标已离场，重击取消",
+            FestivalBeastModels.TelegraphStatusUpcoming => UiText.Get(UiTextIds.GAME_FESTIVALBEAST_0017),
+            FestivalBeastModels.TelegraphStatusExecuting => UiText.Get(UiTextIds.GAME_FESTIVALBEAST_0018),
+            FestivalBeastModels.TelegraphStatusExecuted => UiText.Get(UiTextIds.GAME_FESTIVALBEAST_0019),
+            FestivalBeastModels.TelegraphStatusCancelledByControl => UiText.Get(UiTextIds.GAME_FESTIVALBEAST_0020),
+            FestivalBeastModels.TelegraphStatusCancelledTargetInvalid => UiText.Get(UiTextIds.GAME_FESTIVALBEAST_0021),
             _ => string.Empty,
         };
 
@@ -316,7 +317,7 @@ namespace MmorpgClient.Game.FestivalBeast
         /// <summary>格式化左闭右开活动时间窗（北京时间 UTC+8）。</summary>
         public static string FormatBeijingRange(ulong startUtcMs, ulong endUtcMs)
         {
-            if (startUtcMs == 0UL || endUtcMs == 0UL || endUtcMs <= startUtcMs) return "未排期";
+            if (startUtcMs == 0UL || endUtcMs == 0UL || endUtcMs <= startUtcMs) return UiText.Get(UiTextIds.GAME_FESTIVALBEAST_0022);
             return $"{FormatBeijingDateTime(startUtcMs)} - {FormatBeijingDateTime(endUtcMs)} (UTC+8)";
         }
 
@@ -462,25 +463,25 @@ namespace MmorpgClient.Game.FestivalBeast
             if (!string.IsNullOrEmpty(fallbackReason)) return fallbackReason;
             return tipId switch
             {
-                (uint)global::festival_beast_error.KFestivalBeastNotOpen => "瑞兽迎春当前未开放挑战。",
-                (uint)global::festival_beast_error.KFestivalBeastConfigInvalid => "瑞兽迎春活动配置暂未就绪，请稍后再试。",
-                (uint)global::festival_beast_error.KFestivalBeastConfigRevisionMismatch => "活动配置已更新，请刷新活动界面后重试。",
-                (uint)global::festival_beast_error.KFestivalBeastPetRequired => "请先携一只存活的出战宝宝后再挑战。",
-                (uint)global::festival_beast_error.KFestivalBeastPetDead => "当前出战宝宝已倒地，请先恢复状态或更换出战宝宝。",
-                (uint)global::festival_beast_error.KFestivalBeastPetChanged => "出战宝宝已变更，请重新发起挑战。",
-                (uint)global::festival_beast_error.KFestivalBeastLaunchInFlight => "上一笔挑战开局请求仍在处理中，正在为你恢复原请求。",
-                (uint)global::festival_beast_error.KFestivalBeastInBattle => "当前已在战斗中，请先完成当前战局。",
-                (uint)global::festival_beast_error.KFestivalBeastFrozen => "当前角色状态暂不可操作，请稍后再试。",
-                (uint)global::festival_beast_error.KFestivalBeastNotEligible => "尚未达成累计 3 胜领奖资格。",
-                (uint)global::festival_beast_error.KFestivalBeastAlreadyClaimed => "该神兽奖励已领取，不可重复领取。",
-                (uint)global::festival_beast_error.KFestivalBeastExclusiveSlotOccupied => "该神兽专属赠送位已占用，无法重复发放。",
-                (uint)global::festival_beast_error.KFestivalBeastRequestConflict => "请求身份冲突，请刷新活动状态后重试。",
-                (uint)global::festival_beast_error.KFestivalBeastServiceUnavailable => "瑞兽迎春服务暂不可用，请稍后重试。",
-                (uint)global::pet_error.KPetNotTransferable => "绑定神兽不可交易、赠送、寄售或用于分解合成。",
-                (uint)global::common_error.KRateLimitExceeded => "操作太快，请稍候再试。",
-                (uint)global::common_error.KServiceUnavailable => "服务暂时不可用，请稍后再试。",
-                (uint)global::common_error.KInvalidParameter => "请求参数无效，请刷新页面后重试。",
-                _ => $"操作失败（{tipId}）。",
+                (uint)global::festival_beast_error.KFestivalBeastNotOpen => UiText.Get(UiTextIds.GAME_FESTIVALBEAST_0023),
+                (uint)global::festival_beast_error.KFestivalBeastConfigInvalid => UiText.Get(UiTextIds.GAME_FESTIVALBEAST_0024),
+                (uint)global::festival_beast_error.KFestivalBeastConfigRevisionMismatch => UiText.Get(UiTextIds.GAME_FESTIVALBEAST_0025),
+                (uint)global::festival_beast_error.KFestivalBeastPetRequired => UiText.Get(UiTextIds.GAME_FESTIVALBEAST_0026),
+                (uint)global::festival_beast_error.KFestivalBeastPetDead => UiText.Get(UiTextIds.GAME_FESTIVALBEAST_0027),
+                (uint)global::festival_beast_error.KFestivalBeastPetChanged => UiText.Get(UiTextIds.GAME_FESTIVALBEAST_0028),
+                (uint)global::festival_beast_error.KFestivalBeastLaunchInFlight => UiText.Get(UiTextIds.GAME_FESTIVALBEAST_0029),
+                (uint)global::festival_beast_error.KFestivalBeastInBattle => UiText.Get(UiTextIds.GAME_FESTIVALBEAST_0030),
+                (uint)global::festival_beast_error.KFestivalBeastFrozen => UiText.Get(UiTextIds.GAME_FESTIVALBEAST_0031),
+                (uint)global::festival_beast_error.KFestivalBeastNotEligible => UiText.Get(UiTextIds.GAME_FESTIVALBEAST_0032),
+                (uint)global::festival_beast_error.KFestivalBeastAlreadyClaimed => UiText.Get(UiTextIds.GAME_FESTIVALBEAST_0033),
+                (uint)global::festival_beast_error.KFestivalBeastExclusiveSlotOccupied => UiText.Get(UiTextIds.GAME_FESTIVALBEAST_0034),
+                (uint)global::festival_beast_error.KFestivalBeastRequestConflict => UiText.Get(UiTextIds.GAME_FESTIVALBEAST_0035),
+                (uint)global::festival_beast_error.KFestivalBeastServiceUnavailable => UiText.Get(UiTextIds.GAME_FESTIVALBEAST_0036),
+                (uint)global::pet_error.KPetNotTransferable => UiText.Get(UiTextIds.GAME_FESTIVALBEAST_0037),
+                (uint)global::common_error.KRateLimitExceeded => UiText.Get(UiTextIds.GAME_FESTIVALBEAST_0038),
+                (uint)global::common_error.KServiceUnavailable => UiText.Get(UiTextIds.GAME_AFKPASS_0029),
+                (uint)global::common_error.KInvalidParameter => UiText.Get(UiTextIds.GAME_FESTIVALBEAST_0039),
+                _ => UiText.Format(UiTextIds.GAME_APPEARANCE_0112,tipId),
             };
         }
 

@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using MmorpgClient.Game.Battle;
 using MmorpgClient.Net;
+using MmorpgClient.Localization;
 
 namespace MmorpgClient.Game.Pet
 {
@@ -25,7 +26,7 @@ namespace MmorpgClient.Game.Pet
 
         private readonly IBattleTransport _net;
         private readonly Func<bool> _cultivationWritesBlocked;
-        public const string CultivationLockedMessage = "战斗中只读查看，无法修改宝宝培养。";
+        public static string CultivationLockedMessage => UiText.Get(UiTextIds.GAME_PET_0001);
         public bool CultivationWritesBlocked => _cultivationWritesBlocked?.Invoke() == true;
 
         // ── 契约属性 ────────────────────────────────────────
@@ -100,32 +101,32 @@ namespace MmorpgClient.Game.Pet
             if (!HasTip(tip)) return what;
             string text = tip.Id switch
             {
-                26000 => "宝宝不存在",
-                26001 => "宝宝数据已失效,请联系客服",
-                26002 => "可携带的宝宝数量已达上限",
-                26003 => "主人等级不足,还不能携带这只宝宝",
-                26004 => "这只宝宝已经在出战中",
-                26005 => "当前没有出战的宝宝",
-                26006 => "操作太频繁,请稍后再试",
-                26007 => "宝宝名称不合法",
-                26008 => "战斗中不能操作宝宝",
-                26009 => "宝宝剩余点数不足",
-                26010 => "已分配的点数不能减少,请使用洗点",
-                26011 => "超过单项可分配上限",
-                26012 => "宝宝属性维度不存在",
+                26000 => UiText.Get(UiTextIds.GAME_PET_0002),
+                26001 => UiText.Get(UiTextIds.GAME_PET_0003),
+                26002 => UiText.Get(UiTextIds.GAME_PET_0004),
+                26003 => UiText.Get(UiTextIds.GAME_PET_0005),
+                26004 => UiText.Get(UiTextIds.GAME_PET_0006),
+                26005 => UiText.Get(UiTextIds.GAME_PET_0007),
+                26006 => UiText.Get(UiTextIds.GAME_PET_0008),
+                26007 => UiText.Get(UiTextIds.GAME_PET_0009),
+                26008 => UiText.Get(UiTextIds.GAME_PET_0010),
+                26009 => UiText.Get(UiTextIds.GAME_PET_0011),
+                26010 => UiText.Get(UiTextIds.GAME_PET_0012),
+                26011 => UiText.Get(UiTextIds.GAME_ATTRIBUTE_0015),
+                26012 => UiText.Get(UiTextIds.GAME_PET_0013),
                 // 契约 §0-1 把 kCurrencyGold 叫"银两"。Tip.xlsx 这一行仍写"金币不足",客户端先改叫法,
                 // 表的文案随下一个改 Tip.xlsx 的批次同步(服务端 docs/design/guild-phase2/92-handoff.md §13)。
-                26013 => "银两不足",
-                26014 => "没有可用的自动加点方案",
-                26015 => "宝宝属性没有变化",
-                26016 => "宝宝创建失败,请稍后再试",
-                (uint)pet_error.KPetNameSensitive => "宝宝名称包含不允许使用的词语，请修改",
-                (uint)pet_error.KPetNotTransferable => "该宝宝绑定角色，不可交易、赠送、寄售或分解合成",
-                (uint)pet_error.KPetTierMaxReached => "该宝宝已达最高灵阶（圣兽）",
-                (uint)pet_error.KPetTierChanged => "宝宝灵阶状态已变化，请刷新后再试",
-                (uint)pet_error.KPetTierLevelNotEnough => "宝宝等级不足，暂不能进行灵阶突破",
-                (uint)pet_error.KPetTierMaterialNotEnough => "灵阶突破所需材料不足",
-                (uint)pet_error.KPetEntryPresetInvalid => "无效的宝宝条目方案",
+                26013 => UiText.Get(UiTextIds.GAME_ATTRIBUTE_0022),
+                26014 => UiText.Get(UiTextIds.GAME_ATTRIBUTE_0023),
+                26015 => UiText.Get(UiTextIds.GAME_PET_0014),
+                26016 => UiText.Get(UiTextIds.GAME_PET_0015),
+                (uint)pet_error.KPetNameSensitive => UiText.Get(UiTextIds.GAME_PET_0016),
+                (uint)pet_error.KPetNotTransferable => UiText.Get(UiTextIds.GAME_PET_0017),
+                (uint)pet_error.KPetTierMaxReached => UiText.Get(UiTextIds.GAME_PET_0018),
+                (uint)pet_error.KPetTierChanged => UiText.Get(UiTextIds.GAME_PET_0019),
+                (uint)pet_error.KPetTierLevelNotEnough => UiText.Get(UiTextIds.GAME_PET_0020),
+                (uint)pet_error.KPetTierMaterialNotEnough => UiText.Get(UiTextIds.GAME_PET_0021),
+                (uint)pet_error.KPetEntryPresetInvalid => UiText.Get(UiTextIds.GAME_PET_0022),
                 _ => Attribute.AttributeClient.DescribeAssetTip(tip.Id) ?? $"tip={tip.Id}",
             };
             return $"{what}:{text}";
@@ -139,7 +140,7 @@ namespace MmorpgClient.Game.Pet
             if (ListRequestPending) return;
             if (!_net.IsReady)
             {
-                OnError?.Invoke("尚未进入游戏,无法查看宝宝");
+                OnError?.Invoke(UiText.Get(UiTextIds.GAME_PET_0023));
                 return;
             }
             int requestVersion = ++_listRequestVersion;
@@ -149,7 +150,7 @@ namespace MmorpgClient.Game.Pet
                 {
                     if (requestVersion != _listRequestVersion) return;
                     ListRequestPending = false;
-                    if (HasTip(resp.ErrorMessage)) { OnError?.Invoke(DescribeTip("拉取宝宝列表失败", resp.ErrorMessage)); return; }
+                    if (HasTip(resp.ErrorMessage)) { OnError?.Invoke(DescribeTip(UiText.Get(UiTextIds.GAME_PET_0024), resp.ErrorMessage)); return; }
                     ApplyList(resp.Pets);
                 },
                 err =>
@@ -165,10 +166,10 @@ namespace MmorpgClient.Game.Pet
         /// <summary>出战(同时只能有一只)。</summary>
         public void Summon(ulong petId)
         {
-            if (!BeginWrite(petId == 0 ? "没有选中宝宝" : null)) return;
+            if (!BeginWrite(petId == 0 ? UiText.Get(UiTextIds.GAME_PET_0025) : null)) return;
             int session = _sessionVersion;
             _net.Call(MessageIds.SummonPet, new SummonPetRequest { PetId = petId }, SummonPetResponse.Parser,
-                resp => { if (session == _sessionVersion) CompleteWrite("出战失败", resp.ErrorMessage, resp.Pets); },
+                resp => { if (session == _sessionVersion) CompleteWrite(UiText.Get(UiTextIds.GAME_PET_0026), resp.ErrorMessage, resp.Pets); },
                 err => { if (session == _sessionVersion) FailWrite(err); });
         }
 
@@ -178,7 +179,7 @@ namespace MmorpgClient.Game.Pet
             if (!BeginWrite(null)) return;
             int session = _sessionVersion;
             _net.Call(MessageIds.RecallPet, new RecallPetRequest(), RecallPetResponse.Parser,
-                resp => { if (session == _sessionVersion) CompleteWrite("收回失败", resp.ErrorMessage, resp.Pets); },
+                resp => { if (session == _sessionVersion) CompleteWrite(UiText.Get(UiTextIds.GAME_PET_0027), resp.ErrorMessage, resp.Pets); },
                 err => { if (session == _sessionVersion) FailWrite(err); });
         }
 
@@ -192,7 +193,7 @@ namespace MmorpgClient.Game.Pet
         /// <summary>本次写请求的完成结果；列表推送和并发查询不会调用此回调。</summary>
         public void Allocate(ulong petId, IReadOnlyDictionary<uint, uint> target, Action<bool, PetListInfo> completed)
         {
-            if (!BeginWrite(target != null && target.Count > 0 ? null : "没有需要提交的加点"))
+            if (!BeginWrite(target != null && target.Count > 0 ? null : UiText.Get(UiTextIds.GAME_ATTRIBUTE_0027)))
             { completed?.Invoke(false, null); return; }
             var req = new AllocatePetPointsRequest { PetId = petId };
             foreach (var kv in target)
@@ -206,7 +207,7 @@ namespace MmorpgClient.Game.Pet
                     if (version != _allocationRequestVersion) return;
                     ++_allocationRequestVersion;
                     bool success = !HasTip(resp.ErrorMessage) && resp.Pets != null;
-                    CompleteWrite("宝宝加点失败", resp.ErrorMessage, resp.Pets);
+                    CompleteWrite(UiText.Get(UiTextIds.GAME_PET_0028), resp.ErrorMessage, resp.Pets);
                     completed?.Invoke(success, success ? resp.Pets : null);
                 },
                 err =>
@@ -221,11 +222,11 @@ namespace MmorpgClient.Game.Pet
         /// <summary>洗点:清空该宝宝的全部分配,按表扣银两。</summary>
         public void ResetPoints(ulong petId)
         {
-            if (!BeginWrite(petId == 0 ? "没有选中宝宝" : null)) return;
+            if (!BeginWrite(petId == 0 ? UiText.Get(UiTextIds.GAME_PET_0025) : null)) return;
             int session = _sessionVersion;
             _net.Call(MessageIds.ResetPetPoints, new ResetPetPointsRequest { PetId = petId },
                 ResetPetPointsResponse.Parser,
-                resp => { if (session == _sessionVersion) CompleteWrite("宝宝洗点失败", resp.ErrorMessage, resp.Pets); },
+                resp => { if (session == _sessionVersion) CompleteWrite(UiText.Get(UiTextIds.GAME_PET_0029), resp.ErrorMessage, resp.Pets); },
                 err => { if (session == _sessionVersion) FailWrite(err); });
         }
 
@@ -239,7 +240,7 @@ namespace MmorpgClient.Game.Pet
             if (CultivationWritesBlocked) { OnError?.Invoke(CultivationLockedMessage); return; }
             if (!_net.IsReady)
             {
-                OnError?.Invoke("尚未进入游戏,无法自动加点");
+                OnError?.Invoke(UiText.Get(UiTextIds.GAME_ATTRIBUTE_0030));
                 return;
             }
             int session = _sessionVersion;
@@ -250,7 +251,7 @@ namespace MmorpgClient.Game.Pet
                     if (session != _sessionVersion) return;
                     if (HasTip(resp.ErrorMessage))
                     {
-                        OnError?.Invoke(DescribeTip("自动加点失败", resp.ErrorMessage));
+                        OnError?.Invoke(DescribeTip(UiText.Get(UiTextIds.GAME_ATTRIBUTE_0032), resp.ErrorMessage));
                         return;
                     }
                     var suggestion = new Dictionary<uint, uint>();
@@ -266,11 +267,11 @@ namespace MmorpgClient.Game.Pet
         /// <summary>改名(按表扣银两)。</summary>
         public void Rename(ulong petId, string name)
         {
-            if (!BeginWrite(string.IsNullOrWhiteSpace(name) ? "宝宝名不能为空" : null)) return;
+            if (!BeginWrite(string.IsNullOrWhiteSpace(name) ? UiText.Get(UiTextIds.GAME_PET_0030) : null)) return;
             int session = _sessionVersion;
             _net.Call(MessageIds.RenamePet, new RenamePetRequest { PetId = petId, Name = name },
                 RenamePetResponse.Parser,
-                resp => { if (session == _sessionVersion) CompleteWrite("宝宝改名失败", resp.ErrorMessage, resp.Pets); },
+                resp => { if (session == _sessionVersion) CompleteWrite(UiText.Get(UiTextIds.GAME_PET_0031), resp.ErrorMessage, resp.Pets); },
                 err => { if (session == _sessionVersion) FailWrite(err); });
         }
 
@@ -280,17 +281,17 @@ namespace MmorpgClient.Game.Pet
             if (_pendingAscend != null && _ascendPlayerId != MyPlayerId) _pendingAscend = null;
             if (_pendingAscend != null && _pendingAscend.PetId != petId)
             {
-                completed?.Invoke(false, 0, null, "请先确认另一只宝宝的灵阶突破结果。");
+                completed?.Invoke(false, 0, null, UiText.Get(UiTextIds.GAME_PET_0032));
                 return;
             }
             if (_pendingAscend == null && (petId == 0 || expectedTier == 0 || expectedTier >= 5))
             {
-                completed?.Invoke(false, 0, null, expectedTier >= 5 ? "该宝宝已达最高灵阶（圣兽）。" : "未选中可突破的宝宝。");
+                completed?.Invoke(false, 0, null, expectedTier >= 5 ? UiText.Get(UiTextIds.GAME_PET_0033) : UiText.Get(UiTextIds.GAME_PET_0034));
                 return;
             }
             if (!BeginWrite(null))
             {
-                completed?.Invoke(false, 0, null, CultivationWritesBlocked ? CultivationLockedMessage : "当前无法进行灵阶突破。");
+                completed?.Invoke(false, 0, null, CultivationWritesBlocked ? CultivationLockedMessage : UiText.Get(UiTextIds.GAME_PET_0035));
                 return;
             }
             if (_pendingAscend == null)
@@ -318,27 +319,27 @@ namespace MmorpgClient.Game.Pet
                     SetBusy(false);
                     if (resp.Pets != null) ApplyList(resp.Pets);
                     string error = exact ? null : rejected
-                        ? DescribeTip("灵阶突破失败", resp.ErrorMessage)
-                        : "灵阶突破结果尚未确认，请重试确认。";
+                        ? DescribeTip(UiText.Get(UiTextIds.GAME_PET_0036), resp.ErrorMessage)
+                        : UiText.Get(UiTextIds.GAME_PET_0037);
                     completed?.Invoke(exact, resp.NewTier, resp.Pets, error);
                 },
                 err =>
                 {
                     if (session != _sessionVersion || owner != MyPlayerId) return;
                     SetBusy(false);
-                    completed?.Invoke(false, 0, null, "灵阶突破结果未知，可重试确认。" + err);
+                    completed?.Invoke(false, 0, null, UiText.Get(UiTextIds.GAME_PET_0038) + err);
                 });
         }
 
         /// <summary>GM:发一只宝宝(开发调试用;核心线唯一获取入口,上线前经 gate GM 鉴权收口)。</summary>
         public void GmGrantPet(uint petTableId)
         {
-            if (!HasList) { OnError?.Invoke("请先等待宝宝列表加载完成"); return; }
-            if (!BeginWrite(petTableId == 0 ? "没有选中宝宝种类" : null)) return;
+            if (!HasList) { OnError?.Invoke(UiText.Get(UiTextIds.GAME_PET_0039)); return; }
+            if (!BeginWrite(petTableId == 0 ? UiText.Get(UiTextIds.GAME_PET_0040) : null)) return;
             int version = ++_grantRequestVersion;
             _net.Call(MessageIds.GmGrantPet, new GmGrantPetRequest { PetTableId = petTableId },
                 GmGrantPetResponse.Parser,
-                resp => { if (version == _grantRequestVersion) CompleteWrite("GM 发宝宝失败", resp.ErrorMessage, resp.Pets); },
+                resp => { if (version == _grantRequestVersion) CompleteWrite(UiText.Get(UiTextIds.GAME_PET_0041), resp.ErrorMessage, resp.Pets); },
                 err => { if (version == _grantRequestVersion) FailWrite(err); });
         }
 
@@ -353,7 +354,7 @@ namespace MmorpgClient.Game.Pet
             }
             if (!_net.IsReady)
             {
-                OnError?.Invoke("尚未进入游戏");
+                OnError?.Invoke(UiText.Get(UiTextIds.GAME_ATTRIBUTE_0038));
                 return false;
             }
             if (rejectReason != null)
@@ -363,7 +364,7 @@ namespace MmorpgClient.Game.Pet
             }
             if (Busy)
             {
-                OnError?.Invoke("上一次操作还在处理中,请稍候");
+                OnError?.Invoke(UiText.Get(UiTextIds.GAME_ATTRIBUTE_0031));
                 return false;
             }
             SetBusy(true);
@@ -401,7 +402,7 @@ namespace MmorpgClient.Game.Pet
             {
                 // 服务器只在成功路径填 pets;为空说明协议层出错,保留旧列表并报错,
                 // 不要清成 null(会让整个界面塌成空白)
-                OnError?.Invoke("服务器未返回宝宝列表");
+                OnError?.Invoke(UiText.Get(UiTextIds.GAME_PET_0042));
                 return;
             }
             // 较早发起的全量查询不能回滚本端已确认的条目版本。
@@ -426,7 +427,7 @@ namespace MmorpgClient.Game.Pet
         /// <summary>保存或套用灵宠编队快捷预设（战外免费；summonFirst=true 时同步切换首发宠）。</summary>
         public void SaveSquadPreset(uint slotId, uint tag, System.Collections.Generic.IReadOnlyList<ulong> petIds, bool summonFirst = false)
         {
-            if (!BeginWrite(slotId == 0u || slotId > 5u ? "无效的灵宠编队槽位" : null)) return;
+            if (!BeginWrite(slotId == 0u || slotId > 5u ? UiText.Get(UiTextIds.GAME_PET_0043) : null)) return;
             var req = new SavePetSquadPresetRequest { SlotId = slotId, Tag = tag, SummonFirst = summonFirst };
             if (petIds != null)
             {
@@ -437,12 +438,12 @@ namespace MmorpgClient.Game.Pet
                 response =>
                 {
                     if (_disposed || session != _sessionVersion) return;
-                    CompleteWrite("保存灵宠编队", response.ErrorMessage, response.Pets);
+                    CompleteWrite(UiText.Get(UiTextIds.GAME_PET_0044), response.ErrorMessage, response.Pets);
                 },
                 err =>
                 {
                     if (_disposed || session != _sessionVersion) return;
-                    FailWrite(string.IsNullOrWhiteSpace(err) ? "保存灵宠编队失败" : err);
+                    FailWrite(string.IsNullOrWhiteSpace(err) ? UiText.Get(UiTextIds.GAME_PET_0045) : err);
                 });
         }
 
@@ -466,12 +467,12 @@ namespace MmorpgClient.Game.Pet
                 response =>
                 {
                     if (_disposed || session != _sessionVersion) return;
-                    CompleteWrite("解锁灵宠编队槽位", response.ErrorMessage, response.Pets);
+                    CompleteWrite(UiText.Get(UiTextIds.GAME_PET_0046), response.ErrorMessage, response.Pets);
                 },
                 err =>
                 {
                     if (_disposed || session != _sessionVersion) return;
-                    FailWrite(string.IsNullOrWhiteSpace(err) ? "解锁灵宠编队槽位失败" : err);
+                    FailWrite(string.IsNullOrWhiteSpace(err) ? UiText.Get(UiTextIds.GAME_PET_0047) : err);
                 });
         }
 

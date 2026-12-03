@@ -4,6 +4,7 @@ using Match;
 using MmorpgClient.Game.Battle;
 using MmorpgClient.Net;
 using MmorpgClient.Net.Generated;
+using MmorpgClient.Localization;
 
 namespace MmorpgClient.Game.Battle
 {
@@ -28,14 +29,14 @@ namespace MmorpgClient.Game.Battle
             Seq = seq;
             SenderPlayerId = senderPlayerId;
             SenderName = string.IsNullOrWhiteSpace(senderName)
-                ? (role == BattleSpectateChatRole.Participant ? "参战道友" : "观战道友")
+                ? (role == BattleSpectateChatRole.Participant ? UiText.Get(UiTextIds.GAME_BATTLE_0176) : UiText.Get(UiTextIds.GAME_BATTLE_0177))
                 : senderName.Trim();
             Role = role;
             Content = content ?? string.Empty;
             CreatedMs = createdMs;
         }
 
-        public string RoleTag => Role == BattleSpectateChatRole.Participant ? "参战" : "观战";
+        public string RoleTag => Role == BattleSpectateChatRole.Participant ? UiText.Get(UiTextIds.GAME_BATTLE_0178) : UiText.Get(UiTextIds.GAME_BATTLE_0179);
 
         public static BattleSpectateChatEntry FromProto(BattleSpectateChatMessage proto)
         {
@@ -65,7 +66,7 @@ namespace MmorpgClient.Game.Battle
         public const int MaxContentBytes = 180;
         public const double PollIntervalSeconds = 2.0;
 
-        private const string NotInGameMessage = "当前未进入游戏，无法同步观战交流状态。";
+        private static string NotInGameMessage => UiText.Get(UiTextIds.GAME_BATTLE_0180);
 
         private readonly IBattleTransport _net;
         private readonly Func<object> _connectionIdentity;
@@ -267,7 +268,7 @@ namespace MmorpgClient.Game.Battle
                 {
                     if (!IsCurrent(gen, player)) return;
                     _settingLoading = false;
-                    SettingStatus = DescribeTransport("读取观战交流设置失败", err);
+                    SettingStatus = DescribeTransport(UiText.Get(UiTextIds.GAME_BATTLE_0181), err);
                     SettingChanged?.Invoke();
                 });
             return true;
@@ -289,7 +290,7 @@ namespace MmorpgClient.Game.Battle
             int gen = _generation;
             ulong player = PlayerId;
             _settingSaving = true;
-            SettingStatus = "设置保存中…";
+            SettingStatus = UiText.Get(UiTextIds.GAME_BATTLE_0182);
             SettingChanged?.Invoke();
 
             var pref = allow
@@ -315,8 +316,8 @@ namespace MmorpgClient.Game.Battle
                         EffectiveAllowSpectateChat = resp.EffectiveAllow;
                         SettingLoaded = true;
                         SettingStatus = EffectiveAllowSpectateChat
-                            ? "已开启：局外人可在观战时交流（下次进战斗生效）"
-                            : "已关闭：仍可正常观战，但禁止观战期间局外人交流（下次进战斗生效）";
+                            ? UiText.Get(UiTextIds.GAME_BATTLE_0183)
+                            : UiText.Get(UiTextIds.GAME_BATTLE_0184);
                         SettingChanged?.Invoke();
                     }
                 },
@@ -324,7 +325,7 @@ namespace MmorpgClient.Game.Battle
                 {
                     if (!IsCurrent(gen, player)) return;
                     _settingSaving = false;
-                    SettingStatus = DescribeTransport("保存观战交流设置失败", err);
+                    SettingStatus = DescribeTransport(UiText.Get(UiTextIds.GAME_BATTLE_0185), err);
                     SettingChanged?.Invoke();
                 });
             return true;
@@ -343,28 +344,28 @@ namespace MmorpgClient.Game.Battle
             }
             if (battleId == 0UL)
             {
-                FailChatLocal("当前不在实时战斗或观战中。");
+                FailChatLocal(UiText.Get(UiTextIds.GAME_BATTLE_0186));
                 return false;
             }
             if (battleId == ActiveBattleId && !ChatEnabled)
             {
-                FailChatLocal("本场战斗已关闭观战交流（可正常观战）。");
+                FailChatLocal(UiText.Get(UiTextIds.GAME_BATTLE_0187));
                 return false;
             }
             if (battleId == ActiveBattleId && BattleEnded)
             {
-                FailChatLocal("本场战斗已结束，观战交流已关闭。");
+                FailChatLocal(UiText.Get(UiTextIds.GAME_BATTLE_0188));
                 return false;
             }
             string trimmed = (rawContent ?? string.Empty).Trim();
             if (string.IsNullOrEmpty(trimmed))
             {
-                FailChatLocal("请输入交流内容。");
+                FailChatLocal(UiText.Get(UiTextIds.GAME_BATTLE_0189));
                 return false;
             }
             if (System.Text.Encoding.UTF8.GetByteCount(trimmed) > MaxContentBytes)
             {
-                FailChatLocal("发言内容过长，请控制在 60 字以内。");
+                FailChatLocal(UiText.Get(UiTextIds.GAME_BATTLE_0190));
                 return false;
             }
             if (_sending) return false;
@@ -420,7 +421,7 @@ namespace MmorpgClient.Game.Battle
                     if (!IsCurrent(gen, player)) return;
                     _sending = false;
                     LastErrorTipId = 0u;
-                    LastError = DescribeTransport("发送观战交流失败", err);
+                    LastError = DescribeTransport(UiText.Get(UiTextIds.GAME_BATTLE_0191), err);
                     ChatChanged?.Invoke();
                 });
             return true;
@@ -580,21 +581,21 @@ namespace MmorpgClient.Game.Battle
             switch (tip.Id)
             {
                 case (uint)match_error.KMatchSpectateChatDisabled:
-                    return "本场战斗已关闭观战交流（可正常观战）。";
+                    return UiText.Get(UiTextIds.GAME_BATTLE_0187);
                 case (uint)match_error.KMatchSpectateChatEnded:
-                    return "本场战斗已结束，观战交流已关闭。";
+                    return UiText.Get(UiTextIds.GAME_BATTLE_0188);
                 case (uint)match_error.KMatchSpectateChatCooldown:
-                    return "发言过于频繁，请稍后再试。";
+                    return UiText.Get(UiTextIds.GAME_BATTLE_0192);
                 case (uint)match_error.KMatchSpectateChatRoomBusy:
-                    return "当前观战讨论过于火爆，请稍候再试。";
+                    return UiText.Get(UiTextIds.GAME_BATTLE_0193);
                 case (uint)match_error.KMatchSpectateChatContentRejected:
-                    return "发言内容包含不适宜信息，请修改后重试。";
+                    return UiText.Get(UiTextIds.GAME_BATTLE_0194);
                 case (uint)match_error.KMatchSpectateChatCheckUnavailable:
-                    return "内容安全审核服务暂不可用，请稍后重试。";
+                    return UiText.Get(UiTextIds.GAME_BATTLE_0195);
                 case (uint)match_error.KMatchBattleNotWatchable:
-                    return "该场战斗已结束或不可观战。";
+                    return UiText.Get(UiTextIds.GAME_BATTLE_0196);
                 default:
-                    return $"操作未成功（错误码 {tip.Id}）。";
+                    return UiText.Format(UiTextIds.GAME_BATTLE_0197,tip.Id);
             }
         }
 

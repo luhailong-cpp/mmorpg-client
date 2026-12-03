@@ -6,6 +6,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 using static MmorpgClient.UI.Ugui.Gameplay.GameplayUiArt;
+using MmorpgClient.Localization;
 
 namespace MmorpgClient.UI.Ugui.Gameplay
 {
@@ -85,8 +86,8 @@ namespace MmorpgClient.UI.Ugui.Gameplay
         {
             var measure = NativeText(parent, value, 0, 0, width - 8, height, font, color, wrap: true);
             float actual = Math.Max(height, measure.GetPreferredValues(value, width - 8, float.PositiveInfinity).y + 8);
-            float oneLine = measure.GetPreferredValues("道", width - 8, float.PositiveInfinity).y;
-            float advance = Math.Max(1, measure.GetPreferredValues("道\n道", width - 8, float.PositiveInfinity).y - oneLine);
+            float oneLine = measure.GetPreferredValues(UiText.Get(UiTextIds.UI_GAMEPLAY_0969), width - 8, float.PositiveInfinity).y;
+            float advance = Math.Max(1, measure.GetPreferredValues(UiText.Get(UiTextIds.UI_GAMEPLAY_0970), width - 8, float.PositiveInfinity).y - oneLine);
             int visibleLines = Math.Max(1, Mathf.FloorToInt((height - oneLine) / advance) + 1);
             float viewportHeight = Math.Min(height, oneLine + (visibleLines - 1) * advance);
             measure.gameObject.SetActive(false);
@@ -101,7 +102,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
         private void RenderBag()
         {
             // Keep approved primary categories. Protocol has no potion/material taxonomy.
-            string[] filters = { "全部", "装备", "丹药", "材料" };
+            string[] filters = { UiText.Get(UiTextIds.UI_BATTLE_0091), UiText.Get(UiTextIds.UI_ATTRIBUTE_0064), UiText.Get(UiTextIds.UI_GAMEPLAY_0971), UiText.Get(UiTextIds.UI_GAMEPLAY_0972) };
             for (int i = 0; i < filters.Length; ++i)
             {
                 int f = i; bool selected = i < 2 && _bagFilter == i;
@@ -129,11 +130,11 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                 bindLabel.fontSizeMin = 16;
                 bindLabel.fontSizeMax = 24;
             }
-            NativeButton(_body, "SortBag", _sorting ? "整理中" : "整理", "bag-sort", 1005, 700, 158, 54,
+            NativeButton(_body, "SortBag", _sorting ? UiText.Get(UiTextIds.UI_GAMEPLAY_0973) : UiText.Get(UiTextIds.UI_GAMEPLAY_0974), "bag-sort", 1005, 700, 158, 54,
                 () => SortRequested?.Invoke(), !_bagLoading && !_sorting && !_equipBusy && _bag?.Layout != null && _bag.Layout.CanSort && _bag.Layout.BagType == 0, 30);
             // B3 背包/仓库切换与仓库扩容入口（仅仓库 bag_type=1 且容量 < 300 且渠道允许付费时展示扩容按钮）
             bool isWarehouse = _bagType == 1u;
-            NativeButton(_body, "ToggleWarehouseBag", isWarehouse ? "切背包" : "切仓库", "bag-tab-normal", 1172, 700, 118, 54,
+            NativeButton(_body, "ToggleWarehouseBag", isWarehouse ? UiText.Get(UiTextIds.UI_GAMEPLAY_0975) : UiText.Get(UiTextIds.UI_GAMEPLAY_0976), "bag-tab-normal", 1172, 700, 118, 54,
                 () =>
                 {
                     _bagType = isWarehouse ? 0u : 1u;
@@ -145,7 +146,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             if (isWarehouse && whCap < 300u && MmorpgClient.Game.RewardedAd.ClientDistributionPolicy.Current.IapEnabled)
             {
                 uint capturedCap = whCap;
-                var expandBtn = NativeButton(_body, "ExpandWarehouseBtn", "扩容+20格 (60灵石)", "bag-button-primary", 1298, 700, 260, 54,
+                var expandBtn = NativeButton(_body, "ExpandWarehouseBtn", UiText.Get(UiTextIds.UI_GAMEPLAY_0977), "bag-button-primary", 1298, 700, 260, 54,
                     () => WarehouseExpandRequested?.Invoke(capturedCap), !_bagLoading, 20);
                 var expIcon = AppearanceUiArt.LoadWarehouseExpandIcon();
                 if (expIcon != null)
@@ -192,15 +193,15 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                 ItemIcon(button.transform, item.IconKey, (190 - icon) / 2, 4, icon);
                 NativeText(button.transform, item.Count > 1 ? item.Count.ToString() : "", 108, h - 37, 66, 34, 25, Ink, TextAlignmentOptions.MidlineRight);
             }
-            NativeText(_body, _bagFilter == 3 ? "已穿戴 " + wornVisible.Count(v => v.Item != null) : $"背包 {slots.Count}/{_bag?.Layout?.Capacity.ToString() ?? "—"}", 832, 706, 166, 44, 26, Ink);
-            string state = !string.IsNullOrEmpty(_bagError) ? "暂时未能同步，请点击刷新重试" : _bagLoading ? "正在打开行囊…" :
-                !string.IsNullOrEmpty(_equipError) ? _equipError : _equipBusy ? "正在处理装备…" : _equipmentNotice;
+            NativeText(_body, _bagFilter == 3 ? UiText.Get(UiTextIds.UI_GAMEPLAY_0978) + wornVisible.Count(v => v.Item != null) : UiText.Format(UiTextIds.UI_GAMEPLAY_0979,slots.Count,_bag?.Layout?.Capacity.ToString() ?? "—"), 832, 706, 166, 44, 26, Ink);
+            string state = !string.IsNullOrEmpty(_bagError) ? UiText.Get(UiTextIds.UI_GAMEPLAY_0961) : _bagLoading ? UiText.Get(UiTextIds.UI_GAMEPLAY_0980) :
+                !string.IsNullOrEmpty(_equipError) ? _equipError : _equipBusy ? UiText.Get(UiTextIds.UI_GAMEPLAY_0351) : _equipmentNotice;
             if (string.IsNullOrEmpty(state))
             {
-                if (_bagFilter == 3 && _equipment?.Layout == null) NativeStatus(_equipLoading ? "读取中…" : "装备栏尚未同步", 434, 400, 640);
-                else if (_bag?.Layout == null && _bagFilter != 3) NativeStatus("行囊尚未开启", 434, 400, 640);
-                else if (filtered && count == 0) NativeStatus("没有找到符合条件的物品", 400, 400, 640);
-                else if (slots.Count == 0 && _bagFilter != 3) NativeStatus("行囊空空，沿途拾得的灵物会收在这里", 310, 400, 780);
+                if (_bagFilter == 3 && _equipment?.Layout == null) NativeStatus(_equipLoading ? UiText.Get(UiTextIds.UI_GAMEPLAY_0718) : UiText.Get(UiTextIds.UI_GAMEPLAY_0981), 434, 400, 640);
+                else if (_bag?.Layout == null && _bagFilter != 3) NativeStatus(UiText.Get(UiTextIds.UI_GAMEPLAY_0982), 434, 400, 640);
+                else if (filtered && count == 0) NativeStatus(UiText.Get(UiTextIds.UI_GAMEPLAY_0983), 400, 400, 640);
+                else if (slots.Count == 0 && _bagFilter != 3) NativeStatus(UiText.Get(UiTextIds.UI_GAMEPLAY_0984), 310, 400, 780);
             }
             BagItemInfo chosen = selectedWorn ? EquipBagModel.FindWorn(worn, selectedId) : items.TryGetValue(selectedId, out var held) ? held : null;
             if (!_bagTools) RenderExactBagTools(count);
@@ -215,7 +216,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
 
         private void RenderExactBagTools(int count)
         {
-            NativeHit(_body, "BagTools", "工具", 1694, 208, 66, 34, () => { _bagTools = !_bagTools; Render(); }, font: 22);
+            NativeHit(_body, "BagTools", UiText.Get(UiTextIds.UI_GAMEPLAY_0985), 1694, 208, 66, 34, () => { _bagTools = !_bagTools; Render(); }, font: 22);
             int pages = Math.Max(1, (count + ExactBagPageSize - 1) / ExactBagPageSize);
             if (pages > 1)
             {
@@ -226,16 +227,16 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             _search.gameObject.SetActive(_bagTools);
             if (!_bagTools) return;
             Art(_body, "content_panel", 1238, 208, 451, 363);
-            NativeText(_body, "行囊工具", 1260, 218, 405, 36, 28);
-            NativeHit(_body, "RefreshBag", "刷新", 1260, 302, 187, 47, Refresh, !_bagLoading && !_sorting && !_equipBusy, 26);
-            NativeHit(_body, "WornEquipment", "已穿戴", 1460, 302, 187, 47, () => { _bagFilter = 3; _bagPage = 0; _bagTools = false; Render(); }, font: 26);
-            NativeHit(_body, "OtherItems", "其他物品", 1260, 355, 187, 47, () => { _bagFilter = 2; _bagPage = 0; _bagTools = false; Render(); }, font: 26);
+            NativeText(_body, UiText.Get(UiTextIds.UI_GAMEPLAY_0986), 1260, 218, 405, 36, 28);
+            NativeHit(_body, "RefreshBag", UiText.Get(UiTextIds.UI_BATTLE_0456), 1260, 302, 187, 47, Refresh, !_bagLoading && !_sorting && !_equipBusy, 26);
+            NativeHit(_body, "WornEquipment", UiText.Get(UiTextIds.UI_GAMEPLAY_0337), 1460, 302, 187, 47, () => { _bagFilter = 3; _bagPage = 0; _bagTools = false; Render(); }, font: 26);
+            NativeHit(_body, "OtherItems", UiText.Get(UiTextIds.UI_GAMEPLAY_0987), 1260, 355, 187, 47, () => { _bagFilter = 2; _bagPage = 0; _bagTools = false; Render(); }, font: 26);
             // 临时格入口(原图没有这一格,沿用工具栏的按钮皮肤,视觉验收另算):标题带占用,打开面板逐件或全部取回。
             NativeHit(_body, "TemporaryBag", TemporaryBagModel.OccupancyText(_temporary), 1460, 355, 187, 47,
                 () => { _bagTools = false; Render(); OpenTemporaryBag(); }, font: 22);
-            NativeText(_body, "丹药、材料分类及出售尚未开放", 1260, 416, 405, 38, 21, Muted);
-            NativeHit(_body, "CloseBagTools", "收起", 1460, 480, 187, 47, () => { _bagTools = false; Render(); }, font: 26);
-            NativeHit(_body, "OpenEquipmentOverview", "装备养成", 1260, 480, 187, 47,
+            NativeText(_body, UiText.Get(UiTextIds.UI_GAMEPLAY_0988), 1260, 416, 405, 38, 21, Muted);
+            NativeHit(_body, "CloseBagTools", UiText.Get(UiTextIds.UI_BATTLE_0139), 1460, 480, 187, 47, () => { _bagTools = false; Render(); }, font: 26);
+            NativeHit(_body, "OpenEquipmentOverview", UiText.Get(UiTextIds.UI_GAMEPLAY_0989), 1260, 480, 187, 47,
                 () => EquipmentOverviewRequested?.Invoke(), font: 26);
         }
 
@@ -243,9 +244,9 @@ namespace MmorpgClient.UI.Ugui.Gameplay
         {
             if (item == null)
             {
-                NativeText(_body, "选一件灵物，查看详情", 1260, 495, 480, 65, 28, Muted, TextAlignmentOptions.Center);
-                NativeButton(_body, "SellItem", "出售", "bag-button-normal", 1235, 678, 210, 68, null, false, 32);
-                NativeButton(_body, "EquipActionEmpty", "装备", "bag-button-primary", 1459, 673, 308, 81, null, false, 37, true);
+                NativeText(_body, UiText.Get(UiTextIds.UI_GAMEPLAY_0990), 1260, 495, 480, 65, 28, Muted, TextAlignmentOptions.Center);
+                NativeButton(_body, "SellItem", UiText.Get(UiTextIds.UI_GAMEPLAY_0991), "bag-button-normal", 1235, 678, 210, 68, null, false, 32);
+                NativeButton(_body, "EquipActionEmpty", UiText.Get(UiTextIds.UI_ATTRIBUTE_0064), "bag-button-primary", 1459, 673, 308, 81, null, false, 37, true);
                 return;
             }
             bool equipment = worn || item.EquipKind != 0;
@@ -253,7 +254,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             var itemName = NativeText(panel, EquipDisplay.NameWithEnhance(ItemName(item), item.EnhanceLevel), 1256, 90, 508, 64, 43, Ink, TextAlignmentOptions.Center);
             itemName.name = "TooltipName"; itemName.enableAutoSizing = true; itemName.fontSizeMin = 28; itemName.fontSizeMax = 43;
             NativeArt(panel, "bag-item-badge", 1423, 160, 159, 40);
-            NativeText(panel, equipment ? worn ? "已穿戴" : "未穿戴" : "物品", 1423, 160, 159, 40, 27, Cream, TextAlignmentOptions.Center).name = "TooltipState";
+            NativeText(panel, equipment ? worn ? UiText.Get(UiTextIds.UI_GAMEPLAY_0337) : UiText.Get(UiTextIds.UI_GAMEPLAY_0992) : UiText.Get(UiTextIds.UI_GAMEPLAY_0993), 1423, 160, 159, 40, 27, Cream, TextAlignmentOptions.Center).name = "TooltipState";
             ItemIcon(panel, item.IconKey, 1380, 216, 250);
             var lines = new List<EquipDetailLine>();
             if (equipment)
@@ -264,8 +265,8 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             }
             else
             {
-                lines.Add(new EquipDetailLine("持有数量  " + item.Count, Ink));
-                lines.Add(new EquipDetailLine("叠放上限  " + item.MaxStack, Ink));
+                lines.Add(new EquipDetailLine(UiText.Get(UiTextIds.UI_GAMEPLAY_0994) + item.Count, Ink));
+                lines.Add(new EquipDetailLine(UiText.Get(UiTextIds.UI_GAMEPLAY_0995) + item.MaxStack, Ink));
                 foreach (var v1 in EquipmentScreenModel.BagTooltipV1Lines(item)) lines.Add(new EquipDetailLine(v1.Text, V1LineColor(v1.Tone)));
             }
             // 押在还没结算的战斗里的数量(人物背包快照的 held_items):说明这几件为什么暂时交易不了。穿在身上的不在人物背包里,不标。
@@ -303,22 +304,22 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             if (equipment)
             {
                 ulong id = item.ItemId;
-                NativeButton(panel, "SellItem", "出售", "bag-button-normal", 1235, 678, 210, 68, null, false, 32);
-                NativeHit(panel, "EquipMore", "更多", 1694, 248, 66, 34, () => OpenEquipmentActions(id), font: 22);
-                NativeButton(panel, "EquipAction", worn ? "卸下" : "装备", "bag-button-primary", 1459, 673, 308, 81,
+                NativeButton(panel, "SellItem", UiText.Get(UiTextIds.UI_GAMEPLAY_0991), "bag-button-normal", 1235, 678, 210, 68, null, false, 32);
+                NativeHit(panel, "EquipMore", UiText.Get(UiTextIds.UI_ATTRIBUTE_0002), 1694, 248, 66, 34, () => OpenEquipmentActions(id), font: 22);
+                NativeButton(panel, "EquipAction", worn ? UiText.Get(UiTextIds.UI_GAMEPLAY_0714) : UiText.Get(UiTextIds.UI_ATTRIBUTE_0064), "bag-button-primary", 1459, 673, 308, 81,
                     () => { _equipmentNotice = null; if (worn) UnequipRequested?.Invoke(id); else EquipRequested?.Invoke(id); }, !_equipBusy && !_sorting, 37, true);
-                NativeHit(panel, "EquipShare", "分享", 1666, 166, 80, 35, () => { var current = FindEquipment(id); if (current != null) EquipmentShareRequested?.Invoke(current.Clone()); }, font: 24);
+                NativeHit(panel, "EquipShare", UiText.Get(UiTextIds.UI_GAMEPLAY_0317), 1666, 166, 80, 35, () => { var current = FindEquipment(id); if (current != null) EquipmentShareRequested?.Invoke(current.Clone()); }, font: 24);
             }
             else
             {
-                NativeButton(panel, "SellItem", "出售", "bag-button-normal", 1235, 678, 210, 68, null, false, 32);
+                NativeButton(panel, "SellItem", UiText.Get(UiTextIds.UI_GAMEPLAY_0991), "bag-button-normal", 1235, 678, 210, 68, null, false, 32);
                 if (item.ConfigId == MmorpgClient.UI.Ugui.Skills.SkillCraftModels.SealedSkillBookConfigId &&
                     item.SealedSkillBook != null && item.ItemId != 0)
                 {
                     ulong sealedId = item.ItemId;
                     var craftClient = MmorpgClient.Game.Skills.SkillCraftClient.Instance;
                     bool canUnsealNow = craftClient != null && !craftClient.IsBusy && !craftClient.HasPendingWrite;
-                    NativeButton(panel, "UnsealSkillBookAction", "开卷", "bag-button-primary", 1459, 673, 308, 81, () =>
+                    NativeButton(panel, "UnsealSkillBookAction", UiText.Get(UiTextIds.UI_GAMEPLAY_0996), "bag-button-primary", 1459, 673, 308, 81, () =>
                     {
                         var client = MmorpgClient.Game.Skills.SkillCraftClient.Instance;
                         if (client?.State != null) client.UnsealBook(sealedId);
@@ -327,7 +328,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                 }
                 else
                 {
-                    NativeButton(panel, "ItemActionUnavailable", "使用", "bag-button-primary", 1459, 673, 308, 81, null, false, 32, true);
+                    NativeButton(panel, "ItemActionUnavailable", UiText.Get(UiTextIds.UI_GAMEPLAY_0997), "bag-button-primary", 1459, 673, 308, 81, null, false, 32, true);
                 }
             }
         }
@@ -344,11 +345,11 @@ namespace MmorpgClient.UI.Ugui.Gameplay
         private void RenderMissions()
         {
             bool available = _missionFilter == 3;
-            NativeButton(_body, "AcceptedMissions", "已接任务", available ? "mission-tab" : "mission-tab-selected", 191, 93, 267, 68,
+            NativeButton(_body, "AcceptedMissions", UiText.Get(UiTextIds.UI_GAMEPLAY_0998), available ? "mission-tab" : "mission-tab-selected", 191, 93, 267, 68,
                 () => { _missionFilter = 0; _missionScroll = 1; Render(); }, font: 34, jade: !available);
-            NativeButton(_body, "AvailableMissions", "可接任务", available ? "mission-tab-selected" : "mission-tab", 457, 93, 264, 68,
+            NativeButton(_body, "AvailableMissions", UiText.Get(UiTextIds.UI_GAMEPLAY_0999), available ? "mission-tab-selected" : "mission-tab", 457, 93, 264, 68,
                 () => { _missionFilter = 3; _missionScroll = 1; Render(); }, font: 34, jade: available);
-            NativeHit(_body, "RefreshMissions", "刷新任务", 1608, 113, 132, 36, Refresh, !_missionLoading && !_missionActionBusy, 22);
+            NativeHit(_body, "RefreshMissions", UiText.Get(UiTextIds.UI_GAMEPLAY_1000), 1608, 113, 132, 36, Refresh, !_missionLoading && !_missionActionBusy, 22);
             var list = _missions?.Missions.Where(m => (_missionFilter == 0 && (int)m.Status != 0) || (_missionFilter == 1 && (int)m.Status == 1) ||
                 (_missionFilter == 2 && ((int)m.Status == 2 || (int)m.Status == 3)) || (_missionFilter == 3 && (int)m.Status == 0)).OrderBy(m => m.MissionId).ToList() ?? new List<PlayerMissionInfo>();
             if (!list.Any(m => MissionKey(m) == _selectedMission)) _selectedMission = list.Count == 0 ? 0 : MissionKey(list[0]);
@@ -358,14 +359,14 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                 var m = list[i]; bool selected = MissionKey(m) == _selectedMission;
                 var row = NativeButton(rows, "Mission_" + m.Scope + "_" + m.MissionId, "", selected ? "mission-row-selected" : "mission-row", 0, i * 101, 603, 94,
                     () => { _selectedMission = MissionKey(m); _missionObjectiveScroll = 1; Render(); });
-                NativeText(row.transform, "任务", 23, 23, 103, 49, 29, Ink, TextAlignmentOptions.Center);
+                NativeText(row.transform, UiText.Get(UiTextIds.UI_GAMEPLAY_0868), 23, 23, 103, 49, 29, Ink, TextAlignmentOptions.Center);
                 NativeText(row.transform, MissionName(m), 149, 14, 283, 61, 33, selected ? Cream : Ink);
-                NativeText(row.transform, _missionTracking.IsTracked(MissionKey(m)) ? "追踪中" : MissionStatus(m.Status), 422, 26, selected ? 91 : 157, 41, 26, selected ? Cream : Ink, TextAlignmentOptions.MidlineRight);
+                NativeText(row.transform, _missionTracking.IsTracked(MissionKey(m)) ? UiText.Get(UiTextIds.UI_GAMEPLAY_1001) : MissionStatus(m.Status), 422, 26, selected ? 91 : 157, 41, 26, selected ? Cream : Ink, TextAlignmentOptions.MidlineRight);
                 if (selected) NativeArt(row.transform, "mission-selected-circle", 521, 18, 64, 62).name = "MissionSelectionMark";
             }
-            NativeText(_body, "任务数量 " + list.Count, 207, 688, 233, 51, 28);
-            string[] statuses = { "全部任务", "进行中", "已达成", "待开启" };
-            NativeButton(_body, "MissionFilterMenu", "筛选·" + statuses[_missionFilter], "mission-tab", 1467, 113, 133, 36,
+            NativeText(_body, UiText.Get(UiTextIds.UI_GAMEPLAY_1002) + list.Count, 207, 688, 233, 51, 28);
+            string[] statuses = { UiText.Get(UiTextIds.UI_GAMEPLAY_1003), UiText.Get(UiTextIds.GAME_FESTIVALBEAST_0121), UiText.Get(UiTextIds.UI_GAMEPLAY_1004), UiText.Get(UiTextIds.UI_GAMEPLAY_0866) };
+            NativeButton(_body, "MissionFilterMenu", UiText.Get(UiTextIds.UI_GAMEPLAY_1005) + statuses[_missionFilter], "mission-tab", 1467, 113, 133, 36,
                 () => { _missionFilterMenu = !_missionFilterMenu; Render(); }, font: 20);
             if (_missionFilterMenu)
                 for (int i = 0; i < statuses.Length; ++i)
@@ -374,7 +375,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                     NativeButton(_body, "MissionStatusFilter_" + i, statuses[i], _missionFilter == i ? "mission-tab-selected" : "mission-tab",
                         1467, 155 + i * 53, 270, 53, () => { _missionFilter = filter; _missionFilterMenu = false; _missionScroll = 1; Render(); }, font: 26, jade: _missionFilter == i);
                 }
-            if (list.Count == 0) NativeStatus(_missionLoading ? "正在展开手札…" : !string.IsNullOrEmpty(_missionError) ? "任务暂未同步，请刷新重试" : "这页手札还没有记录", 207, 377, 540);
+            if (list.Count == 0) NativeStatus(_missionLoading ? UiText.Get(UiTextIds.UI_GAMEPLAY_1006) : !string.IsNullOrEmpty(_missionError) ? UiText.Get(UiTextIds.UI_GAMEPLAY_1007) : UiText.Get(UiTextIds.UI_GAMEPLAY_1008), 207, 377, 540);
             var detail = list.FirstOrDefault(m => MissionKey(m) == _selectedMission);
             if (detail == null) return;
             var missionName = NativeText(_body, MissionName(detail), 841, 111, 740, 76, 46);
@@ -383,8 +384,8 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             NativeArt(_body, "mission-badge", badgeX, 127, 126, 52);
             var badgeText = NativeText(_body, MissionStatus(detail.Status), badgeX + 15, 131, 96, 45, 20, Ink, TextAlignmentOptions.Center);
             badgeText.enableAutoSizing = true; badgeText.fontSizeMin = 16; badgeText.fontSizeMax = 20;
-            NativeParagraph(_body, string.IsNullOrWhiteSpace(detail.Description) ? "暂无任务说明。" : detail.Description, 852, 202, 872, 85, 28, Ink);
-            NativeText(_body, "任务目标", 861, 286, 301, 45, 33);
+            NativeParagraph(_body, string.IsNullOrWhiteSpace(detail.Description) ? UiText.Get(UiTextIds.UI_GAMEPLAY_1009) : detail.Description, 852, 202, 872, 85, 28, Ink);
+            NativeText(_body, UiText.Get(UiTextIds.UI_GAMEPLAY_1010), 861, 286, 301, 45, 33);
             var objectives = NativeScroll(_body, "MissionObjectivesScroll", 854, 337, 872, 108, 108, _missionObjectiveScroll, p => _missionObjectiveScroll = p);
             float goalY = 0;
             for (int i = 0; i < detail.Objectives.Count; ++i)
@@ -392,29 +393,29 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                 var goal = detail.Objectives[i];
                 var stateArt = EquipUiSkin.Art(objectives, goal.Completed ? "checkbox_on" : "checkbox_off", 12, goalY + 7, 32, 32, Gold);
                 stateArt.name = "MissionObjectiveState_" + goal.ObjectiveIndex;
-                var goalText = NativeText(objectives, string.IsNullOrWhiteSpace(goal.Description) ? $"目标 {(ulong)goal.ObjectiveIndex + 1}" : goal.Description, 70, goalY, 610, 54, 29, wrap: true);
+                var goalText = NativeText(objectives, string.IsNullOrWhiteSpace(goal.Description) ? UiText.Format(UiTextIds.UI_GAMEPLAY_1011,(ulong)goal.ObjectiveIndex + 1) : goal.Description, 70, goalY, 610, 54, 29, wrap: true);
                 float goalHeight = Math.Max(54, goalText.GetPreferredValues(goalText.text, 610, float.PositiveInfinity).y + 6);
                 goalText.rectTransform.sizeDelta = new Vector2(610, goalHeight);
-                NativeText(objectives, goal.Target > 0 ? $"{goal.Progress}/{goal.Target}" : goal.Completed ? "已达成" : "数量待确认", 691, goalY, 166, 50, 28, Ink, TextAlignmentOptions.MidlineRight);
+                NativeText(objectives, goal.Target > 0 ? $"{goal.Progress}/{goal.Target}" : goal.Completed ? UiText.Get(UiTextIds.UI_GAMEPLAY_1004) : UiText.Get(UiTextIds.UI_GAMEPLAY_1012), 691, goalY, 166, 50, 28, Ink, TextAlignmentOptions.MidlineRight);
                 goalY += goalHeight;
             }
             objectives.sizeDelta = new Vector2(872, Math.Max(108, goalY));
             objectives.GetComponentInParent<ScrollRect>().verticalNormalizedPosition = _missionObjectiveScroll;
-            if (detail.Objectives.Count == 0) NativeText(objectives, "暂无目标记录", 20, 0, 820, 55, 27, Muted);
-            NativeText(_body, "任务奖励", 862, 455, 300, 44, 33);
-            NativeText(_body, detail.RewardId == 0 ? "本任务未配置奖励" : "完成后由服务器发放奖励", 871, 516, 603, 47, 28, Muted);
-            string reason = !string.IsNullOrWhiteSpace(_missionError) ? _missionError : _missionActionBusy ? "正在处理任务，请稍候…" :
-                !string.IsNullOrWhiteSpace(detail.UnavailableReason) ? detail.UnavailableReason : detail.CanClaim ? "目标已达成，可以领取奖励" : detail.CanAccept ? "准备妥当，便可开始此行" : "目标进度以当前手札为准";
+            if (detail.Objectives.Count == 0) NativeText(objectives, UiText.Get(UiTextIds.UI_GAMEPLAY_1013), 20, 0, 820, 55, 27, Muted);
+            NativeText(_body, UiText.Get(UiTextIds.UI_GAMEPLAY_1014), 862, 455, 300, 44, 33);
+            NativeText(_body, detail.RewardId == 0 ? UiText.Get(UiTextIds.UI_GAMEPLAY_1015) : UiText.Get(UiTextIds.UI_GAMEPLAY_1016), 871, 516, 603, 47, 28, Muted);
+            string reason = !string.IsNullOrWhiteSpace(_missionError) ? _missionError : _missionActionBusy ? UiText.Get(UiTextIds.UI_GAMEPLAY_0880) :
+                !string.IsNullOrWhiteSpace(detail.UnavailableReason) ? detail.UnavailableReason : detail.CanClaim ? UiText.Get(UiTextIds.UI_GAMEPLAY_1017) : detail.CanAccept ? UiText.Get(UiTextIds.UI_GAMEPLAY_1018) : UiText.Get(UiTextIds.UI_GAMEPLAY_1019);
             NativeParagraph(_body, reason, 873, 573, 603, 79, 25, !string.IsNullOrWhiteSpace(_missionError) ? QdaoUguiTheme.Html("#9A442D") : Muted);
             bool tracked = _missionTracking.IsTracked(MissionKey(detail));
             var tracking = NativeHit(_body, "TrackMission", "", 858, 687, 210, 50,
                 () => { _missionTracking.Toggle(detail); TrackingChanged?.Invoke(tracked ? null : detail); Render(); }, (int)detail.Status == 1 || (int)detail.Status == 3 || tracked);
             EquipUiSkin.Art(tracking.transform, tracked ? "checkbox_on" : "checkbox_off", 0, 0, 44, 44, Gold).name = "AutoTrackState";
-            NativeText(tracking.transform, tracked ? "取消追踪" : "追踪任务", 60, 0, 150, 44, 31);
-            NativeButton(_body, "MissionMap", "查看地图", "mission-button-normal", 1190, 678, 264, 71, null, false, 32);
+            NativeText(tracking.transform, tracked ? UiText.Get(UiTextIds.UI_GAMEPLAY_1020) : UiText.Get(UiTextIds.UI_GAMEPLAY_1021), 60, 0, 150, 44, 31);
+            NativeButton(_body, "MissionMap", UiText.Get(UiTextIds.UI_GAMEPLAY_1022), "mission-button-normal", 1190, 678, 264, 71, null, false, 32);
             bool claim = detail.CanClaim || (int)detail.Status == 3;
             bool action = claim || detail.CanAccept || (int)detail.Status == 0;
-            NativeButton(_body, "MissionAction", _missionActionBusy ? "处理中…" : claim ? "领取奖励" : action ? "接取任务" : "前往任务", "mission-button-primary", 1462, 672, 316, 82,
+            NativeButton(_body, "MissionAction", _missionActionBusy ? UiText.Get(UiTextIds.UI_GAMEPLAY_0166) : claim ? UiText.Get(UiTextIds.UI_GAMEPLAY_0908) : action ? UiText.Get(UiTextIds.UI_GAMEPLAY_1023) : UiText.Get(UiTextIds.UI_GAMEPLAY_1024), "mission-button-primary", 1462, 672, 316, 82,
                 () => { if (claim) MissionClaimRequested?.Invoke(detail.Scope, detail.MissionId); else MissionAcceptRequested?.Invoke(detail.Scope, detail.MissionId); },
                 action && !_missionActionBusy && !_missionLoading && (claim ? detail.CanClaim : detail.CanAccept), 36, true);
         }

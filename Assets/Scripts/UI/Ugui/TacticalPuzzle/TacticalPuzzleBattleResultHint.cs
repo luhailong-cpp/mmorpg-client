@@ -6,6 +6,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 using static MmorpgClient.UI.Ugui.TacticalPuzzle.TacticalPuzzleUiArt;
+using MmorpgClient.Localization;
 
 namespace MmorpgClient.UI.Ugui.TacticalPuzzle
 {
@@ -44,15 +45,15 @@ namespace MmorpgClient.UI.Ugui.TacticalPuzzle
             _subtitle = Label("Subtitle", _root, 68f, 38f, 736f, 22f, "", 15f, Sub);
 
             float btnY = 64f;
-            _retryButton = ActionButton("RetryPuzzle", _root, 18f, btnY, 146f, 44f, "再试一次", 17f,
+            _retryButton = ActionButton("RetryPuzzle", _root, 18f, btnY, 146f, 44f, UiText.Get(UiTextIds.UI_TACTICALPUZZLE_0001), 17f,
                 primary: true, interactable: true, HandleRetry);
-            _solutionButton = ActionButton("WatchPuzzleSolution", _root, 174f, btnY, 152f, 44f, "看标准解", 17f,
+            _solutionButton = ActionButton("WatchPuzzleSolution", _root, 174f, btnY, 152f, 44f, UiText.Get(UiTextIds.UI_SOCIAL_0155), 17f,
                 primary: false, interactable: true, HandleWatchSolution, LoadSlice("icon_puzzle_solution"));
-            _likeButton = ActionButton("LikePuzzle", _root, 336f, btnY, 134f, 44f, "点赞好题", 17f,
+            _likeButton = ActionButton("LikePuzzle", _root, 336f, btnY, 134f, 44f, UiText.Get(UiTextIds.UI_TACTICALPUZZLE_0002), 17f,
                 primary: false, interactable: true, HandleLike, LoadSlice("icon_puzzle_like"));
-            _shareButton = ActionButton("SharePuzzle", _root, 480f, btnY, 144f, 44f, "分享残局", 17f,
+            _shareButton = ActionButton("SharePuzzle", _root, 480f, btnY, 144f, 44f, UiText.Get(UiTextIds.UI_TACTICALPUZZLE_0003), 17f,
                 primary: false, interactable: true, HandleShare);
-            _hallButton = ActionButton("OpenPuzzleHall", _root, 634f, btnY, 168f, 44f, "返回残局坊", 17f,
+            _hallButton = ActionButton("OpenPuzzleHall", _root, 634f, btnY, 168f, 44f, UiText.Get(UiTextIds.UI_TACTICALPUZZLE_0004), 17f,
                 primary: false, interactable: true, HandleOpenHall);
 
             Hide();
@@ -73,23 +74,23 @@ namespace MmorpgClient.UI.Ugui.TacticalPuzzle
                 && ((settlement.Outcome == eBattleOutcome.BattleOutcomeSideAWin && settlement.PlayerTeamIndex == 0u)
                     || (settlement.Outcome == eBattleOutcome.BattleOutcomeSideBWin && settlement.PlayerTeamIndex == 1u));
 
-            string title = string.IsNullOrWhiteSpace(ctx.PuzzleTitle) ? $"残局#{ctx.PuzzleId}" : ctx.PuzzleTitle;
+            string title = string.IsNullOrWhiteSpace(ctx.PuzzleTitle) ? UiText.Format(UiTextIds.UI_TACTICALPUZZLE_0005,ctx.PuzzleId) : ctx.PuzzleTitle;
             ulong myId = AppBootstrap.Instance?.GameClient?.PlayerId ?? 0ul;
             bool isAuthor = ctx.AuthorPlayerId != 0ul && ctx.AuthorPlayerId == myId;
 
             if (ctx.IsAuthorVerify)
             {
-                _headline.text = _won ? $"「{title}」自证通关，已自动发布全服！" : $"「{title}」自证未通过";
+                _headline.text = _won ? UiText.Format(UiTextIds.UI_TACTICALPUZZLE_0006,title) : UiText.Format(UiTextIds.UI_TACTICALPUZZLE_0007,title);
                 _subtitle.text = _won
-                    ? $"作者标准解法已留档（{_totalRounds}回合），全服道友现在可以挑战并观摩你的解法。"
-                    : "可在回合上限内再试一次，或回残局坊调整盘面参数。";
+                    ? UiText.Format(UiTextIds.UI_TACTICALPUZZLE_0008,_totalRounds)
+                    : UiText.Get(UiTextIds.UI_TACTICALPUZZLE_0009);
             }
             else
             {
-                _headline.text = _won ? $"「{title}」破局成功（{_totalRounds}回合）！" : $"「{title}」暂未破局";
+                _headline.text = _won ? UiText.Format(UiTextIds.UI_TACTICALPUZZLE_0010,title,_totalRounds) : UiText.Format(UiTextIds.UI_TACTICALPUZZLE_0011,title);
                 _subtitle.text = _won
-                    ? "公平模板残局 · 零消耗零战力通胀 · 喜欢这道奇局记得点赞或分享给仙友！"
-                    : "解不开时可点击「看标准解」观摩作者自证录像学习套路。";
+                    ? UiText.Get(UiTextIds.UI_TACTICALPUZZLE_0012)
+                    : UiText.Get(UiTextIds.UI_TACTICALPUZZLE_0013);
             }
 
             _solutionButton.interactable = !ctx.IsAuthorVerify;

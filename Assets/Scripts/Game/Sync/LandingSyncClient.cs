@@ -6,6 +6,7 @@ using MmorpgClient.Game.Guild;
 using MmorpgClient.Game.Social;
 using MmorpgClient.Game.Team;
 using MmorpgClient.Net;
+using MmorpgClient.Localization;
 
 namespace MmorpgClient.Game.Sync
 {
@@ -259,7 +260,7 @@ namespace MmorpgClient.Game.Sync
             ObserveLanding();
             if (_player == 0) return;
             float now = _clock();
-            if (_awaiting && now >= _deadline) Fail(now, "等待摘要推送超时");
+            if (_awaiting && now >= _deadline) Fail(now, UiText.Get(UiTextIds.GAME_SYNC_0001));
             if (!_awaiting && !_hasDigest && now >= _nextAttemptAt) SendRequest(now);
             DeliverDirty();
         }
@@ -374,7 +375,7 @@ namespace MmorpgClient.Game.Sync
             ++_pushesReceived;
             ObserveLanding();
             if (!_awaiting || !StampIsCurrent()) return;
-            Fail(_clock(), $"请求被拒绝 tip={tipId}");
+            Fail(_clock(), UiText.Format(UiTextIds.GAME_SYNC_0002,tipId));
         }
 
         /// <summary>NotifySyncDigest:摘要推送。</summary>

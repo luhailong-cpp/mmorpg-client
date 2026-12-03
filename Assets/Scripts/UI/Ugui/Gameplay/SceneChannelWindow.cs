@@ -7,6 +7,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 using static MmorpgClient.UI.Ugui.Gameplay.GameplayUiArt;
+using MmorpgClient.Localization;
 
 namespace MmorpgClient.UI.Ugui.Gameplay
 {
@@ -57,15 +58,15 @@ namespace MmorpgClient.UI.Ugui.Gameplay
         public const string CurrentTagName = "SceneChannelCurrentTag";
         public const string EmptyLabelName = "SceneChannelEmpty";
 
-        public const string TitleText = "选择线路";
-        public const string CurrentTagText = "当前";
-        public const string SwitchingRowText = "切换中…";
-        public const string LoadingText = "正在获取线路…";
-        public const string NoDirectoryText = "当前场景暂无线路信息。";
-        public const string SingleLineHint = "当前地图只有一条线路。";
-        public const string PickHint = "选中流畅或繁忙的线路，确认后切换。";
-        public const string RefreshText = "刷新";
-        public const string RefreshingText = "获取中…";
+        public static string TitleText => UiText.Get(UiTextIds.UI_GAMEPLAY_1085);
+        public static string CurrentTagText => UiText.Get(UiTextIds.GAME_SOCIAL_0050);
+        public static string SwitchingRowText => UiText.Get(UiTextIds.UI_GAMEPLAY_0643);
+        public static string LoadingText => UiText.Get(UiTextIds.UI_GAMEPLAY_1086);
+        public static string NoDirectoryText => UiText.Get(UiTextIds.UI_GAMEPLAY_1087);
+        public static string SingleLineHint => UiText.Get(UiTextIds.UI_GAMEPLAY_1088);
+        public static string PickHint => UiText.Get(UiTextIds.UI_GAMEPLAY_1089);
+        public static string RefreshText => UiText.Get(UiTextIds.UI_BATTLE_0456);
+        public static string RefreshingText => UiText.Get(UiTextIds.UI_GAMEPLAY_1090);
 
         private const float FrameWidth = 1931, FrameHeight = 814;
         private const float ListX = 363, ListY = 159;
@@ -120,12 +121,12 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             _current=Text(frame,"",600,112,730,40,26,Ink,alignment:TextAlignmentOptions.Center);_current.name="SceneChannelCurrent";
             _list=QdaoUguiFactory.CreateRect("SceneChannelLines",frame,ListX,ListY,ListWidth,ListHeight);
             _status=Text(frame,"",375,660,1180,29,20,Muted,alignment:TextAlignmentOptions.Center);_status.name="SceneChannelStatus";
-            _previous=FidelityButton(frame,"上一页",375,FooterY,90,45,()=>MovePage(-1),false,17);_previous.name=PreviousPageButtonName;
+            _previous=FidelityButton(frame,UiText.Get(UiTextIds.UI_CORELOOP_0296),375,FooterY,90,45,()=>MovePage(-1),false,17);_previous.name=PreviousPageButtonName;
             _pageLabel=Text(frame,"",468,FooterY,100,45,23,Muted,alignment:TextAlignmentOptions.Center);_pageLabel.name="SceneChannelPage";
-            _next=FidelityButton(frame,"下一页",570,FooterY,90,45,()=>MovePage(1),false,17);_next.name=NextPageButtonName;
+            _next=FidelityButton(frame,UiText.Get(UiTextIds.UI_CORELOOP_0297),570,FooterY,90,45,()=>MovePage(1),false,17);_next.name=NextPageButtonName;
             // 透明去底后的 scene_skin 底栏按钮为空底，使用透明控件切片与原生中文文案。
-            var close=FidelityButton(frame,"取消",673,686,263,69,Hide,false,32);close.name=CloseButtonName;
-            _confirm=FidelityButton(frame,"确认",989,686,270,69,ConfirmSelection,true,32);_confirm.name=ConfirmButtonName;
+            var close=FidelityButton(frame,UiText.Get(UiTextIds.COMMON_CANCEL),673,686,263,69,Hide,false,32);close.name=CloseButtonName;
+            _confirm=FidelityButton(frame,UiText.Get(UiTextIds.UI_CORELOOP_0287),989,686,270,69,ConfirmSelection,true,32);_confirm.name=ConfirmButtonName;
             var confirmColors=_confirm.colors;confirmColors.disabledColor=new Color(.72f,.72f,.68f,.82f);_confirm.colors=confirmColors;
             _refresh=FidelityButton(frame,"",1350,695,154,45,null,false,21);_refresh.name=RefreshButtonName;
             var unusedLabel=_refresh.GetComponentInChildren<TMP_Text>();if(unusedLabel!=null)unusedLabel.enabled=false;
@@ -253,7 +254,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             var context = _view.Context;
             uint current = SceneChannelModels.CurrentChannelNo(lines);
             _current.text = !context.HasDirectory ? ""
-                : "当前场景：" + (current != 0 ? SceneChannelModels.LineName(current) : "未知");
+                : UiText.Get(UiTextIds.UI_GAMEPLAY_1091) + (current != 0 ? SceneChannelModels.LineName(current) : UiText.Get(UiTextIds.GAME_JUBAOZHAI_0087));
 
             PageCount = Math.Max(1, (lines.Count + LinesPerPage - 1) / LinesPerPage);
             PageIndex = Mathf.Clamp(PageIndex, 0, PageCount - 1);

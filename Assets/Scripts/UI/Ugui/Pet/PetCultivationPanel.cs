@@ -8,6 +8,7 @@ using MmorpgClient.World;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+using MmorpgClient.Localization;
 
 namespace MmorpgClient.UI.Ugui.Pet
 {
@@ -235,10 +236,10 @@ namespace MmorpgClient.UI.Ugui.Pet
                     Selected.Dimensions.Any(d => !_baseline.TryGetValue(d.DimensionId, out var value) || value != d.Allocated))) ||
                 (Selected != null && (DraftCount > Selected.RemainingPoints || Selected.Dimensions.Any(d =>
                     _draft.TryGetValue(d.DimensionId, out var increment) && d.Cap != 0 && (ulong)d.Allocated + increment > d.Cap)));
-            if (changed && _draft.Count != 0) _message = "宝宝属性已更新，本次草稿已撤回，请按最新属性重新分配。";
+            if (changed && _draft.Count != 0) _message = UiText.Get(UiTextIds.UI_PET_0042);
             if (changed) _draft.Clear();
             RememberBaseline();
-            if (list == null) { _draft.Clear(); _message = "连接已断开，宝宝信息未同步。"; }
+            if (list == null) { _draft.Clear(); _message = UiText.Get(UiTextIds.UI_PET_0043); }
             Render();
             if (_page == PetCultivationPage.Skills && previous != _selectedPetId) RefreshSkills();
         }
@@ -264,7 +265,7 @@ namespace MmorpgClient.UI.Ugui.Pet
             if (_selectedPetId == id) return;
             if (BattleLocked && HasDraft)
             {
-                _message = "已保留当前宝宝的加点草稿；战斗结束后再切换宝宝。";
+                _message = UiText.Get(UiTextIds.UI_PET_0044);
                 RefreshFields();
                 return;
             }
@@ -274,7 +275,7 @@ namespace MmorpgClient.UI.Ugui.Pet
 
         private void Navigate(Action action, Func<bool> canDiscard = null)
         {
-            if (_client?.Busy == true || SkillState?.IsBusy == true) { _message = "正在等待服务器确认，请稍候。"; RefreshFields(); return; }
+            if (_client?.Busy == true || SkillState?.IsBusy == true) { _message = UiText.Get(UiTextIds.UI_PET_0045); RefreshFields(); return; }
             if (!HasDraft) { action(); return; }
             _afterDiscard = action;
             _canDiscard = canDiscard;
@@ -289,11 +290,11 @@ namespace MmorpgClient.UI.Ugui.Pet
             blocker.color = ModalDim;
             blocker.raycastTarget = true;
             var box = Art("PetDraftBox", _leaveDialog, Mathf.Round((_width - 680f) * 0.5f), 390f, 680f, 300f, "guild_announcement", true).rectTransform;
-            Label("DraftQuestion", box, 55f, 44f, 570f, 96f, "尚有未保存的加点\n返回继续分配，或放弃本次草稿。",
+            Label("DraftQuestion", box, 55f, 44f, 570f, 96f, UiText.Get(UiTextIds.UI_PET_0046),
                 26f, Ink, TextAlignmentOptions.Center, wrap: true);
-            ActionButton("KeepDraft", box, 68f, 184f, 250f, 58f, "继续分配", true,
+            ActionButton("KeepDraft", box, 68f, 184f, 250f, 58f, UiText.Get(UiTextIds.UI_PET_0047), true,
                 () => { _leaveDialog.gameObject.SetActive(false); _afterDiscard = null; _canDiscard = null; }, null, 24f);
-            ActionButton("DiscardAndLeave", box, 362f, 184f, 250f, 58f, "放弃并离开", false,
+            ActionButton("DiscardAndLeave", box, 362f, 184f, 250f, 58f, UiText.Get(UiTextIds.UI_PET_0048), false,
                 () =>
                 {
                     _leaveDialog.gameObject.SetActive(false);
@@ -328,14 +329,14 @@ namespace MmorpgClient.UI.Ugui.Pet
             _shell = CreateCenteredShell("PetCultivationShell", _root);
             Art("CultivationFrame", _shell, 0f, 0f, ShellNativeWidth, ShellNativeHeight, "guild_empty_shell");
             Art("CultivationFrameInput", _shell, 125f, 70f, 1660f, 712f, "shell-close-hit", true);
-            Label("CultivationTitle", _shell, 726f, 20f, 480f, 62f, "宝宝培养", 44f, TitleCream,
+            Label("CultivationTitle", _shell, 726f, 20f, 480f, 62f, UiText.Get(UiTextIds.UI_PET_0049), 44f, TitleCream,
                 TextAlignmentOptions.Center, role: QdaoUiTypographyRole.Title);
             ActionButton("CultivationClose", _shell, 1780f, 22f, 88f, 84f, "", false, RequestClose, "shell-close-hit");
 
             _body = Rect("CultivationBody", _shell, 0f, 0f, ShellNativeWidth, ShellNativeHeight);
 
             // 顶排 4 页签严格对齐帮会原图 guild_tab_normal 273×62 / guild_tab_selected 273×65 原生比例
-            string[] tabs = { "属性", "加点", "技能", "条目点" };
+            string[] tabs = { UiText.Get(UiTextIds.UI_ATTRIBUTE_0031), UiText.Get(UiTextIds.UI_ATTRIBUTE_0110), UiText.Get(UiTextIds.GAME_SKILLS_0088), UiText.Get(UiTextIds.UI_PET_0050) };
             for (int i = 0; i < tabs.Length; ++i)
             {
                 var page = (PetCultivationPage)i;
@@ -352,7 +353,7 @@ namespace MmorpgClient.UI.Ugui.Pet
             }
 
             // 左栏：我的宝宝 + 底部当前灵阶/展示宣纸卡（按宠物数自适应布局，单宠/双宠亦如帮会原图左栏般饱满有重心）
-            Label("PetRosterHeadingText", _shell, LeftColX + 10f, 172f, 160f, 40f, "我的宝宝", 30f, Green, role: QdaoUiTypographyRole.Heading);
+            Label("PetRosterHeadingText", _shell, LeftColX + 10f, 172f, 160f, 40f, UiText.Get(UiTextIds.UI_PET_0051), 30f, Green, role: QdaoUiTypographyRole.Heading);
             GuildUiArt.Line(_shell, "PetRosterHeadingRule", LeftColX + 162f, 192f, LeftColWidth - 168f);
             int petCount = _list?.Pets.Count ?? 0;
             float rosterHeight = petCount == 1 ? 116f : petCount == 2 ? 228f : 342f;
@@ -367,24 +368,24 @@ namespace MmorpgClient.UI.Ugui.Pet
                 const float btnGap = 12f;
                 float sideW = canAscendNow ? 152f : 173f;
                 float ascendW = LeftColWidth - sideW * 2f - btnGap * 2f;
-                _more = ActionButton("PetMore", _shell, LeftColX, FooterSecondaryY, sideW, FooterSecondaryHeight, "更多培养", false,
+                _more = ActionButton("PetMore", _shell, LeftColX, FooterSecondaryY, sideW, FooterSecondaryHeight, UiText.Get(UiTextIds.UI_PET_0052), false,
                     () => { if (!BattleLocked) Navigate(() => { Hide(); _openMore(); }); }, null, 22f);
-                ActionButton("PetBadgeExplain", _shell, LeftColX + sideW + btnGap, FooterSecondaryY, sideW, FooterSecondaryHeight, "五阶徽章", false,
+                ActionButton("PetBadgeExplain", _shell, LeftColX + sideW + btnGap, FooterSecondaryY, sideW, FooterSecondaryHeight, UiText.Get(UiTextIds.UI_PET_0053), false,
                     () => { _badgesVisible = true; BuildBadges(); }, null, 22f);
                 _ascendEntry = ActionButton("PetAscendTier", _shell, LeftColX + (sideW + btnGap) * 2f,
                     canAscendNow ? FooterPrimaryY : FooterSecondaryY, ascendW, canAscendNow ? FooterPrimaryHeight : FooterSecondaryHeight,
-                    Selected?.CultivationTier >= 5 ? "已达巅峰" : "灵阶突破", canAscendNow, OpenAscendDialog, null, canAscendNow ? 25f : 22f);
+                    Selected?.CultivationTier >= 5 ? UiText.Get(UiTextIds.UI_PET_0054) : UiText.Get(UiTextIds.UI_PET_0023), canAscendNow, OpenAscendDialog, null, canAscendNow ? 25f : 22f);
             }
             else
             {
                 const float btnGap = 14f;
                 float badgeW = canAscendNow ? 246f : 265f;
                 float ascendW = LeftColWidth - badgeW - btnGap;
-                ActionButton("PetBadgeExplain", _shell, LeftColX, FooterSecondaryY, badgeW, FooterSecondaryHeight, "徽章说明", false,
+                ActionButton("PetBadgeExplain", _shell, LeftColX, FooterSecondaryY, badgeW, FooterSecondaryHeight, UiText.Get(UiTextIds.UI_PET_0055), false,
                     () => { _badgesVisible = true; BuildBadges(); }, null, 24f);
                 _ascendEntry = ActionButton("PetAscendTier", _shell, LeftColX + badgeW + btnGap,
                     canAscendNow ? FooterPrimaryY : FooterSecondaryY, ascendW, canAscendNow ? FooterPrimaryHeight : FooterSecondaryHeight,
-                    Selected?.CultivationTier >= 5 ? "已达巅峰" : "灵阶突破", canAscendNow, OpenAscendDialog, null, canAscendNow ? 26f : 24f);
+                    Selected?.CultivationTier >= 5 ? UiText.Get(UiTextIds.UI_PET_0054) : UiText.Get(UiTextIds.UI_PET_0023), canAscendNow, OpenAscendDialog, null, canAscendNow ? 26f : 24f);
             }
 
             _status = Label("PetCultivationStatus", _shell, RightColX + 4f, 673f, RightColWidth - 8f, 24f, "", 18f, Muted);
@@ -410,7 +411,7 @@ namespace MmorpgClient.UI.Ugui.Pet
             content.sizeDelta = new Vector2(width, Mathf.Max(viewportHeight, count == 0 ? viewportHeight : (count - 1) * rowStride + rowHeight));
             if (count == 0)
                 Label("PetRosterEmpty", content, 20f, 110f, width - 40f, 120f,
-                    _client?.ListRequestPending == true ? "正在同步宝宝信息…" : "暂无宝宝\n获得宝宝后可在此培养",
+                    _client?.ListRequestPending == true ? UiText.Get(UiTextIds.UI_PET_0056) : UiText.Get(UiTextIds.UI_PET_0057),
                     24f, Muted, TextAlignmentOptions.Center, wrap: true);
             for (int i = 0; i < count; ++i)
             {
@@ -428,10 +429,10 @@ namespace MmorpgClient.UI.Ugui.Pet
                 Label("PetName" + i, parent, 146f, 13f, width - 252f, 42f, pet.Name, 29f,
                     selected ? Green : RichInk, role: QdaoUiTypographyRole.Heading);
                 Label("PetLevel" + i, parent, 146f, 60f, width - 258f, 32f,
-                    $"{pet.Level}级 · {(string.IsNullOrEmpty(pet.CultivationTierName) ? "—" : pet.CultivationTierName)}", 20f,
+                    UiText.Format(UiTextIds.UI_PET_0058,pet.Level,(string.IsNullOrEmpty(pet.CultivationTierName) ? "—" : pet.CultivationTierName)), 20f,
                     selected ? SelectedInk : Ink);
                 // 保持 18px 精确右内距，防止边框裁字并满足布局断言
-                Label("PetState" + i, parent, width - 102f, 60f, 84f, 32f, pet.IsActive ? "出战" : "休息", 20f,
+                Label("PetState" + i, parent, width - 102f, 60f, 84f, 32f, pet.IsActive ? UiText.Get(UiTextIds.UI_PET_0059) : UiText.Get(UiTextIds.UI_PET_0060), 20f,
                     pet.IsActive ? Green : Muted, TextAlignmentOptions.MidlineRight);
                 GuildUiArt.Line(parent, "PetRosterRule" + i, 4f, rowHeight - 2f, width - 8f);
             }
@@ -443,16 +444,16 @@ namespace MmorpgClient.UI.Ugui.Pet
             var card = Art("PetTierSummaryCard", _shell, x, topY, width, height, "guild_announcement").rectTransform;
             var pet = Selected;
             string artKey = pet == null ? "normal" : (!string.IsNullOrEmpty(pet.CultivationArtKey) ? pet.CultivationArtKey : TierArtKey(pet.CultivationTier));
-            string tierName = string.IsNullOrEmpty(pet?.CultivationTierName) ? "普通" : pet.CultivationTierName;
-            string tierGlyph = !string.IsNullOrEmpty(tierName) ? tierName.Substring(0, 1) : "普";
+            string tierName = string.IsNullOrEmpty(pet?.CultivationTierName) ? UiText.Get(UiTextIds.GAME_JIANGHU_0046) : pet.CultivationTierName;
+            string tierGlyph = !string.IsNullOrEmpty(tierName) ? tierName.Substring(0, 1) : UiText.Get(UiTextIds.UI_PET_0061);
             string growthText = pet != null && pet.Growth > 0 ? $"{pet.Growth / 100f:0.##}%" : "—";
             string budgetText = EntryState != null
-                ? $"{EntryState.TotalPoints}点（剩余 {EntryState.RemainingPoints}）"
+                ? UiText.Format(UiTextIds.UI_PET_0062,EntryState.TotalPoints,EntryState.RemainingPoints)
                 : "—";
             string nextHint = pet == null ? ""
-                : pet.CultivationTier >= 5 ? "已达巅峰圣兽，享满额条目预算加成"
-                : HasNextTier(pet) ? $"下阶：{pet.NextTier.NextTierName}（需 {pet.NextTier.MinPetLevel} 级 · {(pet.NextTier.CanAscend ? "已可突破" : "暂未达标")}）"
-                : "提升等级并收集悟道残页可进行灵阶突破";
+                : pet.CultivationTier >= 5 ? UiText.Get(UiTextIds.UI_PET_0063)
+                : HasNextTier(pet) ? UiText.Format(UiTextIds.UI_PET_0066,pet.NextTier.NextTierName,pet.NextTier.MinPetLevel,(pet.NextTier.CanAscend ? UiText.Get(UiTextIds.UI_PET_0064) : UiText.Get(UiTextIds.UI_PET_0065)))
+                : UiText.Get(UiTextIds.UI_PET_0067);
             Color nextColor = pet?.NextTier?.CanAscend == true ? Green : Muted;
 
             if (pet != null && height >= 300f)
@@ -462,14 +463,14 @@ namespace MmorpgClient.UI.Ugui.Pet
                     string.IsNullOrEmpty(pet.CultivationArtKey) ? "portrait_frame" : "ring-" + pet.CultivationArtKey);
                 Label("PetTierSummaryTitle", card, 158f, 22f, width - 178f, 40f, pet.Name, 31f, Green, role: QdaoUiTypographyRole.Heading);
                 var pill = Art("PetTierSummaryPill", card, 158f, 68f, 138f, 34f, "stat_field").rectTransform;
-                Label("PetTierSummaryPillText", pill, 6f, 0f, 126f, 34f, tierName + "灵阶", 19f, RichInk, TextAlignmentOptions.Center, role: QdaoUiTypographyRole.Heading);
+                Label("PetTierSummaryPillText", pill, 6f, 0f, 126f, 34f, tierName + UiText.Get(UiTextIds.UI_PET_0068), 19f, RichInk, TextAlignmentOptions.Center, role: QdaoUiTypographyRole.Heading);
                 Label("PetTierSummaryMeta", card, 158f, 108f, width - 178f, 28f,
-                    $"等级 {pet.Level}级 · {(pet.IsActive ? "当前出战" : "休息待命")}", 19f, pet.IsActive ? Green : Muted);
+                    UiText.Format(UiTextIds.UI_PET_0071,pet.Level,(pet.IsActive ? UiText.Get(UiTextIds.UI_PET_0069) : UiText.Get(UiTextIds.UI_PET_0070))), 19f, pet.IsActive ? Green : Muted);
 
                 GuildUiArt.Line(card, "PetSummaryTopRule", 22f, 150f, width - 44f);
-                BuildSummaryInfoRow(card, "PetSummaryGrowth", 162f, width, "成长率", growthText);
-                BuildSummaryInfoRow(card, "PetSummaryBudget", 196f, width, "条目预算", budgetText);
-                BuildSummaryInfoRow(card, "PetSummaryQuality", 230f, width, "灵阶品级", $"{tierName} · 品质 {(pet.Quality > 0 ? pet.Quality.ToString() : "—")}");
+                BuildSummaryInfoRow(card, "PetSummaryGrowth", 162f, width, UiText.Get(UiTextIds.UI_PET_0072), growthText);
+                BuildSummaryInfoRow(card, "PetSummaryBudget", 196f, width, UiText.Get(UiTextIds.UI_PET_0073), budgetText);
+                BuildSummaryInfoRow(card, "PetSummaryQuality", 230f, width, UiText.Get(UiTextIds.UI_PET_0074), UiText.Format(UiTextIds.UI_PET_0075,tierName,(pet.Quality > 0 ? pet.Quality.ToString() : "—")));
                 GuildUiArt.Line(card, "PetSummaryBottomRule", 22f, 268f, width - 44f);
 
                 BuildTierSealDisc(card, "PetTierSummaryBadge", 22f, 280f, 52f, artKey, tierGlyph, 23f);
@@ -482,9 +483,9 @@ namespace MmorpgClient.UI.Ugui.Pet
                 // 双宠模式（高 232px）：中号头像 + 核心摘要 + 灵阶印记
                 CreateCircularMedallion(card, "PetSummaryPortrait", 20f, 14f, 88f, Portrait(pet),
                     string.IsNullOrEmpty(pet.CultivationArtKey) ? "portrait_frame" : "ring-" + pet.CultivationArtKey);
-                Label("PetTierSummaryTitle", card, 122f, 16f, width - 142f, 34f, $"{pet.Name} · {tierName}灵阶", 25f, Green, role: QdaoUiTypographyRole.Heading);
-                Label("PetTierSummaryMeta", card, 122f, 54f, width - 142f, 26f, $"等级 {pet.Level}级 · 成长 {growthText}", 19f, Ink);
-                Label("PetTierSummaryBudgetLine", card, 122f, 82f, width - 142f, 26f, $"条目预算 {budgetText}", 18f, Muted);
+                Label("PetTierSummaryTitle", card, 122f, 16f, width - 142f, 34f, UiText.Format(UiTextIds.UI_PET_0076,pet.Name,tierName), 25f, Green, role: QdaoUiTypographyRole.Heading);
+                Label("PetTierSummaryMeta", card, 122f, 54f, width - 142f, 26f, UiText.Format(UiTextIds.UI_PET_0077,pet.Level,growthText), 19f, Ink);
+                Label("PetTierSummaryBudgetLine", card, 122f, 82f, width - 142f, 26f, UiText.Format(UiTextIds.UI_PET_0078,budgetText), 18f, Muted);
                 GuildUiArt.Line(card, "PetSummaryBottomRule", 20f, 120f, width - 40f);
                 BuildTierSealDisc(card, "PetTierSummaryBadge", 20f, 138f, 58f, artKey, tierGlyph, 25f);
                 Label("PetTierSummaryNext", card, 92f, 138f, width - 112f, 64f, nextHint, 18f, nextColor, wrap: true);
@@ -494,10 +495,10 @@ namespace MmorpgClient.UI.Ugui.Pet
             // 多宠或空列表模式（高 120px）：紧凑宣纸灵阶卡 + 清晰玉印字标
             BuildTierSealDisc(card, "PetTierSummaryBadge", 18f, 22f, 76f, artKey, tierGlyph, 31f);
             Label("PetTierSummaryTitle", card, 108f, 18f, width - 126f, 32f,
-                pet == null ? "当前灵阶 · —" : $"{pet.Name} · {tierName}灵阶", 23f, Green, role: QdaoUiTypographyRole.Heading);
+                pet == null ? UiText.Get(UiTextIds.UI_PET_0079) : UiText.Format(UiTextIds.UI_PET_0076,pet.Name,tierName), 23f, Green, role: QdaoUiTypographyRole.Heading);
             string compactMeta = pet == null
-                ? "请先选择宝宝查看灵阶培养信息"
-                : $"等级 {pet.Level}级 · 成长 {growthText} · 条目预算 {(EntryState != null ? EntryState.TotalPoints + "点" : "—")}";
+                ? UiText.Get(UiTextIds.UI_PET_0080)
+                : UiText.Format(UiTextIds.UI_PET_0082,pet.Level,growthText,(EntryState != null ? EntryState.TotalPoints + UiText.Get(UiTextIds.UI_PET_0081) : "—"));
             Label("PetTierSummaryMeta", card, 108f, 52f, width - 126f, 26f, compactMeta, 18f, Ink);
             Label("PetTierSummaryNext", card, 108f, 80f, width - 126f, 26f, nextHint, 17f, nextColor);
         }
@@ -520,16 +521,16 @@ namespace MmorpgClient.UI.Ugui.Pet
 
         private void BuildFourStats(float x, float width)
         {
-            Label("FourStatsTitle", _body, x + 16f, 172f, 160f, 40f, "四维加点", 32f, Green, role: QdaoUiTypographyRole.Heading);
-            _remaining = Label("FourStatsRemaining", _body, x + 186f, 174f, 280f, 38f, "剩余属性点 —", 25f, Green, role: QdaoUiTypographyRole.Heading);
+            Label("FourStatsTitle", _body, x + 16f, 172f, 160f, 40f, UiText.Get(UiTextIds.UI_ATTRIBUTE_0102), 32f, Green, role: QdaoUiTypographyRole.Heading);
+            _remaining = Label("FourStatsRemaining", _body, x + 186f, 174f, 280f, 38f, UiText.Get(UiTextIds.UI_PET_0083), 25f, Green, role: QdaoUiTypographyRole.Heading);
             _budget = Label("FourStatsBudget", _body, x + width - 468f, 178f, 464f, 32f, "", 20f, Muted, TextAlignmentOptions.MidlineRight);
 
             float rowX = x, rowW = width, current = rowW * .36f, increment = rowW * .61f, after = rowW * .86f;
             Art("FourStatsHeaderBg", _body, rowX, 220f, rowW, 38f, "guild_table_header");
-            Label("FourStatsNameHeader", _body, rowX + 42f, 220f, 180f, 38f, "属性", 21f, Muted);
-            Label("FourStatsCurrentHeader", _body, rowX + current - 80f, 220f, 160f, 38f, "当前投入", 21f, Muted, TextAlignmentOptions.Center);
-            Label("FourStatsIncrementHeader", _body, rowX + increment - 80f, 220f, 160f, 38f, "本次新增", 21f, Muted, TextAlignmentOptions.Center);
-            Label("FourStatsAfterHeader", _body, rowX + after - 80f, 220f, 160f, 38f, "调整后", 21f, Muted, TextAlignmentOptions.Center);
+            Label("FourStatsNameHeader", _body, rowX + 42f, 220f, 180f, 38f, UiText.Get(UiTextIds.UI_ATTRIBUTE_0031), 21f, Muted);
+            Label("FourStatsCurrentHeader", _body, rowX + current - 80f, 220f, 160f, 38f, UiText.Get(UiTextIds.UI_PET_0084), 21f, Muted, TextAlignmentOptions.Center);
+            Label("FourStatsIncrementHeader", _body, rowX + increment - 80f, 220f, 160f, 38f, UiText.Get(UiTextIds.UI_PET_0085), 21f, Muted, TextAlignmentOptions.Center);
+            Label("FourStatsAfterHeader", _body, rowX + after - 80f, 220f, 160f, 38f, UiText.Get(UiTextIds.UI_PET_0086), 21f, Muted, TextAlignmentOptions.Center);
 
             const float rowHeight = 84f;
             const float rowStride = 91f;
@@ -557,12 +558,12 @@ namespace MmorpgClient.UI.Ugui.Pet
             }
             if (count == 0)
                 Label("FourStatsEmpty", content, 20f, 130f, rowW - 40f, 80f,
-                    Selected == null ? "请先选择宝宝" : "暂无可分配维度", 26f, Muted, TextAlignmentOptions.Center);
+                    Selected == null ? UiText.Get(UiTextIds.UI_PET_0087) : UiText.Get(UiTextIds.UI_PET_0088), 26f, Muted, TextAlignmentOptions.Center);
 
-            Label("FourStatsHelp", _body, x + 4f, 642f, width - 8f, 28f, "减号仅撤回本次尚未保存的新增属性点。", 19f, Muted);
-            _save = ActionButton("Confirm", _body, x + width - 484f, FooterPrimaryY, 252f, FooterPrimaryHeight, "保存加点", true, Save, null, 27f);
-            _discard = ActionButton("Discard", _body, x + width - 218f, FooterSecondaryY, 218f, FooterSecondaryHeight, "恢复当前分配", false,
-                () => { if (!CanWrite) return; _draft.Clear(); _message = "已恢复当前分配，未发送保存请求。"; RefreshFields(); }, null, 24f);
+            Label("FourStatsHelp", _body, x + 4f, 642f, width - 8f, 28f, UiText.Get(UiTextIds.UI_PET_0089), 19f, Muted);
+            _save = ActionButton("Confirm", _body, x + width - 484f, FooterPrimaryY, 252f, FooterPrimaryHeight, UiText.Get(UiTextIds.UI_PET_0090), true, Save, null, 27f);
+            _discard = ActionButton("Discard", _body, x + width - 218f, FooterSecondaryY, 218f, FooterSecondaryHeight, UiText.Get(UiTextIds.UI_PET_0091), false,
+                () => { if (!CanWrite) return; _draft.Clear(); _message = UiText.Get(UiTextIds.UI_PET_0092); RefreshFields(); }, null, 24f);
         }
 
         private void Step(uint dimensionId, int delta)
@@ -583,7 +584,7 @@ namespace MmorpgClient.UI.Ugui.Pet
             var target = new Dictionary<uint, uint>();
             foreach (var d in Selected.Dimensions)
                 if (_draft.TryGetValue(d.DimensionId, out var increment)) target[d.DimensionId] = d.Allocated + increment;
-            _allocationPending = true; _message = "正在保存，等待服务器确认…";
+            _allocationPending = true; _message = UiText.Get(UiTextIds.UI_PET_0093);
             int attempt = ++_allocationAttempt;
             ulong petId = _selectedPetId;
             _client.Allocate(petId, target, (success, response) =>
@@ -595,8 +596,8 @@ namespace MmorpgClient.UI.Ugui.Pet
                     returnedPet.Dimensions.Any(d => d.DimensionId == pair.Key && d.Allocated >= pair.Value));
                 var authoritative = response ?? _deferredList ?? _client.Pets;
                 _deferredList = null;
-                if (reached) { _draft.Clear(); _message = "加点已保存，以服务器返回的属性为准。"; }
-                else if (success) _message = "服务器尚未确认目标分配，草稿已保留，可重试。";
+                if (reached) { _draft.Clear(); _message = UiText.Get(UiTextIds.UI_PET_0094); }
+                else if (success) _message = UiText.Get(UiTextIds.UI_PET_0095);
                 if (authoritative != null) ApplyList(authoritative);
                 RefreshFields();
             });
@@ -605,8 +606,8 @@ namespace MmorpgClient.UI.Ugui.Pet
 
         private void RefreshFields()
         {
-            if (_remaining != null) _remaining.text = Selected == null ? "剩余属性点 —" : "剩余属性点 " + Remaining;
-            if (_budget != null) _budget.text = Selected == null ? "原有可分配 — · 本次已分配 —" : $"原有可分配 {Selected.RemainingPoints} · 本次已分配 {DraftCount}";
+            if (_remaining != null) _remaining.text = Selected == null ? UiText.Get(UiTextIds.UI_PET_0083) : UiText.Get(UiTextIds.UI_PET_0096) + Remaining;
+            if (_budget != null) _budget.text = Selected == null ? UiText.Get(UiTextIds.UI_PET_0097) : UiText.Format(UiTextIds.UI_PET_0098,Selected.RemainingPoints,DraftCount);
             foreach (var row in _statRows)
             {
                 _draft.TryGetValue(row.Dimension.DimensionId, out var increment);
@@ -634,30 +635,30 @@ namespace MmorpgClient.UI.Ugui.Pet
             }
             if (_skillUpgradeTen != null) _skillUpgradeTen.interactable = canLearn;
             if (_status != null) _status.text = BattleLocked ? (HasDraft ?
-                "战斗中只读；当前宝宝的加点草稿已保留，关闭可返回战斗。" : "战斗中只读查看；不能修改培养，关闭可返回战斗。") :
-                _client?.IsReady != true ? "连接未就绪，无法保存。" : _message ??
-                (_page == PetCultivationPage.EntryPoints && EntryState == null ? "条目点尚未同步，请刷新宝宝列表。" : "");
+                UiText.Get(UiTextIds.UI_PET_0099) : UiText.Get(UiTextIds.UI_PET_0100)) :
+                _client?.IsReady != true ? UiText.Get(UiTextIds.UI_PET_0101) : _message ??
+                (_page == PetCultivationPage.EntryPoints && EntryState == null ? UiText.Get(UiTextIds.UI_PET_0102) : "");
             RefreshEntryFields();
         }
 
         private void BuildUnavailableEntries(float x, float width)
         {
-            Label("EntryPointsTitle", _body, x + 16f, 172f, 130f, 40f, "条目点", 30f, Green, role: QdaoUiTypographyRole.Heading);
+            Label("EntryPointsTitle", _body, x + 16f, 172f, 130f, 40f, UiText.Get(UiTextIds.UI_PET_0050), 30f, Green, role: QdaoUiTypographyRole.Heading);
             GuildUiArt.Line(_body, "EntryHeadingRule", x + 144f, 192f, 112f);
-            Label("EntryPointsBudget", _body, x + 260f, 176f, width - 264f, 34f, "总点数 —       已用 —       剩余 —",
+            Label("EntryPointsBudget", _body, x + 260f, 176f, width - 264f, 34f, UiText.Get(UiTextIds.UI_PET_0103),
                 21f, RichInk, TextAlignmentOptions.MidlineRight);
 
-            string[] categories = { "全部", "输出", "障碍", "辅助" };
+            string[] categories = { UiText.Get(UiTextIds.UI_BATTLE_0091), UiText.Get(UiTextIds.GAME_BATTLE_0166), UiText.Get(UiTextIds.UI_BATTLE_0176), UiText.Get(UiTextIds.GAME_BATTLE_0167) };
             BuildInlineFilterBar("EntryFilter", x, 224f, width, categories, _entryCategory, idx => { _entryCategory = idx; Render(); });
 
             float rowW = width, current = rowW * .39f, adjust = rowW * .60f, detail = rowW * .88f;
             Art("EntryTableHeader", _body, x, 266f, rowW, 38f, "guild_table_header");
-            Label("EntryDirectionHeader", _body, x + 64f, 266f, 240f, 38f, "分配方向", 20f, Muted);
-            Label("EntryCurrentHeader", _body, x + current - 80f, 266f, 160f, 38f, "当前投入", 20f, Muted, TextAlignmentOptions.Center);
-            Label("EntryDraftHeader", _body, x + adjust - 80f, 266f, 160f, 38f, "调整后", 20f, Muted, TextAlignmentOptions.Center);
-            Label("EntryBenefitHeader", _body, x + detail - 70f, 266f, 140f, 38f, "操作", 20f, Muted, TextAlignmentOptions.Center);
+            Label("EntryDirectionHeader", _body, x + 64f, 266f, 240f, 38f, UiText.Get(UiTextIds.UI_PET_0104), 20f, Muted);
+            Label("EntryCurrentHeader", _body, x + current - 80f, 266f, 160f, 38f, UiText.Get(UiTextIds.UI_PET_0084), 20f, Muted, TextAlignmentOptions.Center);
+            Label("EntryDraftHeader", _body, x + adjust - 80f, 266f, 160f, 38f, UiText.Get(UiTextIds.UI_PET_0086), 20f, Muted, TextAlignmentOptions.Center);
+            Label("EntryBenefitHeader", _body, x + detail - 70f, 266f, 140f, 38f, UiText.Get(UiTextIds.UI_GAMEPLAY_0384), 20f, Muted, TextAlignmentOptions.Center);
 
-            string[] names = { "物理伤害", "法术伤害", "封物命中", "混乱命中", "治疗效果", "护盾容量" };
+            string[] names = { UiText.Get(UiTextIds.UI_PET_0105), UiText.Get(UiTextIds.UI_PET_0106), UiText.Get(UiTextIds.UI_PET_0107), UiText.Get(UiTextIds.UI_PET_0108), UiText.Get(UiTextIds.UI_PET_0109), UiText.Get(UiTextIds.UI_PET_0110) };
             string[] icons = { "physical", "magic", "seal", "confusion", "healing", "shield" };
             int visible = 0;
             for (int i = 0; i < names.Length; ++i)
@@ -671,26 +672,26 @@ namespace MmorpgClient.UI.Ugui.Pet
                 Art("EntryField" + i, row, adjust - 48f, 9f, 74f, 36f, "stat_field");
                 Label("EntryValue" + i, row, adjust - 48f, 9f, 74f, 36f, "—", 20f, Ink, TextAlignmentOptions.Center);
                 ActionButton("EntryPlus" + i, row, adjust + 34f, 7f, 40f, 40f, "", false, null, "step-plus-disabled").interactable = false;
-                ActionButton("EntryDetail" + i, row, rowW - 88f, 10f, 78f, 34f, "详情", false,
-                    () => { _message = "条目点尚未同步；请刷新宝宝列表获取服务器总点数、收益和上限。"; RefreshFields(); }, "stat_field", 18f, autoSize: false);
+                ActionButton("EntryDetail" + i, row, rowW - 88f, 10f, 78f, 34f, UiText.Get(UiTextIds.UI_BATTLE_0138), false,
+                    () => { _message = UiText.Get(UiTextIds.UI_PET_0111); RefreshFields(); }, "stat_field", 18f, autoSize: false);
                 GuildUiArt.Line(row, "EntryRowRule" + i, 4f, 52f, rowW - 8f);
             }
 
-            Label("EntryHelp", _body, x + 4f, 714f, width - 500f, 34f, "各方向共用条目点；未投入也可使用已学技能。", 18f, Muted);
-            _save = ActionButton("EntrySave", _body, x + width - 484f, FooterPrimaryY, 252f, FooterPrimaryHeight, "保存分配", true, null, null, 26f);
+            Label("EntryHelp", _body, x + 4f, 714f, width - 500f, 34f, UiText.Get(UiTextIds.UI_PET_0112), 18f, Muted);
+            _save = ActionButton("EntrySave", _body, x + width - 484f, FooterPrimaryY, 252f, FooterPrimaryHeight, UiText.Get(UiTextIds.UI_PET_0113), true, null, null, 26f);
             _save.interactable = false;
             SyncSaveButtonStyle(_save, false);
-            _discard = ActionButton("EntryRestore", _body, x + width - 218f, FooterSecondaryY, 218f, FooterSecondaryHeight, "恢复当前分配", false, null, null, 23f);
+            _discard = ActionButton("EntryRestore", _body, x + width - 218f, FooterSecondaryY, 218f, FooterSecondaryHeight, UiText.Get(UiTextIds.UI_PET_0091), false, null, null, 23f);
             _discard.interactable = false;
         }
 
         private void BuildAttributes(float x, float width)
         {
             var pet = Selected;
-            Label("PetOverviewTitle", _body, x + 16f, 172f, 260f, 40f, pet?.Name ?? "宝宝属性", 32f, Green, role: QdaoUiTypographyRole.Heading);
+            Label("PetOverviewTitle", _body, x + 16f, 172f, 260f, 40f, pet?.Name ?? UiText.Get(UiTextIds.UI_PET_0114), 32f, Green, role: QdaoUiTypographyRole.Heading);
             GuildUiArt.Line(_body, "PetOverviewHeadingRule", x + 206f, 192f, width - 212f);
             var d = pet?.Derived;
-            string[] names = { "气血", "法力", "物理攻击", "法术攻击", "防御", "速度" };
+            string[] names = { UiText.Get(UiTextIds.UI_ATTRIBUTE_0096), UiText.Get(UiTextIds.UI_ATTRIBUTE_0097), UiText.Get(UiTextIds.UI_ATTRIBUTE_0098), UiText.Get(UiTextIds.UI_ATTRIBUTE_0099), UiText.Get(UiTextIds.UI_ATTRIBUTE_0100), UiText.Get(UiTextIds.UI_ATTRIBUTE_0101) };
             string[] values = d == null ? Enumerable.Repeat("—", 6).ToArray() : new[] {
                 $"{d.Health}/{d.MaxHealth}", $"{d.Mana}/{d.MaxMana}", d.PhysicalAttack.ToString(), d.MagicAttack.ToString(), d.Defense.ToString(), d.Speed.ToString() };
             for (int i = 0; i < names.Length; i++)
@@ -704,18 +705,18 @@ namespace MmorpgClient.UI.Ugui.Pet
             bool primaryAscend = pet?.NextTier?.CanAscend == true;
             float buttonWidth = isMaxTier ? 410f : 268f;
             Label("PetOverviewGrowth", _body, x + 8f, 608f, width - 16f, 32f,
-                pet == null ? "等级 — · 成长率 —" : $"等级 {pet.Level} · 成长率 {pet.Growth / 100f:0.##}% · 灵阶：{(string.IsNullOrEmpty(pet.CultivationTierName) ? "—" : pet.CultivationTierName)}",
+                pet == null ? UiText.Get(UiTextIds.UI_PET_0115) : UiText.Format(UiTextIds.UI_PET_0116,pet.Level,pet.Growth / 100f,(string.IsNullOrEmpty(pet.CultivationTierName) ? "—" : pet.CultivationTierName)),
                 22f, RichInk, role: QdaoUiTypographyRole.Heading);
             if (pet != null)
             {
                 bool hasNextTier = HasNextTier(pet);
                 string tierHint = hasNextTier
-                    ? $"下阶：{pet.NextTier.NextTierName}（需 {pet.NextTier.MinPetLevel} 级）"
-                    : isMaxTier ? "已达最高灵阶，享受全部条目点加成。" : "灵阶突破条件尚未同步。";
+                    ? UiText.Format(UiTextIds.UI_PET_0117,pet.NextTier.NextTierName,pet.NextTier.MinPetLevel)
+                    : isMaxTier ? UiText.Get(UiTextIds.UI_PET_0118) : UiText.Get(UiTextIds.UI_PET_0119);
                 Label("PetOverviewTierHint", _body, x + 8f, 642f, width - 16f, 28f, tierHint, 20f, Green);
                 var btn = ActionButton("PetOverviewAscend", _body, x + width - buttonWidth,
                     primaryAscend ? FooterPrimaryY : FooterSecondaryY, buttonWidth, primaryAscend ? FooterPrimaryHeight : FooterSecondaryHeight,
-                    isMaxTier ? MaxTierLabel : "灵阶突破", primaryAscend, OpenAscendDialog, null, 26f);
+                    isMaxTier ? MaxTierLabel : UiText.Get(UiTextIds.UI_PET_0023), primaryAscend, OpenAscendDialog, null, 26f);
                 btn.interactable = hasNextTier;
             }
         }

@@ -9,6 +9,7 @@ using Guildpb;
 using MmorpgClient.Game.Battle;
 using MmorpgClient.Net;
 using MmorpgClient.Net.Generated;
+using MmorpgClient.Localization;
 
 namespace MmorpgClient.Game.Guild
 {
@@ -103,16 +104,16 @@ namespace MmorpgClient.Game.Guild
         public bool HasLoaded { get; private set; }
         public bool Busy { get; private set; }
         public bool RequiresReconnect { get; private set; }
-        public const string RecoveryMessage = "帮会请求状态尚未确认，请重新登录角色后再试。";
+        public static string RecoveryMessage => UiText.Get(UiTextIds.GAME_GUILD_0001);
         /// <summary>请求确定没有执行(见 DefinitelyNotExecuted):只提示重试,不锁面板。</summary>
-        public const string NotExecutedMessage = "本次帮会请求未被受理，也未执行，请稍后重试。";
-        private const string LoadingMessage = "正在读取帮会，请稍候…";
+        public static string NotExecutedMessage => UiText.Get(UiTextIds.GAME_GUILD_0002);
+        private static string LoadingMessage => UiText.Get(UiTextIds.GAME_GUILD_0003);
         // 与服务端 go/guild/internal/constants 同值；服务端仍会自行校验。
         public const int MaxNameLength = 24;
         // 公告按 UTF-8 字节限长：Gate 单包上限 1KB，按字数给到 500 个汉字的包会在 Gate 被丢弃。
         public const int MaxAnnouncementBytes = 600;
         public const int MaxAnnouncementChars = 200;
-        public string Status { get; private set; } = "请刷新帮会信息";
+        public string Status { get; private set; } = UiText.Get(UiTextIds.GAME_GUILD_0004);
 
         /// <summary>本人提交的待审入帮申请;null = 未加载(区别于“加载过但没有申请”的空列表)。</summary>
         public IReadOnlyList<GuildApplicationView> MyApplications { get; private set; }
@@ -390,7 +391,7 @@ namespace MmorpgClient.Game.Guild
             // 落地恢复排的读取属于上一次落地:新落地会重新标脏、重新排(钩子 SyncReadStarted 不清,换角 / 重连不必重绑)。
             _syncReads = GuildSyncRead.None; _currentSyncAck = null;
             ClearEconomy(); ClearActivities(); ClearTrialInvite();
-            Status = RequiresReconnect ? RecoveryMessage : "请刷新帮会信息"; Changed?.Invoke();
+            Status = RequiresReconnect ? RecoveryMessage : UiText.Get(UiTextIds.GAME_GUILD_0004); Changed?.Invoke();
         }
 
         // Stopwatch 的计时源不随系统时间调整而跳变;先除后乘,避免长时间运行后 ticks × 1000 溢出。
@@ -496,16 +497,16 @@ namespace MmorpgClient.Game.Guild
                     if (aboutMe) NoteTrialInvite(change.GuildId);
                 }
                 else RefreshQueued = true;
-                if (change.Kind == GuildChangeKind.Disbanded) _pendingNotice = "帮会已被帮主解散。";
-                else if (change.Kind == GuildChangeKind.MemberKicked && aboutMe) _pendingNotice = "你已被请离帮会。";
-                else if (change.Kind == GuildChangeKind.Renamed) _pendingNotice = "帮会名称已更新。";
-                else if (change.Kind == GuildChangeKind.EmblemChanged) _pendingNotice = "帮会徽记已更新。";
+                if (change.Kind == GuildChangeKind.Disbanded) _pendingNotice = UiText.Get(UiTextIds.GAME_GUILD_0005);
+                else if (change.Kind == GuildChangeKind.MemberKicked && aboutMe) _pendingNotice = UiText.Get(UiTextIds.GAME_GUILD_0006);
+                else if (change.Kind == GuildChangeKind.Renamed) _pendingNotice = UiText.Get(UiTextIds.GAME_GUILD_0007);
+                else if (change.Kind == GuildChangeKind.EmblemChanged) _pendingNotice = UiText.Get(UiTextIds.GAME_GUILD_0008);
                 if (_pendingNotice != null) Status = _pendingNotice; // 立即可见;Refresh 回包后再次落定
             }
             else if (Info == null && aboutMe && change.Kind == GuildChangeKind.MemberJoined)
-            { RefreshQueued = true; Status = "入帮申请已通过，正在读取帮会信息…"; }
+            { RefreshQueued = true; Status = UiText.Get(UiTextIds.GAME_GUILD_0009); }
             else if (Info == null && aboutMe && change.Kind == GuildChangeKind.ApplicationRejected)
-            { MyApplicationsQueued = true; Status = "有一份入帮申请未获通过。"; }
+            { MyApplicationsQueued = true; Status = UiText.Get(UiTextIds.GAME_GUILD_0010); }
             else if (Info == null && aboutMe && change.Kind == GuildChangeKind.ActivityChanged)
             {
                 // 本地还没有帮会快照时来了邀请:帮会窗口这次登录还没开过(窗口关着不拉 GetPlayerGuild),这是被邀请人的常态,
@@ -522,7 +523,7 @@ namespace MmorpgClient.Game.Guild
         private void NoteTrialInvite(ulong guildId)
         {
             _trialInvite = true; _trialInviteAtMs = _monotonicMs(); _trialInviteGuildId = guildId;
-            Status = "收到同道历练邀请。";
+            Status = UiText.Get(UiTextIds.GAME_GUILD_0011);
         }
 
         /// <summary>
@@ -575,7 +576,7 @@ namespace MmorpgClient.Game.Guild
                     {
                         ApplyNotInGuild();
                         // 已不在帮会:优先说"被请离 / 已解散"(B2 的 _pendingNotice);"花灯已点亮"之类此时已无意义,丢弃。
-                        Status = _pendingNotice ?? recoveryNotice ?? "尚未加入帮会，和同道相聚于此。"; _pendingNotice = null;
+                        Status = _pendingNotice ?? recoveryNotice ?? UiText.Get(UiTextIds.GAME_GUILD_0012); _pendingNotice = null;
                         // "不在帮"也是一份落定的帮会状态,落地恢复照样确认。
                         CompleteSyncRead();
                         return;
@@ -602,7 +603,7 @@ namespace MmorpgClient.Game.Guild
                 GetGuildRankResponse.Parser, response =>
                 {
                     if (!Accept(response.ErrorMessage)) return;
-                    Rank = response; Status = response.Entries.Count == 0 ? "本区暂无帮会排行。" : "本区帮会排行已更新";
+                    Rank = response; Status = response.Entries.Count == 0 ? UiText.Get(UiTextIds.GAME_GUILD_0013) : UiText.Get(UiTextIds.GAME_GUILD_0014);
                     // 排行页要按“已申请 / 未申请”换按钮文案;首次打开时顺带排队拉本人申请,
                     // 不在回调里直接连发第二个请求(单请求在途)。
                     if (HasLoaded && Info == null && MyApplications == null) MyApplicationsQueued = true;
@@ -617,7 +618,7 @@ namespace MmorpgClient.Game.Guild
         /// </summary>
         public void LoadMyApplications()
         {
-            if (!HasLoaded || Info != null) { Reject("请先读取帮会状态，已入帮时没有待审申请。"); return; }
+            if (!HasLoaded || Info != null) { Reject(UiText.Get(UiTextIds.GAME_GUILD_0015)); return; }
             string statusBefore = Status;
             Request(MessageIds.ListMyGuildApplications, new ListMyGuildApplicationsRequest(),
                 ListMyGuildApplicationsResponse.Parser, response =>
@@ -658,14 +659,14 @@ namespace MmorpgClient.Game.Guild
         /// </summary>
         private void LoadApplications(bool keepStatus)
         {
-            if (!IsOfficerOrLeader) { Reject("仅帮主或长老可查看入帮申请。"); return; }
+            if (!IsOfficerOrLeader) { Reject(UiText.Get(UiTextIds.GAME_GUILD_0016)); return; }
             Request(MessageIds.ListGuildApplications, new ListGuildApplicationsRequest(),
                 ListGuildApplicationsResponse.Parser, response =>
                 {
                     if (!AcceptWrite(response.ErrorMessage)) return;
                     Applicants = new List<GuildApplicantView>(response.Applicants);
                     if (keepStatus) return;
-                    Status = Applicants.Count == 0 ? "暂无待审入帮申请。" : "待审入帮申请 " + Applicants.Count + " 份";
+                    Status = Applicants.Count == 0 ? UiText.Get(UiTextIds.GAME_GUILD_0017) : UiText.Get(UiTextIds.GAME_GUILD_0018) + Applicants.Count + UiText.Get(UiTextIds.GAME_GUILD_0019);
                 });
         }
 
@@ -678,7 +679,7 @@ namespace MmorpgClient.Game.Guild
         {
             name = (name ?? "").Trim();
             if (!CanJoin() || name.Length == 0 || name.Length > MaxNameLength)
-            { Reject("请先确认未入帮状态，并填写 1–24 字帮名。"); return; }
+            { Reject(UiText.Get(UiTextIds.GAME_GUILD_0020)); return; }
             Request(MessageIds.CreateGuild, new CreateGuildRequest { Name = name },
                 CreateGuildResponse.Parser, response =>
                 { if (Accept(response.ErrorMessage)) Apply(response.Guild); });
@@ -687,7 +688,7 @@ namespace MmorpgClient.Game.Guild
         /// <summary>申请加入帮会(需帮主 / 长老审批)。不叫 Apply:与私有 Apply(GuildInfo) 同名易混。</summary>
         public void ApplyToJoin(ulong guildId)
         {
-            if (!CanJoin() || guildId == 0) { Reject("已入帮时不能申请其他帮会。"); return; }
+            if (!CanJoin() || guildId == 0) { Reject(UiText.Get(UiTextIds.GAME_GUILD_0021)); return; }
             Request(MessageIds.ApplyJoinGuild, new ApplyJoinGuildRequest { GuildId = guildId },
                 ApplyJoinGuildResponse.Parser, response =>
                 {
@@ -695,14 +696,14 @@ namespace MmorpgClient.Game.Guild
                     // 先发列表请求再写文案:LoadMyApplications 会把 Status 改成“正在读取帮会…”
                     // 且回包不改文案,顺序反了玩家就看不到“申请已提交”。
                     LoadMyApplications();
-                    Status = "申请已提交，等待帮主或长老审批。";
+                    Status = UiText.Get(UiTextIds.GAME_GUILD_0022);
                 });
         }
 
         /// <summary>撤回一份尚未审批的入帮申请。</summary>
         public void CancelApplication(ulong guildId)
         {
-            if (!HasLoaded || Info != null || guildId == 0) { Reject("请先读取帮会状态，已入帮时不需要撤回申请。"); return; }
+            if (!HasLoaded || Info != null || guildId == 0) { Reject(UiText.Get(UiTextIds.GAME_GUILD_0023)); return; }
             Request(MessageIds.CancelGuildApplication, new CancelGuildApplicationRequest { GuildId = guildId },
                 CancelGuildApplicationResponse.Parser, response =>
                 {
@@ -713,7 +714,7 @@ namespace MmorpgClient.Game.Guild
                         return;
                     }
                     LoadMyApplications();
-                    Status = "已撤回入帮申请。";
+                    Status = UiText.Get(UiTextIds.GAME_GUILD_0024);
                 });
         }
 
@@ -721,7 +722,7 @@ namespace MmorpgClient.Game.Guild
         public void SetMemberRole(ulong target, uint role)
         {
             if (!CanAssignRoles || target == 0 || target == PlayerId || (role != GuildRoles.Member && role != GuildRoles.Officer))
-            { Reject("仅帮主可任免长老。"); return; }
+            { Reject(UiText.Get(UiTextIds.GAME_GUILD_0025)); return; }
             // ExpectedGuildId:服务端在写事务里复核「操作者仍在这个帮」，超时后晚到的旧请求不会作用到新加入的帮会上。
             Request(MessageIds.SetGuildMemberRole, new SetGuildMemberRoleRequest
                 { TargetPlayerId = target, Role = role, ExpectedGuildId = Info.GuildId },
@@ -733,7 +734,7 @@ namespace MmorpgClient.Game.Guild
         public void Kick(ulong target)
         {
             GuildMember member = FindMember(target);
-            if (member == null || !CanKick(member)) { Reject("当前身份无权请离该成员。"); return; }
+            if (member == null || !CanKick(member)) { Reject(UiText.Get(UiTextIds.GAME_GUILD_0026)); return; }
             Request(MessageIds.KickGuildMember, new KickGuildMemberRequest { TargetPlayerId = target, ExpectedGuildId = Info.GuildId },
                 KickGuildMemberResponse.Parser, response =>
                 { if (AcceptWrite(response.ErrorMessage)) Apply(response.Guild); });
@@ -743,7 +744,7 @@ namespace MmorpgClient.Game.Guild
         public void TransferLeader(ulong target)
         {
             if (!CanAssignRoles || target == 0 || target == PlayerId || FindMember(target) == null)
-            { Reject("仅帮主可转让帮会。"); return; }
+            { Reject(UiText.Get(UiTextIds.GAME_GUILD_0027)); return; }
             Request(MessageIds.TransferGuildLeader, new TransferGuildLeaderRequest { TargetPlayerId = target, ExpectedGuildId = Info.GuildId },
                 TransferGuildLeaderResponse.Parser, response =>
                 { if (AcceptWrite(response.ErrorMessage)) Apply(response.Guild); });
@@ -752,7 +753,7 @@ namespace MmorpgClient.Game.Guild
         /// <summary>审批入帮申请。通过与拒绝都回带本帮快照,之后重拉申请列表。</summary>
         public void Review(ulong applicant, bool approve)
         {
-            if (!IsOfficerOrLeader || applicant == 0) { Reject("仅帮主或长老可审批入帮申请。"); return; }
+            if (!IsOfficerOrLeader || applicant == 0) { Reject(UiText.Get(UiTextIds.GAME_GUILD_0028)); return; }
             Request(MessageIds.ReviewGuildApplication, new ReviewGuildApplicationRequest
                 { ApplicantPlayerId = applicant, Approve = approve },
                 ReviewGuildApplicationResponse.Parser, response =>
@@ -771,16 +772,16 @@ namespace MmorpgClient.Game.Guild
                     // 又会写成"待审入帮申请 N 份"。同文件 ApplyToJoin / CancelApplication 只需要前者,
                     // 因为 LoadMyApplications 的回包本来就不写 Status。
                     LoadApplications(keepStatus: true);
-                    Status = approve ? "已同意入帮申请。" : "已拒绝入帮申请。";
+                    Status = approve ? UiText.Get(UiTextIds.GAME_GUILD_0029) : UiText.Get(UiTextIds.GAME_GUILD_0030);
                 });
         }
 
         public void SaveAnnouncement(string text)
         {
             text = (text ?? "").Trim();
-            if (Info == null || !CanEditAnnouncement) { Reject("仅帮主或长老可修改公告。"); return; }
+            if (Info == null || !CanEditAnnouncement) { Reject(UiText.Get(UiTextIds.GAME_GUILD_0031)); return; }
             if (text.Length > MaxAnnouncementChars || Encoding.UTF8.GetByteCount(text) > MaxAnnouncementBytes)
-            { Reject("公告最多 " + MaxAnnouncementChars + " 字，请精简后再保存。"); return; }
+            { Reject(UiText.Get(UiTextIds.GAME_GUILD_0032) + MaxAnnouncementChars + UiText.Get(UiTextIds.GAME_GUILD_0033)); return; }
             Request(MessageIds.SetGuildAnnouncement, new SetAnnouncementRequest
                 { GuildId = Info.GuildId, Announcement = text },
                 SetAnnouncementResponse.Parser, response =>
@@ -791,9 +792,9 @@ namespace MmorpgClient.Game.Guild
         public void Rename(string name)
         {
             name = (name ?? "").Trim();
-            if (Info == null || !IsLeader) { Reject("仅帮主可修改帮会名称。"); return; }
+            if (Info == null || !IsLeader) { Reject(UiText.Get(UiTextIds.GAME_GUILD_0034)); return; }
             if (name.Length == 0 || name.Length > MaxNameLength)
-            { Reject("请填写 1–24 字的新帮名。"); return; }
+            { Reject(UiText.Get(UiTextIds.GAME_GUILD_0035)); return; }
             Request(MessageIds.RenameGuild, new RenameGuildRequest
                 { GuildId = Info.GuildId, Name = name },
                 RenameGuildResponse.Parser, response =>
@@ -804,19 +805,19 @@ namespace MmorpgClient.Game.Guild
                         // 冷却中:服务端带回了最早可以再改的时刻,直接告诉帮主,不让他一遍遍试。上界是 DateTimeOffset 能表示的最大秒数。
                         if (response.ErrorMessage.Id == (uint)guild_error.KGuildRenameCooldown
                             && response.NextRenameTime > 0 && response.NextRenameTime < 253402300800ul)
-                            Status = "帮会改名冷却中，最早可于 "
+                            Status = UiText.Get(UiTextIds.GAME_GUILD_0036)
                                 + DateTimeOffset.FromUnixTimeSeconds((long)response.NextRenameTime).LocalDateTime.ToString("yyyy-MM-dd HH:mm", CultureInfo.InvariantCulture)
-                                + " 再试。";
+                                + UiText.Get(UiTextIds.GAME_GUILD_0037);
                         return;
                     }
                     Apply(response.Guild);
-                    Status = "帮会已更名。";
+                    Status = UiText.Get(UiTextIds.GAME_GUILD_0038);
                 });
         }
 
         public void Leave()
         {
-            if (Info == null || IsLeader) { Reject("帮主需先处理帮会，不能直接退出。"); return; }
+            if (Info == null || IsLeader) { Reject(UiText.Get(UiTextIds.GAME_GUILD_0039)); return; }
             // 身份取会话;ExpectedGuildId 让服务端只退这个帮。玩家已不在该帮时回「不在帮会」,AcceptWrite 排队重拉。
             Request(MessageIds.LeaveGuild, new LeaveGuildRequest { ExpectedGuildId = Info.GuildId },
                 LeaveGuildResponse.Parser, response =>
@@ -825,7 +826,7 @@ namespace MmorpgClient.Game.Guild
 
         public void Disband()
         {
-            if (Info == null || !IsLeader) { Reject("仅帮主可解散帮会。"); return; }
+            if (Info == null || !IsLeader) { Reject(UiText.Get(UiTextIds.GAME_GUILD_0040)); return; }
             Request(MessageIds.DisbandGuild, new DisbandGuildRequest { ExpectedGuildId = Info.GuildId },
                 DisbandGuildResponse.Parser, response =>
                 { if (AcceptWrite(response.ErrorMessage)) Refresh(); });
@@ -840,7 +841,7 @@ namespace MmorpgClient.Game.Guild
 
         private void RefreshDonations(string keepStatus)
         {
-            if (Info == null) { Reject("请先加入帮会。"); return; }
+            if (Info == null) { Reject(UiText.Get(UiTextIds.GAME_GUILD_0041)); return; }
             // 无文案的这一发可能是恢复结论之后窗口的自动补拉(本页快照刚被清空):沿用那句结论一次。
             string recoveryNotice = keepStatus == null ? TakeRecoveryNotice() : null;
             Request(MessageIds.GetGuildDonateOptions, new GetGuildDonateOptionsRequest(),
@@ -858,8 +859,8 @@ namespace MmorpgClient.Game.Guild
                     Donations = response; _donationsStale = false;
                     CompleteSyncRead();
                     Status = kept ?? settled ?? (response.PendingDonations.Count > 0
-                        ? response.PendingDonations.Count + " 笔捐献结算中：" + DonationPendingReasonText(response.PendingDonations[0].ReasonTipId)
-                        : "捐献信息已更新");
+                        ? response.PendingDonations.Count + UiText.Get(UiTextIds.GAME_GUILD_0042) + DonationPendingReasonText(response.PendingDonations[0].ReasonTipId)
+                        : UiText.Get(UiTextIds.GAME_GUILD_0043));
                     if (settled != null) AssetsChanged?.Invoke();
                 }, GuildSyncRead.Donations);
         }
@@ -868,7 +869,7 @@ namespace MmorpgClient.Game.Guild
         public void Donate(uint donateId)
         {
             if (!EconomyReady()) return;
-            if (Info == null || donateId == 0) { Reject("请先加入帮会。"); return; }
+            if (Info == null || donateId == 0) { Reject(UiText.Get(UiTextIds.GAME_GUILD_0041)); return; }
             ulong key = EconomyRequestId();
             if (key == 0) return;
             var request = new DonateToGuildRequest { DonateId = donateId, ClientRequestId = key, ExpectedGuildId = Info.GuildId };
@@ -900,18 +901,18 @@ namespace MmorpgClient.Game.Guild
                     var donation = response.Donation;
                     string text;
                     if (donation == null)
-                        text = "捐献已提交，结果以捐献页为准。";
+                        text = UiText.Get(UiTextIds.GAME_GUILD_0044);
                     else if (donation.Status == GuildAssetOrderStatus.Applied)
                     {
-                        text = "捐献成功：帮贡 +" + donation.ContributionGain + "，帮会资金 +" + FormatAmount(donation.FundsGain);
+                        text = UiText.Get(UiTextIds.GAME_GUILD_0045) + donation.ContributionGain + UiText.Get(UiTextIds.GAME_GUILD_0046) + FormatAmount(donation.FundsGain);
                         AssetsChanged?.Invoke();
                     }
                     else if (donation.Status == GuildAssetOrderStatus.Pending)
                     {
                         _pendingDonationIds.Add(donation.OpId);
                         text = donation.ReasonTipId == GuildAssetReasons.CurrencyInsufficient
-                            ? "余额不足，正在确认结算结果"
-                            : "捐献结算中：" + AssetReasonText(donation.ReasonTipId);
+                            ? UiText.Get(UiTextIds.GAME_GUILD_0047)
+                            : UiText.Get(UiTextIds.GAME_GUILD_0048) + AssetReasonText(donation.ReasonTipId);
                     }
                     else
                     {
@@ -930,9 +931,9 @@ namespace MmorpgClient.Game.Guild
         /// </summary>
         public void Upgrade(uint expectedLevel)
         {
-            if (!CanUpgrade) { Reject("仅帮主或长老可升级；帮会已满级时不可升级。"); return; }
+            if (!CanUpgrade) { Reject(UiText.Get(UiTextIds.GAME_GUILD_0049)); return; }
             // 本地已知等级变了:确认框里的花费与目标等级都过时,不替玩家按新等级升级。
-            if (Info.Level != expectedLevel) { Reject("帮会等级已变化，请重新确认升级。"); return; }
+            if (Info.Level != expectedLevel) { Reject(UiText.Get(UiTextIds.GAME_GUILD_0050)); return; }
             Request(MessageIds.UpgradeGuild, new UpgradeGuildRequest { ExpectedLevel = expectedLevel },
                 UpgradeGuildResponse.Parser, response =>
                 {
@@ -945,7 +946,7 @@ namespace MmorpgClient.Game.Guild
                         return;
                     }
                     // 等级没变 = 别的长老刚升过(expected_level 对不上),服务端不再扣钱,只回最新快照。
-                    Status = Info.Level > expectedLevel ? "帮会已升至 Lv." + Info.Level : "帮会等级已是最新";
+                    Status = Info.Level > expectedLevel ? UiText.Get(UiTextIds.GAME_GUILD_0051) + Info.Level : UiText.Get(UiTextIds.GAME_GUILD_0052);
                 });
         }
 
@@ -953,7 +954,7 @@ namespace MmorpgClient.Game.Guild
 
         private void RefreshShop(string keepStatus)
         {
-            if (Info == null) { Reject("请先加入帮会。"); return; }
+            if (Info == null) { Reject(UiText.Get(UiTextIds.GAME_GUILD_0041)); return; }
             // 同 RefreshDonations:恢复结论之后的那一发自动补拉沿用结论一次。
             string recoveryNotice = keepStatus == null ? TakeRecoveryNotice() : null;
             Request(MessageIds.GetGuildShop, new GetGuildShopRequest(),
@@ -973,9 +974,9 @@ namespace MmorpgClient.Game.Guild
                     // (GuildWindow.ShopFooterResultText),全文靠这里。断线重连后 _pendingShopIds 已清空、
                     // settled 为空,进页自动拉取也要看得到上一单(05 §5.32 W14)。
                     Status = kept ?? settled ?? (response.PendingOrders.Count > 0
-                        ? response.PendingOrders.Count + " 单待发放：" + AssetReasonText(response.PendingOrders[0].ReasonTipId)
-                        : response.RecentOrders.Count > 0 ? "最近一单：" + ShopResultText(response.RecentOrders[0])
-                        : "帮会商店已更新");
+                        ? response.PendingOrders.Count + UiText.Get(UiTextIds.GAME_GUILD_0053) + AssetReasonText(response.PendingOrders[0].ReasonTipId)
+                        : response.RecentOrders.Count > 0 ? UiText.Get(UiTextIds.GAME_GUILD_0054) + ShopResultText(response.RecentOrders[0])
+                        : UiText.Get(UiTextIds.GAME_GUILD_0055));
                     if (settled != null) AssetsChanged?.Invoke();
                 }, GuildSyncRead.Shop);
         }
@@ -984,7 +985,7 @@ namespace MmorpgClient.Game.Guild
         public void Buy(uint goodsId, uint count = 1)
         {
             if (!EconomyReady()) return;
-            if (Info == null || goodsId == 0 || count == 0) { Reject("请先加入帮会。"); return; }
+            if (Info == null || goodsId == 0 || count == 0) { Reject(UiText.Get(UiTextIds.GAME_GUILD_0041)); return; }
             ulong key = EconomyRequestId();
             if (key == 0) return;
             var request = new BuyGuildShopGoodsRequest { GoodsId = goodsId, Count = count, ClientRequestId = key, ExpectedGuildId = Info.GuildId };
@@ -1019,16 +1020,16 @@ namespace MmorpgClient.Game.Guild
                     _donationsStale = true;
                     string text;
                     if (order == null)
-                        text = "兑换已提交，结果以商店页为准。";
+                        text = UiText.Get(UiTextIds.GAME_GUILD_0056);
                     else if (order.Status == GuildAssetOrderStatus.Applied)
                     {
-                        text = "兑换成功，物品已放入背包";
+                        text = UiText.Get(UiTextIds.GAME_GUILD_0057);
                         AssetsChanged?.Invoke();
                     }
                     else if (order.Status == GuildAssetOrderStatus.Pending)
                     {
                         _pendingShopIds.Add(order.OpId);
-                        text = "兑换已受理：" + AssetReasonText(order.ReasonTipId);
+                        text = UiText.Get(UiTextIds.GAME_GUILD_0058) + AssetReasonText(order.ReasonTipId);
                     }
                     else
                     {
@@ -1046,8 +1047,8 @@ namespace MmorpgClient.Game.Guild
             ObserveConnection();
             if (Busy) return false;
             if (RequiresReconnect) { Reject(RecoveryMessage); return false; }
-            if (!_net.IsReady || PlayerId == 0) { Reject("请进入角色后再操作。"); return false; }
-            if (_economyRecovery == null) { Reject("帮会资产请求尚未配置安全恢复存储。"); return false; }
+            if (!_net.IsReady || PlayerId == 0) { Reject(UiText.Get(UiTextIds.GAME_GUILD_0059)); return false; }
+            if (_economyRecovery == null) { Reject(UiText.Get(UiTextIds.GAME_GUILD_0060)); return false; }
             return true;
         }
 
@@ -1055,14 +1056,14 @@ namespace MmorpgClient.Game.Guild
         private ulong EconomyRequestId()
         {
             if (ClientRequestKeys.TryCreate(out ulong id)) return id;
-            Reject("无法安全生成请求编号，本次操作未发送。");
+            Reject(UiText.Get(UiTextIds.GAME_GUILD_0061));
             return 0;
         }
 
         private bool SaveEconomyRequest(uint method, IMessage request, out string saved)
         {
             saved = null;
-            if (HasPendingEconomyWrite) { Reject("已有待确认的捐献或兑换，请先恢复原请求。"); return false; }
+            if (HasPendingEconomyWrite) { Reject(UiText.Get(UiTextIds.GAME_GUILD_0062)); return false; }
             try
             {
                 long created = _economyUtcMs();
@@ -1073,7 +1074,7 @@ namespace MmorpgClient.Game.Guild
                 _economyRecovery.Save(PlayerId, saved);
                 return true;
             }
-            catch (Exception) { Reject("请求未能安全保存，请检查本机存储后重试。"); return false; }
+            catch (Exception) { Reject(UiText.Get(UiTextIds.GAME_GUILD_0063)); return false; }
         }
 
         private bool OwnsEconomyRequest(string saved, bool recovering)
@@ -1089,7 +1090,7 @@ namespace MmorpgClient.Game.Guild
                 WarnStaleEconomyRequest(saved, clockBehind, recovering);
                 return false;
             }
-            RejectEconomyRecovery("待确认记录已变化，请重新读取后恢复。", recovering);
+            RejectEconomyRecovery(UiText.Get(UiTextIds.GAME_GUILD_0064), recovering);
             return false;
         }
 
@@ -1124,7 +1125,7 @@ namespace MmorpgClient.Game.Guild
 
         // 确认作废的这一击发现槽位已换成别的记录(05-economy.md §5.44.2):只提示变化,下一次由玩家主动恢复。
         // 不能说成存储故障 —— 玩家照着"重新确认"再点,下一击恢复的是换进来的那条新请求。
-        private const string EconomyRecordChangedText = "待确认记录已变化，本次未作废也未重发；请重新读取后恢复。";
+        private static string EconomyRecordChangedText => UiText.Get(UiTextIds.GAME_GUILD_0065);
 
         private void RecoverCorruptEconomyRequest(DurableRequestFileStore.Snapshot snapshot)
         {
@@ -1142,18 +1143,18 @@ namespace MmorpgClient.Game.Guild
             try { _economyRecovery.ClearSnapshot(PlayerId, snapshot); }
             // 读完快照到持锁复核之间,另一个守 .lock 协议的写者换掉了槽位:存储按契约抛 InvalidOperationException。
             catch (InvalidOperationException) { Reject(EconomyRecordChangedText); return; }
-            catch (Exception) { Reject("本机待确认记录未能作废，请检查本机存储后重新确认；原请求未重发。"); return; }
+            catch (Exception) { Reject(UiText.Get(UiTextIds.GAME_GUILD_0066)); return; }
             // 损坏头没有可信的原方法，只读刷新帮会；旧经济页留给窗口进页时重新读取(停在本页时当场补拉,那一发沿用作废结论)。
             ClearEconomy();
             _economyRecoveryNotice = null;
-            Refresh("已作废损坏的待确认记录，原请求未重发；不能据此判断是否到账。之后的捐献或兑换按新请求处理。");
+            Refresh(UiText.Get(UiTextIds.GAME_GUILD_0067));
         }
 
         private static string StaleEconomyText(bool clockBehind) =>
             (clockBehind
-                ? "本机时间早于原请求的记录时间，无法确认是否仍在安全恢复期，原请求不会再重发；可先校准系统时间后再恢复。"
-                : "原请求已超出 " + EconomyReplayWindowMs / DayMs + " 天安全恢复期，不会再重发。")
-            + "它可能已经到账，请先核对背包、捐献页与商店页；确认不再追查后，再点一次「恢复原请求」作废本机记录。";
+                ? UiText.Get(UiTextIds.GAME_GUILD_0068)
+                : UiText.Get(UiTextIds.GAME_GUILD_0069) + EconomyReplayWindowMs / DayMs + UiText.Get(UiTextIds.GAME_GUILD_0070))
+            + UiText.Get(UiTextIds.GAME_GUILD_0071);
 
         private void WarnStaleEconomyRequest(string saved, bool clockBehind, bool recovering = false)
         {
@@ -1174,8 +1175,8 @@ namespace MmorpgClient.Game.Guild
             try { _economyRecovery.Clear(PlayerId, saved); }
             // 同 RecoverCorruptEconomyRequest:按原内容 CAS 删除时发现已换成别的记录。
             catch (InvalidOperationException) { Reject(EconomyRecordChangedText); return; }
-            catch (Exception) { Reject("本机待确认记录未能作废，请检查本机存储后重试。"); return; }
-            const string retired = "已作废超期的待确认记录，原请求未重发；之后的捐献或兑换按新请求处理。";
+            catch (Exception) { Reject(UiText.Get(UiTextIds.GAME_GUILD_0072)); return; }
+            string retired = UiText.Get(UiTextIds.GAME_GUILD_0073);
             if (Info == null) Reject(retired);
             else if (method == MessageIds.DonateToGuild) RefreshDonations(retired);
             else RefreshShop(retired);
@@ -1185,7 +1186,7 @@ namespace MmorpgClient.Game.Guild
         private static bool SettledWithAssets(GuildAssetOrderStatus status) =>
             status == GuildAssetOrderStatus.Applied || status == GuildAssetOrderStatus.AppliedPartial;
 
-        private const string EconomyLeftGuildText = "已不在原帮会，原请求未执行，待确认记录已作废。";
+        private static string EconomyLeftGuildText => UiText.Get(UiTextIds.GAME_GUILD_0074);
 
         /// <summary>
         /// 恢复时预读的 GetPlayerGuild 说本人已不在发起时的帮会(不在任何帮,或已在别的帮):这份回包讲的是原帮会那一笔,
@@ -1198,7 +1199,7 @@ namespace MmorpgClient.Game.Guild
         private bool ConcludedOutsideOriginalGuild(ulong expectedGuildId, TipInfoMessage tip, string resultText, bool assetsChanged)
         {
             if (Info != null && Info.GuildId == expectedGuildId) return false;
-            if (resultText != null) Status = resultText + "（原帮会）";
+            if (resultText != null) Status = resultText + UiText.Get(UiTextIds.GAME_GUILD_0075);
             else if (IsTip(tip, guild_error.KGuildNotInGuild)) Status = EconomyLeftGuildText;
             else if (!Accept(tip) && IsTip(tip, common_error.KInvalidParameter)) Status = EconomyKeyConflictText;
             _economyRecoveryNotice = Status;
@@ -1223,18 +1224,18 @@ namespace MmorpgClient.Game.Guild
             // 有合法订单视图即已绑定原键；空成功、服务故障及繁忙均不能证明首次执行结果。
             if (!validView && (tip == 0 || tip == (uint)guild_error.KGuildBusyRetry || TipFaults.IsFault(tip)))
             {
-                RejectEconomyRecovery((tip == 0 ? "尚未取得捐献或兑换的订单视图。" : TipText(error)) + " 请恢复原请求确认结果。", recovering);
+                RejectEconomyRecovery((tip == 0 ? UiText.Get(UiTextIds.GAME_GUILD_0076) : TipText(error)) + UiText.Get(UiTextIds.GAME_GUILD_0077), recovering);
                 return false;
             }
             try { _economyRecovery.Clear(PlayerId, saved); }
             // 回包到达前,另一个守 .lock 协议的进程已把槽位换成别的记录(多半已确认过这一单、又发了新请求):这份回包管不到它。
             // 不能说成本机故障叫玩家「恢复查账」—— 那一击恢复的是换进来的新请求。同作废确认里的替换,只提示变化。
             catch (InvalidOperationException) { RejectEconomyRecovery(EconomyRecordChangedText, recovering); return false; }
-            catch (Exception) { RejectEconomyRecovery("服务端已回复，本机原记录尚未清理；请保留记录并恢复查账。", recovering); return false; }
+            catch (Exception) { RejectEconomyRecovery(UiText.Get(UiTextIds.GAME_GUILD_0078), recovering); return false; }
             return true;
         }
 
-        private const string EconomyKeyConflictText = "本次请求编号已失效，请刷新页面后重新操作。";
+        private static string EconomyKeyConflictText => UiText.Get(UiTextIds.GAME_GUILD_0079);
 
         /// <summary>
         /// 捐献 / 兑换被业务拒绝之后(拒绝文案已由 AcceptWrite 写好,原键已由 ConfirmEconomyReply 作废):
@@ -1265,13 +1266,13 @@ namespace MmorpgClient.Game.Guild
             catch (Exception)
             {
                 _staleEconomyRecord = null; _corruptEconomyRecord = null;
-                Reject("本机待确认记录无法读取或被占用，请检查本机存储后再恢复；尚未作废，也未重发。");
+                Reject(UiText.Get(UiTextIds.GAME_GUILD_0080));
                 return;
             }
             if (snapshot == null)
             {
                 _staleEconomyRecord = null; _corruptEconomyRecord = null;
-                Reject("没有待确认的捐献或兑换。");
+                Reject(UiText.Get(UiTextIds.GAME_GUILD_0081));
                 return;
             }
             string saved = snapshot.Value;
@@ -1389,7 +1390,7 @@ namespace MmorpgClient.Game.Guild
         /// <summary>keepStatus 非空时本次回包只换数据不换文案(拒绝原因要活过这次重拉,做法同 RefreshDonations)。</summary>
         private void RefreshActivities(string keepStatus)
         {
-            if (Info == null) { Reject("加入帮会后可参与帮会活动。"); return; }
+            if (Info == null) { Reject(UiText.Get(UiTextIds.GAME_GUILD_0082)); return; }
             // 状态栏还停在上一次活动写操作的结果上:这一发沿用它(见 _activityResult)。调用方自己带了文案的不算沿用,
             // 那一次留给它后面紧跟着的排队重拉(带文案的那一发还在路上时来了推送)。
             bool carried = keepStatus == null && _activityResult != null && Status == _activityResult;
@@ -1413,13 +1414,13 @@ namespace MmorpgClient.Game.Guild
                         if (AnchorActivityClock(response.Activities[i])) break; // 同一次回包里各视图的 server_time_ms 相同
                     // 有在途的历练时默认文案就写它的状态(谁邀请、几人已同意、为什么解散):这类变化都是别人的操作经推送触发的重拉
                     // 带回来的,状态栏是唯一写得下完整原因(带人名)的地方,卡片上只有一行短结论(GuildWindow.TrialLine)。
-                    Status = kept ?? TrialStatusText(FindTrial()) ?? "帮会活动已更新";
+                    Status = kept ?? TrialStatusText(FindTrial()) ?? UiText.Get(UiTextIds.GAME_GUILD_0083);
                 }, GuildSyncRead.Activities);
             if (_generation == before) ActivitiesQueued = queued;
             else if (carried) _activityResult = null; // 真发出去了才算用掉这一次
         }
 
-        private const string StaleActivityText = "活动信息已过期，请刷新后重试。";
+        private static string StaleActivityText => UiText.Get(UiTextIds.GAME_GUILD_0084);
 
         /// <summary>元宵灯会:点一次灯。今日次数、档期、帮会等级、入帮时长都由服务端在事务里判,本地不预拦。</summary>
         public void LightLantern(uint activityId)
@@ -1427,7 +1428,7 @@ namespace MmorpgClient.Game.Guild
             if (activityId == 0) { Reject(StaleActivityText); return; }
             ActivityWrite(MessageIds.LightGuildLantern, new LightGuildLanternRequest { ActivityId = activityId },
                 LightGuildLanternResponse.Parser, response => response.ErrorMessage, response => response.Activity,
-                "花灯已点亮，帮贡已到账。", guildChanged: true);
+                UiText.Get(UiTextIds.GAME_GUILD_0085), guildChanged: true);
         }
 
         /// <summary>中秋团圆:领一次团圆礼(帮贡 + 物品)。在线人数由服务端在领奖那一刻数。</summary>
@@ -1436,7 +1437,7 @@ namespace MmorpgClient.Game.Guild
             if (activityId == 0) { Reject(StaleActivityText); return; }
             ActivityWrite(MessageIds.ClaimGuildReunion, new ClaimGuildReunionRequest { ActivityId = activityId },
                 ClaimGuildReunionResponse.Parser, response => response.ErrorMessage, response => response.Activity,
-                "团圆礼已领取，物品稍后到账。", guildChanged: true);
+                UiText.Get(UiTextIds.GAME_GUILD_0086), guildChanged: true);
         }
 
         /// <summary>
@@ -1449,12 +1450,12 @@ namespace MmorpgClient.Game.Guild
         {
             GuildActivityView view = FindActivity(activityId);
             if (view == null || view.Type != GuildActivityType.Trial) { Reject(StaleActivityText); return; }
-            if (!IsTrialRoster(members, view)) { Reject("请选择符合人数要求的在线同道。"); return; }
+            if (!IsTrialRoster(members, view)) { Reject(UiText.Get(UiTextIds.GAME_GUILD_0087)); return; }
             var request = new StartGuildTrialRequest { ActivityId = activityId };
             for (int i = 0; i < members.Count; i++) request.MemberPlayerIds.Add(members[i]);
             PrepareTrialNetwork(()=>ActivityWrite(MessageIds.StartGuildTrial, request, StartGuildTrialResponse.Parser,
                 response => response.ErrorMessage, response => response.Activity,
-                "邀请已发出，等待同道确认。", guildChanged: false));
+                UiText.Get(UiTextIds.GAME_GUILD_0088), guildChanged: false));
         }
 
         private bool IsTrialRoster(IReadOnlyList<ulong> members, GuildActivityView view)
@@ -1476,10 +1477,10 @@ namespace MmorpgClient.Game.Guild
         /// </summary>
         public void RespondTrialInvite(ulong lobbyId, bool accept)
         {
-            if (lobbyId == 0) { Reject("邀请已失效。"); return; }
+            if (lobbyId == 0) { Reject(UiText.Get(UiTextIds.GAME_GUILD_0089)); return; }
             GuildTrialLobbyView lobby = FindTrial()?.TrialLobby;
             bool cancel = !accept && lobby != null && lobby.LobbyId == lobbyId && lobby.InitiatorPlayerId == PlayerId;
-            string notice = accept ? "已同意同道历练。" : cancel ? "已取消同道历练邀请。" : "已婉拒同道历练邀请。";
+            string notice = accept ? UiText.Get(UiTextIds.GAME_GUILD_0090) : cancel ? UiText.Get(UiTextIds.GAME_GUILD_0091) : UiText.Get(UiTextIds.GAME_GUILD_0092);
             // 成功提示一律看回包里的房间,不按发请求那一刻的快照下结论。同意之后是"还在等别人"还是"全员到齐、已开战";
             // 婉拒 / 取消也不止一种结果:房间可能在这一下之前就已经不等人了(见 DeclinedTrialText)。
             Func<GuildActivityView, string> noticeOf;
@@ -1507,10 +1508,10 @@ namespace MmorpgClient.Game.Guild
             switch (lobby.State)
             {
                 case GuildTrialLobbyState.Pending:
-                    return "已同意同道历练，等待其他同道确认（" + lobby.AcceptedPlayerIds.Count + "/" + lobby.MemberPlayerIds.Count + "）。";
+                    return UiText.Get(UiTextIds.GAME_GUILD_0093) + lobby.AcceptedPlayerIds.Count + "/" + lobby.MemberPlayerIds.Count + "）。";
                 case GuildTrialLobbyState.Launching:
                 case GuildTrialLobbyState.Launched:
-                    return "全员已同意，同道历练开战。";
+                    return UiText.Get(UiTextIds.GAME_GUILD_0094);
                 // 本人早就同意过、房间却已解散(别人婉拒 / 超时):服务端仍按成功回视图,提示写解散原因而不是"已同意"。
                 case GuildTrialLobbyState.Ended: return LobbyEndText(lobby);
                 default: return null;
@@ -1553,7 +1554,7 @@ namespace MmorpgClient.Game.Guild
             Func<T, TipInfoMessage> tipOf, Func<T, GuildActivityView> viewOf, string notice, bool guildChanged,
             Func<GuildActivityView, string> noticeOf = null) where T : IMessage<T>
         {
-            if (Info == null) { Reject("加入帮会后可参与帮会活动。"); return; }
+            if (Info == null) { Reject(UiText.Get(UiTextIds.GAME_GUILD_0082)); return; }
             Request(messageId, request, parser, response =>
             {
                 TipInfoMessage tip = tipOf(response);
@@ -1651,17 +1652,17 @@ namespace MmorpgClient.Game.Guild
         /// <summary>资产通道原因码的中文(待结算的暂时原因,或拒绝原因)。窗口与状态栏共用。</summary>
         public static string AssetReasonText(uint reasonTipId) => reasonTipId switch
         {
-            0 => "正在结算，稍后自动完成",
-            GuildAssetReasons.CurrencyInsufficient => "银两或灵石不足",
-            GuildAssetReasons.BagFull => "背包已满，腾出空间后自动发放",
-            GuildAssetReasons.InBattle => "战斗中暂不结算，战斗结束后自动继续",
-            GuildAssetReasons.Frozen => "角色迁移中，稍后自动继续",
-            GuildAssetReasons.InvalidBundle => "资产指令无效",
-            GuildAssetReasons.Blocked => "该物品或货币暂被限制",
-            GuildAssetReasons.PlayerNotHere => "正在确认角色位置，稍后自动继续",
-            GuildAssetReasons.PartialApplied => "已部分发放，客服将补偿",
-            GuildAssetReasons.AuthFailed => "资产指令校验失败",
-            _ => "稍后自动继续",
+            0 => UiText.Get(UiTextIds.GAME_GUILD_0095),
+            GuildAssetReasons.CurrencyInsufficient => UiText.Get(UiTextIds.GAME_GUILD_0096),
+            GuildAssetReasons.BagFull => UiText.Get(UiTextIds.GAME_GUILD_0097),
+            GuildAssetReasons.InBattle => UiText.Get(UiTextIds.GAME_GUILD_0098),
+            GuildAssetReasons.Frozen => UiText.Get(UiTextIds.GAME_GUILD_0099),
+            GuildAssetReasons.InvalidBundle => UiText.Get(UiTextIds.GAME_ATTRIBUTE_0005),
+            GuildAssetReasons.Blocked => UiText.Get(UiTextIds.GAME_GUILD_0100),
+            GuildAssetReasons.PlayerNotHere => UiText.Get(UiTextIds.GAME_GUILD_0101),
+            GuildAssetReasons.PartialApplied => UiText.Get(UiTextIds.GAME_GUILD_0102),
+            GuildAssetReasons.AuthFailed => UiText.Get(UiTextIds.GAME_ATTRIBUTE_0009),
+            _ => UiText.Get(UiTextIds.GAME_GUILD_0103),
         };
 
         /// <summary>
@@ -1669,36 +1670,36 @@ namespace MmorpgClient.Game.Guild
         /// 这笔多半以"未成功"收尾:写"正在确认结算结果"(同 §5.4 与 Donate 回调),不许诺入账。
         /// </summary>
         public static string DonationPendingReasonText(uint reasonTipId) =>
-            reasonTipId == GuildAssetReasons.CurrencyInsufficient ? "余额不足，正在确认结算结果" : AssetReasonText(reasonTipId);
+            reasonTipId == GuildAssetReasons.CurrencyInsufficient ? UiText.Get(UiTextIds.GAME_GUILD_0047) : AssetReasonText(reasonTipId);
 
         /// <summary>一笔捐献的结果文案;null = 已结算但已滑出"最近结果"窗口。</summary>
         public static string DonationResultText(GuildDonationView view)
         {
-            if (view == null) return "有捐献已结算，请查看背包与帮会资金。";
+            if (view == null) return UiText.Get(UiTextIds.GAME_GUILD_0104);
             switch (view.Status)
             {
                 case GuildAssetOrderStatus.Applied:
-                    return "捐献已入账：帮贡 +" + view.ContributionGain + "，帮会资金 +" + FormatAmount(view.FundsGain);
-                case GuildAssetOrderStatus.Rejected: return "捐献未成功：" + AssetReasonText(view.ReasonTipId);
-                case GuildAssetOrderStatus.Aborted: return "捐献超时未结算，已撤销，次数已退回。";
-                case GuildAssetOrderStatus.AppliedPartial: return "捐献只结算了一部分，已记录，客服将补偿。";
-                case GuildAssetOrderStatus.Pending: return "捐献结算中：" + AssetReasonText(view.ReasonTipId);
-                default: return "有捐献已结算，请查看背包与帮会资金。";
+                    return UiText.Get(UiTextIds.GAME_GUILD_0105) + view.ContributionGain + UiText.Get(UiTextIds.GAME_GUILD_0046) + FormatAmount(view.FundsGain);
+                case GuildAssetOrderStatus.Rejected: return UiText.Get(UiTextIds.GAME_GUILD_0106) + AssetReasonText(view.ReasonTipId);
+                case GuildAssetOrderStatus.Aborted: return UiText.Get(UiTextIds.GAME_GUILD_0107);
+                case GuildAssetOrderStatus.AppliedPartial: return UiText.Get(UiTextIds.GAME_GUILD_0108);
+                case GuildAssetOrderStatus.Pending: return UiText.Get(UiTextIds.GAME_GUILD_0048) + AssetReasonText(view.ReasonTipId);
+                default: return UiText.Get(UiTextIds.GAME_GUILD_0104);
             }
         }
 
         /// <summary>一单兑换的结果文案;null = 已结算但已滑出"最近结果"窗口。</summary>
         public static string ShopResultText(GuildShopOrderView view)
         {
-            if (view == null) return "有兑换已结算，请查看背包。";
+            if (view == null) return UiText.Get(UiTextIds.GAME_GUILD_0109);
             switch (view.Status)
             {
-                case GuildAssetOrderStatus.Applied: return "兑换的物品已发放，请查看背包。";
-                case GuildAssetOrderStatus.Rejected: return "兑换失败，帮贡与限购已退回：" + AssetReasonText(view.ReasonTipId);
-                case GuildAssetOrderStatus.Aborted: return "兑换已撤销，帮贡与限购已退回。";
-                case GuildAssetOrderStatus.AppliedPartial: return "兑换的物品只发放了一部分，已记录，客服将补偿。";
-                case GuildAssetOrderStatus.Pending: return "待发放：" + AssetReasonText(view.ReasonTipId);
-                default: return "有兑换已结算，请查看背包。";
+                case GuildAssetOrderStatus.Applied: return UiText.Get(UiTextIds.GAME_GUILD_0110);
+                case GuildAssetOrderStatus.Rejected: return UiText.Get(UiTextIds.GAME_GUILD_0111) + AssetReasonText(view.ReasonTipId);
+                case GuildAssetOrderStatus.Aborted: return UiText.Get(UiTextIds.GAME_GUILD_0112);
+                case GuildAssetOrderStatus.AppliedPartial: return UiText.Get(UiTextIds.GAME_GUILD_0113);
+                case GuildAssetOrderStatus.Pending: return UiText.Get(UiTextIds.GAME_GUILD_0114) + AssetReasonText(view.ReasonTipId);
+                default: return UiText.Get(UiTextIds.GAME_GUILD_0109);
             }
         }
 
@@ -1735,7 +1736,7 @@ namespace MmorpgClient.Game.Guild
         /// 还会再盖一次 —— 这个助手只能挡住同步那一次。
         /// </summary>
         private void ReloadKeepingTip(Action reload) { string tip = Status; reload(); Status = tip; }
-        private const string InvalidSnapshotText = "服务器未返回有效帮会信息，请刷新重试。";
+        private static string InvalidSnapshotText => UiText.Get(UiTextIds.GAME_GUILD_0115);
         private static bool IsValidGuild(GuildInfo info) => info != null && info.GuildId != 0;
         /// <summary>落一份权威快照;返回 false = 快照无效或里面没有本人,Status 已写明原因,Info 不变。</summary>
         private bool Apply(GuildInfo info)
@@ -1743,7 +1744,7 @@ namespace MmorpgClient.Game.Guild
             if (!IsValidGuild(info)) { Status = InvalidSnapshotText; return false; }
             bool mine = false;
             foreach (var member in info.Members) if (member.PlayerId == PlayerId) mine = true;
-            if (!mine) { Status = "帮会成员身份尚未确认，请刷新重试。"; return false; }
+            if (!mine) { Status = UiText.Get(UiTextIds.GAME_GUILD_0116); return false; }
             // 换了帮会(含第一次入帮):上一个帮会的捐献 / 商店快照与次数作废。
             if (Info == null || Info.GuildId != info.GuildId)
             {
@@ -1760,7 +1761,7 @@ namespace MmorpgClient.Game.Guild
                 // 活动视图里的"能不能参与"是服务端按拉取那一刻的帮会等级算的;帮贡变化不影响它。
                 if (Info.Level != info.Level && Activities != null) _activitiesStale = true;
             }
-            Info = info.Clone(); HasLoaded = true; Status = "帮会信息已更新";
+            Info = info.Clone(); HasLoaded = true; Status = UiText.Get(UiTextIds.GAME_GUILD_0117);
             // 服务端在入帮时已删光本人全部申请,本地列表作废;日后退帮经 Refresh 的
             // NotInGuild 分支重新排队拉取。
             MyApplications = null;
@@ -1782,7 +1783,7 @@ namespace MmorpgClient.Game.Guild
         /// 反过来让本类去调窗口的静态方法就成了 Game 层依赖 UI 层(90 清单 Y-08 的"只留一份规则"照旧成立)。
         /// </summary>
         public static string DisplayName(ulong playerId, string name) =>
-            string.IsNullOrWhiteSpace(name) ? "道友 · " + playerId : name;
+            string.IsNullOrWhiteSpace(name) ? UiText.Get(UiTextIds.GAME_GUILD_0118) + playerId : name;
 
         /// <summary>按当前帮会快照显示一个成员;不在快照里(刚离帮、快照过时)同样回落"道友 · 编号"。</summary>
         public string MemberDisplayName(ulong playerId) => DisplayName(playerId, FindMember(playerId)?.Name);
@@ -1806,7 +1807,7 @@ namespace MmorpgClient.Game.Guild
         private string TrialSubject(string idText)
         {
             if (!TryPlayerId(idText, out ulong id)) return null;
-            return id == PlayerId ? "你" : MemberDisplayName(id) + " ";
+            return id == PlayerId ? UiText.Get(UiTextIds.GAME_GUILD_0119) : MemberDisplayName(id) + " ";
         }
 
         private static bool TryPlayerId(string text, out ulong id) =>
@@ -1818,30 +1819,30 @@ namespace MmorpgClient.Game.Guild
         /// </summary>
         public static string TrialReasonText(string reason, string subject)
         {
-            string who = string.IsNullOrEmpty(subject) ? "有同道" : subject;
+            string who = string.IsNullOrEmpty(subject) ? UiText.Get(UiTextIds.GAME_GUILD_0120) : subject;
             switch (reason)
             {
-                case "duplicate": return "队伍名单有重复或无效成员。";
-                case "initiator_missing": return "发起人必须在队伍中。";
-                case "size": return "队伍人数不符合要求。";
-                case "not_member": return who + "不是本帮成员。";
-                case "join_recent": return who + "入帮时间不足。";
-                case "offline": return who + "当前不在线。";
-                case "busy": return who + "正在响应其他历练邀请。";
-                case "in_battle": return who + "正在战斗中。";
-                case "not_ready": return who + "暂时无法入场（不在场景中或正在排队）。";
-                default: return "队伍信息无效，请刷新后重试。";
+                case "duplicate": return UiText.Get(UiTextIds.GAME_GUILD_0121);
+                case "initiator_missing": return UiText.Get(UiTextIds.GAME_GUILD_0122);
+                case "size": return UiText.Get(UiTextIds.GAME_GUILD_0123);
+                case "not_member": return who + UiText.Get(UiTextIds.GAME_GUILD_0124);
+                case "join_recent": return who + UiText.Get(UiTextIds.GAME_GUILD_0125);
+                case "offline": return who + UiText.Get(UiTextIds.GAME_GUILD_0126);
+                case "busy": return who + UiText.Get(UiTextIds.GAME_GUILD_0127);
+                case "in_battle": return who + UiText.Get(UiTextIds.GAME_GUILD_0128);
+                case "not_ready": return who + UiText.Get(UiTextIds.GAME_GUILD_0129);
+                default: return UiText.Get(UiTextIds.GAME_GUILD_0130);
             }
         }
 
-        private const string TrialDeclinedGenericText = "同道历练邀请已被婉拒或取消。";
+        private static string TrialDeclinedGenericText => UiText.Get(UiTextIds.GAME_GUILD_0131);
 
         /// <summary>kGuildTrialInviteDeclined 的参数是婉拒者的编号;他就是房间发起人时说"取消"。</summary>
         private string TrialDeclinedText(string idText, ulong initiatorId)
         {
             if (!TryPlayerId(idText, out ulong id)) return TrialDeclinedGenericText;
-            string who = id == PlayerId ? "你" : MemberDisplayName(id) + " ";
-            return who + (initiatorId != 0 && id == initiatorId ? "取消了同道历练。" : "婉拒了同道历练邀请。");
+            string who = id == PlayerId ? UiText.Get(UiTextIds.GAME_GUILD_0119) : MemberDisplayName(id) + " ";
+            return who + (initiatorId != 0 && id == initiatorId ? UiText.Get(UiTextIds.GAME_GUILD_0132) : UiText.Get(UiTextIds.GAME_GUILD_0133));
         }
 
         /// <summary>
@@ -1852,18 +1853,18 @@ namespace MmorpgClient.Game.Guild
         /// </summary>
         public string LobbyEndText(GuildTrialLobbyView lobby)
         {
-            if (lobby == null || lobby.EndTipId == 0) return "同道历练邀请已结束。";
+            if (lobby == null || lobby.EndTipId == 0) return UiText.Get(UiTextIds.GAME_GUILD_0134);
             switch (lobby.EndTipId)
             {
-                case (uint)guild_error.KGuildTrialInviteExpired: return "邀请已过期，有同道未及时响应。";
-                case (uint)guild_error.KGuildActivityAlreadyClaimed: return "发起人今日次数已满，历练未能开战。";
-                case (uint)guild_error.KGuildActivityNotOpen: return "活动已关闭，历练未能开战。";
-                case (uint)guild_error.KGuildTrialServiceBusy: return "历练服务繁忙，未能开战，请稍后再试。";
+                case (uint)guild_error.KGuildTrialInviteExpired: return UiText.Get(UiTextIds.GAME_GUILD_0135);
+                case (uint)guild_error.KGuildActivityAlreadyClaimed: return UiText.Get(UiTextIds.GAME_GUILD_0136);
+                case (uint)guild_error.KGuildActivityNotOpen: return UiText.Get(UiTextIds.GAME_GUILD_0137);
+                case (uint)guild_error.KGuildTrialServiceBusy: return UiText.Get(UiTextIds.GAME_GUILD_0138);
             }
             var tip = new TipInfoMessage { Id = lobby.EndTipId };
             for (int i = 0; i < lobby.EndParameters.Count; i++) tip.Parameters.Add(lobby.EndParameters[i]);
             string text = DescribeTip(tip, lobby.InitiatorPlayerId);
-            return lobby.EndTipId == (uint)guild_error.KGuildTrialTeamInvalid ? "历练未能开战：" + text : text;
+            return lobby.EndTipId == (uint)guild_error.KGuildTrialTeamInvalid ? UiText.Get(UiTextIds.GAME_GUILD_0139) + text : text;
         }
 
         /// <summary>
@@ -1881,17 +1882,17 @@ namespace MmorpgClient.Game.Guild
         private string TrialStatusText(GuildActivityView view)
         {
             if (view == null) return null;
-            if (view.MyTrialBattleId != 0) return "同道历练进行中。";
+            if (view.MyTrialBattleId != 0) return UiText.Get(UiTextIds.GAME_GUILD_0140);
             GuildTrialLobbyView lobby = view.TrialLobby;
             if (lobby == null) return null;
             switch (lobby.State)
             {
                 case GuildTrialLobbyState.Pending:
                     if (AwaitsTrialResponse(lobby, PlayerId))
-                        return MemberDisplayName(lobby.InitiatorPlayerId) + " 邀请你同往历练，请在活动页响应。";
-                    return "同道历练邀请确认中（" + lobby.AcceptedPlayerIds.Count + "/" + lobby.MemberPlayerIds.Count + "）。";
-                case GuildTrialLobbyState.Launching: return "全员已同意，正在开战…";
-                case GuildTrialLobbyState.Launched: return "同道历练已开启。";
+                        return MemberDisplayName(lobby.InitiatorPlayerId) + UiText.Get(UiTextIds.GAME_GUILD_0141);
+                    return UiText.Get(UiTextIds.GAME_GUILD_0142) + lobby.AcceptedPlayerIds.Count + "/" + lobby.MemberPlayerIds.Count + "）。";
+                case GuildTrialLobbyState.Launching: return UiText.Get(UiTextIds.GAME_GUILD_0143);
+                case GuildTrialLobbyState.Launched: return UiText.Get(UiTextIds.GAME_GUILD_0144);
                 case GuildTrialLobbyState.Ended: return LobbyEndText(lobby);
                 default: return null;
             }
@@ -1908,69 +1909,69 @@ namespace MmorpgClient.Game.Guild
         {
             return tip.Id switch
             {
-                (uint)common_error.KRateLimitExceeded => "申请过于频繁，请稍后再试",
-                (uint)guild_error.KGuildAlreadyInGuild => "你已加入帮会，请刷新查看。",
-                (uint)guild_error.KGuildNotFound => "帮会已不存在，请刷新列表。",
-                (uint)guild_error.KGuildNotInGuild => "你尚未加入帮会。",
-                (uint)guild_error.KGuildFull => "帮会成员已满，请选择其他帮会。",
-                (uint)guild_error.KGuildLeaderCantLeave => "帮主不能直接退出帮会。",
-                (uint)guild_error.KGuildNotLeader => "此操作仅帮主可用。",
-                (uint)guild_error.KGuildNoPermission => "当前身份无权进行此操作。",
-                (uint)guild_error.KGuildNotRanked => "此帮会暂未上榜。",
-                (uint)guild_error.KGuildNameInvalid => "帮会名称需为 1–24 个字，且不能包含换行等特殊字符。",
-                (uint)guild_error.KGuildNameTaken => "该帮会名称已被使用，请换一个。",
-                (uint)guild_error.KGuildAnnouncementTooLong => "公告过长，请精简后再保存。",
-                (uint)guild_error.KGuildNameSensitive => "帮会名称包含不允许使用的词语，请修改。",
-                (uint)guild_error.KGuildAnnouncementSensitive => "帮会公告包含不允许使用的词语，请修改。",
-                (uint)guild_error.KGuildTextCheckUnavailable => "帮会内容安全检测暂时不可用，请稍后重试。",
-                (uint)guild_error.KGuildRenameCooldown => "帮会改名冷却中，请稍后再试。",
-                (uint)guild_error.KGuildRenameSameName => "新帮会名称与当前名称相同。",
-                (uint)guild_error.KGuildHomeZoneUnknown => "角色所属区服尚未确认，暂时无法使用帮会，请联系管理员。",
-                (uint)guild_error.KGuildZoneMerging => "区服合并维护中，帮会操作暂停，请稍后再试。",
-                (uint)guild_error.KGuildTargetNotMember => "对方已不在本帮会，列表即将刷新。",
-                (uint)guild_error.KGuildCannotTargetSelf => "不能对自己执行此操作。",
-                (uint)guild_error.KGuildRankTooLow => "你的帮会职位不足以执行此操作。",
-                (uint)guild_error.KGuildOfficerLimit => "长老人数已达当前帮会等级上限。",
-                (uint)guild_error.KGuildApplicationNotFound => "申请不存在或已失效，列表已刷新。",
-                (uint)guild_error.KGuildApplicationLimit => "同时进行中的入帮申请已达上限，请先撤回其他申请。",
-                (uint)guild_error.KGuildApplicationQueueFull => "该帮会待审申请已满，请稍后再试。",
-                (uint)guild_error.KGuildBusyRetry => "帮会操作繁忙，请稍后重试。",
+                (uint)common_error.KRateLimitExceeded => UiText.Get(UiTextIds.GAME_GUILD_0145),
+                (uint)guild_error.KGuildAlreadyInGuild => UiText.Get(UiTextIds.GAME_GUILD_0146),
+                (uint)guild_error.KGuildNotFound => UiText.Get(UiTextIds.GAME_GUILD_0147),
+                (uint)guild_error.KGuildNotInGuild => UiText.Get(UiTextIds.GAME_GUILD_0148),
+                (uint)guild_error.KGuildFull => UiText.Get(UiTextIds.GAME_GUILD_0149),
+                (uint)guild_error.KGuildLeaderCantLeave => UiText.Get(UiTextIds.GAME_GUILD_0150),
+                (uint)guild_error.KGuildNotLeader => UiText.Get(UiTextIds.GAME_GUILD_0151),
+                (uint)guild_error.KGuildNoPermission => UiText.Get(UiTextIds.GAME_GUILD_0152),
+                (uint)guild_error.KGuildNotRanked => UiText.Get(UiTextIds.GAME_GUILD_0153),
+                (uint)guild_error.KGuildNameInvalid => UiText.Get(UiTextIds.GAME_GUILD_0154),
+                (uint)guild_error.KGuildNameTaken => UiText.Get(UiTextIds.GAME_GUILD_0155),
+                (uint)guild_error.KGuildAnnouncementTooLong => UiText.Get(UiTextIds.GAME_GUILD_0156),
+                (uint)guild_error.KGuildNameSensitive => UiText.Get(UiTextIds.GAME_GUILD_0157),
+                (uint)guild_error.KGuildAnnouncementSensitive => UiText.Get(UiTextIds.GAME_GUILD_0158),
+                (uint)guild_error.KGuildTextCheckUnavailable => UiText.Get(UiTextIds.GAME_GUILD_0159),
+                (uint)guild_error.KGuildRenameCooldown => UiText.Get(UiTextIds.GAME_GUILD_0160),
+                (uint)guild_error.KGuildRenameSameName => UiText.Get(UiTextIds.GAME_GUILD_0161),
+                (uint)guild_error.KGuildHomeZoneUnknown => UiText.Get(UiTextIds.GAME_GUILD_0162),
+                (uint)guild_error.KGuildZoneMerging => UiText.Get(UiTextIds.GAME_GUILD_0163),
+                (uint)guild_error.KGuildTargetNotMember => UiText.Get(UiTextIds.GAME_GUILD_0164),
+                (uint)guild_error.KGuildCannotTargetSelf => UiText.Get(UiTextIds.GAME_GUILD_0165),
+                (uint)guild_error.KGuildRankTooLow => UiText.Get(UiTextIds.GAME_GUILD_0166),
+                (uint)guild_error.KGuildOfficerLimit => UiText.Get(UiTextIds.GAME_GUILD_0167),
+                (uint)guild_error.KGuildApplicationNotFound => UiText.Get(UiTextIds.GAME_GUILD_0168),
+                (uint)guild_error.KGuildApplicationLimit => UiText.Get(UiTextIds.GAME_GUILD_0169),
+                (uint)guild_error.KGuildApplicationQueueFull => UiText.Get(UiTextIds.GAME_GUILD_0170),
+                (uint)guild_error.KGuildBusyRetry => UiText.Get(UiTextIds.GAME_GUILD_0171),
                 // 经济(B5)。ZoneMerging / RankTooLow 上面 B2 已有,不能再写一遍(CS8510,90 清单 X-05)。
-                (uint)guild_error.KGuildFundsInsufficient => "帮会资金不足，暂时无法升级。",
-                (uint)guild_error.KGuildMaxLevel => "帮会已达最高等级。",
-                (uint)guild_error.KGuildDonateLimit => "今日该项捐献次数已用完，明日 05:00 重置。",
-                (uint)guild_error.KGuildCurrencyInsufficient => "银两或灵石不足，无法捐献。",
-                (uint)guild_error.KGuildAssetPending => "还有未结算的帮会操作，请稍后再试。",
-                (uint)guild_error.KGuildAssetRejected => "资产结算失败，本次操作已撤销。",
-                (uint)guild_error.KGuildShopGoodsNotFound => "该商品已下架，请刷新商店。",
-                (uint)guild_error.KGuildShopLevelTooLow => "帮会等级不足。",
-                (uint)guild_error.KGuildShopLimit => "已达限购数量。",
-                (uint)guild_error.KGuildContributionInsufficient => "可用帮贡不足。",
+                (uint)guild_error.KGuildFundsInsufficient => UiText.Get(UiTextIds.GAME_GUILD_0172),
+                (uint)guild_error.KGuildMaxLevel => UiText.Get(UiTextIds.GAME_GUILD_0173),
+                (uint)guild_error.KGuildDonateLimit => UiText.Get(UiTextIds.GAME_GUILD_0174),
+                (uint)guild_error.KGuildCurrencyInsufficient => UiText.Get(UiTextIds.GAME_GUILD_0175),
+                (uint)guild_error.KGuildAssetPending => UiText.Get(UiTextIds.GAME_GUILD_0176),
+                (uint)guild_error.KGuildAssetRejected => UiText.Get(UiTextIds.GAME_GUILD_0177),
+                (uint)guild_error.KGuildShopGoodsNotFound => UiText.Get(UiTextIds.GAME_GUILD_0178),
+                (uint)guild_error.KGuildShopLevelTooLow => UiText.Get(UiTextIds.GAME_GUILD_0179),
+                (uint)guild_error.KGuildShopLimit => UiText.Get(UiTextIds.GAME_GUILD_0180),
+                (uint)guild_error.KGuildContributionInsufficient => UiText.Get(UiTextIds.GAME_GUILD_0181),
                 // 捐献 / 兑换发指令号失败时回它(号段服务暂不可用),不是玩家能改的事。
-                (uint)guild_error.KGuildIdGenUnavailable => "帮会服务繁忙，请稍后再试。",
+                (uint)guild_error.KGuildIdGenUnavailable => UiText.Get(UiTextIds.GAME_GUILD_0182),
                 // 活动(B6)。KGuildAssetPending 上面 B5 已有,不能再写一遍(CS8510,90 清单 X-05)。
-                (uint)guild_error.KGuildActivityNotOpen => "该活动暂未开放。",
-                (uint)guild_error.KGuildActivityAlreadyClaimed => "今日已参与，明日 05:00 后再来。",
+                (uint)guild_error.KGuildActivityNotOpen => UiText.Get(UiTextIds.GAME_GUILD_0183),
+                (uint)guild_error.KGuildActivityAlreadyClaimed => UiText.Get(UiTextIds.GAME_GUILD_0184),
                 // 参数 [在线人数, 阈值]。
                 (uint)guild_error.KGuildActivityThresholdNotReached =>
                     NumberParameter(tip, 0) != null && NumberParameter(tip, 1) != null
-                        ? "同时在线的同道不足（" + NumberParameter(tip, 0) + "/" + NumberParameter(tip, 1) + "），再等等大家吧。"
-                        : "同时在线的同道不足，再等等大家吧。",
+                        ? UiText.Get(UiTextIds.GAME_GUILD_0185) + NumberParameter(tip, 0) + "/" + NumberParameter(tip, 1) + UiText.Get(UiTextIds.GAME_GUILD_0186)
+                        : UiText.Get(UiTextIds.GAME_GUILD_0187),
                 // 参数 [min_level]。
                 (uint)guild_error.KGuildActivityLevelTooLow => NumberParameter(tip, 0) != null
-                    ? "帮会达到 " + NumberParameter(tip, 0) + " 级后才能参与。" : "帮会等级不足，暂时不能参与。",
+                    ? UiText.Get(UiTextIds.GAME_GUILD_0188) + NumberParameter(tip, 0) + UiText.Get(UiTextIds.GAME_GUILD_0189) : UiText.Get(UiTextIds.GAME_GUILD_0190),
                 // 参数 [N 小时]。
                 (uint)guild_error.KGuildActivityJoinTooRecent => NumberParameter(tip, 0) != null
-                    ? "入帮满 " + NumberParameter(tip, 0) + " 小时后才能参与帮会活动。" : "入帮时间不足，暂时不能参与帮会活动。",
+                    ? UiText.Get(UiTextIds.GAME_GUILD_0191) + NumberParameter(tip, 0) + UiText.Get(UiTextIds.GAME_GUILD_0192) : UiText.Get(UiTextIds.GAME_GUILD_0193),
                 // 历练(B6b)。TeamInvalid 的参数是 [reason, player_id],Declined 的是 [婉拒者];这里是不带人名的说法。
                 (uint)guild_error.KGuildTrialTeamInvalid => TrialReasonText(Parameter(tip, 0), null),
-                (uint)guild_error.KGuildTrialInviteExpired => "邀请已失效。",
+                (uint)guild_error.KGuildTrialInviteExpired => UiText.Get(UiTextIds.GAME_GUILD_0089),
                 (uint)guild_error.KGuildTrialInviteDeclined => TrialDeclinedGenericText,
                 // 参数 [剩余秒数]。
                 (uint)guild_error.KGuildTrialInviteCooldown => NumberParameter(tip, 0) != null
-                    ? "发起太频繁，请 " + NumberParameter(tip, 0) + " 秒后再试。" : "发起太频繁，请稍后再试。",
-                (uint)guild_error.KGuildTrialServiceBusy => "历练服务繁忙，请稍后再试。",
-                _ => $"帮会服务暂未完成请求（{tip.Id}），请稍后重试。"
+                    ? UiText.Get(UiTextIds.GAME_GUILD_0194) + NumberParameter(tip, 0) + UiText.Get(UiTextIds.GAME_GUILD_0195) : UiText.Get(UiTextIds.GAME_GUILD_0196),
+                (uint)guild_error.KGuildTrialServiceBusy => UiText.Get(UiTextIds.GAME_GUILD_0197),
+                _ => UiText.Format(UiTextIds.GAME_GUILD_0198,tip.Id)
             };
         }
 
@@ -2011,7 +2012,7 @@ namespace MmorpgClient.Game.Guild
             ObserveConnection();
             if (Busy) return;
             if (RequiresReconnect) { Reject(RecoveryMessage); return; }
-            if (!_net.IsReady || PlayerId == 0) { Reject("请进入角色后再打开帮会。"); return; }
+            if (!_net.IsReady || PlayerId == 0) { Reject(UiText.Get(UiTextIds.GAME_GUILD_0199)); return; }
             // 落地恢复:读取到这里一定会发出,此刻取确认委托;这一发同时满足排队中的同种读取。
             Action syncAck = null;
             if (read != GuildSyncRead.None)
@@ -2100,7 +2101,7 @@ namespace MmorpgClient.Game.Guild
         /// <summary>帮主自愿以个人真实灵石买断本帮永久定制徽记（1..3=180 灵石，4..6=300 灵石，绝不扣帮会资金）。</summary>
         public void UnlockGuildEmblem(uint emblemId, ulong expectedPriceDiamond)
         {
-            if (Info == null || !IsLeader) { Reject("仅帮主可解锁帮会徽记。"); return; }
+            if (Info == null || !IsLeader) { Reject(UiText.Get(UiTextIds.GAME_GUILD_0200)); return; }
             if (!ClientRequestKeys.TryCreate(out ulong requestKey))
             {
                 Reject(ClientRequestKeys.UnavailableText);
@@ -2112,20 +2113,20 @@ namespace MmorpgClient.Game.Guild
                 {
                     if (!Accept(response.ErrorMessage)) return;
                     if (response.Guild != null) Apply(response.Guild);
-                    Status = response.Status == GuildAssetOrderStatus.Applied ? "已为本帮解锁并佩戴新徽记。" : "帮会徽记买断请求已提交，正在结算。";
+                    Status = response.Status == GuildAssetOrderStatus.Applied ? UiText.Get(UiTextIds.GAME_GUILD_0201) : UiText.Get(UiTextIds.GAME_GUILD_0202);
                 });
         }
 
         /// <summary>帮主免费在默认帮徽（0）与本帮已解锁定制徽记（1..6）之间切换。</summary>
         public void EquipGuildEmblem(uint emblemId)
         {
-            if (Info == null || !IsLeader) { Reject("仅帮主可更换帮会徽记。"); return; }
+            if (Info == null || !IsLeader) { Reject(UiText.Get(UiTextIds.GAME_GUILD_0203)); return; }
             Request(MessageIds.EquipGuildEmblem, new EquipGuildEmblemRequest { EmblemId = emblemId },
                 EquipGuildEmblemResponse.Parser, response =>
                 {
                     if (!Accept(response.ErrorMessage)) return;
                     if (response.Guild != null) Apply(response.Guild);
-                    Status = emblemId == 0u ? "已切换回默认帮徽。" : "已更换帮会定制徽记。";
+                    Status = emblemId == 0u ? UiText.Get(UiTextIds.GAME_GUILD_0204) : UiText.Get(UiTextIds.GAME_GUILD_0205);
                 });
         }
     }

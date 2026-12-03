@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Security.Cryptography;
 using System.Text;
 using UnityEngine;
+using MmorpgClient.Localization;
 
 namespace MmorpgClient.World
 {
@@ -562,36 +563,36 @@ namespace MmorpgClient.World
 
         private static readonly Definition[] Entries =
         {
-            new("23_lantern_courier", "灯穗小使"),
-            new("24_lu_dongbin", "吕洞宾"),
-            new("25_lion_drum_guard", "狮鼓护卫"),
-            new("26_osmanthus_healer", "桂香药婆"),
-            new("27_ink_kite_ranger", "墨鸢游侠"),
-            new("28_moon_rabbit_artificer", "月兔机关师"),
-            new("29_he_xiangu", "何仙姑"),
-            new("30_han_xiangzi", "韩湘子"),
+            new("23_lantern_courier", UiText.Get(UiTextIds.WORLD_QDAOCHARACTERCATALOG_0001)),
+            new("24_lu_dongbin", UiText.Get(UiTextIds.WORLD_QDAOCHARACTERCATALOG_0002)),
+            new("25_lion_drum_guard", UiText.Get(UiTextIds.WORLD_QDAOCHARACTERCATALOG_0003)),
+            new("26_osmanthus_healer", UiText.Get(UiTextIds.WORLD_QDAOCHARACTERCATALOG_0004)),
+            new("27_ink_kite_ranger", UiText.Get(UiTextIds.WORLD_QDAOCHARACTERCATALOG_0005)),
+            new("28_moon_rabbit_artificer", UiText.Get(UiTextIds.WORLD_QDAOCHARACTERCATALOG_0006)),
+            new("29_he_xiangu", UiText.Get(UiTextIds.WORLD_QDAOCHARACTERCATALOG_0007)),
+            new("30_han_xiangzi", UiText.Get(UiTextIds.WORLD_QDAOCHARACTERCATALOG_0008)),
         };
         private static readonly Definition[] OriginalEntries =
         {
-            new("00_reference_topright_boy", "金发带Q道童", true),
-            new("01_ice_sword_girl", "冰剑少女", true),
-            new("02_fire_talisman_boy", "火符少年", true),
-            new("03_lotus_healer_girl", "莲花医者", true),
-            new("05_celestial_musician_girl", "天音少女", true),
-            new("07_moon_shadow_assassin_girl", "月影少女", true),
-            new("09_bamboo_archer_girl", "竹弓少女", true),
-            new("10_crimson_spear_girl", "赤枪少女", true),
-            new("11_jade_fist_flat_top_boy", "玉拳少年", true),
-            new("12_iron_saber_flat_top_boy", "铁刀少年", true),
-            new("13_short_hair_wind_blade_girl", "风刃少女", true),
-            new("14_short_hair_snow_summoner_girl", "唤雪少女", true),
-            new("15_water_dragon_scholar_boy", "水龙书生", true),
-            new("16_golden_bell_dancer_girl", "金铃舞者", true),
-            new("18_desert_sun_monk_girl", "沙海日轮少女", true),
-            new("19_spirit_beast_tamer_boy", "御兽少年", true),
-            new("20_star_formation_master_girl", "星阵少女", true),
-            new("21_lidazui_hair_cook_boy", "厨道童子", true),
-            new("22_lidazui_hair_waiter_saber_boy", "执刀小侍", true),
+            new("00_reference_topright_boy", UiText.Get(UiTextIds.GAME_APPEARANCE_0003), true),
+            new("01_ice_sword_girl", UiText.Get(UiTextIds.GAME_APPEARANCE_0011), true),
+            new("02_fire_talisman_boy", UiText.Get(UiTextIds.GAME_APPEARANCE_0020), true),
+            new("03_lotus_healer_girl", UiText.Get(UiTextIds.GAME_APPEARANCE_0028), true),
+            new("05_celestial_musician_girl", UiText.Get(UiTextIds.GAME_APPEARANCE_0036), true),
+            new("07_moon_shadow_assassin_girl", UiText.Get(UiTextIds.WORLD_QDAOCHARACTERCATALOG_0009), true),
+            new("09_bamboo_archer_girl", UiText.Get(UiTextIds.GAME_APPEARANCE_0044), true),
+            new("10_crimson_spear_girl", UiText.Get(UiTextIds.GAME_APPEARANCE_0051), true),
+            new("11_jade_fist_flat_top_boy", UiText.Get(UiTextIds.WORLD_QDAOCHARACTERCATALOG_0010), true),
+            new("12_iron_saber_flat_top_boy", UiText.Get(UiTextIds.WORLD_QDAOCHARACTERCATALOG_0011), true),
+            new("13_short_hair_wind_blade_girl", UiText.Get(UiTextIds.WORLD_QDAOCHARACTERCATALOG_0012), true),
+            new("14_short_hair_snow_summoner_girl", UiText.Get(UiTextIds.WORLD_QDAOCHARACTERCATALOG_0013), true),
+            new("15_water_dragon_scholar_boy", UiText.Get(UiTextIds.GAME_APPEARANCE_0061), true),
+            new("16_golden_bell_dancer_girl", UiText.Get(UiTextIds.WORLD_QDAOCHARACTERCATALOG_0014), true),
+            new("18_desert_sun_monk_girl", UiText.Get(UiTextIds.WORLD_QDAOCHARACTERCATALOG_0015), true),
+            new("19_spirit_beast_tamer_boy", UiText.Get(UiTextIds.WORLD_QDAOCHARACTERCATALOG_0016), true),
+            new("20_star_formation_master_girl", UiText.Get(UiTextIds.WORLD_QDAOCHARACTERCATALOG_0017), true),
+            new("21_lidazui_hair_cook_boy", UiText.Get(UiTextIds.WORLD_QDAOCHARACTERCATALOG_0018), true),
+            new("22_lidazui_hair_waiter_saber_boy", UiText.Get(UiTextIds.WORLD_QDAOCHARACTERCATALOG_0019), true),
         };
         /// <summary>Original identities from restored commit 9adcf929; the second hero PNG is an alias, not a 24th identity.</summary>
         public static IReadOnlyList<Definition> OriginalAll { get; } = Array.AsReadOnly(OriginalEntries);

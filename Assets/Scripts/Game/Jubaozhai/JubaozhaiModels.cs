@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
+using MmorpgClient.Localization;
 
 namespace MmorpgClient.Game.Jubaozhai
 {
@@ -46,25 +47,25 @@ namespace MmorpgClient.Game.Jubaozhai
     public static class JubaozhaiCatalog
     {
         public const string Title = "万象阁";
-        public const string SearchPlaceholder = "请输入名称或编号";
-        public const string EmptyTitle = "当前类别暂无商品";
-        public const string EmptyDescription = "再去别处逛逛吧";
-        public const string DemoNotice = "离线演示 · 商品与数值均为界面样例";
-        public const string ServiceUnavailableMessage = "万象阁服务尚未连接";
-        public const string ContactUnavailableMessage = "联系卖家服务尚未接入";
-        public const string PurchaseUnavailableMessage = "交易服务尚未接入，暂不可购买";
+        public static string SearchPlaceholder => UiText.Get(UiTextIds.GAME_JUBAOZHAI_0122);
+        public static string EmptyTitle => UiText.Get(UiTextIds.GAME_JUBAOZHAI_0123);
+        public static string EmptyDescription => UiText.Get(UiTextIds.GAME_JUBAOZHAI_0124);
+        public static string DemoNotice => UiText.Get(UiTextIds.GAME_JUBAOZHAI_0125);
+        public static string ServiceUnavailableMessage => UiText.Get(UiTextIds.GAME_JUBAOZHAI_0126);
+        public static string ContactUnavailableMessage => UiText.Get(UiTextIds.GAME_JUBAOZHAI_0127);
+        public static string PurchaseUnavailableMessage => UiText.Get(UiTextIds.GAME_JUBAOZHAI_0128);
 
-        private static readonly string[] CategoryNames = { "角色", "宠物", "武器", "防具", "套装", "法宝", "首饰", "召唤令" };
+        private static readonly string[] CategoryNames = { UiText.Get(UiTextIds.GAME_JUBAOZHAI_0129), UiText.Get(UiTextIds.GAME_JUBAOZHAI_0130), UiText.Get(UiTextIds.GAME_JUBAOZHAI_0131), UiText.Get(UiTextIds.GAME_JUBAOZHAI_0132), UiText.Get(UiTextIds.GAME_JUBAOZHAI_0133), UiText.Get(UiTextIds.GAME_JUBAOZHAI_0134), UiText.Get(UiTextIds.GAME_JUBAOZHAI_0135), UiText.Get(UiTextIds.GAME_JUBAOZHAI_0136) };
         private static readonly IReadOnlyList<string>[] Subcategories =
         {
-            Array.AsReadOnly(new[] { "破军", "玄霄", "逐风", "丹心" }),
-            Array.AsReadOnly(new[] { "普通", "灵兽", "变异", "神兽", "元灵", "其他" }),
-            Array.AsReadOnly(new[] { "枪", "爪", "剑", "扇", "锤" }),
-            Array.AsReadOnly(new[] { "男帽", "女帽", "男衣", "女衣", "鞋子" }),
+            Array.AsReadOnly(new[] { UiText.Get(UiTextIds.GAME_BATTLE_0131), UiText.Get(UiTextIds.GAME_BATTLE_0132), UiText.Get(UiTextIds.GAME_BATTLE_0134), UiText.Get(UiTextIds.GAME_BATTLE_0133) }),
+            Array.AsReadOnly(new[] { UiText.Get(UiTextIds.GAME_JIANGHU_0046), UiText.Get(UiTextIds.GAME_JUBAOZHAI_0137), UiText.Get(UiTextIds.GAME_JUBAOZHAI_0138), UiText.Get(UiTextIds.GAME_JUBAOZHAI_0139), UiText.Get(UiTextIds.GAME_JUBAOZHAI_0140), UiText.Get(UiTextIds.GAME_JUBAOZHAI_0141) }),
+            Array.AsReadOnly(new[] { UiText.Get(UiTextIds.GAME_JUBAOZHAI_0142), UiText.Get(UiTextIds.GAME_JUBAOZHAI_0143), UiText.Get(UiTextIds.GAME_JUBAOZHAI_0144), UiText.Get(UiTextIds.GAME_JUBAOZHAI_0145), UiText.Get(UiTextIds.GAME_JUBAOZHAI_0146) }),
+            Array.AsReadOnly(new[] { UiText.Get(UiTextIds.GAME_JUBAOZHAI_0147), UiText.Get(UiTextIds.GAME_JUBAOZHAI_0148), UiText.Get(UiTextIds.GAME_JUBAOZHAI_0149), UiText.Get(UiTextIds.GAME_JUBAOZHAI_0150), UiText.Get(UiTextIds.GAME_JUBAOZHAI_0151) }),
             Array.AsReadOnly(Array.Empty<string>()),
             Array.AsReadOnly(Array.Empty<string>()),
             Array.AsReadOnly(Array.Empty<string>()),
-            Array.AsReadOnly(new[] { "神兽召唤令", "元灵召唤令" })
+            Array.AsReadOnly(new[] { UiText.Get(UiTextIds.GAME_JUBAOZHAI_0152), UiText.Get(UiTextIds.GAME_JUBAOZHAI_0153) })
         };
 
         public static IReadOnlyList<JubaozhaiCategory> AllCategories { get; } =
@@ -76,17 +77,17 @@ namespace MmorpgClient.Game.Jubaozhai
         public static IReadOnlyList<string> SubcategoriesFor(JubaozhaiCategory category)
             => IsCategory(category) ? Subcategories[(int)category] : Array.Empty<string>();
 
-        public static string FormatPrice(decimal price) => price.ToString("N2", CultureInfo.InvariantCulture) + " 元";
+        public static string FormatPrice(decimal price) => price.ToString("N2", CultureInfo.InvariantCulture) + UiText.Get(UiTextIds.GAME_JUBAOZHAI_0020);
 
         public static string RemainingTime(long expiresAtUnixSeconds, long nowUnixSeconds)
         {
             if (expiresAtUnixSeconds <= 0) return "—";
             var seconds = Math.Max(0, expiresAtUnixSeconds - nowUnixSeconds);
-            if (seconds == 0) return "已结束";
+            if (seconds == 0) return UiText.Get(UiTextIds.GAME_FESTIVALBEAST_0125);
             var days = seconds / 86400;
             var hours = seconds % 86400 / 3600;
             var minutes = seconds % 3600 / 60;
-            return days > 0 ? $"{days}天{hours}时" : hours > 0 ? $"{hours}时{minutes}分" : $"{Math.Max(1, minutes)}分";
+            return days > 0 ? UiText.Format(UiTextIds.GAME_JUBAOZHAI_0154,days,hours) : hours > 0 ? UiText.Format(UiTextIds.GAME_JUBAOZHAI_0155,hours,minutes) : UiText.Format(UiTextIds.GAME_JUBAOZHAI_0156,Math.Max(1, minutes));
         }
 
         internal static bool IsCategory(JubaozhaiCategory category)
@@ -454,16 +455,16 @@ namespace MmorpgClient.Game.Jubaozhai
         {
             string[][] names =
             {
-                new[] { "青云小道", "松风剑客", "清铃", "玄墨道人" },
-                new[] { "玄霆兽（点化）", "碧潭灵蛙（羽化）", "紫翎金鸢（点化）", "玄霆兽（点化）" },
-                new[] { "紫霄雷枪", "赤曜龙枪", "紫霄雷枪", "流云破阵枪" },
-                new[] { "赤曜龙冠", "乾坤道冠", "霜华月冠", "玄羽灵冠" },
-                new[] { "87级 赤曜套装", "93级 游龙套装·枪", "99级 紫微套装", "82级 灵符套装" },
+                new[] { UiText.Get(UiTextIds.GAME_JUBAOZHAI_0157), UiText.Get(UiTextIds.GAME_JUBAOZHAI_0158), UiText.Get(UiTextIds.GAME_JUBAOZHAI_0159), UiText.Get(UiTextIds.GAME_JUBAOZHAI_0160) },
+                new[] { UiText.Get(UiTextIds.GAME_JUBAOZHAI_0161), UiText.Get(UiTextIds.GAME_JUBAOZHAI_0162), UiText.Get(UiTextIds.GAME_JUBAOZHAI_0163), UiText.Get(UiTextIds.GAME_JUBAOZHAI_0161) },
+                new[] { UiText.Get(UiTextIds.GAME_JUBAOZHAI_0164), UiText.Get(UiTextIds.GAME_JUBAOZHAI_0165), UiText.Get(UiTextIds.GAME_JUBAOZHAI_0164), UiText.Get(UiTextIds.GAME_JUBAOZHAI_0166) },
+                new[] { UiText.Get(UiTextIds.GAME_JUBAOZHAI_0167), UiText.Get(UiTextIds.GAME_JUBAOZHAI_0168), UiText.Get(UiTextIds.GAME_JUBAOZHAI_0169), UiText.Get(UiTextIds.GAME_JUBAOZHAI_0170) },
+                new[] { UiText.Get(UiTextIds.GAME_JUBAOZHAI_0171), UiText.Get(UiTextIds.GAME_JUBAOZHAI_0172), UiText.Get(UiTextIds.GAME_JUBAOZHAI_0173), UiText.Get(UiTextIds.GAME_JUBAOZHAI_0174) },
                 Array.Empty<string>(), Array.Empty<string>(),
-                new[] { "召唤令·上古神兽", "召唤令·上古神兽", "召唤令·上古神兽", "召唤令·上古神兽" }
+                new[] { UiText.Get(UiTextIds.GAME_JUBAOZHAI_0175), UiText.Get(UiTextIds.GAME_JUBAOZHAI_0175), UiText.Get(UiTextIds.GAME_JUBAOZHAI_0175), UiText.Get(UiTextIds.GAME_JUBAOZHAI_0175) }
             };
             int[] levels = { 87, 93, 99, 82 };
-            string[] schools = { "破军", "玄霄", "逐风", "丹心" };
+            string[] schools = { UiText.Get(UiTextIds.GAME_BATTLE_0131), UiText.Get(UiTextIds.GAME_BATTLE_0132), UiText.Get(UiTextIds.GAME_BATTLE_0134), UiText.Get(UiTextIds.GAME_BATTLE_0133) };
             string[] iconPrefixes = { "character", "pet", "weapon", "armor", "set", "treasure", "jewelry", "summoning" };
             for (int categoryIndex = 0; categoryIndex < names.Length; categoryIndex++)
             {
@@ -473,10 +474,10 @@ namespace MmorpgClient.Game.Jubaozhai
                     string subcategory = category switch
                     {
                         JubaozhaiCategory.Character => schools[i],
-                        JubaozhaiCategory.Pet => "灵兽",
-                        JubaozhaiCategory.Weapon => "枪",
-                        JubaozhaiCategory.Armor => i == 2 ? "女帽" : "男帽",
-                        JubaozhaiCategory.SummoningOrder => "神兽召唤令",
+                        JubaozhaiCategory.Pet => UiText.Get(UiTextIds.GAME_JUBAOZHAI_0137),
+                        JubaozhaiCategory.Weapon => UiText.Get(UiTextIds.GAME_JUBAOZHAI_0142),
+                        JubaozhaiCategory.Armor => i == 2 ? UiText.Get(UiTextIds.GAME_JUBAOZHAI_0148) : UiText.Get(UiTextIds.GAME_JUBAOZHAI_0147),
+                        JubaozhaiCategory.SummoningOrder => UiText.Get(UiTextIds.GAME_JUBAOZHAI_0152),
                         _ => ""
                     };
                     yield return new JubaozhaiListing
@@ -486,8 +487,8 @@ namespace MmorpgClient.Game.Jubaozhai
                         School = category == JubaozhaiCategory.Character ? schools[i] : "",
                         Level = levels[i], Price = 1280m + categoryIndex * 320m + i * 680m,
                         IconKey = $"{iconPrefixes[categoryIndex]}_{i + 1:00}",
-                        Summary = category == JubaozhaiCategory.Character ? $"{schools[i]} · {levels[i]}级" : $"{subcategory} · {levels[i]}级",
-                        Details = "离线演示商品，仅用于检查万象阁界面、筛选和分页；编号、属性、价格与剩余时间均为样例。",
+                        Summary = category == JubaozhaiCategory.Character ? UiText.Format(UiTextIds.GAME_JUBAOZHAI_0176,schools[i],levels[i]) : UiText.Format(UiTextIds.GAME_JUBAOZHAI_0176,subcategory,levels[i]),
+                        Details = UiText.Get(UiTextIds.GAME_JUBAOZHAI_0177),
                         ExpiresAtUnixSeconds = now + (6 - i) * 86400 + (15 - i * 3) * 3600,
                         Tab = JubaozhaiTab.Consignment, Section = JubaozhaiSection.Consignment
                     };

@@ -4,6 +4,7 @@ using System.Diagnostics;
 using MmorpgClient.Game.Team;
 using MmorpgClient.Game.TrialJournal;
 using MmorpgClient.Net;
+using MmorpgClient.Localization;
 
 namespace MmorpgClient.Game.Battle
 {
@@ -48,15 +49,15 @@ namespace MmorpgClient.Game.Battle
         {
             get
             {
-                if (!_team.HasFreshView || !_team.ServiceAvailable) return "队伍信息尚未就绪，请稍候重试。";
-                if (IsMember) return "请由队长发起全队战斗。";
-                if (Pending) return "正在准备匹配，请稍候重试。";
+                if (!_team.HasFreshView || !_team.ServiceAvailable) return UiText.Get(UiTextIds.GAME_BATTLE_0056);
+                if (IsMember) return UiText.Get(UiTextIds.GAME_BATTLE_0057);
+                if (Pending) return UiText.Get(UiTextIds.GAME_BATTLE_0058);
                 if (_team.MatchStarting || _team.MatchQueued || _battle.Phase != BattlePhase.None)
-                    return "已有匹配或战斗正在进行。";
-                if (_team.HasTeam && _team.Busy) return "正在同步队伍，请稍候重试。";
-                if (_team.HasTeam && _team.StartMatchCoolingDown) return "操作冷却中，请稍候再试。";
-                if (!_team.HasTeam && _guard.IsCircuitOpen(MessageIds.JoinQueue)) return "匹配服务暂时繁忙，请稍候再试。";
-                if (!_team.HasTeam && _guard.IsRateLimited(MessageIds.JoinQueue)) return "操作冷却中，请稍候再试。";
+                    return UiText.Get(UiTextIds.GAME_BATTLE_0059);
+                if (_team.HasTeam && _team.Busy) return UiText.Get(UiTextIds.GAME_BATTLE_0060);
+                if (_team.HasTeam && _team.StartMatchCoolingDown) return UiText.Get(UiTextIds.GAME_BATTLE_0061);
+                if (!_team.HasTeam && _guard.IsCircuitOpen(MessageIds.JoinQueue)) return UiText.Get(UiTextIds.GAME_BATTLE_0062);
+                if (!_team.HasTeam && _guard.IsRateLimited(MessageIds.JoinQueue)) return UiText.Get(UiTextIds.GAME_BATTLE_0061);
                 return string.Empty;
             }
         }
@@ -76,7 +77,7 @@ namespace MmorpgClient.Game.Battle
 
             if (!ConsumeLocalQuota(MessageIds.JoinQueue)) return;
             _battle.JoinQueue(Match.MatchMode.PveSolo, _pveConfigId);
-            ShowSoloStatus("正在发起单人 PVE…");
+            ShowSoloStatus(UiText.Get(UiTextIds.GAME_BATTLE_0063));
         }
 
         /// <summary>
@@ -91,7 +92,7 @@ namespace MmorpgClient.Game.Battle
             if (!CanStart()) return;
             if (targetSize < CurrentSize || targetSize > 5)
             {
-                ShowStatus("每方人数不能小于当前队伍人数，且不超过 5 人。");
+                ShowStatus(UiText.Get(UiTextIds.GAME_BATTLE_0064));
                 return;
             }
             if (TeamClient.PvpPartySizeForbidden(targetSize, CurrentSize))
@@ -109,7 +110,7 @@ namespace MmorpgClient.Game.Battle
 
             if (!ConsumeLocalQuota(MessageIds.JoinQueue)) return;
             _battle.JoinQueue(Match.MatchMode.PvpTeam, _pvpConfigId, targetSize);
-            ShowSoloStatus("正在发起 PVP 匹配…");
+            ShowSoloStatus(UiText.Get(UiTextIds.GAME_BATTLE_0065));
         }
 
         public bool TeamRankedPresetsReady => !_team.HasTeam || _team.Snapshot.RankedPresetsAllConfirmed;
@@ -123,19 +124,19 @@ namespace MmorpgClient.Game.Battle
             if (!CanStart()) return false;
             if (targetSize < CurrentSize || targetSize > 5)
             {
-                ShowStatus("每方人数不能小于当前队伍人数，且不超过 5 人。");
+                ShowStatus(UiText.Get(UiTextIds.GAME_BATTLE_0064));
                 return false;
             }
             if (openTeamSizes != null && openTeamSizes.Count > 0 && !ContainsSize(openTeamSizes, targetSize))
             {
                 ShowStatus(targetSize == 2u || targetSize == 4u
-                    ? $"{targetSize}V{targetSize} 为特殊玩法模式，当前未开放。"
-                    : $"当前未开放 {targetSize}V{targetSize} 匹配。");
+                    ? UiText.Format(UiTextIds.GAME_BATTLE_0066,targetSize,targetSize)
+                    : UiText.Format(UiTextIds.GAME_BATTLE_0067,targetSize,targetSize));
                 return false;
             }
             if (TeamClient.PvpPartySizeForbidden(targetSize, CurrentSize))
             {
-                ShowStatus("再邀一位好友即可报名");
+                ShowStatus(UiText.Get(UiTextIds.GAME_BATTLE_0068));
                 return false;
             }
             uint configId = battleConfigId != 0 ? battleConfigId : _pvpConfigId;
@@ -143,7 +144,7 @@ namespace MmorpgClient.Game.Battle
             {
                 if (requireTeamPresetsConfirmed && rankedRuleVersion != 0 && !_team.Snapshot.RankedPresetsAllConfirmed)
                 {
-                    ShowStatus("还有队员未确认论剑战法预设。");
+                    ShowStatus(UiText.Get(UiTextIds.GAME_BATTLE_0069));
                     return false;
                 }
                 bool sent = _team.StartMatch(configId, targetSize, Match.MatchMode.PvpTeam, rankedRuleVersion);
@@ -152,7 +153,7 @@ namespace MmorpgClient.Game.Battle
             }
             if (!ConsumeLocalQuota(MessageIds.JoinQueue)) return false;
             _battle.JoinQueue(Match.MatchMode.PvpTeam, configId, targetSize, characterPresetId, petPresetId, rankedRuleVersion);
-            ShowSoloStatus("报名中…");
+            ShowSoloStatus(UiText.Get(UiTextIds.GAME_BATTLE_0070));
             return _battle.Phase != BattlePhase.None;
         }
 
@@ -162,12 +163,12 @@ namespace MmorpgClient.Game.Battle
             if (!CanStart()) return false;
             if (dungeonConfigId == 0)
             {
-                ShowStatus("试炼副本配置无效。");
+                ShowStatus(UiText.Get(UiTextIds.GAME_BATTLE_0071));
                 return false;
             }
             if (!TrialJournalModels.IsValidVowMask(trialVowMask))
             {
-                ShowStatus("试炼誓约配置无效。");
+                ShowStatus(UiText.Get(UiTextIds.GAME_BATTLE_0072));
                 return false;
             }
             if (_team.HasTeam)
@@ -179,9 +180,9 @@ namespace MmorpgClient.Game.Battle
             if (!ConsumeLocalQuota(MessageIds.JoinQueue)) return false;
             _battle.JoinQueue(Match.MatchMode.PveSolo, dungeonConfigId, 0u, characterPresetId, petPresetId, 0u,
                 isWuxingTower: false, trialVowMask: trialVowMask);
-            ShowSoloStatus(dungeonConfigId == 109u ? "正在发起护卫救援…"
-                : trialVowMask != 0u ? $"正在发起誓约试炼（{TrialJournalModels.FormatVowSummary(trialVowMask)}）…"
-                : "正在发起首领试炼…");
+            ShowSoloStatus(dungeonConfigId == 109u ? UiText.Get(UiTextIds.GAME_BATTLE_0073)
+                : trialVowMask != 0u ? UiText.Format(UiTextIds.GAME_BATTLE_0074,TrialJournalModels.FormatVowSummary(trialVowMask))
+                : UiText.Get(UiTextIds.GAME_BATTLE_0075));
             return _battle.Phase != BattlePhase.None;
         }
 
@@ -191,17 +192,17 @@ namespace MmorpgClient.Game.Battle
             if (!CanStart()) return false;
             if (dungeonConfigId == 0)
             {
-                ShowStatus("物法易势副本配置无效。");
+                ShowStatus(UiText.Get(UiTextIds.GAME_BATTLE_0076));
                 return false;
             }
             if (_team.HasTeam)
             {
-                ShowStatus("物法易势 5V5 请先离队后单人报名匹配。");
+                ShowStatus(UiText.Get(UiTextIds.GAME_BATTLE_0077));
                 return false;
             }
             if (!ConsumeLocalQuota(MessageIds.JoinQueue)) return false;
             _battle.JoinQueue(Match.MatchMode.Polarity5V5, dungeonConfigId, 5u, characterPresetId, petPresetId, 0u);
-            ShowSoloStatus("正在报名物法易势 5V5…");
+            ShowSoloStatus(UiText.Get(UiTextIds.GAME_BATTLE_0078));
             return _battle.Phase != BattlePhase.None;
         }
 
@@ -210,19 +211,19 @@ namespace MmorpgClient.Game.Battle
         {
             if (dungeonConfigId == 0)
             {
-                ShowStatus("野外栖息地副本配置无效。");
+                ShowStatus(UiText.Get(UiTextIds.GAME_BATTLE_0079));
                 return false;
             }
             // 在 CanStart 之前先拦截组队态，避免队员收到“请由队长发起全队战斗”的误导提示。
             if (_team.HasFreshView && _team.HasTeam)
             {
-                ShowStatus("野外寻宠遇敌仅支持单人携宠出发，请先离队。");
+                ShowStatus(UiText.Get(UiTextIds.GAME_BATTLE_0080));
                 return false;
             }
             if (!CanStart()) return false;
             if (!ConsumeLocalQuota(MessageIds.JoinQueue)) return false;
             _battle.JoinQueue(Match.MatchMode.PveSolo, dungeonConfigId);
-            ShowSoloStatus("正在野外寻宠遇敌…");
+            ShowSoloStatus(UiText.Get(UiTextIds.GAME_BATTLE_0081));
             return _battle.Phase != BattlePhase.None;
         }
 
@@ -231,21 +232,21 @@ namespace MmorpgClient.Game.Battle
         {
             if (dungeonConfigId == 0)
             {
-                ShowStatus("当前演武或奇谈副本配置无效。");
+                ShowStatus(UiText.Get(UiTextIds.GAME_BATTLE_0082));
                 return false;
             }
             // 在 CanStart 之前先拦截组队态，避免队员收到“请由队长发起全队战斗”的误导提示。
             if (_team.HasFreshView && _team.HasTeam)
             {
-                ShowStatus("归元城演武、残局与人物奇谈为单人体验，请先离队或暂离后再试。");
+                ShowStatus(UiText.Get(UiTextIds.GAME_BATTLE_0083));
                 return false;
             }
             if (!CanStart()) return false;
             if (!ConsumeLocalQuota(MessageIds.JoinQueue)) return false;
             _battle.JoinQueue(Match.MatchMode.PveSolo, dungeonConfigId, 0u, characterPresetId, petPresetId, 0u);
-            string label = dungeonConfigId >= 301u && dungeonConfigId <= 309u ? "正在进入演武木桩试招…"
-                : dungeonConfigId >= 311u && dungeonConfigId <= 319u ? "正在开启演武回合残局…"
-                : "正在进入归元奇谈见闻…";
+            string label = dungeonConfigId >= 301u && dungeonConfigId <= 309u ? UiText.Get(UiTextIds.GAME_BATTLE_0084)
+                : dungeonConfigId >= 311u && dungeonConfigId <= 319u ? UiText.Get(UiTextIds.GAME_BATTLE_0085)
+                : UiText.Get(UiTextIds.GAME_BATTLE_0086);
             ShowSoloStatus(label);
             return _battle.Phase != BattlePhase.None;
         }
@@ -264,7 +265,7 @@ namespace MmorpgClient.Game.Battle
         {
             if (!target.IsValid)
             {
-                ShowStatus("当前试炼入口暂不可跳转。");
+                ShowStatus(UiText.Get(UiTextIds.GAME_BATTLE_0087));
                 return false;
             }
             switch (target.Kind)
@@ -274,10 +275,10 @@ namespace MmorpgClient.Game.Battle
                 case TrialJumpKind.Polarity5v5:
                     return StartPolarity5v5(target.DungeonConfigId);
                 case TrialJumpKind.RankedPvp:
-                    ShowStatus("请前往论剑排位界面选择档位报名。");
+                    ShowStatus(UiText.Get(UiTextIds.GAME_BATTLE_0088));
                     return false;
                 default:
-                    ShowStatus("当前试炼入口暂不可跳转。");
+                    ShowStatus(UiText.Get(UiTextIds.GAME_BATTLE_0087));
                     return false;
             }
         }
@@ -293,10 +294,10 @@ namespace MmorpgClient.Game.Battle
 
         private bool ConsumeLocalQuota(uint messageId)
         {
-            if (_guard.IsCircuitOpen(messageId)) { ShowStatus("匹配服务暂时繁忙，请稍候再试。"); return false; }
-            if (_guard.IsRateLimited(messageId)) { ShowStatus("操作冷却中，请稍候再试。"); return false; }
+            if (_guard.IsCircuitOpen(messageId)) { ShowStatus(UiText.Get(UiTextIds.GAME_BATTLE_0062)); return false; }
+            if (_guard.IsRateLimited(messageId)) { ShowStatus(UiText.Get(UiTextIds.GAME_BATTLE_0061)); return false; }
             // 共享 GameClient.RpcGuard 时由 GameClient.CallMethod 统一记账，避免重复计数。
-            if (_ownsGuard && !_guard.TryBeginCall(messageId, out _)) { ShowStatus("操作冷却中，请稍候再试。"); return false; }
+            if (_ownsGuard && !_guard.TryBeginCall(messageId, out _)) { ShowStatus(UiText.Get(UiTextIds.GAME_BATTLE_0061)); return false; }
             return true;
         }
 

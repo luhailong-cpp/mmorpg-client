@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Globalization;
 using MmorpgClient.Game.PlayerFeatures;
+using MmorpgClient.Localization;
 
 namespace MmorpgClient.UI.Ugui.Gameplay
 {
@@ -230,16 +231,16 @@ namespace MmorpgClient.UI.Ugui.Gameplay
     /// </summary>
     public sealed class EquipForgeUiState : IDisposable
     {
-        public const string EnhanceLabel = "强化";
-        public const string InlayLabel = "镶嵌";
-        public const string RemoveLabel = "取下";
-        public const string RefreshLabel = "刷新";
+        public static string EnhanceLabel => UiText.Get(UiTextIds.UI_GAMEPLAY_0323);
+        public static string InlayLabel => UiText.Get(UiTextIds.UI_GAMEPLAY_0328);
+        public static string RemoveLabel => UiText.Get(UiTextIds.UI_GAMEPLAY_0329);
+        public static string RefreshLabel => UiText.Get(UiTextIds.UI_BATTLE_0456);
         // 置灰原因与状态行。BusySort / BusyMissionAction 两句与数据层被挡下时报的文案逐字相同。
-        internal const string SortingHint = "背包正在整理，请稍候";
-        internal const string MissionBusyHint = "任务正在处理中，请稍候";
-        internal const string CoolingDownHint = "操作太快，请稍候";
-        internal const string NoGemHint = "行囊里没有能嵌入这个孔的宝石";
-        internal const string BagSyncFailedText = "行囊同步失败，请点击刷新重试";
+        internal static string SortingHint => UiText.Get(UiTextIds.GAME_PLAYERFEATURES_0059);
+        internal static string MissionBusyHint => UiText.Get(UiTextIds.GAME_PLAYERFEATURES_0075);
+        internal static string CoolingDownHint => UiText.Get(UiTextIds.UI_GAMEPLAY_0330);
+        internal static string NoGemHint => UiText.Get(UiTextIds.UI_GAMEPLAY_0331);
+        internal static string BagSyncFailedText => UiText.Get(UiTextIds.UI_GAMEPLAY_0332);
 
         private PlayerFeaturesClient _client;
         private ulong _target;
@@ -539,7 +540,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                 CoolingDown = cooling,
                 RefreshButton = new EquipForgeButton(RefreshLabel,
                     !client.BagLoading && !client.EquipmentLoading && !client.BusyEquip && !client.BusySort,
-                    client.BusySort ? SortingHint : client.BusyEquip ? CurrentBusyText() : "正在同步…"),
+                    client.BusySort ? SortingHint : client.BusyEquip ? CurrentBusyText() : UiText.Get(UiTextIds.UI_GAMEPLAY_0333)),
             };
             var bag = client.CharacterBag;
             var equipment = client.Equipment;
@@ -548,7 +549,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                 view.Stage = EquipForgeStage.Loading;
                 bool failed = (bag == null && !client.BagLoading && !string.IsNullOrEmpty(client.BagError))
                     || (equipment == null && !client.EquipmentLoading && !string.IsNullOrEmpty(client.EquipmentReadError));
-                view.StageText = failed ? "行囊或装备栏暂未同步，请点击刷新重试" : "正在同步行囊与装备栏…";
+                view.StageText = failed ? UiText.Get(UiTextIds.UI_GAMEPLAY_0334) : UiText.Get(UiTextIds.UI_GAMEPLAY_0335);
                 Disable(view);
                 return view;
             }
@@ -556,7 +557,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             if (item == null)
             {
                 view.Stage = EquipForgeStage.Missing;
-                view.StageText = "这件装备已不在行囊或装备栏中";
+                view.StageText = UiText.Get(UiTextIds.UI_GAMEPLAY_0336);
                 Disable(view);
                 return view;
             }
@@ -566,7 +567,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             view.Title = EquipDisplay.NameWithEnhance(name, item.EnhanceLevel);
             view.IconKey = item.IconKey ?? string.Empty;
             view.Worn = worn;
-            view.LocationText = worn ? "已穿戴" : "行囊中";
+            view.LocationText = worn ? UiText.Get(UiTextIds.UI_GAMEPLAY_0337) : UiText.Get(UiTextIds.UI_GAMEPLAY_0338);
 
             // 整块置灰的原因:在途 > 整理背包 > 任务操作 > 发包间隔。数据层遇到前三种会拒绝或静默丢弃,第四种静默丢弃。
             string gate = client.BusyEquip ? CurrentBusyText() : client.BusySort ? SortingHint :
@@ -582,8 +583,8 @@ namespace MmorpgClient.UI.Ugui.Gameplay
         {
             view.EnhanceLevel = item.EnhanceLevel;
             view.EnhanceMaxLevel = item.EnhanceMaxLevel;
-            view.EnhanceLevelText = item.EnhanceMaxLevel == 0 ? "该装备不可强化"
-                : $"强化等级 +{Number(item.EnhanceLevel)} / +{Number(item.EnhanceMaxLevel)}";
+            view.EnhanceLevelText = item.EnhanceMaxLevel == 0 ? UiText.Get(UiTextIds.UI_GAMEPLAY_0339)
+                : UiText.Format(UiTextIds.UI_GAMEPLAY_0340,Number(item.EnhanceLevel),Number(item.EnhanceMaxLevel));
             var check = EquipBagModel.CheckEnhance(item, bag);
             view.EnhanceCheck = check;
             var next = item.EnhanceNext;
@@ -592,11 +593,11 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             view.HasNextLevel = hasNext;
             if (hasNext)
             {
-                view.SuccessRateText = "成功率 " + EquipDisplay.FormatSuccessRate(next.SuccessRate);
-                view.CostText = "消耗 " + EquipDisplay.FormatEnhanceCost(next);
+                view.SuccessRateText = UiText.Get(UiTextIds.UI_GAMEPLAY_0341) + EquipDisplay.FormatSuccessRate(next.SuccessRate);
+                view.CostText = UiText.Get(UiTextIds.UI_GAMEPLAY_0342) + EquipDisplay.FormatEnhanceCost(next);
                 view.OwnedText = OwnedText(next, bag);
                 uint loss = EffectiveFailLoss(item);
-                view.FailRuleText = loss == 0 ? "失败不降级" : $"失败降 {Number(loss)} 级";
+                view.FailRuleText = loss == 0 ? UiText.Get(UiTextIds.UI_GAMEPLAY_0343) : UiText.Format(UiTextIds.UI_GAMEPLAY_0344,Number(loss));
                 view.PreviewLines = EquipDisplay.EnhancePreviewLines(item);
             }
 
@@ -610,11 +611,11 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             {
                 view.Confirm = new EquipForgeConfirm
                 {
-                    Title = "确认强化",
+                    Title = UiText.Get(UiTextIds.UI_GAMEPLAY_0325),
                     Message = $"{view.SuccessRateText}，{view.CostText}。\n" +
-                        $"失败会降 {Number(confirmLoss)} 级（+{Number(item.EnhanceLevel)} → +{Number(item.EnhanceLevel - confirmLoss)}），消耗不退还。",
-                    ConfirmLabel = "确认强化",
-                    CancelLabel = "取消",
+                        UiText.Format(UiTextIds.UI_GAMEPLAY_0345,Number(confirmLoss),Number(item.EnhanceLevel),Number(item.EnhanceLevel - confirmLoss)),
+                    ConfirmLabel = UiText.Get(UiTextIds.UI_GAMEPLAY_0325),
+                    CancelLabel = UiText.Get(UiTextIds.COMMON_CANCEL),
                     CanConfirm = gate == null,
                     Hint = gate ?? string.Empty,
                 };
@@ -654,7 +655,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                 rows.Add(row);
             }
             view.Sockets = rows;
-            view.SocketsEmptyText = rows.Count == 0 ? "这件装备没有宝石孔" : string.Empty;
+            view.SocketsEmptyText = rows.Count == 0 ? UiText.Get(UiTextIds.UI_GAMEPLAY_0346) : string.Empty;
             // 那个孔已被占用、已不存在或宝石用完了:算不出选宝石这一步(随即收起)。两步弹层同一时刻至多一个。
             view.Picker = picker;
             if (picker != null) view.Confirm = null;
@@ -677,7 +678,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             {
                 Socket = socket.Socket,
                 SocketName = socket.Name,
-                Title = $"选择要镶入「{socket.Name}」的宝石",
+                Title = UiText.Format(UiTextIds.UI_GAMEPLAY_0347,socket.Name),
                 Options = options,
                 CanChoose = gate == null,
                 Hint = gate ?? string.Empty,
@@ -763,10 +764,10 @@ namespace MmorpgClient.UI.Ugui.Gameplay
         /// <summary>强化按钮因为规则(不是因为在途 / 冷却)灰掉的原因;可以强化或本地无从判断时为 null。</summary>
         private static string CheckHint(EquipEnhanceCheck check) => check switch
         {
-            EquipEnhanceCheck.Unavailable => "该装备无法强化",
-            EquipEnhanceCheck.MaxLevel => "已强化到最高等级",
-            EquipEnhanceCheck.MaterialNotEnough => "强化材料不足",
-            EquipEnhanceCheck.GoldNotEnough => "银两不足",
+            EquipEnhanceCheck.Unavailable => UiText.Get(UiTextIds.GAME_PLAYERFEATURES_0092),
+            EquipEnhanceCheck.MaxLevel => UiText.Get(UiTextIds.GAME_PLAYERFEATURES_0093),
+            EquipEnhanceCheck.MaterialNotEnough => UiText.Get(UiTextIds.GAME_PLAYERFEATURES_0108),
+            EquipEnhanceCheck.GoldNotEnough => UiText.Get(UiTextIds.GAME_ATTRIBUTE_0022),
             _ => null,
         };
 
@@ -776,10 +777,10 @@ namespace MmorpgClient.UI.Ugui.Gameplay
 
         private static string BusyText(EquipForgeOperation operation) => operation switch
         {
-            EquipForgeOperation.Enhance => "正在强化…",
-            EquipForgeOperation.Inlay => "正在镶嵌…",
-            EquipForgeOperation.Remove => "正在取下宝石…",
-            _ => "正在处理装备…",
+            EquipForgeOperation.Enhance => UiText.Get(UiTextIds.UI_GAMEPLAY_0348),
+            EquipForgeOperation.Inlay => UiText.Get(UiTextIds.UI_GAMEPLAY_0349),
+            EquipForgeOperation.Remove => UiText.Get(UiTextIds.UI_GAMEPLAY_0350),
+            _ => UiText.Get(UiTextIds.UI_GAMEPLAY_0351),
         };
 
         /// <summary>「持有 银两 12000、强化石 ×5」:只列这一级要消耗的东西;银两余额不知道时写「—」。</summary>
@@ -788,7 +789,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             var currency = bag?.Currency;
             string gold = currency != null && currency.Values.Count > PlayerFeaturesClient.GoldCurrencyIndex
                 ? currency.Values[PlayerFeaturesClient.GoldCurrencyIndex].ToString(CultureInfo.InvariantCulture) : "—";
-            string text = "持有 银两 " + gold;
+            string text = UiText.Get(UiTextIds.UI_GAMEPLAY_0352) + gold;
             if (next.MaterialConfigId != 0 && next.MaterialCount != 0)
                 text += $"、{EquipDisplay.ItemNameOr(next.MaterialName, next.MaterialConfigId)} ×" +
                     EquipBagModel.CountOf(bag, next.MaterialConfigId).ToString(CultureInfo.InvariantCulture);
@@ -799,15 +800,15 @@ namespace MmorpgClient.UI.Ugui.Gameplay
         private static string OutcomeText(EquipEnhanceOutcome outcome, string name, uint levelBefore)
         {
             string level = "+" + Number(outcome.Level);
-            if (outcome.Success) return $"强化成功：{name} {level}";
+            if (outcome.Success) return UiText.Format(UiTextIds.UI_GAMEPLAY_0353,name,level);
             if (outcome.PityLimit > 0 && outcome.Level >= levelBefore)
             {
-                string nextHint = outcome.PityCount + 1 >= outcome.PityLimit ? "（下一次必成）" : string.Empty;
-                return $"强化未突破：{name} 仍为 {level}，保底进度 {Number(outcome.PityCount)}/{Number(outcome.PityLimit)}{nextHint}，消耗已扣除";
+                string nextHint = outcome.PityCount + 1 >= outcome.PityLimit ? UiText.Get(UiTextIds.UI_GAMEPLAY_0354) : string.Empty;
+                return UiText.Format(UiTextIds.UI_GAMEPLAY_0355,name,level,Number(outcome.PityCount),Number(outcome.PityLimit),nextHint);
             }
             return outcome.Level < levelBefore
-                ? $"强化未成功：{name} 降为 {level}，消耗已扣除"
-                : $"强化未成功：{name} 仍为 {level}，消耗已扣除";
+                ? UiText.Format(UiTextIds.UI_GAMEPLAY_0356,name,level)
+                : UiText.Format(UiTextIds.UI_GAMEPLAY_0357,name,level);
         }
     }
 }

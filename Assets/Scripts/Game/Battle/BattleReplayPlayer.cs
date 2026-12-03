@@ -1,4 +1,5 @@
 using System;
+using MmorpgClient.Localization;
 
 namespace MmorpgClient.Game.Battle
 {
@@ -12,8 +13,8 @@ namespace MmorpgClient.Game.Battle
     public sealed class BattleReplayPlayer
     {
         public static readonly float[] SupportedSpeeds = { 1f, 2f, 4f };
-        public const string TableVersionMismatchNotice = "游戏已更新，技能显示可能与当时不同";
-        public const string DeadlineDrawLabel = "超时平局";
+        public static string TableVersionMismatchNotice => UiText.Get(UiTextIds.GAME_BATTLE_0105);
+        public static string DeadlineDrawLabel => UiText.Get(UiTextIds.GAME_BATTLE_0106);
 
         public BattleReplay Replay { get; }
         public int RecordedRounds => Replay.Rounds.Count;
@@ -147,25 +148,25 @@ namespace MmorpgClient.Game.Battle
             if (Replay.EndReason == eBattleReplayEndReason.BattleReplayEndDeadlineDraw)
             {
                 return Replay.Truncated
-                    ? $"{DeadlineDrawLabel}（回放只录到第 {RecordedRounds} 回合）"
+                    ? UiText.Format(UiTextIds.GAME_BATTLE_0107,DeadlineDrawLabel,RecordedRounds)
                     : DeadlineDrawLabel;
             }
             if (Replay.Truncated)
             {
                 string totalPart = Replay.TotalRounds > (uint)RecordedRounds
-                    ? $"（全战共 {Replay.TotalRounds} 回合）"
+                    ? UiText.Format(UiTextIds.GAME_BATTLE_0108,Replay.TotalRounds)
                     : string.Empty;
-                return $"回放只录到第 {RecordedRounds} 回合{totalPart} · {outcomeText}";
+                return UiText.Format(UiTextIds.GAME_BATTLE_0109,RecordedRounds,totalPart,outcomeText);
             }
             return outcomeText;
         }
 
         private string DescribeOutcome(ulong myPlayerId)
         {
-            if (Replay.Outcome == eBattleOutcome.BattleOutcomeDraw) return "平局";
+            if (Replay.Outcome == eBattleOutcome.BattleOutcomeDraw) return UiText.Get(UiTextIds.GAME_BATTLE_0110);
             if (Replay.Outcome != eBattleOutcome.BattleOutcomeSideAWin
                 && Replay.Outcome != eBattleOutcome.BattleOutcomeSideBWin)
-                return "回放结束";
+                return UiText.Get(UiTextIds.GAME_BATTLE_0111);
 
             bool hasSelf = false;
             uint myTeam = 0;
@@ -185,11 +186,11 @@ namespace MmorpgClient.Game.Battle
             {
                 bool won = (Replay.Outcome == eBattleOutcome.BattleOutcomeSideAWin && myTeam == 0)
                            || (Replay.Outcome == eBattleOutcome.BattleOutcomeSideBWin && myTeam == 1);
-                return won ? "回放结束：胜利" : "回放结束：失败";
+                return won ? UiText.Get(UiTextIds.GAME_BATTLE_0112) : UiText.Get(UiTextIds.GAME_BATTLE_0113);
             }
             return Replay.Outcome == eBattleOutcome.BattleOutcomeSideAWin
-                ? "回放结束：下方队伍获胜"
-                : "回放结束：上方队伍获胜";
+                ? UiText.Get(UiTextIds.GAME_BATTLE_0114)
+                : UiText.Get(UiTextIds.GAME_BATTLE_0115);
         }
     }
 }

@@ -6,6 +6,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 using static MmorpgClient.UI.Ugui.Ranked.RankedArtCatalog;
+using MmorpgClient.Localization;
 
 namespace MmorpgClient.UI.Ugui.Ranked
 {
@@ -71,17 +72,17 @@ namespace MmorpgClient.UI.Ugui.Ranked
             CreateGuildArt("SettlementBase", _root, 0f, 118f, DesignWidth, 844f, "guild_empty_shell", preserveAspect: true, raycastTarget: true);
 
             _outcomeTitle = CreateLabel("OutcomeTitle", _root, 560f, 160f, 800f, 54f,
-                "论剑结算", 42f, GoldCream, TextAlignmentOptions.Center, bold: true);
+                UiText.Get(UiTextIds.UI_RANKED_0001), 42f, GoldCream, TextAlignmentOptions.Center, bold: true);
             _metaLine = CreateLabel("OutcomeMeta", _root, 360f, 214f, 1200f, 36f,
                 "", 22f, InkSecondary, TextAlignmentOptions.Center);
             _confirmBadge = CreateLabel("ConfirmBadge", _root, 640f, 250f, 640f, 32f,
-                "积分待确认", 20f, BronzeHint, TextAlignmentOptions.Center, bold: true);
+                UiText.Get(UiTextIds.UI_RANKED_0002), 20f, BronzeHint, TextAlignmentOptions.Center, bold: true);
 
             // 体面认输温和玉色角标（非逃跑红警、不额外扣奖，仅在 state.Surrendered==true 时显示）
             _surrenderBadgePlate = QdaoUguiFactory.CreateImage("SurrenderDignityBadge", _root, 1290f, 246f, 340f, 36f, null, false);
             _surrenderBadgePlate.color = SeasonEconomyUiArt.BattleArenaJadeLight;
             _surrenderBadgeText = CreateLabel("SurrenderDignityText", _surrenderBadgePlate.transform, 10f, 0f, 320f, 36f,
-                "体面认输（不计逃跑）", 18f, SeasonEconomyUiArt.BattleArenaJade, TextAlignmentOptions.Center, bold: true);
+                UiText.Get(UiTextIds.UI_RANKED_0003), 18f, SeasonEconomyUiArt.BattleArenaJade, TextAlignmentOptions.Center, bold: true);
             _surrenderBadgePlate.gameObject.SetActive(false);
 
             // 中部权威段位与分值变化区（采用已验收帮会宣纸高亮底 + 暖金描边，低光污高可读）
@@ -90,12 +91,12 @@ namespace MmorpgClient.UI.Ugui.Ranked
             var rankPanel = CreateGuildArt("SettlementRankPanel", _root, 490f, 292f, 940f, 250f, "guild_row_self");
             _tierBadge = CreateArt("SettlementTierBadge", rankPanel.transform, 72f, 22f, 206f, 206f, "rank-1", preserveAspect: true);
             _tierTransitionText = CreateLabel("TierTransition", rankPanel.transform, 312f, 38f, 590f, 54f,
-                "等待权威落账…", 36f, JadeDark, bold: true);
+                UiText.Get(UiTextIds.UI_RANKED_0004), 36f, JadeDark, bold: true);
             _ratingMainText = CreateLabel("RatingMain", rankPanel.transform, 312f, 102f, 590f, 104f,
-                "积分待确认，正在等待服务端权威结算结果", 23f, InkSecondary, wrap: true);
+                UiText.Get(UiTextIds.UI_RANKED_0005), 23f, InkSecondary, wrap: true);
 
             _refreshRatingBtn = CreateGuildButton("RefreshRatingBtn", rankPanel.transform, 738f, 192f, 170f, 44f,
-                "guild_button_secondary", "刷新确认", 19f, JadeDark, out _, out _);
+                "guild_button_secondary", UiText.Get(UiTextIds.UI_RANKED_0006), 19f, JadeDark, out _, out _);
             _refreshRatingBtn.onClick.AddListener(() => RefreshRatingRequested?.Invoke());
 
             // 论剑 V4 左侧破势终结印章（原尺寸 280×68 宣纸金框底图，高对比深墨叠字，终结对手 >=3 连胜时显示）
@@ -134,7 +135,7 @@ namespace MmorpgClient.UI.Ugui.Ranked
             _highlightIcon.color = Color.white;
             _highlightIcon.gameObject.SetActive(false);
             _highlightTitle = CreateLabel("HighlightTitle", _highlightCard, 92f, 24f, 214f, 52f,
-                "本局复盘", 26f, JadeDark, TextAlignmentOptions.MidlineLeft, bold: true);
+                UiText.Get(UiTextIds.UI_RANKED_0007), 26f, JadeDark, TextAlignmentOptions.MidlineLeft, bold: true);
             _highlightTitle.enableAutoSizing = true;
             _highlightTitle.fontSizeMin = 20f;
             _highlightTitle.fontSizeMax = 26f;
@@ -143,22 +144,22 @@ namespace MmorpgClient.UI.Ugui.Ranked
             _highlightCard.gameObject.SetActive(false);
 
             // 底部 3 张说明卡：x = 150 / 705 / 1260, y = 570, w = 510, h = 259（与 CoreSettlementRewardSection 对齐）
-            _legacyRewardCards[0] = (RectTransform)BuildCard(150f, "本季有效场次", out _card1Main, out _card1Sub, 122f);
-            _legacyRewardCards[1] = (RectTransform)BuildCard(705f, "赛季展示权益（仅展示）", out _card2Main, out _card2Sub, 122f);
-            var card3 = BuildCard(1260f, "材料自选额度", out _card3Main, out _card3Sub, 76f);
+            _legacyRewardCards[0] = (RectTransform)BuildCard(150f, UiText.Get(UiTextIds.UI_RANKED_0008), out _card1Main, out _card1Sub, 122f);
+            _legacyRewardCards[1] = (RectTransform)BuildCard(705f, UiText.Get(UiTextIds.UI_RANKED_0009), out _card2Main, out _card2Sub, 122f);
+            var card3 = BuildCard(1260f, UiText.Get(UiTextIds.UI_RANKED_0010), out _card3Main, out _card3Sub, 76f);
             _legacyRewardCards[2] = (RectTransform)card3;
 
             _claimMaterialBtn = CreateGuildButton("ClaimMaterialBtn", card3, 155f, 194f, 200f, 46f,
-                "guild_button_secondary", "前往领取材料", 19f, JadeDark, out _, out _);
+                "guild_button_secondary", UiText.Get(UiTextIds.UI_RANKED_0011), 19f, JadeDark, out _, out _);
             _claimMaterialBtn.onClick.AddListener(() => OpenMaterialClaimRequested?.Invoke());
 
             // 底部双按钮：采用已验收帮会主/次按钮切片，置于窗框下沿内侧
             _backBtn = CreateGuildButton("SettlementBackBtn", _root, 560f, 846f, 290f, 68f,
-                "guild_button_secondary", "返回", 26f, JadeDark, out _, out _);
+                "guild_button_secondary", UiText.Get(UiTextIds.UI_GAMEPLAY_0140), 26f, JadeDark, out _, out _);
             _backBtn.onClick.AddListener(() => BackRequested?.Invoke());
 
             _requeueBtn = CreateGuildButton("SettlementRequeueBtn", _root, 900f, 840f, 420f, 78f,
-                "guild_button_primary", "同规模再排", 28f, ButtonGoldText, out _, out _requeueLabel);
+                "guild_button_primary", UiText.Get(UiTextIds.UI_RANKED_0012), 28f, ButtonGoldText, out _, out _requeueLabel);
             _requeueBtn.onClick.AddListener(() => RequeueSameSizeRequested?.Invoke(_lastTeamSize));
 
             // 论剑 V7：正式 1V1 战后「不服再战」切磋复仇入口（240×68 三段 [50,50] 玉绿金边底，图标 (38,20,28×28)、文案 (76,20,124×28)）
@@ -173,12 +174,12 @@ namespace MmorpgClient.UI.Ugui.Ranked
                 rImg.pixelsPerUnitMultiplier = 1f;
                 _rematchLabel = CreateLabel("SettlementRematchBtn_Label", _rematchBtn.transform,
                     rematchIconSprite != null ? 76f : 50f, 14f, rematchIconSprite != null ? 124f : 140f, 40f,
-                    "不服再战", 22f, ButtonGoldText, TextAlignmentOptions.Center, bold: true);
+                    UiText.Get(UiTextIds.UI_RANKED_0013), 22f, ButtonGoldText, TextAlignmentOptions.Center, bold: true);
             }
             else
             {
                 _rematchBtn = CreateGuildButton("SettlementRematchBtn", _root, 1028f, 846f, 240f, 68f,
-                    "guild_button_secondary", "不服再战", 22f, WarnRed, out _, out _rematchLabel);
+                    "guild_button_secondary", UiText.Get(UiTextIds.UI_RANKED_0013), 22f, WarnRed, out _, out _rematchLabel);
             }
             if (rematchIconSprite != null)
             {
@@ -194,14 +195,14 @@ namespace MmorpgClient.UI.Ugui.Ranked
                 if (_rematchSent || _rematchBattleId == 0UL || _rematchOpponentId == 0UL) return;
                 _rematchSent = true;
                 _rematchBtn.interactable = false;
-                _rematchLabel.text = "已发再战";
+                _rematchLabel.text = UiText.Get(UiTextIds.UI_RANKED_0014);
                 RematchRequested?.Invoke(_rematchBattleId, _rematchOpponentId, _rematchOpponentName);
             });
             _rematchBtn.gameObject.SetActive(false);
 
             // 卷三 303「人宠会武」试炼志结算直达入口（仅当 trialJournalEntryId != 0 时展示）
             _trialJournalBtn = CreateGuildButton("SettlementTrialJournalBtn", _root, 1360f, 846f, 240f, 68f,
-                "guild_button_secondary", "看试炼志", 24f, JadeDark, out _, out _trialJournalLabel);
+                "guild_button_secondary", UiText.Get(UiTextIds.GAME_BATTLE_0163), 24f, JadeDark, out _, out _trialJournalLabel);
             _trialJournalBtn.onClick.AddListener(() =>
             {
                 if (_trialJournalEntryId != 0u) OpenTrialJournalRequested?.Invoke(_trialJournalEntryId);
@@ -215,7 +216,7 @@ namespace MmorpgClient.UI.Ugui.Ranked
         {
             _trialJournalEntryId = entryId;
             if (_trialJournalLabel != null)
-                _trialJournalLabel.text = string.IsNullOrEmpty(label) ? "看试炼志" : label;
+                _trialJournalLabel.text = string.IsNullOrEmpty(label) ? UiText.Get(UiTextIds.GAME_BATTLE_0163) : label;
             if (_trialJournalBtn != null)
                 _trialJournalBtn.gameObject.SetActive(entryId != 0u);
         }
@@ -291,7 +292,7 @@ namespace MmorpgClient.UI.Ugui.Ranked
             {
                 _rematchBtn.gameObject.SetActive(showRematch);
                 _rematchBtn.interactable = showRematch && !_rematchSent;
-                if (_rematchLabel != null) _rematchLabel.text = _rematchSent ? "已发再战" : "不服再战";
+                if (_rematchLabel != null) _rematchLabel.text = _rematchSent ? UiText.Get(UiTextIds.UI_RANKED_0014) : UiText.Get(UiTextIds.UI_RANKED_0013);
                 // 有 1V1「不服再战」时 4 按钮对称铺排，避免与「同规模再排」/「看试炼志」重叠
                 SetBtnRect(_backBtn, showRematch ? 370f : 560f, 846f, showRematch ? 250f : 290f, 68f);
                 SetBtnRect(_requeueBtn, showRematch ? 644f : 900f, 840f, showRematch ? 360f : 420f, 78f);
@@ -300,12 +301,12 @@ namespace MmorpgClient.UI.Ugui.Ranked
             }
 
             _lastTeamSize = state.EffectiveTeamSize;
-            _requeueLabel.text = $"{_lastTeamSize}V{_lastTeamSize} 同规模再排";
+            _requeueLabel.text = UiText.Format(UiTextIds.UI_RANKED_0015,_lastTeamSize,_lastTeamSize);
 
             _outcomeTitle.text = RankedFormatting.OutcomeBannerText(state.EffectiveOutcome, state.PlayerTeamIndex, state.IsVoid);
-            string recTag = state.FromRecovery ? " · 重登补弹" : "";
-            string surrenderTag = state.Surrendered ? " · 体面认输（不计逃跑）" : "";
-            _metaLine.text = $"论剑 {_lastTeamSize}V{_lastTeamSize} · 共 {state.TotalRounds} 回合 · 对局 #{state.BattleId}{surrenderTag}{recTag}";
+            string recTag = state.FromRecovery ? UiText.Get(UiTextIds.UI_RANKED_0016) : "";
+            string surrenderTag = state.Surrendered ? UiText.Get(UiTextIds.UI_RANKED_0017) : "";
+            _metaLine.text = UiText.Format(UiTextIds.UI_RANKED_0018,_lastTeamSize,_lastTeamSize,state.TotalRounds,state.BattleId,surrenderTag,recTag);
             if (_surrenderBadgePlate != null)
                 _surrenderBadgePlate.gameObject.SetActive(state.Surrendered && !state.IsVoid);
 
@@ -344,7 +345,7 @@ namespace MmorpgClient.UI.Ugui.Ranked
                 if (showHighlight)
                 {
                     string medal = RankedFormatting.HighlightDisplayName(state.HighlightKind);
-                    _highlightTitle.text = string.IsNullOrEmpty(medal) ? "本局复盘" : $"徽记 · {medal}";
+                    _highlightTitle.text = string.IsNullOrEmpty(medal) ? UiText.Get(UiTextIds.UI_RANKED_0007) : UiText.Format(UiTextIds.UI_RANKED_0019,medal);
                     var medalSprite = SeasonEconomyUiArt.LoadRankedPlayV4Asset(
                         RankedFormatting.HighlightAssetKey(state.HighlightKind));
                     if (_highlightIcon != null)
@@ -355,10 +356,10 @@ namespace MmorpgClient.UI.Ugui.Ranked
                         _highlightTitle.rectTransform.sizeDelta = new Vector2(medalSprite != null ? 214f : 284f, 52f);
                     }
                     _highlightStatsText.text =
-                        $"总伤害：{state.TotalDamageDealt:N0}\n" +
-                        $"凝锋主目标：{state.PrimaryFocusDamageDealt:N0}\n" +
-                        $"疗盾支援：{state.TotalSupportValue:N0}\n" +
-                        $"控驱：{state.ControlAndDispelCount} 次  ·  承伤：{state.DamageTaken:N0}";
+                        UiText.Format(UiTextIds.UI_RANKED_0020,state.TotalDamageDealt) +
+                        UiText.Format(UiTextIds.UI_RANKED_0021,state.PrimaryFocusDamageDealt) +
+                        UiText.Format(UiTextIds.UI_RANKED_0022,state.TotalSupportValue) +
+                        UiText.Format(UiTextIds.UI_RANKED_0023,state.ControlAndDispelCount,state.DamageTaken);
                 }
             }
 
@@ -366,25 +367,25 @@ namespace MmorpgClient.UI.Ugui.Ranked
             var view = state.AuthoritativeView;
             if (state.IsVoid)
             {
-                _confirmBadge.text = "本局作废（无扣分、无消耗、不计场次）";
+                _confirmBadge.text = UiText.Get(UiTextIds.UI_RANKED_0024);
                 _confirmBadge.color = WarnRed;
                 _tierBadge.sprite = RankBadge(RankedTier.Unspecified);
-                _tierTransitionText.text = "本局作废";
-                _ratingMainText.text = "节点故障或对局异常中止，本局已作废。\n所有角色积分、有效场次、永久宠物与背包资产均无任何变动。";
+                _tierTransitionText.text = UiText.Get(UiTextIds.GAME_BATTLE_0137);
+                _ratingMainText.text = UiText.Get(UiTextIds.UI_RANKED_0025);
                 _refreshRatingBtn.gameObject.SetActive(false);
             }
             else if (state.IsZeroRound)
             {
-                _confirmBadge.text = "零回合结束（不计分、不计场次）";
+                _confirmBadge.text = UiText.Get(UiTextIds.UI_RANKED_0026);
                 _confirmBadge.color = BronzeHint;
                 _tierBadge.sprite = RankBadge(view?.TierAfter ?? RankedTier.Unspecified);
-                _tierTransitionText.text = "0 回合不计分";
-                _ratingMainText.text = "本局未发生有效回合，不产生积分变化与赛季场次进度。";
+                _tierTransitionText.text = UiText.Get(UiTextIds.UI_RANKED_0027);
+                _ratingMainText.text = UiText.Get(UiTextIds.UI_RANKED_0028);
                 _refreshRatingBtn.gameObject.SetActive(false);
             }
             else if (state.IsRatingConfirmed && view != null)
             {
-                _confirmBadge.text = state.Surrendered ? "权威积分已确认 · 体面认输（不计逃跑）" : "权威积分已确认";
+                _confirmBadge.text = state.Surrendered ? UiText.Get(UiTextIds.UI_RANKED_0029) : UiText.Get(UiTextIds.UI_RANKED_0030);
                 _confirmBadge.color = JadeAccent;
                 _tierBadge.sprite = RankBadge(view.TierAfter);
 
@@ -397,22 +398,22 @@ namespace MmorpgClient.UI.Ugui.Ranked
                 string beforeScore = RankedFormatting.FormatRating(view.RatingBeforeCenti);
                 string afterScore = RankedFormatting.FormatRating(view.RatingAfterCenti);
                 string deltaStr = RankedFormatting.FormatRatingDelta(view.RatingDeltaCenti);
-                string qualNote = view.NewlyQualified ? " · 本季首次亮段上榜！" : "";
-                string partNote = view.Fled ? "\n（逃离对局：照常计分，不计有效参与场次）"
-                    : state.Surrendered ? "\n（体面认输：按正常战败结算，不计逃跑惩罚）"
-                    : !view.Participated ? "\n（未满足有效参与条件：不计赛季有效场次）" : "";
-                _ratingMainText.text = $"积分：{beforeScore}  →  {afterScore}（{deltaStr}）{qualNote}{partNote}";
+                string qualNote = view.NewlyQualified ? UiText.Get(UiTextIds.UI_RANKED_0031) : "";
+                string partNote = view.Fled ? UiText.Get(UiTextIds.UI_RANKED_0032)
+                    : state.Surrendered ? UiText.Get(UiTextIds.UI_RANKED_0033)
+                    : !view.Participated ? UiText.Get(UiTextIds.UI_RANKED_0034) : "";
+                _ratingMainText.text = UiText.Format(UiTextIds.UI_RANKED_0035,beforeScore,afterScore,deltaStr,qualNote,partNote);
                 _refreshRatingBtn.gameObject.SetActive(false);
             }
             else
             {
-                _confirmBadge.text = state.RatingLoading ? "积分待确认（查询权威落账中…）" : "积分待确认";
+                _confirmBadge.text = state.RatingLoading ? UiText.Get(UiTextIds.UI_RANKED_0036) : UiText.Get(UiTextIds.UI_RANKED_0002);
                 _confirmBadge.color = BronzeHint;
                 _tierBadge.sprite = RankBadge(RankedTier.Unspecified);
-                _tierTransitionText.text = "积分待确认";
+                _tierTransitionText.text = UiText.Get(UiTextIds.UI_RANKED_0002);
                 _ratingMainText.text = string.IsNullOrEmpty(state.RatingError)
-                    ? "战斗已结束，正在等待权威排位服确认本次积分、段位与赛季场次。"
-                    : $"权威积分尚未确认（{state.RatingError}）。可点击刷新重试，或返回大厅稍后查看。";
+                    ? UiText.Get(UiTextIds.UI_RANKED_0037)
+                    : UiText.Format(UiTextIds.UI_RANKED_0038,state.RatingError);
                 _refreshRatingBtn.gameObject.SetActive(true);
                 _refreshRatingBtn.interactable = !state.RatingLoading;
             }
@@ -420,8 +421,8 @@ namespace MmorpgClient.UI.Ugui.Ranked
             // 卡 1：本季有效场次 + 6 胜「锋芒」进度
             if (state.IsVoid)
             {
-                _card1Main.text = "作废不计";
-                _card1Sub.text = "作废对局不计入 4 / 8 / 12 场赛季进度与 6 胜锋芒称号。";
+                _card1Main.text = UiText.Get(UiTextIds.UI_RANKED_0039);
+                _card1Sub.text = UiText.Get(UiTextIds.UI_RANKED_0040);
             }
             else if (state.IsRatingConfirmed && view != null)
             {
@@ -429,25 +430,25 @@ namespace MmorpgClient.UI.Ugui.Ranked
                 foreach (var r in view.NewlyUnlockedRewards)
                     if (r.Kind == RankedRewardKind.RankedRewardWinMilestone) { newlyWonTitle = true; break; }
                 string winLine = newlyWonTitle
-                    ? "本局解锁「锋芒」永久称号！"
+                    ? UiText.Get(UiTextIds.UI_RANKED_0041)
                     : profile != null ? profile.GetWinMilestoneHint() : string.Empty;
-                _card1Main.text = $"{view.SeasonValidMatchesAfter} / 12 场";
+                _card1Main.text = UiText.Format(UiTextIds.UI_RANKED_0042,view.SeasonValidMatchesAfter);
                 string baseLine = view.Participated
-                    ? $"本局已计入 · {RankedFormatting.NextMilestoneHint(view.SeasonValidMatchesAfter)}"
-                    : "本局未计入有效场次（未达有效参与标准或逃离）。";
+                    ? UiText.Format(UiTextIds.UI_RANKED_0043,RankedFormatting.NextMilestoneHint(view.SeasonValidMatchesAfter))
+                    : UiText.Get(UiTextIds.UI_RANKED_0044);
                 _card1Sub.text = string.IsNullOrEmpty(winLine) ? baseLine : $"{baseLine}\n{winLine}";
             }
             else
             {
-                _card1Main.text = "场次待确认";
-                _card1Sub.text = "等待排位服确认本局有效参与、累计场次与 6 胜进度。";
+                _card1Main.text = UiText.Get(UiTextIds.UI_RANKED_0045);
+                _card1Sub.text = UiText.Get(UiTextIds.UI_RANKED_0046);
             }
 
             // 卡 2：赛季展示权益
             if (state.IsVoid)
             {
-                _card2Main.text = "无权益变动";
-                _card2Sub.text = "永久展示外观由 4 / 8 / 12 场与 6 胜锋芒里程碑解锁。";
+                _card2Main.text = UiText.Get(UiTextIds.UI_RANKED_0047);
+                _card2Sub.text = UiText.Get(UiTextIds.UI_RANKED_0048);
             }
             else if (state.IsRatingConfirmed && view != null)
             {
@@ -455,52 +456,52 @@ namespace MmorpgClient.UI.Ugui.Ranked
                 {
                     var names = new List<string>(view.NewlyUnlockedRewards.Count);
                     foreach (var r in view.NewlyUnlockedRewards) names.Add(RankedFormatting.RewardKindName(r.Kind));
-                    _card2Main.text = "新取得：" + string.Join("、", names);
-                    _card2Sub.text = "已永久发放至「已获外观」，可随时佩戴或隐藏（非打造材料）。";
+                    _card2Main.text = UiText.Get(UiTextIds.UI_RANKED_0049) + string.Join("、", names);
+                    _card2Sub.text = UiText.Get(UiTextIds.UI_RANKED_0050);
                 }
                 else
                 {
-                    _card2Main.text = "暂无新解锁";
-                    _card2Sub.text = RankedFormatting.NextMilestoneHint(view.SeasonValidMatchesAfter) + "（含 6 胜「锋芒」永久称号）。";
+                    _card2Main.text = UiText.Get(UiTextIds.UI_RANKED_0051);
+                    _card2Sub.text = RankedFormatting.NextMilestoneHint(view.SeasonValidMatchesAfter) + UiText.Get(UiTextIds.UI_RANKED_0052);
                 }
             }
             else
             {
-                _card2Main.text = "权益待确认";
-                _card2Sub.text = "确认场次后自动发放对应永久展示外观与称号。";
+                _card2Main.text = UiText.Get(UiTextIds.UI_RANKED_0053);
+                _card2Sub.text = UiText.Get(UiTextIds.UI_RANKED_0054);
             }
 
             // 卡 3：日常材料自选额度（来自 scene 权威终局/补查，与材料领取入包分离）
             if (state.IsVoid)
             {
-                _card3Main.text = "+0 份（作废）";
-                _card3Sub.text = "本局作废，不增减每日材料自选额度。";
+                _card3Main.text = UiText.Get(UiTextIds.UI_RANKED_0055);
+                _card3Sub.text = UiText.Get(UiTextIds.UI_RANKED_0056);
                 _claimMaterialBtn.gameObject.SetActive(false);
             }
             else if (!state.MaterialCreditConfirmed)
             {
-                _card3Main.text = "额度待确认";
-                _card3Sub.text = "请返回主城打开「材料自选」查看最新可领取份额。";
+                _card3Main.text = UiText.Get(UiTextIds.UI_RANKED_0057);
+                _card3Sub.text = UiText.Get(UiTextIds.UI_RANKED_0058);
                 _claimMaterialBtn.gameObject.SetActive(true);
             }
             else if (state.MaterialCreditUnitsAdded > 0)
             {
                 _card3Main.text = state.MaterialTradableUnitsAdded > 0
-                    ? $"+{state.MaterialCreditUnitsAdded} 份（含 {state.MaterialTradableUnitsAdded} 可交易）"
-                    : $"+{state.MaterialCreditUnitsAdded} 份自选额度";
-                _card3Sub.text = "已计入材料总账（未自动入包），请走既有「材料自选」领取入包。";
+                    ? UiText.Format(UiTextIds.UI_RANKED_0059,state.MaterialCreditUnitsAdded,state.MaterialTradableUnitsAdded)
+                    : UiText.Format(UiTextIds.UI_RANKED_0060,state.MaterialCreditUnitsAdded);
+                _card3Sub.text = UiText.Get(UiTextIds.UI_RANKED_0061);
                 _claimMaterialBtn.gameObject.SetActive(true);
             }
             else if (state.MaterialPvpLossIneligible)
             {
-                _card3Main.text = "+0 份（未达有效对抗）";
-                _card3Sub.text = "本局未达有效对抗门槛，不扣永久 660 额度；论剑积分照常结算，赛季有效场次以排位服确认为准。";
+                _card3Main.text = UiText.Get(UiTextIds.UI_RANKED_0062);
+                _card3Sub.text = UiText.Get(UiTextIds.UI_RANKED_0063);
                 _claimMaterialBtn.gameObject.SetActive(true);
             }
             else
             {
-                _card3Main.text = "+0 份（阶段额度已满）";
-                _card3Sub.text = "当前阶段材料总账已满（首套 660 / 周精进池），本局积分与赛季场次照常记录。";
+                _card3Main.text = UiText.Get(UiTextIds.UI_RANKED_0064);
+                _card3Sub.text = UiText.Get(UiTextIds.UI_RANKED_0065);
                 _claimMaterialBtn.gameObject.SetActive(true);
             }
 

@@ -8,6 +8,7 @@ using MmorpgClient.UI.Ugui.Battle;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+using MmorpgClient.Localization;
 
 namespace MmorpgClient.UI.Ugui.Tournament
 {
@@ -128,14 +129,14 @@ namespace MmorpgClient.UI.Ugui.Tournament
                 _topWarmupBadge = QdaoUguiFactory.CreateRect("TopWarmupBadge", _topBanner, 502f, 6f, 114f, 32f);
                 var wbIcon = QdaoUguiFactory.CreateImage("Icon", _topWarmupBadge, 0f, 0f, 32f, 32f, warmBadgeSprite, false);
                 wbIcon.preserveAspect = true;
-                TournamentArtCatalog.Tag("Tag", _topWarmupBadge, 34f, 2f, 80f, 28f, "零积分演练",
+                TournamentArtCatalog.Tag("Tag", _topWarmupBadge, 34f, 2f, 80f, 28f, UiText.Get(UiTextIds.UI_TOURNAMENT_0009),
                     TournamentArtCatalog.JadeSoft, TournamentArtCatalog.Jade, TournamentArtCatalog.JadeDeep, 11.5f);
             }
             else
             {
                 _topWarmupBadge = TournamentArtCatalog.BorderedCard("TopWarmupBadge", _topBanner, 502f, 6f, 114f, 32f,
                     TournamentArtCatalog.JadeSoft, TournamentArtCatalog.Jade, 1.2f);
-                TournamentArtCatalog.Label("Txt", _topWarmupBadge, 4f, 0f, 106f, 32f, "零积分演练", 12f,
+                TournamentArtCatalog.Label("Txt", _topWarmupBadge, 4f, 0f, 106f, 32f, UiText.Get(UiTextIds.UI_TOURNAMENT_0009), 12f,
                     TournamentArtCatalog.JadeDeep, TextAlignmentOptions.Center, bold: true);
             }
             _topWarmupBadge.gameObject.SetActive(false);
@@ -149,7 +150,7 @@ namespace MmorpgClient.UI.Ugui.Tournament
             _topLeylineBtn.onClick.AddListener(ToggleLeylineTooltip);
             _topLeylineIcon = QdaoUguiFactory.CreateImage("Icon", leyBtnGo, 4f, 4f, 28f, 28f, null, false);
             _topLeylineIcon.preserveAspect = true;
-            TournamentArtCatalog.Label("Lbl", leyBtnGo, 34f, 0f, 54f, 36f, "灵脉", 14f, TournamentArtCatalog.GoldTagText,
+            TournamentArtCatalog.Label("Lbl", leyBtnGo, 34f, 0f, 54f, 36f, UiText.Get(UiTextIds.UI_TOURNAMENT_0010), 14f, TournamentArtCatalog.GoldTagText,
                 TextAlignmentOptions.Center, bold: true);
 
             _leylineTooltip = TournamentArtCatalog.BorderedCard("LeylineTooltip", _topBanner, 120f, 48f, 480f, 46f,
@@ -188,7 +189,7 @@ namespace MmorpgClient.UI.Ugui.Tournament
             var titleImg = TournamentArtCatalog.SpriteBox("CheerTitle", _barRoot, 16f, 18f, 150f, 24f,
                 "v2-title-cheer", preserveAspect: true);
             if (titleImg.sprite == null)
-                TournamentArtCatalog.Label("CheerTitleFallback", _barRoot, 16f, 18f, 120f, 26f, "观战喝彩", 17f, TournamentArtCatalog.JadeDeep, bold: true);
+                TournamentArtCatalog.Label("CheerTitleFallback", _barRoot, 16f, 18f, 120f, 26f, UiText.Get(UiTextIds.UI_TOURNAMENT_0011), 17f, TournamentArtCatalog.JadeDeep, bold: true);
 
             // 2. 支持阵营切换胶囊（玉绿 A 队 / 朱砂 B 队）
             var sideOuter = TournamentArtCatalog.Box("SideToggle", _barRoot, 174f, 16f, 146f, 40f, TournamentArtCatalog.Gold, true);
@@ -200,7 +201,7 @@ namespace MmorpgClient.UI.Ugui.Tournament
             _sideToggleBtn.targetGraphic = sideOuter;
             _sideToggleBtn.onClick.AddListener(ToggleSide);
             _sideToggleText = TournamentArtCatalog.Label("Label", sideOuter.rectTransform, 6f, 0f, 134f, 40f,
-                "支持 A队", 15f, TournamentArtCatalog.PrimaryBtnText, TextAlignmentOptions.Center, bold: true);
+                UiText.Get(UiTextIds.UI_TOURNAMENT_0012), 15f, TournamentArtCatalog.PrimaryBtnText, TextAlignmentOptions.Center, bold: true);
             _sideToggleText.enableAutoSizing = true;
             _sideToggleText.fontSizeMin = 12f;
             _sideToggleText.fontSizeMax = 15f;
@@ -241,7 +242,7 @@ namespace MmorpgClient.UI.Ugui.Tournament
             // 4. 右侧人气对推条（popularity-track 440×8 + jade/coral Filled 双向真实比例，0:0 中性均衡）
             var popRoot = QdaoUguiFactory.CreateRect("PopularityBox", _barRoot, 1146f, 10f, 250f, 52f);
             _popularityLabel = TournamentArtCatalog.Label("PopCounts", popRoot, 0f, 0f, 250f, 22f,
-                "人气 0 : 0", 14f, TournamentArtCatalog.JadeDeep, TextAlignmentOptions.Center, bold: true);
+                UiText.Get(UiTextIds.UI_TOURNAMENT_0013), 14f, TournamentArtCatalog.JadeDeep, TextAlignmentOptions.Center, bold: true);
 
             var track = TournamentArtCatalog.SpriteBox("Track", popRoot, 8f, 26f, 234f, 10f, "v2-c-popularity-track");
             if (track.sprite == null) track.color = TournamentArtCatalog.CardAltBg;
@@ -263,11 +264,11 @@ namespace MmorpgClient.UI.Ugui.Tournament
             if (_coralFill.sprite == null) _coralFill.color = TournamentArtCatalog.WarnRed;
 
             _statusHintLabel = TournamentArtCatalog.Label("CheerHint", popRoot, 0f, 38f, 250f, 16f,
-                "预设喝彩 · 5 秒冷却", 12f, TournamentArtCatalog.Muted, TextAlignmentOptions.Center);
+                UiText.Get(UiTextIds.UI_TOURNAMENT_0014), 12f, TournamentArtCatalog.Muted, TextAlignmentOptions.Center);
 
             // 5. 最右：飘字开关（兼容降低动效需求）
             _floatToggleBtn = TournamentArtCatalog.FlatButton("FloatToggle", _barRoot, 1408f, 18f, 96f, 36f,
-                "飘字 开", TournamentArtCatalog.Ivory, TournamentArtCatalog.Line, TournamentArtCatalog.JadeDeep,
+                UiText.Get(UiTextIds.UI_TOURNAMENT_0015), TournamentArtCatalog.Ivory, TournamentArtCatalog.Line, TournamentArtCatalog.JadeDeep,
                 ToggleFloats, interactable: true, fontSize: 14f);
             _floatToggleText = _floatToggleBtn.GetComponentInChildren<TMP_Text>(true);
 
@@ -390,7 +391,7 @@ namespace MmorpgClient.UI.Ugui.Tournament
         {
             _floatsEnabled = !_floatsEnabled;
             if (!_floatsEnabled) ClearFloats();
-            if (_floatToggleText != null) _floatToggleText.text = _floatsEnabled ? "飘字 开" : "飘字 关";
+            if (_floatToggleText != null) _floatToggleText.text = _floatsEnabled ? UiText.Get(UiTextIds.UI_TOURNAMENT_0015) : UiText.Get(UiTextIds.UI_TOURNAMENT_0016);
         }
 
         private void ToggleLeylineTooltip()
@@ -402,15 +403,15 @@ namespace MmorpgClient.UI.Ugui.Tournament
         private void RefreshTopBanner(TournamentBattleContext ctx)
         {
             if (ctx == null) return;
-            string a = !string.IsNullOrEmpty(ctx.SquadAName) ? ctx.SquadAName : "甲队";
-            string b = !string.IsNullOrEmpty(ctx.SquadBName) ? ctx.SquadBName : "乙队";
+            string a = !string.IsNullOrEmpty(ctx.SquadAName) ? ctx.SquadAName : UiText.Get(UiTextIds.UI_TOURNAMENT_0017);
+            string b = !string.IsNullOrEmpty(ctx.SquadBName) ? ctx.SquadBName : UiText.Get(UiTextIds.UI_TOURNAMENT_0018);
             string boTag = ctx.IsWarmup
-                ? "热身演练"
+                ? UiText.Get(UiTextIds.GAME_TOURNAMENT_0139)
                 : (ctx.IsThirdPlace
-                    ? (ctx.BestOf >= 3 ? $"季军战 BO{ctx.BestOf} {ctx.WinsA}:{ctx.WinsB}" : "季军争夺战")
+                    ? (ctx.BestOf >= 3 ? UiText.Format(UiTextIds.UI_TOURNAMENT_0019,ctx.BestOf,ctx.WinsA,ctx.WinsB) : UiText.Get(UiTextIds.GAME_TOURNAMENT_0175))
                     : (ctx.BestOf >= 3
-                        ? $"BO{ctx.BestOf} {ctx.WinsA}:{ctx.WinsB} · 第 {Math.Max(1u, ctx.GameIndex)} 局"
-                        : "淘汰赛"));
+                        ? UiText.Format(UiTextIds.UI_TOURNAMENT_0020,ctx.BestOf,ctx.WinsA,ctx.WinsB,Math.Max(1u, ctx.GameIndex))
+                        : UiText.Get(UiTextIds.GAME_TOURNAMENT_0138)));
             _topScoreLabel.text = $"{a}  [{boTag}]  {b}";
 
             var embA = ctx.SquadAEmblemId > 0u ? TournamentArtCatalog.Load(TournamentFormatting.GetEmblemInfo(ctx.SquadAEmblemId).SpriteKey) : null;
@@ -440,10 +441,10 @@ namespace MmorpgClient.UI.Ugui.Tournament
             bool sideA = _selectedSide == 0u;
             _sideToggleBg.color = sideA ? TournamentArtCatalog.Jade : TournamentArtCatalog.WarnRed;
             string teamName = sideA
-                ? (!string.IsNullOrEmpty(ctx?.SquadAName) ? ctx.SquadAName : "A队")
-                : (!string.IsNullOrEmpty(ctx?.SquadBName) ? ctx.SquadBName : "B队");
+                ? (!string.IsNullOrEmpty(ctx?.SquadAName) ? ctx.SquadAName : UiText.Get(UiTextIds.UI_BATTLE_0101))
+                : (!string.IsNullOrEmpty(ctx?.SquadBName) ? ctx.SquadBName : UiText.Get(UiTextIds.UI_BATTLE_0102));
             if (teamName.Length > 5) teamName = teamName.Substring(0, 5) + "…";
-            _sideToggleText.text = $"挺 {teamName}";
+            _sideToggleText.text = UiText.Format(UiTextIds.UI_TOURNAMENT_0021,teamName);
         }
 
         private void RefreshCheerBarState(float nowRealtimeSeconds)
@@ -455,7 +456,7 @@ namespace MmorpgClient.UI.Ugui.Tournament
             var (ratioA, ratioB, _) = TournamentFormatting.ComputePopularitySplit(countA, countB);
             _jadeFill.fillAmount = ratioA;
             _coralFill.fillAmount = ratioB;
-            _popularityLabel.text = $"人气  {countA} : {countB}";
+            _popularityLabel.text = UiText.Format(UiTextIds.UI_TOURNAMENT_0022,countA,countB);
 
             ulong cdMs = matchSnap ? snap.CooldownRemainingMs(nowRealtimeSeconds) : 0UL;
             bool busy = _client?.IsSpectateCheerSending == true;
@@ -471,13 +472,13 @@ namespace MmorpgClient.UI.Ugui.Tournament
             }
 
             if (busy)
-                _statusHintLabel.text = "喝彩送出中…";
+                _statusHintLabel.text = UiText.Get(UiTextIds.UI_TOURNAMENT_0023);
             else if (cdMs > 0UL)
-                _statusHintLabel.text = $"喝彩冷却 {Mathf.CeilToInt(cdMs / 1000f)}s";
+                _statusHintLabel.text = UiText.Format(UiTextIds.UI_TOURNAMENT_0024,Mathf.CeilToInt(cdMs / 1000f));
             else if (!string.IsNullOrEmpty(_client?.LastError))
                 _statusHintLabel.text = _client.LastError;
             else
-                _statusHintLabel.text = "点击预设短语为本场加油";
+                _statusHintLabel.text = UiText.Get(UiTextIds.UI_TOURNAMENT_0025);
         }
 
         private void SpawnNewFloats(float nowRealtimeSeconds)

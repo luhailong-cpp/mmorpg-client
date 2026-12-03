@@ -17,22 +17,59 @@ namespace MmorpgClient.Localization
     /// </summary>
     public sealed class UiLocalizationStore
     {
+        private readonly struct TableTextKey : IEquatable<TableTextKey>
+        {
+            public readonly string TableName;
+            public readonly uint RowId;
+            public readonly string FieldName;
+
+            public TableTextKey(string tableName, uint rowId, string fieldName)
+            {
+                TableName = tableName ?? string.Empty;
+                RowId = rowId;
+                FieldName = fieldName ?? string.Empty;
+            }
+
+            public bool Equals(TableTextKey other)
+            {
+                return RowId == other.RowId
+                    && string.Equals(TableName, other.TableName, StringComparison.OrdinalIgnoreCase)
+                    && string.Equals(FieldName, other.FieldName, StringComparison.OrdinalIgnoreCase);
+            }
+
+            public override bool Equals(object obj) => obj is TableTextKey other && Equals(other);
+
+            public override int GetHashCode()
+            {
+                unchecked
+                {
+                    int hash = StringComparer.OrdinalIgnoreCase.GetHashCode(TableName);
+                    hash = (hash * 397) ^ (int)RowId;
+                    hash = (hash * 397) ^ StringComparer.OrdinalIgnoreCase.GetHashCode(FieldName);
+                    return hash;
+                }
+            }
+        }
+
         private sealed class Snapshot
         {
             public readonly string LanguageCode;
             public readonly Dictionary<uint, string> UiTexts;
             public readonly Dictionary<uint, string> TipTexts;
+            public readonly Dictionary<TableTextKey, string> TableTexts;
             public readonly int Version;
 
             public Snapshot(
                 string languageCode,
                 Dictionary<uint, string> uiTexts,
                 Dictionary<uint, string> tipTexts,
+                Dictionary<TableTextKey, string> tableTexts,
                 int version)
             {
                 LanguageCode = languageCode;
                 UiTexts = uiTexts;
                 TipTexts = tipTexts;
+                TableTexts = tableTexts;
                 Version = version;
             }
         }
@@ -85,14 +122,24 @@ namespace MmorpgClient.Localization
                 }
             }
 
+            var tableMap = new Dictionary<TableTextKey, string>(pack.TableTexts.Count);
+            for (int i = 0; i < pack.TableTexts.Count; i++)
+            {
+                var entry = pack.TableTexts[i];
+                if (entry != null && !string.IsNullOrEmpty(entry.TableName) && !string.IsNullOrEmpty(entry.FieldName))
+                {
+                    tableMap[new TableTextKey(entry.TableName, entry.RowId, entry.FieldName)] = entry.Text ?? string.Empty;
+                }
+            }
+
             if (asFallback)
             {
-                _fallback = new Snapshot(normalizedLang, uiMap, tipMap, 0);
+                _fallback = new Snapshot(normalizedLang, uiMap, tipMap, tableMap, 0);
                 return;
             }
 
             int nextVersion = ++_versionCounter;
-            var snapshot = new Snapshot(normalizedLang, uiMap, tipMap, nextVersion);
+            var snapshot = new Snapshot(normalizedLang, uiMap, tipMap, tableMap, nextVersion);
             if (string.Equals(normalizedLang, UiLanguageCatalog.DefaultLanguage, StringComparison.OrdinalIgnoreCase))
             {
                 _fallback = snapshot;
@@ -167,6 +214,34 @@ namespace MmorpgClient.Localization
             return false;
         }
 
+        /// <summary>按 (配置表名, 行主键 ID, 字段名) 查询当前语种的业务配置表文本（当前语种 → 默认语种兜底）。</summary>
+        public bool TryGetTableText(string tableName, uint rowId, string fieldName, out string text)
+        {
+            if (string.IsNullOrEmpty(tableName) || string.IsNullOrEmpty(fieldName))
+            {
+                text = null;
+                return false;
+            }
+
+            EnsureAutoProbed();
+
+            var key = new TableTextKey(tableName, rowId, fieldName);
+            var active = _active;
+            if (active != null && active.TableTexts.TryGetValue(key, out text) && !string.IsNullOrEmpty(text))
+            {
+                return true;
+            }
+
+            var fallback = _fallback;
+            if (fallback != null && fallback.TableTexts.TryGetValue(key, out text) && !string.IsNullOrEmpty(text))
+            {
+                return true;
+            }
+
+            text = null;
+            return false;
+        }
+
         /// <summary>复位存储快照与事件订阅（供 PlayMode 重载与单元测试隔离清理）。</summary>
         public void Reset(bool disableAutoProbe = false)
         {
@@ -215,8 +290,16 @@ namespace MmorpgClient.Localization
                         tipMap[entry.Id] = entry.Text ?? string.Empty;
                 }
 
+                var tableMap = new Dictionary<TableTextKey, string>(pack.TableTexts.Count);
+                for (int i = 0; i < pack.TableTexts.Count; i++)
+                {
+                    var entry = pack.TableTexts[i];
+                    if (entry != null && !string.IsNullOrEmpty(entry.TableName) && !string.IsNullOrEmpty(entry.FieldName))
+                        tableMap[new TableTextKey(entry.TableName, entry.RowId, entry.FieldName)] = entry.Text ?? string.Empty;
+                }
+
                 int nextVersion = ++_versionCounter;
-                var snapshot = new Snapshot(normalizedLang, uiMap, tipMap, nextVersion);
+                var snapshot = new Snapshot(normalizedLang, uiMap, tipMap, tableMap, nextVersion);
                 _fallback = snapshot;
                 _active = snapshot;
             }

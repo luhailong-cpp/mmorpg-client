@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Globalization;
+using MmorpgClient.Localization;
 
 namespace MmorpgClient.Game.FestivalBeast
 {
@@ -192,18 +193,18 @@ namespace MmorpgClient.Game.FestivalBeast
     /// </summary>
     public static class FestivalBeastUiState
     {
-        public const string DefaultActivityName = "瑞兽迎春";
+        public static string DefaultActivityName => UiText.Get(UiTextIds.GAME_FESTIVALBEAST_0040);
         public const string DefaultBossName = "春禧兽";
-        public const string DefaultGoalCopy = "累计通关3次，免费获得春禧兽";
-        public const string DefaultCombatPrepTip = "重击前一回合会点名，人物和宝宝都可能被选中。";
-        public const string BattleDefendHint = "目标可本轮防御，另一方可输出；控制可能被抵抗。";
+        public static string DefaultGoalCopy => UiText.Get(UiTextIds.GAME_FESTIVALBEAST_0041);
+        public static string DefaultCombatPrepTip => UiText.Get(UiTextIds.GAME_FESTIVALBEAST_0042);
+        public static string BattleDefendHint => UiText.Get(UiTextIds.GAME_FESTIVALBEAST_0043);
 
         public static readonly IReadOnlyList<string> RulesLines = new[]
         {
-            "1. 单人携 1 只存活出战宝宝免费挑战，无门票、体力与每日次数限制，失败不清空已有进度。",
-            "2. 首领每 3 回合循环行动：第 2、5、8、11 回合提前点名目标，第 3、6、9、12 回合在人宠正常行动后发动 180% 单体重击；防御须本轮生效且不跨轮。",
-            "3. 12 回合内击败首领获胜。仅局内补满血蓝，禁用背包道具与捕捉，局内变化不写回永久养成；关闭界面或断线不等于逃跑。",
-            "4. 本期累计 3 胜获永久待领资格（单角色终身 1 只，享 1 格专属赠送位，普通宠物栏满仍可领）。胜局接全游戏共享材料账，每有效胜局至多新增 10 份可领取额度，待领余额可跨日。",
+            UiText.Get(UiTextIds.GAME_FESTIVALBEAST_0044),
+            UiText.Get(UiTextIds.GAME_FESTIVALBEAST_0045),
+            UiText.Get(UiTextIds.GAME_FESTIVALBEAST_0046),
+            UiText.Get(UiTextIds.GAME_FESTIVALBEAST_0047),
         };
 
         /// <summary>推导主面板展示模型，覆盖加载、失败、五阶段、在途恢复、满栏领宠、跨日材料与主按钮优先级。</summary>
@@ -224,23 +225,23 @@ namespace MmorpgClient.Game.FestivalBeast
         {
             string petLabel = BuildActivePetLabel(activePetName, hasActivePet, activePetAlive);
             string petHint = !hasActivePet
-                ? "请前往宝宝页面出战 1 只存活宝宝"
+                ? UiText.Get(UiTextIds.GAME_FESTIVALBEAST_0048)
                 : !activePetAlive
-                    ? "当前出战宝宝已倒地，请先恢复或更换宝宝"
-                    : "局内起始血蓝补满，不改局外血蓝与养成";
+                    ? UiText.Get(UiTextIds.GAME_FESTIVALBEAST_0049)
+                    : UiText.Get(UiTextIds.GAME_FESTIVALBEAST_0050);
 
             if (detail == null)
             {
                 bool initial = detailLoading;
                 string banner = initial
-                    ? "正在加载瑞兽迎春活动数据…"
+                    ? UiText.Get(UiTextIds.GAME_FESTIVALBEAST_0051)
                     : !string.IsNullOrEmpty(statusMessage)
                         ? statusMessage
-                        : "活动数据加载失败或尚未同步，请点击刷新重试。";
+                        : UiText.Get(UiTextIds.GAME_FESTIVALBEAST_0052);
                 return new FestivalBeastMainPanelViewModel(
                     DefaultActivityName,
-                    initial ? "加载中" : "未同步",
-                    "活动时间：等待服务端同步（北京时间 UTC+8）",
+                    initial ? UiText.Get(UiTextIds.GAME_FESTIVALBEAST_0053) : UiText.Get(UiTextIds.GAME_FESTIVALBEAST_0054),
+                    UiText.Get(UiTextIds.GAME_FESTIVALBEAST_0055),
                     string.Empty,
                     DefaultGoalCopy,
                     0u, 3u, "—/3", 0f,
@@ -251,11 +252,11 @@ namespace MmorpgClient.Game.FestivalBeast
                     petLabel,
                     petHint,
                     DefaultCombatPrepTip,
-                    "今日可赚材料额度：等待同步",
-                    "已赚取未领取余额：等待同步",
+                    UiText.Get(UiTextIds.GAME_FESTIVALBEAST_0056),
+                    UiText.Get(UiTextIds.GAME_FESTIVALBEAST_0057),
                     false,
                     FestivalBeastPrimaryButtonKind.Blocked,
-                    initial ? "加载中…" : "请先刷新",
+                    initial ? UiText.Get(UiTextIds.COMMON_LOADING) : UiText.Get(UiTextIds.GAME_FESTIVALBEAST_0058),
                     false,
                     banner,
                     false,
@@ -268,14 +269,14 @@ namespace MmorpgClient.Game.FestivalBeast
             string bossName = string.IsNullOrWhiteSpace(detail.BossName) ? DefaultBossName : detail.BossName;
             uint required = detail.RequiredWins == 0u ? 3u : detail.RequiredWins;
             uint current = detail.CurrentWins > required ? required : detail.CurrentWins;
-            string goalCopy = $"累计通关{required}次，免费获得{bossName}";
+            string goalCopy = UiText.Format(UiTextIds.GAME_FESTIVALBEAST_0059,required,bossName);
             string progressText = $"{current}/{required}";
             float progressRatio = required == 0u ? 0f : Math.Min(1f, (float)current / required);
 
             string phaseBadge = FormatPhaseBadge(detail.Phase, detail.HasPermanentEligibility && !detail.RewardClaimed);
             string timeWindow = detail.EffectiveStartAtMs > 0UL && detail.EffectiveEndAtMs > detail.EffectiveStartAtMs
-                ? $"北京时间 UTC+8：{FestivalBeastModels.FormatBeijingDateTime(detail.EffectiveStartAtMs)} 至 {FestivalBeastModels.FormatBeijingDateTime(detail.EffectiveEndAtMs)}"
-                : "活动时间：尚未排期（以运营公告为准，北京时间 UTC+8）";
+                ? UiText.Format(UiTextIds.GAME_FESTIVALBEAST_0060,FestivalBeastModels.FormatBeijingDateTime(detail.EffectiveStartAtMs),FestivalBeastModels.FormatBeijingDateTime(detail.EffectiveEndAtMs))
+                : UiText.Get(UiTextIds.GAME_FESTIVALBEAST_0061);
             string countdown = FormatCountdown(detail.Phase, remainingMs);
 
             string earnableText = FormatEarnableMaterialText(detail.MaterialSummary);
@@ -288,7 +289,7 @@ namespace MmorpgClient.Game.FestivalBeast
 
             bool showClaimedReceipt = detail.RewardClaimed && detail.RewardClaimDurable && detail.ClaimedPetId != 0UL;
             string claimedReceiptText = showClaimedReceipt
-                ? $"已领取 {bossName}（编号 {detail.ClaimedPetIdText}，已存入专属赠送位，不会自动顶替当前出战宝宝）"
+                ? UiText.Format(UiTextIds.GAME_FESTIVALBEAST_0062,bossName,detail.ClaimedPetIdText)
                 : string.Empty;
 
             // 低优先级「人物外观」仅在正常闲置态显示，绝不在失败提示、领奖确认或待领奖时推销。
@@ -301,8 +302,8 @@ namespace MmorpgClient.Game.FestivalBeast
             if (string.IsNullOrEmpty(bannerText) && detail.PendingLaunch != null && detail.PendingLaunch.HasInFlight)
             {
                 bannerText = detail.PendingLaunch.LaunchState == global::FestivalBeastLaunchState.FestivalBeastLaunchAdmitted
-                    ? $"检测到进行中的战局（编号 {detail.PendingLaunch.BattleIdText}），请重连恢复原局。"
-                    : "检测到未确认的开局请求，正在沿用原请求恢复（不会重复开局）。";
+                    ? UiText.Format(UiTextIds.GAME_FESTIVALBEAST_0063,detail.PendingLaunch.BattleIdText)
+                    : UiText.Get(UiTextIds.GAME_FESTIVALBEAST_0064);
             }
 
             return new FestivalBeastMainPanelViewModel(
@@ -346,7 +347,7 @@ namespace MmorpgClient.Game.FestivalBeast
         {
             uint effectiveLimit = roundLimit == 0u ? 12u : roundLimit;
             uint effectiveRound = currentRound == 0u ? 1u : currentRound;
-            string roundText = $"第{effectiveRound}/{effectiveLimit}回合";
+            string roundText = UiText.Format(UiTextIds.GAME_FESTIVALBEAST_0065,effectiveRound,effectiveLimit);
             string effectiveBoss = string.IsNullOrWhiteSpace(bossName) ? DefaultBossName : bossName;
 
             if (activeTelegraph != null)
@@ -357,36 +358,36 @@ namespace MmorpgClient.Game.FestivalBeast
                     return new FestivalBeastBattleHudViewModel(
                         true,
                         roundText,
-                        $"下回合：{effectiveBoss}将重击【{targetName}】",
+                        UiText.Format(UiTextIds.GAME_FESTIVALBEAST_0066,effectiveBoss,targetName),
                         BattleDefendHint,
                         true,
                         false,
                         false,
                         activeTelegraph.TargetActorId,
-                        "下轮重击");
+                        UiText.Get(UiTextIds.GAME_FESTIVALBEAST_0067));
                 }
                 if (activeTelegraph.IsExecuting)
                 {
                     return new FestivalBeastBattleHudViewModel(
                         true,
                         roundText,
-                        $"本回合重击【{targetName}】，在人宠正常行动后发动。",
+                        UiText.Format(UiTextIds.GAME_FESTIVALBEAST_0068,targetName),
                         BattleDefendHint,
                         true,
                         true,
                         false,
                         activeTelegraph.TargetActorId,
-                        "本轮重击");
+                        UiText.Get(UiTextIds.GAME_FESTIVALBEAST_0069));
                 }
             }
 
             if (lastResolvedTelegraph != null && lastResolvedTelegraph.ExecuteRound == effectiveRound)
             {
                 string resolvedText = lastResolvedTelegraph.IsCancelledByControl
-                    ? $"{effectiveBoss}重击已因控制取消（不补普攻、不延后）"
+                    ? UiText.Format(UiTextIds.GAME_FESTIVALBEAST_0070,effectiveBoss)
                     : lastResolvedTelegraph.IsCancelledTargetInvalid
-                        ? $"被点名目标已离场，{effectiveBoss}本次重击取消"
-                        : $"{effectiveBoss}本回合重击已兑现";
+                        ? UiText.Format(UiTextIds.GAME_FESTIVALBEAST_0071,effectiveBoss)
+                        : UiText.Format(UiTextIds.GAME_FESTIVALBEAST_0072,effectiveBoss);
                 return new FestivalBeastBattleHudViewModel(
                     true,
                     roundText,
@@ -415,40 +416,40 @@ namespace MmorpgClient.Game.FestivalBeast
             if (settlement == null)
             {
                 return new FestivalBeastSettlementViewModel(
-                    "结算处理中…",
-                    "正在等待服务端确认本局结果，请勿重复开局。",
-                    "材料额度以服务端确认结果为准",
+                    UiText.Get(UiTextIds.GAME_FESTIVALBEAST_0073),
+                    UiText.Get(UiTextIds.GAME_FESTIVALBEAST_0074),
+                    UiText.Get(UiTextIds.GAME_FESTIVALBEAST_0075),
                     string.Empty,
-                    "关闭界面不会放弃进度或资格。",
+                    UiText.Get(UiTextIds.GAME_FESTIVALBEAST_0076),
                     false, false, string.Empty, false, false, true);
             }
 
             uint reqWins = settlement.RequiredWins == 0u ? 3u : settlement.RequiredWins;
             string materialGain = settlement.IsVictory
-                ? $"本局新增可领取额度 +{settlement.MaterialUnitsAdded}"
-                : "本局新增可领取额度 +0";
-            string materialBalance = $"跨日待领材料余额：{settlement.MaterialAvailableUnitsAfter} 份（今日/当期还可赚 {settlement.MaterialEarnableRemainingAfter} 份）";
+                ? UiText.Format(UiTextIds.GAME_FESTIVALBEAST_0077,settlement.MaterialUnitsAdded)
+                : UiText.Get(UiTextIds.GAME_FESTIVALBEAST_0078);
+            string materialBalance = UiText.Format(UiTextIds.GAME_FESTIVALBEAST_0079,settlement.MaterialAvailableUnitsAfter,settlement.MaterialEarnableRemainingAfter);
             bool showMaterialJump = settlement.MaterialAvailableUnitsAfter > 0UL;
 
             if (settlement.IsVoid)
             {
                 return new FestivalBeastSettlementViewModel(
-                    "本局已作废",
-                    $"活动进度未变动：{settlement.WinsAfter}/{reqWins}",
+                    UiText.Get(UiTextIds.GAME_FESTIVALBEAST_0080),
+                    UiText.Format(UiTextIds.GAME_FESTIVALBEAST_0081,settlement.WinsAfter,reqWins),
                     materialGain,
                     materialBalance,
-                    "作废不清空已有进度，可免费重试。",
+                    UiText.Get(UiTextIds.GAME_FESTIVALBEAST_0082),
                     false, false, string.Empty, detail?.CanStartChallenge == true, showMaterialJump, false);
             }
 
             if (!settlement.IsVictory)
             {
                 return new FestivalBeastSettlementViewModel(
-                    "本次未击败首领",
-                    $"活动进度保持不变：{settlement.WinsAfter}/{reqWins}",
+                    UiText.Get(UiTextIds.GAME_FESTIVALBEAST_0083),
+                    UiText.Format(UiTextIds.GAME_FESTIVALBEAST_0084,settlement.WinsAfter,reqWins),
                     materialGain,
                     materialBalance,
-                    "失败与逃跑不清空进度，可免费再次挑战。",
+                    UiText.Get(UiTextIds.GAME_FESTIVALBEAST_0085),
                     false, false, string.Empty, detail?.CanStartChallenge == true, showMaterialJump, false);
             }
 
@@ -459,53 +460,53 @@ namespace MmorpgClient.Game.FestivalBeast
             if (claimConfirming)
             {
                 return new FestivalBeastSettlementViewModel(
-                    "挑战胜利 · 正在确认领取",
-                    $"活动进度：{settlement.WinsBefore}/{reqWins} → {settlement.WinsAfter}/{reqWins}",
+                    UiText.Get(UiTextIds.GAME_FESTIVALBEAST_0086),
+                    UiText.Format(UiTextIds.GAME_FESTIVALBEAST_0087,settlement.WinsBefore,reqWins,settlement.WinsAfter,reqWins),
                     materialGain,
                     materialBalance,
-                    "正在等待服务端持久确认发放，请稍候。",
-                    true, false, "正在确认领取", false, showMaterialJump, false);
+                    UiText.Get(UiTextIds.GAME_FESTIVALBEAST_0088),
+                    true, false, UiText.Get(UiTextIds.GAME_FESTIVALBEAST_0089), false, showMaterialJump, false);
             }
 
             if (settlement.NewlyEligible && !claimedDurable)
             {
                 return new FestivalBeastSettlementViewModel(
-                    $"累计 {reqWins} 胜达成！{effectiveBoss}已可免费领取",
-                    $"活动进度：{settlement.WinsBefore}/{reqWins} → {settlement.WinsAfter}/{reqWins}",
+                    UiText.Format(UiTextIds.GAME_FESTIVALBEAST_0090,reqWins,effectiveBoss),
+                    UiText.Format(UiTextIds.GAME_FESTIVALBEAST_0087,settlement.WinsBefore,reqWins,settlement.WinsAfter,reqWins),
                     materialGain,
                     materialBalance,
-                    "资格永久保留，享 1 格专属赠送位（领取后不自动顶替出战宝宝）。",
-                    true, true, "领取神兽", false, showMaterialJump, false);
+                    UiText.Get(UiTextIds.GAME_FESTIVALBEAST_0091),
+                    true, true, UiText.Get(UiTextIds.GAME_FESTIVALBEAST_0092), false, showMaterialJump, false);
             }
 
             if (hasUnclaimedEligibility)
             {
                 return new FestivalBeastSettlementViewModel(
-                    $"挑战胜利 · {effectiveBoss}待领取",
-                    $"本期胜场：{settlement.WinsAfter}/{reqWins}（永久资格已保留）",
+                    UiText.Format(UiTextIds.GAME_FESTIVALBEAST_0093,effectiveBoss),
+                    UiText.Format(UiTextIds.GAME_FESTIVALBEAST_0094,settlement.WinsAfter,reqWins),
                     materialGain,
                     materialBalance,
-                    "您已拥有未领取的神兽资格，本次不重复触发首次解锁。",
-                    true, true, "领取神兽", false, showMaterialJump, false);
+                    UiText.Get(UiTextIds.GAME_FESTIVALBEAST_0095),
+                    true, true, UiText.Get(UiTextIds.GAME_FESTIVALBEAST_0092), false, showMaterialJump, false);
             }
 
             if (claimedDurable)
             {
                 return new FestivalBeastSettlementViewModel(
-                    $"挑战胜利 · 已拥有{effectiveBoss}",
-                    $"本期胜场：{settlement.WinsAfter}/{reqWins}（单角色终身限领 1 只）",
+                    UiText.Format(UiTextIds.GAME_FESTIVALBEAST_0096,effectiveBoss),
+                    UiText.Format(UiTextIds.GAME_FESTIVALBEAST_0097,settlement.WinsAfter,reqWins),
                     materialGain,
                     materialBalance,
-                    "已领取过该神兽，本次仅结算实际可领取材料额度。",
+                    UiText.Get(UiTextIds.GAME_FESTIVALBEAST_0098),
                     false, false, string.Empty, detail?.CanStartChallenge == true, showMaterialJump, false);
             }
 
             return new FestivalBeastSettlementViewModel(
-                "挑战胜利",
-                $"活动进度：{settlement.WinsBefore}/{reqWins} → {settlement.WinsAfter}/{reqWins}",
+                UiText.Get(UiTextIds.GAME_FESTIVALBEAST_0099),
+                UiText.Format(UiTextIds.GAME_FESTIVALBEAST_0087,settlement.WinsBefore,reqWins,settlement.WinsAfter,reqWins),
                 materialGain,
                 materialBalance,
-                $"再胜 {Math.Max(0, (int)reqWins - (int)settlement.WinsAfter)} 场即可免费领取{effectiveBoss}。",
+                UiText.Format(UiTextIds.GAME_FESTIVALBEAST_0100,Math.Max(0, (int)reqWins - (int)settlement.WinsAfter),effectiveBoss),
                 false, false, string.Empty, detail?.CanStartChallenge == true, showMaterialJump, false);
         }
 
@@ -525,20 +526,20 @@ namespace MmorpgClient.Game.FestivalBeast
                 || detail.ClaimBlockCode == global::FestivalBeastActionBlockCode.FestivalBeastBlockClaimConfirming)
             {
                 kind = FestivalBeastPrimaryButtonKind.ConfirmingClaim;
-                text = "正在确认领取";
+                text = UiText.Get(UiTextIds.GAME_FESTIVALBEAST_0089);
                 enabled = false;
-                subtext = "奖励已提交并等待落盘确认，关闭界面不会取消或丢失资格。";
+                subtext = UiText.Get(UiTextIds.GAME_FESTIVALBEAST_0101);
                 return;
             }
 
             if (detail.CanClaimReward)
             {
                 kind = FestivalBeastPrimaryButtonKind.ClaimReward;
-                text = "领取神兽";
+                text = UiText.Get(UiTextIds.GAME_FESTIVALBEAST_0092);
                 enabled = true;
                 subtext = detail.CurrentWins < detail.RequiredWins
-                    ? $"已保留历史永久资格，可免费领取 {bossName}（普通宠物栏满也可领）。"
-                    : $"累计通关已达标，点击免费领取 {bossName}（专属赠送位，不占普通栏）。";
+                    ? UiText.Format(UiTextIds.GAME_FESTIVALBEAST_0102,bossName)
+                    : UiText.Format(UiTextIds.GAME_FESTIVALBEAST_0103,bossName);
                 return;
             }
 
@@ -547,18 +548,18 @@ namespace MmorpgClient.Game.FestivalBeast
                 || detail.StartBlockCode == global::FestivalBeastActionBlockCode.FestivalBeastBlockLaunchInFlight)
             {
                 kind = FestivalBeastPrimaryButtonKind.Blocked;
-                text = "开局处理中";
+                text = UiText.Get(UiTextIds.GAME_FESTIVALBEAST_0104);
                 enabled = false;
-                subtext = "正在确认原开局请求，结果未知时不可重复开局。";
+                subtext = UiText.Get(UiTextIds.GAME_FESTIVALBEAST_0105);
                 return;
             }
 
             if (detail.StartBlockCode == global::FestivalBeastActionBlockCode.FestivalBeastBlockInBattle)
             {
                 kind = FestivalBeastPrimaryButtonKind.Blocked;
-                text = "战斗进行中";
+                text = UiText.Get(UiTextIds.GAME_FESTIVALBEAST_0106);
                 enabled = false;
-                subtext = string.IsNullOrEmpty(detail.StartBlockReason) ? "当前已有进行中的战局。" : detail.StartBlockReason;
+                subtext = string.IsNullOrEmpty(detail.StartBlockReason) ? UiText.Get(UiTextIds.GAME_FESTIVALBEAST_0107) : detail.StartBlockReason;
                 return;
             }
 
@@ -569,16 +570,16 @@ namespace MmorpgClient.Game.FestivalBeast
                     if (detail.CanStartChallenge)
                     {
                         kind = FestivalBeastPrimaryButtonKind.ContinueChallenge;
-                        text = "继续挑战";
+                        text = UiText.Get(UiTextIds.GAME_FESTIVALBEAST_0108);
                         enabled = true;
-                        subtext = $"已拥有 {bossName}，继续挑战可获取共享材料额度，不会重复发放第二只。";
+                        subtext = UiText.Format(UiTextIds.GAME_FESTIVALBEAST_0109,bossName);
                     }
                     else
                     {
                         kind = FestivalBeastPrimaryButtonKind.Blocked;
-                        text = "暂不可挑战";
+                        text = UiText.Get(UiTextIds.GAME_FESTIVALBEAST_0110);
                         enabled = false;
-                        subtext = string.IsNullOrEmpty(detail.StartBlockReason) ? "当前暂不满足出战条件。" : detail.StartBlockReason;
+                        subtext = string.IsNullOrEmpty(detail.StartBlockReason) ? UiText.Get(UiTextIds.GAME_FESTIVALBEAST_0111) : detail.StartBlockReason;
                     }
                     return;
                 }
@@ -586,42 +587,42 @@ namespace MmorpgClient.Game.FestivalBeast
                 kind = FestivalBeastPrimaryButtonKind.Hidden;
                 text = string.Empty;
                 enabled = false;
-                subtext = $"本期活动已结束，您已永久拥有 {bossName}。";
+                subtext = UiText.Format(UiTextIds.GAME_FESTIVALBEAST_0112,bossName);
                 return;
             }
 
             if (detail.Phase == global::FestivalBeastPhase.Open && detail.CanStartChallenge)
             {
                 kind = FestivalBeastPrimaryButtonKind.StartChallenge;
-                text = "开始挑战";
+                text = UiText.Get(UiTextIds.GAME_FESTIVALBEAST_0113);
                 enabled = true;
-                subtext = "单人携宠免费挑战，失败可无限重试，旧进度不清零。";
+                subtext = UiText.Get(UiTextIds.GAME_FESTIVALBEAST_0114);
                 return;
             }
 
             kind = FestivalBeastPrimaryButtonKind.Blocked;
-            text = detail.Phase == global::FestivalBeastPhase.Open ? "暂不可挑战" : FormatPhaseBadge(detail.Phase, false);
+            text = detail.Phase == global::FestivalBeastPhase.Open ? UiText.Get(UiTextIds.GAME_FESTIVALBEAST_0110) : FormatPhaseBadge(detail.Phase, false);
             enabled = false;
             subtext = !string.IsNullOrEmpty(detail.StartBlockReason)
                 ? detail.StartBlockReason
                 : detail.Phase switch
                 {
-                    global::FestivalBeastPhase.Unscheduled => "活动尚未排期开放，请留意官方公告。",
-                    global::FestivalBeastPhase.Upcoming => "活动尚未到达开启时间，请稍候。",
-                    global::FestivalBeastPhase.ClaimShowcase => "本期挑战已结束，当前为 7 天集中领奖展示期。",
-                    global::FestivalBeastPhase.History => "本期活动已结束；未满 3 胜进度不跨期累计。",
-                    _ => "当前暂不可参与。",
+                    global::FestivalBeastPhase.Unscheduled => UiText.Get(UiTextIds.GAME_FESTIVALBEAST_0115),
+                    global::FestivalBeastPhase.Upcoming => UiText.Get(UiTextIds.GAME_FESTIVALBEAST_0116),
+                    global::FestivalBeastPhase.ClaimShowcase => UiText.Get(UiTextIds.GAME_FESTIVALBEAST_0117),
+                    global::FestivalBeastPhase.History => UiText.Get(UiTextIds.GAME_FESTIVALBEAST_0118),
+                    _ => UiText.Get(UiTextIds.GAME_FESTIVALBEAST_0119),
                 };
         }
 
         private static string FormatPhaseBadge(global::FestivalBeastPhase phase, bool hasUnclaimed) => phase switch
         {
-            global::FestivalBeastPhase.Unscheduled => "未排期",
-            global::FestivalBeastPhase.Upcoming => "即将开启",
-            global::FestivalBeastPhase.Open => "进行中",
-            global::FestivalBeastPhase.ClaimShowcase => hasUnclaimed ? "集中领奖期 · 待领" : "集中领奖期",
-            global::FestivalBeastPhase.History => hasUnclaimed ? "历史待领奖" : "已结束",
-            _ => "未同步",
+            global::FestivalBeastPhase.Unscheduled => UiText.Get(UiTextIds.GAME_FESTIVALBEAST_0022),
+            global::FestivalBeastPhase.Upcoming => UiText.Get(UiTextIds.GAME_FESTIVALBEAST_0120),
+            global::FestivalBeastPhase.Open => UiText.Get(UiTextIds.GAME_FESTIVALBEAST_0121),
+            global::FestivalBeastPhase.ClaimShowcase => hasUnclaimed ? UiText.Get(UiTextIds.GAME_FESTIVALBEAST_0122) : UiText.Get(UiTextIds.GAME_FESTIVALBEAST_0123),
+            global::FestivalBeastPhase.History => hasUnclaimed ? UiText.Get(UiTextIds.GAME_FESTIVALBEAST_0124) : UiText.Get(UiTextIds.GAME_FESTIVALBEAST_0125),
+            _ => UiText.Get(UiTextIds.GAME_FESTIVALBEAST_0054),
         };
 
         private static string FormatCountdown(global::FestivalBeastPhase phase, ulong remainingMs)
@@ -633,54 +634,54 @@ namespace MmorpgClient.Game.FestivalBeast
             ulong mins = (totalSec % 3600UL) / 60UL;
             string prefix = phase switch
             {
-                global::FestivalBeastPhase.Upcoming => "距开启还剩：",
-                global::FestivalBeastPhase.Open => "距挑战截止：",
-                global::FestivalBeastPhase.ClaimShowcase => "集中领奖展示剩余：",
+                global::FestivalBeastPhase.Upcoming => UiText.Get(UiTextIds.GAME_FESTIVALBEAST_0126),
+                global::FestivalBeastPhase.Open => UiText.Get(UiTextIds.GAME_FESTIVALBEAST_0127),
+                global::FestivalBeastPhase.ClaimShowcase => UiText.Get(UiTextIds.GAME_FESTIVALBEAST_0128),
                 _ => string.Empty,
             };
             if (string.IsNullOrEmpty(prefix)) return string.Empty;
             return days > 0UL
-                ? $"{prefix}{days}天 {hours:D2}时 {mins:D2}分"
-                : $"{prefix}{hours:D2}时 {mins:D2}分";
+                ? UiText.Format(UiTextIds.GAME_FESTIVALBEAST_0129,prefix,days,hours,mins)
+                : UiText.Format(UiTextIds.GAME_FESTIVALBEAST_0130,prefix,hours,mins);
         }
 
         private static string FormatEarnableMaterialText(FestivalBeastMaterialSummarySnapshot summary)
         {
-            if (summary == null) return "今日还能赚取材料额度：等待同步";
+            if (summary == null) return UiText.Get(UiTextIds.GAME_FESTIVALBEAST_0131);
             string suffix = summary.EarnableRemainingUnits == 0u
-                ? "（已达上限，继续通关仍推进神兽进度）"
-                : $"（每有效胜局至多 +{summary.ExpectedWinUnits} 份）";
+                ? UiText.Get(UiTextIds.GAME_FESTIVALBEAST_0132)
+                : UiText.Format(UiTextIds.GAME_FESTIVALBEAST_0133,summary.ExpectedWinUnits);
             return summary.QuotaMode switch
             {
                 global::FestivalBeastMaterialQuotaMode.FestivalMaterialQuotaDailyLegacy =>
-                    $"今日还能赚取材料额度：{summary.EarnableRemainingUnits}/{summary.DailyLimit} 份{suffix}",
+                    UiText.Format(UiTextIds.GAME_FESTIVALBEAST_0134,summary.EarnableRemainingUnits,summary.DailyLimit,suffix),
                 global::FestivalBeastMaterialQuotaMode.FestivalMaterialQuotaStage2Weekly =>
-                    $"本周还能赚取材料额度：{summary.EarnableRemainingUnits}/{summary.WeeklyLimit} 份{suffix}",
+                    UiText.Format(UiTextIds.GAME_FESTIVALBEAST_0135,summary.EarnableRemainingUnits,summary.WeeklyLimit,suffix),
                 global::FestivalBeastMaterialQuotaMode.FestivalMaterialQuotaStage1Lifetime =>
-                    $"当前还能赚取材料额度：{summary.EarnableRemainingUnits} 份（首套 {summary.LifetimeEarned}/{summary.LifetimeLimit}）{suffix}",
+                    UiText.Format(UiTextIds.GAME_FESTIVALBEAST_0136,summary.EarnableRemainingUnits,summary.LifetimeEarned,summary.LifetimeLimit,suffix),
                 _ =>
-                    $"今日还能赚取材料额度：{summary.EarnableRemainingUnits} 份{suffix}",
+                    UiText.Format(UiTextIds.GAME_FESTIVALBEAST_0137,summary.EarnableRemainingUnits,suffix),
             };
         }
 
         private static string FormatAvailableMaterialText(FestivalBeastMaterialSummarySnapshot summary)
         {
-            if (summary == null) return "已赚取、尚未领取的材料余额：等待同步";
-            return $"已赚取、尚未领取的材料余额：{summary.AvailableUnits} 份（可跨日领取）";
+            if (summary == null) return UiText.Get(UiTextIds.GAME_FESTIVALBEAST_0138);
+            return UiText.Format(UiTextIds.GAME_FESTIVALBEAST_0139,summary.AvailableUnits);
         }
 
         private static string BuildActivePetLabel(string petName, bool hasPet, bool alive)
         {
-            if (!hasPet) return "当前出战宝宝：未出战";
-            string displayName = string.IsNullOrWhiteSpace(petName) ? "已出战宝宝" : petName.Trim();
-            return alive ? $"当前出战宝宝：{displayName}" : $"当前出战宝宝：{displayName}（已倒地）";
+            if (!hasPet) return UiText.Get(UiTextIds.GAME_FESTIVALBEAST_0140);
+            string displayName = string.IsNullOrWhiteSpace(petName) ? UiText.Get(UiTextIds.GAME_FESTIVALBEAST_0141) : petName.Trim();
+            return alive ? UiText.Format(UiTextIds.GAME_FESTIVALBEAST_0142,displayName) : UiText.Format(UiTextIds.GAME_FESTIVALBEAST_0143,displayName);
         }
 
         private static string ResolveTargetName(ulong actorId, Func<ulong, string> resolveActorName)
         {
             string resolved = resolveActorName != null ? resolveActorName(actorId) : null;
             if (!string.IsNullOrWhiteSpace(resolved)) return resolved.Trim();
-            return actorId == 0UL ? "目标" : $"单位#{actorId.ToString(CultureInfo.InvariantCulture)}";
+            return actorId == 0UL ? UiText.Get(UiTextIds.GAME_FESTIVALBEAST_0144) : UiText.Format(UiTextIds.GAME_FESTIVALBEAST_0145,actorId.ToString(CultureInfo.InvariantCulture));
         }
 
 #if UNITY_EDITOR || DEVELOPMENT_BUILD
@@ -733,14 +734,14 @@ namespace MmorpgClient.Game.FestivalBeast
                     resp.EffectiveStartAtMs = 0UL; resp.EffectiveEndAtMs = 0UL;
                     resp.CanStartChallenge = false;
                     resp.StartBlockCode = global::FestivalBeastActionBlockCode.FestivalBeastBlockNotOpen;
-                    resp.StartBlockReason = "活动尚未排期开放。";
+                    resp.StartBlockReason = UiText.Get(UiTextIds.GAME_FESTIVALBEAST_0146);
                     break;
                 case "upcoming":
                     resp.Phase = global::FestivalBeastPhase.Upcoming;
                     resp.ServerNowMs = baseStart - 3600_000UL;
                     resp.CanStartChallenge = false;
                     resp.StartBlockCode = global::FestivalBeastActionBlockCode.FestivalBeastBlockNotOpen;
-                    resp.StartBlockReason = "活动将于北京时间 2026-11-25 08:00:00 正式开放。";
+                    resp.StartBlockReason = UiText.Get(UiTextIds.GAME_FESTIVALBEAST_0147);
                     break;
                 case "claimable_showcase":
                     resp.Phase = global::FestivalBeastPhase.ClaimShowcase;
@@ -769,17 +770,17 @@ namespace MmorpgClient.Game.FestivalBeast
                 case "no_pet":
                     resp.CanStartChallenge = false;
                     resp.StartBlockCode = global::FestivalBeastActionBlockCode.FestivalBeastBlockPetRequired;
-                    resp.StartBlockReason = "请先出战一只存活的宝宝后再挑战。";
+                    resp.StartBlockReason = UiText.Get(UiTextIds.GAME_FESTIVALBEAST_0148);
                     break;
                 case "dead_pet":
                     resp.CanStartChallenge = false;
                     resp.StartBlockCode = global::FestivalBeastActionBlockCode.FestivalBeastBlockPetDead;
-                    resp.StartBlockReason = "当前出战宝宝已倒地，请先恢复状态或更换宝宝。";
+                    resp.StartBlockReason = UiText.Get(UiTextIds.GAME_FESTIVALBEAST_0149);
                     break;
                 case "in_battle":
                     resp.CanStartChallenge = false;
                     resp.StartBlockCode = global::FestivalBeastActionBlockCode.FestivalBeastBlockInBattle;
-                    resp.StartBlockReason = "当前已在其他战斗中，请先结束战局。";
+                    resp.StartBlockReason = UiText.Get(UiTextIds.GAME_FESTIVALBEAST_0150);
                     break;
                 case "launch_unknown":
                     resp.CanStartChallenge = false;

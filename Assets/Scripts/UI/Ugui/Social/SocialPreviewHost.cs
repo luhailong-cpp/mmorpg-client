@@ -3,6 +3,7 @@ using MmorpgClient.Game.Social;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
+using MmorpgClient.Localization;
 #if ENABLE_INPUT_SYSTEM
 using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.UI;
@@ -28,7 +29,7 @@ namespace MmorpgClient.UI.Ugui.Social
                 events.AddComponent<StandaloneInputModule>();
 #endif
             }
-            SocialUiArt.Button(design,"SocialPreviewOpen","离线预览 · 仙友会 [C]",921,450,718,107,()=>Window.Show(State.Page),true,size:37);
+            SocialUiArt.Button(design,"SocialPreviewOpen",UiText.Get(UiTextIds.UI_SOCIAL_0011),921,450,718,107,()=>Window.Show(State.Page),true,size:37);
             Window.Root.SetAsLastSibling();Window.Show();
         }
         private void Update()

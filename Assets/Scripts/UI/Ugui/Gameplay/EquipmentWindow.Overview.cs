@@ -7,6 +7,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 using static MmorpgClient.UI.Ugui.Gameplay.EquipmentUiArt;
+using MmorpgClient.Localization;
 
 namespace MmorpgClient.UI.Ugui.Gameplay
 {
@@ -46,7 +47,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             { _targetSlot = official.Count == 0 ? (uint?)null : official[0].Slot; _selectedItem = official.FirstOrDefault().Item?.ItemId ?? 0; }
             Panel(_body, "EquipmentSlotsPaper", 130, 305, 1810, 1110);
             if (official.Count == 0)
-                Label(_body, "EquipmentSlotsMissing", _client?.EquipmentLoading == true ? "正在读取装备栏…" : "装备栏尚未同步，请刷新", 300, 600, 1500, 170, 52, true);
+                Label(_body, "EquipmentSlotsMissing", _client?.EquipmentLoading == true ? UiText.Get(UiTextIds.UI_GAMEPLAY_0708) : UiText.Get(UiTextIds.UI_GAMEPLAY_0709), 300, 600, 1500, 170, 52, true);
             var duplicateKinds = new Dictionary<uint, int>();
             foreach (var view in official)
             {
@@ -63,7 +64,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                 if (slot.Item != null) Icon(button.transform, slot.Item, 15, 15, 170);
                 else Label(button.transform, "EmptyEquipmentSlot", "+", 45, 35, 120, 120, 90, color: Muted);
                 Label(button.transform, "EquipmentSlotName", slot.Name, 205, 20, 380, 65, 46);
-                Label(button.transform, "EquipmentSlotItem", slot.Item == null ? "尚未装备" : Name(slot.Item), 205, 95, 380, 105, 36, true, Muted);
+                Label(button.transform, "EquipmentSlotItem", slot.Item == null ? UiText.Get(UiTextIds.UI_GAMEPLAY_0595) : Name(slot.Item), 205, 95, 380, 105, 36, true, Muted);
                 if (slot.Item?.EnhanceMaxLevel > 0) Label(button.transform, "EquipmentEnhanceBadge", "+" + slot.Item.EnhanceLevel, 125, 10, 90, 50, 35, color: Jade);
                 if (slot.Item != null) DrawLoadoutInUseBadge(button.transform, slot.Item.ItemId, 464f, 16f);
             }
@@ -80,13 +81,13 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                 }
             }
             var derived = _panel?.Derived; var effects = _panel?.EquipmentEffects;
-            var summary = derived == null ? "人物属性尚未同步" :
-                $"气血 {derived.MaxHealth}\n物攻 {derived.PhysicalAttack}\n法攻 {derived.MagicAttack}\n治疗加成 {(effects?.OutgoingHealBps ?? 0) / 100m:0.##}%\n护盾加成 {(effects?.ShieldCapacityBps ?? 0) / 100m:0.##}%";
+            var summary = derived == null ? UiText.Get(UiTextIds.UI_GAMEPLAY_0710) :
+                UiText.Format(UiTextIds.UI_GAMEPLAY_0711,derived.MaxHealth,derived.PhysicalAttack,derived.MagicAttack,(effects?.OutgoingHealBps ?? 0) / 100m,(effects?.ShieldCapacityBps ?? 0) / 100m);
             Label(_body, "EquipmentCharacterSummary", summary, 840, 1070, 390, 280, 34, true, Jade);
             RenderOverviewLoadoutQuickBar();
             var current = FindItem(_selectedItem);
             Panel(_body, "EquipmentDetailPaper", 1980, 305, 1100, 1040);
-            Label(_body, "EquipmentDetailHeading", "装备详情", 2110, 370, 800, 75, 56, color: Jade);
+            Label(_body, "EquipmentDetailHeading", UiText.Get(UiTextIds.UI_GAMEPLAY_0306), 2110, 370, 800, 75, 56, color: Jade);
             if (current != null)
             {
                 Icon(_body, current, 2100, 475, 230);
@@ -99,12 +100,12 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                     {
                         SeasonEconomyUiArt.CreateSlicedOrSimple(_body, "EquipmentDetailMasterSealBg",
                             2370, 636, 560, 64, sealSprite, new Color(0.95f, 0.91f, 0.80f, 0.95f));
-                        Label(_body, "EquipmentDetailMasterSealText", $"宗师·{current.CrafterName} 亲手铸造",
+                        Label(_body, "EquipmentDetailMasterSealText", UiText.Format(UiTextIds.UI_GAMEPLAY_0545,current.CrafterName),
                             2428, 640, 450, 56, 32, false, Jade);
                     }
                     else
                     {
-                        Label(_body, "EquipmentDetailMasterSealText", $"宗师·{current.CrafterName} 亲手铸造",
+                        Label(_body, "EquipmentDetailMasterSealText", UiText.Format(UiTextIds.UI_GAMEPLAY_0545,current.CrafterName),
                             2370, 638, 560, 60, 34, false, Jade);
                     }
                 }
@@ -113,20 +114,20 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                 bool canPolish = current.Artifact == null && current.FixedAffixSlots.Any(s => s.Selected != null);
                 if (worn && canPolish)
                 {
-                    Button(_body, "EquipmentDetailOpen", "查看详情", 1980, 1345, 355, () => { _detailProduct = null; _detailItemId = current.ItemId; _modal = Modal.Detail; Render(); });
-                    Button(_body, "EquipmentQuickPolish", "打磨换词", 2350, 1345, 355, () => OpenPolishForItem(current.ItemId, 0), true, !WriteBlocked);
-                    Button(_body, "EquipmentUnequip", "卸下", 2720, 1345, 355, () => _client.UnequipItem(current.ItemId), enabled: !WriteBlocked);
+                    Button(_body, "EquipmentDetailOpen", UiText.Get(UiTextIds.UI_GAMEPLAY_0712), 1980, 1345, 355, () => { _detailProduct = null; _detailItemId = current.ItemId; _modal = Modal.Detail; Render(); });
+                    Button(_body, "EquipmentQuickPolish", UiText.Get(UiTextIds.UI_GAMEPLAY_0713), 2350, 1345, 355, () => OpenPolishForItem(current.ItemId, 0), true, !WriteBlocked);
+                    Button(_body, "EquipmentUnequip", UiText.Get(UiTextIds.UI_GAMEPLAY_0714), 2720, 1345, 355, () => _client.UnequipItem(current.ItemId), enabled: !WriteBlocked);
                 }
                 else
                 {
-                    Button(_body, "EquipmentDetailOpen", "查看详情", 2000, 1345, 500, () => { _detailProduct = null; _detailItemId = current.ItemId; _modal = Modal.Detail; Render(); });
-                    if (worn) Button(_body, "EquipmentUnequip", "卸下", 2520, 1345, 500, () => _client.UnequipItem(current.ItemId), enabled: !WriteBlocked);
-                    else if (canPolish) Button(_body, "EquipmentQuickPolish", "打磨换词", 2520, 1345, 500, () => OpenPolishForItem(current.ItemId, 0), true, !WriteBlocked);
+                    Button(_body, "EquipmentDetailOpen", UiText.Get(UiTextIds.UI_GAMEPLAY_0712), 2000, 1345, 500, () => { _detailProduct = null; _detailItemId = current.ItemId; _modal = Modal.Detail; Render(); });
+                    if (worn) Button(_body, "EquipmentUnequip", UiText.Get(UiTextIds.UI_GAMEPLAY_0714), 2520, 1345, 500, () => _client.UnequipItem(current.ItemId), enabled: !WriteBlocked);
+                    else if (canPolish) Button(_body, "EquipmentQuickPolish", UiText.Get(UiTextIds.UI_GAMEPLAY_0713), 2520, 1345, 500, () => OpenPolishForItem(current.ItemId, 0), true, !WriteBlocked);
                 }
             }
-            else Label(_body, "EquipmentEmptyDetail", "选择左侧位置，再从背包中挑选装备。", 2110, 560, 840, 360, 48, true, Muted);
+            else Label(_body, "EquipmentEmptyDetail", UiText.Get(UiTextIds.UI_GAMEPLAY_0715), 2110, 560, 840, 360, 48, true, Muted);
             Panel(_body, "EquipmentCandidatePaper", 3110, 305, 720, 1040);
-            Label(_body, "EquipmentCandidateHeading", "背包候选", 3210, 370, 510, 75, 52, color: Jade);
+            Label(_body, "EquipmentCandidateHeading", UiText.Get(UiTextIds.UI_GAMEPLAY_0716), 3210, 370, 510, 75, 52, color: Jade);
             var candidates = _targetSlot.HasValue ? EquipBagModel.EquipCandidates(_client?.CharacterBag, _client?.Equipment, _targetSlot.Value) : new List<BagItemInfo>();
             var list = Scroll(_body, "EquipmentCandidates", 3190, 480, 550, 730, Math.Max(730, candidates.Count * 180));
             for (int i = 0; i < candidates.Count; i++)
@@ -134,21 +135,21 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                 var item = candidates[i];
                 var button = ChoiceRow(list, "EquipmentCandidate_" + item.ItemId, "", 5, i * 180, 510, 160, () => BeginCompare(item.ItemId));
                 Icon(button.transform, item, 8, 15, 120);
-                Label(button.transform, "CandidateName", Name(item) + "\n未佩戴 · " + item.EquipLevel + "级", 150, 15, 335, 130, 36, true);
+                Label(button.transform, "CandidateName", Name(item) + UiText.Get(UiTextIds.UI_GAMEPLAY_0717) + item.EquipLevel + UiText.Get(UiTextIds.GAME_PLAYERFEATURES_0008), 150, 15, 335, 130, 36, true);
                 DrawLoadoutInUseBadge(button.transform, item.ItemId, 360f, 114f, 138f, 36f);
             }
-            if (candidates.Count == 0) Label(_body, "EquipmentCandidatesEmpty", _client?.BagLoading == true ? "读取中…" : "暂无可替换装备", 3210, 600, 490, 180, 43, true, Muted);
-            Button(_body, "EquipmentLoadoutEntry", "流派方案", 3110, 1345, 355, OpenEquipLoadouts, primary: true);
-            Button(_body, "EquipmentMaterialEntry", "材料自选", 3480, 1345, 355, OpenMaterials);
+            if (candidates.Count == 0) Label(_body, "EquipmentCandidatesEmpty", _client?.BagLoading == true ? UiText.Get(UiTextIds.UI_GAMEPLAY_0718) : UiText.Get(UiTextIds.UI_GAMEPLAY_0719), 3210, 600, 490, 180, 43, true, Muted);
+            Button(_body, "EquipmentLoadoutEntry", UiText.Get(UiTextIds.UI_GAMEPLAY_0720), 3110, 1345, 355, OpenEquipLoadouts, primary: true);
+            Button(_body, "EquipmentMaterialEntry", UiText.Get(UiTextIds.UI_GAMEPLAY_0686), 3480, 1345, 355, OpenMaterials);
             // Occupied historic fixture slots must remain accessible through the original bag view.
             if (slots.Any(s => !official.Any(o => o.Slot == s.Slot) && s.Item != null))
-                Label(_body, "EquipmentLegacySlots", "其他旧装备可在背包「已穿戴」中查看和卸下", 200, 1456, 1670, 36, 26, color: Muted);
+                Label(_body, "EquipmentLegacySlots", UiText.Get(UiTextIds.UI_GAMEPLAY_0721), 200, 1456, 1670, 36, 26, color: Muted);
         }
 
         /// <summary>装备主界面 1..7 方案快捷切换栏（方案 A 三合一共享席位）：已解锁一键切换，当前/已存锁定进管理预览，空锁进统一租用。</summary>
         private void RenderOverviewLoadoutQuickBar()
         {
-            Label(_body, "OverviewLoadoutQuickTitle", "流派方案", 150f, 1384f, 172f, 72f, 34f, false, Jade);
+            Label(_body, "OverviewLoadoutQuickTitle", UiText.Get(UiTextIds.UI_GAMEPLAY_0720), 150f, 1384f, 172f, 72f, 34f, false, Jade);
             var snap = _client?.EquipLoadouts;
             uint maxSlots = EquipLoadoutModel.EffectiveMaxSchemes(snap);
             uint freeSchemes = EquipLoadoutModel.EffectiveFreeSchemes(snap);
@@ -220,10 +221,10 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             SeasonV1UiArt.CreateFixedIcon(slotBtn.transform, "SeasonSealSlotIcon", 24, 26, 76, 76,
                 iconSprite, Jade);
 
-            string title = available ? (equipped?.Name ?? "赛季印") : "单槽赛季印";
+            string title = available ? (equipped?.Name ?? UiText.Get(UiTextIds.GAME_CORELOOP_0251)) : UiText.Get(UiTextIds.GAME_SEASON_0067);
             string sub = available
-                ? $"赛季印 · 进度 {seasonState.ProgressPoints}/{seasonState.MaxPoints}"
-                : seasonState == null ? "同步赛季印中…" : "当前暂无赛季";
+                ? UiText.Format(UiTextIds.UI_GAMEPLAY_0722,seasonState.ProgressPoints,seasonState.MaxPoints)
+                : seasonState == null ? UiText.Get(UiTextIds.UI_GAMEPLAY_0723) : UiText.Get(UiTextIds.UI_GAMEPLAY_0724);
             Label(slotBtn.transform, "SeasonSealSlotTitle", title, 124, 16, 264, 48, 36, color: Jade);
             Label(slotBtn.transform, "SeasonSealSlotSub", sub, 124, 68, 264, 46, 26, true, Muted);
         }
@@ -266,25 +267,25 @@ namespace MmorpgClient.UI.Ugui.Gameplay
         {
             var slot = EquipBagModel.Slots(_client?.Equipment).FirstOrDefault(s => s.Slot == _comparisonTargetSlot);
             var candidate = _comparisonTargetSlot.HasValue ? EquipBagModel.EquipCandidates(_client?.CharacterBag, _client?.Equipment, _comparisonTargetSlot.Value).FirstOrDefault(i => i.ItemId == _candidate) : null;
-            Label(_modalLayer, "EquipmentComparisonTitle", "替换装备 · 目标位置：" + slot.Name, 720, 210, 2400, 100, 64, color: Jade);
-            Label(_modalLayer, "CurrentEquipmentHeading", "当前装备  " + Name(slot.Item), 720, 350, 1130, 90, 48);
-            Label(_modalLayer, "CandidateEquipmentHeading", "待穿戴  " + Name(candidate), 2060, 350, 1140, 90, 48);
+            Label(_modalLayer, "EquipmentComparisonTitle", UiText.Get(UiTextIds.UI_GAMEPLAY_0725) + slot.Name, 720, 210, 2400, 100, 64, color: Jade);
+            Label(_modalLayer, "CurrentEquipmentHeading", UiText.Get(UiTextIds.UI_GAMEPLAY_0726) + Name(slot.Item), 720, 350, 1130, 90, 48);
+            Label(_modalLayer, "CandidateEquipmentHeading", UiText.Get(UiTextIds.UI_GAMEPLAY_0727) + Name(candidate), 2060, 350, 1140, 90, 48);
             TextLines(_modalLayer, "CurrentEquipmentLines", EquipmentScreenModel.DetailLines(slot.Item), 720, 460, 1100, 480);
             TextLines(_modalLayer, "CandidateEquipmentLines", EquipmentScreenModel.DetailLines(candidate), 2060, 460, 1100, 480);
             TextLines(_modalLayer, "EquipmentComparisonDelta", EquipmentScreenModel.CompareLines(slot.Item, candidate), 740, 995, 2350, 190, 40);
             bool unchanged = _comparisonTargetSlot.HasValue && EquipBagModel.FindEquipSlot(_client?.Equipment, _comparisonTargetSlot.Value) != null &&
                 (slot.Item?.ItemId ?? 0) == _comparisonOriginal;
-            string reason = candidate == null ? "候选装备已变化，请重新选择" : !unchanged ? "当前装备已变化，请重新比较" : WriteBlocked ? WriteReason : "只替换此位置，同名物品按独立实例穿戴";
+            string reason = candidate == null ? UiText.Get(UiTextIds.UI_GAMEPLAY_0728) : !unchanged ? UiText.Get(UiTextIds.UI_GAMEPLAY_0729) : WriteBlocked ? WriteReason : UiText.Get(UiTextIds.UI_GAMEPLAY_0730);
             Label(_modalLayer, "EquipmentComparisonReason", reason, 740, 1195, 2390, 70, 38, color: Muted);
-            Button(_modalLayer, "EquipmentCompareCancel", "取消", 870, 1290, 700, CloseModal);
-            Button(_modalLayer, "EquipmentCompareCommit", "穿戴到" + slot.Name, 2270, 1290, 880, () =>
+            Button(_modalLayer, "EquipmentCompareCancel", UiText.Get(UiTextIds.COMMON_CANCEL), 870, 1290, 700, CloseModal);
+            Button(_modalLayer, "EquipmentCompareCommit", UiText.Get(UiTextIds.UI_GAMEPLAY_0731) + slot.Name, 2270, 1290, 880, () =>
             {
                 if (!_comparisonTargetSlot.HasValue || WriteBlocked) return;
                 uint target = _comparisonTargetSlot.Value;
                 var now = EquipBagModel.Slots(_client?.Equipment).FirstOrDefault(s => s.Slot == target);
                 bool exists = EquipBagModel.EquipCandidates(_client?.CharacterBag, _client?.Equipment, target).Any(i => i.ItemId == _candidate);
                 if (!exists || (now.Item?.ItemId ?? 0) != _comparisonOriginal)
-                { _notice = "装备已变化，请重新选择并比较"; Render(); return; }
+                { _notice = UiText.Get(UiTextIds.UI_GAMEPLAY_0732); Render(); return; }
                 _client.EquipItem(_candidate, target); _selectedItem = _candidate; _modal = Modal.None; Render();
             }, true, candidate != null && unchanged && !WriteBlocked);
         }
@@ -295,22 +296,22 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             Label(_modalLayer, "FullEquipmentTitle", Name(item), 800, 210, 2200, 100, 66, color: Jade);
             if (item != null) Icon(_modalLayer, item, 760, 430, 512);
             TextLines(_modalLayer, "FullEquipmentDetails", EquipmentScreenModel.DetailLines(item), 1410, 380, 1720, 800, 45);
-            Button(_modalLayer, "EquipmentDetailBack", "返回", 760, 1290, 660, CloseModal);
+            Button(_modalLayer, "EquipmentDetailBack", UiText.Get(UiTextIds.UI_GAMEPLAY_0140), 760, 1290, 660, CloseModal);
             if (_detailProduct == null && item != null)
             {
                 var empty = item.FixedAffixSlots.FirstOrDefault(s => s.Selected == null);
-                if (empty != null) Button(_modalLayer, "EquipmentInstallAffix", "安装" + EquipmentScreenModel.PoolName(empty.Pool), 1490, 1290, 820,
+                if (empty != null) Button(_modalLayer, "EquipmentInstallAffix", UiText.Get(UiTextIds.UI_GAMEPLAY_0557) + EquipmentScreenModel.PoolName(empty.Pool), 1490, 1290, 820,
                     () => OpenAffix(item.ItemId, empty.Slot), true, !WriteBlocked);
                 else if (item.FixedAffixSlots.Any(s => s.Selected != null))
-                    Button(_modalLayer, "EquipmentOpenPolish", "打磨 / 换词条", 1490, 1290, 820,
+                    Button(_modalLayer, "EquipmentOpenPolish", UiText.Get(UiTextIds.UI_GAMEPLAY_0733), 1490, 1290, 820,
                         () => OpenPolishForItem(item.ItemId, 0), true, !WriteBlocked);
-                if (item.EquipProfile == 0) Button(_modalLayer, "EquipmentLegacyForge", "强化 / 宝石", 2390, 1290, 800, () =>
+                if (item.EquipProfile == 0) Button(_modalLayer, "EquipmentLegacyForge", UiText.Get(UiTextIds.UI_GAMEPLAY_0734), 2390, 1290, 800, () =>
                 { _modal = Modal.None; _forge.Open(item.ItemId); _legacyForge.Show(() => { _input.enabled = true; Render(); }); _input.enabled = false; }, enabled: !WriteBlocked);
-                else if (EquipmentScreenModel.CanUpgradeTier(item)) Button(_modalLayer, "EquipmentOpenUpgradeTier", "无损升档", 2390, 1290, 800,
+                else if (EquipmentScreenModel.CanUpgradeTier(item)) Button(_modalLayer, "EquipmentOpenUpgradeTier", UiText.Get(UiTextIds.UI_GAMEPLAY_0421), 2390, 1290, 800,
                     () => OpenUpgradeTier(item.ItemId), true, !WriteBlocked);
             }
             else if (item?.Artifact != null)
-                Button(_modalLayer, "ArtifactDetailExchange", "兑换", 2390, 1290, 800, () =>
+                Button(_modalLayer, "ArtifactDetailExchange", UiText.Get(UiTextIds.UI_GAMEPLAY_0588), 2390, 1290, 800, () =>
                 { _modal = Modal.None; _page = EquipmentPage.Artifacts; _artifactConfig = item.ConfigId; _craft.SelectRecipe(item.ConfigId); Render(); }, true, !WriteBlocked);
         }
 

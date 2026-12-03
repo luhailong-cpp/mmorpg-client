@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.Threading;
 using Google.Protobuf;
 using MmorpgClient.Game.Battle;
+using MmorpgClient.Localization;
 
 namespace MmorpgClient.Net
 {
@@ -41,11 +42,11 @@ namespace MmorpgClient.Net
                 plan =>
                 {
                     if (generation != _generation) return;
-                    if (plan.ErrorMessage != null && plan.ErrorMessage.Id != 0) { Fail("地域探测暂不可用，请重试。"); return; }
+                    if (plan.ErrorMessage != null && plan.ErrorMessage.Id != 0) { Fail(UiText.Get(UiTextIds.NET_REGIONPROBECLIENT_0001)); return; }
                     if (!plan.Required) { Succeed(string.Empty); return; }
-                    if (plan.PlanId.Length == 0 || plan.Targets.Count == 0 || plan.Targets.Count > 16) { Fail("地域探测计划无效。"); return; }
+                    if (plan.PlanId.Length == 0 || plan.Targets.Count == 0 || plan.Targets.Count > 16) { Fail(UiText.Get(UiTextIds.NET_REGIONPROBECLIENT_0002)); return; }
                     _plan = plan; _receipts.Clear(); _target = 0; NextTarget();
-                }, error => { if (generation == _generation) Fail("获取地域探测计划失败。"); });
+                }, error => { if (generation == _generation) Fail(UiText.Get(UiTextIds.NET_REGIONPROBECLIENT_0003)); });
         }
 
         public void Tick(double now)
@@ -54,7 +55,7 @@ namespace MmorpgClient.Net
             while (_completed.TryDequeue(out var work)) work();
             _connection?.Poll();
             if (!Busy || _now < _deadline) return;
-            if (_connection != null) NextTarget(); else Fail("地域探测超时，请重试。");
+            if (_connection != null) NextTarget(); else Fail(UiText.Get(UiTextIds.NET_REGIONPROBECLIENT_0004));
         }
 
         private void NextTarget()
@@ -62,7 +63,7 @@ namespace MmorpgClient.Net
             CloseConnection();
             if (_target >= _plan.Targets.Count)
             {
-                if (_receipts.Count == 0) { Fail("无法连接任何战斗机房，请检查网络后重试。"); return; }
+                if (_receipts.Count == 0) { Fail(UiText.Get(UiTextIds.NET_REGIONPROBECLIENT_0005)); return; }
                 int generation = _generation;
                 var request = new Match.CommitNetworkProbeRequest { PlanId = _plan.PlanId };
                 request.Receipts.Add(_receipts); _deadline = _now + 15;
@@ -70,9 +71,9 @@ namespace MmorpgClient.Net
                     response =>
                     {
                         if (generation != _generation) return;
-                        if (response.ErrorMessage != null && response.ErrorMessage.Id != 0) { Fail("地域探测结果已经失效，请重试。"); return; }
+                        if (response.ErrorMessage != null && response.ErrorMessage.Id != 0) { Fail(UiText.Get(UiTextIds.NET_REGIONPROBECLIENT_0006)); return; }
                         _cachedPlan = _plan.PlanId; _validUntil = _now + 30; Succeed(_cachedPlan);
-                    }, error => { if (generation == _generation) Fail("提交地域探测失败，请重试。"); });
+                    }, error => { if (generation == _generation) Fail(UiText.Get(UiTextIds.NET_REGIONPROBECLIENT_0007)); });
                 return;
             }
             var target = _plan.Targets[_target++];

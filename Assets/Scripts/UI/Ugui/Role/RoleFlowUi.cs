@@ -9,6 +9,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
+using MmorpgClient.Localization;
 
 namespace MmorpgClient.UI.Ugui.Role
 {
@@ -24,10 +25,10 @@ namespace MmorpgClient.UI.Ugui.Role
         // These ids are accepted by the server's Class table.
         private static readonly (uint id, string name, string desc)[] Classes =
         {
-            (1u, "破军", "近战物攻"),
-            (2u, "玄霄", "法术输出"),
-            (3u, "丹心", "治疗辅助"),
-            (4u, "逐风", "高速先手"),
+            (1u, UiText.Get(UiTextIds.GAME_BATTLE_0131), UiText.Get(UiTextIds.UI_ROLE_0001)),
+            (2u, UiText.Get(UiTextIds.GAME_BATTLE_0132), UiText.Get(UiTextIds.UI_ROLE_0002)),
+            (3u, UiText.Get(UiTextIds.GAME_BATTLE_0133), UiText.Get(UiTextIds.UI_ROLE_0003)),
+            (4u, UiText.Get(UiTextIds.GAME_BATTLE_0134), UiText.Get(UiTextIds.UI_ROLE_0004)),
         };
         private static readonly string[] ClassBadges =
         {
@@ -118,7 +119,7 @@ namespace MmorpgClient.UI.Ugui.Role
 
         // 角色名(服务端 docs/design/guild-phase2/03-names.md §3.22)。输入框与"随机"挂在 _createRoot 下,
         // 选角模式下同一位置是只读的"角色名"行(挂在 _selectRoot 下),两者随模式自动显隐。
-        private const string DefaultCreateHint = "创建后将直接进入所选区服";
+        private static string DefaultCreateHint => UiText.Get(UiTextIds.UI_ROLE_0005);
         private TMP_InputField _nameInput;
         private TMP_Text _roleNameValue;
         private bool _nameWasFocused;
@@ -244,7 +245,7 @@ namespace MmorpgClient.UI.Ugui.Role
             var font = _nameInput != null && _nameInput.textComponent != null ? _nameInput.textComponent.font : null;
             if (font != null && !font.HasCharacters(roleName, out uint[] _, true, true))
             {
-                SetPreviewHint("角色名包含无法显示的字", true);
+                SetPreviewHint(UiText.Get(UiTextIds.UI_ROLE_0006), true);
                 return;
             }
             // Imports can change while this screen is open; never submit a vanished candidate.
@@ -253,7 +254,7 @@ namespace MmorpgClient.UI.Ugui.Role
             if (!QdaoCharacterCatalog.IsCreatableAppearance(resolvedId) ||
                 _appearanceResolver(QdaoCharacterCatalog.Find(resolvedId)) == null)
             {
-                SetPreviewHint("所选人物图片正在准备，请稍候", true);
+                SetPreviewHint(UiText.Get(UiTextIds.UI_ROLE_0007), true);
                 return;
             }
             _result.CreateNew = true;
@@ -316,7 +317,7 @@ namespace MmorpgClient.UI.Ugui.Role
         {
             ClearCreationPortraitWindow();
             _creating = false;
-            _title.text = "选择角色";
+            _title.text = UiText.Get(UiTextIds.UI_ROLE_0008);
             _title.gameObject.SetActive(false);_exactSelectionTitle.gameObject.SetActive(true);_exactSelectionSeal.gameObject.SetActive(true);
             ApplySelectionDetails();
             _listHint.text = string.Empty;
@@ -325,7 +326,7 @@ namespace MmorpgClient.UI.Ugui.Role
             RebuildRows();
             bool canCreate = _players.Count < MaxRows;
             _gotoCreateButton.SetVisible(canCreate);
-            if (!canCreate) _listHint.text = "角色位已满，可选择已有角色";
+            if (!canCreate) _listHint.text = UiText.Get(UiTextIds.UI_ROLE_0009);
             SetPreviewHint(string.Empty, false);
             // 离开建角页即清掉上次的退回原因,免得玩家改选已有角色后再进建角页还看到旧提示
             if (_result != null) _result.RejectHint = null;
@@ -336,13 +337,13 @@ namespace MmorpgClient.UI.Ugui.Role
             if (_players != null && _players.Count >= MaxRows) return;
             using var profile = CreationPortraitProfiling.Open.Auto();
             _creating = true;
-            _title.text = "创建角色";
+            _title.text = UiText.Get(UiTextIds.UI_ROLE_0010);
             _title.gameObject.SetActive(true);_exactSelectionTitle.gameObject.SetActive(false);_exactSelectionSeal.gameObject.SetActive(false);
             ApplyCreationDetails();
-            _listHint.text = "选择职业、性别与人物外观";
+            _listHint.text = UiText.Get(UiTextIds.UI_ROLE_0011);
             _selectRoot.gameObject.SetActive(false);
             _createRoot.gameObject.SetActive(true);
-            _createBackButton.SetText(_players != null && _players.Count > 0 ? "返回选角" : "返回选服");
+            _createBackButton.SetText(_players != null && _players.Count > 0 ? UiText.Get(UiTextIds.UI_ROLE_0012) : UiText.Get(UiTextIds.UI_ROLE_0013));
             string rejectHint = _result?.RejectHint;
             if (!string.IsNullOrEmpty(rejectHint)) SetPreviewHint(rejectHint, true);
             else RefreshNameHint();
@@ -449,9 +450,9 @@ namespace MmorpgClient.UI.Ugui.Role
             SetChoiceState(_femaleButton, _pickedGender == 2);
             var selected = QdaoCharacterCatalog.Find(PickedAppearanceId);
             _appearanceLabel.text = string.IsNullOrEmpty(PickedAppearanceId) ?
-                (_appearanceChoices.Count == 0 ? $"人物：图片准备中（0/{QdaoCharacterCatalog.CreationOriginalAll.Count}）" : "人物：职业默认") :
-                "人物：" + (selected?.Name ?? PickedAppearanceId) +
-                (_appearanceChoice > 0 ? $"（{_appearanceChoice}/{_appearanceChoices.Count}）" : "（图片准备中）");
+                (_appearanceChoices.Count == 0 ? UiText.Format(UiTextIds.UI_ROLE_0014,QdaoCharacterCatalog.CreationOriginalAll.Count) : UiText.Get(UiTextIds.UI_ROLE_0015)) :
+                UiText.Get(UiTextIds.UI_ROLE_0016) + (selected?.Name ?? PickedAppearanceId) +
+                (_appearanceChoice > 0 ? $"（{_appearanceChoice}/{_appearanceChoices.Count}）" : UiText.Get(UiTextIds.UI_ROLE_0017));
             string resolvedId = QdaoCharacterCatalog.ResolveRole(_pickedClassId, _pickedGender, PickedAppearanceId);
             bool creatable = QdaoCharacterCatalog.IsCreatableAppearance(resolvedId) &&
                 (string.IsNullOrEmpty(PickedAppearanceId) || QdaoCharacterCatalog.IsCreatableAppearance(PickedAppearanceId));
@@ -461,10 +462,10 @@ namespace MmorpgClient.UI.Ugui.Role
             _creationResourcesReady = appearance != null && _hero.enabled && _hero.sprite != null;
             // 候选为空时名单本身还在准备，也要重试；不可新建的人物等多久都不会变。
             _creationAwaitingResources = !_creationResourcesReady && (creatable || _appearanceChoices.Count == 0);
-            _creationResourceHint = !creatable ? "所选人物暂不可新建，请选择其他人物" : _appearanceChoices.Count == 0 ?
-                "人物图片正在准备，请稍候" :
-                "所选人物图片正在准备，请稍候或选择其他人物";
-            _appearanceDetails.text = _creationResourcesReady ? "选择喜欢的人物外观" :
+            _creationResourceHint = !creatable ? UiText.Get(UiTextIds.GAME_GAMECLIENT_0025) : _appearanceChoices.Count == 0 ?
+                UiText.Get(UiTextIds.UI_ROLE_0018) :
+                UiText.Get(UiTextIds.UI_ROLE_0019);
+            _appearanceDetails.text = _creationResourcesReady ? UiText.Get(UiTextIds.UI_ROLE_0020) :
                 _creationResourceHint;
             _previousAppearanceButton?.SetInteractable(_appearanceChoices.Count > 0);
             _nextAppearanceButton?.SetInteractable(_appearanceChoices.Count > 0);
@@ -635,14 +636,14 @@ namespace MmorpgClient.UI.Ugui.Role
             _previewTitle.text = CharacterName(classId, gender, appearanceId);
             // 只在选角模式可见(挂在 _selectRoot 下);服务端没带名字的旧角色显示"未命名"
             if (_roleNameValue != null)
-                _roleNameValue.text = string.IsNullOrWhiteSpace(roleName) ? "未命名" : roleName;
+                _roleNameValue.text = string.IsNullOrWhiteSpace(roleName) ? UiText.Get(UiTextIds.UI_ROLE_0021) : roleName;
             _classBadge.sprite = RoleFidelityArt.Load(ClassBadges[index]);
             _classValue.text = ClassName(classId);
             _genderValue.text = GenderName(gender);
             var zone = AppBootstrap.Instance?.Session?.Zones.Find(z => z.zone_id == _zoneId);
-            _zoneValue.text = zone != null && !string.IsNullOrEmpty(zone.name) ? zone.name : $"第 {_zoneId} 区";
-            _identityLabel.text = _creating ? "角色状态" : "角色编号";
-            _identityValue.text = _creating ? "即将踏入仙境" : ShortId(playerId);
+            _zoneValue.text = zone != null && !string.IsNullOrEmpty(zone.name) ? zone.name : UiText.Format(UiTextIds.UI_ROLE_0022,_zoneId);
+            _identityLabel.text = _creating ? UiText.Get(UiTextIds.UI_ROLE_0023) : UiText.Get(UiTextIds.UI_ROLE_0024);
+            _identityValue.text = _creating ? UiText.Get(UiTextIds.UI_ROLE_0025) : ShortId(playerId);
             _directionValue.text = Classes[index].desc;
         }
 
@@ -667,7 +668,7 @@ namespace MmorpgClient.UI.Ugui.Role
             QdaoUguiFactory.CreateImage("RoleOriginalShell",_designRoot,0,0,2560,1080,RoleFidelityArt.Load("role_shell"));
             _hero=QdaoUguiFactory.CreateImage("CharacterArtwork",_designRoot,805,20,876,960,null);
             _hero.preserveAspect=true;
-            _title=Label("Title",_designRoot,180,87,510,84,"选择角色",59,Ivory,TextAlignmentOptions.Center);
+            _title=Label("Title",_designRoot,180,87,510,84,UiText.Get(UiTextIds.UI_ROLE_0008),59,Ivory,TextAlignmentOptions.Center);
             _exactSelectionTitle=RoleFidelityArt.Panel("ExactSelectionTitle",_designRoot,85,0,688,205,"exact_role_title");
             _exactSelectionSeal=RoleFidelityArt.Panel("ExactSelectionSeal",_designRoot,1910,78,518,130,"exact_role_seal");
             _listHint=Label("ListHint",_designRoot,150,200,540,38,"",26,Wood,TextAlignmentOptions.Center);
@@ -684,10 +685,10 @@ namespace MmorpgClient.UI.Ugui.Role
             _classBadge.preserveAspect=true;_classBadge.enabled=false;
             _previewTitle=Label("PreviewTitle",_designRoot,1980,250,390,88,"",58,Ink,TextAlignmentOptions.Center);
             _classValue=Label("ClassValue",_designRoot,2070,343,170,48,"",31,Ivory,TextAlignmentOptions.Center);
-            _genderValue=DetailRow("Gender","性别",430);
-            _zoneValue=DetailRow("Zone","所属区服",502);
-            _identityValue=DetailRow("Identity","角色编号",574,out _identityLabel);
-            _directionValue=DetailRow("Direction","修行方向",646);
+            _genderValue=DetailRow("Gender",UiText.Get(UiTextIds.UI_ROLE_0026),430);
+            _zoneValue=DetailRow("Zone",UiText.Get(UiTextIds.UI_ROLE_0027),502);
+            _identityValue=DetailRow("Identity",UiText.Get(UiTextIds.UI_ROLE_0024),574,out _identityLabel);
+            _directionValue=DetailRow("Direction",UiText.Get(UiTextIds.UI_ATTRIBUTE_0056),646);
             _previewHint=Label("PreviewHint",_designRoot,1950,784,450,34,"",22,Wood,TextAlignmentOptions.Center);
             _previewHint.enableAutoSizing=true;_previewHint.fontSizeMax=22;_previewHint.fontSizeMin=16;
             _previewHint.overflowMode=TextOverflowModes.Ellipsis;
@@ -721,23 +722,23 @@ namespace MmorpgClient.UI.Ugui.Role
             _roleScroll=viewport.gameObject.AddComponent<ScrollRect>();_roleScroll.viewport=viewport;_roleScroll.content=_rowContainer;
             _roleScroll.horizontal=false;_roleScroll.vertical=true;_roleScroll.inertia=false;_roleScroll.movementType=ScrollRect.MovementType.Clamped;_roleScroll.scrollSensitivity=70;
             var back = TextButton("BackToServers", _selectRoot, 245f, 963f, 360f,
-                "返回选服", false);
+                UiText.Get(UiTextIds.UI_ROLE_0013), false);
             back.Button.onClick.AddListener(ResolveCancel);
             back.Rect.anchoredPosition=new Vector2(247,-956);back.Rect.sizeDelta=new Vector2(372,101);
             RoleFidelityArt.Skin(back.Plate,"exact_role_back");back.Label.gameObject.SetActive(false);
             _gotoCreateButton = TextButton("CreateNewRole", _selectRoot, 166f, 700f, 540f,
-                "＋  创建角色", false);
+                UiText.Get(UiTextIds.UI_ROLE_0028), false);
             _gotoCreateButton.Button.onClick.AddListener(ShowCreateMode);
             _gotoCreateButton.Rect.SetParent(_rowContainer,false);
             _enterButton = TextButton("EnterSanctuary", _selectRoot, 1885f, 876f, 570f,
-                "进入仙境", true, 62f);
+                UiText.Get(UiTextIds.UI_ROLE_0029), true, 62f);
             _enterButton.Rect.anchoredPosition=new Vector2(1870,-854);
             _enterButton.Rect.sizeDelta = new Vector2(580,164);
             _enterButton.Label.rectTransform.sizeDelta = new Vector2(484f, 130f);
             RoleFidelityArt.Skin(_enterButton.Plate, "exact_role_enter");_enterButton.Label.gameObject.SetActive(false);
             _enterButton.Button.onClick.AddListener(() => ResolveSelect(_selectedPlayerId));
             // 详情窗第六行(修行方向之下):选中角色的角色名。建角模式下同一位置换成名字输入框。
-            _roleNameValue = DetailRow("RoleName", "角色名", 718f, out _, _selectRoot);
+            _roleNameValue = DetailRow("RoleName", UiText.Get(UiTextIds.UI_ROLE_0030), 718f, out _, _selectRoot);
             _roleNameValue.enableAutoSizing = true; // 12 字放不进 232 宽的 32 号字,先缩字号
             _roleNameValue.fontSizeMax = _roleNameValue.fontSize;
             _roleNameValue.fontSizeMin = 18f;
@@ -762,8 +763,8 @@ namespace MmorpgClient.UI.Ugui.Role
         private void BuildExactSelectionDetails()
         {
             _selectExtraDetails=QdaoUguiFactory.CreateRect("SecondaryRoleDetails",_selectRoot,0,0,2560,1080);
-            _levelValue=DetailRow("Level","等级",454);_levelValue.text="—";
-            var details=TextButton("ToggleRoleDetails",_selectRoot,2110,631,260,"角色详情",false,25);
+            _levelValue=DetailRow("Level",UiText.Get(UiTextIds.UI_GUILD_0231),454);_levelValue.text="—";
+            var details=TextButton("ToggleRoleDetails",_selectRoot,2110,631,260,UiText.Get(UiTextIds.UI_ROLE_0031),false,25);
             details.Rect.sizeDelta=new Vector2(260,45);details.Label.rectTransform.anchoredPosition=new Vector2(10,0);details.Label.rectTransform.sizeDelta=new Vector2(240,45);
             details.Button.onClick.AddListener(()=>_selectExtraDetails.gameObject.SetActive(!_selectExtraDetails.gameObject.activeSelf));
             _selectExtraDetails.gameObject.SetActive(false);
@@ -805,15 +806,15 @@ namespace MmorpgClient.UI.Ugui.Role
                 });
                 _classButtons.Add(choice);
             }
-            Label("GenderLabel", _createRoot, 164f, 708f, 500f, 44f, "选择性别", 30f,
+            Label("GenderLabel", _createRoot, 164f, 708f, 500f, 44f, UiText.Get(UiTextIds.UI_ROLE_0032), 30f,
                 Wood, TextAlignmentOptions.Center);
-            _maleButton = ChoiceButton("GenderMale", _createRoot, 152f, 760f, 250f, "男");
-            _femaleButton = ChoiceButton("GenderFemale", _createRoot, 422f, 760f, 250f, "女");
+            _maleButton = ChoiceButton("GenderMale", _createRoot, 152f, 760f, 250f, UiText.Get(UiTextIds.UI_ROLE_0033));
+            _femaleButton = ChoiceButton("GenderFemale", _createRoot, 422f, 760f, 250f, UiText.Get(UiTextIds.UI_ROLE_0034));
             _maleButton.Button.onClick.AddListener(() => { _pickedGender = 1; RefreshCreateHighlights(); });
             _femaleButton.Button.onClick.AddListener(() => { _pickedGender = 2; RefreshCreateHighlights(); });
             // Only complete approved same-ID V14/V13 packages become selectable.
-            var previousAppearance = TextButton("PreviousAppearance", _createRoot, 772f, 24f, 245f, "‹ 上一人物", false, 30f);
-            var nextAppearance = TextButton("NextAppearance", _createRoot, 1625f, 24f, 245f, "下一人物 ›", false, 30f);
+            var previousAppearance = TextButton("PreviousAppearance", _createRoot, 772f, 24f, 245f, UiText.Get(UiTextIds.UI_ROLE_0035), false, 30f);
+            var nextAppearance = TextButton("NextAppearance", _createRoot, 1625f, 24f, 245f, UiText.Get(UiTextIds.UI_ROLE_0036), false, 30f);
             _previousAppearanceButton = previousAppearance;
             _nextAppearanceButton = nextAppearance;
             previousAppearance.Rect.sizeDelta=new Vector2(245,88); previousAppearance.Label.rectTransform.sizeDelta=new Vector2(190,70);
@@ -825,7 +826,7 @@ namespace MmorpgClient.UI.Ugui.Role
                 string.Empty, 31f, Ink, TextAlignmentOptions.Center);
             _appearanceDetails = Label("AppearanceDetails", _createRoot, 1040f, 74f, 556f, 31f,
                 string.Empty, 21f, Wood, TextAlignmentOptions.Center);
-            _createBackButton = TextButton("BackFromCreate", _createRoot, 208f, 944f, 416f, "返回", false);
+            _createBackButton = TextButton("BackFromCreate", _createRoot, 208f, 944f, 416f, UiText.Get(UiTextIds.UI_GAMEPLAY_0140), false);
             _createBackButton.Rect.anchoredPosition=new Vector2(247,-956);_createBackButton.Rect.sizeDelta=new Vector2(372,101);
             // Only replace the old fixed lettering; the approved shell owns this button frame.
             RoleFidelityArt.Skin(_createBackButton.Plate,"exact_role_create_back_face");
@@ -837,7 +838,7 @@ namespace MmorpgClient.UI.Ugui.Role
                 else ResolveCancel();
             });
             _confirmCreateButton = TextButton("ConfirmCreate", _createRoot, 1940f, 892f, 532f,
-                "创建并进入", true, 40f);
+                UiText.Get(UiTextIds.UI_ROLE_0037), true, 40f);
             _confirmCreateButton.Rect.anchoredPosition=new Vector2(1870,-854);_confirmCreateButton.Rect.sizeDelta=new Vector2(580,164);
             RoleFidelityArt.Skin(_confirmCreateButton.Plate,"exact_role_create_enter_face");
             _confirmCreateButton.Label.rectTransform.anchoredPosition=new Vector2(32,0);
@@ -855,7 +856,7 @@ namespace MmorpgClient.UI.Ugui.Role
             // characterLimit 64 是结构上限:TMP 按 UTF-16 单元计数,32 个码点(RoleNameRules.StructuralMaxChars)
             // 最多 64 个单元;真正的字数(2–12)由服务端 kRoleNameInvalid 回显把关,客户端不写死。
             _nameInput = QdaoUguiFactory.CreateInputField("RoleNameInput", _createRoot, 1940f, 704f, 330f, 72f,
-                "请输入角色名", RoleNameRules.StructuralMaxChars * 2, RoleFidelityArt.Load("clean_search"));
+                UiText.Get(UiTextIds.ROLE_NAME_ERR_EMPTY), RoleNameRules.StructuralMaxChars * 2, RoleFidelityArt.Load("clean_search"));
             RoleFidelityArt.Skin(_nameInput.GetComponent<Image>(), "clean_search");
             _nameInput.textComponent.fontSize = 28f;
             ((TMP_Text)_nameInput.placeholder).fontSize = 26f;
@@ -863,7 +864,7 @@ namespace MmorpgClient.UI.Ugui.Role
             _nameInput.onValueChanged.AddListener(_ => RefreshNameHint());
 
             // Name input, random action and validation feedback stay inside the details frame.
-            var randomName = TextButton("RandomRoleName", _createRoot, 2284f, 704f, 124f, "随机", false, 26f);
+            var randomName = TextButton("RandomRoleName", _createRoot, 2284f, 704f, 124f, UiText.Get(UiTextIds.UI_ROLE_0038), false, 26f);
             randomName.Rect.sizeDelta = new Vector2(124f,72f);
             randomName.Label.rectTransform.anchoredPosition = new Vector2(12f,0f);
             randomName.Label.rectTransform.sizeDelta = new Vector2(100f,72f);
@@ -878,7 +879,7 @@ namespace MmorpgClient.UI.Ugui.Role
         {
             if (_creating && !_creationResourcesReady)
             {
-                SetPreviewHint(_creationResourceHint ?? "人物图片正在准备，请稍候", true);
+                SetPreviewHint(_creationResourceHint ?? UiText.Get(UiTextIds.UI_ROLE_0018), true);
                 return;
             }
             string raw = _nameInput != null ? _nameInput.text : string.Empty;
@@ -987,13 +988,13 @@ namespace MmorpgClient.UI.Ugui.Role
         {
             foreach (var definition in Classes)
                 if (definition.id == classId) return definition.name;
-            return "无名散修";
+            return UiText.Get(UiTextIds.UI_ROLE_0039);
         }
 
-        private static string GenderName(uint gender) => gender == 2 ? "女" : gender == 1 ? "男" : "未设定";
+        private static string GenderName(uint gender) => gender == 2 ? UiText.Get(UiTextIds.UI_ROLE_0034) : gender == 1 ? UiText.Get(UiTextIds.UI_ROLE_0033) : UiText.Get(UiTextIds.UI_ROLE_0040);
         private static string ShortId(ulong id)
         {
-            if (id == 0) return "待创建";
+            if (id == 0) return UiText.Get(UiTextIds.UI_ROLE_0041);
             string value = id.ToString();
             return value.Length > 8 ? "…" + value.Substring(value.Length - 8) : value;
         }

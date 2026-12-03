@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
+using MmorpgClient.Localization;
 
 namespace MmorpgClient.UI.Ugui.Skills
 {
@@ -151,14 +152,14 @@ namespace MmorpgClient.UI.Ugui.Skills
                     foreach (var definition in SkillCatalog.ForClass(_previewClass))
                         snapshot.Entries.Add(new SkillEntryState { Id = definition.id, Definition = definition });
                 _panel.Apply(new SkillBookViewState { Context = Context, Snapshot = snapshot, IsReadOnly = true,
-                    Message = Context.IsPet ? "宠物技能信息未同步" : "技能信息未同步 · 仅浏览职业图鉴" });
+                    Message = Context.IsPet ? UiText.Get(UiTextIds.UI_SKILLS_0408) : UiText.Get(UiTextIds.UI_SKILLS_0381) });
                 return;
             }
             var state = Source.State;
             // 不展示其他身份的快照，也不能把迟到回包变成永久 loading；刷新必须可用。
             _panel.Apply(state != null && Context.Matches(state.Context) ? state :
                 new SkillBookViewState { Context = Context,
-                    Error = "当前技能信息尚未同步，请点击刷新重试。" });
+                    Error = UiText.Get(UiTextIds.UI_SKILLS_0409) });
         }
         private void EnsurePanel()
         {

@@ -9,6 +9,7 @@ using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
 using static MmorpgClient.UI.Ugui.Gameplay.EquipmentUiArt;
+using MmorpgClient.Localization;
 
 namespace MmorpgClient.UI.Ugui.Gameplay
 {
@@ -153,27 +154,27 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             _client.HasPendingActivityReward || _client.HasPendingMaterialReward || _client.BusyMaterialReward ||
             _client.HasPendingEquipLoadoutUnlock || _client.BusyEquipLoadout ||
             _client.BagLoading || _client.EquipmentLoading;
-        private string WriteReason => _craft.Pending ? "正在确认上次装备操作，请恢复结果" :
-            _client?.HasPendingMaterialReward == true ? "请先确认上次材料领取" :
-            _client?.HasPendingEquipLoadoutUnlock == true ? "请先确认上次方案位解锁" :
-            _client?.HasPendingActivityReward == true ? "请先确认上次奖励领取" :
-            _craft.Busy ? "装备操作处理中，请稍候" : "正在同步装备，请稍候";
+        private string WriteReason => _craft.Pending ? UiText.Get(UiTextIds.UI_GAMEPLAY_0589) :
+            _client?.HasPendingMaterialReward == true ? UiText.Get(UiTextIds.UI_GAMEPLAY_0590) :
+            _client?.HasPendingEquipLoadoutUnlock == true ? UiText.Get(UiTextIds.UI_GAMEPLAY_0591) :
+            _client?.HasPendingActivityReward == true ? UiText.Get(UiTextIds.UI_GAMEPLAY_0592) :
+            _craft.Busy ? UiText.Get(UiTextIds.UI_GAMEPLAY_0593) : UiText.Get(UiTextIds.UI_GAMEPLAY_0594);
         private BagItemInfo FindItem(ulong id)
         {
             if (id == 0) return null;
             return _client?.Equipment?.Items.FirstOrDefault(i => i.ItemId == id) ??
                 _client?.CharacterBag?.Items.FirstOrDefault(i => i.ItemId == id);
         }
-        private static string Name(BagItemInfo item) => item == null ? "尚未装备" : GameplayUiArt.ItemName(item);
+        private static string Name(BagItemInfo item) => item == null ? UiText.Get(UiTextIds.UI_GAMEPLAY_0595) : GameplayUiArt.ItemName(item);
         private void Applied(ulong id)
         {
             bool wasUpgradeTier = _modal == Modal.UpgradeTier;
             _selectedItem = id;
-            _notice = wasUpgradeTier ? "装备已原地无损升档（强化、保底、词条与品相已保留）" : "装备操作已完成";
+            _notice = wasUpgradeTier ? UiText.Get(UiTextIds.UI_GAMEPLAY_0596) : UiText.Get(UiTextIds.UI_GAMEPLAY_0597);
             _modal = Modal.None;
             // A created empty item stays a real instance: each subsequent affix is previewed and confirmed separately.
             if (_page == EquipmentPage.Craft)
-            { _craftOwnedMode = true; _notice = "装备已保存，可继续选择尚未安装的词条位置"; }
+            { _craftOwnedMode = true; _notice = UiText.Get(UiTextIds.UI_GAMEPLAY_0598); }
             Render(); _attributes?.RequestPanel();
         }
         private void AppliedCraftReceipt(CommitEquipmentCraftResponse response)
@@ -183,10 +184,10 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             {
                 string tier = EquipmentScreenModel.QualityTierName(response.ResultQualityTier);
                 _notice = response.GuaranteedByPity
-                    ? $"打磨触发保底，成功达成【{tier}】！"
+                    ? UiText.Format(UiTextIds.UI_GAMEPLAY_0599,tier)
                     : !string.IsNullOrEmpty(tier)
-                        ? $"打磨完成，当前品相：【{tier}】（保底 {response.ResultPolishPityCount}/8）"
-                        : "词条处理已完成";
+                        ? UiText.Format(UiTextIds.UI_GAMEPLAY_0600,tier,response.ResultPolishPityCount)
+                        : UiText.Get(UiTextIds.UI_GAMEPLAY_0601);
                 _polishAllowBound = false;
                 _reforgeAllowBound = false;
                 Render();
@@ -218,7 +219,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                     string focus = EventSystem.current?.currentSelectedGameObject?.name;
                     foreach (var scroll in _frame.GetComponentsInChildren<ScrollRect>()) _scroll[scroll.name] = scroll.verticalNormalizedPosition;
                     Clear(_body); Clear(_modalLayer);
-                    string[] names = { "装备", "打造", "强化", "法宝", "打磨" };
+                    string[] names = { UiText.Get(UiTextIds.UI_ATTRIBUTE_0064), UiText.Get(UiTextIds.UI_GAMEPLAY_0602), UiText.Get(UiTextIds.UI_GAMEPLAY_0323), UiText.Get(UiTextIds.GAME_JUBAOZHAI_0134), UiText.Get(UiTextIds.UI_GAMEPLAY_0603) };
                     for (int i = 0; i < 4; ++i)
                     {
                         var page = (EquipmentPage)i;
@@ -227,12 +228,12 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                     }
                     Button(_body, "EquipmentTab_4", names[4], 2660, 135, 355,
                         () => ChangePage(EquipmentPage.Polish), _page == EquipmentPage.Polish);
-                    string heading = _page == EquipmentPage.Craft ? "装备打造" :
-                        _page == EquipmentPage.Enhance ? "装备强化" :
-                        _page == EquipmentPage.Polish ? "装备打磨" : names[(int)_page];
+                    string heading = _page == EquipmentPage.Craft ? UiText.Get(UiTextIds.UI_GAMEPLAY_0604) :
+                        _page == EquipmentPage.Enhance ? UiText.Get(UiTextIds.UI_GAMEPLAY_0320) :
+                        _page == EquipmentPage.Polish ? UiText.Get(UiTextIds.UI_GAMEPLAY_0605) : names[(int)_page];
                     Label(_body, "EquipmentHeading", heading, 1680, 65, 960, 130, 68, color: Jade);
-                    Button(_body, "EquipmentRefresh", "刷新", 3040, 135, 355, Refresh, enabled: !_craft.LoadingRules && !_craft.Busy);
-                    Button(_body, "EquipmentClose", "关闭", 3420, 135, 355, Hide);
+                    Button(_body, "EquipmentRefresh", UiText.Get(UiTextIds.UI_BATTLE_0456), 3040, 135, 355, Refresh, enabled: !_craft.LoadingRules && !_craft.Busy);
+                    Button(_body, "EquipmentClose", UiText.Get(UiTextIds.COMMON_CLOSE), 3420, 135, 355, Hide);
                     switch (_page)
                     {
                         case EquipmentPage.Overview: RenderOverview(); break;
@@ -247,20 +248,20 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                         case EquipmentPage.Artifacts: RenderArtifacts(); break;
                         case EquipmentPage.Polish: RenderPolish(); break;
                     }
-                    string status = _craft.Pending ? "正在确认结果。关闭页面不会取消操作，请恢复原操作。" :
-                        _client?.HasPendingMaterialReward == true ? "正在确认材料领取。关闭页面不会取消领取，请确认上次结果。" :
-                        _client?.HasPendingEquipLoadoutUnlock == true ? "正在确认装备方案位解锁。关闭页面不会取消解锁，请确认上次结果。" :
-                        _craft.Busy ? "正在处理装备…" : _craft.LoadingPreview ? "正在读取成品预览…" :
+                    string status = _craft.Pending ? UiText.Get(UiTextIds.UI_GAMEPLAY_0606) :
+                        _client?.HasPendingMaterialReward == true ? UiText.Get(UiTextIds.UI_GAMEPLAY_0607) :
+                        _client?.HasPendingEquipLoadoutUnlock == true ? UiText.Get(UiTextIds.UI_GAMEPLAY_0608) :
+                        _craft.Busy ? UiText.Get(UiTextIds.UI_GAMEPLAY_0351) : _craft.LoadingPreview ? UiText.Get(UiTextIds.UI_GAMEPLAY_0609) :
                         !string.IsNullOrEmpty(_craft.Error) ? _craft.Error :
                         !string.IsNullOrEmpty(_client?.EquipLoadoutError) ? _client.EquipLoadoutError :
                         !string.IsNullOrEmpty(_client?.EquipmentError) ? _client.EquipmentError :
                         !string.IsNullOrEmpty(_client?.BagError) ? _client.BagError : _notice;
                     Label(_body, "EquipmentStatus", status, 200, 1490, 2950, 65, 36, color: _craft.Pending ? Jade : Danger);
-                    if (_craft.Pending) Button(_body, "EquipmentRecover", "确认上次结果", 3130, 1360, 620, _craft.Recover, true, !_craft.Busy);
+                    if (_craft.Pending) Button(_body, "EquipmentRecover", UiText.Get(UiTextIds.UI_GAMEPLAY_0610), 3130, 1360, 620, _craft.Recover, true, !_craft.Busy);
                     else if (_client?.HasPendingMaterialReward == true)
-                        Button(_body, "EquipmentRecover", "确认领取结果", 3130, 1360, 620, () => _client.RetryPendingMaterialReward(), true, !_client.BusyMaterialReward);
+                        Button(_body, "EquipmentRecover", UiText.Get(UiTextIds.UI_GAMEPLAY_0611), 3130, 1360, 620, () => _client.RetryPendingMaterialReward(), true, !_client.BusyMaterialReward);
                     else if (_client?.HasPendingEquipLoadoutUnlock == true)
-                        Button(_body, "EquipmentRecover", "确认方案解锁", 3130, 1360, 620, () => _client.RecoverEquipLoadoutUnlock(), true, !_client.BusyEquipLoadout && !_client.BusyEquipLoadoutUnlock);
+                        Button(_body, "EquipmentRecover", UiText.Get(UiTextIds.UI_GAMEPLAY_0612), 3130, 1360, 620, () => _client.RecoverEquipLoadoutUnlock(), true, !_client.BusyEquipLoadout && !_client.BusyEquipLoadoutUnlock);
                     if (_modal != Modal.None) RenderModal();
                     _surfaceInput.interactable = _modal == Modal.None; _surfaceInput.blocksRaycasts = _modal == Modal.None;
                     _modalLayer.gameObject.SetActive(_modal != Modal.None);

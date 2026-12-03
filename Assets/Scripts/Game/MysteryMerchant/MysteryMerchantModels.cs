@@ -1,6 +1,7 @@
 using System;
 using System.Globalization;
 using MmorpgClient.Game.WorldTravel;
+using MmorpgClient.Localization;
 
 namespace MmorpgClient.Game.MysteryMerchant
 {
@@ -97,18 +98,18 @@ namespace MmorpgClient.Game.MysteryMerchant
     /// </summary>
     public static class MysteryMerchantModels
     {
-        public const string MerchantName = "神秘商人";
+        public static string MerchantName => UiText.Get(UiTextIds.GAME_MYSTERYMERCHANT_0006);
         /// <summary>服务端单次购买的份数上限(BuyMysteryMerchantGoodsRequest.count 的范围 1..99)。</summary>
         public const uint MaxBuyCountPerRequest = 99;
 
-        public const string AwayText = "神秘商人已经离开。";
-        public const string UnknownNextText = "神秘商人行踪不定，请留意公告。";
-        public const string NotReadyText = "请稍候再试。";
-        public const string NotHereText = "神秘商人不在这条线上。";
-        public const string LimitReachedText = "本轮已达限购数量。";
-        public const string InBattleText = "战斗中不能购买。";
-        public const string ShelfChangedText = "货架已经更新，请重新查看。";
-        public const string ArrivingText = "即将出现";
+        public static string AwayText => UiText.Get(UiTextIds.GAME_MYSTERYMERCHANT_0007);
+        public static string UnknownNextText => UiText.Get(UiTextIds.GAME_MYSTERYMERCHANT_0008);
+        public static string NotReadyText => UiText.Get(UiTextIds.GAME_MYSTERYMERCHANT_0009);
+        public static string NotHereText => UiText.Get(UiTextIds.GAME_MYSTERYMERCHANT_0010);
+        public static string LimitReachedText => UiText.Get(UiTextIds.GAME_MYSTERYMERCHANT_0011);
+        public static string InBattleText => UiText.Get(UiTextIds.GAME_MYSTERYMERCHANT_0012);
+        public static string ShelfChangedText => UiText.Get(UiTextIds.GAME_MYSTERYMERCHANT_0013);
+        public static string ArrivingText => UiText.Get(UiTextIds.GAME_MYSTERYMERCHANT_0014);
 
         /// <summary>
         /// 按服务端时刻判定商人相对本玩家在哪。
@@ -149,11 +150,11 @@ namespace MmorpgClient.Game.MysteryMerchant
         /// </summary>
         public static string DiscountLabel(uint discountPercent)
         {
-            if (discountPercent == 0 || discountPercent >= 100) return "原价";
+            if (discountPercent == 0 || discountPercent >= 100) return UiText.Get(UiTextIds.GAME_MYSTERYMERCHANT_0015);
             uint tens = discountPercent / 10, ones = discountPercent % 10;
             return ones == 0
-                ? tens.ToString(CultureInfo.InvariantCulture) + "折"
-                : tens.ToString(CultureInfo.InvariantCulture) + "." + ones.ToString(CultureInfo.InvariantCulture) + "折";
+                ? tens.ToString(CultureInfo.InvariantCulture) + UiText.Get(UiTextIds.GAME_MYSTERYMERCHANT_0016)
+                : tens.ToString(CultureInfo.InvariantCulture) + "." + ones.ToString(CultureInfo.InvariantCulture) + UiText.Get(UiTextIds.GAME_MYSTERYMERCHANT_0016);
         }
 
         /// <summary>货币叫法,与背包窗 / 帮会窗一致:0 银两、1 灵石、2 绑定灵石、3 绑定银两。</summary>
@@ -181,7 +182,7 @@ namespace MmorpgClient.Game.MysteryMerchant
         {
             if (goods == null) return "";
             return string.IsNullOrWhiteSpace(goods.Name)
-                ? "物品 · " + goods.ItemConfigId.ToString(CultureInfo.InvariantCulture)
+                ? UiText.Get(UiTextIds.GAME_MYSTERYMERCHANT_0017) + goods.ItemConfigId.ToString(CultureInfo.InvariantCulture)
                 : goods.Name;
         }
 
@@ -223,12 +224,12 @@ namespace MmorpgClient.Game.MysteryMerchant
         /// </summary>
         public static string AnnouncementText(uint channelNo, bool here, long remainingMs)
         {
-            string where = here ? "本线" : LineName(channelNo);
-            if (remainingMs <= 0) return MerchantName + "出现在" + where + "。";
+            string where = here ? UiText.Get(UiTextIds.GAME_MYSTERYMERCHANT_0018) : LineName(channelNo);
+            if (remainingMs <= 0) return MerchantName + UiText.Get(UiTextIds.GAME_MYSTERYMERCHANT_0019) + where + "。";
             long minutes = (remainingMs + 59_999) / 60_000;
             return minutes <= 1
-                ? MerchantName + "出现在" + where + "，即将离开。"
-                : MerchantName + "出现在" + where + "，停留 " + minutes.ToString(CultureInfo.InvariantCulture) + " 分钟。";
+                ? MerchantName + UiText.Get(UiTextIds.GAME_MYSTERYMERCHANT_0019) + where + UiText.Get(UiTextIds.GAME_MYSTERYMERCHANT_0020)
+                : MerchantName + UiText.Get(UiTextIds.GAME_MYSTERYMERCHANT_0019) + where + UiText.Get(UiTextIds.GAME_MYSTERYMERCHANT_0021) + minutes.ToString(CultureInfo.InvariantCulture) + UiText.Get(UiTextIds.GAME_MYSTERYMERCHANT_0022);
         }
 
         /// <summary>
@@ -244,14 +245,14 @@ namespace MmorpgClient.Game.MysteryMerchant
             switch (presence)
             {
                 case MysteryMerchantPresence.Here:
-                    return MerchantName + " 本线 " + FormatCountdown(remainingMs);
+                    return MerchantName + UiText.Get(UiTextIds.GAME_MYSTERYMERCHANT_0023) + FormatCountdown(remainingMs);
                 case MysteryMerchantPresence.Elsewhere:
                     return MerchantName + " " + LineName(channelNo) + " " + FormatCountdown(remainingMs);
                 case MysteryMerchantPresence.Away:
                     if (untilNextMs < 0) return null;
                     return untilNextMs == 0
                         ? MerchantName + " " + ArrivingText
-                        : MerchantName + " " + FormatCountdown(untilNextMs) + " 后出现";
+                        : MerchantName + " " + FormatCountdown(untilNextMs) + UiText.Get(UiTextIds.GAME_MYSTERYMERCHANT_0024);
                 default:
                     return null;
             }
@@ -263,21 +264,21 @@ namespace MmorpgClient.Game.MysteryMerchant
         /// </summary>
         public static string DescribeTip(uint tipId) => tipId switch
         {
-            (uint)mystery_merchant_error.KMysteryMerchantNotPresent => "神秘商人已经离开，请留意下次出现的公告。",
+            (uint)mystery_merchant_error.KMysteryMerchantNotPresent => UiText.Get(UiTextIds.GAME_MYSTERYMERCHANT_0025),
             (uint)mystery_merchant_error.KMysteryMerchantNotHere => NotHereText,
-            (uint)mystery_merchant_error.KMysteryMerchantTooFar => "离神秘商人太远了，走近一些再买。",
+            (uint)mystery_merchant_error.KMysteryMerchantTooFar => UiText.Get(UiTextIds.GAME_MYSTERYMERCHANT_0026),
             (uint)mystery_merchant_error.KMysteryMerchantShelfChanged => ShelfChangedText,
             (uint)mystery_merchant_error.KMysteryMerchantLimitReached => LimitReachedText,
-            (uint)mystery_merchant_error.KMysteryMerchantCurrencyNotEnough => "货币不足，无法购买。",
-            (uint)mystery_merchant_error.KMysteryMerchantBagFull => "背包已满，无法购买。",
+            (uint)mystery_merchant_error.KMysteryMerchantCurrencyNotEnough => UiText.Get(UiTextIds.GAME_MYSTERYMERCHANT_0027),
+            (uint)mystery_merchant_error.KMysteryMerchantBagFull => UiText.Get(UiTextIds.GAME_MYSTERYMERCHANT_0028),
             (uint)mystery_merchant_error.KMysteryMerchantInBattle => InBattleText,
-            (uint)mystery_merchant_error.KMysteryMerchantFrozen => "角色正在传送，暂时不能购买。",
-            (uint)mystery_merchant_error.KMysteryMerchantInvalidCount => "购买数量无效。",
-            (uint)mystery_merchant_error.KMysteryMerchantItemBlocked => "这件商品暂时无法购买。",
-            (uint)mystery_merchant_error.KMysteryMerchantInternalError => "神秘商人暂时无法交易，请稍后再试。",
-            (uint)common_error.KRateLimitExceeded => "操作太快了，请稍候再试。",
-            (uint)common_error.KServiceUnavailable => "服务器繁忙，请稍后再试。",
-            _ => "购买未完成（" + tipId.ToString(CultureInfo.InvariantCulture) + "），请稍后再试。",
+            (uint)mystery_merchant_error.KMysteryMerchantFrozen => UiText.Get(UiTextIds.GAME_MYSTERYMERCHANT_0029),
+            (uint)mystery_merchant_error.KMysteryMerchantInvalidCount => UiText.Get(UiTextIds.GAME_MYSTERYMERCHANT_0030),
+            (uint)mystery_merchant_error.KMysteryMerchantItemBlocked => UiText.Get(UiTextIds.GAME_MYSTERYMERCHANT_0031),
+            (uint)mystery_merchant_error.KMysteryMerchantInternalError => UiText.Get(UiTextIds.GAME_MYSTERYMERCHANT_0032),
+            (uint)common_error.KRateLimitExceeded => UiText.Get(UiTextIds.GAME_AFKPASS_0028),
+            (uint)common_error.KServiceUnavailable => UiText.Get(UiTextIds.GAME_MYSTERYMERCHANT_0033),
+            _ => UiText.Get(UiTextIds.GAME_MYSTERYMERCHANT_0034) + tipId.ToString(CultureInfo.InvariantCulture) + UiText.Get(UiTextIds.GAME_MYSTERYMERCHANT_0035),
         };
 
         /// <summary>这个拒绝码是不是说明本地手里的货架 / 行踪已经过时,应当立刻重新问一次。</summary>
@@ -332,7 +333,7 @@ namespace MmorpgClient.Game.MysteryMerchant
         public static string PurchasedText(global::MysteryMerchantGoodsInfo goods, uint count)
         {
             ulong total = goods == null ? 0 : (ulong)goods.ItemCount * count;
-            return "购买成功：" + GoodsName(goods) + " ×" + total.ToString(CultureInfo.InvariantCulture);
+            return UiText.Get(UiTextIds.GAME_MYSTERYMERCHANT_0036) + GoodsName(goods) + " ×" + total.ToString(CultureInfo.InvariantCulture);
         }
     }
 }

@@ -7,6 +7,7 @@ using UnityEngine;
 using UnityEngine.UI;
 using static MmorpgClient.UI.Ugui.Gameplay.EquipUiStyle;
 using static MmorpgClient.UI.Ugui.Gameplay.GameplayUiArt;
+using MmorpgClient.Localization;
 
 namespace MmorpgClient.UI.Ugui.Gameplay
 {
@@ -87,7 +88,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             frame.gameObject.AddComponent<GameplayDesignFit>();
             _frameControls = frame.gameObject.AddComponent<CanvasGroup>();
             _nativeFrame = QdaoUguiFactory.CreateImage("PageArtwork", frame, 0, 0, NativeWidth, NativeHeight, NativeSprite("inventory-frame"));
-            _title = NativeText(frame, "背 包", 755, 27, 420, 67, 52, Cream, TextAlignmentOptions.Center);
+            _title = NativeText(frame, UiText.Get(UiTextIds.UI_GAMEPLAY_0957), 755, 27, 420, 67, 52, Cream, TextAlignmentOptions.Center);
             _title.enabled = false;
             _nativeTitle = NativeArt(frame, "original-title-bag", 755, 27, 420, 67);
             _nativeTitle.name = "OriginalPageTitle"; _nativeTitle.raycastTarget = false;
@@ -95,7 +96,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             NativeHit(frame, "CloseWindow", "", 1779, 24, 84, 80, Hide);
             _body = QdaoUguiFactory.CreateRect("PageContent", frame, 0, 0, NativeWidth, NativeHeight);
             _search = QdaoUguiFactory.CreateInputField("BagSearch", frame, 1260, 260, 405, 35,
-                "搜索名称或编号", 80, NativeSprite("bag-tab-normal"));
+                UiText.Get(UiTextIds.UI_GAMEPLAY_0958), 80, NativeSprite("bag-tab-normal"));
             _search.textComponent.color = Ink; _search.textComponent.fontSize = 22;
             ((TMP_Text)_search.placeholder).color = Muted;
             _search.onValueChanged.AddListener(value => { _query = value; _bagPage = 0; _bagScroll = 1; if (Page == GameplayPage.Bag) Render(); });
@@ -115,7 +116,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             Page = page; _root.gameObject.SetActive(true);
             _missionFilterMenu = false;
             _nativeFrame.sprite = NativeSprite(page == GameplayPage.Bag ? "inventory-frame" : page == GameplayPage.Missions ? "quests-frame" : "activities-frame");
-            _title.text = page == GameplayPage.Bag ? "背 包" : page == GameplayPage.Missions ? "任 务" : "活 动";
+            _title.text = page == GameplayPage.Bag ? UiText.Get(UiTextIds.UI_GAMEPLAY_0957) : page == GameplayPage.Missions ? UiText.Get(UiTextIds.UI_GAMEPLAY_0959) : UiText.Get(UiTextIds.UI_GAMEPLAY_0960);
             _nativeTitle.sprite = NativeSprite(page == GameplayPage.Bag ? "original-title-bag" : page == GameplayPage.Missions ? "original-title-missions" : "original-title-activities");
             _search.gameObject.SetActive(false); _bagTools = _activityTools = false; _activityDetails = 0;
             if (page == GameplayPage.Missions && _missionFilter == 0 && _missions?.Missions.Count > 0 &&
@@ -262,15 +263,15 @@ namespace MmorpgClient.UI.Ugui.Gameplay
         }
         private void StateLine(string error, bool loading, float x, float y, float width)
         {
-            string value = !string.IsNullOrEmpty(error) ? "暂时未能同步，请点击刷新重试" : loading ? "正在同步…" : "";
+            string value = !string.IsNullOrEmpty(error) ? UiText.Get(UiTextIds.UI_GAMEPLAY_0961) : loading ? UiText.Get(UiTextIds.UI_GAMEPLAY_0333) : "";
             Text(_body, value, x, y, width, 36, 25, !string.IsNullOrEmpty(error) ? QdaoUguiTheme.Html("#9A442D") : Muted);
         }
         private void Pager(int page, int count, int size, float x, float y, Action<int> change)
         {
             int pages = Math.Max(1, (count + size - 1) / size);
-            Button(_body, "上一页", x, y, 164, 56, () => change(page - 1), enabled: page > 0, fontSize: 26);
+            Button(_body, UiText.Get(UiTextIds.UI_CORELOOP_0296), x, y, 164, 56, () => change(page - 1), enabled: page > 0, fontSize: 26);
             Text(_body, $"{page + 1} / {pages}", x + 176, y, 114, 56, 27, Muted, alignment: TextAlignmentOptions.Center);
-            Button(_body, "下一页", x + 302, y, 164, 56, () => change(page + 1), enabled: page + 1 < pages, fontSize: 26);
+            Button(_body, UiText.Get(UiTextIds.UI_CORELOOP_0297), x + 302, y, 164, 56, () => change(page + 1), enabled: page + 1 < pages, fontSize: 26);
         }
 
 
@@ -283,7 +284,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
         {
             if (!string.IsNullOrEmpty(_bagError) || _bagLoading) { StateLine(_bagError, _bagLoading, x, y, width); return true; }
             if (!string.IsNullOrEmpty(_equipError)) { Text(_body, _equipError, x, y, width, 36, 25, QdaoUguiTheme.Html("#9A442D")); return true; }
-            if (_equipBusy) { Text(_body, "正在处理装备…", x, y, width, 36, 25, Muted); return true; }
+            if (_equipBusy) { Text(_body, UiText.Get(UiTextIds.UI_GAMEPLAY_0351), x, y, width, 36, 25, Muted); return true; }
             if (!string.IsNullOrEmpty(_equipmentNotice)) { Text(_body, _equipmentNotice, x, y, width, 36, 25, Muted); return true; }
             return false;
         }
@@ -330,8 +331,8 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             if (FindEquipment(id) == null) return;
             _modalItemId = id; SetModalControls(true);
             // 当前协议没有可选属性池或炼化接口，不能把现有词条当作完整池，也不能假装保存成功。
-            _wish.Show(null, null, null, CloseEquipmentModals, "期望属性 · 尚未开放",
-                "炼化功能尚未开放\n可选属性开放后，可在这里勾选期望属性。");
+            _wish.Show(null, null, null, CloseEquipmentModals, UiText.Get(UiTextIds.UI_GAMEPLAY_0962),
+                UiText.Get(UiTextIds.UI_GAMEPLAY_0963));
         }
 
         private void CloseEquipmentModals()
@@ -365,19 +366,19 @@ namespace MmorpgClient.UI.Ugui.Gameplay
 
         private static string ActivitySchedule(PlayerActivityInfo activity)
         {
-            if ((int)activity.Status == 0) return "尚未排期";
-            return "开始 " + ActivityTime(activity.StartsAtMs) + "\n结束 " + ActivityTime(activity.EndsAtMs) + " 北京时间（UTC+8）";
+            if ((int)activity.Status == 0) return UiText.Get(UiTextIds.UI_GAMEPLAY_0964);
+            return UiText.Get(UiTextIds.UI_GAMEPLAY_0965) + ActivityTime(activity.StartsAtMs) + UiText.Get(UiTextIds.UI_GAMEPLAY_0966) + ActivityTime(activity.EndsAtMs) + UiText.Get(UiTextIds.UI_GAMEPLAY_0967);
         }
 
         private static string ActivityTime(ulong milliseconds)
         {
-            if (milliseconds == 0 || milliseconds > 253402300799999ul) return "待公布";
+            if (milliseconds == 0 || milliseconds > 253402300799999ul) return UiText.Get(UiTextIds.UI_GAMEPLAY_0968);
             try
             {
                 return DateTimeOffset.FromUnixTimeMilliseconds((long)milliseconds).ToOffset(TimeSpan.FromHours(8))
                     .ToString("yyyy/MM/dd HH:mm", System.Globalization.CultureInfo.InvariantCulture);
             }
-            catch (ArgumentOutOfRangeException) { return "待公布"; }
+            catch (ArgumentOutOfRangeException) { return UiText.Get(UiTextIds.UI_GAMEPLAY_0968); }
         }
 
     }

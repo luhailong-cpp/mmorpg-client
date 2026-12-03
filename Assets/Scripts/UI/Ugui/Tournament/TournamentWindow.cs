@@ -8,6 +8,7 @@ using MmorpgClient.UI.Ugui.Gameplay;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+using MmorpgClient.Localization;
 
 namespace MmorpgClient.UI.Ugui.Tournament
 {
@@ -118,7 +119,7 @@ namespace MmorpgClient.UI.Ugui.Tournament
             _windowPanel = QdaoUguiFactory.CreateCenteredRect("TournamentMainFrame", Root, WinW, WinH);
             var shell = QdaoWindowShellV3.MountCenteredOnFrame(
                 _windowPanel, WinW, WinH, QdaoWindowShellKind.ArenaScroll, 1020f,
-                "群仙问道赛", () => CloseRequested?.Invoke(),
+                UiText.Get(UiTextIds.GAME_CORELOOP_0215), () => CloseRequested?.Invoke(),
                 shellObjectName: "FrameBg",
                 titleObjectName: "TitleText",
                 closeButtonName: "CloseButton",
@@ -132,7 +133,7 @@ namespace MmorpgClient.UI.Ugui.Tournament
                 TournamentArtCatalog.SpriteBox("FrameBg", _windowPanel, 0f, 0f, WinW, WinH, "window-frame", sliced: true, raycast: true);
                 var plaque = TournamentArtCatalog.SpriteBox("TitlePlaque", _windowPanel, (WinW - 480f) * 0.5f, -40f, 480f, 82f, "title-plate");
                 var title = TournamentArtCatalog.Label("TitleText", plaque.transform, 20f, 4f, 440f, 74f,
-                    "群仙问道赛", 42f, TournamentArtCatalog.PrimaryBtnText, TextAlignmentOptions.Center, bold: true);
+                    UiText.Get(UiTextIds.GAME_CORELOOP_0215), 42f, TournamentArtCatalog.PrimaryBtnText, TextAlignmentOptions.Center, bold: true);
                 title.characterSpacing = 12f;
                 var closeBtn = QdaoUguiFactory.CreateArtButton("CloseButton", _windowPanel, WinW - 108f, 42f, 52f, 52f,
                     TournamentArtCatalog.Load("close-button"), out var closeImg);
@@ -144,9 +145,9 @@ namespace MmorpgClient.UI.Ugui.Tournament
             // 顶栏信息（整齐排在居中翠玉匾下方宣纸顶栏，零重叠）
             TournamentArtCatalog.SpriteBox("GameTaiji", _windowPanel, PadX, 74f, 22f, 22f, "taiji-badge", preserveAspect: true);
             TournamentArtCatalog.Label("GameSubtitle", _windowPanel, PadX + 30f, 70f, 480f, 28f,
-                "五行奇谈 · 全服赛季战队锦标赛", 17f, TournamentArtCatalog.GoldTagText, bold: true);
+                UiText.Get(UiTextIds.UI_TOURNAMENT_0038), 17f, TournamentArtCatalog.GoldTagText, bold: true);
             _seasonTopLabel = TournamentArtCatalog.Label("SeasonTopLabel", _windowPanel, WinW - PadX - 460f, 70f, 460f, 28f,
-                "正在同步赛季信息…", 16f, TournamentArtCatalog.GoldTagText, TextAlignmentOptions.MidlineRight);
+                UiText.Get(UiTextIds.UI_TOURNAMENT_0039), 16f, TournamentArtCatalog.GoldTagText, TextAlignmentOptions.MidlineRight);
 
             // 四阶段时间轴
             _stageRailRoot = QdaoUguiFactory.CreateRect("StageRail", _windowPanel, PadX, 102f, InnerW, 66f);
@@ -163,9 +164,9 @@ namespace MmorpgClient.UI.Ugui.Tournament
             TournamentArtCatalog.Box("FooterDivider", _windowPanel, PadX, 828f, InnerW, 1.5f, TournamentArtCatalog.Line);
             TournamentArtCatalog.SpriteBox("NoticeIcon", _windowPanel, 132f, 838f, 20f, 20f, "notice-icon", preserveAspect: true);
             _footerStatus = TournamentArtCatalog.Label("FooterStatus", _windowPanel, 160f, 834f, 816f, 28f,
-                "全服跨区自由组队 · 免费报名 · 绑定自用奖励", 15f, TournamentArtCatalog.Muted);
+                UiText.Get(UiTextIds.UI_TOURNAMENT_0040), 15f, TournamentArtCatalog.Muted);
             TournamentArtCatalog.Label("FooterRightNote", _windowPanel, WinW - PadX - 460f, 834f, 460f, 28f,
-                "每季 1 票免费助威 · 零付费报名", 14f, TournamentArtCatalog.Muted, TextAlignmentOptions.MidlineRight);
+                UiText.Get(UiTextIds.UI_TOURNAMENT_0041), 14f, TournamentArtCatalog.Muted, TextAlignmentOptions.MidlineRight);
 
             // 弹窗层
             _modalBackdrop = QdaoUguiFactory.CreateStretch("ModalBackdrop", Root, Vector4.zero);
@@ -219,10 +220,10 @@ namespace MmorpgClient.UI.Ugui.Tournament
             }
             if (!IsVisible || _lastOverview == null || !_lastOverview.HasSeason) return;
             ulong rem = _model.ComputeStageRemainingMs(_lastOverview, nowRealtimeSeconds);
-            string cd = rem > 0 ? $"剩余 {TournamentFormatting.FormatCountdown(rem)}" : "阶段即将切换";
+            string cd = rem > 0 ? UiText.Format(UiTextIds.UI_TOURNAMENT_0042,TournamentFormatting.FormatCountdown(rem)) : UiText.Get(UiTextIds.UI_TOURNAMENT_0043);
             if (_activeStageSubLabel != null) _activeStageSubLabel.text = cd;
             if (_heroStageTagLabel != null && _lastOverview.Season.Stage == TournamentStage.Registration)
-                _heroStageTagLabel.text = $"报名中 · {cd}";
+                _heroStageTagLabel.text = UiText.Format(UiTextIds.UI_TOURNAMENT_0044,cd);
             if (_intermissionCountdownLabel != null && _model.ActiveModal == TournamentModalKind.IntermissionSwap)
             {
                 var active = _lastOverview.MyActiveMatch;
@@ -230,12 +231,12 @@ namespace MmorpgClient.UI.Ugui.Tournament
                 {
                     ulong interRem = _model.ComputeIntermissionRemainingMs(_lastOverview, active, nowRealtimeSeconds);
                     _intermissionCountdownLabel.text = interRem > 0UL
-                        ? $"局间换阵倒计时  {TournamentFormatting.FormatCountdown(interRem)}"
-                        : "倒计时已归零 · 等待服务端自动开战…";
+                        ? UiText.Format(UiTextIds.UI_TOURNAMENT_0045,TournamentFormatting.FormatCountdown(interRem))
+                        : UiText.Get(UiTextIds.UI_TOURNAMENT_0046);
                 }
                 else
                 {
-                    _intermissionCountdownLabel.text = "本局准备状态已更新";
+                    _intermissionCountdownLabel.text = UiText.Get(UiTextIds.UI_TOURNAMENT_0047);
                 }
             }
         }
@@ -272,7 +273,7 @@ namespace MmorpgClient.UI.Ugui.Tournament
             RenderActivePage(overview, standings, playerId, isBusy, nowRealtimeSeconds);
             _footerStatus.text = !string.IsNullOrEmpty(_lastStatus)
                 ? _lastStatus
-                : "全服跨区自由组队 · 免费报名 · 绑定自用奖励";
+                : UiText.Get(UiTextIds.UI_TOURNAMENT_0040);
 
             SyncModalVisual(overview, isBusy);
         }
@@ -281,12 +282,12 @@ namespace MmorpgClient.UI.Ugui.Tournament
         {
             if (overview == null || !overview.HasSeason)
             {
-                _seasonTopLabel.text = _model.ShowNotOpenState ? "赛事暂未开启" : "正在同步赛季快照…";
+                _seasonTopLabel.text = _model.ShowNotOpenState ? UiText.Get(UiTextIds.UI_TOURNAMENT_0048) : UiText.Get(UiTextIds.UI_TOURNAMENT_0049);
                 return;
             }
             string sName = !string.IsNullOrEmpty(overview.Season.SeasonName)
                 ? overview.Season.SeasonName
-                : $"第 {overview.Season.SeasonId} 赛季";
+                : UiText.Format(UiTextIds.GAME_TOURNAMENT_0257,overview.Season.SeasonId);
             _seasonTopLabel.text = $"{sName}  {TournamentFormatting.StageDisplayName(overview.Season.Stage)}";
         }
 
@@ -305,10 +306,10 @@ namespace MmorpgClient.UI.Ugui.Tournament
                 _ => -1,
             };
 
-            string[] titles = { "赛季报名", "宽窗海选", "全服淘汰赛", "封榜发奖" };
+            string[] titles = { UiText.Get(UiTextIds.GAME_TOURNAMENT_0090), UiText.Get(UiTextIds.GAME_TOURNAMENT_0091), UiText.Get(UiTextIds.GAME_TOURNAMENT_0092), UiText.Get(UiTextIds.GAME_TOURNAMENT_0093) };
             float colW = (_stageRailRoot.sizeDelta.x) / 4f;
             ulong remMs = overview != null ? _model.ComputeStageRemainingMs(overview, nowRealtimeSeconds) : 0UL;
-            string activeCd = remMs > 0 ? $"剩余 {TournamentFormatting.FormatCountdown(remMs)}" : "进行中";
+            string activeCd = remMs > 0 ? UiText.Format(UiTextIds.UI_TOURNAMENT_0042,TournamentFormatting.FormatCountdown(remMs)) : UiText.Get(UiTextIds.GAME_FESTIVALBEAST_0121);
 
             for (int i = 0; i < 4; i++)
             {
@@ -329,7 +330,7 @@ namespace MmorpgClient.UI.Ugui.Tournament
 
                 TournamentArtCatalog.Label($"StageTitle_{i}", _stageRailRoot, x + 52f, 10f, 160f, 28f,
                     titles[i], 20f, active ? TournamentArtCatalog.JadeDeep : TournamentArtCatalog.Muted, bold: true);
-                string sub = active ? activeCd : (done ? "已完成" : "即将开启");
+                string sub = active ? activeCd : (done ? UiText.Get(UiTextIds.UI_GAMEPLAY_0864) : UiText.Get(UiTextIds.GAME_FESTIVALBEAST_0120));
                 var subLbl = TournamentArtCatalog.Label($"StageSub_{i}", _stageRailRoot, x + 52f, 38f, 175f, 22f,
                     sub, 14f, active ? TournamentArtCatalog.GoldTagText : TournamentArtCatalog.Muted);
                 if (active) _activeStageSubLabel = subLbl;
@@ -341,11 +342,11 @@ namespace MmorpgClient.UI.Ugui.Tournament
             TournamentArtCatalog.ClearChildren(_tabBarRoot);
             (TournamentTab tab, string label)[] tabs =
             {
-                (TournamentTab.Overview, "赛事总览"),
-                (TournamentTab.Squad, "我的战队"),
-                (TournamentTab.Standings, "全服榜与对阵"),
-                (TournamentTab.Rewards, "赛季奖励"),
-                (TournamentTab.Hall, "冠军殿堂"),
+                (TournamentTab.Overview, UiText.Get(UiTextIds.UI_TOURNAMENT_0050)),
+                (TournamentTab.Squad, UiText.Get(UiTextIds.UI_TOURNAMENT_0051)),
+                (TournamentTab.Standings, UiText.Get(UiTextIds.UI_TOURNAMENT_0052)),
+                (TournamentTab.Rewards, UiText.Get(UiTextIds.GAME_TOURNAMENT_0187)),
+                (TournamentTab.Hall, UiText.Get(UiTextIds.UI_TOURNAMENT_0053)),
             };
 
             float x = 0f;
@@ -373,7 +374,7 @@ namespace MmorpgClient.UI.Ugui.Tournament
 
             // 右侧手动刷新按钮
             TournamentArtCatalog.FlatButton("RefreshBtn", _tabBarRoot, InnerW - 110f, 8f, 110f, 36f,
-                _lastBusy ? "同步中…" : "刷新",
+                _lastBusy ? UiText.Get(UiTextIds.UI_TEAM_0111) : UiText.Get(UiTextIds.UI_BATTLE_0456),
                 TournamentArtCatalog.Ivory, TournamentArtCatalog.Line, TournamentArtCatalog.JadeDeep,
                 () => RefreshOverviewRequested?.Invoke(),
                 interactable: !_lastBusy, fontSize: 16f);
@@ -401,15 +402,15 @@ namespace MmorpgClient.UI.Ugui.Tournament
 
             if (_model.ShowNotOpenState || (overview != null && overview.HasSeason && !overview.IsEnabled))
             {
-                RenderEmptyState("群仙问道赛 · 敬请期待",
-                    "本赛季暂未开启，开放时间以全服赛季公告为准。");
+                RenderEmptyState(UiText.Get(UiTextIds.UI_TOURNAMENT_0054),
+                    UiText.Get(UiTextIds.UI_TOURNAMENT_0055));
                 return;
             }
 
             if (overview == null)
             {
-                RenderEmptyState("正在同步群仙问道赛…",
-                    "请稍候，正在拉取最新赛季赛程、战队名册与全服荣誉。");
+                RenderEmptyState(UiText.Get(UiTextIds.UI_TOURNAMENT_0056),
+                    UiText.Get(UiTextIds.UI_TOURNAMENT_0057));
                 return;
             }
 
@@ -464,40 +465,40 @@ namespace MmorpgClient.UI.Ugui.Tournament
             uint maxQual = season.QualifierMaxMatches == 0 ? 6u : season.QualifierMaxMatches;
             uint minPart = season.ParticipationMinMatches == 0 ? 2u : season.ParticipationMinMatches;
             ulong remMs = _model.ComputeStageRemainingMs(overview, nowRealtimeSeconds);
-            string cd = remMs > 0 ? $"剩余 {TournamentFormatting.FormatCountdown(remMs)}" : "进行中";
+            string cd = remMs > 0 ? UiText.Format(UiTextIds.UI_TOURNAMENT_0042,TournamentFormatting.FormatCountdown(remMs)) : UiText.Get(UiTextIds.GAME_FESTIVALBEAST_0121);
 
             // 左上主视觉卡（310px 高）
             var hero = TournamentArtCatalog.BorderedCard("HeroCard", _pageRoot, 0f, 0f, leftW, 310f,
                 TournamentArtCatalog.Paper, TournamentArtCatalog.Gold, 2f);
-            string kicker = !string.IsNullOrEmpty(season.SeasonName) ? season.SeasonName : $"第 {season.SeasonId} 赛季 · 群仙问道赛";
+            string kicker = !string.IsNullOrEmpty(season.SeasonName) ? season.SeasonName : UiText.Format(UiTextIds.UI_TOURNAMENT_0058,season.SeasonId);
             string heroTitle, heroCopy, stageTag, sealCaption;
             switch (season.Stage)
             {
                 case TournamentStage.Qualifier:
-                    heroTitle = "七日海选，随心应战";
-                    heroCopy = $"宽时间窗内任意组队完成最多 {maxQual} 场积分赛，使用本人真实装备、技能与出战灵兽上阵。";
+                    heroTitle = UiText.Get(UiTextIds.UI_TOURNAMENT_0059);
+                    heroCopy = UiText.Format(UiTextIds.UI_TOURNAMENT_0060,maxQual);
                     stageTag = overview.HasSquad
-                        ? $"海选积分赛 · 已打 {overview.MySquad.QualifierPlayed}/{maxQual} 场"
-                        : $"宽窗海选 · {cd}";
-                    sealCaption = "问道开战";
+                        ? UiText.Format(UiTextIds.UI_TOURNAMENT_0061,overview.MySquad.QualifierPlayed,maxQual)
+                        : UiText.Format(UiTextIds.UI_TOURNAMENT_0062,cd);
+                    sealCaption = UiText.Get(UiTextIds.UI_TOURNAMENT_0063);
                     break;
                 case TournamentStage.Knockout:
-                    heroTitle = "全服争锋，冠军将见";
-                    heroCopy = "晋级战队周末单败角逐，焦点赛事全服 L2 公开观战，精彩战报完整留存。";
-                    stageTag = season.KnockoutTeamCount > 0 ? $"{season.KnockoutTeamCount} 强淘汰赛 · {cd}" : $"全服淘汰赛 · {cd}";
-                    sealCaption = "全服围观";
+                    heroTitle = UiText.Get(UiTextIds.UI_TOURNAMENT_0064);
+                    heroCopy = UiText.Get(UiTextIds.UI_TOURNAMENT_0065);
+                    stageTag = season.KnockoutTeamCount > 0 ? UiText.Format(UiTextIds.UI_TOURNAMENT_0066,season.KnockoutTeamCount,cd) : UiText.Format(UiTextIds.UI_TOURNAMENT_0067,cd);
+                    sealCaption = UiText.Get(UiTextIds.UI_TOURNAMENT_0068);
                     break;
                 case TournamentStage.Settled:
-                    heroTitle = "本季总冠军，荣耀留名";
-                    heroCopy = "冠军战队永久铭刻冠军殿堂；所有完赛与免费助威命中道友均可领取绑定赛季奖励。";
-                    stageTag = $"封榜发奖 · {cd}";
-                    sealCaption = "荣耀封榜";
+                    heroTitle = UiText.Get(UiTextIds.UI_TOURNAMENT_0069);
+                    heroCopy = UiText.Get(UiTextIds.UI_TOURNAMENT_0070);
+                    stageTag = UiText.Format(UiTextIds.UI_TOURNAMENT_0071,cd);
+                    sealCaption = UiText.Get(UiTextIds.UI_TOURNAMENT_0072);
                     break;
                 default:
-                    heroTitle = "召集同道，共赴问道之约";
-                    heroCopy = $"{teamSize} 人首发 + {subSlots} 名替补，全服跨区自由组队。海选 7 天宽窗，打满 {minPart} 场即得参赛保底。";
-                    stageTag = $"报名中 · {cd}";
-                    sealCaption = "同道集结";
+                    heroTitle = UiText.Get(UiTextIds.UI_TOURNAMENT_0073);
+                    heroCopy = UiText.Format(UiTextIds.UI_TOURNAMENT_0074,teamSize,subSlots,minPart);
+                    stageTag = UiText.Format(UiTextIds.UI_TOURNAMENT_0044,cd);
+                    sealCaption = UiText.Get(UiTextIds.UI_TOURNAMENT_0075);
                     break;
             }
 
@@ -510,7 +511,7 @@ namespace MmorpgClient.UI.Ugui.Tournament
             _heroStageTagLabel = TournamentArtCatalog.Label("Text", tagCard, 8f, 0f, 244f, 34f,
                 stageTag, 15f, TournamentArtCatalog.GoldTagText, TextAlignmentOptions.Center, bold: true);
             TournamentArtCatalog.Tag("HeroFreeTag", hero, 302f, 232f, 112f, 34f,
-                "免费报名", TournamentArtCatalog.TagGreenBg, TournamentArtCatalog.Jade, TournamentArtCatalog.TagGreenText, 15f);
+                UiText.Get(UiTextIds.UI_TOURNAMENT_0076), TournamentArtCatalog.TagGreenBg, TournamentArtCatalog.Jade, TournamentArtCatalog.TagGreenText, 15f);
 
             // 右侧太极玉章装饰
             var seal = TournamentArtCatalog.BorderedCard("JadeSeal", hero, leftW - 244f, 36f, 212f, 212f,
@@ -530,48 +531,48 @@ namespace MmorpgClient.UI.Ugui.Tournament
 
             if (season.Stage == TournamentStage.Registration)
             {
-                TournamentArtCatalog.Label("LTitle", subLeft, 22f, 18f, subW - 44f, 34f, "轻松参赛", 23f, TournamentArtCatalog.JadeDeep, bold: true);
+                TournamentArtCatalog.Label("LTitle", subLeft, 22f, 18f, subW - 44f, 34f, UiText.Get(UiTextIds.UI_TOURNAMENT_0077), 23f, TournamentArtCatalog.JadeDeep, bold: true);
                 TournamentArtCatalog.Label("LBody", subLeft, 22f, 64f, subW - 44f, 176f,
-                    $"{teamSize}V{teamSize} 真实养成 · {subSlots} 名替补随时顶上\n"
-                    + $"7 天宽窗海选，自由完赛至多 {maxQual} 场\n"
-                    + $"完赛 {minPart} 场可得绑定重铸砂与悟道残页\n"
-                    + $"当前全服已锁定报名：{season.RegisteredSquadCount} 支战队",
+                    UiText.Format(UiTextIds.UI_TOURNAMENT_0078,teamSize,teamSize,subSlots)
+                    + UiText.Format(UiTextIds.UI_TOURNAMENT_0079,maxQual)
+                    + UiText.Format(UiTextIds.UI_TOURNAMENT_0080,minPart)
+                    + UiText.Format(UiTextIds.UI_TOURNAMENT_0081,season.RegisteredSquadCount),
                     17f, TournamentArtCatalog.Ink, wrap: true);
 
-                TournamentArtCatalog.Label("RTitle", subRight, 22f, 18f, subW - 44f, 34f, "上届冠军", 23f, TournamentArtCatalog.JadeDeep, bold: true);
+                TournamentArtCatalog.Label("RTitle", subRight, 22f, 18f, subW - 44f, 34f, UiText.Get(UiTextIds.UI_TOURNAMENT_0082), 23f, TournamentArtCatalog.JadeDeep, bold: true);
                 var prev = overview.HallOfFame.Count > 0 ? overview.HallOfFame[0] : null;
                 if (prev != null && !string.IsNullOrEmpty(prev.ChampionSquadName))
                 {
                     TournamentArtCatalog.Label("ChampName", subRight, 22f, 68f, subW - 44f, 48f,
                         prev.ChampionSquadName, 32f, TournamentArtCatalog.Jade, bold: true);
                     TournamentArtCatalog.Label("ChampMembers", subRight, 22f, 126f, subW - 44f, 62f,
-                        !string.IsNullOrEmpty(prev.ChampionMemberSummary) ? prev.ChampionMemberSummary : "以同道之名，永久留名冠军殿堂。",
+                        !string.IsNullOrEmpty(prev.ChampionMemberSummary) ? prev.ChampionMemberSummary : UiText.Get(UiTextIds.UI_TOURNAMENT_0083),
                         16f, TournamentArtCatalog.Muted, wrap: true);
                 }
                 else
                 {
                     TournamentArtCatalog.Label("ChampEmpty", subRight, 22f, 76f, subW - 44f, 92f,
-                        "首届全服总冠军虚位以待，快召集同伴留名青史！", 18f, TournamentArtCatalog.Muted, wrap: true);
+                        UiText.Get(UiTextIds.UI_TOURNAMENT_0084), 18f, TournamentArtCatalog.Muted, wrap: true);
                 }
                 TournamentArtCatalog.FlatButton("OpenHallBtn", subRight, 22f, subH - 58f, 168f, 40f,
-                    "查看冠军殿堂", TournamentArtCatalog.Ivory, TournamentArtCatalog.Line, TournamentArtCatalog.JadeDeep,
+                    UiText.Get(UiTextIds.UI_TOURNAMENT_0085), TournamentArtCatalog.Ivory, TournamentArtCatalog.Line, TournamentArtCatalog.JadeDeep,
                     () => SwitchTab(TournamentTab.Hall), fontSize: 16f);
             }
             else if (season.Stage == TournamentStage.Qualifier)
             {
-                TournamentArtCatalog.Label("LTitle", subLeft, 22f, 16f, subW - 44f, 34f, "当前海选前 5 强", 22f, TournamentArtCatalog.JadeDeep, bold: true);
+                TournamentArtCatalog.Label("LTitle", subLeft, 22f, 16f, subW - 44f, 34f, UiText.Get(UiTextIds.UI_TOURNAMENT_0086), 22f, TournamentArtCatalog.JadeDeep, bold: true);
                 if (standings == null)
                 {
                     TournamentArtCatalog.Label("LoadingTop", subLeft, 22f, 74f, subW - 44f, 40f,
-                        "点击刷新拉取当前海选积分前五强", 16f, TournamentArtCatalog.Muted);
+                        UiText.Get(UiTextIds.UI_TOURNAMENT_0087), 16f, TournamentArtCatalog.Muted);
                     TournamentArtCatalog.FlatButton("LoadStandingsBtn", subLeft, 22f, 130f, 164f, 38f,
-                        "拉取海选榜", TournamentArtCatalog.Ivory, TournamentArtCatalog.Line, TournamentArtCatalog.JadeDeep,
+                        UiText.Get(UiTextIds.UI_TOURNAMENT_0088), TournamentArtCatalog.Ivory, TournamentArtCatalog.Line, TournamentArtCatalog.JadeDeep,
                         () => RequestStandingsRequested?.Invoke(0u, 1u), interactable: !isBusy, fontSize: 16f);
                 }
                 else if (standings.Standings.Count == 0)
                 {
                     TournamentArtCatalog.Label("EmptyTop", subLeft, 22f, 76f, subW - 44f, 40f,
-                        "暂未产生海选战绩，快去打响首战！", 16f, TournamentArtCatalog.Muted);
+                        UiText.Get(UiTextIds.UI_TOURNAMENT_0089), 16f, TournamentArtCatalog.Muted);
                 }
                 else
                 {
@@ -583,22 +584,22 @@ namespace MmorpgClient.UI.Ugui.Tournament
                         TournamentArtCatalog.Label($"TopName_{i}", subLeft, 22f, rowY, subW - 126f, 32f,
                             $"{i + 1}  {sq.Name}", 16f, TournamentArtCatalog.Ink, bold: i < 3);
                         TournamentArtCatalog.Label($"TopPts_{i}", subLeft, subW - 104f, rowY, 82f, 32f,
-                            $"{sq.QualifierPoints} 分", 16f, TournamentArtCatalog.Jade, TextAlignmentOptions.MidlineRight, bold: true);
+                            UiText.Format(UiTextIds.UI_TOURNAMENT_0090,sq.QualifierPoints), 16f, TournamentArtCatalog.Jade, TextAlignmentOptions.MidlineRight, bold: true);
                     }
                 }
-                RenderFeaturedSpectateCard(subRight, subW, subH, overview, "精选对局");
+                RenderFeaturedSpectateCard(subRight, subW, subH, overview, UiText.Get(UiTextIds.UI_TOURNAMENT_0091));
             }
             else if (season.Stage == TournamentStage.Knockout)
             {
-                RenderFeaturedSpectateCard(subLeft, subW, subH, overview, "焦点激战中");
+                RenderFeaturedSpectateCard(subLeft, subW, subH, overview, UiText.Get(UiTextIds.UI_TOURNAMENT_0092));
 
-                TournamentArtCatalog.Label("RTitle", subRight, 22f, 18f, subW - 44f, 34f, "淘汰赛动态对阵", 22f, TournamentArtCatalog.JadeDeep, bold: true);
+                TournamentArtCatalog.Label("RTitle", subRight, 22f, 18f, subW - 44f, 34f, UiText.Get(UiTextIds.UI_TOURNAMENT_0093), 22f, TournamentArtCatalog.JadeDeep, bold: true);
                 string bracketInfo = season.KnockoutTeamCount >= 2
-                    ? $"本季共 {season.KnockoutTeamCount} 强晋级单败淘汰，所有焦点局均开放全服 L2 观战。"
-                    : "本季有效报名战队不足 2 支，未开启淘汰赛；完赛战队将按保底档发奖。";
+                    ? UiText.Format(UiTextIds.UI_TOURNAMENT_0094,season.KnockoutTeamCount)
+                    : UiText.Get(UiTextIds.UI_TOURNAMENT_0095);
                 TournamentArtCatalog.Label("RBody", subRight, 22f, 64f, subW - 44f, 110f, bracketInfo, 17f, TournamentArtCatalog.Ink, wrap: true);
                 TournamentArtCatalog.ArtButton("OpenBracketBtn", subRight, 22f, subH - 64f, 200f, 44f,
-                    "查看淘汰对阵树", () =>
+                    UiText.Get(UiTextIds.UI_TOURNAMENT_0096), () =>
                     {
                         _model.BoardMode = TournamentBoardMode.Bracket;
                         SwitchTab(TournamentTab.Standings);
@@ -606,20 +607,20 @@ namespace MmorpgClient.UI.Ugui.Tournament
             }
             else
             {
-                TournamentArtCatalog.Label("LTitle", subLeft, 22f, 18f, subW - 44f, 34f, "本季全服总冠军", 22f, TournamentArtCatalog.JadeDeep, bold: true);
-                string cName = !string.IsNullOrEmpty(season.ChampionSquadName) ? season.ChampionSquadName : "本季无冠军产生";
+                TournamentArtCatalog.Label("LTitle", subLeft, 22f, 18f, subW - 44f, 34f, UiText.Get(UiTextIds.UI_TOURNAMENT_0097), 22f, TournamentArtCatalog.JadeDeep, bold: true);
+                string cName = !string.IsNullOrEmpty(season.ChampionSquadName) ? season.ChampionSquadName : UiText.Get(UiTextIds.UI_TOURNAMENT_0098);
                 TournamentArtCatalog.Label("ChampName", subLeft, 22f, 68f, subW - 44f, 48f, cName, 30f, TournamentArtCatalog.Jade, bold: true);
                 TournamentArtCatalog.Label("ChampMem", subLeft, 22f, 128f, subW - 44f, 90f,
-                    !string.IsNullOrEmpty(season.ChampionMemberSummary) ? season.ChampionMemberSummary : "已收录至历届冠军殿堂。",
+                    !string.IsNullOrEmpty(season.ChampionMemberSummary) ? season.ChampionMemberSummary : UiText.Get(UiTextIds.UI_TOURNAMENT_0099),
                     16f, TournamentArtCatalog.Muted, wrap: true);
 
-                TournamentArtCatalog.Label("RTitle", subRight, 22f, 18f, subW - 44f, 34f, "我的本季荣誉", 22f, TournamentArtCatalog.JadeDeep, bold: true);
+                TournamentArtCatalog.Label("RTitle", subRight, 22f, 18f, subW - 44f, 34f, UiText.Get(UiTextIds.UI_TOURNAMENT_0100), 22f, TournamentArtCatalog.JadeDeep, bold: true);
                 string myHonor = overview.HasSquad && overview.MySquad.FinalRank > 0
-                    ? $"最终名次：第 {overview.MySquad.FinalRank} 名"
-                    : (overview.MyRewards.Count > 0 ? "已获得本季赛季/助威奖励" : "本季未上榜，期待下季再战");
+                    ? UiText.Format(UiTextIds.UI_TOURNAMENT_0101,overview.MySquad.FinalRank)
+                    : (overview.MyRewards.Count > 0 ? UiText.Get(UiTextIds.UI_TOURNAMENT_0102) : UiText.Get(UiTextIds.UI_TOURNAMENT_0103));
                 TournamentArtCatalog.Label("HonorSummary", subRight, 22f, 70f, subW - 44f, 44f, myHonor, 22f, TournamentArtCatalog.Jade, bold: true);
                 TournamentArtCatalog.ArtButton("ViewRewardsBtn", subRight, 22f, subH - 64f, 180f, 44f,
-                    "查看赛季奖励", () => SwitchTab(TournamentTab.Rewards), primary: true, fontSize: 18f);
+                    UiText.Get(UiTextIds.UI_TOURNAMENT_0104), () => SwitchTab(TournamentTab.Rewards), primary: true, fontSize: 18f);
             }
 
             // 右侧我的战队 / 行动卡（全高 592px）
@@ -642,20 +643,20 @@ namespace MmorpgClient.UI.Ugui.Tournament
             if (live == null)
             {
                 TournamentArtCatalog.Label("NoLive", card, 22f, 78f, w - 44f, 80f,
-                    "当前暂无进行中的全服精选对局，开战后将在此实时显示并支持一键观战。", 16f, TournamentArtCatalog.Muted, wrap: true);
+                    UiText.Get(UiTextIds.UI_TOURNAMENT_0105), 16f, TournamentArtCatalog.Muted, wrap: true);
                 return;
             }
-            string aName = !string.IsNullOrEmpty(live.SquadAName) ? live.SquadAName : $"战队 #{live.SquadAId}";
-            string bName = !string.IsNullOrEmpty(live.SquadBName) ? live.SquadBName : $"战队 #{live.SquadBId}";
+            string aName = !string.IsNullOrEmpty(live.SquadAName) ? live.SquadAName : UiText.Format(UiTextIds.UI_TOURNAMENT_0006,live.SquadAId);
+            string bName = !string.IsNullOrEmpty(live.SquadBName) ? live.SquadBName : UiText.Format(UiTextIds.UI_TOURNAMENT_0006,live.SquadBId);
             string roundDesc = live.Phase == TournamentMatchPhase.Knockout
-                ? $"{TournamentFormatting.KnockoutRoundTitle(overview.Season.KnockoutTeamCount, live.RoundIndex)} · 全服 L2 公开观战"
-                : "海选赛 · 全服公开观战";
+                ? UiText.Format(UiTextIds.UI_TOURNAMENT_0106,TournamentFormatting.KnockoutRoundTitle(overview.Season.KnockoutTeamCount, live.RoundIndex))
+                : UiText.Get(UiTextIds.UI_TOURNAMENT_0107);
             TournamentArtCatalog.Label("MatchVs", card, 22f, 68f, w - 44f, 42f,
-                $"{aName}  对阵  {bName}", 20f, TournamentArtCatalog.Ink, bold: true);
+                UiText.Format(UiTextIds.UI_TOURNAMENT_0108,aName,bName), 20f, TournamentArtCatalog.Ink, bold: true);
             TournamentArtCatalog.Label("MatchDesc", card, 22f, 114f, w - 44f, 32f, roundDesc, 15f, TournamentArtCatalog.Muted);
             ulong bid = live.BattleId;
             TournamentArtCatalog.ArtButton("WatchLiveBtn", card, 22f, h - 64f, 178f, 44f,
-                "立即围观", () => WatchBattleClicked?.Invoke(bid), primary: true, fontSize: 18f);
+                UiText.Get(UiTextIds.UI_TOURNAMENT_0109), () => WatchBattleClicked?.Invoke(bid), primary: true, fontSize: 18f);
         }
 
         private void RenderOverviewActionCard(TournamentOverviewSnapshot overview, float x, float w, float h, ulong playerId, bool isBusy)
@@ -666,16 +667,16 @@ namespace MmorpgClient.UI.Ugui.Tournament
 
             if (!overview.HasSquad)
             {
-                TournamentArtCatalog.Label("Title", card, 24f, 20f, 280f, 40f, "我的赛事状态", 28f, TournamentArtCatalog.JadeDeep, bold: true);
-                TournamentArtCatalog.Tag("StateTag", card, w - 122f, 24f, 98f, 30f, "尚未入队",
+                TournamentArtCatalog.Label("Title", card, 24f, 20f, 280f, 40f, UiText.Get(UiTextIds.UI_TOURNAMENT_0110), 28f, TournamentArtCatalog.JadeDeep, bold: true);
+                TournamentArtCatalog.Tag("StateTag", card, w - 122f, 24f, 98f, 30f, UiText.Get(UiTextIds.UI_TEAM_0106),
                     TournamentArtCatalog.GoldTagBg, TournamentArtCatalog.Gold, TournamentArtCatalog.GoldTagText, 14f);
                 TournamentArtCatalog.Label("Sub", card, 24f, 70f, w - 48f, 32f,
-                    "创建属于你的固定战队，或同意来自道友的跨区邀请。", 16f, TournamentArtCatalog.Muted);
+                    UiText.Get(UiTextIds.UI_TOURNAMENT_0111), 16f, TournamentArtCatalog.Muted);
 
                 if (overview.PendingInvites.Count > 0)
                 {
                     TournamentArtCatalog.Label("InvTitle", card, 24f, 112f, w - 48f, 28f,
-                        $"收到的战队邀请（{overview.PendingInvites.Count} 条）", 17f, TournamentArtCatalog.JadeDeep, bold: true);
+                        UiText.Format(UiTextIds.UI_TOURNAMENT_0112,overview.PendingInvites.Count), 17f, TournamentArtCatalog.JadeDeep, bold: true);
                     int show = Math.Min(3, overview.PendingInvites.Count);
                     for (int i = 0; i < show; i++)
                     {
@@ -684,20 +685,20 @@ namespace MmorpgClient.UI.Ugui.Tournament
                         var row = TournamentArtCatalog.BorderedCard($"Inv_{i}", card, 24f, iy, w - 48f, 74f,
                             TournamentArtCatalog.Ivory, TournamentArtCatalog.Line, 1.2f);
                         TournamentArtCatalog.Label("Name", row, 14f, 10f, w - 230f, 28f, inv.SquadName, 18f, TournamentArtCatalog.JadeDeep, bold: true);
-                        string inviter = !string.IsNullOrEmpty(inv.InviterName) ? inv.InviterName : $"队长 #{inv.InviterPlayerId}";
+                        string inviter = !string.IsNullOrEmpty(inv.InviterName) ? inv.InviterName : UiText.Format(UiTextIds.UI_TOURNAMENT_0113,inv.InviterPlayerId);
                         TournamentArtCatalog.Label("Meta", row, 14f, 40f, w - 230f, 24f,
-                            $"{inviter} · 当前 {inv.CurrentMemberCount}/{inv.RosterMaxSize} 人", 14f, TournamentArtCatalog.Muted);
+                            UiText.Format(UiTextIds.UI_TOURNAMENT_0114,inviter,inv.CurrentMemberCount,inv.RosterMaxSize), 14f, TournamentArtCatalog.Muted);
                         ulong sid = inv.SquadId;
-                        TournamentArtCatalog.ArtButton("Accept", row, w - 216f, 17f, 74f, 38f, "同意",
+                        TournamentArtCatalog.ArtButton("Accept", row, w - 216f, 17f, 74f, 38f, UiText.Get(UiTextIds.UI_GUILD_0268),
                             () => RespondInviteClicked?.Invoke(sid, true), primary: true, interactable: !isBusy, fontSize: 16f);
-                        TournamentArtCatalog.ArtButton("Decline", row, w - 134f, 17f, 74f, 38f, "拒绝",
+                        TournamentArtCatalog.ArtButton("Decline", row, w - 134f, 17f, 74f, 38f, UiText.Get(UiTextIds.BATTLE_CHALLENGE_DECLINE),
                             () => RespondInviteClicked?.Invoke(sid, false), primary: false, interactable: !isBusy, fontSize: 16f);
                     }
                 }
                 else
                 {
                     TournamentArtCatalog.Label("NoInv", card, 24f, 160f, w - 48f, 40f,
-                        "暂未收到战队邀请。", 16f, TournamentArtCatalog.Muted, TextAlignmentOptions.Center);
+                        UiText.Get(UiTextIds.UI_TOURNAMENT_0115), 16f, TournamentArtCatalog.Muted, TextAlignmentOptions.Center);
                 }
 
                 RenderPrimaryCtaFooter(card, w, h, cta, overview);
@@ -705,7 +706,7 @@ namespace MmorpgClient.UI.Ugui.Tournament
             }
 
             var sq = overview.MySquad;
-            TournamentArtCatalog.Label("Title", card, 24f, 20f, 240f, 40f, "我的战队", 28f, TournamentArtCatalog.JadeDeep, bold: true);
+            TournamentArtCatalog.Label("Title", card, 24f, 20f, 240f, 40f, UiText.Get(UiTextIds.UI_TOURNAMENT_0051), 28f, TournamentArtCatalog.JadeDeep, bold: true);
             TournamentArtCatalog.Tag("StateTag", card, w - 140f, 24f, 116f, 30f,
                 TournamentFormatting.SquadStateDisplayName(sq.State),
                 TournamentArtCatalog.GoldTagBg, TournamentArtCatalog.Gold, TournamentArtCatalog.GoldTagText, 14f);
@@ -715,9 +716,9 @@ namespace MmorpgClient.UI.Ugui.Tournament
             TournamentArtCatalog.EmblemBadge("SqEmblem", summary, 12f, 14f, 48f, sq.EmblemId);
             TournamentArtCatalog.Label("SqName", summary, 68f, 10f, w - 232f, 30f, sq.Name, 21f, TournamentArtCatalog.JadeDeep, bold: true);
             TournamentArtCatalog.Label("SqId", summary, 68f, 42f, w - 232f, 24f,
-                $"战队编号 {sq.SquadId} · {TournamentFormatting.GetEmblemInfo(sq.EmblemId).Name}旗", 14f, TournamentArtCatalog.Muted);
+                UiText.Format(UiTextIds.UI_TOURNAMENT_0116,sq.SquadId,TournamentFormatting.GetEmblemInfo(sq.EmblemId).Name), 14f, TournamentArtCatalog.Muted);
             TournamentArtCatalog.Tag("RoleBadge", summary, w - 160f, 22f, 96f, 30f,
-                overview.IsCaptain(playerId) ? "你是队长" : "你是队员",
+                overview.IsCaptain(playerId) ? UiText.Get(UiTextIds.UI_CORELOOP_0049) : UiText.Get(UiTextIds.UI_TEAM_0105),
                 TournamentArtCatalog.Ivory, TournamentArtCatalog.Jade, TournamentArtCatalog.JadeDeep, 14f);
 
             // 成员头像排（自适应 4 人，兼容未来更多成员截断展示）
@@ -731,7 +732,7 @@ namespace MmorpgClient.UI.Ugui.Tournament
                 var portrait = m != null ? TournamentArtCatalog.ResolveMemberPortrait(m, _resolveCharacterId) : null;
                 TournamentArtCatalog.AvatarMedallion($"Av_{i}", card, cx + (cellW - 72f) * 0.5f, 174f, 72f, portrait, isEmptySlot: m == null);
                 string caption = m == null
-                    ? "空位"
+                    ? UiText.Get(UiTextIds.UI_TOURNAMENT_0117)
                     : $"{TournamentFormatting.MemberRoleDisplayName(m.Role)} · {DisplayMemberName(m)}";
                 TournamentArtCatalog.Label($"AvCap_{i}", card, cx + 2f, 252f, cellW - 4f, 24f,
                     caption, 13f, TournamentArtCatalog.Muted, TextAlignmentOptions.Center);
@@ -744,10 +745,10 @@ namespace MmorpgClient.UI.Ugui.Tournament
             TournamentArtCatalog.Box("RecBot", card, 24f, 344f, w - 48f, 1.2f, TournamentArtCatalog.Line);
 
             string rankHint = sq.FinalRank > 0
-                ? $"本季最终名次：第 {sq.FinalRank} 名 · 助威人气 {sq.CheerCount}"
+                ? UiText.Format(UiTextIds.UI_TOURNAMENT_0118,sq.FinalRank,sq.CheerCount)
                 : (sq.SeedRank > 0
-                    ? $"海选定档：#{sq.SeedRank} · 助威人气 {sq.CheerCount}"
-                    : $"本季进度与战绩按服务端快照刷新 · 助威人气 {sq.CheerCount}");
+                    ? UiText.Format(UiTextIds.UI_TOURNAMENT_0119,sq.SeedRank,sq.CheerCount)
+                    : UiText.Format(UiTextIds.UI_TOURNAMENT_0120,sq.CheerCount));
             TournamentArtCatalog.Label("RankHint", card, 24f, 360f, w - 48f, 48f,
                 rankHint, 15f, TournamentArtCatalog.Muted, wrap: true);
 
@@ -815,13 +816,13 @@ namespace MmorpgClient.UI.Ugui.Tournament
                     TournamentArtCatalog.CardBg, TournamentArtCatalog.Line, 1.5f);
                 TournamentArtCatalog.SpriteBox("Taiji", card, (card.sizeDelta.x - 84f) * 0.5f, 44f, 84f, 84f, "taiji-badge", preserveAspect: true);
                 TournamentArtCatalog.Label("H", card, 40f, 148f, card.sizeDelta.x - 80f, 44f,
-                    "还没有加入战队", 30f, TournamentArtCatalog.JadeDeep, TextAlignmentOptions.Center, bold: true);
+                    UiText.Get(UiTextIds.UI_TOURNAMENT_0121), 30f, TournamentArtCatalog.JadeDeep, TextAlignmentOptions.Center, bold: true);
                 TournamentArtCatalog.Label("P", card, 80f, 202f, card.sizeDelta.x - 160f, 64f,
-                    "全服跨区自由组队。创建自己的固定战队，或在「赛事总览」接受道友发来的邀请。", 18f, TournamentArtCatalog.Muted, TextAlignmentOptions.Center, wrap: true);
+                    UiText.Get(UiTextIds.UI_TOURNAMENT_0122), 18f, TournamentArtCatalog.Muted, TextAlignmentOptions.Center, wrap: true);
                 if (overview.Season.Stage == TournamentStage.Registration)
                 {
                     TournamentArtCatalog.ArtButton("CreateFromSquadTab", card, (card.sizeDelta.x - 220f) * 0.5f, 296f, 220f, 52f,
-                        "创建战队", () =>
+                        UiText.Get(UiTextIds.GAME_TOURNAMENT_0204), () =>
                         {
                             _model.OpenCreateModal();
                             SyncModalVisual(overview, _lastBusy);
@@ -843,18 +844,18 @@ namespace MmorpgClient.UI.Ugui.Tournament
             TournamentArtCatalog.EmblemBadge("SqEmblem", head, 20f, 16f, 60f, sq.EmblemId);
             TournamentArtCatalog.Label("SqTitle", head, 92f, 12f, 408f, 40f, sq.Name, 30f, TournamentArtCatalog.JadeDeep, bold: true);
             TournamentArtCatalog.Label("SqMeta", head, 92f, 54f, 408f, 26f,
-                $"战队编号 {sq.SquadId} · {TournamentFormatting.GetEmblemInfo(sq.EmblemId).Name}旗 · {TournamentFormatting.SquadStateDisplayName(sq.State)}",
+                UiText.Format(UiTextIds.UI_TOURNAMENT_0123,sq.SquadId,TournamentFormatting.GetEmblemInfo(sq.EmblemId).Name,TournamentFormatting.SquadStateDisplayName(sq.State)),
                 15f, TournamentArtCatalog.Muted);
-            TournamentArtCatalog.FlatButton("CopyIdBtn", head, 506f, 44f, 72f, 44f, "复制",
+            TournamentArtCatalog.FlatButton("CopyIdBtn", head, 506f, 44f, 72f, 44f, UiText.Get(UiTextIds.UI_TOURNAMENT_0124),
                 TournamentArtCatalog.Ivory, TournamentArtCatalog.Line, TournamentArtCatalog.JadeDeep,
                 () =>
                 {
                     GUIUtility.systemCopyBuffer = sq.SquadId.ToString(CultureInfo.InvariantCulture);
-                    ShowToast($"已复制战队编号 {sq.SquadId}", false, Time.realtimeSinceStartup);
+                    ShowToast(UiText.Format(UiTextIds.UI_TOURNAMENT_0125,sq.SquadId), false, Time.realtimeSinceStartup);
                 }, fontSize: 14f);
             if (isCaptain && season.Stage != TournamentStage.Settled)
             {
-                TournamentArtCatalog.FlatButton("ChangeEmblemBtn", head, 588f, 44f, 100f, 44f, "更换战旗",
+                TournamentArtCatalog.FlatButton("ChangeEmblemBtn", head, 588f, 44f, 100f, 44f, UiText.Get(UiTextIds.UI_TOURNAMENT_0126),
                     TournamentArtCatalog.GoldTagBg, TournamentArtCatalog.Gold, TournamentArtCatalog.GoldTagText,
                     () =>
                     {
@@ -863,8 +864,8 @@ namespace MmorpgClient.UI.Ugui.Tournament
                     }, interactable: !isBusy, fontSize: 14f);
             }
 
-            string rightStats = $"海选战绩 {sq.QualifierWins}胜 {sq.QualifierDraws}平 {sq.QualifierLosses}负   积分 {sq.QualifierPoints}"
-                + (sq.FinalRank > 0 ? $"   最终第 {sq.FinalRank} 名" : (sq.SeedRank > 0 ? $"   海选第 {sq.SeedRank} 名" : string.Empty));
+            string rightStats = UiText.Format(UiTextIds.UI_TOURNAMENT_0127,sq.QualifierWins,sq.QualifierDraws,sq.QualifierLosses,sq.QualifierPoints)
+                + (sq.FinalRank > 0 ? UiText.Format(UiTextIds.UI_TOURNAMENT_0128,sq.FinalRank) : (sq.SeedRank > 0 ? UiText.Format(UiTextIds.UI_TOURNAMENT_0129,sq.SeedRank) : string.Empty));
             TournamentArtCatalog.Label("SqStats", head, InnerW - 620f, 28f, 596f, 36f,
                 rightStats, 18f, TournamentArtCatalog.Jade, TextAlignmentOptions.MidlineRight, bold: true);
 
@@ -886,12 +887,12 @@ namespace MmorpgClient.UI.Ugui.Tournament
                     TournamentArtCatalog.AvatarMedallion("Av", mc, (cardW - 88f) * 0.5f, 18f, 88f, portrait);
                     TournamentArtCatalog.Label("Name", mc, 12f, 114f, cardW - 24f, 30f,
                         DisplayMemberName(m), 20f, TournamentArtCatalog.JadeDeep, TextAlignmentOptions.Center, bold: true);
-                    string zoneLabel = m.ZoneId > 0 ? $"区服 S{m.ZoneId}" : "全服跨区";
+                    string zoneLabel = m.ZoneId > 0 ? UiText.Format(UiTextIds.UI_TOURNAMENT_0130,m.ZoneId) : UiText.Get(UiTextIds.UI_TOURNAMENT_0131);
                     TournamentArtCatalog.Label("Zone", mc, 12f, 146f, cardW - 24f, 24f,
                         $"{zoneLabel} · ID {m.PlayerId}", 14f, TournamentArtCatalog.Muted, TextAlignmentOptions.Center);
 
                     string roleTxt = m.Role == TournamentMemberRole.Captain
-                        ? (m.StarterSlot > 0 ? "队长 · 首发" : "队长 · 替补")
+                        ? (m.StarterSlot > 0 ? UiText.Get(UiTextIds.UI_TOURNAMENT_0132) : UiText.Get(UiTextIds.UI_TOURNAMENT_0133))
                         : TournamentFormatting.MemberRoleDisplayName(m.Role);
                     bool goldTag = m.Role == TournamentMemberRole.Captain;
                     TournamentArtCatalog.Tag("Role", mc, (cardW - 116f) * 0.5f, 176f, 116f, 28f, roleTxt,
@@ -903,7 +904,7 @@ namespace MmorpgClient.UI.Ugui.Tournament
                     {
                         ulong targetId = m.PlayerId;
                         TournamentArtCatalog.FlatButton("KickBtn", mc, (cardW - 104f) * 0.5f, 218f, 104f, 32f,
-                            "移出战队", TournamentArtCatalog.TagRedBg, TournamentArtCatalog.WarnRed, TournamentArtCatalog.WarnRed,
+                            UiText.Get(UiTextIds.UI_TOURNAMENT_0134), TournamentArtCatalog.TagRedBg, TournamentArtCatalog.WarnRed, TournamentArtCatalog.WarnRed,
                             () => LeaveOrKickClicked?.Invoke(targetId), interactable: !isBusy, fontSize: 15f);
                     }
                 }
@@ -913,11 +914,11 @@ namespace MmorpgClient.UI.Ugui.Tournament
                         TournamentArtCatalog.CardAltBg, TournamentArtCatalog.Line, 1.5f);
                     TournamentArtCatalog.AvatarMedallion("PlusAv", emptyCard, (cardW - 84f) * 0.5f, 44f, 84f, null, isEmptySlot: true);
                     TournamentArtCatalog.Label("EmptyLbl", emptyCard, 12f, 144f, cardW - 24f, 30f,
-                        i < teamSize ? "首发空位" : "替补空位", 18f, TournamentArtCatalog.Muted, TextAlignmentOptions.Center, bold: true);
+                        i < teamSize ? UiText.Get(UiTextIds.UI_TOURNAMENT_0135) : UiText.Get(UiTextIds.UI_TOURNAMENT_0136), 18f, TournamentArtCatalog.Muted, TextAlignmentOptions.Center, bold: true);
                     if (isCaptain && unlockedDraft)
                     {
                         TournamentArtCatalog.FlatButton("InviteSlotBtn", emptyCard, (cardW - 128f) * 0.5f, 192f, 128f, 38f,
-                            "邀请队员", TournamentArtCatalog.Ivory, TournamentArtCatalog.Gold, TournamentArtCatalog.JadeDeep,
+                            UiText.Get(UiTextIds.UI_TOURNAMENT_0137), TournamentArtCatalog.Ivory, TournamentArtCatalog.Gold, TournamentArtCatalog.JadeDeep,
                             () =>
                             {
                                 _model.OpenInviteModal();
@@ -931,17 +932,17 @@ namespace MmorpgClient.UI.Ugui.Tournament
             // 战队规则说明卡（左）+ V4 模块 J 赛季荣耀铭牌展示条（右，纯荣誉零战力）
             var rule = TournamentArtCatalog.BorderedCard("SquadRules", _pageRoot, 0f, 390f, 756f, 126f,
                 TournamentArtCatalog.CardBg, TournamentArtCatalog.Line, 1.5f);
-            TournamentArtCatalog.Label("RHead", rule, 20f, 12f, 240f, 28f, "战队规则", 20f, TournamentArtCatalog.JadeDeep, bold: true);
+            TournamentArtCatalog.Label("RHead", rule, 20f, 12f, 240f, 28f, UiText.Get(UiTextIds.UI_TOURNAMENT_0138), 20f, TournamentArtCatalog.JadeDeep, bold: true);
             TournamentArtCatalog.Label("RText", rule, 20f, 44f, 716f, 70f,
-                $"全服跨区组队；每赛季每人限入 1 队，锁定报名后不可换人，替补可任意场次顶替。\n"
-                + $"当前 {sq.MemberCount}/{rosterMax} 人 · 单场出战 {teamSize} 人 · 真实装备、技能与宝宝入场。",
+                UiText.Get(UiTextIds.UI_TOURNAMENT_0139)
+                + UiText.Format(UiTextIds.UI_TOURNAMENT_0140,sq.MemberCount,rosterMax,teamSize),
                 15f, TournamentArtCatalog.Ink, wrap: true);
 
             var honorCard = TournamentArtCatalog.BorderedCard("SquadHonors", _pageRoot, 772f, 390f, InnerW - 772f, 126f,
                 TournamentArtCatalog.CardBg, TournamentArtCatalog.Gold, 1.5f);
             int unlockedHonors = TournamentFormatting.CountUnlockedHonors(sq.HonorBits);
             TournamentArtCatalog.Label("HHead", honorCard, 16f, 10f, InnerW - 804f, 24f,
-                $"赛季荣耀铭牌 · 已点亮 {unlockedHonors}/6（纯荣誉 · 零战力 · 点击查看达成条件）",
+                UiText.Format(UiTextIds.UI_TOURNAMENT_0141,unlockedHonors),
                 15f, TournamentArtCatalog.GoldTagText, bold: true);
             for (int i = 0; i < TournamentFormatting.AllHonors.Length; i++)
             {
@@ -954,7 +955,7 @@ namespace MmorpgClient.UI.Ugui.Tournament
                     TournamentArtCatalog.JadeDeep,
                     () =>
                     {
-                        string st = unlocked ? "已点亮" : "未解锁";
+                        string st = unlocked ? UiText.Get(UiTextIds.UI_TOURNAMENT_0142) : UiText.Get(UiTextIds.UI_RANKED_0126);
                         ShowToast($"【{info.Name}】{st} · {info.ConditionDesc}", isError: false, Time.realtimeSinceStartup);
                     }, fontSize: 12f);
                 var hRect = (RectTransform)hBtn.transform;
@@ -969,14 +970,14 @@ namespace MmorpgClient.UI.Ugui.Tournament
             if (isCaptain && unlockedDraft)
             {
                 rx -= 200f;
-                TournamentArtCatalog.ArtButton("LockRegBtn", _pageRoot, rx, btnY, 200f, 50f, "确认锁定报名",
+                TournamentArtCatalog.ArtButton("LockRegBtn", _pageRoot, rx, btnY, 200f, 50f, UiText.Get(UiTextIds.GAME_TOURNAMENT_0216),
                     () =>
                     {
                         _model.OpenConfirmLockModal();
                         SyncModalVisual(overview, _lastBusy);
                     }, primary: true, interactable: !isBusy && sq.MemberCount >= teamSize, fontSize: 20f);
                 rx -= 166f;
-                TournamentArtCatalog.ArtButton("EditLineupBtn", _pageRoot, rx, btnY, 152f, 50f, "调整首发",
+                TournamentArtCatalog.ArtButton("EditLineupBtn", _pageRoot, rx, btnY, 152f, 50f, UiText.Get(UiTextIds.UI_TOURNAMENT_0143),
                     () =>
                     {
                         _model.OpenLineupModal(sq, teamSize, 0UL, forMatchStart: false);
@@ -985,7 +986,7 @@ namespace MmorpgClient.UI.Ugui.Tournament
                 if (sq.MemberCount < rosterMax)
                 {
                     rx -= 166f;
-                    TournamentArtCatalog.ArtButton("InviteBtn", _pageRoot, rx, btnY, 152f, 50f, "邀请队员",
+                    TournamentArtCatalog.ArtButton("InviteBtn", _pageRoot, rx, btnY, 152f, 50f, UiText.Get(UiTextIds.UI_TOURNAMENT_0137),
                         () =>
                         {
                             _model.OpenInviteModal();
@@ -997,7 +998,7 @@ namespace MmorpgClient.UI.Ugui.Tournament
             else if (isCaptain && season.Stage != TournamentStage.Settled)
             {
                 rx -= 170f;
-                TournamentArtCatalog.ArtButton("EditLineupLockedBtn", _pageRoot, rx, btnY, 170f, 50f, "调整默认首发",
+                TournamentArtCatalog.ArtButton("EditLineupLockedBtn", _pageRoot, rx, btnY, 170f, 50f, UiText.Get(UiTextIds.UI_TOURNAMENT_0144),
                     () =>
                     {
                         _model.OpenLineupModal(sq, teamSize, 0UL, forMatchStart: false);
@@ -1009,7 +1010,7 @@ namespace MmorpgClient.UI.Ugui.Tournament
             {
                 rx -= 196f + 14f;
                 TournamentArtCatalog.V3SkinnedButton("WarmupBtn", _pageRoot, rx, btnY + 1f, 196f, 48f,
-                    "v3-d-warmup-btn", "热身约战",
+                    "v3-d-warmup-btn", UiText.Get(UiTextIds.UI_TOURNAMENT_0145),
                     () =>
                     {
                         _model.OpenWarmupModal(sq, teamSize);
@@ -1020,7 +1021,7 @@ namespace MmorpgClient.UI.Ugui.Tournament
             if (unlockedDraft)
             {
                 TournamentArtCatalog.FlatButton("LeaveSquadBtn", _pageRoot, 0f, btnY + 5f, 148f, 40f,
-                    sq.MemberCount <= 1 ? "解散战队" : "离开战队",
+                    sq.MemberCount <= 1 ? UiText.Get(UiTextIds.UI_TOURNAMENT_0146) : UiText.Get(UiTextIds.UI_TOURNAMENT_0147),
                     TournamentArtCatalog.TagRedBg, TournamentArtCatalog.WarnRed, TournamentArtCatalog.WarnRed,
                     () => LeaveOrKickClicked?.Invoke(0UL), interactable: !isBusy, fontSize: 17f);
             }
@@ -1032,7 +1033,7 @@ namespace MmorpgClient.UI.Ugui.Tournament
         {
             // 双子页签 + 赛季切换
             bool isRanking = _model.BoardMode == TournamentBoardMode.Ranking;
-            TournamentArtCatalog.FlatButton("SubRanking", _pageRoot, 0f, 0f, 156f, 44f, "海选积分榜",
+            TournamentArtCatalog.FlatButton("SubRanking", _pageRoot, 0f, 0f, 156f, 44f, UiText.Get(UiTextIds.UI_TOURNAMENT_0148),
                 isRanking ? TournamentArtCatalog.Jade : TournamentArtCatalog.CardAltBg,
                 isRanking ? TournamentArtCatalog.Gold : TournamentArtCatalog.Line,
                 isRanking ? TournamentArtCatalog.PrimaryBtnText : TournamentArtCatalog.SecondaryBtnText,
@@ -1043,7 +1044,7 @@ namespace MmorpgClient.UI.Ugui.Tournament
                 _lastInviteCandidates, _lastInviteSourceStatus, _lastPredictionBoard, _lastHighlights);
                 }, fontSize: 18f);
 
-            TournamentArtCatalog.FlatButton("SubBracket", _pageRoot, 166f, 0f, 170f, 44f, "淘汰赛对阵树",
+            TournamentArtCatalog.FlatButton("SubBracket", _pageRoot, 166f, 0f, 170f, 44f, UiText.Get(UiTextIds.UI_TOURNAMENT_0149),
                 !isRanking ? TournamentArtCatalog.Jade : TournamentArtCatalog.CardAltBg,
                 !isRanking ? TournamentArtCatalog.Gold : TournamentArtCatalog.Line,
                 !isRanking ? TournamentArtCatalog.PrimaryBtnText : TournamentArtCatalog.SecondaryBtnText,
@@ -1055,7 +1056,7 @@ namespace MmorpgClient.UI.Ugui.Tournament
                 }, fontSize: 18f);
 
             // V3 模块 E：神机问道榜入口（零消耗免费竞猜总榜）
-            TournamentArtCatalog.FlatButton("OpenPredictBoardBtn", _pageRoot, 352f, 0f, 168f, 44f, "神机问道榜",
+            TournamentArtCatalog.FlatButton("OpenPredictBoardBtn", _pageRoot, 352f, 0f, 168f, 44f, UiText.Get(UiTextIds.UI_TOURNAMENT_0150),
                 TournamentArtCatalog.GoldTagBg, TournamentArtCatalog.Gold, TournamentArtCatalog.GoldTagText,
                 () =>
                 {
@@ -1065,7 +1066,7 @@ namespace MmorpgClient.UI.Ugui.Tournament
                 }, interactable: !isBusy, fontSize: 17f);
 
             // V4 模块 I：本季名局录入口（全服公开淘汰赛 Top 10 精选回放）
-            TournamentArtCatalog.FlatButton("OpenHighlightsBtn", _pageRoot, 532f, 0f, 168f, 44f, "本季名局录",
+            TournamentArtCatalog.FlatButton("OpenHighlightsBtn", _pageRoot, 532f, 0f, 168f, 44f, UiText.Get(UiTextIds.UI_TOURNAMENT_0151),
                 TournamentArtCatalog.JadeSoft, TournamentArtCatalog.Jade, TournamentArtCatalog.JadeDeep,
                 () =>
                 {
@@ -1083,7 +1084,7 @@ namespace MmorpgClient.UI.Ugui.Tournament
             }
             var currentChoice = choices[curIdx];
             TournamentArtCatalog.Label("SeasonFilterLbl", _pageRoot, InnerW - 350f, 7f, 70f, 30f,
-                "赛季：", 16f, TournamentArtCatalog.Muted, TextAlignmentOptions.MidlineRight);
+                UiText.Get(UiTextIds.UI_TOURNAMENT_0152), 16f, TournamentArtCatalog.Muted, TextAlignmentOptions.MidlineRight);
             TournamentArtCatalog.FlatButton("SeasonCycleBtn", _pageRoot, InnerW - 274f, 0f, 274f, 44f,
                 choices.Count > 1 ? $"{currentChoice.Label}  ▾" : currentChoice.Label,
                 TournamentArtCatalog.Ivory, TournamentArtCatalog.Line, TournamentArtCatalog.JadeDeep,
@@ -1098,9 +1099,9 @@ namespace MmorpgClient.UI.Ugui.Tournament
 
             if (standings == null)
             {
-                RenderEmptyState("正在拉取全服榜与淘汰赛对阵…", "如未自动加载，请点击下方按钮重试。");
+                RenderEmptyState(UiText.Get(UiTextIds.UI_TOURNAMENT_0153), UiText.Get(UiTextIds.UI_TOURNAMENT_0154));
                 TournamentArtCatalog.ArtButton("RetryStandingsBtn", _pageRoot, (InnerW - 180f) * 0.5f, 390f, 180f, 46f,
-                    "加载全服榜", () => RequestStandingsRequested?.Invoke(_model.SelectedStandingsSeasonId, _model.StandingsPage),
+                    UiText.Get(UiTextIds.UI_TOURNAMENT_0155), () => RequestStandingsRequested?.Invoke(_model.SelectedStandingsSeasonId, _model.StandingsPage),
                     primary: true, interactable: !isBusy, fontSize: 18f);
                 return;
             }
@@ -1112,10 +1113,10 @@ namespace MmorpgClient.UI.Ugui.Tournament
         private void RenderRankingList(TournamentOverviewSnapshot overview, TournamentStandingsSnapshot standings, bool isBusy, bool isCurrentSeason)
         {
             TournamentArtCatalog.Label("BoardHeading", _pageRoot, 0f, 54f, 460f, 36f,
-                "全服海选积分榜", 24f, TournamentArtCatalog.JadeDeep, bold: true);
+                UiText.Get(UiTextIds.UI_TOURNAMENT_0156), 24f, TournamentArtCatalog.JadeDeep, bold: true);
             uint maxQual = standings.Season?.QualifierMaxMatches > 0 ? standings.Season.QualifierMaxMatches : 6u;
             TournamentArtCatalog.Label("BoardRuleHint", _pageRoot, InnerW - 520f, 58f, 520f, 28f,
-                $"共 {standings.TotalSquads} 支参赛战队 · 每队最多 {maxQual} 场 · 胜 3 分 / 平 1 分",
+                UiText.Format(UiTextIds.UI_TOURNAMENT_0157,standings.TotalSquads,maxQual),
                 15f, TournamentArtCatalog.Muted, TextAlignmentOptions.MidlineRight);
 
             var box = TournamentArtCatalog.BorderedCard("StandingsBox", _pageRoot, 0f, 96f, InnerW, 396f,
@@ -1123,7 +1124,7 @@ namespace MmorpgClient.UI.Ugui.Tournament
 
             // 表头
             var th = TournamentArtCatalog.Box("TableHead", box, 2f, 2f, InnerW - 4f, 42f, TournamentArtCatalog.HeaderRowBg).rectTransform;
-            RenderRankingRowColumns(th, "名次", "战队名称", "人数", "胜/平/负", "积分", "助威人气", "操作", isHeader: true);
+            RenderRankingRowColumns(th, UiText.Get(UiTextIds.UI_RANK_0005), UiText.Get(UiTextIds.UI_TOURNAMENT_0158), UiText.Get(UiTextIds.UI_TOURNAMENT_0159), UiText.Get(UiTextIds.UI_TOURNAMENT_0160), UiText.Get(UiTextIds.UI_TOURNAMENT_0161), UiText.Get(UiTextIds.UI_TOURNAMENT_0162), UiText.Get(UiTextIds.UI_GAMEPLAY_0384), isHeader: true);
 
             // 滚动体
             TournamentArtCatalog.CreateScrollView("StandingsScroll", box, 2f, 46f, InnerW - 4f, 346f,
@@ -1139,7 +1140,7 @@ namespace MmorpgClient.UI.Ugui.Tournament
             if (standings.Standings.Count == 0)
             {
                 TournamentArtCatalog.Label("NoSquads", content, 0f, 60f, InnerW - 4f, 40f,
-                    "当前暂无已锁定报名的战队。", 18f, TournamentArtCatalog.Muted, TextAlignmentOptions.Center);
+                    UiText.Get(UiTextIds.UI_TOURNAMENT_0163), 18f, TournamentArtCatalog.Muted, TextAlignmentOptions.Center);
                 y = 140f;
             }
             else
@@ -1153,12 +1154,12 @@ namespace MmorpgClient.UI.Ugui.Tournament
                     TournamentArtCatalog.Box("Sep", rowBg, 0f, 49f, InnerW - 4f, 1f, TournamentArtCatalog.Line);
 
                     bool isMine = overview.HasSquad && overview.MySquad.SquadId == sq.SquadId;
-                    string sqLabel = isMine ? $"{sq.Name}（我的战队）" : sq.Name;
+                    string sqLabel = isMine ? UiText.Format(UiTextIds.UI_TOURNAMENT_0164,sq.Name) : sq.Name;
                     TournamentArtCatalog.EmblemBadge("RowEmblem", rowBg, 96f, 11f, 28f, sq.EmblemId);
                     RenderRankingRowColumns(rowBg,
                         rank.ToString(CultureInfo.InvariantCulture),
                         sqLabel,
-                        $"{sq.MemberCount} 人",
+                        UiText.Format(UiTextIds.UI_TOURNAMENT_0165,sq.MemberCount),
                         $"{sq.QualifierWins}/{sq.QualifierDraws}/{sq.QualifierLosses}",
                         sq.QualifierPoints.ToString(CultureInfo.InvariantCulture),
                         sq.CheerCount.ToString(CultureInfo.InvariantCulture),
@@ -1169,19 +1170,19 @@ namespace MmorpgClient.UI.Ugui.Tournament
                     bool cheeredThis = isCurrentSeason && overview.MyCheeredSquadId == sq.SquadId;
                     if (cheeredThis)
                     {
-                        TournamentArtCatalog.Tag("Cheered", rowBg, InnerW - 144f, 10f, 114f, 30f, "已助威",
+                        TournamentArtCatalog.Tag("Cheered", rowBg, InnerW - 144f, 10f, 114f, 30f, UiText.Get(UiTextIds.UI_TOURNAMENT_0166),
                             TournamentArtCatalog.GoldTagBg, TournamentArtCatalog.Gold, TournamentArtCatalog.GoldTagText, 14f);
                     }
                     else if (canCheerSeason)
                     {
                         ulong sid = sq.SquadId;
-                        TournamentArtCatalog.ArtButton("CheerBtn", rowBg, InnerW - 148f, 8f, 120f, 34f, "免费助威",
+                        TournamentArtCatalog.ArtButton("CheerBtn", rowBg, InnerW - 148f, 8f, 120f, 34f, UiText.Get(UiTextIds.UI_TOURNAMENT_0167),
                             () => CheerSquadClicked?.Invoke(sid), primary: false, interactable: !isBusy, fontSize: 15f);
                     }
                     else
                     {
                         TournamentArtCatalog.Label("ReadOnly", rowBg, InnerW - 144f, 10f, 114f, 30f,
-                            isCurrentSeason ? (overview.HasCheered ? "已用本季票" : "已封榜") : "历史只读",
+                            isCurrentSeason ? (overview.HasCheered ? UiText.Get(UiTextIds.UI_TOURNAMENT_0168) : UiText.Get(UiTextIds.UI_RANKED_0094)) : UiText.Get(UiTextIds.UI_TOURNAMENT_0169),
                             14f, TournamentArtCatalog.Muted, TextAlignmentOptions.Center);
                     }
                     y += 50f;
@@ -1191,7 +1192,7 @@ namespace MmorpgClient.UI.Ugui.Tournament
                     {
                         var cutBar = TournamentArtCatalog.Box("CutLine", content, 0f, y, InnerW - 4f, 32f, TournamentArtCatalog.CutLineBg).rectTransform;
                         TournamentArtCatalog.Label("CutTxt", cutBar, 0f, 0f, InnerW - 4f, 32f,
-                            $"────────── 以上前 {cut} 名晋级全服淘汰赛 ──────────",
+                            UiText.Format(UiTextIds.UI_TOURNAMENT_0170,cut),
                             14f, TournamentArtCatalog.GoldTagText, TextAlignmentOptions.Center, bold: true);
                         y += 32f;
                     }
@@ -1205,20 +1206,20 @@ namespace MmorpgClient.UI.Ugui.Tournament
                 var mine = TournamentArtCatalog.BorderedCard("PinnedMine", _pageRoot, 0f, 502f, InnerW - 248f, 48f,
                     TournamentArtCatalog.JadeCard, TournamentArtCatalog.Jade, 1.5f);
                 var ms = standings.MySquad;
-                string rankStr = ms.FinalRank > 0 ? $"第 {ms.FinalRank} 名" : (ms.SeedRank > 0 ? $"#{ms.SeedRank}" : "我的战队");
+                string rankStr = ms.FinalRank > 0 ? UiText.Format(UiTextIds.UI_RANKED_0114,ms.FinalRank) : (ms.SeedRank > 0 ? $"#{ms.SeedRank}" : UiText.Get(UiTextIds.UI_TOURNAMENT_0051));
                 TournamentArtCatalog.Label("MineTxt", mine, 18f, 8f, mine.sizeDelta.x - 36f, 32f,
-                    $"{rankStr}  ·  {ms.Name}  ·  {ms.QualifierWins}胜 {ms.QualifierDraws}平 {ms.QualifierLosses}负  ·  {ms.QualifierPoints} 分  ·  人气 {ms.CheerCount}",
+                    UiText.Format(UiTextIds.UI_TOURNAMENT_0171,rankStr,ms.Name,ms.QualifierWins,ms.QualifierDraws,ms.QualifierLosses,ms.QualifierPoints,ms.CheerCount),
                     17f, TournamentArtCatalog.JadeDeep, bold: true);
             }
 
             uint totalPages = Math.Max(1u, (standings.TotalSquads + standings.PageSize - 1u) / standings.PageSize);
-            TournamentArtCatalog.FlatButton("PrevPage", _pageRoot, InnerW - 232f, 506f, 76f, 38f, "上一页",
+            TournamentArtCatalog.FlatButton("PrevPage", _pageRoot, InnerW - 232f, 506f, 76f, 38f, UiText.Get(UiTextIds.UI_CORELOOP_0296),
                 TournamentArtCatalog.Ivory, TournamentArtCatalog.Line, TournamentArtCatalog.JadeDeep,
                 () => RequestStandingsRequested?.Invoke(_model.SelectedStandingsSeasonId, Math.Max(1u, standings.Page - 1u)),
                 interactable: !isBusy && standings.Page > 1u, fontSize: 15f);
             TournamentArtCatalog.Label("PageNum", _pageRoot, InnerW - 152f, 506f, 72f, 38f,
                 $"{standings.Page}/{totalPages}", 16f, TournamentArtCatalog.Muted, TextAlignmentOptions.Center, bold: true);
-            TournamentArtCatalog.FlatButton("NextPage", _pageRoot, InnerW - 76f, 506f, 76f, 38f, "下一页",
+            TournamentArtCatalog.FlatButton("NextPage", _pageRoot, InnerW - 76f, 506f, 76f, 38f, UiText.Get(UiTextIds.UI_CORELOOP_0297),
                 TournamentArtCatalog.Ivory, TournamentArtCatalog.Line, TournamentArtCatalog.JadeDeep,
                 () => RequestStandingsRequested?.Invoke(_model.SelectedStandingsSeasonId, Math.Min(totalPages, standings.Page + 1u)),
                 interactable: !isBusy && standings.Page < totalPages, fontSize: 15f);
@@ -1249,10 +1250,10 @@ namespace MmorpgClient.UI.Ugui.Tournament
             var columns = standings.GroupKnockoutByRound();
 
             TournamentArtCatalog.Label("BracketTitle", _pageRoot, 0f, 54f, 600f, 36f,
-                teamCount >= 2 ? $"淘汰赛对阵树 · {teamCount} 强" : "淘汰赛对阵树",
+                teamCount >= 2 ? UiText.Format(UiTextIds.UI_TOURNAMENT_0172,teamCount) : UiText.Get(UiTextIds.UI_TOURNAMENT_0149),
                 24f, TournamentArtCatalog.JadeDeep, bold: true);
             TournamentArtCatalog.Label("BracketHint", _pageRoot, InnerW - 560f, 58f, 560f, 28f,
-                "免费猜胜（零消耗）· 激战中一键围观 · 已决出可查 MVP 与战报", 15f, TournamentArtCatalog.Muted, TextAlignmentOptions.MidlineRight);
+                UiText.Get(UiTextIds.UI_TOURNAMENT_0173), 15f, TournamentArtCatalog.Muted, TextAlignmentOptions.MidlineRight);
 
             if (teamCount < 2 || columns.Count == 0)
             {
@@ -1260,11 +1261,11 @@ namespace MmorpgClient.UI.Ugui.Tournament
                     TournamentArtCatalog.CardBg, TournamentArtCatalog.Line, 1.5f);
                 TournamentArtCatalog.SpriteBox("Taiji", empty, (empty.sizeDelta.x - 84f) * 0.5f, 58f, 84f, 84f, "taiji-badge", preserveAspect: true);
                 string heading = standings.Season?.Stage == TournamentStage.Registration || standings.Season?.Stage == TournamentStage.Qualifier
-                    ? "淘汰赛尚未开启"
-                    : "本季未开启淘汰赛";
+                    ? UiText.Get(UiTextIds.UI_TOURNAMENT_0174)
+                    : UiText.Get(UiTextIds.UI_TOURNAMENT_0175);
                 string desc = standings.Season?.Stage == TournamentStage.Registration || standings.Season?.Stage == TournamentStage.Qualifier
-                    ? "海选积分赛结束后将按实际有效报名队数自动生成 2 / 4 / 8 / 16 强单败淘汰签表。"
-                    : "本赛季有效报名战队不足 2 支，未开启淘汰赛；已完赛战队将直接按保底档发放赛季奖励。";
+                    ? UiText.Get(UiTextIds.UI_TOURNAMENT_0176)
+                    : UiText.Get(UiTextIds.UI_TOURNAMENT_0177);
                 TournamentArtCatalog.Label("H", empty, 40f, 162f, empty.sizeDelta.x - 80f, 42f, heading, 28f, TournamentArtCatalog.JadeDeep, TextAlignmentOptions.Center, bold: true);
                 TournamentArtCatalog.Label("P", empty, 80f, 214f, empty.sizeDelta.x - 160f, 86f, desc, 18f, TournamentArtCatalog.Muted, TextAlignmentOptions.Center, wrap: true);
                 return;
@@ -1292,7 +1293,7 @@ namespace MmorpgClient.UI.Ugui.Tournament
                 for (int k = 0; k < roundMatches.Count; k++)
                     if (roundMatches[k].IsThirdPlace) { hasThirdPlaceInCol = true; break; }
                 string roundTitle = TournamentFormatting.KnockoutRoundTitle(teamCount, roundIdx);
-                string colHeader = hasThirdPlaceInCol ? $"{roundTitle} / 季军战" : roundTitle;
+                string colHeader = hasThirdPlaceInCol ? UiText.Format(UiTextIds.UI_TOURNAMENT_0178,roundTitle) : roundTitle;
                 TournamentArtCatalog.Label($"RoundHead_{c}", content, cx, 6f, colW, 34f,
                     colHeader, 20f, TournamentArtCatalog.GoldTagText, TextAlignmentOptions.Center, bold: true);
 
@@ -1322,7 +1323,7 @@ namespace MmorpgClient.UI.Ugui.Tournament
                             var bImg = QdaoUguiFactory.CreateImage("BronzeBanner", mCard, 10f, 4f, 118f, 24f, bronzeSprite, false);
                             bImg.type = bronzeSprite.border.sqrMagnitude > 0f ? Image.Type.Sliced : Image.Type.Simple;
                             bImg.preserveAspect = false;
-                            var bTxt = TournamentArtCatalog.Label("BronzeTxt", bImg.transform, 15f, 0f, 88f, 24f, "季军争夺战",
+                            var bTxt = TournamentArtCatalog.Label("BronzeTxt", bImg.transform, 15f, 0f, 88f, 24f, UiText.Get(UiTextIds.GAME_TOURNAMENT_0175),
                                 12f, TournamentArtCatalog.PrimaryBtnText, TextAlignmentOptions.Center, bold: true);
                             bTxt.enableAutoSizing = true;
                             bTxt.fontSizeMin = 9f;
@@ -1330,13 +1331,13 @@ namespace MmorpgClient.UI.Ugui.Tournament
                         }
                         else
                         {
-                            TournamentArtCatalog.Tag("BronzeFallback", mCard, 10f, 5f, 106f, 22f, "季军争夺战",
+                            TournamentArtCatalog.Tag("BronzeFallback", mCard, 10f, 5f, 106f, 22f, UiText.Get(UiTextIds.GAME_TOURNAMENT_0175),
                                 TournamentArtCatalog.GoldTagBg, TournamentArtCatalog.Gold, TournamentArtCatalog.GoldTagText, 12f);
                         }
                     }
                     else
                     {
-                        string metaLeft = $"{roundTitle} · 第 {m.SlotIndex + 1} 场";
+                        string metaLeft = UiText.Format(UiTextIds.UI_TOURNAMENT_0179,roundTitle,m.SlotIndex + 1);
                         TournamentArtCatalog.Label("MetaL", mCard, 12f, 6f, 196f, 22f, metaLeft, 13f, TournamentArtCatalog.Muted);
                     }
 
@@ -1345,7 +1346,7 @@ namespace MmorpgClient.UI.Ugui.Tournament
                         ? TournamentArtCatalog.WarnRed
                         : (m.State == TournamentMatchState.Intermission ? TournamentArtCatalog.Jade : TournamentArtCatalog.Muted);
                     TournamentArtCatalog.Label("MetaR", mCard, colW - 116f, 6f, 104f, 22f,
-                        m.State == TournamentMatchState.InBattle ? "● 激战中" : metaRight,
+                        m.State == TournamentMatchState.InBattle ? UiText.Get(UiTextIds.UI_TOURNAMENT_0180) : metaRight,
                         13f, metaColor, TextAlignmentOptions.MidlineRight,
                         bold: m.State == TournamentMatchState.InBattle || m.State == TournamentMatchState.Intermission);
 
@@ -1397,13 +1398,13 @@ namespace MmorpgClient.UI.Ugui.Tournament
                             var sImg = QdaoUguiFactory.CreateImage("PredSeal", mCard, bottomLeftX, barY + 6f, 32f, 32f, sealSprite, false);
                             sImg.preserveAspect = true;
                             TournamentArtCatalog.SealOverlayLabel(sImg.transform, 2f, 2f, 28f, 28f,
-                                hit ? "中" : "惜", 15f, 11f,
+                                hit ? UiText.Get(UiTextIds.UI_TOURNAMENT_0181) : UiText.Get(UiTextIds.UI_TOURNAMENT_0182), 15f, 11f,
                                 hit ? new Color32(16, 46, 32, 245) : new Color32(72, 22, 16, 245));
                         }
                         else
                         {
                             TournamentArtCatalog.Tag("PredSealFallback", mCard, bottomLeftX, barY + 9f, 30f, 26f,
-                                hit ? "中" : "惜",
+                                hit ? UiText.Get(UiTextIds.UI_TOURNAMENT_0181) : UiText.Get(UiTextIds.UI_TOURNAMENT_0182),
                                 hit ? TournamentArtCatalog.GoldTagBg : TournamentArtCatalog.TagGrayBg,
                                 hit ? TournamentArtCatalog.Gold : TournamentArtCatalog.Line,
                                 hit ? TournamentArtCatalog.WarnRed : TournamentArtCatalog.Muted, 13f);
@@ -1426,7 +1427,7 @@ namespace MmorpgClient.UI.Ugui.Tournament
                             var mImg = QdaoUguiFactory.CreateImage("Visual", mvpHit, 4f, 4f, 36f, 36f, mvpSprite, false);
                             mImg.preserveAspect = true;
                             TournamentArtCatalog.SealOverlayLabel(mImg.transform, 3f, 2f, 30f, 30f,
-                                "问鼎", 12f, 8.5f, new Color32(14, 42, 30, 245));
+                                UiText.Get(UiTextIds.UI_TOURNAMENT_0183), 12f, 8.5f, new Color32(14, 42, 30, 245));
                             mvpBtn.targetGraphic = mImg;
                             mvpBtn.onClick.AddListener(() =>
                             {
@@ -1452,14 +1453,14 @@ namespace MmorpgClient.UI.Ugui.Tournament
                     if (m.State == TournamentMatchState.InBattle && m.BattleId != 0UL)
                     {
                         ulong bid = m.BattleId;
-                        TournamentArtCatalog.ArtButton("WatchBtn", mCard, colW - 88f, barY, 78f, 44f, "围观",
+                        TournamentArtCatalog.ArtButton("WatchBtn", mCard, colW - 88f, barY, 78f, 44f, UiText.Get(UiTextIds.UI_TOURNAMENT_0184),
                             () => WatchBattleClicked?.Invoke(bid), primary: true, fontSize: 14f);
                     }
                     else if (m.State == TournamentMatchState.Intermission
                         && overview.HasSquad && (m.SquadAId == overview.MySquad.SquadId || m.SquadBId == overview.MySquad.SquadId))
                     {
                         var capturedMatch = m;
-                        TournamentArtCatalog.ArtButton("IntermissionBtn", mCard, colW - 94f, barY, 84f, 44f, "局间换阵",
+                        TournamentArtCatalog.ArtButton("IntermissionBtn", mCard, colW - 94f, barY, 84f, 44f, UiText.Get(UiTextIds.GAME_TOURNAMENT_0111),
                             () =>
                             {
                                 _model.OpenIntermissionModal(overview.MySquad, overview.Season.BattleTeamSize, capturedMatch);
@@ -1484,7 +1485,7 @@ namespace MmorpgClient.UI.Ugui.Tournament
                         else
                         {
                             ulong bid = TournamentUiModel.ResolveLatestReplayBattleId(m);
-                            TournamentArtCatalog.FlatButton("ReplayBtn", mCard, colW - 84f, barY, 74f, 44f, "回放",
+                            TournamentArtCatalog.FlatButton("ReplayBtn", mCard, colW - 84f, barY, 74f, 44f, UiText.Get(UiTextIds.UI_JIANGHU_0053),
                                 TournamentArtCatalog.Ivory, TournamentArtCatalog.Jade, TournamentArtCatalog.JadeDeep,
                                 () => WatchReplayClicked?.Invoke(bid), fontSize: 13f);
                         }
@@ -1492,7 +1493,7 @@ namespace MmorpgClient.UI.Ugui.Tournament
                     else if (m.State == TournamentMatchState.Bye)
                     {
                         TournamentArtCatalog.Label("ByeNote", mCard, bottomLeftX, barY + 11f, colW - bottomLeftX - 12f, 22f,
-                            "轮空晋级", 13f, TournamentArtCatalog.GoldTagText, TextAlignmentOptions.MidlineRight);
+                            UiText.Get(UiTextIds.GAME_TOURNAMENT_0109), 13f, TournamentArtCatalog.GoldTagText, TextAlignmentOptions.MidlineRight);
                     }
                     else if (m.State == TournamentMatchState.WaitingOpponent || m.State == TournamentMatchState.Ready)
                     {
@@ -1500,7 +1501,7 @@ namespace MmorpgClient.UI.Ugui.Tournament
                         if (canBan)
                         {
                             var capturedBanMatch = m;
-                            TournamentArtCatalog.FlatButton("BanLeylineBtn", mCard, colW - 88f, barY, 78f, 44f, "灵脉禁选",
+                            TournamentArtCatalog.FlatButton("BanLeylineBtn", mCard, colW - 88f, barY, 78f, 44f, UiText.Get(UiTextIds.UI_TOURNAMENT_0185),
                                 TournamentArtCatalog.TagRedBg, TournamentArtCatalog.WarnRed, TournamentArtCatalog.WarnRed,
                                 () =>
                                 {
@@ -1511,13 +1512,13 @@ namespace MmorpgClient.UI.Ugui.Tournament
                         bool hasBans = m.BannedLeylineA != TournamentLeylineElement.TournamentLeylineUnspecified
                             || m.BannedLeylineB != TournamentLeylineElement.TournamentLeylineUnspecified;
                         string banTag = hasBans
-                            ? $"禁:{(m.BannedLeylineA != TournamentLeylineElement.TournamentLeylineUnspecified ? TournamentFormatting.GetLeylineInfo(m.BannedLeylineA).ShortName : "-")}/{(m.BannedLeylineB != TournamentLeylineElement.TournamentLeylineUnspecified ? TournamentFormatting.GetLeylineInfo(m.BannedLeylineB).ShortName : "-")}"
+                            ? UiText.Format(UiTextIds.UI_TOURNAMENT_0186,(m.BannedLeylineA != TournamentLeylineElement.TournamentLeylineUnspecified ? TournamentFormatting.GetLeylineInfo(m.BannedLeylineA).ShortName : "-"),(m.BannedLeylineB != TournamentLeylineElement.TournamentLeylineUnspecified ? TournamentFormatting.GetLeylineInfo(m.BannedLeylineB).ShortName : "-"))
                             : string.Empty;
                         string note = !string.IsNullOrEmpty(banTag)
                             ? banTag
                             : (m.MyPredictedSquadId != 0UL
-                                ? $"已预测 · 票数 {m.PredictCountA}:{m.PredictCountB}"
-                                : (canPredict ? "免费猜胜 · 零消耗" : "双方就绪后开战"));
+                                ? UiText.Format(UiTextIds.UI_TOURNAMENT_0187,m.PredictCountA,m.PredictCountB)
+                                : (canPredict ? UiText.Get(UiTextIds.UI_TOURNAMENT_0188) : UiText.Get(UiTextIds.UI_TOURNAMENT_0189)));
                         float rightLimit = canBan ? (colW - 94f) : (colW - 12f);
                         float noteW = Mathf.Max(40f, rightLimit - bottomLeftX);
                         TournamentArtCatalog.Label("WaitNote", mCard, bottomLeftX, barY + 11f, noteW, 22f,
@@ -1535,8 +1536,8 @@ namespace MmorpgClient.UI.Ugui.Tournament
         {
             string seedTxt = seed > 0 ? $"#{seed} " : string.Empty;
             string display = squadId == 0UL
-                ? (isByeSlot ? "（轮空）" : "待定")
-                : (!string.IsNullOrEmpty(name) ? name : $"战队 #{squadId}");
+                ? (isByeSlot ? UiText.Get(UiTextIds.UI_TOURNAMENT_0190) : UiText.Get(UiTextIds.UI_TOURNAMENT_0191))
+                : (!string.IsNullOrEmpty(name) ? name : UiText.Format(UiTextIds.UI_TOURNAMENT_0006,squadId));
             bool isWinner = winnerId != 0UL && winnerId == squadId;
             bool isLoser = winnerId != 0UL && squadId != 0UL && winnerId != squadId;
             Color txtCol = isWinner ? TournamentArtCatalog.Jade : (isLoser ? TournamentArtCatalog.Muted : TournamentArtCatalog.Ink);
@@ -1556,8 +1557,8 @@ namespace MmorpgClient.UI.Ugui.Tournament
                 var pickSprite = TournamentArtCatalog.Load("v3-e-predict-pick");
                 bool showPickIcon = picked && pickSprite != null;
                 string btnLbl = picked
-                    ? (showPickIcon ? $"已猜({predictCount})" : $"✓已猜({predictCount})")
-                    : (predictCount > 0 ? $"猜胜({predictCount})" : "猜胜");
+                    ? (showPickIcon ? UiText.Format(UiTextIds.UI_TOURNAMENT_0192,predictCount) : UiText.Format(UiTextIds.UI_TOURNAMENT_0193,predictCount))
+                    : (predictCount > 0 ? UiText.Format(UiTextIds.UI_TOURNAMENT_0194,predictCount) : UiText.Get(UiTextIds.UI_TOURNAMENT_0195));
                 ulong capMatch = matchId;
                 ulong capSquad = squadId;
                 // 重绘 predict-pick 为 64×64 圆形对勾角标：按钮本身走清晰高对比底框，已选中时左侧叠加 1:1 对勾角标不拉伸
@@ -1585,7 +1586,7 @@ namespace MmorpgClient.UI.Ugui.Tournament
                 return;
             }
 
-            string suffix = isWinner ? "✓" : ((state == TournamentMatchState.WaitingOpponent || state == TournamentMatchState.Ready) && ready ? "就绪" : string.Empty);
+            string suffix = isWinner ? "✓" : ((state == TournamentMatchState.WaitingOpponent || state == TournamentMatchState.Ready) && ready ? UiText.Get(UiTextIds.UI_TOURNAMENT_0196) : string.Empty);
             if (!string.IsNullOrEmpty(suffix))
                 TournamentArtCatalog.Label("Flag", card, cardW - 56f, y + 9f, 44f, 26f, suffix, 14f, TournamentArtCatalog.Jade, TextAlignmentOptions.MidlineRight, bold: true);
         }
@@ -1601,14 +1602,14 @@ namespace MmorpgClient.UI.Ugui.Tournament
             // 左上：我的本季奖励账单
             var myCard = TournamentArtCatalog.BorderedCard("MyRewardCard", _pageRoot, 0f, 0f, leftW, 430f,
                 TournamentArtCatalog.JadeCard, TournamentArtCatalog.Jade, 1.5f);
-            TournamentArtCatalog.Label("MyRewHead", myCard, 24f, 18f, leftW - 48f, 34f, "❖ 我的本季奖励", 24f, TournamentArtCatalog.JadeDeep, bold: true);
+            TournamentArtCatalog.Label("MyRewHead", myCard, 24f, 18f, leftW - 48f, 34f, UiText.Get(UiTextIds.UI_TOURNAMENT_0197), 24f, TournamentArtCatalog.JadeDeep, bold: true);
 
             if (overview.MyRewards.Count == 0)
             {
                 TournamentArtCatalog.Label("NoRew", myCard, 24f, 96f, leftW - 48f, 110f,
                     overview.Season.Stage == TournamentStage.Settled
-                        ? "本季暂无可领取奖励（完赛至少 2 场或免费助威命中四强/冠军即可领奖）。"
-                        : "赛季封榜结算后，将按战队最终名次、参赛保底及免费助威结果生成绑定奖励账单。",
+                        ? UiText.Get(UiTextIds.UI_TOURNAMENT_0198)
+                        : UiText.Get(UiTextIds.UI_TOURNAMENT_0199),
                     17f, TournamentArtCatalog.Ink, wrap: true);
             }
             else
@@ -1633,7 +1634,7 @@ namespace MmorpgClient.UI.Ugui.Tournament
 
                     string itemsSummary = FormatRewardItems(r.Items, r.GoldAmount);
                     TournamentArtCatalog.Label("Items", rc, 14f, 46f, rc.sizeDelta.x - 28f, 40f,
-                        "【绑定】" + itemsSummary, 15f, TournamentArtCatalog.Ink, wrap: true);
+                        UiText.Get(UiTextIds.UI_TOURNAMENT_0200) + itemsSummary, 15f, TournamentArtCatalog.Ink, wrap: true);
                     string honor = FormatHonorLine(r.TitleCode, r.BadgeCode);
                     if (!string.IsNullOrEmpty(honor))
                         TournamentArtCatalog.Label("Honor", rc, 14f, 90f, rc.sizeDelta.x - 28f, 24f, honor, 14f, TournamentArtCatalog.GoldTagText);
@@ -1646,15 +1647,15 @@ namespace MmorpgClient.UI.Ugui.Tournament
             if (overview.HasClaimableReward)
             {
                 TournamentArtCatalog.Label("ClaimHint", myCard, 24f, 366f, 310f, 36f,
-                    "可领取 · 全部为绑定自用道具与银两", 15f, TournamentArtCatalog.Muted);
-                TournamentArtCatalog.ArtButton("ClaimBtn", myCard, leftW - 216f, 358f, 192f, 48f, "领取赛季奖励",
+                    UiText.Get(UiTextIds.UI_TOURNAMENT_0201), 15f, TournamentArtCatalog.Muted);
+                TournamentArtCatalog.ArtButton("ClaimBtn", myCard, leftW - 216f, 358f, 192f, 48f, UiText.Get(UiTextIds.GAME_TOURNAMENT_0206),
                     () => ClaimRewardClicked?.Invoke(0u), primary: true, interactable: !isBusy, fontSize: 19f);
             }
             else
             {
                 TournamentArtCatalog.Label("MailHint", myCard, 24f, 366f, 350f, 36f,
-                    "已领奖励自动发往仙笺邮箱", 15f, TournamentArtCatalog.Muted);
-                TournamentArtCatalog.FlatButton("OpenMailBtn", myCard, leftW - 154f, 362f, 130f, 40f, "前往邮箱",
+                    UiText.Get(UiTextIds.UI_TOURNAMENT_0202), 15f, TournamentArtCatalog.Muted);
+                TournamentArtCatalog.FlatButton("OpenMailBtn", myCard, leftW - 154f, 362f, 130f, 40f, UiText.Get(UiTextIds.UI_TOURNAMENT_0203),
                     TournamentArtCatalog.Ivory, TournamentArtCatalog.Jade, TournamentArtCatalog.JadeDeep,
                     () => OpenMailClicked?.Invoke(), fontSize: 16f);
             }
@@ -1663,7 +1664,7 @@ namespace MmorpgClient.UI.Ugui.Tournament
             var tierCard = TournamentArtCatalog.BorderedCard("TierTableCard", _pageRoot, rightX, 0f, rightW, 430f,
                 TournamentArtCatalog.CardBg, TournamentArtCatalog.Line, 1.5f);
             TournamentArtCatalog.Label("TierHead", tierCard, 24f, 18f, rightW - 48f, 34f,
-                "全档位奖励总览 · 全部绑定自用 + 荣耀排面", 22f, TournamentArtCatalog.JadeDeep, bold: true);
+                UiText.Get(UiTextIds.UI_TOURNAMENT_0204), 22f, TournamentArtCatalog.JadeDeep, bold: true);
 
             TournamentArtCatalog.CreateScrollView("TierScroll", tierCard, 18f, 60f, rightW - 36f, 354f,
                 horizontal: false, vertical: true, out var tierContent);
@@ -1704,15 +1705,15 @@ namespace MmorpgClient.UI.Ugui.Tournament
                 TournamentArtCatalog.CardBg, TournamentArtCatalog.Line, 1.5f);
             var stamp = TournamentArtCatalog.BorderedCard("CheerStamp", cheer, 24f, 32f, 66f, 66f,
                 TournamentArtCatalog.JadeSoft, TournamentArtCatalog.GoldSoft, 2f);
-            TournamentArtCatalog.Label("Glyph", stamp, 0f, 0f, 66f, 66f, "助", 32f, TournamentArtCatalog.Jade, TextAlignmentOptions.Center, bold: true);
+            TournamentArtCatalog.Label("Glyph", stamp, 0f, 0f, 66f, 66f, UiText.Get(UiTextIds.UI_TOURNAMENT_0205), 32f, TournamentArtCatalog.Jade, TextAlignmentOptions.Center, bold: true);
             TournamentArtCatalog.Label("CHead", cheer, 108f, 24f, 760f, 34f,
-                "免费助威 · 每季 1 票 · 零消耗", 22f, TournamentArtCatalog.JadeDeep, bold: true);
+                UiText.Get(UiTextIds.UI_TOURNAMENT_0206), 22f, TournamentArtCatalog.JadeDeep, bold: true);
             string cheerDesc = overview.HasCheered
-                ? $"本季已免费助威战队：{(!string.IsNullOrEmpty(overview.MyCheeredSquadName) ? overview.MyCheeredSquadName : "#" + overview.MyCheeredSquadId)}（每季 1 票，投后不可更改）。"
-                : "免费为看好的晋级战队打 Call，零消耗；所选战队进入四强或夺冠即可领取观赛纪念礼。";
+                ? UiText.Format(UiTextIds.UI_TOURNAMENT_0207,(!string.IsNullOrEmpty(overview.MyCheeredSquadName) ? overview.MyCheeredSquadName : "#" + overview.MyCheeredSquadId))
+                : UiText.Get(UiTextIds.UI_TOURNAMENT_0208);
             TournamentArtCatalog.Label("CDesc", cheer, 108f, 64f, InnerW - 360f, 48f, cheerDesc, 16f, TournamentArtCatalog.Muted, wrap: true);
             TournamentArtCatalog.ArtButton("GoCheerBtn", cheer, InnerW - 210f, 40f, 184f, 48f,
-                overview.HasCheered ? "查看榜单" : "去选队助威",
+                overview.HasCheered ? UiText.Get(UiTextIds.UI_TOURNAMENT_0209) : UiText.Get(UiTextIds.UI_TOURNAMENT_0210),
                 () =>
                 {
                     _model.BoardMode = TournamentBoardMode.Ranking;
@@ -1726,7 +1727,7 @@ namespace MmorpgClient.UI.Ugui.Tournament
             TournamentArtCatalog.Label("TierName", parent, 6f, y + 8f, 128f, 34f, tierName, 17f, TournamentArtCatalog.GoldTagText, bold: true);
             TournamentArtCatalog.Label("TierItems", parent, 140f, y + 8f, w - 340f, 34f, items, 15f, TournamentArtCatalog.JadeDeep);
             TournamentArtCatalog.Label("TierHonor", parent, w - 194f, y + 8f, 188f, 34f,
-                string.IsNullOrEmpty(honor) ? "绑定自用" : honor, 14f, TournamentArtCatalog.Muted, TextAlignmentOptions.MidlineRight);
+                string.IsNullOrEmpty(honor) ? UiText.Get(UiTextIds.UI_TOURNAMENT_0211) : honor, 14f, TournamentArtCatalog.Muted, TextAlignmentOptions.MidlineRight);
             TournamentArtCatalog.Box("Sep", parent, 0f, y + 50f, w, 1f, TournamentArtCatalog.Line);
         }
 
@@ -1737,8 +1738,8 @@ namespace MmorpgClient.UI.Ugui.Tournament
             var latest = overview.FindLatestChampionSeason();
             if (latest == null)
             {
-                RenderEmptyState("冠军殿堂 · 虚位以待",
-                    "首届全服总冠军席位虚位以待，快召集同伴报名留名青史！");
+                RenderEmptyState(UiText.Get(UiTextIds.UI_TOURNAMENT_0212),
+                    UiText.Get(UiTextIds.UI_TOURNAMENT_0213));
                 return;
             }
 
@@ -1748,8 +1749,8 @@ namespace MmorpgClient.UI.Ugui.Tournament
 
             var spot = TournamentArtCatalog.BorderedCard("LatestChampion", _pageRoot, 0f, 0f, leftW, 574f,
                 TournamentArtCatalog.Paper, TournamentArtCatalog.Gold, 2f);
-            string sTitle = !string.IsNullOrEmpty(latest.SeasonName) ? latest.SeasonName : $"第 {latest.SeasonId} 赛季 · 群仙问道赛";
-            string champName = !string.IsNullOrEmpty(latest.ChampionSquadName) ? latest.ChampionSquadName : $"战队 #{latest.ChampionSquadId}";
+            string sTitle = !string.IsNullOrEmpty(latest.SeasonName) ? latest.SeasonName : UiText.Format(UiTextIds.UI_TOURNAMENT_0058,latest.SeasonId);
+            string champName = !string.IsNullOrEmpty(latest.ChampionSquadName) ? latest.ChampionSquadName : UiText.Format(UiTextIds.UI_TOURNAMENT_0006,latest.ChampionSquadId);
             TournamentArtCatalog.Label("Kicker", spot, 28f, 18f, 520f, 26f, sTitle, 16f, TournamentArtCatalog.GoldTagText, bold: true);
 
             // V2 模块 B + V3 战旗：牌匾（420×96 等比）+ 冠军战旗纹章 + 独立楷体字
@@ -1783,7 +1784,7 @@ namespace MmorpgClient.UI.Ugui.Tournament
             else
             {
                 TournamentArtCatalog.Label("MembersFallback", spot, 60f, 180f, leftW - 120f, 70f,
-                    !string.IsNullOrEmpty(latest.ChampionMemberSummary) ? latest.ChampionMemberSummary : "冠军战队成员名册已永久封存。",
+                    !string.IsNullOrEmpty(latest.ChampionMemberSummary) ? latest.ChampionMemberSummary : UiText.Get(UiTextIds.UI_TOURNAMENT_0214),
                     18f, TournamentArtCatalog.JadeDeep, TextAlignmentOptions.Center, wrap: true);
             }
 
@@ -1796,37 +1797,37 @@ namespace MmorpgClient.UI.Ugui.Tournament
                 if (latest.FinalMvpPlayerId != 0UL)
                 {
                     string mvpName = !string.IsNullOrEmpty(latest.FinalMvpPlayerName)
-                        ? latest.FinalMvpPlayerName : $"道友 #{latest.FinalMvpPlayerId}";
-                    parts.Add($"总决赛问鼎之星：{mvpName}（战功 {latest.FinalMvpScore}）");
+                        ? latest.FinalMvpPlayerName : UiText.Format(UiTextIds.UI_TOURNAMENT_0215,latest.FinalMvpPlayerId);
+                    parts.Add(UiText.Format(UiTextIds.UI_TOURNAMENT_0216,mvpName,latest.FinalMvpScore));
                 }
                 if (latest.ThirdPlaceSquadId != 0UL)
                 {
                     string thirdName = !string.IsNullOrEmpty(latest.ThirdPlaceSquadName)
-                        ? latest.ThirdPlaceSquadName : $"战队 #{latest.ThirdPlaceSquadId}";
+                        ? latest.ThirdPlaceSquadName : UiText.Format(UiTextIds.UI_TOURNAMENT_0006,latest.ThirdPlaceSquadId);
                     string emb = TournamentFormatting.GetEmblemInfo(latest.ThirdPlaceEmblemId).Name;
-                    parts.Add($"全服季军：[{emb}]{thirdName}");
+                    parts.Add(UiText.Format(UiTextIds.UI_TOURNAMENT_0217,emb,thirdName));
                 }
                 if (latest.ChampionHonorBits != 0u)
                 {
-                    parts.Add($"荣耀铭牌 {TournamentFormatting.CountUnlockedHonors(latest.ChampionHonorBits)}/6");
+                    parts.Add(UiText.Format(UiTextIds.UI_TOURNAMENT_0218,TournamentFormatting.CountUnlockedHonors(latest.ChampionHonorBits)));
                 }
                 TournamentArtCatalog.Label("V3HonorText", honorBar, 14f, 0f, leftW - 84f, 36f,
                     string.Join("   |   ", parts), 14f, TournamentArtCatalog.JadeDeep, TextAlignmentOptions.Center, bold: true);
             }
 
             // 底部：赛季封榜日期与纯荣誉铭记
-            string dateText = latest.EndMs > 0 ? $"封榜日期：{FormatUtc8Date(latest.EndMs)}" : $"第 {latest.SeasonId} 赛季总冠军";
+            string dateText = latest.EndMs > 0 ? UiText.Format(UiTextIds.UI_TOURNAMENT_0219,FormatUtc8Date(latest.EndMs)) : UiText.Format(UiTextIds.UI_TOURNAMENT_0220,latest.SeasonId);
             TournamentArtCatalog.Label("ChampionDateSummary", spot, 28f, 476f, leftW - 56f, 28f,
-                $"{dateText}  ·  历届问鼎名录永久铭刻",
+                UiText.Format(UiTextIds.UI_TOURNAMENT_0221,dateText),
                 16f, TournamentArtCatalog.GoldTagText, bold: true);
             TournamentArtCatalog.Label("ChampionHonorSub", spot, 28f, 508f, leftW - 56f, 26f,
-                "赛季总冠军将留名冠军殿堂并在天墉城广场立座示荣。",
+                UiText.Get(UiTextIds.UI_TOURNAMENT_0222),
                 14f, TournamentArtCatalog.Muted);
 
             // 右侧历届列表
             var histBox = TournamentArtCatalog.BorderedCard("HistoryListBox", _pageRoot, rightX, 0f, rightW, 574f,
                 TournamentArtCatalog.CardBg, TournamentArtCatalog.Line, 1.5f);
-            TournamentArtCatalog.Label("HHead", histBox, 24f, 20f, rightW - 48f, 34f, "往届荣誉 · 每一季都值得铭记", 22f, TournamentArtCatalog.JadeDeep, bold: true);
+            TournamentArtCatalog.Label("HHead", histBox, 24f, 20f, rightW - 48f, 34f, UiText.Get(UiTextIds.UI_TOURNAMENT_0223), 22f, TournamentArtCatalog.JadeDeep, bold: true);
             TournamentArtCatalog.CreateScrollView("HallScroll", histBox, 18f, 66f, rightW - 36f, 490f,
                 horizontal: false, vertical: true, out var content);
 
@@ -1838,18 +1839,18 @@ namespace MmorpgClient.UI.Ugui.Tournament
                     TournamentArtCatalog.Ivory, TournamentArtCatalog.Line, 1.2f);
                 TournamentArtCatalog.EmblemBadge("HofEmblem", item, 14f, 14f, 36f, s.ChampionEmblemId);
                 TournamentArtCatalog.Label("Title", item, 58f, 12f, item.sizeDelta.x - 200f, 32f,
-                    $"第 {s.SeasonId} 赛季 · {s.ChampionSquadName}", 20f, TournamentArtCatalog.JadeDeep, bold: true);
-                string subLine = !string.IsNullOrEmpty(s.ChampionMemberSummary) ? s.ChampionMemberSummary : "全服总冠军";
+                    UiText.Format(UiTextIds.UI_TOURNAMENT_0224,s.SeasonId,s.ChampionSquadName), 20f, TournamentArtCatalog.JadeDeep, bold: true);
+                string subLine = !string.IsNullOrEmpty(s.ChampionMemberSummary) ? s.ChampionMemberSummary : UiText.Get(UiTextIds.GAME_TOURNAMENT_0098);
                 if (s.FinalMvpPlayerId != 0UL && !string.IsNullOrEmpty(s.FinalMvpPlayerName))
                     subLine += $"  ·  MVP：{s.FinalMvpPlayerName}";
                 if (s.ThirdPlaceSquadId != 0UL && !string.IsNullOrEmpty(s.ThirdPlaceSquadName))
-                    subLine += $"  ·  季军：{s.ThirdPlaceSquadName}";
+                    subLine += UiText.Format(UiTextIds.UI_TOURNAMENT_0225,s.ThirdPlaceSquadName);
                 if (s.ChampionHonorBits != 0u)
-                    subLine += $"  ·  铭牌 {TournamentFormatting.CountUnlockedHonors(s.ChampionHonorBits)}/6";
+                    subLine += UiText.Format(UiTextIds.UI_TOURNAMENT_0226,TournamentFormatting.CountUnlockedHonors(s.ChampionHonorBits));
                 TournamentArtCatalog.Label("Members", item, 18f, 54f, item.sizeDelta.x - 36f, 48f,
                     subLine, 14f, TournamentArtCatalog.Muted, wrap: true);
                 uint sid = s.SeasonId;
-                TournamentArtCatalog.FlatButton("ViewPast", item, item.sizeDelta.x - 130f, 12f, 114f, 32f, "回看榜单",
+                TournamentArtCatalog.FlatButton("ViewPast", item, item.sizeDelta.x - 130f, 12f, 114f, 32f, UiText.Get(UiTextIds.UI_TOURNAMENT_0227),
                     TournamentArtCatalog.CardAltBg, TournamentArtCatalog.Line, TournamentArtCatalog.JadeDeep,
                     () =>
                     {
@@ -2008,33 +2009,33 @@ namespace MmorpgClient.UI.Ugui.Tournament
 
         private void BuildCreateSquadModal(bool isBusy)
         {
-            var host = BuildModalFrame("创建战队", 620f, 444f);
-            TournamentArtCatalog.Label("Lbl", host, 52f, 88f, 516f, 28f, "战队名称（2–12 字）", 17f, TournamentArtCatalog.SecondaryBtnText, bold: true);
+            var host = BuildModalFrame(UiText.Get(UiTextIds.GAME_TOURNAMENT_0204), 620f, 444f);
+            TournamentArtCatalog.Label("Lbl", host, 52f, 88f, 516f, 28f, UiText.Get(UiTextIds.UI_TOURNAMENT_0228), 17f, TournamentArtCatalog.SecondaryBtnText, bold: true);
 
             var fieldBorder = TournamentArtCatalog.BorderedCard("InputBorder", host, 52f, 120f, 516f, 46f,
                 TournamentArtCatalog.Ivory,
                 string.IsNullOrEmpty(_model.ModalInlineError) ? TournamentArtCatalog.Gold : TournamentArtCatalog.WarnRed, 2f);
             _createInput = QdaoUguiFactory.CreateInputField("SquadNameInput", fieldBorder, 4f, 4f, 508f, 38f,
-                "输入 2–12 字战队名称", TournamentUiModel.MaxSquadNameChars);
+                UiText.Get(UiTextIds.UI_TOURNAMENT_0229), TournamentUiModel.MaxSquadNameChars);
             _createInput.text = _model.CreateNameDraft;
             _createCounter = TournamentArtCatalog.Label("Counter", host, 456f, 170f, 112f, 22f,
-                $"{TournamentUiModel.CountUnicodeCodePoints(_model.CreateNameDraft)}/12 字", 14f, TournamentArtCatalog.Muted, TextAlignmentOptions.MidlineRight);
+                UiText.Format(UiTextIds.UI_TOURNAMENT_0230,TournamentUiModel.CountUnicodeCodePoints(_model.CreateNameDraft)), 14f, TournamentArtCatalog.Muted, TextAlignmentOptions.MidlineRight);
             _createInput.onValueChanged.AddListener(val =>
             {
                 _model.CreateNameDraft = val ?? string.Empty;
                 if (_createCounter != null)
-                    _createCounter.text = $"{TournamentUiModel.CountUnicodeCodePoints(_model.CreateNameDraft)}/12 字";
+                    _createCounter.text = UiText.Format(UiTextIds.UI_TOURNAMENT_0230,TournamentUiModel.CountUnicodeCodePoints(_model.CreateNameDraft));
             });
 
             string help = string.IsNullOrEmpty(_model.ModalInlineError)
-                ? "队名由服务端内容安全审核；同一赛季不可重名。"
+                ? UiText.Get(UiTextIds.UI_TOURNAMENT_0231)
                 : _model.ModalInlineError;
             TournamentArtCatalog.Label("Help", host, 52f, 170f, 400f, 38f, help, 14f,
                 string.IsNullOrEmpty(_model.ModalInlineError) ? TournamentArtCatalog.Muted : TournamentArtCatalog.WarnRed, wrap: true);
 
             // V3 模块 G：建队同步择选官方预设道家战旗（1..8）
             TournamentArtCatalog.Label("EmbLbl", host, 52f, 214f, 516f, 24f,
-                $"选择道家战旗：{TournamentFormatting.GetEmblemInfo(_model.SelectedCreateEmblemId).Name}（建队后队长可随时更换）",
+                UiText.Format(UiTextIds.UI_TOURNAMENT_0232,TournamentFormatting.GetEmblemInfo(_model.SelectedCreateEmblemId).Name),
                 15f, TournamentArtCatalog.JadeDeep, bold: true);
             float embStep = 64f;
             for (int i = 0; i < TournamentFormatting.AllEmblems.Length; i++)
@@ -2058,18 +2059,18 @@ namespace MmorpgClient.UI.Ugui.Tournament
                     sel ? TournamentArtCatalog.GoldTagText : TournamentArtCatalog.Muted, TextAlignmentOptions.Center, bold: sel);
             }
 
-            TournamentArtCatalog.ArtButton("CancelBtn", host, 154f, 356f, 140f, 48f, "取消", () =>
+            TournamentArtCatalog.ArtButton("CancelBtn", host, 154f, 356f, 140f, 48f, UiText.Get(UiTextIds.COMMON_CANCEL), () =>
             {
                 _model.CloseModal();
                 ForceCloseModalVisual();
             }, primary: false, fontSize: 19f);
-            TournamentArtCatalog.ArtButton("ConfirmBtn", host, 322f, 356f, 152f, 48f, "创建战队", () =>
+            TournamentArtCatalog.ArtButton("ConfirmBtn", host, 322f, 356f, 152f, 48f, UiText.Get(UiTextIds.GAME_TOURNAMENT_0204), () =>
             {
                 string name = _createInput != null ? _createInput.text : _model.CreateNameDraft;
                 _model.CreateNameDraft = name ?? string.Empty;
                 if (!TournamentUiModel.ValidateSquadNameLength(_model.CreateNameDraft, out _))
                 {
-                    _model.ModalInlineError = "请输入 2 至 12 字有效战队名称。";
+                    _model.ModalInlineError = UiText.Get(UiTextIds.UI_TOURNAMENT_0233);
                     SyncModalVisual(_lastOverview, _lastBusy);
                     return;
                 }
@@ -2081,28 +2082,28 @@ namespace MmorpgClient.UI.Ugui.Tournament
         {
             const float modalW = 660f;
             const float modalH = 584f;
-            var host = BuildModalFrame("邀请队员", modalW, modalH);
+            var host = BuildModalFrame(UiText.Get(UiTextIds.UI_TOURNAMENT_0137), modalW, modalH);
 
             TournamentArtCatalog.Label("Copy", host, 48f, 84f, modalW - 96f, 24f,
-                "支持从好友 / 同帮 / 附近道友一键邀请，或输入精确角色 ID 跨区邀请。", 15f, TournamentArtCatalog.Muted);
+                UiText.Get(UiTextIds.UI_TOURNAMENT_0234), 15f, TournamentArtCatalog.Muted);
 
             // 顶部：精确角色 ID 输入行（保留全服跨区直邀能力）
             var fieldBorder = TournamentArtCatalog.BorderedCard("InputBorder", host, 48f, 114f, modalW - 232f, 44f,
                 TournamentArtCatalog.Ivory,
                 string.IsNullOrEmpty(_model.ModalInlineError) ? TournamentArtCatalog.Gold : TournamentArtCatalog.WarnRed, 2f);
             _inviteInput = QdaoUguiFactory.CreateInputField("InviteIdInput", fieldBorder, 4f, 4f, modalW - 240f, 36f,
-                "输入目标道友角色 ID（支持跨区）", 20);
+                UiText.Get(UiTextIds.UI_TOURNAMENT_0235), 20);
             _inviteInput.contentType = TMP_InputField.ContentType.IntegerNumber;
             _inviteInput.text = _model.InvitePlayerIdDraft;
             _inviteInput.onValueChanged.AddListener(v => _model.InvitePlayerIdDraft = v ?? string.Empty);
 
-            TournamentArtCatalog.ArtButton("SendInviteBtn", host, modalW - 174f, 112f, 126f, 48f, "发起邀请", () =>
+            TournamentArtCatalog.ArtButton("SendInviteBtn", host, modalW - 174f, 112f, 126f, 48f, UiText.Get(UiTextIds.UI_TOURNAMENT_0236), () =>
             {
                 string raw = _inviteInput != null ? _inviteInput.text : _model.InvitePlayerIdDraft;
                 _model.InvitePlayerIdDraft = raw ?? string.Empty;
                 if (!TournamentUiModel.TryParsePlayerId(_model.InvitePlayerIdDraft, out ulong pid))
                 {
-                    _model.ModalInlineError = "请输入有效的正整数角色 ID。";
+                    _model.ModalInlineError = UiText.Get(UiTextIds.UI_TOURNAMENT_0237);
                     SyncModalVisual(_lastOverview, _lastBusy);
                     return;
                 }
@@ -2119,7 +2120,7 @@ namespace MmorpgClient.UI.Ugui.Tournament
             _inviteCandidatesHost = QdaoUguiFactory.CreateRect("InviteQuickHost", host, 48f, 188f, modalW - 96f, 326f);
             RenderInviteCandidatesSection(isBusy);
 
-            TournamentArtCatalog.ArtButton("CancelBtn", host, (modalW - 144f) * 0.5f, modalH - 64f, 144f, 44f, "关闭", () =>
+            TournamentArtCatalog.ArtButton("CancelBtn", host, (modalW - 144f) * 0.5f, modalH - 64f, 144f, 44f, UiText.Get(UiTextIds.COMMON_CLOSE), () =>
             {
                 _model.CloseModal();
                 ForceCloseModalVisual();
@@ -2135,9 +2136,9 @@ namespace MmorpgClient.UI.Ugui.Tournament
             // 来源切换栏 + 刷新
             (TournamentInviteQuickSource src, string label)[] tabs =
             {
-                (TournamentInviteQuickSource.Friends, "好友"),
-                (TournamentInviteQuickSource.Guild, "同帮"),
-                (TournamentInviteQuickSource.Nearby, "附近"),
+                (TournamentInviteQuickSource.Friends, UiText.Get(UiTextIds.GAME_TEAM_0162)),
+                (TournamentInviteQuickSource.Guild, UiText.Get(UiTextIds.UI_TOURNAMENT_0030)),
+                (TournamentInviteQuickSource.Nearby, UiText.Get(UiTextIds.UI_TOURNAMENT_0033)),
             };
             float tx = 0f;
             for (int i = 0; i < tabs.Length; i++)
@@ -2157,13 +2158,13 @@ namespace MmorpgClient.UI.Ugui.Tournament
                     }, fontSize: 15f);
                 tx += 110f;
             }
-            TournamentArtCatalog.FlatButton("SrcRefresh", _inviteCandidatesHost, w - 82f, 0f, 82f, 34f, "刷新",
+            TournamentArtCatalog.FlatButton("SrcRefresh", _inviteCandidatesHost, w - 82f, 0f, 82f, 34f, UiText.Get(UiTextIds.UI_BATTLE_0456),
                 TournamentArtCatalog.Ivory, TournamentArtCatalog.Line, TournamentArtCatalog.JadeDeep,
                 () => InviteSourceRequested?.Invoke(_model.InviteSource), fontSize: 14f);
 
             string note = !string.IsNullOrEmpty(_lastInviteSourceStatus)
                 ? _lastInviteSourceStatus
-                : "邀请发出后将在对方「赛事总览」与「我的战队」页签提示。";
+                : UiText.Get(UiTextIds.UI_TOURNAMENT_0238);
             TournamentArtCatalog.Label("SrcStatus", _inviteCandidatesHost, 0f, 38f, w, 22f, note, 13f, TournamentArtCatalog.Muted);
 
             var listCard = TournamentArtCatalog.BorderedCard("CandBox", _inviteCandidatesHost, 0f, 64f, w, 258f,
@@ -2175,7 +2176,7 @@ namespace MmorpgClient.UI.Ugui.Tournament
             if (_lastInviteCandidates == null || _lastInviteCandidates.Count == 0)
             {
                 TournamentArtCatalog.Label("Empty", content, 16f, 90f, w - 36f, 44f,
-                    "当前名单暂无可邀请道友，可切换页签或直接在上方输入角色 ID。",
+                    UiText.Get(UiTextIds.UI_TOURNAMENT_0239),
                     15f, TournamentArtCatalog.Muted, TextAlignmentOptions.Center, wrap: true);
                 y = 200f;
             }
@@ -2190,15 +2191,15 @@ namespace MmorpgClient.UI.Ugui.Tournament
 
                     var portrait = TournamentArtCatalog.ResolveCharacterPortrait(c.CharacterId, _resolveCharacterId, c.PlayerId);
                     TournamentArtCatalog.AvatarMedallion("Av", row, 10f, 6f, 40f, portrait);
-                    string disp = !string.IsNullOrEmpty(c.Name) ? c.Name : $"道友 #{c.PlayerId}";
+                    string disp = !string.IsNullOrEmpty(c.Name) ? c.Name : UiText.Format(UiTextIds.UI_TOURNAMENT_0215,c.PlayerId);
                     TournamentArtCatalog.Label("Name", row, 60f, 4f, 250f, 24f, disp, 16f, TournamentArtCatalog.JadeDeep, bold: true);
-                    string stateText = c.OnlineStatusKnown ? (c.IsOnline ? "在线" : "离线") : c.SourceTag;
+                    string stateText = c.OnlineStatusKnown ? (c.IsOnline ? UiText.Get(UiTextIds.UI_GUILD_0229) : UiText.Get(UiTextIds.UI_GUILD_0235)) : c.SourceTag;
                     Color stateColor = c.OnlineStatusKnown && c.IsOnline ? TournamentArtCatalog.Jade : TournamentArtCatalog.Muted;
                     TournamentArtCatalog.Label("Sub", row, 60f, 28f, 280f, 20f,
                         $"ID {c.PlayerId} · {c.SourceTag} · {stateText}", 13f, stateColor);
 
                     ulong pid = c.PlayerId;
-                    TournamentArtCatalog.ArtButton("QuickInv", row, row.sizeDelta.x - 104f, 9f, 92f, 34f, "邀请",
+                    TournamentArtCatalog.ArtButton("QuickInv", row, row.sizeDelta.x - 104f, 9f, 92f, 34f, UiText.Get(UiTextIds.UI_TEAM_0092),
                         () => InviteMemberSubmitted?.Invoke(pid),
                         primary: false, interactable: !isBusy, fontSize: 15f);
                     y += 54f;
@@ -2216,11 +2217,11 @@ namespace MmorpgClient.UI.Ugui.Tournament
             float modalW = forStart ? 640f : 580f;
             float innerW = modalW - 96f;
             float modalH = Mathf.Clamp((forStart ? 364f : 290f) + count * 62f, forStart ? 494f : 420f, 692f);
-            var host = BuildModalFrame(forStart ? "确认出战阵容" : "调整默认首发", modalW, modalH);
+            var host = BuildModalFrame(forStart ? UiText.Get(UiTextIds.UI_TOURNAMENT_0240) : UiText.Get(UiTextIds.UI_TOURNAMENT_0144), modalW, modalH);
 
             string desc = forStart
-                ? $"请选择恰好 {teamSize} 名出战成员。确认后将全员拉入跨服战斗房间，请确保已整备好本人真实装备、技能与出战宝宝。"
-                : $"请选择恰好 {teamSize} 名默认首发成员，其余自动列为替补。";
+                ? UiText.Format(UiTextIds.UI_TOURNAMENT_0241,teamSize)
+                : UiText.Format(UiTextIds.UI_TOURNAMENT_0242,teamSize);
             TournamentArtCatalog.Label("Desc", host, 48f, 86f, innerW, 48f, desc, 15f, TournamentArtCatalog.Muted, wrap: true);
 
             float y = 142f;
@@ -2262,12 +2263,12 @@ namespace MmorpgClient.UI.Ugui.Tournament
 
             string statusTxt = !string.IsNullOrEmpty(_model.ModalInlineError)
                 ? _model.ModalInlineError
-                : $"已选择 {_model.LineupDraft.Count} / {teamSize} 名首发";
+                : UiText.Format(UiTextIds.UI_TOURNAMENT_0243,_model.LineupDraft.Count,teamSize);
             TournamentArtCatalog.Label("CountLbl", host, 48f, modalH - 118f, innerW, 28f, statusTxt, 15f,
                 !string.IsNullOrEmpty(_model.ModalInlineError) ? TournamentArtCatalog.WarnRed : TournamentArtCatalog.JadeDeep, bold: true);
 
             float btnStartX = (modalW - 348f) * 0.5f;
-            TournamentArtCatalog.ArtButton("CancelBtn", host, btnStartX, modalH - 76f, 140f, 48f, "取消", () =>
+            TournamentArtCatalog.ArtButton("CancelBtn", host, btnStartX, modalH - 76f, 140f, 48f, UiText.Get(UiTextIds.COMMON_CANCEL), () =>
             {
                 _model.CloseModal();
                 ForceCloseModalVisual();
@@ -2275,12 +2276,12 @@ namespace MmorpgClient.UI.Ugui.Tournament
 
             bool complete = _model.IsLineupDraftComplete(teamSize);
             TournamentArtCatalog.ArtButton("SubmitLineupBtn", host, btnStartX + 160f, modalH - 76f, 188f, 48f,
-                forStart ? "确认阵容并开战" : "保存首发阵容",
+                forStart ? UiText.Get(UiTextIds.UI_TOURNAMENT_0244) : UiText.Get(UiTextIds.UI_TOURNAMENT_0245),
                 () =>
                 {
                     if (!_model.IsLineupDraftComplete(teamSize))
                     {
-                        _model.ModalInlineError = $"请勾选恰好 {teamSize} 名本队成员。";
+                        _model.ModalInlineError = UiText.Format(UiTextIds.UI_TOURNAMENT_0246,teamSize);
                         SyncModalVisual(_lastOverview, _lastBusy);
                         return;
                     }
@@ -2294,19 +2295,19 @@ namespace MmorpgClient.UI.Ugui.Tournament
 
         private void BuildConfirmLockModal(TournamentOverviewSnapshot overview, bool isBusy)
         {
-            var host = BuildModalFrame("确认锁定报名", 560f, 300f);
+            var host = BuildModalFrame(UiText.Get(UiTextIds.GAME_TOURNAMENT_0216), 560f, 300f);
             uint teamSize = overview?.Season?.BattleTeamSize > 0 ? overview.Season.BattleTeamSize : 3u;
             uint memCount = overview?.MySquad?.MemberCount ?? 0u;
             TournamentArtCatalog.Label("Warn", host, 52f, 96f, 456f, 88f,
-                $"锁定后本赛季不可更换队员，确认代表本战队报名《群仙问道赛》？\n当前名册 {memCount} 人（单场首发 {teamSize} 人），替补可在赛前任意切换上场。",
+                UiText.Format(UiTextIds.UI_TOURNAMENT_0247,memCount,teamSize),
                 17f, TournamentArtCatalog.Ink, TextAlignmentOptions.Center, wrap: true);
 
-            TournamentArtCatalog.ArtButton("BackBtn", host, 118f, 206f, 150f, 48f, "返回调整", () =>
+            TournamentArtCatalog.ArtButton("BackBtn", host, 118f, 206f, 150f, 48f, UiText.Get(UiTextIds.UI_TOURNAMENT_0248), () =>
             {
                 _model.CloseModal();
                 ForceCloseModalVisual();
             }, primary: false, fontSize: 19f);
-            TournamentArtCatalog.ArtButton("LockBtn", host, 288f, 206f, 168f, 48f, "确认锁定报名",
+            TournamentArtCatalog.ArtButton("LockBtn", host, 288f, 206f, 168f, 48f, UiText.Get(UiTextIds.GAME_TOURNAMENT_0216),
                 () => RegisterSquadConfirmed?.Invoke(), primary: true, interactable: !isBusy, fontSize: 19f);
         }
 
@@ -2323,7 +2324,7 @@ namespace MmorpgClient.UI.Ugui.Tournament
             var titleImg = TournamentArtCatalog.SpriteBox("IntermissionTitleArt", _modalContent, (w - 340f) * 0.5f, 24f, 340f, 40f,
                 "v2-title-intermission", preserveAspect: true);
             if (titleImg.sprite == null)
-                TournamentArtCatalog.Label("FallbackTitle", _modalContent, 60f, 24f, w - 120f, 40f, "局间灵脉换阵", 28f, TournamentArtCatalog.JadeDeep, TextAlignmentOptions.Center, bold: true);
+                TournamentArtCatalog.Label("FallbackTitle", _modalContent, 60f, 24f, w - 120f, 40f, UiText.Get(UiTextIds.UI_TOURNAMENT_0249), 28f, TournamentArtCatalog.JadeDeep, TextAlignmentOptions.Center, bold: true);
 
             var close = QdaoUguiFactory.CreateArtButton("ModalClose", _modalContent, w - 68f, 20f, 44f, 44f,
                 TournamentArtCatalog.Load("close-button"), out var ci);
@@ -2344,16 +2345,16 @@ namespace MmorpgClient.UI.Ugui.Tournament
             // 局分与校准倒计时行
             string boScore = match != null ? TournamentFormatting.FormatBo3Score(match) : "BO3";
             uint gameIdx = match != null && match.CurrentGameIndex > 0 ? match.CurrentGameIndex : 2u;
-            string aName = !string.IsNullOrEmpty(match?.SquadAName) ? match.SquadAName : "甲队";
-            string bName = !string.IsNullOrEmpty(match?.SquadBName) ? match.SquadBName : "乙队";
+            string aName = !string.IsNullOrEmpty(match?.SquadAName) ? match.SquadAName : UiText.Get(UiTextIds.UI_TOURNAMENT_0017);
+            string bName = !string.IsNullOrEmpty(match?.SquadBName) ? match.SquadBName : UiText.Get(UiTextIds.UI_TOURNAMENT_0018);
             TournamentArtCatalog.Label("SeriesInfo", _modalContent, 48f, 74f, 370f, 30f,
-                $"{aName} vs {bName} · {boScore} · 第 {gameIdx} 局", 16f, TournamentArtCatalog.JadeDeep, bold: true);
+                UiText.Format(UiTextIds.UI_TOURNAMENT_0250,aName,bName,boScore,gameIdx), 16f, TournamentArtCatalog.JadeDeep, bold: true);
 
             ulong remMs = match != null
                 ? _model.ComputeIntermissionRemainingMs(overview, match, Time.realtimeSinceStartup)
                 : 0UL;
             _intermissionCountdownLabel = TournamentArtCatalog.Label("IntermissionCd", _modalContent, w - 340f, 74f, 292f, 30f,
-                remMs > 0UL ? $"局间换阵倒计时  {TournamentFormatting.FormatCountdown(remMs)}" : "倒计时已归零 · 等待服务端自动开战…",
+                remMs > 0UL ? UiText.Format(UiTextIds.UI_TOURNAMENT_0045,TournamentFormatting.FormatCountdown(remMs)) : UiText.Get(UiTextIds.UI_TOURNAMENT_0046),
                 16f, TournamentArtCatalog.WarnRed, TextAlignmentOptions.MidlineRight, bold: true);
 
             // 五行灵脉圆章排（128×128 等比缩至 56×56；点击任意圆章切文字说明，不依赖 Hover）
@@ -2394,7 +2395,7 @@ namespace MmorpgClient.UI.Ugui.Tournament
             }
 
             var inspectInfo = TournamentFormatting.GetLeylineInfo(inspectLeyline);
-            string leyTag = inspectInfo.Element == activeLeyline ? "【本局生效】" : "【灵脉预览】";
+            string leyTag = inspectInfo.Element == activeLeyline ? UiText.Get(UiTextIds.UI_TOURNAMENT_0251) : UiText.Get(UiTextIds.UI_TOURNAMENT_0252);
             var leyCard = TournamentArtCatalog.BorderedCard("LeylineDescCard", _modalContent, 56f, 198f, w - 112f, 44f,
                 TournamentArtCatalog.Ivory, TournamentArtCatalog.Gold, 1.2f);
             TournamentArtCatalog.Label("LeyDesc", leyCard, 14f, 4f, w - 140f, 36f,
@@ -2437,7 +2438,7 @@ namespace MmorpgClient.UI.Ugui.Tournament
                     TournamentArtCatalog.AvatarMedallion("Av", rRect, 44f, 6f, 36f, portrait);
                     TournamentArtCatalog.Label("Name", rRect, 88f, 4f, rowW - 96f, 22f, DisplayMemberName(m), 15f, TournamentArtCatalog.JadeDeep, bold: true);
                     TournamentArtCatalog.Label("Role", rRect, 88f, 26f, rowW - 96f, 18f,
-                        selected ? "本局首发" : "本局替补", 12f, selected ? TournamentArtCatalog.Jade : TournamentArtCatalog.Muted);
+                        selected ? UiText.Get(UiTextIds.UI_TOURNAMENT_0253) : UiText.Get(UiTextIds.UI_TOURNAMENT_0254), 12f, selected ? TournamentArtCatalog.Jade : TournamentArtCatalog.Muted);
                 }
             }
 
@@ -2447,15 +2448,15 @@ namespace MmorpgClient.UI.Ugui.Tournament
             string errOrNote = !string.IsNullOrEmpty(_model.ModalInlineError)
                 ? _model.ModalInlineError
                 : (myReady
-                    ? "本队已锁定本局阵容，关闭弹窗不影响服务端倒计时。"
+                    ? UiText.Get(UiTextIds.UI_TOURNAMENT_0255)
                     : (isCaptain
-                        ? $"已选 {_model.LineupDraft.Count}/{teamSize} 名出战；超时将沿用上局合法阵容自动开战。"
-                        : "仅队长可提交本局换阵；队员可直接用上方快捷条切个人流派。"));
+                        ? UiText.Format(UiTextIds.UI_TOURNAMENT_0256,_model.LineupDraft.Count,teamSize)
+                        : UiText.Get(UiTextIds.UI_TOURNAMENT_0257)));
             TournamentArtCatalog.Label("InterNote", _modalContent, 56f, 418f, w - 112f, 36f, errOrNote, 14f,
                 !string.IsNullOrEmpty(_model.ModalInlineError) ? TournamentArtCatalog.WarnRed : TournamentArtCatalog.Muted,
                 TextAlignmentOptions.Center, wrap: true);
 
-            TournamentArtCatalog.ArtButton("InterCloseBtn", _modalContent, 182f, h - 78f, 160f, 44f, "稍后再看", () =>
+            TournamentArtCatalog.ArtButton("InterCloseBtn", _modalContent, 182f, h - 78f, 160f, 44f, UiText.Get(UiTextIds.UI_TOURNAMENT_0258), () =>
             {
                 _model.CloseModal();
                 ForceCloseModalVisual();
@@ -2463,7 +2464,7 @@ namespace MmorpgClient.UI.Ugui.Tournament
 
             bool canSubmit = isCaptain && !myReady && !isBusy && _model.IsLineupDraftComplete(teamSize) && match != null;
             TournamentArtCatalog.V2PrimaryButton("InterSubmitBtn", _modalContent, 366f, h - 78f, 212f, 44f,
-                myReady ? "已确认备战" : "确认阵容并开战",
+                myReady ? UiText.Get(UiTextIds.UI_TOURNAMENT_0259) : UiText.Get(UiTextIds.UI_TOURNAMENT_0244),
                 () =>
                 {
                     if (!canSubmit) return;
@@ -2481,7 +2482,7 @@ namespace MmorpgClient.UI.Ugui.Tournament
             TournamentArtCatalog.SpriteBox("EmblemFrame", _modalContent, 0f, 0f, w, h, "window-frame", sliced: true, raycast: true);
 
             TournamentArtCatalog.ModalTitleBanner("EmblemTitleArt", _modalContent, (w - 300f) * 0.5f, 24f, 300f, 44f,
-                "v3-title-emblem", "择选战旗");
+                "v3-title-emblem", UiText.Get(UiTextIds.UI_TOURNAMENT_0260));
 
             var close = QdaoUguiFactory.CreateArtButton("ModalClose", _modalContent, w - 68f, 22f, 44f, 44f,
                 TournamentArtCatalog.Load("close-button"), out var ci);
@@ -2493,7 +2494,7 @@ namespace MmorpgClient.UI.Ugui.Tournament
             });
 
             TournamentArtCatalog.Label("EmbSub", _modalContent, 52f, 76f, w - 104f, 26f,
-                "全服统一官方道家预设纹章，免费更换，实时同步榜单、对阵树与冠军殿堂。",
+                UiText.Get(UiTextIds.UI_TOURNAMENT_0261),
                 14f, TournamentArtCatalog.Muted, TextAlignmentOptions.Center);
 
             float cardW = 122f;
@@ -2533,12 +2534,12 @@ namespace MmorpgClient.UI.Ugui.Tournament
                     _model.ModalInlineError, 14f, TournamentArtCatalog.WarnRed, TextAlignmentOptions.Center);
             }
 
-            TournamentArtCatalog.ArtButton("CancelBtn", _modalContent, 154f, h - 74f, 148f, 44f, "取消", () =>
+            TournamentArtCatalog.ArtButton("CancelBtn", _modalContent, 154f, h - 74f, 148f, 44f, UiText.Get(UiTextIds.COMMON_CANCEL), () =>
             {
                 _model.CloseModal();
                 ForceCloseModalVisual();
             }, primary: false, fontSize: 18f);
-            TournamentArtCatalog.ArtButton("ConfirmEmbBtn", _modalContent, 326f, h - 74f, 168f, 44f, "确认更换战旗", () =>
+            TournamentArtCatalog.ArtButton("ConfirmEmbBtn", _modalContent, 326f, h - 74f, 168f, 44f, UiText.Get(UiTextIds.UI_TOURNAMENT_0262), () =>
             {
                 UpdateEmblemSubmitted?.Invoke(_model.SelectedEmblemDraft);
             }, primary: true, interactable: !isBusy, fontSize: 18f);
@@ -2553,7 +2554,7 @@ namespace MmorpgClient.UI.Ugui.Tournament
             TournamentArtCatalog.SpriteBox("WarmupFrame", _modalContent, 0f, 0f, w, h, "window-frame", sliced: true, raycast: true);
 
             TournamentArtCatalog.ModalTitleBanner("WarmupTitleArt", _modalContent, (w - 300f) * 0.5f, 22f, 300f, 44f,
-                "v3-title-warmup", "热身约战");
+                "v3-title-warmup", UiText.Get(UiTextIds.UI_TOURNAMENT_0145));
 
             var close = QdaoUguiFactory.CreateArtButton("ModalClose", _modalContent, w - 68f, 20f, 44f, 44f,
                 TournamentArtCatalog.Load("close-button"), out var ci);
@@ -2570,37 +2571,37 @@ namespace MmorpgClient.UI.Ugui.Tournament
             {
                 var bImg = QdaoUguiFactory.CreateImage("WarmBadge", _modalContent, 52f, 72f, 36f, 36f, badgeSprite, false);
                 bImg.preserveAspect = true;
-                TournamentArtCatalog.Tag("WarmBadgeTag", _modalContent, 92f, 75f, 100f, 30f, "零积分演练",
+                TournamentArtCatalog.Tag("WarmBadgeTag", _modalContent, 92f, 75f, 100f, 30f, UiText.Get(UiTextIds.UI_TOURNAMENT_0009),
                     TournamentArtCatalog.JadeSoft, TournamentArtCatalog.Jade, TournamentArtCatalog.JadeDeep, 13f);
             }
             else
             {
-                TournamentArtCatalog.Tag("WarmBadgeFallback", _modalContent, 52f, 74f, 130f, 30f, "零积分演练",
+                TournamentArtCatalog.Tag("WarmBadgeFallback", _modalContent, 52f, 74f, 130f, 30f, UiText.Get(UiTextIds.UI_TOURNAMENT_0009),
                     TournamentArtCatalog.JadeSoft, TournamentArtCatalog.Jade, TournamentArtCatalog.JadeDeep, 13f);
             }
             TournamentArtCatalog.Label("WarmNote", _modalContent, 202f, 76f, w - 254f, 30f,
-                "仅磨合阵容与灵脉，绝不计入海选积分、场次上限与淘汰赛晋级。", 14f, TournamentArtCatalog.Muted);
+                UiText.Get(UiTextIds.UI_TOURNAMENT_0263), 14f, TournamentArtCatalog.Muted);
 
             // 目标战队 ID 输入（留空=全服随机热身池）
-            TournamentArtCatalog.Label("TargetLbl", _modalContent, 52f, 114f, 220f, 26f, "约战对象（留空随机匹配）", 15f, TournamentArtCatalog.JadeDeep, bold: true);
+            TournamentArtCatalog.Label("TargetLbl", _modalContent, 52f, 114f, 220f, 26f, UiText.Get(UiTextIds.UI_TOURNAMENT_0264), 15f, TournamentArtCatalog.JadeDeep, bold: true);
             var targetBorder = TournamentArtCatalog.BorderedCard("WarmTargetBorder", _modalContent, 52f, 142f, w - 104f, 42f,
                 TournamentArtCatalog.Ivory, TournamentArtCatalog.Gold, 1.5f);
             _warmupTargetInput = QdaoUguiFactory.CreateInputField("WarmTargetInput", targetBorder, 4f, 3f, w - 112f, 36f,
-                "输入目标战队编号（留空则进入全服随机热身池）", 20);
+                UiText.Get(UiTextIds.UI_TOURNAMENT_0265), 20);
             _warmupTargetInput.contentType = TMP_InputField.ContentType.IntegerNumber;
             _warmupTargetInput.text = _model.WarmupTargetSquadIdDraft;
             _warmupTargetInput.onValueChanged.AddListener(v => _model.WarmupTargetSquadIdDraft = v ?? string.Empty);
 
             // 演练五行灵脉自选（无脉 + 金木水火土，按钮高 44px 满足移动端触控下限）
-            TournamentArtCatalog.Label("LeyLbl", _modalContent, 52f, 192f, 360f, 24f, "演练五行灵脉（与对手一致生效）", 15f, TournamentArtCatalog.JadeDeep, bold: true);
+            TournamentArtCatalog.Label("LeyLbl", _modalContent, 52f, 192f, 360f, 24f, UiText.Get(UiTextIds.UI_TOURNAMENT_0266), 15f, TournamentArtCatalog.JadeDeep, bold: true);
             var leyOptions = new (TournamentLeylineElement elem, string label)[]
             {
-                (TournamentLeylineElement.TournamentLeylineUnspecified, "无脉"),
-                (TournamentLeylineElement.TournamentLeylineMetal, "金锐"),
-                (TournamentLeylineElement.TournamentLeylineWood, "木生"),
-                (TournamentLeylineElement.TournamentLeylineWater, "水润"),
-                (TournamentLeylineElement.TournamentLeylineFire, "火炽"),
-                (TournamentLeylineElement.TournamentLeylineEarth, "土厚"),
+                (TournamentLeylineElement.TournamentLeylineUnspecified, UiText.Get(UiTextIds.GAME_TOURNAMENT_0128)),
+                (TournamentLeylineElement.TournamentLeylineMetal, UiText.Get(UiTextIds.GAME_TOURNAMENT_0113)),
+                (TournamentLeylineElement.TournamentLeylineWood, UiText.Get(UiTextIds.GAME_TOURNAMENT_0116)),
+                (TournamentLeylineElement.TournamentLeylineWater, UiText.Get(UiTextIds.GAME_TOURNAMENT_0119)),
+                (TournamentLeylineElement.TournamentLeylineFire, UiText.Get(UiTextIds.GAME_TOURNAMENT_0122)),
+                (TournamentLeylineElement.TournamentLeylineEarth, UiText.Get(UiTextIds.GAME_TOURNAMENT_0125)),
             };
             float lw = 94f;
             for (int i = 0; i < leyOptions.Length; i++)
@@ -2625,7 +2626,7 @@ namespace MmorpgClient.UI.Ugui.Tournament
             // 出战阵容勾选（2×2 紧凑排布）
             uint teamSize = overview?.Season?.BattleTeamSize > 0 ? overview.Season.BattleTeamSize : 3u;
             TournamentArtCatalog.Label("LineupLbl", _modalContent, 52f, 294f, w - 104f, 24f,
-                $"本场热身出战阵容（已选 {_model.LineupDraft.Count}/{teamSize}）", 15f, TournamentArtCatalog.JadeDeep, bold: true);
+                UiText.Format(UiTextIds.UI_TOURNAMENT_0267,_model.LineupDraft.Count,teamSize), 15f, TournamentArtCatalog.JadeDeep, bold: true);
             var members = overview?.MySquad?.Members;
             if (members != null)
             {
@@ -2655,7 +2656,7 @@ namespace MmorpgClient.UI.Ugui.Tournament
                     var portrait = TournamentArtCatalog.ResolveMemberPortrait(m, _resolveCharacterId);
                     TournamentArtCatalog.AvatarMedallion("Av", rRect, 46f, 6f, 40f, portrait);
                     TournamentArtCatalog.Label("Name", rRect, 94f, 8f, rw - 104f, 22f, DisplayMemberName(m), 15f, TournamentArtCatalog.JadeDeep, bold: true);
-                    TournamentArtCatalog.Label("Role", rRect, 94f, 30f, rw - 104f, 18f, sel ? "热身首发" : "替补观战", 12f, TournamentArtCatalog.Muted);
+                    TournamentArtCatalog.Label("Role", rRect, 94f, 30f, rw - 104f, 18f, sel ? UiText.Get(UiTextIds.UI_TOURNAMENT_0268) : UiText.Get(UiTextIds.UI_TOURNAMENT_0269), 12f, TournamentArtCatalog.Muted);
                 }
             }
 
@@ -2667,7 +2668,7 @@ namespace MmorpgClient.UI.Ugui.Tournament
                     _model.ModalInlineError, 14f, TournamentArtCatalog.WarnRed, TextAlignmentOptions.Center);
             }
 
-            TournamentArtCatalog.ArtButton("WarmCancelBtn", _modalContent, 174f, h - 74f, 152f, 48f, "取消", () =>
+            TournamentArtCatalog.ArtButton("WarmCancelBtn", _modalContent, 174f, h - 74f, 152f, 48f, UiText.Get(UiTextIds.COMMON_CANCEL), () =>
             {
                 _model.CloseModal();
                 ForceCloseModalVisual();
@@ -2675,7 +2676,7 @@ namespace MmorpgClient.UI.Ugui.Tournament
 
             bool complete = _model.IsLineupDraftComplete(teamSize);
             TournamentArtCatalog.V3SkinnedButton("WarmSubmitBtn", _modalContent, 350f, h - 74f, 196f, 48f,
-                "v3-d-warmup-btn", "发起零积分热身",
+                "v3-d-warmup-btn", UiText.Get(UiTextIds.UI_TOURNAMENT_0270),
                 () =>
                 {
                     string rawTarget = (_warmupTargetInput != null ? _warmupTargetInput.text : _model.WarmupTargetSquadIdDraft ?? string.Empty).Trim();
@@ -2684,20 +2685,20 @@ namespace MmorpgClient.UI.Ugui.Tournament
                     {
                         if (!TournamentUiModel.TryParsePlayerId(rawTarget, out targetId))
                         {
-                            _model.ModalInlineError = "目标战队编号须为正整数，留空则随机热身。";
+                            _model.ModalInlineError = UiText.Get(UiTextIds.UI_TOURNAMENT_0271);
                             SyncModalVisual(_lastOverview, _lastBusy);
                             return;
                         }
                         if (overview?.MySquad != null && targetId == overview.MySquad.SquadId)
                         {
-                            _model.ModalInlineError = "不能向自己战队发起热身约战。";
+                            _model.ModalInlineError = UiText.Get(UiTextIds.UI_TOURNAMENT_0272);
                             SyncModalVisual(_lastOverview, _lastBusy);
                             return;
                         }
                     }
                     if (!_model.IsLineupDraftComplete(teamSize))
                     {
-                        _model.ModalInlineError = $"请勾选恰好 {teamSize} 名出战成员。";
+                        _model.ModalInlineError = UiText.Format(UiTextIds.UI_TOURNAMENT_0273,teamSize);
                         SyncModalVisual(_lastOverview, _lastBusy);
                         return;
                     }
@@ -2722,7 +2723,7 @@ namespace MmorpgClient.UI.Ugui.Tournament
             }
 
             TournamentArtCatalog.ModalTitleBanner("PredictTitleArt", _modalContent, (w - 300f) * 0.5f, 20f, 300f, 44f,
-                "v3-title-predict", "神机问道榜");
+                "v3-title-predict", UiText.Get(UiTextIds.UI_TOURNAMENT_0150));
 
             var close = QdaoUguiFactory.CreateArtButton("ModalClose", _modalContent, w - 68f, 18f, 44f, 44f,
                 TournamentArtCatalog.Load("close-button"), out var ci);
@@ -2735,8 +2736,8 @@ namespace MmorpgClient.UI.Ugui.Tournament
 
             var board = _lastPredictionBoard;
             string summaryLine = board == null
-                ? "正在同步《神机问道榜》…（零消耗免费预测，全程免费参与）"
-                : $"我的命中 {board.MyHitCount} 场 · 神机分 {board.MyTotalPoints} · 全服排名 {(board.MyRank > 0 ? $"第 {board.MyRank} 名" : "未上榜")} · 满 {Math.Max(1u, board.MinHitsForReward)} 场必得绑定纪念礼";
+                ? UiText.Get(UiTextIds.UI_TOURNAMENT_0274)
+                : UiText.Format(UiTextIds.UI_TOURNAMENT_0275,board.MyHitCount,board.MyTotalPoints,(board.MyRank > 0 ? UiText.Format(UiTextIds.UI_RANKED_0114,board.MyRank) : UiText.Get(UiTextIds.UI_RANKED_0115)),Math.Max(1u, board.MinHitsForReward));
             var sumBar = TournamentArtCatalog.BorderedCard("PredSumBar", _modalContent, 42f, 72f, w - 84f, 40f,
                 TournamentArtCatalog.GoldTagBg, TournamentArtCatalog.Gold, 1.2f);
             TournamentArtCatalog.Label("SumTxt", sumBar, 12f, 0f, w - 108f, 40f, summaryLine, 14f,
@@ -2751,13 +2752,13 @@ namespace MmorpgClient.UI.Ugui.Tournament
             // 左列：我的免费预测明细
             var myBox = TournamentArtCatalog.BorderedCard("MyPredBox", _modalContent, 42f, colY, leftW, colH,
                 TournamentArtCatalog.Ivory, TournamentArtCatalog.Line, 1.2f);
-            TournamentArtCatalog.Label("H", myBox, 12f, 8f, leftW - 24f, 26f, "我的本季预测记录", 16f, TournamentArtCatalog.JadeDeep, bold: true);
+            TournamentArtCatalog.Label("H", myBox, 12f, 8f, leftW - 24f, 26f, UiText.Get(UiTextIds.UI_TOURNAMENT_0276), 16f, TournamentArtCatalog.JadeDeep, bold: true);
             TournamentArtCatalog.CreateScrollView("MyPredScroll", myBox, 6f, 38f, leftW - 12f, colH - 44f, false, true, out var myContent);
             float myY = 0f;
             if (board == null || board.MyPredictions.Count == 0)
             {
                 TournamentArtCatalog.Label("Empty", myContent, 10f, 60f, leftW - 32f, 64f,
-                    "暂未提交预测。前往「淘汰赛对阵树」点击任意未开赛场次的「猜胜」即可免费参与！",
+                    UiText.Get(UiTextIds.UI_TOURNAMENT_0277),
                     14f, TournamentArtCatalog.Muted, TextAlignmentOptions.Center, wrap: true);
                 myY = 160f;
             }
@@ -2768,13 +2769,13 @@ namespace MmorpgClient.UI.Ugui.Tournament
                     var p = board.MyPredictions[i];
                     var row = TournamentArtCatalog.BorderedCard($"MP_{i}", myContent, 2f, myY, leftW - 20f, 64f,
                         TournamentArtCatalog.CardBg, TournamentArtCatalog.Line, 1f);
-                    string roundName = p.IsThirdPlace ? "季军争夺战" : $"第 {p.RoundIndex} 轮";
+                    string roundName = p.IsThirdPlace ? UiText.Get(UiTextIds.GAME_TOURNAMENT_0175) : UiText.Format(UiTextIds.GAME_TOURNAMENT_0196,p.RoundIndex);
                     string pickName = p.PredictedSquadId == p.SquadAId ? p.SquadAName : p.SquadBName;
-                    if (string.IsNullOrEmpty(pickName)) pickName = $"战队 #{p.PredictedSquadId}";
+                    if (string.IsNullOrEmpty(pickName)) pickName = UiText.Format(UiTextIds.UI_TOURNAMENT_0006,p.PredictedSquadId);
                     TournamentArtCatalog.Label("Vs", row, 10f, 6f, leftW - 112f, 24f,
                         $"{roundName} · {p.SquadAName} vs {p.SquadBName}", 13f, TournamentArtCatalog.Ink, bold: true);
                     TournamentArtCatalog.Label("Pick", row, 10f, 34f, leftW - 112f, 22f,
-                        $"我猜：{pickName}" + (p.EarnedPoints > 0 ? $" (+{p.EarnedPoints}分)" : string.Empty), 12f, TournamentArtCatalog.Jade);
+                        UiText.Format(UiTextIds.UI_TOURNAMENT_0278,pickName) + (p.EarnedPoints > 0 ? UiText.Format(UiTextIds.UI_TOURNAMENT_0279,p.EarnedPoints) : string.Empty), 12f, TournamentArtCatalog.Jade);
                     string stateStr = TournamentFormatting.PredictionResultDisplayName(p.ResultState);
                     Color stCol = p.ResultState == 1u ? TournamentArtCatalog.WarnRed : (p.ResultState == 2u ? TournamentArtCatalog.Muted : TournamentArtCatalog.GoldTagText);
                     TournamentArtCatalog.Label("St", row, leftW - 96f, 18f, 68f, 26f, stateStr, 13f, stCol, TextAlignmentOptions.MidlineRight, bold: true);
@@ -2786,13 +2787,13 @@ namespace MmorpgClient.UI.Ugui.Tournament
             // 右列：全服神机问道 Top 榜
             var topBox = TournamentArtCatalog.BorderedCard("TopPredBox", _modalContent, rightX, colY, rightW, colH,
                 TournamentArtCatalog.Ivory, TournamentArtCatalog.Line, 1.2f);
-            TournamentArtCatalog.Label("H", topBox, 12f, 8f, rightW - 24f, 26f, "全服神机问道榜（十六强1/八强2/半决赛3/季军3/决赛5分）", 14f, TournamentArtCatalog.JadeDeep, bold: true);
+            TournamentArtCatalog.Label("H", topBox, 12f, 8f, rightW - 24f, 26f, UiText.Get(UiTextIds.UI_TOURNAMENT_0280), 14f, TournamentArtCatalog.JadeDeep, bold: true);
             TournamentArtCatalog.CreateScrollView("TopPredScroll", topBox, 6f, 38f, rightW - 12f, colH - 44f, false, true, out var topContent);
             float ty = 0f;
             if (board == null || board.TopPredictors.Count == 0)
             {
                 TournamentArtCatalog.Label("EmptyTop", topContent, 10f, 60f, rightW - 32f, 54f,
-                    "淘汰赛首场结算后将自动生成神机问道榜排名。", 14f, TournamentArtCatalog.Muted, TextAlignmentOptions.Center, wrap: true);
+                    UiText.Get(UiTextIds.UI_TOURNAMENT_0281), 14f, TournamentArtCatalog.Muted, TextAlignmentOptions.Center, wrap: true);
                 ty = 160f;
             }
             else
@@ -2802,20 +2803,20 @@ namespace MmorpgClient.UI.Ugui.Tournament
                     var r = board.TopPredictors[i];
                     var row = TournamentArtCatalog.Box($"TP_{i}", topContent, 2f, ty, rightW - 16f, 40f,
                         (i % 2 == 0) ? TournamentArtCatalog.CardBg : TournamentArtCatalog.Ivory).rectTransform;
-                    string pName = !string.IsNullOrEmpty(r.PlayerName) ? r.PlayerName : $"道友 #{r.PlayerId}";
+                    string pName = !string.IsNullOrEmpty(r.PlayerName) ? r.PlayerName : UiText.Format(UiTextIds.UI_TOURNAMENT_0215,r.PlayerId);
                     TournamentArtCatalog.Label("Rk", row, 8f, 0f, 44f, 40f, $"#{r.Rank}", 15f, TournamentArtCatalog.Gold, bold: true);
                     TournamentArtCatalog.Label("Nm", row, 54f, 0f, rightW - 196f, 40f, pName, 14f, TournamentArtCatalog.JadeDeep, bold: i < 3);
                     TournamentArtCatalog.Label("Sc", row, rightW - 140f, 0f, 118f, 40f,
-                        $"{r.TotalPoints}分 ({r.HitCount}/{r.TotalPredictions})", 13f, TournamentArtCatalog.Jade, TextAlignmentOptions.MidlineRight, bold: true);
+                        UiText.Format(UiTextIds.UI_TOURNAMENT_0282,r.TotalPoints,r.HitCount,r.TotalPredictions), 13f, TournamentArtCatalog.Jade, TextAlignmentOptions.MidlineRight, bold: true);
                     ty += 42f;
                 }
             }
             topContent.sizeDelta = new Vector2(rightW - 12f, Mathf.Max(colH - 44f, ty));
 
-            TournamentArtCatalog.FlatButton("RefreshPredBtn", _modalContent, 224f, h - 68f, 152f, 44f, "刷新神机榜",
+            TournamentArtCatalog.FlatButton("RefreshPredBtn", _modalContent, 224f, h - 68f, 152f, 44f, UiText.Get(UiTextIds.UI_TOURNAMENT_0283),
                 TournamentArtCatalog.Ivory, TournamentArtCatalog.Gold, TournamentArtCatalog.JadeDeep,
                 () => RequestPredictionBoardRequested?.Invoke(_model.SelectedStandingsSeasonId), interactable: !isBusy, fontSize: 16f);
-            TournamentArtCatalog.ArtButton("ClosePredBtn", _modalContent, 404f, h - 68f, 152f, 44f, "关闭", () =>
+            TournamentArtCatalog.ArtButton("ClosePredBtn", _modalContent, 404f, h - 68f, 152f, 44f, UiText.Get(UiTextIds.COMMON_CLOSE), () =>
             {
                 _model.CloseModal();
                 ForceCloseModalVisual();
@@ -2862,21 +2863,21 @@ namespace MmorpgClient.UI.Ugui.Tournament
                 var sImg = QdaoUguiFactory.CreateImage("MvpSeal", _modalContent, 146f, 168f, 68f, 68f, sealSprite, false);
                 sImg.preserveAspect = true;
                 TournamentArtCatalog.SealOverlayLabel(sImg.transform, 10f, 10f, 48f, 42f,
-                    "问鼎", 17f, 12f, new Color32(14, 42, 30, 245));
+                    UiText.Get(UiTextIds.UI_TOURNAMENT_0183), 17f, 12f, new Color32(14, 42, 30, 245));
             }
             else
             {
-                TournamentArtCatalog.Tag("MvpSealFallback", _modalContent, 128f, 198f, 76f, 28f, "问鼎之星",
+                TournamentArtCatalog.Tag("MvpSealFallback", _modalContent, 128f, 198f, 76f, 28f, UiText.Get(UiTextIds.UI_TOURNAMENT_0284),
                     TournamentArtCatalog.GoldTagBg, TournamentArtCatalog.Gold, TournamentArtCatalog.GoldTagText, 13f);
             }
 
             // 右侧：权威战功分与三项统计
-            string mvpName = !string.IsNullOrEmpty(m.MvpPlayerName) ? m.MvpPlayerName : $"道友 #{m.MvpPlayerId}";
+            string mvpName = !string.IsNullOrEmpty(m.MvpPlayerName) ? m.MvpPlayerName : UiText.Format(UiTextIds.UI_TOURNAMENT_0215,m.MvpPlayerId);
             string mvpSquadName = m.MvpSquadId == m.SquadAId ? m.SquadAName : (m.MvpSquadId == m.SquadBId ? m.SquadBName : string.Empty);
             string matchTitle = TournamentFormatting.KnockoutMatchTitle(overview?.Season?.KnockoutTeamCount ?? 0u, m);
 
             TournamentArtCatalog.Label("MvpKicker", _modalContent, 224f, 36f, 380f, 24f,
-                $"{matchTitle} · 本场问鼎之星（服务端权威评定）", 14f, TournamentArtCatalog.GoldTagText, bold: true);
+                UiText.Format(UiTextIds.UI_TOURNAMENT_0285,matchTitle), 14f, TournamentArtCatalog.GoldTagText, bold: true);
             TournamentArtCatalog.Label("MvpName", _modalContent, 224f, 66f, 380f, 40f,
                 string.IsNullOrEmpty(mvpSquadName) ? mvpName : $"{mvpName}  ·  {mvpSquadName}",
                 26f, TournamentArtCatalog.JadeDeep, bold: true);
@@ -2884,25 +2885,25 @@ namespace MmorpgClient.UI.Ugui.Tournament
             var statCard = TournamentArtCatalog.BorderedCard("MvpStats", _modalContent, 224f, 118f, 408f, 148f,
                 TournamentArtCatalog.Ivory, TournamentArtCatalog.Gold, 1.5f);
             TournamentArtCatalog.Label("ScoreLine", statCard, 18f, 14f, 372f, 32f,
-                $"综合战功分：{m.MvpScore} 分", 21f, TournamentArtCatalog.WarnRed, bold: true);
+                UiText.Format(UiTextIds.UI_TOURNAMENT_0286,m.MvpScore), 21f, TournamentArtCatalog.WarnRed, bold: true);
             TournamentArtCatalog.Label("DmgLine", statCard, 18f, 54f, 372f, 26f,
-                $"累计有效输出：{m.MvpDamage.ToString("N0", CultureInfo.InvariantCulture)}", 16f, TournamentArtCatalog.Ink);
+                UiText.Format(UiTextIds.UI_TOURNAMENT_0287,m.MvpDamage.ToString("N0", CultureInfo.InvariantCulture)), 16f, TournamentArtCatalog.Ink);
             TournamentArtCatalog.Label("HealLine", statCard, 18f, 84f, 372f, 26f,
-                $"累计治疗与护盾：{m.MvpHealing.ToString("N0", CultureInfo.InvariantCulture)}", 16f, TournamentArtCatalog.Jade);
+                UiText.Format(UiTextIds.UI_TOURNAMENT_0288,m.MvpHealing.ToString("N0", CultureInfo.InvariantCulture)), 16f, TournamentArtCatalog.Jade);
             TournamentArtCatalog.Label("CtrlLine", statCard, 18f, 114f, 372f, 26f,
-                $"累计成功硬控：{m.MvpControls} 次", 16f, TournamentArtCatalog.JadeDeep);
+                UiText.Format(UiTextIds.UI_TOURNAMENT_0289,m.MvpControls), 16f, TournamentArtCatalog.JadeDeep);
 
             ulong replayBid = TournamentUiModel.ResolveLatestReplayBattleId(m);
             bool canReplay = replayBid != 0UL && TournamentUiModel.CanWatchReplay(m, overview?.MySquad);
             TournamentArtCatalog.ArtButton("MvpReplayBtn", _modalContent, 224f, h - 68f, 184f, 44f,
-                canReplay ? "观看高光战报" : "暂无公开战报", () =>
+                canReplay ? UiText.Get(UiTextIds.UI_TOURNAMENT_0290) : UiText.Get(UiTextIds.UI_TOURNAMENT_0291), () =>
                 {
                     if (!canReplay) return;
                     _model.CloseModal();
                     ForceCloseModalVisual();
                     WatchReplayClicked?.Invoke(replayBid);
                 }, primary: true, interactable: canReplay, fontSize: 17f);
-            TournamentArtCatalog.ArtButton("MvpCloseBtn", _modalContent, 434f, h - 68f, 148f, 44f, "关闭", () =>
+            TournamentArtCatalog.ArtButton("MvpCloseBtn", _modalContent, 434f, h - 68f, 148f, 44f, UiText.Get(UiTextIds.COMMON_CLOSE), () =>
             {
                 _model.CloseModal();
                 ForceCloseModalVisual();
@@ -2920,26 +2921,26 @@ namespace MmorpgClient.UI.Ugui.Tournament
             }
             const float w = 680f;
             const float h = 538f;
-            var host = BuildModalFrame("BO3 灵脉禁选", w, h);
+            var host = BuildModalFrame(UiText.Get(UiTextIds.UI_TOURNAMENT_0292), w, h);
 
-            string nameA = !string.IsNullOrEmpty(m.SquadAName) ? m.SquadAName : $"战队 #{m.SquadAId}";
-            string nameB = !string.IsNullOrEmpty(m.SquadBName) ? m.SquadBName : $"战队 #{m.SquadBId}";
+            string nameA = !string.IsNullOrEmpty(m.SquadAName) ? m.SquadAName : UiText.Format(UiTextIds.UI_TOURNAMENT_0006,m.SquadAId);
+            string nameB = !string.IsNullOrEmpty(m.SquadBName) ? m.SquadBName : UiText.Format(UiTextIds.UI_TOURNAMENT_0006,m.SquadBId);
             bool isSideA = overview?.MySquad != null && overview.MySquad.SquadId == m.SquadAId;
             TournamentLeylineElement myBan = isSideA ? m.BannedLeylineA : m.BannedLeylineB;
             TournamentLeylineElement oppBan = isSideA ? m.BannedLeylineB : m.BannedLeylineA;
 
             TournamentArtCatalog.Label("BanRule", host, 40f, 82f, w - 80f, 38f,
-                "首局开战前，参战两队队长可各禁 1 条五行灵脉（开战前可改禁）；禁选后由服务端按确定性规则重算剩余 3 局灵脉顺序。",
+                UiText.Get(UiTextIds.UI_TOURNAMENT_0293),
                 14f, TournamentArtCatalog.Muted, TextAlignmentOptions.Center, wrap: true);
 
             string banAName = m.BannedLeylineA != TournamentLeylineElement.TournamentLeylineUnspecified
-                ? TournamentFormatting.GetLeylineInfo(m.BannedLeylineA).ShortName : "未禁";
+                ? TournamentFormatting.GetLeylineInfo(m.BannedLeylineA).ShortName : UiText.Get(UiTextIds.UI_BATTLE_0357);
             string banBName = m.BannedLeylineB != TournamentLeylineElement.TournamentLeylineUnspecified
-                ? TournamentFormatting.GetLeylineInfo(m.BannedLeylineB).ShortName : "未禁";
+                ? TournamentFormatting.GetLeylineInfo(m.BannedLeylineB).ShortName : UiText.Get(UiTextIds.UI_BATTLE_0357);
             var banBar = TournamentArtCatalog.BorderedCard("BanStatusBar", host, 40f, 124f, w - 80f, 36f,
                 TournamentArtCatalog.GoldTagBg, TournamentArtCatalog.Gold, 1.2f);
             TournamentArtCatalog.Label("BanStatusTxt", banBar, 12f, 0f, w - 104f, 36f,
-                $"{nameA} 已禁：{banAName}    |    {nameB} 已禁：{banBName}",
+                UiText.Format(UiTextIds.UI_TOURNAMENT_0294,nameA,banAName,nameB,banBName),
                 15f, TournamentArtCatalog.GoldTagText, TextAlignmentOptions.Center, bold: true);
 
             // 五行灵脉按钮行（每卡 114×144，间隔 10）
@@ -2978,11 +2979,11 @@ namespace MmorpgClient.UI.Ugui.Tournament
                         var seal = QdaoUguiFactory.CreateImage("BanSeal", rect, (cardW - 44f) * 0.5f, 16f, 44f, 44f, banSealSprite, false);
                         seal.preserveAspect = true;
                         TournamentArtCatalog.SealOverlayLabel(seal.transform, 4f, 4f, 36f, 36f,
-                            "禁", 19f, 13f, new Color32(72, 18, 14, 245));
+                            UiText.Get(UiTextIds.UI_TOURNAMENT_0295), 19f, 13f, new Color32(72, 18, 14, 245));
                     }
                     else
                     {
-                        TournamentArtCatalog.Tag("BanSealFallback", rect, (cardW - 34f) * 0.5f, 22f, 34f, 26f, "禁",
+                        TournamentArtCatalog.Tag("BanSealFallback", rect, (cardW - 34f) * 0.5f, 22f, 34f, 26f, UiText.Get(UiTextIds.UI_TOURNAMENT_0295),
                             TournamentArtCatalog.WarnRed, TournamentArtCatalog.Gold, TournamentArtCatalog.PrimaryBtnText, 14f);
                     }
                 }
@@ -2990,7 +2991,7 @@ namespace MmorpgClient.UI.Ugui.Tournament
                     anyBan ? TournamentArtCatalog.WarnRed : TournamentArtCatalog.JadeDeep, TextAlignmentOptions.Center, bold: true);
                 TournamentArtCatalog.Label("Eff", rect, 6f, 92f, cardW - 12f, 30f, info.EffectSummary, 11f,
                     TournamentArtCatalog.Muted, TextAlignmentOptions.Center, wrap: true);
-                string tagText = bannedByMe && bannedByOpp ? "双方均禁" : (bannedByMe ? "本队已禁" : (bannedByOpp ? "对手已禁" : "点击禁选"));
+                string tagText = bannedByMe && bannedByOpp ? UiText.Get(UiTextIds.UI_TOURNAMENT_0296) : (bannedByMe ? UiText.Get(UiTextIds.UI_TOURNAMENT_0297) : (bannedByOpp ? UiText.Get(UiTextIds.UI_TOURNAMENT_0298) : UiText.Get(UiTextIds.UI_TOURNAMENT_0299)));
                 TournamentArtCatalog.Label("Tag", rect, 6f, 122f, cardW - 12f, 20f, tagText, 12f,
                     anyBan ? TournamentArtCatalog.WarnRed : TournamentArtCatalog.Jade, TextAlignmentOptions.Center, bold: anyBan);
             }
@@ -2999,17 +3000,17 @@ namespace MmorpgClient.UI.Ugui.Tournament
             var seqParts = new List<string>();
             for (int i = 0; i < m.LeylineSequence.Count; i++)
             {
-                seqParts.Add($"第{i + 1}局 {TournamentFormatting.GetLeylineInfo(m.LeylineSequence[i]).ShortName}");
+                seqParts.Add(UiText.Format(UiTextIds.UI_TOURNAMENT_0300,i + 1,TournamentFormatting.GetLeylineInfo(m.LeylineSequence[i]).ShortName));
             }
             var seqBox = TournamentArtCatalog.BorderedCard("SeqPreview", host, 40f, 336f, w - 80f, 44f,
                 TournamentArtCatalog.JadeSoft, TournamentArtCatalog.Jade, 1.2f);
             TournamentArtCatalog.Label("SeqTxt", seqBox, 14f, 0f, w - 108f, 44f,
-                seqParts.Count > 0 ? $"当前 BO3 灵脉序列：{string.Join("   →   ", seqParts)}" : "待生成 BO3 灵脉序列",
+                seqParts.Count > 0 ? UiText.Format(UiTextIds.UI_TOURNAMENT_0301,string.Join("   →   ", seqParts)) : UiText.Get(UiTextIds.UI_TOURNAMENT_0302),
                 15f, TournamentArtCatalog.JadeDeep, TextAlignmentOptions.Center, bold: true);
 
             RenderTournamentLoadoutBar(host, "BanLeylineLoadoutBar", 40f, 392f, w - 80f, 62f);
 
-            TournamentArtCatalog.ArtButton("CloseBanBtn", host, (w - 156f) * 0.5f, h - 68f, 156f, 44f, "关闭", () =>
+            TournamentArtCatalog.ArtButton("CloseBanBtn", host, (w - 156f) * 0.5f, h - 68f, 156f, 44f, UiText.Get(UiTextIds.COMMON_CLOSE), () =>
             {
                 _model.CloseModal();
                 ForceCloseModalVisual();
@@ -3034,7 +3035,7 @@ namespace MmorpgClient.UI.Ugui.Tournament
 
             // 无字标题底板（320×64 固定比例居中呈现于原 300×44 区域，动态叠字「本季名局录」）
             TournamentArtCatalog.ModalTitleBanner("HighlightsTitleArt", _modalContent, (w - 300f) * 0.5f, 18f, 300f, 44f,
-                "v4-title-highlights", "本季名局录");
+                "v4-title-highlights", UiText.Get(UiTextIds.UI_TOURNAMENT_0151));
 
             var close = QdaoUguiFactory.CreateArtButton("ModalClose", _modalContent, w - 68f, 18f, 44f, 44f,
                 TournamentArtCatalog.Load("close-button"), out var ci);
@@ -3049,8 +3050,8 @@ namespace MmorpgClient.UI.Ugui.Tournament
             var sumBar = TournamentArtCatalog.BorderedCard("HighSumBar", _modalContent, 42f, 70f, w - 84f, 38f,
                 TournamentArtCatalog.JadeSoft, TournamentArtCatalog.Jade, 1.2f);
             string sumText = snap == null
-                ? "正在同步《本季名局录》精选公开淘汰赛…"
-                : $"第 {snap.SeasonId} 赛季精选 {snap.Highlights.Count} 场公开淘汰赛 · 点击 G1/G2/G3 即刻观看完整战报回放";
+                ? UiText.Get(UiTextIds.UI_TOURNAMENT_0303)
+                : UiText.Format(UiTextIds.UI_TOURNAMENT_0304,snap.SeasonId,snap.Highlights.Count);
             TournamentArtCatalog.Label("SumTxt", sumBar, 12f, 0f, w - 108f, 38f, sumText, 14f,
                 TournamentArtCatalog.JadeDeep, TextAlignmentOptions.Center, bold: true);
 
@@ -3063,7 +3064,7 @@ namespace MmorpgClient.UI.Ugui.Tournament
             if (snap == null || snap.Highlights.Count == 0)
             {
                 TournamentArtCatalog.Label("EmptyHigh", content, 20f, 110f, rowW - 40f, 64f,
-                    "本赛季淘汰赛尚未决出公开名局，待淘汰赛完赛后将自动收录总决赛、BO3 决胜局、季军战与高光 MVP 战局。",
+                    UiText.Get(UiTextIds.UI_TOURNAMENT_0305),
                     15f, TournamentArtCatalog.Muted, TextAlignmentOptions.Center, wrap: true);
                 y = 240f;
             }
@@ -3086,9 +3087,9 @@ namespace MmorpgClient.UI.Ugui.Tournament
                         isGoldTag ? TournamentArtCatalog.Gold : TournamentArtCatalog.Jade,
                         isGoldTag ? TournamentArtCatalog.GoldTagText : TournamentArtCatalog.TagGreenText, 12f);
 
-                    string nameA = !string.IsNullOrEmpty(m.SquadAName) ? m.SquadAName : $"战队 #{m.SquadAId}";
-                    string nameB = !string.IsNullOrEmpty(m.SquadBName) ? m.SquadBName : $"战队 #{m.SquadBId}";
-                    string scoreText = m.BestOf >= 3u ? $"{m.WinsA}:{m.WinsB}" : (m.WinnerSquadId == m.SquadAId ? "胜:负" : "负:胜");
+                    string nameA = !string.IsNullOrEmpty(m.SquadAName) ? m.SquadAName : UiText.Format(UiTextIds.UI_TOURNAMENT_0006,m.SquadAId);
+                    string nameB = !string.IsNullOrEmpty(m.SquadBName) ? m.SquadBName : UiText.Format(UiTextIds.UI_TOURNAMENT_0006,m.SquadBId);
+                    string scoreText = m.BestOf >= 3u ? $"{m.WinsA}:{m.WinsB}" : (m.WinnerSquadId == m.SquadAId ? UiText.Get(UiTextIds.UI_TOURNAMENT_0306) : UiText.Get(UiTextIds.UI_TOURNAMENT_0307));
                     TournamentArtCatalog.EmblemBadge("EmbA", row, 136f, 10f, 26f, m.SquadAEmblemId);
                     var vsLbl = TournamentArtCatalog.Label("Vs", row, 168f, 8f, rowW - 298f, 30f,
                         $"{nameA}  {scoreText}  {nameB}", 17f, TournamentArtCatalog.JadeDeep, TextAlignmentOptions.Center, bold: true);
@@ -3099,15 +3100,15 @@ namespace MmorpgClient.UI.Ugui.Tournament
 
                     string winnerName = m.WinnerSquadId == m.SquadAId ? nameA : (m.WinnerSquadId == m.SquadBId ? nameB : string.Empty);
                     string mvpLine = m.MvpPlayerId != 0UL
-                        ? $"胜方：{winnerName}  ·  问鼎之星：{(!string.IsNullOrEmpty(m.MvpPlayerName) ? m.MvpPlayerName : $"#{m.MvpPlayerId}")}（战功 {m.MvpScore}）"
-                        : $"胜方：{winnerName}  ·  公开淘汰赛完整战报";
+                        ? UiText.Format(UiTextIds.UI_TOURNAMENT_0308,winnerName,(!string.IsNullOrEmpty(m.MvpPlayerName) ? m.MvpPlayerName : $"#{m.MvpPlayerId}"),m.MvpScore)
+                        : UiText.Format(UiTextIds.UI_TOURNAMENT_0309,winnerName);
                     TournamentArtCatalog.Label("Sub", row, 14f, 52f, rowW - 180f, 40f, mvpLine, 13f, TournamentArtCatalog.Muted, wrap: true);
 
                     // 右侧：MVP 卡按钮 + 各小局回放按钮（均满足 >= 44px 触控高度）
                     if (m.MvpPlayerId != 0UL)
                     {
                         var capM = m;
-                        TournamentArtCatalog.FlatButton("MvpBtn", row, rowW - 88f, 6f, 76f, 44f, "MVP卡",
+                        TournamentArtCatalog.FlatButton("MvpBtn", row, rowW - 88f, 6f, 76f, 44f, UiText.Get(UiTextIds.UI_TOURNAMENT_0310),
                             TournamentArtCatalog.GoldTagBg, TournamentArtCatalog.Gold, TournamentArtCatalog.GoldTagText,
                             () =>
                             {
@@ -3138,7 +3139,7 @@ namespace MmorpgClient.UI.Ugui.Tournament
                         ulong bid = TournamentUiModel.ResolveLatestReplayBattleId(m);
                         if (bid != 0UL)
                         {
-                            TournamentArtCatalog.ArtButton("PlayOne", row, rowW - 108f, 54f, 96f, 44f, "看回放", () =>
+                            TournamentArtCatalog.ArtButton("PlayOne", row, rowW - 108f, 54f, 96f, 44f, UiText.Get(UiTextIds.UI_BATTLE_0105), () =>
                             {
                                 _model.CloseModal();
                                 ForceCloseModalVisual();
@@ -3151,10 +3152,10 @@ namespace MmorpgClient.UI.Ugui.Tournament
             }
             content.sizeDelta = new Vector2(rowW, Mathf.Max(350f, y));
 
-            TournamentArtCatalog.FlatButton("RefreshHighBtn", _modalContent, 224f, h - 68f, 152f, 44f, "刷新名局录",
+            TournamentArtCatalog.FlatButton("RefreshHighBtn", _modalContent, 224f, h - 68f, 152f, 44f, UiText.Get(UiTextIds.UI_TOURNAMENT_0311),
                 TournamentArtCatalog.Ivory, TournamentArtCatalog.Jade, TournamentArtCatalog.JadeDeep,
                 () => RequestHighlightsRequested?.Invoke(_model.SelectedStandingsSeasonId), interactable: !isBusy, fontSize: 16f);
-            TournamentArtCatalog.ArtButton("CloseHighBtn", _modalContent, 404f, h - 68f, 152f, 44f, "关闭", () =>
+            TournamentArtCatalog.ArtButton("CloseHighBtn", _modalContent, 404f, h - 68f, 152f, 44f, UiText.Get(UiTextIds.COMMON_CLOSE), () =>
             {
                 _model.CloseModal();
                 ForceCloseModalVisual();
@@ -3239,7 +3240,7 @@ namespace MmorpgClient.UI.Ugui.Tournament
         }
 
         private static string DisplayMemberName(TournamentMemberView m) =>
-            m == null ? string.Empty : (!string.IsNullOrEmpty(m.PlayerName) ? m.PlayerName : $"道友 #{m.PlayerId}");
+            m == null ? string.Empty : (!string.IsNullOrEmpty(m.PlayerName) ? m.PlayerName : UiText.Format(UiTextIds.UI_TOURNAMENT_0215,m.PlayerId));
 
         private static string FormatRewardItems(IList<TournamentRewardItem> items, ulong gold)
         {
@@ -3253,17 +3254,17 @@ namespace MmorpgClient.UI.Ugui.Tournament
                         parts.Add($"{TournamentArtCatalog.ResolveItemName(it.ItemId)} ×{it.Count}");
                 }
             }
-            if (gold > 0UL) parts.Add($"绑定银两 ×{gold.ToString("N0", CultureInfo.InvariantCulture)}");
-            return parts.Count > 0 ? string.Join(" · ", parts) : "荣耀纪念礼";
+            if (gold > 0UL) parts.Add(UiText.Format(UiTextIds.UI_TOURNAMENT_0312,gold.ToString("N0", CultureInfo.InvariantCulture)));
+            return parts.Count > 0 ? string.Join(" · ", parts) : UiText.Get(UiTextIds.UI_TOURNAMENT_0313);
         }
 
         private static string FormatHonorLine(string titleCode, string badgeCode)
         {
             bool hasTitle = !string.IsNullOrEmpty(titleCode);
             bool hasBadge = !string.IsNullOrEmpty(badgeCode);
-            if (hasTitle && hasBadge) return $"称号 [{titleCode}] · 徽章 [{badgeCode}]";
-            if (hasTitle) return $"称号 [{titleCode}]";
-            if (hasBadge) return $"徽章 [{badgeCode}]";
+            if (hasTitle && hasBadge) return UiText.Format(UiTextIds.UI_TOURNAMENT_0314,titleCode,badgeCode);
+            if (hasTitle) return UiText.Format(UiTextIds.UI_TOURNAMENT_0315,titleCode);
+            if (hasBadge) return UiText.Format(UiTextIds.UI_TOURNAMENT_0316,badgeCode);
             return string.Empty;
         }
 

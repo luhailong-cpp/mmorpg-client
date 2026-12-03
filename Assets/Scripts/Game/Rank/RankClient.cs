@@ -5,6 +5,7 @@ using Google.Protobuf;
 using MmorpgClient.Game.Battle;
 using MmorpgClient.Net;
 using Rankpb;
+using MmorpgClient.Localization;
 
 namespace MmorpgClient.Game.Rank
 {
@@ -30,12 +31,12 @@ namespace MmorpgClient.Game.Rank
         /// 1V1 / 5V5 两张榜客户端没有排队入口,放在后面的页签。
         /// </summary>
         public const uint DefaultBoardType = (uint)RankBoardType.MatchPvpTeam;
-        public const string RecoveryMessage = "排行榜请求状态尚未确认，请重新登录角色后再试。";
-        public const string LoadingMessage = "正在读取排行榜，请稍候…";
-        public const string NotInGameMessage = "请进入角色后再打开排行榜。";
-        public const string NotConfiguredMessage = "排行榜尚未配置。";
-        public const string TransportFailureMessage = "排行榜请求未完成，请稍后重试。";
-        public const string EmptyMessage = "榜上暂无记录，打一局本模式论剑即可上榜。";
+        public static string RecoveryMessage => UiText.Get(UiTextIds.GAME_RANK_0001);
+        public static string LoadingMessage => UiText.Get(UiTextIds.GAME_RANK_0002);
+        public static string NotInGameMessage => UiText.Get(UiTextIds.GAME_RANK_0003);
+        public static string NotConfiguredMessage => UiText.Get(UiTextIds.GAME_RANK_0004);
+        public static string TransportFailureMessage => UiText.Get(UiTextIds.GAME_RANK_0005);
+        public static string EmptyMessage => UiText.Get(UiTextIds.GAME_RANK_0006);
         public const string TimeoutError = "rpc timeout";
         public const string ServerTipPrefix = "server tip=";
         private const uint MaxAroundRadius = 25;
@@ -423,25 +424,25 @@ namespace MmorpgClient.Game.Rank
         /// <summary>"我的名次"那一格:精确时"第 N 名",排在上限之后显示「{rank_limit}+」。</summary>
         public static string FormatSelfRank(RankEntry self, ulong rankLimit) => self.BeyondRankLimit
             ? BeyondRankLabel(rankLimit)
-            : "第 " + self.Rank.ToString(CultureInfo.InvariantCulture) + " 名";
+            : UiText.Get(UiTextIds.GAME_RANK_0007) + self.Rank.ToString(CultureInfo.InvariantCulture) + UiText.Get(UiTextIds.GAME_RANK_0008);
 
         /// <summary>上限之后的名次标签。服务端置 BeyondRankLimit 时总会带上限;万一没带,不编数字,显示"未计名次"。</summary>
         public static string BeyondRankLabel(ulong rankLimit) => rankLimit == 0
-            ? "未计名次"
+            ? UiText.Get(UiTextIds.GAME_RANK_0009)
             : rankLimit.ToString(CultureInfo.InvariantCulture) + "+";
 
         public static string DescribeTip(TipInfoMessage tip) => tip == null || tip.Id == 0 ? "" : DescribeTip(tip.Id);
 
         public static string DescribeTip(uint tipId) => tipId switch
         {
-            (uint)rank_error.KRankBoardNotFound => "本期排行榜尚未开放。",
-            (uint)rank_error.KRankGenerationClosed => "本期排行榜已结算，请刷新查看。",
-            (uint)rank_error.KRankRequestConflict => "排行榜代次已变化，请刷新。",
-            (uint)rank_error.KRankSettlementPending => "排行榜正在结算，请稍后再试。",
-            (uint)common_error.KInvalidParameter => "排行榜请求无效，请重新登录角色后再试。",
-            (uint)common_error.KServiceUnavailable => "排行榜暂时不可用，请稍后再试。",
-            (uint)common_error.KRateLimitExceeded => "操作过快，请稍后再试。",
-            _ => "排行榜读取失败(" + tipId.ToString(CultureInfo.InvariantCulture) + ")。",
+            (uint)rank_error.KRankBoardNotFound => UiText.Get(UiTextIds.GAME_RANK_0010),
+            (uint)rank_error.KRankGenerationClosed => UiText.Get(UiTextIds.GAME_RANK_0011),
+            (uint)rank_error.KRankRequestConflict => UiText.Get(UiTextIds.GAME_RANK_0012),
+            (uint)rank_error.KRankSettlementPending => UiText.Get(UiTextIds.GAME_RANK_0013),
+            (uint)common_error.KInvalidParameter => UiText.Get(UiTextIds.GAME_RANK_0014),
+            (uint)common_error.KServiceUnavailable => UiText.Get(UiTextIds.GAME_RANK_0015),
+            (uint)common_error.KRateLimitExceeded => UiText.Get(UiTextIds.GAME_RANK_0016),
+            _ => UiText.Get(UiTextIds.GAME_RANK_0017) + tipId.ToString(CultureInfo.InvariantCulture) + ")。",
         };
 
         public static uint ParseEnvelopeTip(string error) => error != null

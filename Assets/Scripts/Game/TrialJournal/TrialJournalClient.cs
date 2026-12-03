@@ -2,6 +2,7 @@ using System;
 using MmorpgClient.Game.Battle;
 using MmorpgClient.Net;
 using MmorpgClient.Net.Generated;
+using MmorpgClient.Localization;
 
 namespace MmorpgClient.Game.TrialJournal
 {
@@ -82,15 +83,15 @@ namespace MmorpgClient.Game.TrialJournal
         public const float MinSnapshotIntervalSeconds = 2.0f;
         public const float MinActionIntervalSeconds = 0.8f;
 
-        public const string UnsupportedMessage = "当前服务器暂未开放五行试炼志。";
-        public const string NotConnectedMessage = "尚未连接到游戏。";
-        public const string SnapshotUnavailableMessage = "暂时无法获取五行试炼志数据。";
-        public const string ClaimPendingMessage = "正在领取试炼志里程碑奖励…";
-        public const string ClaimedMessage = "已领取试炼志里程碑奖励。";
-        public const string RedeemPendingMessage = "正在兑换自用法宝…";
-        public const string RedeemedMessage = "已成功兑换自用法宝（已放入人物背包）。";
+        public static string UnsupportedMessage => UiText.Get(UiTextIds.GAME_TRIALJOURNAL_0001);
+        public static string NotConnectedMessage => UiText.Get(UiTextIds.GAME_AFKPASS_0032);
+        public static string SnapshotUnavailableMessage => UiText.Get(UiTextIds.GAME_TRIALJOURNAL_0002);
+        public static string ClaimPendingMessage => UiText.Get(UiTextIds.GAME_TRIALJOURNAL_0003);
+        public static string ClaimedMessage => UiText.Get(UiTextIds.GAME_TRIALJOURNAL_0004);
+        public static string RedeemPendingMessage => UiText.Get(UiTextIds.GAME_TRIALJOURNAL_0005);
+        public static string RedeemedMessage => UiText.Get(UiTextIds.GAME_TRIALJOURNAL_0006);
         public const string TooFastMessage = "操作太快了，请稍候再试。";
-        public const string RecoveryMessage = "网络异常，操作结果未知。请重新登录后查看。";
+        public static string RecoveryMessage => UiText.Get(UiTextIds.GAME_APPEARANCE_0122);
 
         private readonly IBattleTransport _net;
         private readonly TrialJournalMessageIds _messageIds;

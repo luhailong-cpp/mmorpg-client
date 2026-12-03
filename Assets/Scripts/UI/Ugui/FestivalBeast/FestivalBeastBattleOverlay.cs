@@ -4,6 +4,7 @@ using MmorpgClient.UI.Ugui.Battle;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+using MmorpgClient.Localization;
 
 namespace MmorpgClient.UI.Ugui.FestivalBeast
 {
@@ -58,7 +59,7 @@ namespace MmorpgClient.UI.Ugui.FestivalBeast
             FestivalBeastUiArt.SimpleImage("BeastPortrait", bar, 22f, 10f, 76f, 76f, "beast_portrait", Color.clear);
 
             // 状态徽章 + 主文案 + 防御/控制短提示（不把上轮防御画成跨轮保护，也不写“点防御必定安全”）
-            string tag = vm.IsExecutingRound ? "本轮重击" : vm.IsWarningActive ? "下轮预告" : vm.IsCancelled ? "重击取消" : "重击结算";
+            string tag = vm.IsExecutingRound ? UiText.Get(UiTextIds.GAME_FESTIVALBEAST_0069) : vm.IsWarningActive ? UiText.Get(UiTextIds.UI_FESTIVALBEAST_0001) : vm.IsCancelled ? UiText.Get(UiTextIds.UI_FESTIVALBEAST_0002) : UiText.Get(UiTextIds.UI_FESTIVALBEAST_0003);
             Color tagColor = vm.IsExecutingRound ? FestivalBeastUiArt.Cinnabar
                 : vm.IsWarningActive ? FestivalBeastUiArt.WarnAmber
                     : FestivalBeastUiArt.DeepJade;

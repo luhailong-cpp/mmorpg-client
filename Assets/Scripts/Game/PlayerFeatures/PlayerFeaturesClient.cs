@@ -7,6 +7,7 @@ using MmorpgClient.Net.Generated;
 // 用别名只引这两个纯逻辑类型,不把整个界面命名空间带进数据层。
 using EquipBagModel = MmorpgClient.UI.Ugui.Gameplay.EquipBagModel;
 using EquipEnhanceCheck = MmorpgClient.UI.Ugui.Gameplay.EquipEnhanceCheck;
+using MmorpgClient.Localization;
 
 namespace MmorpgClient.Game.PlayerFeatures
 {
@@ -70,11 +71,11 @@ namespace MmorpgClient.Game.PlayerFeatures
         private const uint MaxBagType = 3;
         // 与 GameClient.Call 把信封错误码折算成 onError 串的前缀逐字一致;两边改动必须同步。
         private const string EnvelopeTipPrefix = "server tip=";
-        private const string NetworkErrorText = "网络异常,请稍后重试";
+        private static string NetworkErrorText => UiText.Get(UiTextIds.GAME_PLAYERFEATURES_0054);
         // 「{操作名}:{原因}」里的操作名。强化不叫「强化失败」:那会和掷骰没过(不是错误)混在一起。
-        private const string EnhanceOperation = "无法强化";
-        private const string InlayOperation = "镶嵌失败";
-        private const string RemoveGemOperation = "取下失败";
+        private static string EnhanceOperation => UiText.Get(UiTextIds.GAME_PLAYERFEATURES_0055);
+        private static string InlayOperation => UiText.Get(UiTextIds.GAME_PLAYERFEATURES_0056);
+        private static string RemoveGemOperation => UiText.Get(UiTextIds.GAME_PLAYERFEATURES_0057);
         // 默认时钟:进程内单调,不受改系统时间影响。
         private static readonly System.Diagnostics.Stopwatch MonotonicClock = System.Diagnostics.Stopwatch.StartNew();
 
@@ -199,14 +200,14 @@ namespace MmorpgClient.Game.PlayerFeatures
         public void RequestBag(uint bagType = 0)
         {
             if (!PrepareRequest(out var playerId)) return;
-            if (bagType > MaxBagType) { FailBag("背包类型不存在"); return; }
-            if (BusySort) { FailBag("背包正在整理，请稍候"); return; }
+            if (bagType > MaxBagType) { FailBag(UiText.Get(UiTextIds.GAME_PLAYERFEATURES_0058)); return; }
+            if (BusySort) { FailBag(UiText.Get(UiTextIds.GAME_PLAYERFEATURES_0059)); return; }
             if (BusyEquip || BusyEquipmentCraft || BusyMaterialReward)
             {
                 // 正在看的这一类会被穿脱回包整体覆盖:不发、也不报错(报了会盖住穿脱自己的失败原因),
                 // 记下这一次刷新,穿脱收口后补发。切到别的类型仍然要等。
                 if (bagType == RequestedBagType && ViewingEquipAffectedBag) { _bagReadDeferred = true; return; }
-                FailBag("装备正在更换，请稍候");
+                FailBag(UiText.Get(UiTextIds.GAME_PLAYERFEATURES_0060));
                 return;
             }
 
@@ -222,8 +223,8 @@ namespace MmorpgClient.Game.PlayerFeatures
                 {
                     if (!IsCurrent(epoch, playerId) || request != _bagRequest) return;
                     BagLoading = false;
-                    if (HasTip(response.ErrorMessage)) { FailBag(DescribeTip("读取背包失败", response.ErrorMessage)); return; }
-                    if (!ValidBag(response.Bag, bagType)) { FailBag("服务器未返回有效的背包数据"); return; }
+                    if (HasTip(response.ErrorMessage)) { FailBag(DescribeTip(UiText.Get(UiTextIds.GAME_PLAYERFEATURES_0061), response.ErrorMessage)); return; }
+                    if (!ValidBag(response.Bag, bagType)) { FailBag(UiText.Get(UiTextIds.GAME_PLAYERFEATURES_0062)); return; }
                     _bags[bagType] = response.Bag;
                     BagError = string.Empty;
                     OnChanged?.Invoke();
@@ -281,8 +282,8 @@ namespace MmorpgClient.Game.PlayerFeatures
                 {
                     if (!IsCurrent(epoch, playerId) || request != _equipmentRequest) return;
                     EquipmentLoading = false;
-                    if (HasTip(response.ErrorMessage)) { FailEquipment(DescribeTip("读取装备栏失败", response.ErrorMessage)); return; }
-                    if (!ValidBag(response.Bag, EquipmentBagType)) { FailEquipment("服务器未返回有效的装备栏数据"); return; }
+                    if (HasTip(response.ErrorMessage)) { FailEquipment(DescribeTip(UiText.Get(UiTextIds.GAME_PLAYERFEATURES_0063), response.ErrorMessage)); return; }
+                    if (!ValidBag(response.Bag, EquipmentBagType)) { FailEquipment(UiText.Get(UiTextIds.GAME_PLAYERFEATURES_0064)); return; }
                     _bags[EquipmentBagType] = response.Bag;
                     _equipmentReadError = string.Empty;
                     OnChanged?.Invoke();
@@ -293,21 +294,21 @@ namespace MmorpgClient.Game.PlayerFeatures
                     EquipmentLoading = false;
                     // 这条原因会显示在背包页状态行:传输层的内部英文串不上屏。
                     FailEquipment(TryParseEnvelopeTip(error, out uint tipId)
-                        ? DescribeTip("读取装备栏失败", new TipInfoMessage { Id = tipId })
-                        : $"读取装备栏失败:{NetworkErrorText}");
+                        ? DescribeTip(UiText.Get(UiTextIds.GAME_PLAYERFEATURES_0063), new TipInfoMessage { Id = tipId })
+                        : UiText.Format(UiTextIds.GAME_PLAYERFEATURES_0065,NetworkErrorText));
                 });
         }
 
         /// <summary>穿上人物背包里的一件装备(同部位已满时由服务器替换槽号最小的那件,旧装备回背包)。</summary>
-        public void EquipItem(ulong itemId) => PerformEquipAction("装备失败", false,
-            () => itemId == 0 ? "请先选择要装备的物品" : null,
+        public void EquipItem(ulong itemId) => PerformEquipAction(UiText.Get(UiTextIds.GAME_PLAYERFEATURES_0066), false,
+            () => itemId == 0 ? UiText.Get(UiTextIds.GAME_PLAYERFEATURES_0067) : null,
             (complete, fail) => _net.Call(MessageIds.EquipItem, new EquipItemRequest { ItemId = itemId },
                 EquipItemResponse.Parser,
                 response => complete(response.ErrorMessage, response.Bag, response.Equipment), fail));
 
         /// <summary>卸下装备栏里的一件装备,回人物背包(背包满由服务器拒绝)。</summary>
-        public void UnequipItem(ulong itemId) => PerformEquipAction("卸下失败", false,
-            () => itemId == 0 ? "请先选择要卸下的装备" : null,
+        public void UnequipItem(ulong itemId) => PerformEquipAction(UiText.Get(UiTextIds.GAME_PLAYERFEATURES_0068), false,
+            () => itemId == 0 ? UiText.Get(UiTextIds.GAME_PLAYERFEATURES_0069) : null,
             (complete, fail) => _net.Call(MessageIds.UnequipItem, new UnequipItemRequest { ItemId = itemId },
                 UnequipItemResponse.Parser,
                 response => complete(response.ErrorMessage, response.Bag, response.Equipment), fail));
@@ -331,7 +332,7 @@ namespace MmorpgClient.Game.PlayerFeatures
             ulong requestKey = 0;
             string RejectLocally()
             {
-                if (itemId == 0) return "请先选择要强化的装备";
+                if (itemId == 0) return UiText.Get(UiTextIds.GAME_PLAYERFEATURES_0070);
                 if (TryFindForgeTarget(itemId, out var target))
                 {
                     if (target == null) return $"{EnhanceOperation}:{ItemNotFoundText}";
@@ -397,8 +398,8 @@ namespace MmorpgClient.Game.PlayerFeatures
         {
             string RejectLocally()
             {
-                if (itemId == 0) return "请先选择要镶嵌的装备";
-                if (gemConfigId == 0) return "请先选择要镶嵌的宝石";
+                if (itemId == 0) return UiText.Get(UiTextIds.GAME_PLAYERFEATURES_0071);
+                if (gemConfigId == 0) return UiText.Get(UiTextIds.GAME_PLAYERFEATURES_0072);
                 if (!TryFindForgeTarget(itemId, out var target)) return null;
                 if (target == null) return $"{InlayOperation}:{ItemNotFoundText}";
                 var hole = EquipBagModel.FindGemSocket(target, socket);
@@ -419,7 +420,7 @@ namespace MmorpgClient.Game.PlayerFeatures
         {
             string RejectLocally()
             {
-                if (itemId == 0) return "请先选择要取下宝石的装备";
+                if (itemId == 0) return UiText.Get(UiTextIds.GAME_PLAYERFEATURES_0073);
                 if (!TryFindForgeTarget(itemId, out var target)) return null;
                 if (target == null) return $"{RemoveGemOperation}:{ItemNotFoundText}";
                 // 快照里列着这个孔、而且是空的,才在本地拒绝。没列出来的孔不拦:策划删掉孔位定义之后,
@@ -502,7 +503,7 @@ namespace MmorpgClient.Game.PlayerFeatures
             if (BusyEquip) return; // 连点:上一次还没回包,不发第二个包也不报错
             if (HasPendingEquipmentCraft) { FailEquipAction(EquipmentCraftPendingText); return; }
             if (HasPendingMaterialReward) { FailEquipAction(MaterialRewardPendingText); return; }
-            if (BusyActivityReward) { FailEquipAction("活跃奖励正在处理中，请稍候"); return; }
+            if (BusyActivityReward) { FailEquipAction(UiText.Get(UiTextIds.GAME_PLAYERFEATURES_0074)); return; }
             // 连点的另一种形态:上一包已经回来,但离它发出还不到最小间隔。同样不发、不报错。
             // 差值为负 = 时钟被换过:放行(宁可多发一包,不能把人永久锁在间隔里)。
             long now = forge ? _nowMs() : 0;
@@ -510,8 +511,8 @@ namespace MmorpgClient.Game.PlayerFeatures
                 && now - _lastForgeSendMs.Value < ForgeMinIntervalMs) return;
             // 这一次点击会有可见的结果(报错或进入在途):上一次强化的结果不再是「最近一次」。
             LastEnhanceOutcome = null;
-            if (BusyMissionAction) { FailEquipAction("任务正在处理中，请稍候"); return; }
-            if (BusySort) { FailEquipAction("背包正在整理，请稍候"); return; }
+            if (BusyMissionAction) { FailEquipAction(UiText.Get(UiTextIds.GAME_PLAYERFEATURES_0075)); return; }
+            if (BusySort) { FailEquipAction(UiText.Get(UiTextIds.GAME_PLAYERFEATURES_0059)); return; }
             if (BusyTemporary) { FailEquipAction(TemporaryBusyText); return; }
             string localError = rejectLocally();
             if (localError != null) { FailEquipAction(localError); return; }
@@ -545,7 +546,7 @@ namespace MmorpgClient.Game.PlayerFeatures
                 if (HasTip(tip)) { Reject(DescribeEquipTip(operation, tip), !isRuleRejection(tip.Id)); return; }
                 // 没有 tip 却缺快照:操作已经生效(强化连金币材料都扣了),只是没带回来,本地两份都过期了。
                 if (!ValidBag(bag, CharacterBagType) || !ValidBag(equipment, EquipmentBagType))
-                { Reject(forge ? "服务器未返回最新的背包与装备栏" : "服务器未返回更换后的背包与装备栏", true); return; }
+                { Reject(forge ? UiText.Get(UiTextIds.GAME_PLAYERFEATURES_0076) : UiText.Get(UiTextIds.GAME_PLAYERFEATURES_0077), true); return; }
                 BusyEquip = false;
                 // 回包整体覆盖人物背包与装备栏:这两类此前发出、还没回来的读取到这里才作废,免得更旧的
                 // 读回包盖掉写回包。正在看仓库 / 临时格时,那一类的在途读取与穿脱无关,不动它。
@@ -618,14 +619,14 @@ namespace MmorpgClient.Game.PlayerFeatures
             if (!PrepareRequest(out var playerId)) return;
             if (HasPendingEquipmentCraft) { FailBag(EquipmentCraftPendingText); return; }
             if (HasPendingMaterialReward) { FailBag(MaterialRewardPendingText); return; }
-            if (BusyActivityReward) { FailBag("活跃奖励正在处理中，请稍候"); return; }
-            if (BusyMissionAction) { FailBag("任务正在处理中，请稍候"); return; }
-            if (BusyEquip) { FailBag("装备正在更换，请稍候"); return; }
+            if (BusyActivityReward) { FailBag(UiText.Get(UiTextIds.GAME_PLAYERFEATURES_0074)); return; }
+            if (BusyMissionAction) { FailBag(UiText.Get(UiTextIds.GAME_PLAYERFEATURES_0075)); return; }
+            if (BusyEquip) { FailBag(UiText.Get(UiTextIds.GAME_PLAYERFEATURES_0060)); return; }
             // 取回的回包整体覆盖人物背包并作废在途读取(_bagRequest),与整理共用这个序号:不能同时在途。
             if (BusyTemporary) { FailBag(TemporaryBusyText); return; }
-            if (BusySort || BagLoading) { FailBag("背包正在处理中，请稍候"); return; }
-            if (Bag?.Layout == null) { FailBag("请先读取背包"); return; }
-            if (!Bag.Layout.CanSort || Bag.Layout.BagType > 1) { FailBag("此背包暂不支持整理"); return; }
+            if (BusySort || BagLoading) { FailBag(UiText.Get(UiTextIds.GAME_PLAYERFEATURES_0078)); return; }
+            if (Bag?.Layout == null) { FailBag(UiText.Get(UiTextIds.GAME_PLAYERFEATURES_0079)); return; }
+            if (!Bag.Layout.CanSort || Bag.Layout.BagType > 1) { FailBag(UiText.Get(UiTextIds.GAME_PLAYERFEATURES_0080)); return; }
 
             int epoch = _epoch;
             int request = ++_bagRequest;
@@ -639,8 +640,8 @@ namespace MmorpgClient.Game.PlayerFeatures
                 {
                     if (!IsCurrent(epoch, playerId) || request != _bagRequest) return;
                     BusySort = false;
-                    if (HasTip(response.ErrorMessage)) { FailBag(DescribeTip("整理背包失败", response.ErrorMessage)); return; }
-                    if (!ValidBag(response.Bag, bagType)) { FailBag("服务器未返回整理后的背包"); return; }
+                    if (HasTip(response.ErrorMessage)) { FailBag(DescribeTip(UiText.Get(UiTextIds.GAME_PLAYERFEATURES_0081), response.ErrorMessage)); return; }
+                    if (!ValidBag(response.Bag, bagType)) { FailBag(UiText.Get(UiTextIds.GAME_PLAYERFEATURES_0082)); return; }
                     _bags[bagType] = response.Bag;
                     BagError = string.Empty;
                     OnChanged?.Invoke();
@@ -670,7 +671,7 @@ namespace MmorpgClient.Game.PlayerFeatures
                 {
                     if (!IsCurrent(epoch, playerId) || request != _missionRequest) return;
                     MissionsLoading = false;
-                    if (HasTip(response.ErrorMessage)) { FailMissions(DescribeTip("读取任务失败", response.ErrorMessage)); return; }
+                    if (HasTip(response.ErrorMessage)) { FailMissions(DescribeTip(UiText.Get(UiTextIds.GAME_PLAYERFEATURES_0083), response.ErrorMessage)); return; }
                     Missions = response;
                     MissionTracking.UpdateSnapshot(response);
                     MissionsError = string.Empty;
@@ -700,7 +701,7 @@ namespace MmorpgClient.Game.PlayerFeatures
                 {
                     if (!IsCurrent(epoch, playerId) || request != _activityRequest) return;
                     ActivitiesLoading = false;
-                    if (HasTip(response.ErrorMessage)) { FailActivities(DescribeTip("读取活动失败", response.ErrorMessage)); return; }
+                    if (HasTip(response.ErrorMessage)) { FailActivities(DescribeTip(UiText.Get(UiTextIds.GAME_PLAYERFEATURES_0084), response.ErrorMessage)); return; }
                     Activities = response;
                     ActivitiesError = string.Empty;
                     OnChanged?.Invoke();
@@ -724,9 +725,9 @@ namespace MmorpgClient.Game.PlayerFeatures
             if (HasPendingEquipmentCraft) { FailMissions(EquipmentCraftPendingText); return; }
             if (HasPendingMaterialReward) { FailMissions(MaterialRewardPendingText); return; }
             if (BusyMissionAction) return;
-            if (BusyActivityReward) { FailMissions("活跃奖励正在处理中，请稍候"); return; }
-            if (BusySort) { FailMissions("背包正在整理，请稍候"); return; }
-            if (BusyEquip) { FailMissions("装备正在更换，请稍候"); return; }
+            if (BusyActivityReward) { FailMissions(UiText.Get(UiTextIds.GAME_PLAYERFEATURES_0074)); return; }
+            if (BusySort) { FailMissions(UiText.Get(UiTextIds.GAME_PLAYERFEATURES_0059)); return; }
+            if (BusyEquip) { FailMissions(UiText.Get(UiTextIds.GAME_PLAYERFEATURES_0060)); return; }
             PlayerMissionInfo mission = null;
             if (Missions != null)
                 foreach (var entry in Missions.Missions)
@@ -738,7 +739,7 @@ namespace MmorpgClient.Game.PlayerFeatures
             if (missionId == 0 || !allowed)
             {
                 FailMissions(!string.IsNullOrWhiteSpace(mission?.UnavailableReason) ? mission.UnavailableReason :
-                    claim ? "当前任务暂不可领奖，请刷新查看" : "当前任务暂不可接取，请刷新查看");
+                    claim ? UiText.Get(UiTextIds.GAME_PLAYERFEATURES_0085) : UiText.Get(UiTextIds.GAME_PLAYERFEATURES_0086));
                 return;
             }
 
@@ -758,7 +759,7 @@ namespace MmorpgClient.Game.PlayerFeatures
                     if (!IsCurrent(epoch, playerId) || request != _missionRequest) return;
                     BusyMissionAction = false;
                     if (HasTip(response.ErrorMessage))
-                    { FailMissions(DescribeTip(claim ? "领取奖励失败" : "接取任务失败", response.ErrorMessage)); return; }
+                    { FailMissions(DescribeTip(claim ? UiText.Get(UiTextIds.GAME_PLAYERFEATURES_0087) : UiText.Get(UiTextIds.GAME_PLAYERFEATURES_0088), response.ErrorMessage)); return; }
                     Missions = response;
                     MissionTracking.UpdateSnapshot(response);
                     MissionsError = string.Empty;
@@ -786,7 +787,7 @@ namespace MmorpgClient.Game.PlayerFeatures
             if (_snapshotPlayerId != 0 && _snapshotPlayerId != playerId) ClearSnapshots();
             if (!_net.IsReady || playerId == 0)
             {
-                const string error = "尚未进入游戏，请进入角色后再试";
+                string error = UiText.Get(UiTextIds.GAME_PLAYERFEATURES_0089);
                 BagError = _equipmentReadError = MissionsError = ActivitiesError = error;
                 _equipActionError = string.Empty;
                 // 临时格面板的状态行读 TemporaryError:不一起写的话,未就绪时点「取回」什么都不显示,像没点上(2026-11-26)。
@@ -815,17 +816,17 @@ namespace MmorpgClient.Game.PlayerFeatures
         private static bool HasTip(TipInfoMessage tip) => tip != null && tip.Id != 0;
 
         private static string DescribeTip(string operation, TipInfoMessage tip)
-            => $"{operation}（错误码 {tip.Id}）";
+            => UiText.Format(UiTextIds.GAME_PLAYERFEATURES_0090,operation,tip.Id);
 
         // 发包前的本地拒绝与服务器的拒绝说的是同一件事,用同一句话:下面这几句各只写一处,
         // DescribeEquipTip 的对应码与本地拒绝都引用它(逐字镜像 Tip.xlsx,表改了改这里)。
-        private const string ItemNotFoundText = "物品不存在";
-        private const string EnhanceUnavailableText = "该装备无法强化";
-        private const string EnhanceMaxLevelText = "已强化到最高等级";
-        private const string GemNotOwnedText = "背包里没有这颗宝石";
-        private const string GemSocketInvalidText = "该装备没有这个宝石孔";
-        private const string GemSocketOccupiedText = "该孔位已镶有宝石,请先取下";
-        private const string GemSocketEmptyText = "该孔位没有宝石";
+        private static string ItemNotFoundText => UiText.Get(UiTextIds.GAME_PLAYERFEATURES_0091);
+        private static string EnhanceUnavailableText => UiText.Get(UiTextIds.GAME_PLAYERFEATURES_0092);
+        private static string EnhanceMaxLevelText => UiText.Get(UiTextIds.GAME_PLAYERFEATURES_0093);
+        private static string GemNotOwnedText => UiText.Get(UiTextIds.GAME_PLAYERFEATURES_0094);
+        private static string GemSocketInvalidText => UiText.Get(UiTextIds.GAME_PLAYERFEATURES_0095);
+        private static string GemSocketOccupiedText => UiText.Get(UiTextIds.GAME_PLAYERFEATURES_0096);
+        private static string GemSocketEmptyText => UiText.Get(UiTextIds.GAME_PLAYERFEATURES_0097);
 
         /// <summary>
         /// 装备域 tip 文案:逐字镜像服务端 data/tip/Tip.xlsx 的 //equip_error 组
@@ -839,47 +840,47 @@ namespace MmorpgClient.Game.PlayerFeatures
             string text = tip.Id switch
             {
                 (uint)equip_error.KEquipItemNotFound => ItemNotFoundText,
-                (uint)equip_error.KEquipNotEquipment => "该物品不是装备",
-                (uint)equip_error.KEquipLevelNotEnough => "等级不足,无法装备",
-                (uint)equip_error.KEquipClassMismatch => "职业不符,无法装备",
-                (uint)equip_error.KEquipNoSlot => "没有可用的装备栏位",
-                (uint)equip_error.KEquipNotEquipped => "该装备未穿戴",
-                (uint)equip_error.KEquipBagFull => "背包已满,无法卸下",
-                (uint)equip_error.KEquipInBattle => "战斗中无法更换装备",
-                (uint)equip_error.KEquipFrozen => "当前状态无法更换装备",
-                (uint)equip_error.KEquipGrantInvalid => "发放参数无效",
-                (uint)equip_error.KEquipInternalError => "装备操作失败,请稍后再试",
+                (uint)equip_error.KEquipNotEquipment => UiText.Get(UiTextIds.GAME_PLAYERFEATURES_0098),
+                (uint)equip_error.KEquipLevelNotEnough => UiText.Get(UiTextIds.GAME_PLAYERFEATURES_0099),
+                (uint)equip_error.KEquipClassMismatch => UiText.Get(UiTextIds.GAME_PLAYERFEATURES_0100),
+                (uint)equip_error.KEquipNoSlot => UiText.Get(UiTextIds.GAME_PLAYERFEATURES_0101),
+                (uint)equip_error.KEquipNotEquipped => UiText.Get(UiTextIds.GAME_PLAYERFEATURES_0102),
+                (uint)equip_error.KEquipBagFull => UiText.Get(UiTextIds.GAME_PLAYERFEATURES_0103),
+                (uint)equip_error.KEquipInBattle => UiText.Get(UiTextIds.GAME_PLAYERFEATURES_0104),
+                (uint)equip_error.KEquipFrozen => UiText.Get(UiTextIds.GAME_PLAYERFEATURES_0105),
+                (uint)equip_error.KEquipGrantInvalid => UiText.Get(UiTextIds.GAME_PLAYERFEATURES_0106),
+                (uint)equip_error.KEquipInternalError => UiText.Get(UiTextIds.GAME_PLAYERFEATURES_0107),
                 (uint)equip_error.KEquipEnhanceUnavailable => EnhanceUnavailableText,
                 (uint)equip_error.KEquipEnhanceMaxLevel => EnhanceMaxLevelText,
-                (uint)equip_error.KEquipEnhanceMaterialNotEnough => "强化材料不足",
+                (uint)equip_error.KEquipEnhanceMaterialNotEnough => UiText.Get(UiTextIds.GAME_PLAYERFEATURES_0108),
                 // 契约 §0-1 把 kCurrencyGold 叫「银两」(背包页、属性、宠物同口径)。Tip.xlsx 这一行若仍写「金币」,客户端先改叫法。
-                (uint)equip_error.KEquipEnhanceGoldNotEnough => "银两不足,无法强化",
-                (uint)equip_error.KEquipGemNotGem => "该物品不是宝石",
+                (uint)equip_error.KEquipEnhanceGoldNotEnough => UiText.Get(UiTextIds.GAME_PLAYERFEATURES_0109),
+                (uint)equip_error.KEquipGemNotGem => UiText.Get(UiTextIds.GAME_PLAYERFEATURES_0110),
                 (uint)equip_error.KEquipGemNotOwned => GemNotOwnedText,
                 (uint)equip_error.KEquipGemSocketInvalid => GemSocketInvalidText,
                 (uint)equip_error.KEquipGemSocketOccupied => GemSocketOccupiedText,
                 (uint)equip_error.KEquipGemSocketEmpty => GemSocketEmptyText,
-                (uint)equip_error.KEquipGemTypeMismatch => "宝石类型与孔位不符",
-                (uint)equip_error.KEquipGemBagFull => "背包已满,无法取下宝石",
+                (uint)equip_error.KEquipGemTypeMismatch => UiText.Get(UiTextIds.GAME_PLAYERFEATURES_0111),
+                (uint)equip_error.KEquipGemBagFull => UiText.Get(UiTextIds.GAME_PLAYERFEATURES_0112),
                 // 发包时的期望等级与服务器的有效等级对不上(本地快照过期,或这是一次旧请求的重发):
                 // 什么都没扣、没掷骰。两份快照随即重拉(IsRuleRejection 不收它),玩家看过新等级再决定点不点。
-                (uint)equip_error.KEquipEnhanceLevelChanged => "装备强化等级已变化,请刷新后再试",
-                (uint)equip_error.KEquipAffixAlreadyMaxQuality => "该词条已达最高极品品相",
-                (uint)equip_error.KEquipAffixPolishExempt => "速度词条固定满值，无需打磨",
-                (uint)equip_error.KEquipAffixSlotEmpty => "该词条槽尚未安装词条",
-                (uint)equip_error.KEquipAffixReforgeSame => "目标词条与当前词条相同",
-                (uint)equip_error.KEquipBindConfirmRequired => "可交易装备混用绑定材料将永久变为仅自用，请二次确认",
-                (uint)equip_error.KEquipPolishPityChanged => "打磨保底进度已变化，请刷新后再试",
-                (uint)equip_error.KEquipCraftGoldNotEnough => "银两不足，无法完成打造或打磨",
-                (uint)equip_error.KEquipProxyMasterUnavailable => "该名匠代打摊位当前不可用，请刷新列表",
-                (uint)equip_error.KEquipLoadoutSchemeInvalid => "目标装备方案位无效或尚未解锁",
-                (uint)equip_error.KEquipLoadoutMaxUnlocked => "装备流派方案位已达最大 7 套上限",
-                (uint)equip_error.KEquipLoadoutVersionChanged => "装备方案状态已变化，请刷新后再试",
-                (uint)equip_error.KEquipLoadoutDiamondNotEnough => "真实灵石不足，无法扩展流派席位",
-                (uint)equip_error.KEquipLoadoutNameInvalid => "方案名称长度须为 1～12 字且不含敏感词",
-                (uint)equip_error.KEquipLoadoutDuplicateItem => "同一件装备不可重复配置到多个槽位",
-                (uint)equip_error.KEquipLoadoutSlotUnavailable => "槽位装备不匹配或背包空格不足，无法切换",
-                (uint)equip_error.KEquipLoadoutUnlockCountChanged => "已解锁方案数量已变化，请刷新后重试",
+                (uint)equip_error.KEquipEnhanceLevelChanged => UiText.Get(UiTextIds.GAME_PLAYERFEATURES_0113),
+                (uint)equip_error.KEquipAffixAlreadyMaxQuality => UiText.Get(UiTextIds.GAME_PLAYERFEATURES_0114),
+                (uint)equip_error.KEquipAffixPolishExempt => UiText.Get(UiTextIds.GAME_PLAYERFEATURES_0115),
+                (uint)equip_error.KEquipAffixSlotEmpty => UiText.Get(UiTextIds.GAME_PLAYERFEATURES_0116),
+                (uint)equip_error.KEquipAffixReforgeSame => UiText.Get(UiTextIds.GAME_PLAYERFEATURES_0117),
+                (uint)equip_error.KEquipBindConfirmRequired => UiText.Get(UiTextIds.GAME_PLAYERFEATURES_0118),
+                (uint)equip_error.KEquipPolishPityChanged => UiText.Get(UiTextIds.GAME_PLAYERFEATURES_0119),
+                (uint)equip_error.KEquipCraftGoldNotEnough => UiText.Get(UiTextIds.GAME_PLAYERFEATURES_0120),
+                (uint)equip_error.KEquipProxyMasterUnavailable => UiText.Get(UiTextIds.GAME_PLAYERFEATURES_0121),
+                (uint)equip_error.KEquipLoadoutSchemeInvalid => UiText.Get(UiTextIds.GAME_PLAYERFEATURES_0122),
+                (uint)equip_error.KEquipLoadoutMaxUnlocked => UiText.Get(UiTextIds.GAME_PLAYERFEATURES_0123),
+                (uint)equip_error.KEquipLoadoutVersionChanged => UiText.Get(UiTextIds.GAME_PLAYERFEATURES_0124),
+                (uint)equip_error.KEquipLoadoutDiamondNotEnough => UiText.Get(UiTextIds.GAME_PLAYERFEATURES_0125),
+                (uint)equip_error.KEquipLoadoutNameInvalid => UiText.Get(UiTextIds.GAME_PLAYERFEATURES_0126),
+                (uint)equip_error.KEquipLoadoutDuplicateItem => UiText.Get(UiTextIds.GAME_PLAYERFEATURES_0127),
+                (uint)equip_error.KEquipLoadoutSlotUnavailable => UiText.Get(UiTextIds.GAME_PLAYERFEATURES_0128),
+                (uint)equip_error.KEquipLoadoutUnlockCountChanged => UiText.Get(UiTextIds.GAME_PLAYERFEATURES_0129),
                 _ => null,
             };
             return text == null ? DescribeTip(operation, tip) : $"{operation}:{text}";
@@ -940,7 +941,7 @@ namespace MmorpgClient.Game.PlayerFeatures
 
         private void FailBag(string message)
         {
-            BagError = string.IsNullOrWhiteSpace(message) ? "背包请求失败，请重试" : message;
+            BagError = string.IsNullOrWhiteSpace(message) ? UiText.Get(UiTextIds.GAME_PLAYERFEATURES_0130) : message;
             OnChanged?.Invoke();
             OnError?.Invoke(BagError);
         }
@@ -948,7 +949,7 @@ namespace MmorpgClient.Game.PlayerFeatures
         /// <summary>装备栏读取失败。</summary>
         private void FailEquipment(string message)
         {
-            _equipmentReadError = string.IsNullOrWhiteSpace(message) ? "装备请求失败，请重试" : message;
+            _equipmentReadError = string.IsNullOrWhiteSpace(message) ? UiText.Get(UiTextIds.GAME_PLAYERFEATURES_0131) : message;
             OnChanged?.Invoke();
             OnError?.Invoke(_equipmentReadError);
         }
@@ -958,21 +959,21 @@ namespace MmorpgClient.Game.PlayerFeatures
         /// <summary>装备类操作(穿上 / 卸下 / 强化 / 镶嵌 / 取下)失败,含发包前的本地拒绝。</summary>
         private void FailEquipAction(string message)
         {
-            _equipActionError = string.IsNullOrWhiteSpace(message) ? "装备请求失败，请重试" : message;
+            _equipActionError = string.IsNullOrWhiteSpace(message) ? UiText.Get(UiTextIds.GAME_PLAYERFEATURES_0131) : message;
             OnChanged?.Invoke();
             OnError?.Invoke(_equipActionError);
         }
 
         private void FailMissions(string message)
         {
-            MissionsError = string.IsNullOrWhiteSpace(message) ? "任务请求失败，请重试" : message;
+            MissionsError = string.IsNullOrWhiteSpace(message) ? UiText.Get(UiTextIds.GAME_PLAYERFEATURES_0132) : message;
             OnChanged?.Invoke();
             OnError?.Invoke(MissionsError);
         }
 
         private void FailActivities(string message)
         {
-            ActivitiesError = string.IsNullOrWhiteSpace(message) ? "活动请求失败，请重试" : message;
+            ActivitiesError = string.IsNullOrWhiteSpace(message) ? UiText.Get(UiTextIds.GAME_PLAYERFEATURES_0133) : message;
             OnChanged?.Invoke();
             OnError?.Invoke(ActivitiesError);
         }
@@ -983,7 +984,7 @@ namespace MmorpgClient.Game.PlayerFeatures
         {
             if (_disposed || !_net.IsReady)
             {
-                OnError?.Invoke("尚未进入游戏");
+                OnError?.Invoke(UiText.Get(UiTextIds.GAME_ATTRIBUTE_0038));
                 return false;
             }
             if (!ClientRequestKeys.TryCreate(out ulong requestKey))
@@ -1011,14 +1012,14 @@ namespace MmorpgClient.Game.PlayerFeatures
                     }
                     else
                     {
-                        OnError?.Invoke(DescribeTip("仓库扩容", response.ErrorMessage));
+                        OnError?.Invoke(DescribeTip(UiText.Get(UiTextIds.GAME_PLAYERFEATURES_0134), response.ErrorMessage));
                     }
                     onResult?.Invoke(response);
                 },
                 err =>
                 {
                     if (_disposed || epoch != _epoch) return;
-                    OnError?.Invoke(string.IsNullOrWhiteSpace(err) ? "仓库扩容请求失败，请重试" : err);
+                    OnError?.Invoke(string.IsNullOrWhiteSpace(err) ? UiText.Get(UiTextIds.GAME_PLAYERFEATURES_0135) : err);
                 });
             return true;
         }

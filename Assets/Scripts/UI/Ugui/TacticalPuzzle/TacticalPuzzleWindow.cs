@@ -5,6 +5,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 using static MmorpgClient.UI.Ugui.TacticalPuzzle.TacticalPuzzleUiArt;
+using MmorpgClient.Localization;
 
 namespace MmorpgClient.UI.Ugui.TacticalPuzzle
 {
@@ -86,7 +87,7 @@ namespace MmorpgClient.UI.Ugui.TacticalPuzzle
             var outer = QdaoUguiFactory.CreateRect("PuzzleWorkshopShellHost", parent, 0f, 0f, DesignWidth, DesignHeight);
             var shell = QdaoWindowShellV3.MountCenteredOnFrame(
                 outer, DesignWidth, DesignHeight, QdaoWindowShellKind.ArenaScroll, 1020f,
-                "万象残局坊", () => CloseRequested?.Invoke(),
+                UiText.Get(UiTextIds.UI_GAMEPLAY_0234), () => CloseRequested?.Invoke(),
                 shellObjectName: "PuzzleWorkshopFrame",
                 titleObjectName: "Title",
                 closeButtonName: "CloseBtn",
@@ -105,15 +106,15 @@ namespace MmorpgClient.UI.Ugui.TacticalPuzzle
                     (DesignWidth - WindowW) * 0.5f, (DesignHeight - WindowH) * 0.5f,
                     WindowW, WindowH, LoadWindowSkin("window_frame", "panel_main"), Paper, raycast: true);
                 _windowRoot = (RectTransform)frame.transform;
-                Label("Title", _windowRoot, 102f, 18f, 360f, 38f, "万象残局坊", 32f, Jade, bold: true);
+                Label("Title", _windowRoot, 102f, 18f, 360f, 38f, UiText.Get(UiTextIds.UI_GAMEPLAY_0234), 32f, Jade, bold: true);
                 _closeButton = ActionButton("CloseBtn", _windowRoot, WindowW - 144f, 24f, 112f, 52f,
-                    "关闭", 20f, primary: false, interactable: true, () => CloseRequested?.Invoke());
+                    UiText.Get(UiTextIds.COMMON_CLOSE), 20f, primary: false, interactable: true, () => CloseRequested?.Invoke());
             }
 
             // ── 顶部荣誉条与副标题（使用同源 WorldHudV3 暖宣纸卡片，取代纯色块）──
             FixedIcon("EntryGlyph", _windowRoot, 32f, 10f, 54f, 54f, LoadSlice("hud_entry_puzzle"));
             Label("Subtitle", _windowRoot, 96f, 18f, 490f, 38f,
-                "公平模板 · 作者自证可解 · 零日常零战力通胀", 19f, Sub, bold: true);
+                UiText.Get(UiTextIds.UI_TACTICALPUZZLE_0016), 19f, Sub, bold: true);
 
             _headerHonorRoot = QdaoUguiFactory.CreateRect("HonorStrip", _windowRoot, 594f, 6f, 676f, 62f);
             var honorBg = QdaoWindowShellV3.CreatePaperCard(_headerHonorRoot, "HonorBg", 0f, 0f, 676f, 62f,
@@ -121,12 +122,12 @@ namespace MmorpgClient.UI.Ugui.TacticalPuzzle
             honorBg.raycastTarget = false;
             FixedIcon("HonorBadge", _headerHonorRoot, 14f, 7f, 48f, 48f, LoadSlice("honor_puzzle_master"));
             _honorText = Label("HonorText", _headerHonorRoot, 72f, 6f, 590f, 50f,
-                "残局初窥 · 破局 0 · 发布 0 · 获赞 0", 19f, GoldInk, bold: true, wrap: true);
+                UiText.Get(UiTextIds.UI_TACTICALPUZZLE_0017), 19f, GoldInk, bold: true, wrap: true);
 
             _createButton = ActionButton("CreatePuzzleBtn", _windowRoot, 1296f, 10f, 206f, 54f,
-                "创作残局", 21f, primary: true, interactable: true, () => OpenEditor(null));
+                UiText.Get(UiTextIds.UI_TACTICALPUZZLE_0018), 21f, primary: true, interactable: true, () => OpenEditor(null));
             _refreshButton = ActionButton("RefreshBtn", _windowRoot, 1518f, 10f, 210f, 54f,
-                "刷新", 20f, primary: false, interactable: true, () => RefreshRequested?.Invoke());
+                UiText.Get(UiTextIds.UI_BATTLE_0456), 20f, primary: false, interactable: true, () => RefreshRequested?.Invoke());
 
             // ── 页签与标签筛选行 ──
             _tabsRow = QdaoUguiFactory.CreateRect("TabsRow", _windowRoot, 32f, 78f, WindowW - 64f, 50f);
@@ -150,7 +151,7 @@ namespace MmorpgClient.UI.Ugui.TacticalPuzzle
 
             // ── 底栏状态提示（避让左下灵兔花枝）──
             _footerStatus = Label("FooterStatus", _windowRoot, 148f, 840f, WindowW - 184f, 40f,
-                "提示：每道残局皆为公平固定模板，免费随玩随停，破局后可点赞并分享给仙友。", 18f, Sub);
+                UiText.Get(UiTextIds.UI_TACTICALPUZZLE_0019), 18f, Sub);
 
             // ── 出题编辑器模态（同样套用 1:1 arena_scroll_shell）──
             _editorOverlay = QdaoUguiFactory.CreateStretch("PuzzleEditorOverlay", parent, Vector4.zero);
@@ -160,7 +161,7 @@ namespace MmorpgClient.UI.Ugui.TacticalPuzzle
 
             var edShell = QdaoWindowShellV3.MountCenteredOnFrame(
                 _editorOverlay, DesignWidth, DesignHeight, QdaoWindowShellKind.ArenaScroll, 1020f,
-                "万象残局坊 · 摆盘出题", CloseEditor,
+                UiText.Get(UiTextIds.UI_TACTICALPUZZLE_0020), CloseEditor,
                 shellObjectName: "EditorFrame",
                 titleObjectName: "EditorHeader",
                 closeButtonName: "EditorCloseBtn",
@@ -179,19 +180,19 @@ namespace MmorpgClient.UI.Ugui.TacticalPuzzle
                     1720f, 920f, LoadWindowSkin("window_frame", "panel_main"), Paper, raycast: true);
                 _editorBody = (RectTransform)edFrame.transform;
                 _editorTitleLabel = Label("EditorHeader", _editorBody, 32f, 18f, 900f, 40f,
-                    "万象残局坊 · 摆盘出题", 28f, Jade, bold: true);
+                    UiText.Get(UiTextIds.UI_TACTICALPUZZLE_0020), 28f, Jade, bold: true);
                 ActionButton("EditorCloseBtn", _editorBody, 1580f, 16f, 108f, 48f,
-                    "返回", 20f, primary: false, interactable: true, CloseEditor);
+                    UiText.Get(UiTextIds.UI_GAMEPLAY_0140), 20f, primary: false, interactable: true, CloseEditor);
             }
 
-            Label("TitleLbl", _editorBody, 34f, 16f, 110f, 44f, "残局题名：", 19f, Ink, bold: true);
+            Label("TitleLbl", _editorBody, 34f, 16f, 110f, 44f, UiText.Get(UiTextIds.UI_TACTICALPUZZLE_0021), 19f, Ink, bold: true);
             _titleInput = InputBox("TitleInput", _editorBody, 144f, 16f, 520f, 44f,
-                "4～20字，例如：三回合破盾反杀", "", TacticalPuzzleModels.MaxTitleRunes);
+                UiText.Get(UiTextIds.UI_TACTICALPUZZLE_0022), "", TacticalPuzzleModels.MaxTitleRunes);
             _titleInput.onValueChanged.AddListener(v => _draftTitle = v ?? "");
 
-            Label("HintLbl", _editorBody, 690f, 16f, 110f, 44f, "破局提示：", 19f, Ink, bold: true);
+            Label("HintLbl", _editorBody, 690f, 16f, 110f, 44f, UiText.Get(UiTextIds.UI_TACTICALPUZZLE_0023), 19f, Ink, bold: true);
             _hintInput = InputBox("HintInput", _editorBody, 800f, 16f, 886f, 44f,
-                "选填，最多40字（如：先驱散固守再集火）", "", TacticalPuzzleModels.MaxHintRunes);
+                UiText.Get(UiTextIds.UI_TACTICALPUZZLE_0024), "", TacticalPuzzleModels.MaxHintRunes);
             _hintInput.onValueChanged.AddListener(v => _draftHint = v ?? "");
 
             _editorDynamicRoot = QdaoUguiFactory.CreateRect("EditorDynamic", _editorBody, 0f, 70f, 1720f, 780f);
@@ -205,11 +206,11 @@ namespace MmorpgClient.UI.Ugui.TacticalPuzzle
             var delCard = SlicedOrTint("DeleteCard", _deleteOverlay,
                 (DesignWidth - 680f) * 0.5f, (DesignHeight - 280f) * 0.5f,
                 680f, 280f, LoadSlice("puzzle_editor_panel_bg"), Paper, raycast: true);
-            Label("DelTitle", delCard.transform, 32f, 28f, 616f, 38f, "确认删除残局", 26f, Jade, bold: true, alignment: TextAlignmentOptions.Center);
+            Label("DelTitle", delCard.transform, 32f, 28f, 616f, 38f, UiText.Get(UiTextIds.UI_TACTICALPUZZLE_0025), 26f, Jade, bold: true, alignment: TextAlignmentOptions.Center);
             _deleteMessage = Label("DelMsg", delCard.transform, 42f, 84f, 596f, 86f,
-                "删除后将无法恢复，且相关挑战与点赞记录将一并移除。", 20f, Ink, wrap: true, alignment: TextAlignmentOptions.Center);
-            ActionButton("DelCancel", delCard.transform, 148f, 196f, 176f, 52f, "取消", 20f, false, true, CloseDeleteModal);
-            ActionButton("DelConfirm", delCard.transform, 356f, 196f, 176f, 52f, "确认删除", 20f, true, true, () =>
+                UiText.Get(UiTextIds.UI_TACTICALPUZZLE_0026), 20f, Ink, wrap: true, alignment: TextAlignmentOptions.Center);
+            ActionButton("DelCancel", delCard.transform, 148f, 196f, 176f, 52f, UiText.Get(UiTextIds.COMMON_CANCEL), 20f, false, true, CloseDeleteModal);
+            ActionButton("DelConfirm", delCard.transform, 356f, 196f, 176f, 52f, UiText.Get(UiTextIds.UI_TACTICALPUZZLE_0027), 20f, true, true, () =>
             {
                 ulong id = _pendingDeletePuzzleId;
                 CloseDeleteModal();
@@ -285,7 +286,7 @@ namespace MmorpgClient.UI.Ugui.TacticalPuzzle
                 _draftHint = existing.HintText ?? "";
                 _draftTagMask = existing.TagMask & TacticalPuzzleModels.ValidTagMask;
                 _draftSpec = existing.Spec != null ? existing.Spec.Clone() : TacticalPuzzleModels.CreateDefaultSpec();
-                _editorTitleLabel.text = $"编辑残局 #{existing.PuzzleId}（修改盘面后须重新自证发布）";
+                _editorTitleLabel.text = UiText.Format(UiTextIds.UI_TACTICALPUZZLE_0028,existing.PuzzleId);
             }
             else
             {
@@ -294,7 +295,7 @@ namespace MmorpgClient.UI.Ugui.TacticalPuzzle
                 _draftHint = "";
                 _draftTagMask = 1u; // 默认选中「破盾」
                 _draftSpec = TacticalPuzzleModels.CreateDefaultSpec();
-                _editorTitleLabel.text = "创作新残局（公平模板 · 自证通关即发布）";
+                _editorTitleLabel.text = UiText.Get(UiTextIds.UI_TACTICALPUZZLE_0029);
             }
             if (_draftSpec.Enemies.Count == 0)
             {
@@ -319,7 +320,7 @@ namespace MmorpgClient.UI.Ugui.TacticalPuzzle
         {
             if (puzzle == null || puzzle.PuzzleId == 0ul) return;
             _pendingDeletePuzzleId = puzzle.PuzzleId;
-            _deleteMessage.text = $"确定删除残局「{puzzle.Title}」吗？\n删除后无法恢复，历史挑战与点赞统计也将清除。";
+            _deleteMessage.text = UiText.Format(UiTextIds.UI_TACTICALPUZZLE_0030,puzzle.Title);
             _deleteOverlay.gameObject.SetActive(true);
             _deleteOverlay.SetAsLastSibling();
         }
@@ -345,11 +346,11 @@ namespace MmorpgClient.UI.Ugui.TacticalPuzzle
             if (profile != null)
             {
                 string honor = TacticalPuzzleModels.DeriveHonorTitle(profile.HonorTier, profile.HonorTitle);
-                _honorText.text = $"{honor}  ·  已破局 {profile.TotalClearedCount}  ·  已发布 {profile.PublishedCount}/{TacticalPuzzleModels.MaxPuzzlesPerAuthor}  ·  获赞 {profile.TotalLikesReceived}";
+                _honorText.text = UiText.Format(UiTextIds.UI_TACTICALPUZZLE_0031,honor,profile.TotalClearedCount,profile.PublishedCount,TacticalPuzzleModels.MaxPuzzlesPerAuthor,profile.TotalLikesReceived);
             }
             else
             {
-                _honorText.text = "残局初窥  ·  通关任意残局即可积累破局荣誉称谓";
+                _honorText.text = UiText.Get(UiTextIds.UI_TACTICALPUZZLE_0032);
             }
 
             bool ready = client?.Ready ?? false;
@@ -370,7 +371,7 @@ namespace MmorpgClient.UI.Ugui.TacticalPuzzle
             else
             {
                 uint total = client?.TotalCount ?? 0u;
-                _footerStatus.text = $"当前「{TacticalPuzzleModels.TabName(_selectedTab)}」共 {total} 道残局 · 全员同面板公平破局，不消耗道具，不产出可交易货源。";
+                _footerStatus.text = UiText.Format(UiTextIds.UI_TACTICALPUZZLE_0033,TacticalPuzzleModels.TabName(_selectedTab),total);
                 _footerStatus.color = Sub;
             }
         }
@@ -398,7 +399,7 @@ namespace MmorpgClient.UI.Ugui.TacticalPuzzle
         {
             ClearChildren(_tagsRow);
             float x = 0f;
-            ChipButton("TagAll", _tagsRow, x, 2f, 100f, 40f, "全部标签", _selectedTagFilter == 0u, () =>
+            ChipButton("TagAll", _tagsRow, x, 2f, 100f, 40f, UiText.Get(UiTextIds.UI_TACTICALPUZZLE_0034), _selectedTagFilter == 0u, () =>
             {
                 _selectedTagFilter = 0u;
                 FilterChanged?.Invoke(_selectedTab, _selectedTagFilter);
@@ -426,7 +427,7 @@ namespace MmorpgClient.UI.Ugui.TacticalPuzzle
             if (client == null || !client.Ready)
             {
                 Label("NotReady", _listContent, 40f, 180f, WindowW - 144f, 60f,
-                    "尚未进入游戏，连接就绪后自动拉取万象残局坊。", 24f, Sub, alignment: TextAlignmentOptions.Center);
+                    UiText.Get(UiTextIds.UI_TACTICALPUZZLE_0035), 24f, Sub, alignment: TextAlignmentOptions.Center);
                 _listContent.sizeDelta = new Vector2(WindowW - 64f, 646f);
                 return;
             }
@@ -434,7 +435,7 @@ namespace MmorpgClient.UI.Ugui.TacticalPuzzle
             if (client.ListPending && client.Puzzles.Count == 0)
             {
                 Label("Loading", _listContent, 40f, 180f, WindowW - 144f, 60f,
-                    "正在拉取全服残局谱…", 24f, Jade, alignment: TextAlignmentOptions.Center);
+                    UiText.Get(UiTextIds.UI_TACTICALPUZZLE_0036), 24f, Jade, alignment: TextAlignmentOptions.Center);
                 _listContent.sizeDelta = new Vector2(WindowW - 64f, 646f);
                 return;
             }
@@ -443,8 +444,8 @@ namespace MmorpgClient.UI.Ugui.TacticalPuzzle
             if (list.Count == 0)
             {
                 string emptyHint = _selectedTab == Match.TacticalPuzzleListTab.MyCreated
-                    ? "你尚未创作残局，点击右上角「创作残局」即可摆盘出题！"
-                    : "当前筛选下暂无残局，换个标签或亲手创作一局吧。";
+                    ? UiText.Get(UiTextIds.UI_TACTICALPUZZLE_0037)
+                    : UiText.Get(UiTextIds.UI_TACTICALPUZZLE_0038);
                 Label("Empty", _listContent, 40f, 180f, WindowW - 144f, 60f,
                     emptyHint, 23f, Sub, alignment: TextAlignmentOptions.Center);
                 _listContent.sizeDelta = new Vector2(WindowW - 64f, 646f);
@@ -485,19 +486,19 @@ namespace MmorpgClient.UI.Ugui.TacticalPuzzle
 
                 // 标题与作者行（深墨色确保在浅羊皮纸底图清晰高对比，richText = false）
                 Label("Title", card, 26f, 16f, 560f, 32f,
-                    string.IsNullOrWhiteSpace(p.Title) ? $"无题残局 #{p.PuzzleId}" : p.Title,
+                    string.IsNullOrWhiteSpace(p.Title) ? UiText.Format(UiTextIds.UI_TACTICALPUZZLE_0039,p.PuzzleId) : p.Title,
                     22f, Jade, bold: true);
 
-                string authorLabel = string.IsNullOrWhiteSpace(p.AuthorName) ? $"道友#{p.AuthorPlayerId}" : p.AuthorName;
+                string authorLabel = string.IsNullOrWhiteSpace(p.AuthorName) ? UiText.Format(UiTextIds.UI_SKILLS_0119,p.AuthorPlayerId) : p.AuthorName;
                 string specBrief = TacticalPuzzleModels.DescribeSpecBrief(p.Spec);
                 Label("Sub", card, 26f, 48f, 610f, 24f,
-                    $"出题：{authorLabel}  ｜  {specBrief}", 16f, Sub);
+                    UiText.Format(UiTextIds.UI_TACTICALPUZZLE_0040,authorLabel,specBrief), 16f, Sub);
 
                 // 右上印章 / 待验题标签（独立角标，不互压）
                 if (isDraft)
                 {
                     var draftBg = SlicedOrTint("DraftTag", card, CardW - 156f, 18f, 132f, 34f, draftTag, PaperSoft);
-                    Label("DraftText", draftBg.transform, 0f, 0f, 132f, 34f, "待验题", 16f, Ink, bold: true, alignment: TextAlignmentOptions.Center);
+                    Label("DraftText", draftBg.transform, 0f, 0f, 132f, 34f, UiText.Get(UiTextIds.UI_TACTICALPUZZLE_0041), 16f, Ink, bold: true, alignment: TextAlignmentOptions.Center);
                 }
                 else
                 {
@@ -511,50 +512,50 @@ namespace MmorpgClient.UI.Ugui.TacticalPuzzle
                 // 提示语与统计行
                 string tagText = TacticalPuzzleModels.FormatTagSummary(p.TagMask);
                 string hintLine = string.IsNullOrWhiteSpace(p.HintText)
-                    ? $"标签：{tagText}"
-                    : $"[{tagText}] 提示：{p.HintText}";
+                    ? UiText.Format(UiTextIds.UI_TACTICALPUZZLE_0042,tagText)
+                    : UiText.Format(UiTextIds.UI_TACTICALPUZZLE_0043,tagText,p.HintText);
                 Label("Hint", card, 26f, 76f, CardW - 52f, 24f, hintLine, 16f, Ink);
 
                 string statsLine = isDraft
-                    ? "状态：草稿待作者亲手通关 1 次后自动发布全服"
-                    : $"{TacticalPuzzleModels.FormatClearRate(p.AttemptCount, p.ClearCount)}  ·  最快 {(p.GlobalBestRounds > 0u ? p.GlobalBestRounds + "回合" : "--")}  ·  作者 {p.AuthorBestRounds}回合  ·  获赞 {p.LikeCount}"
-                      + (p.SelfCleared && p.SelfBestRounds > 0u ? $"  ·  我最快 {p.SelfBestRounds}回合" : "");
+                    ? UiText.Get(UiTextIds.UI_TACTICALPUZZLE_0044)
+                    : UiText.Format(UiTextIds.UI_TACTICALPUZZLE_0045,TacticalPuzzleModels.FormatClearRate(p.AttemptCount, p.ClearCount),(p.GlobalBestRounds > 0u ? p.GlobalBestRounds + UiText.Get(UiTextIds.GAME_TRIALJOURNAL_0059) : "--"),p.AuthorBestRounds,p.LikeCount)
+                      + (p.SelfCleared && p.SelfBestRounds > 0u ? UiText.Format(UiTextIds.UI_TACTICALPUZZLE_0046,p.SelfBestRounds) : "");
                 Label("Stats", card, 26f, 102f, CardW - 52f, 24f, statsLine, 15f, GoldInk);
 
                 // 底部动作按钮行（全部 >= 44px 触控高度）
                 float btnY = 134f;
                 if (isDraft)
                 {
-                    ActionButton("VerifyBtn", card, 26f, btnY, 174f, 44f, "亲自验题", 18f,
+                    ActionButton("VerifyBtn", card, 26f, btnY, 174f, 44f, UiText.Get(UiTextIds.UI_TACTICALPUZZLE_0047), 18f,
                         primary: true, interactable: !busy, () => StartBattleRequested?.Invoke(p.PuzzleId, true));
-                    ActionButton("EditBtn", card, 212f, btnY, 116f, 44f, "编辑", 18f,
+                    ActionButton("EditBtn", card, 212f, btnY, 116f, 44f, UiText.Get(UiTextIds.UI_SOCIAL_0073), 18f,
                         primary: false, interactable: !busy, () => OpenEditor(p));
-                    ActionButton("DeleteBtn", card, 340f, btnY, 116f, 44f, "删除", 18f,
+                    ActionButton("DeleteBtn", card, 340f, btnY, 116f, 44f, UiText.Get(UiTextIds.UI_BATTLE_0135), 18f,
                         primary: false, interactable: !busy, () => OpenDeleteModal(p));
                 }
                 else
                 {
-                    ActionButton("ChallengeBtn", card, 26f, btnY, 134f, 44f, "挑战", 18f,
+                    ActionButton("ChallengeBtn", card, 26f, btnY, 134f, 44f, UiText.Get(UiTextIds.UI_GAMEPLAY_0928), 18f,
                         primary: true, interactable: !busy, () => StartBattleRequested?.Invoke(p.PuzzleId, false));
 
-                    ActionButton("SolutionBtn", card, 170f, btnY, 144f, 44f, "看解法", 17f,
+                    ActionButton("SolutionBtn", card, 170f, btnY, 144f, 44f, UiText.Get(UiTextIds.UI_TACTICALPUZZLE_0048), 17f,
                         primary: false, interactable: !replayBusy && p.HasSolutionReplay,
                         () => WatchSolutionRequested?.Invoke(p), leadingIcon: solutionIcon);
 
                     bool canLike = !busy && !isOwner && p.SelfCleared && !p.SelfLiked;
-                    string likeLabel = p.SelfLiked ? $"已赞({p.LikeCount})" : $"点赞({p.LikeCount})";
+                    string likeLabel = p.SelfLiked ? UiText.Format(UiTextIds.UI_TACTICALPUZZLE_0049,p.LikeCount) : UiText.Format(UiTextIds.UI_TACTICALPUZZLE_0050,p.LikeCount);
                     ActionButton("LikeBtn", card, 324f, btnY, 144f, 44f, likeLabel, 17f,
                         primary: false, interactable: canLike,
                         () => LikeRequested?.Invoke(p.PuzzleId), leadingIcon: likeIcon);
 
-                    ActionButton("ShareBtn", card, 478f, btnY, 112f, 44f, "分享", 17f,
+                    ActionButton("ShareBtn", card, 478f, btnY, 112f, 44f, UiText.Get(UiTextIds.UI_GAMEPLAY_0317), 17f,
                         primary: false, interactable: true, () => ShareRequested?.Invoke(p));
 
                     if (isOwner)
                     {
-                        ActionButton("OwnerEditBtn", card, 600f, btnY, 102f, 44f, "改题", 17f,
+                        ActionButton("OwnerEditBtn", card, 600f, btnY, 102f, 44f, UiText.Get(UiTextIds.UI_TACTICALPUZZLE_0051), 17f,
                             primary: false, interactable: !busy, () => OpenEditor(p));
-                        ActionButton("OwnerDelBtn", card, 712f, btnY, 96f, 44f, "删除", 17f,
+                        ActionButton("OwnerDelBtn", card, 712f, btnY, 96f, 44f, UiText.Get(UiTextIds.UI_BATTLE_0135), 17f,
                             primary: false, interactable: !busy, () => OpenDeleteModal(p));
                     }
                 }
@@ -575,7 +576,7 @@ namespace MmorpgClient.UI.Ugui.TacticalPuzzle
 
             // 标签选择（最多 2 个） + 回合上限（1..6）
             int selectedTags = TacticalPuzzleModels.PopCountTags(_draftTagMask);
-            Label("EdTagLbl", _editorDynamicRoot, 34f, 4f, 150f, 40f, $"标签（{selectedTags}/2）：", 18f, Ink, bold: true);
+            Label("EdTagLbl", _editorDynamicRoot, 34f, 4f, 150f, 40f, UiText.Format(UiTextIds.UI_TACTICALPUZZLE_0052,selectedTags), 18f, Ink, bold: true);
             float tx = 184f;
             for (int i = 0; i < TacticalPuzzleModels.TagNames.Length; i++)
             {
@@ -593,12 +594,12 @@ namespace MmorpgClient.UI.Ugui.TacticalPuzzle
                 tx += w + 8f;
             }
 
-            Label("EdRoundLbl", _editorDynamicRoot, 930f, 4f, 160f, 40f, "破局回合上限：", 18f, Ink, bold: true);
+            Label("EdRoundLbl", _editorDynamicRoot, 930f, 4f, 160f, 40f, UiText.Get(UiTextIds.UI_TACTICALPUZZLE_0053), 18f, Ink, bold: true);
             for (uint r = 1u; r <= 6u; r++)
             {
                 uint captured = r;
                 ChipButton("EdRound_" + r, _editorDynamicRoot, 1094f + (r - 1u) * 86f, 2f, 78f, 40f,
-                    $"{r}回合", _draftSpec.RoundLimit == r, () =>
+                    UiText.Format(UiTextIds.UI_CORELOOP_0312,r), _draftSpec.RoundLimit == r, () =>
                     {
                         _draftSpec.RoundLimit = captured;
                         RebuildEditorBody();
@@ -610,10 +611,10 @@ namespace MmorpgClient.UI.Ugui.TacticalPuzzle
             // ── 左栏：我方阵营面板（820×586） ──
             var leftBg = SlicedOrTint("EditorLeftPanel", _editorDynamicRoot, 32f, 56f, 820f, 594f, panelSprite, PaperSoft);
             var left = (RectTransform)leftBg.transform;
-            Label("LeftHead", left, 28f, 20f, 760f, 34f, "我方公平模板（所有挑战者使用同一面板）", 22f, Jade, bold: true);
+            Label("LeftHead", left, 28f, 20f, 760f, 34f, UiText.Get(UiTextIds.UI_TACTICALPUZZLE_0054), 22f, Jade, bold: true);
 
             // 人物预设
-            Label("CharLbl", left, 28f, 66f, 120f, 40f, "人物流派：", 18f, Ink, bold: true);
+            Label("CharLbl", left, 28f, 66f, 120f, 40f, UiText.Get(UiTextIds.UI_TACTICALPUZZLE_0055), 18f, Ink, bold: true);
             for (int i = 0; i < TacticalPuzzleModels.CharacterPresetIds.Length; i++)
             {
                 uint pid = TacticalPuzzleModels.CharacterPresetIds[i];
@@ -628,7 +629,7 @@ namespace MmorpgClient.UI.Ugui.TacticalPuzzle
             }
 
             // 灵宠预设
-            Label("PetLbl", left, 28f, 122f, 120f, 40f, "出战灵宠：", 18f, Ink, bold: true);
+            Label("PetLbl", left, 28f, 122f, 120f, 40f, UiText.Get(UiTextIds.UI_TACTICALPUZZLE_0056), 18f, Ink, bold: true);
             for (int i = 0; i < TacticalPuzzleModels.PetPresetIds.Length; i++)
             {
                 uint pid = TacticalPuzzleModels.PetPresetIds[i];
@@ -643,7 +644,7 @@ namespace MmorpgClient.UI.Ugui.TacticalPuzzle
             }
 
             // 五行阵法
-            Label("FormLbl", left, 28f, 178f, 120f, 40f, "五行阵法：", 18f, Ink, bold: true);
+            Label("FormLbl", left, 28f, 178f, 120f, 40f, UiText.Get(UiTextIds.UI_TACTICALPUZZLE_0057), 18f, Ink, bold: true);
             for (int i = 0; i < TacticalPuzzleModels.FormationIds.Length; i++)
             {
                 uint fid = TacticalPuzzleModels.FormationIds[i];
@@ -656,7 +657,7 @@ namespace MmorpgClient.UI.Ugui.TacticalPuzzle
             }
 
             // 我方初始血/蓝/盾步进器
-            BuildStepper(left, "PlayerHp", 28f, 244f, "初始气血比例", $"{_draftSpec.PlayerInitialHpPct}%",
+            BuildStepper(left, "PlayerHp", 28f, 244f, UiText.Get(UiTextIds.UI_TACTICALPUZZLE_0058), $"{_draftSpec.PlayerInitialHpPct}%",
                 () =>
                 {
                     int next = Math.Max((int)TacticalPuzzleModels.MinPlayerHpPct, (int)_draftSpec.PlayerInitialHpPct - 10);
@@ -670,7 +671,7 @@ namespace MmorpgClient.UI.Ugui.TacticalPuzzle
                     RebuildEditorBody();
                 });
 
-            BuildStepper(left, "PlayerMp", 28f, 306f, "初始法力比例", $"{_draftSpec.PlayerInitialMpPct}%",
+            BuildStepper(left, "PlayerMp", 28f, 306f, UiText.Get(UiTextIds.UI_TACTICALPUZZLE_0059), $"{_draftSpec.PlayerInitialMpPct}%",
                 () =>
                 {
                     int next = Math.Max((int)TacticalPuzzleModels.MinPlayerMpPct, (int)_draftSpec.PlayerInitialMpPct - 10);
@@ -684,7 +685,7 @@ namespace MmorpgClient.UI.Ugui.TacticalPuzzle
                     RebuildEditorBody();
                 });
 
-            BuildStepper(left, "PlayerShield", 28f, 368f, "开场护盾比例", $"{_draftSpec.PlayerInitialShieldPct}%",
+            BuildStepper(left, "PlayerShield", 28f, 368f, UiText.Get(UiTextIds.UI_TACTICALPUZZLE_0060), $"{_draftSpec.PlayerInitialShieldPct}%",
                 () =>
                 {
                     int next = Math.Max(0, (int)_draftSpec.PlayerInitialShieldPct - 10);
@@ -699,7 +700,7 @@ namespace MmorpgClient.UI.Ugui.TacticalPuzzle
                 });
 
             // 我方开场不利状态
-            Label("DebuffLbl", left, 28f, 440f, 760f, 30f, "我方开场不利状态：", 18f, Ink, bold: true);
+            Label("DebuffLbl", left, 28f, 440f, 760f, 30f, UiText.Get(UiTextIds.UI_TACTICALPUZZLE_0061), 18f, Ink, bold: true);
             for (uint d = 0u; d <= 3u; d++)
             {
                 uint captured = d;
@@ -714,14 +715,14 @@ namespace MmorpgClient.UI.Ugui.TacticalPuzzle
             // ── 右栏：敌方阵营面板（820×594） ──
             var rightBg = SlicedOrTint("EditorRightPanel", _editorDynamicRoot, 868f, 56f, 820f, 594f, panelSprite, PaperSoft);
             var right = (RectTransform)rightBg.transform;
-            Label("RightHead", right, 28f, 20f, 420f, 34f, $"敌方阵容（当前 {_draftSpec.Enemies.Count}/3 名）", 22f, Jade, bold: true);
+            Label("RightHead", right, 28f, 20f, 420f, 34f, UiText.Format(UiTextIds.UI_TACTICALPUZZLE_0062,_draftSpec.Enemies.Count), 22f, Jade, bold: true);
 
             // 敌方槽位页签 + 添加/移除
             for (int i = 0; i < _draftSpec.Enemies.Count; i++)
             {
                 int idx = i;
                 ChipButton("EnemyTab_" + i, right, 28f + i * 116f, 64f, 108f, 42f,
-                    $"敌方 {i + 1}", _selectedEnemyIndex == i, () =>
+                    UiText.Format(UiTextIds.UI_TACTICALPUZZLE_0063,i + 1), _selectedEnemyIndex == i, () =>
                     {
                         _selectedEnemyIndex = idx;
                         RebuildEditorBody();
@@ -729,7 +730,7 @@ namespace MmorpgClient.UI.Ugui.TacticalPuzzle
             }
             if (_draftSpec.Enemies.Count < TacticalPuzzleModels.MaxEnemies)
             {
-                ActionButton("AddEnemyBtn", right, 420f, 62f, 168f, 44f, "+ 添加敌方", 18f, false, true, () =>
+                ActionButton("AddEnemyBtn", right, 420f, 62f, 168f, 44f, UiText.Get(UiTextIds.UI_TACTICALPUZZLE_0064), 18f, false, true, () =>
                 {
                     _draftSpec.Enemies.Add(new global::TacticalPuzzleEnemySpec
                     {
@@ -745,7 +746,7 @@ namespace MmorpgClient.UI.Ugui.TacticalPuzzle
             }
             if (_draftSpec.Enemies.Count > TacticalPuzzleModels.MinEnemies)
             {
-                ActionButton("RemoveEnemyBtn", right, 602f, 62f, 184f, 44f, "- 移除当前敌方", 18f, false, true, () =>
+                ActionButton("RemoveEnemyBtn", right, 602f, 62f, 184f, 44f, UiText.Get(UiTextIds.UI_TACTICALPUZZLE_0065), 18f, false, true, () =>
                 {
                     _draftSpec.Enemies.RemoveAt(_selectedEnemyIndex);
                     _selectedEnemyIndex = Mathf.Clamp(_selectedEnemyIndex, 0, _draftSpec.Enemies.Count - 1);
@@ -756,7 +757,7 @@ namespace MmorpgClient.UI.Ugui.TacticalPuzzle
             var enemy = _draftSpec.Enemies[_selectedEnemyIndex];
 
             // 敌方模板（2×3 网格）
-            Label("MonsterLbl", right, 28f, 118f, 760f, 28f, $"敌方 {_selectedEnemyIndex + 1} 模板：", 18f, Ink, bold: true);
+            Label("MonsterLbl", right, 28f, 118f, 760f, 28f, UiText.Format(UiTextIds.UI_TACTICALPUZZLE_0066,_selectedEnemyIndex + 1), 18f, Ink, bold: true);
             for (int i = 0; i < TacticalPuzzleModels.MonsterIds.Length; i++)
             {
                 uint mid = TacticalPuzzleModels.MonsterIds[i];
@@ -771,7 +772,7 @@ namespace MmorpgClient.UI.Ugui.TacticalPuzzle
             }
 
             // 敌方血/盾/速度步进器
-            BuildStepper(right, "EnemyHp", 28f, 260f, "初始血量比例", $"{enemy.InitialHpPct}%",
+            BuildStepper(right, "EnemyHp", 28f, 260f, UiText.Get(UiTextIds.UI_TACTICALPUZZLE_0067), $"{enemy.InitialHpPct}%",
                 () =>
                 {
                     int next = Math.Max((int)TacticalPuzzleModels.MinEnemyHpPct, (int)enemy.InitialHpPct - 10);
@@ -785,7 +786,7 @@ namespace MmorpgClient.UI.Ugui.TacticalPuzzle
                     RebuildEditorBody();
                 });
 
-            BuildStepper(right, "EnemyShield", 28f, 322f, "开场护盾比例", $"{enemy.InitialShieldPct}%",
+            BuildStepper(right, "EnemyShield", 28f, 322f, UiText.Get(UiTextIds.UI_TACTICALPUZZLE_0060), $"{enemy.InitialShieldPct}%",
                 () =>
                 {
                     int next = Math.Max(0, (int)enemy.InitialShieldPct - 10);
@@ -800,7 +801,7 @@ namespace MmorpgClient.UI.Ugui.TacticalPuzzle
                 });
 
             string speedLabel = enemy.SpeedDeltaPct > 0 ? $"+{enemy.SpeedDeltaPct}%" : $"{enemy.SpeedDeltaPct}%";
-            BuildStepper(right, "EnemySpeed", 28f, 384f, "先手速度修正", speedLabel,
+            BuildStepper(right, "EnemySpeed", 28f, 384f, UiText.Get(UiTextIds.UI_TACTICALPUZZLE_0068), speedLabel,
                 () =>
                 {
                     enemy.SpeedDeltaPct = Math.Max(TacticalPuzzleModels.MinEnemySpeedDeltaPct, enemy.SpeedDeltaPct - 10);
@@ -813,7 +814,7 @@ namespace MmorpgClient.UI.Ugui.TacticalPuzzle
                 });
 
             // 敌方开场增益（0..4）
-            Label("BuffLbl", right, 28f, 452f, 760f, 28f, "开场增益状态：", 18f, Ink, bold: true);
+            Label("BuffLbl", right, 28f, 452f, 760f, 28f, UiText.Get(UiTextIds.UI_TACTICALPUZZLE_0069), 18f, Ink, bold: true);
             for (uint b = 0u; b <= 4u; b++)
             {
                 uint captured = b;
@@ -828,7 +829,7 @@ namespace MmorpgClient.UI.Ugui.TacticalPuzzle
             }
 
             // ── V1.5 盘面加深：场上五行灵脉阵眼 + 本局禁用 1 招预设技能（零新图，复用现有切片） ──
-            Label("EdLeylineLbl", _editorDynamicRoot, 34f, 662f, 126f, 40f, "灵脉阵眼：", 17f, Ink, bold: true);
+            Label("EdLeylineLbl", _editorDynamicRoot, 34f, 662f, 126f, 40f, UiText.Get(UiTextIds.UI_TACTICALPUZZLE_0070), 17f, Ink, bold: true);
             for (int i = 0; i < TacticalPuzzleModels.LeylineElements.Length; i++)
             {
                 var elem = TacticalPuzzleModels.LeylineElements[i];
@@ -840,10 +841,10 @@ namespace MmorpgClient.UI.Ugui.TacticalPuzzle
                     }, 15f);
             }
 
-            Label("EdBanLbl", _editorDynamicRoot, 700f, 662f, 108f, 40f, "本局禁招：", 17f, Ink, bold: true);
+            Label("EdBanLbl", _editorDynamicRoot, 700f, 662f, 108f, 40f, UiText.Get(UiTextIds.UI_TACTICALPUZZLE_0071), 17f, Ink, bold: true);
             var availBans = TacticalPuzzleModels.GetAvailableBanSkills(_draftSpec.CharacterPresetId, _draftSpec.PetPresetId);
             float bx = 808f;
-            ChipButton("EdBan_0", _editorDynamicRoot, bx, 660f, 82f, 44f, "不禁招", _draftSpec.BannedSkillId == 0u, () =>
+            ChipButton("EdBan_0", _editorDynamicRoot, bx, 660f, 82f, 44f, UiText.Get(UiTextIds.UI_TACTICALPUZZLE_0072), _draftSpec.BannedSkillId == 0u, () =>
             {
                 _draftSpec.BannedSkillId = 0u;
                 RebuildEditorBody();
@@ -864,18 +865,18 @@ namespace MmorpgClient.UI.Ugui.TacticalPuzzle
 
             // ── 底部自证说明与保存按钮 ──
             Label("VerifyRuleNote", _editorDynamicRoot, 34f, 714f, 960f, 56f,
-                "自证铁律：新建或改题后，须由作者本人亲手打赢 1 局并存下标准解法录像，残局才会自动向全服公开，从根源杜绝无解死局。",
+                UiText.Get(UiTextIds.UI_TACTICALPUZZLE_0073),
                 17f, GoldInk, bold: true, wrap: true);
 
             ActionButton("EdCancelBtn", _editorDynamicRoot, 1020f, 716f, 152f, 52f,
-                "取消", 20f, primary: false, interactable: true, CloseEditor);
+                UiText.Get(UiTextIds.COMMON_CANCEL), 20f, primary: false, interactable: true, CloseEditor);
             ActionButton("EdSaveDraftBtn", _editorDynamicRoot, 1186f, 716f, 200f, 52f,
-                "仅保存草稿", 20f, primary: false, interactable: true, () =>
+                UiText.Get(UiTextIds.UI_TACTICALPUZZLE_0074), 20f, primary: false, interactable: true, () =>
                 {
                     SaveDraftRequested?.Invoke(_editingPuzzleId, _draftTitle, _draftHint, _draftTagMask, _draftSpec.Clone(), false);
                 });
             ActionButton("EdSaveVerifyBtn", _editorDynamicRoot, 1400f, 716f, 286f, 52f,
-                "保存并亲自验题", 21f, primary: true, interactable: true, () =>
+                UiText.Get(UiTextIds.UI_TACTICALPUZZLE_0075), 21f, primary: true, interactable: true, () =>
                 {
                     SaveDraftRequested?.Invoke(_editingPuzzleId, _draftTitle, _draftHint, _draftTagMask, _draftSpec.Clone(), true);
                 });

@@ -7,6 +7,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
+using MmorpgClient.Localization;
 
 namespace MmorpgClient.UI.Ugui.Gameplay
 {
@@ -31,39 +32,39 @@ namespace MmorpgClient.UI.Ugui.Gameplay
         private void BuildReadingOverlays(RectTransform parent)
         {
             var main = _mainPanelGroup.transform;
-            _previewButton = AppearanceUiArt.ActionButton(main, "AppearanceViewPortrait", "查看形象",
+            _previewButton = AppearanceUiArt.ActionButton(main, "AppearanceViewPortrait", UiText.Get(UiTextIds.UI_GAMEPLAY_0187),
                 856, 808, 320, 64, HandleViewPortraitClicked, fontSize: 26);
             var portraitHit = _previewPortrait.gameObject.AddComponent<Button>();
             _previewPortrait.raycastTarget = true;
             portraitHit.targetGraphic = _previewPortrait;
             portraitHit.onClick.AddListener(HandleViewPortraitClicked);
-            _readOnlyRetryButton = AppearanceUiArt.ActionButton(main, "AppearanceRetryInfo", "重新读取形象",
+            _readOnlyRetryButton = AppearanceUiArt.ActionButton(main, "AppearanceRetryInfo", UiText.Get(UiTextIds.UI_GAMEPLAY_0185),
                 1340, 292, 420, 70, () => _client?.RequestInfo(force: true), fontSize: 26);
             _readOnlyRetryButton.gameObject.SetActive(false);
             if (_readStoryBtn != null)
-                _readStoryBtn.GetComponentInChildren<TMP_Text>(true).text = "读人物志";
+                _readStoryBtn.GetComponentInChildren<TMP_Text>(true).text = UiText.Get(UiTextIds.UI_GAMEPLAY_0188);
 
             var root = CreateOverlayBackdrop(parent, "AppearanceBiographyOverlay");
             var box = QdaoUguiFactory.CreateCenteredRect("BiographyFrame", root, 1360, 800);
             box.anchoredPosition = new Vector2(0f, -48f);
             AppearanceUiArt.Frame(box, "BiographyFrameBg", 0, 0, 1360, 800);
             AppearanceUiArt.TitlePlate(box, "BiographyTitlePlate", 400, -24, 560, 114);
-            var back = AppearanceUiArt.ActionButton(box, "BiographyBack", "返回", 70, 40, 170, 66,
+            var back = AppearanceUiArt.ActionButton(box, "BiographyBack", UiText.Get(UiTextIds.UI_GAMEPLAY_0140), 70, 40, 170, 66,
                 HandleDismissOverlay, fontSize: 27);
             var close = AppearanceUiArt.CloseButton(box, "BiographyClose", 1250, 30, 68, HidePanel);
             _biographyPageName = ReadingLabel(box, "BiographyName", "", 440, -6, 480, 62, 38, true);
             _biographyPageName.color = AppearanceUiArt.WarmCream;
             _biographyPageName.fontStyle = FontStyles.Bold;
-            ReadingLabel(box, "BiographyHeading", "人物小传", 110, 134, 1000, 52, 34);
+            ReadingLabel(box, "BiographyHeading", UiText.Get(UiTextIds.UI_GAMEPLAY_0189), 110, 134, 1000, 52, 34);
             _biographyPageScroll = MailUiArt.Scroll(box, "BiographyScroll", 110, 202, 1138, 290, out var content);
             _biographyPageBody = ReadingLabel(content, "BiographyBody", "", 0, 0, 1080, 290, 34);
-            ReadingLabel(box, "BiographyStoryHeading", "一段往事", 110, 526, 1000, 50, 34);
+            ReadingLabel(box, "BiographyStoryHeading", UiText.Get(UiTextIds.UI_GAMEPLAY_0190), 110, 526, 1000, 50, 34);
             var story = AppearanceUiArt.ActionButton(box, "BiographyReadStory", "", 110, 598, 780, 86,
                 OpenStoryFromBiography, true, 32);
             _biographyStoryTitle = story.GetComponentInChildren<TMP_Text>(true);
-            var preview = AppearanceUiArt.ActionButton(box, "BiographyViewPortrait", "查看形象", 926, 598, 320, 86,
+            var preview = AppearanceUiArt.ActionButton(box, "BiographyViewPortrait", UiText.Get(UiTextIds.UI_GAMEPLAY_0187), 926, 598, 320, 86,
                 HandleViewPortraitClicked, fontSize: 28);
-            ReadingLabel(box, "BiographyCandidateNote", "候选人物设定 · 小传与故事公开阅读", 130, 712, 1100, 40, 25);
+            ReadingLabel(box, "BiographyCandidateNote", UiText.Get(UiTextIds.UI_GAMEPLAY_0191), 130, 712, 1100, 40, 25);
             _biographyControls = new Selectable[] { back, story, preview, close };
             _biographyOverlay = root.gameObject;
             _biographyOverlay.SetActive(false);
@@ -73,7 +74,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             box.anchoredPosition = new Vector2(0f, -48f);
             AppearanceUiArt.Frame(box, "PortraitFrameBg", 0, 0, 1360, 800);
             AppearanceUiArt.TitlePlate(box, "PortraitTitlePlate", 400, -24, 560, 114);
-            back = AppearanceUiArt.ActionButton(box, "PortraitBack", "返回", 70, 40, 170, 66,
+            back = AppearanceUiArt.ActionButton(box, "PortraitBack", UiText.Get(UiTextIds.UI_GAMEPLAY_0140), 70, 40, 170, 66,
                 HandleDismissOverlay, fontSize: 27);
             close = AppearanceUiArt.CloseButton(box, "PortraitClose", 1250, 30, 68, HidePanel);
             _portraitPageName = ReadingLabel(box, "PortraitName", "", 440, -6, 480, 62, 38, true);
@@ -82,18 +83,18 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             _portraitPageImage = QdaoUguiFactory.CreateImage("FullPortrait", box, 300, 118, 760, 564, null);
             _portraitPageImage.preserveAspect = true;
             _portraitPageMissing = ReadingLabel(box, "PortraitMissing", "", 200, 320, 960, 150, 36, true);
-            var finish = AppearanceUiArt.ActionButton(box, "PortraitReturn", "返回刚才的位置", 470, 698, 420, 70,
+            var finish = AppearanceUiArt.ActionButton(box, "PortraitReturn", UiText.Get(UiTextIds.UI_GAMEPLAY_0192), 470, 698, 420, 70,
                 HandleDismissOverlay, true, 29);
             _portraitControls = new Selectable[] { back, finish, close };
             _portraitOverlay = root.gameObject;
             _portraitOverlay.SetActive(false);
             var storyFrame = _storyOverlay.transform.Find("StoryReaderFrame");
-            _storyViewPortraitBtn = AppearanceUiArt.ActionButton(storyFrame, "StoryViewPortrait", "查看形象",
+            _storyViewPortraitBtn = AppearanceUiArt.ActionButton(storyFrame, "StoryViewPortrait", UiText.Get(UiTextIds.UI_GAMEPLAY_0187),
                 372, 706, 260, 68, HandleViewPortraitClicked, primary: false, fontSize: 26);
             _storyCloseButton = AppearanceUiArt.CloseButton(storyFrame, "StoryCloseWindow", 1246, 698, 76, HidePanel);
             _storyControls = new Selectable[] { _storyBackBtn, _storyViewPortraitBtn, _storyFinishBtn, _storySkipBtn, _storyCloseButton };
             var confirmFrame = _confirmOverlay.transform.Find("ConfirmDialogFrame");
-            _readBeforeConfirm = AppearanceUiArt.ActionButton(confirmFrame, "ReadBeforeSwitch", "先读人物志",
+            _readBeforeConfirm = AppearanceUiArt.ActionButton(confirmFrame, "ReadBeforeSwitch", UiText.Get(UiTextIds.UI_GAMEPLAY_0193),
                 350, 208, 280, 64, HandleReadStoryClicked, fontSize: 27);
             _confirmControls = new Selectable[] { _confirmCancelBtn, _confirmSubmitBtn, _readBeforeConfirm, _confirmCloseBtn };
             ConfigureModalNavigation();
@@ -139,7 +140,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             {
                 _biographyPageName.text = biography.DisplayArchiveName;
                 _biographyPageBody.text = biography.BackgroundSummary;
-                _biographyStoryTitle.text = biography.StoryTitle + " · 阅读";
+                _biographyStoryTitle.text = biography.StoryTitle + UiText.Get(UiTextIds.UI_GAMEPLAY_0194);
                 LayoutBiographyBody();
             }
             if (_state.IsPortraitPreviewOpen)
@@ -149,7 +150,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                 _portraitPageName.text = name;
                 _portraitPageImage.sprite = LoadExactAppearancePortrait(_state.SelectedAppearanceId);
                 _portraitPageImage.enabled = _portraitPageImage.sprite != null;
-                _portraitPageMissing.text = _portraitPageImage.sprite == null ? name + "\n形象资源暂不可用" : "";
+                _portraitPageMissing.text = _portraitPageImage.sprite == null ? name + UiText.Get(UiTextIds.UI_GAMEPLAY_0179) : "";
             }
             _biographyOverlay.SetActive(_state.IsBiographyOpen);
             _portraitOverlay.SetActive(_state.IsPortraitPreviewOpen);

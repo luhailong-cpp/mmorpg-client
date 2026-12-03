@@ -2,6 +2,7 @@ using MmorpgClient.UI.Ugui.Battle;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+using MmorpgClient.Localization;
 
 namespace MmorpgClient.UI.Ugui.Attribute
 {
@@ -88,7 +89,7 @@ namespace MmorpgClient.UI.Ugui.Attribute
                 QdaoUguiFactory.CreateImage("Bottom",badge,0,40,144,1.6f,null).color=border;
                 QdaoUguiFactory.CreateImage("Left",badge,0,0,1.6f,41.6f,null).color=border;
                 QdaoUguiFactory.CreateImage("Right",badge,142.4f,0,1.6f,41.6f,null).color=border;
-                Text(badge,"Label",8,0,128,41.6f,"待分配",19.2f,Muted,true).alignment=TextAlignmentOptions.Center;
+                Text(badge,"Label",8,0,128,41.6f,UiText.Get(UiTextIds.UI_ATTRIBUTE_0001),19.2f,Muted,true).alignment=TextAlignmentOptions.Center;
             }
             var view=root.GetComponent<AttributeFidelitySummary>();
             if(view==null)view=root.gameObject.AddComponent<AttributeFidelitySummary>();
@@ -99,7 +100,7 @@ namespace MmorpgClient.UI.Ugui.Attribute
         internal static RectTransform MoreMenu(RectTransform root,float height)
         {
             var menu=Find(root,"ExactMoreMenu");if(menu!=null)return menu;
-            var entry=CharacterAttributeVisuals.Button("ExactMoreEntry",root,360,49,136,52,"更多",false,25.6f);
+            var entry=CharacterAttributeVisuals.Button("ExactMoreEntry",root,360,49,136,52,UiText.Get(UiTextIds.UI_ATTRIBUTE_0002),false,25.6f);
             menu=CharacterAttributeVisuals.Panel("ExactMoreMenu",root,81.6f,110,420,height,"window_frame").rectTransform;
             menu.GetComponent<Image>().raycastTarget=true;menu.gameObject.SetActive(false);
             entry.Button.onClick.AddListener(()=>{menu.gameObject.SetActive(!menu.gameObject.activeSelf);if(menu.gameObject.activeSelf)menu.SetAsLastSibling();});
@@ -127,14 +128,14 @@ namespace MmorpgClient.UI.Ugui.Attribute
             Text(root,"ExactFooter",89.6f,838.4f,900,49.6f,value,20.8f,QdaoUguiTheme.Html("#8C7E61"));
             if(Find(root,"ExactHelp")!=null)return;
             var button=QdaoUguiFactory.CreateHitButton("ExactHelp",root,2070,838.4f,119,49.6f);
-            Text((RectTransform)button.transform,"Label",0,0,119,49.6f,"加点说明",20.8f,Value).fontStyle=FontStyles.Underline;
+            Text((RectTransform)button.transform,"Label",0,0,119,49.6f,UiText.Get(UiTextIds.UI_ATTRIBUTE_0003),20.8f,Value).fontStyle=FontStyles.Underline;
             button.onClick.AddListener(()=>help());
         }
         // v10-preview panel.css: entity-tabs right:88px/top:29px, two 103x43px tabs and 10px gap.
         // Native attribute coordinates are exactly 1.6 times its 1424x570 CSS panel.
         internal static void ObjectTabs(RectTransform root, bool pet)
         {
-            string[] labels = { "人物", "宝宝" };
+            string[] labels = { UiText.Get(UiTextIds.UI_ATTRIBUTE_0004), UiText.Get(UiTextIds.GAME_SKILLS_0047) };
             for (int i = 0; i < labels.Length; ++i)
             {
                 string name = "ExactObjectTab_" + i;
@@ -161,7 +162,7 @@ namespace MmorpgClient.UI.Ugui.Attribute
             var titleImage=Find(root,"Title")?.GetComponent<Image>();if(titleImage!=null)titleImage.preserveAspect=false;
             Place(root,"Close",2169.6f,-32,88,88);Place(root,"ClosePlate",2169.6f,-32,88,88);
             Place(root,"CloseTassel",2222.4f,51.2f,38.4f,104);
-            if(Find(root,"V10GameBrand")==null)QdaoUguiFactory.CreateText("V10GameBrand",root,81.6f,48,440,48,"五行奇谈",35.2f,QdaoUguiTheme.Html("#826F47"));
+            if(Find(root,"V10GameBrand")==null)QdaoUguiFactory.CreateText("V10GameBrand",root,81.6f,48,440,48,UiText.Get(UiTextIds.UI_ATTRIBUTE_0005),35.2f,QdaoUguiTheme.Html("#826F47"));
         }
     }
 
@@ -182,7 +183,7 @@ namespace MmorpgClient.UI.Ugui.Attribute
             var value=ResolveText();if(Display.text!=value)Display.text=value;
             bool available=ResolveAvailable();if(Badge.gameObject.activeSelf!=available)Badge.gameObject.SetActive(available);
             var label=Badge.GetComponentInChildren<TMP_Text>(true);
-            var pending=ResolvePending();var caption=pending>0?$"待确认 {pending}":"待分配";
+            var pending=ResolvePending();var caption=pending>0?UiText.Format(UiTextIds.UI_ATTRIBUTE_0006,pending):UiText.Get(UiTextIds.UI_ATTRIBUTE_0001);
             if(label.text!=caption)label.text=caption;
         }
     }

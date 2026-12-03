@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using MmorpgClient.Localization;
 
 namespace MmorpgClient.UI.Ugui.Skills
 {
@@ -10,9 +11,9 @@ namespace MmorpgClient.UI.Ugui.Skills
         public bool IsPet;
         public ulong PetId;
         public string DisplayName;
-        public static SkillBookContext Character() => new() { DisplayName = "角色技能" };
+        public static SkillBookContext Character() => new() { DisplayName = UiText.Get(UiTextIds.GAME_SKILLS_0054) };
         public static SkillBookContext Pet(ulong id, string name) => new()
-            { IsPet = true, PetId = id, DisplayName = name ?? "宠物" };
+            { IsPet = true, PetId = id, DisplayName = name ?? UiText.Get(UiTextIds.GAME_JUBAOZHAI_0130) };
         public bool Matches(SkillBookContext other) => other != null && IsPet == other.IsPet &&
             (!IsPet || PetId == other.PetId);
     }
@@ -106,23 +107,23 @@ namespace MmorpgClient.UI.Ugui.Skills
 
         public static string DefaultSchemeName(uint schemeId) => schemeId switch
         {
-            1 => "方案一",
-            2 => "方案二",
-            3 => "方案三",
-            4 => "方案四",
-            5 => "方案五",
-            6 => "方案六",
-            7 => "方案七",
-            _ => "方案" + schemeId,
+            1 => UiText.Get(UiTextIds.UI_ATTRIBUTE_0007),
+            2 => UiText.Get(UiTextIds.UI_PET_0120),
+            3 => UiText.Get(UiTextIds.UI_PET_0121),
+            4 => UiText.Get(UiTextIds.UI_SKILLS_0001),
+            5 => UiText.Get(UiTextIds.UI_SKILLS_0002),
+            6 => UiText.Get(UiTextIds.UI_SKILLS_0003),
+            7 => UiText.Get(UiTextIds.UI_SKILLS_0004),
+            _ => UiText.Get(UiTextIds.UI_GAMEPLAY_0366) + schemeId,
         };
 
         public static string DescribeRoleTag(uint roleTag) => roleTag switch
         {
-            1 => "输出",
-            2 => "控场",
-            3 => "辅助",
-            4 => "生存",
-            _ => "默认",
+            1 => UiText.Get(UiTextIds.GAME_BATTLE_0166),
+            2 => UiText.Get(UiTextIds.GAME_BATTLE_0165),
+            3 => UiText.Get(UiTextIds.GAME_BATTLE_0167),
+            4 => UiText.Get(UiTextIds.UI_GAMEPLAY_0365),
+            _ => UiText.Get(UiTextIds.GAME_PET_0048),
         };
     }
 
@@ -160,21 +161,21 @@ namespace MmorpgClient.UI.Ugui.Skills
 
         public static readonly SkillBuildTemplate[] All =
         {
-            new("4力1体", "物理输出兼顾生存", 1u, 1, 0, 4, 0),
-            new("4灵1体", "法系清场兼顾血线", 1u, 1, 4, 0, 0),
-            new("3敏1体1力", "高速先手控场补刀", 2u, 1, 0, 1, 3),
-            new("2灵2体1敏", "辅助治疗稳定出手", 3u, 2, 2, 0, 1),
-            new("全敏先手", "极限抢速竞技压制", 2u, 0, 0, 0, 5),
-            new("全体抗伤", "高难首领极致抗压", 4u, 5, 0, 0, 0),
+            new(UiText.Get(UiTextIds.UI_SKILLS_0005), UiText.Get(UiTextIds.UI_SKILLS_0006), 1u, 1, 0, 4, 0),
+            new(UiText.Get(UiTextIds.UI_SKILLS_0007), UiText.Get(UiTextIds.UI_SKILLS_0008), 1u, 1, 4, 0, 0),
+            new(UiText.Get(UiTextIds.UI_SKILLS_0009), UiText.Get(UiTextIds.UI_SKILLS_0010), 2u, 1, 0, 1, 3),
+            new(UiText.Get(UiTextIds.UI_SKILLS_0011), UiText.Get(UiTextIds.UI_SKILLS_0012), 3u, 2, 2, 0, 1),
+            new(UiText.Get(UiTextIds.UI_SKILLS_0013), UiText.Get(UiTextIds.UI_SKILLS_0014), 2u, 0, 0, 0, 5),
+            new(UiText.Get(UiTextIds.UI_SKILLS_0015), UiText.Get(UiTextIds.UI_SKILLS_0016), 4u, 5, 0, 0, 0),
         };
 
         public static string DimensionName(uint dimensionId) => dimensionId switch
         {
-            DimCon => "体质",
-            DimMag => "灵力",
-            DimStr => "力量",
-            DimAgi => "敏捷",
-            _ => "属性#" + dimensionId,
+            DimCon => UiText.Get(UiTextIds.UI_SKILLS_0017),
+            DimMag => UiText.Get(UiTextIds.UI_SKILLS_0018),
+            DimStr => UiText.Get(UiTextIds.UI_SKILLS_0019),
+            DimAgi => UiText.Get(UiTextIds.UI_SKILLS_0020),
+            _ => UiText.Get(UiTextIds.UI_SKILLS_0021) + dimensionId,
         };
     }
 
@@ -208,7 +209,7 @@ namespace MmorpgClient.UI.Ugui.Skills
 
         private static readonly string[] BlockedNameTerms =
         {
-            "官方", "客服", "管理员", "系统消息", "外挂", "代充", "私服", "gm", "admin",
+            UiText.Get(UiTextIds.UI_SKILLS_0022), UiText.Get(UiTextIds.UI_SKILLS_0023), UiText.Get(UiTextIds.UI_SKILLS_0024), UiText.Get(UiTextIds.UI_SKILLS_0025), UiText.Get(UiTextIds.UI_SKILLS_0026), UiText.Get(UiTextIds.UI_SKILLS_0027), UiText.Get(UiTextIds.UI_SKILLS_0028), "gm", "admin",
         };
 
         public readonly struct RentQuote
@@ -269,25 +270,25 @@ namespace MmorpgClient.UI.Ugui.Skills
 
             if (targetRentedSlots < 1u || targetRentedSlots > maxRentable)
                 return new RentQuote(false,
-                    $"当前已有 {freeSchemes + (lightCardActive ? LightCardBonusSchemes : 0u)} 套免租方案位，最多可额外租用 {maxRentable} 套（总计 7 套封顶）。",
+                    UiText.Format(UiTextIds.UI_SKILLS_0029,freeSchemes + (lightCardActive ? LightCardBonusSchemes : 0u),maxRentable),
                     0, 0, 0, 0, false);
 
             uint minAllowed = Math.Min(activeRented, maxRentable);
             if (rentActive && targetRentedSlots < minAllowed)
-                return new RentQuote(false, "租期内不可缩减已租套数，可扩容或到期后再按更少套数续租。", 0, 0, 0, 0, false);
+                return new RentQuote(false, UiText.Get(UiTextIds.UI_SKILLS_0030), 0, 0, 0, 0, false);
 
             if (addPeriods > RentMaxPeriodsPerCall)
-                return new RentQuote(false, $"单次最多叠加 {maxDays} 天租期。", 0, 0, 0, 0, true);
+                return new RentQuote(false, UiText.Format(UiTextIds.UI_SKILLS_0031,maxDays), 0, 0, 0, 0, true);
 
             if (!rentActive && addPeriods == 0u)
-                return new RentQuote(false, "请至少选择 30 天租期。", 0, 0, 0, 0, false);
+                return new RentQuote(false, UiText.Get(UiTextIds.UI_SKILLS_0032), 0, 0, 0, 0, false);
 
             if (rentActive && addPeriods == 0u && targetRentedSlots <= activeRented)
-                return new RentQuote(false, "请选择增加槽位套数，或选择续期天数。", 0, 0, 0, 0, false);
+                return new RentQuote(false, UiText.Get(UiTextIds.UI_SKILLS_0033), 0, 0, 0, 0, false);
 
             ulong addSec = addPeriods * periodSec;
             if (addPeriods > 0u && (remainingSec > maxRemainSec || maxRemainSec - remainingSec < addSec))
-                return new RentQuote(false, $"续期后剩余时长将超过 {maxDays} 天上限，请选择更短续期。", 0, 0, 0, 0, true);
+                return new RentQuote(false, UiText.Format(UiTextIds.UI_SKILLS_0034,maxDays), 0, 0, 0, 0, true);
 
             uint addedSlots = (rentActive && targetRentedSlots > activeRented) ? (targetRentedSlots - activeRented) : 0u;
             ulong prorate = 0UL;
@@ -308,13 +309,13 @@ namespace MmorpgClient.UI.Ugui.Skills
 
         public static string FormatRemaining(ulong remainingSec)
         {
-            if (remainingSec == 0UL) return "未开通 / 已到期";
+            if (remainingSec == 0UL) return UiText.Get(UiTextIds.UI_SKILLS_0035);
             ulong days = remainingSec / SecondsPerDay;
             ulong hours = (remainingSec % SecondsPerDay) / 3600UL;
             ulong minutes = (remainingSec % 3600UL) / 60UL;
-            if (days > 0UL) return $"剩余 {days} 天 {hours} 小时";
-            if (hours > 0UL) return $"剩余 {hours} 小时 {minutes} 分";
-            return $"剩余 {Math.Max(1UL, minutes)} 分钟";
+            if (days > 0UL) return UiText.Format(UiTextIds.UI_SKILLS_0036,days,hours);
+            if (hours > 0UL) return UiText.Format(UiTextIds.UI_SKILLS_0037,hours,minutes);
+            return UiText.Format(UiTextIds.UI_SKILLS_0038,Math.Max(1UL, minutes));
         }
 
         public static bool ValidateDraftName(string name, out string reason)
@@ -329,13 +330,13 @@ namespace MmorpgClient.UI.Ugui.Skills
                 i += char.IsSurrogatePair(name, i) ? 2 : 1;
                 if (cp < 0x20 || cp == 0x7F || (cp >= 0x80 && cp <= 0x9F) || cp == '<' || cp == '>')
                 {
-                    reason = "方案名称不可包含控制字符或尖括号。";
+                    reason = UiText.Get(UiTextIds.UI_SKILLS_0039);
                     return false;
                 }
                 codePoints++;
                 if (codePoints > MaxNameCodePoints)
                 {
-                    reason = $"方案名称最多 {MaxNameCodePoints} 个字符。";
+                    reason = UiText.Format(UiTextIds.UI_SKILLS_0040,MaxNameCodePoints);
                     return false;
                 }
                 if (!char.IsWhiteSpace((char)Math.Min(cp, 0xFFFF)) && cp != 0x200B && cp != 0xFEFF)
@@ -343,7 +344,7 @@ namespace MmorpgClient.UI.Ugui.Skills
             }
             if (!hasVisible)
             {
-                reason = "方案名称不能全为空白。";
+                reason = UiText.Get(UiTextIds.UI_SKILLS_0041);
                 return false;
             }
             string lower = name.ToLowerInvariant();
@@ -351,7 +352,7 @@ namespace MmorpgClient.UI.Ugui.Skills
             {
                 if (lower.Contains(term))
                 {
-                    reason = "方案名称包含受限词语，请换一个名称。";
+                    reason = UiText.Get(UiTextIds.UI_SKILLS_0042);
                     return false;
                 }
             }
@@ -372,7 +373,7 @@ namespace MmorpgClient.UI.Ugui.Skills
 
         public uint SchemeId { get; private set; } = 1;
         public ulong StateVersion { get; private set; }
-        public string Name { get; private set; } = "方案一";
+        public string Name { get; private set; } = UiText.Get(UiTextIds.UI_ATTRIBUTE_0007);
         public uint RoleTag { get; private set; }
         public bool IsDirty { get; private set; }
         public bool AttributesDirty { get; private set; }
@@ -671,25 +672,25 @@ namespace MmorpgClient.UI.Ugui.Skills
         public bool IsRare => rarityTier == 1;
         public string SecondaryTargetLabel => secondaryTargetPolicy switch
         {
-            1 => "副目标：物攻最高",
-            2 => "副目标：法攻最高",
-            3 => "副目标：气血最低",
-            4 => "副目标：血线比例最低",
-            5 => "副目标：物防最低",
-            6 => "副目标：法防最低",
-            7 => "副目标：排速最低",
+            1 => UiText.Get(UiTextIds.UI_SKILLS_0043),
+            2 => UiText.Get(UiTextIds.UI_SKILLS_0044),
+            3 => UiText.Get(UiTextIds.UI_SKILLS_0045),
+            4 => UiText.Get(UiTextIds.UI_SKILLS_0046),
+            5 => UiText.Get(UiTextIds.UI_SKILLS_0047),
+            6 => UiText.Get(UiTextIds.UI_SKILLS_0048),
+            7 => UiText.Get(UiTextIds.UI_SKILLS_0049),
             _ => null,
         };
         public bool IsPassive => string.Equals(type, "passive", StringComparison.OrdinalIgnoreCase);
         public string IconResource => CharacterPetArt.SkillPath(id) ??
             (string.IsNullOrEmpty(iconResource) ? "UI/Skills/" + id : iconResource);
         public string KindLabel => !string.IsNullOrEmpty(originLabel) ? originLabel :
-            IsPassive ? "被动" : IsObstacle ? "障碍" : IsSupport ? "辅助" : "主动";
-        public bool IsObstacle => category == "障碍" || category == "obstacle" || category == "control" ||
+            IsPassive ? UiText.Get(UiTextIds.UI_ATTRIBUTE_0065) : IsObstacle ? UiText.Get(UiTextIds.UI_BATTLE_0176) : IsSupport ? UiText.Get(UiTextIds.GAME_BATTLE_0167) : UiText.Get(UiTextIds.UI_SKILLS_0050);
+        public bool IsObstacle => category == UiText.Get(UiTextIds.UI_BATTLE_0176) || category == "obstacle" || category == "control" ||
             !IsPassive && (actionTags & 16u) != 0 && (actionTags & 3u) == 0;
-        public bool IsSupport => category == "辅助" || category == "support" || category == "治疗" ||
+        public bool IsSupport => category == UiText.Get(UiTextIds.GAME_BATTLE_0167) || category == "support" || category == UiText.Get(UiTextIds.UI_SKILLS_0051) ||
             !IsPassive && (actionTags & 12u) != 0;
-        public string TargetLabel => IsPassive || targetTeam == "self" ? "自身" :
-            targetTeam == "ally" ? "友方" : targetTeam == "enemy" ? "敌方" : "—";
+        public string TargetLabel => IsPassive || targetTeam == "self" ? UiText.Get(UiTextIds.UI_SKILLS_0052) :
+            targetTeam == "ally" ? UiText.Get(UiTextIds.UI_SKILLS_0053) : targetTeam == "enemy" ? UiText.Get(UiTextIds.UI_SKILLS_0054) : "—";
     }
 }

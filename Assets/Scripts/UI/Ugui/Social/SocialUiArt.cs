@@ -2,6 +2,7 @@ using System;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+using MmorpgClient.Localization;
 
 namespace MmorpgClient.UI.Ugui.Social
 {
@@ -59,7 +60,7 @@ namespace MmorpgClient.UI.Ugui.Social
         {
             var mask=QdaoUguiFactory.CreateImage(name,parent,x,y,size,size,QdaoUguiTheme.RequireSprite(QdaoUguiTheme.StatusDotSpritePath));mask.gameObject.AddComponent<Mask>().showMaskGraphic=false;
             if(!string.IsNullOrEmpty(key))Art(mask.transform,key,-size*.5f,-size*.07f,size*2,size*2,true);
-            else{Solid(mask.transform,"UnknownPortrait",0,0,size,size,QdaoUguiTheme.Html("#E7E7CD"));Text(mask.transform,"道友",0,size*.2f,size,size*.6f,size*.25f,Muted,align:TextAlignmentOptions.Center);}
+            else{Solid(mask.transform,"UnknownPortrait",0,0,size,size,QdaoUguiTheme.Html("#E7E7CD"));Text(mask.transform,UiText.Get(UiTextIds.UI_ATTRIBUTE_0050),0,size*.2f,size,size*.6f,size*.25f,Muted,align:TextAlignmentOptions.Center);}
             Art(parent,"portrait_frame",x,y,size,size,true);
             if(clicked!=null){var b=QdaoUguiFactory.CreateHitButton(name+"Button",parent,x,y,size,size);b.navigation=new Navigation{mode=Navigation.Mode.Automatic};b.onClick.AddListener(()=>clicked());}
         }

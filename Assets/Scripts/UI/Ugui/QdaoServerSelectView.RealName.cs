@@ -2,6 +2,7 @@ using TMPro;
 using MmorpgClient.Game;
 using MmorpgClient.Net;
 using UnityEngine;
+using MmorpgClient.Localization;
 
 namespace MmorpgClient.UI.Ugui
 {
@@ -42,10 +43,10 @@ namespace MmorpgClient.UI.Ugui
             _passwordInput.characterLimit = 18;
             _passwordInput.contentType = TMP_InputField.ContentType.Standard;
             _passwordInput.ForceLabelUpdate();
-            SetPlaceholder(_accountInput, "真实姓名");
-            SetPlaceholder(_passwordInput, "身份证号");
+            SetPlaceholder(_accountInput, UiText.Get(UiTextIds.UI_QDAOSERVERSELECTVIEWREALNAME_0001));
+            SetPlaceholder(_passwordInput, UiText.Get(UiTextIds.UI_QDAOSERVERSELECTVIEWREALNAME_0002));
             ShowCredentialPanel(true, focusAccount: true);
-            SetStatus(GameClient.RealNameRequiredMessage + "（信息仅用于国家网络游戏防沉迷实名认证）");
+            SetStatus(GameClient.RealNameRequiredMessage + UiText.Get(UiTextIds.UI_QDAOSERVERSELECTVIEWREALNAME_0003));
         }
 
         private void EndRealName()
@@ -70,14 +71,14 @@ namespace MmorpgClient.UI.Ugui
         {
             var name = (_accountInput.text ?? string.Empty).Trim();
             var idNumber = (_passwordInput.text ?? string.Empty).Trim();
-            if (name.Length == 0) { SetStatus("请输入真实姓名"); return; }
-            if (idNumber.Length != 18) { SetStatus("请输入18位身份证号"); return; }
+            if (name.Length == 0) { SetStatus(UiText.Get(UiTextIds.UI_QDAOSERVERSELECTVIEWREALNAME_0004)); return; }
+            if (idNumber.Length != 18) { SetStatus(UiText.Get(UiTextIds.UI_QDAOSERVERSELECTVIEWREALNAME_0005)); return; }
             if (_app?.GameClient == null || _realNameZone == null) return;
 
             _busy = true;
             int runId = ++_enterRunId;
             RefreshVisualState();
-            SetStatus("正在实名认证…");
+            SetStatus(UiText.Get(UiTextIds.UI_QDAOSERVERSELECTVIEWREALNAME_0006));
             _passwordInput.text = string.Empty; // 身份证号不留在界面上
             _app.Run(_app.GameClient.SubmitRealName(_realNameZone.zone_id, name, idNumber,
                 r =>
@@ -105,7 +106,7 @@ namespace MmorpgClient.UI.Ugui
                     _busy = false;
                     RefreshVisualState();
                     Debug.LogWarning($"[QdaoUgui] real-name submit: {err}");
-                    SetStatus("实名认证服务繁忙，请稍后重试");
+                    SetStatus(UiText.Get(UiTextIds.GAME_GAMECLIENTANTIADDICTION_0010));
                 }));
         }
 

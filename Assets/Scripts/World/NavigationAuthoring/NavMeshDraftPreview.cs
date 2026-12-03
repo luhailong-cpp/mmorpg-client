@@ -4,6 +4,7 @@ using MmorpgClient.World.Occlusion;
 using UnityEngine;
 using UnityEngine.AI;
 using UVector3 = UnityEngine.Vector3;
+using MmorpgClient.Localization;
 
 namespace MmorpgClient.World.NavigationAuthoring
 {
@@ -30,7 +31,7 @@ namespace MmorpgClient.World.NavigationAuthoring
         private float _cameraHeight;
         private float _speed;
         private float _markerRadius;
-        private string _status = "等待导航草稿";
+        private string _status = UiText.Get(UiTextIds.WORLD_NAVIGATIONAUTHORING_0002);
 
         public bool IsReady { get; private set; }
         public string Status => _status;
@@ -59,12 +60,12 @@ namespace MmorpgClient.World.NavigationAuthoring
                 if (!_ownedData.valid) throw new InvalidOperationException("无法加载草稿的 NavMesh 数据。");
                 Build();
                 IsReady = true;
-                _status = "离线 NavMesh 预览：WASD 移动，左键寻路，方向键平移，滚轮缩放";
+                _status = UiText.Get(UiTextIds.WORLD_NAVIGATIONAUTHORING_0003);
             }
             catch (Exception error)
             {
                 IsReady = false;
-                _status = "无法预览：" + error.Message;
+                _status = UiText.Get(UiTextIds.WORLD_NAVIGATIONAUTHORING_0004) + error.Message;
                 Debug.LogWarning("[NavMeshDraftPreview] " + _status);
                 ReleasePreview();
             }
@@ -267,14 +268,14 @@ namespace MmorpgClient.World.NavigationAuthoring
         public bool TrySetDestination(Vector2 target)
         {
             if (!IsReady || _agent == null || !_agent.isOnNavMesh || !TrySample(target, out UVector3 point))
-            { ClearPath(); _status = "目标不在 NavMesh 上"; return false; }
+            { ClearPath(); _status = UiText.Get(UiTextIds.WORLD_NAVIGATIONAUTHORING_0005); return false; }
             var candidate = new NavMeshPath();
             if (!_agent.CalculatePath(point, candidate) || candidate.status != NavMeshPathStatus.PathComplete ||
                 candidate.corners == null || candidate.corners.Length == 0 || !_agent.SetPath(candidate))
-            { ClearPath(); _status = "目标没有完整可达路径"; return false; }
+            { ClearPath(); _status = UiText.Get(UiTextIds.WORLD_NAVIGATIONAUTHORING_0006); return false; }
             _path.Clear();
             _path.AddRange(candidate.corners);
-            _status = "路径由 Unity NavMesh 计算";
+            _status = UiText.Get(UiTextIds.WORLD_NAVIGATIONAUTHORING_0007);
             RefreshLine();
             return true;
         }
@@ -287,10 +288,10 @@ namespace MmorpgClient.World.NavigationAuthoring
             UVector3 from = _agent.nextPosition;
             Vector2 requested = new Vector2(from.x + delta.x, from.z + delta.y);
             if (!TrySample(requested, out UVector3 target) || NavMesh.Raycast(from, target, out _, _filter))
-            { ClearPath(); _status = "NavMesh 边界或障碍阻挡了移动"; return false; }
+            { ClearPath(); _status = UiText.Get(UiTextIds.WORLD_NAVIGATIONAUTHORING_0008); return false; }
             ClearPath();
             _agent.Move(target - from);
-            _status = "离线 NavMesh 手动移动";
+            _status = UiText.Get(UiTextIds.WORLD_NAVIGATIONAUTHORING_0009);
             return true;
         }
 
@@ -356,12 +357,12 @@ namespace MmorpgClient.World.NavigationAuthoring
 
         private void OnGUI()
         {
-            GUI.Box(new Rect(10, 10, 690, 85), "导航草稿：本地 NavMesh 预览，不影响服务器或正式地图");
+            GUI.Box(new Rect(10, 10, 690, 85), UiText.Get(UiTextIds.WORLD_NAVIGATIONAUTHORING_0010));
             GUI.Label(new Rect(22, 35, 665, 22), _status);
             if (IsReady)
             {
                 Vector2 position = PlayerWorld;
-                GUI.Label(new Rect(22, 58, 665, 22), $"脚点 ({position.x:F2}, {position.y:F2})");
+                GUI.Label(new Rect(22, 58, 665, 22), UiText.Format(UiTextIds.WORLD_NAVIGATIONAUTHORING_0011,position.x,position.y));
             }
         }
 

@@ -6,6 +6,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
+using MmorpgClient.Localization;
 
 namespace MmorpgClient.UI.Ugui
 {
@@ -75,9 +76,9 @@ namespace MmorpgClient.UI.Ugui
             var surface = QdaoUguiFactory.CreateImage("SideHudPaper", Panel, -20, -4, Width + 28, Height + 8, sideSprite, true);
             surface.type = Image.Type.Sliced;
             _surface = surface.gameObject;
-            _quests = Tab("任务", 24, WorldSideHudPage.Quests);
-            _team = Tab("组队", 172, WorldSideHudPage.Team);
-            _collapse = GameplayUiArt.Button(Panel, "收起", 322, 14, 96, 44,
+            _quests = Tab(UiText.Get(UiTextIds.UI_GAMEPLAY_0868), 24, WorldSideHudPage.Quests);
+            _team = Tab(UiText.Get(UiTextIds.UI_WORLDSIDEHUDROOT_0001), 172, WorldSideHudPage.Team);
+            _collapse = GameplayUiArt.Button(Panel, UiText.Get(UiTextIds.UI_BATTLE_0139), 322, 14, 96, 44,
                 () => SetCollapsed(!IsCollapsed), fontSize: 20);
             _collapse.name = "SideHudCollapse";
             var collapseBg = Resources.Load<Sprite>("UI/Ugui/WorldHudV3/side_collapse_btn");
@@ -249,7 +250,7 @@ namespace MmorpgClient.UI.Ugui
             _surface.SetActive(!IsCollapsed);
             _quests.gameObject.SetActive(!IsCollapsed);
             _team.gameObject.SetActive(!IsCollapsed);
-            _collapseText.text = IsCollapsed ? "展开" : "收起";
+            _collapseText.text = IsCollapsed ? UiText.Get(UiTextIds.UI_WORLDSIDEHUDROOT_0002) : UiText.Get(UiTextIds.UI_BATTLE_0139);
             // 收起态紧贴左侧安全边缘停靠，绝不悬空飘在场景中央。
             var collapseRect = (RectTransform)_collapse.transform;
             collapseRect.anchoredPosition = IsCollapsed ? new Vector2(8f, -11f) : new Vector2(322f, -14f);

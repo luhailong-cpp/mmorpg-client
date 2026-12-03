@@ -8,6 +8,7 @@ using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
 using static MmorpgClient.UI.Ugui.Social.SocialUiArt;
+using MmorpgClient.Localization;
 
 namespace MmorpgClient.UI.Ugui.Social
 {
@@ -36,7 +37,7 @@ namespace MmorpgClient.UI.Ugui.Social
             _fidelitySkin.sprite = QdaoUguiTheme.RequireSprite(FidelityResources +
                 (State.Page == SocialPage.Groups ? "groups_skin" : State.Page == SocialPage.Rumor ? "rumor_skin" : "world_skin"));
             // 去底后的三套皮肤已含透明太极标题牌，改用原生中文标题避免旧 exact_title 顶部的蓝天矩形露底。
-            FText(_fidelityContent, "SocialTitle", "仙  友", 816, 34, 290, 50, 38, Cream, align: TextAlignmentOptions.Center);
+            FText(_fidelityContent, "SocialTitle", UiText.Get(UiTextIds.UI_SOCIAL_0152), 816, 34, 290, 50, 38, Cream, align: TextAlignmentOptions.Center);
             float[] tx = { 677, 873, 1074 };
             int n = 0;
             foreach (SocialPage page in Enum.GetValues(typeof(SocialPage)))
@@ -48,7 +49,7 @@ namespace MmorpgClient.UI.Ugui.Social
             FHit(_fidelityContent,"SocialClose","",1753,51,75,73,Hide);
             var friend=FHit(_fidelityContent,"SocialFriendRequests","",1590,94,145,38,
                 () => FriendRequestsRequested?.Invoke(),!State.IsPreview);
-            FText(friend.transform,"Label","申请",56,0,72,38,22,Ink,align:TextAlignmentOptions.Center);
+            FText(friend.transform,"Label",UiText.Get(UiTextIds.UI_GUILD_0281),56,0,72,38,22,Ink,align:TextAlignmentOptions.Center);
             if(State.Page==SocialPage.World)RenderFidelityWorld();
             else if(State.Page==SocialPage.Groups)RenderFidelityGroups();
             else RenderFidelityRumors();
@@ -115,7 +116,7 @@ namespace MmorpgClient.UI.Ugui.Social
                     QdaoUguiTheme.RequireSprite(QdaoUguiTheme.StatusDotSpritePath));
                 image.color=QdaoUguiTheme.Html("#ECE7D6");
                 FImage(parent,"portrait_frame",x,y,size,size);
-                FText(parent,"UnknownPortraitLabel","道友",x,y,size,size,size*.24f,Muted,align:TextAlignmentOptions.Center);
+                FText(parent,"UnknownPortraitLabel",UiText.Get(UiTextIds.UI_ATTRIBUTE_0050),x,y,size,size,size*.24f,Muted,align:TextAlignmentOptions.Center);
             }
             FHit(parent,"SocialPortrait_"+id+"Button","",x,y,size,size,()=>ShowProfile(id));
         }
@@ -132,8 +133,8 @@ namespace MmorpgClient.UI.Ugui.Social
                 string displayText=hasTrialCard
                     ? TrialJournalModels.StripChallengeCardTag(message.Text)
                     : (hasPuzzleCard ? TacticalPuzzleModels.StripPuzzleCardTag(message.Text) : message.Text);
-                if(hasTrialCard&&string.IsNullOrEmpty(displayText))displayText="发出了一封五行试炼约战帖";
-                else if(hasPuzzleCard&&string.IsNullOrEmpty(displayText))displayText="分享了一道万象残局，点击可立即挑战或观摩标准解";
+                if(hasTrialCard&&string.IsNullOrEmpty(displayText))displayText=UiText.Get(UiTextIds.UI_SOCIAL_0048);
+                else if(hasPuzzleCard&&string.IsNullOrEmpty(displayText))displayText=UiText.Get(UiTextIds.UI_SOCIAL_0153);
                 float bubble=Mathf.Min(width-126,Mathf.Max(220,SocialState.TextLength(displayText)*23f+36));
                 if(hasTrialCard||hasPuzzleCard)bubble=Mathf.Max(bubble,430);
                 else if(!string.IsNullOrEmpty(message.Card))bubble=Mathf.Max(bubble,350);
@@ -149,13 +150,13 @@ namespace MmorpgClient.UI.Ugui.Social
                 float nameWidth=Mathf.Min(Mathf.Max(80,SocialState.TextLength(person.Name)*23),bubble-90);
                 FText(row,"Sender",person.Name,bubbleX,0,nameWidth,32,23,Jade);
                 float levelWidth=bubble-85-nameWidth-14;
-                if(person.Level>0&&levelWidth>=65)FText(row,"Level",person.Level+"级"+(levelWidth>=160?" · "+(person.Title??""):""),bubbleX+nameWidth+14,0,levelWidth,32,18,Muted);
+                if(person.Level>0&&levelWidth>=65)FText(row,"Level",person.Level+UiText.Get(UiTextIds.GAME_PLAYERFEATURES_0008)+(levelWidth>=160?" · "+(person.Title??""):""),bubbleX+nameWidth+14,0,levelWidth,32,18,Muted);
                 bool canReport=!self&&!message.Local&&!State.IsPreview&&message.TimeMs>0&&State.Page==SocialPage.World;
                 FText(row,"Time",message.TimeLabel,bubbleX+bubble-(canReport?135:75),0,75,32,17,Muted,align:TextAlignmentOptions.MidlineRight);
                 if(canReport)
                 {
                     var capturedMsg=message;
-                    FHit(row,"SocialReport_"+message.Id,"举报",bubbleX+bubble-54,0,54,32,()=>ShowReportModal(State.Channel,capturedMsg),size:17,color:Muted);
+                    FHit(row,"SocialReport_"+message.Id,UiText.Get(UiTextIds.UI_SOCIAL_0154),bubbleX+bubble-54,0,54,32,()=>ShowReportModal(State.Channel,capturedMsg),size:17,color:Muted);
                 }
                 var bubbleSkin = message.BubbleSkinId != 0u
                     ? MmorpgClient.UI.Ugui.Gameplay.AppearanceUiArt.LoadShowcaseById(message.BubbleSkinId)
@@ -195,14 +196,14 @@ namespace MmorpgClient.UI.Ugui.Social
                     var replaySprite=Resources.Load<Sprite>("UI/Ugui/TrialJournalV3/btn_watch_replay")??Load("button_secondary");
                     var replayBg=QdaoUguiFactory.CreateImage("SocialTrialReplayBg_"+message.Id,row,bubbleX+24,cardY+6,148,44,replaySprite);
                     replayBg.type=replaySprite.border.sqrMagnitude>0?Image.Type.Sliced:Image.Type.Simple;
-                    var replayBtn=FHit(row,"SocialTrialReplay_"+message.Id,"看录像",bubbleX+24,cardY+6,148,44,
+                    var replayBtn=FHit(row,"SocialTrialReplay_"+message.Id,UiText.Get(UiTextIds.UI_SOCIAL_0050),bubbleX+24,cardY+6,148,44,
                         ()=>HandleWatchSharedTrialReplay(capturedCardId),!State.IsPreview,size:20,color:Ink);
                     replayBtn.targetGraphic=replayBg;
 
                     var acceptSprite=Resources.Load<Sprite>("UI/Ugui/TrialJournalV3/btn_accept_challenge")??Load("button_primary");
                     var acceptBg=QdaoUguiFactory.CreateImage("SocialTrialChallengeBg_"+message.Id,row,bubbleX+184,cardY+6,184,44,acceptSprite);
                     acceptBg.type=acceptSprite.border.sqrMagnitude>0?Image.Type.Sliced:Image.Type.Simple;
-                    var acceptBtn=FHit(row,"SocialTrialChallenge_"+message.Id,"同誓约应战",bubbleX+184,cardY+6,184,44,
+                    var acceptBtn=FHit(row,"SocialTrialChallenge_"+message.Id,UiText.Get(UiTextIds.UI_SOCIAL_0051),bubbleX+184,cardY+6,184,44,
                         ()=>HandleAcceptTrialChallengeCard(capturedCardId),!State.IsPreview,size:20,color:Cream);
                     acceptBtn.targetGraphic=acceptBg;
                 }
@@ -229,14 +230,14 @@ namespace MmorpgClient.UI.Ugui.Social
                     var solSprite=Load("button_secondary");
                     var solBg=QdaoUguiFactory.CreateImage("SocialPuzzleSolBg_"+message.Id,row,bubbleX+74,cardY+10,148,44,solSprite);
                     solBg.type=solSprite!=null&&solSprite.border.sqrMagnitude>0?Image.Type.Sliced:Image.Type.Simple;
-                    var solBtn=FHit(row,"SocialPuzzleSol_"+message.Id,"看标准解",bubbleX+74,cardY+10,148,44,
+                    var solBtn=FHit(row,"SocialPuzzleSol_"+message.Id,UiText.Get(UiTextIds.UI_SOCIAL_0155),bubbleX+74,cardY+10,148,44,
                         ()=>HandleWatchTacticalPuzzleSolutionCard(capturedPuzzleId),!State.IsPreview,size:19,color:Ink);
                     solBtn.targetGraphic=solBg;
 
                     var chalSprite=Load("button_primary");
                     var chalBg=QdaoUguiFactory.CreateImage("SocialPuzzleChalBg_"+message.Id,row,bubbleX+232,cardY+10,164,44,chalSprite);
                     chalBg.type=chalSprite!=null&&chalSprite.border.sqrMagnitude>0?Image.Type.Sliced:Image.Type.Simple;
-                    var chalBtn=FHit(row,"SocialPuzzleChal_"+message.Id,"挑战残局",bubbleX+232,cardY+10,164,44,
+                    var chalBtn=FHit(row,"SocialPuzzleChal_"+message.Id,UiText.Get(UiTextIds.UI_SOCIAL_0156),bubbleX+232,cardY+10,164,44,
                         ()=>HandleChallengeTacticalPuzzleCard(capturedPuzzleId),!State.IsPreview,size:19,color:Cream);
                     chalBtn.targetGraphic=chalBg;
                 }
@@ -247,29 +248,29 @@ namespace MmorpgClient.UI.Ugui.Social
                     if(card=="bamboo")
                     {
                         FImage(row,"exact_location_card",bubbleX+16,cardY,296,47);
-                        FText(row,"SocialCardLabel_"+message.Id,"青岚竹海（126，84）",bubbleX+68,cardY+6,214,35,21,Ink);
+                        FText(row,"SocialCardLabel_"+message.Id,UiText.Get(UiTextIds.UI_SOCIAL_0053),bubbleX+68,cardY+6,214,35,21,Ink);
                         FHit(row,"SocialCard_"+message.Id,"",bubbleX+16,cardY,296,47,()=>ShowCard(card));
                     }
                     else
                     {
                         FImage(row,"exact_item_card",bubbleX+16,cardY,251,78);
                         Art(row,card=="talisman"?"icon-talisman":"round_badge_taiji",bubbleX+26,cardY+10,62,59,true);
-                        FText(row,"SocialCardLabel_"+message.Id,card=="talisman"?"太清护身符":"青云试炼",bubbleX+104,cardY+8,132,33,22,Ink);
+                        FText(row,"SocialCardLabel_"+message.Id,card=="talisman"?UiText.Get(UiTextIds.UI_SOCIAL_0101):UiText.Get(UiTextIds.UI_SOCIAL_0102),bubbleX+104,cardY+8,132,33,22,Ink);
                         FHit(row,"SocialCard_"+message.Id,"",bubbleX+16,cardY,251,78,()=>ShowCard(card));
                     }
                 }
                 y+=rowHeight+10;
             }
             if(messages.Count==0)
-                FText(content,"SocialEmptyMessages","静候道友，结伴同行",40,160,width-80,60,28,Muted,align:TextAlignmentOptions.Center);
+                FText(content,"SocialEmptyMessages",UiText.Get(UiTextIds.UI_SOCIAL_0045),40,160,width-80,60,28,Muted,align:TextAlignmentOptions.Center);
             content.sizeDelta=new Vector2(width,Mathf.Max(content.parent is RectTransform rect?rect.rect.height:490,y));
         }
         private void RenderFidelityWorld()
         {
-            FText(_fidelityContent,"ChannelHeading","聊天频道",184,134,251,52,34,Jade,align:TextAlignmentOptions.Center);
-            FText(_fidelityContent,"WorldHeading",SocialState.ChannelName(State.Channel)+"频道",506,143,169,45,30,Jade);
-            FText(_fidelityContent,"WorldDescription","与四海仙友共话仙途",667,149,680,36,22,Jade);
-            FText(_fidelityContent,"CommunityNotice","文明言谈 · 仙友同行",184,703,247,50,22,Ink,align:TextAlignmentOptions.Center);
+            FText(_fidelityContent,"ChannelHeading",UiText.Get(UiTextIds.UI_SOCIAL_0157),184,134,251,52,34,Jade,align:TextAlignmentOptions.Center);
+            FText(_fidelityContent,"WorldHeading",SocialState.ChannelName(State.Channel)+UiText.Get(UiTextIds.UI_SOCIAL_0158),506,143,169,45,30,Jade);
+            FText(_fidelityContent,"WorldDescription",UiText.Get(UiTextIds.UI_SOCIAL_0159),667,149,680,36,22,Jade);
+            FText(_fidelityContent,"CommunityNotice",UiText.Get(UiTextIds.UI_SOCIAL_0160),184,703,247,50,22,Ink,align:TextAlignmentOptions.Center);
             int index=0;
             foreach(var channel in SocialState.ChatChannels)
             {
@@ -281,24 +282,24 @@ namespace MmorpgClient.UI.Ugui.Social
             }
             if(!State.Supports(State.Channel))
             {
-                FText(_fidelityContent,"SocialUnavailable","此频道尚未开放\n道友可前往世界频道传音。",650,360,900,130,30,Muted,true,TextAlignmentOptions.Center);
+                FText(_fidelityContent,"SocialUnavailable",UiText.Get(UiTextIds.UI_SOCIAL_0161),650,360,900,130,30,Muted,true,TextAlignmentOptions.Center);
                 return;
             }
             _chatScroll=Scroll(_fidelityContent,"SocialChatScroll",504,198,1240,492,out var content);
             FMessages(content,State.Messages(State.Channel),1224);
             _chatScroll.onValueChanged.AddListener(_=>UpdateLatest());
-            var latest=FHit(_fidelityContent,"SocialLatest","最新消息",1575,151,123,38,()=>
+            var latest=FHit(_fidelityContent,"SocialLatest",UiText.Get(UiTextIds.UI_SOCIAL_0042),1575,151,123,38,()=>
             { _chatScroll.verticalNormalizedPosition=0;State.MarkRead(State.Channel);UpdateLatest();
                 if(!State.IsPreview&&State.IsReady&&!State.Busy&&!State.RequiresReconnect)RefreshRequested?.Invoke(State.Channel); },size:22);
             _latestLabel=latest.GetComponentInChildren<TMP_Text>();
             FHit(_fidelityContent,"SocialRefresh","",1690,151,56,38,()=>RefreshRequested?.Invoke(State.Channel),
                 !State.IsPreview&&State.IsReady&&!State.Busy&&!State.RequiresReconnect);
-            _composer=FInput(_fidelityContent,"SocialComposer","在"+SocialState.ChannelName(State.Channel)+"频道说点什么…",State.Draft(State.Channel),
+            _composer=FInput(_fidelityContent,"SocialComposer",UiText.Get(UiTextIds.UI_SOCIAL_0162)+SocialState.ChannelName(State.Channel)+UiText.Get(UiTextIds.UI_SOCIAL_0163),State.Draft(State.Channel),
                 680,708,727,50,true);
             _composer.interactable=State.CanSend(State.Channel);
             _counter=FText(_fidelityContent,"SocialCharacterCount","0/120",1415,713,87,43,22,Muted,align:TextAlignmentOptions.MidlineRight);
             var sendArt=FImage(_fidelityContent,"send_button",1535,701,220,68);
-            _send=FHit(_fidelityContent,"SocialSend","发送",1535,701,220,68,()=>SendComposer(false),size:34,color:Cream);
+            _send=FHit(_fidelityContent,"SocialSend",UiText.Get(UiTextIds.UI_BATTLE_0407),1535,701,220,68,()=>SendComposer(false),size:34,color:Cream);
             _send.targetGraphic=sendArt;
             FHit(_fidelityContent,"SocialEmoji","",491,701,72,68,ShowEmoji,State.CanSend(State.Channel));
             FHit(_fidelityContent,"SocialShare","",577,701,72,68,ShowShare,State.IsPreview);

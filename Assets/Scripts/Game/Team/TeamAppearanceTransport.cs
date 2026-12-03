@@ -2,6 +2,7 @@ using System;
 using MmorpgClient.Net;
 using MmorpgClient.World;
 using Teampb;
+using MmorpgClient.Localization;
 
 namespace MmorpgClient.Game.Team
 {
@@ -40,7 +41,7 @@ namespace MmorpgClient.Game.Team
             _game.CoroutineRunner(_game.Call(MessageIds.GetMyTeam,
                 new GetMyTeamRequest { NotifyOnline = notifyOnline }, TeamResponse.Parser,
                 response => Complete(generation, response),
-                _ => { if (IsCurrent) _state.Fail(generation, "队伍信息暂未同步，请重试"); }));
+                _ => { if (IsCurrent) _state.Fail(generation, UiText.Get(UiTextIds.GAME_TEAM_0001)); }));
         }
 
         public void Decide(int generation, ulong playerId, bool approve)
@@ -53,14 +54,14 @@ namespace MmorpgClient.Game.Team
                     Approve = approve,
                     ExpectedTeamId = _state.Snapshot.TeamId,
                 }, TeamResponse.Parser, response => Complete(generation, response),
-                _ => { if (IsCurrent) _state.Fail(generation, "处理申请失败，请刷新后重试"); }));
+                _ => { if (IsCurrent) _state.Fail(generation, UiText.Get(UiTextIds.GAME_TEAM_0002)); }));
         }
 
         private void Complete(int generation, TeamResponse response)
         {
             if (!IsCurrent) return;
-            string status = response.ErrorMessage?.Id > 0 ? "队伍状态已变化，请确认后重试" : string.Empty;
-            if (response.Team == null) { _state.Fail(generation, "队伍信息暂未同步，请重试"); return; }
+            string status = response.ErrorMessage?.Id > 0 ? UiText.Get(UiTextIds.GAME_TEAM_0003) : string.Empty;
+            if (response.Team == null) { _state.Fail(generation, UiText.Get(UiTextIds.GAME_TEAM_0001)); return; }
             // A push may have already invalidated this request's generation. Newer authoritative
             // views still apply; stale replies cannot replace a later membership/version.
             if (Accept(response.Team))

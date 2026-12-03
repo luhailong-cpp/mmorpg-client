@@ -7,6 +7,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
+using MmorpgClient.Localization;
 #if ENABLE_INPUT_SYSTEM
 using UnityEngine.InputSystem;
 #endif
@@ -58,7 +59,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             var design = QdaoUguiFactory.CreateCenteredRect("DesignRoot", canvasObject.transform, 2560, 1080);
             _hud = QdaoUguiFactory.CreateStretch("HudRoot", design, Vector4.zero);
             QdaoUguiFactory.ConfigureHudCanvas(_hud);
-            string[] names = { "背包", "任务", "活动" };
+            string[] names = { UiText.Get(UiTextIds.GAME_TRIALJOURNAL_0088), UiText.Get(UiTextIds.UI_GAMEPLAY_0868), UiText.Get(UiTextIds.UI_GAMEPLAY_0869) };
             string[] icons = { "icon_bag", "icon_scroll", "icon_lantern" };
             for (int i = 0; i < 3; ++i)
             {
@@ -90,7 +91,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                 if (!(Social.SocialUiRoot.Instance?.TryComposeEquipment(item) ?? false))
                 {
                     _forgeNoticeShown = false; // 状态行换成了分享的提示,不再是强化结果
-                    _window.SetEquipmentNotice(Social.SocialUiRoot.Instance?.State?.Status ?? "仙友会尚未就绪，请稍后重试。");
+                    _window.SetEquipmentNotice(Social.SocialUiRoot.Instance?.State?.Status ?? UiText.Get(UiTextIds.UI_GAMEPLAY_0870));
                 }
             };
             _window.MissionsRequested += () => _client?.RequestMissions();

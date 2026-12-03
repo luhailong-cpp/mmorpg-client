@@ -3,6 +3,7 @@ using MmorpgClient.Game.Guild;
 using MmorpgClient.World;
 using TMPro;
 using UnityEngine;
+using MmorpgClient.Localization;
 
 namespace MmorpgClient.UI.Ugui.Guild
 {
@@ -199,13 +200,13 @@ namespace MmorpgClient.UI.Ugui.Guild
                 ? leyline.Name
                 : GuildWarText.LeylineName(leylineId);
             if (leyline == null)
-                return title + (isGold ? " · 1.5x旺脉" : " · 点击旗台开战");
+                return title + (isGold ? UiText.Get(UiTextIds.UI_GUILD_0029) : UiText.Get(UiTextIds.UI_GUILD_0036));
 
-            string owner = leyline.IsUnclaimed ? "无主灵脉" : "[" + leyline.OwnerGuildName + "]";
+            string owner = leyline.IsUnclaimed ? UiText.Get(UiTextIds.UI_GUILD_0037) : "[" + leyline.OwnerGuildName + "]";
             string hp = leyline.ShieldUntilMs > serverNowMs
-                ? "护盾 " + GuildWarText.FormatCountdown(leyline.ShieldUntilMs, serverNowMs)
-                : $"旗势 {leyline.BannerHp}/{leyline.BannerMaxHp}";
-            string tag = isGold ? " · 1.5x旺脉" : leyline.UnderSiege ? " · 正被踢馆!" : string.Empty;
+                ? UiText.Get(UiTextIds.UI_GUILD_0038) + GuildWarText.FormatCountdown(leyline.ShieldUntilMs, serverNowMs)
+                : UiText.Format(UiTextIds.UI_GUILD_0039,leyline.BannerHp,leyline.BannerMaxHp);
+            string tag = isGold ? UiText.Get(UiTextIds.UI_GUILD_0029) : leyline.UnderSiege ? UiText.Get(UiTextIds.UI_GUILD_0040) : string.Empty;
             return $"{title} · {owner} · {hp}{tag}";
         }
 

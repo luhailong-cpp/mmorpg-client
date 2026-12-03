@@ -1,6 +1,7 @@
 using System;
 using MmorpgClient.Game.Battle;
 using MmorpgClient.Net;
+using MmorpgClient.Localization;
 
 namespace MmorpgClient.Game.AfkPass
 {
@@ -36,12 +37,11 @@ namespace MmorpgClient.Game.AfkPass
     /// <summary>挂机月卡的展示规则。纯函数,不碰网络与 Unity,EditMode 测试直接调。</summary>
     public static class AfkPassModels
     {
-        public const string NotOpenedText = "未开通";
-        public const string ExpiredText = "已到期";
-        public const string NotForSaleText = "挂机月卡暂不出售。";
-        public const string ExpiredReminderText = "挂机月卡已到期，断线后角色不再离线托管。";
-        public const string HostingDescription =
-            "开通后，断线时角色不会在 25 秒后下线：留在原地离线托管，组队时照常跟着队长走，直到重新登录或月卡到期。";
+        public static string NotOpenedText => UiText.Get(UiTextIds.GAME_AFKPASS_0001);
+        public static string ExpiredText => UiText.Get(UiTextIds.GAME_AFKPASS_0002);
+        public static string NotForSaleText => UiText.Get(UiTextIds.GAME_AFKPASS_0003);
+        public static string ExpiredReminderText => UiText.Get(UiTextIds.GAME_AFKPASS_0004);
+        public static string HostingDescription => UiText.Get(UiTextIds.GAME_AFKPASS_0005);
 
         /// <summary>仙途轻享卡零战力便利权益汇总（复用单真相 afk_pass_expires_at；零每日打卡、零战力突破）。</summary>
         public static string LightCardBenefitsSummary(global::AfkPassInfo info)
@@ -54,8 +54,8 @@ namespace MmorpgClient.Game.AfkPass
             uint trialUsed = info != null ? info.WeeklyFreeTrialUsed : 0u;
             uint trialLeft = trialQuota > trialUsed ? trialQuota - trialUsed : 0u;
             return stage2Tradable
-                ? $"轻享卡生效：离线托管 · 共享流派席位 {slots}/7 · 集市挂单 {marketSlots} 位 · 离线摆摊 {stallHours}h · 本周衣柜随心试穿余 {trialLeft}/{trialQuota} 次 · 阶段二胜局可交易已激活（零战力）"
-                : $"开通「仙途轻享卡」解锁：离线托管 · 共享流派席位 +2 · 集市挂单 10→20 位 · 摆摊 48h→96h · 每周 3 次衣柜随心试穿 · 阶段二胜局可交易（零每日打卡、零战力）";
+                ? UiText.Format(UiTextIds.GAME_AFKPASS_0006,slots,marketSlots,stallHours,trialLeft,trialQuota)
+                : UiText.Get(UiTextIds.GAME_AFKPASS_0007);
         }
 
         public static global::AfkPassPlanView FindPlan(global::AfkPassInfo info, uint planId)
@@ -73,14 +73,14 @@ namespace MmorpgClient.Game.AfkPass
         {
             if (plan == null) return "";
             string itemPart = plan.BonusItemId != 0 && plan.BonusItemCount > 0
-                ? $"{(string.IsNullOrWhiteSpace(plan.BonusItemName) ? MmorpgClient.Game.SpiritShop.SpiritShopModels.ResolveItemName(plan.BonusItemId) : plan.BonusItemName)}×{plan.BonusItemCount}(绑定)"
+                ? UiText.Format(UiTextIds.GAME_AFKPASS_0008,(string.IsNullOrWhiteSpace(plan.BonusItemName) ? MmorpgClient.Game.SpiritShop.SpiritShopModels.ResolveItemName(plan.BonusItemId) : plan.BonusItemName),plan.BonusItemCount)
                 : "";
             string framePart = !string.IsNullOrWhiteSpace(plan.BonusFrameKey)
-                ? (plan.BonusFrameKey == "frame_lightcard_season_s1" ? "季享流光头像框" : "轻享流光头像框")
+                ? (plan.BonusFrameKey == "frame_lightcard_season_s1" ? UiText.Get(UiTextIds.GAME_AFKPASS_0009) : UiText.Get(UiTextIds.GAME_AFKPASS_0010))
                 : "";
-            if (itemPart.Length > 0 && framePart.Length > 0) return $"开卡一次性直赠：{itemPart} + {framePart}";
-            if (itemPart.Length > 0) return $"开卡一次性直赠：{itemPart}";
-            if (framePart.Length > 0) return $"开卡一次性直赠：{framePart}";
+            if (itemPart.Length > 0 && framePart.Length > 0) return UiText.Format(UiTextIds.GAME_AFKPASS_0011,itemPart,framePart);
+            if (itemPart.Length > 0) return UiText.Format(UiTextIds.GAME_AFKPASS_0012,itemPart);
+            if (framePart.Length > 0) return UiText.Format(UiTextIds.GAME_AFKPASS_0012,framePart);
             return "";
         }
 
@@ -97,7 +97,7 @@ namespace MmorpgClient.Game.AfkPass
 
         // 不到 1 分钟以汉字开头，不插空格；其余以数字开头，插一个空格。
         private static string FormatRemainingPhrase(ulong remainingSeconds) =>
-            (remainingSeconds < 60 ? "剩余" : "剩余 ") + FormatDuration(remainingSeconds);
+            (remainingSeconds < 60 ? UiText.Get(UiTextIds.GAME_AFKPASS_0013) : UiText.Get(UiTextIds.GAME_AFKPASS_0014)) + FormatDuration(remainingSeconds);
 
         /// <summary>X 天 Y 小时 / X 小时 Y 分 / X 分钟 / 不到 1 分钟。只取整、不进位:显示的永远不比实际多。</summary>
         public static string FormatDuration(ulong seconds)
@@ -105,9 +105,9 @@ namespace MmorpgClient.Game.AfkPass
             ulong days = seconds / 86400;
             ulong hours = seconds % 86400 / 3600;
             ulong minutes = seconds % 3600 / 60;
-            if (days > 0) return $"{days} 天 {hours} 小时";
-            if (hours > 0) return $"{hours} 小时 {minutes} 分";
-            return minutes > 0 ? $"{minutes} 分钟" : "不到 1 分钟";
+            if (days > 0) return UiText.Format(UiTextIds.GAME_AFKPASS_0015,days,hours);
+            if (hours > 0) return UiText.Format(UiTextIds.GAME_AFKPASS_0016,hours,minutes);
+            return minutes > 0 ? UiText.Format(UiTextIds.GAME_AFKPASS_0017,minutes) : UiText.Get(UiTextIds.GAME_AFKPASS_0018);
         }
 
         /// <summary>还有效,而且剩余不超过 <paramref name="remindBeforeHours"/> 小时(0 = 不提醒)。</summary>
@@ -115,7 +115,7 @@ namespace MmorpgClient.Game.AfkPass
             remainingSeconds > 0 && remindBeforeHours > 0 && remainingSeconds <= (ulong)remindBeforeHours * 3600;
 
         public static string ReminderText(ulong remainingSeconds) =>
-            $"挂机月卡{FormatRemainingPhrase(remainingSeconds)}，到期后断线将不再离线托管。";
+            UiText.Format(UiTextIds.GAME_AFKPASS_0019,FormatRemainingPhrase(remainingSeconds));
 
         /// <summary>开通被拒的原因。服务端 tip 码在 data/tip/Tip.xlsx 的 //afk_pass_error 段。</summary>
         public static string DescribeTip(uint tipId) => DescribeTip(tipId, 1);
@@ -123,18 +123,18 @@ namespace MmorpgClient.Game.AfkPass
         /// <summary>按实际售价币种描述开通被拒原因:灵石保留充值引导,其它币种不误报「灵石不足」。</summary>
         public static string DescribeTip(uint tipId, uint currencyType) => tipId switch
         {
-            (uint)afk_pass_error.KAfkPassPriceChanged => "挂机月卡价格已变化，请刷新后再试。",
+            (uint)afk_pass_error.KAfkPassPriceChanged => UiText.Get(UiTextIds.GAME_AFKPASS_0020),
             (uint)afk_pass_error.KAfkPassCurrencyNotEnough => currencyType == 1
-                ? "灵石不足，无法开通挂机月卡。可在万象阁充值灵石。"
-                : $"{CurrencyName(currencyType)}不足，无法开通挂机月卡。",
-            (uint)afk_pass_error.KAfkPassStackLimit => "挂机月卡剩余时长已达上限，暂不能续费。",
-            (uint)afk_pass_error.KAfkPassFrozen => "角色当前状态不能开通挂机月卡，请稍后再试。",
-            (uint)afk_pass_error.KAfkPassUnavailable => "挂机月卡暂时无法开通。",
-            (uint)afk_pass_error.KAfkPassBagFull => "背包空间不足，请至少留出空位后再开通仙途轻享卡。",
-            (uint)afk_pass_error.KAfkPassPlanInvalid => "所选轻享卡套餐已更新，请刷新后再试。",
-            (uint)common_error.KRateLimitExceeded => "操作太快了，请稍候再试。",
-            (uint)common_error.KServiceUnavailable => "服务暂时不可用，请稍后再试。",
-            _ => $"开通失败（{tipId}）。",
+                ? UiText.Get(UiTextIds.GAME_AFKPASS_0021)
+                : UiText.Format(UiTextIds.GAME_AFKPASS_0022,CurrencyName(currencyType)),
+            (uint)afk_pass_error.KAfkPassStackLimit => UiText.Get(UiTextIds.GAME_AFKPASS_0023),
+            (uint)afk_pass_error.KAfkPassFrozen => UiText.Get(UiTextIds.GAME_AFKPASS_0024),
+            (uint)afk_pass_error.KAfkPassUnavailable => UiText.Get(UiTextIds.GAME_AFKPASS_0025),
+            (uint)afk_pass_error.KAfkPassBagFull => UiText.Get(UiTextIds.GAME_AFKPASS_0026),
+            (uint)afk_pass_error.KAfkPassPlanInvalid => UiText.Get(UiTextIds.GAME_AFKPASS_0027),
+            (uint)common_error.KRateLimitExceeded => UiText.Get(UiTextIds.GAME_AFKPASS_0028),
+            (uint)common_error.KServiceUnavailable => UiText.Get(UiTextIds.GAME_AFKPASS_0029),
+            _ => UiText.Format(UiTextIds.GAME_AFKPASS_0030,tipId),
         };
 
         /// <summary>这个拒绝说明手里的报价已经过时:要重新查一次。</summary>
@@ -177,13 +177,13 @@ namespace MmorpgClient.Game.AfkPass
         /// <summary>两次开通之间的最小间隔(连点保护)。</summary>
         public const float MinBuyIntervalSeconds = 1f;
 
-        public const string UnsupportedMessage = "当前服务器未开放挂机月卡。";
-        public const string NotConnectedMessage = "尚未连接到游戏。";
-        public const string InfoUnavailableMessage = "挂机月卡状态暂时查不到。";
-        public const string BuyPendingMessage = "正在开通…";
-        public const string BoughtMessage = "挂机月卡已开通。";
+        public static string UnsupportedMessage => UiText.Get(UiTextIds.GAME_AFKPASS_0031);
+        public static string NotConnectedMessage => UiText.Get(UiTextIds.GAME_AFKPASS_0032);
+        public static string InfoUnavailableMessage => UiText.Get(UiTextIds.GAME_AFKPASS_0033);
+        public static string BuyPendingMessage => UiText.Get(UiTextIds.GAME_AFKPASS_0034);
+        public static string BoughtMessage => UiText.Get(UiTextIds.GAME_AFKPASS_0035);
         public const string TooFastMessage = "操作太快了，请稍候再试。";
-        public const string RecoveryMessage = "网络异常，开通结果未知。请重新登录后查看。";
+        public static string RecoveryMessage => UiText.Get(UiTextIds.GAME_AFKPASS_0036);
 
         private readonly IBattleTransport _net;
         private readonly AfkPassMessageIds _messageIds;
@@ -447,7 +447,7 @@ namespace MmorpgClient.Game.AfkPass
             if (SettingsPending) return false;
             SettingsPending = true;
             int generation = _generation;
-            SetStatus("正在保存托管设置…", false);
+            SetStatus(UiText.Get(UiTextIds.GAME_AFKPASS_0037), false);
             Changed?.Invoke();
             _net.Call(_messageIds.SetSettings,
                 new global::SetAfkPassSettingsRequest { AutoReturnCityOnTeamEnd = enabled },
@@ -464,14 +464,14 @@ namespace MmorpgClient.Game.AfkPass
                         return;
                     }
                     if (response.Info != null) ApplyInfo(response.Info);
-                    SetStatus(enabled ? "已开启：托管离队后自动回主城安全区。" : "已关闭：托管离队后留在原地。", false);
+                    SetStatus(enabled ? UiText.Get(UiTextIds.GAME_AFKPASS_0038) : UiText.Get(UiTextIds.GAME_AFKPASS_0039), false);
                     Changed?.Invoke();
                 },
                 error =>
                 {
                     if (!IsCurrent(generation)) return;
                     SettingsPending = false;
-                    SetStatus("托管设置保存失败，请稍后重试。", true);
+                    SetStatus(UiText.Get(UiTextIds.GAME_AFKPASS_0040), true);
                     Changed?.Invoke();
                 });
             return true;

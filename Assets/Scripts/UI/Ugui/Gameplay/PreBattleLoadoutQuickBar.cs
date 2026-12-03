@@ -5,6 +5,7 @@ using MmorpgClient.Game.PlayerFeatures;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+using MmorpgClient.Localization;
 
 namespace MmorpgClient.UI.Ugui.Gameplay
 {
@@ -141,7 +142,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                 head.fontSizeMin = 9.5f;
 
                 var hint = CreateSafeLabel(root, "CompactHint", padX + headW + 4f, 1f, Mathf.Max(40f, innerW - headW - 4f), topH,
-                    "点选切换整套流派", 11.5f, subColor, TextAlignmentOptions.MidlineRight, bold: false);
+                    UiText.Get(UiTextIds.UI_GAMEPLAY_1054), 11.5f, subColor, TextAlignmentOptions.MidlineRight, bold: false);
                 hint.fontSizeMin = 9.5f;
             }
 
@@ -233,19 +234,19 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             if (width >= 1100f)
             {
                 var title = CreateSafeLabel(root, "Title", padX, contentY, labelW, contentH * 0.56f,
-                    "战前流派", 20f, headColor, TextAlignmentOptions.MidlineLeft, bold: true);
+                    UiText.Get(UiTextIds.UI_GAMEPLAY_1055), 20f, headColor, TextAlignmentOptions.MidlineLeft, bold: true);
                 title.fontSizeMin = 14f;
 
                 string sub = state.StatusIsError || state.BlockedByBattleState || state.Switching || !state.Synced
                     ? state.StatusText
-                    : "同步战法/加点";
+                    : UiText.Get(UiTextIds.UI_GAMEPLAY_1056);
                 var subLbl = CreateSafeLabel(root, "Sub", padX, contentY + contentH * 0.54f, labelW, contentH * 0.44f,
                     sub, 14f, alertColor, TextAlignmentOptions.MidlineLeft, bold: state.StatusIsError);
                 subLbl.fontSizeMin = 11f;
             }
             else
             {
-                string shortTitle = width >= 760f ? "换流派" : "流派";
+                string shortTitle = width >= 760f ? UiText.Get(UiTextIds.UI_GAMEPLAY_1057) : UiText.Get(UiTextIds.UI_GAMEPLAY_1058);
                 var title = CreateSafeLabel(root, "Title", padX, contentY, labelW, contentH,
                     shortTitle, width >= 760f ? 18f : 15f, headColor, TextAlignmentOptions.MidlineLeft, bold: true);
                 title.fontSizeMin = 12f;
@@ -287,7 +288,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                     ApplyTabVisual(img, sprite, UnlockedFillFallback, enabled: true);
                     btn.onClick.AddListener(() => onRefreshClicked?.Invoke());
                     var lbl = CreateSafeLabel(btn.transform, "Lbl", 8f, 0f, refreshBtnW - 16f, height,
-                        "刷新流派", width >= 760f ? 18f : 14f, Ink, TextAlignmentOptions.Center, bold: true);
+                        UiText.Get(UiTextIds.UI_GAMEPLAY_1059), width >= 760f ? 18f : 14f, Ink, TextAlignmentOptions.Center, bold: true);
                     lbl.fontSizeMin = 12f;
                 }
                 return;

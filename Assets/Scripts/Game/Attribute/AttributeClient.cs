@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using MmorpgClient.Game.Battle;
 using MmorpgClient.Game.Guild;
 using MmorpgClient.Net;
+using MmorpgClient.Localization;
 
 namespace MmorpgClient.Game.Attribute
 {
@@ -104,15 +105,15 @@ namespace MmorpgClient.Game.Attribute
         /// </summary>
         internal static string DescribeAssetTip(uint tipId) => tipId switch
         {
-            GuildAssetReasons.CurrencyInsufficient => "货币不足",
-            GuildAssetReasons.BagFull => "背包已满,请腾出空间,之后会重试发放;超过时限可能取消",
-            GuildAssetReasons.InBattle => "战斗中暂不结算,稍后自动重试;超过时限可能取消",
-            GuildAssetReasons.Frozen => "角色迁移中,稍后自动重试;超过时限可能取消",
-            GuildAssetReasons.InvalidBundle => "资产指令无效",
-            GuildAssetReasons.Blocked => "该资产当前被禁止获取",
-            GuildAssetReasons.PlayerNotHere => "角色不在线,上线后重试;超过时限可能取消",
-            GuildAssetReasons.PartialApplied => "资产只发放了一部分,已记录,将由客服补偿",
-            GuildAssetReasons.AuthFailed => "资产指令校验失败",
+            GuildAssetReasons.CurrencyInsufficient => UiText.Get(UiTextIds.GAME_ATTRIBUTE_0001),
+            GuildAssetReasons.BagFull => UiText.Get(UiTextIds.GAME_ATTRIBUTE_0002),
+            GuildAssetReasons.InBattle => UiText.Get(UiTextIds.GAME_ATTRIBUTE_0003),
+            GuildAssetReasons.Frozen => UiText.Get(UiTextIds.GAME_ATTRIBUTE_0004),
+            GuildAssetReasons.InvalidBundle => UiText.Get(UiTextIds.GAME_ATTRIBUTE_0005),
+            GuildAssetReasons.Blocked => UiText.Get(UiTextIds.GAME_ATTRIBUTE_0006),
+            GuildAssetReasons.PlayerNotHere => UiText.Get(UiTextIds.GAME_ATTRIBUTE_0007),
+            GuildAssetReasons.PartialApplied => UiText.Get(UiTextIds.GAME_ATTRIBUTE_0008),
+            GuildAssetReasons.AuthFailed => UiText.Get(UiTextIds.GAME_ATTRIBUTE_0009),
             _ => null,
         };
 
@@ -127,23 +128,23 @@ namespace MmorpgClient.Game.Attribute
             if (!HasTip(tip)) return what;
             string text = tip.Id switch
             {
-                25000 => "属性池不存在",
-                25001 => "该属性池尚未解锁",
-                25002 => "属性维度不存在",
-                25003 => "剩余点数不足",
-                25004 => "已分配的点数不能减少,请使用重置",
-                25005 => "超过单项可分配上限",
-                25006 => "加点方案不存在",
-                25007 => "加点方案数量已达上限",
-                25008 => "方案切换冷却中",
-                25009 => "方案名称不合法",
-                25010 => "已经是当前方案",
-                25011 => "战斗中不能修改属性",
+                25000 => UiText.Get(UiTextIds.GAME_ATTRIBUTE_0010),
+                25001 => UiText.Get(UiTextIds.GAME_ATTRIBUTE_0011),
+                25002 => UiText.Get(UiTextIds.GAME_ATTRIBUTE_0012),
+                25003 => UiText.Get(UiTextIds.GAME_ATTRIBUTE_0013),
+                25004 => UiText.Get(UiTextIds.GAME_ATTRIBUTE_0014),
+                25005 => UiText.Get(UiTextIds.GAME_ATTRIBUTE_0015),
+                25006 => UiText.Get(UiTextIds.GAME_ATTRIBUTE_0016),
+                25007 => UiText.Get(UiTextIds.GAME_ATTRIBUTE_0017),
+                25008 => UiText.Get(UiTextIds.GAME_ATTRIBUTE_0018),
+                25009 => UiText.Get(UiTextIds.GAME_ATTRIBUTE_0019),
+                25010 => UiText.Get(UiTextIds.GAME_ATTRIBUTE_0020),
+                25011 => UiText.Get(UiTextIds.GAME_ATTRIBUTE_0021),
                 // 契约 §0-1 把 kCurrencyGold 叫"银两"。Tip.xlsx 这一行仍写"金币不足",客户端先改叫法,
                 // 表的文案随下一个改 Tip.xlsx 的批次同步(服务端 docs/design/guild-phase2/92-handoff.md §13)。
-                25012 => "银两不足",
-                25013 => "没有可用的自动加点方案",
-                25014 => "属性没有变化",
+                25012 => UiText.Get(UiTextIds.GAME_ATTRIBUTE_0022),
+                25013 => UiText.Get(UiTextIds.GAME_ATTRIBUTE_0023),
+                25014 => UiText.Get(UiTextIds.GAME_ATTRIBUTE_0024),
                 _ => DescribeAssetTip(tip.Id) ?? $"tip={tip.Id}",
             };
             return $"{what}:{text}";
@@ -154,7 +155,7 @@ namespace MmorpgClient.Game.Attribute
         /// <summary>拉取面板(打开界面/重连后调用)。</summary>
         public void RequestPanel()
         {
-            if (!Ready("尚未进入游戏,无法查看属性")) return;
+            if (!Ready(UiText.Get(UiTextIds.GAME_ATTRIBUTE_0025))) return;
             // 写入期间的读取合并到写回包之后，避免读到修改前的面板。
             if (Busy) { _refreshAfterWrite = true; return; }
             var stamp = Capture();
@@ -165,7 +166,7 @@ namespace MmorpgClient.Game.Attribute
                 {
                     if (!CurrentRead(stamp)) return;
                     _latestRead = 0;
-                    if (HasTip(resp.ErrorMessage)) { OnError?.Invoke(DescribeTip("拉取属性面板失败", resp.ErrorMessage)); return; }
+                    if (HasTip(resp.ErrorMessage)) { OnError?.Invoke(DescribeTip(UiText.Get(UiTextIds.GAME_ATTRIBUTE_0026), resp.ErrorMessage)); return; }
                     ApplyPanel(resp.Panel);
                 },
                 err => { if (CurrentRead(stamp)) { _latestRead = 0; OnError?.Invoke(err); } });
@@ -179,7 +180,7 @@ namespace MmorpgClient.Game.Attribute
         /// </summary>
         public void Allocate(uint poolId, IReadOnlyDictionary<uint, uint> target)
         {
-            if (!BeginWrite(target != null && target.Count > 0 ? null : "没有需要提交的加点", out var stamp))
+            if (!BeginWrite(target != null && target.Count > 0 ? null : UiText.Get(UiTextIds.GAME_ATTRIBUTE_0027), out var stamp))
             {
                 return;
             }
@@ -189,7 +190,7 @@ namespace MmorpgClient.Game.Attribute
                 req.Allocated[kv.Key] = kv.Value;
             }
             _net.Call(MessageIds.AllocateAttributePoints, req, AllocateAttributePointsResponse.Parser,
-                resp => CompleteWrite(stamp, "加点失败", resp.ErrorMessage, resp.Panel),
+                resp => CompleteWrite(stamp, UiText.Get(UiTextIds.GAME_ATTRIBUTE_0028), resp.ErrorMessage, resp.Panel),
                 err => FailWrite(stamp, err));
         }
 
@@ -202,7 +203,7 @@ namespace MmorpgClient.Game.Attribute
             }
             _net.Call(MessageIds.ResetAttributePoints, new ResetAttributePointsRequest { PoolId = poolId },
                 ResetAttributePointsResponse.Parser,
-                resp => CompleteWrite(stamp, "重置失败", resp.ErrorMessage, resp.Panel),
+                resp => CompleteWrite(stamp, UiText.Get(UiTextIds.GAME_ATTRIBUTE_0029), resp.ErrorMessage, resp.Panel),
                 err => FailWrite(stamp, err));
         }
 
@@ -213,9 +214,9 @@ namespace MmorpgClient.Game.Attribute
         /// </summary>
         public void AutoAllocate(uint poolId)
         {
-            if (!Ready("尚未进入游戏,无法自动加点")) return;
+            if (!Ready(UiText.Get(UiTextIds.GAME_ATTRIBUTE_0030))) return;
             if (RejectBlockedWrite()) return;
-            if (Busy) { OnError?.Invoke("上一次操作还在处理中,请稍候"); return; }
+            if (Busy) { OnError?.Invoke(UiText.Get(UiTextIds.GAME_ATTRIBUTE_0031)); return; }
             var stamp = Capture();
             _latestAuto = stamp.Id;
             _net.Call(MessageIds.AutoAllocateAttributePoints,
@@ -227,7 +228,7 @@ namespace MmorpgClient.Game.Attribute
                     _latestAuto = 0;
                     if (HasTip(resp.ErrorMessage))
                     {
-                        OnError?.Invoke(DescribeTip("自动加点失败", resp.ErrorMessage));
+                        OnError?.Invoke(DescribeTip(UiText.Get(UiTextIds.GAME_ATTRIBUTE_0032), resp.ErrorMessage));
                         return;
                     }
                     var suggestion = new Dictionary<uint, uint>();
@@ -272,7 +273,7 @@ namespace MmorpgClient.Game.Attribute
                         if (mine != attempt) return;
                         if (resp.ErrorMessage?.Id == (uint)common_error.KInvalidParameter && CurrentWrite(stamp))
                             ClientRequestKeys.ReportKeyReused("CreateAttributeScheme");
-                        CompleteWrite(stamp, "开启新方案失败", resp.ErrorMessage, resp.Panel);
+                        CompleteWrite(stamp, UiText.Get(UiTextIds.GAME_ATTRIBUTE_0033), resp.ErrorMessage, resp.Panel);
                     },
                     err =>
                     {
@@ -302,20 +303,20 @@ namespace MmorpgClient.Game.Attribute
             }
             _net.Call(MessageIds.SwitchAttributeScheme, new SwitchAttributeSchemeRequest { SchemeId = schemeId },
                 SwitchAttributeSchemeResponse.Parser,
-                resp => CompleteWrite(stamp, "切换方案失败", resp.ErrorMessage, resp.Panel),
+                resp => CompleteWrite(stamp, UiText.Get(UiTextIds.GAME_ATTRIBUTE_0034), resp.ErrorMessage, resp.Panel),
                 err => FailWrite(stamp, err));
         }
 
         public void RenameScheme(uint schemeId, string name)
         {
-            if (!BeginWrite(string.IsNullOrWhiteSpace(name) ? "方案名不能为空" : null, out var stamp))
+            if (!BeginWrite(string.IsNullOrWhiteSpace(name) ? UiText.Get(UiTextIds.GAME_ATTRIBUTE_0035) : null, out var stamp))
             {
                 return;
             }
             _net.Call(MessageIds.RenameAttributeScheme,
                 new RenameAttributeSchemeRequest { SchemeId = schemeId, Name = name },
                 RenameAttributeSchemeResponse.Parser,
-                resp => CompleteWrite(stamp, "方案改名失败", resp.ErrorMessage, resp.Panel),
+                resp => CompleteWrite(stamp, UiText.Get(UiTextIds.GAME_ATTRIBUTE_0036), resp.ErrorMessage, resp.Panel),
                 err => FailWrite(stamp, err));
         }
 
@@ -328,7 +329,7 @@ namespace MmorpgClient.Game.Attribute
             }
             _net.Call(MessageIds.GmSetPlayerLevel, new GmSetPlayerLevelRequest { Level = level },
                 GmSetPlayerLevelResponse.Parser,
-                resp => CompleteWrite(stamp, "GM 设等级失败", resp.ErrorMessage, resp.Panel),
+                resp => CompleteWrite(stamp, UiText.Get(UiTextIds.GAME_ATTRIBUTE_0037), resp.ErrorMessage, resp.Panel),
                 err => FailWrite(stamp, err));
         }
 
@@ -337,7 +338,7 @@ namespace MmorpgClient.Game.Attribute
         private bool BeginWrite(string rejectReason, out RequestStamp stamp)
         {
             stamp = default;
-            if (!Ready("尚未进入游戏")) return false;
+            if (!Ready(UiText.Get(UiTextIds.GAME_ATTRIBUTE_0038))) return false;
             if (RejectBlockedWrite()) return false;
             if (rejectReason != null)
             {
@@ -346,7 +347,7 @@ namespace MmorpgClient.Game.Attribute
             }
             if (Busy)
             {
-                OnError?.Invoke("上一次操作还在处理中,请稍候");
+                OnError?.Invoke(UiText.Get(UiTextIds.GAME_ATTRIBUTE_0031));
                 return false;
             }
             _latestRead = _latestAuto = 0;
@@ -359,7 +360,7 @@ namespace MmorpgClient.Game.Attribute
         private bool RejectBlockedWrite()
         {
             if (_writesBlocked?.Invoke() != true) return false;
-            OnError?.Invoke("战斗中仅可查看，不能修改人物属性");
+            OnError?.Invoke(UiText.Get(UiTextIds.GAME_ATTRIBUTE_0039));
             return true;
         }
 
@@ -457,7 +458,7 @@ namespace MmorpgClient.Game.Attribute
             {
                 // 服务器只在成功路径填 panel;为空说明协议层出错,保留旧面板并报错,
                 // 不要清成 null(会让整个界面塌成空白)
-                OnError?.Invoke("服务器未返回属性面板");
+                OnError?.Invoke(UiText.Get(UiTextIds.GAME_ATTRIBUTE_0040));
                 return;
             }
             Panel = panel;

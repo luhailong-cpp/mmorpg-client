@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Globalization;
 using MmorpgClient.Game.PetFlip;
+using MmorpgClient.Localization;
 
 namespace MmorpgClient.UI.Ugui.PetFlip
 {
@@ -78,42 +79,42 @@ namespace MmorpgClient.UI.Ugui.PetFlip
         public const float PortraitWidth = 1024f;
         public const float PortraitHeight = 1536f;
 
-        public const string TitleText = "灵宠翻牌";
-        public const string EntryButtonText = "灵宠翻牌";
-        public const string EntryPurposeText = "休闲翻牌";
-        public const string EntrySubtitleText = "轻松翻一翻";
-        public const string EntryDescriptionText = "每次翻两张，找出六对相同灵宠。翻错也可以继续。";
-        public const string EntryHelpText = "本机最佳仅保存在此设备，清除本地数据后会重置。";
-        public const string EntryCountRuleText = "翻完两张算一次";
-        public const string NoRecordText = "暂无纪录";
-        public const string StartButtonText = "开始翻牌";
-        public const string BackButtonText = "返回历练";
-        public const string PlayAgainButtonText = "再玩一局";
-        public const string RetryButtonText = "重试";
-        public const string BoardNoLimitText = "本局不限时";
-        public const string MismatchHintText = "点任一未配对的牌，继续翻。";
-        public const string BoardDefaultHintText = "记住翻开的牌面";
-        public const string PortraitDefaultHintText = "翻开两张相同灵宠即可配对";
-        public const string DisconnectedHintText = "连接中断，等待会话恢复…";
-        public const string LoadingText = "正在载入灵宠牌面…";
-        public const string LoadFailedTitleText = "灵宠牌面未能载入";
-        public const string LoadFailedSubtext = "请重试，或先返回历练";
-        public const string UnsavedRecordNoticeText = "本机纪录未保存";
-        public const string PerfectRunBadgeText = "一气呵成";
-        public const string SwitchConfigButtonText = "切换难度 / 玩法";
-        public const string SpiritEyeArmedHintText = "灵目就绪：点一张背面暗牌免费窥看。";
-        public const string SpiritEyePeekingHintText = "灵目已窥：点任一未配对牌盖回并开一手。";
+        public static string TitleText => UiText.Get(UiTextIds.UI_PETFLIP_0015);
+        public static string EntryButtonText => UiText.Get(UiTextIds.UI_PETFLIP_0015);
+        public static string EntryPurposeText => UiText.Get(UiTextIds.UI_PETFLIP_0016);
+        public static string EntrySubtitleText => UiText.Get(UiTextIds.UI_PETFLIP_0017);
+        public static string EntryDescriptionText => UiText.Get(UiTextIds.UI_PETFLIP_0018);
+        public static string EntryHelpText => UiText.Get(UiTextIds.UI_PETFLIP_0019);
+        public static string EntryCountRuleText => UiText.Get(UiTextIds.UI_PETFLIP_0020);
+        public static string NoRecordText => UiText.Get(UiTextIds.UI_PETFLIP_0021);
+        public static string StartButtonText => UiText.Get(UiTextIds.UI_PETFLIP_0022);
+        public static string BackButtonText => UiText.Get(UiTextIds.UI_PETFLIP_0023);
+        public static string PlayAgainButtonText => UiText.Get(UiTextIds.UI_PETFLIP_0024);
+        public static string RetryButtonText => UiText.Get(UiTextIds.UI_PETFLIP_0025);
+        public static string BoardNoLimitText => UiText.Get(UiTextIds.UI_PETFLIP_0026);
+        public static string MismatchHintText => UiText.Get(UiTextIds.UI_PETFLIP_0027);
+        public static string BoardDefaultHintText => UiText.Get(UiTextIds.UI_PETFLIP_0028);
+        public static string PortraitDefaultHintText => UiText.Get(UiTextIds.UI_PETFLIP_0029);
+        public static string DisconnectedHintText => UiText.Get(UiTextIds.UI_PETFLIP_0030);
+        public static string LoadingText => UiText.Get(UiTextIds.UI_PETFLIP_0031);
+        public static string LoadFailedTitleText => UiText.Get(UiTextIds.UI_PETFLIP_0032);
+        public static string LoadFailedSubtext => UiText.Get(UiTextIds.UI_PETFLIP_0033);
+        public static string UnsavedRecordNoticeText => UiText.Get(UiTextIds.UI_PETFLIP_0034);
+        public static string PerfectRunBadgeText => UiText.Get(UiTextIds.UI_PETFLIP_0035);
+        public static string SwitchConfigButtonText => UiText.Get(UiTextIds.UI_PETFLIP_0036);
+        public static string SpiritEyeArmedHintText => UiText.Get(UiTextIds.UI_PETFLIP_0037);
+        public static string SpiritEyePeekingHintText => UiText.Get(UiTextIds.UI_PETFLIP_0038);
 
         private static readonly string[] PetMatchFlavorQuotes =
         {
-            "绛铃清响：金铃一振，双影同心！",
-            "桂灯童提灯：桂香引路，再接再厉！",
-            "岚铎仙拂袖：山岚散尽，灵眸如炬！",
-            "苍嶂麟踏石：稳如磐石，气定神闲！",
-            "月弦师拨弦：清音合拍，灵犀相通！",
-            "露华灵轻舞：晨露映双影，好记性！",
-            "绯耳灵轻跃：灵耳听风，眼明手快！",
-            "芽铃童点头：新芽初绽，水到渠成！"
+            UiText.Get(UiTextIds.UI_PETFLIP_0039),
+            UiText.Get(UiTextIds.UI_PETFLIP_0040),
+            UiText.Get(UiTextIds.UI_PETFLIP_0041),
+            UiText.Get(UiTextIds.UI_PETFLIP_0042),
+            UiText.Get(UiTextIds.UI_PETFLIP_0043),
+            UiText.Get(UiTextIds.UI_PETFLIP_0044),
+            UiText.Get(UiTextIds.UI_PETFLIP_0045),
+            UiText.Get(UiTextIds.UI_PETFLIP_0046)
         };
 
         /// <summary>返回指定灵宠配对成功时的一句道家 Q 版趣味小语。</summary>
@@ -133,13 +134,13 @@ namespace MmorpgClient.UI.Ugui.PetFlip
 
             return currentStreak switch
             {
-                2 => "二连妙手！",
-                3 => "三连贯珠！",
-                4 => "四连灵犀！",
-                5 => "五连天成！",
-                6 => "六连一气呵成！",
-                7 => "七连登峰！",
-                _ => "八连一气呵成！"
+                2 => UiText.Get(UiTextIds.UI_PETFLIP_0047),
+                3 => UiText.Get(UiTextIds.UI_PETFLIP_0048),
+                4 => UiText.Get(UiTextIds.UI_PETFLIP_0049),
+                5 => UiText.Get(UiTextIds.UI_PETFLIP_0050),
+                6 => UiText.Get(UiTextIds.UI_PETFLIP_0051),
+                7 => UiText.Get(UiTextIds.UI_PETFLIP_0052),
+                _ => UiText.Get(UiTextIds.UI_PETFLIP_0053)
             };
         }
 
@@ -169,50 +170,50 @@ namespace MmorpgClient.UI.Ugui.PetFlip
         }
 
         public static string FormatDifficultyLabel(PetFlipDifficulty difficulty)
-            => difficulty == PetFlipDifficulty.Advanced16 ? "进阶 · 16张" : "轻松 · 12张";
+            => difficulty == PetFlipDifficulty.Advanced16 ? UiText.Get(UiTextIds.UI_PETFLIP_0054) : UiText.Get(UiTextIds.UI_PETFLIP_0055);
 
         public static string FormatDifficultyPill(PetFlipDifficulty difficulty)
-            => difficulty == PetFlipDifficulty.Advanced16 ? "八对灵宠" : "六对灵宠";
+            => difficulty == PetFlipDifficulty.Advanced16 ? UiText.Get(UiTextIds.UI_PETFLIP_0056) : UiText.Get(UiTextIds.UI_PETFLIP_0057);
 
         public static string FormatModeLabel(PetFlipGameMode mode)
         {
             return mode switch
             {
-                PetFlipGameMode.DailyChallenge => "今日灵签",
-                PetFlipGameMode.SpiritEye => "灵目趣味",
-                _ => "经典自由"
+                PetFlipGameMode.DailyChallenge => UiText.Get(UiTextIds.UI_PETFLIP_0058),
+                PetFlipGameMode.SpiritEye => UiText.Get(UiTextIds.UI_PETFLIP_0059),
+                _ => UiText.Get(UiTextIds.UI_PETFLIP_0060)
             };
         }
 
         public static string FormatDailyDateLabel(int dateKey)
         {
             if (dateKey < 19700101)
-                return "今日灵签";
+                return UiText.Get(UiTextIds.UI_PETFLIP_0058);
 
             int month = (dateKey / 100) % 100;
             int day = dateKey % 100;
             if (month < 1 || month > 12 || day < 1 || day > 31)
-                return "今日灵签";
+                return UiText.Get(UiTextIds.UI_PETFLIP_0058);
 
-            return $"{month.ToString(CultureInfo.InvariantCulture)}月{day.ToString(CultureInfo.InvariantCulture)}日灵签";
+            return UiText.Format(UiTextIds.UI_PETFLIP_0061,month.ToString(CultureInfo.InvariantCulture),day.ToString(CultureInfo.InvariantCulture));
         }
 
         public static string FormatBestTitle(PetFlipGameMode mode)
-            => mode == PetFlipGameMode.DailyChallenge ? "今日最佳" : "本机最佳";
+            => mode == PetFlipGameMode.DailyChallenge ? UiText.Get(UiTextIds.UI_PETFLIP_0062) : UiText.Get(UiTextIds.UI_PETFLIP_0001);
 
         public static string FormatEntryDescription(PetFlipDifficulty difficulty, PetFlipGameMode mode)
         {
-            string pairWord = difficulty == PetFlipDifficulty.Advanced16 ? "八对" : "六对";
+            string pairWord = difficulty == PetFlipDifficulty.Advanced16 ? UiText.Get(UiTextIds.UI_PETFLIP_0063) : UiText.Get(UiTextIds.UI_PETFLIP_0064);
             switch (mode)
             {
                 case PetFlipGameMode.DailyChallenge:
-                    return $"今日全员同盘，找出{pairWord}相同灵宠，可反复刷新今日最佳。";
+                    return UiText.Format(UiTextIds.UI_PETFLIP_0065,pairWord);
                 case PetFlipGameMode.SpiritEye:
-                    return $"每局赠送 1 次灵目窥牌（看暗牌不计次），找出{pairWord}相同灵宠。";
+                    return UiText.Format(UiTextIds.UI_PETFLIP_0066,pairWord);
                 default:
                     return difficulty == PetFlipDifficulty.Relaxed12
                         ? EntryDescriptionText
-                        : "每次翻两张，找出八对相同灵宠。翻错也可以继续。";
+                        : UiText.Get(UiTextIds.UI_PETFLIP_0067);
             }
         }
 
@@ -396,14 +397,14 @@ namespace MmorpgClient.UI.Ugui.PetFlip
             if (record == null || !record.HasBestRecord || !record.BestFlipCount.HasValue)
                 return NoRecordText;
 
-            return record.BestFlipCount.Value.ToString(CultureInfo.InvariantCulture) + " 次";
+            return record.BestFlipCount.Value.ToString(CultureInfo.InvariantCulture) + UiText.Get(UiTextIds.UI_PETFLIP_0068);
         }
 
         public static string FormatPairCounter(int matchedPairCount, int totalPairCount = PetFlipConstants.PairCount)
-            => $"已配 {matchedPairCount.ToString(CultureInfo.InvariantCulture)}/{totalPairCount.ToString(CultureInfo.InvariantCulture)} 对";
+            => UiText.Format(UiTextIds.UI_PETFLIP_0069,matchedPairCount.ToString(CultureInfo.InvariantCulture),totalPairCount.ToString(CultureInfo.InvariantCulture));
 
         public static string FormatFlipCounter(int flipCount)
-            => "翻牌次数 " + flipCount.ToString(CultureInfo.InvariantCulture);
+            => UiText.Get(UiTextIds.UI_PETFLIP_0070) + flipCount.ToString(CultureInfo.InvariantCulture);
 
         public static string FormatBoardHint(PetFlipSnapshot snapshot, bool isPortrait, bool spiritEyeArmed = false)
         {
@@ -414,13 +415,13 @@ namespace MmorpgClient.UI.Ugui.PetFlip
                 return DisconnectedHintText;
 
             if (snapshot.HandState == PetFlipHandState.MismatchShowing)
-                return isPortrait ? MismatchHintText : "点任一未配对的牌\n继续翻";
+                return isPortrait ? MismatchHintText : UiText.Get(UiTextIds.UI_PETFLIP_0071);
 
             if (snapshot.HandState == PetFlipHandState.SpiritEyePeeking)
-                return isPortrait ? SpiritEyePeekingHintText : "灵目已窥\n点任一未配对牌继续";
+                return isPortrait ? SpiritEyePeekingHintText : UiText.Get(UiTextIds.UI_PETFLIP_0072);
 
             if (spiritEyeArmed && snapshot.CanUseSpiritEye)
-                return isPortrait ? SpiritEyeArmedHintText : "灵目就绪\n点一张暗牌免费窥看";
+                return isPortrait ? SpiritEyeArmedHintText : UiText.Get(UiTextIds.UI_PETFLIP_0073);
 
             if (snapshot.HandState == PetFlipHandState.WaitingFirstCard && snapshot.LastMatchedPattern.HasValue)
             {
@@ -438,9 +439,9 @@ namespace MmorpgClient.UI.Ugui.PetFlip
         public static string FormatCompletionHeadline(PetFlipCompletionResult result)
         {
             if (result == null)
-                return "六对灵宠，全部配齐！";
+                return UiText.Get(UiTextIds.UI_PETFLIP_0074);
 
-            string pairWord = result.MatchedPairCount >= PetFlipConstants.AdvancedPairCount ? "八对" : "六对";
+            string pairWord = result.MatchedPairCount >= PetFlipConstants.AdvancedPairCount ? UiText.Get(UiTextIds.UI_PETFLIP_0063) : UiText.Get(UiTextIds.UI_PETFLIP_0064);
             string bestLabel = FormatBestTitle(result.Mode);
             string flips = result.FlipCount.ToString(CultureInfo.InvariantCulture);
             string best = result.BestFlipCount.ToString(CultureInfo.InvariantCulture);
@@ -448,18 +449,18 @@ namespace MmorpgClient.UI.Ugui.PetFlip
             switch (result.Comparison)
             {
                 case PetFlipRecordComparison.FirstRecord:
-                    return $"{pairWord}齐了！首次纪录{flips}次。";
+                    return UiText.Format(UiTextIds.UI_PETFLIP_0075,pairWord,flips);
                 case PetFlipRecordComparison.NewBest:
                 {
                     int delta = result.PreviousBestFlipCount.HasValue
                         ? Math.Max(1, result.PreviousBestFlipCount.Value - result.FlipCount)
                         : 1;
-                    return $"刷新{bestLabel}！比上次少{delta.ToString(CultureInfo.InvariantCulture)}次。";
+                    return UiText.Format(UiTextIds.UI_PETFLIP_0076,bestLabel,delta.ToString(CultureInfo.InvariantCulture));
                 }
                 case PetFlipRecordComparison.TiedBest:
-                    return $"追平{bestLabel}，{flips}次。";
+                    return UiText.Format(UiTextIds.UI_PETFLIP_0077,bestLabel,flips);
                 default:
-                    return $"{pairWord}齐了！本局{flips}次，{bestLabel}{best}次。";
+                    return UiText.Format(UiTextIds.UI_PETFLIP_0078,pairWord,flips,bestLabel,best);
             }
         }
 
@@ -469,11 +470,11 @@ namespace MmorpgClient.UI.Ugui.PetFlip
                 return string.Empty;
 
             string bestLabel = FormatBestTitle(result.Mode);
-            string baseText = $"本局 {result.FlipCount.ToString(CultureInfo.InvariantCulture)} 次  ·  {bestLabel} {result.BestFlipCount.ToString(CultureInfo.InvariantCulture)} 次";
+            string baseText = UiText.Format(UiTextIds.UI_PETFLIP_0079,result.FlipCount.ToString(CultureInfo.InvariantCulture),bestLabel,result.BestFlipCount.ToString(CultureInfo.InvariantCulture));
             if (result.IsPerfectRun)
                 return baseText + "  ·  " + PerfectRunBadgeText;
             if (result.MaxStreak >= 2)
-                return baseText + $"  ·  最高 {result.MaxStreak.ToString(CultureInfo.InvariantCulture)} 连配";
+                return baseText + UiText.Format(UiTextIds.UI_PETFLIP_0080,result.MaxStreak.ToString(CultureInfo.InvariantCulture));
             return baseText;
         }
 
@@ -493,17 +494,17 @@ namespace MmorpgClient.UI.Ugui.PetFlip
             bool isSpiritEyePeek = false)
         {
             string slot = card.SlotIndex.ToString(CultureInfo.InvariantCulture);
-            string name = string.IsNullOrWhiteSpace(petDisplayName) ? "灵宠" : petDisplayName;
+            string name = string.IsNullOrWhiteSpace(petDisplayName) ? UiText.Get(UiTextIds.GAME_BATTLE_0168) : petDisplayName;
             switch (card.State)
             {
                 case PetFlipCardState.Matched:
-                    return $"PetFlipCard_{slot}_{name}_已配";
+                    return UiText.Format(UiTextIds.UI_PETFLIP_0081,slot,name);
                 case PetFlipCardState.FaceUp:
                     return isSpiritEyePeek
-                        ? $"PetFlipCard_{slot}_{name}_灵目"
-                        : $"PetFlipCard_{slot}_{name}_翻开";
+                        ? UiText.Format(UiTextIds.UI_PETFLIP_0082,slot,name)
+                        : UiText.Format(UiTextIds.UI_PETFLIP_0083,slot,name);
                 default:
-                    return $"PetFlipCard_{slot}_背面";
+                    return UiText.Format(UiTextIds.UI_PETFLIP_0014,slot);
             }
         }
     }

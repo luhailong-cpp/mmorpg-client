@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using System.Diagnostics;
 using MmorpgClient.Net;
+using MmorpgClient.Localization;
 
 namespace MmorpgClient.Game
 {
@@ -44,7 +45,7 @@ namespace MmorpgClient.Game
             _reconnectDeadline = MonotonicSeconds + ReconnectBudgetSeconds;
             int gen = ++_pipelineGen;
             ResetConnectionState();
-            Status("连接中断，正在重新连接…");
+            Status(UiText.Get(UiTextIds.GAME_GAMECLIENTRECONNECT_0001));
             CoroutineRunner(ReconnectFlow(gen, zoneId, battleId, spectateBattleId, spectateRequestId));
             return true;
         }
@@ -156,7 +157,7 @@ namespace MmorpgClient.Game
             CancelReconnect();
             ++_pipelineGen; // HTTP 迟到回包和嵌套等待不能在失败通知后重新接管连接。
             Log($"[gate] reconnect failed: {detail}");
-            const string text = "重新连接失败，请重新进入游戏";
+            string text = UiText.Get(UiTextIds.GAME_GAMECLIENTRECONNECT_0002);
             Status(text);
             DisconnectInternal(notify: true, forceNotification: true, reason: text);
         }

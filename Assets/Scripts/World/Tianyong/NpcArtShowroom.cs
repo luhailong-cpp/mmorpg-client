@@ -4,6 +4,7 @@ using System.Collections;
 using System.Collections.Generic;
 using System.IO;
 using UnityEngine;
+using MmorpgClient.Localization;
 
 namespace MmorpgClient.World.Tianyong
 {
@@ -66,7 +67,7 @@ namespace MmorpgClient.World.Tianyong
                 Select(0);
             }
             catch (Exception exception) { _fatal = exception.Message; }
-            if (_font == null) _fatal = "缺少中文字体，无法可靠显示姓名。";
+            if (_font == null) _fatal = UiText.Get(UiTextIds.WORLD_TIANYONG_0005);
             var args = Environment.GetCommandLineArgs();
             for (int i = 0; i < args.Length; i++)
             {
@@ -100,11 +101,11 @@ namespace MmorpgClient.World.Tianyong
                 string.IsNullOrWhiteSpace(entry.spriteResource) || !entry.spriteResource.StartsWith(SpriteRoot, StringComparison.Ordinal) ||
                 entry.spriteResource.Contains("..") || entry.spriteResource.Contains("\\") || entry.spriteResource.Contains("."))
             {
-                _selectionError = "这位 NPC 的姓名或图片路径不完整。";
+                _selectionError = UiText.Get(UiTextIds.WORLD_TIANYONG_0006);
                 return false;
             }
             _texture = Resources.Load<Texture2D>(entry.spriteResource);
-            if (_texture == null) _selectionError = "未找到「" + entry.displayName + "」的图片。";
+            if (_texture == null) _selectionError = UiText.Get(UiTextIds.WORLD_TIANYONG_0007) + entry.displayName + UiText.Get(UiTextIds.WORLD_TIANYONG_0008);
             return _texture != null;
         }
 
@@ -128,17 +129,17 @@ namespace MmorpgClient.World.Tianyong
             Fill(new Rect(0, 0, Screen.width, Screen.height), Ivory);
             Fill(new Rect(0, 0, Screen.width, 104f), Jade);
             Fill(new Rect(0, 103f, Screen.width, 2f), Gold);
-            GUI.Label(new Rect(margin, 17f, Screen.width - margin * 2f, 38f), "主城 NPC 展示", _title);
+            GUI.Label(new Rect(margin, 17f, Screen.width - margin * 2f, 38f), UiText.Get(UiTextIds.WORLD_TIANYONG_0009), _title);
             GUI.Label(new Rect(margin, 62f, Screen.width - margin * 2f, 26f),
-                "静态 NPC 素材展示 · 无对话与动画 · 等待新主城接入", LightBody());
-            GUI.Label(new Rect(margin, 119f, side, 32f), "人物名录  " + _entries.Length + " 位", _body);
+                UiText.Get(UiTextIds.WORLD_TIANYONG_0010), LightBody());
+            GUI.Label(new Rect(margin, 119f, side, 32f), UiText.Get(UiTextIds.WORLD_TIANYONG_0011) + _entries.Length + UiText.Get(UiTextIds.UI_GUILD_0230), _body);
             var listRect = new Rect(margin, 166f, side, Mathf.Max(100f, Screen.height - 190f));
             Panel(listRect);
             _listScroll = GUI.BeginScrollView(listRect, _listScroll, new Rect(0, 0, side - 22f, _entries.Length * 52f), false, true);
             for (int i = 0; i < _entries.Length; i++)
             {
                 GUI.SetNextControlName("npc-" + i);
-                string label = (i + 1).ToString("00") + "   " + (_entries[i]?.displayName ?? "名单缺失");
+                string label = (i + 1).ToString("00") + "   " + (_entries[i]?.displayName ?? UiText.Get(UiTextIds.WORLD_TIANYONG_0012));
                 if (GUI.Button(new Rect(5f, i * 52f + 4f, side - 32f, 44f), label,
                         i == _selected ? _selectedButton : _button) && !_verifying) Select(i);
             }
@@ -147,9 +148,9 @@ namespace MmorpgClient.World.Tianyong
             var viewport = PreviewRect(side, margin);
             var entry = _entries.Length > 0 ? _entries[_selected] : null;
             GUI.Label(new Rect(viewport.x, 119f, Mathf.Max(100f, viewport.width - 230f), 34f),
-                entry == null ? "暂无人物" : entry.displayName, _body);
-            if (NamedButton("previous", new Rect(viewport.xMax - 220f, 114f, 106f, 44f), "上一位")) Select(_selected - 1);
-            if (NamedButton("next", new Rect(viewport.xMax - 106f, 114f, 106f, 44f), "下一位")) Select(_selected + 1);
+                entry == null ? UiText.Get(UiTextIds.WORLD_TIANYONG_0013) : entry.displayName, _body);
+            if (NamedButton("previous", new Rect(viewport.xMax - 220f, 114f, 106f, 44f), UiText.Get(UiTextIds.WORLD_TIANYONG_0014))) Select(_selected - 1);
+            if (NamedButton("next", new Rect(viewport.xMax - 106f, 114f, 106f, 44f), UiText.Get(UiTextIds.WORLD_TIANYONG_0015))) Select(_selected + 1);
             HandlePreviewInput(viewport);
             GUI.BeginGroup(viewport);
             DrawBackdrop(new Rect(0, 0, viewport.width, viewport.height));
@@ -174,23 +175,23 @@ namespace MmorpgClient.World.Tianyong
 
             float controlsY = viewport.yMax + 12f;
             float choiceWidth = Mathf.Min(106f, (viewport.width - 16f) / 3f);
-            string[] backgrounds = { "浅底", "深底", "棋盘" };
+            string[] backgrounds = { UiText.Get(UiTextIds.WORLD_TIANYONG_0016), UiText.Get(UiTextIds.WORLD_TIANYONG_0017), UiText.Get(UiTextIds.WORLD_TIANYONG_0018) };
             for (int i = 0; i < backgrounds.Length; i++)
                 if (NamedButton("background-" + i, new Rect(viewport.x + i * (choiceWidth + 8f), controlsY, choiceWidth, 44f), backgrounds[i], _background == i)) _background = i;
             if (_texture != null && viewport.width >= 560f)
                 GUI.Label(new Rect(viewport.x + 350f, controlsY + 3f, viewport.width - 350f, 40f),
-                    "原图 " + _texture.width + " × " + _texture.height, _small);
+                    UiText.Get(UiTextIds.WORLD_TIANYONG_0019) + _texture.width + " × " + _texture.height, _small);
             float secondY = controlsY + 52f;
-            GUI.Label(new Rect(viewport.x, secondY + 6f, 72f, 30f), "缩放", _small);
+            GUI.Label(new Rect(viewport.x, secondY + 6f, 72f, 30f), UiText.Get(UiTextIds.WORLD_TIANYONG_0020), _small);
             GUI.SetNextControlName("zoom");
             float newZoom = GUI.HorizontalSlider(new Rect(viewport.x + 60f, secondY + 7f, Mathf.Max(64f, viewport.width - 300f), 32f), _zoom, 0.25f, 8f, _slider, _thumb);
             if (!_verifying) _zoom = newZoom;
-            if (NamedButton("native-size", new Rect(viewport.xMax - 224f, secondY, 106f, 44f), "原图 1:1") && _texture != null)
+            if (NamedButton("native-size", new Rect(viewport.xMax - 224f, secondY, 106f, 44f), UiText.Get(UiTextIds.WORLD_TIANYONG_0021)) && _texture != null)
             { _zoom = Mathf.Clamp(1f / FitScale(viewport), 0.25f, 8f); _pan = Vector2.zero; }
-            if (NamedButton("reset", new Rect(viewport.xMax - 110f, secondY, 110f, 44f), "重置视图"))
+            if (NamedButton("reset", new Rect(viewport.xMax - 110f, secondY, 110f, 44f), UiText.Get(UiTextIds.WORLD_TIANYONG_0022)))
             { _zoom = 1f; _pan = Vector2.zero; }
-            string pixels = _texture == null ? "" : "  ·  显示 " + (FitScale(viewport) * _zoom * 100f).ToString("0") + "%";
-            GUI.Label(new Rect(viewport.x, secondY + 51f, viewport.width, 28f), "左右键切换 · 滚轮缩放 · 拖动查看细节" + pixels, _small);
+            string pixels = _texture == null ? "" : UiText.Get(UiTextIds.WORLD_TIANYONG_0023) + (FitScale(viewport) * _zoom * 100f).ToString("0") + "%";
+            GUI.Label(new Rect(viewport.x, secondY + 51f, viewport.width, 28f), UiText.Get(UiTextIds.WORLD_TIANYONG_0024) + pixels, _small);
         }
 
         private bool NamedButton(string name, Rect rect, string label, bool selected = false)

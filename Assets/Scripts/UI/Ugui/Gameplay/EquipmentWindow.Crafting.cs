@@ -4,6 +4,7 @@ using System.Linq;
 using MmorpgClient.Game.Skills;
 using UnityEngine;
 using static MmorpgClient.UI.Ugui.Gameplay.EquipmentUiArt;
+using MmorpgClient.Localization;
 
 namespace MmorpgClient.UI.Ugui.Gameplay
 {
@@ -16,8 +17,8 @@ namespace MmorpgClient.UI.Ugui.Gameplay
         {
             var rules = _craft.Rules;
             Panel(_body, "CraftCategoryPaper", 130, 310, 630, 1030);
-            Label(_body, "CraftCategoryTitle", "选择部位", 240, 375, 420, 80, 52, color: Jade);
-            string[] names = { "武器", "帽子", "衣服", "鞋子", "首饰" };
+            Label(_body, "CraftCategoryTitle", UiText.Get(UiTextIds.UI_GAMEPLAY_0546), 240, 375, 420, 80, 52, color: Jade);
+            string[] names = { UiText.Get(UiTextIds.GAME_JUBAOZHAI_0131), UiText.Get(UiTextIds.UI_GAMEPLAY_0372), UiText.Get(UiTextIds.UI_GAMEPLAY_0373), UiText.Get(UiTextIds.GAME_JUBAOZHAI_0151), UiText.Get(UiTextIds.GAME_JUBAOZHAI_0135) };
             for (int i = 0; i < names.Length; ++i)
             {
                 uint kind = (uint)i + 11;
@@ -26,7 +27,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                 { if (_craft.Busy || _craft.Pending) return; _recipeKind = kind; _recipeConfig = 0; _craft.ClearSelection(); _scroll.Clear(); Render(); }, _recipeKind == kind, exists && !_craft.Pending && !_craft.Busy);
             }
             Panel(_body, "CraftRecipePaper", 790, 310, 760, 1030);
-            Label(_body, "CraftRecipeTitle", _craftOwnedMode ? "选择已有装备" : "选择档位", 900, 375, 530, 80, 52, color: Jade);
+            Label(_body, "CraftRecipeTitle", _craftOwnedMode ? UiText.Get(UiTextIds.UI_GAMEPLAY_0547) : UiText.Get(UiTextIds.UI_GAMEPLAY_0548), 900, 375, 530, 80, 52, color: Jade);
             var recipes = EquipmentScreenModel.RecipeList(rules, _recipeKind);
             var owned = OwnedEquipment().Where(i => i.EquipProfile != 0 && i.EquipKind == _recipeKind).ToList();
             int count = _craftOwnedMode ? owned.Count : recipes.Count;
@@ -43,16 +44,16 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                     Render();
                 }, selected, !_craft.Pending && !_craft.Busy);
                 Icon(button.transform, item, 10, 15, 110);
-                Label(button.transform, "CraftSelectionLabel", item.EquipLevel + "级 · " + Name(item), 145, 20, 370, 110, 38, true);
+                Label(button.transform, "CraftSelectionLabel", item.EquipLevel + UiText.Get(UiTextIds.UI_GAMEPLAY_0549) + Name(item), 145, 20, 370, 110, 38, true);
             }
-            if (count == 0) Label(_body, "CraftRecipeEmpty", _craft.LoadingRules ? "正在读取…" : _craftOwnedMode ? "暂无此类装备" : "暂无可用配方，请刷新", 930, 620, 450, 220, 44, true, Muted);
-            Button(_body, "CraftMode", _craftOwnedMode ? "返回打造本体" : "为已有装备装词条", 170, 1350, 1350, () =>
+            if (count == 0) Label(_body, "CraftRecipeEmpty", _craft.LoadingRules ? UiText.Get(UiTextIds.GAME_JUBAOZHAI_0009) : _craftOwnedMode ? UiText.Get(UiTextIds.UI_GAMEPLAY_0550) : UiText.Get(UiTextIds.UI_GAMEPLAY_0551), 930, 620, 450, 220, 44, true, Muted);
+            Button(_body, "CraftMode", _craftOwnedMode ? UiText.Get(UiTextIds.UI_GAMEPLAY_0552) : UiText.Get(UiTextIds.UI_GAMEPLAY_0553), 170, 1350, 1350, () =>
             { _craftOwnedMode = !_craftOwnedMode; _craft.ClearSelection(); _scroll.Clear(); Render(); }, enabled: !_craft.Pending);
             Panel(_body, "CraftPreviewPaper", 1600, 310, 2230, 1030);
             var preview = _craft.Preview;
             var product = _craftOwnedMode ? owned.FirstOrDefault(i => i.ItemId == _selectedItem) :
                 preview?.Choice?.ConfigId == _recipeConfig ? preview.Result : recipes.FirstOrDefault(r => r.Product.ConfigId == _recipeConfig)?.Product;
-            Label(_body, "CraftPreviewTitle", _craftOwnedMode ? "首次安装词条" : "本体预览", 1740, 375, 620, 90, 60, color: Jade);
+            Label(_body, "CraftPreviewTitle", _craftOwnedMode ? UiText.Get(UiTextIds.UI_GAMEPLAY_0554) : UiText.Get(UiTextIds.UI_GAMEPLAY_0555), 1740, 375, 620, 90, 60, color: Jade);
             uint masteryTier = rules?.ForgeMastery?.Tier ?? 1u;
             var craftMasterySprite = (masteryTier >= 3u ? SeasonEconomyUiArt.LoadTradeV2Slice("icon_master_seal") : null)
                 ?? SeasonEconomyUiArt.LoadCraftControl(SeasonEconomyUiArt.MasteryBadgeKey(masteryTier));
@@ -67,11 +68,11 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                 craftMasteryX, 384, 3770f - craftMasteryX, 72, 34, color: Jade);
             if (product == null)
             {
-                Label(_body, "CraftSelectHint", "先选择部位，再选择装备档位。\n数值、材料和资格以当前预览为准。", 1810, 600, 1730, 300, 52, true, Muted);
+                Label(_body, "CraftSelectHint", UiText.Get(UiTextIds.UI_GAMEPLAY_0556), 1810, 600, 1730, 300, 52, true, Muted);
                 return;
             }
             Icon(_body, product, 1740, 520, 360);
-            Label(_body, "CraftProductName", Name(product) + " · " + product.EquipLevel + "级", 2160, 510, 1480, 100, 56);
+            Label(_body, "CraftProductName", Name(product) + " · " + product.EquipLevel + UiText.Get(UiTextIds.GAME_PLAYERFEATURES_0008), 2160, 510, 1480, 100, 56);
             TextLines(_body, "CraftProductDetails", EquipmentScreenModel.DetailLines(product), 2160, 650, 1450, 470, 42);
             if (_craftOwnedMode)
             {
@@ -79,16 +80,16 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                 foreach (var slot in product.FixedAffixSlots.OrderBy(s => s.Slot))
                 {
                     var selected = slot;
-                    Button(_body, "CraftOwnedAffix_" + slot.Slot, slot.Selected == null ? "安装" + EquipmentScreenModel.PoolName(slot.Pool) : EquipmentScreenModel.PoolName(slot.Pool) + "已安装",
+                    Button(_body, "CraftOwnedAffix_" + slot.Slot, slot.Selected == null ? UiText.Get(UiTextIds.UI_GAMEPLAY_0557) + EquipmentScreenModel.PoolName(slot.Pool) : EquipmentScreenModel.PoolName(slot.Pool) + UiText.Get(UiTextIds.UI_GAMEPLAY_0558),
                         1730 + index++ * 990, 1150, 930, () => OpenAffix(product.ItemId, selected.Slot), slot.Selected == null, slot.Selected == null && !WriteBlocked);
                 }
-                if (product.FixedAffixSlots.Count == 0) Label(_body, "CraftNoAffix", "此装备没有可安装的固定词条位置", 1750, 1180, 1820, 80, 42, color: Muted);
+                if (product.FixedAffixSlots.Count == 0) Label(_body, "CraftNoAffix", UiText.Get(UiTextIds.UI_GAMEPLAY_0559), 1750, 1180, 1820, 80, 42, color: Muted);
             }
             else
             {
-                Label(_body, "CraftSeparateSteps", "先打造本体，再选择并确认每个词条。空词条位会保留，不随机补齐。", 1740, 1150, 1840, 130, 40, true, Muted);
+                Label(_body, "CraftSeparateSteps", UiText.Get(UiTextIds.UI_GAMEPLAY_0560), 1740, 1150, 1840, 130, 40, true, Muted);
                 RenderMaterialCost(_body, preview, 1660, 1330, 1380);
-                Button(_body, "CraftCommit", _craft.Busy ? "处理中…" : "确认打造本体", 3100, 1350, 660, () => CommitRecipe(false), true, CanCommitRecipe(false));
+                Button(_body, "CraftCommit", _craft.Busy ? UiText.Get(UiTextIds.UI_GAMEPLAY_0166) : UiText.Get(UiTextIds.UI_GAMEPLAY_0561), 3100, 1350, 660, () => CommitRecipe(false), true, CanCommitRecipe(false));
             }
         }
 
@@ -106,15 +107,15 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             bool shortStarterMaterial = material != null && material.Available < material.Count
                 && (material.ConfigId == MmorpgClient.Game.SpiritShop.SpiritShopModels.ItemCraftMaterial
                     || material.ConfigId == MmorpgClient.Game.SpiritShop.SpiritShopModels.ItemRefineStone);
-            string text = material == null ? "选择后读取当前材料消耗与资格" :
-                $"{material.Name}  需要 {material.Count} · 持有 {material.Owned} · 可用 {material.Available}" +
-                (material.Available < material.Count ? $"\n缺少 {material.Count - material.Available}" : "");
+            string text = material == null ? UiText.Get(UiTextIds.UI_GAMEPLAY_0562) :
+                UiText.Format(UiTextIds.UI_GAMEPLAY_0563,material.Name,material.Count,material.Owned,material.Available) +
+                (material.Available < material.Count ? UiText.Format(UiTextIds.UI_GAMEPLAY_0564,material.Count - material.Available) : "");
             if (preview != null && !preview.Available) text += "\n" + UnavailableText(preview);
             float labelWidth = shortStarterMaterial && width > 560f ? width - 430f : width;
             Label(parent, "EquipmentMaterialCost", text, x, y, labelWidth, 145, 38, true, preview?.Available == true ? Jade : Muted);
             if (shortStarterMaterial && width > 560f)
             {
-                Button(parent, "CraftingStarterPackBtn", "百宝阁提速包", x + width - 410f, y + 12f, 400f, () =>
+                Button(parent, "CraftingStarterPackBtn", UiText.Get(UiTextIds.UI_GAMEPLAY_0565), x + width - 410f, y + 12f, 400f, () =>
                 {
                     Hide();
                     MmorpgClient.UI.Ugui.SpiritShop.SpiritShopUiRoot.Instance?.OpenTab(
@@ -126,9 +127,9 @@ namespace MmorpgClient.UI.Ugui.Gameplay
 
         private static string UnavailableText(EquipmentCraftPreview preview)
         {
-            if (preview.Material != null && preview.Material.Available < preview.Material.Count) return "可用材料不足";
+            if (preview.Material != null && preview.Material.Available < preview.Material.Count) return UiText.Get(UiTextIds.UI_GAMEPLAY_0566);
             // Keep unknown future server errors human-readable; do not expose numeric protocol IDs.
-            return "当前暂不可操作，请检查装备等级、背包空间及战斗状态后刷新";
+            return UiText.Get(UiTextIds.UI_GAMEPLAY_0567);
         }
 
         private void OpenAffix(ulong itemId, uint slot)
@@ -165,29 +166,29 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             var item = FindItem(_affixItem);
             var position = item?.FixedAffixSlots.FirstOrDefault(s => s.Slot == _affixSlot);
             var candidates = _craft.Rules?.Affixes.Where(a => a.Pool == position?.Pool).OrderBy(a => a.AffixId).ToList() ?? new List<EquipFixedAffixInfo>();
-            Label(_modalLayer, "AffixPickerTitle", "选择" + EquipmentScreenModel.PoolName(position?.Pool ?? 0), 750, 210, 2380, 100, 64, color: Jade);
-            Label(_modalLayer, "AffixPickerContext", Name(item) + " · 选择1项 · 同件两个通用词条不能相同", 760, 325, 2350, 90, 40, color: Muted);
+            Label(_modalLayer, "AffixPickerTitle", UiText.Get(UiTextIds.UI_GAMEPLAY_0568) + EquipmentScreenModel.PoolName(position?.Pool ?? 0), 750, 210, 2380, 100, 64, color: Jade);
+            Label(_modalLayer, "AffixPickerContext", Name(item) + UiText.Get(UiTextIds.UI_GAMEPLAY_0569), 760, 325, 2350, 90, 40, color: Muted);
             var list = Scroll(_modalLayer, "AffixCandidateList", 740, 440, 1250, 735, Math.Max(735, candidates.Count * 160));
             var choice = _craft.Choice;
             for (int i = 0; i < candidates.Count; i++)
             {
                 var affix = candidates[i];
                 bool duplicate = item.FixedAffixSlots.Any(s => s.Selected?.AffixId == affix.AffixId);
-                string text = affix.Name + "  " + EquipmentScreenModel.AffixValue(affix) + (duplicate ? "  本件已选" : "");
+                string text = affix.Name + "  " + EquipmentScreenModel.AffixValue(affix) + (duplicate ? UiText.Get(UiTextIds.UI_GAMEPLAY_0570) : "");
                 ChoiceRow(list, "AffixOption_" + affix.AffixId, text, 5, i * 160, 1190, 140, () =>
                     _craft.SelectAffix(_affixItem, _affixSlot, affix.AffixId, false, _affixProxyMasterId), choice?.AffixId == affix.AffixId,
                     !duplicate && position?.Selected == null && !_craft.Pending && !_craft.Busy);
             }
             var selected = candidates.FirstOrDefault(a => a.AffixId == choice?.AffixId);
-            Label(_modalLayer, "AffixSelectedHeading", selected?.Name ?? "请选择词条", 2110, 450, 1050, 90, 52, color: Jade);
+            Label(_modalLayer, "AffixSelectedHeading", selected?.Name ?? UiText.Get(UiTextIds.UI_GAMEPLAY_0571), 2110, 450, 1050, 90, 52, color: Jade);
             if (selected != null)
             {
                 TextLines(_modalLayer, "AffixDescription", new[] { EquipmentScreenModel.AffixValue(selected), selected.Description,
-                    "首次安装后固定生效，已有词条不可在此覆盖。", "另一件首饰可以选择相同组合。" }, 2110, 550, 1060, 350, 42);
+                    UiText.Get(UiTextIds.UI_GAMEPLAY_0572), UiText.Get(UiTextIds.UI_GAMEPLAY_0573) }, 2110, 550, 1060, 350, 42);
             }
             var forgeMasters = ActiveForgeMasters();
             string affixMasterLabel = _affixProxyMasterId == 0
-                ? "当前方式：亲自装条（点击切换全区名匠24小时代打）"
+                ? UiText.Get(UiTextIds.UI_GAMEPLAY_0574)
                 : FormatSelectedForgeMaster(forgeMasters, _affixProxyMasterId);
             Button(_modalLayer, "AffixProxyCycle", affixMasterLabel, 2110, 915, 1050, () =>
             {
@@ -203,12 +204,12 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                     _craft.SelectAffix(_affixItem, _affixSlot, selected.AffixId, false, _affixProxyMasterId);
                 Render();
             }, _affixProxyMasterId != 0, !_craft.Busy && !_craft.Pending);
-            if (candidates.Count == 0) Label(_modalLayer, "AffixPickerEmpty", _craft.LoadingRules ? "正在读取词条…" : "词条未同步，请关闭后刷新", 850, 630, 1000, 200, 46, true, Muted);
+            if (candidates.Count == 0) Label(_modalLayer, "AffixPickerEmpty", _craft.LoadingRules ? UiText.Get(UiTextIds.UI_GAMEPLAY_0575) : UiText.Get(UiTextIds.UI_GAMEPLAY_0576), 850, 630, 1000, 200, 46, true, Muted);
             if (_affixProxyMasterId != 0 && _craft.Preview != null)
             {
                 string proxySummary = EquipmentScreenModel.FormatCraftPreviewSummary(_craft.Preview);
                 if (!_craft.Preview.Available && _craft.Preview.UnavailableTip != 0)
-                    proxySummary += "\n" + MmorpgClient.Game.PlayerFeatures.PlayerFeaturesClient.DescribeEquipTip("不可安装", new TipInfoMessage { Id = _craft.Preview.UnavailableTip });
+                    proxySummary += "\n" + MmorpgClient.Game.PlayerFeatures.PlayerFeaturesClient.DescribeEquipTip(UiText.Get(UiTextIds.UI_GAMEPLAY_0577), new TipInfoMessage { Id = _craft.Preview.UnavailableTip });
                 Label(_modalLayer, "EquipmentMaterialCost", proxySummary, 2110, 1075, 1050, 175, 34, true,
                     _craft.Preview.Available ? Jade : Danger);
             }
@@ -216,8 +217,8 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             {
                 RenderMaterialCost(_modalLayer, _craft.Preview, 2110, 1090, 1050);
             }
-            Button(_modalLayer, "AffixCancel", "取消", 870, 1290, 700, CloseModal);
-            Button(_modalLayer, "AffixCommit", _craft.Busy ? "安装中…" : "确认安装", 2280, 1290, 850, CommitAffix, true, CanInstallAffix());
+            Button(_modalLayer, "AffixCancel", UiText.Get(UiTextIds.COMMON_CANCEL), 870, 1290, 700, CloseModal);
+            Button(_modalLayer, "AffixCommit", _craft.Busy ? UiText.Get(UiTextIds.UI_GAMEPLAY_0578) : UiText.Get(UiTextIds.UI_GAMEPLAY_0579), 2280, 1290, 850, CommitAffix, true, CanInstallAffix());
         }
 
         private void RenderArtifacts()
@@ -241,17 +242,17 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                 { if (_craft.Busy || _craft.Pending) return; _artifactConfig = product.ConfigId; _craft.SelectRecipe(product.ConfigId); Render(); }, _artifactConfig == product.ConfigId, !_craft.Pending && !_craft.Busy);
                 Icon(card.transform, product, 20, 20, 200);
                 Label(card.transform, "ArtifactName", Name(product), 245, 25, 560, 65, 52, color: Jade);
-                Label(card.transform, "ArtifactCount", $"拥有 {owned} 件 · 已装备 {worn} 件", 245, 115, 565, 65, 36);
-                Label(card.transform, "ArtifactRecipeCost", "每件需要 " + recipe.MaterialCount + " 份材料", 245, 185, 565, 65, 36, color: Muted);
+                Label(card.transform, "ArtifactCount", UiText.Format(UiTextIds.UI_GAMEPLAY_0580,owned,worn), 245, 115, 565, 65, 36);
+                Label(card.transform, "ArtifactRecipeCost", UiText.Get(UiTextIds.UI_GAMEPLAY_0581) + recipe.MaterialCount + UiText.Get(UiTextIds.UI_GAMEPLAY_0582), 245, 185, 565, 65, 36, color: Muted);
                 // A dedicated click target opens the full restrictions, never truncating the only copy of the effect.
-                Button(card.transform, "ArtifactDetails_" + product.ConfigId, "单件详情", 320, 230, 490, () =>
+                Button(card.transform, "ArtifactDetails_" + product.ConfigId, UiText.Get(UiTextIds.UI_GAMEPLAY_0583), 320, 230, 490, () =>
                 { _detailProduct = product.Clone(); _modal = Modal.Detail; Render(); });
             }
-            if (recipes.Count == 0) Label(_body, "ArtifactCatalogEmpty", _craft.LoadingRules ? "正在读取法宝目录…" : "法宝目录暂未同步，请刷新", 700, 650, 2600, 180, 56, true, Muted);
+            if (recipes.Count == 0) Label(_body, "ArtifactCatalogEmpty", _craft.LoadingRules ? UiText.Get(UiTextIds.UI_GAMEPLAY_0584) : UiText.Get(UiTextIds.UI_GAMEPLAY_0585), 700, 650, 2600, 180, 56, true, Muted);
             var preview = _craft.Preview;
             RenderMaterialCost(_body, preview, 230, 1340, 2450);
             bool ownedSelected = EquipmentScreenModel.OwnedCount(_client?.CharacterBag, _client?.Equipment, _artifactConfig) > 0;
-            Button(_body, "ArtifactExchange", _craft.Busy ? "兑换中…" : ownedSelected ? "再次兑换" : "兑换", 2850, 1345, 900,
+            Button(_body, "ArtifactExchange", _craft.Busy ? UiText.Get(UiTextIds.UI_GAMEPLAY_0586) : ownedSelected ? UiText.Get(UiTextIds.UI_GAMEPLAY_0587) : UiText.Get(UiTextIds.UI_GAMEPLAY_0588), 2850, 1345, 900,
                 () => CommitRecipe(true), true, CanCommitRecipe(true) && preview?.Result?.Artifact != null);
         }
     }

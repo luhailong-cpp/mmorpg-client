@@ -1,4 +1,5 @@
 using MmorpgClient.Game.Battle;
+using MmorpgClient.Localization;
 
 namespace MmorpgClient.Game.Team
 {
@@ -87,7 +88,7 @@ namespace MmorpgClient.Game.Team
                 _teamId = snapshot.TeamId;
                 _queuedAtMs = snapshot.MatchQueuedAtMs;
                 _adopted = battle.AdoptQueue(snapshot.MatchMode == Match.MatchMode.PvpTeam
-                    ? $"全队匹配 PVP（{snapshot.MatchTargetSize}v{snapshot.MatchTargetSize}）：等待真人，任一队员取消将全队退出。"
+                    ? UiText.Format(UiTextIds.GAME_TEAM_0004,snapshot.MatchTargetSize,snapshot.MatchTargetSize)
                     : QueueHint(snapshot.MatchTargetSize));
                 _mismatchRefreshed = false;
             }
@@ -108,6 +109,6 @@ namespace MmorpgClient.Game.Team
 
         /// <summary>被带入排队时排队面板上显示的说明。</summary>
         public static string QueueHint(uint targetSize) =>
-            $"队伍匹配中（目标 {targetSize} 人）：凑满后全队一同进入战斗。任何一名队员取消，全队都会退出匹配。";
+            UiText.Format(UiTextIds.GAME_TEAM_0005,targetSize);
     }
 }

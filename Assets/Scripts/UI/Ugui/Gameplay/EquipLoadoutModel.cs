@@ -6,6 +6,7 @@ using MmorpgClient.Game.Battle;
 using MmorpgClient.Game.CoreLoop;
 using MmorpgClient.Game.PlayerFeatures;
 using MmorpgClient.UI.Ugui.Skills;
+using MmorpgClient.Localization;
 
 namespace MmorpgClient.UI.Ugui.Gameplay
 {
@@ -114,13 +115,13 @@ namespace MmorpgClient.UI.Ugui.Gameplay
         public const string BadgeInUseKey = ResourceRoot + "badge_loadout_in_use";
         public const string BadgeSlotMissingKey = ResourceRoot + "badge_loadout_slot_missing";
 
-        private static readonly string[] SchemeOrdinals = { "一", "二", "三", "四", "五", "六", "七" };
-        private static readonly string[] RoleTagNames = { "默认", "输出", "控场", "辅助", "生存" };
+        private static readonly string[] SchemeOrdinals = { UiText.Get(UiTextIds.UI_GAMEPLAY_0358), UiText.Get(UiTextIds.UI_GAMEPLAY_0359), UiText.Get(UiTextIds.UI_GAMEPLAY_0360), UiText.Get(UiTextIds.UI_GAMEPLAY_0361), UiText.Get(UiTextIds.UI_GAMEPLAY_0362), UiText.Get(UiTextIds.UI_GAMEPLAY_0363), UiText.Get(UiTextIds.UI_GAMEPLAY_0364) };
+        private static readonly string[] RoleTagNames = { UiText.Get(UiTextIds.GAME_PET_0048), UiText.Get(UiTextIds.GAME_BATTLE_0166), UiText.Get(UiTextIds.GAME_BATTLE_0165), UiText.Get(UiTextIds.GAME_BATTLE_0167), UiText.Get(UiTextIds.UI_GAMEPLAY_0365) };
 
         public static string DefaultSchemeName(uint schemeId)
             => schemeId >= 1u && schemeId <= (uint)SchemeOrdinals.Length
-                ? "方案" + SchemeOrdinals[schemeId - 1]
-                : "方案" + schemeId;
+                ? UiText.Get(UiTextIds.UI_GAMEPLAY_0366) + SchemeOrdinals[schemeId - 1]
+                : UiText.Get(UiTextIds.UI_GAMEPLAY_0366) + schemeId;
 
         public static string RoleTagName(uint roleTag)
             => roleTag < (uint)RoleTagNames.Length ? RoleTagNames[roleTag] : RoleTagNames[0];
@@ -159,11 +160,11 @@ namespace MmorpgClient.UI.Ugui.Gameplay
         public static string SchemeSeatTag(EquipLoadoutSnapshot snapshot, uint schemeId, bool unlocked)
         {
             uint free = EffectiveFreeSchemes(snapshot);
-            if (schemeId <= free) return "免";
-            if (!unlocked) return "锁";
+            if (schemeId <= free) return UiText.Get(UiTextIds.UI_GAMEPLAY_0367);
+            if (!unlocked) return UiText.Get(UiTextIds.UI_GAMEPLAY_0368);
             uint cardBonus = snapshot?.LightCardBonusSchemes ?? 0u;
-            if (schemeId <= free + cardBonus) return "卡";
-            return "租";
+            if (schemeId <= free + cardBonus) return UiText.Get(UiTextIds.UI_GAMEPLAY_0369);
+            return UiText.Get(UiTextIds.UI_GAMEPLAY_0370);
         }
 
         /// <summary>将装备方案快照投影为 <see cref="SkillLoadoutView"/>，直接复用 <see cref="SkillLoadoutRentPlanner"/> 统一试算。</summary>
@@ -198,7 +199,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
         {
             if (scheme == null) return DefaultSchemeName(1u);
             if (!scheme.Unlocked)
-                return HasSavedBindings(scheme) ? SchemeDisplayName(scheme) + "·锁" : "+ " + DefaultSchemeName(scheme.SchemeId);
+                return HasSavedBindings(scheme) ? SchemeDisplayName(scheme) + UiText.Get(UiTextIds.UI_GAMEPLAY_0371) : "+ " + DefaultSchemeName(scheme.SchemeId);
             string name = SchemeDisplayName(scheme);
             string suffix = scheme.RoleTag > 0u && scheme.RoleTag < (uint)RoleTagNames.Length
                 ? " · " + RoleTagNames[scheme.RoleTag]
@@ -230,24 +231,24 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             if (!string.IsNullOrWhiteSpace(slot.SlotName)) return slot.SlotName;
             return slot.Slot switch
             {
-                3u => "武器",
-                4u => "帽子",
-                5u => "衣服",
-                6u => "鞋子",
-                7u => "首饰一",
-                8u => "首饰二",
-                9u => "法宝一",
-                10u => "法宝二",
-                _ => "槽位" + slot.Slot,
+                3u => UiText.Get(UiTextIds.GAME_JUBAOZHAI_0131),
+                4u => UiText.Get(UiTextIds.UI_GAMEPLAY_0372),
+                5u => UiText.Get(UiTextIds.UI_GAMEPLAY_0373),
+                6u => UiText.Get(UiTextIds.GAME_JUBAOZHAI_0151),
+                7u => UiText.Get(UiTextIds.UI_GAMEPLAY_0374),
+                8u => UiText.Get(UiTextIds.UI_GAMEPLAY_0375),
+                9u => UiText.Get(UiTextIds.UI_GAMEPLAY_0376),
+                10u => UiText.Get(UiTextIds.UI_GAMEPLAY_0377),
+                _ => UiText.Get(UiTextIds.UI_GAMEPLAY_0378) + slot.Slot,
             };
         }
 
         public static string SlotStatusText(EquipLoadoutSlotStatus status) => status switch
         {
-            EquipLoadoutSlotStatus.EquipLoadoutSlotEquipped => "已穿戴",
-            EquipLoadoutSlotStatus.EquipLoadoutSlotInBag => "背包中",
-            EquipLoadoutSlotStatus.EquipLoadoutSlotMissingOrStored => "缺失 / 不在背包",
-            _ => "空槽位",
+            EquipLoadoutSlotStatus.EquipLoadoutSlotEquipped => UiText.Get(UiTextIds.UI_GAMEPLAY_0337),
+            EquipLoadoutSlotStatus.EquipLoadoutSlotInBag => UiText.Get(UiTextIds.UI_GAMEPLAY_0379),
+            EquipLoadoutSlotStatus.EquipLoadoutSlotMissingOrStored => UiText.Get(UiTextIds.UI_GAMEPLAY_0380),
+            _ => UiText.Get(UiTextIds.UI_GAMEPLAY_0381),
         };
 
         public static string FormatMissingSlotsNotice(IEnumerable<uint> missingSlots, EquipLoadoutSchemeInfo scheme)
@@ -261,7 +262,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             }
             return names.Count == 0
                 ? string.Empty
-                : $"以下槽位装备不在背包，已保持原穿戴不动：{string.Join("、", names)}";
+                : UiText.Format(UiTextIds.UI_GAMEPLAY_0382,string.Join("、", names));
         }
 
         /// <summary>
@@ -277,7 +278,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                 if (scheme == null) continue;
                 string label = scheme.Unlocked
                     ? DefaultSchemeName(scheme.SchemeId)
-                    : DefaultSchemeName(scheme.SchemeId) + "(锁)";
+                    : DefaultSchemeName(scheme.SchemeId) + UiText.Get(UiTextIds.UI_GAMEPLAY_0383);
                 foreach (var slot in scheme.Slots)
                 {
                     if (slot == null || slot.ItemGuid == 0UL) continue;
@@ -308,8 +309,8 @@ namespace MmorpgClient.UI.Ugui.Gameplay
         public static string FormatItemProtectionWarning(IReadOnlyList<string> schemeLabels, string actionVerb)
         {
             if (schemeLabels == null || schemeLabels.Count == 0) return string.Empty;
-            string verb = string.IsNullOrWhiteSpace(actionVerb) ? "操作" : actionVerb;
-            return $"该装备正被装备方案【{string.Join("、", schemeLabels)}】引用，{verb}后对应方案将出现缺件，是否继续？";
+            string verb = string.IsNullOrWhiteSpace(actionVerb) ? UiText.Get(UiTextIds.UI_GAMEPLAY_0384) : actionVerb;
+            return UiText.Format(UiTextIds.UI_GAMEPLAY_0385,string.Join("、", schemeLabels),verb);
         }
 
         /// <summary>前端名称草稿预检（与服务端 UTF-8 1..12 字符规则同口径，最终裁决仍在服务端）。</summary>
@@ -319,7 +320,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             if (string.IsNullOrEmpty(name)) return true;
             if (string.IsNullOrWhiteSpace(name))
             {
-                error = "方案名称不能全为空格";
+                error = UiText.Get(UiTextIds.UI_GAMEPLAY_0386);
                 return false;
             }
             int codePoints = 0;
@@ -328,27 +329,27 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                 char ch = name[i];
                 if (ch < 0x20 || ch == 0x7F || ch == '<' || ch == '>')
                 {
-                    error = "方案名称不能包含控制字符或尖括号";
+                    error = UiText.Get(UiTextIds.UI_GAMEPLAY_0387);
                     return false;
                 }
                 if (char.IsHighSurrogate(ch))
                 {
                     if (i + 1 >= name.Length || !char.IsLowSurrogate(name[i + 1]))
                     {
-                        error = "方案名称包含无效字符";
+                        error = UiText.Get(UiTextIds.UI_GAMEPLAY_0388);
                         return false;
                     }
                     ++i;
                 }
                 else if (char.IsLowSurrogate(ch))
                 {
-                    error = "方案名称包含无效字符";
+                    error = UiText.Get(UiTextIds.UI_GAMEPLAY_0388);
                     return false;
                 }
                 ++codePoints;
                 if (codePoints > MaxNameCodePoints)
                 {
-                    error = $"方案名称最多 {MaxNameCodePoints} 个字";
+                    error = UiText.Format(UiTextIds.UI_GAMEPLAY_0389,MaxNameCodePoints);
                     return false;
                 }
             }
@@ -394,12 +395,12 @@ namespace MmorpgClient.UI.Ugui.Gameplay
         /// <summary>统一组装切换装备流派方案后的提示文案（装备主窗与全部战前备战入口单一真相点）。</summary>
         public static string BuildSwitchToast(SwitchEquipLoadoutResponse response)
         {
-            if (response == null) return "装备方案已切换";
+            if (response == null) return UiText.Get(UiTextIds.UI_GAMEPLAY_0390);
             var snap = response.Snapshot;
             uint activeId = snap != null && snap.ActiveSchemeId > 0u ? snap.ActiveSchemeId : 1u;
             var scheme = snap?.Schemes.FirstOrDefault(s => s != null && s.SchemeId == activeId);
             var sb = new StringBuilder();
-            sb.Append(scheme != null ? $"已切换至【{SchemeDisplayName(scheme)}】" : "装备方案已切换");
+            sb.Append(scheme != null ? UiText.Format(UiTextIds.UI_GAMEPLAY_0391,SchemeDisplayName(scheme)) : UiText.Get(UiTextIds.UI_GAMEPLAY_0390));
             string missing = FormatMissingSlotsNotice(response.MissingSlots, scheme);
             if (!string.IsNullOrEmpty(missing)) sb.Append("；").Append(missing);
             if (response.LinkedNotices != null && response.LinkedNotices.Count > 0)
@@ -418,8 +419,8 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                 ? snapshot.RentPeriodDays
                 : SkillLoadoutRentPlanner.RentPeriodDays;
             uint free = EffectiveFreeSchemes(snapshot);
-            string freeTip = free < 3u ? "达 85 级自动永久免费 +1 套、" : string.Empty;
-            return $"【{slotName}】未解锁或已到期锁定（已存配置永久保留）：{freeTip}开仙途轻享卡 +2 套，或前往「装备 → 流派方案」按套租用（{unitPrice} 灵石/套/{periodDays}天，装备+战法+加点三合一共享）";
+            string freeTip = free < 3u ? UiText.Get(UiTextIds.UI_GAMEPLAY_0392) : string.Empty;
+            return UiText.Format(UiTextIds.UI_GAMEPLAY_0393,slotName,freeTip,unitPrice,periodDays);
         }
 
         /// <summary>推导战前准备期 1..7 一键换流派快捷条的完整不可变视图状态。</summary>
@@ -463,12 +464,12 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                 }
                 else if (!unlocked)
                 {
-                    label = active ? SchemeDisplayName(scheme) + "·锁" : "+ " + DefaultSchemeName(schemeId);
+                    label = active ? SchemeDisplayName(scheme) + UiText.Get(UiTextIds.UI_GAMEPLAY_0371) : "+ " + DefaultSchemeName(schemeId);
                 }
                 else
                 {
                     string shortName = FormatQuickBarLabel(scheme ?? new EquipLoadoutSchemeInfo { SchemeId = schemeId, Unlocked = true });
-                    label = missing > 0u ? $"{shortName}·缺{missing}" : shortName;
+                    label = missing > 0u ? UiText.Format(UiTextIds.UI_GAMEPLAY_0394,shortName,missing) : shortName;
                 }
 
                 PreBattleLoadoutClickKind clickKind;
@@ -499,8 +500,8 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             }
 
             string headerText = synced
-                ? $"战前流派 · 当前：{FormatTabLabel(activeScheme ?? new EquipLoadoutSchemeInfo { SchemeId = activeId, Unlocked = activeId <= unlockedCount }, true)}"
-                : (loading ? "战前流派 · 同步中…" : "战前流派 · 未同步");
+                ? UiText.Format(UiTextIds.UI_GAMEPLAY_0395,FormatTabLabel(activeScheme ?? new EquipLoadoutSchemeInfo { SchemeId = activeId, Unlocked = activeId <= unlockedCount }, true))
+                : (loading ? UiText.Get(UiTextIds.UI_GAMEPLAY_0396) : UiText.Get(UiTextIds.UI_GAMEPLAY_0397));
 
             string statusText = string.Empty;
             bool statusIsError = false;
@@ -511,34 +512,34 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             }
             else if (battleLocked)
             {
-                statusText = "即将进入战局，已锁定换装";
+                statusText = UiText.Get(UiTextIds.UI_GAMEPLAY_0398);
             }
             else if (hasPendingUnlock)
             {
-                statusText = "方案席位确认中，暂不可切换";
+                statusText = UiText.Get(UiTextIds.UI_GAMEPLAY_0399);
                 statusIsError = true;
             }
             else if (switching)
             {
-                statusText = "正在切换整套流派（装备/战法/加点/灵宠/阵法）…";
+                statusText = UiText.Get(UiTextIds.UI_GAMEPLAY_0400);
             }
             else if (!synced)
             {
-                statusText = loading ? "正在同步装备流派方案…" : "点击右侧刷新流派方案";
+                statusText = loading ? UiText.Get(UiTextIds.UI_GAMEPLAY_0401) : UiText.Get(UiTextIds.UI_GAMEPLAY_0402);
             }
             else if (activeScheme != null && !activeScheme.Unlocked)
             {
-                statusText = "当前方案已到期锁定（只锁不删），可切回已解锁方案或续期恢复";
+                statusText = UiText.Get(UiTextIds.UI_GAMEPLAY_0403);
                 statusIsError = true;
             }
             else if (activeScheme != null && activeScheme.MissingCount > 0u)
             {
-                statusText = $"当前方案缺 {activeScheme.MissingCount} 槽装备，切换将跳过缺失槽";
+                statusText = UiText.Format(UiTextIds.UI_GAMEPLAY_0404,activeScheme.MissingCount);
                 statusIsError = true;
             }
             else
             {
-                statusText = $"点选 1..{maxSlots} 一键切整套流派（装备/战法/加点/灵宠/阵法）";
+                statusText = UiText.Format(UiTextIds.UI_GAMEPLAY_0405,maxSlots);
             }
 
             return new PreBattleLoadoutBarState(
@@ -550,23 +551,23 @@ namespace MmorpgClient.UI.Ugui.Gameplay
         public static string FormatCompactSlotLabel(PreBattleLoadoutSlotView slot, bool narrow)
         {
             if (slot == null) return string.Empty;
-            if (narrow && !slot.Unlocked && !slot.Active) return "+方案" + slot.SchemeId;
+            if (narrow && !slot.Unlocked && !slot.Active) return UiText.Get(UiTextIds.UI_GAMEPLAY_0406) + slot.SchemeId;
             return slot.Label;
         }
 
         public static string FormatLinkedPetLabel(IReadOnlyList<EquipLoadoutLinkedPetOption> pets, ulong selectedPetId)
         {
-            if (selectedPetId == 0UL) return "不联动灵宠";
+            if (selectedPetId == 0UL) return UiText.Get(UiTextIds.UI_GAMEPLAY_0407);
             if (pets != null)
             {
                 for (int i = 0; i < pets.Count; ++i)
                 {
                     var p = pets[i];
                     if (p != null && p.PetId == selectedPetId)
-                        return string.IsNullOrWhiteSpace(p.Name) ? $"灵宠#{p.PetTableId}" : p.Name;
+                        return string.IsNullOrWhiteSpace(p.Name) ? UiText.Format(UiTextIds.GAME_CORELOOP_0389,p.PetTableId) : p.Name;
                 }
             }
-            return "已不在栏(点重选)";
+            return UiText.Get(UiTextIds.UI_GAMEPLAY_0408);
         }
 
         public static ulong CycleLinkedPet(IReadOnlyList<EquipLoadoutLinkedPetOption> pets, ulong currentPetId)
@@ -584,7 +585,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
 
         public static string FormatLinkedFormationLabel(IReadOnlyList<EquipLoadoutLinkedOption> formations, uint selectedFormationId)
         {
-            if (selectedFormationId == 0u) return "不联动阵法";
+            if (selectedFormationId == 0u) return UiText.Get(UiTextIds.UI_GAMEPLAY_0409);
             if (formations != null)
             {
                 for (int i = 0; i < formations.Count; ++i)

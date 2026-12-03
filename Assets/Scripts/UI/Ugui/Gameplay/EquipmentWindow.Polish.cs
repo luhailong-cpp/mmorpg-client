@@ -7,6 +7,7 @@ using MmorpgClient.UI.Ugui.Skills;
 using UnityEngine;
 using UnityEngine.UI;
 using static MmorpgClient.UI.Ugui.Gameplay.EquipmentUiArt;
+using MmorpgClient.Localization;
 
 namespace MmorpgClient.UI.Ugui.Gameplay
 {
@@ -68,17 +69,17 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             var items = OwnedEquipment().Where(i => i.FixedAffixSlots.Count > 0 && i.Artifact == null).ToList();
             var audit = EquipmentScreenModel.BuildQualityAudit(items);
             string auditText = audit.PolishableSlots == 0
-                ? "工坊品相健检：暂无可打磨词条"
-                : $"工坊健检：极品 {audit.SupremeSlots}/{audit.PolishableSlots}"
-                    + (audit.ExemptSpeedSlots > 0 ? $" · 速度豁免 {audit.ExemptSpeedSlots}" : string.Empty)
+                ? UiText.Get(UiTextIds.UI_GAMEPLAY_0735)
+                : UiText.Format(UiTextIds.UI_GAMEPLAY_0736,audit.SupremeSlots,audit.PolishableSlots)
+                    + (audit.ExemptSpeedSlots > 0 ? UiText.Format(UiTextIds.UI_GAMEPLAY_0737,audit.ExemptSpeedSlots) : string.Empty)
                     + (audit.WorstCaseSandNeeded > 0
-                        ? $" · 满极品至多需 {audit.WorstCaseSandNeeded} 砂/{audit.WorstCaseGoldNeeded} 银"
-                        : " · 已全满极品");
+                        ? UiText.Format(UiTextIds.UI_GAMEPLAY_0738,audit.WorstCaseSandNeeded,audit.WorstCaseGoldNeeded)
+                        : UiText.Get(UiTextIds.UI_GAMEPLAY_0739));
             Label(_body, "PolishAuditSummary", auditText, 1660, 272, 1140, 62, 30, true,
                 audit.WorstCaseSandNeeded == 0 && audit.PolishableSlots > 0 ? SeasonEconomyUiArt.GoldHighlight : Ink);
             if (audit.LowestItemId != 0)
             {
-                Button(_body, "PolishJumpLowest", "定位最低品相", 2810, 270, 450, () =>
+                Button(_body, "PolishJumpLowest", UiText.Get(UiTextIds.UI_GAMEPLAY_0740), 2810, 270, 450, () =>
                 {
                     if (_craft.Busy || _craft.Pending) return;
                     _polishItemId = audit.LowestItemId;
@@ -90,7 +91,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                     Render();
                 }, false, !_craft.Busy && !_craft.Pending);
             }
-            Button(_body, "PolishOddsButton", "品相概率", 3280, 270, 500, () =>
+            Button(_body, "PolishOddsButton", UiText.Get(UiTextIds.UI_GAMEPLAY_0741), 3280, 270, 500, () =>
             {
                 _modal = Modal.PolishOdds;
                 Render();
@@ -98,7 +99,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             });
 
             Panel(_body, "PolishItemsPaper", 130, 415, 860, 965);
-            Label(_body, "PolishItemsTitle", "选择打磨装备", 200, 465, 720, 70, 48, color: Jade);
+            Label(_body, "PolishItemsTitle", UiText.Get(UiTextIds.UI_GAMEPLAY_0742), 200, 465, 720, 70, 48, color: Jade);
             if (_polishItemId == 0 || !items.Any(i => i.ItemId == _polishItemId))
             {
                 _polishItemId = items.FirstOrDefault()?.ItemId ?? 0;
@@ -126,23 +127,23 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                     var badgeImg = QdaoUguiFactory.CreateImage("PolishItemTradeBadge", row.transform, 620, 36, 56, 56, tbBadge, false);
                     badgeImg.preserveAspect = true;
                 }
-                string bindText = item.Bound ? "仅自用" : "可交易";
-                Label(row.transform, "PolishItemLabel", $"{Name(item)}\n{item.EquipLevel}级 · {bindText}", 145, 15, tbBadge != null ? 465 : 530, 115, 36, true);
+                string bindText = item.Bound ? UiText.Get(UiTextIds.UI_GAMEPLAY_0743) : UiText.Get(UiTextIds.UI_CORELOOP_0094);
+                Label(row.transform, "PolishItemLabel", UiText.Format(UiTextIds.UI_GAMEPLAY_0744,Name(item),item.EquipLevel,bindText), 145, 15, tbBadge != null ? 465 : 530, 115, 36, true);
             }
             if (items.Count == 0)
-                Label(_body, "PolishItemsEmpty", "暂无可打磨的固定词条装备", 210, 680, 700, 160, 42, true, Muted);
+                Label(_body, "PolishItemsEmpty", UiText.Get(UiTextIds.UI_GAMEPLAY_0745), 210, 680, 700, 160, 42, true, Muted);
 
             var current = items.FirstOrDefault(i => i.ItemId == _polishItemId);
             Panel(_body, "PolishSlotsPaper", 1030, 415, 1180, 965);
-            Label(_body, "PolishSlotsTitle", "词条品相与重铸", 1110, 465, 980, 70, 48, color: Jade);
+            Label(_body, "PolishSlotsTitle", UiText.Get(UiTextIds.UI_GAMEPLAY_0746), 1110, 465, 980, 70, 48, color: Jade);
             if (current == null)
             {
-                Label(_body, "PolishNoItemHint", "先在左侧选择一件已打造装备，再点选需要打磨或更换的词条槽。", 1110, 620, 1000, 260, 44, true, Muted);
+                Label(_body, "PolishNoItemHint", UiText.Get(UiTextIds.UI_GAMEPLAY_0747), 1110, 620, 1000, 260, 44, true, Muted);
                 return;
             }
 
             Icon(_body, current, 1110, 550, 180);
-            string header = $"{Name(current)} · {current.EquipLevel}级 · {(current.Bound ? "仅自用" : "可交易")}";
+            string header = UiText.Format(UiTextIds.UI_GAMEPLAY_0748,Name(current),current.EquipLevel,(current.Bound ? UiText.Get(UiTextIds.UI_GAMEPLAY_0743) : UiText.Get(UiTextIds.UI_CORELOOP_0094)));
             bool hasSignature = !string.IsNullOrWhiteSpace(current.CrafterName);
             Label(_body, "PolishCurrentItem", header, 1320, 556, 820, hasSignature ? 84 : 175, 40, true);
             if (hasSignature)
@@ -172,14 +173,14 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                 bool selected = slot.Slot == _polishSlot;
                 float y = 760 + i * 285;
                 string summary = affix == null
-                    ? $"{EquipmentScreenModel.PoolName(slot.Pool)} {slot.Slot}：空位（请先在打造页安装词条）"
+                    ? UiText.Format(UiTextIds.UI_GAMEPLAY_0749,EquipmentScreenModel.PoolName(slot.Pool),slot.Slot)
                     : $"{EquipmentScreenModel.PoolName(slot.Pool)}：{affix.Name} {EquipmentScreenModel.AffixValue(affix)}{EquipmentScreenModel.FormatAffixQualityTag(affix)}";
                 if (affix != null)
                 {
                     string pity = EquipmentScreenModel.FormatPolishPity(affix);
                     if (!string.IsNullOrEmpty(pity)) summary += "\n" + pity;
-                    else if (affix.PolishExempt) summary += "\n速度词条固定满值，无需打磨";
-                    else if (affix.QualityTier >= 5) summary += "\n已达最高极品品相（100%）";
+                    else if (affix.PolishExempt) summary += UiText.Get(UiTextIds.UI_GAMEPLAY_0750);
+                    else if (affix.QualityTier >= 5) summary += UiText.Get(UiTextIds.UI_GAMEPLAY_0751);
                 }
                 ChoiceRow(_body, "PolishSlot_" + slot.Slot, summary, 1100, y, 1040, 165, () =>
                 {
@@ -208,7 +209,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                         SeasonEconomyUiArt.DrawPolishPityBar(_body, "PolishSlotPityBar_" + slot.Slot,
                             1358, y + 188, 360, 44, affix.PolishPityCount, affix.PolishPityLimit);
                     }
-                    Button(_body, "PolishReforgeBtn_" + slot.Slot, "更换词条", 1740, y + 170, 400, () =>
+                    Button(_body, "PolishReforgeBtn_" + slot.Slot, UiText.Get(UiTextIds.UI_GAMEPLAY_0752), 1740, y + 170, 400, () =>
                     {
                         if (WriteBlocked) return;
                         _polishSlot = slot.Slot;
@@ -224,7 +225,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             var selectedSlot = slots.FirstOrDefault(s => s.Slot == _polishSlot);
             var selectedAffix = selectedSlot?.Selected;
             Panel(_body, "PolishDeskPaper", 2250, 415, 1580, 965);
-            Label(_body, "PolishDeskTitle", "淬炼打磨台", 2330, 465, 980, 70, 48, color: Jade);
+            Label(_body, "PolishDeskTitle", UiText.Get(UiTextIds.UI_GAMEPLAY_0753), 2330, 465, 980, 70, 48, color: Jade);
             if (selectedAffix != null && selectedAffix.QualityTier > 0)
             {
                 var deskTag = SeasonEconomyUiArt.LoadCraftControl(SeasonEconomyUiArt.QualityTagKey(selectedAffix.QualityTier));
@@ -237,7 +238,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                     deskTagLbl.alignment = TMPro.TextAlignmentOptions.Center;
                 }
             }
-            Label(_body, "PolishTierLadder", "品相阶梯：凡品 80% → 良品 85% → 上品 90% → 珍品 95% → 极品 100%\n只升不降 · 累计第 8 次必出极品",
+            Label(_body, "PolishTierLadder", UiText.Get(UiTextIds.UI_GAMEPLAY_0754),
                 2330, 542, 1420, 92, 34, true, Muted);
             if (selectedAffix != null && !selectedAffix.PolishExempt && selectedAffix.QualityTier < 5 && selectedAffix.PolishPityLimit > 0)
             {
@@ -250,17 +251,17 @@ namespace MmorpgClient.UI.Ugui.Gameplay
 
             if (selectedAffix == null)
             {
-                Label(_body, "PolishSlotEmptyHint", "所选槽位尚未安装词条，无法打磨。", 2330, 710, 1420, 120, 42, true, Muted);
+                Label(_body, "PolishSlotEmptyHint", UiText.Get(UiTextIds.UI_GAMEPLAY_0755), 2330, 710, 1420, 120, 42, true, Muted);
                 return;
             }
             if (selectedAffix.PolishExempt)
             {
-                Label(_body, "PolishExemptHint", "速度词条固定满值，不参与品相随机与打磨消耗。", 2330, 710, 1420, 120, 42, true, Jade);
+                Label(_body, "PolishExemptHint", UiText.Get(UiTextIds.UI_GAMEPLAY_0756), 2330, 710, 1420, 120, 42, true, Jade);
                 return;
             }
             if (selectedAffix.QualityTier >= 5)
             {
-                Label(_body, "PolishMaxHint", "该词条已达极品（100% 满值），无需继续打磨；如需换流派可点左侧「更换词条」，品相 100% 保留。",
+                Label(_body, "PolishMaxHint", UiText.Get(UiTextIds.UI_GAMEPLAY_0757),
                     2330, 710, 1420, 160, 42, true, Jade);
                 return;
             }
@@ -283,7 +284,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             bool hasCharm = EquipmentScreenModel.OwnedCount(_client?.CharacterBag, _client?.Equipment,
                 MmorpgClient.Game.SpiritShop.SpiritShopModels.ItemStarGuaranteeCharm) > 0;
             float charmBtnWidth = hasCharm ? 1420f : 960f;
-            var charmBtn = Button(_body, "PolishCharmToggle", _polishUseCharm ? "✓ 已选：定星保底符（必出极品）" : "使用定星保底符（仅自用 · 必出极品）",
+            var charmBtn = Button(_body, "PolishCharmToggle", _polishUseCharm ? UiText.Get(UiTextIds.UI_GAMEPLAY_0758) : UiText.Get(UiTextIds.UI_GAMEPLAY_0759),
                 2330, 684, charmBtnWidth, () =>
                 {
                     if (_craft.Busy || _craft.Pending) return;
@@ -301,7 +302,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             }
             if (!hasCharm)
             {
-                Button(_body, "PolishBuyCharmShortcut", "百宝阁补符", 3310, 684, 440, () =>
+                Button(_body, "PolishBuyCharmShortcut", UiText.Get(UiTextIds.UI_GAMEPLAY_0760), 3310, 684, 440, () =>
                 {
                     Hide();
                     MmorpgClient.UI.Ugui.SpiritShop.SpiritShopUiRoot.Instance?.OpenTab(
@@ -319,7 +320,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                 bImg.preserveAspect = true;
                 modeStartX = 2408f;
             }
-            (uint tier, string label)[] batchModes = { (0u, "单次打磨"), (3u, "连磨→上品"), (4u, "连磨→珍品"), (5u, "连磨→极品") };
+            (uint tier, string label)[] batchModes = { (0u, UiText.Get(UiTextIds.UI_GAMEPLAY_0761)), (3u, UiText.Get(UiTextIds.UI_GAMEPLAY_0762)), (4u, UiText.Get(UiTextIds.UI_GAMEPLAY_0763)), (5u, UiText.Get(UiTextIds.UI_GAMEPLAY_0764)) };
             float pillW = (3750f - modeStartX - 36f) / 4f;
             for (int m = 0; m < batchModes.Length; ++m)
             {
@@ -348,13 +349,13 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                     SeasonEconomyUiArt.CreateSlicedOrSimple(_body, "PolishFreeProxyBadge",
                         3248, 472, 236, 56, freeBadge, Color.white);
                     var freeLbl = Label(_body, "PolishFreeProxyBadgeText",
-                        "同队免税", 3272, 472, 188, 56, 28, false, SeasonEconomyUiArt.GoldText);
+                        UiText.Get(UiTextIds.UI_GAMEPLAY_0765), 3272, 472, 188, 56, 28, false, SeasonEconomyUiArt.GoldText);
                     freeLbl.fontStyle = TMPro.FontStyles.Bold;
                     freeLbl.alignment = TMPro.TextAlignmentOptions.Center;
                 }
             }
             string masterLabel = _polishProxyMasterId == 0
-                ? "当前方式：亲自打磨（点击切换全区名匠24小时代打）"
+                ? UiText.Get(UiTextIds.UI_GAMEPLAY_0766)
                 : FormatSelectedForgeMaster(forgeMasters, _polishProxyMasterId);
             Button(_body, "PolishProxyCycle", masterLabel, 2330, 915, 700, () =>
             {
@@ -363,12 +364,12 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                 RequestPolishPreview(current, selectedSlot);
                 Render();
             }, _polishProxyMasterId != 0, !_craft.Busy && !_craft.Pending);
-            Button(_body, "PolishProxyRefresh", "刷新名匠", 3045, 915, 350, () =>
+            Button(_body, "PolishProxyRefresh", UiText.Get(UiTextIds.UI_GAMEPLAY_0767), 3045, 915, 350, () =>
             {
                 SkillCraftClient.Instance?.RefreshProxyStalls();
                 Render();
             });
-            Button(_body, "PolishOpenStalls", "名匠摊位", 3405, 915, 350, () =>
+            Button(_body, "PolishOpenStalls", UiText.Get(UiTextIds.UI_GAMEPLAY_0768), 3405, 915, 350, () =>
             {
                 Hide();
                 SkillUiRoot.OpenProxyStalls();
@@ -377,7 +378,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             var preview = _craft.Preview;
             string previewText = EquipmentScreenModel.FormatCraftPreviewSummary(preview);
             if (preview != null && !preview.Available && preview.UnavailableTip != 0)
-                previewText += "\n" + PlayerFeaturesClient.DescribeEquipTip("不可打磨", new TipInfoMessage { Id = preview.UnavailableTip });
+                previewText += "\n" + PlayerFeaturesClient.DescribeEquipTip(UiText.Get(UiTextIds.UI_GAMEPLAY_0769), new TipInfoMessage { Id = preview.UnavailableTip });
             string lastRecap = EquipmentScreenModel.FormatPolishReceiptSummary(_craft.LastApplied);
             if (!string.IsNullOrEmpty(lastRecap))
                 previewText += "\n" + lastRecap;
@@ -386,7 +387,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
 
             if (_craft.RequiresBindConfirmation)
             {
-                Button(_body, "PolishBindConfirmOpen", "允许混用绑定材料（二次确认）", 2330, 1215, 840, () =>
+                Button(_body, "PolishBindConfirmOpen", UiText.Get(UiTextIds.UI_GAMEPLAY_0770), 2330, 1215, 840, () =>
                 {
                     _bindConfirmForReforge = false;
                     _bindConfirmAcknowledged = false;
@@ -395,8 +396,8 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                 }, true, !WriteBlocked);
             }
             bool canPolish = _craft.CanCommit && !WriteBlocked && matchingChoice;
-            string commitLabel = _craft.Busy ? "打磨中…" : (_polishTargetTier != 0
-                ? $"智能连磨→{EquipmentScreenModel.QualityTierName(_polishTargetTier)}" : "打磨一次");
+            string commitLabel = _craft.Busy ? UiText.Get(UiTextIds.UI_GAMEPLAY_0771) : (_polishTargetTier != 0
+                ? UiText.Format(UiTextIds.UI_GAMEPLAY_0772,EquipmentScreenModel.QualityTierName(_polishTargetTier)) : UiText.Get(UiTextIds.UI_GAMEPLAY_0773));
             Button(_body, "PolishCommit", commitLabel, 3190, 1215, 560,
                 () => { if (canPolish) _craft.Commit(); }, true, canPolish);
         }
@@ -429,17 +430,17 @@ namespace MmorpgClient.UI.Ugui.Gameplay
         private static string FormatSelectedForgeMaster(List<CraftProxyStallInfo> masters, ulong id)
         {
             var found = masters.FirstOrDefault(m => m.MasterPlayerId == id);
-            if (found == null) return $"代打宗师 #{id}（点击切换 / 刷新）";
-            string feeLabel = found.ViewerGetsFreeProxy ? "同队0费情义" : $"{found.ProxyForgeFeeGold} 银两";
-            return $"名匠代打：{found.MasterName}（极品率 {EquipDisplay.FormatSuccessRate(found.TopQualityRateBps)} · {feeLabel}）";
+            if (found == null) return UiText.Format(UiTextIds.UI_GAMEPLAY_0774,id);
+            string feeLabel = found.ViewerGetsFreeProxy ? UiText.Get(UiTextIds.UI_GAMEPLAY_0775) : UiText.Format(UiTextIds.UI_GAMEPLAY_0776,found.ProxyForgeFeeGold);
+            return UiText.Format(UiTextIds.UI_GAMEPLAY_0777,found.MasterName,EquipDisplay.FormatSuccessRate(found.TopQualityRateBps),feeLabel);
         }
 
         private void RenderPolishOddsModal()
         {
-            Label(_modalLayer, "PolishOddsTitle", "装备词条品相概率公示", 750, 210, 2380, 100, 62, color: Jade);
+            Label(_modalLayer, "PolishOddsTitle", UiText.Get(UiTextIds.UI_GAMEPLAY_0778), 750, 210, 2380, 100, 62, color: Jade);
             TextLines(_modalLayer, "PolishOddsLines", EquipmentScreenModel.FormatQualityOddsLines(_craft.Rules),
                 750, 350, 2400, 860, 42);
-            Button(_modalLayer, "PolishOddsClose", "我知道了", 1620, 1280, 700, CloseModal, true);
+            Button(_modalLayer, "PolishOddsClose", UiText.Get(UiTextIds.UI_GAMEPLAY_0779), 1620, 1280, 700, CloseModal, true);
         }
 
         private void RenderReforgeModal()
@@ -447,10 +448,10 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             var item = FindItem(_polishItemId);
             var position = item?.FixedAffixSlots.FirstOrDefault(s => s.Slot == _polishSlot);
             var currentAffix = position?.Selected;
-            Label(_modalLayer, "ReforgeTitle", "更换词条（无损保留品相）", 750, 195, 2380, 90, 60, color: Jade);
+            Label(_modalLayer, "ReforgeTitle", UiText.Get(UiTextIds.UI_GAMEPLAY_0780), 750, 195, 2380, 90, 60, color: Jade);
             Label(_modalLayer, "ReforgeBanner",
-                currentAffix == null ? "当前槽位无词条" :
-                $"当前：{currentAffix.Name} {EquipmentScreenModel.AffixValue(currentAffix)}{EquipmentScreenModel.FormatAffixQualityTag(currentAffix)}  |  更换词条 100% 保留当前品相与保底进度",
+                currentAffix == null ? UiText.Get(UiTextIds.UI_GAMEPLAY_0781) :
+                UiText.Format(UiTextIds.UI_GAMEPLAY_0782,currentAffix.Name,EquipmentScreenModel.AffixValue(currentAffix),EquipmentScreenModel.FormatAffixQualityTag(currentAffix)),
                 750, 300, 2400, 80, 38, true, Jade);
 
             var candidates = _craft.Rules?.Affixes
@@ -461,7 +462,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             {
                 var affix = candidates[i];
                 bool occupied = item != null && item.FixedAffixSlots.Any(s => s.Selected?.AffixId == affix.AffixId);
-                string label = $"{affix.Name}  {EquipmentScreenModel.AffixValue(affix)}" + (occupied ? "（本件已有）" : "");
+                string label = $"{affix.Name}  {EquipmentScreenModel.AffixValue(affix)}" + (occupied ? UiText.Get(UiTextIds.UI_GAMEPLAY_0783) : "");
                 ChoiceRow(list, "ReforgeOption_" + affix.AffixId, label, 5, i * 155, 1190, 138, () =>
                 {
                     if (_craft.Busy || _craft.Pending) return;
@@ -475,13 +476,13 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             var preview = _craft.Preview;
             string costText = EquipmentScreenModel.FormatCraftPreviewSummary(preview);
             if (preview != null && !preview.Available && preview.UnavailableTip != 0)
-                costText += "\n" + PlayerFeaturesClient.DescribeEquipTip("不可更换", new TipInfoMessage { Id = preview.UnavailableTip });
+                costText += "\n" + PlayerFeaturesClient.DescribeEquipTip(UiText.Get(UiTextIds.UI_GAMEPLAY_0784), new TipInfoMessage { Id = preview.UnavailableTip });
             Label(_modalLayer, "ReforgePreviewCost", costText, 2080, 430, 1080, 520, 38, true,
                 preview?.Available == true ? Jade : Danger);
 
             if (_craft.RequiresBindConfirmation)
             {
-                Button(_modalLayer, "ReforgeBindConfirmOpen", "允许混用绑定材料（二次确认）", 2080, 1020, 1020, () =>
+                Button(_modalLayer, "ReforgeBindConfirmOpen", UiText.Get(UiTextIds.UI_GAMEPLAY_0770), 2080, 1020, 1020, () =>
                 {
                     _bindConfirmForReforge = true;
                     _bindConfirmAcknowledged = false;
@@ -495,14 +496,14 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                 && preview.Choice.ItemId == _polishItemId && preview.Choice.AffixSlot == _polishSlot
                 && preview.Choice.AffixId == _reforgeTargetAffixId
                 && preview.Choice.AllowBoundMaterials == _reforgeAllowBound;
-            Button(_modalLayer, "ReforgeCancel", "取消", 870, 1280, 700, CloseModal);
-            Button(_modalLayer, "ReforgeCommit", _craft.Busy ? "更换中…" : "确认更换", 2280, 1280, 850,
+            Button(_modalLayer, "ReforgeCancel", UiText.Get(UiTextIds.COMMON_CANCEL), 870, 1280, 700, CloseModal);
+            Button(_modalLayer, "ReforgeCommit", _craft.Busy ? UiText.Get(UiTextIds.UI_GAMEPLAY_0785) : UiText.Get(UiTextIds.UI_GAMEPLAY_0786), 2280, 1280, 850,
                 () => { if (canCommit) _craft.Commit(); }, true, canCommit);
         }
 
         private void RenderBindConfirmModal()
         {
-            Label(_modalLayer, "BindConfirmTitle", "转为仅自用二次确认", 750, 190, 2380, 90, 64, color: Danger);
+            Label(_modalLayer, "BindConfirmTitle", UiText.Get(UiTextIds.UI_GAMEPLAY_0787), 750, 190, 2380, 90, 64, color: Danger);
             var alertBanner = SeasonEconomyUiArt.LoadTradeSlice("diff_alert_banner");
             if (alertBanner != null)
                 SeasonEconomyUiArt.CreateSlicedOrSimple(_modalLayer, "BindConfirmAlertBanner", 760, 286, 2380, 96,
@@ -513,13 +514,13 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             {
                 var tImg = QdaoUguiFactory.CreateImage("BindConfirmFromT", _modalLayer, 1520, 296, 76, 76, badgeT, false);
                 tImg.preserveAspect = true;
-                var arrow = Label(_modalLayer, "BindConfirmArrow", "可交易 T  →  永久仅自用 B", 1620, 306, 620, 56, 38, false, Danger);
+                var arrow = Label(_modalLayer, "BindConfirmArrow", UiText.Get(UiTextIds.UI_GAMEPLAY_0788), 1620, 306, 620, 56, 38, false, Danger);
                 arrow.alignment = TMPro.TextAlignmentOptions.Center;
                 var bImg = QdaoUguiFactory.CreateImage("BindConfirmToB", _modalLayer, 2260, 296, 76, 76, badgeB, false);
                 bImg.preserveAspect = true;
             }
             Label(_modalLayer, "BindConfirmBody",
-                "当前装备为【可交易 T】状态；系统默认仅消耗可交易材料，当前可交易材料不足。\n\n若主动混用绑定材料（B），该装备将立即转为【绑定仅自用 B】，不可再挂集市或当面交易。",
+                UiText.Get(UiTextIds.UI_GAMEPLAY_0789),
                 760, 404, 1500, 320, 42, true, Ink);
 
             // 右侧官方小额「解封剥离符」边界明示卡片（不洗白 B 材料）
@@ -530,13 +531,13 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                 var uImg = QdaoUguiFactory.CreateImage("BindConfirmUnsealIcon", _modalLayer, 2336, 444, 150, 150, unsealSprite, false);
                 uImg.preserveAspect = true;
             }
-            Label(_modalLayer, "BindConfirmUnsealTitle", "解封剥离符规则", 2506, 434, 600, 58, 40, false, Jade);
+            Label(_modalLayer, "BindConfirmUnsealTitle", UiText.Get(UiTextIds.UI_GAMEPLAY_0790), 2506, 434, 600, 58, 40, false, Jade);
             Label(_modalLayer, "BindConfirmUnsealDesc",
-                "后续如需重新交易，仅可使用「解封剥离符」清空全部绑定养成，仅恢复纯 T 原胚；绝不会将 B 材料或绑定词条洗白为可交易。",
+                UiText.Get(UiTextIds.UI_GAMEPLAY_0791),
                 2506, 496, 600, 210, 32, true, Muted);
 
             Button(_modalLayer, "BindConfirmToggle",
-                _bindConfirmAcknowledged ? "✓ 我已知晓：混用绑定料后装备转为绑定，后续仅可剥离回纯 T 原胚" : "□ 我已知晓并允许混用绑定材料（装备将变为绑定仅自用）",
+                _bindConfirmAcknowledged ? UiText.Get(UiTextIds.UI_GAMEPLAY_0792) : UiText.Get(UiTextIds.UI_GAMEPLAY_0793),
                 760, 770, 2380, () =>
                 {
                     _bindConfirmAcknowledged = !_bindConfirmAcknowledged;
@@ -544,7 +545,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                 }, _bindConfirmAcknowledged);
 
             // 错位防手滑布局：左侧取消，右侧「长按 2 秒确认绑定」轨道
-            Button(_modalLayer, "BindConfirmCancel", "返回检查", 820, 1180, 680, () =>
+            Button(_modalLayer, "BindConfirmCancel", UiText.Get(UiTextIds.UI_GAMEPLAY_0794), 820, 1180, 680, () =>
             {
                 _modal = _bindConfirmForReforge ? Modal.Reforge : Modal.None;
                 Render();
@@ -570,7 +571,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             fillBar.color = new Color(0.76f, 0.30f, 0.20f, 0.72f);
 
             var holdLabel = Label(holdRoot, "HoldConfirmLabel",
-                _bindConfirmAcknowledged ? "长按 2 秒确认绑定" : "请先勾选上方风险确认",
+                _bindConfirmAcknowledged ? UiText.Get(UiTextIds.UI_GAMEPLAY_0795) : UiText.Get(UiTextIds.UI_GAMEPLAY_0796),
                 30f, 0f, holdW - 60f, holdH, 42, false, Ink);
             holdLabel.alignment = TMPro.TextAlignmentOptions.Center;
 
@@ -580,8 +581,8 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                 innerW,
                 holdLabel,
                 trackImg,
-                idleLabel: "长按 2 秒确认绑定",
-                disabledLabel: "请先勾选上方风险确认",
+                idleLabel: UiText.Get(UiTextIds.UI_GAMEPLAY_0795),
+                disabledLabel: UiText.Get(UiTextIds.UI_GAMEPLAY_0796),
                 interactable: _bindConfirmAcknowledged,
                 onCompleted: () =>
                 {
@@ -603,7 +604,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                     Render();
                 });
 
-            Label(_modalLayer, "BindConfirmHoldHint", "按住不松手，进度满 2 秒后执行；松手或移出即刻取消。",
+            Label(_modalLayer, "BindConfirmHoldHint", UiText.Get(UiTextIds.UI_GAMEPLAY_0797),
                 2060, 1344, holdW, 56, 30, false, Muted).alignment = TMPro.TextAlignmentOptions.Center;
         }
 
@@ -649,7 +650,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
         private void RenderEnhanceBindConfirmModal()
         {
             var item = FindItem(_enhanceBindItemId);
-            Label(_modalLayer, "EnhanceBindTitle", "装备强化 · 混用绑定石二次确认", 750, 190, 2380, 90, 62, color: Danger);
+            Label(_modalLayer, "EnhanceBindTitle", UiText.Get(UiTextIds.UI_GAMEPLAY_0798), 750, 190, 2380, 90, 62, color: Danger);
             var alertBanner = SeasonEconomyUiArt.LoadTradeSlice("diff_alert_banner");
             if (alertBanner != null)
                 SeasonEconomyUiArt.CreateSlicedOrSimple(_modalLayer, "EnhanceBindAlertBanner", 760, 286, 2380, 96,
@@ -659,22 +660,22 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             if (badgeT != null && badgeB != null)
             {
                 QdaoUguiFactory.CreateImage("EnhanceBindFromT", _modalLayer, 1520, 296, 76, 76, badgeT, false).preserveAspect = true;
-                var arrow = Label(_modalLayer, "EnhanceBindArrow", "可交易 T  →  绑定仅自用 B", 1620, 306, 620, 56, 38, false, Danger);
+                var arrow = Label(_modalLayer, "EnhanceBindArrow", UiText.Get(UiTextIds.UI_GAMEPLAY_0799), 1620, 306, 620, 56, 38, false, Danger);
                 arrow.alignment = TMPro.TextAlignmentOptions.Center;
                 QdaoUguiFactory.CreateImage("EnhanceBindToB", _modalLayer, 2260, 296, 76, 76, badgeB, false).preserveAspect = true;
             }
             ulong tradableStone = item?.EnhanceNext?.TradableMaterialAvailable ?? 0;
             uint needStone = item?.EnhanceNext?.MaterialCount ?? 0;
             Label(_modalLayer, "EnhanceBindBody",
-                $"当前装备「{Name(item)}」为【可交易 T】；背包中可交易强化石不足（当前可用 {tradableStone} / 需求 {needStone}）。\n\n"
-                + "系统默认只消耗可交易石。无论强化成功或失败，只要消耗绑定石，装备即立刻转为【绑定仅自用 B】。日后如需重新交易，只能使用「解封剥离符」清空全部绑定养成并恢复纯 T 原胚。",
+                UiText.Format(UiTextIds.UI_GAMEPLAY_0800,Name(item),tradableStone,needStone)
+                + UiText.Get(UiTextIds.UI_GAMEPLAY_0801),
                 760, 412, 2380, 320, 42, true, Ink);
 
             Button(_modalLayer, "EnhanceBindToggle",
-                _bindConfirmAcknowledged ? "✓ 我已知晓：混用绑定强化石后装备将转为绑定仅自用" : "□ 我已知晓并允许混用绑定强化石（装备将转为绑定）",
+                _bindConfirmAcknowledged ? UiText.Get(UiTextIds.UI_GAMEPLAY_0802) : UiText.Get(UiTextIds.UI_GAMEPLAY_0803),
                 760, 776, 2380, () => { _bindConfirmAcknowledged = !_bindConfirmAcknowledged; Render(); }, _bindConfirmAcknowledged);
 
-            Button(_modalLayer, "EnhanceBindCancel", "返回检查", 820, 1180, 680, CloseModal);
+            Button(_modalLayer, "EnhanceBindCancel", UiText.Get(UiTextIds.UI_GAMEPLAY_0794), 820, 1180, 680, CloseModal);
 
             const float holdW = 1040f;
             const float holdH = 160f;
@@ -693,14 +694,14 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             fillBar.color = new Color(0.76f, 0.30f, 0.20f, 0.72f);
 
             var holdLabel = Label(holdRoot, "EnhanceHoldLabel",
-                _bindConfirmAcknowledged ? "长按 2 秒确认绑定强化" : "请先勾选上方风险确认",
+                _bindConfirmAcknowledged ? UiText.Get(UiTextIds.UI_GAMEPLAY_0804) : UiText.Get(UiTextIds.UI_GAMEPLAY_0796),
                 30f, 0f, holdW - 60f, holdH, 42, false, Ink);
             holdLabel.alignment = TMPro.TextAlignmentOptions.Center;
 
             holdRoot.gameObject.AddComponent<HoldToConfirmButtonBehaviour>().Configure(
                 fillClip, innerW, holdLabel, trackImg,
-                idleLabel: "长按 2 秒确认绑定强化",
-                disabledLabel: "请先勾选上方风险确认",
+                idleLabel: UiText.Get(UiTextIds.UI_GAMEPLAY_0804),
+                disabledLabel: UiText.Get(UiTextIds.UI_GAMEPLAY_0796),
                 interactable: _bindConfirmAcknowledged && !WriteBlocked,
                 onCompleted: () =>
                 {
@@ -709,39 +710,39 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                     _forge.Enhance(allowBoundMaterials: true);
                     Render();
                 });
-            Label(_modalLayer, "EnhanceBindHoldHint", "按住不松手，进度满 2 秒后执行；松手或移出即刻取消。",
+            Label(_modalLayer, "EnhanceBindHoldHint", UiText.Get(UiTextIds.UI_GAMEPLAY_0797),
                 2060, 1344, holdW, 56, 30, false, Muted).alignment = TMPro.TextAlignmentOptions.Center;
         }
 
         private void RenderUnsealConfirmModal()
         {
             var item = FindItem(_talismanTargetItemId);
-            Label(_modalLayer, "UnsealTitle", "解封剥离符 · 恢复纯可交易原胚", 750, 195, 2380, 90, 60, color: Jade);
+            Label(_modalLayer, "UnsealTitle", UiText.Get(UiTextIds.UI_GAMEPLAY_0805), 750, 195, 2380, 90, 60, color: Jade);
             var unsealIcon = SeasonEconomyUiArt.LoadTradeSlice("icon_unseal_talisman");
             if (unsealIcon != null)
                 QdaoUguiFactory.CreateImage("UnsealIconArt", _modalLayer, 760, 320, 220, 220, unsealIcon, false).preserveAspect = true;
             var loadoutSchemes = EquipLoadoutModel.ReferencedSchemesOf(_client?.EquipLoadouts, _talismanTargetItemId);
             string loadoutWarn = loadoutSchemes.Count == 0
                 ? string.Empty
-                : "\n· " + EquipLoadoutModel.FormatItemProtectionWarning(loadoutSchemes, "解封剥离");
+                : "\n· " + EquipLoadoutModel.FormatItemProtectionWarning(loadoutSchemes, UiText.Get(UiTextIds.UI_GAMEPLAY_0806));
             Label(_modalLayer, "UnsealDesc",
-                $"目标装备：{Name(item)}（当前强化 +{item?.EnhanceLevel ?? 0} · 绑定 B）\n\n"
-                + "· 消耗 1 张「解封剥离符」\n"
-                + "· 清空全部绑定养成：强化等级归 +0、保底清零、清空已装词条与宗师署名\n"
-                + "· 仅恢复为纯可交易（T）原胚，绝不把绑定材料洗白为可交易\n"
-                + "· 若装备上镶嵌了宝石，需先取下宝石再执行剥离" + loadoutWarn,
+                UiText.Format(UiTextIds.UI_GAMEPLAY_0807,Name(item),item?.EnhanceLevel ?? 0)
+                + UiText.Get(UiTextIds.UI_GAMEPLAY_0808)
+                + UiText.Get(UiTextIds.UI_GAMEPLAY_0809)
+                + UiText.Get(UiTextIds.UI_GAMEPLAY_0810)
+                + UiText.Get(UiTextIds.UI_GAMEPLAY_0811) + loadoutWarn,
                 1020, 315, 2100, 440, 40, true, Ink);
 
             var preview = _craft.Preview;
             string costText = EquipmentScreenModel.FormatCraftPreviewSummary(preview);
             if (preview != null && !preview.Available && preview.UnavailableTip != 0)
-                costText += "\n" + PlayerFeaturesClient.DescribeEquipTip("不可剥离", new TipInfoMessage { Id = preview.UnavailableTip });
+                costText += "\n" + PlayerFeaturesClient.DescribeEquipTip(UiText.Get(UiTextIds.UI_GAMEPLAY_0812), new TipInfoMessage { Id = preview.UnavailableTip });
             Label(_modalLayer, "UnsealPreview", costText, 760, 770, 2360, 210, 38, true, preview?.Available == true ? Jade : Danger);
 
             if (loadoutSchemes.Count > 0)
             {
                 string ackText = (_unsealLoadoutAck ? "✓ " : "□ ")
-                    + $"我已知晓：该装备正被方案【{string.Join("、", loadoutSchemes)}】引用，剥离后对应方案将出现缺件";
+                    + UiText.Format(UiTextIds.UI_GAMEPLAY_0813,string.Join("、", loadoutSchemes));
                 ChoiceRow(_modalLayer, "UnsealLoadoutAck", ackText, 760, 1015, 2360, 118,
                     () => { _unsealLoadoutAck = !_unsealLoadoutAck; Render(); },
                     selected: _unsealLoadoutAck);
@@ -753,11 +754,11 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                 && preview.Choice.ItemId == _talismanTargetItemId;
             ulong ownedUnseal = preview?.Material?.Available
                 ?? (ulong)EquipmentScreenModel.OwnedCount(_client?.CharacterBag, _client?.Equipment, 3409u);
-            Button(_modalLayer, "UnsealCancel", "返回检查", 860, 1220, 720, CloseModal);
+            Button(_modalLayer, "UnsealCancel", UiText.Get(UiTextIds.UI_GAMEPLAY_0794), 860, 1220, 720, CloseModal);
             var spiritShop = MmorpgClient.UI.Ugui.SpiritShop.SpiritShopUiRoot.Instance;
             if (ownedUnseal == 0 && spiritShop?.Client?.IsSupported == true)
             {
-                Button(_modalLayer, "UnsealBuyInShop", "百宝阁购买剥离符", 1640, 1220, 480, () =>
+                Button(_modalLayer, "UnsealBuyInShop", UiText.Get(UiTextIds.UI_GAMEPLAY_0814), 1640, 1220, 480, () =>
                 {
                     CloseModal();
                     Hide();
@@ -765,7 +766,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                         MmorpgClient.Game.SpiritShop.SpiritShopModels.GoodsUnsealTalisman);
                 }, primary: false, enabled: !WriteBlocked);
             }
-            Button(_modalLayer, "UnsealCommit", _craft.Busy ? "剥离中…" : "确认剥离为纯 T 原胚", 2160, 1220, 960,
+            Button(_modalLayer, "UnsealCommit", _craft.Busy ? UiText.Get(UiTextIds.UI_GAMEPLAY_0815) : UiText.Get(UiTextIds.UI_GAMEPLAY_0816), 2160, 1220, 960,
                 () => { if (canCommit) _craft.Commit(); }, true, canCommit);
         }
 
@@ -805,7 +806,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                 var frameImg = QdaoUguiFactory.CreateImage("InheritPanel09Art", _modalLayer, x0, y0, w, h, panelSprite, false);
                 frameImg.preserveAspect = true;
 
-                var titleLbl = Label(_modalLayer, "InheritTitle", "流派副套继承",
+                var titleLbl = Label(_modalLayer, "InheritTitle", UiText.Get(UiTextIds.UI_GAMEPLAY_0425),
                     x0 + 680f * s, y0 + 22f * s, 572f * s, 74f * s, 56f, false, Cream);
                 titleLbl.alignment = TMPro.TextAlignmentOptions.Center;
 
@@ -819,11 +820,11 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                 closeBtn.onClick.AddListener(CloseModal);
 
                 // 左槽：源装备（中心 494, 356）
-                Label(_modalLayer, "InheritSrcHeading", "源装备", x0 + 304f * s, y0 + 190f * s, 260f * s, 44f * s, 40f, false, Jade);
+                Label(_modalLayer, "InheritSrcHeading", UiText.Get(UiTextIds.UI_GAMEPLAY_0817), x0 + 304f * s, y0 + 190f * s, 260f * s, 44f * s, 40f, false, Jade);
                 if (sources.Count > 1)
                 {
                     int curIdx = Math.Max(0, sources.FindIndex(sItem => sItem.ItemId == _inheritSourceItemId));
-                    Button(_modalLayer, "InheritSrcCycle", $"切换源装备 ({curIdx + 1}/{sources.Count})",
+                    Button(_modalLayer, "InheritSrcCycle", UiText.Format(UiTextIds.UI_GAMEPLAY_0818,curIdx + 1,sources.Count),
                         x0 + 470f * s, y0 + 186f * s, 240f * s, () =>
                         {
                             if (_craft.Busy || _craft.Pending) return;
@@ -837,14 +838,14 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                 {
                     Icon(_modalLayer, selectedSource, x0 + 422f * s, y0 + 284f * s, 144f * s);
                     string srcPity = selectedSource.EnhanceNext?.PityLimit > 0
-                        ? $"保底 {selectedSource.EnhancePityCount}/{selectedSource.EnhanceNext.PityLimit}"
-                        : (selectedSource.Bound ? "绑定" : "可交易");
+                        ? UiText.Format(UiTextIds.UI_GAMEPLAY_0819,selectedSource.EnhancePityCount,selectedSource.EnhanceNext.PityLimit)
+                        : (selectedSource.Bound ? UiText.Get(UiTextIds.UI_CORELOOP_0095) : UiText.Get(UiTextIds.UI_CORELOOP_0094));
                     Label(_modalLayer, "InheritSrcFooter", $"{Name(selectedSource)} +{selectedSource.EnhanceLevel}  ·  {srcPity}",
                         x0 + 278f * s, y0 + 476f * s, 434f * s, 48f * s, 32f, false, Ink);
                 }
                 else
                 {
-                    var emptyLbl = Label(_modalLayer, "InheritSrcEmpty", "无更高强化\n同部位源装备",
+                    var emptyLbl = Label(_modalLayer, "InheritSrcEmpty", UiText.Get(UiTextIds.UI_GAMEPLAY_0820),
                         x0 + 360f * s, y0 + 312f * s, 270f * s, 100f * s, 32f, true, Muted);
                     emptyLbl.alignment = TMPro.TextAlignmentOptions.Center;
                 }
@@ -858,37 +859,37 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                 }
                 ulong ownedTalisman = preview?.Material?.Available
                     ?? (ulong)EquipmentScreenModel.OwnedCount(_client?.CharacterBag, _client?.Equipment, 3410u);
-                string consumeText = $"消耗道具\n流派副套继承符 ×1（持有 {ownedTalisman}）";
+                string consumeText = UiText.Format(UiTextIds.UI_GAMEPLAY_0821,ownedTalisman);
                 if (preview != null && !preview.Available && preview.UnavailableTip != 0)
-                    consumeText += "\n" + PlayerFeaturesClient.DescribeEquipTip("不可继承", new TipInfoMessage { Id = preview.UnavailableTip });
+                    consumeText += "\n" + PlayerFeaturesClient.DescribeEquipTip(UiText.Get(UiTextIds.UI_GAMEPLAY_0822), new TipInfoMessage { Id = preview.UnavailableTip });
                 var midLbl = Label(_modalLayer, "InheritConsumableLabel", consumeText,
                     x0 + 756f * s, y0 + 452f * s, 420f * s, 100f * s, 28f, true,
                     preview?.Available == true ? Ink : Danger);
                 midLbl.alignment = TMPro.TextAlignmentOptions.Center;
 
                 // 右槽：目标副套（中心 1420, 356）
-                Label(_modalLayer, "InheritDstHeading", "目标副套", x0 + 1230f * s, y0 + 190f * s, 340f * s, 44f * s, 40f, false, Jade);
+                Label(_modalLayer, "InheritDstHeading", UiText.Get(UiTextIds.UI_GAMEPLAY_0823), x0 + 1230f * s, y0 + 190f * s, 340f * s, 44f * s, 40f, false, Jade);
                 if (target != null)
                 {
                     Icon(_modalLayer, target, x0 + 1348f * s, y0 + 284f * s, 144f * s);
                     uint dstAfter = selectedSource != null ? selectedSource.EnhanceLevel : target.EnhanceLevel;
                     uint dstPity = selectedSource != null ? selectedSource.EnhancePityCount : target.EnhancePityCount;
                     uint dstPityLimit = selectedSource?.EnhanceNext?.PityLimit ?? target.EnhanceNext?.PityLimit ?? 0u;
-                    string dstPityText = dstPityLimit > 0 ? $"保底 {dstPity}/{dstPityLimit}" : "永久绑定(B)";
+                    string dstPityText = dstPityLimit > 0 ? UiText.Format(UiTextIds.UI_GAMEPLAY_0819,dstPity,dstPityLimit) : UiText.Get(UiTextIds.UI_GAMEPLAY_0824);
                     Label(_modalLayer, "InheritDstFooter", $"{Name(target)} +{target.EnhanceLevel} → +{dstAfter}  ·  {dstPityText}",
                         x0 + 1204f * s, y0 + 476f * s, 434f * s, 48f * s, 32f, false, Ink);
                 }
 
                 // 底部永久绑定警示区 (x=259..1673, y=557..640，避让左侧锁形图标)
                 Label(_modalLayer, "InheritBoundWarning",
-                    "源装备保持不变；\n目标副套装备将永久转为仅自用绑定（B），防止复制可交易高强装",
+                    UiText.Get(UiTextIds.UI_GAMEPLAY_0825),
                     x0 + 392f * s, y0 + 564f * s, 1250f * s, 72f * s, 32f, true, Danger);
 
                 // 右下双按钮 (y=655..717)
                 var inheritShop = MmorpgClient.UI.Ugui.SpiritShop.SpiritShopUiRoot.Instance;
                 if (ownedTalisman == 0 && inheritShop?.Client?.IsSupported == true)
                 {
-                    Button(_modalLayer, "InheritBuyInShop", "去百宝阁购买", x0 + 756f * s, y0 + 650f * s, 286f * s, () =>
+                    Button(_modalLayer, "InheritBuyInShop", UiText.Get(UiTextIds.UI_GAMEPLAY_0826), x0 + 756f * s, y0 + 650f * s, 286f * s, () =>
                     {
                         CloseModal();
                         Hide();
@@ -896,22 +897,22 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                             MmorpgClient.Game.SpiritShop.SpiritShopModels.GoodsInheritTalisman);
                     }, primary: false, enabled: !WriteBlocked);
                 }
-                Button(_modalLayer, "InheritCancel", "取消", x0 + 1068f * s, y0 + 650f * s, 240f * s, CloseModal);
-                Button(_modalLayer, "InheritCommit", _craft.Busy ? "继承中…" : "确认继承",
+                Button(_modalLayer, "InheritCancel", UiText.Get(UiTextIds.COMMON_CANCEL), x0 + 1068f * s, y0 + 650f * s, 240f * s, CloseModal);
+                Button(_modalLayer, "InheritCommit", _craft.Busy ? UiText.Get(UiTextIds.UI_GAMEPLAY_0827) : UiText.Get(UiTextIds.UI_GAMEPLAY_0828),
                     x0 + 1336f * s, y0 + 650f * s, 332f * s, () => { if (canCommit) _craft.Commit(); }, true, canCommit);
                 return;
             }
 
             // 兜底纯代码排版（仅当 panel_09_equip_inherit 资源缺失时生效）
-            Label(_modalLayer, "InheritTitle", "流派副套继承符 · 强化等级无损继承", 750, 195, 2380, 90, 60, color: Jade);
+            Label(_modalLayer, "InheritTitle", UiText.Get(UiTextIds.UI_GAMEPLAY_0829), 750, 195, 2380, 90, 60, color: Jade);
             Label(_modalLayer, "InheritBanner",
-                $"目标副套：{Name(target)}（当前 +{target?.EnhanceLevel ?? 0}）  |  继承后目标副套转为仅自用绑定，源装备保持原样不降级",
+                UiText.Format(UiTextIds.UI_GAMEPLAY_0830,Name(target),target?.EnhanceLevel ?? 0),
                 750, 296, 2380, 80, 36, true, Jade);
             var list = Scroll(_modalLayer, "InheritSourceList", 750, 396, 1260, 740, Math.Max(740, sources.Count * 155));
             for (int i = 0; i < sources.Count; i++)
             {
                 var src = sources[i];
-                string label = $"{Name(src)}  +{src.EnhanceLevel}（{(src.Bound ? "绑定" : "可交易")}）";
+                string label = $"{Name(src)}  +{src.EnhanceLevel}（{(src.Bound ? UiText.Get(UiTextIds.UI_CORELOOP_0095) : UiText.Get(UiTextIds.UI_CORELOOP_0094))}）";
                 ChoiceRow(list, "InheritSource_" + src.ItemId, label, 5, i * 155, 1200, 138, () =>
                 {
                     if (_craft.Busy || _craft.Pending) return;
@@ -921,16 +922,16 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                 }, _inheritSourceItemId == src.ItemId, !_craft.Busy && !_craft.Pending);
             }
             if (sources.Count == 0)
-                Label(list, "InheritSourceEmpty", "当前没有同部位同等级且强化更高的源装备。", 24, 48, 1180, 120, 40, true, Muted);
+                Label(list, "InheritSourceEmpty", UiText.Get(UiTextIds.UI_GAMEPLAY_0831), 24, 48, 1180, 120, 40, true, Muted);
             string previewText = _inheritSourceItemId == 0
-                ? "请先在左侧选择一件强化等级更高的同部位装备作为源装备。"
+                ? UiText.Get(UiTextIds.UI_GAMEPLAY_0832)
                 : EquipmentScreenModel.FormatCraftPreviewSummary(preview);
             if (preview != null && !preview.Available && preview.UnavailableTip != 0)
-                previewText += "\n" + PlayerFeaturesClient.DescribeEquipTip("不可继承", new TipInfoMessage { Id = preview.UnavailableTip });
+                previewText += "\n" + PlayerFeaturesClient.DescribeEquipTip(UiText.Get(UiTextIds.UI_GAMEPLAY_0822), new TipInfoMessage { Id = preview.UnavailableTip });
             Label(_modalLayer, "InheritPreview", previewText, 2060, 420, 1080, 560, 38, true,
                 preview?.Available == true ? Jade : Danger);
-            Button(_modalLayer, "InheritCancel", "取消", 860, 1240, 720, CloseModal);
-            Button(_modalLayer, "InheritCommit", _craft.Busy ? "继承中…" : "确认消耗继承符", 2160, 1240, 960,
+            Button(_modalLayer, "InheritCancel", UiText.Get(UiTextIds.COMMON_CANCEL), 860, 1240, 720, CloseModal);
+            Button(_modalLayer, "InheritCommit", _craft.Busy ? UiText.Get(UiTextIds.UI_GAMEPLAY_0827) : UiText.Get(UiTextIds.UI_GAMEPLAY_0833), 2160, 1240, 960,
                 () => { if (canCommit) _craft.Commit(); }, true, canCommit);
         }
 
@@ -966,12 +967,12 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                 }
             }
 
-            Label(_modalLayer, "UpgradeTierTitle", "V1 装备原地无损升档（纯银两 · 0 材料）", 750, 195, 2400, 90, 58, color: Jade);
+            Label(_modalLayer, "UpgradeTierTitle", UiText.Get(UiTextIds.UI_GAMEPLAY_0834), 750, 195, 2400, 90, 58, color: Jade);
             string currentSummary = item == null
-                ? "未找到该装备，请关闭后刷新"
-                : $"当前：{Name(item)}（{item.EquipLevel}级 · 强化 +{item.EnhanceLevel} · {(item.Bound ? "仅自用 B" : "可交易 T")}）";
+                ? UiText.Get(UiTextIds.UI_GAMEPLAY_0835)
+                : UiText.Format(UiTextIds.UI_GAMEPLAY_0837,Name(item),item.EquipLevel,item.EnhanceLevel,(item.Bound ? UiText.Get(UiTextIds.UI_GAMEPLAY_0836) : UiText.Get(UiTextIds.UI_GAMEPLAY_0414)));
             Label(_modalLayer, "UpgradeTierBanner",
-                currentSummary + "\n原地无损升级基础属性档位：100% 保留强化等级、保底次数、已装词条、品相、宗师署名与可交易状态，不消耗永久打造材料。",
+                currentSummary + UiText.Get(UiTextIds.UI_GAMEPLAY_0838),
                 750, 294, 2400, 118, 34, true, Jade);
 
             var list = Scroll(_modalLayer, "UpgradeTierList", 750, 428, 1220, 740, Math.Max(740, targets.Count * 155));
@@ -979,7 +980,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             {
                 var target = targets[i];
                 bool overLevel = playerLevel > 0 && target.EquipLevel > playerLevel;
-                string label = $"{Name(target)}  ·  {target.EquipLevel}级" + (overLevel ? "（高于当前等级）" : "（可立即穿戴）");
+                string label = UiText.Format(UiTextIds.UI_GAMEPLAY_0839,Name(target),target.EquipLevel) + (overLevel ? UiText.Get(UiTextIds.UI_GAMEPLAY_0840) : UiText.Get(UiTextIds.UI_GAMEPLAY_0841));
                 ChoiceRow(list, "UpgradeTierTarget_" + target.ConfigId, label, 5, i * 155, 1160, 138, () =>
                 {
                     if (_craft.Busy || _craft.Pending || item == null) return;
@@ -990,24 +991,24 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             }
             if (targets.Count == 0)
             {
-                string emptyHint = _craft.LoadingRules ? "正在同步可升档列表…" : "该装备已达当前最高档位或暂无更高档位模板。";
+                string emptyHint = _craft.LoadingRules ? UiText.Get(UiTextIds.UI_GAMEPLAY_0842) : UiText.Get(UiTextIds.UI_GAMEPLAY_0843);
                 Label(list, "UpgradeTierEmpty", emptyHint, 24, 48, 1140, 120, 40, true, Muted);
             }
 
             var preview = _craft.Preview;
             string previewText = _craft.LoadingPreview
-                ? "正在读取服务端升档预览…"
+                ? UiText.Get(UiTextIds.UI_GAMEPLAY_0844)
                 : preview == null
-                    ? "请在左侧选择目标等级档位查看纯银两消耗与属性变化。"
+                    ? UiText.Get(UiTextIds.UI_GAMEPLAY_0845)
                     : EquipmentScreenModel.FormatCraftPreviewSummary(preview);
             if (preview != null && !preview.Available && preview.UnavailableTip != 0)
-                previewText += "\n" + PlayerFeaturesClient.DescribeEquipTip("不可升档", new TipInfoMessage { Id = preview.UnavailableTip });
+                previewText += "\n" + PlayerFeaturesClient.DescribeEquipTip(UiText.Get(UiTextIds.UI_GAMEPLAY_0846), new TipInfoMessage { Id = preview.UnavailableTip });
             Label(_modalLayer, "UpgradeTierCost", previewText, 2040, 434, 1120, 220, 38, true,
                 preview?.Available == true ? Jade : Danger);
 
             if (item != null && preview?.Result != null)
             {
-                Label(_modalLayer, "UpgradeTierDiffTitle", "基础属性提升预览", 2040, 668, 1120, 56, 40, color: Jade);
+                Label(_modalLayer, "UpgradeTierDiffTitle", UiText.Get(UiTextIds.UI_GAMEPLAY_0847), 2040, 668, 1120, 56, 40, color: Jade);
                 TextLines(_modalLayer, "UpgradeTierDiffLines", EquipmentScreenModel.CompareLines(item, preview.Result),
                     2040, 730, 1120, 440, 36);
             }
@@ -1016,8 +1017,8 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                 && preview?.Choice?.Operation == EquipmentCraftChoice.Types.Operation.UpgradeTier
                 && preview.Choice.ItemId == item.ItemId
                 && preview.Choice.ConfigId == _upgradeTierTargetConfigId;
-            Button(_modalLayer, "UpgradeTierCancel", "取消", 860, 1260, 720, CloseModal);
-            Button(_modalLayer, "UpgradeTierCommit", _craft.Busy ? "升档中…" : "确认无损升档", 2160, 1260, 960,
+            Button(_modalLayer, "UpgradeTierCancel", UiText.Get(UiTextIds.COMMON_CANCEL), 860, 1260, 720, CloseModal);
+            Button(_modalLayer, "UpgradeTierCommit", _craft.Busy ? UiText.Get(UiTextIds.UI_GAMEPLAY_0848) : UiText.Get(UiTextIds.UI_GAMEPLAY_0849), 2160, 1260, 960,
                 () => { if (canCommit) _craft.Commit(); }, true, canCommit);
         }
     }

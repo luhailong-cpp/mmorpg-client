@@ -5,6 +5,7 @@ using MmorpgClient.Game.Battle;
 using MmorpgClient.Net;
 using MmorpgClient.Net.Generated;
 using Ui = MmorpgClient.UI.Ugui.Skills;
+using MmorpgClient.Localization;
 
 namespace MmorpgClient.Game.Skills
 {
@@ -27,12 +28,12 @@ namespace MmorpgClient.Game.Skills
     {
         public static SkillBookClient Instance { get; private set; }
 
-        public const string NotInGameMessage = "尚未进入游戏,技能信息未同步";
-        public const string LoadingMessage = "正在同步技能信息…";
-        public const string UpgradingMessage = "正在修习…";
-        public const string EmptyCatalogMessage = "服务器没有下发可学习的技能目录";
-        public const string DisconnectedMessage = "连接已断开,技能信息已过期,重连后请刷新";
-        public const string InvalidCountMessage = "修习次数只能是 1 次或 10 次";
+        public static string NotInGameMessage => UiText.Get(UiTextIds.GAME_SKILLS_0001);
+        public static string LoadingMessage => UiText.Get(UiTextIds.GAME_SKILLS_0002);
+        public static string UpgradingMessage => UiText.Get(UiTextIds.GAME_SKILLS_0003);
+        public static string EmptyCatalogMessage => UiText.Get(UiTextIds.GAME_SKILLS_0004);
+        public static string DisconnectedMessage => UiText.Get(UiTextIds.GAME_SKILLS_0005);
+        public static string InvalidCountMessage => UiText.Get(UiTextIds.GAME_SKILLS_0006);
 
         private readonly IBattleTransport _net;
         private readonly IRpcChannel _rpc;
@@ -158,7 +159,7 @@ namespace MmorpgClient.Game.Skills
                     if (!CurrentRead(stamp)) return;
                     _activeRead = 0;
                     if (status.IsOk) ApplyBook(context, response, null);
-                    else PublishError(context, "刷新技能失败:" + DescribeFailure(status));
+                    else PublishError(context, UiText.Get(UiTextIds.GAME_SKILLS_0007) + DescribeFailure(status));
                 });
         }
 
@@ -176,7 +177,7 @@ namespace MmorpgClient.Game.Skills
             if (current?.Snapshot == null || !context.Matches(current.Context)) return;  // 先刷新拿到权威技能书
             if (_writesBlocked?.Invoke() == true)
             {
-                Publish(Copy(current, message: "战斗中仅可查看，技能修习已锁定。"));
+                Publish(Copy(current, message: UiText.Get(UiTextIds.GAME_SKILLS_0008)));
                 return;
             }
             if (count != 1 && count != 10)
@@ -211,8 +212,8 @@ namespace MmorpgClient.Game.Skills
                     _activeWrite = 0;
                     if (State != null && !context.Matches(State.Context)) return;
                     // 超时 / 断流:服务端可能已经扣费修成,也可能没收到 —— 不猜,标成未确认,等刷新
-                    string prefix = status.Code == RpcStatusCode.NotSent ? "修习未发送:" : "修习结果未确认:";
-                    PublishError(context, prefix + DescribeFailure(status) + ",请刷新查看最新状态");
+                    string prefix = status.Code == RpcStatusCode.NotSent ? UiText.Get(UiTextIds.GAME_SKILLS_0009) : UiText.Get(UiTextIds.GAME_SKILLS_0010);
+                    PublishError(context, prefix + DescribeFailure(status) + UiText.Get(UiTextIds.GAME_SKILLS_0011));
                 });
         }
 
@@ -234,28 +235,28 @@ namespace MmorpgClient.Game.Skills
 
         public void SaveLoadout(Ui.SkillLoadoutSaveArgs args, Action<bool, string> completed = null)
         {
-            if (args == null) { completed?.Invoke(false, "方案参数为空"); return; }
-            if (_disposed) { completed?.Invoke(false, "技能服务已销毁"); return; }
+            if (args == null) { completed?.Invoke(false, UiText.Get(UiTextIds.GAME_SKILLS_0012)); return; }
+            if (_disposed) { completed?.Invoke(false, UiText.Get(UiTextIds.GAME_SKILLS_0013)); return; }
             ObserveSession();
             var context = Ui.SkillBookContext.Character();
             if (!Ready) { completed?.Invoke(false, NotInGameMessage); return; }
-            if (_activeWrite != 0 || _activeRead != 0) { completed?.Invoke(false, "上一次操作还在处理中"); return; }
+            if (_activeWrite != 0 || _activeRead != 0) { completed?.Invoke(false, UiText.Get(UiTextIds.GAME_SKILLS_0014)); return; }
             var current = State;
             if (current?.Snapshot?.Loadout == null || !context.Matches(current.Context))
             {
-                completed?.Invoke(false, "请先刷新角色技能书");
+                completed?.Invoke(false, UiText.Get(UiTextIds.GAME_SKILLS_0015));
                 return;
             }
             if (_writesBlocked?.Invoke() == true)
             {
-                const string locked = "战斗中仅可查看，无法修改战法装配。";
+                string locked = UiText.Get(UiTextIds.GAME_SKILLS_0016);
                 Publish(Copy(current, message: locked));
                 completed?.Invoke(false, locked);
                 return;
             }
             if (_pendingSwitchLoadout != null || _pendingRentLoadout != null)
             {
-                completed?.Invoke(false, "请先确认未完成的方案切换或槽位租用请求。");
+                completed?.Invoke(false, UiText.Get(UiTextIds.GAME_SKILLS_0017));
                 return;
             }
             string name = args.Name ?? string.Empty;
@@ -287,7 +288,7 @@ namespace MmorpgClient.Game.Skills
             else if (!MatchesPendingSave(_pendingSaveLoadout, args.SchemeId, name, args.RoleTag,
                 passive, pursuit, opening, args.UpdateAttributeAllocation, args.AttributeAllocated, args.ResetAttributeIfNeeded))
             {
-                completed?.Invoke(false, "上一次战法装配保存尚未确认，请按原方案重试或刷新查看。");
+                completed?.Invoke(false, UiText.Get(UiTextIds.GAME_SKILLS_0018));
                 return;
             }
             var sent = _pendingSaveLoadout.Clone();
@@ -299,7 +300,7 @@ namespace MmorpgClient.Game.Skills
                 Snapshot = current.Snapshot,
                 IsBusy = true,
                 IsConnected = true,
-                Message = "正在保存战法与加点方案…",
+                Message = UiText.Get(UiTextIds.GAME_SKILLS_0019),
             });
             SceneSkillClientPlayerRpc.SaveSkillLoadout(_rpc, sent, (status, response) =>
             {
@@ -307,7 +308,7 @@ namespace MmorpgClient.Game.Skills
                 _activeWrite = 0;
                 if (!status.IsOk || response == null)
                 {
-                    string err = "战法装配结果未确认:" + DescribeFailure(status) + ",可重试或刷新查看";
+                    string err = UiText.Get(UiTextIds.GAME_SKILLS_0020) + DescribeFailure(status) + UiText.Get(UiTextIds.GAME_SKILLS_0021);
                     if (context.Matches(State?.Context)) PublishError(context, err);
                     completed?.Invoke(false, err);
                     return;
@@ -316,10 +317,10 @@ namespace MmorpgClient.Game.Skills
                 bool exact = !rejected && response.RequestId == sent.RequestId;
                 if (rejected || exact) _pendingSaveLoadout = null;
                 string message = rejected
-                    ? SkillBookMapper.DescribeTip("保存流派方案失败", response.ErrorMessage)
+                    ? SkillBookMapper.DescribeTip(UiText.Get(UiTextIds.GAME_SKILLS_0022), response.ErrorMessage)
                     : !string.IsNullOrEmpty(response.AttributeSyncNotice)
                         ? response.AttributeSyncNotice
-                        : $"已保存并启用流派方案 {sent.SchemeId}";
+                        : UiText.Format(UiTextIds.GAME_SKILLS_0023,sent.SchemeId);
                 if (!context.Matches(State?.Context))
                 {
                     completed?.Invoke(exact, exact ? (string.IsNullOrEmpty(response.AttributeSyncNotice) ? null : response.AttributeSyncNotice) : message);
@@ -331,7 +332,7 @@ namespace MmorpgClient.Game.Skills
                 }
                 else
                 {
-                    PublishError(context, rejected ? message : "服务器未返回最新战法装配状态,请刷新");
+                    PublishError(context, rejected ? message : UiText.Get(UiTextIds.GAME_SKILLS_0024));
                 }
                 completed?.Invoke(exact, exact ? (string.IsNullOrEmpty(response.AttributeSyncNotice) ? null : response.AttributeSyncNotice) : message);
             });
@@ -342,27 +343,27 @@ namespace MmorpgClient.Game.Skills
 
         public void SwitchLoadout(uint schemeId, bool skipAttributeSync, Action<bool, string> completed = null)
         {
-            if (_disposed) { completed?.Invoke(false, "技能服务已销毁"); return; }
+            if (_disposed) { completed?.Invoke(false, UiText.Get(UiTextIds.GAME_SKILLS_0013)); return; }
             ObserveSession();
             var context = Ui.SkillBookContext.Character();
             if (!Ready) { completed?.Invoke(false, NotInGameMessage); return; }
-            if (_activeWrite != 0 || _activeRead != 0) { completed?.Invoke(false, "上一次操作还在处理中"); return; }
+            if (_activeWrite != 0 || _activeRead != 0) { completed?.Invoke(false, UiText.Get(UiTextIds.GAME_SKILLS_0014)); return; }
             var current = State;
             if (current?.Snapshot?.Loadout == null || !context.Matches(current.Context))
             {
-                completed?.Invoke(false, "请先刷新角色技能书");
+                completed?.Invoke(false, UiText.Get(UiTextIds.GAME_SKILLS_0015));
                 return;
             }
             if (_writesBlocked?.Invoke() == true)
             {
-                const string locked = "战斗中仅可查看，无法切换战法流派。";
+                string locked = UiText.Get(UiTextIds.GAME_SKILLS_0025);
                 Publish(Copy(current, message: locked));
                 completed?.Invoke(false, locked);
                 return;
             }
             if (_pendingSaveLoadout != null || _pendingRentLoadout != null)
             {
-                completed?.Invoke(false, "请先确认未完成的战法装配保存或槽位租用请求。");
+                completed?.Invoke(false, UiText.Get(UiTextIds.GAME_SKILLS_0026));
                 return;
             }
             if (_pendingSwitchLoadout == null)
@@ -377,7 +378,7 @@ namespace MmorpgClient.Game.Skills
             }
             else if (_pendingSwitchLoadout.SchemeId != schemeId || _pendingSwitchLoadout.SkipAttributeSync != skipAttributeSync)
             {
-                completed?.Invoke(false, "上一次方案切换尚未确认，请按原方案重试或刷新查看。");
+                completed?.Invoke(false, UiText.Get(UiTextIds.GAME_SKILLS_0027));
                 return;
             }
             var sent = _pendingSwitchLoadout.Clone();
@@ -389,7 +390,7 @@ namespace MmorpgClient.Game.Skills
                 Snapshot = current.Snapshot,
                 IsBusy = true,
                 IsConnected = true,
-                Message = "正在切换流派方案…",
+                Message = UiText.Get(UiTextIds.GAME_SKILLS_0028),
             });
             SceneSkillClientPlayerRpc.SwitchSkillLoadout(_rpc, sent, (status, response) =>
             {
@@ -397,7 +398,7 @@ namespace MmorpgClient.Game.Skills
                 _activeWrite = 0;
                 if (!status.IsOk || response == null)
                 {
-                    string err = "切换战法流派结果未确认:" + DescribeFailure(status) + ",可重试或刷新查看";
+                    string err = UiText.Get(UiTextIds.GAME_SKILLS_0029) + DescribeFailure(status) + UiText.Get(UiTextIds.GAME_SKILLS_0021);
                     if (context.Matches(State?.Context)) PublishError(context, err);
                     completed?.Invoke(false, err);
                     return;
@@ -406,10 +407,10 @@ namespace MmorpgClient.Game.Skills
                 bool exact = !rejected && response.RequestId == sent.RequestId;
                 if (rejected || exact) _pendingSwitchLoadout = null;
                 string message = rejected
-                    ? SkillBookMapper.DescribeTip("切换战法流派失败", response.ErrorMessage)
+                    ? SkillBookMapper.DescribeTip(UiText.Get(UiTextIds.GAME_SKILLS_0030), response.ErrorMessage)
                     : !string.IsNullOrEmpty(response.AttributeSyncNotice)
                         ? response.AttributeSyncNotice
-                        : $"已切换至流派方案 {sent.SchemeId}";
+                        : UiText.Format(UiTextIds.GAME_SKILLS_0031,sent.SchemeId);
                 if (!context.Matches(State?.Context))
                 {
                     completed?.Invoke(exact, exact ? (string.IsNullOrEmpty(response.AttributeSyncNotice) ? null : response.AttributeSyncNotice) : message);
@@ -421,7 +422,7 @@ namespace MmorpgClient.Game.Skills
                 }
                 else
                 {
-                    PublishError(context, rejected ? message : "服务器未返回最新战法装配状态,请刷新");
+                    PublishError(context, rejected ? message : UiText.Get(UiTextIds.GAME_SKILLS_0024));
                 }
                 completed?.Invoke(exact, exact ? (string.IsNullOrEmpty(response.AttributeSyncNotice) ? null : response.AttributeSyncNotice) : message);
             });
@@ -430,23 +431,23 @@ namespace MmorpgClient.Game.Skills
         public void RentLoadoutSlots(uint targetRentedSlots, uint addPeriods, ulong expectedCostDiamond,
             Action<bool, string> completed = null)
         {
-            if (_disposed) { completed?.Invoke(false, "技能服务已销毁"); return; }
+            if (_disposed) { completed?.Invoke(false, UiText.Get(UiTextIds.GAME_SKILLS_0013)); return; }
             ObserveSession();
             var context = Ui.SkillBookContext.Character();
             if (!Ready) { completed?.Invoke(false, NotInGameMessage); return; }
-            if (_activeWrite != 0 || _activeRead != 0) { completed?.Invoke(false, "上一次操作还在处理中"); return; }
+            if (_activeWrite != 0 || _activeRead != 0) { completed?.Invoke(false, UiText.Get(UiTextIds.GAME_SKILLS_0014)); return; }
             var current = State;
             bool syncSkillView = current?.Snapshot != null && context.Matches(current.Context);
             if (_writesBlocked?.Invoke() == true)
             {
-                const string locked = "战斗中仅可查看，无法开通或续期方案槽位。";
+                string locked = UiText.Get(UiTextIds.GAME_SKILLS_0032);
                 if (syncSkillView) Publish(Copy(current, message: locked));
                 completed?.Invoke(false, locked);
                 return;
             }
             if (_pendingSaveLoadout != null || _pendingSwitchLoadout != null)
             {
-                completed?.Invoke(false, "请先确认未完成的战法方案操作。");
+                completed?.Invoke(false, UiText.Get(UiTextIds.GAME_SKILLS_0033));
                 return;
             }
             if (_pendingRentLoadout == null)
@@ -465,7 +466,7 @@ namespace MmorpgClient.Game.Skills
                 || _pendingRentLoadout.AddPeriods != addPeriods
                 || _pendingRentLoadout.ExpectedCostDiamond != expectedCostDiamond)
             {
-                completed?.Invoke(false, "上一次槽位租用请求尚未确认，请按原档位重试或刷新查看。");
+                completed?.Invoke(false, UiText.Get(UiTextIds.GAME_SKILLS_0034));
                 return;
             }
             var sent = _pendingRentLoadout.Clone();
@@ -479,7 +480,7 @@ namespace MmorpgClient.Game.Skills
                     Snapshot = current.Snapshot,
                     IsBusy = true,
                     IsConnected = true,
-                    Message = "正在开通或续期方案槽位…",
+                    Message = UiText.Get(UiTextIds.GAME_SKILLS_0035),
                 });
             }
             SceneSkillClientPlayerRpc.RentSkillLoadoutSlots(_rpc, sent, (status, response) =>
@@ -488,7 +489,7 @@ namespace MmorpgClient.Game.Skills
                 _activeWrite = 0;
                 if (!status.IsOk || response == null)
                 {
-                    string err = "方案槽位租用结果未确认:" + DescribeFailure(status) + ",可按原档位安全重试或刷新查看";
+                    string err = UiText.Get(UiTextIds.GAME_SKILLS_0036) + DescribeFailure(status) + UiText.Get(UiTextIds.GAME_SKILLS_0037);
                     if (context.Matches(State?.Context)) PublishError(context, err);
                     completed?.Invoke(false, err);
                     return;
@@ -497,8 +498,8 @@ namespace MmorpgClient.Game.Skills
                 bool exact = !rejected && response.ClientRequestId == sent.ClientRequestId;
                 if (rejected || exact) _pendingRentLoadout = null;
                 string message = rejected
-                    ? SkillBookMapper.DescribeTip("开通方案槽位失败", response.ErrorMessage)
-                    : $"流派席位已生效（装备+战法+加点共享）：额外 +{response.RentedExtraSlots} 套（消耗 {response.SpentDiamond} 灵石）";
+                    ? SkillBookMapper.DescribeTip(UiText.Get(UiTextIds.GAME_SKILLS_0038), response.ErrorMessage)
+                    : UiText.Format(UiTextIds.GAME_SKILLS_0039,response.RentedExtraSlots,response.SpentDiamond);
                 if (context.Matches(State?.Context))
                 {
                     if (response.State != null && !HasTip(response.State.ErrorMessage))
@@ -507,7 +508,7 @@ namespace MmorpgClient.Game.Skills
                     }
                     else if (syncSkillView)
                     {
-                        PublishError(context, rejected ? message : "服务器未返回最新方案槽位状态,请刷新");
+                        PublishError(context, rejected ? message : UiText.Get(UiTextIds.GAME_SKILLS_0040));
                     }
                 }
                 if (exact) LoadoutSlotsRented?.Invoke(response);
@@ -548,12 +549,12 @@ namespace MmorpgClient.Game.Skills
             if (State != null && !context.Matches(State.Context)) return;
             if (response == null)
             {
-                PublishError(context, "服务器未返回修习结果,请刷新");
+                PublishError(context, UiText.Get(UiTextIds.GAME_SKILLS_0041));
                 return;
             }
             bool rejected = HasTip(response.ErrorMessage);
             string message = rejected
-                ? SkillBookMapper.DescribeTip("修习未成功", response.ErrorMessage)
+                ? SkillBookMapper.DescribeTip(UiText.Get(UiTextIds.GAME_SKILLS_0042), response.ErrorMessage)
                 : SkillBookMapper.DescribeUpgrade(skillName, response.UpgradedCount, response.StopTipId);
             if (response.State != null && !HasTip(response.State.ErrorMessage))
             {
@@ -561,24 +562,24 @@ namespace MmorpgClient.Game.Skills
                 ApplyBook(context, response.State, message);
                 return;
             }
-            PublishError(context, rejected ? message : "服务器未返回最新技能书,请刷新");
+            PublishError(context, rejected ? message : UiText.Get(UiTextIds.GAME_SKILLS_0043));
         }
 
         private void ApplyBook(Ui.SkillBookContext context, ListSkillsResponse response, string message)
         {
             if (response == null)
             {
-                PublishError(context, "服务器未返回技能信息");
+                PublishError(context, UiText.Get(UiTextIds.GAME_SKILLS_0044));
                 return;
             }
             if (HasTip(response.ErrorMessage))
             {
-                PublishError(context, SkillBookMapper.DescribeTip("刷新技能失败", response.ErrorMessage));
+                PublishError(context, SkillBookMapper.DescribeTip(UiText.Get(UiTextIds.GAME_SKILLS_0045), response.ErrorMessage));
                 return;
             }
             if (response.PetId != (context.IsPet ? context.PetId : 0))
             {
-                PublishError(context, "服务器返回的技能归属不匹配，请刷新");
+                PublishError(context, UiText.Get(UiTextIds.GAME_SKILLS_0046));
                 return;
             }
             var snapshot = SkillBookMapper.ToSnapshot(response, _presentation);
@@ -589,7 +590,7 @@ namespace MmorpgClient.Game.Skills
                 if (_pendingSwitchLoadout?.RequestId == requestId) _pendingSwitchLoadout = null;
             }
             CachePresentation(response, snapshot);
-            if (context.IsPet) snapshot.Title = (context.DisplayName ?? "宝宝") + "的技能";
+            if (context.IsPet) snapshot.Title = (context.DisplayName ?? UiText.Get(UiTextIds.GAME_SKILLS_0047)) + UiText.Get(UiTextIds.GAME_SKILLS_0048);
             Publish(new Ui.SkillBookViewState
             {
                 Context = context,
@@ -630,12 +631,12 @@ namespace MmorpgClient.Game.Skills
 
         private static string DescribeFailure(RpcStatus status) => status.Code switch
         {
-            RpcStatusCode.NotSent => "连接尚未就绪",
-            RpcStatusCode.Disconnected => "连接已断开",
-            RpcStatusCode.Timeout => "请求超时",
-            RpcStatusCode.ParseError => "服务器响应无法读取",
+            RpcStatusCode.NotSent => UiText.Get(UiTextIds.GAME_SKILLS_0049),
+            RpcStatusCode.Disconnected => UiText.Get(UiTextIds.GAME_SKILLS_0050),
+            RpcStatusCode.Timeout => UiText.Get(UiTextIds.GAME_SKILLS_0051),
+            RpcStatusCode.ParseError => UiText.Get(UiTextIds.GAME_SKILLS_0052),
             RpcStatusCode.ServerTip => SkillBookMapper.DescribeTip(status.TipId),
-            _ => "请求失败",
+            _ => UiText.Get(UiTextIds.GAME_SKILLS_0053),
         };
 
         private bool Ready => !_disposed && _net.IsReady && _net.PlayerId != 0;

@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using MmorpgClient.Localization;
 
 namespace MmorpgClient.Game.Mail
 {
@@ -12,23 +13,39 @@ namespace MmorpgClient.Game.Mail
     {
         public string Name = "", IconKey = "";
         public long Count;
-        public MailReward Copy() => new() { Name = Name, IconKey = IconKey, Count = Count };
+        public uint CurrencyType, ItemConfigId;
+        public bool IsCurrency;
+        public MailReward Copy() => new() { Name = Name, IconKey = IconKey, Count = Count, CurrencyType = CurrencyType, ItemConfigId = ItemConfigId, IsCurrency = IsCurrency };
     }
 
     [Serializable]
     public sealed class MailMessage
     {
         public string Id = "", Title = "", Sender = "", Body = "", BannerKey = "", ActivityId = "";
+        public string RawTitle = "", RawBody = "";
+        public uint SenderTextId;
         public MailCategory Category;
         public long SentAt, ExpiresAt;
         public bool IsRead, Claimed, DeliveryPending, RequiresManual;
         public List<MailReward> Rewards = new();
         public MailMessage Copy() => new() {
-            Id = Id, Title = Title, Sender = Sender, Body = Body, BannerKey = BannerKey,
+            Id = Id, Title = Title, Sender = Sender, Body = Body, RawTitle = RawTitle, RawBody = RawBody,
+            SenderTextId = SenderTextId, BannerKey = BannerKey,
             ActivityId = ActivityId, Category = Category, SentAt = SentAt, ExpiresAt = ExpiresAt,
             IsRead = IsRead, Claimed = Claimed, DeliveryPending=DeliveryPending, RequiresManual=RequiresManual,
             Rewards = Rewards?.Where(x => x != null).Select(x => x.Copy()).ToList() ?? new()
         };
+
+        /// <summary>切换客户端语种后按原始服务端多语言令牌即时重算邮件标题、正文与发件人。</summary>
+        public void RefreshLocalized()
+        {
+            if (!string.IsNullOrEmpty(RawTitle))
+                Title = UiText.ResolveServerText(RawTitle, allowLocalizedToken: true);
+            if (!string.IsNullOrEmpty(RawBody))
+                Body = UiText.ResolveServerText(RawBody, allowLocalizedToken: true);
+            if (SenderTextId != UiTextIds.None)
+                Sender = UiText.Get(SenderTextId);
+        }
     }
 
     public sealed class MailRequest
@@ -47,29 +64,29 @@ namespace MmorpgClient.Game.Mail
         {
             MailReward R(string name, string icon, int count) => new() { Name = name, IconKey = icon, Count = count };
             return new List<MailMessage> {
-                new() { Id="midautumn", Category=MailCategory.Event, Title="月满仙山 · 玉兔送福", Sender="仙盟司礼",
+                new() { Id="midautumn", Category=MailCategory.Event, Title=UiText.Get(UiTextIds.GAME_MAIL_0019), Sender=UiText.Get(UiTextIds.GAME_MAIL_0020),
                     SentAt=now-3600, ExpiresAt=now+6*86400, BannerKey="event-midautumn", ActivityId="preview-midautumn",
-                    Body="亲爱的道友：\n\n桂香入云，月满仙山。中秋雅集已备好花灯与团圆好礼，邀你与道友共赏明月。\n\n随信奉上玉兔团圆礼，愿道友修行顺遂，所行皆有良伴。前往雅集，还可体验月下祈福、花灯游园与玉兔寻宝。\n\n请在邮件到期前领取附件，莫让这份心意久候。\n\n仙盟司礼 敬上",
-                    Rewards=new() { R("灵玉","round_badge_lotus",200),R("修行丹","icon-pill",10),R("祈福符","icon-talisman",5),R("团圆礼匣","icon-chest",1) } },
-                new() { Id="maintenance", Category=MailCategory.System, Title="维护补偿，请道友查收", Sender="仙盟总管",
+                    Body=UiText.Get(UiTextIds.GAME_MAIL_0021),
+                    Rewards=new() { R(UiText.Get(UiTextIds.GAME_MAIL_0022),"round_badge_lotus",200),R(UiText.Get(UiTextIds.GAME_MAIL_0023),"icon-pill",10),R(UiText.Get(UiTextIds.GAME_MAIL_0024),"icon-talisman",5),R(UiText.Get(UiTextIds.GAME_MAIL_0025),"icon-chest",1) } },
+                new() { Id="maintenance", Category=MailCategory.System, Title=UiText.Get(UiTextIds.GAME_MAIL_0026), Sender=UiText.Get(UiTextIds.GAME_MAIL_0027),
                     SentAt=now-7200, ExpiresAt=now+6*86400,
-                    Body="亲爱的道友：\n\n仙境例行维护已经结束。感谢道友的耐心等候，随信奉上维护补偿，请在有效期内领取。\n\n本次维护优化了部分界面的显示与操作体验。愿道友重返仙境，一路顺遂。\n\n维护补偿：灵玉 × 100、修行丹 × 5。\n\n仙盟总管 敬上",
-                    Rewards=new() { R("灵玉","round_badge_lotus",100),R("修行丹","icon-pill",5) } },
-                new() { Id="notice", Category=MailCategory.System, Title="仙境来信 · 游历小记", Sender="云游道人",
+                    Body=UiText.Get(UiTextIds.GAME_MAIL_0028),
+                    Rewards=new() { R(UiText.Get(UiTextIds.GAME_MAIL_0022),"round_badge_lotus",100),R(UiText.Get(UiTextIds.GAME_MAIL_0023),"icon-pill",5) } },
+                new() { Id="notice", Category=MailCategory.System, Title=UiText.Get(UiTextIds.GAME_MAIL_0029), Sender=UiText.Get(UiTextIds.GAME_MAIL_0030),
                     SentAt=now-86400, ExpiresAt=now+5*86400,
-                    Body="道友，见信如晤：\n\n秋风已过山门，桂花渐次开放。行经荷池、石桥与青玉道观时，不妨驻足片刻，看看仙山新景。\n\n这封信仅为游历提醒，不附带奖励。愿道友行有所获，心有所安。\n\n修行有时，闲游亦有所得。待下次云海相逢，再与你共饮一壶清茶。\n\n云游道人 手书" },
-                new() { Id="adventure", Category=MailCategory.Reward, Title="云游试炼 · 通关奖励", Sender="试炼执事",
+                    Body=UiText.Get(UiTextIds.GAME_MAIL_0031) },
+                new() { Id="adventure", Category=MailCategory.Reward, Title=UiText.Get(UiTextIds.GAME_MAIL_0032), Sender=UiText.Get(UiTextIds.GAME_MAIL_0033),
                     SentAt=now-88000, ExpiresAt=now+5*86400,
-                    Body="道友，恭喜通关！\n\n你已完成本轮云游试炼。随信奉上历练奖励，感谢你守护仙山的安宁。\n\n请查收附件，休整片刻，再赴下一程山海。\n\n试炼执事 敬上",
-                    Rewards=new() { R("修行丹","icon-pill",20),R("云游卷","icon-scroll",3) } },
-                new() { Id="claimed", Category=MailCategory.Reward, Title="初入仙山 · 修行见礼", Sender="接引道童",
+                    Body=UiText.Get(UiTextIds.GAME_MAIL_0034),
+                    Rewards=new() { R(UiText.Get(UiTextIds.GAME_MAIL_0023),"icon-pill",20),R(UiText.Get(UiTextIds.GAME_MAIL_0035),"icon-scroll",3) } },
+                new() { Id="claimed", Category=MailCategory.Reward, Title=UiText.Get(UiTextIds.GAME_MAIL_0036), Sender=UiText.Get(UiTextIds.GAME_MAIL_0037),
                     SentAt=now-2*86400, ExpiresAt=now+4*86400, IsRead=true, Claimed=true,
-                    Body="道友，欢迎来到五行仙境：\n\n这份入门小礼愿能伴你踏上修行之路。随信奖励已经领取，愿道友心怀善念，自在云游。\n\n接引道童 敬上",
-                    Rewards=new() { R("修行丹","icon-pill",10),R("祈福符","icon-talisman",2) } },
-                new() { Id="expired", Category=MailCategory.Event, Title="花灯夜游 · 上期赠礼", Sender="仙盟司礼",
+                    Body=UiText.Get(UiTextIds.GAME_MAIL_0038),
+                    Rewards=new() { R(UiText.Get(UiTextIds.GAME_MAIL_0023),"icon-pill",10),R(UiText.Get(UiTextIds.GAME_MAIL_0024),"icon-talisman",2) } },
+                new() { Id="expired", Category=MailCategory.Event, Title=UiText.Get(UiTextIds.GAME_MAIL_0039), Sender=UiText.Get(UiTextIds.GAME_MAIL_0020),
                     SentAt=now-8*86400, ExpiresAt=now-86400, IsRead=true,
-                    Body="亲爱的道友：\n\n上期花灯夜游已经落幕。愿暖灯长明，映照道友的修行归途。\n\n本邮件已超过领取期限，随信附件已失效，无法继续领取。期待下一次雅集与你再会。\n\n仙盟司礼 敬上",
-                    Rewards=new() { R("花灯礼匣","icon-chest",1),R("祈福符","icon-talisman",3) } }
+                    Body=UiText.Get(UiTextIds.GAME_MAIL_0040),
+                    Rewards=new() { R(UiText.Get(UiTextIds.GAME_MAIL_0041),"icon-chest",1),R(UiText.Get(UiTextIds.GAME_MAIL_0024),"icon-talisman",3) } }
             };
         }
     }

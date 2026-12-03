@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Globalization;
 using Match;
+using MmorpgClient.Localization;
 
 namespace MmorpgClient.Game.Tournament
 {
@@ -348,7 +349,7 @@ namespace MmorpgClient.Game.Tournament
             uint limit = requiredSize == 0 ? 3u : requiredSize;
             if (_lineupDraft.Count >= limit)
             {
-                ModalInlineError = $"最多选择 {limit} 名首发成员，请先取消一位再替换。";
+                ModalInlineError = UiText.Format(UiTextIds.GAME_TOURNAMENT_0201,limit);
                 return false;
             }
             _lineupDraft.Add(playerId);
@@ -406,7 +407,7 @@ namespace MmorpgClient.Game.Tournament
             TournamentOverviewSnapshot overview, ulong playerId, bool isBusy)
         {
             if (overview == null || !overview.HasSeason || !overview.IsEnabled)
-                return new TournamentPrimaryCta(TournamentPrimaryCtaKind.None, "敬请期待", "赛事尚未开启", false);
+                return new TournamentPrimaryCta(TournamentPrimaryCtaKind.None, UiText.Get(UiTextIds.GAME_TOURNAMENT_0202), UiText.Get(UiTextIds.GAME_TOURNAMENT_0203), false);
 
             var season = overview.Season;
             var squad = overview.MySquad;
@@ -416,53 +417,53 @@ namespace MmorpgClient.Game.Tournament
             if (!overview.HasSquad)
             {
                 if (season.Stage == TournamentStage.Registration)
-                    return new TournamentPrimaryCta(TournamentPrimaryCtaKind.CreateSquad, "创建战队",
-                        "每人每赛季仅限加入 1 支战队", !isBusy);
+                    return new TournamentPrimaryCta(TournamentPrimaryCtaKind.CreateSquad, UiText.Get(UiTextIds.GAME_TOURNAMENT_0204),
+                        UiText.Get(UiTextIds.GAME_TOURNAMENT_0205), !isBusy);
                 if (season.Stage == TournamentStage.Settled && overview.HasClaimableReward)
-                    return new TournamentPrimaryCta(TournamentPrimaryCtaKind.ClaimReward, "领取赛季奖励",
-                        "免费助威或赛季奖励待领取", !isBusy);
-                return new TournamentPrimaryCta(TournamentPrimaryCtaKind.None, "本季报名已截止",
-                    "可在全服榜与对阵树免费助威并围观赛事", false);
+                    return new TournamentPrimaryCta(TournamentPrimaryCtaKind.ClaimReward, UiText.Get(UiTextIds.GAME_TOURNAMENT_0206),
+                        UiText.Get(UiTextIds.GAME_TOURNAMENT_0207), !isBusy);
+                return new TournamentPrimaryCta(TournamentPrimaryCtaKind.None, UiText.Get(UiTextIds.GAME_TOURNAMENT_0208),
+                    UiText.Get(UiTextIds.GAME_TOURNAMENT_0209), false);
             }
 
             switch (season.Stage)
             {
                 case TournamentStage.Registration:
                     if (squad.State == TournamentSquadState.Registered)
-                        return new TournamentPrimaryCta(TournamentPrimaryCtaKind.None, "报名已锁定",
-                            "锁定后本赛季不可更换队员，静待海选开赛", false);
+                        return new TournamentPrimaryCta(TournamentPrimaryCtaKind.None, UiText.Get(UiTextIds.GAME_TOURNAMENT_0210),
+                            UiText.Get(UiTextIds.GAME_TOURNAMENT_0211), false);
                     if (!isCaptain)
-                        return new TournamentPrimaryCta(TournamentPrimaryCtaKind.PreviewSquad, "等待队长确认报名",
-                            "可进入「我的战队」查看名册与首发阵容", true);
+                        return new TournamentPrimaryCta(TournamentPrimaryCtaKind.PreviewSquad, UiText.Get(UiTextIds.GAME_TOURNAMENT_0212),
+                            UiText.Get(UiTextIds.GAME_TOURNAMENT_0213), true);
                     if (squad.MemberCount < teamSize)
                     {
                         uint missing = teamSize - squad.MemberCount;
                         return new TournamentPrimaryCta(TournamentPrimaryCtaKind.RegisterSquad,
-                            $"还差 {missing} 名队员", $"需满 {teamSize} 名队员方可锁定报名", false);
+                            UiText.Format(UiTextIds.GAME_TOURNAMENT_0214,missing), UiText.Format(UiTextIds.GAME_TOURNAMENT_0215,teamSize), false);
                     }
-                    return new TournamentPrimaryCta(TournamentPrimaryCtaKind.RegisterSquad, "确认锁定报名",
-                        "名册达标，锁定后代表战队出战本季群仙问道赛", !isBusy);
+                    return new TournamentPrimaryCta(TournamentPrimaryCtaKind.RegisterSquad, UiText.Get(UiTextIds.GAME_TOURNAMENT_0216),
+                        UiText.Get(UiTextIds.GAME_TOURNAMENT_0217), !isBusy);
 
                 case TournamentStage.Qualifier:
                 {
                     if (squad.State != TournamentSquadState.Registered)
-                        return new TournamentPrimaryCta(TournamentPrimaryCtaKind.None, "未完成报名锁定",
-                            "本季未能进入海选，可继续观战与免费助威", false);
+                        return new TournamentPrimaryCta(TournamentPrimaryCtaKind.None, UiText.Get(UiTextIds.GAME_TOURNAMENT_0218),
+                            UiText.Get(UiTextIds.GAME_TOURNAMENT_0219), false);
                     uint maxMatches = season.QualifierMaxMatches == 0 ? 6u : season.QualifierMaxMatches;
                     uint remaining = maxMatches > squad.QualifierPlayed ? maxMatches - squad.QualifierPlayed : 0u;
                     if (remaining == 0u)
                         return new TournamentPrimaryCta(TournamentPrimaryCtaKind.None,
-                            $"本季海选 {maxMatches}/{maxMatches} 已打满", "静待全服淘汰赛开启", false);
+                            UiText.Format(UiTextIds.GAME_TOURNAMENT_0220,maxMatches,maxMatches), UiText.Get(UiTextIds.GAME_TOURNAMENT_0221), false);
                     var activeMatch = overview.MyActiveMatch;
                     if (activeMatch != null && activeMatch.Phase == TournamentMatchPhase.Qualifier
                         && activeMatch.State == TournamentMatchState.WaitingOpponent)
-                        return new TournamentPrimaryCta(TournamentPrimaryCtaKind.None, "战队等待对手就绪",
-                            "已进入海选配对队列，对手就绪后自动拉入跨服房间", false);
+                        return new TournamentPrimaryCta(TournamentPrimaryCtaKind.None, UiText.Get(UiTextIds.GAME_TOURNAMENT_0222),
+                            UiText.Get(UiTextIds.GAME_TOURNAMENT_0223), false);
                     if (!isCaptain)
-                        return new TournamentPrimaryCta(TournamentPrimaryCtaKind.PreviewSquad, "当前阵容预览",
-                            $"海选剩余 {remaining} 场，由队长发起海选匹配", true);
+                        return new TournamentPrimaryCta(TournamentPrimaryCtaKind.PreviewSquad, UiText.Get(UiTextIds.GAME_TOURNAMENT_0224),
+                            UiText.Format(UiTextIds.GAME_TOURNAMENT_0225,remaining), true);
                     return new TournamentPrimaryCta(TournamentPrimaryCtaKind.StartQualifierMatch,
-                        $"发起海选匹配（剩 {remaining} 场）", "7 天宽窗，随时约齐队友开战", !isBusy, 0UL);
+                        UiText.Format(UiTextIds.GAME_TOURNAMENT_0226,remaining), UiText.Get(UiTextIds.GAME_TOURNAMENT_0227), !isBusy, 0UL);
                 }
 
                 case TournamentStage.Knockout:
@@ -471,17 +472,17 @@ namespace MmorpgClient.Game.Tournament
                     if (active != null && active.Phase == TournamentMatchPhase.Knockout)
                     {
                         if (active.State == TournamentMatchState.InBattle)
-                            return new TournamentPrimaryCta(TournamentPrimaryCtaKind.None, "淘汰赛激战中",
-                                "本队对阵正在进行中", false, active.MatchId);
+                            return new TournamentPrimaryCta(TournamentPrimaryCtaKind.None, UiText.Get(UiTextIds.GAME_TOURNAMENT_0228),
+                                UiText.Get(UiTextIds.GAME_TOURNAMENT_0229), false, active.MatchId);
                         if (active.State == TournamentMatchState.Intermission)
                         {
                             bool myReady = (active.SquadAId == squad.SquadId && active.ReadyA)
                                 || (active.SquadBId == squad.SquadId && active.ReadyB);
                             string boScore = TournamentFormatting.FormatBo3Score(active);
-                            string label = myReady ? "查看局间灵脉" : (isCaptain ? "局间换阵备战" : "查看局间灵脉");
+                            string label = myReady ? UiText.Get(UiTextIds.GAME_TOURNAMENT_0230) : (isCaptain ? UiText.Get(UiTextIds.GAME_TOURNAMENT_0231) : UiText.Get(UiTextIds.GAME_TOURNAMENT_0230));
                             string note = myReady
-                                ? $"本队已确认第 {active.CurrentGameIndex} 局阵容（{boScore}），静候倒计时或对手确认"
-                                : $"第 {active.CurrentGameIndex} 局即将开战（{boScore}），可按新灵脉调整首发替补";
+                                ? UiText.Format(UiTextIds.GAME_TOURNAMENT_0232,active.CurrentGameIndex,boScore)
+                                : UiText.Format(UiTextIds.GAME_TOURNAMENT_0233,active.CurrentGameIndex,boScore);
                             return new TournamentPrimaryCta(TournamentPrimaryCtaKind.IntermissionSwap, label, note, !isBusy, active.MatchId);
                         }
                         if (active.State == TournamentMatchState.WaitingOpponent || active.State == TournamentMatchState.Ready)
@@ -489,24 +490,24 @@ namespace MmorpgClient.Game.Tournament
                             bool myReady = (active.SquadAId == squad.SquadId && active.ReadyA)
                                 || (active.SquadBId == squad.SquadId && active.ReadyB);
                             if (myReady)
-                                return new TournamentPrimaryCta(TournamentPrimaryCtaKind.None, "战队等待对手就绪",
-                                    "本队已完成备战，对手就绪后即刻开战", false, active.MatchId);
+                                return new TournamentPrimaryCta(TournamentPrimaryCtaKind.None, UiText.Get(UiTextIds.GAME_TOURNAMENT_0222),
+                                    UiText.Get(UiTextIds.GAME_TOURNAMENT_0234), false, active.MatchId);
                             if (!isCaptain)
-                                return new TournamentPrimaryCta(TournamentPrimaryCtaKind.PreviewSquad, "等待队长备战",
-                                    "淘汰赛由队长确认出战阵容并开战", true, active.MatchId);
-                            return new TournamentPrimaryCta(TournamentPrimaryCtaKind.StartKnockoutMatch, "进入淘汰赛备战",
-                                "确认本场出战阵容，双方就绪立即拉入房间", !isBusy, active.MatchId);
+                                return new TournamentPrimaryCta(TournamentPrimaryCtaKind.PreviewSquad, UiText.Get(UiTextIds.GAME_TOURNAMENT_0235),
+                                    UiText.Get(UiTextIds.GAME_TOURNAMENT_0236), true, active.MatchId);
+                            return new TournamentPrimaryCta(TournamentPrimaryCtaKind.StartKnockoutMatch, UiText.Get(UiTextIds.GAME_TOURNAMENT_0237),
+                                UiText.Get(UiTextIds.GAME_TOURNAMENT_0238), !isBusy, active.MatchId);
                         }
                     }
                     return new TournamentPrimaryCta(TournamentPrimaryCtaKind.None,
-                        squad.State == TournamentSquadState.Champion ? "全服总冠军" : "当前无待开场次",
-                        "可前往对阵树围观全服淘汰赛", false);
+                        squad.State == TournamentSquadState.Champion ? UiText.Get(UiTextIds.GAME_TOURNAMENT_0098) : UiText.Get(UiTextIds.GAME_TOURNAMENT_0239),
+                        UiText.Get(UiTextIds.GAME_TOURNAMENT_0240), false);
                 }
 
                 case TournamentStage.Settled:
                     if (overview.HasClaimableReward)
-                        return new TournamentPrimaryCta(TournamentPrimaryCtaKind.ClaimReward, "领取赛季奖励",
-                            "奖励将幂等发往邮箱并解锁荣誉称号/徽章", !isBusy);
+                        return new TournamentPrimaryCta(TournamentPrimaryCtaKind.ClaimReward, UiText.Get(UiTextIds.GAME_TOURNAMENT_0206),
+                            UiText.Get(UiTextIds.GAME_TOURNAMENT_0241), !isBusy);
                     bool anyClaimed = false;
                     for (int i = 0; i < overview.MyRewards.Count; i++)
                     {
@@ -517,45 +518,45 @@ namespace MmorpgClient.Game.Tournament
                         }
                     }
                     return new TournamentPrimaryCta(TournamentPrimaryCtaKind.None,
-                        anyClaimed ? "奖励已发至邮箱" : "本季已封榜结算",
-                        anyClaimed ? "请前往仙笺邮箱查收绑定道具与银两" : "可在冠军殿堂查看本季荣耀", false);
+                        anyClaimed ? UiText.Get(UiTextIds.GAME_TOURNAMENT_0242) : UiText.Get(UiTextIds.GAME_TOURNAMENT_0243),
+                        anyClaimed ? UiText.Get(UiTextIds.GAME_TOURNAMENT_0244) : UiText.Get(UiTextIds.GAME_TOURNAMENT_0245), false);
 
                 default:
-                    return new TournamentPrimaryCta(TournamentPrimaryCtaKind.None, "敬请期待", string.Empty, false);
+                    return new TournamentPrimaryCta(TournamentPrimaryCtaKind.None, UiText.Get(UiTextIds.GAME_TOURNAMENT_0202), string.Empty, false);
             }
         }
 
         /// <summary>主城 HUD 入口动态轻状态文案（无焦虑红点）。</summary>
         public string DeriveHudSubtitle(TournamentOverviewSnapshot overview, float nowRealtimeSeconds)
         {
-            if (overview == null || !overview.HasSeason) return "全服战队赛";
-            if (!overview.IsEnabled) return "敬请期待";
+            if (overview == null || !overview.HasSeason) return UiText.Get(UiTextIds.GAME_TOURNAMENT_0246);
+            if (!overview.IsEnabled) return UiText.Get(UiTextIds.GAME_TOURNAMENT_0202);
             var season = overview.Season;
             switch (season.Stage)
             {
                 case TournamentStage.Registration:
                 {
-                    if (overview.HasPendingInvites) return $"收到 {overview.PendingInvites.Count} 条邀请";
+                    if (overview.HasPendingInvites) return UiText.Format(UiTextIds.GAME_TOURNAMENT_0247,overview.PendingInvites.Count);
                     ulong rem = ComputeStageRemainingMs(overview, nowRealtimeSeconds);
-                    return rem > 0 ? $"报名中 · 剩 {TournamentFormatting.FormatCountdown(rem)}" : "报名进行中";
+                    return rem > 0 ? UiText.Format(UiTextIds.GAME_TOURNAMENT_0248,TournamentFormatting.FormatCountdown(rem)) : UiText.Get(UiTextIds.GAME_TOURNAMENT_0249);
                 }
                 case TournamentStage.Qualifier:
                 {
                     if (overview.HasSquad && overview.MySquad.State == TournamentSquadState.Registered)
                     {
                         uint max = season.QualifierMaxMatches == 0 ? 6u : season.QualifierMaxMatches;
-                        return $"海选 {overview.MySquad.QualifierPlayed}/{max} 场";
+                        return UiText.Format(UiTextIds.GAME_TOURNAMENT_0250,overview.MySquad.QualifierPlayed,max);
                     }
-                    return "海选积分赛 · 随时开战";
+                    return UiText.Get(UiTextIds.GAME_TOURNAMENT_0251);
                 }
                 case TournamentStage.Knockout:
                     if (overview.MyActiveMatch != null && overview.MyActiveMatch.State == TournamentMatchState.Intermission)
-                        return "淘汰赛 · 局间换阵中";
-                    return overview.FeaturedMatches.Count > 0 ? "淘汰赛 · 直播围观中" : "全服淘汰赛";
+                        return UiText.Get(UiTextIds.GAME_TOURNAMENT_0252);
+                    return overview.FeaturedMatches.Count > 0 ? UiText.Get(UiTextIds.GAME_TOURNAMENT_0253) : UiText.Get(UiTextIds.GAME_TOURNAMENT_0092);
                 case TournamentStage.Settled:
-                    return overview.HasClaimableReward ? "本季封榜 · 可领奖" : "本季总冠军诞生";
+                    return overview.HasClaimableReward ? UiText.Get(UiTextIds.GAME_TOURNAMENT_0254) : UiText.Get(UiTextIds.GAME_TOURNAMENT_0255);
                 default:
-                    return "全服战队赛";
+                    return UiText.Get(UiTextIds.GAME_TOURNAMENT_0246);
             }
         }
 
@@ -653,7 +654,7 @@ namespace MmorpgClient.Game.Tournament
         {
             var list = new List<TournamentSeasonChoice>
             {
-                new TournamentSeasonChoice(0u, "当前赛季", true),
+                new TournamentSeasonChoice(0u, UiText.Get(UiTextIds.GAME_TOURNAMENT_0256), true),
             };
             if (overview == null) return list;
             uint currentId = overview.Season?.SeasonId ?? 0u;
@@ -663,7 +664,7 @@ namespace MmorpgClient.Game.Tournament
                 if (past == null || past.SeasonId == 0u || past.SeasonId == currentId) continue;
                 string label = !string.IsNullOrEmpty(past.SeasonName)
                     ? $"S{past.SeasonId} · {past.SeasonName}"
-                    : $"第 {past.SeasonId} 赛季";
+                    : UiText.Format(UiTextIds.GAME_TOURNAMENT_0257,past.SeasonId);
                 list.Add(new TournamentSeasonChoice(past.SeasonId, label, false));
             }
             return list;

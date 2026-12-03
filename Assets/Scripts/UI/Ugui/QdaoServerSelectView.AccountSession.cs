@@ -6,6 +6,7 @@ using MmorpgClient.Net;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+using MmorpgClient.Localization;
 
 namespace MmorpgClient.UI.Ugui
 {
@@ -61,7 +62,7 @@ namespace MmorpgClient.UI.Ugui
                 check.preserveAspect = true;
                 check.raycastTarget = false;
                 var label = Label("KeepSignedInLabel", toggleRoot, 58f, 0f, 640f, 44f,
-                    "保持登录（公用电脑请勿勾选）", 24f);
+                    UiText.Get(UiTextIds.UI_QDAOSERVERSELECTVIEWACCOUNTSESSION_0001), 24f);
                 label.raycastTarget = false;
                 _keepSignedInToggle = toggleRoot.gameObject.AddComponent<Toggle>();
                 _keepSignedInToggle.targetGraphic = box;
@@ -95,7 +96,7 @@ namespace MmorpgClient.UI.Ugui
             var button = QdaoCoreFidelityArt.Button(name, parent, x, y, w, h, SignOutButtonNormalAsset, out _);
             ApplyHoverSpriteSwap(button, SignOutButtonHoverAsset);
             var text = Label(name + "Text", button.transform, 16f, 0f, w - 32f, h,
-                "退出登录", fontSize, false, TextAlignmentOptions.Center);
+                UiText.Get(UiTextIds.UI_QDAOSERVERSELECTVIEWACCOUNTSESSION_0002), fontSize, false, TextAlignmentOptions.Center);
             text.raycastTarget = false;
             return button;
         }
@@ -109,7 +110,7 @@ namespace MmorpgClient.UI.Ugui
             frame.raycastTarget = true;
 
             var title = Label("AccountHistoryTitle", _accountHistoryPanel,
-                30f, 24f, 500f, 48f, "最近登录账号", 30f, true, TextAlignmentOptions.Center);
+                30f, 24f, 500f, 48f, UiText.Get(UiTextIds.UI_QDAOSERVERSELECTVIEWACCOUNTSESSION_0003), 30f, true, TextAlignmentOptions.Center);
             title.fontStyle = FontStyles.Bold;
             title.fontWeight = FontWeight.Bold;
             title.raycastTarget = false;
@@ -138,7 +139,7 @@ namespace MmorpgClient.UI.Ugui
                     282f, 23f, 120f, 34f, SavedBadgeAsset);
                 badge.raycastTarget = false;
                 var badgeText = Label("AccountHistorySavedBadgeText_" + i, badge.transform,
-                    4f, 0f, 112f, 34f, "已保持登录", 18f, true, TextAlignmentOptions.Center);
+                    4f, 0f, 112f, 34f, UiText.Get(UiTextIds.UI_QDAOSERVERSELECTVIEWACCOUNTSESSION_0004), 18f, true, TextAlignmentOptions.Center);
                 badgeText.raycastTarget = false;
                 badge.gameObject.SetActive(false);
                 _historySavedBadges[i] = badge;
@@ -154,7 +155,7 @@ namespace MmorpgClient.UI.Ugui
             }
 
             var hint = Label("AccountHistoryHint", _accountHistoryPanel,
-                30f, 588f, 500f, 34f, "仅存脱敏展示记录，绝不保存密码", 20f, false, TextAlignmentOptions.Center);
+                30f, 588f, 500f, 34f, UiText.Get(UiTextIds.UI_QDAOSERVERSELECTVIEWACCOUNTSESSION_0005), 20f, false, TextAlignmentOptions.Center);
             hint.raycastTarget = false;
             _accountHistoryPanel.gameObject.SetActive(false);
         }
@@ -312,7 +313,7 @@ namespace MmorpgClient.UI.Ugui
             if (MiniGameLogin.AuthType != null) return string.Empty;
             if (!ClientAuthStorage.RememberedSession.TryGetSavedMetadata(out var saved)) return string.Empty;
             string kind = AccountHistoryStore.AuthTypeDisplayName(saved.AuthType);
-            return $"已保持登录：{kind} · {saved.MaskedLabel}（点击进入游戏直接登录）";
+            return UiText.Format(UiTextIds.UI_QDAOSERVERSELECTVIEWACCOUNTSESSION_0006,kind,saved.MaskedLabel);
         }
 
         private void OnKeepSignedInChanged(bool enabled)
@@ -321,7 +322,7 @@ namespace MmorpgClient.UI.Ugui
             ClientAuthStorage.RememberedSession.KeepSignedIn = enabled;
             RefreshVisualState();
             if (!enabled)
-                SetStatus("已关闭保持登录，本机免登凭据已清除");
+                SetStatus(UiText.Get(UiTextIds.UI_QDAOSERVERSELECTVIEWACCOUNTSESSION_0007));
         }
 
         private void OnSignOutClicked()
@@ -331,7 +332,7 @@ namespace MmorpgClient.UI.Ugui
             if (_settingsPanel != null && _settingsPanel.gameObject.activeSelf)
                 CloseLoginUtilities();
             RefreshVisualState();
-            SetStatus("已退出登录，本机免登凭据已清除");
+            SetStatus(UiText.Get(UiTextIds.UI_QDAOSERVERSELECTVIEWACCOUNTSESSION_0008));
         }
 
         private void SignOutRememberedSession()
@@ -382,7 +383,7 @@ namespace MmorpgClient.UI.Ugui
                 _passwordInput.Select();
                 _passwordInput.ActivateInputField();
             }
-            SetStatus("已填入账号，请输入密码登录");
+            SetStatus(UiText.Get(UiTextIds.UI_QDAOSERVERSELECTVIEWACCOUNTSESSION_0009));
         }
 
         private void OnHistoryEntryDeleteClicked(int index)
@@ -397,7 +398,7 @@ namespace MmorpgClient.UI.Ugui
                 _app?.GameClient?.SetTokens(null, null, 0);
             }
             RefreshVisualState();
-            SetStatus("已删除该账号记录");
+            SetStatus(UiText.Get(UiTextIds.UI_QDAOSERVERSELECTVIEWACCOUNTSESSION_0010));
         }
 
         private void RecordSuccessfulLoginSession(string authType, string rawLabel, uint zoneId)

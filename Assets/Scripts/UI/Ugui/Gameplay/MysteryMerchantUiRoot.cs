@@ -13,6 +13,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
+using MmorpgClient.Localization;
 #if ENABLE_INPUT_SYSTEM
 using UnityEngine.InputSystem;
 #endif
@@ -46,10 +47,10 @@ namespace MmorpgClient.UI.Ugui.Gameplay
         public const float ApproachStandOff = 3f;
         /// <summary>点了商人之后最多等多久走到;超过就放弃自动开店(玩家可能被挡住或改了主意)。</summary>
         public const float ApproachTimeoutSeconds = 30f;
-        public const string CannotReachText = "走不到神秘商人身边。";
-        public const string TravelUnavailableText = "暂时无法前往那条线。";
-        public const string OtherMapText = "神秘商人不在这张地图上，先回到他所在的地图。";
-        public const string LineGoneText = "神秘商人所在的线暂时进不去。";
+        public static string CannotReachText => UiText.Get(UiTextIds.UI_GAMEPLAY_1027);
+        public static string TravelUnavailableText => UiText.Get(UiTextIds.UI_GAMEPLAY_1028);
+        public static string OtherMapText => UiText.Get(UiTextIds.UI_GAMEPLAY_1029);
+        public static string LineGoneText => UiText.Get(UiTextIds.UI_GAMEPLAY_1030);
 
         private GameClient _game;
         private MysteryMerchantClient _client;
@@ -457,8 +458,8 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                 if (cityTravel != null && cityTravel.RequestTravelToScene(info.SceneConfigId, info.SceneId, out crossError))
                 {
                     HidePanel();
-                    string mapName = CurrentMapCatalog.FindForOnline(info.SceneConfigId)?.Name ?? "目标地图";
-                    BattleUiRoot.Instance?.ShowToast("正在前往 " + mapName + " · " + MysteryMerchantModels.LineName(info.ChannelNo) + "…");
+                    string mapName = CurrentMapCatalog.FindForOnline(info.SceneConfigId)?.Name ?? UiText.Get(UiTextIds.UI_GAMEPLAY_1031);
+                    BattleUiRoot.Instance?.ShowToast(UiText.Get(UiTextIds.UI_GAMEPLAY_1032) + mapName + " · " + MysteryMerchantModels.LineName(info.ChannelNo) + "…");
                     return;
                 }
                 BattleUiRoot.Instance?.ShowToast(string.IsNullOrEmpty(crossError) ? TravelUnavailableText : crossError, true);
@@ -609,7 +610,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             string label = _client.IsSupported
                 ? MysteryMerchantModels.EntryLabel(_client.Presence, _client.Info?.ChannelNo ?? 0,
                     _client.RemainingMs, _client.UntilNextMs)
-                : MysteryMerchantModels.MerchantName + " 未开放";
+                : MysteryMerchantModels.MerchantName + UiText.Get(UiTextIds.UI_GAMEPLAY_1033);
             if (label == _entryTextShown) return;
             _entryTextShown = label;
             _entry.gameObject.SetActive(label != null);

@@ -3,6 +3,7 @@ using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.Threading;
 using Google.Protobuf;
+using MmorpgClient.Localization;
 
 namespace MmorpgClient.Net
 {
@@ -208,7 +209,7 @@ namespace MmorpgClient.Net
         {
             _factory = factory ?? throw new ArgumentNullException(nameof(factory));
             _log = log ?? (_ => { });
-            _calls = new OutstandingCalls(onCallbackException ?? (ex => _log($"回调异常: {ex}")));
+            _calls = new OutstandingCalls(onCallbackException ?? (ex => _log(UiText.Format(UiTextIds.NET_BATTLEDIRECTLINK_0001,ex))));
             RpcGuard = new RpcGuard(() => (float)_now);
             _unixNowMs = unixNowMs ?? (() => (ulong)DateTimeOffset.UtcNow.ToUnixTimeMilliseconds());
             _connectRunner = connectRunner ?? (a => ThreadPool.QueueUserWorkItem(_ => a()));
@@ -232,7 +233,7 @@ namespace MmorpgClient.Net
         {
             if (!IsCompleteAssignment(assigned))
             {
-                _log("落点分配包不完整,忽略");
+                _log(UiText.Get(UiTextIds.NET_BATTLEDIRECTLINK_0002));
                 return;
             }
 
@@ -304,7 +305,7 @@ namespace MmorpgClient.Net
         {
             if (battleId == 0) return;
             if (battleId == _targetBattleId && (HasLiveConnection || _reissueInFlight)) return;
-            _log($"手动重连 battle_id={battleId}");
+            _log(UiText.Format(UiTextIds.NET_BATTLEDIRECTLINK_0003,battleId));
             RestartWithReissue(battleId, "manual_retry");
         }
 
@@ -317,7 +318,7 @@ namespace MmorpgClient.Net
         {
             if (battleId == 0) return;
             if (battleId == _targetBattleId && State != LinkState.Closed) return;
-            _log($"开局时直连不服务该局(分配包丢失或链路已终结)battle_id={battleId} 当前={_targetBattleId} state={State},补签");
+            _log(UiText.Format(UiTextIds.NET_BATTLEDIRECTLINK_0004,battleId,_targetBattleId,State));
             RestartWithReissue(battleId, "ensure_battle");
         }
 
@@ -394,7 +395,7 @@ namespace MmorpgClient.Net
                 }
                 if (result.Error != null)
                 {
-                    _log($"连接失败: {result.Error.Message}");
+                    _log(UiText.Format(UiTextIds.NET_BATTLEDIRECTLINK_0005,result.Error.Message));
                     HandleDisconnected(result.Conn, "connect_failed");
                     continue;
                 }
@@ -418,7 +419,7 @@ namespace MmorpgClient.Net
                 // 作废这条在途连接:TeardownConnection 会 Dispose 它并 bump job,
                 // 卡在 Connect 上的 worker 线程返回后,它的结果在 drain 分支被判为陈旧、
                 // 再 Dispose 一次(幂等),不漏 socket。
-                _log($"建连超时({ConnectTimeoutSeconds:0.#}s) battle_id={_targetBattleId}");
+                _log(UiText.Format(UiTextIds.NET_BATTLEDIRECTLINK_0006,ConnectTimeoutSeconds,_targetBattleId));
                 _connectDeadline = 0;
                 TeardownConnection();
                 FailPending("connect_timeout");
@@ -515,7 +516,7 @@ namespace MmorpgClient.Net
             try { conn = _factory(); }
             catch (Exception ex)
             {
-                _log($"创建连接失败: {ex.Message}");
+                _log(UiText.Format(UiTextIds.NET_BATTLEDIRECTLINK_0007,ex.Message));
                 ScheduleRecovery("factory_failed");
                 return;
             }
@@ -528,14 +529,14 @@ namespace MmorpgClient.Net
             int job = ++_connectJob;
 
             conn.OnMessage += msg => { if (ReferenceEquals(conn, _conn)) HandleMessage(msg); };
-            conn.OnError += err => { if (ReferenceEquals(conn, _conn)) _log($"连接错误: {err}"); };
+            conn.OnError += err => { if (ReferenceEquals(conn, _conn)) _log(UiText.Format(UiTextIds.NET_BATTLEDIRECTLINK_0008,err)); };
             conn.OnDisconnected += () => HandleDisconnected(conn, "disconnected");
 
             string host = assignment.Host;
             int port = (int)assignment.Port;
             // 小游戏连这个 WebSocket 地址(同一台 battle 自报);TCP 连接不读它。
             string wsUrl = assignment.WsUrl;
-            _log($"连接 battle 节点 {host}:{port} battle_id={assignment.BattleId} role={assignment.Role}");
+            _log(UiText.Format(UiTextIds.NET_BATTLEDIRECTLINK_0009,host,port,assignment.BattleId,assignment.Role));
             _connectRunner(() =>
             {
                 Exception error = null;
@@ -577,9 +578,9 @@ namespace MmorpgClient.Net
                     // 封顶,服务端接了又断的反复抖动不会变成每秒一次的无限重连;
                     // 预算耗尽 → Closed(Unreachable),由 UI 提示并提供手动重连(Retry 重置预算)。
                     if (verify.BattleId != 0 && verify.BattleId != _targetBattleId)
-                        _log($"握手回填 battle_id={verify.BattleId} 与本地 {_targetBattleId} 不一致,以服务端为准");
+                        _log(UiText.Format(UiTextIds.NET_BATTLEDIRECTLINK_0010,verify.BattleId,_targetBattleId));
                     if (verify.BattleId != 0) _targetBattleId = verify.BattleId;
-                    _log($"握手成功 battle_id={_targetBattleId} role={Role}");
+                    _log(UiText.Format(UiTextIds.NET_BATTLEDIRECTLINK_0011,_targetBattleId,Role));
                     OnVerified?.Invoke(_targetBattleId);
                 }
                 else
@@ -595,11 +596,11 @@ namespace MmorpgClient.Net
             if (mc.Id != 0)
             {
                 if (!_calls.TryComplete(mc))
-                    _log($"应答无对应请求(已超时?) id={mc.Id} message_id={mc.MessageId} late_total={_calls.LateReplies}");
+                    _log(UiText.Format(UiTextIds.NET_BATTLEDIRECTLINK_0012,mc.Id,mc.MessageId,_calls.LateReplies));
                 return;
             }
             if (_notify.TryGetValue(mc.MessageId, out var handler)) handler(mc);
-            else _log($"未处理的推送 message_id={mc.MessageId} bytes={mc.SerializedMessage.Length}");
+            else _log(UiText.Format(UiTextIds.NET_BATTLEDIRECTLINK_0013,mc.MessageId,mc.SerializedMessage.Length));
         }
 
         private void HandleDisconnected(IFramedConnection conn, string reason)
@@ -610,13 +611,13 @@ namespace MmorpgClient.Net
 
             if (_closing) { return; }                 // Close 内部统一收尾
             if (_ended) { Finish(BattleLinkCloseKind.Ended, "battle_ended"); return; }
-            _log($"直连断开 reason={reason} battle_id={_targetBattleId}");
+            _log(UiText.Format(UiTextIds.NET_BATTLEDIRECTLINK_0014,reason,_targetBattleId));
             ScheduleRecovery(reason);
         }
 
         private void FailHandshake(string reason, bool retrySameTicket)
         {
-            _log($"握手失败 reason={reason} battle_id={_targetBattleId}");
+            _log(UiText.Format(UiTextIds.NET_BATTLEDIRECTLINK_0015,reason,_targetBattleId));
             TeardownConnection();
             FailPending("handshake_failed");
             if (_ended) { Finish(BattleLinkCloseKind.Ended, "battle_ended"); return; }
@@ -631,7 +632,7 @@ namespace MmorpgClient.Net
                 _sameTicketRetries++;
                 State = LinkState.Idle;
                 _reconnectAt = _now + ReconnectDelaySeconds;
-                _log($"{ReconnectDelaySeconds:0.#}s 后用同票重连({_sameTicketRetries}/{MaxSameTicketRetries}) reason={reason}");
+                _log(UiText.Format(UiTextIds.NET_BATTLEDIRECTLINK_0016,ReconnectDelaySeconds,_sameTicketRetries,MaxSameTicketRetries,reason));
                 return;
             }
             ScheduleReissue(reason);
@@ -680,7 +681,7 @@ namespace MmorpgClient.Net
         private void RaiseSuperseded(ulong battleId)
         {
             if (battleId == 0) return;
-            _log($"链路改服务 battle_id={_targetBattleId},旧局 battle_id={battleId} 不再由本链路服务");
+            _log(UiText.Format(UiTextIds.NET_BATTLEDIRECTLINK_0017,_targetBattleId,battleId));
             OnClosed?.Invoke(battleId, BattleLinkCloseKind.Superseded, "retargeted");
         }
 
@@ -716,7 +717,7 @@ namespace MmorpgClient.Net
             }
             _reissueAt = _now + delay;
             _reissueReason = reason;
-            _log($"{delay:0.##}s 后补签({_reissues + 1}/{MaxReissuesPerBattle}) battle_id={_targetBattleId} reason={reason}");
+            _log(UiText.Format(UiTextIds.NET_BATTLEDIRECTLINK_0018,delay,_reissues + 1,MaxReissuesPerBattle,_targetBattleId,reason));
         }
 
         /// <summary>
@@ -753,7 +754,7 @@ namespace MmorpgClient.Net
             State = LinkState.Idle;
             int epoch = _epoch;
             ulong battleId = _targetBattleId;
-            _log($"经大厅补签票据({_reissues}/{MaxReissuesPerBattle}) battle_id={battleId} reason={reason}");
+            _log(UiText.Format(UiTextIds.NET_BATTLEDIRECTLINK_0019,_reissues,MaxReissuesPerBattle,battleId,reason));
 
             bool sent = TicketReissuer(battleId,
                 assigned =>
@@ -803,7 +804,7 @@ namespace MmorpgClient.Net
         /// </summary>
         private void HandleReissueFailed(uint tipId, string detail)
         {
-            _log($"补签失败 tip={tipId} detail={detail} battle_id={_targetBattleId}");
+            _log(UiText.Format(UiTextIds.NET_BATTLEDIRECTLINK_0020,tipId,detail,_targetBattleId));
             if (_ended) { Finish(BattleLinkCloseKind.Ended, "battle_ended"); return; }
             if (tipId == (uint)common_error.KInvalidParameter)
             {
@@ -830,7 +831,7 @@ namespace MmorpgClient.Net
             State = LinkState.Closed;
             if (wasOpen)
             {
-                _log($"链路终结 kind={kind} reason={reason} battle_id={_targetBattleId}");
+                _log(UiText.Format(UiTextIds.NET_BATTLEDIRECTLINK_0021,kind,reason,_targetBattleId));
                 OnClosed?.Invoke(_targetBattleId, kind, reason);
             }
         }
@@ -860,7 +861,7 @@ namespace MmorpgClient.Net
             }
             catch (Exception ex)
             {
-                _log($"发送失败: {ex.Message}");
+                _log(UiText.Format(UiTextIds.NET_BATTLEDIRECTLINK_0022,ex.Message));
                 return false;
             }
         }

@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using MmorpgClient.Net;
+using MmorpgClient.Localization;
 
 namespace MmorpgClient.Game.WorldTravel
 {
@@ -61,7 +62,7 @@ namespace MmorpgClient.Game.WorldTravel
         public IEnumerator TravelToZone(uint targetZoneId, uint sceneConfigId,
                                         Action onAccepted, Action<string> onError)
         {
-            if (targetZoneId == 0) { onError?.Invoke("目标区服无效"); yield break; }
+            if (targetZoneId == 0) { onError?.Invoke(UiText.Get(UiTextIds.GAME_WORLDTRAVEL_0032)); yield break; }
 
             // 先记下当前连接再进在途:后面靠它判断"连接是不是已经被 RedirectFlow 换掉了"。
             object gateAtStart = _game.GateConnectionIdentity;
@@ -87,8 +88,8 @@ namespace MmorpgClient.Game.WorldTravel
             {
                 // RPC 层失败(发不出 / 15s 超时 / 信封错误 / 断线)。"rpc timeout" 时服务端其实可能已经受理,
                 // 这里仍然收口:迟到的 msg 124 不依赖在途标志,照样会把人搬过去,不会卡死。
-                _game.EndZoneTravel($"传送失败({callErr})");
-                onError?.Invoke($"传送失败({callErr})");
+                _game.EndZoneTravel(UiText.Format(UiTextIds.GAME_WORLDTRAVEL_0033,callErr));
+                onError?.Invoke(UiText.Format(UiTextIds.GAME_WORLDTRAVEL_0033,callErr));
                 yield break;
             }
             // GameClient.Call 只折算信封里的 error_message;业务拒绝码(目标区不存在 / 战斗中 / 组队中 /

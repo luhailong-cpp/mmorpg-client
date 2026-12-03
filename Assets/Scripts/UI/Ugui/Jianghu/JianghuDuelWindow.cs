@@ -10,6 +10,7 @@ using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
 using static MmorpgClient.UI.Ugui.Gameplay.GameplayUiArt;
+using MmorpgClient.Localization;
 
 namespace MmorpgClient.UI.Ugui.Jianghu
 {
@@ -120,7 +121,7 @@ namespace MmorpgClient.UI.Ugui.Jianghu
             shellImg.raycastTarget = false;
 
             // 顶部居中牌匾题字「天墉生死擂」（修正母图错别字，采用全局霞鹜文楷 Title 材质）
-            var title = StyledText(_frame, "JianghuTitle", "天墉生死擂",
+            var title = StyledText(_frame, "JianghuTitle", UiText.Get(UiTextIds.UI_BATTLE_0470),
                 626f, 26f, 420f, 66f, 44f, TitleCream, QdaoUiTypographyRole.Title, TextAlignmentOptions.Center);
             title.characterSpacing = 8f;
 
@@ -130,17 +131,17 @@ namespace MmorpgClient.UI.Ugui.Jianghu
 
             // 顶栏资产与快捷操作条（y=98..158，严格对齐 01-challenge-approved.png）
             CreateMasterIcon(_frame, "HeaderSilverCoin", "icon_silver_coin", 183f, 104f, 56f, 44f);
-            _silverText = StyledText(_frame, "HeaderSilverText", "银两 0",
+            _silverText = StyledText(_frame, "HeaderSilverText", UiText.Get(UiTextIds.UI_JIANGHU_0001),
                 248f, 108f, 214f, 40f, 24f, RichInk, QdaoUiTypographyRole.Heading);
 
             CreateHairline(_frame, "HeaderSep1", 468f, 114f, 1.5f, 28f);
             CreateMasterIcon(_frame, "HeaderGoldWrit", "icon_gold_writ", 481f, 100f, 70f, 54f);
-            _goldWritText = StyledText(_frame, "HeaderGoldWritText", "金帖生死状 0",
+            _goldWritText = StyledText(_frame, "HeaderGoldWritText", UiText.Get(UiTextIds.UI_JIANGHU_0002),
                 558f, 108f, 214f, 40f, 24f, RichInk, QdaoUiTypographyRole.Heading);
 
             CreateHairline(_frame, "HeaderSep2", 778f, 114f, 1.5f, 28f);
             CreateMasterIcon(_frame, "HeaderClearCharm", "icon_clear_charm", 790f, 102f, 58f, 52f);
-            _clearCharmText = StyledText(_frame, "HeaderClearCharmText", "清风洗尘符 0",
+            _clearCharmText = StyledText(_frame, "HeaderClearCharmText", UiText.Get(UiTextIds.UI_JIANGHU_0003),
                 856f, 108f, 218f, 40f, 24f, RichInk, QdaoUiTypographyRole.Heading);
 
             CreateHairline(_frame, "HeaderSep3", 1082f, 114f, 1.5f, 28f);
@@ -148,18 +149,18 @@ namespace MmorpgClient.UI.Ugui.Jianghu
             // 双色分离（零 richText）：深墨前缀「闭关免战：」+ 朱砂/玉绿状态词，1:1 对齐母图
             _peaceToggleBtn = QdaoUguiFactory.CreateHitButton("JianghuPeaceToggle", _frame, 1094f, 104f, 262f, 48f);
             _peaceToggleBtn.onClick.AddListener(HandlePeaceToggleClicked);
-            StyledText(_peaceToggleBtn.transform, "JianghuPeacePrefix", "闭关免战：",
+            StyledText(_peaceToggleBtn.transform, "JianghuPeacePrefix", UiText.Get(UiTextIds.UI_JIANGHU_0004),
                 0f, 0f, 126f, 48f, 23f, RichInk, QdaoUiTypographyRole.Heading, TextAlignmentOptions.MidlineLeft);
-            _peaceToggleLabel = StyledText(_peaceToggleBtn.transform, "JianghuPeaceToggleLabel", "已关闭",
+            _peaceToggleLabel = StyledText(_peaceToggleBtn.transform, "JianghuPeaceToggleLabel", UiText.Get(UiTextIds.UI_JIANGHU_0005),
                 120f, 0f, 138f, 48f, 23f, DangerRed, QdaoUiTypographyRole.Heading, TextAlignmentOptions.MidlineLeft);
 
-            var refreshBtn = MasterButton(_frame, "JianghuRefresh", "刷新",
+            var refreshBtn = MasterButton(_frame, "JianghuRefresh", UiText.Get(UiTextIds.UI_BATTLE_0456),
                 1366f, 98f, 166f, 60f, () => _client?.RefreshAll(force: true),
                 "btn_refresh_small", primary: false, fontSize: 25f);
             refreshBtn.name = "JianghuRefresh";
 
             // 3 个同源母图页签（y=164..234，完整保留外圈亮金双边，切换页面零跳动）
-            string[] tabTitles = { "下达战书", "江湖恩怨录", "帮派恩怨墙" };
+            string[] tabTitles = { UiText.Get(UiTextIds.UI_JIANGHU_0006), UiText.Get(UiTextIds.UI_JIANGHU_0007), UiText.Get(UiTextIds.UI_JIANGHU_0008) };
             float[] tabXs = { 156f, 458f, 770f };
             float[] tabWs = { 299f, 309f, 309f };
             for (int i = 0; i < 3; i++)
@@ -185,10 +186,10 @@ namespace MmorpgClient.UI.Ugui.Jianghu
                 InnerFrameX, InnerFrameY, InnerFrameWidth, InnerFrameHeight);
 
             // 底部淡墨山水状态条（精准落在母壳底部 154..1296, 827..896 内）
-            _bannerText = StyledText(_frame, "JianghuBannerText", "平静无印记 · 双方自愿立状开战",
+            _bannerText = StyledText(_frame, "JianghuBannerText", UiText.Get(UiTextIds.UI_JIANGHU_0009),
                 194f, 836f, 1080f, 52f, 24f, DeepJade, QdaoUiTypographyRole.Heading);
 
-            _clearBannerBtn = MasterButton(_frame, "JianghuOpenClearModal", "清风洗尘",
+            _clearBannerBtn = MasterButton(_frame, "JianghuOpenClearModal", UiText.Get(UiTextIds.UI_JIANGHU_0010),
                 1304f, 828f, 224f, 66f, OpenClearModal,
                 "btn_primary_compact", primary: true, fontSize: 26f);
             _clearBannerBtn.gameObject.SetActive(false);
@@ -214,7 +215,7 @@ namespace MmorpgClient.UI.Ugui.Jianghu
             modalBg.type = Image.Type.Simple;
             modalBg.raycastTarget = false;
 
-            var modalTitle = StyledText(modalFrame, "JianghuClearModalTitle", "清风洗尘确认",
+            var modalTitle = StyledText(modalFrame, "JianghuClearModalTitle", UiText.Get(UiTextIds.UI_JIANGHU_0011),
                 320f, 22f, 415f, 56f, 36f, TitleCream, QdaoUiTypographyRole.Title, TextAlignmentOptions.Center);
             modalTitle.characterSpacing = 4f;
 
@@ -233,8 +234,8 @@ namespace MmorpgClient.UI.Ugui.Jianghu
                 LoadMasterSprite("badge_check_on"));
             _clearSilverCheck.preserveAspect = true;
             CreateMasterIcon(silverCard, "CoinsArt", "art_clear_coins", 28f, 34f, 126f, 108f);
-            CreatePillWithText(silverCard, "SilverTag", "pill_tier_gold", 168f, 18f, 222f, 38f, "普通洗尘", 22f, RichInk);
-            _clearSilverCardDesc = StyledText(silverCard, "Desc", "1000 银两\n仅清除败绩印记",
+            CreatePillWithText(silverCard, "SilverTag", "pill_tier_gold", 168f, 18f, 222f, 38f, UiText.Get(UiTextIds.UI_JIANGHU_0012), 22f, RichInk);
+            _clearSilverCardDesc = StyledText(silverCard, "Desc", UiText.Get(UiTextIds.UI_JIANGHU_0013),
                 172f, 64f, 232f, 84f, 21f, BodyInk, QdaoUiTypographyRole.Body, TextAlignmentOptions.TopLeft, wrap: true);
 
             // 右洗尘卡（清风洗尘符）
@@ -246,27 +247,27 @@ namespace MmorpgClient.UI.Ugui.Jianghu
                 LoadMasterSprite("badge_check_off"));
             _clearCharmCheck.preserveAspect = true;
             CreateMasterIcon(charmCard, "CharmArt", "art_clear_charm", 46f, 20f, 96f, 118f);
-            CreatePillWithText(charmCard, "CharmTag", "pill_tier_gold", 168f, 18f, 222f, 38f, "清风洗尘符 ×1", 22f, RichInk);
-            _clearCharmCardDesc = StyledText(charmCard, "Desc", "清除败绩印记\n赠 30 分钟洒脱徽记",
+            CreatePillWithText(charmCard, "CharmTag", "pill_tier_gold", 168f, 18f, 222f, 38f, UiText.Get(UiTextIds.UI_JIANGHU_0014), 22f, RichInk);
+            _clearCharmCardDesc = StyledText(charmCard, "Desc", UiText.Get(UiTextIds.UI_JIANGHU_0015),
                 172f, 64f, 232f, 84f, 21f, BodyInk, QdaoUiTypographyRole.Body, TextAlignmentOptions.TopLeft, wrap: true);
 
             // 弹窗底部三联手绘按钮
-            _clearSilverBtn = MasterButton(modalFrame, "JianghuClearSilver", "消耗 1000 银两洗尘",
+            _clearSilverBtn = MasterButton(modalFrame, "JianghuClearSilver", UiText.Get(UiTextIds.UI_JIANGHU_0016),
                 86f, 360f, 356f, 60f, () => ExecuteClearMark(global::JianghuClearMarkMode.Silver),
                 "btn_primary_ornate", primary: true, fontSize: 24f);
             _clearSilverBtnLabel = _clearSilverBtn.GetComponentInChildren<TMP_Text>(true);
 
-            _clearCharmBtn = MasterButton(modalFrame, "JianghuClearCharm", "清风洗尘符 ×1",
+            _clearCharmBtn = MasterButton(modalFrame, "JianghuClearCharm", UiText.Get(UiTextIds.UI_JIANGHU_0014),
                 456f, 360f, 306f, 60f, () => ExecuteClearMark(global::JianghuClearMarkMode.ItemCharm),
                 "btn_primary_ornate", primary: true, fontSize: 24f);
             _clearCharmBtnLabel = _clearCharmBtn.GetComponentInChildren<TMP_Text>(true);
 
-            _clearBuyCharmBtn = MasterButton(modalFrame, "JianghuBuyCharm", "百宝阁购符",
+            _clearBuyCharmBtn = MasterButton(modalFrame, "JianghuBuyCharm", UiText.Get(UiTextIds.UI_JIANGHU_0017),
                 456f, 360f, 306f, 60f, () => JumpToSpiritShop(JianghuModels.SpiritShopGoodsClearCharm),
                 "btn_primary_ornate", primary: true, fontSize: 24f);
             _clearBuyCharmBtn.gameObject.SetActive(false);
 
-            MasterButton(modalFrame, "JianghuClearCancel", "先留着",
+            MasterButton(modalFrame, "JianghuClearCancel", UiText.Get(UiTextIds.UI_JIANGHU_0018),
                 776f, 360f, 196f, 60f, CloseClearModal,
                 "btn_secondary_ornate", primary: false, fontSize: 24f);
         }
@@ -349,14 +350,14 @@ namespace MmorpgClient.UI.Ugui.Jianghu
             uint goldWrits = profile?.GoldWritItemCount ?? 0;
             uint clearCharms = profile?.ClearCharmItemCount ?? 0;
 
-            _silverText.text = $"银两 {silver.ToString("N0", CultureInfo.InvariantCulture)}";
-            _goldWritText.text = $"金帖生死状 {goldWrits.ToString(CultureInfo.InvariantCulture)}";
-            _clearCharmText.text = $"清风洗尘符 {clearCharms.ToString(CultureInfo.InvariantCulture)}";
+            _silverText.text = UiText.Format(UiTextIds.GAME_PLAYERFEATURES_0001,silver.ToString("N0", CultureInfo.InvariantCulture));
+            _goldWritText.text = UiText.Format(UiTextIds.UI_JIANGHU_0019,goldWrits.ToString(CultureInfo.InvariantCulture));
+            _clearCharmText.text = UiText.Format(UiTextIds.UI_JIANGHU_0020,clearCharms.ToString(CultureInfo.InvariantCulture));
 
             bool refuse = profile != null && profile.DuelRefuseStrangers;
             if (_peaceToggleLabel != null)
             {
-                _peaceToggleLabel.text = refuse ? "已开启" : "已关闭";
+                _peaceToggleLabel.text = refuse ? UiText.Get(UiTextIds.GAME_GUILD_0221) : UiText.Get(UiTextIds.UI_JIANGHU_0005);
                 _peaceToggleLabel.color = refuse ? JadeAccent : DangerRed;
             }
             _peaceToggleBtn.interactable = _client != null && _client.Ready && !_client.WritePending && !_client.InBattle;
@@ -374,20 +375,20 @@ namespace MmorpgClient.UI.Ugui.Jianghu
 
             if (showDefeat)
             {
-                _bannerText.text = $"{JianghuModels.FormatDefeatMark(profile)}  ·  剩余 {JianghuModels.FormatMinutesSeconds(markRem)}";
+                _bannerText.text = UiText.Format(UiTextIds.UI_JIANGHU_0021,JianghuModels.FormatDefeatMark(profile),JianghuModels.FormatMinutesSeconds(markRem));
                 _bannerText.color = DangerRed;
                 _clearBannerBtn.gameObject.SetActive(true);
                 _clearBannerBtn.interactable = _client != null && _client.Ready && !_client.WritePending && !_client.InBattle;
             }
             else if (showClear)
             {
-                _bannerText.text = $"{JianghuModels.FormatClearBadge()}  ·  剩余 {JianghuModels.FormatMinutesSeconds(clearRem)}";
+                _bannerText.text = UiText.Format(UiTextIds.UI_JIANGHU_0021,JianghuModels.FormatClearBadge(),JianghuModels.FormatMinutesSeconds(clearRem));
                 _bannerText.color = GoldInk;
                 _clearBannerBtn.gameObject.SetActive(false);
             }
             else
             {
-                _bannerText.text = "平静无印记  ·  双方自愿立状开战，零战力影响";
+                _bannerText.text = UiText.Get(UiTextIds.UI_JIANGHU_0022);
                 _bannerText.color = DeepJade;
                 _clearBannerBtn.gameObject.SetActive(false);
             }
@@ -463,11 +464,11 @@ namespace MmorpgClient.UI.Ugui.Jianghu
         {
             // 左栏坐标全部以 _contentHost (原点 153, 238) 为基准，1:1 映射 01-challenge-approved.png
             // 目标玩家 ID
-            StyledText(_contentHost, "LabelTargetId", "目标玩家 ID",
+            StyledText(_contentHost, "LabelTargetId", UiText.Get(UiTextIds.UI_JIANGHU_0023),
                 52f, 21f, 320f, 38f, 28f, RichInk, QdaoUiTypographyRole.Heading);
 
             var targetInput = CreateMasterInputField("TargetPlayerIdInput", _contentHost,
-                52f, 65f, 485f, 48f, "请输入玩家 ID", 20);
+                52f, 65f, 485f, 48f, UiText.Get(UiTextIds.UI_JIANGHU_0024), 20);
             targetInput.contentType = TMP_InputField.ContentType.IntegerNumber;
             targetInput.text = _draftTargetPlayerId;
             targetInput.onValueChanged.AddListener(v => _draftTargetPlayerId = v ?? string.Empty);
@@ -475,16 +476,16 @@ namespace MmorpgClient.UI.Ugui.Jianghu
             var teamClient = TeamUiRoot.Instance?.Client;
             bool inSquad = teamClient != null && teamClient.HasTeam && teamClient.Snapshot.Members.Count >= 2;
             string squadHint = inSquad
-                ? $"当前已组 {teamClient.Snapshot.Members.Count} 人小队，请填对方队长与队员 ID"
-                : "小队约战可填写队员 ID";
+                ? UiText.Format(UiTextIds.UI_JIANGHU_0025,teamClient.Snapshot.Members.Count)
+                : UiText.Get(UiTextIds.UI_JIANGHU_0026);
             StyledText(_contentHost, "LabelSquadHint", squadHint,
                 52f, 122f, 485f, 28f, 20f, inSquad ? JadeAccent : MutedInk, QdaoUiTypographyRole.Body);
 
-            StyledText(_contentHost, "LabelMembersId", "对方队员 ID（可选）",
+            StyledText(_contentHost, "LabelMembersId", UiText.Get(UiTextIds.UI_JIANGHU_0027),
                 52f, 157f, 420f, 38f, 27f, RichInk, QdaoUiTypographyRole.Heading);
 
             var membersInput = CreateMasterInputField("TargetSquadMembersInput", _contentHost,
-                52f, 201f, 485f, 49f, "请输入玩家 ID，多人以逗号分隔", 80);
+                52f, 201f, 485f, 49f, UiText.Get(UiTextIds.UI_JIANGHU_0028), 80);
             membersInput.text = _draftTargetMembers;
             membersInput.onValueChanged.AddListener(v => _draftTargetMembers = v ?? string.Empty);
 
@@ -497,23 +498,23 @@ namespace MmorpgClient.UI.Ugui.Jianghu
 
             BuildWritTierCard(_contentHost, 34f, 268f, 262f, 213f,
                 global::Match.JianghuWritTier.Silver,
-                "普通战书",
-                $"{silverCost.ToString(CultureInfo.InvariantCulture)} 银两",
+                UiText.Get(UiTextIds.UI_JIANGHU_0029),
+                UiText.Format(UiTextIds.UI_GAMEPLAY_0776,silverCost.ToString(CultureInfo.InvariantCulture)),
                 "art_writ_silver_envelope", "icon_silver_coin");
 
             BuildWritTierCard(_contentHost, 303f, 268f, 256f, 213f,
                 global::Match.JianghuWritTier.GoldItem,
-                "金帖生死状",
-                $"道具 ×1（持{goldCount.ToString(CultureInfo.InvariantCulture)}）",
+                UiText.Get(UiTextIds.UI_JIANGHU_0030),
+                UiText.Format(UiTextIds.UI_JIANGHU_0031,goldCount.ToString(CultureInfo.InvariantCulture)),
                 "art_writ_gold_scroll", "icon_gold_writ");
 
             bool busy = _client.WritePending || _client.InBattle || !_client.Ready;
-            var sendBtn = MasterButton(_contentHost, "JianghuSendInviteBtn", "下达战书",
+            var sendBtn = MasterButton(_contentHost, "JianghuSendInviteBtn", UiText.Get(UiTextIds.UI_JIANGHU_0006),
                 40f, 496f, 265f, 66f, HandleSendInviteClicked,
                 "btn_primary_ornate", primary: true, fontSize: 28f);
             sendBtn.interactable = !busy;
 
-            var buyGoldBtn = MasterButton(_contentHost, "JianghuBuyGoldWritBtn", "百宝阁购金帖",
+            var buyGoldBtn = MasterButton(_contentHost, "JianghuBuyGoldWritBtn", UiText.Get(UiTextIds.UI_JIANGHU_0032),
                 320f, 498f, 243f, 61f, () => JumpToSpiritShop(JianghuModels.SpiritShopGoodsGoldWrit),
                 "btn_secondary_ornate", primary: false, fontSize: 24f);
             buyGoldBtn.interactable = _openSpiritShopAction != null;
@@ -581,7 +582,7 @@ namespace MmorpgClient.UI.Ugui.Jianghu
             int count = _client.ActiveInvites.Count;
 
             // 标题落在母图右框左上菱形徽记正右侧（x=644-596=48, y=254-238=16）
-            string headingText = count > 0 ? $"在途生死状（{count.ToString(CultureInfo.InvariantCulture)}）" : "在途生死状";
+            string headingText = count > 0 ? UiText.Format(UiTextIds.UI_JIANGHU_0033,count.ToString(CultureInfo.InvariantCulture)) : UiText.Get(UiTextIds.UI_JIANGHU_0034);
             StyledText(_activeInvitesHost, "ActiveInvitesHeading", headingText,
                 50f, 16f, 520f, 38f, 30f, DeepJade, QdaoUiTypographyRole.Heading);
 
@@ -592,7 +593,7 @@ namespace MmorpgClient.UI.Ugui.Jianghu
             if (count == 0)
             {
                 StyledText(_activeInvitesHost, "EmptyInvitesHint",
-                    "当前暂无在途生死状\n收到他人战书或小队参战确认时，将即时弹窗提醒并列于此处",
+                    UiText.Get(UiTextIds.UI_JIANGHU_0035),
                     36f, 210f, 692f, 110f, 22f, MutedInk, QdaoUiTypographyRole.Body, TextAlignmentOptions.Center, wrap: true);
                 return;
             }
@@ -622,7 +623,7 @@ namespace MmorpgClient.UI.Ugui.Jianghu
                     20f, 14f, 204f, 42f, tierText, 22f, isGold ? GoldInk : DeepJade);
 
                 uint remSec = JianghuModels.RemainingSeconds(JianghuModels.InviteDeadlineMs(inv), nowMs);
-                StyledText(row, "Countdown", remSec > 0 ? $"剩余 {remSec} 秒" : "即将超时",
+                StyledText(row, "Countdown", remSec > 0 ? UiText.Format(UiTextIds.UI_JIANGHU_0036,remSec) : UiText.Get(UiTextIds.UI_JIANGHU_0037),
                     516f, 16f, 184f, 36f, 22f, DangerRed, QdaoUiTypographyRole.Heading, TextAlignmentOptions.MidlineRight);
 
                 // 对阵双方头像环与姓名
@@ -631,7 +632,7 @@ namespace MmorpgClient.UI.Ugui.Jianghu
                 StyledText(row, "ChallengerName", SafeName(inv.ChallengerCaptainName, inv.ChallengerCaptainId),
                     90f, 74f, 134f, 38f, 23f, RichInk, QdaoUiTypographyRole.Heading);
 
-                StyledText(row, "VsLabel", "对",
+                StyledText(row, "VsLabel", UiText.Get(UiTextIds.UI_JIANGHU_0038),
                     224f, 74f, 36f, 38f, 23f, MutedInk, QdaoUiTypographyRole.Heading, TextAlignmentOptions.Center);
 
                 CreateAvatarMedallion(row, "TargetAvatar", 266f, 64f, 58f,
@@ -642,9 +643,9 @@ namespace MmorpgClient.UI.Ugui.Jianghu
                 CreateHairline(row, "VsDivider", 502f, 76f, 1.5f, 34f);
 
                 string shortState = inv.State == global::Match.JianghuDuelInviteState.PendingTarget
-                    ? "待队长应战"
+                    ? UiText.Get(UiTextIds.UI_JIANGHU_0039)
                     : (inv.State == global::Match.JianghuDuelInviteState.AwaitingTargetTeam
-                        ? "待队员确认"
+                        ? UiText.Get(UiTextIds.UI_JIANGHU_0040)
                         : JianghuModels.FormatInviteState(inv.State));
                 CreatePillWithText(row, "StatePill", "pill_state_sand",
                     524f, 72f, 174f, 42f, shortState, 19f, MutedInk);
@@ -652,7 +653,7 @@ namespace MmorpgClient.UI.Ugui.Jianghu
                 // 底部进度与操作按钮
                 string progressText = inv.TeamSize > 1
                     ? FormatShortSquadProgress(inv)
-                    : "1V1 单挑 · 仅成局扣费";
+                    : UiText.Get(UiTextIds.UI_JIANGHU_0041);
                 StyledText(row, "SquadProgress", progressText,
                     24f, 142f, 250f, 36f, 21f, BodyInk, QdaoUiTypographyRole.Body);
 
@@ -660,31 +661,31 @@ namespace MmorpgClient.UI.Ugui.Jianghu
                 ulong inviteId = inv.DuelInviteId;
                 if (actionKind == JianghuInviteActionKind.CaptainRespond)
                 {
-                    var acceptBtn = MasterButton(row, "AcceptInvite_" + inviteId, "应战开打",
+                    var acceptBtn = MasterButton(row, "AcceptInvite_" + inviteId, UiText.Get(UiTextIds.UI_JIANGHU_0042),
                         282f, 132f, 210f, 54f, () => _client?.RespondDuelInvite(inviteId, true),
                         "btn_primary_compact", primary: true, fontSize: 24f);
                     acceptBtn.interactable = !busy;
 
-                    var declineBtn = MasterButton(row, "DeclineInvite_" + inviteId, "婉拒战书",
+                    var declineBtn = MasterButton(row, "DeclineInvite_" + inviteId, UiText.Get(UiTextIds.UI_GUILD_0100),
                         504f, 132f, 196f, 54f, () => _client?.RespondDuelInvite(inviteId, false),
                         "btn_secondary_compact", primary: false, fontSize: 24f);
                     declineBtn.interactable = !busy;
                 }
                 else if (actionKind == JianghuInviteActionKind.MemberConfirm)
                 {
-                    var agreeBtn = MasterButton(row, "ConfirmMember_" + inviteId, "同意参战",
+                    var agreeBtn = MasterButton(row, "ConfirmMember_" + inviteId, UiText.Get(UiTextIds.UI_JIANGHU_0043),
                         282f, 132f, 210f, 54f, () => _client?.ConfirmTeamMember(inviteId, true),
                         "btn_primary_compact", primary: true, fontSize: 24f);
                     agreeBtn.interactable = !busy;
 
-                    var abortBtn = MasterButton(row, "AbortMember_" + inviteId, "退出作废",
+                    var abortBtn = MasterButton(row, "AbortMember_" + inviteId, UiText.Get(UiTextIds.UI_JIANGHU_0044),
                         504f, 132f, 196f, 54f, () => _client?.ConfirmTeamMember(inviteId, false),
                         "btn_danger_compact", primary: true, fontSize: 24f);
                     abortBtn.interactable = !busy;
                 }
                 else
                 {
-                    StyledText(row, "WaitHint", "等待对方或队友响应中（未成局零扣费）",
+                    StyledText(row, "WaitHint", UiText.Get(UiTextIds.UI_JIANGHU_0045),
                         282f, 142f, 418f, 36f, 20f, MutedInk, QdaoUiTypographyRole.Body, TextAlignmentOptions.MidlineRight);
                 }
             }
@@ -699,8 +700,8 @@ namespace MmorpgClient.UI.Ugui.Jianghu
             {
                 StyledText(_contentHost, "EmptyGrudges",
                     _client.GrudgesPending
-                        ? "正在同步江湖恩怨录…"
-                        : "江湖尚且风平浪静，暂无宿敌交手记录。\n完成天墉生死擂对决后，将自动载入双方恩怨录并支持一键再递战书。",
+                        ? UiText.Get(UiTextIds.UI_JIANGHU_0046)
+                        : UiText.Get(UiTextIds.UI_JIANGHU_0047),
                     100f, 210f, InnerFrameWidth - 220f, 120f, 24f, MutedInk,
                     QdaoUiTypographyRole.Body, TextAlignmentOptions.Center, wrap: true);
                 return;
@@ -729,12 +730,12 @@ namespace MmorpgClient.UI.Ugui.Jianghu
                 StyledText(row, "PeerName", peerName, 160f, 24f, 188f, 40f, 28f, DeepJade, QdaoUiTypographyRole.Heading);
                 StyledText(row, "PeerId", $"ID {g.PeerPlayerId.ToString(CultureInfo.InvariantCulture)}",
                     160f, 70f, 188f, 30f, 20f, MutedInk, QdaoUiTypographyRole.Body);
-                StyledText(row, "PeerOnline", g.PeerOnline ? "● 在线" : "● 离线",
+                StyledText(row, "PeerOnline", g.PeerOnline ? UiText.Get(UiTextIds.UI_JIANGHU_0048) : UiText.Get(UiTextIds.UI_JIANGHU_0049),
                     160f, 106f, 140f, 30f, 20f, g.PeerOnline ? JadeAccent : MutedInk, QdaoUiTypographyRole.Heading);
 
                 CreateHairline(row, "RowSep", 358f, 22f, 1.5f, 116f);
 
-                string recordLine = $"{g.Wins} 胜  {g.Losses} 负  {g.Draws} 平";
+                string recordLine = UiText.Format(UiTextIds.UI_JIANGHU_0050,g.Wins,g.Losses,g.Draws);
                 StyledText(row, "RecordLine", recordLine, 386f, 30f, 230f, 40f, 26f, RichInk, QdaoUiTypographyRole.Heading);
 
                 string streakBadge = JianghuModels.FormatStreakBadge(g.WinStreak, g.LoseStreak);
@@ -751,11 +752,11 @@ namespace MmorpgClient.UI.Ugui.Jianghu
                 {
                     var latest = g.RecentLogs[0];
                     latestBattleId = latest.BattleId;
-                    latestText = $"最近一场：{JianghuModels.FormatWritShort(latest.WritTier)} · {latest.TeamSize}V{latest.TeamSize} · {JianghuModels.FormatOutcome(latest.OutcomeForSelf)}（{latest.TotalRounds}回合）";
+                    latestText = UiText.Format(UiTextIds.UI_JIANGHU_0051,JianghuModels.FormatWritShort(latest.WritTier),latest.TeamSize,latest.TeamSize,JianghuModels.FormatOutcome(latest.OutcomeForSelf),latest.TotalRounds);
                 }
                 else
                 {
-                    latestText = "仅展示在线状态，绝不泄露和平道友位置";
+                    latestText = UiText.Get(UiTextIds.UI_JIANGHU_0052);
                 }
                 CreatePillWithText(row, "RecentPill", "pill_state_sand",
                     384f, 88f, 444f, 44f, latestText, 19f, BodyInk);
@@ -763,13 +764,13 @@ namespace MmorpgClient.UI.Ugui.Jianghu
                 ulong peerId = g.PeerPlayerId;
                 if (latestBattleId != 0 && _playReplayAction != null)
                 {
-                    var replayBtn = MasterButton(row, "GrudgeReplay_" + latestBattleId, "回放",
+                    var replayBtn = MasterButton(row, "GrudgeReplay_" + latestBattleId, UiText.Get(UiTextIds.UI_JIANGHU_0053),
                         848f, 50f, 122f, 60f, () => _playReplayAction(latestBattleId),
                         "btn_refresh_small", primary: false, fontSize: 23f);
                     replayBtn.interactable = !_client.InBattle;
                 }
 
-                var rematchBtn = MasterButton(row, "GrudgeRematch_" + peerId, "再递战书",
+                var rematchBtn = MasterButton(row, "GrudgeRematch_" + peerId, UiText.Get(UiTextIds.UI_JIANGHU_0054),
                     978f, 50f, 168f, 60f, () =>
                     {
                         _draftTargetPlayerId = peerId.ToString(CultureInfo.InvariantCulture);
@@ -778,7 +779,7 @@ namespace MmorpgClient.UI.Ugui.Jianghu
                     }, "btn_primary_compact", primary: true, fontSize: 23f);
                 rematchBtn.interactable = !busy;
 
-                var dismissBtn = MasterButton(row, "GrudgeDismiss_" + peerId, "一笔勾销",
+                var dismissBtn = MasterButton(row, "GrudgeDismiss_" + peerId, UiText.Get(UiTextIds.UI_JIANGHU_0055),
                     1154f, 50f, 144f, 60f, () => _client?.DismissGrudge(peerId),
                     "btn_secondary_compact", primary: false, fontSize: 22f);
                 dismissBtn.interactable = !busy;
@@ -792,7 +793,7 @@ namespace MmorpgClient.UI.Ugui.Jianghu
             {
                 string hint = !string.IsNullOrEmpty(_client.GuildWallHint)
                     ? _client.GuildWallHint
-                    : (_client.GuildWallPending ? "正在同步帮派恩怨墙…" : "加入帮派后可查看本帮纯帮派生死状战绩与恩怨墙。");
+                    : (_client.GuildWallPending ? UiText.Get(UiTextIds.UI_JIANGHU_0056) : UiText.Get(UiTextIds.UI_JIANGHU_0057));
                 StyledText(_contentHost, "GuildWallEmpty", hint,
                     120f, 220f, InnerFrameWidth - 240f, 100f, 25f, MutedInk,
                     QdaoUiTypographyRole.Heading, TextAlignmentOptions.Center, wrap: true);
@@ -800,14 +801,14 @@ namespace MmorpgClient.UI.Ugui.Jianghu
             }
 
             // 左栏：宿敌帮派榜（x=0..412，对齐 frame_tab3_guild_wall 左金框）
-            StyledText(_contentHost, "GuildRivalsTitle", $"宿敌帮派榜（{wall.Rivals.Count.ToString(CultureInfo.InvariantCulture)}）",
+            StyledText(_contentHost, "GuildRivalsTitle", UiText.Format(UiTextIds.UI_JIANGHU_0058,wall.Rivals.Count.ToString(CultureInfo.InvariantCulture)),
                 54f, 16f, 330f, 38f, 28f, DeepJade, QdaoUiTypographyRole.Heading);
             CreateMasterIcon(_contentHost, "RivalsScrollTrack", "scrollbar_track", 374f, 68f, 20f, 490f, preserveAspect: false);
             CreateMasterIcon(_contentHost, "RivalsScrollThumb", "scrollbar_thumb", 377f, 98f, 14f, 96f, preserveAspect: false);
 
             if (wall.Rivals.Count == 0)
             {
-                StyledText(_contentHost, "NoRivalsHint", "本帮暂无与其他帮派的纯帮派生死状交锋。",
+                StyledText(_contentHost, "NoRivalsHint", UiText.Get(UiTextIds.UI_JIANGHU_0059),
                     28f, 200f, 340f, 80f, 21f, MutedInk, QdaoUiTypographyRole.Body, TextAlignmentOptions.Center, wrap: true);
             }
             else
@@ -826,13 +827,13 @@ namespace MmorpgClient.UI.Ugui.Jianghu
                     string gName = SafeName(r.RivalGuildName, r.RivalGuildId);
                     CreateAvatarMedallion(card, "GuildEmblem", 18f, 19f, 96f, gName);
                     StyledText(card, "GuildName", gName, 128f, 24f, 204f, 38f, 26f, DeepJade, QdaoUiTypographyRole.Heading);
-                    StyledText(card, "GuildRecord", $"{r.Wins} 胜  {r.Losses} 负  {r.Draws} 平",
+                    StyledText(card, "GuildRecord", UiText.Format(UiTextIds.UI_JIANGHU_0050,r.Wins,r.Losses,r.Draws),
                         128f, 74f, 204f, 34f, 21f, DangerRed, QdaoUiTypographyRole.Body);
                 }
             }
 
             // 右栏：近 20 场帮派战绩（x=428..1388，对齐 frame_tab3_guild_wall 右金框）
-            StyledText(_contentHost, "GuildRecordsTitle", $"近 20 场帮派战绩（{wall.RecentRecords.Count.ToString(CultureInfo.InvariantCulture)}）",
+            StyledText(_contentHost, "GuildRecordsTitle", UiText.Format(UiTextIds.UI_JIANGHU_0060,wall.RecentRecords.Count.ToString(CultureInfo.InvariantCulture)),
                 482f, 16f, 520f, 38f, 28f, DeepJade, QdaoUiTypographyRole.Heading);
             CreateMasterIcon(_contentHost, "RecordsScrollTrack", "scrollbar_track", 1348f, 122f, 20f, 434f, preserveAspect: false);
             CreateMasterIcon(_contentHost, "RecordsScrollThumb", "scrollbar_thumb", 1351f, 152f, 14f, 92f, preserveAspect: false);
@@ -842,15 +843,15 @@ namespace MmorpgClient.UI.Ugui.Jianghu
                 448f, 68f, 892f, 46f, LoadMasterSprite("table_header_bar"));
             ApplySlicedIfBordered(hdrBar);
             hdrBar.raycastTarget = false;
-            StyledText(hdrBar.transform, "ColOutcome", "战果", 12f, 0f, 80f, 46f, 21f, MutedInk, QdaoUiTypographyRole.Heading, TextAlignmentOptions.Center);
-            StyledText(hdrBar.transform, "ColGuild", "敌对帮派", 104f, 0f, 136f, 46f, 21f, MutedInk, QdaoUiTypographyRole.Heading, TextAlignmentOptions.Center);
-            StyledText(hdrBar.transform, "ColTier", "档位", 248f, 0f, 148f, 46f, 21f, MutedInk, QdaoUiTypographyRole.Heading, TextAlignmentOptions.Center);
-            StyledText(hdrBar.transform, "ColCaptains", "领衔队长", 408f, 0f, 268f, 46f, 21f, MutedInk, QdaoUiTypographyRole.Heading, TextAlignmentOptions.Center);
-            StyledText(hdrBar.transform, "ColRounds", "回合", 682f, 0f, 82f, 46f, 21f, MutedInk, QdaoUiTypographyRole.Heading, TextAlignmentOptions.Center);
+            StyledText(hdrBar.transform, "ColOutcome", UiText.Get(UiTextIds.UI_JIANGHU_0061), 12f, 0f, 80f, 46f, 21f, MutedInk, QdaoUiTypographyRole.Heading, TextAlignmentOptions.Center);
+            StyledText(hdrBar.transform, "ColGuild", UiText.Get(UiTextIds.UI_JIANGHU_0062), 104f, 0f, 136f, 46f, 21f, MutedInk, QdaoUiTypographyRole.Heading, TextAlignmentOptions.Center);
+            StyledText(hdrBar.transform, "ColTier", UiText.Get(UiTextIds.UI_JIANGHU_0063), 248f, 0f, 148f, 46f, 21f, MutedInk, QdaoUiTypographyRole.Heading, TextAlignmentOptions.Center);
+            StyledText(hdrBar.transform, "ColCaptains", UiText.Get(UiTextIds.UI_JIANGHU_0064), 408f, 0f, 268f, 46f, 21f, MutedInk, QdaoUiTypographyRole.Heading, TextAlignmentOptions.Center);
+            StyledText(hdrBar.transform, "ColRounds", UiText.Get(UiTextIds.GAME_TRIALJOURNAL_0059), 682f, 0f, 82f, 46f, 21f, MutedInk, QdaoUiTypographyRole.Heading, TextAlignmentOptions.Center);
 
             if (wall.RecentRecords.Count == 0)
             {
-                StyledText(_contentHost, "NoRecordsHint", "暂无纯帮派生死状记录。双方成员全部隶属各自帮派的生死状对决将自动上墙留名。",
+                StyledText(_contentHost, "NoRecordsHint", UiText.Get(UiTextIds.UI_JIANGHU_0065),
                     474f, 230f, 840f, 90f, 22f, MutedInk, QdaoUiTypographyRole.Body, TextAlignmentOptions.Center, wrap: true);
                 return;
             }
@@ -877,16 +878,16 @@ namespace MmorpgClient.UI.Ugui.Jianghu
                     $"{JianghuModels.FormatWritShort(rec.WritTier)} · {rec.TeamSize}V{rec.TeamSize}",
                     19f, isGold ? GoldInk : DeepJade);
 
-                StyledText(row, "Captains", $"{rec.OurCaptainName}  对  {rec.RivalCaptainName}",
+                StyledText(row, "Captains", UiText.Format(UiTextIds.UI_JIANGHU_0066,rec.OurCaptainName,rec.RivalCaptainName),
                     406f, 28f, 272f, 40f, 20f, BodyInk, QdaoUiTypographyRole.Body, TextAlignmentOptions.Center);
 
-                StyledText(row, "Rounds", $"{rec.TotalRounds} 回合",
+                StyledText(row, "Rounds", UiText.Format(UiTextIds.UI_BATTLE_0272,rec.TotalRounds),
                     680f, 28f, 86f, 40f, 21f, RichInk, QdaoUiTypographyRole.Body, TextAlignmentOptions.Center);
 
                 ulong battleId = rec.BattleId;
                 if (battleId != 0 && _playReplayAction != null)
                 {
-                    var btn = MasterButton(row, "GuildReplay_" + battleId, "回放",
+                    var btn = MasterButton(row, "GuildReplay_" + battleId, UiText.Get(UiTextIds.UI_JIANGHU_0053),
                         772f, 22f, 114f, 52f, () => _playReplayAction(battleId),
                         "btn_replay_jade", primary: true, fontSize: 22f);
                     btn.interactable = !_client.InBattle;
@@ -910,7 +911,7 @@ namespace MmorpgClient.UI.Ugui.Jianghu
             string raw = (_draftTargetPlayerId ?? string.Empty).Trim();
             if (!ulong.TryParse(raw, NumberStyles.None, CultureInfo.InvariantCulture, out ulong targetId) || targetId == 0)
             {
-                _statusText.text = "请输入有效的对方玩家 ID（纯数字）。";
+                _statusText.text = UiText.Get(UiTextIds.UI_JIANGHU_0067);
                 _statusText.color = DangerRed;
                 return;
             }
@@ -971,9 +972,9 @@ namespace MmorpgClient.UI.Ugui.Jianghu
             ulong silverCost = profile.SilverClearCost > 0 ? profile.SilverClearCost : JianghuModels.DefaultSilverClearCost;
             uint charms = profile.ClearCharmItemCount;
 
-            _clearSubtitleText.text = $"{JianghuModels.FormatDefeatMark(profile)}  ·  剩余 {JianghuModels.FormatMinutesSeconds(remSec)}";
-            _clearSilverCardDesc.text = $"{silverCost.ToString(CultureInfo.InvariantCulture)} 银两（持有 {profile.SilverBalance.ToString("N0", CultureInfo.InvariantCulture)}）\n仅清除败绩印记";
-            _clearCharmCardDesc.text = $"持有 {charms.ToString(CultureInfo.InvariantCulture)} 张 · 清除败绩印记\n赠 30 分钟洒脱徽记";
+            _clearSubtitleText.text = UiText.Format(UiTextIds.UI_JIANGHU_0021,JianghuModels.FormatDefeatMark(profile),JianghuModels.FormatMinutesSeconds(remSec));
+            _clearSilverCardDesc.text = UiText.Format(UiTextIds.UI_JIANGHU_0068,silverCost.ToString(CultureInfo.InvariantCulture),profile.SilverBalance.ToString("N0", CultureInfo.InvariantCulture));
+            _clearCharmCardDesc.text = UiText.Format(UiTextIds.UI_JIANGHU_0069,charms.ToString(CultureInfo.InvariantCulture));
 
             bool hasCharm = charms > 0;
             bool canSilver = profile.SilverBalance >= silverCost;
@@ -983,9 +984,9 @@ namespace MmorpgClient.UI.Ugui.Jianghu
             if (_clearCharmCheck != null) _clearCharmCheck.sprite = LoadMasterSprite(hasCharm ? "badge_check_on" : "badge_check_off");
 
             if (_clearSilverBtnLabel != null)
-                _clearSilverBtnLabel.text = $"消耗 {silverCost.ToString(CultureInfo.InvariantCulture)} 银两洗尘";
+                _clearSilverBtnLabel.text = UiText.Format(UiTextIds.UI_JIANGHU_0070,silverCost.ToString(CultureInfo.InvariantCulture));
             if (_clearCharmBtnLabel != null)
-                _clearCharmBtnLabel.text = "清风洗尘符 ×1";
+                _clearCharmBtnLabel.text = UiText.Get(UiTextIds.UI_JIANGHU_0014);
 
             bool busy = _client.WritePending || _client.InBattle;
             _clearSilverBtn.interactable = !busy && canSilver;
@@ -1012,9 +1013,9 @@ namespace MmorpgClient.UI.Ugui.Jianghu
             string msg = _client?.Status ?? string.Empty;
             bool isErr = _client?.StatusIsError ?? false;
             if (string.IsNullOrEmpty(msg) && _client != null && _client.InBattle)
-                msg = "战斗或观战期间仅可浏览江湖恩怨录，结束后即可发起或应战。";
+                msg = UiText.Get(UiTextIds.UI_JIANGHU_0071);
             if (string.IsNullOrEmpty(msg))
-                msg = "战书已备妥，请核对后下达";
+                msg = UiText.Get(UiTextIds.UI_JIANGHU_0072);
             _statusText.text = msg;
             _statusText.color = isErr ? DangerRed : MutedInk;
         }
@@ -1029,11 +1030,11 @@ namespace MmorpgClient.UI.Ugui.Jianghu
             {
                 if (members[i] != null && members[i].Confirmed) confirmed++;
             }
-            return $"小队全员确认 {confirmed} / {members.Count}";
+            return UiText.Format(UiTextIds.UI_JIANGHU_0073,confirmed,members.Count);
         }
 
         private static string SafeName(string name, ulong id)
-            => !string.IsNullOrWhiteSpace(name) ? name.Trim() : $"道友 {id.ToString(CultureInfo.InvariantCulture)}";
+            => !string.IsNullOrWhiteSpace(name) ? name.Trim() : UiText.Format(UiTextIds.GAME_APPEARANCE_0163,id.ToString(CultureInfo.InvariantCulture));
 
         private static TextMeshProUGUI StyledText(
             UnityEngine.Transform parent,
@@ -1151,7 +1152,7 @@ namespace MmorpgClient.UI.Ugui.Jianghu
             fill.preserveAspect = true;
             fill.raycastTarget = false;
 
-            string glyph = string.IsNullOrWhiteSpace(displayName) ? "道" : displayName.Trim().Substring(0, 1);
+            string glyph = string.IsNullOrWhiteSpace(displayName) ? UiText.Get(UiTextIds.UI_GAMEPLAY_0969) : displayName.Trim().Substring(0, 1);
             StyledText(host, "Initial", glyph, 0f, 0f, size, size,
                 Mathf.Round(size * 0.40f), DeepJade, QdaoUiTypographyRole.Heading, TextAlignmentOptions.Center);
 

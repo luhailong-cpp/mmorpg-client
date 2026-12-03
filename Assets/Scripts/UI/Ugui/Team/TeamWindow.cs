@@ -10,6 +10,7 @@ using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
 using static MmorpgClient.UI.Ugui.Team.TeamUiArt;
+using MmorpgClient.Localization;
 
 namespace MmorpgClient.UI.Ugui.Team
 {
@@ -53,7 +54,7 @@ namespace MmorpgClient.UI.Ugui.Team
         private static readonly Color Jade = QdaoUguiTheme.Html("#205B46");
         private static readonly Color Border = QdaoUguiTheme.Html("#C7B68E");
         private static readonly Color ErrorInk = QdaoUguiTheme.Html("#9A3B2E");
-        private const string BusyHint = "上一个组队请求仍在处理中，请稍候。";
+        private static string BusyHint => UiText.Get(UiTextIds.GAME_TEAM_0019);
         private static TMP_FontAsset _bodyFont;
         private readonly RectTransform _root, _members, _applications;
         private readonly CanvasGroup _frameControls;
@@ -97,7 +98,7 @@ namespace MmorpgClient.UI.Ugui.Team
             _close.navigation=new Navigation{mode=Navigation.Mode.Automatic};_close.onClick.AddListener(Hide);
             _summaryFallbackPlate=ExactArt(frame,"summary-fallback",1206,111,338,43);
             _summaryFallbackPlate.gameObject.SetActive(false);
-            _summary=Label(frame,"队伍信息尚未同步",1207,112,332,36,20,BodyInk);
+            _summary=Label(frame,UiText.Get(UiTextIds.UI_TEAM_0097),1207,112,332,36,20,BodyInk);
             _summary.enableAutoSizing=true;_summary.fontSizeMin=14;_summary.fontSizeMax=20;
             _teamCountValue=Label(frame,"",1288,114,51,36,20,BodyInk,TextAlignmentOptions.Center);
             _teamIdValue=Label(frame,"",1462,114,68,36,20,BodyInk,TextAlignmentOptions.Center);
@@ -105,13 +106,13 @@ namespace MmorpgClient.UI.Ugui.Team
             _teamNumber.navigation = new Navigation { mode = Navigation.Mode.Automatic };
             _teamNumber.onClick.AddListener(ShowTeamNumbers);
             Art(frame,"badge_self",1545,110,159,44);
-            _leaderState=Label(frame,"待同步",1553,110,143,44,24,Cream,TextAlignmentOptions.Center);
+            _leaderState=Label(frame,UiText.Get(UiTextIds.UI_TEAM_0044),1553,110,143,44,24,Cream,TextAlignmentOptions.Center);
             _exactLeaderState=ExactArt(frame,"leader-state",1543,108,161,47);
             _memberCount=Label(frame,"",913,162,134,34,25,BodyMuted,TextAlignmentOptions.MidlineRight);
             _memberVacancyValue=Label(frame,"",973,162,30,34,25,BodyMuted,TextAlignmentOptions.Center);
             _memberVacancyValue.enableAutoSizing=true;_memberVacancyValue.fontSizeMin=16;_memberVacancyValue.fontSizeMax=25;
             ExactArt(frame,"application-title-empty",1180,164,177,56);
-            _applicationTitle=Text(frame,"申请列表",1185,165,186,49,35,Cream);
+            _applicationTitle=Text(frame,UiText.Get(UiTextIds.UI_TEAM_0098),1185,165,186,49,35,Cream);
             _exactApplicationTitle=ExactArt(frame,"application-title",1180,164,177,56);
             var countDot=ExactArt(frame,"application-count-empty",1367,168,50,48);countDot.name="ApplicationCountBadge";
             _applicationCount=Label(frame,"",1370,168,45,48,32,Cream,TextAlignmentOptions.Center);
@@ -119,25 +120,25 @@ namespace MmorpgClient.UI.Ugui.Team
             _applicationCount.name="TeamApplicationCount";
             _members=QdaoUguiFactory.CreateRect("TeamMembers",frame,197,201,851,516);
             _applications=QdaoUguiFactory.CreateRect("TeamApplications",frame,1110,238,619,399);
-            _memberPrevious=Control(frame,"上页",638,150,83,37,()=>MovePage(TeamPage.Members,-1),size:20);_memberPrevious.name="MemberPreviousPage";
+            _memberPrevious=Control(frame,UiText.Get(UiTextIds.UI_GUILD_0365),638,150,83,37,()=>MovePage(TeamPage.Members,-1),size:20);_memberPrevious.name="MemberPreviousPage";
             _memberPageLabel=Label(frame,"",724,150,85,37,20,BodyMuted,TextAlignmentOptions.Center);
-            _memberNext=Control(frame,"下页",812,150,83,37,()=>MovePage(TeamPage.Members,1),size:20);_memberNext.name="MemberNextPage";
-            _applicationPrevious=Control(frame,"上页",1529,178,66,37,()=>MovePage(TeamPage.Applications,-1),size:18);_applicationPrevious.name="ApplicationPreviousPage";
+            _memberNext=Control(frame,UiText.Get(UiTextIds.UI_GUILD_0366),812,150,83,37,()=>MovePage(TeamPage.Members,1),size:20);_memberNext.name="MemberNextPage";
+            _applicationPrevious=Control(frame,UiText.Get(UiTextIds.UI_GUILD_0365),1529,178,66,37,()=>MovePage(TeamPage.Applications,-1),size:18);_applicationPrevious.name="ApplicationPreviousPage";
             _applicationPageLabel=Label(frame,"",1595,178,60,37,18,BodyMuted,TextAlignmentOptions.Center);
-            _applicationNext=Control(frame,"下页",1656,178,66,37,()=>MovePage(TeamPage.Applications,1),size:18);_applicationNext.name="ApplicationNextPage";
+            _applicationNext=Control(frame,UiText.Get(UiTextIds.UI_GUILD_0366),1656,178,66,37,()=>MovePage(TeamPage.Applications,1),size:18);_applicationNext.name="ApplicationNextPage";
             _status=Label(frame,"",1112,667,612,45,23,BodyMuted,TextAlignmentOptions.Center);
             _exactInstruction=ExactArt(frame,"application-instruction",1276,664,283,39);
-            _footerSync=Label(frame,"队伍信息待同步",288,734,258,43,23,BodyMuted);
+            _footerSync=Label(frame,UiText.Get(UiTextIds.UI_BATTLE_0368),288,734,258,43,23,BodyMuted);
             _exactFooterSync=ExactArt(frame,"footer-sync",284,732,174,45);
             // Added gameplay actions retain fixed slots inside the original panel's footer.
-            _startMatch=Control(frame,"开始 PVE",568,733,166,44,ConfirmStartMatch,true,size:23);_startMatch.name="StartTeamMatch";
+            _startMatch=Control(frame,UiText.Get(UiTextIds.UI_TEAM_0099),568,733,166,44,ConfirmStartMatch,true,size:23);_startMatch.name="StartTeamMatch";
             _startMatchLabel=_startMatch.GetComponentInChildren<TMP_Text>(true);
-            _invite=Control(frame,"邀请道友",741,733,166,44,PromptInvite,size:23);_invite.name="InviteToTeam";
-            _disband=Control(frame,"解散队伍",914,733,166,44,ConfirmDisband,size:23);_disband.name="DisbandTeam";
-            _create=Control(frame,"创建队伍",914,733,166,44,()=>{if(CanCreate)CreateRequested?.Invoke();},true,size:23);_create.name="CreateTeam";
-            _leave=Control(frame,"离开队伍",1087,733,166,44,ConfirmLeave,size:23);_leave.name="LeaveTeam";
-            _apply=Control(frame,"申请入队",1087,733,166,44,PromptApply,size:23);_apply.name="ApplyJoinTeam";
-            _refresh=Control(frame,"刷新",1538,725,181,54,()=>{if(CanAct)RefreshRequested?.Invoke();},size:27);_refresh.name="RefreshTeam";
+            _invite=Control(frame,UiText.Get(UiTextIds.UI_SOCIAL_0082),741,733,166,44,PromptInvite,size:23);_invite.name="InviteToTeam";
+            _disband=Control(frame,UiText.Get(UiTextIds.UI_TEAM_0100),914,733,166,44,ConfirmDisband,size:23);_disband.name="DisbandTeam";
+            _create=Control(frame,UiText.Get(UiTextIds.UI_TEAM_0058),914,733,166,44,()=>{if(CanCreate)CreateRequested?.Invoke();},true,size:23);_create.name="CreateTeam";
+            _leave=Control(frame,UiText.Get(UiTextIds.UI_TEAM_0101),1087,733,166,44,ConfirmLeave,size:23);_leave.name="LeaveTeam";
+            _apply=Control(frame,UiText.Get(UiTextIds.UI_TEAM_0102),1087,733,166,44,PromptApply,size:23);_apply.name="ApplyJoinTeam";
+            _refresh=Control(frame,UiText.Get(UiTextIds.UI_BATTLE_0456),1538,725,181,54,()=>{if(CanAct)RefreshRequested?.Invoke();},size:27);_refresh.name="RefreshTeam";
             _refreshLabel=_refresh.GetComponentInChildren<TMP_Text>(true);
             _exactRefresh=ExactArt(_refresh.transform,"refresh",-2,0,184,54);
             _refresh.targetGraphic=_exactRefresh;
@@ -246,31 +247,31 @@ namespace MmorpgClient.UI.Ugui.Team
             int rightItems = noTeam ? invites : applications;
             // 队员看不到申请明细,标题计数取服务器给的总数,与正文"N 条待处理申请"一致
             int applicationTotal = hasTeam && !leader ? (int)(_state.Snapshot?.ApplicationCount ?? 0) : applications;
-            _summary.text=hasTeam ? $"队伍人数 {members}/{capacity}   队伍编号 {data.TeamId}"
-                : noTeam ? $"尚未入队 · 玩家编号 {data.LocalPlayerId}" : "队伍信息尚未同步";
+            _summary.text=hasTeam ? UiText.Format(UiTextIds.UI_TEAM_0103,members,capacity,data.TeamId)
+                : noTeam ? UiText.Format(UiTextIds.UI_TEAM_0104,data.LocalPlayerId) : UiText.Get(UiTextIds.UI_TEAM_0097);
             _summaryFallbackPlate.gameObject.SetActive(false);
             _summary.color=BodyInk;
             _teamCountValue.text="";
             _teamIdValue.text="";
             _teamNumber.gameObject.SetActive(hasTeam);
-            _leaderState.text=hasTeam?(leader?"你是队长":"你是队员"):"尚未入队";
+            _leaderState.text=hasTeam?(leader?UiText.Get(UiTextIds.UI_CORELOOP_0049):UiText.Get(UiTextIds.UI_TEAM_0105)):UiText.Get(UiTextIds.UI_TEAM_0106);
             _exactLeaderState.gameObject.SetActive(hasTeam&&leader);
             _leaderState.color=hasTeam&&leader?Color.clear:Cream;
-            _footerSync.text=_state?.HasLoaded==true?"队伍信息已同步":"队伍信息待同步";
+            _footerSync.text=_state?.HasLoaded==true?UiText.Get(UiTextIds.UI_TEAM_0107):UiText.Get(UiTextIds.UI_BATTLE_0368);
             _exactFooterSync.gameObject.SetActive(_state?.HasLoaded==true);
             _footerSync.color=_state?.HasLoaded==true?Color.clear:BodyMuted;
-            _memberCount.text=$"空余 {Math.Max(0,capacity-members)} 席";
+            _memberCount.text=UiText.Format(UiTextIds.UI_TEAM_0108,Math.Max(0,capacity-members));
             _memberVacancyValue.text="";
-            _applicationTitle.text = noTeam ? "收到的邀请" : "申请列表";
+            _applicationTitle.text = noTeam ? UiText.Get(UiTextIds.UI_TEAM_0109) : UiText.Get(UiTextIds.UI_TEAM_0098);
             _exactApplicationTitle.gameObject.SetActive(!noTeam);
             _applicationTitle.color = noTeam ? Cream : Color.clear;
             _applicationCount.text = (noTeam ? invites : applicationTotal).ToString();
             _status.text = StatusText();
-            bool originalHint=_status.text=="同意申请后，道友将加入你的队伍。";
+            bool originalHint=_status.text==UiText.Get(UiTextIds.UI_TEAM_0110);
             _exactInstruction.gameObject.SetActive(originalHint);
             _status.color=originalHint?Color.clear:BodyMuted;
             _refresh.interactable = CanAct;
-            _refreshLabel.text = _state?.IsLoading == true ? "同步中…" : "刷新";
+            _refreshLabel.text = _state?.IsLoading == true ? UiText.Get(UiTextIds.UI_TEAM_0111) : UiText.Get(UiTextIds.UI_BATTLE_0456);
             _exactRefresh.gameObject.SetActive(_state?.IsLoading != true);
             _refreshLabel.color = _state?.IsLoading == true ? Ink : Color.clear;
             UpdateFooter(hasTeam, leader, noTeam);
@@ -323,21 +324,21 @@ namespace MmorpgClient.UI.Ugui.Team
 
         private string StatusText()
         {
-            if (_state == null) return "组队服务暂不可用，请稍后再试。";
+            if (_state == null) return UiText.Get(UiTextIds.UI_TEAM_0112);
             if (!string.IsNullOrWhiteSpace(_state.Status)) return _state.Status;
-            if (_state.IsBusy) return "正在同步队伍，请稍候…";
-            if (!_state.ServiceAvailable) return "组队服务暂不可用，请稍后再试。";
-            if (!_state.HasLoaded) return "正在连接组队服务…";
-            if (!_state.HasTeam) return "尚未加入队伍：可创建队伍、申请入队或接受邀请。";
-            if (_state.MatchStarting) return "队伍正在集合进入战斗，名单暂时锁定。";
+            if (_state.IsBusy) return UiText.Get(UiTextIds.UI_TEAM_0113);
+            if (!_state.ServiceAvailable) return UiText.Get(UiTextIds.UI_TEAM_0112);
+            if (!_state.HasLoaded) return UiText.Get(UiTextIds.GAME_TEAM_0012);
+            if (!_state.HasTeam) return UiText.Get(UiTextIds.UI_TEAM_0114);
+            if (_state.MatchStarting) return UiText.Get(UiTextIds.UI_TEAM_0115);
             if (_state.MatchQueued)
                 // 状态栏只有一行(936 宽、28 号、溢出省略),这句话要控制在 30 个全角字以内;完整规则在开战确认框和排队面板里。
                 return _state.Snapshot.MatchMode == Match.MatchMode.PvpTeam
-                    ? $"匹配 PVP（{_state.Snapshot.MatchTargetSize}v{_state.Snapshot.MatchTargetSize}），等待真人；任一队员可取消。"
-                    : $"队伍匹配中（目标 {_state.Snapshot.MatchTargetSize} 人）：名单变动或任一队员取消即退出匹配。";
-            if (!_state.IsLeader) return "你是队员，入队申请由队长处理。";
-            if (_state.IsFull) return "队伍已满，可拒绝剩余申请。";
-            return "同意申请后，道友将加入你的队伍。";
+                    ? UiText.Format(UiTextIds.UI_TEAM_0116,_state.Snapshot.MatchTargetSize,_state.Snapshot.MatchTargetSize)
+                    : UiText.Format(UiTextIds.UI_TEAM_0117,_state.Snapshot.MatchTargetSize);
+            if (!_state.IsLeader) return UiText.Get(UiTextIds.UI_TEAM_0118);
+            if (_state.IsFull) return UiText.Get(UiTextIds.UI_TEAM_0119);
+            return UiText.Get(UiTextIds.UI_TEAM_0110);
         }
 
         private void UpdateFooter(bool hasTeam, bool leader, bool noTeam)
@@ -349,8 +350,8 @@ namespace MmorpgClient.UI.Ugui.Team
             Footer(_leave, hasTeam, CanLeave);
             Footer(_create, noTeam, CanCreate);
             Footer(_apply, noTeam, CanJoin);
-            _startMatchLabel.text = _state?.MatchStarting == true ? "集合中…"
-                : _state?.MatchQueued == true ? "匹配中…" : "开始 PVE";
+            _startMatchLabel.text = _state?.MatchStarting == true ? UiText.Get(UiTextIds.UI_TEAM_0120)
+                : _state?.MatchQueued == true ? UiText.Get(UiTextIds.UI_TEAM_0121) : UiText.Get(UiTextIds.UI_TEAM_0099);
         }
 
         private static void Footer(Button button, bool visible, bool enabled)
@@ -372,8 +373,8 @@ namespace MmorpgClient.UI.Ugui.Team
         private void RenderNoTeam()
         {
             var card=Row(_members,"NoTeamCard",0,0,851,516,"application_card");
-            Label(card,"你尚未加入队伍",42,155,767,61,34,BodyInk,TextAlignmentOptions.Center,bold:true);
-            Label(card,"可以创建自己的队伍，或输入道友编号申请加入；收到的邀请会显示在右侧。",60,243,731,120,26,
+            Label(card,UiText.Get(UiTextIds.UI_TEAM_0122),42,155,767,61,34,BodyInk,TextAlignmentOptions.Center,bold:true);
+            Label(card,UiText.Get(UiTextIds.UI_TEAM_0123),60,243,731,120,26,
                 BodyMuted,TextAlignmentOptions.Center,wrap:true);
         }
 
@@ -393,8 +394,8 @@ namespace MmorpgClient.UI.Ugui.Team
                 if(role==null)
                 {
                     ExactArt(row,i==4?"empty-row-4":"empty-row-3",0,0,851,rowHeight[i]);
-                    Label(row,"空余席位",175,8,430,44,29,Color.clear);
-                    Label(row,"等待道友加入",175,56,430,34,23,Color.clear);
+                    Label(row,UiText.Get(UiTextIds.UI_TEAM_0045),175,8,430,44,29,Color.clear);
+                    Label(row,UiText.Get(UiTextIds.UI_TEAM_0124),175,56,430,34,23,Color.clear);
                     continue;
                 }
                 float[] portraitX={41,42,41,44,44};float[] portraitY={0,0,-2,3,1};float[] portraitSize={105,103,104,88,88};
@@ -403,20 +404,20 @@ namespace MmorpgClient.UI.Ugui.Team
                 Label(row,Level(role)+" · "+School(role),173,56,236,35,26,BodyInk).name="TeamLevel_"+role.PlayerId;
                 bool leader=role.PlayerId==data.LeaderId;
                 ExactArt(row,leader?"role-leader":"role-member",410,28,122,44);
-                Label(row,leader?"队长":"队员",421,30,102,42,26,Color.clear,TextAlignmentOptions.Center);
+                Label(row,leader?UiText.Get(UiTextIds.GAME_TOURNAMENT_0101):UiText.Get(UiTextIds.GAME_TEAM_0095),421,30,102,42,26,Color.clear,TextAlignmentOptions.Center);
                 if(self)
                 {
                     ExactArt(row,"self-state",545,29,88,42);
-                    Label(row,"自己",555,31,74,40,23,Color.clear,TextAlignmentOptions.Center);
+                    Label(row,UiText.Get(UiTextIds.UI_BATTLE_0363),555,31,74,40,23,Color.clear,TextAlignmentOptions.Center);
                 }
                 else if(manageRows)
                 {
                     ulong id=role.PlayerId;
                     bool transferring=_state.PendingAction==TeamAction.Transfer&&_state.PendingTarget==id;
                     bool kicking=_state.PendingAction==TeamAction.Kick&&_state.PendingTarget==id;
-                    var transfer=Control(row,transferring?"处理中":"转让",542,32,76,40,()=>ConfirmTransfer(id),
+                    var transfer=Control(row,transferring?UiText.Get(UiTextIds.GAME_TRIALJOURNAL_0106):UiText.Get(UiTextIds.UI_GUILD_0254),542,32,76,40,()=>ConfirmTransfer(id),
                         enabled:CanManage&&role.IsOnline,size:transferring?16:21);transfer.name="Transfer_"+id;
-                    var kick=Control(row,kicking?"处理中":"请离",624,32,76,40,()=>ConfirmKick(id),
+                    var kick=Control(row,kicking?UiText.Get(UiTextIds.GAME_TRIALJOURNAL_0106):UiText.Get(UiTextIds.UI_GUILD_0258),624,32,76,40,()=>ConfirmKick(id),
                         enabled:CanManage,size:kicking?16:21);kick.name="Kick_"+id;
                 }
                 bool hostedOffline=role.OnlineStatusKnown&&!role.IsOnline&&role.IsHosted;
@@ -430,9 +431,9 @@ namespace MmorpgClient.UI.Ugui.Team
                     badge.raycastTarget=false;
                 }
                 else if(role.OnlineStatusKnown)Art(row,role.IsOnline||hostedOffline?"status_online":"status_offline",710,38,23,23,true);
-                string presenceText=!role.OnlineStatusKnown?"待同步"
-                    :hostedOffline?"托管中"
-                    :role.IsOnline?(role.InBattle?"战斗中":"在线"):"离线";
+                string presenceText=!role.OnlineStatusKnown?UiText.Get(UiTextIds.UI_TEAM_0044)
+                    :hostedOffline?UiText.Get(UiTextIds.UI_SKILLS_0121)
+                    :role.IsOnline?(role.InBattle?UiText.Get(UiTextIds.UI_SPIRITSHOP_0022):UiText.Get(UiTextIds.UI_GUILD_0229)):UiText.Get(UiTextIds.UI_GUILD_0235);
                 if(hostedBadge!=null)
                     Label(row,presenceText,702,29,138,46,24,Cream,TextAlignmentOptions.Center);
                 else
@@ -448,10 +449,10 @@ namespace MmorpgClient.UI.Ugui.Team
             {
                 bool member=_state!=null&&_state.HasTeam&&!_state.IsLeader;
                 Row(_applications,"EmptyApplications",0,0,619,399,"application_card");
-                string title=member?"入队申请由队长处理":_state?.IsBusy==true?"正在同步申请…":"暂无入队申请";
+                string title=member?UiText.Get(UiTextIds.UI_TEAM_0125):_state?.IsBusy==true?UiText.Get(UiTextIds.UI_TEAM_0126):UiText.Get(UiTextIds.UI_TEAM_0127);
                 Label(_applications,title,25,120,569,62,33,BodyInk,TextAlignmentOptions.Center,bold:true);
-                string detail=member?$"队伍当前有 {_state.Snapshot.ApplicationCount} 条待处理申请。":_state?.ServiceAvailable==true
-                    ?"收到申请后，可在这里查看道友资料。":"组队开放后，可在这里查看并处理申请。";
+                string detail=member?UiText.Format(UiTextIds.UI_TEAM_0128,_state.Snapshot.ApplicationCount):_state?.ServiceAvailable==true
+                    ?UiText.Get(UiTextIds.UI_TEAM_0129):UiText.Get(UiTextIds.UI_TEAM_0130);
                 Label(_applications,detail,52,206,515,93,25,BodyMuted,TextAlignmentOptions.Center,wrap:true);return;
             }
             int start=ApplicationPageIndex*RowsPerPage,count=Math.Min(RowsPerPage,list.Count-start);bool compact=count>2;
@@ -466,9 +467,9 @@ namespace MmorpgClient.UI.Ugui.Team
                 Label(row,Level(role)+" · "+School(role),compact?103:168,compact?49:77,compact?208:420,compact?34:41,
                     compact?20:28,BodyInk).name="TeamDetails_"+role.PlayerId;
                 bool pending=_state?.PendingPlayerId==role.PlayerId;float y=compact?25:121;
-                var reject=Control(row,"拒绝",compact?326:131,y,compact?123:219,compact?50:60,
+                var reject=Control(row,UiText.Get(UiTextIds.BATTLE_CHALLENGE_DECLINE),compact?326:131,y,compact?123:219,compact?50:60,
                     ()=>Decide(role.PlayerId,false),enabled:CanReject,size:compact?22:30);reject.name="Reject_"+role.PlayerId;
-                var approve=Control(row,pending?"处理中":"同意",compact?459:363,y,compact?138:224,compact?50:60,
+                var approve=Control(row,pending?UiText.Get(UiTextIds.GAME_TRIALJOURNAL_0106):UiText.Get(UiTextIds.UI_GUILD_0268),compact?459:363,y,compact?138:224,compact?50:60,
                     ()=>Decide(role.PlayerId,true),primary:true,enabled:CanApprove,size:pending?23:compact?22:30);approve.name="Approve_"+role.PlayerId;
             }
         }
@@ -479,8 +480,8 @@ namespace MmorpgClient.UI.Ugui.Team
             if (list == null || list.Count == 0)
             {
                 Row(_applications, "EmptyInvites", 0, 0, 619, 399, "application_card");
-                Label(_applications, "暂无组队邀请", 25, 120, 569, 62, 33, BodyInk, TextAlignmentOptions.Center, bold: true);
-                Label(_applications, "道友向你发出邀请后，会显示在这里；邀请 60 秒内有效。", 52, 206, 515, 93, 25,
+                Label(_applications, UiText.Get(UiTextIds.UI_TEAM_0131), 25, 120, 569, 62, 33, BodyInk, TextAlignmentOptions.Center, bold: true);
+                Label(_applications, UiText.Get(UiTextIds.UI_TEAM_0132), 52, 206, 515, 93, 25,
                     BodyMuted, TextAlignmentOptions.Center, wrap: true);
                 return;
             }
@@ -496,16 +497,16 @@ namespace MmorpgClient.UI.Ugui.Team
                 var row = Row(_applications, "TeamInvite_" + teamId, 0, i * (compact ? 101 : 204), 619,
                     compact ? 94 : 194, "application_card");
                 Portrait(row, inviter, compact ? 14 : 19, compact ? 9 : 8, compact ? 76 : 130);
-                Label(row, $"{DisplayName(inviter)} 邀请你入队", compact ? 103 : 168, compact ? 5 : 21,
+                Label(row, UiText.Format(UiTextIds.UI_TEAM_0133,DisplayName(inviter)), compact ? 103 : 168, compact ? 5 : 21,
                     compact ? 208 : 420, 50, compact ? 27 : 33, bold: true).name = "TeamInviteName_" + teamId;
-                Label(row, $"队伍编号 {teamId}  ·  {invite.MemberCount} / 5 人", compact ? 103 : 168, compact ? 49 : 77,
+                Label(row, UiText.Format(UiTextIds.UI_TEAM_0134,teamId,invite.MemberCount), compact ? 103 : 168, compact ? 49 : 77,
                     compact ? 208 : 420, 41, compact ? 20 : 25, BodyMuted).name = "TeamInviteDetails_" + teamId;
                 bool pending = _state.PendingAction == TeamAction.RespondInvite && _state.PendingTarget == teamId;
                 float y = compact ? 25 : 122;
-                var reject = Control(row, "谢绝", compact ? 326 : 135, y, compact ? 123 : 214,
+                var reject = Control(row, UiText.Get(UiTextIds.UI_TEAM_0135), compact ? 326 : 135, y, compact ? 123 : 214,
                     compact ? 50 : 57, () => RespondInvite(teamId, false), enabled: CanJoin, size: compact ? 22 : 30);
                 reject.name = "RejectInvite_" + teamId;
-                var accept = Control(row, pending ? "处理中" : "加入", compact ? 459 : 365, y, compact ? 138 : 214,
+                var accept = Control(row, pending ? UiText.Get(UiTextIds.GAME_TRIALJOURNAL_0106) : UiText.Get(UiTextIds.UI_TEAM_0136), compact ? 459 : 365, y, compact ? 138 : 214,
                     compact ? 50 : 57, () => RespondInvite(teamId, true), primary: true,
                     enabled: CanJoin, size: pending ? 27 : compact ? 22 : 30);
                 accept.name = "AcceptInvite_" + teamId;
@@ -529,7 +530,7 @@ namespace MmorpgClient.UI.Ugui.Team
         private void PromptApply()
         {
             if (!CanJoin) return;
-            TargetPrompt("申请入队", "点选周围玩家，或输入队员的玩家编号。队友可点队伍编号复制。", "提交申请",
+            TargetPrompt(UiText.Get(UiTextIds.UI_TEAM_0102), UiText.Get(UiTextIds.UI_TEAM_0137), UiText.Get(UiTextIds.UI_TEAM_0138),
                 () => CanJoin, id => ApplyRequested?.Invoke(id), GetNearbyPlayers?.Invoke());
         }
 
@@ -539,9 +540,9 @@ namespace MmorpgClient.UI.Ugui.Team
             ulong teamId = _state.Snapshot.TeamId, leaderId = _state.Snapshot.LeaderId;
             if (leaderId == 0) return;
             string playerNumber = leaderId.ToString(CultureInfo.InvariantCulture);
-            Confirm("队伍编号", $"队伍编号　{teamId}\n入队申请可填写队长的玩家编号　{playerNumber}",
+            Confirm(UiText.Get(UiTextIds.UI_TEAM_0139), UiText.Format(UiTextIds.UI_TEAM_0140,teamId,playerNumber),
                 () => _state?.Snapshot.TeamId == teamId && _state.Snapshot.LeaderId == leaderId,
-                () => GUIUtility.systemCopyBuffer = playerNumber, "复制玩家编号");
+                () => GUIUtility.systemCopyBuffer = playerNumber, UiText.Get(UiTextIds.UI_TEAM_0141));
         }
 
         private void PromptInvite()
@@ -552,7 +553,7 @@ namespace MmorpgClient.UI.Ugui.Team
                 return;
             }
             if (!CanInvite) return;
-            TargetPrompt("邀请道友", "输入道友的玩家编号，对方同意后即可入队；邀请 60 秒内有效。", "发出邀请",
+            TargetPrompt(UiText.Get(UiTextIds.UI_SOCIAL_0082), UiText.Get(UiTextIds.UI_TEAM_0142), UiText.Get(UiTextIds.UI_GUILD_0367),
                 () => CanInvite, id => InviteRequested?.Invoke(id));
         }
 
@@ -564,7 +565,7 @@ namespace MmorpgClient.UI.Ugui.Team
             if (!CanLeave || permission?.Invoke() == false) return;
             ulong expectedTeamId = _state.Snapshot.TeamId;
             ulong expectedMembershipEpoch = _state.Snapshot.MembershipEpoch;
-            Confirm("离开队伍", _state.IsLeader ? "你是队长，离队后队长将自动转给在线队员。确定离开吗？" : "确定离开当前队伍吗？",
+            Confirm(UiText.Get(UiTextIds.UI_TEAM_0101), _state.IsLeader ? UiText.Get(UiTextIds.UI_TEAM_0143) : UiText.Get(UiTextIds.UI_TEAM_0144),
                 () => CanLeave && _state.Snapshot.TeamId == expectedTeamId &&
                     _state.Snapshot.MembershipEpoch == expectedMembershipEpoch && permission?.Invoke() != false,
                 () => LeaveRequested?.Invoke());
@@ -573,18 +574,18 @@ namespace MmorpgClient.UI.Ugui.Team
         private void ConfirmDisband()
         {
             if (!CanManage) return;
-            Confirm("解散队伍", "解散后所有队员都将离开队伍，确定解散吗？",
+            Confirm(UiText.Get(UiTextIds.UI_TEAM_0100), UiText.Get(UiTextIds.UI_TEAM_0145),
                 () => CanManage, () => DisbandRequested?.Invoke());
         }
 
-        private const string DirectStartDescription = "按当前队伍人数立即进入 PVE 副本，无需凑满 5 人。全队一起入场，集合期间名单锁定。确定开始吗？";
+        private static string DirectStartDescription => UiText.Get(UiTextIds.UI_TEAM_0146);
 
         private static string BackfillDescription(uint target) =>
-            $"全队进入匹配队列，凑满 {target} 人后一同进入副本（怪物数量随人数增加）。匹配期间名单变动或任一队员取消，全队都会退出匹配。";
+            UiText.Format(UiTextIds.UI_TEAM_0147,target);
 
         /// <summary>目标人数按钮的文案:当前人数那一档是直接开战,更大的档是匹配补位;选中的带「√」。</summary>
         public static string StartTargetLabel(int size, int memberCount, bool selected) =>
-            (selected ? "√" : "") + (size == memberCount ? $"现有{size}人" : $"凑满{size}人");
+            (selected ? "√" : "") + (size == memberCount ? UiText.Format(UiTextIds.UI_TEAM_0148,size) : UiText.Format(UiTextIds.UI_TEAM_0149,size));
 
         /// <summary>
         /// 开战确认框。队伍没满副本上限时多一排目标人数:当前人数 = 直接开战(StartMatchRequested),
@@ -597,14 +598,14 @@ namespace MmorpgClient.UI.Ugui.Team
             // 人数是这个确认框的前提(选项、说明、确认后的行为都按打开时的人数算):名单一变就不再允许,
             // Render 会把框关掉(与队长变更同一机制),确认时也会复核。
             bool StillAllowed() => CanStartMatch && _state.Snapshot.Members.Count == memberCount;
-            Confirm("开始 PVE 战斗", DirectStartDescription, StillAllowed, () => StartMatchRequested?.Invoke());
+            Confirm(UiText.Get(UiTextIds.UI_TEAM_0150), DirectStartDescription, StillAllowed, () => StartMatchRequested?.Invoke());
         }
 
         private void ConfirmTransfer(ulong playerId)
         {
             var role = FindMember(playerId);
             if (!CanManage || role == null || !role.IsOnline || role.PlayerId == _state.Snapshot.LocalPlayerId) return;
-            Confirm("转让队长", $"确定将队长转让给 {DisplayName(role)} 吗？",
+            Confirm(UiText.Get(UiTextIds.UI_TEAM_0151), UiText.Format(UiTextIds.UI_TEAM_0152,DisplayName(role)),
                 () => CanManage && FindMember(playerId)?.IsOnline == true, () => TransferRequested?.Invoke(playerId));
         }
 
@@ -612,7 +613,7 @@ namespace MmorpgClient.UI.Ugui.Team
         {
             var role = FindMember(playerId);
             if (!CanManage || role == null || role.PlayerId == _state.Snapshot.LocalPlayerId) return;
-            Confirm("请离队员", $"确定将 {DisplayName(role)} 请离队伍吗？",
+            Confirm(UiText.Get(UiTextIds.UI_TEAM_0153), UiText.Format(UiTextIds.UI_TEAM_0154,DisplayName(role)),
                 () => CanManage && FindMember(playerId) != null, () => KickRequested?.Invoke(playerId));
         }
 
@@ -653,7 +654,7 @@ namespace MmorpgClient.UI.Ugui.Team
             var frame = Modal(title, description, allowed);
             _modalHint = Label(frame, "", 66, 356, 968, 44, 25, ErrorInk);
             _modalHint.name = "TeamModalError";
-            var cancel = Control(frame, "取消", 66, 440, 300, 82, CloseModal);
+            var cancel = Control(frame, UiText.Get(UiTextIds.COMMON_CANCEL), 66, 440, 300, 82, CloseModal);
             cancel.name = "TeamModalCancel";
             var confirm = Control(frame, confirmLabel, 692, 440, 340, 82, () => SubmitModal(action), primary: true);
             confirm.name = "TeamModalConfirm";
@@ -695,7 +696,7 @@ namespace MmorpgClient.UI.Ugui.Team
             var frame = Modal(title, description, allowed);
             Solid(frame, "TeamTargetInputBorder", 149, 269, 802, 78, Border);
             Solid(frame, "TeamTargetInputPaper", 150, 270, 800, 76, QdaoUguiTheme.Html("#FFF8E9"));
-            var input = QdaoUguiFactory.CreateInputField("TeamTargetInput", frame, 150, 270, 800, 76, "输入对方的玩家编号", 20);
+            var input = QdaoUguiFactory.CreateInputField("TeamTargetInput", frame, 150, 270, 800, 76, UiText.Get(UiTextIds.UI_TEAM_0155), 20);
             input.contentType = TMP_InputField.ContentType.IntegerNumber;
             input.textComponent.fontSize = 30;
             input.textComponent.richText = false;
@@ -714,18 +715,18 @@ namespace MmorpgClient.UI.Ugui.Team
             _modalHint = error;
             if (nearby != null && nearby.Count > 0)
                 AddNearbyTargets(frame, nearby, id => { input.text = id.ToString(CultureInfo.InvariantCulture); error.text = ""; });
-            var cancel = Control(frame, "取消", 66, 440, 300, 82, CloseModal);
+            var cancel = Control(frame, UiText.Get(UiTextIds.COMMON_CANCEL), 66, 440, 300, 82, CloseModal);
             cancel.name = "TeamModalCancel";
             var confirm = Control(frame, confirmLabel, 692, 440, 340, 82, () =>
             {
                 if (!ulong.TryParse(input.text?.Trim(), NumberStyles.None, CultureInfo.InvariantCulture, out ulong id) || id == 0)
                 {
-                    error.text = "请输入正确的玩家编号（纯数字）。";
+                    error.text = UiText.Get(UiTextIds.UI_TEAM_0093);
                     return;
                 }
                 if (_state != null && id == _state.Snapshot.LocalPlayerId)
                 {
-                    error.text = "不能填写自己的编号。";
+                    error.text = UiText.Get(UiTextIds.UI_TEAM_0156);
                     return;
                 }
                 SubmitModal(() => submit(id));
@@ -800,7 +801,7 @@ namespace MmorpgClient.UI.Ugui.Team
             portrait.preserveAspect = true;
             portrait.gameObject.SetActive(sprite != null);
             Art(parent, "portrait_frame", x, y, size, size);
-            if (sprite == null) Label(parent, "待同步", x + 3, y + size * .3f, size - 6, size * .4f,
+            if (sprite == null) Label(parent, UiText.Get(UiTextIds.UI_TEAM_0044), x + 3, y + size * .3f, size - 6, size * .4f,
                 20, BodyMuted, TextAlignmentOptions.Center);
         }
 
@@ -845,9 +846,9 @@ namespace MmorpgClient.UI.Ugui.Team
             var caption = button.GetComponentInChildren<TMP_Text>(true);
             QdaoUguiTheme.ApplyTypography(caption, primary ? QdaoUiTypographyRole.Primary : QdaoUiTypographyRole.Heading);
             // Only approved fixed application actions use baked source captions. Pending labels remain native.
-            if (w >= 200 && w <= 230 && h >= 50 && h <= 60 && (value == "拒绝" || value == "同意"))
+            if (w >= 200 && w <= 230 && h >= 50 && h <= 60 && (value == UiText.Get(UiTextIds.BATTLE_CHALLENGE_DECLINE) || value == UiText.Get(UiTextIds.UI_GUILD_0268)))
             {
-                button.image.sprite = QdaoUguiTheme.RequireSprite("UI/Ugui/TeamExact20261017/" + (value == "拒绝" ? "reject" : "approve"));
+                button.image.sprite = QdaoUguiTheme.RequireSprite("UI/Ugui/TeamExact20261017/" + (value == UiText.Get(UiTextIds.BATTLE_CHALLENGE_DECLINE) ? "reject" : "approve"));
                 button.image.type = Image.Type.Simple;
                 caption.color = Color.clear;
             }
@@ -869,8 +870,8 @@ namespace MmorpgClient.UI.Ugui.Team
         }
 
         private static string DisplayName(TeamRole role) => TeamViewMapper.DisplayName(role);
-        private static string Level(TeamRole role) => role.Level > 0 ? $"{role.Level} 级" : "等级待同步";
+        private static string Level(TeamRole role) => role.Level > 0 ? UiText.Format(UiTextIds.UI_TEAM_0157,role.Level) : UiText.Get(UiTextIds.UI_TEAM_0158);
         private static string School(TeamRole role) => !string.IsNullOrWhiteSpace(role.SchoolName) ? role.SchoolName
-            : role.ClassId switch { 1 => "破军", 2 => "玄霄", 3 => "丹心", 4 => "逐风", _ => "门派待同步" };
+            : role.ClassId switch { 1 => UiText.Get(UiTextIds.GAME_BATTLE_0131), 2 => UiText.Get(UiTextIds.GAME_BATTLE_0132), 3 => UiText.Get(UiTextIds.GAME_BATTLE_0133), 4 => UiText.Get(UiTextIds.GAME_BATTLE_0134), _ => UiText.Get(UiTextIds.UI_TEAM_0159) };
     }
 }

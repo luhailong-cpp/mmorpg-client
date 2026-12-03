@@ -11,6 +11,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
+using MmorpgClient.Localization;
 #if ENABLE_INPUT_SYSTEM
 using UnityEngine.InputSystem;
 #endif
@@ -27,6 +28,7 @@ namespace MmorpgClient.UI.Ugui.Social
         public FriendClient Friends{get;private set;}
         public FriendRequestsWindow FriendRequests{get;private set;}
         public event Action Opened;
+        private TMP_Text _entryText;
         private GameClient _game;private ulong _player;private object _connection;private RectTransform _hud;private bool _available;
         private bool HasView => State != null && Window?.Root != null && FriendRequests?.Root != null && _hud != null;
         // 落地恢复的好友申请接线(LandingSyncBindings.BindFriendRequests):随 Friends 一起建、在它销毁之前解除;
@@ -41,8 +43,9 @@ namespace MmorpgClient.UI.Ugui.Social
             var canvas=go.GetComponent<Canvas>();canvas.renderMode=RenderMode.ScreenSpaceOverlay;canvas.sortingOrder=190;
             var scaler=go.GetComponent<CanvasScaler>();scaler.uiScaleMode=CanvasScaler.ScaleMode.ScaleWithScreenSize;scaler.referenceResolution=new Vector2(2560,1080);scaler.screenMatchMode=CanvasScaler.ScreenMatchMode.Expand;
             var design=QdaoUguiFactory.CreateCenteredRect("DesignRoot",go.transform,2560,1080);_hud=QdaoUguiFactory.CreateStretch("HudRoot",design,Vector4.zero);QdaoUguiFactory.ConfigureHudCanvas(_hud);
-            var entry=GameplayUiArt.Button(_hud,"仙友会 [C]",EntryX,EntryY,BattleUiStyle.HudEntryWidth,BattleUiStyle.HudEntryHeight,Toggle,true,fontSize:32);entry.name="SocialEntry";
-            WorldHudNavigation.Register(WorldHudEntry.Social,(RectTransform)entry.transform,entry,entry.GetComponentInChildren<TMP_Text>());
+            var entry=GameplayUiArt.Button(_hud,UiText.Get(UiTextIds.UI_SOCIAL_0012),EntryX,EntryY,BattleUiStyle.HudEntryWidth,BattleUiStyle.HudEntryHeight,Toggle,true,fontSize:32);entry.name="SocialEntry";
+            _entryText=entry.GetComponentInChildren<TMP_Text>();
+            WorldHudNavigation.Register(WorldHudEntry.Social,(RectTransform)entry.transform,entry,_entryText);
             Window=new SocialWindow(design,State);Window.RefreshRequested+=channel=>{if(_available)Client?.Refresh(channel);};Window.SendRequested+=(channel,text)=>{if(_available)Client?.Send(channel,text);};Window.ReportRequested+=(channel,msg,reason,detail)=>{if(_available&&msg!=null)Client?.Report(channel,msg.Sender,msg.TimeMs,reason,detail);};_hud.gameObject.SetActive(false);
             Window.TeamInviteRequested += id => { if (_available) Team.TeamUiRoot.Instance?.OpenInviteForPlayer(id); };
             FriendRequests = new FriendRequestsWindow(design);
@@ -95,17 +98,17 @@ namespace MmorpgClient.UI.Ugui.Social
                 ||game.PlayerId==0||!ReferenceEquals(_game,game)||_player!=game.PlayerId
                 ||!ReferenceEquals(_connection,game.GateConnectionIdentity)||State.PlayerId!=game.PlayerId
                 ||(BattleUiRoot.Instance?.IsBattleLayerVisible??false))
-            {State?.Notify("请进入可用角色会话后分享装备。");return false;}
+            {State?.Notify(UiText.Get(UiTextIds.UI_SOCIAL_0013));return false;}
             if(State.IsPreview||!State.CanSend(SocialChannel.World)||Client.RequiresReconnect)
-            {State.Notify(State.RequiresReconnect?SocialClient.RecoveryMessage:"聊天正在同步，请稍后再试。");return false;}
+            {State.Notify(State.RequiresReconnect?SocialClient.RecoveryMessage:UiText.Get(UiTextIds.UI_SOCIAL_0014));return false;}
             if(!EquipShareText.TryCreateDraft(item,State.Draft(SocialChannel.World),out var draft))
-            {State.Notify(string.IsNullOrEmpty(State.Draft(SocialChannel.World))?"这件物品暂无可分享的装备信息。":"世界频道已有草稿，请先处理原草稿后再分享装备。");return false;}
+            {State.Notify(string.IsNullOrEmpty(State.Draft(SocialChannel.World))?UiText.Get(UiTextIds.UI_SOCIAL_0015):UiText.Get(UiTextIds.UI_SOCIAL_0016));return false;}
 
             State.SetDraft(SocialChannel.World,draft);
             State.SelectChannel(SocialChannel.World);
             // 此入口不刷新历史、不发消息；玩家可先编辑，再主动点击发送。
             OpenPanel(SocialPage.World,false);
-            State.Notify("装备文字已填入世界频道草稿，尚未发送；可编辑后点击发送。");
+            State.Notify(UiText.Get(UiTextIds.UI_SOCIAL_0017));
             Window.FocusComposer();
             return true;
         }
@@ -127,14 +130,14 @@ namespace MmorpgClient.UI.Ugui.Social
                 ||game.PlayerId==0||!ReferenceEquals(_game,game)||_player!=game.PlayerId
                 ||!ReferenceEquals(_connection,game.GateConnectionIdentity)||State.PlayerId!=game.PlayerId
                 ||battleVisible)
-            {State?.Notify("请进入可用角色会话后发送约战帖。");return false;}
+            {State?.Notify(UiText.Get(UiTextIds.UI_SOCIAL_0018));return false;}
             if(State.IsPreview||!State.CanSend(SocialChannel.World)||Client.RequiresReconnect)
-            {State.Notify(State.RequiresReconnect?SocialClient.RecoveryMessage:"聊天正在同步，请稍后再试。");return false;}
+            {State.Notify(State.RequiresReconnect?SocialClient.RecoveryMessage:UiText.Get(UiTextIds.UI_SOCIAL_0014));return false;}
 
             State.SetDraft(SocialChannel.World,draft);
             State.SelectChannel(SocialChannel.World);
             OpenPanel(SocialPage.World,false);
-            State.Notify("试炼约战帖已填入世界频道草稿，确认后点击发送。");
+            State.Notify(UiText.Get(UiTextIds.UI_SOCIAL_0019));
             Window.FocusComposer();
             return true;
         }
@@ -155,14 +158,14 @@ namespace MmorpgClient.UI.Ugui.Social
                 ||game.PlayerId==0||!ReferenceEquals(_game,game)||_player!=game.PlayerId
                 ||!ReferenceEquals(_connection,game.GateConnectionIdentity)||State.PlayerId!=game.PlayerId
                 ||battleVisible)
-            {State?.Notify("请进入可用角色会话后分享残局卡片。");return false;}
+            {State?.Notify(UiText.Get(UiTextIds.UI_SOCIAL_0020));return false;}
             if(State.IsPreview||!State.CanSend(SocialChannel.World)||Client.RequiresReconnect)
-            {State.Notify(State.RequiresReconnect?SocialClient.RecoveryMessage:"聊天正在同步，请稍后再试。");return false;}
+            {State.Notify(State.RequiresReconnect?SocialClient.RecoveryMessage:UiText.Get(UiTextIds.UI_SOCIAL_0014));return false;}
 
             State.SetDraft(SocialChannel.World,draft);
             State.SelectChannel(SocialChannel.World);
             OpenPanel(SocialPage.World,false);
-            State.Notify("万象残局约战卡已填入世界频道草稿，确认后点击发送。");
+            State.Notify(UiText.Get(UiTextIds.UI_SOCIAL_0021));
             Window.FocusComposer();
             return true;
         }
@@ -187,7 +190,14 @@ namespace MmorpgClient.UI.Ugui.Social
             _friendSync?.Dispose();_friendSync=null;
             Client?.Dispose();Client=null;Friends?.Dispose();Friends=null;
         }
-        private void OnDisable(){_available=false;HidePanel();if(!HasView)DisposeClients();}
+        private void OnEnable(){UiText.LanguageChanged+=HandleLanguageChanged;}
+        private void OnDisable(){UiText.LanguageChanged-=HandleLanguageChanged;_available=false;HidePanel();if(!HasView)DisposeClients();}
+        private void HandleLanguageChanged(string _)
+        {
+            if(this==null)return;
+            if(_entryText!=null)_entryText.text=UiText.Get(UiTextIds.UI_SOCIAL_0012);
+            State?.RefreshLocalizedMessages();
+        }
         private void OnDestroy(){CityPanelRegistry.Unregister(this);DisposeClients();FriendRequests?.Dispose();FriendRequests=null;Window?.Dispose();Window=null;if(Instance==this)Instance=null;}
     }
 }

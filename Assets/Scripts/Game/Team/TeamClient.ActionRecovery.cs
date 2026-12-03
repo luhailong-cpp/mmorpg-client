@@ -4,6 +4,7 @@ using Google.Protobuf;
 using MmorpgClient.Net;
 using MmorpgClient.Net.Generated;
 using Teampb;
+using MmorpgClient.Localization;
 
 namespace MmorpgClient.Game.Team
 {
@@ -58,18 +59,18 @@ namespace MmorpgClient.Game.Team
                 RefreshQueued = true;
             } catch (Exception) {
                 _actionRecoveryBlocked = true;
-                Status = "组队恢复记录损坏或无法读取，已保留原记录。";
+                Status = UiText.Get(UiTextIds.GAME_TEAM_0006);
             }
         }
 
         private bool BindActionIntent(TeamAction action, ulong target, uint message, ref IMessage request, out bool replay)
         {
             replay = false;
-            if (_actionRecoveryBlocked) { Reject("组队恢复记录尚未修复，无法发起新操作。"); return false; }
+            if (_actionRecoveryBlocked) { Reject(UiText.Get(UiTextIds.GAME_TEAM_0007)); return false; }
             if (_pendingActionRequest == null) return true;
             if (_pendingAction != action || _pendingActionTarget != target || _pendingActionMessage != message
                 || !SameActionPayload(_pendingActionRequest, request)) {
-                Reject("上一次组队操作结果尚未确认，正在恢复原请求。"); return false;
+                Reject(UiText.Get(UiTextIds.GAME_TEAM_0008)); return false;
             }
             request = _pendingActionRequest.Descriptor.Parser.ParseFrom(_pendingActionRequest.ToByteArray());
             replay = true;
@@ -109,7 +110,7 @@ namespace MmorpgClient.Game.Team
                 _actionHadUncertainAttempt = true;
                 _actionRetryAt = _clock() + ReadRetryDelaySeconds; return null;
             }
-            return ClearActionIntent("组队操作已确认，本机原请求尚未清理。") ? null : Status;
+            return ClearActionIntent(UiText.Get(UiTextIds.GAME_TEAM_0009)) ? null : Status;
         }
 
         private bool ObserveActionTransportError(TeamAction action, string error)
@@ -120,7 +121,7 @@ namespace MmorpgClient.Game.Team
                 || (error != null && error.StartsWith(ServerTipPrefix, StringComparison.Ordinal) && IsRateLimited(error)))
             {
                 if (_actionHadUncertainAttempt) return true;
-                return ClearActionIntent("组队请求已被拒绝，本机原请求无法清理，请修复存储后重试。");
+                return ClearActionIntent(UiText.Get(UiTextIds.GAME_TEAM_0010));
             }
             _actionHadUncertainAttempt = true;
             return true;
@@ -152,7 +153,7 @@ namespace MmorpgClient.Game.Team
             _actionRetryAt = now + ReadRetryDelaySeconds;
             return Send(_pendingAction, _pendingActionTarget, _pendingActionMessage, _pendingActionRequest,
                 TeamResponse.Parser, false,
-                reply => FinishWrite(_pendingAction, _pendingActionTarget, reply, "原组队操作已确认。"));
+                reply => FinishWrite(_pendingAction, _pendingActionTarget, reply, UiText.Get(UiTextIds.GAME_TEAM_0011)));
         }
 
         private static IMessage ParseAction(TeamAction action, uint message, byte[] bytes)

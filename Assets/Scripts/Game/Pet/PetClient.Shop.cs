@@ -1,5 +1,6 @@
 using System;
 using MmorpgClient.Net;
+using MmorpgClient.Localization;
 
 namespace MmorpgClient.Game.Pet
 {
@@ -18,7 +19,7 @@ namespace MmorpgClient.Game.Pet
 
         public void RequestShop()
         {
-            if (!IsReady) { OnError?.Invoke("尚未进入游戏，无法查看宠物商店"); return; }
+            if (!IsReady) { OnError?.Invoke(UiText.Get(UiTextIds.GAME_PET_0065)); return; }
             if (ShopRequestPending || Busy) return;
             if (_pendingPurchase != null && _purchasePlayerId != MyPlayerId) _pendingPurchase = null;
             int version = ++_shopRequestVersion;
@@ -30,7 +31,7 @@ namespace MmorpgClient.Game.Pet
                     ShopRequestPending = false;
                     if (HasTip(response.ErrorMessage))
                     {
-                        OnError?.Invoke(DescribeTip("读取宠物商店失败", response.ErrorMessage));
+                        OnError?.Invoke(DescribeTip(UiText.Get(UiTextIds.GAME_PET_0066), response.ErrorMessage));
                         OnShopChanged?.Invoke();
                         return;
                     }
@@ -57,17 +58,17 @@ namespace MmorpgClient.Game.Pet
 
         public string PurchaseBlockedReason(uint petTableId)
         {
-            if (!IsReady) return "尚未进入游戏";
+            if (!IsReady) return UiText.Get(UiTextIds.GAME_ATTRIBUTE_0038);
             if (CultivationWritesBlocked) return CultivationLockedMessage;
-            if (Busy) return "正在等待服务器确认";
-            if (HasPendingPurchase) return "上次购买结果待确认，请先重试上次购买";
-            if (Shop == null || ShopRequestPending) return "请先刷新商店";
+            if (Busy) return UiText.Get(UiTextIds.GAME_PET_0067);
+            if (HasPendingPurchase) return UiText.Get(UiTextIds.GAME_PET_0068);
+            if (Shop == null || ShopRequestPending) return UiText.Get(UiTextIds.GAME_PET_0069);
             var offer = FindShopOffer(petTableId);
-            if (offer == null || offer.PriceGold == 0) return "请选择在售宝宝";
-            if (!HasList) return "请先等待宝宝列表加载完成";
-            if (Pets.Pets.Count >= Pets.MaxPets) return "可携带的宝宝数量已达上限";
-            if (Shop.Gold < offer.PriceGold) return "银两不足";
-            if (Shop.NextPurchaseSequence == 0) return "商店暂时无法购买，请刷新";
+            if (offer == null || offer.PriceGold == 0) return UiText.Get(UiTextIds.GAME_PET_0070);
+            if (!HasList) return UiText.Get(UiTextIds.GAME_PET_0039);
+            if (Pets.Pets.Count >= Pets.MaxPets) return UiText.Get(UiTextIds.GAME_PET_0004);
+            if (Shop.Gold < offer.PriceGold) return UiText.Get(UiTextIds.GAME_ATTRIBUTE_0022);
+            if (Shop.NextPurchaseSequence == 0) return UiText.Get(UiTextIds.GAME_PET_0071);
             return null;
         }
 
@@ -77,7 +78,7 @@ namespace MmorpgClient.Game.Pet
             if (reason != null) { OnError?.Invoke(reason); return; }
             if (FindShopOffer(petTableId).PriceGold != displayedPrice)
             {
-                OnError?.Invoke("价格已变化，请重新确认购买");
+                OnError?.Invoke(UiText.Get(UiTextIds.GAME_PET_0072));
                 return;
             }
             _pendingPurchase = new BuyPetRequest
@@ -105,7 +106,7 @@ namespace MmorpgClient.Game.Pet
                     _pendingPurchase = null;
                     if (HasTip(response.ErrorMessage))
                     {
-                        FailWrite(DescribeTip("购买宝宝失败", response.ErrorMessage));
+                        FailWrite(DescribeTip(UiText.Get(UiTextIds.GAME_PET_0073), response.ErrorMessage));
                         RequestShop();
                         return;
                     }
@@ -114,14 +115,14 @@ namespace MmorpgClient.Game.Pet
                         Shop.Gold = response.Gold;
                         Shop.NextPurchaseSequence = response.NextPurchaseSequence;
                     }
-                    CompleteWrite("购买宝宝失败", response.ErrorMessage, response.Pets);
+                    CompleteWrite(UiText.Get(UiTextIds.GAME_PET_0073), response.ErrorMessage, response.Pets);
                     if (response.Pets != null && response.PetId != 0) OnPurchased?.Invoke(response.PetId);
                     OnShopChanged?.Invoke();
                 },
                 error =>
                 {
                     if (version != _purchaseRequestVersion) return;
-                    FailWrite("购买结果尚未确认，请重试上次购买。" + error);
+                    FailWrite(UiText.Get(UiTextIds.GAME_PET_0074) + error);
                     OnShopChanged?.Invoke();
                 });
         }

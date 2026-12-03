@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+using MmorpgClient.Localization;
 
 namespace MmorpgClient.UI.Ugui
 {
@@ -381,7 +382,7 @@ namespace MmorpgClient.UI.Ugui
             {
                 var actor = state.Actors[i];
                 if (actor == null || actor.ActorId != guardActorId) continue;
-                guardName = string.IsNullOrWhiteSpace(actor.Name) ? "回春护卫" : actor.Name;
+                guardName = string.IsNullOrWhiteSpace(actor.Name) ? UiText.Get(UiTextIds.GAME_CORELOOP_0043) : actor.Name;
                 health = actor.Attributes?.Health ?? 0UL;
                 maxHealth = actor.MaxHealth > 0UL ? actor.MaxHealth : (health > 0UL ? health : 1UL);
                 return true;
@@ -397,9 +398,9 @@ namespace MmorpgClient.UI.Ugui
             ulong days = remainingSec / 86400UL;
             ulong hours = (remainingSec % 86400UL) / 3600UL;
             ulong minutes = (remainingSec % 3600UL) / 60UL;
-            if (days > 0UL) return $"剩余 {days}天{hours}时";
-            if (hours > 0UL) return $"剩余 {hours}小时{minutes}分";
-            return $"剩余 {Math.Max(1UL, minutes)}分";
+            if (days > 0UL) return UiText.Format(UiTextIds.GAME_SEASON_0061,days,hours);
+            if (hours > 0UL) return UiText.Format(UiTextIds.GAME_SPIRITSHOP_0013,hours,minutes);
+            return UiText.Format(UiTextIds.GAME_SEASON_0064,Math.Max(1UL, minutes));
         }
 
         /// <summary>判定装备是否已达满配强化上限（例如 +11/+11），用于叠加外圈柔和玉金光环与满配皇冠。</summary>
@@ -475,7 +476,7 @@ namespace MmorpgClient.UI.Ugui
             Action onRotations,
             Action onFormalPvp)
         {
-            var labels = new[] { "首领试炼", "轮换娱乐", "人宠会武" };
+            var labels = new[] { UiText.Get(UiTextIds.UI_CORELOOP_0078), UiText.Get(UiTextIds.UI_SEASONECONOMYUIART_0001), UiText.Get(UiTextIds.UI_CORELOOP_0081) };
             var actions = new[] { onBossTrials, onRotations, onFormalPvp };
             const float startX = 285f;
             const float y = 172f;

@@ -2,6 +2,7 @@ using System;
 using MmorpgClient.Game.FestivalBeast;
 using TMPro;
 using UnityEngine;
+using MmorpgClient.Localization;
 
 namespace MmorpgClient.UI.Ugui.FestivalBeast
 {
@@ -33,7 +34,7 @@ namespace MmorpgClient.UI.Ugui.FestivalBeast
             var frame = FestivalBeastUiArt.Rect("RulesFrameRoot", transform, FrameX, FrameY, FrameW, FrameH);
             var shell = QdaoWindowShellV3.MountCenteredOnFrame(
                 frame, FrameW, FrameH, QdaoWindowShellKind.FestivalSpring, 970f,
-                "玩法说明", _onClose,
+                UiText.Get(UiTextIds.UI_FESTIVALBEAST_0012), _onClose,
                 shellObjectName: "WindowFrame",
                 titleObjectName: "TitleText",
                 closeButtonName: "CloseButton",
@@ -43,7 +44,7 @@ namespace MmorpgClient.UI.Ugui.FestivalBeast
                 FestivalBeastUiArt.SlicedImage("WindowFrame", frame, 0f, 0f, FrameW, FrameH, "window_frame", FestivalBeastUiArt.Ivory, raycast: true);
                 FestivalBeastUiArt.SimpleImage("TitlePlate", frame, (FrameW - 560f) * 0.5f, -18f, 560f, 98f, "title_plate", FestivalBeastUiArt.DeepJade);
                 FestivalBeastUiArt.Text("TitleText", frame, (FrameW - 420f) * 0.5f, -6f, 420f, 72f,
-                    "玩法说明", 38f, FestivalBeastUiArt.Ivory, bold: true, alignment: TextAlignmentOptions.Center);
+                    UiText.Get(UiTextIds.UI_FESTIVALBEAST_0012), 38f, FestivalBeastUiArt.Ivory, bold: true, alignment: TextAlignmentOptions.Center);
                 FestivalBeastUiArt.CloseButton(frame, FrameW - 86f, 10f, _onClose);
             }
 
@@ -66,7 +67,7 @@ namespace MmorpgClient.UI.Ugui.FestivalBeast
             }
 
             FestivalBeastUiArt.Button("ConfirmRulesBtn", frame, (FrameW - 340f) * 0.5f, FrameH - 118f, 340f, 82f,
-                "知道了", _onClose, enabled: true, primary: true, fontSize: 30f);
+                UiText.Get(UiTextIds.UI_BATTLE_0143), _onClose, enabled: true, primary: true, fontSize: 30f);
         }
     }
 }

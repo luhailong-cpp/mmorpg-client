@@ -5,6 +5,7 @@ using MmorpgClient.Game.PlayerFeatures;
 using MmorpgClient.Game.Ranked;
 using MmorpgClient.Game.Season;
 using MmorpgClient.Game.TrialJournal;
+using MmorpgClient.Localization;
 
 namespace MmorpgClient.Game.CoreLoop
 {
@@ -153,18 +154,18 @@ namespace MmorpgClient.Game.CoreLoop
             if (_battle.Phase != BattlePhase.Queued)
             {
                 FallbackSwitchState = QueueFallbackSwitchState.ReturnedToMatchedBattle;
-                PublishStatus("匹配已成局，正在进入原定对局…");
+                PublishStatus(UiText.Get(UiTextIds.GAME_CORELOOP_0001));
                 return false;
             }
 
             _pendingFallbackDungeonId = fallbackDungeonConfigId;
             FallbackSwitchState = QueueFallbackSwitchState.Cancelling;
-            PublishStatus("正在取消当前匹配，确认后将自动进入首领试炼…");
+            PublishStatus(UiText.Get(UiTextIds.GAME_CORELOOP_0002));
             if (!_matchEntry.Cancel())
             {
                 _pendingFallbackDungeonId = 0u;
                 FallbackSwitchState = QueueFallbackSwitchState.Idle;
-                PublishStatus("取消操作冷却中，请稍候再试。");
+                PublishStatus(UiText.Get(UiTextIds.GAME_CORELOOP_0003));
                 return false;
             }
             // 若本机立即退出到 None（例如尚未发出 JoinQueue），HandleBattlePhaseChanged 已同步完成切换。
@@ -235,12 +236,12 @@ namespace MmorpgClient.Game.CoreLoop
                 if (_matchEntry.StartBossTrial(targetDungeon))
                 {
                     FallbackSwitchState = QueueFallbackSwitchState.SwitchedToBossTrial;
-                    PublishStatus("已取消排队，正在进入首领试炼…");
+                    PublishStatus(UiText.Get(UiTextIds.GAME_CORELOOP_0004));
                 }
                 else
                 {
                     FallbackSwitchState = QueueFallbackSwitchState.Idle;
-                    PublishStatus(string.IsNullOrEmpty(_matchEntry.Status) ? "已取消排队。" : _matchEntry.Status);
+                    PublishStatus(string.IsNullOrEmpty(_matchEntry.Status) ? UiText.Get(UiTextIds.GAME_CORELOOP_0005) : _matchEntry.Status);
                 }
                 return;
             }
@@ -249,7 +250,7 @@ namespace MmorpgClient.Game.CoreLoop
             {
                 _pendingFallbackDungeonId = 0u;
                 FallbackSwitchState = QueueFallbackSwitchState.ReturnedToMatchedBattle;
-                PublishStatus("匹配已成局，正在返回原定对局…");
+                PublishStatus(UiText.Get(UiTextIds.GAME_CORELOOP_0006));
             }
         }
 

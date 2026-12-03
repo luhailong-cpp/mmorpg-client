@@ -4,6 +4,7 @@ using Google.Protobuf;
 using MmorpgClient.Net;
 using MmorpgClient.Net.Generated;
 using EquipLoadoutModel = MmorpgClient.UI.Ugui.Gameplay.EquipLoadoutModel;
+using MmorpgClient.Localization;
 
 namespace MmorpgClient.Game.PlayerFeatures
 {
@@ -14,7 +15,7 @@ namespace MmorpgClient.Game.PlayerFeatures
     /// </summary>
     public sealed partial class PlayerFeaturesClient
     {
-        public const string EquipLoadoutUnlockPendingText = "装备方案解锁结果尚未确认，请先恢复原请求";
+        public static string EquipLoadoutUnlockPendingText => UiText.Get(UiTextIds.GAME_PLAYERFEATURES_0136);
         private const int EquipLoadoutUnlockRecoveryLimit = 3;
         private const long EquipLoadoutMinSendIntervalMs = 800;
 
@@ -61,8 +62,8 @@ namespace MmorpgClient.Game.PlayerFeatures
                     if (HasTip(response.ErrorMessage) || response.Snapshot == null)
                     {
                         FailEquipLoadout(HasTip(response.ErrorMessage)
-                            ? DescribeEquipTip("读取装备方案失败", response.ErrorMessage)
-                            : "装备方案暂未同步，请刷新");
+                            ? DescribeEquipTip(UiText.Get(UiTextIds.GAME_PLAYERFEATURES_0137), response.ErrorMessage)
+                            : UiText.Get(UiTextIds.GAME_PLAYERFEATURES_0138));
                         return;
                     }
                     _equipLoadouts = response.Snapshot.Clone();
@@ -75,8 +76,8 @@ namespace MmorpgClient.Game.PlayerFeatures
                     ++_equipLoadoutReadRequest;
                     EquipLoadoutsLoading = false;
                     FailEquipLoadout(TryParseEnvelopeTip(error, out uint tipId)
-                        ? DescribeEquipTip("读取装备方案失败", new TipInfoMessage { Id = tipId })
-                        : "装备方案暂未同步，请刷新");
+                        ? DescribeEquipTip(UiText.Get(UiTextIds.GAME_PLAYERFEATURES_0137), new TipInfoMessage { Id = tipId })
+                        : UiText.Get(UiTextIds.GAME_PLAYERFEATURES_0138));
                 });
         }
 
@@ -94,10 +95,10 @@ namespace MmorpgClient.Game.PlayerFeatures
             if (!PrepareRequest(out var playerId)) return;
             if (BusyEquipLoadout || BusyEquipLoadoutUnlock) return;
             if (HasPendingEquipLoadoutUnlock) { FailEquipLoadout(EquipLoadoutUnlockPendingText); return; }
-            if (_equipLoadouts == null) { FailEquipLoadout("装备方案尚未同步，请先刷新"); return; }
+            if (_equipLoadouts == null) { FailEquipLoadout(UiText.Get(UiTextIds.GAME_PLAYERFEATURES_0139)); return; }
             if (schemeId == 0u || schemeId > _equipLoadouts.UnlockedSchemeCount)
-            { FailEquipLoadout("目标方案位尚未解锁"); return; }
-            if (!CanSendEquipLoadout()) { FailEquipLoadout("操作过于频繁，请稍候重试"); return; }
+            { FailEquipLoadout(UiText.Get(UiTextIds.GAME_PLAYERFEATURES_0140)); return; }
+            if (!CanSendEquipLoadout()) { FailEquipLoadout(UiText.Get(UiTextIds.GAME_PLAYERFEATURES_0141)); return; }
 
             string sanitized = string.IsNullOrWhiteSpace(name) ? string.Empty : name.Trim();
             if (!EquipLoadoutModel.ValidateNameDraft(sanitized, out string nameErr))
@@ -138,7 +139,7 @@ namespace MmorpgClient.Game.PlayerFeatures
                     if (HasTip(response.ErrorMessage))
                     {
                         if (response.Snapshot != null) _equipLoadouts = response.Snapshot.Clone();
-                        FailEquipLoadout(DescribeEquipTip("保存方案失败", response.ErrorMessage));
+                        FailEquipLoadout(DescribeEquipTip(UiText.Get(UiTextIds.GAME_PLAYERFEATURES_0142), response.ErrorMessage));
                         return;
                     }
                     if (response.Snapshot != null) _equipLoadouts = response.Snapshot.Clone();
@@ -151,8 +152,8 @@ namespace MmorpgClient.Game.PlayerFeatures
                     ++_equipLoadoutWriteRequest;
                     BusyEquipLoadout = false;
                     FailEquipLoadout(TryParseEnvelopeTip(error, out uint tipId)
-                        ? DescribeEquipTip("保存方案失败", new TipInfoMessage { Id = tipId })
-                        : $"保存方案失败:{NetworkErrorText}");
+                        ? DescribeEquipTip(UiText.Get(UiTextIds.GAME_PLAYERFEATURES_0142), new TipInfoMessage { Id = tipId })
+                        : UiText.Format(UiTextIds.GAME_PLAYERFEATURES_0143,NetworkErrorText));
                     RequestEquipLoadouts();
                 });
         }
@@ -162,10 +163,10 @@ namespace MmorpgClient.Game.PlayerFeatures
             if (!PrepareRequest(out var playerId)) return;
             if (BusyEquipLoadout || BusyEquipLoadoutUnlock || BusyEquip) return;
             if (HasPendingEquipLoadoutUnlock) { FailEquipLoadout(EquipLoadoutUnlockPendingText); return; }
-            if (_equipLoadouts == null) { FailEquipLoadout("装备方案尚未同步，请先刷新"); return; }
+            if (_equipLoadouts == null) { FailEquipLoadout(UiText.Get(UiTextIds.GAME_PLAYERFEATURES_0139)); return; }
             if (schemeId == 0u || schemeId > _equipLoadouts.UnlockedSchemeCount)
-            { FailEquipLoadout("目标方案位尚未解锁"); return; }
-            if (!CanSendEquipLoadout()) { FailEquipLoadout("操作过于频繁，请稍候重试"); return; }
+            { FailEquipLoadout(UiText.Get(UiTextIds.GAME_PLAYERFEATURES_0140)); return; }
+            if (!CanSendEquipLoadout()) { FailEquipLoadout(UiText.Get(UiTextIds.GAME_PLAYERFEATURES_0141)); return; }
 
             var request = new SwitchEquipLoadoutRequest
             {
@@ -193,7 +194,7 @@ namespace MmorpgClient.Game.PlayerFeatures
                     if (HasTip(response.ErrorMessage))
                     {
                         if (response.Snapshot != null) _equipLoadouts = response.Snapshot.Clone();
-                        FailEquipLoadout(DescribeEquipTip("切换方案失败", response.ErrorMessage));
+                        FailEquipLoadout(DescribeEquipTip(UiText.Get(UiTextIds.GAME_ATTRIBUTE_0034), response.ErrorMessage));
                         return;
                     }
                     if (ValidBag(response.Bag, CharacterBagType))
@@ -223,8 +224,8 @@ namespace MmorpgClient.Game.PlayerFeatures
                     ++_equipLoadoutWriteRequest;
                     BusyEquipLoadout = false;
                     FailEquipLoadout(TryParseEnvelopeTip(error, out uint tipId)
-                        ? DescribeEquipTip("切换方案失败", new TipInfoMessage { Id = tipId })
-                        : $"切换方案失败:{NetworkErrorText}");
+                        ? DescribeEquipTip(UiText.Get(UiTextIds.GAME_ATTRIBUTE_0034), new TipInfoMessage { Id = tipId })
+                        : UiText.Format(UiTextIds.GAME_PLAYERFEATURES_0144,NetworkErrorText));
                     RequestBag(CharacterBagType);
                     RequestEquipment();
                     RequestEquipLoadouts();
@@ -238,7 +239,7 @@ namespace MmorpgClient.Game.PlayerFeatures
             if (!PrepareRequest(out var playerId)) return;
             RestoreEquipLoadoutUnlock(playerId);
             if (HasPendingEquipLoadoutUnlock) { FailEquipLoadout(EquipLoadoutUnlockPendingText); return; }
-            FailEquipLoadout("装备方案已并入 7 套三合一共享流派席位，请通过 85 级免费解锁、仙途轻享卡或「管理席位」按套扩展");
+            FailEquipLoadout(UiText.Get(UiTextIds.GAME_PLAYERFEATURES_0145));
         }
 
         public void RecoverEquipLoadoutUnlock()
@@ -288,7 +289,7 @@ namespace MmorpgClient.Game.PlayerFeatures
             catch (Exception)
             {
                 _equipLoadoutRecoveryBlocked = true;
-                EquipLoadoutError = "装备方案解锁记录损坏或无法读取，请保留记录并联系支持";
+                EquipLoadoutError = UiText.Get(UiTextIds.GAME_PLAYERFEATURES_0146);
             }
         }
 
@@ -310,15 +311,15 @@ namespace MmorpgClient.Game.PlayerFeatures
                     ++_equipLoadoutWriteRequest;
                     BusyEquipLoadoutUnlock = false;
                     if (response.ClientRequestId != request.ClientRequestId)
-                    { DeferEquipLoadoutRecovery("方案解锁回执身份不符，原请求已保留"); return; }
+                    { DeferEquipLoadoutRecovery(UiText.Get(UiTextIds.GAME_PLAYERFEATURES_0147)); return; }
 
                     if (response.Outcome == UnlockEquipLoadoutResponse.Types.Outcome.Rejected)
                     {
                         if (!ClearEquipLoadoutRecord(playerId, record)) return;
                         if (response.Snapshot != null) _equipLoadouts = response.Snapshot.Clone();
                         FailEquipLoadout(HasTip(response.ErrorMessage)
-                            ? DescribeEquipTip("解锁方案位失败", response.ErrorMessage)
-                            : "解锁方案位被拒绝");
+                            ? DescribeEquipTip(UiText.Get(UiTextIds.GAME_PLAYERFEATURES_0148), response.ErrorMessage)
+                            : UiText.Get(UiTextIds.GAME_PLAYERFEATURES_0149));
                         return;
                     }
                     bool applied = response.Outcome == UnlockEquipLoadoutResponse.Types.Outcome.Applied
@@ -369,14 +370,14 @@ namespace MmorpgClient.Game.PlayerFeatures
             catch (Exception)
             {
                 _equipLoadoutRecoveryBlocked = true;
-                FailEquipLoadout("方案解锁已确认，但清理本地记录失败，请检查存储后重试");
+                FailEquipLoadout(UiText.Get(UiTextIds.GAME_PLAYERFEATURES_0150));
                 return false;
             }
         }
 
         private void FailEquipLoadout(string message)
         {
-            EquipLoadoutError = string.IsNullOrWhiteSpace(message) ? "装备方案请求失败，请重试" : message;
+            EquipLoadoutError = string.IsNullOrWhiteSpace(message) ? UiText.Get(UiTextIds.GAME_PLAYERFEATURES_0151) : message;
             OnChanged?.Invoke();
             OnError?.Invoke(EquipLoadoutError);
         }

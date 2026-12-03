@@ -1,6 +1,7 @@
 using System;
 using MmorpgClient.Game.Battle;
 using MmorpgClient.Net;
+using MmorpgClient.Localization;
 
 namespace MmorpgClient.Game.Season
 {
@@ -15,15 +16,15 @@ namespace MmorpgClient.Game.Season
         public const float MinStateIntervalSeconds = 2.0f;
         public const float MinActionIntervalSeconds = 0.8f;
 
-        public const string UnsupportedMessage = "当前服务器暂未开放赛季系统。";
-        public const string NotConnectedMessage = "尚未连接到游戏。";
-        public const string StateUnavailableMessage = "暂时无法获取赛季数据。";
-        public const string EquipPendingMessage = "正在切换赛季印…";
-        public const string EquippedMessage = "已切换赛季印。";
-        public const string CatchupPendingMessage = "正在追赶赛季印进度…";
-        public const string CatchupDoneMessage = "赛季印进度已更新。";
+        public static string UnsupportedMessage => UiText.Get(UiTextIds.GAME_SEASON_0001);
+        public static string NotConnectedMessage => UiText.Get(UiTextIds.GAME_AFKPASS_0032);
+        public static string StateUnavailableMessage => UiText.Get(UiTextIds.GAME_SEASON_0002);
+        public static string EquipPendingMessage => UiText.Get(UiTextIds.GAME_SEASON_0003);
+        public static string EquippedMessage => UiText.Get(UiTextIds.GAME_SEASON_0004);
+        public static string CatchupPendingMessage => UiText.Get(UiTextIds.GAME_SEASON_0005);
+        public static string CatchupDoneMessage => UiText.Get(UiTextIds.GAME_SEASON_0006);
         public const string TooFastMessage = "操作太快了，请稍候再试。";
-        public const string RecoveryMessage = "网络异常，操作结果未知。请重新登录后查看。";
+        public static string RecoveryMessage => UiText.Get(UiTextIds.GAME_APPEARANCE_0122);
 
         private readonly IBattleTransport _net;
         private readonly SeasonMessageIds _messageIds;
@@ -234,7 +235,7 @@ namespace MmorpgClient.Game.Season
                             HandleWriteTip("CatchupSeasonSeal", tipId);
                             return;
                         }
-                        string doneMsg = response.Replayed ? "赛季印进度已确认更新。" : CatchupDoneMessage;
+                        string doneMsg = response.Replayed ? UiText.Get(UiTextIds.GAME_SEASON_0007) : CatchupDoneMessage;
                         SetStatus(doneMsg, false);
                         Notice?.Invoke(doneMsg);
                         SealCatchupCompleted?.Invoke(new SeasonSealCatchupEvent(
@@ -286,14 +287,14 @@ namespace MmorpgClient.Game.Season
             if (_messageIds.EquipWuxingFormation == 0u) return RejectLocally(UnsupportedMessage);
             if (!Ready) return RejectLocally(NotConnectedMessage);
             if (ActionPending) return false;
-            if (formationId > 5u) return RejectLocally("无效的五行阵法编号。");
+            if (formationId > 5u) return RejectLocally(UiText.Get(UiTextIds.GAME_SEASON_0008));
             float now = _clock();
             if (now < _nextActionAt) return RejectLocally(TooFastMessage);
 
             _nextActionAt = now + MinActionIntervalSeconds;
             ActionPending = true;
             int generation = _generation;
-            SetStatus("正在布设五行阵法…", false);
+            SetStatus(UiText.Get(UiTextIds.GAME_SEASON_0009), false);
             Changed?.Invoke();
 
             var req = new global::EquipWuxingFormationRequest { FormationId = formationId };
@@ -305,7 +306,7 @@ namespace MmorpgClient.Game.Season
                     if (response.State != null) ApplySnapshot(response.State);
                     uint tipId = response.ErrorMessage?.Id ?? 0u;
                     if (tipId != 0u) { HandleWriteTip("EquipWuxingFormation", tipId); return; }
-                    string done = formationId == 0u ? "已卸下当前五行阵法。" : "已免费切换五行阵法。";
+                    string done = formationId == 0u ? UiText.Get(UiTextIds.GAME_SEASON_0010) : UiText.Get(UiTextIds.GAME_SEASON_0011);
                     SetStatus(done, false);
                     Notice?.Invoke(done);
                     Changed?.Invoke();
@@ -345,7 +346,7 @@ namespace MmorpgClient.Game.Season
                 {
                     if (!IsCurrent(generation)) return;
                     TowerStatePending = false;
-                    SetInfoStatus("暂时无法获取五行幻境状态。", true);
+                    SetInfoStatus(UiText.Get(UiTextIds.GAME_SEASON_0012), true);
                     Changed?.Invoke();
                 });
         }
@@ -368,7 +369,7 @@ namespace MmorpgClient.Game.Season
                 CharacterPresetId = useFreePreset ? characterPresetId : 0u,
                 PetPresetId = useFreePreset ? petPresetId : 0u,
             };
-            SetStatus("正在开启新一轮五行幻境…", false);
+            SetStatus(UiText.Get(UiTextIds.GAME_SEASON_0013), false);
             Changed?.Invoke();
             _net.Call(_messageIds.StartWuxingTowerRun, req,
                 global::StartWuxingTowerRunResponse.Parser,
@@ -380,8 +381,8 @@ namespace MmorpgClient.Game.Season
                     uint tipId = response.ErrorMessage?.Id ?? 0u;
                     if (tipId != 0u) { HandleWriteTip("StartWuxingTowerRun", tipId); return; }
                     string done = useFreePreset
-                        ? "已开启公平 3×3 试炼秘境，可从第 1 关起探索！"
-                        : "已开启五行幻境，可从第 1 关起探索！";
+                        ? UiText.Get(UiTextIds.GAME_SEASON_0014)
+                        : UiText.Get(UiTextIds.GAME_SEASON_0015);
                     SetStatus(done, false);
                     Notice?.Invoke(done);
                     Changed?.Invoke();
@@ -390,7 +391,7 @@ namespace MmorpgClient.Game.Season
                 {
                     if (!IsCurrent(generation)) return;
                     ActionPending = false;
-                    SetStatus("开启五行幻境失败，请稍后重试。", true);
+                    SetStatus(UiText.Get(UiTextIds.GAME_SEASON_0016), true);
                     Changed?.Invoke();
                 });
             return true;
@@ -403,7 +404,7 @@ namespace MmorpgClient.Game.Season
             if (_messageIds.ChooseWuxingRealmBranch == 0u) return RejectLocally(UnsupportedMessage);
             if (!Ready) return RejectLocally(NotConnectedMessage);
             if (ActionPending || TowerSnapshot == null || !TowerSnapshot.RunActive) return false;
-            if (branch != 1u && branch != 2u) return RejectLocally("无效的分岔路线选项。");
+            if (branch != 1u && branch != 2u) return RejectLocally(UiText.Get(UiTextIds.GAME_SEASON_0017));
 
             ActionPending = true;
             int generation = _generation;
@@ -412,7 +413,7 @@ namespace MmorpgClient.Game.Season
                 ExpectedRunId = TowerSnapshot.RunId,
                 Branch = branch,
             };
-            SetStatus("正在确认秘境行进路线…", false);
+            SetStatus(UiText.Get(UiTextIds.GAME_SEASON_0018), false);
             Changed?.Invoke();
             _net.Call(_messageIds.ChooseWuxingRealmBranch, req,
                 global::ChooseWuxingRealmBranchResponse.Parser,
@@ -423,7 +424,7 @@ namespace MmorpgClient.Game.Season
                     if (response.State != null) ApplyTowerSnapshot(response.State);
                     uint tipId = response.ErrorMessage?.Id ?? 0u;
                     if (tipId != 0u) { HandleWriteTip("ChooseWuxingRealmBranch", tipId); return; }
-                    string done = branch == 1u ? "已选定左路：精英强敌。" : "已选定右路：秘境机缘。";
+                    string done = branch == 1u ? UiText.Get(UiTextIds.GAME_SEASON_0019) : UiText.Get(UiTextIds.GAME_SEASON_0020);
                     SetStatus(done, false);
                     Notice?.Invoke(done);
                     Changed?.Invoke();
@@ -432,7 +433,7 @@ namespace MmorpgClient.Game.Season
                 {
                     if (!IsCurrent(generation)) return;
                     ActionPending = false;
-                    SetStatus("选择秘境路线失败，请稍后重试。", true);
+                    SetStatus(UiText.Get(UiTextIds.GAME_SEASON_0021), true);
                     Changed?.Invoke();
                 });
             return true;
@@ -445,7 +446,7 @@ namespace MmorpgClient.Game.Season
             if (_messageIds.ResolveWuxingRealmEvent == 0u) return RejectLocally(UnsupportedMessage);
             if (!Ready) return RejectLocally(NotConnectedMessage);
             if (ActionPending || TowerSnapshot == null || !TowerSnapshot.RunActive) return false;
-            if (optionIndex != 1u && optionIndex != 2u) return RejectLocally("无效的奇遇/休整抉择选项。");
+            if (optionIndex != 1u && optionIndex != 2u) return RejectLocally(UiText.Get(UiTextIds.GAME_SEASON_0022));
 
             ActionPending = true;
             int generation = _generation;
@@ -455,7 +456,7 @@ namespace MmorpgClient.Game.Season
                 OptionIndex = optionIndex,
                 TargetBoonId = targetBoonId,
             };
-            SetStatus("正在结算秘境机缘…", false);
+            SetStatus(UiText.Get(UiTextIds.GAME_SEASON_0023), false);
             Changed?.Invoke();
             _net.Call(_messageIds.ResolveWuxingRealmEvent, req,
                 global::ResolveWuxingRealmEventResponse.Parser,
@@ -467,8 +468,8 @@ namespace MmorpgClient.Game.Season
                     uint tipId = response.ErrorMessage?.Id ?? 0u;
                     if (tipId != 0u) { HandleWriteTip("ResolveWuxingRealmEvent", tipId); return; }
                     string done = response.GrantedBoonId != 0u && CoreLoop.WuxingExpansionModels.TryFindSigil(response.GrantedBoonId, out var boon)
-                        ? $"已获得五行奇策「{boon.Name}」！"
-                        : "秘境抉择已完成，请继续推进！";
+                        ? UiText.Format(UiTextIds.GAME_SEASON_0024,boon.Name)
+                        : UiText.Get(UiTextIds.GAME_SEASON_0025);
                     SetStatus(done, false);
                     Notice?.Invoke(done);
                     Changed?.Invoke();
@@ -477,7 +478,7 @@ namespace MmorpgClient.Game.Season
                 {
                     if (!IsCurrent(generation)) return;
                     ActionPending = false;
-                    SetStatus("处理秘境事件失败，请稍后重试。", true);
+                    SetStatus(UiText.Get(UiTextIds.GAME_SEASON_0026), true);
                     Changed?.Invoke();
                 });
             return true;
@@ -498,7 +499,7 @@ namespace MmorpgClient.Game.Season
                 ExpectedRunId = TowerSnapshot.RunId,
                 SigilId = sigilId,
             };
-            SetStatus("正在铭刻局内五行奇策…", false);
+            SetStatus(UiText.Get(UiTextIds.GAME_SEASON_0027), false);
             Changed?.Invoke();
             _net.Call(_messageIds.PickWuxingTowerSigil, req, global::PickWuxingTowerSigilResponse.Parser,
                 response =>
@@ -508,15 +509,15 @@ namespace MmorpgClient.Game.Season
                     if (response.State != null) ApplyTowerSnapshot(response.State);
                     uint tipId = response.ErrorMessage?.Id ?? 0u;
                     if (tipId != 0u) { HandleWriteTip("PickWuxingTowerSigil", tipId); return; }
-                    SetStatus("已铭刻五行奇策，准备推进下一关！", false);
-                    Notice?.Invoke("五行奇策已生效");
+                    SetStatus(UiText.Get(UiTextIds.GAME_SEASON_0028), false);
+                    Notice?.Invoke(UiText.Get(UiTextIds.GAME_SEASON_0029));
                     Changed?.Invoke();
                 },
                 _ =>
                 {
                     if (!IsCurrent(generation)) return;
                     ActionPending = false;
-                    SetStatus("选取五行奇策失败，请稍后重试。", true);
+                    SetStatus(UiText.Get(UiTextIds.GAME_SEASON_0030), true);
                     Changed?.Invoke();
                 });
             return true;
@@ -542,15 +543,15 @@ namespace MmorpgClient.Game.Season
                     if (response.State != null) ApplyTowerSnapshot(response.State);
                     uint tipId = response.ErrorMessage?.Id ?? 0u;
                     if (tipId != 0u) { HandleWriteTip("AbandonWuxingTowerRun", tipId); return; }
-                    SetStatus("已结束本轮幻境（本周首通记录保留）。", false);
-                    Notice?.Invoke("已放弃本轮幻境");
+                    SetStatus(UiText.Get(UiTextIds.GAME_SEASON_0031), false);
+                    Notice?.Invoke(UiText.Get(UiTextIds.GAME_SEASON_0032));
                     Changed?.Invoke();
                 },
                 _ =>
                 {
                     if (!IsCurrent(generation)) return;
                     ActionPending = false;
-                    SetStatus("操作失败，请稍后重试。", true);
+                    SetStatus(UiText.Get(UiTextIds.GAME_SEASON_0033), true);
                     Changed?.Invoke();
                 });
             return true;
@@ -576,15 +577,15 @@ namespace MmorpgClient.Game.Season
                     uint tipId = response.ErrorMessage?.Id ?? 0u;
                     if (tipId != 0u) { HandleWriteTip("SaveBattleBuildBookmark", tipId); return; }
                     ReplaceSavedBookmarks(response.AllBookmarks);
-                    SetStatus("已收藏该道友公开配装。", false);
-                    Notice?.Invoke("配装已收藏");
+                    SetStatus(UiText.Get(UiTextIds.GAME_SEASON_0034), false);
+                    Notice?.Invoke(UiText.Get(UiTextIds.GAME_SEASON_0035));
                     Changed?.Invoke();
                 },
                 _ =>
                 {
                     if (!IsCurrent(generation)) return;
                     ActionPending = false;
-                    SetStatus("收藏配装失败，请稍后重试。", true);
+                    SetStatus(UiText.Get(UiTextIds.GAME_SEASON_0036), true);
                     Changed?.Invoke();
                 });
             return true;
@@ -610,14 +611,14 @@ namespace MmorpgClient.Game.Season
                     uint tipId = response.ErrorMessage?.Id ?? 0u;
                     if (tipId != 0u) { HandleWriteTip("DeleteBattleBuildBookmark", tipId); return; }
                     ReplaceSavedBookmarks(response.AllBookmarks);
-                    SetStatus("已删除该配装收藏。", false);
+                    SetStatus(UiText.Get(UiTextIds.GAME_SEASON_0037), false);
                     Changed?.Invoke();
                 },
                 _ =>
                 {
                     if (!IsCurrent(generation)) return;
                     ActionPending = false;
-                    SetStatus("删除配装收藏失败。", true);
+                    SetStatus(UiText.Get(UiTextIds.GAME_SEASON_0038), true);
                     Changed?.Invoke();
                 });
             return true;
@@ -637,7 +638,7 @@ namespace MmorpgClient.Game.Season
             _nextActionAt = now + MinActionIntervalSeconds;
             ActionPending = true;
             int generation = _generation;
-            SetStatus("正在更新往季徽章追忆目标…", false);
+            SetStatus(UiText.Get(UiTextIds.GAME_SEASON_0039), false);
             Changed?.Invoke();
 
             var req = new global::SetRetroHonorTargetRequest { SeasonId = seasonId };
@@ -649,7 +650,7 @@ namespace MmorpgClient.Game.Season
                     if (response.State != null) ApplySnapshot(response.State);
                     uint tipId = response.ErrorMessage?.Id ?? 0u;
                     if (tipId != 0u) { HandleWriteTip("SetRetroHonorTarget", tipId); return; }
-                    string msg = seasonId == 0u ? "已切换为自动顺延追忆往季徽章。" : "已设定往季徽章追忆目标。";
+                    string msg = seasonId == 0u ? UiText.Get(UiTextIds.GAME_SEASON_0040) : UiText.Get(UiTextIds.GAME_SEASON_0041);
                     SetStatus(msg, false);
                     Notice?.Invoke(msg);
                     Changed?.Invoke();
@@ -788,7 +789,7 @@ namespace MmorpgClient.Game.Season
 
             ActionPending = true;
             int generation = _generation;
-            SetStatus("正在扩容配装与战报收藏位…", false);
+            SetStatus(UiText.Get(UiTextIds.GAME_SEASON_0042), false);
             Changed?.Invoke();
             var req = new global::ExpandSavedBuildSlotsRequest
             {
@@ -804,7 +805,7 @@ namespace MmorpgClient.Game.Season
                     if (response.State != null) ApplySnapshot(response.State);
                     uint tipId = response.ErrorMessage?.Id ?? 0u;
                     if (tipId != 0u) { HandleWriteTip("ExpandSavedBuildSlots", tipId); return; }
-                    string done = $"收藏夹已扩容至 {response.NewCapacity} 条。";
+                    string done = UiText.Format(UiTextIds.GAME_SEASON_0043,response.NewCapacity);
                     SetStatus(done, false);
                     Notice?.Invoke(done);
                     Changed?.Invoke();

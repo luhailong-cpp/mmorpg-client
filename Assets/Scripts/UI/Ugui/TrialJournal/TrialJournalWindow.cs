@@ -7,6 +7,7 @@ using MmorpgClient.World;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+using MmorpgClient.Localization;
 
 namespace MmorpgClient.UI.Ugui.TrialJournal
 {
@@ -72,10 +73,10 @@ namespace MmorpgClient.UI.Ugui.TrialJournal
                 605f, 47f, 710f, 145f, TrialJournalUiArt.LoadSkin("title_plate", "title_plate"),
                 TrialJournalUiArt.Jade, preserveAspect: true);
             TrialJournalUiArt.Label("TitleMain", titlePlate.transform,
-                110f, 26f, 490f, 58f, "试 炼 志", 45f, TrialJournalUiArt.ButtonCream,
+                110f, 26f, 490f, 58f, UiText.Get(UiTextIds.UI_TRIALJOURNAL_0022), 45f, TrialJournalUiArt.ButtonCream,
                 bold: true, wrap: false, alignment: TextAlignmentOptions.Center);
             TrialJournalUiArt.Label("TitleSub", titlePlate.transform,
-                140f, 78f, 430f, 30f, "五行试炼 · 道印行旅", 19f, TrialJournalUiArt.ButtonCream,
+                140f, 78f, 430f, 30f, UiText.Get(UiTextIds.UI_TRIALJOURNAL_0023), 19f, TrialJournalUiArt.ButtonCream,
                 bold: false, wrap: false, alignment: TextAlignmentOptions.Center);
 
             _closeButton = QdaoUguiFactory.CreateArtButton("CloseButton", _root,
@@ -279,9 +280,9 @@ namespace MmorpgClient.UI.Ugui.TrialJournal
             }
 
             // 右侧手动刷新次按钮（高度 50px >= 44px 触控下限）
-            string syncLabel = view.Phase == TrialJournalVisualPhase.Disconnected ? "重连后刷新"
-                : view.Phase == TrialJournalVisualPhase.Refreshing ? "同步中…"
-                : "同步 · 刷新";
+            string syncLabel = view.Phase == TrialJournalVisualPhase.Disconnected ? UiText.Get(UiTextIds.UI_TRIALJOURNAL_0024)
+                : view.Phase == TrialJournalVisualPhase.Refreshing ? UiText.Get(UiTextIds.UI_TEAM_0111)
+                : UiText.Get(UiTextIds.UI_TRIALJOURNAL_0025);
             TrialJournalUiArt.SpriteButton("SyncRefresh", _headerArea,
                 1470f, 0f, 212f, 50f, syncLabel, 19f,
                 primary: false,
@@ -297,14 +298,14 @@ namespace MmorpgClient.UI.Ugui.TrialJournal
                 TrialJournalUiArt.Paper, TrialJournalUiArt.GoldSoft, 1.2f);
 
             var tabs = new List<(TrialJournalNavTab tab, string title, string sub, int badge)>();
-            tabs.Add((TrialJournalNavTab.Overview, "总览", "总进度", 0));
+            tabs.Add((TrialJournalNavTab.Overview, UiText.Get(UiTextIds.UI_CORELOOP_0060), UiText.Get(UiTextIds.UI_TRIALJOURNAL_0026), 0));
             if (snapshot == null || TrialJournalModels.FindChapter(snapshot, TrialJournalModels.ChapterBreakthrough) != null)
             {
                 var ch1 = TrialJournalModels.FindChapter(snapshot, TrialJournalModels.ChapterBreakthrough);
                 uint ch1Seals = ch1 != null && ch1.TotalSealCount > 0u ? ch1.TotalSealCount : 15u;
                 int ch1Count = ch1?.Entries?.Count > 0 ? ch1.Entries.Count : 5;
                 int c1 = TrialJournalModels.CountClaimableMilestones(snapshot, TrialJournalModels.ChapterBreakthrough);
-                tabs.Add((TrialJournalNavTab.Breakthrough, "卷一 · 破阵试炼", $"{ch1Count} 格 · {ch1Seals} 印", c1));
+                tabs.Add((TrialJournalNavTab.Breakthrough, UiText.Get(UiTextIds.UI_TRIALJOURNAL_0027), UiText.Format(UiTextIds.UI_TRIALJOURNAL_0028,ch1Count,ch1Seals), c1));
             }
             if (snapshot != null && TrialJournalModels.FindChapter(snapshot, TrialJournalModels.ChapterThreeRealms) != null)
             {
@@ -312,12 +313,12 @@ namespace MmorpgClient.UI.Ugui.TrialJournal
                 uint ch2Seals = ch2 != null && ch2.TotalSealCount > 0u ? ch2.TotalSealCount : 12u;
                 int ch2Count = ch2?.Entries?.Count > 0 ? ch2.Entries.Count : 4;
                 int c2 = TrialJournalModels.CountClaimableMilestones(snapshot, TrialJournalModels.ChapterThreeRealms);
-                tabs.Add((TrialJournalNavTab.ThreeRealms, "卷二 · 灵障玄毒", $"{ch2Count} 格 · {ch2Seals} 印", c2));
+                tabs.Add((TrialJournalNavTab.ThreeRealms, UiText.Get(UiTextIds.UI_TRIALJOURNAL_0029), UiText.Format(UiTextIds.UI_TRIALJOURNAL_0028,ch2Count,ch2Seals), c2));
             }
             if (snapshot != null && TrialJournalModels.FindChapter(snapshot, TrialJournalModels.ChapterSeasonal) != null)
             {
                 int c3 = TrialJournalModels.CountClaimableMilestones(snapshot, TrialJournalModels.ChapterSeasonal);
-                tabs.Add((TrialJournalNavTab.Seasonal, "卷三 · 季游奇谈", "S1 独立归档", c3));
+                tabs.Add((TrialJournalNavTab.Seasonal, UiText.Get(UiTextIds.UI_TRIALJOURNAL_0030), UiText.Get(UiTextIds.UI_TRIALJOURNAL_0031), c3));
             }
             if (snapshot != null && TrialJournalModels.FindChapter(snapshot, TrialJournalModels.ChapterWildRealms) != null)
             {
@@ -325,10 +326,10 @@ namespace MmorpgClient.UI.Ugui.TrialJournal
                 uint ch4Seals = ch4 != null && ch4.TotalSealCount > 0u ? ch4.TotalSealCount : 9u;
                 int ch4Count = ch4?.Entries?.Count > 0 ? ch4.Entries.Count : 3;
                 int c4 = TrialJournalModels.CountClaimableMilestones(snapshot, TrialJournalModels.ChapterWildRealms);
-                tabs.Add((TrialJournalNavTab.WildRealms, "卷四 · 三境明雷", $"{ch4Count} 格 · {ch4Seals} 印", c4));
+                tabs.Add((TrialJournalNavTab.WildRealms, UiText.Get(UiTextIds.UI_TRIALJOURNAL_0032), UiText.Format(UiTextIds.UI_TRIALJOURNAL_0028,ch4Count,ch4Seals), c4));
             }
             int msTotal = snapshot?.Milestones?.Count > 0 ? snapshot.Milestones.Count : 13;
-            tabs.Add((TrialJournalNavTab.Milestones, "里程碑录", $"{msTotal} 档奖励", view.ClaimableMilestoneCount));
+            tabs.Add((TrialJournalNavTab.Milestones, UiText.Get(UiTextIds.UI_TRIALJOURNAL_0033), UiText.Format(UiTextIds.UI_TRIALJOURNAL_0034,msTotal), view.ClaimableMilestoneCount));
 
             bool compactRail = tabs.Count >= 6;
             float tabH = compactRail ? 62f : 74f;
@@ -388,18 +389,18 @@ namespace MmorpgClient.UI.Ugui.TrialJournal
                 9f, 475f, 226f, 183f, "modal_panel",
                 TrialJournalUiArt.CardBg, TrialJournalUiArt.GoldSoft, 1f);
             TrialJournalUiArt.Label("NoteHead", note.transform, 16f, 14f, 194f, 32f,
-                "试炼札记", 22f, TrialJournalUiArt.Jade, bold: false,
+                UiText.Get(UiTextIds.UI_TRIALJOURNAL_0035), 22f, TrialJournalUiArt.Jade, bold: false,
                 alignment: TextAlignmentOptions.Center);
             QdaoUguiFactory.CreateImage("NoteRule", note.transform, 22f, 54f, 182f, 1.5f, null)
                 .color = TrialJournalUiArt.Gold;
 
             uint permTotal = view.PermanentTotalSeals > 0u ? view.PermanentTotalSeals : 27u;
             TrialJournalUiArt.Label("Note1", note.transform, 22f, 68f, 184f, 28f,
-                $"永久卷共 {permTotal} 印", 17f, TrialJournalUiArt.Ink);
+                UiText.Format(UiTextIds.UI_TRIALJOURNAL_0036,permTotal), 17f, TrialJournalUiArt.Ink);
             TrialJournalUiArt.Label("Note2", note.transform, 22f, 100f, 184f, 28f,
-                $"宗师门槛 {view.GrandmasterRequiredSeals} 印", 17f, TrialJournalUiArt.Ink);
+                UiText.Format(UiTextIds.UI_TRIALJOURNAL_0037,view.GrandmasterRequiredSeals), 17f, TrialJournalUiArt.Ink);
             TrialJournalUiArt.Label("Note3", note.transform, 22f, 132f, 184f, 28f,
-                "卷三独立归档", 17f, TrialJournalUiArt.Sub);
+                UiText.Get(UiTextIds.UI_TRIALJOURNAL_0038), 17f, TrialJournalUiArt.Sub);
         }
 
         private void RenderCenterPane(global::TrialJournalSnapshot snapshot, TrialJournalUiView view)
@@ -415,38 +416,38 @@ namespace MmorpgClient.UI.Ugui.TrialJournal
             uint missingGm = view.GrandmasterRequiredSeals > view.PermanentLitSeals
                 ? view.GrandmasterRequiredSeals - view.PermanentLitSeals
                 : 0u;
-            DrawMetricCard(15f, "永久道印",
+            DrawMetricCard(15f, UiText.Get(UiTextIds.UI_TRIALJOURNAL_0039),
                 $"{view.PermanentLitSeals} / {permTotal}",
-                view.GrandmasterReached ? "宗师门槛已达成" : $"距宗师还差 {missingGm} 印",
+                view.GrandmasterReached ? UiText.Get(UiTextIds.UI_TRIALJOURNAL_0040) : UiText.Format(UiTextIds.UI_TRIALJOURNAL_0041,missingGm),
                 loading);
 
-            DrawMetricCard(313f, _activeTab == TrialJournalNavTab.Seasonal ? "本季进度" : "当前卷进度",
+            DrawMetricCard(313f, _activeTab == TrialJournalNavTab.Seasonal ? UiText.Get(UiTextIds.UI_TRIALJOURNAL_0042) : UiText.Get(UiTextIds.UI_TRIALJOURNAL_0043),
                 $"{view.ActiveChapterLitSeals} / {view.ActiveChapterTotalSeals}",
-                _activeTab == TrialJournalNavTab.Seasonal ? "本季独立归档" : "卷三当季另存",
+                _activeTab == TrialJournalNavTab.Seasonal ? UiText.Get(UiTextIds.UI_TRIALJOURNAL_0044) : UiText.Get(UiTextIds.UI_TRIALJOURNAL_0045),
                 loading);
 
-            DrawMetricCard(611f, "待领里程碑",
-                view.ClaimableMilestoneCount > 0 ? $"可领取 {view.ClaimableMilestoneCount} 档" : "暂无",
-                $"拓印 {view.VoucherBalance}  ·  自用砂 {view.BoundSandBalance}",
+            DrawMetricCard(611f, UiText.Get(UiTextIds.UI_TRIALJOURNAL_0046),
+                view.ClaimableMilestoneCount > 0 ? UiText.Format(UiTextIds.UI_TRIALJOURNAL_0047,view.ClaimableMilestoneCount) : UiText.Get(UiTextIds.UI_TRIALJOURNAL_0048),
+                UiText.Format(UiTextIds.UI_TRIALJOURNAL_0049,view.VoucherBalance,view.BoundSandBalance),
                 loading);
 
             // 2. 分节标题条 (section_plate, 14, 133, 372×56)
-            string sectionTitle = loading ? "正在载入试炼"
-                : _activeTab == TrialJournalNavTab.Milestones ? "里程碑录"
-                : _activeTab == TrialJournalNavTab.Breakthrough ? "卷一 · 破阵试炼"
-                : _activeTab == TrialJournalNavTab.ThreeRealms ? "卷二 · 灵障玄毒"
-                : _activeTab == TrialJournalNavTab.Seasonal ? "卷三 · 季游奇谈"
-                : _activeTab == TrialJournalNavTab.WildRealms ? "卷四 · 三境明雷"
-                : view.Phase == TrialJournalVisualPhase.Empty ? "尚未开启的旅程" : "五行试炼总览";
+            string sectionTitle = loading ? UiText.Get(UiTextIds.UI_TRIALJOURNAL_0050)
+                : _activeTab == TrialJournalNavTab.Milestones ? UiText.Get(UiTextIds.UI_TRIALJOURNAL_0033)
+                : _activeTab == TrialJournalNavTab.Breakthrough ? UiText.Get(UiTextIds.UI_TRIALJOURNAL_0027)
+                : _activeTab == TrialJournalNavTab.ThreeRealms ? UiText.Get(UiTextIds.UI_TRIALJOURNAL_0029)
+                : _activeTab == TrialJournalNavTab.Seasonal ? UiText.Get(UiTextIds.UI_TRIALJOURNAL_0030)
+                : _activeTab == TrialJournalNavTab.WildRealms ? UiText.Get(UiTextIds.UI_TRIALJOURNAL_0032)
+                : view.Phase == TrialJournalVisualPhase.Empty ? UiText.Get(UiTextIds.UI_TRIALJOURNAL_0051) : UiText.Get(UiTextIds.UI_TRIALJOURNAL_0052);
             string sectionSide = _activeChallengeCard != null
-                ? $"应战中：{_activeChallengeCard.OwnerName} {_activeChallengeCard.TotalRounds}回合 · {TrialJournalModels.FormatVowSummary(_activeChallengeCard.VowMask)}"
+                ? UiText.Format(UiTextIds.UI_TRIALJOURNAL_0053,_activeChallengeCard.OwnerName,_activeChallengeCard.TotalRounds,TrialJournalModels.FormatVowSummary(_activeChallengeCard.VowMask))
                 : _activeTab == TrialJournalNavTab.Seasonal
-                    ? "3 格 · 6 印 · 当季独立"
+                    ? UiText.Get(UiTextIds.UI_TRIALJOURNAL_0054)
                     : _activeTab == TrialJournalNavTab.WildRealms
-                        ? "3 格 · 9 印 · 野外三境明雷"
+                        ? UiText.Get(UiTextIds.UI_TRIALJOURNAL_0055)
                         : _activeTab == TrialJournalNavTab.Milestones
-                            ? $"{snapshot?.Milestones?.Count ?? 13} 档奖励 · 5 篇评语"
-                            : $"{view.ActiveChapterLitSeals}/{view.ActiveChapterTotalSeals} 印 · 可滚动查看";
+                            ? UiText.Format(UiTextIds.UI_TRIALJOURNAL_0056,snapshot?.Milestones?.Count ?? 13)
+                            : UiText.Format(UiTextIds.UI_TRIALJOURNAL_0057,view.ActiveChapterLitSeals,view.ActiveChapterTotalSeals);
 
             var secImg = TrialJournalUiArt.SlicedOrTint("SectionPlate", _centerPane,
                 14f, 133f, 372f, 56f, TrialJournalUiArt.LoadSkin("section_plate", "section_plate"),
@@ -542,10 +543,10 @@ namespace MmorpgClient.UI.Ugui.TrialJournal
                     0f, 6f, 882f, 290f, "entry_row_idle",
                     TrialJournalUiArt.Paper, TrialJournalUiArt.Gold, 1.5f);
                 TrialJournalUiArt.Label("Title", empty.transform, 40f, 104f, 802f, 38f,
-                    "当前目录暂无已开放试炼", 26f, TrialJournalUiArt.Jade, bold: true,
+                    UiText.Get(UiTextIds.UI_TRIALJOURNAL_0058), 26f, TrialJournalUiArt.Jade, bold: true,
                     alignment: TextAlignmentOptions.Center);
                 TrialJournalUiArt.Label("Body", empty.transform, 40f, 154f, 802f, 32f,
-                    "待对应章节或赛季开启后，新的战法印将在此呈现。", 17f, TrialJournalUiArt.Sub,
+                    UiText.Get(UiTextIds.UI_TRIALJOURNAL_0059), 17f, TrialJournalUiArt.Sub,
                     alignment: TextAlignmentOptions.Center);
                 return 310f;
             }
@@ -604,7 +605,7 @@ namespace MmorpgClient.UI.Ugui.TrialJournal
                 }
                 else
                 {
-                    string pvpMark = entry.SourceKind == 3u ? "易" : "武";
+                    string pvpMark = entry.SourceKind == 3u ? UiText.Get(UiTextIds.UI_TRIALJOURNAL_0060) : UiText.Get(UiTextIds.UI_JUBAOZHAI_0311);
                     TrialJournalUiArt.SealMedallion("PvpMark", rowImg.transform,
                         18f, selected ? 16f : 12f, 66f, lit: true, pvpMark, 28f);
                 }
@@ -615,15 +616,15 @@ namespace MmorpgClient.UI.Ugui.TrialJournal
                 for (int s = 0; s < totalSeals; s++)
                     if (entry.Seals[s].Lit) litCount++;
 
-                string diffTag = entry.Difficulty == 2u ? "困难" : entry.Difficulty == 1u ? "普通" : "季游";
+                string diffTag = entry.Difficulty == 2u ? UiText.Get(UiTextIds.UI_TRIALJOURNAL_0061) : entry.Difficulty == 1u ? UiText.Get(UiTextIds.GAME_JIANGHU_0046) : UiText.Get(UiTextIds.UI_TRIALJOURNAL_0062);
                 TrialJournalUiArt.Label("EntryTitle", rowImg.transform, 104f, 14f, 412f, 32f,
                     $"{entry.EntryId}  {entry.DisplayName}", 24f, TrialJournalUiArt.Jade, bold: true);
 
                 string subLine = !entry.CanEnter
-                    ? "困难未解锁 · 需先通任意普通试炼"
+                    ? UiText.Get(UiTextIds.UI_TRIALJOURNAL_0063)
                     : entry.SeasonId != 0u
-                        ? "季游独立纪录 · 不计入永久印"
-                        : $"{diffTag} · {(entry.EntryId == 105u ? "双卫首领格" : "永久首领格")}";
+                        ? UiText.Get(UiTextIds.UI_TRIALJOURNAL_0064)
+                        : $"{diffTag} · {(entry.EntryId == 105u ? UiText.Get(UiTextIds.UI_TRIALJOURNAL_0065) : UiText.Get(UiTextIds.UI_TRIALJOURNAL_0066))}";
                 TrialJournalUiArt.Label("EntrySub", rowImg.transform, 105f, 48f, 412f, 26f,
                     subLine, 17f, TrialJournalUiArt.Sub);
 
@@ -642,22 +643,22 @@ namespace MmorpgClient.UI.Ugui.TrialJournal
                 if (selected)
                 {
                     string recordMini = entry.SoloRecorded
-                        ? $"最佳 {entry.SoloBest.BestRounds} 回合"
-                        : entry.CoopRecorded ? $"合战 {entry.CoopBest.BestRounds} 回合"
-                        : entry.HasLegacyRecordOnly ? "旧版留档"
-                        : "尚无纪录";
+                        ? UiText.Format(UiTextIds.UI_TRIALJOURNAL_0067,entry.SoloBest.BestRounds)
+                        : entry.CoopRecorded ? UiText.Format(UiTextIds.UI_TRIALJOURNAL_0068,entry.CoopBest.BestRounds)
+                        : entry.HasLegacyRecordOnly ? UiText.Get(UiTextIds.UI_TRIALJOURNAL_0069)
+                        : UiText.Get(UiTextIds.UI_TRIALJOURNAL_0070);
                     TrialJournalUiArt.Label("ProgressLine", rowImg.transform, 524f, 62f, 176f, 24f,
-                        $"{litCount} / {totalSeals} 印 · {recordMini}", 16f, TrialJournalUiArt.Jade);
+                        UiText.Format(UiTextIds.UI_TRIALJOURNAL_0071,litCount,totalSeals,recordMini), 16f, TrialJournalUiArt.Jade);
                 }
 
                 // 最右侧动作按钮（高度 50px >= 44px 触控下限）
                 bool jumpValid = TrialJournalModels.TryParseJumpTarget(entry.JumpTarget, out var jump);
                 bool canClickJump = view.OnlineWriteEnabled && entry.CanEnter && jumpValid;
-                string actionLabel = !entry.CanEnter ? "未解锁"
-                    : jump.Kind == TrialJumpKind.RankedPvp ? "前往论剑"
-                    : jump.Kind == TrialJumpKind.Polarity5v5 ? "报名 5V5"
-                    : jump.RequiredSceneConfigId != 0u ? "前往三境"
-                    : litCount == totalSeals && totalSeals > 0 ? "再次挑战" : "前往挑战";
+                string actionLabel = !entry.CanEnter ? UiText.Get(UiTextIds.UI_RANKED_0126)
+                    : jump.Kind == TrialJumpKind.RankedPvp ? UiText.Get(UiTextIds.UI_TRIALJOURNAL_0072)
+                    : jump.Kind == TrialJumpKind.Polarity5v5 ? UiText.Get(UiTextIds.UI_TRIALJOURNAL_0073)
+                    : jump.RequiredSceneConfigId != 0u ? UiText.Get(UiTextIds.UI_TRIALJOURNAL_0074)
+                    : litCount == totalSeals && totalSeals > 0 ? UiText.Get(UiTextIds.UI_TRIALJOURNAL_0075) : UiText.Get(UiTextIds.UI_GAMEPLAY_0907);
                 var capturedEntry = entry;
                 uint activeVowMask = selected && entry.VowSupported ? _selectedVowMask : 0u;
                 TrialJournalUiArt.SpriteButton($"Jump_{entry.EntryId}", rowImg.transform,
@@ -677,7 +678,7 @@ namespace MmorpgClient.UI.Ugui.TrialJournal
                     {
                         var seal = entry.Seals[s];
                         string slot = TrialJournalModels.SealSlotLabel(seal.SealSlotKind);
-                        sealParts.Add($"{slot}·{seal.Title}{(seal.Lit ? "（已亮）" : "（待解）")}");
+                        sealParts.Add($"{slot}·{seal.Title}{(seal.Lit ? UiText.Get(UiTextIds.UI_TRIALJOURNAL_0076) : UiText.Get(UiTextIds.UI_TRIALJOURNAL_0077))}");
                     }
                     TrialJournalUiArt.Label("SealLine", rowImg.transform, 104f, 97f, 754f, 26f,
                         string.Join("    ", sealParts), 17f, TrialJournalUiArt.Jade, bold: false);
@@ -686,24 +687,24 @@ namespace MmorpgClient.UI.Ugui.TrialJournal
                     string line3;
                     if (!entry.CanEnter && !string.IsNullOrEmpty(entry.EnterBlockedReason))
                     {
-                        line2 = $"准入提示：{entry.EnterBlockedReason}";
+                        line2 = UiText.Format(UiTextIds.UI_TRIALJOURNAL_0078,entry.EnterBlockedReason);
                         line3 = entry.Desc;
                     }
                     else if (entry.SourceKind == 3u || entry.SourceKind == 4u)
                     {
-                        line2 = "赛季 PVP 题：仅点亮战法印，不计回合速通";
+                        line2 = UiText.Get(UiTextIds.UI_TRIALJOURNAL_0079);
                         line3 = BuildFirstUnlitSealHint(entry, jump.DisplayHint);
                     }
                     else
                     {
                         line2 = entry.SoloRecorded
-                            ? $"单人最佳 {entry.SoloBest.BestRounds} 回合    配装：{FormatLoadout(entry.SoloBest.Loadout)}"
+                            ? UiText.Format(UiTextIds.UI_TRIALJOURNAL_0080,entry.SoloBest.BestRounds,FormatLoadout(entry.SoloBest.Loadout))
                             : entry.HasLegacyRecordOnly
                                 ? TrialJournalModels.LegacyRecordOnlyHint
-                                : BuildFirstUnlitSealHint(entry, "单人破阵：通关后自动记录灵宠与法宝搭配");
+                                : BuildFirstUnlitSealHint(entry, UiText.Get(UiTextIds.UI_TRIALJOURNAL_0081));
                         line3 = entry.CoopRecorded
-                            ? $"好友合战：{TrialJournalModels.FormatCoopSummary(entry.CoopBest)}"
-                            : BuildFirstUnlitSealHint(entry, "好友合战：2–5 人组队通关留念（不设全服竞速榜）");
+                            ? UiText.Format(UiTextIds.UI_TRIALJOURNAL_0082,TrialJournalModels.FormatCoopSummary(entry.CoopBest))
+                            : BuildFirstUnlitSealHint(entry, UiText.Get(UiTextIds.UI_TRIALJOURNAL_0083));
                     }
                     TrialJournalUiArt.Label("Record1", rowImg.transform, 104f, 125f, 754f, 25f,
                         line2, 16.5f, TrialJournalUiArt.Ink);
@@ -714,10 +715,10 @@ namespace MmorpgClient.UI.Ugui.TrialJournal
                     if (showVowBar)
                     {
                         string vowBestInfo = entry.BestVowCount > 0u
-                            ? $"个人最高：{entry.BestVowCount} 誓 {entry.BestVowRounds} 回合（{TrialJournalModels.FormatVowSummary(entry.BestVowMask)}）"
-                            : "勾选自选试炼誓约后发起挑战（零战力加成，仅作自限荣誉）";
+                            ? UiText.Format(UiTextIds.UI_TRIALJOURNAL_0084,entry.BestVowCount,entry.BestVowRounds,TrialJournalModels.FormatVowSummary(entry.BestVowMask))
+                            : UiText.Get(UiTextIds.UI_TRIALJOURNAL_0085);
                         TrialJournalUiArt.Label("VowHeading", rowImg.transform, 104f, detailY, 754f, 22f,
-                            "试炼誓约  ·  " + vowBestInfo, 15.5f, TrialJournalUiArt.Jade, bold: false);
+                            UiText.Get(UiTextIds.UI_TRIALJOURNAL_0086) + vowBestInfo, 15.5f, TrialJournalUiArt.Jade, bold: false);
 
                         for (int v = 0; v < TrialJournalModels.AllVowBits.Length; v++)
                         {
@@ -758,14 +759,14 @@ namespace MmorpgClient.UI.Ugui.TrialJournal
                     {
                         ulong capturedBattleId = replayBattleId;
                         var replayBtn = TrialJournalUiArt.SpriteButton($"Replay_{entry.EntryId}", rowImg.transform,
-                            104f, detailY + 2f, 156f, 44f, "观看录像", 17f,
+                            104f, detailY + 2f, 156f, 44f, UiText.Get(UiTextIds.UI_TRIALJOURNAL_0087), 17f,
                             primary: false, interactable: view.OnlineWriteEnabled,
                             onClick: () => WatchReplayRequested?.Invoke(capturedBattleId));
                         var replaySkin = TrialJournalUiArt.LoadV3Skin("replay_btn", null);
                         if (replaySkin != null && replayBtn.targetGraphic is Image rImg) rImg.sprite = replaySkin;
 
                         var shareBtn = TrialJournalUiArt.SpriteButton($"Share_{entry.EntryId}", rowImg.transform,
-                            274f, detailY + 2f, 176f, 44f, "发帖约战分享", 17f,
+                            274f, detailY + 2f, 176f, 44f, UiText.Get(UiTextIds.UI_TRIALJOURNAL_0088), 17f,
                             primary: true, interactable: view.OnlineWriteEnabled,
                             onClick: () => ShareChallengeRequested?.Invoke(capturedEntry, capturedBattleId));
                         var shareSkin = TrialJournalUiArt.LoadV3Skin("challenge_share_btn", null);
@@ -774,7 +775,7 @@ namespace MmorpgClient.UI.Ugui.TrialJournal
                         if (_activeChallengeCard != null && _activeChallengeCard.JournalEntryId == entry.EntryId)
                         {
                             TrialJournalUiArt.SpriteButton($"CancelChallenge_{entry.EntryId}", rowImg.transform,
-                                464f, detailY + 2f, 136f, 44f, "取消应战", 16.5f,
+                                464f, detailY + 2f, 136f, 44f, UiText.Get(UiTextIds.UI_TRIALJOURNAL_0089), 16.5f,
                                 primary: false, interactable: true,
                                 onClick: ClearChallengeTarget);
                         }
@@ -812,7 +813,7 @@ namespace MmorpgClient.UI.Ugui.TrialJournal
                 {
                     var s = entry.Seals[i];
                     if (s != null && !s.Lit && !string.IsNullOrEmpty(s.Desc))
-                        return $"待亮条件[{TrialJournalModels.SealSlotLabel(s.SealSlotKind)}·{s.Title}]：{s.Desc}";
+                        return UiText.Format(UiTextIds.UI_TRIALJOURNAL_0090,TrialJournalModels.SealSlotLabel(s.SealSlotKind),s.Title,s.Desc);
                 }
             }
             return fallback;
@@ -826,7 +827,7 @@ namespace MmorpgClient.UI.Ugui.TrialJournal
             if (snapshot?.Milestones == null || snapshot.Milestones.Count == 0)
             {
                 TrialJournalUiArt.Label("NoMilestones", parent, 20f, 110f, 840f, 40f,
-                    "暂无可用里程碑记录。", 19f, TrialJournalUiArt.Sub, alignment: TextAlignmentOptions.Center);
+                    UiText.Get(UiTextIds.UI_TRIALJOURNAL_0091), 19f, TrialJournalUiArt.Sub, alignment: TextAlignmentOptions.Center);
                 return 310f;
             }
 
@@ -850,12 +851,12 @@ namespace MmorpgClient.UI.Ugui.TrialJournal
 
                 string scopeTag = m.ScopeChapterId switch
                 {
-                    TrialJournalModels.ScopeAllPermanent => "全永久宗师",
-                    TrialJournalModels.ChapterBreakthrough => "卷一",
-                    TrialJournalModels.ChapterThreeRealms => "卷二",
-                    TrialJournalModels.ChapterSeasonal => $"季游 S{m.SeasonId}",
-                    TrialJournalModels.ChapterWildRealms => "卷四",
-                    _ => "试炼",
+                    TrialJournalModels.ScopeAllPermanent => UiText.Get(UiTextIds.UI_TRIALJOURNAL_0092),
+                    TrialJournalModels.ChapterBreakthrough => UiText.Get(UiTextIds.UI_TRIALJOURNAL_0093),
+                    TrialJournalModels.ChapterThreeRealms => UiText.Get(UiTextIds.UI_TRIALJOURNAL_0094),
+                    TrialJournalModels.ChapterSeasonal => UiText.Format(UiTextIds.UI_TRIALJOURNAL_0095,m.SeasonId),
+                    TrialJournalModels.ChapterWildRealms => UiText.Get(UiTextIds.UI_TRIALJOURNAL_0096),
+                    _ => UiText.Get(UiTextIds.UI_TRIALJOURNAL_0097),
                 };
                 var badgeSprite = !string.IsNullOrEmpty(m.BadgeKey)
                     ? (TrialJournalUiArt.LoadV3Skin(m.BadgeKey, null) ?? SeasonEconomyUiArt.LoadTrialJournalBadge(m.BadgeKey))
@@ -870,30 +871,30 @@ namespace MmorpgClient.UI.Ugui.TrialJournal
                 bool hasCommentary = m.Claimed && !string.IsNullOrWhiteSpace(m.CommentaryTitle);
                 float textW = (hasCommentary ? 550f : 690f) - textX;
                 TrialJournalUiArt.Label("Title", card.transform, textX, 14f, textW, 30f,
-                    $"[{scopeTag}] {m.Title}  （{m.CurrentSeals}/{m.RequiredSeals} 印）", 21f,
+                    UiText.Format(UiTextIds.UI_TRIALJOURNAL_0098,scopeTag,m.Title,m.CurrentSeals,m.RequiredSeals), 21f,
                     TrialJournalUiArt.Jade, bold: true);
 
                 var rewardParts = new List<string>();
-                if (m.BoundSandCount > 0) rewardParts.Add($"自用重铸砂 ×{m.BoundSandCount}");
-                if (m.BoundArtifactVoucherCount > 0) rewardParts.Add($"法宝拓印 ×{m.BoundArtifactVoucherCount}");
-                if (!string.IsNullOrEmpty(m.BadgeName)) rewardParts.Add($"印戳「{m.BadgeName}」");
-                if (!string.IsNullOrEmpty(m.GrantAppearanceName)) rewardParts.Add($"专属形象「{m.GrantAppearanceName}」");
-                if (!string.IsNullOrEmpty(m.GrantPetCosmeticName)) rewardParts.Add($"灵宠幻化「{m.GrantPetCosmeticName}」");
-                if (!string.IsNullOrEmpty(m.GrantSkillVfxName)) rewardParts.Add($"技能特效「{m.GrantSkillVfxName}」");
+                if (m.BoundSandCount > 0) rewardParts.Add(UiText.Format(UiTextIds.UI_TRIALJOURNAL_0099,m.BoundSandCount));
+                if (m.BoundArtifactVoucherCount > 0) rewardParts.Add(UiText.Format(UiTextIds.UI_TRIALJOURNAL_0100,m.BoundArtifactVoucherCount));
+                if (!string.IsNullOrEmpty(m.BadgeName)) rewardParts.Add(UiText.Format(UiTextIds.UI_TRIALJOURNAL_0101,m.BadgeName));
+                if (!string.IsNullOrEmpty(m.GrantAppearanceName)) rewardParts.Add(UiText.Format(UiTextIds.UI_TRIALJOURNAL_0102,m.GrantAppearanceName));
+                if (!string.IsNullOrEmpty(m.GrantPetCosmeticName)) rewardParts.Add(UiText.Format(UiTextIds.UI_TRIALJOURNAL_0103,m.GrantPetCosmeticName));
+                if (!string.IsNullOrEmpty(m.GrantSkillVfxName)) rewardParts.Add(UiText.Format(UiTextIds.UI_TRIALJOURNAL_0104,m.GrantSkillVfxName));
                 if (!string.IsNullOrEmpty(m.CommentaryTitle)) rewardParts.Add($"《{m.CommentaryTitle}》");
                 TrialJournalUiArt.Label("Rewards", card.transform, textX, 48f, textW, 28f,
-                    "奖励：" + string.Join(" · ", rewardParts), 16.5f, TrialJournalUiArt.Sub);
+                    UiText.Get(UiTextIds.UI_TRIALJOURNAL_0105) + string.Join(" · ", rewardParts), 16.5f, TrialJournalUiArt.Sub);
 
                 // 触控按钮统一 >= 44px 高（读评语 127×46，收取/已领取 155×48）
                 if (hasCommentary)
                 {
                     var commentary = new TrialJournalCommentary(m.MilestoneId, m.CommentaryKey, m.CommentaryTitle, m.CommentaryBody);
                     TrialJournalUiArt.SpriteButton($"Read_{m.MilestoneId}", card.transform,
-                        563f, 25f, 127f, 46f, "读评语", 17f, primary: false, interactable: true,
+                        563f, 25f, 127f, 46f, UiText.Get(UiTextIds.UI_TRIALJOURNAL_0106), 17f, primary: false, interactable: true,
                         onClick: () => OpenCommentary(commentary));
                 }
 
-                string btnText = m.Claimed ? "已领取" : m.Claimable ? "收取" : "未达标";
+                string btnText = m.Claimed ? UiText.Get(UiTextIds.UI_CORELOOP_0292) : m.Claimable ? UiText.Get(UiTextIds.UI_TRIALJOURNAL_0107) : UiText.Get(UiTextIds.UI_TRIALJOURNAL_0108);
                 bool btnEnabled = view.OnlineWriteEnabled && m.Claimable;
                 uint capturedId = m.MilestoneId;
                 TrialJournalUiArt.SpriteButton($"Claim_{m.MilestoneId}", card.transform,
@@ -913,7 +914,7 @@ namespace MmorpgClient.UI.Ugui.TrialJournal
                 new Color(1f, 0.98f, 0.93f, 0.65f), TrialJournalUiArt.Gold, 1.2f);
 
             TrialJournalUiArt.Label("ArtHeading", box.transform, 22f, 8f, 210f, 32f,
-                "法宝凭券 · 八选一", 21f, TrialJournalUiArt.Jade, bold: true);
+                UiText.Get(UiTextIds.UI_TRIALJOURNAL_0109), 21f, TrialJournalUiArt.Jade, bold: true);
             TrialJournalUiArt.Label("VoucherHint", box.transform, 236f, 10f, 412f, 28f,
                 view.VoucherHintText, 16f,
                 view.Phase == TrialJournalVisualPhase.BagFullError ? TrialJournalUiArt.ErrorInk : TrialJournalUiArt.Sub);
@@ -934,7 +935,7 @@ namespace MmorpgClient.UI.Ugui.TrialJournal
                 var opt = list != null && i < list.Count ? list[i] : null;
                 uint itemId = opt?.ItemConfigId ?? (uint)(3301 + i);
                 uint effectId = opt?.ArtifactEffectId ?? (uint)(i + 1);
-                string shortName = opt != null && !string.IsNullOrEmpty(opt.Name) ? opt.Name : $"法宝{i + 1}";
+                string shortName = opt != null && !string.IsNullOrEmpty(opt.Name) ? opt.Name : UiText.Format(UiTextIds.UI_TRIALJOURNAL_0110,i + 1);
                 bool selected = !loading && itemId == _selectedArtifactItemId && !tilesDisabled;
 
                 var tile = TrialJournalUiArt.SlicedOrBordered($"ArtifactTile_{itemId}", box.transform,
@@ -990,7 +991,7 @@ namespace MmorpgClient.UI.Ugui.TrialJournal
                 9f, 14f, 540f, 56f, TrialJournalUiArt.LoadSkin("section_plate", "section_plate"),
                 TrialJournalUiArt.Jade);
             TrialJournalUiArt.Label("MasterTitle", banner.transform, 44f, 0f, 240f, 56f,
-                "星阵宗师", 28f, TrialJournalUiArt.ButtonCream, bold: true,
+                UiText.Get(UiTextIds.GAME_APPEARANCE_0069), 28f, TrialJournalUiArt.ButtonCream, bold: true,
                 alignment: TextAlignmentOptions.MidlineLeft);
             TrialJournalUiArt.Label("MasterTag", banner.transform, 310f, 0f, 184f, 56f,
                 "M901", 21f, TrialJournalUiArt.ButtonCream, bold: false,
@@ -1014,10 +1015,10 @@ namespace MmorpgClient.UI.Ugui.TrialJournal
             uint totalPerm = snapshot != null && snapshot.TotalPermanentSeals > 0u ? snapshot.TotalPermanentSeals : 27u;
             uint tol = totalPerm > view.GrandmasterRequiredSeals ? totalPerm - view.GrandmasterRequiredSeals : 0u;
             string unlockSummary = loading
-                ? "首次快照载入中…"
+                ? UiText.Get(UiTextIds.UI_TRIALJOURNAL_0111)
                 : tol > 0u
-                    ? $"永久 {view.GrandmasterRequiredSeals} 印解锁 · 余 {tol} 印容错"
-                    : $"永久 {view.GrandmasterRequiredSeals} 印解锁";
+                    ? UiText.Format(UiTextIds.UI_TRIALJOURNAL_0112,view.GrandmasterRequiredSeals,tol)
+                    : UiText.Format(UiTextIds.UI_TRIALJOURNAL_0113,view.GrandmasterRequiredSeals);
             TrialJournalUiArt.Label("MasterHeadline", _rightPane, 24f, 354f, 510f, 32f,
                 unlockSummary, 21f, TrialJournalUiArt.Jade, bold: false,
                 alignment: TextAlignmentOptions.Center);
@@ -1025,7 +1026,7 @@ namespace MmorpgClient.UI.Ugui.TrialJournal
                 .color = TrialJournalUiArt.Gold;
 
             TrialJournalUiArt.Label("SealsHead", _rightPane, 35f, 397f, 200f, 28f,
-                "宗师道印", 21f, TrialJournalUiArt.Jade, bold: false);
+                UiText.Get(UiTextIds.UI_TRIALJOURNAL_0114), 21f, TrialJournalUiArt.Jade, bold: false);
 
             uint litSeals = Math.Min(view.PermanentLitSeals, 18u);
             for (int i = 0; i < 18; i++)
@@ -1051,9 +1052,9 @@ namespace MmorpgClient.UI.Ugui.TrialJournal
             var gmMilestone = TrialJournalModels.FindGrandmasterMilestone(snapshot);
             bool hasGmCommentary = gmMilestone != null && gmMilestone.Claimed && !string.IsNullOrWhiteSpace(gmMilestone.CommentaryTitle);
 
-            string leftBtnText = view.GrandmasterClaimable ? "领取宗师里程碑"
-                : view.GrandmasterClaimed ? "已领宗师里程碑"
-                : "查看全部里程碑";
+            string leftBtnText = view.GrandmasterClaimable ? UiText.Get(UiTextIds.GAME_TRIALJOURNAL_0120)
+                : view.GrandmasterClaimed ? UiText.Get(UiTextIds.UI_TRIALJOURNAL_0115)
+                : UiText.Get(UiTextIds.GAME_TRIALJOURNAL_0124);
             bool leftBtnEnabled = !loading && (view.GrandmasterClaimable
                 ? view.OnlineWriteEnabled
                 : !view.GrandmasterClaimed && view.Phase != TrialJournalVisualPhase.Disconnected);
@@ -1062,7 +1063,7 @@ namespace MmorpgClient.UI.Ugui.TrialJournal
                 primary: true, interactable: leftBtnEnabled,
                 onClick: () => HandleGrandmasterPrimary(gmMilestone, view));
 
-            string rightBtnText = hasGmCommentary ? "阅读宗师跋文" : "前往衣柜";
+            string rightBtnText = hasGmCommentary ? UiText.Get(UiTextIds.GAME_TRIALJOURNAL_0117) : UiText.Get(UiTextIds.UI_TRIALJOURNAL_0116);
             TrialJournalUiArt.SpriteButton("MasterSecondaryBtn", _rightPane,
                 329f, 555f, 212f, 56f, rightBtnText, 19f,
                 primary: false, interactable: !loading,
@@ -1079,10 +1080,10 @@ namespace MmorpgClient.UI.Ugui.TrialJournal
                     }
                 });
 
-            string footnote = loading ? "正在等待服务端权威快照"
-                : view.GrandmasterClaimed ? "已入藏易容衣柜，可随时免费切换"
-                : view.GrandmasterClaimable ? "已达成：领取后前往衣柜查看衣饰"
-                : "星阵衣饰与跋文将在达成后开启";
+            string footnote = loading ? UiText.Get(UiTextIds.UI_TRIALJOURNAL_0117)
+                : view.GrandmasterClaimed ? UiText.Get(UiTextIds.UI_TRIALJOURNAL_0118)
+                : view.GrandmasterClaimable ? UiText.Get(UiTextIds.UI_TRIALJOURNAL_0119)
+                : UiText.Get(UiTextIds.UI_TRIALJOURNAL_0120);
             TrialJournalUiArt.Label("MasterFoot", _rightPane, 24f, 622f, 510f, 28f,
                 footnote, 17f, TrialJournalUiArt.Sub, alignment: TextAlignmentOptions.Center);
         }
@@ -1093,10 +1094,10 @@ namespace MmorpgClient.UI.Ugui.TrialJournal
             TrialJournalUiArt.Label("FootLeft", _footerArea, 0f, 0f, 1220f, 30f,
                 view.FooterText, 16f, TrialJournalUiArt.Sub);
             string rightTag = _demoBadgeVisible
-                ? "试炼志 · UI 演示数据"
+                ? UiText.Get(UiTextIds.UI_TRIALJOURNAL_0121)
                 : snapshot != null && snapshot.Available
-                    ? $"快照修订 R{snapshot.StateRevision}"
-                    : "五行试炼志";
+                    ? UiText.Format(UiTextIds.UI_TRIALJOURNAL_0122,snapshot.StateRevision)
+                    : UiText.Get(UiTextIds.GAME_TRIALJOURNAL_0078);
             TrialJournalUiArt.Label("FootRight", _footerArea, 1240f, 0f, 435f, 30f,
                 rightTag, 16f, TrialJournalUiArt.Sub, alignment: TextAlignmentOptions.MidlineRight);
         }
@@ -1123,7 +1124,7 @@ namespace MmorpgClient.UI.Ugui.TrialJournal
                     580f, 338f, 760f, 380f, TrialJournalUiArt.LoadSkin("modal_panel", "application_card"),
                     TrialJournalUiArt.Paper, raycast: true);
                 TrialJournalUiArt.Label("Title", card.transform, 40f, 32f, 680f, 44f,
-                    "兑换自用法宝", 30f, TrialJournalUiArt.Jade, bold: true,
+                    UiText.Get(UiTextIds.UI_TRIALJOURNAL_0123), 30f, TrialJournalUiArt.Jade, bold: true,
                     alignment: TextAlignmentOptions.Center);
                 QdaoUguiFactory.CreateImage("Divider", card.transform, 65f, 90f, 630f, 1.5f, null)
                     .color = TrialJournalUiArt.Gold;
@@ -1132,14 +1133,14 @@ namespace MmorpgClient.UI.Ugui.TrialJournal
                     105f, 118f, 90f, 90f, TrialJournalUiArt.LoadArtifactIcon(_pendingRedeemEffectId),
                     Color.clear, preserveAspect: true);
                 TrialJournalUiArt.Label("SelectedName", card.transform, 224f, 126f, 460f, 34f,
-                    $"所选法宝：{_pendingRedeemName}", 23f, TrialJournalUiArt.Jade, bold: true);
+                    UiText.Format(UiTextIds.UI_TRIALJOURNAL_0124,_pendingRedeemName), 23f, TrialJournalUiArt.Jade, bold: true);
                 TrialJournalUiArt.Label("SelectedSub", card.transform, 224f, 168f, 460f, 32f,
-                    "消耗 1 张自用法宝拓印；允许兑换同名第二件。", 19f, TrialJournalUiArt.Sub);
+                    UiText.Get(UiTextIds.UI_TRIALJOURNAL_0125), 19f, TrialJournalUiArt.Sub);
                 TrialJournalUiArt.Label("BoundNotice", card.transform, 105f, 232f, 550f, 32f,
-                    "仅供自用，不可交易、不可上架、不可拆解。", 20f, TrialJournalUiArt.ErrorInk, bold: false);
+                    UiText.Get(UiTextIds.UI_TRIALJOURNAL_0126), 20f, TrialJournalUiArt.ErrorInk, bold: false);
 
                 TrialJournalUiArt.SpriteButton("Cancel", card.transform,
-                    105f, 294f, 220f, 56f, "取消", 21f, primary: false, interactable: true,
+                    105f, 294f, 220f, 56f, UiText.Get(UiTextIds.COMMON_CANCEL), 21f, primary: false, interactable: true,
                     onClick: () =>
                     {
                         _pendingRedeemItemId = 0u;
@@ -1149,7 +1150,7 @@ namespace MmorpgClient.UI.Ugui.TrialJournal
                     });
                 uint itemId = _pendingRedeemItemId;
                 TrialJournalUiArt.SpriteButton("Confirm", card.transform,
-                    416f, 294f, 240f, 56f, "确认兑换", 21f, primary: true, interactable: true,
+                    416f, 294f, 240f, 56f, UiText.Get(UiTextIds.UI_GUILD_0309), 21f, primary: true, interactable: true,
                     onClick: () =>
                     {
                         _pendingRedeemItemId = 0u;
@@ -1167,10 +1168,10 @@ namespace MmorpgClient.UI.Ugui.TrialJournal
                     440f, 201f, 1040f, 640f, TrialJournalUiArt.LoadSkin("modal_panel", "application_card"),
                     TrialJournalUiArt.Paper, raycast: true);
                 TrialJournalUiArt.Label("Header", card.transform, 48f, 28f, 944f, 42f,
-                    "留灯院评语", 30f, TrialJournalUiArt.Jade, bold: true,
+                    UiText.Get(UiTextIds.UI_TRIALJOURNAL_0127), 30f, TrialJournalUiArt.Jade, bold: true,
                     alignment: TextAlignmentOptions.Center);
                 TrialJournalUiArt.Label("Origin", card.transform, 62f, 82f, 520f, 28f,
-                    "出处：留灯院 · 试炼评语", 18f, TrialJournalUiArt.Sub);
+                    UiText.Get(UiTextIds.UI_TRIALJOURNAL_0128), 18f, TrialJournalUiArt.Sub);
                 QdaoUguiFactory.CreateImage("Divider", card.transform, 52f, 122f, 936f, 1.5f, null)
                     .color = TrialJournalUiArt.Gold;
 
@@ -1213,7 +1214,7 @@ namespace MmorpgClient.UI.Ugui.TrialJournal
                     _readingCommentary.Body, 21f, TrialJournalUiArt.Ink, bold: false, wrap: true,
                     alignment: TextAlignmentOptions.TopLeft);
                 TrialJournalUiArt.SpriteButton("CloseCommentary", card.transform,
-                    hasSidebar ? 695f : 402f, 537f, 236f, 56f, "收起卷册", 21f, primary: false, interactable: true,
+                    hasSidebar ? 695f : 402f, 537f, 236f, 56f, UiText.Get(UiTextIds.UI_TRIALJOURNAL_0129), 21f, primary: false, interactable: true,
                     onClick: () => { _readingCommentary = null; HideModals(); });
             }
         }
@@ -1227,7 +1228,7 @@ namespace MmorpgClient.UI.Ugui.TrialJournal
         private void RequestRedeemConfirmation()
         {
             if (_selectedArtifactItemId == 0u || _lastValidSnapshot?.RedeemableArtifacts == null) return;
-            string name = $"法宝#{_selectedArtifactItemId}";
+            string name = UiText.Format(UiTextIds.GAME_TRIALJOURNAL_0056,_selectedArtifactItemId);
             uint effectId = 0u;
             for (int i = 0; i < _lastValidSnapshot.RedeemableArtifacts.Count; i++)
             {

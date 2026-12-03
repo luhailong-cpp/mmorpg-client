@@ -1,5 +1,6 @@
 using System;
 using MmorpgClient.Net;
+using MmorpgClient.Localization;
 
 namespace MmorpgClient.Game.Battle
 {
@@ -78,13 +79,13 @@ namespace MmorpgClient.Game.Battle
         /// 回合到时由服务端代为出手;战斗服进程已经不在,服务端会把本局作废并经大厅推
         /// <c>NotifyBattleEnd(outcome = BATTLE_OUTCOME_VOID)</c>(服务端 docs/design/battle-instance-loss-early-abort.md)。
         /// </summary>
-        public const string BattleChannelFailedText = "无法连接战斗服务器,可点击重新连接。战斗若仍在进行将由系统代为出手,若服务器故障本局会作废";
+        public static string BattleChannelFailedText => UiText.Get(UiTextIds.GAME_BATTLE_0001);
 
         /// <summary>没有战斗上下文时收到作废通知,<see cref="OnBattleVoidNotice"/> 带出的文案。</summary>
-        public const string BattleVoidNoticeText = "上一场战斗已作废:没有奖励,也没有消耗";
+        public static string BattleVoidNoticeText => UiText.Get(UiTextIds.GAME_BATTLE_0002);
 
         /// <summary>直连未就绪时 <see cref="SubmitAction"/> 经 OnError 给出的文案。</summary>
-        public const string BattleChannelConnectingText = "正在连接战斗服务器,请稍候…";
+        public static string BattleChannelConnectingText => UiText.Get(UiTextIds.GAME_BATTLE_0003);
 
         /// <summary>
         /// 补拉(GetBattleState)遇传输错误、而同一局直连仍就绪时的自动重拉次数上限(turn-based §22 D74)。
@@ -525,7 +526,7 @@ namespace MmorpgClient.Game.Battle
                 }
                 else
                 {
-                    OnError?.Invoke("战斗准备超时,已退出匹配");
+                    OnError?.Invoke(UiText.Get(UiTextIds.GAME_BATTLE_0004));
                     SetPhase(BattlePhase.None);
                 }
             }
@@ -544,7 +545,7 @@ namespace MmorpgClient.Game.Battle
             RestoreQueueIntent();
             if (Phase != BattlePhase.None)
             {
-                OnError?.Invoke("当前状态不能排队(需先结束当前匹配/战斗)");
+                OnError?.Invoke(UiText.Get(UiTextIds.GAME_BATTLE_0005));
                 return;
             }
 
@@ -600,7 +601,7 @@ namespace MmorpgClient.Game.Battle
             if (_globalQueue)
             {
                 try { QueueRecovery?.Save(req, false); }
-                catch (Exception) { OnError?.Invoke("无法保存匹配恢复记录，本次尚未提交。请检查本机存储后重试。"); SetPhase(BattlePhase.None); return; }
+                catch (Exception) { OnError?.Invoke(UiText.Get(UiTextIds.GAME_BATTLE_0006)); SetPhase(BattlePhase.None); return; }
                 _joinIntent = req; _joinOutcomeUnknown = true;
             }
             _joinSent = true;
@@ -617,7 +618,7 @@ namespace MmorpgClient.Game.Battle
                     if (!CompleteJoinRequest(identity, out bool diagnosticAllowed))
                     {
                         if (diagnosticAllowed && rejected)
-                            OnError?.Invoke(DescribeTip("加入队列失败", resp.ErrorMessage, resp.ErrorCode));
+                            OnError?.Invoke(DescribeTip(UiText.Get(UiTextIds.GAME_BATTLE_0007), resp.ErrorMessage, resp.ErrorCode));
                         return;
                     }
                     if (_globalQueue && rejected)
@@ -631,7 +632,7 @@ namespace MmorpgClient.Game.Battle
                         return;
                     }
                     if (rejected)
-                        OnError?.Invoke(DescribeTip("加入队列失败", resp.ErrorMessage, resp.ErrorCode));
+                        OnError?.Invoke(DescribeTip(UiText.Get(UiTextIds.GAME_BATTLE_0007), resp.ErrorMessage, resp.ErrorCode));
                     if (Phase != BattlePhase.Queued) return; // 已开战/已取消/重连恢复:迟到响应不改相位
                     if (rejected)
                     {
@@ -644,7 +645,7 @@ namespace MmorpgClient.Game.Battle
                 err =>
                 {
                     if (!CompleteJoinRequest(identity, out _)) return;
-                    OnError?.Invoke($"加入队列失败:{err}");
+                    OnError?.Invoke(UiText.Format(UiTextIds.GAME_BATTLE_0008,err));
                     if (Phase != BattlePhase.Queued) return;
                     if (_globalQueue) PollQueueStatus(); else SetPhase(BattlePhase.None);
                 });
@@ -714,10 +715,10 @@ namespace MmorpgClient.Game.Battle
 
         public void CancelQueue()
         {
-            if (_recoveryBlocked) { OnError?.Invoke("匹配恢复记录损坏或无法读取，保留保护状态；请修复本机存储并重新登录。"); return; }
+            if (_recoveryBlocked) { OnError?.Invoke(UiText.Get(UiTextIds.GAME_BATTLE_0009)); return; }
             if (Phase != BattlePhase.Queued)
             {
-                OnError?.Invoke("当前不在排队中");
+                OnError?.Invoke(UiText.Get(UiTextIds.GAME_BATTLE_0010));
                 return;
             }
 
@@ -731,7 +732,7 @@ namespace MmorpgClient.Game.Battle
             if (_globalQueue)
             {
                 try { if (_joinIntent != null) QueueRecovery?.Save(_joinIntent, true); }
-                catch (Exception) { OnError?.Invoke("无法保存取消恢复记录，请检查本机存储后重试。"); return; }
+                catch (Exception) { OnError?.Invoke(UiText.Get(UiTextIds.GAME_BATTLE_0011)); return; }
                 ++_queueGeneration; _cancelRequested = true;
                 SendGlobalCancellation();
                 return;
@@ -764,7 +765,7 @@ namespace MmorpgClient.Game.Battle
                     if (session == _queueSession) _localCancelInFlight = false;
                     // 取消失败(可能恰好被凑单):不强行回 None,
                     // 交由 GetQueueStatus 轮询 / NotifyBattleStart 收敛。
-                    OnError?.Invoke($"取消排队失败:{err}");
+                    OnError?.Invoke(UiText.Format(UiTextIds.GAME_BATTLE_0012,err));
                 });
         }
 
@@ -815,7 +816,7 @@ namespace MmorpgClient.Game.Battle
                     { _channel?.Abandon(_battleId); ClearBattleContext(); _endedByTicket = true; SetPhase(BattlePhase.None); return; }
                     if (Phase != BattlePhase.Queued) return; // 已开战:轮询结果只透传不改相位
                     if (cancelVerify && resp.State != Match.QueueState.NotQueued)
-                        OnError?.Invoke("取消未生效:队伍已凑满正在开局,或仍在匹配中");
+                        OnError?.Invoke(UiText.Get(UiTextIds.GAME_BATTLE_0013));
                     switch (resp.State)
                     {
                         case Match.QueueState.Matched:
@@ -843,7 +844,7 @@ namespace MmorpgClient.Game.Battle
                     if (seq != _queuePollInFlightSeq) return;
                     EndQueuePoll(seq);
                     if (generation == _queueGeneration && query == _queuePollSequence && player == MyPlayerId && session == _queueSession)
-                        OnError?.Invoke($"查询排队状态失败:{err}");
+                        OnError?.Invoke(UiText.Format(UiTextIds.GAME_BATTLE_0014,err));
                 });
         }
 
@@ -854,7 +855,7 @@ namespace MmorpgClient.Game.Battle
             if (_joinIntent == null && _queueTicket.Length == 0) { PollQueueStatus(); return; }
             _net.Call(MessageIds.CancelQueue, new Match.CancelQueueRequest { PlayerId = player, QueueTicket = _queueTicket, RequestId = _joinIntent?.RequestId ?? string.Empty }, Empty.Parser,
                 _ => { if (generation == _queueGeneration && player == MyPlayerId) PollQueueStatus(); },
-                _ => { if (generation == _queueGeneration && player == MyPlayerId) { OnError?.Invoke("取消结果尚未确认，正在查询。"); PollQueueStatus(); } });
+                _ => { if (generation == _queueGeneration && player == MyPlayerId) { OnError?.Invoke(UiText.Get(UiTextIds.GAME_BATTLE_0015)); PollQueueStatus(); } });
             // 取消的回包只说明受理(补位 / 凑满竞态下分不出是否真的出队),而且 Java 版 gate 对 Empty 应答成功仍不回包
             // (C++ 版回空包,见服务端仓 docs/design/client-rpc-callback.md §7 R6),所以确认必须独立查询,不能等取消调用的结局。
             _nextQueuePollAt = _now + QueuePollIntervalSeconds;
@@ -870,12 +871,12 @@ namespace MmorpgClient.Game.Battle
                 _joinIntent = QueueRecovery.Read(MyPlayerId, out _cancelRequested);
                 if (_joinIntent != null) { _globalQueue = true; _joinSent = true; _joinOutcomeUnknown = true; if (Phase == BattlePhase.None) SetPhase(BattlePhase.Queued); }
             }
-            catch (Exception) { _recoveryBlocked = true; _globalQueue = true; _joinSent = true; OnError?.Invoke("匹配恢复记录无法读取，请检查本机存储。"); SetPhase(BattlePhase.Queued); }
+            catch (Exception) { _recoveryBlocked = true; _globalQueue = true; _joinSent = true; OnError?.Invoke(UiText.Get(UiTextIds.GAME_BATTLE_0016)); SetPhase(BattlePhase.Queued); }
         }
         private void TryClearRecovery()
         {
             try { if (_queueIntentPlayer != 0) QueueRecovery?.Clear(_queueIntentPlayer); }
-            catch (Exception) { OnError?.Invoke("匹配结果已确认，本机恢复记录尚未清理。"); }
+            catch (Exception) { OnError?.Invoke(UiText.Get(UiTextIds.GAME_BATTLE_0017)); }
         }
         private void ClearQueueIntent()
         {
@@ -948,12 +949,12 @@ namespace MmorpgClient.Game.Battle
                 {
                     if (HasTip(resp.ErrorMessage))
                     {
-                        OnError?.Invoke(DescribeTip("发起切磋失败", resp.ErrorMessage));
+                        OnError?.Invoke(DescribeTip(UiText.Get(UiTextIds.GAME_BATTLE_0018), resp.ErrorMessage));
                         return;
                     }
                     // 成功只表示邀约已挂出:等待 NotifyChallengeResult(接受→Preparing)
                 },
-                err => OnError?.Invoke($"发起切磋失败:{err}"));
+                err => OnError?.Invoke(UiText.Format(UiTextIds.GAME_BATTLE_0019,err)));
         }
 
         public void RespondChallenge(ulong challengeId, bool accept,
@@ -979,13 +980,13 @@ namespace MmorpgClient.Game.Battle
                 {
                     if (HasTip(resp.ErrorMessage))
                     {
-                        OnError?.Invoke(DescribeTip("应战失败", resp.ErrorMessage));
+                        OnError?.Invoke(DescribeTip(UiText.Get(UiTextIds.GAME_BATTLE_0020), resp.ErrorMessage));
                         return;
                     }
                     // 应战成功:进入 gather,等 NotifyBattleStart(带超时保护)
                     if (accept && Phase == BattlePhase.None) EnterPreparing();
                 },
-                err => OnError?.Invoke($"应战失败:{err}"));
+                err => OnError?.Invoke(UiText.Format(UiTextIds.GAME_BATTLE_0021,err)));
         }
 
         // ── 契约方法:战斗内 ────────────────────────────────
@@ -1000,17 +1001,17 @@ namespace MmorpgClient.Game.Battle
         {
             if (Phase != BattlePhase.WaitingAction)
             {
-                OnError?.Invoke("当前不能提交行动");
+                OnError?.Invoke(UiText.Get(UiTextIds.GAME_BATTLE_0022));
                 return false;
             }
             if (IsInPrepPhase)
             {
-                OnError?.Invoke("当前处于战前明牌变阵期，锁定或倒计时结束后开始首回合");
+                OnError?.Invoke(UiText.Get(UiTextIds.GAME_BATTLE_0023));
                 return false;
             }
             if (action == null)
             {
-                OnError?.Invoke("行动指令为空");
+                OnError?.Invoke(UiText.Get(UiTextIds.GAME_BATTLE_0024));
                 return false;
             }
             if (!IsBattleChannelReady)
@@ -1033,7 +1034,7 @@ namespace MmorpgClient.Game.Battle
                 {
                     bool success = !HasTip(resp.ErrorMessage);
                     if (!success)
-                        OnError?.Invoke(DescribeActionTip("提交行动失败", resp.ErrorMessage));
+                        OnError?.Invoke(DescribeActionTip(UiText.Get(UiTextIds.GAME_BATTLE_0025), resp.ErrorMessage));
                     else if (_battleId == battleId
                         && action.ActionType == eBattleActionType.BattleActionSkill
                         && action.SkillTableId != 0)
@@ -1041,7 +1042,7 @@ namespace MmorpgClient.Game.Battle
                     completed?.Invoke(success);
                     // 成功不改相位:等 NotifyTurnResult 驱动 Resolving
                 },
-                err => { OnError?.Invoke($"提交行动失败:{err}"); completed?.Invoke(false); });
+                err => { OnError?.Invoke(UiText.Format(UiTextIds.GAME_BATTLE_0026,err)); completed?.Invoke(false); });
             return true;
         }
 
@@ -1061,7 +1062,7 @@ namespace MmorpgClient.Game.Battle
             ulong resolved = actorId == 0 ? MyPlayerId : actorId;
             if (resolved == 0 || State == null || !IsOwnedActiveActor(State, MyPlayerId, resolved))
             {
-                OnError?.Invoke("只能为本人或本人存活出战灵宠下达一键化劲防御");
+                OnError?.Invoke(UiText.Get(UiTextIds.GAME_BATTLE_0027));
                 completed?.Invoke(false);
                 return false;
             }
@@ -1075,7 +1076,7 @@ namespace MmorpgClient.Game.Battle
         {
             if (!CanSummonStandbyPetNow || summonPetId == 0)
             {
-                OnError?.Invoke("当前不可临阵唤灵");
+                OnError?.Invoke(UiText.Get(UiTextIds.GAME_BATTLE_0028));
                 completed?.Invoke(false);
                 return false;
             }
@@ -1090,7 +1091,7 @@ namespace MmorpgClient.Game.Battle
             }
             if (!known)
             {
-                OnError?.Invoke("所选备选灵宠不在本局可用列表中");
+                OnError?.Invoke(UiText.Get(UiTextIds.GAME_BATTLE_0029));
                 completed?.Invoke(false);
                 return false;
             }
@@ -1160,7 +1161,7 @@ namespace MmorpgClient.Game.Battle
         {
             if (_battleId == 0 || (Phase != BattlePhase.WaitingAction && Phase != BattlePhase.Resolving) || IsBattleDecided)
             {
-                OnError?.Invoke("当前不在可投降的对局阶段");
+                OnError?.Invoke(UiText.Get(UiTextIds.GAME_BATTLE_0030));
                 completed?.Invoke(false);
                 return false;
             }
@@ -1188,7 +1189,7 @@ namespace MmorpgClient.Game.Battle
                     bool ok = !HasTip(resp?.ErrorMessage);
                     if (!ok)
                     {
-                        OnError?.Invoke(DescribeBattleTip("投降请求失败", resp.ErrorMessage));
+                        OnError?.Invoke(DescribeBattleTip(UiText.Get(UiTextIds.GAME_BATTLE_0031), resp.ErrorMessage));
                     }
                     else if (resp?.VoteState != null)
                     {
@@ -1198,7 +1199,7 @@ namespace MmorpgClient.Game.Battle
                 },
                 err =>
                 {
-                    OnError?.Invoke($"投降请求失败:{err}");
+                    OnError?.Invoke(UiText.Format(UiTextIds.GAME_BATTLE_0032,err));
                     completed?.Invoke(false);
                 });
             return true;
@@ -1215,7 +1216,7 @@ namespace MmorpgClient.Game.Battle
         {
             if (_battleId == 0 || !IsInPrepPhase || IsBattleDecided)
             {
-                OnError?.Invoke("当前不在战前变阵阶段");
+                OnError?.Invoke(UiText.Get(UiTextIds.GAME_BATTLE_0033));
                 completed?.Invoke(false);
                 return false;
             }
@@ -1255,7 +1256,7 @@ namespace MmorpgClient.Game.Battle
                     bool ok = !HasTip(resp?.ErrorMessage);
                     if (!ok)
                     {
-                        OnError?.Invoke(DescribeBattleTip("战前变阵失败", resp.ErrorMessage));
+                        OnError?.Invoke(DescribeBattleTip(UiText.Get(UiTextIds.GAME_BATTLE_0034), resp.ErrorMessage));
                     }
                     else if (resp?.PrepState != null)
                     {
@@ -1265,7 +1266,7 @@ namespace MmorpgClient.Game.Battle
                 },
                 err =>
                 {
-                    OnError?.Invoke($"战前变阵失败:{err}");
+                    OnError?.Invoke(UiText.Format(UiTextIds.GAME_BATTLE_0035,err));
                     completed?.Invoke(false);
                 });
             return true;
@@ -1278,7 +1279,7 @@ namespace MmorpgClient.Game.Battle
         {
             if (_battleId == 0 || IsBattleDecided || targetActorId == 0 || kind == BattlePingKind.BattlePingUnspecified)
             {
-                OnError?.Invoke("当前无法发送战术标点");
+                OnError?.Invoke(UiText.Get(UiTextIds.GAME_BATTLE_0036));
                 completed?.Invoke(false);
                 return false;
             }
@@ -1308,8 +1309,8 @@ namespace MmorpgClient.Game.Battle
                     if (!ok)
                     {
                         OnError?.Invoke(resp.ErrorMessage.Id == (uint)common_error.KRateLimitExceeded
-                            ? "本回合战术标点次数已用完（每回合至多 2 次）"
-                            : DescribeBattleTip("战术标点失败", resp.ErrorMessage));
+                            ? UiText.Get(UiTextIds.GAME_BATTLE_0037)
+                            : DescribeBattleTip(UiText.Get(UiTextIds.GAME_BATTLE_0038), resp.ErrorMessage));
                     }
                     else if (resp?.Ping != null && resp.Ping.SenderPlayerId != 0)
                     {
@@ -1319,7 +1320,7 @@ namespace MmorpgClient.Game.Battle
                 },
                 err =>
                 {
-                    OnError?.Invoke($"战术标点失败:{err}");
+                    OnError?.Invoke(UiText.Format(UiTextIds.GAME_BATTLE_0039,err));
                     completed?.Invoke(false);
                 });
             return true;
@@ -1387,7 +1388,7 @@ namespace MmorpgClient.Game.Battle
         {
             if (_battleId == 0)
             {
-                OnError?.Invoke("没有进行中的战斗,无法补拉状态");
+                OnError?.Invoke(UiText.Get(UiTextIds.GAME_BATTLE_0040));
                 return;
             }
             ResetStatePullRetry();
@@ -1598,7 +1599,7 @@ namespace MmorpgClient.Game.Battle
             switch (kind)
             {
                 case BattleLinkCloseKind.BattleGone:
-                    OnError?.Invoke("战斗已结束");
+                    OnError?.Invoke(UiText.Get(UiTextIds.GAME_BATTLE_0041));
                     ClearBattleContext();
                     _endPendingBattleId = battleId; // 允许 scene 结算包晚到(见 HandleBattleEnd)
                     SetPhase(BattlePhase.None);
@@ -1757,7 +1758,7 @@ namespace MmorpgClient.Game.Battle
                         if (IsBattleChannelReady) ScheduleStatePullRetry();
                         return;
                     }
-                    OnError?.Invoke($"拉取战斗状态失败:{err}");
+                    OnError?.Invoke(UiText.Format(UiTextIds.GAME_BATTLE_0042,err));
                 });
         }
 
@@ -1805,7 +1806,7 @@ namespace MmorpgClient.Game.Battle
                 {
                     if (HasTip(resp.ErrorMessage))
                     {
-                        OnError?.Invoke(DescribeBattleTip("设置自动战斗失败", resp.ErrorMessage));
+                        OnError?.Invoke(DescribeBattleTip(UiText.Get(UiTextIds.GAME_BATTLE_0043), resp.ErrorMessage));
                         RevertLatchIfNeeded(revertLatchOnFailure);
                     }
                     // 成功不改本地态:权威 is_auto 随下一帧 BattleStateS2C 回来
@@ -1819,7 +1820,7 @@ namespace MmorpgClient.Game.Battle
                         if (_battleId == battleId && battleId != 0) _autoResendPending = true;
                         return;
                     }
-                    OnError?.Invoke($"设置自动战斗失败:{err}");
+                    OnError?.Invoke(UiText.Format(UiTextIds.GAME_BATTLE_0044,err));
                     RevertLatchIfNeeded(revertLatchOnFailure);
                 });
         }
@@ -1925,21 +1926,21 @@ namespace MmorpgClient.Game.Battle
             switch (tip.Id)
             {
                 case (uint)common_error.KServiceUnavailable:
-                    return $"{what}:战斗服务暂不可用,请稍后再试(tip={tip.Id})";
+                    return UiText.Format(UiTextIds.GAME_BATTLE_0045,what,tip.Id);
                 case (uint)match_error.KMatchRankedSeasonSettling:
-                    return "上季结算中，暂时无法报名论剑排位。";
+                    return UiText.Get(UiTextIds.GAME_BATTLE_0046);
                 case (uint)match_error.KMatchRankedPresetInvalid:
-                    return "论剑战法预设无效，请重新选择后再报名。";
+                    return UiText.Get(UiTextIds.GAME_BATTLE_0047);
                 case (uint)match_error.KMatchRankedRuleVersionMismatch:
-                    return "论剑规则版本已更新，请刷新论剑界面后重试。";
+                    return UiText.Get(UiTextIds.GAME_BATTLE_0048);
                 case (uint)match_error.KMatchBattleSurrenderNotAllowed:
-                    return "当前战斗模式不支持投降。";
+                    return UiText.Get(UiTextIds.GAME_BATTLE_0049);
                 case (uint)match_error.KMatchBattleSurrenderTooEarly:
-                    return "需满第 5 回合后方可发起投降。";
+                    return UiText.Get(UiTextIds.GAME_BATTLE_0050);
                 case (uint)match_error.KMatchBattleSurrenderCooldown:
-                    return "投降表决冷却中，请稍后再试。";
+                    return UiText.Get(UiTextIds.GAME_BATTLE_0051);
                 case (uint)match_error.KMatchBattleSurrenderAlreadyVoted:
-                    return "你已参与本轮投降表决。";
+                    return UiText.Get(UiTextIds.GAME_BATTLE_0052);
                 default:
                     return $"{what}(tip={tip.Id})";
             }
@@ -1953,7 +1954,7 @@ namespace MmorpgClient.Game.Battle
         /// </summary>
         private static string DescribeBattleTip(string what, TipInfoMessage tip)
             => tip != null && tip.Id == (uint)common_error.KInvalidParameter
-                ? $"{what}:战斗不存在或已结束(tip={tip.Id})"
+                ? UiText.Format(UiTextIds.GAME_BATTLE_0053,what,tip.Id)
                 : DescribeTip(what, tip);
 
         /// <summary>
@@ -1966,9 +1967,9 @@ namespace MmorpgClient.Game.Battle
         private static string DescribeActionTip(string what, TipInfoMessage tip)
         {
             if (tip != null && tip.Id == (uint)skill_error.KSkillBannedInBattle)
-                return "该技能本局已被禁用";
+                return UiText.Get(UiTextIds.GAME_BATTLE_0054);
             return tip != null && tip.Id == (uint)common_error.KInvalidParameter
-                ? $"{what}:行动无效(tip={tip.Id})"
+                ? UiText.Format(UiTextIds.GAME_BATTLE_0055,what,tip.Id)
                 : DescribeTip(what, tip);
         }
     }

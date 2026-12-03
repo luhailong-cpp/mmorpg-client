@@ -5,6 +5,7 @@ using MmorpgClient.World;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+using MmorpgClient.Localization;
 
 namespace MmorpgClient.UI.Ugui.Pet
 {
@@ -34,15 +35,15 @@ namespace MmorpgClient.UI.Ugui.Pet
             plate.color = PetUiStyle.WindowPaper;
             plate.raycastTarget = true;
             QdaoUguiFactory.CreateText("GalleryTitle", root, 36f, 20f, 1240f, 52f,
-                "宝宝图鉴 · 本地外观预览", 38f, PetUiStyle.FieldLabel);
-            var close = Button("CloseGallery", 1730f, 20f, 150f, 52f, "关闭");
+                UiText.Get(UiTextIds.UI_PET_0001), 38f, PetUiStyle.FieldLabel);
+            var close = Button("CloseGallery", 1730f, 20f, 150f, 52f, UiText.Get(UiTextIds.COMMON_CLOSE));
             close.Button.onClick.AddListener(() => gameObject.SetActive(false));
 #if UNITY_EDITOR || DEVELOPMENT_BUILD
             if (acquire != null)
             {
                 _acquireBlockedReason = acquireBlockedReason;
                 _isOwned = isOwned;
-                _acquireButton = Button("AcquirePet", 1300f, 20f, 390f, 52f, "开发测试领取");
+                _acquireButton = Button("AcquirePet", 1300f, 20f, 390f, 52f, UiText.Get(UiTextIds.UI_PET_0002));
                 _acquireButton.Button.onClick.AddListener(() => acquire(_id));
             }
 #endif
@@ -66,12 +67,12 @@ namespace MmorpgClient.UI.Ugui.Pet
             _body = QdaoUguiFactory.CreateImage("PetPreviewBody", root, 1110f, 140f, 620f, 500f, null);
             _body.preserveAspect = true;
             _body.raycastTarget = false;
-            var east = Button("FaceEast", 1140f, 644f, 240f, 58f, "朝右 E");
-            var west = Button("FaceWest", 1420f, 644f, 240f, 58f, "朝左 W");
+            var east = Button("FaceEast", 1140f, 644f, 240f, 58f, UiText.Get(UiTextIds.UI_PET_0003));
+            var west = Button("FaceWest", 1420f, 644f, 240f, 58f, UiText.Get(UiTextIds.UI_PET_0004));
             east.Button.onClick.AddListener(() => Face("E"));
             west.Button.onClick.AddListener(() => Face("W"));
             string[] actions = { "idle", "attack", "hit", "cast" };
-            string[] labels = { "待机", "普攻", "受击", "施法" };
+            string[] labels = { UiText.Get(UiTextIds.UI_PET_0005), UiText.Get(UiTextIds.UI_PET_0006), UiText.Get(UiTextIds.UI_PET_0007), UiText.Get(UiTextIds.UI_PET_0008) };
             for (int i = 0; i < actions.Length; i++)
             {
                 var action = actions[i];
@@ -113,7 +114,7 @@ namespace MmorpgClient.UI.Ugui.Pet
         {
             if (_acquireButton == null) return;
             string reason = _acquireBlockedReason?.Invoke(_id);
-            _acquireButton.SetText(_isOwned?.Invoke(_id) == true ? "查看已拥有" : "开发测试领取");
+            _acquireButton.SetText(_isOwned?.Invoke(_id) == true ? UiText.Get(UiTextIds.UI_PET_0009) : UiText.Get(UiTextIds.UI_PET_0002));
             _acquireButton.SetInteractable(string.IsNullOrEmpty(reason));
             RefreshStatus(reason);
         }
@@ -123,8 +124,8 @@ namespace MmorpgClient.UI.Ugui.Pet
             if (_status == null) return;
             _status.text = !string.IsNullOrEmpty(_notice) ? _notice : !string.IsNullOrEmpty(blockedReason)
                 ? blockedReason : _acquireButton != null
-                    ? "选择形象仅预览；领取后可回到宝宝列表点击「出战」。"
-                    : "本地外观预览，选择形象不改变服务器宝宝或出战状态。";
+                    ? UiText.Get(UiTextIds.UI_PET_0010)
+                    : UiText.Get(UiTextIds.UI_PET_0011);
             _status.color = _noticeWarning && !string.IsNullOrEmpty(_notice) ? PetUiStyle.WarnText : PetUiStyle.HintText;
         }
 
@@ -146,8 +147,8 @@ namespace MmorpgClient.UI.Ugui.Pet
                 item.Value.SetInteractable(available);
                 (available ? ready : missing).Add(item.Value.Label.text);
             }
-            if (_status != null) _status.text = "本地预览，不改变服务器宝宝。  已交付：" + string.Join("、", ready) +
-                (missing.Count > 0 ? "   待交付：" + string.Join("、", missing) : string.Empty);
+            if (_status != null) _status.text = UiText.Get(UiTextIds.UI_PET_0012) + string.Join("、", ready) +
+                (missing.Count > 0 ? UiText.Get(UiTextIds.UI_PET_0013) + string.Join("、", missing) : string.Empty);
         }
 
         public bool Play(string action)

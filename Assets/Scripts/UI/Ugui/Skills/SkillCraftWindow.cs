@@ -8,6 +8,7 @@ using MmorpgClient.UI.Ugui.Gameplay;
 using UnityEngine;
 using UnityEngine.UI;
 using static MmorpgClient.UI.Ugui.Gameplay.EquipmentUiArt;
+using MmorpgClient.Localization;
 
 namespace MmorpgClient.UI.Ugui.Skills
 {
@@ -136,13 +137,13 @@ namespace MmorpgClient.UI.Ugui.Skills
                     Clear(_body);
                     Clear(_modalLayer);
 
-                    Button(_body, "SkillCraftTab_Scrolls", "典籍制书", 180, 140, 340,
+                    Button(_body, "SkillCraftTab_Scrolls", UiText.Get(UiTextIds.UI_SKILLS_0130), 180, 140, 340,
                         () => { _page = SkillCraftPage.Scrolls; _modal = CraftModal.None; _dismantleConfirmBookId = 0; Render(); },
                         _page == SkillCraftPage.Scrolls);
-                    Button(_body, "SkillCraftTab_Proxy", "名匠代打", 545, 140, 340,
+                    Button(_body, "SkillCraftTab_Proxy", UiText.Get(UiTextIds.UI_SKILLS_0131), 545, 140, 340,
                         () => { _page = SkillCraftPage.ProxyStalls; _modal = CraftModal.None; _dismantleConfirmBookId = 0; _client?.RefreshProxyStalls(); Render(); },
                         _page == SkillCraftPage.ProxyStalls);
-                    var wantedTabBtn = Button(_body, "SkillCraftTab_Wanted", "悬赏求书", 910, 140, 340,
+                    var wantedTabBtn = Button(_body, "SkillCraftTab_Wanted", UiText.Get(UiTextIds.UI_JUBAOZHAI_0161), 910, 140, 340,
                         () => { _page = SkillCraftPage.WantedBoard; _modal = CraftModal.None; _dismantleConfirmBookId = 0; _client?.RefreshWantedOrders(); Render(); },
                         _page == SkillCraftPage.WantedBoard);
                     var wantedIcon = SeasonEconomyUiArt.LoadCraftIcon("icon_wanted_board");
@@ -158,18 +159,18 @@ namespace MmorpgClient.UI.Ugui.Skills
                     }
                     string heading = _page switch
                     {
-                        SkillCraftPage.ProxyStalls => "名匠代打",
-                        SkillCraftPage.WantedBoard => "西市悬赏求书",
-                        _ => "典籍制书",
+                        SkillCraftPage.ProxyStalls => UiText.Get(UiTextIds.UI_SKILLS_0131),
+                        SkillCraftPage.WantedBoard => UiText.Get(UiTextIds.UI_SKILLS_0132),
+                        _ => UiText.Get(UiTextIds.UI_SKILLS_0130),
                     };
                     Label(_body, "SkillCraftHeading", heading, 1560, 65, 960, 130, 68, color: Jade);
-                    Button(_body, "SkillCraftRefresh", "刷新", 3040, 135, 355, () =>
+                    Button(_body, "SkillCraftRefresh", UiText.Get(UiTextIds.UI_BATTLE_0456), 3040, 135, 355, () =>
                     {
                         _client?.RefreshState();
                         _client?.RefreshProxyStalls();
                         if (_page == SkillCraftPage.WantedBoard) _client?.RefreshWantedOrders();
                     }, enabled: _client != null && !_client.IsLoading && !_client.IsBusy);
-                    Button(_body, "SkillCraftClose", "关闭", 3420, 135, 355, Hide);
+                    Button(_body, "SkillCraftClose", UiText.Get(UiTextIds.COMMON_CLOSE), 3420, 135, 355, Hide);
 
                     if (_page == SkillCraftPage.Scrolls) RenderScrollsPage();
                     else if (_page == SkillCraftPage.ProxyStalls) RenderProxyStallsPage();
@@ -181,7 +182,7 @@ namespace MmorpgClient.UI.Ugui.Skills
                         color: !string.IsNullOrEmpty(_client?.Error) ? Danger : Jade);
                     if (_client?.HasPendingWrite == true)
                     {
-                        Button(_body, "SkillCraftRetryPending", "重试原请求", 3120, 1365, 650,
+                        Button(_body, "SkillCraftRetryPending", UiText.Get(UiTextIds.UI_SKILLS_0133), 3120, 1365, 650,
                             () => _client.RetryPendingWrite(), true, !_client.IsBusy);
                     }
 
@@ -220,20 +221,20 @@ namespace MmorpgClient.UI.Ugui.Skills
                 scrollMasteryX, 290, 1830f - scrollMasteryX, 70, 38, color: Jade);
             if (state == null)
             {
-                Label(_body, "ScrollMaterialBar", "材料余额未同步", 1850, 290, 1950, 70, 38, color: Ink);
+                Label(_body, "ScrollMaterialBar", UiText.Get(UiTextIds.UI_SKILLS_0134), 1850, 290, 1950, 70, 38, color: Ink);
             }
             else
             {
-                DrawWalletItem("WalletPage", 1850, "item_enlightenment_page", $"悟道残页 {state.FragmentOwned}", 440);
-                DrawWalletItem("WalletRareScroll", 2310, "item_rare_scroll_fragment", $"绝学残卷 {state.RareScrollOwned}", 440);
-                DrawWalletItem("WalletInk", 2770, "item_celestial_ink", $"天工秘墨 {state.RareInkOwned}", 440);
-                Label(_body, "ScrollMaterialBar", $"银两 {state.GoldBalance}", 3230, 290, 560, 70, 38, color: Ink);
+                DrawWalletItem("WalletPage", 1850, "item_enlightenment_page", UiText.Format(UiTextIds.UI_SKILLS_0135,state.FragmentOwned), 440);
+                DrawWalletItem("WalletRareScroll", 2310, "item_rare_scroll_fragment", UiText.Format(UiTextIds.UI_SKILLS_0136,state.RareScrollOwned), 440);
+                DrawWalletItem("WalletInk", 2770, "item_celestial_ink", UiText.Format(UiTextIds.UI_SKILLS_0137,state.RareInkOwned), 440);
+                Label(_body, "ScrollMaterialBar", UiText.Format(UiTextIds.GAME_PLAYERFEATURES_0001,state.GoldBalance), 3230, 290, 560, 70, 38, color: Ink);
             }
 
             // 左栏：分卷宗列表（老卷宗永不稀释，新主题卷宗自动出现）
             Panel(_body, "ScrollListPaper", 130, 390, 720, 1020);
-            Label(_body, "ScrollListTitle", "典籍卷宗", 190, 440, 290, 70, 44, color: Jade);
-            var advisorBtn = Button(_body, "BuildBookAdvisorBtn", "流派体检", 485, 428, 320, () =>
+            Label(_body, "ScrollListTitle", UiText.Get(UiTextIds.UI_SKILLS_0138), 190, 440, 290, 70, 44, color: Jade);
+            var advisorBtn = Button(_body, "BuildBookAdvisorBtn", UiText.Get(UiTextIds.UI_SKILLS_0139), 485, 428, 320, () =>
             {
                 _modal = CraftModal.BuildAdvisor;
                 Render();
@@ -259,10 +260,10 @@ namespace MmorpgClient.UI.Ugui.Skills
             {
                 var scroll = scrolls[i];
                 bool selected = scroll.ScrollId == _selectedScrollId;
-                string tag = scroll.RarityTier == 1 ? "稀世卷" : "常规卷";
+                string tag = scroll.RarityTier == 1 ? UiText.Get(UiTextIds.UI_SKILLS_0140) : UiText.Get(UiTextIds.UI_SKILLS_0141);
                 // scroll_tab_normal/selected 为 420x140 固定比例切片，1:1 放置不拉伸
                 bool hasTabArt = (selected ? tabSelectedSprite : tabNormalSprite) != null;
-                var tabBtn = Button(scrollList, "ScrollTab_" + scroll.ScrollId, $"{scroll.Name}\n{tag} · {scroll.SkillTableIds.Count} 技",
+                var tabBtn = Button(scrollList, "ScrollTab_" + scroll.ScrollId, UiText.Format(UiTextIds.UI_SKILLS_0142,scroll.Name,tag,scroll.SkillTableIds.Count),
                     hasTabArt ? 80 : 10, i * 175, hasTabArt ? 420 : 560, () =>
                     {
                         _selectedScrollId = scroll.ScrollId;
@@ -299,7 +300,7 @@ namespace MmorpgClient.UI.Ugui.Skills
             // 中栏：拓印案台
             Panel(_body, "ScrollDeskPaper", 890, 390, 1620, 1020);
             var activeScroll = scrolls.FirstOrDefault(s => s.ScrollId == _selectedScrollId);
-            Label(_body, "ScrollDeskTitle", activeScroll == null ? "拓印案台" : $"{activeScroll.Name}（{(activeScroll.RarityTier == 1 ? "稀世绝学" : "常规卷宗")}）",
+            Label(_body, "ScrollDeskTitle", activeScroll == null ? UiText.Get(UiTextIds.UI_SKILLS_0143) : $"{activeScroll.Name}（{(activeScroll.RarityTier == 1 ? UiText.Get(UiTextIds.UI_SKILLS_0086) : UiText.Get(UiTextIds.UI_GAMEPLAY_0446))}）",
                 960, 440, 1240, 70, 46, color: Jade);
             if (activeScroll != null && activeScroll.RarityTier == 1)
             {
@@ -308,7 +309,7 @@ namespace MmorpgClient.UI.Ugui.Skills
                 {
                     var badgeImg = QdaoUguiFactory.CreateImage("ScrollRareBadge", _body, 2220, 439, 240, 72, rareBadge, false);
                     badgeImg.preserveAspect = true;
-                    var rareLbl = Label(_body, "ScrollRareBadgeText", "稀世绝学", 2245, 445, 190, 60, 32, false, SeasonEconomyUiArt.GoldText);
+                    var rareLbl = Label(_body, "ScrollRareBadgeText", UiText.Get(UiTextIds.UI_SKILLS_0086), 2245, 445, 190, 60, 32, false, SeasonEconomyUiArt.GoldText);
                     rareLbl.alignment = TMPro.TextAlignmentOptions.Center;
                 }
             }
@@ -324,7 +325,7 @@ namespace MmorpgClient.UI.Ugui.Skills
                 {
                     uint skillId = ids[i];
                     string name = ResolveSkillName(skillId);
-                    string mark = unlocked.Contains(skillId) ? " [已解锁]" : string.Empty;
+                    string mark = unlocked.Contains(skillId) ? UiText.Get(UiTextIds.UI_SKILLS_0144) : string.Empty;
                     bool sel = skillId == _selectedSkillId;
                     var skillBtn = Button(skillList, "ScrollSkill_" + skillId, name + mark,
                         (i % 3) * 490 + 5, (i / 3) * 155, 470, () =>
@@ -364,26 +365,26 @@ namespace MmorpgClient.UI.Ugui.Skills
 
                 // V4 藏经阁本卷收集进度与小成/圆满残页里程碑领取栏
                 Label(_body, "ScrollArchiveProgress",
-                    $"藏经阁进度：{milestone.UnlockedCount}/{milestone.TotalCount} 已解锁",
+                    UiText.Format(UiTextIds.UI_SKILLS_0145,milestone.UnlockedCount,milestone.TotalCount),
                     955, 976, 560, 58, 30, false, Jade);
-                string halfLabel = milestone.HalfClaimed ? "小成已领" : $"领小成(20页·{milestone.HalfThreshold}技)";
+                string halfLabel = milestone.HalfClaimed ? UiText.Get(UiTextIds.UI_SKILLS_0146) : UiText.Format(UiTextIds.UI_SKILLS_0147,milestone.HalfThreshold);
                 Button(_body, "ScrollMilestoneHalfBtn", halfLabel, 1525, 962, 460,
                     () => _client?.ClaimScrollMilestone(activeScroll.ScrollId, 1u),
                     milestone.HalfClaimable, !locked && milestone.HalfClaimable);
-                string fullLabel = milestone.FullClaimed ? "圆满已领" : "领圆满(40页·全解锁)";
+                string fullLabel = milestone.FullClaimed ? UiText.Get(UiTextIds.UI_SKILLS_0148) : UiText.Get(UiTextIds.UI_SKILLS_0149);
                 Button(_body, "ScrollMilestoneFullBtn", fullLabel, 2000, 962, 460,
                     () => _client?.ClaimScrollMilestone(activeScroll.ScrollId, 2u),
                     milestone.FullClaimable, !locked && milestone.FullClaimable);
 
                 if (_selectedProxyMasterId != 0)
                 {
-                    string proxyFeeLabel = proxyFreeForMe ? "同队情义 0 银两免税" : $"手工费 {proxyFee} 银两";
-                    Button(_body, "ScrollProxyClear", $"当前名匠代制（{proxyFeeLabel}）· 点此改回亲自制书",
+                    string proxyFeeLabel = proxyFreeForMe ? UiText.Get(UiTextIds.UI_SKILLS_0150) : UiText.Format(UiTextIds.UI_SKILLS_0151,proxyFee);
+                    Button(_body, "ScrollProxyClear", UiText.Format(UiTextIds.UI_SKILLS_0152,proxyFeeLabel),
                         950, 1044, 1510, () => { _selectedProxyMasterId = 0; Render(); });
                 }
                 else
                 {
-                    Button(_body, "ScrollProxyPick", "亲自制书 · 点此查看全区名匠24小时代制（跨线/离线可接单）",
+                    Button(_body, "ScrollProxyPick", UiText.Get(UiTextIds.UI_SKILLS_0153),
                         950, 1044, 1510, () =>
                         {
                             _page = SkillCraftPage.ProxyStalls;
@@ -399,12 +400,12 @@ namespace MmorpgClient.UI.Ugui.Skills
                     bool canRand = !locked && randAllowed;
                     bool canTarget = !locked && targetAllowed;
                     Label(_body, "ScrollRegularHint",
-                        $"随机拓印：{activeScroll.RandomFragmentCount} 残页 + {activeScroll.RandomGoldCost + proxyFee} 银两（产物可交易）\n" +
-                        $"定向拓印（{ResolveSkillName(_selectedSkillId)}）：{activeScroll.TargetedFragmentCount} 残页 + {activeScroll.TargetedGoldCost + proxyFee} 银两",
+                        UiText.Format(UiTextIds.UI_SKILLS_0154,activeScroll.RandomFragmentCount,activeScroll.RandomGoldCost + proxyFee) +
+                        UiText.Format(UiTextIds.UI_SKILLS_0155,ResolveSkillName(_selectedSkillId),activeScroll.TargetedFragmentCount,activeScroll.TargetedGoldCost + proxyFee),
                         960, 1140, 1480, 100, 32, true, Ink);
-                    Button(_body, "CraftRandomRegularBtn", "随机拓印", 960, 1255, 680,
+                    Button(_body, "CraftRandomRegularBtn", UiText.Get(UiTextIds.UI_SKILLS_0156), 960, 1255, 680,
                         () => _client?.CraftRegularRandom(activeScroll.ScrollId, _selectedProxyMasterId), true, canRand);
-                    Button(_body, "CraftTargetedRegularBtn", "定向拓印", 1740, 1255, 680,
+                    Button(_body, "CraftTargetedRegularBtn", UiText.Get(UiTextIds.UI_SKILLS_0157), 1740, 1255, 680,
                         () => _client?.CraftRegularTargeted(activeScroll.ScrollId, _selectedSkillId, _selectedProxyMasterId), true, canTarget);
                     if (!canTarget && !string.IsNullOrEmpty(targetReason))
                         Label(_body, "ScrollCraftReason", targetReason, 960, 1395, 1480, 50, 30, color: Danger);
@@ -415,14 +416,14 @@ namespace MmorpgClient.UI.Ugui.Skills
                     bool canRare = !locked && rareAllowed;
                     bool inkShort = state.RareInkOwned < activeScroll.RareInkCount;
                     Label(_body, "ScrollRareHint",
-                        $"定向制书（{ResolveSkillName(_selectedSkillId)}）：{activeScroll.RareScrollCount} 绝学残卷 + {activeScroll.RareInkCount} 绑定天工秘墨 + {activeScroll.RareGoldCost + proxyFee} 银两\n" +
-                        "100% 必出指定稀世绝学（不抽卡不歪书）；消耗绑定秘墨合出的稀世绝学书永久仅自用。",
+                        UiText.Format(UiTextIds.UI_SKILLS_0158,ResolveSkillName(_selectedSkillId),activeScroll.RareScrollCount,activeScroll.RareInkCount,activeScroll.RareGoldCost + proxyFee) +
+                        UiText.Get(UiTextIds.UI_SKILLS_0159),
                         960, 1132, 1480, 114, 30, true, Ink);
                     if (inkShort)
                     {
-                        Button(_body, "CraftTargetedRareBtn", "定向制书（100%必出）", 960, 1255, 820,
+                        Button(_body, "CraftTargetedRareBtn", UiText.Get(UiTextIds.UI_SKILLS_0160), 960, 1255, 820,
                             () => _client?.CraftRareTargeted(activeScroll.ScrollId, _selectedSkillId, _selectedProxyMasterId), true, canRare);
-                        Button(_body, "RareMallShortcutBtn", "百宝阁补秘墨", 1810, 1255, 630, () =>
+                        Button(_body, "RareMallShortcutBtn", UiText.Get(UiTextIds.UI_SKILLS_0161), 1810, 1255, 630, () =>
                         {
                             Hide();
                             var spiritRoot = MmorpgClient.UI.Ugui.SpiritShop.SpiritShopUiRoot.Instance;
@@ -436,7 +437,7 @@ namespace MmorpgClient.UI.Ugui.Skills
                     }
                     else
                     {
-                        Button(_body, "CraftTargetedRareBtn", "定向制书（100%必出）", 1260, 1255, 880,
+                        Button(_body, "CraftTargetedRareBtn", UiText.Get(UiTextIds.UI_SKILLS_0160), 1260, 1255, 880,
                             () => _client?.CraftRareTargeted(activeScroll.ScrollId, _selectedSkillId, _selectedProxyMasterId), true, canRare);
                     }
                     if (!canRare && !string.IsNullOrEmpty(rareReason))
@@ -446,18 +447,18 @@ namespace MmorpgClient.UI.Ugui.Skills
 
             // 右栏：我的未学书架（含 V4 安全批量一键拆多余常规书）
             Panel(_body, "BookshelfPaper", 2550, 390, 1280, 1020);
-            Label(_body, "BookshelfTitle", "我的未学书架", 2620, 440, 520, 70, 46, color: Jade);
+            Label(_body, "BookshelfTitle", UiText.Get(UiTextIds.UI_SKILLS_0162), 2620, 440, 520, 70, 46, color: Jade);
             var safeBatchIds = SkillCraftModels.SelectSafeBatchDismantleBookIds(state);
             bool shelfBusy = _client == null || _client.IsBusy || _client.HasPendingWrite;
             Button(_body, "BookshelfBatchDismantleBtn",
-                safeBatchIds.Count > 0 ? $"一键拆多余({safeBatchIds.Count}本)" : "无多余常规书",
+                safeBatchIds.Count > 0 ? UiText.Format(UiTextIds.UI_SKILLS_0163,safeBatchIds.Count) : UiText.Get(UiTextIds.UI_SKILLS_0164),
                 3160, 428, 600, () =>
                 {
                     _batchDismantleIds = safeBatchIds;
                     _modal = CraftModal.BatchDismantle;
                     Render();
                 }, safeBatchIds.Count > 0, !shelfBusy && safeBatchIds.Count > 0);
-            string learnTargetText = _learnPetId == 0 ? "研习对象：人物（点切换灵宠）" : $"研习对象：灵宠 #{_learnPetId}";
+            string learnTargetText = _learnPetId == 0 ? UiText.Get(UiTextIds.UI_SKILLS_0165) : UiText.Format(UiTextIds.UI_SKILLS_0166,_learnPetId);
             Button(_body, "BookshelfTargetCycle", learnTargetText, 2610, 520, 1150, CycleLearnTarget);
 
             var books = state?.SkillBooks.ToList() ?? new List<CraftedSkillBookEntry>();
@@ -479,21 +480,21 @@ namespace MmorpgClient.UI.Ugui.Skills
                 if (canSeal && canDismantle)
                 {
                     uint refund = SkillCraftModels.DismantleRefundOf(state, book);
-                    Button(bookList, "BookLearn_" + book.BookId, "研习", 10, y + 75, 320,
+                    Button(bookList, "BookLearn_" + book.BookId, UiText.Get(UiTextIds.UI_SKILLS_0167), 10, y + 75, 320,
                         () => _client?.LearnBook(book.BookId, _learnPetId), true, !bookLocked);
-                    Button(bookList, "BookSeal_" + book.BookId, "封卷入包", 345, y + 75, 360,
+                    Button(bookList, "BookSeal_" + book.BookId, UiText.Get(UiTextIds.UI_SKILLS_0168), 345, y + 75, 360,
                         () => _client?.SealBook(book.BookId), false, !bookLocked);
-                    Button(bookList, "BookDismantle_" + book.BookId, $"拆页(返{refund})", 720, y + 75, 400,
+                    Button(bookList, "BookDismantle_" + book.BookId, UiText.Format(UiTextIds.UI_SKILLS_0169,refund), 720, y + 75, 400,
                         () => { _dismantleConfirmBookId = book.BookId; Render(); }, false, !bookLocked);
                 }
                 else
                 {
-                    Button(bookList, "BookLearn_" + book.BookId, "研习", 10, y + 75, 480,
+                    Button(bookList, "BookLearn_" + book.BookId, UiText.Get(UiTextIds.UI_SKILLS_0167), 10, y + 75, 480,
                         () => _client?.LearnBook(book.BookId, _learnPetId), true, !bookLocked);
                     if (canDismantle)
                     {
                         uint refund = SkillCraftModels.DismantleRefundOf(state, book);
-                        Button(bookList, "BookDismantle_" + book.BookId, $"拆页（返{refund}残页）", 520, y + 75, 580,
+                        Button(bookList, "BookDismantle_" + book.BookId, UiText.Format(UiTextIds.UI_SKILLS_0170,refund), 520, y + 75, 580,
                             () => { _dismantleConfirmBookId = book.BookId; Render(); }, false, !bookLocked);
                     }
                 }
@@ -506,11 +507,11 @@ namespace MmorpgClient.UI.Ugui.Skills
                     SkillCraftModels.DescribeSealedBook(sealedItem, ResolveSkillName),
                     10, y, 1120, 70, 34, true, Jade);
                 ulong sealedItemId = sealedItem.ItemId;
-                Button(bookList, "SealedBookUnseal_" + sealedItemId, "开卷入书架", 10, y + 75, 560,
+                Button(bookList, "SealedBookUnseal_" + sealedItemId, UiText.Get(UiTextIds.UI_SKILLS_0171), 10, y + 75, 560,
                     () => _client?.UnsealBook(sealedItemId), true, !bookLocked);
             }
             if (totalShelfRows == 0)
-                Label(_body, "BookshelfEmpty", "书架暂无未学技能书，可在左侧拓印制书。", 2630, 790, 1100, 160, 40, true, Muted);
+                Label(_body, "BookshelfEmpty", UiText.Get(UiTextIds.UI_SKILLS_0172), 2630, 790, 1100, 160, 40, true, Muted);
         }
 
         private void RenderProxyStallsPage()
@@ -522,13 +523,13 @@ namespace MmorpgClient.UI.Ugui.Skills
                 SeasonEconomyUiArt.CreateSlicedOrSimple(_body, "ProxySafetyBannerBg", 150, 284, 3660, 84,
                     escrowBanner, new Color(0.93f, 0.91f, 0.82f, 0.96f));
                 Label(_body, "ProxySafetyBanner",
-                    "官府托管 · 全区24小时离线代工：装备与材料全程不离身，宗师跨线/离线照常接单，95% 净银两经邮件自动入账（扣 5% 税）。",
+                    UiText.Get(UiTextIds.UI_SKILLS_0173),
                     260, 294, 3440, 64, 34, false, Jade);
             }
             else
             {
                 Label(_body, "ProxySafetyBanner",
-                    "官府托管 · 全区24小时离线代工：装备与材料全程不离身，宗师跨线/离线照常接单，95% 净银两经邮件自动入账（扣 5% 税）。",
+                    UiText.Get(UiTextIds.UI_SKILLS_0173),
                     180, 290, 3600, 80, 36, true, Jade);
             }
 
@@ -544,9 +545,9 @@ namespace MmorpgClient.UI.Ugui.Skills
                 _draftFeesInitialized = true;
             }
             string myStatus = !isMaster
-                ? "我的代打摊位：铸器或制卷达到【宗师】后自动解锁 24 小时跨线/离线开摊、名匠雅号与同队情义免税。"
-                : $"我的名匠摊位：{(state.ProxyStallOpen ? "24小时营业中（离线照常接单 · 收益走邮件）" : "未营业")} | 口碑 {state.ProxyOrdersCompleted} 单 · 极品 {state.SupremeForgedCount} · 稀世 {state.RareBooksCraftedCount}\n" +
-                  $"装备代打费 {_draftForgeFee} 银两 · 技能代制费 {_draftScrollFee} 银两 | 招牌：{SkillCraftModels.ShowcaseTagName(_draftShowcaseTag)} | 雅号：{SkillCraftModels.CraftTitleName(_draftCraftTitleId)}";
+                ? UiText.Get(UiTextIds.UI_SKILLS_0174)
+                : UiText.Format(UiTextIds.UI_SKILLS_0177,(state.ProxyStallOpen ? UiText.Get(UiTextIds.UI_SKILLS_0175) : UiText.Get(UiTextIds.UI_SKILLS_0176)),state.ProxyOrdersCompleted,state.SupremeForgedCount,state.RareBooksCraftedCount) +
+                  UiText.Format(UiTextIds.UI_SKILLS_0178,_draftForgeFee,_draftScrollFee,SkillCraftModels.ShowcaseTagName(_draftShowcaseTag),SkillCraftModels.CraftTitleName(_draftCraftTitleId));
             float myInfoX = 200f;
             if (isMaster)
             {
@@ -565,7 +566,7 @@ namespace MmorpgClient.UI.Ugui.Skills
             Label(_body, "MyProxyStallInfo", myStatus, myInfoX, 396, myInfoRight - myInfoX, 104, 34, true, isMaster ? Jade : Muted);
             if (hasUnreadDigest)
             {
-                var digestBtn = GameplayUiArt.Button(_body, "营业战报", 3370, 404, 400, 86, () =>
+                var digestBtn = GameplayUiArt.Button(_body, UiText.Get(UiTextIds.UI_SKILLS_0179), 3370, 404, 400, 86, () =>
                 {
                     _modal = CraftModal.ProxyDigest;
                     Render();
@@ -586,32 +587,32 @@ namespace MmorpgClient.UI.Ugui.Skills
             if (isMaster)
             {
                 bool busy = _client.IsBusy;
-                Button(_body, "ForgeFeeMinus", "装备费-10", 190, 512, 290, () => { _draftForgeFee = Math.Max(SkillCraftModels.ProxyFeeMinGold, _draftForgeFee - 10); Render(); }, enabled: !busy);
-                Button(_body, "ForgeFeePlus", "装备费+10", 495, 512, 290, () => { _draftForgeFee = Math.Min(SkillCraftModels.ProxyFeeMaxGold, _draftForgeFee + 10); Render(); }, enabled: !busy);
-                Button(_body, "ScrollFeeMinus", "制书费-10", 815, 512, 290, () => { _draftScrollFee = Math.Max(SkillCraftModels.ProxyFeeMinGold, _draftScrollFee - 10); Render(); }, enabled: !busy);
-                Button(_body, "ScrollFeePlus", "制书费+10", 1120, 512, 290, () => { _draftScrollFee = Math.Min(SkillCraftModels.ProxyFeeMaxGold, _draftScrollFee + 10); Render(); }, enabled: !busy);
-                Button(_body, "ShowcaseTagCycle", $"招牌:{SkillCraftModels.ShowcaseTagName(_draftShowcaseTag)}", 1440, 512, 490, () =>
+                Button(_body, "ForgeFeeMinus", UiText.Get(UiTextIds.UI_SKILLS_0180), 190, 512, 290, () => { _draftForgeFee = Math.Max(SkillCraftModels.ProxyFeeMinGold, _draftForgeFee - 10); Render(); }, enabled: !busy);
+                Button(_body, "ForgeFeePlus", UiText.Get(UiTextIds.UI_SKILLS_0181), 495, 512, 290, () => { _draftForgeFee = Math.Min(SkillCraftModels.ProxyFeeMaxGold, _draftForgeFee + 10); Render(); }, enabled: !busy);
+                Button(_body, "ScrollFeeMinus", UiText.Get(UiTextIds.UI_SKILLS_0182), 815, 512, 290, () => { _draftScrollFee = Math.Max(SkillCraftModels.ProxyFeeMinGold, _draftScrollFee - 10); Render(); }, enabled: !busy);
+                Button(_body, "ScrollFeePlus", UiText.Get(UiTextIds.UI_SKILLS_0183), 1120, 512, 290, () => { _draftScrollFee = Math.Min(SkillCraftModels.ProxyFeeMaxGold, _draftScrollFee + 10); Render(); }, enabled: !busy);
+                Button(_body, "ShowcaseTagCycle", UiText.Format(UiTextIds.UI_SKILLS_0184,SkillCraftModels.ShowcaseTagName(_draftShowcaseTag)), 1440, 512, 490, () =>
                 {
                     _draftShowcaseTag = (_draftShowcaseTag + 1u) % (SkillCraftModels.MaxShowcaseTag + 1u);
                     Render();
                 }, enabled: !busy);
-                Button(_body, "CraftTitleCycle", $"雅号:{SkillCraftModels.CraftTitleName(_draftCraftTitleId)}", 1945, 512, 450, () =>
+                Button(_body, "CraftTitleCycle", UiText.Format(UiTextIds.UI_SKILLS_0185,SkillCraftModels.CraftTitleName(_draftCraftTitleId)), 1945, 512, 450, () =>
                 {
                     CycleUnlockedCraftTitle(state);
                     Render();
                 }, _draftCraftTitleId != 0, !busy);
-                Button(_body, "TeamFreeProxyToggle", _draftTeamFreeProxy ? "✓ 同队情义免税" : "同队免税:关", 2410, 512, 420, () =>
+                Button(_body, "TeamFreeProxyToggle", _draftTeamFreeProxy ? UiText.Get(UiTextIds.UI_SKILLS_0186) : UiText.Get(UiTextIds.UI_SKILLS_0187), 2410, 512, 420, () =>
                 {
                     _draftTeamFreeProxy = !_draftTeamFreeProxy;
                     Render();
                 }, _draftTeamFreeProxy, !busy);
-                Button(_body, "ProxyStallOpenBtn", state.ProxyStallOpen ? "保存并保持营业" : "开启代打摊位", 2850, 512, 520,
+                Button(_body, "ProxyStallOpenBtn", state.ProxyStallOpen ? UiText.Get(UiTextIds.UI_SKILLS_0188) : UiText.Get(UiTextIds.UI_SKILLS_0189), 2850, 512, 520,
                     () => _client.SetProxyStall(true, _draftForgeFee, _draftScrollFee, _draftShowcaseTag, _draftCraftTitleId, _draftTeamFreeProxy), true, !busy);
                 if (state.ProxyStallOpen)
-                    Button(_body, "ProxyStallCloseBtn", "收摊", 3390, 512, 380,
+                    Button(_body, "ProxyStallCloseBtn", UiText.Get(UiTextIds.UI_SKILLS_0190), 3390, 512, 380,
                         () => _client.SetProxyStall(false, 0, 0, _draftShowcaseTag, _draftCraftTitleId, _draftTeamFreeProxy), false, !busy);
                 else
-                    Button(_body, "ProxyProfileSaveBtn", "仅存雅号", 3390, 512, 380,
+                    Button(_body, "ProxyProfileSaveBtn", UiText.Get(UiTextIds.UI_SKILLS_0191), 3390, 512, 380,
                         () => _client.SetProxyStall(false, 0, 0, _draftShowcaseTag, _draftCraftTitleId, _draftTeamFreeProxy), false, !busy);
             }
 
@@ -628,16 +629,16 @@ namespace MmorpgClient.UI.Ugui.Skills
                 listHeight = 344f;
             }
 
-            Label(_body, "CityMastersTitle", "全区24小时营业名匠", 190, toolbarY + 2f, 440, 64, 36, color: Jade);
+            Label(_body, "CityMastersTitle", UiText.Get(UiTextIds.UI_SKILLS_0192), 190, toolbarY + 2f, 440, 64, 36, color: Jade);
             // 极品热榜与 V2 排序、筛选紧凑按钮组（使用可调高九宫格按钮，避免横向重叠）
-            CreateCompactPillButton(_body, "SortHotRank", "热榜优先", 650, toolbarY, 260, 68, () => { _stallSortMode = ProxyStallSortMode.HotRank; Render(); }, _stallSortMode == ProxyStallSortMode.HotRank);
-            CreateCompactPillButton(_body, "SortReputation", "口碑优先", 924, toolbarY, 260, 68, () => { _stallSortMode = ProxyStallSortMode.Reputation; Render(); }, _stallSortMode == ProxyStallSortMode.Reputation);
-            CreateCompactPillButton(_body, "SortSupreme", "极品最多", 1198, toolbarY, 260, 68, () => { _stallSortMode = ProxyStallSortMode.SupremeCount; Render(); }, _stallSortMode == ProxyStallSortMode.SupremeCount);
-            CreateCompactPillButton(_body, "SortLowestFee", "手工费低", 1472, toolbarY, 260, 68, () => { _stallSortMode = ProxyStallSortMode.LowestFee; Render(); }, _stallSortMode == ProxyStallSortMode.LowestFee);
-            CreateCompactPillButton(_body, "FilterAll", "全部", 1780, toolbarY, 210, 68, () => { _stallFilterMode = ProxyStallFilterMode.All; Render(); }, _stallFilterMode == ProxyStallFilterMode.All);
-            CreateCompactPillButton(_body, "FilterForge", "铸器宗师", 2004, toolbarY, 270, 68, () => { _stallFilterMode = ProxyStallFilterMode.ForgeMaster; Render(); }, _stallFilterMode == ProxyStallFilterMode.ForgeMaster);
-            CreateCompactPillButton(_body, "FilterScroll", "制卷宗师", 2288, toolbarY, 270, 68, () => { _stallFilterMode = ProxyStallFilterMode.ScrollMaster; Render(); }, _stallFilterMode == ProxyStallFilterMode.ScrollMaster);
-            CreateCompactPillButton(_body, "FilterTeamFree", "同队免税", 2572, toolbarY, 270, 68, () => { _stallFilterMode = ProxyStallFilterMode.TeamFree; Render(); }, _stallFilterMode == ProxyStallFilterMode.TeamFree);
+            CreateCompactPillButton(_body, "SortHotRank", UiText.Get(UiTextIds.UI_SKILLS_0193), 650, toolbarY, 260, 68, () => { _stallSortMode = ProxyStallSortMode.HotRank; Render(); }, _stallSortMode == ProxyStallSortMode.HotRank);
+            CreateCompactPillButton(_body, "SortReputation", UiText.Get(UiTextIds.UI_SKILLS_0194), 924, toolbarY, 260, 68, () => { _stallSortMode = ProxyStallSortMode.Reputation; Render(); }, _stallSortMode == ProxyStallSortMode.Reputation);
+            CreateCompactPillButton(_body, "SortSupreme", UiText.Get(UiTextIds.UI_SKILLS_0195), 1198, toolbarY, 260, 68, () => { _stallSortMode = ProxyStallSortMode.SupremeCount; Render(); }, _stallSortMode == ProxyStallSortMode.SupremeCount);
+            CreateCompactPillButton(_body, "SortLowestFee", UiText.Get(UiTextIds.UI_SKILLS_0196), 1472, toolbarY, 260, 68, () => { _stallSortMode = ProxyStallSortMode.LowestFee; Render(); }, _stallSortMode == ProxyStallSortMode.LowestFee);
+            CreateCompactPillButton(_body, "FilterAll", UiText.Get(UiTextIds.UI_BATTLE_0091), 1780, toolbarY, 210, 68, () => { _stallFilterMode = ProxyStallFilterMode.All; Render(); }, _stallFilterMode == ProxyStallFilterMode.All);
+            CreateCompactPillButton(_body, "FilterForge", UiText.Get(UiTextIds.UI_SKILLS_0079), 2004, toolbarY, 270, 68, () => { _stallFilterMode = ProxyStallFilterMode.ForgeMaster; Render(); }, _stallFilterMode == ProxyStallFilterMode.ForgeMaster);
+            CreateCompactPillButton(_body, "FilterScroll", UiText.Get(UiTextIds.UI_SKILLS_0082), 2288, toolbarY, 270, 68, () => { _stallFilterMode = ProxyStallFilterMode.ScrollMaster; Render(); }, _stallFilterMode == ProxyStallFilterMode.ScrollMaster);
+            CreateCompactPillButton(_body, "FilterTeamFree", UiText.Get(UiTextIds.UI_GAMEPLAY_0765), 2572, toolbarY, 270, 68, () => { _stallFilterMode = ProxyStallFilterMode.TeamFree; Render(); }, _stallFilterMode == ProxyStallFilterMode.TeamFree);
 
             var stalls = SkillCraftModels.SortAndFilterProxyStalls(_client?.ProxyStalls, _stallSortMode, _stallFilterMode);
             var list = Scroll(_body, "CityMastersViewport", 190, listTopY, 3580, listHeight, Math.Max(listHeight, stalls.Count * 165));
@@ -674,12 +675,12 @@ namespace MmorpgClient.UI.Ugui.Skills
                     SeasonEconomyUiArt.CreateSlicedOrSimple(list, "MasterFreeBadge_" + stall.MasterPlayerId,
                         1820, y + 2, 220, 48, freeProxyBadge, Color.white);
                     var freeLbl = Label(list, "MasterFreeBadgeText_" + stall.MasterPlayerId,
-                        "同队免税", 1844, y + 2, 172, 48, 28, false, SeasonEconomyUiArt.GoldText);
+                        UiText.Get(UiTextIds.UI_GAMEPLAY_0765), 1844, y + 2, 172, 48, 28, false, SeasonEconomyUiArt.GoldText);
                     freeLbl.fontStyle = TMPro.FontStyles.Bold;
                     freeLbl.alignment = TMPro.TextAlignmentOptions.Center;
                 }
                 ulong masterId = stall.MasterPlayerId;
-                Button(list, "ProxyCredit_" + masterId, "查信用", 2060, y + 5, 250, () =>
+                Button(list, "ProxyCredit_" + masterId, UiText.Get(UiTextIds.UI_JUBAOZHAI_0253), 2060, y + 5, 250, () =>
                 {
                     Hide();
                     MmorpgClient.UI.Ugui.Jubaozhai.JubaozhaiUiRoot.Instance?.OpenSellerCredit(masterId, () =>
@@ -690,7 +691,7 @@ namespace MmorpgClient.UI.Ugui.Skills
                 });
                 if (stall.ForgeMasteryTier >= SkillCraftModels.MasterTier && stall.ProxyForgeFeeGold > 0)
                 {
-                    Button(list, "ProxyEquip_" + stall.MasterPlayerId, "找他代打装备", 2330, y + 5, 570, () =>
+                    Button(list, "ProxyEquip_" + stall.MasterPlayerId, UiText.Get(UiTextIds.UI_SKILLS_0197), 2330, y + 5, 570, () =>
                     {
                         Hide();
                         RequestProxyEquipmentPolish?.Invoke(stall.MasterPlayerId);
@@ -698,7 +699,7 @@ namespace MmorpgClient.UI.Ugui.Skills
                 }
                 if (stall.ScrollMasteryTier >= SkillCraftModels.MasterTier && stall.ProxyScrollFeeGold > 0)
                 {
-                    Button(list, "ProxyScroll_" + stall.MasterPlayerId, "找他代制技能", 2925, y + 5, 570, () =>
+                    Button(list, "ProxyScroll_" + stall.MasterPlayerId, UiText.Get(UiTextIds.UI_SKILLS_0198), 2925, y + 5, 570, () =>
                     {
                         _selectedProxyMasterId = stall.MasterPlayerId;
                         _page = SkillCraftPage.Scrolls;
@@ -707,7 +708,7 @@ namespace MmorpgClient.UI.Ugui.Skills
                 }
             }
             if (stalls.Count == 0)
-                Label(_body, "CityMastersEmpty", _client?.ProxyStallsLoading == true ? "正在读取在营业名匠…" : "当前暂无宗师开设代打摊位",
+                Label(_body, "CityMastersEmpty", _client?.ProxyStallsLoading == true ? UiText.Get(UiTextIds.UI_SKILLS_0199) : UiText.Get(UiTextIds.UI_SKILLS_0200),
                     220, listTopY + 60, 2600, 120, 44, true, Muted);
         }
 
@@ -726,7 +727,7 @@ namespace MmorpgClient.UI.Ugui.Skills
             var bannerBg = SeasonEconomyUiArt.LoadCraftProxyDigestSlice("banner_hot_masters");
             SeasonEconomyUiArt.CreateSlicedOrSimple(_body, "HotMastersBannerBg", 963, 716, 2040, 78,
                 bannerBg, Jade);
-            var stripTitle = Label(_body, "HotMastersStripTitle", "西市极品热榜 Top 3 · 近24小时全区热度排行",
+            var stripTitle = Label(_body, "HotMastersStripTitle", UiText.Get(UiTextIds.UI_SKILLS_0201),
                 1090, 716, 1786, 78, 36, false, bannerBg != null ? Jade : Cream);
             stripTitle.fontStyle = TMPro.FontStyles.Bold;
             stripTitle.alignment = TMPro.TextAlignmentOptions.Center;
@@ -767,7 +768,7 @@ namespace MmorpgClient.UI.Ugui.Skills
                     rankLbl.alignment = TMPro.TextAlignmentOptions.Center;
                 }
 
-                string mName = string.IsNullOrWhiteSpace(stall.MasterName) ? $"宗师#{stall.MasterPlayerId}" : stall.MasterName;
+                string mName = string.IsNullOrWhiteSpace(stall.MasterName) ? UiText.Format(UiTextIds.UI_SKILLS_0097,stall.MasterPlayerId) : stall.MasterName;
                 string titlePrefix = stall.EquippedCraftTitleId != 0 ? SkillCraftModels.CraftTitleName(stall.EquippedCraftTitleId) + "·" : string.Empty;
                 string rankPrefix = !string.IsNullOrEmpty(rankTag) ? $"{rankTag} · " : string.Empty;
                 var nameLbl = Label(_body, "HotMasterName_" + stall.HotRank, $"{rankPrefix}{titlePrefix}{mName}",
@@ -778,17 +779,17 @@ namespace MmorpgClient.UI.Ugui.Skills
                 bool canForge = stall.ForgeMasteryTier >= SkillCraftModels.MasterTier && stall.ProxyForgeFeeGold > 0;
                 bool canScroll = stall.ScrollMasteryTier >= SkillCraftModels.MasterTier && stall.ProxyScrollFeeGold > 0;
                 string feeNote = stall.ViewerGetsFreeProxy
-                    ? "同队免税"
-                    : canForge ? $"装备 {stall.ProxyForgeFeeGold} 银"
-                    : canScroll ? $"制书 {stall.ProxyScrollFeeGold} 银" : string.Empty;
+                    ? UiText.Get(UiTextIds.UI_GAMEPLAY_0765)
+                    : canForge ? UiText.Format(UiTextIds.UI_SKILLS_0202,stall.ProxyForgeFeeGold)
+                    : canScroll ? UiText.Format(UiTextIds.UI_SKILLS_0203,stall.ProxyScrollFeeGold) : string.Empty;
                 string cardDesc = string.IsNullOrEmpty(feeNote)
-                    ? $"近24h {stall.Recent24HOrders}单 · 极品 {stall.Recent24HSupreme}件\n累计极品 {stall.SupremeForgedCount}件 · 口碑 {stall.ProxyOrdersCompleted}单"
-                    : $"近24h {stall.Recent24HOrders}单 · 极品 {stall.Recent24HSupreme}件\n累计极品 {stall.SupremeForgedCount}件 · {feeNote}";
+                    ? UiText.Format(UiTextIds.UI_SKILLS_0204,stall.Recent24HOrders,stall.Recent24HSupreme,stall.SupremeForgedCount,stall.ProxyOrdersCompleted)
+                    : UiText.Format(UiTextIds.UI_SKILLS_0205,stall.Recent24HOrders,stall.Recent24HSupreme,stall.SupremeForgedCount,feeNote);
                 Label(_body, "HotMasterInfo_" + stall.HotRank, cardDesc, cx + 174f, cardY + 84f, 640f, 82f, 26, true, Ink);
 
                 if (canForge)
                 {
-                    CreateCompactPillButton(_body, "HotMasterGo_" + stall.HotRank, "快捷代打",
+                    CreateCompactPillButton(_body, "HotMasterGo_" + stall.HotRank, UiText.Get(UiTextIds.UI_SKILLS_0206),
                         cx + 826f, cardY + 52f, 312f, 82f, () =>
                         {
                             Hide();
@@ -797,7 +798,7 @@ namespace MmorpgClient.UI.Ugui.Skills
                 }
                 else if (canScroll)
                 {
-                    CreateCompactPillButton(_body, "HotMasterGo_" + stall.HotRank, "快捷代制",
+                    CreateCompactPillButton(_body, "HotMasterGo_" + stall.HotRank, UiText.Get(UiTextIds.UI_SKILLS_0207),
                         cx + 826f, cardY + 52f, 312f, 82f, () =>
                         {
                             _selectedProxyMasterId = masterId;
@@ -836,17 +837,17 @@ namespace MmorpgClient.UI.Ugui.Skills
             {
                 var iconImg = QdaoUguiFactory.CreateImage("ProxyDigestIcon", _modalLayer, 1652, 322, 112, 112, scrollIcon, false);
                 iconImg.preserveAspect = true;
-                var titleLbl = Label(_modalLayer, "ProxyDigestTitle", "名匠离线营业战报", 1778, 330, 540, 96, 48, false, headerTitleColor);
+                var titleLbl = Label(_modalLayer, "ProxyDigestTitle", UiText.Get(UiTextIds.UI_SKILLS_0208), 1778, 330, 540, 96, 48, false, headerTitleColor);
                 titleLbl.fontStyle = TMPro.FontStyles.Bold;
             }
             else
             {
-                var titleLbl = Label(_modalLayer, "ProxyDigestTitle", "名匠离线营业战报", 1483, 330, 1000, 96, 48, false, headerTitleColor);
+                var titleLbl = Label(_modalLayer, "ProxyDigestTitle", UiText.Get(UiTextIds.UI_SKILLS_0208), 1483, 330, 1000, 96, 48, false, headerTitleColor);
                 titleLbl.fontStyle = TMPro.FontStyles.Bold;
                 titleLbl.alignment = TMPro.TextAlignmentOptions.Center;
             }
 
-            var subLbl = Label(_modalLayer, "ProxyDigestSubtitle", "离线期间，匠心未歇", 1103, 434, 1760, 44, 34, false, Jade);
+            var subLbl = Label(_modalLayer, "ProxyDigestSubtitle", UiText.Get(UiTextIds.UI_SKILLS_0209), 1103, 434, 1760, 44, 34, false, Jade);
             subLbl.alignment = TMPro.TextAlignmentOptions.Center;
 
             // 中部四项战报数据并排展示卡（复用 card_hot_master 九宫格 [36,28,36,28] 细金边底卡）
@@ -859,10 +860,10 @@ namespace MmorpgClient.UI.Ugui.Skills
             uint supreme = digest?.SupremeForgedCount ?? 0u;
             uint rare = digest?.RareBooksCraftedCount ?? 0u;
             ulong netGold = digest?.NetGoldEarned ?? 0UL;
-            DrawDigestMetricColumn("DigestColOrders", 1125, "累计成交", $"{orders} 单", null);
-            DrawDigestMetricColumn("DigestColSupreme", 1554, "极品产出", $"{supreme} 件", null);
-            DrawDigestMetricColumn("DigestColRare", 1983, "稀世撰出", $"{rare} 件", null);
-            DrawDigestMetricColumn("DigestColGold", 2412, "税后净银两", $"{netGold:N0}", "已寄往邮箱");
+            DrawDigestMetricColumn("DigestColOrders", 1125, UiText.Get(UiTextIds.UI_SKILLS_0210), UiText.Format(UiTextIds.UI_SKILLS_0211,orders), null);
+            DrawDigestMetricColumn("DigestColSupreme", 1554, UiText.Get(UiTextIds.UI_SKILLS_0212), UiText.Format(UiTextIds.UI_SKILLS_0213,supreme), null);
+            DrawDigestMetricColumn("DigestColRare", 1983, UiText.Get(UiTextIds.UI_SKILLS_0214), UiText.Format(UiTextIds.UI_SKILLS_0213,rare), null);
+            DrawDigestMetricColumn("DigestColGold", 2412, UiText.Get(UiTextIds.UI_SKILLS_0215), $"{netGold:N0}", UiText.Get(UiTextIds.UI_SKILLS_0216));
 
             var dividerColor = new Color(0.72f, 0.58f, 0.32f, 0.45f);
             for (int d = 1; d <= 3; ++d)
@@ -872,8 +873,8 @@ namespace MmorpgClient.UI.Ugui.Skills
             }
 
             string buyerLine = !string.IsNullOrWhiteSpace(digest?.LastBuyerName)
-                ? $"最近下单侠士：{digest.LastBuyerName}"
-                : "全部代打净收益（已扣 5% 税）均已安全寄往邮箱，请随时查收。";
+                ? UiText.Format(UiTextIds.UI_SKILLS_0095,digest.LastBuyerName)
+                : UiText.Get(UiTextIds.UI_SKILLS_0217);
             var buyerLbl = Label(_modalLayer, "ProxyDigestBuyer", buyerLine, 1103, 790, 1760, 54, 36, false, Ink);
             buyerLbl.alignment = TMPro.TextAlignmentOptions.Center;
 
@@ -896,7 +897,7 @@ namespace MmorpgClient.UI.Ugui.Skills
                     textW = 1326f;
                 }
                 var unlockedLbl = Label(_modalLayer, "ProxyDigestUnlockedBanner",
-                    $"新解锁零属性雅号：{string.Join("、", unlockedTitles)}",
+                    UiText.Format(UiTextIds.UI_SKILLS_0218,string.Join("、", unlockedTitles)),
                     textX, 872, textW, 112, 38, false, Jade);
                 unlockedLbl.fontStyle = TMPro.FontStyles.Bold;
                 unlockedLbl.alignment = titleBadge != null ? TMPro.TextAlignmentOptions.MidlineLeft : TMPro.TextAlignmentOptions.Center;
@@ -904,19 +905,19 @@ namespace MmorpgClient.UI.Ugui.Skills
             else
             {
                 var hintLbl = Label(_modalLayer, "ProxyDigestHint",
-                    "保持 24 小时跨线营业，累计口碑与极品数将解锁专属零属性名匠雅号。",
+                    UiText.Get(UiTextIds.UI_SKILLS_0219),
                     1103, 896, 1760, 64, 32, false, Muted);
                 hintLbl.alignment = TMPro.TextAlignmentOptions.Center;
             }
 
             bool busy = _client == null || _client.IsBusy;
-            Button(_modalLayer, "ProxyDigestAckBtn", "收下战报", 1233, 1054, 640, () =>
+            Button(_modalLayer, "ProxyDigestAckBtn", UiText.Get(UiTextIds.UI_SKILLS_0220), 1233, 1054, 640, () =>
             {
                 _modal = CraftModal.None;
                 _client?.AckProxyDigest();
                 Render();
             }, false, !busy);
-            Button(_modalLayer, "ProxyDigestAckMailBtn", "直达邮箱领银两", 1973, 1054, 760, () =>
+            Button(_modalLayer, "ProxyDigestAckMailBtn", UiText.Get(UiTextIds.UI_SKILLS_0221), 1973, 1054, 760, () =>
             {
                 _modal = CraftModal.None;
                 _client?.AckProxyDigest();
@@ -949,14 +950,14 @@ namespace MmorpgClient.UI.Ugui.Skills
             var state = _client?.State;
             var book = state?.SkillBooks.FirstOrDefault(b => b.BookId == _dismantleConfirmBookId);
             uint refund = SkillCraftModels.DismantleRefundOf(state, book);
-            Label(_modalLayer, "DismantleConfirmTitle", "确认拆解技能书", 900, 420, 2160, 90, 60, color: Jade);
+            Label(_modalLayer, "DismantleConfirmTitle", UiText.Get(UiTextIds.UI_SKILLS_0222), 900, 420, 2160, 90, 60, color: Jade);
             Label(_modalLayer, "DismantleConfirmBody",
-                book == null ? "该技能书已不在书架中。" :
-                $"确定拆解【{ResolveSkillName(book.SkillTableId)}】？\n将固定返还 {refund} 张通用悟道残页（新老常规卷宗通用）。",
+                book == null ? UiText.Get(UiTextIds.UI_SKILLS_0223) :
+                UiText.Format(UiTextIds.UI_SKILLS_0224,ResolveSkillName(book.SkillTableId),refund),
                 900, 560, 2160, 320, 44, true, Ink);
-            Button(_modalLayer, "DismantleCancel", "取消", 1040, 1020, 680,
+            Button(_modalLayer, "DismantleCancel", UiText.Get(UiTextIds.COMMON_CANCEL), 1040, 1020, 680,
                 () => { _dismantleConfirmBookId = 0; _modal = CraftModal.None; Render(); });
-            Button(_modalLayer, "DismantleConfirm", "确认拆页", 2160, 1020, 680, () =>
+            Button(_modalLayer, "DismantleConfirm", UiText.Get(UiTextIds.UI_SKILLS_0225), 2160, 1020, 680, () =>
             {
                 ulong id = _dismantleConfirmBookId;
                 _dismantleConfirmBookId = 0;
@@ -985,15 +986,15 @@ namespace MmorpgClient.UI.Ugui.Skills
                     if (names.Count < 8) names.Add(ResolveSkillName(b.SkillTableId));
                 }
             }
-            string previewNames = names.Count > 0 ? string.Join("、", names) + (_batchDismantleIds.Count > names.Count ? " 等" : string.Empty) : "无";
-            Label(_modalLayer, "BatchDismantleTitle", "批量拆解多余常规技能书", 900, 390, 2160, 90, 56, color: Jade);
+            string previewNames = names.Count > 0 ? string.Join("、", names) + (_batchDismantleIds.Count > names.Count ? UiText.Get(UiTextIds.UI_SKILLS_0226) : string.Empty) : UiText.Get(UiTextIds.GAME_BATTLE_0175);
+            Label(_modalLayer, "BatchDismantleTitle", UiText.Get(UiTextIds.UI_SKILLS_0227), 900, 390, 2160, 90, 56, color: Jade);
             Label(_modalLayer, "BatchDismantleBody",
-                $"已安全筛选 {_batchDismantleIds.Count} 本多余常规书（仅含已习得或书架重复书，绝不误拆孤本未学书与稀世绝学）：\n{previewNames}\n\n" +
-                $"确认拆解后将一次性返还 {totalRefund} 张绑定通用悟道残页。",
+                UiText.Format(UiTextIds.UI_SKILLS_0228,_batchDismantleIds.Count,previewNames) +
+                UiText.Format(UiTextIds.UI_SKILLS_0229,totalRefund),
                 900, 520, 2160, 420, 38, true, Ink);
-            Button(_modalLayer, "BatchDismantleCancel", "取消", 1040, 1050, 680,
+            Button(_modalLayer, "BatchDismantleCancel", UiText.Get(UiTextIds.COMMON_CANCEL), 1040, 1050, 680,
                 () => { _batchDismantleIds.Clear(); _modal = CraftModal.None; Render(); });
-            Button(_modalLayer, "BatchDismantleConfirm", "确认一键拆页", 2160, 1050, 680, () =>
+            Button(_modalLayer, "BatchDismantleConfirm", UiText.Get(UiTextIds.UI_SKILLS_0230), 2160, 1050, 680, () =>
             {
                 var ids = _batchDismantleIds.ToList();
                 _batchDismantleIds.Clear();
@@ -1009,9 +1010,9 @@ namespace MmorpgClient.UI.Ugui.Skills
             shade.color = new Color(.02f, .07f, .055f, .85f);
             shade.raycastTarget = true;
             Panel(_modalLayer, "BuildAdvisorPaper", 360, 160, 3240, 1260, true);
-            Label(_modalLayer, "BuildAdvisorTitle", "典籍藏经阁 · 六大流派缺书体检（点击缺书直跳定向拓印）",
+            Label(_modalLayer, "BuildAdvisorTitle", UiText.Get(UiTextIds.UI_SKILLS_0231),
                 460, 220, 2400, 80, 46, color: Jade);
-            Button(_modalLayer, "BuildAdvisorClose", "关闭", 3120, 210, 380,
+            Button(_modalLayer, "BuildAdvisorClose", UiText.Get(UiTextIds.COMMON_CLOSE), 3120, 210, 380,
                 () => { _modal = CraftModal.None; Render(); });
 
             var state = _client?.State;
@@ -1021,12 +1022,12 @@ namespace MmorpgClient.UI.Ugui.Skills
             {
                 var adv = advices[i];
                 float y = i * 225;
-                string head = $"{adv.Archetype.Name}（{adv.UnlockedCount}/{adv.Archetype.SkillIds.Length} 已解锁） — {adv.Archetype.Summary}";
+                string head = UiText.Format(UiTextIds.UI_SKILLS_0232,adv.Archetype.Name,adv.UnlockedCount,adv.Archetype.SkillIds.Length,adv.Archetype.Summary);
                 Label(list, "BuildArchHead_" + i, head, 15, y + 6, 3000, 56, 34, false,
                     adv.MissingSkills.Count == 0 ? SeasonEconomyUiArt.GoldHighlight : Jade);
                 if (adv.MissingSkills.Count == 0)
                 {
-                    Label(list, "BuildArchComplete_" + i, "✓ 该流派核心技能已全部解锁！", 15, y + 72, 1600, 64, 32, false, Jade);
+                    Label(list, "BuildArchComplete_" + i, UiText.Get(UiTextIds.UI_SKILLS_0233), 15, y + 72, 1600, 64, 32, false, Jade);
                 }
                 else
                 {
@@ -1036,7 +1037,7 @@ namespace MmorpgClient.UI.Ugui.Skills
                         string scrollName = SkillCraftModels.ScrollNameOf(state, miss.ScrollId);
                         uint targetScroll = miss.ScrollId;
                         uint targetSkill = miss.SkillId;
-                        Button(list, $"BuildMiss_{i}_{targetSkill}", $"缺:{ResolveSkillName(targetSkill)}({scrollName})",
+                        Button(list, $"BuildMiss_{i}_{targetSkill}", UiText.Format(UiTextIds.UI_SKILLS_0234,ResolveSkillName(targetSkill),scrollName),
                             15 + m * 600, y + 74, 580, () =>
                             {
                                 _modal = CraftModal.None;
@@ -1059,13 +1060,13 @@ namespace MmorpgClient.UI.Ugui.Skills
                 SeasonEconomyUiArt.CreateSlicedOrSimple(_body, "WantedSafetyBannerBg", 150, 284, 3660, 84,
                     escrowBanner, new Color(0.93f, 0.91f, 0.82f, 0.96f));
                 Label(_body, "WantedSafetyBanner",
-                    "西市封卷悬赏求书板（全服可见）：发榜托管流通银两，托管中与挂榜中可撤单全额退回；揭榜交背包【3414 封卷道籍】或书架未绑常规书（自动先封卷），先书后款，成交扣 5% 银两税，发榜人收到背包里的封卷道籍。",
+                    UiText.Get(UiTextIds.UI_SKILLS_0235),
                     220, 294, 3520, 64, 30, false, Jade);
             }
             else
             {
                 Label(_body, "WantedSafetyBanner",
-                    "西市封卷悬赏求书板（全服可见）：发榜托管流通银两，挂榜中可撤单全额退回；揭榜交背包封卷或书架未绑常规书，先书后款（扣 5% 税）。",
+                    UiText.Get(UiTextIds.UI_SKILLS_0236),
                     180, 290, 3600, 76, 34, true, Jade);
             }
 
@@ -1084,13 +1085,13 @@ namespace MmorpgClient.UI.Ugui.Skills
 
             Panel(_body, "PostWantedPaper", 130, 385, 1980, 360);
             Label(_body, "PostWantedTitle",
-                $"发布常规技能求书单（持有流通银两：{state?.GoldBalance ?? 0} · 范围 100–50000）",
+                UiText.Format(UiTextIds.UI_SKILLS_0237,state?.GoldBalance ?? 0),
                 190, 412, 1860, 62, 34, color: Jade);
             // 发榜或揭榜之后等服务端结论期间,悬赏页的写按钮一并锁住。
             bool writeLocked = _client == null || _client.IsBusy || _client.HasPendingWrite || state == null
                 || _client.WantedFollowUpActive;
             var myOrders = _client?.MyWantedOrders.ToList() ?? new List<global::Trade.WantedSkillBookOrderView>();
-            Button(_body, "WantedSkillPrev", "←换技", 190, 488, 250, () =>
+            Button(_body, "WantedSkillPrev", UiText.Get(UiTextIds.UI_SKILLS_0238), 190, 488, 250, () =>
             {
                 if (regularSkills.Count == 0) return;
                 int idx = regularSkills.IndexOf(_wantedSkillId);
@@ -1098,58 +1099,58 @@ namespace MmorpgClient.UI.Ugui.Skills
                 Render();
             }, enabled: regularSkills.Count > 1 && !writeLocked);
             Label(_body, "WantedSkillCurrent",
-                _wantedSkillId != 0 ? $"求购：{ResolveSkillName(_wantedSkillId)}" : "暂无常规技能可选",
+                _wantedSkillId != 0 ? UiText.Format(UiTextIds.UI_SKILLS_0239,ResolveSkillName(_wantedSkillId)) : UiText.Get(UiTextIds.UI_SKILLS_0240),
                 455, 502, 580, 66, 34, false, Ink);
-            Button(_body, "WantedSkillNext", "换技→", 1045, 488, 250, () =>
+            Button(_body, "WantedSkillNext", UiText.Get(UiTextIds.UI_SKILLS_0241), 1045, 488, 250, () =>
             {
                 if (regularSkills.Count == 0) return;
                 int idx = regularSkills.IndexOf(_wantedSkillId);
                 _wantedSkillId = regularSkills[(idx + 1) % regularSkills.Count];
                 Render();
             }, enabled: regularSkills.Count > 1 && !writeLocked);
-            Button(_body, "WantedSigToggle", _wantedRequireMasterSig ? "✓ 仅收宗师署名" : "不限宗师署名",
+            Button(_body, "WantedSigToggle", _wantedRequireMasterSig ? UiText.Get(UiTextIds.UI_SKILLS_0242) : UiText.Get(UiTextIds.UI_SKILLS_0243),
                 1320, 488, 730, () => { _wantedRequireMasterSig = !_wantedRequireMasterSig; Render(); },
                 _wantedRequireMasterSig, !writeLocked);
 
-            Button(_body, "WantedGoldMinus", "悬赏-100", 190, 610, 310, () =>
+            Button(_body, "WantedGoldMinus", UiText.Get(UiTextIds.UI_SKILLS_0244), 190, 610, 310, () =>
             {
                 _wantedRewardGold = _wantedRewardGold > SkillCraftModels.WantedOrderMinGold + 100
                     ? _wantedRewardGold - 100 : SkillCraftModels.WantedOrderMinGold;
                 Render();
             }, enabled: !writeLocked);
-            Label(_body, "WantedGoldValue", $"悬赏 {_wantedRewardGold} 银两", 515, 626, 440, 66, 34, false, Jade);
-            Button(_body, "WantedGoldPlus", "悬赏+100", 965, 610, 310, () =>
+            Label(_body, "WantedGoldValue", UiText.Format(UiTextIds.UI_SKILLS_0245,_wantedRewardGold), 515, 626, 440, 66, 34, false, Jade);
+            Button(_body, "WantedGoldPlus", UiText.Get(UiTextIds.UI_SKILLS_0246), 965, 610, 310, () =>
             {
                 _wantedRewardGold = Math.Min(SkillCraftModels.WantedOrderMaxGold, _wantedRewardGold + 100);
                 Render();
             }, enabled: !writeLocked);
             bool canPost = !writeLocked && _wantedSkillId != 0 && SkillCraftModels.IsValidWantedRewardGold(_wantedRewardGold)
                 && state.GoldBalance >= _wantedRewardGold && myOrders.Count < SkillCraftModels.MaxActiveWantedOrders;
-            Button(_body, "PostWantedSubmitBtn", "发榜托管求书", 1320, 610, 730,
+            Button(_body, "PostWantedSubmitBtn", UiText.Get(UiTextIds.UI_SKILLS_0247), 1320, 610, 730,
                 () => _client?.PostWantedOrder(_wantedSkillId, _wantedRewardGold, _wantedRequireMasterSig), true, canPost);
 
             Panel(_body, "MyWantedPaper", 2140, 385, 1690, 360);
-            Label(_body, "MyWantedTitle", $"我的悬赏（{myOrders.Count}/{SkillCraftModels.MaxActiveWantedOrders}）",
+            Label(_body, "MyWantedTitle", UiText.Format(UiTextIds.UI_SKILLS_0248,myOrders.Count,SkillCraftModels.MaxActiveWantedOrders),
                 2200, 412, 1560, 62, 34, color: Jade);
             for (int i = 0; i < myOrders.Count && i < 3; ++i)
             {
                 var ord = myOrders[i];
                 float y = 480 + i * 86;
                 Label(_body, "MyWantedLine_" + ord.OrderId,
-                    $"[{SkillCraftModels.DescribeWantedPhase(ord.Phase)}] 求【{SkillCraftModels.ResolveWantedSkillName(ord, ResolveSkillName)}】{(ord.RequireMasterSignature ? "[须署名]" : "")} · {ord.RewardGold} 银",
+                    UiText.Format(UiTextIds.UI_SKILLS_0250,SkillCraftModels.DescribeWantedPhase(ord.Phase),SkillCraftModels.ResolveWantedSkillName(ord, ResolveSkillName),(ord.RequireMasterSignature ? UiText.Get(UiTextIds.UI_SKILLS_0249) : ""),ord.RewardGold),
                     2200, y + 10, 1120, 62, 28, false, Ink);
                 string oid = ord.OrderId;
-                Button(_body, "MyWantedCancel_" + oid, "撤单全退", 3340, y, 420,
+                Button(_body, "MyWantedCancel_" + oid, UiText.Get(UiTextIds.UI_SKILLS_0251), 3340, y, 420,
                     () => _client?.CancelWantedOrder(oid), false, !writeLocked && SkillCraftModels.CanCancelWantedOrder(ord));
             }
             if (myOrders.Count == 0)
-                Label(_body, "MyWantedEmpty", "暂无挂单，可在左侧发榜求购心仪常规书。", 2200, 540, 1520, 80, 32, true, Muted);
+                Label(_body, "MyWantedEmpty", UiText.Get(UiTextIds.UI_SKILLS_0252), 2200, 540, 1520, 80, 32, true, Muted);
 
             // 下半区：全城悬赏求书板（支持背包 3414 封卷或书架未绑常规书一键揭榜）
             Panel(_body, "CityWantedPaper", 130, 765, 3700, 645);
-            Label(_body, "CityWantedTitle", "全城悬赏求书榜（有匹配的未绑封卷或书架常规书即可一键揭榜领银两）",
+            Label(_body, "CityWantedTitle", UiText.Get(UiTextIds.UI_SKILLS_0253),
                 190, 795, 2900, 66, 38, color: Jade);
-            Button(_body, "CityWantedRefreshBtn", "刷新求书榜", 3220, 785, 520,
+            Button(_body, "CityWantedRefreshBtn", UiText.Get(UiTextIds.UI_SKILLS_0254), 3220, 785, 520,
                 () => _client?.RefreshWantedOrders(), false, _client != null && !_client.WantedOrdersLoading);
 
             var allOrders = _client?.WantedOrders ?? Array.Empty<global::Trade.WantedSkillBookOrderView>();
@@ -1165,9 +1166,9 @@ namespace MmorpgClient.UI.Ugui.Skills
                     15, y + 18, 2680, 96, 32, true, Ink);
                 bool isMine = order.IsMine;
                 var match = isMine ? default : SkillCraftModels.FindMatchingFulfillSource(order, state, _bagSource?.CharacterBag);
-                string btnLabel = isMine ? "本人悬赏单" :
-                    match.SealedItemId != 0 ? "交背包封卷揭榜" :
-                    match.BookshelfBookId != 0 ? "交书架书揭榜" : "无匹配未绑书";
+                string btnLabel = isMine ? UiText.Get(UiTextIds.UI_SKILLS_0255) :
+                    match.SealedItemId != 0 ? UiText.Get(UiTextIds.UI_SKILLS_0256) :
+                    match.BookshelfBookId != 0 ? UiText.Get(UiTextIds.UI_SKILLS_0257) : UiText.Get(UiTextIds.UI_SKILLS_0258);
                 string orderId = order.OrderId;
                 Button(wantedList, $"WantedFulfill_{orderId}", btnLabel, 2730, y + 10, 790, () =>
                 {
@@ -1177,10 +1178,10 @@ namespace MmorpgClient.UI.Ugui.Skills
             }
             // 公开榜按游标分页(悬赏额从高到低),列表末尾一行续取下一页。
             if (hasMoreOrders)
-                Button(wantedList, "CityWantedMoreBtn", "加载更多悬赏", 2730, allOrders.Count * 145 + 10, 790,
+                Button(wantedList, "CityWantedMoreBtn", UiText.Get(UiTextIds.UI_SKILLS_0259), 2730, allOrders.Count * 145 + 10, 790,
                     () => _client?.RefreshWantedOrders(nextPage: true), false, !_client.WantedOrdersLoading);
             if (allOrders.Count == 0)
-                Label(_body, "CityWantedEmpty", _client?.WantedOrdersLoading == true ? "正在读取西市悬赏求书榜…" : "当前暂无悬赏求书单，可率先发榜求购心仪技能书。",
+                Label(_body, "CityWantedEmpty", _client?.WantedOrdersLoading == true ? UiText.Get(UiTextIds.UI_SKILLS_0260) : UiText.Get(UiTextIds.UI_SKILLS_0261),
                     220, 960, 2800, 120, 40, true, Muted);
         }
 
@@ -1249,7 +1250,7 @@ namespace MmorpgClient.UI.Ugui.Skills
         private static string ResolveSkillName(uint skillId)
         {
             var def = SkillUiRoot.FindPresentation(skillId);
-            return !string.IsNullOrWhiteSpace(def?.name) ? def.name : $"技能 · {skillId}";
+            return !string.IsNullOrWhiteSpace(def?.name) ? def.name : UiText.Format(UiTextIds.UI_GAMEPLAY_0445,skillId);
         }
 
         private static string ResolveSkillSummary(uint skillId)
@@ -1262,9 +1263,9 @@ namespace MmorpgClient.UI.Ugui.Skills
             if (string.IsNullOrWhiteSpace(desc)) return string.Empty;
             string scope = row == null ? string.Empty : row.CasterMask switch
             {
-                1u => "【人物专属】",
-                2u => "【灵宠专属】",
-                3u => "【人宠共用】",
+                1u => UiText.Get(UiTextIds.UI_SKILLS_0262),
+                2u => UiText.Get(UiTextIds.UI_SKILLS_0263),
+                3u => UiText.Get(UiTextIds.UI_SKILLS_0264),
                 _ => string.Empty,
             };
             return scope + desc;

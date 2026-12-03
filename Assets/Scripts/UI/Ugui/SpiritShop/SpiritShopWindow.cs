@@ -9,6 +9,7 @@ using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
 using static MmorpgClient.UI.Ugui.Gameplay.GameplayUiArt;
+using MmorpgClient.Localization;
 
 namespace MmorpgClient.UI.Ugui.SpiritShop
 {
@@ -86,7 +87,7 @@ namespace MmorpgClient.UI.Ugui.SpiritShop
             _frame = QdaoUguiFactory.CreateCenteredRect("SpiritShopFrame", _root, FrameWidth, FrameHeight);
             var shell = QdaoWindowShellV3.MountCenteredOnFrame(
                 _frame, FrameWidth, FrameHeight, QdaoWindowShellKind.ShopTreasure, 1044f,
-                "灵石百宝阁", Hide,
+                UiText.Get(UiTextIds.UI_SPIRITSHOP_0001), Hide,
                 shellObjectName: "SpiritShopFrameBg",
                 titleObjectName: "SpiritShopTitleText",
                 closeButtonName: CloseButtonName,
@@ -96,7 +97,7 @@ namespace MmorpgClient.UI.Ugui.SpiritShop
                 CreateSkinOrFallbackArt(_frame, "SpiritShopFrameBg", "ui/window_frame", "main_frame", 0f, 0f, FrameWidth, FrameHeight);
                 bool hasDedicatedTitlePlate = LoadOptionalSkin("ui/title_plate") != null;
                 var plaque = CreateSkinOrFallbackArt(_frame, "SpiritShopTitlePlaque", "ui/title_plate", "title_plate", 56f, -20f, 480f, 110f);
-                var title = Text(plaque.transform, "灵石百宝阁",
+                var title = Text(plaque.transform, UiText.Get(UiTextIds.UI_SPIRITSHOP_0001),
                     hasDedicatedTitlePlate ? 76f : 32f,
                     hasDedicatedTitlePlate ? 24f : 10f,
                     hasDedicatedTitlePlate ? 328f : 416f,
@@ -106,17 +107,17 @@ namespace MmorpgClient.UI.Ugui.SpiritShop
                     alignment: TextAlignmentOptions.Center);
                 title.fontStyle = FontStyles.Bold;
                 title.raycastTarget = false;
-                var fallbackClose = Button(_frame, "关闭", 1708f, 30f, 110f, 68f, Hide, fontSize: 26f);
+                var fallbackClose = Button(_frame, UiText.Get(UiTextIds.COMMON_CLOSE), 1708f, 30f, 110f, 68f, Hide, fontSize: 26f);
                 fallbackClose.name = CloseButtonName;
             }
 
             // 双余额独立展示：严禁把绑定灵石混算成可购买额度（V-4）；统一排在居中翠玉匾下方宣纸顶栏，零重叠
-            _diamondText = Text(_frame, "灵石：0", 56f, 94f, 268f, 42f, 26f, Ink);
+            _diamondText = Text(_frame, UiText.Get(UiTextIds.UI_SPIRITSHOP_0002), 56f, 94f, 268f, 42f, 26f, Ink);
             _diamondText.name = "SpiritShopDiamondBalance";
             _diamondText.fontStyle = FontStyles.Bold;
             _diamondText.raycastTarget = false;
 
-            _bindDiamondText = Text(_frame, "绑定灵石：0（活动赠送，不可用于官方直售）", 332f, 98f, 650f, 34f, 20f, Muted);
+            _bindDiamondText = Text(_frame, UiText.Get(UiTextIds.UI_SPIRITSHOP_0003), 332f, 98f, 650f, 34f, 20f, Muted);
             _bindDiamondText.name = "SpiritShopBindDiamondBalance";
             _bindDiamondText.enableAutoSizing = true;
             _bindDiamondText.fontSizeMin = 15f;
@@ -137,11 +138,11 @@ namespace MmorpgClient.UI.Ugui.SpiritShop
 
             var rechargeSprite = LoadOptionalSkin("ui/btn_recharge_gold");
             _rechargeButton = rechargeSprite != null
-                ? CreateOptionalButton(_frame, RechargeButtonName, "充值灵石", 1326f, 90f, 230f, 52f, rechargeSprite, HandleRechargeClicked, Ink, 25f)
-                : Button(_frame, "充值灵石", 1326f, 90f, 230f, 52f, HandleRechargeClicked, primary: true, fontSize: 25f);
+                ? CreateOptionalButton(_frame, RechargeButtonName, UiText.Get(UiTextIds.UI_SPIRITSHOP_0004), 1326f, 90f, 230f, 52f, rechargeSprite, HandleRechargeClicked, Ink, 25f)
+                : Button(_frame, UiText.Get(UiTextIds.UI_SPIRITSHOP_0004), 1326f, 90f, 230f, 52f, HandleRechargeClicked, primary: true, fontSize: 25f);
             _rechargeButton.name = RechargeButtonName;
 
-            var refreshBtn = Button(_frame, "刷新", 1570f, 90f, 126f, 52f, () => _client?.RequestInfo(force: true), fontSize: 24f);
+            var refreshBtn = Button(_frame, UiText.Get(UiTextIds.UI_BATTLE_0456), 1570f, 90f, 126f, 52f, () => _client?.RequestInfo(force: true), fontSize: 24f);
             refreshBtn.name = RefreshButtonName;
 
             // 顶部分页：1 首套提速 / 2 精进配套 / 3 外观便利 / 4 节庆特惠（平时无限时商品自动隐藏）
@@ -181,7 +182,7 @@ namespace MmorpgClient.UI.Ugui.SpiritShop
             var modalFrame = QdaoUguiFactory.CreateCenteredRect("SpiritShopConfirmFrame", _confirmOverlay, 960f, 620f);
             var confirmShell = QdaoWindowShellV3.MountCenteredOnFrame(
                 modalFrame, 960f, 620f, QdaoWindowShellKind.CoreHub, 740f,
-                "确认购买", CloseConfirmModal,
+                UiText.Get(UiTextIds.UI_GAMEPLAY_1035), CloseConfirmModal,
                 shellObjectName: "SpiritShopConfirmBg",
                 titleObjectName: "SpiritShopConfirmTitle",
                 closeButtonName: "SpiritShopConfirmClose",
@@ -193,7 +194,7 @@ namespace MmorpgClient.UI.Ugui.SpiritShop
             else
             {
                 CreateSkinOrFallbackArt(modalFrame, "SpiritShopConfirmBg", "ui/window_frame", "main_frame", 0f, 0f, 960f, 620f);
-                _confirmTitle = Text(modalFrame, "确认购买", 56f, 32f, 848f, 52f, 36f, Ink, alignment: TextAlignmentOptions.Center);
+                _confirmTitle = Text(modalFrame, UiText.Get(UiTextIds.UI_GAMEPLAY_1035), 56f, 32f, 848f, 52f, 36f, Ink, alignment: TextAlignmentOptions.Center);
                 _confirmTitle.raycastTarget = false;
             }
 
@@ -206,7 +207,7 @@ namespace MmorpgClient.UI.Ugui.SpiritShop
             _confirmNotice = Text(modalFrame, "", 64f, 430f, 832f, 76f, 23f, DangerInk, wrap: true);
             _confirmNotice.raycastTarget = false;
 
-            var cancelBtn = Button(modalFrame, "取消", 64f, 518f, 230f, 74f, CloseConfirmModal, fontSize: 28f);
+            var cancelBtn = Button(modalFrame, UiText.Get(UiTextIds.COMMON_CANCEL), 64f, 518f, 230f, 74f, CloseConfirmModal, fontSize: 28f);
             cancelBtn.name = ConfirmCancelButtonName;
 
             Action confirmRechargeClick = () =>
@@ -215,16 +216,16 @@ namespace MmorpgClient.UI.Ugui.SpiritShop
                 HandleRechargeClicked();
             };
             _confirmRechargeButton = rechargeSprite != null
-                ? CreateOptionalButton(modalFrame, ConfirmRechargeButtonName, "前往充值", 320f, 518f, 250f, 74f,
+                ? CreateOptionalButton(modalFrame, ConfirmRechargeButtonName, UiText.Get(UiTextIds.UI_SPIRITSHOP_0005), 320f, 518f, 250f, 74f,
                     rechargeSprite, confirmRechargeClick, Ink, 26f)
-                : Button(modalFrame, "前往充值", 320f, 518f, 250f, 74f, confirmRechargeClick, fontSize: 26f);
+                : Button(modalFrame, UiText.Get(UiTextIds.UI_SPIRITSHOP_0005), 320f, 518f, 250f, 74f, confirmRechargeClick, fontSize: 26f);
             _confirmRechargeButton.name = ConfirmRechargeButtonName;
 
             var confirmBuySprite = LoadOptionalSkin("ui/btn_buy_primary");
             _confirmBuyButton = confirmBuySprite != null
-                ? CreateOptionalButton(modalFrame, ConfirmBuyButtonName, "确认购买", 596f, 518f, 300f, 74f,
+                ? CreateOptionalButton(modalFrame, ConfirmBuyButtonName, UiText.Get(UiTextIds.UI_GAMEPLAY_1035), 596f, 518f, 300f, 74f,
                     confirmBuySprite, ExecuteConfirmBuy, Cream, 28f)
-                : Button(modalFrame, "确认购买", 596f, 518f, 300f, 74f, ExecuteConfirmBuy, primary: true, fontSize: 28f);
+                : Button(modalFrame, UiText.Get(UiTextIds.UI_GAMEPLAY_1035), 596f, 518f, 300f, 74f, ExecuteConfirmBuy, primary: true, fontSize: 28f);
             _confirmBuyButton.name = ConfirmBuyButtonName;
         }
 
@@ -308,8 +309,8 @@ namespace MmorpgClient.UI.Ugui.SpiritShop
             {
                 _activeTab = SpiritShopModels.TabStarterPacks;
             }
-            _diamondText.text = $"灵石：{(info?.DiamondBalance ?? 0).ToString(CultureInfo.InvariantCulture)}";
-            _bindDiamondText.text = $"绑定灵石：{(info?.BindDiamondBalance ?? 0).ToString(CultureInfo.InvariantCulture)}（仅活动赠送，不抵扣直售商品）";
+            _diamondText.text = UiText.Format(UiTextIds.UI_SPIRITSHOP_0006,(info?.DiamondBalance ?? 0).ToString(CultureInfo.InvariantCulture));
+            _bindDiamondText.text = UiText.Format(UiTextIds.UI_SPIRITSHOP_0007,(info?.BindDiamondBalance ?? 0).ToString(CultureInfo.InvariantCulture));
             if (_rechargeButton != null)
                 _rechargeButton.gameObject.SetActive(MmorpgClient.Game.RewardedAd.ClientDistributionPolicy.Current.IapEnabled);
             if (_adSupplyButton != null)
@@ -374,7 +375,7 @@ namespace MmorpgClient.UI.Ugui.SpiritShop
             bool isErr = _client?.StatusIsError ?? false;
             if (string.IsNullOrEmpty(msg) && _client != null && _client.InBattle)
             {
-                msg = "战斗或观战期间仅可浏览货架，无法购买商品。";
+                msg = UiText.Get(UiTextIds.UI_SPIRITSHOP_0008);
                 isErr = false;
             }
             _statusText.text = msg;
@@ -397,7 +398,7 @@ namespace MmorpgClient.UI.Ugui.SpiritShop
             }
             if (info == null)
             {
-                string tip = _client.InfoPending ? SpiritShopClient.InfoPendingMessage : "正在等待百宝阁货架同步…";
+                string tip = _client.InfoPending ? SpiritShopClient.InfoPendingMessage : UiText.Get(UiTextIds.UI_SPIRITSHOP_0009);
                 var msg = Text(_contentHost, tip, 40f, 120f, viewW - 80f, 100f, 32f, Muted, alignment: TextAlignmentOptions.Center);
                 msg.raycastTarget = false;
                 return;
@@ -445,7 +446,7 @@ namespace MmorpgClient.UI.Ugui.SpiritShop
             var items = SpiritShopModels.CollectGoodsForTab(info, _activeTab);
             if (items.Count == 0)
             {
-                var empty = Text(content, "本分页当前暂无在售商品。", 40f, y + 60f, viewW - 80f, 80f,
+                var empty = Text(content, UiText.Get(UiTextIds.UI_SPIRITSHOP_0010), 40f, y + 60f, viewW - 80f, 80f,
                     30f, Muted, alignment: TextAlignmentOptions.Center);
                 empty.raycastTarget = false;
                 content.sizeDelta = new Vector2(viewW, Math.Max(viewH, y + 180f));
@@ -478,9 +479,9 @@ namespace MmorpgClient.UI.Ugui.SpiritShop
             banner.raycastTarget = false;
 
             uint rem = SpiritShopModels.RemainingGroupQuota(group);
-            string cycle = group.ResetKind == 1 ? "本周" : "终身";
+            string cycle = group.ResetKind == 1 ? UiText.Get(UiTextIds.GAME_SPIRITSHOP_0051) : UiText.Get(UiTextIds.GAME_SPIRITSHOP_0052);
             var title = Text(banner.transform,
-                $"{group.Name}（{cycle}共享封顶）：已购 {group.UsedWeight} / {group.MaxWeight} 份 · 还可购 {rem} 份（可自由拼单）",
+                UiText.Format(UiTextIds.UI_SPIRITSHOP_0011,group.Name,cycle,group.UsedWeight,group.MaxWeight,rem),
                 20f, 10f, w - 40f, 34f, 24f, Ink);
             title.raycastTarget = false;
 
@@ -512,15 +513,15 @@ namespace MmorpgClient.UI.Ugui.SpiritShop
             if (bgSprite != null && bgSprite.border.sqrMagnitude > 0f) card.type = Image.Type.Sliced;
             card.raycastTarget = false;
 
-            var nameTxt = Text(card.transform, "仙途轻享卡（挂机月卡） · 300 灵石", 24f, 14f, w - 340f, 40f, 28f, Ink);
+            var nameTxt = Text(card.transform, UiText.Get(UiTextIds.UI_SPIRITSHOP_0012), 24f, 14f, w - 340f, 40f, 28f, Ink);
             nameTxt.fontStyle = FontStyles.Bold;
             nameTxt.raycastTarget = false;
 
-            var descTxt = Text(card.transform, "断线原地离线托管不掉线 + 阶段二每场胜局额外解锁 1 份可交易精进材料（沿用 180 天上限）",
+            var descTxt = Text(card.transform, UiText.Get(UiTextIds.UI_SPIRITSHOP_0013),
                 24f, 58f, w - 340f, 42f, 22f, Muted);
             descTxt.raycastTarget = false;
 
-            var openBtn = Button(card.transform, "前往月卡详情", w - 286f, 22f, 260f, 68f, HandleOpenAfkPassClicked,
+            var openBtn = Button(card.transform, UiText.Get(UiTextIds.UI_SPIRITSHOP_0014), w - 286f, 22f, 260f, 68f, HandleOpenAfkPassClicked,
                 primary: true, enabled: true, fontSize: 25f);
             openBtn.name = AfkPassCardButtonName;
         }
@@ -538,15 +539,15 @@ namespace MmorpgClient.UI.Ugui.SpiritShop
 
             float textX = bannerBg != null ? w * 0.14f : 24f;
             float textW = bannerBg != null ? w * 0.45f : w - 340f;
-            var nameTxt = Text(card.transform, "留灯院创始典藏包 · Steam DLC", textX, 34f, textW, 40f, 27f, Ink);
+            var nameTxt = Text(card.transform, UiText.Get(UiTextIds.UI_SPIRITSHOP_0015), textX, 34f, textW, 40f, 27f, Ink);
             nameTxt.fontStyle = FontStyles.Bold;
             nameTxt.raycastTarget = false;
 
-            var descTxt = Text(card.transform, "含永久限定「星河初启阵纹」等纯视觉纪念收藏（零战力加成，Steam 商店激活自动到账）",
+            var descTxt = Text(card.transform, UiText.Get(UiTextIds.UI_SPIRITSHOP_0016),
                 textX, 78f, textW, 48f, 21f, Muted, wrap: true);
             descTxt.raycastTarget = false;
 
-            var previewBtn = Button(card.transform, "衣柜预览阵纹", w - 286f, 46f, 250f, 68f, () =>
+            var previewBtn = Button(card.transform, UiText.Get(UiTextIds.UI_SPIRITSHOP_0017), w - 286f, 46f, 250f, 68f, () =>
             {
                 Hide();
                 AppearanceUiRoot.Instance?.ShowPanel();
@@ -581,13 +582,13 @@ namespace MmorpgClient.UI.Ugui.SpiritShop
 
             float textX = 152f;
             float textW = w - 620f;
-            string displayName = string.IsNullOrWhiteSpace(goods.Name) ? $"商品#{goods.GoodsId}" : goods.Name;
+            string displayName = string.IsNullOrWhiteSpace(goods.Name) ? UiText.Format(UiTextIds.UI_SPIRITSHOP_0018,goods.GoodsId) : goods.Name;
             if (!string.IsNullOrWhiteSpace(goods.BadgeText))
                 displayName += $"  [{goods.BadgeText}]";
             else if (focused)
-                displayName += "  [当前急需]";
+                displayName += UiText.Get(UiTextIds.UI_SPIRITSHOP_0019);
             string discountTag = SpiritShopModels.ComputeDiscountLabel(goods.UnitPrice, goods.OriginalPrice);
-            if (!string.IsNullOrEmpty(discountTag) && !displayName.Contains("折", StringComparison.Ordinal))
+            if (!string.IsNullOrEmpty(discountTag) && !displayName.Contains(UiText.Get(UiTextIds.GAME_MYSTERYMERCHANT_0016), StringComparison.Ordinal))
                 displayName += $"  [{discountTag}]";
 
             var title = Text(card.transform, displayName, textX, 12f, textW, 38f, 28f, featured ? GoldAccent : Ink);
@@ -601,7 +602,7 @@ namespace MmorpgClient.UI.Ugui.SpiritShop
                 denseItems ? 20f : 23f, Ink, wrap: denseItems);
             itemsTxt.raycastTarget = false;
 
-            string desc = string.IsNullOrWhiteSpace(goods.Description) ? "购买后全部物品均为绑定仅自用。" : goods.Description;
+            string desc = string.IsNullOrWhiteSpace(goods.Description) ? UiText.Get(UiTextIds.UI_SPIRITSHOP_0020) : goods.Description;
             var descTxt = Text(card.transform, desc, textX, denseItems ? 100f : 92f, textW, denseItems ? 26f : 32f,
                 denseItems ? 18f : 20f, Muted);
             descTxt.raycastTarget = false;
@@ -652,12 +653,12 @@ namespace MmorpgClient.UI.Ugui.SpiritShop
             var block = SpiritShopModels.EvaluateBuy(goods, group, Math.Max(1u, qty), _client?.Ready ?? false, inBattle,
                 _client?.EstimatedServerNowMs ?? 0);
             bool canOpenConfirm = block == SpiritShopBuyBlock.None && !busy && !(_client?.RequiresReconnect ?? false);
-            string btnText = busy && _client.BuyingGoodsId == goods.GoodsId ? "购买中…"
-                : block == SpiritShopBuyBlock.SaleEnded ? "已结束"
-                : block == SpiritShopBuyBlock.GroupLimitReached || block == SpiritShopBuyBlock.LimitReached ? "已达上限"
-                : block == SpiritShopBuyBlock.InBattle ? "战斗中"
-                : SpiritShopModels.IsChooseOne(goods) ? "自选购买"
-                : "购买";
+            string btnText = busy && _client.BuyingGoodsId == goods.GoodsId ? UiText.Get(UiTextIds.UI_GAMEPLAY_1036)
+                : block == SpiritShopBuyBlock.SaleEnded ? UiText.Get(UiTextIds.GAME_FESTIVALBEAST_0125)
+                : block == SpiritShopBuyBlock.GroupLimitReached || block == SpiritShopBuyBlock.LimitReached ? UiText.Get(UiTextIds.UI_SPIRITSHOP_0021)
+                : block == SpiritShopBuyBlock.InBattle ? UiText.Get(UiTextIds.UI_SPIRITSHOP_0022)
+                : SpiritShopModels.IsChooseOne(goods) ? UiText.Get(UiTextIds.UI_SPIRITSHOP_0023)
+                : UiText.Get(UiTextIds.UI_GAMEPLAY_1034);
 
             Sprite buyBg = LoadOptionalSkin("ui/btn_buy_primary");
             var buyBtn = buyBg != null
@@ -752,14 +753,14 @@ namespace MmorpgClient.UI.Ugui.SpiritShop
             bool shortBalance = goods.CurrencyType == SpiritShopModels.CurrencyDiamond && balance < totalCost;
 
             string priceSummary = goods.OriginalPrice > goods.UnitPrice
-                ? $"{totalCost.ToString(CultureInfo.InvariantCulture)} {currencyName}（原价 <s>{(goods.OriginalPrice * _confirmCount).ToString(CultureInfo.InvariantCulture)}</s> · 当前持有：{balance.ToString(CultureInfo.InvariantCulture)}）"
-                : $"{totalCost.ToString(CultureInfo.InvariantCulture)} {currencyName}（当前持有：{balance.ToString(CultureInfo.InvariantCulture)}）";
+                ? UiText.Format(UiTextIds.UI_SPIRITSHOP_0024,totalCost.ToString(CultureInfo.InvariantCulture),currencyName,(goods.OriginalPrice * _confirmCount).ToString(CultureInfo.InvariantCulture),balance.ToString(CultureInfo.InvariantCulture))
+                : UiText.Format(UiTextIds.UI_SPIRITSHOP_0025,totalCost.ToString(CultureInfo.InvariantCulture),currencyName,balance.ToString(CultureInfo.InvariantCulture));
 
-            _confirmTitle.text = chooseOne ? $"自选购买「{goods.Name}」" : $"确认购买「{goods.Name}」";
+            _confirmTitle.text = chooseOne ? UiText.Format(UiTextIds.UI_SPIRITSHOP_0026,goods.Name) : UiText.Format(UiTextIds.UI_SPIRITSHOP_0027,goods.Name);
             _confirmBody.text =
-                $"购买份数：{_confirmCount} 份\n" +
-                (chooseOne ? $"当前已选：{itemsSummary}\n" : $"发放内容：{itemsSummary}\n") +
-                $"合计消耗：{priceSummary}";
+                UiText.Format(UiTextIds.UI_SPIRITSHOP_0028,_confirmCount) +
+                (chooseOne ? UiText.Format(UiTextIds.UI_SPIRITSHOP_0029,itemsSummary) : UiText.Format(UiTextIds.UI_SPIRITSHOP_0030,itemsSummary)) +
+                UiText.Format(UiTextIds.UI_SPIRITSHOP_0031,priceSummary);
 
             if (_confirmChoiceHost != null)
             {
@@ -767,7 +768,7 @@ namespace MmorpgClient.UI.Ugui.SpiritShop
                 _confirmChoiceHost.gameObject.SetActive(chooseOne);
                 if (chooseOne)
                 {
-                    var hint = Text(_confirmChoiceHost, "请任选 1 项奖励（买后直接发放绑定成品）：", 0f, 0f, 832f, 26f, 21f, Muted);
+                    var hint = Text(_confirmChoiceHost, UiText.Get(UiTextIds.UI_SPIRITSHOP_0032), 0f, 0f, 832f, 26f, 21f, Muted);
                     hint.raycastTarget = false;
                     Sprite activeSprite = LoadOptionalSkin("ui/tab_active") ?? Load("tab_selected");
                     Sprite normalSprite = LoadOptionalSkin("ui/tab_inactive") ?? Load("tab_normal");
@@ -797,8 +798,8 @@ namespace MmorpgClient.UI.Ugui.SpiritShop
             }
 
             _confirmNotice.text = shortBalance
-                ? "提示：当前灵石余额不足，请先点击「前往充值」补足灵石；\n全部百宝阁道具均为永久绑定仅自用（不可挂集市或交易）。"
-                : "安全提示：所购物品全部为绑定仅自用，确认价格与内容无误后点击「确认购买」。";
+                ? UiText.Get(UiTextIds.UI_SPIRITSHOP_0033)
+                : UiText.Get(UiTextIds.UI_SPIRITSHOP_0034);
 
             if (_confirmRechargeButton != null)
                 _confirmRechargeButton.gameObject.SetActive(shortBalance && MmorpgClient.Game.RewardedAd.ClientDistributionPolicy.Current.IapEnabled);

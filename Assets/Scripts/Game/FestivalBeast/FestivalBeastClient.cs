@@ -4,6 +4,7 @@ using Google.Protobuf;
 using MmorpgClient.Game.Battle;
 using MmorpgClient.Net;
 using MmorpgClient.Net.Generated;
+using MmorpgClient.Localization;
 
 namespace MmorpgClient.Game.FestivalBeast
 {
@@ -232,21 +233,21 @@ namespace MmorpgClient.Game.FestivalBeast
         {
             if (_disposed) return false;
             ObserveSession();
-            if (!Ready) { SetStatus("尚未连接到游戏。", true); return false; }
+            if (!Ready) { SetStatus(UiText.Get(UiTextIds.GAME_AFKPASS_0032), true); return false; }
 
             ulong playerId = _net.PlayerId;
             HydrateLocalRecovery(playerId);
             if (_launchInFlight || _claimInFlight) return false;
             if (_launchRecoveryBlocked)
             {
-                SetStatus("开局恢复记录损坏或无法读取，请刷新详情恢复原请求。", true);
+                SetStatus(UiText.Get(UiTextIds.GAME_FESTIVALBEAST_0001), true);
                 return false;
             }
 
             long now = _nowMs();
             if (now < _nextLaunchAtMs)
             {
-                SetStatus("操作太快，请稍候重试。", true);
+                SetStatus(UiText.Get(UiTextIds.GAME_FESTIVALBEAST_0002), true);
                 return false;
             }
 
@@ -260,7 +261,7 @@ namespace MmorpgClient.Game.FestivalBeast
             {
                 SetStatus(Detail != null && !string.IsNullOrEmpty(Detail.StartBlockReason)
                     ? Detail.StartBlockReason
-                    : "当前暂不可发起挑战，请刷新活动详情。", true);
+                    : UiText.Get(UiTextIds.GAME_FESTIVALBEAST_0003), true);
                 return false;
             }
 
@@ -280,7 +281,7 @@ namespace MmorpgClient.Game.FestivalBeast
                 {
                     _hydratedPlayerId = 0;
                     HydrateLocalRecovery(playerId);
-                    SetStatus("无法保存挑战恢复记录，本次挑战尚未发起，请刷新重试。", true);
+                    SetStatus(UiText.Get(UiTextIds.GAME_FESTIVALBEAST_0004), true);
                     return false;
                 }
             }
@@ -297,21 +298,21 @@ namespace MmorpgClient.Game.FestivalBeast
         {
             if (_disposed) return false;
             ObserveSession();
-            if (!Ready) { SetStatus("尚未连接到游戏。", true); return false; }
+            if (!Ready) { SetStatus(UiText.Get(UiTextIds.GAME_AFKPASS_0032), true); return false; }
 
             ulong playerId = _net.PlayerId;
             HydrateLocalRecovery(playerId);
             if (_claimInFlight || _launchInFlight) return false;
             if (_claimRecoveryBlocked)
             {
-                SetStatus("领奖恢复记录损坏或无法读取，请刷新详情恢复原请求。", true);
+                SetStatus(UiText.Get(UiTextIds.GAME_FESTIVALBEAST_0005), true);
                 return false;
             }
 
             long now = _nowMs();
             if (now < _nextClaimAtMs)
             {
-                SetStatus("操作太快，请稍候重试。", true);
+                SetStatus(UiText.Get(UiTextIds.GAME_FESTIVALBEAST_0002), true);
                 return false;
             }
 
@@ -325,7 +326,7 @@ namespace MmorpgClient.Game.FestivalBeast
             {
                 SetStatus(Detail != null && !string.IsNullOrEmpty(Detail.ClaimBlockReason)
                     ? Detail.ClaimBlockReason
-                    : "当前暂无可领取的神兽奖励，请刷新活动详情。", true);
+                    : UiText.Get(UiTextIds.GAME_FESTIVALBEAST_0006), true);
                 return false;
             }
 
@@ -344,7 +345,7 @@ namespace MmorpgClient.Game.FestivalBeast
                 {
                     _hydratedPlayerId = 0;
                     HydrateLocalRecovery(playerId);
-                    SetStatus("无法保存领奖恢复记录，本次领取尚未提交，请刷新重试。", true);
+                    SetStatus(UiText.Get(UiTextIds.GAME_FESTIVALBEAST_0007), true);
                     return false;
                 }
             }
@@ -460,7 +461,7 @@ namespace MmorpgClient.Game.FestivalBeast
                     if (!IsCurrent(epoch, playerId) || generation != _detailGeneration) return;
                     ++_detailGeneration;
                     _detailInFlight = false;
-                    SetStatus("暂时无法获取瑞兽迎春详情，请稍后刷新。", true);
+                    SetStatus(UiText.Get(UiTextIds.GAME_FESTIVALBEAST_0008), true);
                 });
         }
 
@@ -530,7 +531,7 @@ namespace MmorpgClient.Game.FestivalBeast
             var request = _pendingLaunchRequest.Clone();
             _launchInFlight = true;
             _nextLaunchAtMs = now + MinWriteIntervalMs;
-            SetStatus("正在准备瑞兽迎春挑战…", false);
+            SetStatus(UiText.Get(UiTextIds.GAME_FESTIVALBEAST_0009), false);
 
             _net.Call(
                 SceneActivityClientPlayerRpc.StartFestivalBeastChallengeMessageId,
@@ -566,14 +567,14 @@ namespace MmorpgClient.Game.FestivalBeast
                     // LAUNCHING / UNKNOWN / 故障码：保留原 UUID，限次退避恢复，绝不重复开局。
                     DeferLaunchRecovery(HasTip(resp.ErrorMessage)
                         ? FestivalBeastModels.DescribeTip(resp.ErrorMessage.Id, resp.RejectReason)
-                        : "挑战开局结果尚未确认，正在保留原请求重试。");
+                        : UiText.Get(UiTextIds.GAME_FESTIVALBEAST_0010));
                 },
                 err =>
                 {
                     if (!IsCurrent(epoch, playerId) || generation != _launchGeneration) return;
                     ++_launchGeneration;
                     _launchInFlight = false;
-                    DeferLaunchRecovery("网络异常，开局结果尚未确认；原请求已保留。");
+                    DeferLaunchRecovery(UiText.Get(UiTextIds.GAME_FESTIVALBEAST_0011));
                 });
         }
 
@@ -584,7 +585,7 @@ namespace MmorpgClient.Game.FestivalBeast
             var request = _pendingClaimRequest.Clone();
             _claimInFlight = true;
             _nextClaimAtMs = now + MinWriteIntervalMs;
-            SetStatus("正在领取瑞兽奖励…", false);
+            SetStatus(UiText.Get(UiTextIds.GAME_FESTIVALBEAST_0012), false);
 
             _net.Call(
                 SceneActivityClientPlayerRpc.ClaimFestivalBeastRewardMessageId,
@@ -603,7 +604,7 @@ namespace MmorpgClient.Game.FestivalBeast
                     if (claimedOutcome && resp.Durable && !HasTip(resp.ErrorMessage))
                     {
                         ClearPendingClaim(playerId);
-                        StatusMessage = "已成功领取瑞兽奖励！";
+                        StatusMessage = UiText.Get(UiTextIds.GAME_FESTIVALBEAST_0013);
                         StatusIsError = false;
                         OnChanged?.Invoke();
                         OnRewardClaimed?.Invoke(new FestivalBeastRewardClaimedEvent(
@@ -624,17 +625,17 @@ namespace MmorpgClient.Game.FestivalBeast
 
                     // 尚未确认 durable=true 或 UNKNOWN / 故障：保留原 UUID，持续收敛确认。
                     DeferClaimRecovery(claimedOutcome && !resp.Durable
-                        ? "奖励已提交正在确认落盘，请稍候…"
+                        ? UiText.Get(UiTextIds.GAME_FESTIVALBEAST_0014)
                         : HasTip(resp.ErrorMessage)
                             ? FestivalBeastModels.DescribeTip(resp.ErrorMessage.Id)
-                            : "领奖结果尚未确认，正在保留原请求恢复。");
+                            : UiText.Get(UiTextIds.GAME_FESTIVALBEAST_0015));
                 },
                 err =>
                 {
                     if (!IsCurrent(epoch, playerId) || generation != _claimGeneration) return;
                     ++_claimGeneration;
                     _claimInFlight = false;
-                    DeferClaimRecovery("网络异常，领奖结果尚未确认；原请求已保留。");
+                    DeferClaimRecovery(UiText.Get(UiTextIds.GAME_FESTIVALBEAST_0016));
                 });
         }
 

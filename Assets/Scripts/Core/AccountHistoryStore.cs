@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Security.Cryptography;
 using System.Text;
 using MmorpgClient.Net;
+using MmorpgClient.Localization;
 
 namespace MmorpgClient.Core
 {
@@ -68,14 +69,14 @@ namespace MmorpgClient.Core
         public static string MaskLabel(string rawLabel, string authType)
         {
             string normalizedType = NormalizeAuthType(authType);
-            if (normalizedType == LoginAuthTypes.Apple) return "Apple 账号";
-            if (normalizedType == LoginAuthTypes.Google) return "Google 账号";
-            if (normalizedType == LoginAuthTypes.WeChatMiniGame) return "微信账号";
-            if (normalizedType == LoginAuthTypes.DouyinMiniGame) return "抖音账号";
+            if (normalizedType == LoginAuthTypes.Apple) return UiText.Get(UiTextIds.CORE_ACCOUNTHISTORYSTORE_0001);
+            if (normalizedType == LoginAuthTypes.Google) return UiText.Get(UiTextIds.CORE_ACCOUNTHISTORYSTORE_0002);
+            if (normalizedType == LoginAuthTypes.WeChatMiniGame) return UiText.Get(UiTextIds.CORE_ACCOUNTHISTORYSTORE_0003);
+            if (normalizedType == LoginAuthTypes.DouyinMiniGame) return UiText.Get(UiTextIds.CORE_ACCOUNTHISTORYSTORE_0004);
 
             string trimmed = (rawLabel ?? string.Empty).Trim();
             if (trimmed.Length == 0)
-                return normalizedType == LoginAuthTypes.Passport ? "官方通行证" : "本地账号";
+                return normalizedType == LoginAuthTypes.Passport ? UiText.Get(UiTextIds.CORE_ACCOUNTHISTORYSTORE_0005) : UiText.Get(UiTextIds.CORE_ACCOUNTHISTORYSTORE_0006);
 
             int at = trimmed.IndexOf('@');
             if (at > 0 && at < trimmed.Length - 1)
@@ -98,12 +99,12 @@ namespace MmorpgClient.Core
 
         public static string AuthTypeDisplayName(string authType) => NormalizeAuthType(authType) switch
         {
-            LoginAuthTypes.Passport => "通行证",
+            LoginAuthTypes.Passport => UiText.Get(UiTextIds.CORE_ACCOUNTHISTORYSTORE_0007),
             LoginAuthTypes.Apple => "Apple",
             LoginAuthTypes.Google => "Google",
-            LoginAuthTypes.WeChatMiniGame => "微信",
-            LoginAuthTypes.DouyinMiniGame => "抖音",
-            _ => "游戏账号",
+            LoginAuthTypes.WeChatMiniGame => UiText.Get(UiTextIds.CORE_ACCOUNTHISTORYSTORE_0008),
+            LoginAuthTypes.DouyinMiniGame => UiText.Get(UiTextIds.CORE_ACCOUNTHISTORYSTORE_0009),
+            _ => UiText.Get(UiTextIds.CORE_ACCOUNTHISTORYSTORE_0010),
         };
 
         public List<AccountHistoryEntry> GetEntries()

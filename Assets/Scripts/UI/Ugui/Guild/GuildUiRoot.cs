@@ -13,6 +13,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
+using MmorpgClient.Localization;
 #if ENABLE_INPUT_SYSTEM
 using UnityEngine.InputSystem;
 #endif
@@ -78,7 +79,7 @@ namespace MmorpgClient.UI.Ugui.Guild
             var design = QdaoUguiFactory.CreateCenteredRect("DesignRoot", go.transform, 2560, 1080);
             _hud = QdaoUguiFactory.CreateStretch("HudRoot", design, Vector4.zero);
             QdaoUguiFactory.ConfigureHudCanvas(_hud);
-            var entry = GameplayUiArt.Button(_hud, "帮会 [G]", EntryX, EntryY,
+            var entry = GameplayUiArt.Button(_hud, UiText.Get(UiTextIds.UI_GUILD_0001), EntryX, EntryY,
                 BattleUiStyle.HudEntryWidth, BattleUiStyle.HudEntryHeight, Toggle, true, fontSize: 32);
             entry.name = "GuildEntry";
             WorldHudNavigation.Register(WorldHudEntry.Guild, (RectTransform)entry.transform, entry, entry.GetComponentInChildren<TMP_Text>());

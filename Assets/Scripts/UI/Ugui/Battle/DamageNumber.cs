@@ -5,6 +5,7 @@ using TMPro;
 using UnityEngine;
 using MmorpgClient.Game.Battle.Presentation;
 using Image = UnityEngine.UI.Image;
+using MmorpgClient.Localization;
 
 namespace MmorpgClient.UI.Ugui.Battle
 {
@@ -51,16 +52,16 @@ namespace MmorpgClient.UI.Ugui.Battle
         {
             string baseText = kind switch
             {
-                NumberKind.Miss => "闪",
+                NumberKind.Miss => UiText.Get(UiTextIds.UI_BATTLE_0451),
                 NumberKind.Heal => "+" + Math.Abs(value),
-                NumberKind.Crit => "暴击-" + Math.Abs(value),
+                NumberKind.Crit => UiText.Get(UiTextIds.UI_BATTLE_0452) + Math.Abs(value),
                 _ => "-" + Math.Abs(value),
             };
             if (kind == NumberKind.Normal || kind == NumberKind.Crit)
             {
                 // 仅作凝锋角标展示，保持服务端原始事件伤害值，绝不二次乘算 1.2。
-                if (focus == DamageNumberFocusMode.PrimaryFocus) return "凝锋 +20% " + baseText;
-                if (focus == DamageNumberFocusMode.SplashReduced) return "溅射 " + baseText;
+                if (focus == DamageNumberFocusMode.PrimaryFocus) return UiText.Get(UiTextIds.UI_BATTLE_0453) + baseText;
+                if (focus == DamageNumberFocusMode.SplashReduced) return UiText.Get(UiTextIds.UI_BATTLE_0454) + baseText;
             }
             return baseText;
         }

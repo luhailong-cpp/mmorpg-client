@@ -7,6 +7,7 @@ using MmorpgClient.UI.Ugui.Gameplay;
 using MmorpgClient.UI.Ugui.Pet;
 using UnityEngine;
 using UnityEngine.UI;
+using MmorpgClient.Localization;
 #if ENABLE_INPUT_SYSTEM
 using UnityEngine.InputSystem;
 #endif
@@ -328,14 +329,14 @@ namespace MmorpgClient.UI.Ugui.FestivalBeast
         private void HandleChallengeAdmitted(FestivalBeastLaunchEvent ev)
         {
             HideWindows();
-            BattleUiRoot.Instance?.ShowToast("已进入瑞兽迎春挑战！");
+            BattleUiRoot.Instance?.ShowToast(UiText.Get(UiTextIds.UI_FESTIVALBEAST_0015));
         }
 
         private void HandleRewardClaimed(FestivalBeastRewardClaimedEvent ev)
         {
             // 仅在 durable=true 时收到此事件；通知宠物列表刷新并提示（绝不自动顶替当前出战宝宝）。
             _game?.Pets?.RequestList();
-            BattleUiRoot.Instance?.ShowToast($"已获得春禧兽（编号 {ev.PetIdText}），已放入专属赠送位！");
+            BattleUiRoot.Instance?.ShowToast(UiText.Format(UiTextIds.UI_FESTIVALBEAST_0016,ev.PetIdText));
             RefreshMainPanel();
             if (_settlementSection != null && _settlementSection.IsVisible) RefreshSettlementSection();
         }
@@ -453,7 +454,7 @@ namespace MmorpgClient.UI.Ugui.FestivalBeast
                 var a = actors[i];
                 if (a.ActorId != actorId) continue;
                 if (!string.IsNullOrWhiteSpace(a.Name)) return a.Name;
-                return a.ActorType == global::eBattleActorType.BattleActorTypePet ? "出战宝宝" : "主角";
+                return a.ActorType == global::eBattleActorType.BattleActorTypePet ? UiText.Get(UiTextIds.UI_FESTIVALBEAST_0017) : UiText.Get(UiTextIds.UI_FESTIVALBEAST_0018);
             }
             return string.Empty;
         }
@@ -497,7 +498,7 @@ namespace MmorpgClient.UI.Ugui.FestivalBeast
                 var p = list.Pets[i];
                 if (p.PetId != list.ActivePetId) continue;
                 hasPet = true;
-                petName = !string.IsNullOrWhiteSpace(p.Name) ? p.Name : "已出战宝宝";
+                petName = !string.IsNullOrWhiteSpace(p.Name) ? p.Name : UiText.Get(UiTextIds.GAME_FESTIVALBEAST_0141);
                 bool derivedAlive = p.Derived == null || p.Derived.Health > 0UL;
                 petAlive = derivedAlive && (_client?.Detail?.StartBlockCode != global::FestivalBeastActionBlockCode.FestivalBeastBlockPetDead);
                 return;

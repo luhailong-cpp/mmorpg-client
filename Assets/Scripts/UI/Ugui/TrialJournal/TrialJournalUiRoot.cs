@@ -11,6 +11,7 @@ using MmorpgClient.UI.Ugui.Team;
 using MmorpgClient.World.Tianyong;
 using UnityEngine;
 using UnityEngine.UI;
+using MmorpgClient.Localization;
 #if ENABLE_INPUT_SYSTEM
 using UnityEngine.InputSystem;
 #endif
@@ -227,26 +228,26 @@ namespace MmorpgClient.UI.Ugui.TrialJournal
         {
             if (!string.IsNullOrEmpty(ev.GrantedAppearanceId))
             {
-                CoreGameplayUiRoot.Instance?.ShowToast("已免费永久解锁「星阵宗师」零战力专属形象！");
+                CoreGameplayUiRoot.Instance?.ShowToast(UiText.Get(UiTextIds.UI_TRIALJOURNAL_0013));
             }
             if (ev.GrantedPetCosmeticId != 0)
             {
                 string name = MmorpgClient.Table.PetCosmeticTableManager.Instance.FindById(ev.GrantedPetCosmeticId)?.Name;
-                string label = string.IsNullOrWhiteSpace(name) ? $"灵宠幻化#{ev.GrantedPetCosmeticId}" : name;
-                CoreGameplayUiRoot.Instance?.ShowToast($"已免费永久解锁「{label}」零战力专属灵宠幻化，可在衣柜「灵宠」页随时穿戴！");
+                string label = string.IsNullOrWhiteSpace(name) ? UiText.Format(UiTextIds.UI_TRIALJOURNAL_0014,ev.GrantedPetCosmeticId) : name;
+                CoreGameplayUiRoot.Instance?.ShowToast(UiText.Format(UiTextIds.UI_TRIALJOURNAL_0015,label));
             }
             if (ev.GrantedSkillVfxId != 0)
             {
                 string name = MmorpgClient.Table.SkillVfxCosmeticTableManager.Instance.FindById(ev.GrantedSkillVfxId)?.Name;
-                string label = string.IsNullOrWhiteSpace(name) ? $"技能特效#{ev.GrantedSkillVfxId}" : name;
-                CoreGameplayUiRoot.Instance?.ShowToast($"已免费永久解锁「{label}」零战力专属技能特效，可在衣柜「特效」页随时启用！");
+                string label = string.IsNullOrWhiteSpace(name) ? UiText.Format(UiTextIds.UI_TRIALJOURNAL_0016,ev.GrantedSkillVfxId) : name;
+                CoreGameplayUiRoot.Instance?.ShowToast(UiText.Format(UiTextIds.UI_TRIALJOURNAL_0017,label));
             }
             _dirty = true;
         }
 
         private void HandleArtifactRedeemed(TrialArtifactRedeemedEvent ev)
         {
-            CoreGameplayUiRoot.Instance?.ShowToast("自用法宝兑换成功，已放入人物背包。");
+            CoreGameplayUiRoot.Instance?.ShowToast(UiText.Get(UiTextIds.UI_TRIALJOURNAL_0018));
             _dirty = true;
         }
 
@@ -255,7 +256,7 @@ namespace MmorpgClient.UI.Ugui.TrialJournal
             if (entry == null || !entry.CanEnter) return;
             if (!TrialJournalModels.TryParseJumpTarget(entry.JumpTarget, out var target))
             {
-                CoreGameplayUiRoot.Instance?.ShowToast("当前试炼入口暂不可跳转。");
+                CoreGameplayUiRoot.Instance?.ShowToast(UiText.Get(UiTextIds.GAME_BATTLE_0087));
                 return;
             }
             if (target.Kind == TrialJumpKind.RankedPvp)
@@ -271,7 +272,7 @@ namespace MmorpgClient.UI.Ugui.TrialJournal
                 var travel = CityTravelUiRoot.Instance;
                 if (travel == null)
                 {
-                    CoreGameplayUiRoot.Instance?.ShowToast("世界传送模块尚未就绪，请稍候重试。");
+                    CoreGameplayUiRoot.Instance?.ShowToast(UiText.Get(UiTextIds.UI_TRIALJOURNAL_0019));
                     return;
                 }
                 if (travel.CurrentScene != target.RequiredSceneConfigId)
@@ -280,7 +281,7 @@ namespace MmorpgClient.UI.Ugui.TrialJournal
                     {
                         Hide();
                         CoreGameplayUiRoot.Instance?.ShowToast(
-                            $"正在前往{TrialJournalModels.WildSceneName(target.RequiredSceneConfigId)}，抵达后即可挑战明雷首领！");
+                            UiText.Format(UiTextIds.UI_TRIALJOURNAL_0020,TrialJournalModels.WildSceneName(target.RequiredSceneConfigId)));
                     }
                     else if (!string.IsNullOrEmpty(travelErr))
                     {
@@ -292,7 +293,7 @@ namespace MmorpgClient.UI.Ugui.TrialJournal
             var matchEntry = TeamUiRoot.Instance?.MatchEntry ?? BattleUiRoot.Instance?.MatchEntry;
             if (matchEntry == null)
             {
-                CoreGameplayUiRoot.Instance?.ShowToast("战斗匹配模块尚未就绪，请稍候重试。");
+                CoreGameplayUiRoot.Instance?.ShowToast(UiText.Get(UiTextIds.UI_GAMEPLAY_0217));
                 return;
             }
             uint appliedVow = entry.VowSupported ? (vowMask & TrialJournalModels.VowMaskAll) : 0u;
@@ -314,16 +315,16 @@ namespace MmorpgClient.UI.Ugui.TrialJournal
             var reports = BattleReportClient.Instance;
             if (reports == null)
             {
-                CoreGameplayUiRoot.Instance?.ShowToast("战报回放模块尚未就绪，请稍候重试。");
+                CoreGameplayUiRoot.Instance?.ShowToast(UiText.Get(UiTextIds.UI_SOCIAL_0146));
                 return;
             }
             if (reports.FetchReplay(battleId))
             {
-                CoreGameplayUiRoot.Instance?.ShowToast("正在拉取试炼录像…");
+                CoreGameplayUiRoot.Instance?.ShowToast(UiText.Get(UiTextIds.UI_TRIALJOURNAL_0021));
             }
             else
             {
-                CoreGameplayUiRoot.Instance?.ShowToast("已有录像正在加载中，请稍候。");
+                CoreGameplayUiRoot.Instance?.ShowToast(UiText.Get(UiTextIds.UI_SOCIAL_0148));
             }
         }
 
@@ -333,7 +334,7 @@ namespace MmorpgClient.UI.Ugui.TrialJournal
             var reports = BattleReportClient.Instance;
             if (reports == null)
             {
-                CoreGameplayUiRoot.Instance?.ShowToast("约战分享模块尚未就绪，请稍候重试。");
+                CoreGameplayUiRoot.Instance?.ShowToast(UiText.Get(UiTextIds.UI_TRIALJOURNAL_0011));
                 return;
             }
             reports.CreateTrialChallengeCard(battleId,
@@ -343,7 +344,7 @@ namespace MmorpgClient.UI.Ugui.TrialJournal
                     Hide();
                     if (SocialUiRoot.Instance == null || !SocialUiRoot.Instance.TryComposeTrialChallengeCard(draft))
                     {
-                        CoreGameplayUiRoot.Instance?.ShowToast("约战帖已生成，请打开仙友会世界频道发送。");
+                        CoreGameplayUiRoot.Instance?.ShowToast(UiText.Get(UiTextIds.UI_TRIALJOURNAL_0012));
                     }
                 },
                 err =>

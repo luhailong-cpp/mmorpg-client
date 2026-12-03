@@ -9,6 +9,7 @@ using MmorpgClient.UI.Ugui.Ranked;
 using MmorpgClient.UI.Ugui.Team;
 using TMPro;
 using UnityEngine;
+using MmorpgClient.Localization;
 
 namespace MmorpgClient.UI.Ugui.CoreLoop
 {
@@ -93,23 +94,23 @@ namespace MmorpgClient.UI.Ugui.CoreLoop
             if (phase != BattlePhase.Queued) _queuePromptDismissed = false;
             if (phase != BattlePhase.None) _confirmNoPetOpen = false;
             CoreLoopUiArt.Clear(transform);
-            CoreLoopUiArt.Frame(transform, "正式人宠会武", _root.OpenHub);
+            CoreLoopUiArt.Frame(transform, UiText.Get(UiTextIds.GAME_CORELOOP_0216), _root.OpenHub);
             SeasonEconomyUiArt.DrawSeasonLobbyTabs(transform, 2,
                 _root.OpenBossTrials, _root.OpenRotations, _root.OpenFormalPvp);
             // 顶栏右侧：复用既有论剑档案抽屉（排行榜 / 赛季记录 / 玉符与称号 / 问道名局）
             CoreLoopUiArt.Button("RankedDrawerBoard", transform, 1566, 176, 122, 60,
-                "排行榜", () => _root.OpenRankedDrawer(RankedDrawerTab.Leaderboard), true, false, 20);
+                UiText.Get(UiTextIds.UI_CORELOOP_0143), () => _root.OpenRankedDrawer(RankedDrawerTab.Leaderboard), true, false, 20);
             CoreLoopUiArt.Button("RankedDrawerRecord", transform, 1696, 176, 122, 60,
-                "赛季记录", () => _root.OpenRankedDrawer(RankedDrawerTab.SeasonRecord), true, false, 20);
+                UiText.Get(UiTextIds.UI_CORELOOP_0144), () => _root.OpenRankedDrawer(RankedDrawerTab.SeasonRecord), true, false, 20);
             CoreLoopUiArt.Button("RankedDrawerCosmetics", transform, 1826, 176, 122, 60,
-                "玉符与称号", () => _root.OpenRankedDrawer(RankedDrawerTab.Cosmetics), true, false, 20);
+                UiText.Get(UiTextIds.UI_CORELOOP_0145), () => _root.OpenRankedDrawer(RankedDrawerTab.Cosmetics), true, false, 20);
             CoreLoopUiArt.Button("RankedDrawerFeatured", transform, 1956, 176, 122, 60,
-                "问道名局", () => _root.OpenRankedDrawer(RankedDrawerTab.FeaturedBuilds), true, false, 20);
+                UiText.Get(UiTextIds.UI_CORELOOP_0146), () => _root.OpenRankedDrawer(RankedDrawerTab.FeaturedBuilds), true, false, 20);
             DrawRankedHonorBanner();
 
             DrawOwnProgressionSummary();
             var scaleHead = CoreLoopUiArt.Text("ScaleHeading", transform, 290, 488, 450, 44,
-                "选择匹配规模 · 开放态以服务端为准", 24, CoreLoopUiArt.Ink, true);
+                UiText.Get(UiTextIds.UI_CORELOOP_0147), 24, CoreLoopUiArt.Ink, true);
             scaleHead.enableAutoSizing = true;
             scaleHead.fontSizeMin = 18f;
             scaleHead.fontSizeMax = 24f;
@@ -173,9 +174,9 @@ namespace MmorpgClient.UI.Ugui.CoreLoop
             badge.gameObject.SetActive(badgeSprite != null);
 
             string tierText = progress != null
-                ? $"{RankedFormatting.TierDisplayName(tier, qualified)} · {RankedFormatting.FormatRating(progress.RatingCenti)} 分"
-                : "论剑段位同步中…";
-            string nextTier = profile != null ? profile.GetNextTierHint() : "完成 1 场有效对局即可亮段定级";
+                ? UiText.Format(UiTextIds.GAME_CORELOOP_0249,RankedFormatting.TierDisplayName(tier, qualified),RankedFormatting.FormatRating(progress.RatingCenti))
+                : UiText.Get(UiTextIds.UI_CORELOOP_0148);
+            string nextTier = profile != null ? profile.GetNextTierHint() : UiText.Get(UiTextIds.UI_CORELOOP_0149);
             float leftX = badgeSprite != null ? 394f : 310f;
             CoreLoopUiArt.Text("RankTierLine", transform, leftX, 266f, 680f, 40f,
                 tierText, 27f, CoreLoopUiArt.DeepJade, true);
@@ -187,7 +188,7 @@ namespace MmorpgClient.UI.Ugui.CoreLoop
             uint winTarget = profile?.MilestoneWinMatches ?? RankedFormatting.DefaultMilestoneWinMatches;
             string winHint = profile != null ? profile.GetWinMilestoneHint() : RankedFormatting.WinMilestoneHint(0u);
             CoreLoopUiArt.Text("OwnProgression", transform, 1086f, 264f, 1168f, 36f,
-                $"正式排位 · 本人真实养成 · 本季有效 {validMatches}/12 场（{RankedFormatting.NextMilestoneHint(validMatches)}）",
+                UiText.Format(UiTextIds.UI_CORELOOP_0150,validMatches,RankedFormatting.NextMilestoneHint(validMatches)),
                 22f, CoreLoopUiArt.DeepJade, true, false, TextAlignmentOptions.MidlineRight);
 
             // 6 胜「锋芒」进度条（接入 ranked-play-v2-ui-20261125 fangmang-progress-track.png 450x92 等比底框与 guild_progress_fill）
@@ -236,17 +237,17 @@ namespace MmorpgClient.UI.Ugui.CoreLoop
                 CoreLoopUiArt.Card(transform, "NoPetModalCard", 860f, 320f, 840f, 440f, true);
             }
             CoreLoopUiArt.Text("NoPetTitle", transform, 1056f, 336f, 448f, 78f,
-                "尚未出战灵宠", 32f, modalSprite != null ? SeasonEconomyUiArt.GoldText : CoreLoopUiArt.Warning,
+                UiText.Get(UiTextIds.UI_CORELOOP_0151), 32f, modalSprite != null ? SeasonEconomyUiArt.GoldText : CoreLoopUiArt.Warning,
                 true, false, TextAlignmentOptions.Center);
             CoreLoopUiArt.Text("NoPetBody", transform, 910f, 458f, 740f, 146f,
-                RankedFormatting.ActivePetWarning(0ul) + "\n建议先出战 1 只灵宠，再进入正式人宠会武。",
+                RankedFormatting.ActivePetWarning(0ul) + UiText.Get(UiTextIds.UI_CORELOOP_0152),
                 23f, SeasonEconomyUiArt.BattleArenaInk, false, true, TextAlignmentOptions.Center);
 
-            DrawModalButton("NoPetGoPets", 896f, 658f, 286f, 64f, "前往出战灵宠", true,
+            DrawModalButton("NoPetGoPets", 896f, 658f, 286f, 64f, UiText.Get(UiTextIds.UI_CORELOOP_0153), true,
                 () => { _confirmNoPetOpen = false; _root.OpenPets(); });
-            DrawModalButton("NoPetContinue", 1200f, 658f, 246f, 64f, "仍单人出战", false,
+            DrawModalButton("NoPetContinue", 1200f, 658f, 246f, 64f, UiText.Get(UiTextIds.UI_CORELOOP_0154), false,
                 () => { _confirmNoPetOpen = false; if (_selectedSize != 0) _core.EnterFormalPvp(_selectedSize); Refresh(); });
-            DrawModalButton("NoPetCancel", 1464f, 658f, 200f, 64f, "暂不匹配", false,
+            DrawModalButton("NoPetCancel", 1464f, 658f, 200f, 64f, UiText.Get(UiTextIds.UI_CORELOOP_0155), false,
                 () => { _confirmNoPetOpen = false; Refresh(); });
         }
 
@@ -273,7 +274,7 @@ namespace MmorpgClient.UI.Ugui.CoreLoop
 
         private void DrawOwnProgressionSummary()
         {
-            string equipSummary = "装备待同步";
+            string equipSummary = UiText.Get(UiTextIds.UI_CORELOOP_0156);
             if (_game.Features?.Equipment?.Layout != null)
             {
                 var wornSlots = EquipBagModel.Slots(_game.Features.Equipment);
@@ -286,10 +287,10 @@ namespace MmorpgClient.UI.Ugui.CoreLoop
                     ++count;
                     totalEnhance += item.EnhanceLevel;
                 }
-                equipSummary = count == 0 ? "本人装备 · 暂未穿戴"
-                    : $"已穿戴 {count} 件 · 平均强化 +{(float)totalEnhance / count:0.0}";
+                equipSummary = count == 0 ? UiText.Get(UiTextIds.UI_CORELOOP_0157)
+                    : UiText.Format(UiTextIds.UI_CORELOOP_0158,count,(float)totalEnhance / count);
             }
-            string petSummary = "出战宝宝待同步";
+            string petSummary = UiText.Get(UiTextIds.UI_CORELOOP_0159);
             bool missingActivePet = false;
             var pets = _game.Pets?.Pets;
             if (pets != null)
@@ -297,13 +298,13 @@ namespace MmorpgClient.UI.Ugui.CoreLoop
                 if (pets.ActivePetId == 0)
                 {
                     missingActivePet = true;
-                    petSummary = "未出战灵宠 · 将少 1 行动单位";
+                    petSummary = UiText.Get(UiTextIds.UI_CORELOOP_0160);
                 }
                 else
                 {
                     for (int i = 0; i < pets.Pets.Count; ++i)
                         if (pets.Pets[i].PetId == pets.ActivePetId)
-                        { petSummary = "出战宝宝 · " + pets.Pets[i].Name; break; }
+                        { petSummary = UiText.Get(UiTextIds.UI_CORELOOP_0161) + pets.Pets[i].Name; break; }
                 }
             }
             var seasonSnap = _game.Season?.Snapshot;
@@ -312,8 +313,8 @@ namespace MmorpgClient.UI.Ugui.CoreLoop
                 ? seasonSnap.WeeklyAffix.Name
                 : SeasonModels.DescribeWeeklyAffixShort(seasonSnap?.WeeklyAffix?.AffixId ?? 0u);
             string sealSummary = seal != null
-                ? (string.IsNullOrEmpty(affixName) ? "赛季印 · " + seal.Name : $"赛季印 · {seal.Name} | {affixName}")
-                : "赛季印待同步";
+                ? (string.IsNullOrEmpty(affixName) ? UiText.Get(UiTextIds.UI_CORELOOP_0162) + seal.Name : UiText.Format(UiTextIds.UI_CORELOOP_0163,seal.Name,affixName))
+                : UiText.Get(UiTextIds.GAME_CORELOOP_0252);
             DrawSummary("Equipment", 305, equipSummary, _root.OpenEquipment);
             DrawSummary("Pet", 970, petSummary, _root.OpenPets, missingActivePet);
             DrawSummary("Seal", 1635, sealSummary, _root.OpenSeasonSeal);
@@ -325,7 +326,7 @@ namespace MmorpgClient.UI.Ugui.CoreLoop
             CoreLoopUiArt.Text(key + "Text", transform, x + 22, 387, 450, 65,
                 value, 25, warn ? CoreLoopUiArt.Warning : CoreLoopUiArt.Ink, true, true);
             CoreLoopUiArt.Button(key + "Open", transform, x + 475, 395, 125, 52,
-                warn ? "去出战" : "查看", open, true, warn, 22);
+                warn ? UiText.Get(UiTextIds.UI_CORELOOP_0164) : UiText.Get(UiTextIds.UI_CORELOOP_0100), open, true, warn, 22);
         }
 
         private void DrawQueueStatusAndActions(BattlePhase phase)
@@ -343,12 +344,12 @@ namespace MmorpgClient.UI.Ugui.CoreLoop
             // 匹配等待进度条（对齐 03-formal-pvp-lobby.png）
             CoreLoopUiArt.Card(transform, "QueuePanel", 280, 774, 1340, 186);
             string spread = queue != null && queue.CurrentRatingSpread > 0u
-                ? $" · 当前分差 ±{queue.CurrentRatingSpread}" : string.Empty;
+                ? UiText.Format(UiTextIds.UI_CORELOOP_0165,queue.CurrentRatingSpread) : string.Empty;
             string queueHeadline = cancelling
-                ? "正在取消匹配，请稍候…"
+                ? UiText.Get(UiTextIds.UI_CORELOOP_0166)
                 : inQueue
-                    ? $"正在匹配 · 已等待 {RankedFormatting.FormatElapsedClock(_lastQueuedSeconds)} / {RankedFormatting.FormatElapsedClock(waitPrompt)}{spread}"
-                    : "选择已开放的规模后开始匹配；等待满 120 秒可随时改打单人首领试炼（不补机器人）。";
+                    ? UiText.Format(UiTextIds.UI_CORELOOP_0167,RankedFormatting.FormatElapsedClock(_lastQueuedSeconds),RankedFormatting.FormatElapsedClock(waitPrompt),spread)
+                    : UiText.Get(UiTextIds.UI_CORELOOP_0168);
             CoreLoopUiArt.Text("QueueHeading", transform, 310, 790, 1280, 42,
                 queueHeadline, 23, cancelling || inQueue ? CoreLoopUiArt.DeepJade : CoreLoopUiArt.Ink, true, true);
 
@@ -370,40 +371,40 @@ namespace MmorpgClient.UI.Ugui.CoreLoop
             if (showTimeoutChoices)
             {
                 CoreLoopUiArt.Text("QueueFallbackTip", transform, 310, 872, 620, 72,
-                    "真人不足，可继续等待或取消并直接转入单人首领试炼。", 21, CoreLoopUiArt.Warning, false, true);
+                    UiText.Get(UiTextIds.UI_CORELOOP_0169), 21, CoreLoopUiArt.Warning, false, true);
                 CoreLoopUiArt.Button("ContinueWait", transform, 946, 882, 230, 56,
-                    "继续等待", () => { _queuePromptDismissed = true; Refresh(); }, !cancelling, false, 22);
+                    UiText.Get(UiTextIds.UI_CORELOOP_0170), () => { _queuePromptDismissed = true; Refresh(); }, !cancelling, false, 22);
                 CoreLoopUiArt.Button("SwitchToBoss", transform, 1192, 882, 396, 56,
-                    cancelling ? "正在取消匹配…" : "取消并去单人试炼",
+                    cancelling ? UiText.Get(UiTextIds.UI_CORELOOP_0171) : UiText.Get(UiTextIds.UI_CORELOOP_0172),
                     () => _core.CancelQueueAndSwitchToBossTrial(), !cancelling, true, 22);
             }
             else if (inQueue)
             {
                 CoreLoopUiArt.Text("QueueNormalTip", transform, 310, 882, 860, 54,
-                    "匹配中可随时取消排队，或点击右侧「取消并去单人试炼」。", 21, CoreLoopUiArt.Muted, false, true);
+                    UiText.Get(UiTextIds.UI_CORELOOP_0173), 21, CoreLoopUiArt.Muted, false, true);
                 CoreLoopUiArt.Button("SwitchToBossEarly", transform, 1192, 882, 396, 56,
-                    "取消并去单人试炼", () => _core.CancelQueueAndSwitchToBossTrial(), !cancelling, false, 22);
+                    UiText.Get(UiTextIds.UI_CORELOOP_0172), () => _core.CancelQueueAndSwitchToBossTrial(), !cancelling, false, 22);
             }
             else
             {
                 CoreLoopUiArt.Text("QueueIdleTip", transform, 310, 882, 1260, 54,
-                    "正式会武五档规模由服务端动态开放：主力 1V1/3V3/5V5，2V2/4V4 为特殊玩法；组队无需确认免费预设。",
+                    UiText.Get(UiTextIds.UI_CORELOOP_0174),
                     20, CoreLoopUiArt.Muted, false, true);
             }
 
             // 右下主行动区：空闲时「开始匹配」，排队中切换为可点击的「取消匹配」
             CoreLoopUiArt.Button("Team", transform, 1656, 782, 624, 68,
-                "调整队伍（支持单人或整队排位）", _root.OpenTeam, !inQueue && !cancelling, false, 24);
+                UiText.Get(UiTextIds.UI_CORELOOP_0175), _root.OpenTeam, !inQueue && !cancelling, false, 24);
             if (inQueue)
             {
                 CoreLoopUiArt.Button("CancelQueue", transform, 1656, 872, 624, 84,
-                    cancelling ? "正在取消匹配…" : "取消匹配", CancelQueue, !cancelling, false, 30);
+                    cancelling ? UiText.Get(UiTextIds.UI_CORELOOP_0171) : UiText.Get(UiTextIds.UI_CORELOOP_0176), CancelQueue, !cancelling, false, 30);
             }
             else
             {
                 bool canQueue = _selectedSize != 0 && phase == BattlePhase.None;
                 CoreLoopUiArt.Button("Queue", transform, 1656, 872, 624, 84,
-                    "开始匹配", StartQueue, canQueue, true, 32, "btn_primary_gold");
+                    UiText.Get(UiTextIds.UI_CORELOOP_0177), StartQueue, canQueue, true, 32, "btn_primary_gold");
             }
         }
 

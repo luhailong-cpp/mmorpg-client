@@ -2,6 +2,7 @@ using MmorpgClient.Net;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+using MmorpgClient.Localization;
 
 namespace MmorpgClient.UI.Ugui
 {
@@ -38,7 +39,7 @@ namespace MmorpgClient.UI.Ugui
             {
                 _passportSignInButton = BuildPassportSignInButton(_credentialPanel);
                 _passportHintText = Label("PassportSignInHint", _credentialPanel,
-                    980f, 996f, 600f, 36f, "支持邮箱注册、登录与找回密码", 24f, true, TextAlignmentOptions.Center);
+                    980f, 996f, 600f, 36f, UiText.Get(UiTextIds.UI_QDAOSERVERSELECTVIEWPASSPORT_0001), 24f, true, TextAlignmentOptions.Center);
                 _passportSignInButton.gameObject.SetActive(false);
                 _passportHintText.gameObject.SetActive(false);
             }
@@ -68,7 +69,7 @@ namespace MmorpgClient.UI.Ugui
             icon.raycastTarget = false;
 
             var text = Label("PassportSignInButtonText", button.transform,
-                140f, 0f, 384f, 90f, "官方账号登录 / 注册", 34f, true, TextAlignmentOptions.Center);
+                140f, 0f, 384f, 90f, UiText.Get(UiTextIds.UI_QDAOSERVERSELECTVIEWPASSPORT_0002), 34f, true, TextAlignmentOptions.Center);
             text.fontStyle = FontStyles.Bold;
             text.fontWeight = FontWeight.Bold;
             return button;
@@ -76,7 +77,7 @@ namespace MmorpgClient.UI.Ugui
 
         private void BuildPassportWaitingDialog()
         {
-            _passportWaitingDialog = UtilityPanel("PassportWaitingDialog", "通行证授权中");
+            _passportWaitingDialog = UtilityPanel("PassportWaitingDialog", UiText.Get(UiTextIds.UI_QDAOSERVERSELECTVIEWPASSPORT_0003));
             var badgeImage = QdaoUguiFactory.CreateImage("PassportWaitingBadge", _passportWaitingDialog,
                 1200f, 392f, 160f, 160f, QdaoCoreFidelityArt.Load(PassportWaitingBadgeAsset));
             badgeImage.preserveAspect = true;
@@ -88,14 +89,14 @@ namespace MmorpgClient.UI.Ugui
 
             var body = Label("PassportWaitingBody", _passportWaitingDialog,
                 805f, 588f, 950f, 120f,
-                "已在浏览器打开官方通行证，请在浏览器完成注册或登录后返回游戏。",
+                UiText.Get(UiTextIds.UI_QDAOSERVERSELECTVIEWPASSPORT_0004),
                 30f, false, TextAlignmentOptions.Center);
             body.textWrappingMode = TextWrappingModes.Normal;
 
             _passportWaitingReopenButton = ArtButton("PassportWaitingReopenButton", _passportWaitingDialog,
-                930f, 767f, 310f, 80f, "重新打开页面", "clean_tab", out _);
+                930f, 767f, 310f, 80f, UiText.Get(UiTextIds.UI_QDAOSERVERSELECTVIEWPASSPORT_0005), "clean_tab", out _);
             _passportWaitingCancelButton = ArtButton("PassportWaitingCancelButton", _passportWaitingDialog,
-                1320f, 767f, 310f, 80f, "取消授权", "clean_tab", out _);
+                1320f, 767f, 310f, 80f, UiText.Get(UiTextIds.UI_QDAOSERVERSELECTVIEWPASSPORT_0006), "clean_tab", out _);
             _passportWaitingDialog.gameObject.SetActive(false);
         }
 
@@ -210,14 +211,14 @@ namespace MmorpgClient.UI.Ugui
                 error == PassportSignInErrors.StateMismatch ||
                 error == PassportSignInErrors.PortInUse)
             {
-                ShowAccountDialog("授权未完成", message,
-                    "重试", () =>
+                ShowAccountDialog(UiText.Get(UiTextIds.UI_QDAOSERVERSELECTVIEWPASSPORT_0007), message,
+                    UiText.Get(UiTextIds.UI_PETFLIP_0025), () =>
                     {
                         CloseAccountDialog();
                         if (forDeletion) RequestChannelDeletion(LoginAuthTypes.Passport);
                         else BeginChannelSignIn(LoginAuthTypes.Passport);
                     },
-                    "退出");
+                    UiText.Get(UiTextIds.UI_QDAOSERVERSELECTVIEW_0032));
             }
         }
 

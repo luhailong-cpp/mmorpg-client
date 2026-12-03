@@ -6,6 +6,7 @@ using UnityEngine.EventSystems;
 using UnityEngine.UI;
 using MmorpgClient.World.Tianyong;
 using static MmorpgClient.UI.Ugui.Gameplay.GameplayUiArt;
+using MmorpgClient.Localization;
 
 namespace MmorpgClient.UI.Ugui.Gameplay
 {
@@ -32,7 +33,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             var frame = QdaoUguiFactory.CreateCenteredRect("EquipActionsPanel", _root, 900, 730);
             var shell = QdaoWindowShellV3.MountCenteredOnFrame(
                 frame, 900f, 730f, QdaoWindowShellKind.CoreHub, 860f,
-                "装备详情", Close,
+                UiText.Get(UiTextIds.UI_GAMEPLAY_0306), Close,
                 shellObjectName: "EquipActionsShellV3",
                 titleObjectName: "EquipActionsTitle",
                 closeButtonName: "EquipClaspClose",
@@ -41,22 +42,22 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             {
                 Art(frame, "main_frame", 0, 0, 900, 730);
                 Art(frame, "title_plate", 210, -20, 480, 114);
-                Text(frame, "装备详情", 250, -5, 400, 84, 42, Cream, alignment: TextAlignmentOptions.Center);
+                Text(frame, UiText.Get(UiTextIds.UI_GAMEPLAY_0306), 250, -5, 400, 84, 42, Cream, alignment: TextAlignmentOptions.Center);
             }
             _name = Text(frame, "", 70, 108, 760, 55, 34, Ink, alignment: TextAlignmentOptions.Center);
             _name.enableAutoSizing = true; _name.fontSizeMin = 24; _name.fontSizeMax = 34;
-            var attributes = Button(frame, "查看人物属性", 100, 202, 700, 76,
+            var attributes = Button(frame, UiText.Get(UiTextIds.UI_GAMEPLAY_0307), 100, 202, 700, 76,
                 () => { var action = _attributes; Close(); action?.Invoke(); }, true);
             attributes.name = "EquipViewAttributes";
-            _openForge = Button(frame, "强化 / 镶嵌", 100, 298, 700, 76,
+            _openForge = Button(frame, UiText.Get(UiTextIds.UI_GAMEPLAY_0308), 100, 298, 700, 76,
                 () => { var action = _forge; Close(); action?.Invoke(); }, true);
             _openForge.name = "EquipOpenForge";
-            var wish = Button(frame, "期望属性", 100, 394, 700, 76,
+            var wish = Button(frame, UiText.Get(UiTextIds.UI_GAMEPLAY_0309), 100, 394, 700, 76,
                 () => { var action = _wish; Close(); action?.Invoke(); });
             wish.name = "EquipOpenWish";
-            Text(frame, "洗练尚未开放\n期望属性将在炼化功能开放后可选。", 90, 490, 720, 82,
+            Text(frame, UiText.Get(UiTextIds.UI_GAMEPLAY_0310), 90, 490, 720, 82,
                 27, Muted, true).name = "EquipDevelopmentStatus";
-            var close = Button(frame, "返回装备", 270, 609, 360, 72, Close);
+            var close = Button(frame, UiText.Get(UiTextIds.UI_GAMEPLAY_0311), 270, 609, 360, 72, Close);
             close.name = "EquipCloseActions";
             _input.Controls = new List<Selectable> { attributes, _openForge, wish, close };
             for (int i = 0; i < _input.Controls.Count; i++)

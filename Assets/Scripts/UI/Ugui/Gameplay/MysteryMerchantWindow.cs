@@ -7,6 +7,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 using static MmorpgClient.UI.Ugui.Gameplay.GameplayUiArt;
+using MmorpgClient.Localization;
 
 namespace MmorpgClient.UI.Ugui.Gameplay
 {
@@ -73,16 +74,16 @@ namespace MmorpgClient.UI.Ugui.Gameplay
         public const string NextPageButtonName = "MysteryMerchantNextPage";
         public const string EmptyLabelName = "MysteryMerchantEmpty";
 
-        public const string TitleText = "神秘商人";
-        public const string BuyText = "购买";
-        public const string ConfirmText = "确认购买";
-        public const string BuyingText = "购买中…";
-        public const string SoldOutText = "已购满";
+        public static string TitleText => UiText.Get(UiTextIds.GAME_MYSTERYMERCHANT_0006);
+        public static string BuyText => UiText.Get(UiTextIds.UI_GAMEPLAY_1034);
+        public static string ConfirmText => UiText.Get(UiTextIds.UI_GAMEPLAY_1035);
+        public static string BuyingText => UiText.Get(UiTextIds.UI_GAMEPLAY_1036);
+        public static string SoldOutText => UiText.Get(UiTextIds.UI_GAMEPLAY_1037);
         /// <summary>第一次点击之后至少过这么久,第二次点击才算确认:一次双击不该成交。</summary>
         public const float ConfirmMinIntervalSeconds = 0.4f;
-        public const string LoadingText = "正在向神秘商人打听货架…";
-        public const string EmptyShelfText = "神秘商人这一轮没有带货。";
-        public const string PickHint = "折扣商品每轮限购，商人离开后货架清空。";
+        public static string LoadingText => UiText.Get(UiTextIds.UI_GAMEPLAY_1038);
+        public static string EmptyShelfText => UiText.Get(UiTextIds.UI_GAMEPLAY_1039);
+        public static string PickHint => UiText.Get(UiTextIds.UI_GAMEPLAY_1040);
 
         private const float FrameWidth = 1760, FrameHeight = 924;
         private const float ListX = 76, ListY = 164;
@@ -182,17 +183,17 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             _status.name = "MysteryMerchantStatus";
             _balance = Text(frame, "", 700, FooterY, 330, 64, 28, Ink, alignment: TextAlignmentOptions.MidlineRight);
             _balance.name = "MysteryMerchantBalance";
-            _previous = Button(frame, "上一页", 1046, FooterY + 4, 130, 56, () => MovePage(-1), fontSize: 24);
+            _previous = Button(frame, UiText.Get(UiTextIds.UI_CORELOOP_0296), 1046, FooterY + 4, 130, 56, () => MovePage(-1), fontSize: 24);
             _previous.name = PreviousPageButtonName;
             _pageLabel = Text(frame, "", 1178, FooterY + 4, 90, 56, 24, Muted, alignment: TextAlignmentOptions.Center);
             _pageLabel.name = "MysteryMerchantPage";
-            _next = Button(frame, "下一页", 1270, FooterY + 4, 130, 56, () => MovePage(1), fontSize: 24);
+            _next = Button(frame, UiText.Get(UiTextIds.UI_CORELOOP_0297), 1270, FooterY + 4, 130, 56, () => MovePage(1), fontSize: 24);
             _next.name = NextPageButtonName;
             _travel = Button(frame, "", 1046, FooterY, 440, 64, () => { if (_view.CanTravel) TravelRequested?.Invoke(); },
                 primary: true);
             _travel.name = TravelButtonName;
             _travelLabel = _travel.GetComponentInChildren<TMP_Text>(true);
-            var close = Button(frame, "关闭", 1498, FooterY, 190, 64, Hide);
+            var close = Button(frame, UiText.Get(UiTextIds.COMMON_CLOSE), 1498, FooterY, 190, 64, Hide);
             close.name = CloseButtonName;
         }
 
@@ -246,16 +247,16 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             switch (view.Presence)
             {
                 case MysteryMerchantPresence.Here:
-                    return "就在本线 · " + MysteryMerchantModels.FormatCountdown(view.RemainingMs) + " 后离开";
+                    return UiText.Get(UiTextIds.UI_GAMEPLAY_1041) + MysteryMerchantModels.FormatCountdown(view.RemainingMs) + UiText.Get(UiTextIds.UI_GAMEPLAY_1042);
                 case MysteryMerchantPresence.Elsewhere:
-                    return "正在 " + LocationText(view) + " · "
-                           + MysteryMerchantModels.FormatCountdown(view.RemainingMs) + " 后离开";
+                    return UiText.Get(UiTextIds.UI_GAMEPLAY_1043) + LocationText(view) + " · "
+                           + MysteryMerchantModels.FormatCountdown(view.RemainingMs) + UiText.Get(UiTextIds.UI_GAMEPLAY_1042);
                 case MysteryMerchantPresence.Away:
                     if (view.UntilNextMs < 0) return MysteryMerchantModels.AwayText;
                     // 下一次的时刻已经到了、新一轮还没排出来(整点后的头几秒):不显示「00:00 后」。
                     return view.UntilNextMs == 0
-                        ? "已经离开 · " + MysteryMerchantModels.ArrivingText
-                        : "已经离开 · " + MysteryMerchantModels.FormatCountdown(view.UntilNextMs) + " 后再次出现";
+                        ? UiText.Get(UiTextIds.UI_GAMEPLAY_1044) + MysteryMerchantModels.ArrivingText
+                        : UiText.Get(UiTextIds.UI_GAMEPLAY_1044) + MysteryMerchantModels.FormatCountdown(view.UntilNextMs) + UiText.Get(UiTextIds.UI_GAMEPLAY_1045);
                 default:
                     return "";
             }
@@ -270,11 +271,11 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                     return view.Loading ? LoadingText : EmptyShelfText;
                 case MysteryMerchantPresence.Elsewhere:
                     return string.IsNullOrEmpty(view.TargetMapName)
-                        ? "神秘商人正在 " + MysteryMerchantModels.LineName(view.ChannelNo) + "，到那条线才能看到货架。"
-                        : "神秘商人正在 " + LocationText(view) + "，前往该地图与线路才能看到货架。";
+                        ? UiText.Get(UiTextIds.UI_GAMEPLAY_1046) + MysteryMerchantModels.LineName(view.ChannelNo) + UiText.Get(UiTextIds.UI_GAMEPLAY_1047)
+                        : UiText.Get(UiTextIds.UI_GAMEPLAY_1046) + LocationText(view) + UiText.Get(UiTextIds.UI_GAMEPLAY_1048);
                 case MysteryMerchantPresence.Away:
                     return view.UntilNextMs >= 0
-                        ? "神秘商人已经离开，下次出现时会有公告。"
+                        ? UiText.Get(UiTextIds.UI_GAMEPLAY_1049)
                         : MysteryMerchantModels.UnknownNextText;
                 default:
                     return view.Loading ? LoadingText : MysteryMerchantModels.UnknownNextText;
@@ -380,7 +381,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             if (elsewhere)
             {
                 _travel.interactable = _view.CanTravel;
-                _travelLabel.text = "前往 " + LocationText(_view);
+                _travelLabel.text = UiText.Get(UiTextIds.UI_GAMEPLAY_1050) + LocationText(_view);
             }
             bool paged = !elsewhere && PageCount > 1;
             _previous.gameObject.SetActive(paged);
@@ -485,12 +486,12 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             var discount = Text(card, MysteryMerchantModels.DiscountLabel(goods.DiscountPercent), 396, 14, 104, 54, 38,
                 DiscountInk, alignment: TextAlignmentOptions.MidlineRight);
             discount.name = "Discount";
-            Text(card, "每份 ×" + goods.ItemCount, 150, 66, 340, 34, 24, Muted);
+            Text(card, UiText.Get(UiTextIds.UI_GAMEPLAY_1051) + goods.ItemCount, 150, 66, 340, 34, 24, Muted);
             string currency = MysteryMerchantModels.CurrencyName(goods.CurrencyType);
-            Text(card, "原价 " + MysteryMerchantModels.FormatAmount(goods.OriginalPrice), 150, 102, 340, 34, 24, Muted);
+            Text(card, UiText.Get(UiTextIds.UI_GAMEPLAY_1052) + MysteryMerchantModels.FormatAmount(goods.OriginalPrice), 150, 102, 340, 34, 24, Muted);
             var price = Text(card, MysteryMerchantModels.FormatAmount(goods.Price) + " " + currency, 150, 138, 350, 50, 36, Gold);
             price.name = "Price";
-            Text(card, "限购 " + goods.BoughtCount + "/" + goods.LimitCount, 24, 216, 250, 50, 26,
+            Text(card, UiText.Get(UiTextIds.UI_GAMEPLAY_1053) + goods.BoughtCount + "/" + goods.LimitCount, 24, 216, 250, 50, 26,
                 MysteryMerchantModels.Remaining(goods) == 0 ? Muted : Ink).name = "Limit";
 
             var block = BlockOf(goods);
