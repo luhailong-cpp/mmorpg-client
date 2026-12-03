@@ -131,6 +131,11 @@ namespace MmorpgClient.World
 
         private SpriteRenderer _renderer;
         private Material _defaultSpriteMaterial;
+        private Qdao2DSkeletalActorController _skeletalRig;
+        private UnityEngine.Rendering.SortingGroup _skeletalSortingGroup;
+        private SpriteRenderer[] _skeletalRenderers;
+        private Material[] _skeletalDefaultMaterials;
+        private string _skeletalRigId;
         private readonly ActorTranslucencyModel _translucency = new();
         private Transform _billboard;
         private SpriteRenderer _shadowRenderer;
@@ -161,9 +166,11 @@ namespace MmorpgClient.World
 
         /// <summary>Current strip index (0 = N ... 7 = NW), kept while standing.</summary>
         public int Direction => _lastDirection;
-        public string CharacterId => _frames?.Id ?? _unavailableCharacterId ?? QdaoCharacterCatalog.LegacyId;
+        public string CharacterId => _skeletalRigId ?? _frames?.Id ?? _unavailableCharacterId ?? QdaoCharacterCatalog.LegacyId;
         public int FrameCount => _archivedRun?.Frames?.Length ?? _frames?.Count ?? FramesPerDirection;
         public int ArtworkVersion => _frames?.Version ?? 0;
+        public bool UsesSkeletalRig => _skeletalRig != null;
+        public Qdao2DSkeletalActorController SkeletalRig => _skeletalRig;
 
         /// <summary>
         /// Adds the animator to an actor and hides its placeholder mesh.
@@ -174,12 +181,34 @@ namespace MmorpgClient.World
         {
             if (actor == null) return false;
             characterId = QdaoCharacterCatalog.ResolveVisualId(characterId) ?? QdaoCharacterCatalog.DefaultId;
+            if (Qdao2DSkeletalRigCatalog.IsPureSkeletalCharacter(characterId))
+                return TryAttachSkeletalRig(actor, characterId);
             var frames = LoadFrames(characterId);
             if (frames == null) return false;
             var animator = actor.GetComponent<QdaoBoySpriteAnimator>();
             if (animator == null) animator = actor.AddComponent<QdaoBoySpriteAnimator>();
             animator._explicitOriginalRequest = QdaoCharacterCatalog.Find(characterId)?.IsOriginalRoster == true;
             if (!animator.ApplyFrames(frames)) return false;
+            HidePlaceholderMeshes(actor);
+            return true;
+        }
+
+        /// <summary>
+        /// 直接以 Unity 2D 骨骼动画（30fps）模式挂载角色（支持四大名著纯 Q 版新角色与 01_ice_sword_girl 骨骼版）。
+        /// 复用大世界坐标、相机朝向、建筑深度遮挡排序与脚底暖棕接触影。
+        /// </summary>
+        public static bool TryAttachSkeletalRig(GameObject actor, string characterId)
+        {
+            if (actor == null || string.IsNullOrWhiteSpace(characterId)) return false;
+            var animator = actor.GetComponent<QdaoBoySpriteAnimator>();
+            if (animator == null) animator = actor.AddComponent<QdaoBoySpriteAnimator>();
+            if (!animator.ApplySkeletalRig(characterId)) return false;
+            HidePlaceholderMeshes(actor);
+            return true;
+        }
+
+        private static void HidePlaceholderMeshes(GameObject actor)
+        {
             // Hide the placeholder mesh (root primitive or a prefab's child
             // visual) but keep name labels (TextMesh / 3D TextMeshPro), which
             // also render through a MeshRenderer. The sprite and shadow are
@@ -190,7 +219,6 @@ namespace MmorpgClient.World
                 if (placeholder.GetComponent<TMPro.TMP_Text>() != null) continue;
                 placeholder.enabled = false;
             }
-            return true;
         }
 
         /// <summary>Grounded run-cycle handoff index for a direction (not an idle texture index).</summary>
@@ -238,11 +266,16 @@ namespace MmorpgClient.World
         public bool SetAppearance(string characterId)
         {
             characterId = QdaoCharacterCatalog.ResolveVisualId(characterId) ?? QdaoCharacterCatalog.DefaultId;
+            if (Qdao2DSkeletalRigCatalog.IsPureSkeletalCharacter(characterId))
+                return ApplySkeletalRig(characterId);
             _explicitOriginalRequest = QdaoCharacterCatalog.Find(characterId)?.IsOriginalRoster == true;
             var frames = LoadFrames(characterId);
             if (frames == null) return false;
             return ApplyFrames(frames);
         }
+
+        public bool SetSkeletalRig(string characterId)
+            => ApplySkeletalRig(characterId);
 
         private QdaoActionResources.Lease AcquireRunClip(int direction)
         {
@@ -254,6 +287,21 @@ namespace MmorpgClient.World
         /// <summary>Play an authored E/W action once, then return to locomotion and the existing idle.</summary>
         public bool PlayAction(string action, string direction = null)
         {
+            if (_skeletalRig != null && isActiveAndEnabled &&
+                (action == "attack" || action == "hit" || action == "cast"))
+            {
+                if (!string.IsNullOrEmpty(direction))
+                {
+                    if (direction == "E" || direction == "SE" || direction == "NE") _actionFacesEast = true;
+                    else if (direction == "W" || direction == "SW" || direction == "NW") _actionFacesEast = false;
+                    _skeletalRig.SetFacingEast(_actionFacesEast);
+                }
+                ActiveAction = action;
+                if (action == "attack") _skeletalRig.PlayAttack(() => { if (ActiveAction == "attack") ActiveAction = null; });
+                else if (action == "cast") _skeletalRig.PlayCast(() => { if (ActiveAction == "cast") ActiveAction = null; });
+                else _skeletalRig.PlayHit();
+                return true;
+            }
             if (_frames == null || !_frames.UseArchivedActions || !isActiveAndEnabled ||
                 (action != "attack" && action != "hit" && action != "cast")) return false;
             direction ??= _actionFacesEast ? "E" : "W";
@@ -354,6 +402,8 @@ namespace MmorpgClient.World
         private bool ApplyFrames(FrameSet frames)
         {
             InitializeVisuals();
+            DestroySkeletalRig();
+            if (_renderer != null) _renderer.enabled = true;
             if (_frames == frames) return true;
             ReleaseObservedDirection();
             QdaoHdResources.Lease next = null;
@@ -485,8 +535,71 @@ namespace MmorpgClient.World
             return true;
         }
 
+        private bool ApplySkeletalRig(string characterId)
+        {
+            InitializeVisuals();
+            var prefab = Qdao2DSkeletalRigCatalog.TryLoadPrefab(characterId);
+            if (prefab == null) return false;
+            if (_skeletalRig != null && _skeletalRigId == characterId) return true;
+
+            DestroySkeletalRig();
+            ReleaseArchivedActions();
+            ReleaseObservedDirection();
+            ClearHdRows(_frames);
+            _hdActive?.Dispose();
+            _hdActive = null;
+            _frames = null;
+            _unavailableCharacterId = null;
+
+            if (_renderer != null)
+            {
+                _renderer.sprite = null;
+                _renderer.enabled = false;
+            }
+            if (_shadowRenderer != null) _shadowRenderer.enabled = true;
+
+            var rigGo = Instantiate(prefab, _billboard);
+            rigGo.name = $"{characterId}_2DRigInstance";
+            rigGo.transform.localPosition = Vector3.zero;
+            rigGo.transform.localRotation = Quaternion.identity;
+            rigGo.transform.localScale = Vector3.one;
+
+            _skeletalRig = rigGo.GetComponent<Qdao2DSkeletalActorController>();
+            if (_skeletalRig == null)
+            {
+                Destroy(rigGo);
+                return false;
+            }
+            _skeletalSortingGroup = rigGo.GetComponent<UnityEngine.Rendering.SortingGroup>();
+            _skeletalRenderers = rigGo.GetComponentsInChildren<SpriteRenderer>(true);
+            _skeletalDefaultMaterials = new Material[_skeletalRenderers.Length];
+            _skeletalRigId = characterId;
+            _lastPosition = transform.position;
+            State = LocomotionState.Idle;
+            _skeletalRig.SetFacingEast(_actionFacesEast);
+            _skeletalRig.PlayIdle();
+            enabled = true;
+            return true;
+        }
+
+        private void DestroySkeletalRig()
+        {
+            if (_skeletalRig != null)
+            {
+                var go = _skeletalRig.gameObject;
+                _skeletalRig = null;
+                if (Application.isPlaying) Destroy(go);
+                else DestroyImmediate(go);
+            }
+            _skeletalSortingGroup = null;
+            _skeletalRenderers = null;
+            _skeletalDefaultMaterials = null;
+            _skeletalRigId = null;
+        }
+
         private void OnDestroy()
         {
+            DestroySkeletalRig();
             if (_renderer != null) _renderer.sprite = null;
             ReleaseArchivedActions();
             ReleaseObservedDirection();
@@ -704,7 +817,7 @@ namespace MmorpgClient.World
 
         private void Start()
         {
-            if (_frames == null && (_explicitOriginalRequest || !SetAppearance(null))) enabled = false;
+            if (_frames == null && _skeletalRig == null && (_explicitOriginalRequest || !SetAppearance(null))) enabled = false;
         }
 
         private void InitializeVisuals()
@@ -735,6 +848,11 @@ namespace MmorpgClient.World
 
         private void LateUpdate()
         {
+            if (_skeletalRig != null)
+            {
+                LateUpdateSkeletalRig();
+                return;
+            }
             if (_frames == null || _renderer == null) return;
             if (QdaoCharacterCatalog.IsRejectedHdAppearance(_frames.Appearance)) FallbackFromHd(_lastDirection);
 
@@ -832,6 +950,80 @@ namespace MmorpgClient.World
             {
                 // Follows the feet point only: no gait, no facing, no scale.
                 // World rotation is re-pinned because the root yaws under it.
+                var yawRad = cameraYaw * Mathf.Deg2Rad;
+                var screenDown = new Vector3(-Mathf.Sin(yawRad), 0f, -Mathf.Cos(yawRad));
+                _shadow.rotation = _groundRotation;
+                var shadowGround = position + screenDown * ShadowScreenDownOffset;
+                _shadow.position = hasDepthOcclusion
+                    ? new Vector3(shadowGround.x, depthY + OcclusionDepthMapper.ShadowDepthOffset, shadowGround.z)
+                    : shadowGround + new Vector3(0f, ShadowLift, 0f);
+                _shadowRenderer.sortingOrder = order + ShadowSortingOffset;
+            }
+        }
+
+        private void LateUpdateSkeletalRig()
+        {
+            var worldCamera = Camera.main;
+            var cameraRotation = worldCamera != null ? worldCamera.transform.rotation : Quaternion.Euler(0f, 45f, 0f);
+            var cameraYaw = CameraYaw(worldCamera);
+
+            var position = transform.position;
+            var delta = position - _lastPosition;
+            _lastPosition = position;
+            delta.y = 0f;
+            var distance = delta.magnitude;
+            var dt = Mathf.Max(Time.deltaTime, 0.0001f);
+            var speed = distance / dt;
+            var running = speed >= WalkSpeedThreshold && speed < TeleportSpeedThreshold;
+
+            if (running)
+            {
+                var movementYaw = Mathf.Atan2(delta.x, delta.z) * Mathf.Rad2Deg;
+                var relativeYaw = Mathf.Repeat(movementYaw - cameraYaw, 360f);
+                _lastDirection = SelectDirection(relativeYaw, _lastDirection);
+                if (_lastDirection >= 1 && _lastDirection <= 3) _actionFacesEast = true;
+                else if (_lastDirection >= 5 && _lastDirection <= 7) _actionFacesEast = false;
+                State = LocomotionState.Run;
+                _skeletalRig.SetFacingEast(_actionFacesEast);
+                _skeletalRig.SetMoveSpeed(speed);
+            }
+            else
+            {
+                State = LocomotionState.Idle;
+                _skeletalRig.SetMoveSpeed(0f);
+            }
+
+            bool hasDepthOcclusion = MapOcclusionRenderer.TryResolveTopDownDepthY(position, worldCamera, out float depthY);
+            _billboard.rotation = cameraRotation;
+            _billboard.position = hasDepthOcclusion
+                ? new Vector3(position.x, depthY, position.z)
+                : position + new Vector3(0f, SpriteLift, 0f);
+            _billboard.localScale = Vector3.one;
+
+            var order = WorldSortingOrder(position, worldCamera);
+            if (_skeletalSortingGroup != null) _skeletalSortingGroup.sortingOrder = order;
+            if (_renderer != null) _renderer.sortingOrder = order;
+
+            bool insideFade = MapOcclusionRenderer.EvaluateFadeZone(position, out float fadeTarget, out float fadeDuration);
+            float nextAlpha = _translucency.Step(insideFade, fadeTarget, fadeDuration, Time.unscaledDeltaTime);
+            if (_skeletalRenderers != null)
+            {
+                for (int i = 0; i < _skeletalRenderers.Length; i++)
+                {
+                    var sr = _skeletalRenderers[i];
+                    if (sr == null) continue;
+                    MapOcclusionRenderer.SyncSpriteMaterial(sr, worldCamera, ref _skeletalDefaultMaterials[i]);
+                    var c = sr.color;
+                    if (Mathf.Abs(c.a - nextAlpha) > 1e-4f)
+                    {
+                        c.a = nextAlpha;
+                        sr.color = c;
+                    }
+                }
+            }
+
+            if (_shadow != null)
+            {
                 var yawRad = cameraYaw * Mathf.Deg2Rad;
                 var screenDown = new Vector3(-Mathf.Sin(yawRad), 0f, -Mathf.Cos(yawRad));
                 _shadow.rotation = _groundRotation;

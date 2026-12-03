@@ -209,6 +209,7 @@ namespace MmorpgClient.UI.Ugui.Battle
         private readonly MmorpgClient.World.QdaoHdSpriteLeaseOwner _artLeaseOwner;
         private readonly BattleActionSpriteLeaseOwner _idleActionLeaseOwner;
         private StripAnim _idleStrip;
+        private Battle2DRigRenderer _skeletalRig;
         private bool _destroyed;
         private BattleActorState _lastState;
 
@@ -702,6 +703,7 @@ namespace MmorpgClient.UI.Ugui.Battle
             ShowBadge("亡", BattleUiStyle.DamageText);
             if (_group != null) _group.alpha = IsPet ? 0f : 1f;
             if (_body != null) _body.color = new Color(0.45f, 0.45f, 0.5f, 1f);
+            _skeletalRig?.SetTint(new Color(0.45f, 0.45f, 0.5f, 1f));
             if (_bodyRect != null && !IsPet)
             {
                 _bodyRect.localRotation = Quaternion.Euler(0f, 0f, TeamIsMine ? -75f : 75f);
@@ -739,6 +741,13 @@ namespace MmorpgClient.UI.Ugui.Battle
             RealtimeTween.Kill(_idleToken);
             RestoreIdleSprite();
             ResetBodyTransform();
+            if (_skeletalRig != null)
+            {
+                _skeletalRig.SetFacingEast(_facingEast);
+                _skeletalRig.SetPlaybackSpeed(1f / Mathf.Max(0.1f, BattleTempo.Scale(1f)));
+                _skeletalRig.PlayIdle();
+                return;
+            }
             if (_idleStrip != null && _idleStrip.Count > 1)
             {
                 var strip = _idleStrip;
@@ -798,7 +807,15 @@ namespace MmorpgClient.UI.Ugui.Battle
             {
                 StopMovementWalk();
                 if (_root == null) return;
-                if (strip != null && strip.Count > 0)
+                if (_skeletalRig != null)
+                {
+                    _skeletalRig.SetFacingEast(_facingEast);
+                    _skeletalRig.SetPlaybackSpeed(1f / Mathf.Max(0.1f, BattleTempo.Scale(1f)));
+                    bool fired = false;
+                    _skeletalRig.PlayAttack(() => { if (!fired) { fired = true; onHit?.Invoke(); } });
+                    Delay(0.24f, () => { if (!fired) { fired = true; onHit?.Invoke(); } });
+                }
+                else if (strip != null && strip.Count > 0)
                 {
                     int hitFrame = EventFrameFor(strip, 3, AttackHitDelaySeconds - AttackApproachSeconds);
                     bool fired = false;
@@ -912,6 +929,17 @@ namespace MmorpgClient.UI.Ugui.Battle
                 : BattleArtCatalog.LoadCharacterAction(CharacterId, "cast", _facingEast);
             SpawnFx("cast_charge", true, 300f);
 
+            if (_skeletalRig != null)
+            {
+                _skeletalRig.SetFacingEast(_facingEast);
+                _skeletalRig.SetPlaybackSpeed(1f / Mathf.Max(0.1f, BattleTempo.Scale(1f)));
+                bool fired = false;
+                _skeletalRig.PlayCast(() => { if (!fired) { fired = true; onRelease?.Invoke(); } });
+                Delay(CastReleaseDelaySeconds, () => { if (!fired) { fired = true; onRelease?.Invoke(); } });
+                Delay(CastActionSeconds, () => EndAction());
+                return;
+            }
+
             if (strip != null && strip.Count > 0)
             {
                 int hitFrame = EventFrameFor(strip, 3, CastReleaseDelaySeconds);
@@ -961,6 +989,11 @@ namespace MmorpgClient.UI.Ugui.Battle
 
             FlashWhite(isCrit ? 0.22f : 0.16f, isCrit ? 1f : 0.85f);
             SpawnFx("hit_star", false, isCrit ? 320f : 240f);
+            if (_skeletalRig != null)
+            {
+                _skeletalRig.SetPlaybackSpeed(1f / Mathf.Max(0.1f, BattleTempo.Scale(1f)));
+                _skeletalRig.PlayHit();
+            }
 
             float push = (isCrit ? 16f : 8f) * (TeamIsMine ? 1f : -1f); // 远离战场中心
             var basePos = new Vector2(FootPosition.x, -FootPosition.y);
@@ -1355,6 +1388,8 @@ namespace MmorpgClient.UI.Ugui.Battle
             if (_flash != null) RealtimeTween.Kill(_flash);
             if (_body != null) _body.sprite = null;
             if (_flash != null) _flash.sprite = null;
+            _skeletalRig?.Dispose();
+            _skeletalRig = null;
             _idleSprite = null;
             _idleStrip = null;
             if (_artLeaseOwner != null) _artLeaseOwner.Clear();
@@ -1369,6 +1404,38 @@ namespace MmorpgClient.UI.Ugui.Battle
         {
             KillActionTweens();
             _idleStrip = null;
+            if (Application.isPlaying && !UsesMonsterArt && !UsesPetArt &&
+                MmorpgClient.World.Qdao2DSkeletalRigCatalog.IsPureSkeletalCharacter(CharacterId))
+            {
+                if (_skeletalRig == null || _skeletalRig.CharacterId != CharacterId)
+                {
+                    _skeletalRig?.Dispose();
+                    _skeletalRig = Battle2DRigRenderer.TryCreate(CharacterId, _bodyRect);
+                }
+                if (_skeletalRig != null)
+                {
+                    _renderedCharacterId = CharacterId;
+                    _bodyHeight = PlayerHeight;
+                    _mirrored = false;
+                    _bodyBaseY = -GroundY - PlayerHeight * 0.06f;
+                    if (_body != null) _body.enabled = false;
+                    _bodyRect.sizeDelta = new Vector2(PlayerHeight, PlayerHeight);
+                    _hitArea.rectTransform.sizeDelta = new Vector2(160f, PlayerHeight);
+                    _hitArea.rectTransform.anchoredPosition = new Vector2(RootWidth * 0.5f - 80f, -(GroundY - PlayerHeight));
+                    _visibleTop = 180f;
+                    LayoutOverhead();
+                    ResetBodyTransform();
+                    _skeletalRig.SetFacingEast(_facingEast);
+                    _skeletalRig.PlayIdle();
+                    return;
+                }
+            }
+            if (_skeletalRig != null)
+            {
+                _skeletalRig.Dispose();
+                _skeletalRig = null;
+            }
+            if (_body != null) _body.enabled = true;
             Sprite sprite = null;
             StripAnim acquired = null;
             bool mirrored = false;
@@ -1611,6 +1678,11 @@ namespace MmorpgClient.UI.Ugui.Battle
         private void BeginMovementWalk(Vector2 position, bool facingEast)
         {
             StopMovementWalk();
+            if (_skeletalRig != null)
+            {
+                _skeletalRig.SetMoving(true, facingEast);
+                return;
+            }
             if (_lastState?.ActorType != eBattleActorType.BattleActorTypePlayer ||
                 MmorpgClient.World.QdaoCharacterCatalog.Find(CharacterId) == null) return;
             _movementStrip = BattleArtCatalog.LoadPlayerWalk(CharacterId, facingEast);
@@ -1636,6 +1708,8 @@ namespace MmorpgClient.UI.Ugui.Battle
 
         private void StopMovementWalk()
         {
+            if (_skeletalRig != null)
+                _skeletalRig.SetMoving(false, _facingEast);
             if (_movementStrip == null) return;
             // The idle owner keeps its direction alive. Replace body/flash before releasing the
             // movement direction; afterimages retain their own leases through existing owners.
@@ -1648,6 +1722,7 @@ namespace MmorpgClient.UI.Ugui.Battle
         private void ReviveVisual()
         {
             if (_body != null) _body.color = Color.white;
+            _skeletalRig?.SetTint(Color.white);
             ResetBodyTransform();
         }
 
