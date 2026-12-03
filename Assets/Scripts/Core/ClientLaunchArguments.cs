@@ -11,6 +11,9 @@ namespace MmorpgClient.Core
         public static string PassportOriginOverride => GetValue(Environment.GetCommandLineArgs(), "-passport-origin");
         public static string PassportClientIdOverride => GetValue(Environment.GetCommandLineArgs(), "-passport-client-id");
         public static string PassportRedirectUriOverride => GetValue(Environment.GetCommandLineArgs(), "-passport-redirect-uri");
+        public static string LanguageOverride => ParseLanguageOverride(Environment.GetCommandLineArgs());
+
+        public static string ParseLanguageOverride(IReadOnlyList<string> args) => GetValue(args, "-lang");
 
         internal static bool HasFlag(IReadOnlyList<string> args, string flag)
         {

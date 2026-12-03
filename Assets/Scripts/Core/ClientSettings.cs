@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using MmorpgClient.Localization;
 using UnityEngine;
 
 namespace MmorpgClient.Core
@@ -24,6 +25,7 @@ namespace MmorpgClient.Core
         private const string K_PassportOrigin = "mmorpg.passport.origin";
         private const string K_PassportClientId = "mmorpg.passport.clientid";
         private const string K_PassportRedirectUri = "mmorpg.passport.redirecturi";
+        private const string K_UiLanguage = "mmorpg.ui.language";
 
         /// <summary>
         /// 网关与官方通行证的地址:正式包只认构建时写进包里的 <see cref="ClientEndpoints"/>;启动参数(-gateway / -passport-origin /
@@ -107,6 +109,17 @@ namespace MmorpgClient.Core
         {
             get => PlayerPrefs.GetString(K_Account, "");
             set { PlayerPrefs.SetString(K_Account, value ?? ""); PlayerPrefs.Save(); }
+        }
+
+        /// <summary>玩家选择的界面语种代码（如 <c>"zh_cn"</c>、<c>"en"</c>），非法值自动规范化回默认语种。</summary>
+        public static string UiLanguage
+        {
+            get => UiLanguageCatalog.NormalizeOrDefault(PlayerPrefs.GetString(K_UiLanguage, UiLanguageCatalog.DefaultLanguage));
+            set
+            {
+                PlayerPrefs.SetString(K_UiLanguage, UiLanguageCatalog.NormalizeOrDefault(value));
+                PlayerPrefs.Save();
+            }
         }
 
         public static uint ZoneId

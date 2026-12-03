@@ -1,0 +1,346 @@
+using System;
+using System.Collections;
+using System.IO;
+using MmorpgClient.Core;
+using UnityEngine;
+using UnityEngine.Networking;
+
+namespace MmorpgClient.Localization
+{
+    /// <summary>
+    /// 客户端多语言启动加载与运行时热切换引导器（与 <see cref="MmorpgClient.Table.ClientTableBootstrap"/> 同架构）。
+    ///
+    /// <list type="bullet">
+    ///   <item>桌面 / Editor / iOS 走本地 <see cref="Application.streamingAssetsPath"/> 同步读取单个活动语种包；</item>
+    ///   <item>WebGL2（微信/抖音小游戏）与 Android APK 的 StreamingAssets 禁止 <c>System.IO</c> 与多线程，统一走单线程 <see cref="UnityWebRequest"/> 协程拉取；</item>
+    ///   <item>连续切换语种通过单调递增 <c>_switchGeneration</c> 防乱序回写，确保慢返回的旧语种不会覆盖玩家最新选择。</item>
+    /// </list>
+    /// </summary>
+    public static class ClientLocalizationBootstrap
+    {
+        public const string StreamingLocalizationFolder = "Localization";
+
+        private static bool _bootstrapped;
+        private static bool _switching;
+        private static int _switchGeneration;
+
+        public static bool IsLoaded => UiText.IsLoaded;
+        public static bool IsSwitching => _switching;
+        public static string LastError { get; private set; }
+        public static event Action<string> OnLoaded;
+
+        public static string DefaultStreamingLocalizationDir
+            => Path.Combine(Application.streamingAssetsPath, StreamingLocalizationFolder);
+
+        /// <summary>
+        /// 解析本次启动首选语种：编辑器/开发包命令行 <c>-lang</c> 优先，其次持久化设置 <see cref="ClientSettings.UiLanguage"/>，最后默认语种。
+        /// </summary>
+        public static string ResolvePreferredLanguage()
+        {
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+            string cliOverride = ClientLaunchArguments.LanguageOverride;
+            if (!string.IsNullOrWhiteSpace(cliOverride) && UiLanguageCatalog.IsSupported(cliOverride))
+            {
+                return UiLanguageCatalog.NormalizeOrDefault(cliOverride);
+            }
+#endif
+            return ClientSettings.UiLanguage;
+        }
+
+        /// <summary>
+        /// 幂等触发启动多语言加载。已引导或切换中时直接返回。
+        /// </summary>
+        public static void EnsureLoaded(MonoBehaviour coroutineHost)
+        {
+            if (_bootstrapped || _switching) return;
+            _bootstrapped = true;
+
+            string preferred = ResolvePreferredLanguage();
+
+#if (UNITY_WEBGL || UNITY_ANDROID) && !UNITY_EDITOR
+            if (coroutineHost == null)
+            {
+                LastError = "ClientLocalizationBootstrap requires a MonoBehaviour host on WebGL/Android.";
+                Debug.LogWarning("[ClientLocalizationBootstrap] " + LastError);
+                return;
+            }
+
+            int generation = ++_switchGeneration;
+            string baseUrl = Application.streamingAssetsPath.TrimEnd('/', '\\') + "/" + StreamingLocalizationFolder;
+            coroutineHost.StartCoroutine(LoadFromUrlCoroutine(
+                baseUrl,
+                preferred,
+                generation,
+                persistPreference: false,
+                allowFallbackToDefault: true,
+                onCompleted: null));
+#else
+            TryLoadInitialFromDirectory(DefaultStreamingLocalizationDir, preferred);
+#endif
+        }
+
+        /// <summary>
+        /// 运行时热切换界面语种，加载完成后自动持久化偏好并触发 <see cref="UiText.LanguageChanged"/>。
+        /// </summary>
+        public static void SwitchLanguage(
+            string languageCode,
+            MonoBehaviour coroutineHost,
+            Action<bool> onCompleted = null,
+            bool persistPreference = true)
+        {
+            string targetLang = UiLanguageCatalog.NormalizeOrDefault(languageCode);
+            int generation = ++_switchGeneration;
+            _bootstrapped = true;
+
+            if (UiText.IsLoaded &&
+                !_switching &&
+                string.Equals(UiText.CurrentLanguage, targetLang, StringComparison.OrdinalIgnoreCase))
+            {
+                if (persistPreference)
+                {
+                    ClientSettings.UiLanguage = targetLang;
+                }
+                onCompleted?.Invoke(true);
+                return;
+            }
+
+#if (UNITY_WEBGL || UNITY_ANDROID) && !UNITY_EDITOR
+            if (coroutineHost == null)
+            {
+                LastError = "ClientLocalizationBootstrap.SwitchLanguage requires a MonoBehaviour host on WebGL/Android.";
+                Debug.LogWarning("[ClientLocalizationBootstrap] " + LastError);
+                onCompleted?.Invoke(false);
+                return;
+            }
+
+            string baseUrl = Application.streamingAssetsPath.TrimEnd('/', '\\') + "/" + StreamingLocalizationFolder;
+            coroutineHost.StartCoroutine(LoadFromUrlCoroutine(
+                baseUrl,
+                targetLang,
+                generation,
+                persistPreference: persistPreference,
+                allowFallbackToDefault: false,
+                onCompleted: onCompleted));
+#else
+            bool ok = TryLoadLanguageFromDirectory(DefaultStreamingLocalizationDir, targetLang, persistPreference);
+            onCompleted?.Invoke(ok);
+#endif
+        }
+
+        /// <summary>从本地目录同步加载指定语种包（适用于桌面/Editor/iOS 与本地工具测试）。</summary>
+        public static bool TryLoadLanguageFromDirectory(
+            string localizationDir,
+            string languageCode,
+            bool persistPreference = false)
+        {
+            string targetLang = UiLanguageCatalog.NormalizeOrDefault(languageCode);
+            if (string.IsNullOrEmpty(localizationDir) || !Directory.Exists(localizationDir))
+            {
+                LastError = $"Localization directory not found: {localizationDir}";
+                Debug.LogWarning("[ClientLocalizationBootstrap] " + LastError);
+                return false;
+            }
+
+            string filePath = Path.Combine(localizationDir, UiLanguageCatalog.BinaryFileName(targetLang));
+            if (!File.Exists(filePath))
+            {
+                LastError = $"Localization pack not found: {filePath}";
+                Debug.LogWarning("[ClientLocalizationBootstrap] " + LastError);
+                return false;
+            }
+
+            try
+            {
+                byte[] bytes = File.ReadAllBytes(filePath);
+                UiText.LoadPackBytes(bytes, asFallback: false);
+                if (persistPreference)
+                {
+                    ClientSettings.UiLanguage = UiText.CurrentLanguage;
+                }
+                LastError = null;
+                Debug.Log($"[ClientLocalizationBootstrap] Loaded localization pack '{UiText.CurrentLanguage}' ({bytes.Length} bytes) from {filePath}");
+                OnLoaded?.Invoke(UiText.CurrentLanguage);
+                return true;
+            }
+            catch (Exception ex)
+            {
+                LastError = ex.Message;
+                Debug.LogError($"[ClientLocalizationBootstrap] Failed to load localization pack {filePath}: {ex}");
+                return false;
+            }
+        }
+
+        private static bool TryLoadInitialFromDirectory(string localizationDir, string preferredLanguage)
+        {
+            string defaultLang = UiLanguageCatalog.DefaultLanguage;
+            string targetLang = UiLanguageCatalog.NormalizeOrDefault(preferredLanguage);
+
+            // 启动首选不是默认语种时，先静默预加载默认语种作缺条回退层。
+            if (!string.Equals(targetLang, defaultLang, StringComparison.OrdinalIgnoreCase))
+            {
+                TryLoadFallbackFromDirectory(localizationDir, defaultLang);
+            }
+
+            if (TryLoadLanguageFromDirectory(localizationDir, targetLang, persistPreference: false))
+            {
+                return true;
+            }
+
+            if (!string.Equals(targetLang, defaultLang, StringComparison.OrdinalIgnoreCase))
+            {
+                return TryLoadLanguageFromDirectory(localizationDir, defaultLang, persistPreference: false);
+            }
+
+            return false;
+        }
+
+        private static void TryLoadFallbackFromDirectory(string localizationDir, string defaultLang)
+        {
+            if (string.IsNullOrEmpty(localizationDir)) return;
+            string fallbackPath = Path.Combine(localizationDir, UiLanguageCatalog.BinaryFileName(defaultLang));
+            if (!File.Exists(fallbackPath)) return;
+
+            try
+            {
+                byte[] bytes = File.ReadAllBytes(fallbackPath);
+                if (bytes != null && bytes.Length > 0)
+                {
+                    UiText.LoadPackBytes(bytes, asFallback: true);
+                }
+            }
+            catch (Exception ex)
+            {
+                Debug.LogWarning($"[ClientLocalizationBootstrap] Failed to preload fallback pack {fallbackPath}: {ex.Message}");
+            }
+        }
+
+        /// <summary>
+        /// 单线程协程通过 <see cref="UnityWebRequest"/> 拉取指定语种包，支持 WebGL2、Android APK 与远端 CDN。
+        /// </summary>
+        public static IEnumerator LoadFromUrlCoroutine(
+            string baseUrl,
+            string languageCode,
+            int generation,
+            bool persistPreference,
+            bool allowFallbackToDefault,
+            Action<bool> onCompleted)
+        {
+            _switching = true;
+            string prefix = (baseUrl ?? string.Empty).TrimEnd('/', '\\');
+            string targetLang = UiLanguageCatalog.NormalizeOrDefault(languageCode);
+            bool succeeded = false;
+
+            try
+            {
+                byte[] bytes = null;
+                string fetchError = null;
+                yield return FetchPackBytesCoroutine(prefix + "/" + UiLanguageCatalog.BinaryFileName(targetLang),
+                    (data, err) =>
+                    {
+                        bytes = data;
+                        fetchError = err;
+                    });
+
+                if (generation != _switchGeneration)
+                {
+                    yield break;
+                }
+
+                if ((bytes == null || bytes.Length == 0) &&
+                    allowFallbackToDefault &&
+                    !string.Equals(targetLang, UiLanguageCatalog.DefaultLanguage, StringComparison.OrdinalIgnoreCase))
+                {
+                    Debug.LogWarning($"[ClientLocalizationBootstrap] Failed to fetch '{targetLang}' ({fetchError}); falling back to '{UiLanguageCatalog.DefaultLanguage}'.");
+                    targetLang = UiLanguageCatalog.DefaultLanguage;
+                    yield return FetchPackBytesCoroutine(prefix + "/" + UiLanguageCatalog.BinaryFileName(targetLang),
+                        (data, err) =>
+                        {
+                            bytes = data;
+                            fetchError = err;
+                        });
+
+                    if (generation != _switchGeneration)
+                    {
+                        yield break;
+                    }
+                }
+
+                if (bytes == null || bytes.Length == 0)
+                {
+                    LastError = fetchError ?? "Empty localization pack response.";
+                    Debug.LogError("[ClientLocalizationBootstrap] Failed to fetch localization pack: " + LastError);
+                    yield break;
+                }
+
+                try
+                {
+                    UiText.LoadPackBytes(bytes, asFallback: false);
+                    if (persistPreference)
+                    {
+                        ClientSettings.UiLanguage = UiText.CurrentLanguage;
+                    }
+                    LastError = null;
+                    succeeded = true;
+                    Debug.Log($"[ClientLocalizationBootstrap] Loaded localization pack '{UiText.CurrentLanguage}' ({bytes.Length} bytes) from {prefix}");
+                    OnLoaded?.Invoke(UiText.CurrentLanguage);
+                }
+                catch (Exception ex)
+                {
+                    LastError = ex.Message;
+                    Debug.LogError($"[ClientLocalizationBootstrap] Failed to parse fetched localization pack: {ex}");
+                }
+            }
+            finally
+            {
+                if (generation == _switchGeneration)
+                {
+                    _switching = false;
+                }
+                onCompleted?.Invoke(succeeded);
+            }
+        }
+
+        private static IEnumerator FetchPackBytesCoroutine(string url, Action<byte[], string> onResult)
+        {
+            using (var req = UnityWebRequest.Get(url))
+            {
+                var op = req.SendWebRequest();
+                while (!op.isDone)
+                {
+                    yield return null;
+                }
+
+                if (req.result != UnityWebRequest.Result.Success)
+                {
+                    onResult?.Invoke(null, $"{url}: {req.error} (HTTP {req.responseCode})");
+                }
+                else
+                {
+                    onResult?.Invoke(req.downloadHandler.data, null);
+                }
+            }
+        }
+
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        private static void ResetStaticStateOnPlayModeEnter()
+        {
+            _bootstrapped = false;
+            _switching = false;
+            _switchGeneration = 0;
+            LastError = null;
+            OnLoaded = null;
+            UiText.ResetForTests();
+        }
+
+        /// <summary>复位静态状态，供单元测试隔离清理。</summary>
+        public static void ResetForTests(bool disableAutoProbe = false)
+        {
+            _bootstrapped = false;
+            _switching = false;
+            _switchGeneration = 0;
+            LastError = null;
+            OnLoaded = null;
+            UiText.ResetForTests(disableAutoProbe);
+        }
+    }
+}

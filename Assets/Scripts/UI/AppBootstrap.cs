@@ -64,6 +64,7 @@ namespace MmorpgClient.UI
             _instance = this;
             DontDestroyOnLoad(transform.root.gameObject);
             EnsureSceneRig();
+            MmorpgClient.Localization.ClientLocalizationBootstrap.EnsureLoaded(this);
             MmorpgClient.Table.ClientTableBootstrap.EnsureLoaded(this);
 
             if (mapConfig == null) mapConfig = TianyongMapConfig.LoadDefault();

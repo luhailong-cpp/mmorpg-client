@@ -1,5 +1,6 @@
 using System;
 using MmorpgClient.Game.Role;
+using MmorpgClient.Localization;
 using MmorpgClient.Net;
 using MmorpgClient.Net.Generated;
 
@@ -39,14 +40,14 @@ namespace MmorpgClient.Game
         {
             if (!InGame || !IsGateReady || PlayerId == 0)
             {
-                const string msg = "尚未进入游戏，暂时无法改名";
+                string msg = UiText.Get(UiTextIds.ROLE_RENAME_ERR_NOT_IN_GAME);
                 onImmediateOutcome?.Invoke(false, msg);
                 OnRoleRenameOutcome?.Invoke(false, null, msg, 0);
                 return false;
             }
             if (_roleRenameInFlight)
             {
-                const string msg = "已有角色改名正在进行中，请稍后再试";
+                string msg = UiText.Get(UiTextIds.ROLE_RENAME_ERR_IN_PROGRESS);
                 onImmediateOutcome?.Invoke(false, msg);
                 OnRoleRenameOutcome?.Invoke(false, null, msg, 0);
                 return false;
@@ -60,7 +61,7 @@ namespace MmorpgClient.Game
             string currentName = ResolveRoleName(PlayerId);
             if (!string.IsNullOrEmpty(currentName) && string.Equals(normalized, currentName, StringComparison.Ordinal))
             {
-                const string msg = "新角色名与当前名字相同";
+                string msg = UiText.Get(UiTextIds.ROLE_RENAME_ERR_SAME_NAME);
                 onImmediateOutcome?.Invoke(false, msg);
                 OnRoleRenameOutcome?.Invoke(false, null, msg, 0);
                 return false;
@@ -78,7 +79,7 @@ namespace MmorpgClient.Game
                         uint envelopeTip = rpcStatus.Code == RpcStatusCode.ServerTip ? rpcStatus.TipId : 0;
                         string errText = envelopeTip != 0
                             ? RoleNameRules.RenameTipText(envelopeTip, null, 0)
-                            : $"角色改名请求失败：{rpcStatus}";
+                            : UiText.Format(UiTextIds.ROLE_RENAME_ERR_RPC_FMT, rpcStatus);
                         onImmediateOutcome?.Invoke(false, errText);
                         OnRoleRenameOutcome?.Invoke(false, null, errText, 0);
                         return;
@@ -93,7 +94,7 @@ namespace MmorpgClient.Game
                         return;
                     }
                     // 已受理:不强行改写 _roleRenameInFlight = true,防止极快回环时推先于应答清掉标志后再被覆写。
-                    const string pendingMsg = "改名申请已提交，正在审核与登记…";
+                    string pendingMsg = UiText.Get(UiTextIds.ROLE_RENAME_SUBMITTED);
                     onImmediateOutcome?.Invoke(true, pendingMsg);
                     Status(pendingMsg);
                 });
@@ -119,7 +120,9 @@ namespace MmorpgClient.Game
                 role.Name = newName;
                 World?.RefreshDisplayNames();
             }
-            string okMsg = string.IsNullOrEmpty(newName) ? "角色改名成功" : $"角色名已修改为 {newName}";
+            string okMsg = string.IsNullOrEmpty(newName)
+                ? UiText.Get(UiTextIds.ROLE_RENAME_SUCCESS)
+                : UiText.Format(UiTextIds.ROLE_RENAME_SUCCESS_FMT, newName);
             Log($"[rename] succeeded player={PlayerId} name={newName}");
             Status(okMsg);
             OnRoleRenameOutcome?.Invoke(true, newName, okMsg, notify.NextRenameTime);

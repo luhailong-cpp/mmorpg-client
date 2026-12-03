@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Text;
+using MmorpgClient.Localization;
 
 namespace MmorpgClient.Game.Role
 {
@@ -28,10 +29,10 @@ namespace MmorpgClient.Game.Role
         /// </summary>
         public const int StructuralMaxChars = 32;
 
-        private const string InvalidCharsError = "角色名包含无效字符";
-        private const string EmptyError = "请输入角色名";
-        private const string CharsetError = "角色名仅限汉字、字母与数字";
-        private const string TooLongError = "角色名过长";
+        private static string InvalidCharsError => UiText.Get(UiTextIds.ROLE_NAME_ERR_INVALID_CHARS);
+        private static string EmptyError => UiText.Get(UiTextIds.ROLE_NAME_ERR_EMPTY);
+        private static string CharsetError => UiText.Get(UiTextIds.ROLE_NAME_ERR_CHARSET);
+        private static string TooLongError => UiText.Get(UiTextIds.ROLE_NAME_ERR_TOO_LONG);
 
         // 允许的非 ASCII 区间,与 Go 的 runeIdeographicZero / runeExtA* / runeBasic* 一一对应。
         // 不用 "是不是汉字" 的通用判断:它会放进部首补充、々、杭州码这类形近冒名字符(理由见 playername.go)。
@@ -152,11 +153,11 @@ namespace MmorpgClient.Game.Role
                 case (uint)login_error.KRoleNameInvalid:
                     return InvalidNameText(parameters);
                 case (uint)login_error.KRoleNameTaken:
-                    return "该角色名已被使用，请换一个";
+                    return UiText.Get(UiTextIds.ROLE_NAME_ERR_TAKEN);
                 case (uint)login_error.KRoleNameSensitive:
-                    return "角色名包含不允许使用的词语，请修改";
+                    return UiText.Get(UiTextIds.ROLE_NAME_ERR_SENSITIVE);
                 case (uint)login_error.KRoleNameCheckUnavailable:
-                    return "角色名安全检测暂时不可用，请稍后重试";
+                    return UiText.Get(UiTextIds.ROLE_NAME_ERR_CHECK_UNAVAILABLE);
                 default:
                     return null;
             }
@@ -176,27 +177,29 @@ namespace MmorpgClient.Game.Role
                     if (nextRenameUnixSec > 0 && nextRenameUnixSec < 253402300800ul)
                     {
                         var nextAt = DateTimeOffset.FromUnixTimeSeconds((long)nextRenameUnixSec).LocalDateTime;
-                        return $"角色改名冷却中，最早可于 {nextAt:yyyy-MM-dd HH:mm} 再试";
+                        return UiText.Format(
+                            UiTextIds.ROLE_RENAME_ERR_COOLDOWN_UNTIL_FMT,
+                            nextAt.ToString("yyyy-MM-dd HH:mm", CultureInfo.InvariantCulture));
                     }
-                    return "角色改名冷却中，请稍后再试";
+                    return UiText.Get(UiTextIds.ROLE_RENAME_ERR_COOLDOWN);
                 case (uint)login_error.KRoleRenameNoCard:
-                    return "背包中没有可用的改名卡";
+                    return UiText.Get(UiTextIds.ROLE_RENAME_ERR_NO_CARD);
                 case (uint)login_error.KRoleRenameInProgress:
-                    return "已有角色改名正在进行中，请稍后再试";
+                    return UiText.Get(UiTextIds.ROLE_RENAME_ERR_IN_PROGRESS);
                 case (uint)login_error.KRoleRenameFrozen:
-                    return "当前角色状态暂时不能改名，请稍后再试";
+                    return UiText.Get(UiTextIds.ROLE_RENAME_ERR_FROZEN);
                 case (uint)login_error.KRoleRenameSameName:
-                    return "新角色名与当前名字相同";
+                    return UiText.Get(UiTextIds.ROLE_RENAME_ERR_SAME_NAME);
                 case (uint)login_error.KRoleRenameExpired:
-                    return "本次改名超时已失效，请重新发起";
+                    return UiText.Get(UiTextIds.ROLE_RENAME_ERR_EXPIRED);
                 case (uint)common_error.KRateLimitExceeded:
-                    return "操作太频繁，请稍后再试";
+                    return UiText.Get(UiTextIds.ROLE_RENAME_ERR_RATE_LIMITED);
                 case (uint)common_error.KServiceUnavailable:
-                    return "服务繁忙，请稍后重试";
+                    return UiText.Get(UiTextIds.COMMON_RETRY_LATER);
                 case (uint)common_error.KInvalidParameter:
-                    return "角色名格式有误，请重新输入";
+                    return UiText.Get(UiTextIds.ROLE_RENAME_ERR_INVALID_PARAM);
                 default:
-                    return $"角色改名失败（tip={tipId}）";
+                    return UiText.Format(UiTextIds.ROLE_RENAME_ERR_UNKNOWN_FMT, tipId);
             }
         }
 
@@ -213,7 +216,7 @@ namespace MmorpgClient.Game.Role
                 case (uint)login_error.KLoginDataSerializeFailed:
                 case (uint)login_error.KLoginInProgress:
                 case (uint)login_error.KLoginRedisSetFailed:
-                    return "服务繁忙，请稍后再试创建角色";
+                    return UiText.Get(UiTextIds.ROLE_CREATE_RETRY_HINT);
                 default:
                     return null;
             }
@@ -229,9 +232,9 @@ namespace MmorpgClient.Game.Role
                 && uint.TryParse(parameters[1], NumberStyles.None, CultureInfo.InvariantCulture, out uint max)
                 && min >= 1 && min <= max)
             {
-                return $"角色名需为 {min}–{max} 个字，仅限汉字、字母与数字";
+                return UiText.Format(UiTextIds.ROLE_NAME_ERR_LENGTH_RANGE_FMT, min, max);
             }
-            return "角色名长度或字符不符合要求，仅限汉字、字母与数字";
+            return UiText.Get(UiTextIds.ROLE_NAME_ERR_INVALID_GENERIC);
         }
 
         private static bool IsWellFormedUtf16(string s)

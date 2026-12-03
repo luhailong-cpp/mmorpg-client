@@ -7,6 +7,7 @@ using UnityEngine.UI;
 using MmorpgClient.Game.Battle;
 using MmorpgClient.Game.FestivalBeast;
 using MmorpgClient.Game.PlayerFeatures;
+using MmorpgClient.Localization;
 using MmorpgClient.UI.Ugui.CoreLoop;
 using MmorpgClient.UI.Ugui.Gameplay;
 using MmorpgClient.UI.Ugui.TrialJournal;
@@ -199,11 +200,16 @@ namespace MmorpgClient.UI.Ugui.Battle
         private bool HasLiveCanvas => _canvasGo != null && _battleRoot != null && _battleLayerGo != null &&
             _modalResultRoot != null && _modalPopupRoot != null;
 
-        private void OnEnable() => _stopping = false;
+        private void OnEnable()
+        {
+            _stopping = false;
+            UiText.LanguageChanged += HandleLanguageChanged;
+        }
 
         private void OnDisable()
         {
             _stopping = true;
+            UiText.LanguageChanged -= HandleLanguageChanged;
             UnbindClient();
             if (_spectate?.Phase == SpectatePhase.Ended) _spectate.AckEnd();
             UnbindSpectate();
@@ -214,6 +220,12 @@ namespace MmorpgClient.UI.Ugui.Battle
             HideResultBannerOnly();
             _replayPlayer = null;
             _replayOpen = false;
+        }
+
+        private void HandleLanguageChanged(string _)
+        {
+            if (_stopping) return;
+            _challengePopup?.RefreshLocalizedTexts();
         }
 
         private void OnDestroy()
