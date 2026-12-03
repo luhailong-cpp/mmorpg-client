@@ -35,7 +35,6 @@ namespace MmorpgClient.Editor.CurrentMaps
         public const string TaoliuForestScenePath = "Assets/Scenes/World/TaoliuForest.unity";
         public const string YunqiIslandScenePath = "Assets/Scenes/World/YunqiIsland.unity";
         public const string Map01007ScenePath = "Assets/Scenes/World/Map01007.unity";
-        public const string Map05000ScenePath = "Assets/Scenes/World/Map05000.unity";
         public const string Map09000ScenePath = "Assets/Scenes/World/Map09000.unity";
         public const string Map15000ScenePath = "Assets/Scenes/World/Map15000.unity";
         public const string Map23007ScenePath = "Assets/Scenes/World/Map23007.unity";
@@ -129,9 +128,6 @@ namespace MmorpgClient.Editor.CurrentMaps
         [MenuItem("MMORPG/Maps/地图 01007 双节走图")]
         public static void OpenMap01007() => OpenScene(Map01007ScenePath);
 
-        [MenuItem("MMORPG/Maps/天墉城街区双节走图")]
-        public static void OpenMap05000() => OpenScene(Map05000ScenePath);
-
         [MenuItem("MMORPG/Maps/地图 09000 双节走图")]
         public static void OpenMap09000() => OpenScene(Map09000ScenePath);
 
@@ -182,7 +178,6 @@ namespace MmorpgClient.Editor.CurrentMaps
         [MenuItem("MMORPG/Maps/桃柳林双节走图", true)]
         [MenuItem("MMORPG/Maps/云栖仙岛双节走图", true)]
         [MenuItem("MMORPG/Maps/地图 01007 双节走图", true)]
-        [MenuItem("MMORPG/Maps/天墉城街区双节走图", true)]
         [MenuItem("MMORPG/Maps/地图 09000 双节走图", true)]
         [MenuItem("MMORPG/Maps/地图 15000 春节走图", true)]
         [MenuItem("MMORPG/Maps/地图 23007 双节走图", true)]
