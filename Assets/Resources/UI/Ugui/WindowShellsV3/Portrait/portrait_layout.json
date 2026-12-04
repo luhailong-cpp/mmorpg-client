@@ -1,0 +1,246 @@
+{
+  "schema": "qdao-portrait-shells-v1-1to1",
+  "shells": {
+    "portrait_core_tall_shell": {
+      "width": 995,
+      "height": 1459,
+      "aspect": 0.68197,
+      "titlePlaqueRaw": [
+        306,
+        54,
+        397,
+        72
+      ],
+      "titlePlaque": {
+        "x": 329,
+        "y": 66,
+        "w": 351,
+        "h": 53,
+        "nx": 0.33065,
+        "ny": 0.04524,
+        "nw": 0.35276,
+        "nh": 0.03633
+      },
+      "closeClasp": {
+        "redBox": [
+          867,
+          55,
+          75,
+          75
+        ],
+        "hitRect": [
+          858,
+          46,
+          93,
+          93
+        ],
+        "cx": 904.5,
+        "cy": 92.5,
+        "diam": 75,
+        "hitDiam": 93,
+        "ncx": 0.90905,
+        "ncy": 0.0634,
+        "nhitW": 0.09347,
+        "nhitH": 0.06374
+      },
+      "parchmentRaw": {
+        "x": 134,
+        "y": 101,
+        "w": 738,
+        "h": 1302,
+        "nx": 0.13467,
+        "ny": 0.06923,
+        "nw": 0.74171,
+        "nh": 0.89239
+      },
+      "parchmentSafe": {
+        "x": 158,
+        "y": 143,
+        "w": 690,
+        "h": 1214,
+        "nx": 0.15879,
+        "ny": 0.09801,
+        "nw": 0.69347,
+        "nh": 0.83208
+      },
+      "description": "竖屏主体大窗 1:1 精装宣纸母壳（帮会/队伍/邮件/社交/五行玩法/角色/技能/灵宠等）",
+      "masterPath": "designs/ui-portrait-v1-20261203/masters/portrait_core_tall_shell.png",
+      "masterSha256": "475ea3061dbf054a12f5e6c4d064972e2b7643b81256cb575d008a01650263dd",
+      "trimRect": [
+        10,
+        41,
+        995,
+        1459
+      ],
+      "exportedSha256": "f5d2baa9ba1a7b0a78b75fb3ad7a35888ffdeb5db2edf9a6b0527ea43a4fefcf"
+    },
+    "portrait_shop_treasure_shell": {
+      "width": 997,
+      "height": 1520,
+      "aspect": 0.65592,
+      "titlePlaqueRaw": [
+        288,
+        63,
+        438,
+        84
+      ],
+      "titlePlaque": {
+        "x": 314,
+        "y": 78,
+        "w": 386,
+        "h": 61,
+        "nx": 0.31494,
+        "ny": 0.05132,
+        "nw": 0.38716,
+        "nh": 0.04013
+      },
+      "closeClasp": {
+        "redBox": [
+          881,
+          58,
+          78,
+          80
+        ],
+        "hitRect": [
+          870,
+          48,
+          99,
+          99
+        ],
+        "cx": 920.0,
+        "cy": 98.0,
+        "diam": 80,
+        "hitDiam": 99,
+        "ncx": 0.92277,
+        "ncy": 0.06447,
+        "nhitW": 0.0993,
+        "nhitH": 0.06513
+      },
+      "parchmentRaw": {
+        "x": 161,
+        "y": 170,
+        "w": 693,
+        "h": 1242,
+        "nx": 0.16148,
+        "ny": 0.11184,
+        "nw": 0.69509,
+        "nh": 0.81711
+      },
+      "parchmentSafe": {
+        "x": 185,
+        "y": 191,
+        "w": 645,
+        "h": 1173,
+        "nx": 0.18556,
+        "ny": 0.12566,
+        "nw": 0.64694,
+        "nh": 0.77171
+      },
+      "description": "竖屏商城与活动招财 1:1 精装宣纸母壳（百宝阁/青云游历/聚宝斋/节庆/论剑等）",
+      "masterPath": "designs/ui-portrait-v1-20261203/masters/portrait_shop_treasure_shell.png",
+      "masterSha256": "5aed09b8b757cd3c215691d54d278bd5c875a5fa3c36ea45dd15a5028ceed815",
+      "trimRect": [
+        5,
+        8,
+        997,
+        1520
+      ],
+      "exportedSha256": "2cd5134e572aefe4a405b23d0d7bbd9f9d8a80ea2a91159b61100da47534760e"
+    },
+    "portrait_dialog_compact_shell": {
+      "width": 883,
+      "height": 973,
+      "aspect": 0.9075,
+      "titlePlaqueRaw": [
+        259,
+        47,
+        366,
+        68
+      ],
+      "titlePlaque": {
+        "x": 280,
+        "y": 59,
+        "w": 324,
+        "h": 50,
+        "nx": 0.3171,
+        "ny": 0.06064,
+        "nw": 0.36693,
+        "nh": 0.05139
+      },
+      "closeClasp": {
+        "redBox": [
+          782,
+          52,
+          58,
+          58
+        ],
+        "hitRect": [
+          775,
+          45,
+          72,
+          72
+        ],
+        "cx": 811.0,
+        "cy": 81.0,
+        "diam": 58,
+        "hitDiam": 72,
+        "ncx": 0.91846,
+        "ncy": 0.08325,
+        "nhitW": 0.08154,
+        "nhitH": 0.074
+      },
+      "parchmentRaw": {
+        "x": 105,
+        "y": 130,
+        "w": 668,
+        "h": 792,
+        "nx": 0.11891,
+        "ny": 0.13361,
+        "nw": 0.75651,
+        "nh": 0.81398
+      },
+      "parchmentSafe": {
+        "x": 127,
+        "y": 143,
+        "w": 624,
+        "h": 748,
+        "nx": 0.14383,
+        "ny": 0.14697,
+        "nw": 0.70668,
+        "nh": 0.76876
+      },
+      "description": "竖屏轻量弹窗 1:1 精装宣纸母壳（游戏设置/二次确认/激励视频/战书/注销等）",
+      "masterPath": "designs/ui-portrait-v1-20261203/masters/portrait_dialog_compact_shell.png",
+      "masterSha256": "c8112fa5ab241d6ae93868435929e7a30de3f769dbe3f33e648a5edadd8710cf",
+      "trimRect": [
+        71,
+        24,
+        883,
+        973
+      ],
+      "exportedSha256": "27ff8dff120019311f08f5a5d4ad80afb625cb89e267d634ec8d57a2d2572d07"
+    }
+  },
+  "dock": {
+    "name": "portrait_hud_dock",
+    "description": "竖屏主城 HUD 底部拇指导航卷轴玉座",
+    "width": 1480,
+    "height": 261,
+    "aspect": 5.6705,
+    "masterPath": "designs/ui-portrait-v1-20261203/masters/portrait_hud_dock.png",
+    "masterSha256": "d8d2c9c2771db3aed75bb99c8a2e2b694c67499105ec779e802374ec5cad40e3",
+    "exportedSha256": "54cc280614c49e62e7c79b22cec5338d71eb3373954f0343366dcca24e0a75ea",
+    "trimRect": [
+      28,
+      400,
+      1480,
+      261
+    ],
+    "sliceBorder": [
+      207,
+      57,
+      207,
+      57
+    ]
+  }
+}
