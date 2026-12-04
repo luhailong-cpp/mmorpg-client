@@ -1,0 +1,5025 @@
+{
+  "schemaVersion": 2,
+  "deliveryStatus": "formal_runtime_tiles",
+  "hasAlpha": false,
+  "key": "map01000",
+  "sceneId": 1000,
+  "revision": "pc01000-lowland-hd16x-20261202",
+  "appearance": "spring",
+  "resourceRoot": "World/QdaoMaps20261102/map01000/pc01000-lowland-hd16x-20261202/spring/d0f2b4c89d2512b7239b41113559c9b74881084ac70cbbdf7473730e8a9326e7/",
+  "layoutSha256": "d0f2b4c89d2512b7239b41113559c9b74881084ac70cbbdf7473730e8a9326e7",
+  "columns": 20,
+  "rows": 13,
+  "tilePixels": 2048,
+  "worldRect": {
+    "x": -154.0,
+    "y": -110.0,
+    "width": 315.392,
+    "height": 205.0048
+  },
+  "effectiveWorldRect": {
+    "x": -154.0,
+    "y": -94.896484375,
+    "width": 308.0,
+    "height": 189.814453125
+  },
+  "imageRect": {
+    "x": 0,
+    "y": 11,
+    "width": 40000,
+    "height": 24652
+  },
+  "referenceWidth": 10000,
+  "referenceHeight": 6163,
+  "sourceKind": "multi_source_derived_canvas",
+  "derivedCanvasSource": {
+    "artMasterPath": "designs/pc01000-lowland-hd16x-20261202/artwork/168-parts/manifest.json",
+    "artMasterSha256": "395dd278d653768d84416952b5037827ea315273ca0ef787f7032550d78bdf0b",
+    "artMasterWidth": 40000,
+    "artMasterHeight": 24652,
+    "scaledMasterPath": "designs/pc01000-lowland-hd16x-20261202/artwork/168-parts/manifest.json",
+    "scaledMasterSha256": "395dd278d653768d84416952b5037827ea315273ca0ef787f7032550d78bdf0b",
+    "scaledMasterWidth": 40000,
+    "scaledMasterHeight": 24652,
+    "generationRecords": [
+      {
+        "recordPath": "designs/pc01000-lowland-hd16x-20261202/provenance/native/autumn-stalls.generation.json",
+        "nativeSha256": "7119b2ba3bbc4a6c85be38e625e13f2f816496ee4b0da196776ae12f4a57c52a",
+        "nativeWidth": 1308,
+        "nativeHeight": 1202
+      },
+      {
+        "recordPath": "designs/pc01000-lowland-hd16x-20261202/provenance/native/farm.generation.json",
+        "nativeSha256": "0881e55787f4c64555c6cf5707dac40154ad5e836051f931379df32a575e2177",
+        "nativeWidth": 1254,
+        "nativeHeight": 1254
+      },
+      {
+        "recordPath": "designs/pc01000-lowland-hd16x-20261202/provenance/native/gathering.generation.json",
+        "nativeSha256": "4409c9bd2e6d1b3145f62e06eab83bc89f014ae11d811e8001164c1e6651999d",
+        "nativeWidth": 1536,
+        "nativeHeight": 1024
+      },
+      {
+        "recordPath": "designs/pc01000-lowland-hd16x-20261202/provenance/native/market-roofs.generation.json",
+        "nativeSha256": "dc17410ae21b2fa29124efbb0a6575b46b08fc6d5f06abc8a7e5de9c6bcd2cab",
+        "nativeWidth": 1316,
+        "nativeHeight": 1195
+      },
+      {
+        "recordPath": "designs/pc01000-lowland-hd16x-20261202/provenance/native/spring-stalls.generation.json",
+        "nativeSha256": "7cea23ed54e21cc718404dda52dca73f8121081ebfb38bc035fc719369434f65",
+        "nativeWidth": 1308,
+        "nativeHeight": 1202
+      },
+      {
+        "recordPath": "designs/pc01000-lowland-hd16x-20261202/provenance/native/west-bridge.generation.json",
+        "nativeSha256": "bb0c3d645ce17aa8baa72df47fbdc488719c540d73940f7ebcd867f590d50011",
+        "nativeWidth": 1430,
+        "nativeHeight": 1100
+      }
+    ]
+  },
+  "tiles": [
+    {
+      "row": 1,
+      "column": 1,
+      "resourcePath": "World/QdaoMaps20261102/map01000/pc01000-lowland-hd16x-20261202/spring/d0f2b4c89d2512b7239b41113559c9b74881084ac70cbbdf7473730e8a9326e7/tiles/r01_c01",
+      "sha256": "a9e17cce897b7aa3dbdc4402d5c803445d34a77f31c9f36750f1090d06b32d12",
+      "bytes": 3494128,
+      "derivedFrom": {
+        "masterSha256": "395dd278d653768d84416952b5037827ea315273ca0ef787f7032550d78bdf0b",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 0,
+          "y": 0,
+          "width": 2048,
+          "height": 2037
+        },
+        "effectivePixels": 4171776,
+        "paddingPixels": 22528
+      }
+    },
+    {
+      "row": 1,
+      "column": 2,
+      "resourcePath": "World/QdaoMaps20261102/map01000/pc01000-lowland-hd16x-20261202/spring/d0f2b4c89d2512b7239b41113559c9b74881084ac70cbbdf7473730e8a9326e7/tiles/r01_c02",
+      "sha256": "c9e6ab27b2dfb429252a5379b0601219b273ff91fe8a6c3cf31e00f3bd5f45f1",
+      "bytes": 3539454,
+      "derivedFrom": {
+        "masterSha256": "395dd278d653768d84416952b5037827ea315273ca0ef787f7032550d78bdf0b",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 2048,
+          "y": 0,
+          "width": 2048,
+          "height": 2037
+        },
+        "effectivePixels": 4171776,
+        "paddingPixels": 22528
+      }
+    },
+    {
+      "row": 1,
+      "column": 3,
+      "resourcePath": "World/QdaoMaps20261102/map01000/pc01000-lowland-hd16x-20261202/spring/d0f2b4c89d2512b7239b41113559c9b74881084ac70cbbdf7473730e8a9326e7/tiles/r01_c03",
+      "sha256": "140bc6681b31d5a8e25a7657046deb7799bc08b61c0b24051230ca67d7ab4d56",
+      "bytes": 3343688,
+      "derivedFrom": {
+        "masterSha256": "395dd278d653768d84416952b5037827ea315273ca0ef787f7032550d78bdf0b",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 4096,
+          "y": 0,
+          "width": 2048,
+          "height": 2037
+        },
+        "effectivePixels": 4171776,
+        "paddingPixels": 22528
+      }
+    },
+    {
+      "row": 1,
+      "column": 4,
+      "resourcePath": "World/QdaoMaps20261102/map01000/pc01000-lowland-hd16x-20261202/spring/d0f2b4c89d2512b7239b41113559c9b74881084ac70cbbdf7473730e8a9326e7/tiles/r01_c04",
+      "sha256": "b985fbcd756baaf2e9f16add870acb38d7f5cfcfbc9111f2d8495443c3ffed60",
+      "bytes": 3581728,
+      "derivedFrom": {
+        "masterSha256": "395dd278d653768d84416952b5037827ea315273ca0ef787f7032550d78bdf0b",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 6144,
+          "y": 0,
+          "width": 2048,
+          "height": 2037
+        },
+        "effectivePixels": 4171776,
+        "paddingPixels": 22528
+      }
+    },
+    {
+      "row": 1,
+      "column": 5,
+      "resourcePath": "World/QdaoMaps20261102/map01000/pc01000-lowland-hd16x-20261202/spring/d0f2b4c89d2512b7239b41113559c9b74881084ac70cbbdf7473730e8a9326e7/tiles/r01_c05",
+      "sha256": "99660926cd05c9eddfa4ea10b3d53043baeb26c7c1b7feb9e7c7442bc6e699f6",
+      "bytes": 3557789,
+      "derivedFrom": {
+        "masterSha256": "395dd278d653768d84416952b5037827ea315273ca0ef787f7032550d78bdf0b",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 8192,
+          "y": 0,
+          "width": 2048,
+          "height": 2037
+        },
+        "effectivePixels": 4171776,
+        "paddingPixels": 22528
+      }
+    },
+    {
+      "row": 1,
+      "column": 6,
+      "resourcePath": "World/QdaoMaps20261102/map01000/pc01000-lowland-hd16x-20261202/spring/d0f2b4c89d2512b7239b41113559c9b74881084ac70cbbdf7473730e8a9326e7/tiles/r01_c06",
+      "sha256": "7172946ee3037af64de761b5cd9626a70982a1f078dcfae275b1e584976b7a67",
+      "bytes": 3231492,
+      "derivedFrom": {
+        "masterSha256": "395dd278d653768d84416952b5037827ea315273ca0ef787f7032550d78bdf0b",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 10240,
+          "y": 0,
+          "width": 2048,
+          "height": 2037
+        },
+        "effectivePixels": 4171776,
+        "paddingPixels": 22528
+      }
+    },
+    {
+      "row": 1,
+      "column": 7,
+      "resourcePath": "World/QdaoMaps20261102/map01000/pc01000-lowland-hd16x-20261202/spring/d0f2b4c89d2512b7239b41113559c9b74881084ac70cbbdf7473730e8a9326e7/tiles/r01_c07",
+      "sha256": "dbdbc9cf1b62e9dacd51e982b86497efe7c22739e084600a6d11827334ef4d77",
+      "bytes": 3579336,
+      "derivedFrom": {
+        "masterSha256": "395dd278d653768d84416952b5037827ea315273ca0ef787f7032550d78bdf0b",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 12288,
+          "y": 0,
+          "width": 2048,
+          "height": 2037
+        },
+        "effectivePixels": 4171776,
+        "paddingPixels": 22528
+      }
+    },
+    {
+      "row": 1,
+      "column": 8,
+      "resourcePath": "World/QdaoMaps20261102/map01000/pc01000-lowland-hd16x-20261202/spring/d0f2b4c89d2512b7239b41113559c9b74881084ac70cbbdf7473730e8a9326e7/tiles/r01_c08",
+      "sha256": "776c34cd3a74c049080606898eeb52b5f723ecc17853d9717e8c0f420fe8918c",
+      "bytes": 3606859,
+      "derivedFrom": {
+        "masterSha256": "395dd278d653768d84416952b5037827ea315273ca0ef787f7032550d78bdf0b",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 14336,
+          "y": 0,
+          "width": 2048,
+          "height": 2037
+        },
+        "effectivePixels": 4171776,
+        "paddingPixels": 22528
+      }
+    },
+    {
+      "row": 1,
+      "column": 9,
+      "resourcePath": "World/QdaoMaps20261102/map01000/pc01000-lowland-hd16x-20261202/spring/d0f2b4c89d2512b7239b41113559c9b74881084ac70cbbdf7473730e8a9326e7/tiles/r01_c09",
+      "sha256": "cd46d16cf1074875644dc4f597c1ee29af950dbedce682b4e412bb8790e9b525",
+      "bytes": 3078149,
+      "derivedFrom": {
+        "masterSha256": "395dd278d653768d84416952b5037827ea315273ca0ef787f7032550d78bdf0b",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 16384,
+          "y": 0,
+          "width": 2048,
+          "height": 2037
+        },
+        "effectivePixels": 4171776,
+        "paddingPixels": 22528
+      }
+    },
+    {
+      "row": 1,
+      "column": 10,
+      "resourcePath": "World/QdaoMaps20261102/map01000/pc01000-lowland-hd16x-20261202/spring/d0f2b4c89d2512b7239b41113559c9b74881084ac70cbbdf7473730e8a9326e7/tiles/r01_c10",
+      "sha256": "483bfdff578bf607954504d855f99c7517ee54f88408cc9e14a2ec576e404fdd",
+      "bytes": 3365246,
+      "derivedFrom": {
+        "masterSha256": "395dd278d653768d84416952b5037827ea315273ca0ef787f7032550d78bdf0b",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 18432,
+          "y": 0,
+          "width": 2048,
+          "height": 2037
+        },
+        "effectivePixels": 4171776,
+        "paddingPixels": 22528
+      }
+    },
+    {
+      "row": 1,
+      "column": 11,
+      "resourcePath": "World/QdaoMaps20261102/map01000/pc01000-lowland-hd16x-20261202/spring/d0f2b4c89d2512b7239b41113559c9b74881084ac70cbbdf7473730e8a9326e7/tiles/r01_c11",
+      "sha256": "e859de37effb295e7d7c6700ed1b8578737250a64cabb6faef74d7b833da2af2",
+      "bytes": 3348489,
+      "derivedFrom": {
+        "masterSha256": "395dd278d653768d84416952b5037827ea315273ca0ef787f7032550d78bdf0b",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 20480,
+          "y": 0,
+          "width": 2048,
+          "height": 2037
+        },
+        "effectivePixels": 4171776,
+        "paddingPixels": 22528
+      }
+    },
+    {
+      "row": 1,
+      "column": 12,
+      "resourcePath": "World/QdaoMaps20261102/map01000/pc01000-lowland-hd16x-20261202/spring/d0f2b4c89d2512b7239b41113559c9b74881084ac70cbbdf7473730e8a9326e7/tiles/r01_c12",
+      "sha256": "95cd60434b5118eb1be719077f9dd726126279d1f37edba0c4d22d45bc4d42f1",
+      "bytes": 3413250,
+      "derivedFrom": {
+        "masterSha256": "395dd278d653768d84416952b5037827ea315273ca0ef787f7032550d78bdf0b",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 22528,
+          "y": 0,
+          "width": 2048,
+          "height": 2037
+        },
+        "effectivePixels": 4171776,
+        "paddingPixels": 22528
+      }
+    },
+    {
+      "row": 1,
+      "column": 13,
+      "resourcePath": "World/QdaoMaps20261102/map01000/pc01000-lowland-hd16x-20261202/spring/d0f2b4c89d2512b7239b41113559c9b74881084ac70cbbdf7473730e8a9326e7/tiles/r01_c13",
+      "sha256": "68bba76357d4bea48ad94ac3376918142801466d5e5931bcc77dcac99b758686",
+      "bytes": 2902729,
+      "derivedFrom": {
+        "masterSha256": "395dd278d653768d84416952b5037827ea315273ca0ef787f7032550d78bdf0b",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 24576,
+          "y": 0,
+          "width": 2048,
+          "height": 2037
+        },
+        "effectivePixels": 4171776,
+        "paddingPixels": 22528
+      }
+    },
+    {
+      "row": 1,
+      "column": 14,
+      "resourcePath": "World/QdaoMaps20261102/map01000/pc01000-lowland-hd16x-20261202/spring/d0f2b4c89d2512b7239b41113559c9b74881084ac70cbbdf7473730e8a9326e7/tiles/r01_c14",
+      "sha256": "a5e4dc2ec0088aa17402f866b5a52c57f481e68a29eb912febea6b8a274f5e52",
+      "bytes": 1891243,
+      "derivedFrom": {
+        "masterSha256": "395dd278d653768d84416952b5037827ea315273ca0ef787f7032550d78bdf0b",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 26624,
+          "y": 0,
+          "width": 2048,
+          "height": 2037
+        },
+        "effectivePixels": 4171776,
+        "paddingPixels": 22528
+      }
+    },
+    {
+      "row": 1,
+      "column": 15,
+      "resourcePath": "World/QdaoMaps20261102/map01000/pc01000-lowland-hd16x-20261202/spring/d0f2b4c89d2512b7239b41113559c9b74881084ac70cbbdf7473730e8a9326e7/tiles/r01_c15",
+      "sha256": "60b9eb510ffa4f2ef0b5f655511e6cb2ab214b180e840defa4b5e40e809a7c5f",
+      "bytes": 1877318,
+      "derivedFrom": {
+        "masterSha256": "395dd278d653768d84416952b5037827ea315273ca0ef787f7032550d78bdf0b",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 28672,
+          "y": 0,
+          "width": 2048,
+          "height": 2037
+        },
+        "effectivePixels": 4171776,
+        "paddingPixels": 22528
+      }
+    },
+    {
+      "row": 1,
+      "column": 16,
+      "resourcePath": "World/QdaoMaps20261102/map01000/pc01000-lowland-hd16x-20261202/spring/d0f2b4c89d2512b7239b41113559c9b74881084ac70cbbdf7473730e8a9326e7/tiles/r01_c16",
+      "sha256": "0777cfc96c6f466d2fd591d094eaa063292b5025326dd0baaa5c49b179b2e0b7",
+      "bytes": 1618029,
+      "derivedFrom": {
+        "masterSha256": "395dd278d653768d84416952b5037827ea315273ca0ef787f7032550d78bdf0b",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 30720,
+          "y": 0,
+          "width": 2048,
+          "height": 2037
+        },
+        "effectivePixels": 4171776,
+        "paddingPixels": 22528
+      }
+    },
+    {
+      "row": 1,
+      "column": 17,
+      "resourcePath": "World/QdaoMaps20261102/map01000/pc01000-lowland-hd16x-20261202/spring/d0f2b4c89d2512b7239b41113559c9b74881084ac70cbbdf7473730e8a9326e7/tiles/r01_c17",
+      "sha256": "ede356ee146702a0546eaf7862cca3e9bd4ca2baf4a32665b693cb31c4af8cbc",
+      "bytes": 1565377,
+      "derivedFrom": {
+        "masterSha256": "395dd278d653768d84416952b5037827ea315273ca0ef787f7032550d78bdf0b",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 32768,
+          "y": 0,
+          "width": 2048,
+          "height": 2037
+        },
+        "effectivePixels": 4171776,
+        "paddingPixels": 22528
+      }
+    },
+    {
+      "row": 1,
+      "column": 18,
+      "resourcePath": "World/QdaoMaps20261102/map01000/pc01000-lowland-hd16x-20261202/spring/d0f2b4c89d2512b7239b41113559c9b74881084ac70cbbdf7473730e8a9326e7/tiles/r01_c18",
+      "sha256": "37e6db637d361a1d55f13fd092ff35edfb6f9f39ebde02137e3b617fa582de56",
+      "bytes": 1359810,
+      "derivedFrom": {
+        "masterSha256": "395dd278d653768d84416952b5037827ea315273ca0ef787f7032550d78bdf0b",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 34816,
+          "y": 0,
+          "width": 2048,
+          "height": 2037
+        },
+        "effectivePixels": 4171776,
+        "paddingPixels": 22528
+      }
+    },
+    {
+      "row": 1,
+      "column": 19,
+      "resourcePath": "World/QdaoMaps20261102/map01000/pc01000-lowland-hd16x-20261202/spring/d0f2b4c89d2512b7239b41113559c9b74881084ac70cbbdf7473730e8a9326e7/tiles/r01_c19",
+      "sha256": "c922113e8ff893d3c44f8d3c01c96fbd708faec83addc48090dafa389f56b6ce",
+      "bytes": 2482748,
+      "derivedFrom": {
+        "masterSha256": "395dd278d653768d84416952b5037827ea315273ca0ef787f7032550d78bdf0b",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 36864,
+          "y": 0,
+          "width": 2048,
+          "height": 2037
+        },
+        "effectivePixels": 4171776,
+        "paddingPixels": 22528
+      }
+    },
+    {
+      "row": 1,
+      "column": 20,
+      "resourcePath": "World/QdaoMaps20261102/map01000/pc01000-lowland-hd16x-20261202/spring/d0f2b4c89d2512b7239b41113559c9b74881084ac70cbbdf7473730e8a9326e7/tiles/r01_c20",
+      "sha256": "e39f165673a68e637f8e184082c27b40ef96899e02df9af1ddd37a99863d11d2",
+      "bytes": 1356324,
+      "derivedFrom": {
+        "masterSha256": "395dd278d653768d84416952b5037827ea315273ca0ef787f7032550d78bdf0b",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 38912,
+          "y": 0,
+          "width": 1088,
+          "height": 2037
+        },
+        "effectivePixels": 2216256,
+        "paddingPixels": 1978048
+      }
+    },
+    {
+      "row": 2,
+      "column": 1,
+      "resourcePath": "World/QdaoMaps20261102/map01000/pc01000-lowland-hd16x-20261202/spring/d0f2b4c89d2512b7239b41113559c9b74881084ac70cbbdf7473730e8a9326e7/tiles/r02_c01",
+      "sha256": "c2a2752e72a62c78e319d6e36bf9a0dbccd2c3e3756776070001d357abfda013",
+      "bytes": 3176876,
+      "derivedFrom": {
+        "masterSha256": "395dd278d653768d84416952b5037827ea315273ca0ef787f7032550d78bdf0b",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 0,
+          "y": 2037,
+          "width": 2048,
+          "height": 2048
+        },
+        "effectivePixels": 4194304,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 2,
+      "column": 2,
+      "resourcePath": "World/QdaoMaps20261102/map01000/pc01000-lowland-hd16x-20261202/spring/d0f2b4c89d2512b7239b41113559c9b74881084ac70cbbdf7473730e8a9326e7/tiles/r02_c02",
+      "sha256": "b86dc8ba50dc2e2d516f41a9ac844186da36d55c3767b0c3b07e0c07d736d5e9",
+      "bytes": 3465491,
+      "derivedFrom": {
+        "masterSha256": "395dd278d653768d84416952b5037827ea315273ca0ef787f7032550d78bdf0b",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 2048,
+          "y": 2037,
+          "width": 2048,
+          "height": 2048
+        },
+        "effectivePixels": 4194304,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 2,
+      "column": 3,
+      "resourcePath": "World/QdaoMaps20261102/map01000/pc01000-lowland-hd16x-20261202/spring/d0f2b4c89d2512b7239b41113559c9b74881084ac70cbbdf7473730e8a9326e7/tiles/r02_c03",
+      "sha256": "b413f96f7b5a3933eeb8a238ebce57d93e48cced730433f01e4d23e5a315699f",
+      "bytes": 3382623,
+      "derivedFrom": {
+        "masterSha256": "395dd278d653768d84416952b5037827ea315273ca0ef787f7032550d78bdf0b",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 4096,
+          "y": 2037,
+          "width": 2048,
+          "height": 2048
+        },
+        "effectivePixels": 4194304,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 2,
+      "column": 4,
+      "resourcePath": "World/QdaoMaps20261102/map01000/pc01000-lowland-hd16x-20261202/spring/d0f2b4c89d2512b7239b41113559c9b74881084ac70cbbdf7473730e8a9326e7/tiles/r02_c04",
+      "sha256": "beb5ace22d46383f0aba8c20a0ef74ab63730165bab9b88f24a277bab3171e5b",
+      "bytes": 3466165,
+      "derivedFrom": {
+        "masterSha256": "395dd278d653768d84416952b5037827ea315273ca0ef787f7032550d78bdf0b",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 6144,
+          "y": 2037,
+          "width": 2048,
+          "height": 2048
+        },
+        "effectivePixels": 4194304,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 2,
+      "column": 5,
+      "resourcePath": "World/QdaoMaps20261102/map01000/pc01000-lowland-hd16x-20261202/spring/d0f2b4c89d2512b7239b41113559c9b74881084ac70cbbdf7473730e8a9326e7/tiles/r02_c05",
+      "sha256": "f03622b34df8213849801d2c87977e628abde19904aff4b96224504c99a5a2f5",
+      "bytes": 3663827,
+      "derivedFrom": {
+        "masterSha256": "395dd278d653768d84416952b5037827ea315273ca0ef787f7032550d78bdf0b",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 8192,
+          "y": 2037,
+          "width": 2048,
+          "height": 2048
+        },
+        "effectivePixels": 4194304,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 2,
+      "column": 6,
+      "resourcePath": "World/QdaoMaps20261102/map01000/pc01000-lowland-hd16x-20261202/spring/d0f2b4c89d2512b7239b41113559c9b74881084ac70cbbdf7473730e8a9326e7/tiles/r02_c06",
+      "sha256": "dd7fc53dbfd2683b6e985b23e19d85ae5486c52166c257396a1420864e359e7b",
+      "bytes": 3680587,
+      "derivedFrom": {
+        "masterSha256": "395dd278d653768d84416952b5037827ea315273ca0ef787f7032550d78bdf0b",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 10240,
+          "y": 2037,
+          "width": 2048,
+          "height": 2048
+        },
+        "effectivePixels": 4194304,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 2,
+      "column": 7,
+      "resourcePath": "World/QdaoMaps20261102/map01000/pc01000-lowland-hd16x-20261202/spring/d0f2b4c89d2512b7239b41113559c9b74881084ac70cbbdf7473730e8a9326e7/tiles/r02_c07",
+      "sha256": "2441bdc12ae84733000c3ae3b6c6930fb105a75d3eebf6b6e4ddb158b7163db9",
+      "bytes": 3787573,
+      "derivedFrom": {
+        "masterSha256": "395dd278d653768d84416952b5037827ea315273ca0ef787f7032550d78bdf0b",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 12288,
+          "y": 2037,
+          "width": 2048,
+          "height": 2048
+        },
+        "effectivePixels": 4194304,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 2,
+      "column": 8,
+      "resourcePath": "World/QdaoMaps20261102/map01000/pc01000-lowland-hd16x-20261202/spring/d0f2b4c89d2512b7239b41113559c9b74881084ac70cbbdf7473730e8a9326e7/tiles/r02_c08",
+      "sha256": "beded90d0c179b76ae3538bbb652b0b0ac591cc709075e9e5cf3e12d1f25e536",
+      "bytes": 3769871,
+      "derivedFrom": {
+        "masterSha256": "395dd278d653768d84416952b5037827ea315273ca0ef787f7032550d78bdf0b",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 14336,
+          "y": 2037,
+          "width": 2048,
+          "height": 2048
+        },
+        "effectivePixels": 4194304,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 2,
+      "column": 9,
+      "resourcePath": "World/QdaoMaps20261102/map01000/pc01000-lowland-hd16x-20261202/spring/d0f2b4c89d2512b7239b41113559c9b74881084ac70cbbdf7473730e8a9326e7/tiles/r02_c09",
+      "sha256": "11e34204fd1a37ee8dcf886ac01fb66c134ac70e8fc5df92a10264b11b874367",
+      "bytes": 3602271,
+      "derivedFrom": {
+        "masterSha256": "395dd278d653768d84416952b5037827ea315273ca0ef787f7032550d78bdf0b",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 16384,
+          "y": 2037,
+          "width": 2048,
+          "height": 2048
+        },
+        "effectivePixels": 4194304,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 2,
+      "column": 10,
+      "resourcePath": "World/QdaoMaps20261102/map01000/pc01000-lowland-hd16x-20261202/spring/d0f2b4c89d2512b7239b41113559c9b74881084ac70cbbdf7473730e8a9326e7/tiles/r02_c10",
+      "sha256": "44b06c5661d9e4295722e00d36508a2405619675732ddf611f7f2062f5a06280",
+      "bytes": 3298869,
+      "derivedFrom": {
+        "masterSha256": "395dd278d653768d84416952b5037827ea315273ca0ef787f7032550d78bdf0b",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 18432,
+          "y": 2037,
+          "width": 2048,
+          "height": 2048
+        },
+        "effectivePixels": 4194304,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 2,
+      "column": 11,
+      "resourcePath": "World/QdaoMaps20261102/map01000/pc01000-lowland-hd16x-20261202/spring/d0f2b4c89d2512b7239b41113559c9b74881084ac70cbbdf7473730e8a9326e7/tiles/r02_c11",
+      "sha256": "cc415dc647c114f8cfaefb862f01ff83d4fc1b4d4a24b0afed38a45e02195156",
+      "bytes": 3715677,
+      "derivedFrom": {
+        "masterSha256": "395dd278d653768d84416952b5037827ea315273ca0ef787f7032550d78bdf0b",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 20480,
+          "y": 2037,
+          "width": 2048,
+          "height": 2048
+        },
+        "effectivePixels": 4194304,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 2,
+      "column": 12,
+      "resourcePath": "World/QdaoMaps20261102/map01000/pc01000-lowland-hd16x-20261202/spring/d0f2b4c89d2512b7239b41113559c9b74881084ac70cbbdf7473730e8a9326e7/tiles/r02_c12",
+      "sha256": "9759479bc215420d1a79dd5dd559fdbd81723a57976b426509db211b5b858969",
+      "bytes": 3814606,
+      "derivedFrom": {
+        "masterSha256": "395dd278d653768d84416952b5037827ea315273ca0ef787f7032550d78bdf0b",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 22528,
+          "y": 2037,
+          "width": 2048,
+          "height": 2048
+        },
+        "effectivePixels": 4194304,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 2,
+      "column": 13,
+      "resourcePath": "World/QdaoMaps20261102/map01000/pc01000-lowland-hd16x-20261202/spring/d0f2b4c89d2512b7239b41113559c9b74881084ac70cbbdf7473730e8a9326e7/tiles/r02_c13",
+      "sha256": "239acfc1120c94cca0e5021782a6bf042c39ae008b6579aef98266f1cbedcfea",
+      "bytes": 2958074,
+      "derivedFrom": {
+        "masterSha256": "395dd278d653768d84416952b5037827ea315273ca0ef787f7032550d78bdf0b",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 24576,
+          "y": 2037,
+          "width": 2048,
+          "height": 2048
+        },
+        "effectivePixels": 4194304,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 2,
+      "column": 14,
+      "resourcePath": "World/QdaoMaps20261102/map01000/pc01000-lowland-hd16x-20261202/spring/d0f2b4c89d2512b7239b41113559c9b74881084ac70cbbdf7473730e8a9326e7/tiles/r02_c14",
+      "sha256": "4a328c9ebb1bdc703b2c4b065845ec55b6248db1094c465f0200975da35e8a0e",
+      "bytes": 1649047,
+      "derivedFrom": {
+        "masterSha256": "395dd278d653768d84416952b5037827ea315273ca0ef787f7032550d78bdf0b",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 26624,
+          "y": 2037,
+          "width": 2048,
+          "height": 2048
+        },
+        "effectivePixels": 4194304,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 2,
+      "column": 15,
+      "resourcePath": "World/QdaoMaps20261102/map01000/pc01000-lowland-hd16x-20261202/spring/d0f2b4c89d2512b7239b41113559c9b74881084ac70cbbdf7473730e8a9326e7/tiles/r02_c15",
+      "sha256": "2f6000bf89f765e7b3240bdc6e3797c7881e6f6e92db078a454f0961c8d56638",
+      "bytes": 1591969,
+      "derivedFrom": {
+        "masterSha256": "395dd278d653768d84416952b5037827ea315273ca0ef787f7032550d78bdf0b",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 28672,
+          "y": 2037,
+          "width": 2048,
+          "height": 2048
+        },
+        "effectivePixels": 4194304,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 2,
+      "column": 16,
+      "resourcePath": "World/QdaoMaps20261102/map01000/pc01000-lowland-hd16x-20261202/spring/d0f2b4c89d2512b7239b41113559c9b74881084ac70cbbdf7473730e8a9326e7/tiles/r02_c16",
+      "sha256": "3c07b5c90560b489b81f6f8a6c57f94caabf1b1600a949e0b4e2d4ac7024577e",
+      "bytes": 2622817,
+      "derivedFrom": {
+        "masterSha256": "395dd278d653768d84416952b5037827ea315273ca0ef787f7032550d78bdf0b",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 30720,
+          "y": 2037,
+          "width": 2048,
+          "height": 2048
+        },
+        "effectivePixels": 4194304,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 2,
+      "column": 17,
+      "resourcePath": "World/QdaoMaps20261102/map01000/pc01000-lowland-hd16x-20261202/spring/d0f2b4c89d2512b7239b41113559c9b74881084ac70cbbdf7473730e8a9326e7/tiles/r02_c17",
+      "sha256": "ac23c63064f225faf926455f7f960f0baa23f5fe5ef9838a8c273d9b9ca77129",
+      "bytes": 2561325,
+      "derivedFrom": {
+        "masterSha256": "395dd278d653768d84416952b5037827ea315273ca0ef787f7032550d78bdf0b",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 32768,
+          "y": 2037,
+          "width": 2048,
+          "height": 2048
+        },
+        "effectivePixels": 4194304,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 2,
+      "column": 18,
+      "resourcePath": "World/QdaoMaps20261102/map01000/pc01000-lowland-hd16x-20261202/spring/d0f2b4c89d2512b7239b41113559c9b74881084ac70cbbdf7473730e8a9326e7/tiles/r02_c18",
+      "sha256": "ea6f5acceb29cdc630a806323b371e89e6b25c18d753429841fd8f4c4500ee3f",
+      "bytes": 2600693,
+      "derivedFrom": {
+        "masterSha256": "395dd278d653768d84416952b5037827ea315273ca0ef787f7032550d78bdf0b",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 34816,
+          "y": 2037,
+          "width": 2048,
+          "height": 2048
+        },
+        "effectivePixels": 4194304,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 2,
+      "column": 19,
+      "resourcePath": "World/QdaoMaps20261102/map01000/pc01000-lowland-hd16x-20261202/spring/d0f2b4c89d2512b7239b41113559c9b74881084ac70cbbdf7473730e8a9326e7/tiles/r02_c19",
+      "sha256": "f1a194eac87d7dcc854cc70e03734d87206b113b30c0a449fc26b5a132b226a2",
+      "bytes": 2767088,
+      "derivedFrom": {
+        "masterSha256": "395dd278d653768d84416952b5037827ea315273ca0ef787f7032550d78bdf0b",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 36864,
+          "y": 2037,
+          "width": 2048,
+          "height": 2048
+        },
+        "effectivePixels": 4194304,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 2,
+      "column": 20,
+      "resourcePath": "World/QdaoMaps20261102/map01000/pc01000-lowland-hd16x-20261202/spring/d0f2b4c89d2512b7239b41113559c9b74881084ac70cbbdf7473730e8a9326e7/tiles/r02_c20",
+      "sha256": "60d5bc8fae2771a358becfaf0844bc77e5830864d3a92f723c5b718fb6be0b9b",
+      "bytes": 1426640,
+      "derivedFrom": {
+        "masterSha256": "395dd278d653768d84416952b5037827ea315273ca0ef787f7032550d78bdf0b",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 38912,
+          "y": 2037,
+          "width": 1088,
+          "height": 2048
+        },
+        "effectivePixels": 2228224,
+        "paddingPixels": 1966080
+      }
+    },
+    {
+      "row": 3,
+      "column": 1,
+      "resourcePath": "World/QdaoMaps20261102/map01000/pc01000-lowland-hd16x-20261202/spring/d0f2b4c89d2512b7239b41113559c9b74881084ac70cbbdf7473730e8a9326e7/tiles/r03_c01",
+      "sha256": "54ff49cbbc966b7394c07745d9d7888644eb8ff45398e967293d0958dd4bb8f8",
+      "bytes": 3143088,
+      "derivedFrom": {
+        "masterSha256": "395dd278d653768d84416952b5037827ea315273ca0ef787f7032550d78bdf0b",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 0,
+          "y": 4085,
+          "width": 2048,
+          "height": 2048
+        },
+        "effectivePixels": 4194304,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 3,
+      "column": 2,
+      "resourcePath": "World/QdaoMaps20261102/map01000/pc01000-lowland-hd16x-20261202/spring/d0f2b4c89d2512b7239b41113559c9b74881084ac70cbbdf7473730e8a9326e7/tiles/r03_c02",
+      "sha256": "a2ee3095511d8d07327063ede34e089fa83320c1aec5eb4df57b90c70c86dc19",
+      "bytes": 3451349,
+      "derivedFrom": {
+        "masterSha256": "395dd278d653768d84416952b5037827ea315273ca0ef787f7032550d78bdf0b",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 2048,
+          "y": 4085,
+          "width": 2048,
+          "height": 2048
+        },
+        "effectivePixels": 4194304,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 3,
+      "column": 3,
+      "resourcePath": "World/QdaoMaps20261102/map01000/pc01000-lowland-hd16x-20261202/spring/d0f2b4c89d2512b7239b41113559c9b74881084ac70cbbdf7473730e8a9326e7/tiles/r03_c03",
+      "sha256": "dd1eb774a35cf49987caed2e0c7eec2da0bf7d7243191fa3e188dd71c3ee0693",
+      "bytes": 3252683,
+      "derivedFrom": {
+        "masterSha256": "395dd278d653768d84416952b5037827ea315273ca0ef787f7032550d78bdf0b",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 4096,
+          "y": 4085,
+          "width": 2048,
+          "height": 2048
+        },
+        "effectivePixels": 4194304,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 3,
+      "column": 4,
+      "resourcePath": "World/QdaoMaps20261102/map01000/pc01000-lowland-hd16x-20261202/spring/d0f2b4c89d2512b7239b41113559c9b74881084ac70cbbdf7473730e8a9326e7/tiles/r03_c04",
+      "sha256": "d9a667387a56db92b958d4dc7ab2d52f6efd7a8c7e58640c7e86abd96ac315ba",
+      "bytes": 3772834,
+      "derivedFrom": {
+        "masterSha256": "395dd278d653768d84416952b5037827ea315273ca0ef787f7032550d78bdf0b",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 6144,
+          "y": 4085,
+          "width": 2048,
+          "height": 2048
+        },
+        "effectivePixels": 4194304,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 3,
+      "column": 5,
+      "resourcePath": "World/QdaoMaps20261102/map01000/pc01000-lowland-hd16x-20261202/spring/d0f2b4c89d2512b7239b41113559c9b74881084ac70cbbdf7473730e8a9326e7/tiles/r03_c05",
+      "sha256": "f26d8b775b8a65d8d9419d80f539f83388af20a8cc29daaca29f9aa02a4cff8b",
+      "bytes": 3057865,
+      "derivedFrom": {
+        "masterSha256": "395dd278d653768d84416952b5037827ea315273ca0ef787f7032550d78bdf0b",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 8192,
+          "y": 4085,
+          "width": 2048,
+          "height": 2048
+        },
+        "effectivePixels": 4194304,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 3,
+      "column": 6,
+      "resourcePath": "World/QdaoMaps20261102/map01000/pc01000-lowland-hd16x-20261202/spring/d0f2b4c89d2512b7239b41113559c9b74881084ac70cbbdf7473730e8a9326e7/tiles/r03_c06",
+      "sha256": "255e1e73fa32d9d8540c9e84bcdee4b78b8e00267c765f04660aabb04f8ae9ec",
+      "bytes": 2618021,
+      "derivedFrom": {
+        "masterSha256": "395dd278d653768d84416952b5037827ea315273ca0ef787f7032550d78bdf0b",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 10240,
+          "y": 4085,
+          "width": 2048,
+          "height": 2048
+        },
+        "effectivePixels": 4194304,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 3,
+      "column": 7,
+      "resourcePath": "World/QdaoMaps20261102/map01000/pc01000-lowland-hd16x-20261202/spring/d0f2b4c89d2512b7239b41113559c9b74881084ac70cbbdf7473730e8a9326e7/tiles/r03_c07",
+      "sha256": "aaeb40d0c6d92fd1b1aff6118ecf3be328bad248877f64aaef64e35da3740486",
+      "bytes": 2826550,
+      "derivedFrom": {
+        "masterSha256": "395dd278d653768d84416952b5037827ea315273ca0ef787f7032550d78bdf0b",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 12288,
+          "y": 4085,
+          "width": 2048,
+          "height": 2048
+        },
+        "effectivePixels": 4194304,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 3,
+      "column": 8,
+      "resourcePath": "World/QdaoMaps20261102/map01000/pc01000-lowland-hd16x-20261202/spring/d0f2b4c89d2512b7239b41113559c9b74881084ac70cbbdf7473730e8a9326e7/tiles/r03_c08",
+      "sha256": "9305ee48714840ae0f5bfd6ecef859532b13f9d899b13534203e522d89621c30",
+      "bytes": 3366640,
+      "derivedFrom": {
+        "masterSha256": "395dd278d653768d84416952b5037827ea315273ca0ef787f7032550d78bdf0b",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 14336,
+          "y": 4085,
+          "width": 2048,
+          "height": 2048
+        },
+        "effectivePixels": 4194304,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 3,
+      "column": 9,
+      "resourcePath": "World/QdaoMaps20261102/map01000/pc01000-lowland-hd16x-20261202/spring/d0f2b4c89d2512b7239b41113559c9b74881084ac70cbbdf7473730e8a9326e7/tiles/r03_c09",
+      "sha256": "0b04c00551d31583dc26ef41fe73b65b32809764ce0846d771f7daa3123b54d9",
+      "bytes": 3544190,
+      "derivedFrom": {
+        "masterSha256": "395dd278d653768d84416952b5037827ea315273ca0ef787f7032550d78bdf0b",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 16384,
+          "y": 4085,
+          "width": 2048,
+          "height": 2048
+        },
+        "effectivePixels": 4194304,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 3,
+      "column": 10,
+      "resourcePath": "World/QdaoMaps20261102/map01000/pc01000-lowland-hd16x-20261202/spring/d0f2b4c89d2512b7239b41113559c9b74881084ac70cbbdf7473730e8a9326e7/tiles/r03_c10",
+      "sha256": "3fdee0b2559ba8c74840028fae32512a2d67dc07f883dd09d95cb9599c295299",
+      "bytes": 3135518,
+      "derivedFrom": {
+        "masterSha256": "395dd278d653768d84416952b5037827ea315273ca0ef787f7032550d78bdf0b",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 18432,
+          "y": 4085,
+          "width": 2048,
+          "height": 2048
+        },
+        "effectivePixels": 4194304,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 3,
+      "column": 11,
+      "resourcePath": "World/QdaoMaps20261102/map01000/pc01000-lowland-hd16x-20261202/spring/d0f2b4c89d2512b7239b41113559c9b74881084ac70cbbdf7473730e8a9326e7/tiles/r03_c11",
+      "sha256": "5151b2463805ddc258a004bb86e2c03844221614350080fb96a2d25a6ccab9de",
+      "bytes": 3152754,
+      "derivedFrom": {
+        "masterSha256": "395dd278d653768d84416952b5037827ea315273ca0ef787f7032550d78bdf0b",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 20480,
+          "y": 4085,
+          "width": 2048,
+          "height": 2048
+        },
+        "effectivePixels": 4194304,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 3,
+      "column": 12,
+      "resourcePath": "World/QdaoMaps20261102/map01000/pc01000-lowland-hd16x-20261202/spring/d0f2b4c89d2512b7239b41113559c9b74881084ac70cbbdf7473730e8a9326e7/tiles/r03_c12",
+      "sha256": "c6cde05137ea896e98ffd0a1af9ba78074dbcfea4a24c31ee6bf86ee0a035f36",
+      "bytes": 3072673,
+      "derivedFrom": {
+        "masterSha256": "395dd278d653768d84416952b5037827ea315273ca0ef787f7032550d78bdf0b",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 22528,
+          "y": 4085,
+          "width": 2048,
+          "height": 2048
+        },
+        "effectivePixels": 4194304,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 3,
+      "column": 13,
+      "resourcePath": "World/QdaoMaps20261102/map01000/pc01000-lowland-hd16x-20261202/spring/d0f2b4c89d2512b7239b41113559c9b74881084ac70cbbdf7473730e8a9326e7/tiles/r03_c13",
+      "sha256": "44055beb04cb52135adea692cf8eb8ba4dfb06d53e8793243cf496c2cc122ae9",
+      "bytes": 2240826,
+      "derivedFrom": {
+        "masterSha256": "395dd278d653768d84416952b5037827ea315273ca0ef787f7032550d78bdf0b",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 24576,
+          "y": 4085,
+          "width": 2048,
+          "height": 2048
+        },
+        "effectivePixels": 4194304,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 3,
+      "column": 14,
+      "resourcePath": "World/QdaoMaps20261102/map01000/pc01000-lowland-hd16x-20261202/spring/d0f2b4c89d2512b7239b41113559c9b74881084ac70cbbdf7473730e8a9326e7/tiles/r03_c14",
+      "sha256": "817e13db398b9e50f80258018e17278eca996f01cb5c9892d699f4d2918876c1",
+      "bytes": 2307621,
+      "derivedFrom": {
+        "masterSha256": "395dd278d653768d84416952b5037827ea315273ca0ef787f7032550d78bdf0b",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 26624,
+          "y": 4085,
+          "width": 2048,
+          "height": 2048
+        },
+        "effectivePixels": 4194304,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 3,
+      "column": 15,
+      "resourcePath": "World/QdaoMaps20261102/map01000/pc01000-lowland-hd16x-20261202/spring/d0f2b4c89d2512b7239b41113559c9b74881084ac70cbbdf7473730e8a9326e7/tiles/r03_c15",
+      "sha256": "2c2d355c2b8c6cd57700a44af0f99fb95d119d116559010db2d1e75eeb90c27a",
+      "bytes": 2803910,
+      "derivedFrom": {
+        "masterSha256": "395dd278d653768d84416952b5037827ea315273ca0ef787f7032550d78bdf0b",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 28672,
+          "y": 4085,
+          "width": 2048,
+          "height": 2048
+        },
+        "effectivePixels": 4194304,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 3,
+      "column": 16,
+      "resourcePath": "World/QdaoMaps20261102/map01000/pc01000-lowland-hd16x-20261202/spring/d0f2b4c89d2512b7239b41113559c9b74881084ac70cbbdf7473730e8a9326e7/tiles/r03_c16",
+      "sha256": "0634f29a162626172362866287c758db886a6a3a42d4a0c1f0931e7a02af0cb2",
+      "bytes": 2838207,
+      "derivedFrom": {
+        "masterSha256": "395dd278d653768d84416952b5037827ea315273ca0ef787f7032550d78bdf0b",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 30720,
+          "y": 4085,
+          "width": 2048,
+          "height": 2048
+        },
+        "effectivePixels": 4194304,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 3,
+      "column": 17,
+      "resourcePath": "World/QdaoMaps20261102/map01000/pc01000-lowland-hd16x-20261202/spring/d0f2b4c89d2512b7239b41113559c9b74881084ac70cbbdf7473730e8a9326e7/tiles/r03_c17",
+      "sha256": "f43cc961bfbca3997ccde2fbb3fa515a10fccd6816bfc375d594db5f1e569f9b",
+      "bytes": 2087145,
+      "derivedFrom": {
+        "masterSha256": "395dd278d653768d84416952b5037827ea315273ca0ef787f7032550d78bdf0b",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 32768,
+          "y": 4085,
+          "width": 2048,
+          "height": 2048
+        },
+        "effectivePixels": 4194304,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 3,
+      "column": 18,
+      "resourcePath": "World/QdaoMaps20261102/map01000/pc01000-lowland-hd16x-20261202/spring/d0f2b4c89d2512b7239b41113559c9b74881084ac70cbbdf7473730e8a9326e7/tiles/r03_c18",
+      "sha256": "99d32d44fff6f5aed4980b86350a89d2387b38b309810381719e0b1ef8a08108",
+      "bytes": 2500445,
+      "derivedFrom": {
+        "masterSha256": "395dd278d653768d84416952b5037827ea315273ca0ef787f7032550d78bdf0b",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 34816,
+          "y": 4085,
+          "width": 2048,
+          "height": 2048
+        },
+        "effectivePixels": 4194304,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 3,
+      "column": 19,
+      "resourcePath": "World/QdaoMaps20261102/map01000/pc01000-lowland-hd16x-20261202/spring/d0f2b4c89d2512b7239b41113559c9b74881084ac70cbbdf7473730e8a9326e7/tiles/r03_c19",
+      "sha256": "a83439e93d37185bb8b2db82142c5a0a6829edab09524d1286cbf581df321809",
+      "bytes": 2567648,
+      "derivedFrom": {
+        "masterSha256": "395dd278d653768d84416952b5037827ea315273ca0ef787f7032550d78bdf0b",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 36864,
+          "y": 4085,
+          "width": 2048,
+          "height": 2048
+        },
+        "effectivePixels": 4194304,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 3,
+      "column": 20,
+      "resourcePath": "World/QdaoMaps20261102/map01000/pc01000-lowland-hd16x-20261202/spring/d0f2b4c89d2512b7239b41113559c9b74881084ac70cbbdf7473730e8a9326e7/tiles/r03_c20",
+      "sha256": "7aaf76699e4e863512708a3997f016348f2f2ea73c58e79b1e4fef24a466c4ce",
+      "bytes": 1163304,
+      "derivedFrom": {
+        "masterSha256": "395dd278d653768d84416952b5037827ea315273ca0ef787f7032550d78bdf0b",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 38912,
+          "y": 4085,
+          "width": 1088,
+          "height": 2048
+        },
+        "effectivePixels": 2228224,
+        "paddingPixels": 1966080
+      }
+    },
+    {
+      "row": 4,
+      "column": 1,
+      "resourcePath": "World/QdaoMaps20261102/map01000/pc01000-lowland-hd16x-20261202/spring/d0f2b4c89d2512b7239b41113559c9b74881084ac70cbbdf7473730e8a9326e7/tiles/r04_c01",
+      "sha256": "164644ecba5e163a493750bd52ca476849d1ee6de4958b296878d3481db820b5",
+      "bytes": 3759298,
+      "derivedFrom": {
+        "masterSha256": "395dd278d653768d84416952b5037827ea315273ca0ef787f7032550d78bdf0b",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 0,
+          "y": 6133,
+          "width": 2048,
+          "height": 2048
+        },
+        "effectivePixels": 4194304,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 4,
+      "column": 2,
+      "resourcePath": "World/QdaoMaps20261102/map01000/pc01000-lowland-hd16x-20261202/spring/d0f2b4c89d2512b7239b41113559c9b74881084ac70cbbdf7473730e8a9326e7/tiles/r04_c02",
+      "sha256": "250fdc2227deb9e2c2c762d0057c52bd7a0d8f5e34dafeea7528bdfa7160bce1",
+      "bytes": 3591548,
+      "derivedFrom": {
+        "masterSha256": "395dd278d653768d84416952b5037827ea315273ca0ef787f7032550d78bdf0b",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 2048,
+          "y": 6133,
+          "width": 2048,
+          "height": 2048
+        },
+        "effectivePixels": 4194304,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 4,
+      "column": 3,
+      "resourcePath": "World/QdaoMaps20261102/map01000/pc01000-lowland-hd16x-20261202/spring/d0f2b4c89d2512b7239b41113559c9b74881084ac70cbbdf7473730e8a9326e7/tiles/r04_c03",
+      "sha256": "a1b8db955d48435fc50b1b74aaf6f5bc397168884f0b4a59ed5d2b073add08ae",
+      "bytes": 3175116,
+      "derivedFrom": {
+        "masterSha256": "395dd278d653768d84416952b5037827ea315273ca0ef787f7032550d78bdf0b",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 4096,
+          "y": 6133,
+          "width": 2048,
+          "height": 2048
+        },
+        "effectivePixels": 4194304,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 4,
+      "column": 4,
+      "resourcePath": "World/QdaoMaps20261102/map01000/pc01000-lowland-hd16x-20261202/spring/d0f2b4c89d2512b7239b41113559c9b74881084ac70cbbdf7473730e8a9326e7/tiles/r04_c04",
+      "sha256": "db4f6c9dd71457f9ca1a622a84a175a481a35da21e2d605accb286115c5374c5",
+      "bytes": 3535772,
+      "derivedFrom": {
+        "masterSha256": "395dd278d653768d84416952b5037827ea315273ca0ef787f7032550d78bdf0b",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 6144,
+          "y": 6133,
+          "width": 2048,
+          "height": 2048
+        },
+        "effectivePixels": 4194304,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 4,
+      "column": 5,
+      "resourcePath": "World/QdaoMaps20261102/map01000/pc01000-lowland-hd16x-20261202/spring/d0f2b4c89d2512b7239b41113559c9b74881084ac70cbbdf7473730e8a9326e7/tiles/r04_c05",
+      "sha256": "2b33787e16a86b8832eb7ce33238cd8d2004bfa88300391d78169d623dbb0401",
+      "bytes": 3032529,
+      "derivedFrom": {
+        "masterSha256": "395dd278d653768d84416952b5037827ea315273ca0ef787f7032550d78bdf0b",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 8192,
+          "y": 6133,
+          "width": 2048,
+          "height": 2048
+        },
+        "effectivePixels": 4194304,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 4,
+      "column": 6,
+      "resourcePath": "World/QdaoMaps20261102/map01000/pc01000-lowland-hd16x-20261202/spring/d0f2b4c89d2512b7239b41113559c9b74881084ac70cbbdf7473730e8a9326e7/tiles/r04_c06",
+      "sha256": "dee2accde3f764c827075cd871819da8ffffa5ba4a6d863b02cad25b5c5e30fc",
+      "bytes": 3139227,
+      "derivedFrom": {
+        "masterSha256": "395dd278d653768d84416952b5037827ea315273ca0ef787f7032550d78bdf0b",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 10240,
+          "y": 6133,
+          "width": 2048,
+          "height": 2048
+        },
+        "effectivePixels": 4194304,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 4,
+      "column": 7,
+      "resourcePath": "World/QdaoMaps20261102/map01000/pc01000-lowland-hd16x-20261202/spring/d0f2b4c89d2512b7239b41113559c9b74881084ac70cbbdf7473730e8a9326e7/tiles/r04_c07",
+      "sha256": "5e6c439fecf9ad7c87af967553589a3f5a6934a90c5c0814ae0907740b343439",
+      "bytes": 3118233,
+      "derivedFrom": {
+        "masterSha256": "395dd278d653768d84416952b5037827ea315273ca0ef787f7032550d78bdf0b",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 12288,
+          "y": 6133,
+          "width": 2048,
+          "height": 2048
+        },
+        "effectivePixels": 4194304,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 4,
+      "column": 8,
+      "resourcePath": "World/QdaoMaps20261102/map01000/pc01000-lowland-hd16x-20261202/spring/d0f2b4c89d2512b7239b41113559c9b74881084ac70cbbdf7473730e8a9326e7/tiles/r04_c08",
+      "sha256": "93d48c5b3d50e69b6c54db58886d80f7c08a181244bc01b352de0f05c5e5cee0",
+      "bytes": 2598453,
+      "derivedFrom": {
+        "masterSha256": "395dd278d653768d84416952b5037827ea315273ca0ef787f7032550d78bdf0b",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 14336,
+          "y": 6133,
+          "width": 2048,
+          "height": 2048
+        },
+        "effectivePixels": 4194304,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 4,
+      "column": 9,
+      "resourcePath": "World/QdaoMaps20261102/map01000/pc01000-lowland-hd16x-20261202/spring/d0f2b4c89d2512b7239b41113559c9b74881084ac70cbbdf7473730e8a9326e7/tiles/r04_c09",
+      "sha256": "9c5cc7f60f9fe74efc8c74319590c998b44aa457566ac5f01b5622640b5627b2",
+      "bytes": 3944094,
+      "derivedFrom": {
+        "masterSha256": "395dd278d653768d84416952b5037827ea315273ca0ef787f7032550d78bdf0b",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 16384,
+          "y": 6133,
+          "width": 2048,
+          "height": 2048
+        },
+        "effectivePixels": 4194304,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 4,
+      "column": 10,
+      "resourcePath": "World/QdaoMaps20261102/map01000/pc01000-lowland-hd16x-20261202/spring/d0f2b4c89d2512b7239b41113559c9b74881084ac70cbbdf7473730e8a9326e7/tiles/r04_c10",
+      "sha256": "85dfad74b23a30cdb24c5282b2a48eff32c92158c32fce834c5c747d6b31c5ea",
+      "bytes": 3250063,
+      "derivedFrom": {
+        "masterSha256": "395dd278d653768d84416952b5037827ea315273ca0ef787f7032550d78bdf0b",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 18432,
+          "y": 6133,
+          "width": 2048,
+          "height": 2048
+        },
+        "effectivePixels": 4194304,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 4,
+      "column": 11,
+      "resourcePath": "World/QdaoMaps20261102/map01000/pc01000-lowland-hd16x-20261202/spring/d0f2b4c89d2512b7239b41113559c9b74881084ac70cbbdf7473730e8a9326e7/tiles/r04_c11",
+      "sha256": "55cf42a03a49a775fede79f85bfe6b3dd93cd36277febb8d11b2f13b22c34b9d",
+      "bytes": 3576910,
+      "derivedFrom": {
+        "masterSha256": "395dd278d653768d84416952b5037827ea315273ca0ef787f7032550d78bdf0b",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 20480,
+          "y": 6133,
+          "width": 2048,
+          "height": 2048
+        },
+        "effectivePixels": 4194304,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 4,
+      "column": 12,
+      "resourcePath": "World/QdaoMaps20261102/map01000/pc01000-lowland-hd16x-20261202/spring/d0f2b4c89d2512b7239b41113559c9b74881084ac70cbbdf7473730e8a9326e7/tiles/r04_c12",
+      "sha256": "f5d6af71725a478337eed400222f4339f1afdc29ca4dbfd7046ddb50af2d67ae",
+      "bytes": 3427415,
+      "derivedFrom": {
+        "masterSha256": "395dd278d653768d84416952b5037827ea315273ca0ef787f7032550d78bdf0b",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 22528,
+          "y": 6133,
+          "width": 2048,
+          "height": 2048
+        },
+        "effectivePixels": 4194304,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 4,
+      "column": 13,
+      "resourcePath": "World/QdaoMaps20261102/map01000/pc01000-lowland-hd16x-20261202/spring/d0f2b4c89d2512b7239b41113559c9b74881084ac70cbbdf7473730e8a9326e7/tiles/r04_c13",
+      "sha256": "da6dd2a54938da4c4f9a892663dad40cbccb94505c88217f1670f3437280f105",
+      "bytes": 2838848,
+      "derivedFrom": {
+        "masterSha256": "395dd278d653768d84416952b5037827ea315273ca0ef787f7032550d78bdf0b",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 24576,
+          "y": 6133,
+          "width": 2048,
+          "height": 2048
+        },
+        "effectivePixels": 4194304,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 4,
+      "column": 14,
+      "resourcePath": "World/QdaoMaps20261102/map01000/pc01000-lowland-hd16x-20261202/spring/d0f2b4c89d2512b7239b41113559c9b74881084ac70cbbdf7473730e8a9326e7/tiles/r04_c14",
+      "sha256": "6d3dc1e188b139c337fa264b62ab518dd83aed5757b0b0f2f018be9b5c5e7e1f",
+      "bytes": 2328242,
+      "derivedFrom": {
+        "masterSha256": "395dd278d653768d84416952b5037827ea315273ca0ef787f7032550d78bdf0b",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 26624,
+          "y": 6133,
+          "width": 2048,
+          "height": 2048
+        },
+        "effectivePixels": 4194304,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 4,
+      "column": 15,
+      "resourcePath": "World/QdaoMaps20261102/map01000/pc01000-lowland-hd16x-20261202/spring/d0f2b4c89d2512b7239b41113559c9b74881084ac70cbbdf7473730e8a9326e7/tiles/r04_c15",
+      "sha256": "7d279aaf78a6230b72eb68fdd9a7bea180b6cc13d15358fd55bcdfe277dcb46b",
+      "bytes": 2086816,
+      "derivedFrom": {
+        "masterSha256": "395dd278d653768d84416952b5037827ea315273ca0ef787f7032550d78bdf0b",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 28672,
+          "y": 6133,
+          "width": 2048,
+          "height": 2048
+        },
+        "effectivePixels": 4194304,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 4,
+      "column": 16,
+      "resourcePath": "World/QdaoMaps20261102/map01000/pc01000-lowland-hd16x-20261202/spring/d0f2b4c89d2512b7239b41113559c9b74881084ac70cbbdf7473730e8a9326e7/tiles/r04_c16",
+      "sha256": "351ea1831656f4f467d5672cf60e60d0d48a1b971a7bec4c65bd574b39f2a41c",
+      "bytes": 2107826,
+      "derivedFrom": {
+        "masterSha256": "395dd278d653768d84416952b5037827ea315273ca0ef787f7032550d78bdf0b",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 30720,
+          "y": 6133,
+          "width": 2048,
+          "height": 2048
+        },
+        "effectivePixels": 4194304,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 4,
+      "column": 17,
+      "resourcePath": "World/QdaoMaps20261102/map01000/pc01000-lowland-hd16x-20261202/spring/d0f2b4c89d2512b7239b41113559c9b74881084ac70cbbdf7473730e8a9326e7/tiles/r04_c17",
+      "sha256": "c12a80cf511754a9cf7644be9101ed3867c31dd752394a93813f7953224ec2a9",
+      "bytes": 2130439,
+      "derivedFrom": {
+        "masterSha256": "395dd278d653768d84416952b5037827ea315273ca0ef787f7032550d78bdf0b",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 32768,
+          "y": 6133,
+          "width": 2048,
+          "height": 2048
+        },
+        "effectivePixels": 4194304,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 4,
+      "column": 18,
+      "resourcePath": "World/QdaoMaps20261102/map01000/pc01000-lowland-hd16x-20261202/spring/d0f2b4c89d2512b7239b41113559c9b74881084ac70cbbdf7473730e8a9326e7/tiles/r04_c18",
+      "sha256": "dbe91098074567d1dd595bc7820784784e743e5a751e95ec89eec3f82cfcbb0f",
+      "bytes": 2440309,
+      "derivedFrom": {
+        "masterSha256": "395dd278d653768d84416952b5037827ea315273ca0ef787f7032550d78bdf0b",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 34816,
+          "y": 6133,
+          "width": 2048,
+          "height": 2048
+        },
+        "effectivePixels": 4194304,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 4,
+      "column": 19,
+      "resourcePath": "World/QdaoMaps20261102/map01000/pc01000-lowland-hd16x-20261202/spring/d0f2b4c89d2512b7239b41113559c9b74881084ac70cbbdf7473730e8a9326e7/tiles/r04_c19",
+      "sha256": "528100eda7dd2a2b688946c7edbfbdfdd10e413f590f78b263ebd1dc12260871",
+      "bytes": 2282535,
+      "derivedFrom": {
+        "masterSha256": "395dd278d653768d84416952b5037827ea315273ca0ef787f7032550d78bdf0b",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 36864,
+          "y": 6133,
+          "width": 2048,
+          "height": 2048
+        },
+        "effectivePixels": 4194304,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 4,
+      "column": 20,
+      "resourcePath": "World/QdaoMaps20261102/map01000/pc01000-lowland-hd16x-20261202/spring/d0f2b4c89d2512b7239b41113559c9b74881084ac70cbbdf7473730e8a9326e7/tiles/r04_c20",
+      "sha256": "2354519c9d799baaf6a8bd11ca1f5421d97ae4cd15acc77072b1977b430505bb",
+      "bytes": 1224369,
+      "derivedFrom": {
+        "masterSha256": "395dd278d653768d84416952b5037827ea315273ca0ef787f7032550d78bdf0b",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 38912,
+          "y": 6133,
+          "width": 1088,
+          "height": 2048
+        },
+        "effectivePixels": 2228224,
+        "paddingPixels": 1966080
+      }
+    },
+    {
+      "row": 5,
+      "column": 1,
+      "resourcePath": "World/QdaoMaps20261102/map01000/pc01000-lowland-hd16x-20261202/spring/d0f2b4c89d2512b7239b41113559c9b74881084ac70cbbdf7473730e8a9326e7/tiles/r05_c01",
+      "sha256": "6a46f6067971211ed4f22ecce40e4b01b12cb368536dc47eedef5cd71290a451",
+      "bytes": 2468359,
+      "derivedFrom": {
+        "masterSha256": "395dd278d653768d84416952b5037827ea315273ca0ef787f7032550d78bdf0b",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 0,
+          "y": 8181,
+          "width": 2048,
+          "height": 2048
+        },
+        "effectivePixels": 4194304,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 5,
+      "column": 2,
+      "resourcePath": "World/QdaoMaps20261102/map01000/pc01000-lowland-hd16x-20261202/spring/d0f2b4c89d2512b7239b41113559c9b74881084ac70cbbdf7473730e8a9326e7/tiles/r05_c02",
+      "sha256": "fee3d0ed4db7da784ed704804c4613f7423068a035de2ae6eb556f3ee6165694",
+      "bytes": 2924359,
+      "derivedFrom": {
+        "masterSha256": "395dd278d653768d84416952b5037827ea315273ca0ef787f7032550d78bdf0b",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 2048,
+          "y": 8181,
+          "width": 2048,
+          "height": 2048
+        },
+        "effectivePixels": 4194304,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 5,
+      "column": 3,
+      "resourcePath": "World/QdaoMaps20261102/map01000/pc01000-lowland-hd16x-20261202/spring/d0f2b4c89d2512b7239b41113559c9b74881084ac70cbbdf7473730e8a9326e7/tiles/r05_c03",
+      "sha256": "41f4032c6b3625279fb80299075546f587fd5756643e706a76dffd1bf35a5ad7",
+      "bytes": 3357687,
+      "derivedFrom": {
+        "masterSha256": "395dd278d653768d84416952b5037827ea315273ca0ef787f7032550d78bdf0b",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 4096,
+          "y": 8181,
+          "width": 2048,
+          "height": 2048
+        },
+        "effectivePixels": 4194304,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 5,
+      "column": 4,
+      "resourcePath": "World/QdaoMaps20261102/map01000/pc01000-lowland-hd16x-20261202/spring/d0f2b4c89d2512b7239b41113559c9b74881084ac70cbbdf7473730e8a9326e7/tiles/r05_c04",
+      "sha256": "8e7b99dd5cc931f3b2c14840b630fc58c06f6b3420b8524d7a56b37b397d7f12",
+      "bytes": 2893634,
+      "derivedFrom": {
+        "masterSha256": "395dd278d653768d84416952b5037827ea315273ca0ef787f7032550d78bdf0b",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 6144,
+          "y": 8181,
+          "width": 2048,
+          "height": 2048
+        },
+        "effectivePixels": 4194304,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 5,
+      "column": 5,
+      "resourcePath": "World/QdaoMaps20261102/map01000/pc01000-lowland-hd16x-20261202/spring/d0f2b4c89d2512b7239b41113559c9b74881084ac70cbbdf7473730e8a9326e7/tiles/r05_c05",
+      "sha256": "dc50f712b471523a8d6f39bd836e69fb86760eb8ea483b802e5be30faa990d78",
+      "bytes": 3691607,
+      "derivedFrom": {
+        "masterSha256": "395dd278d653768d84416952b5037827ea315273ca0ef787f7032550d78bdf0b",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 8192,
+          "y": 8181,
+          "width": 2048,
+          "height": 2048
+        },
+        "effectivePixels": 4194304,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 5,
+      "column": 6,
+      "resourcePath": "World/QdaoMaps20261102/map01000/pc01000-lowland-hd16x-20261202/spring/d0f2b4c89d2512b7239b41113559c9b74881084ac70cbbdf7473730e8a9326e7/tiles/r05_c06",
+      "sha256": "42434d3a9697e9217934fede0965b5ab8f72ee20c6cdb805289c36b10d469afc",
+      "bytes": 3611902,
+      "derivedFrom": {
+        "masterSha256": "395dd278d653768d84416952b5037827ea315273ca0ef787f7032550d78bdf0b",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 10240,
+          "y": 8181,
+          "width": 2048,
+          "height": 2048
+        },
+        "effectivePixels": 4194304,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 5,
+      "column": 7,
+      "resourcePath": "World/QdaoMaps20261102/map01000/pc01000-lowland-hd16x-20261202/spring/d0f2b4c89d2512b7239b41113559c9b74881084ac70cbbdf7473730e8a9326e7/tiles/r05_c07",
+      "sha256": "9f03a3df06d770ef18cda7f3a9fc9300b20079e869f3d6810da5315de56d173c",
+      "bytes": 3456188,
+      "derivedFrom": {
+        "masterSha256": "395dd278d653768d84416952b5037827ea315273ca0ef787f7032550d78bdf0b",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 12288,
+          "y": 8181,
+          "width": 2048,
+          "height": 2048
+        },
+        "effectivePixels": 4194304,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 5,
+      "column": 8,
+      "resourcePath": "World/QdaoMaps20261102/map01000/pc01000-lowland-hd16x-20261202/spring/d0f2b4c89d2512b7239b41113559c9b74881084ac70cbbdf7473730e8a9326e7/tiles/r05_c08",
+      "sha256": "2dbe273664e4f57bf936b64431c091af35b8920e21c13c18ade5cea1b5272da2",
+      "bytes": 3172098,
+      "derivedFrom": {
+        "masterSha256": "395dd278d653768d84416952b5037827ea315273ca0ef787f7032550d78bdf0b",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 14336,
+          "y": 8181,
+          "width": 2048,
+          "height": 2048
+        },
+        "effectivePixels": 4194304,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 5,
+      "column": 9,
+      "resourcePath": "World/QdaoMaps20261102/map01000/pc01000-lowland-hd16x-20261202/spring/d0f2b4c89d2512b7239b41113559c9b74881084ac70cbbdf7473730e8a9326e7/tiles/r05_c09",
+      "sha256": "239f6cffac4000872103f9f15019f4df192b1ba54a02430e9fdd6b37c34a041d",
+      "bytes": 3300131,
+      "derivedFrom": {
+        "masterSha256": "395dd278d653768d84416952b5037827ea315273ca0ef787f7032550d78bdf0b",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 16384,
+          "y": 8181,
+          "width": 2048,
+          "height": 2048
+        },
+        "effectivePixels": 4194304,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 5,
+      "column": 10,
+      "resourcePath": "World/QdaoMaps20261102/map01000/pc01000-lowland-hd16x-20261202/spring/d0f2b4c89d2512b7239b41113559c9b74881084ac70cbbdf7473730e8a9326e7/tiles/r05_c10",
+      "sha256": "ee38a2c6d03d24633730d349695f1ad4ffb551542bccd943091a7e8707e0bb5c",
+      "bytes": 3174528,
+      "derivedFrom": {
+        "masterSha256": "395dd278d653768d84416952b5037827ea315273ca0ef787f7032550d78bdf0b",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 18432,
+          "y": 8181,
+          "width": 2048,
+          "height": 2048
+        },
+        "effectivePixels": 4194304,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 5,
+      "column": 11,
+      "resourcePath": "World/QdaoMaps20261102/map01000/pc01000-lowland-hd16x-20261202/spring/d0f2b4c89d2512b7239b41113559c9b74881084ac70cbbdf7473730e8a9326e7/tiles/r05_c11",
+      "sha256": "e5caebf138de56e68d35fc35554206bf19b48a6a66ce7d1b7bbf6860cf2dc2cc",
+      "bytes": 3502043,
+      "derivedFrom": {
+        "masterSha256": "395dd278d653768d84416952b5037827ea315273ca0ef787f7032550d78bdf0b",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 20480,
+          "y": 8181,
+          "width": 2048,
+          "height": 2048
+        },
+        "effectivePixels": 4194304,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 5,
+      "column": 12,
+      "resourcePath": "World/QdaoMaps20261102/map01000/pc01000-lowland-hd16x-20261202/spring/d0f2b4c89d2512b7239b41113559c9b74881084ac70cbbdf7473730e8a9326e7/tiles/r05_c12",
+      "sha256": "96eb8f4fb18418e79a3cf62becfaa6d5bea234104771c2230f52059e85f07e34",
+      "bytes": 3807833,
+      "derivedFrom": {
+        "masterSha256": "395dd278d653768d84416952b5037827ea315273ca0ef787f7032550d78bdf0b",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 22528,
+          "y": 8181,
+          "width": 2048,
+          "height": 2048
+        },
+        "effectivePixels": 4194304,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 5,
+      "column": 13,
+      "resourcePath": "World/QdaoMaps20261102/map01000/pc01000-lowland-hd16x-20261202/spring/d0f2b4c89d2512b7239b41113559c9b74881084ac70cbbdf7473730e8a9326e7/tiles/r05_c13",
+      "sha256": "a6b2d74d618b63d038adbda569dcced9f579c4d79d89e4eeda5fc71d10e4d48b",
+      "bytes": 3843707,
+      "derivedFrom": {
+        "masterSha256": "395dd278d653768d84416952b5037827ea315273ca0ef787f7032550d78bdf0b",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 24576,
+          "y": 8181,
+          "width": 2048,
+          "height": 2048
+        },
+        "effectivePixels": 4194304,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 5,
+      "column": 14,
+      "resourcePath": "World/QdaoMaps20261102/map01000/pc01000-lowland-hd16x-20261202/spring/d0f2b4c89d2512b7239b41113559c9b74881084ac70cbbdf7473730e8a9326e7/tiles/r05_c14",
+      "sha256": "596ea8828f73fdf60202e40d2d649dc34e62bfb071cfbd4b7511863f49bb970e",
+      "bytes": 3230675,
+      "derivedFrom": {
+        "masterSha256": "395dd278d653768d84416952b5037827ea315273ca0ef787f7032550d78bdf0b",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 26624,
+          "y": 8181,
+          "width": 2048,
+          "height": 2048
+        },
+        "effectivePixels": 4194304,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 5,
+      "column": 15,
+      "resourcePath": "World/QdaoMaps20261102/map01000/pc01000-lowland-hd16x-20261202/spring/d0f2b4c89d2512b7239b41113559c9b74881084ac70cbbdf7473730e8a9326e7/tiles/r05_c15",
+      "sha256": "35bda45bec046ebf07ea18b3cba9fd7bd895a042e39d4304901227267a2beb42",
+      "bytes": 2647210,
+      "derivedFrom": {
+        "masterSha256": "395dd278d653768d84416952b5037827ea315273ca0ef787f7032550d78bdf0b",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 28672,
+          "y": 8181,
+          "width": 2048,
+          "height": 2048
+        },
+        "effectivePixels": 4194304,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 5,
+      "column": 16,
+      "resourcePath": "World/QdaoMaps20261102/map01000/pc01000-lowland-hd16x-20261202/spring/d0f2b4c89d2512b7239b41113559c9b74881084ac70cbbdf7473730e8a9326e7/tiles/r05_c16",
+      "sha256": "870e24136a8ec6a14bb49f74dd247f7da5e31983e30eb936ef996ee76152c5cb",
+      "bytes": 2250343,
+      "derivedFrom": {
+        "masterSha256": "395dd278d653768d84416952b5037827ea315273ca0ef787f7032550d78bdf0b",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 30720,
+          "y": 8181,
+          "width": 2048,
+          "height": 2048
+        },
+        "effectivePixels": 4194304,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 5,
+      "column": 17,
+      "resourcePath": "World/QdaoMaps20261102/map01000/pc01000-lowland-hd16x-20261202/spring/d0f2b4c89d2512b7239b41113559c9b74881084ac70cbbdf7473730e8a9326e7/tiles/r05_c17",
+      "sha256": "3f69ba3db0de0f914986aa6c5446d58c0a6dcf8918facfb1780614e99781e013",
+      "bytes": 2247694,
+      "derivedFrom": {
+        "masterSha256": "395dd278d653768d84416952b5037827ea315273ca0ef787f7032550d78bdf0b",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 32768,
+          "y": 8181,
+          "width": 2048,
+          "height": 2048
+        },
+        "effectivePixels": 4194304,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 5,
+      "column": 18,
+      "resourcePath": "World/QdaoMaps20261102/map01000/pc01000-lowland-hd16x-20261202/spring/d0f2b4c89d2512b7239b41113559c9b74881084ac70cbbdf7473730e8a9326e7/tiles/r05_c18",
+      "sha256": "4cedcfe843f64b777e4c5466c61770859f1dadb3755dd2065233565e03aa9dad",
+      "bytes": 2057184,
+      "derivedFrom": {
+        "masterSha256": "395dd278d653768d84416952b5037827ea315273ca0ef787f7032550d78bdf0b",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 34816,
+          "y": 8181,
+          "width": 2048,
+          "height": 2048
+        },
+        "effectivePixels": 4194304,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 5,
+      "column": 19,
+      "resourcePath": "World/QdaoMaps20261102/map01000/pc01000-lowland-hd16x-20261202/spring/d0f2b4c89d2512b7239b41113559c9b74881084ac70cbbdf7473730e8a9326e7/tiles/r05_c19",
+      "sha256": "357f15e3122831dd76d174df26e4059ebd12ad24e4cf995f7da9678e7c36fac2",
+      "bytes": 2471765,
+      "derivedFrom": {
+        "masterSha256": "395dd278d653768d84416952b5037827ea315273ca0ef787f7032550d78bdf0b",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 36864,
+          "y": 8181,
+          "width": 2048,
+          "height": 2048
+        },
+        "effectivePixels": 4194304,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 5,
+      "column": 20,
+      "resourcePath": "World/QdaoMaps20261102/map01000/pc01000-lowland-hd16x-20261202/spring/d0f2b4c89d2512b7239b41113559c9b74881084ac70cbbdf7473730e8a9326e7/tiles/r05_c20",
+      "sha256": "98395204930e8fd1e0cb954b5d2602598a18f1d0451e7e0e407252323fc67a73",
+      "bytes": 1282975,
+      "derivedFrom": {
+        "masterSha256": "395dd278d653768d84416952b5037827ea315273ca0ef787f7032550d78bdf0b",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 38912,
+          "y": 8181,
+          "width": 1088,
+          "height": 2048
+        },
+        "effectivePixels": 2228224,
+        "paddingPixels": 1966080
+      }
+    },
+    {
+      "row": 6,
+      "column": 1,
+      "resourcePath": "World/QdaoMaps20261102/map01000/pc01000-lowland-hd16x-20261202/spring/d0f2b4c89d2512b7239b41113559c9b74881084ac70cbbdf7473730e8a9326e7/tiles/r06_c01",
+      "sha256": "5d1f8536bda9b66aee8580117dc38d0e0b1367871dbf43a3a2c86f38c76de651",
+      "bytes": 2122944,
+      "derivedFrom": {
+        "masterSha256": "395dd278d653768d84416952b5037827ea315273ca0ef787f7032550d78bdf0b",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 0,
+          "y": 10229,
+          "width": 2048,
+          "height": 2048
+        },
+        "effectivePixels": 4194304,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 6,
+      "column": 2,
+      "resourcePath": "World/QdaoMaps20261102/map01000/pc01000-lowland-hd16x-20261202/spring/d0f2b4c89d2512b7239b41113559c9b74881084ac70cbbdf7473730e8a9326e7/tiles/r06_c02",
+      "sha256": "03ae934074b0b8fdcded5acb0bcc76ddc55cd0f583b894a318fa3a9c91ae554b",
+      "bytes": 3406549,
+      "derivedFrom": {
+        "masterSha256": "395dd278d653768d84416952b5037827ea315273ca0ef787f7032550d78bdf0b",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 2048,
+          "y": 10229,
+          "width": 2048,
+          "height": 2048
+        },
+        "effectivePixels": 4194304,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 6,
+      "column": 3,
+      "resourcePath": "World/QdaoMaps20261102/map01000/pc01000-lowland-hd16x-20261202/spring/d0f2b4c89d2512b7239b41113559c9b74881084ac70cbbdf7473730e8a9326e7/tiles/r06_c03",
+      "sha256": "3e687cf985a3b9765399f2f93a2dcb481481f6e78e26ffaa952ba761f1a99006",
+      "bytes": 3403074,
+      "derivedFrom": {
+        "masterSha256": "395dd278d653768d84416952b5037827ea315273ca0ef787f7032550d78bdf0b",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 4096,
+          "y": 10229,
+          "width": 2048,
+          "height": 2048
+        },
+        "effectivePixels": 4194304,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 6,
+      "column": 4,
+      "resourcePath": "World/QdaoMaps20261102/map01000/pc01000-lowland-hd16x-20261202/spring/d0f2b4c89d2512b7239b41113559c9b74881084ac70cbbdf7473730e8a9326e7/tiles/r06_c04",
+      "sha256": "1cb460eea3fc741c9896339f24df7d1ea8f1662a57b29cb8ac157eac352e5e97",
+      "bytes": 2717509,
+      "derivedFrom": {
+        "masterSha256": "395dd278d653768d84416952b5037827ea315273ca0ef787f7032550d78bdf0b",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 6144,
+          "y": 10229,
+          "width": 2048,
+          "height": 2048
+        },
+        "effectivePixels": 4194304,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 6,
+      "column": 5,
+      "resourcePath": "World/QdaoMaps20261102/map01000/pc01000-lowland-hd16x-20261202/spring/d0f2b4c89d2512b7239b41113559c9b74881084ac70cbbdf7473730e8a9326e7/tiles/r06_c05",
+      "sha256": "b3d4353d7cfabd5668480a3383b996a342cf3bcf27c6a38b2e76c0e678ecf545",
+      "bytes": 2486448,
+      "derivedFrom": {
+        "masterSha256": "395dd278d653768d84416952b5037827ea315273ca0ef787f7032550d78bdf0b",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 8192,
+          "y": 10229,
+          "width": 2048,
+          "height": 2048
+        },
+        "effectivePixels": 4194304,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 6,
+      "column": 6,
+      "resourcePath": "World/QdaoMaps20261102/map01000/pc01000-lowland-hd16x-20261202/spring/d0f2b4c89d2512b7239b41113559c9b74881084ac70cbbdf7473730e8a9326e7/tiles/r06_c06",
+      "sha256": "5445d1bc76c5e098a6324282b025fbd7941cd534937049532c607e1c0fa0544b",
+      "bytes": 2217982,
+      "derivedFrom": {
+        "masterSha256": "395dd278d653768d84416952b5037827ea315273ca0ef787f7032550d78bdf0b",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 10240,
+          "y": 10229,
+          "width": 2048,
+          "height": 2048
+        },
+        "effectivePixels": 4194304,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 6,
+      "column": 7,
+      "resourcePath": "World/QdaoMaps20261102/map01000/pc01000-lowland-hd16x-20261202/spring/d0f2b4c89d2512b7239b41113559c9b74881084ac70cbbdf7473730e8a9326e7/tiles/r06_c07",
+      "sha256": "0bc95b2b0717394a1e152bbdea62eb654e25481f0a0a92d811864e7828a63801",
+      "bytes": 2786378,
+      "derivedFrom": {
+        "masterSha256": "395dd278d653768d84416952b5037827ea315273ca0ef787f7032550d78bdf0b",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 12288,
+          "y": 10229,
+          "width": 2048,
+          "height": 2048
+        },
+        "effectivePixels": 4194304,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 6,
+      "column": 8,
+      "resourcePath": "World/QdaoMaps20261102/map01000/pc01000-lowland-hd16x-20261202/spring/d0f2b4c89d2512b7239b41113559c9b74881084ac70cbbdf7473730e8a9326e7/tiles/r06_c08",
+      "sha256": "771e18c4eb2112ca04bc0c726cba6fee47ab764950a21ed6ac77b043263fc7fa",
+      "bytes": 2731670,
+      "derivedFrom": {
+        "masterSha256": "395dd278d653768d84416952b5037827ea315273ca0ef787f7032550d78bdf0b",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 14336,
+          "y": 10229,
+          "width": 2048,
+          "height": 2048
+        },
+        "effectivePixels": 4194304,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 6,
+      "column": 9,
+      "resourcePath": "World/QdaoMaps20261102/map01000/pc01000-lowland-hd16x-20261202/spring/d0f2b4c89d2512b7239b41113559c9b74881084ac70cbbdf7473730e8a9326e7/tiles/r06_c09",
+      "sha256": "5e1b5f1f038746fc19ed68e6473b64d746a8e0f015747ee2d84e56bd5a8774e1",
+      "bytes": 3054906,
+      "derivedFrom": {
+        "masterSha256": "395dd278d653768d84416952b5037827ea315273ca0ef787f7032550d78bdf0b",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 16384,
+          "y": 10229,
+          "width": 2048,
+          "height": 2048
+        },
+        "effectivePixels": 4194304,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 6,
+      "column": 10,
+      "resourcePath": "World/QdaoMaps20261102/map01000/pc01000-lowland-hd16x-20261202/spring/d0f2b4c89d2512b7239b41113559c9b74881084ac70cbbdf7473730e8a9326e7/tiles/r06_c10",
+      "sha256": "8895efbdc79c3abfd2e88db35f0ee00abd511eb100f1a9acb9b368356e5cb0b1",
+      "bytes": 2674547,
+      "derivedFrom": {
+        "masterSha256": "395dd278d653768d84416952b5037827ea315273ca0ef787f7032550d78bdf0b",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 18432,
+          "y": 10229,
+          "width": 2048,
+          "height": 2048
+        },
+        "effectivePixels": 4194304,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 6,
+      "column": 11,
+      "resourcePath": "World/QdaoMaps20261102/map01000/pc01000-lowland-hd16x-20261202/spring/d0f2b4c89d2512b7239b41113559c9b74881084ac70cbbdf7473730e8a9326e7/tiles/r06_c11",
+      "sha256": "8cf8ec46fe4557f7633b7431982051b26a80e75a44b03a78530abf02ad1af2dc",
+      "bytes": 2435192,
+      "derivedFrom": {
+        "masterSha256": "395dd278d653768d84416952b5037827ea315273ca0ef787f7032550d78bdf0b",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 20480,
+          "y": 10229,
+          "width": 2048,
+          "height": 2048
+        },
+        "effectivePixels": 4194304,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 6,
+      "column": 12,
+      "resourcePath": "World/QdaoMaps20261102/map01000/pc01000-lowland-hd16x-20261202/spring/d0f2b4c89d2512b7239b41113559c9b74881084ac70cbbdf7473730e8a9326e7/tiles/r06_c12",
+      "sha256": "3b37df5685e9915f3d2a1c587d037bbe5518a5f7a683f133de24e4e55df319c3",
+      "bytes": 2337291,
+      "derivedFrom": {
+        "masterSha256": "395dd278d653768d84416952b5037827ea315273ca0ef787f7032550d78bdf0b",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 22528,
+          "y": 10229,
+          "width": 2048,
+          "height": 2048
+        },
+        "effectivePixels": 4194304,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 6,
+      "column": 13,
+      "resourcePath": "World/QdaoMaps20261102/map01000/pc01000-lowland-hd16x-20261202/spring/d0f2b4c89d2512b7239b41113559c9b74881084ac70cbbdf7473730e8a9326e7/tiles/r06_c13",
+      "sha256": "042659d84fe4edf64fb7c87eee493e770542d9fa22f5fd72abaa114ca00fa213",
+      "bytes": 2805307,
+      "derivedFrom": {
+        "masterSha256": "395dd278d653768d84416952b5037827ea315273ca0ef787f7032550d78bdf0b",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 24576,
+          "y": 10229,
+          "width": 2048,
+          "height": 2048
+        },
+        "effectivePixels": 4194304,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 6,
+      "column": 14,
+      "resourcePath": "World/QdaoMaps20261102/map01000/pc01000-lowland-hd16x-20261202/spring/d0f2b4c89d2512b7239b41113559c9b74881084ac70cbbdf7473730e8a9326e7/tiles/r06_c14",
+      "sha256": "9dda12cb10ea64394402272f52e5390cabb5a35538563095fa9712a583ed416e",
+      "bytes": 3214742,
+      "derivedFrom": {
+        "masterSha256": "395dd278d653768d84416952b5037827ea315273ca0ef787f7032550d78bdf0b",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 26624,
+          "y": 10229,
+          "width": 2048,
+          "height": 2048
+        },
+        "effectivePixels": 4194304,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 6,
+      "column": 15,
+      "resourcePath": "World/QdaoMaps20261102/map01000/pc01000-lowland-hd16x-20261202/spring/d0f2b4c89d2512b7239b41113559c9b74881084ac70cbbdf7473730e8a9326e7/tiles/r06_c15",
+      "sha256": "8280866487807685b829b110a2d9db0f52a6025377635183761b389113b9021d",
+      "bytes": 3142295,
+      "derivedFrom": {
+        "masterSha256": "395dd278d653768d84416952b5037827ea315273ca0ef787f7032550d78bdf0b",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 28672,
+          "y": 10229,
+          "width": 2048,
+          "height": 2048
+        },
+        "effectivePixels": 4194304,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 6,
+      "column": 16,
+      "resourcePath": "World/QdaoMaps20261102/map01000/pc01000-lowland-hd16x-20261202/spring/d0f2b4c89d2512b7239b41113559c9b74881084ac70cbbdf7473730e8a9326e7/tiles/r06_c16",
+      "sha256": "365675024eb1e9955fa0b97108fe580e1a0d48e6958ec66368059d8236a9b885",
+      "bytes": 2498285,
+      "derivedFrom": {
+        "masterSha256": "395dd278d653768d84416952b5037827ea315273ca0ef787f7032550d78bdf0b",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 30720,
+          "y": 10229,
+          "width": 2048,
+          "height": 2048
+        },
+        "effectivePixels": 4194304,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 6,
+      "column": 17,
+      "resourcePath": "World/QdaoMaps20261102/map01000/pc01000-lowland-hd16x-20261202/spring/d0f2b4c89d2512b7239b41113559c9b74881084ac70cbbdf7473730e8a9326e7/tiles/r06_c17",
+      "sha256": "af10133bfc320957a4d62ebc2adc02311507d6272a4e3be3c30a4b178767d738",
+      "bytes": 2350706,
+      "derivedFrom": {
+        "masterSha256": "395dd278d653768d84416952b5037827ea315273ca0ef787f7032550d78bdf0b",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 32768,
+          "y": 10229,
+          "width": 2048,
+          "height": 2048
+        },
+        "effectivePixels": 4194304,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 6,
+      "column": 18,
+      "resourcePath": "World/QdaoMaps20261102/map01000/pc01000-lowland-hd16x-20261202/spring/d0f2b4c89d2512b7239b41113559c9b74881084ac70cbbdf7473730e8a9326e7/tiles/r06_c18",
+      "sha256": "f6f342573e34476bdda7da9a9452e921114491b24cd61f072f8d59af383cf969",
+      "bytes": 1831803,
+      "derivedFrom": {
+        "masterSha256": "395dd278d653768d84416952b5037827ea315273ca0ef787f7032550d78bdf0b",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 34816,
+          "y": 10229,
+          "width": 2048,
+          "height": 2048
+        },
+        "effectivePixels": 4194304,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 6,
+      "column": 19,
+      "resourcePath": "World/QdaoMaps20261102/map01000/pc01000-lowland-hd16x-20261202/spring/d0f2b4c89d2512b7239b41113559c9b74881084ac70cbbdf7473730e8a9326e7/tiles/r06_c19",
+      "sha256": "f2a431ecee37279632b7ff6a5157d728da6c2322941d41ccf09aee7f420e2ade",
+      "bytes": 1924237,
+      "derivedFrom": {
+        "masterSha256": "395dd278d653768d84416952b5037827ea315273ca0ef787f7032550d78bdf0b",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 36864,
+          "y": 10229,
+          "width": 2048,
+          "height": 2048
+        },
+        "effectivePixels": 4194304,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 6,
+      "column": 20,
+      "resourcePath": "World/QdaoMaps20261102/map01000/pc01000-lowland-hd16x-20261202/spring/d0f2b4c89d2512b7239b41113559c9b74881084ac70cbbdf7473730e8a9326e7/tiles/r06_c20",
+      "sha256": "2298b6a49140c6c46b36bfc77bdf600956844ebb35adbcd12e9ba6f640268fe7",
+      "bytes": 1283439,
+      "derivedFrom": {
+        "masterSha256": "395dd278d653768d84416952b5037827ea315273ca0ef787f7032550d78bdf0b",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 38912,
+          "y": 10229,
+          "width": 1088,
+          "height": 2048
+        },
+        "effectivePixels": 2228224,
+        "paddingPixels": 1966080
+      }
+    },
+    {
+      "row": 7,
+      "column": 1,
+      "resourcePath": "World/QdaoMaps20261102/map01000/pc01000-lowland-hd16x-20261202/spring/d0f2b4c89d2512b7239b41113559c9b74881084ac70cbbdf7473730e8a9326e7/tiles/r07_c01",
+      "sha256": "fa87de37233f531f5da93e2c8a4c1635e5926e13aa906b5cd4e5a6a6abe6f6bc",
+      "bytes": 2971587,
+      "derivedFrom": {
+        "masterSha256": "395dd278d653768d84416952b5037827ea315273ca0ef787f7032550d78bdf0b",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 0,
+          "y": 12277,
+          "width": 2048,
+          "height": 2048
+        },
+        "effectivePixels": 4194304,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 7,
+      "column": 2,
+      "resourcePath": "World/QdaoMaps20261102/map01000/pc01000-lowland-hd16x-20261202/spring/d0f2b4c89d2512b7239b41113559c9b74881084ac70cbbdf7473730e8a9326e7/tiles/r07_c02",
+      "sha256": "f6257b43e6b6aa2329799ce9dbdb17cdecf2fb1e1982178615a59a3f2de278f1",
+      "bytes": 3934855,
+      "derivedFrom": {
+        "masterSha256": "395dd278d653768d84416952b5037827ea315273ca0ef787f7032550d78bdf0b",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 2048,
+          "y": 12277,
+          "width": 2048,
+          "height": 2048
+        },
+        "effectivePixels": 4194304,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 7,
+      "column": 3,
+      "resourcePath": "World/QdaoMaps20261102/map01000/pc01000-lowland-hd16x-20261202/spring/d0f2b4c89d2512b7239b41113559c9b74881084ac70cbbdf7473730e8a9326e7/tiles/r07_c03",
+      "sha256": "61ba9ecefd426c02215df7dd2022375beb39de2a4d51088cbd89a0aba0cde61c",
+      "bytes": 3275846,
+      "derivedFrom": {
+        "masterSha256": "395dd278d653768d84416952b5037827ea315273ca0ef787f7032550d78bdf0b",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 4096,
+          "y": 12277,
+          "width": 2048,
+          "height": 2048
+        },
+        "effectivePixels": 4194304,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 7,
+      "column": 4,
+      "resourcePath": "World/QdaoMaps20261102/map01000/pc01000-lowland-hd16x-20261202/spring/d0f2b4c89d2512b7239b41113559c9b74881084ac70cbbdf7473730e8a9326e7/tiles/r07_c04",
+      "sha256": "c554de91e5bf20a82ac6aa77205837ba8745b7347c83d6b2921d3b03c15e5aa0",
+      "bytes": 2180765,
+      "derivedFrom": {
+        "masterSha256": "395dd278d653768d84416952b5037827ea315273ca0ef787f7032550d78bdf0b",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 6144,
+          "y": 12277,
+          "width": 2048,
+          "height": 2048
+        },
+        "effectivePixels": 4194304,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 7,
+      "column": 5,
+      "resourcePath": "World/QdaoMaps20261102/map01000/pc01000-lowland-hd16x-20261202/spring/d0f2b4c89d2512b7239b41113559c9b74881084ac70cbbdf7473730e8a9326e7/tiles/r07_c05",
+      "sha256": "9110d8efa2ab339e73f896cc5b474b3c9378a35fc09643138ec62ab6ed688b95",
+      "bytes": 1643894,
+      "derivedFrom": {
+        "masterSha256": "395dd278d653768d84416952b5037827ea315273ca0ef787f7032550d78bdf0b",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 8192,
+          "y": 12277,
+          "width": 2048,
+          "height": 2048
+        },
+        "effectivePixels": 4194304,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 7,
+      "column": 6,
+      "resourcePath": "World/QdaoMaps20261102/map01000/pc01000-lowland-hd16x-20261202/spring/d0f2b4c89d2512b7239b41113559c9b74881084ac70cbbdf7473730e8a9326e7/tiles/r07_c06",
+      "sha256": "90dbd0751c19de34edda23bf6170cc744e2025e9798962d01994de1d5bd2884a",
+      "bytes": 2107550,
+      "derivedFrom": {
+        "masterSha256": "395dd278d653768d84416952b5037827ea315273ca0ef787f7032550d78bdf0b",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 10240,
+          "y": 12277,
+          "width": 2048,
+          "height": 2048
+        },
+        "effectivePixels": 4194304,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 7,
+      "column": 7,
+      "resourcePath": "World/QdaoMaps20261102/map01000/pc01000-lowland-hd16x-20261202/spring/d0f2b4c89d2512b7239b41113559c9b74881084ac70cbbdf7473730e8a9326e7/tiles/r07_c07",
+      "sha256": "ff8e9f1147001bc8b75e218614f2640525e3f76f87a451397ec956795ebae375",
+      "bytes": 2711659,
+      "derivedFrom": {
+        "masterSha256": "395dd278d653768d84416952b5037827ea315273ca0ef787f7032550d78bdf0b",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 12288,
+          "y": 12277,
+          "width": 2048,
+          "height": 2048
+        },
+        "effectivePixels": 4194304,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 7,
+      "column": 8,
+      "resourcePath": "World/QdaoMaps20261102/map01000/pc01000-lowland-hd16x-20261202/spring/d0f2b4c89d2512b7239b41113559c9b74881084ac70cbbdf7473730e8a9326e7/tiles/r07_c08",
+      "sha256": "2ea3387e709037b34c28d28157ecedbdb53f4bacf72f38380bc327038607ac22",
+      "bytes": 2459171,
+      "derivedFrom": {
+        "masterSha256": "395dd278d653768d84416952b5037827ea315273ca0ef787f7032550d78bdf0b",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 14336,
+          "y": 12277,
+          "width": 2048,
+          "height": 2048
+        },
+        "effectivePixels": 4194304,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 7,
+      "column": 9,
+      "resourcePath": "World/QdaoMaps20261102/map01000/pc01000-lowland-hd16x-20261202/spring/d0f2b4c89d2512b7239b41113559c9b74881084ac70cbbdf7473730e8a9326e7/tiles/r07_c09",
+      "sha256": "e1090b2b1c6321014bbae207169fc8e127b28c8421cf69eb9b970d5fdfe98694",
+      "bytes": 2677886,
+      "derivedFrom": {
+        "masterSha256": "395dd278d653768d84416952b5037827ea315273ca0ef787f7032550d78bdf0b",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 16384,
+          "y": 12277,
+          "width": 2048,
+          "height": 2048
+        },
+        "effectivePixels": 4194304,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 7,
+      "column": 10,
+      "resourcePath": "World/QdaoMaps20261102/map01000/pc01000-lowland-hd16x-20261202/spring/d0f2b4c89d2512b7239b41113559c9b74881084ac70cbbdf7473730e8a9326e7/tiles/r07_c10",
+      "sha256": "61f7f2b7a7ad120930831396c2133736e7d7ce027155d1d71a1acd0b5f1aea92",
+      "bytes": 1627624,
+      "derivedFrom": {
+        "masterSha256": "395dd278d653768d84416952b5037827ea315273ca0ef787f7032550d78bdf0b",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 18432,
+          "y": 12277,
+          "width": 2048,
+          "height": 2048
+        },
+        "effectivePixels": 4194304,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 7,
+      "column": 11,
+      "resourcePath": "World/QdaoMaps20261102/map01000/pc01000-lowland-hd16x-20261202/spring/d0f2b4c89d2512b7239b41113559c9b74881084ac70cbbdf7473730e8a9326e7/tiles/r07_c11",
+      "sha256": "f0763ec5927c63eeb8eaa33fc2cca834f9e98ee9527dcc79e72620e71e33e5f8",
+      "bytes": 2207784,
+      "derivedFrom": {
+        "masterSha256": "395dd278d653768d84416952b5037827ea315273ca0ef787f7032550d78bdf0b",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 20480,
+          "y": 12277,
+          "width": 2048,
+          "height": 2048
+        },
+        "effectivePixels": 4194304,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 7,
+      "column": 12,
+      "resourcePath": "World/QdaoMaps20261102/map01000/pc01000-lowland-hd16x-20261202/spring/d0f2b4c89d2512b7239b41113559c9b74881084ac70cbbdf7473730e8a9326e7/tiles/r07_c12",
+      "sha256": "6ddbac6d2c2f05724fbfd1f4d474dc7265621086b4ef3cb6745f1ce0944f6672",
+      "bytes": 2736724,
+      "derivedFrom": {
+        "masterSha256": "395dd278d653768d84416952b5037827ea315273ca0ef787f7032550d78bdf0b",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 22528,
+          "y": 12277,
+          "width": 2048,
+          "height": 2048
+        },
+        "effectivePixels": 4194304,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 7,
+      "column": 13,
+      "resourcePath": "World/QdaoMaps20261102/map01000/pc01000-lowland-hd16x-20261202/spring/d0f2b4c89d2512b7239b41113559c9b74881084ac70cbbdf7473730e8a9326e7/tiles/r07_c13",
+      "sha256": "5007eeb36af41b26fb628c7221f1675ddde99404b0086a95d857acc7507c792e",
+      "bytes": 3301619,
+      "derivedFrom": {
+        "masterSha256": "395dd278d653768d84416952b5037827ea315273ca0ef787f7032550d78bdf0b",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 24576,
+          "y": 12277,
+          "width": 2048,
+          "height": 2048
+        },
+        "effectivePixels": 4194304,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 7,
+      "column": 14,
+      "resourcePath": "World/QdaoMaps20261102/map01000/pc01000-lowland-hd16x-20261202/spring/d0f2b4c89d2512b7239b41113559c9b74881084ac70cbbdf7473730e8a9326e7/tiles/r07_c14",
+      "sha256": "2c9f31b86b58e9101e529d4f5255c76954727824c7091b238b4bb5021dd372b1",
+      "bytes": 3373219,
+      "derivedFrom": {
+        "masterSha256": "395dd278d653768d84416952b5037827ea315273ca0ef787f7032550d78bdf0b",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 26624,
+          "y": 12277,
+          "width": 2048,
+          "height": 2048
+        },
+        "effectivePixels": 4194304,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 7,
+      "column": 15,
+      "resourcePath": "World/QdaoMaps20261102/map01000/pc01000-lowland-hd16x-20261202/spring/d0f2b4c89d2512b7239b41113559c9b74881084ac70cbbdf7473730e8a9326e7/tiles/r07_c15",
+      "sha256": "7dc37d7f1507b57bf3cdaadd0dcbba4400e893979baeb06e7c890541f5de6dd0",
+      "bytes": 3065593,
+      "derivedFrom": {
+        "masterSha256": "395dd278d653768d84416952b5037827ea315273ca0ef787f7032550d78bdf0b",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 28672,
+          "y": 12277,
+          "width": 2048,
+          "height": 2048
+        },
+        "effectivePixels": 4194304,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 7,
+      "column": 16,
+      "resourcePath": "World/QdaoMaps20261102/map01000/pc01000-lowland-hd16x-20261202/spring/d0f2b4c89d2512b7239b41113559c9b74881084ac70cbbdf7473730e8a9326e7/tiles/r07_c16",
+      "sha256": "7ff5dc813f816308865a81b50b4b83d2439323be21ed73eae711ef545bf55926",
+      "bytes": 2007501,
+      "derivedFrom": {
+        "masterSha256": "395dd278d653768d84416952b5037827ea315273ca0ef787f7032550d78bdf0b",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 30720,
+          "y": 12277,
+          "width": 2048,
+          "height": 2048
+        },
+        "effectivePixels": 4194304,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 7,
+      "column": 17,
+      "resourcePath": "World/QdaoMaps20261102/map01000/pc01000-lowland-hd16x-20261202/spring/d0f2b4c89d2512b7239b41113559c9b74881084ac70cbbdf7473730e8a9326e7/tiles/r07_c17",
+      "sha256": "bead16a74dd61b88973111790eb6a3012f47d8ed5967bf409e9371993a37358b",
+      "bytes": 2307126,
+      "derivedFrom": {
+        "masterSha256": "395dd278d653768d84416952b5037827ea315273ca0ef787f7032550d78bdf0b",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 32768,
+          "y": 12277,
+          "width": 2048,
+          "height": 2048
+        },
+        "effectivePixels": 4194304,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 7,
+      "column": 18,
+      "resourcePath": "World/QdaoMaps20261102/map01000/pc01000-lowland-hd16x-20261202/spring/d0f2b4c89d2512b7239b41113559c9b74881084ac70cbbdf7473730e8a9326e7/tiles/r07_c18",
+      "sha256": "8fc4ebd1ad3410a5cc98f16fe98de2c44e70e996d4c2a99b71691e2444b5dbf2",
+      "bytes": 2567418,
+      "derivedFrom": {
+        "masterSha256": "395dd278d653768d84416952b5037827ea315273ca0ef787f7032550d78bdf0b",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 34816,
+          "y": 12277,
+          "width": 2048,
+          "height": 2048
+        },
+        "effectivePixels": 4194304,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 7,
+      "column": 19,
+      "resourcePath": "World/QdaoMaps20261102/map01000/pc01000-lowland-hd16x-20261202/spring/d0f2b4c89d2512b7239b41113559c9b74881084ac70cbbdf7473730e8a9326e7/tiles/r07_c19",
+      "sha256": "ffbcfe57489089cf5e3c739d470ff3d749bf31b2ee8cfdceadc8ae8b797debe0",
+      "bytes": 2270547,
+      "derivedFrom": {
+        "masterSha256": "395dd278d653768d84416952b5037827ea315273ca0ef787f7032550d78bdf0b",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 36864,
+          "y": 12277,
+          "width": 2048,
+          "height": 2048
+        },
+        "effectivePixels": 4194304,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 7,
+      "column": 20,
+      "resourcePath": "World/QdaoMaps20261102/map01000/pc01000-lowland-hd16x-20261202/spring/d0f2b4c89d2512b7239b41113559c9b74881084ac70cbbdf7473730e8a9326e7/tiles/r07_c20",
+      "sha256": "dfb53803a346e77322d06eae8a8f118e13200fd4bbf869d1575acb8d5e9e4f66",
+      "bytes": 999873,
+      "derivedFrom": {
+        "masterSha256": "395dd278d653768d84416952b5037827ea315273ca0ef787f7032550d78bdf0b",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 38912,
+          "y": 12277,
+          "width": 1088,
+          "height": 2048
+        },
+        "effectivePixels": 2228224,
+        "paddingPixels": 1966080
+      }
+    },
+    {
+      "row": 8,
+      "column": 1,
+      "resourcePath": "World/QdaoMaps20261102/map01000/pc01000-lowland-hd16x-20261202/spring/d0f2b4c89d2512b7239b41113559c9b74881084ac70cbbdf7473730e8a9326e7/tiles/r08_c01",
+      "sha256": "c9270b6467389e579bea7ceacf02864aa58d80b8a92870a76e88681950765bd0",
+      "bytes": 3041118,
+      "derivedFrom": {
+        "masterSha256": "395dd278d653768d84416952b5037827ea315273ca0ef787f7032550d78bdf0b",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 0,
+          "y": 14325,
+          "width": 2048,
+          "height": 2048
+        },
+        "effectivePixels": 4194304,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 8,
+      "column": 2,
+      "resourcePath": "World/QdaoMaps20261102/map01000/pc01000-lowland-hd16x-20261202/spring/d0f2b4c89d2512b7239b41113559c9b74881084ac70cbbdf7473730e8a9326e7/tiles/r08_c02",
+      "sha256": "a41e4dd65836ef951a876d388c25330e747804016d8f682131f285476285b335",
+      "bytes": 3000326,
+      "derivedFrom": {
+        "masterSha256": "395dd278d653768d84416952b5037827ea315273ca0ef787f7032550d78bdf0b",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 2048,
+          "y": 14325,
+          "width": 2048,
+          "height": 2048
+        },
+        "effectivePixels": 4194304,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 8,
+      "column": 3,
+      "resourcePath": "World/QdaoMaps20261102/map01000/pc01000-lowland-hd16x-20261202/spring/d0f2b4c89d2512b7239b41113559c9b74881084ac70cbbdf7473730e8a9326e7/tiles/r08_c03",
+      "sha256": "24359530bcf5b832d64e28d86f7da5378223a1ecbe21f2b9b2c1321b883c40b2",
+      "bytes": 3219383,
+      "derivedFrom": {
+        "masterSha256": "395dd278d653768d84416952b5037827ea315273ca0ef787f7032550d78bdf0b",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 4096,
+          "y": 14325,
+          "width": 2048,
+          "height": 2048
+        },
+        "effectivePixels": 4194304,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 8,
+      "column": 4,
+      "resourcePath": "World/QdaoMaps20261102/map01000/pc01000-lowland-hd16x-20261202/spring/d0f2b4c89d2512b7239b41113559c9b74881084ac70cbbdf7473730e8a9326e7/tiles/r08_c04",
+      "sha256": "dce89006ccafd8a0c53593bb812a1694766074e0d2c28bce11138df4372aa83d",
+      "bytes": 3448443,
+      "derivedFrom": {
+        "masterSha256": "395dd278d653768d84416952b5037827ea315273ca0ef787f7032550d78bdf0b",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 6144,
+          "y": 14325,
+          "width": 2048,
+          "height": 2048
+        },
+        "effectivePixels": 4194304,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 8,
+      "column": 5,
+      "resourcePath": "World/QdaoMaps20261102/map01000/pc01000-lowland-hd16x-20261202/spring/d0f2b4c89d2512b7239b41113559c9b74881084ac70cbbdf7473730e8a9326e7/tiles/r08_c05",
+      "sha256": "911d0fdb2a3970b3b3adfc45f3b1524db4e1be291b48130d6d44d3f995237fc1",
+      "bytes": 3294640,
+      "derivedFrom": {
+        "masterSha256": "395dd278d653768d84416952b5037827ea315273ca0ef787f7032550d78bdf0b",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 8192,
+          "y": 14325,
+          "width": 2048,
+          "height": 2048
+        },
+        "effectivePixels": 4194304,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 8,
+      "column": 6,
+      "resourcePath": "World/QdaoMaps20261102/map01000/pc01000-lowland-hd16x-20261202/spring/d0f2b4c89d2512b7239b41113559c9b74881084ac70cbbdf7473730e8a9326e7/tiles/r08_c06",
+      "sha256": "accfe5ced3800b08182f162f1c6ef9f6e92944afcafe45089a90493c94c5becf",
+      "bytes": 3685086,
+      "derivedFrom": {
+        "masterSha256": "395dd278d653768d84416952b5037827ea315273ca0ef787f7032550d78bdf0b",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 10240,
+          "y": 14325,
+          "width": 2048,
+          "height": 2048
+        },
+        "effectivePixels": 4194304,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 8,
+      "column": 7,
+      "resourcePath": "World/QdaoMaps20261102/map01000/pc01000-lowland-hd16x-20261202/spring/d0f2b4c89d2512b7239b41113559c9b74881084ac70cbbdf7473730e8a9326e7/tiles/r08_c07",
+      "sha256": "0ce94acc0dc5fb9ad8a8129e72846182d7174f45543404aafaf9be04e8653381",
+      "bytes": 3531597,
+      "derivedFrom": {
+        "masterSha256": "395dd278d653768d84416952b5037827ea315273ca0ef787f7032550d78bdf0b",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 12288,
+          "y": 14325,
+          "width": 2048,
+          "height": 2048
+        },
+        "effectivePixels": 4194304,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 8,
+      "column": 8,
+      "resourcePath": "World/QdaoMaps20261102/map01000/pc01000-lowland-hd16x-20261202/spring/d0f2b4c89d2512b7239b41113559c9b74881084ac70cbbdf7473730e8a9326e7/tiles/r08_c08",
+      "sha256": "61bb258c2ce0127920317c7ac55cfc081d135e3a3b384930fe64a7fa6d6621aa",
+      "bytes": 3389665,
+      "derivedFrom": {
+        "masterSha256": "395dd278d653768d84416952b5037827ea315273ca0ef787f7032550d78bdf0b",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 14336,
+          "y": 14325,
+          "width": 2048,
+          "height": 2048
+        },
+        "effectivePixels": 4194304,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 8,
+      "column": 9,
+      "resourcePath": "World/QdaoMaps20261102/map01000/pc01000-lowland-hd16x-20261202/spring/d0f2b4c89d2512b7239b41113559c9b74881084ac70cbbdf7473730e8a9326e7/tiles/r08_c09",
+      "sha256": "7e6b325cfac79ef3552bb740d564a6e2e1550b0ca1f1b9bd50fbde2975e8e5ae",
+      "bytes": 2948824,
+      "derivedFrom": {
+        "masterSha256": "395dd278d653768d84416952b5037827ea315273ca0ef787f7032550d78bdf0b",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 16384,
+          "y": 14325,
+          "width": 2048,
+          "height": 2048
+        },
+        "effectivePixels": 4194304,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 8,
+      "column": 10,
+      "resourcePath": "World/QdaoMaps20261102/map01000/pc01000-lowland-hd16x-20261202/spring/d0f2b4c89d2512b7239b41113559c9b74881084ac70cbbdf7473730e8a9326e7/tiles/r08_c10",
+      "sha256": "1f454d1e1fe6ebdd1ef9a0d0e61dae7df8bdaf57499d93d4540b61dcf5cdf4bb",
+      "bytes": 2962237,
+      "derivedFrom": {
+        "masterSha256": "395dd278d653768d84416952b5037827ea315273ca0ef787f7032550d78bdf0b",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 18432,
+          "y": 14325,
+          "width": 2048,
+          "height": 2048
+        },
+        "effectivePixels": 4194304,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 8,
+      "column": 11,
+      "resourcePath": "World/QdaoMaps20261102/map01000/pc01000-lowland-hd16x-20261202/spring/d0f2b4c89d2512b7239b41113559c9b74881084ac70cbbdf7473730e8a9326e7/tiles/r08_c11",
+      "sha256": "1667e0a52603d55176f3514b962e4615c5fe833f57dd427568c3df9ef5e5a820",
+      "bytes": 2968811,
+      "derivedFrom": {
+        "masterSha256": "395dd278d653768d84416952b5037827ea315273ca0ef787f7032550d78bdf0b",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 20480,
+          "y": 14325,
+          "width": 2048,
+          "height": 2048
+        },
+        "effectivePixels": 4194304,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 8,
+      "column": 12,
+      "resourcePath": "World/QdaoMaps20261102/map01000/pc01000-lowland-hd16x-20261202/spring/d0f2b4c89d2512b7239b41113559c9b74881084ac70cbbdf7473730e8a9326e7/tiles/r08_c12",
+      "sha256": "65f4183d9f2fd0341369a2906300c7dfca8961aa8f1ba3d1dab1a58755d6b734",
+      "bytes": 3051217,
+      "derivedFrom": {
+        "masterSha256": "395dd278d653768d84416952b5037827ea315273ca0ef787f7032550d78bdf0b",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 22528,
+          "y": 14325,
+          "width": 2048,
+          "height": 2048
+        },
+        "effectivePixels": 4194304,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 8,
+      "column": 13,
+      "resourcePath": "World/QdaoMaps20261102/map01000/pc01000-lowland-hd16x-20261202/spring/d0f2b4c89d2512b7239b41113559c9b74881084ac70cbbdf7473730e8a9326e7/tiles/r08_c13",
+      "sha256": "2b41994fdaf65ef16b38492948fbb3718882038e199e546968399c3aa0507e71",
+      "bytes": 3598262,
+      "derivedFrom": {
+        "masterSha256": "395dd278d653768d84416952b5037827ea315273ca0ef787f7032550d78bdf0b",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 24576,
+          "y": 14325,
+          "width": 2048,
+          "height": 2048
+        },
+        "effectivePixels": 4194304,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 8,
+      "column": 14,
+      "resourcePath": "World/QdaoMaps20261102/map01000/pc01000-lowland-hd16x-20261202/spring/d0f2b4c89d2512b7239b41113559c9b74881084ac70cbbdf7473730e8a9326e7/tiles/r08_c14",
+      "sha256": "dbc7862986e81b5fec818ef7e4a1ae464f2d8721d751b4781216aff7a8854001",
+      "bytes": 2597204,
+      "derivedFrom": {
+        "masterSha256": "395dd278d653768d84416952b5037827ea315273ca0ef787f7032550d78bdf0b",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 26624,
+          "y": 14325,
+          "width": 2048,
+          "height": 2048
+        },
+        "effectivePixels": 4194304,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 8,
+      "column": 15,
+      "resourcePath": "World/QdaoMaps20261102/map01000/pc01000-lowland-hd16x-20261202/spring/d0f2b4c89d2512b7239b41113559c9b74881084ac70cbbdf7473730e8a9326e7/tiles/r08_c15",
+      "sha256": "5a31bf13a6b2f533c345601093f9bac9b131c9e93b03c3c0f2747b62e84375a3",
+      "bytes": 3762545,
+      "derivedFrom": {
+        "masterSha256": "395dd278d653768d84416952b5037827ea315273ca0ef787f7032550d78bdf0b",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 28672,
+          "y": 14325,
+          "width": 2048,
+          "height": 2048
+        },
+        "effectivePixels": 4194304,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 8,
+      "column": 16,
+      "resourcePath": "World/QdaoMaps20261102/map01000/pc01000-lowland-hd16x-20261202/spring/d0f2b4c89d2512b7239b41113559c9b74881084ac70cbbdf7473730e8a9326e7/tiles/r08_c16",
+      "sha256": "cf50c5f13c5fbc86303b98b0db349e9a07f171777bf90f1b78d37fe560b5cdb4",
+      "bytes": 4068502,
+      "derivedFrom": {
+        "masterSha256": "395dd278d653768d84416952b5037827ea315273ca0ef787f7032550d78bdf0b",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 30720,
+          "y": 14325,
+          "width": 2048,
+          "height": 2048
+        },
+        "effectivePixels": 4194304,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 8,
+      "column": 17,
+      "resourcePath": "World/QdaoMaps20261102/map01000/pc01000-lowland-hd16x-20261202/spring/d0f2b4c89d2512b7239b41113559c9b74881084ac70cbbdf7473730e8a9326e7/tiles/r08_c17",
+      "sha256": "9c1ab34d7980ee71137d6d54ed8be051fe78fe1a0d332747e37f6040f33b460f",
+      "bytes": 3338322,
+      "derivedFrom": {
+        "masterSha256": "395dd278d653768d84416952b5037827ea315273ca0ef787f7032550d78bdf0b",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 32768,
+          "y": 14325,
+          "width": 2048,
+          "height": 2048
+        },
+        "effectivePixels": 4194304,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 8,
+      "column": 18,
+      "resourcePath": "World/QdaoMaps20261102/map01000/pc01000-lowland-hd16x-20261202/spring/d0f2b4c89d2512b7239b41113559c9b74881084ac70cbbdf7473730e8a9326e7/tiles/r08_c18",
+      "sha256": "04f0c9d409aea83a9569f94f78aaf55daafbc07756645b896fee79660755c605",
+      "bytes": 2336320,
+      "derivedFrom": {
+        "masterSha256": "395dd278d653768d84416952b5037827ea315273ca0ef787f7032550d78bdf0b",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 34816,
+          "y": 14325,
+          "width": 2048,
+          "height": 2048
+        },
+        "effectivePixels": 4194304,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 8,
+      "column": 19,
+      "resourcePath": "World/QdaoMaps20261102/map01000/pc01000-lowland-hd16x-20261202/spring/d0f2b4c89d2512b7239b41113559c9b74881084ac70cbbdf7473730e8a9326e7/tiles/r08_c19",
+      "sha256": "4259d858bfe09ee3540a98ced3cdd6ab50efb8f0fee422bca61bc0b3bc52caca",
+      "bytes": 2539887,
+      "derivedFrom": {
+        "masterSha256": "395dd278d653768d84416952b5037827ea315273ca0ef787f7032550d78bdf0b",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 36864,
+          "y": 14325,
+          "width": 2048,
+          "height": 2048
+        },
+        "effectivePixels": 4194304,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 8,
+      "column": 20,
+      "resourcePath": "World/QdaoMaps20261102/map01000/pc01000-lowland-hd16x-20261202/spring/d0f2b4c89d2512b7239b41113559c9b74881084ac70cbbdf7473730e8a9326e7/tiles/r08_c20",
+      "sha256": "5772023f544c51cfb32f33d42aa026b81bc549cca37471406690427f48c377ca",
+      "bytes": 1208563,
+      "derivedFrom": {
+        "masterSha256": "395dd278d653768d84416952b5037827ea315273ca0ef787f7032550d78bdf0b",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 38912,
+          "y": 14325,
+          "width": 1088,
+          "height": 2048
+        },
+        "effectivePixels": 2228224,
+        "paddingPixels": 1966080
+      }
+    },
+    {
+      "row": 9,
+      "column": 1,
+      "resourcePath": "World/QdaoMaps20261102/map01000/pc01000-lowland-hd16x-20261202/spring/d0f2b4c89d2512b7239b41113559c9b74881084ac70cbbdf7473730e8a9326e7/tiles/r09_c01",
+      "sha256": "856586b585edac201a974b9fac4fd2f661ae7000aae825000959528436e34797",
+      "bytes": 2649881,
+      "derivedFrom": {
+        "masterSha256": "395dd278d653768d84416952b5037827ea315273ca0ef787f7032550d78bdf0b",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 0,
+          "y": 16373,
+          "width": 2048,
+          "height": 2048
+        },
+        "effectivePixels": 4194304,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 9,
+      "column": 2,
+      "resourcePath": "World/QdaoMaps20261102/map01000/pc01000-lowland-hd16x-20261202/spring/d0f2b4c89d2512b7239b41113559c9b74881084ac70cbbdf7473730e8a9326e7/tiles/r09_c02",
+      "sha256": "a838d470951204f760e612ee6247d3c0e1287aa750c43eff8987ee6261132038",
+      "bytes": 3826254,
+      "derivedFrom": {
+        "masterSha256": "395dd278d653768d84416952b5037827ea315273ca0ef787f7032550d78bdf0b",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 2048,
+          "y": 16373,
+          "width": 2048,
+          "height": 2048
+        },
+        "effectivePixels": 4194304,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 9,
+      "column": 3,
+      "resourcePath": "World/QdaoMaps20261102/map01000/pc01000-lowland-hd16x-20261202/spring/d0f2b4c89d2512b7239b41113559c9b74881084ac70cbbdf7473730e8a9326e7/tiles/r09_c03",
+      "sha256": "8171b38d1524b5c16774275063dad3b37cdd1181ee5a5e4d80e2522d6577ec54",
+      "bytes": 3528118,
+      "derivedFrom": {
+        "masterSha256": "395dd278d653768d84416952b5037827ea315273ca0ef787f7032550d78bdf0b",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 4096,
+          "y": 16373,
+          "width": 2048,
+          "height": 2048
+        },
+        "effectivePixels": 4194304,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 9,
+      "column": 4,
+      "resourcePath": "World/QdaoMaps20261102/map01000/pc01000-lowland-hd16x-20261202/spring/d0f2b4c89d2512b7239b41113559c9b74881084ac70cbbdf7473730e8a9326e7/tiles/r09_c04",
+      "sha256": "582dde0b746bb40001c2520a0d32e532e7bc2276370e44d7027c9f9433c52f58",
+      "bytes": 3510046,
+      "derivedFrom": {
+        "masterSha256": "395dd278d653768d84416952b5037827ea315273ca0ef787f7032550d78bdf0b",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 6144,
+          "y": 16373,
+          "width": 2048,
+          "height": 2048
+        },
+        "effectivePixels": 4194304,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 9,
+      "column": 5,
+      "resourcePath": "World/QdaoMaps20261102/map01000/pc01000-lowland-hd16x-20261202/spring/d0f2b4c89d2512b7239b41113559c9b74881084ac70cbbdf7473730e8a9326e7/tiles/r09_c05",
+      "sha256": "cc695431ab159a490e7aef2d9fb228d96480182adaca5b561934d00126eaa6e2",
+      "bytes": 3529502,
+      "derivedFrom": {
+        "masterSha256": "395dd278d653768d84416952b5037827ea315273ca0ef787f7032550d78bdf0b",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 8192,
+          "y": 16373,
+          "width": 2048,
+          "height": 2048
+        },
+        "effectivePixels": 4194304,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 9,
+      "column": 6,
+      "resourcePath": "World/QdaoMaps20261102/map01000/pc01000-lowland-hd16x-20261202/spring/d0f2b4c89d2512b7239b41113559c9b74881084ac70cbbdf7473730e8a9326e7/tiles/r09_c06",
+      "sha256": "13512d7205344ba72c8d07b3c5f77f8a4ce4c8ee9da39732fe96042ce78e35e2",
+      "bytes": 3330749,
+      "derivedFrom": {
+        "masterSha256": "395dd278d653768d84416952b5037827ea315273ca0ef787f7032550d78bdf0b",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 10240,
+          "y": 16373,
+          "width": 2048,
+          "height": 2048
+        },
+        "effectivePixels": 4194304,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 9,
+      "column": 7,
+      "resourcePath": "World/QdaoMaps20261102/map01000/pc01000-lowland-hd16x-20261202/spring/d0f2b4c89d2512b7239b41113559c9b74881084ac70cbbdf7473730e8a9326e7/tiles/r09_c07",
+      "sha256": "1b2785d9ba0729fadf6e178a3a7324ebff8b8de89cbc8f214b6521f24c954732",
+      "bytes": 2598575,
+      "derivedFrom": {
+        "masterSha256": "395dd278d653768d84416952b5037827ea315273ca0ef787f7032550d78bdf0b",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 12288,
+          "y": 16373,
+          "width": 2048,
+          "height": 2048
+        },
+        "effectivePixels": 4194304,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 9,
+      "column": 8,
+      "resourcePath": "World/QdaoMaps20261102/map01000/pc01000-lowland-hd16x-20261202/spring/d0f2b4c89d2512b7239b41113559c9b74881084ac70cbbdf7473730e8a9326e7/tiles/r09_c08",
+      "sha256": "6ef189fdb0288eb206ee7379694d115d47ea1dd193ed923016e98a567b122aab",
+      "bytes": 3179996,
+      "derivedFrom": {
+        "masterSha256": "395dd278d653768d84416952b5037827ea315273ca0ef787f7032550d78bdf0b",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 14336,
+          "y": 16373,
+          "width": 2048,
+          "height": 2048
+        },
+        "effectivePixels": 4194304,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 9,
+      "column": 9,
+      "resourcePath": "World/QdaoMaps20261102/map01000/pc01000-lowland-hd16x-20261202/spring/d0f2b4c89d2512b7239b41113559c9b74881084ac70cbbdf7473730e8a9326e7/tiles/r09_c09",
+      "sha256": "e02d910dd2878fdd9a3937fc67cc1065a22b546fde3a75f59389ef932377ce61",
+      "bytes": 3310117,
+      "derivedFrom": {
+        "masterSha256": "395dd278d653768d84416952b5037827ea315273ca0ef787f7032550d78bdf0b",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 16384,
+          "y": 16373,
+          "width": 2048,
+          "height": 2048
+        },
+        "effectivePixels": 4194304,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 9,
+      "column": 10,
+      "resourcePath": "World/QdaoMaps20261102/map01000/pc01000-lowland-hd16x-20261202/spring/d0f2b4c89d2512b7239b41113559c9b74881084ac70cbbdf7473730e8a9326e7/tiles/r09_c10",
+      "sha256": "fffdaada735c9f852f36a64e785ea1439b20a4ff72209b2e4c0a5be6b0eb5671",
+      "bytes": 2772468,
+      "derivedFrom": {
+        "masterSha256": "395dd278d653768d84416952b5037827ea315273ca0ef787f7032550d78bdf0b",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 18432,
+          "y": 16373,
+          "width": 2048,
+          "height": 2048
+        },
+        "effectivePixels": 4194304,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 9,
+      "column": 11,
+      "resourcePath": "World/QdaoMaps20261102/map01000/pc01000-lowland-hd16x-20261202/spring/d0f2b4c89d2512b7239b41113559c9b74881084ac70cbbdf7473730e8a9326e7/tiles/r09_c11",
+      "sha256": "c4b5254f21257af2403dfd0e1e5b17cc06f8d02c90aa35a98fc1a45647af09ca",
+      "bytes": 3240726,
+      "derivedFrom": {
+        "masterSha256": "395dd278d653768d84416952b5037827ea315273ca0ef787f7032550d78bdf0b",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 20480,
+          "y": 16373,
+          "width": 2048,
+          "height": 2048
+        },
+        "effectivePixels": 4194304,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 9,
+      "column": 12,
+      "resourcePath": "World/QdaoMaps20261102/map01000/pc01000-lowland-hd16x-20261202/spring/d0f2b4c89d2512b7239b41113559c9b74881084ac70cbbdf7473730e8a9326e7/tiles/r09_c12",
+      "sha256": "fa5d66dee0b1b7792b425322de51c88f79d838e4f5498b38c933abae453cbaf7",
+      "bytes": 3413217,
+      "derivedFrom": {
+        "masterSha256": "395dd278d653768d84416952b5037827ea315273ca0ef787f7032550d78bdf0b",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 22528,
+          "y": 16373,
+          "width": 2048,
+          "height": 2048
+        },
+        "effectivePixels": 4194304,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 9,
+      "column": 13,
+      "resourcePath": "World/QdaoMaps20261102/map01000/pc01000-lowland-hd16x-20261202/spring/d0f2b4c89d2512b7239b41113559c9b74881084ac70cbbdf7473730e8a9326e7/tiles/r09_c13",
+      "sha256": "c594d946377142c088458b6128c4361bdad2fd588d032f8d389e79ab80956ffa",
+      "bytes": 3256746,
+      "derivedFrom": {
+        "masterSha256": "395dd278d653768d84416952b5037827ea315273ca0ef787f7032550d78bdf0b",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 24576,
+          "y": 16373,
+          "width": 2048,
+          "height": 2048
+        },
+        "effectivePixels": 4194304,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 9,
+      "column": 14,
+      "resourcePath": "World/QdaoMaps20261102/map01000/pc01000-lowland-hd16x-20261202/spring/d0f2b4c89d2512b7239b41113559c9b74881084ac70cbbdf7473730e8a9326e7/tiles/r09_c14",
+      "sha256": "30c44c513f49a4aab4ef207b3219dec85d684df79e4e85f0a598bce487397728",
+      "bytes": 2449299,
+      "derivedFrom": {
+        "masterSha256": "395dd278d653768d84416952b5037827ea315273ca0ef787f7032550d78bdf0b",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 26624,
+          "y": 16373,
+          "width": 2048,
+          "height": 2048
+        },
+        "effectivePixels": 4194304,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 9,
+      "column": 15,
+      "resourcePath": "World/QdaoMaps20261102/map01000/pc01000-lowland-hd16x-20261202/spring/d0f2b4c89d2512b7239b41113559c9b74881084ac70cbbdf7473730e8a9326e7/tiles/r09_c15",
+      "sha256": "688400b8bb18fe3bdc8d224fe3d48164a85a7830b9eed406b8189ca921429b5f",
+      "bytes": 4383125,
+      "derivedFrom": {
+        "masterSha256": "395dd278d653768d84416952b5037827ea315273ca0ef787f7032550d78bdf0b",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 28672,
+          "y": 16373,
+          "width": 2048,
+          "height": 2048
+        },
+        "effectivePixels": 4194304,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 9,
+      "column": 16,
+      "resourcePath": "World/QdaoMaps20261102/map01000/pc01000-lowland-hd16x-20261202/spring/d0f2b4c89d2512b7239b41113559c9b74881084ac70cbbdf7473730e8a9326e7/tiles/r09_c16",
+      "sha256": "b3d75ed21a037d7cd2427713eac9841a5afd669514cbb548cc41b3ba594edf67",
+      "bytes": 4469698,
+      "derivedFrom": {
+        "masterSha256": "395dd278d653768d84416952b5037827ea315273ca0ef787f7032550d78bdf0b",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 30720,
+          "y": 16373,
+          "width": 2048,
+          "height": 2048
+        },
+        "effectivePixels": 4194304,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 9,
+      "column": 17,
+      "resourcePath": "World/QdaoMaps20261102/map01000/pc01000-lowland-hd16x-20261202/spring/d0f2b4c89d2512b7239b41113559c9b74881084ac70cbbdf7473730e8a9326e7/tiles/r09_c17",
+      "sha256": "01cfca01d04e561c8d8eb2efc0a3c07793cc5f0d3580ad74491d159963800396",
+      "bytes": 3246013,
+      "derivedFrom": {
+        "masterSha256": "395dd278d653768d84416952b5037827ea315273ca0ef787f7032550d78bdf0b",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 32768,
+          "y": 16373,
+          "width": 2048,
+          "height": 2048
+        },
+        "effectivePixels": 4194304,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 9,
+      "column": 18,
+      "resourcePath": "World/QdaoMaps20261102/map01000/pc01000-lowland-hd16x-20261202/spring/d0f2b4c89d2512b7239b41113559c9b74881084ac70cbbdf7473730e8a9326e7/tiles/r09_c18",
+      "sha256": "9842b3f2dd881e543651abb614e0c5f500a0fe4f7a43c4856a7fcf04a28d2d06",
+      "bytes": 2446106,
+      "derivedFrom": {
+        "masterSha256": "395dd278d653768d84416952b5037827ea315273ca0ef787f7032550d78bdf0b",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 34816,
+          "y": 16373,
+          "width": 2048,
+          "height": 2048
+        },
+        "effectivePixels": 4194304,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 9,
+      "column": 19,
+      "resourcePath": "World/QdaoMaps20261102/map01000/pc01000-lowland-hd16x-20261202/spring/d0f2b4c89d2512b7239b41113559c9b74881084ac70cbbdf7473730e8a9326e7/tiles/r09_c19",
+      "sha256": "bc921f5a7e7ffdd661c6c2ebab5a59297599a4e84a50b1a1ba8bc68236f035e7",
+      "bytes": 2459866,
+      "derivedFrom": {
+        "masterSha256": "395dd278d653768d84416952b5037827ea315273ca0ef787f7032550d78bdf0b",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 36864,
+          "y": 16373,
+          "width": 2048,
+          "height": 2048
+        },
+        "effectivePixels": 4194304,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 9,
+      "column": 20,
+      "resourcePath": "World/QdaoMaps20261102/map01000/pc01000-lowland-hd16x-20261202/spring/d0f2b4c89d2512b7239b41113559c9b74881084ac70cbbdf7473730e8a9326e7/tiles/r09_c20",
+      "sha256": "cb9206ad9e20dc7b6754f7d21493ecfd00fe7ef9c38c18f700154aa9b54dcc3f",
+      "bytes": 1314141,
+      "derivedFrom": {
+        "masterSha256": "395dd278d653768d84416952b5037827ea315273ca0ef787f7032550d78bdf0b",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 38912,
+          "y": 16373,
+          "width": 1088,
+          "height": 2048
+        },
+        "effectivePixels": 2228224,
+        "paddingPixels": 1966080
+      }
+    },
+    {
+      "row": 10,
+      "column": 1,
+      "resourcePath": "World/QdaoMaps20261102/map01000/pc01000-lowland-hd16x-20261202/spring/d0f2b4c89d2512b7239b41113559c9b74881084ac70cbbdf7473730e8a9326e7/tiles/r10_c01",
+      "sha256": "d09719644d4d4ab6d88e9346561f6fb5535c57295da42d179bbb744494fb6489",
+      "bytes": 3206281,
+      "derivedFrom": {
+        "masterSha256": "395dd278d653768d84416952b5037827ea315273ca0ef787f7032550d78bdf0b",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 0,
+          "y": 18421,
+          "width": 2048,
+          "height": 2048
+        },
+        "effectivePixels": 4194304,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 10,
+      "column": 2,
+      "resourcePath": "World/QdaoMaps20261102/map01000/pc01000-lowland-hd16x-20261202/spring/d0f2b4c89d2512b7239b41113559c9b74881084ac70cbbdf7473730e8a9326e7/tiles/r10_c02",
+      "sha256": "e210b1aa581f5d835956d34b10e54474c419292c7d6c3722311acac876a65b13",
+      "bytes": 3863460,
+      "derivedFrom": {
+        "masterSha256": "395dd278d653768d84416952b5037827ea315273ca0ef787f7032550d78bdf0b",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 2048,
+          "y": 18421,
+          "width": 2048,
+          "height": 2048
+        },
+        "effectivePixels": 4194304,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 10,
+      "column": 3,
+      "resourcePath": "World/QdaoMaps20261102/map01000/pc01000-lowland-hd16x-20261202/spring/d0f2b4c89d2512b7239b41113559c9b74881084ac70cbbdf7473730e8a9326e7/tiles/r10_c03",
+      "sha256": "7f9d404df42a80c8d74a94f833655ad77bbc4472b764ca25ab4d7351fb18ad39",
+      "bytes": 3384082,
+      "derivedFrom": {
+        "masterSha256": "395dd278d653768d84416952b5037827ea315273ca0ef787f7032550d78bdf0b",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 4096,
+          "y": 18421,
+          "width": 2048,
+          "height": 2048
+        },
+        "effectivePixels": 4194304,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 10,
+      "column": 4,
+      "resourcePath": "World/QdaoMaps20261102/map01000/pc01000-lowland-hd16x-20261202/spring/d0f2b4c89d2512b7239b41113559c9b74881084ac70cbbdf7473730e8a9326e7/tiles/r10_c04",
+      "sha256": "59719d395bb06f8906ef891006132cd43278a28c2fae85f90c410d0031f383d6",
+      "bytes": 3452142,
+      "derivedFrom": {
+        "masterSha256": "395dd278d653768d84416952b5037827ea315273ca0ef787f7032550d78bdf0b",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 6144,
+          "y": 18421,
+          "width": 2048,
+          "height": 2048
+        },
+        "effectivePixels": 4194304,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 10,
+      "column": 5,
+      "resourcePath": "World/QdaoMaps20261102/map01000/pc01000-lowland-hd16x-20261202/spring/d0f2b4c89d2512b7239b41113559c9b74881084ac70cbbdf7473730e8a9326e7/tiles/r10_c05",
+      "sha256": "f997cea8fff734eb56e853335cc3f9ecd1cd226a00a84def3ea1867dbf87e839",
+      "bytes": 3364005,
+      "derivedFrom": {
+        "masterSha256": "395dd278d653768d84416952b5037827ea315273ca0ef787f7032550d78bdf0b",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 8192,
+          "y": 18421,
+          "width": 2048,
+          "height": 2048
+        },
+        "effectivePixels": 4194304,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 10,
+      "column": 6,
+      "resourcePath": "World/QdaoMaps20261102/map01000/pc01000-lowland-hd16x-20261202/spring/d0f2b4c89d2512b7239b41113559c9b74881084ac70cbbdf7473730e8a9326e7/tiles/r10_c06",
+      "sha256": "d03258fc8db20278fa1031bf3a93463b6dd44e1f3d239c375864ab8f234310f8",
+      "bytes": 3221743,
+      "derivedFrom": {
+        "masterSha256": "395dd278d653768d84416952b5037827ea315273ca0ef787f7032550d78bdf0b",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 10240,
+          "y": 18421,
+          "width": 2048,
+          "height": 2048
+        },
+        "effectivePixels": 4194304,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 10,
+      "column": 7,
+      "resourcePath": "World/QdaoMaps20261102/map01000/pc01000-lowland-hd16x-20261202/spring/d0f2b4c89d2512b7239b41113559c9b74881084ac70cbbdf7473730e8a9326e7/tiles/r10_c07",
+      "sha256": "0e0d8f699b09f4f419fc7344d47881663b7570b893b2f180df152113c926302f",
+      "bytes": 3533945,
+      "derivedFrom": {
+        "masterSha256": "395dd278d653768d84416952b5037827ea315273ca0ef787f7032550d78bdf0b",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 12288,
+          "y": 18421,
+          "width": 2048,
+          "height": 2048
+        },
+        "effectivePixels": 4194304,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 10,
+      "column": 8,
+      "resourcePath": "World/QdaoMaps20261102/map01000/pc01000-lowland-hd16x-20261202/spring/d0f2b4c89d2512b7239b41113559c9b74881084ac70cbbdf7473730e8a9326e7/tiles/r10_c08",
+      "sha256": "2a42bf02e6c03ed73f3861994a1c68107ceb71f878b83ef319e5d85b874a3abf",
+      "bytes": 3083488,
+      "derivedFrom": {
+        "masterSha256": "395dd278d653768d84416952b5037827ea315273ca0ef787f7032550d78bdf0b",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 14336,
+          "y": 18421,
+          "width": 2048,
+          "height": 2048
+        },
+        "effectivePixels": 4194304,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 10,
+      "column": 9,
+      "resourcePath": "World/QdaoMaps20261102/map01000/pc01000-lowland-hd16x-20261202/spring/d0f2b4c89d2512b7239b41113559c9b74881084ac70cbbdf7473730e8a9326e7/tiles/r10_c09",
+      "sha256": "b96ca82b39e8de05deb7fac8726896dc228da288f759cf52c350cbe9ec05103e",
+      "bytes": 2617678,
+      "derivedFrom": {
+        "masterSha256": "395dd278d653768d84416952b5037827ea315273ca0ef787f7032550d78bdf0b",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 16384,
+          "y": 18421,
+          "width": 2048,
+          "height": 2048
+        },
+        "effectivePixels": 4194304,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 10,
+      "column": 10,
+      "resourcePath": "World/QdaoMaps20261102/map01000/pc01000-lowland-hd16x-20261202/spring/d0f2b4c89d2512b7239b41113559c9b74881084ac70cbbdf7473730e8a9326e7/tiles/r10_c10",
+      "sha256": "9ffaa00091d552d2b3c18cc26737291ac340ed36bbd5ee3daece7b36b9646b6c",
+      "bytes": 2621801,
+      "derivedFrom": {
+        "masterSha256": "395dd278d653768d84416952b5037827ea315273ca0ef787f7032550d78bdf0b",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 18432,
+          "y": 18421,
+          "width": 2048,
+          "height": 2048
+        },
+        "effectivePixels": 4194304,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 10,
+      "column": 11,
+      "resourcePath": "World/QdaoMaps20261102/map01000/pc01000-lowland-hd16x-20261202/spring/d0f2b4c89d2512b7239b41113559c9b74881084ac70cbbdf7473730e8a9326e7/tiles/r10_c11",
+      "sha256": "8b5189b2eea30f418d9ea5f6b4a8c500d39c335a6b3610bd070d66bf1e6bfff1",
+      "bytes": 2461888,
+      "derivedFrom": {
+        "masterSha256": "395dd278d653768d84416952b5037827ea315273ca0ef787f7032550d78bdf0b",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 20480,
+          "y": 18421,
+          "width": 2048,
+          "height": 2048
+        },
+        "effectivePixels": 4194304,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 10,
+      "column": 12,
+      "resourcePath": "World/QdaoMaps20261102/map01000/pc01000-lowland-hd16x-20261202/spring/d0f2b4c89d2512b7239b41113559c9b74881084ac70cbbdf7473730e8a9326e7/tiles/r10_c12",
+      "sha256": "520faba61c4bf7f74baee1835d4673bc2279e0f739c4cb9d541be01bce98df0d",
+      "bytes": 3099992,
+      "derivedFrom": {
+        "masterSha256": "395dd278d653768d84416952b5037827ea315273ca0ef787f7032550d78bdf0b",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 22528,
+          "y": 18421,
+          "width": 2048,
+          "height": 2048
+        },
+        "effectivePixels": 4194304,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 10,
+      "column": 13,
+      "resourcePath": "World/QdaoMaps20261102/map01000/pc01000-lowland-hd16x-20261202/spring/d0f2b4c89d2512b7239b41113559c9b74881084ac70cbbdf7473730e8a9326e7/tiles/r10_c13",
+      "sha256": "343e433d32eec5cda8da29839cf36e45d0abb8878248b08eb35f4586f2bc012a",
+      "bytes": 2929269,
+      "derivedFrom": {
+        "masterSha256": "395dd278d653768d84416952b5037827ea315273ca0ef787f7032550d78bdf0b",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 24576,
+          "y": 18421,
+          "width": 2048,
+          "height": 2048
+        },
+        "effectivePixels": 4194304,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 10,
+      "column": 14,
+      "resourcePath": "World/QdaoMaps20261102/map01000/pc01000-lowland-hd16x-20261202/spring/d0f2b4c89d2512b7239b41113559c9b74881084ac70cbbdf7473730e8a9326e7/tiles/r10_c14",
+      "sha256": "38d9d76b4b23a7b3a9ee8271342a593102cdf556570037a8ee2fbea4b0ddd2d9",
+      "bytes": 1861106,
+      "derivedFrom": {
+        "masterSha256": "395dd278d653768d84416952b5037827ea315273ca0ef787f7032550d78bdf0b",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 26624,
+          "y": 18421,
+          "width": 2048,
+          "height": 2048
+        },
+        "effectivePixels": 4194304,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 10,
+      "column": 15,
+      "resourcePath": "World/QdaoMaps20261102/map01000/pc01000-lowland-hd16x-20261202/spring/d0f2b4c89d2512b7239b41113559c9b74881084ac70cbbdf7473730e8a9326e7/tiles/r10_c15",
+      "sha256": "534688763bb4adfe4c5218a82d05a82f43314db09a7abbca6c4ad272623cc1b4",
+      "bytes": 2507126,
+      "derivedFrom": {
+        "masterSha256": "395dd278d653768d84416952b5037827ea315273ca0ef787f7032550d78bdf0b",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 28672,
+          "y": 18421,
+          "width": 2048,
+          "height": 2048
+        },
+        "effectivePixels": 4194304,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 10,
+      "column": 16,
+      "resourcePath": "World/QdaoMaps20261102/map01000/pc01000-lowland-hd16x-20261202/spring/d0f2b4c89d2512b7239b41113559c9b74881084ac70cbbdf7473730e8a9326e7/tiles/r10_c16",
+      "sha256": "9757f4bfb8e05aea548028481e5e74567174acd8a41a77ae31f9af7efea80245",
+      "bytes": 2356298,
+      "derivedFrom": {
+        "masterSha256": "395dd278d653768d84416952b5037827ea315273ca0ef787f7032550d78bdf0b",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 30720,
+          "y": 18421,
+          "width": 2048,
+          "height": 2048
+        },
+        "effectivePixels": 4194304,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 10,
+      "column": 17,
+      "resourcePath": "World/QdaoMaps20261102/map01000/pc01000-lowland-hd16x-20261202/spring/d0f2b4c89d2512b7239b41113559c9b74881084ac70cbbdf7473730e8a9326e7/tiles/r10_c17",
+      "sha256": "54949cdee50524a21312d3caf980e72977a62f7834721f56b2151675e971f20f",
+      "bytes": 2455819,
+      "derivedFrom": {
+        "masterSha256": "395dd278d653768d84416952b5037827ea315273ca0ef787f7032550d78bdf0b",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 32768,
+          "y": 18421,
+          "width": 2048,
+          "height": 2048
+        },
+        "effectivePixels": 4194304,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 10,
+      "column": 18,
+      "resourcePath": "World/QdaoMaps20261102/map01000/pc01000-lowland-hd16x-20261202/spring/d0f2b4c89d2512b7239b41113559c9b74881084ac70cbbdf7473730e8a9326e7/tiles/r10_c18",
+      "sha256": "81cd5aa3839ba13160ef6e8372bee5e3f3347cf2a4d9756464650345aeb8e81e",
+      "bytes": 2103733,
+      "derivedFrom": {
+        "masterSha256": "395dd278d653768d84416952b5037827ea315273ca0ef787f7032550d78bdf0b",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 34816,
+          "y": 18421,
+          "width": 2048,
+          "height": 2048
+        },
+        "effectivePixels": 4194304,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 10,
+      "column": 19,
+      "resourcePath": "World/QdaoMaps20261102/map01000/pc01000-lowland-hd16x-20261202/spring/d0f2b4c89d2512b7239b41113559c9b74881084ac70cbbdf7473730e8a9326e7/tiles/r10_c19",
+      "sha256": "823d9d428efa6478d9a22e8bd3d29e2b7d9626167a870a442351f341539fef8c",
+      "bytes": 2418797,
+      "derivedFrom": {
+        "masterSha256": "395dd278d653768d84416952b5037827ea315273ca0ef787f7032550d78bdf0b",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 36864,
+          "y": 18421,
+          "width": 2048,
+          "height": 2048
+        },
+        "effectivePixels": 4194304,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 10,
+      "column": 20,
+      "resourcePath": "World/QdaoMaps20261102/map01000/pc01000-lowland-hd16x-20261202/spring/d0f2b4c89d2512b7239b41113559c9b74881084ac70cbbdf7473730e8a9326e7/tiles/r10_c20",
+      "sha256": "eae82887c0c271ebfdcbe21d0adc2ba68b27e22f1430a7bddc97aeb691c50269",
+      "bytes": 1339023,
+      "derivedFrom": {
+        "masterSha256": "395dd278d653768d84416952b5037827ea315273ca0ef787f7032550d78bdf0b",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 38912,
+          "y": 18421,
+          "width": 1088,
+          "height": 2048
+        },
+        "effectivePixels": 2228224,
+        "paddingPixels": 1966080
+      }
+    },
+    {
+      "row": 11,
+      "column": 1,
+      "resourcePath": "World/QdaoMaps20261102/map01000/pc01000-lowland-hd16x-20261202/spring/d0f2b4c89d2512b7239b41113559c9b74881084ac70cbbdf7473730e8a9326e7/tiles/r11_c01",
+      "sha256": "7c03bb31a6a1fb6920af262291d7c1f9a79ad0c8e2bf729f47a4a64797277e82",
+      "bytes": 3639951,
+      "derivedFrom": {
+        "masterSha256": "395dd278d653768d84416952b5037827ea315273ca0ef787f7032550d78bdf0b",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 0,
+          "y": 20469,
+          "width": 2048,
+          "height": 2048
+        },
+        "effectivePixels": 4194304,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 11,
+      "column": 2,
+      "resourcePath": "World/QdaoMaps20261102/map01000/pc01000-lowland-hd16x-20261202/spring/d0f2b4c89d2512b7239b41113559c9b74881084ac70cbbdf7473730e8a9326e7/tiles/r11_c02",
+      "sha256": "1af66cc2a5d69b33e3ab2a5825b1f32f07a3e51e6bc2340caefbcde3a0f4fc52",
+      "bytes": 3913492,
+      "derivedFrom": {
+        "masterSha256": "395dd278d653768d84416952b5037827ea315273ca0ef787f7032550d78bdf0b",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 2048,
+          "y": 20469,
+          "width": 2048,
+          "height": 2048
+        },
+        "effectivePixels": 4194304,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 11,
+      "column": 3,
+      "resourcePath": "World/QdaoMaps20261102/map01000/pc01000-lowland-hd16x-20261202/spring/d0f2b4c89d2512b7239b41113559c9b74881084ac70cbbdf7473730e8a9326e7/tiles/r11_c03",
+      "sha256": "889c275c78e7d005562dc16dd4691390b8cd6a21bd60496b9e7b1a4dabe855d6",
+      "bytes": 3128285,
+      "derivedFrom": {
+        "masterSha256": "395dd278d653768d84416952b5037827ea315273ca0ef787f7032550d78bdf0b",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 4096,
+          "y": 20469,
+          "width": 2048,
+          "height": 2048
+        },
+        "effectivePixels": 4194304,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 11,
+      "column": 4,
+      "resourcePath": "World/QdaoMaps20261102/map01000/pc01000-lowland-hd16x-20261202/spring/d0f2b4c89d2512b7239b41113559c9b74881084ac70cbbdf7473730e8a9326e7/tiles/r11_c04",
+      "sha256": "592a3bc55c543178863ebf77300f4d181b6c6d5d9f4262b4f22226d81f06c5e2",
+      "bytes": 2353475,
+      "derivedFrom": {
+        "masterSha256": "395dd278d653768d84416952b5037827ea315273ca0ef787f7032550d78bdf0b",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 6144,
+          "y": 20469,
+          "width": 2048,
+          "height": 2048
+        },
+        "effectivePixels": 4194304,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 11,
+      "column": 5,
+      "resourcePath": "World/QdaoMaps20261102/map01000/pc01000-lowland-hd16x-20261202/spring/d0f2b4c89d2512b7239b41113559c9b74881084ac70cbbdf7473730e8a9326e7/tiles/r11_c05",
+      "sha256": "a66b3932333125770710c9b8b7f6e168e4d3ab5f5ad55777c5965b3d5800b996",
+      "bytes": 2685720,
+      "derivedFrom": {
+        "masterSha256": "395dd278d653768d84416952b5037827ea315273ca0ef787f7032550d78bdf0b",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 8192,
+          "y": 20469,
+          "width": 2048,
+          "height": 2048
+        },
+        "effectivePixels": 4194304,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 11,
+      "column": 6,
+      "resourcePath": "World/QdaoMaps20261102/map01000/pc01000-lowland-hd16x-20261202/spring/d0f2b4c89d2512b7239b41113559c9b74881084ac70cbbdf7473730e8a9326e7/tiles/r11_c06",
+      "sha256": "8a89dd7b09aecc6a5cac724985e171d42cfd7755f3a81ff6eb025f61bb8beb72",
+      "bytes": 2749939,
+      "derivedFrom": {
+        "masterSha256": "395dd278d653768d84416952b5037827ea315273ca0ef787f7032550d78bdf0b",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 10240,
+          "y": 20469,
+          "width": 2048,
+          "height": 2048
+        },
+        "effectivePixels": 4194304,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 11,
+      "column": 7,
+      "resourcePath": "World/QdaoMaps20261102/map01000/pc01000-lowland-hd16x-20261202/spring/d0f2b4c89d2512b7239b41113559c9b74881084ac70cbbdf7473730e8a9326e7/tiles/r11_c07",
+      "sha256": "9670f800c657156c880c16124ad6f8baae76f76b4aa41bc61cad5845c0886e22",
+      "bytes": 2788586,
+      "derivedFrom": {
+        "masterSha256": "395dd278d653768d84416952b5037827ea315273ca0ef787f7032550d78bdf0b",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 12288,
+          "y": 20469,
+          "width": 2048,
+          "height": 2048
+        },
+        "effectivePixels": 4194304,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 11,
+      "column": 8,
+      "resourcePath": "World/QdaoMaps20261102/map01000/pc01000-lowland-hd16x-20261202/spring/d0f2b4c89d2512b7239b41113559c9b74881084ac70cbbdf7473730e8a9326e7/tiles/r11_c08",
+      "sha256": "7ee5f7fb5d8ca13b75d43f861c4e29d6526d69895a085f23d87c04961241b469",
+      "bytes": 3294395,
+      "derivedFrom": {
+        "masterSha256": "395dd278d653768d84416952b5037827ea315273ca0ef787f7032550d78bdf0b",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 14336,
+          "y": 20469,
+          "width": 2048,
+          "height": 2048
+        },
+        "effectivePixels": 4194304,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 11,
+      "column": 9,
+      "resourcePath": "World/QdaoMaps20261102/map01000/pc01000-lowland-hd16x-20261202/spring/d0f2b4c89d2512b7239b41113559c9b74881084ac70cbbdf7473730e8a9326e7/tiles/r11_c09",
+      "sha256": "3d284bb30d0f58af66bcc5628e3ca3964e8a5adf54b6e96158927c13d8f4021d",
+      "bytes": 2895827,
+      "derivedFrom": {
+        "masterSha256": "395dd278d653768d84416952b5037827ea315273ca0ef787f7032550d78bdf0b",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 16384,
+          "y": 20469,
+          "width": 2048,
+          "height": 2048
+        },
+        "effectivePixels": 4194304,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 11,
+      "column": 10,
+      "resourcePath": "World/QdaoMaps20261102/map01000/pc01000-lowland-hd16x-20261202/spring/d0f2b4c89d2512b7239b41113559c9b74881084ac70cbbdf7473730e8a9326e7/tiles/r11_c10",
+      "sha256": "03b1c96b556215574538a08e7f905f3cda37c90158c621539d472ec59fea084d",
+      "bytes": 2102298,
+      "derivedFrom": {
+        "masterSha256": "395dd278d653768d84416952b5037827ea315273ca0ef787f7032550d78bdf0b",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 18432,
+          "y": 20469,
+          "width": 2048,
+          "height": 2048
+        },
+        "effectivePixels": 4194304,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 11,
+      "column": 11,
+      "resourcePath": "World/QdaoMaps20261102/map01000/pc01000-lowland-hd16x-20261202/spring/d0f2b4c89d2512b7239b41113559c9b74881084ac70cbbdf7473730e8a9326e7/tiles/r11_c11",
+      "sha256": "6c10288c49ff180663bc1f059cce50c07f66606ddcb8ceea7352d2564088b09a",
+      "bytes": 2228919,
+      "derivedFrom": {
+        "masterSha256": "395dd278d653768d84416952b5037827ea315273ca0ef787f7032550d78bdf0b",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 20480,
+          "y": 20469,
+          "width": 2048,
+          "height": 2048
+        },
+        "effectivePixels": 4194304,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 11,
+      "column": 12,
+      "resourcePath": "World/QdaoMaps20261102/map01000/pc01000-lowland-hd16x-20261202/spring/d0f2b4c89d2512b7239b41113559c9b74881084ac70cbbdf7473730e8a9326e7/tiles/r11_c12",
+      "sha256": "dac2ca9687e81ed2694b97fd164449757c94cff93fb82d8800f1d17ea0960ae2",
+      "bytes": 2315104,
+      "derivedFrom": {
+        "masterSha256": "395dd278d653768d84416952b5037827ea315273ca0ef787f7032550d78bdf0b",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 22528,
+          "y": 20469,
+          "width": 2048,
+          "height": 2048
+        },
+        "effectivePixels": 4194304,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 11,
+      "column": 13,
+      "resourcePath": "World/QdaoMaps20261102/map01000/pc01000-lowland-hd16x-20261202/spring/d0f2b4c89d2512b7239b41113559c9b74881084ac70cbbdf7473730e8a9326e7/tiles/r11_c13",
+      "sha256": "26a88cf6f61d48b49d4bca672790f030fa112e67769d353c5696d00fbd77f2c9",
+      "bytes": 3059521,
+      "derivedFrom": {
+        "masterSha256": "395dd278d653768d84416952b5037827ea315273ca0ef787f7032550d78bdf0b",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 24576,
+          "y": 20469,
+          "width": 2048,
+          "height": 2048
+        },
+        "effectivePixels": 4194304,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 11,
+      "column": 14,
+      "resourcePath": "World/QdaoMaps20261102/map01000/pc01000-lowland-hd16x-20261202/spring/d0f2b4c89d2512b7239b41113559c9b74881084ac70cbbdf7473730e8a9326e7/tiles/r11_c14",
+      "sha256": "475874d25edcfca6a02b13344c1642dc253553888b0eb8440351bff28be47442",
+      "bytes": 2260259,
+      "derivedFrom": {
+        "masterSha256": "395dd278d653768d84416952b5037827ea315273ca0ef787f7032550d78bdf0b",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 26624,
+          "y": 20469,
+          "width": 2048,
+          "height": 2048
+        },
+        "effectivePixels": 4194304,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 11,
+      "column": 15,
+      "resourcePath": "World/QdaoMaps20261102/map01000/pc01000-lowland-hd16x-20261202/spring/d0f2b4c89d2512b7239b41113559c9b74881084ac70cbbdf7473730e8a9326e7/tiles/r11_c15",
+      "sha256": "2da02d69e706ab353857437654aa72222d342ae18bd8cf7a84f09d2d0226998c",
+      "bytes": 2344431,
+      "derivedFrom": {
+        "masterSha256": "395dd278d653768d84416952b5037827ea315273ca0ef787f7032550d78bdf0b",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 28672,
+          "y": 20469,
+          "width": 2048,
+          "height": 2048
+        },
+        "effectivePixels": 4194304,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 11,
+      "column": 16,
+      "resourcePath": "World/QdaoMaps20261102/map01000/pc01000-lowland-hd16x-20261202/spring/d0f2b4c89d2512b7239b41113559c9b74881084ac70cbbdf7473730e8a9326e7/tiles/r11_c16",
+      "sha256": "f8a82459cb3141a16ee88b74d4ccb053b84526bae6c4ebddb0e52726ca949f61",
+      "bytes": 1652521,
+      "derivedFrom": {
+        "masterSha256": "395dd278d653768d84416952b5037827ea315273ca0ef787f7032550d78bdf0b",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 30720,
+          "y": 20469,
+          "width": 2048,
+          "height": 2048
+        },
+        "effectivePixels": 4194304,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 11,
+      "column": 17,
+      "resourcePath": "World/QdaoMaps20261102/map01000/pc01000-lowland-hd16x-20261202/spring/d0f2b4c89d2512b7239b41113559c9b74881084ac70cbbdf7473730e8a9326e7/tiles/r11_c17",
+      "sha256": "69aeb7199d295cda839ca05fc6fe472bfcff9e173b5ef76eb2ea4f69f07c6995",
+      "bytes": 1947080,
+      "derivedFrom": {
+        "masterSha256": "395dd278d653768d84416952b5037827ea315273ca0ef787f7032550d78bdf0b",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 32768,
+          "y": 20469,
+          "width": 2048,
+          "height": 2048
+        },
+        "effectivePixels": 4194304,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 11,
+      "column": 18,
+      "resourcePath": "World/QdaoMaps20261102/map01000/pc01000-lowland-hd16x-20261202/spring/d0f2b4c89d2512b7239b41113559c9b74881084ac70cbbdf7473730e8a9326e7/tiles/r11_c18",
+      "sha256": "ed9ea3cbcaca79a32f78c59f68e08c3030aec76328d045cc681c8de213343b79",
+      "bytes": 1963583,
+      "derivedFrom": {
+        "masterSha256": "395dd278d653768d84416952b5037827ea315273ca0ef787f7032550d78bdf0b",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 34816,
+          "y": 20469,
+          "width": 2048,
+          "height": 2048
+        },
+        "effectivePixels": 4194304,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 11,
+      "column": 19,
+      "resourcePath": "World/QdaoMaps20261102/map01000/pc01000-lowland-hd16x-20261202/spring/d0f2b4c89d2512b7239b41113559c9b74881084ac70cbbdf7473730e8a9326e7/tiles/r11_c19",
+      "sha256": "27a408f5445bd03a933308a41802d0d63524db2f23b7b38f85dc3057162772e2",
+      "bytes": 2020923,
+      "derivedFrom": {
+        "masterSha256": "395dd278d653768d84416952b5037827ea315273ca0ef787f7032550d78bdf0b",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 36864,
+          "y": 20469,
+          "width": 2048,
+          "height": 2048
+        },
+        "effectivePixels": 4194304,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 11,
+      "column": 20,
+      "resourcePath": "World/QdaoMaps20261102/map01000/pc01000-lowland-hd16x-20261202/spring/d0f2b4c89d2512b7239b41113559c9b74881084ac70cbbdf7473730e8a9326e7/tiles/r11_c20",
+      "sha256": "fd68a1aa43ab226f417835c1ca546ab308baa16b737cbbb9abfd23ec7014c6fa",
+      "bytes": 1004026,
+      "derivedFrom": {
+        "masterSha256": "395dd278d653768d84416952b5037827ea315273ca0ef787f7032550d78bdf0b",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 38912,
+          "y": 20469,
+          "width": 1088,
+          "height": 2048
+        },
+        "effectivePixels": 2228224,
+        "paddingPixels": 1966080
+      }
+    },
+    {
+      "row": 12,
+      "column": 1,
+      "resourcePath": "World/QdaoMaps20261102/map01000/pc01000-lowland-hd16x-20261202/spring/d0f2b4c89d2512b7239b41113559c9b74881084ac70cbbdf7473730e8a9326e7/tiles/r12_c01",
+      "sha256": "65a5f14746954b23ecbf38dbbfbcdde83cd88af4fbbe82757106a7d51060f5cf",
+      "bytes": 3270093,
+      "derivedFrom": {
+        "masterSha256": "395dd278d653768d84416952b5037827ea315273ca0ef787f7032550d78bdf0b",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 0,
+          "y": 22517,
+          "width": 2048,
+          "height": 2048
+        },
+        "effectivePixels": 4194304,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 12,
+      "column": 2,
+      "resourcePath": "World/QdaoMaps20261102/map01000/pc01000-lowland-hd16x-20261202/spring/d0f2b4c89d2512b7239b41113559c9b74881084ac70cbbdf7473730e8a9326e7/tiles/r12_c02",
+      "sha256": "3ffa972e9b1227f217a3fe945ea5733d4e072a8222ef58e14870851138dca1af",
+      "bytes": 3329873,
+      "derivedFrom": {
+        "masterSha256": "395dd278d653768d84416952b5037827ea315273ca0ef787f7032550d78bdf0b",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 2048,
+          "y": 22517,
+          "width": 2048,
+          "height": 2048
+        },
+        "effectivePixels": 4194304,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 12,
+      "column": 3,
+      "resourcePath": "World/QdaoMaps20261102/map01000/pc01000-lowland-hd16x-20261202/spring/d0f2b4c89d2512b7239b41113559c9b74881084ac70cbbdf7473730e8a9326e7/tiles/r12_c03",
+      "sha256": "cc9fd7f42c04caf260f22bd8a00953063236a3197353e7ca44c01d91ad7d93b9",
+      "bytes": 3159023,
+      "derivedFrom": {
+        "masterSha256": "395dd278d653768d84416952b5037827ea315273ca0ef787f7032550d78bdf0b",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 4096,
+          "y": 22517,
+          "width": 2048,
+          "height": 2048
+        },
+        "effectivePixels": 4194304,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 12,
+      "column": 4,
+      "resourcePath": "World/QdaoMaps20261102/map01000/pc01000-lowland-hd16x-20261202/spring/d0f2b4c89d2512b7239b41113559c9b74881084ac70cbbdf7473730e8a9326e7/tiles/r12_c04",
+      "sha256": "2d5524b95d5edd2b953c532b01ef150a5e04e6ae691ac38e09cd87060126be7b",
+      "bytes": 3496722,
+      "derivedFrom": {
+        "masterSha256": "395dd278d653768d84416952b5037827ea315273ca0ef787f7032550d78bdf0b",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 6144,
+          "y": 22517,
+          "width": 2048,
+          "height": 2048
+        },
+        "effectivePixels": 4194304,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 12,
+      "column": 5,
+      "resourcePath": "World/QdaoMaps20261102/map01000/pc01000-lowland-hd16x-20261202/spring/d0f2b4c89d2512b7239b41113559c9b74881084ac70cbbdf7473730e8a9326e7/tiles/r12_c05",
+      "sha256": "d9748ce87349733ff566e521515788d63cbfa50b38b5e82b7fea5346c337637d",
+      "bytes": 3290974,
+      "derivedFrom": {
+        "masterSha256": "395dd278d653768d84416952b5037827ea315273ca0ef787f7032550d78bdf0b",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 8192,
+          "y": 22517,
+          "width": 2048,
+          "height": 2048
+        },
+        "effectivePixels": 4194304,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 12,
+      "column": 6,
+      "resourcePath": "World/QdaoMaps20261102/map01000/pc01000-lowland-hd16x-20261202/spring/d0f2b4c89d2512b7239b41113559c9b74881084ac70cbbdf7473730e8a9326e7/tiles/r12_c06",
+      "sha256": "534a0526bc8dc477d86ad22b3cbee6ce96206d4166c5c1df181b81c64c092864",
+      "bytes": 2836679,
+      "derivedFrom": {
+        "masterSha256": "395dd278d653768d84416952b5037827ea315273ca0ef787f7032550d78bdf0b",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 10240,
+          "y": 22517,
+          "width": 2048,
+          "height": 2048
+        },
+        "effectivePixels": 4194304,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 12,
+      "column": 7,
+      "resourcePath": "World/QdaoMaps20261102/map01000/pc01000-lowland-hd16x-20261202/spring/d0f2b4c89d2512b7239b41113559c9b74881084ac70cbbdf7473730e8a9326e7/tiles/r12_c07",
+      "sha256": "3ce4618b7f391454152f361f10cba0428405f726d070bba069585cee78ec6903",
+      "bytes": 2887622,
+      "derivedFrom": {
+        "masterSha256": "395dd278d653768d84416952b5037827ea315273ca0ef787f7032550d78bdf0b",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 12288,
+          "y": 22517,
+          "width": 2048,
+          "height": 2048
+        },
+        "effectivePixels": 4194304,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 12,
+      "column": 8,
+      "resourcePath": "World/QdaoMaps20261102/map01000/pc01000-lowland-hd16x-20261202/spring/d0f2b4c89d2512b7239b41113559c9b74881084ac70cbbdf7473730e8a9326e7/tiles/r12_c08",
+      "sha256": "08683e5769e0781f6e21cc9776bc1997931a8784a4968addab34704496987dc7",
+      "bytes": 2275637,
+      "derivedFrom": {
+        "masterSha256": "395dd278d653768d84416952b5037827ea315273ca0ef787f7032550d78bdf0b",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 14336,
+          "y": 22517,
+          "width": 2048,
+          "height": 2048
+        },
+        "effectivePixels": 4194304,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 12,
+      "column": 9,
+      "resourcePath": "World/QdaoMaps20261102/map01000/pc01000-lowland-hd16x-20261202/spring/d0f2b4c89d2512b7239b41113559c9b74881084ac70cbbdf7473730e8a9326e7/tiles/r12_c09",
+      "sha256": "52f65c0cdb184b02477653186c4ed956a7bb3c16e4fb2d1ebe8cb36815d14ad6",
+      "bytes": 2829998,
+      "derivedFrom": {
+        "masterSha256": "395dd278d653768d84416952b5037827ea315273ca0ef787f7032550d78bdf0b",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 16384,
+          "y": 22517,
+          "width": 2048,
+          "height": 2048
+        },
+        "effectivePixels": 4194304,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 12,
+      "column": 10,
+      "resourcePath": "World/QdaoMaps20261102/map01000/pc01000-lowland-hd16x-20261202/spring/d0f2b4c89d2512b7239b41113559c9b74881084ac70cbbdf7473730e8a9326e7/tiles/r12_c10",
+      "sha256": "ab2e403d424bb400f05550b1d41a77d9adff108e95fc0215418ff7734cb11a05",
+      "bytes": 2819000,
+      "derivedFrom": {
+        "masterSha256": "395dd278d653768d84416952b5037827ea315273ca0ef787f7032550d78bdf0b",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 18432,
+          "y": 22517,
+          "width": 2048,
+          "height": 2048
+        },
+        "effectivePixels": 4194304,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 12,
+      "column": 11,
+      "resourcePath": "World/QdaoMaps20261102/map01000/pc01000-lowland-hd16x-20261202/spring/d0f2b4c89d2512b7239b41113559c9b74881084ac70cbbdf7473730e8a9326e7/tiles/r12_c11",
+      "sha256": "4c10faf22c3c3c5966cf00ba9447f9f074083d5c454faa83b2eb545b2d1d5259",
+      "bytes": 2947745,
+      "derivedFrom": {
+        "masterSha256": "395dd278d653768d84416952b5037827ea315273ca0ef787f7032550d78bdf0b",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 20480,
+          "y": 22517,
+          "width": 2048,
+          "height": 2048
+        },
+        "effectivePixels": 4194304,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 12,
+      "column": 12,
+      "resourcePath": "World/QdaoMaps20261102/map01000/pc01000-lowland-hd16x-20261202/spring/d0f2b4c89d2512b7239b41113559c9b74881084ac70cbbdf7473730e8a9326e7/tiles/r12_c12",
+      "sha256": "433618d3501146b36a1dc7dc9739f4c31cf44441daea4b75cbede4a865650a9c",
+      "bytes": 2415031,
+      "derivedFrom": {
+        "masterSha256": "395dd278d653768d84416952b5037827ea315273ca0ef787f7032550d78bdf0b",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 22528,
+          "y": 22517,
+          "width": 2048,
+          "height": 2048
+        },
+        "effectivePixels": 4194304,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 12,
+      "column": 13,
+      "resourcePath": "World/QdaoMaps20261102/map01000/pc01000-lowland-hd16x-20261202/spring/d0f2b4c89d2512b7239b41113559c9b74881084ac70cbbdf7473730e8a9326e7/tiles/r12_c13",
+      "sha256": "51e49bebcab859dee1c7a14dadb459094fed8063420982d75dbda38cc1f9d665",
+      "bytes": 2609623,
+      "derivedFrom": {
+        "masterSha256": "395dd278d653768d84416952b5037827ea315273ca0ef787f7032550d78bdf0b",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 24576,
+          "y": 22517,
+          "width": 2048,
+          "height": 2048
+        },
+        "effectivePixels": 4194304,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 12,
+      "column": 14,
+      "resourcePath": "World/QdaoMaps20261102/map01000/pc01000-lowland-hd16x-20261202/spring/d0f2b4c89d2512b7239b41113559c9b74881084ac70cbbdf7473730e8a9326e7/tiles/r12_c14",
+      "sha256": "6e8b6be1252ac8e2b188b09cf47c499ef9143c554cd6ab9f90182730007d4063",
+      "bytes": 1692066,
+      "derivedFrom": {
+        "masterSha256": "395dd278d653768d84416952b5037827ea315273ca0ef787f7032550d78bdf0b",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 26624,
+          "y": 22517,
+          "width": 2048,
+          "height": 2048
+        },
+        "effectivePixels": 4194304,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 12,
+      "column": 15,
+      "resourcePath": "World/QdaoMaps20261102/map01000/pc01000-lowland-hd16x-20261202/spring/d0f2b4c89d2512b7239b41113559c9b74881084ac70cbbdf7473730e8a9326e7/tiles/r12_c15",
+      "sha256": "1f90010f449b43aaf2c412ba265a2e6e369109c0b236344ed9a1259eec2ae88c",
+      "bytes": 2029992,
+      "derivedFrom": {
+        "masterSha256": "395dd278d653768d84416952b5037827ea315273ca0ef787f7032550d78bdf0b",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 28672,
+          "y": 22517,
+          "width": 2048,
+          "height": 2048
+        },
+        "effectivePixels": 4194304,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 12,
+      "column": 16,
+      "resourcePath": "World/QdaoMaps20261102/map01000/pc01000-lowland-hd16x-20261202/spring/d0f2b4c89d2512b7239b41113559c9b74881084ac70cbbdf7473730e8a9326e7/tiles/r12_c16",
+      "sha256": "65518611dfd18c9fc2b2eba403e192ee5f2b04ec233a65e41c7a97a0ffe40993",
+      "bytes": 2091329,
+      "derivedFrom": {
+        "masterSha256": "395dd278d653768d84416952b5037827ea315273ca0ef787f7032550d78bdf0b",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 30720,
+          "y": 22517,
+          "width": 2048,
+          "height": 2048
+        },
+        "effectivePixels": 4194304,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 12,
+      "column": 17,
+      "resourcePath": "World/QdaoMaps20261102/map01000/pc01000-lowland-hd16x-20261202/spring/d0f2b4c89d2512b7239b41113559c9b74881084ac70cbbdf7473730e8a9326e7/tiles/r12_c17",
+      "sha256": "6f9a684c3ae6312016a8423eababae114e773534cb2061f33a554555a0fd359d",
+      "bytes": 1848006,
+      "derivedFrom": {
+        "masterSha256": "395dd278d653768d84416952b5037827ea315273ca0ef787f7032550d78bdf0b",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 32768,
+          "y": 22517,
+          "width": 2048,
+          "height": 2048
+        },
+        "effectivePixels": 4194304,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 12,
+      "column": 18,
+      "resourcePath": "World/QdaoMaps20261102/map01000/pc01000-lowland-hd16x-20261202/spring/d0f2b4c89d2512b7239b41113559c9b74881084ac70cbbdf7473730e8a9326e7/tiles/r12_c18",
+      "sha256": "944621a65ea4758543612e1d3c9b561896acd3bc2b972363b74e1d986ab01702",
+      "bytes": 1360982,
+      "derivedFrom": {
+        "masterSha256": "395dd278d653768d84416952b5037827ea315273ca0ef787f7032550d78bdf0b",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 34816,
+          "y": 22517,
+          "width": 2048,
+          "height": 2048
+        },
+        "effectivePixels": 4194304,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 12,
+      "column": 19,
+      "resourcePath": "World/QdaoMaps20261102/map01000/pc01000-lowland-hd16x-20261202/spring/d0f2b4c89d2512b7239b41113559c9b74881084ac70cbbdf7473730e8a9326e7/tiles/r12_c19",
+      "sha256": "949b4448e8bd4d82db618321b0300456560dbf59c7c124f7734c9300af33c57a",
+      "bytes": 2161125,
+      "derivedFrom": {
+        "masterSha256": "395dd278d653768d84416952b5037827ea315273ca0ef787f7032550d78bdf0b",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 36864,
+          "y": 22517,
+          "width": 2048,
+          "height": 2048
+        },
+        "effectivePixels": 4194304,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 12,
+      "column": 20,
+      "resourcePath": "World/QdaoMaps20261102/map01000/pc01000-lowland-hd16x-20261202/spring/d0f2b4c89d2512b7239b41113559c9b74881084ac70cbbdf7473730e8a9326e7/tiles/r12_c20",
+      "sha256": "7a0e6af013b323d347cc87a579712d974633662277fde475f545d9d2cd287d12",
+      "bytes": 1263803,
+      "derivedFrom": {
+        "masterSha256": "395dd278d653768d84416952b5037827ea315273ca0ef787f7032550d78bdf0b",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 38912,
+          "y": 22517,
+          "width": 1088,
+          "height": 2048
+        },
+        "effectivePixels": 2228224,
+        "paddingPixels": 1966080
+      }
+    },
+    {
+      "row": 13,
+      "column": 1,
+      "resourcePath": "World/QdaoMaps20261102/map01000/pc01000-lowland-hd16x-20261202/spring/d0f2b4c89d2512b7239b41113559c9b74881084ac70cbbdf7473730e8a9326e7/tiles/r13_c01",
+      "sha256": "baf85e65d1e6e1530c4a0d50db333fd5c88efd40976c64cb456374f0074d9594",
+      "bytes": 140071,
+      "derivedFrom": {
+        "masterSha256": "395dd278d653768d84416952b5037827ea315273ca0ef787f7032550d78bdf0b",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 0,
+          "y": 24565,
+          "width": 2048,
+          "height": 87
+        },
+        "effectivePixels": 178176,
+        "paddingPixels": 4016128
+      }
+    },
+    {
+      "row": 13,
+      "column": 2,
+      "resourcePath": "World/QdaoMaps20261102/map01000/pc01000-lowland-hd16x-20261202/spring/d0f2b4c89d2512b7239b41113559c9b74881084ac70cbbdf7473730e8a9326e7/tiles/r13_c02",
+      "sha256": "4a3c35908dfd639404f0671da67f78a0f64817b419f8a492921f877eba2dde40",
+      "bytes": 133508,
+      "derivedFrom": {
+        "masterSha256": "395dd278d653768d84416952b5037827ea315273ca0ef787f7032550d78bdf0b",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 2048,
+          "y": 24565,
+          "width": 2048,
+          "height": 87
+        },
+        "effectivePixels": 178176,
+        "paddingPixels": 4016128
+      }
+    },
+    {
+      "row": 13,
+      "column": 3,
+      "resourcePath": "World/QdaoMaps20261102/map01000/pc01000-lowland-hd16x-20261202/spring/d0f2b4c89d2512b7239b41113559c9b74881084ac70cbbdf7473730e8a9326e7/tiles/r13_c03",
+      "sha256": "17411b664ae5fd90d370e601e39c195b0358a5fb396c553719c2c67cba96839d",
+      "bytes": 186660,
+      "derivedFrom": {
+        "masterSha256": "395dd278d653768d84416952b5037827ea315273ca0ef787f7032550d78bdf0b",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 4096,
+          "y": 24565,
+          "width": 2048,
+          "height": 87
+        },
+        "effectivePixels": 178176,
+        "paddingPixels": 4016128
+      }
+    },
+    {
+      "row": 13,
+      "column": 4,
+      "resourcePath": "World/QdaoMaps20261102/map01000/pc01000-lowland-hd16x-20261202/spring/d0f2b4c89d2512b7239b41113559c9b74881084ac70cbbdf7473730e8a9326e7/tiles/r13_c04",
+      "sha256": "870c5d0961cc0a21f214b0939e28cb34faa7ec719d79875ce2868934a6c821c2",
+      "bytes": 138977,
+      "derivedFrom": {
+        "masterSha256": "395dd278d653768d84416952b5037827ea315273ca0ef787f7032550d78bdf0b",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 6144,
+          "y": 24565,
+          "width": 2048,
+          "height": 87
+        },
+        "effectivePixels": 178176,
+        "paddingPixels": 4016128
+      }
+    },
+    {
+      "row": 13,
+      "column": 5,
+      "resourcePath": "World/QdaoMaps20261102/map01000/pc01000-lowland-hd16x-20261202/spring/d0f2b4c89d2512b7239b41113559c9b74881084ac70cbbdf7473730e8a9326e7/tiles/r13_c05",
+      "sha256": "997373c2896957ffb87bc5bf461a69f7545ca722476d8070f38254cfc5dbedee",
+      "bytes": 142205,
+      "derivedFrom": {
+        "masterSha256": "395dd278d653768d84416952b5037827ea315273ca0ef787f7032550d78bdf0b",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 8192,
+          "y": 24565,
+          "width": 2048,
+          "height": 87
+        },
+        "effectivePixels": 178176,
+        "paddingPixels": 4016128
+      }
+    },
+    {
+      "row": 13,
+      "column": 6,
+      "resourcePath": "World/QdaoMaps20261102/map01000/pc01000-lowland-hd16x-20261202/spring/d0f2b4c89d2512b7239b41113559c9b74881084ac70cbbdf7473730e8a9326e7/tiles/r13_c06",
+      "sha256": "83b82706e84e16055eca9307dd134853fa609fed1baa00ea41974e18fb218967",
+      "bytes": 124853,
+      "derivedFrom": {
+        "masterSha256": "395dd278d653768d84416952b5037827ea315273ca0ef787f7032550d78bdf0b",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 10240,
+          "y": 24565,
+          "width": 2048,
+          "height": 87
+        },
+        "effectivePixels": 178176,
+        "paddingPixels": 4016128
+      }
+    },
+    {
+      "row": 13,
+      "column": 7,
+      "resourcePath": "World/QdaoMaps20261102/map01000/pc01000-lowland-hd16x-20261202/spring/d0f2b4c89d2512b7239b41113559c9b74881084ac70cbbdf7473730e8a9326e7/tiles/r13_c07",
+      "sha256": "77b067dc4aac982756d94787f88509b7fb27355913aefa7b1463117d374d0784",
+      "bytes": 144016,
+      "derivedFrom": {
+        "masterSha256": "395dd278d653768d84416952b5037827ea315273ca0ef787f7032550d78bdf0b",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 12288,
+          "y": 24565,
+          "width": 2048,
+          "height": 87
+        },
+        "effectivePixels": 178176,
+        "paddingPixels": 4016128
+      }
+    },
+    {
+      "row": 13,
+      "column": 8,
+      "resourcePath": "World/QdaoMaps20261102/map01000/pc01000-lowland-hd16x-20261202/spring/d0f2b4c89d2512b7239b41113559c9b74881084ac70cbbdf7473730e8a9326e7/tiles/r13_c08",
+      "sha256": "e9cd7ea96b4430b3e73ac2d8989bdecc39996622d6bd3386ac0803483bf10100",
+      "bytes": 168322,
+      "derivedFrom": {
+        "masterSha256": "395dd278d653768d84416952b5037827ea315273ca0ef787f7032550d78bdf0b",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 14336,
+          "y": 24565,
+          "width": 2048,
+          "height": 87
+        },
+        "effectivePixels": 178176,
+        "paddingPixels": 4016128
+      }
+    },
+    {
+      "row": 13,
+      "column": 9,
+      "resourcePath": "World/QdaoMaps20261102/map01000/pc01000-lowland-hd16x-20261202/spring/d0f2b4c89d2512b7239b41113559c9b74881084ac70cbbdf7473730e8a9326e7/tiles/r13_c09",
+      "sha256": "44781f50349d46a00d285550a97b889ec86a683ffe85cc3831b020ebb3bf5d82",
+      "bytes": 141227,
+      "derivedFrom": {
+        "masterSha256": "395dd278d653768d84416952b5037827ea315273ca0ef787f7032550d78bdf0b",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 16384,
+          "y": 24565,
+          "width": 2048,
+          "height": 87
+        },
+        "effectivePixels": 178176,
+        "paddingPixels": 4016128
+      }
+    },
+    {
+      "row": 13,
+      "column": 10,
+      "resourcePath": "World/QdaoMaps20261102/map01000/pc01000-lowland-hd16x-20261202/spring/d0f2b4c89d2512b7239b41113559c9b74881084ac70cbbdf7473730e8a9326e7/tiles/r13_c10",
+      "sha256": "c8cbcab73e221ebc1557544c15e6c571c9291ba2ad850bf1d725dd85034e1d8a",
+      "bytes": 72745,
+      "derivedFrom": {
+        "masterSha256": "395dd278d653768d84416952b5037827ea315273ca0ef787f7032550d78bdf0b",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 18432,
+          "y": 24565,
+          "width": 2048,
+          "height": 87
+        },
+        "effectivePixels": 178176,
+        "paddingPixels": 4016128
+      }
+    },
+    {
+      "row": 13,
+      "column": 11,
+      "resourcePath": "World/QdaoMaps20261102/map01000/pc01000-lowland-hd16x-20261202/spring/d0f2b4c89d2512b7239b41113559c9b74881084ac70cbbdf7473730e8a9326e7/tiles/r13_c11",
+      "sha256": "b1581dca9e854b271f12dbcd74c587bb31cd4b024cd7b9c7a57da619dabadf04",
+      "bytes": 124977,
+      "derivedFrom": {
+        "masterSha256": "395dd278d653768d84416952b5037827ea315273ca0ef787f7032550d78bdf0b",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 20480,
+          "y": 24565,
+          "width": 2048,
+          "height": 87
+        },
+        "effectivePixels": 178176,
+        "paddingPixels": 4016128
+      }
+    },
+    {
+      "row": 13,
+      "column": 12,
+      "resourcePath": "World/QdaoMaps20261102/map01000/pc01000-lowland-hd16x-20261202/spring/d0f2b4c89d2512b7239b41113559c9b74881084ac70cbbdf7473730e8a9326e7/tiles/r13_c12",
+      "sha256": "e8493bab54b787ba066353844b7f62c3f18315d24c1d92802961c42ef746e3f8",
+      "bytes": 131692,
+      "derivedFrom": {
+        "masterSha256": "395dd278d653768d84416952b5037827ea315273ca0ef787f7032550d78bdf0b",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 22528,
+          "y": 24565,
+          "width": 2048,
+          "height": 87
+        },
+        "effectivePixels": 178176,
+        "paddingPixels": 4016128
+      }
+    },
+    {
+      "row": 13,
+      "column": 13,
+      "resourcePath": "World/QdaoMaps20261102/map01000/pc01000-lowland-hd16x-20261202/spring/d0f2b4c89d2512b7239b41113559c9b74881084ac70cbbdf7473730e8a9326e7/tiles/r13_c13",
+      "sha256": "897e6461968dcf7e1c53bc0881140748f0627c90f46241daf80f36dfbf01a774",
+      "bytes": 115700,
+      "derivedFrom": {
+        "masterSha256": "395dd278d653768d84416952b5037827ea315273ca0ef787f7032550d78bdf0b",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 24576,
+          "y": 24565,
+          "width": 2048,
+          "height": 87
+        },
+        "effectivePixels": 178176,
+        "paddingPixels": 4016128
+      }
+    },
+    {
+      "row": 13,
+      "column": 14,
+      "resourcePath": "World/QdaoMaps20261102/map01000/pc01000-lowland-hd16x-20261202/spring/d0f2b4c89d2512b7239b41113559c9b74881084ac70cbbdf7473730e8a9326e7/tiles/r13_c14",
+      "sha256": "823f0a850f41dc91b554dadd919768a9a9f80d2eb94719f991fe8d400f6abf6f",
+      "bytes": 94524,
+      "derivedFrom": {
+        "masterSha256": "395dd278d653768d84416952b5037827ea315273ca0ef787f7032550d78bdf0b",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 26624,
+          "y": 24565,
+          "width": 2048,
+          "height": 87
+        },
+        "effectivePixels": 178176,
+        "paddingPixels": 4016128
+      }
+    },
+    {
+      "row": 13,
+      "column": 15,
+      "resourcePath": "World/QdaoMaps20261102/map01000/pc01000-lowland-hd16x-20261202/spring/d0f2b4c89d2512b7239b41113559c9b74881084ac70cbbdf7473730e8a9326e7/tiles/r13_c15",
+      "sha256": "4a70c9bea2016390f2209a4831bd441bbeaa0d30c24f006bfb604464156f696d",
+      "bytes": 107682,
+      "derivedFrom": {
+        "masterSha256": "395dd278d653768d84416952b5037827ea315273ca0ef787f7032550d78bdf0b",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 28672,
+          "y": 24565,
+          "width": 2048,
+          "height": 87
+        },
+        "effectivePixels": 178176,
+        "paddingPixels": 4016128
+      }
+    },
+    {
+      "row": 13,
+      "column": 16,
+      "resourcePath": "World/QdaoMaps20261102/map01000/pc01000-lowland-hd16x-20261202/spring/d0f2b4c89d2512b7239b41113559c9b74881084ac70cbbdf7473730e8a9326e7/tiles/r13_c16",
+      "sha256": "c121ebffdb86e6d90c4c2467dbacf77adf7de8d42f6163a8ee76e2af6d9a8257",
+      "bytes": 91586,
+      "derivedFrom": {
+        "masterSha256": "395dd278d653768d84416952b5037827ea315273ca0ef787f7032550d78bdf0b",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 30720,
+          "y": 24565,
+          "width": 2048,
+          "height": 87
+        },
+        "effectivePixels": 178176,
+        "paddingPixels": 4016128
+      }
+    },
+    {
+      "row": 13,
+      "column": 17,
+      "resourcePath": "World/QdaoMaps20261102/map01000/pc01000-lowland-hd16x-20261202/spring/d0f2b4c89d2512b7239b41113559c9b74881084ac70cbbdf7473730e8a9326e7/tiles/r13_c17",
+      "sha256": "6c91684149da5d7b98da959e6b87314db633ba1b31d0df4dbd96340b5943961e",
+      "bytes": 62618,
+      "derivedFrom": {
+        "masterSha256": "395dd278d653768d84416952b5037827ea315273ca0ef787f7032550d78bdf0b",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 32768,
+          "y": 24565,
+          "width": 2048,
+          "height": 87
+        },
+        "effectivePixels": 178176,
+        "paddingPixels": 4016128
+      }
+    },
+    {
+      "row": 13,
+      "column": 18,
+      "resourcePath": "World/QdaoMaps20261102/map01000/pc01000-lowland-hd16x-20261202/spring/d0f2b4c89d2512b7239b41113559c9b74881084ac70cbbdf7473730e8a9326e7/tiles/r13_c18",
+      "sha256": "378cd8208ae9b451787a86d621c84987b3e69078d10a3b63a07dda0bdb758e39",
+      "bytes": 56784,
+      "derivedFrom": {
+        "masterSha256": "395dd278d653768d84416952b5037827ea315273ca0ef787f7032550d78bdf0b",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 34816,
+          "y": 24565,
+          "width": 2048,
+          "height": 87
+        },
+        "effectivePixels": 178176,
+        "paddingPixels": 4016128
+      }
+    },
+    {
+      "row": 13,
+      "column": 19,
+      "resourcePath": "World/QdaoMaps20261102/map01000/pc01000-lowland-hd16x-20261202/spring/d0f2b4c89d2512b7239b41113559c9b74881084ac70cbbdf7473730e8a9326e7/tiles/r13_c19",
+      "sha256": "41b2fb9e2ab68cb05e7931b83510ac6bfdd1353902579b899588d8dc977d2779",
+      "bytes": 92939,
+      "derivedFrom": {
+        "masterSha256": "395dd278d653768d84416952b5037827ea315273ca0ef787f7032550d78bdf0b",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 36864,
+          "y": 24565,
+          "width": 2048,
+          "height": 87
+        },
+        "effectivePixels": 178176,
+        "paddingPixels": 4016128
+      }
+    },
+    {
+      "row": 13,
+      "column": 20,
+      "resourcePath": "World/QdaoMaps20261102/map01000/pc01000-lowland-hd16x-20261202/spring/d0f2b4c89d2512b7239b41113559c9b74881084ac70cbbdf7473730e8a9326e7/tiles/r13_c20",
+      "sha256": "486d6e19173bf9c9687acc1d01313faeb018432ecadaf1a468f07ef26ba15207",
+      "bytes": 57325,
+      "derivedFrom": {
+        "masterSha256": "395dd278d653768d84416952b5037827ea315273ca0ef787f7032550d78bdf0b",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 38912,
+          "y": 24565,
+          "width": 1088,
+          "height": 87
+        },
+        "effectivePixels": 94656,
+        "paddingPixels": 4099648
+      }
+    }
+  ]
+}
