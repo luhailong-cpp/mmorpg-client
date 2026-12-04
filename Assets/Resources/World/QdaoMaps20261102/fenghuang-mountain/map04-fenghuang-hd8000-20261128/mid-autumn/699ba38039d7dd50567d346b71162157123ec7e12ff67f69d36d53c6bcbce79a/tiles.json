@@ -1,0 +1,618 @@
+{
+  "schemaVersion": 2,
+  "deliveryStatus": "formal_runtime_tiles",
+  "hasAlpha": false,
+  "key": "fenghuang-mountain",
+  "sceneId": 29,
+  "revision": "map04-fenghuang-hd8000-20261128",
+  "appearance": "mid-autumn",
+  "resourceRoot": "World/QdaoMaps20261102/fenghuang-mountain/map04-fenghuang-hd8000-20261128/mid-autumn/699ba38039d7dd50567d346b71162157123ec7e12ff67f69d36d53c6bcbce79a/",
+  "layoutSha256": "699ba38039d7dd50567d346b71162157123ec7e12ff67f69d36d53c6bcbce79a",
+  "columns": 8,
+  "rows": 8,
+  "tilePixels": 1024,
+  "worldRect": {
+    "x": 0.0,
+    "y": 0.0,
+    "width": 256.0,
+    "height": 256.0
+  },
+  "effectiveWorldRect": {
+    "x": 0.0,
+    "y": 6.0,
+    "width": 250.0,
+    "height": 250.0
+  },
+  "imageRect": {
+    "x": 0,
+    "y": 0,
+    "width": 8000,
+    "height": 8000
+  },
+  "referenceWidth": 8000,
+  "referenceHeight": 8000,
+  "sourceImageCommit": "15b3c1954b76ca7e2f8679d3a2499488009c3b63",
+  "sourceMasterPath": "designs/map04-fenghuang-hd8000/masters/mid-autumn.png",
+  "sourceMasterSha256": "2dbe9af3593da2f3d7e77b4cc882a43ec66928c3e422dc2b08404e1d2d8d09e1",
+  "deliveredTileCount": 64,
+  "deliveredImageBytes": 87875939,
+  "navigationPlanSha256": "becae814a44256566acd1215d60c039bff08f1891d42ed2cf306fd6fa1dd165d",
+  "tiles": [
+    {
+      "row": 1,
+      "column": 1,
+      "resourcePath": "World/QdaoMaps20261102/fenghuang-mountain/map04-fenghuang-hd8000-20261128/mid-autumn/699ba38039d7dd50567d346b71162157123ec7e12ff67f69d36d53c6bcbce79a/tiles/r01_c01",
+      "sha256": "ac9648fcb62e9f858d1bae5706164302a2f3648f6c75d9b90366189e556d790d",
+      "bytes": 162606,
+      "nativeSha256": "2dbe9af3593da2f3d7e77b4cc882a43ec66928c3e422dc2b08404e1d2d8d09e1",
+      "nativePixels": 8000
+    },
+    {
+      "row": 1,
+      "column": 2,
+      "resourcePath": "World/QdaoMaps20261102/fenghuang-mountain/map04-fenghuang-hd8000-20261128/mid-autumn/699ba38039d7dd50567d346b71162157123ec7e12ff67f69d36d53c6bcbce79a/tiles/r01_c02",
+      "sha256": "0f5a88b573060c0ca7db295903569f1198f5ed71421ced054bf346ad472a0bc0",
+      "bytes": 188454,
+      "nativeSha256": "2dbe9af3593da2f3d7e77b4cc882a43ec66928c3e422dc2b08404e1d2d8d09e1",
+      "nativePixels": 8000
+    },
+    {
+      "row": 1,
+      "column": 3,
+      "resourcePath": "World/QdaoMaps20261102/fenghuang-mountain/map04-fenghuang-hd8000-20261128/mid-autumn/699ba38039d7dd50567d346b71162157123ec7e12ff67f69d36d53c6bcbce79a/tiles/r01_c03",
+      "sha256": "f7dcab2a2732f5af7150cdae4297c24ef85fea45bd47bbda89941a14db9a904f",
+      "bytes": 184380,
+      "nativeSha256": "2dbe9af3593da2f3d7e77b4cc882a43ec66928c3e422dc2b08404e1d2d8d09e1",
+      "nativePixels": 8000
+    },
+    {
+      "row": 1,
+      "column": 4,
+      "resourcePath": "World/QdaoMaps20261102/fenghuang-mountain/map04-fenghuang-hd8000-20261128/mid-autumn/699ba38039d7dd50567d346b71162157123ec7e12ff67f69d36d53c6bcbce79a/tiles/r01_c04",
+      "sha256": "4c80fcaff20088ba6e8c6e89deb0fa74e7e1ff052bda2adddd825f7806844456",
+      "bytes": 891209,
+      "nativeSha256": "2dbe9af3593da2f3d7e77b4cc882a43ec66928c3e422dc2b08404e1d2d8d09e1",
+      "nativePixels": 8000
+    },
+    {
+      "row": 1,
+      "column": 5,
+      "resourcePath": "World/QdaoMaps20261102/fenghuang-mountain/map04-fenghuang-hd8000-20261128/mid-autumn/699ba38039d7dd50567d346b71162157123ec7e12ff67f69d36d53c6bcbce79a/tiles/r01_c05",
+      "sha256": "00561556f8c7b72ef53d41e74a73c8db34d399826751ad7b48ae950276a7cc9d",
+      "bytes": 1236194,
+      "nativeSha256": "2dbe9af3593da2f3d7e77b4cc882a43ec66928c3e422dc2b08404e1d2d8d09e1",
+      "nativePixels": 8000
+    },
+    {
+      "row": 1,
+      "column": 6,
+      "resourcePath": "World/QdaoMaps20261102/fenghuang-mountain/map04-fenghuang-hd8000-20261128/mid-autumn/699ba38039d7dd50567d346b71162157123ec7e12ff67f69d36d53c6bcbce79a/tiles/r01_c06",
+      "sha256": "21cd8a1c1cefda8ca6c873041ed5023fdc29fb236c4e03e40cc5453883e827c4",
+      "bytes": 589472,
+      "nativeSha256": "2dbe9af3593da2f3d7e77b4cc882a43ec66928c3e422dc2b08404e1d2d8d09e1",
+      "nativePixels": 8000
+    },
+    {
+      "row": 1,
+      "column": 7,
+      "resourcePath": "World/QdaoMaps20261102/fenghuang-mountain/map04-fenghuang-hd8000-20261128/mid-autumn/699ba38039d7dd50567d346b71162157123ec7e12ff67f69d36d53c6bcbce79a/tiles/r01_c07",
+      "sha256": "cd796601772d4928a5693db85b3b1f9847e47c56dcca925745828c4b252c0e64",
+      "bytes": 543328,
+      "nativeSha256": "2dbe9af3593da2f3d7e77b4cc882a43ec66928c3e422dc2b08404e1d2d8d09e1",
+      "nativePixels": 8000
+    },
+    {
+      "row": 1,
+      "column": 8,
+      "resourcePath": "World/QdaoMaps20261102/fenghuang-mountain/map04-fenghuang-hd8000-20261128/mid-autumn/699ba38039d7dd50567d346b71162157123ec7e12ff67f69d36d53c6bcbce79a/tiles/r01_c08",
+      "sha256": "b7c2d93ebdbf32afbbe492162931dbe41d46eaf24b35d23cb22ec4ed451a8653",
+      "bytes": 900970,
+      "nativeSha256": "2dbe9af3593da2f3d7e77b4cc882a43ec66928c3e422dc2b08404e1d2d8d09e1",
+      "nativePixels": 8000
+    },
+    {
+      "row": 2,
+      "column": 1,
+      "resourcePath": "World/QdaoMaps20261102/fenghuang-mountain/map04-fenghuang-hd8000-20261128/mid-autumn/699ba38039d7dd50567d346b71162157123ec7e12ff67f69d36d53c6bcbce79a/tiles/r02_c01",
+      "sha256": "5d7dee800d22528408b6a5b18c2b666a6ae977f0a0c231ddf3bfbd11f622883b",
+      "bytes": 294678,
+      "nativeSha256": "2dbe9af3593da2f3d7e77b4cc882a43ec66928c3e422dc2b08404e1d2d8d09e1",
+      "nativePixels": 8000
+    },
+    {
+      "row": 2,
+      "column": 2,
+      "resourcePath": "World/QdaoMaps20261102/fenghuang-mountain/map04-fenghuang-hd8000-20261128/mid-autumn/699ba38039d7dd50567d346b71162157123ec7e12ff67f69d36d53c6bcbce79a/tiles/r02_c02",
+      "sha256": "564492789da7bc6db308ccb0b51392c75fe120409f8496e34e8039971fadc2ae",
+      "bytes": 1163666,
+      "nativeSha256": "2dbe9af3593da2f3d7e77b4cc882a43ec66928c3e422dc2b08404e1d2d8d09e1",
+      "nativePixels": 8000
+    },
+    {
+      "row": 2,
+      "column": 3,
+      "resourcePath": "World/QdaoMaps20261102/fenghuang-mountain/map04-fenghuang-hd8000-20261128/mid-autumn/699ba38039d7dd50567d346b71162157123ec7e12ff67f69d36d53c6bcbce79a/tiles/r02_c03",
+      "sha256": "3311076472c9dfd0bd72fe7b48c551c47a9f74f4ae6de802e01a1d1a56301fb7",
+      "bytes": 1602012,
+      "nativeSha256": "2dbe9af3593da2f3d7e77b4cc882a43ec66928c3e422dc2b08404e1d2d8d09e1",
+      "nativePixels": 8000
+    },
+    {
+      "row": 2,
+      "column": 4,
+      "resourcePath": "World/QdaoMaps20261102/fenghuang-mountain/map04-fenghuang-hd8000-20261128/mid-autumn/699ba38039d7dd50567d346b71162157123ec7e12ff67f69d36d53c6bcbce79a/tiles/r02_c04",
+      "sha256": "e6cad53208112ed2f14b90168c89986b5d1b4b55a238d913b4ffa88d35c3866e",
+      "bytes": 1798931,
+      "nativeSha256": "2dbe9af3593da2f3d7e77b4cc882a43ec66928c3e422dc2b08404e1d2d8d09e1",
+      "nativePixels": 8000
+    },
+    {
+      "row": 2,
+      "column": 5,
+      "resourcePath": "World/QdaoMaps20261102/fenghuang-mountain/map04-fenghuang-hd8000-20261128/mid-autumn/699ba38039d7dd50567d346b71162157123ec7e12ff67f69d36d53c6bcbce79a/tiles/r02_c05",
+      "sha256": "f2194d7bd1451d5b3946c4e282d33fca2fc49eedb414327334461af63fb0b06f",
+      "bytes": 1766441,
+      "nativeSha256": "2dbe9af3593da2f3d7e77b4cc882a43ec66928c3e422dc2b08404e1d2d8d09e1",
+      "nativePixels": 8000
+    },
+    {
+      "row": 2,
+      "column": 6,
+      "resourcePath": "World/QdaoMaps20261102/fenghuang-mountain/map04-fenghuang-hd8000-20261128/mid-autumn/699ba38039d7dd50567d346b71162157123ec7e12ff67f69d36d53c6bcbce79a/tiles/r02_c06",
+      "sha256": "cf77023414181282e4c3bf5ada3c02b87345fcbb5de898cd6e0ccc5e00088a93",
+      "bytes": 1294805,
+      "nativeSha256": "2dbe9af3593da2f3d7e77b4cc882a43ec66928c3e422dc2b08404e1d2d8d09e1",
+      "nativePixels": 8000
+    },
+    {
+      "row": 2,
+      "column": 7,
+      "resourcePath": "World/QdaoMaps20261102/fenghuang-mountain/map04-fenghuang-hd8000-20261128/mid-autumn/699ba38039d7dd50567d346b71162157123ec7e12ff67f69d36d53c6bcbce79a/tiles/r02_c07",
+      "sha256": "fbf4570f8e7de6ac1dd9f815c5a0c918a2daa1eeb30b3d3dd4daa01e5bc9238d",
+      "bytes": 1340479,
+      "nativeSha256": "2dbe9af3593da2f3d7e77b4cc882a43ec66928c3e422dc2b08404e1d2d8d09e1",
+      "nativePixels": 8000
+    },
+    {
+      "row": 2,
+      "column": 8,
+      "resourcePath": "World/QdaoMaps20261102/fenghuang-mountain/map04-fenghuang-hd8000-20261128/mid-autumn/699ba38039d7dd50567d346b71162157123ec7e12ff67f69d36d53c6bcbce79a/tiles/r02_c08",
+      "sha256": "323065216ab6f45e0acaa76aad835738cc2fa30389d0b3d61c79e63c7fa29e39",
+      "bytes": 1213972,
+      "nativeSha256": "2dbe9af3593da2f3d7e77b4cc882a43ec66928c3e422dc2b08404e1d2d8d09e1",
+      "nativePixels": 8000
+    },
+    {
+      "row": 3,
+      "column": 1,
+      "resourcePath": "World/QdaoMaps20261102/fenghuang-mountain/map04-fenghuang-hd8000-20261128/mid-autumn/699ba38039d7dd50567d346b71162157123ec7e12ff67f69d36d53c6bcbce79a/tiles/r03_c01",
+      "sha256": "78074b8448ff80ad9cede5eb7b439fe8c3e248882f7e0ca0c52db55dd005d298",
+      "bytes": 355273,
+      "nativeSha256": "2dbe9af3593da2f3d7e77b4cc882a43ec66928c3e422dc2b08404e1d2d8d09e1",
+      "nativePixels": 8000
+    },
+    {
+      "row": 3,
+      "column": 2,
+      "resourcePath": "World/QdaoMaps20261102/fenghuang-mountain/map04-fenghuang-hd8000-20261128/mid-autumn/699ba38039d7dd50567d346b71162157123ec7e12ff67f69d36d53c6bcbce79a/tiles/r03_c02",
+      "sha256": "33aff2e99606a0b9b02c1a48c14ef45e4bb6e3cebc62cccb32fa633167462186",
+      "bytes": 1344968,
+      "nativeSha256": "2dbe9af3593da2f3d7e77b4cc882a43ec66928c3e422dc2b08404e1d2d8d09e1",
+      "nativePixels": 8000
+    },
+    {
+      "row": 3,
+      "column": 3,
+      "resourcePath": "World/QdaoMaps20261102/fenghuang-mountain/map04-fenghuang-hd8000-20261128/mid-autumn/699ba38039d7dd50567d346b71162157123ec7e12ff67f69d36d53c6bcbce79a/tiles/r03_c03",
+      "sha256": "4c4304580390978431c524ec2390e0a261d784e640f09394a0b3b29d877648de",
+      "bytes": 1767908,
+      "nativeSha256": "2dbe9af3593da2f3d7e77b4cc882a43ec66928c3e422dc2b08404e1d2d8d09e1",
+      "nativePixels": 8000
+    },
+    {
+      "row": 3,
+      "column": 4,
+      "resourcePath": "World/QdaoMaps20261102/fenghuang-mountain/map04-fenghuang-hd8000-20261128/mid-autumn/699ba38039d7dd50567d346b71162157123ec7e12ff67f69d36d53c6bcbce79a/tiles/r03_c04",
+      "sha256": "1c1b3ca8b0d924811447cd7aa60a83557ba3179178ad60255257876317271d0e",
+      "bytes": 1688108,
+      "nativeSha256": "2dbe9af3593da2f3d7e77b4cc882a43ec66928c3e422dc2b08404e1d2d8d09e1",
+      "nativePixels": 8000
+    },
+    {
+      "row": 3,
+      "column": 5,
+      "resourcePath": "World/QdaoMaps20261102/fenghuang-mountain/map04-fenghuang-hd8000-20261128/mid-autumn/699ba38039d7dd50567d346b71162157123ec7e12ff67f69d36d53c6bcbce79a/tiles/r03_c05",
+      "sha256": "3c4dd56880a1e0539f11b227dcc1ca287b8f433cb1bcd6015f301c1928df63db",
+      "bytes": 1923056,
+      "nativeSha256": "2dbe9af3593da2f3d7e77b4cc882a43ec66928c3e422dc2b08404e1d2d8d09e1",
+      "nativePixels": 8000
+    },
+    {
+      "row": 3,
+      "column": 6,
+      "resourcePath": "World/QdaoMaps20261102/fenghuang-mountain/map04-fenghuang-hd8000-20261128/mid-autumn/699ba38039d7dd50567d346b71162157123ec7e12ff67f69d36d53c6bcbce79a/tiles/r03_c06",
+      "sha256": "0e17bbfc18f769e15d15aa3b4b13147d969aeca771b899b9f546abe2beb5e21f",
+      "bytes": 1757599,
+      "nativeSha256": "2dbe9af3593da2f3d7e77b4cc882a43ec66928c3e422dc2b08404e1d2d8d09e1",
+      "nativePixels": 8000
+    },
+    {
+      "row": 3,
+      "column": 7,
+      "resourcePath": "World/QdaoMaps20261102/fenghuang-mountain/map04-fenghuang-hd8000-20261128/mid-autumn/699ba38039d7dd50567d346b71162157123ec7e12ff67f69d36d53c6bcbce79a/tiles/r03_c07",
+      "sha256": "4e8fb821fc432fdb89496d9a52d27ec08fd898f9b0d37dd1e2f0bf66ab205719",
+      "bytes": 801320,
+      "nativeSha256": "2dbe9af3593da2f3d7e77b4cc882a43ec66928c3e422dc2b08404e1d2d8d09e1",
+      "nativePixels": 8000
+    },
+    {
+      "row": 3,
+      "column": 8,
+      "resourcePath": "World/QdaoMaps20261102/fenghuang-mountain/map04-fenghuang-hd8000-20261128/mid-autumn/699ba38039d7dd50567d346b71162157123ec7e12ff67f69d36d53c6bcbce79a/tiles/r03_c08",
+      "sha256": "cf39d0f77294a0d31a0bb6c368cba5b25bcda6f2ee46a5ed94cd6e2141a6578f",
+      "bytes": 425314,
+      "nativeSha256": "2dbe9af3593da2f3d7e77b4cc882a43ec66928c3e422dc2b08404e1d2d8d09e1",
+      "nativePixels": 8000
+    },
+    {
+      "row": 4,
+      "column": 1,
+      "resourcePath": "World/QdaoMaps20261102/fenghuang-mountain/map04-fenghuang-hd8000-20261128/mid-autumn/699ba38039d7dd50567d346b71162157123ec7e12ff67f69d36d53c6bcbce79a/tiles/r04_c01",
+      "sha256": "1700a1d9261d3aff0ab18cf650358c1396e30197e7d72af52d353b6e9ef95f14",
+      "bytes": 1016830,
+      "nativeSha256": "2dbe9af3593da2f3d7e77b4cc882a43ec66928c3e422dc2b08404e1d2d8d09e1",
+      "nativePixels": 8000
+    },
+    {
+      "row": 4,
+      "column": 2,
+      "resourcePath": "World/QdaoMaps20261102/fenghuang-mountain/map04-fenghuang-hd8000-20261128/mid-autumn/699ba38039d7dd50567d346b71162157123ec7e12ff67f69d36d53c6bcbce79a/tiles/r04_c02",
+      "sha256": "6deadd2358a607e8050085edf23ffb54e614c12aee8ff62924c872f6fb89ffd0",
+      "bytes": 1626956,
+      "nativeSha256": "2dbe9af3593da2f3d7e77b4cc882a43ec66928c3e422dc2b08404e1d2d8d09e1",
+      "nativePixels": 8000
+    },
+    {
+      "row": 4,
+      "column": 3,
+      "resourcePath": "World/QdaoMaps20261102/fenghuang-mountain/map04-fenghuang-hd8000-20261128/mid-autumn/699ba38039d7dd50567d346b71162157123ec7e12ff67f69d36d53c6bcbce79a/tiles/r04_c03",
+      "sha256": "67a5900f0c39d2a40eadec9672e0c0322fa24d51c49dd4506c9b03df6ef8cc4e",
+      "bytes": 1888500,
+      "nativeSha256": "2dbe9af3593da2f3d7e77b4cc882a43ec66928c3e422dc2b08404e1d2d8d09e1",
+      "nativePixels": 8000
+    },
+    {
+      "row": 4,
+      "column": 4,
+      "resourcePath": "World/QdaoMaps20261102/fenghuang-mountain/map04-fenghuang-hd8000-20261128/mid-autumn/699ba38039d7dd50567d346b71162157123ec7e12ff67f69d36d53c6bcbce79a/tiles/r04_c04",
+      "sha256": "c4cfc172e7c1ad1945c462497e5d63d3243e589267ef11a71beed32781b89c44",
+      "bytes": 1887093,
+      "nativeSha256": "2dbe9af3593da2f3d7e77b4cc882a43ec66928c3e422dc2b08404e1d2d8d09e1",
+      "nativePixels": 8000
+    },
+    {
+      "row": 4,
+      "column": 5,
+      "resourcePath": "World/QdaoMaps20261102/fenghuang-mountain/map04-fenghuang-hd8000-20261128/mid-autumn/699ba38039d7dd50567d346b71162157123ec7e12ff67f69d36d53c6bcbce79a/tiles/r04_c05",
+      "sha256": "977d6965e3bbc8ebfccaa9faeb8a1fae7e0fa7ee355b988dd159ad759b809bd9",
+      "bytes": 1941900,
+      "nativeSha256": "2dbe9af3593da2f3d7e77b4cc882a43ec66928c3e422dc2b08404e1d2d8d09e1",
+      "nativePixels": 8000
+    },
+    {
+      "row": 4,
+      "column": 6,
+      "resourcePath": "World/QdaoMaps20261102/fenghuang-mountain/map04-fenghuang-hd8000-20261128/mid-autumn/699ba38039d7dd50567d346b71162157123ec7e12ff67f69d36d53c6bcbce79a/tiles/r04_c06",
+      "sha256": "ce48a63d5d680c2a8c74246aa94d0bb2fefa1907a7e2890a15618b6c49ed00ea",
+      "bytes": 1889238,
+      "nativeSha256": "2dbe9af3593da2f3d7e77b4cc882a43ec66928c3e422dc2b08404e1d2d8d09e1",
+      "nativePixels": 8000
+    },
+    {
+      "row": 4,
+      "column": 7,
+      "resourcePath": "World/QdaoMaps20261102/fenghuang-mountain/map04-fenghuang-hd8000-20261128/mid-autumn/699ba38039d7dd50567d346b71162157123ec7e12ff67f69d36d53c6bcbce79a/tiles/r04_c07",
+      "sha256": "6b582558ba33d6e146844286c9a7b8223f69ed0e42989a78dcfca3d81f0fb850",
+      "bytes": 1427587,
+      "nativeSha256": "2dbe9af3593da2f3d7e77b4cc882a43ec66928c3e422dc2b08404e1d2d8d09e1",
+      "nativePixels": 8000
+    },
+    {
+      "row": 4,
+      "column": 8,
+      "resourcePath": "World/QdaoMaps20261102/fenghuang-mountain/map04-fenghuang-hd8000-20261128/mid-autumn/699ba38039d7dd50567d346b71162157123ec7e12ff67f69d36d53c6bcbce79a/tiles/r04_c08",
+      "sha256": "f9246af532c7d5443b32e1d1f672ac3eb6ba09756c186bfe6b84650ad836ed8b",
+      "bytes": 750202,
+      "nativeSha256": "2dbe9af3593da2f3d7e77b4cc882a43ec66928c3e422dc2b08404e1d2d8d09e1",
+      "nativePixels": 8000
+    },
+    {
+      "row": 5,
+      "column": 1,
+      "resourcePath": "World/QdaoMaps20261102/fenghuang-mountain/map04-fenghuang-hd8000-20261128/mid-autumn/699ba38039d7dd50567d346b71162157123ec7e12ff67f69d36d53c6bcbce79a/tiles/r05_c01",
+      "sha256": "ce40af0339dde87b03b27a0a0e42876e624e526a1ee19d334a64614033d81a2f",
+      "bytes": 1606267,
+      "nativeSha256": "2dbe9af3593da2f3d7e77b4cc882a43ec66928c3e422dc2b08404e1d2d8d09e1",
+      "nativePixels": 8000
+    },
+    {
+      "row": 5,
+      "column": 2,
+      "resourcePath": "World/QdaoMaps20261102/fenghuang-mountain/map04-fenghuang-hd8000-20261128/mid-autumn/699ba38039d7dd50567d346b71162157123ec7e12ff67f69d36d53c6bcbce79a/tiles/r05_c02",
+      "sha256": "e13677946e0f75a02fc40b8b632485d37eb22b72f53742ee50fbf49ac4d41fd7",
+      "bytes": 1597603,
+      "nativeSha256": "2dbe9af3593da2f3d7e77b4cc882a43ec66928c3e422dc2b08404e1d2d8d09e1",
+      "nativePixels": 8000
+    },
+    {
+      "row": 5,
+      "column": 3,
+      "resourcePath": "World/QdaoMaps20261102/fenghuang-mountain/map04-fenghuang-hd8000-20261128/mid-autumn/699ba38039d7dd50567d346b71162157123ec7e12ff67f69d36d53c6bcbce79a/tiles/r05_c03",
+      "sha256": "d67c8cf09da32eb6556cd2ba3ee1a8731c3f363b6c4b21dcc635b7c27bb1a479",
+      "bytes": 1889173,
+      "nativeSha256": "2dbe9af3593da2f3d7e77b4cc882a43ec66928c3e422dc2b08404e1d2d8d09e1",
+      "nativePixels": 8000
+    },
+    {
+      "row": 5,
+      "column": 4,
+      "resourcePath": "World/QdaoMaps20261102/fenghuang-mountain/map04-fenghuang-hd8000-20261128/mid-autumn/699ba38039d7dd50567d346b71162157123ec7e12ff67f69d36d53c6bcbce79a/tiles/r05_c04",
+      "sha256": "6eb875d0a20ed63f3ed40f1dcf06451346b2bf12c1e8d376612d5afd9f2f9ea0",
+      "bytes": 1804205,
+      "nativeSha256": "2dbe9af3593da2f3d7e77b4cc882a43ec66928c3e422dc2b08404e1d2d8d09e1",
+      "nativePixels": 8000
+    },
+    {
+      "row": 5,
+      "column": 5,
+      "resourcePath": "World/QdaoMaps20261102/fenghuang-mountain/map04-fenghuang-hd8000-20261128/mid-autumn/699ba38039d7dd50567d346b71162157123ec7e12ff67f69d36d53c6bcbce79a/tiles/r05_c05",
+      "sha256": "bb2625652005166b80389f1a4b92f3b6de7bd1fc57f58cd6efc8d2e99b50ccb6",
+      "bytes": 1937476,
+      "nativeSha256": "2dbe9af3593da2f3d7e77b4cc882a43ec66928c3e422dc2b08404e1d2d8d09e1",
+      "nativePixels": 8000
+    },
+    {
+      "row": 5,
+      "column": 6,
+      "resourcePath": "World/QdaoMaps20261102/fenghuang-mountain/map04-fenghuang-hd8000-20261128/mid-autumn/699ba38039d7dd50567d346b71162157123ec7e12ff67f69d36d53c6bcbce79a/tiles/r05_c06",
+      "sha256": "661c40a9b601b5ab5935e43288c6a5ae863a053e5fdbea5ed7f5beb035d44f32",
+      "bytes": 1841486,
+      "nativeSha256": "2dbe9af3593da2f3d7e77b4cc882a43ec66928c3e422dc2b08404e1d2d8d09e1",
+      "nativePixels": 8000
+    },
+    {
+      "row": 5,
+      "column": 7,
+      "resourcePath": "World/QdaoMaps20261102/fenghuang-mountain/map04-fenghuang-hd8000-20261128/mid-autumn/699ba38039d7dd50567d346b71162157123ec7e12ff67f69d36d53c6bcbce79a/tiles/r05_c07",
+      "sha256": "f3cadd2520f4dd4821feecb9aa7a63fad277097e36bbd133adfa752f7a383f4b",
+      "bytes": 1441189,
+      "nativeSha256": "2dbe9af3593da2f3d7e77b4cc882a43ec66928c3e422dc2b08404e1d2d8d09e1",
+      "nativePixels": 8000
+    },
+    {
+      "row": 5,
+      "column": 8,
+      "resourcePath": "World/QdaoMaps20261102/fenghuang-mountain/map04-fenghuang-hd8000-20261128/mid-autumn/699ba38039d7dd50567d346b71162157123ec7e12ff67f69d36d53c6bcbce79a/tiles/r05_c08",
+      "sha256": "a9b052713e682e27fb40be022dae7538a677962b4f6bd1349864cc466435f9d1",
+      "bytes": 942631,
+      "nativeSha256": "2dbe9af3593da2f3d7e77b4cc882a43ec66928c3e422dc2b08404e1d2d8d09e1",
+      "nativePixels": 8000
+    },
+    {
+      "row": 6,
+      "column": 1,
+      "resourcePath": "World/QdaoMaps20261102/fenghuang-mountain/map04-fenghuang-hd8000-20261128/mid-autumn/699ba38039d7dd50567d346b71162157123ec7e12ff67f69d36d53c6bcbce79a/tiles/r06_c01",
+      "sha256": "12482a923c3e50b9349c6c6c1fc66df99d1dae5e61d9c524f90e803f24076cc2",
+      "bytes": 1559624,
+      "nativeSha256": "2dbe9af3593da2f3d7e77b4cc882a43ec66928c3e422dc2b08404e1d2d8d09e1",
+      "nativePixels": 8000
+    },
+    {
+      "row": 6,
+      "column": 2,
+      "resourcePath": "World/QdaoMaps20261102/fenghuang-mountain/map04-fenghuang-hd8000-20261128/mid-autumn/699ba38039d7dd50567d346b71162157123ec7e12ff67f69d36d53c6bcbce79a/tiles/r06_c02",
+      "sha256": "4181e5fdcdbda59281ee9e479e014b0747a4af118cff890faa132efa71c5b743",
+      "bytes": 1665275,
+      "nativeSha256": "2dbe9af3593da2f3d7e77b4cc882a43ec66928c3e422dc2b08404e1d2d8d09e1",
+      "nativePixels": 8000
+    },
+    {
+      "row": 6,
+      "column": 3,
+      "resourcePath": "World/QdaoMaps20261102/fenghuang-mountain/map04-fenghuang-hd8000-20261128/mid-autumn/699ba38039d7dd50567d346b71162157123ec7e12ff67f69d36d53c6bcbce79a/tiles/r06_c03",
+      "sha256": "41f53f58dbf0602bdcadf8484a15a99d6d71411c00f62c3d492f73982ea439f1",
+      "bytes": 1770817,
+      "nativeSha256": "2dbe9af3593da2f3d7e77b4cc882a43ec66928c3e422dc2b08404e1d2d8d09e1",
+      "nativePixels": 8000
+    },
+    {
+      "row": 6,
+      "column": 4,
+      "resourcePath": "World/QdaoMaps20261102/fenghuang-mountain/map04-fenghuang-hd8000-20261128/mid-autumn/699ba38039d7dd50567d346b71162157123ec7e12ff67f69d36d53c6bcbce79a/tiles/r06_c04",
+      "sha256": "4a5f7ff90fd1c89ff7ba831ad1e543fd80c0ac6f142200887413d17519470c7c",
+      "bytes": 1786824,
+      "nativeSha256": "2dbe9af3593da2f3d7e77b4cc882a43ec66928c3e422dc2b08404e1d2d8d09e1",
+      "nativePixels": 8000
+    },
+    {
+      "row": 6,
+      "column": 5,
+      "resourcePath": "World/QdaoMaps20261102/fenghuang-mountain/map04-fenghuang-hd8000-20261128/mid-autumn/699ba38039d7dd50567d346b71162157123ec7e12ff67f69d36d53c6bcbce79a/tiles/r06_c05",
+      "sha256": "222c676d60b40e54733559b3c0e9c864c7fd1060933a5d1d057e59ea829c0796",
+      "bytes": 1810617,
+      "nativeSha256": "2dbe9af3593da2f3d7e77b4cc882a43ec66928c3e422dc2b08404e1d2d8d09e1",
+      "nativePixels": 8000
+    },
+    {
+      "row": 6,
+      "column": 6,
+      "resourcePath": "World/QdaoMaps20261102/fenghuang-mountain/map04-fenghuang-hd8000-20261128/mid-autumn/699ba38039d7dd50567d346b71162157123ec7e12ff67f69d36d53c6bcbce79a/tiles/r06_c06",
+      "sha256": "c534fed0c466e05a42cd8695a18d8d4922cd1f0153d48741fb5a4ec19c333491",
+      "bytes": 1745643,
+      "nativeSha256": "2dbe9af3593da2f3d7e77b4cc882a43ec66928c3e422dc2b08404e1d2d8d09e1",
+      "nativePixels": 8000
+    },
+    {
+      "row": 6,
+      "column": 7,
+      "resourcePath": "World/QdaoMaps20261102/fenghuang-mountain/map04-fenghuang-hd8000-20261128/mid-autumn/699ba38039d7dd50567d346b71162157123ec7e12ff67f69d36d53c6bcbce79a/tiles/r06_c07",
+      "sha256": "f33bcd55f1f822fa4e381f6fb741f685d66f1666be13811bfef72465111410e3",
+      "bytes": 1570631,
+      "nativeSha256": "2dbe9af3593da2f3d7e77b4cc882a43ec66928c3e422dc2b08404e1d2d8d09e1",
+      "nativePixels": 8000
+    },
+    {
+      "row": 6,
+      "column": 8,
+      "resourcePath": "World/QdaoMaps20261102/fenghuang-mountain/map04-fenghuang-hd8000-20261128/mid-autumn/699ba38039d7dd50567d346b71162157123ec7e12ff67f69d36d53c6bcbce79a/tiles/r06_c08",
+      "sha256": "1f8945c827ef97ff80506026fff48048f2bed6b7caea78e29b65197e893e6dd7",
+      "bytes": 1082224,
+      "nativeSha256": "2dbe9af3593da2f3d7e77b4cc882a43ec66928c3e422dc2b08404e1d2d8d09e1",
+      "nativePixels": 8000
+    },
+    {
+      "row": 7,
+      "column": 1,
+      "resourcePath": "World/QdaoMaps20261102/fenghuang-mountain/map04-fenghuang-hd8000-20261128/mid-autumn/699ba38039d7dd50567d346b71162157123ec7e12ff67f69d36d53c6bcbce79a/tiles/r07_c01",
+      "sha256": "d31d3257e9b6cc629f52498e6804573a11295ba47713973448d61e5719630ba5",
+      "bytes": 1713563,
+      "nativeSha256": "2dbe9af3593da2f3d7e77b4cc882a43ec66928c3e422dc2b08404e1d2d8d09e1",
+      "nativePixels": 8000
+    },
+    {
+      "row": 7,
+      "column": 2,
+      "resourcePath": "World/QdaoMaps20261102/fenghuang-mountain/map04-fenghuang-hd8000-20261128/mid-autumn/699ba38039d7dd50567d346b71162157123ec7e12ff67f69d36d53c6bcbce79a/tiles/r07_c02",
+      "sha256": "382ed336da28bb8745d4c9603522a19c44201431de215a77a8efc498ce6d8690",
+      "bytes": 1690116,
+      "nativeSha256": "2dbe9af3593da2f3d7e77b4cc882a43ec66928c3e422dc2b08404e1d2d8d09e1",
+      "nativePixels": 8000
+    },
+    {
+      "row": 7,
+      "column": 3,
+      "resourcePath": "World/QdaoMaps20261102/fenghuang-mountain/map04-fenghuang-hd8000-20261128/mid-autumn/699ba38039d7dd50567d346b71162157123ec7e12ff67f69d36d53c6bcbce79a/tiles/r07_c03",
+      "sha256": "e427063b40ed612c1e623d9ac80f069407603de13bd292039e774037426b9f90",
+      "bytes": 1804185,
+      "nativeSha256": "2dbe9af3593da2f3d7e77b4cc882a43ec66928c3e422dc2b08404e1d2d8d09e1",
+      "nativePixels": 8000
+    },
+    {
+      "row": 7,
+      "column": 4,
+      "resourcePath": "World/QdaoMaps20261102/fenghuang-mountain/map04-fenghuang-hd8000-20261128/mid-autumn/699ba38039d7dd50567d346b71162157123ec7e12ff67f69d36d53c6bcbce79a/tiles/r07_c04",
+      "sha256": "dad6c90d43da8b236f3b2bb397b4f6d2bd117462d8992cac238500fc08c12c59",
+      "bytes": 1692630,
+      "nativeSha256": "2dbe9af3593da2f3d7e77b4cc882a43ec66928c3e422dc2b08404e1d2d8d09e1",
+      "nativePixels": 8000
+    },
+    {
+      "row": 7,
+      "column": 5,
+      "resourcePath": "World/QdaoMaps20261102/fenghuang-mountain/map04-fenghuang-hd8000-20261128/mid-autumn/699ba38039d7dd50567d346b71162157123ec7e12ff67f69d36d53c6bcbce79a/tiles/r07_c05",
+      "sha256": "26384cb509f48febdd152b4f815b0b01b97be3b36bc72c5dcb1ab139f6fc8f04",
+      "bytes": 1614213,
+      "nativeSha256": "2dbe9af3593da2f3d7e77b4cc882a43ec66928c3e422dc2b08404e1d2d8d09e1",
+      "nativePixels": 8000
+    },
+    {
+      "row": 7,
+      "column": 6,
+      "resourcePath": "World/QdaoMaps20261102/fenghuang-mountain/map04-fenghuang-hd8000-20261128/mid-autumn/699ba38039d7dd50567d346b71162157123ec7e12ff67f69d36d53c6bcbce79a/tiles/r07_c06",
+      "sha256": "b6ed4560e61d21b85813b29a1f14f2e5bdfec98a35df4c6262ebd71c0000cbf3",
+      "bytes": 1745745,
+      "nativeSha256": "2dbe9af3593da2f3d7e77b4cc882a43ec66928c3e422dc2b08404e1d2d8d09e1",
+      "nativePixels": 8000
+    },
+    {
+      "row": 7,
+      "column": 7,
+      "resourcePath": "World/QdaoMaps20261102/fenghuang-mountain/map04-fenghuang-hd8000-20261128/mid-autumn/699ba38039d7dd50567d346b71162157123ec7e12ff67f69d36d53c6bcbce79a/tiles/r07_c07",
+      "sha256": "e65307d2ae2932ae1df5ca16a735ad9d7e4baa2cc5823c6b6c0eea01be51f960",
+      "bytes": 1801078,
+      "nativeSha256": "2dbe9af3593da2f3d7e77b4cc882a43ec66928c3e422dc2b08404e1d2d8d09e1",
+      "nativePixels": 8000
+    },
+    {
+      "row": 7,
+      "column": 8,
+      "resourcePath": "World/QdaoMaps20261102/fenghuang-mountain/map04-fenghuang-hd8000-20261128/mid-autumn/699ba38039d7dd50567d346b71162157123ec7e12ff67f69d36d53c6bcbce79a/tiles/r07_c08",
+      "sha256": "4ad13b366ce2cbe966bb64187de3a21e77a0a0992593b61d516f7bd2f786323c",
+      "bytes": 1254947,
+      "nativeSha256": "2dbe9af3593da2f3d7e77b4cc882a43ec66928c3e422dc2b08404e1d2d8d09e1",
+      "nativePixels": 8000
+    },
+    {
+      "row": 8,
+      "column": 1,
+      "resourcePath": "World/QdaoMaps20261102/fenghuang-mountain/map04-fenghuang-hd8000-20261128/mid-autumn/699ba38039d7dd50567d346b71162157123ec7e12ff67f69d36d53c6bcbce79a/tiles/r08_c01",
+      "sha256": "2cfef812812787a5f7b882024c2711f720a48ae7755ec40585e410e7ab3c023d",
+      "bytes": 1309231,
+      "nativeSha256": "2dbe9af3593da2f3d7e77b4cc882a43ec66928c3e422dc2b08404e1d2d8d09e1",
+      "nativePixels": 8000
+    },
+    {
+      "row": 8,
+      "column": 2,
+      "resourcePath": "World/QdaoMaps20261102/fenghuang-mountain/map04-fenghuang-hd8000-20261128/mid-autumn/699ba38039d7dd50567d346b71162157123ec7e12ff67f69d36d53c6bcbce79a/tiles/r08_c02",
+      "sha256": "51fd2ff62df1e49418678f2785746fb3a53df429460f8812e06813895183e6b8",
+      "bytes": 1404224,
+      "nativeSha256": "2dbe9af3593da2f3d7e77b4cc882a43ec66928c3e422dc2b08404e1d2d8d09e1",
+      "nativePixels": 8000
+    },
+    {
+      "row": 8,
+      "column": 3,
+      "resourcePath": "World/QdaoMaps20261102/fenghuang-mountain/map04-fenghuang-hd8000-20261128/mid-autumn/699ba38039d7dd50567d346b71162157123ec7e12ff67f69d36d53c6bcbce79a/tiles/r08_c03",
+      "sha256": "778becaf2538f4bf10a38dba6e2dc82e559c2223f95da056db54df0791c93556",
+      "bytes": 1479809,
+      "nativeSha256": "2dbe9af3593da2f3d7e77b4cc882a43ec66928c3e422dc2b08404e1d2d8d09e1",
+      "nativePixels": 8000
+    },
+    {
+      "row": 8,
+      "column": 4,
+      "resourcePath": "World/QdaoMaps20261102/fenghuang-mountain/map04-fenghuang-hd8000-20261128/mid-autumn/699ba38039d7dd50567d346b71162157123ec7e12ff67f69d36d53c6bcbce79a/tiles/r08_c04",
+      "sha256": "f771159e4ea8ec0a89922b89d3a27077c853ab539235b22d21e43e68ff051946",
+      "bytes": 1464362,
+      "nativeSha256": "2dbe9af3593da2f3d7e77b4cc882a43ec66928c3e422dc2b08404e1d2d8d09e1",
+      "nativePixels": 8000
+    },
+    {
+      "row": 8,
+      "column": 5,
+      "resourcePath": "World/QdaoMaps20261102/fenghuang-mountain/map04-fenghuang-hd8000-20261128/mid-autumn/699ba38039d7dd50567d346b71162157123ec7e12ff67f69d36d53c6bcbce79a/tiles/r08_c05",
+      "sha256": "80d4cd0fc0d1c54e5a63f8ec98d57168002e8548604ec60dc2038347086774ab",
+      "bytes": 1339386,
+      "nativeSha256": "2dbe9af3593da2f3d7e77b4cc882a43ec66928c3e422dc2b08404e1d2d8d09e1",
+      "nativePixels": 8000
+    },
+    {
+      "row": 8,
+      "column": 6,
+      "resourcePath": "World/QdaoMaps20261102/fenghuang-mountain/map04-fenghuang-hd8000-20261128/mid-autumn/699ba38039d7dd50567d346b71162157123ec7e12ff67f69d36d53c6bcbce79a/tiles/r08_c06",
+      "sha256": "be6d633b9d5adcc746d7abdd32d56cf03a3838ab7674e1e25dada1b05dde51a6",
+      "bytes": 1401697,
+      "nativeSha256": "2dbe9af3593da2f3d7e77b4cc882a43ec66928c3e422dc2b08404e1d2d8d09e1",
+      "nativePixels": 8000
+    },
+    {
+      "row": 8,
+      "column": 7,
+      "resourcePath": "World/QdaoMaps20261102/fenghuang-mountain/map04-fenghuang-hd8000-20261128/mid-autumn/699ba38039d7dd50567d346b71162157123ec7e12ff67f69d36d53c6bcbce79a/tiles/r08_c07",
+      "sha256": "acec0ac9ef2edb7e956745b99827e478161bc2516c505b2856c2f703f2059dfc",
+      "bytes": 1336341,
+      "nativeSha256": "2dbe9af3593da2f3d7e77b4cc882a43ec66928c3e422dc2b08404e1d2d8d09e1",
+      "nativePixels": 8000
+    },
+    {
+      "row": 8,
+      "column": 8,
+      "resourcePath": "World/QdaoMaps20261102/fenghuang-mountain/map04-fenghuang-hd8000-20261128/mid-autumn/699ba38039d7dd50567d346b71162157123ec7e12ff67f69d36d53c6bcbce79a/tiles/r08_c08",
+      "sha256": "dfb82f5e4a9d78660709231e87d76fb7639b42188ac46431e8e8351b4a555978",
+      "bytes": 1109278,
+      "nativeSha256": "2dbe9af3593da2f3d7e77b4cc882a43ec66928c3e422dc2b08404e1d2d8d09e1",
+      "nativePixels": 8000
+    }
+  ]
+}
