@@ -1,0 +1,1453 @@
+{
+  "schemaVersion": 2,
+  "deliveryStatus": "formal_runtime_tiles",
+  "hasAlpha": true,
+  "key": "dieyun-pass",
+  "sceneId": 31,
+  "revision": "dieyun-pass-hd4x-20261203",
+  "appearance": "mid-autumn",
+  "resourceRoot": "World/QdaoMaps20261102/dieyun-pass/dieyun-pass-hd4x-20261203/mid-autumn/9fe18621b879207b32d49f9a414054e8b387b08c5b89dacd0810d6fe1c113a74/",
+  "layoutSha256": "9fe18621b879207b32d49f9a414054e8b387b08c5b89dacd0810d6fe1c113a74",
+  "columns": 9,
+  "rows": 8,
+  "tilePixels": 1024,
+  "worldRect": {
+    "x": 0.0,
+    "y": -12.375,
+    "width": 144.0,
+    "height": 128.0
+  },
+  "effectiveWorldRect": {
+    "x": 0.0,
+    "y": 0.0,
+    "width": 143.625,
+    "height": 115.625
+  },
+  "imageRect": {
+    "x": 0,
+    "y": 0,
+    "width": 9192,
+    "height": 7400
+  },
+  "referenceWidth": 2298,
+  "referenceHeight": 1850,
+  "sourceKind": "multi_source_derived_canvas",
+  "derivedCanvasSource": {
+    "artMasterPath": "designs/original-dieyun-pass-20261203/masters/midautumn-final.png",
+    "artMasterSha256": "8e0b9c63e784dc936ac9debd6f3bbae93fc2ac0b848de1260381fe3a8862667e",
+    "artMasterWidth": 9192,
+    "artMasterHeight": 7400,
+    "scaledMasterPath": "designs/original-dieyun-pass-20261203/masters/midautumn-final.png",
+    "scaledMasterSha256": "8e0b9c63e784dc936ac9debd6f3bbae93fc2ac0b848de1260381fe3a8862667e",
+    "scaledMasterWidth": 9192,
+    "scaledMasterHeight": 7400,
+    "generationRecords": [
+      {
+        "recordPath": "designs/original-dieyun-pass-20261203/sources/lower-gate-detail.png.generation.json",
+        "nativeSha256": "a9aed42df70ff4bb5c23b745e896ed6858e76923ac347451a8a5f26749b21ca2",
+        "nativeWidth": 1254,
+        "nativeHeight": 1254
+      },
+      {
+        "recordPath": "designs/original-dieyun-pass-20261203/sources/midautumn-decor.png.generation.json",
+        "nativeSha256": "3691b136d92ad4dd08b5e55f194f484448cd838ee3509379572ca9f76c7ed919",
+        "nativeWidth": 1278,
+        "nativeHeight": 1230
+      },
+      {
+        "recordPath": "designs/original-dieyun-pass-20261203/sources/native-material-swatches.png.generation.json",
+        "nativeSha256": "3abc5fbdc075a18ef676bd0d68b4f57caea4f65fa36be9ebd076e8d4714ad31a",
+        "nativeWidth": 1254,
+        "nativeHeight": 1254
+      },
+      {
+        "recordPath": "designs/original-dieyun-pass-20261203/sources/spring-decor.png.generation.json",
+        "nativeSha256": "21bdc79fd8e686fdd07e9f9b9d62eb49f977b23eef9906dc57209f5049667056",
+        "nativeWidth": 1269,
+        "nativeHeight": 1240
+      },
+      {
+        "recordPath": "designs/original-dieyun-pass-20261203/sources/stairs-detail.png.generation.json",
+        "nativeSha256": "c2c11f3bfc8aaeee9ac0d35801df14faa8ecfa2bb887bd5a62591f5cd1c05b95",
+        "nativeWidth": 1254,
+        "nativeHeight": 1254
+      },
+      {
+        "recordPath": "designs/original-dieyun-pass-20261203/sources/upper-gate-detail.png.generation.json",
+        "nativeSha256": "4cbe9b156bdba8bfd92a5bc607ca713fd43ffc0094c3978d77bd718d95b54e2d",
+        "nativeWidth": 1254,
+        "nativeHeight": 1254
+      }
+    ]
+  },
+  "tiles": [
+    {
+      "row": 1,
+      "column": 1,
+      "resourcePath": "World/QdaoMaps20261102/dieyun-pass/dieyun-pass-hd4x-20261203/mid-autumn/9fe18621b879207b32d49f9a414054e8b387b08c5b89dacd0810d6fe1c113a74/tiles/r01_c01",
+      "sha256": "e0ce98f481ce2afce94f5b305a596f25fca3594f2d901f7085b25f60372ac3fc",
+      "bytes": 156520,
+      "derivedFrom": {
+        "masterSha256": "8e0b9c63e784dc936ac9debd6f3bbae93fc2ac0b848de1260381fe3a8862667e",
+        "operation": "lossless-1024-rgba-slice-from-9192x7400-master",
+        "sourcePixelRect": {
+          "x": 0,
+          "y": 0,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 1,
+      "column": 2,
+      "resourcePath": "World/QdaoMaps20261102/dieyun-pass/dieyun-pass-hd4x-20261203/mid-autumn/9fe18621b879207b32d49f9a414054e8b387b08c5b89dacd0810d6fe1c113a74/tiles/r01_c02",
+      "sha256": "64ee2e86524eb7c2cbc286b38eec92786216614443251691f5209847b3ccb4f7",
+      "bytes": 703243,
+      "derivedFrom": {
+        "masterSha256": "8e0b9c63e784dc936ac9debd6f3bbae93fc2ac0b848de1260381fe3a8862667e",
+        "operation": "lossless-1024-rgba-slice-from-9192x7400-master",
+        "sourcePixelRect": {
+          "x": 1024,
+          "y": 0,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 1,
+      "column": 3,
+      "resourcePath": "World/QdaoMaps20261102/dieyun-pass/dieyun-pass-hd4x-20261203/mid-autumn/9fe18621b879207b32d49f9a414054e8b387b08c5b89dacd0810d6fe1c113a74/tiles/r01_c03",
+      "sha256": "d22c6951515a44ffe7eece8e67774cdfba42feebc3603eb9bc832f607facf227",
+      "bytes": 963373,
+      "derivedFrom": {
+        "masterSha256": "8e0b9c63e784dc936ac9debd6f3bbae93fc2ac0b848de1260381fe3a8862667e",
+        "operation": "lossless-1024-rgba-slice-from-9192x7400-master",
+        "sourcePixelRect": {
+          "x": 2048,
+          "y": 0,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 1,
+      "column": 4,
+      "resourcePath": "World/QdaoMaps20261102/dieyun-pass/dieyun-pass-hd4x-20261203/mid-autumn/9fe18621b879207b32d49f9a414054e8b387b08c5b89dacd0810d6fe1c113a74/tiles/r01_c04",
+      "sha256": "42dd99765aad3a3c81247c52360d5b1567cd347a33473be7aa97c9fb6c0e8aab",
+      "bytes": 952742,
+      "derivedFrom": {
+        "masterSha256": "8e0b9c63e784dc936ac9debd6f3bbae93fc2ac0b848de1260381fe3a8862667e",
+        "operation": "lossless-1024-rgba-slice-from-9192x7400-master",
+        "sourcePixelRect": {
+          "x": 3072,
+          "y": 0,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 1,
+      "column": 5,
+      "resourcePath": "World/QdaoMaps20261102/dieyun-pass/dieyun-pass-hd4x-20261203/mid-autumn/9fe18621b879207b32d49f9a414054e8b387b08c5b89dacd0810d6fe1c113a74/tiles/r01_c05",
+      "sha256": "f33bf1a91ca48e8f646fe0a6fe04d94d774bfa75d28bbe0af33e63e76de2a054",
+      "bytes": 868862,
+      "derivedFrom": {
+        "masterSha256": "8e0b9c63e784dc936ac9debd6f3bbae93fc2ac0b848de1260381fe3a8862667e",
+        "operation": "lossless-1024-rgba-slice-from-9192x7400-master",
+        "sourcePixelRect": {
+          "x": 4096,
+          "y": 0,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 1,
+      "column": 6,
+      "resourcePath": "World/QdaoMaps20261102/dieyun-pass/dieyun-pass-hd4x-20261203/mid-autumn/9fe18621b879207b32d49f9a414054e8b387b08c5b89dacd0810d6fe1c113a74/tiles/r01_c06",
+      "sha256": "9bf79b55ab82b542a88aa9df810cc896e2e78a09869bb670f8741e058f436037",
+      "bytes": 960783,
+      "derivedFrom": {
+        "masterSha256": "8e0b9c63e784dc936ac9debd6f3bbae93fc2ac0b848de1260381fe3a8862667e",
+        "operation": "lossless-1024-rgba-slice-from-9192x7400-master",
+        "sourcePixelRect": {
+          "x": 5120,
+          "y": 0,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 1,
+      "column": 7,
+      "resourcePath": "World/QdaoMaps20261102/dieyun-pass/dieyun-pass-hd4x-20261203/mid-autumn/9fe18621b879207b32d49f9a414054e8b387b08c5b89dacd0810d6fe1c113a74/tiles/r01_c07",
+      "sha256": "4da2c1641cd782719264a9cf9635723d5a9b631e2a1969f57fa6d94296af172d",
+      "bytes": 1020367,
+      "derivedFrom": {
+        "masterSha256": "8e0b9c63e784dc936ac9debd6f3bbae93fc2ac0b848de1260381fe3a8862667e",
+        "operation": "lossless-1024-rgba-slice-from-9192x7400-master",
+        "sourcePixelRect": {
+          "x": 6144,
+          "y": 0,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 1,
+      "column": 8,
+      "resourcePath": "World/QdaoMaps20261102/dieyun-pass/dieyun-pass-hd4x-20261203/mid-autumn/9fe18621b879207b32d49f9a414054e8b387b08c5b89dacd0810d6fe1c113a74/tiles/r01_c08",
+      "sha256": "be3240afd13b53e6c5fd9d21fb854564a7bed6aaf946bbb71483d2d1c320086a",
+      "bytes": 728820,
+      "derivedFrom": {
+        "masterSha256": "8e0b9c63e784dc936ac9debd6f3bbae93fc2ac0b848de1260381fe3a8862667e",
+        "operation": "lossless-1024-rgba-slice-from-9192x7400-master",
+        "sourcePixelRect": {
+          "x": 7168,
+          "y": 0,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 1,
+      "column": 9,
+      "resourcePath": "World/QdaoMaps20261102/dieyun-pass/dieyun-pass-hd4x-20261203/mid-autumn/9fe18621b879207b32d49f9a414054e8b387b08c5b89dacd0810d6fe1c113a74/tiles/r01_c09",
+      "sha256": "0bd3fb5f906bb164e8a8e1477c77433263ee4ee9d7fbc5e3f30c2f96343cf4ba",
+      "bytes": 148051,
+      "derivedFrom": {
+        "masterSha256": "8e0b9c63e784dc936ac9debd6f3bbae93fc2ac0b848de1260381fe3a8862667e",
+        "operation": "lossless-1024-rgba-slice-from-9192x7400-master",
+        "sourcePixelRect": {
+          "x": 8192,
+          "y": 0,
+          "width": 1000,
+          "height": 1024
+        },
+        "effectivePixels": 1024000,
+        "paddingPixels": 24576
+      }
+    },
+    {
+      "row": 2,
+      "column": 1,
+      "resourcePath": "World/QdaoMaps20261102/dieyun-pass/dieyun-pass-hd4x-20261203/mid-autumn/9fe18621b879207b32d49f9a414054e8b387b08c5b89dacd0810d6fe1c113a74/tiles/r02_c01",
+      "sha256": "a391207bca8fa6196b91c4214207b4e939111a2a19076bac6cd485ad24cfbed4",
+      "bytes": 602000,
+      "derivedFrom": {
+        "masterSha256": "8e0b9c63e784dc936ac9debd6f3bbae93fc2ac0b848de1260381fe3a8862667e",
+        "operation": "lossless-1024-rgba-slice-from-9192x7400-master",
+        "sourcePixelRect": {
+          "x": 0,
+          "y": 1024,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 2,
+      "column": 2,
+      "resourcePath": "World/QdaoMaps20261102/dieyun-pass/dieyun-pass-hd4x-20261203/mid-autumn/9fe18621b879207b32d49f9a414054e8b387b08c5b89dacd0810d6fe1c113a74/tiles/r02_c02",
+      "sha256": "7425316b812750e8a5346c9931fea9fbd297777942b3c91232e7d5727bbb4498",
+      "bytes": 1154632,
+      "derivedFrom": {
+        "masterSha256": "8e0b9c63e784dc936ac9debd6f3bbae93fc2ac0b848de1260381fe3a8862667e",
+        "operation": "lossless-1024-rgba-slice-from-9192x7400-master",
+        "sourcePixelRect": {
+          "x": 1024,
+          "y": 1024,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 2,
+      "column": 3,
+      "resourcePath": "World/QdaoMaps20261102/dieyun-pass/dieyun-pass-hd4x-20261203/mid-autumn/9fe18621b879207b32d49f9a414054e8b387b08c5b89dacd0810d6fe1c113a74/tiles/r02_c03",
+      "sha256": "67d516214250fc9ffd099eb25952b703665924e399fe3a8a9d8ee741ae12e6ce",
+      "bytes": 1200085,
+      "derivedFrom": {
+        "masterSha256": "8e0b9c63e784dc936ac9debd6f3bbae93fc2ac0b848de1260381fe3a8862667e",
+        "operation": "lossless-1024-rgba-slice-from-9192x7400-master",
+        "sourcePixelRect": {
+          "x": 2048,
+          "y": 1024,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 2,
+      "column": 4,
+      "resourcePath": "World/QdaoMaps20261102/dieyun-pass/dieyun-pass-hd4x-20261203/mid-autumn/9fe18621b879207b32d49f9a414054e8b387b08c5b89dacd0810d6fe1c113a74/tiles/r02_c04",
+      "sha256": "01fda8d42a3ba76dcf43753aaf02d272f35a8e9ff1d7f881c949dd2f04c99206",
+      "bytes": 1172426,
+      "derivedFrom": {
+        "masterSha256": "8e0b9c63e784dc936ac9debd6f3bbae93fc2ac0b848de1260381fe3a8862667e",
+        "operation": "lossless-1024-rgba-slice-from-9192x7400-master",
+        "sourcePixelRect": {
+          "x": 3072,
+          "y": 1024,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 2,
+      "column": 5,
+      "resourcePath": "World/QdaoMaps20261102/dieyun-pass/dieyun-pass-hd4x-20261203/mid-autumn/9fe18621b879207b32d49f9a414054e8b387b08c5b89dacd0810d6fe1c113a74/tiles/r02_c05",
+      "sha256": "5b7728f7291a03e567e2cd50ba3077fb6c5633c9b83dc85c4d5366ab526bbc72",
+      "bytes": 1427464,
+      "derivedFrom": {
+        "masterSha256": "8e0b9c63e784dc936ac9debd6f3bbae93fc2ac0b848de1260381fe3a8862667e",
+        "operation": "lossless-1024-rgba-slice-from-9192x7400-master",
+        "sourcePixelRect": {
+          "x": 4096,
+          "y": 1024,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 2,
+      "column": 6,
+      "resourcePath": "World/QdaoMaps20261102/dieyun-pass/dieyun-pass-hd4x-20261203/mid-autumn/9fe18621b879207b32d49f9a414054e8b387b08c5b89dacd0810d6fe1c113a74/tiles/r02_c06",
+      "sha256": "19925269afc4526063ecca4b6a3c76ff03dd1b23c9d66cb47416c0c2e92a4358",
+      "bytes": 1190642,
+      "derivedFrom": {
+        "masterSha256": "8e0b9c63e784dc936ac9debd6f3bbae93fc2ac0b848de1260381fe3a8862667e",
+        "operation": "lossless-1024-rgba-slice-from-9192x7400-master",
+        "sourcePixelRect": {
+          "x": 5120,
+          "y": 1024,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 2,
+      "column": 7,
+      "resourcePath": "World/QdaoMaps20261102/dieyun-pass/dieyun-pass-hd4x-20261203/mid-autumn/9fe18621b879207b32d49f9a414054e8b387b08c5b89dacd0810d6fe1c113a74/tiles/r02_c07",
+      "sha256": "e8f9f83287c256808ac07261ddf3bb525f868405bfa73003d5d84d4c33ff760a",
+      "bytes": 1183029,
+      "derivedFrom": {
+        "masterSha256": "8e0b9c63e784dc936ac9debd6f3bbae93fc2ac0b848de1260381fe3a8862667e",
+        "operation": "lossless-1024-rgba-slice-from-9192x7400-master",
+        "sourcePixelRect": {
+          "x": 6144,
+          "y": 1024,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 2,
+      "column": 8,
+      "resourcePath": "World/QdaoMaps20261102/dieyun-pass/dieyun-pass-hd4x-20261203/mid-autumn/9fe18621b879207b32d49f9a414054e8b387b08c5b89dacd0810d6fe1c113a74/tiles/r02_c08",
+      "sha256": "1ca86692f12a9ee21893088d2c281dca1b8aaa402f66694a10b68e711a694d2a",
+      "bytes": 1196550,
+      "derivedFrom": {
+        "masterSha256": "8e0b9c63e784dc936ac9debd6f3bbae93fc2ac0b848de1260381fe3a8862667e",
+        "operation": "lossless-1024-rgba-slice-from-9192x7400-master",
+        "sourcePixelRect": {
+          "x": 7168,
+          "y": 1024,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 2,
+      "column": 9,
+      "resourcePath": "World/QdaoMaps20261102/dieyun-pass/dieyun-pass-hd4x-20261203/mid-autumn/9fe18621b879207b32d49f9a414054e8b387b08c5b89dacd0810d6fe1c113a74/tiles/r02_c09",
+      "sha256": "4db4da738dc2b35ba07fb7a35c38084fbb7ccc88d9e6d2d95501a21761907930",
+      "bytes": 678710,
+      "derivedFrom": {
+        "masterSha256": "8e0b9c63e784dc936ac9debd6f3bbae93fc2ac0b848de1260381fe3a8862667e",
+        "operation": "lossless-1024-rgba-slice-from-9192x7400-master",
+        "sourcePixelRect": {
+          "x": 8192,
+          "y": 1024,
+          "width": 1000,
+          "height": 1024
+        },
+        "effectivePixels": 1024000,
+        "paddingPixels": 24576
+      }
+    },
+    {
+      "row": 3,
+      "column": 1,
+      "resourcePath": "World/QdaoMaps20261102/dieyun-pass/dieyun-pass-hd4x-20261203/mid-autumn/9fe18621b879207b32d49f9a414054e8b387b08c5b89dacd0810d6fe1c113a74/tiles/r03_c01",
+      "sha256": "752a37d49b3c2dfb9e39316b8691c4274340d190b516beb1350b6051e533ac4d",
+      "bytes": 809244,
+      "derivedFrom": {
+        "masterSha256": "8e0b9c63e784dc936ac9debd6f3bbae93fc2ac0b848de1260381fe3a8862667e",
+        "operation": "lossless-1024-rgba-slice-from-9192x7400-master",
+        "sourcePixelRect": {
+          "x": 0,
+          "y": 2048,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 3,
+      "column": 2,
+      "resourcePath": "World/QdaoMaps20261102/dieyun-pass/dieyun-pass-hd4x-20261203/mid-autumn/9fe18621b879207b32d49f9a414054e8b387b08c5b89dacd0810d6fe1c113a74/tiles/r03_c02",
+      "sha256": "4bae3cab162a2d2231fba5a274f14f8393a80805db69cf224ee8db50be471bc9",
+      "bytes": 1133500,
+      "derivedFrom": {
+        "masterSha256": "8e0b9c63e784dc936ac9debd6f3bbae93fc2ac0b848de1260381fe3a8862667e",
+        "operation": "lossless-1024-rgba-slice-from-9192x7400-master",
+        "sourcePixelRect": {
+          "x": 1024,
+          "y": 2048,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 3,
+      "column": 3,
+      "resourcePath": "World/QdaoMaps20261102/dieyun-pass/dieyun-pass-hd4x-20261203/mid-autumn/9fe18621b879207b32d49f9a414054e8b387b08c5b89dacd0810d6fe1c113a74/tiles/r03_c03",
+      "sha256": "91566b3b63c0a640a0771581dded5d7c4a444b77c379b0b158ee46c5fe0672df",
+      "bytes": 1157368,
+      "derivedFrom": {
+        "masterSha256": "8e0b9c63e784dc936ac9debd6f3bbae93fc2ac0b848de1260381fe3a8862667e",
+        "operation": "lossless-1024-rgba-slice-from-9192x7400-master",
+        "sourcePixelRect": {
+          "x": 2048,
+          "y": 2048,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 3,
+      "column": 4,
+      "resourcePath": "World/QdaoMaps20261102/dieyun-pass/dieyun-pass-hd4x-20261203/mid-autumn/9fe18621b879207b32d49f9a414054e8b387b08c5b89dacd0810d6fe1c113a74/tiles/r03_c04",
+      "sha256": "6b0b8bbc17ebbf806e908e7fe875281488a99ec48702f23ea99d47b907013f16",
+      "bytes": 1187480,
+      "derivedFrom": {
+        "masterSha256": "8e0b9c63e784dc936ac9debd6f3bbae93fc2ac0b848de1260381fe3a8862667e",
+        "operation": "lossless-1024-rgba-slice-from-9192x7400-master",
+        "sourcePixelRect": {
+          "x": 3072,
+          "y": 2048,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 3,
+      "column": 5,
+      "resourcePath": "World/QdaoMaps20261102/dieyun-pass/dieyun-pass-hd4x-20261203/mid-autumn/9fe18621b879207b32d49f9a414054e8b387b08c5b89dacd0810d6fe1c113a74/tiles/r03_c05",
+      "sha256": "7e25f8da84aae208fdd0d9326cc1d4bac87cb21e333015694e514c3e1f6f8b24",
+      "bytes": 1087381,
+      "derivedFrom": {
+        "masterSha256": "8e0b9c63e784dc936ac9debd6f3bbae93fc2ac0b848de1260381fe3a8862667e",
+        "operation": "lossless-1024-rgba-slice-from-9192x7400-master",
+        "sourcePixelRect": {
+          "x": 4096,
+          "y": 2048,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 3,
+      "column": 6,
+      "resourcePath": "World/QdaoMaps20261102/dieyun-pass/dieyun-pass-hd4x-20261203/mid-autumn/9fe18621b879207b32d49f9a414054e8b387b08c5b89dacd0810d6fe1c113a74/tiles/r03_c06",
+      "sha256": "5e570067ca57a6e0eaf5ee0eebf34b2f307693e5925d0a8b83e8ec34b74f9756",
+      "bytes": 1091637,
+      "derivedFrom": {
+        "masterSha256": "8e0b9c63e784dc936ac9debd6f3bbae93fc2ac0b848de1260381fe3a8862667e",
+        "operation": "lossless-1024-rgba-slice-from-9192x7400-master",
+        "sourcePixelRect": {
+          "x": 5120,
+          "y": 2048,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 3,
+      "column": 7,
+      "resourcePath": "World/QdaoMaps20261102/dieyun-pass/dieyun-pass-hd4x-20261203/mid-autumn/9fe18621b879207b32d49f9a414054e8b387b08c5b89dacd0810d6fe1c113a74/tiles/r03_c07",
+      "sha256": "54330f7e475ddccad4395e80c5804ad20cfc88926c01422042f874c7a8b2e791",
+      "bytes": 1113879,
+      "derivedFrom": {
+        "masterSha256": "8e0b9c63e784dc936ac9debd6f3bbae93fc2ac0b848de1260381fe3a8862667e",
+        "operation": "lossless-1024-rgba-slice-from-9192x7400-master",
+        "sourcePixelRect": {
+          "x": 6144,
+          "y": 2048,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 3,
+      "column": 8,
+      "resourcePath": "World/QdaoMaps20261102/dieyun-pass/dieyun-pass-hd4x-20261203/mid-autumn/9fe18621b879207b32d49f9a414054e8b387b08c5b89dacd0810d6fe1c113a74/tiles/r03_c08",
+      "sha256": "be5f9eae992ebe300a884445a8b57012835a4119d950d1e2c85e650d611efe4b",
+      "bytes": 1158178,
+      "derivedFrom": {
+        "masterSha256": "8e0b9c63e784dc936ac9debd6f3bbae93fc2ac0b848de1260381fe3a8862667e",
+        "operation": "lossless-1024-rgba-slice-from-9192x7400-master",
+        "sourcePixelRect": {
+          "x": 7168,
+          "y": 2048,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 3,
+      "column": 9,
+      "resourcePath": "World/QdaoMaps20261102/dieyun-pass/dieyun-pass-hd4x-20261203/mid-autumn/9fe18621b879207b32d49f9a414054e8b387b08c5b89dacd0810d6fe1c113a74/tiles/r03_c09",
+      "sha256": "d9f6d5f618baac77ea0005993aedfb33b9ccbd504dfec0f7e65c24831a3b8da9",
+      "bytes": 770859,
+      "derivedFrom": {
+        "masterSha256": "8e0b9c63e784dc936ac9debd6f3bbae93fc2ac0b848de1260381fe3a8862667e",
+        "operation": "lossless-1024-rgba-slice-from-9192x7400-master",
+        "sourcePixelRect": {
+          "x": 8192,
+          "y": 2048,
+          "width": 1000,
+          "height": 1024
+        },
+        "effectivePixels": 1024000,
+        "paddingPixels": 24576
+      }
+    },
+    {
+      "row": 4,
+      "column": 1,
+      "resourcePath": "World/QdaoMaps20261102/dieyun-pass/dieyun-pass-hd4x-20261203/mid-autumn/9fe18621b879207b32d49f9a414054e8b387b08c5b89dacd0810d6fe1c113a74/tiles/r04_c01",
+      "sha256": "afdabd41a5f92f42d7e6fa184f10adb702e5ad90eb94a6b1e0d39642a4cf879e",
+      "bytes": 1035171,
+      "derivedFrom": {
+        "masterSha256": "8e0b9c63e784dc936ac9debd6f3bbae93fc2ac0b848de1260381fe3a8862667e",
+        "operation": "lossless-1024-rgba-slice-from-9192x7400-master",
+        "sourcePixelRect": {
+          "x": 0,
+          "y": 3072,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 4,
+      "column": 2,
+      "resourcePath": "World/QdaoMaps20261102/dieyun-pass/dieyun-pass-hd4x-20261203/mid-autumn/9fe18621b879207b32d49f9a414054e8b387b08c5b89dacd0810d6fe1c113a74/tiles/r04_c02",
+      "sha256": "39b636ea6c08788f7ad81939627204323402d14469d7f9620e0e3bbfb12730c5",
+      "bytes": 1194689,
+      "derivedFrom": {
+        "masterSha256": "8e0b9c63e784dc936ac9debd6f3bbae93fc2ac0b848de1260381fe3a8862667e",
+        "operation": "lossless-1024-rgba-slice-from-9192x7400-master",
+        "sourcePixelRect": {
+          "x": 1024,
+          "y": 3072,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 4,
+      "column": 3,
+      "resourcePath": "World/QdaoMaps20261102/dieyun-pass/dieyun-pass-hd4x-20261203/mid-autumn/9fe18621b879207b32d49f9a414054e8b387b08c5b89dacd0810d6fe1c113a74/tiles/r04_c03",
+      "sha256": "2814868b733c3afb9cf3f56f8e21f548997d0b1c7ea26b6decf2b3d87ff89b46",
+      "bytes": 1138402,
+      "derivedFrom": {
+        "masterSha256": "8e0b9c63e784dc936ac9debd6f3bbae93fc2ac0b848de1260381fe3a8862667e",
+        "operation": "lossless-1024-rgba-slice-from-9192x7400-master",
+        "sourcePixelRect": {
+          "x": 2048,
+          "y": 3072,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 4,
+      "column": 4,
+      "resourcePath": "World/QdaoMaps20261102/dieyun-pass/dieyun-pass-hd4x-20261203/mid-autumn/9fe18621b879207b32d49f9a414054e8b387b08c5b89dacd0810d6fe1c113a74/tiles/r04_c04",
+      "sha256": "70718a757c92133b4e3f17b975c17c8778d2ef1f36057298c8b6550a9302e17d",
+      "bytes": 1670071,
+      "derivedFrom": {
+        "masterSha256": "8e0b9c63e784dc936ac9debd6f3bbae93fc2ac0b848de1260381fe3a8862667e",
+        "operation": "lossless-1024-rgba-slice-from-9192x7400-master",
+        "sourcePixelRect": {
+          "x": 3072,
+          "y": 3072,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 4,
+      "column": 5,
+      "resourcePath": "World/QdaoMaps20261102/dieyun-pass/dieyun-pass-hd4x-20261203/mid-autumn/9fe18621b879207b32d49f9a414054e8b387b08c5b89dacd0810d6fe1c113a74/tiles/r04_c05",
+      "sha256": "462ac29bda13284391acf6c617e1af371f5ebce10daaecab23606e4a328fc44a",
+      "bytes": 1144491,
+      "derivedFrom": {
+        "masterSha256": "8e0b9c63e784dc936ac9debd6f3bbae93fc2ac0b848de1260381fe3a8862667e",
+        "operation": "lossless-1024-rgba-slice-from-9192x7400-master",
+        "sourcePixelRect": {
+          "x": 4096,
+          "y": 3072,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 4,
+      "column": 6,
+      "resourcePath": "World/QdaoMaps20261102/dieyun-pass/dieyun-pass-hd4x-20261203/mid-autumn/9fe18621b879207b32d49f9a414054e8b387b08c5b89dacd0810d6fe1c113a74/tiles/r04_c06",
+      "sha256": "b94646f4e50b4092ed48bfe360b5981572bd400fbf14fba30219be3a2ff50260",
+      "bytes": 1128169,
+      "derivedFrom": {
+        "masterSha256": "8e0b9c63e784dc936ac9debd6f3bbae93fc2ac0b848de1260381fe3a8862667e",
+        "operation": "lossless-1024-rgba-slice-from-9192x7400-master",
+        "sourcePixelRect": {
+          "x": 5120,
+          "y": 3072,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 4,
+      "column": 7,
+      "resourcePath": "World/QdaoMaps20261102/dieyun-pass/dieyun-pass-hd4x-20261203/mid-autumn/9fe18621b879207b32d49f9a414054e8b387b08c5b89dacd0810d6fe1c113a74/tiles/r04_c07",
+      "sha256": "c20c961fc5e5b165db006765130e2641e842b836043a49fe2ac46020b8ecdc50",
+      "bytes": 1133990,
+      "derivedFrom": {
+        "masterSha256": "8e0b9c63e784dc936ac9debd6f3bbae93fc2ac0b848de1260381fe3a8862667e",
+        "operation": "lossless-1024-rgba-slice-from-9192x7400-master",
+        "sourcePixelRect": {
+          "x": 6144,
+          "y": 3072,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 4,
+      "column": 8,
+      "resourcePath": "World/QdaoMaps20261102/dieyun-pass/dieyun-pass-hd4x-20261203/mid-autumn/9fe18621b879207b32d49f9a414054e8b387b08c5b89dacd0810d6fe1c113a74/tiles/r04_c08",
+      "sha256": "db944fd067adaf3d1f6edc3709ff0f609cc94b8840c5264b8e276f007cff52dd",
+      "bytes": 1187985,
+      "derivedFrom": {
+        "masterSha256": "8e0b9c63e784dc936ac9debd6f3bbae93fc2ac0b848de1260381fe3a8862667e",
+        "operation": "lossless-1024-rgba-slice-from-9192x7400-master",
+        "sourcePixelRect": {
+          "x": 7168,
+          "y": 3072,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 4,
+      "column": 9,
+      "resourcePath": "World/QdaoMaps20261102/dieyun-pass/dieyun-pass-hd4x-20261203/mid-autumn/9fe18621b879207b32d49f9a414054e8b387b08c5b89dacd0810d6fe1c113a74/tiles/r04_c09",
+      "sha256": "0169d197c12af49edaee9e431d4a90fa5936e760e6a76327dbac3143c6a5b600",
+      "bytes": 1005476,
+      "derivedFrom": {
+        "masterSha256": "8e0b9c63e784dc936ac9debd6f3bbae93fc2ac0b848de1260381fe3a8862667e",
+        "operation": "lossless-1024-rgba-slice-from-9192x7400-master",
+        "sourcePixelRect": {
+          "x": 8192,
+          "y": 3072,
+          "width": 1000,
+          "height": 1024
+        },
+        "effectivePixels": 1024000,
+        "paddingPixels": 24576
+      }
+    },
+    {
+      "row": 5,
+      "column": 1,
+      "resourcePath": "World/QdaoMaps20261102/dieyun-pass/dieyun-pass-hd4x-20261203/mid-autumn/9fe18621b879207b32d49f9a414054e8b387b08c5b89dacd0810d6fe1c113a74/tiles/r05_c01",
+      "sha256": "752097299a1b2f2c3e29eedeecba1d1f5622891a193d570ad6e3fe0c67d6516a",
+      "bytes": 1070011,
+      "derivedFrom": {
+        "masterSha256": "8e0b9c63e784dc936ac9debd6f3bbae93fc2ac0b848de1260381fe3a8862667e",
+        "operation": "lossless-1024-rgba-slice-from-9192x7400-master",
+        "sourcePixelRect": {
+          "x": 0,
+          "y": 4096,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 5,
+      "column": 2,
+      "resourcePath": "World/QdaoMaps20261102/dieyun-pass/dieyun-pass-hd4x-20261203/mid-autumn/9fe18621b879207b32d49f9a414054e8b387b08c5b89dacd0810d6fe1c113a74/tiles/r05_c02",
+      "sha256": "c1ffd27be08d2e39c981bf0b13f7fd2c0b5274fc1e1b4e9e4fb651079e9d938f",
+      "bytes": 1179799,
+      "derivedFrom": {
+        "masterSha256": "8e0b9c63e784dc936ac9debd6f3bbae93fc2ac0b848de1260381fe3a8862667e",
+        "operation": "lossless-1024-rgba-slice-from-9192x7400-master",
+        "sourcePixelRect": {
+          "x": 1024,
+          "y": 4096,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 5,
+      "column": 3,
+      "resourcePath": "World/QdaoMaps20261102/dieyun-pass/dieyun-pass-hd4x-20261203/mid-autumn/9fe18621b879207b32d49f9a414054e8b387b08c5b89dacd0810d6fe1c113a74/tiles/r05_c03",
+      "sha256": "b31af02e6694b1586bedecd1b924b9c6bbc7cab9eadf776f4ace68ed038e7189",
+      "bytes": 1168241,
+      "derivedFrom": {
+        "masterSha256": "8e0b9c63e784dc936ac9debd6f3bbae93fc2ac0b848de1260381fe3a8862667e",
+        "operation": "lossless-1024-rgba-slice-from-9192x7400-master",
+        "sourcePixelRect": {
+          "x": 2048,
+          "y": 4096,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 5,
+      "column": 4,
+      "resourcePath": "World/QdaoMaps20261102/dieyun-pass/dieyun-pass-hd4x-20261203/mid-autumn/9fe18621b879207b32d49f9a414054e8b387b08c5b89dacd0810d6fe1c113a74/tiles/r05_c04",
+      "sha256": "afe7fbd837dbe7bd8bbe3ddb063746c0d80b364c4c00218afa22ec759a03f2bd",
+      "bytes": 1171334,
+      "derivedFrom": {
+        "masterSha256": "8e0b9c63e784dc936ac9debd6f3bbae93fc2ac0b848de1260381fe3a8862667e",
+        "operation": "lossless-1024-rgba-slice-from-9192x7400-master",
+        "sourcePixelRect": {
+          "x": 3072,
+          "y": 4096,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 5,
+      "column": 5,
+      "resourcePath": "World/QdaoMaps20261102/dieyun-pass/dieyun-pass-hd4x-20261203/mid-autumn/9fe18621b879207b32d49f9a414054e8b387b08c5b89dacd0810d6fe1c113a74/tiles/r05_c05",
+      "sha256": "324c272ed68b04242e0aedd2ee1302243a7f8e09ecfadcfea6cc6c40db7707f6",
+      "bytes": 1131991,
+      "derivedFrom": {
+        "masterSha256": "8e0b9c63e784dc936ac9debd6f3bbae93fc2ac0b848de1260381fe3a8862667e",
+        "operation": "lossless-1024-rgba-slice-from-9192x7400-master",
+        "sourcePixelRect": {
+          "x": 4096,
+          "y": 4096,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 5,
+      "column": 6,
+      "resourcePath": "World/QdaoMaps20261102/dieyun-pass/dieyun-pass-hd4x-20261203/mid-autumn/9fe18621b879207b32d49f9a414054e8b387b08c5b89dacd0810d6fe1c113a74/tiles/r05_c06",
+      "sha256": "3d10f205e50c35349f8c6feb31f56f3bd715b768bfa4069f206504ce870cc500",
+      "bytes": 1399375,
+      "derivedFrom": {
+        "masterSha256": "8e0b9c63e784dc936ac9debd6f3bbae93fc2ac0b848de1260381fe3a8862667e",
+        "operation": "lossless-1024-rgba-slice-from-9192x7400-master",
+        "sourcePixelRect": {
+          "x": 5120,
+          "y": 4096,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 5,
+      "column": 7,
+      "resourcePath": "World/QdaoMaps20261102/dieyun-pass/dieyun-pass-hd4x-20261203/mid-autumn/9fe18621b879207b32d49f9a414054e8b387b08c5b89dacd0810d6fe1c113a74/tiles/r05_c07",
+      "sha256": "91f344fbd05e9bfb10c19ad06f48c60e8171f6bb2404e5f9cda5e85797145c7f",
+      "bytes": 1312778,
+      "derivedFrom": {
+        "masterSha256": "8e0b9c63e784dc936ac9debd6f3bbae93fc2ac0b848de1260381fe3a8862667e",
+        "operation": "lossless-1024-rgba-slice-from-9192x7400-master",
+        "sourcePixelRect": {
+          "x": 6144,
+          "y": 4096,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 5,
+      "column": 8,
+      "resourcePath": "World/QdaoMaps20261102/dieyun-pass/dieyun-pass-hd4x-20261203/mid-autumn/9fe18621b879207b32d49f9a414054e8b387b08c5b89dacd0810d6fe1c113a74/tiles/r05_c08",
+      "sha256": "ed1c37bb17f7e4084d8223697cf0a53eb9c18edd579f001285e6cb555d9db650",
+      "bytes": 1193134,
+      "derivedFrom": {
+        "masterSha256": "8e0b9c63e784dc936ac9debd6f3bbae93fc2ac0b848de1260381fe3a8862667e",
+        "operation": "lossless-1024-rgba-slice-from-9192x7400-master",
+        "sourcePixelRect": {
+          "x": 7168,
+          "y": 4096,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 5,
+      "column": 9,
+      "resourcePath": "World/QdaoMaps20261102/dieyun-pass/dieyun-pass-hd4x-20261203/mid-autumn/9fe18621b879207b32d49f9a414054e8b387b08c5b89dacd0810d6fe1c113a74/tiles/r05_c09",
+      "sha256": "246fa6c750be7148775a3945f2c2a823aa86da986cc251b8f6ff5827ece08682",
+      "bytes": 949186,
+      "derivedFrom": {
+        "masterSha256": "8e0b9c63e784dc936ac9debd6f3bbae93fc2ac0b848de1260381fe3a8862667e",
+        "operation": "lossless-1024-rgba-slice-from-9192x7400-master",
+        "sourcePixelRect": {
+          "x": 8192,
+          "y": 4096,
+          "width": 1000,
+          "height": 1024
+        },
+        "effectivePixels": 1024000,
+        "paddingPixels": 24576
+      }
+    },
+    {
+      "row": 6,
+      "column": 1,
+      "resourcePath": "World/QdaoMaps20261102/dieyun-pass/dieyun-pass-hd4x-20261203/mid-autumn/9fe18621b879207b32d49f9a414054e8b387b08c5b89dacd0810d6fe1c113a74/tiles/r06_c01",
+      "sha256": "9112ef0634bd48aaa9f82f2b68a172b6ad20950f726fcedb1746207fa471894d",
+      "bytes": 957402,
+      "derivedFrom": {
+        "masterSha256": "8e0b9c63e784dc936ac9debd6f3bbae93fc2ac0b848de1260381fe3a8862667e",
+        "operation": "lossless-1024-rgba-slice-from-9192x7400-master",
+        "sourcePixelRect": {
+          "x": 0,
+          "y": 5120,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 6,
+      "column": 2,
+      "resourcePath": "World/QdaoMaps20261102/dieyun-pass/dieyun-pass-hd4x-20261203/mid-autumn/9fe18621b879207b32d49f9a414054e8b387b08c5b89dacd0810d6fe1c113a74/tiles/r06_c02",
+      "sha256": "061dae3fb8f5102466a61af97cbe50c579cf3a952680198f6e574da7eb29e7c5",
+      "bytes": 1105202,
+      "derivedFrom": {
+        "masterSha256": "8e0b9c63e784dc936ac9debd6f3bbae93fc2ac0b848de1260381fe3a8862667e",
+        "operation": "lossless-1024-rgba-slice-from-9192x7400-master",
+        "sourcePixelRect": {
+          "x": 1024,
+          "y": 5120,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 6,
+      "column": 3,
+      "resourcePath": "World/QdaoMaps20261102/dieyun-pass/dieyun-pass-hd4x-20261203/mid-autumn/9fe18621b879207b32d49f9a414054e8b387b08c5b89dacd0810d6fe1c113a74/tiles/r06_c03",
+      "sha256": "22839b51e776fbeb355647a6fadce92be19b7575741c613d1b06f572536cc6fe",
+      "bytes": 1208574,
+      "derivedFrom": {
+        "masterSha256": "8e0b9c63e784dc936ac9debd6f3bbae93fc2ac0b848de1260381fe3a8862667e",
+        "operation": "lossless-1024-rgba-slice-from-9192x7400-master",
+        "sourcePixelRect": {
+          "x": 2048,
+          "y": 5120,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 6,
+      "column": 4,
+      "resourcePath": "World/QdaoMaps20261102/dieyun-pass/dieyun-pass-hd4x-20261203/mid-autumn/9fe18621b879207b32d49f9a414054e8b387b08c5b89dacd0810d6fe1c113a74/tiles/r06_c04",
+      "sha256": "f2b644fdf7e9875c78ce779cf7a546240c63184ff2966aed8c0e7dd05a8d954b",
+      "bytes": 1190486,
+      "derivedFrom": {
+        "masterSha256": "8e0b9c63e784dc936ac9debd6f3bbae93fc2ac0b848de1260381fe3a8862667e",
+        "operation": "lossless-1024-rgba-slice-from-9192x7400-master",
+        "sourcePixelRect": {
+          "x": 3072,
+          "y": 5120,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 6,
+      "column": 5,
+      "resourcePath": "World/QdaoMaps20261102/dieyun-pass/dieyun-pass-hd4x-20261203/mid-autumn/9fe18621b879207b32d49f9a414054e8b387b08c5b89dacd0810d6fe1c113a74/tiles/r06_c05",
+      "sha256": "c1d8ba1c372e591de11160d5f375139e57c9344c128b4fea693b2f386c955a97",
+      "bytes": 1218344,
+      "derivedFrom": {
+        "masterSha256": "8e0b9c63e784dc936ac9debd6f3bbae93fc2ac0b848de1260381fe3a8862667e",
+        "operation": "lossless-1024-rgba-slice-from-9192x7400-master",
+        "sourcePixelRect": {
+          "x": 4096,
+          "y": 5120,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 6,
+      "column": 6,
+      "resourcePath": "World/QdaoMaps20261102/dieyun-pass/dieyun-pass-hd4x-20261203/mid-autumn/9fe18621b879207b32d49f9a414054e8b387b08c5b89dacd0810d6fe1c113a74/tiles/r06_c06",
+      "sha256": "344c42cd7700b294c95253af2fa6523f1b4ce15cc0498610734f3673ba9ba0bf",
+      "bytes": 1216987,
+      "derivedFrom": {
+        "masterSha256": "8e0b9c63e784dc936ac9debd6f3bbae93fc2ac0b848de1260381fe3a8862667e",
+        "operation": "lossless-1024-rgba-slice-from-9192x7400-master",
+        "sourcePixelRect": {
+          "x": 5120,
+          "y": 5120,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 6,
+      "column": 7,
+      "resourcePath": "World/QdaoMaps20261102/dieyun-pass/dieyun-pass-hd4x-20261203/mid-autumn/9fe18621b879207b32d49f9a414054e8b387b08c5b89dacd0810d6fe1c113a74/tiles/r06_c07",
+      "sha256": "92908e9c4ca0efedcabbfdf57ba6916351a175ad5f037e9850d0f4587b87fea1",
+      "bytes": 1194386,
+      "derivedFrom": {
+        "masterSha256": "8e0b9c63e784dc936ac9debd6f3bbae93fc2ac0b848de1260381fe3a8862667e",
+        "operation": "lossless-1024-rgba-slice-from-9192x7400-master",
+        "sourcePixelRect": {
+          "x": 6144,
+          "y": 5120,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 6,
+      "column": 8,
+      "resourcePath": "World/QdaoMaps20261102/dieyun-pass/dieyun-pass-hd4x-20261203/mid-autumn/9fe18621b879207b32d49f9a414054e8b387b08c5b89dacd0810d6fe1c113a74/tiles/r06_c08",
+      "sha256": "b177fd0bca7ee72bf4514ddf23d516029f7da9a9671406010aa2e37c36bfb5db",
+      "bytes": 1077721,
+      "derivedFrom": {
+        "masterSha256": "8e0b9c63e784dc936ac9debd6f3bbae93fc2ac0b848de1260381fe3a8862667e",
+        "operation": "lossless-1024-rgba-slice-from-9192x7400-master",
+        "sourcePixelRect": {
+          "x": 7168,
+          "y": 5120,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 6,
+      "column": 9,
+      "resourcePath": "World/QdaoMaps20261102/dieyun-pass/dieyun-pass-hd4x-20261203/mid-autumn/9fe18621b879207b32d49f9a414054e8b387b08c5b89dacd0810d6fe1c113a74/tiles/r06_c09",
+      "sha256": "b77aca7e821e59d6b37e87cbe62767e22420525c227fb4d26d167ee0e5a9b424",
+      "bytes": 824956,
+      "derivedFrom": {
+        "masterSha256": "8e0b9c63e784dc936ac9debd6f3bbae93fc2ac0b848de1260381fe3a8862667e",
+        "operation": "lossless-1024-rgba-slice-from-9192x7400-master",
+        "sourcePixelRect": {
+          "x": 8192,
+          "y": 5120,
+          "width": 1000,
+          "height": 1024
+        },
+        "effectivePixels": 1024000,
+        "paddingPixels": 24576
+      }
+    },
+    {
+      "row": 7,
+      "column": 1,
+      "resourcePath": "World/QdaoMaps20261102/dieyun-pass/dieyun-pass-hd4x-20261203/mid-autumn/9fe18621b879207b32d49f9a414054e8b387b08c5b89dacd0810d6fe1c113a74/tiles/r07_c01",
+      "sha256": "b4768d3b42f2a7b5126cb8c8df731a9268f70b78cd9b666e989818c7c524b0e4",
+      "bytes": 672987,
+      "derivedFrom": {
+        "masterSha256": "8e0b9c63e784dc936ac9debd6f3bbae93fc2ac0b848de1260381fe3a8862667e",
+        "operation": "lossless-1024-rgba-slice-from-9192x7400-master",
+        "sourcePixelRect": {
+          "x": 0,
+          "y": 6144,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 7,
+      "column": 2,
+      "resourcePath": "World/QdaoMaps20261102/dieyun-pass/dieyun-pass-hd4x-20261203/mid-autumn/9fe18621b879207b32d49f9a414054e8b387b08c5b89dacd0810d6fe1c113a74/tiles/r07_c02",
+      "sha256": "e093d5ee9f9c06e95ba61ab3722d757c73dea50136b7edeb37a3c0f1be2ece7b",
+      "bytes": 1202500,
+      "derivedFrom": {
+        "masterSha256": "8e0b9c63e784dc936ac9debd6f3bbae93fc2ac0b848de1260381fe3a8862667e",
+        "operation": "lossless-1024-rgba-slice-from-9192x7400-master",
+        "sourcePixelRect": {
+          "x": 1024,
+          "y": 6144,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 7,
+      "column": 3,
+      "resourcePath": "World/QdaoMaps20261102/dieyun-pass/dieyun-pass-hd4x-20261203/mid-autumn/9fe18621b879207b32d49f9a414054e8b387b08c5b89dacd0810d6fe1c113a74/tiles/r07_c03",
+      "sha256": "76692740635cadc3c79b5e08b3a36868f3fab34f372150950a702d8ac632bb4d",
+      "bytes": 1206709,
+      "derivedFrom": {
+        "masterSha256": "8e0b9c63e784dc936ac9debd6f3bbae93fc2ac0b848de1260381fe3a8862667e",
+        "operation": "lossless-1024-rgba-slice-from-9192x7400-master",
+        "sourcePixelRect": {
+          "x": 2048,
+          "y": 6144,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 7,
+      "column": 4,
+      "resourcePath": "World/QdaoMaps20261102/dieyun-pass/dieyun-pass-hd4x-20261203/mid-autumn/9fe18621b879207b32d49f9a414054e8b387b08c5b89dacd0810d6fe1c113a74/tiles/r07_c04",
+      "sha256": "7336d5d9e281bb4547591d8c15a7a7ada4e0c3b96d2f33bbe3fdccee9206444f",
+      "bytes": 1195891,
+      "derivedFrom": {
+        "masterSha256": "8e0b9c63e784dc936ac9debd6f3bbae93fc2ac0b848de1260381fe3a8862667e",
+        "operation": "lossless-1024-rgba-slice-from-9192x7400-master",
+        "sourcePixelRect": {
+          "x": 3072,
+          "y": 6144,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 7,
+      "column": 5,
+      "resourcePath": "World/QdaoMaps20261102/dieyun-pass/dieyun-pass-hd4x-20261203/mid-autumn/9fe18621b879207b32d49f9a414054e8b387b08c5b89dacd0810d6fe1c113a74/tiles/r07_c05",
+      "sha256": "9377ad965b8cdf6403dc591aaebfa16a9800d87d772d4eb88dbb7b08568f4b5a",
+      "bytes": 1197971,
+      "derivedFrom": {
+        "masterSha256": "8e0b9c63e784dc936ac9debd6f3bbae93fc2ac0b848de1260381fe3a8862667e",
+        "operation": "lossless-1024-rgba-slice-from-9192x7400-master",
+        "sourcePixelRect": {
+          "x": 4096,
+          "y": 6144,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 7,
+      "column": 6,
+      "resourcePath": "World/QdaoMaps20261102/dieyun-pass/dieyun-pass-hd4x-20261203/mid-autumn/9fe18621b879207b32d49f9a414054e8b387b08c5b89dacd0810d6fe1c113a74/tiles/r07_c06",
+      "sha256": "1c0918e319e64ca088301d67f670042992fc04cd7d7b6684fe3b0b1db80afa7d",
+      "bytes": 1196789,
+      "derivedFrom": {
+        "masterSha256": "8e0b9c63e784dc936ac9debd6f3bbae93fc2ac0b848de1260381fe3a8862667e",
+        "operation": "lossless-1024-rgba-slice-from-9192x7400-master",
+        "sourcePixelRect": {
+          "x": 5120,
+          "y": 6144,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 7,
+      "column": 7,
+      "resourcePath": "World/QdaoMaps20261102/dieyun-pass/dieyun-pass-hd4x-20261203/mid-autumn/9fe18621b879207b32d49f9a414054e8b387b08c5b89dacd0810d6fe1c113a74/tiles/r07_c07",
+      "sha256": "185021cec6a7eecb5d03138732bcaed64a6b046db0a25766a36473933185a3dd",
+      "bytes": 1184363,
+      "derivedFrom": {
+        "masterSha256": "8e0b9c63e784dc936ac9debd6f3bbae93fc2ac0b848de1260381fe3a8862667e",
+        "operation": "lossless-1024-rgba-slice-from-9192x7400-master",
+        "sourcePixelRect": {
+          "x": 6144,
+          "y": 6144,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 7,
+      "column": 8,
+      "resourcePath": "World/QdaoMaps20261102/dieyun-pass/dieyun-pass-hd4x-20261203/mid-autumn/9fe18621b879207b32d49f9a414054e8b387b08c5b89dacd0810d6fe1c113a74/tiles/r07_c08",
+      "sha256": "bde607f9ca30676e36135f0b8df4fdfa8f14b8b39965b5fdcc4d14958532ff2a",
+      "bytes": 1170339,
+      "derivedFrom": {
+        "masterSha256": "8e0b9c63e784dc936ac9debd6f3bbae93fc2ac0b848de1260381fe3a8862667e",
+        "operation": "lossless-1024-rgba-slice-from-9192x7400-master",
+        "sourcePixelRect": {
+          "x": 7168,
+          "y": 6144,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 7,
+      "column": 9,
+      "resourcePath": "World/QdaoMaps20261102/dieyun-pass/dieyun-pass-hd4x-20261203/mid-autumn/9fe18621b879207b32d49f9a414054e8b387b08c5b89dacd0810d6fe1c113a74/tiles/r07_c09",
+      "sha256": "cd7d79baea135433f76e89f13d84ec55902d6eeb115e24d77e388182b2e69708",
+      "bytes": 496694,
+      "derivedFrom": {
+        "masterSha256": "8e0b9c63e784dc936ac9debd6f3bbae93fc2ac0b848de1260381fe3a8862667e",
+        "operation": "lossless-1024-rgba-slice-from-9192x7400-master",
+        "sourcePixelRect": {
+          "x": 8192,
+          "y": 6144,
+          "width": 1000,
+          "height": 1024
+        },
+        "effectivePixels": 1024000,
+        "paddingPixels": 24576
+      }
+    },
+    {
+      "row": 8,
+      "column": 1,
+      "resourcePath": "World/QdaoMaps20261102/dieyun-pass/dieyun-pass-hd4x-20261203/mid-autumn/9fe18621b879207b32d49f9a414054e8b387b08c5b89dacd0810d6fe1c113a74/tiles/r08_c01",
+      "sha256": "265149d454822c2c808720c61f5a4317c0bfda56fc96598ea7b19b6ea52c5dd1",
+      "bytes": 4144,
+      "derivedFrom": {
+        "masterSha256": "8e0b9c63e784dc936ac9debd6f3bbae93fc2ac0b848de1260381fe3a8862667e",
+        "operation": "lossless-1024-rgba-slice-from-9192x7400-master",
+        "sourcePixelRect": {
+          "x": 0,
+          "y": 7168,
+          "width": 1024,
+          "height": 232
+        },
+        "effectivePixels": 237568,
+        "paddingPixels": 811008
+      }
+    },
+    {
+      "row": 8,
+      "column": 2,
+      "resourcePath": "World/QdaoMaps20261102/dieyun-pass/dieyun-pass-hd4x-20261203/mid-autumn/9fe18621b879207b32d49f9a414054e8b387b08c5b89dacd0810d6fe1c113a74/tiles/r08_c02",
+      "sha256": "33cef95db2c3b93c7135fb1c72f92fb7cc8949b02ed89383fd7a4c9931c70fd7",
+      "bytes": 68205,
+      "derivedFrom": {
+        "masterSha256": "8e0b9c63e784dc936ac9debd6f3bbae93fc2ac0b848de1260381fe3a8862667e",
+        "operation": "lossless-1024-rgba-slice-from-9192x7400-master",
+        "sourcePixelRect": {
+          "x": 1024,
+          "y": 7168,
+          "width": 1024,
+          "height": 232
+        },
+        "effectivePixels": 237568,
+        "paddingPixels": 811008
+      }
+    },
+    {
+      "row": 8,
+      "column": 3,
+      "resourcePath": "World/QdaoMaps20261102/dieyun-pass/dieyun-pass-hd4x-20261203/mid-autumn/9fe18621b879207b32d49f9a414054e8b387b08c5b89dacd0810d6fe1c113a74/tiles/r08_c03",
+      "sha256": "a6437a276a9ec2d244d24aa708ea054758775be9bf88df4a6725411ce84f0aca",
+      "bytes": 161206,
+      "derivedFrom": {
+        "masterSha256": "8e0b9c63e784dc936ac9debd6f3bbae93fc2ac0b848de1260381fe3a8862667e",
+        "operation": "lossless-1024-rgba-slice-from-9192x7400-master",
+        "sourcePixelRect": {
+          "x": 2048,
+          "y": 7168,
+          "width": 1024,
+          "height": 232
+        },
+        "effectivePixels": 237568,
+        "paddingPixels": 811008
+      }
+    },
+    {
+      "row": 8,
+      "column": 4,
+      "resourcePath": "World/QdaoMaps20261102/dieyun-pass/dieyun-pass-hd4x-20261203/mid-autumn/9fe18621b879207b32d49f9a414054e8b387b08c5b89dacd0810d6fe1c113a74/tiles/r08_c04",
+      "sha256": "7716c2749e9ea40973190f64c8d1071a76af5230a1a8fd6b81e9cbe2b68a288c",
+      "bytes": 194702,
+      "derivedFrom": {
+        "masterSha256": "8e0b9c63e784dc936ac9debd6f3bbae93fc2ac0b848de1260381fe3a8862667e",
+        "operation": "lossless-1024-rgba-slice-from-9192x7400-master",
+        "sourcePixelRect": {
+          "x": 3072,
+          "y": 7168,
+          "width": 1024,
+          "height": 232
+        },
+        "effectivePixels": 237568,
+        "paddingPixels": 811008
+      }
+    },
+    {
+      "row": 8,
+      "column": 5,
+      "resourcePath": "World/QdaoMaps20261102/dieyun-pass/dieyun-pass-hd4x-20261203/mid-autumn/9fe18621b879207b32d49f9a414054e8b387b08c5b89dacd0810d6fe1c113a74/tiles/r08_c05",
+      "sha256": "f0efa02468f88541198715619a258a7cb1d92eeb0d43e1c37c271daef90642b9",
+      "bytes": 198598,
+      "derivedFrom": {
+        "masterSha256": "8e0b9c63e784dc936ac9debd6f3bbae93fc2ac0b848de1260381fe3a8862667e",
+        "operation": "lossless-1024-rgba-slice-from-9192x7400-master",
+        "sourcePixelRect": {
+          "x": 4096,
+          "y": 7168,
+          "width": 1024,
+          "height": 232
+        },
+        "effectivePixels": 237568,
+        "paddingPixels": 811008
+      }
+    },
+    {
+      "row": 8,
+      "column": 6,
+      "resourcePath": "World/QdaoMaps20261102/dieyun-pass/dieyun-pass-hd4x-20261203/mid-autumn/9fe18621b879207b32d49f9a414054e8b387b08c5b89dacd0810d6fe1c113a74/tiles/r08_c06",
+      "sha256": "6406a80a7f0a9606d9326ffc7343f677b48e1e571def8db83fd34ace79598f9a",
+      "bytes": 188186,
+      "derivedFrom": {
+        "masterSha256": "8e0b9c63e784dc936ac9debd6f3bbae93fc2ac0b848de1260381fe3a8862667e",
+        "operation": "lossless-1024-rgba-slice-from-9192x7400-master",
+        "sourcePixelRect": {
+          "x": 5120,
+          "y": 7168,
+          "width": 1024,
+          "height": 232
+        },
+        "effectivePixels": 237568,
+        "paddingPixels": 811008
+      }
+    },
+    {
+      "row": 8,
+      "column": 7,
+      "resourcePath": "World/QdaoMaps20261102/dieyun-pass/dieyun-pass-hd4x-20261203/mid-autumn/9fe18621b879207b32d49f9a414054e8b387b08c5b89dacd0810d6fe1c113a74/tiles/r08_c07",
+      "sha256": "d352931c1ea21d95cf2f79512aad1fc2cf36ab5390fde1fb8cbd60abf0c9c42f",
+      "bytes": 143926,
+      "derivedFrom": {
+        "masterSha256": "8e0b9c63e784dc936ac9debd6f3bbae93fc2ac0b848de1260381fe3a8862667e",
+        "operation": "lossless-1024-rgba-slice-from-9192x7400-master",
+        "sourcePixelRect": {
+          "x": 6144,
+          "y": 7168,
+          "width": 1024,
+          "height": 232
+        },
+        "effectivePixels": 237568,
+        "paddingPixels": 811008
+      }
+    },
+    {
+      "row": 8,
+      "column": 8,
+      "resourcePath": "World/QdaoMaps20261102/dieyun-pass/dieyun-pass-hd4x-20261203/mid-autumn/9fe18621b879207b32d49f9a414054e8b387b08c5b89dacd0810d6fe1c113a74/tiles/r08_c08",
+      "sha256": "85e365d72ba368f7c51c7b8dc8723280bfb332b361b863ad3caaeeba7ffd3980",
+      "bytes": 19247,
+      "derivedFrom": {
+        "masterSha256": "8e0b9c63e784dc936ac9debd6f3bbae93fc2ac0b848de1260381fe3a8862667e",
+        "operation": "lossless-1024-rgba-slice-from-9192x7400-master",
+        "sourcePixelRect": {
+          "x": 7168,
+          "y": 7168,
+          "width": 1024,
+          "height": 232
+        },
+        "effectivePixels": 237568,
+        "paddingPixels": 811008
+      }
+    },
+    {
+      "row": 8,
+      "column": 9,
+      "resourcePath": "World/QdaoMaps20261102/dieyun-pass/dieyun-pass-hd4x-20261203/mid-autumn/9fe18621b879207b32d49f9a414054e8b387b08c5b89dacd0810d6fe1c113a74/tiles/r08_c09",
+      "sha256": "265149d454822c2c808720c61f5a4317c0bfda56fc96598ea7b19b6ea52c5dd1",
+      "bytes": 4144,
+      "derivedFrom": {
+        "masterSha256": "8e0b9c63e784dc936ac9debd6f3bbae93fc2ac0b848de1260381fe3a8862667e",
+        "operation": "lossless-1024-rgba-slice-from-9192x7400-master",
+        "sourcePixelRect": {
+          "x": 8192,
+          "y": 7168,
+          "width": 1000,
+          "height": 232
+        },
+        "effectivePixels": 232000,
+        "paddingPixels": 816576
+      }
+    }
+  ]
+}
