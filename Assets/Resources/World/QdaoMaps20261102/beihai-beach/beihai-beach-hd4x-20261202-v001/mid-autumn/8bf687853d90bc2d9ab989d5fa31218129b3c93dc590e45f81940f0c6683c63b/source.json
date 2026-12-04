@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 2,
+  "key": "beihai-beach",
+  "sceneId": 23,
+  "name": "北海沙滩",
+  "revision": "beihai-beach-hd4x-20261202-v001",
+  "appearance": "mid-autumn",
+  "resourceRoot": "World/QdaoMaps20261102/beihai-beach/beihai-beach-hd4x-20261202-v001/mid-autumn/8bf687853d90bc2d9ab989d5fa31218129b3c93dc590e45f81940f0c6683c63b/",
+  "hasAlpha": false,
+  "clientOnly": false,
+  "authoritativeServerRegistered": true,
+  "artStatus": "formal_tiles_overview",
+  "layoutPixels": {
+    "width": 1024,
+    "height": 1024
+  },
+  "layoutSha256": "8bf687853d90bc2d9ab989d5fa31218129b3c93dc590e45f81940f0c6683c63b",
+  "layoutDerivation": "delivered-overview-layout",
+  "worldRect": {
+    "x": 0.0,
+    "y": 0.0,
+    "width": 160.0,
+    "height": 160.0
+  },
+  "effectiveWorldRect": {
+    "x": 0.0,
+    "y": 19.375,
+    "width": 156.25,
+    "height": 140.625
+  },
+  "imageRect": {
+    "x": 0,
+    "y": 0,
+    "width": 8000,
+    "height": 7200
+  },
+  "referenceWidth": 4000,
+  "referenceHeight": 3600,
+  "cellSize": 0.5,
+  "walkmaskColumns": 320,
+  "walkmaskRows": 320,
+  "spawnWorld": {
+    "x": 58.25,
+    "y": 0.0,
+    "z": 78.25
+  },
+  "walkmaskSha256": "c942ce9efe64f9fb588f01980312b63d0bb41cbd1c7ed50b7ea198eb64265b1d",
+  "walkmaskPackedSha256": "0142a02ae51e68e27e6158497d6f6ec9e85130e5405c2da8bb28ca32888ca25a",
+  "maskEncoding": "base64-msb-first-row-major-top-to-bottom",
+  "walkableCellCount": 24925,
+  "sourceMasterPath": "designs/map19-beihai-beach/hd4x-selected-festivals-20261202-v001/mid-autumn/map.png",
+  "sourceMasterSha256": "d0ee17668756f0e21f0eed55b3ccc75f0ade39154c6fd9b19c2971565935afe4",
+  "sourceMasterBytes": 68840625,
+  "runtimeEngineAcceptance": false,
+  "navigationPlanPath": "Docs/VerificationEvidence/beihai-beach-hd4x-20261202-v001/navigation-plan.json",
+  "navigationPlanSha256": "f466483acf60f288830c982556985ae4f236613df873eeb87b46d719366faaba",
+  "sourceImageCommit": "19de5dbefe191d23980c4a03ac5d6ddbaaa2812d",
+  "navigationSha256": "9f28f49c591511040e2c787522b28aff81205057c7f2f9f602998a231cb0bc84",
+  "navigationStatus": "conservative_visible_ground"
+}
