@@ -172,6 +172,7 @@ namespace MmorpgClient.UI.Ugui
                 throw new MissingReferenceException("The qdao uGUI TMP font asset is missing.");
             EnsurePassportUi();
             EnsureAccountSessionUi();
+            EnsureOrientationSettingsUi();
             EnsurePrivacyConsentUi();
             BindEvents();
             BindClientEvents();

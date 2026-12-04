@@ -59,6 +59,7 @@ namespace MmorpgClient.UI.Ugui.TravelPass
 
             var design = QdaoUguiFactory.CreateCenteredRect("DesignRoot", canvasObject.transform,
                 QdaoUguiTheme.DesignWidth, QdaoUguiTheme.DesignHeight);
+            Viewport.UiViewportHost.Attach(canvasObject, design, Viewport.UiViewportLayoutKind.PortraitFitWrapper);
             _window = new TravelPassWindow(design, OpenRechargeMall);
         }
 

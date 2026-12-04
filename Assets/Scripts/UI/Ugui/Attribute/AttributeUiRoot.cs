@@ -279,6 +279,7 @@ namespace MmorpgClient.UI.Ugui.Attribute
             _hudRoot = CreateDesignRoot("HudRoot", _canvasGo.transform);
             QdaoUguiFactory.ConfigureHudCanvas(_hudRoot);
             var windowRoot = CreateDesignRoot("WindowRoot", _canvasGo.transform);
+            Viewport.UiViewportHost.Attach(_canvasGo, windowRoot, Viewport.UiViewportLayoutKind.PortraitFitWrapper);
             var toastRoot = CreateDesignRoot("ToastRoot", _canvasGo.transform);
 
             _entryButton = BattleUiWidgets.CreateFramedTextButton("AttributeEntry", _hudRoot,

@@ -164,6 +164,7 @@ namespace MmorpgClient.UI.Ugui.Pet
             _hudRoot = CreateDesignRoot("HudRoot", _canvasGo.transform);
             QdaoUguiFactory.ConfigureHudCanvas(_hudRoot);
             var windowRoot = CreateDesignRoot("WindowRoot", _canvasGo.transform);
+            Viewport.UiViewportHost.Attach(_canvasGo, windowRoot, Viewport.UiViewportLayoutKind.PortraitFitWrapper);
             // The responsive cultivation page stays at native 1080-height pixels. The legacy
             // 2560-wide HUD canvas scales down at 1920, which would rasterize Text too small
             // before the page compensates its geometry with an inverse local scale.
@@ -180,6 +181,8 @@ namespace MmorpgClient.UI.Ugui.Pet
             cultivationScaler.screenMatchMode = CanvasScaler.ScreenMatchMode.Expand;
             cultivationScaler.referencePixelsPerUnit = 100f;
             var cultivationRoot = CreateDesignRoot("CultivationRoot", _cultivationCanvasGo.transform);
+            Viewport.UiViewportHost.Attach(_cultivationCanvasGo, cultivationRoot, Viewport.UiViewportLayoutKind.PortraitFitWrapper,
+                null, 1920f, 1080f, 1920f);
             var toastRoot = CreateDesignRoot("ToastRoot", _cultivationCanvasGo.transform);
 
             _entryButton = BattleUiWidgets.CreateFramedTextButton("PetEntry", _hudRoot,

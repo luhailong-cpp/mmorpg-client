@@ -48,12 +48,13 @@
   "walkmaskPackedSha256": "0142a02ae51e68e27e6158497d6f6ec9e85130e5405c2da8bb28ca32888ca25a",
   "maskEncoding": "base64-msb-first-row-major-top-to-bottom",
   "walkableCellCount": 24925,
-  "serverNavigationRevision": "beihai-beach-20261128-v001",
   "sourceMasterPath": "designs/map19-beihai-beach/hd4x-selected-festivals-20261202-v001/spring/map.png",
   "sourceMasterSha256": "523fbc6c3bd44861cc40e18f8ec74774066378b0d3b946a41987cb1f1be32ece",
   "sourceMasterBytes": 69143994,
-  "sourceImageWorkingTreeDelivery": true,
   "runtimeEngineAcceptance": false,
-  "navigationPlanPath": "Docs/VerificationEvidence/beihai-beach-20261128-v001/navigation-plan.json",
-  "navigationPlanSha256": "7dc28c9dec62914ed656fdff898d45f7c33334762bfd2d060d6a81861d0596fe"
+  "navigationPlanPath": "Docs/VerificationEvidence/beihai-beach-hd4x-20261202-v001/navigation-plan.json",
+  "navigationPlanSha256": "f466483acf60f288830c982556985ae4f236613df873eeb87b46d719366faaba",
+  "sourceImageCommit": "19de5dbefe191d23980c4a03ac5d6ddbaaa2812d",
+  "navigationSha256": "9f28f49c591511040e2c787522b28aff81205057c7f2f9f602998a231cb0bc84",
+  "navigationStatus": "conservative_visible_ground"
 }

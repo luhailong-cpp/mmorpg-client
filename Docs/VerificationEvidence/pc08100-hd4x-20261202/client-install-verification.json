@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "key": "map08100",
+  "sceneId": 8100,
+  "name": "地图 08100",
+  "revision": "pc08100-hd4x-20261202",
+  "sourceImageCommit": "f247d1205c3c8b331b420940a4db129e20d01562",
+  "remoteLfsReadbackVerified": true,
+  "sourcePackage": "designs/pc-08100-festivals-hd4x-20261202-v001",
+  "readbackReceipt": ".work/pc08100-hd4x-20261202/azure-independent-readback.json",
+  "installedAppearances": {
+    "spring": {
+      "layoutSha256": "78df4bdf415777c39a15f08cb1f853ec9d30088dcbe73ee876982646aee73ef2",
+      "tilesCount": 60,
+      "tilePixels": 1024,
+      "masterPath": "designs/pc-08100-festivals-hd4x-20261202-v001/spring.png",
+      "masterSha256": "ede1b47fbea7fa40cfa06275109f0669a20e3df58c1b53da3910771fa3cb7566"
+    },
+    "mid-autumn": {
+      "layoutSha256": "efffaacdba201ad059e4ee121124857f40544b59cf4691cda783709b2ca67672",
+      "tilesCount": 60,
+      "tilePixels": 1024,
+      "masterPath": "designs/pc-08100-festivals-hd4x-20261202-v001/mid-autumn.png",
+      "masterSha256": "fd58af26c34535a98c6d764fb2b4e131e8fc739211bb234b2e0b7a9e8d52ce5f"
+    }
+  },
+  "navigation": {
+    "planPath": "Docs/VerificationEvidence/pc08100-hd4x-20261202/navigation-plan.json",
+    "planSha256": "6344a5490385325325b78574925b07feeed7a3be04b904dfb59cb9f361c51b44",
+    "walkmaskSha256": "f079852fe1ca0c50383c69e0bf86afa04cd6276ce859c2337d375c8daf2af1ea",
+    "walkmaskPackedSha256": "10c891874ff56ff8dcedae80e3895c3456958d48fbf53ca4617a9ad9a3618fa9",
+    "walkableCellCount": 16892,
+    "columns": 400,
+    "rows": 240
+  },
+  "clientPngCheck": {
+    "mismatches": 0
+  },
+  "cameraBackgroundColorSrgb": [
+    14,
+    12,
+    16
+  ]
+}

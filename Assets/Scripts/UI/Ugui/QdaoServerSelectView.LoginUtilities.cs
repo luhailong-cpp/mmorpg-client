@@ -212,6 +212,7 @@ namespace MmorpgClient.UI.Ugui
             _settingsVolumeValue.text = Mathf.RoundToInt(volume * 100) + "%";
             _settingsFullscreen.SetIsOnWithoutNotify(Application.isPlaying ? Screen.fullScreen
                 : PlayerPrefs.GetInt(FullscreenPreference, Screen.fullScreen ? 1 : 0) != 0);
+            RefreshOrientationSettingsUi();
             _settingsPanel.gameObject.SetActive(true);
             RefreshVisualState(); FocusUtility(_settingsVolumeSlider);
         }

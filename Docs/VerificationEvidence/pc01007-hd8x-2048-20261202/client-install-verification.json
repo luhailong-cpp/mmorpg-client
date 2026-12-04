@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "key": "map01007",
+  "sceneId": 1007,
+  "name": "地图 01007",
+  "revision": "pc01007-hd8x-2048-20261202",
+  "sourceImageCommit": "b6ef27f1bc1464ec3c1845f32deb02d1a0084874",
+  "remoteLfsReadbackVerified": true,
+  "sourcePackage": "designs/pc01007-hd8x/runtime-2048",
+  "readbackReceipt": ".work/pc01007-runtime2048-20261202/azure-independent-readback.json",
+  "installedAppearances": {
+    "spring": {
+      "layoutSha256": "0d0be393cd570c565a10cc69257de86e00fa7be2afcfdd9b32fd9fe851ab3488",
+      "tilesCount": 126,
+      "tilePixels": 2048,
+      "masterPath": "designs/pc01007-hd8x/art/spring-183.png",
+      "masterSha256": "804d091d87d605469639b5c1f4ec5b4a68a793dbdd9557d19a746ea8c23564f2"
+    },
+    "mid-autumn": {
+      "layoutSha256": "ee843f957bcc1540f394348b064c3a6c917bc5668e245ba8bab3fc2e0cf5c80f",
+      "tilesCount": 126,
+      "tilePixels": 2048,
+      "masterPath": "designs/pc01007-hd8x/art/mid-autumn-181.png",
+      "masterSha256": "10b42ae55b8ef40af55940fc453363df4182d087ee4569fdc8005db5cc1459af"
+    }
+  },
+  "navigation": {
+    "planPath": "Docs/VerificationEvidence/pc01007-hd8x-2048-20261202/navigation-plan.json",
+    "planSha256": "708b40714c9e079b07a2b5f64e572cacdd5f8efaee8c363e7c29e53ea034af98",
+    "walkmaskSha256": "b257d7f78dc89335d7c6528c34500c895dd38c4e1b4e70437721754f0fb60830",
+    "walkmaskPackedSha256": "01bfe53d842cc9fe88b9007fffce537555fdd35c0cbebb565f912fb116fa9efe",
+    "walkableCellCount": 12998,
+    "columns": 455,
+    "rows": 292
+  },
+  "clientPngCheck": {
+    "mismatches": 0
+  }
+}

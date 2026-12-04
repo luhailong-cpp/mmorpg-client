@@ -54,13 +54,19 @@ namespace MmorpgClient.UI.Ugui.Battle
 
         private GameObject _canvasGo;
         private RectTransform _hudRoot;      // 主城入口按钮，独立排序 140
+        private RectTransform _windowRoot;
         private GameObject _battleLayerGo;   // 全屏底 + 战斗屏
         private RectTransform _battleRoot;
+        private Image _arenaArtImage;
         private RectTransform _bannerRoot;   // 场景非阻断轻量战果浮条层（无暗罩、不挡场景操作）
         private RectTransform _modalResultRoot;
         private RectTransform _modalPopupRoot;
+        private RectTransform _toastRoot;
         private Image _modalDim;
         private TMP_Text _toastText;
+
+        /// <summary>播片期间延后方向切换，待当前回合播放完毕再触发，保护 AckTurnPlayed 契约。</summary>
+        public bool IsSwitchDeferred => _playing;
 
         private UiTextButton _entryButton;
         private BattleEntryMode _entryMode = BattleEntryMode.Battle;   // 「战斗」入口当前的用途(见 DecideEntryMode)
@@ -159,6 +165,7 @@ namespace MmorpgClient.UI.Ugui.Battle
             }
             Instance = this;
             MmorpgClient.Game.UiDomainEvents.ToastRequested += HandleToastRequested;
+            Viewport.ViewportProfileService.DeferSwitchPredicate = () => Instance != null && Instance.IsSwitchDeferred;
         }
 
         private void Update()
@@ -236,7 +243,11 @@ namespace MmorpgClient.UI.Ugui.Battle
             _spectatePanel?.Hide();
             _battleScreen?.Dispose();
             _battleScreen = null;
-            if (Instance == this) Instance = null;
+            if (Instance == this)
+            {
+                Viewport.ViewportProfileService.DeferSwitchPredicate = null;
+                Instance = null;
+            }
         }
 
         private void UnbindGameClient()
@@ -457,7 +468,7 @@ namespace MmorpgClient.UI.Ugui.Battle
             // 层级(兄弟顺序即绘制顺序):HUD < 战斗全屏 < 模态 < toast
             _hudRoot = CreateDesignRoot("HudRoot", _canvasGo.transform);
             QdaoUguiFactory.ConfigureHudCanvas(_hudRoot);
-            var windowRoot = CreateDesignRoot("WindowRoot", _canvasGo.transform);
+            _windowRoot = CreateDesignRoot("WindowRoot", _canvasGo.transform);
 
             _battleLayerGo = new GameObject("BattleLayer", typeof(RectTransform));
             var battleLayerRect = (RectTransform)_battleLayerGo.transform;
@@ -471,9 +482,9 @@ namespace MmorpgClient.UI.Ugui.Battle
                 // Ground pixels and unit feet share this fixed design rectangle.
                 // Filling the expanding screen instead would move the platforms
                 // beneath the units at aspect ratios other than 2560:1080.
-                var art = QdaoUguiFactory.CreateImage("BattleArenaArt", _battleRoot,
+                _arenaArtImage = QdaoUguiFactory.CreateImage("BattleArenaArt", _battleRoot,
                     0f, 0f, QdaoUguiTheme.DesignWidth, QdaoUguiTheme.DesignHeight, arenaBackground);
-                art.preserveAspect = true;
+                _arenaArtImage.preserveAspect = true;
                 BattleUiWidgets.CreateStretchPanel(
                     "BattleBackdropShade", _battleRoot, BattleUiStyle.BattleBackdropShade);
             }
@@ -492,7 +503,7 @@ namespace MmorpgClient.UI.Ugui.Battle
             _modalResultRoot = CreateDesignRoot("ResultRoot", modalRect);
             _modalPopupRoot = CreateDesignRoot("PopupRoot", modalRect);
 
-            var toastRoot = CreateDesignRoot("ToastRoot", _canvasGo.transform);
+            _toastRoot = CreateDesignRoot("ToastRoot", _canvasGo.transform);
 
             // ── 内容 ──
             _entryButton = BattleUiWidgets.CreateFramedTextButton("BattleEntry", _hudRoot,
@@ -522,9 +533,9 @@ namespace MmorpgClient.UI.Ugui.Battle
             _reportEntryButton.SetVisible(false);
             WorldHudNavigation.Register(WorldHudEntry.BattleReport, _reportEntryButton.Rect, _reportEntryButton.Button, _reportEntryButton.Label);
 
-            _queuePanel = new BattleQueuePanel(this, windowRoot);
-            _spectatePanel = new SpectatePanel(this, windowRoot);
-            _reportPanel = new BattleReportPanel(this, windowRoot);
+            _queuePanel = new BattleQueuePanel(this, _windowRoot);
+            _spectatePanel = new SpectatePanel(this, _windowRoot);
+            _reportPanel = new BattleReportPanel(this, _windowRoot);
             _battleScreen = new BattleScreen(this, _battleRoot);
             _characterDetailsButton = CreateDetailsButton("BattleCharacterDetails", CharacterDetailsRect, UiText.Get(UiTextIds.UI_BATTLE_0018), () =>
             {
@@ -542,12 +553,85 @@ namespace MmorpgClient.UI.Ugui.Battle
                 OnOpenTrialJournalFromResult);
             _challengePopup = new BattleChallengePopup(this, _modalPopupRoot);
 
-            _toastText = QdaoUguiFactory.CreateText("Toast", toastRoot,
+            _toastText = QdaoUguiFactory.CreateText("Toast", _toastRoot,
                 ToastRect.x, ToastRect.y, ToastRect.width, ToastRect.height,
                 string.Empty, 26f, QdaoUguiTheme.Cream, TextAlignmentOptions.Center);
 
             _battleLayerGo.SetActive(false);
+            Viewport.UiViewportHost.Attach(_canvasGo, null, Viewport.UiViewportLayoutKind.NativeDual, HandleBattleViewportApplied);
             RefreshModalDim();
+        }
+
+        private void HandleBattleViewportApplied(Viewport.ViewportSnapshot snapshot)
+        {
+            if (_battleRoot == null) return;
+            bool portrait = snapshot.IsPortrait;
+            float w = portrait ? BattlePortraitProfile.DesignWidth : QdaoUguiTheme.DesignWidth;
+            float h = portrait ? BattlePortraitProfile.DesignHeight : QdaoUguiTheme.DesignHeight;
+
+            _battleRoot.sizeDelta = new Vector2(w, h);
+            _battleRoot.localScale = UnityEngine.Vector3.one;
+
+            if (_arenaArtImage != null)
+            {
+                var rt = _arenaArtImage.rectTransform;
+                if (portrait)
+                {
+                    // 竖屏下按高度等比铺满全屏（左右外延不露黑边），居中展示云台核心战斗区
+                    float fillW = h * (QdaoUguiTheme.DesignWidth / QdaoUguiTheme.DesignHeight);
+                    rt.anchoredPosition = new Vector2((w - fillW) * 0.5f, 0f);
+                    rt.sizeDelta = new Vector2(fillW, h);
+                }
+                else
+                {
+                    rt.anchoredPosition = Vector2.zero;
+                    rt.sizeDelta = new Vector2(QdaoUguiTheme.DesignWidth, QdaoUguiTheme.DesignHeight);
+                }
+            }
+
+            if (_characterDetailsButton != null && _petDetailsButton != null)
+            {
+                if (portrait)
+                {
+                    float lift = Mathf.Max(0f, snapshot.LogicalSafeBottomInsetPx);
+                    _characterDetailsButton.Rect.anchoredPosition = new Vector2(654f, -(1368f - lift));
+                    _characterDetailsButton.Rect.sizeDelta = new Vector2(186f, 54f);
+                    _petDetailsButton.Rect.anchoredPosition = new Vector2(854f, -(1368f - lift));
+                    _petDetailsButton.Rect.sizeDelta = new Vector2(192f, 54f);
+                }
+                else
+                {
+                    _characterDetailsButton.Rect.anchoredPosition = new Vector2(CharacterDetailsRect.x, -CharacterDetailsRect.y);
+                    _characterDetailsButton.Rect.sizeDelta = new Vector2(CharacterDetailsRect.width, CharacterDetailsRect.height);
+                    _petDetailsButton.Rect.anchoredPosition = new Vector2(PetDetailsRect.x, -PetDetailsRect.y);
+                    _petDetailsButton.Rect.sizeDelta = new Vector2(PetDetailsRect.width, PetDetailsRect.height);
+                }
+            }
+
+            // 排队/战报/结算/挑战弹窗与 Toast 层在竖屏下按安全区等比适配，横屏维持 1.0 原生尺寸
+            ApplyModalRootFit(_windowRoot, snapshot);
+            ApplyModalRootFit(_bannerRoot, snapshot);
+            ApplyModalRootFit(_modalResultRoot, snapshot);
+            ApplyModalRootFit(_modalPopupRoot, snapshot);
+            ApplyModalRootFit(_toastRoot, snapshot);
+
+            _battleScreen?.ApplyOrientationLayout(snapshot);
+        }
+
+        private static void ApplyModalRootFit(RectTransform root, Viewport.ViewportSnapshot snapshot)
+        {
+            if (root == null) return;
+            root.sizeDelta = new Vector2(QdaoUguiTheme.DesignWidth, QdaoUguiTheme.DesignHeight);
+            if (!snapshot.IsPortrait)
+            {
+                root.localScale = UnityEngine.Vector3.one;
+                root.anchoredPosition = Vector2.zero;
+                return;
+            }
+            float availW = Mathf.Max(320f, BattlePortraitProfile.DesignWidth - 32f);
+            float scale = Mathf.Clamp(availW / 2000f, 0.40f, 1f);
+            root.localScale = new UnityEngine.Vector3(scale, scale, 1f);
+            root.anchoredPosition = Vector2.zero;
         }
 
         private UiTextButton CreateDetailsButton(string name, Rect rect, string label, UnityEngine.Events.UnityAction open)

@@ -126,6 +126,7 @@ namespace MmorpgClient.UI.Ugui.Tournament
             scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
             scaler.referenceResolution = new Vector2(TournamentArtCatalog.DesignWidth, TournamentArtCatalog.DesignHeight);
             scaler.screenMatchMode = CanvasScaler.ScreenMatchMode.Expand;
+            Viewport.UiViewportHost.Attach(canvasGo, null, Viewport.UiViewportLayoutKind.NativeDual);
 
             var hudDesign = QdaoUguiFactory.CreateCenteredRect("TournamentHudDesign", canvasGo.transform, 2560f, 1080f);
             _hud = QdaoUguiFactory.CreateStretch("TournamentHudRoot", hudDesign, Vector4.zero);

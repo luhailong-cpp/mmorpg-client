@@ -64,6 +64,7 @@ namespace MmorpgClient.UI.Ugui.Jubaozhai
             scaler.referenceResolution = new Vector2(2560, 1080);
             scaler.screenMatchMode = CanvasScaler.ScreenMatchMode.Expand;
             var design = QdaoUguiFactory.CreateCenteredRect("DesignRoot", canvasObject.transform, 2560, 1080);
+            Viewport.UiViewportHost.Attach(canvasObject, design, Viewport.UiViewportLayoutKind.PortraitFitWrapper);
             _hud = QdaoUguiFactory.CreateStretch("HudRoot", design, Vector4.zero);
             QdaoUguiFactory.ConfigureHudCanvas(_hud);
             var entry = GameplayUiArt.Button(_hud, UiText.Get(UiTextIds.UI_JUBAOZHAI_0271), EntryX, EntryY,

@@ -112,6 +112,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             scaler.screenMatchMode = CanvasScaler.ScreenMatchMode.Expand;
 
             var design = QdaoUguiFactory.CreateCenteredRect("DesignRoot", canvasObject.transform, 2560, 1080);
+            Viewport.UiViewportHost.Attach(canvasObject, null, Viewport.UiViewportLayoutKind.NativeDual);
             _hud = QdaoUguiFactory.CreateStretch("HudRoot", design, Vector4.zero);
             QdaoUguiFactory.ConfigureHudCanvas(_hud);
             _safeRoot = QdaoUguiFactory.CreateStretch("CityNpcSafeArea", canvasObject.transform, Vector4.zero);

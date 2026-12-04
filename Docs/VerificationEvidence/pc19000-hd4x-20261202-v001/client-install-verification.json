@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "key": "map19000",
+  "sceneId": 19000,
+  "name": "地图 19000",
+  "revision": "pc19000-hd4x-20261202-v001",
+  "sourceImageCommit": "9df0595e2cfe519d544f5dd6a61846db0b30b0a8",
+  "sourcePackage": "designs/pc-19000-festivals-hd4x-20261202-v001",
+  "azureReadbackReceipt": ".work/pc19000-hd4x/azure-independent-readback.json",
+  "azureVerifiedFileCount": 152,
+  "azureVerifiedLfsPaths": 105,
+  "machineHandoffNote": "59-file machine handoff archive (host-native sources, references, scripts) pending GitHub pull verification.",
+  "installedAppearances": {
+    "spring": {
+      "edition": "spring-442",
+      "layoutSha256": "ae57682a355301b0edf5a293e450c224802d4d596d44785fee7668f6d393c4ce",
+      "tilesCount": 49,
+      "masterPixels": [
+        7094,
+        7094
+      ]
+    },
+    "mid-autumn": {
+      "edition": "mid-autumn-440",
+      "layoutSha256": "5ce185c3afa380344d998daef51979aa7c5150509326a579f85e322fe3dc06bc",
+      "tilesCount": 49,
+      "masterPixels": [
+        7094,
+        7094
+      ]
+    }
+  },
+  "navigation": {
+    "planPath": "Docs/VerificationEvidence/pc19000-hd4x-20261202-v001/navigation-plan.json",
+    "planSha256": "0d7c2d1e34a2fa76c96aada70dc4136b5eb5453818f92577bfebe2c242274736",
+    "walkmaskSha256": "a39ca9423e20743cee7213abd6b33e49030fe7f2911f37f153bea954c86f0dd9",
+    "walkmaskPackedSha256": "82a23aba29f16ff7d348d0ea9c100f357c919a2eaffd5266352b5dd8dd1ee599",
+    "walkableCellCount": 22503,
+    "columns": 324,
+    "rows": 324,
+    "componentCount": 1,
+    "outsideEffectiveCells": 0
+  },
+  "clientPngCheck": {
+    "checked": 100,
+    "mismatches": 0,
+    "metaIssues": 0
+  }
+}

@@ -92,6 +92,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             scaler.referenceResolution = new Vector2(QdaoUguiTheme.DesignWidth, QdaoUguiTheme.DesignHeight);
             scaler.screenMatchMode = CanvasScaler.ScreenMatchMode.Expand;
             var design = QdaoUguiFactory.CreateCenteredRect("DesignRoot", canvasObject.transform, 2560, 1080);
+            Viewport.UiViewportHost.Attach(canvasObject, design, Viewport.UiViewportLayoutKind.PortraitFitWrapper);
             _hud = QdaoUguiFactory.CreateStretch("HudRoot", design, Vector4.zero);
             QdaoUguiFactory.ConfigureHudCanvas(_hud);
             _entry = GameplayUiArt.Button(_hud, "地图", BattleUiStyle.HudEntryX, BattleUiStyle.HudEntryY(7),
@@ -803,7 +804,6 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                         map.SceneConfigId == 20000 ? "飞瀑水车映重檐，太极中庭连石桥、临水亭与南北石阶。" :
                         map.SceneConfigId == 18000 ? "冰瀑雪崖绕云峰，双石像雪池沿盘山石阶贯通圆台、浮空石径与山顶道祠。" :
                         map.SceneConfigId == 19002 ? "清溪双桥贯通望星阁圆台、西岸商街月洞门、西北山门与东南作坊院，春节与中秋双景自在游历。" :
-                        map.SceneConfigId == 19003 ? "弯渠木石双桥贯通东侧主院与西南药圃小院，春节与中秋双景自在游历。" :
                         map.SceneConfigId == 23000 ? "海湾木码头与白沙滩连牌坊石阶、西崖古道及多层椰林石屋院落，春节与中秋双景自在游历。" :
                         map.SceneConfigId == 23007 ? "海湾木栈码头与沙滩连三层山坡石阶，贯通西岸盘道、南北渔舍院坪与东坡村巷，春节与中秋双景自在游历。" :
                         map.SceneConfigId == 24000 ? "梯田水陌间蜿蜒土道贯通西北入口与南侧出口，春节与中秋双景自在游历。" :

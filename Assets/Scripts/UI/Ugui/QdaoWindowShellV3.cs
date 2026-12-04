@@ -8,7 +8,7 @@ namespace MmorpgClient.UI.Ugui
 {
     using Transform = UnityEngine.Transform;
 
-    /// <summary>1:1 无字精装宣纸母壳类型（对应 Assets/Resources/UI/Ugui/WindowShellsV3/layout.json）。</summary>
+    /// <summary>1:1 无字精装宣纸母壳类型（横版对应 WindowShellsV3/layout.json，竖版对应 WindowShellsV3/Portrait/portrait_layout.json）。</summary>
     public enum QdaoWindowShellKind
     {
         CoreWide,
@@ -16,6 +16,9 @@ namespace MmorpgClient.UI.Ugui
         FestivalSpring,
         ArenaScroll,
         CoreHub,
+        PortraitCoreTall,
+        PortraitShopTreasure,
+        PortraitDialogCompact,
     }
 
     /// <summary>
@@ -104,12 +107,43 @@ namespace MmorpgClient.UI.Ugui
                 0.38370f, 0.06116f, 0.24239f, 0.06116f,
                 0.95136f, 0.09786f, 0.05543f, 0.10398f,
                 0.07609f, 0.12742f, 0.85380f, 0.78491f),
+            QdaoWindowShellKind.PortraitCoreTall => new ShellMetrics(
+                "UI/Ugui/WindowShellsV3/Portrait/portrait_core_tall_shell", 0.68197f,
+                0.33065f, 0.04524f, 0.35276f, 0.03633f,
+                0.90905f, 0.06340f, 0.09347f, 0.06374f,
+                0.15879f, 0.09801f, 0.69347f, 0.83208f),
+            QdaoWindowShellKind.PortraitShopTreasure => new ShellMetrics(
+                "UI/Ugui/WindowShellsV3/Portrait/portrait_shop_treasure_shell", 0.65592f,
+                0.31494f, 0.05132f, 0.38716f, 0.04013f,
+                0.92277f, 0.06447f, 0.09930f, 0.06513f,
+                0.18556f, 0.12566f, 0.64694f, 0.77171f),
+            QdaoWindowShellKind.PortraitDialogCompact => new ShellMetrics(
+                "UI/Ugui/WindowShellsV3/Portrait/portrait_dialog_compact_shell", 0.90750f,
+                0.31710f, 0.06064f, 0.36693f, 0.05139f,
+                0.91846f, 0.08325f, 0.08154f, 0.07400f,
+                0.14383f, 0.14697f, 0.70668f, 0.76876f),
             _ => new ShellMetrics(
                 "UI/Ugui/WorldHudV3/core_hub_shell", 1.51574f,
                 0.34695f, 0.05787f, 0.31882f, 0.06904f,
                 0.93269f, 0.09036f, 0.05626f, 0.08528f,
                 0.10500f, 0.14800f, 0.79000f, 0.76000f),
         };
+
+        /// <summary>按当前方向自动把横版母壳种类映射为对应竖版母壳种类。</summary>
+        public static QdaoWindowShellKind ResolveForMode(QdaoWindowShellKind landscapeKind, Viewport.UiOrientationMode mode)
+        {
+            if (mode != Viewport.UiOrientationMode.Portrait) return landscapeKind;
+            return landscapeKind switch
+            {
+                QdaoWindowShellKind.ShopTreasure => QdaoWindowShellKind.PortraitShopTreasure,
+                QdaoWindowShellKind.FestivalSpring => QdaoWindowShellKind.PortraitShopTreasure,
+                QdaoWindowShellKind.CoreHub => QdaoWindowShellKind.PortraitDialogCompact,
+                QdaoWindowShellKind.PortraitCoreTall => QdaoWindowShellKind.PortraitCoreTall,
+                QdaoWindowShellKind.PortraitShopTreasure => QdaoWindowShellKind.PortraitShopTreasure,
+                QdaoWindowShellKind.PortraitDialogCompact => QdaoWindowShellKind.PortraitDialogCompact,
+                _ => QdaoWindowShellKind.PortraitCoreTall
+            };
+        }
 
         public static Sprite LoadSprite(QdaoWindowShellKind kind)
         {

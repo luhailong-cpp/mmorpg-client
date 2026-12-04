@@ -1,0 +1,315 @@
+{
+  "schemaVersion": 2,
+  "mapId": "wulong-cavern",
+  "sceneId": 28,
+  "name": "五龙窟",
+  "revision": "map20-wulong-hd-20261202-v003",
+  "sourceImageCommit": "1bd7e992cebd962d8208806c7cee8e455923c071",
+  "sourcePackage": "designs/map20-wulong-selected-festivals-20261202-hd-v003",
+  "hasAlpha": false,
+  "worldRect": {
+    "x": 0.0,
+    "y": 0.0,
+    "width": 160.0,
+    "height": 96.0
+  },
+  "effectiveWorldRect": {
+    "x": 0.0,
+    "y": 12.125,
+    "width": 146.78125,
+    "height": 83.875
+  },
+  "imageRect": {
+    "x": 0,
+    "y": 0,
+    "width": 9394,
+    "height": 5368
+  },
+  "canvasPixels": [
+    10240,
+    6144
+  ],
+  "referenceWidth": 4697,
+  "referenceHeight": 2684,
+  "cellSize": 0.5,
+  "walkmaskColumns": 320,
+  "walkmaskRows": 192,
+  "spawnPixel": [
+    4992.0,
+    2560.0
+  ],
+  "spawnWorld": {
+    "x": 78.0,
+    "y": 0.0,
+    "z": 56.0
+  },
+  "segmentationMethod": "1:1 pixel-verified HD neutral/spring-89/midautumn-86/midautumn-87 ochre dirt-path extraction (alpha==255, zero 3-edition festival overlap, zero blue water/cliff/purple rock overhangs, single spawn-connected component)",
+  "walkableCellCount": 9446,
+  "componentCount": 1,
+  "walkmaskSha256": "9395d982fe64ae8ee0929217fadf5bc6703c613d7ced1bd761ab05de69d6e56c",
+  "walkmaskPackedSha256": "bdbd86c293bfc00c9defe83977b3a15f0ecbb4868458b1c4ac9137bfcf81d949",
+  "landmarks": {
+    "中央主岔道（出生点）": {
+      "pixel": [
+        4992.0,
+        2560.0
+      ],
+      "world": {
+        "x": 78.0,
+        "y": 0.0,
+        "z": 56.0
+      },
+      "component": 0
+    },
+    "西南入口土道": {
+      "pixel": [
+        768.0,
+        3392.0
+      ],
+      "world": {
+        "x": 12.0,
+        "y": 0.0,
+        "z": 43.0
+      },
+      "component": 0
+    },
+    "南端最外环道": {
+      "pixel": [
+        4352.0,
+        4704.0
+      ],
+      "world": {
+        "x": 68.0,
+        "y": 0.0,
+        "z": 22.5
+      },
+      "component": 0
+    },
+    "东南水池外环": {
+      "pixel": [
+        7296.0,
+        3200.0
+      ],
+      "world": {
+        "x": 114.0,
+        "y": 0.0,
+        "z": 46.0
+      },
+      "component": 0
+    },
+    "西北上坡道": {
+      "pixel": [
+        3392.0,
+        1536.0
+      ],
+      "world": {
+        "x": 53.0,
+        "y": 0.0,
+        "z": 72.0
+      },
+      "component": 0
+    },
+    "北端洞台西口": {
+      "pixel": [
+        4352.0,
+        928.0
+      ],
+      "world": {
+        "x": 68.0,
+        "y": 0.0,
+        "z": 81.5
+      },
+      "component": 0
+    },
+    "东侧洞口高台": {
+      "pixel": [
+        8832.0,
+        2176.0
+      ],
+      "world": {
+        "x": 138.0,
+        "y": 0.0,
+        "z": 62.0
+      },
+      "component": 0
+    }
+  },
+  "blockedProbes": {
+    "西南水池": {
+      "pixel": [
+        2048.0,
+        3328.0
+      ],
+      "world": {
+        "x": 32.0,
+        "y": 0.0,
+        "z": 44.0
+      },
+      "server": {
+        "x": 44.0,
+        "y": 32.0,
+        "z": 0.0
+      }
+    },
+    "中央主水潭": {
+      "pixel": [
+        4224.0,
+        3328.0
+      ],
+      "world": {
+        "x": 66.0,
+        "y": 0.0,
+        "z": 44.0
+      },
+      "server": {
+        "x": 44.0,
+        "y": 66.0,
+        "z": 0.0
+      }
+    },
+    "北侧双节供品台": {
+      "pixel": [
+        5632.0,
+        896.0
+      ],
+      "world": {
+        "x": 88.0,
+        "y": 0.0,
+        "z": 82.0
+      },
+      "server": {
+        "x": 82.0,
+        "y": 88.0,
+        "z": 0.0
+      }
+    },
+    "中央孤岛双节区": {
+      "pixel": [
+        5632.0,
+        1792.0
+      ],
+      "world": {
+        "x": 88.0,
+        "y": 0.0,
+        "z": 68.0
+      },
+      "server": {
+        "x": 68.0,
+        "y": 88.0,
+        "z": 0.0
+      }
+    },
+    "东北悬崖黑底": {
+      "pixel": [
+        8704.0,
+        4096.0
+      ],
+      "world": {
+        "x": 136.0,
+        "y": 0.0,
+        "z": 32.0
+      },
+      "server": {
+        "x": 32.0,
+        "y": 136.0,
+        "z": 0.0
+      }
+    },
+    "右侧补边": {
+      "pixel": [
+        9728.0,
+        3072.0
+      ],
+      "world": {
+        "x": 152.0,
+        "y": 0.0,
+        "z": 48.0
+      },
+      "server": {
+        "x": 48.0,
+        "y": 152.0,
+        "z": 0.0
+      }
+    },
+    "底侧补边": {
+      "pixel": [
+        5120.0,
+        5760.0
+      ],
+      "world": {
+        "x": 80.0,
+        "y": 0.0,
+        "z": 6.0
+      },
+      "server": {
+        "x": 6.0,
+        "y": 80.0,
+        "z": 0.0
+      }
+    },
+    "中左水沟悬崖（原v002越界修复）": {
+      "pixel": [
+        3584.0,
+        2816.0
+      ],
+      "world": {
+        "x": 56.0,
+        "y": 0.0,
+        "z": 52.0
+      },
+      "server": {
+        "x": 52.0,
+        "y": 56.0,
+        "z": 0.0
+      }
+    },
+    "北侧岩壁（原v002越界修复）": {
+      "pixel": [
+        4352.0,
+        768.0
+      ],
+      "world": {
+        "x": 68.0,
+        "y": 0.0,
+        "z": 84.0
+      },
+      "server": {
+        "x": 84.0,
+        "y": 68.0,
+        "z": 0.0
+      }
+    },
+    "北池东北水体（原v002越界修复）": {
+      "pixel": [
+        4480.0,
+        1536.0
+      ],
+      "world": {
+        "x": 70.0,
+        "y": 0.0,
+        "z": 72.0
+      },
+      "server": {
+        "x": 72.0,
+        "y": 70.0,
+        "z": 0.0
+      }
+    },
+    "东南水池北岸（原v002越界修复）": {
+      "pixel": [
+        6528.0,
+        3072.0
+      ],
+      "world": {
+        "x": 102.0,
+        "y": 0.0,
+        "z": 48.0
+      },
+      "server": {
+        "x": 48.0,
+        "y": 102.0,
+        "z": 0.0
+      }
+    }
+  }
+}

@@ -62,6 +62,8 @@ namespace MmorpgClient.UI.Ugui.Battle
         private static (Vector2 position, float depthYPixels) GetPlacement(bool teamIsMine, int slot)
         {
             slot = NormalizeSlot(slot);
+            if (Viewport.ViewportProfileService.IsPortrait)
+                return BattlePortraitProfile.GetSlotPlacement(teamIsMine, slot);
             if (s_layout == null)
                 s_layout = Resources.Load<BattleFormationLayout>(BattleFormationLayout.ResourcePath);
             if (s_layout != null) return s_layout.GetPlacement(teamIsMine, slot);
@@ -73,13 +75,18 @@ namespace MmorpgClient.UI.Ugui.Battle
         public static float SlotScale(bool teamIsMine, int slot) => DepthScale(GetPlacement(teamIsMine, slot).depthYPixels);
 
         /// <summary>按脚底 y 算深度缩放:基准 <see cref="DepthScaleReferenceY"/> 为 1.0,每往上 1px 缩 <see cref="DepthScalePerPixel"/>。</summary>
-        public static float DepthScale(float footY) => 1f - (DepthScaleReferenceY - footY) * DepthScalePerPixel;
+        public static float DepthScale(float footY)
+            => Viewport.ViewportProfileService.IsPortrait
+                ? BattlePortraitProfile.DepthScale(footY)
+                : 1f - (DepthScaleReferenceY - footY) * DepthScalePerPixel;
 
         /// <summary>后排主人的宝宝站同列前排，前排主人的预留宝宝位略靠近对方。</summary>
         public static Vector2 PetSlotPosition(bool teamIsMine, int ownerSlot)
         {
             if (IsBackRow(ownerSlot)) return SlotPosition(teamIsMine, Column(ownerSlot));
-            var offset = teamIsMine ? new Vector2(-30f, -25f) : new Vector2(35f, 8f);
+            var offset = Viewport.ViewportProfileService.IsPortrait
+                ? BattlePortraitProfile.PetReserveOffset(teamIsMine)
+                : (teamIsMine ? new Vector2(-30f, -25f) : new Vector2(35f, 8f));
             return SlotPosition(teamIsMine, ownerSlot) + offset;
         }
 

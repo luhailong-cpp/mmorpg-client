@@ -95,6 +95,7 @@ namespace MmorpgClient.UI.Ugui.Tournament
             scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
             scaler.referenceResolution = new Vector2(DesignW, DesignH);
             scaler.screenMatchMode = CanvasScaler.ScreenMatchMode.Expand;
+            Viewport.UiViewportHost.Attach(canvasGo, null, Viewport.UiViewportLayoutKind.NativeDual);
 
             _safeRoot = QdaoUguiFactory.CreateStretch("SafeRoot", canvasGo.transform, Vector4.zero);
 

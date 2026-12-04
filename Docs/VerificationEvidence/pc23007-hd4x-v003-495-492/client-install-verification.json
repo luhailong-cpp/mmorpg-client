@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "key": "map23007",
+  "sceneId": 23007,
+  "name": "地图 23007",
+  "revision": "pc23007-hd4x-v003-495-492",
+  "sourceImageCommit": null,
+  "remoteLfsReadbackVerified": false,
+  "sourcePackage": "designs/pc-23007-hd4x-20261202-v003",
+  "readbackReceipt": "designs/pc-23007-hd4x-20261202-v003/delivery-manifest.json",
+  "installedAppearances": {
+    "spring": {
+      "layoutSha256": "454668a506250b74a0f40d84a286f1c920ffbcfacf5f028fabcb72609f2c032d",
+      "tilesCount": 80,
+      "tilePixels": 2048,
+      "masterPath": "designs/pc-23007-hd4x-20261202-v003/art/master-495.png",
+      "masterSha256": "92b5703696315ba0d39a9b4f80319d367f82032d3a3c4030083174ea968f90b8"
+    },
+    "mid-autumn": {
+      "layoutSha256": "88ad8352d1686f3acf9439c35434547b86c75a166453d46e434fbd981907bbc6",
+      "tilesCount": 80,
+      "tilePixels": 2048,
+      "masterPath": "designs/pc-23007-hd4x-20261202-v003/art/master-492.png",
+      "masterSha256": "b44358a5c8d279e378f0ff35de28f0049556fc7e0422e71f1350d6cf5f0e0951"
+    }
+  },
+  "navigation": {
+    "planPath": "Docs/VerificationEvidence/pc23007-hd4x-v003-495-492/navigation-plan.json",
+    "planSha256": "de4211db6ebf943aec01d834fcae75123917d506c2dafd36c21fced3fd033650",
+    "walkmaskSha256": "6a2bcf9c88edf045bcd5c0c84c57b6a36bd354ebe1745557e64e3ddd71c25f89",
+    "walkmaskPackedSha256": "119975ae4f9ef1c47b1ddbaabfa38b7a39d7da6b072d8f449d19267f7d272443",
+    "walkableCellCount": 44545,
+    "columns": 512,
+    "rows": 640
+  },
+  "clientPngCheck": {
+    "mismatches": 0
+  }
+}

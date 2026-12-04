@@ -101,6 +101,17 @@ namespace MmorpgClient.World.Tianyong
             }
         }
 
+        public static readonly Color Map08100DeepRockClearColor = new Color32(14, 12, 16, 255);
+
+        public static Color? ResolveSceneBackgroundColorOverride(uint sceneConfigId)
+            => sceneConfigId == 8100u ? Map08100DeepRockClearColor : (Color?)null;
+
+        public void SetSceneBackgroundColorOverride(Color? backgroundColorOverride)
+        {
+            if (_camera == null || !backgroundColorOverride.HasValue) return;
+            _camera.backgroundColor = backgroundColorOverride.Value;
+        }
+
         public void SetTheme(TianyongTheme theme)
             => SetTheme(theme, TianyongPaintedCity.IsEnabledFor(theme, TianyongMapConfig.LoadDefault()));
 
@@ -253,13 +264,31 @@ namespace MmorpgClient.World.Tianyong
         /// Keeps the view inside the map. Top-down, the visible half-extents
         /// are subtracted so the painting's edge never enters the frame; the
         /// isometric view only keeps a small margin as before.
+        /// In portrait aspect (&lt; 1.0), applies gentle orthographic zoom-out compensation
+        /// so horizontal world visibility retains ~62% of 16:9 width without ever exposing map edges.
         /// </summary>
         private float FitZoomToPainting(float size)
         {
-            if (!_topDown || _camera == null) return size;
+            if (_camera == null) return size;
+            float adjusted = ApplyPortraitAspectCompensation(size, _camera.aspect);
+            if (!_topDown) return adjusted;
             var largestSize = Mathf.Min(_bounds.height * 0.5f,
                 _bounds.width * 0.5f / Mathf.Max(0.1f, _camera.aspect));
-            return Mathf.Min(size, largestSize);
+            return Mathf.Min(adjusted, largestSize);
+        }
+
+        /// <summary>
+        /// 竖屏正交视野补偿纯函数（横屏 aspect >= 1.0 时原样返回，零影响既有横屏画面）：
+        /// 竖屏窄宽高比下按 16:9 基准保留 ~62% 水平视野，受 _zoomMax 与 FitZoomToPainting 边界双重钳制。
+        /// </summary>
+        public float ApplyPortraitAspectCompensation(float requestedSize, float aspect)
+        {
+            if (aspect >= 1f || aspect <= 0.01f) return requestedSize;
+            const float landscapeBaselineAspect = 16f / 9f;
+            const float portraitHorizontalRetention = 0.62f;
+            float clampedAspect = Mathf.Max(0.42f, aspect);
+            float factor = Mathf.Max(1f, (landscapeBaselineAspect * portraitHorizontalRetention) / clampedAspect);
+            return Mathf.Clamp(requestedSize * factor, MinimumZoom, Mathf.Max(_zoomMax, requestedSize * 2.2f));
         }
 
         private Vector3 ClampFocus(Vector3 world, float orthographicSize)

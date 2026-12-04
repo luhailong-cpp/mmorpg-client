@@ -8,8 +8,14 @@ namespace MmorpgClient.Editor.Tianyong
     {
         private void OnPreprocessTexture()
         {
-            if (!assetPath.StartsWith("Assets/Resources/World/Tianyong/Npcs/Sprites/",
-                    System.StringComparison.Ordinal)) return;
+            var isNpcSprite = assetPath.StartsWith("Assets/Resources/World/Tianyong/Npcs/Sprites/",
+                System.StringComparison.Ordinal);
+            var isPureQPetSprite = assetPath.StartsWith("Assets/Resources/World/Pets/QdaoPureQPets20261203/",
+                System.StringComparison.Ordinal);
+            var isRigPortrait = assetPath.StartsWith("Assets/Resources/World/Characters/2DRig/",
+                System.StringComparison.Ordinal) && assetPath.EndsWith("_portrait.png",
+                System.StringComparison.Ordinal);
+            if (!isNpcSprite && !isPureQPetSprite && !isRigPortrait) return;
             var importer = (TextureImporter)assetImporter;
             importer.textureType = TextureImporterType.Default;
             importer.textureShape = TextureImporterShape.Texture2D;

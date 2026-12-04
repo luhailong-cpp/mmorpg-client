@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "key": "palace-gallery",
+  "sceneId": 16,
+  "name": "宫观阶台",
+  "revision": "palace-gallery-hd4-20261202-v001",
+  "sourceImageCommit": "25f75604623cbdb5903354c6a21752477961d8a8",
+  "sourcePackage": "designs/pc-20000-palace-gallery-458-457-hd4-v001",
+  "azureReadbackReceipt": ".work/pc-20000-palace-hd4/azure-final-readback.json",
+  "azureVerifiedFileCount": 147,
+  "azureVerifiedLfsPaths": 127,
+  "installedAppearances": {
+    "spring": {
+      "edition": "spring-458",
+      "layoutSha256": "0e0141dfe307b1626d5b2e373d768c05e1169a56f585d2687452d6c3b99f634b",
+      "tilesCount": 60,
+      "masterPixels": [
+        8798,
+        5720
+      ]
+    },
+    "mid-autumn": {
+      "edition": "mid-autumn-457",
+      "layoutSha256": "fe30a9f16ceb5e5bd49a708d306e132e8925f471b8bb3ef2243be0278c5897bd",
+      "tilesCount": 60,
+      "masterPixels": [
+        8804,
+        5720
+      ]
+    }
+  },
+  "navigation": {
+    "planPath": "Docs/VerificationEvidence/palace-gallery-hd4-20261202-v001/navigation-plan.json",
+    "planSha256": "7e6dde35ed73a4b4fb13ecbd61b8dd67a0830ea22fe0baea7a6717bacf4e32c1",
+    "walkmaskSha256": "539a3a584306543c7545304a863806053164fab6160516f3c9ffad356319ae0e",
+    "walkmaskPackedSha256": "3123a1a3103443c96569c4a3250860dbce3cc0b800d35b6bf79cf1ec5aed9267",
+    "walkableCellCount": 42365,
+    "componentCount": 1,
+    "outsideEffectiveCells": 0
+  },
+  "clientPngCheck": {
+    "checked": 122,
+    "mismatches": 0,
+    "metaIssues": 0
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "key": "wulong-cavern",
+  "sceneId": 28,
+  "name": "五龙窟",
+  "revision": "map20-wulong-hd-20261202-v003",
+  "sourceImageCommit": "1bd7e992cebd962d8208806c7cee8e455923c071",
+  "sourcePackage": "designs/map20-wulong-selected-festivals-20261202-hd-v003",
+  "azureReadbackReceipt": ".work/map20-wulong-hd-v003-9394x5368-20261202-azure-readback-fc6zypz3/verified-from-azure.json",
+  "azureVerifiedFileCount": 225,
+  "azureVerifiedLfsPaths": 194,
+  "installedAppearances": {
+    "spring": {
+      "edition": "spring-89",
+      "layoutSha256": "291de1a4868b2b8dece5ed2fddf6b988fc3e4a0d602d69c72b29772973d3f7c5",
+      "tilesCount": 60,
+      "masterPixels": [
+        9394,
+        5368
+      ]
+    },
+    "mid-autumn": {
+      "edition": "midautumn-86",
+      "layoutSha256": "08b1d2e98ab836e05809e9c5b9ebec442dec01f0036613ad28c1f996af6f2d6f",
+      "tilesCount": 60,
+      "masterPixels": [
+        9394,
+        5368
+      ]
+    }
+  },
+  "navigation": {
+    "planPath": "Docs/VerificationEvidence/map20-wulong-hd-20261202-v003/navigation-plan.json",
+    "planSha256": "6a99df6407c6ced283a06986bd14f5dde4f6f7101013813d672e10d56b42f98b",
+    "walkmaskSha256": "9395d982fe64ae8ee0929217fadf5bc6703c613d7ced1bd761ab05de69d6e56c",
+    "walkmaskPackedSha256": "bdbd86c293bfc00c9defe83977b3a15f0ecbb4868458b1c4ac9137bfcf81d949",
+    "walkableCellCount": 9446,
+    "componentCount": 1,
+    "threeEditionFestivalOverlapCells": 0,
+    "alphaBelow255Cells": 0,
+    "blueWaterOverhangCells": 0,
+    "purpleRockOverhangCells": 0
+  },
+  "clientPngCheck": {
+    "checked": 122,
+    "mismatches": 0,
+    "metaIssues": 0
+  }
+}

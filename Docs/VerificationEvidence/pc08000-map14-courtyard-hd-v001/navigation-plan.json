@@ -2454,5 +2454,8 @@
         896.0
       ]
     }
-  ]
+  ],
+  "revision": "pc08000-map14-courtyard-hd-v001",
+  "sourceImageCommit": "fafbd08d2affae0f68e494ba45cd1559ccb86bfb",
+  "sourcePackage": "designs/pc08000-map14-courtyard-hd-v001"
 }

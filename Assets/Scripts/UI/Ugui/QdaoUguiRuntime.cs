@@ -60,6 +60,9 @@ namespace MmorpgClient.UI.Ugui
                         $"Resources/{PrefabResourcePath}.prefab has no QdaoServerSelectView component.");
                 view.name = "QdaoServerSelectUgui";
 
+                var contentRoot = instance.transform.Find("ContentRoot") as RectTransform;
+                Viewport.UiViewportHost.Attach(root, contentRoot, Viewport.UiViewportLayoutKind.PortraitFitWrapper);
+
                 view.Initialize(app);
                 Debug.Log("[AppBootstrap] uGUI server-select vertical slice active");
                 return new QdaoUguiRuntime(root, view);

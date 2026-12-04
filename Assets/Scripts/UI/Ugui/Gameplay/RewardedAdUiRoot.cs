@@ -29,9 +29,11 @@ namespace MmorpgClient.UI.Ugui.Gameplay
         private IRewardedAdBridge _bridge = NullRewardedAdBridge.Instance;
         private string _adUnitId = string.Empty;
 
+        private RectTransform _design;
         private RectTransform _hud;
         private Button _slot1HudButton;
         private GameObject _confirmOverlay;
+        private bool _confirmBuiltPortrait;
         private TMP_Text _confirmTitle;
         private TMP_Text _confirmBody;
         private TMP_Text _confirmBalance;
@@ -70,9 +72,9 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             scaler.referenceResolution = new Vector2(QdaoUguiTheme.DesignWidth, QdaoUguiTheme.DesignHeight);
             scaler.screenMatchMode = CanvasScaler.ScreenMatchMode.Expand;
 
-            var design = QdaoUguiFactory.CreateCenteredRect("DesignRoot", canvasObject.transform,
+            _design = QdaoUguiFactory.CreateCenteredRect("DesignRoot", canvasObject.transform,
                 QdaoUguiTheme.DesignWidth, QdaoUguiTheme.DesignHeight);
-            _hud = QdaoUguiFactory.CreateStretch("HudRoot", design, Vector4.zero);
+            _hud = QdaoUguiFactory.CreateStretch("HudRoot", _design, Vector4.zero);
             QdaoUguiFactory.ConfigureHudCanvas(_hud);
 
             // Slot 1 独立主城悬浮入口（无版号小游戏百宝阁隐藏时依然可用；首审默认 enabled=0 时整块隐藏）
@@ -85,17 +87,82 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             AttachVideoBadge(_slot1HudButton.transform, 28f);
             _slot1HudButton.gameObject.SetActive(false);
 
-            BuildConfirmOverlay(design);
+            Viewport.UiViewportHost.Attach(canvasObject, _design, Viewport.UiViewportLayoutKind.NativeDual, HandleViewportApplied);
+            BuildConfirmOverlay(_design, Viewport.ViewportProfileService.IsPortrait);
             _hud.gameObject.SetActive(false);
         }
 
-        private void BuildConfirmOverlay(RectTransform design)
+        private void HandleViewportApplied(Viewport.ViewportSnapshot snapshot)
         {
+            if (_design == null || _confirmBuiltPortrait == snapshot.IsPortrait) return;
+            bool wasOpen = _confirmOverlay != null && _confirmOverlay.activeSelf;
+            uint slot = _pendingSlotId;
+            if (_confirmOverlay != null)
+            {
+                if (Application.isPlaying) Destroy(_confirmOverlay);
+                else DestroyImmediate(_confirmOverlay);
+                _confirmOverlay = null;
+            }
+            BuildConfirmOverlay(_design, snapshot.IsPortrait);
+            if (wasOpen && slot != 0u && CanShowSlot(slot, out var view))
+            {
+                _confirmOverlay.SetActive(true);
+                RefreshConfirmDialog(view);
+            }
+        }
+
+        private void BuildConfirmOverlay(RectTransform design, bool portrait)
+        {
+            _confirmBuiltPortrait = portrait;
             var overlay = QdaoUguiFactory.CreateStretch("RewardedAdConfirmOverlay", design, Vector4.zero);
             var shade = overlay.gameObject.AddComponent<Image>();
             shade.color = new Color(0.025f, 0.10f, 0.08f, 0.72f);
             shade.raycastTarget = true;
             overlay.gameObject.AddComponent<GameplayInputBlocker>();
+
+            if (portrait)
+            {
+                var frameP = QdaoUguiFactory.CreateCenteredRect("RewardedAdConfirmFrame", overlay, 860f, 948f);
+                var shellP = QdaoWindowShellV3.MountCenteredOnFrame(
+                    frameP, 860f, 948f, QdaoWindowShellKind.PortraitDialogCompact, 948f,
+                    $"{RewardedAdModel.VideoBadgeText} {RewardedAdModel.DialogTitleText}", CloseConfirmDialog,
+                    shellObjectName: "RewardedAdShellV3",
+                    titleObjectName: "RewardedAdConfirmTitle",
+                    closeButtonName: "RewardedAdClaspClose",
+                    titleFontMax: 30f, titleFontMin: 18f);
+                if (shellP.Mounted) _confirmTitle = shellP.TitleText;
+                else
+                {
+                    GameplayUiArt.Art(frameP, "main_frame", 0f, 0f, 860f, 948f);
+                    _confirmTitle = GameplayUiArt.Text(frameP, $"{RewardedAdModel.VideoBadgeText} {RewardedAdModel.DialogTitleText}",
+                        80f, 40f, 700f, 54f, 32f, GameplayUiArt.Ink, alignment: TextAlignmentOptions.Center);
+                    _confirmTitle.fontStyle = FontStyles.Bold;
+                    _confirmTitle.raycastTarget = false;
+                }
+
+                float px = 148f;
+                float pw = 564f;
+                _confirmBody = GameplayUiArt.Text(frameP, string.Empty, px, 176f, pw, 250f, 26f, GameplayUiArt.Ink, wrap: true);
+                _confirmBody.raycastTarget = false;
+                _confirmBalance = GameplayUiArt.Text(frameP, string.Empty, px, 450f, pw, 54f, 24f, GameplayUiArt.Muted);
+                _confirmBalance.raycastTarget = false;
+                _confirmStatus = GameplayUiArt.Text(frameP, string.Empty, px, 514f, pw, 54f, 22f, GameplayUiArt.Muted);
+                _confirmStatus.raycastTarget = false;
+
+                // 等权同等显眼的双按钮（竖屏 ≥88px 拇指高度，严守 Apple 2.1 与零诱导红线）
+                var cancelBtnP = GameplayUiArt.Button(frameP, RewardedAdModel.CancelButtonText,
+                    px, 686f, 270f, 88f, CloseConfirmDialog, primary: false, fontSize: 25f);
+                cancelBtnP.name = "RewardedAdConfirmCancel";
+
+                _confirmWatchBtn = GameplayUiArt.Button(frameP, RewardedAdModel.ConfirmWatchButtonText,
+                    px + 294f, 686f, 270f, 88f, HandleConfirmWatchClicked, primary: true, fontSize: 25f);
+                _confirmWatchBtn.name = "RewardedAdConfirmWatch";
+                _confirmWatchLabel = _confirmWatchBtn.GetComponentInChildren<TMP_Text>(true);
+
+                _confirmOverlay = overlay.gameObject;
+                _confirmOverlay.SetActive(false);
+                return;
+            }
 
             var frame = QdaoUguiFactory.CreateCenteredRect("RewardedAdConfirmFrame", overlay, 880f, 500f);
             var shell = QdaoWindowShellV3.MountCenteredOnFrame(

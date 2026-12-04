@@ -65,22 +65,26 @@ namespace MmorpgClient.UI.Ugui.Battle
         }
 
         private readonly RectTransform _ringRoot;
+        private readonly Image _ringBaseImage;
         private readonly RectTransform _autoRoot;
         private readonly List<UiTextButton> _buttons = new List<UiTextButton>();
+        private readonly List<Image> _autoFrames = new List<Image>();
         private readonly List<UiTextButton> _autoButtons = new List<UiTextButton>();
         private bool _visible = true;
         private bool _autoMode;
+        private bool _portraitMode;
 
         public bool AutoMode => _autoMode;
         public bool IsVisible => _visible;
+        public bool IsPortraitMode => _portraitMode;
 
         public BattleCommandRing(UnityEngine.Transform parent, Action<BattleCommand> onCommand, Action<AutoBattleCommand> onAutoCommand)
         {
             _ringRoot = QdaoUguiFactory.CreateRect("CommandRing", parent, CenterX - RingSize * 0.5f, CenterY - RingSize * 0.5f, RingSize, RingSize);
             var ringSprite = BattleArtCatalog.LoadUiSprite("command_ring");
-            var baseImage = QdaoUguiFactory.CreateImage("RingBase", _ringRoot, 0f, 0f, RingSize, RingSize, ringSprite ?? BattleArtCatalog.CircleSprite);
-            baseImage.preserveAspect = true;
-            if (ringSprite == null) baseImage.color = new Color(0.16f, 0.12f, 0.08f, 0.75f);
+            _ringBaseImage = QdaoUguiFactory.CreateImage("RingBase", _ringRoot, 0f, 0f, RingSize, RingSize, ringSprite ?? BattleArtCatalog.CircleSprite);
+            _ringBaseImage.preserveAspect = true;
+            if (ringSprite == null) _ringBaseImage.color = new Color(0.16f, 0.12f, 0.08f, 0.75f);
 
             var plateSprite = BattleArtCatalog.CircleSprite;
             for (int i = 0; i < Labels.Length; i++)
@@ -117,9 +121,98 @@ namespace MmorpgClient.UI.Ugui.Battle
                 button.Label.fontStyle = FontStyles.Bold;
                 button.Button.onClick.AddListener(() => onAutoCommand?.Invoke(command));
                 frame.raycastTarget = false; // 金框先建即在按钮之下,只做底
+                _autoFrames.Add(frame);
                 _autoButtons.Add(button);
             }
             _autoRoot.gameObject.SetActive(false);
+        }
+
+        /// <summary>在横屏圆环（2560×1080 右下）与竖屏底部 4+3 大拇指双排指令栏（1080×1920）之间零重建切换。</summary>
+        public void ApplyOrientationLayout(bool portrait)
+        {
+            _portraitMode = portrait;
+            if (_ringRoot == null || _autoRoot == null) return;
+
+            if (portrait)
+            {
+                _ringRoot.anchoredPosition = Vector2.zero;
+                _ringRoot.sizeDelta = new Vector2(BattlePortraitProfile.DesignWidth, BattlePortraitProfile.DesignHeight);
+                if (_ringBaseImage != null) _ringBaseImage.gameObject.SetActive(false);
+
+                for (int i = 0; i < _buttons.Count; i++)
+                {
+                    var rect = BattlePortraitProfile.CommandButtonRect(i);
+                    var btn = _buttons[i];
+                    btn.Rect.anchoredPosition = new Vector2(rect.x, -rect.y);
+                    btn.Rect.sizeDelta = new Vector2(rect.width, rect.height);
+                    btn.Plate.preserveAspect = false;
+                    BattleRoundCounter.ApplyNineSlice(btn.Plate, "button_9slice");
+                    btn.Label.fontSize = 30f;
+                    btn.Label.alignment = TextAlignmentOptions.Center;
+                    btn.Label.rectTransform.anchorMin = Vector2.zero;
+                    btn.Label.rectTransform.anchorMax = Vector2.one;
+                    btn.Label.rectTransform.offsetMin = Vector2.zero;
+                    btn.Label.rectTransform.offsetMax = Vector2.zero;
+                }
+
+                _autoRoot.sizeDelta = new Vector2(BattlePortraitProfile.DesignWidth, BattlePortraitProfile.DesignHeight);
+                for (int i = 0; i < _autoButtons.Count; i++)
+                {
+                    var rect = BattlePortraitProfile.AutoKeyRect(i);
+                    if (i < _autoFrames.Count && _autoFrames[i] != null)
+                    {
+                        var fr = _autoFrames[i].rectTransform;
+                        fr.anchoredPosition = new Vector2(rect.x - 4f, -(rect.y - 4f));
+                        fr.sizeDelta = new Vector2(rect.width + 8f, rect.height + 8f);
+                    }
+                    var btn = _autoButtons[i];
+                    btn.Rect.anchoredPosition = new Vector2(rect.x, -rect.y);
+                    btn.Rect.sizeDelta = new Vector2(rect.width, rect.height);
+                    btn.Label.fontSize = 30f;
+                    btn.Label.alignment = TextAlignmentOptions.Center;
+                    btn.Label.rectTransform.anchorMin = Vector2.zero;
+                    btn.Label.rectTransform.anchorMax = Vector2.one;
+                    btn.Label.rectTransform.offsetMin = Vector2.zero;
+                    btn.Label.rectTransform.offsetMax = Vector2.zero;
+                }
+            }
+            else
+            {
+                _ringRoot.anchoredPosition = new Vector2(CenterX - RingSize * 0.5f, -(CenterY - RingSize * 0.5f));
+                _ringRoot.sizeDelta = new Vector2(RingSize, RingSize);
+                if (_ringBaseImage != null) _ringBaseImage.gameObject.SetActive(true);
+
+                var plateSprite = BattleArtCatalog.CircleSprite;
+                for (int i = 0; i < _buttons.Count; i++)
+                {
+                    var rect = ButtonRect(i);
+                    float x = rect.x - (CenterX - RingSize * 0.5f);
+                    float y = rect.y - (CenterY - RingSize * 0.5f);
+                    var btn = _buttons[i];
+                    btn.Rect.anchoredPosition = new Vector2(x, -y);
+                    btn.Rect.sizeDelta = new Vector2(ButtonSize, ButtonSize);
+                    btn.Plate.sprite = plateSprite;
+                    btn.Plate.type = Image.Type.Simple;
+                    btn.Plate.preserveAspect = true;
+                    btn.Label.fontSize = 26f;
+                }
+
+                _autoRoot.sizeDelta = new Vector2(QdaoUguiTheme.DesignWidth, QdaoUguiTheme.DesignHeight);
+                for (int i = 0; i < _autoButtons.Count; i++)
+                {
+                    var rect = AutoKeyRect(i);
+                    if (i < _autoFrames.Count && _autoFrames[i] != null)
+                    {
+                        var fr = _autoFrames[i].rectTransform;
+                        fr.anchoredPosition = new Vector2(rect.x - 4f, -(rect.y - 4f));
+                        fr.sizeDelta = new Vector2(AutoButtonSize + 8f, AutoButtonSize + 8f);
+                    }
+                    var btn = _autoButtons[i];
+                    btn.Rect.anchoredPosition = new Vector2(rect.x, -rect.y);
+                    btn.Rect.sizeDelta = new Vector2(AutoButtonSize, AutoButtonSize);
+                    btn.Label.fontSize = 24f;
+                }
+            }
         }
 
         public void SetVisible(bool visible)

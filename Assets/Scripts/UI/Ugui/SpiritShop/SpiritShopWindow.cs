@@ -39,11 +39,17 @@ namespace MmorpgClient.UI.Ugui.SpiritShop
         private const float ContentWidth = FrameWidth - 112f;
         private const float ContentHeight = 594f;
 
+        private const float PortraitFrameWidth = 1024f;
+        private const float PortraitFrameHeight = 1560f;
+
         private static readonly Color DangerInk = QdaoUguiTheme.Html("#A94735");
         private static readonly Color GoldAccent = QdaoUguiTheme.Html("#B8893A");
         private static readonly Color FocusTint = new Color(0.99f, 0.96f, 0.87f, 1f);
         private static readonly Color CardTint = new Color(0.97f, 0.94f, 0.86f, 0.96f);
 
+        private readonly bool _portraitMode;
+        private readonly float _viewWidth;
+        private readonly float _viewHeight;
         private readonly RectTransform _root, _frame, _contentHost, _confirmOverlay, _confirmChoiceHost;
         private readonly TMP_Text _diamondText, _bindDiamondText, _statusText;
         private readonly TMP_Text _confirmTitle, _confirmBody, _confirmNotice;
@@ -66,13 +72,15 @@ namespace MmorpgClient.UI.Ugui.SpiritShop
 
         public RectTransform Root => _root;
         public bool IsVisible => _root != null && _root.gameObject.activeSelf;
+        public bool IsPortrait => _portraitMode;
         public uint ActiveTab => _activeTab;
         public uint FocusedGoodsId => _focusedGoodsId;
 
         public event Action Closed;
 
-        public SpiritShopWindow(UnityEngine.Transform parent, Action openRechargeAction = null, Action openAfkPassAction = null)
+        public SpiritShopWindow(UnityEngine.Transform parent, Action openRechargeAction = null, Action openAfkPassAction = null, bool portraitMode = false)
         {
+            _portraitMode = portraitMode;
             _openRechargeAction = openRechargeAction;
             _openAfkPassAction = openAfkPassAction;
 
@@ -84,6 +92,179 @@ namespace MmorpgClient.UI.Ugui.SpiritShop
             shade.raycastTarget = true;
             _root.gameObject.AddComponent<GameplayInputBlocker>();
 
+            var rechargeSprite = LoadOptionalSkin("ui/btn_recharge_gold");
+            var confirmBuySprite = LoadOptionalSkin("ui/btn_buy_primary");
+            uint[] tabIds =
+            {
+                SpiritShopModels.TabStarterPacks,
+                SpiritShopModels.TabAdvancement,
+                SpiritShopModels.TabAppearanceAndConvenience,
+                SpiritShopModels.TabFestival,
+            };
+
+            if (_portraitMode)
+            {
+                _frame = QdaoUguiFactory.CreateCenteredRect("SpiritShopFrame", _root, PortraitFrameWidth, PortraitFrameHeight);
+                var pShell = QdaoWindowShellV3.MountCenteredOnFrame(
+                    _frame, PortraitFrameWidth, PortraitFrameHeight, QdaoWindowShellKind.PortraitShopTreasure, PortraitFrameHeight,
+                    UiText.Get(UiTextIds.UI_SPIRITSHOP_0001), Hide,
+                    shellObjectName: "SpiritShopFrameBg",
+                    titleObjectName: "SpiritShopTitleText",
+                    closeButtonName: CloseButtonName,
+                    titleFontMax: 40f, titleFontMin: 22f);
+
+                Rect inner;
+                if (pShell.Mounted)
+                {
+                    var m = QdaoWindowShellV3.GetMetrics(QdaoWindowShellKind.PortraitShopTreasure);
+                    inner = new Rect(
+                        pShell.ShellRect.x + pShell.ShellRect.width * m.ParchmentNx,
+                        pShell.ShellRect.y + pShell.ShellRect.height * m.ParchmentNy,
+                        pShell.ShellRect.width * m.ParchmentNw,
+                        pShell.ShellRect.height * m.ParchmentNh);
+                }
+                else
+                {
+                    CreateSkinOrFallbackArt(_frame, "SpiritShopFrameBg", "ui/window_frame", "main_frame", 0f, 0f, PortraitFrameWidth, PortraitFrameHeight);
+                    var fallbackClose = Button(_frame, UiText.Get(UiTextIds.COMMON_CLOSE), PortraitFrameWidth - 130f, 24f, 106f, 68f, Hide, fontSize: 26f);
+                    fallbackClose.name = CloseButtonName;
+                    inner = new Rect(70f, 150f, PortraitFrameWidth - 140f, PortraitFrameHeight - 230f);
+                }
+
+                float ix = inner.x + 8f;
+                float iw = inner.width - 16f;
+                float iy = inner.y + 8f;
+
+                _diamondText = Text(_frame, UiText.Get(UiTextIds.UI_SPIRITSHOP_0002), ix, iy, iw * 0.56f, 38f, 25f, Ink);
+                _diamondText.name = "SpiritShopDiamondBalance";
+                _diamondText.fontStyle = FontStyles.Bold;
+                _diamondText.enableAutoSizing = true;
+                _diamondText.fontSizeMin = 18f;
+                _diamondText.fontSizeMax = 25f;
+                _diamondText.raycastTarget = false;
+
+                _bindDiamondText = Text(_frame, UiText.Get(UiTextIds.UI_SPIRITSHOP_0003), ix, iy + 38f, iw * 0.58f, 34f, 19f, Muted);
+                _bindDiamondText.name = "SpiritShopBindDiamondBalance";
+                _bindDiamondText.enableAutoSizing = true;
+                _bindDiamondText.fontSizeMin = 14f;
+                _bindDiamondText.fontSizeMax = 19f;
+                _bindDiamondText.raycastTarget = false;
+
+                float refreshW = 104f;
+                float rechargeW = 152f;
+                float actionRight = ix + iw;
+                var refreshBtnP = Button(_frame, UiText.Get(UiTextIds.UI_BATTLE_0456), actionRight - refreshW, iy + 6f, refreshW, 56f,
+                    () => _client?.RequestInfo(force: true), fontSize: 22f);
+                refreshBtnP.name = RefreshButtonName;
+
+                _rechargeButton = rechargeSprite != null
+                    ? CreateOptionalButton(_frame, RechargeButtonName, UiText.Get(UiTextIds.UI_SPIRITSHOP_0004),
+                        actionRight - refreshW - 8f - rechargeW, iy + 6f, rechargeW, 56f, rechargeSprite, HandleRechargeClicked, Ink, 22f)
+                    : Button(_frame, UiText.Get(UiTextIds.UI_SPIRITSHOP_0004),
+                        actionRight - refreshW - 8f - rechargeW, iy + 6f, rechargeW, 56f, HandleRechargeClicked, primary: true, fontSize: 22f);
+                _rechargeButton.name = RechargeButtonName;
+
+                _adSupplyButton = Button(_frame, MmorpgClient.Game.RewardedAd.RewardedAdModel.EntryButtonText,
+                    ix, iy + 78f, iw, 50f, () =>
+                    {
+                        RewardedAdUiRoot.Instance?.OpenConfirmForSlot(
+                            MmorpgClient.Game.RewardedAd.RewardedAdModel.DefaultSlotId,
+                            0u, string.Empty,
+                            ok => { if (ok) _client?.RequestInfo(force: true); });
+                    }, primary: false, fontSize: 18f);
+                _adSupplyButton.name = "SpiritShopRewardedAdSupply";
+                RewardedAdUiRoot.AttachVideoBadge(_adSupplyButton.transform, 24f);
+                _adSupplyButton.gameObject.SetActive(false);
+
+                float tabsY = iy + 82f;
+                float tabGap = 8f;
+                float tabW = Mathf.Floor((iw - tabGap * 3f) / 4f);
+                for (int i = 0; i < tabIds.Length; i++)
+                {
+                    uint capturedTab = tabIds[i];
+                    var btn = Button(_frame, SpiritShopModels.TabName(capturedTab), ix + i * (tabW + tabGap), tabsY, tabW, 64f,
+                        () => SelectTab(capturedTab), key: "tab_normal", fontSize: 22f);
+                    btn.name = "SpiritShopTab_" + capturedTab.ToString(CultureInfo.InvariantCulture);
+                    if (capturedTab == SpiritShopModels.TabFestival) btn.gameObject.SetActive(false);
+                    _tabButtons[i] = btn;
+                }
+
+                float bodyY = tabsY + 74f;
+                float statusH = 54f;
+                float bodyH = Mathf.Max(320f, inner.yMax - bodyY - statusH - 12f);
+                QdaoWindowShellV3.CreatePaperCard(_frame, "SpiritShopContentBg", ix, bodyY, iw, bodyH, CardTint);
+                _contentHost = QdaoUguiFactory.CreateRect("SpiritShopContentHost", _frame, ix + 12f, bodyY + 12f, iw - 24f, bodyH - 24f);
+                _viewWidth = iw - 24f;
+                _viewHeight = bodyH - 24f;
+
+                _statusText = Text(_frame, "", ix, inner.yMax - statusH - 4f, iw, statusH, 21f, Muted);
+                _statusText.name = "SpiritShopStatus";
+                _statusText.enableAutoSizing = true;
+                _statusText.fontSizeMin = 15f;
+                _statusText.fontSizeMax = 21f;
+                _statusText.raycastTarget = false;
+
+                // 竖屏二次确认浮层（1:1 PortraitDialogCompact 母壳 + 底部拇指三键）
+                _confirmOverlay = QdaoUguiFactory.CreateStretch("SpiritShopConfirmOverlay", _root, Vector4.zero);
+                _confirmOverlay.gameObject.SetActive(false);
+                var modalDimP = _confirmOverlay.gameObject.AddComponent<Image>();
+                modalDimP.color = new Color(0.02f, 0.06f, 0.05f, 0.78f);
+                modalDimP.raycastTarget = true;
+
+                var modalFrameP = QdaoUguiFactory.CreateCenteredRect("SpiritShopConfirmFrame", _confirmOverlay, 880f, 970f);
+                var confirmShellP = QdaoWindowShellV3.MountCenteredOnFrame(
+                    modalFrameP, 880f, 970f, QdaoWindowShellKind.PortraitDialogCompact, 970f,
+                    UiText.Get(UiTextIds.UI_GAMEPLAY_1035), CloseConfirmModal,
+                    shellObjectName: "SpiritShopConfirmBg",
+                    titleObjectName: "SpiritShopConfirmTitle",
+                    closeButtonName: "SpiritShopConfirmClose",
+                    titleFontMax: 34f, titleFontMin: 20f);
+                if (confirmShellP.Mounted)
+                {
+                    _confirmTitle = confirmShellP.TitleText;
+                }
+                else
+                {
+                    CreateSkinOrFallbackArt(modalFrameP, "SpiritShopConfirmBg", "ui/window_frame", "main_frame", 0f, 0f, 880f, 970f);
+                    _confirmTitle = Text(modalFrameP, UiText.Get(UiTextIds.UI_GAMEPLAY_1035), 56f, 32f, 768f, 52f, 34f, Ink, alignment: TextAlignmentOptions.Center);
+                    _confirmTitle.raycastTarget = false;
+                }
+
+                float mx = 148f;
+                float mw = 584f;
+                _confirmBody = Text(modalFrameP, "", mx, 166f, mw, 210f, 25f, Ink, wrap: true);
+                _confirmBody.raycastTarget = false;
+
+                _confirmChoiceHost = QdaoUguiFactory.CreateRect("SpiritShopConfirmChoices", modalFrameP, mx, 386f, mw, 210f);
+                _confirmChoiceHost.gameObject.SetActive(false);
+
+                _confirmNotice = Text(modalFrameP, "", mx, 608f, mw, 92f, 22f, DangerInk, wrap: true);
+                _confirmNotice.raycastTarget = false;
+
+                var cancelBtnP = Button(modalFrameP, UiText.Get(UiTextIds.COMMON_CANCEL), mx, 718f, 174f, 84f, CloseConfirmModal, fontSize: 25f);
+                cancelBtnP.name = ConfirmCancelButtonName;
+
+                Action confirmRechargeClickP = () =>
+                {
+                    CloseConfirmModal();
+                    HandleRechargeClicked();
+                };
+                _confirmRechargeButton = rechargeSprite != null
+                    ? CreateOptionalButton(modalFrameP, ConfirmRechargeButtonName, UiText.Get(UiTextIds.UI_SPIRITSHOP_0005), mx + 186f, 718f, 190f, 84f,
+                        rechargeSprite, confirmRechargeClickP, Ink, 23f)
+                    : Button(modalFrameP, UiText.Get(UiTextIds.UI_SPIRITSHOP_0005), mx + 186f, 718f, 190f, 84f, confirmRechargeClickP, fontSize: 23f);
+                _confirmRechargeButton.name = ConfirmRechargeButtonName;
+
+                _confirmBuyButton = confirmBuySprite != null
+                    ? CreateOptionalButton(modalFrameP, ConfirmBuyButtonName, UiText.Get(UiTextIds.UI_GAMEPLAY_1035), mx + 388f, 718f, 196f, 84f,
+                        confirmBuySprite, ExecuteConfirmBuy, Cream, 25f)
+                    : Button(modalFrameP, UiText.Get(UiTextIds.UI_GAMEPLAY_1035), mx + 388f, 718f, 196f, 84f, ExecuteConfirmBuy, primary: true, fontSize: 25f);
+                _confirmBuyButton.name = ConfirmBuyButtonName;
+                return;
+            }
+
+            _viewWidth = ContentWidth - 36f;
+            _viewHeight = ContentHeight - 36f;
             _frame = QdaoUguiFactory.CreateCenteredRect("SpiritShopFrame", _root, FrameWidth, FrameHeight);
             var shell = QdaoWindowShellV3.MountCenteredOnFrame(
                 _frame, FrameWidth, FrameHeight, QdaoWindowShellKind.ShopTreasure, 1044f,
@@ -136,7 +317,6 @@ namespace MmorpgClient.UI.Ugui.SpiritShop
             RewardedAdUiRoot.AttachVideoBadge(_adSupplyButton.transform, 24f);
             _adSupplyButton.gameObject.SetActive(false);
 
-            var rechargeSprite = LoadOptionalSkin("ui/btn_recharge_gold");
             _rechargeButton = rechargeSprite != null
                 ? CreateOptionalButton(_frame, RechargeButtonName, UiText.Get(UiTextIds.UI_SPIRITSHOP_0004), 1326f, 90f, 230f, 52f, rechargeSprite, HandleRechargeClicked, Ink, 25f)
                 : Button(_frame, UiText.Get(UiTextIds.UI_SPIRITSHOP_0004), 1326f, 90f, 230f, 52f, HandleRechargeClicked, primary: true, fontSize: 25f);
@@ -146,13 +326,6 @@ namespace MmorpgClient.UI.Ugui.SpiritShop
             refreshBtn.name = RefreshButtonName;
 
             // 顶部分页：1 首套提速 / 2 精进配套 / 3 外观便利 / 4 节庆特惠（平时无限时商品自动隐藏）
-            uint[] tabIds =
-            {
-                SpiritShopModels.TabStarterPacks,
-                SpiritShopModels.TabAdvancement,
-                SpiritShopModels.TabAppearanceAndConvenience,
-                SpiritShopModels.TabFestival,
-            };
             for (int i = 0; i < tabIds.Length; i++)
             {
                 uint capturedTab = tabIds[i];
@@ -221,7 +394,6 @@ namespace MmorpgClient.UI.Ugui.SpiritShop
                 : Button(modalFrame, UiText.Get(UiTextIds.UI_SPIRITSHOP_0005), 320f, 518f, 250f, 74f, confirmRechargeClick, fontSize: 26f);
             _confirmRechargeButton.name = ConfirmRechargeButtonName;
 
-            var confirmBuySprite = LoadOptionalSkin("ui/btn_buy_primary");
             _confirmBuyButton = confirmBuySprite != null
                 ? CreateOptionalButton(modalFrame, ConfirmBuyButtonName, UiText.Get(UiTextIds.UI_GAMEPLAY_1035), 596f, 518f, 300f, 74f,
                     confirmBuySprite, ExecuteConfirmBuy, Cream, 28f)
@@ -386,8 +558,8 @@ namespace MmorpgClient.UI.Ugui.SpiritShop
         {
             _countdownLabels.Clear();
             Clear(_contentHost);
-            float viewW = ContentWidth - 36f;
-            float viewH = ContentHeight - 36f;
+            float viewW = _viewWidth;
+            float viewH = _viewHeight;
 
             if (_client == null || !_client.IsSupported)
             {
@@ -453,7 +625,7 @@ namespace MmorpgClient.UI.Ugui.SpiritShop
                 return;
             }
 
-            const float cardHeight = 166f;
+            float cardHeight = _portraitMode ? 214f : 166f;
             const float cardGap = 14f;
             for (int i = 0; i < items.Count; i++)
             {
@@ -576,6 +748,93 @@ namespace MmorpgClient.UI.Ugui.SpiritShop
             card.raycastTarget = false;
 
             var iconSprite = ResolveGoodsIcon(goods);
+            if (_portraitMode)
+            {
+                var iconImgP = QdaoUguiFactory.CreateImage("Icon", card.transform, 14f, 16f, 92f, 92f, iconSprite);
+                iconImgP.preserveAspect = true;
+                iconImgP.raycastTarget = false;
+
+                float pTextX = 118f;
+                float pTextW = Mathf.Max(220f, w - pTextX - 14f);
+                string pDisplayName = string.IsNullOrWhiteSpace(goods.Name) ? UiText.Format(UiTextIds.UI_SPIRITSHOP_0018, goods.GoodsId) : goods.Name;
+                if (!string.IsNullOrWhiteSpace(goods.BadgeText))
+                    pDisplayName += $"  [{goods.BadgeText}]";
+                else if (focused)
+                    pDisplayName += UiText.Get(UiTextIds.UI_SPIRITSHOP_0019);
+                string pDiscountTag = SpiritShopModels.ComputeDiscountLabel(goods.UnitPrice, goods.OriginalPrice);
+                if (!string.IsNullOrEmpty(pDiscountTag) && !pDisplayName.Contains(UiText.Get(UiTextIds.GAME_MYSTERYMERCHANT_0016), StringComparison.Ordinal))
+                    pDisplayName += $"  [{pDiscountTag}]";
+
+                var pTitle = Text(card.transform, pDisplayName, pTextX, 10f, pTextW, 34f, 23f, featured ? GoldAccent : Ink);
+                pTitle.fontStyle = FontStyles.Bold;
+                pTitle.enableAutoSizing = true;
+                pTitle.fontSizeMin = 17f;
+                pTitle.fontSizeMax = 23f;
+                pTitle.raycastTarget = false;
+
+                uint pQty = GetSelectedCount(goods, group);
+                string pItemsLine = SpiritShopModels.FormatItemsSummary(goods, pQty);
+                var pItemsTxt = Text(card.transform, pItemsLine, pTextX, 46f, pTextW, 44f, 18f, Ink, wrap: true);
+                pItemsTxt.raycastTarget = false;
+
+                string pLimitStr = SpiritShopModels.LimitLabel(goods, group);
+                string pTimeStr = goods.EndTimeMs > 0
+                    ? SpiritShopModels.FormatRemainingTime(goods.EndTimeMs, _client?.EstimatedServerNowMs ?? 0)
+                    : string.Empty;
+                string pMetaLine = string.IsNullOrEmpty(pTimeStr) ? pLimitStr : $"{pLimitStr}  ·  {pTimeStr}";
+                var pLimitTxt = Text(card.transform, pMetaLine, pTextX, 94f, pTextW, 28f, 17f, goods.EndTimeMs > 0 ? DangerInk : Muted);
+                pLimitTxt.raycastTarget = false;
+                if (goods.EndTimeMs > 0) _countdownLabels.Add((pLimitTxt, pLimitStr, goods.EndTimeMs));
+
+                uint pMaxBuy = SpiritShopModels.MaxBuyableCount(goods, group);
+                bool pInBattle = _client?.InBattle ?? false;
+                bool pBlockedQuota = pMaxBuy == 0;
+                bool pBusy = _client != null && _client.BuyPending;
+
+                float actionRowY = 136f;
+                if (!pBlockedQuota && pMaxBuy > 1)
+                {
+                    var minusP = Button(card.transform, "-", 14f, actionRowY + 4f, 52f, 56f, () => StepCount(goods, group, -1),
+                        enabled: pQty > 1 && !pBusy, fontSize: 26f);
+                    minusP.name = "SpiritShopMinus_" + goods.GoodsId;
+                    var countLblP = Text(card.transform, pQty.ToString(CultureInfo.InvariantCulture), 70f, actionRowY + 4f, 52f, 56f,
+                        24f, Ink, alignment: TextAlignmentOptions.Center);
+                    countLblP.raycastTarget = false;
+                    var plusP = Button(card.transform, "+", 126f, actionRowY + 4f, 52f, 56f, () => StepCount(goods, group, 1),
+                        enabled: pQty < pMaxBuy && !pBusy, fontSize: 26f);
+                    plusP.name = "SpiritShopPlus_" + goods.GoodsId;
+                }
+
+                ulong pTotalCost = goods.UnitPrice * Math.Max(1u, pQty);
+                string pPriceStr = $"{pTotalCost.ToString(CultureInfo.InvariantCulture)} {SpiritShopModels.CurrencyName(goods.CurrencyType)}";
+                float priceX = (!pBlockedQuota && pMaxBuy > 1) ? 186f : 18f;
+                float buyW = 190f;
+                float priceW = Mathf.Max(140f, w - buyW - priceX - 24f);
+                var priceLblP = Text(card.transform, pPriceStr, priceX, actionRowY + 12f, priceW, 40f, 22f, GoldAccent,
+                    alignment: TextAlignmentOptions.MidlineLeft);
+                priceLblP.fontStyle = FontStyles.Bold;
+                priceLblP.raycastTarget = false;
+
+                var pBlock = SpiritShopModels.EvaluateBuy(goods, group, Math.Max(1u, pQty), _client?.Ready ?? false, pInBattle,
+                    _client?.EstimatedServerNowMs ?? 0);
+                bool pCanOpenConfirm = pBlock == SpiritShopBuyBlock.None && !pBusy && !(_client?.RequiresReconnect ?? false);
+                string pBtnText = pBusy && _client.BuyingGoodsId == goods.GoodsId ? UiText.Get(UiTextIds.UI_GAMEPLAY_1036)
+                    : pBlock == SpiritShopBuyBlock.SaleEnded ? UiText.Get(UiTextIds.GAME_FESTIVALBEAST_0125)
+                    : pBlock == SpiritShopBuyBlock.GroupLimitReached || pBlock == SpiritShopBuyBlock.LimitReached ? UiText.Get(UiTextIds.UI_SPIRITSHOP_0021)
+                    : pBlock == SpiritShopBuyBlock.InBattle ? UiText.Get(UiTextIds.UI_SPIRITSHOP_0022)
+                    : SpiritShopModels.IsChooseOne(goods) ? UiText.Get(UiTextIds.UI_SPIRITSHOP_0023)
+                    : UiText.Get(UiTextIds.UI_GAMEPLAY_1034);
+
+                Sprite pBuyBg = LoadOptionalSkin("ui/btn_buy_primary");
+                var buyBtnP = pBuyBg != null
+                    ? CreateOptionalButton(card.transform, "SpiritShopBuy_" + goods.GoodsId, pBtnText,
+                        w - buyW - 14f, actionRowY, buyW, 64f, pBuyBg, () => OpenConfirmModal(goods, Math.Max(1u, pQty)), Cream, 24f, pCanOpenConfirm)
+                    : Button(card.transform, pBtnText, w - buyW - 14f, actionRowY, buyW, 64f,
+                        () => OpenConfirmModal(goods, Math.Max(1u, pQty)), primary: true, enabled: pCanOpenConfirm, fontSize: 24f);
+                buyBtnP.name = "SpiritShopBuy_" + goods.GoodsId.ToString(CultureInfo.InvariantCulture);
+                return;
+            }
+
             var iconImg = QdaoUguiFactory.CreateImage("Icon", card.transform, 20f, 27f, 112f, 112f, iconSprite);
             iconImg.preserveAspect = true;
             iconImg.raycastTarget = false;
@@ -917,9 +1176,17 @@ namespace MmorpgClient.UI.Ugui.SpiritShop
         private void ApplySafeArea()
         {
             if (_frame == null || Screen.width <= 0 || Screen.height <= 0) return;
+            if (_portraitMode)
+            {
+                var snap = Viewport.ViewportProfileService.Current;
+                float topPad = Mathf.Max(snap.LogicalSafeTopInsetPx, snap.LogicalCapsuleBottomFromTopPx);
+                float botPad = snap.LogicalSafeBottomInsetPx;
+                _frame.anchoredPosition = new Vector2(0f, (botPad - topPad) * 0.35f);
+                return;
+            }
             var safe = Screen.safeArea;
-            float topPad = Mathf.Clamp((Screen.height - (safe.y + safe.height)) / Screen.height * 1080f, 0f, 60f);
-            _frame.anchoredPosition = new Vector2(0f, -topPad * 0.5f);
+            float topPadL = Mathf.Clamp((Screen.height - (safe.y + safe.height)) / Screen.height * 1080f, 0f, 60f);
+            _frame.anchoredPosition = new Vector2(0f, -topPadL * 0.5f);
         }
 
         public void Dispose()

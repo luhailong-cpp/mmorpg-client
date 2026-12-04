@@ -311,9 +311,9 @@ public static class NavigationAuthoringVerification
 
     private static void TestExistingIslandImport()
     {
-        var folder = Path.Combine(SourceProject,"Assets/Resources/World/QdaoMaps20261102/island/bajingbody20261114/spring/89b2b51459c2a3f04670d6ba1c90521504795db18cc252f76cc5abb3a4d8bfd8");
+        var folder = Path.Combine(SourceProject,"Assets/Resources/World/QdaoMaps20261102/island/bajing-continuous-20261127-v001/spring/85c5e282256b4e6b501102d84e20df366899defc1c4ca7e709fe2f6333544fed");
         var d = (NavMeshAuthoringDraft)InvokeIO("ImportExistingMap", folder, _caseRoot + "/ImportedIsland.asset");
-        Assert(d.mapKey == "island" && d.imageWidth == 4096 && d.imageHeight == 2979, "Delivered island identity/dimensions differ");
+        Assert(d.mapKey == "island" && d.imageWidth == 8184 && d.imageHeight == 5952, "Delivered island identity/dimensions differ");
         Assert(d.polygons.Any(p=>!p.blocked) && d.spawnSet, "Delivered island lost polygon authoring/spawn");
         Assert(d.backgroundTiles[0].sha256 == Sha(File.ReadAllBytes(Path.Combine(folder,"layout.png"))), "Delivered import changed source art identity");
     }

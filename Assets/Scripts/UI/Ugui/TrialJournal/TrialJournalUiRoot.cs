@@ -95,6 +95,7 @@ namespace MmorpgClient.UI.Ugui.TrialJournal
             scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
             scaler.referenceResolution = new Vector2(TrialJournalUiArt.DesignWidth, TrialJournalUiArt.DesignHeight);
             scaler.screenMatchMode = CanvasScaler.ScreenMatchMode.Expand;
+            Viewport.UiViewportHost.Attach(canvasGo, null, Viewport.UiViewportLayoutKind.NativeDual);
 
             _safeRoot = QdaoUguiFactory.CreateStretch("TrialJournalSafeArea", canvasGo.transform, Vector4.zero);
             _backdrop = QdaoUguiFactory.CreateStretch("TrialJournalBackdrop", _safeRoot, Vector4.zero);

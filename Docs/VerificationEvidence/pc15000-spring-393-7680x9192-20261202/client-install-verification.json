@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "key": "map15000",
+  "sceneId": 15000,
+  "name": "地图 15000",
+  "revision": "pc15000-spring-393-7680x9192-20261202",
+  "sourceImageCommit": "7aa0aec99d1a0314bb78b045c80eeb540094e9a2",
+  "remoteLfsReadbackVerified": true,
+  "sourcePackage": "designs/client-15000-festivals-20261123-v001/spring-393-7680x9192-20261202",
+  "readbackReceipt": ".work/pc15000-hd8x-393-20261202/azure-independent-readback.json",
+  "installedAppearances": {
+    "spring": {
+      "layoutSha256": "5ac31015439a3a9c437e3b66ad17735c8e18ac7af0d4bcd55149ff7b11964d58",
+      "tilesCount": 80,
+      "tilePixels": 1024,
+      "masterPath": "designs/client-15000-festivals-20261123-v001/spring-393-7680x9192-20261202/15000-spring-393-7680x9192.png",
+      "masterSha256": "0789144c3f43bbf65f1a5ebf19fd73b5df8ef51237eb29e1e85e98dfee5dff34"
+    }
+  },
+  "navigation": {
+    "planPath": "Docs/VerificationEvidence/pc15000-spring-393-7680x9192-20261202/navigation-plan.json",
+    "planSha256": "e593fd80d8d414cf722a87f60e3b42458723cf3684f77222215021cd44561f37",
+    "walkmaskSha256": "68e6dfc5aaabfd678cb33de4125d3fce9a1e8e492f2c9a7e2d4e03d6a832a353",
+    "walkmaskPackedSha256": "b5ff2490da1a07b326f8b7777b293213cc5a7c9893c43a46dae2896e03d29463",
+    "walkableCellCount": 4878,
+    "columns": 256,
+    "rows": 320
+  },
+  "clientPngCheck": {
+    "mismatches": 0
+  }
+}

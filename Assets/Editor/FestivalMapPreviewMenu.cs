@@ -16,7 +16,6 @@ namespace MmorpgClient.Editor.CurrentMaps
         public const string Map10100ScenePath = "Assets/Scenes/World/Map10100.unity";
         public const string Map19000ScenePath = "Assets/Scenes/World/Map19000.unity";
         public const string Map19002ScenePath = "Assets/Scenes/World/Map19002.unity";
-        public const string Map19003ScenePath = "Assets/Scenes/World/Map19003.unity";
         public const string QinglanTownScenePath = "Assets/Scenes/World/QinglanTown.unity";
         public const string CanglanHarborScenePath = "Assets/Scenes/World/CanglanHarbor.unity";
         public const string LingheFerryScenePath = "Assets/Scenes/World/LingheFerry.unity";
@@ -91,9 +90,6 @@ namespace MmorpgClient.Editor.CurrentMaps
 
         [MenuItem("MMORPG/Maps/地图 19002 双节走图")]
         public static void OpenMap19002() => OpenScene(Map19002ScenePath);
-
-        [MenuItem("MMORPG/Maps/地图 19003 双节走图")]
-        public static void OpenMap19003() => OpenScene(Map19003ScenePath);
 
         [MenuItem("MMORPG/Maps/青岚镇双节走图")]
         public static void OpenQinglanTown() => OpenScene(QinglanTownScenePath);
@@ -243,7 +239,6 @@ namespace MmorpgClient.Editor.CurrentMaps
         [MenuItem("MMORPG/Maps/地图 10100 双节走图", true)]
         [MenuItem("MMORPG/Maps/地图 19000 双节走图", true)]
         [MenuItem("MMORPG/Maps/地图 19002 双节走图", true)]
-        [MenuItem("MMORPG/Maps/地图 19003 双节走图", true)]
         [MenuItem("MMORPG/Maps/青岚镇双节走图", true)]
         [MenuItem("MMORPG/Maps/沧澜港双节走图", true)]
         [MenuItem("MMORPG/Maps/灵禾渡双节走图", true)]

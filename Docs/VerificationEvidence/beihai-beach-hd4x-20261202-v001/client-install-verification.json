@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "key": "beihai-beach",
+  "sceneId": 23,
+  "name": "北海沙滩",
+  "revision": "beihai-beach-hd4x-20261202-v001",
+  "sourceImageCommit": "19de5dbefe191d23980c4a03ac5d6ddbaaa2812d",
+  "remoteLfsReadbackVerified": true,
+  "sourcePackage": "designs/map19-beihai-beach/hd4x-selected-festivals-20261202-v001",
+  "readbackReceipt": ".work/map19-hd4x-20261202/azure-readback.json",
+  "installedAppearances": {
+    "spring": {
+      "layoutSha256": "40a8bd18aad5dc9e6cdeabec95b01dc678497c40cbd53b1dddd909b57881912f",
+      "tilesCount": 64,
+      "tilePixels": 1024,
+      "masterPath": "designs/map19-beihai-beach/hd4x-selected-festivals-20261202-v001/spring/map.png",
+      "masterSha256": "523fbc6c3bd44861cc40e18f8ec74774066378b0d3b946a41987cb1f1be32ece"
+    },
+    "mid-autumn": {
+      "layoutSha256": "8bf687853d90bc2d9ab989d5fa31218129b3c93dc590e45f81940f0c6683c63b",
+      "tilesCount": 64,
+      "tilePixels": 1024,
+      "masterPath": "designs/map19-beihai-beach/hd4x-selected-festivals-20261202-v001/mid-autumn/map.png",
+      "masterSha256": "d0ee17668756f0e21f0eed55b3ccc75f0ade39154c6fd9b19c2971565935afe4"
+    }
+  },
+  "navigation": {
+    "planPath": "Docs/VerificationEvidence/beihai-beach-hd4x-20261202-v001/navigation-plan.json",
+    "planSha256": "f466483acf60f288830c982556985ae4f236613df873eeb87b46d719366faaba",
+    "walkmaskSha256": "c942ce9efe64f9fb588f01980312b63d0bb41cbd1c7ed50b7ea198eb64265b1d",
+    "walkmaskPackedSha256": "0142a02ae51e68e27e6158497d6f6ec9e85130e5405c2da8bb28ca32888ca25a",
+    "walkableCellCount": 24925,
+    "columns": 320,
+    "rows": 320
+  },
+  "clientPngCheck": {
+    "mismatches": 0
+  }
+}

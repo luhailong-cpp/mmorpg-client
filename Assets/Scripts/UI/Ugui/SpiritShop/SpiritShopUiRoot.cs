@@ -28,6 +28,7 @@ namespace MmorpgClient.UI.Ugui.SpiritShop
 
         private GameClient _game;
         private SpiritShopClient _client;
+        private RectTransform _design;
         private RectTransform _hud;
         private SpiritShopWindow _window;
         private bool _available;
@@ -62,9 +63,9 @@ namespace MmorpgClient.UI.Ugui.SpiritShop
             scaler.referenceResolution = new Vector2(QdaoUguiTheme.DesignWidth, QdaoUguiTheme.DesignHeight);
             scaler.screenMatchMode = CanvasScaler.ScreenMatchMode.Expand;
 
-            var design = QdaoUguiFactory.CreateCenteredRect("DesignRoot", canvasObject.transform,
+            _design = QdaoUguiFactory.CreateCenteredRect("DesignRoot", canvasObject.transform,
                 QdaoUguiTheme.DesignWidth, QdaoUguiTheme.DesignHeight);
-            _hud = QdaoUguiFactory.CreateStretch("HudRoot", design, Vector4.zero);
+            _hud = QdaoUguiFactory.CreateStretch("HudRoot", _design, Vector4.zero);
             QdaoUguiFactory.ConfigureHudCanvas(_hud);
 
             var entry = GameplayUiArt.Button(_hud, EntryText, BattleUiStyle.HudEntryX, BattleUiStyle.HudEntryY(9),
@@ -73,8 +74,21 @@ namespace MmorpgClient.UI.Ugui.SpiritShop
             WorldHudNavigation.Register(WorldHudEntry.SpiritShop, (RectTransform)entry.transform, entry,
                 entry.GetComponentInChildren<TMP_Text>(true));
 
-            _window = new SpiritShopWindow(design, OpenRechargeMall, OpenAfkPassPanel);
+            Viewport.UiViewportHost.Attach(canvasObject, _design, Viewport.UiViewportLayoutKind.NativeDual, HandleViewportApplied);
+            _window = new SpiritShopWindow(_design, OpenRechargeMall, OpenAfkPassPanel, Viewport.ViewportProfileService.IsPortrait);
             _hud.gameObject.SetActive(false);
+        }
+
+        private void HandleViewportApplied(Viewport.ViewportSnapshot snapshot)
+        {
+            if (_design == null || _window == null || _window.IsPortrait == snapshot.IsPortrait) return;
+            bool wasVisible = _window.IsVisible;
+            uint activeTab = _window.ActiveTab;
+            uint focusedGoods = _window.FocusedGoodsId;
+            _window.Dispose();
+            _window = new SpiritShopWindow(_design, OpenRechargeMall, OpenAfkPassPanel, snapshot.IsPortrait);
+            if (_client != null) _window.Bind(_client);
+            if (wasVisible) _window.Show(activeTab, focusedGoods);
         }
 
         private void Update()

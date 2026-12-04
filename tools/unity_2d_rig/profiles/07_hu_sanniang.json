@@ -115,8 +115,8 @@
         "name": "Bone_Feathers",
         "parent": "Bone_Head",
         "pos": [
-          496.0,
-          306.0
+          446.0,
+          336.0
         ],
         "length": 180.0
       },
@@ -133,8 +133,8 @@
         "name": "Bone_Tail",
         "parent": "Bone_Pelvis",
         "pos": [
-          462.0,
-          734.0
+          468.0,
+          720.0
         ],
         "length": 165.0
       },
@@ -151,8 +151,8 @@
         "name": "Bone_CloudSeal",
         "parent": "Bone_ArmBack",
         "pos": [
-          742.0,
-          594.0
+          756.0,
+          608.0
         ],
         "length": 82.0
       },
@@ -208,11 +208,11 @@
         "bone": "Bone_Tail",
         "order": 10,
         "pivot": [
-          0.88,
-          0.22
+          0.92,
+          0.5
         ],
-        "targetHeight": 205,
-        "restAngle": -12.0,
+        "targetHeight": 165,
+        "restAngle": -8.0,
         "offset": [
           0.0,
           0.0
@@ -223,10 +223,10 @@
         "bone": "Bone_Cape",
         "order": 20,
         "pivot": [
-          0.78,
+          0.76,
           0.8
         ],
-        "targetHeight": 198,
+        "targetHeight": 196,
         "restAngle": 0.0,
         "offset": [
           0.0,
@@ -256,7 +256,7 @@
           0.5,
           0.5
         ],
-        "targetHeight": 86,
+        "targetHeight": 98,
         "restAngle": 0.0,
         "offset": [
           0.0,
@@ -328,10 +328,10 @@
         "bone": "Bone_Feathers",
         "order": 68,
         "pivot": [
-          0.5,
-          0.1
+          0.76,
+          0.14
         ],
-        "targetHeight": 240,
+        "targetHeight": 215,
         "restAngle": 0.0,
         "offset": [
           0.0,
@@ -358,11 +358,11 @@
         "bone": "Bone_WeaponStaff",
         "order": 85,
         "pivot": [
-          0.5,
-          0.28
+          0.66,
+          0.82
         ],
-        "targetHeight": 530,
-        "restAngle": -52.0,
+        "targetHeight": 430,
+        "restAngle": 136.0,
         "offset": [
           0.0,
           0.0

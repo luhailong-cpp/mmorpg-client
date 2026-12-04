@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using MmorpgClient.UI.Viewport;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -28,7 +29,8 @@ namespace MmorpgClient.UI.Ugui
         PlayerExp, // 主城左上道行经验迷你玉带(CoreGameplayUiRoot);四象限常驻
         CoreHub, // 主城右列「五行玩法」总览入口(CoreGameplayUiRoot);四象限常驻
         CoreProgressPill, // 主城左下轻进度胶囊(CoreGameplayUiRoot);四象限常驻
-        CityNpc // 主城右列「归元八友」入口(CityNpcUiRoot);归元城常驻
+        CityNpc, // 主城右列「归元八友」入口(CityNpcUiRoot);归元城常驻
+        CitySettings // 城内游戏设置与横竖屏切换入口(CitySettingsUiRoot);落在「修行」
     }
 
     /// <summary>
@@ -93,7 +95,7 @@ namespace MmorpgClient.UI.Ugui
         private TMP_Text _title, _description;
         private Image _categoryIllustration;
         private GameObject _locationBoard;
-        private Slot _skills, _skillCraft, _proxyCraft;
+        private Slot _skills, _skillCraft, _proxyCraft, _citySettings;
         private WorldHudLayout _layout;
 
         public static WorldHudNavigation Instance { get; private set; }
@@ -238,6 +240,7 @@ namespace MmorpgClient.UI.Ugui
 
             _layout = new WorldHudLayout(_chrome, _panel, _tabs, _locationBoard);
             Canvas.preWillRenderCanvases += SyncAllLayout;
+            ViewportProfileService.OnViewportChanged += HandleViewportChanged;
 
             var skills = QdaoUguiFactory.CreateHitButton("SkillsEntry", Root, 0, 0, TileWidth, TileHeight);
             var skillLabel = QdaoUguiFactory.CreateText("SkillsLabel", skills.transform, 0, 0,
@@ -259,6 +262,13 @@ namespace MmorpgClient.UI.Ugui
             proxyCraft.onClick.AddListener(Skills.SkillUiRoot.OpenProxyStalls);
             _proxyCraft = CreateSlot(WorldHudEntry.ProxyCraft, (RectTransform)proxyCraft.transform, proxyCraft, proxyCraftLabel);
             proxyCraft.onClick.AddListener(() => ShowCategory(null));
+
+            var citySettings = QdaoUguiFactory.CreateHitButton("CitySettingsEntry", Root, 0, 0, TileWidth, TileHeight);
+            var citySettingsLabel = QdaoUguiFactory.CreateText("CitySettingsLabel", citySettings.transform, 0, 0,
+                TileWidth, 36, "游戏设置", 28, QdaoCoreFidelityArt.Ink, TextAlignmentOptions.Center);
+            citySettings.onClick.AddListener(CitySettingsUiRoot.Open);
+            _citySettings = CreateSlot(WorldHudEntry.CitySettings, (RectTransform)citySettings.transform, citySettings, citySettingsLabel);
+            citySettings.onClick.AddListener(() => ShowCategory(null));
             RefreshPresentation();
         }
 
@@ -588,6 +598,10 @@ namespace MmorpgClient.UI.Ugui
             SetShown(_proxyCraft, proxyShown);
             _layout.Entry(WorldHudEntry.ProxyCraft, proxyShown);
             if (proxyShown) position++;
+            bool settingsShown = available && CurrentCategory == WorldHudCategory.Cultivation;
+            SetShown(_citySettings, settingsShown);
+            _layout.Entry(WorldHudEntry.CitySettings, settingsShown);
+            if (settingsShown) position++;
 
             _layout.Rebuild(position, locationAvailable, available && CurrentCategory.HasValue);
 
@@ -643,6 +657,14 @@ namespace MmorpgClient.UI.Ugui
             SyncLayout(_skills);
             SyncLayout(_skillCraft);
             SyncLayout(_proxyCraft);
+            SyncLayout(_citySettings);
+        }
+
+        private void HandleViewportChanged(ViewportSnapshot snapshot)
+        {
+            if (this == null) return;
+            _layout?.MarkDirty();
+            RefreshPresentation();
         }
 
         private static bool IsQuick(WorldHudEntry id)
@@ -744,12 +766,14 @@ namespace MmorpgClient.UI.Ugui
             WorldHudEntry.JianghuDuel => UiText.Get(UiTextIds.UI_WORLDHUDNAVIGATION_0027),
             WorldHudEntry.CoreHub => UiText.Get(UiTextIds.UI_WORLDHUDNAVIGATION_0028),
             WorldHudEntry.CityNpc => UiText.Get(UiTextIds.UI_WORLDHUDNAVIGATION_0029),
+            WorldHudEntry.CitySettings => "音量与横竖屏切换",
             _ => string.Empty
         };
 
         private void OnDestroy()
         {
             Canvas.preWillRenderCanvases -= SyncAllLayout;
+            ViewportProfileService.OnViewportChanged -= HandleViewportChanged;
             _layout = null;
             if (Instance == this) Instance = null;
         }

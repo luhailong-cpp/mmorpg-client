@@ -116,7 +116,7 @@
         "parent": "Bone_Head",
         "pos": [
           496.0,
-          306.0
+          318.0
         ],
         "length": 180.0
       },
@@ -134,7 +134,7 @@
         "parent": "Bone_Pelvis",
         "pos": [
           462.0,
-          734.0
+          728.0
         ],
         "length": 165.0
       },
@@ -151,8 +151,8 @@
         "name": "Bone_CloudSeal",
         "parent": "Bone_ArmBack",
         "pos": [
-          742.0,
-          594.0
+          758.0,
+          582.0
         ],
         "length": 82.0
       },
@@ -208,11 +208,11 @@
         "bone": "Bone_Tail",
         "order": 10,
         "pivot": [
-          0.88,
+          0.9,
           0.22
         ],
-        "targetHeight": 205,
-        "restAngle": -12.0,
+        "targetHeight": 235,
+        "restAngle": -10.0,
         "offset": [
           0.0,
           0.0
@@ -223,7 +223,7 @@
         "bone": "Bone_Cape",
         "order": 20,
         "pivot": [
-          0.78,
+          0.76,
           0.8
         ],
         "targetHeight": 198,
@@ -256,7 +256,7 @@
           0.5,
           0.5
         ],
-        "targetHeight": 86,
+        "targetHeight": 96,
         "restAngle": 0.0,
         "offset": [
           0.0,
@@ -329,9 +329,9 @@
         "order": 68,
         "pivot": [
           0.5,
-          0.1
+          0.12
         ],
-        "targetHeight": 240,
+        "targetHeight": 195,
         "restAngle": 0.0,
         "offset": [
           0.0,
@@ -359,10 +359,10 @@
         "order": 85,
         "pivot": [
           0.5,
-          0.28
+          0.3
         ],
-        "targetHeight": 530,
-        "restAngle": -52.0,
+        "targetHeight": 375,
+        "restAngle": -78.0,
         "offset": [
           0.0,
           0.0

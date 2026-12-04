@@ -380,6 +380,7 @@ namespace MmorpgClient.UI.Ugui
             _googleSignInButton.onClick.AddListener(OnGoogleSignInClicked);
             BindPassportEvents();
             BindAccountSessionEvents();
+            BindOrientationEvents();
             BindPrivacyEvents();
             BindLoginUtilityEvents();
         }
@@ -393,6 +394,7 @@ namespace MmorpgClient.UI.Ugui
             _googleSignInButton.onClick.RemoveListener(OnGoogleSignInClicked);
             UnbindPassportEvents();
             UnbindAccountSessionEvents();
+            UnbindOrientationEvents();
             UnbindPrivacyEvents();
             UnbindLoginUtilityEvents();
         }

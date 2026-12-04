@@ -114,6 +114,7 @@ namespace MmorpgClient.UI.Ugui.Jianghu
             windowScaler.referenceResolution = new Vector2(1920f, 1080f);
             windowScaler.screenMatchMode = CanvasScaler.ScreenMatchMode.MatchWidthOrHeight;
             windowScaler.matchWidthOrHeight = 1f;
+            Viewport.UiViewportHost.AttachFixedAspectWindowCanvas(windowCanvasGo, 1920f, 1080f, 1f);
 
             _window = new JianghuDuelWindow(windowCanvasGo.transform, OpenSpiritShopGoods, PlayReplay);
             BuildIncomingPopup(windowCanvasGo.transform);

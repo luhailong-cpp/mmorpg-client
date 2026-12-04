@@ -5,6 +5,18 @@ using UnityEngine;
 namespace MmorpgClient.Core
 {
     /// <summary>
+    /// 玩家选择的横竖屏界面偏好（持久化在 PlayerPrefs，非敏感设置）。
+    /// Auto 默认解析为横屏（PC / 平板 / 手机 App 默认均为横屏，设置页可自由切换）；
+    /// 微信/抖音小游戏按构建构型硬锁方向并隐藏切换入口。
+    /// </summary>
+    public enum UiOrientationPreference
+    {
+        Auto = 0,
+        Landscape = 1,
+        Portrait = 2
+    }
+
+    /// <summary>
     /// PlayerPrefs-backed user-facing settings (gateway URL, last account,
     /// preferred zone). All keys are namespaced under "mmorpg." to avoid
     /// collisions with other Unity scripts.
@@ -26,6 +38,7 @@ namespace MmorpgClient.Core
         private const string K_PassportClientId = "mmorpg.passport.clientid";
         private const string K_PassportRedirectUri = "mmorpg.passport.redirecturi";
         private const string K_UiLanguage = "mmorpg.ui.language";
+        private const string K_UiOrientation = "mmorpg.ui.orientation";
 
         /// <summary>
         /// 网关与官方通行证的地址:正式包只认构建时写进包里的 <see cref="ClientEndpoints"/>;启动参数(-gateway / -passport-origin /
@@ -118,6 +131,26 @@ namespace MmorpgClient.Core
             set
             {
                 PlayerPrefs.SetString(K_UiLanguage, UiLanguageCatalog.NormalizeOrDefault(value));
+                PlayerPrefs.Save();
+            }
+        }
+
+        /// <summary>玩家选择的屏幕方向偏好（Auto / Landscape / Portrait），非法值回落 Auto。</summary>
+        public static UiOrientationPreference UiOrientation
+        {
+            get
+            {
+                int raw = PlayerPrefs.GetInt(K_UiOrientation, (int)UiOrientationPreference.Auto);
+                return raw >= (int)UiOrientationPreference.Auto && raw <= (int)UiOrientationPreference.Portrait
+                    ? (UiOrientationPreference)raw
+                    : UiOrientationPreference.Auto;
+            }
+            set
+            {
+                int clamped = value >= UiOrientationPreference.Auto && value <= UiOrientationPreference.Portrait
+                    ? (int)value
+                    : (int)UiOrientationPreference.Auto;
+                PlayerPrefs.SetInt(K_UiOrientation, clamped);
                 PlayerPrefs.Save();
             }
         }

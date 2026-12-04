@@ -109,6 +109,7 @@ namespace MmorpgClient.UI.Ugui.Ranked
             scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
             scaler.referenceResolution = new Vector2(RankedArtCatalog.DesignWidth, RankedArtCatalog.DesignHeight);
             scaler.screenMatchMode = CanvasScaler.ScreenMatchMode.Expand;
+            Viewport.UiViewportHost.Attach(canvasGo, null, Viewport.UiViewportLayoutKind.NativeDual);
 
             var hudDesign = QdaoUguiFactory.CreateCenteredRect("RankedHudDesign", canvasGo.transform, 2560f, 1080f);
             _hud = QdaoUguiFactory.CreateStretch("RankedHudRoot", hudDesign, Vector4.zero);

@@ -279,7 +279,21 @@ namespace MmorpgClient.Tests.EditMode.Role
                 byte[] realBytes = File.ReadAllBytes(pbPath);
                 CharacterAppearanceTableManager.Instance.LoadFromBytes(realBytes);
 
-                Assert.That(AppearanceBiographyCatalog.All.Count, Is.EqualTo(9));
+                // 9 原有启用意象 + 8 名著纯Q 2D骨骼角色 = 17
+                Assert.That(AppearanceBiographyCatalog.All.Count, Is.EqualTo(17));
+                string[] pureQClassicsIds =
+                {
+                    "01_sun_wukong", "02_zhao_yun", "03_wu_song", "04_nezha",
+                    "05_tieshan_gongzhu", "06_diao_chan", "07_hu_sanniang", "08_daji",
+                };
+                foreach (string classicId in pureQClassicsIds)
+                {
+                    Assert.That(AppearanceBiographyCatalog.TryGetByRawAppearanceId(classicId, out var cBio), Is.True,
+                        $"名著纯Q 2D骨骼角色应命中人物志：{classicId}");
+                    Assert.That(cBio.ArchiveName, Is.Not.Empty, $"{classicId} ArchiveName");
+                    Assert.That(cBio.StoryTitle, Is.Not.Empty, $"{classicId} StoryTitle");
+                    Assert.That(cBio.StoryBody, Is.Not.Empty, $"{classicId} StoryBody");
+                }
 
                 var expectedNine = new[]
                 {

@@ -2,9 +2,9 @@
   "schemaVersion": 2,
   "mapId": "beihai-beach",
   "sceneId": 23,
-  "revision": "beihai-beach-20261128-v001",
-  "navigationPlanPath": "Docs/VerificationEvidence/beihai-beach-20261128-v001/navigation-plan.json",
-  "navigationPlanSha256": "7dc28c9dec62914ed656fdff898d45f7c33334762bfd2d060d6a81861d0596fe",
+  "revision": "beihai-beach-hd4x-20261202-v001",
+  "navigationPlanPath": "Docs/VerificationEvidence/beihai-beach-hd4x-20261202-v001/navigation-plan.json",
+  "navigationPlanSha256": "f466483acf60f288830c982556985ae4f236613df873eeb87b46d719366faaba",
   "source": {
     "worldRect": {
       "x": 0.0,
@@ -46,8 +46,8 @@
     "landmarks": {
       "spawn": {
         "pixel": [
-          1491,
-          2093
+          2982,
+          4186
         ],
         "cell": [
           116,
@@ -67,8 +67,8 @@
       },
       "north-beach": {
         "pixel": [
-          2003,
-          966
+          4006,
+          1932
         ],
         "cell": [
           156,
@@ -88,8 +88,8 @@
       },
       "south-beach": {
         "pixel": [
-          2259,
-          3168
+          4518,
+          6336
         ],
         "cell": [
           176,
@@ -109,8 +109,8 @@
       },
       "sw-beach-near-skiff": {
         "pixel": [
-          365,
-          2861
+          730,
+          5722
         ],
         "cell": [
           28,
@@ -130,8 +130,8 @@
       },
       "north-stairs-mid": {
         "pixel": [
-          2771,
-          710
+          5542,
+          1420
         ],
         "cell": [
           216,
@@ -151,8 +151,8 @@
       },
       "upper-hill-ne-trail": {
         "pixel": [
-          3693,
-          608
+          7386,
+          1216
         ],
         "cell": [
           288,
@@ -172,8 +172,8 @@
       },
       "middle-forest-trail-north": {
         "pixel": [
-          3027,
-          1376
+          6054,
+          2752
         ],
         "cell": [
           236,
@@ -193,8 +193,8 @@
       },
       "middle-forest-trail-south": {
         "pixel": [
-          3283,
-          2144
+          6566,
+          4288
         ],
         "cell": [
           256,
@@ -214,8 +214,8 @@
       },
       "sw-hill-stairs-mid": {
         "pixel": [
-          2618,
-          2733
+          5236,
+          5466
         ],
         "cell": [
           204,
@@ -235,8 +235,8 @@
       },
       "east-south-stairs-mid": {
         "pixel": [
-          3565,
-          2374
+          7130,
+          4748
         ],
         "cell": [
           278,
@@ -256,8 +256,8 @@
       },
       "upper-east-ridge-trail": {
         "pixel": [
-          3795,
-          1683
+          7590,
+          3366
         ],
         "cell": [
           296,
@@ -279,8 +279,8 @@
     "blockedProbes": {
       "open-sea-nw": {
         "pixel": [
-          723,
-          915
+          1446,
+          1830
         ],
         "cell": [
           56,
@@ -299,8 +299,8 @@
       },
       "coastal-boulders-leaning-palm": {
         "pixel": [
-          621,
-          1990
+          1242,
+          3980
         ],
         "cell": [
           48,
@@ -319,8 +319,8 @@
       },
       "wooden-skiff": {
         "pixel": [
-          416,
-          2605
+          832,
+          5210
         ],
         "cell": [
           32,
@@ -339,8 +339,8 @@
       },
       "sw-festival-palm-props": {
         "pixel": [
-          1133,
-          2707
+          2266,
+          5414
         ],
         "cell": [
           88,
@@ -359,8 +359,8 @@
       },
       "center-palm": {
         "pixel": [
-          1594,
-          1632
+          3188,
+          3264
         ],
         "cell": [
           124,
@@ -379,8 +379,8 @@
       },
       "south-festival-gifts": {
         "pixel": [
-          1747,
-          3373
+          3494,
+          6746
         ],
         "cell": [
           136,
@@ -399,8 +399,8 @@
       },
       "inner-hill-ridge-wall": {
         "pixel": [
-          3386,
-          1478
+          6772,
+          2956
         ],
         "cell": [
           264,
@@ -419,8 +419,8 @@
       },
       "middle-clearing-tree": {
         "pixel": [
-          3130,
-          2502
+          6260,
+          5004
         ],
         "cell": [
           244,
@@ -439,8 +439,8 @@
       },
       "right-edge-padding": {
         "pixel": [
-          4051,
-          2042
+          8102,
+          4084
         ],
         "cell": [
           316,
@@ -459,8 +459,8 @@
       },
       "bottom-edge-padding": {
         "pixel": [
-          2054,
-          3834
+          4108,
+          7668
         ],
         "cell": [
           160,

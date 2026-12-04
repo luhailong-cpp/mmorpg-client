@@ -98,6 +98,7 @@ namespace MmorpgClient.UI.Ugui.TacticalPuzzle
             scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
             scaler.referenceResolution = new Vector2(TacticalPuzzleUiArt.DesignWidth, TacticalPuzzleUiArt.DesignHeight);
             scaler.screenMatchMode = CanvasScaler.ScreenMatchMode.Expand;
+            Viewport.UiViewportHost.Attach(canvasGo, null, Viewport.UiViewportLayoutKind.NativeDual);
 
             _safeRoot = QdaoUguiFactory.CreateStretch("TacticalPuzzleSafeArea", canvasGo.transform, Vector4.zero);
             _backdrop = QdaoUguiFactory.CreateStretch("TacticalPuzzleBackdrop", _safeRoot, Vector4.zero);

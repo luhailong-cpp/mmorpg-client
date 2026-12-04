@@ -262,8 +262,10 @@ namespace MmorpgClient.World.Tianyong
             _map.UpdateVisibleChunks(CurrentSpawn, VisibleChunkRadius);
             TianyongLighting.Apply(TianyongTheme.City, directionalSun);
             _cameraController?.SetTheme(TianyongTheme.City, true);
+            _cameraController?.SetSceneBackgroundColorOverride(
+                TianyongCameraController.ResolveSceneBackgroundColorOverride(_currentMap.SceneConfigId));
             _cameraController?.SetMapMinimumZoom(
-                (_currentMap.SceneConfigId == 20000u || _currentMap.SceneConfigId == 19003u || _currentMap.SceneConfigId == 19002u || _currentMap.SceneConfigId == 18000u) ? 15f : (float?)null);
+                (_currentMap.SceneConfigId == 20000u || _currentMap.SceneConfigId == 19002u || _currentMap.SceneConfigId == 18000u) ? 15f : (float?)null);
             _cameraController?.SetWorldBounds(_currentMap.EffectiveWorldRect);
             if (_localPlayer?.Go != null) AttachLocalController(_localPlayer, reportRelocation);
             Debug.Log($"[CurrentMap] ready scene={_activeSceneConfigId} map={_currentMap.Key} spawn={CurrentSpawn}");

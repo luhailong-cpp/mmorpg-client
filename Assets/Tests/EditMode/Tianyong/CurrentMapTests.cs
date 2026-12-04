@@ -808,8 +808,8 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
                     block: new[] { new Vector3(110f, 0f, 156f), new Vector3(200f, 0f, 70f), new Vector3(78f, 0f, 128f), new Vector3(108f, 0f, 90f), new Vector3(156f, 0f, 104f), new Vector3(72f, 0f, 20f), new Vector3(216f, 0f, 80f), new Vector3(110f, 0f, 4f) }),
                 (id: 28u, key: "wulong-cavern", name: "五龙窟", rev: "map20-wulong-hd-20261202-v003", alpha: false,
                     lw: 5120, lh: 3072, cornerTile: "r06_c10", tilePx: 1024,
-                    walk: new[] { new Vector3(12f, 0f, 43f), new Vector3(68f, 0f, 22.5f), new Vector3(114f, 0f, 46f), new Vector3(53f, 0f, 72f), new Vector3(68f, 0f, 84f), new Vector3(138f, 0f, 62f) },
-                    block: new[] { new Vector3(32f, 0f, 44f), new Vector3(66f, 0f, 44f), new Vector3(88f, 0f, 82f), new Vector3(88f, 0f, 68f), new Vector3(136f, 0f, 32f), new Vector3(152f, 0f, 48f), new Vector3(80f, 0f, 6f) }),
+                    walk: new[] { new Vector3(12f, 0f, 43f), new Vector3(68f, 0f, 22.5f), new Vector3(114f, 0f, 46f), new Vector3(53f, 0f, 72f), new Vector3(68f, 0f, 81.5f), new Vector3(138f, 0f, 62f) },
+                    block: new[] { new Vector3(32f, 0f, 44f), new Vector3(66f, 0f, 44f), new Vector3(88f, 0f, 82f), new Vector3(88f, 0f, 68f), new Vector3(136f, 0f, 32f), new Vector3(152f, 0f, 48f), new Vector3(80f, 0f, 6f), new Vector3(56f, 0f, 52f), new Vector3(68f, 0f, 84f), new Vector3(70f, 0f, 72f), new Vector3(102f, 0f, 48f) }),
                 (id: 1000u, key: "map01000", name: "地图 01000", rev: "pc01000-lowland-hd16x-20261202", alpha: false,
                     lw: 5120, lh: 3328, cornerTile: "r13_c20", tilePx: 2048,
                     walk: new[] { new Vector3(-2f, 0f, -33f), new Vector3(118f, 0f, 4f), new Vector3(146f, 0f, 2f), new Vector3(102f, 0f, 23f), new Vector3(-22f, 0f, 82f), new Vector3(-126f, 0f, -58f), new Vector3(-114f, 0f, -86f), new Vector3(-144f, 0f, -18f), new Vector3(82f, 0f, -30f) },
@@ -1057,95 +1057,6 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
                 Assert.That(layout.mipmapCount, Is.EqualTo(1));
                 Assert.That(layout.wrapMode, Is.EqualTo(TextureWrapMode.Clamp));
                 foreach (var tileId in new[] { "r01_c01", "r01_c02", "r02_c01", "r08_c08" })
-                {
-                    var tile = Resources.Load<Texture2D>(appearance.ResourceFolder + "tiles/" + tileId);
-                    Assert.That(tile, Is.Not.Null, tileId);
-                    Assert.That(tile.width, Is.EqualTo(1024));
-                    Assert.That(tile.height, Is.EqualTo(1024));
-                    Assert.That(tile.mipmapCount, Is.EqualTo(1));
-                }
-            }
-        }
-
-        [Test]
-        public void InstalledMap19003SharesNavigationAcrossFestivalsAndCoversBridgesCourtyardsAndEntries()
-        {
-            var spring = CurrentMapCatalog.Find(19003u);
-            Assert.That(spring, Is.Not.Null);
-            Assert.That(spring.Key, Is.EqualTo("map19003"));
-            Assert.That(spring.Name, Is.EqualTo("地图 19003"));
-            Assert.That(spring.Revision, Is.EqualTo("pc19003-hd8-20261128"));
-            Assert.That(spring.Appearance, Is.EqualTo("spring"));
-            Assert.That(spring.CanTravelOnline, Is.True);
-            Assert.That(CurrentMapCatalog.Find("map19003"), Is.SameAs(spring));
-            Assert.That(CurrentMapCatalog.FindForOnline(19003u), Is.SameAs(spring));
-            Assert.That(CurrentMapCatalog.FindForOnline("map19003"), Is.SameAs(spring));
-
-            var midAutumn = spring.ForAppearance("mid-autumn");
-            Assert.That(midAutumn, Is.Not.Null);
-            Assert.That(midAutumn.CanTravelOnline, Is.True);
-            Assert.That(spring.SharesNavigationWith(midAutumn), Is.True);
-            Assert.That(spring.ForAppearance("normal"), Is.Null);
-            Assert.That(spring.Spawn, Is.EqualTo(new Vector3(125f, 0f, 51.25f)));
-            Assert.That(spring.WorldRect, Is.EqualTo(new Rect(0f, 0f, 240f, 120f)));
-            Assert.That(spring.EffectiveWorldRect, Is.EqualTo(new Rect(0f, 0.46875f, 212.5f, 119.53125f)));
-
-            var navigation = spring.CreateNavigation();
-            var destinations = new[]
-            {
-                new Vector3(125.0f, 0f, 71.7578125f),      // 亭台前阶
-                new Vector3(173.4375f, 0f, 59.0625f),      // 东侧主门
-                new Vector3(206.25f, 0f, 58.28125f),       // 东边入口
-                new Vector3(154.296875f, 0f, 98.125f),     // 东北宽石桥中段
-                new Vector3(156.640625f, 0f, 116.875f),    // 北边东侧入口
-                new Vector3(125.78125f, 0f, 110.8203125f), // 北岸弯道
-                new Vector3(57.03125f, 0f, 82.890625f),    // 西侧短木桥中段
-                new Vector3(5.46875f, 0f, 93.6328125f),    // 西边上部入口
-                new Vector3(15.625f, 0f, 42.65625f),       // 西南外环步道
-                new Vector3(67.1875f, 0f, 42.65625f),      // 药圃小院内东侧
-                new Vector3(51.5625f, 0f, 36.2109375f),    // 药圃小院内南侧
-                new Vector3(107.8125f, 0f, 5.15625f),      // 南边中部入口
-                new Vector3(148.2421875f, 0f, 35.0390625f),// 主院南侧台阶
-                new Vector3(183.984375f, 0f, 43.828125f),  // 东南外环步道
-            };
-            foreach (var target in destinations)
-            {
-                var path = navigation.FindPath(spring.Spawn, target);
-                Assert.That(path.Count, Is.GreaterThanOrEqualTo(2), "Path missing to " + target);
-                Assert.That(Vector3.Distance(path[path.Count - 1], target), Is.LessThan(1.5f), "Path did not reach " + target);
-            }
-
-            // 水渠、瀑布、桥栏、亭顶、双节装饰并集、药圃花坛、假山松树、护栏立柱与右/下填充区均应阻挡。
-            var blocked = new[]
-            {
-                new Vector3(226.5625f, 0f, 61.40625f),     // 右侧 704px 填充区
-                new Vector3(105.46875f, 0f, 0.234375f),    // 下侧 12px 填充区
-                new Vector3(49.21875f, 0f, 98.125f),       // 西北瀑布水潭
-                new Vector3(100.0f, 0f, 91.09375f),        // 中央弯渠水面
-                new Vector3(178.125f, 0f, 95.78125f),      // 东侧水面
-                new Vector3(194.53125f, 0f, 16.09375f),    // 东南瀑布
-                new Vector3(56.25f, 0f, 87.96875f),        // 短木桥北护栏
-                new Vector3(144.53125f, 0f, 98.125f),      // 宽石桥西护栏
-                new Vector3(164.84375f, 0f, 98.125f),      // 宽石桥东护栏
-                new Vector3(125.0f, 0f, 81.71875f),        // 亭台屋顶
-                new Vector3(157.03125f, 0f, 65.3125f),     // 主院东侧双节桌案并集
-                new Vector3(102.34375f, 0f, 59.84375f),    // 主院西侧中秋桂花兔灯
-                new Vector3(50.78125f, 0f, 46.5625f),      // 药圃小院双节中央摆设并集
-                new Vector3(32.03125f, 0f, 46.5625f),      // 药圃西侧花坛
-                new Vector3(125.0f, 0f, 32.5f),            // 南侧假山松树
-                new Vector3(176.171875f, 0f, 43.828125f),  // 东南主院护栏
-            };
-            foreach (var point in blocked)
-                Assert.That(navigation.IsWalkable(point), Is.False, "Expected blocked: " + point);
-
-            foreach (var appearance in new[] { spring, midAutumn })
-            {
-                var layout = appearance.LoadTexture();
-                Assert.That(layout.width, Is.EqualTo(4096));
-                Assert.That(layout.height, Is.EqualTo(2048));
-                Assert.That(layout.mipmapCount, Is.EqualTo(1));
-                Assert.That(layout.wrapMode, Is.EqualTo(TextureWrapMode.Clamp));
-                foreach (var tileId in new[] { "r01_c01", "r01_c04", "r02_c03", "r03_c06" })
                 {
                     var tile = Resources.Load<Texture2D>(appearance.ResourceFolder + "tiles/" + tileId);
                     Assert.That(tile, Is.Not.Null, tileId);
@@ -1631,6 +1542,36 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
                 Assert.That(ground.sharedMaterial.renderQueue, Is.EqualTo((int)UnityEngine.Rendering.RenderQueue.Geometry));
             }
             finally { map?.Dispose(); Object.DestroyImmediate(parent); }
+        }
+
+        [Test]
+        public void Scene8100AppliesDeepRockClearColorAndResetsWhenSwitchingAway()
+        {
+            Assert.That(TianyongCameraController.ResolveSceneBackgroundColorOverride(8100u),
+                Is.EqualTo(TianyongCameraController.Map08100DeepRockClearColor));
+            Assert.That(TianyongCameraController.ResolveSceneBackgroundColorOverride(8200u), Is.Null);
+
+            var camGo = new GameObject("Map08100ClearColorTestCamera");
+            try
+            {
+                var cam = camGo.AddComponent<Camera>();
+                var controller = new TianyongCameraController(cam);
+                controller.SetTheme(TianyongTheme.City, true);
+                var cityColor = cam.backgroundColor;
+
+                controller.SetSceneBackgroundColorOverride(
+                    TianyongCameraController.ResolveSceneBackgroundColorOverride(8100u));
+                Color32 actual = cam.backgroundColor;
+                Assert.That(actual.r, Is.EqualTo(14));
+                Assert.That(actual.g, Is.EqualTo(12));
+                Assert.That(actual.b, Is.EqualTo(16));
+
+                controller.SetTheme(TianyongTheme.City, true);
+                controller.SetSceneBackgroundColorOverride(
+                    TianyongCameraController.ResolveSceneBackgroundColorOverride(8200u));
+                Assert.That(cam.backgroundColor, Is.EqualTo(cityColor));
+            }
+            finally { Object.DestroyImmediate(camGo); }
         }
 
         private static void Invoke(TianyongMapRuntime runtime, string name, params object[] arguments)

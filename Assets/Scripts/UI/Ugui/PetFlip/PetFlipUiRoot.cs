@@ -128,6 +128,7 @@ namespace MmorpgClient.UI.Ugui.PetFlip
             scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
             scaler.referenceResolution = new Vector2(QdaoUguiTheme.DesignWidth, QdaoUguiTheme.DesignHeight);
             scaler.screenMatchMode = CanvasScaler.ScreenMatchMode.Expand;
+            Viewport.UiViewportHost.Attach(canvasGo, null, Viewport.UiViewportLayoutKind.NativeDual);
 
             var hudDesign = QdaoUguiFactory.CreateCenteredRect("PetFlipHudDesign", canvasGo.transform,
                 QdaoUguiTheme.DesignWidth, QdaoUguiTheme.DesignHeight);

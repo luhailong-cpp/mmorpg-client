@@ -50,6 +50,7 @@ namespace MmorpgClient.UI.Ugui.Mail
             canvas.renderMode=RenderMode.ScreenSpaceOverlay;canvas.sortingOrder=189;
             ConfigureScaler(go.GetComponent<CanvasScaler>());
             var design=QdaoUguiFactory.CreateCenteredRect("DesignRoot",go.transform,2560,1080);
+            Viewport.UiViewportHost.Attach(go,design,Viewport.UiViewportLayoutKind.PortraitFitWrapper);
             _hud=QdaoUguiFactory.CreateStretch("HudRoot",design,Vector4.zero);QdaoUguiFactory.ConfigureHudCanvas(_hud);
             var entry=GameplayUiArt.Button(_hud,UiText.Get(UiTextIds.UI_MAIL_0003),EntryX,EntryY,BattleUiStyle.HudEntryWidth,BattleUiStyle.HudEntryHeight,Toggle,true,fontSize:32);
             entry.name="MailEntry";

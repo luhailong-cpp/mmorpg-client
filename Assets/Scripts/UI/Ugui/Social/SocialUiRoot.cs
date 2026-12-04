@@ -42,7 +42,7 @@ namespace MmorpgClient.UI.Ugui.Social
             var go=new GameObject("SocialCanvas",typeof(RectTransform),typeof(Canvas),typeof(CanvasScaler),typeof(GraphicRaycaster));go.transform.SetParent(transform,false);
             var canvas=go.GetComponent<Canvas>();canvas.renderMode=RenderMode.ScreenSpaceOverlay;canvas.sortingOrder=190;
             var scaler=go.GetComponent<CanvasScaler>();scaler.uiScaleMode=CanvasScaler.ScaleMode.ScaleWithScreenSize;scaler.referenceResolution=new Vector2(2560,1080);scaler.screenMatchMode=CanvasScaler.ScreenMatchMode.Expand;
-            var design=QdaoUguiFactory.CreateCenteredRect("DesignRoot",go.transform,2560,1080);_hud=QdaoUguiFactory.CreateStretch("HudRoot",design,Vector4.zero);QdaoUguiFactory.ConfigureHudCanvas(_hud);
+            var design=QdaoUguiFactory.CreateCenteredRect("DesignRoot",go.transform,2560,1080);Viewport.UiViewportHost.Attach(go,design,Viewport.UiViewportLayoutKind.PortraitFitWrapper);_hud=QdaoUguiFactory.CreateStretch("HudRoot",design,Vector4.zero);QdaoUguiFactory.ConfigureHudCanvas(_hud);
             var entry=GameplayUiArt.Button(_hud,UiText.Get(UiTextIds.UI_SOCIAL_0012),EntryX,EntryY,BattleUiStyle.HudEntryWidth,BattleUiStyle.HudEntryHeight,Toggle,true,fontSize:32);entry.name="SocialEntry";
             _entryText=entry.GetComponentInChildren<TMP_Text>();
             WorldHudNavigation.Register(WorldHudEntry.Social,(RectTransform)entry.transform,entry,_entryText);

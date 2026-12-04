@@ -113,5 +113,69 @@ mergeInto(LibraryManager.library, {
       success: function (res) { reply((res && res.code) || ''); },
       fail: function () { reply(''); }
     });
+  },
+
+  // 读取微信/抖音小游戏真实窗口像素、安全区与右上角原生胶囊矩形（先判 tt 再判 wx）。
+  // 写入 outPtr（11 个 float32）：
+  // [0]=valid(1/0), [1]=screenW, [2]=screenH,
+  // [3]=safeX, [4]=safeY, [5]=safeW, [6]=safeH,
+  // [7]=capX, [8]=capY, [9]=capW, [10]=capH（均已按 pixelRatio 换算为 Unity 左下原点像素）。
+  MmorpgMiniGameGetViewportInsets: function (outPtr) {
+    var base = outPtr >> 2;
+    for (var i = 0; i < 11; i++) HEAPF32[base + i] = 0;
+    var host = (typeof tt !== 'undefined' && (typeof tt.getMenuButtonBoundingClientRect === 'function' || typeof tt.getWindowInfo === 'function' || typeof tt.getSystemInfoSync === 'function')) ? tt
+      : ((typeof wx !== 'undefined' && (typeof wx.getMenuButtonBoundingClientRect === 'function' || typeof wx.getWindowInfo === 'function' || typeof wx.getSystemInfoSync === 'function')) ? wx : null);
+    if (!host) return 0;
+    try {
+      var info = (typeof host.getWindowInfo === 'function') ? host.getWindowInfo()
+        : (typeof host.getSystemInfoSync === 'function' ? host.getSystemInfoSync() : null);
+      if (!info) return 0;
+      var dpr = Number(info.pixelRatio) || 1;
+      var winW = (Number(info.windowWidth) || Number(info.screenWidth) || 0) * dpr;
+      var winH = (Number(info.windowHeight) || Number(info.screenHeight) || 0) * dpr;
+      if (winW <= 0 || winH <= 0) return 0;
+
+      var sx = 0, sy = 0, sw = winW, sh = winH;
+      if (info.safeArea) {
+        var sa = info.safeArea;
+        var saLeft = (Number(sa.left) || 0) * dpr;
+        var saRight = (Number(sa.right) || (winW / dpr)) * dpr;
+        var saTop = (Number(sa.top) || 0) * dpr;
+        var saBottom = (Number(sa.bottom) || (winH / dpr)) * dpr;
+        sx = Math.max(0, saLeft);
+        sw = Math.max(1, Math.min(winW, saRight) - sx);
+        // 宿主坐标原点在左上，Unity Screen.safeArea 原点在左下
+        sy = Math.max(0, winH - Math.min(winH, saBottom));
+        sh = Math.max(1, Math.min(winH, saBottom) - Math.max(0, saTop));
+      }
+
+      var cx = 0, cy = 0, cw = 0, ch = 0;
+      if (typeof host.getMenuButtonBoundingClientRect === 'function') {
+        var cap = host.getMenuButtonBoundingClientRect();
+        if (cap && Number(cap.width) > 0 && Number(cap.height) > 0) {
+          var capLeft = (Number(cap.left) || 0) * dpr;
+          var capTop = (Number(cap.top) || 0) * dpr;
+          cw = Number(cap.width) * dpr;
+          ch = Number(cap.height) * dpr;
+          cx = Math.max(0, capLeft);
+          cy = Math.max(0, winH - (capTop + ch));
+        }
+      }
+
+      HEAPF32[base + 0] = 1;
+      HEAPF32[base + 1] = winW;
+      HEAPF32[base + 2] = winH;
+      HEAPF32[base + 3] = sx;
+      HEAPF32[base + 4] = sy;
+      HEAPF32[base + 5] = sw;
+      HEAPF32[base + 6] = sh;
+      HEAPF32[base + 7] = cx;
+      HEAPF32[base + 8] = cy;
+      HEAPF32[base + 9] = cw;
+      HEAPF32[base + 10] = ch;
+      return 1;
+    } catch (e) {
+      return 0;
+    }
   }
 });

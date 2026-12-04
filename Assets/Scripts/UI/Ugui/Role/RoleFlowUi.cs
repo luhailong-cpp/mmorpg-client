@@ -665,6 +665,7 @@ namespace MmorpgClient.UI.Ugui.Role
 
             BattleUiWidgets.CreateStretchPanel("InputBlocker", _canvasGo.transform, QdaoUguiTheme.Letterbox);
             _designRoot = QdaoUguiFactory.CreateCenteredRect("RoleDesignRoot", _canvasGo.transform, 2560,1080);
+            Viewport.UiViewportHost.Attach(_canvasGo, _designRoot, Viewport.UiViewportLayoutKind.PortraitFitWrapper);
             QdaoUguiFactory.CreateImage("RoleOriginalShell",_designRoot,0,0,2560,1080,RoleFidelityArt.Load("role_shell"));
             _hero=QdaoUguiFactory.CreateImage("CharacterArtwork",_designRoot,805,20,876,960,null);
             _hero.preserveAspect=true;

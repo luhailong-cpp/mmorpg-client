@@ -4629,6 +4629,67 @@ namespace MmorpgClient.UI.Ugui.Battle
         {
             if (_hintText != null) _hintText.text = value ?? string.Empty;
         }
+
+        /// <summary>
+        /// 双形态战斗布局切换（横屏 2560×1080 问道式圆环 ↔ 竖屏 1080×1920 上敌下我 + 底部 4+3 拇指指令栏）：
+        /// 仅在非播片期由 BattleUiRoot 调用；播片中由 ViewportProfileService 延后至回合结束，绝不打断 AckTurnPlayed。
+        /// </summary>
+        public void ApplyOrientationLayout(Viewport.ViewportSnapshot snapshot)
+        {
+            if (_root == null) return;
+            bool portrait = snapshot.IsPortrait;
+            float w = portrait ? BattlePortraitProfile.DesignWidth : QdaoUguiTheme.DesignWidth;
+            float h = portrait ? BattlePortraitProfile.DesignHeight : QdaoUguiTheme.DesignHeight;
+
+            SetLayerSize(_root, w, h);
+            SetLayerSize(_world, w, h);
+            SetLayerSize(_stageRoot, w, h);
+            SetLayerSize(_fxLayer, w, h);
+            SetLayerSize(_plateLayer, w, h);
+            SetLayerSize(_numberLayer, w, h);
+            SetLayerSize(_overlayLayer, w, h);
+            SetLayerSize(_hudRoot, w, h);
+
+            _commandRing?.ApplyOrientationLayout(portrait);
+
+            float topOffset = portrait ? Mathf.Max(0f, snapshot.LogicalSafeTopInsetPx) : 0f;
+            PlaceRect(_timerRoot, OffsetY(portrait ? BattlePortraitProfile.TimerRect : TimerRect, topOffset));
+            PlaceRect(_phaseText?.rectTransform, OffsetY(portrait ? BattlePortraitProfile.PhaseRect : new Rect(40f, 98f, 620f, 36f), topOffset));
+            PlaceRect(_pendingText?.rectTransform, OffsetY(portrait ? BattlePortraitProfile.PendingRect : PendingTextRect, topOffset));
+            PlaceRect(_spectateText?.rectTransform, OffsetY(portrait ? BattlePortraitProfile.SpectateInfoRect : new Rect(40f, 170f, 620f, 40f), topOffset));
+            PlaceRect(_channelBanner?.rectTransform, OffsetY(portrait ? BattlePortraitProfile.ChannelBannerRect : ChannelBannerRect, topOffset));
+            PlaceRect(_reconnectButton?.Rect, OffsetY(portrait ? BattlePortraitProfile.ReconnectRect : ReconnectRect, topOffset));
+
+            float bottomLift = portrait ? Mathf.Max(0f, snapshot.LogicalSafeBottomInsetPx) : 0f;
+            PlaceRect(_targetHintText?.rectTransform, OffsetY(portrait ? BattlePortraitProfile.TargetHintRect : TargetHintRect, -bottomLift));
+            PlaceRect(_confirmButton?.Rect, OffsetY(portrait ? BattlePortraitProfile.ConfirmRect : ConfirmRect, -bottomLift));
+            PlaceRect(_cancelButton?.Rect, OffsetY(portrait ? BattlePortraitProfile.CancelRect : CancelRect, -bottomLift));
+            PlaceRect(_hintText?.rectTransform, OffsetY(portrait ? BattlePortraitProfile.HintRect : HintRect, -bottomLift));
+            PlaceRect(_stopWatchButton?.Rect, OffsetY(portrait ? BattlePortraitProfile.StopWatchRect : StopWatchRect, -bottomLift));
+            PlaceRect(_surrenderButton?.Rect, OffsetY(portrait ? BattlePortraitProfile.SurrenderRect : SurrenderButtonRect, -bottomLift));
+            PlaceRect(_skillPanel, portrait ? BattlePortraitProfile.SkillPanelRect : new Rect(830f, 380f, 900f, 400f));
+            PlaceRect(_itemPanel, portrait ? BattlePortraitProfile.ItemPanelRect : new Rect(1020f, 430f, 520f, 220f));
+
+            // 战斗已打开且非播片态时，立即按新方向重排全员 10v10 阵位与深度缩放
+            if (_state != null && !_playing)
+                ApplyState(_state);
+        }
+
+        private static void SetLayerSize(RectTransform rect, float w, float h)
+        {
+            if (rect == null) return;
+            rect.sizeDelta = new Vector2(w, h);
+        }
+
+        private static Rect OffsetY(Rect rect, float deltaY)
+            => new Rect(rect.x, rect.y + deltaY, rect.width, rect.height);
+
+        private static void PlaceRect(RectTransform rect, Rect target)
+        {
+            if (rect == null) return;
+            rect.anchoredPosition = new Vector2(target.x, -target.y);
+            rect.sizeDelta = new Vector2(target.width, target.height);
+        }
     }
 
     /// <summary>技能元数据对应的目标显示范围，不计算伤害、消耗或施放资格。</summary>

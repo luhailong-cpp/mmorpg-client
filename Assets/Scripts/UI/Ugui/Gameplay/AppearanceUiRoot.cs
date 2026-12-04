@@ -207,6 +207,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
 
             var hudDesign = QdaoUguiFactory.CreateCenteredRect("DesignRoot", canvasObject.transform,
                 QdaoUguiTheme.DesignWidth, QdaoUguiTheme.DesignHeight);
+            Viewport.UiViewportHost.Attach(canvasObject, null, Viewport.UiViewportLayoutKind.NativeDual);
             _hud = QdaoUguiFactory.CreateStretch("HudRoot", hudDesign, Vector4.zero);
             QdaoUguiFactory.ConfigureHudCanvas(_hud);
             _entry = AppearanceUiArt.ActionButton(_hud, EntryName, EntryText, BattleUiStyle.HudEntryX, BattleUiStyle.HudEntryY(9),

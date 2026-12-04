@@ -8,6 +8,7 @@ namespace MmorpgClient.World
     public static class QdaoPetCatalog
     {
         public const string ResourceRoot = QdaoActionResources.PetResourceRoot;
+        public const string PureQResourceRoot = QdaoActionResources.PureQPetResourceRoot;
         public const string UnknownIdentity = "unmapped-pet";
 
         [Serializable]
@@ -18,24 +19,35 @@ namespace MmorpgClient.World
         }
         [Serializable] private sealed class Catalog { public int schemaVersion; public Entry[] pets; }
         private static Entry[] _entries;
+        private static Entry[] _pureQEntries;
         private static readonly Dictionary<string, Sprite> Portraits = new();
-        public static IReadOnlyList<Entry> Entries
+
+        private static Entry[] LoadCatalogEntries(string resourceRoot)
         {
-            get
-            {
-                if (_entries != null) return _entries;
-                var json = Resources.Load<TextAsset>(ResourceRoot + "/catalog");
-                Catalog catalog = null;
-                try { if (json != null) catalog = JsonUtility.FromJson<Catalog>(json.text); }
-                catch (ArgumentException) { }
-                _entries = catalog?.schemaVersion == 1 ? catalog.pets ?? Array.Empty<Entry>() : Array.Empty<Entry>();
-                return _entries;
-            }
+            var json = Resources.Load<TextAsset>(resourceRoot + "/catalog");
+            Catalog catalog = null;
+            try { if (json != null) catalog = JsonUtility.FromJson<Catalog>(json.text); }
+            catch (ArgumentException) { }
+            return catalog?.schemaVersion == 1 ? catalog.pets ?? Array.Empty<Entry>() : Array.Empty<Entry>();
         }
+
+        public static IReadOnlyList<Entry> Entries => _entries ??= LoadCatalogEntries(ResourceRoot);
+
+        public static IReadOnlyList<Entry> PureQEntries => _pureQEntries ??= LoadCatalogEntries(PureQResourceRoot);
+
+        private static string ResourceRootFor(string id)
+        {
+            if (string.IsNullOrEmpty(id)) return null;
+            foreach (var entry in Entries) if (entry != null && entry.id == id) return ResourceRoot;
+            foreach (var entry in PureQEntries) if (entry != null && entry.id == id) return PureQResourceRoot;
+            return null;
+        }
+
         public static Entry Find(string id)
         {
             if (string.IsNullOrEmpty(id)) return null;
             foreach (var entry in Entries) if (entry != null && entry.id == id) return entry;
+            foreach (var entry in PureQEntries) if (entry != null && entry.id == id) return entry;
             return null;
         }
 
@@ -43,29 +55,43 @@ namespace MmorpgClient.World
         public static Entry Resolve(uint petTableId, uint modelId = 0)
         {
             Entry match = null;
-            foreach (var entry in Entries)
+            bool ambiguous = false;
+            void Scan(IReadOnlyList<Entry> list)
             {
-                if (entry == null) continue;
-                var ids = petTableId != 0 ? entry.petTableIds : entry.modelIds;
-                var value = petTableId != 0 ? petTableId : modelId;
-                if (value == 0 || ids == null || Array.IndexOf(ids, value) < 0) continue;
-                if (match != null) return null; // Ambiguous configuration must not choose arbitrary art.
-                match = entry;
+                foreach (var entry in list)
+                {
+                    if (entry == null) continue;
+                    var ids = petTableId != 0 ? entry.petTableIds : entry.modelIds;
+                    var value = petTableId != 0 ? petTableId : modelId;
+                    if (value == 0 || ids == null || Array.IndexOf(ids, value) < 0) continue;
+                    if (match != null) { ambiguous = true; return; }
+                    match = entry;
+                }
             }
+            Scan(Entries);
+            if (!ambiguous) Scan(PureQEntries);
+            if (ambiguous) return null; // Ambiguous configuration must not choose arbitrary art.
             if (match != null && petTableId != 0 && modelId != 0 &&
                 (match.modelIds == null || Array.IndexOf(match.modelIds, modelId) < 0)) return null;
             return match;
         }
 
         public static QdaoActionResources.Lease Acquire(string id, string action, string direction)
-            => Find(id) != null ? QdaoActionResources.Acquire(id, action, direction, ResourceRoot) : null;
+        {
+            var root = ResourceRootFor(id);
+            return root != null ? QdaoActionResources.Acquire(id, action, direction, root) : null;
+        }
         public static bool HasAction(string id, string action, string direction)
-            => Find(id) != null && QdaoActionResources.GetDurationSeconds(id, action, direction, ResourceRoot) > 0f;
+        {
+            var root = ResourceRootFor(id);
+            return root != null && QdaoActionResources.GetDurationSeconds(id, action, direction, root) > 0f;
+        }
         public static Sprite LoadPortrait(string id)
         {
-            if (Find(id) == null) return null;
+            var root = ResourceRootFor(id);
+            if (root == null) return null;
             if (Portraits.TryGetValue(id, out var sprite) && sprite != null) return sprite;
-            var texture = Resources.Load<Texture2D>(ResourceRoot + "/" + id + "/portrait");
+            var texture = Resources.Load<Texture2D>(root + "/" + id + "/portrait");
             if (texture == null) return null;
             sprite = Sprite.Create(texture, new Rect(0, 0, texture.width, texture.height), new Vector2(.5f, .5f), 100f);
             sprite.name = id + "_portrait";

@@ -63,6 +63,7 @@ namespace MmorpgClient.UI
 
             _instance = this;
             DontDestroyOnLoad(transform.root.gameObject);
+            MmorpgClient.UI.Viewport.ViewportProfileService.EnsureInitialized(applyPlatformOrientation: true);
             EnsureSceneRig();
             MmorpgClient.Localization.ClientLocalizationBootstrap.EnsureLoaded(this);
             MmorpgClient.Table.ClientTableBootstrap.EnsureLoaded(this);

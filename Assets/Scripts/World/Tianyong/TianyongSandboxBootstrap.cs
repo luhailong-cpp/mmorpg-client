@@ -164,8 +164,10 @@ namespace MmorpgClient.World.Tianyong
 
                 if (_cameraController == null) _cameraController = CreateCameraController();
                 _cameraController.SetTheme(TianyongTheme.City, true);
+                _cameraController.SetSceneBackgroundColorOverride(
+                    TianyongCameraController.ResolveSceneBackgroundColorOverride(selected.SceneConfigId));
                 _cameraController.SetMapMinimumZoom(
-                    (selected.SceneConfigId == 20000u || selected.SceneConfigId == 19003u || selected.SceneConfigId == 19002u || selected.SceneConfigId == 18000u) ? 15f : (float?)null);
+                    (selected.SceneConfigId == 20000u || selected.SceneConfigId == 19002u || selected.SceneConfigId == 18000u) ? 15f : (float?)null);
                 _cameraController.SetWorldBounds(selected.EffectiveWorldRect);
                 _cameraController.SetTarget(controller.transform);
                 candidate.Root.SetActive(true);

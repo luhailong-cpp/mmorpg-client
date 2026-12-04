@@ -174,6 +174,7 @@ namespace MmorpgClient.UI.Ugui.CoreLoop
             scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
             scaler.referenceResolution = new Vector2(2560f, 1080f);
             scaler.screenMatchMode = CanvasScaler.ScreenMatchMode.Expand;
+            Viewport.UiViewportHost.Attach(canvasObject, null, Viewport.UiViewportLayoutKind.NativeDual);
             safeRoot = QdaoUguiFactory.CreateStretch(name + "SafeArea", canvasObject.transform, Vector4.zero);
             return canvas;
         }

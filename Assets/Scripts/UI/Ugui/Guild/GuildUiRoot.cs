@@ -95,6 +95,7 @@ namespace MmorpgClient.UI.Ugui.Guild
             windowScaler.referenceResolution = new Vector2(1920f, 1080f);
             windowScaler.screenMatchMode = CanvasScaler.ScreenMatchMode.MatchWidthOrHeight;
             windowScaler.matchWidthOrHeight = 1f;
+            Viewport.UiViewportHost.AttachFixedAspectWindowCanvas(windowCanvasGo, 1920f, 1080f, 1f);
 
             _window = new GuildWindow(windowCanvasGo.transform);
             _window.RefreshRequested += () => { if (_available) _client?.Refresh(); };

@@ -176,6 +176,7 @@ namespace MmorpgClient.UI.Ugui.Skills
             scaler.screenMatchMode = CanvasScaler.ScreenMatchMode.Expand;
             _skillWindowRoot = QdaoUguiFactory.CreateCenteredRect("SkillWindowRoot", canvasObject.transform,
                 QdaoUguiTheme.DesignWidth, QdaoUguiTheme.DesignHeight);
+            Viewport.UiViewportHost.Attach(canvasObject, _skillWindowRoot, Viewport.UiViewportLayoutKind.PortraitFitWrapper);
             _panel = new SkillPanel(this, _skillWindowRoot);
             _craftWindow = new SkillCraftWindow(canvasObject.transform);
             _craftWindow.RequestProxyEquipmentPolish += masterId =>

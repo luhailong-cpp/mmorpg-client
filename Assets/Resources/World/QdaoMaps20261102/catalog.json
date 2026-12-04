@@ -156,28 +156,6 @@
       ]
     },
     {
-      "key": "map19003",
-      "sceneId": 19003,
-      "name": "地图 19003",
-      "revision": "pc19003-hd8-20261128",
-      "clientOnly": false,
-      "defaultAppearance": "spring",
-      "appearances": [
-        {
-          "id": "spring",
-          "resourceRoot": "World/QdaoMaps20261102/map19003/pc19003-hd8-20261128/spring/523985037bbcb939558e9d0580e1231a5259c9ac464fe257fafe1b394985f146/",
-          "layoutSha256": "523985037bbcb939558e9d0580e1231a5259c9ac464fe257fafe1b394985f146",
-          "artStatus": "formal_art_delivery"
-        },
-        {
-          "id": "mid-autumn",
-          "resourceRoot": "World/QdaoMaps20261102/map19003/pc19003-hd8-20261128/mid-autumn/0bd9f2cc66eb730d8b87403e0f1f8014ae6f8da2e316f1ab547cc27920c0b070/",
-          "layoutSha256": "0bd9f2cc66eb730d8b87403e0f1f8014ae6f8da2e316f1ab547cc27920c0b070",
-          "artStatus": "formal_art_delivery"
-        }
-      ]
-    },
-    {
       "key": "summit-snow",
       "sceneId": 18000,
       "name": "山顶雪区",

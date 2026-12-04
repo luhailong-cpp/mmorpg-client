@@ -14,6 +14,7 @@ namespace MmorpgClient.World
     {
         public const string ResourceRoot = "World/Characters/QdaoArchivedActions20261005";
         public const string PetResourceRoot = "World/Pets/QdaoPets20261005";
+        public const string PureQPetResourceRoot = "World/Pets/QdaoPureQPets20261203";
 
         [Serializable]
         private sealed class Manifest
@@ -292,7 +293,7 @@ namespace MmorpgClient.World
                 (direction == "E" || direction == "W" || direction == "SE" || direction == "NW");
         }
         private static bool ValidRoot(string root)
-            => root == ResourceRoot || root == PetResourceRoot || root == QdaoRunVariants.CurrentRoot;
+            => root == ResourceRoot || root == PetResourceRoot || root == PureQPetResourceRoot || root == QdaoRunVariants.CurrentRoot;
         private static bool ValidRootRequest(string root, string characterId, string action)
             => ValidRoot(root) && (root != QdaoRunVariants.CurrentRoot ||
                 (action == "run" && QdaoRunVariants.AllowsCharacter(characterId)));

@@ -619,9 +619,23 @@ namespace MmorpgClient.World
         public static bool IsCreatableAppearance(string id)
             => id == "00_reference_topright_boy" || id == "01_ice_sword_girl";
 
-        /// <summary>当前现役可展示/收藏形象（供易容衣柜轻量立绘租约加载，区别于 2 名建角初始形象；含 M901 五行试炼志专属「星阵宗师」）。</summary>
+        private static readonly Definition[] SkeletalEntries =
+        {
+            new("01_sun_wukong", Qdao2DSkeletalRigCatalog.ResolveDisplayName("01_sun_wukong")),
+            new("02_zhao_yun", Qdao2DSkeletalRigCatalog.ResolveDisplayName("02_zhao_yun")),
+            new("03_wu_song", Qdao2DSkeletalRigCatalog.ResolveDisplayName("03_wu_song")),
+            new("04_nezha", Qdao2DSkeletalRigCatalog.ResolveDisplayName("04_nezha")),
+            new("05_tieshan_gongzhu", Qdao2DSkeletalRigCatalog.ResolveDisplayName("05_tieshan_gongzhu")),
+            new("06_diao_chan", Qdao2DSkeletalRigCatalog.ResolveDisplayName("06_diao_chan")),
+            new("07_hu_sanniang", Qdao2DSkeletalRigCatalog.ResolveDisplayName("07_hu_sanniang")),
+            new("08_daji", Qdao2DSkeletalRigCatalog.ResolveDisplayName("08_daji")),
+        };
+
+        /// <summary>当前现役可展示/收藏形象（供易容衣柜轻量立绘租约加载，区别于 2 名建角初始形象；含 M901 五行试炼志专属「星阵宗师」及 2D 骨骼纯 Q 名著主角）。</summary>
         public static bool IsReleasedAppearance(string id)
-            => QdaoRunVariants.AllowsCharacter(id) || id == "20_star_formation_master_girl";
+            => QdaoRunVariants.AllowsCharacter(id)
+               || id == "20_star_formation_master_girl"
+               || Qdao2DSkeletalRigCatalog.IsPureSkeletalCharacter(id);
 
         /// <summary>Available artwork for the full historical delivery roster.</summary>
         public static IReadOnlyList<Definition> AvailableAll => SelectAvailableAppearances(entry => entry.ResolveAppearance());
@@ -681,6 +695,8 @@ namespace MmorpgClient.World
                 if (entry.Id == id) return entry;
             foreach (var entry in OriginalEntries)
                 if (entry.Id == id) return entry;
+            foreach (var entry in SkeletalEntries)
+                if (entry.Id == id) return entry;
             return null;
         }
 
@@ -730,6 +746,19 @@ namespace MmorpgClient.World
             id = ResolveVisualId(id);
             var entry = Find(id);
             if (entry == null) return null;
+            if (Qdao2DSkeletalRigCatalog.IsPureSkeletalCharacter(entry.Id))
+            {
+                var skeletalKey = "2drig:" + entry.Id + ":resources" + _resourceRevision;
+                var skeletalTex = Resources.Load<Texture2D>(Qdao2DSkeletalRigCatalog.PortraitResourcePath(entry.Id));
+                if (skeletalTex == null || skeletalTex.width != 1024 || skeletalTex.height != 1024) return null;
+                if (Portraits.TryGetValue(skeletalKey, out var cachedSkeletal) && cachedSkeletal != null && cachedSkeletal.texture == skeletalTex)
+                    return PinPortrait(cachedSkeletal);
+                var skeletalSprite = Sprite.Create(skeletalTex, new Rect(0, 0, skeletalTex.width, skeletalTex.height),
+                    new Vector2(0.5f, 0.5f), 100f, 0, SpriteMeshType.FullRect);
+                skeletalSprite.name = entry.Id + "_portrait";
+                Portraits[skeletalKey] = skeletalSprite;
+                return PinPortrait(skeletalSprite);
+            }
             var appearance = entry.ResolveAppearance();
             if (appearance == null) return null;
             // Recheck the actual portrait before using its sprite cache as imports
@@ -786,6 +815,23 @@ namespace MmorpgClient.World
             Action<string, Action<Texture2D>> loadTextureAsync, Action<Texture2D> releaseTexture, Action completed)
         {
             var entry = Find(ResolveVisualId(id));
+            if (entry != null && Qdao2DSkeletalRigCatalog.IsPureSkeletalCharacter(entry.Id))
+            {
+                var skeletalKey = "2drig:" + entry.Id + ":resources" + _resourceRevision;
+                bool skeletalLoaded = Portraits.TryGetValue(skeletalKey, out var cachedSkeletal) &&
+                    cachedSkeletal != null && cachedSkeletal.texture != null;
+                if (loadTextureAsync == null || skeletalLoaded)
+                {
+                    completed?.Invoke();
+                    return;
+                }
+                loadTextureAsync(Qdao2DSkeletalRigCatalog.PortraitResourcePath(entry.Id), texture =>
+                {
+                    try { completed?.Invoke(); }
+                    finally { ReleaseUnusedPortraitTexture(texture, releaseTexture); }
+                });
+                return;
+            }
             var appearance = entry != null && IsReleasedAppearance(entry.Id) && resolveAppearance != null ? resolveAppearance(entry) : null;
             bool alreadyLoaded = appearance != null && Portraits.TryGetValue(appearance.CacheKey, out var cached) &&
                 cached != null && cached.texture != null;
@@ -811,7 +857,28 @@ namespace MmorpgClient.World
             Func<string, Texture2D> loadTexture, bool pin, bool reuseCached, Action<Texture2D> releaseTexture)
         {
             var entry = Find(ResolveVisualId(id));
-            if (entry == null || !IsReleasedAppearance(entry.Id) || resolveAppearance == null || loadTexture == null) return null;
+            if (entry == null || !IsReleasedAppearance(entry.Id) || loadTexture == null) return null;
+            if (Qdao2DSkeletalRigCatalog.IsPureSkeletalCharacter(entry.Id))
+            {
+                var skeletalKey = "2drig:" + entry.Id + ":resources" + _resourceRevision;
+                if (reuseCached && Portraits.TryGetValue(skeletalKey, out var existingSkeletal) &&
+                    existingSkeletal != null && existingSkeletal.texture != null)
+                    return pin ? PinPortrait(existingSkeletal) : existingSkeletal;
+                var skeletalTex = loadTexture(Qdao2DSkeletalRigCatalog.PortraitResourcePath(entry.Id));
+                if (skeletalTex == null || skeletalTex.width != 1024 || skeletalTex.height != 1024)
+                {
+                    ReleaseUnusedPortraitTexture(skeletalTex, releaseTexture);
+                    return null;
+                }
+                if (Portraits.TryGetValue(skeletalKey, out var cachedSkeletal) && cachedSkeletal != null && cachedSkeletal.texture == skeletalTex)
+                    return pin ? PinPortrait(cachedSkeletal) : cachedSkeletal;
+                var skeletalSprite = Sprite.Create(skeletalTex, new Rect(0, 0, skeletalTex.width, skeletalTex.height),
+                    new Vector2(.5f, .5f), 100f, 0, SpriteMeshType.FullRect);
+                skeletalSprite.name = entry.Id + "_portrait";
+                Portraits[skeletalKey] = skeletalSprite;
+                return pin ? PinPortrait(skeletalSprite) : skeletalSprite;
+            }
+            if (resolveAppearance == null) return null;
             var appearance = resolveAppearance(entry);
             if (appearance == null || appearance.Id != entry.Id) return null;
             if (reuseCached && Portraits.TryGetValue(appearance.CacheKey, out var existing) && existing != null && existing.texture != null)

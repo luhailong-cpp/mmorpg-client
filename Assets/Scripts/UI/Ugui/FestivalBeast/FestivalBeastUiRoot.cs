@@ -223,6 +223,7 @@ namespace MmorpgClient.UI.Ugui.FestivalBeast
             scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
             scaler.referenceResolution = new Vector2(2560f, 1080f);
             scaler.screenMatchMode = CanvasScaler.ScreenMatchMode.Expand;
+            Viewport.UiViewportHost.Attach(canvasObj, null, Viewport.UiViewportLayoutKind.NativeDual);
 
             _safeRoot = QdaoUguiFactory.CreateStretch("FestivalSafeArea", canvasObj.transform, Vector4.zero);
 

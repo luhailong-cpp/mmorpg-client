@@ -27,6 +27,9 @@ namespace MmorpgClient.World
         public static string PrefabResourcePath(string characterId)
             => string.IsNullOrWhiteSpace(characterId) ? null : $"{ResourceFolder}/{characterId}_2DRig";
 
+        public static string PortraitResourcePath(string characterId)
+            => string.IsNullOrWhiteSpace(characterId) ? null : $"{ResourceFolder}/{characterId}_portrait";
+
         /// <summary>
         /// 仅拥有 2D 骨骼动画、不依赖旧 196 帧静态序列图的新角色（四大名著纯 Q 版 8 大主角）。
         /// 老角色（如 01_ice_sword_girl）保持默认兼容旧测试，同时可通过 TryAttachSkeletalRig / F6 实时切换至 2D 骨骼模式。
