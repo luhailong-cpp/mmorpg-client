@@ -1,0 +1,1300 @@
+{
+  "schemaVersion": 2,
+  "key": "map06000",
+  "sceneId": 6000,
+  "revision": "pc06000-lindi-hd4x-20261202",
+  "appearance": "spring",
+  "layoutSha256": "47789d1bde27900a222195cbf3c51b7f420fce530688b73dde7faa9aae83ba7c",
+  "resourceRoot": "World/QdaoMaps20261102/map06000/pc06000-lindi-hd4x-20261202/spring/47789d1bde27900a222195cbf3c51b7f420fce530688b73dde7faa9aae83ba7c/",
+  "worldRect": {
+    "x": 0,
+    "y": 0,
+    "width": 160,
+    "height": 96
+  },
+  "effectiveWorldRect": {
+    "x": 9.9375,
+    "y": 4.15625,
+    "width": 140.125,
+    "height": 87.6875
+  },
+  "imageRect": {
+    "x": 636,
+    "y": 266,
+    "width": 8968,
+    "height": 5612
+  },
+  "referenceWidth": 1585,
+  "referenceHeight": 992,
+  "hasAlpha": false,
+  "deliveryStatus": "formal_runtime_tiles",
+  "columns": 10,
+  "rows": 6,
+  "tilePixels": 1024,
+  "sourceArtIndex": "runtime/spring/tiles.json",
+  "sourceArtIndexSha256": "8aa5415717157f2c7a043f02f42000305ae6c4832661388dd95c439b92cbb68b",
+  "sourceMasterSha256": "2997053482c4df7686e646cdcc122703c31e9aa981fc86acb8e539fd210d44d8",
+  "fullProvenancePath": "provenance/sources.json",
+  "tiles": [
+    {
+      "row": 1,
+      "column": 1,
+      "bytes": 475820,
+      "sha256": "e23ab27e1e823248ac8793e351f9c576269f6fc5ccbae486eb37e13efab88747",
+      "nativeSha256": "30fcfad9937ab6baed25be4861181156c0db610ba9a1037dc1d2dc3f1bf2170c",
+      "nativePixels": 1254,
+      "nativeEvidence": {
+        "kind": "legacy-neutral-region",
+        "id": "northwest",
+        "evidence": "designs/pc06000-selected-festivals-20261128/provenance/sources.json",
+        "pixelsEqualToPreservedLegacyGround": 48
+      },
+      "masterRectNW": [
+        0,
+        0,
+        388,
+        758
+      ],
+      "resourcePath": "World/QdaoMaps20261102/map06000/pc06000-lindi-hd4x-20261202/spring/47789d1bde27900a222195cbf3c51b7f420fce530688b73dde7faa9aae83ba7c/tiles/r01_c01"
+    },
+    {
+      "row": 1,
+      "column": 2,
+      "bytes": 1241160,
+      "sha256": "6d34331164c8035e94a81ac377ceb80696ce3e4c1fcffe3c38146662139a3719",
+      "nativeSha256": "30fcfad9937ab6baed25be4861181156c0db610ba9a1037dc1d2dc3f1bf2170c",
+      "nativePixels": 1254,
+      "nativeEvidence": {
+        "kind": "legacy-neutral-region",
+        "id": "northwest",
+        "evidence": "designs/pc06000-selected-festivals-20261128/provenance/sources.json",
+        "pixelsEqualToPreservedLegacyGround": 194513
+      },
+      "masterRectNW": [
+        388,
+        0,
+        1024,
+        758
+      ],
+      "resourcePath": "World/QdaoMaps20261102/map06000/pc06000-lindi-hd4x-20261202/spring/47789d1bde27900a222195cbf3c51b7f420fce530688b73dde7faa9aae83ba7c/tiles/r01_c02"
+    },
+    {
+      "row": 1,
+      "column": 3,
+      "bytes": 1215549,
+      "sha256": "a020f57e5aff636516dcb7f2dfbb5e3a31395894f1f2d24cc72267599a827d28",
+      "nativeSha256": "30fcfad9937ab6baed25be4861181156c0db610ba9a1037dc1d2dc3f1bf2170c",
+      "nativePixels": 1254,
+      "nativeEvidence": {
+        "kind": "legacy-neutral-region",
+        "id": "northwest",
+        "evidence": "designs/pc06000-selected-festivals-20261128/provenance/sources.json",
+        "pixelsEqualToPreservedLegacyGround": 323862
+      },
+      "masterRectNW": [
+        1412,
+        0,
+        1024,
+        758
+      ],
+      "resourcePath": "World/QdaoMaps20261102/map06000/pc06000-lindi-hd4x-20261202/spring/47789d1bde27900a222195cbf3c51b7f420fce530688b73dde7faa9aae83ba7c/tiles/r01_c03"
+    },
+    {
+      "row": 1,
+      "column": 4,
+      "bytes": 960646,
+      "sha256": "1d71186bafb30ce93e73f5e19009640b3314093101810b090bdc329e28d53385",
+      "nativeSha256": "32952a06d9febbac5fdea6d2144128e38373035e97bf92970a289ba9d26838a2",
+      "nativePixels": 1254,
+      "nativeEvidence": {
+        "kind": "legacy-neutral-region",
+        "id": "central-north",
+        "evidence": "designs/pc06000-selected-festivals-20261128/provenance/sources.json",
+        "pixelsEqualToPreservedLegacyGround": 561420
+      },
+      "masterRectNW": [
+        2436,
+        0,
+        1024,
+        758
+      ],
+      "resourcePath": "World/QdaoMaps20261102/map06000/pc06000-lindi-hd4x-20261202/spring/47789d1bde27900a222195cbf3c51b7f420fce530688b73dde7faa9aae83ba7c/tiles/r01_c04"
+    },
+    {
+      "row": 1,
+      "column": 5,
+      "bytes": 925180,
+      "sha256": "30393a5a71a931870a0ceef8338dc26443bbd4c591be2db3afa537c47ef2c82e",
+      "nativeSha256": "32952a06d9febbac5fdea6d2144128e38373035e97bf92970a289ba9d26838a2",
+      "nativePixels": 1254,
+      "nativeEvidence": {
+        "kind": "legacy-neutral-region",
+        "id": "central-north",
+        "evidence": "designs/pc06000-selected-festivals-20261128/provenance/sources.json",
+        "pixelsEqualToPreservedLegacyGround": 749810
+      },
+      "masterRectNW": [
+        3460,
+        0,
+        1024,
+        758
+      ],
+      "resourcePath": "World/QdaoMaps20261102/map06000/pc06000-lindi-hd4x-20261202/spring/47789d1bde27900a222195cbf3c51b7f420fce530688b73dde7faa9aae83ba7c/tiles/r01_c05"
+    },
+    {
+      "row": 1,
+      "column": 6,
+      "bytes": 931725,
+      "sha256": "c1d59304e77df93792792105eeccfa94f0756c522d9db5ea485ba4a06b4df298",
+      "nativeSha256": "32952a06d9febbac5fdea6d2144128e38373035e97bf92970a289ba9d26838a2",
+      "nativePixels": 1254,
+      "nativeEvidence": {
+        "kind": "legacy-neutral-region",
+        "id": "central-north",
+        "evidence": "designs/pc06000-selected-festivals-20261128/provenance/sources.json",
+        "pixelsEqualToPreservedLegacyGround": 699500
+      },
+      "masterRectNW": [
+        4484,
+        0,
+        1024,
+        758
+      ],
+      "resourcePath": "World/QdaoMaps20261102/map06000/pc06000-lindi-hd4x-20261202/spring/47789d1bde27900a222195cbf3c51b7f420fce530688b73dde7faa9aae83ba7c/tiles/r01_c06"
+    },
+    {
+      "row": 1,
+      "column": 7,
+      "bytes": 944954,
+      "sha256": "7b29931e0f917673db3b44c345d47d89338e295ecce3d692a9ba84eb03d4d9ce",
+      "nativeSha256": "8bae654f33710b71f4841d8ba9f9234d4bd8d645765b477a5822b5ba2cbb8f8a",
+      "nativePixels": 1254,
+      "nativeEvidence": {
+        "kind": "legacy-neutral-region",
+        "id": "northeast",
+        "evidence": "designs/pc06000-selected-festivals-20261128/provenance/sources.json",
+        "pixelsEqualToPreservedLegacyGround": 766191
+      },
+      "masterRectNW": [
+        5508,
+        0,
+        1024,
+        758
+      ],
+      "resourcePath": "World/QdaoMaps20261102/map06000/pc06000-lindi-hd4x-20261202/spring/47789d1bde27900a222195cbf3c51b7f420fce530688b73dde7faa9aae83ba7c/tiles/r01_c07"
+    },
+    {
+      "row": 1,
+      "column": 8,
+      "bytes": 975848,
+      "sha256": "c651e616cbc990636e319ddc0938c8ec4a8b68f69bd5dc00e5f1124fb611cb9d",
+      "nativeSha256": "8bae654f33710b71f4841d8ba9f9234d4bd8d645765b477a5822b5ba2cbb8f8a",
+      "nativePixels": 1254,
+      "nativeEvidence": {
+        "kind": "legacy-neutral-region",
+        "id": "northeast",
+        "evidence": "designs/pc06000-selected-festivals-20261128/provenance/sources.json",
+        "pixelsEqualToPreservedLegacyGround": 771589
+      },
+      "masterRectNW": [
+        6532,
+        0,
+        1024,
+        758
+      ],
+      "resourcePath": "World/QdaoMaps20261102/map06000/pc06000-lindi-hd4x-20261202/spring/47789d1bde27900a222195cbf3c51b7f420fce530688b73dde7faa9aae83ba7c/tiles/r01_c08"
+    },
+    {
+      "row": 1,
+      "column": 9,
+      "bytes": 951709,
+      "sha256": "214464975b55f14f2670468ac0046eee505a262ef8f81c23d53983deb9c0334c",
+      "nativeSha256": "8bae654f33710b71f4841d8ba9f9234d4bd8d645765b477a5822b5ba2cbb8f8a",
+      "nativePixels": 1254,
+      "nativeEvidence": {
+        "kind": "legacy-neutral-region",
+        "id": "northeast",
+        "evidence": "designs/pc06000-selected-festivals-20261128/provenance/sources.json",
+        "pixelsEqualToPreservedLegacyGround": 776192
+      },
+      "masterRectNW": [
+        7556,
+        0,
+        1024,
+        758
+      ],
+      "resourcePath": "World/QdaoMaps20261102/map06000/pc06000-lindi-hd4x-20261202/spring/47789d1bde27900a222195cbf3c51b7f420fce530688b73dde7faa9aae83ba7c/tiles/r01_c09"
+    },
+    {
+      "row": 1,
+      "column": 10,
+      "bytes": 401386,
+      "sha256": "ec302b44acc778776280e1066b9f5e6b014a812bbeafea9a303b7e512ece9d10",
+      "nativeSha256": "8bae654f33710b71f4841d8ba9f9234d4bd8d645765b477a5822b5ba2cbb8f8a",
+      "nativePixels": 1254,
+      "nativeEvidence": {
+        "kind": "legacy-neutral-region",
+        "id": "northeast",
+        "evidence": "designs/pc06000-selected-festivals-20261128/provenance/sources.json",
+        "pixelsEqualToPreservedLegacyGround": 294104
+      },
+      "masterRectNW": [
+        8580,
+        0,
+        388,
+        758
+      ],
+      "resourcePath": "World/QdaoMaps20261102/map06000/pc06000-lindi-hd4x-20261202/spring/47789d1bde27900a222195cbf3c51b7f420fce530688b73dde7faa9aae83ba7c/tiles/r01_c10"
+    },
+    {
+      "row": 2,
+      "column": 1,
+      "bytes": 615618,
+      "sha256": "6507a3f6adf5cc8256f63bc2b04fe0bec45162519ee71d4f90151950c11c8921",
+      "nativeSha256": "30fcfad9937ab6baed25be4861181156c0db610ba9a1037dc1d2dc3f1bf2170c",
+      "nativePixels": 1254,
+      "nativeEvidence": {
+        "kind": "legacy-neutral-region",
+        "id": "northwest",
+        "evidence": "designs/pc06000-selected-festivals-20261128/provenance/sources.json",
+        "pixelsEqualToPreservedLegacyGround": 137275
+      },
+      "masterRectNW": [
+        0,
+        758,
+        388,
+        1024
+      ],
+      "resourcePath": "World/QdaoMaps20261102/map06000/pc06000-lindi-hd4x-20261202/spring/47789d1bde27900a222195cbf3c51b7f420fce530688b73dde7faa9aae83ba7c/tiles/r02_c01"
+    },
+    {
+      "row": 2,
+      "column": 2,
+      "bytes": 1492569,
+      "sha256": "c9f8d5e610bd8ddeffd7bb6849f0e215eb891a0aa844204b14148a32a6469811",
+      "nativeSha256": "30fcfad9937ab6baed25be4861181156c0db610ba9a1037dc1d2dc3f1bf2170c",
+      "nativePixels": 1254,
+      "nativeEvidence": {
+        "kind": "legacy-neutral-region",
+        "id": "northwest",
+        "evidence": "designs/pc06000-selected-festivals-20261128/provenance/sources.json",
+        "pixelsEqualToPreservedLegacyGround": 488723
+      },
+      "masterRectNW": [
+        388,
+        758,
+        1024,
+        1024
+      ],
+      "resourcePath": "World/QdaoMaps20261102/map06000/pc06000-lindi-hd4x-20261202/spring/47789d1bde27900a222195cbf3c51b7f420fce530688b73dde7faa9aae83ba7c/tiles/r02_c02"
+    },
+    {
+      "row": 2,
+      "column": 3,
+      "bytes": 1533313,
+      "sha256": "f9596311a2aa138df57c7a35fd891cb93940ac1f6791778460a674fa87fd3bcf",
+      "nativeSha256": "30fcfad9937ab6baed25be4861181156c0db610ba9a1037dc1d2dc3f1bf2170c",
+      "nativePixels": 1254,
+      "nativeEvidence": {
+        "kind": "legacy-neutral-region",
+        "id": "northwest",
+        "evidence": "designs/pc06000-selected-festivals-20261128/provenance/sources.json",
+        "pixelsEqualToPreservedLegacyGround": 595261
+      },
+      "masterRectNW": [
+        1412,
+        758,
+        1024,
+        1024
+      ],
+      "resourcePath": "World/QdaoMaps20261102/map06000/pc06000-lindi-hd4x-20261202/spring/47789d1bde27900a222195cbf3c51b7f420fce530688b73dde7faa9aae83ba7c/tiles/r02_c03"
+    },
+    {
+      "row": 2,
+      "column": 4,
+      "bytes": 1328511,
+      "sha256": "1de7dc24d4f6b71924e094ccff996259f8efcb53b3250854fe30da991cbf2b6c",
+      "nativeSha256": "32952a06d9febbac5fdea6d2144128e38373035e97bf92970a289ba9d26838a2",
+      "nativePixels": 1254,
+      "nativeEvidence": {
+        "kind": "legacy-neutral-region",
+        "id": "central-north",
+        "evidence": "designs/pc06000-selected-festivals-20261128/provenance/sources.json",
+        "pixelsEqualToPreservedLegacyGround": 752320
+      },
+      "masterRectNW": [
+        2436,
+        758,
+        1024,
+        1024
+      ],
+      "resourcePath": "World/QdaoMaps20261102/map06000/pc06000-lindi-hd4x-20261202/spring/47789d1bde27900a222195cbf3c51b7f420fce530688b73dde7faa9aae83ba7c/tiles/r02_c04"
+    },
+    {
+      "row": 2,
+      "column": 5,
+      "bytes": 1519729,
+      "sha256": "48ebdddcceabd168fda0bcfc22b88501484031dcea7b5e0ea87fa01f60eb95b5",
+      "nativeSha256": "32952a06d9febbac5fdea6d2144128e38373035e97bf92970a289ba9d26838a2",
+      "nativePixels": 1254,
+      "nativeEvidence": {
+        "kind": "legacy-neutral-region",
+        "id": "central-north",
+        "evidence": "designs/pc06000-selected-festivals-20261128/provenance/sources.json",
+        "pixelsEqualToPreservedLegacyGround": 422930
+      },
+      "masterRectNW": [
+        3460,
+        758,
+        1024,
+        1024
+      ],
+      "resourcePath": "World/QdaoMaps20261102/map06000/pc06000-lindi-hd4x-20261202/spring/47789d1bde27900a222195cbf3c51b7f420fce530688b73dde7faa9aae83ba7c/tiles/r02_c05"
+    },
+    {
+      "row": 2,
+      "column": 6,
+      "bytes": 1536928,
+      "sha256": "c319f440f936f6d699e0cf6cf601653ab0e1d85b6593ddbba10b27bde18f56e8",
+      "nativeSha256": "32952a06d9febbac5fdea6d2144128e38373035e97bf92970a289ba9d26838a2",
+      "nativePixels": 1254,
+      "nativeEvidence": {
+        "kind": "legacy-neutral-region",
+        "id": "central-north",
+        "evidence": "designs/pc06000-selected-festivals-20261128/provenance/sources.json",
+        "pixelsEqualToPreservedLegacyGround": 465564
+      },
+      "masterRectNW": [
+        4484,
+        758,
+        1024,
+        1024
+      ],
+      "resourcePath": "World/QdaoMaps20261102/map06000/pc06000-lindi-hd4x-20261202/spring/47789d1bde27900a222195cbf3c51b7f420fce530688b73dde7faa9aae83ba7c/tiles/r02_c06"
+    },
+    {
+      "row": 2,
+      "column": 7,
+      "bytes": 1271906,
+      "sha256": "905dc74104e6f905939c181e3929ef7b5b71e777b4cc34a63065ef7d639bdb1e",
+      "nativeSha256": "8bae654f33710b71f4841d8ba9f9234d4bd8d645765b477a5822b5ba2cbb8f8a",
+      "nativePixels": 1254,
+      "nativeEvidence": {
+        "kind": "legacy-neutral-region",
+        "id": "northeast",
+        "evidence": "designs/pc06000-selected-festivals-20261128/provenance/sources.json",
+        "pixelsEqualToPreservedLegacyGround": 1011076
+      },
+      "masterRectNW": [
+        5508,
+        758,
+        1024,
+        1024
+      ],
+      "resourcePath": "World/QdaoMaps20261102/map06000/pc06000-lindi-hd4x-20261202/spring/47789d1bde27900a222195cbf3c51b7f420fce530688b73dde7faa9aae83ba7c/tiles/r02_c07"
+    },
+    {
+      "row": 2,
+      "column": 8,
+      "bytes": 1273474,
+      "sha256": "9480862ec11456eedba2ed2d969779f7825374de4dffaed7bf99d95556cfb930",
+      "nativeSha256": "8bae654f33710b71f4841d8ba9f9234d4bd8d645765b477a5822b5ba2cbb8f8a",
+      "nativePixels": 1254,
+      "nativeEvidence": {
+        "kind": "legacy-neutral-region",
+        "id": "northeast",
+        "evidence": "designs/pc06000-selected-festivals-20261128/provenance/sources.json",
+        "pixelsEqualToPreservedLegacyGround": 926766
+      },
+      "masterRectNW": [
+        6532,
+        758,
+        1024,
+        1024
+      ],
+      "resourcePath": "World/QdaoMaps20261102/map06000/pc06000-lindi-hd4x-20261202/spring/47789d1bde27900a222195cbf3c51b7f420fce530688b73dde7faa9aae83ba7c/tiles/r02_c08"
+    },
+    {
+      "row": 2,
+      "column": 9,
+      "bytes": 1300005,
+      "sha256": "57faed9f2409fbd60d6a00362e1a0f932453329b5adddfc32621e37ea5242c44",
+      "nativeSha256": "8bae654f33710b71f4841d8ba9f9234d4bd8d645765b477a5822b5ba2cbb8f8a",
+      "nativePixels": 1254,
+      "nativeEvidence": {
+        "kind": "legacy-neutral-region",
+        "id": "northeast",
+        "evidence": "designs/pc06000-selected-festivals-20261128/provenance/sources.json",
+        "pixelsEqualToPreservedLegacyGround": 998806
+      },
+      "masterRectNW": [
+        7556,
+        758,
+        1024,
+        1024
+      ],
+      "resourcePath": "World/QdaoMaps20261102/map06000/pc06000-lindi-hd4x-20261202/spring/47789d1bde27900a222195cbf3c51b7f420fce530688b73dde7faa9aae83ba7c/tiles/r02_c09"
+    },
+    {
+      "row": 2,
+      "column": 10,
+      "bytes": 544236,
+      "sha256": "09ee43495971a3e82a1bf5b3ee39731d0da73b06c78d7e247522e1378416bec1",
+      "nativeSha256": "8bae654f33710b71f4841d8ba9f9234d4bd8d645765b477a5822b5ba2cbb8f8a",
+      "nativePixels": 1254,
+      "nativeEvidence": {
+        "kind": "legacy-neutral-region",
+        "id": "northeast",
+        "evidence": "designs/pc06000-selected-festivals-20261128/provenance/sources.json",
+        "pixelsEqualToPreservedLegacyGround": 385925
+      },
+      "masterRectNW": [
+        8580,
+        758,
+        388,
+        1024
+      ],
+      "resourcePath": "World/QdaoMaps20261102/map06000/pc06000-lindi-hd4x-20261202/spring/47789d1bde27900a222195cbf3c51b7f420fce530688b73dde7faa9aae83ba7c/tiles/r02_c10"
+    },
+    {
+      "row": 3,
+      "column": 1,
+      "bytes": 541102,
+      "sha256": "daa517128a39ef2dcedc5a3d1d41212af605263ca597512aa70ede2c3eb66bdc",
+      "nativeSha256": "30fcfad9937ab6baed25be4861181156c0db610ba9a1037dc1d2dc3f1bf2170c",
+      "nativePixels": 1254,
+      "nativeEvidence": {
+        "kind": "legacy-neutral-region",
+        "id": "northwest",
+        "evidence": "designs/pc06000-selected-festivals-20261128/provenance/sources.json",
+        "pixelsEqualToPreservedLegacyGround": 397312
+      },
+      "masterRectNW": [
+        0,
+        1782,
+        388,
+        1024
+      ],
+      "resourcePath": "World/QdaoMaps20261102/map06000/pc06000-lindi-hd4x-20261202/spring/47789d1bde27900a222195cbf3c51b7f420fce530688b73dde7faa9aae83ba7c/tiles/r03_c01"
+    },
+    {
+      "row": 3,
+      "column": 2,
+      "bytes": 1256365,
+      "sha256": "d102de780af364ecb741a4bd13d0038595e924a81236adf2c5ee0292fd1d7f3d",
+      "nativeSha256": "30fcfad9937ab6baed25be4861181156c0db610ba9a1037dc1d2dc3f1bf2170c",
+      "nativePixels": 1254,
+      "nativeEvidence": {
+        "kind": "legacy-neutral-region",
+        "id": "northwest",
+        "evidence": "designs/pc06000-selected-festivals-20261128/provenance/sources.json",
+        "pixelsEqualToPreservedLegacyGround": 956718
+      },
+      "masterRectNW": [
+        388,
+        1782,
+        1024,
+        1024
+      ],
+      "resourcePath": "World/QdaoMaps20261102/map06000/pc06000-lindi-hd4x-20261202/spring/47789d1bde27900a222195cbf3c51b7f420fce530688b73dde7faa9aae83ba7c/tiles/r03_c02"
+    },
+    {
+      "row": 3,
+      "column": 3,
+      "bytes": 1370361,
+      "sha256": "ac8110ec7e51d6ceb03276e866d68677b799d447db00f30e5f120fc7e83b2399",
+      "nativeSha256": "30fcfad9937ab6baed25be4861181156c0db610ba9a1037dc1d2dc3f1bf2170c",
+      "nativePixels": 1254,
+      "nativeEvidence": {
+        "kind": "legacy-neutral-region",
+        "id": "northwest",
+        "evidence": "designs/pc06000-selected-festivals-20261128/provenance/sources.json",
+        "pixelsEqualToPreservedLegacyGround": 947006
+      },
+      "masterRectNW": [
+        1412,
+        1782,
+        1024,
+        1024
+      ],
+      "resourcePath": "World/QdaoMaps20261102/map06000/pc06000-lindi-hd4x-20261202/spring/47789d1bde27900a222195cbf3c51b7f420fce530688b73dde7faa9aae83ba7c/tiles/r03_c03"
+    },
+    {
+      "row": 3,
+      "column": 4,
+      "bytes": 1271336,
+      "sha256": "c1551161cd621711cb811f0e8807093657dd7566c883219f46c207d09bb8cb86",
+      "nativeSha256": "32952a06d9febbac5fdea6d2144128e38373035e97bf92970a289ba9d26838a2",
+      "nativePixels": 1254,
+      "nativeEvidence": {
+        "kind": "legacy-neutral-region",
+        "id": "central-north",
+        "evidence": "designs/pc06000-selected-festivals-20261128/provenance/sources.json",
+        "pixelsEqualToPreservedLegacyGround": 807313
+      },
+      "masterRectNW": [
+        2436,
+        1782,
+        1024,
+        1024
+      ],
+      "resourcePath": "World/QdaoMaps20261102/map06000/pc06000-lindi-hd4x-20261202/spring/47789d1bde27900a222195cbf3c51b7f420fce530688b73dde7faa9aae83ba7c/tiles/r03_c04"
+    },
+    {
+      "row": 3,
+      "column": 5,
+      "bytes": 1691996,
+      "sha256": "c95af24e56fe3f892ea52524ded22c7e63ec709aef9f6d4cdac67ff3c54878e9",
+      "nativeSha256": "32952a06d9febbac5fdea6d2144128e38373035e97bf92970a289ba9d26838a2",
+      "nativePixels": 1254,
+      "nativeEvidence": {
+        "kind": "legacy-neutral-region",
+        "id": "central-north",
+        "evidence": "designs/pc06000-selected-festivals-20261128/provenance/sources.json",
+        "pixelsEqualToPreservedLegacyGround": 184304
+      },
+      "masterRectNW": [
+        3460,
+        1782,
+        1024,
+        1024
+      ],
+      "resourcePath": "World/QdaoMaps20261102/map06000/pc06000-lindi-hd4x-20261202/spring/47789d1bde27900a222195cbf3c51b7f420fce530688b73dde7faa9aae83ba7c/tiles/r03_c05"
+    },
+    {
+      "row": 3,
+      "column": 6,
+      "bytes": 1651944,
+      "sha256": "e092334be8a7db34fe7ade4d4489b396a78c0c9e899dc66b17bf5abb9f29fcf2",
+      "nativeSha256": "32952a06d9febbac5fdea6d2144128e38373035e97bf92970a289ba9d26838a2",
+      "nativePixels": 1254,
+      "nativeEvidence": {
+        "kind": "legacy-neutral-region",
+        "id": "central-north",
+        "evidence": "designs/pc06000-selected-festivals-20261128/provenance/sources.json",
+        "pixelsEqualToPreservedLegacyGround": 260693
+      },
+      "masterRectNW": [
+        4484,
+        1782,
+        1024,
+        1024
+      ],
+      "resourcePath": "World/QdaoMaps20261102/map06000/pc06000-lindi-hd4x-20261202/spring/47789d1bde27900a222195cbf3c51b7f420fce530688b73dde7faa9aae83ba7c/tiles/r03_c06"
+    },
+    {
+      "row": 3,
+      "column": 7,
+      "bytes": 1299952,
+      "sha256": "4f4953e47d5df455f149cf7eb5a27fdf8211fbdd91a70d7a74bede9f00e9a089",
+      "nativeSha256": "8bae654f33710b71f4841d8ba9f9234d4bd8d645765b477a5822b5ba2cbb8f8a",
+      "nativePixels": 1254,
+      "nativeEvidence": {
+        "kind": "legacy-neutral-region",
+        "id": "northeast",
+        "evidence": "designs/pc06000-selected-festivals-20261128/provenance/sources.json",
+        "pixelsEqualToPreservedLegacyGround": 813230
+      },
+      "masterRectNW": [
+        5508,
+        1782,
+        1024,
+        1024
+      ],
+      "resourcePath": "World/QdaoMaps20261102/map06000/pc06000-lindi-hd4x-20261202/spring/47789d1bde27900a222195cbf3c51b7f420fce530688b73dde7faa9aae83ba7c/tiles/r03_c07"
+    },
+    {
+      "row": 3,
+      "column": 8,
+      "bytes": 1246930,
+      "sha256": "a97bcb56fd2142b895c9d1ca67e79d85aad275b4e92dd923f6d339387b1dbfb1",
+      "nativeSha256": "8bae654f33710b71f4841d8ba9f9234d4bd8d645765b477a5822b5ba2cbb8f8a",
+      "nativePixels": 1254,
+      "nativeEvidence": {
+        "kind": "legacy-neutral-region",
+        "id": "northeast",
+        "evidence": "designs/pc06000-selected-festivals-20261128/provenance/sources.json",
+        "pixelsEqualToPreservedLegacyGround": 1048576
+      },
+      "masterRectNW": [
+        6532,
+        1782,
+        1024,
+        1024
+      ],
+      "resourcePath": "World/QdaoMaps20261102/map06000/pc06000-lindi-hd4x-20261202/spring/47789d1bde27900a222195cbf3c51b7f420fce530688b73dde7faa9aae83ba7c/tiles/r03_c08"
+    },
+    {
+      "row": 3,
+      "column": 9,
+      "bytes": 1193482,
+      "sha256": "e5c636fb40022ceda0a2dd33b001b62921918976b902c497e5da8828cbf76ee6",
+      "nativeSha256": "8bae654f33710b71f4841d8ba9f9234d4bd8d645765b477a5822b5ba2cbb8f8a",
+      "nativePixels": 1254,
+      "nativeEvidence": {
+        "kind": "legacy-neutral-region",
+        "id": "northeast",
+        "evidence": "designs/pc06000-selected-festivals-20261128/provenance/sources.json",
+        "pixelsEqualToPreservedLegacyGround": 978526
+      },
+      "masterRectNW": [
+        7556,
+        1782,
+        1024,
+        1024
+      ],
+      "resourcePath": "World/QdaoMaps20261102/map06000/pc06000-lindi-hd4x-20261202/spring/47789d1bde27900a222195cbf3c51b7f420fce530688b73dde7faa9aae83ba7c/tiles/r03_c09"
+    },
+    {
+      "row": 3,
+      "column": 10,
+      "bytes": 529171,
+      "sha256": "1dc261ec39c00ac6d93ab74a55cdeb9de0db991cd28a66e588fa2cec9d26848a",
+      "nativeSha256": "8bae654f33710b71f4841d8ba9f9234d4bd8d645765b477a5822b5ba2cbb8f8a",
+      "nativePixels": 1254,
+      "nativeEvidence": {
+        "kind": "legacy-neutral-region",
+        "id": "northeast",
+        "evidence": "designs/pc06000-selected-festivals-20261128/provenance/sources.json",
+        "pixelsEqualToPreservedLegacyGround": 397312
+      },
+      "masterRectNW": [
+        8580,
+        1782,
+        388,
+        1024
+      ],
+      "resourcePath": "World/QdaoMaps20261102/map06000/pc06000-lindi-hd4x-20261202/spring/47789d1bde27900a222195cbf3c51b7f420fce530688b73dde7faa9aae83ba7c/tiles/r03_c10"
+    },
+    {
+      "row": 4,
+      "column": 1,
+      "bytes": 546146,
+      "sha256": "22a8b3e9a236fec725fac5957dc2e9d5e9903fccc7c23bd9e716ffc64ddaee04",
+      "nativeSha256": "3015e0ac698d82884e1b8b5d7c60f8b44fc876b7f0f3ca4e45e4fca73f063fbc",
+      "nativePixels": 1254,
+      "nativeEvidence": {
+        "kind": "legacy-neutral-region",
+        "id": "southwest",
+        "evidence": "designs/pc06000-selected-festivals-20261128/provenance/sources.json",
+        "pixelsEqualToPreservedLegacyGround": 397312
+      },
+      "masterRectNW": [
+        0,
+        2806,
+        388,
+        1024
+      ],
+      "resourcePath": "World/QdaoMaps20261102/map06000/pc06000-lindi-hd4x-20261202/spring/47789d1bde27900a222195cbf3c51b7f420fce530688b73dde7faa9aae83ba7c/tiles/r04_c01"
+    },
+    {
+      "row": 4,
+      "column": 2,
+      "bytes": 1353216,
+      "sha256": "a238b8bb1a0d23ceb89e618c4ba1523cad34237e218fefae1fd392646dab6630",
+      "nativeSha256": "3015e0ac698d82884e1b8b5d7c60f8b44fc876b7f0f3ca4e45e4fca73f063fbc",
+      "nativePixels": 1254,
+      "nativeEvidence": {
+        "kind": "legacy-neutral-region",
+        "id": "southwest",
+        "evidence": "designs/pc06000-selected-festivals-20261128/provenance/sources.json",
+        "pixelsEqualToPreservedLegacyGround": 894937
+      },
+      "masterRectNW": [
+        388,
+        2806,
+        1024,
+        1024
+      ],
+      "resourcePath": "World/QdaoMaps20261102/map06000/pc06000-lindi-hd4x-20261202/spring/47789d1bde27900a222195cbf3c51b7f420fce530688b73dde7faa9aae83ba7c/tiles/r04_c02"
+    },
+    {
+      "row": 4,
+      "column": 3,
+      "bytes": 1404951,
+      "sha256": "57ac9be57821415a3624cac05a534616107268fa2c9ed0f3d6f38768c4838436",
+      "nativeSha256": "3015e0ac698d82884e1b8b5d7c60f8b44fc876b7f0f3ca4e45e4fca73f063fbc",
+      "nativePixels": 1254,
+      "nativeEvidence": {
+        "kind": "legacy-neutral-region",
+        "id": "southwest",
+        "evidence": "designs/pc06000-selected-festivals-20261128/provenance/sources.json",
+        "pixelsEqualToPreservedLegacyGround": 1013362
+      },
+      "masterRectNW": [
+        1412,
+        2806,
+        1024,
+        1024
+      ],
+      "resourcePath": "World/QdaoMaps20261102/map06000/pc06000-lindi-hd4x-20261202/spring/47789d1bde27900a222195cbf3c51b7f420fce530688b73dde7faa9aae83ba7c/tiles/r04_c03"
+    },
+    {
+      "row": 4,
+      "column": 4,
+      "bytes": 1303023,
+      "sha256": "2557d15cd4a0a4fe4adadf201beb22c414a26a6b579ec47ccbcb412d21ea5895",
+      "nativeSha256": "de6b5df9e0013c40a99de7987d4e8a24add6e0fca03622a41360296691199407",
+      "nativePixels": 1254,
+      "nativeEvidence": {
+        "kind": "legacy-neutral-region",
+        "id": "central-south",
+        "evidence": "designs/pc06000-selected-festivals-20261128/provenance/sources.json",
+        "pixelsEqualToPreservedLegacyGround": 721344
+      },
+      "masterRectNW": [
+        2436,
+        2806,
+        1024,
+        1024
+      ],
+      "resourcePath": "World/QdaoMaps20261102/map06000/pc06000-lindi-hd4x-20261202/spring/47789d1bde27900a222195cbf3c51b7f420fce530688b73dde7faa9aae83ba7c/tiles/r04_c04"
+    },
+    {
+      "row": 4,
+      "column": 5,
+      "bytes": 1755801,
+      "sha256": "5773e6e71e51682a02658d43ebeae75cf0de0b9fde70230cbd9bb5db23a483cd",
+      "nativeSha256": "de6b5df9e0013c40a99de7987d4e8a24add6e0fca03622a41360296691199407",
+      "nativePixels": 1254,
+      "nativeEvidence": {
+        "kind": "legacy-neutral-region",
+        "id": "central-south",
+        "evidence": "designs/pc06000-selected-festivals-20261128/provenance/sources.json",
+        "pixelsEqualToPreservedLegacyGround": 103398
+      },
+      "masterRectNW": [
+        3460,
+        2806,
+        1024,
+        1024
+      ],
+      "resourcePath": "World/QdaoMaps20261102/map06000/pc06000-lindi-hd4x-20261202/spring/47789d1bde27900a222195cbf3c51b7f420fce530688b73dde7faa9aae83ba7c/tiles/r04_c05"
+    },
+    {
+      "row": 4,
+      "column": 6,
+      "bytes": 1725868,
+      "sha256": "f15eadb285d01223bf1dd4ba2a306a0397c268f1faf0fc690012611c9a867e9b",
+      "nativeSha256": "de6b5df9e0013c40a99de7987d4e8a24add6e0fca03622a41360296691199407",
+      "nativePixels": 1254,
+      "nativeEvidence": {
+        "kind": "legacy-neutral-region",
+        "id": "central-south",
+        "evidence": "designs/pc06000-selected-festivals-20261128/provenance/sources.json",
+        "pixelsEqualToPreservedLegacyGround": 176133
+      },
+      "masterRectNW": [
+        4484,
+        2806,
+        1024,
+        1024
+      ],
+      "resourcePath": "World/QdaoMaps20261102/map06000/pc06000-lindi-hd4x-20261202/spring/47789d1bde27900a222195cbf3c51b7f420fce530688b73dde7faa9aae83ba7c/tiles/r04_c06"
+    },
+    {
+      "row": 4,
+      "column": 7,
+      "bytes": 1394583,
+      "sha256": "94983db61933eaa851d577c29627b065365813794f70a8d65fd905dc289e6602",
+      "nativeSha256": "f21bc139183b2c5d32c69f047c62dee592dc3d5dcd979abecf30480b2cf1416c",
+      "nativePixels": 1254,
+      "nativeEvidence": {
+        "kind": "legacy-neutral-region",
+        "id": "southeast",
+        "evidence": "designs/pc06000-selected-festivals-20261128/provenance/sources.json",
+        "pixelsEqualToPreservedLegacyGround": 819958
+      },
+      "masterRectNW": [
+        5508,
+        2806,
+        1024,
+        1024
+      ],
+      "resourcePath": "World/QdaoMaps20261102/map06000/pc06000-lindi-hd4x-20261202/spring/47789d1bde27900a222195cbf3c51b7f420fce530688b73dde7faa9aae83ba7c/tiles/r04_c07"
+    },
+    {
+      "row": 4,
+      "column": 8,
+      "bytes": 1364813,
+      "sha256": "9fc6898dc151b869bd744146a23ed980c59b6a167806b5f0fe71ce05b8e0ab24",
+      "nativeSha256": "f21bc139183b2c5d32c69f047c62dee592dc3d5dcd979abecf30480b2cf1416c",
+      "nativePixels": 1254,
+      "nativeEvidence": {
+        "kind": "legacy-neutral-region",
+        "id": "southeast",
+        "evidence": "designs/pc06000-selected-festivals-20261128/provenance/sources.json",
+        "pixelsEqualToPreservedLegacyGround": 1036471
+      },
+      "masterRectNW": [
+        6532,
+        2806,
+        1024,
+        1024
+      ],
+      "resourcePath": "World/QdaoMaps20261102/map06000/pc06000-lindi-hd4x-20261202/spring/47789d1bde27900a222195cbf3c51b7f420fce530688b73dde7faa9aae83ba7c/tiles/r04_c08"
+    },
+    {
+      "row": 4,
+      "column": 9,
+      "bytes": 1312451,
+      "sha256": "0ab53948746940e7d69d1d5db89b60140cdf7aedd66ac975dadc5ba261ee5c11",
+      "nativeSha256": "f21bc139183b2c5d32c69f047c62dee592dc3d5dcd979abecf30480b2cf1416c",
+      "nativePixels": 1254,
+      "nativeEvidence": {
+        "kind": "legacy-neutral-region",
+        "id": "southeast",
+        "evidence": "designs/pc06000-selected-festivals-20261128/provenance/sources.json",
+        "pixelsEqualToPreservedLegacyGround": 879623
+      },
+      "masterRectNW": [
+        7556,
+        2806,
+        1024,
+        1024
+      ],
+      "resourcePath": "World/QdaoMaps20261102/map06000/pc06000-lindi-hd4x-20261202/spring/47789d1bde27900a222195cbf3c51b7f420fce530688b73dde7faa9aae83ba7c/tiles/r04_c09"
+    },
+    {
+      "row": 4,
+      "column": 10,
+      "bytes": 532422,
+      "sha256": "dca7ef444c201239bca81e87bf9957799b4d6b2f303353ee50a358978d85e242",
+      "nativeSha256": "f21bc139183b2c5d32c69f047c62dee592dc3d5dcd979abecf30480b2cf1416c",
+      "nativePixels": 1254,
+      "nativeEvidence": {
+        "kind": "legacy-neutral-region",
+        "id": "southeast",
+        "evidence": "designs/pc06000-selected-festivals-20261128/provenance/sources.json",
+        "pixelsEqualToPreservedLegacyGround": 397312
+      },
+      "masterRectNW": [
+        8580,
+        2806,
+        388,
+        1024
+      ],
+      "resourcePath": "World/QdaoMaps20261102/map06000/pc06000-lindi-hd4x-20261202/spring/47789d1bde27900a222195cbf3c51b7f420fce530688b73dde7faa9aae83ba7c/tiles/r04_c10"
+    },
+    {
+      "row": 5,
+      "column": 1,
+      "bytes": 572050,
+      "sha256": "d732d0686896ea35f2eae3ed567e3899f86efb3a426031638bcd012c4418170d",
+      "nativeSha256": "3015e0ac698d82884e1b8b5d7c60f8b44fc876b7f0f3ca4e45e4fca73f063fbc",
+      "nativePixels": 1254,
+      "nativeEvidence": {
+        "kind": "legacy-neutral-region",
+        "id": "southwest",
+        "evidence": "designs/pc06000-selected-festivals-20261128/provenance/sources.json",
+        "pixelsEqualToPreservedLegacyGround": 397312
+      },
+      "masterRectNW": [
+        0,
+        3830,
+        388,
+        1024
+      ],
+      "resourcePath": "World/QdaoMaps20261102/map06000/pc06000-lindi-hd4x-20261202/spring/47789d1bde27900a222195cbf3c51b7f420fce530688b73dde7faa9aae83ba7c/tiles/r05_c01"
+    },
+    {
+      "row": 5,
+      "column": 2,
+      "bytes": 1401841,
+      "sha256": "51427e3444e5260a9bca137487c75da7d7ec84aac49aedd99cb1fa3ba34ee15d",
+      "nativeSha256": "3015e0ac698d82884e1b8b5d7c60f8b44fc876b7f0f3ca4e45e4fca73f063fbc",
+      "nativePixels": 1254,
+      "nativeEvidence": {
+        "kind": "legacy-neutral-region",
+        "id": "southwest",
+        "evidence": "designs/pc06000-selected-festivals-20261128/provenance/sources.json",
+        "pixelsEqualToPreservedLegacyGround": 1047318
+      },
+      "masterRectNW": [
+        388,
+        3830,
+        1024,
+        1024
+      ],
+      "resourcePath": "World/QdaoMaps20261102/map06000/pc06000-lindi-hd4x-20261202/spring/47789d1bde27900a222195cbf3c51b7f420fce530688b73dde7faa9aae83ba7c/tiles/r05_c02"
+    },
+    {
+      "row": 5,
+      "column": 3,
+      "bytes": 1409630,
+      "sha256": "fdcf00cee081305cde301b44d3e070a28f5bea7e3874dddfb39956a2e9436374",
+      "nativeSha256": "3015e0ac698d82884e1b8b5d7c60f8b44fc876b7f0f3ca4e45e4fca73f063fbc",
+      "nativePixels": 1254,
+      "nativeEvidence": {
+        "kind": "legacy-neutral-region",
+        "id": "southwest",
+        "evidence": "designs/pc06000-selected-festivals-20261128/provenance/sources.json",
+        "pixelsEqualToPreservedLegacyGround": 997528
+      },
+      "masterRectNW": [
+        1412,
+        3830,
+        1024,
+        1024
+      ],
+      "resourcePath": "World/QdaoMaps20261102/map06000/pc06000-lindi-hd4x-20261202/spring/47789d1bde27900a222195cbf3c51b7f420fce530688b73dde7faa9aae83ba7c/tiles/r05_c03"
+    },
+    {
+      "row": 5,
+      "column": 4,
+      "bytes": 1364374,
+      "sha256": "e1c090782164233bbd6f54cf0e39432c69355e1c0290f127bbe610c145f1f0d9",
+      "nativeSha256": "de6b5df9e0013c40a99de7987d4e8a24add6e0fca03622a41360296691199407",
+      "nativePixels": 1254,
+      "nativeEvidence": {
+        "kind": "legacy-neutral-region",
+        "id": "central-south",
+        "evidence": "designs/pc06000-selected-festivals-20261128/provenance/sources.json",
+        "pixelsEqualToPreservedLegacyGround": 803152
+      },
+      "masterRectNW": [
+        2436,
+        3830,
+        1024,
+        1024
+      ],
+      "resourcePath": "World/QdaoMaps20261102/map06000/pc06000-lindi-hd4x-20261202/spring/47789d1bde27900a222195cbf3c51b7f420fce530688b73dde7faa9aae83ba7c/tiles/r05_c04"
+    },
+    {
+      "row": 5,
+      "column": 5,
+      "bytes": 1375213,
+      "sha256": "131a7402e820402c03dcac5023fd0f3cccf2af8af9d5cf44986e3f75ceb264fb",
+      "nativeSha256": "de6b5df9e0013c40a99de7987d4e8a24add6e0fca03622a41360296691199407",
+      "nativePixels": 1254,
+      "nativeEvidence": {
+        "kind": "legacy-neutral-region",
+        "id": "central-south",
+        "evidence": "designs/pc06000-selected-festivals-20261128/provenance/sources.json",
+        "pixelsEqualToPreservedLegacyGround": 667354
+      },
+      "masterRectNW": [
+        3460,
+        3830,
+        1024,
+        1024
+      ],
+      "resourcePath": "World/QdaoMaps20261102/map06000/pc06000-lindi-hd4x-20261202/spring/47789d1bde27900a222195cbf3c51b7f420fce530688b73dde7faa9aae83ba7c/tiles/r05_c05"
+    },
+    {
+      "row": 5,
+      "column": 6,
+      "bytes": 1351593,
+      "sha256": "9d54ca1f793110cc9efdc3b119188a96ef7c490f72508c413792f93347cbdf78",
+      "nativeSha256": "de6b5df9e0013c40a99de7987d4e8a24add6e0fca03622a41360296691199407",
+      "nativePixels": 1254,
+      "nativeEvidence": {
+        "kind": "legacy-neutral-region",
+        "id": "central-south",
+        "evidence": "designs/pc06000-selected-festivals-20261128/provenance/sources.json",
+        "pixelsEqualToPreservedLegacyGround": 586688
+      },
+      "masterRectNW": [
+        4484,
+        3830,
+        1024,
+        1024
+      ],
+      "resourcePath": "World/QdaoMaps20261102/map06000/pc06000-lindi-hd4x-20261202/spring/47789d1bde27900a222195cbf3c51b7f420fce530688b73dde7faa9aae83ba7c/tiles/r05_c06"
+    },
+    {
+      "row": 5,
+      "column": 7,
+      "bytes": 1361779,
+      "sha256": "258f0f4252c7a1bc1065caac269e3cc9f5a1a31d36fe79cd82c5dc0b921e5900",
+      "nativeSha256": "f21bc139183b2c5d32c69f047c62dee592dc3d5dcd979abecf30480b2cf1416c",
+      "nativePixels": 1254,
+      "nativeEvidence": {
+        "kind": "legacy-neutral-region",
+        "id": "southeast",
+        "evidence": "designs/pc06000-selected-festivals-20261128/provenance/sources.json",
+        "pixelsEqualToPreservedLegacyGround": 1040648
+      },
+      "masterRectNW": [
+        5508,
+        3830,
+        1024,
+        1024
+      ],
+      "resourcePath": "World/QdaoMaps20261102/map06000/pc06000-lindi-hd4x-20261202/spring/47789d1bde27900a222195cbf3c51b7f420fce530688b73dde7faa9aae83ba7c/tiles/r05_c07"
+    },
+    {
+      "row": 5,
+      "column": 8,
+      "bytes": 1377632,
+      "sha256": "6426ce3245e144c4d56b430e6389322d59a3f76635c3cae482ba41526b59d5f4",
+      "nativeSha256": "f21bc139183b2c5d32c69f047c62dee592dc3d5dcd979abecf30480b2cf1416c",
+      "nativePixels": 1254,
+      "nativeEvidence": {
+        "kind": "legacy-neutral-region",
+        "id": "southeast",
+        "evidence": "designs/pc06000-selected-festivals-20261128/provenance/sources.json",
+        "pixelsEqualToPreservedLegacyGround": 1048576
+      },
+      "masterRectNW": [
+        6532,
+        3830,
+        1024,
+        1024
+      ],
+      "resourcePath": "World/QdaoMaps20261102/map06000/pc06000-lindi-hd4x-20261202/spring/47789d1bde27900a222195cbf3c51b7f420fce530688b73dde7faa9aae83ba7c/tiles/r05_c08"
+    },
+    {
+      "row": 5,
+      "column": 9,
+      "bytes": 1279508,
+      "sha256": "e188fa99515bc3abef212c340e8d49490df01a4c21edb584595075661b763986",
+      "nativeSha256": "f21bc139183b2c5d32c69f047c62dee592dc3d5dcd979abecf30480b2cf1416c",
+      "nativePixels": 1254,
+      "nativeEvidence": {
+        "kind": "legacy-neutral-region",
+        "id": "southeast",
+        "evidence": "designs/pc06000-selected-festivals-20261128/provenance/sources.json",
+        "pixelsEqualToPreservedLegacyGround": 1048576
+      },
+      "masterRectNW": [
+        7556,
+        3830,
+        1024,
+        1024
+      ],
+      "resourcePath": "World/QdaoMaps20261102/map06000/pc06000-lindi-hd4x-20261202/spring/47789d1bde27900a222195cbf3c51b7f420fce530688b73dde7faa9aae83ba7c/tiles/r05_c09"
+    },
+    {
+      "row": 5,
+      "column": 10,
+      "bytes": 543953,
+      "sha256": "ab1129a6eb449956f1ff5338604b1713636801e7facf2dbc5b65f8b0a7457c65",
+      "nativeSha256": "f21bc139183b2c5d32c69f047c62dee592dc3d5dcd979abecf30480b2cf1416c",
+      "nativePixels": 1254,
+      "nativeEvidence": {
+        "kind": "legacy-neutral-region",
+        "id": "southeast",
+        "evidence": "designs/pc06000-selected-festivals-20261128/provenance/sources.json",
+        "pixelsEqualToPreservedLegacyGround": 397312
+      },
+      "masterRectNW": [
+        8580,
+        3830,
+        388,
+        1024
+      ],
+      "resourcePath": "World/QdaoMaps20261102/map06000/pc06000-lindi-hd4x-20261202/spring/47789d1bde27900a222195cbf3c51b7f420fce530688b73dde7faa9aae83ba7c/tiles/r05_c10"
+    },
+    {
+      "row": 6,
+      "column": 1,
+      "bytes": 413939,
+      "sha256": "8b44d6ad5c25b0bb63a13e17263fa15fe0c2f06ef90f8377922ecd2cefbebc81",
+      "nativeSha256": "3015e0ac698d82884e1b8b5d7c60f8b44fc876b7f0f3ca4e45e4fca73f063fbc",
+      "nativePixels": 1254,
+      "nativeEvidence": {
+        "kind": "legacy-neutral-region",
+        "id": "southwest",
+        "evidence": "designs/pc06000-selected-festivals-20261128/provenance/sources.json",
+        "pixelsEqualToPreservedLegacyGround": 294104
+      },
+      "masterRectNW": [
+        0,
+        4854,
+        388,
+        758
+      ],
+      "resourcePath": "World/QdaoMaps20261102/map06000/pc06000-lindi-hd4x-20261202/spring/47789d1bde27900a222195cbf3c51b7f420fce530688b73dde7faa9aae83ba7c/tiles/r06_c01"
+    },
+    {
+      "row": 6,
+      "column": 2,
+      "bytes": 1050597,
+      "sha256": "0565e606e341fbd14d3688fc2700f34017adc7a3fe4895cd89b3e05bcfb9ef81",
+      "nativeSha256": "3015e0ac698d82884e1b8b5d7c60f8b44fc876b7f0f3ca4e45e4fca73f063fbc",
+      "nativePixels": 1254,
+      "nativeEvidence": {
+        "kind": "legacy-neutral-region",
+        "id": "southwest",
+        "evidence": "designs/pc06000-selected-festivals-20261128/provenance/sources.json",
+        "pixelsEqualToPreservedLegacyGround": 776192
+      },
+      "masterRectNW": [
+        388,
+        4854,
+        1024,
+        758
+      ],
+      "resourcePath": "World/QdaoMaps20261102/map06000/pc06000-lindi-hd4x-20261202/spring/47789d1bde27900a222195cbf3c51b7f420fce530688b73dde7faa9aae83ba7c/tiles/r06_c02"
+    },
+    {
+      "row": 6,
+      "column": 3,
+      "bytes": 1045568,
+      "sha256": "5876f0a81beb99eeb8d75b02f1a3a7802dbd2c4ded62c75ef94bce553bcc1423",
+      "nativeSha256": "3015e0ac698d82884e1b8b5d7c60f8b44fc876b7f0f3ca4e45e4fca73f063fbc",
+      "nativePixels": 1254,
+      "nativeEvidence": {
+        "kind": "legacy-neutral-region",
+        "id": "southwest",
+        "evidence": "designs/pc06000-selected-festivals-20261128/provenance/sources.json",
+        "pixelsEqualToPreservedLegacyGround": 776192
+      },
+      "masterRectNW": [
+        1412,
+        4854,
+        1024,
+        758
+      ],
+      "resourcePath": "World/QdaoMaps20261102/map06000/pc06000-lindi-hd4x-20261202/spring/47789d1bde27900a222195cbf3c51b7f420fce530688b73dde7faa9aae83ba7c/tiles/r06_c03"
+    },
+    {
+      "row": 6,
+      "column": 4,
+      "bytes": 952398,
+      "sha256": "01e42c8eb6b9efb553e5f411267d52a6baa55573f24329b0c7f055031073a976",
+      "nativeSha256": "de6b5df9e0013c40a99de7987d4e8a24add6e0fca03622a41360296691199407",
+      "nativePixels": 1254,
+      "nativeEvidence": {
+        "kind": "legacy-neutral-region",
+        "id": "central-south",
+        "evidence": "designs/pc06000-selected-festivals-20261128/provenance/sources.json",
+        "pixelsEqualToPreservedLegacyGround": 682200
+      },
+      "masterRectNW": [
+        2436,
+        4854,
+        1024,
+        758
+      ],
+      "resourcePath": "World/QdaoMaps20261102/map06000/pc06000-lindi-hd4x-20261202/spring/47789d1bde27900a222195cbf3c51b7f420fce530688b73dde7faa9aae83ba7c/tiles/r06_c04"
+    },
+    {
+      "row": 6,
+      "column": 5,
+      "bytes": 895412,
+      "sha256": "6c40b80d928412a80f888808f42c8ed564105cf967bbc235e6463b6d8024d066",
+      "nativeSha256": "de6b5df9e0013c40a99de7987d4e8a24add6e0fca03622a41360296691199407",
+      "nativePixels": 1254,
+      "nativeEvidence": {
+        "kind": "legacy-neutral-region",
+        "id": "central-south",
+        "evidence": "designs/pc06000-selected-festivals-20261128/provenance/sources.json",
+        "pixelsEqualToPreservedLegacyGround": 776192
+      },
+      "masterRectNW": [
+        3460,
+        4854,
+        1024,
+        758
+      ],
+      "resourcePath": "World/QdaoMaps20261102/map06000/pc06000-lindi-hd4x-20261202/spring/47789d1bde27900a222195cbf3c51b7f420fce530688b73dde7faa9aae83ba7c/tiles/r06_c05"
+    },
+    {
+      "row": 6,
+      "column": 6,
+      "bytes": 879853,
+      "sha256": "30cf14c7c4d6226840db11fe65b9b67a3c961830329ff1533e696ef695fddac7",
+      "nativeSha256": "de6b5df9e0013c40a99de7987d4e8a24add6e0fca03622a41360296691199407",
+      "nativePixels": 1254,
+      "nativeEvidence": {
+        "kind": "legacy-neutral-region",
+        "id": "central-south",
+        "evidence": "designs/pc06000-selected-festivals-20261128/provenance/sources.json",
+        "pixelsEqualToPreservedLegacyGround": 765963
+      },
+      "masterRectNW": [
+        4484,
+        4854,
+        1024,
+        758
+      ],
+      "resourcePath": "World/QdaoMaps20261102/map06000/pc06000-lindi-hd4x-20261202/spring/47789d1bde27900a222195cbf3c51b7f420fce530688b73dde7faa9aae83ba7c/tiles/r06_c06"
+    },
+    {
+      "row": 6,
+      "column": 7,
+      "bytes": 958093,
+      "sha256": "0112724db96bd147f7579609580216009636939f4e9fe9865381d2da64fe8d49",
+      "nativeSha256": "f21bc139183b2c5d32c69f047c62dee592dc3d5dcd979abecf30480b2cf1416c",
+      "nativePixels": 1254,
+      "nativeEvidence": {
+        "kind": "legacy-neutral-region",
+        "id": "southeast",
+        "evidence": "designs/pc06000-selected-festivals-20261128/provenance/sources.json",
+        "pixelsEqualToPreservedLegacyGround": 773160
+      },
+      "masterRectNW": [
+        5508,
+        4854,
+        1024,
+        758
+      ],
+      "resourcePath": "World/QdaoMaps20261102/map06000/pc06000-lindi-hd4x-20261202/spring/47789d1bde27900a222195cbf3c51b7f420fce530688b73dde7faa9aae83ba7c/tiles/r06_c07"
+    },
+    {
+      "row": 6,
+      "column": 8,
+      "bytes": 995746,
+      "sha256": "9043501bbee72f20b324faaa16aea997ecb4bb4f8ea3e0ea9a0171106da0f9dc",
+      "nativeSha256": "f21bc139183b2c5d32c69f047c62dee592dc3d5dcd979abecf30480b2cf1416c",
+      "nativePixels": 1254,
+      "nativeEvidence": {
+        "kind": "legacy-neutral-region",
+        "id": "southeast",
+        "evidence": "designs/pc06000-selected-festivals-20261128/provenance/sources.json",
+        "pixelsEqualToPreservedLegacyGround": 776192
+      },
+      "masterRectNW": [
+        6532,
+        4854,
+        1024,
+        758
+      ],
+      "resourcePath": "World/QdaoMaps20261102/map06000/pc06000-lindi-hd4x-20261202/spring/47789d1bde27900a222195cbf3c51b7f420fce530688b73dde7faa9aae83ba7c/tiles/r06_c08"
+    },
+    {
+      "row": 6,
+      "column": 9,
+      "bytes": 972531,
+      "sha256": "33850020799a3c7fcd9f83d812cbb87a798e61808facd5dbdc9c14608449af1d",
+      "nativeSha256": "f21bc139183b2c5d32c69f047c62dee592dc3d5dcd979abecf30480b2cf1416c",
+      "nativePixels": 1254,
+      "nativeEvidence": {
+        "kind": "legacy-neutral-region",
+        "id": "southeast",
+        "evidence": "designs/pc06000-selected-festivals-20261128/provenance/sources.json",
+        "pixelsEqualToPreservedLegacyGround": 776192
+      },
+      "masterRectNW": [
+        7556,
+        4854,
+        1024,
+        758
+      ],
+      "resourcePath": "World/QdaoMaps20261102/map06000/pc06000-lindi-hd4x-20261202/spring/47789d1bde27900a222195cbf3c51b7f420fce530688b73dde7faa9aae83ba7c/tiles/r06_c09"
+    },
+    {
+      "row": 6,
+      "column": 10,
+      "bytes": 397080,
+      "sha256": "283616fc5217b459360e9eb770e11eae4409ae608fa3a597c18af39e9c8fcee4",
+      "nativeSha256": "f21bc139183b2c5d32c69f047c62dee592dc3d5dcd979abecf30480b2cf1416c",
+      "nativePixels": 1254,
+      "nativeEvidence": {
+        "kind": "legacy-neutral-region",
+        "id": "southeast",
+        "evidence": "designs/pc06000-selected-festivals-20261128/provenance/sources.json",
+        "pixelsEqualToPreservedLegacyGround": 294104
+      },
+      "masterRectNW": [
+        8580,
+        4854,
+        388,
+        758
+      ],
+      "resourcePath": "World/QdaoMaps20261102/map06000/pc06000-lindi-hd4x-20261202/spring/47789d1bde27900a222195cbf3c51b7f420fce530688b73dde7faa9aae83ba7c/tiles/r06_c10"
+    }
+  ]
+}
