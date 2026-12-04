@@ -1,0 +1,2503 @@
+{
+  "schemaVersion": 2,
+  "key": "map19000",
+  "sceneId": 19000,
+  "revision": "pc19000-hd4x-20261202-v001",
+  "appearance": "mid-autumn",
+  "resourceRoot": "World/QdaoMaps20261102/map19000/pc19000-hd4x-20261202-v001/mid-autumn/5ce185c3afa380344d998daef51979aa7c5150509326a579f85e322fe3dc06bc/",
+  "layoutSha256": "5ce185c3afa380344d998daef51979aa7c5150509326a579f85e322fe3dc06bc",
+  "worldRect": {
+    "x": 0,
+    "y": 0,
+    "width": 161.66901606991823,
+    "height": 161.66901606991823
+  },
+  "effectiveWorldRect": {
+    "x": 0,
+    "y": 0,
+    "width": 160,
+    "height": 160
+  },
+  "imageRect": {
+    "x": 0,
+    "y": 74,
+    "width": 7094,
+    "height": 7094
+  },
+  "referenceWidth": 2400,
+  "referenceHeight": 2400,
+  "deliveryStatus": "formal_runtime_tiles",
+  "hasAlpha": false,
+  "sourceKind": "multi_source_derived_canvas",
+  "derivedCanvasSource": {
+    "artMasterPath": "master/mid-autumn-440.png",
+    "artMasterSha256": "9255fa43b6539b557368ba9c3cec8158af6e62497a716163985cb23b871dfc51",
+    "artMasterWidth": 7094,
+    "artMasterHeight": 7094,
+    "scaledMasterPath": "master/mid-autumn-440.png",
+    "scaledMasterSha256": "9255fa43b6539b557368ba9c3cec8158af6e62497a716163985cb23b871dfc51",
+    "scaledMasterWidth": 7094,
+    "scaledMasterHeight": 7094,
+    "generationRecords": [
+      {
+        "recordPath": "records/generation/palace.json",
+        "nativeSha256": "d02906348fb54df09934b919d5ea86c9d1e58d0b113dd59f4829e51ade803766",
+        "nativeWidth": 1403,
+        "nativeHeight": 1121,
+        "recordSha256": "925c948511091623bd856cfb352d42f0a791b3ede35782270967b44da3d1b7b7"
+      },
+      {
+        "recordPath": "records/generation/courtyard.json",
+        "nativeSha256": "41a643934e11838a2b752f2f48193d1fa488ff99e86288d22aa5078b69176fe6",
+        "nativeWidth": 3520,
+        "nativeHeight": 2336,
+        "recordSha256": "15d96c125006ca8e4d5fffd83265d48d4a0658e31995968b8ee93fc422ef8fe0"
+      },
+      {
+        "recordPath": "records/generation/approach.json",
+        "nativeSha256": "2c89f836df4ce6815231e6869405bc4f54fc86b519e79e85ee409106bdf759a8",
+        "nativeWidth": 1397,
+        "nativeHeight": 1126,
+        "recordSha256": "b973059e1e6fcc2fe397d57c97709783c2d40aad79be240a41b818b89b742603"
+      },
+      {
+        "recordPath": "records/generation/midautumn-gate.json",
+        "nativeSha256": "73ce92e5994c15d7bda2efd2c8e816990e8d539f6dbf666e7500808edfd00256",
+        "nativeWidth": 1713,
+        "nativeHeight": 918,
+        "recordSha256": "cacabecf64131078a370e31717b241f36316f217b78c8c9bf74e6f2f940507e3"
+      },
+      {
+        "recordPath": "records/generation/midautumn-props.json",
+        "nativeSha256": "999b50557809c929e0bdf190bdb36d1e1f9e8b846a8a32ca07e1b5aa38ff9363",
+        "nativeWidth": 1549,
+        "nativeHeight": 1015,
+        "recordSha256": "2a3cd710e4eaa5ba35985b4d2c5bf229076aa3b235f56a13112df9c5c86b5963"
+      }
+    ]
+  },
+  "columns": 7,
+  "rows": 7,
+  "tilePixels": 1024,
+  "rasterPixels": [
+    7168,
+    7168
+  ],
+  "effectiveMasterPixels": [
+    7094,
+    7094
+  ],
+  "paddingPixels": {
+    "north": 74,
+    "east": 74,
+    "south": 0,
+    "west": 0
+  },
+  "paddingMode": "edge",
+  "tiles": [
+    {
+      "row": 1,
+      "column": 1,
+      "resourcePath": "World/QdaoMaps20261102/map19000/pc19000-hd4x-20261202-v001/mid-autumn/5ce185c3afa380344d998daef51979aa7c5150509326a579f85e322fe3dc06bc/tiles/r01_c01",
+      "sha256": "8ae3c6de7ddd5ddbb17ce61e02bc29f85d45dccaf7bbdfe339b8ef25d6f3f272",
+      "bytes": 1432605,
+      "derivedFrom": {
+        "masterSha256": "9255fa43b6539b557368ba9c3cec8158af6e62497a716163985cb23b871dfc51",
+        "operation": "crop_lossless_with_recorded_north_east_edge_extension",
+        "sourcePixelRect": {
+          "x": 0,
+          "y": 0,
+          "width": 1024,
+          "height": 950
+        },
+        "effectivePixels": 972800,
+        "paddingPixels": 75776
+      },
+      "tileRasterRectNorthOriginHalfOpen": [
+        0,
+        0,
+        1024,
+        1024
+      ],
+      "masterRectNorthOriginHalfOpen": [
+        0,
+        0,
+        1024,
+        950
+      ],
+      "tileLocalEffectiveRectNorthOriginHalfOpen": [
+        0,
+        74,
+        1024,
+        1024
+      ],
+      "tilePaddingPixels": {
+        "north": 74,
+        "east": 0,
+        "south": 0,
+        "west": 0
+      },
+      "worldRect": {
+        "x": 0.0,
+        "y": 138.5734423456442,
+        "width": 23.095573724274033,
+        "height": 23.095573724274033
+      }
+    },
+    {
+      "row": 1,
+      "column": 2,
+      "resourcePath": "World/QdaoMaps20261102/map19000/pc19000-hd4x-20261202-v001/mid-autumn/5ce185c3afa380344d998daef51979aa7c5150509326a579f85e322fe3dc06bc/tiles/r01_c02",
+      "sha256": "81b41ab4cf5e205efd3f7e80069da5ed1015dc6ce2a26b11aa855d7818f3cdb6",
+      "bytes": 1535645,
+      "derivedFrom": {
+        "masterSha256": "9255fa43b6539b557368ba9c3cec8158af6e62497a716163985cb23b871dfc51",
+        "operation": "crop_lossless_with_recorded_north_east_edge_extension",
+        "sourcePixelRect": {
+          "x": 1024,
+          "y": 0,
+          "width": 1024,
+          "height": 950
+        },
+        "effectivePixels": 972800,
+        "paddingPixels": 75776
+      },
+      "tileRasterRectNorthOriginHalfOpen": [
+        1024,
+        0,
+        2048,
+        1024
+      ],
+      "masterRectNorthOriginHalfOpen": [
+        1024,
+        0,
+        2048,
+        950
+      ],
+      "tileLocalEffectiveRectNorthOriginHalfOpen": [
+        0,
+        74,
+        1024,
+        1024
+      ],
+      "tilePaddingPixels": {
+        "north": 74,
+        "east": 0,
+        "south": 0,
+        "west": 0
+      },
+      "worldRect": {
+        "x": 23.095573724274033,
+        "y": 138.5734423456442,
+        "width": 23.095573724274033,
+        "height": 23.095573724274033
+      }
+    },
+    {
+      "row": 1,
+      "column": 3,
+      "resourcePath": "World/QdaoMaps20261102/map19000/pc19000-hd4x-20261202-v001/mid-autumn/5ce185c3afa380344d998daef51979aa7c5150509326a579f85e322fe3dc06bc/tiles/r01_c03",
+      "sha256": "15aeb4513ddc9df84d58b4860a06fde0e35c67cfa3ac71a642a59ec64d1fc62f",
+      "bytes": 1468611,
+      "derivedFrom": {
+        "masterSha256": "9255fa43b6539b557368ba9c3cec8158af6e62497a716163985cb23b871dfc51",
+        "operation": "crop_lossless_with_recorded_north_east_edge_extension",
+        "sourcePixelRect": {
+          "x": 2048,
+          "y": 0,
+          "width": 1024,
+          "height": 950
+        },
+        "effectivePixels": 972800,
+        "paddingPixels": 75776
+      },
+      "tileRasterRectNorthOriginHalfOpen": [
+        2048,
+        0,
+        3072,
+        1024
+      ],
+      "masterRectNorthOriginHalfOpen": [
+        2048,
+        0,
+        3072,
+        950
+      ],
+      "tileLocalEffectiveRectNorthOriginHalfOpen": [
+        0,
+        74,
+        1024,
+        1024
+      ],
+      "tilePaddingPixels": {
+        "north": 74,
+        "east": 0,
+        "south": 0,
+        "west": 0
+      },
+      "worldRect": {
+        "x": 46.191147448548065,
+        "y": 138.5734423456442,
+        "width": 23.095573724274033,
+        "height": 23.095573724274033
+      }
+    },
+    {
+      "row": 1,
+      "column": 4,
+      "resourcePath": "World/QdaoMaps20261102/map19000/pc19000-hd4x-20261202-v001/mid-autumn/5ce185c3afa380344d998daef51979aa7c5150509326a579f85e322fe3dc06bc/tiles/r01_c04",
+      "sha256": "477b0dfdbcfa55afbce078d4f4ed91e31c3e2f56bd0a0b64b46eff5bfbb2278a",
+      "bytes": 698060,
+      "derivedFrom": {
+        "masterSha256": "9255fa43b6539b557368ba9c3cec8158af6e62497a716163985cb23b871dfc51",
+        "operation": "crop_lossless_with_recorded_north_east_edge_extension",
+        "sourcePixelRect": {
+          "x": 3072,
+          "y": 0,
+          "width": 1024,
+          "height": 950
+        },
+        "effectivePixels": 972800,
+        "paddingPixels": 75776
+      },
+      "tileRasterRectNorthOriginHalfOpen": [
+        3072,
+        0,
+        4096,
+        1024
+      ],
+      "masterRectNorthOriginHalfOpen": [
+        3072,
+        0,
+        4096,
+        950
+      ],
+      "tileLocalEffectiveRectNorthOriginHalfOpen": [
+        0,
+        74,
+        1024,
+        1024
+      ],
+      "tilePaddingPixels": {
+        "north": 74,
+        "east": 0,
+        "south": 0,
+        "west": 0
+      },
+      "worldRect": {
+        "x": 69.2867211728221,
+        "y": 138.5734423456442,
+        "width": 23.095573724274033,
+        "height": 23.095573724274033
+      }
+    },
+    {
+      "row": 1,
+      "column": 5,
+      "resourcePath": "World/QdaoMaps20261102/map19000/pc19000-hd4x-20261202-v001/mid-autumn/5ce185c3afa380344d998daef51979aa7c5150509326a579f85e322fe3dc06bc/tiles/r01_c05",
+      "sha256": "6b730bca402a2d42e168d671421c110c489542e2b18eb765579d4e3306e044f8",
+      "bytes": 622542,
+      "derivedFrom": {
+        "masterSha256": "9255fa43b6539b557368ba9c3cec8158af6e62497a716163985cb23b871dfc51",
+        "operation": "crop_lossless_with_recorded_north_east_edge_extension",
+        "sourcePixelRect": {
+          "x": 4096,
+          "y": 0,
+          "width": 1024,
+          "height": 950
+        },
+        "effectivePixels": 972800,
+        "paddingPixels": 75776
+      },
+      "tileRasterRectNorthOriginHalfOpen": [
+        4096,
+        0,
+        5120,
+        1024
+      ],
+      "masterRectNorthOriginHalfOpen": [
+        4096,
+        0,
+        5120,
+        950
+      ],
+      "tileLocalEffectiveRectNorthOriginHalfOpen": [
+        0,
+        74,
+        1024,
+        1024
+      ],
+      "tilePaddingPixels": {
+        "north": 74,
+        "east": 0,
+        "south": 0,
+        "west": 0
+      },
+      "worldRect": {
+        "x": 92.38229489709613,
+        "y": 138.5734423456442,
+        "width": 23.095573724274033,
+        "height": 23.095573724274033
+      }
+    },
+    {
+      "row": 1,
+      "column": 6,
+      "resourcePath": "World/QdaoMaps20261102/map19000/pc19000-hd4x-20261202-v001/mid-autumn/5ce185c3afa380344d998daef51979aa7c5150509326a579f85e322fe3dc06bc/tiles/r01_c06",
+      "sha256": "927cce9b9a3f65044561f172f3ffc0c240c0e0d3372081c7b9b3bf4c413beb76",
+      "bytes": 974519,
+      "derivedFrom": {
+        "masterSha256": "9255fa43b6539b557368ba9c3cec8158af6e62497a716163985cb23b871dfc51",
+        "operation": "crop_lossless_with_recorded_north_east_edge_extension",
+        "sourcePixelRect": {
+          "x": 5120,
+          "y": 0,
+          "width": 1024,
+          "height": 950
+        },
+        "effectivePixels": 972800,
+        "paddingPixels": 75776
+      },
+      "tileRasterRectNorthOriginHalfOpen": [
+        5120,
+        0,
+        6144,
+        1024
+      ],
+      "masterRectNorthOriginHalfOpen": [
+        5120,
+        0,
+        6144,
+        950
+      ],
+      "tileLocalEffectiveRectNorthOriginHalfOpen": [
+        0,
+        74,
+        1024,
+        1024
+      ],
+      "tilePaddingPixels": {
+        "north": 74,
+        "east": 0,
+        "south": 0,
+        "west": 0
+      },
+      "worldRect": {
+        "x": 115.47786862137016,
+        "y": 138.5734423456442,
+        "width": 23.095573724274033,
+        "height": 23.095573724274033
+      }
+    },
+    {
+      "row": 1,
+      "column": 7,
+      "resourcePath": "World/QdaoMaps20261102/map19000/pc19000-hd4x-20261202-v001/mid-autumn/5ce185c3afa380344d998daef51979aa7c5150509326a579f85e322fe3dc06bc/tiles/r01_c07",
+      "sha256": "340caa32aeda1947c73571dd76d77f79111ab87eb3c460189015e64cfd57c619",
+      "bytes": 909099,
+      "derivedFrom": {
+        "masterSha256": "9255fa43b6539b557368ba9c3cec8158af6e62497a716163985cb23b871dfc51",
+        "operation": "crop_lossless_with_recorded_north_east_edge_extension",
+        "sourcePixelRect": {
+          "x": 6144,
+          "y": 0,
+          "width": 950,
+          "height": 950
+        },
+        "effectivePixels": 902500,
+        "paddingPixels": 146076
+      },
+      "tileRasterRectNorthOriginHalfOpen": [
+        6144,
+        0,
+        7168,
+        1024
+      ],
+      "masterRectNorthOriginHalfOpen": [
+        6144,
+        0,
+        7094,
+        950
+      ],
+      "tileLocalEffectiveRectNorthOriginHalfOpen": [
+        0,
+        74,
+        950,
+        1024
+      ],
+      "tilePaddingPixels": {
+        "north": 74,
+        "east": 74,
+        "south": 0,
+        "west": 0
+      },
+      "worldRect": {
+        "x": 138.5734423456442,
+        "y": 138.5734423456442,
+        "width": 23.095573724274033,
+        "height": 23.095573724274033
+      }
+    },
+    {
+      "row": 2,
+      "column": 1,
+      "resourcePath": "World/QdaoMaps20261102/map19000/pc19000-hd4x-20261202-v001/mid-autumn/5ce185c3afa380344d998daef51979aa7c5150509326a579f85e322fe3dc06bc/tiles/r02_c01",
+      "sha256": "5c4b6229c65419a8b9a65cf50030b6fb5e78a949871783c3ec99a4258d263ddc",
+      "bytes": 1467170,
+      "derivedFrom": {
+        "masterSha256": "9255fa43b6539b557368ba9c3cec8158af6e62497a716163985cb23b871dfc51",
+        "operation": "crop_lossless_with_recorded_north_east_edge_extension",
+        "sourcePixelRect": {
+          "x": 0,
+          "y": 950,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      },
+      "tileRasterRectNorthOriginHalfOpen": [
+        0,
+        1024,
+        1024,
+        2048
+      ],
+      "masterRectNorthOriginHalfOpen": [
+        0,
+        950,
+        1024,
+        1974
+      ],
+      "tileLocalEffectiveRectNorthOriginHalfOpen": [
+        0,
+        0,
+        1024,
+        1024
+      ],
+      "tilePaddingPixels": {
+        "north": 0,
+        "east": 0,
+        "south": 0,
+        "west": 0
+      },
+      "worldRect": {
+        "x": 0.0,
+        "y": 115.47786862137016,
+        "width": 23.095573724274033,
+        "height": 23.095573724274033
+      }
+    },
+    {
+      "row": 2,
+      "column": 2,
+      "resourcePath": "World/QdaoMaps20261102/map19000/pc19000-hd4x-20261202-v001/mid-autumn/5ce185c3afa380344d998daef51979aa7c5150509326a579f85e322fe3dc06bc/tiles/r02_c02",
+      "sha256": "3c3c2d071aee686bf02d2ccb8846c762d6e730d51f8f158a247262c282e6bfc0",
+      "bytes": 1416199,
+      "derivedFrom": {
+        "masterSha256": "9255fa43b6539b557368ba9c3cec8158af6e62497a716163985cb23b871dfc51",
+        "operation": "crop_lossless_with_recorded_north_east_edge_extension",
+        "sourcePixelRect": {
+          "x": 1024,
+          "y": 950,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      },
+      "tileRasterRectNorthOriginHalfOpen": [
+        1024,
+        1024,
+        2048,
+        2048
+      ],
+      "masterRectNorthOriginHalfOpen": [
+        1024,
+        950,
+        2048,
+        1974
+      ],
+      "tileLocalEffectiveRectNorthOriginHalfOpen": [
+        0,
+        0,
+        1024,
+        1024
+      ],
+      "tilePaddingPixels": {
+        "north": 0,
+        "east": 0,
+        "south": 0,
+        "west": 0
+      },
+      "worldRect": {
+        "x": 23.095573724274033,
+        "y": 115.47786862137016,
+        "width": 23.095573724274033,
+        "height": 23.095573724274033
+      }
+    },
+    {
+      "row": 2,
+      "column": 3,
+      "resourcePath": "World/QdaoMaps20261102/map19000/pc19000-hd4x-20261202-v001/mid-autumn/5ce185c3afa380344d998daef51979aa7c5150509326a579f85e322fe3dc06bc/tiles/r02_c03",
+      "sha256": "d36e2098ed38f50ae6adf043a012c8ef78536a78949f7cd2c5014cf69c079377",
+      "bytes": 1432005,
+      "derivedFrom": {
+        "masterSha256": "9255fa43b6539b557368ba9c3cec8158af6e62497a716163985cb23b871dfc51",
+        "operation": "crop_lossless_with_recorded_north_east_edge_extension",
+        "sourcePixelRect": {
+          "x": 2048,
+          "y": 950,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      },
+      "tileRasterRectNorthOriginHalfOpen": [
+        2048,
+        1024,
+        3072,
+        2048
+      ],
+      "masterRectNorthOriginHalfOpen": [
+        2048,
+        950,
+        3072,
+        1974
+      ],
+      "tileLocalEffectiveRectNorthOriginHalfOpen": [
+        0,
+        0,
+        1024,
+        1024
+      ],
+      "tilePaddingPixels": {
+        "north": 0,
+        "east": 0,
+        "south": 0,
+        "west": 0
+      },
+      "worldRect": {
+        "x": 46.191147448548065,
+        "y": 115.47786862137016,
+        "width": 23.095573724274033,
+        "height": 23.095573724274033
+      }
+    },
+    {
+      "row": 2,
+      "column": 4,
+      "resourcePath": "World/QdaoMaps20261102/map19000/pc19000-hd4x-20261202-v001/mid-autumn/5ce185c3afa380344d998daef51979aa7c5150509326a579f85e322fe3dc06bc/tiles/r02_c04",
+      "sha256": "1da29e76cab3f442f62fec81985846bcb19ebc674d61c14500d39403936085f3",
+      "bytes": 999811,
+      "derivedFrom": {
+        "masterSha256": "9255fa43b6539b557368ba9c3cec8158af6e62497a716163985cb23b871dfc51",
+        "operation": "crop_lossless_with_recorded_north_east_edge_extension",
+        "sourcePixelRect": {
+          "x": 3072,
+          "y": 950,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      },
+      "tileRasterRectNorthOriginHalfOpen": [
+        3072,
+        1024,
+        4096,
+        2048
+      ],
+      "masterRectNorthOriginHalfOpen": [
+        3072,
+        950,
+        4096,
+        1974
+      ],
+      "tileLocalEffectiveRectNorthOriginHalfOpen": [
+        0,
+        0,
+        1024,
+        1024
+      ],
+      "tilePaddingPixels": {
+        "north": 0,
+        "east": 0,
+        "south": 0,
+        "west": 0
+      },
+      "worldRect": {
+        "x": 69.2867211728221,
+        "y": 115.47786862137016,
+        "width": 23.095573724274033,
+        "height": 23.095573724274033
+      }
+    },
+    {
+      "row": 2,
+      "column": 5,
+      "resourcePath": "World/QdaoMaps20261102/map19000/pc19000-hd4x-20261202-v001/mid-autumn/5ce185c3afa380344d998daef51979aa7c5150509326a579f85e322fe3dc06bc/tiles/r02_c05",
+      "sha256": "b6808952cd5b782a6e1c2ac95d17a914f1b9fa6b7dd7cd3448339b9bb1458b9b",
+      "bytes": 1165928,
+      "derivedFrom": {
+        "masterSha256": "9255fa43b6539b557368ba9c3cec8158af6e62497a716163985cb23b871dfc51",
+        "operation": "crop_lossless_with_recorded_north_east_edge_extension",
+        "sourcePixelRect": {
+          "x": 4096,
+          "y": 950,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      },
+      "tileRasterRectNorthOriginHalfOpen": [
+        4096,
+        1024,
+        5120,
+        2048
+      ],
+      "masterRectNorthOriginHalfOpen": [
+        4096,
+        950,
+        5120,
+        1974
+      ],
+      "tileLocalEffectiveRectNorthOriginHalfOpen": [
+        0,
+        0,
+        1024,
+        1024
+      ],
+      "tilePaddingPixels": {
+        "north": 0,
+        "east": 0,
+        "south": 0,
+        "west": 0
+      },
+      "worldRect": {
+        "x": 92.38229489709613,
+        "y": 115.47786862137016,
+        "width": 23.095573724274033,
+        "height": 23.095573724274033
+      }
+    },
+    {
+      "row": 2,
+      "column": 6,
+      "resourcePath": "World/QdaoMaps20261102/map19000/pc19000-hd4x-20261202-v001/mid-autumn/5ce185c3afa380344d998daef51979aa7c5150509326a579f85e322fe3dc06bc/tiles/r02_c06",
+      "sha256": "9a534f873c14a0c28505e8f6a75e64f6d80a277b50b2ebb508a2c7907d203d18",
+      "bytes": 948260,
+      "derivedFrom": {
+        "masterSha256": "9255fa43b6539b557368ba9c3cec8158af6e62497a716163985cb23b871dfc51",
+        "operation": "crop_lossless_with_recorded_north_east_edge_extension",
+        "sourcePixelRect": {
+          "x": 5120,
+          "y": 950,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      },
+      "tileRasterRectNorthOriginHalfOpen": [
+        5120,
+        1024,
+        6144,
+        2048
+      ],
+      "masterRectNorthOriginHalfOpen": [
+        5120,
+        950,
+        6144,
+        1974
+      ],
+      "tileLocalEffectiveRectNorthOriginHalfOpen": [
+        0,
+        0,
+        1024,
+        1024
+      ],
+      "tilePaddingPixels": {
+        "north": 0,
+        "east": 0,
+        "south": 0,
+        "west": 0
+      },
+      "worldRect": {
+        "x": 115.47786862137016,
+        "y": 115.47786862137016,
+        "width": 23.095573724274033,
+        "height": 23.095573724274033
+      }
+    },
+    {
+      "row": 2,
+      "column": 7,
+      "resourcePath": "World/QdaoMaps20261102/map19000/pc19000-hd4x-20261202-v001/mid-autumn/5ce185c3afa380344d998daef51979aa7c5150509326a579f85e322fe3dc06bc/tiles/r02_c07",
+      "sha256": "9a356efdf5c5a754865c714bf88ea596d299f954e9b88b043e786a833f9bd592",
+      "bytes": 961532,
+      "derivedFrom": {
+        "masterSha256": "9255fa43b6539b557368ba9c3cec8158af6e62497a716163985cb23b871dfc51",
+        "operation": "crop_lossless_with_recorded_north_east_edge_extension",
+        "sourcePixelRect": {
+          "x": 6144,
+          "y": 950,
+          "width": 950,
+          "height": 1024
+        },
+        "effectivePixels": 972800,
+        "paddingPixels": 75776
+      },
+      "tileRasterRectNorthOriginHalfOpen": [
+        6144,
+        1024,
+        7168,
+        2048
+      ],
+      "masterRectNorthOriginHalfOpen": [
+        6144,
+        950,
+        7094,
+        1974
+      ],
+      "tileLocalEffectiveRectNorthOriginHalfOpen": [
+        0,
+        0,
+        950,
+        1024
+      ],
+      "tilePaddingPixels": {
+        "north": 0,
+        "east": 74,
+        "south": 0,
+        "west": 0
+      },
+      "worldRect": {
+        "x": 138.5734423456442,
+        "y": 115.47786862137016,
+        "width": 23.095573724274033,
+        "height": 23.095573724274033
+      }
+    },
+    {
+      "row": 3,
+      "column": 1,
+      "resourcePath": "World/QdaoMaps20261102/map19000/pc19000-hd4x-20261202-v001/mid-autumn/5ce185c3afa380344d998daef51979aa7c5150509326a579f85e322fe3dc06bc/tiles/r03_c01",
+      "sha256": "2ee6d6d9f9f66d7b36f7c2ecf79b7c93252280bc35033f4b403d945053240c93",
+      "bytes": 1313721,
+      "derivedFrom": {
+        "masterSha256": "9255fa43b6539b557368ba9c3cec8158af6e62497a716163985cb23b871dfc51",
+        "operation": "crop_lossless_with_recorded_north_east_edge_extension",
+        "sourcePixelRect": {
+          "x": 0,
+          "y": 1974,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      },
+      "tileRasterRectNorthOriginHalfOpen": [
+        0,
+        2048,
+        1024,
+        3072
+      ],
+      "masterRectNorthOriginHalfOpen": [
+        0,
+        1974,
+        1024,
+        2998
+      ],
+      "tileLocalEffectiveRectNorthOriginHalfOpen": [
+        0,
+        0,
+        1024,
+        1024
+      ],
+      "tilePaddingPixels": {
+        "north": 0,
+        "east": 0,
+        "south": 0,
+        "west": 0
+      },
+      "worldRect": {
+        "x": 0.0,
+        "y": 92.38229489709613,
+        "width": 23.095573724274033,
+        "height": 23.095573724274033
+      }
+    },
+    {
+      "row": 3,
+      "column": 2,
+      "resourcePath": "World/QdaoMaps20261102/map19000/pc19000-hd4x-20261202-v001/mid-autumn/5ce185c3afa380344d998daef51979aa7c5150509326a579f85e322fe3dc06bc/tiles/r03_c02",
+      "sha256": "39d95ec667d58cb0260bfb60edc954fceaa6edd2f1a00bd8c60d92e045a2ccd0",
+      "bytes": 1508006,
+      "derivedFrom": {
+        "masterSha256": "9255fa43b6539b557368ba9c3cec8158af6e62497a716163985cb23b871dfc51",
+        "operation": "crop_lossless_with_recorded_north_east_edge_extension",
+        "sourcePixelRect": {
+          "x": 1024,
+          "y": 1974,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      },
+      "tileRasterRectNorthOriginHalfOpen": [
+        1024,
+        2048,
+        2048,
+        3072
+      ],
+      "masterRectNorthOriginHalfOpen": [
+        1024,
+        1974,
+        2048,
+        2998
+      ],
+      "tileLocalEffectiveRectNorthOriginHalfOpen": [
+        0,
+        0,
+        1024,
+        1024
+      ],
+      "tilePaddingPixels": {
+        "north": 0,
+        "east": 0,
+        "south": 0,
+        "west": 0
+      },
+      "worldRect": {
+        "x": 23.095573724274033,
+        "y": 92.38229489709613,
+        "width": 23.095573724274033,
+        "height": 23.095573724274033
+      }
+    },
+    {
+      "row": 3,
+      "column": 3,
+      "resourcePath": "World/QdaoMaps20261102/map19000/pc19000-hd4x-20261202-v001/mid-autumn/5ce185c3afa380344d998daef51979aa7c5150509326a579f85e322fe3dc06bc/tiles/r03_c03",
+      "sha256": "0125c3ab3b7793a36a03cfe09769c309db79dcfaaea723d298f7c066d5696fab",
+      "bytes": 1473544,
+      "derivedFrom": {
+        "masterSha256": "9255fa43b6539b557368ba9c3cec8158af6e62497a716163985cb23b871dfc51",
+        "operation": "crop_lossless_with_recorded_north_east_edge_extension",
+        "sourcePixelRect": {
+          "x": 2048,
+          "y": 1974,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      },
+      "tileRasterRectNorthOriginHalfOpen": [
+        2048,
+        2048,
+        3072,
+        3072
+      ],
+      "masterRectNorthOriginHalfOpen": [
+        2048,
+        1974,
+        3072,
+        2998
+      ],
+      "tileLocalEffectiveRectNorthOriginHalfOpen": [
+        0,
+        0,
+        1024,
+        1024
+      ],
+      "tilePaddingPixels": {
+        "north": 0,
+        "east": 0,
+        "south": 0,
+        "west": 0
+      },
+      "worldRect": {
+        "x": 46.191147448548065,
+        "y": 92.38229489709613,
+        "width": 23.095573724274033,
+        "height": 23.095573724274033
+      }
+    },
+    {
+      "row": 3,
+      "column": 4,
+      "resourcePath": "World/QdaoMaps20261102/map19000/pc19000-hd4x-20261202-v001/mid-autumn/5ce185c3afa380344d998daef51979aa7c5150509326a579f85e322fe3dc06bc/tiles/r03_c04",
+      "sha256": "93da915c3c9315b963d4e5da0a4fe8ea5483648fbd6e4fe523fcf28bf9426b09",
+      "bytes": 1545656,
+      "derivedFrom": {
+        "masterSha256": "9255fa43b6539b557368ba9c3cec8158af6e62497a716163985cb23b871dfc51",
+        "operation": "crop_lossless_with_recorded_north_east_edge_extension",
+        "sourcePixelRect": {
+          "x": 3072,
+          "y": 1974,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      },
+      "tileRasterRectNorthOriginHalfOpen": [
+        3072,
+        2048,
+        4096,
+        3072
+      ],
+      "masterRectNorthOriginHalfOpen": [
+        3072,
+        1974,
+        4096,
+        2998
+      ],
+      "tileLocalEffectiveRectNorthOriginHalfOpen": [
+        0,
+        0,
+        1024,
+        1024
+      ],
+      "tilePaddingPixels": {
+        "north": 0,
+        "east": 0,
+        "south": 0,
+        "west": 0
+      },
+      "worldRect": {
+        "x": 69.2867211728221,
+        "y": 92.38229489709613,
+        "width": 23.095573724274033,
+        "height": 23.095573724274033
+      }
+    },
+    {
+      "row": 3,
+      "column": 5,
+      "resourcePath": "World/QdaoMaps20261102/map19000/pc19000-hd4x-20261202-v001/mid-autumn/5ce185c3afa380344d998daef51979aa7c5150509326a579f85e322fe3dc06bc/tiles/r03_c05",
+      "sha256": "5c302da3a6882c9df49137e3bbf6f30eb8fa661a803e89333c87d8eaf1fe87db",
+      "bytes": 1353727,
+      "derivedFrom": {
+        "masterSha256": "9255fa43b6539b557368ba9c3cec8158af6e62497a716163985cb23b871dfc51",
+        "operation": "crop_lossless_with_recorded_north_east_edge_extension",
+        "sourcePixelRect": {
+          "x": 4096,
+          "y": 1974,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      },
+      "tileRasterRectNorthOriginHalfOpen": [
+        4096,
+        2048,
+        5120,
+        3072
+      ],
+      "masterRectNorthOriginHalfOpen": [
+        4096,
+        1974,
+        5120,
+        2998
+      ],
+      "tileLocalEffectiveRectNorthOriginHalfOpen": [
+        0,
+        0,
+        1024,
+        1024
+      ],
+      "tilePaddingPixels": {
+        "north": 0,
+        "east": 0,
+        "south": 0,
+        "west": 0
+      },
+      "worldRect": {
+        "x": 92.38229489709613,
+        "y": 92.38229489709613,
+        "width": 23.095573724274033,
+        "height": 23.095573724274033
+      }
+    },
+    {
+      "row": 3,
+      "column": 6,
+      "resourcePath": "World/QdaoMaps20261102/map19000/pc19000-hd4x-20261202-v001/mid-autumn/5ce185c3afa380344d998daef51979aa7c5150509326a579f85e322fe3dc06bc/tiles/r03_c06",
+      "sha256": "b366034034d313071fa7f78b82c08784e132df32860fb9f17283063eae0601a3",
+      "bytes": 1064706,
+      "derivedFrom": {
+        "masterSha256": "9255fa43b6539b557368ba9c3cec8158af6e62497a716163985cb23b871dfc51",
+        "operation": "crop_lossless_with_recorded_north_east_edge_extension",
+        "sourcePixelRect": {
+          "x": 5120,
+          "y": 1974,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      },
+      "tileRasterRectNorthOriginHalfOpen": [
+        5120,
+        2048,
+        6144,
+        3072
+      ],
+      "masterRectNorthOriginHalfOpen": [
+        5120,
+        1974,
+        6144,
+        2998
+      ],
+      "tileLocalEffectiveRectNorthOriginHalfOpen": [
+        0,
+        0,
+        1024,
+        1024
+      ],
+      "tilePaddingPixels": {
+        "north": 0,
+        "east": 0,
+        "south": 0,
+        "west": 0
+      },
+      "worldRect": {
+        "x": 115.47786862137016,
+        "y": 92.38229489709613,
+        "width": 23.095573724274033,
+        "height": 23.095573724274033
+      }
+    },
+    {
+      "row": 3,
+      "column": 7,
+      "resourcePath": "World/QdaoMaps20261102/map19000/pc19000-hd4x-20261202-v001/mid-autumn/5ce185c3afa380344d998daef51979aa7c5150509326a579f85e322fe3dc06bc/tiles/r03_c07",
+      "sha256": "bd2255a53fac6b268b72a5b8d24907afdc0fe07b16d3f4a1ab1895dfdbd5ea94",
+      "bytes": 825987,
+      "derivedFrom": {
+        "masterSha256": "9255fa43b6539b557368ba9c3cec8158af6e62497a716163985cb23b871dfc51",
+        "operation": "crop_lossless_with_recorded_north_east_edge_extension",
+        "sourcePixelRect": {
+          "x": 6144,
+          "y": 1974,
+          "width": 950,
+          "height": 1024
+        },
+        "effectivePixels": 972800,
+        "paddingPixels": 75776
+      },
+      "tileRasterRectNorthOriginHalfOpen": [
+        6144,
+        2048,
+        7168,
+        3072
+      ],
+      "masterRectNorthOriginHalfOpen": [
+        6144,
+        1974,
+        7094,
+        2998
+      ],
+      "tileLocalEffectiveRectNorthOriginHalfOpen": [
+        0,
+        0,
+        950,
+        1024
+      ],
+      "tilePaddingPixels": {
+        "north": 0,
+        "east": 74,
+        "south": 0,
+        "west": 0
+      },
+      "worldRect": {
+        "x": 138.5734423456442,
+        "y": 92.38229489709613,
+        "width": 23.095573724274033,
+        "height": 23.095573724274033
+      }
+    },
+    {
+      "row": 4,
+      "column": 1,
+      "resourcePath": "World/QdaoMaps20261102/map19000/pc19000-hd4x-20261202-v001/mid-autumn/5ce185c3afa380344d998daef51979aa7c5150509326a579f85e322fe3dc06bc/tiles/r04_c01",
+      "sha256": "0a1e32e986a018ae6bf83f8ee6a867774ca32af67cf48e0bf31eb3f804f7bd13",
+      "bytes": 1037484,
+      "derivedFrom": {
+        "masterSha256": "9255fa43b6539b557368ba9c3cec8158af6e62497a716163985cb23b871dfc51",
+        "operation": "crop_lossless_with_recorded_north_east_edge_extension",
+        "sourcePixelRect": {
+          "x": 0,
+          "y": 2998,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      },
+      "tileRasterRectNorthOriginHalfOpen": [
+        0,
+        3072,
+        1024,
+        4096
+      ],
+      "masterRectNorthOriginHalfOpen": [
+        0,
+        2998,
+        1024,
+        4022
+      ],
+      "tileLocalEffectiveRectNorthOriginHalfOpen": [
+        0,
+        0,
+        1024,
+        1024
+      ],
+      "tilePaddingPixels": {
+        "north": 0,
+        "east": 0,
+        "south": 0,
+        "west": 0
+      },
+      "worldRect": {
+        "x": 0.0,
+        "y": 69.2867211728221,
+        "width": 23.095573724274033,
+        "height": 23.095573724274033
+      }
+    },
+    {
+      "row": 4,
+      "column": 2,
+      "resourcePath": "World/QdaoMaps20261102/map19000/pc19000-hd4x-20261202-v001/mid-autumn/5ce185c3afa380344d998daef51979aa7c5150509326a579f85e322fe3dc06bc/tiles/r04_c02",
+      "sha256": "65ceb50f6269b715c5b9707c9d455517e52925b33859d19eb536efea914fcd16",
+      "bytes": 1379794,
+      "derivedFrom": {
+        "masterSha256": "9255fa43b6539b557368ba9c3cec8158af6e62497a716163985cb23b871dfc51",
+        "operation": "crop_lossless_with_recorded_north_east_edge_extension",
+        "sourcePixelRect": {
+          "x": 1024,
+          "y": 2998,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      },
+      "tileRasterRectNorthOriginHalfOpen": [
+        1024,
+        3072,
+        2048,
+        4096
+      ],
+      "masterRectNorthOriginHalfOpen": [
+        1024,
+        2998,
+        2048,
+        4022
+      ],
+      "tileLocalEffectiveRectNorthOriginHalfOpen": [
+        0,
+        0,
+        1024,
+        1024
+      ],
+      "tilePaddingPixels": {
+        "north": 0,
+        "east": 0,
+        "south": 0,
+        "west": 0
+      },
+      "worldRect": {
+        "x": 23.095573724274033,
+        "y": 69.2867211728221,
+        "width": 23.095573724274033,
+        "height": 23.095573724274033
+      }
+    },
+    {
+      "row": 4,
+      "column": 3,
+      "resourcePath": "World/QdaoMaps20261102/map19000/pc19000-hd4x-20261202-v001/mid-autumn/5ce185c3afa380344d998daef51979aa7c5150509326a579f85e322fe3dc06bc/tiles/r04_c03",
+      "sha256": "fe65fb21106802d0f1e0c99a7a47efa2b0229f645bde40408050f453fe673c09",
+      "bytes": 1564724,
+      "derivedFrom": {
+        "masterSha256": "9255fa43b6539b557368ba9c3cec8158af6e62497a716163985cb23b871dfc51",
+        "operation": "crop_lossless_with_recorded_north_east_edge_extension",
+        "sourcePixelRect": {
+          "x": 2048,
+          "y": 2998,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      },
+      "tileRasterRectNorthOriginHalfOpen": [
+        2048,
+        3072,
+        3072,
+        4096
+      ],
+      "masterRectNorthOriginHalfOpen": [
+        2048,
+        2998,
+        3072,
+        4022
+      ],
+      "tileLocalEffectiveRectNorthOriginHalfOpen": [
+        0,
+        0,
+        1024,
+        1024
+      ],
+      "tilePaddingPixels": {
+        "north": 0,
+        "east": 0,
+        "south": 0,
+        "west": 0
+      },
+      "worldRect": {
+        "x": 46.191147448548065,
+        "y": 69.2867211728221,
+        "width": 23.095573724274033,
+        "height": 23.095573724274033
+      }
+    },
+    {
+      "row": 4,
+      "column": 4,
+      "resourcePath": "World/QdaoMaps20261102/map19000/pc19000-hd4x-20261202-v001/mid-autumn/5ce185c3afa380344d998daef51979aa7c5150509326a579f85e322fe3dc06bc/tiles/r04_c04",
+      "sha256": "382c43d993c7adb10192a0456e48747f60e66b85ecca460139cf9aadb72d893d",
+      "bytes": 1551402,
+      "derivedFrom": {
+        "masterSha256": "9255fa43b6539b557368ba9c3cec8158af6e62497a716163985cb23b871dfc51",
+        "operation": "crop_lossless_with_recorded_north_east_edge_extension",
+        "sourcePixelRect": {
+          "x": 3072,
+          "y": 2998,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      },
+      "tileRasterRectNorthOriginHalfOpen": [
+        3072,
+        3072,
+        4096,
+        4096
+      ],
+      "masterRectNorthOriginHalfOpen": [
+        3072,
+        2998,
+        4096,
+        4022
+      ],
+      "tileLocalEffectiveRectNorthOriginHalfOpen": [
+        0,
+        0,
+        1024,
+        1024
+      ],
+      "tilePaddingPixels": {
+        "north": 0,
+        "east": 0,
+        "south": 0,
+        "west": 0
+      },
+      "worldRect": {
+        "x": 69.2867211728221,
+        "y": 69.2867211728221,
+        "width": 23.095573724274033,
+        "height": 23.095573724274033
+      }
+    },
+    {
+      "row": 4,
+      "column": 5,
+      "resourcePath": "World/QdaoMaps20261102/map19000/pc19000-hd4x-20261202-v001/mid-autumn/5ce185c3afa380344d998daef51979aa7c5150509326a579f85e322fe3dc06bc/tiles/r04_c05",
+      "sha256": "8dc46fd9f269fbc9f91733d09f321729ce104bb1f0ebc639bd6aed51ace31494",
+      "bytes": 1402476,
+      "derivedFrom": {
+        "masterSha256": "9255fa43b6539b557368ba9c3cec8158af6e62497a716163985cb23b871dfc51",
+        "operation": "crop_lossless_with_recorded_north_east_edge_extension",
+        "sourcePixelRect": {
+          "x": 4096,
+          "y": 2998,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      },
+      "tileRasterRectNorthOriginHalfOpen": [
+        4096,
+        3072,
+        5120,
+        4096
+      ],
+      "masterRectNorthOriginHalfOpen": [
+        4096,
+        2998,
+        5120,
+        4022
+      ],
+      "tileLocalEffectiveRectNorthOriginHalfOpen": [
+        0,
+        0,
+        1024,
+        1024
+      ],
+      "tilePaddingPixels": {
+        "north": 0,
+        "east": 0,
+        "south": 0,
+        "west": 0
+      },
+      "worldRect": {
+        "x": 92.38229489709613,
+        "y": 69.2867211728221,
+        "width": 23.095573724274033,
+        "height": 23.095573724274033
+      }
+    },
+    {
+      "row": 4,
+      "column": 6,
+      "resourcePath": "World/QdaoMaps20261102/map19000/pc19000-hd4x-20261202-v001/mid-autumn/5ce185c3afa380344d998daef51979aa7c5150509326a579f85e322fe3dc06bc/tiles/r04_c06",
+      "sha256": "d36509417578584698302a2a5c53ea617d1ac3ef4e1427145dd992a059ee4943",
+      "bytes": 975144,
+      "derivedFrom": {
+        "masterSha256": "9255fa43b6539b557368ba9c3cec8158af6e62497a716163985cb23b871dfc51",
+        "operation": "crop_lossless_with_recorded_north_east_edge_extension",
+        "sourcePixelRect": {
+          "x": 5120,
+          "y": 2998,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      },
+      "tileRasterRectNorthOriginHalfOpen": [
+        5120,
+        3072,
+        6144,
+        4096
+      ],
+      "masterRectNorthOriginHalfOpen": [
+        5120,
+        2998,
+        6144,
+        4022
+      ],
+      "tileLocalEffectiveRectNorthOriginHalfOpen": [
+        0,
+        0,
+        1024,
+        1024
+      ],
+      "tilePaddingPixels": {
+        "north": 0,
+        "east": 0,
+        "south": 0,
+        "west": 0
+      },
+      "worldRect": {
+        "x": 115.47786862137016,
+        "y": 69.2867211728221,
+        "width": 23.095573724274033,
+        "height": 23.095573724274033
+      }
+    },
+    {
+      "row": 4,
+      "column": 7,
+      "resourcePath": "World/QdaoMaps20261102/map19000/pc19000-hd4x-20261202-v001/mid-autumn/5ce185c3afa380344d998daef51979aa7c5150509326a579f85e322fe3dc06bc/tiles/r04_c07",
+      "sha256": "2a7c4c502e5fcad82e626cf758d0b71ba120fbd040077afdb9d6648b9dd049f0",
+      "bytes": 946630,
+      "derivedFrom": {
+        "masterSha256": "9255fa43b6539b557368ba9c3cec8158af6e62497a716163985cb23b871dfc51",
+        "operation": "crop_lossless_with_recorded_north_east_edge_extension",
+        "sourcePixelRect": {
+          "x": 6144,
+          "y": 2998,
+          "width": 950,
+          "height": 1024
+        },
+        "effectivePixels": 972800,
+        "paddingPixels": 75776
+      },
+      "tileRasterRectNorthOriginHalfOpen": [
+        6144,
+        3072,
+        7168,
+        4096
+      ],
+      "masterRectNorthOriginHalfOpen": [
+        6144,
+        2998,
+        7094,
+        4022
+      ],
+      "tileLocalEffectiveRectNorthOriginHalfOpen": [
+        0,
+        0,
+        950,
+        1024
+      ],
+      "tilePaddingPixels": {
+        "north": 0,
+        "east": 74,
+        "south": 0,
+        "west": 0
+      },
+      "worldRect": {
+        "x": 138.5734423456442,
+        "y": 69.2867211728221,
+        "width": 23.095573724274033,
+        "height": 23.095573724274033
+      }
+    },
+    {
+      "row": 5,
+      "column": 1,
+      "resourcePath": "World/QdaoMaps20261102/map19000/pc19000-hd4x-20261202-v001/mid-autumn/5ce185c3afa380344d998daef51979aa7c5150509326a579f85e322fe3dc06bc/tiles/r05_c01",
+      "sha256": "571977bf57a89644add5556f80a25ef75d32efd15914ed9c1305eac388cb5c72",
+      "bytes": 897442,
+      "derivedFrom": {
+        "masterSha256": "9255fa43b6539b557368ba9c3cec8158af6e62497a716163985cb23b871dfc51",
+        "operation": "crop_lossless_with_recorded_north_east_edge_extension",
+        "sourcePixelRect": {
+          "x": 0,
+          "y": 4022,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      },
+      "tileRasterRectNorthOriginHalfOpen": [
+        0,
+        4096,
+        1024,
+        5120
+      ],
+      "masterRectNorthOriginHalfOpen": [
+        0,
+        4022,
+        1024,
+        5046
+      ],
+      "tileLocalEffectiveRectNorthOriginHalfOpen": [
+        0,
+        0,
+        1024,
+        1024
+      ],
+      "tilePaddingPixels": {
+        "north": 0,
+        "east": 0,
+        "south": 0,
+        "west": 0
+      },
+      "worldRect": {
+        "x": 0.0,
+        "y": 46.191147448548065,
+        "width": 23.095573724274033,
+        "height": 23.095573724274033
+      }
+    },
+    {
+      "row": 5,
+      "column": 2,
+      "resourcePath": "World/QdaoMaps20261102/map19000/pc19000-hd4x-20261202-v001/mid-autumn/5ce185c3afa380344d998daef51979aa7c5150509326a579f85e322fe3dc06bc/tiles/r05_c02",
+      "sha256": "f50ec66116a0be8b4f3222ec17104f59225c126d4a9e816eeefde0d50bd9fa12",
+      "bytes": 901290,
+      "derivedFrom": {
+        "masterSha256": "9255fa43b6539b557368ba9c3cec8158af6e62497a716163985cb23b871dfc51",
+        "operation": "crop_lossless_with_recorded_north_east_edge_extension",
+        "sourcePixelRect": {
+          "x": 1024,
+          "y": 4022,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      },
+      "tileRasterRectNorthOriginHalfOpen": [
+        1024,
+        4096,
+        2048,
+        5120
+      ],
+      "masterRectNorthOriginHalfOpen": [
+        1024,
+        4022,
+        2048,
+        5046
+      ],
+      "tileLocalEffectiveRectNorthOriginHalfOpen": [
+        0,
+        0,
+        1024,
+        1024
+      ],
+      "tilePaddingPixels": {
+        "north": 0,
+        "east": 0,
+        "south": 0,
+        "west": 0
+      },
+      "worldRect": {
+        "x": 23.095573724274033,
+        "y": 46.191147448548065,
+        "width": 23.095573724274033,
+        "height": 23.095573724274033
+      }
+    },
+    {
+      "row": 5,
+      "column": 3,
+      "resourcePath": "World/QdaoMaps20261102/map19000/pc19000-hd4x-20261202-v001/mid-autumn/5ce185c3afa380344d998daef51979aa7c5150509326a579f85e322fe3dc06bc/tiles/r05_c03",
+      "sha256": "3db379f38604d53a594840e2fb826de9e39dbfec888c634c00032a414ea10b3a",
+      "bytes": 991325,
+      "derivedFrom": {
+        "masterSha256": "9255fa43b6539b557368ba9c3cec8158af6e62497a716163985cb23b871dfc51",
+        "operation": "crop_lossless_with_recorded_north_east_edge_extension",
+        "sourcePixelRect": {
+          "x": 2048,
+          "y": 4022,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      },
+      "tileRasterRectNorthOriginHalfOpen": [
+        2048,
+        4096,
+        3072,
+        5120
+      ],
+      "masterRectNorthOriginHalfOpen": [
+        2048,
+        4022,
+        3072,
+        5046
+      ],
+      "tileLocalEffectiveRectNorthOriginHalfOpen": [
+        0,
+        0,
+        1024,
+        1024
+      ],
+      "tilePaddingPixels": {
+        "north": 0,
+        "east": 0,
+        "south": 0,
+        "west": 0
+      },
+      "worldRect": {
+        "x": 46.191147448548065,
+        "y": 46.191147448548065,
+        "width": 23.095573724274033,
+        "height": 23.095573724274033
+      }
+    },
+    {
+      "row": 5,
+      "column": 4,
+      "resourcePath": "World/QdaoMaps20261102/map19000/pc19000-hd4x-20261202-v001/mid-autumn/5ce185c3afa380344d998daef51979aa7c5150509326a579f85e322fe3dc06bc/tiles/r05_c04",
+      "sha256": "b98d7ee235db3505432bd07c1b3939b935c8907a222a735fda6b3a9b1e93cfcc",
+      "bytes": 1024656,
+      "derivedFrom": {
+        "masterSha256": "9255fa43b6539b557368ba9c3cec8158af6e62497a716163985cb23b871dfc51",
+        "operation": "crop_lossless_with_recorded_north_east_edge_extension",
+        "sourcePixelRect": {
+          "x": 3072,
+          "y": 4022,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      },
+      "tileRasterRectNorthOriginHalfOpen": [
+        3072,
+        4096,
+        4096,
+        5120
+      ],
+      "masterRectNorthOriginHalfOpen": [
+        3072,
+        4022,
+        4096,
+        5046
+      ],
+      "tileLocalEffectiveRectNorthOriginHalfOpen": [
+        0,
+        0,
+        1024,
+        1024
+      ],
+      "tilePaddingPixels": {
+        "north": 0,
+        "east": 0,
+        "south": 0,
+        "west": 0
+      },
+      "worldRect": {
+        "x": 69.2867211728221,
+        "y": 46.191147448548065,
+        "width": 23.095573724274033,
+        "height": 23.095573724274033
+      }
+    },
+    {
+      "row": 5,
+      "column": 5,
+      "resourcePath": "World/QdaoMaps20261102/map19000/pc19000-hd4x-20261202-v001/mid-autumn/5ce185c3afa380344d998daef51979aa7c5150509326a579f85e322fe3dc06bc/tiles/r05_c05",
+      "sha256": "bd40bdc102bd9e896b7773215fa1dbeec4cb2a2b1249d333e79bff25e402ddbd",
+      "bytes": 1334908,
+      "derivedFrom": {
+        "masterSha256": "9255fa43b6539b557368ba9c3cec8158af6e62497a716163985cb23b871dfc51",
+        "operation": "crop_lossless_with_recorded_north_east_edge_extension",
+        "sourcePixelRect": {
+          "x": 4096,
+          "y": 4022,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      },
+      "tileRasterRectNorthOriginHalfOpen": [
+        4096,
+        4096,
+        5120,
+        5120
+      ],
+      "masterRectNorthOriginHalfOpen": [
+        4096,
+        4022,
+        5120,
+        5046
+      ],
+      "tileLocalEffectiveRectNorthOriginHalfOpen": [
+        0,
+        0,
+        1024,
+        1024
+      ],
+      "tilePaddingPixels": {
+        "north": 0,
+        "east": 0,
+        "south": 0,
+        "west": 0
+      },
+      "worldRect": {
+        "x": 92.38229489709613,
+        "y": 46.191147448548065,
+        "width": 23.095573724274033,
+        "height": 23.095573724274033
+      }
+    },
+    {
+      "row": 5,
+      "column": 6,
+      "resourcePath": "World/QdaoMaps20261102/map19000/pc19000-hd4x-20261202-v001/mid-autumn/5ce185c3afa380344d998daef51979aa7c5150509326a579f85e322fe3dc06bc/tiles/r05_c06",
+      "sha256": "4579bebd785426732a4ff523989effb474486404606d4df61cb222c81a256a45",
+      "bytes": 1374682,
+      "derivedFrom": {
+        "masterSha256": "9255fa43b6539b557368ba9c3cec8158af6e62497a716163985cb23b871dfc51",
+        "operation": "crop_lossless_with_recorded_north_east_edge_extension",
+        "sourcePixelRect": {
+          "x": 5120,
+          "y": 4022,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      },
+      "tileRasterRectNorthOriginHalfOpen": [
+        5120,
+        4096,
+        6144,
+        5120
+      ],
+      "masterRectNorthOriginHalfOpen": [
+        5120,
+        4022,
+        6144,
+        5046
+      ],
+      "tileLocalEffectiveRectNorthOriginHalfOpen": [
+        0,
+        0,
+        1024,
+        1024
+      ],
+      "tilePaddingPixels": {
+        "north": 0,
+        "east": 0,
+        "south": 0,
+        "west": 0
+      },
+      "worldRect": {
+        "x": 115.47786862137016,
+        "y": 46.191147448548065,
+        "width": 23.095573724274033,
+        "height": 23.095573724274033
+      }
+    },
+    {
+      "row": 5,
+      "column": 7,
+      "resourcePath": "World/QdaoMaps20261102/map19000/pc19000-hd4x-20261202-v001/mid-autumn/5ce185c3afa380344d998daef51979aa7c5150509326a579f85e322fe3dc06bc/tiles/r05_c07",
+      "sha256": "408f88be750598496e71089475624e765ffb78519fe6cc1ea26df40aa683d108",
+      "bytes": 1337799,
+      "derivedFrom": {
+        "masterSha256": "9255fa43b6539b557368ba9c3cec8158af6e62497a716163985cb23b871dfc51",
+        "operation": "crop_lossless_with_recorded_north_east_edge_extension",
+        "sourcePixelRect": {
+          "x": 6144,
+          "y": 4022,
+          "width": 950,
+          "height": 1024
+        },
+        "effectivePixels": 972800,
+        "paddingPixels": 75776
+      },
+      "tileRasterRectNorthOriginHalfOpen": [
+        6144,
+        4096,
+        7168,
+        5120
+      ],
+      "masterRectNorthOriginHalfOpen": [
+        6144,
+        4022,
+        7094,
+        5046
+      ],
+      "tileLocalEffectiveRectNorthOriginHalfOpen": [
+        0,
+        0,
+        950,
+        1024
+      ],
+      "tilePaddingPixels": {
+        "north": 0,
+        "east": 74,
+        "south": 0,
+        "west": 0
+      },
+      "worldRect": {
+        "x": 138.5734423456442,
+        "y": 46.191147448548065,
+        "width": 23.095573724274033,
+        "height": 23.095573724274033
+      }
+    },
+    {
+      "row": 6,
+      "column": 1,
+      "resourcePath": "World/QdaoMaps20261102/map19000/pc19000-hd4x-20261202-v001/mid-autumn/5ce185c3afa380344d998daef51979aa7c5150509326a579f85e322fe3dc06bc/tiles/r06_c01",
+      "sha256": "ecee02b882970bc311c0cd790991ee36fceee78dda6f375b2d2d09fe13f3de7c",
+      "bytes": 999099,
+      "derivedFrom": {
+        "masterSha256": "9255fa43b6539b557368ba9c3cec8158af6e62497a716163985cb23b871dfc51",
+        "operation": "crop_lossless_with_recorded_north_east_edge_extension",
+        "sourcePixelRect": {
+          "x": 0,
+          "y": 5046,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      },
+      "tileRasterRectNorthOriginHalfOpen": [
+        0,
+        5120,
+        1024,
+        6144
+      ],
+      "masterRectNorthOriginHalfOpen": [
+        0,
+        5046,
+        1024,
+        6070
+      ],
+      "tileLocalEffectiveRectNorthOriginHalfOpen": [
+        0,
+        0,
+        1024,
+        1024
+      ],
+      "tilePaddingPixels": {
+        "north": 0,
+        "east": 0,
+        "south": 0,
+        "west": 0
+      },
+      "worldRect": {
+        "x": 0.0,
+        "y": 23.095573724274033,
+        "width": 23.095573724274033,
+        "height": 23.095573724274033
+      }
+    },
+    {
+      "row": 6,
+      "column": 2,
+      "resourcePath": "World/QdaoMaps20261102/map19000/pc19000-hd4x-20261202-v001/mid-autumn/5ce185c3afa380344d998daef51979aa7c5150509326a579f85e322fe3dc06bc/tiles/r06_c02",
+      "sha256": "5611a8b837587bcc5ad24999d531ba74638f01b5337a6191149303b7ca14ae51",
+      "bytes": 814148,
+      "derivedFrom": {
+        "masterSha256": "9255fa43b6539b557368ba9c3cec8158af6e62497a716163985cb23b871dfc51",
+        "operation": "crop_lossless_with_recorded_north_east_edge_extension",
+        "sourcePixelRect": {
+          "x": 1024,
+          "y": 5046,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      },
+      "tileRasterRectNorthOriginHalfOpen": [
+        1024,
+        5120,
+        2048,
+        6144
+      ],
+      "masterRectNorthOriginHalfOpen": [
+        1024,
+        5046,
+        2048,
+        6070
+      ],
+      "tileLocalEffectiveRectNorthOriginHalfOpen": [
+        0,
+        0,
+        1024,
+        1024
+      ],
+      "tilePaddingPixels": {
+        "north": 0,
+        "east": 0,
+        "south": 0,
+        "west": 0
+      },
+      "worldRect": {
+        "x": 23.095573724274033,
+        "y": 23.095573724274033,
+        "width": 23.095573724274033,
+        "height": 23.095573724274033
+      }
+    },
+    {
+      "row": 6,
+      "column": 3,
+      "resourcePath": "World/QdaoMaps20261102/map19000/pc19000-hd4x-20261202-v001/mid-autumn/5ce185c3afa380344d998daef51979aa7c5150509326a579f85e322fe3dc06bc/tiles/r06_c03",
+      "sha256": "dff444d4f68ba927731007376f8e895d8e0cc64ac7ebff12de8ccdaaa9f59efd",
+      "bytes": 824033,
+      "derivedFrom": {
+        "masterSha256": "9255fa43b6539b557368ba9c3cec8158af6e62497a716163985cb23b871dfc51",
+        "operation": "crop_lossless_with_recorded_north_east_edge_extension",
+        "sourcePixelRect": {
+          "x": 2048,
+          "y": 5046,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      },
+      "tileRasterRectNorthOriginHalfOpen": [
+        2048,
+        5120,
+        3072,
+        6144
+      ],
+      "masterRectNorthOriginHalfOpen": [
+        2048,
+        5046,
+        3072,
+        6070
+      ],
+      "tileLocalEffectiveRectNorthOriginHalfOpen": [
+        0,
+        0,
+        1024,
+        1024
+      ],
+      "tilePaddingPixels": {
+        "north": 0,
+        "east": 0,
+        "south": 0,
+        "west": 0
+      },
+      "worldRect": {
+        "x": 46.191147448548065,
+        "y": 23.095573724274033,
+        "width": 23.095573724274033,
+        "height": 23.095573724274033
+      }
+    },
+    {
+      "row": 6,
+      "column": 4,
+      "resourcePath": "World/QdaoMaps20261102/map19000/pc19000-hd4x-20261202-v001/mid-autumn/5ce185c3afa380344d998daef51979aa7c5150509326a579f85e322fe3dc06bc/tiles/r06_c04",
+      "sha256": "71fb0c51abc89780f08d9a1943b7a1561b64fc3feb7871c2efc75e01b7976190",
+      "bytes": 1021214,
+      "derivedFrom": {
+        "masterSha256": "9255fa43b6539b557368ba9c3cec8158af6e62497a716163985cb23b871dfc51",
+        "operation": "crop_lossless_with_recorded_north_east_edge_extension",
+        "sourcePixelRect": {
+          "x": 3072,
+          "y": 5046,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      },
+      "tileRasterRectNorthOriginHalfOpen": [
+        3072,
+        5120,
+        4096,
+        6144
+      ],
+      "masterRectNorthOriginHalfOpen": [
+        3072,
+        5046,
+        4096,
+        6070
+      ],
+      "tileLocalEffectiveRectNorthOriginHalfOpen": [
+        0,
+        0,
+        1024,
+        1024
+      ],
+      "tilePaddingPixels": {
+        "north": 0,
+        "east": 0,
+        "south": 0,
+        "west": 0
+      },
+      "worldRect": {
+        "x": 69.2867211728221,
+        "y": 23.095573724274033,
+        "width": 23.095573724274033,
+        "height": 23.095573724274033
+      }
+    },
+    {
+      "row": 6,
+      "column": 5,
+      "resourcePath": "World/QdaoMaps20261102/map19000/pc19000-hd4x-20261202-v001/mid-autumn/5ce185c3afa380344d998daef51979aa7c5150509326a579f85e322fe3dc06bc/tiles/r06_c05",
+      "sha256": "c2d719c357e41e8ac577d318f978f1dbdc34097737e80e2e8eda5e064f6d35be",
+      "bytes": 1409421,
+      "derivedFrom": {
+        "masterSha256": "9255fa43b6539b557368ba9c3cec8158af6e62497a716163985cb23b871dfc51",
+        "operation": "crop_lossless_with_recorded_north_east_edge_extension",
+        "sourcePixelRect": {
+          "x": 4096,
+          "y": 5046,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      },
+      "tileRasterRectNorthOriginHalfOpen": [
+        4096,
+        5120,
+        5120,
+        6144
+      ],
+      "masterRectNorthOriginHalfOpen": [
+        4096,
+        5046,
+        5120,
+        6070
+      ],
+      "tileLocalEffectiveRectNorthOriginHalfOpen": [
+        0,
+        0,
+        1024,
+        1024
+      ],
+      "tilePaddingPixels": {
+        "north": 0,
+        "east": 0,
+        "south": 0,
+        "west": 0
+      },
+      "worldRect": {
+        "x": 92.38229489709613,
+        "y": 23.095573724274033,
+        "width": 23.095573724274033,
+        "height": 23.095573724274033
+      }
+    },
+    {
+      "row": 6,
+      "column": 6,
+      "resourcePath": "World/QdaoMaps20261102/map19000/pc19000-hd4x-20261202-v001/mid-autumn/5ce185c3afa380344d998daef51979aa7c5150509326a579f85e322fe3dc06bc/tiles/r06_c06",
+      "sha256": "c7dadd3926c10bad1da622095ea0b289a306c4249fc80f30f93c8e0adfce8793",
+      "bytes": 1227507,
+      "derivedFrom": {
+        "masterSha256": "9255fa43b6539b557368ba9c3cec8158af6e62497a716163985cb23b871dfc51",
+        "operation": "crop_lossless_with_recorded_north_east_edge_extension",
+        "sourcePixelRect": {
+          "x": 5120,
+          "y": 5046,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      },
+      "tileRasterRectNorthOriginHalfOpen": [
+        5120,
+        5120,
+        6144,
+        6144
+      ],
+      "masterRectNorthOriginHalfOpen": [
+        5120,
+        5046,
+        6144,
+        6070
+      ],
+      "tileLocalEffectiveRectNorthOriginHalfOpen": [
+        0,
+        0,
+        1024,
+        1024
+      ],
+      "tilePaddingPixels": {
+        "north": 0,
+        "east": 0,
+        "south": 0,
+        "west": 0
+      },
+      "worldRect": {
+        "x": 115.47786862137016,
+        "y": 23.095573724274033,
+        "width": 23.095573724274033,
+        "height": 23.095573724274033
+      }
+    },
+    {
+      "row": 6,
+      "column": 7,
+      "resourcePath": "World/QdaoMaps20261102/map19000/pc19000-hd4x-20261202-v001/mid-autumn/5ce185c3afa380344d998daef51979aa7c5150509326a579f85e322fe3dc06bc/tiles/r06_c07",
+      "sha256": "a87f1dfb83161bfff0baefc71914e136a9718717199cbc75e1be800504557c30",
+      "bytes": 1091456,
+      "derivedFrom": {
+        "masterSha256": "9255fa43b6539b557368ba9c3cec8158af6e62497a716163985cb23b871dfc51",
+        "operation": "crop_lossless_with_recorded_north_east_edge_extension",
+        "sourcePixelRect": {
+          "x": 6144,
+          "y": 5046,
+          "width": 950,
+          "height": 1024
+        },
+        "effectivePixels": 972800,
+        "paddingPixels": 75776
+      },
+      "tileRasterRectNorthOriginHalfOpen": [
+        6144,
+        5120,
+        7168,
+        6144
+      ],
+      "masterRectNorthOriginHalfOpen": [
+        6144,
+        5046,
+        7094,
+        6070
+      ],
+      "tileLocalEffectiveRectNorthOriginHalfOpen": [
+        0,
+        0,
+        950,
+        1024
+      ],
+      "tilePaddingPixels": {
+        "north": 0,
+        "east": 74,
+        "south": 0,
+        "west": 0
+      },
+      "worldRect": {
+        "x": 138.5734423456442,
+        "y": 23.095573724274033,
+        "width": 23.095573724274033,
+        "height": 23.095573724274033
+      }
+    },
+    {
+      "row": 7,
+      "column": 1,
+      "resourcePath": "World/QdaoMaps20261102/map19000/pc19000-hd4x-20261202-v001/mid-autumn/5ce185c3afa380344d998daef51979aa7c5150509326a579f85e322fe3dc06bc/tiles/r07_c01",
+      "sha256": "8d48c79e843c64ad6238d11f0e51990421d72b952016b21145fd3276d1c76423",
+      "bytes": 1086680,
+      "derivedFrom": {
+        "masterSha256": "9255fa43b6539b557368ba9c3cec8158af6e62497a716163985cb23b871dfc51",
+        "operation": "crop_lossless_with_recorded_north_east_edge_extension",
+        "sourcePixelRect": {
+          "x": 0,
+          "y": 6070,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      },
+      "tileRasterRectNorthOriginHalfOpen": [
+        0,
+        6144,
+        1024,
+        7168
+      ],
+      "masterRectNorthOriginHalfOpen": [
+        0,
+        6070,
+        1024,
+        7094
+      ],
+      "tileLocalEffectiveRectNorthOriginHalfOpen": [
+        0,
+        0,
+        1024,
+        1024
+      ],
+      "tilePaddingPixels": {
+        "north": 0,
+        "east": 0,
+        "south": 0,
+        "west": 0
+      },
+      "worldRect": {
+        "x": 0.0,
+        "y": 0.0,
+        "width": 23.095573724274033,
+        "height": 23.095573724274033
+      }
+    },
+    {
+      "row": 7,
+      "column": 2,
+      "resourcePath": "World/QdaoMaps20261102/map19000/pc19000-hd4x-20261202-v001/mid-autumn/5ce185c3afa380344d998daef51979aa7c5150509326a579f85e322fe3dc06bc/tiles/r07_c02",
+      "sha256": "1abebdfc51a5d98393c83e3b0d2fd30d7add373c3f23773046fd1e3189bee6ab",
+      "bytes": 687961,
+      "derivedFrom": {
+        "masterSha256": "9255fa43b6539b557368ba9c3cec8158af6e62497a716163985cb23b871dfc51",
+        "operation": "crop_lossless_with_recorded_north_east_edge_extension",
+        "sourcePixelRect": {
+          "x": 1024,
+          "y": 6070,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      },
+      "tileRasterRectNorthOriginHalfOpen": [
+        1024,
+        6144,
+        2048,
+        7168
+      ],
+      "masterRectNorthOriginHalfOpen": [
+        1024,
+        6070,
+        2048,
+        7094
+      ],
+      "tileLocalEffectiveRectNorthOriginHalfOpen": [
+        0,
+        0,
+        1024,
+        1024
+      ],
+      "tilePaddingPixels": {
+        "north": 0,
+        "east": 0,
+        "south": 0,
+        "west": 0
+      },
+      "worldRect": {
+        "x": 23.095573724274033,
+        "y": 0.0,
+        "width": 23.095573724274033,
+        "height": 23.095573724274033
+      }
+    },
+    {
+      "row": 7,
+      "column": 3,
+      "resourcePath": "World/QdaoMaps20261102/map19000/pc19000-hd4x-20261202-v001/mid-autumn/5ce185c3afa380344d998daef51979aa7c5150509326a579f85e322fe3dc06bc/tiles/r07_c03",
+      "sha256": "3a322af6e286e124f7306663c3a0dfa28ec90550b3569d43aef6a32f907aec34",
+      "bytes": 515170,
+      "derivedFrom": {
+        "masterSha256": "9255fa43b6539b557368ba9c3cec8158af6e62497a716163985cb23b871dfc51",
+        "operation": "crop_lossless_with_recorded_north_east_edge_extension",
+        "sourcePixelRect": {
+          "x": 2048,
+          "y": 6070,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      },
+      "tileRasterRectNorthOriginHalfOpen": [
+        2048,
+        6144,
+        3072,
+        7168
+      ],
+      "masterRectNorthOriginHalfOpen": [
+        2048,
+        6070,
+        3072,
+        7094
+      ],
+      "tileLocalEffectiveRectNorthOriginHalfOpen": [
+        0,
+        0,
+        1024,
+        1024
+      ],
+      "tilePaddingPixels": {
+        "north": 0,
+        "east": 0,
+        "south": 0,
+        "west": 0
+      },
+      "worldRect": {
+        "x": 46.191147448548065,
+        "y": 0.0,
+        "width": 23.095573724274033,
+        "height": 23.095573724274033
+      }
+    },
+    {
+      "row": 7,
+      "column": 4,
+      "resourcePath": "World/QdaoMaps20261102/map19000/pc19000-hd4x-20261202-v001/mid-autumn/5ce185c3afa380344d998daef51979aa7c5150509326a579f85e322fe3dc06bc/tiles/r07_c04",
+      "sha256": "b94b75102eb83dbca58f05dde9a12a4123492c59412d144a02d87c0c46b52450",
+      "bytes": 582482,
+      "derivedFrom": {
+        "masterSha256": "9255fa43b6539b557368ba9c3cec8158af6e62497a716163985cb23b871dfc51",
+        "operation": "crop_lossless_with_recorded_north_east_edge_extension",
+        "sourcePixelRect": {
+          "x": 3072,
+          "y": 6070,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      },
+      "tileRasterRectNorthOriginHalfOpen": [
+        3072,
+        6144,
+        4096,
+        7168
+      ],
+      "masterRectNorthOriginHalfOpen": [
+        3072,
+        6070,
+        4096,
+        7094
+      ],
+      "tileLocalEffectiveRectNorthOriginHalfOpen": [
+        0,
+        0,
+        1024,
+        1024
+      ],
+      "tilePaddingPixels": {
+        "north": 0,
+        "east": 0,
+        "south": 0,
+        "west": 0
+      },
+      "worldRect": {
+        "x": 69.2867211728221,
+        "y": 0.0,
+        "width": 23.095573724274033,
+        "height": 23.095573724274033
+      }
+    },
+    {
+      "row": 7,
+      "column": 5,
+      "resourcePath": "World/QdaoMaps20261102/map19000/pc19000-hd4x-20261202-v001/mid-autumn/5ce185c3afa380344d998daef51979aa7c5150509326a579f85e322fe3dc06bc/tiles/r07_c05",
+      "sha256": "8e012ec233fa1d255de9cf903d7659d7910801f77e2e41ad7788e69604f330ea",
+      "bytes": 855252,
+      "derivedFrom": {
+        "masterSha256": "9255fa43b6539b557368ba9c3cec8158af6e62497a716163985cb23b871dfc51",
+        "operation": "crop_lossless_with_recorded_north_east_edge_extension",
+        "sourcePixelRect": {
+          "x": 4096,
+          "y": 6070,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      },
+      "tileRasterRectNorthOriginHalfOpen": [
+        4096,
+        6144,
+        5120,
+        7168
+      ],
+      "masterRectNorthOriginHalfOpen": [
+        4096,
+        6070,
+        5120,
+        7094
+      ],
+      "tileLocalEffectiveRectNorthOriginHalfOpen": [
+        0,
+        0,
+        1024,
+        1024
+      ],
+      "tilePaddingPixels": {
+        "north": 0,
+        "east": 0,
+        "south": 0,
+        "west": 0
+      },
+      "worldRect": {
+        "x": 92.38229489709613,
+        "y": 0.0,
+        "width": 23.095573724274033,
+        "height": 23.095573724274033
+      }
+    },
+    {
+      "row": 7,
+      "column": 6,
+      "resourcePath": "World/QdaoMaps20261102/map19000/pc19000-hd4x-20261202-v001/mid-autumn/5ce185c3afa380344d998daef51979aa7c5150509326a579f85e322fe3dc06bc/tiles/r07_c06",
+      "sha256": "c305566cae6fa307fca99ef364392f414b2302d7de651977c564909eb4031c7b",
+      "bytes": 837452,
+      "derivedFrom": {
+        "masterSha256": "9255fa43b6539b557368ba9c3cec8158af6e62497a716163985cb23b871dfc51",
+        "operation": "crop_lossless_with_recorded_north_east_edge_extension",
+        "sourcePixelRect": {
+          "x": 5120,
+          "y": 6070,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      },
+      "tileRasterRectNorthOriginHalfOpen": [
+        5120,
+        6144,
+        6144,
+        7168
+      ],
+      "masterRectNorthOriginHalfOpen": [
+        5120,
+        6070,
+        6144,
+        7094
+      ],
+      "tileLocalEffectiveRectNorthOriginHalfOpen": [
+        0,
+        0,
+        1024,
+        1024
+      ],
+      "tilePaddingPixels": {
+        "north": 0,
+        "east": 0,
+        "south": 0,
+        "west": 0
+      },
+      "worldRect": {
+        "x": 115.47786862137016,
+        "y": 0.0,
+        "width": 23.095573724274033,
+        "height": 23.095573724274033
+      }
+    },
+    {
+      "row": 7,
+      "column": 7,
+      "resourcePath": "World/QdaoMaps20261102/map19000/pc19000-hd4x-20261202-v001/mid-autumn/5ce185c3afa380344d998daef51979aa7c5150509326a579f85e322fe3dc06bc/tiles/r07_c07",
+      "sha256": "27b45b03b495958a9a948af94b8f8bfae6da058a1d75e5b548da61cc65997bde",
+      "bytes": 1107316,
+      "derivedFrom": {
+        "masterSha256": "9255fa43b6539b557368ba9c3cec8158af6e62497a716163985cb23b871dfc51",
+        "operation": "crop_lossless_with_recorded_north_east_edge_extension",
+        "sourcePixelRect": {
+          "x": 6144,
+          "y": 6070,
+          "width": 950,
+          "height": 1024
+        },
+        "effectivePixels": 972800,
+        "paddingPixels": 75776
+      },
+      "tileRasterRectNorthOriginHalfOpen": [
+        6144,
+        6144,
+        7168,
+        7168
+      ],
+      "masterRectNorthOriginHalfOpen": [
+        6144,
+        6070,
+        7094,
+        7094
+      ],
+      "tileLocalEffectiveRectNorthOriginHalfOpen": [
+        0,
+        0,
+        950,
+        1024
+      ],
+      "tilePaddingPixels": {
+        "north": 0,
+        "east": 74,
+        "south": 0,
+        "west": 0
+      },
+      "worldRect": {
+        "x": 138.5734423456442,
+        "y": 0.0,
+        "width": 23.095573724274033,
+        "height": 23.095573724274033
+      }
+    }
+  ],
+  "deliveredTileCount": 49,
+  "deliveredImageBytes": 54896280,
+  "runtimeEngineAcceptance": false
+}

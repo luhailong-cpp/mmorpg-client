@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 2,
+  "key": "map19000",
+  "sceneId": 19000,
+  "revision": "pc19000-hd4x-20261202-v001",
+  "appearance": "mid-autumn",
+  "resourceRoot": "World/QdaoMaps20261102/map19000/pc19000-hd4x-20261202-v001/mid-autumn/5ce185c3afa380344d998daef51979aa7c5150509326a579f85e322fe3dc06bc/",
+  "layoutSha256": "5ce185c3afa380344d998daef51979aa7c5150509326a579f85e322fe3dc06bc",
+  "worldRect": {
+    "x": 0,
+    "y": 0,
+    "width": 161.66901606991823,
+    "height": 161.66901606991823
+  },
+  "effectiveWorldRect": {
+    "x": 0,
+    "y": 0,
+    "width": 160,
+    "height": 160
+  },
+  "imageRect": {
+    "x": 0,
+    "y": 74,
+    "width": 7094,
+    "height": 7094
+  },
+  "referenceWidth": 2400,
+  "referenceHeight": 2400,
+  "name": "地图 19000",
+  "artStatus": "formal_tiles_overview",
+  "layoutPixels": {
+    "width": 2048,
+    "height": 2048
+  },
+  "sourceMasterSha256": "9255fa43b6539b557368ba9c3cec8158af6e62497a716163985cb23b871dfc51",
+  "sharedNeutralMasterSha256": "62118139fcdca9aab2887ff6d5bede45b7b4bbfc8261703c487e5e294c764d5c",
+  "runtimeEngineAcceptance": false,
+  "clientOnly": false,
+  "authoritativeServerRegistered": true,
+  "cellSize": 0.5,
+  "walkmaskColumns": 324,
+  "walkmaskRows": 324,
+  "spawnWorld": {
+    "x": 75.25,
+    "y": 0,
+    "z": 87.75
+  },
+  "walkmaskSha256": "a39ca9423e20743cee7213abd6b33e49030fe7f2911f37f153bea954c86f0dd9",
+  "walkmaskPackedSha256": "82a23aba29f16ff7d348d0ea9c100f357c919a2eaffd5266352b5dd8dd1ee599",
+  "maskEncoding": "base64-msb-first-row-major-top-to-bottom",
+  "navigationVerification": "navigation-verification.json",
+  "hasAlpha": false,
+  "sourceImageCommit": "9df0595e2cfe519d544f5dd6a61846db0b30b0a8",
+  "sourceMasterPath": "designs/pc-19000-festivals-hd4x-20261202-v001/master/mid-autumn-440.png",
+  "walkableCellCount": 22503,
+  "navigationPlanPath": "Docs/VerificationEvidence/pc19000-hd4x-20261202-v001/navigation-plan.json",
+  "navigationPlanSha256": "0d7c2d1e34a2fa76c96aada70dc4136b5eb5453818f92577bfebe2c242274736",
+  "navigationSha256": "83270b655c5717d399e41c5ebcec20e49fcbe101a7d697c7e1efbe2eb7f29e7e",
+  "navigationStatus": "conservative_visible_ground"
+}
