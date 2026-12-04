@@ -17,7 +17,8 @@ namespace MmorpgClient.Game.Battle
         public const int CategoryCount = 4;
 
         /// <summary>对应 SkillTable.ban_pool_category = 1..4 的 4 个固定页签文案。</summary>
-        public static readonly string[] CategoryTabLabels = { UiText.Get(UiTextIds.GAME_BATTLE_0165), UiText.Get(UiTextIds.GAME_BATTLE_0166), UiText.Get(UiTextIds.GAME_BATTLE_0167), UiText.Get(UiTextIds.GAME_BATTLE_0168) };
+        private static readonly UiLocalizationCache<string[]> __CategoryTabLabelsLocCache = new UiLocalizationCache<string[]>(() => new string[] { UiText.Get(UiTextIds.GAME_BATTLE_0165), UiText.Get(UiTextIds.GAME_BATTLE_0166), UiText.Get(UiTextIds.GAME_BATTLE_0167), UiText.Get(UiTextIds.GAME_BATTLE_0168) });
+        public static string[] CategoryTabLabels => __CategoryTabLabelsLocCache.Value;
 
         private const string PrefKeyPrefix = "qdao_prep_skill_bans_v1_";
         private const string ProtectPrefKeyPrefix = "qdao_prep_skill_protect_v2_";

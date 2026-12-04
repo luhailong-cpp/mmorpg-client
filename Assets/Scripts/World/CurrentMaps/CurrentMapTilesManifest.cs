@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using MmorpgClient.World.Tianyong;
 using UnityEngine;
+using MmorpgClient.Localization;
 
 namespace MmorpgClient.World.CurrentMaps
 {
@@ -105,15 +106,15 @@ namespace MmorpgClient.World.CurrentMaps
         {
             error = null;
             if (schemaVersion != 2 || deliveryStatus != "formal_runtime_tiles")
-                error = "要求 schemaVersion 2 和 formal_runtime_tiles。";
+                error = UiText.Get(UiTextIds.WORLD_CURRENTMAPS_0001);
             else if (expectedSceneId == 0 || key != expectedKey || sceneId != expectedSceneId)
-                error = "分片与当前地图身份不一致。";
+                error = UiText.Get(UiTextIds.WORLD_CURRENTMAPS_0002);
             else if (!IsSha256(layoutSha256) || !IsSha256(expectedLayoutSha) ||
                      !string.Equals(layoutSha256, expectedLayoutSha, StringComparison.OrdinalIgnoreCase))
-                error = "分片必须绑定当前 source.json 的 layoutSha256。";
+                error = UiText.Get(UiTextIds.WORLD_CURRENTMAPS_0003);
             else if (string.IsNullOrWhiteSpace(revision) || !MapDeliveryContract.IsAppearance(appearance) ||
                      !MapDeliveryContract.IsResourcePath(resourceRoot, true))
-                error = "新地图版本、外观或资源目录无效。";
+                error = UiText.Get(UiTextIds.WORLD_CURRENTMAPS_0004);
             else if (renderFullCanvas && HasArtImageRect)
                 error = "Full-canvas rendering and explicit artImageRect are mutually exclusive.";
             else if (renderFullCanvas && (!DeliveryWorldRect.Contains(effectiveWorldRect) ||
@@ -127,7 +128,7 @@ namespace MmorpgClient.World.CurrentMaps
                      DeliveryWorldRect, renderFullCanvas ? DeliveryWorldRect : effectiveWorldRect,
                      imageRect, referenceWidth, referenceHeight)) != null) { }
             else if (tiles == null || tiles.Length != columns * rows)
-                error = "新正式地图要求完整分片，不用预览补缺。";
+                error = UiText.Get(UiTextIds.WORLD_CURRENTMAPS_0005);
             else
             {
                 bool multiSourceDerived = string.Equals(sourceKind, MapDeliveryContract.MultiSourceDerivedCanvasKind, StringComparison.Ordinal);
@@ -135,7 +136,7 @@ namespace MmorpgClient.World.CurrentMaps
                     string.Equals(sourceKind, MapDeliveryContract.SingleNativeSourceKind, StringComparison.Ordinal);
                 if (!multiSourceDerived && !singleNative)
                 {
-                    error = "不支持的切片来源类型。";
+                    error = UiText.Get(UiTextIds.WORLD_CURRENTMAPS_0006);
                     return false;
                 }
                 var activeArtRect = ActiveArtImageRect;
@@ -152,20 +153,20 @@ namespace MmorpgClient.World.CurrentMaps
                 {
                     if (tile == null || tile.row < 1 || tile.row > rows || tile.column < 1 || tile.column > columns ||
                         !occupied.Add((tile.row - 1) * columns + tile.column - 1))
-                    { error = "分片坐标越界或重复。"; break; }
+                    { error = UiText.Get(UiTextIds.WORLD_CURRENTMAPS_0007); break; }
                     var expectedPath = $"{resourceRoot}tiles/r{tile.row:00}_c{tile.column:00}";
                     if (tile.resourcePath != expectedPath || !IsSha256(tile.sha256) || tile.bytes <= 0)
-                    { error = "分片路径、原图 SHA 或字节数无效。"; break; }
+                    { error = UiText.Get(UiTextIds.WORLD_CURRENTMAPS_0008); break; }
                     if (multiSourceDerived)
                     {
                         if (!string.IsNullOrEmpty(tile.nativeSha256) || tile.nativePixels != 0)
-                        { error = "多来源派生切片不得伪填单一原生哈希或像素尺寸。"; break; }
+                        { error = UiText.Get(UiTextIds.WORLD_CURRENTMAPS_0009); break; }
                         error = MapDeliveryContract.ValidateDerivedTileSource(tile.derivedFrom, derivedCanvasSource,
                             tile.row, tile.column, tilePixels, activeArtRect, tile.sha256);
                         if (error != null) break;
                     }
                     else if (!IsSha256(tile.nativeSha256) || tile.nativePixels < tilePixels)
-                    { error = "1024运行派生必须保留最高实际原生来源身份。"; break; }
+                    { error = UiText.Get(UiTextIds.WORLD_CURRENTMAPS_0010); break; }
                 }
             }
             return error == null;

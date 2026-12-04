@@ -13,6 +13,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
+using MmorpgClient.Localization;
 #if ENABLE_INPUT_SYSTEM
 using UnityEngine.InputSystem;
 #endif
@@ -95,7 +96,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             Viewport.UiViewportHost.Attach(canvasObject, design, Viewport.UiViewportLayoutKind.PortraitFitWrapper);
             _hud = QdaoUguiFactory.CreateStretch("HudRoot", design, Vector4.zero);
             QdaoUguiFactory.ConfigureHudCanvas(_hud);
-            _entry = GameplayUiArt.Button(_hud, "地图", BattleUiStyle.HudEntryX, BattleUiStyle.HudEntryY(7),
+            _entry = GameplayUiArt.Button(_hud, UiText.Get(UiTextIds.UI_GAMEPLAY_1106), BattleUiStyle.HudEntryX, BattleUiStyle.HudEntryY(7),
                 BattleUiStyle.HudEntryWidth, BattleUiStyle.HudEntryHeight, Toggle, true, fontSize: 32);
             _entry.name = "CityTravelEntry";
             WorldHudNavigation.Register(WorldHudEntry.Map, (RectTransform)_entry.transform, _entry, _entry.GetComponentInChildren<TMP_Text>());
@@ -155,7 +156,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             {
                 _pendingZoneId = 0;
                 _gateAtRequest = null;
-                _status = "暂未收到抵达消息，请稍后重试。";
+                _status = UiText.Get(UiTextIds.UI_GAMEPLAY_1107);
                 Refresh();
             }
             // 跨区请求已被受理，但底层已经不再等待（在它的等待预算内既没等到换服通知，也没等到失败提示），
@@ -170,7 +171,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                 _request.Reset();
                 _pendingZoneId = 0;
                 _gateAtRequest = null;
-                _status = "传送超时，请稍后重试。";
+                _status = UiText.Get(UiTextIds.UI_GAMEPLAY_1108);
                 Refresh();
             }
             if (!available)
@@ -273,7 +274,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             _wildHabitatButton.targetGraphic = _wildHabitatBtnImage;
             _wildHabitatButton.navigation = new Navigation { mode = Navigation.Mode.None };
             _wildHabitatButton.onClick.AddListener(HandleWildPetEncounterRequested);
-            _wildHabitatBtnLabel = GameplayUiArt.Text(btnRect, "寻宠遇敌", 16f, 10f, 152f, 30f, 23f, GameplayUiArt.Cream,
+            _wildHabitatBtnLabel = GameplayUiArt.Text(btnRect, UiText.Get(UiTextIds.GAME_WORLDTRAVEL_0066), 16f, 10f, 152f, 30f, 23f, GameplayUiArt.Cream,
                 alignment: TextAlignmentOptions.Center);
             _wildHabitatBtnLabel.name = "WildPetHabitatEncounterLabel";
             _wildHabitatBtnLabel.raycastTarget = false;
@@ -287,7 +288,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             _wildBossButton.targetGraphic = _wildBossBtnImage;
             _wildBossButton.navigation = new Navigation { mode = Navigation.Mode.None };
             _wildBossButton.onClick.AddListener(HandleWildBossChallengeRequested);
-            _wildBossBtnLabel = GameplayUiArt.Text(bossRect, "挑战明雷", 10f, 10f, 162f, 30f, 21f, GameplayUiArt.Cream,
+            _wildBossBtnLabel = GameplayUiArt.Text(bossRect, UiText.Get(UiTextIds.UI_GAMEPLAY_1109), 10f, 10f, 162f, 30f, 21f, GameplayUiArt.Cream,
                 alignment: TextAlignmentOptions.Center);
             _wildBossBtnLabel.name = "WildBossTrialLabel";
             _wildBossBtnLabel.overflowMode = TextOverflowModes.Ellipsis;
@@ -366,7 +367,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                 if (hasBoss)
                 {
                     if (_wildBossBtnLabel != null)
-                        _wildBossBtnLabel.text = string.IsNullOrEmpty(bossTitle) ? "挑战明雷" : $"战·{bossTitle}";
+                        _wildBossBtnLabel.text = string.IsNullOrEmpty(bossTitle) ? UiText.Get(UiTextIds.UI_GAMEPLAY_1109) : UiText.Format(UiTextIds.UI_GAMEPLAY_1110,bossTitle);
                     _wildBossButton.interactable = !_request.IsPending
                         && (BattleUiRoot.Instance?.MatchEntry != null || TeamUiRoot.Instance?.MatchEntry != null);
                 }
@@ -381,7 +382,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             var entry = BattleUiRoot.Instance?.MatchEntry;
             if (entry == null)
             {
-                ShowWildHabitatNotice("匹配服务尚未就绪，请稍候重试。");
+                ShowWildHabitatNotice(UiText.Get(UiTextIds.UI_GAMEPLAY_1111));
                 return;
             }
             if (!entry.StartWildPetHabitat(dungeonId) && !string.IsNullOrEmpty(entry.Status))
@@ -396,7 +397,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             var entry = BattleUiRoot.Instance?.MatchEntry ?? TeamUiRoot.Instance?.MatchEntry;
             if (entry == null)
             {
-                ShowWildHabitatNotice("匹配服务尚未就绪，请稍候重试。");
+                ShowWildHabitatNotice(UiText.Get(UiTextIds.UI_GAMEPLAY_1111));
                 return;
             }
             if (!entry.StartBossTrial(dungeonId) && !string.IsNullOrEmpty(entry.Status))
@@ -428,12 +429,12 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             var tide = _channelClient?.Overview?.Tide;
             if (tide == null || !tide.Active || tide.SceneConfigId == 0u)
             {
-                error = "当前暂无进行中的灵潮。";
+                error = UiText.Get(UiTextIds.UI_GAMEPLAY_1112);
                 return false;
             }
             if (tide.SceneConfigId == CurrentScene)
             {
-                error = "你已身处灵潮地图。";
+                error = UiText.Get(UiTextIds.UI_GAMEPLAY_1113);
                 return false;
             }
             return RequestTravelToScene(tide.SceneConfigId, tide.RecommendedSceneId, out error);
@@ -445,17 +446,17 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             blockedReason = "";
             if (_game == null || !_game.InGame || !_game.IsGateReady || _app?.WorldMap == null)
             {
-                blockedReason = "请稍候再试。";
+                blockedReason = UiText.Get(UiTextIds.GAME_MYSTERYMERCHANT_0009);
                 return false;
             }
             if (!CanTravelNow())
             {
-                blockedReason = "战斗或观战中无法传送。";
+                blockedReason = UiText.Get(UiTextIds.UI_GAMEPLAY_1114);
                 return false;
             }
             if (_request.IsPending)
             {
-                blockedReason = "正在传送中，请稍候。";
+                blockedReason = UiText.Get(UiTextIds.UI_GAMEPLAY_1115);
                 return false;
             }
             var destination = CurrentMapCatalog.FindForOnline(sceneConfigId);
@@ -512,14 +513,14 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             if (sceneConfigId == CurrentScene && targetSceneId == 0)
             {
                 _status = _app.WorldMap.TrySetAppearance(appearance)
-                    ? "景色已更新，愿此行尽兴。" : "景色暂未准备好，请稍后重试。";
+                    ? UiText.Get(UiTextIds.UI_GAMEPLAY_1116) : UiText.Get(UiTextIds.UI_GAMEPLAY_1117);
                 Refresh();
                 return;
             }
             int generation = _request.Begin(sceneConfigId, appearance != "normal", Time.realtimeSinceStartup);
             if (generation == 0) return;
             _pendingAppearance = appearance;
-            _status = "正在启程，请稍候…";
+            _status = UiText.Get(UiTextIds.UI_GAMEPLAY_1118);
             Refresh();
             // targetSceneId == 0 由服务端分配聚人线；非 0 时请求直达该分线（如跨图寻神秘商人）。
             StartCoroutine(_game.EnterScene(sceneConfigId, targetSceneId,
@@ -531,14 +532,14 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                     // 玩家却还被冻结着，随后又真的换了图，或失败提示到达时请求已不在途、原因看不到。
                     if (!_request.Accept(generation, Time.realtimeSinceStartup,
                             CityTravelRequest.AcceptedHandoffBudgetSeconds)) return;
-                    _status = "行程已安排，正在进入目的地…";
+                    _status = UiText.Get(UiTextIds.UI_GAMEPLAY_1119);
                     Refresh();
                 },
                 error =>
                 {
                     if (!_request.Fail(generation)) return;
                     Debug.LogWarning("[CityTravel] 传送请求失败：" + error);
-                    _status = "暂时无法前往，请稍后重试。";
+                    _status = UiText.Get(UiTextIds.UI_GAMEPLAY_1120);
                     Refresh();
                 }));
         }
@@ -562,13 +563,13 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             _pendingZoneId = zoneId;
             _pendingAppearance = appearance;
             _gateAtRequest = _game.GateConnectionIdentity;
-            _status = "正在启程，请稍候…";
+            _status = UiText.Get(UiTextIds.UI_GAMEPLAY_1118);
             Refresh();
             StartCoroutine(_game.ZoneTravel.TravelToZone(zoneId, sceneConfigId,
                 () =>
                 {
                     if (!_request.Accept(generation)) return;
-                    _status = "行程已安排，正在前往目标区服…";
+                    _status = UiText.Get(UiTextIds.UI_GAMEPLAY_1121);
                     Refresh();
                 },
                 error =>
@@ -578,7 +579,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                     _gateAtRequest = null;
                     Debug.LogWarning("[CityTravel] 跨区传送请求失败：" + error);
                     // 错误文本由底层按提示码给出（认不出的码退回带编号的兜底文本），直接给玩家看，方便反馈问题。
-                    _status = "暂时无法前往，请稍后重试。（" + error + "）";
+                    _status = UiText.Get(UiTextIds.UI_GAMEPLAY_1122) + error + "）";
                     Refresh();
                 }));
         }
@@ -614,7 +615,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                 result.Add(new CityTravelZone
                 {
                     ZoneId = zone.zone_id,
-                    Name = string.IsNullOrWhiteSpace(zone.name) ? zone.zone_id + "区" : zone.name
+                    Name = string.IsNullOrWhiteSpace(zone.name) ? zone.zone_id + UiText.Get(UiTextIds.UI_GAMEPLAY_1123) : zone.name
                 });
             }
             return result;
@@ -663,7 +664,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             if (_request.ReceiveScene(scene?.SceneConfigId ?? 0, out bool festival))
             {
                 bool applied = _app.WorldMap != null && _app.WorldMap.TrySetAppearance(_pendingAppearance);
-                _status = applied ? "已抵达，沿着街巷自在游历吧。" : "已抵达，所选景色暂未准备好。";
+                _status = applied ? UiText.Get(UiTextIds.UI_GAMEPLAY_1124) : UiText.Get(UiTextIds.UI_GAMEPLAY_1125);
                 HidePanel();
             }
             else _status = "";
@@ -759,70 +760,70 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                 destinations.Add(new CityTravelDestination
                 {
                     SceneConfigId = map.SceneConfigId, Name = map.Name, Map = map,
-                    Description = map.SceneConfigId == 1 ? "归元主城四门通衢、清渠四桥环抱太极广场，贯通通天塔、钱庄、武库、大比武擂台与道观，春节与中秋双景自在游历。" :
-                        map.SceneConfigId == 2 ? "八景仙岛四桥贯通中央太极广场与各色亭台。" :
-                        map.SceneConfigId == 3 ? "月汐湾码头停舟，渔舍临海，石阶与海湾相连。" :
-                        map.SceneConfigId == 4 ? "青岚溪谷三桥贯通西市、北圃与东岸炉房，春节与中秋双景自在游历。" :
-                        map.SceneConfigId == 5 ? "碧水环抱重檐水宫，石桥连廊通往太极中庭、主殿与钟鼓亭。" :
-                        map.SceneConfigId == 6 ? "沧澜渔港双码头与北鱼市、船厂石阶相连，春节与中秋双景自在游历。" :
-                        map.SceneConfigId == 7 ? "灵禾渡双岸木桥连通粮仓、农舍、水车坊与东西渡口，春节与中秋双景自在游历。" :
-                        map.SceneConfigId == 8 ? "云霄天宫双跨崖桥贯通山门、太极坪、练功场、荷池凉亭、主殿、钟亭与东南工坊，春节与中秋双景自在游历。" :
-                        map.SceneConfigId == 9 ? "桂灯集西南石桥通往丝绸铺、茶楼、糕点铺、北巷民居与东北木牌坊，春节与中秋双景自在游历。" :
-                        map.SceneConfigId == 10 ? "轩辕坟一层双阶贯通北侧供台、中央骨骸洞厅、西南长沟通道与东南洞口，春节与中秋双景自在游历。" :
-                        map.SceneConfigId == 11 ? "轩辕坟二层石阶贯通北侧古碑洞厅、西洞口长廊、中央环壁、南侧圆台与东侧回廊，春节与中秋双景自在游历。" :
-                        map.SceneConfigId == 12 ? "荷风水榭木石双桥贯通南北出口、八角荷亭、临水书院木栈与东南荷畔小径，春节与中秋双景自在游历。" :
-                        map.SceneConfigId == 13 ? "玄潮泽双木桥贯通西南湿径、水车院坪、东岸水亭与北院绕池回路，春节与中秋双景自在游历。" :
-                        map.SceneConfigId == 14 ? "听竹里南牌坊贯通竹作坊、晒场外路、北宅石阶、临水楼同岸回环与上下双桥，春节与中秋双景自在游历。" :
-                        map.SceneConfigId == 15 ? "云隐仙府山门贯通中央太极院、正殿石阶、西侧石拱桥溪亭、北坡步道与东侧回环，春节与中秋双景自在游历。" :
-                        map.SceneConfigId == 16 ? "宫观阶台四重石阶贯通前景太极方台、左上主门太极高台、北亭双翼露台、东殿前阶与中央大道，春节与中秋双景自在游历。" :
-                        map.SceneConfigId == 22 ? "轩辕坟三层石阶与盘山土径贯通南侧入口台、西南窄道、中央高台、中段斜廊、北侧大殿、东骨厅与东南宽坪，春节与中秋双景自在游历。" :
-                        map.SceneConfigId == 23 ? "北海沙滩沿岸细沙与三段石阶贯通滨海滩涂、北坡栈道、林间中道与东岭海景回环，春节与中秋双景自在游历。" :
-                        map.SceneConfigId == 24 ? "无名小镇临海青石集市连木栈码头与沙滩，双段石阶贯通中央双檐屋环道、东北农舍院坪、北山土路与西北主宅石台，春节与中秋双景自在游历。" :
-                        map.SceneConfigId == 25 ? "桃柳林蜿蜒土道与四处石阶贯通北岭外道、太极双台周缘与西南林荫曲径，春节与中秋双景自在游历。" :
-                        map.SceneConfigId == 26 ? "云栖仙岛五座木桥贯通主殿石庭、西岸双舍沙滩、东岸云亭荷塘与东南木栈码头，春节与中秋双景自在游历。" :
-                        map.SceneConfigId == 27 ? "太玄道观西南石桥通往山门、中央太极庭院、西北厢院与三重石阶正殿，春节与中秋双景自在游历。" :
-                        map.SceneConfigId == 28 ? "五龙窟幽谷青潭交错，天然土堤贯通西南入口、中央主岔道、南环潭道、西北上坡与东侧洞台，春节与中秋双景自在游历。" :
-                        map.SceneConfigId == 29 ? "凤凰山叠瀑环绕莲花碧池，盘山青道贯通山脚南口、瀑布双台、莲池环道与云巅浮空石桥，春节与中秋双景自在游历。" :
-                        map.SceneConfigId == 30 ? "古庙庭院沙原辽阔，双段石阶贯通正庭牌坊、大殿露台、西坡盘山道、北岭高台与东北古祠，春节与中秋双景自在游历。" :
-                        map.SceneConfigId == 1000 ? "青溪古镇东西石桥贯通中庭广场、东西商街、北岸大路、东北府邸前道与南岸河畔花径，春节与中秋双景自在游历。" :
-                        map.SceneConfigId == 1007 ? "太极中庭三座石拱桥与西南木桥贯通北院古殿、西北瀑崖小径、东北渔舍、东岸梯田与南岸溪道，春节与中秋双景自在游历。" :
-                        map.SceneConfigId == 2000 ? "清溪双石滩贯通古木林野、东岸长径与南潭草坡，春节与中秋双景自在游历。" :
-                        map.SceneConfigId == 3000 ? "碧溪踏石渡口贯通北坡黄土坪、西谷草坡与东南青岭，春节与中秋双景自在游历。" :
-                        map.SceneConfigId == 4000 ? "翠野池塘石桥串联曲折土道与南北草坪，春节与中秋双景自在游历。" :
-                        map.SceneConfigId == 6000 ? "三处石阶贯通北岭环道、中央双太极坛与西南坡道，春节与中秋双景自在游历。" :
-                        map.SceneConfigId == 7001 ? "清溪双木桥与石汀步贯通中央草甸、西北石洞、北瀑西岸与东北高坡，春节与中秋双景自在游历。" :
-                        map.SceneConfigId == 8000 ? "太极平台弧形坡道与东侧折梯贯通云纹台、盘山中道、上层山洞台与东北云纹台，春节与中秋双景自在游历。" :
-                        map.SceneConfigId == 8001 ? "殿内红毯迎宾，玉池十字石桥环抱方鼎香炉，贯通神坛前阶与东西殿廊，春节与中秋双景自在游历。" :
-                        map.SceneConfigId == 8100 ? "幽洞双阶贯通北侧洞门、东北双节供台、中央石厅、西南长沟通道与东南出口，春节与中秋双景自在游历。" :
-                        map.SceneConfigId == 8200 ? "石窟四阶贯通西侧洞门、北层回环、中央观景台、西南环坑底道与东南窄崖东口，春节与中秋双景自在游历。" :
-                        map.SceneConfigId == 9000 ? "滨海沙滩曲岸与石阶长堤贯通观海主路、古亭广场与渔湾浅滩，春节与中秋双景自在游历。" :
-                        map.SceneConfigId == 10100 ? "盘山石径环绕翠崖深谷，贯通左下阶梯、中央太极台、东侧折返弯与东端石门，春节与中秋双景自在游历。" :
-                        map.SceneConfigId == 11000 ? "临海绿林村落土道纵横，贯通西北入村古道、北岭海景路、中央岔口、东崖海湾与东南沙滩，春节与中秋双景自在游历。" :
-                        map.SceneConfigId == 11005 ? "回潮埠长堤栈道与双桥贯通西岸渡口、市集街巷、中央拱桥与东侧港坪，春节与中秋双景自在游历。" :
-                        map.SceneConfigId == 15000 ? "飞瀑仙潭上下双木桥与五重石阶贯通山脚草坪、中央节庆露台、东崖曲径与山巅观潭台。" :
-                        map.SceneConfigId == 19000 ? "雪崖琼宫双阶贯通宫门石梯、中央青石广场与东南雪阶入口，春节与中秋双景自在游历。" :
-                        map.SceneConfigId == 20000 ? "飞瀑水车映重檐，太极中庭连石桥、临水亭与南北石阶。" :
-                        map.SceneConfigId == 18000 ? "冰瀑雪崖绕云峰，双石像雪池沿盘山石阶贯通圆台、浮空石径与山顶道祠。" :
-                        map.SceneConfigId == 19002 ? "清溪双桥贯通望星阁圆台、西岸商街月洞门、西北山门与东南作坊院，春节与中秋双景自在游历。" :
-                        map.SceneConfigId == 23000 ? "海湾木码头与白沙滩连牌坊石阶、西崖古道及多层椰林石屋院落，春节与中秋双景自在游历。" :
-                        map.SceneConfigId == 23007 ? "海湾木栈码头与沙滩连三层山坡石阶，贯通西岸盘道、南北渔舍院坪与东坡村巷，春节与中秋双景自在游历。" :
-                        map.SceneConfigId == 24000 ? "梯田水陌间蜿蜒土道贯通西北入口与南侧出口，春节与中秋双景自在游历。" :
-                        map.SceneConfigId == 33009 ? "九座云崖浮台以四桥四阶八方相连，中央演武台环抱八向高崖，春节与中秋双景自在游历。" :
-                        map.SceneConfigId == 40140 ? "清渠四桥环抱太极广场，通衢大道贯通西北坊巷、东北大道、东侧商街与南桥外街，春节与中秋双景自在游历。" :
-                        map.SceneConfigId == 41081 ? "石像大道贯通中庭广场、西南演武方台与西北、正北、东殿三重石阶高台，春节与中秋双景自在游历。" :
-                        map.SceneConfigId == 50001 ? "云海仙坛玉阶凌空，中央莲花主坛连西南红毯入口阶、东西偏台与东北天门重阶，春节景致自在游历。" :
-                        map.SceneConfigId == 60000 ? "仙海宝珠圆台连双殿石阶与临海广场，春节与中秋双景自在游历。" :
-                        "选择景色，沿石路自在游历。",
+                    Description = map.SceneConfigId == 1 ? UiText.Get(UiTextIds.UI_GAMEPLAY_1126) :
+                        map.SceneConfigId == 2 ? UiText.Get(UiTextIds.UI_GAMEPLAY_1127) :
+                        map.SceneConfigId == 3 ? UiText.Get(UiTextIds.UI_GAMEPLAY_1128) :
+                        map.SceneConfigId == 4 ? UiText.Get(UiTextIds.UI_GAMEPLAY_1129) :
+                        map.SceneConfigId == 5 ? UiText.Get(UiTextIds.UI_GAMEPLAY_1130) :
+                        map.SceneConfigId == 6 ? UiText.Get(UiTextIds.UI_GAMEPLAY_1131) :
+                        map.SceneConfigId == 7 ? UiText.Get(UiTextIds.UI_GAMEPLAY_1132) :
+                        map.SceneConfigId == 8 ? UiText.Get(UiTextIds.UI_GAMEPLAY_1133) :
+                        map.SceneConfigId == 9 ? UiText.Get(UiTextIds.UI_GAMEPLAY_1134) :
+                        map.SceneConfigId == 10 ? UiText.Get(UiTextIds.UI_GAMEPLAY_1135) :
+                        map.SceneConfigId == 11 ? UiText.Get(UiTextIds.UI_GAMEPLAY_1136) :
+                        map.SceneConfigId == 12 ? UiText.Get(UiTextIds.UI_GAMEPLAY_1137) :
+                        map.SceneConfigId == 13 ? UiText.Get(UiTextIds.UI_GAMEPLAY_1138) :
+                        map.SceneConfigId == 14 ? UiText.Get(UiTextIds.UI_GAMEPLAY_1139) :
+                        map.SceneConfigId == 15 ? UiText.Get(UiTextIds.UI_GAMEPLAY_1140) :
+                        map.SceneConfigId == 16 ? UiText.Get(UiTextIds.UI_GAMEPLAY_1141) :
+                        map.SceneConfigId == 22 ? UiText.Get(UiTextIds.UI_GAMEPLAY_1142) :
+                        map.SceneConfigId == 23 ? UiText.Get(UiTextIds.UI_GAMEPLAY_1143) :
+                        map.SceneConfigId == 24 ? UiText.Get(UiTextIds.UI_GAMEPLAY_1144) :
+                        map.SceneConfigId == 25 ? UiText.Get(UiTextIds.UI_GAMEPLAY_1145) :
+                        map.SceneConfigId == 26 ? UiText.Get(UiTextIds.UI_GAMEPLAY_1146) :
+                        map.SceneConfigId == 27 ? UiText.Get(UiTextIds.UI_GAMEPLAY_1147) :
+                        map.SceneConfigId == 28 ? UiText.Get(UiTextIds.UI_GAMEPLAY_1148) :
+                        map.SceneConfigId == 29 ? UiText.Get(UiTextIds.UI_GAMEPLAY_1149) :
+                        map.SceneConfigId == 30 ? UiText.Get(UiTextIds.UI_GAMEPLAY_1150) :
+                        map.SceneConfigId == 1000 ? UiText.Get(UiTextIds.UI_GAMEPLAY_1151) :
+                        map.SceneConfigId == 1007 ? UiText.Get(UiTextIds.UI_GAMEPLAY_1152) :
+                        map.SceneConfigId == 2000 ? UiText.Get(UiTextIds.UI_GAMEPLAY_1153) :
+                        map.SceneConfigId == 3000 ? UiText.Get(UiTextIds.UI_GAMEPLAY_1154) :
+                        map.SceneConfigId == 4000 ? UiText.Get(UiTextIds.UI_GAMEPLAY_1155) :
+                        map.SceneConfigId == 6000 ? UiText.Get(UiTextIds.UI_GAMEPLAY_1156) :
+                        map.SceneConfigId == 7001 ? UiText.Get(UiTextIds.UI_GAMEPLAY_1157) :
+                        map.SceneConfigId == 8000 ? UiText.Get(UiTextIds.UI_GAMEPLAY_1158) :
+                        map.SceneConfigId == 8001 ? UiText.Get(UiTextIds.UI_GAMEPLAY_1159) :
+                        map.SceneConfigId == 8100 ? UiText.Get(UiTextIds.UI_GAMEPLAY_1160) :
+                        map.SceneConfigId == 8200 ? UiText.Get(UiTextIds.UI_GAMEPLAY_1161) :
+                        map.SceneConfigId == 9000 ? UiText.Get(UiTextIds.UI_GAMEPLAY_1162) :
+                        map.SceneConfigId == 10100 ? UiText.Get(UiTextIds.UI_GAMEPLAY_1163) :
+                        map.SceneConfigId == 11000 ? UiText.Get(UiTextIds.UI_GAMEPLAY_1164) :
+                        map.SceneConfigId == 11005 ? UiText.Get(UiTextIds.UI_GAMEPLAY_1165) :
+                        map.SceneConfigId == 15000 ? UiText.Get(UiTextIds.UI_GAMEPLAY_1166) :
+                        map.SceneConfigId == 19000 ? UiText.Get(UiTextIds.UI_GAMEPLAY_1167) :
+                        map.SceneConfigId == 20000 ? UiText.Get(UiTextIds.UI_GAMEPLAY_1168) :
+                        map.SceneConfigId == 18000 ? UiText.Get(UiTextIds.UI_GAMEPLAY_1169) :
+                        map.SceneConfigId == 19002 ? UiText.Get(UiTextIds.UI_GAMEPLAY_1170) :
+                        map.SceneConfigId == 23000 ? UiText.Get(UiTextIds.UI_GAMEPLAY_1171) :
+                        map.SceneConfigId == 23007 ? UiText.Get(UiTextIds.UI_GAMEPLAY_1172) :
+                        map.SceneConfigId == 24000 ? UiText.Get(UiTextIds.UI_GAMEPLAY_1173) :
+                        map.SceneConfigId == 33009 ? UiText.Get(UiTextIds.UI_GAMEPLAY_1174) :
+                        map.SceneConfigId == 40140 ? UiText.Get(UiTextIds.UI_GAMEPLAY_1175) :
+                        map.SceneConfigId == 41081 ? UiText.Get(UiTextIds.UI_GAMEPLAY_1176) :
+                        map.SceneConfigId == 50001 ? UiText.Get(UiTextIds.UI_GAMEPLAY_1177) :
+                        map.SceneConfigId == 60000 ? UiText.Get(UiTextIds.UI_GAMEPLAY_1178) :
+                        UiText.Get(UiTextIds.UI_GAMEPLAY_1179),
                     DayResourcePath = map.ForAppearance("normal")?.TexturePath,
                     FestivalResourcePath = map.ForAppearance("spring")?.TexturePath,
-                    FestivalName = "春节", DefaultAppearance = map.Appearance,
+                    FestivalName = UiText.Get(UiTextIds.UI_GAMEPLAY_0299), DefaultAppearance = map.Appearance,
                     OnlineAvailable = map.CanTravelOnline
                 });
             }
             if (CurrentMapCatalog.Find(4u) == null)
                 destinations.Add(new CityTravelDestination
                 {
-                    SceneConfigId = 4, Name = "青石渡 · 未开放", Description = "当前地图暂未开放。",
+                    SceneConfigId = 4, Name = UiText.Get(UiTextIds.UI_GAMEPLAY_1180), Description = UiText.Get(UiTextIds.UI_GAMEPLAY_1181),
                     Available = false, OnlineAvailable = false
                 });
             return destinations.ToArray();

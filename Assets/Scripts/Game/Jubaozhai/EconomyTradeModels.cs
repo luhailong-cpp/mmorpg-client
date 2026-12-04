@@ -486,13 +486,13 @@ namespace MmorpgClient.Game.Jubaozhai
     /// </summary>
     public static class OfficialShopCatalogModel
     {
-        public static readonly string[] TabTitles =
-        {
+        private static readonly UiLocalizationCache<string[]> __TabTitlesLocCache = new UiLocalizationCache<string[]>(() => new string[] {
             UiText.Get(UiTextIds.GAME_JUBAOZHAI_0066),
             UiText.Get(UiTextIds.GAME_JUBAOZHAI_0067),
             UiText.Get(UiTextIds.GAME_JUBAOZHAI_0068),
             UiText.Get(UiTextIds.GAME_JUBAOZHAI_0069),
-        };
+        });
+        public static string[] TabTitles => __TabTitlesLocCache.Value;
 
         public static OfficialShopTab ClassifySku(OfficialSkuView sku)
         {
@@ -555,14 +555,14 @@ namespace MmorpgClient.Game.Jubaozhai
     /// <summary>珍宝阁(RMB)寄售筛选与卖家收益汇总纯 C# 推导模型（与 EconomyTradeV2 预览 01/02 对齐，零 Unity 依赖）。</summary>
     public static class RmbConsignmentViewModel
     {
-        public static readonly string[] SubTabTitles =
-        {
+        private static readonly UiLocalizationCache<string[]> __SubTabTitlesLocCache = new UiLocalizationCache<string[]>(() => new string[] {
             UiText.Get(UiTextIds.GAME_JUBAOZHAI_0082),
             UiText.Get(UiTextIds.GAME_JUBAOZHAI_0083),
             UiText.Get(UiTextIds.GAME_JUBAOZHAI_0084),
             UiText.Get(UiTextIds.GAME_JUBAOZHAI_0085),
             UiText.Get(UiTextIds.GAME_JUBAOZHAI_0086),
-        };
+        });
+        public static string[] SubTabTitles => __SubTabTitlesLocCache.Value;
 
         public static bool IsUniqueValuable(RmbConsignmentView item)
         {

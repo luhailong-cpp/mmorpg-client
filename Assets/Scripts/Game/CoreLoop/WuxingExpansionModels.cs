@@ -82,8 +82,7 @@ namespace MmorpgClient.Game.CoreLoop
         public const uint DefaultFairPetPresetId = 201u;
 
         /// <summary>五行幻境 V2 15 枚机制改造型五行奇策（号段 601..643，与服务端 wuxing_expansion_rules.h 逐项一致）。</summary>
-        public static readonly WuxingTowerSigilDef[] RealmBoons =
-        {
+        private static readonly UiLocalizationCache<WuxingTowerSigilDef[]> __RealmBoonsLocCache = new UiLocalizationCache<WuxingTowerSigilDef[]>(() => new WuxingTowerSigilDef[] {
             new WuxingTowerSigilDef(601u, UiText.Get(UiTextIds.GAME_CORELOOP_0279), ElementMetal, 1u, UiText.Get(UiTextIds.GAME_CORELOOP_0280)),
             new WuxingTowerSigilDef(602u, UiText.Get(UiTextIds.GAME_CORELOOP_0281), ElementMetal, 2u, UiText.Get(UiTextIds.GAME_CORELOOP_0282)),
             new WuxingTowerSigilDef(603u, UiText.Get(UiTextIds.GAME_CORELOOP_0283), ElementMetal, 3u, UiText.Get(UiTextIds.GAME_CORELOOP_0284)),
@@ -103,19 +102,19 @@ namespace MmorpgClient.Game.CoreLoop
             new WuxingTowerSigilDef(641u, UiText.Get(UiTextIds.GAME_CORELOOP_0303), ElementEarth, 1u, UiText.Get(UiTextIds.GAME_CORELOOP_0304)),
             new WuxingTowerSigilDef(642u, UiText.Get(UiTextIds.GAME_CORELOOP_0305), ElementEarth, 2u, UiText.Get(UiTextIds.GAME_CORELOOP_0306)),
             new WuxingTowerSigilDef(643u, UiText.Get(UiTextIds.GAME_CORELOOP_0307), ElementEarth, 3u, UiText.Get(UiTextIds.GAME_CORELOOP_0308)),
-        };
+        });
+        public static WuxingTowerSigilDef[] RealmBoons => __RealmBoonsLocCache.Value;
 
-        public static readonly WuxingFormationDef[] Formations =
-        {
+        private static readonly UiLocalizationCache<WuxingFormationDef[]> __FormationsLocCache = new UiLocalizationCache<WuxingFormationDef[]>(() => new WuxingFormationDef[] {
             new WuxingFormationDef(1u, UiText.Get(UiTextIds.GAME_CORELOOP_0309), ElementMetal, 2u, UiText.Get(UiTextIds.GAME_CORELOOP_0310), "formation_1_tianfu"),
             new WuxingFormationDef(2u, UiText.Get(UiTextIds.GAME_CORELOOP_0311), ElementEarth, 3u, UiText.Get(UiTextIds.GAME_CORELOOP_0312), "formation_2_dizai"),
             new WuxingFormationDef(3u, UiText.Get(UiTextIds.GAME_CORELOOP_0313), ElementWood,  4u, UiText.Get(UiTextIds.GAME_CORELOOP_0314), "formation_3_fengyang"),
             new WuxingFormationDef(4u, UiText.Get(UiTextIds.GAME_CORELOOP_0315), ElementWater, 5u, UiText.Get(UiTextIds.GAME_CORELOOP_0316), "formation_4_yunchui"),
             new WuxingFormationDef(5u, UiText.Get(UiTextIds.GAME_CORELOOP_0317), ElementFire,  1u, UiText.Get(UiTextIds.GAME_CORELOOP_0318), "formation_5_huyi"),
-        };
+        });
+        public static WuxingFormationDef[] Formations => __FormationsLocCache.Value;
 
-        public static readonly WuxingTowerSigilDef[] TowerSigils =
-        {
+        private static readonly UiLocalizationCache<WuxingTowerSigilDef[]> __TowerSigilsLocCache = new UiLocalizationCache<WuxingTowerSigilDef[]>(() => new WuxingTowerSigilDef[] {
             new WuxingTowerSigilDef(101u, UiText.Get(UiTextIds.GAME_CORELOOP_0319), ElementMetal, 1u, UiText.Get(UiTextIds.GAME_CORELOOP_0320)),
             new WuxingTowerSigilDef(102u, UiText.Get(UiTextIds.GAME_CORELOOP_0321), ElementMetal, 2u, UiText.Get(UiTextIds.GAME_CORELOOP_0322)),
             new WuxingTowerSigilDef(103u, UiText.Get(UiTextIds.GAME_CORELOOP_0323), ElementMetal, 3u, UiText.Get(UiTextIds.GAME_CORELOOP_0324)),
@@ -135,7 +134,8 @@ namespace MmorpgClient.Game.CoreLoop
             new WuxingTowerSigilDef(501u, UiText.Get(UiTextIds.GAME_CORELOOP_0343), ElementEarth, 1u, UiText.Get(UiTextIds.GAME_CORELOOP_0344)),
             new WuxingTowerSigilDef(502u, UiText.Get(UiTextIds.GAME_CORELOOP_0345), ElementEarth, 2u, UiText.Get(UiTextIds.GAME_CORELOOP_0346)),
             new WuxingTowerSigilDef(503u, UiText.Get(UiTextIds.GAME_CORELOOP_0347), ElementEarth, 3u, UiText.Get(UiTextIds.GAME_CORELOOP_0348)),
-        };
+        });
+        public static WuxingTowerSigilDef[] TowerSigils => __TowerSigilsLocCache.Value;
 
         public static string ElementName(uint element) => element switch
         {

@@ -13,7 +13,8 @@ namespace MmorpgClient.UI.Ugui.Skills
         private bool _fidelityCanPreviewClasses;
         private static readonly Color SkillsInk=QdaoUguiTheme.Html("#25231C"),SkillsMuted=QdaoUguiTheme.Html("#654A34"),SkillsRule=QdaoUguiTheme.Html("#CCBA95");
         private static readonly Color SkillsJadeInk=QdaoUguiTheme.Html("#184833");
-        private static readonly string[] ClassRoles={UiText.Get(UiTextIds.UI_ROLE_0001),UiText.Get(UiTextIds.UI_ROLE_0002),UiText.Get(UiTextIds.UI_ROLE_0003),UiText.Get(UiTextIds.UI_ROLE_0004)};
+        private static readonly UiLocalizationCache<string[]> __ClassRolesLocCache = new UiLocalizationCache<string[]>(() => new string[] {UiText.Get(UiTextIds.UI_ROLE_0001),UiText.Get(UiTextIds.UI_ROLE_0002),UiText.Get(UiTextIds.UI_ROLE_0003),UiText.Get(UiTextIds.UI_ROLE_0004)});
+        private static string[] ClassRoles => __ClassRolesLocCache.Value;
         private void ApplyFidelityLayout()
         {
             Place(_root,(QdaoUguiTheme.DesignWidth-1660f)*.5f,90,1660,940.296875f);

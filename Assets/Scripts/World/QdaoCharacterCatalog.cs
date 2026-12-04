@@ -561,8 +561,7 @@ namespace MmorpgClient.World
             foreach (var entry in OriginalEntries) entry.Invalidate();
         }
 
-        private static readonly Definition[] Entries =
-        {
+        private static readonly UiLocalizationCache<Definition[]> __EntriesLocCache = new UiLocalizationCache<Definition[]>(() => new Definition[] {
             new("23_lantern_courier", UiText.Get(UiTextIds.WORLD_QDAOCHARACTERCATALOG_0001)),
             new("24_lu_dongbin", UiText.Get(UiTextIds.WORLD_QDAOCHARACTERCATALOG_0002)),
             new("25_lion_drum_guard", UiText.Get(UiTextIds.WORLD_QDAOCHARACTERCATALOG_0003)),
@@ -571,9 +570,9 @@ namespace MmorpgClient.World
             new("28_moon_rabbit_artificer", UiText.Get(UiTextIds.WORLD_QDAOCHARACTERCATALOG_0006)),
             new("29_he_xiangu", UiText.Get(UiTextIds.WORLD_QDAOCHARACTERCATALOG_0007)),
             new("30_han_xiangzi", UiText.Get(UiTextIds.WORLD_QDAOCHARACTERCATALOG_0008)),
-        };
-        private static readonly Definition[] OriginalEntries =
-        {
+        });
+        private static Definition[] Entries => __EntriesLocCache.Value;
+        private static readonly UiLocalizationCache<Definition[]> __OriginalEntriesLocCache = new UiLocalizationCache<Definition[]>(() => new Definition[] {
             new("00_reference_topright_boy", UiText.Get(UiTextIds.GAME_APPEARANCE_0003), true),
             new("01_ice_sword_girl", UiText.Get(UiTextIds.GAME_APPEARANCE_0011), true),
             new("02_fire_talisman_boy", UiText.Get(UiTextIds.GAME_APPEARANCE_0020), true),
@@ -593,7 +592,8 @@ namespace MmorpgClient.World
             new("20_star_formation_master_girl", UiText.Get(UiTextIds.WORLD_QDAOCHARACTERCATALOG_0017), true),
             new("21_lidazui_hair_cook_boy", UiText.Get(UiTextIds.WORLD_QDAOCHARACTERCATALOG_0018), true),
             new("22_lidazui_hair_waiter_saber_boy", UiText.Get(UiTextIds.WORLD_QDAOCHARACTERCATALOG_0019), true),
-        };
+        });
+        private static Definition[] OriginalEntries => __OriginalEntriesLocCache.Value;
         /// <summary>Original identities from restored commit 9adcf929; the second hero PNG is an alias, not a 24th identity.</summary>
         public static IReadOnlyList<Definition> OriginalAll { get; } = Array.AsReadOnly(OriginalEntries);
 

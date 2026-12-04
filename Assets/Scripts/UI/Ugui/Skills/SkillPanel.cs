@@ -44,7 +44,8 @@ namespace MmorpgClient.UI.Ugui.Skills
         private uint _lastClassId;
         private uint _selectedId;
         private int _filter;
-        private static readonly string[] FilterNames = { UiText.Get(UiTextIds.UI_BATTLE_0091), UiText.Get(UiTextIds.UI_SKILLS_0350), UiText.Get(UiTextIds.UI_SKILLS_0351), UiText.Get(UiTextIds.UI_BATTLE_0176), UiText.Get(UiTextIds.GAME_BATTLE_0167), UiText.Get(UiTextIds.UI_SKILLS_0352) };
+        private static readonly UiLocalizationCache<string[]> __FilterNamesLocCache = new UiLocalizationCache<string[]>(() => new string[] { UiText.Get(UiTextIds.UI_BATTLE_0091), UiText.Get(UiTextIds.UI_SKILLS_0350), UiText.Get(UiTextIds.UI_SKILLS_0351), UiText.Get(UiTextIds.UI_BATTLE_0176), UiText.Get(UiTextIds.GAME_BATTLE_0167), UiText.Get(UiTextIds.UI_SKILLS_0352) });
+        private static string[] FilterNames => __FilterNamesLocCache.Value;
         private const float ListHeight = 573.125f, RowHeight = 66.390625f, RowStep = 72.390625f;
         public bool IsVisible => _root.gameObject.activeSelf;
 

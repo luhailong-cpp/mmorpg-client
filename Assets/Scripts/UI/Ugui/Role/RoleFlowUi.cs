@@ -23,13 +23,13 @@ namespace MmorpgClient.UI.Ugui.Role
         public static RoleFlowUi Instance { get; private set; }
 
         // These ids are accepted by the server's Class table.
-        private static readonly (uint id, string name, string desc)[] Classes =
-        {
+        private static readonly UiLocalizationCache<(uint id, string name, string desc)[]> __ClassesLocCache = new UiLocalizationCache<(uint id, string name, string desc)[]>(() => new (uint id, string name, string desc)[] {
             (1u, UiText.Get(UiTextIds.GAME_BATTLE_0131), UiText.Get(UiTextIds.UI_ROLE_0001)),
             (2u, UiText.Get(UiTextIds.GAME_BATTLE_0132), UiText.Get(UiTextIds.UI_ROLE_0002)),
             (3u, UiText.Get(UiTextIds.GAME_BATTLE_0133), UiText.Get(UiTextIds.UI_ROLE_0003)),
             (4u, UiText.Get(UiTextIds.GAME_BATTLE_0134), UiText.Get(UiTextIds.UI_ROLE_0004)),
-        };
+        });
+        private static (uint id, string name, string desc)[] Classes => __ClassesLocCache.Value;
         private static readonly string[] ClassBadges =
         {
             "round_badge_sword", "round_badge_water", "round_badge_furnace", "round_badge_mountain",

@@ -38,7 +38,7 @@ namespace LocalizationTools
 
         private static readonly HashSet<string> LogMethodNames = new HashSet<string>(StringComparer.Ordinal)
         {
-            "Log", "LogWarning", "LogError", "LogFormat", "LogException", "LogWarningFormat", "LogErrorFormat",
+            "LogWarning", "LogError", "LogFormat", "LogException", "LogWarningFormat", "LogErrorFormat",
             "LogInfo", "LogDebug", "DebugLog", "Trace", "Assert", "AssertFormat", "WriteLine",
             "IsMatch", "Match", "Matches", "Replace", "Split",
         };
@@ -550,6 +550,7 @@ namespace LocalizationTools
                 // Also skip Debug.Log* / Logger.* calls
                 if (node.Expression is MemberAccessExpressionSyntax ma2 &&
                     (ma2.Expression.ToString().EndsWith("Debug", StringComparison.Ordinal) ||
+                     ma2.Expression.ToString().EndsWith("Logger", StringComparison.Ordinal) ||
                      ma2.Expression.ToString().EndsWith("Assert", StringComparison.Ordinal) ||
                      ma2.Expression.ToString().EndsWith("Regex", StringComparison.Ordinal)))
                 {
@@ -594,11 +595,9 @@ namespace LocalizationTools
                 string varName = variable.Identifier.ValueText;
                 if (SkipIdentNameRegex.IsMatch(varName) || _constOnlyIdents.Contains(varName))
                     return node;
-                if (variable.Initializer?.Value is not LiteralExpressionSyntax lit ||
-                    !lit.IsKind(SyntaxKind.StringLiteralExpression))
+                if (!TryEvaluatePureStringConcat(variable.Initializer?.Value, out string val))
                     return node;
 
-                string val = lit.Token.ValueText;
                 if (!CanExtractPlain(val))
                     return node;
 
@@ -642,11 +641,9 @@ namespace LocalizationTools
                 string varName = variable.Identifier.ValueText;
                 if (SkipIdentNameRegex.IsMatch(varName) || _constOnlyIdents.Contains(varName))
                     return node;
-                if (variable.Initializer?.Value is not LiteralExpressionSyntax lit ||
-                    !lit.IsKind(SyntaxKind.StringLiteralExpression))
+                if (!TryEvaluatePureStringConcat(variable.Initializer?.Value, out string val))
                     return node;
 
-                string val = lit.Token.ValueText;
                 if (!CanExtractPlain(val))
                     return node;
 
@@ -774,6 +771,30 @@ namespace LocalizationTools
                 return call
                     .WithLeadingTrivia(node.GetLeadingTrivia())
                     .WithTrailingTrivia(node.GetTrailingTrivia());
+            }
+
+            private static bool TryEvaluatePureStringConcat(ExpressionSyntax expr, out string value)
+            {
+                if (expr is LiteralExpressionSyntax lit && lit.IsKind(SyntaxKind.StringLiteralExpression))
+                {
+                    value = lit.Token.ValueText;
+                    return true;
+                }
+                if (expr is BinaryExpressionSyntax bin && bin.IsKind(SyntaxKind.AddExpression))
+                {
+                    if (TryEvaluatePureStringConcat(bin.Left, out string left) &&
+                        TryEvaluatePureStringConcat(bin.Right, out string right))
+                    {
+                        value = left + right;
+                        return true;
+                    }
+                }
+                if (expr is ParenthesizedExpressionSyntax paren)
+                {
+                    return TryEvaluatePureStringConcat(paren.Expression, out value);
+                }
+                value = null;
+                return false;
             }
 
             private bool CanExtractPlain(string val)

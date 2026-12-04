@@ -212,7 +212,7 @@ namespace MmorpgClient.UI.Ugui.Ranked
             _root.gameObject.SetActive(false);
         }
 
-        public void SetTrialJournalEntry(uint entryId, string label = "看试炼志")
+        public void SetTrialJournalEntry(uint entryId, string label = null)
         {
             _trialJournalEntryId = entryId;
             if (_trialJournalLabel != null)

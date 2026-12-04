@@ -8,6 +8,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 using static MmorpgClient.UI.Ugui.Gameplay.GameplayUiArt;
+using MmorpgClient.Localization;
 
 namespace MmorpgClient.UI.Ugui.BattleScripts
 {
@@ -22,15 +23,16 @@ namespace MmorpgClient.UI.Ugui.BattleScripts
     public sealed class BattleScriptWindow
     {
         /// <summary>可选用剧本的玩法:MatchMode 数值与显示名(服务端 proto/match/match_service.proto MatchMode)。</summary>
-        public static readonly IReadOnlyList<(uint Mode, string Label)> PlayModes = new[]
+        private static readonly UiLocalizationCache<IReadOnlyList<(uint Mode, string Label)>> __PlayModesLocCache = new UiLocalizationCache<IReadOnlyList<(uint Mode, string Label)>>(() => new[]
         {
-            (0u, "全部玩法"),
-            ((uint)MatchMode.PveSolo, "单人副本"),
-            ((uint)MatchMode.PveTeam, "组队副本"),
-            ((uint)MatchMode._1V1, "论剑 1v1"),
-            ((uint)MatchMode.PvpTeam, "组队论剑"),
-            ((uint)MatchMode.PvpChallenge, "切磋"),
-        };
+            (0u, UiText.Get(UiTextIds.UI_BATTLESCRIPTS_0002)),
+            ((uint)MatchMode.PveSolo, UiText.Get(UiTextIds.UI_BATTLESCRIPTS_0003)),
+            ((uint)MatchMode.PveTeam, UiText.Get(UiTextIds.UI_BATTLESCRIPTS_0004)),
+            ((uint)MatchMode._1V1, UiText.Get(UiTextIds.UI_BATTLESCRIPTS_0005)),
+            ((uint)MatchMode.PvpTeam, UiText.Get(UiTextIds.UI_BATTLESCRIPTS_0006)),
+            ((uint)MatchMode.PvpChallenge, UiText.Get(UiTextIds.UI_BATTLESCRIPTS_0007)),
+        });
+        public static IReadOnlyList<(uint Mode, string Label)> PlayModes => __PlayModesLocCache.Value;
 
         public const int MyScriptRows = 10;
         public event Action RefreshRequested;
@@ -60,7 +62,7 @@ namespace MmorpgClient.UI.Ugui.BattleScripts
             var frame = QdaoUguiFactory.CreateCenteredRect("BattleScriptFrame", _root, 1640, 924);
             var shell = QdaoWindowShellV3.MountCenteredOnFrame(
                 frame, 1640f, 924f, QdaoWindowShellKind.ArenaScroll, 1052f,
-                "战斗剧本", Hide,
+                UiText.Get(UiTextIds.UI_BATTLESCRIPTS_0008), Hide,
                 shellObjectName: "BattleScriptShellV3",
                 titleObjectName: "BattleScriptTitleText",
                 closeButtonName: "CloseBattleScript",
@@ -69,39 +71,39 @@ namespace MmorpgClient.UI.Ugui.BattleScripts
             {
                 Art(frame, "main_frame", 0, 0, 1640, 924);
                 Art(frame, "title_plate", 62, -21, 480, 114);
-                Text(frame, "战斗剧本", 100, -7, 400, 84, 49, Cream, alignment: TextAlignmentOptions.Center);
+                Text(frame, UiText.Get(UiTextIds.UI_BATTLESCRIPTS_0008), 100, -7, 400, 84, 49, Cream, alignment: TextAlignmentOptions.Center);
                 var close = Button(frame, "", 1516, 28, 76, 76, Hide, key: "close");
                 close.name = "CloseBattleScript";
             }
-            Text(frame, "挂机、托管或超时时按剧本出招 · 手动出手不受影响", 56, 80, 1528, 42, 24, Muted,
+            Text(frame, UiText.Get(UiTextIds.UI_BATTLESCRIPTS_0009), 56, 80, 1528, 42, 24, Muted,
                 alignment: TextAlignmentOptions.Center);
 
             // 左:本人的剧本（采用同源无角花暖宣纸卡，避免旧角花遮挡标题与按钮）
             QdaoWindowShellV3.CreatePaperCard(frame, "MyScriptPanelBg", 56f, 132f, 760f, 680f, new Color(0.96f, 0.93f, 0.85f, 0.94f));
-            _mineHeading = Text(frame, "我的剧本", 84, 146, 700, 46, 28, Gold);
+            _mineHeading = Text(frame, UiText.Get(UiTextIds.UI_BATTLESCRIPTS_0010), 84, 146, 700, 46, 28, Gold);
             _mine = QdaoUguiFactory.CreateRect("MyScriptRows", frame, 72, 196, 728, 600);
 
             // 右:玩法、当前选用、官方剧本、导入
             QdaoWindowShellV3.CreatePaperCard(frame, "OfficialScriptPanelBg", 836f, 132f, 748f, 680f, new Color(0.96f, 0.93f, 0.85f, 0.94f));
             _modes = QdaoUguiFactory.CreateRect("PlayModes", frame, 856, 148, 712, 118);
             _choice = Text(frame, "", 860, 272, 520, 46, 25, Muted);
-            _clear = Button(frame, "清除选用", 1390, 268, 170, 54, () => ClearChoiceRequested?.Invoke(SelectedMode), fontSize: 24);
+            _clear = Button(frame, UiText.Get(UiTextIds.UI_BATTLESCRIPTS_0011), 1390, 268, 170, 54, () => ClearChoiceRequested?.Invoke(SelectedMode), fontSize: 24);
             _clear.name = "BattleScriptClearChoice";
-            Text(frame, "官方剧本", 860, 330, 300, 42, 27, Gold);
+            Text(frame, UiText.Get(UiTextIds.UI_BATTLESCRIPTS_0012), 860, 330, 300, 42, 27, Gold);
             _official = QdaoUguiFactory.CreateRect("OfficialScriptRows", frame, 852, 376, 716, 170);
-            Text(frame, "导入剧本(粘贴 JSON)", 860, 556, 500, 42, 27, Gold);
-            _import = QdaoUguiFactory.CreateInputField("BattleScriptImport", frame, 860, 604, 700, 140, "在这里粘贴剧本的 JSON …", 4096);
+            Text(frame, UiText.Get(UiTextIds.UI_BATTLESCRIPTS_0013), 860, 556, 500, 42, 27, Gold);
+            _import = QdaoUguiFactory.CreateInputField("BattleScriptImport", frame, 860, 604, 700, 140, UiText.Get(UiTextIds.UI_BATTLESCRIPTS_0014), 4096);
             _import.lineType = TMP_InputField.LineType.MultiLineNewline;
             _import.textComponent.textWrappingMode = TextWrappingModes.Normal;
             _import.textComponent.alignment = TextAlignmentOptions.TopLeft;
             _import.textComponent.fontSize = 20;
             _import.textComponent.richText = false;
-            _submit = Button(frame, "提交为新剧本", 1360, 752, 200, 56, Submit, primary: true, fontSize: 24);
+            _submit = Button(frame, UiText.Get(UiTextIds.UI_BATTLESCRIPTS_0015), 1360, 752, 200, 56, Submit, primary: true, fontSize: 24);
             _submit.name = "BattleScriptSubmit";
 
             _status = Text(frame, "", 76, 820, 1060, 40, 24, Muted);
             _detail = Text(frame, "", 76, 858, 1300, 34, 19, Muted);
-            _refresh = Button(frame, "刷新", 1390, 822, 190, 66, () => RefreshRequested?.Invoke(), fontSize: 27);
+            _refresh = Button(frame, UiText.Get(UiTextIds.UI_BATTLE_0456), 1390, 822, 190, 66, () => RefreshRequested?.Invoke(), fontSize: 27);
             _refresh.name = "BattleScriptRefresh";
         }
 
@@ -156,8 +158,8 @@ namespace MmorpgClient.UI.Ugui.BattleScripts
         {
             Clear(_mine);
             uint max = list?.MaxScripts ?? 0;
-            _mineHeading.text = list == null ? "我的剧本"
-                : "我的剧本 (" + list.MyScripts.Count.ToString(CultureInfo.InvariantCulture) + " / " + max.ToString(CultureInfo.InvariantCulture) + ")";
+            _mineHeading.text = list == null ? UiText.Get(UiTextIds.UI_BATTLESCRIPTS_0010)
+                : UiText.Get(UiTextIds.UI_BATTLESCRIPTS_0016) + list.MyScripts.Count.ToString(CultureInfo.InvariantCulture) + " / " + max.ToString(CultureInfo.InvariantCulture) + ")";
             if (list == null) return;
             for (int i = 0; i < list.MyScripts.Count && i < MyScriptRows; i++)
             {
@@ -170,10 +172,10 @@ namespace MmorpgClient.UI.Ugui.BattleScripts
                 Text(_mine, BattleScriptClient.DescribeReview(view), 318, y + 4, 230, 46, 20, Muted);
                 ulong scriptId = view.ScriptId;
                 uint revision = view.Revision;
-                var choose = Button(_mine, "选用", 552, y + 4, 80, 46, () => ChooseOwnRequested?.Invoke(SelectedMode, scriptId), fontSize: 20);
+                var choose = Button(_mine, UiText.Get(UiTextIds.UI_BATTLESCRIPTS_0017), 552, y + 4, 80, 46, () => ChooseOwnRequested?.Invoke(SelectedMode, scriptId), fontSize: 20);
                 choose.name = "ChooseOwn_" + scriptId.ToString(CultureInfo.InvariantCulture);
                 choose.interactable = !busy && view.ApprovedRevision != 0;
-                var delete = Button(_mine, "删除", 640, y + 4, 80, 46, () => DeleteRequested?.Invoke(scriptId, revision), fontSize: 20);
+                var delete = Button(_mine, UiText.Get(UiTextIds.UI_BATTLE_0135), 640, y + 4, 80, 46, () => DeleteRequested?.Invoke(scriptId, revision), fontSize: 20);
                 delete.name = "DeleteOwn_" + scriptId.ToString(CultureInfo.InvariantCulture);
                 delete.interactable = !busy;
             }
@@ -192,7 +194,7 @@ namespace MmorpgClient.UI.Ugui.BattleScripts
                 row.name = "OfficialScript_" + script.ScriptId.ToString(CultureInfo.InvariantCulture);
                 Text(_official, BattleScriptClient.DisplayName(script), 14, y + 2, 560, 46, 24, chosen ? Cream : Ink);
                 uint scriptId = script.ScriptId;
-                var choose = Button(_official, "选用", 612, y + 2, 96, 46, () => ChooseOfficialRequested?.Invoke(SelectedMode, scriptId), fontSize: 20);
+                var choose = Button(_official, UiText.Get(UiTextIds.UI_BATTLESCRIPTS_0017), 612, y + 2, 96, 46, () => ChooseOfficialRequested?.Invoke(SelectedMode, scriptId), fontSize: 20);
                 choose.name = "ChooseOfficial_" + scriptId.ToString(CultureInfo.InvariantCulture);
                 choose.interactable = !busy;
             }
@@ -202,8 +204,8 @@ namespace MmorpgClient.UI.Ugui.BattleScripts
         {
             var choice = _client?.ChoiceFor(SelectedMode, 0);
             if (list == null) { _choice.text = ""; return; }
-            if (choice == null) { _choice.text = "当前选用:无(用官方默认或不带剧本)"; return; }
-            _choice.text = "当前选用:" + DescribeChoice(list, choice);
+            if (choice == null) { _choice.text = UiText.Get(UiTextIds.UI_BATTLESCRIPTS_0018); return; }
+            _choice.text = UiText.Get(UiTextIds.UI_BATTLESCRIPTS_0019) + DescribeChoice(list, choice);
         }
 
         /// <summary>选用条目的显示文字:官方剧本按 id 找名字,本人剧本按 id 找名字,找不到显示编号</summary>
@@ -212,12 +214,12 @@ namespace MmorpgClient.UI.Ugui.BattleScripts
             if (choice.Origin == eBattleScriptOrigin.BattleScriptOriginOfficial)
             {
                 foreach (var script in list.OfficialScripts)
-                    if (script.ScriptId == choice.OfficialScriptId) return "官方 · " + BattleScriptClient.DisplayName(script);
-                return "官方 · 编号 " + choice.OfficialScriptId.ToString(CultureInfo.InvariantCulture);
+                    if (script.ScriptId == choice.OfficialScriptId) return UiText.Get(UiTextIds.UI_BATTLESCRIPTS_0020) + BattleScriptClient.DisplayName(script);
+                return UiText.Get(UiTextIds.UI_BATTLESCRIPTS_0021) + choice.OfficialScriptId.ToString(CultureInfo.InvariantCulture);
             }
             foreach (var view in list.MyScripts)
-                if (view.ScriptId == choice.PlayerScriptId) return "我的 · " + BattleScriptClient.DisplayName(view.Content);
-            return "我的 · 编号 " + choice.PlayerScriptId.ToString(CultureInfo.InvariantCulture);
+                if (view.ScriptId == choice.PlayerScriptId) return UiText.Get(UiTextIds.UI_BATTLESCRIPTS_0022) + BattleScriptClient.DisplayName(view.Content);
+            return UiText.Get(UiTextIds.UI_BATTLESCRIPTS_0023) + choice.PlayerScriptId.ToString(CultureInfo.InvariantCulture);
         }
 
         private bool IsChosenOwn(ulong scriptId)

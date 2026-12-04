@@ -649,14 +649,14 @@ namespace MmorpgClient.UI.Ugui.Team
         }
 
         /// <summary>The permission is re-checked on confirm; the state may have changed while the dialog was open.</summary>
-        private void Confirm(string title, string description, Func<bool> allowed, Action action, string confirmLabel = "确认")
+        private void Confirm(string title, string description, Func<bool> allowed, Action action, string confirmLabel = null)
         {
             var frame = Modal(title, description, allowed);
             _modalHint = Label(frame, "", 66, 356, 968, 44, 25, ErrorInk);
             _modalHint.name = "TeamModalError";
             var cancel = Control(frame, UiText.Get(UiTextIds.COMMON_CANCEL), 66, 440, 300, 82, CloseModal);
             cancel.name = "TeamModalCancel";
-            var confirm = Control(frame, confirmLabel, 692, 440, 340, 82, () => SubmitModal(action), primary: true);
+            var confirm = Control(frame, string.IsNullOrEmpty(confirmLabel) ? UiText.Get(UiTextIds.COMMON_CONFIRM) : confirmLabel, 692, 440, 340, 82, () => SubmitModal(action), primary: true);
             confirm.name = "TeamModalConfirm";
             EventSystem.current?.SetSelectedGameObject(cancel.gameObject);
         }

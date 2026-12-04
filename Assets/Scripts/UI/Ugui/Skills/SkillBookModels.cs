@@ -159,15 +159,15 @@ namespace MmorpgClient.UI.Ugui.Skills
 
         public static readonly uint[] AllDimensions = { DimCon, DimMag, DimStr, DimAgi };
 
-        public static readonly SkillBuildTemplate[] All =
-        {
+        private static readonly UiLocalizationCache<SkillBuildTemplate[]> __AllLocCache = new UiLocalizationCache<SkillBuildTemplate[]>(() => new SkillBuildTemplate[] {
             new(UiText.Get(UiTextIds.UI_SKILLS_0005), UiText.Get(UiTextIds.UI_SKILLS_0006), 1u, 1, 0, 4, 0),
             new(UiText.Get(UiTextIds.UI_SKILLS_0007), UiText.Get(UiTextIds.UI_SKILLS_0008), 1u, 1, 4, 0, 0),
             new(UiText.Get(UiTextIds.UI_SKILLS_0009), UiText.Get(UiTextIds.UI_SKILLS_0010), 2u, 1, 0, 1, 3),
             new(UiText.Get(UiTextIds.UI_SKILLS_0011), UiText.Get(UiTextIds.UI_SKILLS_0012), 3u, 2, 2, 0, 1),
             new(UiText.Get(UiTextIds.UI_SKILLS_0013), UiText.Get(UiTextIds.UI_SKILLS_0014), 2u, 0, 0, 0, 5),
             new(UiText.Get(UiTextIds.UI_SKILLS_0015), UiText.Get(UiTextIds.UI_SKILLS_0016), 4u, 5, 0, 0, 0),
-        };
+        });
+        public static SkillBuildTemplate[] All => __AllLocCache.Value;
 
         public static string DimensionName(uint dimensionId) => dimensionId switch
         {
@@ -207,10 +207,10 @@ namespace MmorpgClient.UI.Ugui.Skills
         public const string ArtTemplatePill = "pill_template_btn";
         public const string ArtSlotPassIcon = "icon_build_slot_pass";
 
-        private static readonly string[] BlockedNameTerms =
-        {
+        private static readonly UiLocalizationCache<string[]> __BlockedNameTermsLocCache = new UiLocalizationCache<string[]>(() => new string[] {
             UiText.Get(UiTextIds.UI_SKILLS_0022), UiText.Get(UiTextIds.UI_SKILLS_0023), UiText.Get(UiTextIds.UI_SKILLS_0024), UiText.Get(UiTextIds.UI_SKILLS_0025), UiText.Get(UiTextIds.UI_SKILLS_0026), UiText.Get(UiTextIds.UI_SKILLS_0027), UiText.Get(UiTextIds.UI_SKILLS_0028), "gm", "admin",
-        };
+        });
+        private static string[] BlockedNameTerms => __BlockedNameTermsLocCache.Value;
 
         public readonly struct RentQuote
         {

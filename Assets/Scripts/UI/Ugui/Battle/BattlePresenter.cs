@@ -373,24 +373,24 @@ namespace MmorpgClient.UI.Ugui.Battle
                     PlayCast(beat, actor, UiText.Format(UiTextIds.UI_BATTLE_0035,beat.ItemId));
                     break;
                 case BeatKind.Death:
-                    Log($"{Name(beat.ActorId)} 阵亡");
+                    Log(UiText.Format(UiTextIds.UI_BATTLE_0484,Name(beat.ActorId)));
                     if (actor != null) actor.PlayDeath();
                     break;
                 case BeatKind.Defend:
-                    Log($"{Name(beat.ActorId)} 进入防御");
+                    Log(UiText.Format(UiTextIds.UI_BATTLE_0485,Name(beat.ActorId)));
                     actor?.PlayDefend();
                     break;
                 case BeatKind.Flee:
-                    Log($"{Name(beat.ActorId)} {(beat.Success ? "逃跑成功" : "逃跑失败")}");
+                    Log($"{Name(beat.ActorId)} {(beat.Success ? UiText.Get(UiTextIds.UI_BATTLE_0486) : UiText.Get(UiTextIds.UI_BATTLE_0487))}");
                     actor?.PlayFlee(beat.Success);
                     break;
                 case BeatKind.Capture:
-                    Log($"{Name(beat.ActorId)} 捕捉 {Name(beat.CaptureTargetId)}{(beat.Success ? "成功，战斗结算后获得宝宝" : "失败")}");
+                    Log(UiText.Format(UiTextIds.UI_BATTLE_0490,Name(beat.ActorId),Name(beat.CaptureTargetId),(beat.Success ? UiText.Get(UiTextIds.UI_BATTLE_0488) : UiText.Get(UiTextIds.UI_BATTLE_0489))));
                     actor?.PlayDefend();
                     if (beat.Success) _resolveView(beat.CaptureTargetId)?.PlayCaptured();
                     break;
                 case BeatKind.BuffTick:
-                    Log($"{Name(beat.ActorId)} 的 buff{beat.BuffId} 生效");
+                    Log(UiText.Format(UiTextIds.UI_BATTLE_0491,Name(beat.ActorId),beat.BuffId));
                     ApplyOutcomes(beat);
                     break;
                 case BeatKind.BossMechanic:
@@ -470,7 +470,7 @@ namespace MmorpgClient.UI.Ugui.Battle
         private void PlayAttack(Beat beat, BattleUnitView actor)
         {
             var first = FirstTargetView(beat);
-            Log(first != null ? $"{Name(beat.ActorId)} 攻击 {Name(first.ActorId)}" : $"{Name(beat.ActorId)} 攻击");
+            Log(first != null ? UiText.Format(UiTextIds.UI_BATTLE_0492,Name(beat.ActorId),Name(first.ActorId)) : UiText.Format(UiTextIds.UI_BATTLE_0493,Name(beat.ActorId)));
             if (actor == null)
             {
                 ApplyOutcomes(beat);
@@ -631,7 +631,7 @@ namespace MmorpgClient.UI.Ugui.Battle
                             view.ShowNumber(target.Value, target.IsCrit ? NumberKind.Crit : NumberKind.Normal, groupX, delay, focusMode);
                         }
                         string focusTag = target.IsPrimaryFocus ? UiText.Get(UiTextIds.UI_BATTLE_0036) : target.IsSplashReduced ? UiText.Get(UiTextIds.UI_BATTLE_0037) : string.Empty;
-                        Log($"{Name(target.ActorId)} 受到 {target.Value} 伤害{(target.IsCrit ? "(暴击)" : string.Empty)}{focusTag}");
+                        Log(UiText.Format(UiTextIds.UI_BATTLE_0495,Name(target.ActorId),target.Value,(target.IsCrit ? UiText.Get(UiTextIds.UI_BATTLE_0494) : string.Empty),focusTag));
                         if (target.IsCrit) anyCrit = true;
                         break;
                     case TargetEffect.Tick:
@@ -642,25 +642,25 @@ namespace MmorpgClient.UI.Ugui.Battle
                             long healed = target.Value != 0 ? Math.Abs(target.Value) : (long)(target.HealthAfter - view.CurrentHealth);
                             view.SpawnFx("heal_ring", true, 320f);
                             view.ShowNumber(healed, NumberKind.Heal, groupX, delay);
-                            Log($"{Name(target.ActorId)} 恢复 {healed} 生命(buff{target.BuffId})");
+                            Log(UiText.Format(UiTextIds.UI_BATTLE_0496,Name(target.ActorId),healed,target.BuffId));
                         }
                         else
                         {
                             view?.PlayHit(false);
                             view?.ShowNumber(target.Value, NumberKind.Normal, groupX, delay);
-                            Log($"{Name(target.ActorId)} 受到 {target.Value} 伤害(buff{target.BuffId})");
+                            Log(UiText.Format(UiTextIds.UI_BATTLE_0497,Name(target.ActorId),target.Value,target.BuffId));
                         }
                         break;
                     }
                     case TargetEffect.Block:
                         view?.PlayHit(false);
                         view?.ShowNumber(target.Value, NumberKind.Normal, groupX, delay);
-                        Log($"{Name(target.ActorId)} 格挡,受到 {target.Value} 伤害");
+                        Log(UiText.Format(UiTextIds.UI_BATTLE_0498,Name(target.ActorId),target.Value));
                         break;
                     case TargetEffect.Miss:
                         view?.PlayDodge();
                         view?.ShowNumber(0, NumberKind.Miss, groupX, delay);
-                        Log($"{Name(target.ActorId)} 闪避");
+                        Log(UiText.Format(UiTextIds.UI_BATTLE_0499,Name(target.ActorId)));
                         break;
                     case TargetEffect.Resist:
                         string resistLabel = UiText.Get(UiTextIds.UI_BATTLE_0038);
@@ -670,40 +670,40 @@ namespace MmorpgClient.UI.Ugui.Battle
                     case TargetEffect.Heal:
                         view?.SpawnFx("heal_ring", true, 320f);
                         view?.ShowNumber(target.Value, NumberKind.Heal, groupX, delay);
-                        Log($"{Name(target.ActorId)} 恢复 {target.Value} 生命");
+                        Log(UiText.Format(UiTextIds.UI_BATTLE_0500,Name(target.ActorId),target.Value));
                         break;
                     case TargetEffect.BuffAdd:
                         if (target.Success || target.BuffId != 0) view?.PlayBuffGain(target.BuffId);
-                        Log($"{Name(target.ActorId)} 获得 buff{target.BuffId}");
+                        Log(UiText.Format(UiTextIds.UI_BATTLE_0501,Name(target.ActorId),target.BuffId));
                         break;
                     case TargetEffect.BuffRemove:
                         view?.PlayBuffLose(target.BuffId);
-                        Log($"{Name(target.ActorId)} 失去 buff{target.BuffId}");
+                        Log(UiText.Format(UiTextIds.UI_BATTLE_0502,Name(target.ActorId),target.BuffId));
                         break;
                     case TargetEffect.Mana:
-                        Log($"{Name(target.ActorId)} 法力 {(target.Value >= 0 ? "+" : string.Empty)}{target.Value}");
+                        Log(UiText.Format(UiTextIds.UI_BATTLE_0503,Name(target.ActorId),(target.Value >= 0 ? "+" : string.Empty),target.Value));
                         break;
                     case TargetEffect.Revive:
                         view?.ReviveDuringPlayback(target.HealthAfter, target.MaxHealthAfter);
                         view?.SpawnFx("heal_ring", true, 320f);
-                        Log($"{Name(target.ActorId)} 复活");
+                        Log(UiText.Format(UiTextIds.UI_BATTLE_0504,Name(target.ActorId)));
                         break;
                     case TargetEffect.MaxHealth:
                         view?.SetMaxHealthDuringPlayback(target.MaxHealthAfter);
-                        Log($"{Name(target.ActorId)} 气血上限变为 {target.MaxHealthAfter}");
+                        Log(UiText.Format(UiTextIds.UI_BATTLE_0505,Name(target.ActorId),target.MaxHealthAfter));
                         break;
                     case TargetEffect.PetRetreat:
-                        if (!target.Success) { Log($"{Name(target.ActorId)} 劝退未生效"); break; }
+                        if (!target.Success) { Log(UiText.Format(UiTextIds.UI_BATTLE_0506,Name(target.ActorId))); break; }
                         if (target.Value == 0) view?.ReturnDuringPlayback();
                         else view?.PlayCaptured();
-                        Log($"{Name(target.ActorId)} {(target.Value == 0 ? "返回战场" : "离场")}");
+                        Log($"{Name(target.ActorId)} {(target.Value == 0 ? UiText.Get(UiTextIds.UI_BATTLE_0507) : UiText.Get(UiTextIds.UI_BATTLE_0508))}");
                         break;
                     case TargetEffect.Shield:
                         view?.SpawnFloatText(UiText.Format(UiTextIds.UI_BATTLE_0039,target.ShieldAfter), BattleUiStyle.WarnText, false);
-                        Log($"{Name(target.ActorId)} 护盾剩余 {target.ShieldAfter}");
+                        Log(UiText.Format(UiTextIds.UI_BATTLE_0509,Name(target.ActorId),target.ShieldAfter));
                         break;
                 }
-                if (target.Absorbed > 0) Log($"{Name(target.ActorId)} 护盾吸收 {target.Absorbed}");
+                if (target.Absorbed > 0) Log(UiText.Format(UiTextIds.UI_BATTLE_0510,Name(target.ActorId),target.Absorbed));
 
                 if (view != null)
                 {

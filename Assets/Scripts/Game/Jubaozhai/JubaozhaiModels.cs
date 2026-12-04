@@ -55,9 +55,9 @@ namespace MmorpgClient.Game.Jubaozhai
         public static string ContactUnavailableMessage => UiText.Get(UiTextIds.GAME_JUBAOZHAI_0127);
         public static string PurchaseUnavailableMessage => UiText.Get(UiTextIds.GAME_JUBAOZHAI_0128);
 
-        private static readonly string[] CategoryNames = { UiText.Get(UiTextIds.GAME_JUBAOZHAI_0129), UiText.Get(UiTextIds.GAME_JUBAOZHAI_0130), UiText.Get(UiTextIds.GAME_JUBAOZHAI_0131), UiText.Get(UiTextIds.GAME_JUBAOZHAI_0132), UiText.Get(UiTextIds.GAME_JUBAOZHAI_0133), UiText.Get(UiTextIds.GAME_JUBAOZHAI_0134), UiText.Get(UiTextIds.GAME_JUBAOZHAI_0135), UiText.Get(UiTextIds.GAME_JUBAOZHAI_0136) };
-        private static readonly IReadOnlyList<string>[] Subcategories =
-        {
+        private static readonly UiLocalizationCache<string[]> __CategoryNamesLocCache = new UiLocalizationCache<string[]>(() => new string[] { UiText.Get(UiTextIds.GAME_JUBAOZHAI_0129), UiText.Get(UiTextIds.GAME_JUBAOZHAI_0130), UiText.Get(UiTextIds.GAME_JUBAOZHAI_0131), UiText.Get(UiTextIds.GAME_JUBAOZHAI_0132), UiText.Get(UiTextIds.GAME_JUBAOZHAI_0133), UiText.Get(UiTextIds.GAME_JUBAOZHAI_0134), UiText.Get(UiTextIds.GAME_JUBAOZHAI_0135), UiText.Get(UiTextIds.GAME_JUBAOZHAI_0136) });
+        private static string[] CategoryNames => __CategoryNamesLocCache.Value;
+        private static readonly UiLocalizationCache<IReadOnlyList<string>[]> __SubcategoriesLocCache = new UiLocalizationCache<IReadOnlyList<string>[]>(() => new IReadOnlyList<string>[] {
             Array.AsReadOnly(new[] { UiText.Get(UiTextIds.GAME_BATTLE_0131), UiText.Get(UiTextIds.GAME_BATTLE_0132), UiText.Get(UiTextIds.GAME_BATTLE_0134), UiText.Get(UiTextIds.GAME_BATTLE_0133) }),
             Array.AsReadOnly(new[] { UiText.Get(UiTextIds.GAME_JIANGHU_0046), UiText.Get(UiTextIds.GAME_JUBAOZHAI_0137), UiText.Get(UiTextIds.GAME_JUBAOZHAI_0138), UiText.Get(UiTextIds.GAME_JUBAOZHAI_0139), UiText.Get(UiTextIds.GAME_JUBAOZHAI_0140), UiText.Get(UiTextIds.GAME_JUBAOZHAI_0141) }),
             Array.AsReadOnly(new[] { UiText.Get(UiTextIds.GAME_JUBAOZHAI_0142), UiText.Get(UiTextIds.GAME_JUBAOZHAI_0143), UiText.Get(UiTextIds.GAME_JUBAOZHAI_0144), UiText.Get(UiTextIds.GAME_JUBAOZHAI_0145), UiText.Get(UiTextIds.GAME_JUBAOZHAI_0146) }),
@@ -66,7 +66,8 @@ namespace MmorpgClient.Game.Jubaozhai
             Array.AsReadOnly(Array.Empty<string>()),
             Array.AsReadOnly(Array.Empty<string>()),
             Array.AsReadOnly(new[] { UiText.Get(UiTextIds.GAME_JUBAOZHAI_0152), UiText.Get(UiTextIds.GAME_JUBAOZHAI_0153) })
-        };
+        });
+        private static IReadOnlyList<string>[] Subcategories => __SubcategoriesLocCache.Value;
 
         public static IReadOnlyList<JubaozhaiCategory> AllCategories { get; } =
             Array.AsReadOnly((JubaozhaiCategory[])Enum.GetValues(typeof(JubaozhaiCategory)));

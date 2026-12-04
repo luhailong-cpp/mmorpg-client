@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Globalization;
 using Match;
+using MmorpgClient.Localization;
 
 namespace MmorpgClient.Game.Ranked
 {
@@ -27,15 +28,15 @@ namespace MmorpgClient.Game.Ranked
         /// </summary>
         public static string TierDisplayName(RankedTier tier, bool qualified = true)
         {
-            if (!qualified || tier == RankedTier.Unspecified) return "未亮段";
+            if (!qualified || tier == RankedTier.Unspecified) return UiText.Get(UiTextIds.UI_RANKED_0077);
             return tier switch
             {
-                RankedTier.Chushi => "初试",
-                RankedTier.Qingfeng => "青锋",
-                RankedTier.Yunzhang => "云章",
-                RankedTier.Tianshu => "天枢",
-                RankedTier.Wushuang => "无双",
-                _ => "未亮段",
+                RankedTier.Chushi => UiText.Get(UiTextIds.GAME_RANKED_0018),
+                RankedTier.Qingfeng => UiText.Get(UiTextIds.GAME_RANKED_0019),
+                RankedTier.Yunzhang => UiText.Get(UiTextIds.UI_RANKED_0128),
+                RankedTier.Tianshu => UiText.Get(UiTextIds.UI_RANKED_0129),
+                RankedTier.Wushuang => UiText.Get(UiTextIds.UI_RANKED_0130),
+                _ => UiText.Get(UiTextIds.UI_RANKED_0077),
             };
         }
 
@@ -64,31 +65,31 @@ namespace MmorpgClient.Game.Ranked
 
         public static string RewardKindName(RankedRewardKind kind) => kind switch
         {
-            RankedRewardKind.RankedRewardAvatarPattern => "头像纹样",
-            RankedRewardKind.RankedRewardCardBackground => "名片底纹",
-            RankedRewardKind.RankedRewardTalisman => "青云玉符",
-            RankedRewardKind.RankedRewardTierBadge => "段位徽章",
-            RankedRewardKind.RankedRewardTierTitle => "赛季称号",
-            RankedRewardKind.RankedRewardChampionInscription => "榜首题名",
-            RankedRewardKind.RankedRewardWinMilestone => "锋芒称号",
-            _ => "赛季外观",
+            RankedRewardKind.RankedRewardAvatarPattern => UiText.Get(UiTextIds.GAME_RANKED_0020),
+            RankedRewardKind.RankedRewardCardBackground => UiText.Get(UiTextIds.GAME_RANKED_0021),
+            RankedRewardKind.RankedRewardTalisman => UiText.Get(UiTextIds.GAME_RANKED_0022),
+            RankedRewardKind.RankedRewardTierBadge => UiText.Get(UiTextIds.GAME_RANKED_0023),
+            RankedRewardKind.RankedRewardTierTitle => UiText.Get(UiTextIds.GAME_RANKED_0024),
+            RankedRewardKind.RankedRewardChampionInscription => UiText.Get(UiTextIds.GAME_RANKED_0025),
+            RankedRewardKind.RankedRewardWinMilestone => UiText.Get(UiTextIds.GAME_RANKED_0026),
+            _ => UiText.Get(UiTextIds.GAME_RANKED_0027),
         };
 
         public static string OutcomeBannerText(eBattleOutcome outcome, uint playerTeamIndex, bool isVoid)
         {
-            if (isVoid || outcome == eBattleOutcome.BattleOutcomeVoid) return "本局作废";
-            if (outcome == eBattleOutcome.BattleOutcomeDraw) return "平局";
+            if (isVoid || outcome == eBattleOutcome.BattleOutcomeVoid) return UiText.Get(UiTextIds.GAME_BATTLE_0137);
+            if (outcome == eBattleOutcome.BattleOutcomeDraw) return UiText.Get(UiTextIds.GAME_BATTLE_0110);
             bool won = (playerTeamIndex == 0 && outcome == eBattleOutcome.BattleOutcomeSideAWin)
                 || (playerTeamIndex == 1 && outcome == eBattleOutcome.BattleOutcomeSideBWin);
-            return won ? "论剑得胜" : "论剑惜败";
+            return won ? UiText.Get(UiTextIds.GAME_RANKED_0028) : UiText.Get(UiTextIds.GAME_RANKED_0029);
         }
 
         public static string PingDisplayName(BattlePingKind kind) => kind switch
         {
-            BattlePingKind.BattlePingFocus => "集火",
-            BattlePingKind.BattlePingControl => "封控",
-            BattlePingKind.BattlePingProtect => "保核",
-            BattlePingKind.BattlePingDispel => "驱散",
+            BattlePingKind.BattlePingFocus => UiText.Get(UiTextIds.GAME_RANKED_0030),
+            BattlePingKind.BattlePingControl => UiText.Get(UiTextIds.GAME_RANKED_0031),
+            BattlePingKind.BattlePingProtect => UiText.Get(UiTextIds.GAME_RANKED_0032),
+            BattlePingKind.BattlePingDispel => UiText.Get(UiTextIds.GAME_RANKED_0033),
             _ => string.Empty,
         };
 
@@ -103,11 +104,11 @@ namespace MmorpgClient.Game.Ranked
 
         public static string HighlightDisplayName(BattleHighlightKind kind) => kind switch
         {
-            BattleHighlightKind.BattleHighlightPrimaryFocus => "凝锋破核",
-            BattleHighlightKind.BattleHighlightTacticalControl => "妙手控场",
-            BattleHighlightKind.BattleHighlightSaviorSupport => "仁心济世",
-            BattleHighlightKind.BattleHighlightIronGuard => "铁壁护主",
-            BattleHighlightKind.BattleHighlightClutchComeback => "绝境翻盘",
+            BattleHighlightKind.BattleHighlightPrimaryFocus => UiText.Get(UiTextIds.GAME_RANKED_0034),
+            BattleHighlightKind.BattleHighlightTacticalControl => UiText.Get(UiTextIds.GAME_RANKED_0035),
+            BattleHighlightKind.BattleHighlightSaviorSupport => UiText.Get(UiTextIds.GAME_RANKED_0036),
+            BattleHighlightKind.BattleHighlightIronGuard => UiText.Get(UiTextIds.GAME_RANKED_0037),
+            BattleHighlightKind.BattleHighlightClutchComeback => UiText.Get(UiTextIds.GAME_RANKED_0038),
             _ => string.Empty,
         };
 
@@ -122,30 +123,30 @@ namespace MmorpgClient.Game.Ranked
         };
 
         public static string WinStreakBannerText(uint streak)
-            => streak >= 3u ? $"连胜势 ×{streak}" : string.Empty;
+            => streak >= 3u ? UiText.Format(UiTextIds.GAME_RANKED_0039,streak) : string.Empty;
 
         public static string StreakBreakBannerText(uint endedStreak)
-            => endedStreak >= 3u ? $"破势终结 · 终结 {endedStreak} 连胜" : string.Empty;
+            => endedStreak >= 3u ? UiText.Format(UiTextIds.GAME_RANKED_0040,endedStreak) : string.Empty;
 
         public static string PrepRivalryTagText(RankedRivalryEncounter encounter)
         {
             if (encounter == null || encounter.OpponentId == 0UL || (encounter.Wins + encounter.Losses) == 0u)
                 return string.Empty;
-            string name = string.IsNullOrEmpty(encounter.OpponentName) ? "老对手" : encounter.OpponentName;
-            string record = $"{encounter.Wins}胜{encounter.Losses}负";
+            string name = string.IsNullOrEmpty(encounter.OpponentName) ? UiText.Get(UiTextIds.GAME_RANKED_0041) : encounter.OpponentName;
+            string record = UiText.Format(UiTextIds.GAME_RANKED_0042,encounter.Wins,encounter.Losses);
             return encounter.RevengeTarget
-                ? $"宿敌 · {name} {record}(可雪耻)"
-                : $"宿敌 · {name} {record}";
+                ? UiText.Format(UiTextIds.GAME_RANKED_0043,name,record)
+                : UiText.Format(UiTextIds.GAME_RANKED_0044,name,record);
         }
 
         public static string RevengeStampText(bool revenged, string opponentName, uint winsAfter, uint lossesAfter)
         {
             if (!revenged) return string.Empty;
             if (string.IsNullOrEmpty(opponentName))
-                return "雪耻复仇";
+                return UiText.Get(UiTextIds.GAME_RANKED_0045);
             return (winsAfter + lossesAfter) > 0u
-                ? $"雪耻复仇 · 胜{opponentName} ({winsAfter}胜{lossesAfter}负)"
-                : $"雪耻复仇 · 胜{opponentName}";
+                ? UiText.Format(UiTextIds.GAME_RANKED_0046,opponentName,winsAfter,lossesAfter)
+                : UiText.Format(UiTextIds.GAME_RANKED_0047,opponentName);
         }
 
         public static string FormatWinRatePercent(uint wins, uint appearances)
@@ -165,7 +166,7 @@ namespace MmorpgClient.Game.Ranked
             Func<uint, string> petNameLookup = null)
         {
             if (build == null)
-                return new FeaturedBuildCopyPlan { SummaryMessage = "未选择有效流派方案。" };
+                return new FeaturedBuildCopyPlan { SummaryMessage = UiText.Get(UiTextIds.GAME_RANKED_0048) };
 
             var plan = new FeaturedBuildCopyPlan();
             var notes = new List<string>(3);
@@ -173,16 +174,16 @@ namespace MmorpgClient.Game.Ranked
             if (build.SeasonSealId != 0u)
             {
                 string sealName = sealNameLookup?.Invoke(build.SeasonSealId);
-                if (string.IsNullOrEmpty(sealName)) sealName = $"赛季印 #{build.SeasonSealId}";
+                if (string.IsNullOrEmpty(sealName)) sealName = UiText.Format(UiTextIds.GAME_RANKED_0049,build.SeasonSealId);
                 if (season == null)
                 {
                     plan.MissingSeal = true;
-                    notes.Add($"赛季印「{sealName}」待同步赛季状态");
+                    notes.Add(UiText.Format(UiTextIds.GAME_RANKED_0050,sealName));
                 }
                 else if (season.EquippedSealId == build.SeasonSealId)
                 {
                     plan.AlreadyEquippedSeal = true;
-                    notes.Add($"赛季印「{sealName}」已佩戴");
+                    notes.Add(UiText.Format(UiTextIds.GAME_RANKED_0051,sealName));
                 }
                 else
                 {
@@ -201,12 +202,12 @@ namespace MmorpgClient.Game.Ranked
                     {
                         plan.CanEquipSeal = true;
                         plan.TargetSealId = build.SeasonSealId;
-                        notes.Add($"将切换赛季印「{sealName}」");
+                        notes.Add(UiText.Format(UiTextIds.GAME_RANKED_0052,sealName));
                     }
                     else
                     {
                         plan.MissingSeal = true;
-                        notes.Add($"缺少赛季印「{sealName}」");
+                        notes.Add(UiText.Format(UiTextIds.GAME_RANKED_0053,sealName));
                     }
                 }
             }
@@ -214,11 +215,11 @@ namespace MmorpgClient.Game.Ranked
             if (build.StarterPetTableId != 0u)
             {
                 string speciesName = petNameLookup?.Invoke(build.StarterPetTableId);
-                if (string.IsNullOrEmpty(speciesName)) speciesName = $"灵宠 #{build.StarterPetTableId}";
+                if (string.IsNullOrEmpty(speciesName)) speciesName = UiText.Format(UiTextIds.UI_BATTLE_0390,build.StarterPetTableId);
                 if (pets == null)
                 {
                     plan.MissingPet = true;
-                    notes.Add($"首发宠「{speciesName}」待同步灵宠栏");
+                    notes.Add(UiText.Format(UiTextIds.GAME_RANKED_0054,speciesName));
                 }
                 else
                 {
@@ -237,7 +238,7 @@ namespace MmorpgClient.Game.Ranked
                     if (bestMatch == null)
                     {
                         plan.MissingPet = true;
-                        notes.Add($"未拥有首发宠「{speciesName}」");
+                        notes.Add(UiText.Format(UiTextIds.GAME_RANKED_0055,speciesName));
                     }
                     else
                     {
@@ -245,20 +246,20 @@ namespace MmorpgClient.Game.Ranked
                         if (bestMatch.PetId == pets.ActivePetId)
                         {
                             plan.AlreadyActivePet = true;
-                            notes.Add($"首发宠「{petLabel}」已出战");
+                            notes.Add(UiText.Format(UiTextIds.GAME_RANKED_0056,petLabel));
                         }
                         else
                         {
                             plan.CanSummonPet = true;
                             plan.TargetPetId = bestMatch.PetId;
-                            notes.Add($"将出战「{petLabel}」");
+                            notes.Add(UiText.Format(UiTextIds.GAME_RANKED_0057,petLabel));
                         }
                     }
                 }
             }
 
             if (notes.Count == 0)
-                plan.SummaryMessage = "该流派仅含技能配招参考，请按核心招式前往技能书搭配。";
+                plan.SummaryMessage = UiText.Get(UiTextIds.GAME_RANKED_0058);
             else
                 plan.SummaryMessage = string.Join(" · ", notes);
             return plan;
@@ -294,25 +295,25 @@ namespace MmorpgClient.Game.Ranked
             if (battle == null || battle.BattleId == 0UL) return string.Empty;
             string scale = battle.RankedTeamSize >= 1u && battle.RankedTeamSize <= 5u
                 ? $"{battle.RankedTeamSize}V{battle.RankedTeamSize}"
-                : "论剑";
+                : UiText.Get(UiTextIds.UI_RANKED_0160);
             string rating = battle.RankedPeakRatingCenti > 0L
-                ? $" · {FormatRating(battle.RankedPeakRatingCenti)}分"
+                ? UiText.Format(UiTextIds.GAME_RANKED_0059,FormatRating(battle.RankedPeakRatingCenti))
                 : string.Empty;
             string matchup;
             if (battle.PlayerNames.Count == 2)
             {
-                string n1 = string.IsNullOrEmpty(battle.PlayerNames[0]) ? "道友甲" : battle.PlayerNames[0];
-                string n2 = string.IsNullOrEmpty(battle.PlayerNames[1]) ? "道友乙" : battle.PlayerNames[1];
+                string n1 = string.IsNullOrEmpty(battle.PlayerNames[0]) ? UiText.Get(UiTextIds.GAME_RANKED_0060) : battle.PlayerNames[0];
+                string n2 = string.IsNullOrEmpty(battle.PlayerNames[1]) ? UiText.Get(UiTextIds.GAME_RANKED_0061) : battle.PlayerNames[1];
                 matchup = $" · {n1} vs {n2}";
             }
             else if (battle.PlayerNames.Count > 2)
             {
-                string n1 = string.IsNullOrEmpty(battle.PlayerNames[0]) ? "高段名家" : battle.PlayerNames[0];
-                matchup = $" · {n1} 等 {battle.PlayerNames.Count} 人激战中";
+                string n1 = string.IsNullOrEmpty(battle.PlayerNames[0]) ? UiText.Get(UiTextIds.UI_RANKED_0159) : battle.PlayerNames[0];
+                matchup = UiText.Format(UiTextIds.GAME_RANKED_0062,n1,battle.PlayerNames.Count);
             }
             else
             {
-                matchup = $" · 局 #{battle.BattleId}";
+                matchup = UiText.Format(UiTextIds.GAME_RANKED_0063,battle.BattleId);
             }
             return $"{scale}{rating}{matchup}";
         }
@@ -335,20 +336,20 @@ namespace MmorpgClient.Game.Ranked
         public static string NextMilestoneHint(uint validMatches)
         {
             if (validMatches < MilestoneAvatarMatches)
-                return $"还差 {MilestoneAvatarMatches - validMatches} 场 · 头像纹样";
+                return UiText.Format(UiTextIds.GAME_RANKED_0064,MilestoneAvatarMatches - validMatches);
             if (validMatches < MilestoneCardMatches)
-                return $"还差 {MilestoneCardMatches - validMatches} 场 · 名片底纹";
+                return UiText.Format(UiTextIds.GAME_RANKED_0065,MilestoneCardMatches - validMatches);
             if (validMatches < MilestoneTalismanMatches)
-                return $"还差 {MilestoneTalismanMatches - validMatches} 场 · 青云玉符";
-            return "本季三档展示外观已全部取得";
+                return UiText.Format(UiTextIds.GAME_RANKED_0066,MilestoneTalismanMatches - validMatches);
+            return UiText.Get(UiTextIds.GAME_RANKED_0067);
         }
 
         public static string WinMilestoneHint(uint wins, uint targetWins = DefaultMilestoneWinMatches)
         {
             if (targetWins == 0) targetWins = DefaultMilestoneWinMatches;
             if (wins >= targetWins)
-                return $"已达成 {targetWins} 胜 · 已解锁「锋芒」称号";
-            return $"再赢 {targetWins - wins} 场解锁「锋芒」称号（{wins}/{targetWins}）";
+                return UiText.Format(UiTextIds.GAME_RANKED_0068,targetWins);
+            return UiText.Format(UiTextIds.GAME_RANKED_0069,targetWins - wins,wins,targetWins);
         }
 
         public static string NextTierHint(
@@ -361,48 +362,48 @@ namespace MmorpgClient.Game.Ranked
             uint wushuangCenti = DefaultTierWushuangCenti)
         {
             if (!qualified || currentTier == RankedTier.Unspecified)
-                return "完成 1 场有效对局即可亮段定级";
+                return UiText.Get(UiTextIds.UI_CORELOOP_0149);
             long targetCenti;
             string nextName;
             switch (currentTier)
             {
                 case RankedTier.Chushi:
                     targetCenti = qingfengCenti != 0 ? qingfengCenti : DefaultTierQingfengCenti;
-                    nextName = "青锋";
+                    nextName = UiText.Get(UiTextIds.GAME_RANKED_0019);
                     break;
                 case RankedTier.Qingfeng:
                     targetCenti = yunzhangCenti != 0 ? yunzhangCenti : DefaultTierYunzhangCenti;
-                    nextName = "云章";
+                    nextName = UiText.Get(UiTextIds.UI_RANKED_0128);
                     break;
                 case RankedTier.Yunzhang:
                     targetCenti = tianshuCenti != 0 ? tianshuCenti : DefaultTierTianshuCenti;
-                    nextName = "天枢";
+                    nextName = UiText.Get(UiTextIds.UI_RANKED_0129);
                     break;
                 case RankedTier.Tianshu:
                     targetCenti = wushuangCenti != 0 ? wushuangCenti : DefaultTierWushuangCenti;
-                    nextName = "无双";
+                    nextName = UiText.Get(UiTextIds.UI_RANKED_0130);
                     break;
                 default:
-                    return "已登无双之境";
+                    return UiText.Get(UiTextIds.GAME_RANKED_0070);
             }
             long gapCenti = targetCenti - ratingCenti;
             if (gapCenti <= 0)
-                return $"已达{nextName}分数线";
+                return UiText.Format(UiTextIds.GAME_RANKED_0071,nextName);
             long gapPoints = (gapCenti + 99L) / 100L;
-            return $"距{nextName}还差 {gapPoints.ToString(CultureInfo.InvariantCulture)} 分";
+            return UiText.Format(UiTextIds.GAME_RANKED_0072,nextName,gapPoints.ToString(CultureInfo.InvariantCulture));
         }
 
         public static string ActivePetWarning(ulong activePetId) =>
-            activePetId == 0 ? "当前未出战灵宠，正式会武将缺少宝宝参战，建议先前往灵宠栏出战。" : string.Empty;
+            activePetId == 0 ? UiText.Get(UiTextIds.GAME_RANKED_0073) : string.Empty;
 
         public static string FormatAllowedSizesLabel(IReadOnlyList<uint> allowedSizes)
         {
             if (allowedSizes == null || allowedSizes.Count == 0)
-                return "开放规模共用积分与榜";
+                return UiText.Get(UiTextIds.GAME_RANKED_0074);
             var parts = new string[allowedSizes.Count];
             for (int i = 0; i < allowedSizes.Count; i++)
                 parts[i] = $"{allowedSizes[i]}V{allowedSizes[i]}";
-            return string.Join(" / ", parts) + " 共用积分与榜";
+            return string.Join(" / ", parts) + UiText.Get(UiTextIds.GAME_RANKED_0075);
         }
 
         public static string FormatLocalDateRange(ulong startMs, ulong endMs)
@@ -420,27 +421,27 @@ namespace MmorpgClient.Game.Ranked
         public static string CharacterPresetTitle(uint presetId, string serverName) =>
             !string.IsNullOrEmpty(serverName) ? serverName : presetId switch
             {
-                101 => "破阵",
-                102 => "控场",
-                103 => "守心",
-                _ => $"人物预设 {presetId}",
+                101 => UiText.Get(UiTextIds.GAME_RANKED_0076),
+                102 => UiText.Get(UiTextIds.GAME_BATTLE_0165),
+                103 => UiText.Get(UiTextIds.GAME_RANKED_0077),
+                _ => UiText.Format(UiTextIds.GAME_RANKED_0078,presetId),
             };
 
         public static string PetPresetTitle(uint presetId, string serverName) =>
             !string.IsNullOrEmpty(serverName) ? serverName : presetId switch
             {
-                201 => "破甲",
-                202 => "灵咒",
-                203 => "护主",
-                _ => $"宝宝预设 {presetId}",
+                201 => UiText.Get(UiTextIds.GAME_RANKED_0079),
+                202 => UiText.Get(UiTextIds.GAME_RANKED_0080),
+                203 => UiText.Get(UiTextIds.GAME_RANKED_0081),
+                _ => UiText.Format(UiTextIds.GAME_RANKED_0082,presetId),
             };
 
         public static string PetDefaultSpeciesName(uint presetId) => presetId switch
         {
-            201 => "绯耳灵",
-            202 => "绛铃",
-            203 => "苍嶂麟",
-            _ => "竞技灵宠",
+            201 => UiText.Get(UiTextIds.GAME_RANKED_0083),
+            202 => UiText.Get(UiTextIds.GAME_RANKED_0084),
+            203 => UiText.Get(UiTextIds.GAME_RANKED_0085),
+            _ => UiText.Get(UiTextIds.GAME_RANKED_0086),
         };
     }
 
@@ -695,7 +696,7 @@ namespace MmorpgClient.Game.Ranked
                 if (string.Equals(Entitlements[i].ItemCode, itemCode, StringComparison.Ordinal))
                     return RankedFormatting.RewardKindName(Entitlements[i].Kind);
             }
-            return "赛季称号";
+            return UiText.Get(UiTextIds.GAME_RANKED_0024);
         }
     }
 

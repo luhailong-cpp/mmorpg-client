@@ -4,7 +4,10 @@ using System.IO;
 using Chatpb;
 using Mailpb;
 using MmorpgClient.Core;
+using MmorpgClient.Game.Battle;
+using MmorpgClient.Game.CityNpc;
 using MmorpgClient.Game.Common;
+using MmorpgClient.Game.Jubaozhai;
 using MmorpgClient.Game.Mail;
 using MmorpgClient.Game.Role;
 using MmorpgClient.Game.Social;
@@ -12,6 +15,7 @@ using MmorpgClient.Localization;
 using MmorpgClient.Localization.Generated;
 using MmorpgClient.Table;
 using NUnit.Framework;
+using System.Text.RegularExpressions;
 
 namespace MmorpgClient.Tests.EditMode.Localization
 {
@@ -315,6 +319,60 @@ namespace MmorpgClient.Tests.EditMode.Localization
                 Is.EqualTo("[Golden Duel] 青风|一 issued a Golden Challenge to 墨渊 (3v3)! Tap to spectate!"));
             Assert.That(social.Messages(SocialChannel.World)[1].Text,
                 Is.EqualTo("@@i18n:200004|伪造者|目标|3|3"));
+        }
+
+        [Test]
+        public void LocalizationCacheInvalidatesAndRebuildsAcrossStaticModelsOnLanguageSwitch()
+        {
+            byte[] zhBytes = File.ReadAllBytes(Path.Combine(_localizationDir, UiLanguageCatalog.BinaryFileName(UiLanguageCatalog.ZhCn)));
+            byte[] enBytes = File.ReadAllBytes(Path.Combine(_localizationDir, UiLanguageCatalog.BinaryFileName(UiLanguageCatalog.En)));
+
+            UiText.DefaultStore.LoadPackBytes(zhBytes);
+            string[] zhTabs1 = BattleSkillBanModels.CategoryTabLabels;
+            string[] zhTabs2 = BattleSkillBanModels.CategoryTabLabels;
+            Assert.That(ReferenceEquals(zhTabs1, zhTabs2), Is.True, "Steady-state reads must reuse the cached instance without allocating.");
+            string zhTab0 = zhTabs1[0];
+            string zhNpc0 = CityNpcCatalog.Npcs[0].Name;
+            string zhJubaoTab0 = OfficialShopCatalogModel.TabTitles[0];
+
+            UiText.DefaultStore.LoadPackBytes(enBytes);
+            string[] enTabs = BattleSkillBanModels.CategoryTabLabels;
+            Assert.That(ReferenceEquals(zhTabs1, enTabs), Is.False, "Language switch must invalidate UiLocalizationCache.");
+            Assert.That(enTabs[0], Is.Not.EqualTo(zhTab0));
+            Assert.That(CityNpcCatalog.Npcs[0].Name, Is.Not.EqualTo(zhNpc0));
+            Assert.That(OfficialShopCatalogModel.TabTitles[0], Is.Not.EqualTo(zhJubaoTab0));
+
+            UiText.DefaultStore.LoadPackBytes(zhBytes);
+            Assert.That(BattleSkillBanModels.CategoryTabLabels[0], Is.EqualTo(zhTab0));
+            Assert.That(CityNpcCatalog.Npcs[0].Name, Is.EqualTo(zhNpc0));
+            Assert.That(OfficialShopCatalogModel.TabTitles[0], Is.EqualTo(zhJubaoTab0));
+        }
+
+        [Test]
+        public void EnglishPackReaches100PercentCoverageWithZeroCjkFallback()
+        {
+            var cjk = new Regex(@"[\u4e00-\u9fff]", RegexOptions.Compiled);
+            byte[] enBytes = File.ReadAllBytes(Path.Combine(_localizationDir, UiLanguageCatalog.BinaryFileName(UiLanguageCatalog.En)));
+            var enPack = LocalePack.Parser.ParseFrom(enBytes);
+
+            Assert.That(enPack.UiTexts.Count, Is.GreaterThanOrEqualTo(9000));
+            Assert.That(enPack.TipTexts.Count, Is.GreaterThanOrEqualTo(600));
+            Assert.That(enPack.TableTexts.Count, Is.GreaterThanOrEqualTo(1700));
+
+            int cjkHits = 0;
+            foreach (var e in enPack.UiTexts)
+                if (cjk.IsMatch(e.Text ?? string.Empty)) cjkHits++;
+            foreach (var e in enPack.TipTexts)
+                if (cjk.IsMatch(e.Text ?? string.Empty)) cjkHits++;
+            foreach (var e in enPack.TableTexts)
+                if (cjk.IsMatch(e.Text ?? string.Empty)) cjkHits++;
+
+            Assert.That(cjkHits, Is.EqualTo(0), "English locale pack should have 0 untranslated CJK fallback strings.");
+
+            string manifestJson = File.ReadAllText(Path.Combine(_localizationDir, "locale_manifest.json"));
+            Assert.That(manifestJson, Does.Contain("\"ui_fallback_count\": 0"));
+            Assert.That(manifestJson, Does.Contain("\"tip_fallback_count\": 0"));
+            Assert.That(manifestJson, Does.Contain("\"table_fallback_count\": 0"));
         }
 
         private static string FindStreamingLocalizationDir()

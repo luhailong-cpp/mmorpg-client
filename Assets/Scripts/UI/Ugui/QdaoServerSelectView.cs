@@ -27,15 +27,17 @@ namespace MmorpgClient.UI.Ugui
     [DisallowMultipleComponent]
     public sealed partial class QdaoServerSelectView : MonoBehaviour
     {
-        private static readonly string[] TopTabLabels =
+        private static readonly UiLocalizationCache<string[]> TopTabLabelsCache = new UiLocalizationCache<string[]>(() => new[]
         {
             UiText.Get(UiTextIds.UI_QDAOSERVERSELECTVIEW_0001), UiText.Get(UiTextIds.UI_QDAOSERVERSELECTVIEW_0002), UiText.Get(UiTextIds.UI_QDAOSERVERSELECTVIEW_0003)
-        };
+        });
+        private static string[] TopTabLabels => TopTabLabelsCache.Value;
 
-        private static readonly string[] CategoryLabels =
+        private static readonly UiLocalizationCache<string[]> CategoryLabelsCache = new UiLocalizationCache<string[]>(() => new[]
         {
             UiText.Get(UiTextIds.GAME_GAMECLIENT_0073), UiText.Get(UiTextIds.UI_QDAOSERVERSELECTVIEW_0004), UiText.Get(UiTextIds.UI_BATTLE_0091), UiText.Get(UiTextIds.UI_QDAOSERVERSELECTVIEW_0005), UiText.Get(UiTextIds.GAME_WORLDTRAVEL_0012), UiText.Get(UiTextIds.UI_QDAOSERVERSELECTVIEW_0006)
-        };
+        });
+        private static string[] CategoryLabels => CategoryLabelsCache.Value;
 
         /// <summary>Zone cards shown per page (matches the 4x2 grid in the art).</summary>
         private const int PageSize = 8;
@@ -173,7 +175,9 @@ namespace MmorpgClient.UI.Ugui
             EnsurePassportUi();
             EnsureAccountSessionUi();
             EnsureOrientationSettingsUi();
+            EnsureLanguageSettingsUi();
             EnsurePrivacyConsentUi();
+            ApplyLocalizedPrefabTexts();
             BindEvents();
             BindClientEvents();
 
@@ -464,6 +468,7 @@ namespace MmorpgClient.UI.Ugui
             _credentialCancelButton.onClick.AddListener(OnCredentialCancelClicked);
             _credentialSubmitButton.onClick.AddListener(OnCredentialSubmitClicked);
             BindRefreshEvents();
+            BindLocalizationEvents();
             _eventsBound = true;
         }
 
@@ -489,6 +494,7 @@ namespace MmorpgClient.UI.Ugui
             _credentialCancelButton.onClick.RemoveAllListeners();
             _credentialSubmitButton.onClick.RemoveAllListeners();
             UnbindRefreshEvents();
+            UnbindLocalizationEvents();
             _eventsBound = false;
         }
 

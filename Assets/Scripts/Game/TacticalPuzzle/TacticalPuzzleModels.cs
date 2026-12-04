@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Text;
+using MmorpgClient.Localization;
 
 namespace MmorpgClient.Game.TacticalPuzzle
 {
@@ -92,12 +93,12 @@ namespace MmorpgClient.Game.TacticalPuzzle
         {
             return elem switch
             {
-                TournamentLeylineElement.TournamentLeylineMetal => "金灵脉",
-                TournamentLeylineElement.TournamentLeylineWood => "木灵脉",
-                TournamentLeylineElement.TournamentLeylineWater => "水灵脉",
-                TournamentLeylineElement.TournamentLeylineFire => "火灵脉",
-                TournamentLeylineElement.TournamentLeylineEarth => "土灵脉",
-                _ => "无灵脉",
+                TournamentLeylineElement.TournamentLeylineMetal => UiText.Get(UiTextIds.GAME_TACTICALPUZZLE_0013),
+                TournamentLeylineElement.TournamentLeylineWood => UiText.Get(UiTextIds.GAME_TACTICALPUZZLE_0014),
+                TournamentLeylineElement.TournamentLeylineWater => UiText.Get(UiTextIds.GAME_TACTICALPUZZLE_0015),
+                TournamentLeylineElement.TournamentLeylineFire => UiText.Get(UiTextIds.GAME_TACTICALPUZZLE_0016),
+                TournamentLeylineElement.TournamentLeylineEarth => UiText.Get(UiTextIds.GAME_TACTICALPUZZLE_0017),
+                _ => UiText.Get(UiTextIds.GAME_TACTICALPUZZLE_0018),
             };
         }
 
@@ -105,40 +106,40 @@ namespace MmorpgClient.Game.TacticalPuzzle
         {
             return skillId switch
             {
-                0u => "不禁招",
-                10002u => "横戈裂岳",
-                10006u => "紫霄雷阵",
-                10010u => "青莲润生",
-                10014u => "灵鼎护元",
-                10016u => "青羽催行",
-                10018u => "碎甲击",
-                10019u => "蚀骨毒",
-                10020u => "封灵咒",
-                10025u => "战意昂扬",
-                10026u => "生生不息",
-                10033u => "清心荡秽",
-                10034u => "驱灵散势",
-                10035u => "断脉咒",
-                10039u => "天崩裂岳",
-                10040u => "太清灵盾",
-                10041u => "玄镜映法",
-                11005u => "如意灵环",
-                11006u => "神龙护体",
-                13005u => "裂甲追击",
-                13006u => "灵术回响",
-                _ => $"技能#{skillId}",
+                0u => UiText.Get(UiTextIds.UI_TACTICALPUZZLE_0072),
+                10002u => UiText.Get(UiTextIds.GAME_TACTICALPUZZLE_0019),
+                10006u => UiText.Get(UiTextIds.GAME_TACTICALPUZZLE_0020),
+                10010u => UiText.Get(UiTextIds.UI_ATTRIBUTE_0126),
+                10014u => UiText.Get(UiTextIds.GAME_TACTICALPUZZLE_0021),
+                10016u => UiText.Get(UiTextIds.GAME_TACTICALPUZZLE_0022),
+                10018u => UiText.Get(UiTextIds.GAME_TACTICALPUZZLE_0023),
+                10019u => UiText.Get(UiTextIds.GAME_TACTICALPUZZLE_0024),
+                10020u => UiText.Get(UiTextIds.GAME_TACTICALPUZZLE_0025),
+                10025u => UiText.Get(UiTextIds.GAME_TACTICALPUZZLE_0026),
+                10026u => UiText.Get(UiTextIds.GAME_CORELOOP_0360),
+                10033u => UiText.Get(UiTextIds.GAME_TACTICALPUZZLE_0027),
+                10034u => UiText.Get(UiTextIds.GAME_TACTICALPUZZLE_0028),
+                10035u => UiText.Get(UiTextIds.GAME_TACTICALPUZZLE_0029),
+                10039u => UiText.Get(UiTextIds.GAME_TACTICALPUZZLE_0030),
+                10040u => UiText.Get(UiTextIds.UI_ATTRIBUTE_0125),
+                10041u => UiText.Get(UiTextIds.GAME_TACTICALPUZZLE_0031),
+                11005u => UiText.Get(UiTextIds.GAME_TACTICALPUZZLE_0032),
+                11006u => UiText.Get(UiTextIds.GAME_TACTICALPUZZLE_0033),
+                13005u => UiText.Get(UiTextIds.GAME_TACTICALPUZZLE_0034),
+                13006u => UiText.Get(UiTextIds.GAME_TACTICALPUZZLE_0035),
+                _ => UiText.Format(UiTextIds.GAME_TACTICALPUZZLE_0036,skillId),
             };
         }
 
-        public static readonly string[] TagNames =
-        {
-            "破盾",
-            "控场",
-            "驱散",
-            "反杀",
-            "极限回合",
-            "残血翻盘",
-        };
+        private static readonly UiLocalizationCache<string[]> __TagNamesLocCache = new UiLocalizationCache<string[]>(() => new string[] {
+            UiText.Get(UiTextIds.GAME_TACTICALPUZZLE_0037),
+            UiText.Get(UiTextIds.GAME_BATTLE_0165),
+            UiText.Get(UiTextIds.GAME_RANKED_0033),
+            UiText.Get(UiTextIds.GAME_TACTICALPUZZLE_0038),
+            UiText.Get(UiTextIds.GAME_TACTICALPUZZLE_0039),
+            UiText.Get(UiTextIds.GAME_TACTICALPUZZLE_0040),
+        });
+        public static string[] TagNames => __TagNamesLocCache.Value;
 
         /// <summary>生成一套默认可玩且合法的残局盘面草稿。</summary>
         public static global::TacticalPuzzleSpec CreateDefaultSpec()
@@ -220,35 +221,35 @@ namespace MmorpgClient.Game.TacticalPuzzle
             int titleLen = CountTextElements(trimmedTitle);
             if (titleLen < MinTitleRunes || titleLen > MaxTitleRunes)
             {
-                error = $"题名须为 {MinTitleRunes}～{MaxTitleRunes} 字。";
+                error = UiText.Format(UiTextIds.GAME_TACTICALPUZZLE_0041,MinTitleRunes,MaxTitleRunes);
                 return false;
             }
             if (HasForbiddenControlChar(trimmedTitle))
             {
-                error = "题名不能包含换行或控制字符。";
+                error = UiText.Get(UiTextIds.GAME_TACTICALPUZZLE_0042);
                 return false;
             }
 
             string trimmedHint = (hintText ?? "").Trim();
             if (CountTextElements(trimmedHint) > MaxHintRunes)
             {
-                error = $"提示语最多 {MaxHintRunes} 字。";
+                error = UiText.Format(UiTextIds.GAME_TACTICALPUZZLE_0043,MaxHintRunes);
                 return false;
             }
             if (HasForbiddenControlChar(trimmedHint))
             {
-                error = "提示语不能包含换行或控制字符。";
+                error = UiText.Get(UiTextIds.GAME_TACTICALPUZZLE_0044);
                 return false;
             }
 
             if ((tagMask & ~ValidTagMask) != 0u)
             {
-                error = "存在无效的标签选项。";
+                error = UiText.Get(UiTextIds.GAME_TACTICALPUZZLE_0045);
                 return false;
             }
             if (PopCountTags(tagMask) > MaxTagsSelected)
             {
-                error = $"每道残局最多选择 {MaxTagsSelected} 个标签。";
+                error = UiText.Format(UiTextIds.GAME_TACTICALPUZZLE_0046,MaxTagsSelected);
                 return false;
             }
 
@@ -259,63 +260,63 @@ namespace MmorpgClient.Game.TacticalPuzzle
         {
             if (spec == null)
             {
-                error = "残局盘面不能为空。";
+                error = UiText.Get(UiTextIds.GAME_TACTICALPUZZLE_0047);
                 return false;
             }
             if (spec.RoundLimit < MinRoundLimit || spec.RoundLimit > MaxRoundLimit)
             {
-                error = $"回合上限须在 {MinRoundLimit}～{MaxRoundLimit} 回合之间。";
+                error = UiText.Format(UiTextIds.GAME_TACTICALPUZZLE_0048,MinRoundLimit,MaxRoundLimit);
                 return false;
             }
             if (!IsAllowedCharacterPreset(spec.CharacterPresetId))
             {
-                error = "请选择有效的我方人物预设（破阵 / 控场 / 守心）。";
+                error = UiText.Get(UiTextIds.GAME_TACTICALPUZZLE_0049);
                 return false;
             }
             if (!IsAllowedPetPreset(spec.PetPresetId))
             {
-                error = "请选择有效的我方灵宠预设。";
+                error = UiText.Get(UiTextIds.GAME_TACTICALPUZZLE_0050);
                 return false;
             }
             if (!IsAllowedFormation(spec.FormationId))
             {
-                error = "请选择有效的阵法。";
+                error = UiText.Get(UiTextIds.GAME_TACTICALPUZZLE_0051);
                 return false;
             }
             if (spec.PlayerInitialHpPct < MinPlayerHpPct || spec.PlayerInitialHpPct > MaxPlayerHpPct)
             {
-                error = $"我方初始气血须在 {MinPlayerHpPct}%～{MaxPlayerHpPct}% 之间。";
+                error = UiText.Format(UiTextIds.GAME_TACTICALPUZZLE_0052,MinPlayerHpPct,MaxPlayerHpPct);
                 return false;
             }
             if (spec.PlayerInitialMpPct < MinPlayerMpPct || spec.PlayerInitialMpPct > MaxPlayerMpPct)
             {
-                error = $"我方初始法力须在 {MinPlayerMpPct}%～{MaxPlayerMpPct}% 之间。";
+                error = UiText.Format(UiTextIds.GAME_TACTICALPUZZLE_0053,MinPlayerMpPct,MaxPlayerMpPct);
                 return false;
             }
             if (spec.PlayerInitialShieldPct > MaxPlayerShieldPct)
             {
-                error = $"我方初始护盾不能超过 {MaxPlayerShieldPct}%。";
+                error = UiText.Format(UiTextIds.GAME_TACTICALPUZZLE_0054,MaxPlayerShieldPct);
                 return false;
             }
             if (spec.PlayerInitialDebuffKind > MaxPlayerDebuffKind)
             {
-                error = "我方开场不利状态无效。";
+                error = UiText.Get(UiTextIds.GAME_TACTICALPUZZLE_0055);
                 return false;
             }
             int leylineVal = (int)spec.LeylineElement;
             if (leylineVal < 0 || leylineVal > 5)
             {
-                error = "场上五行灵脉阵眼配置无效。";
+                error = UiText.Get(UiTextIds.GAME_TACTICALPUZZLE_0056);
                 return false;
             }
             if (!IsAllowedPresetSkill(spec.CharacterPresetId, spec.PetPresetId, spec.BannedSkillId))
             {
-                error = "本局禁招须属于当前选定人宠预设携带的技能。";
+                error = UiText.Get(UiTextIds.GAME_TACTICALPUZZLE_0057);
                 return false;
             }
             if (spec.Enemies == null || spec.Enemies.Count < MinEnemies || spec.Enemies.Count > MaxEnemies)
             {
-                error = $"敌方人数须在 {MinEnemies}～{MaxEnemies} 名之间。";
+                error = UiText.Format(UiTextIds.GAME_TACTICALPUZZLE_0058,MinEnemies,MaxEnemies);
                 return false;
             }
             for (int i = 0; i < spec.Enemies.Count; i++)
@@ -323,27 +324,27 @@ namespace MmorpgClient.Game.TacticalPuzzle
                 var enemy = spec.Enemies[i];
                 if (enemy == null || !IsAllowedMonster(enemy.MonsterTableId))
                 {
-                    error = $"第 {i + 1} 名敌方模板无效。";
+                    error = UiText.Format(UiTextIds.GAME_TACTICALPUZZLE_0059,i + 1);
                     return false;
                 }
                 if (enemy.InitialHpPct < MinEnemyHpPct || enemy.InitialHpPct > MaxEnemyHpPct)
                 {
-                    error = $"第 {i + 1} 名敌方血量须在 {MinEnemyHpPct}%～{MaxEnemyHpPct}% 之间。";
+                    error = UiText.Format(UiTextIds.GAME_TACTICALPUZZLE_0060,i + 1,MinEnemyHpPct,MaxEnemyHpPct);
                     return false;
                 }
                 if (enemy.InitialShieldPct > MaxEnemyShieldPct)
                 {
-                    error = $"第 {i + 1} 名敌方护盾不能超过 {MaxEnemyShieldPct}%。";
+                    error = UiText.Format(UiTextIds.GAME_TACTICALPUZZLE_0061,i + 1,MaxEnemyShieldPct);
                     return false;
                 }
                 if (enemy.SpeedDeltaPct < MinEnemySpeedDeltaPct || enemy.SpeedDeltaPct > MaxEnemySpeedDeltaPct)
                 {
-                    error = $"第 {i + 1} 名敌方速度修正须在 {MinEnemySpeedDeltaPct}%～+{MaxEnemySpeedDeltaPct}% 之间。";
+                    error = UiText.Format(UiTextIds.GAME_TACTICALPUZZLE_0062,i + 1,MinEnemySpeedDeltaPct,MaxEnemySpeedDeltaPct);
                     return false;
                 }
                 if (enemy.InitialBuffKind > MaxEnemyBuffKind)
                 {
-                    error = $"第 {i + 1} 名敌方开场增益无效。";
+                    error = UiText.Format(UiTextIds.GAME_TACTICALPUZZLE_0063,i + 1);
                     return false;
                 }
             }
@@ -357,12 +358,12 @@ namespace MmorpgClient.Game.TacticalPuzzle
         {
             return tab switch
             {
-                Match.TacticalPuzzleListTab.Hot => "精选热门",
-                Match.TacticalPuzzleListTab.Newest => "最新奇局",
-                Match.TacticalPuzzleListTab.Hardest => "烧脑难关",
-                Match.TacticalPuzzleListTab.MyCreated => "我的创作",
-                Match.TacticalPuzzleListTab.MyCleared => "我已破局",
-                _ => "精选热门",
+                Match.TacticalPuzzleListTab.Hot => UiText.Get(UiTextIds.GAME_TACTICALPUZZLE_0064),
+                Match.TacticalPuzzleListTab.Newest => UiText.Get(UiTextIds.GAME_TACTICALPUZZLE_0065),
+                Match.TacticalPuzzleListTab.Hardest => UiText.Get(UiTextIds.GAME_TACTICALPUZZLE_0066),
+                Match.TacticalPuzzleListTab.MyCreated => UiText.Get(UiTextIds.GAME_TACTICALPUZZLE_0067),
+                Match.TacticalPuzzleListTab.MyCleared => UiText.Get(UiTextIds.GAME_TACTICALPUZZLE_0068),
+                _ => UiText.Get(UiTextIds.GAME_TACTICALPUZZLE_0064),
             };
         }
 
@@ -370,10 +371,10 @@ namespace MmorpgClient.Game.TacticalPuzzle
         {
             return presetId switch
             {
-                101u => "破阵金锋",
-                102u => "控场青木",
-                103u => "守心玄水",
-                _ => $"人物#{presetId}",
+                101u => UiText.Get(UiTextIds.GAME_TACTICALPUZZLE_0069),
+                102u => UiText.Get(UiTextIds.GAME_TACTICALPUZZLE_0070),
+                103u => UiText.Get(UiTextIds.GAME_TACTICALPUZZLE_0071),
+                _ => UiText.Format(UiTextIds.GAME_TACTICALPUZZLE_0072,presetId),
             };
         }
 
@@ -381,11 +382,11 @@ namespace MmorpgClient.Game.TacticalPuzzle
         {
             return presetId switch
             {
-                0u => "单人无宠",
-                201u => "破甲 · 绯耳灵",
-                202u => "灵咒 · 绛铃",
-                203u => "护主 · 苍嶂麟",
-                _ => $"灵宠#{presetId}",
+                0u => UiText.Get(UiTextIds.GAME_TACTICALPUZZLE_0073),
+                201u => UiText.Get(UiTextIds.GAME_TACTICALPUZZLE_0074),
+                202u => UiText.Get(UiTextIds.GAME_TACTICALPUZZLE_0075),
+                203u => UiText.Get(UiTextIds.GAME_TACTICALPUZZLE_0076),
+                _ => UiText.Format(UiTextIds.GAME_CORELOOP_0389,presetId),
             };
         }
 
@@ -393,13 +394,13 @@ namespace MmorpgClient.Game.TacticalPuzzle
         {
             return formationId switch
             {
-                0u => "无阵",
-                1u => "天覆阵",
-                2u => "地载阵",
-                3u => "风扬阵",
-                4u => "云垂阵",
-                5u => "虎翼阵",
-                _ => $"阵法#{formationId}",
+                0u => UiText.Get(UiTextIds.GAME_TACTICALPUZZLE_0077),
+                1u => UiText.Get(UiTextIds.GAME_CORELOOP_0309),
+                2u => UiText.Get(UiTextIds.GAME_CORELOOP_0311),
+                3u => UiText.Get(UiTextIds.GAME_CORELOOP_0313),
+                4u => UiText.Get(UiTextIds.GAME_CORELOOP_0315),
+                5u => UiText.Get(UiTextIds.GAME_CORELOOP_0317),
+                _ => UiText.Format(UiTextIds.GAME_TACTICALPUZZLE_0078,formationId),
             };
         }
 
@@ -407,11 +408,11 @@ namespace MmorpgClient.Game.TacticalPuzzle
         {
             return kind switch
             {
-                0u => "无不利状态",
-                1u => "卸力（物攻降）",
-                2u => "破甲（防御降）",
-                3u => "玄毒（回合损血）",
-                _ => $"状态#{kind}",
+                0u => UiText.Get(UiTextIds.GAME_TACTICALPUZZLE_0079),
+                1u => UiText.Get(UiTextIds.GAME_TACTICALPUZZLE_0080),
+                2u => UiText.Get(UiTextIds.GAME_TACTICALPUZZLE_0081),
+                3u => UiText.Get(UiTextIds.GAME_TACTICALPUZZLE_0082),
+                _ => UiText.Format(UiTextIds.GAME_TACTICALPUZZLE_0083,kind),
             };
         }
 
@@ -419,13 +420,13 @@ namespace MmorpgClient.Game.TacticalPuzzle
         {
             return monsterId switch
             {
-                311u => "残局演武卫",
-                312u => "破阵甲士",
-                313u => "玄盾守将",
-                314u => "炽炎术傀",
-                315u => "玄水灵傀",
-                316u => "疾风剑傀",
-                _ => $"演武敌#{monsterId}",
+                311u => UiText.Get(UiTextIds.GAME_TACTICALPUZZLE_0084),
+                312u => UiText.Get(UiTextIds.GAME_TACTICALPUZZLE_0085),
+                313u => UiText.Get(UiTextIds.GAME_TACTICALPUZZLE_0086),
+                314u => UiText.Get(UiTextIds.GAME_TACTICALPUZZLE_0087),
+                315u => UiText.Get(UiTextIds.GAME_TACTICALPUZZLE_0088),
+                316u => UiText.Get(UiTextIds.GAME_TACTICALPUZZLE_0089),
+                _ => UiText.Format(UiTextIds.GAME_TACTICALPUZZLE_0090,monsterId),
             };
         }
 
@@ -433,12 +434,12 @@ namespace MmorpgClient.Game.TacticalPuzzle
         {
             return kind switch
             {
-                0u => "无增益",
-                1u => "固守（双防升）",
-                2u => "疾风（先手加速）",
-                3u => "狂怒（攻伤升）",
-                4u => "反震（物理反伤）",
-                _ => $"增益#{kind}",
+                0u => UiText.Get(UiTextIds.GAME_TACTICALPUZZLE_0091),
+                1u => UiText.Get(UiTextIds.GAME_TACTICALPUZZLE_0092),
+                2u => UiText.Get(UiTextIds.GAME_TACTICALPUZZLE_0093),
+                3u => UiText.Get(UiTextIds.GAME_TACTICALPUZZLE_0094),
+                4u => UiText.Get(UiTextIds.GAME_TACTICALPUZZLE_0095),
+                _ => UiText.Format(UiTextIds.GAME_TACTICALPUZZLE_0096,kind),
             };
         }
 
@@ -458,10 +459,10 @@ namespace MmorpgClient.Game.TacticalPuzzle
 
         public static string FormatClearRate(uint attempts, uint clears)
         {
-            if (attempts == 0u) return "待首破";
+            if (attempts == 0u) return UiText.Get(UiTextIds.GAME_TACTICALPUZZLE_0097);
             uint clampedClears = Math.Min(clears, attempts);
             int pct = (int)Math.Round(clampedClears * 100.0 / attempts);
-            return $"破局率 {pct}%（{clampedClears}/{attempts}）";
+            return UiText.Format(UiTextIds.GAME_TACTICALPUZZLE_0098,pct,clampedClears,attempts);
         }
 
         public static string DeriveHonorTitle(uint tier, string serverTitle = null)
@@ -469,24 +470,24 @@ namespace MmorpgClient.Game.TacticalPuzzle
             if (!string.IsNullOrWhiteSpace(serverTitle)) return serverTitle.Trim();
             return tier switch
             {
-                >= 3u => "万象棋圣",
-                2u => "奇局宗师",
-                1u => "破局国手",
-                _ => "残局初窥",
+                >= 3u => UiText.Get(UiTextIds.GAME_TACTICALPUZZLE_0099),
+                2u => UiText.Get(UiTextIds.GAME_TACTICALPUZZLE_0100),
+                1u => UiText.Get(UiTextIds.GAME_TACTICALPUZZLE_0101),
+                _ => UiText.Get(UiTextIds.GAME_TACTICALPUZZLE_0102),
             };
         }
 
         public static string DescribeSpecBrief(global::TacticalPuzzleSpec spec)
         {
-            if (spec == null) return "标准公平模板";
-            string pet = spec.PetPresetId == 0u ? "无宠" : PetPresetName(spec.PetPresetId);
+            if (spec == null) return UiText.Get(UiTextIds.GAME_TACTICALPUZZLE_0103);
+            string pet = spec.PetPresetId == 0u ? UiText.Get(UiTextIds.GAME_TACTICALPUZZLE_0104) : PetPresetName(spec.PetPresetId);
             int enemies = spec.Enemies?.Count ?? 0;
             string extra = "";
             if (spec.LeylineElement != TournamentLeylineElement.TournamentLeylineUnspecified)
                 extra += " · " + LeylineName(spec.LeylineElement);
             if (spec.BannedSkillId != 0u)
-                extra += " · 禁:" + PresetSkillName(spec.BannedSkillId);
-            return $"{spec.RoundLimit}回合 · {CharacterPresetName(spec.CharacterPresetId)}/{pet} · {FormationName(spec.FormationId)} · {enemies}敌{extra}";
+                extra += UiText.Get(UiTextIds.GAME_TACTICALPUZZLE_0105) + PresetSkillName(spec.BannedSkillId);
+            return UiText.Format(UiTextIds.GAME_TACTICALPUZZLE_0106,spec.RoundLimit,CharacterPresetName(spec.CharacterPresetId),pet,FormationName(spec.FormationId),enemies,extra);
         }
 
         // ── 世界聊天残局约战卡 #PUZ:<puzzle_id># ─────────────────
@@ -494,19 +495,19 @@ namespace MmorpgClient.Game.TacticalPuzzle
         public static string FormatChatShareDraft(Match.TacticalPuzzleSummaryView puzzle)
         {
             if (puzzle == null || puzzle.PuzzleId == 0ul) return "";
-            string title = string.IsNullOrWhiteSpace(puzzle.Title) ? $"残局#{puzzle.PuzzleId}" : puzzle.Title.Trim();
+            string title = string.IsNullOrWhiteSpace(puzzle.Title) ? UiText.Format(UiTextIds.UI_TACTICALPUZZLE_0005,puzzle.PuzzleId) : puzzle.Title.Trim();
             uint rounds = puzzle.Spec?.RoundLimit ?? 0u;
-            string roundPart = rounds > 0u ? $"{rounds}回合内破局" : "公平残局";
-            string bestPart = puzzle.GlobalBestRounds > 0u ? $" · 最快{puzzle.GlobalBestRounds}回合" : "";
-            return $"【万象残局】「{title}」（{roundPart}{bestPart}），来试试能破否？{ChatCardPrefix}{puzzle.PuzzleId}{ChatCardSuffix}";
+            string roundPart = rounds > 0u ? UiText.Format(UiTextIds.GAME_TACTICALPUZZLE_0107,rounds) : UiText.Get(UiTextIds.GAME_TACTICALPUZZLE_0108);
+            string bestPart = puzzle.GlobalBestRounds > 0u ? UiText.Format(UiTextIds.GAME_TACTICALPUZZLE_0109,puzzle.GlobalBestRounds) : "";
+            return UiText.Format(UiTextIds.GAME_TACTICALPUZZLE_0110,title,roundPart,bestPart,ChatCardPrefix,puzzle.PuzzleId,ChatCardSuffix);
         }
 
         public static string FormatChatShareDraftFromContext(global::TacticalPuzzleBattleContext ctx, uint clearedRounds)
         {
             if (ctx == null || ctx.PuzzleId == 0ul) return "";
-            string title = string.IsNullOrWhiteSpace(ctx.PuzzleTitle) ? $"残局#{ctx.PuzzleId}" : ctx.PuzzleTitle.Trim();
-            string roundPart = clearedRounds > 0u ? $"我用{clearedRounds}回合破局" : "公平残局";
-            return $"【万象残局】「{title}」{roundPart}，道友敢来破阵吗？{ChatCardPrefix}{ctx.PuzzleId}{ChatCardSuffix}";
+            string title = string.IsNullOrWhiteSpace(ctx.PuzzleTitle) ? UiText.Format(UiTextIds.UI_TACTICALPUZZLE_0005,ctx.PuzzleId) : ctx.PuzzleTitle.Trim();
+            string roundPart = clearedRounds > 0u ? UiText.Format(UiTextIds.GAME_TACTICALPUZZLE_0111,clearedRounds) : UiText.Get(UiTextIds.GAME_TACTICALPUZZLE_0108);
+            return UiText.Format(UiTextIds.GAME_TACTICALPUZZLE_0112,title,roundPart,ChatCardPrefix,ctx.PuzzleId,ChatCardSuffix);
         }
 
         public static bool TryParsePuzzleCardId(string messageText, out ulong puzzleId)
@@ -542,18 +543,18 @@ namespace MmorpgClient.Game.TacticalPuzzle
         {
             return tipId switch
             {
-                16064u => "该残局不存在或已被作者删除。",
-                16065u => "仅出题作者可编辑或删除该残局。",
-                16066u => $"每位道友最多保存 {MaxPuzzlesPerAuthor} 道残局，请先删去旧题。",
-                16067u => "残局盘面配置超出允许范围，请检查后重试。",
-                16068u => "题名或提示语未通过内容安全审核，请修改后重试。",
-                16069u => "该残局尚未完成作者自证发布，暂不可公开挑战。",
-                16070u => "不能给自己的残局点赞。",
-                16071u => "请先亲手破局通关后，再为这道好题点赞。",
-                16072u => "该残局的标准解法录像暂不可用。",
-                16004u => "服务繁忙，请稍后重试。",
-                1008u => "操作太频繁，请稍候再试。",
-                _ => $"操作未能完成（错误码 {tipId}）。",
+                16064u => UiText.Get(UiTextIds.GAME_TACTICALPUZZLE_0113),
+                16065u => UiText.Get(UiTextIds.GAME_TACTICALPUZZLE_0114),
+                16066u => UiText.Format(UiTextIds.GAME_TACTICALPUZZLE_0115,MaxPuzzlesPerAuthor),
+                16067u => UiText.Get(UiTextIds.GAME_TACTICALPUZZLE_0116),
+                16068u => UiText.Get(UiTextIds.GAME_TACTICALPUZZLE_0117),
+                16069u => UiText.Get(UiTextIds.GAME_TACTICALPUZZLE_0118),
+                16070u => UiText.Get(UiTextIds.GAME_TACTICALPUZZLE_0119),
+                16071u => UiText.Get(UiTextIds.GAME_TACTICALPUZZLE_0120),
+                16072u => UiText.Get(UiTextIds.GAME_TACTICALPUZZLE_0121),
+                16004u => UiText.Get(UiTextIds.GAME_BATTLESCRIPTS_0027),
+                1008u => UiText.Get(UiTextIds.GAME_TACTICALPUZZLE_0122),
+                _ => UiText.Format(UiTextIds.GAME_TACTICALPUZZLE_0123,tipId),
             };
         }
     }

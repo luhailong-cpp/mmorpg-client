@@ -328,7 +328,7 @@ namespace MmorpgClient.Game.Sync
                 if (now - _lastSendAt >= StalePushHorizonSeconds) _pushesReceived = _requestsSent;
                 _fullPullRequired = _requestsSent > _pushesReceived;
                 _record = LoadRecord(player);
-                Log(_fullPullRequired ? "落地:上一次的摘要请求可能晚到,本次全量拉" : "落地:准备取摘要");
+                Log(_fullPullRequired ? UiText.Get(UiTextIds.GAME_SYNC_0003) : UiText.Get(UiTextIds.GAME_SYNC_0004));
             }
             if (hadState) Changed?.Invoke();
         }
@@ -358,7 +358,7 @@ namespace MmorpgClient.Game.Sync
             ++_failures;
             float backoff = RetryBackoffSeconds[Math.Min(_failures, RetryBackoffSeconds.Length) - 1];
             _nextAttemptAt = now + backoff;
-            Log($"取摘要失败({reason}),{backoff:0} 秒后重试");
+            Log(UiText.Format(UiTextIds.GAME_SYNC_0005,reason,backoff));
             // 本次落地还没有任何摘要:先按全量拉处理,不让消费者干等。连到尚未实现摘要的服务端(Java 版待做,设计 §11)
             // 时功能就退化成每次落地全量拉。只在第一次失败时标脏,之后重试再失败不重复通知;重试拿到摘要时按摘要重算。
             if (!_dirtyValid) MarkAllDirty(versionsKnown: false);
@@ -389,7 +389,7 @@ namespace MmorpgClient.Game.Sync
             if (_player == 0 || _hasDigest || _sentThisLanding == 0
                 || _stampPlayer != _player || !ReferenceEquals(_stampConnection, _connection))
             {
-                Log("丢弃不属于本次落地请求的摘要推送");
+                Log(UiText.Get(UiTextIds.GAME_SYNC_0006));
                 return;
             }
             SyncDigestS2C digest = null;
@@ -400,7 +400,7 @@ namespace MmorpgClient.Game.Sync
             catch (InvalidProtocolBufferException ex)
             {
                 // 坏包按「摘要不可用」处理(全量拉,只会多拉);推送是至多一次的,异常抛出去会打断收包循环。
-                Log($"摘要推送无法解析,按摘要不可用处理: {ex.Message}");
+                Log(UiText.Format(UiTextIds.GAME_SYNC_0007,ex.Message));
             }
             _awaiting = false;
             _failures = 0;
@@ -416,7 +416,7 @@ namespace MmorpgClient.Game.Sync
             if (digest == null || digest.Status != SyncDigestStatus.Ok)
             {
                 // 摘要不可用(Redis 不可用 / 命令未发出 / 应答畸形):所有域全量拉,该玩家缓存整份作废(设计 §4.3 第 3 条)。
-                Log("摘要不可用,全部域重新拉取");
+                Log(UiText.Get(UiTextIds.GAME_SYNC_0008));
                 _record = null;
                 DeleteRecord(_player);
                 MarkAllDirty(versionsKnown: false);
@@ -448,7 +448,7 @@ namespace MmorpgClient.Game.Sync
                     _dirty[domain] = version;
             }
             MarkConsumersPending();
-            Log(fullPull ? "摘要已到,全部域重新拉取" : $"摘要已到,{_dirty.Count} 个域需要拉取");
+            Log(fullPull ? UiText.Get(UiTextIds.GAME_SYNC_0009) : UiText.Format(UiTextIds.GAME_SYNC_0010,_dirty.Count));
         }
 
         private void MarkAllDirty(bool versionsKnown)
@@ -496,7 +496,7 @@ namespace MmorpgClient.Game.Sync
                 catch (Exception ex)
                 {
                     // 一个消费者出错不影响别的域;脏标保留,下次落地或打开面板再拉。
-                    Log($"域 {consumer.Domain} 的消费者处理标脏时出错: {ex.Message}");
+                    Log(UiText.Format(UiTextIds.GAME_SYNC_0011,consumer.Domain,ex.Message));
                 }
             }
         }
@@ -506,21 +506,21 @@ namespace MmorpgClient.Game.Sync
         private SyncDigestRecord LoadRecord(ulong player)
         {
             try { return _store.Load(player); }
-            catch (Exception ex) { Log($"读取摘要缓存失败,按无缓存处理: {ex.Message}"); return null; }
+            catch (Exception ex) { Log(UiText.Format(UiTextIds.GAME_SYNC_0012,ex.Message)); return null; }
         }
 
         private void SaveRecord()
         {
             if (_record == null || _player == 0) return;
             try { _store.Save(_player, _record); }
-            catch (Exception ex) { Log($"写入摘要缓存失败: {ex.Message}"); }
+            catch (Exception ex) { Log(UiText.Format(UiTextIds.GAME_SYNC_0013,ex.Message)); }
         }
 
         private void DeleteRecord(ulong player)
         {
             if (player == 0) return;
             try { _store.Delete(player); }
-            catch (Exception ex) { Log($"清除摘要缓存失败: {ex.Message}"); }
+            catch (Exception ex) { Log(UiText.Format(UiTextIds.GAME_SYNC_0014,ex.Message)); }
         }
 
         private void Log(string message) => _log?.Invoke(message);

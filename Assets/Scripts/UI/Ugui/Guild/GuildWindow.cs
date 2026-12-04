@@ -869,7 +869,8 @@ namespace MmorpgClient.UI.Ugui.Guild
         //     按钮 482..546,页脚 564..610(正好贴到正文区底部,与捐献页页脚同几何)。
         //   · 历练卡片(B6b)没有多余的一行可用:有在途状态时"我的状态"的第二行写它的短结论(TrialLine,最长 9 个汉字),
         //     完整的一句(带人名的原因)写在底部状态栏。按钮字号是 32 加粗,352 宽的按钮文字区 316,标签都在 6 个汉字以内。
-        private static readonly string[] ActivityTitles = { UiText.Get(UiTextIds.UI_GUILD_0320), UiText.Get(UiTextIds.UI_GUILD_0321), UiText.Get(UiTextIds.UI_GUILD_0322) };
+        private static readonly UiLocalizationCache<string[]> __ActivityTitlesLocCache = new UiLocalizationCache<string[]>(() => new string[] { UiText.Get(UiTextIds.UI_GUILD_0320), UiText.Get(UiTextIds.UI_GUILD_0321), UiText.Get(UiTextIds.UI_GUILD_0322) });
+        private static string[] ActivityTitles => __ActivityTitlesLocCache.Value;
         private static readonly string[] ActivityIcons = { "lantern", "crest", "sword" };
 
         private void RenderActivities()

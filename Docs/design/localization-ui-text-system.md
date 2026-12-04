@@ -65,4 +65,4 @@
 
 - **配置表多语言自动叠加**：`TableLocalizationApplier.EnsureRegistered()` 在 `ClientLocalizationBootstrap.EnsureLoaded(...)` 启动时自动注册，启动与热切语种时无反射地将 `locale_<lang>.pb` 中 46 张业务配置表的 1,797 个多语言字段叠加生效，切回中文自动还原。
 - **服务端系统邮件与全服公告**：`UiText.ResolveServerText(raw, allowLocalizedToken)` 解析 `@@i18n:<id>|<args>` 与 `@@i18n:tbl:<Table>:<rowId>:<field>` 令牌；`MailClient` / `MailUiRoot` / `SocialState` / `SocialUiRoot` 已接入并监听 `UiText.LanguageChanged` 实时刷新；普通玩家聊天强制 `allowLocalizedToken: false` 防伪造。
-- **客户端批量抽取工具**：`tools/LocalizationExtractor.cs` + `tools/run_localization_extractor.ps1` 已自动迁移 270 个 C# 文件中的 10,625 处中文硬编码；待其他并行分支合入后可再次执行 `pwsh -File tools/run_localization_extractor.ps1 --apply` 一键清理剩余文件。
+- **客户端批量抽取工具**：`tools/LocalizationExtractor.cs` + `tools/run_localization_extractor.ps1` 已完成全客户端（270 + 25 个文件）硬编码中文抽取清理，`Assets/Scripts/UI/` 玩家可见显示文案已全部改为读表；烘焙预制体 `QdaoServerSelect.prefab` 由 `QdaoServerSelectView.Localization.cs` 在启动与热切语种时全量同步读表；39 处 `static readonly` 静态目录表已改为 `UiLocalizationCache<T>` 零分配热切缓存；登录设置与主城设置面板均已提供「简体中文 / English」即时切换入口，英文包达成 100% 覆盖（UI 9,475/9,475、Tip 624/624、配置表 1,797/1,797）。

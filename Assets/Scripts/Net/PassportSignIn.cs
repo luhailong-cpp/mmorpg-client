@@ -6,6 +6,7 @@ using UnityEngine;
 using UnityEngine.Networking;
 #if UNITY_STANDALONE || UNITY_EDITOR
 using System.Net;
+using MmorpgClient.Localization;
 #endif
 
 namespace MmorpgClient.Net
@@ -35,10 +36,7 @@ namespace MmorpgClient.Net
             + "h1{margin:0 0 12px;font-size:22px;}p{margin:0;font-size:15px;opacity:.88;}"
             + "</style></head><body><div class=\"card\"><h1>通行证授权已完成</h1>"
             + "<p>请切回游戏继续，本页面可直接关闭。</p></div></body></html>";
-        private const string StaleCallbackHtml =
-            "<!DOCTYPE html><html lang=\"zh-CN\"><head><meta charset=\"utf-8\"><title>官方通行证</title></head>"
-            + "<body style=\"font-family:sans-serif;text-align:center;padding-top:20vh\">"
-            + "<h1>该授权页已过期</h1><p>请切回游戏，按游戏内提示重新打开授权页。</p></body></html>";
+        private static string StaleCallbackHtml => UiText.Get(UiTextIds.NET_PASSPORTSIGNIN_0001);
 
         private static PassportSignIn _instance;
 

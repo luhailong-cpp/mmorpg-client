@@ -25,8 +25,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
         /// 放不下进临时格,两个都放不下改投邮件;邮件也接不住时(待寄队列满等)那一局的结算整笔延后,
         /// 玩家从临时格取回、腾出位置之后自动补发。
         /// </summary>
-        public const string FullExplanation = "临时格已满。新的战斗掉落若人物背包也放不下，将改由邮件发放；"
-            + "邮件暂时无法发出时，那一局的结算会延后，取回物品腾出空间后自动补发。";
+        public static string FullExplanation => UiText.Get(UiTextIds.UI_GAMEPLAY_1232);
 
         /// <summary>临时格由不满变满时的飘字(每次只提示一次)。</summary>
         public static string FullToast => UiText.Get(UiTextIds.UI_GAMEPLAY_1101);

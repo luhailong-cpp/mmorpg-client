@@ -9,6 +9,7 @@ using MmorpgClient.Game.Battle.Presentation;
 using MmorpgClient.Game.Ranked;
 // UI 图统一显式使用 UnityEngine.UI.Image。
 using Image = UnityEngine.UI.Image;
+using MmorpgClient.Localization;
 
 namespace MmorpgClient.UI.Ugui.Battle
 {
@@ -182,7 +183,7 @@ namespace MmorpgClient.UI.Ugui.Battle
         private readonly Image _tacticalPingIcon;
         private readonly TMP_Text _tacticalPingLabel;
         private bool _coreTargetMarked;
-        private string _coreTargetLabelText = "重击目标";
+        private string _coreTargetLabelText = UiText.Get(UiTextIds.UI_BATTLE_0231);
         private bool _coreGuardMarked;
         private readonly List<GameObject> _buffIcons = new List<GameObject>();
         private readonly object _idleToken = new object(); // idle 独立 tween 目标,可单独 Kill
@@ -365,7 +366,7 @@ namespace MmorpgClient.UI.Ugui.Battle
                 _coreTargetMarker.preserveAspect = true;
                 _coreTargetMarker.color = Color.white;
                 _coreTargetLabel = QdaoUguiFactory.CreateText("CoreTelegraphTargetLabel", _plate,
-                    barX + BarWidth * 0.5f - 48f, -5f, 96f, 18f, "重击目标", 13f, QdaoUguiTheme.Html("#FFF3D6"), TextAlignmentOptions.Center);
+                    barX + BarWidth * 0.5f - 48f, -5f, 96f, 18f, UiText.Get(UiTextIds.UI_BATTLE_0231), 13f, QdaoUguiTheme.Html("#FFF3D6"), TextAlignmentOptions.Center);
                 _coreTargetLabel.enableAutoSizing = true;
                 _coreTargetLabel.fontSizeMin = 10f;
                 _coreTargetLabel.fontSizeMax = 13f;
@@ -376,7 +377,7 @@ namespace MmorpgClient.UI.Ugui.Battle
                     barX - 38f, 8f, 28f, 28f, coreBadge);
                 _coreTargetMarker.color = QdaoUguiTheme.Html("#B34337");
                 _coreTargetLabel = QdaoUguiFactory.CreateText("CoreTelegraphTargetLabel", _plate,
-                    barX - 4f, 6f, BarWidth + 8f, 24f, "重击目标", 16f, QdaoUguiTheme.Html("#FFE6C8"), TextAlignmentOptions.Center);
+                    barX - 4f, 6f, BarWidth + 8f, 24f, UiText.Get(UiTextIds.UI_BATTLE_0231), 16f, QdaoUguiTheme.Html("#FFE6C8"), TextAlignmentOptions.Center);
             }
             _coreTargetMarker.raycastTarget = false;
             _coreTargetMarker.gameObject.SetActive(false);
@@ -587,11 +588,11 @@ namespace MmorpgClient.UI.Ugui.Battle
             }
 
             string name = string.IsNullOrEmpty(state.Name)
-                ? (IsMonster ? $"怪物{state.MonsterTableId}" : IsPet ? $"宝宝{state.PetTableId}" : $"玩家{state.ActorId}")
+                ? (IsMonster ? UiText.Format(UiTextIds.UI_BATTLE_0301,state.MonsterTableId) : IsPet ? UiText.Format(UiTextIds.UI_BATTLE_0511,state.PetTableId) : UiText.Format(UiTextIds.COMMON_PLAYER_FALLBACK_FMT,state.ActorId))
                 : state.Name;
             if (IsMonster && state.CapturePetTableId != 0)
                 name = MmorpgClient.World.QdaoPetCatalog.Resolve(state.CapturePetTableId)?.displayName ?? name;
-            else if (IsMonster && (string.IsNullOrEmpty(state.Name) || state.Name == "野怪"))
+            else if (IsMonster && (string.IsNullOrEmpty(state.Name) || state.Name == UiText.Get(UiTextIds.UI_BATTLE_0300)))
                 name = BattleArtCatalog.ResolveMonsterDisplayName(state.MonsterTableId) ?? name;
             _name.text = IsSelf ? $"★{name}" : name;
             _name.color = NameColor(IsMonster);
@@ -615,10 +616,10 @@ namespace MmorpgClient.UI.Ugui.Battle
             if (!dead && IsDead) ReviveVisual();            // 复活(PVE 多回合复活)
             IsDead = dead;
             Fled = fled;
-            if (captured) ShowBadge("捕", BattleUiStyle.BuffCutText);
-            else if (fled) ShowBadge("逃", BattleUiStyle.BuffCutText);
-            else if (dead) ShowBadge("亡", BattleUiStyle.DamageText);
-            else if (state.IsDefending) ShowBadge("防", BattleUiStyle.WarnText);
+            if (captured) ShowBadge(UiText.Get(UiTextIds.UI_BATTLE_0512), BattleUiStyle.BuffCutText);
+            else if (fled) ShowBadge(UiText.Get(UiTextIds.UI_BATTLE_0513), BattleUiStyle.BuffCutText);
+            else if (dead) ShowBadge(UiText.Get(UiTextIds.UI_BATTLE_0514), BattleUiStyle.DamageText);
+            else if (state.IsDefending) ShowBadge(UiText.Get(UiTextIds.UI_JUBAOZHAI_0312), BattleUiStyle.WarnText);
             else HideBadge();
 
             // 人物倒地后保留模型与阵位供复生选择；宝宝死亡隐藏，但逻辑实例仍保留。
@@ -700,7 +701,7 @@ namespace MmorpgClient.UI.Ugui.Battle
         {
             IsDead = true;
             KillActionTweens();
-            ShowBadge("亡", BattleUiStyle.DamageText);
+            ShowBadge(UiText.Get(UiTextIds.UI_BATTLE_0514), BattleUiStyle.DamageText);
             if (_group != null) _group.alpha = IsPet ? 0f : 1f;
             if (_body != null) _body.color = new Color(0.45f, 0.45f, 0.5f, 1f);
             _skeletalRig?.SetTint(new Color(0.45f, 0.45f, 0.5f, 1f));
@@ -1094,7 +1095,7 @@ namespace MmorpgClient.UI.Ugui.Battle
         {
             if (_root == null || IsDead) return;
             BeginAction();
-            ShowBadge("防", BattleUiStyle.WarnText);
+            ShowBadge(UiText.Get(UiTextIds.UI_JUBAOZHAI_0312), BattleUiStyle.WarnText);
             FlashTint(new Color(1f, 0.85f, 0.35f, 1f), 0.5f, 0.9f);
             Tween(0f, 1f, 0.12f, RealtimeEase.QuadOut, t =>
             {
@@ -1141,7 +1142,7 @@ namespace MmorpgClient.UI.Ugui.Battle
                 }, () =>
                 {
                     Fled = true;
-                    ShowBadge("逃", BattleUiStyle.BuffCutText);
+                    ShowBadge(UiText.Get(UiTextIds.UI_BATTLE_0513), BattleUiStyle.BuffCutText);
                     if (_root != null) _root.anchoredPosition = basePos;
                     if (_group != null) _group.alpha = 0.4f;
                     RealtimeTween.Kill(_idleToken);
@@ -1890,7 +1891,7 @@ namespace MmorpgClient.UI.Ugui.Battle
                 bool charging = !deadOrFled && summary.IsCharging;
                 _chargePlate.gameObject.SetActive(charging);
                 if (charging && _chargeLabel != null)
-                    _chargeLabel.text = $"蓄力中 · {summary.ChargingSkillName}";
+                    _chargeLabel.text = UiText.Format(UiTextIds.UI_BATTLE_0261,summary.ChargingSkillName);
             }
             if (shieldLayoutChanged) LayoutOverhead();
         }

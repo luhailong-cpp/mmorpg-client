@@ -35,10 +35,7 @@ namespace MmorpgClient.UI.Ugui
         private bool _entryNoticeOpen;
 
         // 冷静期按负责人定案的 7 天写(§9);服务端改 AccountDirectory.DeletionCoolingOff 时这里同步。完成时刻以应答为准。
-        private const string AccountDeletionTerms =
-            "注销后将删除：账号、名下全部角色及其存档、好友关系、帮会成员身份、邮件等游戏数据。\n" +
-            "将保留：支付订单与防欺诈所需的交易记录（按法规与安全要求留存）；聊天消息在 30 天内随有效期自动清除。\n" +
-            "提交后有 7 天冷静期，期满自动完成注销，完成后无法恢复；冷静期内重新登录即可撤销注销。";
+        private static string AccountDeletionTerms => UiText.Get(UiTextIds.UI_QDAOSERVERSELECTVIEWLOGINUTILITIES_0023);
         private static string AppleRevokeHint => UiText.Get(UiTextIds.UI_QDAOSERVERSELECTVIEWLOGINUTILITIES_0001);
 
         private bool LoginUtilityOpen => (_announcementPanel != null && _announcementPanel.gameObject.activeSelf)

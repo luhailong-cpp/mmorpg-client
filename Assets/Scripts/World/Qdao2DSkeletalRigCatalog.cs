@@ -1,4 +1,5 @@
 using UnityEngine;
+using MmorpgClient.Localization;
 
 namespace MmorpgClient.World
 {
@@ -54,15 +55,15 @@ namespace MmorpgClient.World
         {
             switch (characterId)
             {
-                case "01_sun_wukong": return "孙悟空";
-                case "02_zhao_yun": return "赵云";
-                case "03_wu_song": return "武松";
-                case "04_nezha": return "哪吒";
-                case "05_tieshan_gongzhu": return "铁扇公主";
-                case "06_diao_chan": return "貂蝉";
-                case "07_hu_sanniang": return "扈三娘";
-                case "08_daji": return "苏妲己";
-                case "01_ice_sword_girl": return "冰剑少女";
+                case "01_sun_wukong": return UiText.Get(UiTextIds.WORLD_QDAO2DSKELETALRIGCATALOG_0001);
+                case "02_zhao_yun": return UiText.Get(UiTextIds.WORLD_QDAO2DSKELETALRIGCATALOG_0002);
+                case "03_wu_song": return UiText.Get(UiTextIds.WORLD_QDAO2DSKELETALRIGCATALOG_0003);
+                case "04_nezha": return UiText.Get(UiTextIds.WORLD_QDAO2DSKELETALRIGCATALOG_0004);
+                case "05_tieshan_gongzhu": return UiText.Get(UiTextIds.WORLD_QDAO2DSKELETALRIGCATALOG_0005);
+                case "06_diao_chan": return UiText.Get(UiTextIds.WORLD_QDAO2DSKELETALRIGCATALOG_0006);
+                case "07_hu_sanniang": return UiText.Get(UiTextIds.WORLD_QDAO2DSKELETALRIGCATALOG_0007);
+                case "08_daji": return UiText.Get(UiTextIds.WORLD_QDAO2DSKELETALRIGCATALOG_0008);
+                case "01_ice_sword_girl": return UiText.Get(UiTextIds.GAME_APPEARANCE_0011);
                 default: return QdaoCharacterCatalog.Find(characterId)?.Name ?? characterId;
             }
         }

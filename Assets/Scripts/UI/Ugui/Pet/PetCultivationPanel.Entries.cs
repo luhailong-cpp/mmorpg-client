@@ -18,7 +18,8 @@ namespace MmorpgClient.UI.Ugui.Pet
         private bool _entrySaving;
         private readonly List<EntryRow> _entryRows = new();
         private readonly List<Button> _entryPresetButtons = new();
-        private static readonly string[] EntryPresetNames = { UiText.Get(UiTextIds.UI_ATTRIBUTE_0007), UiText.Get(UiTextIds.UI_PET_0120), UiText.Get(UiTextIds.UI_PET_0121) };
+        private static readonly UiLocalizationCache<string[]> __EntryPresetNamesLocCache = new UiLocalizationCache<string[]>(() => new string[] { UiText.Get(UiTextIds.UI_ATTRIBUTE_0007), UiText.Get(UiTextIds.UI_PET_0120), UiText.Get(UiTextIds.UI_PET_0121) });
+        private static string[] EntryPresetNames => __EntryPresetNamesLocCache.Value;
         private Button _entryTagButton, _entryClearAll;
         private TMP_Text _entryBudget;
         private RectTransform _entryDetailDialog, _entryTagDialog;

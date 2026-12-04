@@ -29,12 +29,13 @@ namespace MmorpgClient.UI.Ugui.Rank
         /// 模式页签,从左到右。默认榜(PVP_TEAM,客户端「匹配 PVP」入口排的就是它)放最前;
         /// 1V1 / 5V5 是另外两条评分轨道,客户端暂无排队入口。
         /// </summary>
-        public static readonly IReadOnlyList<(uint BoardType, string Label)> BoardTabs = new[]
+        private static readonly UiLocalizationCache<IReadOnlyList<(uint BoardType, string Label)>> __BoardTabsLocCache = new UiLocalizationCache<IReadOnlyList<(uint BoardType, string Label)>>(() => new[]
         {
             ((uint)RankBoardType.MatchPvpTeam, UiText.Get(UiTextIds.UI_RANK_0002)),
             ((uint)RankBoardType.Match1V1, "PVP 1v1"),
             ((uint)RankBoardType.Match5V5, "PVP 5v5"),
-        };
+        });
+        public static IReadOnlyList<(uint BoardType, string Label)> BoardTabs => __BoardTabsLocCache.Value;
         private const float TabX = 56, TabY = 76, TabWidth = 176, TabHeight = 54, TabGap = 12;
 
         public event Action<uint> PageRequested;

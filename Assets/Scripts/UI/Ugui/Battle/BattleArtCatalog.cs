@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using MmorpgClient.Game.Battle.Presentation;
 using UnityEngine;
 using MmorpgClient.World;
+using MmorpgClient.Localization;
 
 namespace MmorpgClient.UI.Ugui.Battle
 {
@@ -377,21 +378,21 @@ namespace MmorpgClient.UI.Ugui.Battle
         {
             switch (monsterTableId)
             {
-                case 101: return "破阵首领";
-                case 102: return "回春护卫";
-                case 103: return "护势护卫";
-                case 104: return "灵障首领";
-                case 105: return "灵障护卫";
-                case 106: return "玄毒首领";
-                case 107: return "缚灵护卫";
-                case 109: return "破军卫";
-                case 110: return "鼓噪卫";
-                case 111: return "风眼妖尊";
-                case 112: return "疾风护卫";
-                case 113: return "水镜妖尊";
-                case 114: return "钟鼓护卫";
-                case 115: return "潮汐妖尊";
-                case 116: return "赶海护卫";
+                case 101: return UiText.Get(UiTextIds.UI_BATTLE_0474);
+                case 102: return UiText.Get(UiTextIds.GAME_CORELOOP_0043);
+                case 103: return UiText.Get(UiTextIds.GAME_CORELOOP_0047);
+                case 104: return UiText.Get(UiTextIds.UI_BATTLE_0475);
+                case 105: return UiText.Get(UiTextIds.GAME_CORELOOP_0051);
+                case 106: return UiText.Get(UiTextIds.UI_BATTLE_0476);
+                case 107: return UiText.Get(UiTextIds.UI_BATTLE_0477);
+                case 109: return UiText.Get(UiTextIds.UI_BATTLE_0478);
+                case 110: return UiText.Get(UiTextIds.UI_BATTLE_0479);
+                case 111: return UiText.Get(UiTextIds.GAME_TRIALJOURNAL_0017);
+                case 112: return UiText.Get(UiTextIds.UI_BATTLE_0480);
+                case 113: return UiText.Get(UiTextIds.GAME_TRIALJOURNAL_0018);
+                case 114: return UiText.Get(UiTextIds.UI_BATTLE_0481);
+                case 115: return UiText.Get(UiTextIds.GAME_TRIALJOURNAL_0019);
+                case 116: return UiText.Get(UiTextIds.UI_BATTLE_0482);
                 default: return null;
             }
         }
@@ -697,7 +698,7 @@ namespace MmorpgClient.UI.Ugui.Battle
             if (tex != null)
             {
                 int cellW = 48, cellH = 64;
-                string chars = "0123456789-+闪暴击";
+                string chars = UiText.Get(UiTextIds.UI_BATTLE_0483);
                 var meta = LoadJson<DigitsMeta>(DigitsMetaPath);
                 if (meta != null)
                 {

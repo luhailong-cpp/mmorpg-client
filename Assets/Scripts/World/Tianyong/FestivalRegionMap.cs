@@ -46,12 +46,13 @@ namespace MmorpgClient.World.Tianyong
     /// <summary>完整原生地区图铺在世界XZ平面上；视觉外观不会改变碰撞和场景编号。</summary>
     public static class FestivalRegionMap
     {
-        public static readonly IReadOnlyList<FestivalRegionDefinition> Regions = new[]
+        private static readonly UiLocalizationCache<IReadOnlyList<FestivalRegionDefinition>> __RegionsLocCache = new UiLocalizationCache<IReadOnlyList<FestivalRegionDefinition>>(() => new[]
         {
             new FestivalRegionDefinition(2, "penglai", UiText.Get(UiTextIds.WORLD_TIANYONG_0001), UiText.Get(UiTextIds.WORLD_TIANYONG_0002), new Vector3(220f, 0f, 170f)),
             new FestivalRegionDefinition(3, "donghai", UiText.Get(UiTextIds.GAME_GUILD_0252), UiText.Get(UiTextIds.UI_GUILD_0320), new Vector3(200f, 0f, 180f)),
             new FestivalRegionDefinition(4, "lanxian", UiText.Get(UiTextIds.WORLD_TIANYONG_0003), UiText.Get(UiTextIds.WORLD_TIANYONG_0004), new Vector3(200f, 0f, 180f)),
-        };
+        });
+        public static IReadOnlyList<FestivalRegionDefinition> Regions => __RegionsLocCache.Value;
         public const string GroundName = "FestivalRegionGround";
         public static FestivalRegionDefinition Find(uint sceneConfigId)
         {

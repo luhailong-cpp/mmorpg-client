@@ -47,8 +47,7 @@ namespace MmorpgClient.Game.Appearance
     /// </summary>
     public static class AppearanceBiographyCatalog
     {
-        private static readonly AppearanceBiography[] FallbackEntries =
-        {
+        private static readonly UiLocalizationCache<AppearanceBiography[]> __FallbackEntriesLocCache = new UiLocalizationCache<AppearanceBiography[]>(() => new AppearanceBiography[] {
             new AppearanceBiography(
                 rawAppearanceId: "00_reference_topright_boy",
                 archiveName: UiText.Get(UiTextIds.GAME_APPEARANCE_0001),
@@ -175,7 +174,8 @@ namespace MmorpgClient.Game.Appearance
                     UiText.Get(UiTextIds.GAME_APPEARANCE_0073) +
                     UiText.Get(UiTextIds.GAME_APPEARANCE_0074) +
                     UiText.Get(UiTextIds.GAME_APPEARANCE_0075)),
-        };
+        });
+        private static AppearanceBiography[] FallbackEntries => __FallbackEntriesLocCache.Value;
 
         private static readonly Dictionary<string, AppearanceBiography> FallbackByRawId = BuildFallbackIndex();
 

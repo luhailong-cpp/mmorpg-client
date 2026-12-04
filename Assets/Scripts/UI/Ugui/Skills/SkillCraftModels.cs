@@ -369,15 +369,15 @@ namespace MmorpgClient.UI.Ugui.Skills
             { Name = name; Summary = summary; SkillIds = skillIds; }
         }
 
-        public static readonly BuildBookArchetype[] BuildArchetypes =
-        {
+        private static readonly UiLocalizationCache<BuildBookArchetype[]> __BuildArchetypesLocCache = new UiLocalizationCache<BuildBookArchetype[]>(() => new BuildBookArchetype[] {
             new BuildBookArchetype(UiText.Get(UiTextIds.UI_SKILLS_0106), UiText.Get(UiTextIds.UI_SKILLS_0107), 10002u, 10039u, 12001u, 12020u, 12024u),
             new BuildBookArchetype(UiText.Get(UiTextIds.UI_SKILLS_0108), UiText.Get(UiTextIds.UI_SKILLS_0109), 10008u, 10041u, 12002u, 12021u, 12019u),
             new BuildBookArchetype(UiText.Get(UiTextIds.UI_SKILLS_0110), UiText.Get(UiTextIds.UI_SKILLS_0111), 10014u, 10036u, 12003u, 12009u, 12022u, 12023u),
             new BuildBookArchetype(UiText.Get(UiTextIds.UI_SKILLS_0112), UiText.Get(UiTextIds.UI_SKILLS_0113), 10019u, 10029u, 10030u, 10031u, 12025u),
             new BuildBookArchetype(UiText.Get(UiTextIds.UI_SKILLS_0114), UiText.Get(UiTextIds.UI_SKILLS_0115), 10010u, 10012u, 10040u, 10026u, 12005u, 12027u),
             new BuildBookArchetype(UiText.Get(UiTextIds.UI_SKILLS_0116), UiText.Get(UiTextIds.UI_SKILLS_0117), 10021u, 10022u, 10033u, 10034u, 12026u),
-        };
+        });
+        public static BuildBookArchetype[] BuildArchetypes => __BuildArchetypesLocCache.Value;
 
         public readonly struct MissingSkillTarget
         {

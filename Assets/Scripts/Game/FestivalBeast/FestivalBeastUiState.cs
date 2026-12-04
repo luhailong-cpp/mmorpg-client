@@ -199,13 +199,14 @@ namespace MmorpgClient.Game.FestivalBeast
         public static string DefaultCombatPrepTip => UiText.Get(UiTextIds.GAME_FESTIVALBEAST_0042);
         public static string BattleDefendHint => UiText.Get(UiTextIds.GAME_FESTIVALBEAST_0043);
 
-        public static readonly IReadOnlyList<string> RulesLines = new[]
+        private static readonly UiLocalizationCache<IReadOnlyList<string>> __RulesLinesLocCache = new UiLocalizationCache<IReadOnlyList<string>>(() => new[]
         {
             UiText.Get(UiTextIds.GAME_FESTIVALBEAST_0044),
             UiText.Get(UiTextIds.GAME_FESTIVALBEAST_0045),
             UiText.Get(UiTextIds.GAME_FESTIVALBEAST_0046),
             UiText.Get(UiTextIds.GAME_FESTIVALBEAST_0047),
-        };
+        });
+        public static IReadOnlyList<string> RulesLines => __RulesLinesLocCache.Value;
 
         /// <summary>推导主面板展示模型，覆盖加载、失败、五阶段、在途恢复、满栏领宠、跨日材料与主按钮优先级。</summary>
         public static FestivalBeastMainPanelViewModel BuildMainPanel(

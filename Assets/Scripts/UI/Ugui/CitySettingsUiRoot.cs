@@ -4,6 +4,8 @@ using MmorpgClient.UI.Viewport;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+using MmorpgClient.Localization;
+using MmorpgClient.Localization.Generated;
 
 namespace MmorpgClient.UI.Ugui
 {
@@ -37,7 +39,15 @@ namespace MmorpgClient.UI.Ugui
         private TMP_Text _landscapeLabel;
         private TMP_Text _portraitLabel;
         private TMP_Text _orientationStatusText;
+        private Button _langZhButton;
+        private Button _langEnButton;
+        private Image _langZhImage;
+        private Image _langEnImage;
+        private TMP_Text _langZhLabel;
+        private TMP_Text _langEnLabel;
+        private TMP_Text _langStatusText;
         private UiOrientationMode _builtMode = UiOrientationMode.Landscape;
+        private int _builtLanguageVersion = -1;
         private bool _visible;
 
         public bool IsPanelVisible => _visible;
@@ -74,7 +84,21 @@ namespace MmorpgClient.UI.Ugui
             }
             Instance = this;
             CityPanelRegistry.Register(this, HidePanel);
+            UiText.LanguageChanged += HandleLanguageChanged;
             EnsureCanvasBuilt();
+        }
+
+        private void HandleLanguageChanged(string _)
+        {
+            if (this == null) return;
+            bool wasVisible = _visible;
+            DestroyPanelTree();
+            if (wasVisible)
+            {
+                BuildPanel(ViewportProfileService.Current);
+                SetVisibleInternal(true);
+                RefreshState();
+            }
         }
 
         private void EnsureCanvasBuilt()
@@ -118,7 +142,7 @@ namespace MmorpgClient.UI.Ugui
             EnsureCanvasBuilt();
             CityPanelRegistry.HideOthers(this);
             var snapshot = ViewportProfileService.Current;
-            if (_panelRoot == null || _builtMode != snapshot.Mode)
+            if (_panelRoot == null || _builtMode != snapshot.Mode || _builtLanguageVersion != UiText.SnapshotVersion)
             {
                 DestroyPanelTree();
                 BuildPanel(snapshot);
@@ -159,11 +183,20 @@ namespace MmorpgClient.UI.Ugui
             _landscapeLabel = null;
             _portraitLabel = null;
             _orientationStatusText = null;
+            _langZhButton = null;
+            _langEnButton = null;
+            _langZhImage = null;
+            _langEnImage = null;
+            _langZhLabel = null;
+            _langEnLabel = null;
+            _langStatusText = null;
+            _builtLanguageVersion = -1;
         }
 
         private void BuildPanel(ViewportSnapshot snapshot)
         {
             _builtMode = snapshot.Mode;
+            _builtLanguageVersion = UiText.SnapshotVersion;
             bool portrait = snapshot.IsPortrait;
             float w = snapshot.DesignWidthPx;
             float h = snapshot.DesignHeightPx;
@@ -174,11 +207,11 @@ namespace MmorpgClient.UI.Ugui
             blockerImg.color = new Color(0.025f, 0.07f, 0.06f, 0.68f);
             blocker.onClick.AddListener(HidePanel);
 
-            float shellH = portrait ? 1040f : 720f;
+            float shellH = portrait ? 1240f : 860f;
             float verticalOffset = portrait ? (snapshot.LogicalSafeTopInsetPx - snapshot.LogicalSafeBottomInsetPx) * 0.25f : 0f;
             var preferredKind = portrait ? QdaoWindowShellKind.PortraitDialogCompact : QdaoWindowShellKind.ArenaScroll;
             var mounted = QdaoWindowShellV3.MountCenteredOnFrame(
-                _panelRoot, w, h, preferredKind, shellH, "游戏设置", HidePanel,
+                _panelRoot, w, h, preferredKind, shellH, UiText.Get(UiTextIds.UI_QDAOSERVERSELECTVIEWLOGINUTILITIES_0003), HidePanel,
                 "CitySettingsShell", "CitySettingsTitle", "CitySettingsClose",
                 titleFontMax: portrait ? 40f : 38f, titleFontMin: 22f,
                 createCloseButton: true, raycastShell: true, verticalOffset: verticalOffset);
@@ -196,13 +229,13 @@ namespace MmorpgClient.UI.Ugui
             else
             {
                 float fw = portrait ? 920f : 1120f;
-                float fh = portrait ? 920f : 640f;
+                float fh = portrait ? 1120f : 780f;
                 float fx = (w - fw) * 0.5f;
                 float fy = (h - fh) * 0.5f + verticalOffset;
                 var fallbackBg = QdaoWindowShellV3.CreatePaperCard(_panelRoot, "SettingsFallbackBg", fx, fy, fw, fh, QdaoUguiTheme.PanelPaper, true);
                 fallbackBg.raycastTarget = true;
                 var title = QdaoUguiFactory.CreateText("CitySettingsTitle", _panelRoot, fx + 40f, fy + 26f, fw - 120f, 56f,
-                    "游戏设置", 38f, QdaoUguiTheme.GuildRichInk, TextAlignmentOptions.Center);
+                    UiText.Get(UiTextIds.UI_QDAOSERVERSELECTVIEWLOGINUTILITIES_0003), 38f, QdaoUguiTheme.GuildRichInk, TextAlignmentOptions.Center);
                 title.fontStyle = FontStyles.Bold;
                 var close = QdaoUguiFactory.CreateHitButton("CitySettingsClose", _panelRoot, fx + fw - 84f, fy + 20f, 64f, 64f);
                 close.GetComponent<Image>().color = QdaoUguiTheme.SelectedRed;
@@ -220,7 +253,7 @@ namespace MmorpgClient.UI.Ugui
             float volCardH = portrait ? 140f : 96f;
             QdaoWindowShellV3.CreatePaperCard(_panelRoot, "VolumeCard", contentX, cursorY, contentW, volCardH, QdaoUguiTheme.PanelPaper);
             var volLabel = QdaoUguiFactory.CreateText("VolumeLabel", _panelRoot, contentX + 24f, cursorY + 14f, 180f, 44f,
-                "主音量", portrait ? 32f : 30f, QdaoUguiTheme.GuildRichInk, TextAlignmentOptions.MidlineLeft);
+                UiText.Get(UiTextIds.UI_CITYSETTINGSUIROOT_0001), portrait ? 32f : 30f, QdaoUguiTheme.GuildRichInk, TextAlignmentOptions.MidlineLeft);
             volLabel.fontStyle = FontStyles.Bold;
             float sliderX = portrait ? contentX + 24f : contentX + 220f;
             float sliderY = portrait ? cursorY + 70f : cursorY + 24f;
@@ -237,7 +270,7 @@ namespace MmorpgClient.UI.Ugui
             _orientationSection = QdaoUguiFactory.CreateRect("OrientationSection", _panelRoot, contentX, cursorY, contentW, orientCardH);
             QdaoWindowShellV3.CreatePaperCard(_orientationSection, "OrientationCard", 0f, 0f, contentW, orientCardH, QdaoUguiTheme.PanelPaper);
             var orientTitle = QdaoUguiFactory.CreateText("OrientationTitle", _orientationSection, 24f, 14f, 260f, 44f,
-                "屏幕方向", portrait ? 32f : 30f, QdaoUguiTheme.GuildRichInk, TextAlignmentOptions.MidlineLeft);
+                UiText.Get(UiTextIds.UI_CITYSETTINGSUIROOT_0002), portrait ? 32f : 30f, QdaoUguiTheme.GuildRichInk, TextAlignmentOptions.MidlineLeft);
             orientTitle.fontStyle = FontStyles.Bold;
 
             float btnY = portrait ? 70f : 62f;
@@ -246,20 +279,47 @@ namespace MmorpgClient.UI.Ugui
             float btnW = portrait ? (contentW - 48f - btnGap) * 0.5f : 220f;
             float btnStartX = portrait ? 24f : 220f;
 
-            _landscapeButton = CreateToggleButton(_orientationSection, "CityOrientationLandscape", btnStartX, btnY, btnW, btnH, "横屏模式",
+            _landscapeButton = CreateToggleButton(_orientationSection, "CityOrientationLandscape", btnStartX, btnY, btnW, btnH, UiText.Get(UiTextIds.UI_CITYSETTINGSUIROOT_0003),
                 out _landscapeImage, out _landscapeLabel, () => SelectOrientation(UiOrientationPreference.Landscape));
-            _portraitButton = CreateToggleButton(_orientationSection, "CityOrientationPortrait", btnStartX + btnW + btnGap, btnY, btnW, btnH, "竖屏模式",
+            _portraitButton = CreateToggleButton(_orientationSection, "CityOrientationPortrait", btnStartX + btnW + btnGap, btnY, btnW, btnH, UiText.Get(UiTextIds.UI_CITYSETTINGSUIROOT_0004),
                 out _portraitImage, out _portraitLabel, () => SelectOrientation(UiOrientationPreference.Portrait));
 
             float hintX = portrait ? 24f : btnStartX + btnW * 2f + btnGap + 24f;
             float hintY = portrait ? btnY + btnH + 12f : btnY + 8f;
             float hintW = portrait ? contentW - 48f : Mathf.Max(220f, contentW - hintX - 16f);
             _orientationStatusText = QdaoUguiFactory.CreateText("OrientationStatus", _orientationSection, hintX, hintY, hintW, 44f,
-                "默认横屏，切换不断线", portrait ? 24f : 22f, QdaoUguiTheme.GuildMuted, TextAlignmentOptions.MidlineLeft);
+                UiText.Get(UiTextIds.UI_CITYSETTINGSUIROOT_0005), portrait ? 24f : 22f, QdaoUguiTheme.GuildMuted, TextAlignmentOptions.MidlineLeft);
             _orientationStatusText.enableAutoSizing = true;
             _orientationStatusText.fontSizeMin = 18f;
             _orientationStatusText.fontSizeMax = portrait ? 24f : 22f;
             cursorY += orientCardH + (portrait ? 22f : 18f);
+
+            // 2.5 界面语言切换行（简体中文 / English，即时切换全端 UI 与业务配置表语言）
+            float langCardH = portrait ? 200f : 132f;
+            var langSection = QdaoUguiFactory.CreateRect("LanguageSection", _panelRoot, contentX, cursorY, contentW, langCardH);
+            QdaoWindowShellV3.CreatePaperCard(langSection, "LanguageCard", 0f, 0f, contentW, langCardH, QdaoUguiTheme.PanelPaper);
+            var langTitle = QdaoUguiFactory.CreateText("LanguageTitle", langSection, 24f, 14f, 260f, 44f,
+                UiText.Get(UiTextIds.COMMON_LANGUAGE_SECTION_TITLE), portrait ? 32f : 30f, QdaoUguiTheme.GuildRichInk, TextAlignmentOptions.MidlineLeft);
+            langTitle.fontStyle = FontStyles.Bold;
+
+            float langBtnY = portrait ? 68f : 52f;
+            float langBtnH = portrait ? 82f : 60f;
+            string zhName = UiLanguageCatalog.All[0].NativeDisplayName;
+            string enName = UiLanguageCatalog.All.Count > 1
+                ? UiLanguageCatalog.All[1].NativeDisplayName
+                : "English";
+            _langZhButton = CreateToggleButton(langSection, "CityLangZhCn", btnStartX, langBtnY, btnW, langBtnH, zhName,
+                out _langZhImage, out _langZhLabel, () => SelectLanguage(UiLanguageCatalog.ZhCn));
+            _langEnButton = CreateToggleButton(langSection, "CityLangEn", btnStartX + btnW + btnGap, langBtnY, btnW, langBtnH, enName,
+                out _langEnImage, out _langEnLabel, () => SelectLanguage(UiLanguageCatalog.En));
+
+            float langHintY = portrait ? langBtnY + langBtnH + 10f : langBtnY + 8f;
+            _langStatusText = QdaoUguiFactory.CreateText("LanguageStatus", langSection, hintX, langHintY, hintW, 44f,
+                UiText.Get(UiTextIds.COMMON_LANGUAGE_SWITCH_HINT), portrait ? 24f : 22f, QdaoUguiTheme.GuildMuted, TextAlignmentOptions.MidlineLeft);
+            _langStatusText.enableAutoSizing = true;
+            _langStatusText.fontSizeMin = 18f;
+            _langStatusText.fontSizeMax = portrait ? 24f : 22f;
+            cursorY += langCardH + (portrait ? 22f : 18f);
 
             // 3. 桌面端全屏开关
 #if !UNITY_IOS && !UNITY_ANDROID && !UNITY_WEBGL
@@ -270,7 +330,7 @@ namespace MmorpgClient.UI.Ugui
             if (box.sprite == null) box.color = QdaoUguiTheme.Html("#D7C39A");
             var check = QdaoUguiFactory.CreateImage("FullscreenCheck", toggleRoot, 10f, 14f, 28f, 28f, QdaoCoreFidelityArt.Load("check"), false);
             if (check.sprite == null) check.color = QdaoUguiTheme.GuildDeepJade;
-            var fsLabel = QdaoUguiFactory.CreateText("FullscreenLabel", toggleRoot, 68f, 0f, 280f, 56f, "全屏显示", 28f, QdaoUguiTheme.GuildRichInk, TextAlignmentOptions.MidlineLeft);
+            var fsLabel = QdaoUguiFactory.CreateText("FullscreenLabel", toggleRoot, 68f, 0f, 280f, 56f, UiText.Get(UiTextIds.UI_QDAOSERVERSELECTVIEWLOGINUTILITIES_0005), 28f, QdaoUguiTheme.GuildRichInk, TextAlignmentOptions.MidlineLeft);
             fsLabel.fontStyle = FontStyles.Bold;
             _fullscreenToggle = toggleRoot.gameObject.AddComponent<Toggle>();
             _fullscreenToggle.targetGraphic = box;
@@ -283,7 +343,7 @@ namespace MmorpgClient.UI.Ugui
             float closeH = portrait ? 88f : 68f;
             float closeX = inner.x + (inner.width - closeW) * 0.5f;
             float closeY = inner.yMax - closeH - (portrait ? 24f : 18f);
-            CreateToggleButton(_panelRoot, "CitySettingsConfirmClose", closeX, closeY, closeW, closeH, "返回游戏",
+            CreateToggleButton(_panelRoot, "CitySettingsConfirmClose", closeX, closeY, closeW, closeH, UiText.Get(UiTextIds.UI_CITYSETTINGSUIROOT_0006),
                 out var confirmImg, out var confirmLabel, HidePanel);
             ApplyButtonStyle(confirmImg, confirmLabel, selected: true);
         }
@@ -296,16 +356,38 @@ namespace MmorpgClient.UI.Ugui
             {
                 _orientationStatusText.text = result switch
                 {
-                    OrientationSwitchResult.Applied => preference == UiOrientationPreference.Portrait ? "已切换为竖屏布局" : "已切换为横屏布局",
-                    OrientationSwitchResult.DeferredUntilIdle => "已保存，当前战斗/流程结束后自动切换",
-                    OrientationSwitchResult.BlockedByMiniGameHost => "当前小游戏形态已锁定方向",
-                    _ => ViewportProfileService.IsPortrait ? "当前：竖屏布局" : "当前：横屏布局"
+                    OrientationSwitchResult.Applied => preference == UiOrientationPreference.Portrait ? UiText.Get(UiTextIds.UI_CITYSETTINGSUIROOT_0007) : UiText.Get(UiTextIds.UI_CITYSETTINGSUIROOT_0008),
+                    OrientationSwitchResult.DeferredUntilIdle => UiText.Get(UiTextIds.UI_CITYSETTINGSUIROOT_0009),
+                    OrientationSwitchResult.BlockedByMiniGameHost => UiText.Get(UiTextIds.UI_CITYSETTINGSUIROOT_0010),
+                    _ => ViewportProfileService.IsPortrait ? UiText.Get(UiTextIds.UI_CITYSETTINGSUIROOT_0011) : UiText.Get(UiTextIds.UI_CITYSETTINGSUIROOT_0012)
                 };
             }
         }
 
+        private void SelectLanguage(string languageCode)
+        {
+            ClientLocalizationBootstrap.SwitchLanguage(languageCode, this, _ =>
+            {
+                if (this != null && _visible) RefreshState();
+            });
+        }
+
         private void RefreshState()
         {
+            if (_langZhImage != null && _langEnImage != null)
+            {
+                bool isZh = string.Equals(UiText.CurrentLanguage, UiLanguageCatalog.ZhCn, StringComparison.OrdinalIgnoreCase);
+                ApplyButtonStyle(_langZhImage, _langZhLabel, selected: isZh);
+                ApplyButtonStyle(_langEnImage, _langEnLabel, selected: !isZh);
+                if (_langStatusText != null)
+                {
+                    string displayName = UiLanguageCatalog.TryFind(UiText.CurrentLanguage, out var info)
+                        ? info.NativeDisplayName
+                        : UiText.CurrentLanguage;
+                    _langStatusText.text = UiText.Format(UiTextIds.COMMON_LANGUAGE_SWITCHED_FMT, displayName);
+                }
+            }
+
             if (_volumeSlider != null)
             {
                 float vol = Mathf.Clamp01(PlayerPrefs.GetFloat(MasterVolumePreference, AudioListener.volume));
@@ -331,7 +413,7 @@ namespace MmorpgClient.UI.Ugui
                     ApplyButtonStyle(_landscapeImage, _landscapeLabel, selected: !isPortrait);
                     ApplyButtonStyle(_portraitImage, _portraitLabel, selected: isPortrait);
                     if (_orientationStatusText != null && ViewportProfileService.HasPendingDeferredSwitch)
-                        _orientationStatusText.text = "已预约切屏，将在当前流程结束后自动生效";
+                        _orientationStatusText.text = UiText.Get(UiTextIds.UI_CITYSETTINGSUIROOT_0013);
                 }
             }
         }
@@ -423,6 +505,7 @@ namespace MmorpgClient.UI.Ugui
 
         private void OnDestroy()
         {
+            UiText.LanguageChanged -= HandleLanguageChanged;
             CityPanelRegistry.Unregister(this);
             DestroyPanelTree();
             if (Instance == this) Instance = null;

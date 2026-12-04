@@ -1,5 +1,6 @@
 using MmorpgClient.World.CurrentMaps;
 using UnityEngine;
+using MmorpgClient.Localization;
 
 namespace MmorpgClient.World.Tianyong
 {
@@ -78,7 +79,7 @@ namespace MmorpgClient.World.Tianyong
             characterId = QdaoCharacterCatalog.ResolveVisualId(characterId);
             QdaoBoySpriteAnimator.TryAttach(player, characterId);
             _playerLabel = WorldNameplate.Create(player.transform,
-                Qdao2DSkeletalRigCatalog.ResolveDisplayName(characterId) ?? "云行客", WorldNameplate.LocalPlayerColor);
+                Qdao2DSkeletalRigCatalog.ResolveDisplayName(characterId) ?? UiText.Get(UiTextIds.WORLD_TIANYONG_0027), WorldNameplate.LocalPlayerColor);
             WorldLabelBillboard.Attach(_playerLabel.gameObject);
 
             _playerController = player.GetComponent<TianyongPlayerController>();
@@ -149,7 +150,7 @@ namespace MmorpgClient.World.Tianyong
                     characterId = QdaoCharacterCatalog.ResolveVisualId(characterId);
                     QdaoBoySpriteAnimator.TryAttach(newPlayer, characterId);
                     label = WorldNameplate.Create(newPlayer.transform,
-                        QdaoCharacterCatalog.Find(characterId)?.Name ?? "云行客", WorldNameplate.LocalPlayerColor);
+                        QdaoCharacterCatalog.Find(characterId)?.Name ?? UiText.Get(UiTextIds.WORLD_TIANYONG_0027), WorldNameplate.LocalPlayerColor);
                     WorldLabelBillboard.Attach(label.gameObject);
                     controller = newPlayer.GetComponent<TianyongPlayerController>();
                     if (controller == null) controller = newPlayer.AddComponent<TianyongPlayerController>();
@@ -193,7 +194,7 @@ namespace MmorpgClient.World.Tianyong
                 }
                 restorePlayer?.Invoke();
                 restoreCamera?.Invoke();
-                _deliveryStatus = "未切换：" + error.Message;
+                _deliveryStatus = UiText.Get(UiTextIds.WORLD_TIANYONG_0029) + error.Message;
                 Debug.LogError("[FestivalMapPreview] " + _deliveryStatus);
                 return false;
             }
@@ -206,7 +207,7 @@ namespace MmorpgClient.World.Tianyong
         }
 
         private static string AppearanceName(string appearance)
-            => appearance == "spring" ? "春节" : appearance == "mid-autumn" ? "中秋" : appearance;
+            => appearance == "spring" ? UiText.Get(UiTextIds.UI_GAMEPLAY_0299) : appearance == "mid-autumn" ? UiText.Get(UiTextIds.UI_GAMEPLAY_0293) : appearance;
 
         /// <summary>Switch the offline playable appearance without rebuilding the map or controller.</summary>
         public bool SelectCharacter(string id)
@@ -237,7 +238,7 @@ namespace MmorpgClient.World.Tianyong
             if (Player == null || string.IsNullOrWhiteSpace(rigId)) return false;
             if (!QdaoBoySpriteAnimator.TryAttachSkeletalRig(Player, rigId)) return false;
             characterId = rigId;
-            if (_playerLabel != null) _playerLabel.text = Qdao2DSkeletalRigCatalog.ResolveDisplayName(rigId) + " (2D骨骼)";
+            if (_playerLabel != null) _playerLabel.text = Qdao2DSkeletalRigCatalog.ResolveDisplayName(rigId) + UiText.Get(UiTextIds.WORLD_TIANYONG_0030);
             return true;
         }
 
@@ -361,19 +362,19 @@ namespace MmorpgClient.World.Tianyong
             }
             var activeLabel = Qdao2DSkeletalRigCatalog.ResolveDisplayName(characterId);
             GUI.Box(new Rect(16f, 16f, 460f, 224f),
-                $"归元城离线实机验收（当前：{activeLabel}）\nWASD / 鼠标左键移动，滚轮缩放\nF1 主城  F2 年货  F3 瑞雪  F4 灯会\nF5 切换老序列帧  |  F6 轮切四大名著 8 大 2D骨骼主角\nJ 攻击  |  K 施法  |  L 受击");
-            if (GUI.Button(new Rect(28f, 142f, 212f, 34f), "F6 下一个 2D骨骼主角")) CycleSkeletalRig();
-            if (GUI.Button(new Rect(250f, 142f, 214f, 34f), "直切：孙悟空 (2D骨骼)")) SelectSkeletalRig("01_sun_wukong");
-            if (GUI.Button(new Rect(28f, 184f, 138f, 34f), "J 攻击 Attack")) Player?.GetComponent<QdaoBoySpriteAnimator>()?.PlayAction("attack");
-            if (GUI.Button(new Rect(176f, 184f, 138f, 34f), "K 施法 Cast")) Player?.GetComponent<QdaoBoySpriteAnimator>()?.PlayAction("cast");
-            if (GUI.Button(new Rect(324f, 184f, 140f, 34f), "L 受击 Hit")) Player?.GetComponent<QdaoBoySpriteAnimator>()?.PlayAction("hit");
+                UiText.Format(UiTextIds.WORLD_TIANYONG_0031,activeLabel));
+            if (GUI.Button(new Rect(28f, 142f, 212f, 34f), UiText.Get(UiTextIds.WORLD_TIANYONG_0032))) CycleSkeletalRig();
+            if (GUI.Button(new Rect(250f, 142f, 214f, 34f), UiText.Get(UiTextIds.WORLD_TIANYONG_0033))) SelectSkeletalRig("01_sun_wukong");
+            if (GUI.Button(new Rect(28f, 184f, 138f, 34f), UiText.Get(UiTextIds.WORLD_TIANYONG_0034))) Player?.GetComponent<QdaoBoySpriteAnimator>()?.PlayAction("attack");
+            if (GUI.Button(new Rect(176f, 184f, 138f, 34f), UiText.Get(UiTextIds.WORLD_TIANYONG_0035))) Player?.GetComponent<QdaoBoySpriteAnimator>()?.PlayAction("cast");
+            if (GUI.Button(new Rect(324f, 184f, 140f, 34f), UiText.Get(UiTextIds.WORLD_TIANYONG_0036))) Player?.GetComponent<QdaoBoySpriteAnimator>()?.PlayAction("hit");
         }
 
         private void DrawSingleMapControls()
         {
-            string name = _deliveredDefinition?.Name ?? "节庆地图";
-            GUI.Box(new Rect(16, 16, 440, 128), name + " · 离线走图");
-            GUI.Label(new Rect(30, 42, 406, 24), "WASD / 鼠标左键移动，滚轮缩放，F5 切换角色");
+            string name = _deliveredDefinition?.Name ?? UiText.Get(UiTextIds.WORLD_TIANYONG_0037);
+            GUI.Box(new Rect(16, 16, 440, 128), name + UiText.Get(UiTextIds.WORLD_TIANYONG_0038));
+            GUI.Label(new Rect(30, 42, 406, 24), UiText.Get(UiTextIds.WORLD_TIANYONG_0039));
             DrawDeliveredAppearanceButtons(70);
             GUI.Label(new Rect(30, 106, 406, 30), _deliveryStatus);
         }

@@ -1987,7 +1987,7 @@ namespace MmorpgClient.Game
                         {
                             // 与服务端可能推来的 NotifyBattleReconnect 幂等(链路内部按
                             // battle_id + 在途补签去重),两者谁先到都只补签一次
-                            Log($"[battle-direct] redirect 后重建直连 battle_id={battleIdBeforeRedirect}");
+                            Log(UiText.Format(UiTextIds.GAME_GAMECLIENT_0074,battleIdBeforeRedirect));
                             BattleLink?.HandleReconnectHint(battleIdBeforeRedirect);
                         }
                     },

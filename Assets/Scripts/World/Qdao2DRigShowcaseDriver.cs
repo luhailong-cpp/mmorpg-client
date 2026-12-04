@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
+using MmorpgClient.Localization;
 
 namespace MmorpgClient.World
 {
@@ -17,7 +18,7 @@ namespace MmorpgClient.World
         [SerializeField] private bool _autoDemo = false;
 
         private string _currentMode = "Idle";
-        private string _lastEventNote = "等待触发 OnAttackImpact / OnCastRelease";
+        private string _lastEventNote = UiText.Get(UiTextIds.WORLD_QDAO2DRIGSHOWCASEDRIVER_0001);
         private float _playbackSpeed = 1.0f;
         private int _fpsCap = 30;
         private float _fpsSmooth = 30f;
@@ -147,21 +148,21 @@ namespace MmorpgClient.World
 
         private void TriggerIdle()
         {
-            _currentMode = "Idle（待机呼吸）";
+            _currentMode = UiText.Get(UiTextIds.WORLD_QDAO2DRIGSHOWCASEDRIVER_0002);
             for (int i = 0; i < _actors.Count; i++)
                 if (_actors[i] != null) _actors[i].PlayIdle();
         }
 
         private void TriggerRun()
         {
-            _currentMode = "Run（奔跑循环）";
+            _currentMode = UiText.Get(UiTextIds.WORLD_QDAO2DRIGSHOWCASEDRIVER_0003);
             for (int i = 0; i < _actors.Count; i++)
                 if (_actors[i] != null) _actors[i].SetMoveSpeed(4.5f);
         }
 
         private void TriggerAttack()
         {
-            _currentMode = "Attack（攻击挥砍）";
+            _currentMode = UiText.Get(UiTextIds.WORLD_QDAO2DRIGSHOWCASEDRIVER_0004);
             for (int i = 0; i < _actors.Count; i++)
             {
                 var actor = _actors[i];
@@ -169,14 +170,14 @@ namespace MmorpgClient.World
                 int idx = i;
                 actor.PlayAttack(() =>
                 {
-                    if (idx == 0) _lastEventNote = $"[{Time.time:F2}s] OnAttackImpact 命中事件触发！";
+                    if (idx == 0) _lastEventNote = UiText.Format(UiTextIds.WORLD_QDAO2DRIGSHOWCASEDRIVER_0005,Time.time);
                 });
             }
         }
 
         private void TriggerCast()
         {
-            _currentMode = "Cast（施法释放）";
+            _currentMode = UiText.Get(UiTextIds.WORLD_QDAO2DRIGSHOWCASEDRIVER_0006);
             for (int i = 0; i < _actors.Count; i++)
             {
                 var actor = _actors[i];
@@ -184,15 +185,15 @@ namespace MmorpgClient.World
                 int idx = i;
                 actor.PlayCast(() =>
                 {
-                    if (idx == 0) _lastEventNote = $"[{Time.time:F2}s] OnCastRelease 施法事件触发！";
+                    if (idx == 0) _lastEventNote = UiText.Format(UiTextIds.WORLD_QDAO2DRIGSHOWCASEDRIVER_0007,Time.time);
                 });
             }
         }
 
         private void TriggerHit()
         {
-            _currentMode = "Hit（受击换脸）";
-            _lastEventNote = $"[{Time.time:F2}s] SetExpressionHit 受击表情切换";
+            _currentMode = UiText.Get(UiTextIds.WORLD_QDAO2DRIGSHOWCASEDRIVER_0008);
+            _lastEventNote = UiText.Format(UiTextIds.WORLD_QDAO2DRIGSHOWCASEDRIVER_0009,Time.time);
             for (int i = 0; i < _actors.Count; i++)
                 if (_actors[i] != null) _actors[i].PlayHit();
         }
@@ -211,40 +212,40 @@ namespace MmorpgClient.World
             var btnStyle = new GUIStyle(GUI.skin.button) { fontSize = 14 };
             var labelStyle = new GUIStyle(GUI.skin.label) { fontSize = 14 };
 
-            GUILayout.BeginArea(new Rect(16, 16, 620, 210), "Unity 2D 骨骼动画（30fps）实时验收面板", boxStyle);
+            GUILayout.BeginArea(new Rect(16, 16, 620, 210), UiText.Get(UiTextIds.WORLD_QDAO2DRIGSHOWCASEDRIVER_0010), boxStyle);
             GUILayout.Space(22);
 
             GUILayout.BeginHorizontal();
-            if (GUILayout.Button("1. 待机 Idle", btnStyle, GUILayout.Height(34))) { _autoDemo = false; TriggerIdle(); }
-            if (GUILayout.Button("2. 奔跑 Run", btnStyle, GUILayout.Height(34))) { _autoDemo = false; TriggerRun(); }
-            if (GUILayout.Button("3. 攻击 Attack", btnStyle, GUILayout.Height(34))) { _autoDemo = false; TriggerAttack(); }
-            if (GUILayout.Button("4. 施法 Cast", btnStyle, GUILayout.Height(34))) { _autoDemo = false; TriggerCast(); }
-            if (GUILayout.Button("5. 受击 Hit", btnStyle, GUILayout.Height(34))) { _autoDemo = false; TriggerHit(); }
+            if (GUILayout.Button(UiText.Get(UiTextIds.WORLD_QDAO2DRIGSHOWCASEDRIVER_0011), btnStyle, GUILayout.Height(34))) { _autoDemo = false; TriggerIdle(); }
+            if (GUILayout.Button(UiText.Get(UiTextIds.WORLD_QDAO2DRIGSHOWCASEDRIVER_0012), btnStyle, GUILayout.Height(34))) { _autoDemo = false; TriggerRun(); }
+            if (GUILayout.Button(UiText.Get(UiTextIds.WORLD_QDAO2DRIGSHOWCASEDRIVER_0013), btnStyle, GUILayout.Height(34))) { _autoDemo = false; TriggerAttack(); }
+            if (GUILayout.Button(UiText.Get(UiTextIds.WORLD_QDAO2DRIGSHOWCASEDRIVER_0014), btnStyle, GUILayout.Height(34))) { _autoDemo = false; TriggerCast(); }
+            if (GUILayout.Button(UiText.Get(UiTextIds.WORLD_QDAO2DRIGSHOWCASEDRIVER_0015), btnStyle, GUILayout.Height(34))) { _autoDemo = false; TriggerHit(); }
             GUILayout.EndHorizontal();
 
             GUILayout.Space(6);
             GUILayout.BeginHorizontal();
-            if (GUILayout.Button("F. 左右镜像翻转", btnStyle, GUILayout.Height(30))) FlipAll();
-            if (GUILayout.Button(_autoDemo ? "■ 停止自动轮播" : "▶ 自动轮播5动作", btnStyle, GUILayout.Height(30)))
+            if (GUILayout.Button(UiText.Get(UiTextIds.WORLD_QDAO2DRIGSHOWCASEDRIVER_0016), btnStyle, GUILayout.Height(30))) FlipAll();
+            if (GUILayout.Button(_autoDemo ? UiText.Get(UiTextIds.WORLD_QDAO2DRIGSHOWCASEDRIVER_0017) : UiText.Get(UiTextIds.WORLD_QDAO2DRIGSHOWCASEDRIVER_0018), btnStyle, GUILayout.Height(30)))
             {
                 _autoDemo = !_autoDemo;
                 _autoTimer = 1.6f;
             }
-            if (GUILayout.Button("0.5x 慢放查缝", btnStyle, GUILayout.Height(30))) ApplyPlaybackSpeed(0.5f);
-            if (GUILayout.Button("1.0x 正常", btnStyle, GUILayout.Height(30))) ApplyPlaybackSpeed(1.0f);
-            if (GUILayout.Button("2.0x 战斗倍速", btnStyle, GUILayout.Height(30))) ApplyPlaybackSpeed(2.0f);
+            if (GUILayout.Button(UiText.Get(UiTextIds.WORLD_QDAO2DRIGSHOWCASEDRIVER_0019), btnStyle, GUILayout.Height(30))) ApplyPlaybackSpeed(0.5f);
+            if (GUILayout.Button(UiText.Get(UiTextIds.WORLD_QDAO2DRIGSHOWCASEDRIVER_0020), btnStyle, GUILayout.Height(30))) ApplyPlaybackSpeed(1.0f);
+            if (GUILayout.Button(UiText.Get(UiTextIds.WORLD_QDAO2DRIGSHOWCASEDRIVER_0021), btnStyle, GUILayout.Height(30))) ApplyPlaybackSpeed(2.0f);
             GUILayout.EndHorizontal();
 
             GUILayout.Space(6);
             GUILayout.BeginHorizontal();
-            if (GUILayout.Button(_fpsCap == 30 ? "[●] 锁 30fps 验顺畅" : "锁 30fps 验顺畅", btnStyle, GUILayout.Height(28))) ApplyFpsCap(30);
-            if (GUILayout.Button(_fpsCap == 60 ? "[●] 锁 60fps" : "锁 60fps", btnStyle, GUILayout.Height(28))) ApplyFpsCap(60);
-            if (GUILayout.Button(_fpsCap <= 0 ? "[●] VSync 不限" : "VSync 不限", btnStyle, GUILayout.Height(28))) ApplyFpsCap(0);
+            if (GUILayout.Button(_fpsCap == 30 ? UiText.Get(UiTextIds.WORLD_QDAO2DRIGSHOWCASEDRIVER_0022) : UiText.Get(UiTextIds.WORLD_QDAO2DRIGSHOWCASEDRIVER_0023), btnStyle, GUILayout.Height(28))) ApplyFpsCap(30);
+            if (GUILayout.Button(_fpsCap == 60 ? UiText.Get(UiTextIds.WORLD_QDAO2DRIGSHOWCASEDRIVER_0024) : UiText.Get(UiTextIds.WORLD_QDAO2DRIGSHOWCASEDRIVER_0025), btnStyle, GUILayout.Height(28))) ApplyFpsCap(60);
+            if (GUILayout.Button(_fpsCap <= 0 ? UiText.Get(UiTextIds.WORLD_QDAO2DRIGSHOWCASEDRIVER_0026) : UiText.Get(UiTextIds.WORLD_QDAO2DRIGSHOWCASEDRIVER_0027), btnStyle, GUILayout.Height(28))) ApplyFpsCap(0);
             GUILayout.EndHorizontal();
 
             GUILayout.Space(6);
-            GUILayout.Label($"当前动作：{_currentMode}   |   倍速：{_playbackSpeed:F1}x   |   实测 FPS：{_fpsSmooth:F1}   |   角色数：{_actors.Count}", labelStyle);
-            GUILayout.Label($"动画事件回执：{_lastEventNote}", labelStyle);
+            GUILayout.Label(UiText.Format(UiTextIds.WORLD_QDAO2DRIGSHOWCASEDRIVER_0028,_currentMode,_playbackSpeed,_fpsSmooth,_actors.Count), labelStyle);
+            GUILayout.Label(UiText.Format(UiTextIds.WORLD_QDAO2DRIGSHOWCASEDRIVER_0029,_lastEventNote), labelStyle);
             GUILayout.EndArea();
         }
     }

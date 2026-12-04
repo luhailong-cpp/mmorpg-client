@@ -48,7 +48,8 @@ namespace MmorpgClient.UI.Ugui.Battle
         public const float AutoKeyGap = 16f;
         public const int AutoKeyCount = 3;
 
-        private static readonly string[] Labels = { UiText.Get(UiTextIds.UI_BATTLE_0001), UiText.Get(UiTextIds.UI_BATTLE_0002), UiText.Get(UiTextIds.UI_ATTRIBUTE_0100), UiText.Get(UiTextIds.GAME_JUBAOZHAI_0030), UiText.Get(UiTextIds.UI_BATTLE_0003), UiText.Get(UiTextIds.UI_BATTLE_0004), UiText.Get(UiTextIds.UI_BATTLE_0005) };
+        private static readonly UiLocalizationCache<string[]> __LabelsLocCache = new UiLocalizationCache<string[]>(() => new string[] { UiText.Get(UiTextIds.UI_BATTLE_0001), UiText.Get(UiTextIds.UI_BATTLE_0002), UiText.Get(UiTextIds.UI_ATTRIBUTE_0100), UiText.Get(UiTextIds.GAME_JUBAOZHAI_0030), UiText.Get(UiTextIds.UI_BATTLE_0003), UiText.Get(UiTextIds.UI_BATTLE_0004), UiText.Get(UiTextIds.UI_BATTLE_0005) });
+        private static string[] Labels => __LabelsLocCache.Value;
 
         /// <summary>命令环第 index 键的矩形(设计坐标,y 向下)。</summary>
         public static Rect ButtonRect(int index)

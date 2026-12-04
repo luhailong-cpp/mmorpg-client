@@ -26,7 +26,8 @@ namespace MmorpgClient.UI.Ugui.Battle
         public const string SendBtnBgResourcePath = "UI/Ugui/BattleSpectateChatV1/spectate_chat_send_btn_bg";
         private const int VisibleLineLimit = 40;
         private const float ViewportHeight = 248f;
-        private static readonly string[] QuickPhrases = { UiText.Get(UiTextIds.UI_BATTLE_0399), UiText.Get(UiTextIds.UI_BATTLE_0400), UiText.Get(UiTextIds.UI_BATTLE_0401), UiText.Get(UiTextIds.UI_BATTLE_0402) };
+        private static readonly UiLocalizationCache<string[]> __QuickPhrasesLocCache = new UiLocalizationCache<string[]>(() => new string[] { UiText.Get(UiTextIds.UI_BATTLE_0399), UiText.Get(UiTextIds.UI_BATTLE_0400), UiText.Get(UiTextIds.UI_BATTLE_0401), UiText.Get(UiTextIds.UI_BATTLE_0402) });
+        private static string[] QuickPhrases => __QuickPhrasesLocCache.Value;
         private static readonly Color ParchmentInputBg = new Color(0.90f, 0.85f, 0.75f, 0.90f);
         private static readonly Color ParchmentChipBg = new Color(0.86f, 0.81f, 0.71f, 0.92f);
         private static readonly Color ParchmentSeparatorColor = new Color(0.75f, 0.65f, 0.50f, 0.55f);

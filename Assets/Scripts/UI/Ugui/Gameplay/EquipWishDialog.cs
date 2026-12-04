@@ -65,7 +65,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
         }
 
         public void Show(IEnumerable<EquipWishOption> options, IEnumerable<uint> selected,
-            Action<uint[]> confirmed, Action cancelled = null, string title = "选择期望属性",
+            Action<uint[]> confirmed, Action cancelled = null, string title = null,
             string unavailableMessage = null)
         {
             if (!IsVisible) _previousFocus = EventSystem.current?.currentSelectedGameObject;

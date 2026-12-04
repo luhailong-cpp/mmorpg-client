@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Text;
+using MmorpgClient.Localization;
 
 namespace MmorpgClient.Game.WorldTravel
 {
@@ -235,9 +236,9 @@ namespace MmorpgClient.Game.WorldTravel
         {
             switch (level)
             {
-                case global::WorldMapHeatLevel.Crowded: return "热闹";
-                case global::WorldMapHeatLevel.Active: return "有人";
-                case global::WorldMapHeatLevel.Quiet: return "清幽";
+                case global::WorldMapHeatLevel.Crowded: return UiText.Get(UiTextIds.GAME_WORLDTRAVEL_0034);
+                case global::WorldMapHeatLevel.Active: return UiText.Get(UiTextIds.GAME_WORLDTRAVEL_0035);
+                case global::WorldMapHeatLevel.Quiet: return UiText.Get(UiTextIds.GAME_WORLDTRAVEL_0036);
                 default: return "";
             }
         }
@@ -251,10 +252,10 @@ namespace MmorpgClient.Game.WorldTravel
             if (item != null)
             {
                 AppendTag(sb, HeatLabel(item.HeatLevel));
-                if (item.IsTideMap) AppendTag(sb, "灵潮中");
+                if (item.IsTideMap) AppendTag(sb, UiText.Get(UiTextIds.GAME_WORLDTRAVEL_0037));
             }
-            if (overview.DailyHotspotSceneConfigId == sceneConfigId) AppendTag(sb, "今日旺地");
-            if (item != null && item.HasMysteryMerchant) AppendTag(sb, "神秘商人");
+            if (overview.DailyHotspotSceneConfigId == sceneConfigId) AppendTag(sb, UiText.Get(UiTextIds.GAME_WORLDTRAVEL_0038));
+            if (item != null && item.HasMysteryMerchant) AppendTag(sb, UiText.Get(UiTextIds.GAME_MYSTERYMERCHANT_0006));
             return sb.ToString();
         }
 
@@ -267,19 +268,19 @@ namespace MmorpgClient.Game.WorldTravel
             var sb = new StringBuilder();
             if (item.RecommendedChannelNo != 0)
             {
-                sb.Append("推荐落脚 ").Append(SceneChannelModels.LineName(item.RecommendedChannelNo));
+                sb.Append(UiText.Get(UiTextIds.GAME_WORLDTRAVEL_0039)).Append(SceneChannelModels.LineName(item.RecommendedChannelNo));
             }
             if (item.IsTideMap && overview.Tide != null && overview.Tide.EndsAtMs > overview.ServerTimeMs)
             {
                 ulong remainSec = (overview.Tide.EndsAtMs - overview.ServerTimeMs) / 1000UL;
                 ulong remainMin = Math.Max(1UL, (remainSec + 59UL) / 60UL);
                 if (sb.Length > 0) sb.Append(" · ");
-                sb.Append("灵潮余约 ").Append(remainMin).Append(" 分");
+                sb.Append(UiText.Get(UiTextIds.GAME_WORLDTRAVEL_0040)).Append(remainMin).Append(UiText.Get(UiTextIds.GAME_JUBAOZHAI_0046));
             }
             if (item.HasMysteryMerchant)
             {
                 if (sb.Length > 0) sb.Append(" · ");
-                sb.Append("神秘商人正在此图现身");
+                sb.Append(UiText.Get(UiTextIds.GAME_WORLDTRAVEL_0041));
             }
             return sb.ToString();
         }
@@ -319,19 +320,19 @@ namespace MmorpgClient.Game.WorldTravel
                 long remainSec = RemainingSecondsCeil(tide.EndsAtMs, nowMs);
                 bool onTarget = tide.SceneConfigId != 0 && tide.SceneConfigId == currentSceneConfigId;
                 bool canQuick = tide.SceneConfigId != 0 && !onTarget && canTravelToTideMap && !busy;
-                string headline = string.IsNullOrEmpty(mapName) ? "灵潮涌动" : "灵潮涌动 · " + mapName;
-                string countdown = remainSec > 0 ? "剩余 " + FormatMinutesSeconds(remainSec) : "即将结束";
-                string action = onTarget ? "已在此地" : busy ? "正在传送…" : canTravelToTideMap ? "立即前往" : "";
+                string headline = string.IsNullOrEmpty(mapName) ? UiText.Get(UiTextIds.GAME_WORLDTRAVEL_0042) : UiText.Get(UiTextIds.GAME_WORLDTRAVEL_0043) + mapName;
+                string countdown = remainSec > 0 ? UiText.Get(UiTextIds.GAME_AFKPASS_0014) + FormatMinutesSeconds(remainSec) : UiText.Get(UiTextIds.GAME_WORLDTRAVEL_0044);
+                string action = onTarget ? UiText.Get(UiTextIds.UI_GAMEPLAY_0305) : busy ? UiText.Get(UiTextIds.GAME_GAMECLIENT_0052) : canTravelToTideMap ? UiText.Get(UiTextIds.GAME_WORLDTRAVEL_0045) : "";
                 return new WorldMapTideBannerView(true, true, tide.RoundId, tide.SceneConfigId,
                     tide.RecommendedSceneId, tide.RecommendedChannelNo, mapName, remainSec,
                     headline, countdown, onTarget, canQuick, action);
             }
 
             long nextSec = RemainingSecondsCeil(tide.NextStartsAtMs, nowMs);
-            string restCountdown = nextSec > 0 ? "下轮倒计时 " + FormatMinutesSeconds(nextSec) : "即将开启";
+            string restCountdown = nextSec > 0 ? UiText.Get(UiTextIds.GAME_WORLDTRAVEL_0046) + FormatMinutesSeconds(nextSec) : UiText.Get(UiTextIds.GAME_FESTIVALBEAST_0120);
             return new WorldMapTideBannerView(true, false, tide.RoundId, tide.SceneConfigId,
                 tide.RecommendedSceneId, tide.RecommendedChannelNo, mapName, nextSec,
-                "灵潮休歇", restCountdown, false, false, "");
+                UiText.Get(UiTextIds.GAME_WORLDTRAVEL_0047), restCountdown, false, false, "");
         }
 
         /// <summary>生成单张地图锚点的聚合热度与标记视图；无总览数据时 HasOverviewEntry=false。</summary>
@@ -368,14 +369,14 @@ namespace MmorpgClient.Game.WorldTravel
             switch (sceneConfigId)
             {
                 case 2u:
-                    return new WorldMapHabitatInfo(2u, 202u, 212u, "八景岛 · 灵宠栖息地", "仙风灵禽",
-                        "桂灯童、绯耳灵、芽铃童", "岚铎仙（珍稀）、绯耳灵、芽铃童");
+                    return new WorldMapHabitatInfo(2u, 202u, 212u, UiText.Get(UiTextIds.GAME_WORLDTRAVEL_0048), UiText.Get(UiTextIds.GAME_WORLDTRAVEL_0049),
+                        UiText.Get(UiTextIds.GAME_WORLDTRAVEL_0050), UiText.Get(UiTextIds.GAME_WORLDTRAVEL_0051));
                 case 3u:
-                    return new WorldMapHabitatInfo(3u, 203u, 213u, "月汐湾 · 灵宠栖息地", "海潮猛兽",
-                        "绯耳灵、绛铃、苍嶂麟", "苍嶂麟（珍稀）、绛铃、桂灯童");
+                    return new WorldMapHabitatInfo(3u, 203u, 213u, UiText.Get(UiTextIds.GAME_WORLDTRAVEL_0052), UiText.Get(UiTextIds.GAME_WORLDTRAVEL_0053),
+                        UiText.Get(UiTextIds.GAME_WORLDTRAVEL_0054), UiText.Get(UiTextIds.GAME_WORLDTRAVEL_0055));
                 case 5u:
-                    return new WorldMapHabitatInfo(5u, 205u, 215u, "碧渊水宫 · 灵宠栖息地", "玄水水灵",
-                        "苍嶂麟、桂灯童、露华灵", "月弦师（珍稀）、露华灵、绛铃");
+                    return new WorldMapHabitatInfo(5u, 205u, 215u, UiText.Get(UiTextIds.GAME_WORLDTRAVEL_0056), UiText.Get(UiTextIds.GAME_WORLDTRAVEL_0057),
+                        UiText.Get(UiTextIds.GAME_WORLDTRAVEL_0058), UiText.Get(UiTextIds.GAME_WORLDTRAVEL_0059));
                 default:
                     return null;
             }
@@ -408,8 +409,8 @@ namespace MmorpgClient.Game.WorldTravel
             var habitat = FindHabitat(sceneConfigId);
             if (!habitat.HasValue) return "";
             return IsTideActiveOnScene(overview, sceneConfigId, serverNowMs)
-                ? "灵潮珍兽（高捕获率）：" + habitat.Value.TidePetSummary
-                : "可捕灵宠：" + habitat.Value.PetSummary;
+                ? UiText.Get(UiTextIds.GAME_WORLDTRAVEL_0060) + habitat.Value.TidePetSummary
+                : UiText.Get(UiTextIds.GAME_WORLDTRAVEL_0061) + habitat.Value.PetSummary;
         }
 
         /// <summary>格式化大地图抽屉详情中的栖息地生态摘要（灵潮期高亮当前可遇珍兽，平时预告灵潮限定珍兽）。</summary>
@@ -418,8 +419,8 @@ namespace MmorpgClient.Game.WorldTravel
             var habitat = FindHabitat(sceneConfigId);
             if (!habitat.HasValue) return "";
             return IsTideActiveOnScene(overview, sceneConfigId, serverNowMs)
-                ? "灵潮珍兽（当前可遇）：" + habitat.Value.TidePetSummary
-                : "可捕灵宠：" + habitat.Value.PetSummary + " · 灵潮限定：" + habitat.Value.TidePetSummary;
+                ? UiText.Get(UiTextIds.GAME_WORLDTRAVEL_0062) + habitat.Value.TidePetSummary
+                : UiText.Get(UiTextIds.GAME_WORLDTRAVEL_0061) + habitat.Value.PetSummary + UiText.Get(UiTextIds.GAME_WORLDTRAVEL_0063) + habitat.Value.TidePetSummary;
         }
 
         /// <summary>格式化当前野外地图栖息地 HUD 标题（灵潮期间突出展示珍兽现身）。</summary>
@@ -428,14 +429,14 @@ namespace MmorpgClient.Game.WorldTravel
             var habitat = FindHabitat(currentSceneConfigId);
             if (!habitat.HasValue) return "";
             return IsTideActiveOnScene(overview, currentSceneConfigId, serverNowMs)
-                ? habitat.Value.HabitatName + " · 灵潮珍兽现身"
+                ? habitat.Value.HabitatName + UiText.Get(UiTextIds.GAME_WORLDTRAVEL_0064)
                 : habitat.Value.HabitatName;
         }
 
         /// <summary>格式化野外 HUD 浮条主行动按钮文案（灵潮期「寻潮遇兽」，常态「寻宠遇敌」）。</summary>
         public static string FormatWildHabitatActionLabel(WorldMapOverviewSnapshot overview, uint currentSceneConfigId, ulong serverNowMs = 0UL)
         {
-            return IsTideActiveOnScene(overview, currentSceneConfigId, serverNowMs) ? "寻潮遇兽" : "寻宠遇敌";
+            return IsTideActiveOnScene(overview, currentSceneConfigId, serverNowMs) ? UiText.Get(UiTextIds.GAME_WORLDTRAVEL_0065) : UiText.Get(UiTextIds.GAME_WORLDTRAVEL_0066);
         }
 
         private static long RemainingSecondsCeil(ulong targetMs, ulong nowMs)

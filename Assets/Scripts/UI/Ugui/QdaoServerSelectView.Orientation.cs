@@ -3,6 +3,7 @@ using MmorpgClient.UI.Viewport;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+using MmorpgClient.Localization;
 
 namespace MmorpgClient.UI.Ugui
 {
@@ -29,14 +30,14 @@ namespace MmorpgClient.UI.Ugui
             if (_settingsPanel == null || _settingsOrientationRow != null) return;
 
             _settingsOrientationRow = QdaoUguiFactory.CreateRect("SettingsOrientationRow", _settingsPanel, 845f, 492f, 920f, 52f);
-            var rowLabel = Label("SettingsOrientationLabel", _settingsOrientationRow, 0f, 0f, 180f, 52f, "屏幕方向", 32f);
+            var rowLabel = Label("SettingsOrientationLabel", _settingsOrientationRow, 0f, 0f, 180f, 52f, UiText.Get(UiTextIds.UI_CITYSETTINGSUIROOT_0002), 32f);
             rowLabel.raycastTarget = false;
 
             _settingsOrientationLandscapeButton = ArtButton(
                 "SettingsOrientationLandscape",
                 _settingsOrientationRow,
                 205f, 0f, 160f, 52f,
-                "横屏",
+                UiText.Get(UiTextIds.UI_QDAOSERVERSELECTVIEWORIENTATION_0001),
                 "clean_tab",
                 out _settingsOrientationLandscapeLabel);
             _settingsOrientationLandscapeImage = _settingsOrientationLandscapeButton.GetComponent<Image>();
@@ -46,7 +47,7 @@ namespace MmorpgClient.UI.Ugui
                 "SettingsOrientationPortrait",
                 _settingsOrientationRow,
                 383f, 0f, 160f, 52f,
-                "竖屏",
+                UiText.Get(UiTextIds.UI_QDAOSERVERSELECTVIEWORIENTATION_0002),
                 "clean_tab",
                 out _settingsOrientationPortraitLabel);
             _settingsOrientationPortraitImage = _settingsOrientationPortraitButton.GetComponent<Image>();
@@ -56,7 +57,7 @@ namespace MmorpgClient.UI.Ugui
                 "SettingsOrientationHint",
                 _settingsOrientationRow,
                 560f, 0f, 360f, 52f,
-                "默认横屏，可随时切换",
+                UiText.Get(UiTextIds.UI_QDAOSERVERSELECTVIEWORIENTATION_0003),
                 22f);
             _settingsOrientationHint.color = QdaoUguiTheme.MutedBrown;
             _settingsOrientationHint.raycastTarget = false;
@@ -114,11 +115,11 @@ namespace MmorpgClient.UI.Ugui
                 _settingsOrientationHint.text = result switch
                 {
                     OrientationSwitchResult.Applied => preference == UiOrientationPreference.Portrait
-                        ? "已切换为竖屏布局"
-                        : "已切换为横屏布局",
-                    OrientationSwitchResult.DeferredUntilIdle => "已保存，当前流程结束后自动切换",
-                    OrientationSwitchResult.BlockedByMiniGameHost => "当前小游戏形态已锁定方向",
-                    _ => ViewportProfileService.IsPortrait ? "当前：竖屏布局" : "当前：横屏布局"
+                        ? UiText.Get(UiTextIds.UI_CITYSETTINGSUIROOT_0007)
+                        : UiText.Get(UiTextIds.UI_CITYSETTINGSUIROOT_0008),
+                    OrientationSwitchResult.DeferredUntilIdle => UiText.Get(UiTextIds.UI_QDAOSERVERSELECTVIEWORIENTATION_0004),
+                    OrientationSwitchResult.BlockedByMiniGameHost => UiText.Get(UiTextIds.UI_CITYSETTINGSUIROOT_0010),
+                    _ => ViewportProfileService.IsPortrait ? UiText.Get(UiTextIds.UI_CITYSETTINGSUIROOT_0011) : UiText.Get(UiTextIds.UI_CITYSETTINGSUIROOT_0012)
                 };
             }
         }
@@ -143,7 +144,7 @@ namespace MmorpgClient.UI.Ugui
                 selected: isPortrait);
 
             if (_settingsOrientationHint != null && string.IsNullOrEmpty(_settingsOrientationHint.text))
-                _settingsOrientationHint.text = isPortrait ? "当前：竖屏布局" : "当前：横屏布局";
+                _settingsOrientationHint.text = isPortrait ? UiText.Get(UiTextIds.UI_CITYSETTINGSUIROOT_0011) : UiText.Get(UiTextIds.UI_CITYSETTINGSUIROOT_0012);
         }
 
         private static void ApplyOrientationToggleVisual(Button button, Image image, TMP_Text label, bool selected)

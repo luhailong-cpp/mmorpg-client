@@ -105,8 +105,7 @@ namespace MmorpgClient.UI.Ugui.PetFlip
         public static string SpiritEyeArmedHintText => UiText.Get(UiTextIds.UI_PETFLIP_0037);
         public static string SpiritEyePeekingHintText => UiText.Get(UiTextIds.UI_PETFLIP_0038);
 
-        private static readonly string[] PetMatchFlavorQuotes =
-        {
+        private static readonly UiLocalizationCache<string[]> __PetMatchFlavorQuotesLocCache = new UiLocalizationCache<string[]>(() => new string[] {
             UiText.Get(UiTextIds.UI_PETFLIP_0039),
             UiText.Get(UiTextIds.UI_PETFLIP_0040),
             UiText.Get(UiTextIds.UI_PETFLIP_0041),
@@ -115,7 +114,8 @@ namespace MmorpgClient.UI.Ugui.PetFlip
             UiText.Get(UiTextIds.UI_PETFLIP_0044),
             UiText.Get(UiTextIds.UI_PETFLIP_0045),
             UiText.Get(UiTextIds.UI_PETFLIP_0046)
-        };
+        });
+        private static string[] PetMatchFlavorQuotes => __PetMatchFlavorQuotesLocCache.Value;
 
         /// <summary>返回指定灵宠配对成功时的一句道家 Q 版趣味小语。</summary>
         public static string GetPetMatchFlavorText(SpiritPetCardPattern pattern)

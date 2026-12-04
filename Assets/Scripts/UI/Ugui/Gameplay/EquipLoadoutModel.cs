@@ -115,8 +115,10 @@ namespace MmorpgClient.UI.Ugui.Gameplay
         public const string BadgeInUseKey = ResourceRoot + "badge_loadout_in_use";
         public const string BadgeSlotMissingKey = ResourceRoot + "badge_loadout_slot_missing";
 
-        private static readonly string[] SchemeOrdinals = { UiText.Get(UiTextIds.UI_GAMEPLAY_0358), UiText.Get(UiTextIds.UI_GAMEPLAY_0359), UiText.Get(UiTextIds.UI_GAMEPLAY_0360), UiText.Get(UiTextIds.UI_GAMEPLAY_0361), UiText.Get(UiTextIds.UI_GAMEPLAY_0362), UiText.Get(UiTextIds.UI_GAMEPLAY_0363), UiText.Get(UiTextIds.UI_GAMEPLAY_0364) };
-        private static readonly string[] RoleTagNames = { UiText.Get(UiTextIds.GAME_PET_0048), UiText.Get(UiTextIds.GAME_BATTLE_0166), UiText.Get(UiTextIds.GAME_BATTLE_0165), UiText.Get(UiTextIds.GAME_BATTLE_0167), UiText.Get(UiTextIds.UI_GAMEPLAY_0365) };
+        private static readonly UiLocalizationCache<string[]> __SchemeOrdinalsLocCache = new UiLocalizationCache<string[]>(() => new string[] { UiText.Get(UiTextIds.UI_GAMEPLAY_0358), UiText.Get(UiTextIds.UI_GAMEPLAY_0359), UiText.Get(UiTextIds.UI_GAMEPLAY_0360), UiText.Get(UiTextIds.UI_GAMEPLAY_0361), UiText.Get(UiTextIds.UI_GAMEPLAY_0362), UiText.Get(UiTextIds.UI_GAMEPLAY_0363), UiText.Get(UiTextIds.UI_GAMEPLAY_0364) });
+        private static string[] SchemeOrdinals => __SchemeOrdinalsLocCache.Value;
+        private static readonly UiLocalizationCache<string[]> __RoleTagNamesLocCache = new UiLocalizationCache<string[]>(() => new string[] { UiText.Get(UiTextIds.GAME_PET_0048), UiText.Get(UiTextIds.GAME_BATTLE_0166), UiText.Get(UiTextIds.GAME_BATTLE_0165), UiText.Get(UiTextIds.GAME_BATTLE_0167), UiText.Get(UiTextIds.UI_GAMEPLAY_0365) });
+        private static string[] RoleTagNames => __RoleTagNamesLocCache.Value;
 
         public static string DefaultSchemeName(uint schemeId)
             => schemeId >= 1u && schemeId <= (uint)SchemeOrdinals.Length

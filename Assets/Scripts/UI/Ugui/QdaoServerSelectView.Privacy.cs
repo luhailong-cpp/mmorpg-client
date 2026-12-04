@@ -15,10 +15,7 @@ namespace MmorpgClient.UI.Ugui
     /// </summary>
     public sealed partial class QdaoServerSelectView
     {
-        private const string PrivacyConsentBody =
-            "欢迎来到本游戏！我们依据《用户协议》和《隐私政策》为你提供服务，并说明我们如何收集、使用、存储和保护你的个人信息，" +
-            "以及你享有的查阅、更正、删除个人信息和注销账号等权利。请先阅读完整内容。\n" +
-            "点击「同意并继续」即表示你已阅读并同意上述协议；不同意将无法使用游戏服务。";
+        private static string PrivacyConsentBody => UiText.Get(UiTextIds.UI_QDAOSERVERSELECTVIEWPRIVACY_0011);
         private static string PrivacyDeclineBody => UiText.Get(UiTextIds.UI_QDAOSERVERSELECTVIEWPRIVACY_0001);
 
         private RectTransform _privacyDialog;

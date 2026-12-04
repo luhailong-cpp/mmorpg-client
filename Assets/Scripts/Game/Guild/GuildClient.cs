@@ -1120,8 +1120,7 @@ namespace MmorpgClient.Game.Guild
         /// </summary>
         private bool RetireConfirmDelayElapsed() => _monotonicMs() - _economyWarningShownAtMs >= EconomyRetireConfirmDelayMs;
 
-        private const string CorruptEconomyWarning = "帮会资产恢复记录损坏，无法安全重发；原请求可能已经到账。"
-            + "请先核对背包、捐献页与商店页；确认不再追查后，再点一次「恢复原请求」作废本机记录。";
+        private static string CorruptEconomyWarning => UiText.Get(UiTextIds.GAME_GUILD_0317);
 
         // 确认作废的这一击发现槽位已换成别的记录(05-economy.md §5.44.2):只提示变化,下一次由玩家主动恢复。
         // 不能说成存储故障 —— 玩家照着"重新确认"再点,下一击恢复的是换进来的那条新请求。

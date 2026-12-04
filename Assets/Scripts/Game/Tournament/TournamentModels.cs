@@ -74,14 +74,14 @@ namespace MmorpgClient.Game.Tournament
             }
         }
 
-        public static readonly TournamentLeylineInfo[] AllLeylines =
-        {
+        private static readonly UiLocalizationCache<TournamentLeylineInfo[]> __AllLeylinesLocCache = new UiLocalizationCache<TournamentLeylineInfo[]>(() => new TournamentLeylineInfo[] {
             new TournamentLeylineInfo(TournamentLeylineElement.TournamentLeylineMetal, UiText.Get(UiTextIds.GAME_TOURNAMENT_0113), UiText.Get(UiTextIds.GAME_TOURNAMENT_0114), UiText.Get(UiTextIds.GAME_TOURNAMENT_0115), "v2-a-element-metal"),
             new TournamentLeylineInfo(TournamentLeylineElement.TournamentLeylineWood,  UiText.Get(UiTextIds.GAME_TOURNAMENT_0116), UiText.Get(UiTextIds.GAME_TOURNAMENT_0117), UiText.Get(UiTextIds.GAME_TOURNAMENT_0118), "v2-a-element-wood"),
             new TournamentLeylineInfo(TournamentLeylineElement.TournamentLeylineWater, UiText.Get(UiTextIds.GAME_TOURNAMENT_0119), UiText.Get(UiTextIds.GAME_TOURNAMENT_0120), UiText.Get(UiTextIds.GAME_TOURNAMENT_0121), "v2-a-element-water"),
             new TournamentLeylineInfo(TournamentLeylineElement.TournamentLeylineFire,  UiText.Get(UiTextIds.GAME_TOURNAMENT_0122), UiText.Get(UiTextIds.GAME_TOURNAMENT_0123), UiText.Get(UiTextIds.GAME_TOURNAMENT_0124), "v2-a-element-fire"),
             new TournamentLeylineInfo(TournamentLeylineElement.TournamentLeylineEarth, UiText.Get(UiTextIds.GAME_TOURNAMENT_0125), UiText.Get(UiTextIds.GAME_TOURNAMENT_0126), UiText.Get(UiTextIds.GAME_TOURNAMENT_0127), "v2-a-element-earth"),
-        };
+        });
+        public static TournamentLeylineInfo[] AllLeylines => __AllLeylinesLocCache.Value;
 
         public static TournamentLeylineInfo GetLeylineInfo(TournamentLeylineElement element) => element switch
         {
@@ -110,15 +110,15 @@ namespace MmorpgClient.Game.Tournament
             }
         }
 
-        public static readonly TournamentSpectateCheerPreset[] SpectateCheerPresets =
-        {
+        private static readonly UiLocalizationCache<TournamentSpectateCheerPreset[]> __SpectateCheerPresetsLocCache = new UiLocalizationCache<TournamentSpectateCheerPreset[]>(() => new TournamentSpectateCheerPreset[] {
             new TournamentSpectateCheerPreset(1u, UiText.Get(UiTextIds.GAME_TOURNAMENT_0131), "v2-c-phrase-01", false),
             new TournamentSpectateCheerPreset(2u, UiText.Get(UiTextIds.GAME_TOURNAMENT_0132), "v2-c-phrase-02", false),
             new TournamentSpectateCheerPreset(3u, UiText.Get(UiTextIds.GAME_TOURNAMENT_0133), "v2-c-phrase-03", true),
             new TournamentSpectateCheerPreset(4u, UiText.Get(UiTextIds.GAME_TOURNAMENT_0134), "v2-c-phrase-04", false),
             new TournamentSpectateCheerPreset(5u, UiText.Get(UiTextIds.GAME_TOURNAMENT_0135), "v2-c-phrase-05", false),
             new TournamentSpectateCheerPreset(6u, UiText.Get(UiTextIds.GAME_TOURNAMENT_0136), "v2-c-phrase-06", false),
-        };
+        });
+        public static TournamentSpectateCheerPreset[] SpectateCheerPresets => __SpectateCheerPresetsLocCache.Value;
 
         public static bool TryGetCheerPreset(uint phraseId, out TournamentSpectateCheerPreset preset)
         {
@@ -173,8 +173,7 @@ namespace MmorpgClient.Game.Tournament
             }
         }
 
-        public static readonly TournamentEmblemInfo[] AllEmblems =
-        {
+        private static readonly UiLocalizationCache<TournamentEmblemInfo[]> __AllEmblemsLocCache = new UiLocalizationCache<TournamentEmblemInfo[]>(() => new TournamentEmblemInfo[] {
             new TournamentEmblemInfo(1u, UiText.Get(UiTextIds.GAME_TOURNAMENT_0141), UiText.Get(UiTextIds.GAME_JUBAOZHAI_0144), "v3-g-emblem-01"),
             new TournamentEmblemInfo(2u, UiText.Get(UiTextIds.GAME_TOURNAMENT_0142), UiText.Get(UiTextIds.GAME_TOURNAMENT_0143), "v3-g-emblem-02"),
             new TournamentEmblemInfo(3u, UiText.Get(UiTextIds.GAME_TOURNAMENT_0144), UiText.Get(UiTextIds.GAME_TOURNAMENT_0145), "v3-g-emblem-03"),
@@ -183,7 +182,8 @@ namespace MmorpgClient.Game.Tournament
             new TournamentEmblemInfo(6u, UiText.Get(UiTextIds.GAME_TOURNAMENT_0150), UiText.Get(UiTextIds.GAME_TOURNAMENT_0151), "v3-g-emblem-06"),
             new TournamentEmblemInfo(7u, UiText.Get(UiTextIds.GAME_TOURNAMENT_0152), UiText.Get(UiTextIds.GAME_TOURNAMENT_0153), "v3-g-emblem-07"),
             new TournamentEmblemInfo(8u, UiText.Get(UiTextIds.GAME_TOURNAMENT_0154), UiText.Get(UiTextIds.GAME_TOURNAMENT_0155), "v3-g-emblem-08"),
-        };
+        });
+        public static TournamentEmblemInfo[] AllEmblems => __AllEmblemsLocCache.Value;
 
         public static uint NormalizeEmblemId(uint emblemId) =>
             emblemId >= 1u && emblemId <= (uint)AllEmblems.Length ? emblemId : 1u;
@@ -219,15 +219,15 @@ namespace MmorpgClient.Game.Tournament
             }
         }
 
-        public static readonly TournamentHonorInfo[] AllHonors =
-        {
+        private static readonly UiLocalizationCache<TournamentHonorInfo[]> __AllHonorsLocCache = new UiLocalizationCache<TournamentHonorInfo[]>(() => new TournamentHonorInfo[] {
             new TournamentHonorInfo(0, UiText.Get(UiTextIds.GAME_SOCIAL_0079), UiText.Get(UiTextIds.GAME_TOURNAMENT_0159), UiText.Get(UiTextIds.GAME_TOURNAMENT_0160), "v4-j-honor-01"),
             new TournamentHonorInfo(1, UiText.Get(UiTextIds.GAME_TOURNAMENT_0161), UiText.Get(UiTextIds.GAME_JIANGHU_0062), UiText.Get(UiTextIds.GAME_TOURNAMENT_0162), "v4-j-honor-02"),
             new TournamentHonorInfo(2, UiText.Get(UiTextIds.GAME_TOURNAMENT_0163), UiText.Get(UiTextIds.GAME_TOURNAMENT_0164), UiText.Get(UiTextIds.GAME_TOURNAMENT_0165), "v4-j-honor-03"),
             new TournamentHonorInfo(3, UiText.Get(UiTextIds.GAME_TOURNAMENT_0135), UiText.Get(UiTextIds.GAME_TOURNAMENT_0166), UiText.Get(UiTextIds.GAME_TOURNAMENT_0167), "v4-j-honor-04"),
             new TournamentHonorInfo(4, UiText.Get(UiTextIds.GAME_TOURNAMENT_0168), UiText.Get(UiTextIds.GAME_TOURNAMENT_0169), UiText.Get(UiTextIds.GAME_TOURNAMENT_0170), "v4-j-honor-05"),
             new TournamentHonorInfo(5, UiText.Get(UiTextIds.GAME_TOURNAMENT_0171), UiText.Get(UiTextIds.GAME_TOURNAMENT_0155), UiText.Get(UiTextIds.GAME_TOURNAMENT_0172), "v4-j-honor-06"),
-        };
+        });
+        public static TournamentHonorInfo[] AllHonors => __AllHonorsLocCache.Value;
 
         public static bool HasHonorBit(uint honorBits, int bitIndex) =>
             bitIndex >= 0 && bitIndex < AllHonors.Length && (honorBits & (1u << bitIndex)) != 0u;

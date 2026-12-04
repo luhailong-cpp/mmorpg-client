@@ -9,6 +9,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 using static MmorpgClient.UI.Ugui.Ranked.RankedArtCatalog;
+using MmorpgClient.Localization;
 
 namespace MmorpgClient.UI.Ugui.Ranked
 {
@@ -81,21 +82,21 @@ namespace MmorpgClient.UI.Ugui.Ranked
             CreateGuildArt("WindowBase", _root, 0f, 128f, DesignWidth, 824f, "guild_empty_shell", preserveAspect: true, raycastTarget: true);
 
             // 2. 顶部标题与导航（对齐 guild_empty_shell 翡翠题额 y=[162..222] 与右上关闭圆章）
-            CreateLabel("LobbyTitle", _root, 760f, 162f, 400f, 58f, "论剑", 44f, GoldCream, TextAlignmentOptions.Center, bold: true);
-            CreateLabel("BrandTag", _root, 140f, 212f, 152f, 34f, "五行奇谈", 24f, JadeHeading, bold: true);
-            _seasonSubtitle = CreateLabel("SeasonSubtitle", _root, 296f, 214f, 336f, 32f, "首测赛季 · 八周", 21f, InkMuted);
+            CreateLabel("LobbyTitle", _root, 760f, 162f, 400f, 58f, UiText.Get(UiTextIds.UI_RANKED_0160), 44f, GoldCream, TextAlignmentOptions.Center, bold: true);
+            CreateLabel("BrandTag", _root, 140f, 212f, 152f, 34f, UiText.Get(UiTextIds.UI_ATTRIBUTE_0005), 24f, JadeHeading, bold: true);
+            _seasonSubtitle = CreateLabel("SeasonSubtitle", _root, 296f, 214f, 336f, 32f, UiText.Get(UiTextIds.UI_RANKED_0178), 21f, InkMuted);
 
             // 复用已有 10 元易容外观入口与帮会同源手绘次按钮
             var appearanceBtn = CreateGuildButton("AppearanceEntry", _root, 1300f, 208f, 164f, 46f,
-                "guild_button_secondary", "易容形象", 20f, JadeDark, out _, out _);
+                "guild_button_secondary", UiText.Get(UiTextIds.UI_ATTRIBUTE_0103), 20f, JadeDark, out _, out _);
             appearanceBtn.onClick.AddListener(() => AppearanceEntryRequested?.Invoke());
 
             var rankNavBtn = QdaoUguiFactory.CreateHitButton("NavLeaderboard", _root, 1476f, 209f, 124f, 44f);
-            CreateLabel("NavLeaderboardText", rankNavBtn.transform, 0f, 0f, 124f, 44f, "排行榜", 23f, JadeDark, TextAlignmentOptions.Center, bold: true);
+            CreateLabel("NavLeaderboardText", rankNavBtn.transform, 0f, 0f, 124f, 44f, UiText.Get(UiTextIds.UI_CORELOOP_0143), 23f, JadeDark, TextAlignmentOptions.Center, bold: true);
             rankNavBtn.onClick.AddListener(() => DrawerRequested?.Invoke(RankedDrawerTab.Leaderboard));
 
             var recordNavBtn = QdaoUguiFactory.CreateHitButton("NavSeasonRecord", _root, 1610f, 209f, 126f, 44f);
-            CreateLabel("NavSeasonRecordText", recordNavBtn.transform, 0f, 0f, 126f, 44f, "赛季记录", 23f, JadeDark, TextAlignmentOptions.Center, bold: true);
+            CreateLabel("NavSeasonRecordText", recordNavBtn.transform, 0f, 0f, 126f, 44f, UiText.Get(UiTextIds.UI_CORELOOP_0144), 23f, JadeDark, TextAlignmentOptions.Center, bold: true);
             recordNavBtn.onClick.AddListener(() => DrawerRequested?.Invoke(RankedDrawerTab.SeasonRecord));
 
             // 关闭按钮：贴合 guild_empty_shell 右上角手绘朱红金边圆章（避免在下方叠旧扁平白框）
@@ -108,22 +109,22 @@ namespace MmorpgClient.UI.Ugui.Ranked
                 "guild_row_self", "", 18f, Color.clear, out _, out _);
             rankCardBtn.onClick.AddListener(() => DrawerRequested?.Invoke(RankedDrawerTab.Leaderboard));
             CreateGuildArt("RankCardHeaderBg", rankCardBtn.transform, 0f, 0f, 500f, 48f, "guild_table_header");
-            CreateLabel("RankCardHeader", rankCardBtn.transform, 100f, 7f, 300f, 34f, "当前段位", 22f, JadeHeading, TextAlignmentOptions.Center, bold: true);
+            CreateLabel("RankCardHeader", rankCardBtn.transform, 100f, 7f, 300f, 34f, UiText.Get(UiTextIds.UI_RANKED_0179), 22f, JadeHeading, TextAlignmentOptions.Center, bold: true);
             _rankBadge = CreateArt("RankBadge", rankCardBtn.transform, 130f, 54f, 240f, 194f, "rank-1", preserveAspect: true);
-            _rankTierText = CreateLabel("RankTier", rankCardBtn.transform, 40f, 248f, 420f, 52f, "未亮段", 42f, JadeDark, TextAlignmentOptions.Center, bold: true);
-            _rankScoreText = CreateLabel("RankScore", rankCardBtn.transform, 40f, 302f, 420f, 40f, "1500 分", 32f, BronzeHint, TextAlignmentOptions.Center, bold: true);
+            _rankTierText = CreateLabel("RankTier", rankCardBtn.transform, 40f, 248f, 420f, 52f, UiText.Get(UiTextIds.UI_RANKED_0077), 42f, JadeDark, TextAlignmentOptions.Center, bold: true);
+            _rankScoreText = CreateLabel("RankScore", rankCardBtn.transform, 40f, 302f, 420f, 40f, UiText.Get(UiTextIds.UI_RANKED_0083), 32f, BronzeHint, TextAlignmentOptions.Center, bold: true);
 
             // 4. 左下：赛季进度与三档永久展示奖励卡（130, 650, 500, 260，改用已验收帮会同源宣纸底 + 表头）
             var seasonCardBtn = CreateGuildButton("SeasonProgressCard", _root, 130f, 650f, 500f, 260f,
                 "guild_row_normal", "", 18f, Color.clear, out _, out _);
             seasonCardBtn.onClick.AddListener(() => DrawerRequested?.Invoke(RankedDrawerTab.Cosmetics));
             CreateGuildArt("SeasonProgressHeaderBg", seasonCardBtn.transform, 0f, 0f, 500f, 56f, "guild_table_header");
-            CreateLabel("SeasonProgressPrefix", seasonCardBtn.transform, 24f, 10f, 70f, 38f, "本季", 24f, JadeDark, bold: true);
-            _matchesNumText = CreateLabel("SeasonMatchesNum", seasonCardBtn.transform, 94f, 8f, 190f, 42f, "0 / 12 场", 28f, JadeAccent, bold: true);
-            _matchesNextBadge = CreateLabel("SeasonNextBadge", seasonCardBtn.transform, 286f, 12f, 192f, 32f, "点击查看外观", 18f, BronzeHint, TextAlignmentOptions.MidlineRight);
+            CreateLabel("SeasonProgressPrefix", seasonCardBtn.transform, 24f, 10f, 70f, 38f, UiText.Get(UiTextIds.UI_RANKED_0180), 24f, JadeDark, bold: true);
+            _matchesNumText = CreateLabel("SeasonMatchesNum", seasonCardBtn.transform, 94f, 8f, 190f, 42f, UiText.Get(UiTextIds.UI_RANKED_0181), 28f, JadeAccent, bold: true);
+            _matchesNextBadge = CreateLabel("SeasonNextBadge", seasonCardBtn.transform, 286f, 12f, 192f, 32f, UiText.Get(UiTextIds.UI_RANKED_0182), 18f, BronzeHint, TextAlignmentOptions.MidlineRight);
 
             string[] mIcons = { "frame-pattern", "namecard-pattern", "talisman" };
-            string[] mNames = { "头像纹样", "名片底纹", "青云玉符" };
+            string[] mNames = { UiText.Get(UiTextIds.GAME_RANKED_0020), UiText.Get(UiTextIds.GAME_RANKED_0021), UiText.Get(UiTextIds.GAME_RANKED_0022) };
             float[] mCenterXs = { 85f, 250f, 415f };
             for (int i = 0; i < 3; i++)
             {
@@ -131,14 +132,14 @@ namespace MmorpgClient.UI.Ugui.Ranked
                 CreateLabel("MilestoneName_" + i, seasonCardBtn.transform, mCenterXs[i] - 72f, 154f, 144f, 28f,
                     mNames[i], 19f, InkSecondary, TextAlignmentOptions.Center);
                 _milestoneStatus[i] = CreateLabel("MilestoneState_" + i, seasonCardBtn.transform, mCenterXs[i] - 78f, 182f, 156f, 26f,
-                    $"{(i + 1) * 4} 场", 17f, BronzeHint, TextAlignmentOptions.Center);
+                    UiText.Format(UiTextIds.UI_RANKED_0183,(i + 1) * 4), 17f, BronzeHint, TextAlignmentOptions.Center);
             }
             _matchesNextFooter = CreateLabel("SeasonNextFooter", seasonCardBtn.transform, 20f, 218f, 460f, 30f,
-                "累计 4 / 8 / 12 场永久取得展示外观", 18f, BronzeHint, TextAlignmentOptions.Center);
+                UiText.Get(UiTextIds.UI_RANKED_0184), 18f, BronzeHint, TextAlignmentOptions.Center);
 
             // 5. 右上：五档人数选择（1V1..5V5，统一采用帮会同源手绘页签）
-            CreateLabel("SizeHeading", _root, 675f, 266f, 320f, 38f, "选择对局人数", 28f, JadeHeading, bold: true);
-            CreateLabel("SizeSub", _root, 1460f, 268f, 310f, 34f, "数字表示每边真人数", 19f, InkMuted, TextAlignmentOptions.MidlineRight);
+            CreateLabel("SizeHeading", _root, 675f, 266f, 320f, 38f, UiText.Get(UiTextIds.UI_RANKED_0185), 28f, JadeHeading, bold: true);
+            CreateLabel("SizeSub", _root, 1460f, 268f, 310f, 34f, UiText.Get(UiTextIds.UI_RANKED_0186), 19f, InkMuted, TextAlignmentOptions.MidlineRight);
             for (int i = 0; i < 5; i++)
             {
                 uint size = (uint)(i + 1);
@@ -157,27 +158,27 @@ namespace MmorpgClient.UI.Ugui.Ranked
             // 6. 队伍复用条 + 就地队列状态槽（teamStrip: [675,415,1096,58], queueStatus: [1230,423,520,42]）
             var stripBg = CreateGuildArt("TeamStrip", _root, 675f, 415f, 1096f, 58f, "guild_table_header").rectTransform;
 
-            _teamLeftText = CreateLabel("TeamStripPlayer", stripBg, 16f, 8f, 260f, 42f, "听风道友", 22f, JadeDark, bold: true);
-            _teamReadyPillText = CreateLabel("TeamReadyPill", stripBg, 280f, 10f, 130f, 38f, "已就绪", 18f, BronzeHint, TextAlignmentOptions.Center, bold: true);
+            _teamLeftText = CreateLabel("TeamStripPlayer", stripBg, 16f, 8f, 260f, 42f, UiText.Get(UiTextIds.UI_RANKED_0187), 22f, JadeDark, bold: true);
+            _teamReadyPillText = CreateLabel("TeamReadyPill", stripBg, 280f, 10f, 130f, 38f, UiText.Get(UiTextIds.UI_RANKED_0188), 18f, BronzeHint, TextAlignmentOptions.Center, bold: true);
 
             _teamConfirmBtn = CreateGuildButton("TeamConfirmPresetBtn", stripBg, 416f, 8f, 126f, 42f,
-                "guild_button_secondary", "确认预设", 17f, JadeDark, out _, out _teamConfirmLabel);
+                "guild_button_secondary", UiText.Get(UiTextIds.UI_RANKED_0189), 17f, JadeDark, out _, out _teamConfirmLabel);
             _teamConfirmBtn.onClick.AddListener(() => TeamConfirmPresetRequested?.Invoke());
             _teamConfirmBtn.gameObject.SetActive(false);
 
             _teamOpenBtn = CreateGuildButton("TeamOpenBtn", stripBg, 548f, 8f, 90f, 42f,
-                "guild_button_secondary", "队伍", 17f, JadeDark, out _, out _);
+                "guild_button_secondary", UiText.Get(UiTextIds.GAME_SOCIAL_0053), 17f, JadeDark, out _, out _);
             _teamOpenBtn.onClick.AddListener(() => OpenTeamRequested?.Invoke());
 
             _queueStatusText = CreateLabel("QueueStatusText", _root, 1230f, 423f, 520f, 42f,
-                "单人报名 · 系统补齐真人队友", 20f, InkMuted, TextAlignmentOptions.MidlineRight, bold: true);
+                UiText.Get(UiTextIds.UI_RANKED_0190), 20f, InkMuted, TextAlignmentOptions.MidlineRight, bold: true);
 
             // 7. 人物战法独立选区（3 选 1，x=675/1050/1425, y=537, 345x114）
-            CreateLabel("CharPresetHeading", _root, 675f, 488f, 150f, 36f, "人物战法", 27f, JadeHeading, bold: true);
-            CreateLabel("CharPresetSub", _root, 804f, 490f, 360f, 32f, "三选一 · 零装备与满养成同起跑线", 18f, InkMuted);
+            CreateLabel("CharPresetHeading", _root, 675f, 488f, 150f, 36f, UiText.Get(UiTextIds.UI_RANKED_0191), 27f, JadeHeading, bold: true);
+            CreateLabel("CharPresetSub", _root, 804f, 490f, 360f, 32f, UiText.Get(UiTextIds.UI_RANKED_0192), 18f, InkMuted);
             uint[] charIds = { 101u, 102u, 103u };
-            string[] charNames = { "破阵", "控场", "守心" };
-            string[] charTags = { "物攻爆发", "限制与驱散", "治疗与保护" };
+            string[] charNames = { UiText.Get(UiTextIds.GAME_RANKED_0076), UiText.Get(UiTextIds.GAME_BATTLE_0165), UiText.Get(UiTextIds.GAME_RANKED_0077) };
+            string[] charTags = { UiText.Get(UiTextIds.UI_RANKED_0193), UiText.Get(UiTextIds.UI_RANKED_0194), UiText.Get(UiTextIds.UI_RANKED_0195) };
             float[] cardXs = { 675f, 1050f, 1425f };
             for (int i = 0; i < 3; i++)
             {
@@ -188,11 +189,11 @@ namespace MmorpgClient.UI.Ugui.Ranked
             }
 
             // 8. 宝宝战法独立选区（3 选 1，x=675/1050/1425, y=717, 345x114）
-            CreateLabel("PetPresetHeading", _root, 675f, 668f, 150f, 36f, "宝宝战法", 27f, JadeHeading, bold: true);
-            CreateLabel("PetPresetSub", _root, 804f, 670f, 520f, 32f, "与人物战法独立选择 · 零宠账号自动使用默认竞技宝宝", 18f, InkMuted);
+            CreateLabel("PetPresetHeading", _root, 675f, 668f, 150f, 36f, UiText.Get(UiTextIds.UI_RANKED_0196), 27f, JadeHeading, bold: true);
+            CreateLabel("PetPresetSub", _root, 804f, 670f, 520f, 32f, UiText.Get(UiTextIds.UI_RANKED_0197), 18f, InkMuted);
             uint[] petIds = { 201u, 202u, 203u };
-            string[] petNames = { "破甲 · 绯耳灵", "灵咒 · 绛铃", "护主 · 苍嶂麟" };
-            string[] petTags = { "先削防", "法攻与毒", "治疗与护罩" };
+            string[] petNames = { UiText.Get(UiTextIds.GAME_TACTICALPUZZLE_0074), UiText.Get(UiTextIds.GAME_TACTICALPUZZLE_0075), UiText.Get(UiTextIds.GAME_TACTICALPUZZLE_0076) };
+            string[] petTags = { UiText.Get(UiTextIds.UI_RANKED_0198), UiText.Get(UiTextIds.UI_RANKED_0199), UiText.Get(UiTextIds.UI_RANKED_0200) };
             for (int i = 0; i < 3; i++)
             {
                 uint pid = petIds[i];
@@ -202,22 +203,22 @@ namespace MmorpgClient.UI.Ugui.Ranked
             }
 
             // 9. 底部主操作与 120s 超时次取消按钮（统一帮会同源手绘按钮）
-            CreateLabel("RuleLine1", _root, 675f, 862f, 410f, 32f, "五档共用积分、段位与赛季进度", 20f, InkMuted);
-            CreateLabel("RuleLine2", _root, 675f, 898f, 410f, 30f, "报名、六种预设与赛季奖励均免费", 18f, InkMuted);
+            CreateLabel("RuleLine1", _root, 675f, 862f, 410f, 32f, UiText.Get(UiTextIds.UI_RANKED_0201), 20f, InkMuted);
+            CreateLabel("RuleLine2", _root, 675f, 898f, 410f, 30f, UiText.Get(UiTextIds.UI_RANKED_0202), 18f, InkMuted);
 
             // 超时次按钮（仅 waiting_120_seconds 态显示）：[1100, 875, 200, 60]
             _timeoutCancelBtn = CreateGuildButton("TimeoutCancelBtn", _root, 1100f, 875f, 200f, 60f,
-                "guild_button_secondary", "取消", 24f, JadeDark, out _, out _);
+                "guild_button_secondary", UiText.Get(UiTextIds.COMMON_CANCEL), 24f, JadeDark, out _, out _);
             _timeoutCancelBtn.onClick.AddListener(() => TimeoutCancelClicked?.Invoke());
             _timeoutCancelBtn.gameObject.SetActive(false);
 
             // 主按钮：[1337, 858, 430, 89]，采用帮会同源鎏金玉绿主按钮
             _primaryBtn = CreateGuildButton("PrimaryQueueBtn", _root, 1337f, 858f, 430f, 89f,
-                "guild_button_primary", "开始匹配", 31f, ButtonGoldText, out _, out _primaryLabel);
+                "guild_button_primary", UiText.Get(UiTextIds.UI_CORELOOP_0177), 31f, ButtonGoldText, out _, out _primaryLabel);
             _primaryBtn.onClick.AddListener(OnPrimaryClicked);
 
             CreateLabel("FooterRule", _root, 260f, 956f, 1400f, 34f,
-                "单人也能参赛  ·  组队保留整队  ·  所有赛季外观仅用于展示", 20f, InkMuted, TextAlignmentOptions.Center);
+                UiText.Get(UiTextIds.UI_RANKED_0203), 20f, InkMuted, TextAlignmentOptions.Center);
         }
 
         public void SetVisible(bool visible)
@@ -260,26 +261,26 @@ namespace MmorpgClient.UI.Ugui.Ranked
             {
                 var s = profile.CurrentSeason;
                 _seasonSubtitle.text = s.State == RankedSeasonState.Settling
-                    ? $"{s.SeasonName} · 上季结算中"
-                    : $"{s.SeasonName} · 八周";
+                    ? UiText.Format(UiTextIds.UI_RANKED_0204,s.SeasonName)
+                    : UiText.Format(UiTextIds.UI_RANKED_0205,s.SeasonName);
                 var p = profile.CurrentProgress;
                 bool qualified = p?.Qualified == true;
                 var tier = p?.CurrentTier ?? RankedTier.Unspecified;
                 _rankBadge.sprite = RankBadge(tier);
                 _rankTierText.text = RankedFormatting.TierDisplayName(tier, qualified);
-                _rankScoreText.text = $"{RankedFormatting.FormatRating(p?.RatingCenti ?? 150000L)} 分";
+                _rankScoreText.text = UiText.Format(UiTextIds.UI_TOURNAMENT_0090,RankedFormatting.FormatRating(p?.RatingCenti ?? 150000L));
 
                 uint valid = p?.ValidMatches ?? 0u;
-                _matchesNumText.text = $"{valid} / 12 场";
-                _matchesNextBadge.text = valid >= 12 ? "已满 12 场" : $"还差 {(valid < 4 ? 4 - valid : valid < 8 ? 8 - valid : 12 - valid)} 场";
+                _matchesNumText.text = UiText.Format(UiTextIds.UI_RANKED_0042,valid);
+                _matchesNextBadge.text = valid >= 12 ? UiText.Get(UiTextIds.UI_RANKED_0206) : UiText.Format(UiTextIds.UI_RANKED_0207,(valid < 4 ? 4 - valid : valid < 8 ? 8 - valid : 12 - valid));
                 _matchesNextFooter.text = RankedFormatting.NextMilestoneHint(valid);
-                _milestoneStatus[0].text = profile.HasEntitlement(RankedRewardKind.RankedRewardAvatarPattern) ? "4 场 · 已获得" : "4 场";
-                _milestoneStatus[1].text = profile.HasEntitlement(RankedRewardKind.RankedRewardCardBackground) ? "8 场 · 已获得" : "8 场";
-                _milestoneStatus[2].text = profile.HasEntitlement(RankedRewardKind.RankedRewardTalisman) ? "12 场 · 已获得" : "12 场";
+                _milestoneStatus[0].text = profile.HasEntitlement(RankedRewardKind.RankedRewardAvatarPattern) ? UiText.Get(UiTextIds.UI_RANKED_0208) : UiText.Get(UiTextIds.UI_RANKED_0209);
+                _milestoneStatus[1].text = profile.HasEntitlement(RankedRewardKind.RankedRewardCardBackground) ? UiText.Get(UiTextIds.UI_RANKED_0210) : UiText.Get(UiTextIds.UI_RANKED_0211);
+                _milestoneStatus[2].text = profile.HasEntitlement(RankedRewardKind.RankedRewardTalisman) ? UiText.Get(UiTextIds.UI_RANKED_0212) : UiText.Get(UiTextIds.UI_RANKED_0213);
             }
             else
             {
-                _seasonSubtitle.text = ranked?.ProfileLoading == true ? "正在同步论剑赛季档案…" : "首测赛季 · 八周";
+                _seasonSubtitle.text = ranked?.ProfileLoading == true ? UiText.Get(UiTextIds.UI_RANKED_0214) : UiText.Get(UiTextIds.UI_RANKED_0178);
             }
 
             // 2. 预设卡动态文案（含服务器下发预设表文案 & 玩家实有宝宝/零宠区分）
@@ -310,17 +311,17 @@ namespace MmorpgClient.UI.Ugui.Ranked
             {
                 int confirmed = 0;
                 foreach (var m in team.Snapshot.Members) if (m != null && m.RankedPresetConfirmed) confirmed++;
-                _teamLeftText.text = $"队伍 {partySize} 人 · 预设 {confirmed}/{partySize}";
-                _teamReadyPillText.text = teamPresetsReady ? "全员已确认" : "待确认预设";
+                _teamLeftText.text = UiText.Format(UiTextIds.UI_RANKED_0215,partySize,confirmed,partySize);
+                _teamReadyPillText.text = teamPresetsReady ? UiText.Get(UiTextIds.UI_RANKED_0216) : UiText.Get(UiTextIds.UI_RANKED_0217);
                 _teamReadyPillText.color = teamPresetsReady ? JadeAccent : BronzeHint;
                 _teamConfirmBtn.gameObject.SetActive(true);
                 _teamConfirmBtn.interactable = !queued && !preparing && !team.Busy;
-                _teamConfirmLabel.text = team.PendingAction == TeamAction.ConfirmRankedPreset ? "确认中…" : "确认预设";
+                _teamConfirmLabel.text = team.PendingAction == TeamAction.ConfirmRankedPreset ? UiText.Get(UiTextIds.UI_RANKED_0218) : UiText.Get(UiTextIds.UI_RANKED_0189);
             }
             else
             {
-                _teamLeftText.text = string.IsNullOrEmpty(localPlayerName) ? "听风道友" : localPlayerName;
-                _teamReadyPillText.text = "已就绪";
+                _teamLeftText.text = string.IsNullOrEmpty(localPlayerName) ? UiText.Get(UiTextIds.UI_RANKED_0187) : localPlayerName;
+                _teamReadyPillText.text = UiText.Get(UiTextIds.UI_RANKED_0188);
                 _teamReadyPillText.color = BronzeHint;
                 _teamConfirmBtn.gameObject.SetActive(false);
             }
@@ -338,42 +339,42 @@ namespace MmorpgClient.UI.Ugui.Ranked
             if (!gateReady || (ranked != null && ranked.ProfileLoading && profile == null))
             {
                 ActiveStateKey = "recovering";
-                _queueStatusText.text = "连接恢复中，正在恢复报名与结算状态";
+                _queueStatusText.text = UiText.Get(UiTextIds.UI_RANKED_0219);
                 _queueStatusText.color = BronzeHint;
-                _primaryLabel.text = "恢复中…";
+                _primaryLabel.text = UiText.Get(UiTextIds.UI_RANKED_0220);
                 _primaryBtn.interactable = false;
             }
             else if (preparing)
             {
                 ActiveStateKey = "matched";
                 uint matchedSize = qStatus != null && qStatus.TeamSize != 0 ? qStatus.TeamSize : _selectedSize;
-                _queueStatusText.text = $"成局 · {matchedSize}V{matchedSize}";
+                _queueStatusText.text = UiText.Format(UiTextIds.UI_RANKED_0221,matchedSize,matchedSize);
                 _queueStatusText.color = JadeAccent;
-                _primaryLabel.text = "进入对局";
+                _primaryLabel.text = UiText.Get(UiTextIds.UI_RANKED_0222);
                 _primaryBtn.interactable = false;
             }
             else if (battle != null && battle.IsCancellingQueue)
             {
                 ActiveStateKey = "cancelling";
-                _queueStatusText.text = "取消中，正在等待确认";
+                _queueStatusText.text = UiText.Get(UiTextIds.UI_RANKED_0223);
                 _queueStatusText.color = BronzeHint;
-                _primaryLabel.text = "取消中…";
+                _primaryLabel.text = UiText.Get(UiTextIds.UI_RANKED_0224);
                 _primaryBtn.interactable = false;
             }
             else if (queued && battle.IsJoinPending)
             {
                 ActiveStateKey = "registering";
-                _queueStatusText.text = "报名中";
+                _queueStatusText.text = UiText.Get(UiTextIds.UI_RANKED_0225);
                 _queueStatusText.color = BronzeHint;
-                _primaryLabel.text = "报名中…";
+                _primaryLabel.text = UiText.Get(UiTextIds.GAME_BATTLE_0070);
                 _primaryBtn.interactable = false;
             }
             else if (queued && elapsed >= waitPrompt && elapsed >= _waitPromptDismissedAtSec)
             {
                 ActiveStateKey = "waiting_120_seconds";
-                _queueStatusText.text = $"已等待 {RankedFormatting.FormatElapsedClock(elapsed)}，是否继续寻找对手？";
+                _queueStatusText.text = UiText.Format(UiTextIds.UI_RANKED_0226,RankedFormatting.FormatElapsedClock(elapsed));
                 _queueStatusText.color = BronzeHint;
-                _primaryLabel.text = "继续等待";
+                _primaryLabel.text = UiText.Get(UiTextIds.UI_CORELOOP_0170);
                 _primaryBtn.interactable = true;
                 _timeoutCancelBtn.gameObject.SetActive(true);
                 _timeoutCancelBtn.interactable = entry?.CanCancelNow != false;
@@ -381,39 +382,39 @@ namespace MmorpgClient.UI.Ugui.Ranked
             else if (queued)
             {
                 ActiveStateKey = "waiting";
-                string spread = qStatus != null && qStatus.CurrentRatingSpread > 0 ? $" · 分差≤{qStatus.CurrentRatingSpread}" : "";
-                _queueStatusText.text = $"匹配中 · {RankedFormatting.FormatElapsedClock(elapsed)}{spread}";
+                string spread = qStatus != null && qStatus.CurrentRatingSpread > 0 ? UiText.Format(UiTextIds.UI_RANKED_0227,qStatus.CurrentRatingSpread) : "";
+                _queueStatusText.text = UiText.Format(UiTextIds.UI_RANKED_0228,RankedFormatting.FormatElapsedClock(elapsed),spread);
                 _queueStatusText.color = JadeAccent;
-                _primaryLabel.text = "取消匹配";
+                _primaryLabel.text = UiText.Get(UiTextIds.UI_CORELOOP_0176);
                 _primaryBtn.interactable = entry?.CanCancelNow != false;
             }
             else if (fourChooseFive)
             {
                 ActiveStateKey = "four_members_choose_five";
-                _queueStatusText.text = "再邀一位好友即可报名";
+                _queueStatusText.text = UiText.Get(UiTextIds.GAME_BATTLE_0068);
                 _queueStatusText.color = WarnRed;
-                _primaryLabel.text = "开始匹配";
+                _primaryLabel.text = UiText.Get(UiTextIds.UI_CORELOOP_0177);
                 _primaryBtn.interactable = false;
             }
             else
             {
                 ActiveStateKey = "idle";
-                _primaryLabel.text = "开始匹配";
+                _primaryLabel.text = UiText.Get(UiTextIds.UI_CORELOOP_0177);
                 if (settling)
                 {
-                    _queueStatusText.text = "上季结算中，暂时无法报名";
+                    _queueStatusText.text = UiText.Get(UiTextIds.UI_RANKED_0229);
                     _queueStatusText.color = WarnRed;
                     _primaryBtn.interactable = false;
                 }
                 else if (inTeam && isMember)
                 {
-                    _queueStatusText.text = teamPresetsReady ? "已就绪 · 等待队长开始匹配" : "请先点击「确认预设」";
+                    _queueStatusText.text = teamPresetsReady ? UiText.Get(UiTextIds.UI_RANKED_0230) : UiText.Get(UiTextIds.UI_RANKED_0231);
                     _queueStatusText.color = BronzeHint;
                     _primaryBtn.interactable = false;
                 }
                 else if (inTeam && !teamPresetsReady)
                 {
-                    _queueStatusText.text = "有队员尚未确认论剑战法预设";
+                    _queueStatusText.text = UiText.Get(UiTextIds.UI_RANKED_0232);
                     _queueStatusText.color = WarnRed;
                     _primaryBtn.interactable = false;
                 }
@@ -426,8 +427,8 @@ namespace MmorpgClient.UI.Ugui.Ranked
                 else
                 {
                     _queueStatusText.text = inTeam
-                        ? $"整队报名 · 系统补齐真人队友（{_selectedSize}V{_selectedSize}）"
-                        : $"单人报名 · 系统补齐真人队友（{_selectedSize}V{_selectedSize}）";
+                        ? UiText.Format(UiTextIds.UI_RANKED_0233,_selectedSize,_selectedSize)
+                        : UiText.Format(UiTextIds.UI_RANKED_0234,_selectedSize,_selectedSize);
                     _queueStatusText.color = InkMuted;
                     _primaryBtn.interactable = entry?.CanStartNow != false;
                 }
@@ -464,7 +465,7 @@ namespace MmorpgClient.UI.Ugui.Ranked
                     : RankedFormatting.PetDefaultSpeciesName(card.PresetId);
                 card.Title.text = $"{tacticName} · {species}";
                 if (pv != null && !string.IsNullOrEmpty(pv.RoleTag))
-                    card.Sub.text = string.IsNullOrEmpty(activePetName) ? $"{pv.RoleTag}（默认宝宝）" : pv.RoleTag;
+                    card.Sub.text = string.IsNullOrEmpty(activePetName) ? UiText.Format(UiTextIds.UI_RANKED_0235,pv.RoleTag) : pv.RoleTag;
                 bool selected = card.PresetId == _selectedPet;
                 card.Bg.sprite = LoadGuildApproved(selected ? "guild_row_self" : "guild_row_normal");
                 card.CheckMark.gameObject.SetActive(selected);
@@ -485,7 +486,7 @@ namespace MmorpgClient.UI.Ugui.Ranked
             {
                 portrait.color = SeasonEconomyUiArt.BattleArenaJade;
                 CreateLabel(name + "_Glyph", portrait.transform, 0f, 0f, 76f, 76f,
-                    titleText.Length > 0 ? titleText.Substring(0, 1) : "道", 32f, GoldCream, TextAlignmentOptions.Center, bold: true);
+                    titleText.Length > 0 ? titleText.Substring(0, 1) : UiText.Get(UiTextIds.UI_GAMEPLAY_0969), 32f, GoldCream, TextAlignmentOptions.Center, bold: true);
             }
             var title = CreateLabel(name + "_Title", btn.transform, 114f, 18f, 190f, 38f, titleText, 26f, InkSecondary, bold: true);
             var sub = CreateLabel(name + "_Sub", btn.transform, 114f, 58f, 214f, 32f, subText, 19f, InkMuted);
@@ -527,7 +528,7 @@ namespace MmorpgClient.UI.Ugui.Ranked
             foreach (var p in list.Pets)
             {
                 if (p != null && p.PetId == list.ActivePetId)
-                    return !string.IsNullOrEmpty(p.Name) ? p.Name : "已出战宝宝";
+                    return !string.IsNullOrEmpty(p.Name) ? p.Name : UiText.Get(UiTextIds.GAME_FESTIVALBEAST_0141);
             }
             return string.Empty;
         }

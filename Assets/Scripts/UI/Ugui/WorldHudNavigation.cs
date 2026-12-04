@@ -66,11 +66,16 @@ namespace MmorpgClient.UI.Ugui
         private static readonly Color SecondaryInk = QdaoUguiTheme.Html("#6B604A");
         private static readonly Color MerchantIvory = QdaoUguiTheme.Html("#FAF2DC");
         private static readonly Color DividerGold = new Color(0.75f, 0.62f, 0.36f, 0.65f);
-        private static readonly string[] CategoryNames = { UiText.Get(UiTextIds.UI_WORLDHUDNAVIGATION_0001), UiText.Get(UiTextIds.UI_WORLDHUDNAVIGATION_0002), UiText.Get(UiTextIds.UI_WORLDHUDNAVIGATION_0003), UiText.Get(UiTextIds.UI_WORLDHUDNAVIGATION_0004) };
-        private static readonly string[] CategoryDescriptions =
+        private static readonly UiLocalizationCache<string[]> CategoryNamesCache = new UiLocalizationCache<string[]>(() => new[]
+        {
+            UiText.Get(UiTextIds.UI_WORLDHUDNAVIGATION_0001), UiText.Get(UiTextIds.UI_WORLDHUDNAVIGATION_0002), UiText.Get(UiTextIds.UI_WORLDHUDNAVIGATION_0003), UiText.Get(UiTextIds.UI_WORLDHUDNAVIGATION_0004)
+        });
+        private static string[] CategoryNames => CategoryNamesCache.Value;
+        private static readonly UiLocalizationCache<string[]> CategoryDescriptionsCache = new UiLocalizationCache<string[]>(() => new[]
         {
             UiText.Get(UiTextIds.UI_WORLDHUDNAVIGATION_0005), UiText.Get(UiTextIds.UI_WORLDHUDNAVIGATION_0006), UiText.Get(UiTextIds.UI_WORLDHUDNAVIGATION_0007), UiText.Get(UiTextIds.UI_WORLDHUDNAVIGATION_0008)
-        };
+        });
+        private static string[] CategoryDescriptions => CategoryDescriptionsCache.Value;
         private static readonly string[] CategoryV3Icons =
         {
             V3Art + "icon_cat_cultivation", V3Art + "icon_cat_adventure",
@@ -97,6 +102,7 @@ namespace MmorpgClient.UI.Ugui
         private GameObject _locationBoard;
         private Slot _skills, _skillCraft, _proxyCraft, _citySettings;
         private WorldHudLayout _layout;
+        private int _lastAppliedLanguageVersion = -1;
 
         public static WorldHudNavigation Instance { get; private set; }
         public RectTransform Root { get; private set; }
@@ -265,7 +271,7 @@ namespace MmorpgClient.UI.Ugui
 
             var citySettings = QdaoUguiFactory.CreateHitButton("CitySettingsEntry", Root, 0, 0, TileWidth, TileHeight);
             var citySettingsLabel = QdaoUguiFactory.CreateText("CitySettingsLabel", citySettings.transform, 0, 0,
-                TileWidth, 36, "游戏设置", 28, QdaoCoreFidelityArt.Ink, TextAlignmentOptions.Center);
+                TileWidth, 36, UiText.Get(UiTextIds.UI_QDAOSERVERSELECTVIEWLOGINUTILITIES_0003), 28, QdaoCoreFidelityArt.Ink, TextAlignmentOptions.Center);
             citySettings.onClick.AddListener(CitySettingsUiRoot.Open);
             _citySettings = CreateSlot(WorldHudEntry.CitySettings, (RectTransform)citySettings.transform, citySettings, citySettingsLabel);
             citySettings.onClick.AddListener(() => ShowCategory(null));
@@ -562,6 +568,20 @@ namespace MmorpgClient.UI.Ugui
             if (!available || (CurrentCategory.HasValue && !_categoryAvailable[(int)CurrentCategory.Value]))
                 CurrentCategory = null;
 
+            if (_lastAppliedLanguageVersion != UiText.SnapshotVersion)
+            {
+                _lastAppliedLanguageVersion = UiText.SnapshotVersion;
+                var catNames = CategoryNames;
+                for (int i = 0; i < _tabNames.Length && i < catNames.Length; i++)
+                {
+                    if (_tabNames[i] != null) _tabNames[i].text = catNames[i];
+                }
+                if (_skills?.Label != null) _skills.Label.text = UiText.Get(UiTextIds.GAME_SKILLS_0088);
+                if (_skillCraft?.Label != null) _skillCraft.Label.text = UiText.Get(UiTextIds.UI_SKILLS_0130);
+                if (_proxyCraft?.Label != null) _proxyCraft.Label.text = UiText.Get(UiTextIds.UI_SKILLS_0131);
+                if (_citySettings?.Label != null) _citySettings.Label.text = UiText.Get(UiTextIds.UI_QDAOSERVERSELECTVIEWLOGINUTILITIES_0003);
+            }
+
             _chrome.gameObject.SetActive(available);
             _dismiss.SetActive(available && CurrentCategory.HasValue);
             _panel.gameObject.SetActive(available && CurrentCategory.HasValue);
@@ -766,7 +786,7 @@ namespace MmorpgClient.UI.Ugui
             WorldHudEntry.JianghuDuel => UiText.Get(UiTextIds.UI_WORLDHUDNAVIGATION_0027),
             WorldHudEntry.CoreHub => UiText.Get(UiTextIds.UI_WORLDHUDNAVIGATION_0028),
             WorldHudEntry.CityNpc => UiText.Get(UiTextIds.UI_WORLDHUDNAVIGATION_0029),
-            WorldHudEntry.CitySettings => "音量与横竖屏切换",
+            WorldHudEntry.CitySettings => UiText.Get(UiTextIds.UI_WORLDHUDNAVIGATION_0030),
             _ => string.Empty
         };
 
