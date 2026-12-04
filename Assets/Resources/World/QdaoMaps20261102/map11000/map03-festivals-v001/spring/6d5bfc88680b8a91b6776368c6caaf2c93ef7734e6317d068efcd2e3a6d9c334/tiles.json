@@ -1,0 +1,357 @@
+{
+  "schemaVersion": 2,
+  "deliveryStatus": "formal_runtime_tiles",
+  "hasAlpha": false,
+  "key": "map11000",
+  "sceneId": 11000,
+  "revision": "map03-festivals-v001",
+  "appearance": "spring",
+  "resourceRoot": "World/QdaoMaps20261102/map11000/map03-festivals-v001/spring/6d5bfc88680b8a91b6776368c6caaf2c93ef7734e6317d068efcd2e3a6d9c334/",
+  "layoutSha256": "6d5bfc88680b8a91b6776368c6caaf2c93ef7734e6317d068efcd2e3a6d9c334",
+  "columns": 7,
+  "rows": 5,
+  "tilePixels": 1024,
+  "worldRect": {
+    "x": 0.0,
+    "y": 0.0,
+    "width": 224.0,
+    "height": 160.0
+  },
+  "effectiveWorldRect": {
+    "x": 0.0,
+    "y": 10.0,
+    "width": 209.375,
+    "height": 150.0
+  },
+  "imageRect": {
+    "x": 0,
+    "y": 0,
+    "width": 6700,
+    "height": 4800
+  },
+  "referenceWidth": 6700,
+  "referenceHeight": 4800,
+  "sourceImageCommit": "15b3c1954b76ca7e2f8679d3a2499488009c3b63",
+  "sourceMasterPath": "designs/pc11000-map03-festivals-20261128-v001/masters/spring.png",
+  "sourceMasterSha256": "2e762ac0d2e5bd40053a9beef961272b732ab262bf58eb02fcb478d7fcf4901b",
+  "deliveredTileCount": 35,
+  "deliveredImageBytes": 50604956,
+  "navigationPlanSha256": "3a4d533dcb6a8ee6cb91abd48e390940d6e61767c55840dd4b8d728227412768",
+  "tiles": [
+    {
+      "row": 1,
+      "column": 1,
+      "resourcePath": "World/QdaoMaps20261102/map11000/map03-festivals-v001/spring/6d5bfc88680b8a91b6776368c6caaf2c93ef7734e6317d068efcd2e3a6d9c334/tiles/r01_c01",
+      "sha256": "507505e01274e8f3817f3c16caeb2c7772ad234ac71b5370708245c06ecdc9d1",
+      "bytes": 1771686,
+      "nativeSha256": "2e762ac0d2e5bd40053a9beef961272b732ab262bf58eb02fcb478d7fcf4901b",
+      "nativePixels": 6700
+    },
+    {
+      "row": 1,
+      "column": 2,
+      "resourcePath": "World/QdaoMaps20261102/map11000/map03-festivals-v001/spring/6d5bfc88680b8a91b6776368c6caaf2c93ef7734e6317d068efcd2e3a6d9c334/tiles/r01_c02",
+      "sha256": "8c127a28fc2a40527634c6f244affc0fa159b459a38c78e50b66dcf67158bcfa",
+      "bytes": 1698545,
+      "nativeSha256": "2e762ac0d2e5bd40053a9beef961272b732ab262bf58eb02fcb478d7fcf4901b",
+      "nativePixels": 6700
+    },
+    {
+      "row": 1,
+      "column": 3,
+      "resourcePath": "World/QdaoMaps20261102/map11000/map03-festivals-v001/spring/6d5bfc88680b8a91b6776368c6caaf2c93ef7734e6317d068efcd2e3a6d9c334/tiles/r01_c03",
+      "sha256": "4f9f488b7e67fe0d9d47b47daccb6f8d340106f729a44c491abeb137a252930b",
+      "bytes": 1708717,
+      "nativeSha256": "2e762ac0d2e5bd40053a9beef961272b732ab262bf58eb02fcb478d7fcf4901b",
+      "nativePixels": 6700
+    },
+    {
+      "row": 1,
+      "column": 4,
+      "resourcePath": "World/QdaoMaps20261102/map11000/map03-festivals-v001/spring/6d5bfc88680b8a91b6776368c6caaf2c93ef7734e6317d068efcd2e3a6d9c334/tiles/r01_c04",
+      "sha256": "0408bdbd18cb076ff40dab5be85c4f4e256da1bb4ade6343c47b473246d65ad6",
+      "bytes": 1642308,
+      "nativeSha256": "2e762ac0d2e5bd40053a9beef961272b732ab262bf58eb02fcb478d7fcf4901b",
+      "nativePixels": 6700
+    },
+    {
+      "row": 1,
+      "column": 5,
+      "resourcePath": "World/QdaoMaps20261102/map11000/map03-festivals-v001/spring/6d5bfc88680b8a91b6776368c6caaf2c93ef7734e6317d068efcd2e3a6d9c334/tiles/r01_c05",
+      "sha256": "f38b7973eef1571492c64435073c32fe7b18e59c1de3ad86f88df412f786bcb7",
+      "bytes": 1410792,
+      "nativeSha256": "2e762ac0d2e5bd40053a9beef961272b732ab262bf58eb02fcb478d7fcf4901b",
+      "nativePixels": 6700
+    },
+    {
+      "row": 1,
+      "column": 6,
+      "resourcePath": "World/QdaoMaps20261102/map11000/map03-festivals-v001/spring/6d5bfc88680b8a91b6776368c6caaf2c93ef7734e6317d068efcd2e3a6d9c334/tiles/r01_c06",
+      "sha256": "685a820f01885f93f9f43928207e863b975e1834d3392e97f517b30fbbcd564d",
+      "bytes": 1366340,
+      "nativeSha256": "2e762ac0d2e5bd40053a9beef961272b732ab262bf58eb02fcb478d7fcf4901b",
+      "nativePixels": 6700
+    },
+    {
+      "row": 1,
+      "column": 7,
+      "resourcePath": "World/QdaoMaps20261102/map11000/map03-festivals-v001/spring/6d5bfc88680b8a91b6776368c6caaf2c93ef7734e6317d068efcd2e3a6d9c334/tiles/r01_c07",
+      "sha256": "120fa1391847663bc2faa7b94e0c85e82d37f174dfcac9659a6cf7442c353943",
+      "bytes": 662699,
+      "nativeSha256": "2e762ac0d2e5bd40053a9beef961272b732ab262bf58eb02fcb478d7fcf4901b",
+      "nativePixels": 6700
+    },
+    {
+      "row": 2,
+      "column": 1,
+      "resourcePath": "World/QdaoMaps20261102/map11000/map03-festivals-v001/spring/6d5bfc88680b8a91b6776368c6caaf2c93ef7734e6317d068efcd2e3a6d9c334/tiles/r02_c01",
+      "sha256": "a0d2075187e049b62af8d10eb16ead50909b671139d53be4ea06818335bc44ec",
+      "bytes": 1821726,
+      "nativeSha256": "2e762ac0d2e5bd40053a9beef961272b732ab262bf58eb02fcb478d7fcf4901b",
+      "nativePixels": 6700
+    },
+    {
+      "row": 2,
+      "column": 2,
+      "resourcePath": "World/QdaoMaps20261102/map11000/map03-festivals-v001/spring/6d5bfc88680b8a91b6776368c6caaf2c93ef7734e6317d068efcd2e3a6d9c334/tiles/r02_c02",
+      "sha256": "63c73af7e9dd9ee905f8e0e6a38ee9d5a6b33fd8bd8a16fa852168baae9e7c4d",
+      "bytes": 1728583,
+      "nativeSha256": "2e762ac0d2e5bd40053a9beef961272b732ab262bf58eb02fcb478d7fcf4901b",
+      "nativePixels": 6700
+    },
+    {
+      "row": 2,
+      "column": 3,
+      "resourcePath": "World/QdaoMaps20261102/map11000/map03-festivals-v001/spring/6d5bfc88680b8a91b6776368c6caaf2c93ef7734e6317d068efcd2e3a6d9c334/tiles/r02_c03",
+      "sha256": "96b478ffbc9bab788016f086a3754bc63a08ddd7e5ed05edf2f0fe78e06241f6",
+      "bytes": 1787051,
+      "nativeSha256": "2e762ac0d2e5bd40053a9beef961272b732ab262bf58eb02fcb478d7fcf4901b",
+      "nativePixels": 6700
+    },
+    {
+      "row": 2,
+      "column": 4,
+      "resourcePath": "World/QdaoMaps20261102/map11000/map03-festivals-v001/spring/6d5bfc88680b8a91b6776368c6caaf2c93ef7734e6317d068efcd2e3a6d9c334/tiles/r02_c04",
+      "sha256": "3ec9d94045212c292b78f2680bd489e2f2740eafd31ee36df063458fff6e28d8",
+      "bytes": 1763317,
+      "nativeSha256": "2e762ac0d2e5bd40053a9beef961272b732ab262bf58eb02fcb478d7fcf4901b",
+      "nativePixels": 6700
+    },
+    {
+      "row": 2,
+      "column": 5,
+      "resourcePath": "World/QdaoMaps20261102/map11000/map03-festivals-v001/spring/6d5bfc88680b8a91b6776368c6caaf2c93ef7734e6317d068efcd2e3a6d9c334/tiles/r02_c05",
+      "sha256": "1e08b002024b592830afc744d6968072785dc60197d064482587bef3866aad27",
+      "bytes": 1672748,
+      "nativeSha256": "2e762ac0d2e5bd40053a9beef961272b732ab262bf58eb02fcb478d7fcf4901b",
+      "nativePixels": 6700
+    },
+    {
+      "row": 2,
+      "column": 6,
+      "resourcePath": "World/QdaoMaps20261102/map11000/map03-festivals-v001/spring/6d5bfc88680b8a91b6776368c6caaf2c93ef7734e6317d068efcd2e3a6d9c334/tiles/r02_c06",
+      "sha256": "82f08b325951f4feeb4f477d68d390e4e29beb7440143549d177147ee65055bd",
+      "bytes": 1609939,
+      "nativeSha256": "2e762ac0d2e5bd40053a9beef961272b732ab262bf58eb02fcb478d7fcf4901b",
+      "nativePixels": 6700
+    },
+    {
+      "row": 2,
+      "column": 7,
+      "resourcePath": "World/QdaoMaps20261102/map11000/map03-festivals-v001/spring/6d5bfc88680b8a91b6776368c6caaf2c93ef7734e6317d068efcd2e3a6d9c334/tiles/r02_c07",
+      "sha256": "9c0892aeb63556eb1b50ea4517741692802dd10f79ccf7a3b214bae6f79ba1dc",
+      "bytes": 774515,
+      "nativeSha256": "2e762ac0d2e5bd40053a9beef961272b732ab262bf58eb02fcb478d7fcf4901b",
+      "nativePixels": 6700
+    },
+    {
+      "row": 3,
+      "column": 1,
+      "resourcePath": "World/QdaoMaps20261102/map11000/map03-festivals-v001/spring/6d5bfc88680b8a91b6776368c6caaf2c93ef7734e6317d068efcd2e3a6d9c334/tiles/r03_c01",
+      "sha256": "3c5007ccdaf577652e4f6f64da566d4b259dc9ddee961377ff67e23c0dfc5627",
+      "bytes": 1784281,
+      "nativeSha256": "2e762ac0d2e5bd40053a9beef961272b732ab262bf58eb02fcb478d7fcf4901b",
+      "nativePixels": 6700
+    },
+    {
+      "row": 3,
+      "column": 2,
+      "resourcePath": "World/QdaoMaps20261102/map11000/map03-festivals-v001/spring/6d5bfc88680b8a91b6776368c6caaf2c93ef7734e6317d068efcd2e3a6d9c334/tiles/r03_c02",
+      "sha256": "a852b5eb12d03f73f8a56c85a4aca7070f29478c17b8d9df8e6ff737c9e67b2e",
+      "bytes": 1714920,
+      "nativeSha256": "2e762ac0d2e5bd40053a9beef961272b732ab262bf58eb02fcb478d7fcf4901b",
+      "nativePixels": 6700
+    },
+    {
+      "row": 3,
+      "column": 3,
+      "resourcePath": "World/QdaoMaps20261102/map11000/map03-festivals-v001/spring/6d5bfc88680b8a91b6776368c6caaf2c93ef7734e6317d068efcd2e3a6d9c334/tiles/r03_c03",
+      "sha256": "ed7beb34f60b827ebb64371b53353eaa5e84f68f0e5a627cea01fd78db96872e",
+      "bytes": 1678394,
+      "nativeSha256": "2e762ac0d2e5bd40053a9beef961272b732ab262bf58eb02fcb478d7fcf4901b",
+      "nativePixels": 6700
+    },
+    {
+      "row": 3,
+      "column": 4,
+      "resourcePath": "World/QdaoMaps20261102/map11000/map03-festivals-v001/spring/6d5bfc88680b8a91b6776368c6caaf2c93ef7734e6317d068efcd2e3a6d9c334/tiles/r03_c04",
+      "sha256": "b72228944b56833413f03b6679c1fd637375889051cb8bf3f443461240e38495",
+      "bytes": 1723210,
+      "nativeSha256": "2e762ac0d2e5bd40053a9beef961272b732ab262bf58eb02fcb478d7fcf4901b",
+      "nativePixels": 6700
+    },
+    {
+      "row": 3,
+      "column": 5,
+      "resourcePath": "World/QdaoMaps20261102/map11000/map03-festivals-v001/spring/6d5bfc88680b8a91b6776368c6caaf2c93ef7734e6317d068efcd2e3a6d9c334/tiles/r03_c05",
+      "sha256": "5b76e9600eb6d51e6a4b0994cf773896440b97d95ed7f6f88b0c984e8cb24676",
+      "bytes": 1473442,
+      "nativeSha256": "2e762ac0d2e5bd40053a9beef961272b732ab262bf58eb02fcb478d7fcf4901b",
+      "nativePixels": 6700
+    },
+    {
+      "row": 3,
+      "column": 6,
+      "resourcePath": "World/QdaoMaps20261102/map11000/map03-festivals-v001/spring/6d5bfc88680b8a91b6776368c6caaf2c93ef7734e6317d068efcd2e3a6d9c334/tiles/r03_c06",
+      "sha256": "3155eb07cb0bb81aee84f1fdc79448540bdc3344251478d8e9298faf09e33327",
+      "bytes": 1615114,
+      "nativeSha256": "2e762ac0d2e5bd40053a9beef961272b732ab262bf58eb02fcb478d7fcf4901b",
+      "nativePixels": 6700
+    },
+    {
+      "row": 3,
+      "column": 7,
+      "resourcePath": "World/QdaoMaps20261102/map11000/map03-festivals-v001/spring/6d5bfc88680b8a91b6776368c6caaf2c93ef7734e6317d068efcd2e3a6d9c334/tiles/r03_c07",
+      "sha256": "121ebeb834c9b1c2f383912f0f3727f59bf3ec919fd0f51a86463bd7771cb850",
+      "bytes": 752480,
+      "nativeSha256": "2e762ac0d2e5bd40053a9beef961272b732ab262bf58eb02fcb478d7fcf4901b",
+      "nativePixels": 6700
+    },
+    {
+      "row": 4,
+      "column": 1,
+      "resourcePath": "World/QdaoMaps20261102/map11000/map03-festivals-v001/spring/6d5bfc88680b8a91b6776368c6caaf2c93ef7734e6317d068efcd2e3a6d9c334/tiles/r04_c01",
+      "sha256": "341a3c9d2b89f9cb4eb3c79cd87bf51f37a12704eb1338aebbc8bbd052007d9d",
+      "bytes": 1848849,
+      "nativeSha256": "2e762ac0d2e5bd40053a9beef961272b732ab262bf58eb02fcb478d7fcf4901b",
+      "nativePixels": 6700
+    },
+    {
+      "row": 4,
+      "column": 2,
+      "resourcePath": "World/QdaoMaps20261102/map11000/map03-festivals-v001/spring/6d5bfc88680b8a91b6776368c6caaf2c93ef7734e6317d068efcd2e3a6d9c334/tiles/r04_c02",
+      "sha256": "01dc84cac01eeb77724e3aefe129d66a6a4b9b2d42555363983bf2e5c3b01787",
+      "bytes": 1705189,
+      "nativeSha256": "2e762ac0d2e5bd40053a9beef961272b732ab262bf58eb02fcb478d7fcf4901b",
+      "nativePixels": 6700
+    },
+    {
+      "row": 4,
+      "column": 3,
+      "resourcePath": "World/QdaoMaps20261102/map11000/map03-festivals-v001/spring/6d5bfc88680b8a91b6776368c6caaf2c93ef7734e6317d068efcd2e3a6d9c334/tiles/r04_c03",
+      "sha256": "b14fbe2e6de33be326b9be59984fa0b235442d26c58d2def85246d12f6f4253d",
+      "bytes": 1710598,
+      "nativeSha256": "2e762ac0d2e5bd40053a9beef961272b732ab262bf58eb02fcb478d7fcf4901b",
+      "nativePixels": 6700
+    },
+    {
+      "row": 4,
+      "column": 4,
+      "resourcePath": "World/QdaoMaps20261102/map11000/map03-festivals-v001/spring/6d5bfc88680b8a91b6776368c6caaf2c93ef7734e6317d068efcd2e3a6d9c334/tiles/r04_c04",
+      "sha256": "97cd79c850d9c1ec30298e67581529cbdca5b5ee86d894ec7e25f3809c513aef",
+      "bytes": 1654421,
+      "nativeSha256": "2e762ac0d2e5bd40053a9beef961272b732ab262bf58eb02fcb478d7fcf4901b",
+      "nativePixels": 6700
+    },
+    {
+      "row": 4,
+      "column": 5,
+      "resourcePath": "World/QdaoMaps20261102/map11000/map03-festivals-v001/spring/6d5bfc88680b8a91b6776368c6caaf2c93ef7734e6317d068efcd2e3a6d9c334/tiles/r04_c05",
+      "sha256": "b0f76ea7bec9a3bd1fcc5ee357d3a0f700c66d2a887adf179eea78d18e758a46",
+      "bytes": 1615132,
+      "nativeSha256": "2e762ac0d2e5bd40053a9beef961272b732ab262bf58eb02fcb478d7fcf4901b",
+      "nativePixels": 6700
+    },
+    {
+      "row": 4,
+      "column": 6,
+      "resourcePath": "World/QdaoMaps20261102/map11000/map03-festivals-v001/spring/6d5bfc88680b8a91b6776368c6caaf2c93ef7734e6317d068efcd2e3a6d9c334/tiles/r04_c06",
+      "sha256": "39ae52209a8cd22ad5b423dd35f3eb2dbd7e3ad5290e66822874aa051367209c",
+      "bytes": 1589816,
+      "nativeSha256": "2e762ac0d2e5bd40053a9beef961272b732ab262bf58eb02fcb478d7fcf4901b",
+      "nativePixels": 6700
+    },
+    {
+      "row": 4,
+      "column": 7,
+      "resourcePath": "World/QdaoMaps20261102/map11000/map03-festivals-v001/spring/6d5bfc88680b8a91b6776368c6caaf2c93ef7734e6317d068efcd2e3a6d9c334/tiles/r04_c07",
+      "sha256": "297f0e3e0f46997d4ce997c1533c3d033dc6c938fe301be0d93ccb42b0c7ef2b",
+      "bytes": 865192,
+      "nativeSha256": "2e762ac0d2e5bd40053a9beef961272b732ab262bf58eb02fcb478d7fcf4901b",
+      "nativePixels": 6700
+    },
+    {
+      "row": 5,
+      "column": 1,
+      "resourcePath": "World/QdaoMaps20261102/map11000/map03-festivals-v001/spring/6d5bfc88680b8a91b6776368c6caaf2c93ef7734e6317d068efcd2e3a6d9c334/tiles/r05_c01",
+      "sha256": "9a28ce58e6c34bddc85588f0fe3c2dff10629ffc633fd2b851896aee0876f7b1",
+      "bytes": 1191884,
+      "nativeSha256": "2e762ac0d2e5bd40053a9beef961272b732ab262bf58eb02fcb478d7fcf4901b",
+      "nativePixels": 6700
+    },
+    {
+      "row": 5,
+      "column": 2,
+      "resourcePath": "World/QdaoMaps20261102/map11000/map03-festivals-v001/spring/6d5bfc88680b8a91b6776368c6caaf2c93ef7734e6317d068efcd2e3a6d9c334/tiles/r05_c02",
+      "sha256": "3148acfa889bb26646bd966d4ad09fbbad5df565e70a1ab4e2616bdc52cc6c91",
+      "bytes": 1212104,
+      "nativeSha256": "2e762ac0d2e5bd40053a9beef961272b732ab262bf58eb02fcb478d7fcf4901b",
+      "nativePixels": 6700
+    },
+    {
+      "row": 5,
+      "column": 3,
+      "resourcePath": "World/QdaoMaps20261102/map11000/map03-festivals-v001/spring/6d5bfc88680b8a91b6776368c6caaf2c93ef7734e6317d068efcd2e3a6d9c334/tiles/r05_c03",
+      "sha256": "7792e4dcacbd89060d9abdcdd5ea7e09903e61502411fc429ddebe4a002dad82",
+      "bytes": 1294673,
+      "nativeSha256": "2e762ac0d2e5bd40053a9beef961272b732ab262bf58eb02fcb478d7fcf4901b",
+      "nativePixels": 6700
+    },
+    {
+      "row": 5,
+      "column": 4,
+      "resourcePath": "World/QdaoMaps20261102/map11000/map03-festivals-v001/spring/6d5bfc88680b8a91b6776368c6caaf2c93ef7734e6317d068efcd2e3a6d9c334/tiles/r05_c04",
+      "sha256": "4723b6929654899c2972a2d4ebcd4e5d2443200db4ab47db5a309eb18aeced28",
+      "bytes": 1145077,
+      "nativeSha256": "2e762ac0d2e5bd40053a9beef961272b732ab262bf58eb02fcb478d7fcf4901b",
+      "nativePixels": 6700
+    },
+    {
+      "row": 5,
+      "column": 5,
+      "resourcePath": "World/QdaoMaps20261102/map11000/map03-festivals-v001/spring/6d5bfc88680b8a91b6776368c6caaf2c93ef7734e6317d068efcd2e3a6d9c334/tiles/r05_c05",
+      "sha256": "2e476548ac5e3c6843958fd6879c2f2a856fb48fa7bdef4a5a59e61c74b8a73f",
+      "bytes": 1104260,
+      "nativeSha256": "2e762ac0d2e5bd40053a9beef961272b732ab262bf58eb02fcb478d7fcf4901b",
+      "nativePixels": 6700
+    },
+    {
+      "row": 5,
+      "column": 6,
+      "resourcePath": "World/QdaoMaps20261102/map11000/map03-festivals-v001/spring/6d5bfc88680b8a91b6776368c6caaf2c93ef7734e6317d068efcd2e3a6d9c334/tiles/r05_c06",
+      "sha256": "ce55148f0f14bfe257626b9e2b8f71c8e5c6841502287590b16473da1ce8b622",
+      "bytes": 985397,
+      "nativeSha256": "2e762ac0d2e5bd40053a9beef961272b732ab262bf58eb02fcb478d7fcf4901b",
+      "nativePixels": 6700
+    },
+    {
+      "row": 5,
+      "column": 7,
+      "resourcePath": "World/QdaoMaps20261102/map11000/map03-festivals-v001/spring/6d5bfc88680b8a91b6776368c6caaf2c93ef7734e6317d068efcd2e3a6d9c334/tiles/r05_c07",
+      "sha256": "275153ca57753e69c2a45af37cbe3204b37bc16da95648a0481c3a0a3a45b9de",
+      "bytes": 521557,
+      "nativeSha256": "2e762ac0d2e5bd40053a9beef961272b732ab262bf58eb02fcb478d7fcf4901b",
+      "nativePixels": 6700
+    }
+  ]
+}
