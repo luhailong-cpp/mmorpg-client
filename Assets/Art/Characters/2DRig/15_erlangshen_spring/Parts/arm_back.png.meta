@@ -1,0 +1,34 @@
+fileFormatVersion: 2
+guid: 6be8aea41f9d57169883b693e8f9acaf
+TextureImporter:
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    enableMipMap: 0
+    sRGBTexture: 1
+  isReadable: 0
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  maxTextureSize: 1024
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  nPOTScale: 0
+  spriteMode: 1
+  spritePixelsToUnits: 104.0
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spritePivot: {x: 0.2200, y: 0.7800}
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 9
+  userData: unity-2d-rig-v1
+  assetBundleName: 
+  assetBundleVariant: 
