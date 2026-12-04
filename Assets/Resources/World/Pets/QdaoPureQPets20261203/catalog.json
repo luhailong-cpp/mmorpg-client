@@ -1,0 +1,165 @@
+{
+  "schemaVersion": 1,
+  "pets": [
+    {
+      "id": "21-chitu-horse",
+      "displayName": "小赤兔",
+      "petTableIds": [
+        21
+      ],
+      "modelIds": [
+        1021
+      ]
+    },
+    {
+      "id": "21-chitu-horse-spring",
+      "displayName": "马上有财·小赤兔",
+      "petTableIds": [],
+      "modelIds": []
+    },
+    {
+      "id": "22-dilu-horse",
+      "displayName": "小的卢",
+      "petTableIds": [
+        22
+      ],
+      "modelIds": [
+        1022
+      ]
+    },
+    {
+      "id": "22-dilu-horse-spring",
+      "displayName": "瑞雪跃财·小的卢",
+      "petTableIds": [],
+      "modelIds": []
+    },
+    {
+      "id": "23-jingyang-tiger",
+      "displayName": "小景阳虎",
+      "petTableIds": [
+        23
+      ],
+      "modelIds": [
+        1023
+      ]
+    },
+    {
+      "id": "23-jingyang-tiger-spring",
+      "displayName": "福虎进宝·小景阳虎",
+      "petTableIds": [],
+      "modelIds": []
+    },
+    {
+      "id": "24-white-dragon-horse",
+      "displayName": "小白龙马",
+      "petTableIds": [
+        24
+      ],
+      "modelIds": [
+        1024
+      ]
+    },
+    {
+      "id": "24-white-dragon-horse-spring",
+      "displayName": "龙马精神·小白龙马",
+      "petTableIds": [],
+      "modelIds": []
+    },
+    {
+      "id": "25-xiaotian-dog",
+      "displayName": "小哮天犬",
+      "petTableIds": [
+        25
+      ],
+      "modelIds": [
+        1025
+      ]
+    },
+    {
+      "id": "25-xiaotian-dog-spring",
+      "displayName": "旺财神犬·小哮天犬",
+      "petTableIds": [],
+      "modelIds": []
+    },
+    {
+      "id": "26-nine-tailed-fox",
+      "displayName": "小九尾狐",
+      "petTableIds": [
+        26
+      ],
+      "modelIds": [
+        1026
+      ]
+    },
+    {
+      "id": "26-nine-tailed-fox-spring",
+      "displayName": "九尾纳福·小九尾狐",
+      "petTableIds": [],
+      "modelIds": []
+    },
+    {
+      "id": "27-jade-qilin",
+      "displayName": "小玉麒麟",
+      "petTableIds": [
+        27
+      ],
+      "modelIds": [
+        1027
+      ]
+    },
+    {
+      "id": "27-jade-qilin-spring",
+      "displayName": "祥麟献瑞·小玉麒麟",
+      "petTableIds": [],
+      "modelIds": []
+    },
+    {
+      "id": "28-sibuxiang",
+      "displayName": "小四不相",
+      "petTableIds": [
+        28
+      ],
+      "modelIds": [
+        1028
+      ]
+    },
+    {
+      "id": "28-sibuxiang-spring",
+      "displayName": "福鹿迎春·小四不相",
+      "petTableIds": [],
+      "modelIds": []
+    },
+    {
+      "id": "29-zhubajie",
+      "displayName": "小猪八戒",
+      "petTableIds": [
+        29
+      ],
+      "modelIds": [
+        1029
+      ]
+    },
+    {
+      "id": "29-zhubajie-spring",
+      "displayName": "金猪招财·小猪八戒",
+      "petTableIds": [],
+      "modelIds": []
+    },
+    {
+      "id": "30-yutujing",
+      "displayName": "小玉兔精",
+      "petTableIds": [
+        30
+      ],
+      "modelIds": [
+        1030
+      ]
+    },
+    {
+      "id": "30-yutujing-spring",
+      "displayName": "福兔纳财·小玉兔精",
+      "petTableIds": [],
+      "modelIds": []
+    }
+  ]
+}
