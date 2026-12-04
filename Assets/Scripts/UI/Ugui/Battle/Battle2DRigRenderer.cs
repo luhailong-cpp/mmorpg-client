@@ -40,10 +40,15 @@ namespace MmorpgClient.UI.Ugui.Battle
         }
 
         public static Battle2DRigRenderer TryCreate(string characterId, RectTransform bodyRect)
+            => TryCreateFromPrefab(characterId, Qdao2DSkeletalRigCatalog.TryLoadPrefab(characterId), bodyRect);
+
+        public static Battle2DRigRenderer TryCreatePet(string petArtKey, RectTransform bodyRect)
+            => TryCreateFromPrefab(petArtKey, Qdao2DSkeletalRigCatalog.TryLoadPetPrefab(petArtKey), bodyRect);
+
+        private static Battle2DRigRenderer TryCreateFromPrefab(string rigId, GameObject prefab, RectTransform bodyRect)
         {
-            if (!Application.isPlaying || bodyRect == null) return null;
-            var prefab = Qdao2DSkeletalRigCatalog.TryLoadPrefab(characterId);
-            if (prefab == null) return null;
+            if (!Application.isPlaying || bodyRect == null || prefab == null) return null;
+            var characterId = rigId;
 
             int slot = (_nextStageSlot++ & 63);
             var stageOrigin = new Vector3(12000f + slot * 24f, -12000f, 0f);

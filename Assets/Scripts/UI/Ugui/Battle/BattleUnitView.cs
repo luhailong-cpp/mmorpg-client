@@ -1405,13 +1405,18 @@ namespace MmorpgClient.UI.Ugui.Battle
         {
             KillActionTweens();
             _idleStrip = null;
-            if (Application.isPlaying && !UsesMonsterArt && !UsesPetArt &&
-                MmorpgClient.World.Qdao2DSkeletalRigCatalog.IsPureSkeletalCharacter(CharacterId))
+            bool wantCharacterRig = Application.isPlaying && !UsesMonsterArt && !UsesPetArt &&
+                MmorpgClient.World.Qdao2DSkeletalRigCatalog.IsPureSkeletalCharacter(CharacterId);
+            bool wantPetRig = Application.isPlaying && UsesPetArt &&
+                MmorpgClient.World.Qdao2DSkeletalRigCatalog.HasPetRig(CharacterId);
+            if (wantCharacterRig || wantPetRig)
             {
                 if (_skeletalRig == null || _skeletalRig.CharacterId != CharacterId)
                 {
                     _skeletalRig?.Dispose();
-                    _skeletalRig = Battle2DRigRenderer.TryCreate(CharacterId, _bodyRect);
+                    _skeletalRig = wantPetRig
+                        ? Battle2DRigRenderer.TryCreatePet(CharacterId, _bodyRect)
+                        : Battle2DRigRenderer.TryCreate(CharacterId, _bodyRect);
                 }
                 if (_skeletalRig != null)
                 {

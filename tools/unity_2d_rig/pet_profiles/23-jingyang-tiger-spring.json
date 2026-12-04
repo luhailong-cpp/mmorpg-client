@@ -1,0 +1,805 @@
+{
+  "characterId": "23-jingyang-tiger-spring",
+  "psbFilename": "23-jingyang-tiger-spring_rig.psb",
+  "sheetAGrid": [
+    [
+      "head_normal",
+      0,
+      0
+    ],
+    [
+      "head_hit",
+      1,
+      0
+    ],
+    [
+      "tail",
+      2,
+      0
+    ],
+    [
+      "torso_body",
+      0,
+      1
+    ],
+    [
+      "collar_ornament",
+      1,
+      1
+    ],
+    [
+      "prop_cast_seal",
+      2,
+      1
+    ]
+  ],
+  "sheetBGrid": [
+    [
+      "leg_front_near",
+      0,
+      0
+    ],
+    [
+      "leg_front_far",
+      1,
+      0
+    ],
+    [
+      "head_crest",
+      2,
+      0
+    ],
+    [
+      "leg_back_near",
+      0,
+      1
+    ],
+    [
+      "leg_back_far",
+      1,
+      1
+    ],
+    [
+      "saddle_charm",
+      2,
+      1
+    ]
+  ],
+  "layout": {
+    "canvasSize": 1024,
+    "pixelsPerUnit": 116.0,
+    "feetGroundY": 920.0,
+    "rootX": 512.0,
+    "bones": [
+      {
+        "name": "Root",
+        "parent": null,
+        "pos": [
+          512.0,
+          920.0
+        ],
+        "length": 80.0
+      },
+      {
+        "name": "Bone_Pelvis",
+        "parent": "Root",
+        "pos": [
+          488.0,
+          706.0
+        ],
+        "length": 90.0
+      },
+      {
+        "name": "Bone_Body",
+        "parent": "Bone_Pelvis",
+        "pos": [
+          504.0,
+          692.0
+        ],
+        "length": 180.0
+      },
+      {
+        "name": "Bone_Head",
+        "parent": "Bone_Body",
+        "pos": [
+          592.0,
+          566.0
+        ],
+        "length": 210.0
+      },
+      {
+        "name": "Bone_Collar",
+        "parent": "Bone_Body",
+        "pos": [
+          568.0,
+          622.0
+        ],
+        "length": 95.0
+      },
+      {
+        "name": "Bone_Tail",
+        "parent": "Bone_Pelvis",
+        "pos": [
+          384.0,
+          682.0
+        ],
+        "length": 200.0
+      },
+      {
+        "name": "Bone_CastSeal",
+        "parent": "Bone_Head",
+        "pos": [
+          826.0,
+          418.0
+        ],
+        "length": 88.0
+      },
+      {
+        "name": "Bone_LegFF",
+        "parent": "Bone_Body",
+        "pos": [
+          588.0,
+          738.0
+        ],
+        "length": 170.0
+      },
+      {
+        "name": "Bone_LegBF",
+        "parent": "Bone_Pelvis",
+        "pos": [
+          442.0,
+          742.0
+        ],
+        "length": 170.0
+      },
+      {
+        "name": "Bone_LegFN",
+        "parent": "Bone_Body",
+        "pos": [
+          546.0,
+          744.0
+        ],
+        "length": 170.0
+      },
+      {
+        "name": "Bone_LegBN",
+        "parent": "Bone_Pelvis",
+        "pos": [
+          406.0,
+          746.0
+        ],
+        "length": 170.0
+      }
+    ],
+    "parts": [
+      {
+        "id": "tail",
+        "bone": "Bone_Tail",
+        "order": 10,
+        "pivot": [
+          0.82,
+          0.34
+        ],
+        "targetHeight": 250,
+        "restAngle": 0.0,
+        "offset": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "id": "leg_back_far",
+        "bone": "Bone_LegBF",
+        "order": 20,
+        "pivot": [
+          0.48,
+          0.86
+        ],
+        "targetHeight": 195,
+        "restAngle": 6.0,
+        "offset": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "id": "leg_front_far",
+        "bone": "Bone_LegFF",
+        "order": 25,
+        "pivot": [
+          0.46,
+          0.86
+        ],
+        "targetHeight": 198,
+        "restAngle": -6.0,
+        "offset": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "id": "leg_back_near",
+        "bone": "Bone_LegBN",
+        "order": 30,
+        "pivot": [
+          0.48,
+          0.86
+        ],
+        "targetHeight": 200,
+        "restAngle": -6.0,
+        "offset": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "id": "leg_front_near",
+        "bone": "Bone_LegFN",
+        "order": 35,
+        "pivot": [
+          0.46,
+          0.86
+        ],
+        "targetHeight": 202,
+        "restAngle": 6.0,
+        "offset": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "id": "torso_body",
+        "bone": "Bone_Body",
+        "order": 45,
+        "pivot": [
+          0.48,
+          0.48
+        ],
+        "targetHeight": 260,
+        "restAngle": 0.0,
+        "offset": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "id": "collar_ornament",
+        "bone": "Bone_Collar",
+        "order": 60,
+        "pivot": [
+          0.5,
+          0.65
+        ],
+        "targetHeight": 145,
+        "restAngle": 0.0,
+        "offset": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "id": "head_normal",
+        "bone": "Bone_Head",
+        "order": 75,
+        "pivot": [
+          0.46,
+          0.22
+        ],
+        "targetHeight": 355,
+        "restAngle": 0.0,
+        "offset": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "id": "prop_cast_seal",
+        "bone": "Bone_CastSeal",
+        "order": 90,
+        "pivot": [
+          0.5,
+          0.5
+        ],
+        "targetHeight": 108,
+        "restAngle": 0.0,
+        "offset": [
+          0.0,
+          0.0
+        ]
+      }
+    ],
+    "expressionSwaps": {
+      "head_normal": {
+        "category": "Face",
+        "entries": {
+          "Normal": "head_normal",
+          "Hit": "head_hit"
+        }
+      }
+    }
+  },
+  "clips": {
+    "idle": {
+      "fps": 30,
+      "durationSec": 1.2,
+      "loop": true,
+      "eventName": "",
+      "eventTimeSec": -1.0,
+      "expression": "Normal",
+      "keyframes": [
+        {
+          "t": 0.0,
+          "pelvisPos": [
+            0,
+            0
+          ],
+          "rot": {
+            "Bone_Body": 0,
+            "Bone_Head": 0,
+            "Bone_Collar": 0,
+            "Bone_Tail": 0,
+            "Bone_CastSeal": 0,
+            "Bone_LegFN": 0,
+            "Bone_LegFF": 0,
+            "Bone_LegBN": 0,
+            "Bone_LegBF": 0
+          }
+        },
+        {
+          "t": 0.3,
+          "pelvisPos": [
+            0,
+            7
+          ],
+          "rot": {
+            "Bone_Body": 1.8,
+            "Bone_Head": -2.5,
+            "Bone_Collar": -2.0,
+            "Bone_Tail": 11.0,
+            "Bone_CastSeal": 8.0,
+            "Bone_LegFN": -2.0,
+            "Bone_LegFF": 2.0,
+            "Bone_LegBN": 2.0,
+            "Bone_LegBF": -2.0
+          }
+        },
+        {
+          "t": 0.6,
+          "pelvisPos": [
+            0,
+            11
+          ],
+          "rot": {
+            "Bone_Body": 2.6,
+            "Bone_Head": -4.0,
+            "Bone_Collar": -3.5,
+            "Bone_Tail": -10.0,
+            "Bone_CastSeal": 16.0,
+            "Bone_LegFN": -3.0,
+            "Bone_LegFF": 3.0,
+            "Bone_LegBN": 3.0,
+            "Bone_LegBF": -3.0
+          }
+        },
+        {
+          "t": 0.9,
+          "pelvisPos": [
+            0,
+            5
+          ],
+          "rot": {
+            "Bone_Body": 1.0,
+            "Bone_Head": -1.5,
+            "Bone_Collar": -1.0,
+            "Bone_Tail": 7.0,
+            "Bone_CastSeal": 6.0,
+            "Bone_LegFN": -1.0,
+            "Bone_LegFF": 1.0,
+            "Bone_LegBN": 1.0,
+            "Bone_LegBF": -1.0
+          }
+        },
+        {
+          "t": 1.2,
+          "pelvisPos": [
+            0,
+            0
+          ],
+          "rot": {
+            "Bone_Body": 0,
+            "Bone_Head": 0,
+            "Bone_Collar": 0,
+            "Bone_Tail": 0,
+            "Bone_CastSeal": 0,
+            "Bone_LegFN": 0,
+            "Bone_LegFF": 0,
+            "Bone_LegBN": 0,
+            "Bone_LegBF": 0
+          }
+        }
+      ]
+    },
+    "run": {
+      "fps": 30,
+      "durationSec": 0.6,
+      "loop": true,
+      "eventName": "",
+      "eventTimeSec": -1.0,
+      "expression": "Normal",
+      "keyframes": [
+        {
+          "t": 0.0,
+          "pelvisPos": [
+            0,
+            -8
+          ],
+          "rot": {
+            "Bone_Body": 10,
+            "Bone_Head": -8,
+            "Bone_Collar": -8,
+            "Bone_Tail": -22,
+            "Bone_CastSeal": 12,
+            "Bone_LegFN": 34,
+            "Bone_LegFF": 26,
+            "Bone_LegBN": -32,
+            "Bone_LegBF": -26
+          }
+        },
+        {
+          "t": 0.15,
+          "pelvisPos": [
+            0,
+            18
+          ],
+          "rot": {
+            "Bone_Body": 4,
+            "Bone_Head": -3,
+            "Bone_Collar": -12,
+            "Bone_Tail": -14,
+            "Bone_CastSeal": 24,
+            "Bone_LegFN": 8,
+            "Bone_LegFF": -6,
+            "Bone_LegBN": -6,
+            "Bone_LegBF": 8
+          }
+        },
+        {
+          "t": 0.3,
+          "pelvisPos": [
+            0,
+            -8
+          ],
+          "rot": {
+            "Bone_Body": -10,
+            "Bone_Head": 9,
+            "Bone_Collar": -6,
+            "Bone_Tail": 14,
+            "Bone_CastSeal": 18,
+            "Bone_LegFN": -30,
+            "Bone_LegFF": -24,
+            "Bone_LegBN": 32,
+            "Bone_LegBF": 24
+          }
+        },
+        {
+          "t": 0.45,
+          "pelvisPos": [
+            0,
+            16
+          ],
+          "rot": {
+            "Bone_Body": -3,
+            "Bone_Head": 3,
+            "Bone_Collar": -10,
+            "Bone_Tail": -8,
+            "Bone_CastSeal": 10,
+            "Bone_LegFN": -6,
+            "Bone_LegFF": 8,
+            "Bone_LegBN": 6,
+            "Bone_LegBF": -8
+          }
+        },
+        {
+          "t": 0.6,
+          "pelvisPos": [
+            0,
+            -8
+          ],
+          "rot": {
+            "Bone_Body": 10,
+            "Bone_Head": -8,
+            "Bone_Collar": -8,
+            "Bone_Tail": -22,
+            "Bone_CastSeal": 12,
+            "Bone_LegFN": 34,
+            "Bone_LegFF": 26,
+            "Bone_LegBN": -32,
+            "Bone_LegBF": -26
+          }
+        }
+      ]
+    },
+    "attack": {
+      "fps": 30,
+      "durationSec": 0.5,
+      "loop": false,
+      "eventName": "OnAttackImpact",
+      "eventTimeSec": 0.233,
+      "expression": "Normal",
+      "keyframes": [
+        {
+          "t": 0.0,
+          "pelvisPos": [
+            0,
+            0
+          ],
+          "rot": {
+            "Bone_Body": 0,
+            "Bone_Head": 0,
+            "Bone_Collar": 0,
+            "Bone_Tail": 0,
+            "Bone_CastSeal": 0,
+            "Bone_LegFN": 0,
+            "Bone_LegFF": 0,
+            "Bone_LegBN": 0,
+            "Bone_LegBF": 0
+          }
+        },
+        {
+          "t": 0.133,
+          "pelvisPos": [
+            -20,
+            -14
+          ],
+          "rot": {
+            "Bone_Body": 14,
+            "Bone_Head": 10,
+            "Bone_Collar": 8,
+            "Bone_Tail": 24,
+            "Bone_CastSeal": -16,
+            "Bone_LegFN": -20,
+            "Bone_LegFF": -16,
+            "Bone_LegBN": 22,
+            "Bone_LegBF": 18
+          }
+        },
+        {
+          "t": 0.233,
+          "pelvisPos": [
+            34,
+            16
+          ],
+          "rot": {
+            "Bone_Body": -18,
+            "Bone_Head": -16,
+            "Bone_Collar": -18,
+            "Bone_Tail": -30,
+            "Bone_CastSeal": 32,
+            "Bone_LegFN": 44,
+            "Bone_LegFF": 38,
+            "Bone_LegBN": -40,
+            "Bone_LegBF": -34
+          }
+        },
+        {
+          "t": 0.367,
+          "pelvisPos": [
+            14,
+            -4
+          ],
+          "rot": {
+            "Bone_Body": -8,
+            "Bone_Head": -6,
+            "Bone_Collar": -8,
+            "Bone_Tail": -12,
+            "Bone_CastSeal": 12,
+            "Bone_LegFN": 16,
+            "Bone_LegFF": 12,
+            "Bone_LegBN": -14,
+            "Bone_LegBF": -12
+          }
+        },
+        {
+          "t": 0.5,
+          "pelvisPos": [
+            0,
+            0
+          ],
+          "rot": {
+            "Bone_Body": 0,
+            "Bone_Head": 0,
+            "Bone_Collar": 0,
+            "Bone_Tail": 0,
+            "Bone_CastSeal": 0,
+            "Bone_LegFN": 0,
+            "Bone_LegFF": 0,
+            "Bone_LegBN": 0,
+            "Bone_LegBF": 0
+          }
+        }
+      ]
+    },
+    "cast": {
+      "fps": 30,
+      "durationSec": 0.733,
+      "loop": false,
+      "eventName": "OnCastRelease",
+      "eventTimeSec": 0.4,
+      "expression": "Normal",
+      "keyframes": [
+        {
+          "t": 0.0,
+          "pelvisPos": [
+            0,
+            0
+          ],
+          "rot": {
+            "Bone_Body": 0,
+            "Bone_Head": 0,
+            "Bone_Collar": 0,
+            "Bone_Tail": 0,
+            "Bone_CastSeal": 0,
+            "Bone_LegFN": 0,
+            "Bone_LegFF": 0,
+            "Bone_LegBN": 0,
+            "Bone_LegBF": 0
+          }
+        },
+        {
+          "t": 0.2,
+          "pelvisPos": [
+            -8,
+            16
+          ],
+          "rot": {
+            "Bone_Body": 22,
+            "Bone_Head": -10,
+            "Bone_Collar": -10,
+            "Bone_Tail": -20,
+            "Bone_CastSeal": 42,
+            "Bone_LegFN": 38,
+            "Bone_LegFF": 32,
+            "Bone_LegBN": -16,
+            "Bone_LegBF": -12
+          }
+        },
+        {
+          "t": 0.4,
+          "pelvisPos": [
+            8,
+            28
+          ],
+          "rot": {
+            "Bone_Body": 28,
+            "Bone_Head": 12,
+            "Bone_Collar": -16,
+            "Bone_Tail": -32,
+            "Bone_CastSeal": 85,
+            "Bone_LegFN": 50,
+            "Bone_LegFF": 44,
+            "Bone_LegBN": -22,
+            "Bone_LegBF": -18
+          }
+        },
+        {
+          "t": 0.567,
+          "pelvisPos": [
+            4,
+            10
+          ],
+          "rot": {
+            "Bone_Body": 10,
+            "Bone_Head": 4,
+            "Bone_Collar": -6,
+            "Bone_Tail": -12,
+            "Bone_CastSeal": 30,
+            "Bone_LegFN": 18,
+            "Bone_LegFF": 14,
+            "Bone_LegBN": -8,
+            "Bone_LegBF": -6
+          }
+        },
+        {
+          "t": 0.733,
+          "pelvisPos": [
+            0,
+            0
+          ],
+          "rot": {
+            "Bone_Body": 0,
+            "Bone_Head": 0,
+            "Bone_Collar": 0,
+            "Bone_Tail": 0,
+            "Bone_CastSeal": 0,
+            "Bone_LegFN": 0,
+            "Bone_LegFF": 0,
+            "Bone_LegBN": 0,
+            "Bone_LegBF": 0
+          }
+        }
+      ]
+    },
+    "hit": {
+      "fps": 30,
+      "durationSec": 0.3,
+      "loop": false,
+      "eventName": "",
+      "eventTimeSec": -1.0,
+      "expression": "Hit",
+      "keyframes": [
+        {
+          "t": 0.0,
+          "pelvisPos": [
+            0,
+            0
+          ],
+          "rot": {
+            "Bone_Body": 0,
+            "Bone_Head": 0,
+            "Bone_Collar": 0,
+            "Bone_Tail": 0,
+            "Bone_CastSeal": 0,
+            "Bone_LegFN": 0,
+            "Bone_LegFF": 0,
+            "Bone_LegBN": 0,
+            "Bone_LegBF": 0
+          }
+        },
+        {
+          "t": 0.1,
+          "pelvisPos": [
+            -26,
+            8
+          ],
+          "rot": {
+            "Bone_Body": 18,
+            "Bone_Head": 20,
+            "Bone_Collar": 16,
+            "Bone_Tail": 28,
+            "Bone_CastSeal": -24,
+            "Bone_LegFN": 24,
+            "Bone_LegFF": 20,
+            "Bone_LegBN": -18,
+            "Bone_LegBF": -14
+          }
+        },
+        {
+          "t": 0.2,
+          "pelvisPos": [
+            -10,
+            2
+          ],
+          "rot": {
+            "Bone_Body": 8,
+            "Bone_Head": 9,
+            "Bone_Collar": 8,
+            "Bone_Tail": 12,
+            "Bone_CastSeal": -10,
+            "Bone_LegFN": 10,
+            "Bone_LegFF": 8,
+            "Bone_LegBN": -8,
+            "Bone_LegBF": -6
+          }
+        },
+        {
+          "t": 0.3,
+          "pelvisPos": [
+            0,
+            0
+          ],
+          "rot": {
+            "Bone_Body": 0,
+            "Bone_Head": 0,
+            "Bone_Collar": 0,
+            "Bone_Tail": 0,
+            "Bone_CastSeal": 0,
+            "Bone_LegFN": 0,
+            "Bone_LegFF": 0,
+            "Bone_LegBN": 0,
+            "Bone_LegBF": 0
+          }
+        }
+      ]
+    }
+  }
+}

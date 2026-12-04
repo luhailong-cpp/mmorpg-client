@@ -28,6 +28,9 @@ namespace MmorpgClient.Editor.Unity2DRig
         public const string RigArtBaseRoot = "Assets/Art/Characters/2DRig";
         public const string PrefabOutputFolder = "Assets/Prefabs/World/Characters";
         public const string ResourcesPrefabOutputFolder = "Assets/Resources/World/Characters/2DRig";
+        public const string PetRigArtBaseRoot = "Assets/Art/Pets/2DRig";
+        public const string PetPrefabOutputFolder = "Assets/Prefabs/World/Pets";
+        public const string ResourcesPetPrefabOutputFolder = "Assets/Resources/World/Pets/2DRig";
 
 #pragma warning disable 0649
         [Serializable]
@@ -132,36 +135,7 @@ namespace MmorpgClient.Editor.Unity2DRig
 
             var scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
 
-            // 1. 2D 正交验收主相机（暖羊皮纸底色，覆盖 2 排全员同屏验收）
-            var camGo = new GameObject("Main Camera");
-            camGo.tag = "MainCamera";
-            var cam = camGo.AddComponent<Camera>();
-            cam.orthographic = true;
-            cam.orthographicSize = 9.4f;
-            cam.clearFlags = CameraClearFlags.SolidColor;
-            cam.backgroundColor = new Color(0.918f, 0.890f, 0.839f, 1f);
-            camGo.transform.position = new Vector3(0f, 3.8f, -10f);
-
-            // 2. 两排地面基准红棕细线（核验全员靴底 Root 贴地零悬空）
-            var defaultSpriteMat = AssetDatabase.GetBuiltinExtraResource<Material>("Sprites-Default.mat");
-            var baselineColor = new Color(0.68f, 0.28f, 0.20f, 0.55f);
-            float[] rowGroundYs = { 4.2f, -4.6f };
-            for (int r = 0; r < rowGroundYs.Length; r++)
-            {
-                var lineGo = new GameObject($"GroundBaseline_Row{r + 1}");
-                var lr = lineGo.AddComponent<LineRenderer>();
-                lr.useWorldSpace = true;
-                lr.positionCount = 2;
-                lr.startWidth = 0.05f;
-                lr.endWidth = 0.05f;
-                lr.startColor = baselineColor;
-                lr.endColor = baselineColor;
-                lr.SetPosition(0, new Vector3(-16.5f, rowGroundYs[r], 0.2f));
-                lr.SetPosition(1, new Vector3(16.5f, rowGroundYs[r], 0.2f));
-                if (defaultSpriteMat != null) lr.sharedMaterial = defaultSpriteMat;
-            }
-
-            // 3. 动态摆放全部已构建的 2D 骨骼角色（上排 4 名男角，下排 4 名女角 + 其余对照角色）
+            // 1. 2D 正交验收主相机（暖羊皮纸底色，自动适配 8 角双排或 16+ 角三排全员同屏验收）
             var actors = new List<Qdao2DSkeletalActorController>();
             var preferredOrder = Qdao2DSkeletalRigCatalog.RegisteredRigIds;
             var loadedPrefabs = new List<(string id, GameObject prefab)>();
@@ -172,15 +146,48 @@ namespace MmorpgClient.Editor.Unity2DRig
             }
 
             int total = loadedPrefabs.Count;
-            int topCount = Mathf.Min(4, total);
+            bool threeRows = total > 10;
+            float[] rowGroundYs = threeRows ? new[] { 7.6f, -1.6f, -10.8f } : new[] { 4.2f, -4.6f };
+            int colsPerRow = threeRows ? Mathf.CeilToInt(total / 3f) : Mathf.Max(4, Mathf.CeilToInt(total / 2f));
+
+            var camGo = new GameObject("Main Camera");
+            camGo.tag = "MainCamera";
+            var cam = camGo.AddComponent<Camera>();
+            cam.orthographic = true;
+            cam.orthographicSize = threeRows ? 13.8f : 9.4f;
+            cam.clearFlags = CameraClearFlags.SolidColor;
+            cam.backgroundColor = new Color(0.918f, 0.890f, 0.839f, 1f);
+            camGo.transform.position = new Vector3(0f, threeRows ? 2.4f : 3.8f, -10f);
+
+            // 2. 地面基准红棕细线（核验全员靴底 Root 贴地零悬空）
+            var defaultSpriteMat = AssetDatabase.GetBuiltinExtraResource<Material>("Sprites-Default.mat");
+            var baselineColor = new Color(0.68f, 0.28f, 0.20f, 0.55f);
+            float lineHalfSpan = threeRows ? 22.5f : 16.5f;
+            for (int r = 0; r < rowGroundYs.Length; r++)
+            {
+                var lineGo = new GameObject($"GroundBaseline_Row{r + 1}");
+                var lr = lineGo.AddComponent<LineRenderer>();
+                lr.useWorldSpace = true;
+                lr.positionCount = 2;
+                lr.startWidth = 0.05f;
+                lr.endWidth = 0.05f;
+                lr.startColor = baselineColor;
+                lr.endColor = baselineColor;
+                lr.SetPosition(0, new Vector3(-lineHalfSpan, rowGroundYs[r], 0.2f));
+                lr.SetPosition(1, new Vector3(lineHalfSpan, rowGroundYs[r], 0.2f));
+                if (defaultSpriteMat != null) lr.sharedMaterial = defaultSpriteMat;
+            }
+
+            // 3. 动态摆放全部已构建的 2D 骨骼角色（整齐网格同屏对照）
             for (int i = 0; i < total; i++)
             {
-                bool topRow = i < topCount;
-                int rowIdx = topRow ? i : (i - topCount);
-                int rowSize = topRow ? topCount : Mathf.Max(1, total - topCount);
-                float spacing = rowSize <= 4 ? 7.6f : 6.2f;
-                float x = (rowIdx - (rowSize - 1) * 0.5f) * spacing;
-                float y = topRow ? rowGroundYs[0] : rowGroundYs[1];
+                int row = Mathf.Min(rowGroundYs.Length - 1, i / colsPerRow);
+                int rowStart = row * colsPerRow;
+                int rowCount = Mathf.Min(colsPerRow, total - rowStart);
+                int col = i - rowStart;
+                float spacing = rowCount <= 4 ? 7.6f : (rowCount <= 6 ? 7.0f : 6.2f);
+                float x = (col - (rowCount - 1) * 0.5f) * spacing;
+                float y = rowGroundYs[row];
 
                 var (id, prefab) = loadedPrefabs[i];
                 var inst = (GameObject)PrefabUtility.InstantiatePrefab(prefab);
@@ -234,45 +241,72 @@ namespace MmorpgClient.Editor.Unity2DRig
         public static void BuildAllFromCommandLine()
         {
             BuildAllCharacterRigs();
+            BuildAllPetRigs();
+        }
+
+        [MenuItem("Tools/Qdao/2D Rig/Build All Pet 2D Skeletal Rigs (30fps)")]
+        public static void BuildAllPetsMenu()
+        {
+            BuildAllPetRigs();
         }
 
         public static List<GameObject> BuildAllCharacterRigs()
+            => BuildAllRigsUnder(RigArtBaseRoot, PrefabOutputFolder, ResourcesPrefabOutputFolder, "character");
+
+        public static List<GameObject> BuildAllPetRigs()
+            => BuildAllRigsUnder(PetRigArtBaseRoot, PetPrefabOutputFolder, ResourcesPetPrefabOutputFolder, "pet");
+
+        private static List<GameObject> BuildAllRigsUnder(
+            string artBaseRoot,
+            string prefabOutputFolder,
+            string resourcesPrefabOutputFolder,
+            string kindLabel)
         {
             var results = new List<GameObject>();
-            if (!Directory.Exists(RigArtBaseRoot))
+            if (!Directory.Exists(artBaseRoot))
             {
-                Debug.LogWarning("[Qdao2DRig] No 2DRig directory found at " + RigArtBaseRoot);
+                Debug.LogWarning($"[Qdao2DRig] No {kindLabel} 2DRig directory found at {artBaseRoot}");
                 return results;
             }
 
-            var dirs = Directory.GetDirectories(RigArtBaseRoot);
+            var dirs = Directory.GetDirectories(artBaseRoot);
             Array.Sort(dirs, StringComparer.Ordinal);
             foreach (var dir in dirs)
             {
                 var bpPath = Path.Combine(dir, "rig_blueprint.json");
                 if (!File.Exists(bpPath)) continue;
-                var characterId = Path.GetFileName(dir);
-                var prefab = BuildCharacterRig(characterId);
+                var rigId = Path.GetFileName(dir);
+                var prefab = BuildRigFromRoot(rigId, artBaseRoot, prefabOutputFolder, resourcesPrefabOutputFolder);
                 if (prefab != null) results.Add(prefab);
             }
 
-            Debug.Log($"[Qdao2DRig] Batch build complete: {results.Count} 2D skeletal rig prefab(s) @ 30fps.");
+            Debug.Log($"[Qdao2DRig] Batch {kindLabel} build complete: {results.Count} 2D skeletal rig prefab(s) @ 30fps.");
             return results;
         }
 
         public static GameObject BuildCharacterRig(string characterId)
+            => BuildRigFromRoot(characterId, RigArtBaseRoot, PrefabOutputFolder, ResourcesPrefabOutputFolder);
+
+        public static GameObject BuildPetRig(string petId)
+            => BuildRigFromRoot(petId, PetRigArtBaseRoot, PetPrefabOutputFolder, ResourcesPetPrefabOutputFolder);
+
+        private static GameObject BuildRigFromRoot(
+            string characterId,
+            string artBaseRoot,
+            string prefabOutputFolder,
+            string resourcesPrefabOutputFolder)
         {
             if (string.IsNullOrWhiteSpace(characterId))
                 throw new ArgumentException("characterId must not be empty.", nameof(characterId));
 
-            var rigArtRoot = $"{RigArtBaseRoot}/{characterId}";
+            var rigArtRoot = $"{artBaseRoot}/{characterId}";
             var blueprintAssetPath = $"{rigArtRoot}/rig_blueprint.json";
             var partsFolder = $"{rigArtRoot}/Parts";
             var animFolder = $"{rigArtRoot}/Animations30fps";
             var spriteLibraryPath = $"{rigArtRoot}/{characterId}_SpriteLibrary.asset";
             var controllerPath = $"{animFolder}/{characterId}_2DRig.controller";
-            var prefabOutputPath = $"{PrefabOutputFolder}/{characterId}_2DRig.prefab";
-            var resourcesPrefabOutputPath = $"{ResourcesPrefabOutputFolder}/{characterId}_2DRig.prefab";
+            var prefabOutputPath = $"{prefabOutputFolder}/{characterId}_2DRig.prefab";
+            var resourcesPrefabOutputPath = $"{resourcesPrefabOutputFolder}/{characterId}_2DRig.prefab";
 
             if (!File.Exists(blueprintAssetPath))
                 throw new FileNotFoundException("Missing rig blueprint: " + blueprintAssetPath);
@@ -283,8 +317,8 @@ namespace MmorpgClient.Editor.Unity2DRig
 
             var effectiveId = string.IsNullOrWhiteSpace(bp.characterId) ? characterId : bp.characterId;
             EnsureFolder(animFolder);
-            EnsureFolder(PrefabOutputFolder);
-            EnsureFolder(ResourcesPrefabOutputFolder);
+            EnsureFolder(prefabOutputFolder);
+            EnsureFolder(resourcesPrefabOutputFolder);
 
             // 1. 校准每个部件的 Sprite 导入设置（关节 Pivot + PPU + Tight Mesh）
             var sprites = new Dictionary<string, Sprite>(StringComparer.Ordinal);

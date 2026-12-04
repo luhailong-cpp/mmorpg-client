@@ -1,4 +1,3 @@
-using System.Collections.Generic;
 using System.Linq;
 using MmorpgClient.World;
 using NUnit.Framework;
@@ -8,18 +7,6 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
 {
     public sealed class QdaoClassicsPureQIntegrationTests
     {
-        private static readonly string[] ExpectedSkeletalHeroIds =
-        {
-            "01_sun_wukong",
-            "02_zhao_yun",
-            "03_wu_song",
-            "04_nezha",
-            "05_tieshan_gongzhu",
-            "06_diao_chan",
-            "07_hu_sanniang",
-            "08_daji",
-        };
-
         private static readonly (string id, uint petTableId, uint modelId)[] ExpectedPureQBasePets =
         {
             ("21-chitu-horse", 21u, 1021u),
@@ -35,12 +22,15 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
         };
 
         [Test]
-        public void PureQClassicsSkeletalHeroes_ExposePortraitsAndPrefabsWithoutChangingStarterWhitelist()
+        public void PureQClassicsSkeletalHeroes_All32ExposePortraitsAndPrefabsWithoutChangingStarterWhitelist()
         {
             Assert.That(QdaoCharacterCatalog.CreationOriginalAll.Select(d => d.Id),
                 Is.EquivalentTo(new[] { "00_reference_topright_boy", "01_ice_sword_girl" }));
 
-            foreach (var id in ExpectedSkeletalHeroIds)
+            var all32 = Qdao2DSkeletalRigCatalog.PureSkeletalCharacterIds;
+            Assert.That(all32.Length, Is.EqualTo(32), "16 base Classics + 16 Spring Fortune Classics");
+
+            foreach (var id in all32)
             {
                 Assert.That(Qdao2DSkeletalRigCatalog.IsPureSkeletalCharacter(id), Is.True, id);
                 Assert.That(QdaoCharacterCatalog.Find(id), Is.Not.Null, id);
@@ -49,6 +39,7 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
 
                 var prefab = Qdao2DSkeletalRigCatalog.TryLoadPrefab(id);
                 Assert.That(prefab, Is.Not.Null, "Missing 2D rig prefab: " + id);
+                Assert.That(prefab.GetComponent<Qdao2DSkeletalActorController>(), Is.Not.Null, "Missing controller: " + id);
 
                 var portrait = QdaoCharacterCatalog.LoadPortrait(id);
                 Assert.That(portrait, Is.Not.Null, "Missing 2D rig portrait: " + id);
@@ -62,9 +53,10 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
         }
 
         [Test]
-        public void PureQClassicsPets_Have20DistinctAppearancesWithNativeEastAndWestIdleViews()
+        public void PureQClassicsPets_Have20DistinctAppearancesWithNativeEastWestViewsAnd2DSkeletalRigs()
         {
             Assert.That(QdaoPetCatalog.PureQEntries.Count, Is.EqualTo(20));
+            Assert.That(Qdao2DSkeletalRigCatalog.RegisteredPetRigIds.Length, Is.EqualTo(20));
 
             foreach (var (baseId, tableId, modelId) in ExpectedPureQBasePets)
             {
@@ -85,6 +77,14 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
                     Assert.That(east?.IsValid, Is.True, artId + " idle/E");
                     Assert.That(west?.IsValid, Is.True, artId + " idle/W");
                     Assert.That(east.Frames[0].texture, Is.Not.SameAs(west.Frames[0].texture), artId + " E/W must be distinct");
+
+                    Assert.That(Qdao2DSkeletalRigCatalog.HasPetRig(artId), Is.True, "Pet rig not registered: " + artId);
+                    var petPrefab = Qdao2DSkeletalRigCatalog.TryLoadPetPrefab(artId);
+                    Assert.That(petPrefab, Is.Not.Null, "Missing 2D skeletal pet prefab: " + artId);
+                    var ctrl = petPrefab.GetComponent<Qdao2DSkeletalActorController>();
+                    Assert.That(ctrl, Is.Not.Null, "Missing Qdao2DSkeletalActorController on pet prefab: " + artId);
+                    Assert.That(ctrl.RigAnimator, Is.Not.Null, "Missing Animator on pet prefab: " + artId);
+                    Assert.That(ctrl.RigAnimator.runtimeAnimatorController, Is.Not.Null, "Missing AnimatorController on pet prefab: " + artId);
                 }
             }
         }

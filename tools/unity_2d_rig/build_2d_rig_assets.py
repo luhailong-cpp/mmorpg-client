@@ -225,16 +225,22 @@ def extract_grid_cells(
     cell_centers = {name: ((col + 0.5) * cw, (row + 0.5) * ch) for name, col, row in normalized_grid}
     buckets: dict[str, list[tuple[int, int, float]]] = {name: [] for name, _, _ in normalized_grid}
 
+    has_weapons_cell = any(name == "weapons_cell" and col == 2 and row == 1 for name, col, row in normalized_grid)
     for lbl in range(1, num):
         area = int(stats[lbl, cv2.CC_STAT_AREA])
         if area < 64:
             continue
         cx, cy = float(centroids[lbl][0]), float(centroids[lbl][1])
-        # 归属到欧氏距离最近的槽位中心
-        best_name = min(
-            cell_centers.keys(),
-            key=lambda n: (cx - cell_centers[n][0]) ** 2 + (cy - cell_centers[n][1]) ** 2,
-        )
+        # Bottom-right weapons_cell holds TWO side-by-side items whose left item can sit near x=0.60..0.67;
+        # bias boundary to 0.58*w so the weapon never leaks into bottom-center leg_back!
+        if has_weapons_cell and cy >= ch * 0.95 and cx >= w * 0.58:
+            best_name = "weapons_cell"
+        else:
+            # 归属到欧氏距离最近的槽位中心
+            best_name = min(
+                cell_centers.keys(),
+                key=lambda n: (cx - cell_centers[n][0]) ** 2 + (cy - cell_centers[n][1]) ** 2,
+            )
         buckets[best_name].append((lbl, area, cx))
 
     out: dict[str, Image.Image] = {}
@@ -783,6 +789,7 @@ def build_rig_package(
     profile: dict | None = None,
     tianyong_bg: Path | None = None,
     battle_bg: Path | None = None,
+    unity_art_subdir: str = "Characters/2DRig",
 ) -> dict:
     prof = json.loads(json.dumps(profile)) if profile is not None else load_rig_profile(profile_path)
     character_id = str(prof["characterId"])
@@ -911,18 +918,20 @@ def build_rig_package(
     bp_path = output_dir / "rig_blueprint.json"
     bp_path.write_text(json.dumps(blueprint, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
-    # 6. 可选同步到 Unity 客户端 Assets/Art/Characters/2DRig/<characterId>/
+    # 6. 可选同步到 Unity 客户端 Assets/Art/<unity_art_subdir>/<characterId>/
     installed_root = None
     if unity_project_root is not None:
-        dst_root = unity_project_root / "Assets" / "Art" / "Characters" / "2DRig" / character_id
+        sub_parts = [p for p in Path(unity_art_subdir).parts if p not in ("", ".")]
+        art_parent = unity_project_root / "Assets" / "Art"
+        ensure_dirs = []
+        cur = art_parent
+        for sp in sub_parts:
+            cur = cur / sp
+            ensure_dirs.append(cur)
+        dst_root = cur / character_id
         dst_parts = dst_root / "Parts"
-        dst_parts.mkdir(parents=True, exist_ok=True)
-        for parent_dir in (
-            unity_project_root / "Assets" / "Art" / "Characters",
-            unity_project_root / "Assets" / "Art" / "Characters" / "2DRig",
-            dst_root,
-            dst_parts,
-        ):
+        ensure_dirs.extend([dst_root, dst_parts])
+        for parent_dir in ensure_dirs:
             parent_dir.mkdir(parents=True, exist_ok=True)
             write_unity_meta(parent_dir, unity_project_root, is_sprite=False)
 
@@ -958,6 +967,7 @@ def main() -> None:
     parser.add_argument("--sheet-b", required=True, help="Sheet B 四肢武器拆件图路径")
     parser.add_argument("--output-dir", required=True, help="输出目录")
     parser.add_argument("--sync-unity-root", default="", help="可选：同步拆件与蓝图到 mmorpg-client 根目录并补齐 .meta")
+    parser.add_argument("--unity-art-subdir", default="Characters/2DRig", help="同步至 Assets/Art/ 下的子目录（角色用 Characters/2DRig，宠物用 Pets/2DRig）")
     parser.add_argument("--composite-tianyong", default="", help="可选：天墉城实景背景截图路径，输出广场融合质检图")
     parser.add_argument("--composite-battle", default="", help="可选：5v5 战斗台背景截图路径，输出战斗融合质检图")
     args = parser.parse_args()
@@ -976,6 +986,7 @@ def main() -> None:
         profile_path=profile_path,
         tianyong_bg=tianyong_bg,
         battle_bg=battle_bg,
+        unity_art_subdir=args.unity_art_subdir,
     )
     print(json.dumps(summary, ensure_ascii=False, indent=2))
 

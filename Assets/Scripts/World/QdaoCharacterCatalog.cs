@@ -619,17 +619,16 @@ namespace MmorpgClient.World
         public static bool IsCreatableAppearance(string id)
             => id == "00_reference_topright_boy" || id == "01_ice_sword_girl";
 
-        private static readonly Definition[] SkeletalEntries =
+        private static readonly Definition[] SkeletalEntries = BuildSkeletalEntries();
+
+        private static Definition[] BuildSkeletalEntries()
         {
-            new("01_sun_wukong", Qdao2DSkeletalRigCatalog.ResolveDisplayName("01_sun_wukong")),
-            new("02_zhao_yun", Qdao2DSkeletalRigCatalog.ResolveDisplayName("02_zhao_yun")),
-            new("03_wu_song", Qdao2DSkeletalRigCatalog.ResolveDisplayName("03_wu_song")),
-            new("04_nezha", Qdao2DSkeletalRigCatalog.ResolveDisplayName("04_nezha")),
-            new("05_tieshan_gongzhu", Qdao2DSkeletalRigCatalog.ResolveDisplayName("05_tieshan_gongzhu")),
-            new("06_diao_chan", Qdao2DSkeletalRigCatalog.ResolveDisplayName("06_diao_chan")),
-            new("07_hu_sanniang", Qdao2DSkeletalRigCatalog.ResolveDisplayName("07_hu_sanniang")),
-            new("08_daji", Qdao2DSkeletalRigCatalog.ResolveDisplayName("08_daji")),
-        };
+            var ids = Qdao2DSkeletalRigCatalog.PureSkeletalCharacterIds;
+            var entries = new Definition[ids.Length];
+            for (int i = 0; i < ids.Length; i++)
+                entries[i] = new Definition(ids[i], Qdao2DSkeletalRigCatalog.ResolveDisplayName(ids[i]));
+            return entries;
+        }
 
         /// <summary>当前现役可展示/收藏形象（供易容衣柜轻量立绘租约加载，区别于 2 名建角初始形象；含 M901 五行试炼志专属「星阵宗师」及 2D 骨骼纯 Q 名著主角）。</summary>
         public static bool IsReleasedAppearance(string id)

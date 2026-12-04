@@ -577,20 +577,20 @@
       "key": "wuming-town",
       "sceneId": 24,
       "name": "无名小镇",
-      "revision": "wuming-town-20261128-hd8",
+      "revision": "wuming-town-1to1-20261204",
       "clientOnly": false,
       "defaultAppearance": "spring",
       "appearances": [
         {
           "id": "spring",
-          "resourceRoot": "World/QdaoMaps20261102/wuming-town/wuming-town-20261128-hd8/spring/09239de4ca7a65d74a812dae5d10af48a0a23c99f961aae1a1608b47fcbea922/",
-          "layoutSha256": "09239de4ca7a65d74a812dae5d10af48a0a23c99f961aae1a1608b47fcbea922",
+          "resourceRoot": "World/QdaoMaps20261102/wuming-town/wuming-town-1to1-20261204/spring/063175fc56f41b03b78b2149b3391619dc5b1c432b899b7db15bb2d49452feb0/",
+          "layoutSha256": "063175fc56f41b03b78b2149b3391619dc5b1c432b899b7db15bb2d49452feb0",
           "artStatus": "formal_art_delivery"
         },
         {
           "id": "mid-autumn",
-          "resourceRoot": "World/QdaoMaps20261102/wuming-town/wuming-town-20261128-hd8/mid-autumn/1407914f715c1f835d218cfb5fd2180d58c646de01e9a4b6c9fd76f7f2b85e52/",
-          "layoutSha256": "1407914f715c1f835d218cfb5fd2180d58c646de01e9a4b6c9fd76f7f2b85e52",
+          "resourceRoot": "World/QdaoMaps20261102/wuming-town/wuming-town-1to1-20261204/mid-autumn/d4916416789d69a4a39747da1d2cc89091798f09e1c0d8e3327fee03fd8ea677/",
+          "layoutSha256": "d4916416789d69a4a39747da1d2cc89091798f09e1c0d8e3327fee03fd8ea677",
           "artStatus": "formal_art_delivery"
         }
       ]
@@ -725,20 +725,20 @@
       "key": "map02000",
       "sceneId": 2000,
       "name": "地图 02000",
-      "revision": "map09-02000-hd8x-20261128-v001",
+      "revision": "map09-02000-1to1-20261204",
       "clientOnly": false,
       "defaultAppearance": "spring",
       "appearances": [
         {
           "id": "spring",
-          "resourceRoot": "World/QdaoMaps20261102/map02000/map09-02000-hd8x-20261128-v001/spring/b6ae1389d795909cbbe4773a7d98d9c8c4322a41b9351909b772194f7b0a9a78/",
-          "layoutSha256": "b6ae1389d795909cbbe4773a7d98d9c8c4322a41b9351909b772194f7b0a9a78",
+          "resourceRoot": "World/QdaoMaps20261102/map02000/map09-02000-1to1-20261204/spring/08ee8b26930662cbf8e4cec4f545023d22915a1b1baf8427201eca401891568d/",
+          "layoutSha256": "08ee8b26930662cbf8e4cec4f545023d22915a1b1baf8427201eca401891568d",
           "artStatus": "formal_art_delivery"
         },
         {
           "id": "mid-autumn",
-          "resourceRoot": "World/QdaoMaps20261102/map02000/map09-02000-hd8x-20261128-v001/mid-autumn/949ce2184c09f12b1bd67268b99287c8d85b6f36e7b2c913eca3b55aa5528eb5/",
-          "layoutSha256": "949ce2184c09f12b1bd67268b99287c8d85b6f36e7b2c913eca3b55aa5528eb5",
+          "resourceRoot": "World/QdaoMaps20261102/map02000/map09-02000-1to1-20261204/mid-autumn/db404522f6c6910dffcd1043ffc3e3cd5351fd41094e98fc72a88e37b387f542/",
+          "layoutSha256": "db404522f6c6910dffcd1043ffc3e3cd5351fd41094e98fc72a88e37b387f542",
           "artStatus": "formal_art_delivery"
         }
       ]
@@ -791,20 +791,20 @@
       "key": "map11005",
       "sceneId": 11005,
       "name": "回潮埠",
-      "revision": "original20261127",
+      "revision": "pc11005-full-density-20261204-v001",
       "clientOnly": false,
       "defaultAppearance": "spring",
       "appearances": [
         {
           "id": "spring",
-          "resourceRoot": "World/QdaoMaps20261102/map11005/original20261127/spring/b77f485bbe5c928b404cd24a8119c61876d5fa3a0e8ef2eb2d6bdc72ba042ebb/",
-          "layoutSha256": "b77f485bbe5c928b404cd24a8119c61876d5fa3a0e8ef2eb2d6bdc72ba042ebb",
+          "resourceRoot": "World/QdaoMaps20261102/map11005/pc11005-full-density-20261204-v001/spring/c9080ddc2dd73c58f344168e01a06b2764ba9a825b0f9f6cba90080fd4ea2d66/",
+          "layoutSha256": "c9080ddc2dd73c58f344168e01a06b2764ba9a825b0f9f6cba90080fd4ea2d66",
           "artStatus": "formal_art_delivery"
         },
         {
           "id": "mid-autumn",
-          "resourceRoot": "World/QdaoMaps20261102/map11005/original20261127/mid-autumn/482af83498548453d7b87dc9476285332dd925ec09c2d2ac7ecb22fd62e51895/",
-          "layoutSha256": "482af83498548453d7b87dc9476285332dd925ec09c2d2ac7ecb22fd62e51895",
+          "resourceRoot": "World/QdaoMaps20261102/map11005/pc11005-full-density-20261204-v001/mid-autumn/7807d1a84577ff378e40fb81ada5c75a3d190c25a8413affb5ed82ba5164d683/",
+          "layoutSha256": "7807d1a84577ff378e40fb81ada5c75a3d190c25a8413affb5ed82ba5164d683",
           "artStatus": "formal_art_delivery"
         }
       ]
@@ -813,20 +813,20 @@
       "key": "map24000",
       "sceneId": 24000,
       "name": "地图 24000",
-      "revision": "festival24000s499m496",
+      "revision": "festival24000hd4xs499m496",
       "clientOnly": false,
       "defaultAppearance": "spring",
       "appearances": [
         {
           "id": "spring",
-          "resourceRoot": "World/QdaoMaps20261102/map24000/festival24000s499m496/spring/fbdd2747c04b344d6956edb645289adcf455e2e290f4962cbd93a63829330938/",
-          "layoutSha256": "fbdd2747c04b344d6956edb645289adcf455e2e290f4962cbd93a63829330938",
+          "resourceRoot": "World/QdaoMaps20261102/map24000/festival24000hd4xs499m496/spring/fc9a3c9c52c0eae183c57325f10ed48093f6e3fa43c1e7722b54ad70a8a7fb9f/",
+          "layoutSha256": "fc9a3c9c52c0eae183c57325f10ed48093f6e3fa43c1e7722b54ad70a8a7fb9f",
           "artStatus": "formal_art_delivery"
         },
         {
           "id": "mid-autumn",
-          "resourceRoot": "World/QdaoMaps20261102/map24000/festival24000s499m496/mid-autumn/b7433324353ee87afe90300b39259d7d13c353ac63731998bfe506a87a6487b8/",
-          "layoutSha256": "b7433324353ee87afe90300b39259d7d13c353ac63731998bfe506a87a6487b8",
+          "resourceRoot": "World/QdaoMaps20261102/map24000/festival24000hd4xs499m496/mid-autumn/1ef20697b9178a8e9720a23bae88a5d55733f0a2bfb5641d82a6dabfd3c4d9be/",
+          "layoutSha256": "1ef20697b9178a8e9720a23bae88a5d55733f0a2bfb5641d82a6dabfd3c4d9be",
           "artStatus": "formal_art_delivery"
         }
       ]
@@ -967,14 +967,14 @@
       "key": "map50001",
       "sceneId": 50001,
       "name": "地图 50001",
-      "revision": "pc50001-spring-hd-20261128-v002",
+      "revision": "pc50001-spring-hd4x-20261202-v003",
       "clientOnly": false,
       "defaultAppearance": "spring",
       "appearances": [
         {
           "id": "spring",
-          "resourceRoot": "World/QdaoMaps20261102/map50001/pc50001-spring-hd-20261128-v002/spring/8bb453d52aa41cf6e95de260559a1db7be96b742e1fa6e8302b2a5ac0243fccb/",
-          "layoutSha256": "8bb453d52aa41cf6e95de260559a1db7be96b742e1fa6e8302b2a5ac0243fccb",
+          "resourceRoot": "World/QdaoMaps20261102/map50001/pc50001-spring-hd4x-20261202-v003/spring/9040ccbfcf10ad6c88dca4c1489672efeb829e7d93c1c5b8cd7b88100c6616d3/",
+          "layoutSha256": "9040ccbfcf10ad6c88dca4c1489672efeb829e7d93c1c5b8cd7b88100c6616d3",
           "artStatus": "formal_art_delivery"
         }
       ]
@@ -1005,20 +1005,20 @@
       "key": "map40140",
       "sceneId": 40140,
       "name": "地图 40140",
-      "revision": "pc40140-hd-20261128",
+      "revision": "pc40140-hd4x-20261202",
       "clientOnly": false,
       "defaultAppearance": "spring",
       "appearances": [
         {
           "id": "spring",
-          "resourceRoot": "World/QdaoMaps20261102/map40140/pc40140-hd-20261128/spring/cf8ea878d8cd4228780c827959fefcc29d239683ff975d14858b0cee898119e3/",
-          "layoutSha256": "cf8ea878d8cd4228780c827959fefcc29d239683ff975d14858b0cee898119e3",
+          "resourceRoot": "World/QdaoMaps20261102/map40140/pc40140-hd4x-20261202/spring/a12b199ccef7476cbb0fda77136a55139d22f3dd16ba3ab3da5624a716d65ec7/",
+          "layoutSha256": "a12b199ccef7476cbb0fda77136a55139d22f3dd16ba3ab3da5624a716d65ec7",
           "artStatus": "formal_art_delivery"
         },
         {
           "id": "mid-autumn",
-          "resourceRoot": "World/QdaoMaps20261102/map40140/pc40140-hd-20261128/mid-autumn/f1e8abf799cec3800c48e59892adb43d38db981bc04d526475f216f32724a261/",
-          "layoutSha256": "f1e8abf799cec3800c48e59892adb43d38db981bc04d526475f216f32724a261",
+          "resourceRoot": "World/QdaoMaps20261102/map40140/pc40140-hd4x-20261202/mid-autumn/40017ebadabae853b4eb9f7d76607c62f2f4ba3962dcfc2015c1b90cf4831344/",
+          "layoutSha256": "40017ebadabae853b4eb9f7d76607c62f2f4ba3962dcfc2015c1b90cf4831344",
           "artStatus": "formal_art_delivery"
         }
       ]
@@ -1046,6 +1046,28 @@
       ]
     },
     {
+      "key": "dieyun-pass",
+      "sceneId": 31,
+      "name": "叠云关",
+      "revision": "dieyun-pass-hd4x-20261203",
+      "clientOnly": false,
+      "defaultAppearance": "spring",
+      "appearances": [
+        {
+          "id": "spring",
+          "resourceRoot": "World/QdaoMaps20261102/dieyun-pass/dieyun-pass-hd4x-20261203/spring/d0b10d55662a097b008824fc2218ef6bb36672ca6a90e198a55ca99c2baaf373/",
+          "layoutSha256": "d0b10d55662a097b008824fc2218ef6bb36672ca6a90e198a55ca99c2baaf373",
+          "artStatus": "formal_art_delivery"
+        },
+        {
+          "id": "mid-autumn",
+          "resourceRoot": "World/QdaoMaps20261102/dieyun-pass/dieyun-pass-hd4x-20261203/mid-autumn/9fe18621b879207b32d49f9a414054e8b387b08c5b89dacd0810d6fe1c113a74/",
+          "layoutSha256": "9fe18621b879207b32d49f9a414054e8b387b08c5b89dacd0810d6fe1c113a74",
+          "artStatus": "formal_art_delivery"
+        }
+      ]
+    },
+    {
       "key": "map03000",
       "sceneId": 3000,
       "name": "地图 03000",
@@ -1063,6 +1085,28 @@
           "id": "mid-autumn",
           "resourceRoot": "World/QdaoMaps20261102/map03000/pc03000-festivals-20261123-v001/mid-autumn/6197bd49c49fdebb3b2d5fc684f272e9d4539df7cbc8b17129c781085f6efb6a/",
           "layoutSha256": "6197bd49c49fdebb3b2d5fc684f272e9d4539df7cbc8b17129c781085f6efb6a",
+          "artStatus": "formal_art_delivery"
+        }
+      ]
+    },
+    {
+      "key": "map07000",
+      "sceneId": 7000,
+      "name": "地图 07000",
+      "revision": "pc07000-hd4x-20261202",
+      "clientOnly": false,
+      "defaultAppearance": "spring",
+      "appearances": [
+        {
+          "id": "spring",
+          "resourceRoot": "World/QdaoMaps20261102/map07000/pc07000-hd4x-20261202/spring/4a2cf422671442bd66b7a582b138899ce3b41dac0379b62e1da590f570c6a6f0/",
+          "layoutSha256": "4a2cf422671442bd66b7a582b138899ce3b41dac0379b62e1da590f570c6a6f0",
+          "artStatus": "formal_art_delivery"
+        },
+        {
+          "id": "mid-autumn",
+          "resourceRoot": "World/QdaoMaps20261102/map07000/pc07000-hd4x-20261202/mid-autumn/cbb289694cbb35ed814187c2c794f6f14d7fd361f40fa08a33a86c76c3204984/",
+          "layoutSha256": "cbb289694cbb35ed814187c2c794f6f14d7fd361f40fa08a33a86c76c3204984",
           "artStatus": "formal_art_delivery"
         }
       ]
