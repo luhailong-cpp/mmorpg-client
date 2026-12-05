@@ -1,0 +1,1558 @@
+{
+  "schemaVersion": 2,
+  "deliveryStatus": "formal_runtime_tiles",
+  "hasAlpha": true,
+  "key": "chitao-market",
+  "sceneId": 33,
+  "revision": "chitao-market-hd4x-20261204",
+  "appearance": "spring",
+  "resourceRoot": "World/QdaoMaps20261102/chitao-market/chitao-market-hd4x-20261204/spring/6194cf77fef2eb9ef710b4d99a32b8830d5f01e0398f17953d0332d688af8339/",
+  "layoutSha256": "6194cf77fef2eb9ef710b4d99a32b8830d5f01e0398f17953d0332d688af8339",
+  "columns": 10,
+  "rows": 8,
+  "tilePixels": 1024,
+  "worldRect": {
+    "x": 0.0,
+    "y": 0.0,
+    "width": 160.0,
+    "height": 128.0
+  },
+  "effectiveWorldRect": {
+    "x": 0.0,
+    "y": 15.5,
+    "width": 150.0,
+    "height": 112.5
+  },
+  "imageRect": {
+    "x": 0,
+    "y": 0,
+    "width": 9600,
+    "height": 7200
+  },
+  "referenceWidth": 2400,
+  "referenceHeight": 1800,
+  "sourceMasterSha256": "da8b57ef8ecf518126073e17ea2c71231cd9465caf63f5362e2eab6db8a58918",
+  "reassembledPixelSha256": "e03cb892dc119cbe5af04493c0380eb4af5b38a86aaa6f174d65668705517692",
+  "tiles": [
+    {
+      "row": 1,
+      "column": 1,
+      "resourcePath": "World/QdaoMaps20261102/chitao-market/chitao-market-hd4x-20261204/spring/6194cf77fef2eb9ef710b4d99a32b8830d5f01e0398f17953d0332d688af8339/tiles/r01_c01",
+      "sha256": "726bba7b2dc3f75f84e5a18ba7e1be5c4536d3023fcddeecab77984029021494",
+      "bytes": 588562,
+      "derivedFrom": {
+        "masterSha256": "da8b57ef8ecf518126073e17ea2c71231cd9465caf63f5362e2eab6db8a58918",
+        "operation": "lossless-1024-rgba-slice-from-9600x7200-master-with-nearest-edge-padding",
+        "sourcePixelRect": {
+          "x": 0,
+          "y": 0,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 1,
+      "column": 2,
+      "resourcePath": "World/QdaoMaps20261102/chitao-market/chitao-market-hd4x-20261204/spring/6194cf77fef2eb9ef710b4d99a32b8830d5f01e0398f17953d0332d688af8339/tiles/r01_c02",
+      "sha256": "3591e7ea30a434210185f05ba2cebc0f0e36c09877c72147f54a8083eae07eb5",
+      "bytes": 1478736,
+      "derivedFrom": {
+        "masterSha256": "da8b57ef8ecf518126073e17ea2c71231cd9465caf63f5362e2eab6db8a58918",
+        "operation": "lossless-1024-rgba-slice-from-9600x7200-master-with-nearest-edge-padding",
+        "sourcePixelRect": {
+          "x": 1024,
+          "y": 0,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 1,
+      "column": 3,
+      "resourcePath": "World/QdaoMaps20261102/chitao-market/chitao-market-hd4x-20261204/spring/6194cf77fef2eb9ef710b4d99a32b8830d5f01e0398f17953d0332d688af8339/tiles/r01_c03",
+      "sha256": "f6486573ec25bce05f80cb1ccd6e539ed5f75ec70e643943293424ce02c573ca",
+      "bytes": 1865287,
+      "derivedFrom": {
+        "masterSha256": "da8b57ef8ecf518126073e17ea2c71231cd9465caf63f5362e2eab6db8a58918",
+        "operation": "lossless-1024-rgba-slice-from-9600x7200-master-with-nearest-edge-padding",
+        "sourcePixelRect": {
+          "x": 2048,
+          "y": 0,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 1,
+      "column": 4,
+      "resourcePath": "World/QdaoMaps20261102/chitao-market/chitao-market-hd4x-20261204/spring/6194cf77fef2eb9ef710b4d99a32b8830d5f01e0398f17953d0332d688af8339/tiles/r01_c04",
+      "sha256": "12a0955132cfbfddd6b4f7917ffa64fbb1f7e8d701fd6181ca293831507eacf6",
+      "bytes": 1833119,
+      "derivedFrom": {
+        "masterSha256": "da8b57ef8ecf518126073e17ea2c71231cd9465caf63f5362e2eab6db8a58918",
+        "operation": "lossless-1024-rgba-slice-from-9600x7200-master-with-nearest-edge-padding",
+        "sourcePixelRect": {
+          "x": 3072,
+          "y": 0,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 1,
+      "column": 5,
+      "resourcePath": "World/QdaoMaps20261102/chitao-market/chitao-market-hd4x-20261204/spring/6194cf77fef2eb9ef710b4d99a32b8830d5f01e0398f17953d0332d688af8339/tiles/r01_c05",
+      "sha256": "b7a7d8e379ddfe1444e252000fbd97c1d010cb9204e366e50af84387e6a4155f",
+      "bytes": 1637100,
+      "derivedFrom": {
+        "masterSha256": "da8b57ef8ecf518126073e17ea2c71231cd9465caf63f5362e2eab6db8a58918",
+        "operation": "lossless-1024-rgba-slice-from-9600x7200-master-with-nearest-edge-padding",
+        "sourcePixelRect": {
+          "x": 4096,
+          "y": 0,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 1,
+      "column": 6,
+      "resourcePath": "World/QdaoMaps20261102/chitao-market/chitao-market-hd4x-20261204/spring/6194cf77fef2eb9ef710b4d99a32b8830d5f01e0398f17953d0332d688af8339/tiles/r01_c06",
+      "sha256": "0f9599907fde70777e6a58fd8992afe65fdb03db643dc7701a4dbdb74b398c50",
+      "bytes": 1544466,
+      "derivedFrom": {
+        "masterSha256": "da8b57ef8ecf518126073e17ea2c71231cd9465caf63f5362e2eab6db8a58918",
+        "operation": "lossless-1024-rgba-slice-from-9600x7200-master-with-nearest-edge-padding",
+        "sourcePixelRect": {
+          "x": 5120,
+          "y": 0,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 1,
+      "column": 7,
+      "resourcePath": "World/QdaoMaps20261102/chitao-market/chitao-market-hd4x-20261204/spring/6194cf77fef2eb9ef710b4d99a32b8830d5f01e0398f17953d0332d688af8339/tiles/r01_c07",
+      "sha256": "4ed9e424957fb9c747407c1a7ddfbbbb2771b9e88268752b1c29fef4fa231c17",
+      "bytes": 1948730,
+      "derivedFrom": {
+        "masterSha256": "da8b57ef8ecf518126073e17ea2c71231cd9465caf63f5362e2eab6db8a58918",
+        "operation": "lossless-1024-rgba-slice-from-9600x7200-master-with-nearest-edge-padding",
+        "sourcePixelRect": {
+          "x": 6144,
+          "y": 0,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 1,
+      "column": 8,
+      "resourcePath": "World/QdaoMaps20261102/chitao-market/chitao-market-hd4x-20261204/spring/6194cf77fef2eb9ef710b4d99a32b8830d5f01e0398f17953d0332d688af8339/tiles/r01_c08",
+      "sha256": "1f1f070128d79a29a348f7f2a9dcfcf5c014fd51ca58b7a06e9e48f81bf694cb",
+      "bytes": 1640020,
+      "derivedFrom": {
+        "masterSha256": "da8b57ef8ecf518126073e17ea2c71231cd9465caf63f5362e2eab6db8a58918",
+        "operation": "lossless-1024-rgba-slice-from-9600x7200-master-with-nearest-edge-padding",
+        "sourcePixelRect": {
+          "x": 7168,
+          "y": 0,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 1,
+      "column": 9,
+      "resourcePath": "World/QdaoMaps20261102/chitao-market/chitao-market-hd4x-20261204/spring/6194cf77fef2eb9ef710b4d99a32b8830d5f01e0398f17953d0332d688af8339/tiles/r01_c09",
+      "sha256": "6f8106270f007f7bb6eed4c0e043dd594e0b2015c034640c704d731e1b313377",
+      "bytes": 1198887,
+      "derivedFrom": {
+        "masterSha256": "da8b57ef8ecf518126073e17ea2c71231cd9465caf63f5362e2eab6db8a58918",
+        "operation": "lossless-1024-rgba-slice-from-9600x7200-master-with-nearest-edge-padding",
+        "sourcePixelRect": {
+          "x": 8192,
+          "y": 0,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 1,
+      "column": 10,
+      "resourcePath": "World/QdaoMaps20261102/chitao-market/chitao-market-hd4x-20261204/spring/6194cf77fef2eb9ef710b4d99a32b8830d5f01e0398f17953d0332d688af8339/tiles/r01_c10",
+      "sha256": "1094b281238d27ffe78fac822333df6bb2d776b4b0a34d6e488403392fcfad33",
+      "bytes": 5109,
+      "derivedFrom": {
+        "masterSha256": "da8b57ef8ecf518126073e17ea2c71231cd9465caf63f5362e2eab6db8a58918",
+        "operation": "lossless-1024-rgba-slice-from-9600x7200-master-with-nearest-edge-padding",
+        "sourcePixelRect": {
+          "x": 9216,
+          "y": 0,
+          "width": 384,
+          "height": 1024
+        },
+        "effectivePixels": 393216,
+        "paddingPixels": 655360
+      }
+    },
+    {
+      "row": 2,
+      "column": 1,
+      "resourcePath": "World/QdaoMaps20261102/chitao-market/chitao-market-hd4x-20261204/spring/6194cf77fef2eb9ef710b4d99a32b8830d5f01e0398f17953d0332d688af8339/tiles/r02_c01",
+      "sha256": "85fbd598193b4c78e46a580467c3236d6821fc89c26c4af890bfab58c60c1f84",
+      "bytes": 1400250,
+      "derivedFrom": {
+        "masterSha256": "da8b57ef8ecf518126073e17ea2c71231cd9465caf63f5362e2eab6db8a58918",
+        "operation": "lossless-1024-rgba-slice-from-9600x7200-master-with-nearest-edge-padding",
+        "sourcePixelRect": {
+          "x": 0,
+          "y": 1024,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 2,
+      "column": 2,
+      "resourcePath": "World/QdaoMaps20261102/chitao-market/chitao-market-hd4x-20261204/spring/6194cf77fef2eb9ef710b4d99a32b8830d5f01e0398f17953d0332d688af8339/tiles/r02_c02",
+      "sha256": "0a2ec383e10f933d5cd95344466b95fd402a55c21d1c962ce600f63d23f5d283",
+      "bytes": 2068603,
+      "derivedFrom": {
+        "masterSha256": "da8b57ef8ecf518126073e17ea2c71231cd9465caf63f5362e2eab6db8a58918",
+        "operation": "lossless-1024-rgba-slice-from-9600x7200-master-with-nearest-edge-padding",
+        "sourcePixelRect": {
+          "x": 1024,
+          "y": 1024,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 2,
+      "column": 3,
+      "resourcePath": "World/QdaoMaps20261102/chitao-market/chitao-market-hd4x-20261204/spring/6194cf77fef2eb9ef710b4d99a32b8830d5f01e0398f17953d0332d688af8339/tiles/r02_c03",
+      "sha256": "e6c024e39c646178c72818d7c5f6629b26f2eaf46d4c142cabc15c636dc23177",
+      "bytes": 2043682,
+      "derivedFrom": {
+        "masterSha256": "da8b57ef8ecf518126073e17ea2c71231cd9465caf63f5362e2eab6db8a58918",
+        "operation": "lossless-1024-rgba-slice-from-9600x7200-master-with-nearest-edge-padding",
+        "sourcePixelRect": {
+          "x": 2048,
+          "y": 1024,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 2,
+      "column": 4,
+      "resourcePath": "World/QdaoMaps20261102/chitao-market/chitao-market-hd4x-20261204/spring/6194cf77fef2eb9ef710b4d99a32b8830d5f01e0398f17953d0332d688af8339/tiles/r02_c04",
+      "sha256": "4188978ba24ac13ea8b3e21e867e02003f54044da38995dbce37706458b79bd2",
+      "bytes": 1938683,
+      "derivedFrom": {
+        "masterSha256": "da8b57ef8ecf518126073e17ea2c71231cd9465caf63f5362e2eab6db8a58918",
+        "operation": "lossless-1024-rgba-slice-from-9600x7200-master-with-nearest-edge-padding",
+        "sourcePixelRect": {
+          "x": 3072,
+          "y": 1024,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 2,
+      "column": 5,
+      "resourcePath": "World/QdaoMaps20261102/chitao-market/chitao-market-hd4x-20261204/spring/6194cf77fef2eb9ef710b4d99a32b8830d5f01e0398f17953d0332d688af8339/tiles/r02_c05",
+      "sha256": "ecff244abce0c292ecb8492e071ac21633f498c7835de0948fd987792f23f75f",
+      "bytes": 2015141,
+      "derivedFrom": {
+        "masterSha256": "da8b57ef8ecf518126073e17ea2c71231cd9465caf63f5362e2eab6db8a58918",
+        "operation": "lossless-1024-rgba-slice-from-9600x7200-master-with-nearest-edge-padding",
+        "sourcePixelRect": {
+          "x": 4096,
+          "y": 1024,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 2,
+      "column": 6,
+      "resourcePath": "World/QdaoMaps20261102/chitao-market/chitao-market-hd4x-20261204/spring/6194cf77fef2eb9ef710b4d99a32b8830d5f01e0398f17953d0332d688af8339/tiles/r02_c06",
+      "sha256": "33442c702dd1812e19cfb183188d63122523e83ae13d655930be0f62399a95d3",
+      "bytes": 2011853,
+      "derivedFrom": {
+        "masterSha256": "da8b57ef8ecf518126073e17ea2c71231cd9465caf63f5362e2eab6db8a58918",
+        "operation": "lossless-1024-rgba-slice-from-9600x7200-master-with-nearest-edge-padding",
+        "sourcePixelRect": {
+          "x": 5120,
+          "y": 1024,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 2,
+      "column": 7,
+      "resourcePath": "World/QdaoMaps20261102/chitao-market/chitao-market-hd4x-20261204/spring/6194cf77fef2eb9ef710b4d99a32b8830d5f01e0398f17953d0332d688af8339/tiles/r02_c07",
+      "sha256": "e69792438f7ba3210d99c394181200259385314ea826758eb33ce61826cd6fbd",
+      "bytes": 2071199,
+      "derivedFrom": {
+        "masterSha256": "da8b57ef8ecf518126073e17ea2c71231cd9465caf63f5362e2eab6db8a58918",
+        "operation": "lossless-1024-rgba-slice-from-9600x7200-master-with-nearest-edge-padding",
+        "sourcePixelRect": {
+          "x": 6144,
+          "y": 1024,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 2,
+      "column": 8,
+      "resourcePath": "World/QdaoMaps20261102/chitao-market/chitao-market-hd4x-20261204/spring/6194cf77fef2eb9ef710b4d99a32b8830d5f01e0398f17953d0332d688af8339/tiles/r02_c08",
+      "sha256": "0baef7de101b171762248d2ec22847f6aa5fea3cd61935714dad1757bd21edd2",
+      "bytes": 2065442,
+      "derivedFrom": {
+        "masterSha256": "da8b57ef8ecf518126073e17ea2c71231cd9465caf63f5362e2eab6db8a58918",
+        "operation": "lossless-1024-rgba-slice-from-9600x7200-master-with-nearest-edge-padding",
+        "sourcePixelRect": {
+          "x": 7168,
+          "y": 1024,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 2,
+      "column": 9,
+      "resourcePath": "World/QdaoMaps20261102/chitao-market/chitao-market-hd4x-20261204/spring/6194cf77fef2eb9ef710b4d99a32b8830d5f01e0398f17953d0332d688af8339/tiles/r02_c09",
+      "sha256": "c1ce1d2ea1d12b2f8ac78d8949aae5930054afed1539af50d7644a7cb8bc6603",
+      "bytes": 2026882,
+      "derivedFrom": {
+        "masterSha256": "da8b57ef8ecf518126073e17ea2c71231cd9465caf63f5362e2eab6db8a58918",
+        "operation": "lossless-1024-rgba-slice-from-9600x7200-master-with-nearest-edge-padding",
+        "sourcePixelRect": {
+          "x": 8192,
+          "y": 1024,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 2,
+      "column": 10,
+      "resourcePath": "World/QdaoMaps20261102/chitao-market/chitao-market-hd4x-20261204/spring/6194cf77fef2eb9ef710b4d99a32b8830d5f01e0398f17953d0332d688af8339/tiles/r02_c10",
+      "sha256": "73391e841fe0d6d7d5bb84efc146ffdf3d9df20c08c7967aac87ef3831880960",
+      "bytes": 185698,
+      "derivedFrom": {
+        "masterSha256": "da8b57ef8ecf518126073e17ea2c71231cd9465caf63f5362e2eab6db8a58918",
+        "operation": "lossless-1024-rgba-slice-from-9600x7200-master-with-nearest-edge-padding",
+        "sourcePixelRect": {
+          "x": 9216,
+          "y": 1024,
+          "width": 384,
+          "height": 1024
+        },
+        "effectivePixels": 393216,
+        "paddingPixels": 655360
+      }
+    },
+    {
+      "row": 3,
+      "column": 1,
+      "resourcePath": "World/QdaoMaps20261102/chitao-market/chitao-market-hd4x-20261204/spring/6194cf77fef2eb9ef710b4d99a32b8830d5f01e0398f17953d0332d688af8339/tiles/r03_c01",
+      "sha256": "96ad01b28a78e712cf5514be146272c7190ad3d189a9650663aa89b699277063",
+      "bytes": 1953589,
+      "derivedFrom": {
+        "masterSha256": "da8b57ef8ecf518126073e17ea2c71231cd9465caf63f5362e2eab6db8a58918",
+        "operation": "lossless-1024-rgba-slice-from-9600x7200-master-with-nearest-edge-padding",
+        "sourcePixelRect": {
+          "x": 0,
+          "y": 2048,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 3,
+      "column": 2,
+      "resourcePath": "World/QdaoMaps20261102/chitao-market/chitao-market-hd4x-20261204/spring/6194cf77fef2eb9ef710b4d99a32b8830d5f01e0398f17953d0332d688af8339/tiles/r03_c02",
+      "sha256": "d4454ea97ff2b49e0d61c9b12980137ce3ac41b2df9444c8271d3353e256486a",
+      "bytes": 2143837,
+      "derivedFrom": {
+        "masterSha256": "da8b57ef8ecf518126073e17ea2c71231cd9465caf63f5362e2eab6db8a58918",
+        "operation": "lossless-1024-rgba-slice-from-9600x7200-master-with-nearest-edge-padding",
+        "sourcePixelRect": {
+          "x": 1024,
+          "y": 2048,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 3,
+      "column": 3,
+      "resourcePath": "World/QdaoMaps20261102/chitao-market/chitao-market-hd4x-20261204/spring/6194cf77fef2eb9ef710b4d99a32b8830d5f01e0398f17953d0332d688af8339/tiles/r03_c03",
+      "sha256": "cf5699b96d7e5eaad5817d891542026d511c956bc7bd84c3684042d072344f88",
+      "bytes": 2012181,
+      "derivedFrom": {
+        "masterSha256": "da8b57ef8ecf518126073e17ea2c71231cd9465caf63f5362e2eab6db8a58918",
+        "operation": "lossless-1024-rgba-slice-from-9600x7200-master-with-nearest-edge-padding",
+        "sourcePixelRect": {
+          "x": 2048,
+          "y": 2048,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 3,
+      "column": 4,
+      "resourcePath": "World/QdaoMaps20261102/chitao-market/chitao-market-hd4x-20261204/spring/6194cf77fef2eb9ef710b4d99a32b8830d5f01e0398f17953d0332d688af8339/tiles/r03_c04",
+      "sha256": "5378b89d5022ef3914c10272e78082b71359c37fe0636ff0f979823957bb64a7",
+      "bytes": 2070199,
+      "derivedFrom": {
+        "masterSha256": "da8b57ef8ecf518126073e17ea2c71231cd9465caf63f5362e2eab6db8a58918",
+        "operation": "lossless-1024-rgba-slice-from-9600x7200-master-with-nearest-edge-padding",
+        "sourcePixelRect": {
+          "x": 3072,
+          "y": 2048,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 3,
+      "column": 5,
+      "resourcePath": "World/QdaoMaps20261102/chitao-market/chitao-market-hd4x-20261204/spring/6194cf77fef2eb9ef710b4d99a32b8830d5f01e0398f17953d0332d688af8339/tiles/r03_c05",
+      "sha256": "87e2c444baa4dd4bdc4f8e05f1e4845642d909b2ef4b096b15ce924b0de6493c",
+      "bytes": 1876207,
+      "derivedFrom": {
+        "masterSha256": "da8b57ef8ecf518126073e17ea2c71231cd9465caf63f5362e2eab6db8a58918",
+        "operation": "lossless-1024-rgba-slice-from-9600x7200-master-with-nearest-edge-padding",
+        "sourcePixelRect": {
+          "x": 4096,
+          "y": 2048,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 3,
+      "column": 6,
+      "resourcePath": "World/QdaoMaps20261102/chitao-market/chitao-market-hd4x-20261204/spring/6194cf77fef2eb9ef710b4d99a32b8830d5f01e0398f17953d0332d688af8339/tiles/r03_c06",
+      "sha256": "80edd2e20ffb7702c20507d36b9ccde767323045eb43166b6dd94208eda63198",
+      "bytes": 2020936,
+      "derivedFrom": {
+        "masterSha256": "da8b57ef8ecf518126073e17ea2c71231cd9465caf63f5362e2eab6db8a58918",
+        "operation": "lossless-1024-rgba-slice-from-9600x7200-master-with-nearest-edge-padding",
+        "sourcePixelRect": {
+          "x": 5120,
+          "y": 2048,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 3,
+      "column": 7,
+      "resourcePath": "World/QdaoMaps20261102/chitao-market/chitao-market-hd4x-20261204/spring/6194cf77fef2eb9ef710b4d99a32b8830d5f01e0398f17953d0332d688af8339/tiles/r03_c07",
+      "sha256": "631636a1edf75c98937091dffd421de20b7de1a67df1a1620fc91b4794fbda09",
+      "bytes": 2012476,
+      "derivedFrom": {
+        "masterSha256": "da8b57ef8ecf518126073e17ea2c71231cd9465caf63f5362e2eab6db8a58918",
+        "operation": "lossless-1024-rgba-slice-from-9600x7200-master-with-nearest-edge-padding",
+        "sourcePixelRect": {
+          "x": 6144,
+          "y": 2048,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 3,
+      "column": 8,
+      "resourcePath": "World/QdaoMaps20261102/chitao-market/chitao-market-hd4x-20261204/spring/6194cf77fef2eb9ef710b4d99a32b8830d5f01e0398f17953d0332d688af8339/tiles/r03_c08",
+      "sha256": "b56df6bd40b80e62b52c4e67a319858a2cf797dea4340b5177493cc527b83b95",
+      "bytes": 2009649,
+      "derivedFrom": {
+        "masterSha256": "da8b57ef8ecf518126073e17ea2c71231cd9465caf63f5362e2eab6db8a58918",
+        "operation": "lossless-1024-rgba-slice-from-9600x7200-master-with-nearest-edge-padding",
+        "sourcePixelRect": {
+          "x": 7168,
+          "y": 2048,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 3,
+      "column": 9,
+      "resourcePath": "World/QdaoMaps20261102/chitao-market/chitao-market-hd4x-20261204/spring/6194cf77fef2eb9ef710b4d99a32b8830d5f01e0398f17953d0332d688af8339/tiles/r03_c09",
+      "sha256": "cc910fadc2621a404fc3877014b6a7c5d0da7039a3811c50cb060b0e474d0e39",
+      "bytes": 2097883,
+      "derivedFrom": {
+        "masterSha256": "da8b57ef8ecf518126073e17ea2c71231cd9465caf63f5362e2eab6db8a58918",
+        "operation": "lossless-1024-rgba-slice-from-9600x7200-master-with-nearest-edge-padding",
+        "sourcePixelRect": {
+          "x": 8192,
+          "y": 2048,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 3,
+      "column": 10,
+      "resourcePath": "World/QdaoMaps20261102/chitao-market/chitao-market-hd4x-20261204/spring/6194cf77fef2eb9ef710b4d99a32b8830d5f01e0398f17953d0332d688af8339/tiles/r03_c10",
+      "sha256": "9fc61f17601bf94b9c703b50e558379955eefda065929a0a141d71d8bff0a3be",
+      "bytes": 661952,
+      "derivedFrom": {
+        "masterSha256": "da8b57ef8ecf518126073e17ea2c71231cd9465caf63f5362e2eab6db8a58918",
+        "operation": "lossless-1024-rgba-slice-from-9600x7200-master-with-nearest-edge-padding",
+        "sourcePixelRect": {
+          "x": 9216,
+          "y": 2048,
+          "width": 384,
+          "height": 1024
+        },
+        "effectivePixels": 393216,
+        "paddingPixels": 655360
+      }
+    },
+    {
+      "row": 4,
+      "column": 1,
+      "resourcePath": "World/QdaoMaps20261102/chitao-market/chitao-market-hd4x-20261204/spring/6194cf77fef2eb9ef710b4d99a32b8830d5f01e0398f17953d0332d688af8339/tiles/r04_c01",
+      "sha256": "0f034fa22b7cedc5b80cf2b2d3b17520a7638439e994ec4bd098781f70cab1bb",
+      "bytes": 1928453,
+      "derivedFrom": {
+        "masterSha256": "da8b57ef8ecf518126073e17ea2c71231cd9465caf63f5362e2eab6db8a58918",
+        "operation": "lossless-1024-rgba-slice-from-9600x7200-master-with-nearest-edge-padding",
+        "sourcePixelRect": {
+          "x": 0,
+          "y": 3072,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 4,
+      "column": 2,
+      "resourcePath": "World/QdaoMaps20261102/chitao-market/chitao-market-hd4x-20261204/spring/6194cf77fef2eb9ef710b4d99a32b8830d5f01e0398f17953d0332d688af8339/tiles/r04_c02",
+      "sha256": "fe97c25b05d06f9474dbb15bf54a6cf97f2c375af5af9989a967ae333dce6b1c",
+      "bytes": 1837892,
+      "derivedFrom": {
+        "masterSha256": "da8b57ef8ecf518126073e17ea2c71231cd9465caf63f5362e2eab6db8a58918",
+        "operation": "lossless-1024-rgba-slice-from-9600x7200-master-with-nearest-edge-padding",
+        "sourcePixelRect": {
+          "x": 1024,
+          "y": 3072,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 4,
+      "column": 3,
+      "resourcePath": "World/QdaoMaps20261102/chitao-market/chitao-market-hd4x-20261204/spring/6194cf77fef2eb9ef710b4d99a32b8830d5f01e0398f17953d0332d688af8339/tiles/r04_c03",
+      "sha256": "519c5fa72bfdfed8a02b88108320b56bb80ad802bb55bd826e54ce0b50292df5",
+      "bytes": 1900733,
+      "derivedFrom": {
+        "masterSha256": "da8b57ef8ecf518126073e17ea2c71231cd9465caf63f5362e2eab6db8a58918",
+        "operation": "lossless-1024-rgba-slice-from-9600x7200-master-with-nearest-edge-padding",
+        "sourcePixelRect": {
+          "x": 2048,
+          "y": 3072,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 4,
+      "column": 4,
+      "resourcePath": "World/QdaoMaps20261102/chitao-market/chitao-market-hd4x-20261204/spring/6194cf77fef2eb9ef710b4d99a32b8830d5f01e0398f17953d0332d688af8339/tiles/r04_c04",
+      "sha256": "6fa45b5a25244f59a38d7a025a8b5dd04e5d544a17e98a26e0eaa01a63c2d8cd",
+      "bytes": 2135227,
+      "derivedFrom": {
+        "masterSha256": "da8b57ef8ecf518126073e17ea2c71231cd9465caf63f5362e2eab6db8a58918",
+        "operation": "lossless-1024-rgba-slice-from-9600x7200-master-with-nearest-edge-padding",
+        "sourcePixelRect": {
+          "x": 3072,
+          "y": 3072,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 4,
+      "column": 5,
+      "resourcePath": "World/QdaoMaps20261102/chitao-market/chitao-market-hd4x-20261204/spring/6194cf77fef2eb9ef710b4d99a32b8830d5f01e0398f17953d0332d688af8339/tiles/r04_c05",
+      "sha256": "231c7ef784ce23b07909874a1f8a9920328d8443a5c83e03feb450cdb28cfbd0",
+      "bytes": 2024959,
+      "derivedFrom": {
+        "masterSha256": "da8b57ef8ecf518126073e17ea2c71231cd9465caf63f5362e2eab6db8a58918",
+        "operation": "lossless-1024-rgba-slice-from-9600x7200-master-with-nearest-edge-padding",
+        "sourcePixelRect": {
+          "x": 4096,
+          "y": 3072,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 4,
+      "column": 6,
+      "resourcePath": "World/QdaoMaps20261102/chitao-market/chitao-market-hd4x-20261204/spring/6194cf77fef2eb9ef710b4d99a32b8830d5f01e0398f17953d0332d688af8339/tiles/r04_c06",
+      "sha256": "a4ac5f7348a16d1b6f5a285a4ad7a07731f06c76ac391c3a95395e421b80f00a",
+      "bytes": 2057722,
+      "derivedFrom": {
+        "masterSha256": "da8b57ef8ecf518126073e17ea2c71231cd9465caf63f5362e2eab6db8a58918",
+        "operation": "lossless-1024-rgba-slice-from-9600x7200-master-with-nearest-edge-padding",
+        "sourcePixelRect": {
+          "x": 5120,
+          "y": 3072,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 4,
+      "column": 7,
+      "resourcePath": "World/QdaoMaps20261102/chitao-market/chitao-market-hd4x-20261204/spring/6194cf77fef2eb9ef710b4d99a32b8830d5f01e0398f17953d0332d688af8339/tiles/r04_c07",
+      "sha256": "974bd67bd05537c40d82c263d40058ffc1d6cb4fd5cefe118d1283edcc29a057",
+      "bytes": 1898066,
+      "derivedFrom": {
+        "masterSha256": "da8b57ef8ecf518126073e17ea2c71231cd9465caf63f5362e2eab6db8a58918",
+        "operation": "lossless-1024-rgba-slice-from-9600x7200-master-with-nearest-edge-padding",
+        "sourcePixelRect": {
+          "x": 6144,
+          "y": 3072,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 4,
+      "column": 8,
+      "resourcePath": "World/QdaoMaps20261102/chitao-market/chitao-market-hd4x-20261204/spring/6194cf77fef2eb9ef710b4d99a32b8830d5f01e0398f17953d0332d688af8339/tiles/r04_c08",
+      "sha256": "c98cfe4dfb04debbeb65822f009e69fc87a4d10549796c3e80af510ec0ecccc8",
+      "bytes": 2063850,
+      "derivedFrom": {
+        "masterSha256": "da8b57ef8ecf518126073e17ea2c71231cd9465caf63f5362e2eab6db8a58918",
+        "operation": "lossless-1024-rgba-slice-from-9600x7200-master-with-nearest-edge-padding",
+        "sourcePixelRect": {
+          "x": 7168,
+          "y": 3072,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 4,
+      "column": 9,
+      "resourcePath": "World/QdaoMaps20261102/chitao-market/chitao-market-hd4x-20261204/spring/6194cf77fef2eb9ef710b4d99a32b8830d5f01e0398f17953d0332d688af8339/tiles/r04_c09",
+      "sha256": "f2dc598954df5ceb4209deaf9d2c2c06e2e9209d540fac2340f5c0fe89b5f1e7",
+      "bytes": 1841495,
+      "derivedFrom": {
+        "masterSha256": "da8b57ef8ecf518126073e17ea2c71231cd9465caf63f5362e2eab6db8a58918",
+        "operation": "lossless-1024-rgba-slice-from-9600x7200-master-with-nearest-edge-padding",
+        "sourcePixelRect": {
+          "x": 8192,
+          "y": 3072,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 4,
+      "column": 10,
+      "resourcePath": "World/QdaoMaps20261102/chitao-market/chitao-market-hd4x-20261204/spring/6194cf77fef2eb9ef710b4d99a32b8830d5f01e0398f17953d0332d688af8339/tiles/r04_c10",
+      "sha256": "ce8cd38b6850dfa6c9bbd951ac0436518377be5f8ee9a2f265258ff9fe206cf1",
+      "bytes": 745224,
+      "derivedFrom": {
+        "masterSha256": "da8b57ef8ecf518126073e17ea2c71231cd9465caf63f5362e2eab6db8a58918",
+        "operation": "lossless-1024-rgba-slice-from-9600x7200-master-with-nearest-edge-padding",
+        "sourcePixelRect": {
+          "x": 9216,
+          "y": 3072,
+          "width": 384,
+          "height": 1024
+        },
+        "effectivePixels": 393216,
+        "paddingPixels": 655360
+      }
+    },
+    {
+      "row": 5,
+      "column": 1,
+      "resourcePath": "World/QdaoMaps20261102/chitao-market/chitao-market-hd4x-20261204/spring/6194cf77fef2eb9ef710b4d99a32b8830d5f01e0398f17953d0332d688af8339/tiles/r05_c01",
+      "sha256": "cec2ad246462c2cb7d91e52059a1ea42a753b4a5107167055d7f3d994b26a535",
+      "bytes": 2163028,
+      "derivedFrom": {
+        "masterSha256": "da8b57ef8ecf518126073e17ea2c71231cd9465caf63f5362e2eab6db8a58918",
+        "operation": "lossless-1024-rgba-slice-from-9600x7200-master-with-nearest-edge-padding",
+        "sourcePixelRect": {
+          "x": 0,
+          "y": 4096,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 5,
+      "column": 2,
+      "resourcePath": "World/QdaoMaps20261102/chitao-market/chitao-market-hd4x-20261204/spring/6194cf77fef2eb9ef710b4d99a32b8830d5f01e0398f17953d0332d688af8339/tiles/r05_c02",
+      "sha256": "51dc322a9d2a7dc2cf1a67253e8a4d81e3f3961c5e0079d84ba06382b55a54ad",
+      "bytes": 1792848,
+      "derivedFrom": {
+        "masterSha256": "da8b57ef8ecf518126073e17ea2c71231cd9465caf63f5362e2eab6db8a58918",
+        "operation": "lossless-1024-rgba-slice-from-9600x7200-master-with-nearest-edge-padding",
+        "sourcePixelRect": {
+          "x": 1024,
+          "y": 4096,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 5,
+      "column": 3,
+      "resourcePath": "World/QdaoMaps20261102/chitao-market/chitao-market-hd4x-20261204/spring/6194cf77fef2eb9ef710b4d99a32b8830d5f01e0398f17953d0332d688af8339/tiles/r05_c03",
+      "sha256": "edf87205c57389cb116f789b8d12dfc78da02b77ecbf448df7443a1ab8e693a8",
+      "bytes": 1753354,
+      "derivedFrom": {
+        "masterSha256": "da8b57ef8ecf518126073e17ea2c71231cd9465caf63f5362e2eab6db8a58918",
+        "operation": "lossless-1024-rgba-slice-from-9600x7200-master-with-nearest-edge-padding",
+        "sourcePixelRect": {
+          "x": 2048,
+          "y": 4096,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 5,
+      "column": 4,
+      "resourcePath": "World/QdaoMaps20261102/chitao-market/chitao-market-hd4x-20261204/spring/6194cf77fef2eb9ef710b4d99a32b8830d5f01e0398f17953d0332d688af8339/tiles/r05_c04",
+      "sha256": "867b30b566a6dda0399cefc28f8afca2d87feefcfd804abdb867f11a73ded28a",
+      "bytes": 1629528,
+      "derivedFrom": {
+        "masterSha256": "da8b57ef8ecf518126073e17ea2c71231cd9465caf63f5362e2eab6db8a58918",
+        "operation": "lossless-1024-rgba-slice-from-9600x7200-master-with-nearest-edge-padding",
+        "sourcePixelRect": {
+          "x": 3072,
+          "y": 4096,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 5,
+      "column": 5,
+      "resourcePath": "World/QdaoMaps20261102/chitao-market/chitao-market-hd4x-20261204/spring/6194cf77fef2eb9ef710b4d99a32b8830d5f01e0398f17953d0332d688af8339/tiles/r05_c05",
+      "sha256": "3bbafee551feee5d2f118089004754fef133c5990ddb6611e3b4c036716f551f",
+      "bytes": 1648503,
+      "derivedFrom": {
+        "masterSha256": "da8b57ef8ecf518126073e17ea2c71231cd9465caf63f5362e2eab6db8a58918",
+        "operation": "lossless-1024-rgba-slice-from-9600x7200-master-with-nearest-edge-padding",
+        "sourcePixelRect": {
+          "x": 4096,
+          "y": 4096,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 5,
+      "column": 6,
+      "resourcePath": "World/QdaoMaps20261102/chitao-market/chitao-market-hd4x-20261204/spring/6194cf77fef2eb9ef710b4d99a32b8830d5f01e0398f17953d0332d688af8339/tiles/r05_c06",
+      "sha256": "0709a7714d2087639c8ed71a861e849050031fbd228ec26e5b07618576cb48e9",
+      "bytes": 1714026,
+      "derivedFrom": {
+        "masterSha256": "da8b57ef8ecf518126073e17ea2c71231cd9465caf63f5362e2eab6db8a58918",
+        "operation": "lossless-1024-rgba-slice-from-9600x7200-master-with-nearest-edge-padding",
+        "sourcePixelRect": {
+          "x": 5120,
+          "y": 4096,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 5,
+      "column": 7,
+      "resourcePath": "World/QdaoMaps20261102/chitao-market/chitao-market-hd4x-20261204/spring/6194cf77fef2eb9ef710b4d99a32b8830d5f01e0398f17953d0332d688af8339/tiles/r05_c07",
+      "sha256": "94d77e8b8a381cb7be9ac3a93f208d4dddd6d7ed79c7920c795720d5e8f1c056",
+      "bytes": 1625349,
+      "derivedFrom": {
+        "masterSha256": "da8b57ef8ecf518126073e17ea2c71231cd9465caf63f5362e2eab6db8a58918",
+        "operation": "lossless-1024-rgba-slice-from-9600x7200-master-with-nearest-edge-padding",
+        "sourcePixelRect": {
+          "x": 6144,
+          "y": 4096,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 5,
+      "column": 8,
+      "resourcePath": "World/QdaoMaps20261102/chitao-market/chitao-market-hd4x-20261204/spring/6194cf77fef2eb9ef710b4d99a32b8830d5f01e0398f17953d0332d688af8339/tiles/r05_c08",
+      "sha256": "af84fbee4f238a12e3377463a20b56e1aebfc9ab46312a6031eabbd1f0dc95cd",
+      "bytes": 1828744,
+      "derivedFrom": {
+        "masterSha256": "da8b57ef8ecf518126073e17ea2c71231cd9465caf63f5362e2eab6db8a58918",
+        "operation": "lossless-1024-rgba-slice-from-9600x7200-master-with-nearest-edge-padding",
+        "sourcePixelRect": {
+          "x": 7168,
+          "y": 4096,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 5,
+      "column": 9,
+      "resourcePath": "World/QdaoMaps20261102/chitao-market/chitao-market-hd4x-20261204/spring/6194cf77fef2eb9ef710b4d99a32b8830d5f01e0398f17953d0332d688af8339/tiles/r05_c09",
+      "sha256": "dbf448fd650d5eb4e8e2416e58b642db9ece5af082ecfc789563e6fc2e90edab",
+      "bytes": 2004485,
+      "derivedFrom": {
+        "masterSha256": "da8b57ef8ecf518126073e17ea2c71231cd9465caf63f5362e2eab6db8a58918",
+        "operation": "lossless-1024-rgba-slice-from-9600x7200-master-with-nearest-edge-padding",
+        "sourcePixelRect": {
+          "x": 8192,
+          "y": 4096,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 5,
+      "column": 10,
+      "resourcePath": "World/QdaoMaps20261102/chitao-market/chitao-market-hd4x-20261204/spring/6194cf77fef2eb9ef710b4d99a32b8830d5f01e0398f17953d0332d688af8339/tiles/r05_c10",
+      "sha256": "ff82809ef78423b4de04c06a9577d8393271bc987556654ab5d532b9c04ed52f",
+      "bytes": 870178,
+      "derivedFrom": {
+        "masterSha256": "da8b57ef8ecf518126073e17ea2c71231cd9465caf63f5362e2eab6db8a58918",
+        "operation": "lossless-1024-rgba-slice-from-9600x7200-master-with-nearest-edge-padding",
+        "sourcePixelRect": {
+          "x": 9216,
+          "y": 4096,
+          "width": 384,
+          "height": 1024
+        },
+        "effectivePixels": 393216,
+        "paddingPixels": 655360
+      }
+    },
+    {
+      "row": 6,
+      "column": 1,
+      "resourcePath": "World/QdaoMaps20261102/chitao-market/chitao-market-hd4x-20261204/spring/6194cf77fef2eb9ef710b4d99a32b8830d5f01e0398f17953d0332d688af8339/tiles/r06_c01",
+      "sha256": "cf089a63dfa301202da32a8306533c711ef9ce1c1e106b9438bae006de1b8566",
+      "bytes": 2002394,
+      "derivedFrom": {
+        "masterSha256": "da8b57ef8ecf518126073e17ea2c71231cd9465caf63f5362e2eab6db8a58918",
+        "operation": "lossless-1024-rgba-slice-from-9600x7200-master-with-nearest-edge-padding",
+        "sourcePixelRect": {
+          "x": 0,
+          "y": 5120,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 6,
+      "column": 2,
+      "resourcePath": "World/QdaoMaps20261102/chitao-market/chitao-market-hd4x-20261204/spring/6194cf77fef2eb9ef710b4d99a32b8830d5f01e0398f17953d0332d688af8339/tiles/r06_c02",
+      "sha256": "0639d5587c284d0976d21aafb0b602115bde19a47def3127bb295f35143f7c35",
+      "bytes": 1830980,
+      "derivedFrom": {
+        "masterSha256": "da8b57ef8ecf518126073e17ea2c71231cd9465caf63f5362e2eab6db8a58918",
+        "operation": "lossless-1024-rgba-slice-from-9600x7200-master-with-nearest-edge-padding",
+        "sourcePixelRect": {
+          "x": 1024,
+          "y": 5120,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 6,
+      "column": 3,
+      "resourcePath": "World/QdaoMaps20261102/chitao-market/chitao-market-hd4x-20261204/spring/6194cf77fef2eb9ef710b4d99a32b8830d5f01e0398f17953d0332d688af8339/tiles/r06_c03",
+      "sha256": "195cf8679af89e8ca8ed56ec01e33fa6a85ffa267930645306e8b72db6f1a91c",
+      "bytes": 1755702,
+      "derivedFrom": {
+        "masterSha256": "da8b57ef8ecf518126073e17ea2c71231cd9465caf63f5362e2eab6db8a58918",
+        "operation": "lossless-1024-rgba-slice-from-9600x7200-master-with-nearest-edge-padding",
+        "sourcePixelRect": {
+          "x": 2048,
+          "y": 5120,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 6,
+      "column": 4,
+      "resourcePath": "World/QdaoMaps20261102/chitao-market/chitao-market-hd4x-20261204/spring/6194cf77fef2eb9ef710b4d99a32b8830d5f01e0398f17953d0332d688af8339/tiles/r06_c04",
+      "sha256": "0a7557f1d41b8d274501d63d6d9733ee274dc14b19c0fb32938d4d0d642a2098",
+      "bytes": 1874295,
+      "derivedFrom": {
+        "masterSha256": "da8b57ef8ecf518126073e17ea2c71231cd9465caf63f5362e2eab6db8a58918",
+        "operation": "lossless-1024-rgba-slice-from-9600x7200-master-with-nearest-edge-padding",
+        "sourcePixelRect": {
+          "x": 3072,
+          "y": 5120,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 6,
+      "column": 5,
+      "resourcePath": "World/QdaoMaps20261102/chitao-market/chitao-market-hd4x-20261204/spring/6194cf77fef2eb9ef710b4d99a32b8830d5f01e0398f17953d0332d688af8339/tiles/r06_c05",
+      "sha256": "a8e253106a874e5b44b70ac7aaa600cf5951aea2b3ec79d6304f1f20167a2044",
+      "bytes": 1635758,
+      "derivedFrom": {
+        "masterSha256": "da8b57ef8ecf518126073e17ea2c71231cd9465caf63f5362e2eab6db8a58918",
+        "operation": "lossless-1024-rgba-slice-from-9600x7200-master-with-nearest-edge-padding",
+        "sourcePixelRect": {
+          "x": 4096,
+          "y": 5120,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 6,
+      "column": 6,
+      "resourcePath": "World/QdaoMaps20261102/chitao-market/chitao-market-hd4x-20261204/spring/6194cf77fef2eb9ef710b4d99a32b8830d5f01e0398f17953d0332d688af8339/tiles/r06_c06",
+      "sha256": "54c95fbc4131f8b00ac73e2b1dcea01b04ace0d8b02610549bc5de7371fece2f",
+      "bytes": 1830863,
+      "derivedFrom": {
+        "masterSha256": "da8b57ef8ecf518126073e17ea2c71231cd9465caf63f5362e2eab6db8a58918",
+        "operation": "lossless-1024-rgba-slice-from-9600x7200-master-with-nearest-edge-padding",
+        "sourcePixelRect": {
+          "x": 5120,
+          "y": 5120,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 6,
+      "column": 7,
+      "resourcePath": "World/QdaoMaps20261102/chitao-market/chitao-market-hd4x-20261204/spring/6194cf77fef2eb9ef710b4d99a32b8830d5f01e0398f17953d0332d688af8339/tiles/r06_c07",
+      "sha256": "c4dd9b7448592ef6755ed2dce80a01a7c51fd82e3614a412e2d1bad096f9b9c1",
+      "bytes": 1899515,
+      "derivedFrom": {
+        "masterSha256": "da8b57ef8ecf518126073e17ea2c71231cd9465caf63f5362e2eab6db8a58918",
+        "operation": "lossless-1024-rgba-slice-from-9600x7200-master-with-nearest-edge-padding",
+        "sourcePixelRect": {
+          "x": 6144,
+          "y": 5120,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 6,
+      "column": 8,
+      "resourcePath": "World/QdaoMaps20261102/chitao-market/chitao-market-hd4x-20261204/spring/6194cf77fef2eb9ef710b4d99a32b8830d5f01e0398f17953d0332d688af8339/tiles/r06_c08",
+      "sha256": "21bcfed65aebdba804c684d43eaf6164d36c332c88413d119a1528bec7893da8",
+      "bytes": 1791006,
+      "derivedFrom": {
+        "masterSha256": "da8b57ef8ecf518126073e17ea2c71231cd9465caf63f5362e2eab6db8a58918",
+        "operation": "lossless-1024-rgba-slice-from-9600x7200-master-with-nearest-edge-padding",
+        "sourcePixelRect": {
+          "x": 7168,
+          "y": 5120,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 6,
+      "column": 9,
+      "resourcePath": "World/QdaoMaps20261102/chitao-market/chitao-market-hd4x-20261204/spring/6194cf77fef2eb9ef710b4d99a32b8830d5f01e0398f17953d0332d688af8339/tiles/r06_c09",
+      "sha256": "53ada16c3b89d9789ed521fe16e5d35558b34c6b976f83582344d9032591817c",
+      "bytes": 2126893,
+      "derivedFrom": {
+        "masterSha256": "da8b57ef8ecf518126073e17ea2c71231cd9465caf63f5362e2eab6db8a58918",
+        "operation": "lossless-1024-rgba-slice-from-9600x7200-master-with-nearest-edge-padding",
+        "sourcePixelRect": {
+          "x": 8192,
+          "y": 5120,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 6,
+      "column": 10,
+      "resourcePath": "World/QdaoMaps20261102/chitao-market/chitao-market-hd4x-20261204/spring/6194cf77fef2eb9ef710b4d99a32b8830d5f01e0398f17953d0332d688af8339/tiles/r06_c10",
+      "sha256": "e235497d3f2bb343ad7c3a50f560fb4f1f3d2af8c9fd47e013532f5de965242e",
+      "bytes": 730363,
+      "derivedFrom": {
+        "masterSha256": "da8b57ef8ecf518126073e17ea2c71231cd9465caf63f5362e2eab6db8a58918",
+        "operation": "lossless-1024-rgba-slice-from-9600x7200-master-with-nearest-edge-padding",
+        "sourcePixelRect": {
+          "x": 9216,
+          "y": 5120,
+          "width": 384,
+          "height": 1024
+        },
+        "effectivePixels": 393216,
+        "paddingPixels": 655360
+      }
+    },
+    {
+      "row": 7,
+      "column": 1,
+      "resourcePath": "World/QdaoMaps20261102/chitao-market/chitao-market-hd4x-20261204/spring/6194cf77fef2eb9ef710b4d99a32b8830d5f01e0398f17953d0332d688af8339/tiles/r07_c01",
+      "sha256": "de4da1ecce154540318db69276d8d5e0e386abf0b4703a6618fbd0fab1d62cff",
+      "bytes": 1071711,
+      "derivedFrom": {
+        "masterSha256": "da8b57ef8ecf518126073e17ea2c71231cd9465caf63f5362e2eab6db8a58918",
+        "operation": "lossless-1024-rgba-slice-from-9600x7200-master-with-nearest-edge-padding",
+        "sourcePixelRect": {
+          "x": 0,
+          "y": 6144,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 7,
+      "column": 2,
+      "resourcePath": "World/QdaoMaps20261102/chitao-market/chitao-market-hd4x-20261204/spring/6194cf77fef2eb9ef710b4d99a32b8830d5f01e0398f17953d0332d688af8339/tiles/r07_c02",
+      "sha256": "4afea9ad0687cab9220a0393d3d2c47e8c7d68fe8ab792be30d87c6089030bca",
+      "bytes": 1764021,
+      "derivedFrom": {
+        "masterSha256": "da8b57ef8ecf518126073e17ea2c71231cd9465caf63f5362e2eab6db8a58918",
+        "operation": "lossless-1024-rgba-slice-from-9600x7200-master-with-nearest-edge-padding",
+        "sourcePixelRect": {
+          "x": 1024,
+          "y": 6144,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 7,
+      "column": 3,
+      "resourcePath": "World/QdaoMaps20261102/chitao-market/chitao-market-hd4x-20261204/spring/6194cf77fef2eb9ef710b4d99a32b8830d5f01e0398f17953d0332d688af8339/tiles/r07_c03",
+      "sha256": "21ba32908472839deaab5f5ce849cf4682dec75325658da23b38239f247c8d47",
+      "bytes": 1643099,
+      "derivedFrom": {
+        "masterSha256": "da8b57ef8ecf518126073e17ea2c71231cd9465caf63f5362e2eab6db8a58918",
+        "operation": "lossless-1024-rgba-slice-from-9600x7200-master-with-nearest-edge-padding",
+        "sourcePixelRect": {
+          "x": 2048,
+          "y": 6144,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 7,
+      "column": 4,
+      "resourcePath": "World/QdaoMaps20261102/chitao-market/chitao-market-hd4x-20261204/spring/6194cf77fef2eb9ef710b4d99a32b8830d5f01e0398f17953d0332d688af8339/tiles/r07_c04",
+      "sha256": "477ac5228f8acb5f6608ef359b8c674f60edf4d850c427c47d6da786712bdb6d",
+      "bytes": 1756735,
+      "derivedFrom": {
+        "masterSha256": "da8b57ef8ecf518126073e17ea2c71231cd9465caf63f5362e2eab6db8a58918",
+        "operation": "lossless-1024-rgba-slice-from-9600x7200-master-with-nearest-edge-padding",
+        "sourcePixelRect": {
+          "x": 3072,
+          "y": 6144,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 7,
+      "column": 5,
+      "resourcePath": "World/QdaoMaps20261102/chitao-market/chitao-market-hd4x-20261204/spring/6194cf77fef2eb9ef710b4d99a32b8830d5f01e0398f17953d0332d688af8339/tiles/r07_c05",
+      "sha256": "bce25796519f38020e29e0826924b5c31c48201cf07fd11b506a90640689a108",
+      "bytes": 1555234,
+      "derivedFrom": {
+        "masterSha256": "da8b57ef8ecf518126073e17ea2c71231cd9465caf63f5362e2eab6db8a58918",
+        "operation": "lossless-1024-rgba-slice-from-9600x7200-master-with-nearest-edge-padding",
+        "sourcePixelRect": {
+          "x": 4096,
+          "y": 6144,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 7,
+      "column": 6,
+      "resourcePath": "World/QdaoMaps20261102/chitao-market/chitao-market-hd4x-20261204/spring/6194cf77fef2eb9ef710b4d99a32b8830d5f01e0398f17953d0332d688af8339/tiles/r07_c06",
+      "sha256": "a51d371aa4b62f27d9305faa9581626cfb9d874e9a910f152ba72e06c93eb77c",
+      "bytes": 1696975,
+      "derivedFrom": {
+        "masterSha256": "da8b57ef8ecf518126073e17ea2c71231cd9465caf63f5362e2eab6db8a58918",
+        "operation": "lossless-1024-rgba-slice-from-9600x7200-master-with-nearest-edge-padding",
+        "sourcePixelRect": {
+          "x": 5120,
+          "y": 6144,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 7,
+      "column": 7,
+      "resourcePath": "World/QdaoMaps20261102/chitao-market/chitao-market-hd4x-20261204/spring/6194cf77fef2eb9ef710b4d99a32b8830d5f01e0398f17953d0332d688af8339/tiles/r07_c07",
+      "sha256": "14a280c8c4bd4dfd3d1b1894e4c7e16d8e8179a2cebcc1aa50ab74b24f164dfa",
+      "bytes": 1744753,
+      "derivedFrom": {
+        "masterSha256": "da8b57ef8ecf518126073e17ea2c71231cd9465caf63f5362e2eab6db8a58918",
+        "operation": "lossless-1024-rgba-slice-from-9600x7200-master-with-nearest-edge-padding",
+        "sourcePixelRect": {
+          "x": 6144,
+          "y": 6144,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 7,
+      "column": 8,
+      "resourcePath": "World/QdaoMaps20261102/chitao-market/chitao-market-hd4x-20261204/spring/6194cf77fef2eb9ef710b4d99a32b8830d5f01e0398f17953d0332d688af8339/tiles/r07_c08",
+      "sha256": "b95a938ab96dfb1239bb04611e20e24f8837bea473b57c590e61bdef0761010a",
+      "bytes": 1638149,
+      "derivedFrom": {
+        "masterSha256": "da8b57ef8ecf518126073e17ea2c71231cd9465caf63f5362e2eab6db8a58918",
+        "operation": "lossless-1024-rgba-slice-from-9600x7200-master-with-nearest-edge-padding",
+        "sourcePixelRect": {
+          "x": 7168,
+          "y": 6144,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 7,
+      "column": 9,
+      "resourcePath": "World/QdaoMaps20261102/chitao-market/chitao-market-hd4x-20261204/spring/6194cf77fef2eb9ef710b4d99a32b8830d5f01e0398f17953d0332d688af8339/tiles/r07_c09",
+      "sha256": "3f023cbf6f3a56c00c59f585968b94f30409927594cdfc9a05f3a09dc54909f6",
+      "bytes": 1474804,
+      "derivedFrom": {
+        "masterSha256": "da8b57ef8ecf518126073e17ea2c71231cd9465caf63f5362e2eab6db8a58918",
+        "operation": "lossless-1024-rgba-slice-from-9600x7200-master-with-nearest-edge-padding",
+        "sourcePixelRect": {
+          "x": 8192,
+          "y": 6144,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 7,
+      "column": 10,
+      "resourcePath": "World/QdaoMaps20261102/chitao-market/chitao-market-hd4x-20261204/spring/6194cf77fef2eb9ef710b4d99a32b8830d5f01e0398f17953d0332d688af8339/tiles/r07_c10",
+      "sha256": "83dfcfd265469aeb825ab87f3bdc9f47909bfebca81ae8ac9c58512801a80bc3",
+      "bytes": 107863,
+      "derivedFrom": {
+        "masterSha256": "da8b57ef8ecf518126073e17ea2c71231cd9465caf63f5362e2eab6db8a58918",
+        "operation": "lossless-1024-rgba-slice-from-9600x7200-master-with-nearest-edge-padding",
+        "sourcePixelRect": {
+          "x": 9216,
+          "y": 6144,
+          "width": 384,
+          "height": 1024
+        },
+        "effectivePixels": 393216,
+        "paddingPixels": 655360
+      }
+    },
+    {
+      "row": 8,
+      "column": 1,
+      "resourcePath": "World/QdaoMaps20261102/chitao-market/chitao-market-hd4x-20261204/spring/6194cf77fef2eb9ef710b4d99a32b8830d5f01e0398f17953d0332d688af8339/tiles/r08_c01",
+      "sha256": "265149d454822c2c808720c61f5a4317c0bfda56fc96598ea7b19b6ea52c5dd1",
+      "bytes": 4144,
+      "derivedFrom": {
+        "masterSha256": "da8b57ef8ecf518126073e17ea2c71231cd9465caf63f5362e2eab6db8a58918",
+        "operation": "lossless-1024-rgba-slice-from-9600x7200-master-with-nearest-edge-padding",
+        "sourcePixelRect": {
+          "x": 0,
+          "y": 7168,
+          "width": 1024,
+          "height": 32
+        },
+        "effectivePixels": 32768,
+        "paddingPixels": 1015808
+      }
+    },
+    {
+      "row": 8,
+      "column": 2,
+      "resourcePath": "World/QdaoMaps20261102/chitao-market/chitao-market-hd4x-20261204/spring/6194cf77fef2eb9ef710b4d99a32b8830d5f01e0398f17953d0332d688af8339/tiles/r08_c02",
+      "sha256": "265149d454822c2c808720c61f5a4317c0bfda56fc96598ea7b19b6ea52c5dd1",
+      "bytes": 4144,
+      "derivedFrom": {
+        "masterSha256": "da8b57ef8ecf518126073e17ea2c71231cd9465caf63f5362e2eab6db8a58918",
+        "operation": "lossless-1024-rgba-slice-from-9600x7200-master-with-nearest-edge-padding",
+        "sourcePixelRect": {
+          "x": 1024,
+          "y": 7168,
+          "width": 1024,
+          "height": 32
+        },
+        "effectivePixels": 32768,
+        "paddingPixels": 1015808
+      }
+    },
+    {
+      "row": 8,
+      "column": 3,
+      "resourcePath": "World/QdaoMaps20261102/chitao-market/chitao-market-hd4x-20261204/spring/6194cf77fef2eb9ef710b4d99a32b8830d5f01e0398f17953d0332d688af8339/tiles/r08_c03",
+      "sha256": "265149d454822c2c808720c61f5a4317c0bfda56fc96598ea7b19b6ea52c5dd1",
+      "bytes": 4144,
+      "derivedFrom": {
+        "masterSha256": "da8b57ef8ecf518126073e17ea2c71231cd9465caf63f5362e2eab6db8a58918",
+        "operation": "lossless-1024-rgba-slice-from-9600x7200-master-with-nearest-edge-padding",
+        "sourcePixelRect": {
+          "x": 2048,
+          "y": 7168,
+          "width": 1024,
+          "height": 32
+        },
+        "effectivePixels": 32768,
+        "paddingPixels": 1015808
+      }
+    },
+    {
+      "row": 8,
+      "column": 4,
+      "resourcePath": "World/QdaoMaps20261102/chitao-market/chitao-market-hd4x-20261204/spring/6194cf77fef2eb9ef710b4d99a32b8830d5f01e0398f17953d0332d688af8339/tiles/r08_c04",
+      "sha256": "9bf6584625da6b6f8cf3bdd6b417e0045dc7f197d15dd0c3cd58f86754a7cee4",
+      "bytes": 19482,
+      "derivedFrom": {
+        "masterSha256": "da8b57ef8ecf518126073e17ea2c71231cd9465caf63f5362e2eab6db8a58918",
+        "operation": "lossless-1024-rgba-slice-from-9600x7200-master-with-nearest-edge-padding",
+        "sourcePixelRect": {
+          "x": 3072,
+          "y": 7168,
+          "width": 1024,
+          "height": 32
+        },
+        "effectivePixels": 32768,
+        "paddingPixels": 1015808
+      }
+    },
+    {
+      "row": 8,
+      "column": 5,
+      "resourcePath": "World/QdaoMaps20261102/chitao-market/chitao-market-hd4x-20261204/spring/6194cf77fef2eb9ef710b4d99a32b8830d5f01e0398f17953d0332d688af8339/tiles/r08_c05",
+      "sha256": "d9fd38eb2f935afb08b9dc7730d35db2a7251a51bc81a95dc8943c7d7b1aeb66",
+      "bytes": 8566,
+      "derivedFrom": {
+        "masterSha256": "da8b57ef8ecf518126073e17ea2c71231cd9465caf63f5362e2eab6db8a58918",
+        "operation": "lossless-1024-rgba-slice-from-9600x7200-master-with-nearest-edge-padding",
+        "sourcePixelRect": {
+          "x": 4096,
+          "y": 7168,
+          "width": 1024,
+          "height": 32
+        },
+        "effectivePixels": 32768,
+        "paddingPixels": 1015808
+      }
+    },
+    {
+      "row": 8,
+      "column": 6,
+      "resourcePath": "World/QdaoMaps20261102/chitao-market/chitao-market-hd4x-20261204/spring/6194cf77fef2eb9ef710b4d99a32b8830d5f01e0398f17953d0332d688af8339/tiles/r08_c06",
+      "sha256": "c6dc4d7a2967dda5bfe6e05d904b4cc590e5ef2800c1c418c558309ee3b73279",
+      "bytes": 15636,
+      "derivedFrom": {
+        "masterSha256": "da8b57ef8ecf518126073e17ea2c71231cd9465caf63f5362e2eab6db8a58918",
+        "operation": "lossless-1024-rgba-slice-from-9600x7200-master-with-nearest-edge-padding",
+        "sourcePixelRect": {
+          "x": 5120,
+          "y": 7168,
+          "width": 1024,
+          "height": 32
+        },
+        "effectivePixels": 32768,
+        "paddingPixels": 1015808
+      }
+    },
+    {
+      "row": 8,
+      "column": 7,
+      "resourcePath": "World/QdaoMaps20261102/chitao-market/chitao-market-hd4x-20261204/spring/6194cf77fef2eb9ef710b4d99a32b8830d5f01e0398f17953d0332d688af8339/tiles/r08_c07",
+      "sha256": "09d0270d11faf42a7b22fed7ce8bda1872db5f48b1f093ce47549c1de1aeb510",
+      "bytes": 13740,
+      "derivedFrom": {
+        "masterSha256": "da8b57ef8ecf518126073e17ea2c71231cd9465caf63f5362e2eab6db8a58918",
+        "operation": "lossless-1024-rgba-slice-from-9600x7200-master-with-nearest-edge-padding",
+        "sourcePixelRect": {
+          "x": 6144,
+          "y": 7168,
+          "width": 1024,
+          "height": 32
+        },
+        "effectivePixels": 32768,
+        "paddingPixels": 1015808
+      }
+    },
+    {
+      "row": 8,
+      "column": 8,
+      "resourcePath": "World/QdaoMaps20261102/chitao-market/chitao-market-hd4x-20261204/spring/6194cf77fef2eb9ef710b4d99a32b8830d5f01e0398f17953d0332d688af8339/tiles/r08_c08",
+      "sha256": "265149d454822c2c808720c61f5a4317c0bfda56fc96598ea7b19b6ea52c5dd1",
+      "bytes": 4144,
+      "derivedFrom": {
+        "masterSha256": "da8b57ef8ecf518126073e17ea2c71231cd9465caf63f5362e2eab6db8a58918",
+        "operation": "lossless-1024-rgba-slice-from-9600x7200-master-with-nearest-edge-padding",
+        "sourcePixelRect": {
+          "x": 7168,
+          "y": 7168,
+          "width": 1024,
+          "height": 32
+        },
+        "effectivePixels": 32768,
+        "paddingPixels": 1015808
+      }
+    },
+    {
+      "row": 8,
+      "column": 9,
+      "resourcePath": "World/QdaoMaps20261102/chitao-market/chitao-market-hd4x-20261204/spring/6194cf77fef2eb9ef710b4d99a32b8830d5f01e0398f17953d0332d688af8339/tiles/r08_c09",
+      "sha256": "265149d454822c2c808720c61f5a4317c0bfda56fc96598ea7b19b6ea52c5dd1",
+      "bytes": 4144,
+      "derivedFrom": {
+        "masterSha256": "da8b57ef8ecf518126073e17ea2c71231cd9465caf63f5362e2eab6db8a58918",
+        "operation": "lossless-1024-rgba-slice-from-9600x7200-master-with-nearest-edge-padding",
+        "sourcePixelRect": {
+          "x": 8192,
+          "y": 7168,
+          "width": 1024,
+          "height": 32
+        },
+        "effectivePixels": 32768,
+        "paddingPixels": 1015808
+      }
+    },
+    {
+      "row": 8,
+      "column": 10,
+      "resourcePath": "World/QdaoMaps20261102/chitao-market/chitao-market-hd4x-20261204/spring/6194cf77fef2eb9ef710b4d99a32b8830d5f01e0398f17953d0332d688af8339/tiles/r08_c10",
+      "sha256": "265149d454822c2c808720c61f5a4317c0bfda56fc96598ea7b19b6ea52c5dd1",
+      "bytes": 4144,
+      "derivedFrom": {
+        "masterSha256": "da8b57ef8ecf518126073e17ea2c71231cd9465caf63f5362e2eab6db8a58918",
+        "operation": "lossless-1024-rgba-slice-from-9600x7200-master-with-nearest-edge-padding",
+        "sourcePixelRect": {
+          "x": 9216,
+          "y": 7168,
+          "width": 384,
+          "height": 32
+        },
+        "effectivePixels": 12288,
+        "paddingPixels": 1036288
+      }
+    }
+  ]
+}
