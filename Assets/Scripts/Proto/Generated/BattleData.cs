@@ -339,7 +339,7 @@ public static partial class BattleDataReflection {
           "KA0SGwoTYWN0aXZlX3BldF90YWJsZV9pZBgJIAEoDRIXCg9hY3RpdmVfcGV0",
           "X25hbWUYCiABKAkSGgoSYWN0aXZlX3BldF9lbGVtZW50GAsgASgNEhcKD3Nr",
           "aWxsX3RhYmxlX2lkcxgMIAMoDRIYChB3dXhpbmdfc2lnaWxfaWRzGA0gAygN",
-          "EhgKEHVzZWRfZnJlZV9wcmVzZXQYDiABKAgi1gIKGEppYW5naHVEdWVsQmF0",
+          "EhgKEHVzZWRfZnJlZV9wcmVzZXQYDiABKAgiqAMKGEppYW5naHVEdWVsQmF0",
           "dGxlQ29udGV4dBIWCg5kdWVsX2ludml0ZV9pZBgBIAEoBBIRCgl3cml0X3Rp",
           "ZXIYAiABKA0SHQoVY2hhbGxlbmdlcl9jYXB0YWluX2lkGAMgASgEEh8KF2No",
           "YWxsZW5nZXJfY2FwdGFpbl9uYW1lGAQgASgJEhkKEXRhcmdldF9jYXB0YWlu",
@@ -347,76 +347,78 @@ public static partial class BattleDataReflection {
           "ZV9hX2d1aWxkX2lkGAcgASgEEhkKEXNpZGVfYV9ndWlsZF9uYW1lGAggASgJ",
           "EhcKD3NpZGVfYl9ndWlsZF9pZBgJIAEoBBIZChFzaWRlX2JfZ3VpbGRfbmFt",
           "ZRgKIAEoCRIcChRyb3VuZF9saW1pdF9vdmVycmlkZRgLIAEoDRIRCgl0ZWFt",
-          "X3NpemUYDCABKA0imwEKF1RhY3RpY2FsUHV6emxlRW5lbXlTcGVjEhgKEG1v",
-          "bnN0ZXJfdGFibGVfaWQYASABKA0SFgoOaW5pdGlhbF9ocF9wY3QYAiABKA0S",
-          "GgoSaW5pdGlhbF9zaGllbGRfcGN0GAMgASgNEhcKD3NwZWVkX2RlbHRhX3Bj",
-          "dBgEIAEoBRIZChFpbml0aWFsX2J1ZmZfa2luZBgFIAEoDSLwAgoSVGFjdGlj",
-          "YWxQdXp6bGVTcGVjEhMKC3JvdW5kX2xpbWl0GAEgASgNEhsKE2NoYXJhY3Rl",
-          "cl9wcmVzZXRfaWQYAiABKA0SFQoNcGV0X3ByZXNldF9pZBgDIAEoDRIUCgxm",
-          "b3JtYXRpb25faWQYBCABKA0SHQoVcGxheWVyX2luaXRpYWxfaHBfcGN0GAUg",
-          "ASgNEh0KFXBsYXllcl9pbml0aWFsX21wX3BjdBgGIAEoDRIhChlwbGF5ZXJf",
-          "aW5pdGlhbF9zaGllbGRfcGN0GAcgASgNEiIKGnBsYXllcl9pbml0aWFsX2Rl",
-          "YnVmZl9raW5kGAggASgNEikKB2VuZW1pZXMYCSADKAsyGC5UYWN0aWNhbFB1",
-          "enpsZUVuZW15U3BlYxIyCg9sZXlsaW5lX2VsZW1lbnQYCiABKA4yGS5Ub3Vy",
-          "bmFtZW50TGV5bGluZUVsZW1lbnQSFwoPYmFubmVkX3NraWxsX2lkGAsgASgN",
-          "IskBChtUYWN0aWNhbFB1enpsZUJhdHRsZUNvbnRleHQSEQoJcHV6emxlX2lk",
-          "GAEgASgEEhUKDXNwZWNfcmV2aXNpb24YAiABKA0SGAoQaXNfYXV0aG9yX3Zl",
-          "cmlmeRgDIAEoCBIUCgxwdXp6bGVfdGl0bGUYBCABKAkSGAoQYXV0aG9yX3Bs",
-          "YXllcl9pZBgFIAEoBBITCgthdXRob3JfbmFtZRgGIAEoCRIhCgRzcGVjGAcg",
-          "ASgLMhMuVGFjdGljYWxQdXp6bGVTcGVjKoYBChBlQmF0dGxlQWN0b3JUeXBl",
-          "EhoKFkJBVFRMRV9BQ1RPUl9UWVBFX05PTkUQABIcChhCQVRUTEVfQUNUT1Jf",
-          "VFlQRV9QTEFZRVIQARIdChlCQVRUTEVfQUNUT1JfVFlQRV9NT05TVEVSEAIS",
-          "GQoVQkFUVExFX0FDVE9SX1RZUEVfUEVUEAMq/wEKEWVCYXR0bGVBY3Rpb25U",
-          "eXBlEhYKEkJBVFRMRV9BQ1RJT05fTk9ORRAAEhgKFEJBVFRMRV9BQ1RJT05f",
-          "QVRUQUNLEAESFwoTQkFUVExFX0FDVElPTl9TS0lMTBACEhgKFEJBVFRMRV9B",
-          "Q1RJT05fREVGRU5EEAMSFgoSQkFUVExFX0FDVElPTl9JVEVNEAQSFgoSQkFU",
-          "VExFX0FDVElPTl9GTEVFEAUSGQoVQkFUVExFX0FDVElPTl9DQVBUVVJFEAYS",
-          "HAoYQkFUVExFX0FDVElPTl9SRUNBTExfUEVUEAcSHAoYQkFUVExFX0FDVElP",
-          "Tl9TVU1NT05fUEVUEAgqnQUKEGVCYXR0bGVFdmVudFR5cGUSFQoRQkFUVExF",
-          "X0VWRU5UX05PTkUQABIXChNCQVRUTEVfRVZFTlRfQVRUQUNLEAESFgoSQkFU",
-          "VExFX0VWRU5UX1NLSUxMEAISFwoTQkFUVExFX0VWRU5UX0RBTUFHRRADEhUK",
-          "EUJBVFRMRV9FVkVOVF9IRUFMEAQSGQoVQkFUVExFX0VWRU5UX0JVRkZfQURE",
-          "EAUSHAoYQkFUVExFX0VWRU5UX0JVRkZfUkVNT1ZFEAYSGgoWQkFUVExFX0VW",
-          "RU5UX0JVRkZfVElDSxAHEhYKEkJBVFRMRV9FVkVOVF9ERUFUSBAIEhcKE0JB",
-          "VFRMRV9FVkVOVF9ERUZFTkQQCRIVChFCQVRUTEVfRVZFTlRfSVRFTRAKEhUK",
-          "EUJBVFRMRV9FVkVOVF9GTEVFEAsSFQoRQkFUVExFX0VWRU5UX01JU1MQDBIW",
-          "ChJCQVRUTEVfRVZFTlRfQkxPQ0sQDRIVChFCQVRUTEVfRVZFTlRfTUFOQRAO",
-          "EhcKE0JBVFRMRV9FVkVOVF9SRVNJU1QQDxIYChRCQVRUTEVfRVZFTlRfQ0FQ",
-          "VFVSRRAQEhcKE0JBVFRMRV9FVkVOVF9SRVZJVkUQERIbChdCQVRUTEVfRVZF",
-          "TlRfTUFYX0hFQUxUSBASEhwKGEJBVFRMRV9FVkVOVF9QRVRfUkVUUkVBVBAT",
-          "EhcKE0JBVFRMRV9FVkVOVF9TSElFTEQQFBIZChVCQVRUTEVfRVZFTlRfQVJU",
-          "SUZBQ1QQFRIeChpCQVRUTEVfRVZFTlRfQk9TU19NRUNIQU5JQxAWEh8KG0JB",
-          "VFRMRV9FVkVOVF9XVVhJTkdfU1lORVJHWRAXEhsKF0JBVFRMRV9FVkVOVF9T",
-          "VU1NT05fUEVUEBgqnAEKDmVCYXR0bGVIaXRLaW5kEhUKEUJBVFRMRV9ISVRf",
-          "Tk9STUFMEAASFAoQQkFUVExFX0hJVF9DT01CTxABEhYKEkJBVFRMRV9ISVRf",
-          "Q09VTlRFUhACEhYKEkJBVFRMRV9ISVRfUkVGTEVDVBADEhYKEkJBVFRMRV9I",
-          "SVRfUFVSU1VJVBAEEhUKEUJBVFRMRV9ISVRfTUlSUk9SEAUqjgEKDkJhdHRs",
-          "ZVBpbmdLaW5kEhsKF0JBVFRMRV9QSU5HX1VOU1BFQ0lGSUVEEAASFQoRQkFU",
-          "VExFX1BJTkdfRk9DVVMQARIXChNCQVRUTEVfUElOR19DT05UUk9MEAISFwoT",
-          "QkFUVExFX1BJTkdfUFJPVEVDVBADEhYKEkJBVFRMRV9QSU5HX0RJU1BFTBAE",
-          "KucBChNCYXR0bGVIaWdobGlnaHRLaW5kEhkKFUJBVFRMRV9ISUdITElHSFRf",
-          "Tk9ORRAAEiIKHkJBVFRMRV9ISUdITElHSFRfUFJJTUFSWV9GT0NVUxABEiUK",
-          "IUJBVFRMRV9ISUdITElHSFRfVEFDVElDQUxfQ09OVFJPTBACEiMKH0JBVFRM",
-          "RV9ISUdITElHSFRfU0FWSU9SX1NVUFBPUlQQAxIfChtCQVRUTEVfSElHSExJ",
-          "R0hUX0lST05fR1VBUkQQBBIkCiBCQVRUTEVfSElHSExJR0hUX0NMVVRDSF9D",
-          "T01FQkFDSxAFKpwBCg5lQmF0dGxlT3V0Y29tZRIaChZCQVRUTEVfT1VUQ09N",
-          "RV9PTkdPSU5HEAASHQoZQkFUVExFX09VVENPTUVfU0lERV9BX1dJThABEh0K",
-          "GUJBVFRMRV9PVVRDT01FX1NJREVfQl9XSU4QAhIXChNCQVRUTEVfT1VUQ09N",
-          "RV9EUkFXEAMSFwoTQkFUVExFX09VVENPTUVfVk9JRBAEKqcBChNlQmF0dGxl",
-          "QWN0aXZpdHlLaW5kEh0KGUJBVFRMRV9BQ1RJVklUWV9LSU5EX05PTkUQABIk",
-          "CiBCQVRUTEVfQUNUSVZJVFlfS0lORF9HVUlMRF9UUklBTBABEicKI0JBVFRM",
-          "RV9BQ1RJVklUWV9LSU5EX0ZFU1RJVkFMX0JFQVNUEAISIgoeQkFUVExFX0FD",
-          "VElWSVRZX0tJTkRfR1VJTERfV0FSEAMqewoTZVNwZWN0YXRlVmlzaWJpbGl0",
-          "eRIjCh9TUEVDVEFURV9WSVNJQklMSVRZX1VOU1BFQ0lGSUVEEAASHwobU1BF",
-          "Q1RBVEVfVklTSUJJTElUWV9QUklWQVRFEAESHgoaU1BFQ1RBVEVfVklTSUJJ",
-          "TElUWV9QVUJMSUMQAipfCg1lU3BlY3RhdGVUaWVyEhgKFFNQRUNUQVRFX1RJ",
-          "RVJfRElSRUNUEAASFwoTU1BFQ1RBVEVfVElFUl9SRUxBWRABEhsKF1NQRUNU",
-          "QVRFX1RJRVJfQlJPQURDQVNUEAIq0gEKGFRvdXJuYW1lbnRMZXlsaW5lRWxl",
-          "bWVudBIiCh5UT1VSTkFNRU5UX0xFWUxJTkVfVU5TUEVDSUZJRUQQABIcChhU",
-          "T1VSTkFNRU5UX0xFWUxJTkVfTUVUQUwQARIbChdUT1VSTkFNRU5UX0xFWUxJ",
-          "TkVfV09PRBACEhwKGFRPVVJOQU1FTlRfTEVZTElORV9XQVRFUhADEhsKF1RP",
-          "VVJOQU1FTlRfTEVZTElORV9GSVJFEAQSHAoYVE9VUk5BTUVOVF9MRVlMSU5F",
-          "X0VBUlRIEAVCCFoGYmF0dGxlYgZwcm90bzM="));
+          "X3NpemUYDCABKA0SKQohY2hhbGxlbmdlcl9jYXB0YWluX293bmVyX3Jldmlz",
+          "aW9uGA0gASgEEiUKHXRhcmdldF9jYXB0YWluX293bmVyX3JldmlzaW9uGA4g",
+          "ASgEIpsBChdUYWN0aWNhbFB1enpsZUVuZW15U3BlYxIYChBtb25zdGVyX3Rh",
+          "YmxlX2lkGAEgASgNEhYKDmluaXRpYWxfaHBfcGN0GAIgASgNEhoKEmluaXRp",
+          "YWxfc2hpZWxkX3BjdBgDIAEoDRIXCg9zcGVlZF9kZWx0YV9wY3QYBCABKAUS",
+          "GQoRaW5pdGlhbF9idWZmX2tpbmQYBSABKA0i8AIKElRhY3RpY2FsUHV6emxl",
+          "U3BlYxITCgtyb3VuZF9saW1pdBgBIAEoDRIbChNjaGFyYWN0ZXJfcHJlc2V0",
+          "X2lkGAIgASgNEhUKDXBldF9wcmVzZXRfaWQYAyABKA0SFAoMZm9ybWF0aW9u",
+          "X2lkGAQgASgNEh0KFXBsYXllcl9pbml0aWFsX2hwX3BjdBgFIAEoDRIdChVw",
+          "bGF5ZXJfaW5pdGlhbF9tcF9wY3QYBiABKA0SIQoZcGxheWVyX2luaXRpYWxf",
+          "c2hpZWxkX3BjdBgHIAEoDRIiChpwbGF5ZXJfaW5pdGlhbF9kZWJ1ZmZfa2lu",
+          "ZBgIIAEoDRIpCgdlbmVtaWVzGAkgAygLMhguVGFjdGljYWxQdXp6bGVFbmVt",
+          "eVNwZWMSMgoPbGV5bGluZV9lbGVtZW50GAogASgOMhkuVG91cm5hbWVudExl",
+          "eWxpbmVFbGVtZW50EhcKD2Jhbm5lZF9za2lsbF9pZBgLIAEoDSLJAQobVGFj",
+          "dGljYWxQdXp6bGVCYXR0bGVDb250ZXh0EhEKCXB1enpsZV9pZBgBIAEoBBIV",
+          "Cg1zcGVjX3JldmlzaW9uGAIgASgNEhgKEGlzX2F1dGhvcl92ZXJpZnkYAyAB",
+          "KAgSFAoMcHV6emxlX3RpdGxlGAQgASgJEhgKEGF1dGhvcl9wbGF5ZXJfaWQY",
+          "BSABKAQSEwoLYXV0aG9yX25hbWUYBiABKAkSIQoEc3BlYxgHIAEoCzITLlRh",
+          "Y3RpY2FsUHV6emxlU3BlYyqGAQoQZUJhdHRsZUFjdG9yVHlwZRIaChZCQVRU",
+          "TEVfQUNUT1JfVFlQRV9OT05FEAASHAoYQkFUVExFX0FDVE9SX1RZUEVfUExB",
+          "WUVSEAESHQoZQkFUVExFX0FDVE9SX1RZUEVfTU9OU1RFUhACEhkKFUJBVFRM",
+          "RV9BQ1RPUl9UWVBFX1BFVBADKv8BChFlQmF0dGxlQWN0aW9uVHlwZRIWChJC",
+          "QVRUTEVfQUNUSU9OX05PTkUQABIYChRCQVRUTEVfQUNUSU9OX0FUVEFDSxAB",
+          "EhcKE0JBVFRMRV9BQ1RJT05fU0tJTEwQAhIYChRCQVRUTEVfQUNUSU9OX0RF",
+          "RkVORBADEhYKEkJBVFRMRV9BQ1RJT05fSVRFTRAEEhYKEkJBVFRMRV9BQ1RJ",
+          "T05fRkxFRRAFEhkKFUJBVFRMRV9BQ1RJT05fQ0FQVFVSRRAGEhwKGEJBVFRM",
+          "RV9BQ1RJT05fUkVDQUxMX1BFVBAHEhwKGEJBVFRMRV9BQ1RJT05fU1VNTU9O",
+          "X1BFVBAIKp0FChBlQmF0dGxlRXZlbnRUeXBlEhUKEUJBVFRMRV9FVkVOVF9O",
+          "T05FEAASFwoTQkFUVExFX0VWRU5UX0FUVEFDSxABEhYKEkJBVFRMRV9FVkVO",
+          "VF9TS0lMTBACEhcKE0JBVFRMRV9FVkVOVF9EQU1BR0UQAxIVChFCQVRUTEVf",
+          "RVZFTlRfSEVBTBAEEhkKFUJBVFRMRV9FVkVOVF9CVUZGX0FERBAFEhwKGEJB",
+          "VFRMRV9FVkVOVF9CVUZGX1JFTU9WRRAGEhoKFkJBVFRMRV9FVkVOVF9CVUZG",
+          "X1RJQ0sQBxIWChJCQVRUTEVfRVZFTlRfREVBVEgQCBIXChNCQVRUTEVfRVZF",
+          "TlRfREVGRU5EEAkSFQoRQkFUVExFX0VWRU5UX0lURU0QChIVChFCQVRUTEVf",
+          "RVZFTlRfRkxFRRALEhUKEUJBVFRMRV9FVkVOVF9NSVNTEAwSFgoSQkFUVExF",
+          "X0VWRU5UX0JMT0NLEA0SFQoRQkFUVExFX0VWRU5UX01BTkEQDhIXChNCQVRU",
+          "TEVfRVZFTlRfUkVTSVNUEA8SGAoUQkFUVExFX0VWRU5UX0NBUFRVUkUQEBIX",
+          "ChNCQVRUTEVfRVZFTlRfUkVWSVZFEBESGwoXQkFUVExFX0VWRU5UX01BWF9I",
+          "RUFMVEgQEhIcChhCQVRUTEVfRVZFTlRfUEVUX1JFVFJFQVQQExIXChNCQVRU",
+          "TEVfRVZFTlRfU0hJRUxEEBQSGQoVQkFUVExFX0VWRU5UX0FSVElGQUNUEBUS",
+          "HgoaQkFUVExFX0VWRU5UX0JPU1NfTUVDSEFOSUMQFhIfChtCQVRUTEVfRVZF",
+          "TlRfV1VYSU5HX1NZTkVSR1kQFxIbChdCQVRUTEVfRVZFTlRfU1VNTU9OX1BF",
+          "VBAYKpwBCg5lQmF0dGxlSGl0S2luZBIVChFCQVRUTEVfSElUX05PUk1BTBAA",
+          "EhQKEEJBVFRMRV9ISVRfQ09NQk8QARIWChJCQVRUTEVfSElUX0NPVU5URVIQ",
+          "AhIWChJCQVRUTEVfSElUX1JFRkxFQ1QQAxIWChJCQVRUTEVfSElUX1BVUlNV",
+          "SVQQBBIVChFCQVRUTEVfSElUX01JUlJPUhAFKo4BCg5CYXR0bGVQaW5nS2lu",
+          "ZBIbChdCQVRUTEVfUElOR19VTlNQRUNJRklFRBAAEhUKEUJBVFRMRV9QSU5H",
+          "X0ZPQ1VTEAESFwoTQkFUVExFX1BJTkdfQ09OVFJPTBACEhcKE0JBVFRMRV9Q",
+          "SU5HX1BST1RFQ1QQAxIWChJCQVRUTEVfUElOR19ESVNQRUwQBCrnAQoTQmF0",
+          "dGxlSGlnaGxpZ2h0S2luZBIZChVCQVRUTEVfSElHSExJR0hUX05PTkUQABIi",
+          "Ch5CQVRUTEVfSElHSExJR0hUX1BSSU1BUllfRk9DVVMQARIlCiFCQVRUTEVf",
+          "SElHSExJR0hUX1RBQ1RJQ0FMX0NPTlRST0wQAhIjCh9CQVRUTEVfSElHSExJ",
+          "R0hUX1NBVklPUl9TVVBQT1JUEAMSHwobQkFUVExFX0hJR0hMSUdIVF9JUk9O",
+          "X0dVQVJEEAQSJAogQkFUVExFX0hJR0hMSUdIVF9DTFVUQ0hfQ09NRUJBQ0sQ",
+          "BSqcAQoOZUJhdHRsZU91dGNvbWUSGgoWQkFUVExFX09VVENPTUVfT05HT0lO",
+          "RxAAEh0KGUJBVFRMRV9PVVRDT01FX1NJREVfQV9XSU4QARIdChlCQVRUTEVf",
+          "T1VUQ09NRV9TSURFX0JfV0lOEAISFwoTQkFUVExFX09VVENPTUVfRFJBVxAD",
+          "EhcKE0JBVFRMRV9PVVRDT01FX1ZPSUQQBCqnAQoTZUJhdHRsZUFjdGl2aXR5",
+          "S2luZBIdChlCQVRUTEVfQUNUSVZJVFlfS0lORF9OT05FEAASJAogQkFUVExF",
+          "X0FDVElWSVRZX0tJTkRfR1VJTERfVFJJQUwQARInCiNCQVRUTEVfQUNUSVZJ",
+          "VFlfS0lORF9GRVNUSVZBTF9CRUFTVBACEiIKHkJBVFRMRV9BQ1RJVklUWV9L",
+          "SU5EX0dVSUxEX1dBUhADKnsKE2VTcGVjdGF0ZVZpc2liaWxpdHkSIwofU1BF",
+          "Q1RBVEVfVklTSUJJTElUWV9VTlNQRUNJRklFRBAAEh8KG1NQRUNUQVRFX1ZJ",
+          "U0lCSUxJVFlfUFJJVkFURRABEh4KGlNQRUNUQVRFX1ZJU0lCSUxJVFlfUFVC",
+          "TElDEAIqXwoNZVNwZWN0YXRlVGllchIYChRTUEVDVEFURV9USUVSX0RJUkVD",
+          "VBAAEhcKE1NQRUNUQVRFX1RJRVJfUkVMQVkQARIbChdTUEVDVEFURV9USUVS",
+          "X0JST0FEQ0FTVBACKtIBChhUb3VybmFtZW50TGV5bGluZUVsZW1lbnQSIgoe",
+          "VE9VUk5BTUVOVF9MRVlMSU5FX1VOU1BFQ0lGSUVEEAASHAoYVE9VUk5BTUVO",
+          "VF9MRVlMSU5FX01FVEFMEAESGwoXVE9VUk5BTUVOVF9MRVlMSU5FX1dPT0QQ",
+          "AhIcChhUT1VSTkFNRU5UX0xFWUxJTkVfV0FURVIQAxIbChdUT1VSTkFNRU5U",
+          "X0xFWUxJTkVfRklSRRAEEhwKGFRPVVJOQU1FTlRfTEVZTElORV9FQVJUSBAF",
+          "QghaBmJhdHRsZWIGcHJvdG8z"));
     descriptor = pbr::FileDescriptor.FromGeneratedCode(descriptorData,
         new pbr::FileDescriptor[] { global::ActorCompReflection.Descriptor, global::PlayerCompReflection.Descriptor, global::ActorAttributeStateCompReflection.Descriptor, global::EquipmentEffectsReflection.Descriptor, global::SupportEffectsReflection.Descriptor, global::PetCultivationEffectsReflection.Descriptor, },
         new pbr::GeneratedClrTypeInfo(new[] {typeof(global::eBattleActorType), typeof(global::eBattleActionType), typeof(global::eBattleEventType), typeof(global::eBattleHitKind), typeof(global::BattlePingKind), typeof(global::BattleHighlightKind), typeof(global::eBattleOutcome), typeof(global::eBattleActivityKind), typeof(global::eSpectateVisibility), typeof(global::eSpectateTier), typeof(global::TournamentLeylineElement), }, null, new pbr::GeneratedClrTypeInfo[] {
@@ -457,7 +459,7 @@ public static partial class BattleDataReflection {
           new pbr::GeneratedClrTypeInfo(typeof(global::WuxingTowerSettlementEcho), global::WuxingTowerSettlementEcho.Parser, new[]{ "WeekKey", "RunId", "Floor", "TotalRounds", "RealmVersion", "NodeKind", "UseFreePreset" }, null, null, null, null),
           new pbr::GeneratedClrTypeInfo(typeof(global::CustomDuelRules), global::CustomDuelRules.Parser, new[]{ "UseFreePreset", "EnablePolarityRotation", "RoundLimitOverride", "BanControlSkills", "AllowPublicSpectate", "ChallengerCharacterPresetId", "ChallengerPetPresetId", "SkillBanSlotsPerTeam", "RematchSourceBattleId" }, null, null, null, null),
           new pbr::GeneratedClrTypeInfo(typeof(global::BattleActorBuildSummary), global::BattleActorBuildSummary.Parser, new[]{ "PlayerId", "Name", "TeamIndex", "ClassId", "Level", "FormationId", "WuxingElement", "SeasonSealId", "ActivePetTableId", "ActivePetName", "ActivePetElement", "SkillTableIds", "WuxingSigilIds", "UsedFreePreset" }, null, null, null, null),
-          new pbr::GeneratedClrTypeInfo(typeof(global::JianghuDuelBattleContext), global::JianghuDuelBattleContext.Parser, new[]{ "DuelInviteId", "WritTier", "ChallengerCaptainId", "ChallengerCaptainName", "TargetCaptainId", "TargetCaptainName", "SideAGuildId", "SideAGuildName", "SideBGuildId", "SideBGuildName", "RoundLimitOverride", "TeamSize" }, null, null, null, null),
+          new pbr::GeneratedClrTypeInfo(typeof(global::JianghuDuelBattleContext), global::JianghuDuelBattleContext.Parser, new[]{ "DuelInviteId", "WritTier", "ChallengerCaptainId", "ChallengerCaptainName", "TargetCaptainId", "TargetCaptainName", "SideAGuildId", "SideAGuildName", "SideBGuildId", "SideBGuildName", "RoundLimitOverride", "TeamSize", "ChallengerCaptainOwnerRevision", "TargetCaptainOwnerRevision" }, null, null, null, null),
           new pbr::GeneratedClrTypeInfo(typeof(global::TacticalPuzzleEnemySpec), global::TacticalPuzzleEnemySpec.Parser, new[]{ "MonsterTableId", "InitialHpPct", "InitialShieldPct", "SpeedDeltaPct", "InitialBuffKind" }, null, null, null, null),
           new pbr::GeneratedClrTypeInfo(typeof(global::TacticalPuzzleSpec), global::TacticalPuzzleSpec.Parser, new[]{ "RoundLimit", "CharacterPresetId", "PetPresetId", "FormationId", "PlayerInitialHpPct", "PlayerInitialMpPct", "PlayerInitialShieldPct", "PlayerInitialDebuffKind", "Enemies", "LeylineElement", "BannedSkillId" }, null, null, null, null),
           new pbr::GeneratedClrTypeInfo(typeof(global::TacticalPuzzleBattleContext), global::TacticalPuzzleBattleContext.Parser, new[]{ "PuzzleId", "SpecRevision", "IsAuthorVerify", "PuzzleTitle", "AuthorPlayerId", "AuthorName", "Spec" }, null, null, null, null)
@@ -24310,6 +24312,8 @@ public sealed partial class JianghuDuelBattleContext : pb::IMessage<JianghuDuelB
     sideBGuildName_ = other.sideBGuildName_;
     roundLimitOverride_ = other.roundLimitOverride_;
     teamSize_ = other.teamSize_;
+    challengerCaptainOwnerRevision_ = other.challengerCaptainOwnerRevision_;
+    targetCaptainOwnerRevision_ = other.targetCaptainOwnerRevision_;
     _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
   }
 
@@ -24493,6 +24497,35 @@ public sealed partial class JianghuDuelBattleContext : pb::IMessage<JianghuDuelB
     }
   }
 
+  /// <summary>Field number for the "challenger_captain_owner_revision" field.</summary>
+  public const int ChallengerCaptainOwnerRevisionFieldNumber = 13;
+  private ulong challengerCaptainOwnerRevision_;
+  /// <summary>
+  /// 成局提交点冻结的双方队长归属修订号：与成局票据同源，入场事务持角色护栏副本行锁核过。
+  /// 个人恩怨录按 (player_id, owner_revision, peer) 分桶，入账只认这两个值，不再事后查：
+  /// 结果迟到到角色过户之后，仍记在对局时的主人名下。0 = 冻结之前成局的遗留对局，入账时跳过个人恩怨录。
+  /// </summary>
+  [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+  [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+  public ulong ChallengerCaptainOwnerRevision {
+    get { return challengerCaptainOwnerRevision_; }
+    set {
+      challengerCaptainOwnerRevision_ = value;
+    }
+  }
+
+  /// <summary>Field number for the "target_captain_owner_revision" field.</summary>
+  public const int TargetCaptainOwnerRevisionFieldNumber = 14;
+  private ulong targetCaptainOwnerRevision_;
+  [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+  [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+  public ulong TargetCaptainOwnerRevision {
+    get { return targetCaptainOwnerRevision_; }
+    set {
+      targetCaptainOwnerRevision_ = value;
+    }
+  }
+
   [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
   [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
   public override bool Equals(object other) {
@@ -24520,6 +24553,8 @@ public sealed partial class JianghuDuelBattleContext : pb::IMessage<JianghuDuelB
     if (SideBGuildName != other.SideBGuildName) return false;
     if (RoundLimitOverride != other.RoundLimitOverride) return false;
     if (TeamSize != other.TeamSize) return false;
+    if (ChallengerCaptainOwnerRevision != other.ChallengerCaptainOwnerRevision) return false;
+    if (TargetCaptainOwnerRevision != other.TargetCaptainOwnerRevision) return false;
     return Equals(_unknownFields, other._unknownFields);
   }
 
@@ -24539,6 +24574,8 @@ public sealed partial class JianghuDuelBattleContext : pb::IMessage<JianghuDuelB
     if (SideBGuildName.Length != 0) hash ^= SideBGuildName.GetHashCode();
     if (RoundLimitOverride != 0) hash ^= RoundLimitOverride.GetHashCode();
     if (TeamSize != 0) hash ^= TeamSize.GetHashCode();
+    if (ChallengerCaptainOwnerRevision != 0UL) hash ^= ChallengerCaptainOwnerRevision.GetHashCode();
+    if (TargetCaptainOwnerRevision != 0UL) hash ^= TargetCaptainOwnerRevision.GetHashCode();
     if (_unknownFields != null) {
       hash ^= _unknownFields.GetHashCode();
     }
@@ -24605,6 +24642,14 @@ public sealed partial class JianghuDuelBattleContext : pb::IMessage<JianghuDuelB
       output.WriteRawTag(96);
       output.WriteUInt32(TeamSize);
     }
+    if (ChallengerCaptainOwnerRevision != 0UL) {
+      output.WriteRawTag(104);
+      output.WriteUInt64(ChallengerCaptainOwnerRevision);
+    }
+    if (TargetCaptainOwnerRevision != 0UL) {
+      output.WriteRawTag(112);
+      output.WriteUInt64(TargetCaptainOwnerRevision);
+    }
     if (_unknownFields != null) {
       _unknownFields.WriteTo(output);
     }
@@ -24663,6 +24708,14 @@ public sealed partial class JianghuDuelBattleContext : pb::IMessage<JianghuDuelB
       output.WriteRawTag(96);
       output.WriteUInt32(TeamSize);
     }
+    if (ChallengerCaptainOwnerRevision != 0UL) {
+      output.WriteRawTag(104);
+      output.WriteUInt64(ChallengerCaptainOwnerRevision);
+    }
+    if (TargetCaptainOwnerRevision != 0UL) {
+      output.WriteRawTag(112);
+      output.WriteUInt64(TargetCaptainOwnerRevision);
+    }
     if (_unknownFields != null) {
       _unknownFields.WriteTo(ref output);
     }
@@ -24708,6 +24761,12 @@ public sealed partial class JianghuDuelBattleContext : pb::IMessage<JianghuDuelB
     }
     if (TeamSize != 0) {
       size += 1 + pb::CodedOutputStream.ComputeUInt32Size(TeamSize);
+    }
+    if (ChallengerCaptainOwnerRevision != 0UL) {
+      size += 1 + pb::CodedOutputStream.ComputeUInt64Size(ChallengerCaptainOwnerRevision);
+    }
+    if (TargetCaptainOwnerRevision != 0UL) {
+      size += 1 + pb::CodedOutputStream.ComputeUInt64Size(TargetCaptainOwnerRevision);
     }
     if (_unknownFields != null) {
       size += _unknownFields.CalculateSize();
@@ -24756,6 +24815,12 @@ public sealed partial class JianghuDuelBattleContext : pb::IMessage<JianghuDuelB
     }
     if (other.TeamSize != 0) {
       TeamSize = other.TeamSize;
+    }
+    if (other.ChallengerCaptainOwnerRevision != 0UL) {
+      ChallengerCaptainOwnerRevision = other.ChallengerCaptainOwnerRevision;
+    }
+    if (other.TargetCaptainOwnerRevision != 0UL) {
+      TargetCaptainOwnerRevision = other.TargetCaptainOwnerRevision;
     }
     _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
   }
@@ -24824,6 +24889,14 @@ public sealed partial class JianghuDuelBattleContext : pb::IMessage<JianghuDuelB
           TeamSize = input.ReadUInt32();
           break;
         }
+        case 104: {
+          ChallengerCaptainOwnerRevision = input.ReadUInt64();
+          break;
+        }
+        case 112: {
+          TargetCaptainOwnerRevision = input.ReadUInt64();
+          break;
+        }
       }
     }
   #endif
@@ -24889,6 +24962,14 @@ public sealed partial class JianghuDuelBattleContext : pb::IMessage<JianghuDuelB
         }
         case 96: {
           TeamSize = input.ReadUInt32();
+          break;
+        }
+        case 104: {
+          ChallengerCaptainOwnerRevision = input.ReadUInt64();
+          break;
+        }
+        case 112: {
+          TargetCaptainOwnerRevision = input.ReadUInt64();
           break;
         }
       }

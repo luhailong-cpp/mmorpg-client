@@ -35,7 +35,7 @@ public static partial class PlayerCompReflection {
           "aG9zdGVkX3JlY2FwX3NpbHZlcl9nYWluZWQYCSABKAQSHwoXaG9zdGVkX3Jl",
           "Y2FwX2l0ZW1fY291bnQYCiABKA0SIAoYaG9zdGVkX3JlY2FwX3BlbmRpbmdf",
           "YWNrGAsgASgIIiEKEFBsYXllclVpbnQzMkNvbXASDQoFY2xhc3MYASABKA0i",
-          "uQcKEVBsYXllclByb2ZpbGVDb21wEgwKBG5hbWUYASABKAkSFQoNYXBwZWFy",
+          "xAgKEVBsYXllclByb2ZpbGVDb21wEgwKBG5hbWUYASABKAkSFQoNYXBwZWFy",
           "YW5jZV9pZBgCIAEoCRIOCgZnZW5kZXIYAyABKA0SEgoKcmVuYW1lX3NlcRgE",
           "IAEoBBISCgpyZW5hbWVkX21zGAUgASgEEiIKCXJlbmFtZV9vcBgGIAEoCzIP",
           "LlBsYXllclJlbmFtZU9wEiIKGmFwcGVhcmFuY2VfdHJpYWxfdXNlZF9iaXRz",
@@ -53,20 +53,36 @@ public static partial class PlayerCompReflection {
           "c21ldGljc0VudHJ5EiEKGWNlbGVicmF0aW9uX3dlZWtfc3RhcnRfbXMYFCAB",
           "KAQSJQodY2VsZWJyYXRpb25fYmluZF9nb2xkX2NsYWltZWQYFSABKA0SIwob",
           "Y29zbWV0aWNfZ2lmdF93ZWVrX3N0YXJ0X21zGBYgASgEEiAKGGNvc21ldGlj",
-          "X2dpZnRfc2VudF9jb3VudBgXIAEoDRo3ChVFcXVpcHBlZFNraWxsVmZ4RW50",
-          "cnkSCwoDa2V5GAEgASgNEg0KBXZhbHVlGAIgASgNOgI4ARpACh5FcXVpcHBl",
-          "ZFNob3djYXNlQ29zbWV0aWNzRW50cnkSCwoDa2V5GAEgASgNEg0KBXZhbHVl",
-          "GAIgASgNOgI4ASJ6Cg5QbGF5ZXJSZW5hbWVPcBILCgNzZXEYASABKAQSDAoE",
-          "bmFtZRgCIAEoCRIPCgdob2xkX2lkGAMgASgEEhQKDGNhcmRfaXRlbV9pZBgE",
-          "IAEoDRISCgpjYXJkX2NvdW50GAUgASgNEhIKCnN0YXJ0ZWRfbXMYBiABKAQi",
-          "OwoVUGxheWVyU3RyZXNzVGVzdFByb2JlEhAKCHRlc3Rfc2VxGAEgASgEEhAK",
-          "CHRlc3Rfc2lnGAIgASgMKnoKF2VTcGVjdGF0ZUNoYXRQcmVmZXJlbmNlEiIK",
-          "HlNQRUNUQVRFX0NIQVRfUFJFRl9VTlNQRUNJRklFRBAAEhwKGFNQRUNUQVRF",
-          "X0NIQVRfUFJFRl9BTExPVxABEh0KGVNQRUNUQVRFX0NIQVRfUFJFRl9GT1JC",
-          "SUQQAkISWhBjb21tb24vY29tcG9uZW50YgZwcm90bzM="));
+          "X2dpZnRfc2VudF9jb3VudBgXIAEoDRJGCiBjb3NtZXRpY19naWZ0X3BlbmRp",
+          "bmdfZGVsaXZlcmllcxgYIAMoCzIcLkNvc21ldGljR2lmdFBlbmRpbmdEZWxp",
+          "dmVyeRJBCh1jb3NtZXRpY19naWZ0X3BlbmRpbmdfcmVmdW5kcxgZIAMoCzIa",
+          "LkNvc21ldGljR2lmdFBlbmRpbmdSZWZ1bmQaNwoVRXF1aXBwZWRTa2lsbFZm",
+          "eEVudHJ5EgsKA2tleRgBIAEoDRINCgV2YWx1ZRgCIAEoDToCOAEaQAoeRXF1",
+          "aXBwZWRTaG93Y2FzZUNvc21ldGljc0VudHJ5EgsKA2tleRgBIAEoDRINCgV2",
+          "YWx1ZRgCIAEoDToCOAEiegoOUGxheWVyUmVuYW1lT3ASCwoDc2VxGAEgASgE",
+          "EgwKBG5hbWUYAiABKAkSDwoHaG9sZF9pZBgDIAEoBBIUCgxjYXJkX2l0ZW1f",
+          "aWQYBCABKA0SEgoKY2FyZF9jb3VudBgFIAEoDRISCgpzdGFydGVkX21zGAYg",
+          "ASgEItIBChtDb3NtZXRpY0dpZnRQZW5kaW5nRGVsaXZlcnkSFQoNZ2lmdF9v",
+          "cmRlcl9pZBgBIAEoBBIYChB0YXJnZXRfcGxheWVyX2lkGAIgASgEEhMKC3Rh",
+          "cmdldF9raW5kGAMgASgNEhUKDXRhcmdldF9pZF91MzIYBCABKA0SFQoNdGFy",
+          "Z2V0X2lkX3N0chgFIAEoCRIUCgxwYWlkX2RpYW1vbmQYBiABKAQSEwoLc2Vu",
+          "ZGVyX25hbWUYByABKAkSFAoMaXNzdWVkX2F0X21zGAggASgEIqUBChlDb3Nt",
+          "ZXRpY0dpZnRQZW5kaW5nUmVmdW5kEhUKDWdpZnRfb3JkZXJfaWQYASABKAQS",
+          "GAoQc2VuZGVyX3BsYXllcl9pZBgCIAEoBBIWCg5yZWZ1bmRfZGlhbW9uZBgD",
+          "IAEoBBIUCgxpc3N1ZWRfYXRfbXMYBCABKAQSKQoGcmVhc29uGAUgASgOMhku",
+          "Q29zbWV0aWNHaWZ0UmVmdW5kUmVhc29uIjsKFVBsYXllclN0cmVzc1Rlc3RQ",
+          "cm9iZRIQCgh0ZXN0X3NlcRgBIAEoBBIQCgh0ZXN0X3NpZxgCIAEoDCp6Chdl",
+          "U3BlY3RhdGVDaGF0UHJlZmVyZW5jZRIiCh5TUEVDVEFURV9DSEFUX1BSRUZf",
+          "VU5TUEVDSUZJRUQQABIcChhTUEVDVEFURV9DSEFUX1BSRUZfQUxMT1cQARId",
+          "ChlTUEVDVEFURV9DSEFUX1BSRUZfRk9SQklEEAIqugEKGENvc21ldGljR2lm",
+          "dFJlZnVuZFJlYXNvbhIrCidDT1NNRVRJQ19HSUZUX1JFRlVORF9SRUFTT05f",
+          "VU5TUEVDSUZJRUQQABI3CjNDT1NNRVRJQ19HSUZUX1JFRlVORF9SRUFTT05f",
+          "UkVDSVBJRU5UX0FMUkVBRFlfT1dORUQQARI4CjRDT1NNRVRJQ19HSUZUX1JF",
+          "RlVORF9SRUFTT05fUkVDSVBJRU5UX0dSQU5UX1JFSkVDVEVEEAJCEloQY29t",
+          "bW9uL2NvbXBvbmVudGIGcHJvdG8z"));
     descriptor = pbr::FileDescriptor.FromGeneratedCode(descriptorData,
         new pbr::FileDescriptor[] { },
-        new pbr::GeneratedClrTypeInfo(new[] {typeof(global::eSpectateChatPreference), }, null, new pbr::GeneratedClrTypeInfo[] {
+        new pbr::GeneratedClrTypeInfo(new[] {typeof(global::eSpectateChatPreference), typeof(global::CosmeticGiftRefundReason), }, null, new pbr::GeneratedClrTypeInfo[] {
           new pbr::GeneratedClrTypeInfo(typeof(global::NormalLogin), global::NormalLogin.Parser, null, null, null, null, null),
           new pbr::GeneratedClrTypeInfo(typeof(global::CoverLogin), global::CoverLogin.Parser, null, null, null, null, null),
           new pbr::GeneratedClrTypeInfo(typeof(global::Player), global::Player.Parser, null, null, null, null, null),
@@ -74,8 +90,10 @@ public static partial class PlayerCompReflection {
           new pbr::GeneratedClrTypeInfo(typeof(global::UnregisterPlayer), global::UnregisterPlayer.Parser, new[]{ "LogoutInitiatedMs" }, null, null, null, null),
           new pbr::GeneratedClrTypeInfo(typeof(global::PlayerUint64Comp), global::PlayerUint64Comp.Parser, new[]{ "RegistrationTimestamp", "AfkPassExpiresAt", "AfkAutoReturnCityOnTeamEnd", "HostedRecapStartedAt", "HostedRecapEndedAt", "HostedRecapBattleCount", "HostedRecapWinCount", "HostedRecapExpGained", "HostedRecapSilverGained", "HostedRecapItemCount", "HostedRecapPendingAck" }, null, null, null, null),
           new pbr::GeneratedClrTypeInfo(typeof(global::PlayerUint32Comp), global::PlayerUint32Comp.Parser, new[]{ "Class" }, null, null, null, null),
-          new pbr::GeneratedClrTypeInfo(typeof(global::PlayerProfileComp), global::PlayerProfileComp.Parser, new[]{ "Name", "AppearanceId", "Gender", "RenameSeq", "RenamedMs", "RenameOp", "AppearanceTrialUsedBits", "TrialAppearanceId", "TrialExpiresAt", "AppearanceSwitchSeq", "AppearanceOwnedBits", "PetCosmeticOwnedBits", "SkillVfxOwnedBits", "EquippedSkillVfx", "SpectateChatPref", "LightCardTrialWeekStartMs", "LightCardTrialUsed", "ShowcaseCosmeticOwnedBits", "EquippedShowcaseCosmetics", "CelebrationWeekStartMs", "CelebrationBindGoldClaimed", "CosmeticGiftWeekStartMs", "CosmeticGiftSentCount" }, null, null, null, new pbr::GeneratedClrTypeInfo[] { null, null, }),
+          new pbr::GeneratedClrTypeInfo(typeof(global::PlayerProfileComp), global::PlayerProfileComp.Parser, new[]{ "Name", "AppearanceId", "Gender", "RenameSeq", "RenamedMs", "RenameOp", "AppearanceTrialUsedBits", "TrialAppearanceId", "TrialExpiresAt", "AppearanceSwitchSeq", "AppearanceOwnedBits", "PetCosmeticOwnedBits", "SkillVfxOwnedBits", "EquippedSkillVfx", "SpectateChatPref", "LightCardTrialWeekStartMs", "LightCardTrialUsed", "ShowcaseCosmeticOwnedBits", "EquippedShowcaseCosmetics", "CelebrationWeekStartMs", "CelebrationBindGoldClaimed", "CosmeticGiftWeekStartMs", "CosmeticGiftSentCount", "CosmeticGiftPendingDeliveries", "CosmeticGiftPendingRefunds" }, null, null, null, new pbr::GeneratedClrTypeInfo[] { null, null, }),
           new pbr::GeneratedClrTypeInfo(typeof(global::PlayerRenameOp), global::PlayerRenameOp.Parser, new[]{ "Seq", "Name", "HoldId", "CardItemId", "CardCount", "StartedMs" }, null, null, null, null),
+          new pbr::GeneratedClrTypeInfo(typeof(global::CosmeticGiftPendingDelivery), global::CosmeticGiftPendingDelivery.Parser, new[]{ "GiftOrderId", "TargetPlayerId", "TargetKind", "TargetIdU32", "TargetIdStr", "PaidDiamond", "SenderName", "IssuedAtMs" }, null, null, null, null),
+          new pbr::GeneratedClrTypeInfo(typeof(global::CosmeticGiftPendingRefund), global::CosmeticGiftPendingRefund.Parser, new[]{ "GiftOrderId", "SenderPlayerId", "RefundDiamond", "IssuedAtMs", "Reason" }, null, null, null, null),
           new pbr::GeneratedClrTypeInfo(typeof(global::PlayerStressTestProbe), global::PlayerStressTestProbe.Parser, new[]{ "TestSeq", "TestSig" }, null, null, null, null)
         }));
   }
@@ -100,6 +118,21 @@ public enum eSpectateChatPreference {
   /// 显式关闭：禁止局外人观战交流（仍允许正常观战）
   /// </summary>
   [pbr::OriginalName("SPECTATE_CHAT_PREF_FORBID")] SpectateChatPrefForbid = 2,
+}
+
+/// <summary>
+/// 受赠方为什么把一笔赠礼的灵石退回送礼方。退回消息里的 reason 文本由它确定性映射。
+/// </summary>
+public enum CosmeticGiftRefundReason {
+  [pbr::OriginalName("COSMETIC_GIFT_REFUND_REASON_UNSPECIFIED")] Unspecified = 0,
+  /// <summary>
+  /// 入账时受赠方已经拥有这件外观 / 这一季手记典藏。
+  /// </summary>
+  [pbr::OriginalName("COSMETIC_GIFT_REFUND_REASON_RECIPIENT_ALREADY_OWNED")] RecipientAlreadyOwned = 1,
+  /// <summary>
+  /// 入账时授予被确定性拒绝(标的在受赠方这边已下架、配表对不上)。
+  /// </summary>
+  [pbr::OriginalName("COSMETIC_GIFT_REFUND_REASON_RECIPIENT_GRANT_REJECTED")] RecipientGrantRejected = 2,
 }
 
 #endregion
@@ -1862,6 +1895,8 @@ public sealed partial class PlayerProfileComp : pb::IMessage<PlayerProfileComp>
     celebrationBindGoldClaimed_ = other.celebrationBindGoldClaimed_;
     cosmeticGiftWeekStartMs_ = other.cosmeticGiftWeekStartMs_;
     cosmeticGiftSentCount_ = other.cosmeticGiftSentCount_;
+    cosmeticGiftPendingDeliveries_ = other.cosmeticGiftPendingDeliveries_.Clone();
+    cosmeticGiftPendingRefunds_ = other.cosmeticGiftPendingRefunds_.Clone();
     _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
   }
 
@@ -2216,6 +2251,36 @@ public sealed partial class PlayerProfileComp : pb::IMessage<PlayerProfileComp>
     }
   }
 
+  /// <summary>Field number for the "cosmetic_gift_pending_deliveries" field.</summary>
+  public const int CosmeticGiftPendingDeliveriesFieldNumber = 24;
+  private static readonly pb::FieldCodec<global::CosmeticGiftPendingDelivery> _repeated_cosmeticGiftPendingDeliveries_codec
+      = pb::FieldCodec.ForMessage(194, global::CosmeticGiftPendingDelivery.Parser);
+  private readonly pbc::RepeatedField<global::CosmeticGiftPendingDelivery> cosmeticGiftPendingDeliveries_ = new pbc::RepeatedField<global::CosmeticGiftPendingDelivery>();
+  /// <summary>
+  /// 好友赠礼发件箱（docs/design/fair-monetization-v2-asset-seams.md §2.3）。两份列表都只由 PlayerAppearanceSystem 写，
+  /// 条目和它对应的资产变动在同一帧里改、随同一次存盘提交；提交之后 scene 才向对方的收件箱投递，对方确认收下后删掉条目。
+  /// 送礼方：灵石已扣、还没被受赠方收件箱确认收下的赠礼。
+  /// </summary>
+  [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+  [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+  public pbc::RepeatedField<global::CosmeticGiftPendingDelivery> CosmeticGiftPendingDeliveries {
+    get { return cosmeticGiftPendingDeliveries_; }
+  }
+
+  /// <summary>Field number for the "cosmetic_gift_pending_refunds" field.</summary>
+  public const int CosmeticGiftPendingRefundsFieldNumber = 25;
+  private static readonly pb::FieldCodec<global::CosmeticGiftPendingRefund> _repeated_cosmeticGiftPendingRefunds_codec
+      = pb::FieldCodec.ForMessage(202, global::CosmeticGiftPendingRefund.Parser);
+  private readonly pbc::RepeatedField<global::CosmeticGiftPendingRefund> cosmeticGiftPendingRefunds_ = new pbc::RepeatedField<global::CosmeticGiftPendingRefund>();
+  /// <summary>
+  /// 受赠方：入账没做成（已经拥有、授予被拒）、要把灵石退回送礼方而还没被对方收件箱确认收下的赠礼。
+  /// </summary>
+  [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+  [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+  public pbc::RepeatedField<global::CosmeticGiftPendingRefund> CosmeticGiftPendingRefunds {
+    get { return cosmeticGiftPendingRefunds_; }
+  }
+
   [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
   [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
   public override bool Equals(object other) {
@@ -2254,6 +2319,8 @@ public sealed partial class PlayerProfileComp : pb::IMessage<PlayerProfileComp>
     if (CelebrationBindGoldClaimed != other.CelebrationBindGoldClaimed) return false;
     if (CosmeticGiftWeekStartMs != other.CosmeticGiftWeekStartMs) return false;
     if (CosmeticGiftSentCount != other.CosmeticGiftSentCount) return false;
+    if(!cosmeticGiftPendingDeliveries_.Equals(other.cosmeticGiftPendingDeliveries_)) return false;
+    if(!cosmeticGiftPendingRefunds_.Equals(other.cosmeticGiftPendingRefunds_)) return false;
     return Equals(_unknownFields, other._unknownFields);
   }
 
@@ -2284,6 +2351,8 @@ public sealed partial class PlayerProfileComp : pb::IMessage<PlayerProfileComp>
     if (CelebrationBindGoldClaimed != 0) hash ^= CelebrationBindGoldClaimed.GetHashCode();
     if (CosmeticGiftWeekStartMs != 0UL) hash ^= CosmeticGiftWeekStartMs.GetHashCode();
     if (CosmeticGiftSentCount != 0) hash ^= CosmeticGiftSentCount.GetHashCode();
+    hash ^= cosmeticGiftPendingDeliveries_.GetHashCode();
+    hash ^= cosmeticGiftPendingRefunds_.GetHashCode();
     if (_unknownFields != null) {
       hash ^= _unknownFields.GetHashCode();
     }
@@ -2388,6 +2457,8 @@ public sealed partial class PlayerProfileComp : pb::IMessage<PlayerProfileComp>
       output.WriteRawTag(184, 1);
       output.WriteUInt32(CosmeticGiftSentCount);
     }
+    cosmeticGiftPendingDeliveries_.WriteTo(output, _repeated_cosmeticGiftPendingDeliveries_codec);
+    cosmeticGiftPendingRefunds_.WriteTo(output, _repeated_cosmeticGiftPendingRefunds_codec);
     if (_unknownFields != null) {
       _unknownFields.WriteTo(output);
     }
@@ -2484,6 +2555,8 @@ public sealed partial class PlayerProfileComp : pb::IMessage<PlayerProfileComp>
       output.WriteRawTag(184, 1);
       output.WriteUInt32(CosmeticGiftSentCount);
     }
+    cosmeticGiftPendingDeliveries_.WriteTo(ref output, _repeated_cosmeticGiftPendingDeliveries_codec);
+    cosmeticGiftPendingRefunds_.WriteTo(ref output, _repeated_cosmeticGiftPendingRefunds_codec);
     if (_unknownFields != null) {
       _unknownFields.WriteTo(ref output);
     }
@@ -2559,6 +2632,8 @@ public sealed partial class PlayerProfileComp : pb::IMessage<PlayerProfileComp>
     if (CosmeticGiftSentCount != 0) {
       size += 2 + pb::CodedOutputStream.ComputeUInt32Size(CosmeticGiftSentCount);
     }
+    size += cosmeticGiftPendingDeliveries_.CalculateSize(_repeated_cosmeticGiftPendingDeliveries_codec);
+    size += cosmeticGiftPendingRefunds_.CalculateSize(_repeated_cosmeticGiftPendingRefunds_codec);
     if (_unknownFields != null) {
       size += _unknownFields.CalculateSize();
     }
@@ -2639,6 +2714,8 @@ public sealed partial class PlayerProfileComp : pb::IMessage<PlayerProfileComp>
     if (other.CosmeticGiftSentCount != 0) {
       CosmeticGiftSentCount = other.CosmeticGiftSentCount;
     }
+    cosmeticGiftPendingDeliveries_.Add(other.cosmeticGiftPendingDeliveries_);
+    cosmeticGiftPendingRefunds_.Add(other.cosmeticGiftPendingRefunds_);
     _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
   }
 
@@ -2753,6 +2830,14 @@ public sealed partial class PlayerProfileComp : pb::IMessage<PlayerProfileComp>
           CosmeticGiftSentCount = input.ReadUInt32();
           break;
         }
+        case 194: {
+          cosmeticGiftPendingDeliveries_.AddEntriesFrom(input, _repeated_cosmeticGiftPendingDeliveries_codec);
+          break;
+        }
+        case 202: {
+          cosmeticGiftPendingRefunds_.AddEntriesFrom(input, _repeated_cosmeticGiftPendingRefunds_codec);
+          break;
+        }
       }
     }
   #endif
@@ -2865,6 +2950,14 @@ public sealed partial class PlayerProfileComp : pb::IMessage<PlayerProfileComp>
         }
         case 184: {
           CosmeticGiftSentCount = input.ReadUInt32();
+          break;
+        }
+        case 194: {
+          cosmeticGiftPendingDeliveries_.AddEntriesFrom(ref input, _repeated_cosmeticGiftPendingDeliveries_codec);
+          break;
+        }
+        case 202: {
+          cosmeticGiftPendingRefunds_.AddEntriesFrom(ref input, _repeated_cosmeticGiftPendingRefunds_codec);
           break;
         }
       }
@@ -3271,6 +3364,851 @@ public sealed partial class PlayerRenameOp : pb::IMessage<PlayerRenameOp>
 }
 
 /// <summary>
+/// 送礼方发件箱里的一笔赠礼(scene 写,随存档落库)。它和扣灵石、周计数加一在同一帧里写下、同一次存盘提交;
+/// 提交之后 scene 才向受赠方的收件箱投入账消息。收件箱确认收下 -> 删掉条目;收件箱明确的终局拒绝(受赠方角色不存在,
+/// 或这一次签发已过收件箱的签发时间窗而它从没收过) -> 原数退回灵石并删掉条目,两件事同一次存盘;其余结局一律留着重投。
+/// 入账消息由下面的字段逐字段确定性重建,所以每次重投的内容完全相同(收件箱把签发时刻和载荷一起算进内容摘要)。
+/// </summary>
+[global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
+public sealed partial class CosmeticGiftPendingDelivery : pb::IMessage<CosmeticGiftPendingDelivery>
+#if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+    , pb::IBufferMessage
+#endif
+{
+  private static readonly pb::MessageParser<CosmeticGiftPendingDelivery> _parser = new pb::MessageParser<CosmeticGiftPendingDelivery>(() => new CosmeticGiftPendingDelivery());
+  private pb::UnknownFieldSet _unknownFields;
+  [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+  [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+  public static pb::MessageParser<CosmeticGiftPendingDelivery> Parser { get { return _parser; } }
+
+  [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+  [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+  public static pbr::MessageDescriptor Descriptor {
+    get { return global::PlayerCompReflection.Descriptor.MessageTypes[9]; }
+  }
+
+  [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+  [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+  pbr::MessageDescriptor pb::IMessage.Descriptor {
+    get { return Descriptor; }
+  }
+
+  [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+  [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+  public CosmeticGiftPendingDelivery() {
+    OnConstruction();
+  }
+
+  partial void OnConstruction();
+
+  [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+  [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+  public CosmeticGiftPendingDelivery(CosmeticGiftPendingDelivery other) : this() {
+    giftOrderId_ = other.giftOrderId_;
+    targetPlayerId_ = other.targetPlayerId_;
+    targetKind_ = other.targetKind_;
+    targetIdU32_ = other.targetIdU32_;
+    targetIdStr_ = other.targetIdStr_;
+    paidDiamond_ = other.paidDiamond_;
+    senderName_ = other.senderName_;
+    issuedAtMs_ = other.issuedAtMs_;
+    _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
+  }
+
+  [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+  [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+  public CosmeticGiftPendingDelivery Clone() {
+    return new CosmeticGiftPendingDelivery(this);
+  }
+
+  /// <summary>Field number for the "gift_order_id" field.</summary>
+  public const int GiftOrderIdFieldNumber = 1;
+  private ulong giftOrderId_;
+  /// <summary>
+  /// 礼单号:发号器永久 ID(txlog 种类)。收件箱、退回、撤回都按它认单。不是 SnowFlake,不能按大小判断先后。
+  /// </summary>
+  [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+  [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+  public ulong GiftOrderId {
+    get { return giftOrderId_; }
+    set {
+      giftOrderId_ = value;
+    }
+  }
+
+  /// <summary>Field number for the "target_player_id" field.</summary>
+  public const int TargetPlayerIdFieldNumber = 2;
+  private ulong targetPlayerId_;
+  /// <summary>
+  /// 受赠方
+  /// </summary>
+  [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+  [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+  public ulong TargetPlayerId {
+    get { return targetPlayerId_; }
+    set {
+      targetPlayerId_ = value;
+    }
+  }
+
+  /// <summary>Field number for the "target_kind" field.</summary>
+  public const int TargetKindFieldNumber = 3;
+  private uint targetKind_;
+  /// <summary>
+  /// CosmeticGiftTargetKind 的数值
+  /// </summary>
+  [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+  [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+  public uint TargetKind {
+    get { return targetKind_; }
+    set {
+      targetKind_ = value;
+    }
+  }
+
+  /// <summary>Field number for the "target_id_u32" field.</summary>
+  public const int TargetIdU32FieldNumber = 4;
+  private uint targetIdU32_;
+  [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+  [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+  public uint TargetIdU32 {
+    get { return targetIdU32_; }
+    set {
+      targetIdU32_ = value;
+    }
+  }
+
+  /// <summary>Field number for the "target_id_str" field.</summary>
+  public const int TargetIdStrFieldNumber = 5;
+  private string targetIdStr_ = "";
+  [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+  [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+  public string TargetIdStr {
+    get { return targetIdStr_; }
+    set {
+      targetIdStr_ = pb::ProtoPreconditions.CheckNotNull(value, "value");
+    }
+  }
+
+  /// <summary>Field number for the "paid_diamond" field.</summary>
+  public const int PaidDiamondFieldNumber = 6;
+  private ulong paidDiamond_;
+  /// <summary>
+  /// 已经扣掉的真实灵石;终局拒绝时原数退回。
+  /// </summary>
+  [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+  [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+  public ulong PaidDiamond {
+    get { return paidDiamond_; }
+    set {
+      paidDiamond_ = value;
+    }
+  }
+
+  /// <summary>Field number for the "sender_name" field.</summary>
+  public const int SenderNameFieldNumber = 7;
+  private string senderName_ = "";
+  /// <summary>
+  /// 送礼那一刻的送礼方名字。之后改了名,重投仍用这一份。
+  /// </summary>
+  [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+  [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+  public string SenderName {
+    get { return senderName_; }
+    set {
+      senderName_ = pb::ProtoPreconditions.CheckNotNull(value, "value");
+    }
+  }
+
+  /// <summary>Field number for the "issued_at_ms" field.</summary>
+  public const int IssuedAtMsFieldNumber = 8;
+  private ulong issuedAtMs_;
+  /// <summary>
+  /// 签发时刻 Unix 毫秒。只在送礼那一刻生成一次,重投原样带回。
+  /// </summary>
+  [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+  [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+  public ulong IssuedAtMs {
+    get { return issuedAtMs_; }
+    set {
+      issuedAtMs_ = value;
+    }
+  }
+
+  [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+  [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+  public override bool Equals(object other) {
+    return Equals(other as CosmeticGiftPendingDelivery);
+  }
+
+  [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+  [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+  public bool Equals(CosmeticGiftPendingDelivery other) {
+    if (ReferenceEquals(other, null)) {
+      return false;
+    }
+    if (ReferenceEquals(other, this)) {
+      return true;
+    }
+    if (GiftOrderId != other.GiftOrderId) return false;
+    if (TargetPlayerId != other.TargetPlayerId) return false;
+    if (TargetKind != other.TargetKind) return false;
+    if (TargetIdU32 != other.TargetIdU32) return false;
+    if (TargetIdStr != other.TargetIdStr) return false;
+    if (PaidDiamond != other.PaidDiamond) return false;
+    if (SenderName != other.SenderName) return false;
+    if (IssuedAtMs != other.IssuedAtMs) return false;
+    return Equals(_unknownFields, other._unknownFields);
+  }
+
+  [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+  [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+  public override int GetHashCode() {
+    int hash = 1;
+    if (GiftOrderId != 0UL) hash ^= GiftOrderId.GetHashCode();
+    if (TargetPlayerId != 0UL) hash ^= TargetPlayerId.GetHashCode();
+    if (TargetKind != 0) hash ^= TargetKind.GetHashCode();
+    if (TargetIdU32 != 0) hash ^= TargetIdU32.GetHashCode();
+    if (TargetIdStr.Length != 0) hash ^= TargetIdStr.GetHashCode();
+    if (PaidDiamond != 0UL) hash ^= PaidDiamond.GetHashCode();
+    if (SenderName.Length != 0) hash ^= SenderName.GetHashCode();
+    if (IssuedAtMs != 0UL) hash ^= IssuedAtMs.GetHashCode();
+    if (_unknownFields != null) {
+      hash ^= _unknownFields.GetHashCode();
+    }
+    return hash;
+  }
+
+  [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+  [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+  public override string ToString() {
+    return pb::JsonFormatter.ToDiagnosticString(this);
+  }
+
+  [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+  [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+  public void WriteTo(pb::CodedOutputStream output) {
+  #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+    output.WriteRawMessage(this);
+  #else
+    if (GiftOrderId != 0UL) {
+      output.WriteRawTag(8);
+      output.WriteUInt64(GiftOrderId);
+    }
+    if (TargetPlayerId != 0UL) {
+      output.WriteRawTag(16);
+      output.WriteUInt64(TargetPlayerId);
+    }
+    if (TargetKind != 0) {
+      output.WriteRawTag(24);
+      output.WriteUInt32(TargetKind);
+    }
+    if (TargetIdU32 != 0) {
+      output.WriteRawTag(32);
+      output.WriteUInt32(TargetIdU32);
+    }
+    if (TargetIdStr.Length != 0) {
+      output.WriteRawTag(42);
+      output.WriteString(TargetIdStr);
+    }
+    if (PaidDiamond != 0UL) {
+      output.WriteRawTag(48);
+      output.WriteUInt64(PaidDiamond);
+    }
+    if (SenderName.Length != 0) {
+      output.WriteRawTag(58);
+      output.WriteString(SenderName);
+    }
+    if (IssuedAtMs != 0UL) {
+      output.WriteRawTag(64);
+      output.WriteUInt64(IssuedAtMs);
+    }
+    if (_unknownFields != null) {
+      _unknownFields.WriteTo(output);
+    }
+  #endif
+  }
+
+  #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+  [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+  [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+  void pb::IBufferMessage.InternalWriteTo(ref pb::WriteContext output) {
+    if (GiftOrderId != 0UL) {
+      output.WriteRawTag(8);
+      output.WriteUInt64(GiftOrderId);
+    }
+    if (TargetPlayerId != 0UL) {
+      output.WriteRawTag(16);
+      output.WriteUInt64(TargetPlayerId);
+    }
+    if (TargetKind != 0) {
+      output.WriteRawTag(24);
+      output.WriteUInt32(TargetKind);
+    }
+    if (TargetIdU32 != 0) {
+      output.WriteRawTag(32);
+      output.WriteUInt32(TargetIdU32);
+    }
+    if (TargetIdStr.Length != 0) {
+      output.WriteRawTag(42);
+      output.WriteString(TargetIdStr);
+    }
+    if (PaidDiamond != 0UL) {
+      output.WriteRawTag(48);
+      output.WriteUInt64(PaidDiamond);
+    }
+    if (SenderName.Length != 0) {
+      output.WriteRawTag(58);
+      output.WriteString(SenderName);
+    }
+    if (IssuedAtMs != 0UL) {
+      output.WriteRawTag(64);
+      output.WriteUInt64(IssuedAtMs);
+    }
+    if (_unknownFields != null) {
+      _unknownFields.WriteTo(ref output);
+    }
+  }
+  #endif
+
+  [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+  [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+  public int CalculateSize() {
+    int size = 0;
+    if (GiftOrderId != 0UL) {
+      size += 1 + pb::CodedOutputStream.ComputeUInt64Size(GiftOrderId);
+    }
+    if (TargetPlayerId != 0UL) {
+      size += 1 + pb::CodedOutputStream.ComputeUInt64Size(TargetPlayerId);
+    }
+    if (TargetKind != 0) {
+      size += 1 + pb::CodedOutputStream.ComputeUInt32Size(TargetKind);
+    }
+    if (TargetIdU32 != 0) {
+      size += 1 + pb::CodedOutputStream.ComputeUInt32Size(TargetIdU32);
+    }
+    if (TargetIdStr.Length != 0) {
+      size += 1 + pb::CodedOutputStream.ComputeStringSize(TargetIdStr);
+    }
+    if (PaidDiamond != 0UL) {
+      size += 1 + pb::CodedOutputStream.ComputeUInt64Size(PaidDiamond);
+    }
+    if (SenderName.Length != 0) {
+      size += 1 + pb::CodedOutputStream.ComputeStringSize(SenderName);
+    }
+    if (IssuedAtMs != 0UL) {
+      size += 1 + pb::CodedOutputStream.ComputeUInt64Size(IssuedAtMs);
+    }
+    if (_unknownFields != null) {
+      size += _unknownFields.CalculateSize();
+    }
+    return size;
+  }
+
+  [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+  [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+  public void MergeFrom(CosmeticGiftPendingDelivery other) {
+    if (other == null) {
+      return;
+    }
+    if (other.GiftOrderId != 0UL) {
+      GiftOrderId = other.GiftOrderId;
+    }
+    if (other.TargetPlayerId != 0UL) {
+      TargetPlayerId = other.TargetPlayerId;
+    }
+    if (other.TargetKind != 0) {
+      TargetKind = other.TargetKind;
+    }
+    if (other.TargetIdU32 != 0) {
+      TargetIdU32 = other.TargetIdU32;
+    }
+    if (other.TargetIdStr.Length != 0) {
+      TargetIdStr = other.TargetIdStr;
+    }
+    if (other.PaidDiamond != 0UL) {
+      PaidDiamond = other.PaidDiamond;
+    }
+    if (other.SenderName.Length != 0) {
+      SenderName = other.SenderName;
+    }
+    if (other.IssuedAtMs != 0UL) {
+      IssuedAtMs = other.IssuedAtMs;
+    }
+    _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
+  }
+
+  [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+  [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+  public void MergeFrom(pb::CodedInputStream input) {
+  #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+    input.ReadRawMessage(this);
+  #else
+    uint tag;
+    while ((tag = input.ReadTag()) != 0) {
+    if ((tag & 7) == 4) {
+      // Abort on any end group tag.
+      return;
+    }
+    switch(tag) {
+        default:
+          _unknownFields = pb::UnknownFieldSet.MergeFieldFrom(_unknownFields, input);
+          break;
+        case 8: {
+          GiftOrderId = input.ReadUInt64();
+          break;
+        }
+        case 16: {
+          TargetPlayerId = input.ReadUInt64();
+          break;
+        }
+        case 24: {
+          TargetKind = input.ReadUInt32();
+          break;
+        }
+        case 32: {
+          TargetIdU32 = input.ReadUInt32();
+          break;
+        }
+        case 42: {
+          TargetIdStr = input.ReadString();
+          break;
+        }
+        case 48: {
+          PaidDiamond = input.ReadUInt64();
+          break;
+        }
+        case 58: {
+          SenderName = input.ReadString();
+          break;
+        }
+        case 64: {
+          IssuedAtMs = input.ReadUInt64();
+          break;
+        }
+      }
+    }
+  #endif
+  }
+
+  #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+  [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+  [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+  void pb::IBufferMessage.InternalMergeFrom(ref pb::ParseContext input) {
+    uint tag;
+    while ((tag = input.ReadTag()) != 0) {
+    if ((tag & 7) == 4) {
+      // Abort on any end group tag.
+      return;
+    }
+    switch(tag) {
+        default:
+          _unknownFields = pb::UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
+          break;
+        case 8: {
+          GiftOrderId = input.ReadUInt64();
+          break;
+        }
+        case 16: {
+          TargetPlayerId = input.ReadUInt64();
+          break;
+        }
+        case 24: {
+          TargetKind = input.ReadUInt32();
+          break;
+        }
+        case 32: {
+          TargetIdU32 = input.ReadUInt32();
+          break;
+        }
+        case 42: {
+          TargetIdStr = input.ReadString();
+          break;
+        }
+        case 48: {
+          PaidDiamond = input.ReadUInt64();
+          break;
+        }
+        case 58: {
+          SenderName = input.ReadString();
+          break;
+        }
+        case 64: {
+          IssuedAtMs = input.ReadUInt64();
+          break;
+        }
+      }
+    }
+  }
+  #endif
+
+}
+
+/// <summary>
+/// 受赠方发件箱里的一笔退回(scene 写,随存档落库)。入账执行器发现做不成时写下,和收件箱游标的推进同一次存盘提交
+/// (这条赠礼的结局与它同一帧记进 inbox_ledger,收件箱要等含结局的存档提交之后才确认);提交之后 scene 才向送礼方的
+/// 收件箱投退回消息,重投到对方收下为止。对方角色已不存在 -> 没有人可退,删掉条目。
+/// </summary>
+[global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
+public sealed partial class CosmeticGiftPendingRefund : pb::IMessage<CosmeticGiftPendingRefund>
+#if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+    , pb::IBufferMessage
+#endif
+{
+  private static readonly pb::MessageParser<CosmeticGiftPendingRefund> _parser = new pb::MessageParser<CosmeticGiftPendingRefund>(() => new CosmeticGiftPendingRefund());
+  private pb::UnknownFieldSet _unknownFields;
+  [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+  [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+  public static pb::MessageParser<CosmeticGiftPendingRefund> Parser { get { return _parser; } }
+
+  [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+  [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+  public static pbr::MessageDescriptor Descriptor {
+    get { return global::PlayerCompReflection.Descriptor.MessageTypes[10]; }
+  }
+
+  [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+  [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+  pbr::MessageDescriptor pb::IMessage.Descriptor {
+    get { return Descriptor; }
+  }
+
+  [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+  [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+  public CosmeticGiftPendingRefund() {
+    OnConstruction();
+  }
+
+  partial void OnConstruction();
+
+  [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+  [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+  public CosmeticGiftPendingRefund(CosmeticGiftPendingRefund other) : this() {
+    giftOrderId_ = other.giftOrderId_;
+    senderPlayerId_ = other.senderPlayerId_;
+    refundDiamond_ = other.refundDiamond_;
+    issuedAtMs_ = other.issuedAtMs_;
+    reason_ = other.reason_;
+    _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
+  }
+
+  [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+  [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+  public CosmeticGiftPendingRefund Clone() {
+    return new CosmeticGiftPendingRefund(this);
+  }
+
+  /// <summary>Field number for the "gift_order_id" field.</summary>
+  public const int GiftOrderIdFieldNumber = 1;
+  private ulong giftOrderId_;
+  /// <summary>
+  /// 被退回的那一笔赠礼的礼单号;退回消息按它幂等
+  /// </summary>
+  [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+  [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+  public ulong GiftOrderId {
+    get { return giftOrderId_; }
+    set {
+      giftOrderId_ = value;
+    }
+  }
+
+  /// <summary>Field number for the "sender_player_id" field.</summary>
+  public const int SenderPlayerIdFieldNumber = 2;
+  private ulong senderPlayerId_;
+  /// <summary>
+  /// 退给谁(原送礼方)
+  /// </summary>
+  [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+  [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+  public ulong SenderPlayerId {
+    get { return senderPlayerId_; }
+    set {
+      senderPlayerId_ = value;
+    }
+  }
+
+  /// <summary>Field number for the "refund_diamond" field.</summary>
+  public const int RefundDiamondFieldNumber = 3;
+  private ulong refundDiamond_;
+  /// <summary>
+  /// 退回的真实灵石 = 入账消息里的 paid_diamond
+  /// </summary>
+  [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+  [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+  public ulong RefundDiamond {
+    get { return refundDiamond_; }
+    set {
+      refundDiamond_ = value;
+    }
+  }
+
+  /// <summary>Field number for the "issued_at_ms" field.</summary>
+  public const int IssuedAtMsFieldNumber = 4;
+  private ulong issuedAtMs_;
+  /// <summary>
+  /// 这一次签发的时刻 Unix 毫秒,重投原样带回。对方收件箱明确答复「这一次签发已过时间窗、且从没收过」时换成当时的时刻
+  /// 重新签发(欠款还在);新值落盘之后才按新值投。
+  /// </summary>
+  [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+  [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+  public ulong IssuedAtMs {
+    get { return issuedAtMs_; }
+    set {
+      issuedAtMs_ = value;
+    }
+  }
+
+  /// <summary>Field number for the "reason" field.</summary>
+  public const int ReasonFieldNumber = 5;
+  private global::CosmeticGiftRefundReason reason_ = global::CosmeticGiftRefundReason.Unspecified;
+  [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+  [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+  public global::CosmeticGiftRefundReason Reason {
+    get { return reason_; }
+    set {
+      reason_ = value;
+    }
+  }
+
+  [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+  [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+  public override bool Equals(object other) {
+    return Equals(other as CosmeticGiftPendingRefund);
+  }
+
+  [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+  [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+  public bool Equals(CosmeticGiftPendingRefund other) {
+    if (ReferenceEquals(other, null)) {
+      return false;
+    }
+    if (ReferenceEquals(other, this)) {
+      return true;
+    }
+    if (GiftOrderId != other.GiftOrderId) return false;
+    if (SenderPlayerId != other.SenderPlayerId) return false;
+    if (RefundDiamond != other.RefundDiamond) return false;
+    if (IssuedAtMs != other.IssuedAtMs) return false;
+    if (Reason != other.Reason) return false;
+    return Equals(_unknownFields, other._unknownFields);
+  }
+
+  [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+  [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+  public override int GetHashCode() {
+    int hash = 1;
+    if (GiftOrderId != 0UL) hash ^= GiftOrderId.GetHashCode();
+    if (SenderPlayerId != 0UL) hash ^= SenderPlayerId.GetHashCode();
+    if (RefundDiamond != 0UL) hash ^= RefundDiamond.GetHashCode();
+    if (IssuedAtMs != 0UL) hash ^= IssuedAtMs.GetHashCode();
+    if (Reason != global::CosmeticGiftRefundReason.Unspecified) hash ^= Reason.GetHashCode();
+    if (_unknownFields != null) {
+      hash ^= _unknownFields.GetHashCode();
+    }
+    return hash;
+  }
+
+  [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+  [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+  public override string ToString() {
+    return pb::JsonFormatter.ToDiagnosticString(this);
+  }
+
+  [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+  [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+  public void WriteTo(pb::CodedOutputStream output) {
+  #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+    output.WriteRawMessage(this);
+  #else
+    if (GiftOrderId != 0UL) {
+      output.WriteRawTag(8);
+      output.WriteUInt64(GiftOrderId);
+    }
+    if (SenderPlayerId != 0UL) {
+      output.WriteRawTag(16);
+      output.WriteUInt64(SenderPlayerId);
+    }
+    if (RefundDiamond != 0UL) {
+      output.WriteRawTag(24);
+      output.WriteUInt64(RefundDiamond);
+    }
+    if (IssuedAtMs != 0UL) {
+      output.WriteRawTag(32);
+      output.WriteUInt64(IssuedAtMs);
+    }
+    if (Reason != global::CosmeticGiftRefundReason.Unspecified) {
+      output.WriteRawTag(40);
+      output.WriteEnum((int) Reason);
+    }
+    if (_unknownFields != null) {
+      _unknownFields.WriteTo(output);
+    }
+  #endif
+  }
+
+  #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+  [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+  [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+  void pb::IBufferMessage.InternalWriteTo(ref pb::WriteContext output) {
+    if (GiftOrderId != 0UL) {
+      output.WriteRawTag(8);
+      output.WriteUInt64(GiftOrderId);
+    }
+    if (SenderPlayerId != 0UL) {
+      output.WriteRawTag(16);
+      output.WriteUInt64(SenderPlayerId);
+    }
+    if (RefundDiamond != 0UL) {
+      output.WriteRawTag(24);
+      output.WriteUInt64(RefundDiamond);
+    }
+    if (IssuedAtMs != 0UL) {
+      output.WriteRawTag(32);
+      output.WriteUInt64(IssuedAtMs);
+    }
+    if (Reason != global::CosmeticGiftRefundReason.Unspecified) {
+      output.WriteRawTag(40);
+      output.WriteEnum((int) Reason);
+    }
+    if (_unknownFields != null) {
+      _unknownFields.WriteTo(ref output);
+    }
+  }
+  #endif
+
+  [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+  [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+  public int CalculateSize() {
+    int size = 0;
+    if (GiftOrderId != 0UL) {
+      size += 1 + pb::CodedOutputStream.ComputeUInt64Size(GiftOrderId);
+    }
+    if (SenderPlayerId != 0UL) {
+      size += 1 + pb::CodedOutputStream.ComputeUInt64Size(SenderPlayerId);
+    }
+    if (RefundDiamond != 0UL) {
+      size += 1 + pb::CodedOutputStream.ComputeUInt64Size(RefundDiamond);
+    }
+    if (IssuedAtMs != 0UL) {
+      size += 1 + pb::CodedOutputStream.ComputeUInt64Size(IssuedAtMs);
+    }
+    if (Reason != global::CosmeticGiftRefundReason.Unspecified) {
+      size += 1 + pb::CodedOutputStream.ComputeEnumSize((int) Reason);
+    }
+    if (_unknownFields != null) {
+      size += _unknownFields.CalculateSize();
+    }
+    return size;
+  }
+
+  [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+  [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+  public void MergeFrom(CosmeticGiftPendingRefund other) {
+    if (other == null) {
+      return;
+    }
+    if (other.GiftOrderId != 0UL) {
+      GiftOrderId = other.GiftOrderId;
+    }
+    if (other.SenderPlayerId != 0UL) {
+      SenderPlayerId = other.SenderPlayerId;
+    }
+    if (other.RefundDiamond != 0UL) {
+      RefundDiamond = other.RefundDiamond;
+    }
+    if (other.IssuedAtMs != 0UL) {
+      IssuedAtMs = other.IssuedAtMs;
+    }
+    if (other.Reason != global::CosmeticGiftRefundReason.Unspecified) {
+      Reason = other.Reason;
+    }
+    _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
+  }
+
+  [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+  [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+  public void MergeFrom(pb::CodedInputStream input) {
+  #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+    input.ReadRawMessage(this);
+  #else
+    uint tag;
+    while ((tag = input.ReadTag()) != 0) {
+    if ((tag & 7) == 4) {
+      // Abort on any end group tag.
+      return;
+    }
+    switch(tag) {
+        default:
+          _unknownFields = pb::UnknownFieldSet.MergeFieldFrom(_unknownFields, input);
+          break;
+        case 8: {
+          GiftOrderId = input.ReadUInt64();
+          break;
+        }
+        case 16: {
+          SenderPlayerId = input.ReadUInt64();
+          break;
+        }
+        case 24: {
+          RefundDiamond = input.ReadUInt64();
+          break;
+        }
+        case 32: {
+          IssuedAtMs = input.ReadUInt64();
+          break;
+        }
+        case 40: {
+          Reason = (global::CosmeticGiftRefundReason) input.ReadEnum();
+          break;
+        }
+      }
+    }
+  #endif
+  }
+
+  #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+  [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+  [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+  void pb::IBufferMessage.InternalMergeFrom(ref pb::ParseContext input) {
+    uint tag;
+    while ((tag = input.ReadTag()) != 0) {
+    if ((tag & 7) == 4) {
+      // Abort on any end group tag.
+      return;
+    }
+    switch(tag) {
+        default:
+          _unknownFields = pb::UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
+          break;
+        case 8: {
+          GiftOrderId = input.ReadUInt64();
+          break;
+        }
+        case 16: {
+          SenderPlayerId = input.ReadUInt64();
+          break;
+        }
+        case 24: {
+          RefundDiamond = input.ReadUInt64();
+          break;
+        }
+        case 32: {
+          IssuedAtMs = input.ReadUInt64();
+          break;
+        }
+        case 40: {
+          Reason = (global::CosmeticGiftRefundReason) input.ReadEnum();
+          break;
+        }
+      }
+    }
+  }
+  #endif
+
+}
+
+/// <summary>
 /// Stress-test instrumentation for player-data persistence.
 ///
 /// Stamped by the producer (Scene's SavePlayer when an env-var probe
@@ -3295,7 +4233,7 @@ public sealed partial class PlayerStressTestProbe : pb::IMessage<PlayerStressTes
   [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
   [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
   public static pbr::MessageDescriptor Descriptor {
-    get { return global::PlayerCompReflection.Descriptor.MessageTypes[9]; }
+    get { return global::PlayerCompReflection.Descriptor.MessageTypes[11]; }
   }
 
   [global::System.Diagnostics.DebuggerNonUserCodeAttribute]

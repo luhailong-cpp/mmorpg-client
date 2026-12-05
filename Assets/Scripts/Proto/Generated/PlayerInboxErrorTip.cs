@@ -23,7 +23,7 @@ public static partial class PlayerInboxErrorTipReflection {
     byte[] descriptorData = global::System.Convert.FromBase64String(
         string.Concat(
           "CjVnZW5lcmF0ZWQvY29kZS9wcm90by90aXAvcGxheWVyX2luYm94X2Vycm9y",
-          "X3RpcC5wcm90byqaBAoScGxheWVyX2luYm94X2Vycm9yEhkKFWtQbGF5ZXJf",
+          "X3RpcC5wcm90byq5BAoScGxheWVyX2luYm94X2Vycm9yEhkKFWtQbGF5ZXJf",
           "aW5ib3hfZXJyb3JPSxAAEhoKFGtQbGF5ZXJJbmJveERpc2FibGVkEMjiARId",
           "ChdrUGxheWVySW5ib3hVbmtub3duVHlwZRDJ4gESIAoaa1BsYXllckluYm94",
           "UGxheWVyTm90Rm91bmQQyuIBEiAKGmtQbGF5ZXJJbmJveFBheWxvYWRJbnZh",
@@ -35,8 +35,8 @@ public static partial class PlayerInboxErrorTipReflection {
           "ZXF1aXJlZBDS4gESHAoWa1BsYXllckluYm94RXBvY2hBaGVhZBDT4gESHgoY",
           "a1BsYXllckluYm94SXRlbU5vdEZvdW5kENTiARIjCh1rUGxheWVySW5ib3hJ",
           "dGVtU3RhdGVDb25mbGljdBDV4gESIgoca1BsYXllckluYm94U3RvcmVVbmF2",
-          "YWlsYWJsZRDW4gFCJAoOY29tLmdhbWUudGFibGVaEmdlbmVyYXRlZC9wYi90",
-          "YWJsZWIGcHJvdG8z"));
+          "YWlsYWJsZRDW4gESHQoXa1BsYXllckluYm94Um9sZVJlbW92ZWQQ1+IBQiQK",
+          "DmNvbS5nYW1lLnRhYmxlWhJnZW5lcmF0ZWQvcGIvdGFibGViBnByb3RvMw=="));
     descriptor = pbr::FileDescriptor.FromGeneratedCode(descriptorData,
         new pbr::FileDescriptor[] { },
         new pbr::GeneratedClrTypeInfo(new[] {typeof(global::player_inbox_error), }, null, null));
@@ -62,6 +62,7 @@ public enum player_inbox_error {
   [pbr::OriginalName("kPlayerInboxItemNotFound")] KPlayerInboxItemNotFound = 29012,
   [pbr::OriginalName("kPlayerInboxItemStateConflict")] KPlayerInboxItemStateConflict = 29013,
   [pbr::OriginalName("kPlayerInboxStoreUnavailable")] KPlayerInboxStoreUnavailable = 29014,
+  [pbr::OriginalName("kPlayerInboxRoleRemoved")] KPlayerInboxRoleRemoved = 29015,
 }
 
 #endregion
