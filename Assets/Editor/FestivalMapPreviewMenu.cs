@@ -39,6 +39,8 @@ namespace MmorpgClient.Editor.CurrentMaps
         public const string FenghuangMountainScenePath = "Assets/Scenes/World/FenghuangMountain.unity";
         public const string AncientCourtyardScenePath = "Assets/Scenes/World/AncientCourtyard.unity";
         public const string DieyunPassScenePath = "Assets/Scenes/World/DieyunPass.unity";
+        public const string LutingFerryScenePath = "Assets/Scenes/World/LutingFerry.unity";
+        public const string ChitaoMarketScenePath = "Assets/Scenes/World/ChitaoMarket.unity";
         public const string Map01000ScenePath = "Assets/Scenes/World/Map01000.unity";
         public const string Map01007ScenePath = "Assets/Scenes/World/Map01007.unity";
         public const string Map02000ScenePath = "Assets/Scenes/World/Map02000.unity";
@@ -162,6 +164,12 @@ namespace MmorpgClient.Editor.CurrentMaps
         [MenuItem("MMORPG/Maps/叠云关双节走图")]
         public static void OpenDieyunPass() => OpenScene(DieyunPassScenePath);
 
+        [MenuItem("MMORPG/Maps/鹭汀渡双节走图")]
+        public static void OpenLutingFerry() => OpenScene(LutingFerryScenePath);
+
+        [MenuItem("MMORPG/Maps/赤陶集双节走图")]
+        public static void OpenChitaoMarket() => OpenScene(ChitaoMarketScenePath);
+
         [MenuItem("MMORPG/Maps/地图 01000 双节走图")]
         public static void OpenMap01000() => OpenScene(Map01000ScenePath);
 
@@ -270,6 +278,7 @@ namespace MmorpgClient.Editor.CurrentMaps
         [MenuItem("MMORPG/Maps/凤凰山双节走图", true)]
         [MenuItem("MMORPG/Maps/古庙庭院双节走图", true)]
         [MenuItem("MMORPG/Maps/叠云关双节走图", true)]
+        [MenuItem("MMORPG/Maps/鹭汀渡双节走图", true)]
         [MenuItem("MMORPG/Maps/地图 01000 双节走图", true)]
         [MenuItem("MMORPG/Maps/地图 01007 双节走图", true)]
         [MenuItem("MMORPG/Maps/地图 02000 双节走图", true)]

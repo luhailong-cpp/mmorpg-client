@@ -1,0 +1,98 @@
+{
+  "schemaVersion": 1,
+  "mapId": "pc:60000",
+  "sceneId": 60000,
+  "revision": "pc60000-double-halls-hd4x-close-detail-20261204",
+  "sourcePackage": "designs/pc60000-double-halls-hd4x-close-detail-20261204",
+  "publishedCommit": "02654051d6c3fd5ad9400fada74bd47434f50750",
+  "parentCommit": "46c9cdfa8b8dd79d8061b1ddb9fe5eb11a870d32",
+  "parentSourceHandoffCommit": "3568b24109bed4f63d2d53e8c219a541184b8682",
+  "deliveryManifestSha256": "d5fd151dff4c74d4c343e2dd42de640ceb7b3840733f05709bb513a715bd4350",
+  "fileCount": 137,
+  "bytes": 385906357,
+  "lfsPaths": 116,
+  "uniqueLfsObjects": 85,
+  "repairedTiles": [
+    "r02_c08",
+    "r05_c08"
+  ],
+  "repairedRegions": {
+    "east-wing": {
+      "roiXYXY": [
+        7368,
+        1308,
+        7592,
+        1532
+      ],
+      "changedPixels": 31618
+    },
+    "southeast-stern": {
+      "roiXYXY": [
+        7838,
+        4338,
+        8062,
+        4562
+      ],
+      "changedPixels": 38891
+    }
+  },
+  "verifiedOriginalsCount": 9,
+  "verifiedOriginalsTotalBytes": 27709734,
+  "verifiedOriginals": [
+    {
+      "azureCommit": "3568b24109bed4f63d2d53e8c219a541184b8682",
+      "azurePath": "handoffs/pc60000-double-halls-hd4x-20261203/source/native/west-waterfall.native.png",
+      "bytes": 3382328,
+      "sha256": "9ad0858f26014ddde0a415f6ae380f17fe9c8779b9d99c1c5f9fd89afcf43f57"
+    },
+    {
+      "azureCommit": "3568b24109bed4f63d2d53e8c219a541184b8682",
+      "azurePath": "handoffs/pc60000-double-halls-hd4x-20261203/source/native/west-hall.native.png",
+      "bytes": 3324914,
+      "sha256": "10bd1e4b4617c8db9bf78ce3722fc3731901efe48fea4ee7fdf67ca532ba50dc"
+    },
+    {
+      "azureCommit": "02654051d6c3fd5ad9400fada74bd47434f50750",
+      "azurePath": "designs/pc60000-double-halls-hd4x-close-detail-20261204/source/native/southeast-stern.native.png",
+      "bytes": 2094887,
+      "sha256": "993df7f35e19be573a5ff96701045756b5d4c4c120092ff243386e292ba410f4"
+    },
+    {
+      "azureCommit": "3568b24109bed4f63d2d53e8c219a541184b8682",
+      "azurePath": "handoffs/pc60000-double-halls-hd4x-20261203/source/native/east-hall.native.png",
+      "bytes": 3453484,
+      "sha256": "dc00af60e8c3396ae88244c85a7800d451ac34d666ea5fef4f76fec6632f1985"
+    },
+    {
+      "azureCommit": "3568b24109bed4f63d2d53e8c219a541184b8682",
+      "azurePath": "handoffs/pc60000-double-halls-hd4x-20261203/source/native/courtyard-road.native.png",
+      "bytes": 3508261,
+      "sha256": "8d6128a78e927a0485b438b9c0304a4be3b6efc0b0820d79e7cc4865d96a2f52"
+    },
+    {
+      "azureCommit": "3568b24109bed4f63d2d53e8c219a541184b8682",
+      "azurePath": "handoffs/pc60000-double-halls-hd4x-20261203/source/native/golden-ship.native.png",
+      "bytes": 3383815,
+      "sha256": "6b5224490fd5e6c32e8f2a84e054833f01e250e2f6af8f597af1ffed56253890"
+    },
+    {
+      "azureCommit": "3568b24109bed4f63d2d53e8c219a541184b8682",
+      "azurePath": "handoffs/pc60000-double-halls-hd4x-20261203/source/native/jade-lotus.native.png",
+      "bytes": 2644527,
+      "sha256": "f8aa6967296ace7b2536a6b9ae0db3cec51d21c05b9f0c8095b96b882b5e61e3"
+    },
+    {
+      "azureCommit": "3568b24109bed4f63d2d53e8c219a541184b8682",
+      "azurePath": "handoffs/pc60000-double-halls-hd4x-20261203/source/native/central-stairs.native.png",
+      "bytes": 3653073,
+      "sha256": "ff0486937d3faec84c8dbf222d6648a7b5b3626451ab0d4b618cc121c8648d3a"
+    },
+    {
+      "azureCommit": "02654051d6c3fd5ad9400fada74bd47434f50750",
+      "azurePath": "designs/pc60000-double-halls-hd4x-close-detail-20261204/source/native/east-wing.native.png",
+      "bytes": 2264445,
+      "sha256": "f4a5fceab281679084dbadd0938af02e99ebf6939772c3f783f0b2f590f13a36"
+    }
+  ],
+  "remoteLfsReadbackVerified": true
+}

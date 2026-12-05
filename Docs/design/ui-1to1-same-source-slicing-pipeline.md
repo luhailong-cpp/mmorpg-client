@@ -1,6 +1,7 @@
-# UI 效果图到游戏实机 1:1 零差别同源切图与还原规范（V1）
+# UI 效果图到游戏实机 1:1 零差别同源切图与还原规范（V2）
 
-> **日期**：2026-12-01  
+> **日期**：2026-12-01（2026-12-05 升级 V2，补充商业级母图生成法、实测切图防呆算法与首个 1:1 样板验证结论）  
+> **跨项目通用总则**：总控工作区 `docs/rules/ui-commercial-generation-and-1to1-pipeline.md`（其余项目如 Pandora 及后续新项目统一参照该跨仓规范）  
 > **适用范围**：`mmorpg-client` 全量 uGUI 界面、`image` 图仓 `designs/` 全量 UI 母图与切片交付、所有 AI Agent（Gemini / Claude Code / Codex / Antigravity）与人工美术/客户端协作  
 > **关联前置文档**：[Docs/design/pet-ui-fidelity-and-quality-v1.md](pet-ui-fidelity-and-quality-v1.md)、[Docs/Handoffs/UI-Fidelity-Commercial-Alignment-20261130.md](../Handoffs/UI-Fidelity-Commercial-Alignment-20261130.md)、[AGENTS.md](../../AGENTS.md)  
 > **双形态硬约束**：所有方案须同时满足「微信 / 抖音小游戏（WebGL2 单线程、内置字库、首包与显存可控、右上角胶囊避让）」与「iOS / Android 原生 App（IL2CPP / AOT、异形屏 `Screen.safeArea`）」。
@@ -128,3 +129,28 @@
 - ❌ **禁止非整数缩放与强行拉伸底壳**：母图底壳与固定比例控件必须按原生 1:1 整数像素渲染，禁止为迁就 `2560×1080` 等异构画布强行乘以 `0.995x` 或非等比拉伸；
 - ❌ **禁止混用图片字与动态字在同一排同级控件**：同排页签/按钮必须统一采用同一套字体渲染管线；
 - ❌ **禁止拿整张效果图盖屏、假数据截屏或缩小预览图（如 Unity Game 视图 `Scale < 1x`）冒充 1:1 视觉验收通过**。
+
+---
+
+## 7. V2 实战升级补充（2026-12-05）：商业级母图升级、切图防呆算法与已落地验证
+
+在「天墉生死擂」与「帮会」界面完成首批 1:1 落地并经实机核验后，发现除“进游戏变样”外还存在第二层问题：**部分历史基线母图本身偏平淡（85% 浅米白平纸 + 细线框，观感接近网页表单）**。本节固化经实测跑通的商业级母图升级法与切图/装配工程细节（跨项目通用版见总控仓 `docs/rules/ui-commercial-generation-and-1to1-pipeline.md`）：
+
+### 7.1 商业级旗舰母图生成法（突破“平淡白纸表单感”）
+1. **原生 16:9 整数分辨率锁定**：调用本机多 Key 轮换脚本 `%LOCALAPPDATA%\DaoGameImageApi\Invoke-ImageApi.ps1`（硬锁定 `-Model "gpt-image-2.6-sunburst"`、`-Quality "max"`、`-Background "transparent"`），横屏弹窗统一采用 **`1680×944`**（宽高均为 16 的倍数，正好在 `1920×1080` 画布下以 `scale = 1.000` 居中渲染且预留四周安全边）。
+2. **三套差异化商业方向并行探索**：视觉定调或升级时，在并发上限（≤ 3）内并行产出 3 套材质与情绪截然不同的旗舰方案（如天青雕玉仙阁 / 暖檀朱漆招财 / 冰裂青瓷绘卷），与旧基线四图对比交负责人拍板。
+3. **参考图职责切割（`REFERENCE USAGE RULE`）**：向 `/v1/images/edits` 传入旧版参照时，Prompt 必须显式声明「参照图仅用于功能控件结构与角色世界观，彻底重构外框建筑厚度、深浅材质分区、接触投影与商业手绘工艺，抛弃原图平淡白纸表单感」；对列表空态展示区注入低对比度氛围山水/传统印记底纹，消除空白惨白感；对易错汉字（如 `天墉生死擂` 中的 `墉`）显式标注部首防错字。
+4. **生图硬核验与四项必报**：自动校验精确尺寸 `RGBA`、四角 `alpha == 0`、外轮廓无硬裁边，并核对同目录 `.generation.json` 回执；交付时必须写明是否使用 OpenAI API Key（Slot/脱敏标识）、实际模型与画质、实际传入参考图、成图与 `.generation.json` 路径。
+
+### 7.2 实测踩坑固化的 5 项同源切图防呆算法
+1. **连通域内缩清字（防金边渗色）**：清理玉绿/朱漆牌匾文字时，从 ROI 四边对非底色像素做 BFS 泛洪求外部区域、取反得严格内部并**向内腐蚀 2px**（`interior_safe`），仅在该安全内区按同行底色中位数渐变回填并硬截断边缘混合权重，彻底杜绝绿/红晕边渗出金框外。
+2. **边缘泛洪抠底 + `solid_inset` 内芯保护（防浅色控件抠穿）**：从米白纸面提取浅色次按钮/胶囊/未选中页签时，从边缘泛洪透明化并锁定 `solid_inset` 实体内芯，同时外扩 2~4px 完整保留外圈双金边。
+3. **Alpha 隐形脏尘清零与实心固化**：全量切片统一执行 `alpha <= 3 → (0,0,0,0)`、`alpha >= 248 → alpha = 255`。
+4. **小图标离线 Lanczos3 预缩**：30~64px 小图标离线 `2x` Lanczos3 预缩，杜绝关 Mipmap 硬缩锯齿。
+5. **离线真字体 QA 预检 + 静态掩码 `max_diff == 0`**：先用客户端同一套 `LXGWWenKaiLite-Medium.ttf` 按 `layout.json` 离线合成整屏预览图，校验静态外框/灯笼/吉祥物/山水区相对母图 `max_diff == 0` 且逐片目视无瑕疵后再进 Unity。
+
+### 7.3 客户端 1:1 装配与本轮已验证成果（`mmorpg-client`）
+- **专用 1:1 整数画布**：`JianghuUiRoot.cs` 与 `GuildUiRoot.cs` 均改用独立 `1920×1080` 高度锁定（`MatchWidthOrHeight = 1f`）画布，弹窗母壳以 **`scale = 1.000`** 渲染，彻底根治 `0.995x`/`1.327x` 非整数缩放发糊；弹窗底层压暗统一 `0.86`。
+- **同源 1:1 样板落地**：`Assets/Resources/UI/Ugui/JianghuDuelV1/Master1to1/` 落地 45 张同源无瑕切片 + `layout.json` + 全量 `.meta`，`JianghuDuelWindow.cs` 严格按母图坐标直驱（修正 AI 错字 `天塘→天墉`、双色标签拆节点去 `richText`、补全外双金边与菱形饰线），并配套 `Assets/Editor/JianghuDuelFidelityCapture.cs` 与 `JianghuClientTests.cs` 清单断言。
+- **全仓材质覆盖清零与帮会升级**：清零 13 个 UI 脚本内全部 40 处 `.font =` 覆盖（统一走 `QdaoUguiTheme.ApplyTypographyAuto`），`GuildWindow.cs` 移除“图片切字 + TMP 动态字”混排页签；4 个程序集（主程序集 / Editor / Battle Tests / Guild Tests）全部通过 0 Error 编译检查。
+- **后续同模式推广队列**：`MailWindow.cs`（`1932×814`）、`TeamWindow.cs`（`1931×814`）及新拍板商业母图版本按同一标准流水线推进。

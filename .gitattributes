@@ -24,7 +24,7 @@ Assets/Resources/World/CurrentMaps20261009/**/walkmask.txt -text
 /Docs/VerificationEvidence/pc18000-summit-hd8-20261128/**/*.json -text
 /Docs/VerificationEvidence/guideng-market-20261128-v001/**/*.json -text
 /Docs/VerificationEvidence/yunxiao-palace-20261128-v001/**/*.json -text
-/Docs/VerificationEvidence/xuanyuan-tomb-f1-20261128-v001/**/*.json -text
+/Docs/VerificationEvidence/xuanyuan-tomb-f1-hd4x-20261202-v001/**/*.json -text
 /Docs/VerificationEvidence/pc10100-hd8-20261128/**/*.json -text
 /Docs/VerificationEvidence/pc19002-hd8-20261128/**/*.json -text
 /Docs/VerificationEvidence/xuanyuan-tomb-f2-hd4x-20261202-v002/**/*.json -text
@@ -45,11 +45,11 @@ Assets/Resources/World/CurrentMaps20261009/**/walkmask.txt -text
 /Docs/VerificationEvidence/pc11005-full-density-20261204-v001/**/*.json -text
 /Docs/VerificationEvidence/festival24000hd4xs499m496/**/*.json -text
 /Docs/VerificationEvidence/taixuan-temple-dual-20261127-v001/**/*.json -text
-/Docs/VerificationEvidence/pc60000-double-halls-hd4x-20261202/**/*.json -text
+/Docs/VerificationEvidence/pc60000-double-halls-hd4x-close-detail-20261204/**/*.json -text
 /Docs/VerificationEvidence/pc23000-hd-20261202-v003/**/*.json -text
 /Docs/VerificationEvidence/map03-festivals-v001/**/*.json -text
 /Docs/VerificationEvidence/pc01000-lowland-hd16x-20261202/**/*.json -text
-/Docs/VerificationEvidence/pc50001-spring-hd4x-20261202-v003/**/*.json -text
+/Docs/VerificationEvidence/pc50001-spring-hd4x-20261204-v004/**/*.json -text
 /Docs/VerificationEvidence/map04-fenghuang-hd8000-20261128/**/*.json -text
 /Docs/VerificationEvidence/pc40140-hd4x-20261202/**/*.json -text
 /Docs/VerificationEvidence/pc08000-map14-courtyard-hd-v001/**/*.json -text
@@ -71,3 +71,5 @@ Assets/Resources/World/CurrentMaps20261009/**/walkmask.txt -text
 /Docs/VerificationEvidence/pc23007-hd4x-v003-495-492/**/*.json -text
 /Docs/VerificationEvidence/pc04000-hd4x-20261202-v001/**/*.json -text
 /Docs/VerificationEvidence/pc19000-hd4x-20261202-v001/**/*.json -text
+/Docs/VerificationEvidence/luting-ferry-v003-20261204/**/*.json -text
+/Docs/VerificationEvidence/chitao-market-hd4x-20261204/**/*.json -text

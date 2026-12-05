@@ -53,7 +53,10 @@
   "navigationPlanSha256": "84be3ef5b487c9e32442613c05febcbedf27920a17fd46bd1b90b6762dddb994",
   "navigationStatus": "formal_shared_single_component",
   "runtimeEngineAcceptance": true,
-  "sourceImageCommit": "working-tree-20261204",
+  "sourceImageCommit": "e485abd70433e04b468925151fda61741ab7fb52",
   "sourceMasterPath": "designs/pc40140-selected-hd4x-20261202/masters/midautumn-639.png",
-  "sourceMasterSha256": "8c30b630105b650e81d33b353e8108981172b17acf57602cb308a8055772cb8c"
+  "sourceMasterSha256": "8c30b630105b650e81d33b353e8108981172b17acf57602cb308a8055772cb8c",
+  "azureReceiptCommit": "d7e72e4bbe5322972c9a0a99335828bdd313329c",
+  "remoteLfsReadbackVerified": true,
+  "sourceImageWorkingTreeDelivery": false
 }

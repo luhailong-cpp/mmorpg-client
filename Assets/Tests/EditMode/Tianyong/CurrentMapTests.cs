@@ -427,7 +427,7 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
             Assert.That(spring, Is.Not.Null);
             Assert.That(spring.Key, Is.EqualTo("xuanyuan-tomb-f1"));
             Assert.That(spring.Name, Is.EqualTo("轩辕坟一层"));
-            Assert.That(spring.Revision, Is.EqualTo("xuanyuan-tomb-f1-20261128-v001"));
+            Assert.That(spring.Revision, Is.EqualTo("xuanyuan-tomb-f1-hd4x-20261202-v001"));
             Assert.That(spring.Appearance, Is.EqualTo("spring"));
             Assert.That(spring.CanTravelOnline, Is.True);
             Assert.That(CurrentMapCatalog.FindForOnline(10u), Is.SameAs(spring));
@@ -477,10 +477,10 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
             foreach (var appearance in new[] { spring, midAutumn })
             {
                 var layout = appearance.LoadTexture();
-                Assert.That(layout.width, Is.EqualTo(2560));
-                Assert.That(layout.height, Is.EqualTo(1536));
+                Assert.That(layout.width, Is.EqualTo(3840));
+                Assert.That(layout.height, Is.EqualTo(2304));
                 Assert.That(layout.mipmapCount, Is.EqualTo(1));
-                foreach (var tileId in new[] { "r01_c01", "r01_c05", "r03_c01", "r03_c05" })
+                foreach (var tileId in new[] { "r01_c01", "r01_c10", "r06_c01", "r06_c10" })
                 {
                     var tile = Resources.Load<Texture2D>(appearance.ResourceFolder + "tiles/" + tileId);
                     Assert.That(tile, Is.Not.Null);
@@ -798,7 +798,7 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
                     lw: 4096, lh: 4096, cornerTile: "r04_c04", tilePx: 1024,
                     walk: new[] { new Vector3(22.5f, 0f, 15f), new Vector3(45f, 0f, 27.5f), new Vector3(80f, 0f, 32.5f), new Vector3(77.5f, 0f, 50f), new Vector3(47.5f, 0f, 117.5f), new Vector3(117.5f, 0f, 72.5f), new Vector3(115f, 0f, 92.5f), new Vector3(116.25f, 0f, 116.25f) },
                     block: new[] { new Vector3(55f, 0f, 50f), new Vector3(105f, 0f, 50f), new Vector3(62.5f, 0f, 46.25f), new Vector3(93.75f, 0f, 46.25f), new Vector3(32.5f, 0f, 45f), new Vector3(87.5f, 0f, 100f), new Vector3(121.25f, 0f, 125f), new Vector3(3.90625f, 0f, 80f) }),
-                (id: 60000u, key: "map60000", name: "地图 60000", rev: "pc60000-double-halls-hd4x-20261202", alpha: false,
+                (id: 60000u, key: "map60000", name: "地图 60000", rev: "pc60000-double-halls-hd4x-close-detail-20261204", alpha: false,
                     lw: 2048, lh: 1536, cornerTile: "r06_c08", tilePx: 1024,
                     walk: new[] { new Vector3(112.5f, 0f, 42.5f), new Vector3(130f, 0f, 50f), new Vector3(30f, 0f, 35f), new Vector3(68.75f, 0f, 52.5f), new Vector3(75f, 0f, 62.5f), new Vector3(100f, 0f, 61.25f), new Vector3(47.5f, 0f, 77.5f), new Vector3(106.25f, 0f, 76.25f), new Vector3(80f, 0f, 97.5f) },
                     block: new[] { new Vector3(90f, 0f, 75f), new Vector3(87.5f, 0f, 47.5f), new Vector3(32.5f, 0f, 80f), new Vector3(52.5f, 0f, 90f), new Vector3(135f, 0f, 80f), new Vector3(25f, 0f, 55f), new Vector3(70f, 0f, 77.5f), new Vector3(70f, 0f, 10f), new Vector3(130f, 0f, 25f) }),
@@ -854,6 +854,14 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
                     lw: 2304, lh: 1792, cornerTile: "r07_c09", tilePx: 2048,
                     walk: new[] { new Vector3(62.25f, 0f, 45.75f), new Vector3(85.25f, 0f, 85.75f), new Vector3(38.25f, 0f, 148.75f), new Vector3(72.25f, 0f, 144.75f), new Vector3(118.25f, 0f, 199.75f), new Vector3(173.25f, 0f, 190.75f), new Vector3(187.25f, 0f, 166.75f), new Vector3(208.25f, 0f, 125.75f), new Vector3(251.25f, 0f, 105.75f), new Vector3(185.25f, 0f, 51.75f), new Vector3(233.25f, 0f, 47.75f), new Vector3(136.25f, 0f, 31.75f) },
                     block: new[] { new Vector3(45.25f, 0f, 201.75f), new Vector3(140.25f, 0f, 211.75f), new Vector3(36.25f, 0f, 123.75f), new Vector3(120.25f, 0f, 80.75f), new Vector3(192.25f, 0f, 118.75f), new Vector3(66.25f, 0f, 165.75f), new Vector3(175.25f, 0f, 205.75f), new Vector3(195.25f, 0f, 78.75f), new Vector3(145.25f, 0f, 118.75f), new Vector3(276.25f, 0f, 123.75f), new Vector3(130.25f, 0f, 1.75f) }),
+                (id: 32u, key: "luting-ferry", name: "鹭汀渡", rev: "luting-ferry-v003-20261204", alpha: false,
+                    lw: 2048, lh: 1280, cornerTile: "r05_c08", tilePx: 1024,
+                    walk: new[] { new Vector3(12.375f, 0f, 45.6875f), new Vector3(21.75f, 0f, 26.625f), new Vector3(32.375f, 0f, 32.625f), new Vector3(44.125f, 0f, 38.875f), new Vector3(53.25f, 0f, 46.8125f), new Vector3(67.5f, 0f, 53.25f), new Vector3(80.3125f, 0f, 56.375f), new Vector3(83.125f, 0f, 57.125f), new Vector3(84.375f, 0f, 63.9375f), new Vector3(110f, 0f, 50.4375f), new Vector3(115.3125f, 0f, 74f), new Vector3(50.5f, 0f, 60.2875f), new Vector3(60.375f, 0f, 58.66625f) },
+                    block: new[] { new Vector3(59.9375f, 0f, 37.9375f), new Vector3(33.8125f, 0f, 61.25f), new Vector3(82.25f, 0f, 30.9375f), new Vector3(103.75f, 0f, 23.6875f), new Vector3(19.5625f, 0f, 31.625f), new Vector3(87.625f, 0f, 67.25f), new Vector3(82.6875f, 0f, 59.8125f), new Vector3(55.0625f, 0f, 54.5725f), new Vector3(124f, 0f, 45f), new Vector3(60f, 0f, 6f) }),
+                (id: 33u, key: "chitao-market", name: "赤陶集", rev: "chitao-market-hd4x-20261204", alpha: true,
+                    lw: 2560, lh: 2048, cornerTile: "r08_c10", tilePx: 1024,
+                    walk: new[] { new Vector3(23.3125f, 0f, 50.828125f), new Vector3(30.65625f, 0f, 79.71875f), new Vector3(36.46875f, 0f, 98.578125f), new Vector3(73.546875f, 0f, 107.171875f), new Vector3(92.203125f, 0f, 98.265625f), new Vector3(128.875f, 0f, 87.1875f), new Vector3(130.3125f, 0f, 54.140625f), new Vector3(114.15625f, 0f, 57.765625f), new Vector3(76.140625f, 0f, 61.90625f), new Vector3(72.203125f, 0f, 28.140625f) },
+                    block: new[] { new Vector3(75.625f, 0f, 74.125f), new Vector3(39.578125f, 0f, 106.03125f), new Vector3(104f, 0f, 108.734375f), new Vector3(111.984375f, 0f, 69.46875f), new Vector3(122.65625f, 0f, 86.046875f), new Vector3(11.078125f, 0f, 69.265625f), new Vector3(142.125f, 0f, 51.03125f), new Vector3(155f, 0f, 64f), new Vector3(75f, 0f, 7.5f) }),
             };
 
             foreach (var s in specs)
@@ -958,7 +966,7 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
             Assert.That(spring, Is.Not.Null);
             Assert.That(spring.Key, Is.EqualTo("map50001"));
             Assert.That(spring.Name, Is.EqualTo("地图 50001"));
-            Assert.That(spring.Revision, Is.EqualTo("pc50001-spring-hd4x-20261202-v003"));
+            Assert.That(spring.Revision, Is.EqualTo("pc50001-spring-hd4x-20261204-v004"));
             Assert.That(spring.Appearance, Is.EqualTo("spring"));
             Assert.That(spring.CanTravelOnline, Is.True);
             Assert.That(CurrentMapCatalog.FindForOnline(50001u), Is.SameAs(spring));
@@ -988,7 +996,7 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
             Assert.That(layout.width, Is.EqualTo(1536));
             Assert.That(layout.height, Is.EqualTo(1024));
             Assert.That(layout.format, Is.EqualTo(TextureFormat.RGB24));
-            foreach (var tileId in new[] { "r01_c01", "r08_c12" })
+            foreach (var tileId in new[] { "r01_c01", "r02_c04", "r03_c01", "r08_c12" })
             {
                 var tile = Resources.Load<Texture2D>(spring.ResourceFolder + "tiles/" + tileId);
                 Assert.That(tile, Is.Not.Null, $"map50001/{tileId}");
@@ -1522,10 +1530,13 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
             finally { Object.DestroyImmediate(root); Object.DestroyImmediate(actor); }
         }
 
+        [TestCase(10u)]
         [TestCase(14u)]
         [TestCase(15u)]
         [TestCase(22u)]
         [TestCase(27u)]
+        [TestCase(31u)]
+        [TestCase(33u)]
         [TestCase(8001u)]
         [TestCase(8100u)]
         [TestCase(8200u)]
