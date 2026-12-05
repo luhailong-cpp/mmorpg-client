@@ -1,0 +1,449 @@
+{
+  "schemaVersion": 2,
+  "mapId": "pc:01000:map01",
+  "sceneId": 34,
+  "name": "瀑布镇",
+  "revision": "pc01000-map01-native-20261204",
+  "sourcePackage": "designs/pc01000-map01-native-runtime-20261204",
+  "sourceImageCommit": "71bfe02a17a1f3dfe96a66ee697b19748dd61a95",
+  "sourceMasterCommit": "d64f49923f71e65e002692ab5be5b0e23d18f153",
+  "remoteLfsReadbackVerified": true,
+  "geometry": {
+    "worldRect": {
+      "x": 0.0,
+      "y": 0.0,
+      "width": 320.0,
+      "height": 224.0
+    },
+    "effectiveWorldRect": {
+      "x": 0.0,
+      "y": 31.40625,
+      "width": 312.5,
+      "height": 192.59375
+    },
+    "imageRect": {
+      "x": 0,
+      "y": 0,
+      "width": 10000,
+      "height": 6163
+    },
+    "referenceWidth": 10000,
+    "referenceHeight": 6163,
+    "cellSize": 0.5,
+    "walkmaskColumns": 640,
+    "walkmaskRows": 448
+  },
+  "spawnWorld": {
+    "x": 167.5,
+    "y": 0.0,
+    "z": 111.0
+  },
+  "landmarks": {
+    "spawn": {
+      "pixel": [
+        5360,
+        3616
+      ],
+      "world": {
+        "x": 167.5,
+        "y": 0.0,
+        "z": 111.0
+      },
+      "component": 0
+    },
+    "north_pass_exit": {
+      "pixel": [
+        5632,
+        128
+      ],
+      "world": {
+        "x": 176.0,
+        "y": 0.0,
+        "z": 220.0
+      },
+      "component": 0
+    },
+    "north_gate_inside": {
+      "pixel": [
+        5248,
+        864
+      ],
+      "world": {
+        "x": 164.0,
+        "y": 0.0,
+        "z": 197.0
+      },
+      "component": 0
+    },
+    "upper_plaza_center": {
+      "pixel": [
+        5792,
+        1696
+      ],
+      "world": {
+        "x": 181.0,
+        "y": 0.0,
+        "z": 171.0
+      },
+      "component": 0
+    },
+    "nw_temple_terrace": {
+      "pixel": [
+        2944,
+        1792
+      ],
+      "world": {
+        "x": 92.0,
+        "y": 0.0,
+        "z": 168.0
+      },
+      "component": 0
+    },
+    "waterfall_stairs_top": {
+      "pixel": [
+        1984,
+        672
+      ],
+      "world": {
+        "x": 62.0,
+        "y": 0.0,
+        "z": 203.0
+      },
+      "component": 0
+    },
+    "central_stone_bridge": {
+      "pixel": [
+        5728,
+        2880
+      ],
+      "world": {
+        "x": 179.0,
+        "y": 0.0,
+        "z": 134.0
+      },
+      "component": 0
+    },
+    "east_plaza": {
+      "pixel": [
+        7808,
+        2240
+      ],
+      "world": {
+        "x": 244.0,
+        "y": 0.0,
+        "z": 154.0
+      },
+      "component": 0
+    },
+    "ne_cottage_yard": {
+      "pixel": [
+        8000,
+        928
+      ],
+      "world": {
+        "x": 250.0,
+        "y": 0.0,
+        "z": 195.0
+      },
+      "component": 0
+    },
+    "east_courtyard": {
+      "pixel": [
+        8960,
+        1632
+      ],
+      "world": {
+        "x": 280.0,
+        "y": 0.0,
+        "z": 173.0
+      },
+      "component": 0
+    },
+    "east_curved_bridge": {
+      "pixel": [
+        9088,
+        3840
+      ],
+      "world": {
+        "x": 284.0,
+        "y": 0.0,
+        "z": 104.0
+      },
+      "component": 0
+    },
+    "east_terraced_trail": {
+      "pixel": [
+        9152,
+        4960
+      ],
+      "world": {
+        "x": 286.0,
+        "y": 0.0,
+        "z": 69.0
+      },
+      "component": 0
+    },
+    "south_avenue": {
+      "pixel": [
+        6400,
+        4736
+      ],
+      "world": {
+        "x": 200.0,
+        "y": 0.0,
+        "z": 76.0
+      },
+      "component": 0
+    },
+    "south_stone_bridge": {
+      "pixel": [
+        7552,
+        5376
+      ],
+      "world": {
+        "x": 236.0,
+        "y": 0.0,
+        "z": 56.0
+      },
+      "component": 0
+    },
+    "south_shore_road": {
+      "pixel": [
+        7936,
+        5760
+      ],
+      "world": {
+        "x": 248.0,
+        "y": 0.0,
+        "z": 44.0
+      },
+      "component": 0
+    },
+    "smithy_front": {
+      "pixel": [
+        4224,
+        3136
+      ],
+      "world": {
+        "x": 132.0,
+        "y": 0.0,
+        "z": 126.0
+      },
+      "component": 0
+    },
+    "west_crossroads": {
+      "pixel": [
+        2432,
+        3456
+      ],
+      "world": {
+        "x": 76.0,
+        "y": 0.0,
+        "z": 116.0
+      },
+      "component": 0
+    },
+    "west_village_circle": {
+      "pixel": [
+        1600,
+        4352
+      ],
+      "world": {
+        "x": 50.0,
+        "y": 0.0,
+        "z": 88.0
+      },
+      "component": 0
+    },
+    "sw_wooden_bridge": {
+      "pixel": [
+        1856,
+        5664
+      ],
+      "world": {
+        "x": 58.0,
+        "y": 0.0,
+        "z": 47.0
+      },
+      "component": 0
+    },
+    "sw_hut_clearing": {
+      "pixel": [
+        1344,
+        5984
+      ],
+      "world": {
+        "x": 42.0,
+        "y": 0.0,
+        "z": 37.0
+      },
+      "component": 0
+    },
+    "nw_brook_trail": {
+      "pixel": [
+        832,
+        2784
+      ],
+      "world": {
+        "x": 26.0,
+        "y": 0.0,
+        "z": 137.0
+      },
+      "component": 0
+    }
+  },
+  "blockedProbes": {
+    "nw_waterfall_pool": {
+      "pixel": [
+        800,
+        1200
+      ],
+      "world": {
+        "x": 25.0,
+        "y": 0.0,
+        "z": 186.5
+      }
+    },
+    "central_river_water": {
+      "pixel": [
+        6400,
+        3100
+      ],
+      "world": {
+        "x": 200.0,
+        "y": 0.0,
+        "z": 127.125
+      }
+    },
+    "east_lotus_pond": {
+      "pixel": [
+        8320,
+        4600
+      ],
+      "world": {
+        "x": 260.0,
+        "y": 0.0,
+        "z": 80.25
+      }
+    },
+    "south_river_water": {
+      "pixel": [
+        5600,
+        5600
+      ],
+      "world": {
+        "x": 175.0,
+        "y": 0.0,
+        "z": 49.0
+      }
+    },
+    "upper_temple_roof": {
+      "pixel": [
+        3360,
+        1280
+      ],
+      "world": {
+        "x": 105.0,
+        "y": 0.0,
+        "z": 184.0
+      }
+    },
+    "central_pavilion_roof": {
+      "pixel": [
+        6720,
+        1856
+      ],
+      "world": {
+        "x": 210.0,
+        "y": 0.0,
+        "z": 166.0
+      }
+    },
+    "east_shop_roof": {
+      "pixel": [
+        6880,
+        2880
+      ],
+      "world": {
+        "x": 215.0,
+        "y": 0.0,
+        "z": 134.0
+      }
+    },
+    "main_square_sw_shop": {
+      "pixel": [
+        4960,
+        4160
+      ],
+      "world": {
+        "x": 155.0,
+        "y": 0.0,
+        "z": 94.0
+      }
+    },
+    "midautumn_mooncake_stall": {
+      "pixel": [
+        5440,
+        4736
+      ],
+      "world": {
+        "x": 170.0,
+        "y": 0.0,
+        "z": 76.0
+      }
+    },
+    "se_canopy_stall": {
+      "pixel": [
+        6016,
+        4224
+      ],
+      "world": {
+        "x": 188.0,
+        "y": 0.0,
+        "z": 92.0
+      }
+    },
+    "east_terraced_crop_interior": {
+      "pixel": [
+        9600,
+        4480
+      ],
+      "world": {
+        "x": 300.0,
+        "y": 0.0,
+        "z": 84.0
+      }
+    },
+    "right_padding": {
+      "pixel": [
+        10112,
+        3008
+      ],
+      "world": {
+        "x": 316.0,
+        "y": 0.0,
+        "z": 130.0
+      }
+    },
+    "bottom_padding": {
+      "pixel": [
+        5008,
+        6656
+      ],
+      "world": {
+        "x": 156.5,
+        "y": 0.0,
+        "z": 16.0
+      }
+    }
+  },
+  "stats": {
+    "walkableCells": 25021,
+    "totalCells": 286720,
+    "componentCount": 1,
+    "maskSha256": "9ad3e7e5b64b47d40914b184152dd7228669ee31e89363062b395cddfb4d2c84",
+    "maskBytes": 35840,
+    "festivalDiffOverlapOutsideArchways": 0,
+    "paddingCellsOverlap": 0
+  }
+}

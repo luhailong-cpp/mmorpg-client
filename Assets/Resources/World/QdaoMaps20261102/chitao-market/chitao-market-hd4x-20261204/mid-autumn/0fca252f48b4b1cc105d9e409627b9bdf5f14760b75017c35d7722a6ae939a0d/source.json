@@ -53,11 +53,13 @@
   "navigationPlanSha256": "4afc98403decb767e7cf2b00a8ab067fdbc6b0880b60e9439a66a375fbc91fae",
   "navigationStatus": "formal_shared_single_component",
   "runtimeEngineAcceptance": true,
-  "sourceImageCommit": "working-tree-queued-for-azure",
+  "sourceImageCommit": "4de3052c91108269798e582d9318eb60dfd6b29b",
   "sourcePackage": "designs/original-chitao-market-20261203/production-20261204",
   "sourceMasterPath": "designs/original-chitao-market-20261203/production-20261204/masters/mid-autumn.png",
   "sourceMasterSha256": "9f161abbc9485ba881ae23964eccc2a229140c13c11d5c1a8cd32080c33673ab",
   "sourceMasterBytes": 119884932,
-  "remoteLfsReadbackVerified": false,
-  "sourceImageWorkingTreeDelivery": true
+  "remoteLfsReadbackVerified": true,
+  "sourceImageWorkingTreeDelivery": false,
+  "azureScopeSha256": "b6b9bd5b8dd590ce35596013d7f154df261436482ac9a50e316e1ff80746e4b8",
+  "azureRuntimeRepieceSha256": "6ecfe9ee81c32a78eb2924b017396c305e54b0060f33251908a943f228a37ead"
 }

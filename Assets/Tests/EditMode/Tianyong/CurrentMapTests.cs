@@ -790,7 +790,7 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
                     lw: 2560, lh: 1792, cornerTile: "r07_c10", tilePx: 2048,
                     walk: new[] { new Vector3(39.9547f, 0f, 80.9815f), new Vector3(80.4547f, 0f, 133.9815f), new Vector3(167.4547f, 0f, 148.4815f), new Vector3(163.4547f, 0f, 80.9815f), new Vector3(150.4547f, 0f, 35.9815f), new Vector3(271.9547f, 0f, 151.9815f), new Vector3(258.4547f, 0f, 55.9815f), new Vector3(258.9547f, 0f, 42.9815f) },
                     block: new[] { new Vector3(146.4547f, 0f, 189.9815f), new Vector3(169.9547f, 0f, 23.4815f), new Vector3(166.4547f, 0f, 119.9815f), new Vector3(316.4547f, 0f, 119.9815f) }),
-                (id: 24000u, key: "map24000", name: "地图 24000", rev: "festival24000hd4xs499m496", alpha: false,
+                (id: 24000u, key: "map24000", name: "地图 24000", rev: "festival24000hd4xnf1s499m496", alpha: false,
                     lw: 2048, lh: 2048, cornerTile: "r07_c07", tilePx: 2048,
                     walk: new[] { new Vector3(-63.25f, 0f, 60.5f), new Vector3(-38.5f, 0f, 37.125f), new Vector3(12.375f, 0f, 11f), new Vector3(4.125f, 0f, -19.25f), new Vector3(22f, 0f, -50.875f), new Vector3(0f, 0f, -64.625f) },
                     block: new[] { new Vector3(-16.5f, 0f, 55f), new Vector3(33f, 0f, 11f), new Vector3(-44f, 0f, 22f), new Vector3(-38.5f, 0f, -33f), new Vector3(33f, 0f, 35.75f), new Vector3(44f, 0f, -22f), new Vector3(-60.5f, 0f, -44f), new Vector3(0f, 0f, 72.875f), new Vector3(0f, 0f, -72.875f) }),
@@ -862,6 +862,10 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
                     lw: 2560, lh: 2048, cornerTile: "r08_c10", tilePx: 1024,
                     walk: new[] { new Vector3(23.3125f, 0f, 50.828125f), new Vector3(30.65625f, 0f, 79.71875f), new Vector3(36.46875f, 0f, 98.578125f), new Vector3(73.546875f, 0f, 107.171875f), new Vector3(92.203125f, 0f, 98.265625f), new Vector3(128.875f, 0f, 87.1875f), new Vector3(130.3125f, 0f, 54.140625f), new Vector3(114.15625f, 0f, 57.765625f), new Vector3(76.140625f, 0f, 61.90625f), new Vector3(72.203125f, 0f, 28.140625f) },
                     block: new[] { new Vector3(75.625f, 0f, 74.125f), new Vector3(39.578125f, 0f, 106.03125f), new Vector3(104f, 0f, 108.734375f), new Vector3(111.984375f, 0f, 69.46875f), new Vector3(122.65625f, 0f, 86.046875f), new Vector3(11.078125f, 0f, 69.265625f), new Vector3(142.125f, 0f, 51.03125f), new Vector3(155f, 0f, 64f), new Vector3(75f, 0f, 7.5f) }),
+                (id: 34u, key: "waterfall-town", name: "瀑布镇", rev: "pc01000-map01-native-20261204", alpha: false,
+                    lw: 2560, lh: 1792, cornerTile: "r07_c10", tilePx: 1024,
+                    walk: new[] { new Vector3(176f, 0f, 220f), new Vector3(181f, 0f, 171f), new Vector3(92f, 0f, 168f), new Vector3(62f, 0f, 203f), new Vector3(179f, 0f, 134f), new Vector3(244f, 0f, 154f), new Vector3(250f, 0f, 195f), new Vector3(280f, 0f, 173f), new Vector3(284f, 0f, 104f), new Vector3(286f, 0f, 69f), new Vector3(236f, 0f, 56f), new Vector3(248f, 0f, 44f), new Vector3(132f, 0f, 126f), new Vector3(50f, 0f, 88f), new Vector3(58f, 0f, 47f), new Vector3(26f, 0f, 137f) },
+                    block: new[] { new Vector3(25f, 0f, 186.5f), new Vector3(200f, 0f, 127.125f), new Vector3(260f, 0f, 80.25f), new Vector3(105f, 0f, 184f), new Vector3(210f, 0f, 166f), new Vector3(215f, 0f, 134f), new Vector3(170f, 0f, 76f), new Vector3(188f, 0f, 92f), new Vector3(300f, 0f, 84f), new Vector3(316f, 0f, 130f), new Vector3(156.5f, 0f, 16f) }),
             };
 
             foreach (var s in specs)

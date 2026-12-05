@@ -813,20 +813,20 @@
       "key": "map24000",
       "sceneId": 24000,
       "name": "地图 24000",
-      "revision": "festival24000hd4xs499m496",
+      "revision": "festival24000hd4xnf1s499m496",
       "clientOnly": false,
       "defaultAppearance": "spring",
       "appearances": [
         {
           "id": "spring",
-          "resourceRoot": "World/QdaoMaps20261102/map24000/festival24000hd4xs499m496/spring/fc9a3c9c52c0eae183c57325f10ed48093f6e3fa43c1e7722b54ad70a8a7fb9f/",
-          "layoutSha256": "fc9a3c9c52c0eae183c57325f10ed48093f6e3fa43c1e7722b54ad70a8a7fb9f",
+          "resourceRoot": "World/QdaoMaps20261102/map24000/festival24000hd4xnf1s499m496/spring/b98aa7a070a9e24c8efc790f68988132bed2756484b2468c070237b45b5f8d84/",
+          "layoutSha256": "b98aa7a070a9e24c8efc790f68988132bed2756484b2468c070237b45b5f8d84",
           "artStatus": "formal_art_delivery"
         },
         {
           "id": "mid-autumn",
-          "resourceRoot": "World/QdaoMaps20261102/map24000/festival24000hd4xs499m496/mid-autumn/1ef20697b9178a8e9720a23bae88a5d55733f0a2bfb5641d82a6dabfd3c4d9be/",
-          "layoutSha256": "1ef20697b9178a8e9720a23bae88a5d55733f0a2bfb5641d82a6dabfd3c4d9be",
+          "resourceRoot": "World/QdaoMaps20261102/map24000/festival24000hd4xnf1s499m496/mid-autumn/51e9237bc969ddd82f22c70682dd9bb58263914a15042f99689f86abb516285e/",
+          "layoutSha256": "51e9237bc969ddd82f22c70682dd9bb58263914a15042f99689f86abb516285e",
           "artStatus": "formal_art_delivery"
         }
       ]
@@ -1239,6 +1239,28 @@
           "id": "mid-autumn",
           "resourceRoot": "World/QdaoMaps20261102/map41081/pc41081-festivals-20261123-v001/mid-autumn/ade47d56a8cb97560cddb9b172acde8dbe88491447966eceb31cf3fd10dfb9b4/",
           "layoutSha256": "ade47d56a8cb97560cddb9b172acde8dbe88491447966eceb31cf3fd10dfb9b4",
+          "artStatus": "formal_art_delivery"
+        }
+      ]
+    },
+    {
+      "key": "waterfall-town",
+      "sceneId": 34,
+      "name": "瀑布镇",
+      "revision": "pc01000-map01-native-20261204",
+      "clientOnly": false,
+      "defaultAppearance": "spring",
+      "appearances": [
+        {
+          "id": "spring",
+          "resourceRoot": "World/QdaoMaps20261102/waterfall-town/pc01000-map01-native-20261204/spring/014d995990f2cbd3d09fec3bd9de44553455dad1e2cc2e2a58653c8f1369e3f3/",
+          "layoutSha256": "014d995990f2cbd3d09fec3bd9de44553455dad1e2cc2e2a58653c8f1369e3f3",
+          "artStatus": "formal_art_delivery"
+        },
+        {
+          "id": "mid-autumn",
+          "resourceRoot": "World/QdaoMaps20261102/waterfall-town/pc01000-map01-native-20261204/mid-autumn/37af103f2e55bc07171bd5d77612c0ed86f86bda03382a1610c607735e2cae08/",
+          "layoutSha256": "37af103f2e55bc07171bd5d77612c0ed86f86bda03382a1610c607735e2cae08",
           "artStatus": "formal_art_delivery"
         }
       ]

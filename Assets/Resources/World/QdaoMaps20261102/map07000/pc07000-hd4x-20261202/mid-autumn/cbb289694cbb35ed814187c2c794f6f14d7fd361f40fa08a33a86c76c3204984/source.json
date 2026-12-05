@@ -53,7 +53,10 @@
   "navigationPlanSha256": "bdd680ae68c8c402bb60c534210cf350799864ac717437ba34860b43159119ff",
   "navigationStatus": "formal_shared_single_component",
   "runtimeEngineAcceptance": true,
-  "sourceImageCommit": "working-tree-20261204",
+  "sourceImageCommit": "93c30567c03814de3eb77da59071f787b6856f36",
   "sourceMasterPath": "designs/pc-07000-windmoon-hd-20261202/mid-autumn-241/master.png",
-  "sourceMasterSha256": "b20c6a2f8a065d6ab16b114beeb5f306839a69f7fe7343cbf4119b99a737e6e2"
+  "sourceMasterSha256": "b20c6a2f8a065d6ab16b114beeb5f306839a69f7fe7343cbf4119b99a737e6e2",
+  "sourcePackage": "designs/pc-07000-windmoon-hd-20261202",
+  "remoteLfsReadbackVerified": true,
+  "sourceImageWorkingTreeDelivery": false
 }
