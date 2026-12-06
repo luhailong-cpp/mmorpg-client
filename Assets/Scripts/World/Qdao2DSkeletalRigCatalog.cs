@@ -119,9 +119,10 @@ namespace MmorpgClient.World
         /// <summary>全量四风格名著纯 Q 2D 骨骼外观（D3-CRISP 16+16春节、Jade-Q 16、Classic Guofeng 16、Wuxia Jade 16）+ 冰剑少女 2D 骨骼对照版（供天墉城 F6 轮切与验收台同屏展示）。</summary>
         public static readonly string[] RegisteredRigIds = BuildRegisteredRigIds();
 
-        /// <summary>阶段三：全部 10 只纯 Q 名著宠物 × 基础/春节双皮肤（20 套 30fps 2D 骨骼灵宠）。</summary>
+        /// <summary>全部 22 只纯 Q 灵宠（10 只名著宠 + 12 只十二生肖神兽）× 基础/春节双皮肤（44 套 30fps 2D 骨骼灵宠）。</summary>
         public static readonly string[] RegisteredPetRigIds =
         {
+            // 四大名著 & 神话 10 宠（20 套）
             "21-chitu-horse",
             "21-chitu-horse-spring",
             "22-dilu-horse",
@@ -142,6 +143,31 @@ namespace MmorpgClient.World
             "29-zhubajie-spring",
             "30-yutujing",
             "30-yutujing-spring",
+            // 十二生肖神兽 12 宠（24 套）
+            "31-zodiac-rat",
+            "31-zodiac-rat-spring",
+            "32-zodiac-ox",
+            "32-zodiac-ox-spring",
+            "33-zodiac-tiger",
+            "33-zodiac-tiger-spring",
+            "34-zodiac-rabbit",
+            "34-zodiac-rabbit-spring",
+            "35-zodiac-dragon",
+            "35-zodiac-dragon-spring",
+            "36-zodiac-snake",
+            "36-zodiac-snake-spring",
+            "37-zodiac-horse",
+            "37-zodiac-horse-spring",
+            "38-zodiac-goat",
+            "38-zodiac-goat-spring",
+            "39-zodiac-monkey",
+            "39-zodiac-monkey-spring",
+            "40-zodiac-rooster",
+            "40-zodiac-rooster-spring",
+            "41-zodiac-dog",
+            "41-zodiac-dog-spring",
+            "42-zodiac-pig",
+            "42-zodiac-pig-spring",
         };
 
         private static readonly HashSet<string> PureSkeletalSet = new(PureSkeletalCharacterIds, StringComparer.Ordinal);
