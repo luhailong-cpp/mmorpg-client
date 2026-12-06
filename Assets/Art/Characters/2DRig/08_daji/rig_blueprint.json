@@ -48,8 +48,8 @@
         "name": "Bone_Feathers",
         "parent": "Bone_Head",
         "pos": [
-          496.0,
-          318.0
+          478.0,
+          358.0
         ],
         "length": 180.0
       },
@@ -66,7 +66,7 @@
         "name": "Bone_Tail",
         "parent": "Bone_Pelvis",
         "pos": [
-          462.0,
+          450.0,
           728.0
         ],
         "length": 165.0
@@ -75,8 +75,8 @@
         "name": "Bone_ArmBack",
         "parent": "Bone_Spine",
         "pos": [
-          572.0,
-          562.0
+          556.0,
+          560.0
         ],
         "length": 145.0
       },
@@ -85,7 +85,7 @@
         "parent": "Bone_ArmBack",
         "pos": [
           758.0,
-          582.0
+          476.0
         ],
         "length": 82.0
       },
@@ -93,8 +93,8 @@
         "name": "Bone_ArmFront",
         "parent": "Bone_Spine",
         "pos": [
-          438.0,
-          568.0
+          456.0,
+          594.0
         ],
         "length": 155.0
       },
@@ -102,8 +102,8 @@
         "name": "Bone_WeaponStaff",
         "parent": "Bone_ArmFront",
         "pos": [
-          512.0,
-          678.0
+          536.0,
+          648.0
         ],
         "length": 360.0
       },
@@ -141,11 +141,11 @@
         "bone": "Bone_Tail",
         "order": 10,
         "pivot": [
-          0.9,
-          0.22
+          0.88,
+          0.28
         ],
-        "targetHeight": 235,
-        "restAngle": -10.0,
+        "targetHeight": 270,
+        "restAngle": -8.0,
         "offset": [
           0.0,
           0.0
@@ -171,8 +171,8 @@
         "bone": "Bone_ArmBack",
         "order": 30,
         "pivot": [
-          0.22,
-          0.78
+          0.45,
+          0.82
         ],
         "targetHeight": 190,
         "restAngle": 0.0,
@@ -259,12 +259,12 @@
       {
         "id": "fox_ornament",
         "bone": "Bone_Feathers",
-        "order": 68,
+        "order": 74,
         "pivot": [
-          0.5,
-          0.12
+          0.56,
+          0.68
         ],
-        "targetHeight": 195,
+        "targetHeight": 280,
         "restAngle": 0.0,
         "offset": [
           0.0,
@@ -276,14 +276,14 @@
         "bone": "Bone_Head",
         "order": 70,
         "pivot": [
-          0.5,
+          0.52,
           0.1
         ],
-        "targetHeight": 350,
+        "targetHeight": 385,
         "restAngle": 0.0,
         "offset": [
           0.0,
-          14.0
+          24.0
         ]
       },
       {
@@ -292,13 +292,13 @@
         "order": 85,
         "pivot": [
           0.5,
-          0.3
+          0.24
         ],
-        "targetHeight": 375,
+        "targetHeight": 225,
         "restAngle": -78.0,
         "offset": [
-          0.0,
-          0.0
+          8.0,
+          6.0
         ]
       },
       {
@@ -306,8 +306,8 @@
         "bone": "Bone_ArmFront",
         "order": 90,
         "pivot": [
-          0.22,
-          0.82
+          0.54,
+          0.84
         ],
         "targetHeight": 195,
         "restAngle": 0.0,
@@ -331,145 +331,145 @@
     {
       "id": "arm_back",
       "file": "parts/arm_back.png",
-      "width": 295,
+      "width": 241,
       "height": 190,
       "pivot": [
-        0.22,
-        0.78
+        0.45,
+        0.82
       ],
-      "sha256": "f9cc183997b57d809a0c0de4fd1978754eed97a7f00446e9b40b9e4efbacd603"
+      "sha256": "6bf2d41ec53d80b04e00272b28b13c9c8ea737c60a7a6e5a67c824e0b615c66c"
     },
     {
       "id": "arm_front",
       "file": "parts/arm_front.png",
-      "width": 185,
+      "width": 191,
       "height": 195,
       "pivot": [
-        0.22,
-        0.82
+        0.54,
+        0.84
       ],
-      "sha256": "68bea4c5ba84c2572e99370c1a3756f83f39ad0cb5b7194c75cd52365961c542"
+      "sha256": "a9f4ff0cedc1b193a737e0ffaae0008b2169cb37235b6a49535ae96a6c34afc0"
     },
     {
       "id": "fox_ornament",
       "file": "parts/fox_ornament.png",
-      "width": 344,
-      "height": 195,
+      "width": 320,
+      "height": 280,
       "pivot": [
-        0.5,
-        0.12
+        0.56,
+        0.68
       ],
-      "sha256": "a4e6d1cab4192f2b224395bb2c3cf24e65a42e3649f12d0db4d1d7f5df7e2470"
+      "sha256": "cdfe4297371c79e2da3cfaffbf1e0d348da8e83e4657cbb5a1901098ee2eb3e3"
     },
     {
       "id": "fox_tail",
       "file": "parts/fox_tail.png",
-      "width": 262,
-      "height": 235,
+      "width": 304,
+      "height": 270,
       "pivot": [
-        0.9,
-        0.22
+        0.88,
+        0.28
       ],
-      "sha256": "13eca59d54750ef38b2a9d24cd0dd78b0e94e2b3bb081586a8dc3c717fe05d63"
+      "sha256": "42467a1390cdb7337ad7f93daa2b4cd9fde7bd0871183ab43e47bce0c967930b"
     },
     {
       "id": "head_hit",
       "file": "parts/head_hit.png",
-      "width": 358,
-      "height": 350,
+      "width": 373,
+      "height": 385,
       "pivot": [
-        0.5,
+        0.52,
         0.1
       ],
-      "sha256": "efd0d1e330da7600254e267ce399b7ab646a7710b128e8f822678b14eb5b780b"
+      "sha256": "26810f854bfa1717d3837b7935ae7b067e4e040223378ea6290e1659be462635"
     },
     {
       "id": "head_normal",
       "file": "parts/head_normal.png",
-      "width": 357,
-      "height": 350,
+      "width": 372,
+      "height": 385,
       "pivot": [
-        0.5,
+        0.52,
         0.1
       ],
-      "sha256": "348df40d6e6e824ca0032ac6bfae4a9cff12ce1ea636f5628fa8073e5076dd48"
+      "sha256": "b2e7cad12bfb1236eff66cab6b505c26699334f4d629f25e6b789f8c8b3b5f4b"
     },
     {
       "id": "leg_back",
       "file": "parts/leg_back.png",
-      "width": 111,
+      "width": 99,
       "height": 235,
       "pivot": [
         0.42,
         0.88
       ],
-      "sha256": "e393af28cfaf0051446a1fc16f254004b83f038860619e3269b117c50340651c"
+      "sha256": "456567fe0c5c85b921ef553ad1e58f5d77ffcdea398f136696fe1b1e4e39432f"
     },
     {
       "id": "leg_front",
       "file": "parts/leg_front.png",
-      "width": 119,
+      "width": 95,
       "height": 240,
       "pivot": [
         0.48,
         0.88
       ],
-      "sha256": "b07b14b93cdadbeca804250150e10729eafcffd2e429ceaeb0617eea093f5799"
+      "sha256": "da560e669c11e3bafd804411a82a1ee0e823888ab156614f97ab552bcb940cd8"
     },
     {
       "id": "prop_foxfire_seal",
       "file": "parts/prop_foxfire_seal.png",
-      "width": 100,
+      "width": 101,
       "height": 96,
       "pivot": [
         0.5,
         0.5
       ],
-      "sha256": "a7ed7a233ddec667305be9e794752dac664ea4872d0dc3cc6fd8034ffe232a20"
+      "sha256": "fa05c81bed0d1f72367db4440403e713bc5ad946de4c52090a2195f15c97edba"
     },
     {
       "id": "silk_cape",
       "file": "parts/silk_cape.png",
-      "width": 319,
+      "width": 272,
       "height": 198,
       "pivot": [
         0.76,
         0.8
       ],
-      "sha256": "bc5854fdba30dc5a05a37e4a1eeb63466f01a89dd25bfabab3c1fcff663cc41a"
+      "sha256": "2444ca6d53287403c0d12f93944026817f394520cafe65827509b4e2fdd616d7"
     },
     {
       "id": "skirt_front",
       "file": "parts/skirt_front.png",
-      "width": 280,
+      "width": 272,
       "height": 175,
       "pivot": [
         0.5,
         0.88
       ],
-      "sha256": "932fb3f0ff26345a6f3ee9f6dc6da35584aeeac2f8888ab29e9749057baeb08c"
+      "sha256": "a67a743abb431fe71d920e1210b0b06b171a666a21bdb1f8b2123fb85e8bce1c"
     },
     {
       "id": "torso",
       "file": "parts/torso.png",
-      "width": 187,
+      "width": 149,
       "height": 205,
       "pivot": [
         0.5,
         0.16
       ],
-      "sha256": "1bb450f4fb6e4e720362466192ae013ce4b8b4bf9c762508074291db45afb411"
+      "sha256": "2ab146c59186615654952bdbf1868b9726e60da44d9d5e1c4ad4e872253ead39"
     },
     {
       "id": "weapon_fox_fan",
       "file": "parts/weapon_fox_fan.png",
-      "width": 209,
-      "height": 375,
+      "width": 204,
+      "height": 225,
       "pivot": [
         0.5,
-        0.3
+        0.24
       ],
-      "sha256": "da212d8191f0b9d1ab8fcf3f5becb72ba10f58e50f17b9094910937e8b0ecb63"
+      "sha256": "56cc0fd3ba6ba46c713621b6a35326fee4155cb6f15adfe2b04209e8a481e164"
     }
   ],
   "clips": {

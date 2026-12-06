@@ -216,6 +216,15 @@ def extract_grid_cells(
     h, w = rgba.shape[0], rgba.shape[1]
     cw, ch = w / 3.0, h / 2.0
 
+    # 清除与画布边界相连的极淡透明底雾（alpha <= 28），避免相邻拆件被不可见底雾粘连成单一连通域
+    border_haze = (rgba[:, :, 3] <= 28).astype(np.uint8)
+    _, h_labels = cv2.connectedComponents(border_haze, connectivity=4)
+    border_ids = set(
+        np.unique(np.concatenate([h_labels[0, :], h_labels[-1, :], h_labels[:, 0], h_labels[:, -1]]))
+    ) - {0}
+    if border_ids:
+        rgba[np.isin(h_labels, list(border_ids))] = 0
+
     mask = (rgba[:, :, 3] > 12).astype(np.uint8)
     # 轻微闭运算将极近的细线/珠链并回主体，但绝不粘连相邻部件
     kernel = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (9, 9))

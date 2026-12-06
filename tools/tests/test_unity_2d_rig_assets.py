@@ -127,6 +127,26 @@ class Unity2dRigAssetsTests(unittest.TestCase):
             self.assertTrue((unity_parts / "crown_feathers.png").is_file())
             self.assertTrue((fake_unity / "Assets" / "Art" / "Characters" / "2DRig" / "01_sun_wukong" / "rig_blueprint.json.meta").is_file())
 
+    def test_extract_grid_cells_ignores_faint_border_alpha_haze(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            sheet_path = Path(tmp) / "hazy_sheet.png"
+            # 模拟 AI 透明图顶部残留极淡底雾（alpha=18）覆盖相邻格间隙
+            arr = np.zeros((300, 450, 4), dtype=np.uint8)
+            arr[0:150, :] = (255, 255, 255, 18)
+            for row in range(2):
+                for col in range(3):
+                    x0, y0 = col * 150, row * 150
+                    arr[y0 + 25 : y0 + 125, x0 + 35 : x0 + 115] = (180, 90, 70, 255)
+            Image.fromarray(arr, mode="RGBA").save(sheet_path)
+
+            parts = rig.extract_grid_cells(sheet_path, rig.SHEET_A_GRID)
+            self.assertEqual(len(parts), 6)
+            for name, _, _ in rig.SHEET_A_GRID:
+                w, h = parts[name].size
+                self.assertGreaterEqual(w, 80)
+                self.assertLessEqual(w, 120)
+                self.assertGreaterEqual(h, 100)
+
 
 if __name__ == "__main__":
     unittest.main()
