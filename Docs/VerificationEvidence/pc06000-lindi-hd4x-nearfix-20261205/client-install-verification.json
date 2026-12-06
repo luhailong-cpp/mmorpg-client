@@ -1,0 +1,26 @@
+{
+  "schema": "pc06000-client-install-verification-v2",
+  "key": "map06000",
+  "sceneId": 6000,
+  "revision": "pc06000-lindi-hd4x-nearfix-20261205",
+  "sourceImageCommit": "8724b4c1908d079f84833e61f0467da10b22cadd",
+  "sourcePackage": "designs/pc06000-lindi-hd4x-nearfix-20261205",
+  "remoteLfsReadbackVerified": true,
+  "azureVerifiedFiles": 179,
+  "azureVerifiedLfsFiles": 151,
+  "azureVerifiedBytes": 417614152,
+  "springChangedTiles": [
+    "r02_c02.png"
+  ],
+  "springDiffPixels": 188973,
+  "springWalkableOverlapPixels": 0,
+  "midAutumnChangedTiles": [
+    "r01_c02.png",
+    "r01_c03.png",
+    "r02_c02.png",
+    "r02_c03.png"
+  ],
+  "midAutumnDiffPixels": 503733,
+  "midAutumnWalkableOverlapPixels": 0,
+  "navigationPlanSha256": "2fc59d71e3ed2ce8cfd2c8eb6b4c3f779dc636e67384b3f5b21fbc6f9cb1b84a"
+}

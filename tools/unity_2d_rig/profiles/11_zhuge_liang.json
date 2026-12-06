@@ -115,8 +115,8 @@
         "name": "Bone_Feathers",
         "parent": "Bone_Head",
         "pos": [
-          435.0,
-          345.0
+          392.0,
+          278.0
         ],
         "length": 180.0
       },
@@ -151,8 +151,8 @@
         "name": "Bone_CloudSeal",
         "parent": "Bone_ArmBack",
         "pos": [
-          758.0,
-          582.0
+          782.0,
+          446.0
         ],
         "length": 82.0
       },
@@ -169,7 +169,7 @@
         "name": "Bone_WeaponStaff",
         "parent": "Bone_ArmFront",
         "pos": [
-          512.0,
+          524.0,
           678.0
         ],
         "length": 360.0
@@ -256,7 +256,7 @@
           0.5,
           0.5
         ],
-        "targetHeight": 86,
+        "targetHeight": 92,
         "restAngle": 0.0,
         "offset": [
           0.0,
@@ -326,12 +326,12 @@
       {
         "id": "helmet_plume",
         "bone": "Bone_Feathers",
-        "order": 68,
+        "order": 72,
         "pivot": [
-          0.85,
-          0.2
+          0.76,
+          0.88
         ],
-        "targetHeight": 205,
+        "targetHeight": 270,
         "restAngle": 0.0,
         "offset": [
           0.0,
@@ -346,11 +346,11 @@
           0.5,
           0.1
         ],
-        "targetHeight": 350,
+        "targetHeight": 415,
         "restAngle": 0.0,
         "offset": [
           0.0,
-          14.0
+          22.0
         ]
       },
       {
@@ -359,13 +359,13 @@
         "order": 85,
         "pivot": [
           0.5,
-          0.3
+          0.38
         ],
-        "targetHeight": 385,
-        "restAngle": -78.0,
+        "targetHeight": 295,
+        "restAngle": -32.0,
         "offset": [
-          10.0,
-          10.0
+          8.0,
+          4.0
         ]
       },
       {

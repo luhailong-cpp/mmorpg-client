@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 2,
+  "key": "map03000",
+  "sceneId": 3000,
+  "name": "地图 03000",
+  "revision": "pc03000-festivals-hd8-20261205-v001",
+  "sourceReferenceRevision": "pc03000-festivals-20261123-v001",
+  "worldRect": {
+    "x": 0.0,
+    "y": 1.6070711128967616,
+    "width": 158.39292888710324,
+    "height": 158.39292888710324
+  },
+  "effectiveWorldRect": {
+    "x": 0.0,
+    "y": 22.5,
+    "width": 137.5,
+    "height": 137.5
+  },
+  "imageRect": {
+    "x": 0,
+    "y": 0,
+    "width": 12445,
+    "height": 12445
+  },
+  "referenceWidth": 12445,
+  "referenceHeight": 12445,
+  "cellSize": 0.5,
+  "walkmaskColumns": 317,
+  "walkmaskRows": 317,
+  "spawnWorld": {
+    "x": 74.0,
+    "y": 0.0,
+    "z": 134.0
+  },
+  "walkableCellCount": 25307,
+  "componentCount": 1,
+  "landmarks": {
+    "北坡黄土坪（出生点）": {
+      "pixel": [
+        6697.67,
+        2353.24
+      ],
+      "world": {
+        "x": 74.0,
+        "y": 0.0,
+        "z": 134.0
+      },
+      "component": 0
+    },
+    "西谷草坪": {
+      "pixel": [
+        2534.25,
+        3982.4
+      ],
+      "world": {
+        "x": 28.0,
+        "y": 0.0,
+        "z": 116.0
+      },
+      "component": 0
+    },
+    "中游踏石渡口": {
+      "pixel": [
+        5792.58,
+        6335.64
+      ],
+      "world": {
+        "x": 64.0,
+        "y": 0.0,
+        "z": 90.0
+      },
+      "component": 0
+    },
+    "南中踏石浅滩": {
+      "pixel": [
+        4978.0,
+        8598.36
+      ],
+      "world": {
+        "x": 55.0,
+        "y": 0.0,
+        "z": 65.0
+      },
+      "component": 0
+    },
+    "东坡草地": {
+      "pixel": [
+        7783.78,
+        7964.8
+      ],
+      "world": {
+        "x": 86.0,
+        "y": 0.0,
+        "z": 72.0
+      },
+      "component": 0
+    },
+    "西南草坡": {
+      "pixel": [
+        2896.29,
+        9956.0
+      ],
+      "world": {
+        "x": 32.0,
+        "y": 0.0,
+        "z": 50.0
+      },
+      "component": 0
+    },
+    "南岸平地": {
+      "pixel": [
+        5068.51,
+        11404.15
+      ],
+      "world": {
+        "x": 56.0,
+        "y": 0.0,
+        "z": 34.0
+      },
+      "component": 0
+    }
+  },
+  "notes": [
+    "Resampled 1:1 from authoritative pc03000-festivals-20261123-v001 single-component walkmask onto exact 12445x12445 -> (0, 22.5, 137.5, 137.5) world projection (0.000m drift).",
+    "Verified 0 overlap with all 1,664,854 Spring #211 vs Mid-Autumn #208 festival diff pixels.",
+    "Verified 7/7 landmarks, 7/7 walk probes, and 6/6 block probes."
+  ]
+}

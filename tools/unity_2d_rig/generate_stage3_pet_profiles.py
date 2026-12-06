@@ -23,7 +23,7 @@ QUADRUPED_LAYOUT = {
         {"name": "Bone_Head", "parent": "Bone_Body", "pos": [592.0, 566.0], "length": 210.0},
         {"name": "Bone_Collar", "parent": "Bone_Body", "pos": [568.0, 622.0], "length": 95.0},
         {"name": "Bone_Tail", "parent": "Bone_Pelvis", "pos": [384.0, 682.0], "length": 200.0},
-        {"name": "Bone_CastSeal", "parent": "Bone_Head", "pos": [826.0, 418.0], "length": 88.0},
+        {"name": "Bone_CastSeal", "parent": "Bone_Head", "pos": [856.0, 396.0], "length": 88.0},
         {"name": "Bone_LegFF", "parent": "Bone_Body", "pos": [588.0, 738.0], "length": 170.0},
         {"name": "Bone_LegBF", "parent": "Bone_Pelvis", "pos": [442.0, 742.0], "length": 170.0},
         {"name": "Bone_LegFN", "parent": "Bone_Body", "pos": [546.0, 744.0], "length": 170.0},
@@ -148,10 +148,10 @@ QUADRUPED_PETS = [
 ]
 
 BIPEDAL_PETS = [
-    ("29-zhubajie", "01_sun_wukong.json", "weapon_nine_rake", "prop_fortune_ingot", 430, -34.0),
-    ("29-zhubajie-spring", "01_sun_wukong.json", "weapon_nine_rake", "prop_fortune_ingot", 430, -34.0),
-    ("30-yutujing", "06_diao_chan.json", "weapon_moon_pestle", "prop_moon_seal", 370, -38.0),
-    ("30-yutujing-spring", "06_diao_chan.json", "weapon_moon_pestle", "prop_moon_seal", 370, -38.0),
+    ("29-zhubajie", "01_sun_wukong.json", "weapon_nine_rake", "prop_fortune_ingot", 415, -60.0),
+    ("29-zhubajie-spring", "01_sun_wukong.json", "weapon_nine_rake", "prop_fortune_ingot", 415, -60.0),
+    ("30-yutujing", "06_diao_chan.json", "weapon_moon_pestle", "prop_moon_seal", 370, -44.0),
+    ("30-yutujing-spring", "06_diao_chan.json", "weapon_moon_pestle", "prop_moon_seal", 370, -44.0),
 ]
 
 
@@ -199,6 +199,14 @@ def main() -> None:
         prof["layout"]["pixelsPerUnit"] = 118.0
         old_w, old_p = prof["weaponsCellNames"]
         prof["weaponsCellNames"] = [weapon_id, prop_id]
+        if slug.startswith("29-zhubajie"):
+            prof["layout"]["parts"] = [p for p in prof["layout"]["parts"] if p["id"] != "crown_feathers"]
+        if slug.startswith("30-yutujing"):
+            for b in prof["layout"]["bones"]:
+                if b["name"] == "Bone_Feathers":
+                    b["pos"] = [486.0, 262.0]
+                elif b["name"] == "Bone_CloudSeal":
+                    b["pos"] = [805.0, 415.0]
         for p in prof["layout"]["parts"]:
             if p["id"] == old_w:
                 p["id"] = weapon_id
@@ -206,6 +214,11 @@ def main() -> None:
                 p["restAngle"] = weapon_angle
             elif p["id"] == old_p:
                 p["id"] = prop_id
+            elif slug.startswith("30-yutujing") and p["id"] == "hair_ribbons":
+                p["order"] = 65
+                p["pivot"] = [0.50, 0.10]
+                p["targetHeight"] = 240
+                p["offset"] = [0.0, 0.0]
         out = PET_PROFILES_DIR / f"{slug}.json"
         out.write_text(json.dumps(prof, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         print(f"WROTE pet_profiles/{out.name} (bipedal)")

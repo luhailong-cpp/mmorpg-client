@@ -54,14 +54,14 @@ Assets/Resources/World/CurrentMaps20261009/**/walkmask.txt -text
 /Docs/VerificationEvidence/pc40140-hd4x-20261202/**/*.json -text
 /Docs/VerificationEvidence/pc08000-map14-courtyard-hd-v001/**/*.json -text
 /Docs/VerificationEvidence/dieyun-pass-hd4x-20261203/**/*.json -text
-/Docs/VerificationEvidence/pc03000-festivals-20261123-v001/**/*.json -text
+/Docs/VerificationEvidence/pc03000-festivals-hd8-20261205-v001/**/*.json -text
 /Docs/VerificationEvidence/pc07000-hd4x-20261202/**/*.json -text
 /Docs/VerificationEvidence/pc07001-festivals-20261123-v001/**/*.json -text
 /Docs/VerificationEvidence/pc08001-hd4x-20261124-v001/**/*.json -text
 /Docs/VerificationEvidence/pc33009-festivals-20261123-v001/**/*.json -text
 /Docs/VerificationEvidence/pc41081-festivals-20261123-v001/**/*.json -text
 /Docs/VerificationEvidence/pc08200-hd4x-20261202/**/*.json -text
-/Docs/VerificationEvidence/pc06000-lindi-hd4x-20261202/**/*.json -text
+/Docs/VerificationEvidence/pc06000-lindi-hd4x-nearfix-20261205/**/*.json -text
 /Docs/VerificationEvidence/map20-wulong-hd-20261202-v003/**/*.json -text
 /Docs/VerificationEvidence/palace-gallery-hd4-20261202-v001/**/*.json -text
 /Docs/VerificationEvidence/pc08100-hd4x-20261202/**/*.json -text
@@ -74,3 +74,4 @@ Assets/Resources/World/CurrentMaps20261009/**/walkmask.txt -text
 /Docs/VerificationEvidence/luting-ferry-v003-20261204/**/*.json -text
 /Docs/VerificationEvidence/chitao-market-hd4x-20261204/**/*.json -text
 /Docs/VerificationEvidence/pc01000-map01-native-20261204/**/*.json -text
+/Docs/VerificationEvidence/pc07000-spring-255-20261203-v001/**/*.json -text

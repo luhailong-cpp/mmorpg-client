@@ -769,20 +769,20 @@
       "key": "map06000",
       "sceneId": 6000,
       "name": "地图 06000",
-      "revision": "pc06000-lindi-hd4x-20261202",
+      "revision": "pc06000-lindi-hd4x-nearfix-20261205",
       "clientOnly": false,
       "defaultAppearance": "spring",
       "appearances": [
         {
           "id": "spring",
-          "resourceRoot": "World/QdaoMaps20261102/map06000/pc06000-lindi-hd4x-20261202/spring/47789d1bde27900a222195cbf3c51b7f420fce530688b73dde7faa9aae83ba7c/",
-          "layoutSha256": "47789d1bde27900a222195cbf3c51b7f420fce530688b73dde7faa9aae83ba7c",
+          "resourceRoot": "World/QdaoMaps20261102/map06000/pc06000-lindi-hd4x-nearfix-20261205/spring/baf9d344ab65449ad609affa7c8decc39643a48f3967c896f235f755cc44bd27/",
+          "layoutSha256": "baf9d344ab65449ad609affa7c8decc39643a48f3967c896f235f755cc44bd27",
           "artStatus": "formal_art_delivery"
         },
         {
           "id": "mid-autumn",
-          "resourceRoot": "World/QdaoMaps20261102/map06000/pc06000-lindi-hd4x-20261202/mid-autumn/dc381d8f69c3e363ca6319e8e5380ab6191bbabfbd69781f122d043083476ebc/",
-          "layoutSha256": "dc381d8f69c3e363ca6319e8e5380ab6191bbabfbd69781f122d043083476ebc",
+          "resourceRoot": "World/QdaoMaps20261102/map06000/pc06000-lindi-hd4x-nearfix-20261205/mid-autumn/57553d741974bd7ead654c08db1c0c7cc7c7876c6b82658154fc02a53f8d2261/",
+          "layoutSha256": "57553d741974bd7ead654c08db1c0c7cc7c7876c6b82658154fc02a53f8d2261",
           "artStatus": "formal_art_delivery"
         }
       ]
@@ -1115,20 +1115,20 @@
       "key": "map03000",
       "sceneId": 3000,
       "name": "地图 03000",
-      "revision": "pc03000-festivals-20261123-v001",
+      "revision": "pc03000-festivals-hd8-20261205-v001",
       "clientOnly": false,
       "defaultAppearance": "spring",
       "appearances": [
         {
           "id": "spring",
-          "resourceRoot": "World/QdaoMaps20261102/map03000/pc03000-festivals-20261123-v001/spring/469893a48bab9ec3a87b3a7842f879a5991be38fe8a91b125b7658d2a44740f9/",
-          "layoutSha256": "469893a48bab9ec3a87b3a7842f879a5991be38fe8a91b125b7658d2a44740f9",
+          "resourceRoot": "World/QdaoMaps20261102/map03000/pc03000-festivals-hd8-20261205-v001/spring/2bfd2cbee6ca3807031cc0c36541ac42d5c69d402395270494af502b44af39a2/",
+          "layoutSha256": "2bfd2cbee6ca3807031cc0c36541ac42d5c69d402395270494af502b44af39a2",
           "artStatus": "formal_art_delivery"
         },
         {
           "id": "mid-autumn",
-          "resourceRoot": "World/QdaoMaps20261102/map03000/pc03000-festivals-20261123-v001/mid-autumn/6197bd49c49fdebb3b2d5fc684f272e9d4539df7cbc8b17129c781085f6efb6a/",
-          "layoutSha256": "6197bd49c49fdebb3b2d5fc684f272e9d4539df7cbc8b17129c781085f6efb6a",
+          "resourceRoot": "World/QdaoMaps20261102/map03000/pc03000-festivals-hd8-20261205-v001/mid-autumn/9ed29f28c9021a8c72c8038be102da7e3949cae8096f657a68ad00566e9abcf5/",
+          "layoutSha256": "9ed29f28c9021a8c72c8038be102da7e3949cae8096f657a68ad00566e9abcf5",
           "artStatus": "formal_art_delivery"
         }
       ]
@@ -1262,6 +1262,22 @@
           "resourceRoot": "World/QdaoMaps20261102/waterfall-town/pc01000-map01-native-20261204/mid-autumn/37af103f2e55bc07171bd5d77612c0ed86f86bda03382a1610c607735e2cae08/",
           "layoutSha256": "37af103f2e55bc07171bd5d77612c0ed86f86bda03382a1610c607735e2cae08",
           "artStatus": "formal_art_delivery"
+        }
+      ]
+    },
+    {
+      "key": "windmoon-garden",
+      "sceneId": 35,
+      "name": "风月谷花坛",
+      "revision": "pc07000-spring-255-20261203-v001",
+      "clientOnly": false,
+      "defaultAppearance": "spring",
+      "appearances": [
+        {
+          "id": "spring",
+          "resourceRoot": "World/QdaoMaps20261102/windmoon-garden/pc07000-spring-255-20261203-v001/spring/54c2631aa7d67a9da6aa8c8394437324dea46712061764f10a3ec2506f7be495/",
+          "layoutSha256": "54c2631aa7d67a9da6aa8c8394437324dea46712061764f10a3ec2506f7be495",
+          "artStatus": "formal_tiles_overview"
         }
       ]
     }

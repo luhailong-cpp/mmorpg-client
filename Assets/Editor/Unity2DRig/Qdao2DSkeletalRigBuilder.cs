@@ -127,17 +127,92 @@ namespace MmorpgClient.Editor.Unity2DRig
             BuildCharacterRig("01_sun_wukong");
         }
 
+        private static readonly string[] Style1D3HeroIds =
+        {
+            "01_sun_wukong", "02_zhao_yun", "03_wu_song", "04_nezha",
+            "05_tieshan_gongzhu", "06_diao_chan", "07_hu_sanniang", "08_daji",
+            "09_lv_bu", "10_guan_yu", "11_zhuge_liang", "12_lin_chong",
+            "13_lu_zhishen", "14_li_kui", "15_erlangshen", "16_sha_wujing",
+        };
+
+        private static readonly string[] FourStyleCompareIds =
+        {
+            "01_sun_wukong", "jq_01_sun_wukong", "cg_01_sun_wukong", "wxq_01_sun_wukong",
+            "06_diao_chan", "jq_06_diao_chan", "cg_06_diao_chan", "wxq_06_diao_chan",
+            "02_zhao_yun", "jq_02_zhao_yun", "cg_02_zhao_yun", "wxq_02_zhao_yun",
+            "09_lv_bu", "jq_09_lv_bu", "cg_09_lv_bu", "wxq_09_lv_bu",
+        };
+
         [MenuItem("Tools/Qdao/2D Rig/Open 2D Rig Showcase Scene (Play Preview)")]
         public static void OpenShowcaseSceneMenu()
         {
-            const string showcaseScenePath = "Assets/Scenes/World/Qdao2DRigShowcase.unity";
-            EnsureFolder("Assets/Scenes/World");
+            OpenShowcaseSceneForIds(
+                "Assets/Scenes/World/Qdao2DRigShowcase.unity",
+                FourStyleCompareIds,
+                4,
+                "四风格同屏对照（孙悟空/貂蝉/赵云/吕布）");
+        }
 
+        [MenuItem("Tools/Qdao/2D Rig/Showcase/1. Style 1 D3-CRISP HD (16角)")]
+        public static void OpenStyle1D3ShowcaseMenu()
+        {
+            OpenShowcaseSceneForIds(
+                "Assets/Scenes/World/Qdao2DRigShowcase_Style1_D3.unity",
+                Style1D3HeroIds,
+                4,
+                "Style 1 · D3-CRISP HD 超萌高定娃娃 Q 版 (16角)");
+        }
+
+        [MenuItem("Tools/Qdao/2D Rig/Showcase/2. Style 2 Jade-Q 清雅翠玉 (16角)")]
+        public static void OpenStyle2JadeQShowcaseMenu()
+        {
+            OpenShowcaseSceneForIds(
+                "Assets/Scenes/World/Qdao2DRigShowcase_Style2_JadeQ.unity",
+                Qdao2DSkeletalRigCatalog.JadeQCharacterIds,
+                4,
+                "Style 2 · Jade-Q 清雅翠玉国风 Q 版 (16角)");
+        }
+
+        [MenuItem("Tools/Qdao/2D Rig/Showcase/3. Style 3 Classic Guofeng 古韵墨青 (16角)")]
+        public static void OpenStyle3ClassicGuofengShowcaseMenu()
+        {
+            OpenShowcaseSceneForIds(
+                "Assets/Scenes/World/Qdao2DRigShowcase_Style3_ClassicGuofeng.unity",
+                Qdao2DSkeletalRigCatalog.ClassicGuofengCharacterIds,
+                4,
+                "Style 3 · Classic Guofeng 古韵墨青文雅 Q 版 (16角)");
+        }
+
+        [MenuItem("Tools/Qdao/2D Rig/Showcase/4. Style 4 Wuxia Jade 武侠青玉 (16角)")]
+        public static void OpenStyle4WuxiaJadeShowcaseMenu()
+        {
+            OpenShowcaseSceneForIds(
+                "Assets/Scenes/World/Qdao2DRigShowcase_Style4_WuxiaJade.unity",
+                Qdao2DSkeletalRigCatalog.WuxiaJadeCharacterIds,
+                4,
+                "Style 4 · Wuxia Jade 武侠青玉清朗手绘 Q 版 (16角)");
+        }
+
+        [MenuItem("Tools/Qdao/2D Rig/Showcase/5. Four-Style Compare (四风格同屏对照 · 孙悟空/貂蝉/赵云/吕布)")]
+        public static void OpenFourStyleCompareShowcaseMenu()
+        {
+            OpenShowcaseSceneForIds(
+                "Assets/Scenes/World/Qdao2DRigShowcase_FourStyleCompare.unity",
+                FourStyleCompareIds,
+                4,
+                "四风格同屏对照（每行同角色 4 风格：D3-CRISP / Jade-Q / Classic Guofeng / Wuxia Jade）");
+        }
+
+        private static void OpenShowcaseSceneForIds(
+            string showcaseScenePath,
+            IReadOnlyList<string> preferredOrder,
+            int colsPerRow,
+            string title)
+        {
+            EnsureFolder("Assets/Scenes/World");
             var scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
 
-            // 1. 2D 正交验收主相机（暖羊皮纸底色，自动适配 8 角双排或 16+ 角三排全员同屏验收）
             var actors = new List<Qdao2DSkeletalActorController>();
-            var preferredOrder = Qdao2DSkeletalRigCatalog.RegisteredRigIds;
             var loadedPrefabs = new List<(string id, GameObject prefab)>();
             foreach (var id in preferredOrder)
             {
@@ -146,24 +221,28 @@ namespace MmorpgClient.Editor.Unity2DRig
             }
 
             int total = loadedPrefabs.Count;
-            bool threeRows = total > 10;
-            float[] rowGroundYs = threeRows ? new[] { 7.6f, -1.6f, -10.8f } : new[] { 4.2f, -4.6f };
-            int colsPerRow = threeRows ? Mathf.CeilToInt(total / 3f) : Mathf.Max(4, Mathf.CeilToInt(total / 2f));
+            int cols = Mathf.Max(1, colsPerRow);
+            int rows = Mathf.Max(1, Mathf.CeilToInt(total / (float)cols));
+            const float rowStep = 9.2f;
+            float topGroundY = (rows - 1) * 0.5f * rowStep - 1.4f;
+            var rowGroundYs = new float[rows];
+            for (int r = 0; r < rows; r++) rowGroundYs[r] = topGroundY - r * rowStep;
 
             var camGo = new GameObject("Main Camera");
             camGo.tag = "MainCamera";
             var cam = camGo.AddComponent<Camera>();
             cam.orthographic = true;
-            cam.orthographicSize = threeRows ? 13.8f : 9.4f;
+            cam.orthographicSize = rows >= 4 ? 19.2f : (rows == 3 ? 13.8f : 9.4f);
             cam.clearFlags = CameraClearFlags.SolidColor;
             cam.backgroundColor = new Color(0.918f, 0.890f, 0.839f, 1f);
-            camGo.transform.position = new Vector3(0f, threeRows ? 2.4f : 3.8f, -10f);
+            camGo.transform.position = new Vector3(0f, rows >= 4 ? 2.8f : 3.2f, -10f);
 
-            // 2. 地面基准红棕细线（核验全员靴底 Root 贴地零悬空）
+            // 地面基准红棕细线（核验全员靴底 Root 贴地零悬空）
             var defaultSpriteMat = AssetDatabase.GetBuiltinExtraResource<Material>("Sprites-Default.mat");
             var baselineColor = new Color(0.68f, 0.28f, 0.20f, 0.55f);
-            float lineHalfSpan = threeRows ? 22.5f : 16.5f;
-            for (int r = 0; r < rowGroundYs.Length; r++)
+            float spacing = cols <= 4 ? 7.8f : (cols <= 6 ? 7.0f : 6.2f);
+            float lineHalfSpan = Mathf.Max(16.5f, (cols * 0.5f) * spacing + 2.5f);
+            for (int r = 0; r < rows; r++)
             {
                 var lineGo = new GameObject($"GroundBaseline_Row{r + 1}");
                 var lr = lineGo.AddComponent<LineRenderer>();
@@ -178,14 +257,13 @@ namespace MmorpgClient.Editor.Unity2DRig
                 if (defaultSpriteMat != null) lr.sharedMaterial = defaultSpriteMat;
             }
 
-            // 3. 动态摆放全部已构建的 2D 骨骼角色（整齐网格同屏对照）
+            // 动态摆放全部目标 2D 骨骼角色（整齐网格同屏对照）
             for (int i = 0; i < total; i++)
             {
-                int row = Mathf.Min(rowGroundYs.Length - 1, i / colsPerRow);
-                int rowStart = row * colsPerRow;
-                int rowCount = Mathf.Min(colsPerRow, total - rowStart);
+                int row = Mathf.Min(rows - 1, i / cols);
+                int rowStart = row * cols;
+                int rowCount = Mathf.Min(cols, total - rowStart);
                 int col = i - rowStart;
-                float spacing = rowCount <= 4 ? 7.6f : (rowCount <= 6 ? 7.0f : 6.2f);
                 float x = (col - (rowCount - 1) * 0.5f) * spacing;
                 float y = rowGroundYs[row];
 
@@ -208,7 +286,7 @@ namespace MmorpgClient.Editor.Unity2DRig
 
             EditorSceneManager.SaveScene(scene, showcaseScenePath);
             AssetDatabase.Refresh();
-            Debug.Log($"[Qdao2DRig] 验收场景已生成并打开 -> {showcaseScenePath}（共摆放 {actors.Count} 个角色）。请直接点击 Unity 顶部 ▶ Play 按钮，在 Game 视图测试 5 套 30fps 动作！");
+            Debug.Log($"[Qdao2DRig] 验收场景 [{title}] 已生成并打开 -> {showcaseScenePath}（共摆放 {actors.Count} 个角色）。请直接点击 Unity 顶部 ▶ Play 按钮，在 Game 视图测试 5 套 30fps 动作！");
         }
 
         [MenuItem("Tools/Qdao/2D Rig/Play Sun Wukong in Tianyong City (天墉城实机预览)")]

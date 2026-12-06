@@ -42,6 +42,7 @@ namespace MmorpgClient.Editor.CurrentMaps
         public const string LutingFerryScenePath = "Assets/Scenes/World/LutingFerry.unity";
         public const string ChitaoMarketScenePath = "Assets/Scenes/World/ChitaoMarket.unity";
         public const string WaterfallTownScenePath = "Assets/Scenes/World/WaterfallTown.unity";
+        public const string WindmoonGardenScenePath = "Assets/Scenes/World/WindmoonGarden.unity";
         public const string Map01000ScenePath = "Assets/Scenes/World/Map01000.unity";
         public const string Map01007ScenePath = "Assets/Scenes/World/Map01007.unity";
         public const string Map02000ScenePath = "Assets/Scenes/World/Map02000.unity";
@@ -173,6 +174,9 @@ namespace MmorpgClient.Editor.CurrentMaps
 
         [MenuItem("MMORPG/Maps/瀑布镇双节走图")]
         public static void OpenWaterfallTown() => OpenScene(WaterfallTownScenePath);
+
+        [MenuItem("MMORPG/Maps/风月谷花坛春节走图")]
+        public static void OpenWindmoonGarden() => OpenScene(WindmoonGardenScenePath);
 
         [MenuItem("MMORPG/Maps/地图 01000 双节走图")]
         public static void OpenMap01000() => OpenScene(Map01000ScenePath);
