@@ -1,0 +1,1032 @@
+{
+  "schemaVersion": 1,
+  "characterId": "cg_07_hu_sanniang",
+  "targetFps": 30,
+  "layout": {
+    "canvasSize": 1024,
+    "pixelsPerUnit": 104.0,
+    "feetGroundY": 948.0,
+    "rootX": 512.0,
+    "bones": [
+      {
+        "name": "Root",
+        "parent": null,
+        "pos": [
+          512.0,
+          948.0
+        ],
+        "length": 80.0
+      },
+      {
+        "name": "Bone_Pelvis",
+        "parent": "Root",
+        "pos": [
+          512.0,
+          706.0
+        ],
+        "length": 75.0
+      },
+      {
+        "name": "Bone_Spine",
+        "parent": "Bone_Pelvis",
+        "pos": [
+          512.0,
+          664.0
+        ],
+        "length": 140.0
+      },
+      {
+        "name": "Bone_Head",
+        "parent": "Bone_Spine",
+        "pos": [
+          512.0,
+          514.0
+        ],
+        "length": 230.0
+      },
+      {
+        "name": "Bone_HairBack",
+        "parent": "Bone_Head",
+        "pos": [
+          458.0,
+          418.0
+        ],
+        "length": 220.0
+      },
+      {
+        "name": "Bone_HairTassel",
+        "parent": "Bone_Head",
+        "pos": [
+          404.0,
+          355.0
+        ],
+        "length": 175.0
+      },
+      {
+        "name": "Bone_ArmBack",
+        "parent": "Bone_Spine",
+        "pos": [
+          552.0,
+          544.0
+        ],
+        "length": 155.0
+      },
+      {
+        "name": "Bone_Talisman",
+        "parent": "Bone_ArmBack",
+        "pos": [
+          776.0,
+          405.0
+        ],
+        "length": 90.0
+      },
+      {
+        "name": "Bone_ArmFront",
+        "parent": "Bone_Spine",
+        "pos": [
+          438.0,
+          544.0
+        ],
+        "length": 165.0
+      },
+      {
+        "name": "Bone_WeaponSword",
+        "parent": "Bone_ArmFront",
+        "pos": [
+          548.0,
+          626.0
+        ],
+        "length": 280.0
+      },
+      {
+        "name": "Bone_SkirtBack",
+        "parent": "Bone_Pelvis",
+        "pos": [
+          498.0,
+          672.0
+        ],
+        "length": 195.0
+      },
+      {
+        "name": "Bone_SkirtFront",
+        "parent": "Bone_Pelvis",
+        "pos": [
+          512.0,
+          674.0
+        ],
+        "length": 195.0
+      },
+      {
+        "name": "Bone_LegBack",
+        "parent": "Bone_Pelvis",
+        "pos": [
+          548.0,
+          736.0
+        ],
+        "length": 215.0
+      },
+      {
+        "name": "Bone_LegFront",
+        "parent": "Bone_Pelvis",
+        "pos": [
+          478.0,
+          736.0
+        ],
+        "length": 215.0
+      }
+    ],
+    "parts": [
+      {
+        "id": "hair_back",
+        "bone": "Bone_HairBack",
+        "order": 10,
+        "pivot": [
+          0.74,
+          0.82
+        ],
+        "targetHeight": 330,
+        "restAngle": 0.0,
+        "offset": [
+          0.0,
+          0.0
+        ],
+        "flipX": true
+      },
+      {
+        "id": "hair_tassel",
+        "bone": "Bone_HairTassel",
+        "order": 15,
+        "pivot": [
+          0.68,
+          0.84
+        ],
+        "targetHeight": 175,
+        "restAngle": 0.0,
+        "offset": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "id": "skirt_back",
+        "bone": "Bone_SkirtBack",
+        "order": 20,
+        "pivot": [
+          0.52,
+          0.9
+        ],
+        "targetHeight": 232,
+        "restAngle": 0.0,
+        "offset": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "id": "arm_back",
+        "bone": "Bone_ArmBack",
+        "order": 30,
+        "pivot": [
+          0.22,
+          0.76
+        ],
+        "targetHeight": 178,
+        "restAngle": 0.0,
+        "offset": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "id": "prop_jade_lasso_seal",
+        "bone": "Bone_Talisman",
+        "order": 35,
+        "pivot": [
+          0.5,
+          0.5
+        ],
+        "targetHeight": 108,
+        "restAngle": 0.0,
+        "offset": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "id": "leg_back",
+        "bone": "Bone_LegBack",
+        "order": 40,
+        "pivot": [
+          0.4,
+          0.88
+        ],
+        "targetHeight": 254,
+        "restAngle": -6.0,
+        "offset": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "id": "leg_front",
+        "bone": "Bone_LegFront",
+        "order": 45,
+        "pivot": [
+          0.44,
+          0.88
+        ],
+        "targetHeight": 260,
+        "restAngle": 6.0,
+        "offset": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "id": "torso",
+        "bone": "Bone_Spine",
+        "order": 50,
+        "pivot": [
+          0.5,
+          0.18
+        ],
+        "targetHeight": 230,
+        "restAngle": 0.0,
+        "offset": [
+          0.0,
+          20.0
+        ]
+      },
+      {
+        "id": "skirt_front",
+        "bone": "Bone_SkirtFront",
+        "order": 60,
+        "pivot": [
+          0.5,
+          0.9
+        ],
+        "targetHeight": 232,
+        "restAngle": 0.0,
+        "offset": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "id": "head_normal",
+        "bone": "Bone_Head",
+        "order": 70,
+        "pivot": [
+          0.5,
+          0.08
+        ],
+        "targetHeight": 395,
+        "restAngle": 0.0,
+        "offset": [
+          -26.0,
+          56.0
+        ]
+      },
+      {
+        "id": "weapon_sun_moon_blade",
+        "bone": "Bone_WeaponSword",
+        "order": 85,
+        "pivot": [
+          0.5,
+          0.42
+        ],
+        "targetHeight": 330,
+        "restAngle": -76.0,
+        "offset": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "id": "arm_front",
+        "bone": "Bone_ArmFront",
+        "order": 90,
+        "pivot": [
+          0.24,
+          0.78
+        ],
+        "targetHeight": 182,
+        "restAngle": 0.0,
+        "offset": [
+          0.0,
+          0.0
+        ]
+      }
+    ],
+    "expressionSwaps": {
+      "head_normal": {
+        "category": "Face",
+        "entries": {
+          "Normal": "head_normal",
+          "Hit": "head_hit"
+        }
+      }
+    }
+  },
+  "partAssets": [
+    {
+      "id": "arm_back",
+      "file": "parts/arm_back.png",
+      "width": 232,
+      "height": 178,
+      "pivot": [
+        0.22,
+        0.76
+      ],
+      "sha256": "98bc2647a534e7493d588b8004d9f632fb187766c35abe72014b91f6aff27094"
+    },
+    {
+      "id": "arm_front",
+      "file": "parts/arm_front.png",
+      "width": 307,
+      "height": 182,
+      "pivot": [
+        0.24,
+        0.78
+      ],
+      "sha256": "01f2af6465ebf6aa3a2ea68b611740db1fbca21681485648e08cdd9a06ef48ef"
+    },
+    {
+      "id": "hair_back",
+      "file": "parts/hair_back.png",
+      "width": 444,
+      "height": 330,
+      "pivot": [
+        0.74,
+        0.82
+      ],
+      "sha256": "609f223e6f81996d5f86bf348016a28932d6af89b6269313356e9496d7d7d191"
+    },
+    {
+      "id": "hair_tassel",
+      "file": "parts/hair_tassel.png",
+      "width": 80,
+      "height": 175,
+      "pivot": [
+        0.68,
+        0.84
+      ],
+      "sha256": "a109e6e6bbf3c6c25da21ebbda4853a778cfd8dc501030d1397d8610596d4998"
+    },
+    {
+      "id": "head_hit",
+      "file": "parts/head_hit.png",
+      "width": 380,
+      "height": 395,
+      "pivot": [
+        0.5,
+        0.08
+      ],
+      "sha256": "a2b92f8bf0d68338b5f0efe76f490908d6b6d164264a24f4dc03c6806d14d36c"
+    },
+    {
+      "id": "head_normal",
+      "file": "parts/head_normal.png",
+      "width": 379,
+      "height": 395,
+      "pivot": [
+        0.5,
+        0.08
+      ],
+      "sha256": "688547eb14bc24ed820600df7367f792375ef15b8da6de7286b507c2fba3d5cb"
+    },
+    {
+      "id": "leg_back",
+      "file": "parts/leg_back.png",
+      "width": 93,
+      "height": 254,
+      "pivot": [
+        0.4,
+        0.88
+      ],
+      "sha256": "60b0cb6701f99df47ed54df675ce4e01d04a59c4de3720ebf8df6a17e1e93d61"
+    },
+    {
+      "id": "leg_front",
+      "file": "parts/leg_front.png",
+      "width": 89,
+      "height": 260,
+      "pivot": [
+        0.44,
+        0.88
+      ],
+      "sha256": "da7a1a3a0f5f666af94cbc8b513d64e990f18dd0370351d535524d043fba6715"
+    },
+    {
+      "id": "prop_jade_lasso_seal",
+      "file": "parts/prop_jade_lasso_seal.png",
+      "width": 80,
+      "height": 108,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "sha256": "f66f2a445cf973cf4267dff9cdb863bb0fb7611640fabf196799d9485d35a7e5"
+    },
+    {
+      "id": "skirt_back",
+      "file": "parts/skirt_back.png",
+      "width": 318,
+      "height": 232,
+      "pivot": [
+        0.52,
+        0.9
+      ],
+      "sha256": "82b4cb454d7157d283d58c3cdf223404de49eb5fcc65fe470331840c0ae61e6e"
+    },
+    {
+      "id": "skirt_front",
+      "file": "parts/skirt_front.png",
+      "width": 297,
+      "height": 232,
+      "pivot": [
+        0.5,
+        0.9
+      ],
+      "sha256": "6f1b81f4e932e879a1a3adf46147d03fea2438699b27e0883d46fc568f464719"
+    },
+    {
+      "id": "torso",
+      "file": "parts/torso.png",
+      "width": 155,
+      "height": 230,
+      "pivot": [
+        0.5,
+        0.18
+      ],
+      "sha256": "a2f35bb7ed95c132f235e37696372b65561333dab31b14264ccd9ccc0a594ba1"
+    },
+    {
+      "id": "weapon_sun_moon_blade",
+      "file": "parts/weapon_sun_moon_blade.png",
+      "width": 150,
+      "height": 330,
+      "pivot": [
+        0.5,
+        0.42
+      ],
+      "sha256": "eb2375068d53af5b97ecf3edb36f23c13117a82b50fc454fc96b67d7d7d6f4f1"
+    }
+  ],
+  "clips": {
+    "idle": {
+      "fps": 30,
+      "durationSec": 1.2,
+      "loop": true,
+      "eventName": "",
+      "eventTimeSec": -1.0,
+      "expression": "Normal",
+      "keyframes": [
+        {
+          "t": 0.0,
+          "pelvisPos": [
+            0,
+            0
+          ],
+          "rot": {
+            "Bone_Spine": 0,
+            "Bone_Head": 0,
+            "Bone_HairBack": 0,
+            "Bone_HairTassel": 0,
+            "Bone_ArmFront": 0,
+            "Bone_WeaponSword": 0,
+            "Bone_ArmBack": 0,
+            "Bone_Talisman": 0,
+            "Bone_SkirtFront": 0,
+            "Bone_SkirtBack": 0,
+            "Bone_LegFront": 0,
+            "Bone_LegBack": 0
+          }
+        },
+        {
+          "t": 0.3,
+          "pelvisPos": [
+            0,
+            5
+          ],
+          "rot": {
+            "Bone_Spine": 1.5,
+            "Bone_Head": -1.2,
+            "Bone_HairBack": -3.0,
+            "Bone_HairTassel": -5.0,
+            "Bone_ArmFront": 4.0,
+            "Bone_WeaponSword": 2.5,
+            "Bone_ArmBack": 5.0,
+            "Bone_Talisman": -3.0,
+            "Bone_SkirtFront": 2.0,
+            "Bone_SkirtBack": -2.5,
+            "Bone_LegFront": -1.0,
+            "Bone_LegBack": 1.0
+          }
+        },
+        {
+          "t": 0.6,
+          "pelvisPos": [
+            0,
+            9
+          ],
+          "rot": {
+            "Bone_Spine": 2.5,
+            "Bone_Head": -2.0,
+            "Bone_HairBack": -6.0,
+            "Bone_HairTassel": -9.0,
+            "Bone_ArmFront": 6.5,
+            "Bone_WeaponSword": 4.5,
+            "Bone_ArmBack": 8.0,
+            "Bone_Talisman": -5.0,
+            "Bone_SkirtFront": 3.5,
+            "Bone_SkirtBack": -4.0,
+            "Bone_LegFront": -1.5,
+            "Bone_LegBack": 1.5
+          }
+        },
+        {
+          "t": 0.9,
+          "pelvisPos": [
+            0,
+            4
+          ],
+          "rot": {
+            "Bone_Spine": 1.0,
+            "Bone_Head": -0.5,
+            "Bone_HairBack": -2.0,
+            "Bone_HairTassel": 2.5,
+            "Bone_ArmFront": 2.5,
+            "Bone_WeaponSword": 1.0,
+            "Bone_ArmBack": 3.0,
+            "Bone_Talisman": 1.0,
+            "Bone_SkirtFront": 1.0,
+            "Bone_SkirtBack": -1.0,
+            "Bone_LegFront": -0.5,
+            "Bone_LegBack": 0.5
+          }
+        },
+        {
+          "t": 1.2,
+          "pelvisPos": [
+            0,
+            0
+          ],
+          "rot": {
+            "Bone_Spine": 0,
+            "Bone_Head": 0,
+            "Bone_HairBack": 0,
+            "Bone_HairTassel": 0,
+            "Bone_ArmFront": 0,
+            "Bone_WeaponSword": 0,
+            "Bone_ArmBack": 0,
+            "Bone_Talisman": 0,
+            "Bone_SkirtFront": 0,
+            "Bone_SkirtBack": 0,
+            "Bone_LegFront": 0,
+            "Bone_LegBack": 0
+          }
+        }
+      ]
+    },
+    "run": {
+      "fps": 30,
+      "durationSec": 0.96,
+      "loop": true,
+      "eventName": "",
+      "eventTimeSec": -1.0,
+      "expression": "Normal",
+      "keyframes": [
+        {
+          "t": 0.0,
+          "pelvisPos": [
+            0,
+            -10
+          ],
+          "rot": {
+            "Bone_Spine": -9,
+            "Bone_Head": 7,
+            "Bone_HairBack": -18,
+            "Bone_HairTassel": -24,
+            "Bone_ArmFront": -26,
+            "Bone_WeaponSword": -14,
+            "Bone_ArmBack": 22,
+            "Bone_Talisman": -8,
+            "Bone_SkirtFront": -12,
+            "Bone_SkirtBack": -20,
+            "Bone_LegFront": 32,
+            "Bone_LegBack": -30
+          }
+        },
+        {
+          "t": 0.24,
+          "pelvisPos": [
+            0,
+            14
+          ],
+          "rot": {
+            "Bone_Spine": -6,
+            "Bone_Head": 4,
+            "Bone_HairBack": -26,
+            "Bone_HairTassel": -32,
+            "Bone_ArmFront": 2,
+            "Bone_WeaponSword": -4,
+            "Bone_ArmBack": -2,
+            "Bone_Talisman": -2,
+            "Bone_SkirtFront": -18,
+            "Bone_SkirtBack": -26,
+            "Bone_LegFront": 4,
+            "Bone_LegBack": -4
+          }
+        },
+        {
+          "t": 0.48,
+          "pelvisPos": [
+            0,
+            -10
+          ],
+          "rot": {
+            "Bone_Spine": -9,
+            "Bone_Head": 7,
+            "Bone_HairBack": -18,
+            "Bone_HairTassel": -24,
+            "Bone_ArmFront": 24,
+            "Bone_WeaponSword": 12,
+            "Bone_ArmBack": -22,
+            "Bone_Talisman": 10,
+            "Bone_SkirtFront": -10,
+            "Bone_SkirtBack": -18,
+            "Bone_LegFront": -30,
+            "Bone_LegBack": 32
+          }
+        },
+        {
+          "t": 0.72,
+          "pelvisPos": [
+            0,
+            14
+          ],
+          "rot": {
+            "Bone_Spine": -6,
+            "Bone_Head": 4,
+            "Bone_HairBack": -26,
+            "Bone_HairTassel": -32,
+            "Bone_ArmFront": -2,
+            "Bone_WeaponSword": -2,
+            "Bone_ArmBack": 2,
+            "Bone_Talisman": 0,
+            "Bone_SkirtFront": -18,
+            "Bone_SkirtBack": -26,
+            "Bone_LegFront": -4,
+            "Bone_LegBack": 4
+          }
+        },
+        {
+          "t": 0.96,
+          "pelvisPos": [
+            0,
+            -10
+          ],
+          "rot": {
+            "Bone_Spine": -9,
+            "Bone_Head": 7,
+            "Bone_HairBack": -18,
+            "Bone_HairTassel": -24,
+            "Bone_ArmFront": -26,
+            "Bone_WeaponSword": -14,
+            "Bone_ArmBack": 22,
+            "Bone_Talisman": -8,
+            "Bone_SkirtFront": -12,
+            "Bone_SkirtBack": -20,
+            "Bone_LegFront": 32,
+            "Bone_LegBack": -30
+          }
+        }
+      ]
+    },
+    "attack": {
+      "fps": 30,
+      "durationSec": 0.5,
+      "loop": false,
+      "eventName": "OnAttackImpact",
+      "eventTimeSec": 0.233,
+      "expression": "Normal",
+      "keyframes": [
+        {
+          "t": 0.0,
+          "pelvisPos": [
+            0,
+            0
+          ],
+          "rot": {
+            "Bone_Spine": 0,
+            "Bone_Head": 0,
+            "Bone_HairBack": 0,
+            "Bone_HairTassel": 0,
+            "Bone_ArmFront": 0,
+            "Bone_WeaponSword": 0,
+            "Bone_ArmBack": 0,
+            "Bone_Talisman": 0,
+            "Bone_SkirtFront": 0,
+            "Bone_SkirtBack": 0,
+            "Bone_LegFront": 0,
+            "Bone_LegBack": 0
+          }
+        },
+        {
+          "t": 0.133,
+          "pelvisPos": [
+            -14,
+            -8
+          ],
+          "rot": {
+            "Bone_Spine": 12,
+            "Bone_Head": -8,
+            "Bone_HairBack": 14,
+            "Bone_HairTassel": 18,
+            "Bone_ArmFront": 62,
+            "Bone_WeaponSword": 36,
+            "Bone_ArmBack": -18,
+            "Bone_Talisman": -12,
+            "Bone_SkirtFront": 8,
+            "Bone_SkirtBack": 10,
+            "Bone_LegFront": -12,
+            "Bone_LegBack": 16
+          }
+        },
+        {
+          "t": 0.233,
+          "pelvisPos": [
+            26,
+            -12
+          ],
+          "rot": {
+            "Bone_Spine": -18,
+            "Bone_Head": 12,
+            "Bone_HairBack": -28,
+            "Bone_HairTassel": -34,
+            "Bone_ArmFront": -48,
+            "Bone_WeaponSword": -58,
+            "Bone_ArmBack": 28,
+            "Bone_Talisman": 18,
+            "Bone_SkirtFront": -18,
+            "Bone_SkirtBack": -24,
+            "Bone_LegFront": 24,
+            "Bone_LegBack": -22
+          }
+        },
+        {
+          "t": 0.333,
+          "pelvisPos": [
+            18,
+            -6
+          ],
+          "rot": {
+            "Bone_Spine": -14,
+            "Bone_Head": 10,
+            "Bone_HairBack": -22,
+            "Bone_HairTassel": -26,
+            "Bone_ArmFront": -36,
+            "Bone_WeaponSword": -42,
+            "Bone_ArmBack": 18,
+            "Bone_Talisman": 10,
+            "Bone_SkirtFront": -12,
+            "Bone_SkirtBack": -16,
+            "Bone_LegFront": 16,
+            "Bone_LegBack": -14
+          }
+        },
+        {
+          "t": 0.5,
+          "pelvisPos": [
+            0,
+            0
+          ],
+          "rot": {
+            "Bone_Spine": 0,
+            "Bone_Head": 0,
+            "Bone_HairBack": 0,
+            "Bone_HairTassel": 0,
+            "Bone_ArmFront": 0,
+            "Bone_WeaponSword": 0,
+            "Bone_ArmBack": 0,
+            "Bone_Talisman": 0,
+            "Bone_SkirtFront": 0,
+            "Bone_SkirtBack": 0,
+            "Bone_LegFront": 0,
+            "Bone_LegBack": 0
+          }
+        }
+      ]
+    },
+    "cast": {
+      "fps": 30,
+      "durationSec": 0.733,
+      "loop": false,
+      "eventName": "OnCastRelease",
+      "eventTimeSec": 0.4,
+      "expression": "Normal",
+      "keyframes": [
+        {
+          "t": 0.0,
+          "pelvisPos": [
+            0,
+            0
+          ],
+          "rot": {
+            "Bone_Spine": 0,
+            "Bone_Head": 0,
+            "Bone_HairBack": 0,
+            "Bone_HairTassel": 0,
+            "Bone_ArmFront": 0,
+            "Bone_WeaponSword": 0,
+            "Bone_ArmBack": 0,
+            "Bone_Talisman": 0,
+            "Bone_SkirtFront": 0,
+            "Bone_SkirtBack": 0,
+            "Bone_LegFront": 0,
+            "Bone_LegBack": 0
+          }
+        },
+        {
+          "t": 0.2,
+          "pelvisPos": [
+            -6,
+            10
+          ],
+          "rot": {
+            "Bone_Spine": 8,
+            "Bone_Head": 6,
+            "Bone_HairBack": -10,
+            "Bone_HairTassel": -14,
+            "Bone_ArmFront": -22,
+            "Bone_WeaponSword": -24,
+            "Bone_ArmBack": 46,
+            "Bone_Talisman": 20,
+            "Bone_SkirtFront": 8,
+            "Bone_SkirtBack": -10,
+            "Bone_LegFront": -6,
+            "Bone_LegBack": 8
+          }
+        },
+        {
+          "t": 0.4,
+          "pelvisPos": [
+            10,
+            18
+          ],
+          "rot": {
+            "Bone_Spine": -6,
+            "Bone_Head": 8,
+            "Bone_HairBack": -24,
+            "Bone_HairTassel": -30,
+            "Bone_ArmFront": -14,
+            "Bone_WeaponSword": -18,
+            "Bone_ArmBack": 64,
+            "Bone_Talisman": 34,
+            "Bone_SkirtFront": -10,
+            "Bone_SkirtBack": -20,
+            "Bone_LegFront": 10,
+            "Bone_LegBack": -10
+          }
+        },
+        {
+          "t": 0.567,
+          "pelvisPos": [
+            4,
+            8
+          ],
+          "rot": {
+            "Bone_Spine": -2,
+            "Bone_Head": 3,
+            "Bone_HairBack": -12,
+            "Bone_HairTassel": -14,
+            "Bone_ArmFront": -6,
+            "Bone_WeaponSword": -8,
+            "Bone_ArmBack": 28,
+            "Bone_Talisman": 14,
+            "Bone_SkirtFront": -4,
+            "Bone_SkirtBack": -8,
+            "Bone_LegFront": 4,
+            "Bone_LegBack": -4
+          }
+        },
+        {
+          "t": 0.733,
+          "pelvisPos": [
+            0,
+            0
+          ],
+          "rot": {
+            "Bone_Spine": 0,
+            "Bone_Head": 0,
+            "Bone_HairBack": 0,
+            "Bone_HairTassel": 0,
+            "Bone_ArmFront": 0,
+            "Bone_WeaponSword": 0,
+            "Bone_ArmBack": 0,
+            "Bone_Talisman": 0,
+            "Bone_SkirtFront": 0,
+            "Bone_SkirtBack": 0,
+            "Bone_LegFront": 0,
+            "Bone_LegBack": 0
+          }
+        }
+      ]
+    },
+    "hit": {
+      "fps": 30,
+      "durationSec": 0.3,
+      "loop": false,
+      "eventName": "",
+      "eventTimeSec": -1.0,
+      "expression": "Hit",
+      "keyframes": [
+        {
+          "t": 0.0,
+          "pelvisPos": [
+            0,
+            0
+          ],
+          "rot": {
+            "Bone_Spine": 0,
+            "Bone_Head": 0,
+            "Bone_HairBack": 0,
+            "Bone_HairTassel": 0,
+            "Bone_ArmFront": 0,
+            "Bone_WeaponSword": 0,
+            "Bone_ArmBack": 0,
+            "Bone_Talisman": 0,
+            "Bone_SkirtFront": 0,
+            "Bone_SkirtBack": 0,
+            "Bone_LegFront": 0,
+            "Bone_LegBack": 0
+          }
+        },
+        {
+          "t": 0.1,
+          "pelvisPos": [
+            -24,
+            -6
+          ],
+          "rot": {
+            "Bone_Spine": 22,
+            "Bone_Head": 18,
+            "Bone_HairBack": 26,
+            "Bone_HairTassel": 34,
+            "Bone_ArmFront": 26,
+            "Bone_WeaponSword": 18,
+            "Bone_ArmBack": 24,
+            "Bone_Talisman": -16,
+            "Bone_SkirtFront": 14,
+            "Bone_SkirtBack": 16,
+            "Bone_LegFront": -16,
+            "Bone_LegBack": 14
+          }
+        },
+        {
+          "t": 0.2,
+          "pelvisPos": [
+            -10,
+            -2
+          ],
+          "rot": {
+            "Bone_Spine": 10,
+            "Bone_Head": 8,
+            "Bone_HairBack": 10,
+            "Bone_HairTassel": 14,
+            "Bone_ArmFront": 10,
+            "Bone_WeaponSword": 6,
+            "Bone_ArmBack": 10,
+            "Bone_Talisman": -6,
+            "Bone_SkirtFront": 6,
+            "Bone_SkirtBack": 8,
+            "Bone_LegFront": -6,
+            "Bone_LegBack": 6
+          }
+        },
+        {
+          "t": 0.3,
+          "pelvisPos": [
+            0,
+            0
+          ],
+          "rot": {
+            "Bone_Spine": 0,
+            "Bone_Head": 0,
+            "Bone_HairBack": 0,
+            "Bone_HairTassel": 0,
+            "Bone_ArmFront": 0,
+            "Bone_WeaponSword": 0,
+            "Bone_ArmBack": 0,
+            "Bone_Talisman": 0,
+            "Bone_SkirtFront": 0,
+            "Bone_SkirtBack": 0,
+            "Bone_LegFront": 0,
+            "Bone_LegBack": 0
+          }
+        }
+      ]
+    }
+  }
+}

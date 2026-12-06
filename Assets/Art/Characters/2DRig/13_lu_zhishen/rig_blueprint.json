@@ -48,8 +48,8 @@
         "name": "Bone_Feathers",
         "parent": "Bone_Head",
         "pos": [
-          468.0,
-          352.0
+          430.0,
+          304.0
         ],
         "length": 180.0
       },
@@ -57,7 +57,7 @@
         "name": "Bone_Cape",
         "parent": "Bone_Spine",
         "pos": [
-          494.0,
+          496.0,
           560.0
         ],
         "length": 165.0
@@ -67,7 +67,7 @@
         "parent": "Bone_Pelvis",
         "pos": [
           468.0,
-          725.0
+          718.0
         ],
         "length": 165.0
       },
@@ -84,8 +84,8 @@
         "name": "Bone_CloudSeal",
         "parent": "Bone_ArmBack",
         "pos": [
-          756.0,
-          616.0
+          782.0,
+          440.0
         ],
         "length": 82.0
       },
@@ -102,8 +102,8 @@
         "name": "Bone_WeaponStaff",
         "parent": "Bone_ArmFront",
         "pos": [
-          512.0,
-          678.0
+          522.0,
+          682.0
         ],
         "length": 360.0
       },
@@ -141,11 +141,11 @@
         "bone": "Bone_Tail",
         "order": 10,
         "pivot": [
-          0.92,
-          0.5
+          0.9,
+          0.72
         ],
-        "targetHeight": 165,
-        "restAngle": -10.0,
+        "targetHeight": 155,
+        "restAngle": -8.0,
         "offset": [
           0.0,
           0.0
@@ -156,10 +156,10 @@
         "bone": "Bone_Cape",
         "order": 20,
         "pivot": [
-          0.76,
-          0.8
+          0.82,
+          0.86
         ],
-        "targetHeight": 198,
+        "targetHeight": 225,
         "restAngle": 0.0,
         "offset": [
           0.0,
@@ -171,10 +171,10 @@
         "bone": "Bone_ArmBack",
         "order": 30,
         "pivot": [
-          0.22,
-          0.78
+          0.3,
+          0.76
         ],
-        "targetHeight": 190,
+        "targetHeight": 195,
         "restAngle": 0.0,
         "offset": [
           0.0,
@@ -189,7 +189,7 @@
           0.5,
           0.5
         ],
-        "targetHeight": 86,
+        "targetHeight": 96,
         "restAngle": 0.0,
         "offset": [
           0.0,
@@ -261,10 +261,10 @@
         "bone": "Bone_Feathers",
         "order": 68,
         "pivot": [
-          0.84,
-          0.18
+          0.88,
+          0.85
         ],
-        "targetHeight": 195,
+        "targetHeight": 250,
         "restAngle": 0.0,
         "offset": [
           0.0,
@@ -279,11 +279,11 @@
           0.5,
           0.1
         ],
-        "targetHeight": 350,
+        "targetHeight": 348,
         "restAngle": 0.0,
         "offset": [
           0.0,
-          14.0
+          20.0
         ]
       },
       {
@@ -294,11 +294,11 @@
           0.5,
           0.28
         ],
-        "targetHeight": 500,
-        "restAngle": -34.0,
+        "targetHeight": 505,
+        "restAngle": -68.0,
         "offset": [
-          18.0,
-          14.0
+          14.0,
+          12.0
         ]
       },
       {
@@ -306,10 +306,10 @@
         "bone": "Bone_ArmFront",
         "order": 90,
         "pivot": [
-          0.22,
+          0.42,
           0.82
         ],
-        "targetHeight": 195,
+        "targetHeight": 215,
         "restAngle": 0.0,
         "offset": [
           0.0,
@@ -331,145 +331,145 @@
     {
       "id": "arm_back",
       "file": "parts/arm_back.png",
-      "width": 252,
-      "height": 190,
+      "width": 280,
+      "height": 195,
       "pivot": [
-        0.22,
-        0.78
+        0.3,
+        0.76
       ],
-      "sha256": "c9114997c581627c3cb3675371cad24b58399130196ce1b2038679c28be62413"
+      "sha256": "2c8866e6e2f15552d13656af90fcde941bca3f288bd1e19bbb2a6bdb3ff2de21"
     },
     {
       "id": "arm_front",
       "file": "parts/arm_front.png",
-      "width": 150,
-      "height": 195,
+      "width": 253,
+      "height": 215,
       "pivot": [
-        0.22,
+        0.42,
         0.82
       ],
-      "sha256": "63991f8b61f285890bcc68a5bc11fdd3642f859bc89a102eee3da6e062d36546"
+      "sha256": "bc957f70980dbf3e3da143db2a5e56ad2e6a2023727ded5abd0b20e9b5239bf6"
     },
     {
       "id": "back_ribbon",
       "file": "parts/back_ribbon.png",
-      "width": 300,
-      "height": 165,
+      "width": 210,
+      "height": 155,
       "pivot": [
-        0.92,
-        0.5
+        0.9,
+        0.72
       ],
-      "sha256": "bb6a479c4e79a4d7ab1ec8bae376c620f767e7cf4cf041c4febf7016fe1219be"
+      "sha256": "0b1f5cc69abe4c0db4d1a37a886a6effbf7e2fa59b6265123b7bd01b05b235b0"
     },
     {
       "id": "cape_scarf",
       "file": "parts/cape_scarf.png",
-      "width": 307,
-      "height": 198,
+      "width": 219,
+      "height": 225,
       "pivot": [
-        0.76,
-        0.8
+        0.82,
+        0.86
       ],
-      "sha256": "f9fe8b12b9b55945256c2f73f91ded9dc37a9cb8cc1a8976811c103757752e1e"
+      "sha256": "325927abc5928250232c3ff380caba938bcc46eb30cb18b310d344b0c706b23a"
     },
     {
       "id": "head_hit",
       "file": "parts/head_hit.png",
-      "width": 355,
-      "height": 350,
+      "width": 326,
+      "height": 348,
       "pivot": [
         0.5,
         0.1
       ],
-      "sha256": "96fffe226fd44707af40d6c09ba60d6e7cebc226ae0b4a2b0449095537c9737a"
+      "sha256": "d821fd806307102c25ba98a0abf60dc97754dd0d117a79da3fedb9cb9f5dc01d"
     },
     {
       "id": "head_normal",
       "file": "parts/head_normal.png",
-      "width": 356,
-      "height": 350,
+      "width": 331,
+      "height": 348,
       "pivot": [
         0.5,
         0.1
       ],
-      "sha256": "de9928bba03ddca42dabb3fa591e8f0c4966269f7f117d7b5add05d5a18108cf"
+      "sha256": "928f2f4cb6047b206271b37ec9ba34669512685aeba2d9bc08fcd6d3f7229e05"
     },
     {
       "id": "helmet_plume",
       "file": "parts/helmet_plume.png",
-      "width": 359,
-      "height": 195,
+      "width": 203,
+      "height": 250,
       "pivot": [
-        0.84,
-        0.18
+        0.88,
+        0.85
       ],
-      "sha256": "c9bff721ade22e098157b7bfcf4722f8da2397f1ae373216ebd72e79d45827dd"
+      "sha256": "6efe1d72cff34ed77b0c32833f5a73f3955e392a62f6c4c7c97166ec03782bc3"
     },
     {
       "id": "leg_back",
       "file": "parts/leg_back.png",
-      "width": 135,
+      "width": 152,
       "height": 235,
       "pivot": [
         0.42,
         0.88
       ],
-      "sha256": "9625a5c736446a090861796335370f130eacd5c665da0be8f0d995f17cba696e"
+      "sha256": "f7165ee956ab0de3ec54a41044a067b43f0415b404e7978f3edabd5cf640c036"
     },
     {
       "id": "leg_front",
       "file": "parts/leg_front.png",
-      "width": 136,
+      "width": 151,
       "height": 240,
       "pivot": [
         0.48,
         0.88
       ],
-      "sha256": "aaef74786677f80cc508232856d62ff5c46054d6fad3f4421c67ad1bf649e328"
+      "sha256": "16d82b8701f67fdb425751d0eaf4022fb41d50f79e3dfe6e6306013e8c67bd65"
     },
     {
       "id": "prop_beads_seal",
       "file": "parts/prop_beads_seal.png",
-      "width": 83,
-      "height": 86,
+      "width": 98,
+      "height": 96,
       "pivot": [
         0.5,
         0.5
       ],
-      "sha256": "b9eff6565d34885bfda7f87bd32697b08355cb6ea468130b7052f64e7e5fc139"
+      "sha256": "a8d2ba83ff707275e4c3312b089a1e8bf0b9d918d659bb450082c8294fbc1b1f"
     },
     {
       "id": "skirt_front",
       "file": "parts/skirt_front.png",
-      "width": 248,
+      "width": 267,
       "height": 175,
       "pivot": [
         0.5,
         0.88
       ],
-      "sha256": "e9814182c106056b7879ca7e42cfc0933347aad65ea07ee039e110315d95f790"
+      "sha256": "45b194492e48bc8b60743bcebad78fa67a6f63351ae9cb1adc97202ff4081484"
     },
     {
       "id": "torso",
       "file": "parts/torso.png",
-      "width": 202,
+      "width": 166,
       "height": 205,
       "pivot": [
         0.5,
         0.16
       ],
-      "sha256": "eb9de1a46a235325fda60988b147792e7dc4a9fc879aa16e8c830b55588a4dc7"
+      "sha256": "59b59fcbba97be65dbb460ca2497194c62e80519ee07eb01512b91bf9f076730"
     },
     {
       "id": "weapon_zen_staff",
       "file": "parts/weapon_zen_staff.png",
-      "width": 209,
-      "height": 500,
+      "width": 127,
+      "height": 505,
       "pivot": [
         0.5,
         0.28
       ],
-      "sha256": "44a806a192f3ddafebac08771edd4cd3e5f03f078ff8a24fd7ef357747520349"
+      "sha256": "314440fd451716d787c4c598264b1f7aaf57b7c7c7c71d3662efaed3cbef4b7e"
     }
   ],
   "clips": {
