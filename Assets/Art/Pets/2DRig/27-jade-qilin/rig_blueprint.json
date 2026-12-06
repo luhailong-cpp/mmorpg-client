@@ -66,8 +66,8 @@
         "name": "Bone_CastSeal",
         "parent": "Bone_Head",
         "pos": [
-          826.0,
-          418.0
+          856.0,
+          396.0
         ],
         "length": 88.0
       },
@@ -265,29 +265,29 @@
         0.5,
         0.65
       ],
-      "sha256": "a82dd5ad0c06905b17763f356ebef70938823d1c5d8bac0fdde3eaf7c0da3ba6"
+      "sha256": "1854df056eb4f52fc59e829d0b49fd2f811f272827dba9f229fb3e5f9ef15872"
     },
     {
       "id": "head_crest",
       "file": "parts/head_crest.png",
       "width": 531,
-      "height": 376,
+      "height": 375,
       "pivot": [
         0.5,
         0.5
       ],
-      "sha256": "05dab95f8fba5ad28cd41a9edb7d198171a05d79f1a7938332ce91a1f00a012f"
+      "sha256": "3bf7331b9c970d24ffb0f3a4a36947771b5ea1d7d08966c4868412af141078ac"
     },
     {
       "id": "head_hit",
       "file": "parts/head_hit.png",
-      "width": 392,
+      "width": 393,
       "height": 355,
       "pivot": [
         0.46,
         0.22
       ],
-      "sha256": "20f655e90b86dd92b46d84b1b6aecdd2676ccfe651b5c3369a1ab9f4bde1b676"
+      "sha256": "4e48baab0ef858233a4fcd596e2711e472e5a5e62cad9cd938bbd9c42d8f6da9"
     },
     {
       "id": "head_normal",
@@ -298,7 +298,7 @@
         0.46,
         0.22
       ],
-      "sha256": "579f73fe0d8d21f2d070004b995e8cbe8dfe296d1f563b0fc475e3bb41b48d03"
+      "sha256": "d36b7e2d9390a3aaa574319951886f131db156a646e4fb8b4f6b828e7e655730"
     },
     {
       "id": "leg_back_far",
@@ -309,7 +309,7 @@
         0.48,
         0.86
       ],
-      "sha256": "4c0438012f34c0e7f096e97de3a2635f3fe04fc4b6cd3fa88e57b8101647eb8f"
+      "sha256": "c64788444f6cd376ea04a76622e1c195ccdc30ea84e67ce83e84ccc5c3944d71"
     },
     {
       "id": "leg_back_near",
@@ -320,7 +320,7 @@
         0.48,
         0.86
       ],
-      "sha256": "ae472e4f1a0e8e891da426484efa69ac5d9b41e021e27042a1756345a970c4a1"
+      "sha256": "dbd31f8ac3fc315530ee2bd6f89d44f6a54491cd51a39573cc0218bd9e651cc0"
     },
     {
       "id": "leg_front_far",
@@ -331,7 +331,7 @@
         0.46,
         0.86
       ],
-      "sha256": "32f8c310b78cc4c196f0e6e0516dab2fe6a5cec800f513b5e316d829c4e561f4"
+      "sha256": "ffe1ac3d09c91858c0391d80b58b00ba36eb22969b2e646d63055c2142237253"
     },
     {
       "id": "leg_front_near",
@@ -342,18 +342,18 @@
         0.46,
         0.86
       ],
-      "sha256": "e890774cd7c96f55a240699ad3d3fd495c0ed78a49d2eeab16d8e2541dcc184b"
+      "sha256": "88da4f7b4e0c534e590783ffe982085946502f486ec9503a69df87fe34f671b2"
     },
     {
       "id": "prop_cast_seal",
       "file": "parts/prop_cast_seal.png",
-      "width": 154,
+      "width": 153,
       "height": 108,
       "pivot": [
         0.5,
         0.5
       ],
-      "sha256": "fb2b2ac8eafb551a39bc5145381a1e2925030f9b147498bcf808054a234f84c0"
+      "sha256": "2a707a69b96c82cf805c73b0c42ae01022438a6298e142ab2eac29490488a5af"
     },
     {
       "id": "saddle_charm",
@@ -364,29 +364,29 @@
         0.5,
         0.5
       ],
-      "sha256": "dc5739a701d816d0c90c6e97b5173dd00f0d0dcb4505d7060c2c54fff5e7091b"
+      "sha256": "1fe422e08a9bc8b6672104c4c503de6c87f2b936753f86724339f68b0ceb34e1"
     },
     {
       "id": "tail",
       "file": "parts/tail.png",
-      "width": 272,
+      "width": 273,
       "height": 275,
       "pivot": [
         0.82,
         0.34
       ],
-      "sha256": "6c8e6d912ce79c636d3f8f4b491f2bd9103e6851c7062c5c0d62d7c37f695aa6"
+      "sha256": "ba43f483f8c84e56d45da3b5aa8059a5d299458149b197af109acc865d65bb2a"
     },
     {
       "id": "torso_body",
       "file": "parts/torso_body.png",
-      "width": 403,
+      "width": 402,
       "height": 260,
       "pivot": [
         0.48,
         0.48
       ],
-      "sha256": "68ed060dc40ddc5c75e875f9c38f441e8ad3983f7bb7fbe81a211ce71bd01e8f"
+      "sha256": "0d683e2aa6242c22df135c129286305fa4ba904cbdc79442dc95b7871dd1f556"
     }
   ],
   "clips": {

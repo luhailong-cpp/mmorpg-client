@@ -66,8 +66,8 @@
         "name": "Bone_CastSeal",
         "parent": "Bone_Head",
         "pos": [
-          826.0,
-          418.0
+          856.0,
+          396.0
         ],
         "length": 88.0
       },
@@ -265,7 +265,7 @@
         0.5,
         0.65
       ],
-      "sha256": "189aeee44c59ee1617bc4c9387c18dca5e9d34a7e7ee2cbb8fbd89c285505ebc"
+      "sha256": "d126f2c46dcc61b44631b611924dce363625104ca52c10b110445bb452411618"
     },
     {
       "id": "head_crest",
@@ -276,29 +276,29 @@
         0.5,
         0.5
       ],
-      "sha256": "95ed7c8de2a4e5b85a40c8fa1925bf56c73e1b75d6266777f83c7f57c79ef134"
+      "sha256": "da78f74fbb0475f358cc6a1dded3213f32194720916ba94f482a774070082393"
     },
     {
       "id": "head_hit",
       "file": "parts/head_hit.png",
-      "width": 374,
-      "height": 355,
-      "pivot": [
-        0.46,
-        0.22
-      ],
-      "sha256": "7e3ab8da56a43f915f367d32a9eace564e1a1e1daf5a45e4fa9cd8e9bd148a1e"
-    },
-    {
-      "id": "head_normal",
-      "file": "parts/head_normal.png",
       "width": 375,
       "height": 355,
       "pivot": [
         0.46,
         0.22
       ],
-      "sha256": "ff30166772a688272ec5307a93c8db4479fe86bc52f6b7644c4c8f353a2a9fa2"
+      "sha256": "190104de6c41bd784228cd52f40759eeda8de371c13310016f5e6e4fb7ea6cd9"
+    },
+    {
+      "id": "head_normal",
+      "file": "parts/head_normal.png",
+      "width": 376,
+      "height": 355,
+      "pivot": [
+        0.46,
+        0.22
+      ],
+      "sha256": "e07366cb2f24109c4cfb8482f102357e13f8f888e11b5c51e5dd4cecc8693fc3"
     },
     {
       "id": "leg_back_far",
@@ -309,18 +309,18 @@
         0.48,
         0.86
       ],
-      "sha256": "af68000bd98178c9a46e04d417d1889a8cc016d2e88929f16112717fb461a98b"
+      "sha256": "1d594fa432525a8527fe17e0c7b96cfec2e667f6189c55d2850a09366483cba0"
     },
     {
       "id": "leg_back_near",
       "file": "parts/leg_back_near.png",
-      "width": 122,
+      "width": 121,
       "height": 200,
       "pivot": [
         0.48,
         0.86
       ],
-      "sha256": "76238d6d2f25b05baf777b796eeb1ffc889609e767abf49ff73ab05316ef27fc"
+      "sha256": "13fd9288cb4693e0b6d07ef8739a98538ea96c7619e8dac28a8e98d7edb189d9"
     },
     {
       "id": "leg_front_far",
@@ -331,62 +331,62 @@
         0.46,
         0.86
       ],
-      "sha256": "14163211cc0016d784ae2fb4abdedf283a3a02f904277eb405a871351840a2c6"
+      "sha256": "3ec848f6a007c4321f5a4c01db79525cdf59e8ea32eea8abd7cb3761a614c450"
     },
     {
       "id": "leg_front_near",
       "file": "parts/leg_front_near.png",
-      "width": 132,
+      "width": 131,
       "height": 202,
       "pivot": [
         0.46,
         0.86
       ],
-      "sha256": "8a1f9c309fd05808476baf007db5b817bc42eb8c009d72a5b6bd904303a4cc67"
+      "sha256": "1958016413ba43ccddff189a6389b93ce45d8c1d5b3b8f6fda3fbd4c6d2c08ea"
     },
     {
       "id": "prop_cast_seal",
       "file": "parts/prop_cast_seal.png",
-      "width": 101,
+      "width": 102,
       "height": 108,
       "pivot": [
         0.5,
         0.5
       ],
-      "sha256": "bbc5f796ee4e77c89e5db368ac947340f450999d20f490ef5fbe175b5ea232f3"
+      "sha256": "50cfb358a60f52f54a741470e7370513fc898bc9cb5f90ca1f0797f4df0b2aef"
     },
     {
       "id": "saddle_charm",
       "file": "parts/saddle_charm.png",
-      "width": 492,
+      "width": 491,
       "height": 298,
       "pivot": [
         0.5,
         0.5
       ],
-      "sha256": "5ad63182ee25e43518be457f60939ca6cd0c01d0f23aa82dbd9946a4d852aa82"
+      "sha256": "f52ca0aa9b426e7aeea1ea97ad5d03bca3a7f99845807e5c978e5fe9cde01975"
     },
     {
       "id": "tail",
       "file": "parts/tail.png",
-      "width": 547,
+      "width": 563,
       "height": 420,
       "pivot": [
         0.68,
         0.28
       ],
-      "sha256": "b173647f61741ce1c8d8cbfbdf07c0a62bbda690b568c9919a52c3d2e8270eea"
+      "sha256": "0e7b7642566a35b61de37ea47891212c220e7b20df5207c05a9356e82d148ff5"
     },
     {
       "id": "torso_body",
       "file": "parts/torso_body.png",
-      "width": 425,
+      "width": 423,
       "height": 260,
       "pivot": [
         0.48,
         0.48
       ],
-      "sha256": "1b44658c86d174c817f66c8e0656c643678ffcfe29fa578bb211f2f0c996b8f6"
+      "sha256": "fa1ee951aa927d3b24f25b2cdd6c57f92f2f64bb8273284c7dca23527b79cd76"
     }
   ],
   "clips": {
