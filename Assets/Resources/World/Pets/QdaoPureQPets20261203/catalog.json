@@ -160,6 +160,198 @@
       "displayName": "福兔纳财·小玉兔精",
       "petTableIds": [],
       "modelIds": []
+    },
+    {
+      "id": "31-zodiac-rat",
+      "displayName": "灵宝金鼠",
+      "petTableIds": [
+        31
+      ],
+      "modelIds": [
+        1031
+      ]
+    },
+    {
+      "id": "31-zodiac-rat-spring",
+      "displayName": "招财金鼠",
+      "petTableIds": [],
+      "modelIds": []
+    },
+    {
+      "id": "32-zodiac-ox",
+      "displayName": "拓荒玄牛",
+      "petTableIds": [
+        32
+      ],
+      "modelIds": [
+        1032
+      ]
+    },
+    {
+      "id": "32-zodiac-ox-spring",
+      "displayName": "金牛献瑞",
+      "petTableIds": [],
+      "modelIds": []
+    },
+    {
+      "id": "33-zodiac-tiger",
+      "displayName": "啸风白虎",
+      "petTableIds": [
+        33
+      ],
+      "modelIds": [
+        1033
+      ]
+    },
+    {
+      "id": "33-zodiac-tiger-spring",
+      "displayName": "瑞虎纳福",
+      "petTableIds": [],
+      "modelIds": []
+    },
+    {
+      "id": "34-zodiac-rabbit",
+      "displayName": "玉蟾灵兔",
+      "petTableIds": [
+        34
+      ],
+      "modelIds": [
+        1034
+      ]
+    },
+    {
+      "id": "34-zodiac-rabbit-spring",
+      "displayName": "瑞兔呈祥",
+      "petTableIds": [],
+      "modelIds": []
+    },
+    {
+      "id": "35-zodiac-dragon",
+      "displayName": "青霄应龙",
+      "petTableIds": [
+        35
+      ],
+      "modelIds": [
+        1035
+      ]
+    },
+    {
+      "id": "35-zodiac-dragon-spring",
+      "displayName": "金龙贺岁",
+      "petTableIds": [],
+      "modelIds": []
+    },
+    {
+      "id": "36-zodiac-snake",
+      "displayName": "碧玉灵蛇",
+      "petTableIds": [
+        36
+      ],
+      "modelIds": [
+        1036
+      ]
+    },
+    {
+      "id": "36-zodiac-snake-spring",
+      "displayName": "金蛇纳福",
+      "petTableIds": [],
+      "modelIds": []
+    },
+    {
+      "id": "37-zodiac-horse",
+      "displayName": "踏霄天马",
+      "petTableIds": [
+        37
+      ],
+      "modelIds": [
+        1037
+      ]
+    },
+    {
+      "id": "37-zodiac-horse-spring",
+      "displayName": "锦马送福",
+      "petTableIds": [],
+      "modelIds": []
+    },
+    {
+      "id": "38-zodiac-goat",
+      "displayName": "祥云仙羊",
+      "petTableIds": [
+        38
+      ],
+      "modelIds": [
+        1038
+      ]
+    },
+    {
+      "id": "38-zodiac-goat-spring",
+      "displayName": "喜羊开泰",
+      "petTableIds": [],
+      "modelIds": []
+    },
+    {
+      "id": "39-zodiac-monkey",
+      "displayName": "灵桃仙猴",
+      "petTableIds": [
+        39
+      ],
+      "modelIds": [
+        1039
+      ]
+    },
+    {
+      "id": "39-zodiac-monkey-spring",
+      "displayName": "金猴献桃",
+      "petTableIds": [],
+      "modelIds": []
+    },
+    {
+      "id": "40-zodiac-rooster",
+      "displayName": "司晨金凤鸡",
+      "petTableIds": [
+        40
+      ],
+      "modelIds": [
+        1040
+      ]
+    },
+    {
+      "id": "40-zodiac-rooster-spring",
+      "displayName": "锦鸡报喜",
+      "petTableIds": [],
+      "modelIds": []
+    },
+    {
+      "id": "41-zodiac-dog",
+      "displayName": "瑞狮灵犬",
+      "petTableIds": [
+        41
+      ],
+      "modelIds": [
+        1041
+      ]
+    },
+    {
+      "id": "41-zodiac-dog-spring",
+      "displayName": "旺财瑞犬",
+      "petTableIds": [],
+      "modelIds": []
+    },
+    {
+      "id": "42-zodiac-pig",
+      "displayName": "福禄金猪",
+      "petTableIds": [
+        42
+      ],
+      "modelIds": [
+        1042
+      ]
+    },
+    {
+      "id": "42-zodiac-pig-spring",
+      "displayName": "金猪聚宝",
+      "petTableIds": [],
+      "modelIds": []
     }
   ]
 }
