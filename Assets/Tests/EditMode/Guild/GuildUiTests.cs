@@ -513,6 +513,57 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
             Assert.That(_client.ShopQueued, Is.False);
             Assert.That(_client.DonationsQueued, Is.False);
         }
+        [Test] public void WarBountyEscrowOutcomePushTellsTheWarModuleWithoutRefreshingTheGuild()
+        {
+            Load(); int assets = 0; _client.AssetsChanged += () => assets++;
+            var outcomes = new List<bool>(); _client.WarBountyEscrowSettled += outcomes.Add;
+            // 托管银两在后台扣到账:银两已扣走 → 重拉背包;交帮战模块提示。追杀令不在帮会快照里,不排 GetPlayerGuild。
+            _net.Push(MessageIds.NotifyGuildChanged, new GuildChangedS2C
+                { GuildId = 555, Kind = GuildChangeKind.WarBountyActivated, TargetPlayerId = 1 });
+            Assert.That(outcomes, Is.EqualTo(new[] { true }));
+            Assert.That(assets, Is.EqualTo(1));
+            Assert.That(_client.RefreshQueued, Is.False);
+            // 没扣成、追杀令作废:银两没动,不重拉背包。
+            _net.Push(MessageIds.NotifyGuildChanged, new GuildChangedS2C
+                { GuildId = 555, Kind = GuildChangeKind.WarBountyEscrowFailed, TargetPlayerId = 1 });
+            Assert.That(outcomes, Is.EqualTo(new[] { true, false }));
+            Assert.That(assets, Is.EqualTo(1));
+            Assert.That(_client.RefreshQueued, Is.False);
+            // 结局只认发给本人的那一条。
+            _net.Push(MessageIds.NotifyGuildChanged, new GuildChangedS2C
+                { GuildId = 555, Kind = GuildChangeKind.WarBountyActivated, TargetPlayerId = 2 });
+            Assert.That(outcomes.Count, Is.EqualTo(2));
+        }
+        [Test] public void WarBountyEscrowOutcomeStillReachesAnIssuerWhoLeftTheGuild()
+        {
+            Empty(); var outcomes = new List<bool>(); _client.WarBountyEscrowSettled += outcomes.Add;
+            _net.Push(MessageIds.NotifyGuildChanged, new GuildChangedS2C
+                { GuildId = 555, Kind = GuildChangeKind.WarBountyEscrowFailed, TargetPlayerId = 1 });
+            Assert.That(outcomes, Is.EqualTo(new[] { false }));
+        }
+        [Test] public void EmblemUnlockNotChargedPushTellsTheBuyerWithoutRefreshingTheGuild()
+        {
+            Load(); int assets = 0; _client.AssetsChanged += () => assets++;
+            _net.Push(MessageIds.NotifyGuildChanged, new GuildChangedS2C
+                { GuildId = 555, Kind = GuildChangeKind.EmblemUnlockNotCharged, TargetPlayerId = 1 });
+            // 帮会快照没变:重拉只会用"帮会信息已更新"盖掉这句,所以不排;灵石没扣,也不重拉背包。
+            Assert.That(_client.Status, Is.EqualTo("帮会徽记买断未成交，灵石未扣除，可重新买断。"));
+            Assert.That(_client.RefreshQueued, Is.False);
+            Assert.That(assets, Is.EqualTo(0));
+        }
+        [Test] public void BackgroundEmblemUnlockReloadsOnlyTheBuyersBag()
+        {
+            Load(); int assets = 0; _client.AssetsChanged += () => assets++;
+            // 别人买断的(target 是下单人,不是我):重拉帮会,不动本人背包。
+            _net.Push(MessageIds.NotifyGuildChanged, new GuildChangedS2C
+                { GuildId = 555, Kind = GuildChangeKind.EmblemChanged, TargetPlayerId = 2 });
+            Assert.That(assets, Is.EqualTo(0));
+            Assert.That(_client.RefreshQueued, Is.True);
+            // 本人下的单在后台扣到账:灵石少了,重拉背包。
+            _net.Push(MessageIds.NotifyGuildChanged, new GuildChangedS2C
+                { GuildId = 555, Kind = GuildChangeKind.EmblemChanged, TargetPlayerId = 1 });
+            Assert.That(assets, Is.EqualTo(1));
+        }
         [Test] public void SettledDonationShowsRecentResult()
         {
             Load();

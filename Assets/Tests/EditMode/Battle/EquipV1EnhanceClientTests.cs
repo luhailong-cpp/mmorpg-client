@@ -239,5 +239,28 @@ namespace MmorpgClient.Tests.EditMode.Battle
             Assert.That(_client.LastEnhanceOutcome, Is.Null);
             Assert.That(_outcomes, Is.Empty);
         }
+
+        [Test]
+        public void Plus11To15DualMaterialCheckAndCostFormatRequireBothMaterials()
+        {
+            const uint talismanConfigId = 3421;
+            var item = Equipment(level: 10, maxLevel: 15);
+            item.EnhanceNext.MaterialCount = 9;
+            item.EnhanceNext.ExtraMaterialConfigId = talismanConfigId;
+            item.EnhanceNext.ExtraMaterialName = "天工淬灵符";
+            item.EnhanceNext.ExtraMaterialCount = 21;
+            item.EnhanceNext.SuccessRate = 1000;
+            item.EnhanceNext.PityLimit = 20;
+
+            var shortTalismanBag = CharacterBag(9, item);
+            Assert.That(EquipBagModel.CheckEnhance(item, shortTalismanBag), Is.EqualTo(EquipEnhanceCheck.MaterialNotEnough));
+
+            shortTalismanBag.Items.Add(new BagItemInfo { ItemId = 6002, ConfigId = talismanConfigId, Count = 21, MaxStack = 999, Bound = true });
+            Assert.That(EquipBagModel.CheckEnhance(item, shortTalismanBag), Is.EqualTo(EquipEnhanceCheck.None));
+
+            string cost = EquipDisplay.FormatEnhanceCost(item.EnhanceNext);
+            Assert.That(cost, Does.Contain("强化石 ×9"));
+            Assert.That(cost, Does.Contain("天工淬灵符 ×21"));
+        }
     }
 }

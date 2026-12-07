@@ -156,8 +156,8 @@ namespace MmorpgClient.UI.Ugui.Guild
             if (_game != game)
             {
                 _guildSync?.Dispose(); _guildSync = null;
-                if (_client != null) { _client.Changed -= Changed; _client.AssetsChanged -= OnAssetsChanged; _client.WarUpdated -= OnWarUpdated; _client.Dispose(); }
-                if (_warClient != null) { _warClient.Changed -= OnWarClientChanged; _warClient.Dispose(); _warClient = null; }
+                if (_client != null) { _client.Changed -= Changed; _client.AssetsChanged -= OnAssetsChanged; _client.WarUpdated -= OnWarUpdated; _client.WarBountyEscrowSettled -= OnWarBountyEscrowSettled; _client.Dispose(); }
+                if (_warClient != null) { _warClient.Changed -= OnWarClientChanged; _warClient.AssetsChanged -= OnAssetsChanged; _warClient.Dispose(); _warClient = null; }
                 _game = game;
                 _client = game == null ? null : new GuildClient(new GameClientBattleTransport(game), () => game.GateConnectionIdentity,
                     economyRecovery: DurableRequestFileStore.ForOrigin(
@@ -167,9 +167,10 @@ namespace MmorpgClient.UI.Ugui.Guild
                 if (_client != null) {
                     _client.PrepareMatchNetwork=(ready,failed)=>game.Battle.RegionProbe.Prepare(_=>ready(),failed);
                     _client.Changed += Changed; _client.AssetsChanged += OnAssetsChanged; _client.WarUpdated += OnWarUpdated;
+                    _client.WarBountyEscrowSettled += OnWarBountyEscrowSettled;
                     if (game.LandingSync != null) _guildSync = LandingSyncBindings.BindGuild(game.LandingSync, _client);
                 }
-                if (_warClient != null) _warClient.Changed += OnWarClientChanged;
+                if (_warClient != null) { _warClient.Changed += OnWarClientChanged; _warClient.AssetsChanged += OnAssetsChanged; }
                 _window.ResetSession(); _window.SetClient(_client);
                 _warWindow?.SetContext(_warClient, _client?.Info?.GuildId ?? 0UL, _client?.IsOfficerOrLeader ?? false);
                 _fieldHud?.SetContext(_warClient, _client?.Info?.GuildId ?? 0UL, game?.CurrentSceneConfigId ?? 0u);
@@ -297,10 +298,16 @@ namespace MmorpgClient.UI.Ugui.Guild
         }
         private void OnWarUpdated()
         {
-            if (_warClient == null || _warClient.OverviewLoading) return;
+            if (_warClient == null) return;
+            // 先记下"缓存的总览已过时":窗口关着时这里不拉(省掉不看的人的请求),正有一次在拉时那一次可能读在变动之前 ——
+            // 两种情况都由下次打开帮战窗口重拉(GuildWarWindow.Show 看 OverviewStale),不会一直显示旧的。
+            _warClient.MarkOverviewStale();
+            if (_warClient.OverviewLoading) return;
             if ((_warWindow != null && _warWindow.IsVisible) || GuildWarFieldHud.IsWildWarScene(_game?.CurrentSceneConfigId ?? 0u))
                 _warClient.RefreshOverview();
         }
+        /// <summary>本人发的追杀令托管银两在后台有了结局(GuildClient 收到 WAR_BOUNTY_ACTIVATED / WAR_BOUNTY_ESCROW_FAILED):交帮战模块提示并重拉总览。</summary>
+        private void OnWarBountyEscrowSettled(bool activated) => _warClient?.NoteBountyEscrowSettled(activated);
         private void OnWarClientChanged()
         {
             _window?.SetWarOverview(_warClient?.Overview);
@@ -424,8 +431,9 @@ namespace MmorpgClient.UI.Ugui.Guild
             }
         }
         /// <summary>
-        /// 捐献扣了货币 / 兑换发了物品:scene 没有余额推送,重拉一次背包(沿用玩家当前看的那个背包类型)。
-        /// 背包客户端不在(未进场)就什么也不做,下次打开背包自然会拉。
+        /// 捐献扣了货币 / 兑换发了物品 / 活动与帮战发了奖 / 追杀令托管扣了银两 / 帮徽买断扣了灵石:scene 没有余额推送,
+        /// 重拉一次背包(沿用玩家当前看的那个背包类型)。来源有两路:推送(GuildClient.AssetsChanged)和帮战领取 / 发单的回包
+        /// (GuildWarClient.AssetsChanged)。背包客户端不在(未进场)就什么也不做,下次打开背包自然会拉。
         /// </summary>
         private static void OnAssetsChanged()
         {
@@ -435,8 +443,8 @@ namespace MmorpgClient.UI.Ugui.Guild
         private void UnbindClient()
         {
             _guildSync?.Dispose(); _guildSync = null;
-            if (_client != null) { _client.Changed -= Changed; _client.AssetsChanged -= OnAssetsChanged; _client.WarUpdated -= OnWarUpdated; _client.Dispose(); }
-            if (_warClient != null) { _warClient.Changed -= OnWarClientChanged; _warClient.Dispose(); _warClient = null; }
+            if (_client != null) { _client.Changed -= Changed; _client.AssetsChanged -= OnAssetsChanged; _client.WarUpdated -= OnWarUpdated; _client.WarBountyEscrowSettled -= OnWarBountyEscrowSettled; _client.Dispose(); }
+            if (_warClient != null) { _warClient.Changed -= OnWarClientChanged; _warClient.AssetsChanged -= OnAssetsChanged; _warClient.Dispose(); _warClient = null; }
             _warWindow?.SetContext(null, 0UL, false);
             _fieldHud?.SetContext(null, 0UL, 0u);
             _leylineBanner?.Hide();

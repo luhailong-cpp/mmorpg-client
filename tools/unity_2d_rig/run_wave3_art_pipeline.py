@@ -672,19 +672,41 @@ def call_openai_image(prompt: str, references: list[Path], out_png: Path,
 
 
 def split_pair_master(pair_png: Path, left_out: Path, right_out: Path) -> None:
-    """Split a 2-character horizontal transparent pair image cleanly along the vertical transparent valley."""
+    """Split a 2-character horizontal transparent pair cleanly using border-haze removal + connected components."""
+    import cv2
     img = rig_builder.clean_alpha_and_defringe(Image.open(pair_png))
     rgba = np.array(img, dtype=np.uint8)
     h, w = rgba.shape[:2]
+
+    # Strip faint semi-transparent haze connected to canvas border (e.g. alpha <= 38)
+    border_haze = (rgba[:, :, 3] <= 38).astype(np.uint8)
+    _, h_lbls = cv2.connectedComponents(border_haze, connectivity=4)
+    border_ids = set(np.unique(np.concatenate([h_lbls[0, :], h_lbls[-1, :], h_lbls[:, 0], h_lbls[:, -1]]))) - {0}
+    if border_ids:
+        rgba[np.isin(h_lbls, list(border_ids))] = 0
+
     alpha = rgba[:, :, 3]
-    col_mass = (alpha > 16).sum(axis=0)
-    # Search valley in middle 30%..70%
+    col_mass = (alpha > 20).sum(axis=0)
     lo, hi = int(w * 0.32), int(w * 0.68)
     split_x = lo + int(np.argmin(col_mass[lo:hi]))
 
-    for out_path, x0, x1 in ((left_out, 0, split_x), (right_out, split_x, w)):
-        sub = Image.fromarray(rgba[:, x0:x1, :], mode="RGBA")
-        cropped = rig_builder.crop_tight_rgba(sub, pad=16)
+    # Assign every connected component to left or right by its centroid X (avoids clipping protruding tips)
+    mask = (alpha > 16).astype(np.uint8)
+    num, labels, stats, centroids = cv2.connectedComponentsWithStats(mask, connectivity=8)
+    left_rgba = np.zeros_like(rgba)
+    right_rgba = np.zeros_like(rgba)
+    for lbl in range(1, num):
+        if int(stats[lbl, cv2.CC_STAT_AREA]) < 16:
+            continue
+        cx = float(centroids[lbl][0])
+        comp = labels == lbl
+        if cx < split_x:
+            left_rgba[comp] = rgba[comp]
+        else:
+            right_rgba[comp] = rgba[comp]
+
+    for out_path, arr in ((left_out, left_rgba), (right_out, right_rgba)):
+        cropped = rig_builder.crop_tight_rgba(Image.fromarray(arr, mode="RGBA"), pad=16)
         out_path.parent.mkdir(parents=True, exist_ok=True)
         cropped.save(out_path, format="PNG", optimize=True)
 

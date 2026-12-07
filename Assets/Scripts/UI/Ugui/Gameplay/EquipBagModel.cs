@@ -330,6 +330,11 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                 if (characterBag == null) return EquipEnhanceCheck.Unknown;
                 if (CountOf(characterBag, next.MaterialConfigId) < next.MaterialCount) return EquipEnhanceCheck.MaterialNotEnough;
             }
+            if (next.ExtraMaterialConfigId != 0 && next.ExtraMaterialCount != 0)
+            {
+                if (characterBag == null) return EquipEnhanceCheck.Unknown;
+                if (CountOf(characterBag, next.ExtraMaterialConfigId) < next.ExtraMaterialCount) return EquipEnhanceCheck.MaterialNotEnough;
+            }
             if (next.CostGold != 0)
             {
                 var currency = characterBag?.Currency;

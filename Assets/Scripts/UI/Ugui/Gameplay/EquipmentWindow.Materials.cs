@@ -9,8 +9,14 @@ namespace MmorpgClient.UI.Ugui.Gameplay
     public sealed partial class EquipmentWindow
     {
         private ulong _materialRevision;
-        private uint _materialBatch, _materialCraft, _materialStone;
+        private uint _materialBatch, _materialCraft, _materialStone, _materialTalisman;
         private bool _materialSelectionReady;
+
+        private ulong MaterialSelectedTotal => (ulong)_materialCraft + _materialStone + _materialTalisman;
+
+        private static bool HasRefineTalismanOption(EquipmentMaterialRewardSnapshot snapshot) =>
+            snapshot != null && snapshot.WeeklyPhaseActive
+            && snapshot.RefineTalisman != null && snapshot.RefineTalisman.ConfigId != 0;
 
         public void OpenMaterialRewardModal()
         {
@@ -38,21 +44,37 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             snapshot != null && snapshot.Available && snapshot.CanClaim && snapshot.BatchUnits > 0 &&
             _client != null && !_client.MaterialRewardLoading && !WriteBlocked;
 
-        private void AdjustMaterial(bool crafting, bool add) => AdjustMaterialBy(crafting, add ? 1 : -1);
+        private void AdjustMaterial(int slot, bool add) => AdjustMaterialBy(slot, add ? 1 : -1);
 
-        private void AdjustMaterialBy(bool crafting, int delta)
+        private void AdjustMaterialBy(int slot, int delta)
         {
             var snapshot = _client?.EquipmentMaterialReward;
             if (!MaterialChoiceEditable(snapshot) || !_materialSelectionReady || snapshot.Revision != _materialRevision ||
                 snapshot.BatchUnits != _materialBatch || delta == 0) return;
-            uint selected = crafting ? _materialCraft : _materialStone;
-            uint other = crafting ? _materialStone : _materialCraft;
-            uint maxForThis = other <= _materialBatch ? _materialBatch - other : 0u;
+            if (slot == 2 && !HasRefineTalismanOption(snapshot)) return;
+            uint selected = slot == 0 ? _materialCraft : (slot == 1 ? _materialStone : _materialTalisman);
+            ulong other = MaterialSelectedTotal - selected;
+            uint maxForThis = other <= _materialBatch ? (uint)(_materialBatch - other) : 0u;
             long target = (long)selected + delta;
             if (target < 0L) target = 0L;
             if (target > maxForThis) target = maxForThis;
             if ((uint)target == selected) return;
-            if (crafting) _materialCraft = (uint)target; else _materialStone = (uint)target;
+            if (slot == 0) _materialCraft = (uint)target;
+            else if (slot == 1) _materialStone = (uint)target;
+            else _materialTalisman = (uint)target;
+            Render();
+        }
+
+        private void FillMaterialRatio3To7()
+        {
+            var snapshot = _client?.EquipmentMaterialReward;
+            if (!MaterialChoiceEditable(snapshot) || !_materialSelectionReady || snapshot.Revision != _materialRevision ||
+                snapshot.BatchUnits != _materialBatch || !HasRefineTalismanOption(snapshot)) return;
+            uint stone = (_materialBatch * 3u + 5u) / 10u;
+            if (stone > _materialBatch) stone = _materialBatch;
+            _materialCraft = 0u;
+            _materialStone = stone;
+            _materialTalisman = _materialBatch - stone;
             Render();
         }
 
@@ -60,8 +82,8 @@ namespace MmorpgClient.UI.Ugui.Gameplay
         {
             var snapshot = _client?.EquipmentMaterialReward;
             if (!MaterialChoiceEditable(snapshot) || !_materialSelectionReady || snapshot.Revision != _materialRevision ||
-                snapshot.BatchUnits != _materialBatch || (ulong)_materialCraft + _materialStone != _materialBatch) return;
-            _client.ClaimEquipmentMaterialReward(_materialCraft, _materialStone);
+                snapshot.BatchUnits != _materialBatch || MaterialSelectedTotal != _materialBatch) return;
+            _client.ClaimEquipmentMaterialReward(_materialCraft, _materialStone, _materialTalisman);
         }
 
         private void RenderMaterials()
@@ -72,7 +94,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             if (snapshot != null && (!_materialSelectionReady || snapshot.Revision != _materialRevision || snapshot.BatchUnits != _materialBatch))
             {
                 _materialRevision = snapshot.Revision; _materialBatch = snapshot.BatchUnits;
-                _materialCraft = _materialStone = 0; _materialSelectionReady = true;
+                _materialCraft = _materialStone = _materialTalisman = 0; _materialSelectionReady = true;
             }
             bool editable = MaterialChoiceEditable(snapshot);
             Label(_modalLayer, "EquipmentMaterialsTitle", UiText.Get(UiTextIds.UI_GAMEPLAY_0686), 1100, 210, 1800, 100, 66, color: Jade);
@@ -132,11 +154,25 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                 }
                 Label(_modalLayer, "MaterialChoiceDaily", quotaText, dailyX, 448, 3165f - dailyX, 114, 31, true, Muted);
 
-                RenderMaterialCard(snapshot.CraftingMaterial, true, _materialCraft, 810, editable);
-                RenderMaterialCard(snapshot.EnhancementStone, false, _materialStone, 2130, editable);
+                bool threeCards = HasRefineTalismanOption(snapshot);
+                if (threeCards)
+                {
+                    RenderMaterialCard(snapshot.CraftingMaterial, 0, _materialCraft, 810, editable, true);
+                    RenderMaterialCard(snapshot.EnhancementStone, 1, _materialStone, 1606, editable, true);
+                    RenderMaterialCard(snapshot.RefineTalisman, 2, _materialTalisman, 2402, editable, true);
+                }
+                else
+                {
+                    RenderMaterialCard(snapshot.CraftingMaterial, 0, _materialCraft, 810, editable, false);
+                    RenderMaterialCard(snapshot.EnhancementStone, 1, _materialStone, 2130, editable, false);
+                }
             }
+            bool showRatioButton = HasRefineTalismanOption(snapshot) && editable && _materialSelectionReady;
             Label(_modalLayer, "MaterialChoiceAllocated", pending ? UiText.Get(UiTextIds.UI_GAMEPLAY_0698) :
-                UiText.Format(UiTextIds.UI_GAMEPLAY_0699,(ulong)_materialCraft + _materialStone,snapshot?.BatchUnits ?? 0), 1210, 1094, 1700, 76, 48, color: Jade);
+                UiText.Format(UiTextIds.UI_GAMEPLAY_0699, MaterialSelectedTotal, snapshot?.BatchUnits ?? 0),
+                showRatioButton ? 810 : 1210, 1094, showRatioButton ? 1650 : 1700, 76, 48, color: Jade);
+            if (showRatioButton)
+                Button(_modalLayer, "MaterialChoiceRatio37", "3:7", 2520, 1074, 620, FillMaterialRatio3To7, enabled: editable);
             string reason = pending ? UiText.Get(UiTextIds.UI_GAMEPLAY_0700) :
                 !string.IsNullOrEmpty(_notice) ? _notice :
                 snapshot?.Available == true && !snapshot.CanClaim ? UiText.ResolveServerText(snapshot.UnavailableReason) :
@@ -148,7 +184,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                 Button(_modalLayer, "MaterialChoiceRecover", UiText.Get(UiTextIds.UI_GAMEPLAY_0610), 1440, 1290, 760, () => _client.RetryPendingMaterialReward(), enabled: !_client.BusyMaterialReward);
             else
                 Button(_modalLayer, "MaterialChoiceRefresh", UiText.Get(UiTextIds.UI_BATTLE_0456), 1440, 1290, 650, () => _client?.RequestEquipmentMaterialReward(), enabled: !loading && _client != null);
-            bool canClaimNow = editable && _materialSelectionReady && (ulong)_materialCraft + _materialStone == _materialBatch;
+            bool canClaimNow = editable && _materialSelectionReady && MaterialSelectedTotal == _materialBatch;
             var claimBtn = Button(_modalLayer, "MaterialChoiceClaim", pending ? UiText.Get(UiTextIds.UI_GAMEPLAY_0703) : UiText.Get(UiTextIds.UI_GAMEPLAY_0704), 2280, 1290, 850, ClaimMaterials,
                 true, canClaimNow);
             if (canClaimNow)
@@ -164,20 +200,28 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             }
         }
 
-        private void RenderMaterialCard(EquipmentCraftMaterial material, bool crafting, uint count, float x, bool editable)
+        private void RenderMaterialCard(EquipmentCraftMaterial material, int slot, uint count, float x, bool editable, bool compact)
         {
             if (material == null) return;
-            Icon(_modalLayer, new BagItemInfo { ConfigId = material.ConfigId, Name = material.Name, IconKey = material.IconKey }, x + 25, 582, 196);
-            string prefix = crafting ? "MaterialCraft" : "MaterialStone";
-            Label(_modalLayer, prefix + "Name", material.Name + UiText.Get(UiTextIds.UI_GAMEPLAY_0705) + material.Owned, x + 245, 582, 820, 84, 44, true);
-            Label(_modalLayer, prefix + "Usage", crafting ? UiText.Get(UiTextIds.UI_GAMEPLAY_0706) : UiText.Get(UiTextIds.UI_GAMEPLAY_0707), x + 245, 672, 820, 108, 37, true, Muted);
+            float iconSize = compact ? 144f : 196f;
+            float iconX = x + (compact ? 12f : 25f);
+            float textX = x + (compact ? 170f : 245f);
+            float textW = compact ? 580f : 820f;
+            float btnW = compact ? 240f : 355f;
+            float plusX = x + (compact ? 510f : 720f);
+            float countX = x + (compact ? 255f : 425f);
+            float countW = compact ? 240f : 260f;
+            Icon(_modalLayer, new BagItemInfo { ConfigId = material.ConfigId, Name = material.Name, IconKey = material.IconKey }, iconX, 582, iconSize);
+            string prefix = slot == 0 ? "MaterialCraft" : (slot == 1 ? "MaterialStone" : "MaterialTalisman");
+            Label(_modalLayer, prefix + "Name", material.Name + UiText.Get(UiTextIds.UI_GAMEPLAY_0705) + material.Owned, textX, 582, textW, 84, compact ? 36 : 44, true);
+            Label(_modalLayer, prefix + "Usage", slot == 0 ? UiText.Get(UiTextIds.UI_GAMEPLAY_0706) : UiText.Get(UiTextIds.UI_GAMEPLAY_0707), textX, 672, textW, 108, compact ? 30 : 37, true, Muted);
             bool canSub = editable && count > 0;
-            bool canAdd = editable && (ulong)_materialCraft + _materialStone < _materialBatch;
-            Button(_modalLayer, prefix + "Minus5", "−5", x, 792, 355, () => AdjustMaterialBy(crafting, -5), enabled: canSub);
-            Button(_modalLayer, prefix + "Plus5", "+5", x + 720, 792, 355, () => AdjustMaterialBy(crafting, 5), enabled: canAdd);
-            Button(_modalLayer, prefix + "Minus", "−", x, 942, 355, () => AdjustMaterial(crafting, false), enabled: canSub);
-            Label(_modalLayer, prefix + "Count", count.ToString(), x + 425, 962, 260, 100, 60, color: Jade);
-            Button(_modalLayer, prefix + "Plus", "+", x + 720, 942, 355, () => AdjustMaterial(crafting, true), enabled: canAdd);
+            bool canAdd = editable && MaterialSelectedTotal < _materialBatch;
+            Button(_modalLayer, prefix + "Minus5", "−5", x, 792, btnW, () => AdjustMaterialBy(slot, -5), enabled: canSub);
+            Button(_modalLayer, prefix + "Plus5", "+5", plusX, 792, btnW, () => AdjustMaterialBy(slot, 5), enabled: canAdd);
+            Button(_modalLayer, prefix + "Minus", "−", x, 942, btnW, () => AdjustMaterial(slot, false), enabled: canSub);
+            Label(_modalLayer, prefix + "Count", count.ToString(), countX, 962, countW, 100, compact ? 52 : 60, color: Jade);
+            Button(_modalLayer, prefix + "Plus", "+", plusX, 942, btnW, () => AdjustMaterial(slot, true), enabled: canAdd);
         }
     }
 }

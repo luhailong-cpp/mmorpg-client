@@ -59,7 +59,7 @@ namespace MmorpgClient.Game.PlayerFeatures
                 });
         }
 
-        public void ClaimEquipmentMaterialReward(uint craftingMaterialCount, uint enhancementStoneCount)
+        public void ClaimEquipmentMaterialReward(uint craftingMaterialCount, uint enhancementStoneCount, uint refineTalismanCount = 0)
         {
             if (!PrepareRequest(out var playerId)) return;
             if (BusyMaterialReward) return;
@@ -70,13 +70,20 @@ namespace MmorpgClient.Game.PlayerFeatures
             if (HasPendingEquipmentCraft || HasPendingActivityReward || MaterialOtherWriteBusy)
             { MaterialFailure(UiText.Get(UiTextIds.GAME_PLAYERFEATURES_0156)); return; }
             var snapshot = _materialReward;
-            ulong total = (ulong)craftingMaterialCount + enhancementStoneCount;
+            ulong total = (ulong)craftingMaterialCount + enhancementStoneCount + refineTalismanCount;
+            bool talismanValid = refineTalismanCount == 0
+                || (snapshot != null && snapshot.WeeklyPhaseActive
+                    && snapshot.RefineTalisman != null && snapshot.RefineTalisman.ConfigId != 0
+                    && snapshot.CraftingMaterial != null && snapshot.EnhancementStone != null
+                    && snapshot.RefineTalisman.ConfigId != snapshot.CraftingMaterial.ConfigId
+                    && snapshot.RefineTalisman.ConfigId != snapshot.EnhancementStone.ConfigId);
             if (MaterialRewardLoading || snapshot == null || !snapshot.Available || !snapshot.CanClaim
                 || snapshot.BatchUnits == 0 || snapshot.AvailableUnits < snapshot.BatchUnits
                 || total != snapshot.BatchUnits || snapshot.Revision == ulong.MaxValue
                 || snapshot.CraftingMaterial == null || snapshot.EnhancementStone == null
                 || snapshot.CraftingMaterial.ConfigId == 0 || snapshot.EnhancementStone.ConfigId == 0
-                || snapshot.CraftingMaterial.ConfigId == snapshot.EnhancementStone.ConfigId)
+                || snapshot.CraftingMaterial.ConfigId == snapshot.EnhancementStone.ConfigId
+                || !talismanValid)
             { MaterialFailure(UiText.Get(UiTextIds.GAME_PLAYERFEATURES_0157)); return; }
             if (!CanSendMaterialReward()) { MaterialFailure(UiText.Get(UiTextIds.GAME_PLAYERFEATURES_0158)); return; }
             if (MaterialRewardRecovery == null) { MaterialFailure(UiText.Get(UiTextIds.GAME_PLAYERFEATURES_0159)); return; }
@@ -85,6 +92,7 @@ namespace MmorpgClient.Game.PlayerFeatures
             {
                 ClientRequestId = key, ExpectedRevision = snapshot.Revision,
                 CraftingMaterialCount = craftingMaterialCount, EnhancementStoneCount = enhancementStoneCount,
+                RefineTalismanCount = refineTalismanCount,
             };
             string record = Convert.ToBase64String(request.ToByteArray());
             try { MaterialRewardRecovery.Save(playerId, record); }
@@ -134,7 +142,7 @@ namespace MmorpgClient.Game.PlayerFeatures
                 if (record.Length == 0) return;
                 var request = ClaimEquipmentMaterialRewardRequest.Parser.ParseFrom(Convert.FromBase64String(record));
                 if (request.ClientRequestId == 0 || request.ExpectedRevision == ulong.MaxValue
-                    || (ulong)request.CraftingMaterialCount + request.EnhancementStoneCount == 0)
+                    || (ulong)request.CraftingMaterialCount + request.EnhancementStoneCount + request.RefineTalismanCount == 0)
                     throw new InvalidOperationException();
                 _pendingMaterialReward = request;
                 _pendingMaterialRecord = record;

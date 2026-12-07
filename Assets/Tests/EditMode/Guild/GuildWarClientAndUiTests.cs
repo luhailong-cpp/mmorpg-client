@@ -5,6 +5,7 @@ using Google.Protobuf;
 using Guildpb;
 using MmorpgClient.Game.Battle;
 using MmorpgClient.Game.Guild;
+using MmorpgClient.Localization;
 using MmorpgClient.Net.Generated;
 using MmorpgClient.UI.Ugui.Guild;
 using NUnit.Framework;
@@ -51,6 +52,77 @@ namespace MmorpgClient.Tests.EditMode.Guild
             AssertHorizontalBorder("alert_banner_bounty", 110f);
             AssertHorizontalBorder("alert_banner_feud", 110f);
             AssertHorizontalBorder("btn_danger_crimson", 35f);
+        }
+
+        [Test]
+        public void ClaimRepliesReloadTheBagOnlyOnceTheOrderIsSettled()
+        {
+            int assets = 0; _client.AssetsChanged += () => assets++;
+            // 当场投递没有终结(PENDING):交给后台补发,到账另有推送(DELIVERY_DONE)—— 现在不重拉背包。
+            _client.ClaimMilestone(2);
+            _net.Reply(new ClaimGuildWarMilestoneResponse { AssetOrderStatus = GuildAssetOrderStatus.Pending });
+            Assert.That(assets, Is.EqualTo(0));
+            Assert.That(_client.Status, Is.EqualTo(UiText.Get(UiTextIds.GAME_GUILD_0223)));
+
+            _client.ClaimMilestone(2);
+            _net.Reply(new ClaimGuildWarMilestoneResponse { AssetOrderStatus = GuildAssetOrderStatus.Applied });
+            Assert.That(assets, Is.EqualTo(1));
+            Assert.That(_client.Status, Is.EqualTo(UiText.Get(UiTextIds.GAME_GUILD_0224)));
+
+            // 部分到账 / 被拒 / 中止都不能说"已到账"。
+            _client.ClaimDividend();
+            _net.Reply(new ClaimGuildWarDividendResponse { ClaimedCount = 2, AssetOrderStatus = GuildAssetOrderStatus.AppliedPartial });
+            Assert.That(_client.Status, Is.EqualTo("奖励发放异常，未能全部到账，请联系客服处理。"));
+            Assert.That(assets, Is.EqualTo(2));
+        }
+
+        [Test]
+        public void PostBountyReplyReportsTheReadBackEscrowStatus()
+        {
+            int assets = 0; _client.AssetsChanged += () => assets++;
+            // 当场投递没终结:还在"扣款确认中",结局另有推送 —— 现在不说"已发布",也不重拉背包。
+            _client.PostBounty(20011UL, GuildWarBountyTier.NormalSilver, true);
+            _net.Reply(new PostGuildWarBountyResponse { Bounty = new GuildWarBountyView { BountyId = 1, Status = GuildWarBountyStatus.EscrowPending } });
+            Assert.That(_client.Status, Is.EqualTo(UiText.Get(UiTextIds.GAME_GUILD_0229)));
+            Assert.That(assets, Is.EqualTo(0));
+
+            _client.PostBounty(20011UL, GuildWarBountyTier.NormalSilver, true);
+            _net.Reply(new PostGuildWarBountyResponse { Bounty = new GuildWarBountyView { BountyId = 2, Status = GuildWarBountyStatus.EscrowFailed } });
+            Assert.That(_client.Status, Is.EqualTo("追杀令赏金扣款未成功，追杀令已作废。"));
+
+            _client.PostBounty(20011UL, GuildWarBountyTier.NormalSilver, true);
+            _net.Reply(new PostGuildWarBountyResponse { Bounty = new GuildWarBountyView { BountyId = 3, Status = GuildWarBountyStatus.Active } });
+            Assert.That(_client.Status, Is.EqualTo(UiText.Get(UiTextIds.GAME_GUILD_0230)));
+            Assert.That(assets, Is.EqualTo(2));
+        }
+
+        [Test]
+        public void BackgroundEscrowOutcomeRefreshesTheOverviewAndKeepsTheNotice()
+        {
+            _client.RefreshOverview(); _net.Reply(OverviewFixture());
+            int calls = _net.CallCount;
+            _client.NoteBountyEscrowSettled(false);
+            Assert.That(_net.CallCount, Is.EqualTo(calls + 1));
+            Assert.That(_net.LastMessageId, Is.EqualTo(GuildServiceRpc.GetGuildWarOverviewMessageId));
+            _net.Reply(OverviewFixture());
+            // 重拉成功不拿"总览已更新"盖掉结局提示。
+            Assert.That(_client.Status, Is.EqualTo("追杀令赏金扣款未成功，追杀令已作废。"));
+            Assert.That(_client.OverviewStale, Is.False);
+
+            _client.NoteBountyEscrowSettled(true);
+            _net.Reply(OverviewFixture());
+            Assert.That(_client.Status, Is.EqualTo(UiText.Get(UiTextIds.GAME_GUILD_0230)));
+        }
+
+        [Test]
+        public void WarChangeDuringAnInFlightOverviewLeavesItStale()
+        {
+            _client.RefreshOverview();
+            _client.MarkOverviewStale(); // 变动推送到在这一次之后:这一次可能读在变动之前
+            _net.Reply(OverviewFixture());
+            Assert.That(_client.OverviewStale, Is.True);
+            _client.RefreshOverview(); _net.Reply(OverviewFixture());
+            Assert.That(_client.OverviewStale, Is.False);
         }
 
         [Test]

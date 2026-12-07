@@ -136,12 +136,17 @@ namespace MmorpgClient.Game.Guild
         /// <summary>推送说兑换发放完了,且商店页拉过:由 DrainQueued 重拉。</summary>
         public bool ShopQueued { get; private set; }
         /// <summary>
-        /// 捐献 / 兑换可能改了背包或货币。scene 没有余额推送,界面层据此重拉背包。
+        /// 捐献 / 兑换 / 活动与帮战发奖 / 追杀令托管 / 帮徽买断可能改了背包或货币。scene 没有余额推送,界面层据此重拉背包。
         /// 已离帮后才结算的那一笔也会触发(推送按"关于我"判,不要求仍在该帮)。
         /// </summary>
         public event Action AssetsChanged;
         /// <summary>收到 GUILD_CHANGE_KIND_WAR_UPDATED 时通知帮战模块按需刷新，不触发全量 GetPlayerGuild。</summary>
         public event Action WarUpdated;
+        /// <summary>
+        /// 本人发的追杀令,托管银两在后台循环里有了结局(推送 WAR_BOUNTY_ACTIVATED / WAR_BOUNTY_ESCROW_FAILED,只发给发布人):
+        /// true = 已扣到账、追杀令生效;false = 没扣成、追杀令作废。帮战模块据此提示并重拉总览。
+        /// </summary>
+        public event Action<bool> WarBountyEscrowSettled;
         /// <summary>
         /// 升级按钮能否点:只看职位与是否满级。资金够不够交给服务端判 —— 别的长老刚花过钱时,
         /// 本地 Info.Funds 可能是旧值,按它收起按钮会让"其实够"的人点不了。
@@ -480,6 +485,25 @@ namespace MmorpgClient.Game.Guild
                     ActivitiesQueued |= HasPendingActivityReward();
                 }
             }
+            // 本人那一笔扣款在后台循环里的结局(服务端只在本人手上没有回包时发,只发给本人)。只看 aboutMe、不看 mine:
+            // 下单之后离了帮,结局也照样是他的。
+            if (aboutMe && (change.Kind == GuildChangeKind.WarBountyActivated || change.Kind == GuildChangeKind.WarBountyEscrowFailed))
+            {
+                bool activated = change.Kind == GuildChangeKind.WarBountyActivated;
+                if (activated) AssetsChanged?.Invoke(); // 托管银两已扣走
+                WarBountyEscrowSettled?.Invoke(activated);
+                return; // 追杀令不在 GuildInfo 里,不排 GetPlayerGuild
+            }
+            if (aboutMe && change.Kind == GuildChangeKind.EmblemUnlockNotCharged)
+            {
+                // 买断没扣成:帮会快照(已解锁位图 / 佩戴款)一点没变,重拉 GuildInfo 只看得到徽记还锁着、看不出这一笔已经了结,
+                // 还会用"帮会信息已更新"盖掉这句 —— 所以不排重拉,只明说。也不借 _pendingNotice:那是被请离 / 解散的专用位。
+                Status = "帮会徽记买断未成交，灵石未扣除，可重新买断。";
+                Changed?.Invoke();
+                return;
+            }
+            // 帮徽买断在后台扣到账:全帮都收 EMBLEM_CHANGED,target 是下单人 —— 他的灵石扣走了,重拉背包;提示与重拉帮会照下面的链走。
+            if (aboutMe && change.Kind == GuildChangeKind.EmblemChanged) AssetsChanged?.Invoke();
             if (mine)
             {
                 if (change.Kind == GuildChangeKind.ApplicationReceived) ApplicantsQueued = true;
@@ -2113,6 +2137,8 @@ namespace MmorpgClient.Game.Guild
                     if (!Accept(response.ErrorMessage)) return;
                     if (response.Guild != null) Apply(response.Guild);
                     Status = response.Status == GuildAssetOrderStatus.Applied ? UiText.Get(UiTextIds.GAME_GUILD_0201) : UiText.Get(UiTextIds.GAME_GUILD_0202);
+                    // 当场扣到账:灵石少了,scene 没有余额推送,重拉背包。还在结算的那一笔,结局另有推送(EMBLEM_CHANGED / EMBLEM_UNLOCK_NOT_CHARGED)。
+                    if (response.Status == GuildAssetOrderStatus.Applied) AssetsChanged?.Invoke();
                 });
         }
 

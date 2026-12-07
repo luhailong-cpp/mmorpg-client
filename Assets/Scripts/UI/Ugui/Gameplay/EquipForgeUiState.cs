@@ -793,6 +793,9 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             if (next.MaterialConfigId != 0 && next.MaterialCount != 0)
                 text += $"、{EquipDisplay.ItemNameOr(next.MaterialName, next.MaterialConfigId)} ×" +
                     EquipBagModel.CountOf(bag, next.MaterialConfigId).ToString(CultureInfo.InvariantCulture);
+            if (next.ExtraMaterialConfigId != 0 && next.ExtraMaterialCount != 0)
+                text += $"、{EquipDisplay.ItemNameOr(next.ExtraMaterialName, next.ExtraMaterialConfigId)} ×" +
+                    EquipBagModel.CountOf(bag, next.ExtraMaterialConfigId).ToString(CultureInfo.InvariantCulture);
             return text;
         }
 

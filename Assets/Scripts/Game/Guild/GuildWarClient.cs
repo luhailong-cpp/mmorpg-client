@@ -41,6 +41,8 @@ namespace MmorpgClient.Game.Guild
         private int _pollAttemptIndex;
         private long _nextPollMonoMs;
         private bool _pollRequestInFlight;
+        // 重拉总览期间要留住的提示(重拉开始与成功时都会改 Status):追杀令托管的后台结局。
+        private string _pendingNotice;
 
         public ulong PlayerId => _net.PlayerId;
         public GuildWarOverviewSnapshot Overview { get; private set; }
@@ -49,6 +51,11 @@ namespace MmorpgClient.Game.Guild
         public ulong LastConflictBattleId { get; private set; }
         public ulong LastLaunchedBattleId { get; private set; }
         public bool OverviewLoading { get; private set; }
+        /// <summary>
+        /// 缓存的总览可能已过时:帮战变动推送到了而当时没有重拉(窗口关着,省掉不看的人的请求;或者正有一次在拉,
+        /// 那一次可能读在变动之前)。下次打开帮战窗口据此重拉(GuildWarWindow.Show)。
+        /// </summary>
+        public bool OverviewStale { get; private set; }
         public bool ActionInFlight { get; private set; }
         public bool SettlementPolling => _pollingBattleId != 0;
         public bool FeatureUnavailable { get; private set; }
@@ -67,6 +74,8 @@ namespace MmorpgClient.Game.Guild
         }
 
         public event Action Changed;
+        /// <summary>领取 / 发追杀令的回包说这一笔已经结算(发了或扣了银两、物品):scene 没有余额推送,界面层据此重拉背包。</summary>
+        public event Action AssetsChanged;
         public event Action<GuildWarAlertSnapshot> AlertReceived;
         public event Action<GuildWarBattleSettlementSnapshot> SettlementOpened;
         public event Action<ulong> TargetAlreadyInBattle;
@@ -117,6 +126,8 @@ namespace MmorpgClient.Game.Guild
             LastConflictBattleId = 0;
             LastLaunchedBattleId = 0;
             OverviewLoading = false;
+            OverviewStale = false;
+            _pendingNotice = null;
             ActionInFlight = false;
             FeatureUnavailable = false;
             StopSettlementPolling();
@@ -141,6 +152,7 @@ namespace MmorpgClient.Game.Guild
             if (!EnsureReady(UiText.Get(UiTextIds.GAME_GUILD_0207))) return;
             if (OverviewLoading) return;
             OverviewLoading = true;
+            OverviewStale = false;
             LastError = string.Empty;
             LastErrorTipId = 0;
             Status = UiText.Get(UiTextIds.GAME_GUILD_0208);
@@ -158,21 +170,58 @@ namespace MmorpgClient.Game.Guild
                     OverviewLoading = false;
                     if (HasError(resp?.ErrorMessage))
                     {
+                        OverviewStale = true;
+                        _pendingNotice = null;
                         ApplyError(resp.ErrorMessage);
                         return;
                     }
                     FeatureUnavailable = false;
                     AnchorServerTime(resp.ServerTimeMs);
                     Overview = new GuildWarOverviewSnapshot(resp);
-                    Status = UiText.Get(UiTextIds.GAME_GUILD_0209);
+                    Status = _pendingNotice ?? UiText.Get(UiTextIds.GAME_GUILD_0209);
+                    _pendingNotice = null;
                     Changed?.Invoke();
                 },
                 err =>
                 {
                     if (!IsCurrent(gen, player, conn)) return;
                     OverviewLoading = false;
+                    OverviewStale = true;
+                    _pendingNotice = null;
                     ApplyTransportError(err);
                 });
+        }
+
+        /// <summary>帮战变动推送到了而当时没有重拉:下次打开帮战窗口重拉(见 OverviewStale)。</summary>
+        public void MarkOverviewStale() => OverviewStale = true;
+
+        /// <summary>
+        /// 本人发的追杀令,托管银两在后台循环里有了结局(帮会推送 WAR_BOUNTY_ACTIVATED / WAR_BOUNTY_ESCROW_FAILED,只发给发布人;
+        /// 当场结算的结局在发单回包里,不会走到这里)。发单回包报的是"扣款确认中":这里把结局告诉他,并重拉总览 ——
+        /// 生效的那张换成"追杀中",作废的从追杀榜上消失。背包由界面层另行重拉(GuildClient.AssetsChanged)。
+        /// </summary>
+        public void NoteBountyEscrowSettled(bool activated)
+        {
+            if (_disposed) return;
+            _pendingNotice = activated ? UiText.Get(UiTextIds.GAME_GUILD_0230) : "追杀令赏金扣款未成功，追杀令已作废。";
+            Status = _pendingNotice;
+            OverviewStale = true;
+            if (!OverviewLoading) RefreshOverview();
+            Changed?.Invoke();
+        }
+
+        /// <summary>
+        /// 领取回包的状态文案。服务端只在这一次当场投递真的终结时才报终态,其余一律报 PENDING(交给后台补发,到账另有推送):
+        /// APPLIED = 已到账;部分到账、被拒、中止都是异常 —— 东西没有全部到,转人工处理。
+        /// </summary>
+        private static string ClaimStatusText(GuildAssetOrderStatus status, string pendingText, string appliedText)
+        {
+            switch (status)
+            {
+                case GuildAssetOrderStatus.Pending: return pendingText;
+                case GuildAssetOrderStatus.Applied: return appliedText;
+                default: return "奖励发放异常，未能全部到账，请联系客服处理。";
+            }
         }
 
         public void SetPeaceMode(bool enabled)
@@ -365,9 +414,9 @@ namespace MmorpgClient.Game.Guild
                     ActionInFlight = false;
                     if (HasError(resp?.ErrorMessage)) { ApplyError(resp.ErrorMessage); return; }
                     if (Overview != null && resp.Milestone != null) Overview = Overview.WithMilestone(resp.Milestone);
-                    Status = resp.AssetOrderStatus == GuildAssetOrderStatus.Pending
-                        ? UiText.Get(UiTextIds.GAME_GUILD_0223)
-                        : UiText.Get(UiTextIds.GAME_GUILD_0224);
+                    Status = ClaimStatusText(resp.AssetOrderStatus,
+                        UiText.Get(UiTextIds.GAME_GUILD_0223), UiText.Get(UiTextIds.GAME_GUILD_0224));
+                    if (resp.AssetOrderStatus != GuildAssetOrderStatus.Pending) AssetsChanged?.Invoke();
                     Changed?.Invoke();
                 },
                 err =>
@@ -399,9 +448,9 @@ namespace MmorpgClient.Game.Guild
                     ActionInFlight = false;
                     if (HasError(resp?.ErrorMessage)) { ApplyError(resp.ErrorMessage); return; }
                     if (Overview != null && resp.Dividend != null) Overview = Overview.WithDividend(resp.Dividend);
-                    Status = resp.AssetOrderStatus == GuildAssetOrderStatus.Pending
-                        ? UiText.Format(UiTextIds.GAME_GUILD_0226,resp.ClaimedCount)
-                        : UiText.Format(UiTextIds.GAME_GUILD_0227,resp.ClaimedCount);
+                    Status = ClaimStatusText(resp.AssetOrderStatus,
+                        UiText.Format(UiTextIds.GAME_GUILD_0226, resp.ClaimedCount), UiText.Format(UiTextIds.GAME_GUILD_0227, resp.ClaimedCount));
+                    if (resp.AssetOrderStatus != GuildAssetOrderStatus.Pending) AssetsChanged?.Invoke();
                     Changed?.Invoke();
                 },
                 err =>
@@ -440,9 +489,13 @@ namespace MmorpgClient.Game.Guild
                     if (HasError(resp?.ErrorMessage)) { ApplyError(resp.ErrorMessage); return; }
                     if (Overview != null && resp.Bounty != null)
                         Overview = Overview.WithUpsertedBounty(new GuildWarBountySnapshot(resp.Bounty));
-                    Status = resp.Bounty != null && resp.Bounty.Status == GuildWarBountyStatus.EscrowPending
-                        ? UiText.Get(UiTextIds.GAME_GUILD_0229)
-                        : UiText.Get(UiTextIds.GAME_GUILD_0230);
+                    // 服务端回读了当场投递之后的追杀令:扣款确认中 = 还在结算,结局另有推送(NoteBountyEscrowSettled);
+                    // 扣款未成 = 托管没扣成、追杀令作废;其余(追杀中;公费档发单即生效)= 已发布。
+                    var bountyStatus = resp.Bounty?.Status ?? GuildWarBountyStatus.Unspecified;
+                    if (bountyStatus == GuildWarBountyStatus.EscrowPending) Status = UiText.Get(UiTextIds.GAME_GUILD_0229);
+                    else if (bountyStatus == GuildWarBountyStatus.EscrowFailed) Status = "追杀令赏金扣款未成功，追杀令已作废。";
+                    else Status = UiText.Get(UiTextIds.GAME_GUILD_0230);
+                    if (bountyStatus != GuildWarBountyStatus.EscrowPending) AssetsChanged?.Invoke();
                     Changed?.Invoke();
                 },
                 err =>

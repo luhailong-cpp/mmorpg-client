@@ -107,9 +107,12 @@ namespace MmorpgClient.Game.PlayerFeatures
         public static string FormatEnhanceCost(EquipEnhancePreview next)
         {
             if (next == null) return string.Empty;
-            string gold = UiText.Format(UiTextIds.GAME_PLAYERFEATURES_0001,next.CostGold.ToString(CultureInfo.InvariantCulture));
-            if (next.MaterialConfigId == 0 || next.MaterialCount == 0) return gold;
-            return $"{gold}、{ItemNameOr(next.MaterialName, next.MaterialConfigId)} ×{next.MaterialCount.ToString(CultureInfo.InvariantCulture)}";
+            string text = UiText.Format(UiTextIds.GAME_PLAYERFEATURES_0001, next.CostGold.ToString(CultureInfo.InvariantCulture));
+            if (next.MaterialConfigId != 0 && next.MaterialCount != 0)
+                text += $"、{ItemNameOr(next.MaterialName, next.MaterialConfigId)} ×{next.MaterialCount.ToString(CultureInfo.InvariantCulture)}";
+            if (next.ExtraMaterialConfigId != 0 && next.ExtraMaterialCount != 0)
+                text += $"、{ItemNameOr(next.ExtraMaterialName, next.ExtraMaterialConfigId)} ×{next.ExtraMaterialCount.ToString(CultureInfo.InvariantCulture)}";
+            return text;
         }
 
         /// <summary>物品名;为空时退回带 id 的占位,不编造名称(与 GameplayUiArt.ItemName 逐字同口径)。</summary>

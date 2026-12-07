@@ -121,7 +121,8 @@ namespace MmorpgClient.UI.Ugui.Guild
             Page = page;
             _root.gameObject.SetActive(true);
             Render();
-            if (_client != null && _client.Overview == null && !_client.OverviewLoading)
+            // 没拉过,或窗口关着期间来过帮战变动推送(OverviewStale):打开时重拉,不显示旧总览。
+            if (_client != null && (_client.Overview == null || _client.OverviewStale) && !_client.OverviewLoading)
                 _client.RefreshOverview();
         }
 

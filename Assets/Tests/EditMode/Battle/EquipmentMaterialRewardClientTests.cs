@@ -439,5 +439,39 @@ namespace MmorpgClient.Tests.EditMode.Battle
             Claims.Last().Respond(Receipt());
             Assert.That(_claimed, Is.Empty); Assert.That(_store.Load(Player), Is.Empty);
         }
+
+        [Test]
+        public void Stage2AllowsThreeWaySplitWithRefineTalismanAndStage1RejectsIt()
+        {
+            // 阶段一（WeeklyPhaseActive=false）拒绝领取天工淬灵符，既不落盘也不发包
+            Load(Snapshot());
+            _client.ClaimEquipmentMaterialReward(0, 6, 14);
+            Assert.That(Claims, Is.Empty);
+            Assert.That(_store.Load(Player), Is.Empty);
+
+            // 阶段二（WeeklyPhaseActive=true 且带 RefineTalisman）允许 3:7 分配（0 + 6 + 14）并正确落盘/恢复
+            var s2 = Snapshot(revision: 12, balance: 20);
+            s2.WeeklyPhaseActive = true;
+            s2.RefineTalisman = new EquipmentCraftMaterial { ConfigId = 3421, Name = "天工淬灵符", Owned = 0 };
+            Load(s2);
+            _client.ClaimEquipmentMaterialReward(0, 6, 14);
+            Assert.That(Claims.Count, Is.EqualTo(1));
+            Assert.That(Request.CraftingMaterialCount, Is.Zero);
+            Assert.That(Request.EnhancementStoneCount, Is.EqualTo(6));
+            Assert.That(Request.RefineTalismanCount, Is.EqualTo(14));
+            Claims.Last().Respond(Receipt());
+
+            // 仅选淬灵符（0 + 0 + 20）也能从持久化记录正确恢复
+            var pureTalisman = new ClaimEquipmentMaterialRewardRequest
+            {
+                ClientRequestId = 777, ExpectedRevision = 13,
+                CraftingMaterialCount = 0, EnhancementStoneCount = 0, RefineTalismanCount = 20,
+            };
+            _client.Dispose();
+            _store.Save(Player, Convert.ToBase64String(pureTalisman.ToByteArray()));
+            CreateClient();
+            _client.TickMaterialRewardRecovery();
+            Assert.That(Request, Is.EqualTo(pureTalisman));
+        }
     }
 }
