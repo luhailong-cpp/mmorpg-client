@@ -148,6 +148,11 @@ namespace MmorpgClient.Game.Guild
         /// </summary>
         public event Action<bool> WarBountyEscrowSettled;
         /// <summary>
+        /// 本人的一笔帮战入账(战功宝箱 / 灵脉分红 / 战后奖励 / 追杀令赏金与本金退还)没有全部到账(推送 WAR_CREDIT_NOT_DELIVERED,
+        /// 只发给收款人,只在他手上没有回包时发)。帮战模块据此提示。
+        /// </summary>
+        public event Action WarCreditNotDelivered;
+        /// <summary>
         /// 升级按钮能否点:只看职位与是否满级。资金够不够交给服务端判 —— 别的长老刚花过钱时,
         /// 本地 Info.Funds 可能是旧值,按它收起按钮会让"其实够"的人点不了。
         /// </summary>
@@ -493,6 +498,13 @@ namespace MmorpgClient.Game.Guild
                 if (activated) AssetsChanged?.Invoke(); // 托管银两已扣走
                 WarBountyEscrowSettled?.Invoke(activated);
                 return; // 追杀令不在 GuildInfo 里,不排 GetPlayerGuild
+            }
+            if (aboutMe && change.Kind == GuildChangeKind.WarCreditNotDelivered)
+            {
+                // 只到一部分时背包确有变化;没到时多重拉一次无害。帮战入账不在 GuildInfo 里,不排 GetPlayerGuild。
+                AssetsChanged?.Invoke();
+                WarCreditNotDelivered?.Invoke();
+                return;
             }
             if (aboutMe && change.Kind == GuildChangeKind.EmblemUnlockNotCharged)
             {

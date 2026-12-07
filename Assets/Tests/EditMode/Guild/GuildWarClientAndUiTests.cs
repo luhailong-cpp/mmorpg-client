@@ -115,6 +115,18 @@ namespace MmorpgClient.Tests.EditMode.Guild
         }
 
         [Test]
+        public void WarCreditNotDeliveredNoticeSurvivesTheNextOverviewRefresh()
+        {
+            _client.RefreshOverview(); _net.Reply(OverviewFixture());
+            int calls = _net.CallCount;
+            _client.NoteWarCreditNotDelivered();
+            Assert.That(_client.Status, Is.EqualTo("奖励发放异常，未能全部到账，请联系客服处理。"));
+            Assert.That(_net.CallCount, Is.EqualTo(calls), "总览没有变化,不重拉");
+            _client.RefreshOverview(); _net.Reply(OverviewFixture());
+            Assert.That(_client.Status, Is.EqualTo("奖励发放异常，未能全部到账，请联系客服处理。"), "不被总览已更新盖掉");
+        }
+
+        [Test]
         public void WarChangeDuringAnInFlightOverviewLeavesItStale()
         {
             _client.RefreshOverview();

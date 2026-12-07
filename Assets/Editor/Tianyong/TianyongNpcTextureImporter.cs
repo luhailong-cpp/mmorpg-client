@@ -12,8 +12,12 @@ namespace MmorpgClient.Editor.Tianyong
                 System.StringComparison.Ordinal);
             var isPureQPetSprite = assetPath.StartsWith("Assets/Resources/World/Pets/QdaoPureQPets20261203/",
                 System.StringComparison.Ordinal);
-            var isRigPortrait = assetPath.StartsWith("Assets/Resources/World/Characters/2DRig/",
-                System.StringComparison.Ordinal) && assetPath.EndsWith("_portrait.png",
+            var isRigPortrait = (assetPath.StartsWith("Assets/Resources/World/Characters/2DRig/",
+                    System.StringComparison.Ordinal) ||
+                assetPath.StartsWith("Assets/Resources/World/Pets/2DRig/",
+                    System.StringComparison.Ordinal) ||
+                assetPath.StartsWith("Assets/Resources/World/Monsters/2DRig/",
+                    System.StringComparison.Ordinal)) && assetPath.EndsWith("_portrait.png",
                 System.StringComparison.Ordinal);
             if (!isNpcSprite && !isPureQPetSprite && !isRigPortrait) return;
             var importer = (TextureImporter)assetImporter;

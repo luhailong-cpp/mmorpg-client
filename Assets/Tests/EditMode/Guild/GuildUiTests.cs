@@ -541,6 +541,23 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
                 { GuildId = 555, Kind = GuildChangeKind.WarBountyEscrowFailed, TargetPlayerId = 1 });
             Assert.That(outcomes, Is.EqualTo(new[] { false }));
         }
+        [Test] public void WarCreditNotDeliveredPushReloadsTheBagAndTellsTheWarModule()
+        {
+            Load(); int assets = 0, notDelivered = 0;
+            _client.AssetsChanged += () => assets++;
+            _client.WarCreditNotDelivered += () => notDelivered++;
+            // 本人的一笔帮战入账没有全部到账:只到一部分时背包确有变化,重拉;交帮战模块提示。帮战入账不在帮会快照里,不排 GetPlayerGuild。
+            _net.Push(MessageIds.NotifyGuildChanged, new GuildChangedS2C
+                { GuildId = 555, Kind = GuildChangeKind.WarCreditNotDelivered, TargetPlayerId = 1 });
+            Assert.That(notDelivered, Is.EqualTo(1));
+            Assert.That(assets, Is.EqualTo(1));
+            Assert.That(_client.RefreshQueued, Is.False);
+            // 只认发给本人的那一条。
+            _net.Push(MessageIds.NotifyGuildChanged, new GuildChangedS2C
+                { GuildId = 555, Kind = GuildChangeKind.WarCreditNotDelivered, TargetPlayerId = 2 });
+            Assert.That(notDelivered, Is.EqualTo(1));
+            Assert.That(assets, Is.EqualTo(1));
+        }
         [Test] public void EmblemUnlockNotChargedPushTellsTheBuyerWithoutRefreshingTheGuild()
         {
             Load(); int assets = 0; _client.AssetsChanged += () => assets++;

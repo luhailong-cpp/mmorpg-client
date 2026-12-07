@@ -600,6 +600,117 @@ MONSTER_PAIRS = [
     ("w3_mon_pair4_lianhuan_fangla", "m07_lianhuan_cavalry", "m08_fang_la"),
 ]
 
+# 12 Three Kingdoms & Water Margin City NPCs (standing 2.5D ~24 deg top-down oblique perspective, NO run/battle rig)
+NPC_SPECS = {
+    "21-tk-huatuo": {
+        "zh": "神医·华佗", "role": "医馆/回春",
+        "desc": (
+            "kind gentle Q-chibi Three Kingdoms master physician Hua Tuo, neat snow-white beard and warm smiling "
+            "eyes, white hair tied in a jade-green cloth cap, ivory and celadon-green herbalist robe with gold "
+            "cloud border, carrying a woven bamboo herb basket and emerald medicine gourd (NO Taoist talisman)"
+        ),
+    },
+    "22-tk-caiwenji": {
+        "zh": "才女·蔡文姬", "role": "乐坊/礼乐",
+        "desc": (
+            "graceful poetic Q-chibi Three Kingdoms musician Cai Wenji, soft gentle smile, elegant dark updo with "
+            "pearl-and-jade hairpin, moon-white pale-sakura and celadon flowing silk scholar gown, cradling a carved "
+            "wooden seven-string guqin zither across her arms"
+        ),
+    },
+    "23-tk-daqiao": {
+        "zh": "江东·大乔", "role": "外观衣柜",
+        "desc": (
+            "serene elegant Q-chibi Three Kingdoms beauty Da Qiao, gentle warm smile, dark flowing hair with "
+            "emerald lotus gold hairpin, jade-green ivory and soft-gold layered silk Jiangdong court dress, holding "
+            "a round painted jade-silk hand fan"
+        ),
+    },
+    "24-tk-xiaoqiao": {
+        "zh": "江东·小乔", "role": "花灯活动大使",
+        "desc": (
+            "lively adorable Q-chibi Three Kingdoms beauty Xiao Qiao, cheerful bright smile, twin looped hair buns "
+            "with cherry-blossom gold pins and pink ribbons, sakura-pink ivory and gold fluttering dress, holding a "
+            "warm glowing mini red-gold lotus palace lantern"
+        ),
+    },
+    "25-tk-simahui": {
+        "zh": "水镜先生·司马徽", "role": "新手/试炼导师",
+        "desc": (
+            "wise approachable Q-chibi Three Kingdoms mentor Sima Hui (Water Mirror Master), warm knowing smile, "
+            "neat silver-grey beard and scholar cloth cap with jade pin (strictly Confucian scholar, NO Taoist robe, "
+            "NO taiji, NO talisman), pine-teal ivory and antique-gold crane-embroidered scholar robe holding a "
+            "folded parchment scroll and bamboo fan"
+        ),
+    },
+    "26-tk-huangyueying": {
+        "zh": "巧匠·黄月英", "role": "机关/装备工坊",
+        "desc": (
+            "clever cheerful Q-chibi Three Kingdoms inventor Huang Yueying, bright curious eyes, practical high bun "
+            "with brass gear hairpin and azure ribbons, azure-blue ivory and bronze-gold artisan short workshop coat "
+            "with tool sash, holding a cute miniature carved wooden clockwork bird model"
+        ),
+    },
+    "27-wm-chaijin": {
+        "zh": "小旋风·柴进", "role": "商会/聚宝斋掌柜",
+        "desc": (
+            "generous aristocratic Q-chibi Water Margin merchant noble Chai Jin, friendly warm smile, black-and-gold "
+            "noble gentleman cap with ruby jewel, luxurious imperial-gold deep-burgundy and snow-white brocade coat "
+            "with jade belt, holding an ornate golden abacus and silk fan"
+        ),
+    },
+    "28-wm-sunerniang": {
+        "zh": "母夜叉·孙二娘", "role": "客栈/酒肆掌柜",
+        "desc": (
+            "feisty cheerful Q-chibi Water Margin innkeeper Sun Erniang, lively confident smile, neat hair bun tied "
+            "with red cloth flower kerchief, crisp crimson-and-ivory short innkeeper blouse and embroidered apron, "
+            "holding a wooden serving tray with steamed buns and a celadon wine pitcher"
+        ),
+    },
+    "29-wm-andaoquan": {
+        "zh": "神医·安道全", "role": "梁山药铺",
+        "desc": (
+            "calm trustworthy Q-chibi Water Margin physician An Daoquan, gentle smile, neat dark hair with sky-blue "
+            "cloth scholar headband, clean celadon-blue and ivory physician coat with herbal sachet pouch, holding a "
+            "polished rosewood medicine box with jade clasp"
+        ),
+    },
+    "30-wm-daizong": {
+        "zh": "神行太保·戴宗", "role": "驿站/跨城传送",
+        "desc": (
+            "swift energetic Q-chibi Water Margin courier Dai Zong, upbeat grin, dark hair bound in a teal courier "
+            "headband, agile indigo-teal and warm-gold traveler short tunic with wind-cloud leg wraps (NO paper "
+            "talisman on legs — use embroidered golden cloud ankle cuffs instead), holding a mini crimson courier "
+            "dispatch flag with no text"
+        ),
+    },
+    "31-wm-peixuan": {
+        "zh": "铁面孔目·裴宣", "role": "论剑/排行主簿",
+        "desc": (
+            "upright dignified Q-chibi Water Margin magistrate clerk Pei Xuan, poised calm expression, classic black "
+            "justice-clerk official hat with silver trim, slate-indigo ivory and bronze-gold tidy magistrate robe, "
+            "holding an open bamboo-slip ledger scroll and vermilion brush"
+        ),
+    },
+    "32-wm-tanglong": {
+        "zh": "金钱豹子·汤隆", "role": "铁匠/装备精炼",
+        "desc": (
+            "hearty friendly Q-chibi Water Margin master blacksmith Tang Long, cheerful broad grin, short tousled "
+            "dark hair with knotted warm-brown headband, sturdy warm-brown charcoal and bronze-trimmed leather "
+            "smithing apron over rolled ivory sleeves, resting a polished bronze-gold forging hammer on his shoulder"
+        ),
+    },
+}
+
+NPC_PAIRS = [
+    ("w3_npc_pair1_huatuo_caiwenji", "21-tk-huatuo", "22-tk-caiwenji"),
+    ("w3_npc_pair2_daqiao_xiaoqiao", "23-tk-daqiao", "24-tk-xiaoqiao"),
+    ("w3_npc_pair3_simahui_yueying", "25-tk-simahui", "26-tk-huangyueying"),
+    ("w3_npc_pair4_chaijin_sunerniang", "27-wm-chaijin", "28-wm-sunerniang"),
+    ("w3_npc_pair5_andaoquan_daizong", "29-wm-andaoquan", "30-wm-daizong"),
+    ("w3_npc_pair6_peixuan_tanglong", "31-wm-peixuan", "32-wm-tanglong"),
+]
+
 
 # ── Helpers ────────────────────────────────────────────────────────────────────────────────────────
 
@@ -827,16 +938,19 @@ def prompt_monster_pair(left_id: str, right_id: str) -> str:
 def prompt_humanoid_sheet_a(spec: dict, style_desc: str) -> str:
     return (
         "Unity 2D skeletal rig SEAMLESS modular character part sheet A on a 100% pure transparent RGBA background. "
-        "LEFT half of the reference image shows the EXACT character design, face, colors, and art style to preserve "
-        "1:1; RIGHT half of the reference image shows the EXACT 3-column by 2-row (3x2) modular part layout to match. "
+        "Reference image 1 shows the EXACT full-canvas 3-column by 2-row (3x2) modular part layout to match; "
+        "Reference image 2 shows the EXACT character design, face, colors, and art style to preserve 1:1. "
         f"{style_desc} "
-        "Arrange EXACTLY 6 completely separated floating parts in a clean 3 columns x 2 rows grid with WIDE empty "
-        "transparent margins between all 6 parts (NO grid lines, NO borders, NO text, NO numbers, NO shadows). "
+        "CRITICAL FULL-CANVAS RULES: DO NOT draw a full-body assembled character anywhere on the canvas! "
+        "The ENTIRE 1536x1024 canvas must contain ONLY the 6 separated floating parts arranged evenly across "
+        "3 columns x 2 rows with WIDE empty transparent margins between all 6 parts (NO grid lines, NO borders, "
+        "NO text, NO numbers, NO shadows). "
         "CRITICAL ANTI-PUPPET-JOINT RULES: use soft natural skin neck stub and soft cloth/fabric overlaps ONLY — "
         "STRICTLY FORBIDDEN to draw metal joint rings, brass balls, or cylinder sockets! "
-        "Row 1 Col 1 (top-left): head_normal — exact character head facing 3/4 front-right SE with cheerful/normal expression and complete headwear. "
-        "Row 1 Col 2 (top-center): head_hit — exact same character head facing 3/4 front-right SE with cute squeezed-shut '> <' hit/flinch expression. "
-        f"Row 1 Col 3 (top-right): hair_back — {spec['hair_back']}. "
+        "CRITICAL NO-EMBLEM-ON-HEAD RULE: DO NOT draw any floating medallion, dragon, thundercloud, star, or magic emblem next to head_normal or head_hit (floating emblems belong ONLY on Sheet B!). "
+        "Row 1 Col 1 (top-left): head_normal — ONLY the character's head & headwear facing 3/4 front-right SE with cheerful/normal expression (NO floating emblem, NO torso). "
+        "Row 1 Col 2 (top-center): head_hit — ONLY the exact same head & headwear facing 3/4 front-right SE with cute squeezed-shut '> <' hit/flinch expression (NO floating emblem). "
+        f"Row 1 Col 3 (top-right): hair_back — {spec['hair_back']} (back hair/ribbons only, NO face). "
         f"Row 2 Col 1 (bottom-left): cape_scarf — {spec['cape_scarf']}. "
         f"Row 2 Col 2 (bottom-center): torso — {spec['torso']} (MUST BE STRICTLY SLEEVELESS, clean smooth shoulder openings!). "
         f"Row 2 Col 3 (bottom-right): skirt_front — {spec['skirt_front']}."
@@ -846,11 +960,12 @@ def prompt_humanoid_sheet_a(spec: dict, style_desc: str) -> str:
 def prompt_humanoid_sheet_b(spec: dict, style_desc: str) -> str:
     return (
         "Unity 2D skeletal rig SEAMLESS modular character part sheet B on a 100% pure transparent RGBA background. "
-        "LEFT of reference = exact character master; CENTER of reference = Sheet A already generated (match its "
-        "exact colors and lineart 1:1); RIGHT of reference = exact 3-column by 2-row (3x2) layout for Sheet B. "
+        "Reference image 1 shows the EXACT full-canvas 3-column by 2-row (3x2) layout for Sheet B; "
+        "Reference image 2 shows the character master; Reference image 3 shows Sheet A already generated (match its exact colors and lineart 1:1). "
         f"{style_desc} "
-        "Arrange EXACTLY 6 grid slots in 3 columns x 2 rows with WIDE empty transparent space between every item "
-        "(NO grid lines, NO borders, NO text, NO shadows, NO metal joint rings — only soft natural cloth caps). "
+        "CRITICAL FULL-CANVAS RULES: DO NOT draw a full-body assembled character anywhere on the canvas! "
+        "Fill the ENTIRE 1536x1024 canvas with ONLY the 6 grid slots in 3 columns x 2 rows with WIDE empty "
+        "transparent space between every item (NO grid lines, NO borders, NO text, NO shadows, NO metal joint rings). "
         f"Row 1 Col 1 (top-left): arm_front — {spec['arm_front']} (empty hand, holding NOTHING). "
         f"Row 1 Col 2 (top-center): arm_back — {spec['arm_back']} (empty hand, holding NOTHING). "
         f"Row 1 Col 3 (top-right): skirt_back — {spec['skirt_back']}. "
@@ -864,13 +979,14 @@ def prompt_humanoid_sheet_b(spec: dict, style_desc: str) -> str:
 def prompt_quadruped_sheet_a(spec: dict) -> str:
     return (
         "Unity 2D skeletal rig modular QUADRUPED PET part sheet A on a 100% pure transparent RGBA background. "
-        "LEFT half of reference = exact adorable pure-Q mythical pet master to preserve 1:1; RIGHT half of reference "
-        "= exact 3-column by 2-row (3x2) quadruped part sheet A layout to copy precisely. "
+        "Reference image 1 shows the EXACT full-canvas 3-column by 2-row (3x2) quadruped part sheet A layout; "
+        "Reference image 2 shows the exact adorable pure-Q mythical pet master to preserve 1:1. "
         "Preserve exact pure-Q 2-head-tall hand-drawn warm-brown lineart and luminous cel-shading. "
-        "Arrange EXACTLY 6 completely separated floating parts in 3 columns x 2 rows with WIDE transparent gaps "
-        "(NO grid lines, NO borders, NO text, NO metal joint rings). "
-        f"Row 1 Col 1 (top-left): head_normal — {spec['head_detail']}, facing 3/4 front-right SE, happy normal expression. "
-        f"Row 1 Col 2 (top-center): head_hit — exact same pet head facing 3/4 front-right SE with cute squeezed '> <' hit expression. "
+        "CRITICAL FULL-CANVAS RULES: DO NOT draw a full-body assembled pet anywhere on the canvas! "
+        "Fill the ENTIRE 1536x1024 canvas with ONLY 6 completely separated floating parts in 3 columns x 2 rows "
+        "with WIDE transparent gaps (NO grid lines, NO borders, NO text, NO metal joint rings). "
+        f"Row 1 Col 1 (top-left): head_normal — ONLY the pet head ({spec['head_detail']}), facing 3/4 front-right SE, happy normal expression (NO floating emblem next to head). "
+        f"Row 1 Col 2 (top-center): head_hit — ONLY the exact same pet head facing 3/4 front-right SE with cute squeezed '> <' hit expression (NO floating emblem). "
         f"Row 1 Col 3 (top-right): tail — {spec['tail']}. "
         f"Row 2 Col 1 (bottom-left): torso_body — {spec['torso_body']} (CRITICAL: ABSOLUTELY ZERO LEGS drawn on the body!). "
         f"Row 2 Col 2 (bottom-center): collar_ornament — {spec['collar_ornament']}. "
@@ -881,10 +997,11 @@ def prompt_quadruped_sheet_a(spec: dict) -> str:
 def prompt_quadruped_sheet_b(spec: dict) -> str:
     return (
         "Unity 2D skeletal rig modular QUADRUPED PET part sheet B on a 100% pure transparent RGBA background. "
-        "LEFT of reference = pet master; CENTER = Sheet A already generated (match colors & lineart 1:1); "
-        "RIGHT = exact 3-column by 2-row (3x2) quadruped Sheet B layout to copy precisely. "
-        "Arrange EXACTLY 6 completely separated floating parts in 3 columns x 2 rows with WIDE transparent gaps "
-        "(NO grid lines, NO borders, NO text, NO metal joint rings). "
+        "Reference image 1 = exact full-canvas 3-column by 2-row (3x2) quadruped Sheet B layout; "
+        "Reference image 2 = pet master; Reference image 3 = Sheet A already generated (match colors & lineart 1:1). "
+        "CRITICAL FULL-CANVAS RULES: DO NOT draw a full-body assembled pet anywhere on the canvas! "
+        "Fill the ENTIRE 1536x1024 canvas with ONLY 6 completely separated floating parts in 3 columns x 2 rows "
+        "with WIDE transparent gaps (NO grid lines, NO borders, NO text, NO metal joint rings). "
         f"Row 1 Col 1 (top-left): leg_front_near — near-side front {spec['leg_desc']}. "
         f"Row 1 Col 2 (top-center): leg_front_far — far-side front {spec['leg_desc']}. "
         f"Row 1 Col 3 (top-right): head_crest — {spec['head_crest']}. "
@@ -897,12 +1014,13 @@ def prompt_quadruped_sheet_b(spec: dict) -> str:
 def prompt_winged_sheet_a(spec: dict) -> str:
     return (
         "Unity 2D skeletal rig modular WINGED BIRD PET part sheet A on a 100% pure transparent RGBA background. "
-        "LEFT half of reference = exact adorable pure-Q golden eagle pet master to preserve 1:1; RIGHT half of "
-        "reference = exact 3-column by 2-row (3x2) winged bird Sheet A layout to copy precisely. "
-        "Arrange EXACTLY 6 completely separated floating parts in 3 columns x 2 rows with WIDE transparent gaps "
-        "(NO grid lines, NO borders, NO text, NO metal joint rings). "
-        f"Row 1 Col 1 (top-left): head_normal — {spec['head_detail']}, facing 3/4 front-right SE, cheerful expression. "
-        f"Row 1 Col 2 (top-center): head_hit — exact same eagle head facing 3/4 front-right SE with cute squeezed '> <' hit expression. "
+        "Reference image 1 = exact full-canvas 3-column by 2-row (3x2) winged bird Sheet A layout; "
+        "Reference image 2 = exact adorable pure-Q golden eagle pet master to preserve 1:1. "
+        "CRITICAL FULL-CANVAS RULES: DO NOT draw a full-body assembled bird anywhere on the canvas! "
+        "Fill the ENTIRE 1536x1024 canvas with ONLY 6 completely separated floating parts in 3 columns x 2 rows "
+        "with WIDE transparent gaps (NO grid lines, NO borders, NO text, NO metal joint rings). "
+        f"Row 1 Col 1 (top-left): head_normal — ONLY the eagle head ({spec['head_detail']}), facing 3/4 front-right SE, cheerful expression (NO floating emblem). "
+        f"Row 1 Col 2 (top-center): head_hit — ONLY the exact same eagle head facing 3/4 front-right SE with cute squeezed '> <' hit expression (NO floating emblem). "
         f"Row 1 Col 3 (top-right): tail_plume — {spec['tail_plume']}. "
         f"Row 2 Col 1 (bottom-left): torso_body — {spec['torso_body']} (CRITICAL: ZERO wings and ZERO legs on body!). "
         f"Row 2 Col 2 (bottom-center): collar_ruff — {spec['collar_ruff']}. "
@@ -913,10 +1031,11 @@ def prompt_winged_sheet_a(spec: dict) -> str:
 def prompt_winged_sheet_b(spec: dict) -> str:
     return (
         "Unity 2D skeletal rig modular WINGED BIRD PET part sheet B on a 100% pure transparent RGBA background. "
-        "LEFT of reference = eagle pet master; CENTER = Sheet A already generated (match colors & lineart 1:1); "
-        "RIGHT = exact 3-column by 2-row (3x2) winged bird Sheet B layout to copy precisely. "
-        "Arrange EXACTLY 6 completely separated floating parts in 3 columns x 2 rows with WIDE transparent gaps "
-        "(NO grid lines, NO borders, NO text, NO metal joint rings). "
+        "Reference image 1 = exact full-canvas 3-column by 2-row (3x2) winged bird Sheet B layout; "
+        "Reference image 2 = eagle pet master; Reference image 3 = Sheet A already generated (match colors & lineart 1:1). "
+        "CRITICAL FULL-CANVAS RULES: DO NOT draw a full-body assembled bird anywhere on the canvas! "
+        "Fill the ENTIRE 1536x1024 canvas with ONLY 6 completely separated floating parts in 3 columns x 2 rows "
+        "with WIDE transparent gaps (NO grid lines, NO borders, NO text, NO metal joint rings). "
         f"Row 1 Col 1 (top-left): wing_near — {spec['wing_near']}. "
         f"Row 1 Col 2 (top-center): wing_far — {spec['wing_far']}. "
         f"Row 1 Col 3 (top-right): head_comb — {spec['head_comb']}. "
@@ -1088,12 +1207,10 @@ def run_stage_sheets(image_repo: Path, workers: int, only: set[str] | None) -> N
         sheet_b = sheets_dir / "sheet_b_limbs_weapons.png"
 
         if not is_valid_done(sheet_a):
-            ref_a = compose_sheet_a_ref(master, r["tpl_a"], sheets_dir / "_ref_sheet_a.png")
-            call_openai_image(r["prompt_a"], [ref_a], sheet_a, size="1536x1024")
+            call_openai_image(r["prompt_a"], [r["tpl_a"], master], sheet_a, size="1536x1024")
 
         if not is_valid_done(sheet_b):
-            ref_b = compose_sheet_b_ref(master, sheet_a, r["tpl_b"], sheets_dir / "_ref_sheet_b.png")
-            call_openai_image(r["prompt_b"], [ref_b], sheet_b, size="1536x1024")
+            call_openai_image(r["prompt_b"], [r["tpl_b"], master, sheet_a], sheet_b, size="1536x1024")
         return r["id"]
 
     errors = []
@@ -1163,6 +1280,7 @@ def run_stage_pack(image_repo: Path, only: set[str] | None) -> None:
     scan_dirs = [image_repo / "designs" / sc["dir_name"] for sc in STYLE_CONFIGS] + [
         image_repo / "designs/three-kingdoms-water-margin-pets-20261206",
         image_repo / "designs/three-kingdoms-water-margin-monsters-20261206",
+        image_repo / "designs/three-kingdoms-water-margin-npcs-20261206",
     ]
     wave3_prefixes = tuple(
         [f"w3_", "17_", "18_", "19_", "20_", "21_", "22_", "23_", "24_",
@@ -1208,12 +1326,105 @@ def run_stage_pack(image_repo: Path, only: set[str] | None) -> None:
     log(f"Stage 3 complete: packed={len(summaries)}, provenance_receipts={len(provenance)}, QA sheets in {qa_dir}")
 
 
+def prompt_npc_pair(left_id: str, right_id: str) -> str:
+    l = NPC_SPECS[left_id]
+    r = NPC_SPECS[right_id]
+    return (
+        "2D isometric RPG town NPC sprite sheet with TWO distinct full-body standing chibi town NPCs side-by-side "
+        "on a 100% pure transparent RGBA background (wide empty transparent gap in the center between them, "
+        "NO ground, NO cast shadow, NO text, NO Chinese characters, NO letters, NO borders, NO frames). "
+        "CRITICAL CAMERA PERSPECTIVE LOCK (MATCH REFERENCE IMAGE 1 EXACTLY): 2.5D isometric oblique top-down "
+        "angle (~24 degrees downward camera tilt) looking slightly down at the top of the head/hair bun, the top "
+        "plane of the shoulders, and the upper surfaces of BOTH boots, with feet planted naturally in a staggered "
+        "3/4 front-right SE ground stance (STRICTLY FORBIDDEN: flat 0-degree eye-level side-scroller view!). "
+        "ART STYLE (MATCH REFERENCE IMAGE 2): crisp high-definition 2.2-head-tall Chinese guofeng Q-chibi, razor-sharp "
+        "dark warm-brown thin ink lineart, clean bright upper-left daylight cel-shading, ZERO creamy blur, ZERO "
+        "Taoist motifs, ZERO text on flags/scrolls/props. "
+        f"LEFT NPC: {l['desc']}. "
+        f"RIGHT NPC: {r['desc']}. "
+        "Both stand comfortably in grounded town idle poses matching the exact 24-degree downward oblique camera perspective."
+    )
+
+
+def run_stage_npcs(image_repo: Path, workers: int, only: set[str] | None) -> None:
+    persp_ref = CLIENT_ROOT / "Assets/Resources/World/Tianyong/Npcs/Sprites/01-yang-biaotou.png"
+    style_ref = image_repo / STYLE_CONFIGS[0]["anchor_rel"]
+    npc_dir = image_repo / "designs/three-kingdoms-water-margin-npcs-20261206"
+    unity_npc_sprites = CLIENT_ROOT / "Assets/Resources/World/Tianyong/Npcs/Sprites"
+
+    tasks = []
+    for pair_slug, l_id, r_id in NPC_PAIRS:
+        if only and l_id not in only and r_id not in only and "npcs" not in only:
+            continue
+        pair_out = npc_dir / "_masters" / f"{pair_slug}.png"
+        tasks.append((pair_slug, prompt_npc_pair(l_id, r_id), [persp_ref, style_ref], pair_out, l_id, r_id))
+
+    log(f"=== Stage NPCs: {len(tasks)} pair tasks (12 city NPCs), workers={workers} ===")
+
+    def _work(item):
+        pair_slug, prompt, refs, pair_out, l_id, r_id = item
+        call_openai_image(prompt, refs, pair_out, size="1536x1024")
+        l_out = npc_dir / f"{l_id}.png"
+        r_out = npc_dir / f"{r_id}.png"
+        split_pair_master(pair_out, l_out, r_out)
+        # Sync directly into Unity Tianyong/Npcs/Sprites with .meta
+        unity_npc_sprites.mkdir(parents=True, exist_ok=True)
+        for nid, src in ((l_id, l_out), (r_id, r_out)):
+            dst = unity_npc_sprites / f"{nid}.png"
+            shutil.copy2(src, dst)
+            rig_builder.write_unity_meta(dst, CLIENT_ROOT, is_sprite=False)
+        return pair_slug
+
+    errors = []
+    with ThreadPoolExecutor(max_workers=workers) as ex:
+        futs = {ex.submit(_work, t): t[0] for t in tasks}
+        for f in as_completed(futs):
+            try:
+                f.result()
+            except Exception as e:
+                errors.append((futs[f], str(e)))
+                log(f"  [ERROR] {futs[f]}: {e}")
+
+    qa_dir = image_repo / "designs/three-kingdoms-water-margin-wave3-qa-20261206"
+    items = [(f"{nid} ({NPC_SPECS[nid]['zh']})", npc_dir / f"{nid}.png") for nid in NPC_SPECS]
+    build_contact_sheet(items, qa_dir / "stage_npcs_12.png", cols=4)
+
+    # Composite NPCs directly onto Tianyong City screenshot to visually verify 2.5D ~24 deg perspective!
+    tianyong_bg = CLIENT_ROOT / "Docs/VerificationEvidence/world-hud-20261022/00-closed_1920x1080.png"
+    if tianyong_bg.is_file():
+        bg = Image.open(tianyong_bg).convert("RGBA")
+        # Place 6 NPCs along two perspective rows in the plaza with warm contact shadows
+        placements = [
+            ("21-tk-huatuo", 430, 620), ("22-tk-caiwenji", 610, 610), ("23-tk-daqiao", 790, 625),
+            ("24-tk-xiaoqiao", 970, 620), ("25-tk-simahui", 1150, 615), ("26-tk-huangyueying", 1330, 625),
+            ("27-wm-chaijin", 490, 810), ("28-wm-sunerniang", 670, 815), ("29-wm-andaoquan", 850, 820),
+            ("30-wm-daizong", 1030, 815), ("31-wm-peixuan", 1210, 810), ("32-wm-tanglong", 1390, 820),
+        ]
+        for nid, cx, foot_y in placements:
+            p = npc_dir / f"{nid}.png"
+            if not p.is_file():
+                continue
+            im = Image.open(p).convert("RGBA")
+            scale = 175.0 / max(1, im.height)
+            nw, nh = max(1, int(round(im.width * scale))), max(1, int(round(im.height * scale)))
+            im = im.resize((nw, nh), Image.Resampling.LANCZOS)
+            sh = Image.new("RGBA", (110, 38), (0, 0, 0, 0))
+            ImageDraw.Draw(sh).ellipse([4, 4, 106, 34], fill=(42, 30, 20, 120))
+            bg.alpha_composite(sh, dest=(cx - 55, foot_y - 18))
+            bg.alpha_composite(im, dest=(cx - nw // 2, foot_y - nh + 8))
+        bg.save(qa_dir / "stage_npcs_tianyong_perspective_check.png", format="PNG", optimize=True)
+
+    log(f"Stage NPCs complete: {len(NPC_SPECS)} NPCs synced to Tianyong/Npcs/Sprites (errors={len(errors)})")
+    if errors:
+        raise RuntimeError(f"Stage NPCs had {len(errors)} error(s): {errors[:3]}")
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="Wave 3 Three Kingdoms & Water Margin art + 2DRig pipeline")
-    parser.add_argument("--stage", required=True, choices=["masters", "sheets", "pack"])
+    parser.add_argument("--stage", required=True, choices=["masters", "sheets", "pack", "npcs"])
     parser.add_argument("--image-repo", default=str(DEFAULT_IMAGE_REPO))
     parser.add_argument("--workers", type=int, default=4)
-    parser.add_argument("--only", default="", help="Comma-separated ids or groups (s1_d3,s2_jq,s3_cg,s4_wxq,pets,monsters)")
+    parser.add_argument("--only", default="", help="Comma-separated ids or groups (s1_d3,s2_jq,s3_cg,s4_wxq,pets,monsters,npcs)")
     args = parser.parse_args()
 
     image_repo = Path(args.image_repo).resolve()
@@ -1225,6 +1436,8 @@ def main() -> None:
         run_stage_sheets(image_repo, args.workers, only)
     elif args.stage == "pack":
         run_stage_pack(image_repo, only)
+    elif args.stage == "npcs":
+        run_stage_npcs(image_repo, args.workers, only)
 
 
 if __name__ == "__main__":

@@ -689,10 +689,10 @@ namespace MmorpgClient.Localization
         /// <summary>活动所需玩法或当前状态暂不满足参与条件</summary>
         public const uint SERVER_ACTIVITY_CONDITION_NOT_MET = 202144u;
 
-        /// <summary>完成主要战斗可获得精进材料自选份数（每周一补充150份，最多滚存4周/600份，仙途轻享卡生效中：胜局含1份可交易）。</summary>
+        /// <summary>完成主要战斗可获得精进材料自选份数（每周一补充150份，最多滚存4周/600份，全绑定自用，时间保值不淘汰）。</summary>
         public const uint SERVER_MATERIAL_REWARD_WEEKLY_LIGHT_CARD = 202145u;
 
-        /// <summary>完成主要战斗可获得精进材料自选份数（每周一补充150份，最多滚存4周/600份，全绑定；开通仙途轻享卡可解锁胜局可交易产出）。</summary>
+        /// <summary>完成主要战斗可获得精进材料自选份数（每周一补充150份，最多滚存4周/600份，全绑定自用，时间保值不淘汰）。</summary>
         public const uint SERVER_MATERIAL_REWARD_WEEKLY_BOUND = 202146u;
 
         /// <summary>完成主要战斗可获得首套材料自选份数（首套总池660份，无每日限制）。</summary>
@@ -914,10 +914,10 @@ namespace MmorpgClient.Localization
         /// <summary>开通后，断线时角色不会在 25 秒后下线：留在原地离线托管，组队时照常跟着队长走，直到重新登录或月卡到期。</summary>
         public const uint GAME_AFKPASS_0005 = 300005u;
 
-        /// <summary>轻享卡生效：离线托管 · 共享流派席位 {0}/7 · 集市挂单 {1} 位 · 离线摆摊 {2}h · 本周衣柜随心试穿余 {3}/{4} 次 · 阶段二胜局可交易已激活（零战力）</summary>
+        /// <summary>轻享卡生效：离线托管 · 共享流派席位 {0}/7 · 集市挂单 {1} 位 · 离线摆摊 {2}h · 本周衣柜随心试穿余 {3}/{4} 次（零打卡、零战力）</summary>
         public const uint GAME_AFKPASS_0006 = 300006u;
 
-        /// <summary>开通「仙途轻享卡」解锁：离线托管 · 共享流派席位 +2 · 集市挂单 10→20 位 · 摆摊 48h→96h · 每周 3 次衣柜随心试穿 · 阶段二胜局可交易（零每日打卡、零战力）</summary>
+        /// <summary>开通「仙途轻享卡」解锁：离线托管 · 共享流派席位 +2 · 集市挂单 10→20 位 · 摆摊 48h→96h · 每周 3 次衣柜随心试穿（零每日打卡、零战力）</summary>
         public const uint GAME_AFKPASS_0007 = 300007u;
 
         /// <summary>{0}×{1}(绑定)</summary>
@@ -17003,7 +17003,7 @@ namespace MmorpgClient.Localization
         /// <summary>卡</summary>
         public const uint UI_GAMEPLAY_0369 = 401378u;
 
-        /// <summary>租</summary>
+        /// <summary>永</summary>
         public const uint UI_GAMEPLAY_0370 = 401379u;
 
         /// <summary>·锁</summary>
@@ -17852,7 +17852,7 @@ namespace MmorpgClient.Localization
         /// <summary>已锁定 · 只读</summary>
         public const uint UI_GAMEPLAY_0652 = 401661u;
 
-        /// <summary>流派席位租用管理（装备+战法+加点三合一 · 7套封顶）</summary>
+        /// <summary>流派席位永久买断（装备+战法+加点三合一 · 7套封顶）</summary>
         public const uint UI_GAMEPLAY_0653 = 401662u;
 
         /// <summary>永久免费 {0} 套（基础2+满级85赠1）</summary>
@@ -17861,19 +17861,19 @@ namespace MmorpgClient.Localization
         /// <summary>永久免费 {0} 套（达85级再免费+1套）</summary>
         public const uint UI_GAMEPLAY_0655 = 401664u;
 
-        /// <summary>{0}  ·  轻享卡 +{1} 套  ·  已租 {2} 套  ·  共解锁 {3}/7 套</summary>
+        /// <summary>{0}  ·  轻享卡 +{1} 套  ·  已永久买断 {2} 套  ·  共解锁 {3}/7 套</summary>
         public const uint UI_GAMEPLAY_0656 = 401665u;
 
-        /// <summary>当前额外席位租期：{0}   |   当前真实灵石余额：{1}   |   三合一共享不重复收费</summary>
+        /// <summary>额外席位状态：{0}   |   当前真实灵石余额：{1}   |   三合一共享永久有效</summary>
         public const uint UI_GAMEPLAY_0657 = 401666u;
 
-        /// <summary>1. 选择额外租用席位数（单价 {0} 真实灵石/套/{1}天，租期内可补差价扩容）</summary>
+        /// <summary>选择永久买断席位总数（单套 {0} 真实灵石永久买断 · 永不过期 · 仅补新增套数差额）</summary>
         public const uint UI_GAMEPLAY_0658 = 401667u;
 
         /// <summary>已达7套上限</summary>
         public const uint UI_GAMEPLAY_0659 = 401668u;
 
-        /// <summary>租期不可减</summary>
+        /// <summary>已永久拥有</summary>
         public const uint UI_GAMEPLAY_0660 = 401669u;
 
         /// <summary>共 {0} 套</summary>
@@ -17891,10 +17891,10 @@ namespace MmorpgClient.Localization
         /// <summary>+{0} 天</summary>
         public const uint UI_GAMEPLAY_0665 = 401674u;
 
-        /// <summary>本次应付：{0} 真实灵石（补差价 {1} + 续期 {2}，仅扣非绑真实灵石）</summary>
+        /// <summary>本次应付：{0} 真实灵石（单套永久买断，仅扣非绑真实灵石，永不二次续费）</summary>
         public const uint UI_GAMEPLAY_0666 = 401675u;
 
-        /// <summary>生效后总计解锁 {0}/7 套（装备+战法+加点同步生效）   |   新租期：{1}</summary>
+        /// <summary>生效后总计解锁 {0}/7 套（装备+战法+加点同步生效）   |   有效期：{1}</summary>
         public const uint UI_GAMEPLAY_0667 = 401676u;
 
         /// <summary>请选择有效的席位与时长组合。</summary>
@@ -17969,7 +17969,7 @@ namespace MmorpgClient.Localization
         /// <summary>本次可分配 {0} 份 · 待领取共 {1} 份</summary>
         public const uint UI_GAMEPLAY_0691 = 401700u;
 
-        /// <summary>本批可交易 {0} 份、绑定 {1} 份（可交易优先给打造材料）</summary>
+        /// <summary>本批共 {1} 份全绑定自用（时间保值 · 永不淘汰）</summary>
         public const uint UI_GAMEPLAY_0692 = 401701u;
 
         /// <summary>周一 05:00 +150 · 最多存4周</summary>
@@ -17978,13 +17978,13 @@ namespace MmorpgClient.Localization
         /// <summary>周一 +150(存4周) · </summary>
         public const uint UI_GAMEPLAY_0694 = 401703u;
 
-        /// <summary>精进材料滚存池 {0}/{1} 份 · 仙途轻享卡可解锁胜局可交易产出 </summary>
+        /// <summary>精进材料滚存池 {0}/{1} 份 · 每周滚存最多4周/600份全绑定自用 </summary>
         public const uint UI_GAMEPLAY_0695 = 401704u;
 
         /// <summary>无每日打卡 · 随时可续</summary>
         public const uint UI_GAMEPLAY_0696 = 401705u;
 
-        /// <summary>首套永久总池 {0}/{1} · 账号共享可交易 {2}/{3} </summary>
+        /// <summary>首套永久总池 {0}/{1} 份 · 全绑定自用 · 隔月回来照样续打 </summary>
         public const uint UI_GAMEPLAY_0697 = 401706u;
 
         /// <summary>已提交材料分配，正在确认结果</summary>
@@ -17996,7 +17996,7 @@ namespace MmorpgClient.Localization
         /// <summary>领取结果确认前，分配已锁定；重新打开仍会恢复原领取。</summary>
         public const uint UI_GAMEPLAY_0700 = 401709u;
 
-        /// <summary>按需要分配打造材料与强化石（绑定与可交易分堆存放，消耗优先扣绑定）。</summary>
+        /// <summary>按需要分配打造材料、百炼石与天工淬灵符（全绑定自用，时间保值永不过期）。</summary>
         public const uint UI_GAMEPLAY_0701 = 401710u;
 
         /// <summary>未领取份额保留，可分批自选。</summary>
@@ -24644,22 +24644,22 @@ namespace MmorpgClient.Localization
         /// <summary>私服</summary>
         public const uint UI_SKILLS_0028 = 403718u;
 
-        /// <summary>当前已有 {0} 套免租方案位，最多可额外租用 {1} 套（总计 7 套封顶）。</summary>
+        /// <summary>当前已有 {0} 套免费/轻享卡方案位，最多可永久买断 {1} 套（总计 7 套封顶）。</summary>
         public const uint UI_SKILLS_0029 = 403719u;
 
-        /// <summary>租期内不可缩减已租套数，可扩容或到期后再按更少套数续租。</summary>
+        /// <summary>已永久买断的方案位不可缩减，请选择更高套数扩容。</summary>
         public const uint UI_SKILLS_0030 = 403720u;
 
-        /// <summary>单次最多叠加 {0} 天租期。</summary>
+        /// <summary>永久买断无需叠加租期，单次仅按新增套数一次性计费。</summary>
         public const uint UI_SKILLS_0031 = 403721u;
 
-        /// <summary>请至少选择 30 天租期。</summary>
+        /// <summary>请选择要新增的永久买断槽位套数。</summary>
         public const uint UI_SKILLS_0032 = 403722u;
 
-        /// <summary>请选择增加槽位套数，或选择续期天数。</summary>
+        /// <summary>请选择高于当前已买断套数的目标席位。</summary>
         public const uint UI_SKILLS_0033 = 403723u;
 
-        /// <summary>续期后剩余时长将超过 {0} 天上限，请选择更短续期。</summary>
+        /// <summary>当前方案席位已达上限，无需重复购买。</summary>
         public const uint UI_SKILLS_0034 = 403724u;
 
         /// <summary>未开通 / 已到期</summary>
@@ -25505,19 +25505,19 @@ namespace MmorpgClient.Localization
         /// <summary>已将「{0}」的战法与加点复制到当前草稿，保存后生效。</summary>
         public const uint UI_SKILLS_0315 = 404005u;
 
-        /// <summary>方案槽位租用管理（装备+战法+加点三合一 · 7套封顶）</summary>
+        /// <summary>方案槽位永久买断（装备+战法+加点三合一 · 7套封顶）</summary>
         public const uint UI_SKILLS_0316 = 404006u;
 
-        /// <summary>当前额外槽位租期：{0}   |   当前真实灵钻余额：{1}</summary>
+        /// <summary>额外槽位状态：{0}   |   当前真实灵石余额：{1}</summary>
         public const uint UI_SKILLS_0317 = 404007u;
 
-        /// <summary>1. 选择额外租用槽位数（单价 {0} 真实灵钻/套/{1}天，租期内可补差价扩容）</summary>
+        /// <summary>选择永久买断槽位总数（单套 {0} 真实灵石永久买断 · 永不过期 · 仅补新增套数差额）</summary>
         public const uint UI_SKILLS_0318 = 404008u;
 
         /// <summary>(已达7套上限)</summary>
         public const uint UI_SKILLS_0319 = 404009u;
 
-        /// <summary>(租期不可减)</summary>
+        /// <summary>(已拥有)</summary>
         public const uint UI_SKILLS_0320 = 404010u;
 
         /// <summary>(共{0}套)</summary>
@@ -25529,16 +25529,16 @@ namespace MmorpgClient.Localization
         /// <summary>2. 选择续期时长（统一到期日，剩余最长可叠至 {0} 天，无自动续费）</summary>
         public const uint UI_SKILLS_0323 = 404013u;
 
-        /// <summary>本次应付：{0} 真实灵钻（补差价 {1} + 续期 {2}，仅扣真实灵钻）</summary>
+        /// <summary>本次应付：{0} 真实灵石（单套永久买断，仅扣真实灵石，永不二次收费）</summary>
         public const uint UI_SKILLS_0324 = 404014u;
 
-        /// <summary>生效后总计解锁 {0}/7 套方案   |   新租期：{1}</summary>
+        /// <summary>生效后总计解锁 {0}/7 套方案   |   有效期：{1}</summary>
         public const uint UI_SKILLS_0325 = 404015u;
 
         /// <summary>请选择有效的租用方案。</summary>
         public const uint UI_SKILLS_0326 = 404016u;
 
-        /// <summary>零战力保障：装备+战法+加点三合一共享席位、一次开通绝不重复收费，无任何属性加成；到期只锁不删，续租立即可恢复。</summary>
+        /// <summary>时间保值保障：装备+战法+加点三合一共享席位、单套永久买断永不过期永不锁槽；无任何战力加成；轻享卡到期仅收回附赠 +2 席且数据永久保留。</summary>
         public const uint UI_SKILLS_0327 = 404017u;
 
         /// <summary>真实灵钻不足（需 {0}，当前 {1}）</summary>
@@ -25550,7 +25550,7 @@ namespace MmorpgClient.Localization
         /// <summary>请在主城聚宝斋官方商城获取真实灵钻。</summary>
         public const uint UI_SKILLS_0330 = 404020u;
 
-        /// <summary>确认租用（{0} 真实灵钻）</summary>
+        /// <summary>确认永久买断（{0} 真实灵石）</summary>
         public const uint UI_SKILLS_0331 = 404021u;
 
         /// <summary>请调整选项</summary>

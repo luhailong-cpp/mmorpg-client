@@ -156,7 +156,7 @@ namespace MmorpgClient.UI.Ugui.Guild
             if (_game != game)
             {
                 _guildSync?.Dispose(); _guildSync = null;
-                if (_client != null) { _client.Changed -= Changed; _client.AssetsChanged -= OnAssetsChanged; _client.WarUpdated -= OnWarUpdated; _client.WarBountyEscrowSettled -= OnWarBountyEscrowSettled; _client.Dispose(); }
+                if (_client != null) { _client.Changed -= Changed; _client.AssetsChanged -= OnAssetsChanged; _client.WarUpdated -= OnWarUpdated; _client.WarBountyEscrowSettled -= OnWarBountyEscrowSettled; _client.WarCreditNotDelivered -= OnWarCreditNotDelivered; _client.Dispose(); }
                 if (_warClient != null) { _warClient.Changed -= OnWarClientChanged; _warClient.AssetsChanged -= OnAssetsChanged; _warClient.Dispose(); _warClient = null; }
                 _game = game;
                 _client = game == null ? null : new GuildClient(new GameClientBattleTransport(game), () => game.GateConnectionIdentity,
@@ -168,6 +168,7 @@ namespace MmorpgClient.UI.Ugui.Guild
                     _client.PrepareMatchNetwork=(ready,failed)=>game.Battle.RegionProbe.Prepare(_=>ready(),failed);
                     _client.Changed += Changed; _client.AssetsChanged += OnAssetsChanged; _client.WarUpdated += OnWarUpdated;
                     _client.WarBountyEscrowSettled += OnWarBountyEscrowSettled;
+                    _client.WarCreditNotDelivered += OnWarCreditNotDelivered;
                     if (game.LandingSync != null) _guildSync = LandingSyncBindings.BindGuild(game.LandingSync, _client);
                 }
                 if (_warClient != null) { _warClient.Changed += OnWarClientChanged; _warClient.AssetsChanged += OnAssetsChanged; }
@@ -308,6 +309,8 @@ namespace MmorpgClient.UI.Ugui.Guild
         }
         /// <summary>本人发的追杀令托管银两在后台有了结局(GuildClient 收到 WAR_BOUNTY_ACTIVATED / WAR_BOUNTY_ESCROW_FAILED):交帮战模块提示并重拉总览。</summary>
         private void OnWarBountyEscrowSettled(bool activated) => _warClient?.NoteBountyEscrowSettled(activated);
+        /// <summary>本人的一笔帮战入账没有全部到账(GuildClient 收到 WAR_CREDIT_NOT_DELIVERED):交帮战模块提示。</summary>
+        private void OnWarCreditNotDelivered() => _warClient?.NoteWarCreditNotDelivered();
         private void OnWarClientChanged()
         {
             _window?.SetWarOverview(_warClient?.Overview);
@@ -443,7 +446,7 @@ namespace MmorpgClient.UI.Ugui.Guild
         private void UnbindClient()
         {
             _guildSync?.Dispose(); _guildSync = null;
-            if (_client != null) { _client.Changed -= Changed; _client.AssetsChanged -= OnAssetsChanged; _client.WarUpdated -= OnWarUpdated; _client.WarBountyEscrowSettled -= OnWarBountyEscrowSettled; _client.Dispose(); }
+            if (_client != null) { _client.Changed -= Changed; _client.AssetsChanged -= OnAssetsChanged; _client.WarUpdated -= OnWarUpdated; _client.WarBountyEscrowSettled -= OnWarBountyEscrowSettled; _client.WarCreditNotDelivered -= OnWarCreditNotDelivered; _client.Dispose(); }
             if (_warClient != null) { _warClient.Changed -= OnWarClientChanged; _warClient.AssetsChanged -= OnAssetsChanged; _warClient.Dispose(); _warClient = null; }
             _warWindow?.SetContext(null, 0UL, false);
             _fieldHud?.SetContext(null, 0UL, 0u);

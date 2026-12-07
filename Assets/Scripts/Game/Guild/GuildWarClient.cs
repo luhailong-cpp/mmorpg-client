@@ -211,6 +211,19 @@ namespace MmorpgClient.Game.Guild
         }
 
         /// <summary>
+        /// 本人的一笔帮战入账(战功宝箱 / 灵脉分红 / 战后奖励 / 追杀令赏金与本金退还)没有全部到账:帮会推送 WAR_CREDIT_NOT_DELIVERED,
+        /// 只发给收款人,只在他手上没有回包时发(后台循环补发的,或帮战结算当场发的)。与领取回包报异常同一句话;
+        /// 留在 _pendingNotice 里,下一次重拉总览成功也不被"总览已更新"盖掉。总览本身没有变化,不重拉。
+        /// </summary>
+        public void NoteWarCreditNotDelivered()
+        {
+            if (_disposed) return;
+            _pendingNotice = RewardNotDeliveredText();
+            Status = _pendingNotice;
+            Changed?.Invoke();
+        }
+
+        /// <summary>
         /// 领取回包的状态文案。服务端只在这一次当场投递真的终结时才报终态,其余一律报 PENDING(交给后台补发,到账另有推送):
         /// APPLIED = 已到账;部分到账、被拒、中止都是异常 —— 东西没有全部到,转人工处理。
         /// </summary>
@@ -220,9 +233,12 @@ namespace MmorpgClient.Game.Guild
             {
                 case GuildAssetOrderStatus.Pending: return pendingText;
                 case GuildAssetOrderStatus.Applied: return appliedText;
-                default: return "奖励发放异常，未能全部到账，请联系客服处理。";
+                default: return RewardNotDeliveredText();
             }
         }
+
+        // 帮战入账没有全部到账(领取回包报部分到账 / 被拒 / 中止,或推送 WAR_CREDIT_NOT_DELIVERED)时的同一句提示。
+        private static string RewardNotDeliveredText() => "奖励发放异常，未能全部到账，请联系客服处理。";
 
         public void SetPeaceMode(bool enabled)
         {
