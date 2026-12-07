@@ -30,26 +30,29 @@ namespace MmorpgClient.UI.Ugui.Gameplay
 
         private static TextMeshProUGUI NativeText(UnityEngine.Transform parent, string value,
             float x, float y, float w, float h, float size = 28, Color? color = null,
-            TextAlignmentOptions alignment = TextAlignmentOptions.MidlineLeft, bool wrap = false)
+            TextAlignmentOptions alignment = TextAlignmentOptions.MidlineLeft, bool wrap = false,
+            uint letteringTextId = UiTextIds.None)
         {
             var t = Text(parent, value, x, y, w, h, size, color, wrap, alignment);
             t.overflowMode = wrap ? TextOverflowModes.Overflow : TextOverflowModes.Ellipsis;
-            ApplyOriginalLettering(parent,t,value,x,y,w,h,size,color ?? Ink,alignment);
+            ApplyOriginalLettering(parent, t, letteringTextId, x, y, w, h, size, color ?? Ink, alignment);
             return t;
         }
 
         private static Button NativeHit(UnityEngine.Transform parent, string name, string label,
-            float x, float y, float w, float h, Action click, bool enabled = true, float font = 29, Color? color = null)
+            float x, float y, float w, float h, Action click, bool enabled = true, float font = 29, Color? color = null,
+            uint letteringTextId = UiTextIds.None)
         {
             var b = QdaoUguiFactory.CreateHitButton(name, parent, x, y, w, h);
             b.navigation = new Navigation { mode = Navigation.Mode.Automatic }; b.interactable = enabled;
             if (click != null) b.onClick.AddListener(() => click());
-            if (!string.IsNullOrEmpty(label)) NativeText(b.transform, label, 4, 0, w - 8, h, font, color, TextAlignmentOptions.Center);
+            if (!string.IsNullOrEmpty(label)) NativeText(b.transform, label, 4, 0, w - 8, h, font, color, TextAlignmentOptions.Center, letteringTextId: letteringTextId);
             return b;
         }
 
         private static Button NativeButton(UnityEngine.Transform parent, string name, string label, string skin,
-            float x, float y, float w, float h, Action click, bool enabled = true, float font = 29, bool jade = false)
+            float x, float y, float w, float h, Action click, bool enabled = true, float font = 29, bool jade = false,
+            uint letteringTextId = UiTextIds.None)
         {
             var b = QdaoUguiFactory.CreateArtButton(name, parent, x, y, w, h, NativeSprite(skin), out var image);
             if (skin == "bag-slot-selected") InventorySelectedLightControl.Apply(image);
@@ -58,7 +61,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             if (click != null) b.onClick.AddListener(() => click());
             if (!string.IsNullOrEmpty(label))
             {
-                var text = NativeText(b.transform, label, 10, 0, w - 20, h, font, jade ? Cream : Ink, TextAlignmentOptions.Center);
+                var text = NativeText(b.transform, label, 10, 0, w - 20, h, font, jade ? Cream : Ink, TextAlignmentOptions.Center, letteringTextId: letteringTextId);
                 if (!enabled) text.color = jade ? new Color(Cream.r, Cream.g, Cream.b, .65f) : Muted;
             }
             return b;
@@ -102,13 +105,13 @@ namespace MmorpgClient.UI.Ugui.Gameplay
         private void RenderBag()
         {
             // Keep approved primary categories. Protocol has no potion/material taxonomy.
-            string[] filters = { UiText.Get(UiTextIds.UI_BATTLE_0091), UiText.Get(UiTextIds.UI_ATTRIBUTE_0064), UiText.Get(UiTextIds.UI_GAMEPLAY_0971), UiText.Get(UiTextIds.UI_GAMEPLAY_0972) };
-            for (int i = 0; i < filters.Length; ++i)
+            uint[] filterIds = { UiTextIds.UI_BATTLE_0091, UiTextIds.UI_ATTRIBUTE_0064, UiTextIds.UI_GAMEPLAY_0971, UiTextIds.UI_GAMEPLAY_0972 };
+            for (int i = 0; i < filterIds.Length; ++i)
             {
                 int f = i; bool selected = i < 2 && _bagFilter == i;
-                NativeButton(_body, "BagCategory_" + i, filters[i], selected ? "bag-tab-selected" : "bag-tab-normal",
+                NativeButton(_body, "BagCategory_" + i, UiText.Get(filterIds[i]), selected ? "bag-tab-selected" : "bag-tab-normal",
                     new float[]{190,444,684,924}[i], 93, new float[]{254,240,240,237}[i], 67,
-                    () => { _bagFilter = f; _bagPage = 0; _bagScroll = 1; Render(); }, i < 2, 34, selected);
+                    () => { _bagFilter = f; _bagPage = 0; _bagScroll = 1; Render(); }, i < 2, 34, selected, letteringTextId: filterIds[i]);
             }
             for (int i = 0; i < 2; ++i)
             {
@@ -131,7 +134,8 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                 bindLabel.fontSizeMax = 24;
             }
             NativeButton(_body, "SortBag", _sorting ? UiText.Get(UiTextIds.UI_GAMEPLAY_0973) : UiText.Get(UiTextIds.UI_GAMEPLAY_0974), "bag-sort", 1005, 700, 158, 54,
-                () => SortRequested?.Invoke(), !_bagLoading && !_sorting && !_equipBusy && _bag?.Layout != null && _bag.Layout.CanSort && _bag.Layout.BagType == 0, 30);
+                () => SortRequested?.Invoke(), !_bagLoading && !_sorting && !_equipBusy && _bag?.Layout != null && _bag.Layout.CanSort && _bag.Layout.BagType == 0, 30,
+                letteringTextId: _sorting ? UiTextIds.None : UiTextIds.UI_GAMEPLAY_0974);
             // B3 背包/仓库切换与仓库扩容入口（仅仓库 bag_type=1 且容量 < 300 且渠道允许付费时展示扩容按钮）
             bool isWarehouse = _bagType == 1u;
             NativeButton(_body, "ToggleWarehouseBag", isWarehouse ? UiText.Get(UiTextIds.UI_GAMEPLAY_0975) : UiText.Get(UiTextIds.UI_GAMEPLAY_0976), "bag-tab-normal", 1172, 700, 118, 54,
@@ -245,8 +249,8 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             if (item == null)
             {
                 NativeText(_body, UiText.Get(UiTextIds.UI_GAMEPLAY_0990), 1260, 495, 480, 65, 28, Muted, TextAlignmentOptions.Center);
-                NativeButton(_body, "SellItem", UiText.Get(UiTextIds.UI_GAMEPLAY_0991), "bag-button-normal", 1235, 678, 210, 68, null, false, 32);
-                NativeButton(_body, "EquipActionEmpty", UiText.Get(UiTextIds.UI_ATTRIBUTE_0064), "bag-button-primary", 1459, 673, 308, 81, null, false, 37, true);
+                NativeButton(_body, "SellItem", UiText.Get(UiTextIds.UI_GAMEPLAY_0991), "bag-button-normal", 1235, 678, 210, 68, null, false, 32, letteringTextId: UiTextIds.UI_GAMEPLAY_0991);
+                NativeButton(_body, "EquipActionEmpty", UiText.Get(UiTextIds.UI_ATTRIBUTE_0064), "bag-button-primary", 1459, 673, 308, 81, null, false, 37, true, letteringTextId: UiTextIds.UI_ATTRIBUTE_0064);
                 return;
             }
             bool equipment = worn || item.EquipKind != 0;
@@ -304,15 +308,16 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             if (equipment)
             {
                 ulong id = item.ItemId;
-                NativeButton(panel, "SellItem", UiText.Get(UiTextIds.UI_GAMEPLAY_0991), "bag-button-normal", 1235, 678, 210, 68, null, false, 32);
+                NativeButton(panel, "SellItem", UiText.Get(UiTextIds.UI_GAMEPLAY_0991), "bag-button-normal", 1235, 678, 210, 68, null, false, 32, letteringTextId: UiTextIds.UI_GAMEPLAY_0991);
                 NativeHit(panel, "EquipMore", UiText.Get(UiTextIds.UI_ATTRIBUTE_0002), 1694, 248, 66, 34, () => OpenEquipmentActions(id), font: 22);
                 NativeButton(panel, "EquipAction", worn ? UiText.Get(UiTextIds.UI_GAMEPLAY_0714) : UiText.Get(UiTextIds.UI_ATTRIBUTE_0064), "bag-button-primary", 1459, 673, 308, 81,
-                    () => { _equipmentNotice = null; if (worn) UnequipRequested?.Invoke(id); else EquipRequested?.Invoke(id); }, !_equipBusy && !_sorting, 37, true);
+                    () => { _equipmentNotice = null; if (worn) UnequipRequested?.Invoke(id); else EquipRequested?.Invoke(id); }, !_equipBusy && !_sorting, 37, true,
+                    letteringTextId: worn ? UiTextIds.None : UiTextIds.UI_ATTRIBUTE_0064);
                 NativeHit(panel, "EquipShare", UiText.Get(UiTextIds.UI_GAMEPLAY_0317), 1666, 166, 80, 35, () => { var current = FindEquipment(id); if (current != null) EquipmentShareRequested?.Invoke(current.Clone()); }, font: 24);
             }
             else
             {
-                NativeButton(panel, "SellItem", UiText.Get(UiTextIds.UI_GAMEPLAY_0991), "bag-button-normal", 1235, 678, 210, 68, null, false, 32);
+                NativeButton(panel, "SellItem", UiText.Get(UiTextIds.UI_GAMEPLAY_0991), "bag-button-normal", 1235, 678, 210, 68, null, false, 32, letteringTextId: UiTextIds.UI_GAMEPLAY_0991);
                 if (item.ConfigId == MmorpgClient.UI.Ugui.Skills.SkillCraftModels.SealedSkillBookConfigId &&
                     item.SealedSkillBook != null && item.ItemId != 0)
                 {
@@ -346,9 +351,9 @@ namespace MmorpgClient.UI.Ugui.Gameplay
         {
             bool available = _missionFilter == 3;
             NativeButton(_body, "AcceptedMissions", UiText.Get(UiTextIds.UI_GAMEPLAY_0998), available ? "mission-tab" : "mission-tab-selected", 191, 93, 267, 68,
-                () => { _missionFilter = 0; _missionScroll = 1; Render(); }, font: 34, jade: !available);
+                () => { _missionFilter = 0; _missionScroll = 1; Render(); }, font: 34, jade: !available, letteringTextId: UiTextIds.UI_GAMEPLAY_0998);
             NativeButton(_body, "AvailableMissions", UiText.Get(UiTextIds.UI_GAMEPLAY_0999), available ? "mission-tab-selected" : "mission-tab", 457, 93, 264, 68,
-                () => { _missionFilter = 3; _missionScroll = 1; Render(); }, font: 34, jade: available);
+                () => { _missionFilter = 3; _missionScroll = 1; Render(); }, font: 34, jade: available, letteringTextId: UiTextIds.UI_GAMEPLAY_0999);
             NativeHit(_body, "RefreshMissions", UiText.Get(UiTextIds.UI_GAMEPLAY_1000), 1608, 113, 132, 36, Refresh, !_missionLoading && !_missionActionBusy, 22);
             var list = _missions?.Missions.Where(m => (_missionFilter == 0 && (int)m.Status != 0) || (_missionFilter == 1 && (int)m.Status == 1) ||
                 (_missionFilter == 2 && ((int)m.Status == 2 || (int)m.Status == 3)) || (_missionFilter == 3 && (int)m.Status == 0)).OrderBy(m => m.MissionId).ToList() ?? new List<PlayerMissionInfo>();
@@ -384,8 +389,8 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             NativeArt(_body, "mission-badge", badgeX, 127, 126, 52);
             var badgeText = NativeText(_body, MissionStatus(detail.Status), badgeX + 15, 131, 96, 45, 20, Ink, TextAlignmentOptions.Center);
             badgeText.enableAutoSizing = true; badgeText.fontSizeMin = 16; badgeText.fontSizeMax = 20;
-            NativeParagraph(_body, string.IsNullOrWhiteSpace(detail.Description) ? UiText.Get(UiTextIds.UI_GAMEPLAY_1009) : detail.Description, 852, 202, 872, 85, 28, Ink);
-            NativeText(_body, UiText.Get(UiTextIds.UI_GAMEPLAY_1010), 861, 286, 301, 45, 33);
+            NativeParagraph(_body, string.IsNullOrWhiteSpace(detail.Description) ? UiText.Get(UiTextIds.UI_GAMEPLAY_1009) : UiText.ResolveServerText(detail.Description), 852, 202, 872, 85, 28, Ink);
+            NativeText(_body, UiText.Get(UiTextIds.UI_GAMEPLAY_1010), 861, 286, 301, 45, 33, letteringTextId: UiTextIds.UI_GAMEPLAY_1010);
             var objectives = NativeScroll(_body, "MissionObjectivesScroll", 854, 337, 872, 108, 108, _missionObjectiveScroll, p => _missionObjectiveScroll = p);
             float goalY = 0;
             for (int i = 0; i < detail.Objectives.Count; ++i)
@@ -393,7 +398,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                 var goal = detail.Objectives[i];
                 var stateArt = EquipUiSkin.Art(objectives, goal.Completed ? "checkbox_on" : "checkbox_off", 12, goalY + 7, 32, 32, Gold);
                 stateArt.name = "MissionObjectiveState_" + goal.ObjectiveIndex;
-                var goalText = NativeText(objectives, string.IsNullOrWhiteSpace(goal.Description) ? UiText.Format(UiTextIds.UI_GAMEPLAY_1011,(ulong)goal.ObjectiveIndex + 1) : goal.Description, 70, goalY, 610, 54, 29, wrap: true);
+                var goalText = NativeText(objectives, string.IsNullOrWhiteSpace(goal.Description) ? UiText.Format(UiTextIds.UI_GAMEPLAY_1011,(ulong)goal.ObjectiveIndex + 1) : UiText.ResolveServerText(goal.Description), 70, goalY, 610, 54, 29, wrap: true);
                 float goalHeight = Math.Max(54, goalText.GetPreferredValues(goalText.text, 610, float.PositiveInfinity).y + 6);
                 goalText.rectTransform.sizeDelta = new Vector2(610, goalHeight);
                 NativeText(objectives, goal.Target > 0 ? $"{goal.Progress}/{goal.Target}" : goal.Completed ? UiText.Get(UiTextIds.UI_GAMEPLAY_1004) : UiText.Get(UiTextIds.UI_GAMEPLAY_1012), 691, goalY, 166, 50, 28, Ink, TextAlignmentOptions.MidlineRight);
@@ -402,22 +407,23 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             objectives.sizeDelta = new Vector2(872, Math.Max(108, goalY));
             objectives.GetComponentInParent<ScrollRect>().verticalNormalizedPosition = _missionObjectiveScroll;
             if (detail.Objectives.Count == 0) NativeText(objectives, UiText.Get(UiTextIds.UI_GAMEPLAY_1013), 20, 0, 820, 55, 27, Muted);
-            NativeText(_body, UiText.Get(UiTextIds.UI_GAMEPLAY_1014), 862, 455, 300, 44, 33);
+            NativeText(_body, UiText.Get(UiTextIds.UI_GAMEPLAY_1014), 862, 455, 300, 44, 33, letteringTextId: UiTextIds.UI_GAMEPLAY_1014);
             NativeText(_body, detail.RewardId == 0 ? UiText.Get(UiTextIds.UI_GAMEPLAY_1015) : UiText.Get(UiTextIds.UI_GAMEPLAY_1016), 871, 516, 603, 47, 28, Muted);
             string reason = !string.IsNullOrWhiteSpace(_missionError) ? _missionError : _missionActionBusy ? UiText.Get(UiTextIds.UI_GAMEPLAY_0880) :
-                !string.IsNullOrWhiteSpace(detail.UnavailableReason) ? detail.UnavailableReason : detail.CanClaim ? UiText.Get(UiTextIds.UI_GAMEPLAY_1017) : detail.CanAccept ? UiText.Get(UiTextIds.UI_GAMEPLAY_1018) : UiText.Get(UiTextIds.UI_GAMEPLAY_1019);
+                !string.IsNullOrWhiteSpace(detail.UnavailableReason) ? UiText.ResolveServerText(detail.UnavailableReason) : detail.CanClaim ? UiText.Get(UiTextIds.UI_GAMEPLAY_1017) : detail.CanAccept ? UiText.Get(UiTextIds.UI_GAMEPLAY_1018) : UiText.Get(UiTextIds.UI_GAMEPLAY_1019);
             NativeParagraph(_body, reason, 873, 573, 603, 79, 25, !string.IsNullOrWhiteSpace(_missionError) ? QdaoUguiTheme.Html("#9A442D") : Muted);
             bool tracked = _missionTracking.IsTracked(MissionKey(detail));
             var tracking = NativeHit(_body, "TrackMission", "", 858, 687, 210, 50,
                 () => { _missionTracking.Toggle(detail); TrackingChanged?.Invoke(tracked ? null : detail); Render(); }, (int)detail.Status == 1 || (int)detail.Status == 3 || tracked);
             EquipUiSkin.Art(tracking.transform, tracked ? "checkbox_on" : "checkbox_off", 0, 0, 44, 44, Gold).name = "AutoTrackState";
-            NativeText(tracking.transform, tracked ? UiText.Get(UiTextIds.UI_GAMEPLAY_1020) : UiText.Get(UiTextIds.UI_GAMEPLAY_1021), 60, 0, 150, 44, 31);
-            NativeButton(_body, "MissionMap", UiText.Get(UiTextIds.UI_GAMEPLAY_1022), "mission-button-normal", 1190, 678, 264, 71, null, false, 32);
+            NativeText(tracking.transform, tracked ? UiText.Get(UiTextIds.UI_GAMEPLAY_1020) : UiText.Get(UiTextIds.UI_GAMEPLAY_1021), 60, 0, 150, 44, 31, letteringTextId: tracked ? UiTextIds.None : UiTextIds.UI_GAMEPLAY_1021);
+            NativeButton(_body, "MissionMap", UiText.Get(UiTextIds.UI_GAMEPLAY_1022), "mission-button-normal", 1190, 678, 264, 71, null, false, 32, letteringTextId: UiTextIds.UI_GAMEPLAY_1022);
             bool claim = detail.CanClaim || (int)detail.Status == 3;
             bool action = claim || detail.CanAccept || (int)detail.Status == 0;
             NativeButton(_body, "MissionAction", _missionActionBusy ? UiText.Get(UiTextIds.UI_GAMEPLAY_0166) : claim ? UiText.Get(UiTextIds.UI_GAMEPLAY_0908) : action ? UiText.Get(UiTextIds.UI_GAMEPLAY_1023) : UiText.Get(UiTextIds.UI_GAMEPLAY_1024), "mission-button-primary", 1462, 672, 316, 82,
                 () => { if (claim) MissionClaimRequested?.Invoke(detail.Scope, detail.MissionId); else MissionAcceptRequested?.Invoke(detail.Scope, detail.MissionId); },
-                action && !_missionActionBusy && !_missionLoading && (claim ? detail.CanClaim : detail.CanAccept), 36, true);
+                action && !_missionActionBusy && !_missionLoading && (claim ? detail.CanClaim : detail.CanAccept), 36, true,
+                letteringTextId: !_missionActionBusy && !claim && !action ? UiTextIds.UI_GAMEPLAY_1024 : UiTextIds.None);
         }
 
     }

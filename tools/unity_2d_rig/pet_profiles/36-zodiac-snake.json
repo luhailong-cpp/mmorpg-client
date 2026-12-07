@@ -94,7 +94,7 @@
         "parent": "Bone_Pelvis",
         "pos": [
           508.0,
-          842.0
+          836.0
         ],
         "length": 180.0
       },
@@ -138,8 +138,8 @@
         "name": "Bone_Collar",
         "parent": "Bone_CoilUpper",
         "pos": [
-          562.0,
-          594.0
+          564.0,
+          604.0
         ],
         "length": 95.0
       },
@@ -171,7 +171,7 @@
           0.5,
           0.44
         ],
-        "targetHeight": 185,
+        "targetHeight": 198,
         "restAngle": 0.0,
         "offset": [
           0.0,
@@ -246,7 +246,7 @@
           0.5,
           0.65
         ],
-        "targetHeight": 135,
+        "targetHeight": 146,
         "restAngle": 0.0,
         "offset": [
           0.0,

@@ -45,6 +45,9 @@ namespace MmorpgClient.UI.Ugui.Battle
         public static Battle2DRigRenderer TryCreatePet(string petArtKey, RectTransform bodyRect)
             => TryCreateFromPrefab(petArtKey, Qdao2DSkeletalRigCatalog.TryLoadPetPrefab(petArtKey), bodyRect);
 
+        public static Battle2DRigRenderer TryCreateMonster(string monsterRigId, RectTransform bodyRect)
+            => TryCreateFromPrefab(monsterRigId, Qdao2DSkeletalRigCatalog.TryLoadMonsterPrefab(monsterRigId), bodyRect);
+
         private static Battle2DRigRenderer TryCreateFromPrefab(string rigId, GameObject prefab, RectTransform bodyRect)
         {
             if (!Application.isPlaying || bodyRect == null || prefab == null) return null;

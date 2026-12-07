@@ -55,7 +55,7 @@ namespace MmorpgClient.UI.Ugui.Attribute
                 {
                     string kind = source.Kind == 1 ? UiText.Get(UiTextIds.UI_ATTRIBUTE_0064) : source.Kind == 2 ? UiText.Get(UiTextIds.UI_ATTRIBUTE_0065) : source.Kind == 3 ? UiText.Get(UiTextIds.UI_ATTRIBUTE_0066) : UiText.Get(UiTextIds.UI_ATTRIBUTE_0067);
                     string value = Percent(source.Conditional ? source.RawBonusBps : source.EffectiveBonusBps);
-                    string detail = source.Reason;
+                    string detail = UiText.ResolveServerText(source.Reason);
                     if (!source.Conditional && source.RawBonusBps != source.EffectiveBonusBps)
                     {
                         string rawText = UiText.Get(UiTextIds.UI_ATTRIBUTE_0068) + Percent(source.RawBonusBps);
@@ -66,7 +66,7 @@ namespace MmorpgClient.UI.Ugui.Attribute
                         string roundsText = UiText.Get(UiTextIds.GAME_AFKPASS_0014) + Number(source.RemainRounds) + UiText.Get(UiTextIds.UI_ATTRIBUTE_0069);
                         detail = string.IsNullOrEmpty(detail) ? roundsText : roundsText + "；" + detail;
                     }
-                    lines.Add(new SourceLine(kind + " · " + source.Name, value, detail));
+                    lines.Add(new SourceLine(kind + " · " + UiText.ResolveServerText(source.Name), value, detail));
                 }
                 lines.Add(new SourceLine(UiText.Get(UiTextIds.UI_ATTRIBUTE_0070), part.EquipmentCapBps > 0 ? Percent(part.EquipmentCapBps) : Unknown, UiText.Get(UiTextIds.UI_ATTRIBUTE_0071)));
                 if (!part.Complete) lines.Add(new SourceLine(UiText.Get(UiTextIds.UI_ATTRIBUTE_0072), UiText.Get(UiTextIds.UI_ATTRIBUTE_0073)));

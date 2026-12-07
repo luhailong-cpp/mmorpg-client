@@ -61,7 +61,8 @@ try {
     [Environment]::CurrentDirectory = $ProjectPath
     Push-Location $ProjectPath
     try {
-        foreach ($path in @($protobuf, $nunit.FullName, $runtimeDll)) { [Reflection.Assembly]::LoadFrom($path) | Out-Null }
+        $unityCore = $references | Where-Object { [IO.Path]::GetFileName($_) -eq 'UnityEngine.CoreModule.dll' } | Select-Object -First 1
+        foreach ($path in @($protobuf, $nunit.FullName, $unityCore, $runtimeDll) | Where-Object { $_ }) { [Reflection.Assembly]::LoadFrom($path) | Out-Null }
         $assembly = [Reflection.Assembly]::LoadFrom($testsDll)
         # 仅离线执行纯 C# 测试（含 RoleRenameClientTests 的纯 C# 提示回归）；需要 Unity 引擎宿主对象的用例留由 Unity EditMode Runner 执行。
         $fixtureSpecs = @(

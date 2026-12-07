@@ -389,7 +389,8 @@ namespace MmorpgClient.UI.Ugui.TrialJournal
                 ready: _client?.Ready ?? false,
                 requiresReconnect: _client?.RequiresReconnect ?? false,
                 clientStatus: _client?.Status ?? "",
-                statusIsError: _client?.StatusIsError ?? false);
+                statusIsError: _client?.StatusIsError ?? false,
+                lastErrorTipId: _client?.LastErrorTipId ?? 0u);
         }
 
         private void ApplySafeArea()

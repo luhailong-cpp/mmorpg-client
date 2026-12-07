@@ -131,7 +131,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
         public static string SchemeDisplayName(EquipLoadoutSchemeInfo scheme)
         {
             if (scheme == null) return DefaultSchemeName(1u);
-            return string.IsNullOrWhiteSpace(scheme.Name) ? DefaultSchemeName(scheme.SchemeId) : scheme.Name.Trim();
+            return string.IsNullOrWhiteSpace(scheme.Name) ? DefaultSchemeName(scheme.SchemeId) : UiText.ResolveServerText(scheme.Name).Trim();
         }
 
         public static uint EffectiveFreeSchemes(EquipLoadoutSnapshot snapshot)
@@ -230,7 +230,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
         public static string SlotLabel(EquipLoadoutSlotView slot)
         {
             if (slot == null) return string.Empty;
-            if (!string.IsNullOrWhiteSpace(slot.SlotName)) return slot.SlotName;
+            if (!string.IsNullOrWhiteSpace(slot.SlotName)) return UiText.ResolveServerText(slot.SlotName);
             return slot.Slot switch
             {
                 3u => UiText.Get(UiTextIds.GAME_JUBAOZHAI_0131),
@@ -406,7 +406,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             string missing = FormatMissingSlotsNotice(response.MissingSlots, scheme);
             if (!string.IsNullOrEmpty(missing)) sb.Append("；").Append(missing);
             if (response.LinkedNotices != null && response.LinkedNotices.Count > 0)
-                sb.Append("；").Append(string.Join("；", response.LinkedNotices));
+                sb.Append("；").Append(string.Join("；", response.LinkedNotices.Select(n => UiText.ResolveServerText(n))));
             return sb.ToString();
         }
 
@@ -594,7 +594,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                 {
                     var f = formations[i];
                     if (f != null && f.SchemeId == selectedFormationId && !string.IsNullOrWhiteSpace(f.Name))
-                        return f.Name;
+                        return UiText.ResolveServerText(f.Name);
                 }
             }
             return WuxingExpansionModels.FormationName(selectedFormationId);

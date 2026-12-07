@@ -111,8 +111,8 @@
         "name": "Bone_Collar",
         "parent": "Bone_Body",
         "pos": [
-          568.0,
-          622.0
+          586.0,
+          636.0
         ],
         "length": 95.0
       },
@@ -268,9 +268,9 @@
         "order": 60,
         "pivot": [
           0.5,
-          0.65
+          0.78
         ],
-        "targetHeight": 145,
+        "targetHeight": 196,
         "restAngle": 0.0,
         "offset": [
           0.0,

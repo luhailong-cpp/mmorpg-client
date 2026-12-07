@@ -207,21 +207,7 @@ namespace MmorpgClient.Localization
 
             if (raw.StartsWith(WireTableTokenPrefix, StringComparison.Ordinal))
             {
-                string spec = raw.Substring(WireTableTokenPrefix.Length);
-                int c1 = spec.IndexOf(':');
-                int c2 = c1 > 0 ? spec.IndexOf(':', c1 + 1) : -1;
-                if (c1 > 0 && c2 > c1 + 1 && c2 + 1 < spec.Length)
-                {
-                    string tableName = spec.Substring(0, c1);
-                    string rowIdStr = spec.Substring(c1 + 1, c2 - c1 - 1);
-                    string fieldName = spec.Substring(c2 + 1);
-                    if (uint.TryParse(rowIdStr, NumberStyles.None, CultureInfo.InvariantCulture, out uint rowId) &&
-                        TryGetTableText(tableName, rowId, fieldName, out string tableText))
-                    {
-                        return tableText;
-                    }
-                }
-                return raw;
+                return TryResolveTableToken(raw, out string tableText) ? tableText : raw;
             }
 
             string payload = raw.Substring(WireTokenPrefix.Length);
@@ -239,9 +225,41 @@ namespace MmorpgClient.Localization
             var args = new object[parts.Count - 1];
             for (int i = 1; i < parts.Count; i++)
             {
-                args[i - 1] = parts[i];
+                string part = parts[i];
+                if (part.StartsWith(WireTableTokenPrefix, StringComparison.Ordinal) &&
+                    TryResolveTableToken(part, out string resolvedTableArg))
+                {
+                    args[i - 1] = resolvedTableArg;
+                }
+                else
+                {
+                    args[i - 1] = part;
+                }
             }
             return Format(textId, args);
+        }
+
+        private static bool TryResolveTableToken(string token, out string tableText)
+        {
+            tableText = null;
+            if (string.IsNullOrEmpty(token) || !token.StartsWith(WireTableTokenPrefix, StringComparison.Ordinal))
+                return false;
+
+            string spec = token.Substring(WireTableTokenPrefix.Length);
+            int c1 = spec.IndexOf(':');
+            int c2 = c1 > 0 ? spec.IndexOf(':', c1 + 1) : -1;
+            if (c1 > 0 && c2 > c1 + 1 && c2 + 1 < spec.Length)
+            {
+                string tableName = spec.Substring(0, c1);
+                string rowIdStr = spec.Substring(c1 + 1, c2 - c1 - 1);
+                string fieldName = spec.Substring(c2 + 1);
+                if (uint.TryParse(rowIdStr, NumberStyles.None, CultureInfo.InvariantCulture, out uint rowId) &&
+                    TryGetTableText(tableName, rowId, fieldName, out tableText))
+                {
+                    return true;
+                }
+            }
+            return false;
         }
 
         private static List<string> SplitEscapedTokenParts(string payload)

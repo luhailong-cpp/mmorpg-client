@@ -213,7 +213,8 @@ namespace MmorpgClient.Game.PlayerFeatures
                     _lastLoadoutMissingSlots.Clear();
                     _lastLoadoutMissingSlots.AddRange(response.MissingSlots);
                     _lastLoadoutLinkedNotices.Clear();
-                    _lastLoadoutLinkedNotices.AddRange(response.LinkedNotices);
+                    for (int i = 0; i < response.LinkedNotices.Count; ++i)
+                        _lastLoadoutLinkedNotices.Add(UiText.ResolveServerText(response.LinkedNotices[i]));
                     EquipLoadoutError = string.Empty;
                     OnChanged?.Invoke();
                     if (IsCurrent(epoch, playerId)) OnEquipLoadoutSwitched?.Invoke(response);

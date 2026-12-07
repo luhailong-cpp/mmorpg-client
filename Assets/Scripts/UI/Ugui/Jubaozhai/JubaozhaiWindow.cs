@@ -32,8 +32,8 @@ namespace MmorpgClient.UI.Ugui.Jubaozhai
         private readonly Image[] _exactSectionCaptions = new Image[3];
         private readonly Dictionary<JubaozhaiCategory, Button> _categoryButtons = new();
         private readonly Dictionary<JubaozhaiCategory, Image> _exactCategoryCaptions = new(), _exactCategoryIcons = new();
-        private readonly Dictionary<string, Button> _subcategoryButtons = new();
-        private readonly Dictionary<string, Image> _exactSubcategoryCaptions = new(), _exactSubcategoryChecks = new();
+        private readonly Dictionary<uint, Button> _subcategoryButtons = new();
+        private readonly Dictionary<uint, Image> _exactSubcategoryCaptions = new(), _exactSubcategoryChecks = new();
         private readonly Dictionary<string, Button> _rowButtons = new();
         private readonly Dictionary<string, TMP_Text> _remainingLabels = new();
         private IReadOnlyList<JubaozhaiListing> _pageItems = Array.Empty<JubaozhaiListing>();
@@ -115,32 +115,8 @@ namespace MmorpgClient.UI.Ugui.Jubaozhai
             State.Changed += StateChanged; Render();
         }
 
-        private static string OriginalSubcategoryKey(string value)=>value switch
-        {
-            "破军"=>"subcategory-character-0",
-            "玄霄"=>"subcategory-character-1",
-            "逐风"=>"subcategory-character-2",
-            "丹心"=>"subcategory-character-3",
-            "普通"=>"subcategory-pet-0",
-            "灵兽"=>"subcategory-pet-1",
-            "变异"=>"subcategory-pet-2",
-            "神兽"=>"subcategory-pet-3",
-            "元灵"=>"subcategory-pet-4",
-            "其他"=>"subcategory-pet-5",
-            "枪"=>"subcategory-weapon-0",
-            "爪"=>"subcategory-weapon-1",
-            "剑"=>"subcategory-weapon-2",
-            "扇"=>"subcategory-weapon-3",
-            "锤"=>"subcategory-weapon-4",
-            "男帽"=>"subcategory-armor-0",
-            "女帽"=>"subcategory-armor-1",
-            "男衣"=>"subcategory-armor-2",
-            "女衣"=>"subcategory-armor-3",
-            "鞋子"=>"subcategory-armor-4",
-            "神兽召唤令"=>"subcategory-summon-0",
-            "元灵召唤令"=>"subcategory-summon-1",
-            _=>null
-        };
+        private static bool UseChineseExactLettering =>
+            string.Equals(UiText.CurrentLanguage, UiLanguageCatalog.ZhCn, StringComparison.OrdinalIgnoreCase);
 
         private static Image ExactArt(UnityEngine.Transform parent, string key, float x, float y, float w, float h)
         {
@@ -241,13 +217,21 @@ namespace MmorpgClient.UI.Ugui.Jubaozhai
             }
             foreach (var pair in _subcategoryButtons)
             {
-                bool active = State.Subcategory == pair.Key;
+                bool active = State.SubcategoryCode == pair.Key;
                 Select(pair.Value, active, "tab_normal", "tab_selected");
-                SetButtonLabel(pair.Value, pair.Key.Length == 0 ? UiText.Get(UiTextIds.UI_BATTLE_0091) : pair.Key);
-                if(_exactSubcategoryCaptions.TryGetValue(pair.Key,out var sourceCaption))
+                string label = pair.Key == 0u ? UiText.Get(UiTextIds.UI_BATTLE_0091) : JubaozhaiCatalog.SubcategoryLabel(State.Category, pair.Key);
+                SetButtonLabel(pair.Value, label);
+                if (UseChineseExactLettering && _exactSubcategoryCaptions.TryGetValue(pair.Key, out var sourceCaption))
                 {
-                    pair.Value.GetComponentInChildren<TMP_Text>().color=Color.clear;sourceCaption.color=active?Cream:Ink;
-                    if(_exactSubcategoryChecks.TryGetValue(pair.Key,out var sourceCheck))sourceCheck.gameObject.SetActive(active);
+                    pair.Value.GetComponentInChildren<TMP_Text>().color = Color.clear;
+                    sourceCaption.gameObject.SetActive(true);
+                    sourceCaption.color = active ? Cream : Ink;
+                    if (_exactSubcategoryChecks.TryGetValue(pair.Key, out var sourceCheck)) sourceCheck.gameObject.SetActive(active);
+                }
+                else
+                {
+                    if (_exactSubcategoryCaptions.TryGetValue(pair.Key, out var hiddenCaption)) hiddenCaption.gameObject.SetActive(false);
+                    if (_exactSubcategoryChecks.TryGetValue(pair.Key, out var hiddenCheck)) hiddenCheck.gameObject.SetActive(false);
                 }
             }
             if (!_search.isFocused) _search.SetTextWithoutNotify(State.Search);
@@ -296,7 +280,7 @@ namespace MmorpgClient.UI.Ugui.Jubaozhai
             {
                 var captured = category;
                 var button = Button(_categoryContent, "Category_" + captured, JubaozhaiCatalog.CategoryName(captured), 0, y, 263, 50,
-                    () => { if (State.Category == captured) State.SetSubcategory(""); else State.SetCategory(captured); }, key: "tab_normal", fontSize: 29);
+                    () => { if (State.Category == captured) State.SetSubcategoryCode(0u); else State.SetCategory(captured); }, key: "tab_normal", fontSize: 29);
                 var label = button.GetComponentInChildren<TMP_Text>(); label.alignment = TextAlignmentOptions.MidlineLeft;
                 label.rectTransform.anchoredPosition = new Vector2(65, 0); label.rectTransform.sizeDelta = new Vector2(151, 50);
                 string originalCategoryKey=captured.ToString().ToLowerInvariant();
@@ -306,21 +290,22 @@ namespace MmorpgClient.UI.Ugui.Jubaozhai
                 _categoryButtons.Add(captured, button);
                 if (State.Category == captured) selectedY = y;
                 y += categoryStep;
-                if (State.Category != captured || JubaozhaiCatalog.SubcategoriesFor(captured).Count == 0) continue;
+                if (State.Category != captured || JubaozhaiCatalog.SubcategoryDefsFor(captured).Count == 0) continue;
                 // Clicking the active category selects all its subcategories, as in the approved design.
                 if(captured==JubaozhaiCategory.Weapon)y+=2;
                 float subStep=captured==JubaozhaiCategory.Pet?39:captured==JubaozhaiCategory.Weapon||captured==JubaozhaiCategory.Armor?40:46;
                 float subHeight=captured==JubaozhaiCategory.Pet?38:captured==JubaozhaiCategory.Weapon||captured==JubaozhaiCategory.Armor?40:43;
-                foreach (var subcategory in JubaozhaiCatalog.SubcategoriesFor(captured))
+                foreach (var def in JubaozhaiCatalog.SubcategoryDefsFor(captured))
                 {
-                    string value = subcategory;
-                    _subcategoryButtons[value] = Button(_categoryContent, "Subcategory_" + value, value, 7, y, 249, subHeight, () => State.SetSubcategory(value), key: "tab_normal", fontSize: 26);
-                    string sourceKey=OriginalSubcategoryKey(value);
-                    if(sourceKey!=null)
+                    uint code = def.Code;
+                    string labelText = def.Label;
+                    _subcategoryButtons[code] = Button(_categoryContent, "Subcategory_" + labelText, labelText, 7, y, 249, subHeight, () => State.SetSubcategoryCode(code), key: "tab_normal", fontSize: 26);
+                    string sourceKey = def.ExactSpriteKey;
+                    if (sourceKey != null)
                     {
-                        float glyphHeight=captured==JubaozhaiCategory.Character||captured==JubaozhaiCategory.SummoningOrder?35:32;
-                        _exactSubcategoryCaptions[value]=ExactArt(_subcategoryButtons[value].transform,sourceKey,58,4,129,glyphHeight);
-                        _exactSubcategoryChecks[value]=ExactArt(_subcategoryButtons[value].transform,"subcategory-check",207,7,30,27);
+                        float glyphHeight = captured == JubaozhaiCategory.Character || captured == JubaozhaiCategory.SummoningOrder ? 35 : 32;
+                        _exactSubcategoryCaptions[code] = ExactArt(_subcategoryButtons[code].transform, sourceKey, 58, 4, 129, glyphHeight);
+                        _exactSubcategoryChecks[code] = ExactArt(_subcategoryButtons[code].transform, "subcategory-check", 207, 7, 30, 27);
                     }
                     y += subStep;
                 }

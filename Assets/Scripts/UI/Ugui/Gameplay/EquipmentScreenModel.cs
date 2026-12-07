@@ -154,7 +154,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
 
         public static string QualityTierName(uint tier, string serverName = null)
         {
-            if (!string.IsNullOrWhiteSpace(serverName)) return serverName;
+            if (!string.IsNullOrWhiteSpace(serverName)) return UiText.ResolveServerText(serverName);
             return tier switch
             {
                 1 => UiText.Get(UiTextIds.GAME_CORELOOP_0349),
@@ -247,7 +247,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
         public static string FormatForgeMastery(CraftMasteryInfo mastery)
         {
             if (mastery == null || mastery.Tier == 0) return UiText.Get(UiTextIds.UI_GAMEPLAY_0479);
-            string name = string.IsNullOrWhiteSpace(mastery.TierName) ? UiText.Format(UiTextIds.UI_GAMEPLAY_0480,Number(mastery.Tier)) : mastery.TierName;
+            string name = string.IsNullOrWhiteSpace(mastery.TierName) ? UiText.Format(UiTextIds.UI_GAMEPLAY_0480,Number(mastery.Tier)) : UiText.ResolveServerText(mastery.TierName);
             string progress = mastery.NextTierExp == 0 ? UiText.Get(UiTextIds.UI_GAMEPLAY_0481) : $"{Number(mastery.Exp)}/{Number(mastery.NextTierExp)}";
             return UiText.Format(UiTextIds.UI_GAMEPLAY_0482,name,EquipDisplay.FormatSuccessRate(mastery.TopQualityRateBps),progress);
         }

@@ -2759,12 +2759,13 @@ namespace MmorpgClient.UI.Ugui.Battle
             var actor = FindActor(actorId);
             if (actor == null) return UiText.Format(UiTextIds.GAME_BATTLE_0089,actorId);
             if (actor.ActorType == eBattleActorType.BattleActorTypeMonster && actor.CapturePetTableId == 0 &&
-                (string.IsNullOrEmpty(actor.Name) || actor.Name == UiText.Get(UiTextIds.UI_BATTLE_0300)))
+                BattleArtCatalog.IsGenericMonsterName(actor.Name))
             {
                 var trialName = BattleArtCatalog.ResolveMonsterDisplayName(actor.MonsterTableId);
                 if (!string.IsNullOrEmpty(trialName)) return trialName;
             }
-            if (!string.IsNullOrEmpty(actor.Name)) return actor.Name;
+            if (!string.IsNullOrEmpty(actor.Name))
+                return UiText.ResolveServerText(actor.Name, allowLocalizedToken: actor.ActorType != eBattleActorType.BattleActorTypePlayer);
             return actor.ActorType == eBattleActorType.BattleActorTypeMonster
                 ? UiText.Format(UiTextIds.UI_BATTLE_0301,actor.MonsterTableId)
                 : UiText.Format(UiTextIds.COMMON_PLAYER_FALLBACK_FMT,actor.ActorId);
@@ -3333,7 +3334,8 @@ namespace MmorpgClient.UI.Ugui.Battle
                     {
                         if (actor == null || actor.TeamIndex == _myTeam) continue;
                         string roleTag = actor.ActorType == eBattleActorType.BattleActorTypePet ? UiText.Get(UiTextIds.UI_BATTLE_0070) : UiText.Get(UiTextIds.UI_BATTLE_0331);
-                        enemies.Add($"{roleTag}{actor.Name} Lv.{actor.Level}");
+                        string enemyName = UiText.ResolveServerText(actor.Name, allowLocalizedToken: actor.ActorType != eBattleActorType.BattleActorTypePlayer);
+                        enemies.Add($"{roleTag}{enemyName} Lv.{actor.Level}");
                     }
                 }
                 _prepEnemySummaryText.text = enemies.Count > 0 ? string.Join("  ·  ", enemies) : UiText.Get(UiTextIds.UI_BATTLE_0332);

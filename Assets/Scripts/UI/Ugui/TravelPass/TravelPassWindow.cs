@@ -411,7 +411,7 @@ namespace MmorpgClient.UI.Ugui.TravelPass
             }
             if (!snap.Available)
             {
-                string reason = string.IsNullOrWhiteSpace(snap.UnavailableReason) ? UiText.Get(UiTextIds.UI_TRAVELPASS_0019) : snap.UnavailableReason;
+                string reason = string.IsNullOrWhiteSpace(snap.UnavailableReason) ? UiText.Get(UiTextIds.UI_TRAVELPASS_0019) : UiText.ResolveServerText(snap.UnavailableReason);
                 Text(_contentHost, reason, 40f, 120f, viewW - 80f, 90f,
                     30f, Muted, alignment: TextAlignmentOptions.Center).raycastTarget = false;
                 return;

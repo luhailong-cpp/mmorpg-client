@@ -390,7 +390,7 @@ namespace MmorpgClient.UI.Ugui.Attribute
             {
                 if (scheme.SchemeId == _panel.ActiveSchemeId)
                 {
-                    name = scheme.Name;
+                    name = UiText.ResolveServerText(scheme.Name);
                     break;
                 }
             }
@@ -448,16 +448,23 @@ namespace MmorpgClient.UI.Ugui.Attribute
             }
         }
 
-        private AttributePoolInfo FindAttributePool()
+        /// <summary>按基础属性维度 ID（101..104）或池 ID 定位主属性点池，不依赖本地化名称。</summary>
+        public static AttributePoolInfo ResolvePrimaryAttributePool(AttributePanelInfo panel)
         {
-            if (_panel == null) return null;
-            foreach (var pool in _panel.Pools)
-                if (!string.IsNullOrEmpty(pool.Name) && pool.Name.Contains(UiText.Get(UiTextIds.UI_ATTRIBUTE_0031))) return pool;
-            foreach (var pool in _panel.Pools)
-                if (string.IsNullOrEmpty(pool.Name) ||
-                    (!pool.Name.Contains(UiText.Get(UiTextIds.UI_ATTRIBUTE_0032)) && !pool.Name.Contains(UiText.Get(UiTextIds.UI_ATTRIBUTE_0033)))) return pool;
-            return null;
+            if (panel == null || panel.Pools.Count == 0) return null;
+            for (int i = 0; i < panel.Dimensions.Count; i++)
+            {
+                var d = panel.Dimensions[i];
+                if (d == null || d.DimensionId < 101u || d.DimensionId > 104u) continue;
+                for (int j = 0; j < panel.Pools.Count; j++)
+                    if (panel.Pools[j] != null && panel.Pools[j].PoolId == d.PoolId) return panel.Pools[j];
+            }
+            for (int j = 0; j < panel.Pools.Count; j++)
+                if (panel.Pools[j] != null && panel.Pools[j].PoolId == 1u) return panel.Pools[j];
+            return panel.Pools[0];
         }
+
+        private AttributePoolInfo FindAttributePool() => ResolvePrimaryAttributePool(_panel);
 
         private void RefreshTabs()
         {
@@ -699,7 +706,7 @@ namespace MmorpgClient.UI.Ugui.Attribute
                 var scheme = _panel.Schemes[i];
                 uint schemeId = scheme.SchemeId;
                 var option = CharacterAttributeVisuals.Button($"SchemeOption{i}", _schemeDropdown,
-                    0f, i * 84f, w, 80f, scheme.Name, schemeId == _panel.ActiveSchemeId, 30f);
+                    0f, i * 84f, w, 80f, UiText.ResolveServerText(scheme.Name), schemeId == _panel.ActiveSchemeId, 30f);
                 option.Button.onClick.AddListener(() => OnSchemeChosen(schemeId));
                 _schemeOptions.Add(option);
             }

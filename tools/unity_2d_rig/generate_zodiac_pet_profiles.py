@@ -397,11 +397,21 @@ def write_profile(slug: str, data: dict, kind: str) -> None:
 def main() -> None:
     PET_PROFILES_DIR.mkdir(parents=True, exist_ok=True)
 
+    CAST_SEAL_OVERRIDES = {
+        "35-zodiac-dragon-spring": [896.0, 372.0],
+        "42-zodiac-pig": [902.0, 366.0],
+        "42-zodiac-pig-spring": [908.0, 366.0],
+    }
+
     for slug, tail_h in QUADRUPED_ZODIAC:
         layout = copy.deepcopy(QUADRUPED_LAYOUT)
         for p in layout["parts"]:
             if p["id"] == "tail":
                 p["targetHeight"] = tail_h
+        if slug in CAST_SEAL_OVERRIDES:
+            for b in layout["bones"]:
+                if b["name"] == "Bone_CastSeal":
+                    b["pos"] = list(CAST_SEAL_OVERRIDES[slug])
         write_profile(slug, {
             "characterId": slug,
             "psbFilename": f"{slug}_rig.psb",
@@ -418,6 +428,11 @@ def main() -> None:
         }, "zodiac-quadruped")
 
     for slug in DRAGON_ZODIAC:
+        layout = copy.deepcopy(DRAGON_LAYOUT)
+        if slug in CAST_SEAL_OVERRIDES:
+            for b in layout["bones"]:
+                if b["name"] == "Bone_CastSeal":
+                    b["pos"] = list(CAST_SEAL_OVERRIDES[slug])
         write_profile(slug, {
             "characterId": slug,
             "psbFilename": f"{slug}_rig.psb",
@@ -429,7 +444,7 @@ def main() -> None:
                 ["claw_front_near", 0, 0], ["claw_front_far", 1, 0], ["cloud_base", 2, 0],
                 ["claw_back_near", 0, 1], ["claw_back_far", 1, 1], ["collar_mane", 2, 1],
             ],
-            "layout": copy.deepcopy(DRAGON_LAYOUT),
+            "layout": layout,
             "clips": copy.deepcopy(DRAGON_CLIPS),
         }, "zodiac-dragon")
 

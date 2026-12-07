@@ -117,6 +117,7 @@ namespace MmorpgClient.Game.TrialJournal
         public bool RequiresReconnect { get; private set; }
         public string Status { get; private set; } = "";
         public bool StatusIsError { get; private set; }
+        public uint LastErrorTipId { get; private set; }
 
         public bool IsSupported => _messageIds.IsSupported;
         public bool Ready => IsSupported && !_disposed && _net.IsReady && _net.PlayerId != 0;
@@ -344,7 +345,7 @@ namespace MmorpgClient.Game.TrialJournal
                     uint tipId = response.ErrorMessage?.Id ?? 0;
                     if (tipId != 0 || response.Snapshot == null)
                     {
-                        SetInfoStatus(tipId != 0 ? TrialJournalModels.DescribeTip(tipId) : SnapshotUnavailableMessage, true);
+                        SetInfoStatus(tipId != 0 ? TrialJournalModels.DescribeTip(tipId) : SnapshotUnavailableMessage, true, tipId);
                     }
                     else
                     {
@@ -383,7 +384,7 @@ namespace MmorpgClient.Game.TrialJournal
         {
             if (tipId == (uint)common_error.KInvalidParameter) ClientRequestKeys.ReportKeyReused(opName);
             if (tipId == (uint)common_error.KRateLimitExceeded) _nextActionAt = _clock() + MinSnapshotIntervalSeconds;
-            SetStatus(TrialJournalModels.DescribeTip(tipId), true);
+            SetStatus(TrialJournalModels.DescribeTip(tipId), true, tipId);
             if (tipId == (uint)trial_journal_error.KTrialJournalMilestoneAlreadyClaimed
                 || tipId == (uint)trial_journal_error.KTrialJournalMilestoneNotReached
                 || tipId == (uint)trial_journal_error.KTrialJournalVoucherNotEnough)
@@ -400,7 +401,7 @@ namespace MmorpgClient.Game.TrialJournal
             if (!resent && tipId != 0 && tipId != (uint)common_error.KServiceUnavailable)
             {
                 if (tipId == (uint)common_error.KRateLimitExceeded) _nextActionAt = _clock() + MinSnapshotIntervalSeconds;
-                SetStatus(TrialJournalModels.DescribeTip(tipId), true);
+                SetStatus(TrialJournalModels.DescribeTip(tipId), true, tipId);
             }
             else
             {
@@ -453,16 +454,17 @@ namespace MmorpgClient.Game.TrialJournal
             return false;
         }
 
-        private void SetInfoStatus(string message, bool isError)
+        private void SetInfoStatus(string message, bool isError, uint errorTipId = 0u)
         {
             if (RequiresReconnect) return;
-            SetStatus(message, isError);
+            SetStatus(message, isError, errorTipId);
         }
 
-        private void SetStatus(string message, bool isError)
+        private void SetStatus(string message, bool isError, uint errorTipId = 0u)
         {
             Status = message ?? "";
             StatusIsError = isError && Status.Length != 0;
+            LastErrorTipId = StatusIsError ? errorTipId : 0u;
         }
     }
 }

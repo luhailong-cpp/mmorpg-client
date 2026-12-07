@@ -128,7 +128,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             var goals = mission.Objectives.OrderBy(g => g.ObjectiveIndex).ToList();
             if (mission.Status == (PlayerMissionStatus)4)
             {
-                next += Paragraph(card, string.IsNullOrWhiteSpace(mission.UnavailableReason) ? UiText.Get(UiTextIds.UI_GAMEPLAY_1075) : mission.UnavailableReason,
+                next += Paragraph(card, string.IsNullOrWhiteSpace(mission.UnavailableReason) ? UiText.Get(UiTextIds.UI_GAMEPLAY_1075) : UiText.ResolveServerText(mission.UnavailableReason),
                     next, "QuestFailure");
             }
             if (expanded)
@@ -158,7 +158,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
 
         private static float Objective(UnityEngine.Transform card, PlayerMissionInfo mission, MissionObjectiveInfo goal, float y)
         {
-            string description = string.IsNullOrWhiteSpace(goal.Description) ? UiText.Get(UiTextIds.UI_GAMEPLAY_1081) + ((ulong)goal.ObjectiveIndex + 1) : goal.Description;
+            string description = string.IsNullOrWhiteSpace(goal.Description) ? UiText.Get(UiTextIds.UI_GAMEPLAY_1081) + ((ulong)goal.ObjectiveIndex + 1) : UiText.ResolveServerText(goal.Description);
             string count = goal.Target == 0 ? goal.Completed ? UiText.Get(UiTextIds.UI_GAMEPLAY_1004) : UiText.Get(UiTextIds.UI_GAMEPLAY_1012) : $"{goal.Progress}/{goal.Target}";
             return Paragraph(card, (goal.Completed ? UiText.Get(UiTextIds.UI_GAMEPLAY_1082) : "") + description + "  " + count, y,
                 $"QuestObjective_{mission.Scope}_{mission.MissionId}_{goal.ObjectiveIndex}");

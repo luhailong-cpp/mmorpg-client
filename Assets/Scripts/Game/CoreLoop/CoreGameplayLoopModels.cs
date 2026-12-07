@@ -760,7 +760,7 @@ namespace MmorpgClient.Game.CoreLoop
                 string title = TelegraphIntentTitle(t.IntentKind);
                 string statusTag = TelegraphStatusLabel(t.Status);
                 string detail = !string.IsNullOrEmpty(t.Label)
-                    ? t.Label
+                    ? UiText.ResolveServerText(t.Label)
                     : UiText.Format(UiTextIds.GAME_CORELOOP_0077,t.ExecuteRound,title,statusTag);
                 IReadOnlyList<ulong> multiTargets = null;
                 if (t.TargetActorIds != null && t.TargetActorIds.Count > 0)

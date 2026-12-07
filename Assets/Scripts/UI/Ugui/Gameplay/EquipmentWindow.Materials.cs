@@ -78,7 +78,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             Label(_modalLayer, "EquipmentMaterialsTitle", UiText.Get(UiTextIds.UI_GAMEPLAY_0686), 1100, 210, 1800, 100, 66, color: Jade);
             string status = !string.IsNullOrEmpty(_client?.MaterialRewardError) ? _client.MaterialRewardError :
                 pending ? UiText.Get(UiTextIds.UI_GAMEPLAY_0687) : loading ? UiText.Get(UiTextIds.UI_GAMEPLAY_0688) :
-                snapshot == null ? UiText.Get(UiTextIds.UI_GAMEPLAY_0689) : !snapshot.Available ? snapshot.UnavailableReason :
+                snapshot == null ? UiText.Get(UiTextIds.UI_GAMEPLAY_0689) : !snapshot.Available ? UiText.ResolveServerText(snapshot.UnavailableReason) :
                 snapshot.BatchUnits == 0 ? UiText.Get(UiTextIds.UI_GAMEPLAY_0690) :
                 UiText.Format(UiTextIds.UI_GAMEPLAY_0691,snapshot.BatchUnits,snapshot.AvailableUnits);
             Label(_modalLayer, "MaterialChoiceStatus", status, 810, 332, 2350, 108, 42, true, Muted);
@@ -139,7 +139,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                 UiText.Format(UiTextIds.UI_GAMEPLAY_0699,(ulong)_materialCraft + _materialStone,snapshot?.BatchUnits ?? 0), 1210, 1094, 1700, 76, 48, color: Jade);
             string reason = pending ? UiText.Get(UiTextIds.UI_GAMEPLAY_0700) :
                 !string.IsNullOrEmpty(_notice) ? _notice :
-                snapshot?.Available == true && !snapshot.CanClaim ? snapshot.UnavailableReason :
+                snapshot?.Available == true && !snapshot.CanClaim ? UiText.ResolveServerText(snapshot.UnavailableReason) :
                 WriteBlocked ? WriteReason : UiText.Get(UiTextIds.UI_GAMEPLAY_0701) +
                 (snapshot?.WeeklyPhaseActive == true ? UiText.Get(UiTextIds.UI_GAMEPLAY_0702) : string.Empty);
             Label(_modalLayer, "MaterialChoiceReason", reason, 810, 1175, 2350, 90, 36, true, Muted);

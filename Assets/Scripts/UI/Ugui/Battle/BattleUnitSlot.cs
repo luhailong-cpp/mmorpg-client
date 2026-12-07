@@ -89,9 +89,10 @@ namespace MmorpgClient.UI.Ugui.Battle
             _maxMana = state.MaxMana;
 
             bool isMonster = state.ActorType == eBattleActorType.BattleActorTypeMonster;
-            string name = string.IsNullOrEmpty(state.Name)
+            string resolvedName = UiText.ResolveServerText(state.Name, allowLocalizedToken: state.ActorType != eBattleActorType.BattleActorTypePlayer);
+            string name = string.IsNullOrEmpty(resolvedName)
                 ? (isMonster ? UiText.Format(UiTextIds.UI_BATTLE_0301,state.MonsterTableId) : UiText.Format(UiTextIds.COMMON_PLAYER_FALLBACK_FMT,state.ActorId))
-                : state.Name;
+                : resolvedName;
             string selfMark = _isSelf ? "★" : string.Empty;
             string kindMark = isMonster ? UiText.Get(UiTextIds.UI_BATTLE_0446) : UiText.Get(UiTextIds.UI_BATTLE_0331);
             _title.text = $"{selfMark}{kindMark} Lv{state.Level} {name}";

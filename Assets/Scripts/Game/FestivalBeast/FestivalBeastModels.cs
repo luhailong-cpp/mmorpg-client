@@ -152,7 +152,7 @@ namespace MmorpgClient.Game.FestivalBeast
             RequestedAtMs = proto?.RequestedAtMs ?? 0UL;
             AdmittedAtMs = proto?.AdmittedAtMs ?? 0UL;
             RejectTipId = proto?.RejectTipId ?? 0u;
-            RejectReason = proto?.RejectReason ?? string.Empty;
+            RejectReason = UiText.ResolveServerText(proto?.RejectReason);
         }
     }
 
@@ -252,8 +252,8 @@ namespace MmorpgClient.Game.FestivalBeast
             Phase = proto.Phase;
             ActivityInstanceId = proto.ActivityInstanceId;
             ConfigRevision = proto.ConfigRevision;
-            ActivityName = proto.ActivityName ?? string.Empty;
-            BossName = proto.BossName ?? string.Empty;
+            ActivityName = UiText.ResolveServerText(proto.ActivityName);
+            BossName = UiText.ResolveServerText(proto.BossName);
             BannerAssetKey = proto.BannerAssetKey ?? string.Empty;
             IconKey = proto.IconKey ?? string.Empty;
             EffectiveStartAtMs = proto.EffectiveStartAtMs;
@@ -265,7 +265,7 @@ namespace MmorpgClient.Game.FestivalBeast
             RewardDefinitionVersion = proto.RewardDefinitionVersion;
             RewardPetTableId = proto.RewardPetTableId;
             RewardPetModelId = proto.RewardPetModelId;
-            RewardPetName = proto.RewardPetName ?? string.Empty;
+            RewardPetName = UiText.ResolveServerText(proto.RewardPetName);
             HasPermanentEligibility = proto.HasPermanentEligibility;
             EligibilitySourceInstanceId = proto.EligibilitySourceInstanceId;
             EligibilityEarnedAtMs = proto.EligibilityEarnedAtMs;
@@ -276,10 +276,10 @@ namespace MmorpgClient.Game.FestivalBeast
             ClaimRequestId = proto.ClaimRequestId ?? string.Empty;
             CanStartChallenge = proto.CanStartChallenge;
             StartBlockCode = proto.StartBlockCode;
-            StartBlockReason = proto.StartBlockReason ?? string.Empty;
+            StartBlockReason = UiText.ResolveServerText(proto.StartBlockReason);
             CanClaimReward = proto.CanClaimReward;
             ClaimBlockCode = proto.ClaimBlockCode;
-            ClaimBlockReason = proto.ClaimBlockReason ?? string.Empty;
+            ClaimBlockReason = UiText.ResolveServerText(proto.ClaimBlockReason);
             PendingLaunch = proto.PendingLaunch != null
                 ? new FestivalBeastPendingLaunchSnapshot(proto.PendingLaunch)
                 : null;
@@ -460,7 +460,7 @@ namespace MmorpgClient.Game.FestivalBeast
         /// <summary>将服务端 festival_beast_error / pet_error / 通用提示码转为中文提示（禁止手写数字）。</summary>
         public static string DescribeTip(uint tipId, string fallbackReason = null)
         {
-            if (!string.IsNullOrEmpty(fallbackReason)) return fallbackReason;
+            if (!string.IsNullOrEmpty(fallbackReason)) return UiText.ResolveServerText(fallbackReason);
             return tipId switch
             {
                 (uint)global::festival_beast_error.KFestivalBeastNotOpen => UiText.Get(UiTextIds.GAME_FESTIVALBEAST_0023),

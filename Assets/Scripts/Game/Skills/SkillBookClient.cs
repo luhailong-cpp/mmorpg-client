@@ -316,14 +316,15 @@ namespace MmorpgClient.Game.Skills
                 bool rejected = HasTip(response.ErrorMessage);
                 bool exact = !rejected && response.RequestId == sent.RequestId;
                 if (rejected || exact) _pendingSaveLoadout = null;
+                string syncNotice = UiText.ResolveServerText(response.AttributeSyncNotice);
                 string message = rejected
                     ? SkillBookMapper.DescribeTip(UiText.Get(UiTextIds.GAME_SKILLS_0022), response.ErrorMessage)
-                    : !string.IsNullOrEmpty(response.AttributeSyncNotice)
-                        ? response.AttributeSyncNotice
+                    : !string.IsNullOrEmpty(syncNotice)
+                        ? syncNotice
                         : UiText.Format(UiTextIds.GAME_SKILLS_0023,sent.SchemeId);
                 if (!context.Matches(State?.Context))
                 {
-                    completed?.Invoke(exact, exact ? (string.IsNullOrEmpty(response.AttributeSyncNotice) ? null : response.AttributeSyncNotice) : message);
+                    completed?.Invoke(exact, exact ? (string.IsNullOrEmpty(syncNotice) ? null : syncNotice) : message);
                     return;
                 }
                 if (response.State != null && !HasTip(response.State.ErrorMessage))
@@ -334,7 +335,7 @@ namespace MmorpgClient.Game.Skills
                 {
                     PublishError(context, rejected ? message : UiText.Get(UiTextIds.GAME_SKILLS_0024));
                 }
-                completed?.Invoke(exact, exact ? (string.IsNullOrEmpty(response.AttributeSyncNotice) ? null : response.AttributeSyncNotice) : message);
+                completed?.Invoke(exact, exact ? (string.IsNullOrEmpty(syncNotice) ? null : syncNotice) : message);
             });
         }
 
@@ -406,14 +407,15 @@ namespace MmorpgClient.Game.Skills
                 bool rejected = HasTip(response.ErrorMessage);
                 bool exact = !rejected && response.RequestId == sent.RequestId;
                 if (rejected || exact) _pendingSwitchLoadout = null;
+                string syncNotice = UiText.ResolveServerText(response.AttributeSyncNotice);
                 string message = rejected
                     ? SkillBookMapper.DescribeTip(UiText.Get(UiTextIds.GAME_SKILLS_0030), response.ErrorMessage)
-                    : !string.IsNullOrEmpty(response.AttributeSyncNotice)
-                        ? response.AttributeSyncNotice
+                    : !string.IsNullOrEmpty(syncNotice)
+                        ? syncNotice
                         : UiText.Format(UiTextIds.GAME_SKILLS_0031,sent.SchemeId);
                 if (!context.Matches(State?.Context))
                 {
-                    completed?.Invoke(exact, exact ? (string.IsNullOrEmpty(response.AttributeSyncNotice) ? null : response.AttributeSyncNotice) : message);
+                    completed?.Invoke(exact, exact ? (string.IsNullOrEmpty(syncNotice) ? null : syncNotice) : message);
                     return;
                 }
                 if (response.State != null && !HasTip(response.State.ErrorMessage))
@@ -424,7 +426,7 @@ namespace MmorpgClient.Game.Skills
                 {
                     PublishError(context, rejected ? message : UiText.Get(UiTextIds.GAME_SKILLS_0024));
                 }
-                completed?.Invoke(exact, exact ? (string.IsNullOrEmpty(response.AttributeSyncNotice) ? null : response.AttributeSyncNotice) : message);
+                completed?.Invoke(exact, exact ? (string.IsNullOrEmpty(syncNotice) ? null : syncNotice) : message);
             });
         }
 

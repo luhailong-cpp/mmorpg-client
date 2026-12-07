@@ -12,6 +12,7 @@ namespace MmorpgClient.World
     {
         public const string ResourceFolder = "World/Characters/2DRig";
         public const string PetResourceFolder = "World/Pets/2DRig";
+        public const string MonsterResourceFolder = "World/Monsters/2DRig";
 
         /// <summary>全部 32 套四大名著纯 Q 版 2D 骨骼主角外观（16 位基础版 + 16 套春节招财皮肤，零属性纯外观）。</summary>
         public static readonly string[] PureSkeletalCharacterIds =
@@ -116,7 +117,49 @@ namespace MmorpgClient.World
             "wxq_16_sha_wujing",
         };
 
-        /// <summary>全量四风格名著纯 Q 2D 骨骼外观（D3-CRISP 16+16春节、Jade-Q 16、Classic Guofeng 16、Wuxia Jade 16）+ 冰剑少女 2D 骨骼对照版（供天墉城 F6 轮切与验收台同屏展示）。</summary>
+        /// <summary>Wave 3 三国水浒新增 8 位主角 · 风格 1 D3-CRISP HD（带跑步 + 战斗 5 动作）。</summary>
+        public static readonly string[] Wave3D3CharacterIds =
+        {
+            "17_liu_bei", "18_zhang_fei", "19_cao_cao", "20_sun_shangxiang",
+            "21_song_jiang", "22_wu_yong", "23_lu_junyi", "24_yan_qing",
+        };
+
+        /// <summary>Wave 3 三国水浒新增 8 位主角 · 风格 2 Jade-Q 清雅翠玉（带跑步 + 战斗 5 动作）。</summary>
+        public static readonly string[] Wave3JadeQCharacterIds =
+        {
+            "jq_17_liu_bei", "jq_18_zhang_fei", "jq_19_cao_cao", "jq_20_sun_shangxiang",
+            "jq_21_song_jiang", "jq_22_wu_yong", "jq_23_lu_junyi", "jq_24_yan_qing",
+        };
+
+        /// <summary>Wave 3 三国水浒新增 8 位主角 · 风格 3 Classic Guofeng 古韵墨青（带跑步 + 战斗 5 动作）。</summary>
+        public static readonly string[] Wave3ClassicGuofengCharacterIds =
+        {
+            "cg_17_liu_bei", "cg_18_zhang_fei", "cg_19_cao_cao", "cg_20_sun_shangxiang",
+            "cg_21_song_jiang", "cg_22_wu_yong", "cg_23_lu_junyi", "cg_24_yan_qing",
+        };
+
+        /// <summary>Wave 3 三国水浒新增 8 位主角 · 风格 4 Wuxia Jade 武侠青玉（带跑步 + 战斗 5 动作）。</summary>
+        public static readonly string[] Wave3WuxiaJadeCharacterIds =
+        {
+            "wxq_17_liu_bei", "wxq_18_zhang_fei", "wxq_19_cao_cao", "wxq_20_sun_shangxiang",
+            "wxq_21_song_jiang", "wxq_22_wu_yong", "wxq_23_lu_junyi", "wxq_24_yan_qing",
+        };
+
+        /// <summary>Wave 3 三国水浒新增 8 只纯战斗灵宠（仅 idle/attack/cast/hit 4 动作，不含 run）。</summary>
+        public static readonly string[] Wave3BattlePetRigIds =
+        {
+            "43-jueying-horse", "44-zhuahuang-horse", "45-muniu-liuma", "46-nanman-elephant",
+            "47-yushizi-horse", "48-huarong-eagle", "49-shiqian-cat", "50-zhangshun-otter",
+        };
+
+        /// <summary>Wave 3 三国水浒新增 8 只纯战斗怪物/Boss（仅 idle/attack/cast/hit 4 动作，不含 run）。</summary>
+        public static readonly string[] RegisteredMonsterRigIds =
+        {
+            "m01_huangjin_soldier", "m02_zhang_jiao", "m03_dong_zhuo", "m04_hua_xiong",
+            "m05_huangnigang_bandit", "m06_zheng_tu", "m07_lianhuan_cavalry", "m08_fang_la",
+        };
+
+        /// <summary>全量四风格名著纯 Q 2D 骨骼外观（含 Wave 1/2 80 套 + Wave 3 三国水浒 32 套）+ 冰剑少女 2D 骨骼对照版（供天墉城 F6 轮切与验收台同屏展示）。</summary>
         public static readonly string[] RegisteredRigIds = BuildRegisteredRigIds();
 
         /// <summary>全部 22 只纯 Q 灵宠（10 只名著宠 + 12 只十二生肖神兽）× 基础/春节双皮肤（44 套 30fps 2D 骨骼灵宠）。</summary>
@@ -170,31 +213,46 @@ namespace MmorpgClient.World
             "42-zodiac-pig-spring",
         };
 
-        private static readonly HashSet<string> PureSkeletalSet = new(PureSkeletalCharacterIds, StringComparer.Ordinal);
-        private static readonly HashSet<string> JadeQSet = new(JadeQCharacterIds, StringComparer.Ordinal);
-        private static readonly HashSet<string> ClassicGuofengSet = new(ClassicGuofengCharacterIds, StringComparer.Ordinal);
-        private static readonly HashSet<string> WuxiaJadeSet = new(WuxiaJadeCharacterIds, StringComparer.Ordinal);
-        private static readonly HashSet<string> PetRigSet = new(RegisteredPetRigIds, StringComparer.Ordinal);
+        private static readonly HashSet<string> PureSkeletalSet = BuildHashSet(PureSkeletalCharacterIds, Wave3D3CharacterIds);
+        private static readonly HashSet<string> JadeQSet = BuildHashSet(JadeQCharacterIds, Wave3JadeQCharacterIds);
+        private static readonly HashSet<string> ClassicGuofengSet = BuildHashSet(ClassicGuofengCharacterIds, Wave3ClassicGuofengCharacterIds);
+        private static readonly HashSet<string> WuxiaJadeSet = BuildHashSet(WuxiaJadeCharacterIds, Wave3WuxiaJadeCharacterIds);
+        private static readonly HashSet<string> PetRigSet = BuildHashSet(RegisteredPetRigIds, Wave3BattlePetRigIds);
+        private static readonly HashSet<string> MonsterRigSet = new(RegisteredMonsterRigIds, StringComparer.Ordinal);
+        // 预留 MonsterTableId -> 2DRig 映射（等永久 Monster.xlsx 定稿入表后再绑定具体表 ID）
+        private static readonly Dictionary<uint, string> MonsterTableToRigId = new();
+
+        public static readonly string[] AllPureSkeletalCharacterIds = BuildAllPureSkeletalIds();
+
+        private static HashSet<string> BuildHashSet(params string[][] groups)
+        {
+            var set = new HashSet<string>(StringComparer.Ordinal);
+            foreach (var g in groups)
+                foreach (var id in g)
+                    set.Add(id);
+            return set;
+        }
+
+        private static string[] BuildAllPureSkeletalIds()
+        {
+            var list = new List<string>(112);
+            list.AddRange(PureSkeletalCharacterIds);
+            list.AddRange(Wave3D3CharacterIds);
+            list.AddRange(JadeQCharacterIds);
+            list.AddRange(Wave3JadeQCharacterIds);
+            list.AddRange(ClassicGuofengCharacterIds);
+            list.AddRange(Wave3ClassicGuofengCharacterIds);
+            list.AddRange(WuxiaJadeCharacterIds);
+            list.AddRange(Wave3WuxiaJadeCharacterIds);
+            return list.ToArray();
+        }
 
         private static string[] BuildRegisteredRigIds()
         {
-            int len = PureSkeletalCharacterIds.Length
-                + JadeQCharacterIds.Length
-                + ClassicGuofengCharacterIds.Length
-                + WuxiaJadeCharacterIds.Length
-                + 1;
-            var all = new string[len];
-            int offset = 0;
-            Array.Copy(PureSkeletalCharacterIds, 0, all, offset, PureSkeletalCharacterIds.Length);
-            offset += PureSkeletalCharacterIds.Length;
-            Array.Copy(JadeQCharacterIds, 0, all, offset, JadeQCharacterIds.Length);
-            offset += JadeQCharacterIds.Length;
-            Array.Copy(ClassicGuofengCharacterIds, 0, all, offset, ClassicGuofengCharacterIds.Length);
-            offset += ClassicGuofengCharacterIds.Length;
-            Array.Copy(WuxiaJadeCharacterIds, 0, all, offset, WuxiaJadeCharacterIds.Length);
-            offset += WuxiaJadeCharacterIds.Length;
-            all[offset] = "01_ice_sword_girl";
-            return all;
+            var list = new List<string>(AllPureSkeletalCharacterIds.Length + 1);
+            list.AddRange(AllPureSkeletalCharacterIds);
+            list.Add("01_ice_sword_girl");
+            return list.ToArray();
         }
 
         public static string PrefabResourcePath(string characterId)
@@ -205,6 +263,12 @@ namespace MmorpgClient.World
 
         public static string PetPrefabResourcePath(string petArtKey)
             => string.IsNullOrWhiteSpace(petArtKey) ? null : $"{PetResourceFolder}/{petArtKey}_2DRig";
+
+        public static string MonsterPrefabResourcePath(string monsterRigId)
+            => string.IsNullOrWhiteSpace(monsterRigId) ? null : $"{MonsterResourceFolder}/{monsterRigId}_2DRig";
+
+        public static string MonsterPortraitResourcePath(string monsterRigId)
+            => string.IsNullOrWhiteSpace(monsterRigId) ? null : $"{MonsterResourceFolder}/{monsterRigId}_portrait";
 
         /// <summary>
         /// 仅拥有 2D 骨骼动画、不依赖旧 196 帧静态序列图的新角色（覆盖全部 4 套名著纯 Q 风格线及春节招财皮肤）。
@@ -229,6 +293,12 @@ namespace MmorpgClient.World
         public static bool HasPetRig(string petArtKey)
             => !string.IsNullOrWhiteSpace(petArtKey) && PetRigSet.Contains(petArtKey);
 
+        public static bool HasMonsterRig(string monsterRigId)
+            => !string.IsNullOrWhiteSpace(monsterRigId) && MonsterRigSet.Contains(monsterRigId);
+
+        public static bool TryResolveMonsterRigId(uint monsterTableId, out string monsterRigId)
+            => MonsterTableToRigId.TryGetValue(monsterTableId, out monsterRigId) && HasMonsterRig(monsterRigId);
+
         public static GameObject TryLoadPrefab(string characterId)
         {
             var path = PrefabResourcePath(characterId);
@@ -239,6 +309,13 @@ namespace MmorpgClient.World
         {
             if (!HasPetRig(petArtKey)) return null;
             var path = PetPrefabResourcePath(petArtKey);
+            return string.IsNullOrEmpty(path) ? null : Resources.Load<GameObject>(path);
+        }
+
+        public static GameObject TryLoadMonsterPrefab(string monsterRigId)
+        {
+            if (!HasMonsterRig(monsterRigId)) return null;
+            var path = MonsterPrefabResourcePath(monsterRigId);
             return string.IsNullOrEmpty(path) ? null : Resources.Load<GameObject>(path);
         }
 
@@ -326,6 +403,54 @@ namespace MmorpgClient.World
                 case "wxq_14_li_kui": return "青侠·李逵";
                 case "wxq_15_erlangshen": return "青侠·二郎神";
                 case "wxq_16_sha_wujing": return "青侠·沙悟净";
+                case "17_liu_bei": return "刘备";
+                case "18_zhang_fei": return "张飞";
+                case "19_cao_cao": return "曹操";
+                case "20_sun_shangxiang": return "孙尚香";
+                case "21_song_jiang": return "宋江";
+                case "22_wu_yong": return "吴用";
+                case "23_lu_junyi": return "卢俊义";
+                case "24_yan_qing": return "燕青";
+                case "jq_17_liu_bei": return "翠韵·刘备";
+                case "jq_18_zhang_fei": return "翠韵·张飞";
+                case "jq_19_cao_cao": return "翠韵·曹操";
+                case "jq_20_sun_shangxiang": return "翠韵·孙尚香";
+                case "jq_21_song_jiang": return "翠韵·宋江";
+                case "jq_22_wu_yong": return "翠韵·吴用";
+                case "jq_23_lu_junyi": return "翠韵·卢俊义";
+                case "jq_24_yan_qing": return "翠韵·燕青";
+                case "cg_17_liu_bei": return "古韵·刘备";
+                case "cg_18_zhang_fei": return "古韵·张飞";
+                case "cg_19_cao_cao": return "古韵·曹操";
+                case "cg_20_sun_shangxiang": return "古韵·孙尚香";
+                case "cg_21_song_jiang": return "古韵·宋江";
+                case "cg_22_wu_yong": return "古韵·吴用";
+                case "cg_23_lu_junyi": return "古韵·卢俊义";
+                case "cg_24_yan_qing": return "古韵·燕青";
+                case "wxq_17_liu_bei": return "青侠·刘备";
+                case "wxq_18_zhang_fei": return "青侠·张飞";
+                case "wxq_19_cao_cao": return "青侠·曹操";
+                case "wxq_20_sun_shangxiang": return "青侠·孙尚香";
+                case "wxq_21_song_jiang": return "青侠·宋江";
+                case "wxq_22_wu_yong": return "青侠·吴用";
+                case "wxq_23_lu_junyi": return "青侠·卢俊义";
+                case "wxq_24_yan_qing": return "青侠·燕青";
+                case "43-jueying-horse": return "绝影";
+                case "44-zhuahuang-horse": return "爪黄飞电";
+                case "45-muniu-liuma": return "木牛流马";
+                case "46-nanman-elephant": return "南蛮白象";
+                case "47-yushizi-horse": return "照夜玉狮子";
+                case "48-huarong-eagle": return "花荣小金雕";
+                case "49-shiqian-cat": return "时迁锦狸猫";
+                case "50-zhangshun-otter": return "浪里小水獭";
+                case "m01_huangjin_soldier": return "黄巾力士";
+                case "m02_zhang_jiao": return "天公将军·张角";
+                case "m03_dong_zhuo": return "西凉霸主·董卓";
+                case "m04_hua_xiong": return "骁将·华雄";
+                case "m05_huangnigang_bandit": return "黄泥冈山贼喽啰";
+                case "m06_zheng_tu": return "镇关西·郑屠";
+                case "m07_lianhuan_cavalry": return "铁甲连环兵";
+                case "m08_fang_la": return "江南霸主·方腊";
                 case "01_ice_sword_girl": return "冰剑少女";
                 default: return QdaoCharacterCatalog.Find(characterId)?.Name ?? characterId;
             }

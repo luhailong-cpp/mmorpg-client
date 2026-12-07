@@ -1240,7 +1240,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 8cd8fbe76eb8de841ae6f97ad18e031b, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::MmorpgClient.World.Qdao2DSkeletalActorController
+  m_EditorClassIdentifier: MmorpgClient::MmorpgClient.World.Qdao2DSkeletalActorController
   _animator: {fileID: 4596316513908325004}
   _rigFlipRoot: {fileID: 6828074612718923386}
   _headRenderer: {fileID: 8664345051192886885}

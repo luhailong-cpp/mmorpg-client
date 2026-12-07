@@ -738,7 +738,7 @@ namespace MmorpgClient.Game.PlayerFeatures
                     if (activity.MissionScope == scope && activity.MissionId == missionId && activity.CanParticipate) { allowed = true; break; }
             if (missionId == 0 || !allowed)
             {
-                FailMissions(!string.IsNullOrWhiteSpace(mission?.UnavailableReason) ? mission.UnavailableReason :
+                FailMissions(!string.IsNullOrWhiteSpace(mission?.UnavailableReason) ? UiText.ResolveServerText(mission.UnavailableReason) :
                     claim ? UiText.Get(UiTextIds.GAME_PLAYERFEATURES_0085) : UiText.Get(UiTextIds.GAME_PLAYERFEATURES_0086));
                 return;
             }

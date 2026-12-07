@@ -91,7 +91,8 @@ namespace MmorpgClient.Game.TrialJournal
             string clientStatus,
             bool statusIsError,
             TrialJournalNavTab activeTab,
-            uint selectedEntryId)
+            uint selectedEntryId,
+            uint lastErrorTipId = 0u)
         {
             var view = new TrialJournalUiView();
             bool hasSnapshot = snapshot != null && snapshot.Available;
@@ -135,7 +136,7 @@ namespace MmorpgClient.Game.TrialJournal
             bool anyLitOrRecorded = snapshot.TotalPermanentLitSeals > 0
                 || (seasonChapter != null && seasonChapter.LitSealCount > 0)
                 || HasAnyRecord(snapshot);
-            bool isBagFull = statusIsError && !string.IsNullOrEmpty(clientStatus) && clientStatus.Contains(UiText.Get(UiTextIds.GAME_TRIALJOURNAL_0088));
+            bool isBagFull = statusIsError && lastErrorTipId == (uint)trial_journal_error.KTrialJournalBagFull;
             bool isRuleRevision = selectedEntry != null && selectedEntry.HasLegacyRecordOnly;
             bool isSeasonTab = activeTab == TrialJournalNavTab.Seasonal && seasonChapter != null;
 

@@ -587,12 +587,14 @@ namespace MmorpgClient.UI.Ugui.Battle
                 ResolveAppearance();
             }
 
-            string name = string.IsNullOrEmpty(state.Name)
+            bool allowNameToken = state.ActorType != eBattleActorType.BattleActorTypePlayer;
+            string resolvedActorName = UiText.ResolveServerText(state.Name, allowLocalizedToken: allowNameToken);
+            string name = string.IsNullOrEmpty(resolvedActorName)
                 ? (IsMonster ? UiText.Format(UiTextIds.UI_BATTLE_0301,state.MonsterTableId) : IsPet ? UiText.Format(UiTextIds.UI_BATTLE_0511,state.PetTableId) : UiText.Format(UiTextIds.COMMON_PLAYER_FALLBACK_FMT,state.ActorId))
-                : state.Name;
+                : resolvedActorName;
             if (IsMonster && state.CapturePetTableId != 0)
                 name = MmorpgClient.World.QdaoPetCatalog.Resolve(state.CapturePetTableId)?.displayName ?? name;
-            else if (IsMonster && (string.IsNullOrEmpty(state.Name) || state.Name == UiText.Get(UiTextIds.UI_BATTLE_0300)))
+            else if (IsMonster && BattleArtCatalog.IsGenericMonsterName(state.Name))
                 name = BattleArtCatalog.ResolveMonsterDisplayName(state.MonsterTableId) ?? name;
             _name.text = IsSelf ? $"★{name}" : name;
             _name.color = NameColor(IsMonster);
@@ -1409,18 +1411,24 @@ namespace MmorpgClient.UI.Ugui.Battle
                 MmorpgClient.World.Qdao2DSkeletalRigCatalog.IsPureSkeletalCharacter(CharacterId);
             bool wantPetRig = Application.isPlaying && UsesPetArt &&
                 MmorpgClient.World.Qdao2DSkeletalRigCatalog.HasPetRig(CharacterId);
-            if (wantCharacterRig || wantPetRig)
+            string monsterRigId = null;
+            bool wantMonsterRig = Application.isPlaying && UsesMonsterArt &&
+                MmorpgClient.World.Qdao2DSkeletalRigCatalog.TryResolveMonsterRigId(MonsterTableId, out monsterRigId);
+            if (wantCharacterRig || wantPetRig || wantMonsterRig)
             {
-                if (_skeletalRig == null || _skeletalRig.CharacterId != CharacterId)
+                string rigKey = wantMonsterRig ? monsterRigId : CharacterId;
+                if (_skeletalRig == null || _skeletalRig.CharacterId != rigKey)
                 {
                     _skeletalRig?.Dispose();
-                    _skeletalRig = wantPetRig
-                        ? Battle2DRigRenderer.TryCreatePet(CharacterId, _bodyRect)
-                        : Battle2DRigRenderer.TryCreate(CharacterId, _bodyRect);
+                    _skeletalRig = wantMonsterRig
+                        ? Battle2DRigRenderer.TryCreateMonster(monsterRigId, _bodyRect)
+                        : wantPetRig
+                            ? Battle2DRigRenderer.TryCreatePet(CharacterId, _bodyRect)
+                            : Battle2DRigRenderer.TryCreate(CharacterId, _bodyRect);
                 }
                 if (_skeletalRig != null)
                 {
-                    _renderedCharacterId = CharacterId;
+                    _renderedCharacterId = rigKey;
                     _bodyHeight = PlayerHeight;
                     _mirrored = false;
                     _bodyBaseY = -GroundY - PlayerHeight * 0.06f;

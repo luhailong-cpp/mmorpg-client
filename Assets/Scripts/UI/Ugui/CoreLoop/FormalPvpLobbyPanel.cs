@@ -310,7 +310,7 @@ namespace MmorpgClient.UI.Ugui.CoreLoop
             var seasonSnap = _game.Season?.Snapshot;
             var seal = SeasonModels.FindEquippedSeal(seasonSnap);
             string affixName = seasonSnap?.WeeklyAffix != null && !string.IsNullOrWhiteSpace(seasonSnap.WeeklyAffix.Name)
-                ? seasonSnap.WeeklyAffix.Name
+                ? UiText.ResolveServerText(seasonSnap.WeeklyAffix.Name)
                 : SeasonModels.DescribeWeeklyAffixShort(seasonSnap?.WeeklyAffix?.AffixId ?? 0u);
             string sealSummary = seal != null
                 ? (string.IsNullOrEmpty(affixName) ? UiText.Get(UiTextIds.UI_CORELOOP_0162) + seal.Name : UiText.Format(UiTextIds.UI_CORELOOP_0163,seal.Name,affixName))

@@ -32,7 +32,7 @@ namespace MmorpgClient.UI.Ugui.Skills
         {
             string title = isScroll ? UiText.Get(UiTextIds.UI_SKILLS_0055) : UiText.Get(UiTextIds.UI_SKILLS_0056);
             if (mastery == null || mastery.Tier == 0) return UiText.Format(UiTextIds.UI_SKILLS_0057,title);
-            string tierName = string.IsNullOrWhiteSpace(mastery.TierName) ? UiText.Format(UiTextIds.UI_GAMEPLAY_0480,mastery.Tier) : mastery.TierName;
+            string tierName = string.IsNullOrWhiteSpace(mastery.TierName) ? UiText.Format(UiTextIds.UI_GAMEPLAY_0480,mastery.Tier) : UiText.ResolveServerText(mastery.TierName);
             string rateLabel = isScroll ? UiText.Get(UiTextIds.UI_SKILLS_0058) : UiText.Get(UiTextIds.UI_SKILLS_0059);
             string progress = mastery.NextTierExp == 0 ? UiText.Get(UiTextIds.UI_GAMEPLAY_0481) : $"{mastery.Exp}/{mastery.NextTierExp}";
             return $"{title} · {tierName}（{rateLabel} {EquipDisplay.FormatSuccessRate(mastery.BonusRateBps)} · {progress}）";

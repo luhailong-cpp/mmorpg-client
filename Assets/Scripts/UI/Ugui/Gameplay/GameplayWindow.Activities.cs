@@ -93,14 +93,14 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             {
                 if (!ActivitySnapshotUsable) return _activityLoading ? UiText.Get(UiTextIds.UI_GAMEPLAY_0871) : UiText.Get(UiTextIds.UI_GAMEPLAY_0872);
                 if (activity.HasClaimableReward) return UiText.Get(UiTextIds.UI_GAMEPLAY_0873);
-                if (!string.IsNullOrWhiteSpace(activity.UnavailableReason)) return activity.UnavailableReason;
+                if (!string.IsNullOrWhiteSpace(activity.UnavailableReason)) return UiText.ResolveServerText(activity.UnavailableReason);
                 return (int)activity.Status == 2 ? UiText.Get(UiTextIds.UI_GAMEPLAY_0874) : UiText.Get(UiTextIds.UI_GAMEPLAY_0875);
             }
             if (IsTravelPassActivity(activity))
             {
                 if (!ActivitySnapshotUsable) return _activityLoading ? UiText.Get(UiTextIds.UI_GAMEPLAY_0871) : UiText.Get(UiTextIds.UI_GAMEPLAY_0872);
                 if (activity.HasClaimableReward) return UiText.Get(UiTextIds.UI_GAMEPLAY_0876);
-                if (!string.IsNullOrWhiteSpace(activity.UnavailableReason)) return activity.UnavailableReason;
+                if (!string.IsNullOrWhiteSpace(activity.UnavailableReason)) return UiText.ResolveServerText(activity.UnavailableReason);
                 return UiText.Get(UiTextIds.UI_GAMEPLAY_0877);
             }
             if (IsAppearanceShowcaseActivity(activity))
@@ -117,7 +117,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             if (_missionActionBusy) return UiText.Get(UiTextIds.UI_GAMEPLAY_0880);
             if (!ActivitySnapshotUsable) return _activityLoading ? UiText.Get(UiTextIds.UI_GAMEPLAY_0871) : UiText.Get(UiTextIds.UI_GAMEPLAY_0872);
             if (mission != null) return mission.CanClaim ? UiText.Get(UiTextIds.UI_GAMEPLAY_0881) : MissionStatus(mission.Status);
-            if (!string.IsNullOrWhiteSpace(activity.UnavailableReason)) return activity.UnavailableReason;
+            if (!string.IsNullOrWhiteSpace(activity.UnavailableReason)) return UiText.ResolveServerText(activity.UnavailableReason);
             if ((int)activity.EntryKind != 1 || activity.MissionId == 0) return UiText.Get(UiTextIds.UI_GAMEPLAY_0882);
             if (_missionLoading || _missions == null) return _missionLoading ? UiText.Get(UiTextIds.UI_GAMEPLAY_0883) : UiText.Get(UiTextIds.UI_GAMEPLAY_0884);
             if (activity.CompletionCountKnown && activity.CompletionLimit != 0 && activity.CompletedCount >= activity.CompletionLimit) return UiText.Get(UiTextIds.UI_GAMEPLAY_0885);
@@ -180,8 +180,8 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             UiText.Get(UiTextIds.UI_GAMEPLAY_0889) + activity.CompletedCount + "/" + (activity.CompletionLimit == 0 ? "—" : activity.CompletionLimit.ToString());
         private static string ActivityRewardText(IEnumerable<PlayerActivityRewardItem> rewards)
         {
-            var list = rewards?.Select(r => (string.IsNullOrWhiteSpace(r.Name) ? UiText.Get(UiTextIds.GAME_MAIL_0009) + r.ItemConfigId : r.Name) + " ×" + r.Count +
-                (string.IsNullOrWhiteSpace(r.BindingDescription) ? string.Empty : "（" + r.BindingDescription + "）")).ToArray();
+            var list = rewards?.Select(r => (string.IsNullOrWhiteSpace(r.Name) ? UiText.Get(UiTextIds.GAME_MAIL_0009) + r.ItemConfigId : UiText.ResolveServerText(r.Name)) + " ×" + r.Count +
+                (string.IsNullOrWhiteSpace(r.BindingDescription) ? string.Empty : "（" + UiText.ResolveServerText(r.BindingDescription) + "）")).ToArray();
             return list == null || list.Length == 0 ? UiText.Get(UiTextIds.UI_GAMEPLAY_0890) : string.Join("、", list);
         }
 
@@ -189,16 +189,16 @@ namespace MmorpgClient.UI.Ugui.Gameplay
         {
             // Original four large navigation plaques stay at their approved positions. The current
             // protocol has welfare rather than festival metadata; all six real filters live in Tools.
-            string[] categories = { UiText.Get(UiTextIds.UI_GAMEPLAY_0891), UiText.Get(UiTextIds.UI_GAMEPLAY_0892), UiText.Get(UiTextIds.UI_GAMEPLAY_0893), UiText.Get(UiTextIds.UI_GAMEPLAY_0894) };
+            uint[] categoryIds = { UiTextIds.UI_GAMEPLAY_0891, UiTextIds.UI_GAMEPLAY_0892, UiTextIds.UI_GAMEPLAY_0893, UiTextIds.UI_GAMEPLAY_0894 };
             string[] icons = { "activity-menu-scroll", "activity-menu-taiji", "activity-menu-hourglass", "activity-menu-lantern" };
             int[] filters = { -1, 1, 2, -2 };
-            for (int i = 0; i < categories.Length; ++i)
+            for (int i = 0; i < categoryIds.Length; ++i)
             {
                 int category = filters[i]; bool selected = _activityCategory == category;
                 var button = NativeButton(_body, "ActivityPrimary_" + i, "", selected ? "activity-nav-selected" : "activity-nav",
                     166, 96 + i * 109, 319, 104, () => SetActivityFilters(category, _activityRewardFilter), category != -2);
                 NativeArt(button.transform, icons[i], 26, 15, 80, 81);
-                NativeText(button.transform, categories[i], 108, 18, 175, 65, 32, selected ? Cream : Ink, TextAlignmentOptions.Center);
+                NativeText(button.transform, UiText.Get(categoryIds[i]), 108, 18, 175, 65, 32, selected ? Cream : Ink, TextAlignmentOptions.Center, letteringTextId: categoryIds[i]);
                 if (selected) NativeArt(button.transform, "activity-selected-circle", 258, 30, 48, 48).name = "ActivitySelectionMark";
             }
             string heading = _activityCategory switch { 0 => UiText.Get(UiTextIds.UI_GAMEPLAY_0895), 1 => UiText.Get(UiTextIds.UI_GAMEPLAY_0892), 2 => UiText.Get(UiTextIds.UI_GAMEPLAY_0893), 3 => UiText.Get(UiTextIds.UI_GAMEPLAY_0896), 4 => UiText.Get(UiTextIds.GAME_FESTIVALBEAST_0120), 5 => UiText.Get(UiTextIds.UI_GAMEPLAY_0897), _ => UiText.Get(UiTextIds.UI_GAMEPLAY_0891) };
@@ -260,7 +260,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                 () => { _activityDetails = activity.ActivityId; Render(); }, font: 22);
             var mission = ActivityMission(activity);
             bool importantReason = !string.IsNullOrWhiteSpace(_missionError) || _missionActionBusy || !string.IsNullOrWhiteSpace(activity.UnavailableReason);
-            string summary = importantReason ? ActivityReason(activity, mission) : string.IsNullOrWhiteSpace(activity.Description) ? ActivityReason(activity, mission) : activity.Description;
+            string summary = importantReason ? ActivityReason(activity, mission) : string.IsNullOrWhiteSpace(activity.Description) ? ActivityReason(activity, mission) : UiText.ResolveServerText(activity.Description);
             NativeText(card, summary, 201, 129, 190, 64, 24, !string.IsNullOrWhiteSpace(_missionError) ? QdaoUguiTheme.Html("#9A442D") : Ink, wrap: true).overflowMode = TextOverflowModes.Ellipsis;
             NativeArt(card, "activity-progress-label", 44, 216, 55, 29);
             // Activity completion counts are authoritative. Mission objective progress is a separate fact.
@@ -288,8 +288,10 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                 : isAppearance ? UiText.Get(UiTextIds.UI_GAMEPLAY_0910)
                 : isSpiritShop ? UiText.Get(UiTextIds.UI_GAMEPLAY_0911)
                 : (_missionActionBusy ? UiText.Get(UiTextIds.UI_GAMEPLAY_0166) : mission != null ? UiText.Get(UiTextIds.UI_GAMEPLAY_0912) : UiText.Get(UiTextIds.UI_GAMEPLAY_0913));
+            bool isJoinAction = !isFestival && !isTravelPass && !isAppearance && !isSpiritShop && !_missionActionBusy && mission == null;
             NativeButton(card, "ActivityAction_" + activity.ActivityId, actionText,
-                "activity-button", 41, 412, 327, 66, () => UseActivity(activity.ActivityId), CanUseActivity(activity, mission), 32, true);
+                "activity-button", 41, 412, 327, 66, () => UseActivity(activity.ActivityId), CanUseActivity(activity, mission), 32, true,
+                letteringTextId: isJoinAction ? UiTextIds.UI_GAMEPLAY_0913 : UiTextIds.None);
         }
 
         private void RenderActivityTools()
@@ -386,8 +388,8 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                 _activityPreferences.CanSave && !string.IsNullOrWhiteSpace(activity.DefinitionKey), 25);
             NativeHit(panel, "CloseActivityDetails_" + activity.ActivityId, UiText.Get(UiTextIds.UI_FESTIVALBEAST_0013), 1050, 22, 163, 49,
                 () => { _activityDetails = 0; Render(); }, font: 25);
-            string description = string.IsNullOrWhiteSpace(activity.Description) ? UiText.Get(UiTextIds.UI_GAMEPLAY_0936) : activity.Description;
-            string period = string.IsNullOrWhiteSpace(activity.CompletionPeriod) ? UiText.Get(UiTextIds.UI_GAMEPLAY_0937) : activity.CompletionPeriod;
+            string description = string.IsNullOrWhiteSpace(activity.Description) ? UiText.Get(UiTextIds.UI_GAMEPLAY_0936) : UiText.ResolveServerText(activity.Description);
+            string period = string.IsNullOrWhiteSpace(activity.CompletionPeriod) ? UiText.Get(UiTextIds.UI_GAMEPLAY_0937) : UiText.ResolveServerText(activity.CompletionPeriod);
             string details = ActivitySchedule(activity) + "\n" + ActivityCounts(activity) + " · " + period + "\n" +
                 (_activities?.Vitality?.Available == true ? UiText.Get(UiTextIds.UI_GAMEPLAY_0938) + activity.VitalityPoints : UiText.Get(UiTextIds.UI_GAMEPLAY_0939)) + UiText.Get(UiTextIds.UI_GAMEPLAY_0940) + ActivityRewardText(activity.Rewards) + "\n\n" + description;
             NativeParagraph(panel, details, 33, 120, 1166, 230, 26);
@@ -421,7 +423,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             fill.type = Image.Type.Sliced; fill.preserveAspect = false; fill.pixelsPerUnitMultiplier = 1f; fill.enabled = ratio > 0;
             if (!available)
             {
-                string unavailable = vitality == null || string.IsNullOrEmpty(vitality.UnavailableReason) ? UiText.Get(UiTextIds.UI_GAMEPLAY_0945) : vitality.UnavailableReason;
+                string unavailable = vitality == null || string.IsNullOrEmpty(vitality.UnavailableReason) ? UiText.Get(UiTextIds.UI_GAMEPLAY_0945) : UiText.ResolveServerText(vitality.UnavailableReason);
                 NativeText(_body, unavailable, 799, 737, 650, 26, 18, Muted);
                 string[] art = { "activity-chest-inactive-purple", "activity-chest-inactive-purple", "activity-chest-inactive-red", "activity-chest-inactive-red-last" };
                 float[] x = { 946, 1094, 1237, 1376 };
@@ -445,7 +447,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                 }
             }
             NativeButton(_body, "ActivityCalendar", UiText.Get(UiTextIds.UI_GAMEPLAY_0949), "bag-button-normal", 1564, 684, 194, 66,
-                () => { _activityTools = false; _activityUtility = 2; Render(); }, _activities != null, 32);
+                () => { _activityTools = false; _activityUtility = 2; Render(); }, _activities != null, 32, letteringTextId: UiTextIds.UI_GAMEPLAY_0949);
         }
 
         private void RenderActivityClaimConfirmation()
@@ -460,7 +462,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             var panel = ActivityPanel(_body, "ActivityClaimConfirmation", 750, 245, 780, 329);
             NativeText(panel, reward.RequiredPoints + UiText.Get(UiTextIds.UI_GAMEPLAY_0950), 28, 19, 723, 52, 34);
             NativeParagraph(panel, ActivityRewardText(reward.Items), 28, 86, 723, 109, 25);
-            string reason = reward.Claimed ? (reward.Durable ? UiText.Get(UiTextIds.UI_GAMEPLAY_0951) : UiText.Get(UiTextIds.UI_GAMEPLAY_0952)) : !reward.CanClaim ? reward.UnavailableReason : string.Empty;
+            string reason = reward.Claimed ? (reward.Durable ? UiText.Get(UiTextIds.UI_GAMEPLAY_0951) : UiText.Get(UiTextIds.UI_GAMEPLAY_0952)) : !reward.CanClaim ? UiText.ResolveServerText(reward.UnavailableReason) : string.Empty;
             NativeText(panel, reason, 28, 203, 723, 39, 22, Muted);
             uint rule = vitality.RuleId, threshold = reward.ThresholdId;
             ulong period = vitality.PeriodId, revision = vitality.ConfigurationRevision;
@@ -490,7 +492,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             {
                 var activity = source[i];
                 NativeText(content, ActivityName(activity), 6, i * 105, 398, 39, 28);
-                NativeText(content, _activityUtility == 1 ? ActivityCounts(activity) + " · " + (string.IsNullOrEmpty(activity.CompletionPeriod) ? UiText.Get(UiTextIds.UI_GAMEPLAY_0955) : activity.CompletionPeriod) : ActivitySchedule(activity),
+                NativeText(content, _activityUtility == 1 ? ActivityCounts(activity) + " · " + (string.IsNullOrEmpty(activity.CompletionPeriod) ? UiText.Get(UiTextIds.UI_GAMEPLAY_0955) : UiText.ResolveServerText(activity.CompletionPeriod)) : ActivitySchedule(activity),
                     408, i * 105, 754, 92, 25, Muted, wrap: true);
             }
             if (source.Count == 0) NativeText(content, UiText.Get(UiTextIds.UI_GAMEPLAY_0956), 20, 77, 1100, 55, 29, Muted, TextAlignmentOptions.Center);

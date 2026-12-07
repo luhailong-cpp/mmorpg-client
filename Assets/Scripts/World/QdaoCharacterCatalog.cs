@@ -594,12 +594,16 @@ namespace MmorpgClient.World
             new("22_lidazui_hair_waiter_saber_boy", UiText.Get(UiTextIds.WORLD_QDAOCHARACTERCATALOG_0019), true),
         });
         private static Definition[] OriginalEntries => __OriginalEntriesLocCache.Value;
+        private static readonly UiLocalizationCache<IReadOnlyList<Definition>> __OriginalAllLocCache =
+            new UiLocalizationCache<IReadOnlyList<Definition>>(() => Array.AsReadOnly(OriginalEntries));
         /// <summary>Original identities from restored commit 9adcf929; the second hero PNG is an alias, not a 24th identity.</summary>
-        public static IReadOnlyList<Definition> OriginalAll { get; } = Array.AsReadOnly(OriginalEntries);
+        public static IReadOnlyList<Definition> OriginalAll => __OriginalAllLocCache.Value;
 
+        private static readonly UiLocalizationCache<IReadOnlyList<Definition>> __RetainedOriginalAllLocCache =
+            new UiLocalizationCache<IReadOnlyList<Definition>>(() => Array.AsReadOnly(
+                Array.FindAll(OriginalEntries, entry => IsRetainedOriginal(entry.Id))));
         /// <summary>The previously delivered artwork roster, including identities already saved on old roles.</summary>
-        public static IReadOnlyList<Definition> RetainedOriginalAll { get; } = Array.AsReadOnly(
-            Array.FindAll(OriginalEntries, entry => IsRetainedOriginal(entry.Id)));
+        public static IReadOnlyList<Definition> RetainedOriginalAll => __RetainedOriginalAllLocCache.Value;
 
         public static bool IsRetainedOriginal(string id)
             => id == "00_reference_topright_boy" || id == "01_ice_sword_girl" ||
@@ -611,19 +615,23 @@ namespace MmorpgClient.World
                id == "15_water_dragon_scholar_boy" ||
                id == "20_star_formation_master_girl";
 
+        private static readonly UiLocalizationCache<IReadOnlyList<Definition>> __CreationOriginalAllLocCache =
+            new UiLocalizationCache<IReadOnlyList<Definition>>(() => Array.AsReadOnly(
+                Array.FindAll(OriginalEntries, entry => IsCreatableAppearance(entry.Id))));
         /// <summary>The two starter identities released for the current creation flow.</summary>
-        public static IReadOnlyList<Definition> CreationOriginalAll { get; } = Array.AsReadOnly(
-            Array.FindAll(OriginalEntries, entry => IsCreatableAppearance(entry.Id)));
+        public static IReadOnlyList<Definition> CreationOriginalAll => __CreationOriginalAllLocCache.Value;
 
         /// <summary>建角仅开放 2 名免费初始形象，其余现役形象通过游戏内永久收藏衣柜解锁。</summary>
         public static bool IsCreatableAppearance(string id)
             => id == "00_reference_topright_boy" || id == "01_ice_sword_girl";
 
-        private static readonly Definition[] SkeletalEntries = BuildSkeletalEntries();
+        private static readonly UiLocalizationCache<Definition[]> __SkeletalEntriesLocCache =
+            new UiLocalizationCache<Definition[]>(BuildSkeletalEntries);
+        private static Definition[] SkeletalEntries => __SkeletalEntriesLocCache.Value;
 
         private static Definition[] BuildSkeletalEntries()
         {
-            var ids = Qdao2DSkeletalRigCatalog.PureSkeletalCharacterIds;
+            var ids = Qdao2DSkeletalRigCatalog.AllPureSkeletalCharacterIds;
             var entries = new Definition[ids.Length];
             for (int i = 0; i < ids.Length; i++)
                 entries[i] = new Definition(ids[i], Qdao2DSkeletalRigCatalog.ResolveDisplayName(ids[i]));
@@ -651,7 +659,9 @@ namespace MmorpgClient.World
             return result.AsReadOnly();
         }
 
-        public static IReadOnlyList<Definition> All { get; } = Array.AsReadOnly(Entries);
+        private static readonly UiLocalizationCache<IReadOnlyList<Definition>> __AllLocCache =
+            new UiLocalizationCache<IReadOnlyList<Definition>>(() => Array.AsReadOnly(Entries));
+        public static IReadOnlyList<Definition> All => __AllLocCache.Value;
         private static readonly Dictionary<string, Sprite> Portraits = new();
         private static readonly Dictionary<Sprite, int> CreationPortraitLeases = new();
         // Existing UI callers have no release contract. Preserve their sprite and texture for

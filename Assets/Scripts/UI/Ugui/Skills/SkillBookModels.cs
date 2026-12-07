@@ -432,7 +432,7 @@ namespace MmorpgClient.UI.Ugui.Skills
             _storedAttributes.Clear();
 
             var scheme = loadout?.FindScheme(schemeId);
-            Name = !string.IsNullOrEmpty(scheme?.Name) ? scheme.Name : SkillLoadoutView.DefaultSchemeName(schemeId);
+            Name = !string.IsNullOrEmpty(scheme?.Name) ? UiText.ResolveServerText(scheme.Name) : SkillLoadoutView.DefaultSchemeName(schemeId);
             RoleTag = scheme?.RoleTag ?? 0;
             AttributeTotalPoints = scheme?.AttributeTotalPoints ?? 0u;
             foreach (uint dim in SkillBuildTemplates.AllDimensions)
@@ -686,9 +686,17 @@ namespace MmorpgClient.UI.Ugui.Skills
             (string.IsNullOrEmpty(iconResource) ? "UI/Skills/" + id : iconResource);
         public string KindLabel => !string.IsNullOrEmpty(originLabel) ? originLabel :
             IsPassive ? UiText.Get(UiTextIds.UI_ATTRIBUTE_0065) : IsObstacle ? UiText.Get(UiTextIds.UI_BATTLE_0176) : IsSupport ? UiText.Get(UiTextIds.GAME_BATTLE_0167) : UiText.Get(UiTextIds.UI_SKILLS_0050);
-        public bool IsObstacle => category == UiText.Get(UiTextIds.UI_BATTLE_0176) || category == "obstacle" || category == "control" ||
+        // 按稳定配表/协议分类码与 actionTags 位掩码判定，不依赖当前 UI 本地化文本。
+        public bool IsObstacle =>
+            string.Equals(category, "obstacle", StringComparison.OrdinalIgnoreCase) ||
+            string.Equals(category, "control", StringComparison.OrdinalIgnoreCase) ||
+            string.Equals(category, "障碍", StringComparison.Ordinal) ||
             !IsPassive && (actionTags & 16u) != 0 && (actionTags & 3u) == 0;
-        public bool IsSupport => category == UiText.Get(UiTextIds.GAME_BATTLE_0167) || category == "support" || category == UiText.Get(UiTextIds.UI_SKILLS_0051) ||
+        public bool IsSupport =>
+            string.Equals(category, "support", StringComparison.OrdinalIgnoreCase) ||
+            string.Equals(category, "heal", StringComparison.OrdinalIgnoreCase) ||
+            string.Equals(category, "辅助", StringComparison.Ordinal) ||
+            string.Equals(category, "治疗", StringComparison.Ordinal) ||
             !IsPassive && (actionTags & 12u) != 0;
         public string TargetLabel => IsPassive || targetTeam == "self" ? UiText.Get(UiTextIds.UI_SKILLS_0052) :
             targetTeam == "ally" ? UiText.Get(UiTextIds.UI_SKILLS_0053) : targetTeam == "enemy" ? UiText.Get(UiTextIds.UI_SKILLS_0054) : "—";

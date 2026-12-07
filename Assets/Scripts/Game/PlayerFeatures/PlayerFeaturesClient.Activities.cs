@@ -55,7 +55,7 @@ namespace MmorpgClient.Game.PlayerFeatures
                     if (entry.ThresholdId == thresholdId) { reward = entry; break; }
             if (snapshot == null || !snapshot.Available || snapshot.RuleId != ruleId || snapshot.PeriodId != periodId
                 || snapshot.ConfigurationRevision != configurationRevision || reward == null || !reward.CanClaim)
-            { ActivityRewardFailure(reward?.UnavailableReason ?? snapshot?.UnavailableReason ?? UiText.Get(UiTextIds.GAME_PLAYERFEATURES_0016)); return; }
+            { ActivityRewardFailure(UiText.ResolveServerText(reward?.UnavailableReason ?? snapshot?.UnavailableReason) is string resolved && !string.IsNullOrEmpty(resolved) ? resolved : UiText.Get(UiTextIds.GAME_PLAYERFEATURES_0016)); return; }
             if (ActivityRewardRecovery == null) { ActivityRewardFailure(UiText.Get(UiTextIds.GAME_PLAYERFEATURES_0017)); return; }
 
             var request = new ClaimActivityVitalityRewardRequest

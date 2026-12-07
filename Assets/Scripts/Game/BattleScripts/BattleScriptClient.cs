@@ -329,7 +329,7 @@ namespace MmorpgClient.Game.BattleScripts
                 BattleScriptReviewState.BattleScriptReviewPending => UiText.Get(UiTextIds.GAME_BATTLESCRIPTS_0013),
                 BattleScriptReviewState.BattleScriptReviewApproved => UiText.Get(UiTextIds.GAME_BATTLESCRIPTS_0014),
                 BattleScriptReviewState.BattleScriptReviewRejected => string.IsNullOrWhiteSpace(view.RejectReason)
-                    ? UiText.Get(UiTextIds.GAME_BATTLESCRIPTS_0015) : UiText.Get(UiTextIds.GAME_BATTLESCRIPTS_0016) + view.RejectReason,
+                    ? UiText.Get(UiTextIds.GAME_BATTLESCRIPTS_0015) : UiText.Get(UiTextIds.GAME_BATTLESCRIPTS_0016) + UiText.ResolveServerText(view.RejectReason),
                 _ => "",
             };
             if (view.ApprovedRevision != 0 && view.ApprovedRevision != view.Revision)

@@ -144,7 +144,7 @@ namespace MmorpgClient.Game.Skills
                 {
                     SchemeId = scheme.SchemeId,
                     Name = !string.IsNullOrEmpty(scheme.Name)
-                        ? scheme.Name
+                        ? UiText.ResolveServerText(scheme.Name)
                         : Ui.SkillLoadoutView.DefaultSchemeName(scheme.SchemeId),
                     RoleTag = scheme.RoleTag,
                     AttributeRemaining = scheme.AttributeRemaining,

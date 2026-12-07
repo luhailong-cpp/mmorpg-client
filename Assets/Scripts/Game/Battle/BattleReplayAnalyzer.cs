@@ -459,14 +459,15 @@ namespace MmorpgClient.Game.Battle
             {
                 if (actor == null || actor.ActorId == 0) continue;
                 bool isPet = actor.ActorType == eBattleActorType.BattleActorTypePet || actor.OwnerPlayerId != 0;
+                string actorName = UiText.ResolveServerText(actor.Name, allowLocalizedToken: actor.ActorType != eBattleActorType.BattleActorTypePlayer);
                 if (!byId.TryGetValue(actor.ActorId, out var stats))
                 {
                     byId[actor.ActorId] = new BattleReplayActorStats(
-                        actor.ActorId, actor.OwnerPlayerId, actor.TeamIndex, actor.Name, actor.ClassId, isPet);
+                        actor.ActorId, actor.OwnerPlayerId, actor.TeamIndex, actorName, actor.ClassId, isPet);
                 }
                 else
                 {
-                    if (!string.IsNullOrWhiteSpace(actor.Name)) stats.Name = actor.Name;
+                    if (!string.IsNullOrWhiteSpace(actorName)) stats.Name = actorName;
                     if (actor.ClassId != 0) stats.ClassId = actor.ClassId;
                 }
             }

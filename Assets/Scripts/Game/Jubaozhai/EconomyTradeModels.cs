@@ -494,16 +494,38 @@ namespace MmorpgClient.Game.Jubaozhai
         });
         public static string[] TabTitles => __TabTitlesLocCache.Value;
 
+        private static readonly Dictionary<ulong, OfficialShopTab> SkuTabById = new Dictionary<ulong, OfficialShopTab>();
+
+        /// <summary>按稳定 SKU ID 注册商城分栏映射（优先级高于标题兜底）。</summary>
+        public static void RegisterSkuTab(ulong skuId, OfficialShopTab tab)
+        {
+            if (skuId != 0UL) SkuTabById[skuId] = tab;
+        }
+
+        public static void ClearRegisteredSkuTabs() => SkuTabById.Clear();
+
         public static OfficialShopTab ClassifySku(OfficialSkuView sku)
         {
-            string title = (sku?.Title ?? string.Empty).Trim();
-            if (title.Contains(UiText.Get(UiTextIds.GAME_JUBAOZHAI_0070)) || title.Contains(UiText.Get(UiTextIds.GAME_JUBAOZHAI_0071)) || title.Contains(UiText.Get(UiTextIds.GAME_JUBAOZHAI_0072)))
+            if (sku == null) return OfficialShopTab.ArtisanSupport;
+            if (sku.SkuId != 0UL && SkuTabById.TryGetValue(sku.SkuId, out var mapped))
+                return mapped;
+            // shortcut: OfficialSkuView proto 暂未下发 category/sku_type/item_id 字段，此处按语言无关关键词兜底；待服务端补齐字段后改纯枚举判定。
+            string title = (sku.Title ?? string.Empty).Trim();
+            if (ContainsAnyIgnoreCase(title, "轻享卡", "月卡", "挂机卡", "light card", "monthly card", "afk card"))
                 return OfficialShopTab.LightCard;
-            if (title.Contains(UiText.Get(UiTextIds.GAME_JUBAOZHAI_0073)) || title.Contains(UiText.Get(UiTextIds.GAME_JUBAOZHAI_0074)) || title.Contains(UiText.Get(UiTextIds.GAME_JUBAOZHAI_0075)) || title.Contains(UiText.Get(UiTextIds.GAME_JUBAOZHAI_0076)))
+            if (ContainsAnyIgnoreCase(title, "外观", "衣柜", "时装", "形象", "wardrobe", "appearance", "costume", "outfit", "skin"))
                 return OfficialShopTab.PermanentWardrobe;
-            if (title.Contains(UiText.Get(UiTextIds.GAME_JUBAOZHAI_0077)) || title.Contains(UiText.Get(UiTextIds.GAME_JUBAOZHAI_0078)) || title.Contains(UiText.Get(UiTextIds.GAME_JUBAOZHAI_0079)))
+            if (ContainsAnyIgnoreCase(title, "追赶", "礼匣", "首套", "catch-up", "catchup", "bundle", "starter"))
                 return OfficialShopTab.CatchupBundle;
             return OfficialShopTab.ArtisanSupport;
+        }
+
+        private static bool ContainsAnyIgnoreCase(string text, params string[] tokens)
+        {
+            if (string.IsNullOrEmpty(text)) return false;
+            for (int i = 0; i < tokens.Length; i++)
+                if (text.IndexOf(tokens[i], StringComparison.OrdinalIgnoreCase) >= 0) return true;
+            return false;
         }
 
         /// <summary>
@@ -774,10 +796,26 @@ namespace MmorpgClient.Game.Jubaozhai
             return UiText.Format(UiTextIds.GAME_JUBAOZHAI_0094,minutes,seconds);
         }
 
+        private static readonly HashSet<ulong> UnsealTalismanSkuIds = new HashSet<ulong>();
+
+        /// <summary>按稳定 SKU ID 注册解封剥离符商品（优先级高于标题兜底）。</summary>
+        public static void RegisterUnsealTalismanSkuId(ulong skuId)
+        {
+            if (skuId != 0UL) UnsealTalismanSkuIds.Add(skuId);
+        }
+
+        public static void ClearUnsealTalismanSkuIds() => UnsealTalismanSkuIds.Clear();
+
         public static bool IsUnsealTalismanSku(OfficialSkuView sku)
         {
-            string title = sku?.Title ?? string.Empty;
-            return title.Contains(UiText.Get(UiTextIds.GAME_JUBAOZHAI_0095)) || title.Contains(UiText.Get(UiTextIds.GAME_JUBAOZHAI_0096));
+            if (sku == null) return false;
+            if (sku.SkuId != 0UL && UnsealTalismanSkuIds.Contains(sku.SkuId))
+                return true;
+            // shortcut: OfficialSkuView proto 暂未下发 item_config_id/sku_type 字段，此处按语言无关关键词兜底；待服务端补齐字段后改纯 ID/类型判定。
+            string title = sku.Title ?? string.Empty;
+            return title.IndexOf("解封", StringComparison.OrdinalIgnoreCase) >= 0
+                || title.IndexOf("剥离", StringComparison.OrdinalIgnoreCase) >= 0
+                || title.IndexOf("unseal", StringComparison.OrdinalIgnoreCase) >= 0;
         }
 
         public static bool IsSkuRowHighlighted(OfficialSkuView sku, ulong selectedSkuId, int rowIndex)

@@ -31,6 +31,9 @@ namespace MmorpgClient.Editor.Unity2DRig
         public const string PetRigArtBaseRoot = "Assets/Art/Pets/2DRig";
         public const string PetPrefabOutputFolder = "Assets/Prefabs/World/Pets";
         public const string ResourcesPetPrefabOutputFolder = "Assets/Resources/World/Pets/2DRig";
+        public const string MonsterRigArtBaseRoot = "Assets/Art/Monsters/2DRig";
+        public const string MonsterPrefabOutputFolder = "Assets/Prefabs/World/Monsters";
+        public const string ResourcesMonsterPrefabOutputFolder = "Assets/Resources/World/Monsters/2DRig";
 
 #pragma warning disable 0649
         [Serializable]
@@ -203,11 +206,57 @@ namespace MmorpgClient.Editor.Unity2DRig
                 "四风格同屏对照（每行同角色 4 风格：D3-CRISP / Jade-Q / Classic Guofeng / Wuxia Jade）");
         }
 
+        private static readonly string[] Wave3FourStyleCompareIds =
+        {
+            "17_liu_bei", "jq_17_liu_bei", "cg_17_liu_bei", "wxq_17_liu_bei",
+            "18_zhang_fei", "jq_18_zhang_fei", "cg_18_zhang_fei", "wxq_18_zhang_fei",
+            "19_cao_cao", "jq_19_cao_cao", "cg_19_cao_cao", "wxq_19_cao_cao",
+            "20_sun_shangxiang", "jq_20_sun_shangxiang", "cg_20_sun_shangxiang", "wxq_20_sun_shangxiang",
+            "21_song_jiang", "jq_21_song_jiang", "cg_21_song_jiang", "wxq_21_song_jiang",
+            "22_wu_yong", "jq_22_wu_yong", "cg_22_wu_yong", "wxq_22_wu_yong",
+            "23_lu_junyi", "jq_23_lu_junyi", "cg_23_lu_junyi", "wxq_23_lu_junyi",
+            "24_yan_qing", "jq_24_yan_qing", "cg_24_yan_qing", "wxq_24_yan_qing",
+        };
+
+        [MenuItem("Tools/Qdao/2D Rig/Showcase/6. Wave 3 三国水浒主角 四风格同屏对照 (8角×4风格=32套 · 含跑步)")]
+        public static void OpenWave3HeroesShowcaseMenu()
+        {
+            OpenShowcaseSceneForIds(
+                "Assets/Scenes/World/Qdao2DRigShowcase_Wave3_Heroes.unity",
+                Wave3FourStyleCompareIds,
+                8,
+                "Wave 3 三国水浒主角四风格对照（32 套 · 含 30fps 跑步与战斗 5 动作）",
+                PrefabOutputFolder);
+        }
+
+        [MenuItem("Tools/Qdao/2D Rig/Showcase/7. Wave 3 三国水浒灵宠 战斗验收 (8宠 · 纯战斗4动作)")]
+        public static void OpenWave3PetsShowcaseMenu()
+        {
+            OpenShowcaseSceneForIds(
+                "Assets/Scenes/World/Qdao2DRigShowcase_Wave3_Pets.unity",
+                Qdao2DSkeletalRigCatalog.Wave3BattlePetRigIds,
+                4,
+                "Wave 3 三国水浒灵宠战斗验收（8 只 · idle/attack/cast/hit 4 动作）",
+                PetPrefabOutputFolder);
+        }
+
+        [MenuItem("Tools/Qdao/2D Rig/Showcase/8. Wave 3 三国水浒怪物Boss 战斗验收 (8怪 · 纯战斗4动作)")]
+        public static void OpenWave3MonstersShowcaseMenu()
+        {
+            OpenShowcaseSceneForIds(
+                "Assets/Scenes/World/Qdao2DRigShowcase_Wave3_Monsters.unity",
+                Qdao2DSkeletalRigCatalog.RegisteredMonsterRigIds,
+                4,
+                "Wave 3 三国水浒怪物与 Boss 战斗验收（8 只 · idle/attack/cast/hit 4 动作）",
+                MonsterPrefabOutputFolder);
+        }
+
         private static void OpenShowcaseSceneForIds(
             string showcaseScenePath,
             IReadOnlyList<string> preferredOrder,
             int colsPerRow,
-            string title)
+            string title,
+            string prefabFolder = PrefabOutputFolder)
         {
             EnsureFolder("Assets/Scenes/World");
             var scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
@@ -216,7 +265,7 @@ namespace MmorpgClient.Editor.Unity2DRig
             var loadedPrefabs = new List<(string id, GameObject prefab)>();
             foreach (var id in preferredOrder)
             {
-                var prefab = AssetDatabase.LoadAssetAtPath<GameObject>($"{PrefabOutputFolder}/{id}_2DRig.prefab");
+                var prefab = AssetDatabase.LoadAssetAtPath<GameObject>($"{prefabFolder}/{id}_2DRig.prefab");
                 if (prefab != null) loadedPrefabs.Add((id, prefab));
             }
 
@@ -320,6 +369,7 @@ namespace MmorpgClient.Editor.Unity2DRig
         {
             BuildAllCharacterRigs();
             BuildAllPetRigs();
+            BuildAllMonsterRigs();
         }
 
         [MenuItem("Tools/Qdao/2D Rig/Build All Pet 2D Skeletal Rigs (30fps)")]
@@ -328,11 +378,20 @@ namespace MmorpgClient.Editor.Unity2DRig
             BuildAllPetRigs();
         }
 
+        [MenuItem("Tools/Qdao/2D Rig/Build All Monster 2D Skeletal Rigs (30fps)")]
+        public static void BuildAllMonstersMenu()
+        {
+            BuildAllMonsterRigs();
+        }
+
         public static List<GameObject> BuildAllCharacterRigs()
             => BuildAllRigsUnder(RigArtBaseRoot, PrefabOutputFolder, ResourcesPrefabOutputFolder, "character");
 
         public static List<GameObject> BuildAllPetRigs()
             => BuildAllRigsUnder(PetRigArtBaseRoot, PetPrefabOutputFolder, ResourcesPetPrefabOutputFolder, "pet");
+
+        public static List<GameObject> BuildAllMonsterRigs()
+            => BuildAllRigsUnder(MonsterRigArtBaseRoot, MonsterPrefabOutputFolder, ResourcesMonsterPrefabOutputFolder, "monster");
 
         private static List<GameObject> BuildAllRigsUnder(
             string artBaseRoot,
@@ -367,6 +426,9 @@ namespace MmorpgClient.Editor.Unity2DRig
 
         public static GameObject BuildPetRig(string petId)
             => BuildRigFromRoot(petId, PetRigArtBaseRoot, PetPrefabOutputFolder, ResourcesPetPrefabOutputFolder);
+
+        public static GameObject BuildMonsterRig(string monsterId)
+            => BuildRigFromRoot(monsterId, MonsterRigArtBaseRoot, MonsterPrefabOutputFolder, ResourcesMonsterPrefabOutputFolder);
 
         private static GameObject BuildRigFromRoot(
             string characterId,
@@ -693,28 +755,32 @@ namespace MmorpgClient.Editor.Unity2DRig
 
             var sm = controller.layers[0].stateMachine;
             var idle = sm.AddState("Idle", new Vector3(240f, 120f, 0f));
-            var run = sm.AddState("Run", new Vector3(520f, 120f, 0f));
+            bool hasRun = clips.TryGetValue("run", out var runClip) && runClip != null;
+            var run = hasRun ? sm.AddState("Run", new Vector3(520f, 120f, 0f)) : null;
             var attack = sm.AddState("Attack", new Vector3(240f, -20f, 0f));
             var cast = sm.AddState("Cast", new Vector3(480f, -20f, 0f));
             var hit = sm.AddState("Hit", new Vector3(360f, 240f, 0f));
 
             if (clips.TryGetValue("idle", out var idleClip)) idle.motion = idleClip;
-            if (clips.TryGetValue("run", out var runClip)) run.motion = runClip;
+            if (hasRun) run.motion = runClip;
             if (clips.TryGetValue("attack", out var atkClip)) attack.motion = atkClip;
             if (clips.TryGetValue("cast", out var castClip)) cast.motion = castClip;
             if (clips.TryGetValue("hit", out var hitClip)) hit.motion = hitClip;
             sm.defaultState = idle;
 
-            // Idle <-> Run 0.10s 平滑融合
-            var toRun = idle.AddTransition(run);
-            toRun.hasExitTime = false;
-            toRun.duration = 0.10f;
-            toRun.AddCondition(AnimatorConditionMode.If, 0f, "IsMoving");
+            // 仅含跑步曲线的角色/灵宠才建立 Idle <-> Run 0.10s 平滑融合；纯战斗宠/怪保持 4 态零空状态
+            if (hasRun)
+            {
+                var toRun = idle.AddTransition(run);
+                toRun.hasExitTime = false;
+                toRun.duration = 0.10f;
+                toRun.AddCondition(AnimatorConditionMode.If, 0f, "IsMoving");
 
-            var toIdle = run.AddTransition(idle);
-            toIdle.hasExitTime = false;
-            toIdle.duration = 0.10f;
-            toIdle.AddCondition(AnimatorConditionMode.IfNot, 0f, "IsMoving");
+                var toIdle = run.AddTransition(idle);
+                toIdle.hasExitTime = false;
+                toIdle.duration = 0.10f;
+                toIdle.AddCondition(AnimatorConditionMode.IfNot, 0f, "IsMoving");
+            }
 
             // AnyState -> Attack / Cast / Hit，播完平滑过渡回 Idle
             BindOneShotTrigger(sm, attack, idle, "TriggerAttack", 0.06f);

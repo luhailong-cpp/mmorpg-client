@@ -11,11 +11,18 @@ using MmorpgClient.Game.Jubaozhai;
 using MmorpgClient.Game.Mail;
 using MmorpgClient.Game.Role;
 using MmorpgClient.Game.Social;
+using MmorpgClient.Game.TrialJournal;
 using MmorpgClient.Localization;
 using MmorpgClient.Localization.Generated;
 using MmorpgClient.Table;
+using MmorpgClient.UI.Ugui.Attribute;
+using MmorpgClient.UI.Ugui.Battle;
+using MmorpgClient.UI.Ugui.Gameplay;
+using MmorpgClient.UI.Ugui.Skills;
+using MmorpgClient.World;
 using NUnit.Framework;
 using System.Text.RegularExpressions;
+using Trade;
 
 namespace MmorpgClient.Tests.EditMode.Localization
 {
@@ -373,6 +380,266 @@ namespace MmorpgClient.Tests.EditMode.Localization
             Assert.That(manifestJson, Does.Contain("\"ui_fallback_count\": 0"));
             Assert.That(manifestJson, Does.Contain("\"tip_fallback_count\": 0"));
             Assert.That(manifestJson, Does.Contain("\"table_fallback_count\": 0"));
+        }
+
+        [Test]
+        public void OfficialShopClassifySkuAndUnsealTalismanWorkInEnglish()
+        {
+            LoadEnglishPack();
+            try
+            {
+                // 服务端仍下发中文标题时，在英文客户端下分类与解封符判定不得失效
+                Assert.That(OfficialShopCatalogModel.ClassifySku(new OfficialSkuView { SkuId = 1UL, Title = "仙途轻享卡（30天）" }),
+                    Is.EqualTo(OfficialShopTab.LightCard));
+                Assert.That(OfficialShopCatalogModel.ClassifySku(new OfficialSkuView { SkuId = 2UL, Title = "永久外观 · 青云道袍" }),
+                    Is.EqualTo(OfficialShopTab.PermanentWardrobe));
+                Assert.That(OfficialShopCatalogModel.ClassifySku(new OfficialSkuView { SkuId = 3UL, Title = "首套追赶礼匣" }),
+                    Is.EqualTo(OfficialShopTab.CatchupBundle));
+                Assert.That(OfficialShopCatalogModel.ClassifySku(new OfficialSkuView { SkuId = 4UL, Title = "解封剥离符" }),
+                    Is.EqualTo(OfficialShopTab.ArtisanSupport));
+                Assert.That(PaymentCashierViewModel.IsUnsealTalismanSku(new OfficialSkuView { SkuId = 4UL, Title = "解封剥离符" }),
+                    Is.True);
+
+                // 按稳定 SkuId 注册后，无论标题是什么语种或文案都能精准分类
+                OfficialShopCatalogModel.RegisterSkuTab(9001UL, OfficialShopTab.PermanentWardrobe);
+                PaymentCashierViewModel.RegisterUnsealTalismanSkuId(9002UL);
+                Assert.That(OfficialShopCatalogModel.ClassifySku(new OfficialSkuView { SkuId = 9001UL, Title = "Opaque Title" }),
+                    Is.EqualTo(OfficialShopTab.PermanentWardrobe));
+                Assert.That(PaymentCashierViewModel.IsUnsealTalismanSku(new OfficialSkuView { SkuId = 9002UL, Title = "Opaque Title" }),
+                    Is.True);
+            }
+            finally
+            {
+                OfficialShopCatalogModel.ClearRegisteredSkuTabs();
+                PaymentCashierViewModel.ClearUnsealTalismanSkuIds();
+            }
+        }
+
+        [Test]
+        public void CityNpcDeriveBuildStyleTagUsesDimensionIdInEnglish()
+        {
+            LoadEnglishPack();
+            var panel = new global::AttributePanelInfo { Level = 60 };
+            panel.Dimensions.Add(new global::AttributeDimensionInfo { DimensionId = 101u, Name = "Constitution", Allocated = 5 });
+            panel.Dimensions.Add(new global::AttributeDimensionInfo { DimensionId = 102u, Name = "Spirit", Allocated = 5 });
+            panel.Dimensions.Add(new global::AttributeDimensionInfo { DimensionId = 103u, Name = "Strength", Allocated = 45 });
+            panel.Dimensions.Add(new global::AttributeDimensionInfo { DimensionId = 104u, Name = "Agility", Allocated = 5 });
+
+            Assert.That(CityNpcCatalog.DeriveBuildStyleTag(panel), Is.EqualTo(UiText.Get(UiTextIds.GAME_CITYNPC_0251)));
+
+            panel.Dimensions[1].Allocated = 80;
+            Assert.That(CityNpcCatalog.DeriveBuildStyleTag(panel), Is.EqualTo(UiText.Get(UiTextIds.GAME_CITYNPC_0252)));
+        }
+
+        [Test]
+        public void AttributePanelResolvePrimaryPoolUsesDimensionIdInEnglish()
+        {
+            LoadEnglishPack();
+            var panel = new global::AttributePanelInfo();
+            panel.Pools.Add(new global::AttributePoolInfo { PoolId = 2u, Name = "Affinity Pool" });
+            panel.Pools.Add(new global::AttributePoolInfo { PoolId = 1u, Name = "Core Stats Pool" });
+            panel.Dimensions.Add(new global::AttributeDimensionInfo { PoolId = 2u, DimensionId = 201u, Name = "Metal" });
+            panel.Dimensions.Add(new global::AttributeDimensionInfo { PoolId = 1u, DimensionId = 101u, Name = "Constitution" });
+
+            var primary = AttributePanel.ResolvePrimaryAttributePool(panel);
+            Assert.That(primary, Is.Not.Null);
+            Assert.That(primary.PoolId, Is.EqualTo(1u));
+        }
+
+        [Test]
+        public void TrialJournalBagFullPhaseUsesErrorTipIdInEnglish()
+        {
+            LoadEnglishPack();
+            var snap = new global::TrialJournalSnapshot { Available = true, CanOperate = true, VoucherBalance = 1ul };
+            var bagFull = TrialJournalUiState.Evaluate(
+                snap, false, false, true, false,
+                "Inventory has no free slots.", true,
+                TrialJournalNavTab.Overview, 0u,
+                (uint)trial_journal_error.KTrialJournalBagFull);
+            Assert.That(bagFull.Phase, Is.EqualTo(TrialJournalVisualPhase.BagFullError));
+
+            // 即使错误文案里带 "bag"/"背包"，tip 码不是 KTrialJournalBagFull 时也不得误判为 BagFullError
+            var otherErr = TrialJournalUiState.Evaluate(
+                snap, false, false, true, false,
+                "Your bag request failed", true,
+                TrialJournalNavTab.Overview, 0u,
+                (uint)common_error.KInvalidParameter);
+            Assert.That(otherErr.Phase, Is.Not.EqualTo(TrialJournalVisualPhase.BagFullError));
+        }
+
+        [Test]
+        public void SkillBookCategoryFlagsWorkInEnglish()
+        {
+            LoadEnglishPack();
+            Assert.That(new SkillDefinition { category = "障碍" }.IsObstacle, Is.True);
+            Assert.That(new SkillDefinition { category = "obstacle" }.IsObstacle, Is.True);
+            Assert.That(new SkillDefinition { category = "control" }.IsObstacle, Is.True);
+            Assert.That(new SkillDefinition { category = "辅助" }.IsSupport, Is.True);
+            Assert.That(new SkillDefinition { category = "治疗" }.IsSupport, Is.True);
+            Assert.That(new SkillDefinition { category = "support" }.IsSupport, Is.True);
+            Assert.That(new SkillDefinition { category = "heal" }.IsSupport, Is.True);
+            Assert.That(new SkillDefinition { category = "attack" }.IsObstacle, Is.False);
+            Assert.That(new SkillDefinition { category = "attack" }.IsSupport, Is.False);
+        }
+
+        [Test]
+        public void BattleGenericMonsterNameDetectionWorksInEnglish()
+        {
+            LoadEnglishPack();
+            Assert.That(BattleArtCatalog.IsGenericMonsterName(""), Is.True);
+            Assert.That(BattleArtCatalog.IsGenericMonsterName(null), Is.True);
+            Assert.That(BattleArtCatalog.IsGenericMonsterName("野怪"), Is.True);
+            Assert.That(BattleArtCatalog.IsGenericMonsterName("@@i18n:202016"), Is.True);
+            Assert.That(BattleArtCatalog.IsGenericMonsterName(UiText.Get(UiTextIds.SERVER_BATTLE_MONSTER_FALLBACK_NAME)), Is.True);
+            Assert.That(BattleArtCatalog.IsGenericMonsterName("Crimson Fiend"), Is.False);
+        }
+
+        [Test]
+        public void ServerTextNestedTableTokensAndNewServerTokensResolveInZhAndEn()
+        {
+            var cjk = new Regex(@"[\u4e00-\u9fff]", RegexOptions.Compiled);
+            byte[] zhBytes = File.ReadAllBytes(Path.Combine(_localizationDir, UiLanguageCatalog.BinaryFileName(UiLanguageCatalog.ZhCn)));
+            byte[] enBytes = File.ReadAllBytes(Path.Combine(_localizationDir, UiLanguageCatalog.BinaryFileName(UiLanguageCatalog.En)));
+
+            string nestedToken = $"@@i18n:{UiTextIds.SERVER_FESTIVAL_BEAST_CATALOG_DESC_FMT}|@@i18n:tbl:Pet:6:name|3";
+            string nonRecursiveToken = $"@@i18n:{UiTextIds.SERVER_FESTIVAL_BEAST_CATALOG_DESC_FMT}|@@i18n:{UiTextIds.SERVER_SCHEME_DEFAULT_1}|3";
+            string festivalNameToken = $"@@i18n:{UiTextIds.SERVER_FESTIVAL_BEAST_NAME}";
+            string telegraphToken = $"@@i18n:{UiTextIds.SERVER_BATTLE_TELEGRAPH_SPRING_HEAVY_CHARGE}";
+            string travelPassPremiumToken = $"@@i18n:{UiTextIds.SERVER_TRAVEL_PASS_CATALOG_PREMIUM_DESC}";
+            string travelPassFreeToken = $"@@i18n:{UiTextIds.SERVER_TRAVEL_PASS_CATALOG_FREE_DESC_FMT}|3";
+            string scheme1Token = $"@@i18n:{UiTextIds.SERVER_SCHEME_DEFAULT_1}";
+
+            // 1. 中文语种
+            UiText.LoadPackBytes(zhBytes);
+            string zhNested = UiText.ResolveServerText(nestedToken);
+            Assert.That(zhNested, Does.Contain("绛铃"));
+            Assert.That(zhNested, Does.Contain("3"));
+            Assert.That(zhNested, Does.Not.Contain(UiText.WireTokenPrefix));
+
+            // 仅展开一层 @@i18n:tbl:，不递归展开普通 @@i18n:
+            string zhNonRecursive = UiText.ResolveServerText(nonRecursiveToken);
+            Assert.That(zhNonRecursive, Does.Contain($"@@i18n:{UiTextIds.SERVER_SCHEME_DEFAULT_1}"));
+
+            string zhFestival = UiText.ResolveServerText(festivalNameToken);
+            string zhTelegraph = UiText.ResolveServerText(telegraphToken);
+            string zhPassPremium = UiText.ResolveServerText(travelPassPremiumToken);
+            string zhPassFree = UiText.ResolveServerText(travelPassFreeToken);
+            string zhScheme1 = UiText.ResolveServerText(scheme1Token);
+            Assert.That(zhFestival, Does.Not.StartWith("#").And.Not.Contain(UiText.WireTokenPrefix));
+            Assert.That(zhTelegraph, Does.Not.StartWith("#").And.Not.Contain(UiText.WireTokenPrefix));
+            Assert.That(zhPassPremium, Does.Not.StartWith("#").And.Not.Contain("元").And.Not.Contain("￥").And.Not.Contain("RMB"));
+            Assert.That(zhPassFree, Does.Not.StartWith("#").And.Contain("3").And.Not.Contain("元").And.Not.Contain("￥"));
+            Assert.That(zhScheme1, Is.EqualTo("方案一"));
+
+            // 2. 英文语种
+            UiText.LoadPackBytes(enBytes);
+            string enNested = UiText.ResolveServerText(nestedToken);
+            Assert.That(enNested, Does.Contain("Crimson Bell"));
+            Assert.That(enNested, Does.Contain("3"));
+            Assert.That(enNested, Does.Not.Contain(UiText.WireTokenPrefix));
+            Assert.That(cjk.IsMatch(enNested), Is.False);
+
+            string enFestival = UiText.ResolveServerText(festivalNameToken);
+            string enTelegraph = UiText.ResolveServerText(telegraphToken);
+            string enPassPremium = UiText.ResolveServerText(travelPassPremiumToken);
+            string enPassFree = UiText.ResolveServerText(travelPassFreeToken);
+            string enScheme1 = UiText.ResolveServerText(scheme1Token);
+            Assert.That(enFestival, Is.Not.EqualTo(zhFestival));
+            Assert.That(enTelegraph, Is.Not.EqualTo(zhTelegraph));
+            Assert.That(enPassPremium, Is.Not.EqualTo(zhPassPremium));
+            Assert.That(enPassFree, Does.Contain("3"));
+            Assert.That(enScheme1, Is.Not.EqualTo(zhScheme1));
+            Assert.That(cjk.IsMatch(enFestival), Is.False);
+            Assert.That(cjk.IsMatch(enTelegraph), Is.False);
+            Assert.That(cjk.IsMatch(enPassPremium), Is.False);
+            Assert.That(cjk.IsMatch(enPassFree), Is.False);
+            Assert.That(cjk.IsMatch(enScheme1), Is.False);
+
+            // 3. 普通玩家消息（allowLocalizedToken: false）严禁解析任何令牌
+            Assert.That(UiText.ResolveServerText(nestedToken, allowLocalizedToken: false), Is.EqualTo(nestedToken));
+            Assert.That(UiText.ResolveServerText("@@i18n:tbl:Pet:6:name", allowLocalizedToken: false), Is.EqualTo("@@i18n:tbl:Pet:6:name"));
+            Assert.That(UiText.ResolveServerText(scheme1Token, allowLocalizedToken: false), Is.EqualTo(scheme1Token));
+        }
+
+        [Test]
+        public void JubaozhaiSubcategoryCodeSurvivesLanguageSwitch()
+        {
+            byte[] zhBytes = File.ReadAllBytes(Path.Combine(_localizationDir, UiLanguageCatalog.BinaryFileName(UiLanguageCatalog.ZhCn)));
+            byte[] enBytes = File.ReadAllBytes(Path.Combine(_localizationDir, UiLanguageCatalog.BinaryFileName(UiLanguageCatalog.En)));
+
+            UiText.LoadPackBytes(zhBytes);
+            var state = new JubaozhaiState();
+            state.SetCategory(JubaozhaiCategory.SummoningOrder);
+            state.SetSubcategory("元灵召唤令");
+            Assert.That(state.SubcategoryCode, Is.EqualTo(2u));
+            string zhLabel = state.Subcategory;
+            Assert.That(JubaozhaiCatalog.SubcategoryExactSpriteKey(JubaozhaiCategory.SummoningOrder, state.SubcategoryCode),
+                Is.EqualTo("subcategory-summon-1"));
+
+            // 切到英文后，协议码保持 2 不变，展示文案自动切为英文，切图键仍稳定映射
+            UiText.LoadPackBytes(enBytes);
+            Assert.That(state.SubcategoryCode, Is.EqualTo(2u));
+            Assert.That(state.Subcategory, Is.Not.EqualTo(zhLabel));
+            Assert.That(JubaozhaiCatalog.SubcategoryExactSpriteKey(JubaozhaiCategory.SummoningOrder, state.SubcategoryCode),
+                Is.EqualTo("subcategory-summon-1"));
+
+            // 英文语种下按稳定 code 切换子类同样生效
+            state.SetCategory(JubaozhaiCategory.Weapon);
+            state.SetSubcategoryCode(3u);
+            Assert.That(state.SubcategoryCode, Is.EqualTo(3u));
+            Assert.That(JubaozhaiCatalog.SubcategoryExactSpriteKey(JubaozhaiCategory.Weapon, 3u),
+                Is.EqualTo("subcategory-weapon-2"));
+        }
+
+        [Test]
+        public void GameplayExactLetteringUsesStableIdsAndFallsBackToTmpInNonChinese()
+        {
+            Assert.That(GameplayWindow.TryResolveOriginalLettering(UiTextIds.UI_BATTLE_0091, UiLanguageCatalog.ZhCn,
+                out string key, out float w, out float h), Is.True);
+            Assert.That(key, Is.EqualTo("exact-fixed-0"));
+            Assert.That(w, Is.GreaterThan(0f));
+            Assert.That(h, Is.GreaterThan(0f));
+
+            Assert.That(GameplayWindow.TryResolveOriginalLettering(UiTextIds.UI_GAMEPLAY_0913, UiLanguageCatalog.ZhCn,
+                out string joinKey, out _, out _), Is.True);
+            Assert.That(joinKey, Is.EqualTo("exact-fixed-18"));
+
+            // 非中文语种自动退回 TMP 文本渲染
+            Assert.That(GameplayWindow.TryResolveOriginalLettering(UiTextIds.UI_BATTLE_0091, UiLanguageCatalog.En,
+                out _, out _, out _), Is.False);
+            Assert.That(GameplayWindow.TryResolveOriginalLettering(UiTextIds.None, UiLanguageCatalog.ZhCn,
+                out _, out _, out _), Is.False);
+        }
+
+        [Test]
+        public void QdaoCharacterCatalogPropertiesRefreshOnLanguageSwitch()
+        {
+            byte[] zhBytes = File.ReadAllBytes(Path.Combine(_localizationDir, UiLanguageCatalog.BinaryFileName(UiLanguageCatalog.ZhCn)));
+            byte[] enBytes = File.ReadAllBytes(Path.Combine(_localizationDir, UiLanguageCatalog.BinaryFileName(UiLanguageCatalog.En)));
+
+            UiText.LoadPackBytes(zhBytes);
+            string zhAll0 = QdaoCharacterCatalog.All[0].Name;
+            string zhOrig0 = QdaoCharacterCatalog.OriginalAll[0].Name;
+            string zhRetained0 = QdaoCharacterCatalog.RetainedOriginalAll[0].Name;
+            string zhCreation0 = QdaoCharacterCatalog.CreationOriginalAll[0].Name;
+
+            UiText.LoadPackBytes(enBytes);
+            Assert.That(QdaoCharacterCatalog.All[0].Name, Is.Not.EqualTo(zhAll0));
+            Assert.That(QdaoCharacterCatalog.OriginalAll[0].Name, Is.Not.EqualTo(zhOrig0));
+            Assert.That(QdaoCharacterCatalog.RetainedOriginalAll[0].Name, Is.Not.EqualTo(zhRetained0));
+            Assert.That(QdaoCharacterCatalog.CreationOriginalAll[0].Name, Is.Not.EqualTo(zhCreation0));
+
+            UiText.LoadPackBytes(zhBytes);
+            Assert.That(QdaoCharacterCatalog.All[0].Name, Is.EqualTo(zhAll0));
+            Assert.That(QdaoCharacterCatalog.OriginalAll[0].Name, Is.EqualTo(zhOrig0));
+            Assert.That(QdaoCharacterCatalog.RetainedOriginalAll[0].Name, Is.EqualTo(zhRetained0));
+            Assert.That(QdaoCharacterCatalog.CreationOriginalAll[0].Name, Is.EqualTo(zhCreation0));
+        }
+
+        private void LoadEnglishPack()
+        {
+            byte[] enBytes = File.ReadAllBytes(Path.Combine(_localizationDir, UiLanguageCatalog.BinaryFileName(UiLanguageCatalog.En)));
+            UiText.LoadPackBytes(enBytes);
         }
 
         private static string FindStreamingLocalizationDir()

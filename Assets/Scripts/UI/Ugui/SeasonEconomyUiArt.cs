@@ -382,7 +382,8 @@ namespace MmorpgClient.UI.Ugui
             {
                 var actor = state.Actors[i];
                 if (actor == null || actor.ActorId != guardActorId) continue;
-                guardName = string.IsNullOrWhiteSpace(actor.Name) ? UiText.Get(UiTextIds.GAME_CORELOOP_0043) : actor.Name;
+                string resolvedGuardName = UiText.ResolveServerText(actor.Name, allowLocalizedToken: actor.ActorType != eBattleActorType.BattleActorTypePlayer);
+                guardName = string.IsNullOrWhiteSpace(resolvedGuardName) ? UiText.Get(UiTextIds.GAME_CORELOOP_0043) : resolvedGuardName;
                 health = actor.Attributes?.Health ?? 0UL;
                 maxHealth = actor.MaxHealth > 0UL ? actor.MaxHealth : (health > 0UL ? health : 1UL);
                 return true;

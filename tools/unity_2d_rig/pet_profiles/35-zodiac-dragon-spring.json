@@ -129,8 +129,8 @@
         "name": "Bone_Collar",
         "parent": "Bone_BodyFront",
         "pos": [
-          578.0,
-          578.0
+          616.0,
+          608.0
         ],
         "length": 100.0
       },
@@ -147,8 +147,8 @@
         "name": "Bone_CastSeal",
         "parent": "Bone_Head",
         "pos": [
-          852.0,
-          392.0
+          896.0,
+          372.0
         ],
         "length": 88.0
       },
@@ -156,8 +156,8 @@
         "name": "Bone_ClawFF",
         "parent": "Bone_BodyFront",
         "pos": [
-          610.0,
-          696.0
+          644.0,
+          692.0
         ],
         "length": 115.0
       },
@@ -316,9 +316,9 @@
         "order": 64,
         "pivot": [
           0.5,
-          0.62
+          0.74
         ],
-        "targetHeight": 148,
+        "targetHeight": 208,
         "restAngle": 0.0,
         "offset": [
           0.0,

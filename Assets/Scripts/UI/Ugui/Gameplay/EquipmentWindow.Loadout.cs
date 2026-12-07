@@ -138,7 +138,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
         {
             var scheme = FindLoadoutScheme(snap, schemeId);
             if (scheme == null) return;
-            _loadoutNameDraft = scheme.Name ?? string.Empty;
+            _loadoutNameDraft = UiText.ResolveServerText(scheme.Name);
             _loadoutRoleTagDraft = scheme.RoleTag;
             _loadoutLinkedSkillDraft = scheme.LinkedSkillSchemeId;
             _loadoutLinkedAttrDraft = scheme.LinkedAttributeSchemeId;
@@ -899,7 +899,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                 {
                     var o = options[i];
                     if (o != null && o.SchemeId == selectedId)
-                        return string.IsNullOrWhiteSpace(o.Name) ? UiText.Format(UiTextIds.UI_GAMEPLAY_0684,kindName,o.SchemeId) : o.Name;
+                        return string.IsNullOrWhiteSpace(o.Name) ? UiText.Format(UiTextIds.UI_GAMEPLAY_0684,kindName,o.SchemeId) : UiText.ResolveServerText(o.Name);
                 }
             }
             return UiText.Format(UiTextIds.UI_GAMEPLAY_0684,kindName,selectedId);

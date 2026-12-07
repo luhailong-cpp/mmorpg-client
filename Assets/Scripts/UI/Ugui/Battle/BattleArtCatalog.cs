@@ -373,6 +373,17 @@ namespace MmorpgClient.UI.Ugui.Battle
             }
         }
 
+        /// <summary>判断怪物名是否为空或服务端通用占位名（兼容历史中文与服务端 @@i18n 令牌，不依赖当前 UI 语种）。</summary>
+        public static bool IsGenericMonsterName(string name)
+        {
+            if (string.IsNullOrEmpty(name)) return true;
+            if (string.Equals(name, "野怪", StringComparison.Ordinal)) return true;
+            if (string.Equals(name, UiText.WireTokenPrefix + UiTextIds.SERVER_BATTLE_MONSTER_FALLBACK_NAME.ToString(System.Globalization.CultureInfo.InvariantCulture), StringComparison.Ordinal))
+                return true;
+            return UiText.TryGet(UiTextIds.SERVER_BATTLE_MONSTER_FALLBACK_NAME, out string localizedFallback)
+                && string.Equals(name, localizedFallback, StringComparison.Ordinal);
+        }
+
         /// <summary>首领试炼怪物默认展示名(服务器未下发专名或仍为通用"野怪"时使用)。</summary>
         public static string ResolveMonsterDisplayName(uint monsterTableId)
         {

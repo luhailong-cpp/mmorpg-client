@@ -135,7 +135,7 @@ namespace MmorpgClient.UI.Ugui.CoreLoop
             if (!snapshot.Available)
             {
                 CoreLoopUiArt.Text("Unavailable", transform, 400f, 340f, 1760f, 80f,
-                    string.IsNullOrWhiteSpace(snapshot.UnavailableReason) ? UiText.Get(UiTextIds.UI_CORELOOP_0225) : snapshot.UnavailableReason,
+                    string.IsNullOrWhiteSpace(snapshot.UnavailableReason) ? UiText.Get(UiTextIds.UI_CORELOOP_0225) : UiText.ResolveServerText(snapshot.UnavailableReason),
                     34f, CoreLoopUiArt.Muted, false, true, TextAlignmentOptions.Center);
                 if (snapshot.Honors.Count > 0)
                     DrawHonorsStrip(snapshot, 434f);
@@ -255,9 +255,9 @@ namespace MmorpgClient.UI.Ugui.CoreLoop
             CoreLoopUiArt.Card(transform, "WeeklyAffixCard", 295f, y, 760f, 56f);
             if (hasAffix)
             {
-                string title = UiText.Format(UiTextIds.UI_CORELOOP_0231,affix.WeekIndex,affix.Name);
+                string title = UiText.Format(UiTextIds.UI_CORELOOP_0231,affix.WeekIndex,UiText.ResolveServerText(affix.Name));
                 string desc = !string.IsNullOrWhiteSpace(affix.Description)
-                    ? affix.Description
+                    ? UiText.ResolveServerText(affix.Description)
                     : SeasonModels.DescribeWeeklyAffixDetail(affix.AffixId);
                 CoreLoopUiArt.Text("WeeklyAffixTitle", transform, 312f, y + 4f, 728f, 24f,
                     title, 19f, CoreLoopUiArt.DeepJade, true);
@@ -479,7 +479,7 @@ namespace MmorpgClient.UI.Ugui.CoreLoop
             string switchHint = snapshot.CanSwitchSeal
                 ? UiText.Get(UiTextIds.UI_CORELOOP_0257)
                 : (!string.IsNullOrWhiteSpace(snapshot.ActionUnavailableReason)
-                    ? snapshot.ActionUnavailableReason
+                    ? UiText.ResolveServerText(snapshot.ActionUnavailableReason)
                     : UiText.Get(UiTextIds.UI_CORELOOP_0258));
             CoreLoopUiArt.Text("SwitchHint", transform, 295f, 786f, 1970f, 28f,
                 switchHint, 21f, snapshot.CanSwitchSeal ? CoreLoopUiArt.Muted : CoreLoopUiArt.Warning,
@@ -841,7 +841,7 @@ namespace MmorpgClient.UI.Ugui.CoreLoop
             if (snapshot == null || !snapshot.Available)
             {
                 CoreLoopUiArt.Text("JournalUnavailable", transform, 350f, 390f, 1840f, 100f,
-                    snapshot?.UnavailableReason ?? UiText.Get(UiTextIds.UI_CORELOOP_0288), 32f,
+                    string.IsNullOrWhiteSpace(snapshot?.UnavailableReason) ? UiText.Get(UiTextIds.UI_CORELOOP_0288) : UiText.ResolveServerText(snapshot.UnavailableReason), 32f,
                     CoreLoopUiArt.Muted, false, true, TextAlignmentOptions.Center);
                 CoreLoopUiArt.Button("JournalRetry", transform, 1060f, 555f, 420f, 70f,
                     UiText.Get(UiTextIds.UI_CORELOOP_0289), () => journal?.RequestSnapshot(true), true, true, 27f);

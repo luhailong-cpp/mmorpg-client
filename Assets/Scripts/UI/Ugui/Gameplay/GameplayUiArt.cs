@@ -80,11 +80,11 @@ namespace MmorpgClient.UI.Ugui.Gameplay
 
         public static ulong MissionKey(PlayerMissionInfo mission) => ((ulong)mission.Scope << 32) | mission.MissionId;
         public static string MissionName(PlayerMissionInfo mission) =>
-            string.IsNullOrWhiteSpace(mission.Name) ? UiText.Format(UiTextIds.UI_GAMEPLAY_0862,mission.MissionId) : mission.Name;
+            string.IsNullOrWhiteSpace(mission.Name) ? UiText.Format(UiTextIds.UI_GAMEPLAY_0862,mission.MissionId) : UiText.ResolveServerText(mission.Name);
         public static string ActivityName(PlayerActivityInfo activity) =>
-            string.IsNullOrWhiteSpace(activity.Name) ? UiText.Format(UiTextIds.UI_GAMEPLAY_0863,activity.ActivityId) : activity.Name;
+            string.IsNullOrWhiteSpace(activity.Name) ? UiText.Format(UiTextIds.UI_GAMEPLAY_0863,activity.ActivityId) : UiText.ResolveServerText(activity.Name);
         public static string ItemName(BagItemInfo item) =>
-            string.IsNullOrWhiteSpace(item.Name) ? UiText.Format(UiTextIds.GAME_PLAYERFEATURES_0002,item.ConfigId) : item.Name;
+            string.IsNullOrWhiteSpace(item.Name) ? UiText.Format(UiTextIds.GAME_PLAYERFEATURES_0002,item.ConfigId) : UiText.ResolveServerText(item.Name);
         public static string MissionStatus(PlayerMissionStatus status) => (int)status switch
         {
             1 => UiText.Get(UiTextIds.GAME_FESTIVALBEAST_0121), 2 => UiText.Get(UiTextIds.UI_GAMEPLAY_0864), 3 => UiText.Get(UiTextIds.GAME_TOURNAMENT_0188), 4 => UiText.Get(UiTextIds.UI_GAMEPLAY_0865), _ => UiText.Get(UiTextIds.UI_GAMEPLAY_0866)

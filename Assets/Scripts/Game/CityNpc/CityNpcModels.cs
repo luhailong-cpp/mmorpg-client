@@ -740,11 +740,14 @@ namespace MmorpgClient.Game.CityNpc
             {
                 var d = panel.Dimensions[i];
                 if (d == null) continue;
-                string name = d.Name ?? "";
-                if (name.Contains(UiText.Get(UiTextIds.GAME_CITYNPC_0246))) body += d.Allocated;
-                else if (name.Contains(UiText.Get(UiTextIds.UI_BATTLE_0205))) spirit += d.Allocated;
-                else if (name.Contains(UiText.Get(UiTextIds.GAME_CITYNPC_0247))) power += d.Allocated;
-                else if (name.Contains(UiText.Get(UiTextIds.GAME_CITYNPC_0248))) agility += d.Allocated;
+                // 按服务端配表权威维度 ID 判定（101=体质，102=灵力，103=力量，104=敏捷），不依赖本地化名称。
+                switch (d.DimensionId)
+                {
+                    case 101u: body += d.Allocated; break;
+                    case 102u: spirit += d.Allocated; break;
+                    case 103u: power += d.Allocated; break;
+                    case 104u: agility += d.Allocated; break;
+                }
             }
             double healBps = panel.SupportEffects?.Healing?.Complete == true ? panel.SupportEffects.Healing.TotalBonusBps : 0d;
             double shieldBps = panel.SupportEffects?.Shield?.Complete == true ? panel.SupportEffects.Shield.TotalBonusBps : 0d;

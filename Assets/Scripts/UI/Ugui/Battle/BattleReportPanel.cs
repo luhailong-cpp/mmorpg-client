@@ -657,9 +657,10 @@ namespace MmorpgClient.UI.Ugui.Battle
                 _rows.Add(row.gameObject);
 
                 string pinTag = bm.PinReplay ? UiText.Get(UiTextIds.UI_BATTLE_0128) : string.Empty;
+                string bmTitle = UiText.ResolveServerText(bm.Title);
                 QdaoUguiFactory.CreateText("BmTitle", rRect, 18f, 12f, ListWidth - 340f, 34f,
-                    $"{pinTag}{bm.Title} · {WuxingExpansionModels.FormationName(bm.FormationId)}", 19f, QdaoUguiTheme.Cream);
-                string detail = UiText.Format(UiTextIds.UI_BATTLE_0129,bm.SourcePlayerName,bm.SeasonSealId,bm.ActivePetName);
+                    $"{pinTag}{bmTitle} · {WuxingExpansionModels.FormationName(bm.FormationId)}", 19f, QdaoUguiTheme.Cream);
+                string detail = UiText.Format(UiTextIds.UI_BATTLE_0129,bm.SourcePlayerName,bm.SeasonSealId,UiText.ResolveServerText(bm.ActivePetName));
                 QdaoUguiFactory.CreateText("BmDetail", rRect, 18f, 52f, ListWidth - 340f, 44f,
                     detail, 16f, QdaoUguiTheme.StatusCream);
 

@@ -310,25 +310,15 @@ namespace MmorpgClient.Game.Jubaozhai
                 // 客户端「寄售列表」对应服务端 ON_SALE;zone_filter 只在全服市场生效,客户端暂不提供该筛选。
                 Tab = state.Tab == JubaozhaiTab.PublicNotice ? TradePb.ListingTab.PublicNotice : TradePb.ListingTab.OnSale,
                 Section = state.Section == JubaozhaiSection.Auction ? TradePb.ListingSection.Auction : TradePb.ListingSection.Consignment,
-                // 类目契约(实现规格 §4):proto 值 = 客户端 JubaozhaiCategory 值 + 1。
+                // 类目契约(实现规格 §4):proto 值 = 客户端 JubaozhaiCategory 值 + 1；子类直接传稳定协议码。
                 Category = (TradePb.ListingCategory)((int)state.Category + 1),
-                Subcategory = SubcategoryCode(state.Category, state.Subcategory),
+                Subcategory = state.SubcategoryCode,
                 Search = state.Search,
                 Sort = ToProtoSort(state.Sort),
                 Page = (uint)Math.Max(1, state.PageNumber),
                 PageSize = (uint)state.PageSize,
                 FavoritesOnly = state.FavoritesOnly
             };
-        }
-
-        // 子类编码:0 = 全部;k = JubaozhaiCatalog.SubcategoriesFor(类目) 的第 k 个标签(1 起)。
-        private static uint SubcategoryCode(JubaozhaiCategory category, string label)
-        {
-            if (string.IsNullOrEmpty(label)) return 0;
-            var labels = JubaozhaiCatalog.SubcategoriesFor(category);
-            for (int i = 0; i < labels.Count; i++)
-                if (labels[i] == label) return (uint)(i + 1);
-            return 0;
         }
 
         private static TradePb.ListingSort ToProtoSort(JubaozhaiSort sort) => sort switch
@@ -347,15 +337,14 @@ namespace MmorpgClient.Game.Jubaozhai
             int categoryIndex = (int)summary.Category - 1;
             if (categoryIndex < 0 || categoryIndex >= JubaozhaiCatalog.AllCategories.Count) return null;
             var category = (JubaozhaiCategory)categoryIndex;
-            var labels = JubaozhaiCatalog.SubcategoriesFor(category);
-            string label = summary.Subcategory >= 1 && summary.Subcategory <= labels.Count
-                ? labels[(int)summary.Subcategory - 1] : "";
+            string label = JubaozhaiCatalog.SubcategoryLabel(category, summary.Subcategory);
             bool notice = summary.Phase == TradePb.ListingPhase.PublicNotice;
             return new JubaozhaiListing
             {
                 Id = summary.ListingId.ToString(CultureInfo.InvariantCulture),
                 Name = summary.Title,
                 Category = category,
+                SubcategoryCode = summary.Subcategory,
                 Subcategory = label,
                 // 角色类目的子类即门派,本地模式按 School 匹配,两处都写。
                 School = category == JubaozhaiCategory.Character ? label : "",

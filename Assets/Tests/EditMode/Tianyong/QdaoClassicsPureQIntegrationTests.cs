@@ -19,6 +19,18 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
             ("28-sibuxiang", 28u, 1028u),
             ("29-zhubajie", 29u, 1029u),
             ("30-yutujing", 30u, 1030u),
+            ("31-zodiac-rat", 31u, 1031u),
+            ("32-zodiac-ox", 32u, 1032u),
+            ("33-zodiac-tiger", 33u, 1033u),
+            ("34-zodiac-rabbit", 34u, 1034u),
+            ("35-zodiac-dragon", 35u, 1035u),
+            ("36-zodiac-snake", 36u, 1036u),
+            ("37-zodiac-horse", 37u, 1037u),
+            ("38-zodiac-goat", 38u, 1038u),
+            ("39-zodiac-monkey", 39u, 1039u),
+            ("40-zodiac-rooster", 40u, 1040u),
+            ("41-zodiac-dog", 41u, 1041u),
+            ("42-zodiac-pig", 42u, 1042u),
         };
 
         [Test]
@@ -53,10 +65,10 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
         }
 
         [Test]
-        public void PureQClassicsPets_Have20DistinctAppearancesWithNativeEastWestViewsAnd2DSkeletalRigs()
+        public void PureQClassicsAndZodiacPets_Have44DistinctAppearancesWithNativeEastWestViewsAnd2DSkeletalRigs()
         {
-            Assert.That(QdaoPetCatalog.PureQEntries.Count, Is.EqualTo(20));
-            Assert.That(Qdao2DSkeletalRigCatalog.RegisteredPetRigIds.Length, Is.EqualTo(20));
+            Assert.That(QdaoPetCatalog.PureQEntries.Count, Is.EqualTo(44));
+            Assert.That(Qdao2DSkeletalRigCatalog.RegisteredPetRigIds.Length, Is.EqualTo(44));
 
             foreach (var (baseId, tableId, modelId) in ExpectedPureQBasePets)
             {

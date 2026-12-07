@@ -195,7 +195,7 @@ namespace MmorpgClient.Game.Season
             if (!Snapshot.CanCatchup)
                 return RejectLocally(string.IsNullOrEmpty(Snapshot.ActionUnavailableReason)
                     ? SeasonModels.DescribeTip((uint)season_error.KSeasonCatchupDisabled)
-                    : Snapshot.ActionUnavailableReason);
+                    : UiText.ResolveServerText(Snapshot.ActionUnavailableReason));
             uint effectivePoints = pointsToBuy == 0 || pointsToBuy > remaining ? remaining : pointsToBuy;
             ulong expectedTotal = effectivePoints == remaining && Snapshot.CatchupRemainingTotalPrice != 0
                 ? Snapshot.CatchupRemainingTotalPrice

@@ -447,10 +447,10 @@ namespace MmorpgClient.Tests.EditMode.CityNpc
             uint body, uint spirit, uint power, uint agility, double healBps = 0d, double shieldBps = 0d)
         {
             var panel = new global::AttributePanelInfo { Level = 60 };
-            panel.Dimensions.Add(new global::AttributeDimensionInfo { Name = "体质", Allocated = body });
-            panel.Dimensions.Add(new global::AttributeDimensionInfo { Name = "灵力", Allocated = spirit });
-            panel.Dimensions.Add(new global::AttributeDimensionInfo { Name = "力量", Allocated = power });
-            panel.Dimensions.Add(new global::AttributeDimensionInfo { Name = "敏捷", Allocated = agility });
+            panel.Dimensions.Add(new global::AttributeDimensionInfo { DimensionId = 101u, Name = "体质", Allocated = body });
+            panel.Dimensions.Add(new global::AttributeDimensionInfo { DimensionId = 102u, Name = "灵力", Allocated = spirit });
+            panel.Dimensions.Add(new global::AttributeDimensionInfo { DimensionId = 103u, Name = "力量", Allocated = power });
+            panel.Dimensions.Add(new global::AttributeDimensionInfo { DimensionId = 104u, Name = "敏捷", Allocated = agility });
             if (healBps > 0d || shieldBps > 0d)
             {
                 panel.SupportEffects = new global::SupportEffectSummary

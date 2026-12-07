@@ -605,7 +605,7 @@ namespace MmorpgClient.Tests.EditMode.Role
             e101.HasLegacyRecordOnly = false;
             var bagFull = TrialJournalUiState.Evaluate(snap, false, false, true, false,
                 TrialJournalModels.DescribeTip((uint)trial_journal_error.KTrialJournalBagFull), true,
-                TrialJournalNavTab.Overview, 101u);
+                TrialJournalNavTab.Overview, 101u, (uint)trial_journal_error.KTrialJournalBagFull);
             Assert.That(bagFull.Phase, Is.EqualTo(TrialJournalVisualPhase.BagFullError));
             Assert.That(bagFull.VoucherBalance, Is.EqualTo(1ul));
             Assert.That(bagFull.RedeemButtonText, Is.EqualTo("整理背包后重试"));

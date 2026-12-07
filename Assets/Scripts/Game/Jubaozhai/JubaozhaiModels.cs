@@ -11,6 +11,24 @@ namespace MmorpgClient.Game.Jubaozhai
     public enum JubaozhaiSection { Consignment, Auction, Shelf }
     public enum JubaozhaiSort { Default, PriceAscending, PriceDescending, LevelDescending, RemainingTimeAscending }
 
+    /// <summary>聚宝斋子类稳定定义：Code 为 1 起协议码（0=全部），LabelTextId 查当前语种文案，ExactSpriteKey 为中文原图题字切图键。</summary>
+    public readonly struct JubaozhaiSubcategoryDef
+    {
+        public uint Code { get; }
+        public string Key { get; }
+        public uint LabelTextId { get; }
+        public string ExactSpriteKey { get; }
+        public string Label => UiText.Get(LabelTextId);
+
+        public JubaozhaiSubcategoryDef(uint code, string key, uint labelTextId, string exactSpriteKey)
+        {
+            Code = code;
+            Key = key ?? "";
+            LabelTextId = labelTextId;
+            ExactSpriteKey = exactSpriteKey;
+        }
+    }
+
     /// <summary>A display record supplied by a future trading-service adapter; it does not authorize a purchase.</summary>
     [Serializable]
     public sealed class JubaozhaiListing
@@ -18,6 +36,7 @@ namespace MmorpgClient.Game.Jubaozhai
         public string Id;
         public string Name;
         public JubaozhaiCategory Category;
+        public uint SubcategoryCode;
         public string Subcategory;
         public string School;
         public int Level;
@@ -57,15 +76,62 @@ namespace MmorpgClient.Game.Jubaozhai
 
         private static readonly UiLocalizationCache<string[]> __CategoryNamesLocCache = new UiLocalizationCache<string[]>(() => new string[] { UiText.Get(UiTextIds.GAME_JUBAOZHAI_0129), UiText.Get(UiTextIds.GAME_JUBAOZHAI_0130), UiText.Get(UiTextIds.GAME_JUBAOZHAI_0131), UiText.Get(UiTextIds.GAME_JUBAOZHAI_0132), UiText.Get(UiTextIds.GAME_JUBAOZHAI_0133), UiText.Get(UiTextIds.GAME_JUBAOZHAI_0134), UiText.Get(UiTextIds.GAME_JUBAOZHAI_0135), UiText.Get(UiTextIds.GAME_JUBAOZHAI_0136) });
         private static string[] CategoryNames => __CategoryNamesLocCache.Value;
-        private static readonly UiLocalizationCache<IReadOnlyList<string>[]> __SubcategoriesLocCache = new UiLocalizationCache<IReadOnlyList<string>[]>(() => new IReadOnlyList<string>[] {
-            Array.AsReadOnly(new[] { UiText.Get(UiTextIds.GAME_BATTLE_0131), UiText.Get(UiTextIds.GAME_BATTLE_0132), UiText.Get(UiTextIds.GAME_BATTLE_0134), UiText.Get(UiTextIds.GAME_BATTLE_0133) }),
-            Array.AsReadOnly(new[] { UiText.Get(UiTextIds.GAME_JIANGHU_0046), UiText.Get(UiTextIds.GAME_JUBAOZHAI_0137), UiText.Get(UiTextIds.GAME_JUBAOZHAI_0138), UiText.Get(UiTextIds.GAME_JUBAOZHAI_0139), UiText.Get(UiTextIds.GAME_JUBAOZHAI_0140), UiText.Get(UiTextIds.GAME_JUBAOZHAI_0141) }),
-            Array.AsReadOnly(new[] { UiText.Get(UiTextIds.GAME_JUBAOZHAI_0142), UiText.Get(UiTextIds.GAME_JUBAOZHAI_0143), UiText.Get(UiTextIds.GAME_JUBAOZHAI_0144), UiText.Get(UiTextIds.GAME_JUBAOZHAI_0145), UiText.Get(UiTextIds.GAME_JUBAOZHAI_0146) }),
-            Array.AsReadOnly(new[] { UiText.Get(UiTextIds.GAME_JUBAOZHAI_0147), UiText.Get(UiTextIds.GAME_JUBAOZHAI_0148), UiText.Get(UiTextIds.GAME_JUBAOZHAI_0149), UiText.Get(UiTextIds.GAME_JUBAOZHAI_0150), UiText.Get(UiTextIds.GAME_JUBAOZHAI_0151) }),
-            Array.AsReadOnly(Array.Empty<string>()),
-            Array.AsReadOnly(Array.Empty<string>()),
-            Array.AsReadOnly(Array.Empty<string>()),
-            Array.AsReadOnly(new[] { UiText.Get(UiTextIds.GAME_JUBAOZHAI_0152), UiText.Get(UiTextIds.GAME_JUBAOZHAI_0153) })
+        private static readonly IReadOnlyList<JubaozhaiSubcategoryDef>[] SubcategoryDefs =
+        {
+            Array.AsReadOnly(new[]
+            {
+                new JubaozhaiSubcategoryDef(1u, "character_0", UiTextIds.GAME_BATTLE_0131, "subcategory-character-0"),
+                new JubaozhaiSubcategoryDef(2u, "character_1", UiTextIds.GAME_BATTLE_0132, "subcategory-character-1"),
+                new JubaozhaiSubcategoryDef(3u, "character_2", UiTextIds.GAME_BATTLE_0134, "subcategory-character-2"),
+                new JubaozhaiSubcategoryDef(4u, "character_3", UiTextIds.GAME_BATTLE_0133, "subcategory-character-3"),
+            }),
+            Array.AsReadOnly(new[]
+            {
+                new JubaozhaiSubcategoryDef(1u, "pet_0", UiTextIds.GAME_JIANGHU_0046, "subcategory-pet-0"),
+                new JubaozhaiSubcategoryDef(2u, "pet_1", UiTextIds.GAME_JUBAOZHAI_0137, "subcategory-pet-1"),
+                new JubaozhaiSubcategoryDef(3u, "pet_2", UiTextIds.GAME_JUBAOZHAI_0138, "subcategory-pet-2"),
+                new JubaozhaiSubcategoryDef(4u, "pet_3", UiTextIds.GAME_JUBAOZHAI_0139, "subcategory-pet-3"),
+                new JubaozhaiSubcategoryDef(5u, "pet_4", UiTextIds.GAME_JUBAOZHAI_0140, "subcategory-pet-4"),
+                new JubaozhaiSubcategoryDef(6u, "pet_5", UiTextIds.GAME_JUBAOZHAI_0141, "subcategory-pet-5"),
+            }),
+            Array.AsReadOnly(new[]
+            {
+                new JubaozhaiSubcategoryDef(1u, "weapon_0", UiTextIds.GAME_JUBAOZHAI_0142, "subcategory-weapon-0"),
+                new JubaozhaiSubcategoryDef(2u, "weapon_1", UiTextIds.GAME_JUBAOZHAI_0143, "subcategory-weapon-1"),
+                new JubaozhaiSubcategoryDef(3u, "weapon_2", UiTextIds.GAME_JUBAOZHAI_0144, "subcategory-weapon-2"),
+                new JubaozhaiSubcategoryDef(4u, "weapon_3", UiTextIds.GAME_JUBAOZHAI_0145, "subcategory-weapon-3"),
+                new JubaozhaiSubcategoryDef(5u, "weapon_4", UiTextIds.GAME_JUBAOZHAI_0146, "subcategory-weapon-4"),
+            }),
+            Array.AsReadOnly(new[]
+            {
+                new JubaozhaiSubcategoryDef(1u, "armor_0", UiTextIds.GAME_JUBAOZHAI_0147, "subcategory-armor-0"),
+                new JubaozhaiSubcategoryDef(2u, "armor_1", UiTextIds.GAME_JUBAOZHAI_0148, "subcategory-armor-1"),
+                new JubaozhaiSubcategoryDef(3u, "armor_2", UiTextIds.GAME_JUBAOZHAI_0149, "subcategory-armor-2"),
+                new JubaozhaiSubcategoryDef(4u, "armor_3", UiTextIds.GAME_JUBAOZHAI_0150, "subcategory-armor-3"),
+                new JubaozhaiSubcategoryDef(5u, "armor_4", UiTextIds.GAME_JUBAOZHAI_0151, "subcategory-armor-4"),
+            }),
+            Array.AsReadOnly(Array.Empty<JubaozhaiSubcategoryDef>()),
+            Array.AsReadOnly(Array.Empty<JubaozhaiSubcategoryDef>()),
+            Array.AsReadOnly(Array.Empty<JubaozhaiSubcategoryDef>()),
+            Array.AsReadOnly(new[]
+            {
+                new JubaozhaiSubcategoryDef(1u, "summon_0", UiTextIds.GAME_JUBAOZHAI_0152, "subcategory-summon-0"),
+                new JubaozhaiSubcategoryDef(2u, "summon_1", UiTextIds.GAME_JUBAOZHAI_0153, "subcategory-summon-1"),
+            }),
+        };
+
+        private static readonly UiLocalizationCache<IReadOnlyList<string>[]> __SubcategoriesLocCache = new UiLocalizationCache<IReadOnlyList<string>[]>(() =>
+        {
+            var result = new IReadOnlyList<string>[SubcategoryDefs.Length];
+            for (int i = 0; i < SubcategoryDefs.Length; i++)
+            {
+                var defs = SubcategoryDefs[i];
+                if (defs.Count == 0) { result[i] = Array.AsReadOnly(Array.Empty<string>()); continue; }
+                var labels = new string[defs.Count];
+                for (int j = 0; j < defs.Count; j++) labels[j] = defs[j].Label;
+                result[i] = Array.AsReadOnly(labels);
+            }
+            return result;
         });
         private static IReadOnlyList<string>[] Subcategories => __SubcategoriesLocCache.Value;
 
@@ -75,8 +141,47 @@ namespace MmorpgClient.Game.Jubaozhai
         public static string CategoryName(JubaozhaiCategory category)
             => IsCategory(category) ? CategoryNames[(int)category] : "";
 
+        public static IReadOnlyList<JubaozhaiSubcategoryDef> SubcategoryDefsFor(JubaozhaiCategory category)
+            => IsCategory(category) ? SubcategoryDefs[(int)category] : Array.Empty<JubaozhaiSubcategoryDef>();
+
         public static IReadOnlyList<string> SubcategoriesFor(JubaozhaiCategory category)
             => IsCategory(category) ? Subcategories[(int)category] : Array.Empty<string>();
+
+        public static bool IsValidSubcategoryCode(JubaozhaiCategory category, uint code)
+            => code == 0u || (IsCategory(category) && code <= (uint)SubcategoryDefs[(int)category].Count);
+
+        public static string SubcategoryLabel(JubaozhaiCategory category, uint code)
+        {
+            if (code == 0u || !IsCategory(category)) return "";
+            var defs = SubcategoryDefs[(int)category];
+            return code <= (uint)defs.Count ? defs[(int)code - 1].Label : "";
+        }
+
+        public static string SubcategoryExactSpriteKey(JubaozhaiCategory category, uint code)
+        {
+            if (code == 0u || !IsCategory(category)) return null;
+            var defs = SubcategoryDefs[(int)category];
+            return code <= (uint)defs.Count ? defs[(int)code - 1].ExactSpriteKey : null;
+        }
+
+        public static bool TryResolveSubcategoryCode(JubaozhaiCategory category, string keyOrLabel, out uint code)
+        {
+            code = 0u;
+            string trimmed = (keyOrLabel ?? "").Trim();
+            if (trimmed.Length == 0) return true;
+            if (!IsCategory(category)) return false;
+            var defs = SubcategoryDefs[(int)category];
+            for (int i = 0; i < defs.Count; i++)
+            {
+                if (string.Equals(defs[i].Key, trimmed, StringComparison.OrdinalIgnoreCase)
+                    || string.Equals(defs[i].Label, trimmed, StringComparison.Ordinal))
+                {
+                    code = defs[i].Code;
+                    return true;
+                }
+            }
+            return false;
+        }
 
         public static string FormatPrice(decimal price) => price.ToString("N2", CultureInfo.InvariantCulture) + UiText.Get(UiTextIds.GAME_JUBAOZHAI_0020);
 
@@ -131,7 +236,9 @@ namespace MmorpgClient.Game.Jubaozhai
         public bool IsDemo { get; private set; }
         public bool ServiceAvailable { get; private set; }
         public JubaozhaiCategory Category { get; private set; }
-        public string Subcategory { get; private set; } = "";
+        /// <summary>稳定子类协议码（0=全部，1..N=对应类目下的子类序号），切语言不变。</summary>
+        public uint SubcategoryCode { get; private set; }
+        public string Subcategory => JubaozhaiCatalog.SubcategoryLabel(Category, SubcategoryCode);
         public JubaozhaiTab Tab { get; private set; }
         public JubaozhaiSection Section { get; private set; }
         public string Search { get; private set; } = "";
@@ -155,7 +262,8 @@ namespace MmorpgClient.Game.Jubaozhai
             _listings.Clear(); _favorites.Clear();
             IsDemo = false; ServiceAvailable = false;
             Category = JubaozhaiCategory.Character;
-            Subcategory = Search = "";
+            SubcategoryCode = 0u;
+            Search = "";
             Tab = JubaozhaiTab.Consignment;
             Section = JubaozhaiSection.Consignment;
             Sort = JubaozhaiSort.Default;
@@ -189,17 +297,25 @@ namespace MmorpgClient.Game.Jubaozhai
         {
             if (!JubaozhaiCatalog.IsCategory(category)) throw new ArgumentOutOfRangeException(nameof(category));
             if (Category == category) return;
-            Category = category; Subcategory = ""; FilterChanged();
+            Category = category; SubcategoryCode = 0u; FilterChanged();
+        }
+
+        public void SetSubcategoryCode(uint subcategoryCode)
+        {
+            if (!JubaozhaiCatalog.IsValidSubcategoryCode(Category, subcategoryCode))
+                throw new ArgumentOutOfRangeException(nameof(subcategoryCode), "Unknown subcategory code for the selected category.");
+            if (SubcategoryCode == subcategoryCode) return;
+            SubcategoryCode = subcategoryCode; FilterChanged();
         }
 
         public void SetSubcategory(string subcategory)
         {
             subcategory = (subcategory ?? "").Trim();
             // Empty means the entire category. Unknown labels cannot accidentally match another category.
-            if (subcategory.Length > 0 && !JubaozhaiCatalog.SubcategoriesFor(Category).Contains(subcategory))
+            if (!JubaozhaiCatalog.TryResolveSubcategoryCode(Category, subcategory, out uint code))
                 throw new ArgumentException("Unknown subcategory for the selected category.", nameof(subcategory));
-            if (Subcategory == subcategory) return;
-            Subcategory = subcategory; FilterChanged();
+            if (SubcategoryCode == code) return;
+            SubcategoryCode = code; FilterChanged();
         }
 
         public void SetTab(JubaozhaiTab tab)
@@ -434,9 +550,14 @@ namespace MmorpgClient.Game.Jubaozhai
             long now = _clock();
             var query = _listings.Where(item => item.Category == Category && item.Tab == Tab && item.Section == Section &&
                 (item.ExpiresAtUnixSeconds <= 0 || item.ExpiresAtUnixSeconds > now));
-            if (Subcategory.Length > 0)
-                query = query.Where(item => item.Subcategory == Subcategory ||
-                    (Category == JubaozhaiCategory.Character && item.School == Subcategory));
+            if (SubcategoryCode != 0u)
+            {
+                string activeLabel = Subcategory;
+                query = query.Where(item =>
+                    item.SubcategoryCode == SubcategoryCode ||
+                    (item.SubcategoryCode == 0u && (item.Subcategory == activeLabel ||
+                        (Category == JubaozhaiCategory.Character && item.School == activeLabel))));
+            }
             if (Search.Length > 0)
                 query = query.Where(item => item.Name.IndexOf(Search, StringComparison.OrdinalIgnoreCase) >= 0 ||
                     item.Id.IndexOf(Search, StringComparison.OrdinalIgnoreCase) >= 0);
@@ -472,19 +593,20 @@ namespace MmorpgClient.Game.Jubaozhai
                 var category = (JubaozhaiCategory)categoryIndex;
                 for (int i = 0; i < names[categoryIndex].Length; i++)
                 {
-                    string subcategory = category switch
+                    uint subCode = category switch
                     {
-                        JubaozhaiCategory.Character => schools[i],
-                        JubaozhaiCategory.Pet => UiText.Get(UiTextIds.GAME_JUBAOZHAI_0137),
-                        JubaozhaiCategory.Weapon => UiText.Get(UiTextIds.GAME_JUBAOZHAI_0142),
-                        JubaozhaiCategory.Armor => i == 2 ? UiText.Get(UiTextIds.GAME_JUBAOZHAI_0148) : UiText.Get(UiTextIds.GAME_JUBAOZHAI_0147),
-                        JubaozhaiCategory.SummoningOrder => UiText.Get(UiTextIds.GAME_JUBAOZHAI_0152),
-                        _ => ""
+                        JubaozhaiCategory.Character => (uint)(i + 1),
+                        JubaozhaiCategory.Pet => 2u,
+                        JubaozhaiCategory.Weapon => 1u,
+                        JubaozhaiCategory.Armor => i == 2 ? 2u : 1u,
+                        JubaozhaiCategory.SummoningOrder => 1u,
+                        _ => 0u
                     };
+                    string subcategory = JubaozhaiCatalog.SubcategoryLabel(category, subCode);
                     yield return new JubaozhaiListing
                     {
                         Id = $"DEMO-{categoryIndex + 1:00}-{i + 1:000}",
-                        Name = names[categoryIndex][i], Category = category, Subcategory = subcategory,
+                        Name = names[categoryIndex][i], Category = category, SubcategoryCode = subCode, Subcategory = subcategory,
                         School = category == JubaozhaiCategory.Character ? schools[i] : "",
                         Level = levels[i], Price = 1280m + categoryIndex * 320m + i * 680m,
                         IconKey = $"{iconPrefixes[categoryIndex]}_{i + 1:00}",

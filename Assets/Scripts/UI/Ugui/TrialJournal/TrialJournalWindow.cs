@@ -194,7 +194,8 @@ namespace MmorpgClient.UI.Ugui.TrialJournal
             bool requiresReconnect,
             string clientStatus,
             bool statusIsError,
-            bool demoMode = false)
+            bool demoMode = false,
+            uint lastErrorTipId = 0u)
         {
             _demoBadgeVisible = demoMode;
             if (liveSnapshot != null && liveSnapshot.Available)
@@ -213,7 +214,8 @@ namespace MmorpgClient.UI.Ugui.TrialJournal
             var view = TrialJournalUiState.Evaluate(
                 effectiveSnapshot, snapshotPending, actionPending, ready,
                 requiresReconnect, clientStatus, statusIsError,
-                _activeTab, _selectedEntryId);
+                _activeTab, _selectedEntryId,
+                lastErrorTipId);
 
             EnsureDefaultSelections(effectiveSnapshot);
             RenderHeader(view);
@@ -687,8 +689,8 @@ namespace MmorpgClient.UI.Ugui.TrialJournal
                     string line3;
                     if (!entry.CanEnter && !string.IsNullOrEmpty(entry.EnterBlockedReason))
                     {
-                        line2 = UiText.Format(UiTextIds.UI_TRIALJOURNAL_0078,entry.EnterBlockedReason);
-                        line3 = entry.Desc;
+                        line2 = UiText.Format(UiTextIds.UI_TRIALJOURNAL_0078,UiText.ResolveServerText(entry.EnterBlockedReason));
+                        line3 = UiText.ResolveServerText(entry.Desc);
                     }
                     else if (entry.SourceKind == 3u || entry.SourceKind == 4u)
                     {
