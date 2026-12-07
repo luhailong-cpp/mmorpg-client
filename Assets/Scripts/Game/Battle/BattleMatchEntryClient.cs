@@ -206,6 +206,37 @@ namespace MmorpgClient.Game.Battle
             return _battle.Phase != BattlePhase.None;
         }
 
+        /// <summary>发起「万法同源 · 技能克隆」纯公平娱乐匹配（Dungeon 116 镜像百法 / 117 暗弈共池 / 118 万法归一，支持 1V1/3V3，支持单排或整队）。</summary>
+        public bool StartSkillClone(uint dungeonConfigId = 116u, uint sideSize = 1u)
+        {
+            if (!CanStart()) return false;
+            if (dungeonConfigId == 0)
+            {
+                ShowStatus("请选择技能克隆玩法子模式");
+                return false;
+            }
+            if (sideSize < CurrentSize || sideSize > 5)
+            {
+                ShowStatus(UiText.Get(UiTextIds.GAME_BATTLE_0064));
+                return false;
+            }
+            if (TeamClient.PvpPartySizeForbidden(sideSize, CurrentSize))
+            {
+                ShowStatus(TeamClient.PvpFourStackMessage);
+                return false;
+            }
+            if (_team.HasTeam)
+            {
+                bool sent = _team.StartMatch(dungeonConfigId, sideSize, Match.MatchMode.SkillClone);
+                ShowStatus(_team.Status);
+                return sent;
+            }
+            if (!ConsumeLocalQuota(MessageIds.JoinQueue)) return false;
+            _battle.JoinQueue(Match.MatchMode.SkillClone, dungeonConfigId, sideSize, 0u, 0u, 0u);
+            ShowSoloStatus($"已开始匹配万法同源 {sideSize}V{sideSize}…");
+            return _battle.Phase != BattlePhase.None;
+        }
+
         /// <summary>发起野外地图灵宠栖息地单人寻宠遇敌（Dungeon 202/203/205，仅限单人 PVE_SOLO；服务端复核当前所在野外地图）。</summary>
         public bool StartWildPetHabitat(uint dungeonConfigId)
         {

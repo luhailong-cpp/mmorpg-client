@@ -449,16 +449,16 @@ namespace MmorpgClient.Tests.EditMode.Battle
             Assert.That(Claims, Is.Empty);
             Assert.That(_store.Load(Player), Is.Empty);
 
-            // 阶段二（WeeklyPhaseActive=true 且带 RefineTalisman）允许 3:7 分配（0 + 6 + 14）并正确落盘/恢复
+            // 阶段二（WeeklyPhaseActive=true 且带 RefineTalisman）允许 1:19 分配（0 + 1 + 19）并正确落盘/恢复
             var s2 = Snapshot(revision: 12, balance: 20);
             s2.WeeklyPhaseActive = true;
             s2.RefineTalisman = new EquipmentCraftMaterial { ConfigId = 3421, Name = "天工淬灵符", Owned = 0 };
             Load(s2);
-            _client.ClaimEquipmentMaterialReward(0, 6, 14);
+            _client.ClaimEquipmentMaterialReward(0, 1, 19);
             Assert.That(Claims.Count, Is.EqualTo(1));
             Assert.That(Request.CraftingMaterialCount, Is.Zero);
-            Assert.That(Request.EnhancementStoneCount, Is.EqualTo(6));
-            Assert.That(Request.RefineTalismanCount, Is.EqualTo(14));
+            Assert.That(Request.EnhancementStoneCount, Is.EqualTo(1));
+            Assert.That(Request.RefineTalismanCount, Is.EqualTo(19));
             Claims.Last().Respond(Receipt());
 
             // 仅选淬灵符（0 + 0 + 20）也能从持久化记录正确恢复

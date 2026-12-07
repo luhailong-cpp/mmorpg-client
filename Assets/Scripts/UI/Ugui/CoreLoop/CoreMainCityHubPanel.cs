@@ -74,7 +74,7 @@ namespace MmorpgClient.UI.Ugui.CoreLoop
                 ? _game.Features.EquipLoadouts.UnlockedSchemeCount
                 : 0u;
             uint unlockedLoadoutSlots = System.Math.Max(afkLoadoutSlots, equipLoadoutSlots);
-            bool stage2Tradable = afkClient?.Info?.Stage2TradableEnabled == true || _afkActive;
+            bool stage2Tradable = afkClient?.Info?.Stage2TradableEnabled == true;
 
             var view = _core.BuildMainCityHub(hasAfkPass: _afkActive, unlockedLoadoutSlots: unlockedLoadoutSlots);
             bool materialReady = _game?.Features?.EquipmentMaterialReward != null;

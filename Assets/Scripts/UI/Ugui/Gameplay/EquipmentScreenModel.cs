@@ -16,7 +16,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
         private const string IconRoot = "UI/Ugui/Equipment20261117/Icons/";
         private const string CraftIconRoot = "UI/Ugui/CraftQualitySkill/Icons/";
 
-        public static IReadOnlyList<string> DetailLines(BagItemInfo item)
+        public static IReadOnlyList<string> DetailLines(BagItemInfo item, bool highEnhanceUnlocked = true)
         {
             var lines = new List<string>();
             if (item == null) return lines;
@@ -53,7 +53,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                 if (!string.IsNullOrWhiteSpace(item.Artifact.Description)) lines.Add(item.Artifact.Description);
                 lines.Add(ArtifactLimits(item.Artifact));
             }
-            if (item.EquipKind != 0) AddEnhanceLines(item, lines);
+            if (item.EquipKind != 0) AddEnhanceLines(item, lines, highEnhanceUnlocked);
             foreach (var socket in EquipDisplay.SocketsOf(item)) lines.Add(EquipDisplay.FormatSocketLine(socket));
             if (item.GemAttr != null) lines.Add(EquipDisplay.FormatGemAttr(item.GemAttr));
             if (item.SealedSkillBook != null)
@@ -549,19 +549,20 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             };
         }
 
-        private static void AddEnhanceLines(BagItemInfo item, List<string> lines)
+        private static void AddEnhanceLines(BagItemInfo item, List<string> lines, bool highEnhanceUnlocked = true)
         {
-            if (item.EnhanceMaxLevel == 0)
+            uint displayMax = EquipBagModel.EffectiveDisplayEnhanceMaxLevel(item, highEnhanceUnlocked);
+            if (displayMax == 0)
             {
                 lines.Add(item.EquipProfile == 2 || item.EquipProfile == 3 ? UiText.Get(UiTextIds.UI_GAMEPLAY_0525) : UiText.Get(UiTextIds.UI_GAMEPLAY_0526));
                 // 不丢弃旧服务器可能带来的已有等级。
                 if (item.EnhanceLevel != 0) lines.Add(UiText.Format(UiTextIds.UI_GAMEPLAY_0527,Number(item.EnhanceLevel)));
                 return;
             }
-            bool maximum = item.EnhanceLevel >= item.EnhanceMaxLevel;
-            lines.Add(UiText.Format(UiTextIds.UI_GAMEPLAY_0528,Number(item.EnhanceLevel),Number(item.EnhanceMaxLevel)) + (maximum ? UiText.Get(UiTextIds.UI_GAMEPLAY_0529) : string.Empty));
+            bool maximum = item.EnhanceLevel >= displayMax;
+            lines.Add(UiText.Format(UiTextIds.UI_GAMEPLAY_0528,Number(item.EnhanceLevel),Number(displayMax)) + (maximum ? UiText.Get(UiTextIds.UI_GAMEPLAY_0529) : string.Empty));
             lines.Add(UiText.Format(UiTextIds.UI_GAMEPLAY_0530,FixedAmount(item.EnhanceBonusPermyriad, 1)));
-            var next = item.EnhanceNext;
+            var next = maximum ? null : item.EnhanceNext;
             if (next == null)
             {
                 foreach (string affixLine in EnhanceAffixBenefitLines(item)) lines.Add(affixLine);

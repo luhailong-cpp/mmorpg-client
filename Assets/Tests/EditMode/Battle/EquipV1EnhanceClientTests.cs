@@ -245,6 +245,7 @@ namespace MmorpgClient.Tests.EditMode.Battle
         {
             const uint talismanConfigId = 3421;
             var item = Equipment(level: 10, maxLevel: 15);
+            item.EquipProfile = 1;
             item.EnhanceNext.MaterialCount = 9;
             item.EnhanceNext.ExtraMaterialConfigId = talismanConfigId;
             item.EnhanceNext.ExtraMaterialName = "天工淬灵符";
@@ -254,9 +255,13 @@ namespace MmorpgClient.Tests.EditMode.Battle
 
             var shortTalismanBag = CharacterBag(9, item);
             Assert.That(EquipBagModel.CheckEnhance(item, shortTalismanBag), Is.EqualTo(EquipEnhanceCheck.MaterialNotEnough));
+            Assert.That(EquipBagModel.NeedsRefineTalisman(item, shortTalismanBag, highEnhanceUnlocked: true), Is.True);
+            Assert.That(EquipBagModel.NeedsRefineTalisman(item, shortTalismanBag, highEnhanceUnlocked: false), Is.False);
+            Assert.That(EquipBagModel.NeedsRefineTalisman(Equipment(level: 9, maxLevel: 15), shortTalismanBag, highEnhanceUnlocked: true), Is.False);
 
             shortTalismanBag.Items.Add(new BagItemInfo { ItemId = 6002, ConfigId = talismanConfigId, Count = 21, MaxStack = 999, Bound = true });
             Assert.That(EquipBagModel.CheckEnhance(item, shortTalismanBag), Is.EqualTo(EquipEnhanceCheck.None));
+            Assert.That(EquipBagModel.NeedsRefineTalisman(item, shortTalismanBag, highEnhanceUnlocked: true), Is.False);
 
             string cost = EquipDisplay.FormatEnhanceCost(item.EnhanceNext);
             Assert.That(cost, Does.Contain("强化石 ×9"));

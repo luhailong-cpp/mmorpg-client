@@ -615,7 +615,7 @@ namespace MmorpgClient.UI.Ugui.SpiritShop
                 }
             }
 
-            var items = SpiritShopModels.CollectGoodsForTab(info, _activeTab);
+            var items = SpiritShopModels.CollectGoodsForTab(info, _activeTab, ResolveHighEnhanceUnlocked());
             if (items.Count == 0)
             {
                 var empty = Text(content, UiText.Get(UiTextIds.UI_SPIRITSHOP_0010), 40f, y + 60f, viewW - 80f, 80f,
@@ -635,6 +635,15 @@ namespace MmorpgClient.UI.Ugui.SpiritShop
                 y += cardHeight + cardGap;
             }
             content.sizeDelta = new Vector2(viewW, Math.Max(viewH, y + 8f));
+        }
+
+        private static bool ResolveHighEnhanceUnlocked()
+        {
+            var features = AppBootstrap.Instance?.GameClient?.Features;
+            if (features == null || (features.Equipment == null && features.CharacterBag == null && features.EquipmentMaterialReward == null))
+                return true;
+            return MmorpgClient.UI.Ugui.Gameplay.EquipBagModel.IsHighEnhanceUnlocked(
+                features.Equipment, features.CharacterBag, features.EquipmentMaterialReward);
         }
 
         private static global::SpiritShopLimitGroupView FindPrimaryLimitGroup(global::SpiritShopInfo info, uint preferredGroupId)

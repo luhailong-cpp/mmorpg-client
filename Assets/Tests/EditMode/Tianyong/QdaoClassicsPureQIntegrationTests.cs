@@ -100,5 +100,78 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
                 }
             }
         }
+
+        [Test]
+        public void Wave3ThreeKingdomsWaterMargin_32HeroesWithRun_8BattlePets_8BattleMonsters_And12CityNpcs_AreReady()
+        {
+            var wave3HeroGroups = new[]
+            {
+                Qdao2DSkeletalRigCatalog.Wave3D3CharacterIds,
+                Qdao2DSkeletalRigCatalog.Wave3JadeQCharacterIds,
+                Qdao2DSkeletalRigCatalog.Wave3ClassicGuofengCharacterIds,
+                Qdao2DSkeletalRigCatalog.Wave3WuxiaJadeCharacterIds,
+            };
+            int heroCount = 0;
+            foreach (var group in wave3HeroGroups)
+            {
+                Assert.That(group.Length, Is.EqualTo(8));
+                foreach (var id in group)
+                {
+                    heroCount++;
+                    Assert.That(Qdao2DSkeletalRigCatalog.IsPureSkeletalCharacter(id), Is.True, id);
+                    Assert.That(QdaoCharacterCatalog.Find(id), Is.Not.Null, id);
+                    var prefab = Qdao2DSkeletalRigCatalog.TryLoadPrefab(id);
+                    Assert.That(prefab, Is.Not.Null, "Missing Wave 3 hero prefab: " + id);
+                    var ctrl = prefab.GetComponent<Qdao2DSkeletalActorController>();
+                    Assert.That(ctrl?.RigAnimator?.runtimeAnimatorController, Is.Not.Null, id);
+                    var clipNames = ctrl.RigAnimator.runtimeAnimatorController.animationClips.Select(c => c.name).ToArray();
+                    Assert.That(clipNames.Any(n => n.EndsWith("_run_30fps")), Is.True, "Hero must include 30fps run clip: " + id);
+
+                    var portrait = QdaoCharacterCatalog.LoadPortrait(id);
+                    Assert.That(portrait, Is.Not.Null, "Missing Wave 3 hero portrait: " + id);
+                    Assert.That(portrait.texture.width, Is.EqualTo(1024), id);
+                    Assert.That(portrait.texture.height, Is.EqualTo(1024), id);
+                }
+            }
+            Assert.That(heroCount, Is.EqualTo(32));
+
+            Assert.That(Qdao2DSkeletalRigCatalog.Wave3BattlePetRigIds.Length, Is.EqualTo(8));
+            foreach (var petId in Qdao2DSkeletalRigCatalog.Wave3BattlePetRigIds)
+            {
+                Assert.That(Qdao2DSkeletalRigCatalog.HasPetRig(petId), Is.True, petId);
+                var prefab = Qdao2DSkeletalRigCatalog.TryLoadPetPrefab(petId);
+                Assert.That(prefab, Is.Not.Null, "Missing Wave 3 battle pet prefab: " + petId);
+                var ctrl = prefab.GetComponent<Qdao2DSkeletalActorController>();
+                Assert.That(ctrl?.RigAnimator?.runtimeAnimatorController, Is.Not.Null, petId);
+                var clipNames = ctrl.RigAnimator.runtimeAnimatorController.animationClips.Select(c => c.name).ToArray();
+                Assert.That(clipNames.Length, Is.EqualTo(4), "Battle pet should have 4 battle clips: " + petId);
+                Assert.That(clipNames.Any(n => n.EndsWith("_run_30fps")), Is.False, "Battle pet must not include run clip: " + petId);
+            }
+
+            Assert.That(Qdao2DSkeletalRigCatalog.RegisteredMonsterRigIds.Length, Is.EqualTo(8));
+            foreach (var monId in Qdao2DSkeletalRigCatalog.RegisteredMonsterRigIds)
+            {
+                Assert.That(Qdao2DSkeletalRigCatalog.HasMonsterRig(monId), Is.True, monId);
+                var prefab = Qdao2DSkeletalRigCatalog.TryLoadMonsterPrefab(monId);
+                Assert.That(prefab, Is.Not.Null, "Missing Wave 3 battle monster prefab: " + monId);
+                var ctrl = prefab.GetComponent<Qdao2DSkeletalActorController>();
+                Assert.That(ctrl?.RigAnimator?.runtimeAnimatorController, Is.Not.Null, monId);
+                var clipNames = ctrl.RigAnimator.runtimeAnimatorController.animationClips.Select(c => c.name).ToArray();
+                Assert.That(clipNames.Length, Is.EqualTo(4), "Battle monster should have 4 battle clips: " + monId);
+                Assert.That(clipNames.Any(n => n.EndsWith("_run_30fps")), Is.False, "Battle monster must not include run clip: " + monId);
+            }
+
+            string[] wave3Npcs =
+            {
+                "21-tk-huatuo", "22-tk-caiwenji", "23-tk-daqiao", "24-tk-xiaoqiao",
+                "25-tk-simahui", "26-tk-huangyueying", "27-wm-chaijin", "28-wm-sunerniang",
+                "29-wm-andaoquan", "30-wm-daizong", "31-wm-peixuan", "32-wm-tanglong",
+            };
+            foreach (var npcId in wave3Npcs)
+            {
+                var tex = Resources.Load<Texture2D>($"World/Tianyong/Npcs/Sprites/{npcId}");
+                Assert.That(tex, Is.Not.Null, "Missing Wave 3 City NPC sprite: " + npcId);
+            }
+        }
     }
 }

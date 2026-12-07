@@ -143,5 +143,13 @@ namespace MmorpgClient.Net.Generated
         public static void RecallTeamMembers(IRpcChannel channel, global::Teampb.RecallTeamMembersRequest request,
             RpcDone<global::Teampb.TeamResponse> done)
             => channel.CallMethod(RecallTeamMembersMessageId, request, global::Teampb.TeamResponse.Parser, done);
+
+        public const uint RequestTeamVoiceTokenMessageId = 604;
+        /// <summary>
+        /// 组队实时语音凭证签发(按端分流:LiveKit / 微信小游戏 wx.joinVoIPChat / 抖音小游戏火山 RTC,仅追加在末尾)。
+        /// </summary>
+        public static void RequestTeamVoiceToken(IRpcChannel channel, global::Teampb.RequestTeamVoiceTokenRequest request,
+            RpcDone<global::Teampb.RequestTeamVoiceTokenResponse> done)
+            => channel.CallMethod(RequestTeamVoiceTokenMessageId, request, global::Teampb.RequestTeamVoiceTokenResponse.Parser, done);
     }
 }

@@ -65,6 +65,123 @@ namespace MmorpgClient.Game.Battle
                 || state.CounteredBanSkillIds.Count > 0;
         }
 
+        /// <summary>技能克隆模式：当前是否处于战前技能投票期。</summary>
+        public static bool HasSkillClonePrep(BattlePrepState prep)
+        {
+            return prep != null
+                && prep.Active
+                && prep.SkillCloneRule != SkillCloneRuleKind.SkillCloneNone
+                && prep.CloneVoteSlotsPerPlayer > 0u
+                && prep.CloneCandidateSkillIds.Count > 0;
+        }
+
+        /// <summary>技能克隆模式：开战后是否存在已揭晓的同源技能列表（用于控制顶条与开局亮牌横幅）。</summary>
+        public static bool HasSkillCloneReveal(BattleStateS2C state)
+        {
+            if (state == null || state.SkillCloneRule == SkillCloneRuleKind.SkillCloneNone) return false;
+            return state.ClonedSkillIds.Count > 0
+                || state.TeamAClonedSkillIds.Count > 0
+                || state.TeamBClonedSkillIds.Count > 0;
+        }
+
+        /// <summary>技能克隆模式子规则中文名。</summary>
+        public static string SkillCloneRuleTitle(SkillCloneRuleKind rule) => rule switch
+        {
+            SkillCloneRuleKind.SkillCloneGlobalSet => "镜像百法",
+            SkillCloneRuleKind.SkillCloneTeamSplit => "暗弈共池",
+            SkillCloneRuleKind.SkillCloneSingleSkill => "万法归一",
+            _ => string.Empty,
+        };
+
+        /// <summary>技能克隆模式子规则战前一句说明。</summary>
+        public static string SkillCloneRuleSubtitle(SkillCloneRuleKind rule) => rule switch
+        {
+            SkillCloneRuleKind.SkillCloneGlobalSet => "全员暗投最多 4 招，按全局票数取前 4 招同源对决",
+            SkillCloneRuleKind.SkillCloneTeamSplit => "两队暗投各取前 2 招，开局合并去重为双方共池",
+            SkillCloneRuleKind.SkillCloneSingleSkill => "全员单投全局第 1 招，全场同招且冷却≤1、蓝耗减半",
+            _ => string.Empty,
+        };
+
+        /// <summary>
+        /// 技能克隆候选池页签归类（1..4）：优先复用 SkillTable.ban_pool_category，
+        /// 未标分类的技能按 action_tags 回落（控制→1，治疗/护盾→2，其余→3），保证所有候选技能均可被点选。
+        /// </summary>
+        public static uint ResolveSkillCloneCategory(uint skillId)
+        {
+            if (skillId == 0u) return 0u;
+            var row = SkillTableManager.Instance?.FindById(skillId);
+            if (row == null) return 3u;
+            if (row.BanPoolCategory >= 1u && row.BanPoolCategory <= (uint)CategoryCount)
+                return row.BanPoolCategory;
+            if ((row.ActionTags & 16u) != 0u) return 1u;
+            if ((row.ActionTags & 3u) != 0u) return 2u;
+            return 3u;
+        }
+
+        /// <summary>统计己方队友对某克隆候选技能的投票数（只读己方脱敏后的 TeamStates）。</summary>
+        public static int CountTeamCloneVotes(BattlePrepState prep, uint skillId)
+        {
+            if (prep == null || skillId == 0u || prep.TeamStates == null) return 0;
+            int votes = 0;
+            for (int i = 0; i < prep.TeamStates.Count; i++)
+            {
+                var ps = prep.TeamStates[i];
+                if (ps?.NominatedCloneSkillIds == null) continue;
+                for (int j = 0; j < ps.NominatedCloneSkillIds.Count; j++)
+                {
+                    if (ps.NominatedCloneSkillIds[j] == skillId)
+                    {
+                        votes++;
+                        break;
+                    }
+                }
+            }
+            return votes;
+        }
+
+        /// <summary>
+        /// 切换一条技能克隆投票：单槽位模式（万法归一）点击新技能直接替换；多槽位模式（镜像百法/暗弈共池）按有序勾选/取消。
+        /// </summary>
+        public static bool ToggleCloneNomination(List<uint> nominations, uint skillId, uint maxSlots)
+        {
+            if (nominations == null || skillId == 0u || maxSlots == 0u) return false;
+            int idx = nominations.IndexOf(skillId);
+            if (idx >= 0)
+            {
+                nominations.RemoveAt(idx);
+                return true;
+            }
+            if (maxSlots == 1u)
+            {
+                nominations.Clear();
+                nominations.Add(skillId);
+                return true;
+            }
+            if ((uint)nominations.Count >= maxSlots) return false;
+            nominations.Add(skillId);
+            return true;
+        }
+
+        /// <summary>格式化技能克隆局开战亮牌与顶部浮条展开摘要。</summary>
+        public static string FormatCloneRevealSummary(BattleStateS2C state, Func<uint, string> nameLookup = null)
+        {
+            if (state == null || state.SkillCloneRule == SkillCloneRuleKind.SkillCloneNone) return string.Empty;
+            Func<uint, string> lookup = nameLookup ?? ResolveSkillName;
+            string title = SkillCloneRuleTitle(state.SkillCloneRule);
+            if (state.SkillCloneRule == SkillCloneRuleKind.SkillCloneTeamSplit)
+            {
+                string aText = FormatSkillList(state.TeamAClonedSkillIds, lookup);
+                string bText = FormatSkillList(state.TeamBClonedSkillIds, lookup);
+                string merged = FormatSkillList(state.ClonedSkillIds, lookup);
+                return $"{title} · 甲方提名：{aText} ｜ 乙方提名：{bText} ｜ 共池生效：{merged}";
+            }
+            if (state.SkillCloneRule == SkillCloneRuleKind.SkillCloneSingleSkill)
+            {
+                return $"{title}（急律：冷却≤1、蓝耗减半） · 全场同招：{FormatSkillList(state.ClonedSkillIds, lookup)}";
+            }
+            return $"{title} · 全场共享技能：{FormatSkillList(state.ClonedSkillIds, lookup)}";
+        }
+
         /// <summary>战前禁选 V2：判定某候选技能是否已被同队其他队友携带（仅读服务端脱敏下发的 TeammateEquippedSkillIds）。</summary>
         public static bool IsTeammateEquipped(BattlePrepState prep, uint skillId)
         {

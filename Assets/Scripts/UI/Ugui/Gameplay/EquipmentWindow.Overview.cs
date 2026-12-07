@@ -109,7 +109,9 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                             2370, 638, 560, 60, 34, false, Jade);
                     }
                 }
-                TextLines(_body, "EquipmentDetailScroll", EquipmentScreenModel.DetailLines(current), 2100, 735, 840, 495);
+                bool highEnhanceUnlocked = EquipBagModel.IsHighEnhanceUnlocked(
+                    _client.Equipment, _client.CharacterBag, _client.EquipmentMaterialReward);
+                TextLines(_body, "EquipmentDetailScroll", EquipmentScreenModel.DetailLines(current, highEnhanceUnlocked), 2100, 735, 840, 495);
                 bool worn = _client.Equipment.Items.Any(i => i.ItemId == current.ItemId);
                 bool canPolish = current.Artifact == null && current.FixedAffixSlots.Any(s => s.Selected != null);
                 if (worn && canPolish)
@@ -270,8 +272,10 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             Label(_modalLayer, "EquipmentComparisonTitle", UiText.Get(UiTextIds.UI_GAMEPLAY_0725) + slot.Name, 720, 210, 2400, 100, 64, color: Jade);
             Label(_modalLayer, "CurrentEquipmentHeading", UiText.Get(UiTextIds.UI_GAMEPLAY_0726) + Name(slot.Item), 720, 350, 1130, 90, 48);
             Label(_modalLayer, "CandidateEquipmentHeading", UiText.Get(UiTextIds.UI_GAMEPLAY_0727) + Name(candidate), 2060, 350, 1140, 90, 48);
-            TextLines(_modalLayer, "CurrentEquipmentLines", EquipmentScreenModel.DetailLines(slot.Item), 720, 460, 1100, 480);
-            TextLines(_modalLayer, "CandidateEquipmentLines", EquipmentScreenModel.DetailLines(candidate), 2060, 460, 1100, 480);
+            bool highEnhanceUnlocked = EquipBagModel.IsHighEnhanceUnlocked(
+                _client?.Equipment, _client?.CharacterBag, _client?.EquipmentMaterialReward);
+            TextLines(_modalLayer, "CurrentEquipmentLines", EquipmentScreenModel.DetailLines(slot.Item, highEnhanceUnlocked), 720, 460, 1100, 480);
+            TextLines(_modalLayer, "CandidateEquipmentLines", EquipmentScreenModel.DetailLines(candidate, highEnhanceUnlocked), 2060, 460, 1100, 480);
             TextLines(_modalLayer, "EquipmentComparisonDelta", EquipmentScreenModel.CompareLines(slot.Item, candidate), 740, 995, 2350, 190, 40);
             bool unchanged = _comparisonTargetSlot.HasValue && EquipBagModel.FindEquipSlot(_client?.Equipment, _comparisonTargetSlot.Value) != null &&
                 (slot.Item?.ItemId ?? 0) == _comparisonOriginal;
@@ -295,7 +299,9 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             var item = _detailProduct ?? FindItem(_detailItemId);
             Label(_modalLayer, "FullEquipmentTitle", Name(item), 800, 210, 2200, 100, 66, color: Jade);
             if (item != null) Icon(_modalLayer, item, 760, 430, 512);
-            TextLines(_modalLayer, "FullEquipmentDetails", EquipmentScreenModel.DetailLines(item), 1410, 380, 1720, 800, 45);
+            bool highEnhanceUnlocked = EquipBagModel.IsHighEnhanceUnlocked(
+                _client?.Equipment, _client?.CharacterBag, _client?.EquipmentMaterialReward);
+            TextLines(_modalLayer, "FullEquipmentDetails", EquipmentScreenModel.DetailLines(item, highEnhanceUnlocked), 1410, 380, 1720, 800, 45);
             Button(_modalLayer, "EquipmentDetailBack", UiText.Get(UiTextIds.UI_GAMEPLAY_0140), 760, 1290, 660, CloseModal);
             if (_detailProduct == null && item != null)
             {

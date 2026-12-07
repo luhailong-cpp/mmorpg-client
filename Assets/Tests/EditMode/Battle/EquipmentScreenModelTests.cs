@@ -646,5 +646,39 @@ namespace MmorpgClient.Tests.EditMode.Battle
             Select(dps, 2, 3, Affix(302, 4, 0, 1, 100, "速度"));
             Assert.That(EquipmentScreenModel.EnhanceAffixBenefitLines(dps), Is.Empty);
         }
+
+        [Test]
+        public void HighEnhanceLockedHidesPlusElevenPreviewOnV1GearUntilUnlocked()
+        {
+            var item = new BagItemInfo
+            {
+                EquipKind = 11,
+                EquipProfile = 1,
+                EnhanceLevel = 10,
+                EnhanceMaxLevel = 15,
+                EnhanceBonusPermyriad = 2000,
+                EnhanceNext = new EquipEnhancePreview
+                {
+                    NextLevel = 11,
+                    SuccessRate = 1000,
+                    BonusPermyriad = 2100,
+                    MaterialConfigId = 3002,
+                    MaterialName = "百炼石",
+                    MaterialCount = 1,
+                    ExtraMaterialConfigId = 3421,
+                    ExtraMaterialName = "天工淬灵符",
+                    ExtraMaterialCount = 29,
+                },
+            };
+            item.BaseAttrs.Add(new EquipAttrLineInfo { AttrId = 1, Name = "物理攻击", Value = 1200, EnhanceBonus = 200, EnhanceNextValue = 1210 });
+
+            var lockedLines = EquipmentScreenModel.DetailLines(item, highEnhanceUnlocked: false);
+            Assert.That(lockedLines, Does.Contain("强化：+10 / +10（已满级）"));
+            Assert.That(lockedLines.Any(line => line.Contains("+11") || line.Contains("天工淬灵符")), Is.False);
+
+            var unlockedLines = EquipmentScreenModel.DetailLines(item, highEnhanceUnlocked: true);
+            Assert.That(unlockedLines, Does.Contain("强化：+10 / +15"));
+            Assert.That(unlockedLines, Does.Contain("下一级：+11，可强化基础项加成 21%"));
+        }
     }
 }

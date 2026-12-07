@@ -624,10 +624,11 @@ namespace MmorpgClient.UI.Ugui.Skills
                 UiText.Format(UiTextIds.UI_GAMEPLAY_0656,freeDesc,loadout.LightCardBonusSchemes,activeRented,unlocked),
                 18f, Ink, bold: true);
             CreateText("RentStatusLine2", modal.transform, 28f, 100f, 884f, 28f,
-                UiText.Format(UiTextIds.UI_SKILLS_0317,SkillLoadoutRentPlanner.FormatRemaining(loadout.RemainingRentSeconds),loadout.DiamondBalance),
+                UiText.Format(UiTextIds.UI_SKILLS_0317,SkillLoadoutRentPlanner.FormatSlotTerm(loadout),loadout.DiamondBalance),
                 18f, Brown);
             AddRule("RentRule1", modal.transform, 28f, 136f, 884f, 1f);
 
+            bool permanentMode = loadout.IsPermanentBuyoutMode;
             CreateText("RentStep1Title", modal.transform, 28f, 148f, 884f, 30f,
                 UiText.Format(UiTextIds.UI_SKILLS_0318,loadout.RentUnitPriceDiamond,loadout.RentPeriodDays),
                 19f, JadeInk, bold: true);
@@ -636,7 +637,7 @@ namespace MmorpgClient.UI.Ugui.Skills
             {
                 uint captured = t;
                 bool overCap = t > maxRentable;
-                bool underActive = loadout.IsRentActive && t < minAllowed;
+                bool underActive = permanentMode ? (t <= activeRented) : (loadout.IsRentActive && t < minAllowed);
                 bool enabled = !overCap && !underActive;
                 bool selected = enabled && _rentTargetSlots == t;
                 string sub = overCap ? UiText.Get(UiTextIds.UI_SKILLS_0319) : underActive ? UiText.Get(UiTextIds.UI_SKILLS_0320) : UiText.Format(UiTextIds.UI_SKILLS_0321,Math.Min(7u, loadout.FreeSchemes + loadout.LightCardBonusSchemes + t));
@@ -649,48 +650,62 @@ namespace MmorpgClient.UI.Ugui.Skills
                 optBtn.Button.onClick.AddListener(() =>
                 {
                     _rentTargetSlots = captured;
-                    if (!loadout.IsRentActive && _rentAddPeriods == 0u) _rentAddPeriods = 1u;
-                    if (loadout.IsRentActive && _rentTargetSlots <= activeRented && _rentAddPeriods == 0u) _rentAddPeriods = 1u;
+                    if (permanentMode) _rentAddPeriods = 0u;
+                    else
+                    {
+                        if (!loadout.IsRentActive && _rentAddPeriods == 0u) _rentAddPeriods = 1u;
+                        if (loadout.IsRentActive && _rentTargetSlots <= activeRented && _rentAddPeriods == 0u) _rentAddPeriods = 1u;
+                    }
                     Rebuild();
                 });
             }
 
-            CreateText("RentStep2Title", modal.transform, 28f, 266f, 884f, 30f,
-                UiText.Format(UiTextIds.UI_SKILLS_0323,loadout.RentMaxRemainingDays),
-                19f, JadeInk, bold: true);
+            if (!permanentMode)
+            {
+                CreateText("RentStep2Title", modal.transform, 28f, 266f, 884f, 30f,
+                    UiText.Format(UiTextIds.UI_SKILLS_0323,loadout.RentMaxRemainingDays),
+                    19f, JadeInk, bold: true);
 
-            (uint periods, string text)[] periodOptions =
+                (uint periods, string text)[] periodOptions =
+                {
+                    (0u, UiText.Get(UiTextIds.UI_GAMEPLAY_0664)),
+                    (1u, UiText.Format(UiTextIds.UI_GAMEPLAY_0665,loadout.RentPeriodDays)),
+                    (3u, UiText.Format(UiTextIds.UI_GAMEPLAY_0665,loadout.RentPeriodDays * 3u)),
+                    (6u, UiText.Format(UiTextIds.UI_GAMEPLAY_0665,loadout.RentPeriodDays * 6u)),
+                };
+                for (int i = 0; i < periodOptions.Length; i++)
+                {
+                    uint p = periodOptions[i].periods;
+                    var testQuote = SkillLoadoutRentPlanner.Plan(loadout, _rentTargetSlots, p);
+                    bool selected = _rentAddPeriods == p;
+                    var pBtn = CharacterAttributeVisuals.Button("LoadoutRentPeriod" + p, modal.transform,
+                        28f + i * 222f, 304f, 212f, 52f, periodOptions[i].text, selected, 18f);
+                    StyleCustomControl(pBtn, null,
+                        selected ? "guild_tab_selected" : "guild_tab_normal",
+                        selected ? QdaoRefreshArt.Ivory : (testQuote.Valid ? Ink : Brown), preserveReadOnlyColor: true);
+                    pBtn.SetInteractable(testQuote.Valid);
+                    pBtn.Button.onClick.AddListener(() => { _rentAddPeriods = p; Rebuild(); });
+                }
+            }
+            else
             {
-                (0u, UiText.Get(UiTextIds.UI_GAMEPLAY_0664)),
-                (1u, UiText.Format(UiTextIds.UI_GAMEPLAY_0665,loadout.RentPeriodDays)),
-                (3u, UiText.Format(UiTextIds.UI_GAMEPLAY_0665,loadout.RentPeriodDays * 3u)),
-                (6u, UiText.Format(UiTextIds.UI_GAMEPLAY_0665,loadout.RentPeriodDays * 6u)),
-            };
-            for (int i = 0; i < periodOptions.Length; i++)
-            {
-                uint p = periodOptions[i].periods;
-                var testQuote = SkillLoadoutRentPlanner.Plan(loadout, _rentTargetSlots, p);
-                bool selected = _rentAddPeriods == p;
-                var pBtn = CharacterAttributeVisuals.Button("LoadoutRentPeriod" + p, modal.transform,
-                    28f + i * 222f, 304f, 212f, 52f, periodOptions[i].text, selected, 18f);
-                StyleCustomControl(pBtn, null,
-                    selected ? "guild_tab_selected" : "guild_tab_normal",
-                    selected ? QdaoRefreshArt.Ivory : (testQuote.Valid ? Ink : Brown), preserveReadOnlyColor: true);
-                pBtn.SetInteractable(testQuote.Valid);
-                pBtn.Button.onClick.AddListener(() => { _rentAddPeriods = p; Rebuild(); });
+                _rentAddPeriods = 0u;
             }
 
             var quote = SkillLoadoutRentPlanner.Plan(loadout, _rentTargetSlots, _rentAddPeriods);
-            var quoteBox = CreateGuildImage("LoadoutRentQuoteBox", modal.transform, 28f, 372f, 884f, 128f,
+            var quoteBox = CreateGuildImage("LoadoutRentQuoteBox", modal.transform, 28f, permanentMode ? 280f : 372f, 884f, 128f,
                 "guild_row_normal", PaperLight);
             if (quote.Valid)
             {
                 ulong newRem = quote.NewExpiresAtSec > loadout.ServerNowSec ? quote.NewExpiresAtSec - loadout.ServerNowSec : 0UL;
+                string termText = permanentMode
+                    ? UiText.Get(UiTextIds.UI_GAMEPLAY_0660)
+                    : SkillLoadoutRentPlanner.FormatRemaining(newRem);
                 CreateText("QuoteCostLine", quoteBox.transform, 18f, 10f, 848f, 32f,
                     UiText.Format(UiTextIds.UI_SKILLS_0324,quote.TotalCost,quote.ProrateCost,quote.RenewCost),
                     20f, JadeInk, bold: true);
                 CreateText("QuoteEffectLine", quoteBox.transform, 18f, 46f, 848f, 28f,
-                    UiText.Format(UiTextIds.UI_SKILLS_0325,quote.NewUnlockedSchemes,SkillLoadoutRentPlanner.FormatRemaining(newRem)),
+                    UiText.Format(UiTextIds.UI_SKILLS_0325,quote.NewUnlockedSchemes,termText),
                     18f, Ink);
             }
             else
@@ -778,7 +793,12 @@ namespace MmorpgClient.UI.Ugui.Skills
             if (loadout == null) return;
             uint maxRentable = loadout.MaxRentableExtraSlots;
             uint activeRented = loadout.IsRentActive ? Math.Min(loadout.RentedExtraSlots, maxRentable) : 0u;
-            if (loadout.IsRentActive)
+            if (loadout.IsPermanentBuyoutMode)
+            {
+                _rentTargetSlots = activeRented < maxRentable ? activeRented + 1u : Math.Max(1u, maxRentable);
+                _rentAddPeriods = 0u;
+            }
+            else if (loadout.IsRentActive)
             {
                 if (activeRented < maxRentable)
                 {

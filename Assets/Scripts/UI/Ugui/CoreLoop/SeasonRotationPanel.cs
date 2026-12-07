@@ -21,6 +21,8 @@ namespace MmorpgClient.UI.Ugui.CoreLoop
         private uint _characterPresetId;
         private uint _petPresetId;
         private uint _inspectedPresetId;
+        private uint _skillCloneDungeonId = CoreGameplayLoopModels.SkillCloneGlobalDungeonId;
+        private uint _skillCloneSideSize = 1u;
         private bool _skillDetailOpen;
         private bool _queuePromptDismissed;
         private uint _lastQueuedSeconds;
@@ -150,12 +152,13 @@ namespace MmorpgClient.UI.Ugui.CoreLoop
             }
             else
             {
-                CoreLoopUiArt.Button("EnterRescue", transform, 524, 882, 650, 72,
+                CoreLoopUiArt.Button("EnterRescue", transform, 295, 882, 380, 72,
                     UiText.Get(UiTextIds.UI_CORELOOP_0189), () => _core.EnterGuardRescue(_characterPresetId, _petPresetId),
-                    hasPresets && phase == BattlePhase.None, true, 28, "btn_primary_gold");
-                CoreLoopUiArt.Button("EnterPolarity", transform, 1370, 882, 650, 72,
+                    hasPresets && phase == BattlePhase.None, true, 24, "btn_primary_gold");
+                CoreLoopUiArt.Button("EnterPolarity", transform, 695, 882, 380, 72,
                     UiText.Get(UiTextIds.UI_CORELOOP_0190), () => _core.EnterPolarity5v5(_characterPresetId, _petPresetId),
-                    hasPresets && phase == BattlePhase.None, true, 28, "btn_primary_gold");
+                    hasPresets && phase == BattlePhase.None, true, 24, "btn_primary_gold");
+                DrawSkillCloneEntryBar(phase == BattlePhase.None);
             }
             if (_skillDetailOpen && profile != null)
                 DrawAllPresetSkillsOverlay(profile);
@@ -243,6 +246,37 @@ namespace MmorpgClient.UI.Ugui.CoreLoop
             var rightTxt = CoreLoopUiArt.Text("PetSkillsSummary", transform, 1284, 814, 950, 48,
                 petLine, 19, CoreLoopUiArt.Ink, false, true);
             rightTxt.enableAutoSizing = true; rightTxt.fontSizeMin = 14; rightTxt.fontSizeMax = 19;
+        }
+
+        private void DrawSkillCloneEntryBar(bool interactable)
+        {
+            CoreLoopUiArt.Card(transform, "SkillCloneBar", 1100, 876, 1155, 82, true);
+            uint[] dungeons =
+            {
+                CoreGameplayLoopModels.SkillCloneGlobalDungeonId,
+                CoreGameplayLoopModels.SkillCloneTeamSplitDungeonId,
+                CoreGameplayLoopModels.SkillCloneSingleDungeonId,
+            };
+            string[] modeNames = { "镜像百法", "暗弈共池", "万法归一" };
+            for (int i = 0; i < dungeons.Length; ++i)
+            {
+                uint did = dungeons[i];
+                bool sel = _skillCloneDungeonId == did;
+                CoreLoopUiArt.Button("SkillCloneMode_" + did, transform, 1116 + i * 158, 890, 150, 54,
+                    modeNames[i], () => { _skillCloneDungeonId = did; Refresh(); }, interactable, sel, 19);
+            }
+            uint[] sizes = { 1u, 3u };
+            for (int i = 0; i < sizes.Length; ++i)
+            {
+                uint sz = sizes[i];
+                bool sel = _skillCloneSideSize == sz;
+                CoreLoopUiArt.Button("SkillCloneSize_" + sz, transform, 1596 + i * 92, 890, 84, 54,
+                    $"{sz}V{sz}", () => { _skillCloneSideSize = sz; Refresh(); }, interactable, sel, 19);
+            }
+            CoreLoopUiArt.Button("EnterSkillClone", transform, 1786, 884, 452, 66,
+                $"匹配万法同源({_skillCloneSideSize}V{_skillCloneSideSize})",
+                () => _core.EnterSkillClone(_skillCloneDungeonId, _skillCloneSideSize),
+                interactable, true, 23, "btn_primary_gold");
         }
 
         private void DrawRotationQueueBar(bool inQueue, bool cancelling)

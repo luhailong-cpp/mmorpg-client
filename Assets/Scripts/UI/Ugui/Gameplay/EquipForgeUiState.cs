@@ -581,15 +581,22 @@ namespace MmorpgClient.UI.Ugui.Gameplay
 
         private void FillEnhance(EquipForgeView view, BagItemInfo item, BagInfo bag, string gate)
         {
+            bool highEnhanceUnlocked = EquipBagModel.IsHighEnhanceUnlocked(
+                _client?.Equipment, bag, _client?.EquipmentMaterialReward);
+            uint displayMax = EquipBagModel.EffectiveDisplayEnhanceMaxLevel(item, highEnhanceUnlocked);
+            bool gatedAtStarterCap = !highEnhanceUnlocked && item.EquipProfile == 1u
+                && item.EnhanceMaxLevel > EquipBagModel.StarterEnhanceCap
+                && item.EnhanceLevel >= EquipBagModel.StarterEnhanceCap;
+
             view.EnhanceLevel = item.EnhanceLevel;
-            view.EnhanceMaxLevel = item.EnhanceMaxLevel;
-            view.EnhanceLevelText = item.EnhanceMaxLevel == 0 ? UiText.Get(UiTextIds.UI_GAMEPLAY_0339)
-                : UiText.Format(UiTextIds.UI_GAMEPLAY_0340,Number(item.EnhanceLevel),Number(item.EnhanceMaxLevel));
-            var check = EquipBagModel.CheckEnhance(item, bag);
+            view.EnhanceMaxLevel = displayMax;
+            view.EnhanceLevelText = displayMax == 0 ? UiText.Get(UiTextIds.UI_GAMEPLAY_0339)
+                : UiText.Format(UiTextIds.UI_GAMEPLAY_0340,Number(item.EnhanceLevel),Number(displayMax));
+            var check = gatedAtStarterCap ? EquipEnhanceCheck.MaxLevel : EquipBagModel.CheckEnhance(item, bag);
             view.EnhanceCheck = check;
             var next = item.EnhanceNext;
-            // 满级 / 未开放 / 实例未初始化时服务器不带预览:那时不显示成功率与消耗(EquipDisplay 同口径)。
-            bool hasNext = next != null && check != EquipEnhanceCheck.MaxLevel && item.EnhanceMaxLevel != 0;
+            // 满级 / 未开放 / 首套四件未齐 +10 / 实例未初始化时不展示下一级预览。
+            bool hasNext = !gatedAtStarterCap && next != null && check != EquipEnhanceCheck.MaxLevel && displayMax != 0;
             view.HasNextLevel = hasNext;
             if (hasNext)
             {

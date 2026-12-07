@@ -42,6 +42,7 @@ namespace MmorpgClient.Game.Team
             snapshot.RankedSeasonId = view.RankedSeasonId;
             snapshot.RankedRuleVersion = view.RankedRuleVersion;
             snapshot.FollowFormation = view.FollowFormation;
+            snapshot.VoiceSupported = view.VoiceSupported;
             snapshot.MatchQueued = view.MatchState == TeamBackfillProtocol.QueuedState;
             if (snapshot.MatchQueued)
             {

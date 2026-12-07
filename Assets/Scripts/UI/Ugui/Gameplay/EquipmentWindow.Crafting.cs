@@ -73,7 +73,9 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             }
             Icon(_body, product, 1740, 520, 360);
             Label(_body, "CraftProductName", Name(product) + " · " + product.EquipLevel + UiText.Get(UiTextIds.GAME_PLAYERFEATURES_0008), 2160, 510, 1480, 100, 56);
-            TextLines(_body, "CraftProductDetails", EquipmentScreenModel.DetailLines(product), 2160, 650, 1450, 470, 42);
+            bool highEnhanceUnlocked = EquipBagModel.IsHighEnhanceUnlocked(
+                _client?.Equipment, _client?.CharacterBag, _client?.EquipmentMaterialReward);
+            TextLines(_body, "CraftProductDetails", EquipmentScreenModel.DetailLines(product, highEnhanceUnlocked), 2160, 650, 1450, 470, 42);
             if (_craftOwnedMode)
             {
                 int index = 0;

@@ -157,7 +157,7 @@ namespace MmorpgClient.UI.Ugui.Guild
             {
                 _guildSync?.Dispose(); _guildSync = null;
                 if (_client != null) { _client.Changed -= Changed; _client.AssetsChanged -= OnAssetsChanged; _client.WarUpdated -= OnWarUpdated; _client.WarBountyEscrowSettled -= OnWarBountyEscrowSettled; _client.WarCreditNotDelivered -= OnWarCreditNotDelivered; _client.Dispose(); }
-                if (_warClient != null) { _warClient.Changed -= OnWarClientChanged; _warClient.AssetsChanged -= OnAssetsChanged; _warClient.Dispose(); _warClient = null; }
+                if (_warClient != null) { _warClient.Changed -= OnWarClientChanged; _warClient.AssetsChanged -= OnAssetsChanged; _warClient.AlertReceived -= OnWarAlertReceived; _warClient.Dispose(); _warClient = null; }
                 _game = game;
                 _client = game == null ? null : new GuildClient(new GameClientBattleTransport(game), () => game.GateConnectionIdentity,
                     economyRecovery: DurableRequestFileStore.ForOrigin(
@@ -171,7 +171,7 @@ namespace MmorpgClient.UI.Ugui.Guild
                     _client.WarCreditNotDelivered += OnWarCreditNotDelivered;
                     if (game.LandingSync != null) _guildSync = LandingSyncBindings.BindGuild(game.LandingSync, _client);
                 }
-                if (_warClient != null) { _warClient.Changed += OnWarClientChanged; _warClient.AssetsChanged += OnAssetsChanged; }
+                if (_warClient != null) { _warClient.Changed += OnWarClientChanged; _warClient.AssetsChanged += OnAssetsChanged; _warClient.AlertReceived += OnWarAlertReceived; }
                 _window.ResetSession(); _window.SetClient(_client);
                 _warWindow?.SetContext(_warClient, _client?.Info?.GuildId ?? 0UL, _client?.IsOfficerOrLeader ?? false);
                 _fieldHud?.SetContext(_warClient, _client?.Info?.GuildId ?? 0UL, game?.CurrentSceneConfigId ?? 0u);
@@ -183,7 +183,7 @@ namespace MmorpgClient.UI.Ugui.Guild
             if (_player != player)
             {
                 _player = player; _window.ResetSession(); _client?.Reset(); _window.SetClient(_client);
-                _warClient?.Reset(); _warWindow?.Hide(); _warWindow?.DismissAlert();
+                _warClient?.Reset(); _warWindow?.Hide(); _warWindow?.ClearAlerts();
                 _warWindow?.SetContext(_warClient, 0UL, false);
                 _fieldHud?.SetContext(_warClient, 0UL, 0u);
                 _leylineBanner?.Hide();
@@ -306,6 +306,14 @@ namespace MmorpgClient.UI.Ugui.Guild
             if (_warClient.OverviewLoading) return;
             if ((_warWindow != null && _warWindow.IsVisible) || GuildWarFieldHud.IsWildWarScene(_game?.CurrentSceneConfigId ?? 0u))
                 _warClient.RefreshOverview();
+        }
+        /// <summary>
+        /// 帮战播报说局面变了(灵脉易主、追杀令结案等,见 ChangesWarOverview):与 WAR_UPDATED 同样处理。
+        /// WAR_UPDATED 只发给本局参战人,这些播报发给整帮,没参战的帮众靠它重拉总览。
+        /// </summary>
+        private void OnWarAlertReceived(GuildWarAlertSnapshot alert)
+        {
+            if (alert != null && alert.ChangesWarOverview) OnWarUpdated();
         }
         /// <summary>本人发的追杀令托管银两在后台有了结局(GuildClient 收到 WAR_BOUNTY_ACTIVATED / WAR_BOUNTY_ESCROW_FAILED):交帮战模块提示并重拉总览。</summary>
         private void OnWarBountyEscrowSettled(bool activated) => _warClient?.NoteBountyEscrowSettled(activated);
@@ -447,7 +455,7 @@ namespace MmorpgClient.UI.Ugui.Guild
         {
             _guildSync?.Dispose(); _guildSync = null;
             if (_client != null) { _client.Changed -= Changed; _client.AssetsChanged -= OnAssetsChanged; _client.WarUpdated -= OnWarUpdated; _client.WarBountyEscrowSettled -= OnWarBountyEscrowSettled; _client.WarCreditNotDelivered -= OnWarCreditNotDelivered; _client.Dispose(); }
-            if (_warClient != null) { _warClient.Changed -= OnWarClientChanged; _warClient.AssetsChanged -= OnAssetsChanged; _warClient.Dispose(); _warClient = null; }
+            if (_warClient != null) { _warClient.Changed -= OnWarClientChanged; _warClient.AssetsChanged -= OnAssetsChanged; _warClient.AlertReceived -= OnWarAlertReceived; _warClient.Dispose(); _warClient = null; }
             _warWindow?.SetContext(null, 0UL, false);
             _fieldHud?.SetContext(null, 0UL, 0u);
             _leylineBanner?.Hide();

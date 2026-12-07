@@ -715,15 +715,28 @@ NPC_PAIRS = [
 # ── Helpers ────────────────────────────────────────────────────────────────────────────────────────
 
 def write_probe(target_dir: Path) -> None:
-    target_dir.mkdir(parents=True, exist_ok=True)
-    probe = target_dir / f".write_probe_{os.getpid()}_{threading.get_ident()}.tmp"
-    probe.write_text("ok", encoding="utf-8")
-    probe.unlink(missing_ok=True)
+    global ABORT_REASON
+    try:
+        target_dir.mkdir(parents=True, exist_ok=True)
+        probe = target_dir / f".write_probe_{os.getpid()}_{threading.get_ident()}.tmp"
+        probe.write_text("ok", encoding="utf-8")
+        probe.unlink(missing_ok=True)
+    except OSError as exc:
+        ABORT_REASON = f"Disk I/O guardrail tripped on {target_dir}: {exc}"
+        ABORT_EVENT.set()
+        raise RuntimeError(ABORT_REASON) from exc
 
 
 def is_valid_done(out_png: Path) -> bool:
     gen_json = Path(str(out_png) + ".generation.json")
-    return out_png.is_file() and out_png.stat().st_size > 10_000 and gen_json.is_file()
+    if not (out_png.is_file() and out_png.stat().st_size > 10_000 and gen_json.is_file()):
+        return False
+    try:
+        arr = np.array(Image.open(out_png).convert("RGBA"), dtype=np.uint8)
+        opaque_ratio = float((arr[:, :, 3] > 32).mean())
+        return opaque_ratio >= 0.02
+    except Exception:
+        return False
 
 
 def call_openai_image(prompt: str, references: list[Path], out_png: Path,

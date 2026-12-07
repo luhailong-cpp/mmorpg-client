@@ -47,13 +47,14 @@ namespace MmorpgClient.Game.AfkPass
         public static string LightCardBenefitsSummary(global::AfkPassInfo info)
         {
             uint slots = info != null && info.UnlockedLoadoutSlots > 0 ? info.UnlockedLoadoutSlots : 2u;
-            bool stage2Tradable = info != null && info.Stage2TradableEnabled;
+            bool passActive = info != null && (info.ExpiresAt > info.ServerNow
+                || info.UnlockedLoadoutSlots > 2u || info.WeeklyFreeTrialQuota > 0u);
             uint marketSlots = info != null && info.MarketListingLimit > 0 ? info.MarketListingLimit : 10u;
             uint stallHours = info != null && info.StallDurationHours > 0 ? info.StallDurationHours : 48u;
             uint trialQuota = info != null ? info.WeeklyFreeTrialQuota : 0u;
             uint trialUsed = info != null ? info.WeeklyFreeTrialUsed : 0u;
             uint trialLeft = trialQuota > trialUsed ? trialQuota - trialUsed : 0u;
-            return stage2Tradable
+            return passActive
                 ? UiText.Format(UiTextIds.GAME_AFKPASS_0006,slots,marketSlots,stallHours,trialLeft,trialQuota)
                 : UiText.Get(UiTextIds.GAME_AFKPASS_0007);
         }

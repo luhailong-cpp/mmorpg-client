@@ -84,6 +84,58 @@ namespace MmorpgClient.UI.Ugui.Gameplay
     /// </summary>
     public static class EquipBagModel
     {
+        public const uint StarterBasicEquipKindMin = 11u;
+        public const uint StarterBasicEquipKindMax = 14u;
+        public const uint StarterEnhanceCap = 10u;
+
+        /// <summary>
+        /// 2026-12-07 95:5 与时间保值体验门禁：首套 V1 基础四件（武器/衣服/头盔/鞋子，equip_kind 11..14）
+        /// 全部强化至 +10（或已进入二阶段周滚存池 / 已拥有任一 >+10 装备）前，客户端隐藏 +11~+15 强化与对应百宝阁精进商品。
+        /// </summary>
+        public static bool IsHighEnhanceUnlocked(
+            BagInfo equipment,
+            BagInfo characterBag = null,
+            EquipmentMaterialRewardSnapshot reward = null)
+        {
+            if (reward != null && reward.WeeklyPhaseActive) return true;
+            if (HasAnyHighEnhancedV1Item(equipment) || HasAnyHighEnhancedV1Item(characterBag)) return true;
+            if (equipment == null) return false;
+            uint mask = 0u;
+            foreach (var item in equipment.Items)
+            {
+                if (item == null || item.Count == 0 || item.EquipProfile != 1u || item.EnhanceMaxLevel == 0u) continue;
+                if (item.EquipKind >= StarterBasicEquipKindMin && item.EquipKind <= StarterBasicEquipKindMax
+                    && item.EnhanceLevel >= StarterEnhanceCap)
+                {
+                    mask |= 1u << (int)(item.EquipKind - StarterBasicEquipKindMin);
+                }
+            }
+            return mask == 0xFu;
+        }
+
+        private static bool HasAnyHighEnhancedV1Item(BagInfo bag)
+        {
+            if (bag == null) return false;
+            foreach (var item in bag.Items)
+            {
+                if (item != null && item.Count != 0 && item.EquipProfile == 1u && item.EnhanceLevel > StarterEnhanceCap)
+                    return true;
+            }
+            return false;
+        }
+
+        /// <summary>前端展示用有效强化上限：首套四件未齐 +10 前，V1 基础装上限柔和封顶展示为 +10。</summary>
+        public static uint EffectiveDisplayEnhanceMaxLevel(BagItemInfo item, bool highEnhanceUnlocked)
+        {
+            if (item == null || item.EnhanceMaxLevel == 0u) return 0u;
+            if (!highEnhanceUnlocked && item.EquipProfile == 1u
+                && item.EnhanceMaxLevel > StarterEnhanceCap && item.EnhanceLevel <= StarterEnhanceCap)
+            {
+                return StarterEnhanceCap;
+            }
+            return item.EnhanceMaxLevel;
+        }
+
         /// <summary>
         /// 装备栏的全部格子,按槽号升序(含空槽)。槽位定义取 Layout.EquipSlots,占用关系取 Layout.Slots。
         /// 被占着却不在定义里的槽(老服务器不下发定义,或表被改过)也画出来,否则那件装备点不到、卸不下。
@@ -349,6 +401,22 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                 if (available < next.CostGold) return EquipEnhanceCheck.GoldNotEnough;
             }
             return EquipEnhanceCheck.None;
+        }
+
+        /// <summary>下一级强化需要天工淬灵符且当前人物背包余量不足（用于强化页直跳百宝阁快捷入口，同步遵守首套 +10 前隐藏高阶强化的门禁）。</summary>
+        public static bool NeedsRefineTalisman(BagItemInfo item, BagInfo characterBag, bool highEnhanceUnlocked = true)
+        {
+            uint displayMax = EffectiveDisplayEnhanceMaxLevel(item, highEnhanceUnlocked);
+            if (item == null || displayMax == 0u || item.EnhanceLevel >= displayMax) return false;
+            var next = item.EnhanceNext;
+            if (next == null
+                || next.ExtraMaterialConfigId != MmorpgClient.Game.SpiritShop.SpiritShopModels.ItemRefineTalisman
+                || next.ExtraMaterialCount == 0u
+                || characterBag == null)
+            {
+                return false;
+            }
+            return CountOf(characterBag, next.ExtraMaterialConfigId) < next.ExtraMaterialCount;
         }
     }
 }

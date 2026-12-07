@@ -1,5 +1,6 @@
 using System;
 using MmorpgClient.Game.Team;
+using MmorpgClient.Game.Team.Voice;
 using MmorpgClient.UI.Ugui.Gameplay;
 using MmorpgClient.World;
 using TMPro;
@@ -18,14 +19,17 @@ namespace MmorpgClient.UI.Ugui.Team
         private const float RowHeight = 76;
         private const float ListHeight = 270;
         private const float RowWidth = 396;
-        private readonly RectTransform _root, _rows;
+        private readonly RectTransform _root, _rows, _voiceBar;
         private readonly TMP_Text _summary, _status, _followStatus, _summonLabel, _formationLabel, _footerHint;
         private readonly Button _list, _leave, _summon, _follow, _formation;
+        private readonly Button _voiceToggle, _voiceMic, _voiceSpeaker;
+        private readonly TMP_Text _voiceToggleLabel, _voiceMicLabel, _voiceSpeakerLabel;
         private readonly TMP_Text _followLabel;
         private readonly Image _formationIcon;
         private readonly ScrollRect _scroll;
         private TeamUiRoot _owner;
         private TeamUiState _state;
+        private TeamVoiceClient _voice;
         private bool _fresh, _disposed;
         private TeamFollowStatus _shownFollow = (TeamFollowStatus)(-1);
         private int _shownRecallSec = -1;
@@ -89,18 +93,36 @@ namespace MmorpgClient.UI.Ugui.Team
             _footerHint = Label(SummonUnavailableReason, "TeamHudSummonReason", _root, 8, 532, 400, 45, 18, GameplayUiArt.Muted);
             _footerHint.textWrappingMode = TextWrappingModes.Normal;
             _footerHint.alignment = TextAlignmentOptions.TopLeft;
+
+            // 组队实时语音紧凑操作条：默认整块隐藏，仅当服务端开启语音且本机宿主有可用语音桥时展示（零侵入首审与既有截图）。
+            _voiceBar = QdaoUguiFactory.CreateRect("TeamHudVoiceBar", _root, 0, 532, 416, 44);
+            _voiceToggle = TeamUiArt.Button(_voiceBar, "开启语音", 0, 0, 152, 44, ToggleVoice, true, fontSize: 21);
+            _voiceToggle.name = "TeamHudVoiceToggle";
+            _voiceToggleLabel = _voiceToggle.GetComponentInChildren<TMP_Text>(true);
+            _voiceMic = TeamUiArt.Button(_voiceBar, "麦克风开", 162, 0, 122, 44, ToggleVoiceMic, false, fontSize: 20);
+            _voiceMic.name = "TeamHudVoiceMic";
+            _voiceMicLabel = _voiceMic.GetComponentInChildren<TMP_Text>(true);
+            _voiceSpeaker = TeamUiArt.Button(_voiceBar, "听筒开", 294, 0, 122, 44, ToggleVoiceSpeaker, false, fontSize: 20);
+            _voiceSpeaker.name = "TeamHudVoiceSpeaker";
+            _voiceSpeakerLabel = _voiceSpeaker.GetComponentInChildren<TMP_Text>(true);
+            _voiceBar.gameObject.SetActive(false);
             Render();
         }
 
         /// <summary>同一宿主反复调用不会增加订阅；换宿主先解绑并清空旧主体显示。</summary>
         public void Bind(TeamUiRoot root)
         {
-            if (_disposed || (ReferenceEquals(_owner, root) && (_state == null || root != null))) return;
+            if (_disposed) return;
+            var nextVoice = root != null ? root.Voice : null;
+            if (ReferenceEquals(_owner, root) && ReferenceEquals(_voice, nextVoice) && (_state == null || root != null)) return;
             if (_state != null) _state.Changed -= StateChanged;
+            if (_voice != null) _voice.Changed -= VoiceChanged;
             _owner = root;
             _state = root != null ? root.State : null;
+            _voice = nextVoice;
             _fresh = root != null && root.Client != null && root.Client.HasFreshView;
             if (_state != null) _state.Changed += StateChanged;
+            if (_voice != null) _voice.Changed += VoiceChanged;
             _shownFollow = (TeamFollowStatus)(-1);
             _scroll.verticalNormalizedPosition = 1;
             Render();
@@ -111,7 +133,9 @@ namespace MmorpgClient.UI.Ugui.Team
         {
             if (_disposed) return;
             if (_state != null) _state.Changed -= StateChanged;
+            if (_voice != null) _voice.Changed -= VoiceChanged;
             _owner = null;
+            _voice = null;
             _state = state;
             _fresh = fresh;
             if (_state != null) _state.Changed += StateChanged;
@@ -123,6 +147,13 @@ namespace MmorpgClient.UI.Ugui.Team
             if (_disposed) return;
             if (_owner != null)
             {
+                if (!ReferenceEquals(_voice, _owner.Voice))
+                {
+                    if (_voice != null) _voice.Changed -= VoiceChanged;
+                    _voice = _owner.Voice;
+                    if (_voice != null) _voice.Changed += VoiceChanged;
+                    RenderVoiceControls();
+                }
                 bool fresh = _owner.Client != null && _owner.Client.HasFreshView;
                 bool freshChanged = _fresh != fresh;
                 int recallSec = Mathf.CeilToInt(_owner.RecallCooldownRemainingSeconds);
@@ -140,6 +171,12 @@ namespace MmorpgClient.UI.Ugui.Team
         private void StateChanged()
         {
             if (_owner != null) _fresh = _owner.Client != null && _owner.Client.HasFreshView;
+            Render();
+        }
+
+        private void VoiceChanged()
+        {
+            if (_disposed) return;
             Render();
         }
 
@@ -222,6 +259,7 @@ namespace MmorpgClient.UI.Ugui.Team
             _scroll.verticalNormalizedPosition = position;
             _shownFollow = (TeamFollowStatus)(-1);
             RenderFollow();
+            RenderVoiceControls();
         }
 
         private string StatusText()
@@ -244,7 +282,10 @@ namespace MmorpgClient.UI.Ugui.Team
             var row = QdaoUguiFactory.CreateRect("TeamHudMember_" + role.PlayerId, _rows, 0, y, RowWidth, 72);
             TeamUiArt.Art(row, "member_row", 0, 0, RowWidth, 72);
             Portrait(row, role);
-            Label(TeamViewMapper.DisplayName(role), "TeamHudName_" + role.PlayerId, row, 82, 5, 214, 32, 24);
+            string displayName = TeamViewMapper.DisplayName(role);
+            if (_voice != null && _voice.IsConnected && _voice.IsPlayerSpeaking(role.PlayerId))
+                displayName += " [语音]";
+            Label(displayName, "TeamHudName_" + role.PlayerId, row, 82, 5, 214, 32, 24);
             string level = role.Level > 0 ? UiText.Format(UiTextIds.UI_ATTRIBUTE_0051,role.Level) : UiText.Get(UiTextIds.UI_TEAM_0041);
             string school = !string.IsNullOrWhiteSpace(role.SchoolName) ? role.SchoolName :
                 role.ClassId switch { 1 => UiText.Get(UiTextIds.GAME_BATTLE_0131), 2 => UiText.Get(UiTextIds.GAME_BATTLE_0132), 3 => UiText.Get(UiTextIds.GAME_BATTLE_0133), 4 => UiText.Get(UiTextIds.GAME_BATTLE_0134), _ => UiText.Get(UiTextIds.UI_TEAM_0042) };
@@ -358,6 +399,31 @@ namespace MmorpgClient.UI.Ugui.Team
         private void OpenList() => _owner?.OpenTeamList();
         private void Summon() { if (CanSummon) _owner?.RecallTeamMembers(); }
         private void CycleFormation() { if (CanLeaderControl) _owner?.CycleTeamFormation(); }
+        private void ToggleVoice() => _owner?.ToggleTeamVoice();
+        private void ToggleVoiceMic() => _owner?.ToggleTeamVoiceMic();
+        private void ToggleVoiceSpeaker() => _owner?.ToggleTeamVoiceSpeaker();
+
+        private void RenderVoiceControls()
+        {
+            if (_voiceBar == null) return;
+            bool show = _voice != null && _voice.CanShowEntry;
+            _voiceBar.gameObject.SetActive(show);
+            if (_footerHint != null) _footerHint.gameObject.SetActive(!show);
+            if (!show) return;
+
+            bool active = _voice.IsActive;
+            bool connected = _voice.IsConnected;
+            if (_voiceToggleLabel != null)
+            {
+                _voiceToggleLabel.text = connected ? "退出语音"
+                    : active ? "连接中…" : "开启语音";
+            }
+            _voiceToggle.interactable = !active || connected;
+            _voiceMic.interactable = active;
+            _voiceSpeaker.interactable = active;
+            if (_voiceMicLabel != null) _voiceMicLabel.text = _voice.IsMicMuted ? "已闭麦" : "麦克风开";
+            if (_voiceSpeakerLabel != null) _voiceSpeakerLabel.text = _voice.IsSpeakerMuted ? "已静音" : "听筒开";
+        }
 
         /// <summary>暂离随时可点(撤回跟随声明)；归队会重新声明、由服务端把人带回队长身后，必须有新鲜视图及可用服务。</summary>
         public static bool CanToggleFollow(TeamFollowStatus status, bool fresh, bool serviceAvailable) => status switch
@@ -377,6 +443,7 @@ namespace MmorpgClient.UI.Ugui.Team
                 events.SetSelectedGameObject(null);
             _shownFollow = (TeamFollowStatus)(-1);
             RenderFollow();
+            RenderVoiceControls();
         }
 
         private Button Control(string caption, string name, float x, float y, float width, Action action, bool primary = false)
@@ -399,7 +466,9 @@ namespace MmorpgClient.UI.Ugui.Team
             if (_disposed) return;
             _disposed = true;
             if (_state != null) _state.Changed -= StateChanged;
+            if (_voice != null) _voice.Changed -= VoiceChanged;
             _state = null;
+            _voice = null;
             _owner = null;
             if (_root == null) return;
             _root.gameObject.SetActive(false);

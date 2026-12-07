@@ -243,7 +243,10 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                                 onRequestEnhanceBindConfirm: OpenEnhanceBindConfirm,
                                 onOpenUnseal: OpenUnsealConfirm,
                                 onOpenInherit: OpenInheritEnhance,
-                                onOpenUpgradeTier: OpenUpgradeTier);
+                                onOpenUpgradeTier: OpenUpgradeTier,
+                                onOpenRefineTalismanShop: MmorpgClient.UI.Ugui.SpiritShop.SpiritShopUiRoot.Instance?.Client?.IsSupported == true
+                                    ? OpenRefineTalismanShop
+                                    : (Action)null);
                             break;
                         case EquipmentPage.Artifacts: RenderArtifacts(); break;
                         case EquipmentPage.Polish: RenderPolish(); break;
@@ -274,6 +277,15 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                 } while (_renderAgain);
             }
             finally { _rendering = false; }
+        }
+
+        private void OpenRefineTalismanShop()
+        {
+            var spiritShop = MmorpgClient.UI.Ugui.SpiritShop.SpiritShopUiRoot.Instance;
+            if (WriteBlocked || spiritShop?.Client?.IsSupported != true) return;
+            Hide();
+            spiritShop.OpenTab(MmorpgClient.Game.SpiritShop.SpiritShopModels.TabAdvancement,
+                MmorpgClient.Game.SpiritShop.SpiritShopModels.GoodsRefineTalisman60);
         }
 
         private void TextLines(UnityEngine.Transform parent, string name, IEnumerable<string> lines, float x, float y, float w, float h, float font = 42)

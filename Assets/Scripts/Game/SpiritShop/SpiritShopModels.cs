@@ -189,6 +189,9 @@ namespace MmorpgClient.Game.SpiritShop
         public const uint GoodsCelestialInk = 202;
         public const uint GoodsUnsealTalisman = 203;
         public const uint GoodsInheritTalisman = 204;
+        public const uint GoodsRefineTalisman60 = 205;
+        public const uint GoodsRefineTalisman300 = 206;
+        public const uint GoodsRefineStoneSupply60 = 207;
         public const uint GoodsAppearanceCard = 301;
         public const uint GoodsRenameCard = 302;
         public const uint GoodsPetMorphCard = 303;
@@ -214,6 +217,10 @@ namespace MmorpgClient.Game.SpiritShop
         public const uint ItemCityLantern = 3418;
         public const uint ItemCityFirework = 3419;
         public const uint ItemCityTeaTable = 3420;
+        public const uint ItemRefineTalisman = 3421;
+
+        public static bool IsHighEnhanceGoods(uint goodsId) =>
+            goodsId == GoodsRefineTalisman60 || goodsId == GoodsRefineTalisman300 || goodsId == GoodsRefineStoneSupply60;
 
         public const uint StarterLimitGroupId = 1;
         public const uint MaxBuyPerRequestHardCap = 99;
@@ -312,14 +319,19 @@ namespace MmorpgClient.Game.SpiritShop
             return null;
         }
 
-        public static List<global::SpiritShopGoodsView> CollectGoodsForTab(global::SpiritShopInfo info, uint tabId)
+        public static List<global::SpiritShopGoodsView> CollectGoodsForTab(
+            global::SpiritShopInfo info,
+            uint tabId,
+            bool highEnhanceUnlocked = true)
         {
             var result = new List<global::SpiritShopGoodsView>();
             if (info?.Goods == null) return result;
             for (int i = 0; i < info.Goods.Count; i++)
             {
                 var g = info.Goods[i];
-                if (g != null && g.TabId == tabId) result.Add(g);
+                if (g == null || g.TabId != tabId) continue;
+                if (!highEnhanceUnlocked && IsHighEnhanceGoods(g.GoodsId)) continue;
+                result.Add(g);
             }
             result.Sort((a, b) =>
             {

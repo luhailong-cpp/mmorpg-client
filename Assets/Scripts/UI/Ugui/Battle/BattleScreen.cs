@@ -254,6 +254,7 @@ namespace MmorpgClient.UI.Ugui.Battle
         }
 
         private readonly RectTransform _prepBanPanel;
+        private readonly TMP_Text _prepBanTitleText;
         private readonly TMP_Text _prepBanCountText;
         private readonly UiTextButton _prepBanModeButton;
         private readonly UiTextButton _prepBanClearButton;
@@ -270,6 +271,7 @@ namespace MmorpgClient.UI.Ugui.Battle
 
         // 战斗/观战/回放顶部双方禁招浮条（battle_ban_strip_bg，点击展开完整技能名与护招/破禁详情）
         private readonly RectTransform _banStripRoot;
+        private readonly TMP_Text _banStripCenterText;
         private readonly Image[] _banStripIconsA = new Image[3];
         private readonly Image[] _banStripStampsA = new Image[3];
         private readonly Image[] _banStripIconsB = new Image[3];
@@ -981,11 +983,11 @@ namespace MmorpgClient.UI.Ugui.Battle
             BattleRoundCounter.ApplyNineSlice(prepBanBg, "panel_9slice");
             _prepBanPanel = prepBanBg.rectTransform;
 
-            var banHeaderTitle = QdaoUguiFactory.CreateText("PrepBanTitle", _prepBanPanel, 28f, 16f, 540f, 34f,
+            _prepBanTitleText = QdaoUguiFactory.CreateText("PrepBanTitle", _prepBanPanel, 28f, 16f, 540f, 34f,
                 UiText.Get(UiTextIds.UI_BATTLE_0210), 25f, QdaoUguiTheme.Html("#173F28"), TextAlignmentOptions.MidlineLeft);
-            QdaoUguiTheme.ApplyTypographyAuto(banHeaderTitle);
-            banHeaderTitle.fontStyle = FontStyles.Bold;
-            banHeaderTitle.raycastTarget = false;
+            QdaoUguiTheme.ApplyTypographyAuto(_prepBanTitleText);
+            _prepBanTitleText.fontStyle = FontStyles.Bold;
+            _prepBanTitleText.raycastTarget = false;
 
             _prepBanCountText = QdaoUguiFactory.CreateText("PrepBanCount", _prepBanPanel, 28f, 52f, 540f, 26f,
                 UiText.Get(UiTextIds.UI_BATTLE_0211), 19f, QdaoUguiTheme.Html("#6E5434"), TextAlignmentOptions.MidlineLeft);
@@ -1102,11 +1104,11 @@ namespace MmorpgClient.UI.Ugui.Battle
                 _banStripDetailExpanded = !_banStripDetailExpanded;
                 if (_banStripDetailRoot != null) _banStripDetailRoot.gameObject.SetActive(_banStripDetailExpanded);
             });
-            var banCenterLbl = QdaoUguiFactory.CreateText("BanStripCenter", _banStripRoot, 236f, 0f, 88f, 56f,
+            _banStripCenterText = QdaoUguiFactory.CreateText("BanStripCenter", _banStripRoot, 236f, 0f, 88f, 56f,
                 UiText.Get(UiTextIds.UI_BATTLE_0215), 19f, QdaoUguiTheme.Html("#FFF3D9"), TextAlignmentOptions.Center);
-            QdaoUguiTheme.ApplyTypographyAuto(banCenterLbl);
-            banCenterLbl.fontStyle = FontStyles.Bold;
-            banCenterLbl.raycastTarget = false;
+            QdaoUguiTheme.ApplyTypographyAuto(_banStripCenterText);
+            _banStripCenterText.fontStyle = FontStyles.Bold;
+            _banStripCenterText.raycastTarget = false;
             float[] teamAX = { 48f, 100f, 152f };
             float[] teamBX = { 376f, 428f, 480f };
             for (int i = 0; i < 3; i++)
@@ -3176,12 +3178,17 @@ namespace MmorpgClient.UI.Ugui.Battle
         {
             if (_prepPanel == null) return;
             bool prepActive = _prepState != null && _prepState.Active;
-            bool hasSkillBan = prepActive && _prepState.SkillBanSlotsPerTeam > 0u && _prepState.BanCandidateSkillIds.Count > 0;
+            bool hasSkillClone = BattleSkillBanModels.HasSkillClonePrep(_prepState);
+            bool hasSkillBan = !hasSkillClone && prepActive && _prepState.SkillBanSlotsPerTeam > 0u && _prepState.BanCandidateSkillIds.Count > 0;
             if (_spectatorPrepBanner != null)
             {
                 _spectatorPrepBanner.gameObject.SetActive(_spectate && prepActive);
                 if (_spectatorPrepText != null)
-                    _spectatorPrepText.text = (prepActive && _prepState.SkillBanSlotsPerTeam > 0u) ? UiText.Get(UiTextIds.UI_BATTLE_0329) : UiText.Get(UiTextIds.UI_BATTLE_0218);
+                {
+                    _spectatorPrepText.text = hasSkillClone
+                        ? "双方正在暗投技能克隆池…"
+                        : ((prepActive && _prepState.SkillBanSlotsPerTeam > 0u) ? UiText.Get(UiTextIds.UI_BATTLE_0329) : UiText.Get(UiTextIds.UI_BATTLE_0218));
+                }
             }
 
             bool show = !IsReadOnly && prepActive;
@@ -3428,9 +3435,11 @@ namespace MmorpgClient.UI.Ugui.Battle
             if (_prepTitleText != null)
             {
                 bool hasLoadoutChoices = _prepState.SelfAvailableSeals.Count > 0 || _prepState.SelfAvailablePets.Count > 0;
-                _prepTitleText.text = hasSkillBan
-                    ? (hasLoadoutChoices ? UiText.Get(UiTextIds.UI_BATTLE_0338) : UiText.Get(UiTextIds.UI_BATTLE_0339))
-                    : UiText.Get(UiTextIds.UI_BATTLE_0193);
+                _prepTitleText.text = hasSkillClone
+                    ? $"{BattleSkillBanModels.SkillCloneRuleTitle(_prepState.SkillCloneRule)} · 战前技能投票"
+                    : hasSkillBan
+                        ? (hasLoadoutChoices ? UiText.Get(UiTextIds.UI_BATTLE_0338) : UiText.Get(UiTextIds.UI_BATTLE_0339))
+                        : UiText.Get(UiTextIds.UI_BATTLE_0193);
             }
             if (hasSkillBan && canEdit && selfState != null
                 && selfState.NominatedBanSkillIds.Count == 0 && selfState.NominatedProtectSkillId == 0u
@@ -3485,7 +3494,7 @@ namespace MmorpgClient.UI.Ugui.Battle
 
         private void TogglePrepProtectMode()
         {
-            if (_prepState == null || _prepState.SkillProtectSlotsPerTeam == 0u) return;
+            if (_prepState == null || BattleSkillBanModels.HasSkillClonePrep(_prepState) || _prepState.SkillProtectSlotsPerTeam == 0u) return;
             _prepProtectMode = !_prepProtectMode;
             RefreshPrepBanUi();
         }
@@ -3511,8 +3520,10 @@ namespace MmorpgClient.UI.Ugui.Battle
         private void RefreshPrepBanUi()
         {
             if (_prepBanPanel == null) return;
-            bool show = !IsReadOnly && _prepState != null && _prepState.Active
+            bool hasSkillClone = !IsReadOnly && BattleSkillBanModels.HasSkillClonePrep(_prepState);
+            bool hasSkillBan = !IsReadOnly && !hasSkillClone && _prepState != null && _prepState.Active
                 && _prepState.SkillBanSlotsPerTeam > 0u && _prepState.BanCandidateSkillIds.Count > 0;
+            bool show = hasSkillClone || hasSkillBan;
             _prepBanPanel.gameObject.SetActive(show);
             if (!show)
             {
@@ -3520,6 +3531,17 @@ namespace MmorpgClient.UI.Ugui.Battle
                 return;
             }
             _prepBanPanel.SetAsLastSibling();
+
+            if (hasSkillClone)
+            {
+                RefreshPrepSkillCloneUi();
+                return;
+            }
+
+            if (_prepBanTitleText != null)
+                _prepBanTitleText.text = UiText.Get(UiTextIds.UI_BATTLE_0210);
+            for (int i = 0; i < _prepBanSlots.Length; i++)
+                _prepBanSlots[i].Frame.transform.parent.gameObject.SetActive(true);
 
             var selfState = FindPrepPlayerState(_prepState, _myId);
             bool locked = selfState?.Ready == true;
@@ -3705,6 +3727,195 @@ namespace MmorpgClient.UI.Ugui.Battle
             _prepBanContent.sizeDelta = new Vector2(1912f, Mathf.Max(300f, totalRows * pitch + 16f));
         }
 
+        private void RefreshPrepSkillCloneUi()
+        {
+            var selfState = FindPrepPlayerState(_prepState, _myId);
+            bool locked = selfState?.Ready == true;
+            long remainMs = (long)_prepState.DeadlineMs - BattleUiWidgets.NowUnixMs();
+            bool expired = _prepState.DeadlineMs != 0 && remainMs <= 0;
+            bool canEdit = IsChannelReady() && !locked && !expired && !_prepRequestPending;
+            uint maxSlots = _prepState.CloneVoteSlotsPerPlayer;
+            _prepProtectMode = false;
+
+            if (_prepBanTitleText != null)
+            {
+                _prepBanTitleText.text =
+                    $"{BattleSkillBanModels.SkillCloneRuleTitle(_prepState.SkillCloneRule)} · {BattleSkillBanModels.SkillCloneRuleSubtitle(_prepState.SkillCloneRule)}";
+            }
+
+            var previewIds = _prepState.TeamEffectiveCloneSkillIds.Count > 0
+                ? (IReadOnlyList<uint>)_prepState.TeamEffectiveCloneSkillIds
+                : (selfState != null ? (IReadOnlyList<uint>)selfState.NominatedCloneSkillIds : System.Array.Empty<uint>());
+            var emptySlotSprite = SeasonEconomyUiArt.LoadBattlePrepSkillBanSlice("prep_ban_slot_empty");
+            var filledSlotSprite = SeasonEconomyUiArt.LoadBattlePrepSkillBanSlice("prep_ban_slot_filled");
+            var emptyProtectSprite = SeasonEconomyUiArt.LoadBattlePrepSkillBanSlice("prep_protect_slot_empty");
+            var filledProtectSprite = SeasonEconomyUiArt.LoadBattlePrepSkillBanSlice("prep_protect_slot_filled");
+
+            for (int i = 0; i < _prepBanSlots.Length; i++)
+            {
+                var slot = _prepBanSlots[i];
+                bool slotVisible = (uint)i < maxSlots;
+                slot.Frame.transform.parent.gameObject.SetActive(slotVisible);
+                if (!slotVisible) continue;
+                uint sid = i < previewIds.Count ? previewIds[i] : 0u;
+                bool filled = sid != 0u;
+                slot.Frame.sprite = filled ? (filledSlotSprite ?? emptySlotSprite) : emptySlotSprite;
+                slot.Frame.color = slot.Frame.sprite != null ? Color.white : SeasonEconomyUiArt.BattleArenaJadeLight;
+                slot.SkillIcon.gameObject.SetActive(filled);
+                if (filled) slot.SkillIcon.sprite = LoadSkillIconForBan(sid);
+                slot.Stamp.gameObject.SetActive(false);
+                slot.NameText.text = filled ? BattleSkillBanModels.ResolveSkillName(sid) : $"待选#{i + 1}";
+            }
+
+            if (_prepProtectSlotRoot != null && _prepProtectSlot != null)
+            {
+                bool showFourth = maxSlots >= 4u;
+                _prepProtectSlotRoot.gameObject.SetActive(showFourth);
+                if (showFourth)
+                {
+                    uint sid4 = previewIds.Count > 3 ? previewIds[3] : 0u;
+                    bool filled4 = sid4 != 0u;
+                    _prepProtectSlot.Frame.sprite = filled4 ? (filledProtectSprite ?? emptyProtectSprite) : emptyProtectSprite;
+                    _prepProtectSlot.Frame.color = _prepProtectSlot.Frame.sprite != null ? Color.white : SeasonEconomyUiArt.BattleArenaJade;
+                    _prepProtectSlot.SkillIcon.gameObject.SetActive(filled4);
+                    if (filled4) _prepProtectSlot.SkillIcon.sprite = LoadSkillIconForBan(sid4);
+                    _prepProtectSlot.Stamp.gameObject.SetActive(false);
+                    _prepProtectSlot.NameText.text = filled4 ? BattleSkillBanModels.ResolveSkillName(sid4) : "待选#4";
+                }
+            }
+
+            int selfCount = selfState?.NominatedCloneSkillIds.Count ?? 0;
+            if (_prepBanCountText != null)
+            {
+                string teamLabel = _prepState.SkillCloneRule == SkillCloneRuleKind.SkillCloneTeamSplit ? "本队" : "暂定";
+                _prepBanCountText.text = locked
+                    ? $"已锁定 · {teamLabel}预览 {previewIds.Count}/{maxSlots} 招（等待全员锁定或倒计时结束）"
+                    : $"已投 {selfCount}/{maxSlots} 招 · {teamLabel}预览 {previewIds.Count}/{maxSlots} 招（点击技能投票）";
+            }
+            if (_prepBanModeButton != null)
+                _prepBanModeButton.SetVisible(false);
+            if (_prepBanClearButton != null)
+                _prepBanClearButton.SetInteractable(canEdit && selfCount > 0);
+
+            var tabActiveSprite = SeasonEconomyUiArt.LoadBattlePrepSkillBanSlice("prep_ban_tab_active");
+            var tabInactiveSprite = SeasonEconomyUiArt.LoadBattlePrepSkillBanSlice("prep_ban_tab_inactive");
+            var grouped = BattleSkillBanModels.GroupCandidatesByCategory(
+                _prepState.CloneCandidateSkillIds, BattleSkillBanModels.ResolveSkillCloneCategory);
+            if (_prepBanTabIndex < 0 || _prepBanTabIndex >= grouped.Length) _prepBanTabIndex = 0;
+            if (grouped[_prepBanTabIndex].Count == 0)
+            {
+                for (int i = 0; i < grouped.Length; i++)
+                {
+                    if (grouped[i].Count > 0) { _prepBanTabIndex = i; break; }
+                }
+            }
+            for (int i = 0; i < _prepBanTabs.Length; i++)
+            {
+                bool active = i == _prepBanTabIndex;
+                SeasonEconomyUiArt.ApplySlicedControlSprite(_prepBanTabs[i].Plate,
+                    active ? tabActiveSprite : tabInactiveSprite,
+                    active ? SeasonEconomyUiArt.BattleArenaJade : SeasonEconomyUiArt.BattleArenaPaper);
+                _prepBanTabs[i].Label.color = active ? QdaoUguiTheme.Html("#FFF3D9") : QdaoUguiTheme.Html("#172D20");
+                _prepBanTabs[i].SetText($"{BattleSkillBanModels.CategoryTabLabels[i]}({grouped[i].Count})");
+            }
+
+            ClearPrepBanCards();
+            var selfNominated = new HashSet<uint>();
+            if (selfState != null)
+            {
+                for (int i = 0; i < selfState.NominatedCloneSkillIds.Count; i++)
+                    selfNominated.Add(selfState.NominatedCloneSkillIds[i]);
+            }
+
+            var normalCardSprite = SeasonEconomyUiArt.LoadBattlePrepSkillBanSlice("prep_ban_candidate_normal");
+            var selectedCardSprite = SeasonEconomyUiArt.LoadBattlePrepSkillBanSlice("prep_ban_candidate_selected");
+            var bucket = grouped[_prepBanTabIndex];
+            const int cols = 18;
+            const float cardSize = 92f;
+            const float pitch = 104f;
+            Color normalInk = QdaoUguiTheme.Html("#172D20");
+            Color selectedCream = QdaoUguiTheme.Html("#FFF3D9");
+            for (int i = 0; i < bucket.Count; i++)
+            {
+                uint sid = bucket[i];
+                bool selected = selfNominated.Contains(sid);
+                int votes = BattleSkillBanModels.CountTeamCloneVotes(_prepState, sid);
+                int row = i / cols;
+                int col = i % cols;
+
+                var cardBtn = BattleUiWidgets.CreateTextButton($"CloneCard_{sid}", _prepBanContent,
+                    col * pitch + 8f, row * pitch + 6f, cardSize, cardSize, string.Empty, 14f,
+                    selected ? SeasonEconomyUiArt.BattleArenaJade : SeasonEconomyUiArt.BattleArenaPaper,
+                    selected ? selectedCream : normalInk);
+                cardBtn.Label.gameObject.SetActive(false);
+                SeasonEconomyUiArt.ApplySlicedControlSprite(cardBtn.Plate,
+                    selected ? selectedCardSprite : normalCardSprite,
+                    selected ? SeasonEconomyUiArt.BattleArenaJade : SeasonEconomyUiArt.BattleArenaPaper);
+
+                var icon = QdaoUguiFactory.CreateImage("Icon", cardBtn.Rect, 18f, 8f, 56f, 56f,
+                    LoadSkillIconForBan(sid), false);
+                icon.preserveAspect = true;
+
+                if (votes > 0)
+                {
+                    var voteTxt = QdaoUguiFactory.CreateText("Votes", cardBtn.Rect, 4f, 4f, 60f, 20f,
+                        $"×{votes}", 13f, selected ? selectedCream : QdaoUguiTheme.Html("#1B5A3A"),
+                        TextAlignmentOptions.MidlineLeft);
+                    voteTxt.fontStyle = FontStyles.Bold;
+                    voteTxt.raycastTarget = false;
+                }
+
+                var nameTxt = QdaoUguiFactory.CreateText("Name", cardBtn.Rect, 6f, 64f, 80f, 24f,
+                    BattleSkillBanModels.ResolveSkillName(sid), 15f, selected ? selectedCream : normalInk, TextAlignmentOptions.Center);
+                nameTxt.enableAutoSizing = true;
+                nameTxt.fontSizeMin = 11f;
+                nameTxt.fontSizeMax = 15f;
+                nameTxt.textWrappingMode = TextWrappingModes.NoWrap;
+                nameTxt.overflowMode = TextOverflowModes.Ellipsis;
+                nameTxt.raycastTarget = false;
+
+                uint captured = sid;
+                cardBtn.SetInteractable(canEdit);
+                cardBtn.Button.onClick.AddListener(() => OnPrepCloneCandidateClicked(captured));
+                _prepBanCards.Add(cardBtn.Rect.gameObject);
+            }
+
+            int totalRows = (bucket.Count + cols - 1) / cols;
+            _prepBanContent.sizeDelta = new Vector2(1912f, Mathf.Max(300f, totalRows * pitch + 16f));
+        }
+
+        private void OnPrepCloneCandidateClicked(uint skillId)
+        {
+            if (_prepState == null || _prepRequestPending || !BattleSkillBanModels.HasSkillClonePrep(_prepState)) return;
+            var selfState = FindPrepPlayerState(_prepState, _myId);
+            var nextClones = new List<uint>();
+            if (selfState != null)
+            {
+                for (int i = 0; i < selfState.NominatedCloneSkillIds.Count; i++)
+                    nextClones.Add(selfState.NominatedCloneSkillIds[i]);
+            }
+            if (!BattleSkillBanModels.ToggleCloneNomination(nextClones, skillId, _prepState.CloneVoteSlotsPerPlayer))
+            {
+                SetHint($"本模式每人最多投票 {_prepState.CloneVoteSlotsPerPlayer} 个技能，可先取消已选再改投");
+                return;
+            }
+            SendPrepCloneUpdate(nextClones);
+        }
+
+        private void SendPrepCloneUpdate(IReadOnlyList<uint> cloneIds)
+        {
+            if (_prepRequestPending || _owner?.Client == null) return;
+            ulong battleId = _state?.BattleId ?? 0ul;
+            _prepRequestPending = true;
+            RefreshPrepUi();
+            _owner.Client.UpdateBattlePrep(0u, 0ul, false, _ =>
+            {
+                if (_state?.BattleId != battleId) return;
+                _prepRequestPending = false;
+                RefreshPrepUi();
+            }, updateClonedSkills: true, clonedSkillIds: cloneIds);
+        }
+
         private void OnPrepBanCandidateClicked(uint skillId)
         {
             if (_prepState == null || _prepRequestPending) return;
@@ -3740,6 +3951,11 @@ namespace MmorpgClient.UI.Ugui.Battle
         {
             if (_prepState == null || _prepRequestPending) return;
             var empty = new List<uint>();
+            if (BattleSkillBanModels.HasSkillClonePrep(_prepState))
+            {
+                SendPrepCloneUpdate(empty);
+                return;
+            }
             bool hasProtect = _prepState.SkillProtectSlotsPerTeam > 0u;
             BattleSkillBanModels.PreferenceStore.Save(_myId, empty);
             if (hasProtect) BattleSkillBanModels.PreferenceStore.SaveProtected(_myId, 0u);
@@ -3767,7 +3983,8 @@ namespace MmorpgClient.UI.Ugui.Battle
         {
             if (_banStripRoot == null) return;
             bool inPrep = _prepState != null && _prepState.Active;
-            bool show = state != null && !inPrep && BattleSkillBanModels.HasAnyBanOrProtectReveal(state);
+            bool hasClone = BattleSkillBanModels.HasSkillCloneReveal(state);
+            bool show = state != null && !inPrep && (hasClone || BattleSkillBanModels.HasAnyBanOrProtectReveal(state));
             _banStripRoot.gameObject.SetActive(show);
             if (!show)
             {
@@ -3776,6 +3993,44 @@ namespace MmorpgClient.UI.Ugui.Battle
                 return;
             }
 
+            if (hasClone)
+            {
+                if (_banStripCenterText != null) _banStripCenterText.text = "万法同源";
+                var leftIds = new List<uint>(3);
+                var rightIds = new List<uint>(3);
+                if (state.SkillCloneRule == SkillCloneRuleKind.SkillCloneTeamSplit)
+                {
+                    for (int i = 0; i < state.TeamAClonedSkillIds.Count && leftIds.Count < 3; i++) leftIds.Add(state.TeamAClonedSkillIds[i]);
+                    for (int i = 0; i < state.TeamBClonedSkillIds.Count && rightIds.Count < 3; i++) rightIds.Add(state.TeamBClonedSkillIds[i]);
+                }
+                else
+                {
+                    int split = state.ClonedSkillIds.Count > 2 ? 2 : state.ClonedSkillIds.Count;
+                    for (int i = 0; i < split && leftIds.Count < 3; i++) leftIds.Add(state.ClonedSkillIds[i]);
+                    for (int i = split; i < state.ClonedSkillIds.Count && rightIds.Count < 3; i++) rightIds.Add(state.ClonedSkillIds[i]);
+                }
+                for (int i = 0; i < 3; i++)
+                {
+                    uint sidA = i < leftIds.Count ? leftIds[i] : 0u;
+                    _banStripIconsA[i].gameObject.SetActive(sidA != 0u);
+                    if (sidA != 0u) _banStripIconsA[i].sprite = LoadSkillIconForBan(sidA);
+                    _banStripStampsA[i].gameObject.SetActive(false);
+
+                    uint sidB = i < rightIds.Count ? rightIds[i] : 0u;
+                    _banStripIconsB[i].gameObject.SetActive(sidB != 0u);
+                    if (sidB != 0u) _banStripIconsB[i].sprite = LoadSkillIconForBan(sidB);
+                    _banStripStampsB[i].gameObject.SetActive(false);
+                }
+                if (_banStripDetailText != null)
+                    _banStripDetailText.text = BattleSkillBanModels.FormatCloneRevealSummary(state);
+                if (_banStripDetailRoot != null)
+                    _banStripDetailRoot.gameObject.SetActive(_banStripDetailExpanded);
+                if (state.BattleId != 0ul && state.RoundIndex <= 1u && _banRevealShownBattleId != state.BattleId)
+                    ShowBanRevealBanner(state);
+                return;
+            }
+
+            if (_banStripCenterText != null) _banStripCenterText.text = UiText.Get(UiTextIds.UI_BATTLE_0215);
             var stampSprite = SeasonEconomyUiArt.LoadBattlePrepSkillBanSlice("skill_banned_stamp");
             var protectBadgeSprite = SeasonEconomyUiArt.LoadBattlePrepSkillBanSlice("skill_protected_badge");
             for (int i = 0; i < 3; i++)
@@ -3823,31 +4078,71 @@ namespace MmorpgClient.UI.Ugui.Battle
             var stampSprite = SeasonEconomyUiArt.LoadBattlePrepSkillBanSlice("skill_banned_stamp");
             var protectBadgeSprite = SeasonEconomyUiArt.LoadBattlePrepSkillBanSlice("skill_protected_badge");
 
-            int doubleCount = 0;
-            for (int i = 0; i < state.TeamABannedSkillIds.Count; i++)
+            if (BattleSkillBanModels.HasSkillCloneReveal(state))
             {
-                if (BattleSkillBanModels.IsDoubleBanned(state, state.TeamABannedSkillIds[i])) doubleCount++;
+                string title = BattleSkillBanModels.SkillCloneRuleTitle(state.SkillCloneRule);
+                if (_banRevealTitleText != null)
+                    _banRevealTitleText.text = $"{title} · 全场同源技能揭晓";
+                if (_banRevealCenterText != null)
+                {
+                    _banRevealCenterText.text = state.SkillCloneRule == SkillCloneRuleKind.SkillCloneSingleSkill
+                        ? "急律生效\n冷≤1·蓝减半"
+                        : state.SkillCloneRule == SkillCloneRuleKind.SkillCloneTeamSplit
+                            ? $"双边合池\n共 {state.ClonedSkillIds.Count} 招"
+                            : $"全局同源\n共 {state.ClonedSkillIds.Count} 招";
+                }
+                var leftClones = new List<uint>(4);
+                var rightClones = new List<uint>(4);
+                if (state.SkillCloneRule == SkillCloneRuleKind.SkillCloneTeamSplit)
+                {
+                    for (int i = 0; i < state.TeamAClonedSkillIds.Count && leftClones.Count < 4; i++) leftClones.Add(state.TeamAClonedSkillIds[i]);
+                    for (int i = 0; i < state.TeamBClonedSkillIds.Count && rightClones.Count < 4; i++) rightClones.Add(state.TeamBClonedSkillIds[i]);
+                }
+                else if (state.SkillCloneRule == SkillCloneRuleKind.SkillCloneSingleSkill)
+                {
+                    if (state.ClonedSkillIds.Count > 0)
+                    {
+                        leftClones.Add(state.ClonedSkillIds[0]);
+                        rightClones.Add(state.ClonedSkillIds[0]);
+                    }
+                }
+                else
+                {
+                    int split = state.ClonedSkillIds.Count > 2 ? 2 : state.ClonedSkillIds.Count;
+                    for (int i = 0; i < split && leftClones.Count < 4; i++) leftClones.Add(state.ClonedSkillIds[i]);
+                    for (int i = split; i < state.ClonedSkillIds.Count && rightClones.Count < 4; i++) rightClones.Add(state.ClonedSkillIds[i]);
+                }
+                PopulateCloneRevealSide(_banRevealLeftSlots, leftClones, emptyBanSprite, filledBanSprite, emptyProtectSprite, filledProtectSprite);
+                PopulateCloneRevealSide(_banRevealRightSlots, rightClones, emptyBanSprite, filledBanSprite, emptyProtectSprite, filledProtectSprite);
             }
-            int counterCount = state.CounteredBanSkillIds.Count;
+            else
+            {
+                int doubleCount = 0;
+                for (int i = 0; i < state.TeamABannedSkillIds.Count; i++)
+                {
+                    if (BattleSkillBanModels.IsDoubleBanned(state, state.TeamABannedSkillIds[i])) doubleCount++;
+                }
+                int counterCount = state.CounteredBanSkillIds.Count;
 
-            if (_banRevealTitleText != null)
-            {
-                _banRevealTitleText.text = counterCount > 0
-                    ? UiText.Get(UiTextIds.UI_BATTLE_0351)
-                    : (doubleCount > 0 ? UiText.Get(UiTextIds.UI_BATTLE_0352) : UiText.Get(UiTextIds.UI_BATTLE_0216));
-            }
-            if (_banRevealCenterText != null)
-            {
-                string sub = counterCount > 0
-                    ? UiText.Format(UiTextIds.UI_BATTLE_0353,counterCount)
-                    : (doubleCount > 0 ? UiText.Format(UiTextIds.UI_BATTLE_0354,doubleCount) : UiText.Format(UiTextIds.UI_BATTLE_0355,state.BannedSkillIds.Count));
-                _banRevealCenterText.text = UiText.Format(UiTextIds.UI_BATTLE_0356,sub);
-            }
+                if (_banRevealTitleText != null)
+                {
+                    _banRevealTitleText.text = counterCount > 0
+                        ? UiText.Get(UiTextIds.UI_BATTLE_0351)
+                        : (doubleCount > 0 ? UiText.Get(UiTextIds.UI_BATTLE_0352) : UiText.Get(UiTextIds.UI_BATTLE_0216));
+                }
+                if (_banRevealCenterText != null)
+                {
+                    string sub = counterCount > 0
+                        ? UiText.Format(UiTextIds.UI_BATTLE_0353,counterCount)
+                        : (doubleCount > 0 ? UiText.Format(UiTextIds.UI_BATTLE_0354,doubleCount) : UiText.Format(UiTextIds.UI_BATTLE_0355,state.BannedSkillIds.Count));
+                    _banRevealCenterText.text = UiText.Format(UiTextIds.UI_BATTLE_0356,sub);
+                }
 
-            PopulateBanRevealSide(_banRevealLeftSlots, state, state.TeamABannedSkillIds, state.TeamAProtectedSkillId,
-                emptyBanSprite, filledBanSprite, emptyProtectSprite, filledProtectSprite, stampSprite, protectBadgeSprite);
-            PopulateBanRevealSide(_banRevealRightSlots, state, state.TeamBBannedSkillIds, state.TeamBProtectedSkillId,
-                emptyBanSprite, filledBanSprite, emptyProtectSprite, filledProtectSprite, stampSprite, protectBadgeSprite);
+                PopulateBanRevealSide(_banRevealLeftSlots, state, state.TeamABannedSkillIds, state.TeamAProtectedSkillId,
+                    emptyBanSprite, filledBanSprite, emptyProtectSprite, filledProtectSprite, stampSprite, protectBadgeSprite);
+                PopulateBanRevealSide(_banRevealRightSlots, state, state.TeamBBannedSkillIds, state.TeamBProtectedSkillId,
+                    emptyBanSprite, filledBanSprite, emptyProtectSprite, filledProtectSprite, stampSprite, protectBadgeSprite);
+            }
 
             RealtimeTween.Kill(_banRevealRoot.gameObject);
             _banRevealRoot.gameObject.SetActive(true);
@@ -3870,6 +4165,27 @@ namespace MmorpgClient.UI.Ugui.Battle
                     if (_banRevealCanvasGroup != null) _banRevealCanvasGroup.alpha = 1f;
                     _banRevealRoot.gameObject.SetActive(false);
                 }));
+        }
+
+        private void PopulateCloneRevealSide(
+            BanRevealSlotView[] slots, IReadOnlyList<uint> skillIds,
+            Sprite emptyBanSprite, Sprite filledBanSprite,
+            Sprite emptyProtectSprite, Sprite filledProtectSprite)
+        {
+            for (int i = 0; i < slots.Length; i++)
+            {
+                var slot = slots[i];
+                uint sid = i < skillIds.Count ? skillIds[i] : 0u;
+                bool has = sid != 0u;
+                Sprite emptySp = i == 3 ? emptyProtectSprite : emptyBanSprite;
+                Sprite filledSp = i == 3 ? filledProtectSprite : filledBanSprite;
+                slot.Frame.sprite = has ? (filledSp ?? emptySp) : emptySp;
+                slot.Icon.gameObject.SetActive(has);
+                if (has) slot.Icon.sprite = LoadSkillIconForBan(sid);
+                slot.Overlay.gameObject.SetActive(false);
+                slot.NameText.text = has ? BattleSkillBanModels.ResolveSkillName(sid) : string.Empty;
+                slot.NameText.color = QdaoUguiTheme.Html("#1B5A3A");
+            }
         }
 
         private void PopulateBanRevealSide(

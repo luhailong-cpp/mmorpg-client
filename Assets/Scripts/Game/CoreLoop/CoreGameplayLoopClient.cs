@@ -131,6 +131,16 @@ namespace MmorpgClient.Game.CoreLoop
             return ok;
         }
 
+        /// <summary>发起纯公平娱乐模式「万法同源 · 技能克隆」（Dungeon 116 镜像百法 / 117 暗弈共池 / 118 万法归一，支持 1V1/3V3，纯人物无宠物零门槛）。</summary>
+        public bool EnterSkillClone(uint dungeonConfigId = CoreGameplayLoopModels.SkillCloneGlobalDungeonId, uint sideSize = 1u)
+        {
+            if (_disposed) return false;
+            ClearFallbackState();
+            bool ok = _matchEntry.StartSkillClone(dungeonConfigId, sideSize);
+            if (!string.IsNullOrEmpty(_matchEntry.Status)) PublishStatus(_matchEntry.Status);
+            return ok;
+        }
+
         /// <summary>
         /// 120 秒等待兜底流：正在取消 -> 已取消后自动进单人首领试炼；
         /// 若取消中途已经成局进入 Preparing/WaitingAction，则立即取消切换并回到原局。

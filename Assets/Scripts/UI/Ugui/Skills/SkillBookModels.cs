@@ -85,9 +85,9 @@ namespace MmorpgClient.UI.Ugui.Skills
         public uint RentedExtraSlots;
         public ulong RentExpiresAtSec;
         public ulong ServerNowSec;
-        public ulong RentUnitPriceDiamond = 30;
-        public uint RentPeriodDays = 30;
-        public uint RentMaxRemainingDays = 180;
+        public ulong RentUnitPriceDiamond = 60;
+        public uint RentPeriodDays = 0;
+        public uint RentMaxRemainingDays = 0;
         public ulong DiamondBalance;
         public ulong AttributeResetCostGold;
         public ulong AttributeSwitchCooldownUntil;
@@ -96,8 +96,9 @@ namespace MmorpgClient.UI.Ugui.Skills
         public readonly List<SkillLoadoutSchemeView> Schemes = new();
 
         public bool LightCardActive => LightCardBonusSchemes > 0u;
-        public bool IsRentActive => RentedExtraSlots > 0u && RentExpiresAtSec > ServerNowSec;
-        public ulong RemainingRentSeconds => IsRentActive ? RentExpiresAtSec - ServerNowSec : 0UL;
+        public bool IsPermanentBuyoutMode => RentPeriodDays == 0u;
+        public bool IsRentActive => RentedExtraSlots > 0u && (IsPermanentBuyoutMode || RentExpiresAtSec > ServerNowSec);
+        public ulong RemainingRentSeconds => IsPermanentBuyoutMode ? 0UL : (IsRentActive ? RentExpiresAtSec - ServerNowSec : 0UL);
         public uint MaxRentableExtraSlots => SkillLoadoutRentPlanner.MaxRentableExtraSlots(
             FreeSchemes >= SkillLoadoutRentPlanner.BaseFreeSchemes ? FreeSchemes : SkillLoadoutRentPlanner.BaseFreeSchemes,
             LightCardActive);
@@ -188,13 +189,13 @@ namespace MmorpgClient.UI.Ugui.Skills
         public const uint LightCardBonusSchemes = 2;
         public const uint MaxRentedExtraSlots = 5;
         public const uint MaxSchemes = 7;
-        public const ulong RentUnitPriceDiamond = 30;
-        public const uint RentPeriodDays = 30;
+        public const ulong RentUnitPriceDiamond = 60;
+        public const uint RentPeriodDays = 0;
         public const ulong SecondsPerDay = 86400;
-        public const ulong RentPeriodSeconds = RentPeriodDays * SecondsPerDay;
-        public const uint RentMaxRemainingDays = 180;
-        public const ulong RentMaxRemainingSeconds = RentMaxRemainingDays * SecondsPerDay;
-        public const uint RentMaxPeriodsPerCall = 6;
+        public const ulong RentPeriodSeconds = 0;
+        public const uint RentMaxRemainingDays = 0;
+        public const ulong RentMaxRemainingSeconds = 0;
+        public const uint RentMaxPeriodsPerCall = 1;
         public const int MaxNameCodePoints = 12;
 
         public const string ArtBasePath = "UI/Ugui/SkillBuildLoadoutV1/";
@@ -256,17 +257,39 @@ namespace MmorpgClient.UI.Ugui.Skills
                 ? Math.Min(loadout.FreeSchemes, MaxSchemes)
                 : BaseFreeSchemes;
             bool lightCardActive = loadout != null && loadout.LightCardActive;
+            ulong unitPrice = loadout != null && loadout.RentUnitPriceDiamond > 0 ? loadout.RentUnitPriceDiamond : RentUnitPriceDiamond;
+            uint periodDays = loadout != null ? loadout.RentPeriodDays : RentPeriodDays;
+            uint maxRentable = MaxRentableExtraSlots(freeSchemes, lightCardActive);
+
+            // 2026-12-07 95:5 与时间保值升级：periodDays == 0 表示单套永久买断（永不过期、永不锁槽，仅按新增席位差额一次性扣费）。
+            if (periodDays == 0u)
+            {
+                uint currentOwned = loadout != null ? Math.Min(loadout.RentedExtraSlots, MaxRentedExtraSlots) : 0u;
+                if (addPeriods > RentMaxPeriodsPerCall)
+                    return new RentQuote(false, UiText.Get(UiTextIds.UI_SKILLS_0031), 0, 0, 0, 0, true);
+                if (targetRentedSlots < 1u || targetRentedSlots > maxRentable)
+                    return new RentQuote(false,
+                        UiText.Format(UiTextIds.UI_SKILLS_0029, freeSchemes + (lightCardActive ? LightCardBonusSchemes : 0u), maxRentable),
+                        0, 0, 0, 0, false);
+                if (targetRentedSlots < currentOwned)
+                    return new RentQuote(false, UiText.Get(UiTextIds.UI_SKILLS_0030), 0, 0, 0, 0, false);
+                if (targetRentedSlots == currentOwned)
+                    return new RentQuote(false, UiText.Get(UiTextIds.UI_SKILLS_0033), 0, 0, 0, 0, false);
+
+                uint addedPermanent = targetRentedSlots - currentOwned;
+                ulong totalPermanent = addedPermanent * unitPrice;
+                uint unlockedPermanent = Math.Min(MaxSchemes, freeSchemes + (lightCardActive ? LightCardBonusSchemes : 0u) + targetRentedSlots);
+                return new RentQuote(true, null, 0UL, totalPermanent, 0UL, unlockedPermanent, false);
+            }
+
             uint activeRented = loadout != null && loadout.IsRentActive ? Math.Min(loadout.RentedExtraSlots, MaxRentedExtraSlots) : 0u;
             ulong nowSec = loadout?.ServerNowSec ?? 0UL;
             ulong currentExpires = loadout?.RentExpiresAtSec ?? 0UL;
             bool rentActive = activeRented > 0u && currentExpires > nowSec;
             ulong remainingSec = rentActive ? currentExpires - nowSec : 0UL;
-            ulong unitPrice = loadout != null && loadout.RentUnitPriceDiamond > 0 ? loadout.RentUnitPriceDiamond : RentUnitPriceDiamond;
-            uint periodDays = loadout != null && loadout.RentPeriodDays > 0 ? loadout.RentPeriodDays : RentPeriodDays;
-            uint maxDays = loadout != null && loadout.RentMaxRemainingDays > 0 ? loadout.RentMaxRemainingDays : RentMaxRemainingDays;
+            uint maxDays = loadout != null && loadout.RentMaxRemainingDays > 0 ? loadout.RentMaxRemainingDays : 180u;
             ulong periodSec = periodDays * SecondsPerDay;
             ulong maxRemainSec = maxDays * SecondsPerDay;
-            uint maxRentable = MaxRentableExtraSlots(freeSchemes, lightCardActive);
 
             if (targetRentedSlots < 1u || targetRentedSlots > maxRentable)
                 return new RentQuote(false,
@@ -277,7 +300,7 @@ namespace MmorpgClient.UI.Ugui.Skills
             if (rentActive && targetRentedSlots < minAllowed)
                 return new RentQuote(false, UiText.Get(UiTextIds.UI_SKILLS_0030), 0, 0, 0, 0, false);
 
-            if (addPeriods > RentMaxPeriodsPerCall)
+            if (addPeriods > 6u)
                 return new RentQuote(false, UiText.Format(UiTextIds.UI_SKILLS_0031,maxDays), 0, 0, 0, 0, true);
 
             if (!rentActive && addPeriods == 0u)
@@ -305,6 +328,13 @@ namespace MmorpgClient.UI.Ugui.Skills
             ulong newExpires = addPeriods > 0u ? (nowSec + remainingSec + addSec) : currentExpires;
             uint newUnlocked = Math.Min(MaxSchemes, freeSchemes + (lightCardActive ? LightCardBonusSchemes : 0u) + targetRentedSlots);
             return new RentQuote(true, null, prorate, renew, newExpires, newUnlocked, false);
+        }
+
+        public static string FormatSlotTerm(SkillLoadoutView loadout)
+        {
+            if (loadout != null && loadout.IsPermanentBuyoutMode)
+                return loadout.RentedExtraSlots > 0u ? UiText.Get(UiTextIds.UI_GAMEPLAY_0660) : UiText.Get(UiTextIds.UI_SKILLS_0035);
+            return FormatRemaining(loadout?.RemainingRentSeconds ?? 0UL);
         }
 
         public static string FormatRemaining(ulong remainingSec)

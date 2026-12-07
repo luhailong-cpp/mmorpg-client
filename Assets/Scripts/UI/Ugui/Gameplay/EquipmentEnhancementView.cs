@@ -20,7 +20,8 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             Action<ulong> onRequestEnhanceBindConfirm = null,
             Action<ulong> onOpenUnseal = null,
             Action<ulong> onOpenInherit = null,
-            Action<ulong> onOpenUpgradeTier = null)
+            Action<ulong> onOpenUpgradeTier = null,
+            Action onOpenRefineTalismanShop = null)
         {
             var candidates = Candidates(client);
             var view = forge?.View ?? EquipForgeView.Closed;
@@ -39,8 +40,19 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             bool willBindOnEnhance = selected != null && view.HasNextLevel && selected.EnhanceNext?.WillBindOnEnhance == true;
             bool pityGuaranteed = selected != null && view.Stage == EquipForgeStage.Ready
                 && view.HasNextLevel && selected.EnhanceNext?.PityGuaranteedNext == true;
+            bool highEnhanceUnlocked = EquipBagModel.IsHighEnhanceUnlocked(
+                client?.Equipment, client?.CharacterBag, client?.EquipmentMaterialReward);
+            bool showBuyRefineTalisman = selected != null && view.Stage == EquipForgeStage.Ready
+                && view.HasNextLevel
+                && EquipBagModel.NeedsRefineTalisman(selected, client?.CharacterBag, highEnhanceUnlocked)
+                && onOpenRefineTalismanShop != null;
             EquipmentUiArt.Button(parent, "EnhancementRefresh", UiText.Get(UiTextIds.UI_BATTLE_0456), 150, 1350, 420,
                 () => forge?.Refresh(), enabled: forge != null && view.RefreshButton.Enabled);
+            if (showBuyRefineTalisman)
+            {
+                EquipmentUiArt.Button(parent, "EnhancementBuyRefineTalisman", UiText.Get(UiTextIds.UI_GAMEPLAY_0814), 2640, 1350, 480,
+                    onOpenRefineTalismanShop, primary: false, enabled: !writeBlocked);
+            }
             string commitLabel = willBindOnEnhance
                 ? UiText.Get(UiTextIds.UI_GAMEPLAY_0410)
                 : (pityGuaranteed ? view.EnhanceButton.Label + UiText.Get(UiTextIds.UI_GAMEPLAY_0411) : view.EnhanceButton.Label);
@@ -72,7 +84,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             if (status.Length == 0 && selected != null && !view.EnhanceButton.Enabled) status = view.EnhanceButton.Hint;
             if (status.Length == 0 && view.Stage != EquipForgeStage.Ready && view.Stage != EquipForgeStage.Closed)
                 status = view.StageText;
-            EquipmentUiArt.Label(parent, "EnhancementStatus", status, 620, 1356, 2500, 126, 42, true);
+            EquipmentUiArt.Label(parent, "EnhancementStatus", status, 620, 1356, showBuyRefineTalisman ? 1980 : 2500, 126, 42, true);
         }
 
         private static List<BagItemInfo> Candidates(PlayerFeaturesClient client)
@@ -180,7 +192,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                 var badge = QdaoUguiFactory.CreateImage("EnhancementSelectedTradeBadge", parent, 60, 266, 84, 84, selectedBadge, false);
                 badge.preserveAspect = true;
             }
-            bool isMaxEnhanced = item.EnhanceMaxLevel > 0 && item.EnhanceLevel >= item.EnhanceMaxLevel;
+            bool isMaxEnhanced = view.EnhanceMaxLevel > 0 && item.EnhanceLevel >= view.EnhanceMaxLevel;
             if (isMaxEnhanced)
             {
                 var crownSprite = SeasonEconomyUiArt.LoadIcon("badge_plus11_crown");
@@ -277,7 +289,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             }
             else
             {
-                bool isMax = item.EnhanceMaxLevel > 0 && item.EnhanceLevel >= item.EnhanceMaxLevel;
+                bool isMax = view.EnhanceMaxLevel > 0 && item.EnhanceLevel >= view.EnhanceMaxLevel;
                 float textX = 48f;
                 if (isMax)
                 {

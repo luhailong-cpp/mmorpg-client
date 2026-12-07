@@ -687,6 +687,11 @@ namespace MmorpgClient.Game.Guild
         public ulong FeudId { get; }
         public uint IssuerWins { get; }
         public uint TargetWins { get; }
+        /// <summary>追杀令结案(BountyResolved)的结局:追杀成功销单(Completed)或目标反杀撕单(TornByTarget)。</summary>
+        public GuildWarBountyStatus BountyStatus { get; }
+        /// <summary>追杀令目标反杀(BountyCounterKill):已反杀的不同追兵数 / 撕单所需数。</summary>
+        public uint CounterKills { get; }
+        public uint CounterKillTear { get; }
 
         public GuildWarAlertSnapshot(GuildWarAlertS2C msg)
         {
@@ -714,7 +719,28 @@ namespace MmorpgClient.Game.Guild
             FeudId = msg.FeudId;
             IssuerWins = msg.IssuerWins;
             TargetWins = msg.TargetWins;
+            BountyStatus = msg.BountyStatus;
+            CounterKills = msg.CounterKills;
+            CounterKillTear = msg.CounterKillTear;
         }
+
+        /// <summary>
+        /// 这条播报说明帮战局面已经变了(灵脉易主、追杀令结案或反杀、连胜、宿敌约战),缓存的总览随之过时。
+        /// 踢馆预警与追兵逼近只是提醒,局面没变。服务端的 WAR_UPDATED 只发给本局参战人,
+        /// 这些播报却发给整帮:没参战的帮众要靠它重拉总览。
+        /// </summary>
+        public bool ChangesWarOverview => Kind switch
+        {
+            GuildWarAlertKind.LeylineCaptured => true,
+            GuildWarAlertKind.LeylineReturnedUnowned => true,
+            GuildWarAlertKind.BountyResolved => true,
+            GuildWarAlertKind.BountyCounterKill => true,
+            GuildWarAlertKind.StreakBounty => true,
+            GuildWarAlertKind.FeudChallenge => true,
+            GuildWarAlertKind.FeudStarted => true,
+            GuildWarAlertKind.FeudEnded => true,
+            _ => false,
+        };
     }
 
     public sealed class GuildWarFieldTargetSnapshot
@@ -824,10 +850,22 @@ namespace MmorpgClient.Game.Guild
                     UiText.Format(UiTextIds.GAME_GUILD_0273,LeylineName(alert.LeylineId),alert.AttackerGuildName,alert.BannerHpPercent),
                 GuildWarAlertKind.LeylineCaptured =>
                     UiText.Format(UiTextIds.GAME_GUILD_0274,alert.AttackerGuildName,LeylineName(alert.LeylineId)),
+                // 灵脉回归无主:攻方帮破了占领帮的大旗却占不了(已占着别座,或开战之后已解散),守方帮名一定有。
+                GuildWarAlertKind.LeylineReturnedUnowned =>
+                    $"【{alert.AttackerGuildName}】击溃了【{alert.DefenderGuildName}】镇守的【{LeylineName(alert.LeylineId)}】大旗，灵脉回归无主！",
                 GuildWarAlertKind.PursuerEnteredMap =>
                     UiText.Format(UiTextIds.GAME_GUILD_0275,alert.AttackerGuildName,SceneName(alert.SceneConfigId),alert.ChannelNo),
-                GuildWarAlertKind.BountyResolved =>
-                    UiText.Format(UiTextIds.GAME_GUILD_0276,alert.ActorName,alert.TargetName),
+                // 追杀令播报口径:攻方帮 / actor 是追兵,守方帮 / target 是被追杀的目标。撕单时 RewardSilver 是目标拿走的那一半赏金。
+                GuildWarAlertKind.BountyResolved => alert.BountyStatus switch
+                {
+                    GuildWarBountyStatus.Completed =>
+                        $"【{alert.AttackerGuildName}】{alert.ActorName} 追杀【{alert.DefenderGuildName}】{alert.TargetName} 得手，追杀令销单，赏金 {alert.RewardSilver} 银两归追兵！",
+                    GuildWarBountyStatus.TornByTarget =>
+                        $"【{alert.DefenderGuildName}】{alert.TargetName} 连续反杀追兵，撕毁追杀令，夺走一半赏金 {alert.RewardSilver} 银两！",
+                    _ => UiText.Format(UiTextIds.GAME_GUILD_0276,alert.ActorName,alert.TargetName),
+                },
+                GuildWarAlertKind.BountyCounterKill =>
+                    $"【{alert.DefenderGuildName}】{alert.TargetName} 反杀了【{alert.AttackerGuildName}】的追兵 {alert.ActorName}！不同追兵反杀 {alert.CounterKills}/{alert.CounterKillTear}，满数即撕毁追杀令。",
                 GuildWarAlertKind.StreakBounty => alert.RewardSilver > 0
                     ? UiText.Format(UiTextIds.GAME_GUILD_0277,alert.AttackerGuildName,alert.ActorName,alert.DefenderGuildName,alert.TargetName,alert.StreakCount,alert.RewardSilver)
                     : UiText.Format(UiTextIds.GAME_GUILD_0278,alert.AttackerGuildName,alert.ActorName,alert.StreakCount),

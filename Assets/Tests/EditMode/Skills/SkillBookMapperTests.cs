@@ -228,11 +228,11 @@ namespace MmorpgClient.Tests.EditMode.Skills
                     FreeSchemes = 2,
                     LightCardBonusSchemes = 2,
                     RentedExtraSlots = 2,
-                    RentExpiresAtSec = 200000UL,
+                    RentExpiresAtSec = 0UL,
                     ServerNowSec = 100000UL,
-                    RentUnitPriceDiamond = 30UL,
-                    RentPeriodDays = 30u,
-                    RentMaxRemainingDays = 180u,
+                    RentUnitPriceDiamond = 60UL,
+                    RentPeriodDays = 0u,
+                    RentMaxRemainingDays = 0u,
                     DiamondBalance = 95UL,
                     AttributeResetCostGold = 12000UL,
                     AttributeSwitchCooldownUntil = 100045UL,
@@ -246,8 +246,10 @@ namespace MmorpgClient.Tests.EditMode.Skills
             Assert.That(snap.Loadout.FreeSchemes, Is.EqualTo(2u));
             Assert.That(snap.Loadout.LightCardActive, Is.True);
             Assert.That(snap.Loadout.RentedExtraSlots, Is.EqualTo(2u));
+            Assert.That(snap.Loadout.IsPermanentBuyoutMode, Is.True);
             Assert.That(snap.Loadout.IsRentActive, Is.True);
-            Assert.That(snap.Loadout.RemainingRentSeconds, Is.EqualTo(100000UL));
+            Assert.That(snap.Loadout.RemainingRentSeconds, Is.EqualTo(0UL));
+            Assert.That(snap.Loadout.RentUnitPriceDiamond, Is.EqualTo(60UL));
             Assert.That(snap.Loadout.DiamondBalance, Is.EqualTo(95UL));
             Assert.That(snap.Loadout.AttributeResetCostGold, Is.EqualTo(12000UL));
             Assert.That(snap.Loadout.ActiveAttributeSchemeId, Is.EqualTo(5u));

@@ -69,7 +69,9 @@ namespace MmorpgClient.Tests.EditMode.Battle
             ulong rentExpiresAtSec = 0UL,
             bool savedInScheme5 = false)
         {
-            uint activeRented = rentExpiresAtSec > serverNowSec ? rented : 0u;
+            uint activeRented = SkillLoadoutRentPlanner.RentPeriodDays == 0u
+                ? rented
+                : (rentExpiresAtSec > serverNowSec ? rented : 0u);
             uint unlocked = Math.Min(EquipLoadoutModel.MaxSchemes, free + cardBonus + activeRented);
             var snap = new EquipLoadoutSnapshot
             {
@@ -138,22 +140,24 @@ namespace MmorpgClient.Tests.EditMode.Battle
             Assert.That(EquipLoadoutModel.ValidateNameDraft("一二三四五六七八九十甲乙丙", out _), Is.False);
             Assert.That(EquipLoadoutModel.ValidateNameDraft("PVP高速控场", out _), Is.True);
 
-            // 席位来源标签：1..2 免、3..4 卡、5..7 锁（若有有效租期则租）
+            // 席位来源标签：1..2 免、3..4 卡、5..7 锁（若有永久买断席位则 永）
             Assert.That(EquipLoadoutModel.SchemeSeatTag(snap, 1u, true), Is.EqualTo("免"));
             Assert.That(EquipLoadoutModel.SchemeSeatTag(snap, 3u, true), Is.EqualTo("卡"));
             Assert.That(EquipLoadoutModel.SchemeSeatTag(snap, 5u, false), Is.EqualTo("锁"));
+            Assert.That(EquipLoadoutModel.SchemeSeatTag(snap, 5u, true), Is.EqualTo("永"));
             Assert.That(EquipLoadoutModel.HasSavedBindings(snap.Schemes[4]), Is.True);
             Assert.That(EquipLoadoutModel.HasSavedBindings(snap.Schemes[5]), Is.False);
 
-            // 投影至 SkillLoadoutRentPlanner 统一试算：2免 + 2卡 = 4套，最多再租 3 套封顶 7 套；+2套×30天 = 60 真实灵石
+            // 投影至 SkillLoadoutRentPlanner 统一试算：2免 + 2卡 = 4套，最多再买断 3 套封顶 7 套；+2套永久买断 = 120 真实灵石
             var view = EquipLoadoutModel.ToUnifiedRentView(snap);
             Assert.That(view.UnlockedSchemes, Is.EqualTo(4u));
             Assert.That(view.MaxRentableExtraSlots, Is.EqualTo(3u));
-            var quote = SkillLoadoutRentPlanner.Plan(view, targetRentedSlots: 2u, addPeriods: 1u);
+            Assert.That(view.IsPermanentBuyoutMode, Is.True);
+            var quote = SkillLoadoutRentPlanner.Plan(view, targetRentedSlots: 2u, addPeriods: 0u);
             Assert.That(quote.Valid, Is.True);
-            Assert.That(quote.TotalCost, Is.EqualTo(60UL));
+            Assert.That(quote.TotalCost, Is.EqualTo(120UL));
             Assert.That(quote.NewUnlockedSchemes, Is.EqualTo(6u));
-            var overCap = SkillLoadoutRentPlanner.Plan(view, targetRentedSlots: 4u, addPeriods: 1u);
+            var overCap = SkillLoadoutRentPlanner.Plan(view, targetRentedSlots: 4u, addPeriods: 0u);
             Assert.That(overCap.Valid, Is.False);
         }
 
@@ -250,8 +254,8 @@ namespace MmorpgClient.Tests.EditMode.Battle
 
             bool? doneOk = null;
             string doneMsg = null;
-            // 未先打开技能书加载 State.Snapshot，也必须允许直接从装备窗发起统一按套租用
-            skills.RentLoadoutSlots(targetRentedSlots: 2u, addPeriods: 1u, expectedCostDiamond: 60UL, (ok, msg) =>
+            // 未先打开技能书加载 State.Snapshot，也必须允许直接从装备窗发起统一按套永久买断
+            skills.RentLoadoutSlots(targetRentedSlots: 2u, addPeriods: 0u, expectedCostDiamond: 120UL, (ok, msg) =>
             {
                 doneOk = ok;
                 doneMsg = msg;
@@ -260,15 +264,15 @@ namespace MmorpgClient.Tests.EditMode.Battle
             var call = _net.CallsOf(SceneSkillClientPlayerRpc.RentSkillLoadoutSlotsMessageId).Last();
             var req = (RentSkillLoadoutSlotsRequest)call.Request;
             Assert.That(req.TargetRentedSlots, Is.EqualTo(2u));
-            Assert.That(req.AddPeriods, Is.EqualTo(1u));
-            Assert.That(req.ExpectedCostDiamond, Is.EqualTo(60UL));
+            Assert.That(req.AddPeriods, Is.EqualTo(0u));
+            Assert.That(req.ExpectedCostDiamond, Is.EqualTo(120UL));
 
             call.Respond(new RentSkillLoadoutSlotsResponse
             {
                 ClientRequestId = req.ClientRequestId,
                 RentedExtraSlots = 2u,
-                SpentDiamond = 60UL,
-                RentExpiresAtSec = 1000000UL + 30UL * 86400UL,
+                SpentDiamond = 120UL,
+                RentExpiresAtSec = 0UL,
             });
 
             Assert.That(doneOk, Is.True);
@@ -328,9 +332,9 @@ namespace MmorpgClient.Tests.EditMode.Battle
             Assert.That(unsynced.Slots[0].ClickKind, Is.EqualTo(PreBattleLoadoutClickKind.Refresh));
             Assert.That(unsynced.Slots[0].CanClick, Is.True);
 
-            // 2 永久免费 + 2 轻享卡 + 1 租用 = 5 套解锁，方案 6..7 锁定
+            // 2 永久免费 + 2 轻享卡 + 1 永久买断 = 5 套解锁，方案 6..7 锁定
             var snap = MakeSnapshot(free: 2u, cardBonus: 2u, rented: 1u, active: 1u,
-                serverNowSec: 1000000UL, rentExpiresAtSec: 1000000UL + 10UL * 86400UL);
+                serverNowSec: 1000000UL, rentExpiresAtSec: 0UL);
             snap.Schemes[1].Name = "PVP控场";
             snap.Schemes[1].MissingCount = 2u;
 
@@ -375,10 +379,11 @@ namespace MmorpgClient.Tests.EditMode.Battle
             Assert.That(EquipLoadoutModel.FormatCompactSlotLabel(queued.Slots[1], narrow: true), Is.EqualTo(queued.Slots[1].Label));
             Assert.That(EquipLoadoutModel.FormatCompactSlotLabel(expiredBar.Slots[4], narrow: true), Does.Contain("·锁"));
 
-            // 未解锁轻提示与签名变更校验（含同解锁状态但租用/免费切片变化时的签名失效）
+            // 未解锁轻提示与签名变更校验（含同解锁状态但买断/免费切片变化时的签名失效）
             string lockHint = EquipLoadoutModel.FormatLockedPreBattleHint(6u, snap);
             Assert.That(lockHint, Does.Contain("方案六"));
-            Assert.That(lockHint, Does.Contain("30 灵石"));
+            Assert.That(lockHint, Does.Contain("60 真实灵石"));
+            Assert.That(lockHint, Does.Contain("永久买断"));
             Assert.That(lockHint, Does.Contain("三合一共享"));
             int sigQueued = EquipLoadoutModel.ComputePreBattleBarSignature(queued);
             int sigQueuedAgain = EquipLoadoutModel.ComputePreBattleBarSignature(

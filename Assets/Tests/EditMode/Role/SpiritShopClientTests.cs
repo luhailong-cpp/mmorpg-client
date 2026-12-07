@@ -398,5 +398,54 @@ namespace MmorpgClient.Tests.EditMode.Role
             Assert.IsTrue(client.StatusIsError);
             Assert.Greater(net.Calls.Count, callsBefore, "Expired festival goods must trigger shelf refresh.");
         }
+
+        [Test]
+        public void HighEnhanceGoods205To207AreHiddenUntilHighEnhanceUnlocked()
+        {
+            var info = SampleShopInfo();
+            info.Goods.Add(new global::SpiritShopGoodsView
+            {
+                GoodsId = SpiritShopModels.GoodsRefineTalisman60,
+                TabId = SpiritShopModels.TabAdvancement,
+                SortOrder = 50,
+                Name = "天工淬灵符（60枚）",
+                CurrencyType = SpiritShopModels.CurrencyDiamond,
+                UnitPrice = 60,
+            });
+            info.Goods.Add(new global::SpiritShopGoodsView
+            {
+                GoodsId = SpiritShopModels.GoodsRefineTalisman300,
+                TabId = SpiritShopModels.TabAdvancement,
+                SortOrder = 60,
+                Name = "天工淬灵符匣（300枚）",
+                CurrencyType = SpiritShopModels.CurrencyDiamond,
+                UnitPrice = 300,
+            });
+            info.Goods.Add(new global::SpiritShopGoodsView
+            {
+                GoodsId = SpiritShopModels.GoodsRefineStoneSupply60,
+                TabId = SpiritShopModels.TabAdvancement,
+                SortOrder = 70,
+                Name = "百炼石补给包（60枚）",
+                CurrencyType = SpiritShopModels.CurrencyDiamond,
+                UnitPrice = 60,
+            });
+
+            Assert.IsTrue(SpiritShopModels.IsHighEnhanceGoods(SpiritShopModels.GoodsRefineTalisman60));
+            Assert.IsTrue(SpiritShopModels.IsHighEnhanceGoods(SpiritShopModels.GoodsRefineTalisman300));
+            Assert.IsTrue(SpiritShopModels.IsHighEnhanceGoods(SpiritShopModels.GoodsRefineStoneSupply60));
+            Assert.IsFalse(SpiritShopModels.IsHighEnhanceGoods(SpiritShopModels.GoodsStarGuaranteeCharm));
+
+            var lockedTab = SpiritShopModels.CollectGoodsForTab(info, SpiritShopModels.TabAdvancement, highEnhanceUnlocked: false);
+            Assert.AreEqual(1, lockedTab.Count);
+            Assert.AreEqual(SpiritShopModels.GoodsStarGuaranteeCharm, lockedTab[0].GoodsId);
+
+            var unlockedTab = SpiritShopModels.CollectGoodsForTab(info, SpiritShopModels.TabAdvancement, highEnhanceUnlocked: true);
+            Assert.AreEqual(4, unlockedTab.Count);
+            Assert.AreEqual(SpiritShopModels.GoodsStarGuaranteeCharm, unlockedTab[0].GoodsId);
+            Assert.AreEqual(SpiritShopModels.GoodsRefineTalisman60, unlockedTab[1].GoodsId);
+            Assert.AreEqual(SpiritShopModels.GoodsRefineTalisman300, unlockedTab[2].GoodsId);
+            Assert.AreEqual(SpiritShopModels.GoodsRefineStoneSupply60, unlockedTab[3].GoodsId);
+        }
     }
 }

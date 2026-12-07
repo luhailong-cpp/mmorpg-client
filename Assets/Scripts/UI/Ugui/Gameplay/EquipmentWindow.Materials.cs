@@ -65,12 +65,12 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             Render();
         }
 
-        private void FillMaterialRatio3To7()
+        private void FillMaterialRatio1To19()
         {
             var snapshot = _client?.EquipmentMaterialReward;
             if (!MaterialChoiceEditable(snapshot) || !_materialSelectionReady || snapshot.Revision != _materialRevision ||
                 snapshot.BatchUnits != _materialBatch || !HasRefineTalismanOption(snapshot)) return;
-            uint stone = (_materialBatch * 3u + 5u) / 10u;
+            uint stone = (_materialBatch + 10u) / 20u;
             if (stone > _materialBatch) stone = _materialBatch;
             _materialCraft = 0u;
             _materialStone = stone;
@@ -128,7 +128,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                 }
                 else
                 {
-                    uint tradableLimit = snapshot.TradableLifetimeLimit > 0u ? snapshot.TradableLifetimeLimit : 60u;
+                    uint tradableLimit = snapshot.TradableLifetimeLimit;
                     softPillText = UiText.Get(UiTextIds.UI_GAMEPLAY_0696);
                     quotaText = UiText.Format(UiTextIds.UI_GAMEPLAY_0697,ledgerEarned,ledgerLimit,snapshot.TradableEarnedTotal,tradableLimit) + batchSplit;
                 }
@@ -172,7 +172,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                 UiText.Format(UiTextIds.UI_GAMEPLAY_0699, MaterialSelectedTotal, snapshot?.BatchUnits ?? 0),
                 showRatioButton ? 810 : 1210, 1094, showRatioButton ? 1650 : 1700, 76, 48, color: Jade);
             if (showRatioButton)
-                Button(_modalLayer, "MaterialChoiceRatio37", "3:7", 2520, 1074, 620, FillMaterialRatio3To7, enabled: editable);
+                Button(_modalLayer, "MaterialChoiceRatio119", "1:19", 2520, 1074, 620, FillMaterialRatio1To19, enabled: editable);
             string reason = pending ? UiText.Get(UiTextIds.UI_GAMEPLAY_0700) :
                 !string.IsNullOrEmpty(_notice) ? _notice :
                 snapshot?.Available == true && !snapshot.CanClaim ? UiText.ResolveServerText(snapshot.UnavailableReason) :

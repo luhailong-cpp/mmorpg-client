@@ -9,6 +9,7 @@ using MmorpgClient.Localization;
 using MmorpgClient.Net.Generated;
 using MmorpgClient.UI.Ugui.Guild;
 using NUnit.Framework;
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -518,12 +519,16 @@ namespace MmorpgClient.Tests.EditMode.Guild
                 Assert.That(win.AlertRoot.gameObject.activeSelf, Is.True);
                 Assert.That(FindButton(win.AlertRoot, "AlertActionStreak"), Is.Not.Null);
 
+                // 后到的播报排队,不盖掉正在展示的那条;点忽略后接着展示下一条。
                 _net.Push(GuildServiceRpc.NotifyGuildWarAlertMessageId, new GuildWarAlertS2C
                 {
                     Kind = GuildWarAlertKind.FeudChallenge,
                     FeudId = 88002UL,
                     AttackerGuildName = "青云阁",
                 });
+                Assert.That(FindButton(win.AlertRoot, "AlertActionStreak"), Is.Not.Null);
+                Assert.That(FindButton(win.AlertRoot, "AlertActionFeud"), Is.Null);
+                FindButton(win.AlertRoot, "AlertDismiss").onClick.Invoke();
                 Assert.That(FindButton(win.AlertRoot, "AlertActionFeud"), Is.Not.Null);
 
                 // 野外 3D 灵脉战旗实景实体与底栏旗台动作条
@@ -559,6 +564,114 @@ namespace MmorpgClient.Tests.EditMode.Guild
             finally
             {
                 banner.Dispose();
+                UnityEngine.Object.DestroyImmediate(host);
+            }
+        }
+
+        [Test]
+        public void AlertTextsTellLeylineReturnBountyOutcomeAndCounterKillApart()
+        {
+            string returned = GuildWarText.FormatAlert(new GuildWarAlertSnapshot(new GuildWarAlertS2C
+            {
+                Kind = GuildWarAlertKind.LeylineReturnedUnowned,
+                LeylineId = 2,
+                AttackerGuildName = "沧澜盟",
+                DefenderGuildName = "青云阁",
+            }));
+            Assert.That(returned, Does.Contain("沧澜盟").And.Contain("青云阁").And.Contain(GuildWarText.LeylineName(2)));
+            Assert.That(returned, Is.Not.EqualTo(UiText.Get(UiTextIds.GAME_GUILD_0282)));
+
+            // 追杀令播报口径:攻方帮 / actor 是追兵,守方帮 / target 是目标。
+            GuildWarAlertSnapshot Bounty(GuildWarAlertKind kind, GuildWarBountyStatus status, ulong reward, uint kills, uint tear) =>
+                new GuildWarAlertSnapshot(new GuildWarAlertS2C
+                {
+                    Kind = kind,
+                    BountyStatus = status,
+                    RewardSilver = reward,
+                    CounterKills = kills,
+                    CounterKillTear = tear,
+                    AttackerGuildName = "沧澜盟",
+                    ActorName = "云中客",
+                    DefenderGuildName = "青云阁",
+                    TargetName = "剑尘",
+                });
+            var hunted = Bounty(GuildWarAlertKind.BountyResolved, GuildWarBountyStatus.Completed, 4501, 0, 0);
+            var torn = Bounty(GuildWarAlertKind.BountyResolved, GuildWarBountyStatus.TornByTarget, 2250, 0, 0);
+            Assert.That(hunted.BountyStatus, Is.EqualTo(GuildWarBountyStatus.Completed));
+            string huntedText = GuildWarText.FormatAlert(hunted);
+            string tornText = GuildWarText.FormatAlert(torn);
+            Assert.That(huntedText, Does.Contain("云中客").And.Contain("剑尘").And.Contain("4501"));
+            Assert.That(tornText, Does.Contain("剑尘").And.Contain("2250"));
+            Assert.That(tornText, Is.Not.EqualTo(huntedText));
+            // 没带结局(服务端总会带)退回原来的笼统说法。
+            Assert.That(GuildWarText.FormatAlert(Bounty(GuildWarAlertKind.BountyResolved, GuildWarBountyStatus.Unspecified, 0, 0, 0)),
+                Is.EqualTo(UiText.Format(UiTextIds.GAME_GUILD_0276, "云中客", "剑尘")));
+
+            var counterKill = Bounty(GuildWarAlertKind.BountyCounterKill, GuildWarBountyStatus.Unspecified, 0, 1, 2);
+            Assert.That(counterKill.CounterKills, Is.EqualTo(1u));
+            Assert.That(counterKill.CounterKillTear, Is.EqualTo(2u));
+            Assert.That(GuildWarText.FormatAlert(counterKill), Does.Contain("云中客").And.Contain("剑尘").And.Contain("1/2"));
+        }
+
+        [Test]
+        public void OnlyAlertsThatChangeTheWarSceneAskForAFreshOverview()
+        {
+            bool Changes(GuildWarAlertKind kind) => new GuildWarAlertSnapshot(new GuildWarAlertS2C { Kind = kind }).ChangesWarOverview;
+            var sceneChanged = new[]
+            {
+                GuildWarAlertKind.LeylineCaptured, GuildWarAlertKind.LeylineReturnedUnowned,
+                GuildWarAlertKind.BountyResolved, GuildWarAlertKind.BountyCounterKill, GuildWarAlertKind.StreakBounty,
+                GuildWarAlertKind.FeudChallenge, GuildWarAlertKind.FeudStarted, GuildWarAlertKind.FeudEnded,
+            };
+            // 踢馆预警与追兵逼近只是提醒,局面没变,不为它们重拉。
+            var remindersOnly = new[] { GuildWarAlertKind.LeylineUnderSiege, GuildWarAlertKind.PursuerEnteredMap, GuildWarAlertKind.Unspecified };
+            Assert.That(sceneChanged.Where(k => !Changes(k)), Is.Empty);
+            Assert.That(remindersOnly.Where(Changes), Is.Empty);
+        }
+
+        [Test]
+        public void AlertBannersQueueInArrivalOrderAndOverflowDropsTheOldestWaiting()
+        {
+            var host = new GameObject("GuildWarAlertQueueTestHost", typeof(RectTransform), typeof(Canvas));
+            try
+            {
+                var win = new GuildWarWindow(host.transform);
+                win.SetContext(_client, 10002UL, false);
+                GuildWarAlertS2C Captured(string attacker) =>
+                    new GuildWarAlertS2C { Kind = GuildWarAlertKind.LeylineCaptured, LeylineId = 1, AttackerGuildName = attacker };
+                string Expected(string attacker) => GuildWarText.FormatAlert(new GuildWarAlertSnapshot(Captured(attacker)));
+                void Push(string attacker) => _net.Push(GuildServiceRpc.NotifyGuildWarAlertMessageId, Captured(attacker));
+                string Shown() => win.AlertRoot.GetComponentsInChildren<TMP_Text>(true).Single(t => t.name == "AlertText").text;
+
+                // 一条在展示、最多 4 条排队:第 6 条到时丢最早排队的那条(帮二)。
+                foreach (string g in new[] { "帮一", "帮二", "帮三", "帮四", "帮五", "帮六" }) Push(g);
+                var seen = new List<string>();
+                for (int guard = 0; win.AlertRoot.gameObject.activeSelf && guard < 10; guard++)
+                {
+                    seen.Add(Shown());
+                    FindButton(win.AlertRoot, "AlertDismiss").onClick.Invoke();
+                }
+                Assert.That(seen, Is.EqualTo(new[] { "帮一", "帮三", "帮四", "帮五", "帮六" }.Select(Expected).ToArray()));
+
+                // 到时收起,接着展示排队的下一条。
+                Push("帮甲");
+                Push("帮乙");
+                win.Tick(Time.unscaledTime + 7f);
+                Assert.That(Shown(), Is.EqualTo(Expected("帮乙")));
+
+                // 换角色清空:正在展示的与排队的都不留。
+                Push("帮丙");
+                win.ClearAlerts();
+                Assert.That(win.AlertRoot.gameObject.activeSelf, Is.False);
+                Push("帮丁");
+                Assert.That(Shown(), Is.EqualTo(Expected("帮丁")));
+                FindButton(win.AlertRoot, "AlertDismiss").onClick.Invoke();
+                Assert.That(win.AlertRoot.gameObject.activeSelf, Is.False);
+
+                win.Dispose();
+            }
+            finally
+            {
                 UnityEngine.Object.DestroyImmediate(host);
             }
         }

@@ -52,6 +52,7 @@ namespace MmorpgClient.UI.Ugui.Battle
         private ulong _expiresAtMs;
         private bool _isRankedRematch;
         private bool _useFreePreset;
+        private bool _isSkillClone;
         private uint _responderCharPreset = 101u;
         private uint _responderPetPreset = 203u;
 
@@ -122,17 +123,18 @@ namespace MmorpgClient.UI.Ugui.Battle
             _challengeId = invite.ChallengeId;
             _expiresAtMs = invite.ExpiresAtMs;
             _useFreePreset = invite.CustomRules != null && invite.CustomRules.UseFreePreset;
+            _isSkillClone = invite.CustomRules != null && invite.CustomRules.SkillCloneRule != SkillCloneRuleKind.SkillCloneNone;
             _isRankedRematch = invite.CustomRules != null && invite.CustomRules.RematchSourceBattleId != 0UL;
             _responderCharPreset = 101u;
             _responderPetPreset = 203u;
             if (_rematchIcon != null) _rematchIcon.gameObject.SetActive(_isRankedRematch);
             if (_countdownText != null) _countdownText.text = string.Empty;
-            if (_presetRowRoot != null) _presetRowRoot.SetActive(_useFreePreset);
-            if (_loadoutRowRoot != null) _loadoutRowRoot.gameObject.SetActive(!_useFreePreset);
+            if (_presetRowRoot != null) _presetRowRoot.SetActive(_useFreePreset && !_isSkillClone);
+            if (_loadoutRowRoot != null) _loadoutRowRoot.gameObject.SetActive(!_useFreePreset && !_isSkillClone);
             RefreshLocalizedTexts();
             RefreshPresetHighlight();
             _root.gameObject.SetActive(true);
-            if (!_useFreePreset)
+            if (!_useFreePreset && !_isSkillClone)
             {
                 PreBattleLoadoutQuickBar.EnsureRequested(_owner?.Features);
                 RefreshLoadoutBar();
@@ -211,6 +213,7 @@ namespace MmorpgClient.UI.Ugui.Battle
             _activeInvite = null;
             _challengeId = 0;
             _isRankedRematch = false;
+            _isSkillClone = false;
             if (_root != null) _root.gameObject.SetActive(false);
             _owner?.RefreshModalDim();
         }

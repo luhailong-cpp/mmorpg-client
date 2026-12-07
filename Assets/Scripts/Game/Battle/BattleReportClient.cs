@@ -449,6 +449,7 @@ namespace MmorpgClient.Game.Battle
             Match.MatchMode.Polarity5V5 => true,
             Match.MatchMode.GuildWarPvp => true,
             Match.MatchMode.SeasonTournament => true,
+            Match.MatchMode.SkillClone => true,
             _ => false,
         };
 
@@ -467,6 +468,7 @@ namespace MmorpgClient.Game.Battle
             Match.MatchMode._5V5 => "PVP 5v5",
             Match.MatchMode.PvpTeam => UiText.Get(UiTextIds.GAME_BATTLE_0122),
             Match.MatchMode.Polarity5V5 => UiText.Get(UiTextIds.GAME_BATTLE_0123),
+            Match.MatchMode.SkillClone => "万法同源",
             Match.MatchMode.GuildWarPvp => UiText.Get(UiTextIds.GAME_BATTLE_0124),
             Match.MatchMode.GuildWarSiege => UiText.Get(UiTextIds.GAME_BATTLE_0125),
             Match.MatchMode.SeasonTournament => UiText.Get(UiTextIds.GAME_BATTLE_0126),

@@ -58,131 +58,156 @@ namespace Teampb {
             "ZBgBIAEoBBIzCglmb3JtYXRpb24YAiABKA4yIC50ZWFtcGIuVGVhbUZvbGxv",
             "d0Zvcm1hdGlvblN0eWxlEhIKCnJlcXVlc3RfaWQYAyABKAkiSAoYUmVjYWxs",
             "VGVhbU1lbWJlcnNSZXF1ZXN0EhgKEGV4cGVjdGVkX3RlYW1faWQYASABKAQS",
-            "EgoKcmVxdWVzdF9pZBgCIAEoCSKFAQoMVGVhbVJlc3BvbnNlEiYKDWVycm9y",
-            "X21lc3NhZ2UYASABKAsyDy5UaXBJbmZvTWVzc2FnZRIeCgR0ZWFtGAIgASgL",
-            "MhAudGVhbXBiLlRlYW1WaWV3Ei0KDG1hdGNoX2ludGVudBgDIAEoCzIXLnRl",
-            "YW1wYi5UZWFtTWF0Y2hJbnRlbnQiRwoPVGVhbU1hdGNoSW50ZW50EhIKCnJl",
-            "cXVlc3RfaWQYASABKAkSEQoJYmF0dGxlX2lkGAIgASgEEg0KBXN0YXRlGAMg",
-            "ASgNIogBChVMaXN0TXlJbnZpdGVzUmVzcG9uc2USJgoNZXJyb3JfbWVzc2Fn",
-            "ZRgBIAEoCzIPLlRpcEluZm9NZXNzYWdlEi8KB2ludml0ZXMYAiADKAsyHi50",
-            "ZWFtcGIuVGVhbUluY29taW5nSW52aXRlVmlldxIWCg5zZXJ2ZXJfdGltZV9t",
-            "cxgDIAEoBCLoAgoOVGVhbU1lbWJlclZpZXcSEQoJcGxheWVyX2lkGAEgASgE",
-            "EgwKBG5hbWUYAiABKAkSDQoFbGV2ZWwYAyABKA0SEAoIY2xhc3NfaWQYBCAB",
-            "KA0SDgoGZ2VuZGVyGAUgASgNEhEKCWlzX2xlYWRlchgGIAEoCBIRCglpc19v",
-            "bmxpbmUYByABKAgSEQoJaW5fYmF0dGxlGAggASgIEg8KB3pvbmVfaWQYCSAB",
-            "KA0SEAoIam9pbl9zZXEYCiABKA0SFQoNYXBwZWFyYW5jZV9pZBgLIAEoCRIi",
-            "ChpyYW5rZWRfY2hhcmFjdGVyX3ByZXNldF9pZBgMIAEoDRIcChRyYW5rZWRf",
-            "cGV0X3ByZXNldF9pZBgNIAEoDRIbChNyYW5rZWRfcnVsZV92ZXJzaW9uGA4g",
-            "ASgNEh8KF3JhbmtlZF9wcmVzZXRfY29uZmlybWVkGA8gASgIEhEKCWlzX2hv",
-            "c3RlZBgQIAEoCCJqChNUZWFtQXBwbGljYXRpb25WaWV3EiYKBnBsYXllchgB",
-            "IAEoCzIWLnRlYW1wYi5UZWFtTWVtYmVyVmlldxIVCg1hcHBsaWVkX2F0X21z",
-            "GAIgASgEEhQKDGV4cGlyZV9hdF9tcxgDIAEoBCJXChZUZWFtT3V0Z29pbmdJ",
-            "bnZpdGVWaWV3EicKB2ludml0ZWUYASABKAsyFi50ZWFtcGIuVGVhbU1lbWJl",
-            "clZpZXcSFAoMZXhwaXJlX2F0X21zGAIgASgEIqIBChZUZWFtSW5jb21pbmdJ",
-            "bnZpdGVWaWV3Eg8KB3RlYW1faWQYASABKAQSJwoHaW52aXRlchgCIAEoCzIW",
-            "LnRlYW1wYi5UZWFtTWVtYmVyVmlldxIRCglsZWFkZXJfaWQYAyABKAQSFAoM",
-            "bWVtYmVyX2NvdW50GAQgASgNEg8KB3pvbmVfaWQYBSABKA0SFAoMZXhwaXJl",
-            "X2F0X21zGAYgASgEIsIFCghUZWFtVmlldxIPCgd0ZWFtX2lkGAEgASgEEhEK",
-            "CWxlYWRlcl9pZBgCIAEoBBIQCghjYXBhY2l0eRgDIAEoDRIPCgd6b25lX2lk",
-            "GAQgASgNEg8KB3ZlcnNpb24YBSABKAQSGAoQbWVtYmVyc2hpcF9lcG9jaBgG",
-            "IAEoBBIrCgttYXRjaF9zdGF0ZRgHIAEoDjIWLnRlYW1wYi5UZWFtTWF0Y2hT",
-            "dGF0ZRInCgdtZW1iZXJzGAggAygLMhYudGVhbXBiLlRlYW1NZW1iZXJWaWV3",
-            "EjEKDGFwcGxpY2F0aW9ucxgJIAMoCzIbLnRlYW1wYi5UZWFtQXBwbGljYXRp",
-            "b25WaWV3EjcKD3BlbmRpbmdfaW52aXRlcxgKIAMoCzIeLnRlYW1wYi5UZWFt",
-            "T3V0Z29pbmdJbnZpdGVWaWV3EhkKEWFwcGxpY2F0aW9uX2NvdW50GAsgASgN",
-            "EhYKDnNlcnZlcl90aW1lX21zGAwgASgEEhkKEW1hdGNoX3RhcmdldF9zaXpl",
-            "GA0gASgNEhoKEm1hdGNoX3F1ZXVlZF9hdF9tcxgOIAEoBBIeChZtYXRjaF9i",
-            "YXR0bGVfY29uZmlnX2lkGA8gASgNEhwKFG1hdGNoX2ZpbGxfc3VwcG9ydGVk",
-            "GBAgASgIEiQKCm1hdGNoX21vZGUYESABKA4yEC5tYXRjaC5NYXRjaE1vZGUS",
-            "GwoTcHZwX21hdGNoX3N1cHBvcnRlZBgSIAEoCBIkChxyYW5rZWRfcHJlc2V0",
-            "c19hbGxfY29uZmlybWVkGBMgASgIEhgKEHJhbmtlZF9zZWFzb25faWQYFCAB",
-            "KA0SGwoTcmFua2VkX3J1bGVfdmVyc2lvbhgVIAEoDRI6ChBmb2xsb3dfZm9y",
-            "bWF0aW9uGBYgASgOMiAudGVhbXBiLlRlYW1Gb2xsb3dGb3JtYXRpb25TdHls",
-            "ZSKLAQoPVGVhbVNuYXBzaG90UzJDEh4KBHRlYW0YASABKAsyEC50ZWFtcGIu",
-            "VGVhbVZpZXcSKAoGcmVhc29uGAIgASgOMhgudGVhbXBiLlRlYW1DaGFuZ2VS",
-            "ZWFzb24SEAoIYWN0b3JfaWQYAyABKAQSHAoDdGlwGAQgASgLMg8uVGlwSW5m",
-            "b01lc3NhZ2UiVwoNVGVhbUludml0ZVMyQxIuCgZpbnZpdGUYASABKAsyHi50",
-            "ZWFtcGIuVGVhbUluY29taW5nSW52aXRlVmlldxIWCg5zZXJ2ZXJfdGltZV9t",
-            "cxgCIAEoBCJWCgxUZWFtRXZlbnRTMkMSIwoEdHlwZRgBIAEoDjIVLnRlYW1w",
-            "Yi5UZWFtRXZlbnRUeXBlEg8KB3RlYW1faWQYAiABKAQSEAoIYWN0b3JfaWQY",
-            "AyABKAQipwMKClRlYW1SZWNvcmQSDwoHdGVhbV9pZBgBIAEoBBIRCglsZWFk",
-            "ZXJfaWQYAiABKAQSDwoHem9uZV9pZBgDIAEoDRIVCg1jcmVhdGVkX2F0X21z",
-            "GAQgASgEEikKB21lbWJlcnMYBSADKAsyGC50ZWFtcGIuVGVhbU1lbWJlclJl",
-            "Y29yZBIzCgxhcHBsaWNhdGlvbnMYBiADKAsyHS50ZWFtcGIuVGVhbUFwcGxp",
-            "Y2F0aW9uUmVjb3JkEikKB2ludml0ZXMYByADKAsyGC50ZWFtcGIuVGVhbUlu",
-            "dml0ZVJlY29yZBIVCg1uZXh0X2pvaW5fc2VxGAggASgNEhgKEG1hdGNoX2xv",
-            "Y2tfdG9rZW4YCSABKAkSHwoXbWF0Y2hfbG9ja19leHBpcmVfYXRfbXMYCiAB",
-            "KAQSGQoRbWF0Y2hfbG9ja19yb3N0ZXIYCyADKAQSOgoQZm9sbG93X2Zvcm1h",
-            "dGlvbhgMIAEoDjIgLnRlYW1wYi5UZWFtRm9sbG93Rm9ybWF0aW9uU3R5bGUS",
-            "GQoRbGFzdF9yZWNhbGxfYXRfbXMYDSABKAQi3gEKEFRlYW1NZW1iZXJSZWNv",
-            "cmQSEQoJcGxheWVyX2lkGAEgASgEEg8KB3pvbmVfaWQYAiABKA0SFAoMam9p",
-            "bmVkX2F0X21zGAMgASgEEhAKCGpvaW5fc2VxGAQgASgNEiIKGnJhbmtlZF9j",
-            "aGFyYWN0ZXJfcHJlc2V0X2lkGAUgASgNEhwKFHJhbmtlZF9wZXRfcHJlc2V0",
-            "X2lkGAYgASgNEhsKE3JhbmtlZF9ydWxlX3ZlcnNpb24YByABKA0SHwoXcmFu",
-            "a2VkX3ByZXNldF9jb25maXJtZWQYCCABKAgiaAoVVGVhbUFwcGxpY2F0aW9u",
-            "UmVjb3JkEhEKCXBsYXllcl9pZBgBIAEoBBIPCgd6b25lX2lkGAIgASgNEhUK",
-            "DWFwcGxpZWRfYXRfbXMYAyABKAQSFAoMZXhwaXJlX2F0X21zGAQgASgEIngK",
-            "EFRlYW1JbnZpdGVSZWNvcmQSEgoKaW52aXRlZV9pZBgBIAEoBBISCgppbnZp",
-            "dGVyX2lkGAIgASgEEg8KB3pvbmVfaWQYAyABKA0SFQoNaW52aXRlZF9hdF9t",
-            "cxgEIAEoBBIUCgxleHBpcmVfYXRfbXMYBSABKAQqgQEKGFRlYW1Gb2xsb3dG",
-            "b3JtYXRpb25TdHlsZRIgChxURUFNX0ZPTExPV19GT1JNQVRJT05fQ09MVU1O",
-            "EAASIQodVEVBTV9GT0xMT1dfRk9STUFUSU9OX0VDSEVMT04QARIgChxURUFN",
-            "X0ZPTExPV19GT1JNQVRJT05fV1VYSU5HEAIqZwoOVGVhbU1hdGNoU3RhdGUS",
-            "GQoVVEVBTV9NQVRDSF9TVEFURV9JRExFEAASHQoZVEVBTV9NQVRDSF9TVEFU",
-            "RV9TVEFSVElORxABEhsKF1RFQU1fTUFUQ0hfU1RBVEVfUVVFVUVEEAIq+QUK",
-            "EFRlYW1DaGFuZ2VSZWFzb24SIgoeVEVBTV9DSEFOR0VfUkVBU09OX1VOU1BF",
-            "Q0lGSUVEEAASHgoaVEVBTV9DSEFOR0VfUkVBU09OX0NSRUFURUQQARIkCiBU",
-            "RUFNX0NIQU5HRV9SRUFTT05fTUVNQkVSX0pPSU5FRBACEiIKHlRFQU1fQ0hB",
-            "TkdFX1JFQVNPTl9NRU1CRVJfTEVGVBADEiQKIFRFQU1fQ0hBTkdFX1JFQVNP",
-            "Tl9NRU1CRVJfS0lDS0VEEAQSKQolVEVBTV9DSEFOR0VfUkVBU09OX0xFQURF",
-            "Ul9UUkFOU0ZFUlJFRBAFEjEKLVRFQU1fQ0hBTkdFX1JFQVNPTl9MRUFERVJf",
-            "T0ZGTElORV9UUkFOU0ZFUlJFRBAGEiAKHFRFQU1fQ0hBTkdFX1JFQVNPTl9E",
-            "SVNCQU5ERUQQBxIqCiZURUFNX0NIQU5HRV9SRUFTT05fQVBQTElDQVRJT05f",
-            "Q0hBTkdFRBAIEiUKIVRFQU1fQ0hBTkdFX1JFQVNPTl9JTlZJVEVfQ0hBTkdF",
-            "RBAJEiQKIFRFQU1fQ0hBTkdFX1JFQVNPTl9NRU1CRVJfT05MSU5FEAoSJAog",
-            "VEVBTV9DSEFOR0VfUkVBU09OX01BVENIX1NUQVJURUQQCxIiCh5URUFNX0NI",
-            "QU5HRV9SRUFTT05fTUFUQ0hfRU5ERUQQDBIjCh9URUFNX0NIQU5HRV9SRUFT",
-            "T05fTUFUQ0hfRkFJTEVEEA0SHQoZVEVBTV9DSEFOR0VfUkVBU09OX0hFQUxF",
-            "RBAOEiMKH1RFQU1fQ0hBTkdFX1JFQVNPTl9NQVRDSF9RVUVVRUQQDxIrCidU",
-            "RUFNX0NIQU5HRV9SRUFTT05fTUFUQ0hfUVVFVUVfQ0FOQ0VMRUQQEBIuCipU",
-            "RUFNX0NIQU5HRV9SRUFTT05fUkFOS0VEX1BSRVNFVF9DT05GSVJNRUQQERIo",
-            "CiRURUFNX0NIQU5HRV9SRUFTT05fRk9STUFUSU9OX0NIQU5HRUQQEiqhAQoN",
-            "VGVhbUV2ZW50VHlwZRIfChtURUFNX0VWRU5UX1RZUEVfVU5TUEVDSUZJRUQQ",
-            "ABIoCiRURUFNX0VWRU5UX1RZUEVfQVBQTElDQVRJT05fUkVKRUNURUQQARIi",
-            "Ch5URUFNX0VWRU5UX1RZUEVfSU5WSVRFX1JFVk9LRUQQAhIhCh1URUFNX0VW",
-            "RU5UX1RZUEVfTEVBREVSX1JFQ0FMTBADMv8JChBDbGllbnRQbGF5ZXJUZWFt",
-            "Ej8KCkNyZWF0ZVRlYW0SGS50ZWFtcGIuQ3JlYXRlVGVhbVJlcXVlc3QaFC50",
-            "ZWFtcGIuVGVhbVJlc3BvbnNlIgASPQoJR2V0TXlUZWFtEhgudGVhbXBiLkdl",
-            "dE15VGVhbVJlcXVlc3QaFC50ZWFtcGIuVGVhbVJlc3BvbnNlIgASRQoNQXBw",
-            "bHlKb2luVGVhbRIcLnRlYW1wYi5BcHBseUpvaW5UZWFtUmVxdWVzdBoULnRl",
-            "YW1wYi5UZWFtUmVzcG9uc2UiABJNChFIYW5kbGVBcHBsaWNhdGlvbhIgLnRl",
-            "YW1wYi5IYW5kbGVBcHBsaWNhdGlvblJlcXVlc3QaFC50ZWFtcGIuVGVhbVJl",
-            "c3BvbnNlIgASQwoMSW52aXRlVG9UZWFtEhsudGVhbXBiLkludml0ZVRvVGVh",
-            "bVJlcXVlc3QaFC50ZWFtcGIuVGVhbVJlc3BvbnNlIgASRQoNUmVzcG9uZElu",
-            "dml0ZRIcLnRlYW1wYi5SZXNwb25kSW52aXRlUmVxdWVzdBoULnRlYW1wYi5U",
-            "ZWFtUmVzcG9uc2UiABJOCg1MaXN0TXlJbnZpdGVzEhwudGVhbXBiLkxpc3RN",
-            "eUludml0ZXNSZXF1ZXN0Gh0udGVhbXBiLkxpc3RNeUludml0ZXNSZXNwb25z",
-            "ZSIAEj0KCUxlYXZlVGVhbRIYLnRlYW1wYi5MZWF2ZVRlYW1SZXF1ZXN0GhQu",
-            "dGVhbXBiLlRlYW1SZXNwb25zZSIAEj8KCktpY2tNZW1iZXISGS50ZWFtcGIu",
-            "S2lja01lbWJlclJlcXVlc3QaFC50ZWFtcGIuVGVhbVJlc3BvbnNlIgASRwoO",
-            "VHJhbnNmZXJMZWFkZXISHS50ZWFtcGIuVHJhbnNmZXJMZWFkZXJSZXF1ZXN0",
-            "GhQudGVhbXBiLlRlYW1SZXNwb25zZSIAEkEKC0Rpc2JhbmRUZWFtEhoudGVh",
-            "bXBiLkRpc2JhbmRUZWFtUmVxdWVzdBoULnRlYW1wYi5UZWFtUmVzcG9uc2Ui",
-            "ABJHCg5TdGFydFRlYW1NYXRjaBIdLnRlYW1wYi5TdGFydFRlYW1NYXRjaFJl",
-            "cXVlc3QaFC50ZWFtcGIuVGVhbVJlc3BvbnNlIgASPAoSTm90aWZ5VGVhbVNu",
-            "YXBzaG90EhcudGVhbXBiLlRlYW1TbmFwc2hvdFMyQxoGLkVtcHR5IgWImcgB",
-            "AhI4ChBOb3RpZnlUZWFtSW52aXRlEhUudGVhbXBiLlRlYW1JbnZpdGVTMkMa",
-            "Bi5FbXB0eSIFiJnIAQISNgoPTm90aWZ5VGVhbUV2ZW50EhQudGVhbXBiLlRl",
-            "YW1FdmVudFMyQxoGLkVtcHR5IgWImcgBAhJRChNDb25maXJtUmFua2VkUHJl",
-            "c2V0EiIudGVhbXBiLkNvbmZpcm1SYW5rZWRQcmVzZXRSZXF1ZXN0GhQudGVh",
-            "bXBiLlRlYW1SZXNwb25zZSIAEksKEFNldFRlYW1Gb3JtYXRpb24SHy50ZWFt",
-            "cGIuU2V0VGVhbUZvcm1hdGlvblJlcXVlc3QaFC50ZWFtcGIuVGVhbVJlc3Bv",
-            "bnNlIgASTQoRUmVjYWxsVGVhbU1lbWJlcnMSIC50ZWFtcGIuUmVjYWxsVGVh",
-            "bU1lbWJlcnNSZXF1ZXN0GhQudGVhbXBiLlRlYW1SZXNwb25zZSIAGgWIqMMB",
+            "EgoKcmVxdWVzdF9pZBgCIAEoCSKCAQocUmVxdWVzdFRlYW1Wb2ljZVRva2Vu",
+            "UmVxdWVzdBIYChBleHBlY3RlZF90ZWFtX2lkGAEgASgEEisKCHBsYXRmb3Jt",
+            "GAIgASgOMhkudGVhbXBiLlRlYW1Wb2ljZVBsYXRmb3JtEhsKE21pbmlnYW1l",
+            "X2xvZ2luX2NvZGUYAyABKAkieAobVGVhbVZvaWNlTGl2ZUtpdENyZWRlbnRp",
+            "YWxzEhIKCnNlcnZlcl91cmwYASABKAkSEQoJcm9vbV9uYW1lGAIgASgJEhwK",
+            "FHBhcnRpY2lwYW50X2lkZW50aXR5GAMgASgJEhQKDGFjY2Vzc190b2tlbhgE",
+            "IAEoCSJoChpUZWFtVm9pY2VXZWNoYXRDcmVkZW50aWFscxIQCghncm91cF9p",
+            "ZBgBIAEoCRIRCglub25jZV9zdHIYAiABKAkSEgoKdGltZV9zdGFtcBgDIAEo",
+            "AxIRCglzaWduYXR1cmUYBCABKAkiYAoaVGVhbVZvaWNlRG91eWluQ3JlZGVu",
+            "dGlhbHMSDgoGYXBwX2lkGAEgASgJEhIKCmNoYW5uZWxfaWQYAiABKAkSDwoH",
+            "dXNlcl9pZBgDIAEoCRINCgV0b2tlbhgEIAEoCSLoAgodUmVxdWVzdFRlYW1W",
+            "b2ljZVRva2VuUmVzcG9uc2USJgoNZXJyb3JfbWVzc2FnZRgBIAEoCzIPLlRp",
+            "cEluZm9NZXNzYWdlEisKCHBsYXRmb3JtGAIgASgOMhkudGVhbXBiLlRlYW1W",
+            "b2ljZVBsYXRmb3JtEg8KB3RlYW1faWQYAyABKAQSGAoQbWVtYmVyc2hpcF9l",
+            "cG9jaBgEIAEoBBIUCgxleHBpcmVfYXRfbXMYBSABKAMSNgoHbGl2ZWtpdBgG",
+            "IAEoCzIjLnRlYW1wYi5UZWFtVm9pY2VMaXZlS2l0Q3JlZGVudGlhbHNIABI0",
+            "CgZ3ZWNoYXQYByABKAsyIi50ZWFtcGIuVGVhbVZvaWNlV2VjaGF0Q3JlZGVu",
+            "dGlhbHNIABI0CgZkb3V5aW4YCCABKAsyIi50ZWFtcGIuVGVhbVZvaWNlRG91",
+            "eWluQ3JlZGVudGlhbHNIAEINCgtjcmVkZW50aWFscyKFAQoMVGVhbVJlc3Bv",
+            "bnNlEiYKDWVycm9yX21lc3NhZ2UYASABKAsyDy5UaXBJbmZvTWVzc2FnZRIe",
+            "CgR0ZWFtGAIgASgLMhAudGVhbXBiLlRlYW1WaWV3Ei0KDG1hdGNoX2ludGVu",
+            "dBgDIAEoCzIXLnRlYW1wYi5UZWFtTWF0Y2hJbnRlbnQiRwoPVGVhbU1hdGNo",
+            "SW50ZW50EhIKCnJlcXVlc3RfaWQYASABKAkSEQoJYmF0dGxlX2lkGAIgASgE",
+            "Eg0KBXN0YXRlGAMgASgNIogBChVMaXN0TXlJbnZpdGVzUmVzcG9uc2USJgoN",
+            "ZXJyb3JfbWVzc2FnZRgBIAEoCzIPLlRpcEluZm9NZXNzYWdlEi8KB2ludml0",
+            "ZXMYAiADKAsyHi50ZWFtcGIuVGVhbUluY29taW5nSW52aXRlVmlldxIWCg5z",
+            "ZXJ2ZXJfdGltZV9tcxgDIAEoBCLoAgoOVGVhbU1lbWJlclZpZXcSEQoJcGxh",
+            "eWVyX2lkGAEgASgEEgwKBG5hbWUYAiABKAkSDQoFbGV2ZWwYAyABKA0SEAoI",
+            "Y2xhc3NfaWQYBCABKA0SDgoGZ2VuZGVyGAUgASgNEhEKCWlzX2xlYWRlchgG",
+            "IAEoCBIRCglpc19vbmxpbmUYByABKAgSEQoJaW5fYmF0dGxlGAggASgIEg8K",
+            "B3pvbmVfaWQYCSABKA0SEAoIam9pbl9zZXEYCiABKA0SFQoNYXBwZWFyYW5j",
+            "ZV9pZBgLIAEoCRIiChpyYW5rZWRfY2hhcmFjdGVyX3ByZXNldF9pZBgMIAEo",
+            "DRIcChRyYW5rZWRfcGV0X3ByZXNldF9pZBgNIAEoDRIbChNyYW5rZWRfcnVs",
+            "ZV92ZXJzaW9uGA4gASgNEh8KF3JhbmtlZF9wcmVzZXRfY29uZmlybWVkGA8g",
+            "ASgIEhEKCWlzX2hvc3RlZBgQIAEoCCJqChNUZWFtQXBwbGljYXRpb25WaWV3",
+            "EiYKBnBsYXllchgBIAEoCzIWLnRlYW1wYi5UZWFtTWVtYmVyVmlldxIVCg1h",
+            "cHBsaWVkX2F0X21zGAIgASgEEhQKDGV4cGlyZV9hdF9tcxgDIAEoBCJXChZU",
+            "ZWFtT3V0Z29pbmdJbnZpdGVWaWV3EicKB2ludml0ZWUYASABKAsyFi50ZWFt",
+            "cGIuVGVhbU1lbWJlclZpZXcSFAoMZXhwaXJlX2F0X21zGAIgASgEIqIBChZU",
+            "ZWFtSW5jb21pbmdJbnZpdGVWaWV3Eg8KB3RlYW1faWQYASABKAQSJwoHaW52",
+            "aXRlchgCIAEoCzIWLnRlYW1wYi5UZWFtTWVtYmVyVmlldxIRCglsZWFkZXJf",
+            "aWQYAyABKAQSFAoMbWVtYmVyX2NvdW50GAQgASgNEg8KB3pvbmVfaWQYBSAB",
+            "KA0SFAoMZXhwaXJlX2F0X21zGAYgASgEItsFCghUZWFtVmlldxIPCgd0ZWFt",
+            "X2lkGAEgASgEEhEKCWxlYWRlcl9pZBgCIAEoBBIQCghjYXBhY2l0eRgDIAEo",
+            "DRIPCgd6b25lX2lkGAQgASgNEg8KB3ZlcnNpb24YBSABKAQSGAoQbWVtYmVy",
+            "c2hpcF9lcG9jaBgGIAEoBBIrCgttYXRjaF9zdGF0ZRgHIAEoDjIWLnRlYW1w",
+            "Yi5UZWFtTWF0Y2hTdGF0ZRInCgdtZW1iZXJzGAggAygLMhYudGVhbXBiLlRl",
+            "YW1NZW1iZXJWaWV3EjEKDGFwcGxpY2F0aW9ucxgJIAMoCzIbLnRlYW1wYi5U",
+            "ZWFtQXBwbGljYXRpb25WaWV3EjcKD3BlbmRpbmdfaW52aXRlcxgKIAMoCzIe",
+            "LnRlYW1wYi5UZWFtT3V0Z29pbmdJbnZpdGVWaWV3EhkKEWFwcGxpY2F0aW9u",
+            "X2NvdW50GAsgASgNEhYKDnNlcnZlcl90aW1lX21zGAwgASgEEhkKEW1hdGNo",
+            "X3RhcmdldF9zaXplGA0gASgNEhoKEm1hdGNoX3F1ZXVlZF9hdF9tcxgOIAEo",
+            "BBIeChZtYXRjaF9iYXR0bGVfY29uZmlnX2lkGA8gASgNEhwKFG1hdGNoX2Zp",
+            "bGxfc3VwcG9ydGVkGBAgASgIEiQKCm1hdGNoX21vZGUYESABKA4yEC5tYXRj",
+            "aC5NYXRjaE1vZGUSGwoTcHZwX21hdGNoX3N1cHBvcnRlZBgSIAEoCBIkChxy",
+            "YW5rZWRfcHJlc2V0c19hbGxfY29uZmlybWVkGBMgASgIEhgKEHJhbmtlZF9z",
+            "ZWFzb25faWQYFCABKA0SGwoTcmFua2VkX3J1bGVfdmVyc2lvbhgVIAEoDRI6",
+            "ChBmb2xsb3dfZm9ybWF0aW9uGBYgASgOMiAudGVhbXBiLlRlYW1Gb2xsb3dG",
+            "b3JtYXRpb25TdHlsZRIXCg92b2ljZV9zdXBwb3J0ZWQYFyABKAgiiwEKD1Rl",
+            "YW1TbmFwc2hvdFMyQxIeCgR0ZWFtGAEgASgLMhAudGVhbXBiLlRlYW1WaWV3",
+            "EigKBnJlYXNvbhgCIAEoDjIYLnRlYW1wYi5UZWFtQ2hhbmdlUmVhc29uEhAK",
+            "CGFjdG9yX2lkGAMgASgEEhwKA3RpcBgEIAEoCzIPLlRpcEluZm9NZXNzYWdl",
+            "IlcKDVRlYW1JbnZpdGVTMkMSLgoGaW52aXRlGAEgASgLMh4udGVhbXBiLlRl",
+            "YW1JbmNvbWluZ0ludml0ZVZpZXcSFgoOc2VydmVyX3RpbWVfbXMYAiABKAQi",
+            "VgoMVGVhbUV2ZW50UzJDEiMKBHR5cGUYASABKA4yFS50ZWFtcGIuVGVhbUV2",
+            "ZW50VHlwZRIPCgd0ZWFtX2lkGAIgASgEEhAKCGFjdG9yX2lkGAMgASgEIqcD",
+            "CgpUZWFtUmVjb3JkEg8KB3RlYW1faWQYASABKAQSEQoJbGVhZGVyX2lkGAIg",
+            "ASgEEg8KB3pvbmVfaWQYAyABKA0SFQoNY3JlYXRlZF9hdF9tcxgEIAEoBBIp",
+            "CgdtZW1iZXJzGAUgAygLMhgudGVhbXBiLlRlYW1NZW1iZXJSZWNvcmQSMwoM",
+            "YXBwbGljYXRpb25zGAYgAygLMh0udGVhbXBiLlRlYW1BcHBsaWNhdGlvblJl",
+            "Y29yZBIpCgdpbnZpdGVzGAcgAygLMhgudGVhbXBiLlRlYW1JbnZpdGVSZWNv",
+            "cmQSFQoNbmV4dF9qb2luX3NlcRgIIAEoDRIYChBtYXRjaF9sb2NrX3Rva2Vu",
+            "GAkgASgJEh8KF21hdGNoX2xvY2tfZXhwaXJlX2F0X21zGAogASgEEhkKEW1h",
+            "dGNoX2xvY2tfcm9zdGVyGAsgAygEEjoKEGZvbGxvd19mb3JtYXRpb24YDCAB",
+            "KA4yIC50ZWFtcGIuVGVhbUZvbGxvd0Zvcm1hdGlvblN0eWxlEhkKEWxhc3Rf",
+            "cmVjYWxsX2F0X21zGA0gASgEIt4BChBUZWFtTWVtYmVyUmVjb3JkEhEKCXBs",
+            "YXllcl9pZBgBIAEoBBIPCgd6b25lX2lkGAIgASgNEhQKDGpvaW5lZF9hdF9t",
+            "cxgDIAEoBBIQCghqb2luX3NlcRgEIAEoDRIiChpyYW5rZWRfY2hhcmFjdGVy",
+            "X3ByZXNldF9pZBgFIAEoDRIcChRyYW5rZWRfcGV0X3ByZXNldF9pZBgGIAEo",
+            "DRIbChNyYW5rZWRfcnVsZV92ZXJzaW9uGAcgASgNEh8KF3JhbmtlZF9wcmVz",
+            "ZXRfY29uZmlybWVkGAggASgIImgKFVRlYW1BcHBsaWNhdGlvblJlY29yZBIR",
+            "CglwbGF5ZXJfaWQYASABKAQSDwoHem9uZV9pZBgCIAEoDRIVCg1hcHBsaWVk",
+            "X2F0X21zGAMgASgEEhQKDGV4cGlyZV9hdF9tcxgEIAEoBCJ4ChBUZWFtSW52",
+            "aXRlUmVjb3JkEhIKCmludml0ZWVfaWQYASABKAQSEgoKaW52aXRlcl9pZBgC",
+            "IAEoBBIPCgd6b25lX2lkGAMgASgNEhUKDWludml0ZWRfYXRfbXMYBCABKAQS",
+            "FAoMZXhwaXJlX2F0X21zGAUgASgEKoEBChhUZWFtRm9sbG93Rm9ybWF0aW9u",
+            "U3R5bGUSIAocVEVBTV9GT0xMT1dfRk9STUFUSU9OX0NPTFVNThAAEiEKHVRF",
+            "QU1fRk9MTE9XX0ZPUk1BVElPTl9FQ0hFTE9OEAESIAocVEVBTV9GT0xMT1df",
+            "Rk9STUFUSU9OX1dVWElORxACKqsBChFUZWFtVm9pY2VQbGF0Zm9ybRIjCh9U",
+            "RUFNX1ZPSUNFX1BMQVRGT1JNX1VOU1BFQ0lGSUVEEAASHwobVEVBTV9WT0lD",
+            "RV9QTEFURk9STV9MSVZFS0lUEAESJwojVEVBTV9WT0lDRV9QTEFURk9STV9X",
+            "RUNIQVRfTUlOSUdBTUUQAhInCiNURUFNX1ZPSUNFX1BMQVRGT1JNX0RPVVlJ",
+            "Tl9NSU5JR0FNRRADKmcKDlRlYW1NYXRjaFN0YXRlEhkKFVRFQU1fTUFUQ0hf",
+            "U1RBVEVfSURMRRAAEh0KGVRFQU1fTUFUQ0hfU1RBVEVfU1RBUlRJTkcQARIb",
+            "ChdURUFNX01BVENIX1NUQVRFX1FVRVVFRBACKvkFChBUZWFtQ2hhbmdlUmVh",
+            "c29uEiIKHlRFQU1fQ0hBTkdFX1JFQVNPTl9VTlNQRUNJRklFRBAAEh4KGlRF",
+            "QU1fQ0hBTkdFX1JFQVNPTl9DUkVBVEVEEAESJAogVEVBTV9DSEFOR0VfUkVB",
+            "U09OX01FTUJFUl9KT0lORUQQAhIiCh5URUFNX0NIQU5HRV9SRUFTT05fTUVN",
+            "QkVSX0xFRlQQAxIkCiBURUFNX0NIQU5HRV9SRUFTT05fTUVNQkVSX0tJQ0tF",
+            "RBAEEikKJVRFQU1fQ0hBTkdFX1JFQVNPTl9MRUFERVJfVFJBTlNGRVJSRUQQ",
+            "BRIxCi1URUFNX0NIQU5HRV9SRUFTT05fTEVBREVSX09GRkxJTkVfVFJBTlNG",
+            "RVJSRUQQBhIgChxURUFNX0NIQU5HRV9SRUFTT05fRElTQkFOREVEEAcSKgom",
+            "VEVBTV9DSEFOR0VfUkVBU09OX0FQUExJQ0FUSU9OX0NIQU5HRUQQCBIlCiFU",
+            "RUFNX0NIQU5HRV9SRUFTT05fSU5WSVRFX0NIQU5HRUQQCRIkCiBURUFNX0NI",
+            "QU5HRV9SRUFTT05fTUVNQkVSX09OTElORRAKEiQKIFRFQU1fQ0hBTkdFX1JF",
+            "QVNPTl9NQVRDSF9TVEFSVEVEEAsSIgoeVEVBTV9DSEFOR0VfUkVBU09OX01B",
+            "VENIX0VOREVEEAwSIwofVEVBTV9DSEFOR0VfUkVBU09OX01BVENIX0ZBSUxF",
+            "RBANEh0KGVRFQU1fQ0hBTkdFX1JFQVNPTl9IRUFMRUQQDhIjCh9URUFNX0NI",
+            "QU5HRV9SRUFTT05fTUFUQ0hfUVVFVUVEEA8SKwonVEVBTV9DSEFOR0VfUkVB",
+            "U09OX01BVENIX1FVRVVFX0NBTkNFTEVEEBASLgoqVEVBTV9DSEFOR0VfUkVB",
+            "U09OX1JBTktFRF9QUkVTRVRfQ09ORklSTUVEEBESKAokVEVBTV9DSEFOR0Vf",
+            "UkVBU09OX0ZPUk1BVElPTl9DSEFOR0VEEBIqoQEKDVRlYW1FdmVudFR5cGUS",
+            "HwobVEVBTV9FVkVOVF9UWVBFX1VOU1BFQ0lGSUVEEAASKAokVEVBTV9FVkVO",
+            "VF9UWVBFX0FQUExJQ0FUSU9OX1JFSkVDVEVEEAESIgoeVEVBTV9FVkVOVF9U",
+            "WVBFX0lOVklURV9SRVZPS0VEEAISIQodVEVBTV9FVkVOVF9UWVBFX0xFQURF",
+            "Ul9SRUNBTEwQAzLnCgoQQ2xpZW50UGxheWVyVGVhbRI/CgpDcmVhdGVUZWFt",
+            "EhkudGVhbXBiLkNyZWF0ZVRlYW1SZXF1ZXN0GhQudGVhbXBiLlRlYW1SZXNw",
+            "b25zZSIAEj0KCUdldE15VGVhbRIYLnRlYW1wYi5HZXRNeVRlYW1SZXF1ZXN0",
+            "GhQudGVhbXBiLlRlYW1SZXNwb25zZSIAEkUKDUFwcGx5Sm9pblRlYW0SHC50",
+            "ZWFtcGIuQXBwbHlKb2luVGVhbVJlcXVlc3QaFC50ZWFtcGIuVGVhbVJlc3Bv",
+            "bnNlIgASTQoRSGFuZGxlQXBwbGljYXRpb24SIC50ZWFtcGIuSGFuZGxlQXBw",
+            "bGljYXRpb25SZXF1ZXN0GhQudGVhbXBiLlRlYW1SZXNwb25zZSIAEkMKDElu",
+            "dml0ZVRvVGVhbRIbLnRlYW1wYi5JbnZpdGVUb1RlYW1SZXF1ZXN0GhQudGVh",
+            "bXBiLlRlYW1SZXNwb25zZSIAEkUKDVJlc3BvbmRJbnZpdGUSHC50ZWFtcGIu",
+            "UmVzcG9uZEludml0ZVJlcXVlc3QaFC50ZWFtcGIuVGVhbVJlc3BvbnNlIgAS",
+            "TgoNTGlzdE15SW52aXRlcxIcLnRlYW1wYi5MaXN0TXlJbnZpdGVzUmVxdWVz",
+            "dBodLnRlYW1wYi5MaXN0TXlJbnZpdGVzUmVzcG9uc2UiABI9CglMZWF2ZVRl",
+            "YW0SGC50ZWFtcGIuTGVhdmVUZWFtUmVxdWVzdBoULnRlYW1wYi5UZWFtUmVz",
+            "cG9uc2UiABI/CgpLaWNrTWVtYmVyEhkudGVhbXBiLktpY2tNZW1iZXJSZXF1",
+            "ZXN0GhQudGVhbXBiLlRlYW1SZXNwb25zZSIAEkcKDlRyYW5zZmVyTGVhZGVy",
+            "Eh0udGVhbXBiLlRyYW5zZmVyTGVhZGVyUmVxdWVzdBoULnRlYW1wYi5UZWFt",
+            "UmVzcG9uc2UiABJBCgtEaXNiYW5kVGVhbRIaLnRlYW1wYi5EaXNiYW5kVGVh",
+            "bVJlcXVlc3QaFC50ZWFtcGIuVGVhbVJlc3BvbnNlIgASRwoOU3RhcnRUZWFt",
+            "TWF0Y2gSHS50ZWFtcGIuU3RhcnRUZWFtTWF0Y2hSZXF1ZXN0GhQudGVhbXBi",
+            "LlRlYW1SZXNwb25zZSIAEjwKEk5vdGlmeVRlYW1TbmFwc2hvdBIXLnRlYW1w",
+            "Yi5UZWFtU25hcHNob3RTMkMaBi5FbXB0eSIFiJnIAQISOAoQTm90aWZ5VGVh",
+            "bUludml0ZRIVLnRlYW1wYi5UZWFtSW52aXRlUzJDGgYuRW1wdHkiBYiZyAEC",
+            "EjYKD05vdGlmeVRlYW1FdmVudBIULnRlYW1wYi5UZWFtRXZlbnRTMkMaBi5F",
+            "bXB0eSIFiJnIAQISUQoTQ29uZmlybVJhbmtlZFByZXNldBIiLnRlYW1wYi5D",
+            "b25maXJtUmFua2VkUHJlc2V0UmVxdWVzdBoULnRlYW1wYi5UZWFtUmVzcG9u",
+            "c2UiABJLChBTZXRUZWFtRm9ybWF0aW9uEh8udGVhbXBiLlNldFRlYW1Gb3Jt",
+            "YXRpb25SZXF1ZXN0GhQudGVhbXBiLlRlYW1SZXNwb25zZSIAEk0KEVJlY2Fs",
+            "bFRlYW1NZW1iZXJzEiAudGVhbXBiLlJlY2FsbFRlYW1NZW1iZXJzUmVxdWVz",
+            "dBoULnRlYW1wYi5UZWFtUmVzcG9uc2UiABJmChVSZXF1ZXN0VGVhbVZvaWNl",
+            "VG9rZW4SJC50ZWFtcGIuUmVxdWVzdFRlYW1Wb2ljZVRva2VuUmVxdWVzdBol",
+            "LnRlYW1wYi5SZXF1ZXN0VGVhbVZvaWNlVG9rZW5SZXNwb25zZSIAGgWIqMMB",
             "AUINWgR0ZWFtgAEAmNRhD2IGcHJvdG8z"));
       descriptor = pbr::FileDescriptor.FromGeneratedCode(descriptorData,
           new pbr::FileDescriptor[] { global::ProtoOptionReflection.Descriptor, global::EmptyReflection.Descriptor, global::TipReflection.Descriptor, global::Match.MatchServiceReflection.Descriptor, },
-          new pbr::GeneratedClrTypeInfo(new[] {typeof(global::Teampb.TeamFollowFormationStyle), typeof(global::Teampb.TeamMatchState), typeof(global::Teampb.TeamChangeReason), typeof(global::Teampb.TeamEventType), }, null, new pbr::GeneratedClrTypeInfo[] {
+          new pbr::GeneratedClrTypeInfo(new[] {typeof(global::Teampb.TeamFollowFormationStyle), typeof(global::Teampb.TeamVoicePlatform), typeof(global::Teampb.TeamMatchState), typeof(global::Teampb.TeamChangeReason), typeof(global::Teampb.TeamEventType), }, null, new pbr::GeneratedClrTypeInfo[] {
             new pbr::GeneratedClrTypeInfo(typeof(global::Teampb.CreateTeamRequest), global::Teampb.CreateTeamRequest.Parser, new[]{ "RequestId" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::Teampb.GetMyTeamRequest), global::Teampb.GetMyTeamRequest.Parser, new[]{ "NotifyOnline", "MatchRequestId", "Regroup" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::Teampb.ApplyJoinTeamRequest), global::Teampb.ApplyJoinTeamRequest.Parser, new[]{ "TargetPlayerId", "RequestId" }, null, null, null, null),
@@ -198,6 +223,11 @@ namespace Teampb {
             new pbr::GeneratedClrTypeInfo(typeof(global::Teampb.ConfirmRankedPresetRequest), global::Teampb.ConfirmRankedPresetRequest.Parser, new[]{ "ExpectedTeamId", "CharacterPresetId", "PetPresetId", "RuleVersion", "RequestId" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::Teampb.SetTeamFormationRequest), global::Teampb.SetTeamFormationRequest.Parser, new[]{ "ExpectedTeamId", "Formation", "RequestId" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::Teampb.RecallTeamMembersRequest), global::Teampb.RecallTeamMembersRequest.Parser, new[]{ "ExpectedTeamId", "RequestId" }, null, null, null, null),
+            new pbr::GeneratedClrTypeInfo(typeof(global::Teampb.RequestTeamVoiceTokenRequest), global::Teampb.RequestTeamVoiceTokenRequest.Parser, new[]{ "ExpectedTeamId", "Platform", "MinigameLoginCode" }, null, null, null, null),
+            new pbr::GeneratedClrTypeInfo(typeof(global::Teampb.TeamVoiceLiveKitCredentials), global::Teampb.TeamVoiceLiveKitCredentials.Parser, new[]{ "ServerUrl", "RoomName", "ParticipantIdentity", "AccessToken" }, null, null, null, null),
+            new pbr::GeneratedClrTypeInfo(typeof(global::Teampb.TeamVoiceWechatCredentials), global::Teampb.TeamVoiceWechatCredentials.Parser, new[]{ "GroupId", "NonceStr", "TimeStamp", "Signature" }, null, null, null, null),
+            new pbr::GeneratedClrTypeInfo(typeof(global::Teampb.TeamVoiceDouyinCredentials), global::Teampb.TeamVoiceDouyinCredentials.Parser, new[]{ "AppId", "ChannelId", "UserId", "Token" }, null, null, null, null),
+            new pbr::GeneratedClrTypeInfo(typeof(global::Teampb.RequestTeamVoiceTokenResponse), global::Teampb.RequestTeamVoiceTokenResponse.Parser, new[]{ "ErrorMessage", "Platform", "TeamId", "MembershipEpoch", "ExpireAtMs", "Livekit", "Wechat", "Douyin" }, new[]{ "Credentials" }, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::Teampb.TeamResponse), global::Teampb.TeamResponse.Parser, new[]{ "ErrorMessage", "Team", "MatchIntent" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::Teampb.TeamMatchIntent), global::Teampb.TeamMatchIntent.Parser, new[]{ "RequestId", "BattleId", "State" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::Teampb.ListMyInvitesResponse), global::Teampb.ListMyInvitesResponse.Parser, new[]{ "ErrorMessage", "Invites", "ServerTimeMs" }, null, null, null, null),
@@ -205,7 +235,7 @@ namespace Teampb {
             new pbr::GeneratedClrTypeInfo(typeof(global::Teampb.TeamApplicationView), global::Teampb.TeamApplicationView.Parser, new[]{ "Player", "AppliedAtMs", "ExpireAtMs" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::Teampb.TeamOutgoingInviteView), global::Teampb.TeamOutgoingInviteView.Parser, new[]{ "Invitee", "ExpireAtMs" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::Teampb.TeamIncomingInviteView), global::Teampb.TeamIncomingInviteView.Parser, new[]{ "TeamId", "Inviter", "LeaderId", "MemberCount", "ZoneId", "ExpireAtMs" }, null, null, null, null),
-            new pbr::GeneratedClrTypeInfo(typeof(global::Teampb.TeamView), global::Teampb.TeamView.Parser, new[]{ "TeamId", "LeaderId", "Capacity", "ZoneId", "Version", "MembershipEpoch", "MatchState", "Members", "Applications", "PendingInvites", "ApplicationCount", "ServerTimeMs", "MatchTargetSize", "MatchQueuedAtMs", "MatchBattleConfigId", "MatchFillSupported", "MatchMode", "PvpMatchSupported", "RankedPresetsAllConfirmed", "RankedSeasonId", "RankedRuleVersion", "FollowFormation" }, null, null, null, null),
+            new pbr::GeneratedClrTypeInfo(typeof(global::Teampb.TeamView), global::Teampb.TeamView.Parser, new[]{ "TeamId", "LeaderId", "Capacity", "ZoneId", "Version", "MembershipEpoch", "MatchState", "Members", "Applications", "PendingInvites", "ApplicationCount", "ServerTimeMs", "MatchTargetSize", "MatchQueuedAtMs", "MatchBattleConfigId", "MatchFillSupported", "MatchMode", "PvpMatchSupported", "RankedPresetsAllConfirmed", "RankedSeasonId", "RankedRuleVersion", "FollowFormation", "VoiceSupported" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::Teampb.TeamSnapshotS2C), global::Teampb.TeamSnapshotS2C.Parser, new[]{ "Team", "Reason", "ActorId", "Tip" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::Teampb.TeamInviteS2C), global::Teampb.TeamInviteS2C.Parser, new[]{ "Invite", "ServerTimeMs" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::Teampb.TeamEventS2C), global::Teampb.TeamEventS2C.Parser, new[]{ "Type", "TeamId", "ActorId" }, null, null, null, null),
@@ -235,6 +265,22 @@ namespace Teampb {
     /// 五行聚阵
     /// </summary>
     [pbr::OriginalName("TEAM_FOLLOW_FORMATION_WUXING")] TeamFollowFormationWuxing = 2,
+  }
+
+  public enum TeamVoicePlatform {
+    [pbr::OriginalName("TEAM_VOICE_PLATFORM_UNSPECIFIED")] Unspecified = 0,
+    /// <summary>
+    /// PC / iOS / Android / 标准浏览器 WebGL
+    /// </summary>
+    [pbr::OriginalName("TEAM_VOICE_PLATFORM_LIVEKIT")] Livekit = 1,
+    /// <summary>
+    /// 微信小游戏 wx.joinVoIPChat
+    /// </summary>
+    [pbr::OriginalName("TEAM_VOICE_PLATFORM_WECHAT_MINIGAME")] WechatMinigame = 2,
+    /// <summary>
+    /// 抖音小游戏 tt.getRtcEngine()(火山引擎 RTC)
+    /// </summary>
+    [pbr::OriginalName("TEAM_VOICE_PLATFORM_DOUYIN_MINIGAME")] DouyinMinigame = 3,
   }
 
   public enum TeamMatchState {
@@ -4384,6 +4430,1797 @@ namespace Teampb {
   }
 
   [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
+  public sealed partial class RequestTeamVoiceTokenRequest : pb::IMessage<RequestTeamVoiceTokenRequest>
+  #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+      , pb::IBufferMessage
+  #endif
+  {
+    private static readonly pb::MessageParser<RequestTeamVoiceTokenRequest> _parser = new pb::MessageParser<RequestTeamVoiceTokenRequest>(() => new RequestTeamVoiceTokenRequest());
+    private pb::UnknownFieldSet _unknownFields;
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public static pb::MessageParser<RequestTeamVoiceTokenRequest> Parser { get { return _parser; } }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public static pbr::MessageDescriptor Descriptor {
+      get { return global::Teampb.TeamReflection.Descriptor.MessageTypes[15]; }
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    pbr::MessageDescriptor pb::IMessage.Descriptor {
+      get { return Descriptor; }
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public RequestTeamVoiceTokenRequest() {
+      OnConstruction();
+    }
+
+    partial void OnConstruction();
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public RequestTeamVoiceTokenRequest(RequestTeamVoiceTokenRequest other) : this() {
+      expectedTeamId_ = other.expectedTeamId_;
+      platform_ = other.platform_;
+      minigameLoginCode_ = other.minigameLoginCode_;
+      _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public RequestTeamVoiceTokenRequest Clone() {
+      return new RequestTeamVoiceTokenRequest(this);
+    }
+
+    /// <summary>Field number for the "expected_team_id" field.</summary>
+    public const int ExpectedTeamIdFieldNumber = 1;
+    private ulong expectedTeamId_;
+    /// <summary>
+    /// 绑定当前队伍;为 0 或不一致 fail-closed 回 kTeamHasNotTeamId
+    /// </summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public ulong ExpectedTeamId {
+      get { return expectedTeamId_; }
+      set {
+        expectedTeamId_ = value;
+      }
+    }
+
+    /// <summary>Field number for the "platform" field.</summary>
+    public const int PlatformFieldNumber = 2;
+    private global::Teampb.TeamVoicePlatform platform_ = global::Teampb.TeamVoicePlatform.Unspecified;
+    /// <summary>
+    /// 客户端真实运行形态
+    /// </summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public global::Teampb.TeamVoicePlatform Platform {
+      get { return platform_; }
+      set {
+        platform_ = value;
+      }
+    }
+
+    /// <summary>Field number for the "minigame_login_code" field.</summary>
+    public const int MinigameLoginCodeFieldNumber = 3;
+    private string minigameLoginCode_ = "";
+    /// <summary>
+    /// 仅 WECHAT_MINIGAME 必填:当次 wx.login() 一次性 code
+    /// </summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public string MinigameLoginCode {
+      get { return minigameLoginCode_; }
+      set {
+        minigameLoginCode_ = pb::ProtoPreconditions.CheckNotNull(value, "value");
+      }
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public override bool Equals(object other) {
+      return Equals(other as RequestTeamVoiceTokenRequest);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public bool Equals(RequestTeamVoiceTokenRequest other) {
+      if (ReferenceEquals(other, null)) {
+        return false;
+      }
+      if (ReferenceEquals(other, this)) {
+        return true;
+      }
+      if (ExpectedTeamId != other.ExpectedTeamId) return false;
+      if (Platform != other.Platform) return false;
+      if (MinigameLoginCode != other.MinigameLoginCode) return false;
+      return Equals(_unknownFields, other._unknownFields);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public override int GetHashCode() {
+      int hash = 1;
+      if (ExpectedTeamId != 0UL) hash ^= ExpectedTeamId.GetHashCode();
+      if (Platform != global::Teampb.TeamVoicePlatform.Unspecified) hash ^= Platform.GetHashCode();
+      if (MinigameLoginCode.Length != 0) hash ^= MinigameLoginCode.GetHashCode();
+      if (_unknownFields != null) {
+        hash ^= _unknownFields.GetHashCode();
+      }
+      return hash;
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public override string ToString() {
+      return pb::JsonFormatter.ToDiagnosticString(this);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public void WriteTo(pb::CodedOutputStream output) {
+    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+      output.WriteRawMessage(this);
+    #else
+      if (ExpectedTeamId != 0UL) {
+        output.WriteRawTag(8);
+        output.WriteUInt64(ExpectedTeamId);
+      }
+      if (Platform != global::Teampb.TeamVoicePlatform.Unspecified) {
+        output.WriteRawTag(16);
+        output.WriteEnum((int) Platform);
+      }
+      if (MinigameLoginCode.Length != 0) {
+        output.WriteRawTag(26);
+        output.WriteString(MinigameLoginCode);
+      }
+      if (_unknownFields != null) {
+        _unknownFields.WriteTo(output);
+      }
+    #endif
+    }
+
+    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    void pb::IBufferMessage.InternalWriteTo(ref pb::WriteContext output) {
+      if (ExpectedTeamId != 0UL) {
+        output.WriteRawTag(8);
+        output.WriteUInt64(ExpectedTeamId);
+      }
+      if (Platform != global::Teampb.TeamVoicePlatform.Unspecified) {
+        output.WriteRawTag(16);
+        output.WriteEnum((int) Platform);
+      }
+      if (MinigameLoginCode.Length != 0) {
+        output.WriteRawTag(26);
+        output.WriteString(MinigameLoginCode);
+      }
+      if (_unknownFields != null) {
+        _unknownFields.WriteTo(ref output);
+      }
+    }
+    #endif
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public int CalculateSize() {
+      int size = 0;
+      if (ExpectedTeamId != 0UL) {
+        size += 1 + pb::CodedOutputStream.ComputeUInt64Size(ExpectedTeamId);
+      }
+      if (Platform != global::Teampb.TeamVoicePlatform.Unspecified) {
+        size += 1 + pb::CodedOutputStream.ComputeEnumSize((int) Platform);
+      }
+      if (MinigameLoginCode.Length != 0) {
+        size += 1 + pb::CodedOutputStream.ComputeStringSize(MinigameLoginCode);
+      }
+      if (_unknownFields != null) {
+        size += _unknownFields.CalculateSize();
+      }
+      return size;
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public void MergeFrom(RequestTeamVoiceTokenRequest other) {
+      if (other == null) {
+        return;
+      }
+      if (other.ExpectedTeamId != 0UL) {
+        ExpectedTeamId = other.ExpectedTeamId;
+      }
+      if (other.Platform != global::Teampb.TeamVoicePlatform.Unspecified) {
+        Platform = other.Platform;
+      }
+      if (other.MinigameLoginCode.Length != 0) {
+        MinigameLoginCode = other.MinigameLoginCode;
+      }
+      _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public void MergeFrom(pb::CodedInputStream input) {
+    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+      input.ReadRawMessage(this);
+    #else
+      uint tag;
+      while ((tag = input.ReadTag()) != 0) {
+      if ((tag & 7) == 4) {
+        // Abort on any end group tag.
+        return;
+      }
+      switch(tag) {
+          default:
+            _unknownFields = pb::UnknownFieldSet.MergeFieldFrom(_unknownFields, input);
+            break;
+          case 8: {
+            ExpectedTeamId = input.ReadUInt64();
+            break;
+          }
+          case 16: {
+            Platform = (global::Teampb.TeamVoicePlatform) input.ReadEnum();
+            break;
+          }
+          case 26: {
+            MinigameLoginCode = input.ReadString();
+            break;
+          }
+        }
+      }
+    #endif
+    }
+
+    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    void pb::IBufferMessage.InternalMergeFrom(ref pb::ParseContext input) {
+      uint tag;
+      while ((tag = input.ReadTag()) != 0) {
+      if ((tag & 7) == 4) {
+        // Abort on any end group tag.
+        return;
+      }
+      switch(tag) {
+          default:
+            _unknownFields = pb::UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
+            break;
+          case 8: {
+            ExpectedTeamId = input.ReadUInt64();
+            break;
+          }
+          case 16: {
+            Platform = (global::Teampb.TeamVoicePlatform) input.ReadEnum();
+            break;
+          }
+          case 26: {
+            MinigameLoginCode = input.ReadString();
+            break;
+          }
+        }
+      }
+    }
+    #endif
+
+  }
+
+  [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
+  public sealed partial class TeamVoiceLiveKitCredentials : pb::IMessage<TeamVoiceLiveKitCredentials>
+  #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+      , pb::IBufferMessage
+  #endif
+  {
+    private static readonly pb::MessageParser<TeamVoiceLiveKitCredentials> _parser = new pb::MessageParser<TeamVoiceLiveKitCredentials>(() => new TeamVoiceLiveKitCredentials());
+    private pb::UnknownFieldSet _unknownFields;
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public static pb::MessageParser<TeamVoiceLiveKitCredentials> Parser { get { return _parser; } }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public static pbr::MessageDescriptor Descriptor {
+      get { return global::Teampb.TeamReflection.Descriptor.MessageTypes[16]; }
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    pbr::MessageDescriptor pb::IMessage.Descriptor {
+      get { return Descriptor; }
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public TeamVoiceLiveKitCredentials() {
+      OnConstruction();
+    }
+
+    partial void OnConstruction();
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public TeamVoiceLiveKitCredentials(TeamVoiceLiveKitCredentials other) : this() {
+      serverUrl_ = other.serverUrl_;
+      roomName_ = other.roomName_;
+      participantIdentity_ = other.participantIdentity_;
+      accessToken_ = other.accessToken_;
+      _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public TeamVoiceLiveKitCredentials Clone() {
+      return new TeamVoiceLiveKitCredentials(this);
+    }
+
+    /// <summary>Field number for the "server_url" field.</summary>
+    public const int ServerUrlFieldNumber = 1;
+    private string serverUrl_ = "";
+    /// <summary>
+    /// wss://... LiveKit 信令地址
+    /// </summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public string ServerUrl {
+      get { return serverUrl_; }
+      set {
+        serverUrl_ = pb::ProtoPreconditions.CheckNotNull(value, "value");
+      }
+    }
+
+    /// <summary>Field number for the "room_name" field.</summary>
+    public const int RoomNameFieldNumber = 2;
+    private string roomName_ = "";
+    /// <summary>
+    /// 服务端派生的防猜房间名
+    /// </summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public string RoomName {
+      get { return roomName_; }
+      set {
+        roomName_ = pb::ProtoPreconditions.CheckNotNull(value, "value");
+      }
+    }
+
+    /// <summary>Field number for the "participant_identity" field.</summary>
+    public const int ParticipantIdentityFieldNumber = 3;
+    private string participantIdentity_ = "";
+    /// <summary>
+    /// 服务端权威身份("p_&lt;player_id>")
+    /// </summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public string ParticipantIdentity {
+      get { return participantIdentity_; }
+      set {
+        participantIdentity_ = pb::ProtoPreconditions.CheckNotNull(value, "value");
+      }
+    }
+
+    /// <summary>Field number for the "access_token" field.</summary>
+    public const int AccessTokenFieldNumber = 4;
+    private string accessToken_ = "";
+    /// <summary>
+    /// 短期 HS256 JWT(仅限本房语音)
+    /// </summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public string AccessToken {
+      get { return accessToken_; }
+      set {
+        accessToken_ = pb::ProtoPreconditions.CheckNotNull(value, "value");
+      }
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public override bool Equals(object other) {
+      return Equals(other as TeamVoiceLiveKitCredentials);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public bool Equals(TeamVoiceLiveKitCredentials other) {
+      if (ReferenceEquals(other, null)) {
+        return false;
+      }
+      if (ReferenceEquals(other, this)) {
+        return true;
+      }
+      if (ServerUrl != other.ServerUrl) return false;
+      if (RoomName != other.RoomName) return false;
+      if (ParticipantIdentity != other.ParticipantIdentity) return false;
+      if (AccessToken != other.AccessToken) return false;
+      return Equals(_unknownFields, other._unknownFields);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public override int GetHashCode() {
+      int hash = 1;
+      if (ServerUrl.Length != 0) hash ^= ServerUrl.GetHashCode();
+      if (RoomName.Length != 0) hash ^= RoomName.GetHashCode();
+      if (ParticipantIdentity.Length != 0) hash ^= ParticipantIdentity.GetHashCode();
+      if (AccessToken.Length != 0) hash ^= AccessToken.GetHashCode();
+      if (_unknownFields != null) {
+        hash ^= _unknownFields.GetHashCode();
+      }
+      return hash;
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public override string ToString() {
+      return pb::JsonFormatter.ToDiagnosticString(this);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public void WriteTo(pb::CodedOutputStream output) {
+    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+      output.WriteRawMessage(this);
+    #else
+      if (ServerUrl.Length != 0) {
+        output.WriteRawTag(10);
+        output.WriteString(ServerUrl);
+      }
+      if (RoomName.Length != 0) {
+        output.WriteRawTag(18);
+        output.WriteString(RoomName);
+      }
+      if (ParticipantIdentity.Length != 0) {
+        output.WriteRawTag(26);
+        output.WriteString(ParticipantIdentity);
+      }
+      if (AccessToken.Length != 0) {
+        output.WriteRawTag(34);
+        output.WriteString(AccessToken);
+      }
+      if (_unknownFields != null) {
+        _unknownFields.WriteTo(output);
+      }
+    #endif
+    }
+
+    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    void pb::IBufferMessage.InternalWriteTo(ref pb::WriteContext output) {
+      if (ServerUrl.Length != 0) {
+        output.WriteRawTag(10);
+        output.WriteString(ServerUrl);
+      }
+      if (RoomName.Length != 0) {
+        output.WriteRawTag(18);
+        output.WriteString(RoomName);
+      }
+      if (ParticipantIdentity.Length != 0) {
+        output.WriteRawTag(26);
+        output.WriteString(ParticipantIdentity);
+      }
+      if (AccessToken.Length != 0) {
+        output.WriteRawTag(34);
+        output.WriteString(AccessToken);
+      }
+      if (_unknownFields != null) {
+        _unknownFields.WriteTo(ref output);
+      }
+    }
+    #endif
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public int CalculateSize() {
+      int size = 0;
+      if (ServerUrl.Length != 0) {
+        size += 1 + pb::CodedOutputStream.ComputeStringSize(ServerUrl);
+      }
+      if (RoomName.Length != 0) {
+        size += 1 + pb::CodedOutputStream.ComputeStringSize(RoomName);
+      }
+      if (ParticipantIdentity.Length != 0) {
+        size += 1 + pb::CodedOutputStream.ComputeStringSize(ParticipantIdentity);
+      }
+      if (AccessToken.Length != 0) {
+        size += 1 + pb::CodedOutputStream.ComputeStringSize(AccessToken);
+      }
+      if (_unknownFields != null) {
+        size += _unknownFields.CalculateSize();
+      }
+      return size;
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public void MergeFrom(TeamVoiceLiveKitCredentials other) {
+      if (other == null) {
+        return;
+      }
+      if (other.ServerUrl.Length != 0) {
+        ServerUrl = other.ServerUrl;
+      }
+      if (other.RoomName.Length != 0) {
+        RoomName = other.RoomName;
+      }
+      if (other.ParticipantIdentity.Length != 0) {
+        ParticipantIdentity = other.ParticipantIdentity;
+      }
+      if (other.AccessToken.Length != 0) {
+        AccessToken = other.AccessToken;
+      }
+      _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public void MergeFrom(pb::CodedInputStream input) {
+    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+      input.ReadRawMessage(this);
+    #else
+      uint tag;
+      while ((tag = input.ReadTag()) != 0) {
+      if ((tag & 7) == 4) {
+        // Abort on any end group tag.
+        return;
+      }
+      switch(tag) {
+          default:
+            _unknownFields = pb::UnknownFieldSet.MergeFieldFrom(_unknownFields, input);
+            break;
+          case 10: {
+            ServerUrl = input.ReadString();
+            break;
+          }
+          case 18: {
+            RoomName = input.ReadString();
+            break;
+          }
+          case 26: {
+            ParticipantIdentity = input.ReadString();
+            break;
+          }
+          case 34: {
+            AccessToken = input.ReadString();
+            break;
+          }
+        }
+      }
+    #endif
+    }
+
+    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    void pb::IBufferMessage.InternalMergeFrom(ref pb::ParseContext input) {
+      uint tag;
+      while ((tag = input.ReadTag()) != 0) {
+      if ((tag & 7) == 4) {
+        // Abort on any end group tag.
+        return;
+      }
+      switch(tag) {
+          default:
+            _unknownFields = pb::UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
+            break;
+          case 10: {
+            ServerUrl = input.ReadString();
+            break;
+          }
+          case 18: {
+            RoomName = input.ReadString();
+            break;
+          }
+          case 26: {
+            ParticipantIdentity = input.ReadString();
+            break;
+          }
+          case 34: {
+            AccessToken = input.ReadString();
+            break;
+          }
+        }
+      }
+    }
+    #endif
+
+  }
+
+  [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
+  public sealed partial class TeamVoiceWechatCredentials : pb::IMessage<TeamVoiceWechatCredentials>
+  #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+      , pb::IBufferMessage
+  #endif
+  {
+    private static readonly pb::MessageParser<TeamVoiceWechatCredentials> _parser = new pb::MessageParser<TeamVoiceWechatCredentials>(() => new TeamVoiceWechatCredentials());
+    private pb::UnknownFieldSet _unknownFields;
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public static pb::MessageParser<TeamVoiceWechatCredentials> Parser { get { return _parser; } }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public static pbr::MessageDescriptor Descriptor {
+      get { return global::Teampb.TeamReflection.Descriptor.MessageTypes[17]; }
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    pbr::MessageDescriptor pb::IMessage.Descriptor {
+      get { return Descriptor; }
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public TeamVoiceWechatCredentials() {
+      OnConstruction();
+    }
+
+    partial void OnConstruction();
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public TeamVoiceWechatCredentials(TeamVoiceWechatCredentials other) : this() {
+      groupId_ = other.groupId_;
+      nonceStr_ = other.nonceStr_;
+      timeStamp_ = other.timeStamp_;
+      signature_ = other.signature_;
+      _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public TeamVoiceWechatCredentials Clone() {
+      return new TeamVoiceWechatCredentials(this);
+    }
+
+    /// <summary>Field number for the "group_id" field.</summary>
+    public const int GroupIdFieldNumber = 1;
+    private string groupId_ = "";
+    /// <summary>
+    /// 微信 VoIPChat 房间标识
+    /// </summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public string GroupId {
+      get { return groupId_; }
+      set {
+        groupId_ = pb::ProtoPreconditions.CheckNotNull(value, "value");
+      }
+    }
+
+    /// <summary>Field number for the "nonce_str" field.</summary>
+    public const int NonceStrFieldNumber = 2;
+    private string nonceStr_ = "";
+    /// <summary>
+    /// 随机串(&lt;128 字符)
+    /// </summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public string NonceStr {
+      get { return nonceStr_; }
+      set {
+        nonceStr_ = pb::ProtoPreconditions.CheckNotNull(value, "value");
+      }
+    }
+
+    /// <summary>Field number for the "time_stamp" field.</summary>
+    public const int TimeStampFieldNumber = 3;
+    private long timeStamp_;
+    /// <summary>
+    /// 秒级 Unix 时间戳
+    /// </summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public long TimeStamp {
+      get { return timeStamp_; }
+      set {
+        timeStamp_ = value;
+      }
+    }
+
+    /// <summary>Field number for the "signature" field.</summary>
+    public const int SignatureFieldNumber = 4;
+    private string signature_ = "";
+    /// <summary>
+    /// HMAC-SHA256(session_key, sort([appId,groupId,nonceStr,timeStamp]).join(""))
+    /// </summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public string Signature {
+      get { return signature_; }
+      set {
+        signature_ = pb::ProtoPreconditions.CheckNotNull(value, "value");
+      }
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public override bool Equals(object other) {
+      return Equals(other as TeamVoiceWechatCredentials);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public bool Equals(TeamVoiceWechatCredentials other) {
+      if (ReferenceEquals(other, null)) {
+        return false;
+      }
+      if (ReferenceEquals(other, this)) {
+        return true;
+      }
+      if (GroupId != other.GroupId) return false;
+      if (NonceStr != other.NonceStr) return false;
+      if (TimeStamp != other.TimeStamp) return false;
+      if (Signature != other.Signature) return false;
+      return Equals(_unknownFields, other._unknownFields);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public override int GetHashCode() {
+      int hash = 1;
+      if (GroupId.Length != 0) hash ^= GroupId.GetHashCode();
+      if (NonceStr.Length != 0) hash ^= NonceStr.GetHashCode();
+      if (TimeStamp != 0L) hash ^= TimeStamp.GetHashCode();
+      if (Signature.Length != 0) hash ^= Signature.GetHashCode();
+      if (_unknownFields != null) {
+        hash ^= _unknownFields.GetHashCode();
+      }
+      return hash;
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public override string ToString() {
+      return pb::JsonFormatter.ToDiagnosticString(this);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public void WriteTo(pb::CodedOutputStream output) {
+    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+      output.WriteRawMessage(this);
+    #else
+      if (GroupId.Length != 0) {
+        output.WriteRawTag(10);
+        output.WriteString(GroupId);
+      }
+      if (NonceStr.Length != 0) {
+        output.WriteRawTag(18);
+        output.WriteString(NonceStr);
+      }
+      if (TimeStamp != 0L) {
+        output.WriteRawTag(24);
+        output.WriteInt64(TimeStamp);
+      }
+      if (Signature.Length != 0) {
+        output.WriteRawTag(34);
+        output.WriteString(Signature);
+      }
+      if (_unknownFields != null) {
+        _unknownFields.WriteTo(output);
+      }
+    #endif
+    }
+
+    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    void pb::IBufferMessage.InternalWriteTo(ref pb::WriteContext output) {
+      if (GroupId.Length != 0) {
+        output.WriteRawTag(10);
+        output.WriteString(GroupId);
+      }
+      if (NonceStr.Length != 0) {
+        output.WriteRawTag(18);
+        output.WriteString(NonceStr);
+      }
+      if (TimeStamp != 0L) {
+        output.WriteRawTag(24);
+        output.WriteInt64(TimeStamp);
+      }
+      if (Signature.Length != 0) {
+        output.WriteRawTag(34);
+        output.WriteString(Signature);
+      }
+      if (_unknownFields != null) {
+        _unknownFields.WriteTo(ref output);
+      }
+    }
+    #endif
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public int CalculateSize() {
+      int size = 0;
+      if (GroupId.Length != 0) {
+        size += 1 + pb::CodedOutputStream.ComputeStringSize(GroupId);
+      }
+      if (NonceStr.Length != 0) {
+        size += 1 + pb::CodedOutputStream.ComputeStringSize(NonceStr);
+      }
+      if (TimeStamp != 0L) {
+        size += 1 + pb::CodedOutputStream.ComputeInt64Size(TimeStamp);
+      }
+      if (Signature.Length != 0) {
+        size += 1 + pb::CodedOutputStream.ComputeStringSize(Signature);
+      }
+      if (_unknownFields != null) {
+        size += _unknownFields.CalculateSize();
+      }
+      return size;
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public void MergeFrom(TeamVoiceWechatCredentials other) {
+      if (other == null) {
+        return;
+      }
+      if (other.GroupId.Length != 0) {
+        GroupId = other.GroupId;
+      }
+      if (other.NonceStr.Length != 0) {
+        NonceStr = other.NonceStr;
+      }
+      if (other.TimeStamp != 0L) {
+        TimeStamp = other.TimeStamp;
+      }
+      if (other.Signature.Length != 0) {
+        Signature = other.Signature;
+      }
+      _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public void MergeFrom(pb::CodedInputStream input) {
+    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+      input.ReadRawMessage(this);
+    #else
+      uint tag;
+      while ((tag = input.ReadTag()) != 0) {
+      if ((tag & 7) == 4) {
+        // Abort on any end group tag.
+        return;
+      }
+      switch(tag) {
+          default:
+            _unknownFields = pb::UnknownFieldSet.MergeFieldFrom(_unknownFields, input);
+            break;
+          case 10: {
+            GroupId = input.ReadString();
+            break;
+          }
+          case 18: {
+            NonceStr = input.ReadString();
+            break;
+          }
+          case 24: {
+            TimeStamp = input.ReadInt64();
+            break;
+          }
+          case 34: {
+            Signature = input.ReadString();
+            break;
+          }
+        }
+      }
+    #endif
+    }
+
+    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    void pb::IBufferMessage.InternalMergeFrom(ref pb::ParseContext input) {
+      uint tag;
+      while ((tag = input.ReadTag()) != 0) {
+      if ((tag & 7) == 4) {
+        // Abort on any end group tag.
+        return;
+      }
+      switch(tag) {
+          default:
+            _unknownFields = pb::UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
+            break;
+          case 10: {
+            GroupId = input.ReadString();
+            break;
+          }
+          case 18: {
+            NonceStr = input.ReadString();
+            break;
+          }
+          case 24: {
+            TimeStamp = input.ReadInt64();
+            break;
+          }
+          case 34: {
+            Signature = input.ReadString();
+            break;
+          }
+        }
+      }
+    }
+    #endif
+
+  }
+
+  [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
+  public sealed partial class TeamVoiceDouyinCredentials : pb::IMessage<TeamVoiceDouyinCredentials>
+  #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+      , pb::IBufferMessage
+  #endif
+  {
+    private static readonly pb::MessageParser<TeamVoiceDouyinCredentials> _parser = new pb::MessageParser<TeamVoiceDouyinCredentials>(() => new TeamVoiceDouyinCredentials());
+    private pb::UnknownFieldSet _unknownFields;
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public static pb::MessageParser<TeamVoiceDouyinCredentials> Parser { get { return _parser; } }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public static pbr::MessageDescriptor Descriptor {
+      get { return global::Teampb.TeamReflection.Descriptor.MessageTypes[18]; }
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    pbr::MessageDescriptor pb::IMessage.Descriptor {
+      get { return Descriptor; }
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public TeamVoiceDouyinCredentials() {
+      OnConstruction();
+    }
+
+    partial void OnConstruction();
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public TeamVoiceDouyinCredentials(TeamVoiceDouyinCredentials other) : this() {
+      appId_ = other.appId_;
+      channelId_ = other.channelId_;
+      userId_ = other.userId_;
+      token_ = other.token_;
+      _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public TeamVoiceDouyinCredentials Clone() {
+      return new TeamVoiceDouyinCredentials(this);
+    }
+
+    /// <summary>Field number for the "app_id" field.</summary>
+    public const int AppIdFieldNumber = 1;
+    private string appId_ = "";
+    /// <summary>
+    /// 火山 RTC AppID(24 字符)
+    /// </summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public string AppId {
+      get { return appId_; }
+      set {
+        appId_ = pb::ProtoPreconditions.CheckNotNull(value, "value");
+      }
+    }
+
+    /// <summary>Field number for the "channel_id" field.</summary>
+    public const int ChannelIdFieldNumber = 2;
+    private string channelId_ = "";
+    /// <summary>
+    /// 语音房间号
+    /// </summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public string ChannelId {
+      get { return channelId_; }
+      set {
+        channelId_ = pb::ProtoPreconditions.CheckNotNull(value, "value");
+      }
+    }
+
+    /// <summary>Field number for the "user_id" field.</summary>
+    public const int UserIdFieldNumber = 3;
+    private string userId_ = "";
+    /// <summary>
+    /// 服务端权威用户标识("p_&lt;player_id>")
+    /// </summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public string UserId {
+      get { return userId_; }
+      set {
+        userId_ = pb::ProtoPreconditions.CheckNotNull(value, "value");
+      }
+    }
+
+    /// <summary>Field number for the "token" field.</summary>
+    public const int TokenFieldNumber = 4;
+    private string token_ = "";
+    /// <summary>
+    /// 火山 RTC 001 AccessToken
+    /// </summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public string Token {
+      get { return token_; }
+      set {
+        token_ = pb::ProtoPreconditions.CheckNotNull(value, "value");
+      }
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public override bool Equals(object other) {
+      return Equals(other as TeamVoiceDouyinCredentials);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public bool Equals(TeamVoiceDouyinCredentials other) {
+      if (ReferenceEquals(other, null)) {
+        return false;
+      }
+      if (ReferenceEquals(other, this)) {
+        return true;
+      }
+      if (AppId != other.AppId) return false;
+      if (ChannelId != other.ChannelId) return false;
+      if (UserId != other.UserId) return false;
+      if (Token != other.Token) return false;
+      return Equals(_unknownFields, other._unknownFields);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public override int GetHashCode() {
+      int hash = 1;
+      if (AppId.Length != 0) hash ^= AppId.GetHashCode();
+      if (ChannelId.Length != 0) hash ^= ChannelId.GetHashCode();
+      if (UserId.Length != 0) hash ^= UserId.GetHashCode();
+      if (Token.Length != 0) hash ^= Token.GetHashCode();
+      if (_unknownFields != null) {
+        hash ^= _unknownFields.GetHashCode();
+      }
+      return hash;
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public override string ToString() {
+      return pb::JsonFormatter.ToDiagnosticString(this);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public void WriteTo(pb::CodedOutputStream output) {
+    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+      output.WriteRawMessage(this);
+    #else
+      if (AppId.Length != 0) {
+        output.WriteRawTag(10);
+        output.WriteString(AppId);
+      }
+      if (ChannelId.Length != 0) {
+        output.WriteRawTag(18);
+        output.WriteString(ChannelId);
+      }
+      if (UserId.Length != 0) {
+        output.WriteRawTag(26);
+        output.WriteString(UserId);
+      }
+      if (Token.Length != 0) {
+        output.WriteRawTag(34);
+        output.WriteString(Token);
+      }
+      if (_unknownFields != null) {
+        _unknownFields.WriteTo(output);
+      }
+    #endif
+    }
+
+    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    void pb::IBufferMessage.InternalWriteTo(ref pb::WriteContext output) {
+      if (AppId.Length != 0) {
+        output.WriteRawTag(10);
+        output.WriteString(AppId);
+      }
+      if (ChannelId.Length != 0) {
+        output.WriteRawTag(18);
+        output.WriteString(ChannelId);
+      }
+      if (UserId.Length != 0) {
+        output.WriteRawTag(26);
+        output.WriteString(UserId);
+      }
+      if (Token.Length != 0) {
+        output.WriteRawTag(34);
+        output.WriteString(Token);
+      }
+      if (_unknownFields != null) {
+        _unknownFields.WriteTo(ref output);
+      }
+    }
+    #endif
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public int CalculateSize() {
+      int size = 0;
+      if (AppId.Length != 0) {
+        size += 1 + pb::CodedOutputStream.ComputeStringSize(AppId);
+      }
+      if (ChannelId.Length != 0) {
+        size += 1 + pb::CodedOutputStream.ComputeStringSize(ChannelId);
+      }
+      if (UserId.Length != 0) {
+        size += 1 + pb::CodedOutputStream.ComputeStringSize(UserId);
+      }
+      if (Token.Length != 0) {
+        size += 1 + pb::CodedOutputStream.ComputeStringSize(Token);
+      }
+      if (_unknownFields != null) {
+        size += _unknownFields.CalculateSize();
+      }
+      return size;
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public void MergeFrom(TeamVoiceDouyinCredentials other) {
+      if (other == null) {
+        return;
+      }
+      if (other.AppId.Length != 0) {
+        AppId = other.AppId;
+      }
+      if (other.ChannelId.Length != 0) {
+        ChannelId = other.ChannelId;
+      }
+      if (other.UserId.Length != 0) {
+        UserId = other.UserId;
+      }
+      if (other.Token.Length != 0) {
+        Token = other.Token;
+      }
+      _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public void MergeFrom(pb::CodedInputStream input) {
+    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+      input.ReadRawMessage(this);
+    #else
+      uint tag;
+      while ((tag = input.ReadTag()) != 0) {
+      if ((tag & 7) == 4) {
+        // Abort on any end group tag.
+        return;
+      }
+      switch(tag) {
+          default:
+            _unknownFields = pb::UnknownFieldSet.MergeFieldFrom(_unknownFields, input);
+            break;
+          case 10: {
+            AppId = input.ReadString();
+            break;
+          }
+          case 18: {
+            ChannelId = input.ReadString();
+            break;
+          }
+          case 26: {
+            UserId = input.ReadString();
+            break;
+          }
+          case 34: {
+            Token = input.ReadString();
+            break;
+          }
+        }
+      }
+    #endif
+    }
+
+    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    void pb::IBufferMessage.InternalMergeFrom(ref pb::ParseContext input) {
+      uint tag;
+      while ((tag = input.ReadTag()) != 0) {
+      if ((tag & 7) == 4) {
+        // Abort on any end group tag.
+        return;
+      }
+      switch(tag) {
+          default:
+            _unknownFields = pb::UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
+            break;
+          case 10: {
+            AppId = input.ReadString();
+            break;
+          }
+          case 18: {
+            ChannelId = input.ReadString();
+            break;
+          }
+          case 26: {
+            UserId = input.ReadString();
+            break;
+          }
+          case 34: {
+            Token = input.ReadString();
+            break;
+          }
+        }
+      }
+    }
+    #endif
+
+  }
+
+  [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
+  public sealed partial class RequestTeamVoiceTokenResponse : pb::IMessage<RequestTeamVoiceTokenResponse>
+  #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+      , pb::IBufferMessage
+  #endif
+  {
+    private static readonly pb::MessageParser<RequestTeamVoiceTokenResponse> _parser = new pb::MessageParser<RequestTeamVoiceTokenResponse>(() => new RequestTeamVoiceTokenResponse());
+    private pb::UnknownFieldSet _unknownFields;
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public static pb::MessageParser<RequestTeamVoiceTokenResponse> Parser { get { return _parser; } }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public static pbr::MessageDescriptor Descriptor {
+      get { return global::Teampb.TeamReflection.Descriptor.MessageTypes[19]; }
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    pbr::MessageDescriptor pb::IMessage.Descriptor {
+      get { return Descriptor; }
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public RequestTeamVoiceTokenResponse() {
+      OnConstruction();
+    }
+
+    partial void OnConstruction();
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public RequestTeamVoiceTokenResponse(RequestTeamVoiceTokenResponse other) : this() {
+      errorMessage_ = other.errorMessage_ != null ? other.errorMessage_.Clone() : null;
+      platform_ = other.platform_;
+      teamId_ = other.teamId_;
+      membershipEpoch_ = other.membershipEpoch_;
+      expireAtMs_ = other.expireAtMs_;
+      switch (other.CredentialsCase) {
+        case CredentialsOneofCase.Livekit:
+          Livekit = other.Livekit.Clone();
+          break;
+        case CredentialsOneofCase.Wechat:
+          Wechat = other.Wechat.Clone();
+          break;
+        case CredentialsOneofCase.Douyin:
+          Douyin = other.Douyin.Clone();
+          break;
+      }
+
+      _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public RequestTeamVoiceTokenResponse Clone() {
+      return new RequestTeamVoiceTokenResponse(this);
+    }
+
+    /// <summary>Field number for the "error_message" field.</summary>
+    public const int ErrorMessageFieldNumber = 1;
+    private global::TipInfoMessage errorMessage_;
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public global::TipInfoMessage ErrorMessage {
+      get { return errorMessage_; }
+      set {
+        errorMessage_ = value;
+      }
+    }
+
+    /// <summary>Field number for the "platform" field.</summary>
+    public const int PlatformFieldNumber = 2;
+    private global::Teampb.TeamVoicePlatform platform_ = global::Teampb.TeamVoicePlatform.Unspecified;
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public global::Teampb.TeamVoicePlatform Platform {
+      get { return platform_; }
+      set {
+        platform_ = value;
+      }
+    }
+
+    /// <summary>Field number for the "team_id" field.</summary>
+    public const int TeamIdFieldNumber = 3;
+    private ulong teamId_;
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public ulong TeamId {
+      get { return teamId_; }
+      set {
+        teamId_ = value;
+      }
+    }
+
+    /// <summary>Field number for the "membership_epoch" field.</summary>
+    public const int MembershipEpochFieldNumber = 4;
+    private ulong membershipEpoch_;
+    /// <summary>
+    /// 签发时该队员的成员关系代次;客户端离队/换队立即作废
+    /// </summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public ulong MembershipEpoch {
+      get { return membershipEpoch_; }
+      set {
+        membershipEpoch_ = value;
+      }
+    }
+
+    /// <summary>Field number for the "expire_at_ms" field.</summary>
+    public const int ExpireAtMsFieldNumber = 5;
+    private long expireAtMs_;
+    /// <summary>
+    /// 凭证到期 Unix 毫秒
+    /// </summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public long ExpireAtMs {
+      get { return expireAtMs_; }
+      set {
+        expireAtMs_ = value;
+      }
+    }
+
+    /// <summary>Field number for the "livekit" field.</summary>
+    public const int LivekitFieldNumber = 6;
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public global::Teampb.TeamVoiceLiveKitCredentials Livekit {
+      get { return credentialsCase_ == CredentialsOneofCase.Livekit ? (global::Teampb.TeamVoiceLiveKitCredentials) credentials_ : null; }
+      set {
+        credentials_ = value;
+        credentialsCase_ = value == null ? CredentialsOneofCase.None : CredentialsOneofCase.Livekit;
+      }
+    }
+
+    /// <summary>Field number for the "wechat" field.</summary>
+    public const int WechatFieldNumber = 7;
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public global::Teampb.TeamVoiceWechatCredentials Wechat {
+      get { return credentialsCase_ == CredentialsOneofCase.Wechat ? (global::Teampb.TeamVoiceWechatCredentials) credentials_ : null; }
+      set {
+        credentials_ = value;
+        credentialsCase_ = value == null ? CredentialsOneofCase.None : CredentialsOneofCase.Wechat;
+      }
+    }
+
+    /// <summary>Field number for the "douyin" field.</summary>
+    public const int DouyinFieldNumber = 8;
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public global::Teampb.TeamVoiceDouyinCredentials Douyin {
+      get { return credentialsCase_ == CredentialsOneofCase.Douyin ? (global::Teampb.TeamVoiceDouyinCredentials) credentials_ : null; }
+      set {
+        credentials_ = value;
+        credentialsCase_ = value == null ? CredentialsOneofCase.None : CredentialsOneofCase.Douyin;
+      }
+    }
+
+    private object credentials_;
+    /// <summary>Enum of possible cases for the "credentials" oneof.</summary>
+    public enum CredentialsOneofCase {
+      None = 0,
+      Livekit = 6,
+      Wechat = 7,
+      Douyin = 8,
+    }
+    private CredentialsOneofCase credentialsCase_ = CredentialsOneofCase.None;
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public CredentialsOneofCase CredentialsCase {
+      get { return credentialsCase_; }
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public void ClearCredentials() {
+      credentialsCase_ = CredentialsOneofCase.None;
+      credentials_ = null;
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public override bool Equals(object other) {
+      return Equals(other as RequestTeamVoiceTokenResponse);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public bool Equals(RequestTeamVoiceTokenResponse other) {
+      if (ReferenceEquals(other, null)) {
+        return false;
+      }
+      if (ReferenceEquals(other, this)) {
+        return true;
+      }
+      if (!object.Equals(ErrorMessage, other.ErrorMessage)) return false;
+      if (Platform != other.Platform) return false;
+      if (TeamId != other.TeamId) return false;
+      if (MembershipEpoch != other.MembershipEpoch) return false;
+      if (ExpireAtMs != other.ExpireAtMs) return false;
+      if (!object.Equals(Livekit, other.Livekit)) return false;
+      if (!object.Equals(Wechat, other.Wechat)) return false;
+      if (!object.Equals(Douyin, other.Douyin)) return false;
+      if (CredentialsCase != other.CredentialsCase) return false;
+      return Equals(_unknownFields, other._unknownFields);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public override int GetHashCode() {
+      int hash = 1;
+      if (errorMessage_ != null) hash ^= ErrorMessage.GetHashCode();
+      if (Platform != global::Teampb.TeamVoicePlatform.Unspecified) hash ^= Platform.GetHashCode();
+      if (TeamId != 0UL) hash ^= TeamId.GetHashCode();
+      if (MembershipEpoch != 0UL) hash ^= MembershipEpoch.GetHashCode();
+      if (ExpireAtMs != 0L) hash ^= ExpireAtMs.GetHashCode();
+      if (credentialsCase_ == CredentialsOneofCase.Livekit) hash ^= Livekit.GetHashCode();
+      if (credentialsCase_ == CredentialsOneofCase.Wechat) hash ^= Wechat.GetHashCode();
+      if (credentialsCase_ == CredentialsOneofCase.Douyin) hash ^= Douyin.GetHashCode();
+      hash ^= (int) credentialsCase_;
+      if (_unknownFields != null) {
+        hash ^= _unknownFields.GetHashCode();
+      }
+      return hash;
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public override string ToString() {
+      return pb::JsonFormatter.ToDiagnosticString(this);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public void WriteTo(pb::CodedOutputStream output) {
+    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+      output.WriteRawMessage(this);
+    #else
+      if (errorMessage_ != null) {
+        output.WriteRawTag(10);
+        output.WriteMessage(ErrorMessage);
+      }
+      if (Platform != global::Teampb.TeamVoicePlatform.Unspecified) {
+        output.WriteRawTag(16);
+        output.WriteEnum((int) Platform);
+      }
+      if (TeamId != 0UL) {
+        output.WriteRawTag(24);
+        output.WriteUInt64(TeamId);
+      }
+      if (MembershipEpoch != 0UL) {
+        output.WriteRawTag(32);
+        output.WriteUInt64(MembershipEpoch);
+      }
+      if (ExpireAtMs != 0L) {
+        output.WriteRawTag(40);
+        output.WriteInt64(ExpireAtMs);
+      }
+      if (credentialsCase_ == CredentialsOneofCase.Livekit) {
+        output.WriteRawTag(50);
+        output.WriteMessage(Livekit);
+      }
+      if (credentialsCase_ == CredentialsOneofCase.Wechat) {
+        output.WriteRawTag(58);
+        output.WriteMessage(Wechat);
+      }
+      if (credentialsCase_ == CredentialsOneofCase.Douyin) {
+        output.WriteRawTag(66);
+        output.WriteMessage(Douyin);
+      }
+      if (_unknownFields != null) {
+        _unknownFields.WriteTo(output);
+      }
+    #endif
+    }
+
+    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    void pb::IBufferMessage.InternalWriteTo(ref pb::WriteContext output) {
+      if (errorMessage_ != null) {
+        output.WriteRawTag(10);
+        output.WriteMessage(ErrorMessage);
+      }
+      if (Platform != global::Teampb.TeamVoicePlatform.Unspecified) {
+        output.WriteRawTag(16);
+        output.WriteEnum((int) Platform);
+      }
+      if (TeamId != 0UL) {
+        output.WriteRawTag(24);
+        output.WriteUInt64(TeamId);
+      }
+      if (MembershipEpoch != 0UL) {
+        output.WriteRawTag(32);
+        output.WriteUInt64(MembershipEpoch);
+      }
+      if (ExpireAtMs != 0L) {
+        output.WriteRawTag(40);
+        output.WriteInt64(ExpireAtMs);
+      }
+      if (credentialsCase_ == CredentialsOneofCase.Livekit) {
+        output.WriteRawTag(50);
+        output.WriteMessage(Livekit);
+      }
+      if (credentialsCase_ == CredentialsOneofCase.Wechat) {
+        output.WriteRawTag(58);
+        output.WriteMessage(Wechat);
+      }
+      if (credentialsCase_ == CredentialsOneofCase.Douyin) {
+        output.WriteRawTag(66);
+        output.WriteMessage(Douyin);
+      }
+      if (_unknownFields != null) {
+        _unknownFields.WriteTo(ref output);
+      }
+    }
+    #endif
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public int CalculateSize() {
+      int size = 0;
+      if (errorMessage_ != null) {
+        size += 1 + pb::CodedOutputStream.ComputeMessageSize(ErrorMessage);
+      }
+      if (Platform != global::Teampb.TeamVoicePlatform.Unspecified) {
+        size += 1 + pb::CodedOutputStream.ComputeEnumSize((int) Platform);
+      }
+      if (TeamId != 0UL) {
+        size += 1 + pb::CodedOutputStream.ComputeUInt64Size(TeamId);
+      }
+      if (MembershipEpoch != 0UL) {
+        size += 1 + pb::CodedOutputStream.ComputeUInt64Size(MembershipEpoch);
+      }
+      if (ExpireAtMs != 0L) {
+        size += 1 + pb::CodedOutputStream.ComputeInt64Size(ExpireAtMs);
+      }
+      if (credentialsCase_ == CredentialsOneofCase.Livekit) {
+        size += 1 + pb::CodedOutputStream.ComputeMessageSize(Livekit);
+      }
+      if (credentialsCase_ == CredentialsOneofCase.Wechat) {
+        size += 1 + pb::CodedOutputStream.ComputeMessageSize(Wechat);
+      }
+      if (credentialsCase_ == CredentialsOneofCase.Douyin) {
+        size += 1 + pb::CodedOutputStream.ComputeMessageSize(Douyin);
+      }
+      if (_unknownFields != null) {
+        size += _unknownFields.CalculateSize();
+      }
+      return size;
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public void MergeFrom(RequestTeamVoiceTokenResponse other) {
+      if (other == null) {
+        return;
+      }
+      if (other.errorMessage_ != null) {
+        if (errorMessage_ == null) {
+          ErrorMessage = new global::TipInfoMessage();
+        }
+        ErrorMessage.MergeFrom(other.ErrorMessage);
+      }
+      if (other.Platform != global::Teampb.TeamVoicePlatform.Unspecified) {
+        Platform = other.Platform;
+      }
+      if (other.TeamId != 0UL) {
+        TeamId = other.TeamId;
+      }
+      if (other.MembershipEpoch != 0UL) {
+        MembershipEpoch = other.MembershipEpoch;
+      }
+      if (other.ExpireAtMs != 0L) {
+        ExpireAtMs = other.ExpireAtMs;
+      }
+      switch (other.CredentialsCase) {
+        case CredentialsOneofCase.Livekit:
+          if (Livekit == null) {
+            Livekit = new global::Teampb.TeamVoiceLiveKitCredentials();
+          }
+          Livekit.MergeFrom(other.Livekit);
+          break;
+        case CredentialsOneofCase.Wechat:
+          if (Wechat == null) {
+            Wechat = new global::Teampb.TeamVoiceWechatCredentials();
+          }
+          Wechat.MergeFrom(other.Wechat);
+          break;
+        case CredentialsOneofCase.Douyin:
+          if (Douyin == null) {
+            Douyin = new global::Teampb.TeamVoiceDouyinCredentials();
+          }
+          Douyin.MergeFrom(other.Douyin);
+          break;
+      }
+
+      _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public void MergeFrom(pb::CodedInputStream input) {
+    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+      input.ReadRawMessage(this);
+    #else
+      uint tag;
+      while ((tag = input.ReadTag()) != 0) {
+      if ((tag & 7) == 4) {
+        // Abort on any end group tag.
+        return;
+      }
+      switch(tag) {
+          default:
+            _unknownFields = pb::UnknownFieldSet.MergeFieldFrom(_unknownFields, input);
+            break;
+          case 10: {
+            if (errorMessage_ == null) {
+              ErrorMessage = new global::TipInfoMessage();
+            }
+            input.ReadMessage(ErrorMessage);
+            break;
+          }
+          case 16: {
+            Platform = (global::Teampb.TeamVoicePlatform) input.ReadEnum();
+            break;
+          }
+          case 24: {
+            TeamId = input.ReadUInt64();
+            break;
+          }
+          case 32: {
+            MembershipEpoch = input.ReadUInt64();
+            break;
+          }
+          case 40: {
+            ExpireAtMs = input.ReadInt64();
+            break;
+          }
+          case 50: {
+            global::Teampb.TeamVoiceLiveKitCredentials subBuilder = new global::Teampb.TeamVoiceLiveKitCredentials();
+            if (credentialsCase_ == CredentialsOneofCase.Livekit) {
+              subBuilder.MergeFrom(Livekit);
+            }
+            input.ReadMessage(subBuilder);
+            Livekit = subBuilder;
+            break;
+          }
+          case 58: {
+            global::Teampb.TeamVoiceWechatCredentials subBuilder = new global::Teampb.TeamVoiceWechatCredentials();
+            if (credentialsCase_ == CredentialsOneofCase.Wechat) {
+              subBuilder.MergeFrom(Wechat);
+            }
+            input.ReadMessage(subBuilder);
+            Wechat = subBuilder;
+            break;
+          }
+          case 66: {
+            global::Teampb.TeamVoiceDouyinCredentials subBuilder = new global::Teampb.TeamVoiceDouyinCredentials();
+            if (credentialsCase_ == CredentialsOneofCase.Douyin) {
+              subBuilder.MergeFrom(Douyin);
+            }
+            input.ReadMessage(subBuilder);
+            Douyin = subBuilder;
+            break;
+          }
+        }
+      }
+    #endif
+    }
+
+    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    void pb::IBufferMessage.InternalMergeFrom(ref pb::ParseContext input) {
+      uint tag;
+      while ((tag = input.ReadTag()) != 0) {
+      if ((tag & 7) == 4) {
+        // Abort on any end group tag.
+        return;
+      }
+      switch(tag) {
+          default:
+            _unknownFields = pb::UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
+            break;
+          case 10: {
+            if (errorMessage_ == null) {
+              ErrorMessage = new global::TipInfoMessage();
+            }
+            input.ReadMessage(ErrorMessage);
+            break;
+          }
+          case 16: {
+            Platform = (global::Teampb.TeamVoicePlatform) input.ReadEnum();
+            break;
+          }
+          case 24: {
+            TeamId = input.ReadUInt64();
+            break;
+          }
+          case 32: {
+            MembershipEpoch = input.ReadUInt64();
+            break;
+          }
+          case 40: {
+            ExpireAtMs = input.ReadInt64();
+            break;
+          }
+          case 50: {
+            global::Teampb.TeamVoiceLiveKitCredentials subBuilder = new global::Teampb.TeamVoiceLiveKitCredentials();
+            if (credentialsCase_ == CredentialsOneofCase.Livekit) {
+              subBuilder.MergeFrom(Livekit);
+            }
+            input.ReadMessage(subBuilder);
+            Livekit = subBuilder;
+            break;
+          }
+          case 58: {
+            global::Teampb.TeamVoiceWechatCredentials subBuilder = new global::Teampb.TeamVoiceWechatCredentials();
+            if (credentialsCase_ == CredentialsOneofCase.Wechat) {
+              subBuilder.MergeFrom(Wechat);
+            }
+            input.ReadMessage(subBuilder);
+            Wechat = subBuilder;
+            break;
+          }
+          case 66: {
+            global::Teampb.TeamVoiceDouyinCredentials subBuilder = new global::Teampb.TeamVoiceDouyinCredentials();
+            if (credentialsCase_ == CredentialsOneofCase.Douyin) {
+              subBuilder.MergeFrom(Douyin);
+            }
+            input.ReadMessage(subBuilder);
+            Douyin = subBuilder;
+            break;
+          }
+        }
+      }
+    }
+    #endif
+
+  }
+
+  [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
   public sealed partial class TeamResponse : pb::IMessage<TeamResponse>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -4398,7 +6235,7 @@ namespace Teampb {
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::Teampb.TeamReflection.Descriptor.MessageTypes[15]; }
+      get { return global::Teampb.TeamReflection.Descriptor.MessageTypes[20]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -4707,7 +6544,7 @@ namespace Teampb {
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::Teampb.TeamReflection.Descriptor.MessageTypes[16]; }
+      get { return global::Teampb.TeamReflection.Descriptor.MessageTypes[21]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -4984,7 +6821,7 @@ namespace Teampb {
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::Teampb.TeamReflection.Descriptor.MessageTypes[17]; }
+      get { return global::Teampb.TeamReflection.Descriptor.MessageTypes[22]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -5257,7 +7094,7 @@ namespace Teampb {
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::Teampb.TeamReflection.Descriptor.MessageTypes[18]; }
+      get { return global::Teampb.TeamReflection.Descriptor.MessageTypes[23]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -6052,7 +7889,7 @@ namespace Teampb {
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::Teampb.TeamReflection.Descriptor.MessageTypes[19]; }
+      get { return global::Teampb.TeamReflection.Descriptor.MessageTypes[24]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -6336,7 +8173,7 @@ namespace Teampb {
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::Teampb.TeamReflection.Descriptor.MessageTypes[20]; }
+      get { return global::Teampb.TeamReflection.Descriptor.MessageTypes[25]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -6583,7 +8420,7 @@ namespace Teampb {
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::Teampb.TeamReflection.Descriptor.MessageTypes[21]; }
+      get { return global::Teampb.TeamReflection.Descriptor.MessageTypes[26]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -6975,7 +8812,7 @@ namespace Teampb {
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::Teampb.TeamReflection.Descriptor.MessageTypes[22]; }
+      get { return global::Teampb.TeamReflection.Descriptor.MessageTypes[27]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -7017,6 +8854,7 @@ namespace Teampb {
       rankedSeasonId_ = other.rankedSeasonId_;
       rankedRuleVersion_ = other.rankedRuleVersion_;
       followFormation_ = other.followFormation_;
+      voiceSupported_ = other.voiceSupported_;
       _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
     }
 
@@ -7341,6 +9179,21 @@ namespace Teampb {
       }
     }
 
+    /// <summary>Field number for the "voice_supported" field.</summary>
+    public const int VoiceSupportedFieldNumber = 23;
+    private bool voiceSupported_;
+    /// <summary>
+    /// 服务端已开启并配置组队实时语音时为 true;未开启或旧服务端默认 false,客户端据此整块隐藏入口(防首审空按钮)。
+    /// </summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public bool VoiceSupported {
+      get { return voiceSupported_; }
+      set {
+        voiceSupported_ = value;
+      }
+    }
+
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public override bool Equals(object other) {
@@ -7378,6 +9231,7 @@ namespace Teampb {
       if (RankedSeasonId != other.RankedSeasonId) return false;
       if (RankedRuleVersion != other.RankedRuleVersion) return false;
       if (FollowFormation != other.FollowFormation) return false;
+      if (VoiceSupported != other.VoiceSupported) return false;
       return Equals(_unknownFields, other._unknownFields);
     }
 
@@ -7407,6 +9261,7 @@ namespace Teampb {
       if (RankedSeasonId != 0) hash ^= RankedSeasonId.GetHashCode();
       if (RankedRuleVersion != 0) hash ^= RankedRuleVersion.GetHashCode();
       if (FollowFormation != global::Teampb.TeamFollowFormationStyle.TeamFollowFormationColumn) hash ^= FollowFormation.GetHashCode();
+      if (VoiceSupported != false) hash ^= VoiceSupported.GetHashCode();
       if (_unknownFields != null) {
         hash ^= _unknownFields.GetHashCode();
       }
@@ -7504,6 +9359,10 @@ namespace Teampb {
         output.WriteRawTag(176, 1);
         output.WriteEnum((int) FollowFormation);
       }
+      if (VoiceSupported != false) {
+        output.WriteRawTag(184, 1);
+        output.WriteBool(VoiceSupported);
+      }
       if (_unknownFields != null) {
         _unknownFields.WriteTo(output);
       }
@@ -7593,6 +9452,10 @@ namespace Teampb {
         output.WriteRawTag(176, 1);
         output.WriteEnum((int) FollowFormation);
       }
+      if (VoiceSupported != false) {
+        output.WriteRawTag(184, 1);
+        output.WriteBool(VoiceSupported);
+      }
       if (_unknownFields != null) {
         _unknownFields.WriteTo(ref output);
       }
@@ -7662,6 +9525,9 @@ namespace Teampb {
       }
       if (FollowFormation != global::Teampb.TeamFollowFormationStyle.TeamFollowFormationColumn) {
         size += 2 + pb::CodedOutputStream.ComputeEnumSize((int) FollowFormation);
+      }
+      if (VoiceSupported != false) {
+        size += 2 + 1;
       }
       if (_unknownFields != null) {
         size += _unknownFields.CalculateSize();
@@ -7734,6 +9600,9 @@ namespace Teampb {
       }
       if (other.FollowFormation != global::Teampb.TeamFollowFormationStyle.TeamFollowFormationColumn) {
         FollowFormation = other.FollowFormation;
+      }
+      if (other.VoiceSupported != false) {
+        VoiceSupported = other.VoiceSupported;
       }
       _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
     }
@@ -7840,6 +9709,10 @@ namespace Teampb {
           }
           case 176: {
             FollowFormation = (global::Teampb.TeamFollowFormationStyle) input.ReadEnum();
+            break;
+          }
+          case 184: {
+            VoiceSupported = input.ReadBool();
             break;
           }
         }
@@ -7949,6 +9822,10 @@ namespace Teampb {
             FollowFormation = (global::Teampb.TeamFollowFormationStyle) input.ReadEnum();
             break;
           }
+          case 184: {
+            VoiceSupported = input.ReadBool();
+            break;
+          }
         }
       }
     }
@@ -7971,7 +9848,7 @@ namespace Teampb {
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::Teampb.TeamReflection.Descriptor.MessageTypes[23]; }
+      get { return global::Teampb.TeamReflection.Descriptor.MessageTypes[28]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -8304,7 +10181,7 @@ namespace Teampb {
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::Teampb.TeamReflection.Descriptor.MessageTypes[24]; }
+      get { return global::Teampb.TeamReflection.Descriptor.MessageTypes[29]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -8551,7 +10428,7 @@ namespace Teampb {
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::Teampb.TeamReflection.Descriptor.MessageTypes[25]; }
+      get { return global::Teampb.TeamReflection.Descriptor.MessageTypes[30]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -8823,7 +10700,7 @@ namespace Teampb {
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::Teampb.TeamReflection.Descriptor.MessageTypes[26]; }
+      get { return global::Teampb.TeamReflection.Descriptor.MessageTypes[31]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -9441,7 +11318,7 @@ namespace Teampb {
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::Teampb.TeamReflection.Descriptor.MessageTypes[27]; }
+      get { return global::Teampb.TeamReflection.Descriptor.MessageTypes[32]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -9898,7 +11775,7 @@ namespace Teampb {
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::Teampb.TeamReflection.Descriptor.MessageTypes[28]; }
+      get { return global::Teampb.TeamReflection.Descriptor.MessageTypes[33]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -10207,7 +12084,7 @@ namespace Teampb {
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::Teampb.TeamReflection.Descriptor.MessageTypes[29]; }
+      get { return global::Teampb.TeamReflection.Descriptor.MessageTypes[34]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]

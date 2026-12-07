@@ -559,11 +559,20 @@ namespace MmorpgClient.Game.CoreLoop
         public const uint GuardRescueDungeonId = 109u;
         public const uint Polarity5v5DungeonId = 110u;
         public const uint Boss1DualGuardHardDungeonId = 112u;
+        public const uint SkillCloneGlobalDungeonId = 116u;
+        public const uint SkillCloneTeamSplitDungeonId = 117u;
+        public const uint SkillCloneSingleDungeonId = 118u;
         public const uint BossTrialKindDualGuard = 8u;
         public const uint BossTrialKindWildWind = 12u;
         public const uint BossTrialKindWildBell = 13u;
         public const uint BossTrialKindWildTide = 14u;
+        public const uint BossTrialKindSkillCloneGlobal = 15u;
+        public const uint BossTrialKindSkillCloneTeamSplit = 16u;
+        public const uint BossTrialKindSkillCloneSingle = 17u;
         public const uint TelegraphKindWildWindGust = 10u;
+
+        public static bool IsSkillCloneBossTrialKind(uint bossTrialKind) =>
+            bossTrialKind >= BossTrialKindSkillCloneGlobal && bossTrialKind <= BossTrialKindSkillCloneSingle;
 
         public static string HardLockDefaultHint => UiText.Get(UiTextIds.GAME_CORELOOP_0041);
 
@@ -1294,7 +1303,7 @@ namespace MmorpgClient.Game.CoreLoop
             uint lifetimeEarned = ledger?.LifetimeEarned ?? 0u;
             uint lifetimeLimit = ledger != null && ledger.LifetimeLimit != 0 ? ledger.LifetimeLimit : 660u;
             uint tradableTotal = ledger?.TradableEarnedTotal ?? 0u;
-            uint tradableLimit = ledger != null && ledger.TradableLifetimeLimit != 0 ? ledger.TradableLifetimeLimit : 60u;
+            uint tradableLimit = ledger?.TradableLifetimeLimit ?? 0u;
             uint earnedWeek = ledger?.EarnedThisWeek ?? 0u;
             uint weeklyLimit = ledger != null && ledger.WeeklyLimit != 0 ? ledger.WeeklyLimit : 150u;
             ulong claimable = ledger?.AvailableUnits ?? 0ul;

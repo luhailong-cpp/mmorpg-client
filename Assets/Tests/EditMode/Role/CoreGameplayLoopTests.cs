@@ -157,7 +157,7 @@ namespace MmorpgClient.Tests.EditMode.Role
                 new SeasonStateSnapshot { Available = true, ProgressPoints = 30, MaxPoints = 100 },
                 new TrialJournalSnapshot(),
                 paymentEnabled: false);
-            Assert.That(hub.MaterialProgressLabel, Is.EqualTo("永久首套材料 · 账号可交易"));
+            Assert.That(hub.MaterialProgressLabel, Is.EqualTo("永久首套材料 · 全绑定自用"));
             Assert.That(hub.MaterialProgressValue, Is.EqualTo("120/660（待领 20）"));
             Assert.That(hub.SmallSpendSlots.Count, Is.EqualTo(4));
             foreach (var slot in hub.SmallSpendSlots)

@@ -251,6 +251,7 @@ namespace MmorpgClient.Net
                 case MessageIds.StartTeamMatch:
                 case MessageIds.SetTeamFormation:
                 case MessageIds.RecallTeamMembers:
+                case MessageIds.RequestTeamVoiceToken:
                     return "team";
 
                 case MessageIds.JoinQueue:

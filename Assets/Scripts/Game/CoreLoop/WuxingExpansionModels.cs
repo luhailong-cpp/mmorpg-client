@@ -389,6 +389,8 @@ namespace MmorpgClient.Game.CoreLoop
             if (rules.RoundLimitOverride > 0u) tags.Add(UiText.Format(UiTextIds.GAME_CORELOOP_0383,rules.RoundLimitOverride));
             if (rules.BanControlSkills) tags.Add(UiText.Get(UiTextIds.GAME_CORELOOP_0384));
             if (rules.SkillBanSlotsPerTeam > 0u) tags.Add(UiText.Format(UiTextIds.GAME_CORELOOP_0385,rules.SkillBanSlotsPerTeam));
+            if (rules.SkillCloneRule != global::SkillCloneRuleKind.SkillCloneNone)
+                tags.Add("技能克隆·" + MmorpgClient.Game.Battle.BattleSkillBanModels.SkillCloneRuleTitle(rules.SkillCloneRule));
             if (rules.AllowPublicSpectate) tags.Add(UiText.Get(UiTextIds.GAME_CORELOOP_0386));
             return string.Join(" · ", tags);
         }

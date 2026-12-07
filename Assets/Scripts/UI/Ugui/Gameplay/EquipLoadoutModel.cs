@@ -189,10 +189,8 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                 ServerNowSec = snapshot?.ServerNowSec ?? 0UL,
                 RentUnitPriceDiamond = snapshot != null && snapshot.RentUnitPriceDiamond > 0UL
                     ? snapshot.RentUnitPriceDiamond : SkillLoadoutRentPlanner.RentUnitPriceDiamond,
-                RentPeriodDays = snapshot != null && snapshot.RentPeriodDays > 0u
-                    ? snapshot.RentPeriodDays : SkillLoadoutRentPlanner.RentPeriodDays,
-                RentMaxRemainingDays = snapshot != null && snapshot.RentMaxRemainingDays > 0u
-                    ? snapshot.RentMaxRemainingDays : SkillLoadoutRentPlanner.RentMaxRemainingDays,
+                RentPeriodDays = snapshot != null ? snapshot.RentPeriodDays : SkillLoadoutRentPlanner.RentPeriodDays,
+                RentMaxRemainingDays = snapshot != null ? snapshot.RentMaxRemainingDays : SkillLoadoutRentPlanner.RentMaxRemainingDays,
                 DiamondBalance = snapshot?.DiamondBalance ?? 0UL,
             };
         }
@@ -417,7 +415,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             ulong unitPrice = snapshot != null && snapshot.RentUnitPriceDiamond > 0UL
                 ? snapshot.RentUnitPriceDiamond
                 : SkillLoadoutRentPlanner.RentUnitPriceDiamond;
-            uint periodDays = snapshot != null && snapshot.RentPeriodDays > 0u
+            uint periodDays = snapshot != null
                 ? snapshot.RentPeriodDays
                 : SkillLoadoutRentPlanner.RentPeriodDays;
             uint free = EffectiveFreeSchemes(snapshot);

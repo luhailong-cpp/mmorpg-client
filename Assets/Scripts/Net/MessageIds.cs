@@ -173,6 +173,7 @@ namespace MmorpgClient.Net
         public const uint RenamePet              =  189; // ScenePetClientPlayerRenamePet
         public const uint RentSkillLoadoutSlots  =  565; // SceneSkillClientPlayerRentSkillLoadoutSlots
         public const uint RequestBattleTicket    =  179; // MatchServiceRequestBattleTicket
+        public const uint RequestTeamVoiceToken  =  604; // ClientPlayerTeamRequestTeamVoiceToken
         public const uint ResetAttributePoints   =  172; // SceneAttributeClientPlayerResetAttributePoints
         public const uint ResetPetPoints         =  182; // ScenePetClientPlayerResetPetPoints
         public const uint RespondChallenge       =  151; // MatchServiceRespondChallenge

@@ -105,69 +105,84 @@ namespace MmorpgClient.Tests.EditMode.Skills
         [Test]
         public void RentPlannerMatchesServerProrateCeilAntiExploitAntiOverbuyAndStackCap()
         {
-            ulong day = SkillLoadoutRentPlanner.SecondsPerDay;
+            // 默认 95:5 时间保值口径：period_days == 0 单套 60 真实灵石永久买断（永不过期、仅补新增套数差额）
             var fresh = new SkillLoadoutView { ServerNowSec = 1000UL, LightCardBonusSchemes = 0 };
-            var qNew = SkillLoadoutRentPlanner.Plan(fresh, 2u, 1u);
+            Assert.That(fresh.IsPermanentBuyoutMode, Is.True);
+            var qNew = SkillLoadoutRentPlanner.Plan(fresh, 2u, 0u);
             Assert.That(qNew.Valid, Is.True);
             Assert.That(qNew.ProrateCost, Is.Zero);
-            Assert.That(qNew.RenewCost, Is.EqualTo(60UL));
-            Assert.That(qNew.TotalCost, Is.EqualTo(60UL));
+            Assert.That(qNew.RenewCost, Is.EqualTo(120UL));
+            Assert.That(qNew.TotalCost, Is.EqualTo(120UL));
+            Assert.That(qNew.NewExpiresAtSec, Is.Zero);
             Assert.That(qNew.NewUnlockedSchemes, Is.EqualTo(4u));
 
-            // 租期内剩 15 天时从 2 套扩容到 4 套（不续期）：补差价 ceil(2*30*15/30)=30
-            var mid = new SkillLoadoutView
-            {
-                ServerNowSec = 1000UL,
-                RentedExtraSlots = 2u,
-                RentExpiresAtSec = 1000UL + 15UL * day,
-            };
-            var qExpand = SkillLoadoutRentPlanner.Plan(mid, 4u, 0u);
+            // 已有 2 套永久买断，扩容到 4 套只付新增 2 套差额 120 真实灵石
+            var owned2 = new SkillLoadoutView { ServerNowSec = 1000UL, RentedExtraSlots = 2u };
+            var qExpand = SkillLoadoutRentPlanner.Plan(owned2, 4u, 0u);
             Assert.That(qExpand.Valid, Is.True);
-            Assert.That(qExpand.ProrateCost, Is.EqualTo(30UL));
-            Assert.That(qExpand.RenewCost, Is.Zero);
+            Assert.That(qExpand.ProrateCost, Is.Zero);
+            Assert.That(qExpand.TotalCost, Is.EqualTo(120UL));
+            Assert.That(qExpand.NewUnlockedSchemes, Is.EqualTo(6u));
 
-            // 剩余 1 秒防薅保底 >= 1 灵钻
-            var edge = new SkillLoadoutView { ServerNowSec = 1000UL, RentedExtraSlots = 1u, RentExpiresAtSec = 1001UL };
-            var qEdge = SkillLoadoutRentPlanner.Plan(edge, 2u, 0u);
-            Assert.That(qEdge.Valid, Is.True);
-            Assert.That(qEdge.ProrateCost, Is.EqualTo(1UL));
+            // 永久买断不可缩减、不可重复买同套数、不可叠加多期
+            Assert.That(SkillLoadoutRentPlanner.Plan(owned2, 1u, 0u).Valid, Is.False);
+            Assert.That(SkillLoadoutRentPlanner.Plan(owned2, 2u, 0u).Valid, Is.False);
+            var qBadPeriods = SkillLoadoutRentPlanner.Plan(owned2, 3u, 2u);
+            Assert.That(qBadPeriods.Valid, Is.False);
+            Assert.That(qBadPeriods.ExceedsStackCap, Is.True);
 
-            // 租期内不可缩减已租套数
-            var qShrink = SkillLoadoutRentPlanner.Plan(mid, 1u, 1u);
-            Assert.That(qShrink.Valid, Is.False);
-
-            // 轻享卡激活时最多可租 3 套（防多买）；85 级满级免费 3 套时上限同步收紧至无卡 4 套 / 轻享卡 2 套
+            // 轻享卡激活时最多可永久买断 3 套（防多买）；85 级满级免费 3 套时上限同步收紧至无卡 4 套 / 轻享卡 2 套
             var card = new SkillLoadoutView { ServerNowSec = 1000UL, LightCardBonusSchemes = 2u };
-            Assert.That(SkillLoadoutRentPlanner.Plan(card, 4u, 1u).Valid, Is.False);
-            Assert.That(SkillLoadoutRentPlanner.Plan(card, 3u, 1u).NewUnlockedSchemes, Is.EqualTo(7u));
+            Assert.That(SkillLoadoutRentPlanner.Plan(card, 4u, 0u).Valid, Is.False);
+            Assert.That(SkillLoadoutRentPlanner.Plan(card, 3u, 0u).NewUnlockedSchemes, Is.EqualTo(7u));
 
             Assert.That(SkillLoadoutRentPlanner.FreeSchemesForLevel(84u), Is.EqualTo(2u));
             Assert.That(SkillLoadoutRentPlanner.FreeSchemesForLevel(85u), Is.EqualTo(3u));
             var lv85Free = new SkillLoadoutView { ServerNowSec = 1000UL, FreeSchemes = 3u };
             Assert.That(lv85Free.MaxRentableExtraSlots, Is.EqualTo(4u));
-            Assert.That(SkillLoadoutRentPlanner.Plan(lv85Free, 5u, 1u).Valid, Is.False);
-            Assert.That(SkillLoadoutRentPlanner.Plan(lv85Free, 4u, 1u).NewUnlockedSchemes, Is.EqualTo(7u));
+            Assert.That(SkillLoadoutRentPlanner.Plan(lv85Free, 5u, 0u).Valid, Is.False);
+            Assert.That(SkillLoadoutRentPlanner.Plan(lv85Free, 4u, 0u).NewUnlockedSchemes, Is.EqualTo(7u));
 
-            var lv85CardMidTerm = new SkillLoadoutView
+            var lv85Card = new SkillLoadoutView { ServerNowSec = 1000UL, FreeSchemes = 3u, LightCardBonusSchemes = 2u };
+            Assert.That(lv85Card.MaxRentableExtraSlots, Is.EqualTo(2u));
+            Assert.That(SkillLoadoutRentPlanner.Plan(lv85Card, 3u, 0u).Valid, Is.False);
+            var qLv85Card = SkillLoadoutRentPlanner.Plan(lv85Card, 2u, 0u);
+            Assert.That(qLv85Card.Valid, Is.True);
+            Assert.That(qLv85Card.TotalCost, Is.EqualTo(120UL));
+            Assert.That(qLv85Card.NewUnlockedSchemes, Is.EqualTo(7u));
+
+            // 兼容旧服下发按期租用参数（RentPeriodDays=30）时的按天补差价与 180 天堆叠上限保护
+            ulong day = SkillLoadoutRentPlanner.SecondsPerDay;
+            var legacyMid = new SkillLoadoutView
             {
                 ServerNowSec = 1000UL,
-                FreeSchemes = 3u,
-                LightCardBonusSchemes = 2u,
-                RentedExtraSlots = 3u, // 84级轻享卡期间曾租3套，升85级后可按新上限2套续期不卡手
-                RentExpiresAtSec = 1000UL + 10UL * day,
+                RentedExtraSlots = 2u,
+                RentExpiresAtSec = 1000UL + 15UL * day,
+                RentUnitPriceDiamond = 30UL,
+                RentPeriodDays = 30u,
+                RentMaxRemainingDays = 180u,
             };
-            Assert.That(lv85CardMidTerm.MaxRentableExtraSlots, Is.EqualTo(2u));
-            Assert.That(SkillLoadoutRentPlanner.Plan(lv85CardMidTerm, 3u, 1u).Valid, Is.False);
-            var qRenewLv85 = SkillLoadoutRentPlanner.Plan(lv85CardMidTerm, 2u, 1u);
-            Assert.That(qRenewLv85.Valid, Is.True);
-            Assert.That(qRenewLv85.TotalCost, Is.EqualTo(60UL));
-            Assert.That(qRenewLv85.NewUnlockedSchemes, Is.EqualTo(7u));
-
-            // 剩余 151 天再续 30 天超过 180 天上限
-            var nearCap = new SkillLoadoutView { ServerNowSec = 1000UL, RentedExtraSlots = 1u, RentExpiresAtSec = 1000UL + 151UL * day };
-            var qCap = SkillLoadoutRentPlanner.Plan(nearCap, 1u, 1u);
-            Assert.That(qCap.Valid, Is.False);
-            Assert.That(qCap.ExceedsStackCap, Is.True);
+            Assert.That(SkillLoadoutRentPlanner.Plan(legacyMid, 4u, 0u).ProrateCost, Is.EqualTo(30UL));
+            var legacyEdge = new SkillLoadoutView
+            {
+                ServerNowSec = 1000UL,
+                RentedExtraSlots = 1u,
+                RentExpiresAtSec = 1001UL,
+                RentUnitPriceDiamond = 30UL,
+                RentPeriodDays = 30u,
+                RentMaxRemainingDays = 180u,
+            };
+            Assert.That(SkillLoadoutRentPlanner.Plan(legacyEdge, 2u, 0u).ProrateCost, Is.EqualTo(1UL));
+            var legacyCap = new SkillLoadoutView
+            {
+                ServerNowSec = 1000UL,
+                RentedExtraSlots = 1u,
+                RentExpiresAtSec = 1000UL + 151UL * day,
+                RentUnitPriceDiamond = 30UL,
+                RentPeriodDays = 30u,
+                RentMaxRemainingDays = 180u,
+            };
+            Assert.That(SkillLoadoutRentPlanner.Plan(legacyCap, 1u, 1u).ExceedsStackCap, Is.True);
 
             // 名称合规校验
             Assert.That(SkillLoadoutRentPlanner.ValidateDraftName("清怪爆发", out _), Is.True);

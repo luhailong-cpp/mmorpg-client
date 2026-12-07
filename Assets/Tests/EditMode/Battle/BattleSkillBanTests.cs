@@ -209,5 +209,62 @@ namespace MmorpgClient.Tests.EditMode.Battle
             Assert.That(fullSummary, Does.Contain("破禁化解：技10020、技10040"));
             Assert.That(fullSummary, Does.Contain("双边同禁：技10038"));
         }
+
+        [Test]
+        public void SkillClone_PrepVoteToggle_TeamCount_RevealSummary_AndCustomDuelSummary()
+        {
+            // 多槽位切换与上限校验
+            var multi = new List<uint>();
+            Assert.That(BattleSkillBanModels.ToggleCloneNomination(multi, 10002u, 2u), Is.True);
+            Assert.That(BattleSkillBanModels.ToggleCloneNomination(multi, 10003u, 2u), Is.True);
+            Assert.That(BattleSkillBanModels.ToggleCloneNomination(multi, 10020u, 2u), Is.False);
+            Assert.That(BattleSkillBanModels.ToggleCloneNomination(multi, 10002u, 2u), Is.True);
+            Assert.That(BattleSkillBanModels.ToggleCloneNomination(multi, 10020u, 2u), Is.True);
+            Assert.That(multi, Is.EqualTo(new[] { 10003u, 10020u }));
+
+            // 单槽位（万法归一）点新技能直接替换
+            var single = new List<uint>();
+            Assert.That(BattleSkillBanModels.ToggleCloneNomination(single, 10002u, 1u), Is.True);
+            Assert.That(BattleSkillBanModels.ToggleCloneNomination(single, 10003u, 1u), Is.True);
+            Assert.That(single, Is.EqualTo(new[] { 10003u }));
+
+            var prep = new BattlePrepState
+            {
+                Active = true,
+                SkillCloneRule = SkillCloneRuleKind.SkillCloneTeamSplit,
+                CloneVoteSlotsPerPlayer = 2u,
+            };
+            prep.CloneCandidateSkillIds.Add(10002u);
+            prep.CloneCandidateSkillIds.Add(10003u);
+            var p1 = new BattlePrepPlayerState { PlayerId = 1ul };
+            p1.NominatedCloneSkillIds.Add(10002u);
+            var p2 = new BattlePrepPlayerState { PlayerId = 2ul };
+            p2.NominatedCloneSkillIds.Add(10002u);
+            p2.NominatedCloneSkillIds.Add(10003u);
+            prep.TeamStates.Add(p1);
+            prep.TeamStates.Add(p2);
+
+            Assert.That(BattleSkillBanModels.HasSkillClonePrep(prep), Is.True);
+            Assert.That(BattleSkillBanModels.CountTeamCloneVotes(prep, 10002u), Is.EqualTo(2));
+            Assert.That(BattleSkillBanModels.CountTeamCloneVotes(prep, 10003u), Is.EqualTo(1));
+
+            var state = new BattleStateS2C { SkillCloneRule = SkillCloneRuleKind.SkillCloneTeamSplit };
+            state.TeamAClonedSkillIds.Add(10002u);
+            state.TeamBClonedSkillIds.Add(10003u);
+            state.ClonedSkillIds.Add(10002u);
+            state.ClonedSkillIds.Add(10003u);
+            Assert.That(BattleSkillBanModels.HasSkillCloneReveal(state), Is.True);
+            string reveal = BattleSkillBanModels.FormatCloneRevealSummary(state, id => $"技{id}");
+            Assert.That(reveal, Does.Contain("暗弈共池"));
+            Assert.That(reveal, Does.Contain("技10002"));
+            Assert.That(reveal, Does.Contain("技10003"));
+
+            var duelRules = new global::CustomDuelRules
+            {
+                UseFreePreset = true,
+                SkillCloneRule = SkillCloneRuleKind.SkillCloneSingleSkill,
+            };
+            Assert.That(WuxingExpansionModels.FormatCustomDuelRulesSummary(duelRules), Does.Contain("技能克隆·万法归一"));
+        }
     }
 }

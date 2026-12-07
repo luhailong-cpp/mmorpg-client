@@ -216,8 +216,11 @@ def extract_grid_cells(
     h, w = rgba.shape[0], rgba.shape[1]
     cw, ch = w / 3.0, h / 2.0
 
-    # 清除与画布边界相连的极淡透明底雾（alpha <= 28），避免相邻拆件被不可见底雾粘连成单一连通域
-    border_haze = (rgba[:, :, 3] <= 28).astype(np.uint8)
+    # 清除与画布边界相连的透明底雾：正常图阈值 28；若 AI 输出带半透明白雾（边界 alpha 30..115），自适应抬高阈值清雾而不伤主体实色（alpha>=200）
+    border_ring = np.concatenate([rgba[0, :, 3], rgba[-1, :, 3], rgba[:, 0, 3], rgba[:, -1, 3]])
+    p95_border = int(np.percentile(border_ring, 95))
+    haze_thresh = max(28, min(145, p95_border + 24)) if p95_border <= 125 else 28
+    border_haze = (rgba[:, :, 3] <= haze_thresh).astype(np.uint8)
     _, h_labels = cv2.connectedComponents(border_haze, connectivity=4)
     border_ids = set(
         np.unique(np.concatenate([h_labels[0, :], h_labels[-1, :], h_labels[:, 0], h_labels[:, -1]]))
@@ -225,10 +228,37 @@ def extract_grid_cells(
     if border_ids:
         rgba[np.isin(h_labels, list(border_ids))] = 0
 
-    mask = (rgba[:, :, 3] > 12).astype(np.uint8)
-    # 轻微闭运算将极近的细线/珠链并回主体，但绝不粘连相邻部件
-    kernel = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (9, 9))
+    mask = (rgba[:, :, 3] > max(20, haze_thresh // 3)).astype(np.uint8)
+    # 轻微闭运算将极近细线并回主体，但避免把相邻格宽大部件（如相邻双头）桥接成单一连通域
+    kernel = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (5, 5))
     merged = cv2.morphologyEx(mask, cv2.MORPH_CLOSE, kernel)
+
+    # 若相邻两格物体因边缘轻触粘连成跨格超宽/超高连通域，在格缝 ±15% 区间内沿最小不透明度谷线切开
+    num_pre, labels_pre, stats_pre, _ = cv2.connectedComponentsWithStats(merged, connectivity=8)
+    for lbl in range(1, num_pre):
+        bx = int(stats_pre[lbl, cv2.CC_STAT_LEFT])
+        by = int(stats_pre[lbl, cv2.CC_STAT_TOP])
+        bw = int(stats_pre[lbl, cv2.CC_STAT_WIDTH])
+        bh = int(stats_pre[lbl, cv2.CC_STAT_HEIGHT])
+        if bw > cw * 1.15:
+            for col_seam in (int(round(cw)), int(round(2 * cw))):
+                if bx + cw * 0.15 < col_seam < bx + bw - cw * 0.15:
+                    lo = max(bx + 4, int(col_seam - cw * 0.16))
+                    hi = min(bx + bw - 4, int(col_seam + cw * 0.16))
+                    if hi > lo:
+                        sub_alpha = rgba[by:by + bh, lo:hi, 3]
+                        cut_x = lo + int(np.argmin(sub_alpha.sum(axis=0)))
+                        merged[by:by + bh, max(0, cut_x - 1):min(w, cut_x + 2)] = 0
+        if bh > ch * 1.15:
+            row_seam = int(round(ch))
+            if by + ch * 0.15 < row_seam < by + bh - ch * 0.15:
+                lo = max(by + 4, int(row_seam - ch * 0.16))
+                hi = min(by + bh - 4, int(row_seam + ch * 0.16))
+                if hi > lo:
+                    sub_alpha = rgba[lo:hi, bx:bx + bw, 3]
+                    cut_y = lo + int(np.argmin(sub_alpha.sum(axis=1)))
+                    merged[max(0, cut_y - 1):min(h, cut_y + 2), bx:bx + bw] = 0
+
     num, labels, stats, centroids = cv2.connectedComponentsWithStats(merged, connectivity=8)
 
     cell_centers = {name: ((col + 0.5) * cw, (row + 0.5) * ch) for name, col, row in normalized_grid}

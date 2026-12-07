@@ -3,6 +3,7 @@ using MmorpgClient.Game;
 using MmorpgClient.Game.Battle;
 using MmorpgClient.Game.Sync;
 using MmorpgClient.Game.Team;
+using MmorpgClient.Game.Team.Voice;
 using MmorpgClient.UI.Ugui.Attribute;
 using MmorpgClient.UI.Ugui.Battle;
 using MmorpgClient.UI.Ugui.Gameplay;
@@ -28,6 +29,7 @@ namespace MmorpgClient.UI.Ugui.Team
         public static TeamUiRoot Instance { get; private set; }
         public TeamWindow Window => _window;
         public TeamClient Client => _client;
+        public TeamVoiceClient Voice => _voice;
         public BattleMatchEntryClient MatchEntry { get; private set; }
         public TeamInvitationWindow InvitationWindow => _invitations;
         public TeamInvitationDirectory InvitationDirectory => _directory;
@@ -37,6 +39,7 @@ namespace MmorpgClient.UI.Ugui.Team
 
         private GameClient _game;
         private TeamClient _client;
+        private TeamVoiceClient _voice;
         private RectTransform _hud;
         private Button _entry;
         private TMP_Text _entryLabel;
@@ -131,6 +134,8 @@ namespace MmorpgClient.UI.Ugui.Team
                     _client = new TeamClient(new GameClientBattleTransport(game), () => game.GateConnectionIdentity,
                         handler => game.OnTeamSnapshot += handler, handler => game.OnTeamSnapshot -= handler,
                         () => Time.realtimeSinceStartup, game.RpcGuard);
+                    _voice = new TeamVoiceClient(_client, new GameClientBattleTransport(game),
+                        TeamVoiceChannelFactory.CreateDefault(), () => game.GateConnectionIdentity, ownsChannel: true);
                     _client.PrepareMatchNetwork = (ready, failed) => game.Battle.RegionProbe.Prepare(_ => ready(), failed);
                     _client.MatchRecovery = game.TeamMatchRecovery;
                     _client.ActionRecovery = game.TeamActionRecovery;
@@ -150,6 +155,7 @@ namespace MmorpgClient.UI.Ugui.Team
                 SyncState();
             }
             _client?.ObserveConnection();
+            _voice?.ObserveConnection();
             _directory?.ObserveConnection();
             bool inGame = _game != null && _game.InGame && _game.IsGateReady;
             ulong playerId = inGame ? _game.PlayerId : 0;
@@ -161,6 +167,7 @@ namespace MmorpgClient.UI.Ugui.Team
                 _directory?.Reset();
                 if (_client != null) _client.Reset();
                 else State.Reset(playerId);
+                _voice?.Reset();
                 MatchEntry?.Reset();
             }
             // 队伍补位匹配:把队伍视图的匹配态与 BattleClient 的排队态对齐(规则见 TeamBackfillQueueSync)。
@@ -253,6 +260,18 @@ namespace MmorpgClient.UI.Ugui.Team
             _client.SetFormation(TeamViewMapper.NextFormation(_client.Snapshot.FollowFormation));
         }
 
+        /// <summary>由玩家显式点击触发开启/退出组队实时语音（满足 WebGL 用户手势与隐私合规）。</summary>
+        public void ToggleTeamVoice()
+        {
+            if (!HasView || _voice == null) return;
+            if (_voice.IsActive) _voice.LeaveVoice();
+            else if (_voice.CanShowEntry) _voice.JoinVoice();
+        }
+
+        public void ToggleTeamVoiceMic() => _voice?.ToggleMicMuted();
+
+        public void ToggleTeamVoiceSpeaker() => _voice?.ToggleSpeakerMuted();
+
         public void OpenInviteForPlayer(ulong playerId)
         {
             if (!HasView || !_available || playerId == 0 || playerId == _playerId) return;
@@ -327,6 +346,11 @@ namespace MmorpgClient.UI.Ugui.Team
                 _directory.Dispose();
                 _directory = null;
             }
+            if (_voice != null)
+            {
+                _voice.Dispose();
+                _voice = null;
+            }
             if (_client == null) return;
             _client.Changed -= SyncState;
             _client.BackfillNotice -= ShowBackfillNotice;
@@ -335,6 +359,8 @@ namespace MmorpgClient.UI.Ugui.Team
         }
 
         private static bool IsTyping() => CityPanelRegistry.IsTyping();
+
+        private void OnApplicationPause(bool paused) => _voice?.HandleApplicationPause(paused);
 
         private void OnDisable() { _available = false; HidePanel(); if (!HasView) DisposeClient(); }
 

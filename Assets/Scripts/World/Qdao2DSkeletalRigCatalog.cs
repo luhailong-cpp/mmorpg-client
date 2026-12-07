@@ -159,6 +159,8 @@ namespace MmorpgClient.World
             "m05_huangnigang_bandit", "m06_zheng_tu", "m07_lianhuan_cavalry", "m08_fang_la",
         };
 
+        public static readonly string[] AllPureSkeletalCharacterIds = BuildAllPureSkeletalIds();
+
         /// <summary>全量四风格名著纯 Q 2D 骨骼外观（含 Wave 1/2 80 套 + Wave 3 三国水浒 32 套）+ 冰剑少女 2D 骨骼对照版（供天墉城 F6 轮切与验收台同屏展示）。</summary>
         public static readonly string[] RegisteredRigIds = BuildRegisteredRigIds();
 
@@ -221,8 +223,6 @@ namespace MmorpgClient.World
         private static readonly HashSet<string> MonsterRigSet = new(RegisteredMonsterRigIds, StringComparer.Ordinal);
         // 预留 MonsterTableId -> 2DRig 映射（等永久 Monster.xlsx 定稿入表后再绑定具体表 ID）
         private static readonly Dictionary<uint, string> MonsterTableToRigId = new();
-
-        public static readonly string[] AllPureSkeletalCharacterIds = BuildAllPureSkeletalIds();
 
         private static HashSet<string> BuildHashSet(params string[][] groups)
         {

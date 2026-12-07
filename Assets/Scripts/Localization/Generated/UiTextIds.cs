@@ -4118,7 +4118,7 @@ namespace MmorpgClient.Localization
         /// <summary>{0}/{1}（待领 {2}）</summary>
         public const uint GAME_CORELOOP_0247 = 300821u;
 
-        /// <summary>永久首套材料 · 账号可交易</summary>
+        /// <summary>永久首套材料 · 全绑定自用</summary>
         public const uint GAME_CORELOOP_0248 = 300822u;
 
         /// <summary>{0} · {1} 分</summary>
@@ -4166,10 +4166,10 @@ namespace MmorpgClient.Localization
         /// <summary>已生效</summary>
         public const uint GAME_CORELOOP_0263 = 300837u;
 
-        /// <summary>万象阁 · 材料次要来源</summary>
+        /// <summary>万象阁 · 银两自由集市</summary>
         public const uint GAME_CORELOOP_0264 = 300838u;
 
-        /// <summary>玩家间自由交易可交易打造材料与百炼石，不扣减永久 660 免费奖励</summary>
+        /// <summary>玩家间自由交易野生灵宠、宗师原子代工与常规技能书，首套与精进材料全绑定自用</summary>
         public const uint GAME_CORELOOP_0265 = 300839u;
 
         /// <summary>玩家流通</summary>
@@ -14909,7 +14909,7 @@ namespace MmorpgClient.Localization
         /// <summary>省心便利</summary>
         public const uint UI_CORELOOP_0067 = 400682u;
 
-        /// <summary>离线托管便利与装备/战法/加点 7 套三合一共享流派席位（2 套永久免费 + 85 级赠 1 套 + 轻享卡 +2 套 + 按套租用，到期只锁不删、零战力加成）。</summary>
+        /// <summary>离线托管便利与装备/战法/加点 7 套三合一共享流派席位（2 套永久免费 + 85 级赠 1 套 + 轻享卡 +2 套 + 60 真实灵石单套永久买断，永不过期、零战力加成）。</summary>
         public const uint UI_CORELOOP_0068 = 400683u;
 
         /// <summary>材料市集</summary>
@@ -14993,10 +14993,10 @@ namespace MmorpgClient.Localization
         /// <summary>绑定</summary>
         public const uint UI_CORELOOP_0095 = 400710u;
 
-        /// <summary>托管生效 · 共享流派 {0}/7 套 · 阶段二{1}</summary>
+        /// <summary>托管生效 · 共享流派 {0}/7 套（零战力纯便利）</summary>
         public const uint UI_CORELOOP_0096 = 400711u;
 
-        /// <summary>离线托管 + 流派 +2 套（{0}/7 套）+ 阶段二可交易</summary>
+        /// <summary>离线托管 + 共享流派 +2 套（{0}/7 套 · 纯便利零数值）</summary>
         public const uint UI_CORELOOP_0097 = 400712u;
 
         /// <summary>轻享卡状态同步中 · 共享 7 套流派</summary>
@@ -15020,7 +15020,7 @@ namespace MmorpgClient.Localization
         /// <summary>精进滚存池 {0}/{1}</summary>
         public const uint UI_CORELOOP_0104 = 400719u;
 
-        /// <summary>永久首套 {0}/{1} · 账号可交易 {2}/{3}</summary>
+        /// <summary>永久首套 {0}/{1} · 全绑定自用（时间保值）</summary>
         public const uint UI_CORELOOP_0105 = 400720u;
 
         /// <summary>自选领取 </summary>
@@ -17072,7 +17072,7 @@ namespace MmorpgClient.Localization
         /// <summary>达 85 级自动永久免费 +1 套、</summary>
         public const uint UI_GAMEPLAY_0392 = 401401u;
 
-        /// <summary>【{0}】未解锁或已到期锁定（已存配置永久保留）：{1}开仙途轻享卡 +2 套，或前往「装备 → 流派方案」按套租用（{2} 灵石/套/{3}天，装备+战法+加点三合一共享）</summary>
+        /// <summary>【{0}】未解锁或已锁定（已存配置永久保留）：{1}开仙途轻享卡 +2 套，或前往「装备 → 流派方案」永久买断（{2} 真实灵石/套永久买断，装备+战法+加点三合一共享）</summary>
         public const uint UI_GAMEPLAY_0393 = 401402u;
 
         /// <summary>{0}·缺{1}</summary>
@@ -17900,7 +17900,7 @@ namespace MmorpgClient.Localization
         /// <summary>请选择有效的席位与时长组合。</summary>
         public const uint UI_GAMEPLAY_0668 = 401677u;
 
-        /// <summary>零战力保障：仅提供更多流派席位，无任何属性/伤害加成；到期只锁不删，已保存配装与防误卖保护永久保留，续期后立即恢复。</summary>
+        /// <summary>时间保值保障：仅提供更多流派席位，零战力加成；永久买断席位永不过期永不锁槽，轻享卡到期仅收回附赠 +2 席，已保存配装与防误卖保护永久保留。</summary>
         public const uint UI_GAMEPLAY_0669 = 401678u;
 
         /// <summary>真实灵石不足（需 {0}，当前 {1}）</summary>
@@ -20069,7 +20069,7 @@ namespace MmorpgClient.Localization
         /// <summary>660 首套装备材料：+0（未达 3 回合 / 2 手动 / 有效贡献防挂机门槛，不扣 660 额度）</summary>
         public const uint UI_GUILD_0158 = 402272u;
 
-        /// <summary>660 首套装备材料：+{0} 份（含可交易 {1} 份）</summary>
+        /// <summary>660 首套装备材料：+{0} 份（全绑定自用）</summary>
         public const uint UI_GUILD_0159 = 402273u;
 
         /// <summary>帮战即时收益：帮贡 +{0}   银两 +{1}   帮会资金 +{2}   周战功 +{3}   当前连胜：{4}</summary>
@@ -21662,7 +21662,7 @@ namespace MmorpgClient.Localization
         /// <summary>正在确认</summary>
         public const uint UI_JUBAOZHAI_0176 = 402801u;
 
-        /// <summary>官方 7:3 小额直售 · </summary>
+        /// <summary>官方 95:5 小额直售 · </summary>
         public const uint UI_JUBAOZHAI_0177 = 402802u;
 
         /// <summary>仙途轻享卡  ·  ¥18 / 30 天</summary>
@@ -25361,7 +25361,7 @@ namespace MmorpgClient.Localization
         /// <summary>方案{0}当前未解锁：已存装备/战法/加点配置均永久保留（只读预览），达85级免费+1套、续租或开轻享卡即恢复，也可复制到已解锁方案。</summary>
         public const uint UI_SKILLS_0267 = 403957u;
 
-        /// <summary>方案{0}未解锁（装备+战法+加点三合一共享）：达 85 级满级自动永久免费 +1 套（共 3 套），也可开轻享卡 +2 套或点右侧「管理槽位」按套租用（30灵钻/套/30天，到期只锁不删）。</summary>
+        /// <summary>方案{0}未解锁（装备+战法+加点三合一共享）：达 85 级满级自动永久免费 +1 套（共 3 套），也可开轻享卡 +2 套或点右侧「管理槽位」永久买断（60 真实灵石/套永久拥有，永不过期）。</summary>
         public const uint UI_SKILLS_0268 = 403958u;
 
         /// <summary>已开{0}/{1} · {2}</summary>
@@ -26390,7 +26390,7 @@ namespace MmorpgClient.Localization
         /// <summary>仙途轻享卡（挂机月卡） · 300 灵石</summary>
         public const uint UI_SPIRITSHOP_0012 = 404298u;
 
-        /// <summary>断线原地离线托管不掉线 + 阶段二每场胜局额外解锁 1 份可交易精进材料（沿用 180 天上限）</summary>
+        /// <summary>断线原地离线托管不掉线 + 共享流派席位 +2 套 + 集市挂单/摆摊与衣柜随心试穿便利（沿用 180 天上限，零战力纯便利）</summary>
         public const uint UI_SPIRITSHOP_0013 = 404299u;
 
         /// <summary>前往月卡详情</summary>

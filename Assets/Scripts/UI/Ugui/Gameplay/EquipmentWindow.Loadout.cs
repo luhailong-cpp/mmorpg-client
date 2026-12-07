@@ -74,7 +74,12 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             var view = EquipLoadoutModel.ToUnifiedRentView(snap);
             uint maxRentable = view.MaxRentableExtraSlots;
             uint activeRented = view.IsRentActive ? Math.Min(view.RentedExtraSlots, maxRentable) : 0u;
-            if (view.IsRentActive)
+            if (view.IsPermanentBuyoutMode)
+            {
+                _loadoutRentTargetSlots = activeRented < maxRentable ? activeRented + 1u : Math.Max(1u, maxRentable);
+                _loadoutRentAddPeriods = 0u;
+            }
+            else if (view.IsRentActive)
             {
                 if (activeRented < maxRentable)
                 {
@@ -702,9 +707,10 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                 UiText.Format(UiTextIds.UI_GAMEPLAY_0656,freeDesc,view.LightCardBonusSchemes,activeRented,unlocked),
                 mx + 108f, my + 154f, 2784f, 52f, 36f, false, Ink);
             Label(_modalLayer, "EquipRentStatus2",
-                UiText.Format(UiTextIds.UI_GAMEPLAY_0657,SkillLoadoutRentPlanner.FormatRemaining(view.RemainingRentSeconds),view.DiamondBalance),
+                UiText.Format(UiTextIds.UI_GAMEPLAY_0657,SkillLoadoutRentPlanner.FormatSlotTerm(view),view.DiamondBalance),
                 mx + 108f, my + 214f, 2784f, 48f, 32f, false, Muted);
 
+            bool permanentMode = view.IsPermanentBuyoutMode;
             Label(_modalLayer, "EquipRentStep1",
                 UiText.Format(UiTextIds.UI_GAMEPLAY_0658,view.RentUnitPriceDiamond,view.RentPeriodDays),
                 mx + 108f, my + 286f, 2784f, 48f, 34f, false, Jade);
@@ -713,7 +719,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             {
                 uint captured = t;
                 bool overCap = t > maxRentable;
-                bool underActive = view.IsRentActive && t < minAllowed;
+                bool underActive = permanentMode ? (t <= activeRented) : (view.IsRentActive && t < minAllowed);
                 bool enabled = !overCap && !underActive && !_loadoutRentBusy;
                 bool selected = !overCap && !underActive && _loadoutRentTargetSlots == t;
                 string sub = overCap
@@ -725,8 +731,12 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                     mx + 108f + (t - 1u) * (528f + 36f), my + 346f, 528f, 156f, () =>
                     {
                         _loadoutRentTargetSlots = captured;
-                        if (!view.IsRentActive && _loadoutRentAddPeriods == 0u) _loadoutRentAddPeriods = 1u;
-                        if (view.IsRentActive && _loadoutRentTargetSlots <= activeRented && _loadoutRentAddPeriods == 0u) _loadoutRentAddPeriods = 1u;
+                        if (permanentMode) _loadoutRentAddPeriods = 0u;
+                        else
+                        {
+                            if (!view.IsRentActive && _loadoutRentAddPeriods == 0u) _loadoutRentAddPeriods = 1u;
+                            if (view.IsRentActive && _loadoutRentTargetSlots <= activeRented && _loadoutRentAddPeriods == 0u) _loadoutRentAddPeriods = 1u;
+                        }
                         _loadoutRentError = string.Empty;
                         Render();
                     }, selected: selected, enabled: enabled);
@@ -736,45 +746,55 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                 subLbl.alignment = TextAlignmentOptions.Center;
             }
 
-            Label(_modalLayer, "EquipRentStep2",
-                UiText.Format(UiTextIds.UI_GAMEPLAY_0663,view.RentMaxRemainingDays),
-                mx + 108f, my + 530f, 2784f, 48f, 34f, false, Jade);
+            if (!permanentMode)
+            {
+                Label(_modalLayer, "EquipRentStep2",
+                    UiText.Format(UiTextIds.UI_GAMEPLAY_0663,view.RentMaxRemainingDays),
+                    mx + 108f, my + 530f, 2784f, 48f, 34f, false, Jade);
 
-            (uint periods, string text)[] periodOptions =
+                (uint periods, string text)[] periodOptions =
+                {
+                    (0u, UiText.Get(UiTextIds.UI_GAMEPLAY_0664)),
+                    (1u, UiText.Format(UiTextIds.UI_GAMEPLAY_0665,view.RentPeriodDays)),
+                    (3u, UiText.Format(UiTextIds.UI_GAMEPLAY_0665,view.RentPeriodDays * 3u)),
+                    (6u, UiText.Format(UiTextIds.UI_GAMEPLAY_0665,view.RentPeriodDays * 6u)),
+                };
+                for (int i = 0; i < periodOptions.Length; ++i)
+                {
+                    uint p = periodOptions[i].periods;
+                    var testQuote = SkillLoadoutRentPlanner.Plan(view, _loadoutRentTargetSlots, p);
+                    bool enabled = testQuote.Valid && !_loadoutRentBusy;
+                    bool selected = _loadoutRentAddPeriods == p;
+                    var pBtn = ChoiceRow(_modalLayer, "EquipRentPeriod_" + p, string.Empty,
+                        mx + 108f + i * (666f + 40f), my + 590f, 666f, 114f, () =>
+                        {
+                            _loadoutRentAddPeriods = p;
+                            _loadoutRentError = string.Empty;
+                            Render();
+                        }, selected: selected, enabled: enabled);
+                    var pLbl = Label(pBtn.transform, "Lbl", periodOptions[i].text, 16f, 0f, 634f, 114f, 36f, false, enabled ? Ink : Muted);
+                    pLbl.alignment = TextAlignmentOptions.Center;
+                }
+            }
+            else
             {
-                (0u, UiText.Get(UiTextIds.UI_GAMEPLAY_0664)),
-                (1u, UiText.Format(UiTextIds.UI_GAMEPLAY_0665,view.RentPeriodDays)),
-                (3u, UiText.Format(UiTextIds.UI_GAMEPLAY_0665,view.RentPeriodDays * 3u)),
-                (6u, UiText.Format(UiTextIds.UI_GAMEPLAY_0665,view.RentPeriodDays * 6u)),
-            };
-            for (int i = 0; i < periodOptions.Length; ++i)
-            {
-                uint p = periodOptions[i].periods;
-                var testQuote = SkillLoadoutRentPlanner.Plan(view, _loadoutRentTargetSlots, p);
-                bool enabled = testQuote.Valid && !_loadoutRentBusy;
-                bool selected = _loadoutRentAddPeriods == p;
-                var pBtn = ChoiceRow(_modalLayer, "EquipRentPeriod_" + p, string.Empty,
-                    mx + 108f + i * (666f + 40f), my + 590f, 666f, 114f, () =>
-                    {
-                        _loadoutRentAddPeriods = p;
-                        _loadoutRentError = string.Empty;
-                        Render();
-                    }, selected: selected, enabled: enabled);
-                var pLbl = Label(pBtn.transform, "Lbl", periodOptions[i].text, 16f, 0f, 634f, 114f, 36f, false, enabled ? Ink : Muted);
-                pLbl.alignment = TextAlignmentOptions.Center;
+                _loadoutRentAddPeriods = 0u;
             }
 
             var quote = SkillLoadoutRentPlanner.Plan(view, _loadoutRentTargetSlots, _loadoutRentAddPeriods);
             var quoteBox = ChoiceRow(_modalLayer, "EquipRentQuoteBox", string.Empty,
-                mx + 108f, my + 732f, 2784f, 290f, null, selected: false, enabled: false);
+                mx + 108f, my + (permanentMode ? 556f : 732f), 2784f, 290f, null, selected: false, enabled: false);
             if (quote.Valid)
             {
                 ulong newRem = quote.NewExpiresAtSec > view.ServerNowSec ? quote.NewExpiresAtSec - view.ServerNowSec : 0UL;
+                string termText = permanentMode
+                    ? UiText.Get(UiTextIds.UI_GAMEPLAY_0660)
+                    : SkillLoadoutRentPlanner.FormatRemaining(newRem);
                 Label(quoteBox.transform, "QuoteCost",
                     UiText.Format(UiTextIds.UI_GAMEPLAY_0666,quote.TotalCost,quote.ProrateCost,quote.RenewCost),
                     36f, 22f, 2712f, 58f, 38f, false, Jade);
                 Label(quoteBox.transform, "QuoteEffect",
-                    UiText.Format(UiTextIds.UI_GAMEPLAY_0667,quote.NewUnlockedSchemes,SkillLoadoutRentPlanner.FormatRemaining(newRem)),
+                    UiText.Format(UiTextIds.UI_GAMEPLAY_0667,quote.NewUnlockedSchemes,termText),
                     36f, 92f, 2712f, 50f, 34f, false, Ink);
             }
             else

@@ -372,6 +372,36 @@ namespace MmorpgClient.Editor.Unity2DRig
             BuildAllMonsterRigs();
         }
 
+        public static void BuildWave3FromCommandLine()
+        {
+            int built = 0;
+            foreach (var group in new[]
+            {
+                Qdao2DSkeletalRigCatalog.Wave3D3CharacterIds,
+                Qdao2DSkeletalRigCatalog.Wave3JadeQCharacterIds,
+                Qdao2DSkeletalRigCatalog.Wave3ClassicGuofengCharacterIds,
+                Qdao2DSkeletalRigCatalog.Wave3WuxiaJadeCharacterIds,
+            })
+            {
+                foreach (var id in group)
+                {
+                    if (BuildCharacterRig(id) != null) built++;
+                }
+            }
+            foreach (var petId in Qdao2DSkeletalRigCatalog.Wave3BattlePetRigIds)
+            {
+                if (BuildPetRig(petId) != null) built++;
+            }
+            foreach (var monId in Qdao2DSkeletalRigCatalog.RegisteredMonsterRigIds)
+            {
+                if (BuildMonsterRig(monId) != null) built++;
+            }
+            OpenWave3HeroesShowcaseMenu();
+            OpenWave3PetsShowcaseMenu();
+            OpenWave3MonstersShowcaseMenu();
+            Debug.Log($"[Qdao2DRig] Wave 3 batch build complete: {built}/48 prefabs + 3 showcase scenes saved.");
+        }
+
         [MenuItem("Tools/Qdao/2D Rig/Build All Pet 2D Skeletal Rigs (30fps)")]
         public static void BuildAllPetsMenu()
         {

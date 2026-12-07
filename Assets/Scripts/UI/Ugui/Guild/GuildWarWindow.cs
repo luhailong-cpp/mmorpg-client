@@ -49,6 +49,10 @@ namespace MmorpgClient.UI.Ugui.Guild
         private bool _isOfficerOrLeader;
         private bool _showGarrisonTargets;
         private int _bountyTab; // 0=本帮追杀令, 1=全区江湖榜, 2=帮会仇敌录
+        // 一局结算可能连着推几条播报(连胜捷报、灵脉易主、追杀令结案):后到的排队逐条展示,不盖掉正在展示的那条。
+        private const int MaxQueuedAlerts = 4;
+        private const float AlertDisplaySeconds = 6f;
+        private readonly Queue<GuildWarAlertSnapshot> _queuedAlerts = new Queue<GuildWarAlertSnapshot>();
         private GuildWarAlertSnapshot _activeAlert;
         private float _alertHideAtUnscaledSec;
         private GuildWarBountyTier _selectedBountyTier = GuildWarBountyTier.NormalSilver;
@@ -139,11 +143,24 @@ namespace MmorpgClient.UI.Ugui.Guild
             if (_root != null) _root.gameObject.SetActive(false);
         }
 
+        /// <summary>收起当前横幅(点忽略、点横幅上的动作或到时);有排队的就接着展示下一条。</summary>
         public void DismissAlert()
         {
             _activeAlert = null;
             _alertHideAtUnscaledSec = 0f;
+            if (_queuedAlerts.Count > 0)
+            {
+                RenderAlertBanner(_queuedAlerts.Dequeue());
+                return;
+            }
             if (_alertRoot != null) _alertRoot.gameObject.SetActive(false);
+        }
+
+        /// <summary>清掉当前横幅与全部排队的播报(换角色、窗口销毁):旧角色的播报不留给新角色看。</summary>
+        public void ClearAlerts()
+        {
+            _queuedAlerts.Clear();
+            DismissAlert();
         }
 
         public void Tick(float unscaledTimeSec)
@@ -163,7 +180,7 @@ namespace MmorpgClient.UI.Ugui.Guild
                 _client = null;
             }
             Hide();
-            DismissAlert();
+            ClearAlerts();
         }
 
         private void OnSettlementOpened(GuildWarBattleSettlementSnapshot _)
@@ -174,8 +191,20 @@ namespace MmorpgClient.UI.Ugui.Guild
         public void ShowAlertBanner(GuildWarAlertSnapshot alert)
         {
             if (alert == null || _alertRoot == null) return;
+            if (_activeAlert != null)
+            {
+                // 积压超过上限丢最早排队的那条:横幅只是提醒,总览与状态栏照样刷到最新局面。
+                if (_queuedAlerts.Count >= MaxQueuedAlerts) _queuedAlerts.Dequeue();
+                _queuedAlerts.Enqueue(alert);
+                return;
+            }
+            RenderAlertBanner(alert);
+        }
+
+        private void RenderAlertBanner(GuildWarAlertSnapshot alert)
+        {
             _activeAlert = alert;
-            _alertHideAtUnscaledSec = Time.unscaledTime + 6f;
+            _alertHideAtUnscaledSec = Time.unscaledTime + AlertDisplaySeconds;
             GuildUiArt.Clear(_alertRoot);
             bool isFeudOrStreak = alert.Kind == GuildWarAlertKind.FeudChallenge
                 || alert.Kind == GuildWarAlertKind.FeudStarted
@@ -189,9 +218,7 @@ namespace MmorpgClient.UI.Ugui.Guild
             }
             else
             {
-                string bannerKey = alert.Kind == GuildWarAlertKind.PursuerEnteredMap || alert.Kind == GuildWarAlertKind.BountyResolved
-                    ? "alert_banner_bounty"
-                    : "alert_banner_siege";
+                string bannerKey = IsBountyAlert(alert.Kind) ? "alert_banner_bounty" : "alert_banner_siege";
                 bg = Art(_alertRoot, "AlertBg", bannerKey, 0f, 0f, 1680f, 120f);
             }
             bg.raycastTarget = false;
@@ -201,7 +228,7 @@ namespace MmorpgClient.UI.Ugui.Guild
                 ActionButton(_alertRoot, "AlertActionSiege", UiText.Get(UiTextIds.UI_GUILD_0050), 1262f, 32f, 168f, 56f,
                     () => { DismissAlert(); _client?.StartLeylineSiege(alert.LeylineId); }, danger: true, fontSize: 22f);
             }
-            else if (alert.Kind == GuildWarAlertKind.PursuerEnteredMap || alert.Kind == GuildWarAlertKind.BountyResolved)
+            else if (IsBountyAlert(alert.Kind))
             {
                 ActionButton(_alertRoot, "AlertActionBounty", UiText.Get(UiTextIds.UI_GUILD_0051), 1262f, 32f, 168f, 56f,
                     () => { DismissAlert(); Show(GuildWarPage.Bounty); }, primary: true, fontSize: 22f);
@@ -219,6 +246,12 @@ namespace MmorpgClient.UI.Ugui.Guild
             ActionButton(_alertRoot, "AlertDismiss", UiText.Get(UiTextIds.UI_GUILD_0055), 1444f, 32f, 116f, 56f, DismissAlert, fontSize: 21f);
             _alertRoot.gameObject.SetActive(true);
         }
+
+        /// <summary>追杀令一类的播报(追兵逼近、结案、反杀):用追杀横幅底图,带「查看追杀」。</summary>
+        private static bool IsBountyAlert(GuildWarAlertKind kind) =>
+            kind == GuildWarAlertKind.PursuerEnteredMap
+            || kind == GuildWarAlertKind.BountyResolved
+            || kind == GuildWarAlertKind.BountyCounterKill;
 
         public void ShowConflictSpectateModal(ulong offenderBattleId)
         {

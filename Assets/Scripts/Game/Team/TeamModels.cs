@@ -66,6 +66,8 @@ namespace MmorpgClient.Game.Team
         public uint RankedRuleVersion;
         // 跑图跟随阵型样式(长蛇 / 雁行 / 五行)。
         public Teampb.TeamFollowFormationStyle FollowFormation;
+        // 服务端是否开放组队实时语音(首审默认 false,未开启时客户端隐藏语音入口)。
+        public bool VoiceSupported;
         public uint ApplicationCount;
         public ulong ServerTimeMs;
         public List<TeamRole> Members = new List<TeamRole>();
@@ -87,6 +89,7 @@ namespace MmorpgClient.Game.Team
                 RankedPresetsAllConfirmed = RankedPresetsAllConfirmed,
                 RankedSeasonId = RankedSeasonId, RankedRuleVersion = RankedRuleVersion,
                 FollowFormation = FollowFormation,
+                VoiceSupported = VoiceSupported,
                 Members = CloneRoles(Members), Applications = CloneRoles(Applications),
                 PendingInvites = CloneRoles(PendingInvites), Approved = CloneRoles(Approved)
             };

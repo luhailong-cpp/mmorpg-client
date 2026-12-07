@@ -1212,7 +1212,8 @@ namespace MmorpgClient.Game.Battle
         public bool UpdateBattlePrep(uint selectedSealId = 0u, ulong selectedPetId = 0ul,
             bool ready = false, Action<bool> completed = null,
             bool updateBannedSkills = false, System.Collections.Generic.IReadOnlyList<uint> bannedSkillIds = null,
-            bool updateProtectedSkill = false, uint protectedSkillId = 0u)
+            bool updateProtectedSkill = false, uint protectedSkillId = 0u,
+            bool updateClonedSkills = false, System.Collections.Generic.IReadOnlyList<uint> clonedSkillIds = null)
         {
             if (_battleId == 0 || !IsInPrepPhase || IsBattleDecided)
             {
@@ -1237,12 +1238,20 @@ namespace MmorpgClient.Game.Battle
                 UpdateBannedSkills = updateBannedSkills,
                 UpdateProtectedSkill = updateProtectedSkill,
                 ProtectedSkillId = updateProtectedSkill ? protectedSkillId : 0u,
+                UpdateClonedSkills = updateClonedSkills,
             };
             if (updateBannedSkills && bannedSkillIds != null)
             {
                 for (int i = 0; i < bannedSkillIds.Count; i++)
                 {
                     if (bannedSkillIds[i] != 0u) req.BannedSkillIds.Add(bannedSkillIds[i]);
+                }
+            }
+            if (updateClonedSkills && clonedSkillIds != null)
+            {
+                for (int i = 0; i < clonedSkillIds.Count; i++)
+                {
+                    if (clonedSkillIds[i] != 0u) req.ClonedSkillIds.Add(clonedSkillIds[i]);
                 }
             }
             _net.Call(MessageIds.UpdateBattlePrep, req, UpdateBattlePrepResponse.Parser,
@@ -1374,6 +1383,7 @@ namespace MmorpgClient.Game.Battle
         private static bool IsContinuousBattleBlockedMode(Match.MatchMode mode) =>
             mode == Match.MatchMode.PvpTeam
             || mode == Match.MatchMode.Polarity5V5
+            || mode == Match.MatchMode.SkillClone
             || mode == Match.MatchMode.SeasonTournament;
 
         /// <summary>

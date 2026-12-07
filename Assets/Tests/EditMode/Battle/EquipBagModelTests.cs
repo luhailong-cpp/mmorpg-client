@@ -171,5 +171,46 @@ namespace MmorpgClient.Tests.EditMode.Battle
         [TestCase(120u, false, TestName = "LevelUnmet_AboveRequirement")]
         public void LevelRequirementIsFlaggedOnlyWhenKnownAndTooLow(uint characterLevel, bool unmet)
             => Assert.That(EquipBagModel.LevelUnmet(new BagItemInfo { EquipLevel = 80 }, characterLevel), Is.EqualTo(unmet));
+
+        // ── 首套 +10 前隐藏 +11~+15 门禁（95:5 时间保值体验防焦虑） ──────
+
+        [Test]
+        public void HighEnhanceUnlockRequiresStarterFourPiecePlusTenOrWeeklyPhaseOrExistingHighEnhance()
+        {
+            var equip = new BagInfo { Layout = new BagLayoutInfo { BagType = 2, Capacity = 7 } };
+            // 仅穿戴 3 件 V1 +10 与 1 件 V1 +9（以及 1 件旧版 +10）：未齐 4 件 V1 +10，不开放高阶强化展示
+            equip.Items.Add(new BagItemInfo { ItemId = 1, Count = 1, EquipProfile = 1, EquipKind = 11, EnhanceLevel = 10, EnhanceMaxLevel = 15 });
+            equip.Items.Add(new BagItemInfo { ItemId = 2, Count = 1, EquipProfile = 1, EquipKind = 12, EnhanceLevel = 10, EnhanceMaxLevel = 15 });
+            equip.Items.Add(new BagItemInfo { ItemId = 3, Count = 1, EquipProfile = 1, EquipKind = 13, EnhanceLevel = 10, EnhanceMaxLevel = 15 });
+            equip.Items.Add(new BagItemInfo { ItemId = 4, Count = 1, EquipProfile = 1, EquipKind = 14, EnhanceLevel = 9, EnhanceMaxLevel = 15 });
+            equip.Items.Add(new BagItemInfo { ItemId = 5, Count = 1, EquipProfile = 0, EquipKind = 14, EnhanceLevel = 10, EnhanceMaxLevel = 15 });
+            Assert.That(EquipBagModel.IsHighEnhanceUnlocked(equip), Is.False);
+
+            // 未解锁时 V1 +15 展示上限封顶为 +10，但不影响旧版装备（EquipProfile=0）
+            var v1Plus10 = equip.Items[0];
+            v1Plus10.EnhanceNext = new EquipEnhancePreview
+            {
+                NextLevel = 11, ExtraMaterialConfigId = 3421, ExtraMaterialCount = 29,
+            };
+            var legacyPlus10 = equip.Items[4];
+            var emptyBag = new BagInfo();
+            Assert.That(EquipBagModel.EffectiveDisplayEnhanceMaxLevel(v1Plus10, highEnhanceUnlocked: false), Is.EqualTo(10u));
+            Assert.That(EquipBagModel.EffectiveDisplayEnhanceMaxLevel(v1Plus10, highEnhanceUnlocked: true), Is.EqualTo(15u));
+            Assert.That(EquipBagModel.EffectiveDisplayEnhanceMaxLevel(legacyPlus10, highEnhanceUnlocked: false), Is.EqualTo(15u));
+            Assert.That(EquipBagModel.NeedsRefineTalisman(v1Plus10, emptyBag, highEnhanceUnlocked: false), Is.False);
+            Assert.That(EquipBagModel.NeedsRefineTalisman(v1Plus10, emptyBag, highEnhanceUnlocked: true), Is.True);
+
+            // 满足任一条件即解锁：阶段二周滚存池已开启
+            Assert.That(EquipBagModel.IsHighEnhanceUnlocked(equip, reward: new EquipmentMaterialRewardSnapshot { WeeklyPhaseActive = true }), Is.True);
+
+            // 背包已有任一 V1 >+10 装备即解锁
+            var bagWithPlus11 = new BagInfo();
+            bagWithPlus11.Items.Add(new BagItemInfo { ItemId = 9, Count = 1, EquipProfile = 1, EquipKind = 11, EnhanceLevel = 11, EnhanceMaxLevel = 15 });
+            Assert.That(EquipBagModel.IsHighEnhanceUnlocked(equip, characterBag: bagWithPlus11), Is.True);
+
+            // 首套四件 V1 全部达到 +10 即解锁
+            equip.Items[3].EnhanceLevel = 10;
+            Assert.That(EquipBagModel.IsHighEnhanceUnlocked(equip), Is.True);
+        }
     }
 }
