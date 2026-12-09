@@ -1,0 +1,1249 @@
+{
+  "schemaVersion": 2,
+  "deliveryStatus": "formal_runtime_tiles",
+  "hasAlpha": true,
+  "key": "xuanyuan-tomb-f3",
+  "sceneId": 22,
+  "revision": "xuanyuan-tomb-f3-hd4x-20261202-v004",
+  "appearance": "spring",
+  "resourceRoot": "World/QdaoMaps20261102/xuanyuan-tomb-f3/xuanyuan-tomb-f3-hd4x-20261202-v004/spring/b40093c2a6e940fe5b299c7012c05e76fec069f3dd274ca95c93542e3d943579/",
+  "layoutSha256": "b40093c2a6e940fe5b299c7012c05e76fec069f3dd274ca95c93542e3d943579",
+  "columns": 10,
+  "rows": 6,
+  "tilePixels": 1024,
+  "worldRect": {
+    "x": 0.0,
+    "y": 0.0,
+    "width": 200.0,
+    "height": 120.0
+  },
+  "effectiveWorldRect": {
+    "x": 0.0,
+    "y": 8.3984375,
+    "width": 172.1484375,
+    "height": 111.6015625
+  },
+  "imageRect": {
+    "x": 0,
+    "y": 0,
+    "width": 8814,
+    "height": 5714
+  },
+  "referenceWidth": 4407,
+  "referenceHeight": 2857,
+  "sourceKind": "multi_source_derived_canvas",
+  "derivedCanvasSource": {
+    "artMasterPath": "designs/pc-gallery-hd8x-20261124/named-map17/detail-2x-20261202-v004/spring/map17-spring-8814x5714.png",
+    "artMasterSha256": "91b7b5c7d6e2ba0563cbc66d93f61eac1ccea6ebad7a96ff04da9c848e450738",
+    "artMasterWidth": 8814,
+    "artMasterHeight": 5714,
+    "scaledMasterPath": "designs/pc-gallery-hd8x-20261124/named-map17/detail-2x-20261202-v004/spring/map17-spring-8814x5714.png",
+    "scaledMasterSha256": "91b7b5c7d6e2ba0563cbc66d93f61eac1ccea6ebad7a96ff04da9c848e450738",
+    "scaledMasterWidth": 8814,
+    "scaledMasterHeight": 5714,
+    "generationRecords": [
+      {
+        "recordPath": "designs/pc-gallery-hd8x-20261124/named-map17/detail-2x-20261202-v004/sources/mid-center.generation.json",
+        "nativeSha256": "bbc75784c0c23e915c8d0363b88130a4fb63fd286873ab94c868e495a5446791",
+        "nativeWidth": 3216,
+        "nativeHeight": 2576
+      },
+      {
+        "recordPath": "designs/pc-gallery-hd8x-20261124/named-map17/detail-2x-20261202-v004/sources/mid-east.generation.json",
+        "nativeSha256": "c30d48ea51caaae7795611075033a962b49f80d4466f7f8b33b8a92bdc54e4fb",
+        "nativeWidth": 1402,
+        "nativeHeight": 1122
+      },
+      {
+        "recordPath": "designs/pc-gallery-hd8x-20261124/named-map17/detail-2x-20261202-v004/sources/mid-west.generation.json",
+        "nativeSha256": "20f3faf9055583e41172266b624d55378bf5accc00e3c8a1350bb548a4fcab79",
+        "nativeWidth": 1402,
+        "nativeHeight": 1122
+      },
+      {
+        "recordPath": "designs/pc-gallery-hd8x-20261124/named-map17/detail-2x-20261202-v004/sources/midautumn.generation.json",
+        "nativeSha256": "4cbfd63f5d6f27e2873a044a42503dafa89809685910e926ba8d6edaef97530c",
+        "nativeWidth": 1503,
+        "nativeHeight": 1047
+      },
+      {
+        "recordPath": "designs/pc-gallery-hd8x-20261124/named-map17/detail-2x-20261202-v004/sources/south-east.generation.json",
+        "nativeSha256": "3e635e898c49f8b62fc97718b1dc92bbe125f1ca171dec76a4656930d60ac6ca",
+        "nativeWidth": 1857,
+        "nativeHeight": 847
+      },
+      {
+        "recordPath": "designs/pc-gallery-hd8x-20261124/named-map17/detail-2x-20261202-v004/sources/south-west.generation.json",
+        "nativeSha256": "980e95eda036a9b3f66a3583399daccfa362ac2748967b690800fabd332ad890",
+        "nativeWidth": 1857,
+        "nativeHeight": 847
+      },
+      {
+        "recordPath": "designs/pc-gallery-hd8x-20261124/named-map17/detail-2x-20261202-v004/sources/spring.generation.json",
+        "nativeSha256": "8d558e8bdcc6ea5e089dfdf11e460310eaf9db2195e763c2c466ea03577d8679",
+        "nativeWidth": 1503,
+        "nativeHeight": 1047
+      },
+      {
+        "recordPath": "designs/pc-gallery-hd8x-20261124/named-map17/detail-2x-20261202-v004/sources/top-center.generation.json",
+        "nativeSha256": "1ca7a47f55562255eaa57000abca1b184580344e9d8c76d0a07cebb5a15cdf89",
+        "nativeWidth": 1482,
+        "nativeHeight": 1061
+      },
+      {
+        "recordPath": "designs/pc-gallery-hd8x-20261124/named-map17/detail-2x-20261202-v004/sources/top-east.generation.json",
+        "nativeSha256": "99a6002f52cba9cf7dac489631d89ce9fe0f0f401b90ff1ec80b136abc48c338",
+        "nativeWidth": 1482,
+        "nativeHeight": 1061
+      },
+      {
+        "recordPath": "designs/pc-gallery-hd8x-20261124/named-map17/detail-2x-20261202-v004/sources/top-west.generation.json",
+        "nativeSha256": "3ceceb1bea53165ff4a0500bb0eb15b2cf94d14951c71d3ad901ffbf9b265981",
+        "nativeWidth": 1482,
+        "nativeHeight": 1061
+      }
+    ]
+  },
+  "tiles": [
+    {
+      "row": 1,
+      "column": 1,
+      "resourcePath": "World/QdaoMaps20261102/xuanyuan-tomb-f3/xuanyuan-tomb-f3-hd4x-20261202-v004/spring/b40093c2a6e940fe5b299c7012c05e76fec069f3dd274ca95c93542e3d943579/tiles/r01_c01",
+      "sha256": "88478f5efb4f0a7c8c4e83b7ef18bb0e5bb5ad1d56d9dd5a18ad9dbef737653c",
+      "bytes": 4144,
+      "derivedFrom": {
+        "masterSha256": "91b7b5c7d6e2ba0563cbc66d93f61eac1ccea6ebad7a96ff04da9c848e450738",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 0,
+          "y": 0,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 1,
+      "column": 2,
+      "resourcePath": "World/QdaoMaps20261102/xuanyuan-tomb-f3/xuanyuan-tomb-f3-hd4x-20261202-v004/spring/b40093c2a6e940fe5b299c7012c05e76fec069f3dd274ca95c93542e3d943579/tiles/r01_c02",
+      "sha256": "0c8118724077adc9e2eefe38fc0d783c648c2e44290daee41ec66f2fb884447b",
+      "bytes": 66744,
+      "derivedFrom": {
+        "masterSha256": "91b7b5c7d6e2ba0563cbc66d93f61eac1ccea6ebad7a96ff04da9c848e450738",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 1024,
+          "y": 0,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 1,
+      "column": 3,
+      "resourcePath": "World/QdaoMaps20261102/xuanyuan-tomb-f3/xuanyuan-tomb-f3-hd4x-20261202-v004/spring/b40093c2a6e940fe5b299c7012c05e76fec069f3dd274ca95c93542e3d943579/tiles/r01_c03",
+      "sha256": "3d1820e9299ec35048649474cae8ff41446644415ddf4720203e46f4626875f8",
+      "bytes": 968226,
+      "derivedFrom": {
+        "masterSha256": "91b7b5c7d6e2ba0563cbc66d93f61eac1ccea6ebad7a96ff04da9c848e450738",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 2048,
+          "y": 0,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 1,
+      "column": 4,
+      "resourcePath": "World/QdaoMaps20261102/xuanyuan-tomb-f3/xuanyuan-tomb-f3-hd4x-20261202-v004/spring/b40093c2a6e940fe5b299c7012c05e76fec069f3dd274ca95c93542e3d943579/tiles/r01_c04",
+      "sha256": "2e5e7df11685dc786ad79c1c7087f16ed4070eb775c7cd86fcd8b603ddc1ff59",
+      "bytes": 1769166,
+      "derivedFrom": {
+        "masterSha256": "91b7b5c7d6e2ba0563cbc66d93f61eac1ccea6ebad7a96ff04da9c848e450738",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 3072,
+          "y": 0,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 1,
+      "column": 5,
+      "resourcePath": "World/QdaoMaps20261102/xuanyuan-tomb-f3/xuanyuan-tomb-f3-hd4x-20261202-v004/spring/b40093c2a6e940fe5b299c7012c05e76fec069f3dd274ca95c93542e3d943579/tiles/r01_c05",
+      "sha256": "b34a0e7dcb7cc3bad759b65bbfb6a1e18aca766f670dea6523b6388a83060053",
+      "bytes": 1572474,
+      "derivedFrom": {
+        "masterSha256": "91b7b5c7d6e2ba0563cbc66d93f61eac1ccea6ebad7a96ff04da9c848e450738",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 4096,
+          "y": 0,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 1,
+      "column": 6,
+      "resourcePath": "World/QdaoMaps20261102/xuanyuan-tomb-f3/xuanyuan-tomb-f3-hd4x-20261202-v004/spring/b40093c2a6e940fe5b299c7012c05e76fec069f3dd274ca95c93542e3d943579/tiles/r01_c06",
+      "sha256": "72896a7b8cad7e308b18c5c3b62cd87e320ce13b924b46c87dc7b3e9448f04cf",
+      "bytes": 1487366,
+      "derivedFrom": {
+        "masterSha256": "91b7b5c7d6e2ba0563cbc66d93f61eac1ccea6ebad7a96ff04da9c848e450738",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 5120,
+          "y": 0,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 1,
+      "column": 7,
+      "resourcePath": "World/QdaoMaps20261102/xuanyuan-tomb-f3/xuanyuan-tomb-f3-hd4x-20261202-v004/spring/b40093c2a6e940fe5b299c7012c05e76fec069f3dd274ca95c93542e3d943579/tiles/r01_c07",
+      "sha256": "35d504c3952ec62072ac832f7969114f75dfdb932e3eaf5fbb9a75d19185d005",
+      "bytes": 1333723,
+      "derivedFrom": {
+        "masterSha256": "91b7b5c7d6e2ba0563cbc66d93f61eac1ccea6ebad7a96ff04da9c848e450738",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 6144,
+          "y": 0,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 1,
+      "column": 8,
+      "resourcePath": "World/QdaoMaps20261102/xuanyuan-tomb-f3/xuanyuan-tomb-f3-hd4x-20261202-v004/spring/b40093c2a6e940fe5b299c7012c05e76fec069f3dd274ca95c93542e3d943579/tiles/r01_c08",
+      "sha256": "aafb543192d991c7f3efe6db9277df78978d26b2a0bf9bc2f2a84e8bb770d051",
+      "bytes": 469210,
+      "derivedFrom": {
+        "masterSha256": "91b7b5c7d6e2ba0563cbc66d93f61eac1ccea6ebad7a96ff04da9c848e450738",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 7168,
+          "y": 0,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 1,
+      "column": 9,
+      "resourcePath": "World/QdaoMaps20261102/xuanyuan-tomb-f3/xuanyuan-tomb-f3-hd4x-20261202-v004/spring/b40093c2a6e940fe5b299c7012c05e76fec069f3dd274ca95c93542e3d943579/tiles/r01_c09",
+      "sha256": "88478f5efb4f0a7c8c4e83b7ef18bb0e5bb5ad1d56d9dd5a18ad9dbef737653c",
+      "bytes": 4144,
+      "derivedFrom": {
+        "masterSha256": "91b7b5c7d6e2ba0563cbc66d93f61eac1ccea6ebad7a96ff04da9c848e450738",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 8192,
+          "y": 0,
+          "width": 622,
+          "height": 1024
+        },
+        "effectivePixels": 636928,
+        "paddingPixels": 411648
+      }
+    },
+    {
+      "row": 1,
+      "column": 10,
+      "resourcePath": "World/QdaoMaps20261102/xuanyuan-tomb-f3/xuanyuan-tomb-f3-hd4x-20261202-v004/spring/b40093c2a6e940fe5b299c7012c05e76fec069f3dd274ca95c93542e3d943579/tiles/r01_c10",
+      "sha256": "88478f5efb4f0a7c8c4e83b7ef18bb0e5bb5ad1d56d9dd5a18ad9dbef737653c",
+      "bytes": 4144,
+      "derivedFrom": {
+        "masterSha256": "91b7b5c7d6e2ba0563cbc66d93f61eac1ccea6ebad7a96ff04da9c848e450738",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 1024
+        },
+        "effectivePixels": 0,
+        "paddingPixels": 1048576
+      }
+    },
+    {
+      "row": 2,
+      "column": 1,
+      "resourcePath": "World/QdaoMaps20261102/xuanyuan-tomb-f3/xuanyuan-tomb-f3-hd4x-20261202-v004/spring/b40093c2a6e940fe5b299c7012c05e76fec069f3dd274ca95c93542e3d943579/tiles/r02_c01",
+      "sha256": "1b0e14c52d0a8f0f0cb5c2c15b91cad3451c06c9168fb8de8e704fd7916108cc",
+      "bytes": 401887,
+      "derivedFrom": {
+        "masterSha256": "91b7b5c7d6e2ba0563cbc66d93f61eac1ccea6ebad7a96ff04da9c848e450738",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 0,
+          "y": 1024,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 2,
+      "column": 2,
+      "resourcePath": "World/QdaoMaps20261102/xuanyuan-tomb-f3/xuanyuan-tomb-f3-hd4x-20261202-v004/spring/b40093c2a6e940fe5b299c7012c05e76fec069f3dd274ca95c93542e3d943579/tiles/r02_c02",
+      "sha256": "382df762b28388f643f2f655700b00075aed978175671feb7bf96bf7033b8caf",
+      "bytes": 1499206,
+      "derivedFrom": {
+        "masterSha256": "91b7b5c7d6e2ba0563cbc66d93f61eac1ccea6ebad7a96ff04da9c848e450738",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 1024,
+          "y": 1024,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 2,
+      "column": 3,
+      "resourcePath": "World/QdaoMaps20261102/xuanyuan-tomb-f3/xuanyuan-tomb-f3-hd4x-20261202-v004/spring/b40093c2a6e940fe5b299c7012c05e76fec069f3dd274ca95c93542e3d943579/tiles/r02_c03",
+      "sha256": "5600e229c5fc270aac19f2bd862011e7907fcd5ca38b2d8b307e71b3d661387d",
+      "bytes": 1843176,
+      "derivedFrom": {
+        "masterSha256": "91b7b5c7d6e2ba0563cbc66d93f61eac1ccea6ebad7a96ff04da9c848e450738",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 2048,
+          "y": 1024,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 2,
+      "column": 4,
+      "resourcePath": "World/QdaoMaps20261102/xuanyuan-tomb-f3/xuanyuan-tomb-f3-hd4x-20261202-v004/spring/b40093c2a6e940fe5b299c7012c05e76fec069f3dd274ca95c93542e3d943579/tiles/r02_c04",
+      "sha256": "4f9b5aa022d154a495b6c749e6fe797b47b115349709e36ed909319bc9c5e2b5",
+      "bytes": 1648101,
+      "derivedFrom": {
+        "masterSha256": "91b7b5c7d6e2ba0563cbc66d93f61eac1ccea6ebad7a96ff04da9c848e450738",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 3072,
+          "y": 1024,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 2,
+      "column": 5,
+      "resourcePath": "World/QdaoMaps20261102/xuanyuan-tomb-f3/xuanyuan-tomb-f3-hd4x-20261202-v004/spring/b40093c2a6e940fe5b299c7012c05e76fec069f3dd274ca95c93542e3d943579/tiles/r02_c05",
+      "sha256": "7585d2471f60eb953ba01df8f4e795157bd9f1f5d8268028804fdec86ada9027",
+      "bytes": 1502354,
+      "derivedFrom": {
+        "masterSha256": "91b7b5c7d6e2ba0563cbc66d93f61eac1ccea6ebad7a96ff04da9c848e450738",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 4096,
+          "y": 1024,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 2,
+      "column": 6,
+      "resourcePath": "World/QdaoMaps20261102/xuanyuan-tomb-f3/xuanyuan-tomb-f3-hd4x-20261202-v004/spring/b40093c2a6e940fe5b299c7012c05e76fec069f3dd274ca95c93542e3d943579/tiles/r02_c06",
+      "sha256": "86272da33726cec70c54cb5c037dbb568c33ecd3b080d85bdf380141b85b7e7b",
+      "bytes": 1594637,
+      "derivedFrom": {
+        "masterSha256": "91b7b5c7d6e2ba0563cbc66d93f61eac1ccea6ebad7a96ff04da9c848e450738",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 5120,
+          "y": 1024,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 2,
+      "column": 7,
+      "resourcePath": "World/QdaoMaps20261102/xuanyuan-tomb-f3/xuanyuan-tomb-f3-hd4x-20261202-v004/spring/b40093c2a6e940fe5b299c7012c05e76fec069f3dd274ca95c93542e3d943579/tiles/r02_c07",
+      "sha256": "26fcd332b8a83c4a25066da0eda0bdf55d665a990a99bb76746cac9ad17971d9",
+      "bytes": 1553834,
+      "derivedFrom": {
+        "masterSha256": "91b7b5c7d6e2ba0563cbc66d93f61eac1ccea6ebad7a96ff04da9c848e450738",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 6144,
+          "y": 1024,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 2,
+      "column": 8,
+      "resourcePath": "World/QdaoMaps20261102/xuanyuan-tomb-f3/xuanyuan-tomb-f3-hd4x-20261202-v004/spring/b40093c2a6e940fe5b299c7012c05e76fec069f3dd274ca95c93542e3d943579/tiles/r02_c08",
+      "sha256": "0892ca919aa89667574dec569c0cd2b9fd4115aeef542b8bedf3cbc92989d5f3",
+      "bytes": 1446769,
+      "derivedFrom": {
+        "masterSha256": "91b7b5c7d6e2ba0563cbc66d93f61eac1ccea6ebad7a96ff04da9c848e450738",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 7168,
+          "y": 1024,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 2,
+      "column": 9,
+      "resourcePath": "World/QdaoMaps20261102/xuanyuan-tomb-f3/xuanyuan-tomb-f3-hd4x-20261202-v004/spring/b40093c2a6e940fe5b299c7012c05e76fec069f3dd274ca95c93542e3d943579/tiles/r02_c09",
+      "sha256": "c20eaf0d3a22e7376f3ca30ec0a28af115cf90a2dc5e3764b7bc4a41881c6634",
+      "bytes": 552462,
+      "derivedFrom": {
+        "masterSha256": "91b7b5c7d6e2ba0563cbc66d93f61eac1ccea6ebad7a96ff04da9c848e450738",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 8192,
+          "y": 1024,
+          "width": 622,
+          "height": 1024
+        },
+        "effectivePixels": 636928,
+        "paddingPixels": 411648
+      }
+    },
+    {
+      "row": 2,
+      "column": 10,
+      "resourcePath": "World/QdaoMaps20261102/xuanyuan-tomb-f3/xuanyuan-tomb-f3-hd4x-20261202-v004/spring/b40093c2a6e940fe5b299c7012c05e76fec069f3dd274ca95c93542e3d943579/tiles/r02_c10",
+      "sha256": "88478f5efb4f0a7c8c4e83b7ef18bb0e5bb5ad1d56d9dd5a18ad9dbef737653c",
+      "bytes": 4144,
+      "derivedFrom": {
+        "masterSha256": "91b7b5c7d6e2ba0563cbc66d93f61eac1ccea6ebad7a96ff04da9c848e450738",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 0,
+          "y": 1024,
+          "width": 0,
+          "height": 1024
+        },
+        "effectivePixels": 0,
+        "paddingPixels": 1048576
+      }
+    },
+    {
+      "row": 3,
+      "column": 1,
+      "resourcePath": "World/QdaoMaps20261102/xuanyuan-tomb-f3/xuanyuan-tomb-f3-hd4x-20261202-v004/spring/b40093c2a6e940fe5b299c7012c05e76fec069f3dd274ca95c93542e3d943579/tiles/r03_c01",
+      "sha256": "2934cbb048c09c8c04b1616fa3bbdc1810b150de3bf158ea548814e06c259ae9",
+      "bytes": 1577636,
+      "derivedFrom": {
+        "masterSha256": "91b7b5c7d6e2ba0563cbc66d93f61eac1ccea6ebad7a96ff04da9c848e450738",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 0,
+          "y": 2048,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 3,
+      "column": 2,
+      "resourcePath": "World/QdaoMaps20261102/xuanyuan-tomb-f3/xuanyuan-tomb-f3-hd4x-20261202-v004/spring/b40093c2a6e940fe5b299c7012c05e76fec069f3dd274ca95c93542e3d943579/tiles/r03_c02",
+      "sha256": "c1566b6ec7f04f92b9167bab402abec57695c9f2316eab3927d7e4e463bd1dfd",
+      "bytes": 1673610,
+      "derivedFrom": {
+        "masterSha256": "91b7b5c7d6e2ba0563cbc66d93f61eac1ccea6ebad7a96ff04da9c848e450738",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 1024,
+          "y": 2048,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 3,
+      "column": 3,
+      "resourcePath": "World/QdaoMaps20261102/xuanyuan-tomb-f3/xuanyuan-tomb-f3-hd4x-20261202-v004/spring/b40093c2a6e940fe5b299c7012c05e76fec069f3dd274ca95c93542e3d943579/tiles/r03_c03",
+      "sha256": "902ad128d77ffea6388ca5b8a7af4439a182f7508fb58bd8f8c6ae6ee5183ca0",
+      "bytes": 1774009,
+      "derivedFrom": {
+        "masterSha256": "91b7b5c7d6e2ba0563cbc66d93f61eac1ccea6ebad7a96ff04da9c848e450738",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 2048,
+          "y": 2048,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 3,
+      "column": 4,
+      "resourcePath": "World/QdaoMaps20261102/xuanyuan-tomb-f3/xuanyuan-tomb-f3-hd4x-20261202-v004/spring/b40093c2a6e940fe5b299c7012c05e76fec069f3dd274ca95c93542e3d943579/tiles/r03_c04",
+      "sha256": "5f04637844e1a3d5515b4bffbb34780f6d7cc5860040820c8a67c479f17376a3",
+      "bytes": 1405845,
+      "derivedFrom": {
+        "masterSha256": "91b7b5c7d6e2ba0563cbc66d93f61eac1ccea6ebad7a96ff04da9c848e450738",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 3072,
+          "y": 2048,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 3,
+      "column": 5,
+      "resourcePath": "World/QdaoMaps20261102/xuanyuan-tomb-f3/xuanyuan-tomb-f3-hd4x-20261202-v004/spring/b40093c2a6e940fe5b299c7012c05e76fec069f3dd274ca95c93542e3d943579/tiles/r03_c05",
+      "sha256": "1219b21b65a49fc08acc7819b66d1455fc20eb0d844aa718e15f441f8ba01d9d",
+      "bytes": 1354965,
+      "derivedFrom": {
+        "masterSha256": "91b7b5c7d6e2ba0563cbc66d93f61eac1ccea6ebad7a96ff04da9c848e450738",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 4096,
+          "y": 2048,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 3,
+      "column": 6,
+      "resourcePath": "World/QdaoMaps20261102/xuanyuan-tomb-f3/xuanyuan-tomb-f3-hd4x-20261202-v004/spring/b40093c2a6e940fe5b299c7012c05e76fec069f3dd274ca95c93542e3d943579/tiles/r03_c06",
+      "sha256": "ca16ae1b51cf77dfb0478516c6a143e1c715a6722c5ecefe692f5f5d442021b5",
+      "bytes": 1544239,
+      "derivedFrom": {
+        "masterSha256": "91b7b5c7d6e2ba0563cbc66d93f61eac1ccea6ebad7a96ff04da9c848e450738",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 5120,
+          "y": 2048,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 3,
+      "column": 7,
+      "resourcePath": "World/QdaoMaps20261102/xuanyuan-tomb-f3/xuanyuan-tomb-f3-hd4x-20261202-v004/spring/b40093c2a6e940fe5b299c7012c05e76fec069f3dd274ca95c93542e3d943579/tiles/r03_c07",
+      "sha256": "acb4f88e51835203f1d2ee03386c50895eb8dabb6215b50fc788e850b87fd229",
+      "bytes": 1543592,
+      "derivedFrom": {
+        "masterSha256": "91b7b5c7d6e2ba0563cbc66d93f61eac1ccea6ebad7a96ff04da9c848e450738",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 6144,
+          "y": 2048,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 3,
+      "column": 8,
+      "resourcePath": "World/QdaoMaps20261102/xuanyuan-tomb-f3/xuanyuan-tomb-f3-hd4x-20261202-v004/spring/b40093c2a6e940fe5b299c7012c05e76fec069f3dd274ca95c93542e3d943579/tiles/r03_c08",
+      "sha256": "45d5ed46df383ad4ffe5498218d197fe2842126b2f01d3608a71477502ec3525",
+      "bytes": 1564186,
+      "derivedFrom": {
+        "masterSha256": "91b7b5c7d6e2ba0563cbc66d93f61eac1ccea6ebad7a96ff04da9c848e450738",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 7168,
+          "y": 2048,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 3,
+      "column": 9,
+      "resourcePath": "World/QdaoMaps20261102/xuanyuan-tomb-f3/xuanyuan-tomb-f3-hd4x-20261202-v004/spring/b40093c2a6e940fe5b299c7012c05e76fec069f3dd274ca95c93542e3d943579/tiles/r03_c09",
+      "sha256": "dd93ec6126f2cb25e5fbbd7eeb459a914bd679dbf0d957bca3bdd35d9e2582f1",
+      "bytes": 964538,
+      "derivedFrom": {
+        "masterSha256": "91b7b5c7d6e2ba0563cbc66d93f61eac1ccea6ebad7a96ff04da9c848e450738",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 8192,
+          "y": 2048,
+          "width": 622,
+          "height": 1024
+        },
+        "effectivePixels": 636928,
+        "paddingPixels": 411648
+      }
+    },
+    {
+      "row": 3,
+      "column": 10,
+      "resourcePath": "World/QdaoMaps20261102/xuanyuan-tomb-f3/xuanyuan-tomb-f3-hd4x-20261202-v004/spring/b40093c2a6e940fe5b299c7012c05e76fec069f3dd274ca95c93542e3d943579/tiles/r03_c10",
+      "sha256": "88478f5efb4f0a7c8c4e83b7ef18bb0e5bb5ad1d56d9dd5a18ad9dbef737653c",
+      "bytes": 4144,
+      "derivedFrom": {
+        "masterSha256": "91b7b5c7d6e2ba0563cbc66d93f61eac1ccea6ebad7a96ff04da9c848e450738",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 0,
+          "y": 2048,
+          "width": 0,
+          "height": 1024
+        },
+        "effectivePixels": 0,
+        "paddingPixels": 1048576
+      }
+    },
+    {
+      "row": 4,
+      "column": 1,
+      "resourcePath": "World/QdaoMaps20261102/xuanyuan-tomb-f3/xuanyuan-tomb-f3-hd4x-20261202-v004/spring/b40093c2a6e940fe5b299c7012c05e76fec069f3dd274ca95c93542e3d943579/tiles/r04_c01",
+      "sha256": "1de1071dfcecc2f8363b035b64509e2a540ef07167d9762f0070ed76ed3a8011",
+      "bytes": 794765,
+      "derivedFrom": {
+        "masterSha256": "91b7b5c7d6e2ba0563cbc66d93f61eac1ccea6ebad7a96ff04da9c848e450738",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 0,
+          "y": 3072,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 4,
+      "column": 2,
+      "resourcePath": "World/QdaoMaps20261102/xuanyuan-tomb-f3/xuanyuan-tomb-f3-hd4x-20261202-v004/spring/b40093c2a6e940fe5b299c7012c05e76fec069f3dd274ca95c93542e3d943579/tiles/r04_c02",
+      "sha256": "22a8c78951ef6c3dacae00bf085356626a7da1f45dfad8e0f416d8ce87cd9200",
+      "bytes": 1542153,
+      "derivedFrom": {
+        "masterSha256": "91b7b5c7d6e2ba0563cbc66d93f61eac1ccea6ebad7a96ff04da9c848e450738",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 1024,
+          "y": 3072,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 4,
+      "column": 3,
+      "resourcePath": "World/QdaoMaps20261102/xuanyuan-tomb-f3/xuanyuan-tomb-f3-hd4x-20261202-v004/spring/b40093c2a6e940fe5b299c7012c05e76fec069f3dd274ca95c93542e3d943579/tiles/r04_c03",
+      "sha256": "18c642799f8feb59cace00f7bb95064fcd716c1c6663a9cde5f265b5e265a1a7",
+      "bytes": 1672434,
+      "derivedFrom": {
+        "masterSha256": "91b7b5c7d6e2ba0563cbc66d93f61eac1ccea6ebad7a96ff04da9c848e450738",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 2048,
+          "y": 3072,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 4,
+      "column": 4,
+      "resourcePath": "World/QdaoMaps20261102/xuanyuan-tomb-f3/xuanyuan-tomb-f3-hd4x-20261202-v004/spring/b40093c2a6e940fe5b299c7012c05e76fec069f3dd274ca95c93542e3d943579/tiles/r04_c04",
+      "sha256": "65b79929549d36496cd331e76f7b2468d2bc023b083d1c591094c1b2eef2bf83",
+      "bytes": 1347369,
+      "derivedFrom": {
+        "masterSha256": "91b7b5c7d6e2ba0563cbc66d93f61eac1ccea6ebad7a96ff04da9c848e450738",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 3072,
+          "y": 3072,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 4,
+      "column": 5,
+      "resourcePath": "World/QdaoMaps20261102/xuanyuan-tomb-f3/xuanyuan-tomb-f3-hd4x-20261202-v004/spring/b40093c2a6e940fe5b299c7012c05e76fec069f3dd274ca95c93542e3d943579/tiles/r04_c05",
+      "sha256": "02b2b5eaa69dc93a7949349e13f5893ea02b7da6cffec980cadc4edadb259d19",
+      "bytes": 1202656,
+      "derivedFrom": {
+        "masterSha256": "91b7b5c7d6e2ba0563cbc66d93f61eac1ccea6ebad7a96ff04da9c848e450738",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 4096,
+          "y": 3072,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 4,
+      "column": 6,
+      "resourcePath": "World/QdaoMaps20261102/xuanyuan-tomb-f3/xuanyuan-tomb-f3-hd4x-20261202-v004/spring/b40093c2a6e940fe5b299c7012c05e76fec069f3dd274ca95c93542e3d943579/tiles/r04_c06",
+      "sha256": "b88171880ccc200dd58926264b1adae6c0809bd1ecb7e932388605b34e30821d",
+      "bytes": 1420775,
+      "derivedFrom": {
+        "masterSha256": "91b7b5c7d6e2ba0563cbc66d93f61eac1ccea6ebad7a96ff04da9c848e450738",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 5120,
+          "y": 3072,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 4,
+      "column": 7,
+      "resourcePath": "World/QdaoMaps20261102/xuanyuan-tomb-f3/xuanyuan-tomb-f3-hd4x-20261202-v004/spring/b40093c2a6e940fe5b299c7012c05e76fec069f3dd274ca95c93542e3d943579/tiles/r04_c07",
+      "sha256": "33d0d0e92cc97ceff7ee59307e7ce9982e71fcddf4b30cd670586c88331d6503",
+      "bytes": 1530411,
+      "derivedFrom": {
+        "masterSha256": "91b7b5c7d6e2ba0563cbc66d93f61eac1ccea6ebad7a96ff04da9c848e450738",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 6144,
+          "y": 3072,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 4,
+      "column": 8,
+      "resourcePath": "World/QdaoMaps20261102/xuanyuan-tomb-f3/xuanyuan-tomb-f3-hd4x-20261202-v004/spring/b40093c2a6e940fe5b299c7012c05e76fec069f3dd274ca95c93542e3d943579/tiles/r04_c08",
+      "sha256": "6a718ea71c835931dd205fd24d1d36e8efcbe0327e83d9cb7f5272cf5369e589",
+      "bytes": 1539192,
+      "derivedFrom": {
+        "masterSha256": "91b7b5c7d6e2ba0563cbc66d93f61eac1ccea6ebad7a96ff04da9c848e450738",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 7168,
+          "y": 3072,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 4,
+      "column": 9,
+      "resourcePath": "World/QdaoMaps20261102/xuanyuan-tomb-f3/xuanyuan-tomb-f3-hd4x-20261202-v004/spring/b40093c2a6e940fe5b299c7012c05e76fec069f3dd274ca95c93542e3d943579/tiles/r04_c09",
+      "sha256": "3b518665c40eda496ab14c7ab1db704ac3349d034d8a28e79020bbb15720c3dd",
+      "bytes": 306822,
+      "derivedFrom": {
+        "masterSha256": "91b7b5c7d6e2ba0563cbc66d93f61eac1ccea6ebad7a96ff04da9c848e450738",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 8192,
+          "y": 3072,
+          "width": 622,
+          "height": 1024
+        },
+        "effectivePixels": 636928,
+        "paddingPixels": 411648
+      }
+    },
+    {
+      "row": 4,
+      "column": 10,
+      "resourcePath": "World/QdaoMaps20261102/xuanyuan-tomb-f3/xuanyuan-tomb-f3-hd4x-20261202-v004/spring/b40093c2a6e940fe5b299c7012c05e76fec069f3dd274ca95c93542e3d943579/tiles/r04_c10",
+      "sha256": "88478f5efb4f0a7c8c4e83b7ef18bb0e5bb5ad1d56d9dd5a18ad9dbef737653c",
+      "bytes": 4144,
+      "derivedFrom": {
+        "masterSha256": "91b7b5c7d6e2ba0563cbc66d93f61eac1ccea6ebad7a96ff04da9c848e450738",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 0,
+          "y": 3072,
+          "width": 0,
+          "height": 1024
+        },
+        "effectivePixels": 0,
+        "paddingPixels": 1048576
+      }
+    },
+    {
+      "row": 5,
+      "column": 1,
+      "resourcePath": "World/QdaoMaps20261102/xuanyuan-tomb-f3/xuanyuan-tomb-f3-hd4x-20261202-v004/spring/b40093c2a6e940fe5b299c7012c05e76fec069f3dd274ca95c93542e3d943579/tiles/r05_c01",
+      "sha256": "88478f5efb4f0a7c8c4e83b7ef18bb0e5bb5ad1d56d9dd5a18ad9dbef737653c",
+      "bytes": 4144,
+      "derivedFrom": {
+        "masterSha256": "91b7b5c7d6e2ba0563cbc66d93f61eac1ccea6ebad7a96ff04da9c848e450738",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 0,
+          "y": 4096,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 5,
+      "column": 2,
+      "resourcePath": "World/QdaoMaps20261102/xuanyuan-tomb-f3/xuanyuan-tomb-f3-hd4x-20261202-v004/spring/b40093c2a6e940fe5b299c7012c05e76fec069f3dd274ca95c93542e3d943579/tiles/r05_c02",
+      "sha256": "dce9b356e94330ec4a68437fc157cb17d5c9c5f847acb4e02df4d2f42d8f5e28",
+      "bytes": 91886,
+      "derivedFrom": {
+        "masterSha256": "91b7b5c7d6e2ba0563cbc66d93f61eac1ccea6ebad7a96ff04da9c848e450738",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 1024,
+          "y": 4096,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 5,
+      "column": 3,
+      "resourcePath": "World/QdaoMaps20261102/xuanyuan-tomb-f3/xuanyuan-tomb-f3-hd4x-20261202-v004/spring/b40093c2a6e940fe5b299c7012c05e76fec069f3dd274ca95c93542e3d943579/tiles/r05_c03",
+      "sha256": "789253a7ca6afe5402da0596fab8750791ed31bac65bfb263e326c81d822f9e9",
+      "bytes": 758437,
+      "derivedFrom": {
+        "masterSha256": "91b7b5c7d6e2ba0563cbc66d93f61eac1ccea6ebad7a96ff04da9c848e450738",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 2048,
+          "y": 4096,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 5,
+      "column": 4,
+      "resourcePath": "World/QdaoMaps20261102/xuanyuan-tomb-f3/xuanyuan-tomb-f3-hd4x-20261202-v004/spring/b40093c2a6e940fe5b299c7012c05e76fec069f3dd274ca95c93542e3d943579/tiles/r05_c04",
+      "sha256": "574532739ed7f895225c14f7d66df292fd037b498f1cc44eac9af8e49d19894f",
+      "bytes": 1628360,
+      "derivedFrom": {
+        "masterSha256": "91b7b5c7d6e2ba0563cbc66d93f61eac1ccea6ebad7a96ff04da9c848e450738",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 3072,
+          "y": 4096,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 5,
+      "column": 5,
+      "resourcePath": "World/QdaoMaps20261102/xuanyuan-tomb-f3/xuanyuan-tomb-f3-hd4x-20261202-v004/spring/b40093c2a6e940fe5b299c7012c05e76fec069f3dd274ca95c93542e3d943579/tiles/r05_c05",
+      "sha256": "3a27ab08471b1920d11c4e6db4354e213675f42e0053aed5f6b0bf7471409fd6",
+      "bytes": 1544520,
+      "derivedFrom": {
+        "masterSha256": "91b7b5c7d6e2ba0563cbc66d93f61eac1ccea6ebad7a96ff04da9c848e450738",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 4096,
+          "y": 4096,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 5,
+      "column": 6,
+      "resourcePath": "World/QdaoMaps20261102/xuanyuan-tomb-f3/xuanyuan-tomb-f3-hd4x-20261202-v004/spring/b40093c2a6e940fe5b299c7012c05e76fec069f3dd274ca95c93542e3d943579/tiles/r05_c06",
+      "sha256": "71bc70396d208f39ab39a9c0eb8b4cb5b378e0edc79f22ba511ee3cd8caec612",
+      "bytes": 1349346,
+      "derivedFrom": {
+        "masterSha256": "91b7b5c7d6e2ba0563cbc66d93f61eac1ccea6ebad7a96ff04da9c848e450738",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 5120,
+          "y": 4096,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 5,
+      "column": 7,
+      "resourcePath": "World/QdaoMaps20261102/xuanyuan-tomb-f3/xuanyuan-tomb-f3-hd4x-20261202-v004/spring/b40093c2a6e940fe5b299c7012c05e76fec069f3dd274ca95c93542e3d943579/tiles/r05_c07",
+      "sha256": "887ce48c252ae041bb89e051d64e2174a729691794a3b6d9c7c003094309a8d4",
+      "bytes": 1262601,
+      "derivedFrom": {
+        "masterSha256": "91b7b5c7d6e2ba0563cbc66d93f61eac1ccea6ebad7a96ff04da9c848e450738",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 6144,
+          "y": 4096,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 5,
+      "column": 8,
+      "resourcePath": "World/QdaoMaps20261102/xuanyuan-tomb-f3/xuanyuan-tomb-f3-hd4x-20261202-v004/spring/b40093c2a6e940fe5b299c7012c05e76fec069f3dd274ca95c93542e3d943579/tiles/r05_c08",
+      "sha256": "ab8c2e85cf0e9dab472af33a0f0dd2ba7f39e9cd2f450e726d1ecc512cc21b2d",
+      "bytes": 540984,
+      "derivedFrom": {
+        "masterSha256": "91b7b5c7d6e2ba0563cbc66d93f61eac1ccea6ebad7a96ff04da9c848e450738",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 7168,
+          "y": 4096,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 5,
+      "column": 9,
+      "resourcePath": "World/QdaoMaps20261102/xuanyuan-tomb-f3/xuanyuan-tomb-f3-hd4x-20261202-v004/spring/b40093c2a6e940fe5b299c7012c05e76fec069f3dd274ca95c93542e3d943579/tiles/r05_c09",
+      "sha256": "2caaa1b6636c7a8c21bf8441e0e458bd566b0d7ddab8d712fea6a1769243ed63",
+      "bytes": 8265,
+      "derivedFrom": {
+        "masterSha256": "91b7b5c7d6e2ba0563cbc66d93f61eac1ccea6ebad7a96ff04da9c848e450738",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 8192,
+          "y": 4096,
+          "width": 622,
+          "height": 1024
+        },
+        "effectivePixels": 636928,
+        "paddingPixels": 411648
+      }
+    },
+    {
+      "row": 5,
+      "column": 10,
+      "resourcePath": "World/QdaoMaps20261102/xuanyuan-tomb-f3/xuanyuan-tomb-f3-hd4x-20261202-v004/spring/b40093c2a6e940fe5b299c7012c05e76fec069f3dd274ca95c93542e3d943579/tiles/r05_c10",
+      "sha256": "88478f5efb4f0a7c8c4e83b7ef18bb0e5bb5ad1d56d9dd5a18ad9dbef737653c",
+      "bytes": 4144,
+      "derivedFrom": {
+        "masterSha256": "91b7b5c7d6e2ba0563cbc66d93f61eac1ccea6ebad7a96ff04da9c848e450738",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 0,
+          "y": 4096,
+          "width": 0,
+          "height": 1024
+        },
+        "effectivePixels": 0,
+        "paddingPixels": 1048576
+      }
+    },
+    {
+      "row": 6,
+      "column": 1,
+      "resourcePath": "World/QdaoMaps20261102/xuanyuan-tomb-f3/xuanyuan-tomb-f3-hd4x-20261202-v004/spring/b40093c2a6e940fe5b299c7012c05e76fec069f3dd274ca95c93542e3d943579/tiles/r06_c01",
+      "sha256": "88478f5efb4f0a7c8c4e83b7ef18bb0e5bb5ad1d56d9dd5a18ad9dbef737653c",
+      "bytes": 4144,
+      "derivedFrom": {
+        "masterSha256": "91b7b5c7d6e2ba0563cbc66d93f61eac1ccea6ebad7a96ff04da9c848e450738",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 0,
+          "y": 5120,
+          "width": 1024,
+          "height": 594
+        },
+        "effectivePixels": 608256,
+        "paddingPixels": 440320
+      }
+    },
+    {
+      "row": 6,
+      "column": 2,
+      "resourcePath": "World/QdaoMaps20261102/xuanyuan-tomb-f3/xuanyuan-tomb-f3-hd4x-20261202-v004/spring/b40093c2a6e940fe5b299c7012c05e76fec069f3dd274ca95c93542e3d943579/tiles/r06_c02",
+      "sha256": "88478f5efb4f0a7c8c4e83b7ef18bb0e5bb5ad1d56d9dd5a18ad9dbef737653c",
+      "bytes": 4144,
+      "derivedFrom": {
+        "masterSha256": "91b7b5c7d6e2ba0563cbc66d93f61eac1ccea6ebad7a96ff04da9c848e450738",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 1024,
+          "y": 5120,
+          "width": 1024,
+          "height": 594
+        },
+        "effectivePixels": 608256,
+        "paddingPixels": 440320
+      }
+    },
+    {
+      "row": 6,
+      "column": 3,
+      "resourcePath": "World/QdaoMaps20261102/xuanyuan-tomb-f3/xuanyuan-tomb-f3-hd4x-20261202-v004/spring/b40093c2a6e940fe5b299c7012c05e76fec069f3dd274ca95c93542e3d943579/tiles/r06_c03",
+      "sha256": "4b2e67252bc54fcc776202d72a150920adb195714417745af5616cfcca2dc475",
+      "bytes": 6896,
+      "derivedFrom": {
+        "masterSha256": "91b7b5c7d6e2ba0563cbc66d93f61eac1ccea6ebad7a96ff04da9c848e450738",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 2048,
+          "y": 5120,
+          "width": 1024,
+          "height": 594
+        },
+        "effectivePixels": 608256,
+        "paddingPixels": 440320
+      }
+    },
+    {
+      "row": 6,
+      "column": 4,
+      "resourcePath": "World/QdaoMaps20261102/xuanyuan-tomb-f3/xuanyuan-tomb-f3-hd4x-20261202-v004/spring/b40093c2a6e940fe5b299c7012c05e76fec069f3dd274ca95c93542e3d943579/tiles/r06_c04",
+      "sha256": "e9238ebabd6ac81288876f19efad3a425c6eff7be48467e80cdf4ce6ef3078d1",
+      "bytes": 687155,
+      "derivedFrom": {
+        "masterSha256": "91b7b5c7d6e2ba0563cbc66d93f61eac1ccea6ebad7a96ff04da9c848e450738",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 3072,
+          "y": 5120,
+          "width": 1024,
+          "height": 594
+        },
+        "effectivePixels": 608256,
+        "paddingPixels": 440320
+      }
+    },
+    {
+      "row": 6,
+      "column": 5,
+      "resourcePath": "World/QdaoMaps20261102/xuanyuan-tomb-f3/xuanyuan-tomb-f3-hd4x-20261202-v004/spring/b40093c2a6e940fe5b299c7012c05e76fec069f3dd274ca95c93542e3d943579/tiles/r06_c05",
+      "sha256": "596539ef546f6c485018752101a53643e748875bbb3d69afa5665e6b77582255",
+      "bytes": 900402,
+      "derivedFrom": {
+        "masterSha256": "91b7b5c7d6e2ba0563cbc66d93f61eac1ccea6ebad7a96ff04da9c848e450738",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 4096,
+          "y": 5120,
+          "width": 1024,
+          "height": 594
+        },
+        "effectivePixels": 608256,
+        "paddingPixels": 440320
+      }
+    },
+    {
+      "row": 6,
+      "column": 6,
+      "resourcePath": "World/QdaoMaps20261102/xuanyuan-tomb-f3/xuanyuan-tomb-f3-hd4x-20261202-v004/spring/b40093c2a6e940fe5b299c7012c05e76fec069f3dd274ca95c93542e3d943579/tiles/r06_c06",
+      "sha256": "2b8990c84ac6558caeb66ba916d4bef06a80ead5c65065e2da38c1af2478a924",
+      "bytes": 337974,
+      "derivedFrom": {
+        "masterSha256": "91b7b5c7d6e2ba0563cbc66d93f61eac1ccea6ebad7a96ff04da9c848e450738",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 5120,
+          "y": 5120,
+          "width": 1024,
+          "height": 594
+        },
+        "effectivePixels": 608256,
+        "paddingPixels": 440320
+      }
+    },
+    {
+      "row": 6,
+      "column": 7,
+      "resourcePath": "World/QdaoMaps20261102/xuanyuan-tomb-f3/xuanyuan-tomb-f3-hd4x-20261202-v004/spring/b40093c2a6e940fe5b299c7012c05e76fec069f3dd274ca95c93542e3d943579/tiles/r06_c07",
+      "sha256": "88478f5efb4f0a7c8c4e83b7ef18bb0e5bb5ad1d56d9dd5a18ad9dbef737653c",
+      "bytes": 4144,
+      "derivedFrom": {
+        "masterSha256": "91b7b5c7d6e2ba0563cbc66d93f61eac1ccea6ebad7a96ff04da9c848e450738",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 6144,
+          "y": 5120,
+          "width": 1024,
+          "height": 594
+        },
+        "effectivePixels": 608256,
+        "paddingPixels": 440320
+      }
+    },
+    {
+      "row": 6,
+      "column": 8,
+      "resourcePath": "World/QdaoMaps20261102/xuanyuan-tomb-f3/xuanyuan-tomb-f3-hd4x-20261202-v004/spring/b40093c2a6e940fe5b299c7012c05e76fec069f3dd274ca95c93542e3d943579/tiles/r06_c08",
+      "sha256": "88478f5efb4f0a7c8c4e83b7ef18bb0e5bb5ad1d56d9dd5a18ad9dbef737653c",
+      "bytes": 4144,
+      "derivedFrom": {
+        "masterSha256": "91b7b5c7d6e2ba0563cbc66d93f61eac1ccea6ebad7a96ff04da9c848e450738",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 7168,
+          "y": 5120,
+          "width": 1024,
+          "height": 594
+        },
+        "effectivePixels": 608256,
+        "paddingPixels": 440320
+      }
+    },
+    {
+      "row": 6,
+      "column": 9,
+      "resourcePath": "World/QdaoMaps20261102/xuanyuan-tomb-f3/xuanyuan-tomb-f3-hd4x-20261202-v004/spring/b40093c2a6e940fe5b299c7012c05e76fec069f3dd274ca95c93542e3d943579/tiles/r06_c09",
+      "sha256": "88478f5efb4f0a7c8c4e83b7ef18bb0e5bb5ad1d56d9dd5a18ad9dbef737653c",
+      "bytes": 4144,
+      "derivedFrom": {
+        "masterSha256": "91b7b5c7d6e2ba0563cbc66d93f61eac1ccea6ebad7a96ff04da9c848e450738",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 8192,
+          "y": 5120,
+          "width": 622,
+          "height": 594
+        },
+        "effectivePixels": 369468,
+        "paddingPixels": 679108
+      }
+    },
+    {
+      "row": 6,
+      "column": 10,
+      "resourcePath": "World/QdaoMaps20261102/xuanyuan-tomb-f3/xuanyuan-tomb-f3-hd4x-20261202-v004/spring/b40093c2a6e940fe5b299c7012c05e76fec069f3dd274ca95c93542e3d943579/tiles/r06_c10",
+      "sha256": "88478f5efb4f0a7c8c4e83b7ef18bb0e5bb5ad1d56d9dd5a18ad9dbef737653c",
+      "bytes": 4144,
+      "derivedFrom": {
+        "masterSha256": "91b7b5c7d6e2ba0563cbc66d93f61eac1ccea6ebad7a96ff04da9c848e450738",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 0,
+          "y": 5120,
+          "width": 0,
+          "height": 594
+        },
+        "effectivePixels": 0,
+        "paddingPixels": 1048576
+      }
+    }
+  ]
+}

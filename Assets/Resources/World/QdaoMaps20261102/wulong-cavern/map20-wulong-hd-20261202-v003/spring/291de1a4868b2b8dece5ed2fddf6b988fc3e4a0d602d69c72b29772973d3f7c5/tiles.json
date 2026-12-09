@@ -1,0 +1,1279 @@
+{
+  "schemaVersion": 2,
+  "deliveryStatus": "formal_runtime_tiles",
+  "hasAlpha": false,
+  "key": "wulong-cavern",
+  "sceneId": 28,
+  "revision": "map20-wulong-hd-20261202-v003",
+  "appearance": "spring",
+  "resourceRoot": "World/QdaoMaps20261102/wulong-cavern/map20-wulong-hd-20261202-v003/spring/291de1a4868b2b8dece5ed2fddf6b988fc3e4a0d602d69c72b29772973d3f7c5/",
+  "layoutSha256": "291de1a4868b2b8dece5ed2fddf6b988fc3e4a0d602d69c72b29772973d3f7c5",
+  "columns": 10,
+  "rows": 6,
+  "tilePixels": 1024,
+  "worldRect": {
+    "x": 0.0,
+    "y": 0.0,
+    "width": 160.0,
+    "height": 96.0
+  },
+  "effectiveWorldRect": {
+    "x": 0.0,
+    "y": 12.125,
+    "width": 146.78125,
+    "height": 83.875
+  },
+  "imageRect": {
+    "x": 0,
+    "y": 0,
+    "width": 9394,
+    "height": 5368
+  },
+  "referenceWidth": 4697,
+  "referenceHeight": 2684,
+  "sourceKind": "multi_source_derived_canvas",
+  "derivedCanvasSource": {
+    "artMasterPath": "designs/map20-wulong-selected-festivals-20261202-hd-v003/art/spring-89.png",
+    "artMasterSha256": "452cef7aaa15ecaecf27cc8c135940613b8a21b3d030c69f9cc6a4ffb7b0dd7a",
+    "artMasterWidth": 9394,
+    "artMasterHeight": 5368,
+    "scaledMasterPath": "designs/map20-wulong-selected-festivals-20261202-hd-v003/art/spring-89.png",
+    "scaledMasterSha256": "452cef7aaa15ecaecf27cc8c135940613b8a21b3d030c69f9cc6a4ffb7b0dd7a",
+    "scaledMasterWidth": 9394,
+    "scaledMasterHeight": 5368,
+    "generationRecords": [
+      {
+        "recordPath": "designs/map20-wulong-selected-festivals-20261202-hd-v003/provenance/prompts/01-west-wall.txt",
+        "nativeSha256": "f12600a8256b734656b8935213239e0b00d54e09123c98e00b0e377997b93e57",
+        "nativeWidth": 1254,
+        "nativeHeight": 1254
+      },
+      {
+        "recordPath": "designs/map20-wulong-selected-festivals-20261202-hd-v003/provenance/prompts/02-northwest-wall.txt",
+        "nativeSha256": "1163dcf81394bbaa9fd2ba07e2589d9db514a79d200ffa93dab6f3d08b790e3b",
+        "nativeWidth": 1254,
+        "nativeHeight": 1254
+      },
+      {
+        "recordPath": "designs/map20-wulong-selected-festivals-20261202-hd-v003/provenance/prompts/03-north-spikes.txt",
+        "nativeSha256": "7bb13c71aff00d7227746f3a0c20524f1f1648dce08df14466f0c3026d08c653",
+        "nativeWidth": 1254,
+        "nativeHeight": 1254
+      },
+      {
+        "recordPath": "designs/map20-wulong-selected-festivals-20261202-hd-v003/provenance/prompts/04-northeast-wall.txt",
+        "nativeSha256": "7dcd8a9cddcca22675daa2370405bc9c63409663a6860f5fdcd0f433667310b4",
+        "nativeWidth": 1254,
+        "nativeHeight": 1254
+      },
+      {
+        "recordPath": "designs/map20-wulong-selected-festivals-20261202-hd-v003/provenance/prompts/05-east-wall.txt",
+        "nativeSha256": "afe2524ddd19aa564e3221fdfff4ca1811ce4343455ef1a2720a69e01a4cdc6b",
+        "nativeWidth": 1254,
+        "nativeHeight": 1254
+      },
+      {
+        "recordPath": "designs/map20-wulong-selected-festivals-20261202-hd-v003/provenance/prompts/06-west-entry.txt",
+        "nativeSha256": "62fde7dc3be2f0157ad0c295db6ee36316fe2b97c0de98047e80040082fda5cb",
+        "nativeWidth": 1254,
+        "nativeHeight": 1254
+      },
+      {
+        "recordPath": "designs/map20-wulong-selected-festivals-20261202-hd-v003/provenance/prompts/07-west-pool.txt",
+        "nativeSha256": "6607f0a663b24319c317d73077b7a9a9510bd7687c2755a6524d70e36c95f14c",
+        "nativeWidth": 1254,
+        "nativeHeight": 1254
+      },
+      {
+        "recordPath": "designs/map20-wulong-selected-festivals-20261202-hd-v003/provenance/prompts/08-central-road.txt",
+        "nativeSha256": "35e70054939e074b382f286885fcad99739aad92bc747dca07948bd8c4c95e5d",
+        "nativeWidth": 1254,
+        "nativeHeight": 1254
+      },
+      {
+        "recordPath": "designs/map20-wulong-selected-festivals-20261202-hd-v003/provenance/prompts/09-east-ring.txt",
+        "nativeSha256": "ff762c2d6834bb110704bb5794ce1607f06a3a9eae5cf610cf170c6e119f1cb4",
+        "nativeWidth": 1254,
+        "nativeHeight": 1254
+      },
+      {
+        "recordPath": "designs/map20-wulong-selected-festivals-20261202-hd-v003/provenance/prompts/10-east-entrance.txt",
+        "nativeSha256": "0678639452ec09ee81c1aaafe55e5eb3940e194e86488c8122470140e869e554",
+        "nativeWidth": 1254,
+        "nativeHeight": 1254
+      },
+      {
+        "recordPath": "designs/map20-wulong-selected-festivals-20261202-hd-v003/provenance/prompts/11-southwest-cliff.txt",
+        "nativeSha256": "6c55af9c6b4fc1f17f6a53efeb4fd9a96f322ee25e54c7240b29bbdcdb3be22a",
+        "nativeWidth": 1254,
+        "nativeHeight": 1254
+      },
+      {
+        "recordPath": "designs/map20-wulong-selected-festivals-20261202-hd-v003/provenance/prompts/12-southwest-ring.txt",
+        "nativeSha256": "f80a9a886340e25170a43839c5a9620d5dad45f7fac431b71cdd496afddc42c5",
+        "nativeWidth": 1254,
+        "nativeHeight": 1254
+      },
+      {
+        "recordPath": "designs/map20-wulong-selected-festivals-20261202-hd-v003/provenance/prompts/13-south-pools.txt",
+        "nativeSha256": "d828881db59e63d34a4b603472d3d4ec97388fc32fb83ada08c0982d64427693",
+        "nativeWidth": 1254,
+        "nativeHeight": 1254
+      },
+      {
+        "recordPath": "designs/map20-wulong-selected-festivals-20261202-hd-v003/provenance/prompts/14-southeast-cliff.txt",
+        "nativeSha256": "759065d9af39436fe757f965a923900b76de2cdb9c5d6ef00482e4753f77d4cc",
+        "nativeWidth": 1254,
+        "nativeHeight": 1254
+      },
+      {
+        "recordPath": "designs/map20-wulong-selected-festivals-20261202-hd-v003/provenance/prompts/15-far-southeast.txt",
+        "nativeSha256": "2927ae59ca97f2831a714112e031fd96da5568f6265a47ef2eddc83f37e721df",
+        "nativeWidth": 1254,
+        "nativeHeight": 1254
+      }
+    ]
+  },
+  "tiles": [
+    {
+      "row": 1,
+      "column": 1,
+      "resourcePath": "World/QdaoMaps20261102/wulong-cavern/map20-wulong-hd-20261202-v003/spring/291de1a4868b2b8dece5ed2fddf6b988fc3e4a0d602d69c72b29772973d3f7c5/tiles/r01_c01",
+      "sha256": "96224b3dace150fa4c87757a8a6d244201ed7bf511703f8535359c2e3f1dbab9",
+      "bytes": 5335,
+      "derivedFrom": {
+        "masterSha256": "452cef7aaa15ecaecf27cc8c135940613b8a21b3d030c69f9cc6a4ffb7b0dd7a",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 0,
+          "y": 0,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 1,
+      "column": 2,
+      "resourcePath": "World/QdaoMaps20261102/wulong-cavern/map20-wulong-hd-20261202-v003/spring/291de1a4868b2b8dece5ed2fddf6b988fc3e4a0d602d69c72b29772973d3f7c5/tiles/r01_c02",
+      "sha256": "e6fcbd184c07b3f2db223f96aa9c60c08fc04ddd5368d12b301e3fe4a446295c",
+      "bytes": 6433,
+      "derivedFrom": {
+        "masterSha256": "452cef7aaa15ecaecf27cc8c135940613b8a21b3d030c69f9cc6a4ffb7b0dd7a",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 1024,
+          "y": 0,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 1,
+      "column": 3,
+      "resourcePath": "World/QdaoMaps20261102/wulong-cavern/map20-wulong-hd-20261202-v003/spring/291de1a4868b2b8dece5ed2fddf6b988fc3e4a0d602d69c72b29772973d3f7c5/tiles/r01_c03",
+      "sha256": "777759729887019e696bd32263ac4ade66caabe7ce52b16751a02300e1baca50",
+      "bytes": 1094557,
+      "derivedFrom": {
+        "masterSha256": "452cef7aaa15ecaecf27cc8c135940613b8a21b3d030c69f9cc6a4ffb7b0dd7a",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 2048,
+          "y": 0,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 1,
+      "column": 4,
+      "resourcePath": "World/QdaoMaps20261102/wulong-cavern/map20-wulong-hd-20261202-v003/spring/291de1a4868b2b8dece5ed2fddf6b988fc3e4a0d602d69c72b29772973d3f7c5/tiles/r01_c04",
+      "sha256": "638c4ae6a40e3afa2e07cfaefd69f295a53a52f906fdb99c0c3cdc4c0ac122be",
+      "bytes": 1345498,
+      "derivedFrom": {
+        "masterSha256": "452cef7aaa15ecaecf27cc8c135940613b8a21b3d030c69f9cc6a4ffb7b0dd7a",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 3072,
+          "y": 0,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 1,
+      "column": 5,
+      "resourcePath": "World/QdaoMaps20261102/wulong-cavern/map20-wulong-hd-20261202-v003/spring/291de1a4868b2b8dece5ed2fddf6b988fc3e4a0d602d69c72b29772973d3f7c5/tiles/r01_c05",
+      "sha256": "fa4a897e7e191a7cdb260b192ce49fbfcfe3c12516412bb6e3183187467096ac",
+      "bytes": 1438572,
+      "derivedFrom": {
+        "masterSha256": "452cef7aaa15ecaecf27cc8c135940613b8a21b3d030c69f9cc6a4ffb7b0dd7a",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 4096,
+          "y": 0,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 1,
+      "column": 6,
+      "resourcePath": "World/QdaoMaps20261102/wulong-cavern/map20-wulong-hd-20261202-v003/spring/291de1a4868b2b8dece5ed2fddf6b988fc3e4a0d602d69c72b29772973d3f7c5/tiles/r01_c06",
+      "sha256": "baa821bd1e81c9c7d90d91b861d3683fb351540eeb9ccae4e134b62f26c38324",
+      "bytes": 1406294,
+      "derivedFrom": {
+        "masterSha256": "452cef7aaa15ecaecf27cc8c135940613b8a21b3d030c69f9cc6a4ffb7b0dd7a",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 5120,
+          "y": 0,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 1,
+      "column": 7,
+      "resourcePath": "World/QdaoMaps20261102/wulong-cavern/map20-wulong-hd-20261202-v003/spring/291de1a4868b2b8dece5ed2fddf6b988fc3e4a0d602d69c72b29772973d3f7c5/tiles/r01_c07",
+      "sha256": "2b76036be40ccf15300420a7ecf97d25188167abf95ee860fc2232b9b8b9178b",
+      "bytes": 1267631,
+      "derivedFrom": {
+        "masterSha256": "452cef7aaa15ecaecf27cc8c135940613b8a21b3d030c69f9cc6a4ffb7b0dd7a",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 6144,
+          "y": 0,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 1,
+      "column": 8,
+      "resourcePath": "World/QdaoMaps20261102/wulong-cavern/map20-wulong-hd-20261202-v003/spring/291de1a4868b2b8dece5ed2fddf6b988fc3e4a0d602d69c72b29772973d3f7c5/tiles/r01_c08",
+      "sha256": "412318de3da1ede473b1331c13e652dda69469325bba141ef766a80f64bae528",
+      "bytes": 818938,
+      "derivedFrom": {
+        "masterSha256": "452cef7aaa15ecaecf27cc8c135940613b8a21b3d030c69f9cc6a4ffb7b0dd7a",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 7168,
+          "y": 0,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 1,
+      "column": 9,
+      "resourcePath": "World/QdaoMaps20261102/wulong-cavern/map20-wulong-hd-20261202-v003/spring/291de1a4868b2b8dece5ed2fddf6b988fc3e4a0d602d69c72b29772973d3f7c5/tiles/r01_c09",
+      "sha256": "89d48dcb87d347dbd4b15e6bc92a8aab31786f8b1e5bee90f07bd6964b94b834",
+      "bytes": 625702,
+      "derivedFrom": {
+        "masterSha256": "452cef7aaa15ecaecf27cc8c135940613b8a21b3d030c69f9cc6a4ffb7b0dd7a",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 8192,
+          "y": 0,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 1,
+      "column": 10,
+      "resourcePath": "World/QdaoMaps20261102/wulong-cavern/map20-wulong-hd-20261202-v003/spring/291de1a4868b2b8dece5ed2fddf6b988fc3e4a0d602d69c72b29772973d3f7c5/tiles/r01_c10",
+      "sha256": "d81cbe046d26a046779a660a09cdd138c249c67ec46e7ef8539c4773b7463574",
+      "bytes": 75802,
+      "derivedFrom": {
+        "masterSha256": "452cef7aaa15ecaecf27cc8c135940613b8a21b3d030c69f9cc6a4ffb7b0dd7a",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 9216,
+          "y": 0,
+          "width": 178,
+          "height": 1024
+        },
+        "effectivePixels": 182272,
+        "paddingPixels": 866304
+      }
+    },
+    {
+      "row": 2,
+      "column": 1,
+      "resourcePath": "World/QdaoMaps20261102/wulong-cavern/map20-wulong-hd-20261202-v003/spring/291de1a4868b2b8dece5ed2fddf6b988fc3e4a0d602d69c72b29772973d3f7c5/tiles/r02_c01",
+      "sha256": "53eb655b039146c294566f3dda0e927098e7b539fa811988d73f3a539af615af",
+      "bytes": 249276,
+      "derivedFrom": {
+        "masterSha256": "452cef7aaa15ecaecf27cc8c135940613b8a21b3d030c69f9cc6a4ffb7b0dd7a",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 0,
+          "y": 1024,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 2,
+      "column": 2,
+      "resourcePath": "World/QdaoMaps20261102/wulong-cavern/map20-wulong-hd-20261202-v003/spring/291de1a4868b2b8dece5ed2fddf6b988fc3e4a0d602d69c72b29772973d3f7c5/tiles/r02_c02",
+      "sha256": "f07aae49699e12ee46d4cdff307960ceb6a128093a7b2ef77fddd6536765474c",
+      "bytes": 926974,
+      "derivedFrom": {
+        "masterSha256": "452cef7aaa15ecaecf27cc8c135940613b8a21b3d030c69f9cc6a4ffb7b0dd7a",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 1024,
+          "y": 1024,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 2,
+      "column": 3,
+      "resourcePath": "World/QdaoMaps20261102/wulong-cavern/map20-wulong-hd-20261202-v003/spring/291de1a4868b2b8dece5ed2fddf6b988fc3e4a0d602d69c72b29772973d3f7c5/tiles/r02_c03",
+      "sha256": "012e236c0df7113f831628d0b5a265f13a0782187459d0497ace471b098bb446",
+      "bytes": 1346910,
+      "derivedFrom": {
+        "masterSha256": "452cef7aaa15ecaecf27cc8c135940613b8a21b3d030c69f9cc6a4ffb7b0dd7a",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 2048,
+          "y": 1024,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 2,
+      "column": 4,
+      "resourcePath": "World/QdaoMaps20261102/wulong-cavern/map20-wulong-hd-20261202-v003/spring/291de1a4868b2b8dece5ed2fddf6b988fc3e4a0d602d69c72b29772973d3f7c5/tiles/r02_c04",
+      "sha256": "0b8f4569d5fb18ca05c017fc18abe5173deb9656a6406129e9af63e57e3e475f",
+      "bytes": 1403779,
+      "derivedFrom": {
+        "masterSha256": "452cef7aaa15ecaecf27cc8c135940613b8a21b3d030c69f9cc6a4ffb7b0dd7a",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 3072,
+          "y": 1024,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 2,
+      "column": 5,
+      "resourcePath": "World/QdaoMaps20261102/wulong-cavern/map20-wulong-hd-20261202-v003/spring/291de1a4868b2b8dece5ed2fddf6b988fc3e4a0d602d69c72b29772973d3f7c5/tiles/r02_c05",
+      "sha256": "aee76cd5437266e84527fa4191fd276bffc0d1648a6e6d662f7b9f00390681b4",
+      "bytes": 1375261,
+      "derivedFrom": {
+        "masterSha256": "452cef7aaa15ecaecf27cc8c135940613b8a21b3d030c69f9cc6a4ffb7b0dd7a",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 4096,
+          "y": 1024,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 2,
+      "column": 6,
+      "resourcePath": "World/QdaoMaps20261102/wulong-cavern/map20-wulong-hd-20261202-v003/spring/291de1a4868b2b8dece5ed2fddf6b988fc3e4a0d602d69c72b29772973d3f7c5/tiles/r02_c06",
+      "sha256": "e3b4113246aea364ea84a0390bfbfc7306fda43b891cc4f83e90e9fa2ce3d4b8",
+      "bytes": 1388385,
+      "derivedFrom": {
+        "masterSha256": "452cef7aaa15ecaecf27cc8c135940613b8a21b3d030c69f9cc6a4ffb7b0dd7a",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 5120,
+          "y": 1024,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 2,
+      "column": 7,
+      "resourcePath": "World/QdaoMaps20261102/wulong-cavern/map20-wulong-hd-20261202-v003/spring/291de1a4868b2b8dece5ed2fddf6b988fc3e4a0d602d69c72b29772973d3f7c5/tiles/r02_c07",
+      "sha256": "9756f6799d72ade6bb57dd7e27a0623a37acfdf2b3541ed15374bf88e1242eff",
+      "bytes": 1383553,
+      "derivedFrom": {
+        "masterSha256": "452cef7aaa15ecaecf27cc8c135940613b8a21b3d030c69f9cc6a4ffb7b0dd7a",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 6144,
+          "y": 1024,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 2,
+      "column": 8,
+      "resourcePath": "World/QdaoMaps20261102/wulong-cavern/map20-wulong-hd-20261202-v003/spring/291de1a4868b2b8dece5ed2fddf6b988fc3e4a0d602d69c72b29772973d3f7c5/tiles/r02_c08",
+      "sha256": "788c9fcf3ef08d3c67b7bbcded7d461bc2a8a070dfd2ae3451c2774a149f96de",
+      "bytes": 1326433,
+      "derivedFrom": {
+        "masterSha256": "452cef7aaa15ecaecf27cc8c135940613b8a21b3d030c69f9cc6a4ffb7b0dd7a",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 7168,
+          "y": 1024,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 2,
+      "column": 9,
+      "resourcePath": "World/QdaoMaps20261102/wulong-cavern/map20-wulong-hd-20261202-v003/spring/291de1a4868b2b8dece5ed2fddf6b988fc3e4a0d602d69c72b29772973d3f7c5/tiles/r02_c09",
+      "sha256": "a3226bd462da944ed609769877790570ffbfba87571e6bdf497d7fad3f14de06",
+      "bytes": 1271564,
+      "derivedFrom": {
+        "masterSha256": "452cef7aaa15ecaecf27cc8c135940613b8a21b3d030c69f9cc6a4ffb7b0dd7a",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 8192,
+          "y": 1024,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 2,
+      "column": 10,
+      "resourcePath": "World/QdaoMaps20261102/wulong-cavern/map20-wulong-hd-20261202-v003/spring/291de1a4868b2b8dece5ed2fddf6b988fc3e4a0d602d69c72b29772973d3f7c5/tiles/r02_c10",
+      "sha256": "19d3988d7bd2aae36ee3f6edd553a3a977f3410eb8fbb20b16b16918dc109f8b",
+      "bytes": 250143,
+      "derivedFrom": {
+        "masterSha256": "452cef7aaa15ecaecf27cc8c135940613b8a21b3d030c69f9cc6a4ffb7b0dd7a",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 9216,
+          "y": 1024,
+          "width": 178,
+          "height": 1024
+        },
+        "effectivePixels": 182272,
+        "paddingPixels": 866304
+      }
+    },
+    {
+      "row": 3,
+      "column": 1,
+      "resourcePath": "World/QdaoMaps20261102/wulong-cavern/map20-wulong-hd-20261202-v003/spring/291de1a4868b2b8dece5ed2fddf6b988fc3e4a0d602d69c72b29772973d3f7c5/tiles/r03_c01",
+      "sha256": "e29e8934839b2793c0711cab3e21ccdc2e4507dc3a3cb93d762859d866036f0d",
+      "bytes": 1313769,
+      "derivedFrom": {
+        "masterSha256": "452cef7aaa15ecaecf27cc8c135940613b8a21b3d030c69f9cc6a4ffb7b0dd7a",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 0,
+          "y": 2048,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 3,
+      "column": 2,
+      "resourcePath": "World/QdaoMaps20261102/wulong-cavern/map20-wulong-hd-20261202-v003/spring/291de1a4868b2b8dece5ed2fddf6b988fc3e4a0d602d69c72b29772973d3f7c5/tiles/r03_c02",
+      "sha256": "c1bd78559d43a7253dfc7f8471a892c2c84fcf8d0929c1540fa66942b8e76e4f",
+      "bytes": 1417184,
+      "derivedFrom": {
+        "masterSha256": "452cef7aaa15ecaecf27cc8c135940613b8a21b3d030c69f9cc6a4ffb7b0dd7a",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 1024,
+          "y": 2048,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 3,
+      "column": 3,
+      "resourcePath": "World/QdaoMaps20261102/wulong-cavern/map20-wulong-hd-20261202-v003/spring/291de1a4868b2b8dece5ed2fddf6b988fc3e4a0d602d69c72b29772973d3f7c5/tiles/r03_c03",
+      "sha256": "ed798487d34ef8cca19a14ea0f6e0c1c010711d1079b1b5f43b792376e14e7ed",
+      "bytes": 1408331,
+      "derivedFrom": {
+        "masterSha256": "452cef7aaa15ecaecf27cc8c135940613b8a21b3d030c69f9cc6a4ffb7b0dd7a",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 2048,
+          "y": 2048,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 3,
+      "column": 4,
+      "resourcePath": "World/QdaoMaps20261102/wulong-cavern/map20-wulong-hd-20261202-v003/spring/291de1a4868b2b8dece5ed2fddf6b988fc3e4a0d602d69c72b29772973d3f7c5/tiles/r03_c04",
+      "sha256": "4fa243e588e97abfbcf460ee3255de0d0e9d691463ba531a6f09fede64f91ddf",
+      "bytes": 1357944,
+      "derivedFrom": {
+        "masterSha256": "452cef7aaa15ecaecf27cc8c135940613b8a21b3d030c69f9cc6a4ffb7b0dd7a",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 3072,
+          "y": 2048,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 3,
+      "column": 5,
+      "resourcePath": "World/QdaoMaps20261102/wulong-cavern/map20-wulong-hd-20261202-v003/spring/291de1a4868b2b8dece5ed2fddf6b988fc3e4a0d602d69c72b29772973d3f7c5/tiles/r03_c05",
+      "sha256": "aa3e5609488678a2c97f3d7bc5628bea3dee7cb2e7d64fa156e3b9df2b77dc92",
+      "bytes": 1422500,
+      "derivedFrom": {
+        "masterSha256": "452cef7aaa15ecaecf27cc8c135940613b8a21b3d030c69f9cc6a4ffb7b0dd7a",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 4096,
+          "y": 2048,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 3,
+      "column": 6,
+      "resourcePath": "World/QdaoMaps20261102/wulong-cavern/map20-wulong-hd-20261202-v003/spring/291de1a4868b2b8dece5ed2fddf6b988fc3e4a0d602d69c72b29772973d3f7c5/tiles/r03_c06",
+      "sha256": "c7fe5157d878d53b2ec6aca296c25c61c99cc2ad07db2aa530984fb971b4eb32",
+      "bytes": 1376387,
+      "derivedFrom": {
+        "masterSha256": "452cef7aaa15ecaecf27cc8c135940613b8a21b3d030c69f9cc6a4ffb7b0dd7a",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 5120,
+          "y": 2048,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 3,
+      "column": 7,
+      "resourcePath": "World/QdaoMaps20261102/wulong-cavern/map20-wulong-hd-20261202-v003/spring/291de1a4868b2b8dece5ed2fddf6b988fc3e4a0d602d69c72b29772973d3f7c5/tiles/r03_c07",
+      "sha256": "0c0b88f5868a17f11af0227420ba801ff5716f82a24522140ee8c35324322049",
+      "bytes": 1396627,
+      "derivedFrom": {
+        "masterSha256": "452cef7aaa15ecaecf27cc8c135940613b8a21b3d030c69f9cc6a4ffb7b0dd7a",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 6144,
+          "y": 2048,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 3,
+      "column": 8,
+      "resourcePath": "World/QdaoMaps20261102/wulong-cavern/map20-wulong-hd-20261202-v003/spring/291de1a4868b2b8dece5ed2fddf6b988fc3e4a0d602d69c72b29772973d3f7c5/tiles/r03_c08",
+      "sha256": "db54d427652096cc04182bf4cf809c24ab54b2910602b73f4b3f5f991356db99",
+      "bytes": 1403335,
+      "derivedFrom": {
+        "masterSha256": "452cef7aaa15ecaecf27cc8c135940613b8a21b3d030c69f9cc6a4ffb7b0dd7a",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 7168,
+          "y": 2048,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 3,
+      "column": 9,
+      "resourcePath": "World/QdaoMaps20261102/wulong-cavern/map20-wulong-hd-20261202-v003/spring/291de1a4868b2b8dece5ed2fddf6b988fc3e4a0d602d69c72b29772973d3f7c5/tiles/r03_c09",
+      "sha256": "9d5479c68d117c3ddf5ed9ad730967eacfb944abd576d67dda6b62ef3997664c",
+      "bytes": 1406539,
+      "derivedFrom": {
+        "masterSha256": "452cef7aaa15ecaecf27cc8c135940613b8a21b3d030c69f9cc6a4ffb7b0dd7a",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 8192,
+          "y": 2048,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 3,
+      "column": 10,
+      "resourcePath": "World/QdaoMaps20261102/wulong-cavern/map20-wulong-hd-20261202-v003/spring/291de1a4868b2b8dece5ed2fddf6b988fc3e4a0d602d69c72b29772973d3f7c5/tiles/r03_c10",
+      "sha256": "0a3493572674a26d7868b4ee1f54f8cccd1c592989948e39850aa23b171e69c8",
+      "bytes": 208462,
+      "derivedFrom": {
+        "masterSha256": "452cef7aaa15ecaecf27cc8c135940613b8a21b3d030c69f9cc6a4ffb7b0dd7a",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 9216,
+          "y": 2048,
+          "width": 178,
+          "height": 1024
+        },
+        "effectivePixels": 182272,
+        "paddingPixels": 866304
+      }
+    },
+    {
+      "row": 4,
+      "column": 1,
+      "resourcePath": "World/QdaoMaps20261102/wulong-cavern/map20-wulong-hd-20261202-v003/spring/291de1a4868b2b8dece5ed2fddf6b988fc3e4a0d602d69c72b29772973d3f7c5/tiles/r04_c01",
+      "sha256": "66c3cc70849d2c29d7355626d3b21ef3f2fa096ea5c816801dfb680bd45a63e6",
+      "bytes": 1410203,
+      "derivedFrom": {
+        "masterSha256": "452cef7aaa15ecaecf27cc8c135940613b8a21b3d030c69f9cc6a4ffb7b0dd7a",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 0,
+          "y": 3072,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 4,
+      "column": 2,
+      "resourcePath": "World/QdaoMaps20261102/wulong-cavern/map20-wulong-hd-20261202-v003/spring/291de1a4868b2b8dece5ed2fddf6b988fc3e4a0d602d69c72b29772973d3f7c5/tiles/r04_c02",
+      "sha256": "c167269cc29ec0f4d0f784288f6c61ebbdd053a4c33517234eca9ba9054ddc3b",
+      "bytes": 1396311,
+      "derivedFrom": {
+        "masterSha256": "452cef7aaa15ecaecf27cc8c135940613b8a21b3d030c69f9cc6a4ffb7b0dd7a",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 1024,
+          "y": 3072,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 4,
+      "column": 3,
+      "resourcePath": "World/QdaoMaps20261102/wulong-cavern/map20-wulong-hd-20261202-v003/spring/291de1a4868b2b8dece5ed2fddf6b988fc3e4a0d602d69c72b29772973d3f7c5/tiles/r04_c03",
+      "sha256": "a71f6870442889436fc9cd7af957c283c216f683bca60c24f6ca96714cdb0027",
+      "bytes": 1444328,
+      "derivedFrom": {
+        "masterSha256": "452cef7aaa15ecaecf27cc8c135940613b8a21b3d030c69f9cc6a4ffb7b0dd7a",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 2048,
+          "y": 3072,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 4,
+      "column": 4,
+      "resourcePath": "World/QdaoMaps20261102/wulong-cavern/map20-wulong-hd-20261202-v003/spring/291de1a4868b2b8dece5ed2fddf6b988fc3e4a0d602d69c72b29772973d3f7c5/tiles/r04_c04",
+      "sha256": "e72fabd6e05a31472b403f131f10925a2ada8bdb1430a133c137657c55ad56a1",
+      "bytes": 1333126,
+      "derivedFrom": {
+        "masterSha256": "452cef7aaa15ecaecf27cc8c135940613b8a21b3d030c69f9cc6a4ffb7b0dd7a",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 3072,
+          "y": 3072,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 4,
+      "column": 5,
+      "resourcePath": "World/QdaoMaps20261102/wulong-cavern/map20-wulong-hd-20261202-v003/spring/291de1a4868b2b8dece5ed2fddf6b988fc3e4a0d602d69c72b29772973d3f7c5/tiles/r04_c05",
+      "sha256": "d91f824c0b829852f84ed245e5af9a26b596be07dbc4d43e3d98c6d17764a2c0",
+      "bytes": 1326569,
+      "derivedFrom": {
+        "masterSha256": "452cef7aaa15ecaecf27cc8c135940613b8a21b3d030c69f9cc6a4ffb7b0dd7a",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 4096,
+          "y": 3072,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 4,
+      "column": 6,
+      "resourcePath": "World/QdaoMaps20261102/wulong-cavern/map20-wulong-hd-20261202-v003/spring/291de1a4868b2b8dece5ed2fddf6b988fc3e4a0d602d69c72b29772973d3f7c5/tiles/r04_c06",
+      "sha256": "10ab9a9e8159e39bbcdbbaa25b79f06448b22e2749d0b76f9cb007889a0ab64c",
+      "bytes": 1364909,
+      "derivedFrom": {
+        "masterSha256": "452cef7aaa15ecaecf27cc8c135940613b8a21b3d030c69f9cc6a4ffb7b0dd7a",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 5120,
+          "y": 3072,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 4,
+      "column": 7,
+      "resourcePath": "World/QdaoMaps20261102/wulong-cavern/map20-wulong-hd-20261202-v003/spring/291de1a4868b2b8dece5ed2fddf6b988fc3e4a0d602d69c72b29772973d3f7c5/tiles/r04_c07",
+      "sha256": "8a2beaea192c4522a066b2cae95e81e051b9847e80d7b6ee622788b1afbedc19",
+      "bytes": 1349226,
+      "derivedFrom": {
+        "masterSha256": "452cef7aaa15ecaecf27cc8c135940613b8a21b3d030c69f9cc6a4ffb7b0dd7a",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 6144,
+          "y": 3072,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 4,
+      "column": 8,
+      "resourcePath": "World/QdaoMaps20261102/wulong-cavern/map20-wulong-hd-20261202-v003/spring/291de1a4868b2b8dece5ed2fddf6b988fc3e4a0d602d69c72b29772973d3f7c5/tiles/r04_c08",
+      "sha256": "b86e9f7c5b7f696dc3b8e5815f097675f2fb6b5e6058fb9c0e805bd32a0ec7f1",
+      "bytes": 981586,
+      "derivedFrom": {
+        "masterSha256": "452cef7aaa15ecaecf27cc8c135940613b8a21b3d030c69f9cc6a4ffb7b0dd7a",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 7168,
+          "y": 3072,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 4,
+      "column": 9,
+      "resourcePath": "World/QdaoMaps20261102/wulong-cavern/map20-wulong-hd-20261202-v003/spring/291de1a4868b2b8dece5ed2fddf6b988fc3e4a0d602d69c72b29772973d3f7c5/tiles/r04_c09",
+      "sha256": "367ae120edccb92d7834406ed2435efc820be0cf2df93ffb04eafa3c6800800f",
+      "bytes": 165216,
+      "derivedFrom": {
+        "masterSha256": "452cef7aaa15ecaecf27cc8c135940613b8a21b3d030c69f9cc6a4ffb7b0dd7a",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 8192,
+          "y": 3072,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 4,
+      "column": 10,
+      "resourcePath": "World/QdaoMaps20261102/wulong-cavern/map20-wulong-hd-20261202-v003/spring/291de1a4868b2b8dece5ed2fddf6b988fc3e4a0d602d69c72b29772973d3f7c5/tiles/r04_c10",
+      "sha256": "96224b3dace150fa4c87757a8a6d244201ed7bf511703f8535359c2e3f1dbab9",
+      "bytes": 5335,
+      "derivedFrom": {
+        "masterSha256": "452cef7aaa15ecaecf27cc8c135940613b8a21b3d030c69f9cc6a4ffb7b0dd7a",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 9216,
+          "y": 3072,
+          "width": 178,
+          "height": 1024
+        },
+        "effectivePixels": 182272,
+        "paddingPixels": 866304
+      }
+    },
+    {
+      "row": 5,
+      "column": 1,
+      "resourcePath": "World/QdaoMaps20261102/wulong-cavern/map20-wulong-hd-20261202-v003/spring/291de1a4868b2b8dece5ed2fddf6b988fc3e4a0d602d69c72b29772973d3f7c5/tiles/r05_c01",
+      "sha256": "d1a31b19e6b29b3db0bd686cef8afd242e26bef7488e47db3f6f2b69d3948cd9",
+      "bytes": 573868,
+      "derivedFrom": {
+        "masterSha256": "452cef7aaa15ecaecf27cc8c135940613b8a21b3d030c69f9cc6a4ffb7b0dd7a",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 0,
+          "y": 4096,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 5,
+      "column": 2,
+      "resourcePath": "World/QdaoMaps20261102/wulong-cavern/map20-wulong-hd-20261202-v003/spring/291de1a4868b2b8dece5ed2fddf6b988fc3e4a0d602d69c72b29772973d3f7c5/tiles/r05_c02",
+      "sha256": "4e111b7c54aeb5035e5b19fa69c9d447dccf8221c77d790ca45abe79819585b7",
+      "bytes": 1428267,
+      "derivedFrom": {
+        "masterSha256": "452cef7aaa15ecaecf27cc8c135940613b8a21b3d030c69f9cc6a4ffb7b0dd7a",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 1024,
+          "y": 4096,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 5,
+      "column": 3,
+      "resourcePath": "World/QdaoMaps20261102/wulong-cavern/map20-wulong-hd-20261202-v003/spring/291de1a4868b2b8dece5ed2fddf6b988fc3e4a0d602d69c72b29772973d3f7c5/tiles/r05_c03",
+      "sha256": "d83d822be4ecb26c87688c3e4bd2204c3e1f58191b55fae772245c2c802802b0",
+      "bytes": 1466553,
+      "derivedFrom": {
+        "masterSha256": "452cef7aaa15ecaecf27cc8c135940613b8a21b3d030c69f9cc6a4ffb7b0dd7a",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 2048,
+          "y": 4096,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 5,
+      "column": 4,
+      "resourcePath": "World/QdaoMaps20261102/wulong-cavern/map20-wulong-hd-20261202-v003/spring/291de1a4868b2b8dece5ed2fddf6b988fc3e4a0d602d69c72b29772973d3f7c5/tiles/r05_c04",
+      "sha256": "2532f7eb56980d65467e7fda22bed86e7d77497a0734f8a0a8b6838abbbc1352",
+      "bytes": 1412348,
+      "derivedFrom": {
+        "masterSha256": "452cef7aaa15ecaecf27cc8c135940613b8a21b3d030c69f9cc6a4ffb7b0dd7a",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 3072,
+          "y": 4096,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 5,
+      "column": 5,
+      "resourcePath": "World/QdaoMaps20261102/wulong-cavern/map20-wulong-hd-20261202-v003/spring/291de1a4868b2b8dece5ed2fddf6b988fc3e4a0d602d69c72b29772973d3f7c5/tiles/r05_c05",
+      "sha256": "46823e2f628934bd197d452bcc230373233666770ef62a4cd31249368ad9bbad",
+      "bytes": 1369820,
+      "derivedFrom": {
+        "masterSha256": "452cef7aaa15ecaecf27cc8c135940613b8a21b3d030c69f9cc6a4ffb7b0dd7a",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 4096,
+          "y": 4096,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 5,
+      "column": 6,
+      "resourcePath": "World/QdaoMaps20261102/wulong-cavern/map20-wulong-hd-20261202-v003/spring/291de1a4868b2b8dece5ed2fddf6b988fc3e4a0d602d69c72b29772973d3f7c5/tiles/r05_c06",
+      "sha256": "fbadc86101da281cfc36ef20422e53212b8b6338fc04c8c6f04531dda355b033",
+      "bytes": 1122309,
+      "derivedFrom": {
+        "masterSha256": "452cef7aaa15ecaecf27cc8c135940613b8a21b3d030c69f9cc6a4ffb7b0dd7a",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 5120,
+          "y": 4096,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 5,
+      "column": 7,
+      "resourcePath": "World/QdaoMaps20261102/wulong-cavern/map20-wulong-hd-20261202-v003/spring/291de1a4868b2b8dece5ed2fddf6b988fc3e4a0d602d69c72b29772973d3f7c5/tiles/r05_c07",
+      "sha256": "2c979efbe5c98067916f00feb95d1c96031c989419401ca76b6bebc9491035af",
+      "bytes": 476925,
+      "derivedFrom": {
+        "masterSha256": "452cef7aaa15ecaecf27cc8c135940613b8a21b3d030c69f9cc6a4ffb7b0dd7a",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 6144,
+          "y": 4096,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 5,
+      "column": 8,
+      "resourcePath": "World/QdaoMaps20261102/wulong-cavern/map20-wulong-hd-20261202-v003/spring/291de1a4868b2b8dece5ed2fddf6b988fc3e4a0d602d69c72b29772973d3f7c5/tiles/r05_c08",
+      "sha256": "96224b3dace150fa4c87757a8a6d244201ed7bf511703f8535359c2e3f1dbab9",
+      "bytes": 5335,
+      "derivedFrom": {
+        "masterSha256": "452cef7aaa15ecaecf27cc8c135940613b8a21b3d030c69f9cc6a4ffb7b0dd7a",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 7168,
+          "y": 4096,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 5,
+      "column": 9,
+      "resourcePath": "World/QdaoMaps20261102/wulong-cavern/map20-wulong-hd-20261202-v003/spring/291de1a4868b2b8dece5ed2fddf6b988fc3e4a0d602d69c72b29772973d3f7c5/tiles/r05_c09",
+      "sha256": "96224b3dace150fa4c87757a8a6d244201ed7bf511703f8535359c2e3f1dbab9",
+      "bytes": 5335,
+      "derivedFrom": {
+        "masterSha256": "452cef7aaa15ecaecf27cc8c135940613b8a21b3d030c69f9cc6a4ffb7b0dd7a",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 8192,
+          "y": 4096,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 5,
+      "column": 10,
+      "resourcePath": "World/QdaoMaps20261102/wulong-cavern/map20-wulong-hd-20261202-v003/spring/291de1a4868b2b8dece5ed2fddf6b988fc3e4a0d602d69c72b29772973d3f7c5/tiles/r05_c10",
+      "sha256": "96224b3dace150fa4c87757a8a6d244201ed7bf511703f8535359c2e3f1dbab9",
+      "bytes": 5335,
+      "derivedFrom": {
+        "masterSha256": "452cef7aaa15ecaecf27cc8c135940613b8a21b3d030c69f9cc6a4ffb7b0dd7a",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 9216,
+          "y": 4096,
+          "width": 178,
+          "height": 1024
+        },
+        "effectivePixels": 182272,
+        "paddingPixels": 866304
+      }
+    },
+    {
+      "row": 6,
+      "column": 1,
+      "resourcePath": "World/QdaoMaps20261102/wulong-cavern/map20-wulong-hd-20261202-v003/spring/291de1a4868b2b8dece5ed2fddf6b988fc3e4a0d602d69c72b29772973d3f7c5/tiles/r06_c01",
+      "sha256": "65d434699e1228e9350afd7367fc9833534b7beef21dd26f2216be6776244c3d",
+      "bytes": 23286,
+      "derivedFrom": {
+        "masterSha256": "452cef7aaa15ecaecf27cc8c135940613b8a21b3d030c69f9cc6a4ffb7b0dd7a",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 0,
+          "y": 5120,
+          "width": 1024,
+          "height": 248
+        },
+        "effectivePixels": 253952,
+        "paddingPixels": 794624
+      }
+    },
+    {
+      "row": 6,
+      "column": 2,
+      "resourcePath": "World/QdaoMaps20261102/wulong-cavern/map20-wulong-hd-20261202-v003/spring/291de1a4868b2b8dece5ed2fddf6b988fc3e4a0d602d69c72b29772973d3f7c5/tiles/r06_c02",
+      "sha256": "f42a66dc5111a495dc379deba191a0d8ad5d62326a91968e0225ffe62a7d6808",
+      "bytes": 221907,
+      "derivedFrom": {
+        "masterSha256": "452cef7aaa15ecaecf27cc8c135940613b8a21b3d030c69f9cc6a4ffb7b0dd7a",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 1024,
+          "y": 5120,
+          "width": 1024,
+          "height": 248
+        },
+        "effectivePixels": 253952,
+        "paddingPixels": 794624
+      }
+    },
+    {
+      "row": 6,
+      "column": 3,
+      "resourcePath": "World/QdaoMaps20261102/wulong-cavern/map20-wulong-hd-20261202-v003/spring/291de1a4868b2b8dece5ed2fddf6b988fc3e4a0d602d69c72b29772973d3f7c5/tiles/r06_c03",
+      "sha256": "cf7be18dd3367b8a829539245a1b0874cebc9eca2dfe4b78e3c8d5d2467fd541",
+      "bytes": 123681,
+      "derivedFrom": {
+        "masterSha256": "452cef7aaa15ecaecf27cc8c135940613b8a21b3d030c69f9cc6a4ffb7b0dd7a",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 2048,
+          "y": 5120,
+          "width": 1024,
+          "height": 248
+        },
+        "effectivePixels": 253952,
+        "paddingPixels": 794624
+      }
+    },
+    {
+      "row": 6,
+      "column": 4,
+      "resourcePath": "World/QdaoMaps20261102/wulong-cavern/map20-wulong-hd-20261202-v003/spring/291de1a4868b2b8dece5ed2fddf6b988fc3e4a0d602d69c72b29772973d3f7c5/tiles/r06_c04",
+      "sha256": "b3ea2722766cf5bc1b3a77bbea26b3ac9c871cdd873ecd57290ba5a1e84fdffc",
+      "bytes": 170160,
+      "derivedFrom": {
+        "masterSha256": "452cef7aaa15ecaecf27cc8c135940613b8a21b3d030c69f9cc6a4ffb7b0dd7a",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 3072,
+          "y": 5120,
+          "width": 1024,
+          "height": 248
+        },
+        "effectivePixels": 253952,
+        "paddingPixels": 794624
+      }
+    },
+    {
+      "row": 6,
+      "column": 5,
+      "resourcePath": "World/QdaoMaps20261102/wulong-cavern/map20-wulong-hd-20261202-v003/spring/291de1a4868b2b8dece5ed2fddf6b988fc3e4a0d602d69c72b29772973d3f7c5/tiles/r06_c05",
+      "sha256": "3785f527271ebd205a01fe5a998c5f38fc3e99f561ff3fc5a0439d0ae4ecbb0f",
+      "bytes": 324579,
+      "derivedFrom": {
+        "masterSha256": "452cef7aaa15ecaecf27cc8c135940613b8a21b3d030c69f9cc6a4ffb7b0dd7a",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 4096,
+          "y": 5120,
+          "width": 1024,
+          "height": 248
+        },
+        "effectivePixels": 253952,
+        "paddingPixels": 794624
+      }
+    },
+    {
+      "row": 6,
+      "column": 6,
+      "resourcePath": "World/QdaoMaps20261102/wulong-cavern/map20-wulong-hd-20261202-v003/spring/291de1a4868b2b8dece5ed2fddf6b988fc3e4a0d602d69c72b29772973d3f7c5/tiles/r06_c06",
+      "sha256": "09c8bf86dd251d885133993ab8a2c01c72921c9db895991869f51a6c17d8fc23",
+      "bytes": 120414,
+      "derivedFrom": {
+        "masterSha256": "452cef7aaa15ecaecf27cc8c135940613b8a21b3d030c69f9cc6a4ffb7b0dd7a",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 5120,
+          "y": 5120,
+          "width": 1024,
+          "height": 248
+        },
+        "effectivePixels": 253952,
+        "paddingPixels": 794624
+      }
+    },
+    {
+      "row": 6,
+      "column": 7,
+      "resourcePath": "World/QdaoMaps20261102/wulong-cavern/map20-wulong-hd-20261202-v003/spring/291de1a4868b2b8dece5ed2fddf6b988fc3e4a0d602d69c72b29772973d3f7c5/tiles/r06_c07",
+      "sha256": "96224b3dace150fa4c87757a8a6d244201ed7bf511703f8535359c2e3f1dbab9",
+      "bytes": 5335,
+      "derivedFrom": {
+        "masterSha256": "452cef7aaa15ecaecf27cc8c135940613b8a21b3d030c69f9cc6a4ffb7b0dd7a",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 6144,
+          "y": 5120,
+          "width": 1024,
+          "height": 248
+        },
+        "effectivePixels": 253952,
+        "paddingPixels": 794624
+      }
+    },
+    {
+      "row": 6,
+      "column": 8,
+      "resourcePath": "World/QdaoMaps20261102/wulong-cavern/map20-wulong-hd-20261202-v003/spring/291de1a4868b2b8dece5ed2fddf6b988fc3e4a0d602d69c72b29772973d3f7c5/tiles/r06_c08",
+      "sha256": "96224b3dace150fa4c87757a8a6d244201ed7bf511703f8535359c2e3f1dbab9",
+      "bytes": 5335,
+      "derivedFrom": {
+        "masterSha256": "452cef7aaa15ecaecf27cc8c135940613b8a21b3d030c69f9cc6a4ffb7b0dd7a",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 7168,
+          "y": 5120,
+          "width": 1024,
+          "height": 248
+        },
+        "effectivePixels": 253952,
+        "paddingPixels": 794624
+      }
+    },
+    {
+      "row": 6,
+      "column": 9,
+      "resourcePath": "World/QdaoMaps20261102/wulong-cavern/map20-wulong-hd-20261202-v003/spring/291de1a4868b2b8dece5ed2fddf6b988fc3e4a0d602d69c72b29772973d3f7c5/tiles/r06_c09",
+      "sha256": "96224b3dace150fa4c87757a8a6d244201ed7bf511703f8535359c2e3f1dbab9",
+      "bytes": 5335,
+      "derivedFrom": {
+        "masterSha256": "452cef7aaa15ecaecf27cc8c135940613b8a21b3d030c69f9cc6a4ffb7b0dd7a",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 8192,
+          "y": 5120,
+          "width": 1024,
+          "height": 248
+        },
+        "effectivePixels": 253952,
+        "paddingPixels": 794624
+      }
+    },
+    {
+      "row": 6,
+      "column": 10,
+      "resourcePath": "World/QdaoMaps20261102/wulong-cavern/map20-wulong-hd-20261202-v003/spring/291de1a4868b2b8dece5ed2fddf6b988fc3e4a0d602d69c72b29772973d3f7c5/tiles/r06_c10",
+      "sha256": "96224b3dace150fa4c87757a8a6d244201ed7bf511703f8535359c2e3f1dbab9",
+      "bytes": 5335,
+      "derivedFrom": {
+        "masterSha256": "452cef7aaa15ecaecf27cc8c135940613b8a21b3d030c69f9cc6a4ffb7b0dd7a",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 9216,
+          "y": 5120,
+          "width": 178,
+          "height": 248
+        },
+        "effectivePixels": 44144,
+        "paddingPixels": 1004432
+      }
+    }
+  ]
+}

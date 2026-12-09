@@ -1,0 +1,1123 @@
+{
+  "schemaVersion": 2,
+  "deliveryStatus": "formal_runtime_tiles",
+  "hasAlpha": false,
+  "key": "map40140",
+  "sceneId": 40140,
+  "revision": "pc40140-hd4x-20261202",
+  "appearance": "spring",
+  "resourceRoot": "World/QdaoMaps20261102/map40140/pc40140-hd4x-20261202/spring/a12b199ccef7476cbb0fda77136a55139d22f3dd16ba3ab3da5624a716d65ec7/",
+  "layoutSha256": "a12b199ccef7476cbb0fda77136a55139d22f3dd16ba3ab3da5624a716d65ec7",
+  "columns": 9,
+  "rows": 6,
+  "tilePixels": 1024,
+  "worldRect": {
+    "x": 0.0,
+    "y": 0.0,
+    "width": 144.0,
+    "height": 96.0
+  },
+  "effectiveWorldRect": {
+    "x": 0.0,
+    "y": 4.78125,
+    "width": 134.71875,
+    "height": 91.21875
+  },
+  "imageRect": {
+    "x": 0,
+    "y": 0,
+    "width": 8622,
+    "height": 5838
+  },
+  "referenceWidth": 4311,
+  "referenceHeight": 2919,
+  "sourceKind": "multi_source_derived_canvas",
+  "derivedCanvasSource": {
+    "artMasterPath": "designs/pc40140-selected-hd4x-20261202/masters/spring-643.png",
+    "artMasterSha256": "b29f8e1d04c833c8b3f4d08f70ae520b5445dac095223ae204f061633a340a78",
+    "artMasterWidth": 8622,
+    "artMasterHeight": 5838,
+    "scaledMasterPath": "designs/pc40140-selected-hd4x-20261202/masters/spring-643.png",
+    "scaledMasterSha256": "b29f8e1d04c833c8b3f4d08f70ae520b5445dac095223ae204f061633a340a78",
+    "scaledMasterWidth": 8622,
+    "scaledMasterHeight": 5838,
+    "generationRecords": [
+      {
+        "recordPath": "designs/pc40140-selected-hd4x-20261202/records/gen-01-builtin-native.png.json",
+        "nativeSha256": "4d19bc35aafbd10f72db28ac2a8ffcb0c90133bce17b238940409aa63d2a6306",
+        "nativeWidth": 1492,
+        "nativeHeight": 1054
+      },
+      {
+        "recordPath": "designs/pc40140-selected-hd4x-20261202/records/gen-02-.work/pc40140-hd4x/regions/r3c3/native.png.json",
+        "nativeSha256": "556dd23c20a7e372a8823efc657cc6f80299b16c789346b6a9446f04003a4726",
+        "nativeWidth": 3264,
+        "nativeHeight": 2304
+      },
+      {
+        "recordPath": "designs/pc40140-selected-hd4x-20261202/records/gen-03-builtin-native.png.json",
+        "nativeSha256": "1239a2453b290ff49caef8c0423f636464e27811c8d8f08d8b5edf87039bcb24",
+        "nativeWidth": 1490,
+        "nativeHeight": 1056
+      },
+      {
+        "recordPath": "designs/pc40140-selected-hd4x-20261202/records/gen-04-builtin-native.png.json",
+        "nativeSha256": "f57ebe328a84564f222f74bd04eaac88211c5db01c285f867b86f053c7ee69ae",
+        "nativeWidth": 1489,
+        "nativeHeight": 1056
+      },
+      {
+        "recordPath": "designs/pc40140-selected-hd4x-20261202/records/gen-05-builtin-native.png.json",
+        "nativeSha256": "396bf1945edd29b972e8cf1ce8983a278a56494646ebb269a9096229ab505192",
+        "nativeWidth": 1489,
+        "nativeHeight": 1056
+      },
+      {
+        "recordPath": "designs/pc40140-selected-hd4x-20261202/records/gen-06-builtin-native.png.json",
+        "nativeSha256": "f3e0eae3f5237de1697c61747251488011a47c50dcfc7f9eee947731c3f0c63e",
+        "nativeWidth": 1489,
+        "nativeHeight": 1056
+      },
+      {
+        "recordPath": "designs/pc40140-selected-hd4x-20261202/records/gen-07-builtin-native.png.json",
+        "nativeSha256": "0f90ba9e2b6bb523d9d4445295062d87b4bd67d9007965a970ecefdfd6e51705",
+        "nativeWidth": 1512,
+        "nativeHeight": 1040
+      },
+      {
+        "recordPath": "designs/pc40140-selected-hd4x-20261202/records/gen-08-builtin-native.png.json",
+        "nativeSha256": "1600da213c0f89f38a85b3acace48d0342583e486fd2ff257d131c6d4d8cf58e",
+        "nativeWidth": 1489,
+        "nativeHeight": 1056
+      }
+    ]
+  },
+  "tiles": [
+    {
+      "row": 1,
+      "column": 1,
+      "resourcePath": "World/QdaoMaps20261102/map40140/pc40140-hd4x-20261202/spring/a12b199ccef7476cbb0fda77136a55139d22f3dd16ba3ab3da5624a716d65ec7/tiles/r01_c01",
+      "sha256": "415eb116746c523a997767e838cdc8f37110be84788092145e2e1809628dbd48",
+      "bytes": 1698276,
+      "derivedFrom": {
+        "masterSha256": "b29f8e1d04c833c8b3f4d08f70ae520b5445dac095223ae204f061633a340a78",
+        "operation": "lossless-1024-slice-from-8622x5838-hd4x-master",
+        "sourcePixelRect": {
+          "x": 0,
+          "y": 0,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 1,
+      "column": 2,
+      "resourcePath": "World/QdaoMaps20261102/map40140/pc40140-hd4x-20261202/spring/a12b199ccef7476cbb0fda77136a55139d22f3dd16ba3ab3da5624a716d65ec7/tiles/r01_c02",
+      "sha256": "558a953ddb116d8dc7bfedaccb8c09c155c407c85ee0f9e98201ea7214853670",
+      "bytes": 1670435,
+      "derivedFrom": {
+        "masterSha256": "b29f8e1d04c833c8b3f4d08f70ae520b5445dac095223ae204f061633a340a78",
+        "operation": "lossless-1024-slice-from-8622x5838-hd4x-master",
+        "sourcePixelRect": {
+          "x": 1024,
+          "y": 0,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 1,
+      "column": 3,
+      "resourcePath": "World/QdaoMaps20261102/map40140/pc40140-hd4x-20261202/spring/a12b199ccef7476cbb0fda77136a55139d22f3dd16ba3ab3da5624a716d65ec7/tiles/r01_c03",
+      "sha256": "9ab488f6412e16818879c64e9dc723dc8fa8fc3c3444a0ef3e1ca4700036bfbd",
+      "bytes": 1645984,
+      "derivedFrom": {
+        "masterSha256": "b29f8e1d04c833c8b3f4d08f70ae520b5445dac095223ae204f061633a340a78",
+        "operation": "lossless-1024-slice-from-8622x5838-hd4x-master",
+        "sourcePixelRect": {
+          "x": 2048,
+          "y": 0,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 1,
+      "column": 4,
+      "resourcePath": "World/QdaoMaps20261102/map40140/pc40140-hd4x-20261202/spring/a12b199ccef7476cbb0fda77136a55139d22f3dd16ba3ab3da5624a716d65ec7/tiles/r01_c04",
+      "sha256": "c1878e7e3b687d1d68bcb4b2e526c4e8e7635d5a6c40d9a9f1dffb13d3319094",
+      "bytes": 1616576,
+      "derivedFrom": {
+        "masterSha256": "b29f8e1d04c833c8b3f4d08f70ae520b5445dac095223ae204f061633a340a78",
+        "operation": "lossless-1024-slice-from-8622x5838-hd4x-master",
+        "sourcePixelRect": {
+          "x": 3072,
+          "y": 0,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 1,
+      "column": 5,
+      "resourcePath": "World/QdaoMaps20261102/map40140/pc40140-hd4x-20261202/spring/a12b199ccef7476cbb0fda77136a55139d22f3dd16ba3ab3da5624a716d65ec7/tiles/r01_c05",
+      "sha256": "ab2db068d9694a7ccc5f92bef7d722364440ae13b48c1cf188dbc7f396e2b022",
+      "bytes": 1609234,
+      "derivedFrom": {
+        "masterSha256": "b29f8e1d04c833c8b3f4d08f70ae520b5445dac095223ae204f061633a340a78",
+        "operation": "lossless-1024-slice-from-8622x5838-hd4x-master",
+        "sourcePixelRect": {
+          "x": 4096,
+          "y": 0,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 1,
+      "column": 6,
+      "resourcePath": "World/QdaoMaps20261102/map40140/pc40140-hd4x-20261202/spring/a12b199ccef7476cbb0fda77136a55139d22f3dd16ba3ab3da5624a716d65ec7/tiles/r01_c06",
+      "sha256": "f652be703de384d854cca91d976ef44bf79b3e691af674c4dc5dc6cd918826a5",
+      "bytes": 1870268,
+      "derivedFrom": {
+        "masterSha256": "b29f8e1d04c833c8b3f4d08f70ae520b5445dac095223ae204f061633a340a78",
+        "operation": "lossless-1024-slice-from-8622x5838-hd4x-master",
+        "sourcePixelRect": {
+          "x": 5120,
+          "y": 0,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 1,
+      "column": 7,
+      "resourcePath": "World/QdaoMaps20261102/map40140/pc40140-hd4x-20261202/spring/a12b199ccef7476cbb0fda77136a55139d22f3dd16ba3ab3da5624a716d65ec7/tiles/r01_c07",
+      "sha256": "f8f59adc160eaa653ed273a5bd5f0d293417e9a36535a39712fcb6096acaaf96",
+      "bytes": 2014968,
+      "derivedFrom": {
+        "masterSha256": "b29f8e1d04c833c8b3f4d08f70ae520b5445dac095223ae204f061633a340a78",
+        "operation": "lossless-1024-slice-from-8622x5838-hd4x-master",
+        "sourcePixelRect": {
+          "x": 6144,
+          "y": 0,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 1,
+      "column": 8,
+      "resourcePath": "World/QdaoMaps20261102/map40140/pc40140-hd4x-20261202/spring/a12b199ccef7476cbb0fda77136a55139d22f3dd16ba3ab3da5624a716d65ec7/tiles/r01_c08",
+      "sha256": "e922eeab79f87002f35ae38952e72304025e543d16a691feef6a424a3697d312",
+      "bytes": 1686141,
+      "derivedFrom": {
+        "masterSha256": "b29f8e1d04c833c8b3f4d08f70ae520b5445dac095223ae204f061633a340a78",
+        "operation": "lossless-1024-slice-from-8622x5838-hd4x-master",
+        "sourcePixelRect": {
+          "x": 7168,
+          "y": 0,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 1,
+      "column": 9,
+      "resourcePath": "World/QdaoMaps20261102/map40140/pc40140-hd4x-20261202/spring/a12b199ccef7476cbb0fda77136a55139d22f3dd16ba3ab3da5624a716d65ec7/tiles/r01_c09",
+      "sha256": "7fd2672f10c98b593f1304b072702026623855a3750cbb30eba96eebcbe90fd0",
+      "bytes": 680808,
+      "derivedFrom": {
+        "masterSha256": "b29f8e1d04c833c8b3f4d08f70ae520b5445dac095223ae204f061633a340a78",
+        "operation": "lossless-1024-slice-from-8622x5838-hd4x-master",
+        "sourcePixelRect": {
+          "x": 8192,
+          "y": 0,
+          "width": 430,
+          "height": 1024
+        },
+        "effectivePixels": 440320,
+        "paddingPixels": 608256
+      }
+    },
+    {
+      "row": 2,
+      "column": 1,
+      "resourcePath": "World/QdaoMaps20261102/map40140/pc40140-hd4x-20261202/spring/a12b199ccef7476cbb0fda77136a55139d22f3dd16ba3ab3da5624a716d65ec7/tiles/r02_c01",
+      "sha256": "8023817b5c69fc12c8e7a5e67919d93143baf0cb8e2db37bc0a4c32ccb2ccbc0",
+      "bytes": 1714055,
+      "derivedFrom": {
+        "masterSha256": "b29f8e1d04c833c8b3f4d08f70ae520b5445dac095223ae204f061633a340a78",
+        "operation": "lossless-1024-slice-from-8622x5838-hd4x-master",
+        "sourcePixelRect": {
+          "x": 0,
+          "y": 1024,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 2,
+      "column": 2,
+      "resourcePath": "World/QdaoMaps20261102/map40140/pc40140-hd4x-20261202/spring/a12b199ccef7476cbb0fda77136a55139d22f3dd16ba3ab3da5624a716d65ec7/tiles/r02_c02",
+      "sha256": "811914b70500865b9ed63f16fd0fd5d4395f25224acd568cc8e5cf72edf76941",
+      "bytes": 1782985,
+      "derivedFrom": {
+        "masterSha256": "b29f8e1d04c833c8b3f4d08f70ae520b5445dac095223ae204f061633a340a78",
+        "operation": "lossless-1024-slice-from-8622x5838-hd4x-master",
+        "sourcePixelRect": {
+          "x": 1024,
+          "y": 1024,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 2,
+      "column": 3,
+      "resourcePath": "World/QdaoMaps20261102/map40140/pc40140-hd4x-20261202/spring/a12b199ccef7476cbb0fda77136a55139d22f3dd16ba3ab3da5624a716d65ec7/tiles/r02_c03",
+      "sha256": "0e3b01eb26da126f59d92a7008b8c7ba96de7885369b06ddae694253069d52c9",
+      "bytes": 1874951,
+      "derivedFrom": {
+        "masterSha256": "b29f8e1d04c833c8b3f4d08f70ae520b5445dac095223ae204f061633a340a78",
+        "operation": "lossless-1024-slice-from-8622x5838-hd4x-master",
+        "sourcePixelRect": {
+          "x": 2048,
+          "y": 1024,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 2,
+      "column": 4,
+      "resourcePath": "World/QdaoMaps20261102/map40140/pc40140-hd4x-20261202/spring/a12b199ccef7476cbb0fda77136a55139d22f3dd16ba3ab3da5624a716d65ec7/tiles/r02_c04",
+      "sha256": "5a74f1fee27b6b0c6dd665dea6b5d43a2a88e4ed4b173626efc54dc5765116f7",
+      "bytes": 1693449,
+      "derivedFrom": {
+        "masterSha256": "b29f8e1d04c833c8b3f4d08f70ae520b5445dac095223ae204f061633a340a78",
+        "operation": "lossless-1024-slice-from-8622x5838-hd4x-master",
+        "sourcePixelRect": {
+          "x": 3072,
+          "y": 1024,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 2,
+      "column": 5,
+      "resourcePath": "World/QdaoMaps20261102/map40140/pc40140-hd4x-20261202/spring/a12b199ccef7476cbb0fda77136a55139d22f3dd16ba3ab3da5624a716d65ec7/tiles/r02_c05",
+      "sha256": "dec997fa64682f43c4bc53bfd024aed12a0717189b0ea833a6b3ea1217949f01",
+      "bytes": 1759373,
+      "derivedFrom": {
+        "masterSha256": "b29f8e1d04c833c8b3f4d08f70ae520b5445dac095223ae204f061633a340a78",
+        "operation": "lossless-1024-slice-from-8622x5838-hd4x-master",
+        "sourcePixelRect": {
+          "x": 4096,
+          "y": 1024,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 2,
+      "column": 6,
+      "resourcePath": "World/QdaoMaps20261102/map40140/pc40140-hd4x-20261202/spring/a12b199ccef7476cbb0fda77136a55139d22f3dd16ba3ab3da5624a716d65ec7/tiles/r02_c06",
+      "sha256": "d02577bf0c0d65ac625e0aad0764c5085e7f94e4886f516cca52a04f167f286c",
+      "bytes": 1707917,
+      "derivedFrom": {
+        "masterSha256": "b29f8e1d04c833c8b3f4d08f70ae520b5445dac095223ae204f061633a340a78",
+        "operation": "lossless-1024-slice-from-8622x5838-hd4x-master",
+        "sourcePixelRect": {
+          "x": 5120,
+          "y": 1024,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 2,
+      "column": 7,
+      "resourcePath": "World/QdaoMaps20261102/map40140/pc40140-hd4x-20261202/spring/a12b199ccef7476cbb0fda77136a55139d22f3dd16ba3ab3da5624a716d65ec7/tiles/r02_c07",
+      "sha256": "5681270cbdd44d7ce4391d79503014dfd63174183b12e394e95fad16b0255f5d",
+      "bytes": 1656529,
+      "derivedFrom": {
+        "masterSha256": "b29f8e1d04c833c8b3f4d08f70ae520b5445dac095223ae204f061633a340a78",
+        "operation": "lossless-1024-slice-from-8622x5838-hd4x-master",
+        "sourcePixelRect": {
+          "x": 6144,
+          "y": 1024,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 2,
+      "column": 8,
+      "resourcePath": "World/QdaoMaps20261102/map40140/pc40140-hd4x-20261202/spring/a12b199ccef7476cbb0fda77136a55139d22f3dd16ba3ab3da5624a716d65ec7/tiles/r02_c08",
+      "sha256": "3b5dad7f8f94d75db7851b4c37b3755fd8f8a657ec092858a3ab2b1911776de6",
+      "bytes": 1611502,
+      "derivedFrom": {
+        "masterSha256": "b29f8e1d04c833c8b3f4d08f70ae520b5445dac095223ae204f061633a340a78",
+        "operation": "lossless-1024-slice-from-8622x5838-hd4x-master",
+        "sourcePixelRect": {
+          "x": 7168,
+          "y": 1024,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 2,
+      "column": 9,
+      "resourcePath": "World/QdaoMaps20261102/map40140/pc40140-hd4x-20261202/spring/a12b199ccef7476cbb0fda77136a55139d22f3dd16ba3ab3da5624a716d65ec7/tiles/r02_c09",
+      "sha256": "e073d6cb643512da668df31522de49c6ac07b447350f7e9f4d604bb5e541e537",
+      "bytes": 734756,
+      "derivedFrom": {
+        "masterSha256": "b29f8e1d04c833c8b3f4d08f70ae520b5445dac095223ae204f061633a340a78",
+        "operation": "lossless-1024-slice-from-8622x5838-hd4x-master",
+        "sourcePixelRect": {
+          "x": 8192,
+          "y": 1024,
+          "width": 430,
+          "height": 1024
+        },
+        "effectivePixels": 440320,
+        "paddingPixels": 608256
+      }
+    },
+    {
+      "row": 3,
+      "column": 1,
+      "resourcePath": "World/QdaoMaps20261102/map40140/pc40140-hd4x-20261202/spring/a12b199ccef7476cbb0fda77136a55139d22f3dd16ba3ab3da5624a716d65ec7/tiles/r03_c01",
+      "sha256": "20392fc54e7c31c979591ae4a8895b7cb0a5b6abb185a7def2cb3f003ba1147c",
+      "bytes": 1541113,
+      "derivedFrom": {
+        "masterSha256": "b29f8e1d04c833c8b3f4d08f70ae520b5445dac095223ae204f061633a340a78",
+        "operation": "lossless-1024-slice-from-8622x5838-hd4x-master",
+        "sourcePixelRect": {
+          "x": 0,
+          "y": 2048,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 3,
+      "column": 2,
+      "resourcePath": "World/QdaoMaps20261102/map40140/pc40140-hd4x-20261202/spring/a12b199ccef7476cbb0fda77136a55139d22f3dd16ba3ab3da5624a716d65ec7/tiles/r03_c02",
+      "sha256": "5c01e6dc86b9d578390e07473606a4e6b22dd6f4eb5a8d14364910b301a8a845",
+      "bytes": 1578168,
+      "derivedFrom": {
+        "masterSha256": "b29f8e1d04c833c8b3f4d08f70ae520b5445dac095223ae204f061633a340a78",
+        "operation": "lossless-1024-slice-from-8622x5838-hd4x-master",
+        "sourcePixelRect": {
+          "x": 1024,
+          "y": 2048,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 3,
+      "column": 3,
+      "resourcePath": "World/QdaoMaps20261102/map40140/pc40140-hd4x-20261202/spring/a12b199ccef7476cbb0fda77136a55139d22f3dd16ba3ab3da5624a716d65ec7/tiles/r03_c03",
+      "sha256": "9477e6420401b169530d9ecca838b28e026c507f6bfd0213842589f933c33482",
+      "bytes": 1983334,
+      "derivedFrom": {
+        "masterSha256": "b29f8e1d04c833c8b3f4d08f70ae520b5445dac095223ae204f061633a340a78",
+        "operation": "lossless-1024-slice-from-8622x5838-hd4x-master",
+        "sourcePixelRect": {
+          "x": 2048,
+          "y": 2048,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 3,
+      "column": 4,
+      "resourcePath": "World/QdaoMaps20261102/map40140/pc40140-hd4x-20261202/spring/a12b199ccef7476cbb0fda77136a55139d22f3dd16ba3ab3da5624a716d65ec7/tiles/r03_c04",
+      "sha256": "6d857bd5ce1eda01065357ae41f2d1b24926d58130b4de70bae5128482294ea4",
+      "bytes": 1759646,
+      "derivedFrom": {
+        "masterSha256": "b29f8e1d04c833c8b3f4d08f70ae520b5445dac095223ae204f061633a340a78",
+        "operation": "lossless-1024-slice-from-8622x5838-hd4x-master",
+        "sourcePixelRect": {
+          "x": 3072,
+          "y": 2048,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 3,
+      "column": 5,
+      "resourcePath": "World/QdaoMaps20261102/map40140/pc40140-hd4x-20261202/spring/a12b199ccef7476cbb0fda77136a55139d22f3dd16ba3ab3da5624a716d65ec7/tiles/r03_c05",
+      "sha256": "a8d3d91bcd3bd9057f8eaa2ea5b82e6015f882fa2461ab6893b42696c920d4e2",
+      "bytes": 1745451,
+      "derivedFrom": {
+        "masterSha256": "b29f8e1d04c833c8b3f4d08f70ae520b5445dac095223ae204f061633a340a78",
+        "operation": "lossless-1024-slice-from-8622x5838-hd4x-master",
+        "sourcePixelRect": {
+          "x": 4096,
+          "y": 2048,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 3,
+      "column": 6,
+      "resourcePath": "World/QdaoMaps20261102/map40140/pc40140-hd4x-20261202/spring/a12b199ccef7476cbb0fda77136a55139d22f3dd16ba3ab3da5624a716d65ec7/tiles/r03_c06",
+      "sha256": "3f986e71b05a6756ca3e6147cb5a1a6a4d36a9a632790955173cede835cd2655",
+      "bytes": 1734977,
+      "derivedFrom": {
+        "masterSha256": "b29f8e1d04c833c8b3f4d08f70ae520b5445dac095223ae204f061633a340a78",
+        "operation": "lossless-1024-slice-from-8622x5838-hd4x-master",
+        "sourcePixelRect": {
+          "x": 5120,
+          "y": 2048,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 3,
+      "column": 7,
+      "resourcePath": "World/QdaoMaps20261102/map40140/pc40140-hd4x-20261202/spring/a12b199ccef7476cbb0fda77136a55139d22f3dd16ba3ab3da5624a716d65ec7/tiles/r03_c07",
+      "sha256": "ad06d23f839a6c9ba30fccf98016281414ba859e85f91b55f12adffdb903599f",
+      "bytes": 1722601,
+      "derivedFrom": {
+        "masterSha256": "b29f8e1d04c833c8b3f4d08f70ae520b5445dac095223ae204f061633a340a78",
+        "operation": "lossless-1024-slice-from-8622x5838-hd4x-master",
+        "sourcePixelRect": {
+          "x": 6144,
+          "y": 2048,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 3,
+      "column": 8,
+      "resourcePath": "World/QdaoMaps20261102/map40140/pc40140-hd4x-20261202/spring/a12b199ccef7476cbb0fda77136a55139d22f3dd16ba3ab3da5624a716d65ec7/tiles/r03_c08",
+      "sha256": "f2a36bfe6a29428e6da1e0aef4de830eed9201d312963a10456fb805797487c7",
+      "bytes": 1683018,
+      "derivedFrom": {
+        "masterSha256": "b29f8e1d04c833c8b3f4d08f70ae520b5445dac095223ae204f061633a340a78",
+        "operation": "lossless-1024-slice-from-8622x5838-hd4x-master",
+        "sourcePixelRect": {
+          "x": 7168,
+          "y": 2048,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 3,
+      "column": 9,
+      "resourcePath": "World/QdaoMaps20261102/map40140/pc40140-hd4x-20261202/spring/a12b199ccef7476cbb0fda77136a55139d22f3dd16ba3ab3da5624a716d65ec7/tiles/r03_c09",
+      "sha256": "dac67717aa273a3ffee0c87012780eefa317403d606d10a1214cca8f1916536c",
+      "bytes": 666207,
+      "derivedFrom": {
+        "masterSha256": "b29f8e1d04c833c8b3f4d08f70ae520b5445dac095223ae204f061633a340a78",
+        "operation": "lossless-1024-slice-from-8622x5838-hd4x-master",
+        "sourcePixelRect": {
+          "x": 8192,
+          "y": 2048,
+          "width": 430,
+          "height": 1024
+        },
+        "effectivePixels": 440320,
+        "paddingPixels": 608256
+      }
+    },
+    {
+      "row": 4,
+      "column": 1,
+      "resourcePath": "World/QdaoMaps20261102/map40140/pc40140-hd4x-20261202/spring/a12b199ccef7476cbb0fda77136a55139d22f3dd16ba3ab3da5624a716d65ec7/tiles/r04_c01",
+      "sha256": "fc65f3f6499aeb720682be96fcc6eddbb28de909608b72c6615aaf0adaf3d488",
+      "bytes": 1659941,
+      "derivedFrom": {
+        "masterSha256": "b29f8e1d04c833c8b3f4d08f70ae520b5445dac095223ae204f061633a340a78",
+        "operation": "lossless-1024-slice-from-8622x5838-hd4x-master",
+        "sourcePixelRect": {
+          "x": 0,
+          "y": 3072,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 4,
+      "column": 2,
+      "resourcePath": "World/QdaoMaps20261102/map40140/pc40140-hd4x-20261202/spring/a12b199ccef7476cbb0fda77136a55139d22f3dd16ba3ab3da5624a716d65ec7/tiles/r04_c02",
+      "sha256": "ead3a87b97959169e7b81b5589e33028e97de415496ce0feae215fb584cd088b",
+      "bytes": 1730332,
+      "derivedFrom": {
+        "masterSha256": "b29f8e1d04c833c8b3f4d08f70ae520b5445dac095223ae204f061633a340a78",
+        "operation": "lossless-1024-slice-from-8622x5838-hd4x-master",
+        "sourcePixelRect": {
+          "x": 1024,
+          "y": 3072,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 4,
+      "column": 3,
+      "resourcePath": "World/QdaoMaps20261102/map40140/pc40140-hd4x-20261202/spring/a12b199ccef7476cbb0fda77136a55139d22f3dd16ba3ab3da5624a716d65ec7/tiles/r04_c03",
+      "sha256": "4af53c7b3d391b8a3bd3c505036fc2c01061a0840b9cb58c71e3dd76280a7d0e",
+      "bytes": 1606473,
+      "derivedFrom": {
+        "masterSha256": "b29f8e1d04c833c8b3f4d08f70ae520b5445dac095223ae204f061633a340a78",
+        "operation": "lossless-1024-slice-from-8622x5838-hd4x-master",
+        "sourcePixelRect": {
+          "x": 2048,
+          "y": 3072,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 4,
+      "column": 4,
+      "resourcePath": "World/QdaoMaps20261102/map40140/pc40140-hd4x-20261202/spring/a12b199ccef7476cbb0fda77136a55139d22f3dd16ba3ab3da5624a716d65ec7/tiles/r04_c04",
+      "sha256": "0a979872bc4aa5e95baa3df656067360bd9c37d576cf77d598e41eb5ed1f3968",
+      "bytes": 1672169,
+      "derivedFrom": {
+        "masterSha256": "b29f8e1d04c833c8b3f4d08f70ae520b5445dac095223ae204f061633a340a78",
+        "operation": "lossless-1024-slice-from-8622x5838-hd4x-master",
+        "sourcePixelRect": {
+          "x": 3072,
+          "y": 3072,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 4,
+      "column": 5,
+      "resourcePath": "World/QdaoMaps20261102/map40140/pc40140-hd4x-20261202/spring/a12b199ccef7476cbb0fda77136a55139d22f3dd16ba3ab3da5624a716d65ec7/tiles/r04_c05",
+      "sha256": "faa8d1a1851b573df5a24f01d88ca09a9851a2da9a1e23415f44fc9d1e086d9e",
+      "bytes": 1626963,
+      "derivedFrom": {
+        "masterSha256": "b29f8e1d04c833c8b3f4d08f70ae520b5445dac095223ae204f061633a340a78",
+        "operation": "lossless-1024-slice-from-8622x5838-hd4x-master",
+        "sourcePixelRect": {
+          "x": 4096,
+          "y": 3072,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 4,
+      "column": 6,
+      "resourcePath": "World/QdaoMaps20261102/map40140/pc40140-hd4x-20261202/spring/a12b199ccef7476cbb0fda77136a55139d22f3dd16ba3ab3da5624a716d65ec7/tiles/r04_c06",
+      "sha256": "c6455b0d104d2072085870e49ef2599eeea5e24b053045db8d46576e94e2d557",
+      "bytes": 1695987,
+      "derivedFrom": {
+        "masterSha256": "b29f8e1d04c833c8b3f4d08f70ae520b5445dac095223ae204f061633a340a78",
+        "operation": "lossless-1024-slice-from-8622x5838-hd4x-master",
+        "sourcePixelRect": {
+          "x": 5120,
+          "y": 3072,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 4,
+      "column": 7,
+      "resourcePath": "World/QdaoMaps20261102/map40140/pc40140-hd4x-20261202/spring/a12b199ccef7476cbb0fda77136a55139d22f3dd16ba3ab3da5624a716d65ec7/tiles/r04_c07",
+      "sha256": "4174562c7477820575d8eddde042f414bbaa0508096ee1085ed450b6b282057f",
+      "bytes": 1743894,
+      "derivedFrom": {
+        "masterSha256": "b29f8e1d04c833c8b3f4d08f70ae520b5445dac095223ae204f061633a340a78",
+        "operation": "lossless-1024-slice-from-8622x5838-hd4x-master",
+        "sourcePixelRect": {
+          "x": 6144,
+          "y": 3072,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 4,
+      "column": 8,
+      "resourcePath": "World/QdaoMaps20261102/map40140/pc40140-hd4x-20261202/spring/a12b199ccef7476cbb0fda77136a55139d22f3dd16ba3ab3da5624a716d65ec7/tiles/r04_c08",
+      "sha256": "e1be633828532cb8c74654991e256a4f5011d24c9af7f0db36d5b170e3ce2491",
+      "bytes": 1597923,
+      "derivedFrom": {
+        "masterSha256": "b29f8e1d04c833c8b3f4d08f70ae520b5445dac095223ae204f061633a340a78",
+        "operation": "lossless-1024-slice-from-8622x5838-hd4x-master",
+        "sourcePixelRect": {
+          "x": 7168,
+          "y": 3072,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 4,
+      "column": 9,
+      "resourcePath": "World/QdaoMaps20261102/map40140/pc40140-hd4x-20261202/spring/a12b199ccef7476cbb0fda77136a55139d22f3dd16ba3ab3da5624a716d65ec7/tiles/r04_c09",
+      "sha256": "ef69f0becc5a3dfc6335139d95a439d76b05e94a1e7b026da447a0726884b063",
+      "bytes": 667305,
+      "derivedFrom": {
+        "masterSha256": "b29f8e1d04c833c8b3f4d08f70ae520b5445dac095223ae204f061633a340a78",
+        "operation": "lossless-1024-slice-from-8622x5838-hd4x-master",
+        "sourcePixelRect": {
+          "x": 8192,
+          "y": 3072,
+          "width": 430,
+          "height": 1024
+        },
+        "effectivePixels": 440320,
+        "paddingPixels": 608256
+      }
+    },
+    {
+      "row": 5,
+      "column": 1,
+      "resourcePath": "World/QdaoMaps20261102/map40140/pc40140-hd4x-20261202/spring/a12b199ccef7476cbb0fda77136a55139d22f3dd16ba3ab3da5624a716d65ec7/tiles/r05_c01",
+      "sha256": "ae6ddde96c9c777d679f60c3f908d94523db61095bbcc992bffe5a4bb2517e97",
+      "bytes": 1764121,
+      "derivedFrom": {
+        "masterSha256": "b29f8e1d04c833c8b3f4d08f70ae520b5445dac095223ae204f061633a340a78",
+        "operation": "lossless-1024-slice-from-8622x5838-hd4x-master",
+        "sourcePixelRect": {
+          "x": 0,
+          "y": 4096,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 5,
+      "column": 2,
+      "resourcePath": "World/QdaoMaps20261102/map40140/pc40140-hd4x-20261202/spring/a12b199ccef7476cbb0fda77136a55139d22f3dd16ba3ab3da5624a716d65ec7/tiles/r05_c02",
+      "sha256": "82c5ed21ee6c9ca18a9f16c1034baa005d802ec9329fc006260ff21eea14e065",
+      "bytes": 1698672,
+      "derivedFrom": {
+        "masterSha256": "b29f8e1d04c833c8b3f4d08f70ae520b5445dac095223ae204f061633a340a78",
+        "operation": "lossless-1024-slice-from-8622x5838-hd4x-master",
+        "sourcePixelRect": {
+          "x": 1024,
+          "y": 4096,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 5,
+      "column": 3,
+      "resourcePath": "World/QdaoMaps20261102/map40140/pc40140-hd4x-20261202/spring/a12b199ccef7476cbb0fda77136a55139d22f3dd16ba3ab3da5624a716d65ec7/tiles/r05_c03",
+      "sha256": "0589790ee962daa82895d3b3ad17daa33259e2bbdb74fb178960e6a69fe39306",
+      "bytes": 1650033,
+      "derivedFrom": {
+        "masterSha256": "b29f8e1d04c833c8b3f4d08f70ae520b5445dac095223ae204f061633a340a78",
+        "operation": "lossless-1024-slice-from-8622x5838-hd4x-master",
+        "sourcePixelRect": {
+          "x": 2048,
+          "y": 4096,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 5,
+      "column": 4,
+      "resourcePath": "World/QdaoMaps20261102/map40140/pc40140-hd4x-20261202/spring/a12b199ccef7476cbb0fda77136a55139d22f3dd16ba3ab3da5624a716d65ec7/tiles/r05_c04",
+      "sha256": "6ad21984461fa0a2d7534b67f3ab330891b176d96e7c8c8a800796ea99ff7635",
+      "bytes": 1609918,
+      "derivedFrom": {
+        "masterSha256": "b29f8e1d04c833c8b3f4d08f70ae520b5445dac095223ae204f061633a340a78",
+        "operation": "lossless-1024-slice-from-8622x5838-hd4x-master",
+        "sourcePixelRect": {
+          "x": 3072,
+          "y": 4096,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 5,
+      "column": 5,
+      "resourcePath": "World/QdaoMaps20261102/map40140/pc40140-hd4x-20261202/spring/a12b199ccef7476cbb0fda77136a55139d22f3dd16ba3ab3da5624a716d65ec7/tiles/r05_c05",
+      "sha256": "c141c31166075e60d1fcc5e9a40582a1c66c82a0c3246915dea8c6e2a3cf2ae5",
+      "bytes": 1663633,
+      "derivedFrom": {
+        "masterSha256": "b29f8e1d04c833c8b3f4d08f70ae520b5445dac095223ae204f061633a340a78",
+        "operation": "lossless-1024-slice-from-8622x5838-hd4x-master",
+        "sourcePixelRect": {
+          "x": 4096,
+          "y": 4096,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 5,
+      "column": 6,
+      "resourcePath": "World/QdaoMaps20261102/map40140/pc40140-hd4x-20261202/spring/a12b199ccef7476cbb0fda77136a55139d22f3dd16ba3ab3da5624a716d65ec7/tiles/r05_c06",
+      "sha256": "b4fbfcbfb4b1c3d90ac8512275f72cd34b9ff6b7e8868a5bce0d0ac17efaeff1",
+      "bytes": 1788955,
+      "derivedFrom": {
+        "masterSha256": "b29f8e1d04c833c8b3f4d08f70ae520b5445dac095223ae204f061633a340a78",
+        "operation": "lossless-1024-slice-from-8622x5838-hd4x-master",
+        "sourcePixelRect": {
+          "x": 5120,
+          "y": 4096,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 5,
+      "column": 7,
+      "resourcePath": "World/QdaoMaps20261102/map40140/pc40140-hd4x-20261202/spring/a12b199ccef7476cbb0fda77136a55139d22f3dd16ba3ab3da5624a716d65ec7/tiles/r05_c07",
+      "sha256": "0cdbae4ab57ef97c0cb0963dc1fe7a1f016f11ae0b1e3effc6d0ac067f000377",
+      "bytes": 1953221,
+      "derivedFrom": {
+        "masterSha256": "b29f8e1d04c833c8b3f4d08f70ae520b5445dac095223ae204f061633a340a78",
+        "operation": "lossless-1024-slice-from-8622x5838-hd4x-master",
+        "sourcePixelRect": {
+          "x": 6144,
+          "y": 4096,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 5,
+      "column": 8,
+      "resourcePath": "World/QdaoMaps20261102/map40140/pc40140-hd4x-20261202/spring/a12b199ccef7476cbb0fda77136a55139d22f3dd16ba3ab3da5624a716d65ec7/tiles/r05_c08",
+      "sha256": "0606c89222fe1579dbc0ef0d68d2e8d590f40801ab86ce8fceae69308b843839",
+      "bytes": 1929275,
+      "derivedFrom": {
+        "masterSha256": "b29f8e1d04c833c8b3f4d08f70ae520b5445dac095223ae204f061633a340a78",
+        "operation": "lossless-1024-slice-from-8622x5838-hd4x-master",
+        "sourcePixelRect": {
+          "x": 7168,
+          "y": 4096,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 5,
+      "column": 9,
+      "resourcePath": "World/QdaoMaps20261102/map40140/pc40140-hd4x-20261202/spring/a12b199ccef7476cbb0fda77136a55139d22f3dd16ba3ab3da5624a716d65ec7/tiles/r05_c09",
+      "sha256": "05a4af5e4d2f677682a8cef2810d26362f9178ffd44e1db742b8e8e488cf24f3",
+      "bytes": 839121,
+      "derivedFrom": {
+        "masterSha256": "b29f8e1d04c833c8b3f4d08f70ae520b5445dac095223ae204f061633a340a78",
+        "operation": "lossless-1024-slice-from-8622x5838-hd4x-master",
+        "sourcePixelRect": {
+          "x": 8192,
+          "y": 4096,
+          "width": 430,
+          "height": 1024
+        },
+        "effectivePixels": 440320,
+        "paddingPixels": 608256
+      }
+    },
+    {
+      "row": 6,
+      "column": 1,
+      "resourcePath": "World/QdaoMaps20261102/map40140/pc40140-hd4x-20261202/spring/a12b199ccef7476cbb0fda77136a55139d22f3dd16ba3ab3da5624a716d65ec7/tiles/r06_c01",
+      "sha256": "2f113aff132027c6ec59853b715c3d4924996324a4c5b4f48bc6113bedf179ce",
+      "bytes": 1138771,
+      "derivedFrom": {
+        "masterSha256": "b29f8e1d04c833c8b3f4d08f70ae520b5445dac095223ae204f061633a340a78",
+        "operation": "lossless-1024-slice-from-8622x5838-hd4x-master",
+        "sourcePixelRect": {
+          "x": 0,
+          "y": 5120,
+          "width": 1024,
+          "height": 718
+        },
+        "effectivePixels": 735232,
+        "paddingPixels": 313344
+      }
+    },
+    {
+      "row": 6,
+      "column": 2,
+      "resourcePath": "World/QdaoMaps20261102/map40140/pc40140-hd4x-20261202/spring/a12b199ccef7476cbb0fda77136a55139d22f3dd16ba3ab3da5624a716d65ec7/tiles/r06_c02",
+      "sha256": "8f8ba7d1c6cc8c8e2a44ae7548cd8bd9c85044f282fbeedc3ea7175d85ab9dd7",
+      "bytes": 1157949,
+      "derivedFrom": {
+        "masterSha256": "b29f8e1d04c833c8b3f4d08f70ae520b5445dac095223ae204f061633a340a78",
+        "operation": "lossless-1024-slice-from-8622x5838-hd4x-master",
+        "sourcePixelRect": {
+          "x": 1024,
+          "y": 5120,
+          "width": 1024,
+          "height": 718
+        },
+        "effectivePixels": 735232,
+        "paddingPixels": 313344
+      }
+    },
+    {
+      "row": 6,
+      "column": 3,
+      "resourcePath": "World/QdaoMaps20261102/map40140/pc40140-hd4x-20261202/spring/a12b199ccef7476cbb0fda77136a55139d22f3dd16ba3ab3da5624a716d65ec7/tiles/r06_c03",
+      "sha256": "d60127f78df8c3508f2c586a0dd3bbcf1e56b278a18735495283f1175717637b",
+      "bytes": 1012636,
+      "derivedFrom": {
+        "masterSha256": "b29f8e1d04c833c8b3f4d08f70ae520b5445dac095223ae204f061633a340a78",
+        "operation": "lossless-1024-slice-from-8622x5838-hd4x-master",
+        "sourcePixelRect": {
+          "x": 2048,
+          "y": 5120,
+          "width": 1024,
+          "height": 718
+        },
+        "effectivePixels": 735232,
+        "paddingPixels": 313344
+      }
+    },
+    {
+      "row": 6,
+      "column": 4,
+      "resourcePath": "World/QdaoMaps20261102/map40140/pc40140-hd4x-20261202/spring/a12b199ccef7476cbb0fda77136a55139d22f3dd16ba3ab3da5624a716d65ec7/tiles/r06_c04",
+      "sha256": "a2238145dd5cd7a67be4099fd05badec31f94b3b369f8fbb66ef67db03407653",
+      "bytes": 1062831,
+      "derivedFrom": {
+        "masterSha256": "b29f8e1d04c833c8b3f4d08f70ae520b5445dac095223ae204f061633a340a78",
+        "operation": "lossless-1024-slice-from-8622x5838-hd4x-master",
+        "sourcePixelRect": {
+          "x": 3072,
+          "y": 5120,
+          "width": 1024,
+          "height": 718
+        },
+        "effectivePixels": 735232,
+        "paddingPixels": 313344
+      }
+    },
+    {
+      "row": 6,
+      "column": 5,
+      "resourcePath": "World/QdaoMaps20261102/map40140/pc40140-hd4x-20261202/spring/a12b199ccef7476cbb0fda77136a55139d22f3dd16ba3ab3da5624a716d65ec7/tiles/r06_c05",
+      "sha256": "a98ffeb235ff7e2c7bcce80a9f165b0f7ea115d0b5ebffd109eb565a5db6cc3d",
+      "bytes": 1151491,
+      "derivedFrom": {
+        "masterSha256": "b29f8e1d04c833c8b3f4d08f70ae520b5445dac095223ae204f061633a340a78",
+        "operation": "lossless-1024-slice-from-8622x5838-hd4x-master",
+        "sourcePixelRect": {
+          "x": 4096,
+          "y": 5120,
+          "width": 1024,
+          "height": 718
+        },
+        "effectivePixels": 735232,
+        "paddingPixels": 313344
+      }
+    },
+    {
+      "row": 6,
+      "column": 6,
+      "resourcePath": "World/QdaoMaps20261102/map40140/pc40140-hd4x-20261202/spring/a12b199ccef7476cbb0fda77136a55139d22f3dd16ba3ab3da5624a716d65ec7/tiles/r06_c06",
+      "sha256": "c6c96a500c80cabe7bb78a9b53614b752c28ab0c22b2750518ca036d4adf8dea",
+      "bytes": 1216613,
+      "derivedFrom": {
+        "masterSha256": "b29f8e1d04c833c8b3f4d08f70ae520b5445dac095223ae204f061633a340a78",
+        "operation": "lossless-1024-slice-from-8622x5838-hd4x-master",
+        "sourcePixelRect": {
+          "x": 5120,
+          "y": 5120,
+          "width": 1024,
+          "height": 718
+        },
+        "effectivePixels": 735232,
+        "paddingPixels": 313344
+      }
+    },
+    {
+      "row": 6,
+      "column": 7,
+      "resourcePath": "World/QdaoMaps20261102/map40140/pc40140-hd4x-20261202/spring/a12b199ccef7476cbb0fda77136a55139d22f3dd16ba3ab3da5624a716d65ec7/tiles/r06_c07",
+      "sha256": "eec0ecb4e2936e4f052a05d7a3dcfdcf1c4ecc558753f0908e294a184706647d",
+      "bytes": 1340650,
+      "derivedFrom": {
+        "masterSha256": "b29f8e1d04c833c8b3f4d08f70ae520b5445dac095223ae204f061633a340a78",
+        "operation": "lossless-1024-slice-from-8622x5838-hd4x-master",
+        "sourcePixelRect": {
+          "x": 6144,
+          "y": 5120,
+          "width": 1024,
+          "height": 718
+        },
+        "effectivePixels": 735232,
+        "paddingPixels": 313344
+      }
+    },
+    {
+      "row": 6,
+      "column": 8,
+      "resourcePath": "World/QdaoMaps20261102/map40140/pc40140-hd4x-20261202/spring/a12b199ccef7476cbb0fda77136a55139d22f3dd16ba3ab3da5624a716d65ec7/tiles/r06_c08",
+      "sha256": "d2ab4dc9c4d1f36b16695d3b06c5c9c52536bcf90e97144949590da19c787cc9",
+      "bytes": 1366765,
+      "derivedFrom": {
+        "masterSha256": "b29f8e1d04c833c8b3f4d08f70ae520b5445dac095223ae204f061633a340a78",
+        "operation": "lossless-1024-slice-from-8622x5838-hd4x-master",
+        "sourcePixelRect": {
+          "x": 7168,
+          "y": 5120,
+          "width": 1024,
+          "height": 718
+        },
+        "effectivePixels": 735232,
+        "paddingPixels": 313344
+      }
+    },
+    {
+      "row": 6,
+      "column": 9,
+      "resourcePath": "World/QdaoMaps20261102/map40140/pc40140-hd4x-20261202/spring/a12b199ccef7476cbb0fda77136a55139d22f3dd16ba3ab3da5624a716d65ec7/tiles/r06_c09",
+      "sha256": "e57f774f6b1c819c704e4d6031353f3fa9f050c279da862dcd53e457f9fd6fd4",
+      "bytes": 590096,
+      "derivedFrom": {
+        "masterSha256": "b29f8e1d04c833c8b3f4d08f70ae520b5445dac095223ae204f061633a340a78",
+        "operation": "lossless-1024-slice-from-8622x5838-hd4x-master",
+        "sourcePixelRect": {
+          "x": 8192,
+          "y": 5120,
+          "width": 430,
+          "height": 718
+        },
+        "effectivePixels": 308740,
+        "paddingPixels": 739836
+      }
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 2,
+  "key": "wulong-cavern",
+  "sceneId": 28,
+  "name": "五龙窟",
+  "revision": "map20-wulong-hd-20261202-v003",
+  "appearance": "mid-autumn",
+  "resourceRoot": "World/QdaoMaps20261102/wulong-cavern/map20-wulong-hd-20261202-v003/mid-autumn/08b1d2e98ab836e05809e9c5b9ebec442dec01f0036613ad28c1f996af6f2d6f/",
+  "hasAlpha": false,
+  "clientOnly": false,
+  "authoritativeServerRegistered": true,
+  "artStatus": "formal_tiles_overview",
+  "layoutPixels": {
+    "width": 5120,
+    "height": 3072
+  },
+  "layoutSha256": "08b1d2e98ab836e05809e9c5b9ebec442dec01f0036613ad28c1f996af6f2d6f",
+  "layoutDerivation": "delivered-overview-layout",
+  "worldRect": {
+    "x": 0.0,
+    "y": 0.0,
+    "width": 160.0,
+    "height": 96.0
+  },
+  "effectiveWorldRect": {
+    "x": 0.0,
+    "y": 12.125,
+    "width": 146.78125,
+    "height": 83.875
+  },
+  "imageRect": {
+    "x": 0,
+    "y": 0,
+    "width": 9394,
+    "height": 5368
+  },
+  "referenceWidth": 4697,
+  "referenceHeight": 2684,
+  "cellSize": 0.5,
+  "walkmaskColumns": 320,
+  "walkmaskRows": 192,
+  "spawnWorld": {
+    "x": 78.0,
+    "y": 0.0,
+    "z": 56.0
+  },
+  "walkmaskSha256": "9395d982fe64ae8ee0929217fadf5bc6703c613d7ced1bd761ab05de69d6e56c",
+  "walkmaskPackedSha256": "bdbd86c293bfc00c9defe83977b3a15f0ecbb4868458b1c4ac9137bfcf81d949",
+  "maskEncoding": "base64-msb-first-row-major-top-to-bottom",
+  "walkableCellCount": 9446,
+  "sourceMasterPath": "designs/map20-wulong-selected-festivals-20261202-hd-v003/art/midautumn-86.png",
+  "sourceMasterSha256": "50d2995855bb36b2b4fd21dd77904188ed969441be5c6e5f31fe68f2848665e7",
+  "sourceMasterBytes": 60551860,
+  "runtimeEngineAcceptance": false,
+  "navigationPlanPath": "Docs/VerificationEvidence/map20-wulong-hd-20261202-v003/navigation-plan.json",
+  "navigationPlanSha256": "6a99df6407c6ced283a06986bd14f5dde4f6f7101013813d672e10d56b42f98b",
+  "sourceImageCommit": "1bd7e992cebd962d8208806c7cee8e455923c071",
+  "navigationSha256": "66ddf468f3272d1fc06251eb5ea998e0d88069a9aee2e99fa218139790774435",
+  "navigationStatus": "conservative_visible_ground"
+}

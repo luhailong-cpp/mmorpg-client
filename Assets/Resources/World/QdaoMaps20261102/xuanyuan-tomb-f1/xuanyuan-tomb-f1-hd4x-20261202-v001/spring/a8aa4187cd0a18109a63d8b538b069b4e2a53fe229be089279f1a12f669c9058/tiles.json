@@ -1,0 +1,1178 @@
+{
+  "schemaVersion": 2,
+  "deliveryStatus": "formal_runtime_tiles",
+  "hasAlpha": true,
+  "key": "xuanyuan-tomb-f1",
+  "sceneId": 10,
+  "revision": "xuanyuan-tomb-f1-hd4x-20261202-v001",
+  "appearance": "spring",
+  "resourceRoot": "World/QdaoMaps20261102/xuanyuan-tomb-f1/xuanyuan-tomb-f1-hd4x-20261202-v001/spring/a8aa4187cd0a18109a63d8b538b069b4e2a53fe229be089279f1a12f669c9058/",
+  "layoutSha256": "a8aa4187cd0a18109a63d8b538b069b4e2a53fe229be089279f1a12f669c9058",
+  "columns": 10,
+  "rows": 6,
+  "tilePixels": 1024,
+  "worldRect": {
+    "x": 0.0,
+    "y": 0.0,
+    "width": 200.0,
+    "height": 120.0
+  },
+  "effectiveWorldRect": {
+    "x": 0.0,
+    "y": 8.9453125,
+    "width": 172.9296875,
+    "height": 111.0546875
+  },
+  "imageRect": {
+    "x": 0,
+    "y": 0,
+    "width": 8854,
+    "height": 5686
+  },
+  "referenceWidth": 4427,
+  "referenceHeight": 2843,
+  "sourceMasterSha256": "a9361dc830934eb5f129b6e4712a2d60514fe2f7ca783f7af31bcea036f7b1f3",
+  "reassembledPixelSha256": "38b554c019f3b68190110b0d01a3a3e6b500c33693771839048305209e086263",
+  "tiles": [
+    {
+      "row": 1,
+      "column": 1,
+      "resourcePath": "World/QdaoMaps20261102/xuanyuan-tomb-f1/xuanyuan-tomb-f1-hd4x-20261202-v001/spring/a8aa4187cd0a18109a63d8b538b069b4e2a53fe229be089279f1a12f669c9058/tiles/r01_c01",
+      "sha256": "5be5db5faa8c38411fa9cb71780b02c92a1cc840891dff0f1f41cbb748c73e42",
+      "bytes": 24809,
+      "derivedFrom": {
+        "masterSha256": "a9361dc830934eb5f129b6e4712a2d60514fe2f7ca783f7af31bcea036f7b1f3",
+        "operation": "pad east and south with transparent black, then crop at 1:1 pixels",
+        "sourcePixelRect": {
+          "x": 0,
+          "y": 0,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 1,
+      "column": 2,
+      "resourcePath": "World/QdaoMaps20261102/xuanyuan-tomb-f1/xuanyuan-tomb-f1-hd4x-20261202-v001/spring/a8aa4187cd0a18109a63d8b538b069b4e2a53fe229be089279f1a12f669c9058/tiles/r01_c02",
+      "sha256": "2a302191a6beea34c5e92d795fc901eee3b8c92e6b35741609ec31deb76cd081",
+      "bytes": 774575,
+      "derivedFrom": {
+        "masterSha256": "a9361dc830934eb5f129b6e4712a2d60514fe2f7ca783f7af31bcea036f7b1f3",
+        "operation": "pad east and south with transparent black, then crop at 1:1 pixels",
+        "sourcePixelRect": {
+          "x": 1024,
+          "y": 0,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 1,
+      "column": 3,
+      "resourcePath": "World/QdaoMaps20261102/xuanyuan-tomb-f1/xuanyuan-tomb-f1-hd4x-20261202-v001/spring/a8aa4187cd0a18109a63d8b538b069b4e2a53fe229be089279f1a12f669c9058/tiles/r01_c03",
+      "sha256": "4e837350dbb72a767a6992000b87fb69590eb245b8edaf8f7175fa80c305806d",
+      "bytes": 1499752,
+      "derivedFrom": {
+        "masterSha256": "a9361dc830934eb5f129b6e4712a2d60514fe2f7ca783f7af31bcea036f7b1f3",
+        "operation": "pad east and south with transparent black, then crop at 1:1 pixels",
+        "sourcePixelRect": {
+          "x": 2048,
+          "y": 0,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 1,
+      "column": 4,
+      "resourcePath": "World/QdaoMaps20261102/xuanyuan-tomb-f1/xuanyuan-tomb-f1-hd4x-20261202-v001/spring/a8aa4187cd0a18109a63d8b538b069b4e2a53fe229be089279f1a12f669c9058/tiles/r01_c04",
+      "sha256": "1360cca6897955559392ab0789a3b8175c35f0f071b6f84b8f38a15f2dd53abc",
+      "bytes": 1649806,
+      "derivedFrom": {
+        "masterSha256": "a9361dc830934eb5f129b6e4712a2d60514fe2f7ca783f7af31bcea036f7b1f3",
+        "operation": "pad east and south with transparent black, then crop at 1:1 pixels",
+        "sourcePixelRect": {
+          "x": 3072,
+          "y": 0,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 1,
+      "column": 5,
+      "resourcePath": "World/QdaoMaps20261102/xuanyuan-tomb-f1/xuanyuan-tomb-f1-hd4x-20261202-v001/spring/a8aa4187cd0a18109a63d8b538b069b4e2a53fe229be089279f1a12f669c9058/tiles/r01_c05",
+      "sha256": "2594cdd7574045d99565374d36a8c9b6b42fc651e5ebc9eb27ef712b82e89156",
+      "bytes": 1568616,
+      "derivedFrom": {
+        "masterSha256": "a9361dc830934eb5f129b6e4712a2d60514fe2f7ca783f7af31bcea036f7b1f3",
+        "operation": "pad east and south with transparent black, then crop at 1:1 pixels",
+        "sourcePixelRect": {
+          "x": 4096,
+          "y": 0,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 1,
+      "column": 6,
+      "resourcePath": "World/QdaoMaps20261102/xuanyuan-tomb-f1/xuanyuan-tomb-f1-hd4x-20261202-v001/spring/a8aa4187cd0a18109a63d8b538b069b4e2a53fe229be089279f1a12f669c9058/tiles/r01_c06",
+      "sha256": "fd1665588ce291ae32d14722252b8c7f64d31c7d0b4999cc8bb8662a498b335c",
+      "bytes": 1689412,
+      "derivedFrom": {
+        "masterSha256": "a9361dc830934eb5f129b6e4712a2d60514fe2f7ca783f7af31bcea036f7b1f3",
+        "operation": "pad east and south with transparent black, then crop at 1:1 pixels",
+        "sourcePixelRect": {
+          "x": 5120,
+          "y": 0,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 1,
+      "column": 7,
+      "resourcePath": "World/QdaoMaps20261102/xuanyuan-tomb-f1/xuanyuan-tomb-f1-hd4x-20261202-v001/spring/a8aa4187cd0a18109a63d8b538b069b4e2a53fe229be089279f1a12f669c9058/tiles/r01_c07",
+      "sha256": "b04f399aabe991cfa3a1db9ead720b22fdd4e6ec342b8cda43a8717b10975adf",
+      "bytes": 1396224,
+      "derivedFrom": {
+        "masterSha256": "a9361dc830934eb5f129b6e4712a2d60514fe2f7ca783f7af31bcea036f7b1f3",
+        "operation": "pad east and south with transparent black, then crop at 1:1 pixels",
+        "sourcePixelRect": {
+          "x": 6144,
+          "y": 0,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 1,
+      "column": 8,
+      "resourcePath": "World/QdaoMaps20261102/xuanyuan-tomb-f1/xuanyuan-tomb-f1-hd4x-20261202-v001/spring/a8aa4187cd0a18109a63d8b538b069b4e2a53fe229be089279f1a12f669c9058/tiles/r01_c08",
+      "sha256": "07de791d87fa5bebde3db0001bd9d75f0d4345d1feea1045bb0f0adf24624af3",
+      "bytes": 300931,
+      "derivedFrom": {
+        "masterSha256": "a9361dc830934eb5f129b6e4712a2d60514fe2f7ca783f7af31bcea036f7b1f3",
+        "operation": "pad east and south with transparent black, then crop at 1:1 pixels",
+        "sourcePixelRect": {
+          "x": 7168,
+          "y": 0,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 1,
+      "column": 9,
+      "resourcePath": "World/QdaoMaps20261102/xuanyuan-tomb-f1/xuanyuan-tomb-f1-hd4x-20261202-v001/spring/a8aa4187cd0a18109a63d8b538b069b4e2a53fe229be089279f1a12f669c9058/tiles/r01_c09",
+      "sha256": "265149d454822c2c808720c61f5a4317c0bfda56fc96598ea7b19b6ea52c5dd1",
+      "bytes": 4144,
+      "derivedFrom": {
+        "masterSha256": "a9361dc830934eb5f129b6e4712a2d60514fe2f7ca783f7af31bcea036f7b1f3",
+        "operation": "pad east and south with transparent black, then crop at 1:1 pixels",
+        "sourcePixelRect": {
+          "x": 8192,
+          "y": 0,
+          "width": 662,
+          "height": 1024
+        },
+        "effectivePixels": 677888,
+        "paddingPixels": 370688
+      }
+    },
+    {
+      "row": 1,
+      "column": 10,
+      "resourcePath": "World/QdaoMaps20261102/xuanyuan-tomb-f1/xuanyuan-tomb-f1-hd4x-20261202-v001/spring/a8aa4187cd0a18109a63d8b538b069b4e2a53fe229be089279f1a12f669c9058/tiles/r01_c10",
+      "sha256": "265149d454822c2c808720c61f5a4317c0bfda56fc96598ea7b19b6ea52c5dd1",
+      "bytes": 4144,
+      "derivedFrom": {
+        "masterSha256": "a9361dc830934eb5f129b6e4712a2d60514fe2f7ca783f7af31bcea036f7b1f3",
+        "operation": "pad east and south with transparent black, then crop at 1:1 pixels",
+        "sourcePixelRect": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 1024
+        },
+        "effectivePixels": 0,
+        "paddingPixels": 1048576
+      }
+    },
+    {
+      "row": 2,
+      "column": 1,
+      "resourcePath": "World/QdaoMaps20261102/xuanyuan-tomb-f1/xuanyuan-tomb-f1-hd4x-20261202-v001/spring/a8aa4187cd0a18109a63d8b538b069b4e2a53fe229be089279f1a12f669c9058/tiles/r02_c01",
+      "sha256": "fffb226e883215ff38d641a81fe2fa2ae7bf4cf905de7205cf2b726ba07768e8",
+      "bytes": 1378885,
+      "derivedFrom": {
+        "masterSha256": "a9361dc830934eb5f129b6e4712a2d60514fe2f7ca783f7af31bcea036f7b1f3",
+        "operation": "pad east and south with transparent black, then crop at 1:1 pixels",
+        "sourcePixelRect": {
+          "x": 0,
+          "y": 1024,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 2,
+      "column": 2,
+      "resourcePath": "World/QdaoMaps20261102/xuanyuan-tomb-f1/xuanyuan-tomb-f1-hd4x-20261202-v001/spring/a8aa4187cd0a18109a63d8b538b069b4e2a53fe229be089279f1a12f669c9058/tiles/r02_c02",
+      "sha256": "d559bf142e5602ec3086aa3dbb485d8927290a4b447585ebfde9c19911ae16bd",
+      "bytes": 1603928,
+      "derivedFrom": {
+        "masterSha256": "a9361dc830934eb5f129b6e4712a2d60514fe2f7ca783f7af31bcea036f7b1f3",
+        "operation": "pad east and south with transparent black, then crop at 1:1 pixels",
+        "sourcePixelRect": {
+          "x": 1024,
+          "y": 1024,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 2,
+      "column": 3,
+      "resourcePath": "World/QdaoMaps20261102/xuanyuan-tomb-f1/xuanyuan-tomb-f1-hd4x-20261202-v001/spring/a8aa4187cd0a18109a63d8b538b069b4e2a53fe229be089279f1a12f669c9058/tiles/r02_c03",
+      "sha256": "0d15d6ed95b0e449ed21b93d063970c0c0e65ae0c288f6eca5012bc909de42c1",
+      "bytes": 1625375,
+      "derivedFrom": {
+        "masterSha256": "a9361dc830934eb5f129b6e4712a2d60514fe2f7ca783f7af31bcea036f7b1f3",
+        "operation": "pad east and south with transparent black, then crop at 1:1 pixels",
+        "sourcePixelRect": {
+          "x": 2048,
+          "y": 1024,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 2,
+      "column": 4,
+      "resourcePath": "World/QdaoMaps20261102/xuanyuan-tomb-f1/xuanyuan-tomb-f1-hd4x-20261202-v001/spring/a8aa4187cd0a18109a63d8b538b069b4e2a53fe229be089279f1a12f669c9058/tiles/r02_c04",
+      "sha256": "6414b4d5931167e28912930966f53e674fdad09e131a5f0eb94249bab819c4eb",
+      "bytes": 1492833,
+      "derivedFrom": {
+        "masterSha256": "a9361dc830934eb5f129b6e4712a2d60514fe2f7ca783f7af31bcea036f7b1f3",
+        "operation": "pad east and south with transparent black, then crop at 1:1 pixels",
+        "sourcePixelRect": {
+          "x": 3072,
+          "y": 1024,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 2,
+      "column": 5,
+      "resourcePath": "World/QdaoMaps20261102/xuanyuan-tomb-f1/xuanyuan-tomb-f1-hd4x-20261202-v001/spring/a8aa4187cd0a18109a63d8b538b069b4e2a53fe229be089279f1a12f669c9058/tiles/r02_c05",
+      "sha256": "3c4c3adae4f97a6bc554e8af513e248665a95ae475667d53dd8aa16baedfd802",
+      "bytes": 1523153,
+      "derivedFrom": {
+        "masterSha256": "a9361dc830934eb5f129b6e4712a2d60514fe2f7ca783f7af31bcea036f7b1f3",
+        "operation": "pad east and south with transparent black, then crop at 1:1 pixels",
+        "sourcePixelRect": {
+          "x": 4096,
+          "y": 1024,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 2,
+      "column": 6,
+      "resourcePath": "World/QdaoMaps20261102/xuanyuan-tomb-f1/xuanyuan-tomb-f1-hd4x-20261202-v001/spring/a8aa4187cd0a18109a63d8b538b069b4e2a53fe229be089279f1a12f669c9058/tiles/r02_c06",
+      "sha256": "e39cdbd87217c2180daa5404a1732a8d9501aef0036267652848a9c239106564",
+      "bytes": 1562271,
+      "derivedFrom": {
+        "masterSha256": "a9361dc830934eb5f129b6e4712a2d60514fe2f7ca783f7af31bcea036f7b1f3",
+        "operation": "pad east and south with transparent black, then crop at 1:1 pixels",
+        "sourcePixelRect": {
+          "x": 5120,
+          "y": 1024,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 2,
+      "column": 7,
+      "resourcePath": "World/QdaoMaps20261102/xuanyuan-tomb-f1/xuanyuan-tomb-f1-hd4x-20261202-v001/spring/a8aa4187cd0a18109a63d8b538b069b4e2a53fe229be089279f1a12f669c9058/tiles/r02_c07",
+      "sha256": "641be7bf75b2b5431b6a2c26f79280b5f2a4888b4fc22eb750f7b58cbc64c252",
+      "bytes": 1522338,
+      "derivedFrom": {
+        "masterSha256": "a9361dc830934eb5f129b6e4712a2d60514fe2f7ca783f7af31bcea036f7b1f3",
+        "operation": "pad east and south with transparent black, then crop at 1:1 pixels",
+        "sourcePixelRect": {
+          "x": 6144,
+          "y": 1024,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 2,
+      "column": 8,
+      "resourcePath": "World/QdaoMaps20261102/xuanyuan-tomb-f1/xuanyuan-tomb-f1-hd4x-20261202-v001/spring/a8aa4187cd0a18109a63d8b538b069b4e2a53fe229be089279f1a12f669c9058/tiles/r02_c08",
+      "sha256": "7cced2057408c29698d8204bb338a15cbae8ea5f6587ee613f5d9ea4ce5cebee",
+      "bytes": 1474394,
+      "derivedFrom": {
+        "masterSha256": "a9361dc830934eb5f129b6e4712a2d60514fe2f7ca783f7af31bcea036f7b1f3",
+        "operation": "pad east and south with transparent black, then crop at 1:1 pixels",
+        "sourcePixelRect": {
+          "x": 7168,
+          "y": 1024,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 2,
+      "column": 9,
+      "resourcePath": "World/QdaoMaps20261102/xuanyuan-tomb-f1/xuanyuan-tomb-f1-hd4x-20261202-v001/spring/a8aa4187cd0a18109a63d8b538b069b4e2a53fe229be089279f1a12f669c9058/tiles/r02_c09",
+      "sha256": "2145cdca5a4da4e35d52632079f6c39cbf3fe06d258b6ac468ad63e1b5354f79",
+      "bytes": 245893,
+      "derivedFrom": {
+        "masterSha256": "a9361dc830934eb5f129b6e4712a2d60514fe2f7ca783f7af31bcea036f7b1f3",
+        "operation": "pad east and south with transparent black, then crop at 1:1 pixels",
+        "sourcePixelRect": {
+          "x": 8192,
+          "y": 1024,
+          "width": 662,
+          "height": 1024
+        },
+        "effectivePixels": 677888,
+        "paddingPixels": 370688
+      }
+    },
+    {
+      "row": 2,
+      "column": 10,
+      "resourcePath": "World/QdaoMaps20261102/xuanyuan-tomb-f1/xuanyuan-tomb-f1-hd4x-20261202-v001/spring/a8aa4187cd0a18109a63d8b538b069b4e2a53fe229be089279f1a12f669c9058/tiles/r02_c10",
+      "sha256": "265149d454822c2c808720c61f5a4317c0bfda56fc96598ea7b19b6ea52c5dd1",
+      "bytes": 4144,
+      "derivedFrom": {
+        "masterSha256": "a9361dc830934eb5f129b6e4712a2d60514fe2f7ca783f7af31bcea036f7b1f3",
+        "operation": "pad east and south with transparent black, then crop at 1:1 pixels",
+        "sourcePixelRect": {
+          "x": 0,
+          "y": 1024,
+          "width": 0,
+          "height": 1024
+        },
+        "effectivePixels": 0,
+        "paddingPixels": 1048576
+      }
+    },
+    {
+      "row": 3,
+      "column": 1,
+      "resourcePath": "World/QdaoMaps20261102/xuanyuan-tomb-f1/xuanyuan-tomb-f1-hd4x-20261202-v001/spring/a8aa4187cd0a18109a63d8b538b069b4e2a53fe229be089279f1a12f669c9058/tiles/r03_c01",
+      "sha256": "8512fa76b4fd16efe69c4763b3f4bf242de1e9b5c907d781349319440ea2cd12",
+      "bytes": 1527934,
+      "derivedFrom": {
+        "masterSha256": "a9361dc830934eb5f129b6e4712a2d60514fe2f7ca783f7af31bcea036f7b1f3",
+        "operation": "pad east and south with transparent black, then crop at 1:1 pixels",
+        "sourcePixelRect": {
+          "x": 0,
+          "y": 2048,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 3,
+      "column": 2,
+      "resourcePath": "World/QdaoMaps20261102/xuanyuan-tomb-f1/xuanyuan-tomb-f1-hd4x-20261202-v001/spring/a8aa4187cd0a18109a63d8b538b069b4e2a53fe229be089279f1a12f669c9058/tiles/r03_c02",
+      "sha256": "310ed070d35baf9e29dbeaf30403e1b95e4bc618ef137400ec349435ca8133da",
+      "bytes": 1396132,
+      "derivedFrom": {
+        "masterSha256": "a9361dc830934eb5f129b6e4712a2d60514fe2f7ca783f7af31bcea036f7b1f3",
+        "operation": "pad east and south with transparent black, then crop at 1:1 pixels",
+        "sourcePixelRect": {
+          "x": 1024,
+          "y": 2048,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 3,
+      "column": 3,
+      "resourcePath": "World/QdaoMaps20261102/xuanyuan-tomb-f1/xuanyuan-tomb-f1-hd4x-20261202-v001/spring/a8aa4187cd0a18109a63d8b538b069b4e2a53fe229be089279f1a12f669c9058/tiles/r03_c03",
+      "sha256": "5bcb90bf61081f4ebac356b180aaf496e9f7e298974d5d324dbd8502bdd1c125",
+      "bytes": 1610811,
+      "derivedFrom": {
+        "masterSha256": "a9361dc830934eb5f129b6e4712a2d60514fe2f7ca783f7af31bcea036f7b1f3",
+        "operation": "pad east and south with transparent black, then crop at 1:1 pixels",
+        "sourcePixelRect": {
+          "x": 2048,
+          "y": 2048,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 3,
+      "column": 4,
+      "resourcePath": "World/QdaoMaps20261102/xuanyuan-tomb-f1/xuanyuan-tomb-f1-hd4x-20261202-v001/spring/a8aa4187cd0a18109a63d8b538b069b4e2a53fe229be089279f1a12f669c9058/tiles/r03_c04",
+      "sha256": "10f7f99d81ab13fa86f36bc7c12c7805137d25bddf88bc7af4de5119acdff4f7",
+      "bytes": 1514364,
+      "derivedFrom": {
+        "masterSha256": "a9361dc830934eb5f129b6e4712a2d60514fe2f7ca783f7af31bcea036f7b1f3",
+        "operation": "pad east and south with transparent black, then crop at 1:1 pixels",
+        "sourcePixelRect": {
+          "x": 3072,
+          "y": 2048,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 3,
+      "column": 5,
+      "resourcePath": "World/QdaoMaps20261102/xuanyuan-tomb-f1/xuanyuan-tomb-f1-hd4x-20261202-v001/spring/a8aa4187cd0a18109a63d8b538b069b4e2a53fe229be089279f1a12f669c9058/tiles/r03_c05",
+      "sha256": "c739bdd9332d753819c38b6619b2d859f9a075b748f142eb0cc683285a0cbbe0",
+      "bytes": 1614091,
+      "derivedFrom": {
+        "masterSha256": "a9361dc830934eb5f129b6e4712a2d60514fe2f7ca783f7af31bcea036f7b1f3",
+        "operation": "pad east and south with transparent black, then crop at 1:1 pixels",
+        "sourcePixelRect": {
+          "x": 4096,
+          "y": 2048,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 3,
+      "column": 6,
+      "resourcePath": "World/QdaoMaps20261102/xuanyuan-tomb-f1/xuanyuan-tomb-f1-hd4x-20261202-v001/spring/a8aa4187cd0a18109a63d8b538b069b4e2a53fe229be089279f1a12f669c9058/tiles/r03_c06",
+      "sha256": "a7eab86b69091fac81bde6ab597d79e6fddcede10361deff242d0268e24c4cad",
+      "bytes": 1642007,
+      "derivedFrom": {
+        "masterSha256": "a9361dc830934eb5f129b6e4712a2d60514fe2f7ca783f7af31bcea036f7b1f3",
+        "operation": "pad east and south with transparent black, then crop at 1:1 pixels",
+        "sourcePixelRect": {
+          "x": 5120,
+          "y": 2048,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 3,
+      "column": 7,
+      "resourcePath": "World/QdaoMaps20261102/xuanyuan-tomb-f1/xuanyuan-tomb-f1-hd4x-20261202-v001/spring/a8aa4187cd0a18109a63d8b538b069b4e2a53fe229be089279f1a12f669c9058/tiles/r03_c07",
+      "sha256": "7d7805a5bc1511d7102fc19f8ee1f96ac02dda91dbbaf6f0bc03e067992bb078",
+      "bytes": 1544320,
+      "derivedFrom": {
+        "masterSha256": "a9361dc830934eb5f129b6e4712a2d60514fe2f7ca783f7af31bcea036f7b1f3",
+        "operation": "pad east and south with transparent black, then crop at 1:1 pixels",
+        "sourcePixelRect": {
+          "x": 6144,
+          "y": 2048,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 3,
+      "column": 8,
+      "resourcePath": "World/QdaoMaps20261102/xuanyuan-tomb-f1/xuanyuan-tomb-f1-hd4x-20261202-v001/spring/a8aa4187cd0a18109a63d8b538b069b4e2a53fe229be089279f1a12f669c9058/tiles/r03_c08",
+      "sha256": "dc386d9ab25fd5b2c541cdf58146ce85ebf458358b51411fa72920c4ff865f9f",
+      "bytes": 1438109,
+      "derivedFrom": {
+        "masterSha256": "a9361dc830934eb5f129b6e4712a2d60514fe2f7ca783f7af31bcea036f7b1f3",
+        "operation": "pad east and south with transparent black, then crop at 1:1 pixels",
+        "sourcePixelRect": {
+          "x": 7168,
+          "y": 2048,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 3,
+      "column": 9,
+      "resourcePath": "World/QdaoMaps20261102/xuanyuan-tomb-f1/xuanyuan-tomb-f1-hd4x-20261202-v001/spring/a8aa4187cd0a18109a63d8b538b069b4e2a53fe229be089279f1a12f669c9058/tiles/r03_c09",
+      "sha256": "a04393a70fc23f785a021b44b9e68abf5daa805f28b4b9e6830ace4b332127b3",
+      "bytes": 429937,
+      "derivedFrom": {
+        "masterSha256": "a9361dc830934eb5f129b6e4712a2d60514fe2f7ca783f7af31bcea036f7b1f3",
+        "operation": "pad east and south with transparent black, then crop at 1:1 pixels",
+        "sourcePixelRect": {
+          "x": 8192,
+          "y": 2048,
+          "width": 662,
+          "height": 1024
+        },
+        "effectivePixels": 677888,
+        "paddingPixels": 370688
+      }
+    },
+    {
+      "row": 3,
+      "column": 10,
+      "resourcePath": "World/QdaoMaps20261102/xuanyuan-tomb-f1/xuanyuan-tomb-f1-hd4x-20261202-v001/spring/a8aa4187cd0a18109a63d8b538b069b4e2a53fe229be089279f1a12f669c9058/tiles/r03_c10",
+      "sha256": "265149d454822c2c808720c61f5a4317c0bfda56fc96598ea7b19b6ea52c5dd1",
+      "bytes": 4144,
+      "derivedFrom": {
+        "masterSha256": "a9361dc830934eb5f129b6e4712a2d60514fe2f7ca783f7af31bcea036f7b1f3",
+        "operation": "pad east and south with transparent black, then crop at 1:1 pixels",
+        "sourcePixelRect": {
+          "x": 0,
+          "y": 2048,
+          "width": 0,
+          "height": 1024
+        },
+        "effectivePixels": 0,
+        "paddingPixels": 1048576
+      }
+    },
+    {
+      "row": 4,
+      "column": 1,
+      "resourcePath": "World/QdaoMaps20261102/xuanyuan-tomb-f1/xuanyuan-tomb-f1-hd4x-20261202-v001/spring/a8aa4187cd0a18109a63d8b538b069b4e2a53fe229be089279f1a12f669c9058/tiles/r04_c01",
+      "sha256": "fb464e3e90b75348a88bb218254dd24630d4fe565130ffe6bee51d5b7111e757",
+      "bytes": 1241629,
+      "derivedFrom": {
+        "masterSha256": "a9361dc830934eb5f129b6e4712a2d60514fe2f7ca783f7af31bcea036f7b1f3",
+        "operation": "pad east and south with transparent black, then crop at 1:1 pixels",
+        "sourcePixelRect": {
+          "x": 0,
+          "y": 3072,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 4,
+      "column": 2,
+      "resourcePath": "World/QdaoMaps20261102/xuanyuan-tomb-f1/xuanyuan-tomb-f1-hd4x-20261202-v001/spring/a8aa4187cd0a18109a63d8b538b069b4e2a53fe229be089279f1a12f669c9058/tiles/r04_c02",
+      "sha256": "4fac89e9e6fb51589bb4637b3074fc12c9b5633893a924df09cb5eadcc102baf",
+      "bytes": 1352528,
+      "derivedFrom": {
+        "masterSha256": "a9361dc830934eb5f129b6e4712a2d60514fe2f7ca783f7af31bcea036f7b1f3",
+        "operation": "pad east and south with transparent black, then crop at 1:1 pixels",
+        "sourcePixelRect": {
+          "x": 1024,
+          "y": 3072,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 4,
+      "column": 3,
+      "resourcePath": "World/QdaoMaps20261102/xuanyuan-tomb-f1/xuanyuan-tomb-f1-hd4x-20261202-v001/spring/a8aa4187cd0a18109a63d8b538b069b4e2a53fe229be089279f1a12f669c9058/tiles/r04_c03",
+      "sha256": "474e3b8160783a6ab3e4006c2597c6a4334bea9acb57b18b587d447a6032d52f",
+      "bytes": 1305472,
+      "derivedFrom": {
+        "masterSha256": "a9361dc830934eb5f129b6e4712a2d60514fe2f7ca783f7af31bcea036f7b1f3",
+        "operation": "pad east and south with transparent black, then crop at 1:1 pixels",
+        "sourcePixelRect": {
+          "x": 2048,
+          "y": 3072,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 4,
+      "column": 4,
+      "resourcePath": "World/QdaoMaps20261102/xuanyuan-tomb-f1/xuanyuan-tomb-f1-hd4x-20261202-v001/spring/a8aa4187cd0a18109a63d8b538b069b4e2a53fe229be089279f1a12f669c9058/tiles/r04_c04",
+      "sha256": "c1fb761b816587aac3db713a19c15710dfc252c6707db05570d87fbcf8c818d1",
+      "bytes": 1511501,
+      "derivedFrom": {
+        "masterSha256": "a9361dc830934eb5f129b6e4712a2d60514fe2f7ca783f7af31bcea036f7b1f3",
+        "operation": "pad east and south with transparent black, then crop at 1:1 pixels",
+        "sourcePixelRect": {
+          "x": 3072,
+          "y": 3072,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 4,
+      "column": 5,
+      "resourcePath": "World/QdaoMaps20261102/xuanyuan-tomb-f1/xuanyuan-tomb-f1-hd4x-20261202-v001/spring/a8aa4187cd0a18109a63d8b538b069b4e2a53fe229be089279f1a12f669c9058/tiles/r04_c05",
+      "sha256": "267e9376199ce69325efd70b5651232d417d21ecabc01d8f7bf7395bc288814a",
+      "bytes": 1325579,
+      "derivedFrom": {
+        "masterSha256": "a9361dc830934eb5f129b6e4712a2d60514fe2f7ca783f7af31bcea036f7b1f3",
+        "operation": "pad east and south with transparent black, then crop at 1:1 pixels",
+        "sourcePixelRect": {
+          "x": 4096,
+          "y": 3072,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 4,
+      "column": 6,
+      "resourcePath": "World/QdaoMaps20261102/xuanyuan-tomb-f1/xuanyuan-tomb-f1-hd4x-20261202-v001/spring/a8aa4187cd0a18109a63d8b538b069b4e2a53fe229be089279f1a12f669c9058/tiles/r04_c06",
+      "sha256": "7493411546e5128475635e027ad7afb5397c88c5a3c0a542ee0e03b188227728",
+      "bytes": 1331372,
+      "derivedFrom": {
+        "masterSha256": "a9361dc830934eb5f129b6e4712a2d60514fe2f7ca783f7af31bcea036f7b1f3",
+        "operation": "pad east and south with transparent black, then crop at 1:1 pixels",
+        "sourcePixelRect": {
+          "x": 5120,
+          "y": 3072,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 4,
+      "column": 7,
+      "resourcePath": "World/QdaoMaps20261102/xuanyuan-tomb-f1/xuanyuan-tomb-f1-hd4x-20261202-v001/spring/a8aa4187cd0a18109a63d8b538b069b4e2a53fe229be089279f1a12f669c9058/tiles/r04_c07",
+      "sha256": "fb814935740370d2fec54a24c756d478abe364a7130ded9a6124b42d9c69f063",
+      "bytes": 1313229,
+      "derivedFrom": {
+        "masterSha256": "a9361dc830934eb5f129b6e4712a2d60514fe2f7ca783f7af31bcea036f7b1f3",
+        "operation": "pad east and south with transparent black, then crop at 1:1 pixels",
+        "sourcePixelRect": {
+          "x": 6144,
+          "y": 3072,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 4,
+      "column": 8,
+      "resourcePath": "World/QdaoMaps20261102/xuanyuan-tomb-f1/xuanyuan-tomb-f1-hd4x-20261202-v001/spring/a8aa4187cd0a18109a63d8b538b069b4e2a53fe229be089279f1a12f669c9058/tiles/r04_c08",
+      "sha256": "eccb0d6f0c0b159d8a3b7d80555f74de074b03710078a71d1465b4eb8595b9df",
+      "bytes": 1507875,
+      "derivedFrom": {
+        "masterSha256": "a9361dc830934eb5f129b6e4712a2d60514fe2f7ca783f7af31bcea036f7b1f3",
+        "operation": "pad east and south with transparent black, then crop at 1:1 pixels",
+        "sourcePixelRect": {
+          "x": 7168,
+          "y": 3072,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 4,
+      "column": 9,
+      "resourcePath": "World/QdaoMaps20261102/xuanyuan-tomb-f1/xuanyuan-tomb-f1-hd4x-20261202-v001/spring/a8aa4187cd0a18109a63d8b538b069b4e2a53fe229be089279f1a12f669c9058/tiles/r04_c09",
+      "sha256": "78aa59c493ec3a23ea321ff19d9058285cd27fe9de1713802a0fe6ca19b0e751",
+      "bytes": 942242,
+      "derivedFrom": {
+        "masterSha256": "a9361dc830934eb5f129b6e4712a2d60514fe2f7ca783f7af31bcea036f7b1f3",
+        "operation": "pad east and south with transparent black, then crop at 1:1 pixels",
+        "sourcePixelRect": {
+          "x": 8192,
+          "y": 3072,
+          "width": 662,
+          "height": 1024
+        },
+        "effectivePixels": 677888,
+        "paddingPixels": 370688
+      }
+    },
+    {
+      "row": 4,
+      "column": 10,
+      "resourcePath": "World/QdaoMaps20261102/xuanyuan-tomb-f1/xuanyuan-tomb-f1-hd4x-20261202-v001/spring/a8aa4187cd0a18109a63d8b538b069b4e2a53fe229be089279f1a12f669c9058/tiles/r04_c10",
+      "sha256": "265149d454822c2c808720c61f5a4317c0bfda56fc96598ea7b19b6ea52c5dd1",
+      "bytes": 4144,
+      "derivedFrom": {
+        "masterSha256": "a9361dc830934eb5f129b6e4712a2d60514fe2f7ca783f7af31bcea036f7b1f3",
+        "operation": "pad east and south with transparent black, then crop at 1:1 pixels",
+        "sourcePixelRect": {
+          "x": 0,
+          "y": 3072,
+          "width": 0,
+          "height": 1024
+        },
+        "effectivePixels": 0,
+        "paddingPixels": 1048576
+      }
+    },
+    {
+      "row": 5,
+      "column": 1,
+      "resourcePath": "World/QdaoMaps20261102/xuanyuan-tomb-f1/xuanyuan-tomb-f1-hd4x-20261202-v001/spring/a8aa4187cd0a18109a63d8b538b069b4e2a53fe229be089279f1a12f669c9058/tiles/r05_c01",
+      "sha256": "b99c87d4e68afb9e67da2edd9cea7aadbfb57350a6559f9bda4f94d990c82527",
+      "bytes": 46223,
+      "derivedFrom": {
+        "masterSha256": "a9361dc830934eb5f129b6e4712a2d60514fe2f7ca783f7af31bcea036f7b1f3",
+        "operation": "pad east and south with transparent black, then crop at 1:1 pixels",
+        "sourcePixelRect": {
+          "x": 0,
+          "y": 4096,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 5,
+      "column": 2,
+      "resourcePath": "World/QdaoMaps20261102/xuanyuan-tomb-f1/xuanyuan-tomb-f1-hd4x-20261202-v001/spring/a8aa4187cd0a18109a63d8b538b069b4e2a53fe229be089279f1a12f669c9058/tiles/r05_c02",
+      "sha256": "69128e093007a8e0287cbf7168f4a4aeba08f81b4f9cfb1adc2d022b396fae43",
+      "bytes": 545631,
+      "derivedFrom": {
+        "masterSha256": "a9361dc830934eb5f129b6e4712a2d60514fe2f7ca783f7af31bcea036f7b1f3",
+        "operation": "pad east and south with transparent black, then crop at 1:1 pixels",
+        "sourcePixelRect": {
+          "x": 1024,
+          "y": 4096,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 5,
+      "column": 3,
+      "resourcePath": "World/QdaoMaps20261102/xuanyuan-tomb-f1/xuanyuan-tomb-f1-hd4x-20261202-v001/spring/a8aa4187cd0a18109a63d8b538b069b4e2a53fe229be089279f1a12f669c9058/tiles/r05_c03",
+      "sha256": "3ff03b9745a637ce28bd3479de56851c863b5eda213c2ad97c462bcc409058c5",
+      "bytes": 1162097,
+      "derivedFrom": {
+        "masterSha256": "a9361dc830934eb5f129b6e4712a2d60514fe2f7ca783f7af31bcea036f7b1f3",
+        "operation": "pad east and south with transparent black, then crop at 1:1 pixels",
+        "sourcePixelRect": {
+          "x": 2048,
+          "y": 4096,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 5,
+      "column": 4,
+      "resourcePath": "World/QdaoMaps20261102/xuanyuan-tomb-f1/xuanyuan-tomb-f1-hd4x-20261202-v001/spring/a8aa4187cd0a18109a63d8b538b069b4e2a53fe229be089279f1a12f669c9058/tiles/r05_c04",
+      "sha256": "e525cc4a6fa700862f2421c8292e59325c60a8e10abe13873ee6e1675abf7623",
+      "bytes": 1332746,
+      "derivedFrom": {
+        "masterSha256": "a9361dc830934eb5f129b6e4712a2d60514fe2f7ca783f7af31bcea036f7b1f3",
+        "operation": "pad east and south with transparent black, then crop at 1:1 pixels",
+        "sourcePixelRect": {
+          "x": 3072,
+          "y": 4096,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 5,
+      "column": 5,
+      "resourcePath": "World/QdaoMaps20261102/xuanyuan-tomb-f1/xuanyuan-tomb-f1-hd4x-20261202-v001/spring/a8aa4187cd0a18109a63d8b538b069b4e2a53fe229be089279f1a12f669c9058/tiles/r05_c05",
+      "sha256": "50ac0e56ea8a5eeed07647cd180fde662e3233a5c5491b3dcab661cc0512f33f",
+      "bytes": 1265596,
+      "derivedFrom": {
+        "masterSha256": "a9361dc830934eb5f129b6e4712a2d60514fe2f7ca783f7af31bcea036f7b1f3",
+        "operation": "pad east and south with transparent black, then crop at 1:1 pixels",
+        "sourcePixelRect": {
+          "x": 4096,
+          "y": 4096,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 5,
+      "column": 6,
+      "resourcePath": "World/QdaoMaps20261102/xuanyuan-tomb-f1/xuanyuan-tomb-f1-hd4x-20261202-v001/spring/a8aa4187cd0a18109a63d8b538b069b4e2a53fe229be089279f1a12f669c9058/tiles/r05_c06",
+      "sha256": "4e3fa1eb03ed3bc8dafeebfb3a2e16f26e3c60f94e28b38a7df07adef88e1876",
+      "bytes": 1190294,
+      "derivedFrom": {
+        "masterSha256": "a9361dc830934eb5f129b6e4712a2d60514fe2f7ca783f7af31bcea036f7b1f3",
+        "operation": "pad east and south with transparent black, then crop at 1:1 pixels",
+        "sourcePixelRect": {
+          "x": 5120,
+          "y": 4096,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 5,
+      "column": 7,
+      "resourcePath": "World/QdaoMaps20261102/xuanyuan-tomb-f1/xuanyuan-tomb-f1-hd4x-20261202-v001/spring/a8aa4187cd0a18109a63d8b538b069b4e2a53fe229be089279f1a12f669c9058/tiles/r05_c07",
+      "sha256": "91cc9143167a3b8554c3a051beb7d2e7504e4683b71711beea91f11274f39bad",
+      "bytes": 1299996,
+      "derivedFrom": {
+        "masterSha256": "a9361dc830934eb5f129b6e4712a2d60514fe2f7ca783f7af31bcea036f7b1f3",
+        "operation": "pad east and south with transparent black, then crop at 1:1 pixels",
+        "sourcePixelRect": {
+          "x": 6144,
+          "y": 4096,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 5,
+      "column": 8,
+      "resourcePath": "World/QdaoMaps20261102/xuanyuan-tomb-f1/xuanyuan-tomb-f1-hd4x-20261202-v001/spring/a8aa4187cd0a18109a63d8b538b069b4e2a53fe229be089279f1a12f669c9058/tiles/r05_c08",
+      "sha256": "181e9fceec777d0a2013b69476e0ac511e1169aae39336fae18276217bfc7552",
+      "bytes": 1215001,
+      "derivedFrom": {
+        "masterSha256": "a9361dc830934eb5f129b6e4712a2d60514fe2f7ca783f7af31bcea036f7b1f3",
+        "operation": "pad east and south with transparent black, then crop at 1:1 pixels",
+        "sourcePixelRect": {
+          "x": 7168,
+          "y": 4096,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 5,
+      "column": 9,
+      "resourcePath": "World/QdaoMaps20261102/xuanyuan-tomb-f1/xuanyuan-tomb-f1-hd4x-20261202-v001/spring/a8aa4187cd0a18109a63d8b538b069b4e2a53fe229be089279f1a12f669c9058/tiles/r05_c09",
+      "sha256": "07492822db0b2cbe7fb5d5717ed53fdc70112ce27b415f5c3ad0f8521b6b5d6f",
+      "bytes": 613913,
+      "derivedFrom": {
+        "masterSha256": "a9361dc830934eb5f129b6e4712a2d60514fe2f7ca783f7af31bcea036f7b1f3",
+        "operation": "pad east and south with transparent black, then crop at 1:1 pixels",
+        "sourcePixelRect": {
+          "x": 8192,
+          "y": 4096,
+          "width": 662,
+          "height": 1024
+        },
+        "effectivePixels": 677888,
+        "paddingPixels": 370688
+      }
+    },
+    {
+      "row": 5,
+      "column": 10,
+      "resourcePath": "World/QdaoMaps20261102/xuanyuan-tomb-f1/xuanyuan-tomb-f1-hd4x-20261202-v001/spring/a8aa4187cd0a18109a63d8b538b069b4e2a53fe229be089279f1a12f669c9058/tiles/r05_c10",
+      "sha256": "265149d454822c2c808720c61f5a4317c0bfda56fc96598ea7b19b6ea52c5dd1",
+      "bytes": 4144,
+      "derivedFrom": {
+        "masterSha256": "a9361dc830934eb5f129b6e4712a2d60514fe2f7ca783f7af31bcea036f7b1f3",
+        "operation": "pad east and south with transparent black, then crop at 1:1 pixels",
+        "sourcePixelRect": {
+          "x": 0,
+          "y": 4096,
+          "width": 0,
+          "height": 1024
+        },
+        "effectivePixels": 0,
+        "paddingPixels": 1048576
+      }
+    },
+    {
+      "row": 6,
+      "column": 1,
+      "resourcePath": "World/QdaoMaps20261102/xuanyuan-tomb-f1/xuanyuan-tomb-f1-hd4x-20261202-v001/spring/a8aa4187cd0a18109a63d8b538b069b4e2a53fe229be089279f1a12f669c9058/tiles/r06_c01",
+      "sha256": "265149d454822c2c808720c61f5a4317c0bfda56fc96598ea7b19b6ea52c5dd1",
+      "bytes": 4144,
+      "derivedFrom": {
+        "masterSha256": "a9361dc830934eb5f129b6e4712a2d60514fe2f7ca783f7af31bcea036f7b1f3",
+        "operation": "pad east and south with transparent black, then crop at 1:1 pixels",
+        "sourcePixelRect": {
+          "x": 0,
+          "y": 5120,
+          "width": 1024,
+          "height": 566
+        },
+        "effectivePixels": 579584,
+        "paddingPixels": 468992
+      }
+    },
+    {
+      "row": 6,
+      "column": 2,
+      "resourcePath": "World/QdaoMaps20261102/xuanyuan-tomb-f1/xuanyuan-tomb-f1-hd4x-20261202-v001/spring/a8aa4187cd0a18109a63d8b538b069b4e2a53fe229be089279f1a12f669c9058/tiles/r06_c02",
+      "sha256": "265149d454822c2c808720c61f5a4317c0bfda56fc96598ea7b19b6ea52c5dd1",
+      "bytes": 4144,
+      "derivedFrom": {
+        "masterSha256": "a9361dc830934eb5f129b6e4712a2d60514fe2f7ca783f7af31bcea036f7b1f3",
+        "operation": "pad east and south with transparent black, then crop at 1:1 pixels",
+        "sourcePixelRect": {
+          "x": 1024,
+          "y": 5120,
+          "width": 1024,
+          "height": 566
+        },
+        "effectivePixels": 579584,
+        "paddingPixels": 468992
+      }
+    },
+    {
+      "row": 6,
+      "column": 3,
+      "resourcePath": "World/QdaoMaps20261102/xuanyuan-tomb-f1/xuanyuan-tomb-f1-hd4x-20261202-v001/spring/a8aa4187cd0a18109a63d8b538b069b4e2a53fe229be089279f1a12f669c9058/tiles/r06_c03",
+      "sha256": "3934ee16f894de398d7fc3280a6085704bef3701b206da1a208247bf6876e4ab",
+      "bytes": 28017,
+      "derivedFrom": {
+        "masterSha256": "a9361dc830934eb5f129b6e4712a2d60514fe2f7ca783f7af31bcea036f7b1f3",
+        "operation": "pad east and south with transparent black, then crop at 1:1 pixels",
+        "sourcePixelRect": {
+          "x": 2048,
+          "y": 5120,
+          "width": 1024,
+          "height": 566
+        },
+        "effectivePixels": 579584,
+        "paddingPixels": 468992
+      }
+    },
+    {
+      "row": 6,
+      "column": 4,
+      "resourcePath": "World/QdaoMaps20261102/xuanyuan-tomb-f1/xuanyuan-tomb-f1-hd4x-20261202-v001/spring/a8aa4187cd0a18109a63d8b538b069b4e2a53fe229be089279f1a12f669c9058/tiles/r06_c04",
+      "sha256": "69f0cf7f37a2968190c6f0a29168349301ff5f6b5ae813d12e97cd4575f36d7f",
+      "bytes": 229419,
+      "derivedFrom": {
+        "masterSha256": "a9361dc830934eb5f129b6e4712a2d60514fe2f7ca783f7af31bcea036f7b1f3",
+        "operation": "pad east and south with transparent black, then crop at 1:1 pixels",
+        "sourcePixelRect": {
+          "x": 3072,
+          "y": 5120,
+          "width": 1024,
+          "height": 566
+        },
+        "effectivePixels": 579584,
+        "paddingPixels": 468992
+      }
+    },
+    {
+      "row": 6,
+      "column": 5,
+      "resourcePath": "World/QdaoMaps20261102/xuanyuan-tomb-f1/xuanyuan-tomb-f1-hd4x-20261202-v001/spring/a8aa4187cd0a18109a63d8b538b069b4e2a53fe229be089279f1a12f669c9058/tiles/r06_c05",
+      "sha256": "b721014f51ef8a909def9734337fe6f4ac1f32518b60f3658ae1c3dee26d4fb3",
+      "bytes": 691084,
+      "derivedFrom": {
+        "masterSha256": "a9361dc830934eb5f129b6e4712a2d60514fe2f7ca783f7af31bcea036f7b1f3",
+        "operation": "pad east and south with transparent black, then crop at 1:1 pixels",
+        "sourcePixelRect": {
+          "x": 4096,
+          "y": 5120,
+          "width": 1024,
+          "height": 566
+        },
+        "effectivePixels": 579584,
+        "paddingPixels": 468992
+      }
+    },
+    {
+      "row": 6,
+      "column": 6,
+      "resourcePath": "World/QdaoMaps20261102/xuanyuan-tomb-f1/xuanyuan-tomb-f1-hd4x-20261202-v001/spring/a8aa4187cd0a18109a63d8b538b069b4e2a53fe229be089279f1a12f669c9058/tiles/r06_c06",
+      "sha256": "b2948191e93fe892ae8d6621af0084dc8c7bbdbac3e1bf630849223b21324647",
+      "bytes": 733989,
+      "derivedFrom": {
+        "masterSha256": "a9361dc830934eb5f129b6e4712a2d60514fe2f7ca783f7af31bcea036f7b1f3",
+        "operation": "pad east and south with transparent black, then crop at 1:1 pixels",
+        "sourcePixelRect": {
+          "x": 5120,
+          "y": 5120,
+          "width": 1024,
+          "height": 566
+        },
+        "effectivePixels": 579584,
+        "paddingPixels": 468992
+      }
+    },
+    {
+      "row": 6,
+      "column": 7,
+      "resourcePath": "World/QdaoMaps20261102/xuanyuan-tomb-f1/xuanyuan-tomb-f1-hd4x-20261202-v001/spring/a8aa4187cd0a18109a63d8b538b069b4e2a53fe229be089279f1a12f669c9058/tiles/r06_c07",
+      "sha256": "183100d8f3e0b4dcec7028d6d18d17dd81c3f13071d2b476e678aca7de1a1d69",
+      "bytes": 400162,
+      "derivedFrom": {
+        "masterSha256": "a9361dc830934eb5f129b6e4712a2d60514fe2f7ca783f7af31bcea036f7b1f3",
+        "operation": "pad east and south with transparent black, then crop at 1:1 pixels",
+        "sourcePixelRect": {
+          "x": 6144,
+          "y": 5120,
+          "width": 1024,
+          "height": 566
+        },
+        "effectivePixels": 579584,
+        "paddingPixels": 468992
+      }
+    },
+    {
+      "row": 6,
+      "column": 8,
+      "resourcePath": "World/QdaoMaps20261102/xuanyuan-tomb-f1/xuanyuan-tomb-f1-hd4x-20261202-v001/spring/a8aa4187cd0a18109a63d8b538b069b4e2a53fe229be089279f1a12f669c9058/tiles/r06_c08",
+      "sha256": "f45d9e885644b3c09847443ea29854b90f476e928ac24cf1d792be8bc56f97e2",
+      "bytes": 13318,
+      "derivedFrom": {
+        "masterSha256": "a9361dc830934eb5f129b6e4712a2d60514fe2f7ca783f7af31bcea036f7b1f3",
+        "operation": "pad east and south with transparent black, then crop at 1:1 pixels",
+        "sourcePixelRect": {
+          "x": 7168,
+          "y": 5120,
+          "width": 1024,
+          "height": 566
+        },
+        "effectivePixels": 579584,
+        "paddingPixels": 468992
+      }
+    },
+    {
+      "row": 6,
+      "column": 9,
+      "resourcePath": "World/QdaoMaps20261102/xuanyuan-tomb-f1/xuanyuan-tomb-f1-hd4x-20261202-v001/spring/a8aa4187cd0a18109a63d8b538b069b4e2a53fe229be089279f1a12f669c9058/tiles/r06_c09",
+      "sha256": "265149d454822c2c808720c61f5a4317c0bfda56fc96598ea7b19b6ea52c5dd1",
+      "bytes": 4144,
+      "derivedFrom": {
+        "masterSha256": "a9361dc830934eb5f129b6e4712a2d60514fe2f7ca783f7af31bcea036f7b1f3",
+        "operation": "pad east and south with transparent black, then crop at 1:1 pixels",
+        "sourcePixelRect": {
+          "x": 8192,
+          "y": 5120,
+          "width": 662,
+          "height": 566
+        },
+        "effectivePixels": 374692,
+        "paddingPixels": 673884
+      }
+    },
+    {
+      "row": 6,
+      "column": 10,
+      "resourcePath": "World/QdaoMaps20261102/xuanyuan-tomb-f1/xuanyuan-tomb-f1-hd4x-20261202-v001/spring/a8aa4187cd0a18109a63d8b538b069b4e2a53fe229be089279f1a12f669c9058/tiles/r06_c10",
+      "sha256": "265149d454822c2c808720c61f5a4317c0bfda56fc96598ea7b19b6ea52c5dd1",
+      "bytes": 4144,
+      "derivedFrom": {
+        "masterSha256": "a9361dc830934eb5f129b6e4712a2d60514fe2f7ca783f7af31bcea036f7b1f3",
+        "operation": "pad east and south with transparent black, then crop at 1:1 pixels",
+        "sourcePixelRect": {
+          "x": 0,
+          "y": 5120,
+          "width": 0,
+          "height": 566
+        },
+        "effectivePixels": 0,
+        "paddingPixels": 1048576
+      }
+    }
+  ]
+}
