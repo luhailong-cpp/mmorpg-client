@@ -75,15 +75,14 @@ def main() -> None:
         prof = copy.deepcopy(tpl)
         prof["characterId"] = pet_slug
         prof["psbFilename"] = f"{pet_slug}_rig.psb"
-        prof["clips"].pop("run", None)
-        assert set(prof["clips"].keys()) == {"idle", "attack", "cast", "hit"}, f"Pet {pet_slug} clips mismatch"
+        assert set(prof["clips"].keys()) == {"idle", "run", "attack", "cast", "hit"}, f"Pet {pet_slug} clips mismatch"
         (PET_PROFILES_DIR / f"{pet_slug}.json").write_text(json.dumps(prof, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         written += 1
 
     mon_tpl = json.loads((PROFILES_DIR / "jq_02_zhao_yun.json").read_text(encoding="utf-8"))
     for mon_slug, w_id, p_id, w_h, w_ang, w_piv in WAVE4_MONSTERS:
-        prof = _apply_weapon_and_prop(mon_tpl, mon_slug, w_id, p_id, w_h, w_ang, w_piv, battle_only=True)
-        assert set(prof["clips"].keys()) == {"idle", "attack", "cast", "hit"}, f"Monster {mon_slug} clips mismatch"
+        prof = _apply_weapon_and_prop(mon_tpl, mon_slug, w_id, p_id, w_h, w_ang, w_piv, battle_only=False)
+        assert set(prof["clips"].keys()) == {"idle", "run", "attack", "cast", "hit"}, f"Monster {mon_slug} clips mismatch"
         (MONSTER_PROFILES_DIR / f"{mon_slug}.json").write_text(json.dumps(prof, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         written += 1
 

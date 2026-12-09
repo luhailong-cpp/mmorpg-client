@@ -236,6 +236,34 @@ namespace MmorpgClient.World
             "pb_33_qingyi_huashi",
         };
 
+        /// <summary>原版经典 11 位主角（保留各自原画风转制为 30fps 2D 骨骼，彻底替代旧版逐帧序列帧）。</summary>
+        public static readonly string[] LegacyOriginalCharacterIds =
+        {
+            "00_reference_topright_boy",
+            "01_ice_sword_girl",
+            "02_fire_talisman_boy",
+            "03_lotus_healer_girl",
+            "05_celestial_musician_girl",
+            "07_moon_shadow_assassin_girl",
+            "09_bamboo_archer_girl",
+            "10_crimson_spear_girl",
+            "14_short_hair_snow_summoner_girl",
+            "15_water_dragon_scholar_boy",
+            "20_star_formation_master_girl",
+        };
+
+        /// <summary>原版 7 只人形灵宠（保留各自原绘本画风转制为 30fps 2D 骨骼；非人形 07-cangzhanglin 已下线并由 27-jade-qilin 承接）。</summary>
+        public static readonly string[] LegacyHumanoidPetRigIds =
+        {
+            "02-jiangling",
+            "04-guideng",
+            "12-yuexianshi",
+            "13-yalingtong",
+            "14-feierling",
+            "15-landuoxian",
+            "16-luhualing",
+        };
+
         public static readonly string[] AllPureSkeletalCharacterIds = BuildAllPureSkeletalIds();
 
         /// <summary>全量六风格名著纯 Q 2D 骨骼外观（Wave 1-4 四风格 144 套 + Style 5 古彩 32 套 + Style 6 厚涂绘本 32 套）+ 冰剑少女 2D 骨骼对照版。</summary>
@@ -298,7 +326,9 @@ namespace MmorpgClient.World
         private static readonly HashSet<string> WuxiaJadeSet = BuildHashSet(WuxiaJadeCharacterIds, Wave3WuxiaJadeCharacterIds, Wave4WuxiaJadeCharacterIds);
         private static readonly HashSet<string> SoftPastelSet = BuildHashSet(Style5SoftPastelCharacterIds);
         private static readonly HashSet<string> PainterlyStorybookSet = BuildHashSet(Style6PainterlyStorybookCharacterIds);
-        private static readonly HashSet<string> PetRigSet = BuildHashSet(RegisteredPetRigIds, Wave3BattlePetRigIds, Wave4BattlePetRigIds);
+        private static readonly HashSet<string> LegacyOriginalSet = BuildHashSet(LegacyOriginalCharacterIds);
+        private static readonly HashSet<string> LegacyHumanoidPetSet = BuildHashSet(LegacyHumanoidPetRigIds);
+        private static readonly HashSet<string> PetRigSet = BuildHashSet(RegisteredPetRigIds, Wave3BattlePetRigIds, Wave4BattlePetRigIds, LegacyHumanoidPetRigIds);
         private static readonly HashSet<string> MonsterRigSet = BuildHashSet(RegisteredMonsterRigIds, Wave4MonsterRigIds);
         private static readonly HashSet<string> MountRigSet = BuildHashSet(Style5MountRigIds);
         // 预留 MonsterTableId -> 2DRig 映射（等永久 Monster.xlsx 定稿入表后再绑定具体表 ID）
@@ -335,9 +365,9 @@ namespace MmorpgClient.World
 
         private static string[] BuildRegisteredRigIds()
         {
-            var list = new List<string>(AllPureSkeletalCharacterIds.Length + 1);
+            var list = new List<string>(AllPureSkeletalCharacterIds.Length + LegacyOriginalCharacterIds.Length);
             list.AddRange(AllPureSkeletalCharacterIds);
-            list.Add("01_ice_sword_girl");
+            list.AddRange(LegacyOriginalCharacterIds);
             return list.ToArray();
         }
 
@@ -349,6 +379,9 @@ namespace MmorpgClient.World
 
         public static string PetPrefabResourcePath(string petArtKey)
             => string.IsNullOrWhiteSpace(petArtKey) ? null : $"{PetResourceFolder}/{petArtKey}_2DRig";
+
+        public static string PetPortraitResourcePath(string petArtKey)
+            => string.IsNullOrWhiteSpace(petArtKey) ? null : $"{PetResourceFolder}/{petArtKey}_portrait";
 
         public static string MonsterPrefabResourcePath(string monsterRigId)
             => string.IsNullOrWhiteSpace(monsterRigId) ? null : $"{MonsterResourceFolder}/{monsterRigId}_2DRig";
@@ -373,7 +406,14 @@ namespace MmorpgClient.World
                    || ClassicGuofengSet.Contains(characterId)
                    || WuxiaJadeSet.Contains(characterId)
                    || SoftPastelSet.Contains(characterId)
-                   || PainterlyStorybookSet.Contains(characterId));
+                   || PainterlyStorybookSet.Contains(characterId)
+                   || LegacyOriginalSet.Contains(characterId));
+
+        public static bool IsLegacyOriginalCharacter(string characterId)
+            => !string.IsNullOrWhiteSpace(characterId) && LegacyOriginalSet.Contains(characterId);
+
+        public static bool IsLegacyHumanoidPet(string petArtKey)
+            => !string.IsNullOrWhiteSpace(petArtKey) && LegacyHumanoidPetSet.Contains(petArtKey);
 
         public static bool IsJadeQCharacter(string characterId)
             => !string.IsNullOrWhiteSpace(characterId) && JadeQSet.Contains(characterId);
@@ -680,7 +720,24 @@ namespace MmorpgClient.World
                 case "pb_31_qin_ming": return "绘本·秦明";
                 case "pb_32_ruan_xiaoqi": return "绘本·阮小七";
                 case "pb_33_qingyi_huashi": return "绘本·青衣画师";
+                case "00_reference_topright_boy": return "发带小道童";
                 case "01_ice_sword_girl": return "冰剑少女";
+                case "02_fire_talisman_boy": return "火符少年";
+                case "03_lotus_healer_girl": return "莲花医女";
+                case "05_celestial_musician_girl": return "天乐仙子";
+                case "07_moon_shadow_assassin_girl": return "月影刺客";
+                case "09_bamboo_archer_girl": return "青竹射手";
+                case "10_crimson_spear_girl": return "红缨枪女";
+                case "14_short_hair_snow_summoner_girl": return "雪灵召唤师";
+                case "15_water_dragon_scholar_boy": return "水龙书生";
+                case "20_star_formation_master_girl": return "星阵宗师";
+                case "02-jiangling": return "绛铃";
+                case "04-guideng": return "桂灯童";
+                case "12-yuexianshi": return "月弦师";
+                case "13-yalingtong": return "芽铃童";
+                case "14-feierling": return "绯耳灵";
+                case "15-landuoxian": return "岚铎仙";
+                case "16-luhualing": return "露华灵";
                 default: return QdaoCharacterCatalog.Find(characterId)?.Name ?? characterId;
             }
         }

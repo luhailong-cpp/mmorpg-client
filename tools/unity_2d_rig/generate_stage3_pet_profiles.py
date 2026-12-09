@@ -6,6 +6,8 @@ import copy
 import json
 from pathlib import Path
 
+from build_2d_rig_assets import build_quadruped_run_clip
+
 BASE_DIR = Path(__file__).resolve().parent
 CHAR_PROFILES_DIR = BASE_DIR / "profiles"
 PET_PROFILES_DIR = BASE_DIR / "pet_profiles"
@@ -67,21 +69,7 @@ QUADRUPED_CLIPS = {
             {"t": 1.20, "pelvisPos": [0, 0], "rot": {"Bone_Body": 0, "Bone_Head": 0, "Bone_Collar": 0, "Bone_Tail": 0, "Bone_CastSeal": 0, "Bone_LegFN": 0, "Bone_LegFF": 0, "Bone_LegBN": 0, "Bone_LegBF": 0}},
         ],
     },
-    "run": {
-        "fps": 30,
-        "durationSec": 0.60,
-        "loop": True,
-        "eventName": "",
-        "eventTimeSec": -1.0,
-        "expression": "Normal",
-        "keyframes": [
-            {"t": 0.00, "pelvisPos": [0, -8], "rot": {"Bone_Body": 10, "Bone_Head": -8, "Bone_Collar": -8, "Bone_Tail": -22, "Bone_CastSeal": 12, "Bone_LegFN": 34, "Bone_LegFF": 26, "Bone_LegBN": -32, "Bone_LegBF": -26}},
-            {"t": 0.15, "pelvisPos": [0, 18], "rot": {"Bone_Body": 4, "Bone_Head": -3, "Bone_Collar": -12, "Bone_Tail": -14, "Bone_CastSeal": 24, "Bone_LegFN": 8, "Bone_LegFF": -6, "Bone_LegBN": -6, "Bone_LegBF": 8}},
-            {"t": 0.30, "pelvisPos": [0, -8], "rot": {"Bone_Body": -10, "Bone_Head": 9, "Bone_Collar": -6, "Bone_Tail": 14, "Bone_CastSeal": 18, "Bone_LegFN": -30, "Bone_LegFF": -24, "Bone_LegBN": 32, "Bone_LegBF": 24}},
-            {"t": 0.45, "pelvisPos": [0, 16], "rot": {"Bone_Body": -3, "Bone_Head": 3, "Bone_Collar": -10, "Bone_Tail": -8, "Bone_CastSeal": 10, "Bone_LegFN": -6, "Bone_LegFF": 8, "Bone_LegBN": 6, "Bone_LegBF": -8}},
-            {"t": 0.60, "pelvisPos": [0, -8], "rot": {"Bone_Body": 10, "Bone_Head": -8, "Bone_Collar": -8, "Bone_Tail": -22, "Bone_CastSeal": 12, "Bone_LegFN": 34, "Bone_LegFF": 26, "Bone_LegBN": -32, "Bone_LegBF": -26}},
-        ],
-    },
+    "run": build_quadruped_run_clip([b["name"] for b in QUADRUPED_LAYOUT["bones"]], QUADRUPED_LAYOUT),
     "attack": {
         "fps": 30,
         "durationSec": 0.50,

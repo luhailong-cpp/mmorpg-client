@@ -16,6 +16,7 @@ namespace MmorpgClient.UI.Ugui.Pet
         private TMP_Text _title, _status;
         private readonly Dictionary<string, UiTextButton> _actions = new();
         private QdaoActionResources.Lease _clip;
+        private Battle2DRigRenderer _rigRenderer;
         private string _id, _direction = "E", _action;
         private float _elapsed;
         private UiTextButton _acquireButton;
@@ -153,6 +154,36 @@ namespace MmorpgClient.UI.Ugui.Pet
 
         public bool Play(string action)
         {
+            if (Qdao2DSkeletalRigCatalog.HasPetRig(_id))
+            {
+                if (_rigRenderer == null || _rigRenderer.CharacterId != _id)
+                {
+                    _rigRenderer?.Dispose();
+                    _rigRenderer = Battle2DRigRenderer.TryCreatePet(_id, _body != null ? _body.rectTransform : null);
+                }
+                if (_rigRenderer != null)
+                {
+                    _rigRenderer.SetFacingEast(_direction != "W");
+                    if (action == "attack") _rigRenderer.Controller?.PlayAttack(() => { if (_action == "attack") Play("idle"); });
+                    else if (action == "cast") _rigRenderer.Controller?.PlayCast(() => { if (_action == "cast") Play("idle"); });
+                    else if (action == "hit") _rigRenderer.Controller?.PlayHit();
+                    else _rigRenderer.Controller?.PlayIdle();
+                    if (_body != null) { _body.sprite = null; _body.enabled = false; }
+                    var oldClip = _clip; _clip = null; oldClip?.Dispose();
+                    _action = action;
+                    _elapsed = 0f;
+                    return true;
+                }
+                var portrait = QdaoPetCatalog.LoadPortrait(_id);
+                if (portrait != null && _body != null)
+                {
+                    _body.sprite = portrait;
+                    _body.enabled = true;
+                    _action = action;
+                    _elapsed = 0f;
+                    return true;
+                }
+            }
             var next = QdaoPetCatalog.Acquire(_id, action, _direction);
             if (next == null) return false;
             var previous = _clip;
@@ -179,6 +210,9 @@ namespace MmorpgClient.UI.Ugui.Pet
         private void OnDestroy() => Clear();
         private void Clear()
         {
+            var rig = _rigRenderer;
+            _rigRenderer = null;
+            rig?.Dispose();
             if (_body != null) { _body.sprite = null; _body.enabled = false; }
             var previous = _clip;
             _clip = null;

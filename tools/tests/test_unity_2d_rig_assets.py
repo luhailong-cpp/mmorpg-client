@@ -73,6 +73,33 @@ class Unity2dRigAssetsTests(unittest.TestCase):
         axe_clip = rig.build_biped_run_clip([b["name"] for b in dual_axe_layout["bones"]], dual_axe_layout)
         self.assertNotIn("Bone_CloudSeal", axe_clip["keyframes"][4]["bonePos"])
 
+    def test_creature_run_clip_builders_produce_closed_8phase_curves_with_anatomical_knees(self) -> None:
+        # 四足：前膝向后折（负角），后跗向前聚（正角），首尾闭合
+        quad_prof = json.loads((TOOLS_DIR / "pet_profiles" / "21-chitu-horse.json").read_text(encoding="utf-8"))
+        q_clip = rig.build_run_clip_for_layout(quad_prof["layout"])
+        self.assertEqual(len(q_clip["keyframes"]), 9)
+        self.assertEqual(q_clip["keyframes"][0]["rot"], q_clip["keyframes"][-1]["rot"])
+        self.assertLess(min(k["rot"]["Bone_LegFNKnee"] for k in q_clip["keyframes"]), -60.0)
+        self.assertGreater(max(k["rot"]["Bone_LegBNKnee"] for k in q_clip["keyframes"]), 40.0)
+        self.assertIn("Bone_LegFN", q_clip["keyframes"][0]["bonePos"])
+
+        # 羽禽：反相双腿 + 禽类跗关节正向屈曲 + 双翼振翅
+        bird_prof = json.loads((TOOLS_DIR / "pet_profiles" / "40-zodiac-rooster.json").read_text(encoding="utf-8"))
+        b_clip = rig.build_run_clip_for_layout(bird_prof["layout"])
+        self.assertEqual(len(b_clip["keyframes"]), 9)
+        self.assertEqual(b_clip["keyframes"][0]["rot"], b_clip["keyframes"][-1]["rot"])
+        self.assertGreater(max(k["rot"]["Bone_LegNearKnee"] for k in b_clip["keyframes"]), 45.0)
+        self.assertIn("Bone_LegNear", b_clip["keyframes"][0]["bonePos"])
+
+        # 腾龙与灵蛇/锦鲤：8 相位连续闭合行波
+        for prof_name, primary_bone in (("35-zodiac-dragon.json", "Bone_BodyMid"), ("36-zodiac-snake.json", "Bone_CoilLower")):
+            prof = json.loads((TOOLS_DIR / "pet_profiles" / prof_name).read_text(encoding="utf-8"))
+            c = rig.build_run_clip_for_layout(prof["layout"])
+            self.assertEqual(len(c["keyframes"]), 9)
+            self.assertEqual(c["keyframes"][0]["rot"], c["keyframes"][-1]["rot"])
+            self.assertGreater(max(k["rot"][primary_bone] for k in c["keyframes"]), 10.0)
+            self.assertLess(min(k["rot"][primary_bone] for k in c["keyframes"]), -10.0)
+
     def test_build_rig_package_slices_13_parts_writes_valid_psb_and_syncs_unity_meta(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)

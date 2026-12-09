@@ -764,7 +764,7 @@ def call_openai_image(prompt: str, references: list[Path], out_png: Path,
             f"-Output {_ps_quote(str(out_png))} "
             f"-Size {_ps_quote(size)} "
             f"-Quality 'max' -Background 'transparent' -Model 'gpt-image-2.6-sunburst' "
-            f"-Reference {ref_expr}"
+            f"-Reference {ref_expr}; exit $LASTEXITCODE"
         )
         cmd = ["pwsh", "-NoProfile", "-ExecutionPolicy", "Bypass", "-Command", ps_cmd]
 
@@ -780,8 +780,8 @@ def call_openai_image(prompt: str, references: list[Path], out_png: Path,
 
             lower = combined.lower()
             # Real unrecoverable key / quota / billing exhaustion -> abort immediately
-            if res.returncode == 2 and any(tok in lower for tok in ("invalid_api_key", "insufficient_quota", "billing_hard_limit", "account_deactivated")):
-                ABORT_REASON = f"OpenAI API Key exhausted/invalid on {out_png.name}: {combined[-400:]}"
+            if any(tok in lower for tok in ("invalid_api_key", "insufficient_quota", "credit_balance_exhausted", "billing_hard_limit", "account_deactivated")):
+                ABORT_REASON = f"OpenAI API Key exhausted/invalid (rc={res.returncode}, fallback=CODEX) on {out_png.name}: {combined[-400:]}"
                 ABORT_EVENT.set()
                 raise RuntimeError(ABORT_REASON)
 

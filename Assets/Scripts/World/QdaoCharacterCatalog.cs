@@ -653,6 +653,12 @@ namespace MmorpgClient.World
             var result = new List<Definition>();
             foreach (var entry in RetainedOriginalAll)
             {
+                if (Qdao2DSkeletalRigCatalog.IsPureSkeletalCharacter(entry.Id) &&
+                    Qdao2DSkeletalRigCatalog.TryLoadPrefab(entry.Id) != null)
+                {
+                    result.Add(entry);
+                    continue;
+                }
                 var appearance = resolve(entry);
                 if (appearance != null && appearance.IsOriginalRoster && appearance.Id == entry.Id) result.Add(entry);
             }

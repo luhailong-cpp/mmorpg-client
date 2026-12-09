@@ -154,7 +154,7 @@ namespace MmorpgClient.UI.Ugui.PetFlip
             "02-jiangling",    // A -> 绛铃
             "04-guideng",      // B -> 桂灯童
             "15-landuoxian",   // C -> 岚铎仙
-            "07-cangzhanglin", // D -> 苍嶂麟
+            "27-jade-qilin",   // D -> 小玉麒麟（承接已下线的非人形苍嶂麟）
             "12-yuexianshi",   // E -> 月弦师
             "16-luhualing",    // F -> 露华灵
             "14-feierling",    // G -> 绯耳灵（进阶 16 张）

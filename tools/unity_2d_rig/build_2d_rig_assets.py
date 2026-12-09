@@ -211,6 +211,220 @@ def build_biped_run_clip(bone_names: list[str], layout: dict | None = None) -> d
     }
 
 
+# 四足异兽 8 相位 30fps 真奔跑（Gallop，0.533s）：前腿腕膝向后收折（-Z）、后腿跗关节向前聚拢（+Z）与后蹬伸直，伴躯干俯仰与四蹄跨步位移
+_QUADRUPED_RUN_8PHASE_ROWS = (
+    # t,      pelvisPos,  fnPos,      ffPos,      bnPos,      bfPos,     body,  head, collar, tail,  seal,   fn,   fnK,   ff,   ffK,   bn,   bnK,   bf,   bfK
+    (0.000, ( 8,  20), ( 22,  8), ( 14,  6), (-22,  4), (-16,  6),  8.0, -6.0, -10.0, -26.0,  10.0,  44.0, -14.0,  32.0, -26.0, -44.0,  -4.0, -34.0,   8.0),
+    (0.067, ( 2, -12), ( 14,  2), (  4,  0), (-12,  2), ( -4,  4),  2.0, -2.0, -12.0, -18.0,  16.0,  26.0, -24.0,   8.0, -32.0, -24.0,  22.0, -10.0,  36.0),
+    (0.133, ( 0, -16), ( -4, -2), (-14,  2), (  6,  4), ( 16,  8), -6.0,  5.0,  -8.0,   4.0,  22.0,  -6.0, -28.0, -22.0, -44.0,  12.0,  48.0,  26.0,  54.0),
+    (0.200, ( 4,  -4), (-18,  4), (-22,  8), ( 20,  8), ( 22,  6), -10.0,  8.0,  -6.0,  16.0,  18.0, -34.0, -64.0, -44.0, -68.0,  38.0,  40.0,  44.0,  26.0),
+    (0.267, ( 8,  14), (-22,  8), (-16,  6), ( 22,  6), ( 16,  4), -8.0,  6.0,  -8.0,  12.0,  12.0, -42.0, -68.0, -32.0, -60.0,  44.0,  16.0,  34.0,   6.0),
+    (0.333, ( 2, -12), (-10,  4), ( -2,  2), ( 12,  0), (  4, -2), -2.0,  2.0, -12.0,  -4.0,  16.0, -18.0, -58.0,  -4.0, -48.0,  24.0,  10.0,   8.0,   4.0),
+    (0.400, ( 4,   2), (  8,  4), ( 14,  6), ( -8, -2), (-16,  0),  6.0, -5.0, -10.0, -16.0,  20.0,  14.0, -44.0,  26.0, -32.0, -12.0,   2.0, -26.0,  -4.0),
+    (0.467, ( 8,  18), ( 18,  8), ( 20,  8), (-20,  2), (-22,  4), 10.0, -8.0,  -8.0, -24.0,  14.0,  36.0, -24.0,  38.0, -20.0, -38.0,  -6.0, -42.0,  -2.0),
+    (0.533, ( 8,  20), ( 22,  8), ( 14,  6), (-22,  4), (-16,  6),  8.0, -6.0, -10.0, -26.0,  10.0,  44.0, -14.0,  32.0, -26.0, -44.0,  -4.0, -34.0,   8.0),
+)
+
+
+def build_quadruped_run_clip(bone_names: list[str], layout: dict | None = None) -> dict:
+    """生成四足灵宠 8 相位 30fps 双骨屈膝/屈跗奔跑动画曲线（0.533s 循环）。"""
+    anim_bones = set(bone_names) - {"Root", "Bone_Pelvis"}
+    keyframes = []
+    for row in _QUADRUPED_RUN_8PHASE_ROWS:
+        t, pel, fn_pos, ff_pos, bn_pos, bf_pos, body, head, collar, tail, seal, fn, fn_k, ff, ff_k, bn, bn_k, bf, bf_k = row
+        mapping = {
+            "Bone_Body": body,
+            "Bone_Head": head,
+            "Bone_Collar": collar,
+            "Bone_Tail": tail,
+            "Bone_CastSeal": seal,
+            "Bone_LegFN": fn,
+            "Bone_LegFF": ff,
+            "Bone_LegBN": bn,
+            "Bone_LegBF": bf,
+        }
+        rot = {k: v for k, v in mapping.items() if k in anim_bones}
+        rot["Bone_LegFNKnee"] = fn_k
+        rot["Bone_LegFFKnee"] = ff_k
+        rot["Bone_LegBNKnee"] = bn_k
+        rot["Bone_LegBFKnee"] = bf_k
+        bone_pos = {
+            "Bone_LegFN": [fn_pos[0], fn_pos[1]],
+            "Bone_LegFF": [ff_pos[0], ff_pos[1]],
+            "Bone_LegBN": [bn_pos[0], bn_pos[1]],
+            "Bone_LegBF": [bf_pos[0], bf_pos[1]],
+        }
+        keyframes.append({"t": t, "pelvisPos": [pel[0], pel[1]], "bonePos": bone_pos, "rot": rot})
+    return {
+        "fps": 30,
+        "durationSec": 0.533,
+        "loop": True,
+        "eventName": "",
+        "eventTimeSec": -1.0,
+        "expression": "Normal",
+        "keyframes": keyframes,
+    }
+
+
+# 羽禽/飞鸟 8 相位 30fps 振翅疾行（0.533s）：双腿反相大步 + 禽类跗关节正向收爪（+Z）+ 双翼大幅振翅
+_BIRD_RUN_8PHASE_ROWS = (
+    # t,      pelvisPos,  lnPos,      lfPos,     body,  head, collar, tail,   wingN, wingF, legN,  legNK, legF,  legFK, seal
+    (0.000, ( 6,  20), ( 26,  8), (-26,  4), -12.0,  9.0,  -8.0, -22.0,  38.0, -32.0,  42.0,   4.0, -38.0,  32.0,  10.0),
+    (0.067, ( 2, -10), ( 16,  0), (-16,  4),  -7.0,  5.0, -12.0, -14.0,  12.0,  -8.0,  22.0,   8.0, -16.0,  52.0,  18.0),
+    (0.133, ( 0,  -4), (  2, -2), ( -2, 10),  -8.0,  6.0, -10.0,  -4.0, -24.0,  24.0,  -6.0,   0.0,  12.0,  56.0,  22.0),
+    (0.200, ( 4,  12), (-16,  2), ( 16,  8), -11.0,  8.0,  -6.0,  10.0, -30.0,  30.0, -30.0,  18.0,  34.0,  34.0,  16.0),
+    (0.267, ( 6,  20), (-26,  4), ( 26,  8), -12.0,  9.0,  -8.0,  14.0,  34.0, -28.0, -38.0,  32.0,  42.0,   4.0,  12.0),
+    (0.333, ( 2, -10), (-16,  4), ( 16,  0),  -7.0,  5.0, -12.0,   4.0,  10.0,  -6.0, -16.0,  52.0,  22.0,   8.0,  18.0),
+    (0.400, ( 0,  -4), ( -2, 10), (  2, -2),  -8.0,  6.0, -10.0,  -8.0, -24.0,  24.0,  12.0,  56.0,  -6.0,   0.0,  20.0),
+    (0.467, ( 4,  12), ( 16,  8), (-16,  2), -11.0,  8.0,  -6.0, -18.0, -28.0,  28.0,  34.0,  34.0, -30.0,  18.0,  14.0),
+    (0.533, ( 6,  20), ( 26,  8), (-26,  4), -12.0,  9.0,  -8.0, -22.0,  38.0, -32.0,  42.0,   4.0, -38.0,  32.0,  10.0),
+)
+
+
+def build_bird_run_clip(bone_names: list[str], layout: dict | None = None) -> dict:
+    """生成羽禽/飞鸟灵宠 8 相位 30fps 双骨屈膝振翅疾行曲线（0.533s 循环）。"""
+    anim_bones = set(bone_names) - {"Root", "Bone_Pelvis"}
+    keyframes = []
+    for row in _BIRD_RUN_8PHASE_ROWS:
+        t, pel, ln_pos, lf_pos, body, head, collar, tail, wn, wf, ln, ln_k, lf, lf_k, seal = row
+        mapping = {
+            "Bone_Body": body,
+            "Bone_Head": head,
+            "Bone_Collar": collar,
+            "Bone_Tail": tail,
+            "Bone_WingNear": wn,
+            "Bone_WingFar": wf,
+            "Bone_LegNear": ln,
+            "Bone_LegFar": lf,
+            "Bone_CastSeal": seal,
+        }
+        rot = {k: v for k, v in mapping.items() if k in anim_bones}
+        rot["Bone_LegNearKnee"] = ln_k
+        rot["Bone_LegFarKnee"] = lf_k
+        bone_pos = {
+            "Bone_LegNear": [ln_pos[0], ln_pos[1]],
+            "Bone_LegFar": [lf_pos[0], lf_pos[1]],
+        }
+        keyframes.append({"t": t, "pelvisPos": [pel[0], pel[1]], "bonePos": bone_pos, "rot": rot})
+    return {
+        "fps": 30,
+        "durationSec": 0.533,
+        "loop": True,
+        "eventName": "",
+        "eventTimeSec": -1.0,
+        "expression": "Normal",
+        "keyframes": keyframes,
+    }
+
+
+# 腾龙 8 相位 30fps 游龙行波奔腾（0.533s）：躯干前/中/尾递进相位行波 + 四爪交替划动 + 祥云起伏
+_DRAGON_RUN_8PHASE_ROWS = (
+    # t,      pelvisPos, cloud, bodyF, bodyM, tailT, collar, head,  seal,  cFN,   cFF,   cBN,   cBF
+    (0.000, ( 4,  18), -5.0,  14.0, -10.0, -22.0, -10.0, -10.0, 14.0,  26.0,  18.0, -24.0, -16.0),
+    (0.067, ( 6,  28), -2.0,   9.0,  10.0, -28.0, -12.0,  -6.0, 22.0,  12.0,  -4.0,  -8.0,   6.0),
+    (0.133, ( 4,  32),  2.0,  -4.0,  18.0,  -8.0, -10.0,   4.0, 28.0, -14.0, -20.0,  14.0,  22.0),
+    (0.200, ( 0,  24),  5.0, -14.0,  12.0,  20.0,  -6.0,  10.0, 22.0, -26.0, -18.0,  26.0,  18.0),
+    (0.267, (-2,  12),  4.0, -12.0, -10.0,  28.0,  -6.0,   8.0, 14.0, -16.0,   4.0,  12.0,  -6.0),
+    (0.333, ( 0,   8),  0.0,  -2.0, -18.0,  10.0,  -8.0,   0.0, 10.0,   6.0,  18.0,  -8.0, -20.0),
+    (0.400, ( 2,  10), -4.0,  10.0, -16.0, -14.0, -10.0,  -8.0, 12.0,  22.0,  22.0, -22.0, -20.0),
+    (0.467, ( 4,  14), -5.0,  15.0, -14.0, -24.0, -10.0, -10.0, 14.0,  28.0,  22.0, -26.0, -20.0),
+    (0.533, ( 4,  18), -5.0,  14.0, -10.0, -22.0, -10.0, -10.0, 14.0,  26.0,  18.0, -24.0, -16.0),
+)
+
+
+def build_dragon_run_clip(bone_names: list[str], layout: dict | None = None) -> dict:
+    """生成腾龙灵宠 8 相位 30fps 游龙行波奔腾曲线（0.533s 循环）。"""
+    anim_bones = set(bone_names) - {"Root", "Bone_Pelvis"}
+    keyframes = []
+    for row in _DRAGON_RUN_8PHASE_ROWS:
+        t, pel, cloud, bf, bm, tt, col, head, seal, cfn, cff, cbn, cbf = row
+        mapping = {
+            "Bone_Cloud": cloud,
+            "Bone_BodyFront": bf,
+            "Bone_BodyMid": bm,
+            "Bone_TailTip": tt,
+            "Bone_Collar": col,
+            "Bone_Head": head,
+            "Bone_CastSeal": seal,
+            "Bone_ClawFN": cfn,
+            "Bone_ClawFF": cff,
+            "Bone_ClawBN": cbn,
+            "Bone_ClawBF": cbf,
+        }
+        rot = {k: v for k, v in mapping.items() if k in anim_bones}
+        keyframes.append({"t": t, "pelvisPos": [pel[0], pel[1]], "rot": rot})
+    return {
+        "fps": 30,
+        "durationSec": 0.533,
+        "loop": True,
+        "eventName": "",
+        "eventTimeSec": -1.0,
+        "expression": "Normal",
+        "keyframes": keyframes,
+    }
+
+
+# 灵蛇/锦鲤 8 相位 30fps S 形游曳行波（0.533s）：下盘/上盘/尾梢递进相位行波 + 飘带顺势拖尾
+_SERPENT_RUN_8PHASE_ROWS = (
+    # t,      pelvisPos, cloud, coilL, coilU, tailT, ribbon, collar, head,  seal
+    (0.000, ( 4,  16), -4.0, -16.0,  12.0,  26.0, -22.0,  -8.0, -10.0,  14.0),
+    (0.067, ( 6,  26), -1.0,  -6.0,  16.0,   6.0, -26.0, -10.0,  -4.0,  22.0),
+    (0.133, ( 4,  28),  2.0,  10.0,   6.0, -20.0,  -8.0,  -8.0,   6.0,  26.0),
+    (0.200, ( 0,  20),  4.0,  16.0, -10.0, -30.0,  16.0,  -6.0,  10.0,  20.0),
+    (0.267, (-2,  10),  4.0,  10.0, -16.0, -16.0,  24.0,  -6.0,   8.0,  12.0),
+    (0.333, ( 0,   6),  0.0,  -4.0, -10.0,  12.0,  12.0,  -8.0,   0.0,  10.0),
+    (0.400, ( 2,   8), -3.0, -14.0,   2.0,  28.0, -10.0, -10.0,  -8.0,  12.0),
+    (0.467, ( 4,  12), -4.0, -18.0,   9.0,  30.0, -20.0,  -9.0, -10.0,  14.0),
+    (0.533, ( 4,  16), -4.0, -16.0,  12.0,  26.0, -22.0,  -8.0, -10.0,  14.0),
+)
+
+
+def build_serpent_run_clip(bone_names: list[str], layout: dict | None = None) -> dict:
+    """生成灵蛇/锦鲤灵宠 8 相位 30fps S 形游曳行波曲线（0.533s 循环）。"""
+    anim_bones = set(bone_names) - {"Root", "Bone_Pelvis"}
+    keyframes = []
+    for row in _SERPENT_RUN_8PHASE_ROWS:
+        t, pel, cloud, cl, cu, tt, rib, col, head, seal = row
+        mapping = {
+            "Bone_Cloud": cloud,
+            "Bone_CoilLower": cl,
+            "Bone_CoilUpper": cu,
+            "Bone_TailTip": tt,
+            "Bone_RibbonBack": rib,
+            "Bone_Collar": col,
+            "Bone_Head": head,
+            "Bone_CastSeal": seal,
+        }
+        rot = {k: v for k, v in mapping.items() if k in anim_bones}
+        keyframes.append({"t": t, "pelvisPos": [pel[0], pel[1]], "rot": rot})
+    return {
+        "fps": 30,
+        "durationSec": 0.533,
+        "loop": True,
+        "eventName": "",
+        "eventTimeSec": -1.0,
+        "expression": "Normal",
+        "keyframes": keyframes,
+    }
+
+
+def build_run_clip_for_layout(layout: dict) -> dict:
+    """按骨架类型自动派发对应的 8 相位 30fps 跑步/奔腾曲线（双足/四足/羽禽/腾龙/灵蛇锦鲤）。"""
+    bone_names = [b["name"] for b in layout.get("bones", [])]
+    bset = set(bone_names)
+    if "Bone_LegFront" in bset and "Bone_LegBack" in bset:
+        return build_biped_run_clip(bone_names, layout)
+    if {"Bone_LegFN", "Bone_LegFF", "Bone_LegBN", "Bone_LegBF"} <= bset:
+        return build_quadruped_run_clip(bone_names, layout)
+    if "Bone_WingNear" in bset and "Bone_LegNear" in bset:
+        return build_bird_run_clip(bone_names, layout)
+    if "Bone_BodyFront" in bset and "Bone_ClawFN" in bset:
+        return build_dragon_run_clip(bone_names, layout)
+    if "Bone_CoilLower" in bset and "Bone_CoilUpper" in bset:
+        return build_serpent_run_clip(bone_names, layout)
+    raise ValueError(f"Unsupported skeleton layout for run clip generation: {bone_names}")
+
+
 # 5 套标准 30fps 关键帧曲线（角度单位：度，正值=逆时针/抬头抬手，兼容 Unity Z 轴旋转；pos 为相对 rest 的像素位移 [dx, dy_up]）
 # 所有循环动画首尾帧严格一致，中间经过 Catmull-Rom / 缓动插值确保 30fps 丝滑无卡顿
 DEFAULT_30FPS_CLIPS = {

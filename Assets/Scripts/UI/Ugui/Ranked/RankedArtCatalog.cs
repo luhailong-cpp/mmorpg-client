@@ -69,8 +69,8 @@ namespace MmorpgClient.UI.Ugui.Ranked
         {
             201 => MmorpgClient.World.QdaoPetCatalog.LoadPortrait("14-feierling"),
             202 => MmorpgClient.World.QdaoPetCatalog.LoadPortrait("02-jiangling"),
-            203 => MmorpgClient.World.QdaoPetCatalog.LoadPortrait("07-cangzhanglin"),
-            _ => MmorpgClient.World.QdaoPetCatalog.LoadPortrait("07-cangzhanglin"),
+            203 => MmorpgClient.World.QdaoPetCatalog.LoadPortrait("27-jade-qilin"),
+            _ => MmorpgClient.World.QdaoPetCatalog.LoadPortrait("27-jade-qilin"),
         };
 
         public static Image CreateGuildArt(string name, Transform parent, float x, float y, float w, float h,

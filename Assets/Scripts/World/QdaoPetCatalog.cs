@@ -83,15 +83,25 @@ namespace MmorpgClient.World
         }
         public static bool HasAction(string id, string action, string direction)
         {
+            if (Qdao2DSkeletalRigCatalog.HasPetRig(id) &&
+                (action == "idle" || action == "attack" || action == "hit" || action == "cast" || action == "run"))
+                return true;
             var root = ResourceRootFor(id);
             return root != null && QdaoActionResources.GetDurationSeconds(id, action, direction, root) > 0f;
         }
         public static Sprite LoadPortrait(string id)
         {
-            var root = ResourceRootFor(id);
-            if (root == null) return null;
+            if (string.IsNullOrEmpty(id)) return null;
             if (Portraits.TryGetValue(id, out var sprite) && sprite != null) return sprite;
-            var texture = Resources.Load<Texture2D>(root + "/" + id + "/portrait");
+            Texture2D texture = null;
+            var rigPortraitPath = Qdao2DSkeletalRigCatalog.PetPortraitResourcePath(id);
+            if (!string.IsNullOrEmpty(rigPortraitPath))
+                texture = Resources.Load<Texture2D>(rigPortraitPath);
+            if (texture == null)
+            {
+                var root = ResourceRootFor(id);
+                if (root != null) texture = Resources.Load<Texture2D>(root + "/" + id + "/portrait");
+            }
             if (texture == null) return null;
             sprite = Sprite.Create(texture, new Rect(0, 0, texture.width, texture.height), new Vector2(.5f, .5f), 100f);
             sprite.name = id + "_portrait";

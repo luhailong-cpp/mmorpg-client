@@ -14,6 +14,13 @@ import copy
 import json
 from pathlib import Path
 
+from build_2d_rig_assets import (
+    build_bird_run_clip,
+    build_dragon_run_clip,
+    build_quadruped_run_clip,
+    build_serpent_run_clip,
+)
+
 BASE_DIR = Path(__file__).resolve().parent
 CHAR_PROFILES_DIR = BASE_DIR / "profiles"
 PET_PROFILES_DIR = BASE_DIR / "pet_profiles"
@@ -64,16 +71,7 @@ QUADRUPED_CLIPS = {
             {"t": 1.20, "pelvisPos": [0, 0], "rot": {"Bone_Body": 0, "Bone_Head": 0, "Bone_Collar": 0, "Bone_Tail": 0, "Bone_CastSeal": 0, "Bone_LegFN": 0, "Bone_LegFF": 0, "Bone_LegBN": 0, "Bone_LegBF": 0}},
         ],
     },
-    "run": {
-        "fps": 30, "durationSec": 0.60, "loop": True, "eventName": "", "eventTimeSec": -1.0, "expression": "Normal",
-        "keyframes": [
-            {"t": 0.00, "pelvisPos": [0, -8], "rot": {"Bone_Body": 10, "Bone_Head": -8, "Bone_Collar": -8, "Bone_Tail": -22, "Bone_CastSeal": 12, "Bone_LegFN": 34, "Bone_LegFF": 26, "Bone_LegBN": -32, "Bone_LegBF": -26}},
-            {"t": 0.15, "pelvisPos": [0, 18], "rot": {"Bone_Body": 4, "Bone_Head": -3, "Bone_Collar": -12, "Bone_Tail": -14, "Bone_CastSeal": 24, "Bone_LegFN": 8, "Bone_LegFF": -6, "Bone_LegBN": -6, "Bone_LegBF": 8}},
-            {"t": 0.30, "pelvisPos": [0, -8], "rot": {"Bone_Body": -10, "Bone_Head": 9, "Bone_Collar": -6, "Bone_Tail": 14, "Bone_CastSeal": 18, "Bone_LegFN": -30, "Bone_LegFF": -24, "Bone_LegBN": 32, "Bone_LegBF": 24}},
-            {"t": 0.45, "pelvisPos": [0, 16], "rot": {"Bone_Body": -3, "Bone_Head": 3, "Bone_Collar": -10, "Bone_Tail": -8, "Bone_CastSeal": 10, "Bone_LegFN": -6, "Bone_LegFF": 8, "Bone_LegBN": 6, "Bone_LegBF": -8}},
-            {"t": 0.60, "pelvisPos": [0, -8], "rot": {"Bone_Body": 10, "Bone_Head": -8, "Bone_Collar": -8, "Bone_Tail": -22, "Bone_CastSeal": 12, "Bone_LegFN": 34, "Bone_LegFF": 26, "Bone_LegBN": -32, "Bone_LegBF": -26}},
-        ],
-    },
+    "run": build_quadruped_run_clip([b["name"] for b in QUADRUPED_LAYOUT["bones"]], QUADRUPED_LAYOUT),
     "attack": {
         "fps": 30, "durationSec": 0.50, "loop": False, "eventName": "OnAttackImpact", "eventTimeSec": 0.233, "expression": "Normal",
         "keyframes": [
@@ -155,16 +153,7 @@ DRAGON_CLIPS = {
             {"t": 1.40, "pelvisPos": [0, 0], "rot": {"Bone_Cloud": 0, "Bone_BodyFront": 0, "Bone_BodyMid": 0, "Bone_TailTip": 0, "Bone_Collar": 0, "Bone_Head": 0, "Bone_CastSeal": 0, "Bone_ClawFN": 0, "Bone_ClawFF": 0, "Bone_ClawBN": 0, "Bone_ClawBF": 0}},
         ],
     },
-    "run": {
-        "fps": 30, "durationSec": 0.70, "loop": True, "eventName": "", "eventTimeSec": -1.0, "expression": "Normal",
-        "keyframes": [
-            {"t": 0.00, "pelvisPos": [0, 12], "rot": {"Bone_Cloud": -4, "Bone_BodyFront": 10, "Bone_BodyMid": -14, "Bone_TailTip": 24, "Bone_Collar": -8, "Bone_Head": -10, "Bone_CastSeal": 16, "Bone_ClawFN": 22, "Bone_ClawFF": 16, "Bone_ClawBN": -22, "Bone_ClawBF": -16}},
-            {"t": 0.175, "pelvisPos": [0, 34], "rot": {"Bone_Cloud": 0, "Bone_BodyFront": -6, "Bone_BodyMid": 12, "Bone_TailTip": -22, "Bone_Collar": -12, "Bone_Head": 6, "Bone_CastSeal": 28, "Bone_ClawFN": -16, "Bone_ClawFF": -12, "Bone_ClawBN": 18, "Bone_ClawBF": 12}},
-            {"t": 0.35, "pelvisPos": [0, 10], "rot": {"Bone_Cloud": 4, "Bone_BodyFront": -10, "Bone_BodyMid": 16, "Bone_TailTip": -26, "Bone_Collar": -6, "Bone_Head": 10, "Bone_CastSeal": 18, "Bone_ClawFN": -24, "Bone_ClawFF": -18, "Bone_ClawBN": 24, "Bone_ClawBF": 18}},
-            {"t": 0.525, "pelvisPos": [0, 30], "rot": {"Bone_Cloud": 0, "Bone_BodyFront": 6, "Bone_BodyMid": -10, "Bone_TailTip": 18, "Bone_Collar": -10, "Bone_Head": -6, "Bone_CastSeal": 10, "Bone_ClawFN": 14, "Bone_ClawFF": 10, "Bone_ClawBN": -14, "Bone_ClawBF": -10}},
-            {"t": 0.70, "pelvisPos": [0, 12], "rot": {"Bone_Cloud": -4, "Bone_BodyFront": 10, "Bone_BodyMid": -14, "Bone_TailTip": 24, "Bone_Collar": -8, "Bone_Head": -10, "Bone_CastSeal": 16, "Bone_ClawFN": 22, "Bone_ClawFF": 16, "Bone_ClawBN": -22, "Bone_ClawBF": -16}},
-        ],
-    },
+    "run": build_dragon_run_clip([b["name"] for b in DRAGON_LAYOUT["bones"]], DRAGON_LAYOUT),
     "attack": {
         "fps": 30, "durationSec": 0.50, "loop": False, "eventName": "OnAttackImpact", "eventTimeSec": 0.233, "expression": "Normal",
         "keyframes": [
@@ -240,16 +229,7 @@ SNAKE_CLIPS = {
             {"t": 1.40, "pelvisPos": [0, 0], "rot": {"Bone_Cloud": 0, "Bone_CoilLower": 0, "Bone_TailTip": 0, "Bone_CoilUpper": 0, "Bone_RibbonBack": 0, "Bone_Collar": 0, "Bone_Head": 0, "Bone_CastSeal": 0}},
         ],
     },
-    "run": {
-        "fps": 30, "durationSec": 0.66, "loop": True, "eventName": "", "eventTimeSec": -1.0, "expression": "Normal",
-        "keyframes": [
-            {"t": 0.00, "pelvisPos": [0, 10], "rot": {"Bone_Cloud": -4, "Bone_CoilLower": -12, "Bone_TailTip": 26, "Bone_CoilUpper": 14, "Bone_RibbonBack": -22, "Bone_Collar": -8, "Bone_Head": -12, "Bone_CastSeal": 16}},
-            {"t": 0.165, "pelvisPos": [0, 28], "rot": {"Bone_Cloud": 0, "Bone_CoilLower": 10, "Bone_TailTip": -20, "Bone_CoilUpper": -8, "Bone_RibbonBack": -14, "Bone_Collar": -10, "Bone_Head": 8, "Bone_CastSeal": 26}},
-            {"t": 0.33, "pelvisPos": [0, 10], "rot": {"Bone_Cloud": 4, "Bone_CoilLower": 14, "Bone_TailTip": -26, "Bone_CoilUpper": -12, "Bone_RibbonBack": 16, "Bone_Collar": -6, "Bone_Head": 12, "Bone_CastSeal": 18}},
-            {"t": 0.495, "pelvisPos": [0, 26], "rot": {"Bone_Cloud": 0, "Bone_CoilLower": -8, "Bone_TailTip": 18, "Bone_CoilUpper": 10, "Bone_RibbonBack": -16, "Bone_Collar": -8, "Bone_Head": -8, "Bone_CastSeal": 10}},
-            {"t": 0.66, "pelvisPos": [0, 10], "rot": {"Bone_Cloud": -4, "Bone_CoilLower": -12, "Bone_TailTip": 26, "Bone_CoilUpper": 14, "Bone_RibbonBack": -22, "Bone_Collar": -8, "Bone_Head": -12, "Bone_CastSeal": 16}},
-        ],
-    },
+    "run": build_serpent_run_clip([b["name"] for b in SNAKE_LAYOUT["bones"]], SNAKE_LAYOUT),
     "attack": {
         "fps": 30, "durationSec": 0.50, "loop": False, "eventName": "OnAttackImpact", "eventTimeSec": 0.233, "expression": "Normal",
         "keyframes": [
@@ -327,16 +307,7 @@ AVIAN_CLIPS = {
             {"t": 1.20, "pelvisPos": [0, 0], "rot": {"Bone_Body": 0, "Bone_Head": 0, "Bone_Collar": 0, "Bone_Tail": 0, "Bone_WingNear": 0, "Bone_WingFar": 0, "Bone_LegNear": 0, "Bone_LegFar": 0, "Bone_CastSeal": 0}},
         ],
     },
-    "run": {
-        "fps": 30, "durationSec": 0.56, "loop": True, "eventName": "", "eventTimeSec": -1.0, "expression": "Normal",
-        "keyframes": [
-            {"t": 0.00, "pelvisPos": [0, -6], "rot": {"Bone_Body": -8, "Bone_Head": 6, "Bone_Collar": -6, "Bone_Tail": -18, "Bone_WingNear": 34, "Bone_WingFar": -28, "Bone_LegNear": 32, "Bone_LegFar": -30, "Bone_CastSeal": 12}},
-            {"t": 0.14, "pelvisPos": [0, 20], "rot": {"Bone_Body": -4, "Bone_Head": 3, "Bone_Collar": -10, "Bone_Tail": -10, "Bone_WingNear": -20, "Bone_WingFar": 22, "Bone_LegNear": 4, "Bone_LegFar": -4, "Bone_CastSeal": 22}},
-            {"t": 0.28, "pelvisPos": [0, -6], "rot": {"Bone_Body": -8, "Bone_Head": 6, "Bone_Collar": -6, "Bone_Tail": 12, "Bone_WingNear": 34, "Bone_WingFar": -28, "Bone_LegNear": -30, "Bone_LegFar": 32, "Bone_CastSeal": 16}},
-            {"t": 0.42, "pelvisPos": [0, 18], "rot": {"Bone_Body": -4, "Bone_Head": 3, "Bone_Collar": -10, "Bone_Tail": -6, "Bone_WingNear": -18, "Bone_WingFar": 20, "Bone_LegNear": -4, "Bone_LegFar": 4, "Bone_CastSeal": 10}},
-            {"t": 0.56, "pelvisPos": [0, -6], "rot": {"Bone_Body": -8, "Bone_Head": 6, "Bone_Collar": -6, "Bone_Tail": -18, "Bone_WingNear": 34, "Bone_WingFar": -28, "Bone_LegNear": 32, "Bone_LegFar": -30, "Bone_CastSeal": 12}},
-        ],
-    },
+    "run": build_bird_run_clip([b["name"] for b in AVIAN_LAYOUT["bones"]], AVIAN_LAYOUT),
     "attack": {
         "fps": 30, "durationSec": 0.50, "loop": False, "eventName": "OnAttackImpact", "eventTimeSec": 0.233, "expression": "Normal",
         "keyframes": [

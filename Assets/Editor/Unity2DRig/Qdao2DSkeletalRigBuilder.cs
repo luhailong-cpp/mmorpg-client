@@ -686,6 +686,40 @@ namespace MmorpgClient.Editor.Unity2DRig
             Debug.Log("[Qdao2DRig] pb_33_qingyi_huashi built + Style 6 & Mounts showcase scenes updated.");
         }
 
+        [MenuItem("Tools/Qdao/2D Rig/Showcase/17. 原版经典 11 主角 + 7 人形灵宠 2D 骨骼全员验收")]
+        public static void OpenLegacyOriginalShowcaseMenu()
+        {
+            OpenShowcaseSceneForIds(
+                "Assets/Scenes/World/Qdao2DRigShowcase_LegacyOriginal_Heroes.unity",
+                Qdao2DSkeletalRigCatalog.LegacyOriginalCharacterIds,
+                6,
+                "原版经典 11 主角 2D 骨骼（原画风还原 · 30fps 跑步与战斗 5 动作）",
+                PrefabOutputFolder);
+            OpenShowcaseSceneForIds(
+                "Assets/Scenes/World/Qdao2DRigShowcase_LegacyOriginal_HumanoidPets.unity",
+                Qdao2DSkeletalRigCatalog.LegacyHumanoidPetRigIds,
+                4,
+                "原版 7 只人形灵宠 2D 骨骼（原绘本画风还原 · 30fps 待机/跑/战 5 动作）",
+                PetPrefabOutputFolder);
+        }
+
+        [MenuItem("Tools/Qdao/2D Rig/Build Legacy Original 11 Heroes + 7 Humanoid Pets (30fps)")]
+        public static void BuildLegacyOriginalFromCommandLine()
+        {
+            int builtChars = 0;
+            foreach (var id in Qdao2DSkeletalRigCatalog.LegacyOriginalCharacterIds)
+            {
+                if (BuildCharacterRig(id) != null) builtChars++;
+            }
+            int builtPets = 0;
+            foreach (var petId in Qdao2DSkeletalRigCatalog.LegacyHumanoidPetRigIds)
+            {
+                if (BuildPetRig(petId) != null) builtPets++;
+            }
+            OpenLegacyOriginalShowcaseMenu();
+            Debug.Log($"[Qdao2DRig] Legacy Original batch build complete: {builtChars}/{Qdao2DSkeletalRigCatalog.LegacyOriginalCharacterIds.Length} heroes + {builtPets}/{Qdao2DSkeletalRigCatalog.LegacyHumanoidPetRigIds.Length} humanoid pets + 2 showcase scenes saved.");
+        }
+
         [MenuItem("Tools/Qdao/2D Rig/Build All Mount 2D Skeletal Rigs (30fps)")]
         public static void BuildAllMountsMenu()
         {
@@ -731,6 +765,7 @@ namespace MmorpgClient.Editor.Unity2DRig
 
             var dirs = Directory.GetDirectories(artBaseRoot);
             Array.Sort(dirs, StringComparer.Ordinal);
+            int sinceSave = 0;
             foreach (var dir in dirs)
             {
                 var bpPath = Path.Combine(dir, "rig_blueprint.json");
@@ -738,6 +773,11 @@ namespace MmorpgClient.Editor.Unity2DRig
                 var rigId = Path.GetFileName(dir);
                 var prefab = BuildRigFromRoot(rigId, artBaseRoot, prefabOutputFolder, resourcesPrefabOutputFolder, saveAndRefresh: false);
                 if (prefab != null) results.Add(prefab);
+                if (++sinceSave >= 15)
+                {
+                    AssetDatabase.SaveAssets();
+                    sinceSave = 0;
+                }
             }
 
             AssetDatabase.SaveAssets();
@@ -749,6 +789,47 @@ namespace MmorpgClient.Editor.Unity2DRig
         public static void BuildAllCharactersFromCommandLine()
         {
             BuildAllCharacterRigs();
+        }
+
+        public static void BuildPetsMonstersAndMissingCharactersFromCommandLine()
+        {
+            int missingCharBuilt = 0;
+            if (Directory.Exists(RigArtBaseRoot))
+            {
+                var dirs = Directory.GetDirectories(RigArtBaseRoot);
+                Array.Sort(dirs, StringComparer.Ordinal);
+                foreach (var dir in dirs)
+                {
+                    if (!File.Exists(Path.Combine(dir, "rig_blueprint.json"))) continue;
+                    var rigId = Path.GetFileName(dir);
+                    var p1 = $"{PrefabOutputFolder}/{rigId}_2DRig.prefab";
+                    var p2 = $"{ResourcesPrefabOutputFolder}/{rigId}_2DRig.prefab";
+                    var runAnim = $"{RigArtBaseRoot}/{rigId}/Animations30fps/{rigId}_run_30fps.anim";
+                    bool needsBuild = !File.Exists(p1) || !File.Exists(p2) || !File.Exists(runAnim);
+                    if (!needsBuild)
+                    {
+                        var animText = File.ReadAllText(runAnim);
+                        if (!animText.Contains("Bone_LegFrontKnee") || !animText.Contains("Bone_ArmFront"))
+                            needsBuild = true;
+                    }
+                    if (needsBuild)
+                    {
+                        if (BuildRigFromRoot(rigId, RigArtBaseRoot, PrefabOutputFolder, ResourcesPrefabOutputFolder, saveAndRefresh: false) != null)
+                            missingCharBuilt++;
+                    }
+                }
+                if (missingCharBuilt > 0)
+                {
+                    AssetDatabase.SaveAssets();
+                    AssetDatabase.Refresh();
+                }
+            }
+            var pets = BuildAllPetRigs();
+            var monsters = BuildAllMonsterRigs();
+            OpenLegacyOriginalShowcaseMenu();
+            OpenStyle6PainterlyStorybookShowcaseMenu();
+            OpenStyle5MountsShowcaseMenu();
+            Debug.Log($"[Qdao2DRig] Batch missing-chars/pets/monsters build complete: missingChars={missingCharBuilt}, pets={pets.Count}, monsters={monsters.Count} + Legacy/Style6/Mounts showcase scenes saved.");
         }
 
         public static GameObject BuildCharacterRig(string characterId)
@@ -991,9 +1072,18 @@ namespace MmorpgClient.Editor.Unity2DRig
 
         private static string ResolveKneeBoneName(string partId)
         {
-            if (partId == "leg_front") return "Bone_LegFrontKnee";
-            if (partId == "leg_back") return "Bone_LegBackKnee";
-            return null;
+            return partId switch
+            {
+                "leg_front" => "Bone_LegFrontKnee",
+                "leg_back" => "Bone_LegBackKnee",
+                "leg_front_near" => "Bone_LegFNKnee",
+                "leg_front_far" => "Bone_LegFFKnee",
+                "leg_back_near" => "Bone_LegBNKnee",
+                "leg_back_far" => "Bone_LegBFKnee",
+                "leg_near" => "Bone_LegNearKnee",
+                "leg_far" => "Bone_LegFarKnee",
+                _ => null,
+            };
         }
 
         private static bool BlueprintUsesKneeBones(Blueprint bp)
@@ -1005,8 +1095,11 @@ namespace MmorpgClient.Editor.Unity2DRig
                 foreach (var kf in clip.keyframes)
                 {
                     if (kf?.rot == null) continue;
-                    if (kf.rot.ContainsKey("Bone_LegFrontKnee") || kf.rot.ContainsKey("Bone_LegBackKnee"))
-                        return true;
+                    foreach (var boneName in kf.rot.Keys)
+                    {
+                        if (!string.IsNullOrEmpty(boneName) && boneName.EndsWith("Knee", StringComparison.Ordinal))
+                            return true;
+                    }
                 }
             }
             return false;
@@ -1027,22 +1120,49 @@ namespace MmorpgClient.Editor.Unity2DRig
             if (importer == null) return;
             var settings = new TextureImporterSettings();
             importer.ReadTextureSettings(settings);
-            importer.textureType = TextureImporterType.Sprite;
-            importer.spriteImportMode = SpriteImportMode.Single;
-            importer.spritePixelsPerUnit = ppu;
-            importer.alphaIsTransparency = true;
-            importer.mipmapEnabled = false;
-            settings.spriteAlignment = (int)SpriteAlignment.Custom;
             float px = pivot != null && pivot.Length > 0 ? pivot[0] : 0.5f;
             float py = pivot != null && pivot.Length > 1 ? pivot[1] : 0.5f;
-            settings.spritePivot = new Vector2(px, py);
-            settings.spriteMeshType = SpriteMeshType.Tight;
-            importer.SetTextureSettings(settings);
-            importer.SaveAndReimport();
+            var targetPivot = new Vector2(px, py);
+
+            bool importerUpToDate =
+                importer.textureType == TextureImporterType.Sprite &&
+                importer.spriteImportMode == SpriteImportMode.Single &&
+                Mathf.Approximately(importer.spritePixelsPerUnit, ppu) &&
+                importer.alphaIsTransparency &&
+                !importer.mipmapEnabled &&
+                settings.spriteAlignment == (int)SpriteAlignment.Custom &&
+                Vector2.Distance(settings.spritePivot, targetPivot) < 1e-4f &&
+                settings.spriteMeshType == SpriteMeshType.Tight;
+
+            if (!importerUpToDate)
+            {
+                importer.textureType = TextureImporterType.Sprite;
+                importer.spriteImportMode = SpriteImportMode.Single;
+                importer.spritePixelsPerUnit = ppu;
+                importer.alphaIsTransparency = true;
+                importer.mipmapEnabled = false;
+                // ReadTextureSettings 必须在设置 textureType/spriteImportMode 之后调用，否则旧 Default 配置会反向覆盖
+                importer.ReadTextureSettings(settings);
+                settings.spriteAlignment = (int)SpriteAlignment.Custom;
+                settings.spritePivot = targetPivot;
+                settings.spriteMeshType = SpriteMeshType.Tight;
+                importer.SetTextureSettings(settings);
+                importer.SaveAndReimport();
+            }
 
             if (!string.IsNullOrEmpty(kneeBoneName))
             {
-                ConfigureTwoBoneLegSkinning(importer, assetPath, px, py, kneeBoneName);
+                var existingSprite = AssetDatabase.LoadAssetAtPath<Sprite>(assetPath);
+                var existingBones = existingSprite != null ? existingSprite.GetBones() : null;
+                bool hasMatchingKneeSkin =
+                    existingBones != null &&
+                    existingBones.Length == 2 &&
+                    string.Equals(existingBones[1].name, kneeBoneName, StringComparison.Ordinal) &&
+                    existingSprite.GetBindPoses().Length == 2;
+                if (!hasMatchingKneeSkin)
+                {
+                    ConfigureTwoBoneLegSkinning(importer, assetPath, px, py, kneeBoneName);
+                }
             }
         }
 

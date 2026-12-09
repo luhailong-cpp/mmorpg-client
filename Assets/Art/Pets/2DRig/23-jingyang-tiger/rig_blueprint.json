@@ -492,7 +492,7 @@
     },
     "run": {
       "fps": 30,
-      "durationSec": 0.6,
+      "durationSec": 0.533,
       "loop": true,
       "eventName": "",
       "eventTimeSec": -1.0,
@@ -501,91 +501,361 @@
         {
           "t": 0.0,
           "pelvisPos": [
-            0,
-            -8
+            8,
+            20
           ],
+          "bonePos": {
+            "Bone_LegFN": [
+              22,
+              8
+            ],
+            "Bone_LegFF": [
+              14,
+              6
+            ],
+            "Bone_LegBN": [
+              -22,
+              4
+            ],
+            "Bone_LegBF": [
+              -16,
+              6
+            ]
+          },
           "rot": {
-            "Bone_Body": 10,
-            "Bone_Head": -8,
-            "Bone_Collar": -8,
-            "Bone_Tail": -22,
-            "Bone_CastSeal": 12,
-            "Bone_LegFN": 34,
-            "Bone_LegFF": 26,
-            "Bone_LegBN": -32,
-            "Bone_LegBF": -26
+            "Bone_Body": 8.0,
+            "Bone_Head": -6.0,
+            "Bone_Collar": -10.0,
+            "Bone_Tail": -26.0,
+            "Bone_CastSeal": 10.0,
+            "Bone_LegFN": 44.0,
+            "Bone_LegFF": 32.0,
+            "Bone_LegBN": -44.0,
+            "Bone_LegBF": -34.0,
+            "Bone_LegFNKnee": -14.0,
+            "Bone_LegFFKnee": -26.0,
+            "Bone_LegBNKnee": -4.0,
+            "Bone_LegBFKnee": 8.0
           }
         },
         {
-          "t": 0.15,
+          "t": 0.067,
+          "pelvisPos": [
+            2,
+            -12
+          ],
+          "bonePos": {
+            "Bone_LegFN": [
+              14,
+              2
+            ],
+            "Bone_LegFF": [
+              4,
+              0
+            ],
+            "Bone_LegBN": [
+              -12,
+              2
+            ],
+            "Bone_LegBF": [
+              -4,
+              4
+            ]
+          },
+          "rot": {
+            "Bone_Body": 2.0,
+            "Bone_Head": -2.0,
+            "Bone_Collar": -12.0,
+            "Bone_Tail": -18.0,
+            "Bone_CastSeal": 16.0,
+            "Bone_LegFN": 26.0,
+            "Bone_LegFF": 8.0,
+            "Bone_LegBN": -24.0,
+            "Bone_LegBF": -10.0,
+            "Bone_LegFNKnee": -24.0,
+            "Bone_LegFFKnee": -32.0,
+            "Bone_LegBNKnee": 22.0,
+            "Bone_LegBFKnee": 36.0
+          }
+        },
+        {
+          "t": 0.133,
           "pelvisPos": [
             0,
+            -16
+          ],
+          "bonePos": {
+            "Bone_LegFN": [
+              -4,
+              -2
+            ],
+            "Bone_LegFF": [
+              -14,
+              2
+            ],
+            "Bone_LegBN": [
+              6,
+              4
+            ],
+            "Bone_LegBF": [
+              16,
+              8
+            ]
+          },
+          "rot": {
+            "Bone_Body": -6.0,
+            "Bone_Head": 5.0,
+            "Bone_Collar": -8.0,
+            "Bone_Tail": 4.0,
+            "Bone_CastSeal": 22.0,
+            "Bone_LegFN": -6.0,
+            "Bone_LegFF": -22.0,
+            "Bone_LegBN": 12.0,
+            "Bone_LegBF": 26.0,
+            "Bone_LegFNKnee": -28.0,
+            "Bone_LegFFKnee": -44.0,
+            "Bone_LegBNKnee": 48.0,
+            "Bone_LegBFKnee": 54.0
+          }
+        },
+        {
+          "t": 0.2,
+          "pelvisPos": [
+            4,
+            -4
+          ],
+          "bonePos": {
+            "Bone_LegFN": [
+              -18,
+              4
+            ],
+            "Bone_LegFF": [
+              -22,
+              8
+            ],
+            "Bone_LegBN": [
+              20,
+              8
+            ],
+            "Bone_LegBF": [
+              22,
+              6
+            ]
+          },
+          "rot": {
+            "Bone_Body": -10.0,
+            "Bone_Head": 8.0,
+            "Bone_Collar": -6.0,
+            "Bone_Tail": 16.0,
+            "Bone_CastSeal": 18.0,
+            "Bone_LegFN": -34.0,
+            "Bone_LegFF": -44.0,
+            "Bone_LegBN": 38.0,
+            "Bone_LegBF": 44.0,
+            "Bone_LegFNKnee": -64.0,
+            "Bone_LegFFKnee": -68.0,
+            "Bone_LegBNKnee": 40.0,
+            "Bone_LegBFKnee": 26.0
+          }
+        },
+        {
+          "t": 0.267,
+          "pelvisPos": [
+            8,
+            14
+          ],
+          "bonePos": {
+            "Bone_LegFN": [
+              -22,
+              8
+            ],
+            "Bone_LegFF": [
+              -16,
+              6
+            ],
+            "Bone_LegBN": [
+              22,
+              6
+            ],
+            "Bone_LegBF": [
+              16,
+              4
+            ]
+          },
+          "rot": {
+            "Bone_Body": -8.0,
+            "Bone_Head": 6.0,
+            "Bone_Collar": -8.0,
+            "Bone_Tail": 12.0,
+            "Bone_CastSeal": 12.0,
+            "Bone_LegFN": -42.0,
+            "Bone_LegFF": -32.0,
+            "Bone_LegBN": 44.0,
+            "Bone_LegBF": 34.0,
+            "Bone_LegFNKnee": -68.0,
+            "Bone_LegFFKnee": -60.0,
+            "Bone_LegBNKnee": 16.0,
+            "Bone_LegBFKnee": 6.0
+          }
+        },
+        {
+          "t": 0.333,
+          "pelvisPos": [
+            2,
+            -12
+          ],
+          "bonePos": {
+            "Bone_LegFN": [
+              -10,
+              4
+            ],
+            "Bone_LegFF": [
+              -2,
+              2
+            ],
+            "Bone_LegBN": [
+              12,
+              0
+            ],
+            "Bone_LegBF": [
+              4,
+              -2
+            ]
+          },
+          "rot": {
+            "Bone_Body": -2.0,
+            "Bone_Head": 2.0,
+            "Bone_Collar": -12.0,
+            "Bone_Tail": -4.0,
+            "Bone_CastSeal": 16.0,
+            "Bone_LegFN": -18.0,
+            "Bone_LegFF": -4.0,
+            "Bone_LegBN": 24.0,
+            "Bone_LegBF": 8.0,
+            "Bone_LegFNKnee": -58.0,
+            "Bone_LegFFKnee": -48.0,
+            "Bone_LegBNKnee": 10.0,
+            "Bone_LegBFKnee": 4.0
+          }
+        },
+        {
+          "t": 0.4,
+          "pelvisPos": [
+            4,
+            2
+          ],
+          "bonePos": {
+            "Bone_LegFN": [
+              8,
+              4
+            ],
+            "Bone_LegFF": [
+              14,
+              6
+            ],
+            "Bone_LegBN": [
+              -8,
+              -2
+            ],
+            "Bone_LegBF": [
+              -16,
+              0
+            ]
+          },
+          "rot": {
+            "Bone_Body": 6.0,
+            "Bone_Head": -5.0,
+            "Bone_Collar": -10.0,
+            "Bone_Tail": -16.0,
+            "Bone_CastSeal": 20.0,
+            "Bone_LegFN": 14.0,
+            "Bone_LegFF": 26.0,
+            "Bone_LegBN": -12.0,
+            "Bone_LegBF": -26.0,
+            "Bone_LegFNKnee": -44.0,
+            "Bone_LegFFKnee": -32.0,
+            "Bone_LegBNKnee": 2.0,
+            "Bone_LegBFKnee": -4.0
+          }
+        },
+        {
+          "t": 0.467,
+          "pelvisPos": [
+            8,
             18
           ],
+          "bonePos": {
+            "Bone_LegFN": [
+              18,
+              8
+            ],
+            "Bone_LegFF": [
+              20,
+              8
+            ],
+            "Bone_LegBN": [
+              -20,
+              2
+            ],
+            "Bone_LegBF": [
+              -22,
+              4
+            ]
+          },
           "rot": {
-            "Bone_Body": 4,
-            "Bone_Head": -3,
-            "Bone_Collar": -12,
-            "Bone_Tail": -14,
-            "Bone_CastSeal": 24,
-            "Bone_LegFN": 8,
-            "Bone_LegFF": -6,
-            "Bone_LegBN": -6,
-            "Bone_LegBF": 8
+            "Bone_Body": 10.0,
+            "Bone_Head": -8.0,
+            "Bone_Collar": -8.0,
+            "Bone_Tail": -24.0,
+            "Bone_CastSeal": 14.0,
+            "Bone_LegFN": 36.0,
+            "Bone_LegFF": 38.0,
+            "Bone_LegBN": -38.0,
+            "Bone_LegBF": -42.0,
+            "Bone_LegFNKnee": -24.0,
+            "Bone_LegFFKnee": -20.0,
+            "Bone_LegBNKnee": -6.0,
+            "Bone_LegBFKnee": -2.0
           }
         },
         {
-          "t": 0.3,
+          "t": 0.533,
           "pelvisPos": [
-            0,
-            -8
+            8,
+            20
           ],
+          "bonePos": {
+            "Bone_LegFN": [
+              22,
+              8
+            ],
+            "Bone_LegFF": [
+              14,
+              6
+            ],
+            "Bone_LegBN": [
+              -22,
+              4
+            ],
+            "Bone_LegBF": [
+              -16,
+              6
+            ]
+          },
           "rot": {
-            "Bone_Body": -10,
-            "Bone_Head": 9,
-            "Bone_Collar": -6,
-            "Bone_Tail": 14,
-            "Bone_CastSeal": 18,
-            "Bone_LegFN": -30,
-            "Bone_LegFF": -24,
-            "Bone_LegBN": 32,
-            "Bone_LegBF": 24
-          }
-        },
-        {
-          "t": 0.45,
-          "pelvisPos": [
-            0,
-            16
-          ],
-          "rot": {
-            "Bone_Body": -3,
-            "Bone_Head": 3,
-            "Bone_Collar": -10,
-            "Bone_Tail": -8,
-            "Bone_CastSeal": 10,
-            "Bone_LegFN": -6,
-            "Bone_LegFF": 8,
-            "Bone_LegBN": 6,
-            "Bone_LegBF": -8
-          }
-        },
-        {
-          "t": 0.6,
-          "pelvisPos": [
-            0,
-            -8
-          ],
-          "rot": {
-            "Bone_Body": 10,
-            "Bone_Head": -8,
-            "Bone_Collar": -8,
-            "Bone_Tail": -22,
-            "Bone_CastSeal": 12,
-            "Bone_LegFN": 34,
-            "Bone_LegFF": 26,
-            "Bone_LegBN": -32,
-            "Bone_LegBF": -26
+            "Bone_Body": 8.0,
+            "Bone_Head": -6.0,
+            "Bone_Collar": -10.0,
+            "Bone_Tail": -26.0,
+            "Bone_CastSeal": 10.0,
+            "Bone_LegFN": 44.0,
+            "Bone_LegFF": 32.0,
+            "Bone_LegBN": -44.0,
+            "Bone_LegBF": -34.0,
+            "Bone_LegFNKnee": -14.0,
+            "Bone_LegFFKnee": -26.0,
+            "Bone_LegBNKnee": -4.0,
+            "Bone_LegBFKnee": 8.0
           }
         }
       ]

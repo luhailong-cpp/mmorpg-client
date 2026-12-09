@@ -84,12 +84,6 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
                     Assert.That(portrait.texture.width, Is.EqualTo(1024), artId);
                     Assert.That(portrait.texture.height, Is.EqualTo(1024), artId);
 
-                    using var east = QdaoPetCatalog.Acquire(artId, "idle", "E");
-                    using var west = QdaoPetCatalog.Acquire(artId, "idle", "W");
-                    Assert.That(east?.IsValid, Is.True, artId + " idle/E");
-                    Assert.That(west?.IsValid, Is.True, artId + " idle/W");
-                    Assert.That(east.Frames[0].texture, Is.Not.SameAs(west.Frames[0].texture), artId + " E/W must be distinct");
-
                     Assert.That(Qdao2DSkeletalRigCatalog.HasPetRig(artId), Is.True, "Pet rig not registered: " + artId);
                     var petPrefab = Qdao2DSkeletalRigCatalog.TryLoadPetPrefab(artId);
                     Assert.That(petPrefab, Is.Not.Null, "Missing 2D skeletal pet prefab: " + artId);
@@ -144,8 +138,8 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
                 var ctrl = prefab.GetComponent<Qdao2DSkeletalActorController>();
                 Assert.That(ctrl?.RigAnimator?.runtimeAnimatorController, Is.Not.Null, petId);
                 var clipNames = ctrl.RigAnimator.runtimeAnimatorController.animationClips.Select(c => c.name).ToArray();
-                Assert.That(clipNames.Length, Is.EqualTo(4), "Battle pet should have 4 battle clips: " + petId);
-                Assert.That(clipNames.Any(n => n.EndsWith("_run_30fps")), Is.False, "Battle pet must not include run clip: " + petId);
+                Assert.That(clipNames.Length, Is.EqualTo(5), "Battle pet should have 5 clips (idle/run/attack/cast/hit): " + petId);
+                Assert.That(clipNames.Any(n => n.EndsWith("_run_30fps")), Is.True, "Battle pet must include 30fps run clip: " + petId);
             }
 
             Assert.That(Qdao2DSkeletalRigCatalog.RegisteredMonsterRigIds.Length, Is.EqualTo(8));
@@ -157,8 +151,8 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
                 var ctrl = prefab.GetComponent<Qdao2DSkeletalActorController>();
                 Assert.That(ctrl?.RigAnimator?.runtimeAnimatorController, Is.Not.Null, monId);
                 var clipNames = ctrl.RigAnimator.runtimeAnimatorController.animationClips.Select(c => c.name).ToArray();
-                Assert.That(clipNames.Length, Is.EqualTo(4), "Battle monster should have 4 battle clips: " + monId);
-                Assert.That(clipNames.Any(n => n.EndsWith("_run_30fps")), Is.False, "Battle monster must not include run clip: " + monId);
+                Assert.That(clipNames.Length, Is.EqualTo(5), "Battle monster should have 5 clips (idle/run/attack/cast/hit): " + monId);
+                Assert.That(clipNames.Any(n => n.EndsWith("_run_30fps")), Is.True, "Battle monster must include 30fps run clip: " + monId);
             }
 
             string[] wave3Npcs =
@@ -217,8 +211,8 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
                 var ctrl = prefab.GetComponent<Qdao2DSkeletalActorController>();
                 Assert.That(ctrl?.RigAnimator?.runtimeAnimatorController, Is.Not.Null, petId);
                 var clipNames = ctrl.RigAnimator.runtimeAnimatorController.animationClips.Select(c => c.name).ToArray();
-                Assert.That(clipNames.Length, Is.EqualTo(4), "Battle pet should have 4 battle clips: " + petId);
-                Assert.That(clipNames.Any(n => n.EndsWith("_run_30fps")), Is.False, "Battle pet must not include run clip: " + petId);
+                Assert.That(clipNames.Length, Is.EqualTo(5), "Battle pet should have 5 clips (idle/run/attack/cast/hit): " + petId);
+                Assert.That(clipNames.Any(n => n.EndsWith("_run_30fps")), Is.True, "Battle pet must include 30fps run clip: " + petId);
             }
 
             Assert.That(Qdao2DSkeletalRigCatalog.Wave4MonsterRigIds.Length, Is.EqualTo(8));
@@ -230,8 +224,8 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
                 var ctrl = prefab.GetComponent<Qdao2DSkeletalActorController>();
                 Assert.That(ctrl?.RigAnimator?.runtimeAnimatorController, Is.Not.Null, monId);
                 var clipNames = ctrl.RigAnimator.runtimeAnimatorController.animationClips.Select(c => c.name).ToArray();
-                Assert.That(clipNames.Length, Is.EqualTo(4), "Battle monster should have 4 battle clips: " + monId);
-                Assert.That(clipNames.Any(n => n.EndsWith("_run_30fps")), Is.False, "Battle monster must not include run clip: " + monId);
+                Assert.That(clipNames.Length, Is.EqualTo(5), "Battle monster should have 5 clips (idle/run/attack/cast/hit): " + monId);
+                Assert.That(clipNames.Any(n => n.EndsWith("_run_30fps")), Is.True, "Battle monster must include 30fps run clip: " + monId);
             }
 
             string[] wave4Npcs =
@@ -359,6 +353,53 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
                 Assert.That(portrait.texture.width, Is.EqualTo(1024), id);
                 Assert.That(portrait.texture.height, Is.EqualTo(1024), id);
             }
+        }
+
+        [Test]
+        public void LegacyOriginal_11HeroesAnd7HumanoidPets_AllHave30fps2DRigsAnd1024Portraits()
+        {
+            var legacyHeroes = Qdao2DSkeletalRigCatalog.LegacyOriginalCharacterIds;
+            Assert.That(legacyHeroes.Length, Is.EqualTo(11));
+            foreach (var id in legacyHeroes)
+            {
+                Assert.That(Qdao2DSkeletalRigCatalog.IsPureSkeletalCharacter(id), Is.True, id);
+                Assert.That(Qdao2DSkeletalRigCatalog.IsLegacyOriginalCharacter(id), Is.True, id);
+                Assert.That(QdaoCharacterCatalog.Find(id), Is.Not.Null, id);
+                var prefab = Qdao2DSkeletalRigCatalog.TryLoadPrefab(id);
+                Assert.That(prefab, Is.Not.Null, "Missing legacy hero 2DRig prefab: " + id);
+                var ctrl = prefab.GetComponent<Qdao2DSkeletalActorController>();
+                Assert.That(ctrl?.RigAnimator?.runtimeAnimatorController, Is.Not.Null, id);
+                var clips = ctrl.RigAnimator.runtimeAnimatorController.animationClips.Select(c => c.name).ToArray();
+                Assert.That(clips.Length, Is.EqualTo(5), "Legacy hero must include 5 30fps clips: " + id);
+                Assert.That(clips.Any(n => n.EndsWith("_run_30fps")), Is.True, id);
+
+                var portrait = QdaoCharacterCatalog.LoadPortrait(id);
+                Assert.That(portrait, Is.Not.Null, "Missing legacy hero portrait: " + id);
+                Assert.That(portrait.texture.width, Is.EqualTo(1024), id);
+                Assert.That(portrait.texture.height, Is.EqualTo(1024), id);
+            }
+
+            var legacyPets = Qdao2DSkeletalRigCatalog.LegacyHumanoidPetRigIds;
+            Assert.That(legacyPets.Length, Is.EqualTo(7));
+            foreach (var petId in legacyPets)
+            {
+                Assert.That(Qdao2DSkeletalRigCatalog.HasPetRig(petId), Is.True, petId);
+                Assert.That(Qdao2DSkeletalRigCatalog.IsLegacyHumanoidPet(petId), Is.True, petId);
+                Assert.That(QdaoPetCatalog.Find(petId), Is.Not.Null, petId);
+                var prefab = Qdao2DSkeletalRigCatalog.TryLoadPetPrefab(petId);
+                Assert.That(prefab, Is.Not.Null, "Missing legacy humanoid pet 2DRig prefab: " + petId);
+                var ctrl = prefab.GetComponent<Qdao2DSkeletalActorController>();
+                Assert.That(ctrl?.RigAnimator?.runtimeAnimatorController, Is.Not.Null, petId);
+                var portrait = QdaoPetCatalog.LoadPortrait(petId);
+                Assert.That(portrait, Is.Not.Null, "Missing legacy humanoid pet portrait: " + petId);
+                Assert.That(portrait.texture.width, Is.EqualTo(1024), petId);
+                Assert.That(portrait.texture.height, Is.EqualTo(1024), petId);
+            }
+
+            // 确认已下线的非人形 07-cangzhanglin (tableId=12, modelId=1012) 无缝映射至 27-jade-qilin
+            var remapped = QdaoPetCatalog.Resolve(12u, 1012u);
+            Assert.That(remapped, Is.Not.Null);
+            Assert.That(remapped.id, Is.EqualTo("27-jade-qilin"));
         }
     }
 }
