@@ -31,7 +31,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 7672243628484057635}
+  - {fileID: 1156711367924636847}
   m_Father: {fileID: 985026903833371503}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &4265637572646812837
@@ -108,7 +108,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Unity.2D.Animation.Runtime::UnityEngine.U2D.Animation.SpriteSkin
   m_RootTransform: {fileID: 6489197240621197623}
   m_BoneTransforms:
-  - {fileID: 7672243628484057635}
+  - {fileID: 1156711367924636847}
   - {fileID: 8335820047654302255}
   m_Bounds:
     m_Center: {x: 0, y: 0, z: 0}
@@ -416,7 +416,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 1143262350116182031}
+  - {fileID: 7672243628484057635}
   m_Father: {fileID: 7835466801911435984}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &8206288680601575907
@@ -493,7 +493,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Unity.2D.Animation.Runtime::UnityEngine.U2D.Animation.SpriteSkin
   m_RootTransform: {fileID: 4511958892421770532}
   m_BoneTransforms:
-  - {fileID: 1143262350116182031}
+  - {fileID: 7672243628484057635}
   - {fileID: 2273087513958660250}
   m_Bounds:
     m_Center: {x: 0, y: 0, z: 0}
@@ -1062,7 +1062,7 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
---- !u!1 &4784884271641530721
+--- !u!1 &4952406836160933310
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -1070,7 +1070,7 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 1143262350116182031}
+  - component: {fileID: 1156711367924636847}
   m_Layer: 0
   m_Name: SkinBone_Thigh
   m_TagString: Untagged
@@ -1078,21 +1078,21 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &1143262350116182031
+--- !u!4 &1156711367924636847
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4784884271641530721}
+  m_GameObject: {fileID: 4952406836160933310}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 2273087513958660250}
-  m_Father: {fileID: 4511958892421770532}
+  - {fileID: 8335820047654302255}
+  m_Father: {fileID: 6489197240621197623}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &5319524875271832318
 GameObject:
@@ -1248,7 +1248,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 1143262350116182031}
+  m_Father: {fileID: 7672243628484057635}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &5821996800494316494
 GameObject:
@@ -1638,7 +1638,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 7672243628484057635}
+  m_Father: {fileID: 1156711367924636847}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &7620232119439573628
 GameObject:
@@ -1669,8 +1669,8 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 8335820047654302255}
-  m_Father: {fileID: 6489197240621197623}
+  - {fileID: 2273087513958660250}
+  m_Father: {fileID: 4511958892421770532}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &7902026157965000750
 GameObject:

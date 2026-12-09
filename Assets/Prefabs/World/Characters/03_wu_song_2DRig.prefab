@@ -527,8 +527,8 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 3558547008995720388}
-  m_Father: {fileID: 7118667913987521287}
+  - {fileID: 7236234036488711836}
+  m_Father: {fileID: 5285643470450386080}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &3139979119133507570
 GameObject:
@@ -902,7 +902,7 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
---- !u!1 &4427719173657457842
+--- !u!1 &4431274540661494862
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -910,7 +910,7 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 1308567348819693073}
+  - component: {fileID: 4397163268239115189}
   m_Layer: 0
   m_Name: SkinBone_Thigh
   m_TagString: Untagged
@@ -918,21 +918,21 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &1308567348819693073
+--- !u!4 &4397163268239115189
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4427719173657457842}
+  m_GameObject: {fileID: 4431274540661494862}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 7236234036488711836}
-  m_Father: {fileID: 5285643470450386080}
+  - {fileID: 3558547008995720388}
+  m_Father: {fileID: 7118667913987521287}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &4529837252119396544
 GameObject:
@@ -1027,7 +1027,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 1308567348819693073}
+  m_Father: {fileID: 4377077819916628607}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &5346351940330773796
 GameObject:
@@ -1252,7 +1252,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 1308567348819693073}
+  - {fileID: 4377077819916628607}
   m_Father: {fileID: 5644375839778509289}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &3080954916399039966
@@ -1329,7 +1329,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Unity.2D.Animation.Runtime::UnityEngine.U2D.Animation.SpriteSkin
   m_RootTransform: {fileID: 5285643470450386080}
   m_BoneTransforms:
-  - {fileID: 1308567348819693073}
+  - {fileID: 4377077819916628607}
   - {fileID: 7236234036488711836}
   m_Bounds:
     m_Center: {x: 0, y: 0, z: 0}
@@ -1400,7 +1400,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 4377077819916628607}
+  - {fileID: 4397163268239115189}
   m_Father: {fileID: 5787548675213423802}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &8610753815772723147
@@ -1477,7 +1477,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Unity.2D.Animation.Runtime::UnityEngine.U2D.Animation.SpriteSkin
   m_RootTransform: {fileID: 7118667913987521287}
   m_BoneTransforms:
-  - {fileID: 4377077819916628607}
+  - {fileID: 4397163268239115189}
   - {fileID: 3558547008995720388}
   m_Bounds:
     m_Center: {x: 0, y: 0, z: 0}
@@ -1887,5 +1887,5 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 4377077819916628607}
+  m_Father: {fileID: 4397163268239115189}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
