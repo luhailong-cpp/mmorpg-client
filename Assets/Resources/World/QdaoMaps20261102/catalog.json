@@ -255,13 +255,13 @@
           "id": "spring",
           "resourceRoot": "World/QdaoMaps20261102/xuanyuan-tomb-f1/xuanyuan-tomb-f1-hd4x-20261202-v001/spring/a8aa4187cd0a18109a63d8b538b069b4e2a53fe229be089279f1a12f669c9058/",
           "layoutSha256": "a8aa4187cd0a18109a63d8b538b069b4e2a53fe229be089279f1a12f669c9058",
-          "artStatus": "formal_tiles_overview"
+          "artStatus": "formal_art_delivery"
         },
         {
           "id": "mid-autumn",
           "resourceRoot": "World/QdaoMaps20261102/xuanyuan-tomb-f1/xuanyuan-tomb-f1-hd4x-20261202-v001/mid-autumn/d654cdc385691ef4e1df80a34888a644ebd63c8c242c8c106457e32b18b55eeb/",
           "layoutSha256": "d654cdc385691ef4e1df80a34888a644ebd63c8c242c8c106457e32b18b55eeb",
-          "artStatus": "formal_tiles_overview"
+          "artStatus": "formal_art_delivery"
         }
       ]
     },
@@ -975,7 +975,7 @@
           "id": "spring",
           "resourceRoot": "World/QdaoMaps20261102/map50001/pc50001-spring-hd4x-20261204-v004/spring/438fea899df23b3079dd9d54a11eead75c22127cd824ccba54fffacb22915189/",
           "layoutSha256": "438fea899df23b3079dd9d54a11eead75c22127cd824ccba54fffacb22915189",
-          "artStatus": "formal_tiles_overview"
+          "artStatus": "formal_art_delivery"
         }
       ]
     },
@@ -1079,13 +1079,13 @@
           "id": "spring",
           "resourceRoot": "World/QdaoMaps20261102/luting-ferry/luting-ferry-v003-20261204/spring/0eaf2cbc2d7585aa38ce216ff5fd44fb7325e6262e61d3a20aac85a7962cd640/",
           "layoutSha256": "0eaf2cbc2d7585aa38ce216ff5fd44fb7325e6262e61d3a20aac85a7962cd640",
-          "artStatus": "formal_tiles_overview"
+          "artStatus": "formal_art_delivery"
         },
         {
           "id": "mid-autumn",
           "resourceRoot": "World/QdaoMaps20261102/luting-ferry/luting-ferry-v003-20261204/mid-autumn/cf1f639debe89b2fe5133053cff775fae544ea9bcc26a095f3044e8aa2cb3883/",
           "layoutSha256": "cf1f639debe89b2fe5133053cff775fae544ea9bcc26a095f3044e8aa2cb3883",
-          "artStatus": "formal_tiles_overview"
+          "artStatus": "formal_art_delivery"
         }
       ]
     },
@@ -1101,13 +1101,13 @@
           "id": "spring",
           "resourceRoot": "World/QdaoMaps20261102/chitao-market/chitao-market-hd4x-20261204/spring/6194cf77fef2eb9ef710b4d99a32b8830d5f01e0398f17953d0332d688af8339/",
           "layoutSha256": "6194cf77fef2eb9ef710b4d99a32b8830d5f01e0398f17953d0332d688af8339",
-          "artStatus": "formal_tiles_overview"
+          "artStatus": "formal_art_delivery"
         },
         {
           "id": "mid-autumn",
           "resourceRoot": "World/QdaoMaps20261102/chitao-market/chitao-market-hd4x-20261204/mid-autumn/0fca252f48b4b1cc105d9e409627b9bdf5f14760b75017c35d7722a6ae939a0d/",
           "layoutSha256": "0fca252f48b4b1cc105d9e409627b9bdf5f14760b75017c35d7722a6ae939a0d",
-          "artStatus": "formal_tiles_overview"
+          "artStatus": "formal_art_delivery"
         }
       ]
     },
@@ -1277,7 +1277,7 @@
           "id": "spring",
           "resourceRoot": "World/QdaoMaps20261102/windmoon-garden/pc07000-spring-255-20261203-v001/spring/54c2631aa7d67a9da6aa8c8394437324dea46712061764f10a3ec2506f7be495/",
           "layoutSha256": "54c2631aa7d67a9da6aa8c8394437324dea46712061764f10a3ec2506f7be495",
-          "artStatus": "formal_tiles_overview"
+          "artStatus": "formal_art_delivery"
         }
       ]
     }

@@ -1,0 +1,186 @@
+{
+  "schemaVersion": 2,
+  "deliveryStatus": "formal_runtime_tiles",
+  "hasAlpha": true,
+  "key": "taixuan-temple",
+  "sceneId": 27,
+  "revision": "taixuan-temple-dual-20261127-v001",
+  "appearance": "spring",
+  "resourceRoot": "World/QdaoMaps20261102/taixuan-temple/taixuan-temple-dual-20261127-v001/spring/d54b6eda57bd76d8a9b979bdc2e854e2649a593fb0346d697284f1582a3cb85d/",
+  "layoutSha256": "d54b6eda57bd76d8a9b979bdc2e854e2649a593fb0346d697284f1582a3cb85d",
+  "columns": 4,
+  "rows": 4,
+  "tilePixels": 1024,
+  "worldRect": {
+    "x": 0.0,
+    "y": 0.0,
+    "width": 160.0,
+    "height": 160.0
+  },
+  "effectiveWorldRect": {
+    "x": 8.75,
+    "y": 8.75,
+    "width": 142.5,
+    "height": 142.5
+  },
+  "imageRect": {
+    "x": 224,
+    "y": 224,
+    "width": 3648,
+    "height": 3648
+  },
+  "referenceWidth": 3648,
+  "referenceHeight": 3648,
+  "sourceImageCommit": "15b3c1954b76ca7e2f8679d3a2499488009c3b63",
+  "sourceMasterPath": "designs/taixuan-temple-dual-20261127-v001/spring/master.png",
+  "sourceMasterSha256": "6d1c83d87589f4a463094da5450fed9baffac407a306e34d01438d167494bbb2",
+  "deliveredTileCount": 16,
+  "deliveredImageBytes": 24206919,
+  "navigationPlanSha256": "f59cdbf5053c0c19d4a24239db81bf28da8c77fd9352f5986b0f8e6c827a95f9",
+  "tiles": [
+    {
+      "row": 1,
+      "column": 1,
+      "resourcePath": "World/QdaoMaps20261102/taixuan-temple/taixuan-temple-dual-20261127-v001/spring/d54b6eda57bd76d8a9b979bdc2e854e2649a593fb0346d697284f1582a3cb85d/tiles/r01_c01",
+      "sha256": "0ffc682299344fd96f7b3989b4d7e2db33cfd6af0f0cabacacc09a61518176e7",
+      "bytes": 1252073,
+      "nativeSha256": "6d1c83d87589f4a463094da5450fed9baffac407a306e34d01438d167494bbb2",
+      "nativePixels": 3648
+    },
+    {
+      "row": 1,
+      "column": 2,
+      "resourcePath": "World/QdaoMaps20261102/taixuan-temple/taixuan-temple-dual-20261127-v001/spring/d54b6eda57bd76d8a9b979bdc2e854e2649a593fb0346d697284f1582a3cb85d/tiles/r01_c02",
+      "sha256": "52b5bc8a266611f6563ad2efb76b14cf0943b8acefc82fc01c39f225ffd65275",
+      "bytes": 1486227,
+      "nativeSha256": "6d1c83d87589f4a463094da5450fed9baffac407a306e34d01438d167494bbb2",
+      "nativePixels": 3648
+    },
+    {
+      "row": 1,
+      "column": 3,
+      "resourcePath": "World/QdaoMaps20261102/taixuan-temple/taixuan-temple-dual-20261127-v001/spring/d54b6eda57bd76d8a9b979bdc2e854e2649a593fb0346d697284f1582a3cb85d/tiles/r01_c03",
+      "sha256": "9a252984c9dca9e6e587353a9ae8979d4136c0d1cac6dd796d9f96ac51558e7b",
+      "bytes": 1492067,
+      "nativeSha256": "6d1c83d87589f4a463094da5450fed9baffac407a306e34d01438d167494bbb2",
+      "nativePixels": 3648
+    },
+    {
+      "row": 1,
+      "column": 4,
+      "resourcePath": "World/QdaoMaps20261102/taixuan-temple/taixuan-temple-dual-20261127-v001/spring/d54b6eda57bd76d8a9b979bdc2e854e2649a593fb0346d697284f1582a3cb85d/tiles/r01_c04",
+      "sha256": "3fdfb9bd599adbf4d2af4bd51469a6005b1454896ee345294e827134eacdac65",
+      "bytes": 1195942,
+      "nativeSha256": "6d1c83d87589f4a463094da5450fed9baffac407a306e34d01438d167494bbb2",
+      "nativePixels": 3648
+    },
+    {
+      "row": 2,
+      "column": 1,
+      "resourcePath": "World/QdaoMaps20261102/taixuan-temple/taixuan-temple-dual-20261127-v001/spring/d54b6eda57bd76d8a9b979bdc2e854e2649a593fb0346d697284f1582a3cb85d/tiles/r02_c01",
+      "sha256": "a4b55b2d90643bd20416d3af8afabaeb10ca4b3800613548cde021732e8fd689",
+      "bytes": 1514190,
+      "nativeSha256": "6d1c83d87589f4a463094da5450fed9baffac407a306e34d01438d167494bbb2",
+      "nativePixels": 3648
+    },
+    {
+      "row": 2,
+      "column": 2,
+      "resourcePath": "World/QdaoMaps20261102/taixuan-temple/taixuan-temple-dual-20261127-v001/spring/d54b6eda57bd76d8a9b979bdc2e854e2649a593fb0346d697284f1582a3cb85d/tiles/r02_c02",
+      "sha256": "300ad8cde46811c96027060b2a925d47ce5d838851fae06e545dc6563a1d8b6e",
+      "bytes": 1829061,
+      "nativeSha256": "6d1c83d87589f4a463094da5450fed9baffac407a306e34d01438d167494bbb2",
+      "nativePixels": 3648
+    },
+    {
+      "row": 2,
+      "column": 3,
+      "resourcePath": "World/QdaoMaps20261102/taixuan-temple/taixuan-temple-dual-20261127-v001/spring/d54b6eda57bd76d8a9b979bdc2e854e2649a593fb0346d697284f1582a3cb85d/tiles/r02_c03",
+      "sha256": "1c8e0a1ef0a5b5296ca1948ba9b0e970be0f622f177d110be22b28d70e3e947d",
+      "bytes": 1852207,
+      "nativeSha256": "6d1c83d87589f4a463094da5450fed9baffac407a306e34d01438d167494bbb2",
+      "nativePixels": 3648
+    },
+    {
+      "row": 2,
+      "column": 4,
+      "resourcePath": "World/QdaoMaps20261102/taixuan-temple/taixuan-temple-dual-20261127-v001/spring/d54b6eda57bd76d8a9b979bdc2e854e2649a593fb0346d697284f1582a3cb85d/tiles/r02_c04",
+      "sha256": "3f96fe071b24e9fbe967c7c5a810de81dbb1c9c528ce5e3e66f649d342c07c16",
+      "bytes": 1568840,
+      "nativeSha256": "6d1c83d87589f4a463094da5450fed9baffac407a306e34d01438d167494bbb2",
+      "nativePixels": 3648
+    },
+    {
+      "row": 3,
+      "column": 1,
+      "resourcePath": "World/QdaoMaps20261102/taixuan-temple/taixuan-temple-dual-20261127-v001/spring/d54b6eda57bd76d8a9b979bdc2e854e2649a593fb0346d697284f1582a3cb85d/tiles/r03_c01",
+      "sha256": "a11f58afee9a6b643232602052c89f904fa8d219e27237aacaed7930feb9beaa",
+      "bytes": 1546669,
+      "nativeSha256": "6d1c83d87589f4a463094da5450fed9baffac407a306e34d01438d167494bbb2",
+      "nativePixels": 3648
+    },
+    {
+      "row": 3,
+      "column": 2,
+      "resourcePath": "World/QdaoMaps20261102/taixuan-temple/taixuan-temple-dual-20261127-v001/spring/d54b6eda57bd76d8a9b979bdc2e854e2649a593fb0346d697284f1582a3cb85d/tiles/r03_c02",
+      "sha256": "af5bab7ab486a22853748b5cc702ec27a5a7e5ff3de0ac6061fbd97876ea363b",
+      "bytes": 1858195,
+      "nativeSha256": "6d1c83d87589f4a463094da5450fed9baffac407a306e34d01438d167494bbb2",
+      "nativePixels": 3648
+    },
+    {
+      "row": 3,
+      "column": 3,
+      "resourcePath": "World/QdaoMaps20261102/taixuan-temple/taixuan-temple-dual-20261127-v001/spring/d54b6eda57bd76d8a9b979bdc2e854e2649a593fb0346d697284f1582a3cb85d/tiles/r03_c03",
+      "sha256": "99acf8447942b8de461a357115c1ecd88335b303cfe560c6e78d7912318f4cd2",
+      "bytes": 1782028,
+      "nativeSha256": "6d1c83d87589f4a463094da5450fed9baffac407a306e34d01438d167494bbb2",
+      "nativePixels": 3648
+    },
+    {
+      "row": 3,
+      "column": 4,
+      "resourcePath": "World/QdaoMaps20261102/taixuan-temple/taixuan-temple-dual-20261127-v001/spring/d54b6eda57bd76d8a9b979bdc2e854e2649a593fb0346d697284f1582a3cb85d/tiles/r03_c04",
+      "sha256": "cac2277e7c838a0ffa2ce5c84cec888fc905f3a60889270249f4a6e5c0d139cc",
+      "bytes": 1532461,
+      "nativeSha256": "6d1c83d87589f4a463094da5450fed9baffac407a306e34d01438d167494bbb2",
+      "nativePixels": 3648
+    },
+    {
+      "row": 4,
+      "column": 1,
+      "resourcePath": "World/QdaoMaps20261102/taixuan-temple/taixuan-temple-dual-20261127-v001/spring/d54b6eda57bd76d8a9b979bdc2e854e2649a593fb0346d697284f1582a3cb85d/tiles/r04_c01",
+      "sha256": "149cf4b8ed1ede7f703f66284d2d9cefe60b43da1cc2a0ec1477ca8bb08438f2",
+      "bytes": 1213062,
+      "nativeSha256": "6d1c83d87589f4a463094da5450fed9baffac407a306e34d01438d167494bbb2",
+      "nativePixels": 3648
+    },
+    {
+      "row": 4,
+      "column": 2,
+      "resourcePath": "World/QdaoMaps20261102/taixuan-temple/taixuan-temple-dual-20261127-v001/spring/d54b6eda57bd76d8a9b979bdc2e854e2649a593fb0346d697284f1582a3cb85d/tiles/r04_c02",
+      "sha256": "2531d55292de36951e1cc808fb3e68228b794421b21a0a30ca350150f55caa78",
+      "bytes": 1460061,
+      "nativeSha256": "6d1c83d87589f4a463094da5450fed9baffac407a306e34d01438d167494bbb2",
+      "nativePixels": 3648
+    },
+    {
+      "row": 4,
+      "column": 3,
+      "resourcePath": "World/QdaoMaps20261102/taixuan-temple/taixuan-temple-dual-20261127-v001/spring/d54b6eda57bd76d8a9b979bdc2e854e2649a593fb0346d697284f1582a3cb85d/tiles/r04_c03",
+      "sha256": "3c309804bc85bdc0bb36ca2628d213bad54e08628d754d436afb410eee7a4ee8",
+      "bytes": 1393234,
+      "nativeSha256": "6d1c83d87589f4a463094da5450fed9baffac407a306e34d01438d167494bbb2",
+      "nativePixels": 3648
+    },
+    {
+      "row": 4,
+      "column": 4,
+      "resourcePath": "World/QdaoMaps20261102/taixuan-temple/taixuan-temple-dual-20261127-v001/spring/d54b6eda57bd76d8a9b979bdc2e854e2649a593fb0346d697284f1582a3cb85d/tiles/r04_c04",
+      "sha256": "73564b1334537292eb5cb56c61e87e9cfad7a259c90d4ece9fa36e9dd554e4f2",
+      "bytes": 1230602,
+      "nativeSha256": "6d1c83d87589f4a463094da5450fed9baffac407a306e34d01438d167494bbb2",
+      "nativePixels": 3648
+    }
+  ]
+}
