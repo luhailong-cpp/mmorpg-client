@@ -101,6 +101,9 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                 11u => "share_card_skin_01",
                 12u => "share_card_skin_02",
                 13u => "formation_skin_starlight",
+                14u => "chat_bubble_skin_02",
+                15u => "share_card_skin_02",
+                16u => "formation_skin_fire",
                 _ => null,
             };
             var sprite = LoadShowcaseCosmetic(fallback);
@@ -132,6 +135,9 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             3418u => LoadShowcaseCosmetic("icon_city_lantern"),
             3419u => LoadShowcaseCosmetic("icon_city_firework"),
             3420u => LoadShowcaseCosmetic("icon_city_tea_table"),
+            3422u => LoadShowcaseCosmetic("icon_city_firecracker") ?? LoadShowcaseCosmetic("icon_city_firework"),
+            3423u => LoadShowcaseCosmetic("icon_city_lion_dance") ?? LoadShowcaseCosmetic("icon_city_lantern"),
+            3424u => LoadShowcaseCosmetic("icon_city_grand_firework") ?? LoadShowcaseCosmetic("icon_city_firework"),
             _ => null,
         };
 
@@ -139,6 +145,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
         {
             3418u => LoadSprite(CelebrationPropsRoot + "prop_city_lantern_world") ?? LoadCelebrationIcon(itemConfigId),
             3420u => LoadSprite(CelebrationPropsRoot + "prop_city_tea_table_world") ?? LoadCelebrationIcon(itemConfigId),
+            3423u => LoadSprite(CelebrationPropsRoot + "prop_city_lion_dance_world") ?? LoadCelebrationIcon(itemConfigId),
             _ => LoadCelebrationIcon(itemConfigId),
         };
 

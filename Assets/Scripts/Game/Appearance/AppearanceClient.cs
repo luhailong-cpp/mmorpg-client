@@ -184,11 +184,18 @@ namespace MmorpgClient.Game.Appearance
         public event Action<string> Notice;
         public event Action<ulong, uint> PetCosmeticEquipped;
         public event Action<global::CityCelebrationNotify> CityCelebrationReceived;
+        public event Action<uint, ulong> VisualBuffGranted;
+        public event Action<uint> CelebrationShowcaseUnlocked;
 
         private readonly List<global::CityCelebrationView> _activeCelebrations = new();
 
         public global::PlayerAppearanceInfo Info { get; private set; }
         public IReadOnlyList<global::CityCelebrationView> ActiveCityCelebrations => _activeCelebrations;
+        public uint ActiveVisualBuffId { get; private set; }
+        public ulong ActiveVisualBuffExpiresAtSec { get; private set; }
+        public bool HasActiveVisualBuff => ActiveVisualBuffId != 0u && ActiveVisualBuffExpiresAtSec > ServerNowSec;
+        public ulong TotalFortunePoints => Info?.CelebrationFortunePoints ?? 0ul;
+        public uint TotalCheerReceived => Info?.CelebrationCheerReceived ?? 0u;
         public bool InfoPending { get; private set; }
         public bool ActionPending { get; private set; }
         public bool RequiresReconnect { get; private set; }
@@ -718,8 +725,8 @@ namespace MmorpgClient.Game.Appearance
             return true;
         }
 
-        /// <summary>在安全区主城施放全城同乐氛围耗材（天墉灵灯/庆功烟花/仙茶同乐席）。</summary>
-        public bool CastCityCelebration(uint itemConfigId)
+        /// <summary>在安全区主城施放主城庆典烟花与醒狮道具（0 概率、0 经济蹭包、必得永久福气值）。</summary>
+        public bool CastCityCelebration(uint itemConfigId, uint blessingTemplateId = 0u)
         {
             if (_disposed) return false;
             ObserveConnection();
@@ -738,10 +745,14 @@ namespace MmorpgClient.Game.Appearance
             SetStatus(UiText.Get(UiTextIds.GAME_APPEARANCE_0155), false);
             Changed?.Invoke();
 
+            uint sanitizedBlessing = blessingTemplateId == 0u
+                ? 0u
+                : CityCelebrationModels.ClampBlessingTemplate(blessingTemplateId, itemConfigId);
             var request = new global::CastCityCelebrationRequest
             {
                 ClientRequestId = requestKey,
                 ItemConfigId = itemConfigId,
+                BlessingTemplateId = sanitizedBlessing,
             };
             int attempt = 0;
             bool resent = false;
@@ -760,7 +771,18 @@ namespace MmorpgClient.Game.Appearance
                             return;
                         }
                         if (response.Celebration != null) UpsertCelebration(response.Celebration);
-                        SetStatus(UiText.Get(UiTextIds.GAME_APPEARANCE_0156), false);
+                        uint grantedFortune = response.Celebration?.FortunePointsAwarded
+                            ?? (CityCelebrationModels.TryFindByItemId(itemConfigId, out var spec) ? spec.FortunePoints : 0u);
+                        if (Info != null && response.TotalFortunePoints > 0ul)
+                            Info.CelebrationFortunePoints = response.TotalFortunePoints;
+                        SetStatus(UiText.Format(UiTextIds.GAME_APPEARANCE_0156, grantedFortune), false);
+                        if (response.NewlyUnlockedShowcaseIds != null && response.NewlyUnlockedShowcaseIds.Count > 0)
+                        {
+                            Notice?.Invoke(UiText.Get(UiTextIds.GAME_CELEBRATION_0017));
+                            for (int i = 0; i < response.NewlyUnlockedShowcaseIds.Count; i++)
+                                CelebrationShowcaseUnlocked?.Invoke(response.NewlyUnlockedShowcaseIds[i]);
+                            RequestInfo(force: true);
+                        }
                         Changed?.Invoke();
                     },
                     error =>
@@ -779,7 +801,7 @@ namespace MmorpgClient.Game.Appearance
             return true;
         }
 
-        /// <summary>领取当前主城活跃庆典的绑银红包（≥10级，每人每场限 1 次，每周 3000 绑银上限）。</summary>
+        /// <summary>向主城活跃庆典抱拳贺岁/摸狮头，领取纯外观头顶视觉装扮并累计获赞（0 概率、0 经济掉落）。</summary>
         public bool ClaimCityCelebrationGift(ulong celebrationId)
         {
             if (_disposed) return false;
@@ -820,13 +842,18 @@ namespace MmorpgClient.Game.Appearance
                             HandleWriteTip("ClaimCityCelebrationGift", tipId);
                             return;
                         }
-                        MarkCelebrationClaimed(response.CelebrationId != 0ul ? response.CelebrationId : celebrationId);
-                        if (Info != null)
+                        ulong cid = response.CelebrationId != 0ul ? response.CelebrationId : celebrationId;
+                        MarkCelebrationClaimed(cid, response.CheerCount);
+                        if (response.VisualBuffId != 0u)
                         {
-                            Info.CelebrationBindGoldClaimed = response.WeeklyClaimedTotal;
-                            if (response.WeeklyCap > 0u) Info.CelebrationBindGoldWeeklyCap = response.WeeklyCap;
+                            ActiveVisualBuffId = response.VisualBuffId;
+                            ActiveVisualBuffExpiresAtSec = response.VisualBuffExpiresAtSec > 0ul
+                                ? response.VisualBuffExpiresAtSec
+                                : (ServerNowSec + 900ul);
+                            VisualBuffGranted?.Invoke(ActiveVisualBuffId, ActiveVisualBuffExpiresAtSec);
                         }
-                        SetStatus(UiText.Format(UiTextIds.GAME_APPEARANCE_0159,response.GrantedBindGold,response.WeeklyClaimedTotal,response.WeeklyCap), false);
+                        string buffName = CityCelebrationModels.GetVisualBuffName(response.VisualBuffId != 0u ? response.VisualBuffId : 1u);
+                        SetStatus(UiText.Format(UiTextIds.GAME_APPEARANCE_0159, buffName, response.CheerCount), false);
                         Changed?.Invoke();
                     },
                     error =>
@@ -943,6 +970,26 @@ namespace MmorpgClient.Game.Appearance
             ObserveConnection();
             float now = _clock();
             if (_infoQueued && Ready && !InfoPending && now >= _nextInfoAt) SendInfo(now);
+            ulong serverNow = ServerNowSec;
+            if (serverNow > 0ul)
+            {
+                bool changed = false;
+                for (int i = _activeCelebrations.Count - 1; i >= 0; i--)
+                {
+                    if (_activeCelebrations[i].ExpiresAtSec <= serverNow)
+                    {
+                        _activeCelebrations.RemoveAt(i);
+                        changed = true;
+                    }
+                }
+                if (ActiveVisualBuffId != 0u && ActiveVisualBuffExpiresAtSec <= serverNow)
+                {
+                    ActiveVisualBuffId = 0u;
+                    ActiveVisualBuffExpiresAtSec = 0ul;
+                    changed = true;
+                }
+                if (changed) Changed?.Invoke();
+            }
         }
 
         private void HandleAppearanceStateNotify(MessageContent mc)
@@ -974,9 +1021,25 @@ namespace MmorpgClient.Game.Appearance
             if (notify.Celebration != null)
             {
                 UpsertCelebration(notify.Celebration);
-                string caster = string.IsNullOrWhiteSpace(notify.Celebration.CasterName)
-                    ? UiText.Format(UiTextIds.GAME_APPEARANCE_0163,notify.Celebration.CasterPlayerId) : notify.Celebration.CasterName;
-                Notice?.Invoke(UiText.Format(UiTextIds.GAME_APPEARANCE_0164,caster));
+                if (!string.IsNullOrWhiteSpace(notify.LatestCheererName))
+                {
+                    if (notify.Celebration.CasterPlayerId == _net.PlayerId)
+                    {
+                        if (Info != null) Info.CelebrationCheerReceived += 1u;
+                        Notice?.Invoke(UiText.Format(UiTextIds.GAME_CELEBRATION_0016,
+                            notify.LatestCheererName, notify.Celebration.CheerCount));
+                    }
+                }
+                else
+                {
+                    string caster = string.IsNullOrWhiteSpace(notify.Celebration.CasterName)
+                        ? UiText.Format(UiTextIds.GAME_APPEARANCE_0163, notify.Celebration.CasterPlayerId)
+                        : notify.Celebration.CasterName;
+                    string itemName = CityCelebrationModels.GetItemDisplayName(notify.Celebration.ItemConfigId);
+                    string blessing = CityCelebrationModels.GetBlessingText(
+                        notify.Celebration.BlessingTemplateId, notify.Celebration.ItemConfigId);
+                    Notice?.Invoke(UiText.Format(UiTextIds.GAME_APPEARANCE_0164, caster, itemName, blessing));
+                }
             }
             CityCelebrationReceived?.Invoke(notify);
             Changed?.Invoke();
@@ -986,24 +1049,32 @@ namespace MmorpgClient.Game.Appearance
         {
             if (view == null || view.CelebrationId == 0ul) return;
             ulong nowSec = ServerNowSec;
+            bool wasClaimed = view.ClaimedByMe;
             for (int i = _activeCelebrations.Count - 1; i >= 0; i--)
             {
-                if (_activeCelebrations[i].CelebrationId == view.CelebrationId
-                    || (nowSec > 0ul && _activeCelebrations[i].ExpiresAtSec <= nowSec))
+                if (_activeCelebrations[i].CelebrationId == view.CelebrationId)
+                {
+                    wasClaimed = wasClaimed || _activeCelebrations[i].ClaimedByMe;
+                    _activeCelebrations.RemoveAt(i);
+                }
+                else if (nowSec > 0ul && _activeCelebrations[i].ExpiresAtSec <= nowSec)
                 {
                     _activeCelebrations.RemoveAt(i);
                 }
             }
+            view.ClaimedByMe = wasClaimed;
             _activeCelebrations.Add(view);
         }
 
-        private void MarkCelebrationClaimed(ulong celebrationId)
+        private void MarkCelebrationClaimed(ulong celebrationId, uint cheerCount = 0u)
         {
             for (int i = 0; i < _activeCelebrations.Count; i++)
             {
                 if (_activeCelebrations[i].CelebrationId == celebrationId)
                 {
                     _activeCelebrations[i].ClaimedByMe = true;
+                    if (cheerCount > _activeCelebrations[i].CheerCount)
+                        _activeCelebrations[i].CheerCount = cheerCount;
                     break;
                 }
             }
@@ -1069,6 +1140,18 @@ namespace MmorpgClient.Game.Appearance
         {
             Info = info;
             _infoReceivedAt = _clock();
+            if (info != null && info.ActiveCityCelebrations != null && info.ActiveCityCelebrations.Count > 0)
+            {
+                for (int i = 0; i < info.ActiveCityCelebrations.Count; i++)
+                {
+                    var active = info.ActiveCityCelebrations[i];
+                    if (active != null && active.CelebrationId != 0ul
+                        && (info.ServerNow == 0ul || active.ExpiresAtSec > info.ServerNow))
+                    {
+                        UpsertCelebration(active);
+                    }
+                }
+            }
         }
 
         private void ObserveConnection()
@@ -1086,6 +1169,8 @@ namespace MmorpgClient.Game.Appearance
             ++_generation;
             Info = null;
             _activeCelebrations.Clear();
+            ActiveVisualBuffId = 0u;
+            ActiveVisualBuffExpiresAtSec = 0ul;
             InfoPending = false;
             ActionPending = false;
             RequiresReconnect = false;

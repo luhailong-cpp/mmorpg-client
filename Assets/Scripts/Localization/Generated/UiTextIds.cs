@@ -1307,25 +1307,25 @@ namespace MmorpgClient.Localization
         /// <summary>真实充值灵石不足，无法补齐（绑定灵石不可抵扣系列补齐包）。</summary>
         public const uint GAME_APPEARANCE_0095 = 300135u;
 
-        /// <summary>仅可在天墉城或归元城安全区内施放全城同乐庆典。</summary>
+        /// <summary>仅可在归元城或青岚镇和平分线施放主城庆典道具。</summary>
         public const uint GAME_APPEARANCE_0096 = 300136u;
 
         /// <summary>当前分线同时进行的庆典已达 5 场上限，请稍后再放。</summary>
         public const uint GAME_APPEARANCE_0097 = 300137u;
 
-        /// <summary>背包缺少对应的全城同乐庆典道具，请先前往百宝阁选购。</summary>
+        /// <summary>背包缺少对应的主城庆典道具，可前往百宝阁获取。</summary>
         public const uint GAME_APPEARANCE_0098 = 300138u;
 
-        /// <summary>该全城庆典已结束或不存在。</summary>
+        /// <summary>该场主城庆典已结束或不存在。</summary>
         public const uint GAME_APPEARANCE_0099 = 300139u;
 
-        /// <summary>您已领取过该场庆典的绑银红包。</summary>
+        /// <summary>您已向本场庆典抱拳贺岁过，每场限贺岁一次。</summary>
         public const uint GAME_APPEARANCE_0100 = 300140u;
 
-        /// <summary>角色需达到 10 级方可领取全城同乐绑银红包。</summary>
+        /// <summary>当前暂不可参与本场庆典互动。</summary>
         public const uint GAME_APPEARANCE_0101 = 300141u;
 
-        /// <summary>本周领取全城同乐绑银已达 3000 上限。</summary>
+        /// <summary>当前已达互动上限，可继续观赏主城庆典特效。</summary>
         public const uint GAME_APPEARANCE_0102 = 300142u;
 
         /// <summary>需成为好友满 7 天且未互拉黑，方可互赠纯外观或游历手记。</summary>
@@ -1487,16 +1487,16 @@ namespace MmorpgClient.Localization
         /// <summary>正在施放全城同乐庆典…</summary>
         public const uint GAME_APPEARANCE_0155 = 300195u;
 
-        /// <summary>全城同乐庆典已绽放！城中道友均可沾喜领绑银。</summary>
+        /// <summary>主城庆典已绽放！永久福气 +{0}，全城道友均可围观贺岁。</summary>
         public const uint GAME_APPEARANCE_0156 = 300196u;
 
         /// <summary>该庆典已结束。</summary>
         public const uint GAME_APPEARANCE_0157 = 300197u;
 
-        /// <summary>正在领取全城同乐绑银…</summary>
+        /// <summary>正在抱拳贺岁沾喜气…</summary>
         public const uint GAME_APPEARANCE_0158 = 300198u;
 
-        /// <summary>已领取 {0} 绑定银两（本周 {1}/{2}）。</summary>
+        /// <summary>抱拳贺岁成功！获得「{0}」纯外观装扮（本场已获 {1} 次贺岁）。</summary>
         public const uint GAME_APPEARANCE_0159 = 300199u;
 
         /// <summary>当前服务器暂未开放好友外观赠礼。</summary>
@@ -1511,7 +1511,7 @@ namespace MmorpgClient.Localization
         /// <summary>道友 {0}</summary>
         public const uint GAME_APPEARANCE_0163 = 300203u;
 
-        /// <summary>{0} 正在主城施放全城同乐庆典，可沾喜领绑银！</summary>
+        /// <summary>{0} 正在主城施放「{1}」：{2}</summary>
         public const uint GAME_APPEARANCE_0164 = 300204u;
 
         /// <summary>{0}折</summary>
@@ -1711,6 +1711,57 @@ namespace MmorpgClient.Localization
 
         /// <summary>启用排面</summary>
         public const uint GAME_APPEARANCE_0230 = 300270u;
+
+        /// <summary>迎春小爆竹</summary>
+        public const uint GAME_CELEBRATION_0001 = 303890u;
+
+        /// <summary>祥狮献瑞</summary>
+        public const uint GAME_CELEBRATION_0002 = 303891u;
+
+        /// <summary>满城烟火 · 天官赐福</summary>
+        public const uint GAME_CELEBRATION_0003 = 303892u;
+
+        /// <summary>头顶小福字</summary>
+        public const uint GAME_CELEBRATION_0004 = 303893u;
+
+        /// <summary>随身小红灯笼</summary>
+        public const uint GAME_CELEBRATION_0005 = 303894u;
+
+        /// <summary>小醒狮头饰</summary>
+        public const uint GAME_CELEBRATION_0006 = 303895u;
+
+        /// <summary>金红福星光环</summary>
+        public const uint GAME_CELEBRATION_0007 = 303896u;
+
+        /// <summary>恭贺新春，万事胜意！</summary>
+        public const uint GAME_CELEBRATION_0008 = 303897u;
+
+        /// <summary>金狮献瑞，招财进宝！</summary>
+        public const uint GAME_CELEBRATION_0009 = 303898u;
+
+        /// <summary>万家灯火，天官赐福！</summary>
+        public const uint GAME_CELEBRATION_0010 = 303899u;
+
+        /// <summary>归元灯明，道途顺遂！</summary>
+        public const uint GAME_CELEBRATION_0011 = 303900u;
+
+        /// <summary>今朝同欢，捷报频传！</summary>
+        public const uint GAME_CELEBRATION_0012 = 303901u;
+
+        /// <summary>以茶会友，岁岁常安！</summary>
+        public const uint GAME_CELEBRATION_0013 = 303902u;
+
+        /// <summary>帮会同心，旗开得胜！</summary>
+        public const uint GAME_CELEBRATION_0014 = 303903u;
+
+        /// <summary>福星高照，喜乐长安！</summary>
+        public const uint GAME_CELEBRATION_0015 = 303904u;
+
+        /// <summary>{0} 向你的主城庆典抱拳致谢！（累计获赞 {1}）</summary>
+        public const uint GAME_CELEBRATION_0016 = 303905u;
+
+        /// <summary>永久福气达标！已自动解锁纯外观并存入衣柜「排面装饰」。</summary>
+        public const uint GAME_CELEBRATION_0017 = 303906u;
 
 
         // ── Game_Attribute ──
@@ -10148,7 +10199,7 @@ namespace MmorpgClient.Localization
         /// <summary>排面装饰券</summary>
         public const uint GAME_SPIRITSHOP_0045 = 302741u;
 
-        /// <summary>天墉灵灯</summary>
+        /// <summary>归元灵灯</summary>
         public const uint GAME_SPIRITSHOP_0046 = 302742u;
 
         /// <summary>庆功烟花</summary>
@@ -16037,28 +16088,28 @@ namespace MmorpgClient.Localization
         /// <summary>系列印章</summary>
         public const uint UI_GAMEPLAY_0047 = 401056u;
 
-        /// <summary>全城同乐</summary>
+        /// <summary>主城庆典</summary>
         public const uint UI_GAMEPLAY_0048 = 401057u;
 
-        /// <summary>点击领取绑定银两红包（本周上限 3000）</summary>
+        /// <summary>纯视觉年味演出 · 0 概率 0 经济掉落 · 点击抱拳贺岁</summary>
         public const uint UI_GAMEPLAY_0049 = 401058u;
 
-        /// <summary>领同乐绑银</summary>
+        /// <summary>抱拳贺岁</summary>
         public const uint UI_GAMEPLAY_0050 = 401059u;
 
         /// <summary>赠礼</summary>
         public const uint UI_GAMEPLAY_0051 = 401060u;
 
-        /// <summary>主城全城同乐：</summary>
+        /// <summary>主城庆典：</summary>
         public const uint UI_GAMEPLAY_0052 = 401061u;
 
-        /// <summary>放天墉灵灯</summary>
+        /// <summary>放迎春爆竹</summary>
         public const uint UI_GAMEPLAY_0053 = 401062u;
 
-        /// <summary>燃庆功烟花</summary>
+        /// <summary>放祥狮献瑞</summary>
         public const uint UI_GAMEPLAY_0054 = 401063u;
 
-        /// <summary>摆仙茶同乐席</summary>
+        /// <summary>放满城烟火</summary>
         public const uint UI_GAMEPLAY_0055 = 401064u;
 
         /// <summary>赠好友</summary>
@@ -16076,16 +16127,16 @@ namespace MmorpgClient.Localization
         /// <summary>确认赠礼</summary>
         public const uint UI_GAMEPLAY_0060 = 401069u;
 
-        /// <summary>{0} 在城中施放「{1}」</summary>
+        /// <summary>{0} 施放「{1}」· {2}</summary>
         public const uint UI_GAMEPLAY_0061 = 401070u;
 
-        /// <summary>已领取本场绑定银两（本周 {0}/{1}）</summary>
+        /// <summary>已抱拳贺岁 · 本场共获 {0} 次贺岁（纯视觉 0 经济）</summary>
         public const uint UI_GAMEPLAY_0062 = 401071u;
 
-        /// <summary>单场可领 {0} 绑定银两（本周 {1}/{2}）</summary>
+        /// <summary>点击领纯外观装扮 · 本场已获 {0} 次贺岁（剩余 {1} 秒）</summary>
         public const uint UI_GAMEPLAY_0063 = 401072u;
 
-        /// <summary>本场已领</summary>
+        /// <summary>已贺岁</summary>
         public const uint UI_GAMEPLAY_0064 = 401073u;
 
         /// <summary>赠予好友 · {0}</summary>
@@ -19592,6 +19643,42 @@ namespace MmorpgClient.Localization
         /// <summary>临时格已满。新的战斗掉落若人物背包也放不下，将改由邮件发放；邮件暂时无法发出时，那一局的结算会延后，取回物品腾出空间后自动补发。</summary>
         public const uint UI_GAMEPLAY_1232 = 405271u;
 
+        /// <summary>庆典</summary>
+        public const uint UI_CELEBRATION_0001 = 405337u;
+
+        /// <summary>主城烟花与醒狮庆典</summary>
+        public const uint UI_CELEBRATION_0002 = 405338u;
+
+        /// <summary>永久福气：{0}   |   累计获赞：{1}   |   0 概率 · 0 经济蹭包</summary>
+        public const uint UI_CELEBRATION_0003 = 405339u;
+
+        /// <summary>静默观礼（屏蔽特效音效）</summary>
+        public const uint UI_CELEBRATION_0004 = 405340u;
+
+        /// <summary>静默中</summary>
+        public const uint UI_CELEBRATION_0005 = 405341u;
+
+        /// <summary>吉利话：{0}</summary>
+        public const uint UI_CELEBRATION_0006 = 405342u;
+
+        /// <summary>背包余量：{0}  |  持续 {1} 秒  |  永久福气 +{2}</summary>
+        public const uint UI_CELEBRATION_0007 = 405343u;
+
+        /// <summary>立即施放</summary>
+        public const uint UI_CELEBRATION_0008 = 405344u;
+
+        /// <summary>去百宝阁</summary>
+        public const uint UI_CELEBRATION_0009 = 405345u;
+
+        /// <summary>摸狮头贺岁</summary>
+        public const uint UI_CELEBRATION_0010 = 405346u;
+
+        /// <summary>福气里程碑（永久不清零）：10 迎春气泡 · 100 祥狮战报帖 · 300 万家灯火阵纹</summary>
+        public const uint UI_CELEBRATION_0011 = 405347u;
+
+        /// <summary>点击摸狮头</summary>
+        public const uint UI_CELEBRATION_0012 = 405348u;
+
 
         // ── Ui_Guild ──
 
@@ -20054,22 +20141,22 @@ namespace MmorpgClient.Localization
         /// <summary>终结敌方高连胜！额外悬赏 +{0} 帮贡 / +{1} 银两</summary>
         public const uint UI_GUILD_0153 = 402267u;
 
-        /// <summary>追杀成功，替帮雪耻！领走托管赏金 +{0} 银两</summary>
+        /// <summary>追杀成功，替帮雪耻！领走托管赏金，本局额外奖励 +{0} 银两</summary>
         public const uint UI_GUILD_0154 = 402268u;
 
-        /// <summary>反杀追兵成功！获得反杀赏金 +{0} 银两</summary>
+        /// <summary>反杀追兵成功！获得反杀赏金，本局额外奖励 +{0} 银两</summary>
         public const uint UI_GUILD_0155 = 402269u;
 
-        /// <summary>连退追兵，撕毁追杀令！没收赏金 +{0} 银两</summary>
+        /// <summary>连退追兵，撕毁追杀令！没收一半托管赏金，本局额外奖励 +{0} 银两</summary>
         public const uint UI_GUILD_0156 = 402270u;
 
-        /// <summary>破旗首功！击溃敌方灵脉战旗 +{0} 帮贡 / +{1} 银两</summary>
+        /// <summary>破旗首功！击溃敌方灵脉战旗，本局额外奖励 +{0} 帮贡 / +{1} 银两</summary>
         public const uint UI_GUILD_0157 = 402271u;
 
         /// <summary>660 首套装备材料：+0（未达 3 回合 / 2 手动 / 有效贡献防挂机门槛，不扣 660 额度）</summary>
         public const uint UI_GUILD_0158 = 402272u;
 
-        /// <summary>660 首套装备材料：+{0} 份（全绑定自用）</summary>
+        /// <summary>660 首套装备材料：+{0} 份（含可交易 {1} 份）</summary>
         public const uint UI_GUILD_0159 = 402273u;
 
         /// <summary>帮战即时收益：帮贡 +{0}   银两 +{1}   帮会资金 +{2}   周战功 +{3}   当前连胜：{4}</summary>

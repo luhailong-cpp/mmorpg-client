@@ -117,5 +117,21 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
             // At the 9 u/s run speed the cycle plays at about 13 fps.
             Assert.That(QdaoBoySpriteAnimator.RunFramesPerSecond, Is.EqualTo(13f).Within(0.1f));
         }
+
+        [Test]
+        public void SkeletalRunSpeedMultiplier_ScalesWithWorldSpeedAndStaysBounded()
+        {
+            Assert.That(Qdao2DSkeletalActorController.ResolveRunSpeedMultiplier(0f), Is.EqualTo(1f));
+            float showcase = Qdao2DSkeletalActorController.ResolveRunSpeedMultiplier(4.5f);
+            float baseRun = Qdao2DSkeletalActorController.ResolveRunSpeedMultiplier(9f);
+            float tianyong2x = Qdao2DSkeletalActorController.ResolveRunSpeedMultiplier(18f);
+            float clampedMax = Qdao2DSkeletalActorController.ResolveRunSpeedMultiplier(100f);
+
+            Assert.That(showcase, Is.InRange(0.90f, 1.0f));
+            Assert.That(baseRun, Is.GreaterThan(showcase));
+            Assert.That(tianyong2x, Is.GreaterThan(baseRun));
+            Assert.That(tianyong2x, Is.InRange(1.35f, 1.50f));
+            Assert.That(clampedMax, Is.EqualTo(1.55f));
+        }
     }
 }

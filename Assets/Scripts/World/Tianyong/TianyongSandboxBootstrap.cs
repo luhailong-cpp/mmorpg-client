@@ -256,6 +256,63 @@ namespace MmorpgClient.World.Tianyong
                 }
             }
             SelectSkeletalRig(ids[nextIndex]);
+            RefreshMountedPlayerLabel(anim);
+        }
+
+        /// <summary>天墉城实机一键上马/下马（若当前为旧序列帧外观则自动切到 Style 5 2D 骨骼角色后上马）。</summary>
+        public bool ToggleMount(string mountId = null)
+        {
+            if (Player == null) return false;
+            var anim = Player.GetComponent<QdaoBoySpriteAnimator>();
+            if (anim != null && anim.IsMounted)
+            {
+                anim.Dismount();
+                RefreshMountedPlayerLabel(anim);
+                return false;
+            }
+            if (anim == null || !anim.UsesSkeletalRig)
+            {
+                if (!SelectSkeletalRig("pb_33_qingyi_huashi")) return false;
+                anim = Player.GetComponent<QdaoBoySpriteAnimator>();
+            }
+            string targetMount = string.IsNullOrWhiteSpace(mountId) ? Qdao2DSkeletalRigCatalog.Style5MountRigIds[0] : mountId;
+            bool ok = anim != null && anim.TryMount(targetMount);
+            RefreshMountedPlayerLabel(anim);
+            return ok;
+        }
+
+        /// <summary>在全部 6 只 Style 5 古彩坐骑间顺序轮换，最后一档切回步行下马。</summary>
+        public void CycleMount()
+        {
+            var mounts = Qdao2DSkeletalRigCatalog.Style5MountRigIds;
+            if (Player == null || mounts == null || mounts.Length == 0) return;
+            var anim = Player.GetComponent<QdaoBoySpriteAnimator>();
+            if (anim == null || !anim.UsesSkeletalRig)
+            {
+                if (!SelectSkeletalRig("pb_33_qingyi_huashi")) return;
+                anim = Player.GetComponent<QdaoBoySpriteAnimator>();
+            }
+            if (!anim.IsMounted)
+            {
+                anim.TryMount(mounts[0]);
+            }
+            else
+            {
+                int idx = System.Array.IndexOf(mounts, anim.ActiveMountId);
+                if (idx < 0 || idx + 1 >= mounts.Length) anim.Dismount();
+                else anim.TryMount(mounts[idx + 1]);
+            }
+            RefreshMountedPlayerLabel(anim);
+        }
+
+        private void RefreshMountedPlayerLabel(QdaoBoySpriteAnimator anim)
+        {
+            if (_playerLabel == null || anim == null || !anim.UsesSkeletalRig) return;
+            string heroName = Qdao2DSkeletalRigCatalog.ResolveDisplayName(anim.CharacterId);
+            if (anim.IsMounted)
+                _playerLabel.text = $"{heroName} · 骑乘{Qdao2DSkeletalRigCatalog.ResolveDisplayName(anim.ActiveMountId)}";
+            else
+                _playerLabel.text = heroName + UiText.Get(UiTextIds.WORLD_TIANYONG_0030);
         }
 
         /// <summary>验收截图时隐藏左上角的操作提示框。</summary>
@@ -296,6 +353,14 @@ namespace MmorpgClient.World.Tianyong
                 else if (Input.GetKeyDown(KeyCode.F6))
                 {
                     CycleSkeletalRig();
+                }
+                else if (Input.GetKeyDown(KeyCode.F7))
+                {
+                    ToggleMount();
+                }
+                else if (Input.GetKeyDown(KeyCode.F8))
+                {
+                    CycleMount();
                 }
                 else if (Input.GetKeyDown(KeyCode.J))
                 {

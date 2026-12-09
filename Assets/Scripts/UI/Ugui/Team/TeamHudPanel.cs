@@ -96,13 +96,13 @@ namespace MmorpgClient.UI.Ugui.Team
 
             // 组队实时语音紧凑操作条：默认整块隐藏，仅当服务端开启语音且本机宿主有可用语音桥时展示（零侵入首审与既有截图）。
             _voiceBar = QdaoUguiFactory.CreateRect("TeamHudVoiceBar", _root, 0, 532, 416, 44);
-            _voiceToggle = TeamUiArt.Button(_voiceBar, "开启语音", 0, 0, 152, 44, ToggleVoice, true, fontSize: 21);
+            _voiceToggle = TeamUiArt.Button(_voiceBar, TeamVoiceStrings.JoinVoice, 0, 0, 152, 44, ToggleVoice, true, fontSize: 21);
             _voiceToggle.name = "TeamHudVoiceToggle";
             _voiceToggleLabel = _voiceToggle.GetComponentInChildren<TMP_Text>(true);
-            _voiceMic = TeamUiArt.Button(_voiceBar, "麦克风开", 162, 0, 122, 44, ToggleVoiceMic, false, fontSize: 20);
+            _voiceMic = TeamUiArt.Button(_voiceBar, TeamVoiceStrings.MicOn, 162, 0, 122, 44, ToggleVoiceMic, false, fontSize: 20);
             _voiceMic.name = "TeamHudVoiceMic";
             _voiceMicLabel = _voiceMic.GetComponentInChildren<TMP_Text>(true);
-            _voiceSpeaker = TeamUiArt.Button(_voiceBar, "听筒开", 294, 0, 122, 44, ToggleVoiceSpeaker, false, fontSize: 20);
+            _voiceSpeaker = TeamUiArt.Button(_voiceBar, TeamVoiceStrings.SpeakerOn, 294, 0, 122, 44, ToggleVoiceSpeaker, false, fontSize: 20);
             _voiceSpeaker.name = "TeamHudVoiceSpeaker";
             _voiceSpeakerLabel = _voiceSpeaker.GetComponentInChildren<TMP_Text>(true);
             _voiceBar.gameObject.SetActive(false);
@@ -274,6 +274,9 @@ namespace MmorpgClient.UI.Ugui.Team
             if (!string.IsNullOrWhiteSpace(_state.Status)) return _state.Status;
             if (_state.MatchStarting) return UiText.Get(UiTextIds.UI_TEAM_0037);
             if (_state.MatchQueued) return UiText.Format(UiTextIds.UI_TEAM_0038,_state.Snapshot.MatchTargetSize);
+            if (_voice != null && _voice.CanShowEntry && !string.IsNullOrWhiteSpace(_voice.Status) &&
+                (_voice.State == TeamVoiceConnectionState.Failed || _voice.IsActive))
+                return _voice.Status;
             return _state.HasTeam ? UiText.Get(UiTextIds.UI_TEAM_0039) : UiText.Get(UiTextIds.UI_TEAM_0040);
         }
 
@@ -284,7 +287,7 @@ namespace MmorpgClient.UI.Ugui.Team
             Portrait(row, role);
             string displayName = TeamViewMapper.DisplayName(role);
             if (_voice != null && _voice.IsConnected && _voice.IsPlayerSpeaking(role.PlayerId))
-                displayName += " [语音]";
+                displayName += TeamVoiceStrings.SpeakingTag;
             Label(displayName, "TeamHudName_" + role.PlayerId, row, 82, 5, 214, 32, 24);
             string level = role.Level > 0 ? UiText.Format(UiTextIds.UI_ATTRIBUTE_0051,role.Level) : UiText.Get(UiTextIds.UI_TEAM_0041);
             string school = !string.IsNullOrWhiteSpace(role.SchoolName) ? role.SchoolName :
@@ -415,14 +418,14 @@ namespace MmorpgClient.UI.Ugui.Team
             bool connected = _voice.IsConnected;
             if (_voiceToggleLabel != null)
             {
-                _voiceToggleLabel.text = connected ? "退出语音"
-                    : active ? "连接中…" : "开启语音";
+                _voiceToggleLabel.text = connected ? TeamVoiceStrings.LeaveVoice
+                    : active ? TeamVoiceStrings.Connecting : TeamVoiceStrings.JoinVoice;
             }
             _voiceToggle.interactable = !active || connected;
             _voiceMic.interactable = active;
             _voiceSpeaker.interactable = active;
-            if (_voiceMicLabel != null) _voiceMicLabel.text = _voice.IsMicMuted ? "已闭麦" : "麦克风开";
-            if (_voiceSpeakerLabel != null) _voiceSpeakerLabel.text = _voice.IsSpeakerMuted ? "已静音" : "听筒开";
+            if (_voiceMicLabel != null) _voiceMicLabel.text = _voice.IsMicMuted ? TeamVoiceStrings.MicMuted : TeamVoiceStrings.MicOn;
+            if (_voiceSpeakerLabel != null) _voiceSpeakerLabel.text = _voice.IsSpeakerMuted ? TeamVoiceStrings.SpeakerMuted : TeamVoiceStrings.SpeakerOn;
         }
 
         /// <summary>暂离随时可点(撤回跟随声明)；归队会重新声明、由服务端把人带回队长身后，必须有新鲜视图及可用服务。</summary>

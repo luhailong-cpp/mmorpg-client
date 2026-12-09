@@ -38,7 +38,7 @@ public static partial class PlayerAppearanceReflection {
           "a2FibGVfY291bnQYCyABKA0SHwoXYnVuZGxlX29yaWdpbmFsX2RpYW1vbmQY",
           "DCABKAQSHwoXYnVuZGxlX2Rpc2NvdW50X2RpYW1vbmQYDSABKAQSGwoTYnVu",
           "ZGxlX2Rpc2NvdW50X2JwcxgOIAEoDRIeChZtaXNzaW5nX2FwcGVhcmFuY2Vf",
-          "aWRzGA8gAygJIq4KChRQbGF5ZXJBcHBlYXJhbmNlSW5mbxIfChdwZXJtYW5l",
+          "aWRzGA8gAygJIq4LChRQbGF5ZXJBcHBlYXJhbmNlSW5mbxIfChdwZXJtYW5l",
           "bnRfYXBwZWFyYW5jZV9pZBgBIAEoCRIcChRhY3RpdmVfYXBwZWFyYW5jZV9p",
           "ZBgCIAEoCRIbChN0cmlhbF9hcHBlYXJhbmNlX2lkGAMgASgJEhgKEHRyaWFs",
           "X2V4cGlyZXNfYXQYBCABKAQSEgoKc2VydmVyX25vdxgFIAEoBBIUCgxjYXJk",
@@ -65,147 +65,157 @@ public static partial class PlayerAppearanceReflection {
           "X2dvbGRfY2xhaW1lZBgdIAEoDRIoCiBjZWxlYnJhdGlvbl9iaW5kX2dvbGRf",
           "d2Vla2x5X2NhcBgeIAEoDRIkChxjb3NtZXRpY19naWZ0X3NlbnRfdGhpc193",
           "ZWVrGB8gASgNEiIKGmNvc21ldGljX2dpZnRfd2Vla2x5X2xpbWl0GCAgASgN",
-          "GjcKFUVxdWlwcGVkU2tpbGxWZnhFbnRyeRILCgNrZXkYASABKA0SDQoFdmFs",
-          "dWUYAiABKA06AjgBGkAKHkVxdWlwcGVkU2hvd2Nhc2VDb3NtZXRpY3NFbnRy",
-          "eRILCgNrZXkYASABKA0SDQoFdmFsdWUYAiABKA06AjgBIr8CChVTaG93Y2Fz",
-          "ZUNvc21ldGljRW50cnkSEQoJY29uZmlnX2lkGAEgASgNEhQKDGNvc21ldGlj",
-          "X2tleRgCIAEoCRIRCglzbG90X2tpbmQYAyABKA0SDAoEbmFtZRgEIAEoCRIR",
-          "Cglhc3NldF9rZXkYBSABKAkSGwoTc2Vjb25kYXJ5X2Fzc2V0X2tleRgGIAEo",
-          "CRISCgpzb3J0X29yZGVyGAcgASgNEg0KBW93bmVkGAggASgIEhQKDGNhcmRf",
-          "aXRlbV9pZBgJIAEoDRIXCg9jYXJkX2l0ZW1fY291bnQYCiABKA0SGAoQb3du",
-          "ZWRfY2FyZF9jb3VudBgLIAEoDRIcChRzcGlyaXRfc2hvcF9nb29kc19pZBgM",
-          "IAEoDRIUCgxhY3F1aXJlX2hpbnQYDSABKAkSDAoEZGVzYxgOIAEoCSLeAgoQ",
-          "UGV0Q29zbWV0aWNFbnRyeRIRCgljb25maWdfaWQYASABKA0SFAoMY29zbWV0",
-          "aWNfa2V5GAIgASgJEgwKBG5hbWUYAyABKAkSGwoTdGFyZ2V0X3BldF90YWJs",
-          "ZV9pZBgEIAEoDRIbChN2aXN1YWxfcGV0X3RhYmxlX2lkGAUgASgNEhYKDnZp",
-          "c3VhbF9hcnRfa2V5GAYgASgJEhIKCnNvcnRfb3JkZXIYByABKA0SDQoFb3du",
-          "ZWQYCCABKAgSEwoLbWFsbF9za3VfaWQYCSABKAQSFAoMYWNxdWlyZV9oaW50",
-          "GAogASgJEgwKBGRlc2MYCyABKAkSFAoMY2FyZF9pdGVtX2lkGAwgASgNEhcK",
-          "D2NhcmRfaXRlbV9jb3VudBgNIAEoDRIYChBvd25lZF9jYXJkX2NvdW50GA4g",
-          "ASgNEhwKFHNwaXJpdF9zaG9wX2dvb2RzX2lkGA8gASgNIjoKE1BldEVxdWlw",
-          "cGVkQ29zbWV0aWMSDgoGcGV0X2lkGAEgASgEEhMKC2Nvc21ldGljX2lkGAIg",
-          "ASgNIvgCChVTa2lsbFZmeENvc21ldGljRW50cnkSEQoJY29uZmlnX2lkGAEg",
-          "ASgNEg8KB3ZmeF9rZXkYAiABKAkSDAoEbmFtZRgDIAEoCRIWCg5za2lsbF90",
-          "YWJsZV9pZBgEIAEoDRINCgVmeF9pZBgFIAEoCRIYChBwcm9qZWN0aWxlX2Z4",
-          "X2lkGAYgASgJEhcKD3RlbGVncmFwaF9meF9pZBgHIAEoCRIQCgh0aW50X2hl",
-          "eBgIIAEoCRISCgpzb3J0X29yZGVyGAkgASgNEg0KBW93bmVkGAogASgIEhMK",
-          "C21hbGxfc2t1X2lkGAsgASgEEhQKDGFjcXVpcmVfaGludBgMIAEoCRIMCgRk",
-          "ZXNjGA0gASgJEhQKDGNhcmRfaXRlbV9pZBgOIAEoDRIXCg9jYXJkX2l0ZW1f",
-          "Y291bnQYDyABKA0SGAoQb3duZWRfY2FyZF9jb3VudBgQIAEoDRIcChRzcGly",
-          "aXRfc2hvcF9nb29kc19pZBgRIAEoDSJ0ChdFcXVpcFBldENvc21ldGljUmVx",
-          "dWVzdBIZChFjbGllbnRfcmVxdWVzdF9pZBgBIAEoBBIOCgZwZXRfaWQYAiAB",
-          "KAQSEwoLY29zbWV0aWNfaWQYAyABKA0SGQoRZXhwZWN0X2ZyZWVfZXF1aXAY",
-          "BCABKAgipwEKGEVxdWlwUGV0Q29zbWV0aWNSZXNwb25zZRImCg1lcnJvcl9t",
-          "ZXNzYWdlGAEgASgLMg8uVGlwSW5mb01lc3NhZ2USIwoEaW5mbxgCIAEoCzIV",
-          "LlBsYXllckFwcGVhcmFuY2VJbmZvEg4KBnBldF9pZBgDIAEoBBIcChRlcXVp",
-          "cHBlZF9jb3NtZXRpY19pZBgEIAEoDRIQCghyZXBsYXllZBgFIAEoCCJ5ChRF",
-          "cXVpcFNraWxsVmZ4UmVxdWVzdBIZChFjbGllbnRfcmVxdWVzdF9pZBgBIAEo",
-          "BBIWCg5za2lsbF90YWJsZV9pZBgCIAEoDRITCgtjb3NtZXRpY19pZBgDIAEo",
-          "DRIZChFleHBlY3RfZnJlZV9lcXVpcBgEIAEoCCKsAQoVRXF1aXBTa2lsbFZm",
-          "eFJlc3BvbnNlEiYKDWVycm9yX21lc3NhZ2UYASABKAsyDy5UaXBJbmZvTWVz",
-          "c2FnZRIjCgRpbmZvGAIgASgLMhUuUGxheWVyQXBwZWFyYW5jZUluZm8SFgoO",
-          "c2tpbGxfdGFibGVfaWQYAyABKA0SHAoUZXF1aXBwZWRfY29zbWV0aWNfaWQY",
-          "BCABKA0SEAoIcmVwbGF5ZWQYBSABKAgiGgoYR2V0QXBwZWFyYW5jZUluZm9S",
-          "ZXF1ZXN0ImgKGUdldEFwcGVhcmFuY2VJbmZvUmVzcG9uc2USJgoNZXJyb3Jf",
-          "bWVzc2FnZRgBIAEoCzIPLlRpcEluZm9NZXNzYWdlEiMKBGluZm8YAiABKAsy",
-          "FS5QbGF5ZXJBcHBlYXJhbmNlSW5mbyJnChdTd2l0Y2hBcHBlYXJhbmNlUmVx",
-          "dWVzdBIZChFjbGllbnRfcmVxdWVzdF9pZBgBIAEoBBIVCg1hcHBlYXJhbmNl",
-          "X2lkGAIgASgJEhoKEmV4cGVjdF9mcmVlX3N3aXRjaBgDIAEoCCJ5ChhTd2l0",
-          "Y2hBcHBlYXJhbmNlUmVzcG9uc2USJgoNZXJyb3JfbWVzc2FnZRgBIAEoCzIP",
-          "LlRpcEluZm9NZXNzYWdlEiMKBGluZm8YAiABKAsyFS5QbGF5ZXJBcHBlYXJh",
-          "bmNlSW5mbxIQCghyZXBsYXllZBgDIAEoCCJPChtTdGFydEFwcGVhcmFuY2VU",
-          "cmlhbFJlcXVlc3QSGQoRY2xpZW50X3JlcXVlc3RfaWQYASABKAQSFQoNYXBw",
-          "ZWFyYW5jZV9pZBgCIAEoCSJ9ChxTdGFydEFwcGVhcmFuY2VUcmlhbFJlc3Bv",
-          "bnNlEiYKDWVycm9yX21lc3NhZ2UYASABKAsyDy5UaXBJbmZvTWVzc2FnZRIj",
-          "CgRpbmZvGAIgASgLMhUuUGxheWVyQXBwZWFyYW5jZUluZm8SEAoIcmVwbGF5",
-          "ZWQYAyABKAgiHgocQ2FuY2VsQXBwZWFyYW5jZVRyaWFsUmVxdWVzdCJsCh1D",
-          "YW5jZWxBcHBlYXJhbmNlVHJpYWxSZXNwb25zZRImCg1lcnJvcl9tZXNzYWdl",
+          "EiIKGmNlbGVicmF0aW9uX2ZvcnR1bmVfcG9pbnRzGCEgASgEEiIKGmNlbGVi",
+          "cmF0aW9uX2NoZWVyX3JlY2VpdmVkGCIgASgNEjYKGGFjdGl2ZV9jaXR5X2Nl",
+          "bGVicmF0aW9ucxgjIAMoCzIULkNpdHlDZWxlYnJhdGlvblZpZXcaNwoVRXF1",
+          "aXBwZWRTa2lsbFZmeEVudHJ5EgsKA2tleRgBIAEoDRINCgV2YWx1ZRgCIAEo",
+          "DToCOAEaQAoeRXF1aXBwZWRTaG93Y2FzZUNvc21ldGljc0VudHJ5EgsKA2tl",
+          "eRgBIAEoDRINCgV2YWx1ZRgCIAEoDToCOAEivwIKFVNob3djYXNlQ29zbWV0",
+          "aWNFbnRyeRIRCgljb25maWdfaWQYASABKA0SFAoMY29zbWV0aWNfa2V5GAIg",
+          "ASgJEhEKCXNsb3Rfa2luZBgDIAEoDRIMCgRuYW1lGAQgASgJEhEKCWFzc2V0",
+          "X2tleRgFIAEoCRIbChNzZWNvbmRhcnlfYXNzZXRfa2V5GAYgASgJEhIKCnNv",
+          "cnRfb3JkZXIYByABKA0SDQoFb3duZWQYCCABKAgSFAoMY2FyZF9pdGVtX2lk",
+          "GAkgASgNEhcKD2NhcmRfaXRlbV9jb3VudBgKIAEoDRIYChBvd25lZF9jYXJk",
+          "X2NvdW50GAsgASgNEhwKFHNwaXJpdF9zaG9wX2dvb2RzX2lkGAwgASgNEhQK",
+          "DGFjcXVpcmVfaGludBgNIAEoCRIMCgRkZXNjGA4gASgJIt4CChBQZXRDb3Nt",
+          "ZXRpY0VudHJ5EhEKCWNvbmZpZ19pZBgBIAEoDRIUCgxjb3NtZXRpY19rZXkY",
+          "AiABKAkSDAoEbmFtZRgDIAEoCRIbChN0YXJnZXRfcGV0X3RhYmxlX2lkGAQg",
+          "ASgNEhsKE3Zpc3VhbF9wZXRfdGFibGVfaWQYBSABKA0SFgoOdmlzdWFsX2Fy",
+          "dF9rZXkYBiABKAkSEgoKc29ydF9vcmRlchgHIAEoDRINCgVvd25lZBgIIAEo",
+          "CBITCgttYWxsX3NrdV9pZBgJIAEoBBIUCgxhY3F1aXJlX2hpbnQYCiABKAkS",
+          "DAoEZGVzYxgLIAEoCRIUCgxjYXJkX2l0ZW1faWQYDCABKA0SFwoPY2FyZF9p",
+          "dGVtX2NvdW50GA0gASgNEhgKEG93bmVkX2NhcmRfY291bnQYDiABKA0SHAoU",
+          "c3Bpcml0X3Nob3BfZ29vZHNfaWQYDyABKA0iOgoTUGV0RXF1aXBwZWRDb3Nt",
+          "ZXRpYxIOCgZwZXRfaWQYASABKAQSEwoLY29zbWV0aWNfaWQYAiABKA0i+AIK",
+          "FVNraWxsVmZ4Q29zbWV0aWNFbnRyeRIRCgljb25maWdfaWQYASABKA0SDwoH",
+          "dmZ4X2tleRgCIAEoCRIMCgRuYW1lGAMgASgJEhYKDnNraWxsX3RhYmxlX2lk",
+          "GAQgASgNEg0KBWZ4X2lkGAUgASgJEhgKEHByb2plY3RpbGVfZnhfaWQYBiAB",
+          "KAkSFwoPdGVsZWdyYXBoX2Z4X2lkGAcgASgJEhAKCHRpbnRfaGV4GAggASgJ",
+          "EhIKCnNvcnRfb3JkZXIYCSABKA0SDQoFb3duZWQYCiABKAgSEwoLbWFsbF9z",
+          "a3VfaWQYCyABKAQSFAoMYWNxdWlyZV9oaW50GAwgASgJEgwKBGRlc2MYDSAB",
+          "KAkSFAoMY2FyZF9pdGVtX2lkGA4gASgNEhcKD2NhcmRfaXRlbV9jb3VudBgP",
+          "IAEoDRIYChBvd25lZF9jYXJkX2NvdW50GBAgASgNEhwKFHNwaXJpdF9zaG9w",
+          "X2dvb2RzX2lkGBEgASgNInQKF0VxdWlwUGV0Q29zbWV0aWNSZXF1ZXN0EhkK",
+          "EWNsaWVudF9yZXF1ZXN0X2lkGAEgASgEEg4KBnBldF9pZBgCIAEoBBITCgtj",
+          "b3NtZXRpY19pZBgDIAEoDRIZChFleHBlY3RfZnJlZV9lcXVpcBgEIAEoCCKn",
+          "AQoYRXF1aXBQZXRDb3NtZXRpY1Jlc3BvbnNlEiYKDWVycm9yX21lc3NhZ2UY",
+          "ASABKAsyDy5UaXBJbmZvTWVzc2FnZRIjCgRpbmZvGAIgASgLMhUuUGxheWVy",
+          "QXBwZWFyYW5jZUluZm8SDgoGcGV0X2lkGAMgASgEEhwKFGVxdWlwcGVkX2Nv",
+          "c21ldGljX2lkGAQgASgNEhAKCHJlcGxheWVkGAUgASgIInkKFEVxdWlwU2tp",
+          "bGxWZnhSZXF1ZXN0EhkKEWNsaWVudF9yZXF1ZXN0X2lkGAEgASgEEhYKDnNr",
+          "aWxsX3RhYmxlX2lkGAIgASgNEhMKC2Nvc21ldGljX2lkGAMgASgNEhkKEWV4",
+          "cGVjdF9mcmVlX2VxdWlwGAQgASgIIqwBChVFcXVpcFNraWxsVmZ4UmVzcG9u",
+          "c2USJgoNZXJyb3JfbWVzc2FnZRgBIAEoCzIPLlRpcEluZm9NZXNzYWdlEiMK",
+          "BGluZm8YAiABKAsyFS5QbGF5ZXJBcHBlYXJhbmNlSW5mbxIWCg5za2lsbF90",
+          "YWJsZV9pZBgDIAEoDRIcChRlcXVpcHBlZF9jb3NtZXRpY19pZBgEIAEoDRIQ",
+          "CghyZXBsYXllZBgFIAEoCCIaChhHZXRBcHBlYXJhbmNlSW5mb1JlcXVlc3Qi",
+          "aAoZR2V0QXBwZWFyYW5jZUluZm9SZXNwb25zZRImCg1lcnJvcl9tZXNzYWdl",
           "GAEgASgLMg8uVGlwSW5mb01lc3NhZ2USIwoEaW5mbxgCIAEoCzIVLlBsYXll",
-          "ckFwcGVhcmFuY2VJbmZvIoEBChlBY3RvckFwcGVhcmFuY2VDaGFuZ2VkUzJD",
-          "Eg4KBmVudGl0eRgBIAEoBBIRCglwbGF5ZXJfaWQYAiABKAQSFQoNYXBwZWFy",
-          "YW5jZV9pZBgDIAEoCRIQCghpc190cmlhbBgEIAEoCBIYChB0cmlhbF9leHBp",
-          "cmVzX2F0GAUgASgEIlMKFUFwcGVhcmFuY2VTdGF0ZU5vdGlmeRIjCgRpbmZv",
-          "GAEgASgLMhUuUGxheWVyQXBwZWFyYW5jZUluZm8SFQoNdHJpYWxfZXhwaXJl",
-          "ZBgCIAEoCCKZAQogQnV5QXBwZWFyYW5jZVNlcmllc0J1bmRsZVJlcXVlc3QS",
-          "GQoRY2xpZW50X3JlcXVlc3RfaWQYASABKAQSEQoJc2VyaWVzX2lkGAIgASgN",
-          "EicKH2V4cGVjdGVkX21pc3NpbmdfYXBwZWFyYW5jZV9pZHMYAyADKAkSHgoW",
-          "ZXhwZWN0ZWRfcHJpY2VfZGlhbW9uZBgEIAEoBCKxAQohQnV5QXBwZWFyYW5j",
-          "ZVNlcmllc0J1bmRsZVJlc3BvbnNlEiYKDWVycm9yX21lc3NhZ2UYASABKAsy",
+          "ckFwcGVhcmFuY2VJbmZvImcKF1N3aXRjaEFwcGVhcmFuY2VSZXF1ZXN0EhkK",
+          "EWNsaWVudF9yZXF1ZXN0X2lkGAEgASgEEhUKDWFwcGVhcmFuY2VfaWQYAiAB",
+          "KAkSGgoSZXhwZWN0X2ZyZWVfc3dpdGNoGAMgASgIInkKGFN3aXRjaEFwcGVh",
+          "cmFuY2VSZXNwb25zZRImCg1lcnJvcl9tZXNzYWdlGAEgASgLMg8uVGlwSW5m",
+          "b01lc3NhZ2USIwoEaW5mbxgCIAEoCzIVLlBsYXllckFwcGVhcmFuY2VJbmZv",
+          "EhAKCHJlcGxheWVkGAMgASgIIk8KG1N0YXJ0QXBwZWFyYW5jZVRyaWFsUmVx",
+          "dWVzdBIZChFjbGllbnRfcmVxdWVzdF9pZBgBIAEoBBIVCg1hcHBlYXJhbmNl",
+          "X2lkGAIgASgJIn0KHFN0YXJ0QXBwZWFyYW5jZVRyaWFsUmVzcG9uc2USJgoN",
+          "ZXJyb3JfbWVzc2FnZRgBIAEoCzIPLlRpcEluZm9NZXNzYWdlEiMKBGluZm8Y",
+          "AiABKAsyFS5QbGF5ZXJBcHBlYXJhbmNlSW5mbxIQCghyZXBsYXllZBgDIAEo",
+          "CCIeChxDYW5jZWxBcHBlYXJhbmNlVHJpYWxSZXF1ZXN0ImwKHUNhbmNlbEFw",
+          "cGVhcmFuY2VUcmlhbFJlc3BvbnNlEiYKDWVycm9yX21lc3NhZ2UYASABKAsy",
           "Dy5UaXBJbmZvTWVzc2FnZRIjCgRpbmZvGAIgASgLMhUuUGxheWVyQXBwZWFy",
-          "YW5jZUluZm8SEAoIcmVwbGF5ZWQYAyABKAgSFgoOdW5sb2NrZWRfY291bnQY",
-          "BCABKA0SFQoNc3BlbnRfZGlhbW9uZBgFIAEoBCJ8ChxFcXVpcFNob3djYXNl",
-          "Q29zbWV0aWNSZXF1ZXN0EhkKEWNsaWVudF9yZXF1ZXN0X2lkGAEgASgEEhEK",
-          "CXNsb3Rfa2luZBgCIAEoDRITCgtjb3NtZXRpY19pZBgDIAEoDRIZChFleHBl",
-          "Y3RfZnJlZV9lcXVpcBgEIAEoCCKvAQodRXF1aXBTaG93Y2FzZUNvc21ldGlj",
+          "YW5jZUluZm8igQEKGUFjdG9yQXBwZWFyYW5jZUNoYW5nZWRTMkMSDgoGZW50",
+          "aXR5GAEgASgEEhEKCXBsYXllcl9pZBgCIAEoBBIVCg1hcHBlYXJhbmNlX2lk",
+          "GAMgASgJEhAKCGlzX3RyaWFsGAQgASgIEhgKEHRyaWFsX2V4cGlyZXNfYXQY",
+          "BSABKAQiUwoVQXBwZWFyYW5jZVN0YXRlTm90aWZ5EiMKBGluZm8YASABKAsy",
+          "FS5QbGF5ZXJBcHBlYXJhbmNlSW5mbxIVCg10cmlhbF9leHBpcmVkGAIgASgI",
+          "IpkBCiBCdXlBcHBlYXJhbmNlU2VyaWVzQnVuZGxlUmVxdWVzdBIZChFjbGll",
+          "bnRfcmVxdWVzdF9pZBgBIAEoBBIRCglzZXJpZXNfaWQYAiABKA0SJwofZXhw",
+          "ZWN0ZWRfbWlzc2luZ19hcHBlYXJhbmNlX2lkcxgDIAMoCRIeChZleHBlY3Rl",
+          "ZF9wcmljZV9kaWFtb25kGAQgASgEIrEBCiFCdXlBcHBlYXJhbmNlU2VyaWVz",
+          "QnVuZGxlUmVzcG9uc2USJgoNZXJyb3JfbWVzc2FnZRgBIAEoCzIPLlRpcElu",
+          "Zm9NZXNzYWdlEiMKBGluZm8YAiABKAsyFS5QbGF5ZXJBcHBlYXJhbmNlSW5m",
+          "bxIQCghyZXBsYXllZBgDIAEoCBIWCg51bmxvY2tlZF9jb3VudBgEIAEoDRIV",
+          "Cg1zcGVudF9kaWFtb25kGAUgASgEInwKHEVxdWlwU2hvd2Nhc2VDb3NtZXRp",
+          "Y1JlcXVlc3QSGQoRY2xpZW50X3JlcXVlc3RfaWQYASABKAQSEQoJc2xvdF9r",
+          "aW5kGAIgASgNEhMKC2Nvc21ldGljX2lkGAMgASgNEhkKEWV4cGVjdF9mcmVl",
+          "X2VxdWlwGAQgASgIIq8BCh1FcXVpcFNob3djYXNlQ29zbWV0aWNSZXNwb25z",
+          "ZRImCg1lcnJvcl9tZXNzYWdlGAEgASgLMg8uVGlwSW5mb01lc3NhZ2USIwoE",
+          "aW5mbxgCIAEoCzIVLlBsYXllckFwcGVhcmFuY2VJbmZvEhEKCXNsb3Rfa2lu",
+          "ZBgDIAEoDRIcChRlcXVpcHBlZF9jb3NtZXRpY19pZBgEIAEoDRIQCghyZXBs",
+          "YXllZBgFIAEoCCJtChpDYXN0Q2l0eUNlbGVicmF0aW9uUmVxdWVzdBIZChFj",
+          "bGllbnRfcmVxdWVzdF9pZBgBIAEoBBIWCg5pdGVtX2NvbmZpZ19pZBgCIAEo",
+          "DRIcChRibGVzc2luZ190ZW1wbGF0ZV9pZBgDIAEoDSLbAgoTQ2l0eUNlbGVi",
+          "cmF0aW9uVmlldxIWCg5jZWxlYnJhdGlvbl9pZBgBIAEoBBIYChBjYXN0ZXJf",
+          "cGxheWVyX2lkGAIgASgEEhMKC2Nhc3Rlcl9uYW1lGAMgASgJEhYKDml0ZW1f",
+          "Y29uZmlnX2lkGAQgASgNEhgKEGJpbmRfZ29sZF9yZXdhcmQYBSABKA0SFgoO",
+          "c3RhcnRlZF9hdF9zZWMYBiABKAQSFgoOZXhwaXJlc19hdF9zZWMYByABKAQS",
+          "FwoPc2NlbmVfY29uZmlnX2lkGAggASgNEhUKDWNsYWltZWRfYnlfbWUYCSAB",
+          "KAgSHAoUYmxlc3NpbmdfdGVtcGxhdGVfaWQYCiABKA0SGAoQY2VsZWJyYXRp",
+          "b25fa2luZBgLIAEoDRITCgtjaGVlcl9jb3VudBgMIAEoDRIeChZmb3J0dW5l",
+          "X3BvaW50c19hd2FyZGVkGA0gASgNIsUBChtDYXN0Q2l0eUNlbGVicmF0aW9u",
           "UmVzcG9uc2USJgoNZXJyb3JfbWVzc2FnZRgBIAEoCzIPLlRpcEluZm9NZXNz",
-          "YWdlEiMKBGluZm8YAiABKAsyFS5QbGF5ZXJBcHBlYXJhbmNlSW5mbxIRCglz",
-          "bG90X2tpbmQYAyABKA0SHAoUZXF1aXBwZWRfY29zbWV0aWNfaWQYBCABKA0S",
-          "EAoIcmVwbGF5ZWQYBSABKAgiTwoaQ2FzdENpdHlDZWxlYnJhdGlvblJlcXVl",
-          "c3QSGQoRY2xpZW50X3JlcXVlc3RfaWQYASABKAQSFgoOaXRlbV9jb25maWdf",
-          "aWQYAiABKA0i7gEKE0NpdHlDZWxlYnJhdGlvblZpZXcSFgoOY2VsZWJyYXRp",
-          "b25faWQYASABKAQSGAoQY2FzdGVyX3BsYXllcl9pZBgCIAEoBBITCgtjYXN0",
-          "ZXJfbmFtZRgDIAEoCRIWCg5pdGVtX2NvbmZpZ19pZBgEIAEoDRIYChBiaW5k",
-          "X2dvbGRfcmV3YXJkGAUgASgNEhYKDnN0YXJ0ZWRfYXRfc2VjGAYgASgEEhYK",
-          "DmV4cGlyZXNfYXRfc2VjGAcgASgEEhcKD3NjZW5lX2NvbmZpZ19pZBgIIAEo",
-          "DRIVCg1jbGFpbWVkX2J5X21lGAkgASgIIoIBChtDYXN0Q2l0eUNlbGVicmF0",
-          "aW9uUmVzcG9uc2USJgoNZXJyb3JfbWVzc2FnZRgBIAEoCzIPLlRpcEluZm9N",
-          "ZXNzYWdlEikKC2NlbGVicmF0aW9uGAIgASgLMhQuQ2l0eUNlbGVicmF0aW9u",
-          "VmlldxIQCghyZXBsYXllZBgDIAEoCCJUCh9DbGFpbUNpdHlDZWxlYnJhdGlv",
-          "bkdpZnRSZXF1ZXN0EhkKEWNsaWVudF9yZXF1ZXN0X2lkGAEgASgEEhYKDmNl",
-          "bGVicmF0aW9uX2lkGAIgASgEIsEBCiBDbGFpbUNpdHlDZWxlYnJhdGlvbkdp",
-          "ZnRSZXNwb25zZRImCg1lcnJvcl9tZXNzYWdlGAEgASgLMg8uVGlwSW5mb01l",
-          "c3NhZ2USFgoOY2VsZWJyYXRpb25faWQYAiABKAQSGQoRZ3JhbnRlZF9iaW5k",
-          "X2dvbGQYAyABKA0SHAoUd2Vla2x5X2NsYWltZWRfdG90YWwYBCABKA0SEgoK",
-          "d2Vla2x5X2NhcBgFIAEoDRIQCghyZXBsYXllZBgGIAEoCCJhChVDaXR5Q2Vs",
-          "ZWJyYXRpb25Ob3RpZnkSKQoLY2VsZWJyYXRpb24YASABKAsyFC5DaXR5Q2Vs",
-          "ZWJyYXRpb25WaWV3Eh0KFWFjdGl2ZV9jb3VudF9pbl9zY2VuZRgCIAEoDSLK",
-          "AQoXU2VuZENvc21ldGljR2lmdFJlcXVlc3QSGQoRY2xpZW50X3JlcXVlc3Rf",
-          "aWQYASABKAQSGAoQdGFyZ2V0X3BsYXllcl9pZBgCIAEoBBIsCgt0YXJnZXRf",
-          "a2luZBgDIAEoDjIXLkNvc21ldGljR2lmdFRhcmdldEtpbmQSFQoNdGFyZ2V0",
-          "X2lkX3UzMhgEIAEoDRIVCg10YXJnZXRfaWRfc3RyGAUgASgJEh4KFmV4cGVj",
-          "dGVkX3ByaWNlX2RpYW1vbmQYBiABKAQiyQEKGFNlbmRDb3NtZXRpY0dpZnRS",
-          "ZXNwb25zZRImCg1lcnJvcl9tZXNzYWdlGAEgASgLMg8uVGlwSW5mb01lc3Nh",
-          "Z2USFQoNZ2lmdF9vcmRlcl9pZBgCIAEoBBIVCg1zcGVudF9kaWFtb25kGAMg",
-          "ASgEEhcKD2RpYW1vbmRfYmFsYW5jZRgEIAEoBBIWCg5zZW50X3RoaXNfd2Vl",
-          "axgFIAEoDRIUCgx3ZWVrbHlfbGltaXQYBiABKA0SEAoIcmVwbGF5ZWQYByAB",
-          "KAgq9gEKFkNvc21ldGljR2lmdFRhcmdldEtpbmQSJAogQ09TTUVUSUNfR0lG",
-          "VF9UQVJHRVRfVU5TUEVDSUZJRUQQABIiCh5DT1NNRVRJQ19HSUZUX1RBUkdF",
-          "VF9DSEFSQUNURVIQARIlCiFDT1NNRVRJQ19HSUZUX1RBUkdFVF9QRVRfQ09T",
-          "TUVUSUMQAhIiCh5DT1NNRVRJQ19HSUZUX1RBUkdFVF9TS0lMTF9WRlgQAxIk",
-          "CiBDT1NNRVRJQ19HSUZUX1RBUkdFVF9UUkFWRUxfUEFTUxAEEiEKHUNPU01F",
-          "VElDX0dJRlRfVEFSR0VUX1NIT1dDQVNFEAUy9wgKG1NjZW5lQXBwZWFyYW5j",
-          "ZUNsaWVudFBsYXllchJKChFHZXRBcHBlYXJhbmNlSW5mbxIZLkdldEFwcGVh",
-          "cmFuY2VJbmZvUmVxdWVzdBoaLkdldEFwcGVhcmFuY2VJbmZvUmVzcG9uc2US",
-          "RwoQU3dpdGNoQXBwZWFyYW5jZRIYLlN3aXRjaEFwcGVhcmFuY2VSZXF1ZXN0",
-          "GhkuU3dpdGNoQXBwZWFyYW5jZVJlc3BvbnNlElMKFFN0YXJ0QXBwZWFyYW5j",
-          "ZVRyaWFsEhwuU3RhcnRBcHBlYXJhbmNlVHJpYWxSZXF1ZXN0Gh0uU3RhcnRB",
-          "cHBlYXJhbmNlVHJpYWxSZXNwb25zZRJWChVDYW5jZWxBcHBlYXJhbmNlVHJp",
-          "YWwSHS5DYW5jZWxBcHBlYXJhbmNlVHJpYWxSZXF1ZXN0Gh4uQ2FuY2VsQXBw",
-          "ZWFyYW5jZVRyaWFsUmVzcG9uc2USSQocTm90aWZ5QWN0b3JBcHBlYXJhbmNl",
-          "Q2hhbmdlZBIaLkFjdG9yQXBwZWFyYW5jZUNoYW5nZWRTMkMaBi5FbXB0eSIF",
-          "iJnIAQISPgoVTm90aWZ5QXBwZWFyYW5jZVN0YXRlEhYuQXBwZWFyYW5jZVN0",
-          "YXRlTm90aWZ5GgYuRW1wdHkiBYiZyAECEkcKEEVxdWlwUGV0Q29zbWV0aWMS",
-          "GC5FcXVpcFBldENvc21ldGljUmVxdWVzdBoZLkVxdWlwUGV0Q29zbWV0aWNS",
-          "ZXNwb25zZRI+Cg1FcXVpcFNraWxsVmZ4EhUuRXF1aXBTa2lsbFZmeFJlcXVl",
-          "c3QaFi5FcXVpcFNraWxsVmZ4UmVzcG9uc2USYgoZQnV5QXBwZWFyYW5jZVNl",
-          "cmllc0J1bmRsZRIhLkJ1eUFwcGVhcmFuY2VTZXJpZXNCdW5kbGVSZXF1ZXN0",
-          "GiIuQnV5QXBwZWFyYW5jZVNlcmllc0J1bmRsZVJlc3BvbnNlElYKFUVxdWlw",
-          "U2hvd2Nhc2VDb3NtZXRpYxIdLkVxdWlwU2hvd2Nhc2VDb3NtZXRpY1JlcXVl",
-          "c3QaHi5FcXVpcFNob3djYXNlQ29zbWV0aWNSZXNwb25zZRJQChNDYXN0Q2l0",
-          "eUNlbGVicmF0aW9uEhsuQ2FzdENpdHlDZWxlYnJhdGlvblJlcXVlc3QaHC5D",
-          "YXN0Q2l0eUNlbGVicmF0aW9uUmVzcG9uc2USXwoYQ2xhaW1DaXR5Q2VsZWJy",
-          "YXRpb25HaWZ0EiAuQ2xhaW1DaXR5Q2VsZWJyYXRpb25HaWZ0UmVxdWVzdBoh",
-          "LkNsYWltQ2l0eUNlbGVicmF0aW9uR2lmdFJlc3BvbnNlEj4KFU5vdGlmeUNp",
-          "dHlDZWxlYnJhdGlvbhIWLkNpdHlDZWxlYnJhdGlvbk5vdGlmeRoGLkVtcHR5",
-          "IgWImcgBAhJHChBTZW5kQ29zbWV0aWNHaWZ0EhguU2VuZENvc21ldGljR2lm",
-          "dFJlcXVlc3QaGS5TZW5kQ29zbWV0aWNHaWZ0UmVzcG9uc2UaCoCowwEBiKjD",
-          "AQFCDloFc2NlbmWAAQGY1GEDYgZwcm90bzM="));
+          "YWdlEikKC2NlbGVicmF0aW9uGAIgASgLMhQuQ2l0eUNlbGVicmF0aW9uVmll",
+          "dxIQCghyZXBsYXllZBgDIAEoCBIcChR0b3RhbF9mb3J0dW5lX3BvaW50cxgE",
+          "IAEoBBIjChtuZXdseV91bmxvY2tlZF9zaG93Y2FzZV9pZHMYBSADKA0iVAof",
+          "Q2xhaW1DaXR5Q2VsZWJyYXRpb25HaWZ0UmVxdWVzdBIZChFjbGllbnRfcmVx",
+          "dWVzdF9pZBgBIAEoBBIWCg5jZWxlYnJhdGlvbl9pZBgCIAEoBCKSAgogQ2xh",
+          "aW1DaXR5Q2VsZWJyYXRpb25HaWZ0UmVzcG9uc2USJgoNZXJyb3JfbWVzc2Fn",
+          "ZRgBIAEoCzIPLlRpcEluZm9NZXNzYWdlEhYKDmNlbGVicmF0aW9uX2lkGAIg",
+          "ASgEEhkKEWdyYW50ZWRfYmluZF9nb2xkGAMgASgNEhwKFHdlZWtseV9jbGFp",
+          "bWVkX3RvdGFsGAQgASgNEhIKCndlZWtseV9jYXAYBSABKA0SEAoIcmVwbGF5",
+          "ZWQYBiABKAgSFgoOdmlzdWFsX2J1ZmZfaWQYByABKA0SIgoadmlzdWFsX2J1",
+          "ZmZfZXhwaXJlc19hdF9zZWMYCCABKAQSEwoLY2hlZXJfY291bnQYCSABKA0i",
+          "fgoVQ2l0eUNlbGVicmF0aW9uTm90aWZ5EikKC2NlbGVicmF0aW9uGAEgASgL",
+          "MhQuQ2l0eUNlbGVicmF0aW9uVmlldxIdChVhY3RpdmVfY291bnRfaW5fc2Nl",
+          "bmUYAiABKA0SGwoTbGF0ZXN0X2NoZWVyZXJfbmFtZRgDIAEoCSLKAQoXU2Vu",
+          "ZENvc21ldGljR2lmdFJlcXVlc3QSGQoRY2xpZW50X3JlcXVlc3RfaWQYASAB",
+          "KAQSGAoQdGFyZ2V0X3BsYXllcl9pZBgCIAEoBBIsCgt0YXJnZXRfa2luZBgD",
+          "IAEoDjIXLkNvc21ldGljR2lmdFRhcmdldEtpbmQSFQoNdGFyZ2V0X2lkX3Uz",
+          "MhgEIAEoDRIVCg10YXJnZXRfaWRfc3RyGAUgASgJEh4KFmV4cGVjdGVkX3By",
+          "aWNlX2RpYW1vbmQYBiABKAQiyQEKGFNlbmRDb3NtZXRpY0dpZnRSZXNwb25z",
+          "ZRImCg1lcnJvcl9tZXNzYWdlGAEgASgLMg8uVGlwSW5mb01lc3NhZ2USFQoN",
+          "Z2lmdF9vcmRlcl9pZBgCIAEoBBIVCg1zcGVudF9kaWFtb25kGAMgASgEEhcK",
+          "D2RpYW1vbmRfYmFsYW5jZRgEIAEoBBIWCg5zZW50X3RoaXNfd2VlaxgFIAEo",
+          "DRIUCgx3ZWVrbHlfbGltaXQYBiABKA0SEAoIcmVwbGF5ZWQYByABKAgq9gEK",
+          "FkNvc21ldGljR2lmdFRhcmdldEtpbmQSJAogQ09TTUVUSUNfR0lGVF9UQVJH",
+          "RVRfVU5TUEVDSUZJRUQQABIiCh5DT1NNRVRJQ19HSUZUX1RBUkdFVF9DSEFS",
+          "QUNURVIQARIlCiFDT1NNRVRJQ19HSUZUX1RBUkdFVF9QRVRfQ09TTUVUSUMQ",
+          "AhIiCh5DT1NNRVRJQ19HSUZUX1RBUkdFVF9TS0lMTF9WRlgQAxIkCiBDT1NN",
+          "RVRJQ19HSUZUX1RBUkdFVF9UUkFWRUxfUEFTUxAEEiEKHUNPU01FVElDX0dJ",
+          "RlRfVEFSR0VUX1NIT1dDQVNFEAUy9wgKG1NjZW5lQXBwZWFyYW5jZUNsaWVu",
+          "dFBsYXllchJKChFHZXRBcHBlYXJhbmNlSW5mbxIZLkdldEFwcGVhcmFuY2VJ",
+          "bmZvUmVxdWVzdBoaLkdldEFwcGVhcmFuY2VJbmZvUmVzcG9uc2USRwoQU3dp",
+          "dGNoQXBwZWFyYW5jZRIYLlN3aXRjaEFwcGVhcmFuY2VSZXF1ZXN0GhkuU3dp",
+          "dGNoQXBwZWFyYW5jZVJlc3BvbnNlElMKFFN0YXJ0QXBwZWFyYW5jZVRyaWFs",
+          "EhwuU3RhcnRBcHBlYXJhbmNlVHJpYWxSZXF1ZXN0Gh0uU3RhcnRBcHBlYXJh",
+          "bmNlVHJpYWxSZXNwb25zZRJWChVDYW5jZWxBcHBlYXJhbmNlVHJpYWwSHS5D",
+          "YW5jZWxBcHBlYXJhbmNlVHJpYWxSZXF1ZXN0Gh4uQ2FuY2VsQXBwZWFyYW5j",
+          "ZVRyaWFsUmVzcG9uc2USSQocTm90aWZ5QWN0b3JBcHBlYXJhbmNlQ2hhbmdl",
+          "ZBIaLkFjdG9yQXBwZWFyYW5jZUNoYW5nZWRTMkMaBi5FbXB0eSIFiJnIAQIS",
+          "PgoVTm90aWZ5QXBwZWFyYW5jZVN0YXRlEhYuQXBwZWFyYW5jZVN0YXRlTm90",
+          "aWZ5GgYuRW1wdHkiBYiZyAECEkcKEEVxdWlwUGV0Q29zbWV0aWMSGC5FcXVp",
+          "cFBldENvc21ldGljUmVxdWVzdBoZLkVxdWlwUGV0Q29zbWV0aWNSZXNwb25z",
+          "ZRI+Cg1FcXVpcFNraWxsVmZ4EhUuRXF1aXBTa2lsbFZmeFJlcXVlc3QaFi5F",
+          "cXVpcFNraWxsVmZ4UmVzcG9uc2USYgoZQnV5QXBwZWFyYW5jZVNlcmllc0J1",
+          "bmRsZRIhLkJ1eUFwcGVhcmFuY2VTZXJpZXNCdW5kbGVSZXF1ZXN0GiIuQnV5",
+          "QXBwZWFyYW5jZVNlcmllc0J1bmRsZVJlc3BvbnNlElYKFUVxdWlwU2hvd2Nh",
+          "c2VDb3NtZXRpYxIdLkVxdWlwU2hvd2Nhc2VDb3NtZXRpY1JlcXVlc3QaHi5F",
+          "cXVpcFNob3djYXNlQ29zbWV0aWNSZXNwb25zZRJQChNDYXN0Q2l0eUNlbGVi",
+          "cmF0aW9uEhsuQ2FzdENpdHlDZWxlYnJhdGlvblJlcXVlc3QaHC5DYXN0Q2l0",
+          "eUNlbGVicmF0aW9uUmVzcG9uc2USXwoYQ2xhaW1DaXR5Q2VsZWJyYXRpb25H",
+          "aWZ0EiAuQ2xhaW1DaXR5Q2VsZWJyYXRpb25HaWZ0UmVxdWVzdBohLkNsYWlt",
+          "Q2l0eUNlbGVicmF0aW9uR2lmdFJlc3BvbnNlEj4KFU5vdGlmeUNpdHlDZWxl",
+          "YnJhdGlvbhIWLkNpdHlDZWxlYnJhdGlvbk5vdGlmeRoGLkVtcHR5IgWImcgB",
+          "AhJHChBTZW5kQ29zbWV0aWNHaWZ0EhguU2VuZENvc21ldGljR2lmdFJlcXVl",
+          "c3QaGS5TZW5kQ29zbWV0aWNHaWZ0UmVzcG9uc2UaCoCowwEBiKjDAQFCDloF",
+          "c2NlbmWAAQGY1GEDYgZwcm90bzM="));
     descriptor = pbr::FileDescriptor.FromGeneratedCode(descriptorData,
         new pbr::FileDescriptor[] { global::ProtoOptionReflection.Descriptor, global::TipReflection.Descriptor, global::EmptyReflection.Descriptor, },
         new pbr::GeneratedClrTypeInfo(new[] {typeof(global::CosmeticGiftTargetKind), }, null, new pbr::GeneratedClrTypeInfo[] {
           new pbr::GeneratedClrTypeInfo(typeof(global::CharacterAppearanceEntry), global::CharacterAppearanceEntry.Parser, new[]{ "ConfigId", "AppearanceId", "Name", "SortOrder", "TrialUsed", "Owned", "CardUnlockable", "SeriesId" }, null, null, null, null),
           new pbr::GeneratedClrTypeInfo(typeof(global::CharacterAppearanceSeriesProgress), global::CharacterAppearanceSeriesProgress.Parser, new[]{ "SeriesId", "SeriesKey", "Name", "SortOrder", "OwnedCount", "TotalCount", "Completed", "CompletionBadgeName", "EpilogueTitle", "MemberAppearanceIds", "MissingUnlockableCount", "BundleOriginalDiamond", "BundleDiscountDiamond", "BundleDiscountBps", "MissingAppearanceIds" }, null, null, null, null),
-          new pbr::GeneratedClrTypeInfo(typeof(global::PlayerAppearanceInfo), global::PlayerAppearanceInfo.Parser, new[]{ "PermanentAppearanceId", "ActiveAppearanceId", "TrialAppearanceId", "TrialExpiresAt", "ServerNow", "CardItemId", "CardItemCount", "OwnedCardCount", "TrialDurationSeconds", "MallSkuId", "MallPriceFen", "TrialUsedBits", "Appearances", "OwnedBits", "SeriesProgress", "PetCosmeticOwnedBits", "PetCosmetics", "EquippedPetCosmetics", "SkillVfxOwnedBits", "SkillVfxCosmetics", "EquippedSkillVfx", "LightCardTrialQuota", "LightCardTrialUsed", "DiamondBalance", "BindDiamondBalance", "ShowcaseCosmeticOwnedBits", "ShowcaseCosmetics", "EquippedShowcaseCosmetics", "CelebrationBindGoldClaimed", "CelebrationBindGoldWeeklyCap", "CosmeticGiftSentThisWeek", "CosmeticGiftWeeklyLimit" }, null, null, null, new pbr::GeneratedClrTypeInfo[] { null, null, }),
+          new pbr::GeneratedClrTypeInfo(typeof(global::PlayerAppearanceInfo), global::PlayerAppearanceInfo.Parser, new[]{ "PermanentAppearanceId", "ActiveAppearanceId", "TrialAppearanceId", "TrialExpiresAt", "ServerNow", "CardItemId", "CardItemCount", "OwnedCardCount", "TrialDurationSeconds", "MallSkuId", "MallPriceFen", "TrialUsedBits", "Appearances", "OwnedBits", "SeriesProgress", "PetCosmeticOwnedBits", "PetCosmetics", "EquippedPetCosmetics", "SkillVfxOwnedBits", "SkillVfxCosmetics", "EquippedSkillVfx", "LightCardTrialQuota", "LightCardTrialUsed", "DiamondBalance", "BindDiamondBalance", "ShowcaseCosmeticOwnedBits", "ShowcaseCosmetics", "EquippedShowcaseCosmetics", "CelebrationBindGoldClaimed", "CelebrationBindGoldWeeklyCap", "CosmeticGiftSentThisWeek", "CosmeticGiftWeeklyLimit", "CelebrationFortunePoints", "CelebrationCheerReceived", "ActiveCityCelebrations" }, null, null, null, new pbr::GeneratedClrTypeInfo[] { null, null, }),
           new pbr::GeneratedClrTypeInfo(typeof(global::ShowcaseCosmeticEntry), global::ShowcaseCosmeticEntry.Parser, new[]{ "ConfigId", "CosmeticKey", "SlotKind", "Name", "AssetKey", "SecondaryAssetKey", "SortOrder", "Owned", "CardItemId", "CardItemCount", "OwnedCardCount", "SpiritShopGoodsId", "AcquireHint", "Desc" }, null, null, null, null),
           new pbr::GeneratedClrTypeInfo(typeof(global::PetCosmeticEntry), global::PetCosmeticEntry.Parser, new[]{ "ConfigId", "CosmeticKey", "Name", "TargetPetTableId", "VisualPetTableId", "VisualArtKey", "SortOrder", "Owned", "MallSkuId", "AcquireHint", "Desc", "CardItemId", "CardItemCount", "OwnedCardCount", "SpiritShopGoodsId" }, null, null, null, null),
           new pbr::GeneratedClrTypeInfo(typeof(global::PetEquippedCosmetic), global::PetEquippedCosmetic.Parser, new[]{ "PetId", "CosmeticId" }, null, null, null, null),
@@ -228,12 +238,12 @@ public static partial class PlayerAppearanceReflection {
           new pbr::GeneratedClrTypeInfo(typeof(global::BuyAppearanceSeriesBundleResponse), global::BuyAppearanceSeriesBundleResponse.Parser, new[]{ "ErrorMessage", "Info", "Replayed", "UnlockedCount", "SpentDiamond" }, null, null, null, null),
           new pbr::GeneratedClrTypeInfo(typeof(global::EquipShowcaseCosmeticRequest), global::EquipShowcaseCosmeticRequest.Parser, new[]{ "ClientRequestId", "SlotKind", "CosmeticId", "ExpectFreeEquip" }, null, null, null, null),
           new pbr::GeneratedClrTypeInfo(typeof(global::EquipShowcaseCosmeticResponse), global::EquipShowcaseCosmeticResponse.Parser, new[]{ "ErrorMessage", "Info", "SlotKind", "EquippedCosmeticId", "Replayed" }, null, null, null, null),
-          new pbr::GeneratedClrTypeInfo(typeof(global::CastCityCelebrationRequest), global::CastCityCelebrationRequest.Parser, new[]{ "ClientRequestId", "ItemConfigId" }, null, null, null, null),
-          new pbr::GeneratedClrTypeInfo(typeof(global::CityCelebrationView), global::CityCelebrationView.Parser, new[]{ "CelebrationId", "CasterPlayerId", "CasterName", "ItemConfigId", "BindGoldReward", "StartedAtSec", "ExpiresAtSec", "SceneConfigId", "ClaimedByMe" }, null, null, null, null),
-          new pbr::GeneratedClrTypeInfo(typeof(global::CastCityCelebrationResponse), global::CastCityCelebrationResponse.Parser, new[]{ "ErrorMessage", "Celebration", "Replayed" }, null, null, null, null),
+          new pbr::GeneratedClrTypeInfo(typeof(global::CastCityCelebrationRequest), global::CastCityCelebrationRequest.Parser, new[]{ "ClientRequestId", "ItemConfigId", "BlessingTemplateId" }, null, null, null, null),
+          new pbr::GeneratedClrTypeInfo(typeof(global::CityCelebrationView), global::CityCelebrationView.Parser, new[]{ "CelebrationId", "CasterPlayerId", "CasterName", "ItemConfigId", "BindGoldReward", "StartedAtSec", "ExpiresAtSec", "SceneConfigId", "ClaimedByMe", "BlessingTemplateId", "CelebrationKind", "CheerCount", "FortunePointsAwarded" }, null, null, null, null),
+          new pbr::GeneratedClrTypeInfo(typeof(global::CastCityCelebrationResponse), global::CastCityCelebrationResponse.Parser, new[]{ "ErrorMessage", "Celebration", "Replayed", "TotalFortunePoints", "NewlyUnlockedShowcaseIds" }, null, null, null, null),
           new pbr::GeneratedClrTypeInfo(typeof(global::ClaimCityCelebrationGiftRequest), global::ClaimCityCelebrationGiftRequest.Parser, new[]{ "ClientRequestId", "CelebrationId" }, null, null, null, null),
-          new pbr::GeneratedClrTypeInfo(typeof(global::ClaimCityCelebrationGiftResponse), global::ClaimCityCelebrationGiftResponse.Parser, new[]{ "ErrorMessage", "CelebrationId", "GrantedBindGold", "WeeklyClaimedTotal", "WeeklyCap", "Replayed" }, null, null, null, null),
-          new pbr::GeneratedClrTypeInfo(typeof(global::CityCelebrationNotify), global::CityCelebrationNotify.Parser, new[]{ "Celebration", "ActiveCountInScene" }, null, null, null, null),
+          new pbr::GeneratedClrTypeInfo(typeof(global::ClaimCityCelebrationGiftResponse), global::ClaimCityCelebrationGiftResponse.Parser, new[]{ "ErrorMessage", "CelebrationId", "GrantedBindGold", "WeeklyClaimedTotal", "WeeklyCap", "Replayed", "VisualBuffId", "VisualBuffExpiresAtSec", "CheerCount" }, null, null, null, null),
+          new pbr::GeneratedClrTypeInfo(typeof(global::CityCelebrationNotify), global::CityCelebrationNotify.Parser, new[]{ "Celebration", "ActiveCountInScene", "LatestCheererName" }, null, null, null, null),
           new pbr::GeneratedClrTypeInfo(typeof(global::SendCosmeticGiftRequest), global::SendCosmeticGiftRequest.Parser, new[]{ "ClientRequestId", "TargetPlayerId", "TargetKind", "TargetIdU32", "TargetIdStr", "ExpectedPriceDiamond" }, null, null, null, null),
           new pbr::GeneratedClrTypeInfo(typeof(global::SendCosmeticGiftResponse), global::SendCosmeticGiftResponse.Parser, new[]{ "ErrorMessage", "GiftOrderId", "SpentDiamond", "DiamondBalance", "SentThisWeek", "WeeklyLimit", "Replayed" }, null, null, null, null)
         }));
@@ -1562,6 +1572,9 @@ public sealed partial class PlayerAppearanceInfo : pb::IMessage<PlayerAppearance
     celebrationBindGoldWeeklyCap_ = other.celebrationBindGoldWeeklyCap_;
     cosmeticGiftSentThisWeek_ = other.cosmeticGiftSentThisWeek_;
     cosmeticGiftWeeklyLimit_ = other.cosmeticGiftWeeklyLimit_;
+    celebrationFortunePoints_ = other.celebrationFortunePoints_;
+    celebrationCheerReceived_ = other.celebrationCheerReceived_;
+    activeCityCelebrations_ = other.activeCityCelebrations_.Clone();
     _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
   }
 
@@ -1987,7 +2000,7 @@ public sealed partial class PlayerAppearanceInfo : pb::IMessage<PlayerAppearance
   public const int CelebrationBindGoldClaimedFieldNumber = 29;
   private uint celebrationBindGoldClaimed_;
   /// <summary>
-  /// 本周全城同乐已领绑定银两（上限 3000）
+  /// 历史字段保留兼容（主城庆典已切换 0 经济蹭包，恒为 0）
   /// </summary>
   [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
   [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
@@ -2002,7 +2015,7 @@ public sealed partial class PlayerAppearanceInfo : pb::IMessage<PlayerAppearance
   public const int CelebrationBindGoldWeeklyCapFieldNumber = 30;
   private uint celebrationBindGoldWeeklyCap_;
   /// <summary>
-  /// 本周全城同乐绑定银两周上限（3000）
+  /// 历史字段保留兼容（恒为 0）
   /// </summary>
   [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
   [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
@@ -2041,6 +2054,50 @@ public sealed partial class PlayerAppearanceInfo : pb::IMessage<PlayerAppearance
     set {
       cosmeticGiftWeeklyLimit_ = value;
     }
+  }
+
+  /// <summary>Field number for the "celebration_fortune_points" field.</summary>
+  public const int CelebrationFortunePointsFieldNumber = 33;
+  private ulong celebrationFortunePoints_;
+  /// <summary>
+  /// 主城庆典永久累计福气值（只增不减、永不清零）
+  /// </summary>
+  [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+  [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+  public ulong CelebrationFortunePoints {
+    get { return celebrationFortunePoints_; }
+    set {
+      celebrationFortunePoints_ = value;
+    }
+  }
+
+  /// <summary>Field number for the "celebration_cheer_received" field.</summary>
+  public const int CelebrationCheerReceivedFieldNumber = 34;
+  private uint celebrationCheerReceived_;
+  /// <summary>
+  /// 主城庆典累计收获的全城路人「抱拳贺岁」次数
+  /// </summary>
+  [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+  [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+  public uint CelebrationCheerReceived {
+    get { return celebrationCheerReceived_; }
+    set {
+      celebrationCheerReceived_ = value;
+    }
+  }
+
+  /// <summary>Field number for the "active_city_celebrations" field.</summary>
+  public const int ActiveCityCelebrationsFieldNumber = 35;
+  private static readonly pb::FieldCodec<global::CityCelebrationView> _repeated_activeCityCelebrations_codec
+      = pb::FieldCodec.ForMessage(282, global::CityCelebrationView.Parser);
+  private readonly pbc::RepeatedField<global::CityCelebrationView> activeCityCelebrations_ = new pbc::RepeatedField<global::CityCelebrationView>();
+  /// <summary>
+  /// 当前所在安全主城分线正在进行的庆典快照（后进城补同步）
+  /// </summary>
+  [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+  [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+  public pbc::RepeatedField<global::CityCelebrationView> ActiveCityCelebrations {
+    get { return activeCityCelebrations_; }
   }
 
   [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -2090,6 +2147,9 @@ public sealed partial class PlayerAppearanceInfo : pb::IMessage<PlayerAppearance
     if (CelebrationBindGoldWeeklyCap != other.CelebrationBindGoldWeeklyCap) return false;
     if (CosmeticGiftSentThisWeek != other.CosmeticGiftSentThisWeek) return false;
     if (CosmeticGiftWeeklyLimit != other.CosmeticGiftWeeklyLimit) return false;
+    if (CelebrationFortunePoints != other.CelebrationFortunePoints) return false;
+    if (CelebrationCheerReceived != other.CelebrationCheerReceived) return false;
+    if(!activeCityCelebrations_.Equals(other.activeCityCelebrations_)) return false;
     return Equals(_unknownFields, other._unknownFields);
   }
 
@@ -2129,6 +2189,9 @@ public sealed partial class PlayerAppearanceInfo : pb::IMessage<PlayerAppearance
     if (CelebrationBindGoldWeeklyCap != 0) hash ^= CelebrationBindGoldWeeklyCap.GetHashCode();
     if (CosmeticGiftSentThisWeek != 0) hash ^= CosmeticGiftSentThisWeek.GetHashCode();
     if (CosmeticGiftWeeklyLimit != 0) hash ^= CosmeticGiftWeeklyLimit.GetHashCode();
+    if (CelebrationFortunePoints != 0UL) hash ^= CelebrationFortunePoints.GetHashCode();
+    if (CelebrationCheerReceived != 0) hash ^= CelebrationCheerReceived.GetHashCode();
+    hash ^= activeCityCelebrations_.GetHashCode();
     if (_unknownFields != null) {
       hash ^= _unknownFields.GetHashCode();
     }
@@ -2251,6 +2314,15 @@ public sealed partial class PlayerAppearanceInfo : pb::IMessage<PlayerAppearance
       output.WriteRawTag(128, 2);
       output.WriteUInt32(CosmeticGiftWeeklyLimit);
     }
+    if (CelebrationFortunePoints != 0UL) {
+      output.WriteRawTag(136, 2);
+      output.WriteUInt64(CelebrationFortunePoints);
+    }
+    if (CelebrationCheerReceived != 0) {
+      output.WriteRawTag(144, 2);
+      output.WriteUInt32(CelebrationCheerReceived);
+    }
+    activeCityCelebrations_.WriteTo(output, _repeated_activeCityCelebrations_codec);
     if (_unknownFields != null) {
       _unknownFields.WriteTo(output);
     }
@@ -2365,6 +2437,15 @@ public sealed partial class PlayerAppearanceInfo : pb::IMessage<PlayerAppearance
       output.WriteRawTag(128, 2);
       output.WriteUInt32(CosmeticGiftWeeklyLimit);
     }
+    if (CelebrationFortunePoints != 0UL) {
+      output.WriteRawTag(136, 2);
+      output.WriteUInt64(CelebrationFortunePoints);
+    }
+    if (CelebrationCheerReceived != 0) {
+      output.WriteRawTag(144, 2);
+      output.WriteUInt32(CelebrationCheerReceived);
+    }
+    activeCityCelebrations_.WriteTo(ref output, _repeated_activeCityCelebrations_codec);
     if (_unknownFields != null) {
       _unknownFields.WriteTo(ref output);
     }
@@ -2455,6 +2536,13 @@ public sealed partial class PlayerAppearanceInfo : pb::IMessage<PlayerAppearance
     if (CosmeticGiftWeeklyLimit != 0) {
       size += 2 + pb::CodedOutputStream.ComputeUInt32Size(CosmeticGiftWeeklyLimit);
     }
+    if (CelebrationFortunePoints != 0UL) {
+      size += 2 + pb::CodedOutputStream.ComputeUInt64Size(CelebrationFortunePoints);
+    }
+    if (CelebrationCheerReceived != 0) {
+      size += 2 + pb::CodedOutputStream.ComputeUInt32Size(CelebrationCheerReceived);
+    }
+    size += activeCityCelebrations_.CalculateSize(_repeated_activeCityCelebrations_codec);
     if (_unknownFields != null) {
       size += _unknownFields.CalculateSize();
     }
@@ -2547,6 +2635,13 @@ public sealed partial class PlayerAppearanceInfo : pb::IMessage<PlayerAppearance
     if (other.CosmeticGiftWeeklyLimit != 0) {
       CosmeticGiftWeeklyLimit = other.CosmeticGiftWeeklyLimit;
     }
+    if (other.CelebrationFortunePoints != 0UL) {
+      CelebrationFortunePoints = other.CelebrationFortunePoints;
+    }
+    if (other.CelebrationCheerReceived != 0) {
+      CelebrationCheerReceived = other.CelebrationCheerReceived;
+    }
+    activeCityCelebrations_.Add(other.activeCityCelebrations_);
     _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
   }
 
@@ -2694,6 +2789,18 @@ public sealed partial class PlayerAppearanceInfo : pb::IMessage<PlayerAppearance
           CosmeticGiftWeeklyLimit = input.ReadUInt32();
           break;
         }
+        case 264: {
+          CelebrationFortunePoints = input.ReadUInt64();
+          break;
+        }
+        case 272: {
+          CelebrationCheerReceived = input.ReadUInt32();
+          break;
+        }
+        case 282: {
+          activeCityCelebrations_.AddEntriesFrom(input, _repeated_activeCityCelebrations_codec);
+          break;
+        }
       }
     }
   #endif
@@ -2839,6 +2946,18 @@ public sealed partial class PlayerAppearanceInfo : pb::IMessage<PlayerAppearance
         }
         case 256: {
           CosmeticGiftWeeklyLimit = input.ReadUInt32();
+          break;
+        }
+        case 264: {
+          CelebrationFortunePoints = input.ReadUInt64();
+          break;
+        }
+        case 272: {
+          CelebrationCheerReceived = input.ReadUInt32();
+          break;
+        }
+        case 282: {
+          activeCityCelebrations_.AddEntriesFrom(ref input, _repeated_activeCityCelebrations_codec);
           break;
         }
       }
@@ -10689,7 +10808,8 @@ public sealed partial class EquipShowcaseCosmeticResponse : pb::IMessage<EquipSh
 }
 
 /// <summary>
-/// 主城和平分线施放「全城同乐」社交气氛耗材（3418 天墉灵灯 / 3419 庆功烟花 / 3420 仙茶同乐席）。
+/// 主城和平分线施放庆典道具（3418 归元灵灯 / 3419 庆功烟花 / 3420 仙茶同乐席 / 3422 迎春小爆竹 / 3423 祥狮献瑞 / 3424 满城烟火）。
+/// 严格双零红线：0 随机概率、0 经济蹭包（不发绑银/银两/道具），仅提供全城实景特效音效 + 永久福气值纯外观回馈 + 路人纯视觉贺岁。
 /// </summary>
 [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
 public sealed partial class CastCityCelebrationRequest : pb::IMessage<CastCityCelebrationRequest>
@@ -10728,6 +10848,7 @@ public sealed partial class CastCityCelebrationRequest : pb::IMessage<CastCityCe
   public CastCityCelebrationRequest(CastCityCelebrationRequest other) : this() {
     clientRequestId_ = other.clientRequestId_;
     itemConfigId_ = other.itemConfigId_;
+    blessingTemplateId_ = other.blessingTemplateId_;
     _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
   }
 
@@ -10756,7 +10877,7 @@ public sealed partial class CastCityCelebrationRequest : pb::IMessage<CastCityCe
   public const int ItemConfigIdFieldNumber = 2;
   private uint itemConfigId_;
   /// <summary>
-  /// 3418 / 3419 / 3420
+  /// 3418 / 3419 / 3420 / 3422 / 3423 / 3424
   /// </summary>
   [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
   [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
@@ -10764,6 +10885,21 @@ public sealed partial class CastCityCelebrationRequest : pb::IMessage<CastCityCe
     get { return itemConfigId_; }
     set {
       itemConfigId_ = value;
+    }
+  }
+
+  /// <summary>Field number for the "blessing_template_id" field.</summary>
+  public const int BlessingTemplateIdFieldNumber = 3;
+  private uint blessingTemplateId_;
+  /// <summary>
+  /// 预设吉利话模板 ID（0 = 道具默认；1..8 = 白名单模板，零自由文本 UGC 风险）
+  /// </summary>
+  [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+  [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+  public uint BlessingTemplateId {
+    get { return blessingTemplateId_; }
+    set {
+      blessingTemplateId_ = value;
     }
   }
 
@@ -10784,6 +10920,7 @@ public sealed partial class CastCityCelebrationRequest : pb::IMessage<CastCityCe
     }
     if (ClientRequestId != other.ClientRequestId) return false;
     if (ItemConfigId != other.ItemConfigId) return false;
+    if (BlessingTemplateId != other.BlessingTemplateId) return false;
     return Equals(_unknownFields, other._unknownFields);
   }
 
@@ -10793,6 +10930,7 @@ public sealed partial class CastCityCelebrationRequest : pb::IMessage<CastCityCe
     int hash = 1;
     if (ClientRequestId != 0UL) hash ^= ClientRequestId.GetHashCode();
     if (ItemConfigId != 0) hash ^= ItemConfigId.GetHashCode();
+    if (BlessingTemplateId != 0) hash ^= BlessingTemplateId.GetHashCode();
     if (_unknownFields != null) {
       hash ^= _unknownFields.GetHashCode();
     }
@@ -10819,6 +10957,10 @@ public sealed partial class CastCityCelebrationRequest : pb::IMessage<CastCityCe
       output.WriteRawTag(16);
       output.WriteUInt32(ItemConfigId);
     }
+    if (BlessingTemplateId != 0) {
+      output.WriteRawTag(24);
+      output.WriteUInt32(BlessingTemplateId);
+    }
     if (_unknownFields != null) {
       _unknownFields.WriteTo(output);
     }
@@ -10837,6 +10979,10 @@ public sealed partial class CastCityCelebrationRequest : pb::IMessage<CastCityCe
       output.WriteRawTag(16);
       output.WriteUInt32(ItemConfigId);
     }
+    if (BlessingTemplateId != 0) {
+      output.WriteRawTag(24);
+      output.WriteUInt32(BlessingTemplateId);
+    }
     if (_unknownFields != null) {
       _unknownFields.WriteTo(ref output);
     }
@@ -10852,6 +10998,9 @@ public sealed partial class CastCityCelebrationRequest : pb::IMessage<CastCityCe
     }
     if (ItemConfigId != 0) {
       size += 1 + pb::CodedOutputStream.ComputeUInt32Size(ItemConfigId);
+    }
+    if (BlessingTemplateId != 0) {
+      size += 1 + pb::CodedOutputStream.ComputeUInt32Size(BlessingTemplateId);
     }
     if (_unknownFields != null) {
       size += _unknownFields.CalculateSize();
@@ -10870,6 +11019,9 @@ public sealed partial class CastCityCelebrationRequest : pb::IMessage<CastCityCe
     }
     if (other.ItemConfigId != 0) {
       ItemConfigId = other.ItemConfigId;
+    }
+    if (other.BlessingTemplateId != 0) {
+      BlessingTemplateId = other.BlessingTemplateId;
     }
     _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
   }
@@ -10898,6 +11050,10 @@ public sealed partial class CastCityCelebrationRequest : pb::IMessage<CastCityCe
           ItemConfigId = input.ReadUInt32();
           break;
         }
+        case 24: {
+          BlessingTemplateId = input.ReadUInt32();
+          break;
+        }
       }
     }
   #endif
@@ -10923,6 +11079,10 @@ public sealed partial class CastCityCelebrationRequest : pb::IMessage<CastCityCe
         }
         case 16: {
           ItemConfigId = input.ReadUInt32();
+          break;
+        }
+        case 24: {
+          BlessingTemplateId = input.ReadUInt32();
           break;
         }
       }
@@ -10976,6 +11136,10 @@ public sealed partial class CityCelebrationView : pb::IMessage<CityCelebrationVi
     expiresAtSec_ = other.expiresAtSec_;
     sceneConfigId_ = other.sceneConfigId_;
     claimedByMe_ = other.claimedByMe_;
+    blessingTemplateId_ = other.blessingTemplateId_;
+    celebrationKind_ = other.celebrationKind_;
+    cheerCount_ = other.cheerCount_;
+    fortunePointsAwarded_ = other.fortunePointsAwarded_;
     _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
   }
 
@@ -11036,6 +11200,9 @@ public sealed partial class CityCelebrationView : pb::IMessage<CityCelebrationVi
   /// <summary>Field number for the "bind_gold_reward" field.</summary>
   public const int BindGoldRewardFieldNumber = 5;
   private uint bindGoldReward_;
+  /// <summary>
+  /// 历史字段保留兼容（恒为 0）
+  /// </summary>
   [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
   [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
   public uint BindGoldReward {
@@ -11084,12 +11251,75 @@ public sealed partial class CityCelebrationView : pb::IMessage<CityCelebrationVi
   /// <summary>Field number for the "claimed_by_me" field.</summary>
   public const int ClaimedByMeFieldNumber = 9;
   private bool claimedByMe_;
+  /// <summary>
+  /// true = 本人已向本场庆典抱拳贺岁/摸狮头
+  /// </summary>
   [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
   [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
   public bool ClaimedByMe {
     get { return claimedByMe_; }
     set {
       claimedByMe_ = value;
+    }
+  }
+
+  /// <summary>Field number for the "blessing_template_id" field.</summary>
+  public const int BlessingTemplateIdFieldNumber = 10;
+  private uint blessingTemplateId_;
+  /// <summary>
+  /// 实际生效的预设吉利话模板 ID（1..8）
+  /// </summary>
+  [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+  [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+  public uint BlessingTemplateId {
+    get { return blessingTemplateId_; }
+    set {
+      blessingTemplateId_ = value;
+    }
+  }
+
+  /// <summary>Field number for the "celebration_kind" field.</summary>
+  public const int CelebrationKindFieldNumber = 11;
+  private uint celebrationKind_;
+  /// <summary>
+  /// 1=爆竹/烟花 2=灵灯 3=醒狮巡游 4=仙茶席 5=满城烟火
+  /// </summary>
+  [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+  [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+  public uint CelebrationKind {
+    get { return celebrationKind_; }
+    set {
+      celebrationKind_ = value;
+    }
+  }
+
+  /// <summary>Field number for the "cheer_count" field.</summary>
+  public const int CheerCountFieldNumber = 12;
+  private uint cheerCount_;
+  /// <summary>
+  /// 本场累计获路人抱拳贺岁次数
+  /// </summary>
+  [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+  [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+  public uint CheerCount {
+    get { return cheerCount_; }
+    set {
+      cheerCount_ = value;
+    }
+  }
+
+  /// <summary>Field number for the "fortune_points_awarded" field.</summary>
+  public const int FortunePointsAwardedFieldNumber = 13;
+  private uint fortunePointsAwarded_;
+  /// <summary>
+  /// 本次施放计入的永久福气值
+  /// </summary>
+  [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+  [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+  public uint FortunePointsAwarded {
+    get { return fortunePointsAwarded_; }
+    set {
+      fortunePointsAwarded_ = value;
     }
   }
 
@@ -11117,6 +11347,10 @@ public sealed partial class CityCelebrationView : pb::IMessage<CityCelebrationVi
     if (ExpiresAtSec != other.ExpiresAtSec) return false;
     if (SceneConfigId != other.SceneConfigId) return false;
     if (ClaimedByMe != other.ClaimedByMe) return false;
+    if (BlessingTemplateId != other.BlessingTemplateId) return false;
+    if (CelebrationKind != other.CelebrationKind) return false;
+    if (CheerCount != other.CheerCount) return false;
+    if (FortunePointsAwarded != other.FortunePointsAwarded) return false;
     return Equals(_unknownFields, other._unknownFields);
   }
 
@@ -11133,6 +11367,10 @@ public sealed partial class CityCelebrationView : pb::IMessage<CityCelebrationVi
     if (ExpiresAtSec != 0UL) hash ^= ExpiresAtSec.GetHashCode();
     if (SceneConfigId != 0) hash ^= SceneConfigId.GetHashCode();
     if (ClaimedByMe != false) hash ^= ClaimedByMe.GetHashCode();
+    if (BlessingTemplateId != 0) hash ^= BlessingTemplateId.GetHashCode();
+    if (CelebrationKind != 0) hash ^= CelebrationKind.GetHashCode();
+    if (CheerCount != 0) hash ^= CheerCount.GetHashCode();
+    if (FortunePointsAwarded != 0) hash ^= FortunePointsAwarded.GetHashCode();
     if (_unknownFields != null) {
       hash ^= _unknownFields.GetHashCode();
     }
@@ -11187,6 +11425,22 @@ public sealed partial class CityCelebrationView : pb::IMessage<CityCelebrationVi
       output.WriteRawTag(72);
       output.WriteBool(ClaimedByMe);
     }
+    if (BlessingTemplateId != 0) {
+      output.WriteRawTag(80);
+      output.WriteUInt32(BlessingTemplateId);
+    }
+    if (CelebrationKind != 0) {
+      output.WriteRawTag(88);
+      output.WriteUInt32(CelebrationKind);
+    }
+    if (CheerCount != 0) {
+      output.WriteRawTag(96);
+      output.WriteUInt32(CheerCount);
+    }
+    if (FortunePointsAwarded != 0) {
+      output.WriteRawTag(104);
+      output.WriteUInt32(FortunePointsAwarded);
+    }
     if (_unknownFields != null) {
       _unknownFields.WriteTo(output);
     }
@@ -11233,6 +11487,22 @@ public sealed partial class CityCelebrationView : pb::IMessage<CityCelebrationVi
       output.WriteRawTag(72);
       output.WriteBool(ClaimedByMe);
     }
+    if (BlessingTemplateId != 0) {
+      output.WriteRawTag(80);
+      output.WriteUInt32(BlessingTemplateId);
+    }
+    if (CelebrationKind != 0) {
+      output.WriteRawTag(88);
+      output.WriteUInt32(CelebrationKind);
+    }
+    if (CheerCount != 0) {
+      output.WriteRawTag(96);
+      output.WriteUInt32(CheerCount);
+    }
+    if (FortunePointsAwarded != 0) {
+      output.WriteRawTag(104);
+      output.WriteUInt32(FortunePointsAwarded);
+    }
     if (_unknownFields != null) {
       _unknownFields.WriteTo(ref output);
     }
@@ -11269,6 +11539,18 @@ public sealed partial class CityCelebrationView : pb::IMessage<CityCelebrationVi
     }
     if (ClaimedByMe != false) {
       size += 1 + 1;
+    }
+    if (BlessingTemplateId != 0) {
+      size += 1 + pb::CodedOutputStream.ComputeUInt32Size(BlessingTemplateId);
+    }
+    if (CelebrationKind != 0) {
+      size += 1 + pb::CodedOutputStream.ComputeUInt32Size(CelebrationKind);
+    }
+    if (CheerCount != 0) {
+      size += 1 + pb::CodedOutputStream.ComputeUInt32Size(CheerCount);
+    }
+    if (FortunePointsAwarded != 0) {
+      size += 1 + pb::CodedOutputStream.ComputeUInt32Size(FortunePointsAwarded);
     }
     if (_unknownFields != null) {
       size += _unknownFields.CalculateSize();
@@ -11308,6 +11590,18 @@ public sealed partial class CityCelebrationView : pb::IMessage<CityCelebrationVi
     }
     if (other.ClaimedByMe != false) {
       ClaimedByMe = other.ClaimedByMe;
+    }
+    if (other.BlessingTemplateId != 0) {
+      BlessingTemplateId = other.BlessingTemplateId;
+    }
+    if (other.CelebrationKind != 0) {
+      CelebrationKind = other.CelebrationKind;
+    }
+    if (other.CheerCount != 0) {
+      CheerCount = other.CheerCount;
+    }
+    if (other.FortunePointsAwarded != 0) {
+      FortunePointsAwarded = other.FortunePointsAwarded;
     }
     _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
   }
@@ -11364,6 +11658,22 @@ public sealed partial class CityCelebrationView : pb::IMessage<CityCelebrationVi
           ClaimedByMe = input.ReadBool();
           break;
         }
+        case 80: {
+          BlessingTemplateId = input.ReadUInt32();
+          break;
+        }
+        case 88: {
+          CelebrationKind = input.ReadUInt32();
+          break;
+        }
+        case 96: {
+          CheerCount = input.ReadUInt32();
+          break;
+        }
+        case 104: {
+          FortunePointsAwarded = input.ReadUInt32();
+          break;
+        }
       }
     }
   #endif
@@ -11417,6 +11727,22 @@ public sealed partial class CityCelebrationView : pb::IMessage<CityCelebrationVi
         }
         case 72: {
           ClaimedByMe = input.ReadBool();
+          break;
+        }
+        case 80: {
+          BlessingTemplateId = input.ReadUInt32();
+          break;
+        }
+        case 88: {
+          CelebrationKind = input.ReadUInt32();
+          break;
+        }
+        case 96: {
+          CheerCount = input.ReadUInt32();
+          break;
+        }
+        case 104: {
+          FortunePointsAwarded = input.ReadUInt32();
           break;
         }
       }
@@ -11464,6 +11790,8 @@ public sealed partial class CastCityCelebrationResponse : pb::IMessage<CastCityC
     errorMessage_ = other.errorMessage_ != null ? other.errorMessage_.Clone() : null;
     celebration_ = other.celebration_ != null ? other.celebration_.Clone() : null;
     replayed_ = other.replayed_;
+    totalFortunePoints_ = other.totalFortunePoints_;
+    newlyUnlockedShowcaseIds_ = other.newlyUnlockedShowcaseIds_.Clone();
     _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
   }
 
@@ -11509,6 +11837,35 @@ public sealed partial class CastCityCelebrationResponse : pb::IMessage<CastCityC
     }
   }
 
+  /// <summary>Field number for the "total_fortune_points" field.</summary>
+  public const int TotalFortunePointsFieldNumber = 4;
+  private ulong totalFortunePoints_;
+  /// <summary>
+  /// 施放后最新永久累计福气值
+  /// </summary>
+  [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+  [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+  public ulong TotalFortunePoints {
+    get { return totalFortunePoints_; }
+    set {
+      totalFortunePoints_ = value;
+    }
+  }
+
+  /// <summary>Field number for the "newly_unlocked_showcase_ids" field.</summary>
+  public const int NewlyUnlockedShowcaseIdsFieldNumber = 5;
+  private static readonly pb::FieldCodec<uint> _repeated_newlyUnlockedShowcaseIds_codec
+      = pb::FieldCodec.ForUInt32(42);
+  private readonly pbc::RepeatedField<uint> newlyUnlockedShowcaseIds_ = new pbc::RepeatedField<uint>();
+  /// <summary>
+  /// 本次达标自动永久解锁的 CosmeticShowcase.id 列表
+  /// </summary>
+  [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+  [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+  public pbc::RepeatedField<uint> NewlyUnlockedShowcaseIds {
+    get { return newlyUnlockedShowcaseIds_; }
+  }
+
   [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
   [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
   public override bool Equals(object other) {
@@ -11527,6 +11884,8 @@ public sealed partial class CastCityCelebrationResponse : pb::IMessage<CastCityC
     if (!object.Equals(ErrorMessage, other.ErrorMessage)) return false;
     if (!object.Equals(Celebration, other.Celebration)) return false;
     if (Replayed != other.Replayed) return false;
+    if (TotalFortunePoints != other.TotalFortunePoints) return false;
+    if(!newlyUnlockedShowcaseIds_.Equals(other.newlyUnlockedShowcaseIds_)) return false;
     return Equals(_unknownFields, other._unknownFields);
   }
 
@@ -11537,6 +11896,8 @@ public sealed partial class CastCityCelebrationResponse : pb::IMessage<CastCityC
     if (errorMessage_ != null) hash ^= ErrorMessage.GetHashCode();
     if (celebration_ != null) hash ^= Celebration.GetHashCode();
     if (Replayed != false) hash ^= Replayed.GetHashCode();
+    if (TotalFortunePoints != 0UL) hash ^= TotalFortunePoints.GetHashCode();
+    hash ^= newlyUnlockedShowcaseIds_.GetHashCode();
     if (_unknownFields != null) {
       hash ^= _unknownFields.GetHashCode();
     }
@@ -11567,6 +11928,11 @@ public sealed partial class CastCityCelebrationResponse : pb::IMessage<CastCityC
       output.WriteRawTag(24);
       output.WriteBool(Replayed);
     }
+    if (TotalFortunePoints != 0UL) {
+      output.WriteRawTag(32);
+      output.WriteUInt64(TotalFortunePoints);
+    }
+    newlyUnlockedShowcaseIds_.WriteTo(output, _repeated_newlyUnlockedShowcaseIds_codec);
     if (_unknownFields != null) {
       _unknownFields.WriteTo(output);
     }
@@ -11589,6 +11955,11 @@ public sealed partial class CastCityCelebrationResponse : pb::IMessage<CastCityC
       output.WriteRawTag(24);
       output.WriteBool(Replayed);
     }
+    if (TotalFortunePoints != 0UL) {
+      output.WriteRawTag(32);
+      output.WriteUInt64(TotalFortunePoints);
+    }
+    newlyUnlockedShowcaseIds_.WriteTo(ref output, _repeated_newlyUnlockedShowcaseIds_codec);
     if (_unknownFields != null) {
       _unknownFields.WriteTo(ref output);
     }
@@ -11608,6 +11979,10 @@ public sealed partial class CastCityCelebrationResponse : pb::IMessage<CastCityC
     if (Replayed != false) {
       size += 1 + 1;
     }
+    if (TotalFortunePoints != 0UL) {
+      size += 1 + pb::CodedOutputStream.ComputeUInt64Size(TotalFortunePoints);
+    }
+    size += newlyUnlockedShowcaseIds_.CalculateSize(_repeated_newlyUnlockedShowcaseIds_codec);
     if (_unknownFields != null) {
       size += _unknownFields.CalculateSize();
     }
@@ -11635,6 +12010,10 @@ public sealed partial class CastCityCelebrationResponse : pb::IMessage<CastCityC
     if (other.Replayed != false) {
       Replayed = other.Replayed;
     }
+    if (other.TotalFortunePoints != 0UL) {
+      TotalFortunePoints = other.TotalFortunePoints;
+    }
+    newlyUnlockedShowcaseIds_.Add(other.newlyUnlockedShowcaseIds_);
     _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
   }
 
@@ -11670,6 +12049,15 @@ public sealed partial class CastCityCelebrationResponse : pb::IMessage<CastCityC
         }
         case 24: {
           Replayed = input.ReadBool();
+          break;
+        }
+        case 32: {
+          TotalFortunePoints = input.ReadUInt64();
+          break;
+        }
+        case 42:
+        case 40: {
+          newlyUnlockedShowcaseIds_.AddEntriesFrom(input, _repeated_newlyUnlockedShowcaseIds_codec);
           break;
         }
       }
@@ -11709,6 +12097,15 @@ public sealed partial class CastCityCelebrationResponse : pb::IMessage<CastCityC
           Replayed = input.ReadBool();
           break;
         }
+        case 32: {
+          TotalFortunePoints = input.ReadUInt64();
+          break;
+        }
+        case 42:
+        case 40: {
+          newlyUnlockedShowcaseIds_.AddEntriesFrom(ref input, _repeated_newlyUnlockedShowcaseIds_codec);
+          break;
+        }
       }
     }
   }
@@ -11717,7 +12114,7 @@ public sealed partial class CastCityCelebrationResponse : pb::IMessage<CastCityC
 }
 
 /// <summary>
-/// 同分线 >= 10 级玩家点击正在进行的全城同乐演出领取绑定银两（CURRENCY_TYPE_BIND_GOLD=3，每场限 1 次，周上限 3000）。
+/// 同分线玩家点击庆典/巡游醒狮进行「抱拳贺岁/摸狮头」（1 级可参与、每场限 1 次、0 概率、0 经济/绑银掉落，仅得纯视觉趣味装扮）。
 /// </summary>
 [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
 public sealed partial class ClaimCityCelebrationGiftRequest : pb::IMessage<ClaimCityCelebrationGiftRequest>
@@ -11998,6 +12395,9 @@ public sealed partial class ClaimCityCelebrationGiftResponse : pb::IMessage<Clai
     weeklyClaimedTotal_ = other.weeklyClaimedTotal_;
     weeklyCap_ = other.weeklyCap_;
     replayed_ = other.replayed_;
+    visualBuffId_ = other.visualBuffId_;
+    visualBuffExpiresAtSec_ = other.visualBuffExpiresAtSec_;
+    cheerCount_ = other.cheerCount_;
     _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
   }
 
@@ -12034,6 +12434,9 @@ public sealed partial class ClaimCityCelebrationGiftResponse : pb::IMessage<Clai
   /// <summary>Field number for the "granted_bind_gold" field.</summary>
   public const int GrantedBindGoldFieldNumber = 3;
   private uint grantedBindGold_;
+  /// <summary>
+  /// 历史字段保留兼容（恒为 0）
+  /// </summary>
   [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
   [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
   public uint GrantedBindGold {
@@ -12046,6 +12449,9 @@ public sealed partial class ClaimCityCelebrationGiftResponse : pb::IMessage<Clai
   /// <summary>Field number for the "weekly_claimed_total" field.</summary>
   public const int WeeklyClaimedTotalFieldNumber = 4;
   private uint weeklyClaimedTotal_;
+  /// <summary>
+  /// 历史字段保留兼容（恒为 0）
+  /// </summary>
   [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
   [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
   public uint WeeklyClaimedTotal {
@@ -12058,6 +12464,9 @@ public sealed partial class ClaimCityCelebrationGiftResponse : pb::IMessage<Clai
   /// <summary>Field number for the "weekly_cap" field.</summary>
   public const int WeeklyCapFieldNumber = 5;
   private uint weeklyCap_;
+  /// <summary>
+  /// 历史字段保留兼容（恒为 0）
+  /// </summary>
   [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
   [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
   public uint WeeklyCap {
@@ -12076,6 +12485,51 @@ public sealed partial class ClaimCityCelebrationGiftResponse : pb::IMessage<Clai
     get { return replayed_; }
     set {
       replayed_ = value;
+    }
+  }
+
+  /// <summary>Field number for the "visual_buff_id" field.</summary>
+  public const int VisualBuffIdFieldNumber = 7;
+  private uint visualBuffId_;
+  /// <summary>
+  /// 纯视觉趣味装扮 ID（1=小福字 2=小红灯笼 3=小醒狮头饰 4=金红福星光环，0 数值）
+  /// </summary>
+  [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+  [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+  public uint VisualBuffId {
+    get { return visualBuffId_; }
+    set {
+      visualBuffId_ = value;
+    }
+  }
+
+  /// <summary>Field number for the "visual_buff_expires_at_sec" field.</summary>
+  public const int VisualBuffExpiresAtSecFieldNumber = 8;
+  private ulong visualBuffExpiresAtSec_;
+  /// <summary>
+  /// 纯视觉趣味装扮到期 Unix 秒
+  /// </summary>
+  [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+  [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+  public ulong VisualBuffExpiresAtSec {
+    get { return visualBuffExpiresAtSec_; }
+    set {
+      visualBuffExpiresAtSec_ = value;
+    }
+  }
+
+  /// <summary>Field number for the "cheer_count" field.</summary>
+  public const int CheerCountFieldNumber = 9;
+  private uint cheerCount_;
+  /// <summary>
+  /// 本场最新累计抱拳贺岁次数
+  /// </summary>
+  [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+  [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+  public uint CheerCount {
+    get { return cheerCount_; }
+    set {
+      cheerCount_ = value;
     }
   }
 
@@ -12100,6 +12554,9 @@ public sealed partial class ClaimCityCelebrationGiftResponse : pb::IMessage<Clai
     if (WeeklyClaimedTotal != other.WeeklyClaimedTotal) return false;
     if (WeeklyCap != other.WeeklyCap) return false;
     if (Replayed != other.Replayed) return false;
+    if (VisualBuffId != other.VisualBuffId) return false;
+    if (VisualBuffExpiresAtSec != other.VisualBuffExpiresAtSec) return false;
+    if (CheerCount != other.CheerCount) return false;
     return Equals(_unknownFields, other._unknownFields);
   }
 
@@ -12113,6 +12570,9 @@ public sealed partial class ClaimCityCelebrationGiftResponse : pb::IMessage<Clai
     if (WeeklyClaimedTotal != 0) hash ^= WeeklyClaimedTotal.GetHashCode();
     if (WeeklyCap != 0) hash ^= WeeklyCap.GetHashCode();
     if (Replayed != false) hash ^= Replayed.GetHashCode();
+    if (VisualBuffId != 0) hash ^= VisualBuffId.GetHashCode();
+    if (VisualBuffExpiresAtSec != 0UL) hash ^= VisualBuffExpiresAtSec.GetHashCode();
+    if (CheerCount != 0) hash ^= CheerCount.GetHashCode();
     if (_unknownFields != null) {
       hash ^= _unknownFields.GetHashCode();
     }
@@ -12155,6 +12615,18 @@ public sealed partial class ClaimCityCelebrationGiftResponse : pb::IMessage<Clai
       output.WriteRawTag(48);
       output.WriteBool(Replayed);
     }
+    if (VisualBuffId != 0) {
+      output.WriteRawTag(56);
+      output.WriteUInt32(VisualBuffId);
+    }
+    if (VisualBuffExpiresAtSec != 0UL) {
+      output.WriteRawTag(64);
+      output.WriteUInt64(VisualBuffExpiresAtSec);
+    }
+    if (CheerCount != 0) {
+      output.WriteRawTag(72);
+      output.WriteUInt32(CheerCount);
+    }
     if (_unknownFields != null) {
       _unknownFields.WriteTo(output);
     }
@@ -12189,6 +12661,18 @@ public sealed partial class ClaimCityCelebrationGiftResponse : pb::IMessage<Clai
       output.WriteRawTag(48);
       output.WriteBool(Replayed);
     }
+    if (VisualBuffId != 0) {
+      output.WriteRawTag(56);
+      output.WriteUInt32(VisualBuffId);
+    }
+    if (VisualBuffExpiresAtSec != 0UL) {
+      output.WriteRawTag(64);
+      output.WriteUInt64(VisualBuffExpiresAtSec);
+    }
+    if (CheerCount != 0) {
+      output.WriteRawTag(72);
+      output.WriteUInt32(CheerCount);
+    }
     if (_unknownFields != null) {
       _unknownFields.WriteTo(ref output);
     }
@@ -12216,6 +12700,15 @@ public sealed partial class ClaimCityCelebrationGiftResponse : pb::IMessage<Clai
     }
     if (Replayed != false) {
       size += 1 + 1;
+    }
+    if (VisualBuffId != 0) {
+      size += 1 + pb::CodedOutputStream.ComputeUInt32Size(VisualBuffId);
+    }
+    if (VisualBuffExpiresAtSec != 0UL) {
+      size += 1 + pb::CodedOutputStream.ComputeUInt64Size(VisualBuffExpiresAtSec);
+    }
+    if (CheerCount != 0) {
+      size += 1 + pb::CodedOutputStream.ComputeUInt32Size(CheerCount);
     }
     if (_unknownFields != null) {
       size += _unknownFields.CalculateSize();
@@ -12249,6 +12742,15 @@ public sealed partial class ClaimCityCelebrationGiftResponse : pb::IMessage<Clai
     }
     if (other.Replayed != false) {
       Replayed = other.Replayed;
+    }
+    if (other.VisualBuffId != 0) {
+      VisualBuffId = other.VisualBuffId;
+    }
+    if (other.VisualBuffExpiresAtSec != 0UL) {
+      VisualBuffExpiresAtSec = other.VisualBuffExpiresAtSec;
+    }
+    if (other.CheerCount != 0) {
+      CheerCount = other.CheerCount;
     }
     _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
   }
@@ -12294,6 +12796,18 @@ public sealed partial class ClaimCityCelebrationGiftResponse : pb::IMessage<Clai
         }
         case 48: {
           Replayed = input.ReadBool();
+          break;
+        }
+        case 56: {
+          VisualBuffId = input.ReadUInt32();
+          break;
+        }
+        case 64: {
+          VisualBuffExpiresAtSec = input.ReadUInt64();
+          break;
+        }
+        case 72: {
+          CheerCount = input.ReadUInt32();
           break;
         }
       }
@@ -12342,6 +12856,18 @@ public sealed partial class ClaimCityCelebrationGiftResponse : pb::IMessage<Clai
           Replayed = input.ReadBool();
           break;
         }
+        case 56: {
+          VisualBuffId = input.ReadUInt32();
+          break;
+        }
+        case 64: {
+          VisualBuffExpiresAtSec = input.ReadUInt64();
+          break;
+        }
+        case 72: {
+          CheerCount = input.ReadUInt32();
+          break;
+        }
       }
     }
   }
@@ -12350,7 +12876,7 @@ public sealed partial class ClaimCityCelebrationGiftResponse : pb::IMessage<Clai
 }
 
 /// <summary>
-/// 全城同乐分线内广播（纯演出与路人领礼入口，绝不阻塞战斗）。
+/// 全城庆典分线内广播（纯演出特效、醒狮巡游与路人贺岁刷新，绝不阻塞战斗）。
 /// </summary>
 [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
 public sealed partial class CityCelebrationNotify : pb::IMessage<CityCelebrationNotify>
@@ -12389,6 +12915,7 @@ public sealed partial class CityCelebrationNotify : pb::IMessage<CityCelebration
   public CityCelebrationNotify(CityCelebrationNotify other) : this() {
     celebration_ = other.celebration_ != null ? other.celebration_.Clone() : null;
     activeCountInScene_ = other.activeCountInScene_;
+    latestCheererName_ = other.latestCheererName_;
     _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
   }
 
@@ -12422,6 +12949,21 @@ public sealed partial class CityCelebrationNotify : pb::IMessage<CityCelebration
     }
   }
 
+  /// <summary>Field number for the "latest_cheerer_name" field.</summary>
+  public const int LatestCheererNameFieldNumber = 3;
+  private string latestCheererName_ = "";
+  /// <summary>
+  /// 非空表示路人抱拳贺岁刷新（施放者端飘致谢提示）
+  /// </summary>
+  [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+  [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+  public string LatestCheererName {
+    get { return latestCheererName_; }
+    set {
+      latestCheererName_ = pb::ProtoPreconditions.CheckNotNull(value, "value");
+    }
+  }
+
   [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
   [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
   public override bool Equals(object other) {
@@ -12439,6 +12981,7 @@ public sealed partial class CityCelebrationNotify : pb::IMessage<CityCelebration
     }
     if (!object.Equals(Celebration, other.Celebration)) return false;
     if (ActiveCountInScene != other.ActiveCountInScene) return false;
+    if (LatestCheererName != other.LatestCheererName) return false;
     return Equals(_unknownFields, other._unknownFields);
   }
 
@@ -12448,6 +12991,7 @@ public sealed partial class CityCelebrationNotify : pb::IMessage<CityCelebration
     int hash = 1;
     if (celebration_ != null) hash ^= Celebration.GetHashCode();
     if (ActiveCountInScene != 0) hash ^= ActiveCountInScene.GetHashCode();
+    if (LatestCheererName.Length != 0) hash ^= LatestCheererName.GetHashCode();
     if (_unknownFields != null) {
       hash ^= _unknownFields.GetHashCode();
     }
@@ -12474,6 +13018,10 @@ public sealed partial class CityCelebrationNotify : pb::IMessage<CityCelebration
       output.WriteRawTag(16);
       output.WriteUInt32(ActiveCountInScene);
     }
+    if (LatestCheererName.Length != 0) {
+      output.WriteRawTag(26);
+      output.WriteString(LatestCheererName);
+    }
     if (_unknownFields != null) {
       _unknownFields.WriteTo(output);
     }
@@ -12492,6 +13040,10 @@ public sealed partial class CityCelebrationNotify : pb::IMessage<CityCelebration
       output.WriteRawTag(16);
       output.WriteUInt32(ActiveCountInScene);
     }
+    if (LatestCheererName.Length != 0) {
+      output.WriteRawTag(26);
+      output.WriteString(LatestCheererName);
+    }
     if (_unknownFields != null) {
       _unknownFields.WriteTo(ref output);
     }
@@ -12507,6 +13059,9 @@ public sealed partial class CityCelebrationNotify : pb::IMessage<CityCelebration
     }
     if (ActiveCountInScene != 0) {
       size += 1 + pb::CodedOutputStream.ComputeUInt32Size(ActiveCountInScene);
+    }
+    if (LatestCheererName.Length != 0) {
+      size += 1 + pb::CodedOutputStream.ComputeStringSize(LatestCheererName);
     }
     if (_unknownFields != null) {
       size += _unknownFields.CalculateSize();
@@ -12528,6 +13083,9 @@ public sealed partial class CityCelebrationNotify : pb::IMessage<CityCelebration
     }
     if (other.ActiveCountInScene != 0) {
       ActiveCountInScene = other.ActiveCountInScene;
+    }
+    if (other.LatestCheererName.Length != 0) {
+      LatestCheererName = other.LatestCheererName;
     }
     _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
   }
@@ -12559,6 +13117,10 @@ public sealed partial class CityCelebrationNotify : pb::IMessage<CityCelebration
           ActiveCountInScene = input.ReadUInt32();
           break;
         }
+        case 26: {
+          LatestCheererName = input.ReadString();
+          break;
+        }
       }
     }
   #endif
@@ -12587,6 +13149,10 @@ public sealed partial class CityCelebrationNotify : pb::IMessage<CityCelebration
         }
         case 16: {
           ActiveCountInScene = input.ReadUInt32();
+          break;
+        }
+        case 26: {
+          LatestCheererName = input.ReadString();
           break;
         }
       }

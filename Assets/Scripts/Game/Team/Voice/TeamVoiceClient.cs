@@ -89,7 +89,7 @@ namespace MmorpgClient.Game.Team.Voice
             ActiveTeamId = expectedTeamId;
             ActiveMembershipEpoch = expectedEpoch;
             _autoMutedOnPause = false;
-            SetState(TeamVoiceConnectionState.Preparing, "正在准备组队语音…");
+            SetState(TeamVoiceConnectionState.Preparing, TeamVoiceStrings.Preparing);
 
             _channel.PrepareJoinMetadata(
                 loginCode =>
@@ -103,7 +103,7 @@ namespace MmorpgClient.Game.Team.Voice
                     if (!IsStillValidSession(generation, playerId, connection, expectedTeamId, expectedEpoch))
                         return;
                     ResetActiveRoom();
-                    SetState(TeamVoiceConnectionState.Failed, FormatError("语音准备失败", error));
+                    SetState(TeamVoiceConnectionState.Failed, TeamVoiceStrings.PrepareFailed(error));
                 });
             return true;
         }
@@ -215,7 +215,7 @@ namespace MmorpgClient.Game.Team.Voice
             ulong expectedEpoch,
             string minigameLoginCode)
         {
-            SetState(TeamVoiceConnectionState.Connecting, "正在申请语音凭证…");
+            SetState(TeamVoiceConnectionState.Connecting, TeamVoiceStrings.RequestingToken);
             var req = new RequestTeamVoiceTokenRequest
             {
                 ExpectedTeamId = expectedTeamId,
@@ -234,13 +234,13 @@ namespace MmorpgClient.Game.Team.Voice
                     {
                         uint tipId = resp?.ErrorMessage?.Id ?? 0;
                         ResetActiveRoom();
-                        SetState(TeamVoiceConnectionState.Failed, FormatServerTip(tipId));
+                        SetState(TeamVoiceConnectionState.Failed, TeamVoiceStrings.FormatServerTip(tipId));
                         return;
                     }
                     if (resp.TeamId != expectedTeamId || resp.Platform != _channel.Platform)
                     {
                         ResetActiveRoom();
-                        SetState(TeamVoiceConnectionState.Failed, "语音凭证与当前队伍不匹配");
+                        SetState(TeamVoiceConnectionState.Failed, TeamVoiceStrings.MismatchedTeam);
                         return;
                     }
                     ActiveMembershipEpoch = resp.MembershipEpoch != 0 ? resp.MembershipEpoch : expectedEpoch;
@@ -256,12 +256,12 @@ namespace MmorpgClient.Game.Team.Voice
                         }
                         if (result.Succeeded)
                         {
-                            SetState(TeamVoiceConnectionState.Connected, "队内语音已连接");
+                            SetState(TeamVoiceConnectionState.Connected, TeamVoiceStrings.Connected);
                         }
                         else
                         {
                             ResetActiveRoom();
-                            SetState(TeamVoiceConnectionState.Failed, FormatError("加入语音失败", result.ErrorMessage));
+                            SetState(TeamVoiceConnectionState.Failed, TeamVoiceStrings.JoinFailed(result.ErrorMessage));
                         }
                     });
                 },
@@ -270,7 +270,7 @@ namespace MmorpgClient.Game.Team.Voice
                     if (!IsStillValidSession(generation, playerId, connection, expectedTeamId, expectedEpoch))
                         return;
                     ResetActiveRoom();
-                    SetState(TeamVoiceConnectionState.Failed, FormatError("获取语音凭证失败", error));
+                    SetState(TeamVoiceConnectionState.Failed, TeamVoiceStrings.TokenFailed(error));
                 });
         }
 
@@ -286,7 +286,7 @@ namespace MmorpgClient.Game.Team.Voice
                                      _team.ServiceAvailable;
                 if (!stillSameTeam)
                 {
-                    LeaveVoice("队伍变动，已自动退出语音");
+                    LeaveVoice(TeamVoiceStrings.TeamChangedLeft);
                     return;
                 }
             }
@@ -297,7 +297,7 @@ namespace MmorpgClient.Game.Team.Voice
         {
             if (_disposed) return;
             _observedConnection = _connectionIdentity();
-            LeaveVoice("连接断开，语音已退出");
+            LeaveVoice(TeamVoiceStrings.DisconnectedLeft);
         }
 
         private void HandleChannelStateChanged(TeamVoiceConnectionState next, string reason)
@@ -307,13 +307,13 @@ namespace MmorpgClient.Game.Team.Voice
             {
                 ++_generation;
                 ResetActiveRoom();
-                SetState(TeamVoiceConnectionState.Disconnected, string.IsNullOrEmpty(reason) ? "语音已断开" : reason);
+                SetState(TeamVoiceConnectionState.Disconnected, string.IsNullOrEmpty(reason) ? TeamVoiceStrings.ChannelDisconnected : reason);
             }
             else if (next == TeamVoiceConnectionState.Failed && IsActive)
             {
                 ++_generation;
                 ResetActiveRoom();
-                SetState(TeamVoiceConnectionState.Failed, FormatError("语音中断", reason));
+                SetState(TeamVoiceConnectionState.Failed, TeamVoiceStrings.Interrupted(reason));
             }
         }
 
@@ -360,16 +360,5 @@ namespace MmorpgClient.Game.Team.Voice
             Status = status ?? string.Empty;
             Changed?.Invoke();
         }
-
-        private static string FormatServerTip(uint tipId)
-        {
-            if (tipId == (uint)common_error.KFeatureUnavailable) return "当前区服暂未开放组队语音";
-            if (tipId == (uint)team_error.KTeamHasNotTeamId) return "当前队伍状态已变更，请重试";
-            if (tipId == (uint)common_error.KRateLimitExceeded) return "操作过于频繁，请稍候再试";
-            return tipId != 0 ? "语音凭证获取失败(" + tipId + ")" : "语音凭证获取失败";
-        }
-
-        private static string FormatError(string prefix, string detail)
-            => string.IsNullOrWhiteSpace(detail) ? prefix : prefix + "：" + detail;
     }
 }

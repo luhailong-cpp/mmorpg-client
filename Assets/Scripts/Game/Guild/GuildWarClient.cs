@@ -27,6 +27,7 @@ namespace MmorpgClient.Game.Guild
         private readonly IBattleTransport _net;
         private readonly Func<object> _connectionIdentity;
         private readonly Func<long> _monotonicMs;
+        private readonly Func<global::BattleEndS2C> _lastBattleEnd;
 
         private object _observedConnection;
         private ulong _observedPlayer;
@@ -81,12 +82,15 @@ namespace MmorpgClient.Game.Guild
         public event Action<ulong> TargetAlreadyInBattle;
         public event Action<ulong, GuildWarBattleKind> BattleLaunched;
 
+        /// <param name="lastBattleEnd">客户端收到的最近一局 BattleEndS2C(结算页的 660 材料取它);不给则结算页不显示材料行。</param>
         public GuildWarClient(
             IBattleTransport net,
             Func<object> connectionIdentity = null,
-            Func<long> monotonicMs = null)
+            Func<long> monotonicMs = null,
+            Func<global::BattleEndS2C> lastBattleEnd = null)
         {
             _net = net ?? throw new ArgumentNullException(nameof(net));
+            _lastBattleEnd = lastBattleEnd;
             _connectionIdentity = connectionIdentity ?? (() => _net);
             if (monotonicMs == null)
             {
@@ -701,7 +705,7 @@ namespace MmorpgClient.Game.Guild
                         ApplyError(resp.ErrorMessage);
                         return;
                     }
-                    var snap = new GuildWarBattleSettlementSnapshot(resp);
+                    var snap = new GuildWarBattleSettlementSnapshot(resp, _lastBattleEnd?.Invoke());
                     ActiveSettlement = snap;
                     if (snap.Settled)
                     {

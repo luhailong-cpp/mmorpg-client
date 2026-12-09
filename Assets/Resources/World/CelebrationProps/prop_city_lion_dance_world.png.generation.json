@@ -1,0 +1,39 @@
+{
+  "ok": true,
+  "used_openai_api_key": true,
+  "route": "openai_images_api",
+  "endpoint": "https://api.openai.com/v1/images/edits",
+  "model_requested": "gpt-image-2.6-sunburst",
+  "quality_requested": "max",
+  "size_requested": "1024x1024",
+  "background_requested": "transparent",
+  "key_source": "dpapi_slot_1",
+  "key_slot": 1,
+  "key_label": "account-1",
+  "key_masked": "sk-proj-...crkA",
+  "references": [
+    "Assets/Resources/World/CelebrationProps/prop_city_lantern_world.png",
+    "Assets/Resources/UI/Ugui/ShowcaseCosmeticsV1/icon_city_firework.png",
+    "external_ref:pack_festival_bundle.png"
+  ],
+  "output_path": "Assets\\Resources\\World\\CelebrationProps\\prop_city_lion_dance_world.png",
+  "sha256": "36d62a1f3afd05ffa2115349eb05ff6af90ff0b18c8e3dd3c70681a00255303f",
+  "bytes": 1576243,
+  "created_utc": "2026-12-08T12:57:19Z",
+  "usage": {
+    "input_tokens": 3448,
+    "input_tokens_details": {
+      "image_tokens": 3072,
+      "text_tokens": 376
+    },
+    "output_tokens": 7024,
+    "output_tokens_details": {
+      "image_tokens": 7024,
+      "text_tokens": 0
+    },
+    "total_tokens": 10472
+  },
+  "raw_1024_sha256": "2a9e6852b1d96240146fbac49a12b66be514f1d7f887364660f1e312e5f5a3bd",
+  "final_size": "512x512",
+  "postprocess": "trim_alpha_gt3_lanczos3_fit_476_in_512_alpha_cleanup"
+}

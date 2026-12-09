@@ -19,14 +19,16 @@ namespace MmorpgClient.Tests.EditMode.Guild
     {
         private WarFakeTransport _net;
         private long _monoMs;
+        private BattleEndS2C _lastBattleEnd;
         private GuildWarClient _client;
 
         [SetUp]
         public void SetUp()
         {
             _monoMs = 10_000;
+            _lastBattleEnd = null;
             _net = new WarFakeTransport { PlayerId = 2001UL, IsReady = true };
-            _client = new GuildWarClient(_net, monotonicMs: () => _monoMs);
+            _client = new GuildWarClient(_net, monotonicMs: () => _monoMs, lastBattleEnd: () => _lastBattleEnd);
         }
 
         [TearDown]
@@ -243,6 +245,23 @@ namespace MmorpgClient.Tests.EditMode.Guild
         }
 
         [Test]
+        public void SettlementSnapshotTakesMaterialFactsOnlyFromTheSameBattleEnd()
+        {
+            var resp = new GetGuildWarBattleResultResponse { BattleId = 900188UL, Settled = true, Outcome = 2 };
+
+            var same = new GuildWarBattleSettlementSnapshot(resp,
+                new BattleEndS2C { BattleId = 900188UL, MaterialCreditUnitsAdded = 0, MaterialPvpLossIneligible = true });
+            Assert.That(same.HasMaterialFacts, Is.True);
+            Assert.That(same.MaterialPvpLossIneligible, Is.True);
+
+            // 别的局(之后又打了一局)或没收到(断线重登):不显示材料行,也不把别局的数当成这一局的
+            var other = new GuildWarBattleSettlementSnapshot(resp, new BattleEndS2C { BattleId = 900189UL, MaterialCreditUnitsAdded = 10 });
+            Assert.That(other.HasMaterialFacts, Is.False);
+            Assert.That(other.MaterialUnitsAdded, Is.EqualTo(0u));
+            Assert.That(new GuildWarBattleSettlementSnapshot(resp).HasMaterialFacts, Is.False);
+        }
+
+        [Test]
         public void SettlementPollingBackoffAlertPushFieldInspectAndFeatureUnavailableDegradeCleanly()
         {
             GuildWarBattleSettlementSnapshot latest = null;
@@ -263,6 +282,8 @@ namespace MmorpgClient.Tests.EditMode.Guild
             _monoMs += 1_500;
             _client.Tick();
             Assert.That(_net.CallCount, Is.EqualTo(2));
+            // 660 材料由 scene 结算:结算页取客户端收到的本局 BattleEndS2C,帮会回包里没有
+            _lastBattleEnd = new BattleEndS2C { BattleId = 900188UL, MaterialCreditUnitsAdded = 15, MaterialTradableUnitsAdded = 1 };
             _net.Reply(new GetGuildWarBattleResultResponse
             {
                 BattleId = 900188UL,
@@ -270,8 +291,6 @@ namespace MmorpgClient.Tests.EditMode.Guild
                 WarBattleKind = GuildWarBattleKind.LeylinePvp,
                 Outcome = 1,
                 Rounds = 8,
-                MaterialUnitsAdded = 15,
-                MaterialTradableAdded = 1,
                 ContributionGain = 80,
                 SilverGain = 3000,
                 BountyOutcomeTag = 1,
@@ -284,7 +303,9 @@ namespace MmorpgClient.Tests.EditMode.Guild
             });
             Assert.That(_client.SettlementPolling, Is.False);
             Assert.That(latest.Settled, Is.True);
+            Assert.That(latest.HasMaterialFacts, Is.True);
             Assert.That(latest.MaterialUnitsAdded, Is.EqualTo(15u));
+            Assert.That(latest.MaterialTradableAdded, Is.EqualTo(1u));
 
             // 预警推送
             GuildWarAlertSnapshot receivedAlert = null;
@@ -365,7 +386,7 @@ namespace MmorpgClient.Tests.EditMode.Guild
                 _net.Reply(new GetGuildWarBattleResultResponse
                 {
                     BattleId = 900188UL, Settled = true, Outcome = 1, Rounds = 6,
-                    WarBattleKind = GuildWarBattleKind.PanelPvp, MaterialUnitsAdded = 15,
+                    WarBattleKind = GuildWarBattleKind.PanelPvp,
                     ContributionGain = 80, SilverGain = 3000, DiminishPercent = 100,
                 });
                 Assert.That(window.Page, Is.EqualTo(GuildWarPage.Settlement));

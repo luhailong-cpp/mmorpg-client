@@ -116,6 +116,9 @@ namespace MmorpgClient.UI.Ugui.Team
             _window.DisbandRequested += () => { if (_available) _client?.Disband(); };
             // v1 has one team dungeon; it matches the server's only PveTeamSizeByConfigId entry.
             _window.StartMatchRequested += () => { if (_available) MatchEntry?.StartPve(); };
+            _window.VoiceToggleRequested += ToggleTeamVoice;
+            _window.VoiceMicToggleRequested += ToggleTeamVoiceMic;
+            _window.VoiceSpeakerToggleRequested += ToggleTeamVoiceSpeaker;
             State.Changed += RenderState;
             State.Reset();
             _hud.gameObject.SetActive(false);
@@ -136,6 +139,7 @@ namespace MmorpgClient.UI.Ugui.Team
                         () => Time.realtimeSinceStartup, game.RpcGuard);
                     _voice = new TeamVoiceClient(_client, new GameClientBattleTransport(game),
                         TeamVoiceChannelFactory.CreateDefault(), () => game.GateConnectionIdentity, ownsChannel: true);
+                    _window?.SetVoice(_voice);
                     _client.PrepareMatchNetwork = (ready, failed) => game.Battle.RegionProbe.Prepare(_ => ready(), failed);
                     _client.MatchRecovery = game.TeamMatchRecovery;
                     _client.ActionRecovery = game.TeamActionRecovery;
@@ -348,6 +352,7 @@ namespace MmorpgClient.UI.Ugui.Team
             }
             if (_voice != null)
             {
+                _window?.SetVoice(null);
                 _voice.Dispose();
                 _voice = null;
             }

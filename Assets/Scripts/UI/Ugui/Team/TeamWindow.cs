@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Globalization;
 using MmorpgClient.Game.Team;
+using MmorpgClient.Game.Team.Voice;
 using MmorpgClient.UI.Ugui.Battle;
 using MmorpgClient.World;
 using MmorpgClient.World.Tianyong;
@@ -34,6 +35,9 @@ namespace MmorpgClient.UI.Ugui.Team
         public event Action<ulong> TransferRequested;
         public event Action DisbandRequested;
         public event Action StartMatchRequested;
+        public event Action VoiceToggleRequested;
+        public event Action VoiceMicToggleRequested;
+        public event Action VoiceSpeakerToggleRequested;
         /// <summary>队伍补位匹配:参数是目标人数(大于当前队伍人数)。直接开战仍走 StartMatchRequested。</summary>
         public event Action<uint> BackfillRequested;
         public event Action Closed;
@@ -66,7 +70,11 @@ namespace MmorpgClient.UI.Ugui.Team
         private readonly Button _refresh, _close, _memberPrevious, _memberNext, _applicationPrevious, _applicationNext;
         private readonly Button _startMatch, _invite, _disband, _leave, _create, _apply;
         private readonly Button _teamNumber;
+        private readonly RectTransform _voiceBar;
+        private readonly Button _voiceToggle, _voiceMic, _voiceSpeaker;
+        private readonly TMP_Text _voiceToggleLabel, _voiceMicLabel, _voiceSpeakerLabel;
         private TeamUiState _state;
+        private TeamVoiceClient _voice;
         private GameObject _returnFocus, _modalReturnFocus;
         // Row buttons are rebuilt by every Render, so the opener is also remembered by name and list.
         private string _modalReturnName;
@@ -142,6 +150,18 @@ namespace MmorpgClient.UI.Ugui.Team
             _refreshLabel=_refresh.GetComponentInChildren<TMP_Text>(true);
             _exactRefresh=ExactArt(_refresh.transform,"refresh",-2,0,184,54);
             _refresh.targetGraphic=_exactRefresh;
+            // 组队大窗实时语音操作条：默认整块隐藏，仅当服务端开启语音且本机宿主可用时展示（零侵入既有截图与首审）。
+            _voiceBar=QdaoUguiFactory.CreateRect("TeamWindowVoiceBar",frame,1260,733,268,44);
+            _voiceToggle=Control(_voiceBar,TeamVoiceStrings.JoinVoice,0,0,106,44,()=>VoiceToggleRequested?.Invoke(),true,size:19);
+            _voiceToggle.name="TeamWindowVoiceToggle";
+            _voiceToggleLabel=_voiceToggle.GetComponentInChildren<TMP_Text>(true);
+            _voiceMic=Control(_voiceBar,TeamVoiceStrings.MicOn,110,0,76,44,()=>VoiceMicToggleRequested?.Invoke(),size:17);
+            _voiceMic.name="TeamWindowVoiceMic";
+            _voiceMicLabel=_voiceMic.GetComponentInChildren<TMP_Text>(true);
+            _voiceSpeaker=Control(_voiceBar,TeamVoiceStrings.SpeakerOn,190,0,78,44,()=>VoiceSpeakerToggleRequested?.Invoke(),size:17);
+            _voiceSpeaker.name="TeamWindowVoiceSpeaker";
+            _voiceSpeakerLabel=_voiceSpeaker.GetComponentInChildren<TMP_Text>(true);
+            _voiceBar.gameObject.SetActive(false);
             UpdateFooter(false,false,false);
         }
 
@@ -149,6 +169,22 @@ namespace MmorpgClient.UI.Ugui.Team
         {
             _state = state;
             if (IsVisible) Render();
+        }
+
+        public void SetVoice(TeamVoiceClient voice)
+        {
+            if (ReferenceEquals(_voice, voice)) return;
+            if (_voice != null) _voice.Changed -= HandleVoiceChanged;
+            _voice = voice;
+            if (_voice != null) _voice.Changed += HandleVoiceChanged;
+            if (IsVisible) Render();
+            else UpdateVoiceBar();
+        }
+
+        private void HandleVoiceChanged()
+        {
+            if (IsVisible) Render();
+            else UpdateVoiceBar();
         }
 
         /// <summary>The invitation overlay owns both pointer and keyboard focus while it is visible.</summary>
@@ -275,6 +311,7 @@ namespace MmorpgClient.UI.Ugui.Team
             _exactRefresh.gameObject.SetActive(_state?.IsLoading != true);
             _refreshLabel.color = _state?.IsLoading == true ? Ink : Color.clear;
             UpdateFooter(hasTeam, leader, noTeam);
+            UpdateVoiceBar();
             int memberPages = noTeam ? 1 : 1 + (Math.Max(capacity, members) - 1) / MaxMemberCards;
             int applicationPages = Math.Max(1, (rightItems + RowsPerPage - 1) / RowsPerPage);
             MemberPageIndex = Mathf.Clamp(MemberPageIndex, 0, memberPages - 1);
@@ -354,6 +391,23 @@ namespace MmorpgClient.UI.Ugui.Team
                 : _state?.MatchQueued == true ? UiText.Get(UiTextIds.UI_TEAM_0121) : UiText.Get(UiTextIds.UI_TEAM_0099);
         }
 
+        private void UpdateVoiceBar()
+        {
+            if (_voiceBar == null) return;
+            bool show = _voice != null && _voice.CanShowEntry;
+            _voiceBar.gameObject.SetActive(show);
+            if (!show) return;
+            bool active = _voice.IsActive;
+            bool connected = _voice.IsConnected;
+            if (_voiceToggleLabel != null)
+                _voiceToggleLabel.text = connected ? TeamVoiceStrings.LeaveVoice : active ? TeamVoiceStrings.Connecting : TeamVoiceStrings.JoinVoice;
+            _voiceToggle.interactable = !active || connected;
+            _voiceMic.interactable = active;
+            _voiceSpeaker.interactable = active;
+            if (_voiceMicLabel != null) _voiceMicLabel.text = _voice.IsMicMuted ? TeamVoiceStrings.MicMuted : TeamVoiceStrings.MicOn;
+            if (_voiceSpeakerLabel != null) _voiceSpeakerLabel.text = _voice.IsSpeakerMuted ? TeamVoiceStrings.SpeakerMuted : TeamVoiceStrings.SpeakerOn;
+        }
+
         private static void Footer(Button button, bool visible, bool enabled)
         {
             button.gameObject.SetActive(visible);
@@ -400,7 +454,10 @@ namespace MmorpgClient.UI.Ugui.Team
                 }
                 float[] portraitX={41,42,41,44,44};float[] portraitY={0,0,-2,3,1};float[] portraitSize={105,103,104,88,88};
                 Portrait(row,role,portraitX[i],portraitY[i],portraitSize[i]);
-                Label(row,DisplayName(role),173,9,236,49,40,bold:true).name="TeamName_"+role.PlayerId;
+                string memberName = DisplayName(role);
+                if (_voice != null && _voice.IsConnected && _voice.IsPlayerSpeaking(role.PlayerId))
+                    memberName += TeamVoiceStrings.SpeakingTag;
+                Label(row,memberName,173,9,236,49,40,bold:true).name="TeamName_"+role.PlayerId;
                 Label(row,Level(role)+" · "+School(role),173,56,236,35,26,BodyInk).name="TeamLevel_"+role.PlayerId;
                 bool leader=role.PlayerId==data.LeaderId;
                 ExactArt(row,leader?"role-leader":"role-member",410,28,122,44);

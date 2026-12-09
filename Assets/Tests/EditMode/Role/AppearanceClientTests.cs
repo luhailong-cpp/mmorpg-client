@@ -728,7 +728,9 @@ namespace MmorpgClient.Tests.EditMode.Role
                 if (msgId == b2Ids.CastCityCelebration)
                 {
                     var cast = (CastCityCelebrationRequest)req;
-                    Assert.That(cast.ItemConfigId, Is.EqualTo(3418u));
+                    Assert.That(cast.ItemConfigId, Is.EqualTo(3423u));
+                    Assert.That(cast.BlessingTemplateId, Is.EqualTo(2u));
+                    info.CelebrationFortunePoints = 60;
                     return (new CastCityCelebrationResponse
                     {
                         Celebration = new CityCelebrationView
@@ -736,12 +738,18 @@ namespace MmorpgClient.Tests.EditMode.Role
                             CelebrationId = 77,
                             CasterPlayerId = 9001,
                             CasterName = "青云道友",
-                            ItemConfigId = 3418,
-                            BindGoldReward = 150,
+                            ItemConfigId = 3423,
+                            BindGoldReward = 0,
                             StartedAtSec = 2000,
-                            ExpiresAtSec = 2120,
+                            ExpiresAtSec = 2150,
                             SceneConfigId = 1,
-                        }
+                            BlessingTemplateId = 2,
+                            CelebrationKind = 3,
+                            FortunePointsAwarded = 60,
+                            CheerCount = 0,
+                        },
+                        TotalFortunePoints = 60,
+                        NewlyUnlockedShowcaseIds = { 14u },
                     }, null);
                 }
                 if (msgId == b2Ids.ClaimCityCelebrationGift)
@@ -751,9 +759,12 @@ namespace MmorpgClient.Tests.EditMode.Role
                     return (new ClaimCityCelebrationGiftResponse
                     {
                         CelebrationId = 77,
-                        GrantedBindGold = 150,
-                        WeeklyClaimedTotal = 150,
-                        WeeklyCap = 3000,
+                        GrantedBindGold = 0,
+                        WeeklyClaimedTotal = 0,
+                        WeeklyCap = 0,
+                        VisualBuffId = 3,
+                        VisualBuffExpiresAtSec = 2900,
+                        CheerCount = 1,
                     }, null);
                 }
                 if (msgId == b2Ids.SendCosmeticGift)
@@ -788,12 +799,26 @@ namespace MmorpgClient.Tests.EditMode.Role
 
             now += 2f;
             CityCelebrationNotify pushed = null;
+            uint unlockedShowcase = 0u;
+            uint grantedVisualBuff = 0u;
             client.CityCelebrationReceived += n => pushed = n;
-            Assert.That(client.CastCityCelebration(3418u), Is.True);
+            client.CelebrationShowcaseUnlocked += id => unlockedShowcase = id;
+            client.VisualBuffGranted += (buffId, _) => grantedVisualBuff = buffId;
+            Assert.That(client.CastCityCelebration(3423u, 2u), Is.True);
             net.Flush();
+            Assert.That(client.TotalFortunePoints, Is.EqualTo(60ul));
+            Assert.That(unlockedShowcase, Is.EqualTo(14u));
             net.EmitNotify(b2Ids.NotifyCityCelebration, new CityCelebrationNotify
             {
-                Celebration = new CityCelebrationView { CelebrationId = 77, CasterPlayerId = 9001, ExpiresAtSec = 2120 },
+                Celebration = new CityCelebrationView
+                {
+                    CelebrationId = 77,
+                    CasterPlayerId = 9001,
+                    ItemConfigId = 3423,
+                    BlessingTemplateId = 2,
+                    CelebrationKind = 3,
+                    ExpiresAtSec = 2150,
+                },
                 ActiveCountInScene = 1,
             });
             Assert.That(pushed, Is.Not.Null);
@@ -802,8 +827,11 @@ namespace MmorpgClient.Tests.EditMode.Role
             now += 2f;
             Assert.That(client.ClaimCityCelebrationGift(77ul), Is.True);
             net.Flush();
-            Assert.That(client.Info.CelebrationBindGoldClaimed, Is.EqualTo(150u));
+            Assert.That(client.Info.CelebrationBindGoldClaimed, Is.EqualTo(0u), "0 经济蹭包：贺岁绝不发绑银");
+            Assert.That(grantedVisualBuff, Is.EqualTo(3u));
+            Assert.That(client.HasActiveVisualBuff, Is.True);
             Assert.That(client.ActiveCityCelebrations[0].ClaimedByMe, Is.True);
+            Assert.That(client.ActiveCityCelebrations[0].CheerCount, Is.EqualTo(1u));
 
             now += 2f;
             Assert.That(client.SendCosmeticGift(9002ul, CosmeticGiftTargetKind.CosmeticGiftTargetTravelPass, 2u, "", 180ul), Is.True);
@@ -856,6 +884,100 @@ namespace MmorpgClient.Tests.EditMode.Role
             Assert.That(UtilityExpandAndGuildEmblemCatalog.IsEmblemUnlocked(1ul << 2, 3u), Is.True);
             Assert.That(UtilityExpandAndGuildEmblemCatalog.GetEmblemResourcePath(6u),
                 Is.EqualTo("UI/Ugui/GuildEmblemsV1/guild_emblem_06"));
+        }
+
+        [Test]
+        public void CityCelebrationV2_CatalogBlessingParadeMilestonesAndDistributionCompliance()
+        {
+            // 1) 6 档目录齐备，价格/时长/永久福气与服务端对齐
+            Assert.That(CityCelebrationModels.Catalog.Length, Is.EqualTo(6));
+            Assert.That(CityCelebrationModels.TryFindByItemId(3422u, out var firecracker), Is.True);
+            Assert.That(firecracker.GoodsId, Is.EqualTo(311u));
+            Assert.That(firecracker.PriceDiamond, Is.EqualTo(10u));
+            Assert.That(firecracker.FortunePoints, Is.EqualTo(10u));
+            Assert.That(CityCelebrationModels.TryFindByItemId(3423u, out var lion), Is.True);
+            Assert.That(lion.Kind, Is.EqualTo(CityCelebrationKind.LionDance));
+            Assert.That(lion.VisualBuffId, Is.EqualTo(3u));
+            Assert.That(CityCelebrationModels.TryFindByItemId(3424u, out var grand), Is.True);
+            Assert.That(grand.Kind, Is.EqualTo(CityCelebrationKind.GrandFireworks));
+            Assert.That(grand.FortunePoints, Is.EqualTo(300u));
+
+            // 2) 白名单吉利话夹紧（0/越界回落对应道具默认祝福，无自由文本）
+            Assert.That(CityCelebrationModels.ClampBlessingTemplate(0u, 3423u), Is.EqualTo(2u));
+            Assert.That(CityCelebrationModels.ClampBlessingTemplate(99u, 3424u), Is.EqualTo(3u));
+            Assert.That(CityCelebrationModels.ClampBlessingTemplate(7u, 3422u), Is.EqualTo(7u));
+
+            // 3) 永久福气里程碑与安全区判定
+            Assert.That(CityCelebrationModels.CountUnlockedMilestones(0ul), Is.EqualTo(0));
+            Assert.That(CityCelebrationModels.CountUnlockedMilestones(10ul), Is.EqualTo(1));
+            Assert.That(CityCelebrationModels.CountUnlockedMilestones(100ul), Is.EqualTo(2));
+            Assert.That(CityCelebrationModels.CountUnlockedMilestones(300ul), Is.EqualTo(3));
+            Assert.That(CityCelebrationModels.IsSafeCelebrationScene(1u), Is.True);
+            Assert.That(CityCelebrationModels.IsSafeCelebrationScene(4u), Is.True);
+            Assert.That(CityCelebrationModels.IsSafeCelebrationScene(2u), Is.False);
+
+            // 4) 归元城醒狮巡游路径闭环插值处于主城有效包围盒内
+            for (int sec = 0; sec <= 60; sec += 5)
+            {
+                CityCelebrationModels.SampleParadePosition(sec, CityCelebrationModels.DefaultLionParadeSpeed,
+                    out float x, out float z, out _, out _);
+                Assert.That(x, Is.InRange(124f, 189f));
+                Assert.That(z, Is.InRange(63f, 97f));
+            }
+
+            // 5) 渠道合规门控：国内无版号小游戏必须物理隐藏「去百宝阁」购买跳转
+            var unlicensed = MmorpgClient.Game.RewardedAd.ClientDistributionPolicy.Resolve(
+                MmorpgClient.Game.RewardedAd.ClientDistributionChannel.WechatMinigameUnlicensed);
+            var steam = MmorpgClient.Game.RewardedAd.ClientDistributionPolicy.Resolve(
+                MmorpgClient.Game.RewardedAd.ClientDistributionChannel.SteamPc);
+            Assert.That(CityCelebrationModels.ShouldShowPurchaseEntry(unlicensed), Is.False);
+            Assert.That(CityCelebrationModels.ShouldShowPurchaseEntry(steam), Is.True);
+
+            // 6) 后进城玩家通过 GetAppearanceInfo 快照同步当前活跃主城庆典
+            var net = new FakeTransport();
+            float now = 100f;
+            var conn = new object();
+            net.Responder = (msgId, _) =>
+            {
+                if (msgId == Ids.Get)
+                {
+                    return (new GetAppearanceInfoResponse
+                    {
+                        Info = new PlayerAppearanceInfo
+                        {
+                            ServerNow = 2010,
+                            CelebrationFortunePoints = 100,
+                            CelebrationCheerReceived = 5,
+                            ActiveCityCelebrations =
+                            {
+                                new CityCelebrationView
+                                {
+                                    CelebrationId = 901,
+                                    CasterPlayerId = 8888,
+                                    CasterName = "归元道长",
+                                    ItemConfigId = 3423,
+                                    CelebrationKind = 3,
+                                    BlessingTemplateId = 2,
+                                    StartedAtSec = 2000,
+                                    ExpiresAtSec = 2150,
+                                    SceneConfigId = 1,
+                                }
+                            }
+                        }
+                    }, null);
+                }
+                throw new InvalidOperationException("unexpected msgId " + msgId);
+            };
+            using var lateJoiner = new AppearanceClient(net, () => conn, () => now, Ids);
+            lateJoiner.RequestInfo(force: true);
+            net.Flush();
+            Assert.That(lateJoiner.TotalFortunePoints, Is.EqualTo(100ul));
+            Assert.That(lateJoiner.TotalCheerReceived, Is.EqualTo(5u));
+            Assert.That(lateJoiner.ActiveCityCelebrations.Count, Is.EqualTo(1));
+            Assert.That(lateJoiner.ActiveCityCelebrations[0].CelebrationId, Is.EqualTo(901ul));
+            now += 200f;
+            lateJoiner.Tick();
+            Assert.That(lateJoiner.ActiveCityCelebrations.Count, Is.EqualTo(0), "过期庆典应在 Tick 后自动清理");
         }
     }
 }

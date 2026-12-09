@@ -136,6 +136,10 @@ namespace MmorpgClient.World
         private SpriteRenderer[] _skeletalRenderers;
         private Material[] _skeletalDefaultMaterials;
         private string _skeletalRigId;
+        private Qdao2DSkeletalActorController _mountRig;
+        private Qdao2DMountController _mountController;
+        private UnityEngine.Rendering.SortingGroup _mountSortingGroup;
+        private string _mountRigId;
         private readonly ActorTranslucencyModel _translucency = new();
         private Transform _billboard;
         private SpriteRenderer _shadowRenderer;
@@ -171,6 +175,9 @@ namespace MmorpgClient.World
         public int ArtworkVersion => _frames?.Version ?? 0;
         public bool UsesSkeletalRig => _skeletalRig != null;
         public Qdao2DSkeletalActorController SkeletalRig => _skeletalRig;
+        public bool IsMounted => _mountController != null && _mountController.HasRider;
+        public string ActiveMountId => _mountRigId;
+        public Qdao2DMountController ActiveMount => _mountController;
 
         /// <summary>
         /// Adds the animator to an actor and hides its placeholder mesh.
@@ -542,6 +549,7 @@ namespace MmorpgClient.World
             if (prefab == null) return false;
             if (_skeletalRig != null && _skeletalRigId == characterId) return true;
 
+            string resumeMountId = _mountRigId;
             DestroySkeletalRig();
             ReleaseArchivedActions();
             ReleaseObservedDirection();
@@ -571,19 +579,98 @@ namespace MmorpgClient.World
                 return false;
             }
             _skeletalSortingGroup = rigGo.GetComponent<UnityEngine.Rendering.SortingGroup>();
-            _skeletalRenderers = rigGo.GetComponentsInChildren<SpriteRenderer>(true);
-            _skeletalDefaultMaterials = new Material[_skeletalRenderers.Length];
             _skeletalRigId = characterId;
             _lastPosition = transform.position;
             State = LocomotionState.Idle;
             _skeletalRig.SetFacingEast(_actionFacesEast);
             _skeletalRig.PlayIdle();
+            RefreshSkeletalRendererCache();
+            if (!string.IsNullOrEmpty(resumeMountId)) TryMount(resumeMountId);
             enabled = true;
             return true;
         }
 
+        /// <summary>将当前 2D 骨骼角色动态骑乘至指定坐骑（所有 176 套 2D 骨骼角色均可零改动骑乘任意坐骑）。</summary>
+        public bool TryMount(string mountId)
+        {
+            if (_skeletalRig == null || string.IsNullOrWhiteSpace(mountId)) return false;
+            if (_mountController != null && _mountRigId == mountId && _mountController.HasRider) return true;
+            var mountPrefab = Qdao2DSkeletalRigCatalog.TryLoadMountPrefab(mountId);
+            if (mountPrefab == null) return false;
+
+            Dismount();
+
+            var mountGo = Instantiate(mountPrefab, _billboard);
+            mountGo.name = $"{mountId}_MountInstance";
+            mountGo.transform.localPosition = Vector3.zero;
+            mountGo.transform.localRotation = Quaternion.identity;
+            mountGo.transform.localScale = Vector3.one;
+
+            var mountRig = mountGo.GetComponent<Qdao2DSkeletalActorController>();
+            var mountCtrl = mountGo.GetComponent<Qdao2DMountController>();
+            if (mountRig == null || mountCtrl == null || !mountCtrl.MountRider(_skeletalRig))
+            {
+                if (Application.isPlaying) Destroy(mountGo);
+                else DestroyImmediate(mountGo);
+                return false;
+            }
+
+            _mountRig = mountRig;
+            _mountController = mountCtrl;
+            _mountSortingGroup = mountGo.GetComponent<UnityEngine.Rendering.SortingGroup>();
+            _mountRigId = mountId;
+            _mountRig.SetFacingEast(_actionFacesEast);
+            _mountRig.PlayIdle();
+            UpdateShadowWidthForMount(true);
+            RefreshSkeletalRendererCache();
+            return true;
+        }
+
+        /// <summary>下马并将 2D 骨骼角色无痕恢复至地面步行形态。</summary>
+        public void Dismount()
+        {
+            if (_mountController != null)
+            {
+                _mountController.DismountRider(_billboard);
+                var mountGo = _mountController.gameObject;
+                _mountController = null;
+                _mountRig = null;
+                _mountSortingGroup = null;
+                _mountRigId = null;
+                if (Application.isPlaying) Destroy(mountGo);
+                else DestroyImmediate(mountGo);
+            }
+            if (_skeletalRig != null)
+            {
+                _skeletalRig.SetFacingEast(_actionFacesEast);
+                _skeletalRig.PlayIdle();
+            }
+            UpdateShadowWidthForMount(false);
+            RefreshSkeletalRendererCache();
+        }
+
+        private void UpdateShadowWidthForMount(bool mounted)
+        {
+            if (_shadow == null) return;
+            var aspect = Tianyong.TianyongMapConfig.ResolveGroundDiscAspect();
+            float w = mounted ? ShadowWidth * 1.38f : ShadowWidth;
+            _shadow.localScale = new Vector3(w, w * aspect, 1f);
+        }
+
+        private void RefreshSkeletalRendererCache()
+        {
+            var list = new List<SpriteRenderer>(32);
+            if (_mountRig != null)
+                list.AddRange(_mountRig.GetComponentsInChildren<SpriteRenderer>(true));
+            else if (_skeletalRig != null)
+                list.AddRange(_skeletalRig.GetComponentsInChildren<SpriteRenderer>(true));
+            _skeletalRenderers = list.ToArray();
+            _skeletalDefaultMaterials = new Material[_skeletalRenderers.Length];
+        }
+
         private void DestroySkeletalRig()
         {
+            Dismount();
             if (_skeletalRig != null)
             {
                 var go = _skeletalRig.gameObject;
@@ -984,12 +1071,22 @@ namespace MmorpgClient.World
                 if (_lastDirection >= 1 && _lastDirection <= 3) _actionFacesEast = true;
                 else if (_lastDirection >= 5 && _lastDirection <= 7) _actionFacesEast = false;
                 State = LocomotionState.Run;
-                _skeletalRig.SetFacingEast(_actionFacesEast);
-                _skeletalRig.SetMoveSpeed(speed);
+                if (_mountRig != null)
+                {
+                    _mountRig.SetFacingEast(_actionFacesEast);
+                    _mountRig.SetMoveSpeed(speed);
+                    _skeletalRig.SetMoveSpeed(0f);
+                }
+                else
+                {
+                    _skeletalRig.SetFacingEast(_actionFacesEast);
+                    _skeletalRig.SetMoveSpeed(speed);
+                }
             }
             else
             {
                 State = LocomotionState.Idle;
+                if (_mountRig != null) _mountRig.SetMoveSpeed(0f);
                 _skeletalRig.SetMoveSpeed(0f);
             }
 
@@ -1001,7 +1098,16 @@ namespace MmorpgClient.World
             _billboard.localScale = Vector3.one;
 
             var order = WorldSortingOrder(position, worldCamera);
-            if (_skeletalSortingGroup != null) _skeletalSortingGroup.sortingOrder = order;
+            if (_mountSortingGroup != null)
+            {
+                _mountSortingGroup.sortingOrder = order;
+                if (_skeletalSortingGroup != null && _mountController != null)
+                    _skeletalSortingGroup.sortingOrder = _mountController.RiderSortingOrder;
+            }
+            else if (_skeletalSortingGroup != null)
+            {
+                _skeletalSortingGroup.sortingOrder = order;
+            }
             if (_renderer != null) _renderer.sortingOrder = order;
 
             bool insideFade = MapOcclusionRenderer.EvaluateFadeZone(position, out float fadeTarget, out float fadeDuration);

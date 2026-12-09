@@ -795,9 +795,12 @@ namespace MmorpgClient.UI.Ugui.Guild
                 }
             }
 
-            string matLine = s.MaterialPvpLossIneligible
-                ? UiText.Get(UiTextIds.UI_GUILD_0158)
-                : UiText.Format(UiTextIds.UI_GUILD_0159,s.MaterialUnitsAdded,s.MaterialTradableAdded);
+            // 材料由 scene 结算:没收到本局 BattleEndS2C(断线重登后查看等)就不显示这一行,不显示一个猜出来的 +0。
+            string matLine = !s.HasMaterialFacts
+                ? string.Empty
+                : s.MaterialPvpLossIneligible
+                    ? UiText.Get(UiTextIds.UI_GUILD_0158)
+                    : UiText.Format(UiTextIds.UI_GUILD_0159,s.MaterialUnitsAdded,s.MaterialTradableAdded);
             string gainLine = UiText.Format(UiTextIds.UI_GUILD_0160,s.ContributionGain,s.SilverGain,s.GuildFundsGain,s.MeritGain,s.StreakAfter);
             string leyLine = s.LeylineId == 0
                 ? UiText.Get(UiTextIds.UI_GUILD_0161)

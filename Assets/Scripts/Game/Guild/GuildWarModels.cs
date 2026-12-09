@@ -613,6 +613,8 @@ namespace MmorpgClient.Game.Guild
         public GuildWarBattleKind WarBattleKind { get; }
         public uint Outcome { get; }
         public uint Rounds { get; }
+        /// <summary>本局 660 装备材料三项是否已知:材料由 scene 结算,帮会服务不给,只取客户端收到的本局 BattleEndS2C。</summary>
+        public bool HasMaterialFacts { get; }
         public uint MaterialUnitsAdded { get; }
         public uint MaterialTradableAdded { get; }
         public bool MaterialPvpLossIneligible { get; }
@@ -636,7 +638,8 @@ namespace MmorpgClient.Game.Guild
         public bool RivalryBonus { get; }
         public bool FeudBonus { get; }
 
-        public GuildWarBattleSettlementSnapshot(GetGuildWarBattleResultResponse resp)
+        /// <param name="battleEnd">客户端收到的最近一局 BattleEndS2C;是同一局才取其中的材料事实。</param>
+        public GuildWarBattleSettlementSnapshot(GetGuildWarBattleResultResponse resp, global::BattleEndS2C battleEnd = null)
         {
             if (resp == null) { BountyCandidateName = string.Empty; return; }
             Settled = resp.Settled;
@@ -644,9 +647,13 @@ namespace MmorpgClient.Game.Guild
             WarBattleKind = resp.WarBattleKind;
             Outcome = resp.Outcome;
             Rounds = resp.Rounds;
-            MaterialUnitsAdded = resp.MaterialUnitsAdded;
-            MaterialTradableAdded = resp.MaterialTradableAdded;
-            MaterialPvpLossIneligible = resp.MaterialPvpLossIneligible;
+            if (battleEnd != null && battleEnd.BattleId == resp.BattleId)
+            {
+                HasMaterialFacts = true;
+                MaterialUnitsAdded = battleEnd.MaterialCreditUnitsAdded;
+                MaterialTradableAdded = battleEnd.MaterialTradableUnitsAdded;
+                MaterialPvpLossIneligible = battleEnd.MaterialPvpLossIneligible;
+            }
             ContributionGain = resp.ContributionGain;
             SilverGain = resp.SilverGain;
             GuildFundsGain = resp.GuildFundsGain;

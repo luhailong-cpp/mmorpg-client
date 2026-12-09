@@ -1,13 +1,17 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Security.Cryptography;
+using System.Text;
 using MmorpgClient.World;
 using Newtonsoft.Json;
 using UnityEditor;
 using UnityEditor.Animations;
 using UnityEditor.SceneManagement;
+using UnityEditor.U2D.Sprites;
 using UnityEngine;
 using UnityEngine.Rendering;
+using UnityEngine.U2D;
 using UnityEngine.U2D.Animation;
 
 namespace MmorpgClient.Editor.Unity2DRig
@@ -34,6 +38,9 @@ namespace MmorpgClient.Editor.Unity2DRig
         public const string MonsterRigArtBaseRoot = "Assets/Art/Monsters/2DRig";
         public const string MonsterPrefabOutputFolder = "Assets/Prefabs/World/Monsters";
         public const string ResourcesMonsterPrefabOutputFolder = "Assets/Resources/World/Monsters/2DRig";
+        public const string MountRigArtBaseRoot = "Assets/Art/Mounts/2DRig";
+        public const string MountPrefabOutputFolder = "Assets/Prefabs/World/Mounts";
+        public const string ResourcesMountPrefabOutputFolder = "Assets/Resources/World/Mounts/2DRig";
 
 #pragma warning disable 0649
         [Serializable]
@@ -57,6 +64,18 @@ namespace MmorpgClient.Editor.Unity2DRig
             public List<BoneSpec> bones;
             public List<PartSpec> parts;
             public Dictionary<string, ExpressionSwapSpec> expressionSwaps;
+            public MountSeatSpec mountSeat;
+        }
+
+        [Serializable]
+        private sealed class MountSeatSpec
+        {
+            public string bone = "Bone_Seat";
+            public float riderScale = 0.84f;
+            public int riderSortingOrder = 70;
+            public float[] riderOffset;
+            public float riderLegFrontAngle = 34f;
+            public float riderLegBackAngle = 26f;
         }
 
         [Serializable]
@@ -114,12 +133,24 @@ namespace MmorpgClient.Editor.Unity2DRig
         {
             public float t;
             public float[] pelvisPos;
+            public Dictionary<string, float[]> bonePos;
             public Dictionary<string, float> rot;
         }
 #pragma warning restore 0649
 
+        private const float BipedKneeNormY = 0.48f;
+        private const float BipedKneeBlendHalf = 0.12f;
+        private const int LegSkinGridCols = 5;
+        private const int LegSkinGridRows = 11;
+
         [MenuItem("Tools/Qdao/2D Rig/Build All 2D Skeletal Rigs (30fps)")]
         public static void BuildAllMenu()
+        {
+            BuildAllCharacterRigs();
+        }
+
+        [MenuItem("Tools/Qdao/2D Rig/Rebuild All Character Rigs (Plan A+B 屈膝跑步全量重建)")]
+        public static void RebuildAllCharacterRigsPlanABMenu()
         {
             BuildAllCharacterRigs();
         }
@@ -251,6 +282,183 @@ namespace MmorpgClient.Editor.Unity2DRig
                 MonsterPrefabOutputFolder);
         }
 
+        private static readonly string[] Wave4FourStyleCompareIds =
+        {
+            "25_zhou_yu", "jq_25_zhou_yu", "cg_25_zhou_yu", "wxq_25_zhou_yu",
+            "26_ma_chao", "jq_26_ma_chao", "cg_26_ma_chao", "wxq_26_ma_chao",
+            "27_huang_zhong", "jq_27_huang_zhong", "cg_27_huang_zhong", "wxq_27_huang_zhong",
+            "28_sima_yi", "jq_28_sima_yi", "cg_28_sima_yi", "wxq_28_sima_yi",
+            "29_hua_rong", "jq_29_hua_rong", "cg_29_hua_rong", "wxq_29_hua_rong",
+            "30_shi_jin", "jq_30_shi_jin", "cg_30_shi_jin", "wxq_30_shi_jin",
+            "31_qin_ming", "jq_31_qin_ming", "cg_31_qin_ming", "wxq_31_qin_ming",
+            "32_ruan_xiaoqi", "jq_32_ruan_xiaoqi", "cg_32_ruan_xiaoqi", "wxq_32_ruan_xiaoqi",
+        };
+
+        [MenuItem("Tools/Qdao/2D Rig/Showcase/9. Wave 4 三国水浒主角 四风格同屏对照 (8角×4风格=32套 · 含跑步)")]
+        public static void OpenWave4HeroesShowcaseMenu()
+        {
+            OpenShowcaseSceneForIds(
+                "Assets/Scenes/World/Qdao2DRigShowcase_Wave4_Heroes.unity",
+                Wave4FourStyleCompareIds,
+                8,
+                "Wave 4 三国水浒主角四风格对照（32 套 · 含 30fps 跑步与战斗 5 动作）",
+                PrefabOutputFolder);
+        }
+
+        [MenuItem("Tools/Qdao/2D Rig/Showcase/10. Wave 4 三国水浒灵宠 战斗验收 (8宠 · 纯战斗4动作)")]
+        public static void OpenWave4PetsShowcaseMenu()
+        {
+            OpenShowcaseSceneForIds(
+                "Assets/Scenes/World/Qdao2DRigShowcase_Wave4_Pets.unity",
+                Qdao2DSkeletalRigCatalog.Wave4BattlePetRigIds,
+                4,
+                "Wave 4 三国水浒灵宠战斗验收（8 只 · idle/attack/cast/hit 4 动作）",
+                PetPrefabOutputFolder);
+        }
+
+        [MenuItem("Tools/Qdao/2D Rig/Showcase/11. Wave 4 三国水浒怪物Boss 战斗验收 (8怪 · 纯战斗4动作)")]
+        public static void OpenWave4MonstersShowcaseMenu()
+        {
+            OpenShowcaseSceneForIds(
+                "Assets/Scenes/World/Qdao2DRigShowcase_Wave4_Monsters.unity",
+                Qdao2DSkeletalRigCatalog.Wave4MonsterRigIds,
+                4,
+                "Wave 4 三国水浒怪物与 Boss 战斗验收（8 只 · idle/attack/cast/hit 4 动作）",
+                MonsterPrefabOutputFolder);
+        }
+
+        private static readonly string[] FiveStyleCompareIds =
+        {
+            "06_diao_chan", "jq_06_diao_chan", "cg_06_diao_chan", "wxq_06_diao_chan", "sp_06_diao_chan",
+            "02_zhao_yun", "jq_02_zhao_yun", "cg_02_zhao_yun", "wxq_02_zhao_yun", "sp_02_zhao_yun",
+            "11_zhuge_liang", "jq_11_zhuge_liang", "cg_11_zhuge_liang", "wxq_11_zhuge_liang", "sp_11_zhuge_liang",
+            "17_liu_bei", "jq_17_liu_bei", "cg_17_liu_bei", "wxq_17_liu_bei", "sp_17_liu_bei",
+            "25_zhou_yu", "jq_25_zhou_yu", "cg_25_zhou_yu", "wxq_25_zhou_yu", "sp_25_zhou_yu",
+        };
+
+        [MenuItem("Tools/Qdao/2D Rig/Showcase/12. Style 5 温润古彩手绘 Q 版全员 (32角 · 含跑步)")]
+        public static void OpenStyle5SoftPastelShowcaseMenu()
+        {
+            OpenShowcaseSceneForIds(
+                "Assets/Scenes/World/Qdao2DRigShowcase_Style5_SoftPastel.unity",
+                Qdao2DSkeletalRigCatalog.Style5SoftPastelCharacterIds,
+                8,
+                "Style 5 · 温润古彩手绘 Q 版全量 32 主角（含 30fps 跑步与战斗 5 动作）",
+                PrefabOutputFolder);
+        }
+
+        [MenuItem("Tools/Qdao/2D Rig/Showcase/13. Five-Style Compare (五风格同屏对照 · 貂蝉/赵云/诸葛亮/刘备/周瑜)")]
+        public static void OpenFiveStyleCompareShowcaseMenu()
+        {
+            OpenShowcaseSceneForIds(
+                "Assets/Scenes/World/Qdao2DRigShowcase_FiveStyleCompare.unity",
+                FiveStyleCompareIds,
+                5,
+                "五风格同屏对照（每行同角色 5 风格：D3-CRISP / Jade-Q / Classic Guofeng / Wuxia Jade / Style 5 温润古彩）",
+                PrefabOutputFolder);
+        }
+
+        [MenuItem("Tools/Qdao/2D Rig/Showcase/14. Style 5 古彩坐骑骑乘验收 (6坐骑 × 6名著主角同屏跑图)")]
+        public static void OpenStyle5MountsShowcaseMenu()
+        {
+            const string showcaseScenePath = "Assets/Scenes/World/Qdao2DRigShowcase_Style5_Mounts.unity";
+            EnsureFolder("Assets/Scenes/World");
+            var scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
+
+            var mounts = new List<Qdao2DMountController>();
+            var ids = Qdao2DSkeletalRigCatalog.Style5MountRigIds;
+            const int cols = 3;
+            const int rows = 2;
+            const float spacingX = 11.2f;
+            const float rowStepY = 10.6f;
+            float[] rowGroundYs = { 2.8f, 2.8f - rowStepY };
+
+            var camGo = new GameObject("Main Camera");
+            camGo.tag = "MainCamera";
+            var cam = camGo.AddComponent<Camera>();
+            cam.orthographic = true;
+            cam.orthographicSize = 11.8f;
+            cam.clearFlags = CameraClearFlags.SolidColor;
+            cam.backgroundColor = new Color(0.918f, 0.890f, 0.839f, 1f);
+            camGo.transform.position = new Vector3(0f, 1.0f, -10f);
+
+            var defaultSpriteMat = AssetDatabase.GetBuiltinExtraResource<Material>("Sprites-Default.mat");
+            var baselineColor = new Color(0.68f, 0.28f, 0.20f, 0.55f);
+            for (int r = 0; r < rows; r++)
+            {
+                var lineGo = new GameObject($"GroundBaseline_Row{r + 1}");
+                var lr = lineGo.AddComponent<LineRenderer>();
+                lr.useWorldSpace = true;
+                lr.positionCount = 2;
+                lr.startWidth = 0.05f;
+                lr.endWidth = 0.05f;
+                lr.startColor = baselineColor;
+                lr.endColor = baselineColor;
+                lr.SetPosition(0, new Vector3(-18.5f, rowGroundYs[r], 0.2f));
+                lr.SetPosition(1, new Vector3(18.5f, rowGroundYs[r], 0.2f));
+                if (defaultSpriteMat != null) lr.sharedMaterial = defaultSpriteMat;
+            }
+
+            for (int i = 0; i < ids.Length; i++)
+            {
+                var prefab = AssetDatabase.LoadAssetAtPath<GameObject>($"{MountPrefabOutputFolder}/{ids[i]}_2DRig.prefab");
+                if (prefab == null) continue;
+                int row = i / cols;
+                int col = i % cols;
+                float x = (col - (cols - 1) * 0.5f) * spacingX;
+                float y = rowGroundYs[row];
+                var inst = (GameObject)PrefabUtility.InstantiatePrefab(prefab);
+                inst.name = $"{ids[i]}_Showcase";
+                inst.transform.position = new Vector3(x, y, 0f);
+                var mc = inst.GetComponent<Qdao2DMountController>();
+                if (mc != null)
+                {
+                    mc.MountRig?.SetFacingEast(true);
+                    mounts.Add(mc);
+                }
+            }
+
+            var driverGo = new GameObject("Qdao2DMountShowcaseDriver");
+            var driver = driverGo.AddComponent<Qdao2DMountShowcaseDriver>();
+            driver.SetMounts(mounts);
+            Selection.activeGameObject = driverGo;
+
+            EditorSceneManager.SaveScene(scene, showcaseScenePath);
+            AssetDatabase.Refresh();
+            Debug.Log($"[Qdao2DRig] 坐骑骑乘验收场景已生成 -> {showcaseScenePath}（共摆放 {mounts.Count} 只古彩坐骑，点 Play 自动上马演示 30fps 待机/奔跑/上下马/换骑手）。");
+        }
+
+        private static readonly string[] SixStyleCompareIds =
+        {
+            "06_diao_chan", "jq_06_diao_chan", "cg_06_diao_chan", "wxq_06_diao_chan", "sp_06_diao_chan", "pb_06_diao_chan",
+            "02_zhao_yun", "jq_02_zhao_yun", "cg_02_zhao_yun", "wxq_02_zhao_yun", "sp_02_zhao_yun", "pb_02_zhao_yun",
+            "11_zhuge_liang", "jq_11_zhuge_liang", "cg_11_zhuge_liang", "wxq_11_zhuge_liang", "sp_11_zhuge_liang", "pb_11_zhuge_liang",
+            "17_liu_bei", "jq_17_liu_bei", "cg_17_liu_bei", "wxq_17_liu_bei", "sp_17_liu_bei", "pb_17_liu_bei",
+            "25_zhou_yu", "jq_25_zhou_yu", "cg_25_zhou_yu", "wxq_25_zhou_yu", "sp_25_zhou_yu", "pb_25_zhou_yu",
+        };
+
+        [MenuItem("Tools/Qdao/2D Rig/Showcase/15. Style 6 精致厚涂绘本 Q 版全员 (33角 · 含青衣画师与跑步)")]
+        public static void OpenStyle6PainterlyStorybookShowcaseMenu()
+        {
+            OpenShowcaseSceneForIds(
+                "Assets/Scenes/World/Qdao2DRigShowcase_Style6_PainterlyStorybook.unity",
+                Qdao2DSkeletalRigCatalog.Style6PainterlyStorybookCharacterIds,
+                8,
+                "Style 6 · 精致厚涂绘本国风 Q 版全量 33 主角（32 名著主角 + 青衣画师 · 30fps 跑步与战斗 5 动作）",
+                PrefabOutputFolder);
+        }
+
+        [MenuItem("Tools/Qdao/2D Rig/Showcase/16. Six-Style Compare (六风格同屏对照 · 貂蝉/赵云/诸葛亮/刘备/周瑜)")]
+        public static void OpenSixStyleCompareShowcaseMenu()
+        {
+            OpenShowcaseSceneForIds(
+                "Assets/Scenes/World/Qdao2DRigShowcase_SixStyleCompare.unity",
+                SixStyleCompareIds,
+                6,
+                "六风格同屏对照（每行同角色 6 风格：D3-CRISP / Jade-Q / Classic Guofeng / Wuxia Jade / Style 5 古彩 / Style 6 厚涂绘本）",
+                PrefabOutputFolder);
+        }
+
         private static void OpenShowcaseSceneForIds(
             string showcaseScenePath,
             IReadOnlyList<string> preferredOrder,
@@ -281,7 +489,7 @@ namespace MmorpgClient.Editor.Unity2DRig
             camGo.tag = "MainCamera";
             var cam = camGo.AddComponent<Camera>();
             cam.orthographic = true;
-            cam.orthographicSize = rows >= 4 ? 19.2f : (rows == 3 ? 13.8f : 9.4f);
+            cam.orthographicSize = rows >= 5 ? 24.0f : (rows == 4 ? 19.2f : (rows == 3 ? 13.8f : 9.4f));
             cam.clearFlags = CameraClearFlags.SolidColor;
             cam.backgroundColor = new Color(0.918f, 0.890f, 0.839f, 1f);
             camGo.transform.position = new Vector3(0f, rows >= 4 ? 2.8f : 3.2f, -10f);
@@ -402,6 +610,88 @@ namespace MmorpgClient.Editor.Unity2DRig
             Debug.Log($"[Qdao2DRig] Wave 3 batch build complete: {built}/48 prefabs + 3 showcase scenes saved.");
         }
 
+        public static void BuildWave4FromCommandLine()
+        {
+            int built = 0;
+            foreach (var group in new[]
+            {
+                Qdao2DSkeletalRigCatalog.Wave4D3CharacterIds,
+                Qdao2DSkeletalRigCatalog.Wave4JadeQCharacterIds,
+                Qdao2DSkeletalRigCatalog.Wave4ClassicGuofengCharacterIds,
+                Qdao2DSkeletalRigCatalog.Wave4WuxiaJadeCharacterIds,
+            })
+            {
+                foreach (var id in group)
+                {
+                    if (BuildCharacterRig(id) != null) built++;
+                }
+            }
+            foreach (var petId in Qdao2DSkeletalRigCatalog.Wave4BattlePetRigIds)
+            {
+                if (BuildPetRig(petId) != null) built++;
+            }
+            foreach (var monId in Qdao2DSkeletalRigCatalog.Wave4MonsterRigIds)
+            {
+                if (BuildMonsterRig(monId) != null) built++;
+            }
+            OpenWave4HeroesShowcaseMenu();
+            OpenWave4PetsShowcaseMenu();
+            OpenWave4MonstersShowcaseMenu();
+            Debug.Log($"[Qdao2DRig] Wave 4 batch build complete: {built}/48 prefabs + 3 showcase scenes saved.");
+        }
+
+        public static void BuildStyle5FromCommandLine()
+        {
+            int built = 0;
+            foreach (var id in Qdao2DSkeletalRigCatalog.Style5SoftPastelCharacterIds)
+            {
+                if (BuildCharacterRig(id) != null) built++;
+            }
+            OpenStyle5SoftPastelShowcaseMenu();
+            OpenFiveStyleCompareShowcaseMenu();
+            Debug.Log($"[Qdao2DRig] Style 5 Soft Pastel batch build complete: {built}/32 prefabs + 2 showcase scenes saved.");
+        }
+
+        public static void BuildStyle5MountsFromCommandLine()
+        {
+            int built = 0;
+            foreach (var id in Qdao2DSkeletalRigCatalog.Style5MountRigIds)
+            {
+                if (BuildMountRig(id) != null) built++;
+            }
+            OpenStyle5MountsShowcaseMenu();
+            Debug.Log($"[Qdao2DRig] Style 5 Mounts batch build complete: {built}/6 prefabs + mount showcase scene saved.");
+        }
+
+        public static void BuildStyle6FromCommandLine()
+        {
+            int built = 0;
+            foreach (var id in Qdao2DSkeletalRigCatalog.Style6PainterlyStorybookCharacterIds)
+            {
+                if (BuildCharacterRig(id) != null) built++;
+            }
+            OpenStyle6PainterlyStorybookShowcaseMenu();
+            OpenSixStyleCompareShowcaseMenu();
+            OpenStyle5MountsShowcaseMenu();
+            Debug.Log($"[Qdao2DRig] Style 6 Painterly Storybook batch build complete: {built}/{Qdao2DSkeletalRigCatalog.Style6PainterlyStorybookCharacterIds.Length} prefabs + 3 showcase scenes saved.");
+        }
+
+        [MenuItem("Tools/Qdao/2D Rig/Build pb_33_qingyi_huashi (青衣画师 · 30fps + 刷新场景)")]
+        public static void BuildPb33HeroFromCommandLine()
+        {
+            var prefab = BuildCharacterRig("pb_33_qingyi_huashi");
+            if (prefab == null) throw new InvalidOperationException("Failed to build pb_33_qingyi_huashi_2DRig.prefab");
+            OpenStyle6PainterlyStorybookShowcaseMenu();
+            OpenStyle5MountsShowcaseMenu();
+            Debug.Log("[Qdao2DRig] pb_33_qingyi_huashi built + Style 6 & Mounts showcase scenes updated.");
+        }
+
+        [MenuItem("Tools/Qdao/2D Rig/Build All Mount 2D Skeletal Rigs (30fps)")]
+        public static void BuildAllMountsMenu()
+        {
+            BuildAllMountRigs();
+        }
+
         [MenuItem("Tools/Qdao/2D Rig/Build All Pet 2D Skeletal Rigs (30fps)")]
         public static void BuildAllPetsMenu()
         {
@@ -423,6 +713,9 @@ namespace MmorpgClient.Editor.Unity2DRig
         public static List<GameObject> BuildAllMonsterRigs()
             => BuildAllRigsUnder(MonsterRigArtBaseRoot, MonsterPrefabOutputFolder, ResourcesMonsterPrefabOutputFolder, "monster");
 
+        public static List<GameObject> BuildAllMountRigs()
+            => BuildAllRigsUnder(MountRigArtBaseRoot, MountPrefabOutputFolder, ResourcesMountPrefabOutputFolder, "mount");
+
         private static List<GameObject> BuildAllRigsUnder(
             string artBaseRoot,
             string prefabOutputFolder,
@@ -443,12 +736,19 @@ namespace MmorpgClient.Editor.Unity2DRig
                 var bpPath = Path.Combine(dir, "rig_blueprint.json");
                 if (!File.Exists(bpPath)) continue;
                 var rigId = Path.GetFileName(dir);
-                var prefab = BuildRigFromRoot(rigId, artBaseRoot, prefabOutputFolder, resourcesPrefabOutputFolder);
+                var prefab = BuildRigFromRoot(rigId, artBaseRoot, prefabOutputFolder, resourcesPrefabOutputFolder, saveAndRefresh: false);
                 if (prefab != null) results.Add(prefab);
             }
 
+            AssetDatabase.SaveAssets();
+            AssetDatabase.Refresh();
             Debug.Log($"[Qdao2DRig] Batch {kindLabel} build complete: {results.Count} 2D skeletal rig prefab(s) @ 30fps.");
             return results;
+        }
+
+        public static void BuildAllCharactersFromCommandLine()
+        {
+            BuildAllCharacterRigs();
         }
 
         public static GameObject BuildCharacterRig(string characterId)
@@ -460,11 +760,15 @@ namespace MmorpgClient.Editor.Unity2DRig
         public static GameObject BuildMonsterRig(string monsterId)
             => BuildRigFromRoot(monsterId, MonsterRigArtBaseRoot, MonsterPrefabOutputFolder, ResourcesMonsterPrefabOutputFolder);
 
+        public static GameObject BuildMountRig(string mountId)
+            => BuildRigFromRoot(mountId, MountRigArtBaseRoot, MountPrefabOutputFolder, ResourcesMountPrefabOutputFolder);
+
         private static GameObject BuildRigFromRoot(
             string characterId,
             string artBaseRoot,
             string prefabOutputFolder,
-            string resourcesPrefabOutputFolder)
+            string resourcesPrefabOutputFolder,
+            bool saveAndRefresh = true)
         {
             if (string.IsNullOrWhiteSpace(characterId))
                 throw new ArgumentException("characterId must not be empty.", nameof(characterId));
@@ -486,18 +790,20 @@ namespace MmorpgClient.Editor.Unity2DRig
                 throw new InvalidOperationException("Invalid rig_blueprint.json payload for " + characterId);
 
             var effectiveId = string.IsNullOrWhiteSpace(bp.characterId) ? characterId : bp.characterId;
+            bool usesKneeBones = BlueprintUsesKneeBones(bp);
             EnsureFolder(animFolder);
             EnsureFolder(prefabOutputFolder);
             EnsureFolder(resourcesPrefabOutputFolder);
 
-            // 1. 校准每个部件的 Sprite 导入设置（关节 Pivot + PPU + Tight Mesh）
+            // 1. 校准每个部件的 Sprite 导入设置（关节 Pivot + PPU + Tight Mesh；双足角色腿部额外写入 2 节屈膝 SpriteSkin 网格权重）
             var sprites = new Dictionary<string, Sprite>(StringComparer.Ordinal);
             if (bp.partAssets != null)
             {
                 foreach (var rec in bp.partAssets)
                 {
                     var assetPath = $"{partsFolder}/{rec.id}.png";
-                    ConfigurePartSpriteImporter(assetPath, rec.pivot, bp.layout.pixelsPerUnit);
+                    string kneeBoneName = usesKneeBones ? ResolveKneeBoneName(rec.id) : null;
+                    ConfigurePartSpriteImporter(assetPath, rec.pivot, bp.layout.pixelsPerUnit, kneeBoneName);
                     var sprite = AssetDatabase.LoadAssetAtPath<Sprite>(assetPath);
                     if (sprite != null) sprites[rec.id] = sprite;
                 }
@@ -568,6 +874,36 @@ namespace MmorpgClient.Editor.Unity2DRig
                     sr.sprite = sprite;
                     sr.sortingOrder = p.order;
 
+                    string kneeBoneName = usesKneeBones ? ResolveKneeBoneName(p.id) : null;
+                    if (!string.IsNullOrEmpty(kneeBoneName))
+                    {
+                        var spriteBones = sprite.GetBones();
+                        var bindPoses = sprite.GetBindPoses();
+                        if (spriteBones != null && spriteBones.Length == 2 && bindPoses.Length == 2)
+                        {
+                            var thighGo = new GameObject("SkinBone_Thigh");
+                            thighGo.transform.SetParent(partGo.transform, false);
+                            thighGo.transform.localPosition = spriteBones[0].position;
+                            thighGo.transform.localRotation = spriteBones[0].rotation;
+                            thighGo.transform.localScale = Vector3.one;
+
+                            var kneeGo = new GameObject(kneeBoneName);
+                            kneeGo.transform.SetParent(thighGo.transform, false);
+                            kneeGo.transform.localPosition = spriteBones[1].position;
+                            kneeGo.transform.localRotation = spriteBones[1].rotation;
+                            kneeGo.transform.localScale = Vector3.one;
+
+                            var skin = partGo.AddComponent<SpriteSkin>();
+                            skin.alwaysUpdate = true;
+                            skin.SetRootTransform(partGo.transform);
+                            skin.SetBoneTransforms(new[] { thighGo.transform, kneeGo.transform });
+
+                            bonesByName[kneeBoneName] = kneeGo.transform;
+                            restLocalPos[kneeBoneName] = kneeGo.transform.localPosition;
+                            bonePaths[kneeBoneName] = AnimationUtility.CalculateTransformPath(kneeGo.transform, rootGo.transform);
+                        }
+                    }
+
                     if (bp.layout.expressionSwaps != null && bp.layout.expressionSwaps.TryGetValue(p.id, out var swapSpec))
                     {
                         var category = string.IsNullOrEmpty(swapSpec.category) ? "Face" : swapSpec.category;
@@ -618,10 +954,32 @@ namespace MmorpgClient.Editor.Unity2DRig
                 if (hitHeadSprite == null) sprites.TryGetValue("head_hit", out hitHeadSprite);
                 actorCtrl.ConfigureBindings(animator, flipRoot, headRenderer, normalHeadSprite, hitHeadSprite);
 
+                if (bp.layout.mountSeat != null)
+                {
+                    var seatBoneName = string.IsNullOrEmpty(bp.layout.mountSeat.bone) ? "Bone_Seat" : bp.layout.mountSeat.bone;
+                    if (bonesByName.TryGetValue(seatBoneName, out var seatTf))
+                    {
+                        var mountCtrl = rootGo.AddComponent<Qdao2DMountController>();
+                        var off = bp.layout.mountSeat.riderOffset;
+                        var offsetVec = new Vector2(off != null && off.Length > 0 ? off[0] : 0f, off != null && off.Length > 1 ? off[1] : -0.06f);
+                        mountCtrl.ConfigureSeat(
+                            actorCtrl,
+                            seatTf,
+                            bp.layout.mountSeat.riderScale,
+                            bp.layout.mountSeat.riderSortingOrder,
+                            offsetVec,
+                            bp.layout.mountSeat.riderLegFrontAngle,
+                            bp.layout.mountSeat.riderLegBackAngle);
+                    }
+                }
+
                 var prefab = PrefabUtility.SaveAsPrefabAsset(rootGo, prefabOutputPath);
                 PrefabUtility.SaveAsPrefabAsset(rootGo, resourcesPrefabOutputPath);
-                AssetDatabase.SaveAssets();
-                AssetDatabase.Refresh();
+                if (saveAndRefresh)
+                {
+                    AssetDatabase.SaveAssets();
+                    AssetDatabase.Refresh();
+                }
                 Debug.Log($"[Qdao2DRig] Built 30fps Unity 2D Skeletal Rig Prefab -> {prefabOutputPath} & {resourcesPrefabOutputPath} ({builtClips.Count} clips @ 30fps)");
                 return prefab;
             }
@@ -631,7 +989,39 @@ namespace MmorpgClient.Editor.Unity2DRig
             }
         }
 
-        private static void ConfigurePartSpriteImporter(string assetPath, float[] pivot, float ppu)
+        private static string ResolveKneeBoneName(string partId)
+        {
+            if (partId == "leg_front") return "Bone_LegFrontKnee";
+            if (partId == "leg_back") return "Bone_LegBackKnee";
+            return null;
+        }
+
+        private static bool BlueprintUsesKneeBones(Blueprint bp)
+        {
+            if (bp?.clips == null) return false;
+            foreach (var clip in bp.clips.Values)
+            {
+                if (clip?.keyframes == null) continue;
+                foreach (var kf in clip.keyframes)
+                {
+                    if (kf?.rot == null) continue;
+                    if (kf.rot.ContainsKey("Bone_LegFrontKnee") || kf.rot.ContainsKey("Bone_LegBackKnee"))
+                        return true;
+                }
+            }
+            return false;
+        }
+
+        private static string DeterministicHexGuid(string seed)
+        {
+            using var md5 = MD5.Create();
+            byte[] hash = md5.ComputeHash(Encoding.UTF8.GetBytes(seed));
+            var sb = new StringBuilder(32);
+            for (int i = 0; i < hash.Length; i++) sb.Append(hash[i].ToString("x2"));
+            return sb.ToString();
+        }
+
+        private static void ConfigurePartSpriteImporter(string assetPath, float[] pivot, float ppu, string kneeBoneName = null)
         {
             var importer = AssetImporter.GetAtPath(assetPath) as TextureImporter;
             if (importer == null) return;
@@ -648,6 +1038,132 @@ namespace MmorpgClient.Editor.Unity2DRig
             settings.spritePivot = new Vector2(px, py);
             settings.spriteMeshType = SpriteMeshType.Tight;
             importer.SetTextureSettings(settings);
+            importer.SaveAndReimport();
+
+            if (!string.IsNullOrEmpty(kneeBoneName))
+            {
+                ConfigureTwoBoneLegSkinning(importer, assetPath, px, py, kneeBoneName);
+            }
+        }
+
+        /// <summary>
+        /// 为双足角色腿部 Sprite 写入 2 节屈膝骨骼（SkinBone_Thigh → Bone_Leg*Knee）与 5×11 平滑权重网格，
+        /// 令现有单件腿部 PNG 在跑步/骑乘时实现平滑膝关节弯曲且静止态零形变。
+        /// </summary>
+        private static void ConfigureTwoBoneLegSkinning(
+            TextureImporter importer,
+            string assetPath,
+            float px,
+            float py,
+            string kneeBoneName)
+        {
+            var factories = new SpriteDataProviderFactories();
+            factories.Init();
+            var dataProvider = factories.GetSpriteEditorDataProviderFromObject(importer);
+            if (dataProvider == null) return;
+            dataProvider.InitSpriteEditorDataProvider();
+
+            var rects = dataProvider.GetSpriteRects();
+            if (rects == null || rects.Length == 0) return;
+
+            var rect = rects[0];
+            var spriteGuid = rect.spriteID;
+            float w = rect.rect.width;
+            float h = rect.rect.height;
+            if (w < 4f || h < 4f) return;
+
+            var boneProvider = dataProvider.GetDataProvider<ISpriteBoneDataProvider>();
+            var meshProvider = dataProvider.GetDataProvider<ISpriteMeshDataProvider>();
+            if (boneProvider == null || meshProvider == null) return;
+
+            float hipX = px * w;
+            float hipY = py * h;
+            float kneeDeltaY = -(py - BipedKneeNormY) * h;
+
+            var bones = new List<SpriteBone>(2)
+            {
+                new SpriteBone
+                {
+                    name = "SkinBone_Thigh",
+                    guid = DeterministicHexGuid(assetPath + ":SkinBone_Thigh"),
+                    parentId = -1,
+                    position = new Vector3(hipX, hipY, 0f),
+                    rotation = Quaternion.identity,
+                    length = Mathf.Max(4f, Mathf.Abs(kneeDeltaY)),
+                    color = new Color32(72, 200, 255, 255),
+                },
+                new SpriteBone
+                {
+                    name = kneeBoneName,
+                    guid = DeterministicHexGuid(assetPath + ":" + kneeBoneName),
+                    parentId = 0,
+                    position = new Vector3(0f, kneeDeltaY, 0f),
+                    rotation = Quaternion.identity,
+                    length = Mathf.Max(4f, BipedKneeNormY * h),
+                    color = new Color32(255, 196, 64, 255),
+                },
+            };
+            boneProvider.SetBones(spriteGuid, bones);
+
+            // 构建 5×11 规则细分网格，在膝关节 [0.36..0.60] 区间用 smoothstep 线性平滑过渡权重
+            const int cols = LegSkinGridCols;
+            const int rows = LegSkinGridRows;
+            var vertices = new Vertex2DMetaData[cols * rows];
+            for (int r = 0; r < rows; r++)
+            {
+                float v = r / (float)(rows - 1);
+                float y = v * h;
+                float u = Mathf.Clamp01((BipedKneeNormY + BipedKneeBlendHalf - v) / (2f * BipedKneeBlendHalf));
+                float wShin = u * u * (3f - 2f * u);
+                float wThigh = 1f - wShin;
+                var bw = new BoneWeight
+                {
+                    boneIndex0 = 0,
+                    weight0 = wThigh,
+                    boneIndex1 = 1,
+                    weight1 = wShin,
+                };
+                for (int c = 0; c < cols; c++)
+                {
+                    float x = (c / (float)(cols - 1)) * w;
+                    vertices[r * cols + c] = new Vertex2DMetaData
+                    {
+                        position = new Vector2(x, y),
+                        boneWeight = bw,
+                    };
+                }
+            }
+
+            var indices = new int[(cols - 1) * (rows - 1) * 6];
+            int idx = 0;
+            for (int r = 0; r < rows - 1; r++)
+            {
+                for (int c = 0; c < cols - 1; c++)
+                {
+                    int i00 = r * cols + c;
+                    int i10 = i00 + 1;
+                    int i01 = (r + 1) * cols + c;
+                    int i11 = i01 + 1;
+                    indices[idx++] = i00;
+                    indices[idx++] = i10;
+                    indices[idx++] = i11;
+                    indices[idx++] = i00;
+                    indices[idx++] = i11;
+                    indices[idx++] = i01;
+                }
+            }
+
+            var edges = new List<Vector2Int>((cols - 1) * 2 + (rows - 1) * 2);
+            for (int c = 0; c < cols - 1; c++) edges.Add(new Vector2Int(c, c + 1));
+            for (int r = 0; r < rows - 1; r++) edges.Add(new Vector2Int(r * cols + (cols - 1), (r + 1) * cols + (cols - 1)));
+            for (int c = cols - 1; c > 0; c--) edges.Add(new Vector2Int((rows - 1) * cols + c, (rows - 1) * cols + (c - 1)));
+            for (int r = rows - 1; r > 0; r--) edges.Add(new Vector2Int(r * cols, (r - 1) * cols));
+
+            meshProvider.SetVertices(spriteGuid, vertices);
+            meshProvider.SetIndices(spriteGuid, indices);
+            meshProvider.SetEdges(spriteGuid, edges.ToArray());
+
+            dataProvider.Apply();
             importer.SaveAndReimport();
         }
 
@@ -733,6 +1249,36 @@ namespace MmorpgClient.Editor.Unity2DRig
                 clip.SetCurve(pelvisPath, typeof(Transform), "localPosition.y", curveY);
             }
 
+            // 额外局部骨骼位移曲线（如跑步骨盆扭胯 Bone_LegFront/Bone_LegBack 对称前后跨步）
+            if (spec.keyframes != null && spec.keyframes.Count > 0)
+            {
+                var posBones = new HashSet<string>(StringComparer.Ordinal);
+                foreach (var kf in spec.keyframes)
+                {
+                    if (kf?.bonePos == null) continue;
+                    foreach (var bn in kf.bonePos.Keys) posBones.Add(bn);
+                }
+                foreach (var bn in posBones)
+                {
+                    if (!bonePaths.TryGetValue(bn, out var path) || !restLocalPos.TryGetValue(bn, out var rest)) continue;
+                    var curveX = new AnimationCurve();
+                    var curveY = new AnimationCurve();
+                    foreach (var kf in spec.keyframes)
+                    {
+                        float[] off = null;
+                        kf.bonePos?.TryGetValue(bn, out off);
+                        float dx = (off != null && off.Length > 0 ? off[0] : 0f) / ppu;
+                        float dy = (off != null && off.Length > 1 ? off[1] : 0f) / ppu;
+                        curveX.AddKey(kf.t, rest.x + dx);
+                        curveY.AddKey(kf.t, rest.y + dy);
+                    }
+                    ApplySmoothTangents(curveX);
+                    ApplySmoothTangents(curveY);
+                    clip.SetCurve(path, typeof(Transform), "localPosition.x", curveX);
+                    clip.SetCurve(path, typeof(Transform), "localPosition.y", curveY);
+                }
+            }
+
             // 全部驱动骨骼的 Z 轴平滑旋转曲线（ClampedAuto Hermite，30fps 下平滑无顿挫）
             if (spec.keyframes != null && spec.keyframes.Count > 0 && spec.keyframes[0].rot != null)
             {
@@ -778,6 +1324,12 @@ namespace MmorpgClient.Editor.Unity2DRig
             if (File.Exists(controllerPath)) AssetDatabase.DeleteAsset(controllerPath);
             var controller = AnimatorController.CreateAnimatorControllerAtPath(controllerPath);
             controller.AddParameter("Speed", AnimatorControllerParameterType.Float);
+            controller.AddParameter(new AnimatorControllerParameter
+            {
+                name = "RunSpeedMultiplier",
+                type = AnimatorControllerParameterType.Float,
+                defaultFloat = 1f,
+            });
             controller.AddParameter("IsMoving", AnimatorControllerParameterType.Bool);
             controller.AddParameter("TriggerAttack", AnimatorControllerParameterType.Trigger);
             controller.AddParameter("TriggerCast", AnimatorControllerParameterType.Trigger);
@@ -786,19 +1338,27 @@ namespace MmorpgClient.Editor.Unity2DRig
             var sm = controller.layers[0].stateMachine;
             var idle = sm.AddState("Idle", new Vector3(240f, 120f, 0f));
             bool hasRun = clips.TryGetValue("run", out var runClip) && runClip != null;
+            bool hasAttack = clips.TryGetValue("attack", out var atkClip) && atkClip != null;
+            bool hasCast = clips.TryGetValue("cast", out var castClip) && castClip != null;
+            bool hasHit = clips.TryGetValue("hit", out var hitClip) && hitClip != null;
             var run = hasRun ? sm.AddState("Run", new Vector3(520f, 120f, 0f)) : null;
-            var attack = sm.AddState("Attack", new Vector3(240f, -20f, 0f));
-            var cast = sm.AddState("Cast", new Vector3(480f, -20f, 0f));
-            var hit = sm.AddState("Hit", new Vector3(360f, 240f, 0f));
+            var attack = hasAttack ? sm.AddState("Attack", new Vector3(240f, -20f, 0f)) : null;
+            var cast = hasCast ? sm.AddState("Cast", new Vector3(480f, -20f, 0f)) : null;
+            var hit = hasHit ? sm.AddState("Hit", new Vector3(360f, 240f, 0f)) : null;
 
             if (clips.TryGetValue("idle", out var idleClip)) idle.motion = idleClip;
-            if (hasRun) run.motion = runClip;
-            if (clips.TryGetValue("attack", out var atkClip)) attack.motion = atkClip;
-            if (clips.TryGetValue("cast", out var castClip)) cast.motion = castClip;
-            if (clips.TryGetValue("hit", out var hitClip)) hit.motion = hitClip;
+            if (hasRun)
+            {
+                run.motion = runClip;
+                run.speedParameterActive = true;
+                run.speedParameter = "RunSpeedMultiplier";
+            }
+            if (hasAttack) attack.motion = atkClip;
+            if (hasCast) cast.motion = castClip;
+            if (hasHit) hit.motion = hitClip;
             sm.defaultState = idle;
 
-            // 仅含跑步曲线的角色/灵宠才建立 Idle <-> Run 0.10s 平滑融合；纯战斗宠/怪保持 4 态零空状态
+            // 仅含跑步曲线的角色/坐骑/灵宠才建立 Idle <-> Run 0.10s 平滑融合；零空状态
             if (hasRun)
             {
                 var toRun = idle.AddTransition(run);
@@ -812,10 +1372,10 @@ namespace MmorpgClient.Editor.Unity2DRig
                 toIdle.AddCondition(AnimatorConditionMode.IfNot, 0f, "IsMoving");
             }
 
-            // AnyState -> Attack / Cast / Hit，播完平滑过渡回 Idle
-            BindOneShotTrigger(sm, attack, idle, "TriggerAttack", 0.06f);
-            BindOneShotTrigger(sm, cast, idle, "TriggerCast", 0.08f);
-            BindOneShotTrigger(sm, hit, idle, "TriggerHit", 0.04f);
+            // AnyState -> Attack / Cast / Hit（仅在存在对应曲线时建立，坐骑跑图版保持纯净 2 态）
+            if (hasAttack) BindOneShotTrigger(sm, attack, idle, "TriggerAttack", 0.06f);
+            if (hasCast) BindOneShotTrigger(sm, cast, idle, "TriggerCast", 0.08f);
+            if (hasHit) BindOneShotTrigger(sm, hit, idle, "TriggerHit", 0.04f);
 
             EditorUtility.SetDirty(controller);
             return controller;

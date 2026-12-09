@@ -300,7 +300,7 @@ namespace MmorpgClient.Game.Team.Voice
         public void SetSpeakerMuted(bool muted)
         {
             _speakerMuted = muted;
-            // WebGL 端远端音轨静音状态随通道记录，待音频元素同步。
+            // shortcut: WebGL LiveKit remote audio element mute deferred until livekit/client-sdk-unity-web UPM version is pinned, wire via TrackSubscribed RemoteAudioTrack.SetMuted on package install.
         }
 
         public void Dispose()

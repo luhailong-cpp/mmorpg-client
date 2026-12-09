@@ -4,6 +4,8 @@ using Google.Protobuf;
 using MmorpgClient.Game.Battle;
 using MmorpgClient.Game.Team;
 using MmorpgClient.Game.Team.Voice;
+using MmorpgClient.Localization;
+using MmorpgClient.Localization.Generated;
 using MmorpgClient.Net;
 using NUnit.Framework;
 using Teampb;
@@ -348,6 +350,55 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
             Assert.That(voice.IsConnected, Is.False);
             Assert.That(ch.LeaveCount, Is.EqualTo(leavesAfterSwitch + 1));
             team.Dispose();
+        }
+
+        [Test]
+        public void VoiceStringsSwitchBetweenZhCnAndEnWithZeroCjkLeakInEnglish()
+        {
+            string prevLang = UiText.CurrentLanguage;
+            try
+            {
+                UiText.DefaultStore.LoadPack(new LocalePack { LanguageCode = "en" });
+                Assert.That(TeamVoiceStrings.IsEnglish, Is.True);
+                string[] english =
+                {
+                    TeamVoiceStrings.JoinVoice,
+                    TeamVoiceStrings.LeaveVoice,
+                    TeamVoiceStrings.Connecting,
+                    TeamVoiceStrings.MicOn,
+                    TeamVoiceStrings.MicMuted,
+                    TeamVoiceStrings.SpeakerOn,
+                    TeamVoiceStrings.SpeakerMuted,
+                    TeamVoiceStrings.SpeakingTag,
+                    TeamVoiceStrings.Preparing,
+                    TeamVoiceStrings.RequestingToken,
+                    TeamVoiceStrings.Connected,
+                    TeamVoiceStrings.TeamChangedLeft,
+                    TeamVoiceStrings.DisconnectedLeft,
+                    TeamVoiceStrings.ChannelDisconnected,
+                    TeamVoiceStrings.MismatchedTeam,
+                    TeamVoiceStrings.PrepareFailed("denied"),
+                    TeamVoiceStrings.JoinFailed("timeout"),
+                    TeamVoiceStrings.TokenFailed("offline"),
+                    TeamVoiceStrings.Interrupted("network"),
+                    TeamVoiceStrings.FormatServerTip((uint)common_error.KFeatureUnavailable),
+                    TeamVoiceStrings.FormatServerTip((uint)team_error.KTeamHasNotTeamId),
+                };
+                foreach (string s in english)
+                {
+                    Assert.That(string.IsNullOrWhiteSpace(s), Is.False);
+                    foreach (char c in s)
+                        Assert.That(c >= 0x4E00 && c <= 0x9FFF, Is.False, "Unexpected CJK char in English voice text: " + s);
+                }
+
+                UiText.DefaultStore.LoadPack(new LocalePack { LanguageCode = "zh_cn" });
+                Assert.That(TeamVoiceStrings.IsEnglish, Is.False);
+                Assert.That(TeamVoiceStrings.JoinVoice, Is.EqualTo("开启语音"));
+            }
+            finally
+            {
+                UiText.DefaultStore.LoadPack(new LocalePack { LanguageCode = string.IsNullOrWhiteSpace(prevLang) ? "zh_cn" : prevLang });
+            }
         }
     }
 }

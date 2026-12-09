@@ -163,7 +163,8 @@ namespace MmorpgClient.UI.Ugui.Guild
                     economyRecovery: DurableRequestFileStore.ForOrigin(
                         System.IO.Path.Combine(Application.persistentDataPath, "guild-economy-intents-v1"),
                         AppBootstrap.Instance.Session.GatewayBaseUrl, () => game.OwnerRevision));
-                _warClient = game == null ? null : new GuildWarClient(new GameClientBattleTransport(game), () => game.GateConnectionIdentity);
+                _warClient = game == null ? null : new GuildWarClient(new GameClientBattleTransport(game), () => game.GateConnectionIdentity,
+                    lastBattleEnd: () => game.Battle?.LastBattleEnd);
                 if (_client != null) {
                     _client.PrepareMatchNetwork=(ready,failed)=>game.Battle.RegionProbe.Prepare(_=>ready(),failed);
                     _client.Changed += Changed; _client.AssetsChanged += OnAssetsChanged; _client.WarUpdated += OnWarUpdated;

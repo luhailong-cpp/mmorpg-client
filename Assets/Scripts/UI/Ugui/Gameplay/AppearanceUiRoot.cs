@@ -218,6 +218,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             BuildCelebrationHud(_hud);
 
             BuildWindow(canvasObject.transform);
+            BuildCelebrationPanelWindow(canvasObject.transform);
             _hud.gameObject.SetActive(false);
         }
 
@@ -708,9 +709,12 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                 _client?.Tick();
                 _hud.gameObject.SetActive(_available);
                 RefreshCityCelebrationHud();
+                RefreshCelebrationPanel();
+                SyncCelebrationStage();
                 if (!_available)
                 {
                     HidePanel();
+                    HideCelebrationPanel();
                     return;
                 }
             }
@@ -789,6 +793,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             _state.ResetForCloseOrDisconnect();
             _pendingBundleConfirmSeriesId = 0;
             CloseCosmeticGiftModal();
+            HideCelebrationPanel();
             SyncOverlayVisibility();
             if (_window != null) _window.gameObject.SetActive(false);
             ReleaseReadingPortraits();
@@ -1637,6 +1642,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                 _client.Changed += Render;
                 _client.Notice += HandleNotice;
                 _client.PetCosmeticEquipped += HandlePetCosmeticEquipped;
+                _client.VisualBuffGranted += HandleCelebrationVisualBuffGranted;
                 game.OnSceneEntered += HandleSceneEntered;
                 game.OnDisconnected += HandleDisconnected;
                 if (game.InGame && game.IsGateReady && game.CurrentSceneId != 0) _client.RequestInfo();
@@ -1657,6 +1663,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                 _client.Changed -= Render;
                 _client.Notice -= HandleNotice;
                 _client.PetCosmeticEquipped -= HandlePetCosmeticEquipped;
+                _client.VisualBuffGranted -= HandleCelebrationVisualBuffGranted;
                 if (!_externalVerificationClient) _client.Dispose();
                 _client = null;
             }
@@ -1673,6 +1680,8 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             StopVfxPreview();
             _client?.HandleDisconnected();
             HidePanel();
+            HideCelebrationPanel();
+            SyncCelebrationStage();
             _state.ResetForRoleChange();
             _cosmeticState.ResetForRoleChangeOrDisconnect();
         }

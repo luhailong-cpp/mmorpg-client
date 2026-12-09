@@ -17,6 +17,8 @@ namespace MmorpgClient.Editor.Tianyong
                 assetPath.StartsWith("Assets/Resources/World/Pets/2DRig/",
                     System.StringComparison.Ordinal) ||
                 assetPath.StartsWith("Assets/Resources/World/Monsters/2DRig/",
+                    System.StringComparison.Ordinal) ||
+                assetPath.StartsWith("Assets/Resources/World/Mounts/2DRig/",
                     System.StringComparison.Ordinal)) && assetPath.EndsWith("_portrait.png",
                 System.StringComparison.Ordinal);
             if (!isNpcSprite && !isPureQPetSprite && !isRigPortrait) return;

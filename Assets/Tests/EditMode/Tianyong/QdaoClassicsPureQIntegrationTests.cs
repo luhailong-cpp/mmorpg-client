@@ -173,5 +173,192 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
                 Assert.That(tex, Is.Not.Null, "Missing Wave 3 City NPC sprite: " + npcId);
             }
         }
+
+        [Test]
+        public void Wave4ThreeKingdomsWaterMargin_32HeroesWithRun_8BattlePets_8BattleMonsters_And12CityNpcs_AreReady()
+        {
+            var wave4HeroGroups = new[]
+            {
+                Qdao2DSkeletalRigCatalog.Wave4D3CharacterIds,
+                Qdao2DSkeletalRigCatalog.Wave4JadeQCharacterIds,
+                Qdao2DSkeletalRigCatalog.Wave4ClassicGuofengCharacterIds,
+                Qdao2DSkeletalRigCatalog.Wave4WuxiaJadeCharacterIds,
+            };
+            int heroCount = 0;
+            foreach (var group in wave4HeroGroups)
+            {
+                Assert.That(group.Length, Is.EqualTo(8));
+                foreach (var id in group)
+                {
+                    heroCount++;
+                    Assert.That(Qdao2DSkeletalRigCatalog.IsPureSkeletalCharacter(id), Is.True, id);
+                    Assert.That(QdaoCharacterCatalog.Find(id), Is.Not.Null, id);
+                    var prefab = Qdao2DSkeletalRigCatalog.TryLoadPrefab(id);
+                    Assert.That(prefab, Is.Not.Null, "Missing Wave 4 hero prefab: " + id);
+                    var ctrl = prefab.GetComponent<Qdao2DSkeletalActorController>();
+                    Assert.That(ctrl?.RigAnimator?.runtimeAnimatorController, Is.Not.Null, id);
+                    var clipNames = ctrl.RigAnimator.runtimeAnimatorController.animationClips.Select(c => c.name).ToArray();
+                    Assert.That(clipNames.Any(n => n.EndsWith("_run_30fps")), Is.True, "Hero must include 30fps run clip: " + id);
+
+                    var portrait = QdaoCharacterCatalog.LoadPortrait(id);
+                    Assert.That(portrait, Is.Not.Null, "Missing Wave 4 hero portrait: " + id);
+                    Assert.That(portrait.texture.width, Is.EqualTo(1024), id);
+                    Assert.That(portrait.texture.height, Is.EqualTo(1024), id);
+                }
+            }
+            Assert.That(heroCount, Is.EqualTo(32));
+
+            Assert.That(Qdao2DSkeletalRigCatalog.Wave4BattlePetRigIds.Length, Is.EqualTo(8));
+            foreach (var petId in Qdao2DSkeletalRigCatalog.Wave4BattlePetRigIds)
+            {
+                Assert.That(Qdao2DSkeletalRigCatalog.HasPetRig(petId), Is.True, petId);
+                var prefab = Qdao2DSkeletalRigCatalog.TryLoadPetPrefab(petId);
+                Assert.That(prefab, Is.Not.Null, "Missing Wave 4 battle pet prefab: " + petId);
+                var ctrl = prefab.GetComponent<Qdao2DSkeletalActorController>();
+                Assert.That(ctrl?.RigAnimator?.runtimeAnimatorController, Is.Not.Null, petId);
+                var clipNames = ctrl.RigAnimator.runtimeAnimatorController.animationClips.Select(c => c.name).ToArray();
+                Assert.That(clipNames.Length, Is.EqualTo(4), "Battle pet should have 4 battle clips: " + petId);
+                Assert.That(clipNames.Any(n => n.EndsWith("_run_30fps")), Is.False, "Battle pet must not include run clip: " + petId);
+            }
+
+            Assert.That(Qdao2DSkeletalRigCatalog.Wave4MonsterRigIds.Length, Is.EqualTo(8));
+            foreach (var monId in Qdao2DSkeletalRigCatalog.Wave4MonsterRigIds)
+            {
+                Assert.That(Qdao2DSkeletalRigCatalog.HasMonsterRig(monId), Is.True, monId);
+                var prefab = Qdao2DSkeletalRigCatalog.TryLoadMonsterPrefab(monId);
+                Assert.That(prefab, Is.Not.Null, "Missing Wave 4 battle monster prefab: " + monId);
+                var ctrl = prefab.GetComponent<Qdao2DSkeletalActorController>();
+                Assert.That(ctrl?.RigAnimator?.runtimeAnimatorController, Is.Not.Null, monId);
+                var clipNames = ctrl.RigAnimator.runtimeAnimatorController.animationClips.Select(c => c.name).ToArray();
+                Assert.That(clipNames.Length, Is.EqualTo(4), "Battle monster should have 4 battle clips: " + monId);
+                Assert.That(clipNames.Any(n => n.EndsWith("_run_30fps")), Is.False, "Battle monster must not include run clip: " + monId);
+            }
+
+            string[] wave4Npcs =
+            {
+                "33-tk-sunquan", "34-tk-guojia", "35-tk-xunyu", "36-tk-luxun",
+                "37-tk-dianwei", "38-tk-zhenji", "39-wm-gudasao", "40-wm-huyanzhuo",
+                "41-wm-xiaorang", "42-wm-jindajian", "43-wm-lingzhen", "44-wm-lizhong",
+            };
+            foreach (var npcId in wave4Npcs)
+            {
+                var tex = Resources.Load<Texture2D>($"World/Tianyong/Npcs/Sprites/{npcId}");
+                Assert.That(tex, Is.Not.Null, "Missing Wave 4 City NPC sprite: " + npcId);
+            }
+        }
+
+        [Test]
+        public void Style5SoftPastelGuofeng_All32HeroesWithRunAnd1024Portraits_AreReady()
+        {
+            var all32 = Qdao2DSkeletalRigCatalog.Style5SoftPastelCharacterIds;
+            Assert.That(all32.Length, Is.EqualTo(32), "All 32 Wave 1-4 heroes in Style 5 Soft Pastel");
+
+            foreach (var id in all32)
+            {
+                Assert.That(Qdao2DSkeletalRigCatalog.IsPureSkeletalCharacter(id), Is.True, id);
+                Assert.That(Qdao2DSkeletalRigCatalog.IsSoftPastelCharacter(id), Is.True, id);
+                Assert.That(QdaoCharacterCatalog.Find(id), Is.Not.Null, id);
+
+                var prefab = Qdao2DSkeletalRigCatalog.TryLoadPrefab(id);
+                Assert.That(prefab, Is.Not.Null, "Missing Style 5 hero prefab: " + id);
+                var ctrl = prefab.GetComponent<Qdao2DSkeletalActorController>();
+                Assert.That(ctrl?.RigAnimator?.runtimeAnimatorController, Is.Not.Null, id);
+                var clipNames = ctrl.RigAnimator.runtimeAnimatorController.animationClips.Select(c => c.name).ToArray();
+                Assert.That(clipNames.Length, Is.EqualTo(5), "Style 5 hero must include 5 clips: " + id);
+                Assert.That(clipNames.Any(n => n.EndsWith("_run_30fps")), Is.True, "Style 5 hero must include 30fps run clip: " + id);
+
+                var portrait = QdaoCharacterCatalog.LoadPortrait(id);
+                Assert.That(portrait, Is.Not.Null, "Missing Style 5 hero portrait: " + id);
+                Assert.That(portrait.texture.width, Is.EqualTo(1024), id);
+                Assert.That(portrait.texture.height, Is.EqualTo(1024), id);
+            }
+        }
+
+        [Test]
+        public void Style5Mounts_All6RideableMountsWithIdleRunClips_AndDynamicHeroMounting_AreReady()
+        {
+            var mounts = Qdao2DSkeletalRigCatalog.Style5MountRigIds;
+            Assert.That(mounts.Length, Is.EqualTo(6), "6 Style 5 Soft Pastel rideable mounts");
+
+            foreach (var mountId in mounts)
+            {
+                Assert.That(Qdao2DSkeletalRigCatalog.HasMountRig(mountId), Is.True, mountId);
+                var prefab = Qdao2DSkeletalRigCatalog.TryLoadMountPrefab(mountId);
+                Assert.That(prefab, Is.Not.Null, "Missing Style 5 mount prefab: " + mountId);
+
+                var rigCtrl = prefab.GetComponent<Qdao2DSkeletalActorController>();
+                var mountCtrl = prefab.GetComponent<Qdao2DMountController>();
+                Assert.That(rigCtrl?.RigAnimator?.runtimeAnimatorController, Is.Not.Null, mountId);
+                Assert.That(mountCtrl, Is.Not.Null, "Missing Qdao2DMountController on mount: " + mountId);
+                Assert.That(mountCtrl.SeatAnchor, Is.Not.Null, "Missing Bone_Seat anchor on mount: " + mountId);
+
+                var clipNames = rigCtrl.RigAnimator.runtimeAnimatorController.animationClips.Select(c => c.name).ToArray();
+                Assert.That(clipNames.Length, Is.EqualTo(2), "Overworld mount should have 2 clips (idle+run): " + mountId);
+                Assert.That(clipNames.Any(n => n.EndsWith("_idle_30fps")), Is.True, mountId);
+                Assert.That(clipNames.Any(n => n.EndsWith("_run_30fps")), Is.True, mountId);
+
+                var portraitTex = Resources.Load<Texture2D>(Qdao2DSkeletalRigCatalog.MountPortraitResourcePath(mountId));
+                Assert.That(portraitTex, Is.Not.Null, "Missing mount portrait: " + mountId);
+                Assert.That(portraitTex.width, Is.EqualTo(1024), mountId);
+                Assert.That(portraitTex.height, Is.EqualTo(1024), mountId);
+            }
+
+            // 动态骑乘全链路验证：青衣画师上奶白玉驹 -> 挂到 Bone_Seat + 嵌套排序层 70 + 收腿姿态 -> 骑乘中切换主角保持在马背 -> 下马还原
+            var playerGo = new GameObject("MountTestPlayer");
+            try
+            {
+                Assert.That(QdaoBoySpriteAnimator.TryAttachSkeletalRig(playerGo, "pb_33_qingyi_huashi"), Is.True);
+                var anim = playerGo.GetComponent<QdaoBoySpriteAnimator>();
+                Assert.That(anim.TryMount("mt01_jade_pony"), Is.True);
+                Assert.That(anim.IsMounted, Is.True);
+                Assert.That(anim.ActiveMountId, Is.EqualTo("mt01_jade_pony"));
+                Assert.That(anim.SkeletalRig.transform.parent, Is.EqualTo(anim.ActiveMount.SeatAnchor));
+                Assert.That(anim.SkeletalRig.IsMountedPose, Is.True);
+                var riderSg = anim.SkeletalRig.GetComponent<UnityEngine.Rendering.SortingGroup>();
+                Assert.That(riderSg.sortingOrder, Is.EqualTo(70));
+
+                // 骑乘中切换其他角色（如 Style 5 周瑜），应无缝留在马背上
+                Assert.That(QdaoBoySpriteAnimator.TryAttachSkeletalRig(playerGo, "sp_25_zhou_yu"), Is.True);
+                Assert.That(anim.IsMounted, Is.True);
+                Assert.That(anim.CharacterId, Is.EqualTo("sp_25_zhou_yu"));
+                Assert.That(anim.SkeletalRig.IsMountedPose, Is.True);
+
+                // 下马后恢复至地面步行状态
+                anim.Dismount();
+                Assert.That(anim.IsMounted, Is.False);
+                Assert.That(anim.SkeletalRig.IsMountedPose, Is.False);
+            }
+            finally
+            {
+                Object.DestroyImmediate(playerGo);
+            }
+        }
+
+        [Test]
+        public void Style6PainterlyStorybook_All32HeroesWithRunAnd1024Portraits_AreReady()
+        {
+            var allStyle6 = Qdao2DSkeletalRigCatalog.Style6PainterlyStorybookCharacterIds;
+            Assert.That(allStyle6.Length, Is.EqualTo(33), "All 32 Wave 1-4 heroes + pb_33_qingyi_huashi in Style 6 Painterly Storybook");
+
+            foreach (var id in allStyle6)
+            {
+                Assert.That(Qdao2DSkeletalRigCatalog.IsPureSkeletalCharacter(id), Is.True, id);
+                Assert.That(Qdao2DSkeletalRigCatalog.IsPainterlyStorybookCharacter(id), Is.True, id);
+                Assert.That(QdaoCharacterCatalog.Find(id), Is.Not.Null, id);
+
+                var prefab = Qdao2DSkeletalRigCatalog.TryLoadPrefab(id);
+                Assert.That(prefab, Is.Not.Null, "Missing Style 6 hero prefab: " + id);
+                var ctrl = prefab.GetComponent<Qdao2DSkeletalActorController>();
+                Assert.That(ctrl?.RigAnimator?.runtimeAnimatorController, Is.Not.Null, id);
+                var clipNames = ctrl.RigAnimator.runtimeAnimatorController.animationClips.Select(c => c.name).ToArray();
+                Assert.That(clipNames.Length, Is.EqualTo(5), "Style 6 hero must include 5 clips: " + id);
+                Assert.That(clipNames.Any(n => n.EndsWith("_run_30fps")), Is.True, "Style 6 hero must include 30fps run clip: " + id);
+
+                var portrait = QdaoCharacterCatalog.LoadPortrait(id);
+                Assert.That(portrait, Is.Not.Null, "Missing Style 6 hero portrait: " + id);
+                Assert.That(portrait.texture.width, Is.EqualTo(1024), id);
+                Assert.That(portrait.texture.height, Is.EqualTo(1024), id);
+            }
+        }
     }
 }

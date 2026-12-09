@@ -200,6 +200,9 @@ namespace MmorpgClient.Game.SpiritShop
         public const uint GoodsCityLantern = 308;
         public const uint GoodsCityFirework = 309;
         public const uint GoodsCityTeaTable = 310;
+        public const uint GoodsSpringFirecracker = 311;
+        public const uint GoodsLionDance = 312;
+        public const uint GoodsGrandFireworks = 313;
         public const uint GoodsSpringBundle401 = 401;
         public const uint GoodsSpringChoice402 = 402;
 
@@ -218,6 +221,9 @@ namespace MmorpgClient.Game.SpiritShop
         public const uint ItemCityFirework = 3419;
         public const uint ItemCityTeaTable = 3420;
         public const uint ItemRefineTalisman = 3421;
+        public const uint ItemSpringFirecracker = 3422;
+        public const uint ItemLionDance = 3423;
+        public const uint ItemGrandFireworks = 3424;
 
         public static bool IsHighEnhanceGoods(uint goodsId) =>
             goodsId == GoodsRefineTalisman60 || goodsId == GoodsRefineTalisman300 || goodsId == GoodsRefineStoneSupply60;
@@ -446,6 +452,9 @@ namespace MmorpgClient.Game.SpiritShop
                 ItemCityLantern => UiText.Get(UiTextIds.GAME_SPIRITSHOP_0046),
                 ItemCityFirework => UiText.Get(UiTextIds.GAME_SPIRITSHOP_0047),
                 ItemCityTeaTable => UiText.Get(UiTextIds.GAME_SPIRITSHOP_0048),
+                ItemSpringFirecracker => UiText.Get(UiTextIds.GAME_CELEBRATION_0001),
+                ItemLionDance => UiText.Get(UiTextIds.GAME_CELEBRATION_0002),
+                ItemGrandFireworks => UiText.Get(UiTextIds.GAME_CELEBRATION_0003),
                 _ => UiText.Format(UiTextIds.GAME_JUBAOZHAI_0031,itemConfigId),
             };
         }

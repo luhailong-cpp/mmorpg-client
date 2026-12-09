@@ -1,0 +1,580 @@
+{
+  "schemaVersion": 1,
+  "characterId": "mt06_golden_koi",
+  "targetFps": 30,
+  "layout": {
+    "canvasSize": 1024,
+    "pixelsPerUnit": 88.0,
+    "feetGroundY": 920.0,
+    "rootX": 512.0,
+    "bones": [
+      {
+        "name": "Root",
+        "parent": null,
+        "pos": [
+          512.0,
+          920.0
+        ],
+        "length": 80.0
+      },
+      {
+        "name": "Bone_Pelvis",
+        "parent": "Root",
+        "pos": [
+          504.0,
+          710.0
+        ],
+        "length": 85.0
+      },
+      {
+        "name": "Bone_Cloud",
+        "parent": "Bone_Pelvis",
+        "pos": [
+          508.0,
+          836.0
+        ],
+        "length": 180.0
+      },
+      {
+        "name": "Bone_CoilLower",
+        "parent": "Bone_Pelvis",
+        "pos": [
+          482.0,
+          748.0
+        ],
+        "length": 175.0
+      },
+      {
+        "name": "Bone_TailTip",
+        "parent": "Bone_CoilLower",
+        "pos": [
+          358.0,
+          720.0
+        ],
+        "length": 185.0
+      },
+      {
+        "name": "Bone_CoilUpper",
+        "parent": "Bone_Pelvis",
+        "pos": [
+          532.0,
+          650.0
+        ],
+        "length": 165.0
+      },
+      {
+        "name": "Bone_RibbonBack",
+        "parent": "Bone_CoilUpper",
+        "pos": [
+          448.0,
+          578.0
+        ],
+        "length": 180.0
+      },
+      {
+        "name": "Bone_Collar",
+        "parent": "Bone_CoilUpper",
+        "pos": [
+          564.0,
+          604.0
+        ],
+        "length": 95.0
+      },
+      {
+        "name": "Bone_Head",
+        "parent": "Bone_CoilUpper",
+        "pos": [
+          572.0,
+          534.0
+        ],
+        "length": 215.0
+      },
+      {
+        "name": "Bone_CastSeal",
+        "parent": "Bone_Head",
+        "pos": [
+          846.0,
+          404.0
+        ],
+        "length": 88.0
+      },
+      {
+        "name": "Bone_Seat",
+        "parent": "Bone_CoilUpper",
+        "pos": [
+          476.0,
+          746.0
+        ],
+        "length": 64.0
+      }
+    ],
+    "parts": [
+      {
+        "id": "cloud_base",
+        "bone": "Bone_Cloud",
+        "order": 8,
+        "pivot": [
+          0.5,
+          0.44
+        ],
+        "targetHeight": 198,
+        "restAngle": 0.0,
+        "offset": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "id": "spirit_ribbon_left",
+        "bone": "Bone_RibbonBack",
+        "order": 85,
+        "pivot": [
+          0.72,
+          0.52
+        ],
+        "targetHeight": 240,
+        "restAngle": 0.0,
+        "offset": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "id": "tail_tip",
+        "bone": "Bone_TailTip",
+        "order": 22,
+        "pivot": [
+          0.8,
+          0.42
+        ],
+        "targetHeight": 210,
+        "restAngle": 0.0,
+        "offset": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "id": "coil_lower",
+        "bone": "Bone_CoilLower",
+        "order": 35,
+        "pivot": [
+          0.5,
+          0.5
+        ],
+        "targetHeight": 235,
+        "restAngle": 0.0,
+        "offset": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "id": "coil_upper",
+        "bone": "Bone_CoilUpper",
+        "order": 50,
+        "pivot": [
+          0.48,
+          0.42
+        ],
+        "targetHeight": 225,
+        "restAngle": 0.0,
+        "offset": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "id": "collar_ribbon",
+        "bone": "Bone_Collar",
+        "order": 64,
+        "pivot": [
+          0.5,
+          0.65
+        ],
+        "targetHeight": 146,
+        "restAngle": 0.0,
+        "offset": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "id": "head_normal",
+        "bone": "Bone_Head",
+        "order": 62,
+        "pivot": [
+          0.46,
+          0.22
+        ],
+        "targetHeight": 355,
+        "restAngle": 0.0,
+        "offset": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "id": "prop_cast_seal",
+        "bone": "Bone_CoilUpper",
+        "order": 44,
+        "pivot": [
+          0.5,
+          0.5
+        ],
+        "targetHeight": 140,
+        "restAngle": 0.0,
+        "offset": [
+          -8.0,
+          -4.0
+        ]
+      }
+    ],
+    "expressionSwaps": {
+      "head_normal": {
+        "category": "Face",
+        "entries": {
+          "Normal": "head_normal",
+          "Hit": "head_hit"
+        }
+      }
+    },
+    "mountSeat": {
+      "bone": "Bone_Seat",
+      "riderScale": 0.82,
+      "riderSortingOrder": 70,
+      "riderOffset": [
+        0.0,
+        0.0
+      ],
+      "riderLegFrontAngle": 24.0,
+      "riderLegBackAngle": 18.0
+    }
+  },
+  "partAssets": [
+    {
+      "id": "back_aura",
+      "file": "parts/back_aura.png",
+      "width": 403,
+      "height": 361,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "sha256": "7f8c0a56876b429dc5e29d55c9b972b75a5a07d81f9090ba31f447c3aead9d16"
+    },
+    {
+      "id": "cloud_base",
+      "file": "parts/cloud_base.png",
+      "width": 390,
+      "height": 198,
+      "pivot": [
+        0.5,
+        0.44
+      ],
+      "sha256": "4dd3674cfe53759fae5d8f5acfc624f415896518ae46886a813eba358258834a"
+    },
+    {
+      "id": "coil_lower",
+      "file": "parts/coil_lower.png",
+      "width": 309,
+      "height": 235,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "sha256": "a55a23a1c28bede298d49df91579879de227cb263268a88b4a838eb6235a7864"
+    },
+    {
+      "id": "coil_upper",
+      "file": "parts/coil_upper.png",
+      "width": 227,
+      "height": 225,
+      "pivot": [
+        0.48,
+        0.42
+      ],
+      "sha256": "2e78bf54415103a20e20ef9de80e1cd0e6e8e764bd5e44408545a078550845f1"
+    },
+    {
+      "id": "collar_ribbon",
+      "file": "parts/collar_ribbon.png",
+      "width": 179,
+      "height": 146,
+      "pivot": [
+        0.5,
+        0.65
+      ],
+      "sha256": "eea8696028508f0fd4120cb48bc7d6fbc7568356d93c4dffe6b75c8cd910353d"
+    },
+    {
+      "id": "head_hit",
+      "file": "parts/head_hit.png",
+      "width": 400,
+      "height": 355,
+      "pivot": [
+        0.46,
+        0.22
+      ],
+      "sha256": "778f8033c664d980efe292a84d3d923e185f0eb32bc611613812fe84e40c49ff"
+    },
+    {
+      "id": "head_normal",
+      "file": "parts/head_normal.png",
+      "width": 394,
+      "height": 355,
+      "pivot": [
+        0.46,
+        0.22
+      ],
+      "sha256": "2fd5a6c7e15cb35ba790203d3edec4ebe037ebf9eb8aa0dc167b06b82feaaeee"
+    },
+    {
+      "id": "lotus_crown",
+      "file": "parts/lotus_crown.png",
+      "width": 388,
+      "height": 274,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "sha256": "8572d9c11c88f86e8a7b60e2e5acf8751218cbc0bfe6cac622022abb20202c47"
+    },
+    {
+      "id": "prop_cast_seal",
+      "file": "parts/prop_cast_seal.png",
+      "width": 151,
+      "height": 140,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "sha256": "f4f236d057f71eabebe7cd0d5e7effba8a2cd47ddad7f38a3da60a250760b194"
+    },
+    {
+      "id": "spirit_ribbon_left",
+      "file": "parts/spirit_ribbon_left.png",
+      "width": 332,
+      "height": 240,
+      "pivot": [
+        0.72,
+        0.52
+      ],
+      "sha256": "fe6b32cc3c229dfaeb77d753509ad9289967eb00229c013a12c793f1ca11ec56"
+    },
+    {
+      "id": "spirit_ribbon_right",
+      "file": "parts/spirit_ribbon_right.png",
+      "width": 412,
+      "height": 308,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "sha256": "22015831e057ad5c5974c13f9e5af506e640ed3ea3e1490c30f95a73fe355d00"
+    },
+    {
+      "id": "tail_tip",
+      "file": "parts/tail_tip.png",
+      "width": 200,
+      "height": 210,
+      "pivot": [
+        0.8,
+        0.42
+      ],
+      "sha256": "c95e33a405757e4ec2590f8cc384250b0d70a27377a9d586ea16bc7fb221074a"
+    }
+  ],
+  "clips": {
+    "idle": {
+      "fps": 30,
+      "durationSec": 1.4,
+      "loop": true,
+      "eventName": "",
+      "eventTimeSec": -1.0,
+      "expression": "Normal",
+      "keyframes": [
+        {
+          "t": 0.0,
+          "pelvisPos": [
+            0,
+            0
+          ],
+          "rot": {
+            "Bone_Cloud": 0,
+            "Bone_CoilLower": 0,
+            "Bone_TailTip": 0,
+            "Bone_CoilUpper": 0,
+            "Bone_RibbonBack": 0,
+            "Bone_Collar": 0,
+            "Bone_Head": 0,
+            "Bone_CastSeal": 0
+          }
+        },
+        {
+          "t": 0.35,
+          "pelvisPos": [
+            0,
+            14
+          ],
+          "rot": {
+            "Bone_Cloud": -2.0,
+            "Bone_CoilLower": -4.0,
+            "Bone_TailTip": 14.0,
+            "Bone_CoilUpper": 5.5,
+            "Bone_RibbonBack": -10.0,
+            "Bone_Collar": -2.5,
+            "Bone_Head": -6.0,
+            "Bone_CastSeal": 12.0
+          }
+        },
+        {
+          "t": 0.7,
+          "pelvisPos": [
+            0,
+            22
+          ],
+          "rot": {
+            "Bone_Cloud": 0.0,
+            "Bone_CoilLower": -6.0,
+            "Bone_TailTip": -14.0,
+            "Bone_CoilUpper": 7.5,
+            "Bone_RibbonBack": 10.0,
+            "Bone_Collar": -3.5,
+            "Bone_Head": -8.0,
+            "Bone_CastSeal": 22.0
+          }
+        },
+        {
+          "t": 1.05,
+          "pelvisPos": [
+            0,
+            10
+          ],
+          "rot": {
+            "Bone_Cloud": 2.0,
+            "Bone_CoilLower": 3.5,
+            "Bone_TailTip": 9.0,
+            "Bone_CoilUpper": -3.5,
+            "Bone_RibbonBack": -6.0,
+            "Bone_Collar": 1.5,
+            "Bone_Head": 3.0,
+            "Bone_CastSeal": 8.0
+          }
+        },
+        {
+          "t": 1.4,
+          "pelvisPos": [
+            0,
+            0
+          ],
+          "rot": {
+            "Bone_Cloud": 0,
+            "Bone_CoilLower": 0,
+            "Bone_TailTip": 0,
+            "Bone_CoilUpper": 0,
+            "Bone_RibbonBack": 0,
+            "Bone_Collar": 0,
+            "Bone_Head": 0,
+            "Bone_CastSeal": 0
+          }
+        }
+      ]
+    },
+    "run": {
+      "fps": 30,
+      "durationSec": 0.66,
+      "loop": true,
+      "eventName": "",
+      "eventTimeSec": -1.0,
+      "expression": "Normal",
+      "keyframes": [
+        {
+          "t": 0.0,
+          "pelvisPos": [
+            0,
+            10
+          ],
+          "rot": {
+            "Bone_Cloud": -4,
+            "Bone_CoilLower": -12,
+            "Bone_TailTip": 26,
+            "Bone_CoilUpper": 14,
+            "Bone_RibbonBack": -22,
+            "Bone_Collar": -8,
+            "Bone_Head": -12,
+            "Bone_CastSeal": 16
+          }
+        },
+        {
+          "t": 0.165,
+          "pelvisPos": [
+            0,
+            28
+          ],
+          "rot": {
+            "Bone_Cloud": 0,
+            "Bone_CoilLower": 10,
+            "Bone_TailTip": -20,
+            "Bone_CoilUpper": -8,
+            "Bone_RibbonBack": -14,
+            "Bone_Collar": -10,
+            "Bone_Head": 8,
+            "Bone_CastSeal": 26
+          }
+        },
+        {
+          "t": 0.33,
+          "pelvisPos": [
+            0,
+            10
+          ],
+          "rot": {
+            "Bone_Cloud": 4,
+            "Bone_CoilLower": 14,
+            "Bone_TailTip": -26,
+            "Bone_CoilUpper": -12,
+            "Bone_RibbonBack": 16,
+            "Bone_Collar": -6,
+            "Bone_Head": 12,
+            "Bone_CastSeal": 18
+          }
+        },
+        {
+          "t": 0.495,
+          "pelvisPos": [
+            0,
+            26
+          ],
+          "rot": {
+            "Bone_Cloud": 0,
+            "Bone_CoilLower": -8,
+            "Bone_TailTip": 18,
+            "Bone_CoilUpper": 10,
+            "Bone_RibbonBack": -16,
+            "Bone_Collar": -8,
+            "Bone_Head": -8,
+            "Bone_CastSeal": 10
+          }
+        },
+        {
+          "t": 0.66,
+          "pelvisPos": [
+            0,
+            10
+          ],
+          "rot": {
+            "Bone_Cloud": -4,
+            "Bone_CoilLower": -12,
+            "Bone_TailTip": 26,
+            "Bone_CoilUpper": 14,
+            "Bone_RibbonBack": -22,
+            "Bone_Collar": -8,
+            "Bone_Head": -12,
+            "Bone_CastSeal": 16
+          }
+        }
+      ]
+    }
+  }
+}

@@ -13,6 +13,7 @@ namespace MmorpgClient.World
     public sealed class Qdao2DSkeletalActorController : MonoBehaviour
     {
         private static readonly int HashSpeed = Animator.StringToHash("Speed");
+        private static readonly int HashRunSpeedMultiplier = Animator.StringToHash("RunSpeedMultiplier");
         private static readonly int HashIsMoving = Animator.StringToHash("IsMoving");
         private static readonly int HashTriggerAttack = Animator.StringToHash("TriggerAttack");
         private static readonly int HashTriggerCast = Animator.StringToHash("TriggerCast");
@@ -29,10 +30,22 @@ namespace MmorpgClient.World
         private Action _pendingCastRelease;
         private bool _facingEast = true;
         private bool _useHitExpression;
+        private bool _isMountedPose;
+        private float _mountedLegFrontAngle = 34f;
+        private float _mountedLegBackAngle = 26f;
+        private float _mountedKneeAngle = -56f;
+        private Transform _boneLegFront;
+        private Transform _boneLegBack;
+        private Transform _boneLegFrontKnee;
+        private Transform _boneLegBackKnee;
+        private bool _legBonesResolved;
+        private bool _runSpeedParamChecked;
+        private bool _hasRunSpeedParam;
 
         public bool FacingEast => _facingEast;
         public Animator RigAnimator => _animator;
         public bool IsHitExpression => _useHitExpression;
+        public bool IsMountedPose => _isMountedPose;
 
         public void ConfigureBindings(
             Animator animator,
@@ -58,12 +71,38 @@ namespace MmorpgClient.World
             _rigFlipRoot.localScale = scale;
         }
 
+        /// <summary>按大世界移速换算 Run 状态播放倍率（9 u/s ≈ 1.09x，天墉城 18 u/s ≈ 1.43x，避免高速移速滑步）。</summary>
+        public static float ResolveRunSpeedMultiplier(float planarSpeed, float moveThreshold = 0.05f)
+        {
+            if (planarSpeed <= moveThreshold) return 1f;
+            return Mathf.Clamp(0.75f + (planarSpeed / 12f) * 0.45f, 0.90f, 1.55f);
+        }
+
         public void SetMoveSpeed(float planarSpeed)
         {
             if (_animator == null) return;
             float clamped = Mathf.Max(0f, planarSpeed);
             _animator.SetFloat(HashSpeed, clamped);
             _animator.SetBool(HashIsMoving, clamped > _moveThreshold);
+            if (HasRunSpeedMultiplierParameter())
+                _animator.SetFloat(HashRunSpeedMultiplier, ResolveRunSpeedMultiplier(clamped, _moveThreshold));
+        }
+
+        private bool HasRunSpeedMultiplierParameter()
+        {
+            if (_runSpeedParamChecked) return _hasRunSpeedParam;
+            if (_animator == null || !_animator.isInitialized || _animator.runtimeAnimatorController == null) return false;
+            _runSpeedParamChecked = true;
+            var parameters = _animator.parameters;
+            for (int i = 0; i < parameters.Length; i++)
+            {
+                if (parameters[i].nameHash == HashRunSpeedMultiplier)
+                {
+                    _hasRunSpeedParam = true;
+                    break;
+                }
+            }
+            return _hasRunSpeedParam;
         }
 
         public void SetPlaybackSpeed(float tempoMultiplier)
@@ -128,10 +167,43 @@ namespace MmorpgClient.World
             ApplyExpressionSprite();
         }
 
+        /// <summary>切换骑乘收腿坐姿（挂到坐骑 Bone_Seat 后调用，使双腿自然屈膝贴合马镫而不凌空迈步）。</summary>
+        public void SetMountedPose(bool mounted, float legFrontAngle = 34f, float legBackAngle = 26f, float kneeAngle = -56f)
+        {
+            _isMountedPose = mounted;
+            _mountedLegFrontAngle = legFrontAngle;
+            _mountedLegBackAngle = legBackAngle;
+            _mountedKneeAngle = kneeAngle;
+            if (mounted && !_legBonesResolved)
+            {
+                _legBonesResolved = true;
+                var searchRoot = _rigFlipRoot != null ? _rigFlipRoot : transform;
+                foreach (var tf in searchRoot.GetComponentsInChildren<Transform>(true))
+                {
+                    if (tf.name == "Bone_LegFront") _boneLegFront = tf;
+                    else if (tf.name == "Bone_LegBack") _boneLegBack = tf;
+                    else if (tf.name == "Bone_LegFrontKnee") _boneLegFrontKnee = tf;
+                    else if (tf.name == "Bone_LegBackKnee") _boneLegBackKnee = tf;
+                }
+            }
+            else if (!mounted)
+            {
+                if (_boneLegFrontKnee != null) _boneLegFrontKnee.localRotation = Quaternion.identity;
+                if (_boneLegBackKnee != null) _boneLegBackKnee.localRotation = Quaternion.identity;
+            }
+        }
+
         private void LateUpdate()
         {
             // 确保与同节点 SpriteResolver 共存时，受击换脸在 30fps/60fps 下均稳定生效不被覆盖
             ApplyExpressionSprite();
+            if (_isMountedPose)
+            {
+                if (_boneLegFront != null) _boneLegFront.localRotation = Quaternion.Euler(0f, 0f, _mountedLegFrontAngle);
+                if (_boneLegBack != null) _boneLegBack.localRotation = Quaternion.Euler(0f, 0f, _mountedLegBackAngle);
+                if (_boneLegFrontKnee != null) _boneLegFrontKnee.localRotation = Quaternion.Euler(0f, 0f, _mountedKneeAngle);
+                if (_boneLegBackKnee != null) _boneLegBackKnee.localRotation = Quaternion.Euler(0f, 0f, _mountedKneeAngle);
+            }
         }
 
         private void ApplyExpressionSprite()
