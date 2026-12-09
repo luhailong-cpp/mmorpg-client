@@ -1,0 +1,1391 @@
+{
+  "schemaVersion": 2,
+  "deliveryStatus": "formal_runtime_tiles",
+  "hasAlpha": false,
+  "key": "waterfall-town",
+  "sceneId": 34,
+  "revision": "pc01000-map01-native-20261204",
+  "appearance": "spring",
+  "resourceRoot": "World/QdaoMaps20261102/waterfall-town/pc01000-map01-native-20261204/spring/014d995990f2cbd3d09fec3bd9de44553455dad1e2cc2e2a58653c8f1369e3f3/",
+  "layoutSha256": "014d995990f2cbd3d09fec3bd9de44553455dad1e2cc2e2a58653c8f1369e3f3",
+  "columns": 10,
+  "rows": 7,
+  "tilePixels": 1024,
+  "worldRect": {
+    "x": 0.0,
+    "y": 0.0,
+    "width": 320.0,
+    "height": 224.0
+  },
+  "effectiveWorldRect": {
+    "x": 0.0,
+    "y": 31.40625,
+    "width": 312.5,
+    "height": 192.59375
+  },
+  "imageRect": {
+    "x": 0,
+    "y": 0,
+    "width": 10000,
+    "height": 6163
+  },
+  "referenceWidth": 10000,
+  "referenceHeight": 6163,
+  "sourceKind": "multi_source_derived_canvas",
+  "derivedCanvasSource": {
+    "artMasterPath": "designs/pc01000-selected-20261128/artwork/spring-2.png",
+    "artMasterSha256": "dbbf03bad4d628474c7c5191d69db5a2ea324d2b268befe499306a313f406376",
+    "artMasterWidth": 10000,
+    "artMasterHeight": 6163,
+    "scaledMasterPath": "designs/pc01000-selected-20261128/artwork/spring-2.png",
+    "scaledMasterSha256": "dbbf03bad4d628474c7c5191d69db5a2ea324d2b268befe499306a313f406376",
+    "scaledMasterWidth": 10000,
+    "scaledMasterHeight": 6163,
+    "generationRecords": [
+      {
+        "recordPath": "designs/pc01000-selected-20261128/provenance/native/map01/neutral-hd.native.png.generation.json",
+        "nativeSha256": "459b8566f007621647218ea9250ebd21d85fb96cd2048d5795b11a6831cbde70",
+        "nativeWidth": 3648,
+        "nativeHeight": 2256
+      },
+      {
+        "recordPath": "designs/pc01000-selected-20261128/provenance/native/map01/spring-2.native.png.generation.json",
+        "nativeSha256": "5d3c783f651e7c70eba04fdc4e1301c281d08bb3483d6ccbb11f61f61eed24cb",
+        "nativeWidth": 3648,
+        "nativeHeight": 2256
+      }
+    ]
+  },
+  "tiles": [
+    {
+      "row": 1,
+      "column": 1,
+      "resourcePath": "World/QdaoMaps20261102/waterfall-town/pc01000-map01-native-20261204/spring/014d995990f2cbd3d09fec3bd9de44553455dad1e2cc2e2a58653c8f1369e3f3/tiles/r01_c01",
+      "sha256": "7f036c2e370ff924f9e8d9fb0a875f73fe00e47308f29d6fad4fd24d54c021c3",
+      "bytes": 1519994,
+      "derivedFrom": {
+        "masterSha256": "dbbf03bad4d628474c7c5191d69db5a2ea324d2b268befe499306a313f406376",
+        "operation": "lossless-1024-rgb-slice-from-10000x6163-master-with-clamped-edge-padding",
+        "sourcePixelRect": {
+          "x": 0,
+          "y": 0,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 1,
+      "column": 2,
+      "resourcePath": "World/QdaoMaps20261102/waterfall-town/pc01000-map01-native-20261204/spring/014d995990f2cbd3d09fec3bd9de44553455dad1e2cc2e2a58653c8f1369e3f3/tiles/r01_c02",
+      "sha256": "ed74ece0828f6af425f0f87531de4e15b6e216cd337353b44c53b801bb2d5d94",
+      "bytes": 1515694,
+      "derivedFrom": {
+        "masterSha256": "dbbf03bad4d628474c7c5191d69db5a2ea324d2b268befe499306a313f406376",
+        "operation": "lossless-1024-rgb-slice-from-10000x6163-master-with-clamped-edge-padding",
+        "sourcePixelRect": {
+          "x": 1024,
+          "y": 0,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 1,
+      "column": 3,
+      "resourcePath": "World/QdaoMaps20261102/waterfall-town/pc01000-map01-native-20261204/spring/014d995990f2cbd3d09fec3bd9de44553455dad1e2cc2e2a58653c8f1369e3f3/tiles/r01_c03",
+      "sha256": "a7ceb5564c82a5369301c285213e654c30d8b3169244db217d48851cac565403",
+      "bytes": 1557274,
+      "derivedFrom": {
+        "masterSha256": "dbbf03bad4d628474c7c5191d69db5a2ea324d2b268befe499306a313f406376",
+        "operation": "lossless-1024-rgb-slice-from-10000x6163-master-with-clamped-edge-padding",
+        "sourcePixelRect": {
+          "x": 2048,
+          "y": 0,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 1,
+      "column": 4,
+      "resourcePath": "World/QdaoMaps20261102/waterfall-town/pc01000-map01-native-20261204/spring/014d995990f2cbd3d09fec3bd9de44553455dad1e2cc2e2a58653c8f1369e3f3/tiles/r01_c04",
+      "sha256": "6bcd47a3faa294ac93f9e189d3e40d154113018c77a944df6477cf0dc2f1917d",
+      "bytes": 1668395,
+      "derivedFrom": {
+        "masterSha256": "dbbf03bad4d628474c7c5191d69db5a2ea324d2b268befe499306a313f406376",
+        "operation": "lossless-1024-rgb-slice-from-10000x6163-master-with-clamped-edge-padding",
+        "sourcePixelRect": {
+          "x": 3072,
+          "y": 0,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 1,
+      "column": 5,
+      "resourcePath": "World/QdaoMaps20261102/waterfall-town/pc01000-map01-native-20261204/spring/014d995990f2cbd3d09fec3bd9de44553455dad1e2cc2e2a58653c8f1369e3f3/tiles/r01_c05",
+      "sha256": "ae75e5a78c2d2e4bab045c076954efb66197977018e94564fd623fb700d9f2c8",
+      "bytes": 1583112,
+      "derivedFrom": {
+        "masterSha256": "dbbf03bad4d628474c7c5191d69db5a2ea324d2b268befe499306a313f406376",
+        "operation": "lossless-1024-rgb-slice-from-10000x6163-master-with-clamped-edge-padding",
+        "sourcePixelRect": {
+          "x": 4096,
+          "y": 0,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 1,
+      "column": 6,
+      "resourcePath": "World/QdaoMaps20261102/waterfall-town/pc01000-map01-native-20261204/spring/014d995990f2cbd3d09fec3bd9de44553455dad1e2cc2e2a58653c8f1369e3f3/tiles/r01_c06",
+      "sha256": "7e53f3debda242986ea5009f626546bf458bbf961783c05f3cd7188219e99280",
+      "bytes": 1544338,
+      "derivedFrom": {
+        "masterSha256": "dbbf03bad4d628474c7c5191d69db5a2ea324d2b268befe499306a313f406376",
+        "operation": "lossless-1024-rgb-slice-from-10000x6163-master-with-clamped-edge-padding",
+        "sourcePixelRect": {
+          "x": 5120,
+          "y": 0,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 1,
+      "column": 7,
+      "resourcePath": "World/QdaoMaps20261102/waterfall-town/pc01000-map01-native-20261204/spring/014d995990f2cbd3d09fec3bd9de44553455dad1e2cc2e2a58653c8f1369e3f3/tiles/r01_c07",
+      "sha256": "9f7d8b09159dc645123ff9695d14b49f66623712714ebaace66b459d5a5431e6",
+      "bytes": 1468068,
+      "derivedFrom": {
+        "masterSha256": "dbbf03bad4d628474c7c5191d69db5a2ea324d2b268befe499306a313f406376",
+        "operation": "lossless-1024-rgb-slice-from-10000x6163-master-with-clamped-edge-padding",
+        "sourcePixelRect": {
+          "x": 6144,
+          "y": 0,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 1,
+      "column": 8,
+      "resourcePath": "World/QdaoMaps20261102/waterfall-town/pc01000-map01-native-20261204/spring/014d995990f2cbd3d09fec3bd9de44553455dad1e2cc2e2a58653c8f1369e3f3/tiles/r01_c08",
+      "sha256": "4d3c680092619268db46e56ae26bf64e447c640717dcecf475b967387cbc0539",
+      "bytes": 1542180,
+      "derivedFrom": {
+        "masterSha256": "dbbf03bad4d628474c7c5191d69db5a2ea324d2b268befe499306a313f406376",
+        "operation": "lossless-1024-rgb-slice-from-10000x6163-master-with-clamped-edge-padding",
+        "sourcePixelRect": {
+          "x": 7168,
+          "y": 0,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 1,
+      "column": 9,
+      "resourcePath": "World/QdaoMaps20261102/waterfall-town/pc01000-map01-native-20261204/spring/014d995990f2cbd3d09fec3bd9de44553455dad1e2cc2e2a58653c8f1369e3f3/tiles/r01_c09",
+      "sha256": "49f478d2a8102669eecd8efa9cfc299dbc6119e4c19e74b898d5aaff3a8ad15d",
+      "bytes": 1369576,
+      "derivedFrom": {
+        "masterSha256": "dbbf03bad4d628474c7c5191d69db5a2ea324d2b268befe499306a313f406376",
+        "operation": "lossless-1024-rgb-slice-from-10000x6163-master-with-clamped-edge-padding",
+        "sourcePixelRect": {
+          "x": 8192,
+          "y": 0,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 1,
+      "column": 10,
+      "resourcePath": "World/QdaoMaps20261102/waterfall-town/pc01000-map01-native-20261204/spring/014d995990f2cbd3d09fec3bd9de44553455dad1e2cc2e2a58653c8f1369e3f3/tiles/r01_c10",
+      "sha256": "ca27f6d6ad6d3605a1611038d620d263940e7cf6a6bda85d8d1d2dee2676aa3d",
+      "bytes": 1057388,
+      "derivedFrom": {
+        "masterSha256": "dbbf03bad4d628474c7c5191d69db5a2ea324d2b268befe499306a313f406376",
+        "operation": "lossless-1024-rgb-slice-from-10000x6163-master-with-clamped-edge-padding",
+        "sourcePixelRect": {
+          "x": 9216,
+          "y": 0,
+          "width": 784,
+          "height": 1024
+        },
+        "effectivePixels": 802816,
+        "paddingPixels": 245760
+      }
+    },
+    {
+      "row": 2,
+      "column": 1,
+      "resourcePath": "World/QdaoMaps20261102/waterfall-town/pc01000-map01-native-20261204/spring/014d995990f2cbd3d09fec3bd9de44553455dad1e2cc2e2a58653c8f1369e3f3/tiles/r02_c01",
+      "sha256": "6a4330236ff50f518f8d8a6cf75a80f0a9a987eb57c454f6eb023404500b1909",
+      "bytes": 1377582,
+      "derivedFrom": {
+        "masterSha256": "dbbf03bad4d628474c7c5191d69db5a2ea324d2b268befe499306a313f406376",
+        "operation": "lossless-1024-rgb-slice-from-10000x6163-master-with-clamped-edge-padding",
+        "sourcePixelRect": {
+          "x": 0,
+          "y": 1024,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 2,
+      "column": 2,
+      "resourcePath": "World/QdaoMaps20261102/waterfall-town/pc01000-map01-native-20261204/spring/014d995990f2cbd3d09fec3bd9de44553455dad1e2cc2e2a58653c8f1369e3f3/tiles/r02_c02",
+      "sha256": "fe28864c58e6cbeae533ce20e8490f477a1fda2800f1d416b0fb7c9198d2d72c",
+      "bytes": 1547564,
+      "derivedFrom": {
+        "masterSha256": "dbbf03bad4d628474c7c5191d69db5a2ea324d2b268befe499306a313f406376",
+        "operation": "lossless-1024-rgb-slice-from-10000x6163-master-with-clamped-edge-padding",
+        "sourcePixelRect": {
+          "x": 1024,
+          "y": 1024,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 2,
+      "column": 3,
+      "resourcePath": "World/QdaoMaps20261102/waterfall-town/pc01000-map01-native-20261204/spring/014d995990f2cbd3d09fec3bd9de44553455dad1e2cc2e2a58653c8f1369e3f3/tiles/r02_c03",
+      "sha256": "3133a110ef9cbb0d30a4c66cbbc8252654de732b6b810a90e61776ad24e33864",
+      "bytes": 1392449,
+      "derivedFrom": {
+        "masterSha256": "dbbf03bad4d628474c7c5191d69db5a2ea324d2b268befe499306a313f406376",
+        "operation": "lossless-1024-rgb-slice-from-10000x6163-master-with-clamped-edge-padding",
+        "sourcePixelRect": {
+          "x": 2048,
+          "y": 1024,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 2,
+      "column": 4,
+      "resourcePath": "World/QdaoMaps20261102/waterfall-town/pc01000-map01-native-20261204/spring/014d995990f2cbd3d09fec3bd9de44553455dad1e2cc2e2a58653c8f1369e3f3/tiles/r02_c04",
+      "sha256": "4ee44614cb628f874918d3e6ca0ec94fc969febd2672e1a1438914ed6bc2e100",
+      "bytes": 1605168,
+      "derivedFrom": {
+        "masterSha256": "dbbf03bad4d628474c7c5191d69db5a2ea324d2b268befe499306a313f406376",
+        "operation": "lossless-1024-rgb-slice-from-10000x6163-master-with-clamped-edge-padding",
+        "sourcePixelRect": {
+          "x": 3072,
+          "y": 1024,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 2,
+      "column": 5,
+      "resourcePath": "World/QdaoMaps20261102/waterfall-town/pc01000-map01-native-20261204/spring/014d995990f2cbd3d09fec3bd9de44553455dad1e2cc2e2a58653c8f1369e3f3/tiles/r02_c05",
+      "sha256": "463ceeb43c7cb812f29177a89566a555d0e9baf859722eae2add9e7e35fe92e0",
+      "bytes": 1556032,
+      "derivedFrom": {
+        "masterSha256": "dbbf03bad4d628474c7c5191d69db5a2ea324d2b268befe499306a313f406376",
+        "operation": "lossless-1024-rgb-slice-from-10000x6163-master-with-clamped-edge-padding",
+        "sourcePixelRect": {
+          "x": 4096,
+          "y": 1024,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 2,
+      "column": 6,
+      "resourcePath": "World/QdaoMaps20261102/waterfall-town/pc01000-map01-native-20261204/spring/014d995990f2cbd3d09fec3bd9de44553455dad1e2cc2e2a58653c8f1369e3f3/tiles/r02_c06",
+      "sha256": "e212d8cb307600ace42211b48bd8b7bcd81fc1649f9097aa41baeb34cd9b9cde",
+      "bytes": 1315537,
+      "derivedFrom": {
+        "masterSha256": "dbbf03bad4d628474c7c5191d69db5a2ea324d2b268befe499306a313f406376",
+        "operation": "lossless-1024-rgb-slice-from-10000x6163-master-with-clamped-edge-padding",
+        "sourcePixelRect": {
+          "x": 5120,
+          "y": 1024,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 2,
+      "column": 7,
+      "resourcePath": "World/QdaoMaps20261102/waterfall-town/pc01000-map01-native-20261204/spring/014d995990f2cbd3d09fec3bd9de44553455dad1e2cc2e2a58653c8f1369e3f3/tiles/r02_c07",
+      "sha256": "89b10896beb330abc8b8fa16d23f6ea21fa8a8d278a4f3c83081f89a6b586be4",
+      "bytes": 1560699,
+      "derivedFrom": {
+        "masterSha256": "dbbf03bad4d628474c7c5191d69db5a2ea324d2b268befe499306a313f406376",
+        "operation": "lossless-1024-rgb-slice-from-10000x6163-master-with-clamped-edge-padding",
+        "sourcePixelRect": {
+          "x": 6144,
+          "y": 1024,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 2,
+      "column": 8,
+      "resourcePath": "World/QdaoMaps20261102/waterfall-town/pc01000-map01-native-20261204/spring/014d995990f2cbd3d09fec3bd9de44553455dad1e2cc2e2a58653c8f1369e3f3/tiles/r02_c08",
+      "sha256": "58e1180babe1874d0b6d82e6b691bf8016d28c4a4aafb214f696d3028d549662",
+      "bytes": 1554582,
+      "derivedFrom": {
+        "masterSha256": "dbbf03bad4d628474c7c5191d69db5a2ea324d2b268befe499306a313f406376",
+        "operation": "lossless-1024-rgb-slice-from-10000x6163-master-with-clamped-edge-padding",
+        "sourcePixelRect": {
+          "x": 7168,
+          "y": 1024,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 2,
+      "column": 9,
+      "resourcePath": "World/QdaoMaps20261102/waterfall-town/pc01000-map01-native-20261204/spring/014d995990f2cbd3d09fec3bd9de44553455dad1e2cc2e2a58653c8f1369e3f3/tiles/r02_c09",
+      "sha256": "5d85db4853765bce9ea6429b82be7bcd84b688b02fc854cfc3e66c8fbbcb1af3",
+      "bytes": 1574464,
+      "derivedFrom": {
+        "masterSha256": "dbbf03bad4d628474c7c5191d69db5a2ea324d2b268befe499306a313f406376",
+        "operation": "lossless-1024-rgb-slice-from-10000x6163-master-with-clamped-edge-padding",
+        "sourcePixelRect": {
+          "x": 8192,
+          "y": 1024,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 2,
+      "column": 10,
+      "resourcePath": "World/QdaoMaps20261102/waterfall-town/pc01000-map01-native-20261204/spring/014d995990f2cbd3d09fec3bd9de44553455dad1e2cc2e2a58653c8f1369e3f3/tiles/r02_c10",
+      "sha256": "2a74059f40def5736e8712bd7ea46e828955df6d0714bcfc6528349b95a79cb5",
+      "bytes": 1225681,
+      "derivedFrom": {
+        "masterSha256": "dbbf03bad4d628474c7c5191d69db5a2ea324d2b268befe499306a313f406376",
+        "operation": "lossless-1024-rgb-slice-from-10000x6163-master-with-clamped-edge-padding",
+        "sourcePixelRect": {
+          "x": 9216,
+          "y": 1024,
+          "width": 784,
+          "height": 1024
+        },
+        "effectivePixels": 802816,
+        "paddingPixels": 245760
+      }
+    },
+    {
+      "row": 3,
+      "column": 1,
+      "resourcePath": "World/QdaoMaps20261102/waterfall-town/pc01000-map01-native-20261204/spring/014d995990f2cbd3d09fec3bd9de44553455dad1e2cc2e2a58653c8f1369e3f3/tiles/r03_c01",
+      "sha256": "951939c1383c450f4268be279234f250bd5170ee1b5541ca41ed74396f71afc9",
+      "bytes": 1303400,
+      "derivedFrom": {
+        "masterSha256": "dbbf03bad4d628474c7c5191d69db5a2ea324d2b268befe499306a313f406376",
+        "operation": "lossless-1024-rgb-slice-from-10000x6163-master-with-clamped-edge-padding",
+        "sourcePixelRect": {
+          "x": 0,
+          "y": 2048,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 3,
+      "column": 2,
+      "resourcePath": "World/QdaoMaps20261102/waterfall-town/pc01000-map01-native-20261204/spring/014d995990f2cbd3d09fec3bd9de44553455dad1e2cc2e2a58653c8f1369e3f3/tiles/r03_c02",
+      "sha256": "d4b01cc4d314e4a42647b847a1bdbc18df6bc2ef7800f1ad641b964280adf4db",
+      "bytes": 1395001,
+      "derivedFrom": {
+        "masterSha256": "dbbf03bad4d628474c7c5191d69db5a2ea324d2b268befe499306a313f406376",
+        "operation": "lossless-1024-rgb-slice-from-10000x6163-master-with-clamped-edge-padding",
+        "sourcePixelRect": {
+          "x": 1024,
+          "y": 2048,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 3,
+      "column": 3,
+      "resourcePath": "World/QdaoMaps20261102/waterfall-town/pc01000-map01-native-20261204/spring/014d995990f2cbd3d09fec3bd9de44553455dad1e2cc2e2a58653c8f1369e3f3/tiles/r03_c03",
+      "sha256": "15843caeaeb8478fb3f917b8ecace775d6d01596c2bdd39b794bb831578ac352",
+      "bytes": 1516554,
+      "derivedFrom": {
+        "masterSha256": "dbbf03bad4d628474c7c5191d69db5a2ea324d2b268befe499306a313f406376",
+        "operation": "lossless-1024-rgb-slice-from-10000x6163-master-with-clamped-edge-padding",
+        "sourcePixelRect": {
+          "x": 2048,
+          "y": 2048,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 3,
+      "column": 4,
+      "resourcePath": "World/QdaoMaps20261102/waterfall-town/pc01000-map01-native-20261204/spring/014d995990f2cbd3d09fec3bd9de44553455dad1e2cc2e2a58653c8f1369e3f3/tiles/r03_c04",
+      "sha256": "fe6bf493eb9f72cc55721433152eeb128c6bb90cf8619325cb23b856a61fca91",
+      "bytes": 1562192,
+      "derivedFrom": {
+        "masterSha256": "dbbf03bad4d628474c7c5191d69db5a2ea324d2b268befe499306a313f406376",
+        "operation": "lossless-1024-rgb-slice-from-10000x6163-master-with-clamped-edge-padding",
+        "sourcePixelRect": {
+          "x": 3072,
+          "y": 2048,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 3,
+      "column": 5,
+      "resourcePath": "World/QdaoMaps20261102/waterfall-town/pc01000-map01-native-20261204/spring/014d995990f2cbd3d09fec3bd9de44553455dad1e2cc2e2a58653c8f1369e3f3/tiles/r03_c05",
+      "sha256": "10e4e362fe8f124bb5421fd5285a68cb67331e06e1a87fdc082ea3469822ffcc",
+      "bytes": 1560365,
+      "derivedFrom": {
+        "masterSha256": "dbbf03bad4d628474c7c5191d69db5a2ea324d2b268befe499306a313f406376",
+        "operation": "lossless-1024-rgb-slice-from-10000x6163-master-with-clamped-edge-padding",
+        "sourcePixelRect": {
+          "x": 4096,
+          "y": 2048,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 3,
+      "column": 6,
+      "resourcePath": "World/QdaoMaps20261102/waterfall-town/pc01000-map01-native-20261204/spring/014d995990f2cbd3d09fec3bd9de44553455dad1e2cc2e2a58653c8f1369e3f3/tiles/r03_c06",
+      "sha256": "687cc7b0ac2e65552011f9536f8b480bb220782f1982d8e69ddd0611a3ec5d05",
+      "bytes": 1498736,
+      "derivedFrom": {
+        "masterSha256": "dbbf03bad4d628474c7c5191d69db5a2ea324d2b268befe499306a313f406376",
+        "operation": "lossless-1024-rgb-slice-from-10000x6163-master-with-clamped-edge-padding",
+        "sourcePixelRect": {
+          "x": 5120,
+          "y": 2048,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 3,
+      "column": 7,
+      "resourcePath": "World/QdaoMaps20261102/waterfall-town/pc01000-map01-native-20261204/spring/014d995990f2cbd3d09fec3bd9de44553455dad1e2cc2e2a58653c8f1369e3f3/tiles/r03_c07",
+      "sha256": "cb6be2ec6b251ee0eea6dc6dd69b2a249b7145276e2bf0dceb26e1b5ffd3fa3f",
+      "bytes": 1584075,
+      "derivedFrom": {
+        "masterSha256": "dbbf03bad4d628474c7c5191d69db5a2ea324d2b268befe499306a313f406376",
+        "operation": "lossless-1024-rgb-slice-from-10000x6163-master-with-clamped-edge-padding",
+        "sourcePixelRect": {
+          "x": 6144,
+          "y": 2048,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 3,
+      "column": 8,
+      "resourcePath": "World/QdaoMaps20261102/waterfall-town/pc01000-map01-native-20261204/spring/014d995990f2cbd3d09fec3bd9de44553455dad1e2cc2e2a58653c8f1369e3f3/tiles/r03_c08",
+      "sha256": "af2940cc55ae0ca4745d3d8005fdbc2568265720f59867a5d1244486b7b8e2f9",
+      "bytes": 1499487,
+      "derivedFrom": {
+        "masterSha256": "dbbf03bad4d628474c7c5191d69db5a2ea324d2b268befe499306a313f406376",
+        "operation": "lossless-1024-rgb-slice-from-10000x6163-master-with-clamped-edge-padding",
+        "sourcePixelRect": {
+          "x": 7168,
+          "y": 2048,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 3,
+      "column": 9,
+      "resourcePath": "World/QdaoMaps20261102/waterfall-town/pc01000-map01-native-20261204/spring/014d995990f2cbd3d09fec3bd9de44553455dad1e2cc2e2a58653c8f1369e3f3/tiles/r03_c09",
+      "sha256": "45b5c83bcc84a21dc7c898c48b55232c137947cddbfde5abd3065e6a8864a10f",
+      "bytes": 1641483,
+      "derivedFrom": {
+        "masterSha256": "dbbf03bad4d628474c7c5191d69db5a2ea324d2b268befe499306a313f406376",
+        "operation": "lossless-1024-rgb-slice-from-10000x6163-master-with-clamped-edge-padding",
+        "sourcePixelRect": {
+          "x": 8192,
+          "y": 2048,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 3,
+      "column": 10,
+      "resourcePath": "World/QdaoMaps20261102/waterfall-town/pc01000-map01-native-20261204/spring/014d995990f2cbd3d09fec3bd9de44553455dad1e2cc2e2a58653c8f1369e3f3/tiles/r03_c10",
+      "sha256": "8548fc7251a4ce510643d74f26394ba7fe762480b65b6be08b8511eb5acd165d",
+      "bytes": 1129655,
+      "derivedFrom": {
+        "masterSha256": "dbbf03bad4d628474c7c5191d69db5a2ea324d2b268befe499306a313f406376",
+        "operation": "lossless-1024-rgb-slice-from-10000x6163-master-with-clamped-edge-padding",
+        "sourcePixelRect": {
+          "x": 9216,
+          "y": 2048,
+          "width": 784,
+          "height": 1024
+        },
+        "effectivePixels": 802816,
+        "paddingPixels": 245760
+      }
+    },
+    {
+      "row": 4,
+      "column": 1,
+      "resourcePath": "World/QdaoMaps20261102/waterfall-town/pc01000-map01-native-20261204/spring/014d995990f2cbd3d09fec3bd9de44553455dad1e2cc2e2a58653c8f1369e3f3/tiles/r04_c01",
+      "sha256": "c7e6f1d6cd77d0d9154af61c2d740dfb3e1a616b4cb7e3752aed8beda1264d1b",
+      "bytes": 1460545,
+      "derivedFrom": {
+        "masterSha256": "dbbf03bad4d628474c7c5191d69db5a2ea324d2b268befe499306a313f406376",
+        "operation": "lossless-1024-rgb-slice-from-10000x6163-master-with-clamped-edge-padding",
+        "sourcePixelRect": {
+          "x": 0,
+          "y": 3072,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 4,
+      "column": 2,
+      "resourcePath": "World/QdaoMaps20261102/waterfall-town/pc01000-map01-native-20261204/spring/014d995990f2cbd3d09fec3bd9de44553455dad1e2cc2e2a58653c8f1369e3f3/tiles/r04_c02",
+      "sha256": "b3f806ed6e95a4b1b7409fe8b05b94e67e792457b80b41b873e83bcd664f543d",
+      "bytes": 1379758,
+      "derivedFrom": {
+        "masterSha256": "dbbf03bad4d628474c7c5191d69db5a2ea324d2b268befe499306a313f406376",
+        "operation": "lossless-1024-rgb-slice-from-10000x6163-master-with-clamped-edge-padding",
+        "sourcePixelRect": {
+          "x": 1024,
+          "y": 3072,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 4,
+      "column": 3,
+      "resourcePath": "World/QdaoMaps20261102/waterfall-town/pc01000-map01-native-20261204/spring/014d995990f2cbd3d09fec3bd9de44553455dad1e2cc2e2a58653c8f1369e3f3/tiles/r04_c03",
+      "sha256": "9272fa4da4c8598659fdffa5c2d3592a74c5cda0720b516ddff9b1a23c6c727a",
+      "bytes": 1458741,
+      "derivedFrom": {
+        "masterSha256": "dbbf03bad4d628474c7c5191d69db5a2ea324d2b268befe499306a313f406376",
+        "operation": "lossless-1024-rgb-slice-from-10000x6163-master-with-clamped-edge-padding",
+        "sourcePixelRect": {
+          "x": 2048,
+          "y": 3072,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 4,
+      "column": 4,
+      "resourcePath": "World/QdaoMaps20261102/waterfall-town/pc01000-map01-native-20261204/spring/014d995990f2cbd3d09fec3bd9de44553455dad1e2cc2e2a58653c8f1369e3f3/tiles/r04_c04",
+      "sha256": "d009cd9a84931cbf412063486a6c25f51d4e1866dfe4d57ffcb63db850d6ba13",
+      "bytes": 1501822,
+      "derivedFrom": {
+        "masterSha256": "dbbf03bad4d628474c7c5191d69db5a2ea324d2b268befe499306a313f406376",
+        "operation": "lossless-1024-rgb-slice-from-10000x6163-master-with-clamped-edge-padding",
+        "sourcePixelRect": {
+          "x": 3072,
+          "y": 3072,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 4,
+      "column": 5,
+      "resourcePath": "World/QdaoMaps20261102/waterfall-town/pc01000-map01-native-20261204/spring/014d995990f2cbd3d09fec3bd9de44553455dad1e2cc2e2a58653c8f1369e3f3/tiles/r04_c05",
+      "sha256": "21fdbb9d3ea3772b64583b2b4e07537a5d461a613c4958727d3e7945dd34b445",
+      "bytes": 1492783,
+      "derivedFrom": {
+        "masterSha256": "dbbf03bad4d628474c7c5191d69db5a2ea324d2b268befe499306a313f406376",
+        "operation": "lossless-1024-rgb-slice-from-10000x6163-master-with-clamped-edge-padding",
+        "sourcePixelRect": {
+          "x": 4096,
+          "y": 3072,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 4,
+      "column": 6,
+      "resourcePath": "World/QdaoMaps20261102/waterfall-town/pc01000-map01-native-20261204/spring/014d995990f2cbd3d09fec3bd9de44553455dad1e2cc2e2a58653c8f1369e3f3/tiles/r04_c06",
+      "sha256": "e5d69a2d35bd1fbf082a8db3689e1495625731a029eb8e1be4d2912bde12b49c",
+      "bytes": 1267098,
+      "derivedFrom": {
+        "masterSha256": "dbbf03bad4d628474c7c5191d69db5a2ea324d2b268befe499306a313f406376",
+        "operation": "lossless-1024-rgb-slice-from-10000x6163-master-with-clamped-edge-padding",
+        "sourcePixelRect": {
+          "x": 5120,
+          "y": 3072,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 4,
+      "column": 7,
+      "resourcePath": "World/QdaoMaps20261102/waterfall-town/pc01000-map01-native-20261204/spring/014d995990f2cbd3d09fec3bd9de44553455dad1e2cc2e2a58653c8f1369e3f3/tiles/r04_c07",
+      "sha256": "0d6a14bf0622e6abde78728a511b99c417a5bd4b82a93cfedb86e9353ce8d7ca",
+      "bytes": 1635027,
+      "derivedFrom": {
+        "masterSha256": "dbbf03bad4d628474c7c5191d69db5a2ea324d2b268befe499306a313f406376",
+        "operation": "lossless-1024-rgb-slice-from-10000x6163-master-with-clamped-edge-padding",
+        "sourcePixelRect": {
+          "x": 6144,
+          "y": 3072,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 4,
+      "column": 8,
+      "resourcePath": "World/QdaoMaps20261102/waterfall-town/pc01000-map01-native-20261204/spring/014d995990f2cbd3d09fec3bd9de44553455dad1e2cc2e2a58653c8f1369e3f3/tiles/r04_c08",
+      "sha256": "b6f74fb205d9ebff1845645931f4c1af391877d6a3bafba4eef1449b2d9018e6",
+      "bytes": 1404706,
+      "derivedFrom": {
+        "masterSha256": "dbbf03bad4d628474c7c5191d69db5a2ea324d2b268befe499306a313f406376",
+        "operation": "lossless-1024-rgb-slice-from-10000x6163-master-with-clamped-edge-padding",
+        "sourcePixelRect": {
+          "x": 7168,
+          "y": 3072,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 4,
+      "column": 9,
+      "resourcePath": "World/QdaoMaps20261102/waterfall-town/pc01000-map01-native-20261204/spring/014d995990f2cbd3d09fec3bd9de44553455dad1e2cc2e2a58653c8f1369e3f3/tiles/r04_c09",
+      "sha256": "0bf5747cc1213be43ed204d34306e0febac33585f85acaf3439421380963914b",
+      "bytes": 1315260,
+      "derivedFrom": {
+        "masterSha256": "dbbf03bad4d628474c7c5191d69db5a2ea324d2b268befe499306a313f406376",
+        "operation": "lossless-1024-rgb-slice-from-10000x6163-master-with-clamped-edge-padding",
+        "sourcePixelRect": {
+          "x": 8192,
+          "y": 3072,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 4,
+      "column": 10,
+      "resourcePath": "World/QdaoMaps20261102/waterfall-town/pc01000-map01-native-20261204/spring/014d995990f2cbd3d09fec3bd9de44553455dad1e2cc2e2a58653c8f1369e3f3/tiles/r04_c10",
+      "sha256": "ebe6ed6318a71f652df29d9255a43192b37a865b908a5d399cfbc4cdcce5d39e",
+      "bytes": 1076220,
+      "derivedFrom": {
+        "masterSha256": "dbbf03bad4d628474c7c5191d69db5a2ea324d2b268befe499306a313f406376",
+        "operation": "lossless-1024-rgb-slice-from-10000x6163-master-with-clamped-edge-padding",
+        "sourcePixelRect": {
+          "x": 9216,
+          "y": 3072,
+          "width": 784,
+          "height": 1024
+        },
+        "effectivePixels": 802816,
+        "paddingPixels": 245760
+      }
+    },
+    {
+      "row": 5,
+      "column": 1,
+      "resourcePath": "World/QdaoMaps20261102/waterfall-town/pc01000-map01-native-20261204/spring/014d995990f2cbd3d09fec3bd9de44553455dad1e2cc2e2a58653c8f1369e3f3/tiles/r05_c01",
+      "sha256": "a5b19ac30d356c70eeab21f90657218490c6970dfd94c39a0f581ad3f028e258",
+      "bytes": 1370335,
+      "derivedFrom": {
+        "masterSha256": "dbbf03bad4d628474c7c5191d69db5a2ea324d2b268befe499306a313f406376",
+        "operation": "lossless-1024-rgb-slice-from-10000x6163-master-with-clamped-edge-padding",
+        "sourcePixelRect": {
+          "x": 0,
+          "y": 4096,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 5,
+      "column": 2,
+      "resourcePath": "World/QdaoMaps20261102/waterfall-town/pc01000-map01-native-20261204/spring/014d995990f2cbd3d09fec3bd9de44553455dad1e2cc2e2a58653c8f1369e3f3/tiles/r05_c02",
+      "sha256": "1a77985e419f3d97a537ff3b691ac288c7810abaea7dbfa86203470dd0133a5e",
+      "bytes": 1351928,
+      "derivedFrom": {
+        "masterSha256": "dbbf03bad4d628474c7c5191d69db5a2ea324d2b268befe499306a313f406376",
+        "operation": "lossless-1024-rgb-slice-from-10000x6163-master-with-clamped-edge-padding",
+        "sourcePixelRect": {
+          "x": 1024,
+          "y": 4096,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 5,
+      "column": 3,
+      "resourcePath": "World/QdaoMaps20261102/waterfall-town/pc01000-map01-native-20261204/spring/014d995990f2cbd3d09fec3bd9de44553455dad1e2cc2e2a58653c8f1369e3f3/tiles/r05_c03",
+      "sha256": "b316903ae4f2c510c884172ed02a78bce3b236aa6b3f5dee0f1e4a195bb5b005",
+      "bytes": 1536192,
+      "derivedFrom": {
+        "masterSha256": "dbbf03bad4d628474c7c5191d69db5a2ea324d2b268befe499306a313f406376",
+        "operation": "lossless-1024-rgb-slice-from-10000x6163-master-with-clamped-edge-padding",
+        "sourcePixelRect": {
+          "x": 2048,
+          "y": 4096,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 5,
+      "column": 4,
+      "resourcePath": "World/QdaoMaps20261102/waterfall-town/pc01000-map01-native-20261204/spring/014d995990f2cbd3d09fec3bd9de44553455dad1e2cc2e2a58653c8f1369e3f3/tiles/r05_c04",
+      "sha256": "addc3d6d3872f9b0a6fe1343a3fefb22c3ed87977bbb66231481cb4895616d67",
+      "bytes": 1239131,
+      "derivedFrom": {
+        "masterSha256": "dbbf03bad4d628474c7c5191d69db5a2ea324d2b268befe499306a313f406376",
+        "operation": "lossless-1024-rgb-slice-from-10000x6163-master-with-clamped-edge-padding",
+        "sourcePixelRect": {
+          "x": 3072,
+          "y": 4096,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 5,
+      "column": 5,
+      "resourcePath": "World/QdaoMaps20261102/waterfall-town/pc01000-map01-native-20261204/spring/014d995990f2cbd3d09fec3bd9de44553455dad1e2cc2e2a58653c8f1369e3f3/tiles/r05_c05",
+      "sha256": "bce950b9786094435cbfb0ad672f34237de8c808b5b60cbc5ca2bea2ea0274e1",
+      "bytes": 1449072,
+      "derivedFrom": {
+        "masterSha256": "dbbf03bad4d628474c7c5191d69db5a2ea324d2b268befe499306a313f406376",
+        "operation": "lossless-1024-rgb-slice-from-10000x6163-master-with-clamped-edge-padding",
+        "sourcePixelRect": {
+          "x": 4096,
+          "y": 4096,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 5,
+      "column": 6,
+      "resourcePath": "World/QdaoMaps20261102/waterfall-town/pc01000-map01-native-20261204/spring/014d995990f2cbd3d09fec3bd9de44553455dad1e2cc2e2a58653c8f1369e3f3/tiles/r05_c06",
+      "sha256": "11682e2f5ce529b67d7a4220e04f77c48e649256e3a902896504ebdfd509984c",
+      "bytes": 1340059,
+      "derivedFrom": {
+        "masterSha256": "dbbf03bad4d628474c7c5191d69db5a2ea324d2b268befe499306a313f406376",
+        "operation": "lossless-1024-rgb-slice-from-10000x6163-master-with-clamped-edge-padding",
+        "sourcePixelRect": {
+          "x": 5120,
+          "y": 4096,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 5,
+      "column": 7,
+      "resourcePath": "World/QdaoMaps20261102/waterfall-town/pc01000-map01-native-20261204/spring/014d995990f2cbd3d09fec3bd9de44553455dad1e2cc2e2a58653c8f1369e3f3/tiles/r05_c07",
+      "sha256": "123de67b8e89379c51b374a0b174fd3d86db689300c86b9c8d8c5a89672839f8",
+      "bytes": 1458107,
+      "derivedFrom": {
+        "masterSha256": "dbbf03bad4d628474c7c5191d69db5a2ea324d2b268befe499306a313f406376",
+        "operation": "lossless-1024-rgb-slice-from-10000x6163-master-with-clamped-edge-padding",
+        "sourcePixelRect": {
+          "x": 6144,
+          "y": 4096,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 5,
+      "column": 8,
+      "resourcePath": "World/QdaoMaps20261102/waterfall-town/pc01000-map01-native-20261204/spring/014d995990f2cbd3d09fec3bd9de44553455dad1e2cc2e2a58653c8f1369e3f3/tiles/r05_c08",
+      "sha256": "e4ff1d9887264acd1ca3534179ab9087be4fbb6e208f6b09d483e8a912f6d35e",
+      "bytes": 1624006,
+      "derivedFrom": {
+        "masterSha256": "dbbf03bad4d628474c7c5191d69db5a2ea324d2b268befe499306a313f406376",
+        "operation": "lossless-1024-rgb-slice-from-10000x6163-master-with-clamped-edge-padding",
+        "sourcePixelRect": {
+          "x": 7168,
+          "y": 4096,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 5,
+      "column": 9,
+      "resourcePath": "World/QdaoMaps20261102/waterfall-town/pc01000-map01-native-20261204/spring/014d995990f2cbd3d09fec3bd9de44553455dad1e2cc2e2a58653c8f1369e3f3/tiles/r05_c09",
+      "sha256": "d224a8af395d3cbdc5b3baba00b487f33be094893a38bcb778b4e599726af59f",
+      "bytes": 1190954,
+      "derivedFrom": {
+        "masterSha256": "dbbf03bad4d628474c7c5191d69db5a2ea324d2b268befe499306a313f406376",
+        "operation": "lossless-1024-rgb-slice-from-10000x6163-master-with-clamped-edge-padding",
+        "sourcePixelRect": {
+          "x": 8192,
+          "y": 4096,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 5,
+      "column": 10,
+      "resourcePath": "World/QdaoMaps20261102/waterfall-town/pc01000-map01-native-20261204/spring/014d995990f2cbd3d09fec3bd9de44553455dad1e2cc2e2a58653c8f1369e3f3/tiles/r05_c10",
+      "sha256": "13f3fc10b3db0c81d7fba695dcd84e9d92cae9ec283e7dd6fa53776ac9e1510c",
+      "bytes": 1352095,
+      "derivedFrom": {
+        "masterSha256": "dbbf03bad4d628474c7c5191d69db5a2ea324d2b268befe499306a313f406376",
+        "operation": "lossless-1024-rgb-slice-from-10000x6163-master-with-clamped-edge-padding",
+        "sourcePixelRect": {
+          "x": 9216,
+          "y": 4096,
+          "width": 784,
+          "height": 1024
+        },
+        "effectivePixels": 802816,
+        "paddingPixels": 245760
+      }
+    },
+    {
+      "row": 6,
+      "column": 1,
+      "resourcePath": "World/QdaoMaps20261102/waterfall-town/pc01000-map01-native-20261204/spring/014d995990f2cbd3d09fec3bd9de44553455dad1e2cc2e2a58653c8f1369e3f3/tiles/r06_c01",
+      "sha256": "5585850b3adec67168e97185077854fb91942d9ac9184304dce94de167bf6952",
+      "bytes": 1507634,
+      "derivedFrom": {
+        "masterSha256": "dbbf03bad4d628474c7c5191d69db5a2ea324d2b268befe499306a313f406376",
+        "operation": "lossless-1024-rgb-slice-from-10000x6163-master-with-clamped-edge-padding",
+        "sourcePixelRect": {
+          "x": 0,
+          "y": 5120,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 6,
+      "column": 2,
+      "resourcePath": "World/QdaoMaps20261102/waterfall-town/pc01000-map01-native-20261204/spring/014d995990f2cbd3d09fec3bd9de44553455dad1e2cc2e2a58653c8f1369e3f3/tiles/r06_c02",
+      "sha256": "2e014e86df4d46a1adae28d41c98943b8c6f9328a0418de7ffc77ce5cdcb9bda",
+      "bytes": 1512692,
+      "derivedFrom": {
+        "masterSha256": "dbbf03bad4d628474c7c5191d69db5a2ea324d2b268befe499306a313f406376",
+        "operation": "lossless-1024-rgb-slice-from-10000x6163-master-with-clamped-edge-padding",
+        "sourcePixelRect": {
+          "x": 1024,
+          "y": 5120,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 6,
+      "column": 3,
+      "resourcePath": "World/QdaoMaps20261102/waterfall-town/pc01000-map01-native-20261204/spring/014d995990f2cbd3d09fec3bd9de44553455dad1e2cc2e2a58653c8f1369e3f3/tiles/r06_c03",
+      "sha256": "db1094d6461b1442058a872cff2dc8adbd535eb7347a71e6c44affc2df706f2b",
+      "bytes": 1394476,
+      "derivedFrom": {
+        "masterSha256": "dbbf03bad4d628474c7c5191d69db5a2ea324d2b268befe499306a313f406376",
+        "operation": "lossless-1024-rgb-slice-from-10000x6163-master-with-clamped-edge-padding",
+        "sourcePixelRect": {
+          "x": 2048,
+          "y": 5120,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 6,
+      "column": 4,
+      "resourcePath": "World/QdaoMaps20261102/waterfall-town/pc01000-map01-native-20261204/spring/014d995990f2cbd3d09fec3bd9de44553455dad1e2cc2e2a58653c8f1369e3f3/tiles/r06_c04",
+      "sha256": "e0080ebf9ad98bc70a3e4b4be983ce9312ea936c357fc47e040750bd9969e1f6",
+      "bytes": 1453180,
+      "derivedFrom": {
+        "masterSha256": "dbbf03bad4d628474c7c5191d69db5a2ea324d2b268befe499306a313f406376",
+        "operation": "lossless-1024-rgb-slice-from-10000x6163-master-with-clamped-edge-padding",
+        "sourcePixelRect": {
+          "x": 3072,
+          "y": 5120,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 6,
+      "column": 5,
+      "resourcePath": "World/QdaoMaps20261102/waterfall-town/pc01000-map01-native-20261204/spring/014d995990f2cbd3d09fec3bd9de44553455dad1e2cc2e2a58653c8f1369e3f3/tiles/r06_c05",
+      "sha256": "859180f38a77f3f3af75ef126f385327006424843817ee261d603fda59f73b3f",
+      "bytes": 1494381,
+      "derivedFrom": {
+        "masterSha256": "dbbf03bad4d628474c7c5191d69db5a2ea324d2b268befe499306a313f406376",
+        "operation": "lossless-1024-rgb-slice-from-10000x6163-master-with-clamped-edge-padding",
+        "sourcePixelRect": {
+          "x": 4096,
+          "y": 5120,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 6,
+      "column": 6,
+      "resourcePath": "World/QdaoMaps20261102/waterfall-town/pc01000-map01-native-20261204/spring/014d995990f2cbd3d09fec3bd9de44553455dad1e2cc2e2a58653c8f1369e3f3/tiles/r06_c06",
+      "sha256": "2893e26fa009fa1a041e8e478f144db157c5d2bebc9f23522757ff459481ec1b",
+      "bytes": 1420060,
+      "derivedFrom": {
+        "masterSha256": "dbbf03bad4d628474c7c5191d69db5a2ea324d2b268befe499306a313f406376",
+        "operation": "lossless-1024-rgb-slice-from-10000x6163-master-with-clamped-edge-padding",
+        "sourcePixelRect": {
+          "x": 5120,
+          "y": 5120,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 6,
+      "column": 7,
+      "resourcePath": "World/QdaoMaps20261102/waterfall-town/pc01000-map01-native-20261204/spring/014d995990f2cbd3d09fec3bd9de44553455dad1e2cc2e2a58653c8f1369e3f3/tiles/r06_c07",
+      "sha256": "1cc244129a3b098780e396649f80f56f5d8bc30bb3f0bc708bd6e91a08ceabf4",
+      "bytes": 1521320,
+      "derivedFrom": {
+        "masterSha256": "dbbf03bad4d628474c7c5191d69db5a2ea324d2b268befe499306a313f406376",
+        "operation": "lossless-1024-rgb-slice-from-10000x6163-master-with-clamped-edge-padding",
+        "sourcePixelRect": {
+          "x": 6144,
+          "y": 5120,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 6,
+      "column": 8,
+      "resourcePath": "World/QdaoMaps20261102/waterfall-town/pc01000-map01-native-20261204/spring/014d995990f2cbd3d09fec3bd9de44553455dad1e2cc2e2a58653c8f1369e3f3/tiles/r06_c08",
+      "sha256": "0c94c5ca22902d92f2cc21d817fefe298881fe8ed42c9b8b13cd18d90bfa4399",
+      "bytes": 1422517,
+      "derivedFrom": {
+        "masterSha256": "dbbf03bad4d628474c7c5191d69db5a2ea324d2b268befe499306a313f406376",
+        "operation": "lossless-1024-rgb-slice-from-10000x6163-master-with-clamped-edge-padding",
+        "sourcePixelRect": {
+          "x": 7168,
+          "y": 5120,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 6,
+      "column": 9,
+      "resourcePath": "World/QdaoMaps20261102/waterfall-town/pc01000-map01-native-20261204/spring/014d995990f2cbd3d09fec3bd9de44553455dad1e2cc2e2a58653c8f1369e3f3/tiles/r06_c09",
+      "sha256": "e0cbb5b933a05066a0d5cd84e947770a5a7575a43ec975f0a0734b259b34824b",
+      "bytes": 1416539,
+      "derivedFrom": {
+        "masterSha256": "dbbf03bad4d628474c7c5191d69db5a2ea324d2b268befe499306a313f406376",
+        "operation": "lossless-1024-rgb-slice-from-10000x6163-master-with-clamped-edge-padding",
+        "sourcePixelRect": {
+          "x": 8192,
+          "y": 5120,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 6,
+      "column": 10,
+      "resourcePath": "World/QdaoMaps20261102/waterfall-town/pc01000-map01-native-20261204/spring/014d995990f2cbd3d09fec3bd9de44553455dad1e2cc2e2a58653c8f1369e3f3/tiles/r06_c10",
+      "sha256": "1c0b577b81c6924735d26ca78cc626f4d4d66510217d348fd8a1fb88004c2819",
+      "bytes": 872766,
+      "derivedFrom": {
+        "masterSha256": "dbbf03bad4d628474c7c5191d69db5a2ea324d2b268befe499306a313f406376",
+        "operation": "lossless-1024-rgb-slice-from-10000x6163-master-with-clamped-edge-padding",
+        "sourcePixelRect": {
+          "x": 9216,
+          "y": 5120,
+          "width": 784,
+          "height": 1024
+        },
+        "effectivePixels": 802816,
+        "paddingPixels": 245760
+      }
+    },
+    {
+      "row": 7,
+      "column": 1,
+      "resourcePath": "World/QdaoMaps20261102/waterfall-town/pc01000-map01-native-20261204/spring/014d995990f2cbd3d09fec3bd9de44553455dad1e2cc2e2a58653c8f1369e3f3/tiles/r07_c01",
+      "sha256": "0d8f005ef92524dde765e4934b1891821a0d7e1b8b45632b77cd82b25b827e83",
+      "bytes": 37578,
+      "derivedFrom": {
+        "masterSha256": "dbbf03bad4d628474c7c5191d69db5a2ea324d2b268befe499306a313f406376",
+        "operation": "lossless-1024-rgb-slice-from-10000x6163-master-with-clamped-edge-padding",
+        "sourcePixelRect": {
+          "x": 0,
+          "y": 6144,
+          "width": 1024,
+          "height": 19
+        },
+        "effectivePixels": 19456,
+        "paddingPixels": 1029120
+      }
+    },
+    {
+      "row": 7,
+      "column": 2,
+      "resourcePath": "World/QdaoMaps20261102/waterfall-town/pc01000-map01-native-20261204/spring/014d995990f2cbd3d09fec3bd9de44553455dad1e2cc2e2a58653c8f1369e3f3/tiles/r07_c02",
+      "sha256": "5935b6ad19193a4ffa87a5f917b749dc7120a5500c31c4efca2849100d382700",
+      "bytes": 36656,
+      "derivedFrom": {
+        "masterSha256": "dbbf03bad4d628474c7c5191d69db5a2ea324d2b268befe499306a313f406376",
+        "operation": "lossless-1024-rgb-slice-from-10000x6163-master-with-clamped-edge-padding",
+        "sourcePixelRect": {
+          "x": 1024,
+          "y": 6144,
+          "width": 1024,
+          "height": 19
+        },
+        "effectivePixels": 19456,
+        "paddingPixels": 1029120
+      }
+    },
+    {
+      "row": 7,
+      "column": 3,
+      "resourcePath": "World/QdaoMaps20261102/waterfall-town/pc01000-map01-native-20261204/spring/014d995990f2cbd3d09fec3bd9de44553455dad1e2cc2e2a58653c8f1369e3f3/tiles/r07_c03",
+      "sha256": "208f3eba1e05af00082ddfdde92e3fd771fbb675b2e31dd550bb1c0d195f70cc",
+      "bytes": 30963,
+      "derivedFrom": {
+        "masterSha256": "dbbf03bad4d628474c7c5191d69db5a2ea324d2b268befe499306a313f406376",
+        "operation": "lossless-1024-rgb-slice-from-10000x6163-master-with-clamped-edge-padding",
+        "sourcePixelRect": {
+          "x": 2048,
+          "y": 6144,
+          "width": 1024,
+          "height": 19
+        },
+        "effectivePixels": 19456,
+        "paddingPixels": 1029120
+      }
+    },
+    {
+      "row": 7,
+      "column": 4,
+      "resourcePath": "World/QdaoMaps20261102/waterfall-town/pc01000-map01-native-20261204/spring/014d995990f2cbd3d09fec3bd9de44553455dad1e2cc2e2a58653c8f1369e3f3/tiles/r07_c04",
+      "sha256": "752ad7d1e48e33cbef9b13def783e1f28b47da697cdb6422f9a8d7bcc9d0bf3c",
+      "bytes": 34116,
+      "derivedFrom": {
+        "masterSha256": "dbbf03bad4d628474c7c5191d69db5a2ea324d2b268befe499306a313f406376",
+        "operation": "lossless-1024-rgb-slice-from-10000x6163-master-with-clamped-edge-padding",
+        "sourcePixelRect": {
+          "x": 3072,
+          "y": 6144,
+          "width": 1024,
+          "height": 19
+        },
+        "effectivePixels": 19456,
+        "paddingPixels": 1029120
+      }
+    },
+    {
+      "row": 7,
+      "column": 5,
+      "resourcePath": "World/QdaoMaps20261102/waterfall-town/pc01000-map01-native-20261204/spring/014d995990f2cbd3d09fec3bd9de44553455dad1e2cc2e2a58653c8f1369e3f3/tiles/r07_c05",
+      "sha256": "2ed4b28a85846f501ac87f1c330e8d6c4c6194c49b1042b7b6ae71d8d193059e",
+      "bytes": 36418,
+      "derivedFrom": {
+        "masterSha256": "dbbf03bad4d628474c7c5191d69db5a2ea324d2b268befe499306a313f406376",
+        "operation": "lossless-1024-rgb-slice-from-10000x6163-master-with-clamped-edge-padding",
+        "sourcePixelRect": {
+          "x": 4096,
+          "y": 6144,
+          "width": 1024,
+          "height": 19
+        },
+        "effectivePixels": 19456,
+        "paddingPixels": 1029120
+      }
+    },
+    {
+      "row": 7,
+      "column": 6,
+      "resourcePath": "World/QdaoMaps20261102/waterfall-town/pc01000-map01-native-20261204/spring/014d995990f2cbd3d09fec3bd9de44553455dad1e2cc2e2a58653c8f1369e3f3/tiles/r07_c06",
+      "sha256": "f3defb04a15f15e8fc3cf214f015c7a5e320dbc1cc3669c8593cd3d92b9405ef",
+      "bytes": 30375,
+      "derivedFrom": {
+        "masterSha256": "dbbf03bad4d628474c7c5191d69db5a2ea324d2b268befe499306a313f406376",
+        "operation": "lossless-1024-rgb-slice-from-10000x6163-master-with-clamped-edge-padding",
+        "sourcePixelRect": {
+          "x": 5120,
+          "y": 6144,
+          "width": 1024,
+          "height": 19
+        },
+        "effectivePixels": 19456,
+        "paddingPixels": 1029120
+      }
+    },
+    {
+      "row": 7,
+      "column": 7,
+      "resourcePath": "World/QdaoMaps20261102/waterfall-town/pc01000-map01-native-20261204/spring/014d995990f2cbd3d09fec3bd9de44553455dad1e2cc2e2a58653c8f1369e3f3/tiles/r07_c07",
+      "sha256": "af65a9ca68c49400bbdaf7176a21f90572d991dc4f200cbd1a2f9a14325fa6a3",
+      "bytes": 34811,
+      "derivedFrom": {
+        "masterSha256": "dbbf03bad4d628474c7c5191d69db5a2ea324d2b268befe499306a313f406376",
+        "operation": "lossless-1024-rgb-slice-from-10000x6163-master-with-clamped-edge-padding",
+        "sourcePixelRect": {
+          "x": 6144,
+          "y": 6144,
+          "width": 1024,
+          "height": 19
+        },
+        "effectivePixels": 19456,
+        "paddingPixels": 1029120
+      }
+    },
+    {
+      "row": 7,
+      "column": 8,
+      "resourcePath": "World/QdaoMaps20261102/waterfall-town/pc01000-map01-native-20261204/spring/014d995990f2cbd3d09fec3bd9de44553455dad1e2cc2e2a58653c8f1369e3f3/tiles/r07_c08",
+      "sha256": "74ce8589c43e778fc1b89f05e87b5f75f2717ba900556461caea46eabe67c8b5",
+      "bytes": 37347,
+      "derivedFrom": {
+        "masterSha256": "dbbf03bad4d628474c7c5191d69db5a2ea324d2b268befe499306a313f406376",
+        "operation": "lossless-1024-rgb-slice-from-10000x6163-master-with-clamped-edge-padding",
+        "sourcePixelRect": {
+          "x": 7168,
+          "y": 6144,
+          "width": 1024,
+          "height": 19
+        },
+        "effectivePixels": 19456,
+        "paddingPixels": 1029120
+      }
+    },
+    {
+      "row": 7,
+      "column": 9,
+      "resourcePath": "World/QdaoMaps20261102/waterfall-town/pc01000-map01-native-20261204/spring/014d995990f2cbd3d09fec3bd9de44553455dad1e2cc2e2a58653c8f1369e3f3/tiles/r07_c09",
+      "sha256": "e37e665303fd95f103dfc711991cc371c83489b201d570242d12e22333540fdd",
+      "bytes": 34446,
+      "derivedFrom": {
+        "masterSha256": "dbbf03bad4d628474c7c5191d69db5a2ea324d2b268befe499306a313f406376",
+        "operation": "lossless-1024-rgb-slice-from-10000x6163-master-with-clamped-edge-padding",
+        "sourcePixelRect": {
+          "x": 8192,
+          "y": 6144,
+          "width": 1024,
+          "height": 19
+        },
+        "effectivePixels": 19456,
+        "paddingPixels": 1029120
+      }
+    },
+    {
+      "row": 7,
+      "column": 10,
+      "resourcePath": "World/QdaoMaps20261102/waterfall-town/pc01000-map01-native-20261204/spring/014d995990f2cbd3d09fec3bd9de44553455dad1e2cc2e2a58653c8f1369e3f3/tiles/r07_c10",
+      "sha256": "d9eae7b7c0be1f4d63d549a263620e177fe9cef21cce55d3811317cd51314465",
+      "bytes": 27190,
+      "derivedFrom": {
+        "masterSha256": "dbbf03bad4d628474c7c5191d69db5a2ea324d2b268befe499306a313f406376",
+        "operation": "lossless-1024-rgb-slice-from-10000x6163-master-with-clamped-edge-padding",
+        "sourcePixelRect": {
+          "x": 9216,
+          "y": 6144,
+          "width": 784,
+          "height": 19
+        },
+        "effectivePixels": 14896,
+        "paddingPixels": 1033680
+      }
+    }
+  ]
+}

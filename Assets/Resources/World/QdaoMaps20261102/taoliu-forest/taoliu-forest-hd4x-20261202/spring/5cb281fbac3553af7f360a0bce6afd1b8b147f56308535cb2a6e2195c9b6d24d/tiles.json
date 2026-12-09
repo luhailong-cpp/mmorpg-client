@@ -1,0 +1,1117 @@
+{
+  "schemaVersion": 2,
+  "deliveryStatus": "formal_runtime_tiles",
+  "hasAlpha": false,
+  "key": "taoliu-forest",
+  "sceneId": 25,
+  "revision": "taoliu-forest-hd4x-20261202",
+  "appearance": "spring",
+  "resourceRoot": "World/QdaoMaps20261102/taoliu-forest/taoliu-forest-hd4x-20261202/spring/5cb281fbac3553af7f360a0bce6afd1b8b147f56308535cb2a6e2195c9b6d24d/",
+  "layoutSha256": "5cb281fbac3553af7f360a0bce6afd1b8b147f56308535cb2a6e2195c9b6d24d",
+  "columns": 9,
+  "rows": 6,
+  "tilePixels": 1024,
+  "worldRect": {
+    "x": 0.0,
+    "y": 0.0,
+    "width": 144.0,
+    "height": 96.0
+  },
+  "effectiveWorldRect": {
+    "x": 0.0,
+    "y": 8.3125,
+    "width": 140.125,
+    "height": 87.6875
+  },
+  "imageRect": {
+    "x": 0,
+    "y": 0,
+    "width": 8968,
+    "height": 5612
+  },
+  "referenceWidth": 8968,
+  "referenceHeight": 5612,
+  "sourceKind": "multi_source_derived_canvas",
+  "derivedCanvasSource": {
+    "artMasterPath": "designs/pc-gallery-hd8x-20261128/named-map13-hd4x-20261202/spring/map13-spring-hd4x.png",
+    "artMasterSha256": "d6268dd18146a9e3ba128cfbb1cdf7fe8bd110cad8f96c62463ec61827f21904",
+    "artMasterWidth": 8968,
+    "artMasterHeight": 5612,
+    "scaledMasterPath": "designs/pc-gallery-hd8x-20261128/named-map13-hd4x-20261202/spring/map13-spring-hd4x.png",
+    "scaledMasterSha256": "d6268dd18146a9e3ba128cfbb1cdf7fe8bd110cad8f96c62463ec61827f21904",
+    "scaledMasterWidth": 8968,
+    "scaledMasterHeight": 5612,
+    "generationRecords": [
+      {
+        "recordPath": "designs/pc-gallery-hd8x-20261128/named-map13-hd4x-20261202/records/prompts/spring-a.txt",
+        "nativeSha256": "57e3366656356363a017aa0732e6bd815626c3166b3cc5a462921cbbff724659",
+        "nativeWidth": 1579,
+        "nativeHeight": 996
+      },
+      {
+        "recordPath": "designs/pc-gallery-hd8x-20261128/named-map13-hd4x-20261202/records/prompts/midautumn-a.txt",
+        "nativeSha256": "a02e5216c80209d8ee2e90522b0d38965edc3c6f13ef5f5b4e5ba75edc035aa0",
+        "nativeWidth": 1579,
+        "nativeHeight": 996
+      },
+      {
+        "recordPath": "designs/pc-gallery-hd8x-20261128/named-map13-hd4x-20261202/records/prompts/neutral-a.txt",
+        "nativeSha256": "5ad76d9b38b6464e8299ff4826b2047f641054bfe5fa406ebb0bf67ad2f92214",
+        "nativeWidth": 1579,
+        "nativeHeight": 996
+      },
+      {
+        "recordPath": "designs/pc-gallery-hd8x-20261128/named-map13-hd4x-20261202/records/prompts/neutral-b.txt",
+        "nativeSha256": "2ddaf2e77855f9475e4e92d8cf14b8efa85411f2507bbbb1462b33c602c7ff3a",
+        "nativeWidth": 1579,
+        "nativeHeight": 996
+      },
+      {
+        "recordPath": "designs/pc-gallery-hd8x-20261128/named-map13-hd4x-20261202/records/prompts/spring-b.txt",
+        "nativeSha256": "d3dc26b50eb8fb185a5618312d400d36dd88f0681b849e21344864d2c3cc55d0",
+        "nativeWidth": 1579,
+        "nativeHeight": 996
+      },
+      {
+        "recordPath": "designs/pc-gallery-hd8x-20261128/named-map13-hd4x-20261202/records/prompts/midautumn-b.txt",
+        "nativeSha256": "60ab881fe3a7f823eeb3b69afd920c973ea9d75c9fc5ad3c2fea9703593c00a9",
+        "nativeWidth": 1579,
+        "nativeHeight": 996
+      },
+      {
+        "recordPath": "designs/pc-gallery-hd8x-20261128/named-map13-hd4x-20261202/records/prompts/neutral-c.txt",
+        "nativeSha256": "a38aabdd38e56a922e6570abf1ea4f16f8e7e8c2c37d9c259c19955b11324b3f",
+        "nativeWidth": 1579,
+        "nativeHeight": 996
+      }
+    ]
+  },
+  "tiles": [
+    {
+      "row": 1,
+      "column": 1,
+      "resourcePath": "World/QdaoMaps20261102/taoliu-forest/taoliu-forest-hd4x-20261202/spring/5cb281fbac3553af7f360a0bce6afd1b8b147f56308535cb2a6e2195c9b6d24d/tiles/r01_c01",
+      "sha256": "65f5fb5004d4a8acc1050ac7defccc2ee2e48c8d0519de4be922353fca6da400",
+      "bytes": 1688783,
+      "derivedFrom": {
+        "masterSha256": "d6268dd18146a9e3ba128cfbb1cdf7fe8bd110cad8f96c62463ec61827f21904",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 0,
+          "y": 0,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 1,
+      "column": 2,
+      "resourcePath": "World/QdaoMaps20261102/taoliu-forest/taoliu-forest-hd4x-20261202/spring/5cb281fbac3553af7f360a0bce6afd1b8b147f56308535cb2a6e2195c9b6d24d/tiles/r01_c02",
+      "sha256": "36bcca2bf9af4ef4f0a2cdfb7307dd7d65cba3c46750d95d0dbb648df78bfccc",
+      "bytes": 1669768,
+      "derivedFrom": {
+        "masterSha256": "d6268dd18146a9e3ba128cfbb1cdf7fe8bd110cad8f96c62463ec61827f21904",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 1024,
+          "y": 0,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 1,
+      "column": 3,
+      "resourcePath": "World/QdaoMaps20261102/taoliu-forest/taoliu-forest-hd4x-20261202/spring/5cb281fbac3553af7f360a0bce6afd1b8b147f56308535cb2a6e2195c9b6d24d/tiles/r01_c03",
+      "sha256": "0b177c4810e03444d5984c1912881a31eda1a79d120eae17164056c5fb8681d7",
+      "bytes": 1644831,
+      "derivedFrom": {
+        "masterSha256": "d6268dd18146a9e3ba128cfbb1cdf7fe8bd110cad8f96c62463ec61827f21904",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 2048,
+          "y": 0,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 1,
+      "column": 4,
+      "resourcePath": "World/QdaoMaps20261102/taoliu-forest/taoliu-forest-hd4x-20261202/spring/5cb281fbac3553af7f360a0bce6afd1b8b147f56308535cb2a6e2195c9b6d24d/tiles/r01_c04",
+      "sha256": "60d2adff2e8bcd52adb0188670a0c5f26680c3d4d11028567a6413aa73ab7519",
+      "bytes": 1626567,
+      "derivedFrom": {
+        "masterSha256": "d6268dd18146a9e3ba128cfbb1cdf7fe8bd110cad8f96c62463ec61827f21904",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 3072,
+          "y": 0,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 1,
+      "column": 5,
+      "resourcePath": "World/QdaoMaps20261102/taoliu-forest/taoliu-forest-hd4x-20261202/spring/5cb281fbac3553af7f360a0bce6afd1b8b147f56308535cb2a6e2195c9b6d24d/tiles/r01_c05",
+      "sha256": "b02a847ebd0b00b3cc2e7d3d804edb3ab5f32bcb67c9df3f99e2f29f9dccc4c2",
+      "bytes": 1713588,
+      "derivedFrom": {
+        "masterSha256": "d6268dd18146a9e3ba128cfbb1cdf7fe8bd110cad8f96c62463ec61827f21904",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 4096,
+          "y": 0,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 1,
+      "column": 6,
+      "resourcePath": "World/QdaoMaps20261102/taoliu-forest/taoliu-forest-hd4x-20261202/spring/5cb281fbac3553af7f360a0bce6afd1b8b147f56308535cb2a6e2195c9b6d24d/tiles/r01_c06",
+      "sha256": "0895b36102b929c9d0650c6bea0e73219b1378fae143944a03ff4bb058112c8f",
+      "bytes": 1650451,
+      "derivedFrom": {
+        "masterSha256": "d6268dd18146a9e3ba128cfbb1cdf7fe8bd110cad8f96c62463ec61827f21904",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 5120,
+          "y": 0,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 1,
+      "column": 7,
+      "resourcePath": "World/QdaoMaps20261102/taoliu-forest/taoliu-forest-hd4x-20261202/spring/5cb281fbac3553af7f360a0bce6afd1b8b147f56308535cb2a6e2195c9b6d24d/tiles/r01_c07",
+      "sha256": "b42ac8269825c5952703ab818ee19028538c221d10e1489158af0d629d2b2659",
+      "bytes": 1644999,
+      "derivedFrom": {
+        "masterSha256": "d6268dd18146a9e3ba128cfbb1cdf7fe8bd110cad8f96c62463ec61827f21904",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 6144,
+          "y": 0,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 1,
+      "column": 8,
+      "resourcePath": "World/QdaoMaps20261102/taoliu-forest/taoliu-forest-hd4x-20261202/spring/5cb281fbac3553af7f360a0bce6afd1b8b147f56308535cb2a6e2195c9b6d24d/tiles/r01_c08",
+      "sha256": "94cb89197d4f649afae97eb9dbc5d5b19044b78dbd0f845add389b5ee811ca85",
+      "bytes": 1598995,
+      "derivedFrom": {
+        "masterSha256": "d6268dd18146a9e3ba128cfbb1cdf7fe8bd110cad8f96c62463ec61827f21904",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 7168,
+          "y": 0,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 1,
+      "column": 9,
+      "resourcePath": "World/QdaoMaps20261102/taoliu-forest/taoliu-forest-hd4x-20261202/spring/5cb281fbac3553af7f360a0bce6afd1b8b147f56308535cb2a6e2195c9b6d24d/tiles/r01_c09",
+      "sha256": "f6492f4b490dfc8f3c49ab3472d17505b9fd2373e4bc39e4f4c9d5dd1c80b274",
+      "bytes": 1229098,
+      "derivedFrom": {
+        "masterSha256": "d6268dd18146a9e3ba128cfbb1cdf7fe8bd110cad8f96c62463ec61827f21904",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 8192,
+          "y": 0,
+          "width": 776,
+          "height": 1024
+        },
+        "effectivePixels": 794624,
+        "paddingPixels": 253952
+      }
+    },
+    {
+      "row": 2,
+      "column": 1,
+      "resourcePath": "World/QdaoMaps20261102/taoliu-forest/taoliu-forest-hd4x-20261202/spring/5cb281fbac3553af7f360a0bce6afd1b8b147f56308535cb2a6e2195c9b6d24d/tiles/r02_c01",
+      "sha256": "562102b5273c71725a054ffaf4b7adeb9220f903c9de497cd497746fc6f94b94",
+      "bytes": 1720923,
+      "derivedFrom": {
+        "masterSha256": "d6268dd18146a9e3ba128cfbb1cdf7fe8bd110cad8f96c62463ec61827f21904",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 0,
+          "y": 1024,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 2,
+      "column": 2,
+      "resourcePath": "World/QdaoMaps20261102/taoliu-forest/taoliu-forest-hd4x-20261202/spring/5cb281fbac3553af7f360a0bce6afd1b8b147f56308535cb2a6e2195c9b6d24d/tiles/r02_c02",
+      "sha256": "7b20ac7a94ea1745de55b6640660de86773e6f27f3b32c183300735ebffd7309",
+      "bytes": 1751794,
+      "derivedFrom": {
+        "masterSha256": "d6268dd18146a9e3ba128cfbb1cdf7fe8bd110cad8f96c62463ec61827f21904",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 1024,
+          "y": 1024,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 2,
+      "column": 3,
+      "resourcePath": "World/QdaoMaps20261102/taoliu-forest/taoliu-forest-hd4x-20261202/spring/5cb281fbac3553af7f360a0bce6afd1b8b147f56308535cb2a6e2195c9b6d24d/tiles/r02_c03",
+      "sha256": "4fd5d9886d8751df79be10d533f42db4f1aa8b8041457270ba9aa70eaa48e784",
+      "bytes": 1724709,
+      "derivedFrom": {
+        "masterSha256": "d6268dd18146a9e3ba128cfbb1cdf7fe8bd110cad8f96c62463ec61827f21904",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 2048,
+          "y": 1024,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 2,
+      "column": 4,
+      "resourcePath": "World/QdaoMaps20261102/taoliu-forest/taoliu-forest-hd4x-20261202/spring/5cb281fbac3553af7f360a0bce6afd1b8b147f56308535cb2a6e2195c9b6d24d/tiles/r02_c04",
+      "sha256": "11042f927d4926416601f2a7c3d7a915712e13d73d95cb49a8dc0037fafe1488",
+      "bytes": 1675054,
+      "derivedFrom": {
+        "masterSha256": "d6268dd18146a9e3ba128cfbb1cdf7fe8bd110cad8f96c62463ec61827f21904",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 3072,
+          "y": 1024,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 2,
+      "column": 5,
+      "resourcePath": "World/QdaoMaps20261102/taoliu-forest/taoliu-forest-hd4x-20261202/spring/5cb281fbac3553af7f360a0bce6afd1b8b147f56308535cb2a6e2195c9b6d24d/tiles/r02_c05",
+      "sha256": "1978dec01332b9caeeea057a0a05e9468170d02911a0800daa290d761206b745",
+      "bytes": 1633875,
+      "derivedFrom": {
+        "masterSha256": "d6268dd18146a9e3ba128cfbb1cdf7fe8bd110cad8f96c62463ec61827f21904",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 4096,
+          "y": 1024,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 2,
+      "column": 6,
+      "resourcePath": "World/QdaoMaps20261102/taoliu-forest/taoliu-forest-hd4x-20261202/spring/5cb281fbac3553af7f360a0bce6afd1b8b147f56308535cb2a6e2195c9b6d24d/tiles/r02_c06",
+      "sha256": "24b81a2751bce6a2c1a258baf7bef3fd5358a1469cead21935d2b8072957ce7a",
+      "bytes": 1670695,
+      "derivedFrom": {
+        "masterSha256": "d6268dd18146a9e3ba128cfbb1cdf7fe8bd110cad8f96c62463ec61827f21904",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 5120,
+          "y": 1024,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 2,
+      "column": 7,
+      "resourcePath": "World/QdaoMaps20261102/taoliu-forest/taoliu-forest-hd4x-20261202/spring/5cb281fbac3553af7f360a0bce6afd1b8b147f56308535cb2a6e2195c9b6d24d/tiles/r02_c07",
+      "sha256": "ca7e4b32862a3f714b27854e6e087fe77b3014279b5b66b19da284047eca3530",
+      "bytes": 1636311,
+      "derivedFrom": {
+        "masterSha256": "d6268dd18146a9e3ba128cfbb1cdf7fe8bd110cad8f96c62463ec61827f21904",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 6144,
+          "y": 1024,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 2,
+      "column": 8,
+      "resourcePath": "World/QdaoMaps20261102/taoliu-forest/taoliu-forest-hd4x-20261202/spring/5cb281fbac3553af7f360a0bce6afd1b8b147f56308535cb2a6e2195c9b6d24d/tiles/r02_c08",
+      "sha256": "8cfd947d69e5f4d18b6f3af8f364b0f2cb2d0d7a800a934692bf5b842f53ef1b",
+      "bytes": 1692201,
+      "derivedFrom": {
+        "masterSha256": "d6268dd18146a9e3ba128cfbb1cdf7fe8bd110cad8f96c62463ec61827f21904",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 7168,
+          "y": 1024,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 2,
+      "column": 9,
+      "resourcePath": "World/QdaoMaps20261102/taoliu-forest/taoliu-forest-hd4x-20261202/spring/5cb281fbac3553af7f360a0bce6afd1b8b147f56308535cb2a6e2195c9b6d24d/tiles/r02_c09",
+      "sha256": "fab14e4a4b3a8f5f8e12a890b8066c3102a1fa075b1c62a772bf4466f8ee62f7",
+      "bytes": 1298295,
+      "derivedFrom": {
+        "masterSha256": "d6268dd18146a9e3ba128cfbb1cdf7fe8bd110cad8f96c62463ec61827f21904",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 8192,
+          "y": 1024,
+          "width": 776,
+          "height": 1024
+        },
+        "effectivePixels": 794624,
+        "paddingPixels": 253952
+      }
+    },
+    {
+      "row": 3,
+      "column": 1,
+      "resourcePath": "World/QdaoMaps20261102/taoliu-forest/taoliu-forest-hd4x-20261202/spring/5cb281fbac3553af7f360a0bce6afd1b8b147f56308535cb2a6e2195c9b6d24d/tiles/r03_c01",
+      "sha256": "fa54d2e121b64f437f0f35e7a16501f655321c12d316e7a9955ec8d41233ab17",
+      "bytes": 1698280,
+      "derivedFrom": {
+        "masterSha256": "d6268dd18146a9e3ba128cfbb1cdf7fe8bd110cad8f96c62463ec61827f21904",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 0,
+          "y": 2048,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 3,
+      "column": 2,
+      "resourcePath": "World/QdaoMaps20261102/taoliu-forest/taoliu-forest-hd4x-20261202/spring/5cb281fbac3553af7f360a0bce6afd1b8b147f56308535cb2a6e2195c9b6d24d/tiles/r03_c02",
+      "sha256": "ad6afdc2aefe17c20d3a9d174269733451aaab5ae7fba8e0cb365b031b24b8a3",
+      "bytes": 1713335,
+      "derivedFrom": {
+        "masterSha256": "d6268dd18146a9e3ba128cfbb1cdf7fe8bd110cad8f96c62463ec61827f21904",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 1024,
+          "y": 2048,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 3,
+      "column": 3,
+      "resourcePath": "World/QdaoMaps20261102/taoliu-forest/taoliu-forest-hd4x-20261202/spring/5cb281fbac3553af7f360a0bce6afd1b8b147f56308535cb2a6e2195c9b6d24d/tiles/r03_c03",
+      "sha256": "787b57e957731c59c2fb20202fc5ed747b65581e7ec038b3ddf4ad290b2542e2",
+      "bytes": 1705028,
+      "derivedFrom": {
+        "masterSha256": "d6268dd18146a9e3ba128cfbb1cdf7fe8bd110cad8f96c62463ec61827f21904",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 2048,
+          "y": 2048,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 3,
+      "column": 4,
+      "resourcePath": "World/QdaoMaps20261102/taoliu-forest/taoliu-forest-hd4x-20261202/spring/5cb281fbac3553af7f360a0bce6afd1b8b147f56308535cb2a6e2195c9b6d24d/tiles/r03_c04",
+      "sha256": "7063ad72acbcbcd27511873c758ab1ea3146eef1045bff2171368418b0122976",
+      "bytes": 1701780,
+      "derivedFrom": {
+        "masterSha256": "d6268dd18146a9e3ba128cfbb1cdf7fe8bd110cad8f96c62463ec61827f21904",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 3072,
+          "y": 2048,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 3,
+      "column": 5,
+      "resourcePath": "World/QdaoMaps20261102/taoliu-forest/taoliu-forest-hd4x-20261202/spring/5cb281fbac3553af7f360a0bce6afd1b8b147f56308535cb2a6e2195c9b6d24d/tiles/r03_c05",
+      "sha256": "ef0b42c0d1cb923b3ec6972670761b3d898c27a8937344ceb80c081f4d44f335",
+      "bytes": 1701790,
+      "derivedFrom": {
+        "masterSha256": "d6268dd18146a9e3ba128cfbb1cdf7fe8bd110cad8f96c62463ec61827f21904",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 4096,
+          "y": 2048,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 3,
+      "column": 6,
+      "resourcePath": "World/QdaoMaps20261102/taoliu-forest/taoliu-forest-hd4x-20261202/spring/5cb281fbac3553af7f360a0bce6afd1b8b147f56308535cb2a6e2195c9b6d24d/tiles/r03_c06",
+      "sha256": "0220492a3faa30b6a0ccfda17bc64e85d58e551a359879806bb806ebfa8bb825",
+      "bytes": 1618438,
+      "derivedFrom": {
+        "masterSha256": "d6268dd18146a9e3ba128cfbb1cdf7fe8bd110cad8f96c62463ec61827f21904",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 5120,
+          "y": 2048,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 3,
+      "column": 7,
+      "resourcePath": "World/QdaoMaps20261102/taoliu-forest/taoliu-forest-hd4x-20261202/spring/5cb281fbac3553af7f360a0bce6afd1b8b147f56308535cb2a6e2195c9b6d24d/tiles/r03_c07",
+      "sha256": "d27c06601d09c311c5d37bb7eb86f0041094c3c32e90d7b78edb59348b23bb70",
+      "bytes": 1702408,
+      "derivedFrom": {
+        "masterSha256": "d6268dd18146a9e3ba128cfbb1cdf7fe8bd110cad8f96c62463ec61827f21904",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 6144,
+          "y": 2048,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 3,
+      "column": 8,
+      "resourcePath": "World/QdaoMaps20261102/taoliu-forest/taoliu-forest-hd4x-20261202/spring/5cb281fbac3553af7f360a0bce6afd1b8b147f56308535cb2a6e2195c9b6d24d/tiles/r03_c08",
+      "sha256": "f8b81059fa03d8ef44f1eee0502eb4fa216cd6172f8e3145192214622c6a49fc",
+      "bytes": 1756394,
+      "derivedFrom": {
+        "masterSha256": "d6268dd18146a9e3ba128cfbb1cdf7fe8bd110cad8f96c62463ec61827f21904",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 7168,
+          "y": 2048,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 3,
+      "column": 9,
+      "resourcePath": "World/QdaoMaps20261102/taoliu-forest/taoliu-forest-hd4x-20261202/spring/5cb281fbac3553af7f360a0bce6afd1b8b147f56308535cb2a6e2195c9b6d24d/tiles/r03_c09",
+      "sha256": "7bcca5ef56dbbda25a3d5654864f87d09cba331a4f7f1c2423661eca6beaabb7",
+      "bytes": 1289633,
+      "derivedFrom": {
+        "masterSha256": "d6268dd18146a9e3ba128cfbb1cdf7fe8bd110cad8f96c62463ec61827f21904",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 8192,
+          "y": 2048,
+          "width": 776,
+          "height": 1024
+        },
+        "effectivePixels": 794624,
+        "paddingPixels": 253952
+      }
+    },
+    {
+      "row": 4,
+      "column": 1,
+      "resourcePath": "World/QdaoMaps20261102/taoliu-forest/taoliu-forest-hd4x-20261202/spring/5cb281fbac3553af7f360a0bce6afd1b8b147f56308535cb2a6e2195c9b6d24d/tiles/r04_c01",
+      "sha256": "e353c356c8a46cb4a1494a493b4a4925a701b7a5652ebbc2827c1c1b86945c4d",
+      "bytes": 1675862,
+      "derivedFrom": {
+        "masterSha256": "d6268dd18146a9e3ba128cfbb1cdf7fe8bd110cad8f96c62463ec61827f21904",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 0,
+          "y": 3072,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 4,
+      "column": 2,
+      "resourcePath": "World/QdaoMaps20261102/taoliu-forest/taoliu-forest-hd4x-20261202/spring/5cb281fbac3553af7f360a0bce6afd1b8b147f56308535cb2a6e2195c9b6d24d/tiles/r04_c02",
+      "sha256": "ed7b1822e97bb8b4deea7db0d6e31980428d5602a0e012e34867a36316dfd6ed",
+      "bytes": 1661451,
+      "derivedFrom": {
+        "masterSha256": "d6268dd18146a9e3ba128cfbb1cdf7fe8bd110cad8f96c62463ec61827f21904",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 1024,
+          "y": 3072,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 4,
+      "column": 3,
+      "resourcePath": "World/QdaoMaps20261102/taoliu-forest/taoliu-forest-hd4x-20261202/spring/5cb281fbac3553af7f360a0bce6afd1b8b147f56308535cb2a6e2195c9b6d24d/tiles/r04_c03",
+      "sha256": "15d3b2227e222e06bfb93695535add9d1826b1c8404b8e66789dea0145883da7",
+      "bytes": 1714900,
+      "derivedFrom": {
+        "masterSha256": "d6268dd18146a9e3ba128cfbb1cdf7fe8bd110cad8f96c62463ec61827f21904",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 2048,
+          "y": 3072,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 4,
+      "column": 4,
+      "resourcePath": "World/QdaoMaps20261102/taoliu-forest/taoliu-forest-hd4x-20261202/spring/5cb281fbac3553af7f360a0bce6afd1b8b147f56308535cb2a6e2195c9b6d24d/tiles/r04_c04",
+      "sha256": "9962db531d3c594de2dd065941a713c5fd3485edd5bf08ca3bf662109ad6aee0",
+      "bytes": 1763229,
+      "derivedFrom": {
+        "masterSha256": "d6268dd18146a9e3ba128cfbb1cdf7fe8bd110cad8f96c62463ec61827f21904",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 3072,
+          "y": 3072,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 4,
+      "column": 5,
+      "resourcePath": "World/QdaoMaps20261102/taoliu-forest/taoliu-forest-hd4x-20261202/spring/5cb281fbac3553af7f360a0bce6afd1b8b147f56308535cb2a6e2195c9b6d24d/tiles/r04_c05",
+      "sha256": "bea3a913cddea4444840ef260f8715f296b1d96f5649f8be6813a74017dcd62d",
+      "bytes": 1712980,
+      "derivedFrom": {
+        "masterSha256": "d6268dd18146a9e3ba128cfbb1cdf7fe8bd110cad8f96c62463ec61827f21904",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 4096,
+          "y": 3072,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 4,
+      "column": 6,
+      "resourcePath": "World/QdaoMaps20261102/taoliu-forest/taoliu-forest-hd4x-20261202/spring/5cb281fbac3553af7f360a0bce6afd1b8b147f56308535cb2a6e2195c9b6d24d/tiles/r04_c06",
+      "sha256": "8d4ef8d981e27e5da48e2bbc92af2f960ce5ea3cdf07380e9d9b1f739cf89d4a",
+      "bytes": 1727924,
+      "derivedFrom": {
+        "masterSha256": "d6268dd18146a9e3ba128cfbb1cdf7fe8bd110cad8f96c62463ec61827f21904",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 5120,
+          "y": 3072,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 4,
+      "column": 7,
+      "resourcePath": "World/QdaoMaps20261102/taoliu-forest/taoliu-forest-hd4x-20261202/spring/5cb281fbac3553af7f360a0bce6afd1b8b147f56308535cb2a6e2195c9b6d24d/tiles/r04_c07",
+      "sha256": "d4a4b81700e9754a446674c6887a97ebff7939446dcdcd870402bfe9545f275c",
+      "bytes": 1635481,
+      "derivedFrom": {
+        "masterSha256": "d6268dd18146a9e3ba128cfbb1cdf7fe8bd110cad8f96c62463ec61827f21904",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 6144,
+          "y": 3072,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 4,
+      "column": 8,
+      "resourcePath": "World/QdaoMaps20261102/taoliu-forest/taoliu-forest-hd4x-20261202/spring/5cb281fbac3553af7f360a0bce6afd1b8b147f56308535cb2a6e2195c9b6d24d/tiles/r04_c08",
+      "sha256": "40f77afb4d486ee3c05d194b5dbc4778db4be657b9291c891b1404f7bc4db188",
+      "bytes": 1685904,
+      "derivedFrom": {
+        "masterSha256": "d6268dd18146a9e3ba128cfbb1cdf7fe8bd110cad8f96c62463ec61827f21904",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 7168,
+          "y": 3072,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 4,
+      "column": 9,
+      "resourcePath": "World/QdaoMaps20261102/taoliu-forest/taoliu-forest-hd4x-20261202/spring/5cb281fbac3553af7f360a0bce6afd1b8b147f56308535cb2a6e2195c9b6d24d/tiles/r04_c09",
+      "sha256": "f47f0e75a846e9440e1687137e408c8841abc5d70aade04275193b9b5c009d2a",
+      "bytes": 1297835,
+      "derivedFrom": {
+        "masterSha256": "d6268dd18146a9e3ba128cfbb1cdf7fe8bd110cad8f96c62463ec61827f21904",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 8192,
+          "y": 3072,
+          "width": 776,
+          "height": 1024
+        },
+        "effectivePixels": 794624,
+        "paddingPixels": 253952
+      }
+    },
+    {
+      "row": 5,
+      "column": 1,
+      "resourcePath": "World/QdaoMaps20261102/taoliu-forest/taoliu-forest-hd4x-20261202/spring/5cb281fbac3553af7f360a0bce6afd1b8b147f56308535cb2a6e2195c9b6d24d/tiles/r05_c01",
+      "sha256": "29c977aa5d7821929b0874e39d217ff462e8dbc1662c4aa1131161f6f132ef9d",
+      "bytes": 1745390,
+      "derivedFrom": {
+        "masterSha256": "d6268dd18146a9e3ba128cfbb1cdf7fe8bd110cad8f96c62463ec61827f21904",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 0,
+          "y": 4096,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 5,
+      "column": 2,
+      "resourcePath": "World/QdaoMaps20261102/taoliu-forest/taoliu-forest-hd4x-20261202/spring/5cb281fbac3553af7f360a0bce6afd1b8b147f56308535cb2a6e2195c9b6d24d/tiles/r05_c02",
+      "sha256": "641f85d19ddf4b5414ce69e444fe447c94ad7c294adbed181a6a560c849263ee",
+      "bytes": 1735849,
+      "derivedFrom": {
+        "masterSha256": "d6268dd18146a9e3ba128cfbb1cdf7fe8bd110cad8f96c62463ec61827f21904",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 1024,
+          "y": 4096,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 5,
+      "column": 3,
+      "resourcePath": "World/QdaoMaps20261102/taoliu-forest/taoliu-forest-hd4x-20261202/spring/5cb281fbac3553af7f360a0bce6afd1b8b147f56308535cb2a6e2195c9b6d24d/tiles/r05_c03",
+      "sha256": "4af428f689ca8c6c6f42126606ec32486900b5296a96f1ee9f670617c7793392",
+      "bytes": 1631760,
+      "derivedFrom": {
+        "masterSha256": "d6268dd18146a9e3ba128cfbb1cdf7fe8bd110cad8f96c62463ec61827f21904",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 2048,
+          "y": 4096,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 5,
+      "column": 4,
+      "resourcePath": "World/QdaoMaps20261102/taoliu-forest/taoliu-forest-hd4x-20261202/spring/5cb281fbac3553af7f360a0bce6afd1b8b147f56308535cb2a6e2195c9b6d24d/tiles/r05_c04",
+      "sha256": "9f4ea8760d0acc6ca74ff2159732ceb84576ec8f79d5f11762e16962e95c5c59",
+      "bytes": 1708434,
+      "derivedFrom": {
+        "masterSha256": "d6268dd18146a9e3ba128cfbb1cdf7fe8bd110cad8f96c62463ec61827f21904",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 3072,
+          "y": 4096,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 5,
+      "column": 5,
+      "resourcePath": "World/QdaoMaps20261102/taoliu-forest/taoliu-forest-hd4x-20261202/spring/5cb281fbac3553af7f360a0bce6afd1b8b147f56308535cb2a6e2195c9b6d24d/tiles/r05_c05",
+      "sha256": "f51fbdd797ef27cbd77fae2c7b0c0302b1ea18150c776c621a1955e53d9689b2",
+      "bytes": 1685129,
+      "derivedFrom": {
+        "masterSha256": "d6268dd18146a9e3ba128cfbb1cdf7fe8bd110cad8f96c62463ec61827f21904",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 4096,
+          "y": 4096,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 5,
+      "column": 6,
+      "resourcePath": "World/QdaoMaps20261102/taoliu-forest/taoliu-forest-hd4x-20261202/spring/5cb281fbac3553af7f360a0bce6afd1b8b147f56308535cb2a6e2195c9b6d24d/tiles/r05_c06",
+      "sha256": "0d6056598ed3bb72c14438428ccd42447b6ba7e7f9e0805c1f2cfbf0463dfd21",
+      "bytes": 1637581,
+      "derivedFrom": {
+        "masterSha256": "d6268dd18146a9e3ba128cfbb1cdf7fe8bd110cad8f96c62463ec61827f21904",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 5120,
+          "y": 4096,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 5,
+      "column": 7,
+      "resourcePath": "World/QdaoMaps20261102/taoliu-forest/taoliu-forest-hd4x-20261202/spring/5cb281fbac3553af7f360a0bce6afd1b8b147f56308535cb2a6e2195c9b6d24d/tiles/r05_c07",
+      "sha256": "a5a3bce35b59a535d6dfed87ce4d431c8ec4133c18f049c88219324542933cb8",
+      "bytes": 1627641,
+      "derivedFrom": {
+        "masterSha256": "d6268dd18146a9e3ba128cfbb1cdf7fe8bd110cad8f96c62463ec61827f21904",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 6144,
+          "y": 4096,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 5,
+      "column": 8,
+      "resourcePath": "World/QdaoMaps20261102/taoliu-forest/taoliu-forest-hd4x-20261202/spring/5cb281fbac3553af7f360a0bce6afd1b8b147f56308535cb2a6e2195c9b6d24d/tiles/r05_c08",
+      "sha256": "8c751d0dabb03a9cf733e05311b301df44defb769175358f2075e58438d34816",
+      "bytes": 1666184,
+      "derivedFrom": {
+        "masterSha256": "d6268dd18146a9e3ba128cfbb1cdf7fe8bd110cad8f96c62463ec61827f21904",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 7168,
+          "y": 4096,
+          "width": 1024,
+          "height": 1024
+        },
+        "effectivePixels": 1048576,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 5,
+      "column": 9,
+      "resourcePath": "World/QdaoMaps20261102/taoliu-forest/taoliu-forest-hd4x-20261202/spring/5cb281fbac3553af7f360a0bce6afd1b8b147f56308535cb2a6e2195c9b6d24d/tiles/r05_c09",
+      "sha256": "c46cc8af4cfe7b3f19f7203b652a2dbe71f57ef308873d5dcbadb7089496417a",
+      "bytes": 1280811,
+      "derivedFrom": {
+        "masterSha256": "d6268dd18146a9e3ba128cfbb1cdf7fe8bd110cad8f96c62463ec61827f21904",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 8192,
+          "y": 4096,
+          "width": 776,
+          "height": 1024
+        },
+        "effectivePixels": 794624,
+        "paddingPixels": 253952
+      }
+    },
+    {
+      "row": 6,
+      "column": 1,
+      "resourcePath": "World/QdaoMaps20261102/taoliu-forest/taoliu-forest-hd4x-20261202/spring/5cb281fbac3553af7f360a0bce6afd1b8b147f56308535cb2a6e2195c9b6d24d/tiles/r06_c01",
+      "sha256": "9768d8f27b8ef5cdb218d9fcb6ffa10fcfabb45df9154131dffd7aa9ec399dfe",
+      "bytes": 710250,
+      "derivedFrom": {
+        "masterSha256": "d6268dd18146a9e3ba128cfbb1cdf7fe8bd110cad8f96c62463ec61827f21904",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 0,
+          "y": 5120,
+          "width": 1024,
+          "height": 492
+        },
+        "effectivePixels": 503808,
+        "paddingPixels": 544768
+      }
+    },
+    {
+      "row": 6,
+      "column": 2,
+      "resourcePath": "World/QdaoMaps20261102/taoliu-forest/taoliu-forest-hd4x-20261202/spring/5cb281fbac3553af7f360a0bce6afd1b8b147f56308535cb2a6e2195c9b6d24d/tiles/r06_c02",
+      "sha256": "bccbbf6bfac65e3d9d87758a08212859c046e35dce6a8d70e87ee6099ded581f",
+      "bytes": 824288,
+      "derivedFrom": {
+        "masterSha256": "d6268dd18146a9e3ba128cfbb1cdf7fe8bd110cad8f96c62463ec61827f21904",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 1024,
+          "y": 5120,
+          "width": 1024,
+          "height": 492
+        },
+        "effectivePixels": 503808,
+        "paddingPixels": 544768
+      }
+    },
+    {
+      "row": 6,
+      "column": 3,
+      "resourcePath": "World/QdaoMaps20261102/taoliu-forest/taoliu-forest-hd4x-20261202/spring/5cb281fbac3553af7f360a0bce6afd1b8b147f56308535cb2a6e2195c9b6d24d/tiles/r06_c03",
+      "sha256": "ab1311e64b9b5743796fd52f5ff3210eda5ea6cce18d4956409df47ad5b7dede",
+      "bytes": 850666,
+      "derivedFrom": {
+        "masterSha256": "d6268dd18146a9e3ba128cfbb1cdf7fe8bd110cad8f96c62463ec61827f21904",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 2048,
+          "y": 5120,
+          "width": 1024,
+          "height": 492
+        },
+        "effectivePixels": 503808,
+        "paddingPixels": 544768
+      }
+    },
+    {
+      "row": 6,
+      "column": 4,
+      "resourcePath": "World/QdaoMaps20261102/taoliu-forest/taoliu-forest-hd4x-20261202/spring/5cb281fbac3553af7f360a0bce6afd1b8b147f56308535cb2a6e2195c9b6d24d/tiles/r06_c04",
+      "sha256": "1a56c21bfd21a6bf493ff21e378e7be3fb3b467ed5b3a3d54d96fcdf7f397ae3",
+      "bytes": 839832,
+      "derivedFrom": {
+        "masterSha256": "d6268dd18146a9e3ba128cfbb1cdf7fe8bd110cad8f96c62463ec61827f21904",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 3072,
+          "y": 5120,
+          "width": 1024,
+          "height": 492
+        },
+        "effectivePixels": 503808,
+        "paddingPixels": 544768
+      }
+    },
+    {
+      "row": 6,
+      "column": 5,
+      "resourcePath": "World/QdaoMaps20261102/taoliu-forest/taoliu-forest-hd4x-20261202/spring/5cb281fbac3553af7f360a0bce6afd1b8b147f56308535cb2a6e2195c9b6d24d/tiles/r06_c05",
+      "sha256": "2c4138ba52e680a67152e2a5151c8cdd6409c0085295ed1aabc053057310da14",
+      "bytes": 799382,
+      "derivedFrom": {
+        "masterSha256": "d6268dd18146a9e3ba128cfbb1cdf7fe8bd110cad8f96c62463ec61827f21904",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 4096,
+          "y": 5120,
+          "width": 1024,
+          "height": 492
+        },
+        "effectivePixels": 503808,
+        "paddingPixels": 544768
+      }
+    },
+    {
+      "row": 6,
+      "column": 6,
+      "resourcePath": "World/QdaoMaps20261102/taoliu-forest/taoliu-forest-hd4x-20261202/spring/5cb281fbac3553af7f360a0bce6afd1b8b147f56308535cb2a6e2195c9b6d24d/tiles/r06_c06",
+      "sha256": "d252c2f40c58c71040750363592345d23f639afc650bfe55500a5471a4d9a9e9",
+      "bytes": 806342,
+      "derivedFrom": {
+        "masterSha256": "d6268dd18146a9e3ba128cfbb1cdf7fe8bd110cad8f96c62463ec61827f21904",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 5120,
+          "y": 5120,
+          "width": 1024,
+          "height": 492
+        },
+        "effectivePixels": 503808,
+        "paddingPixels": 544768
+      }
+    },
+    {
+      "row": 6,
+      "column": 7,
+      "resourcePath": "World/QdaoMaps20261102/taoliu-forest/taoliu-forest-hd4x-20261202/spring/5cb281fbac3553af7f360a0bce6afd1b8b147f56308535cb2a6e2195c9b6d24d/tiles/r06_c07",
+      "sha256": "67d1a2d4f8d61332a9954b072aa84ab6961f5913435e721a4cde56ef7e12b9a1",
+      "bytes": 807386,
+      "derivedFrom": {
+        "masterSha256": "d6268dd18146a9e3ba128cfbb1cdf7fe8bd110cad8f96c62463ec61827f21904",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 6144,
+          "y": 5120,
+          "width": 1024,
+          "height": 492
+        },
+        "effectivePixels": 503808,
+        "paddingPixels": 544768
+      }
+    },
+    {
+      "row": 6,
+      "column": 8,
+      "resourcePath": "World/QdaoMaps20261102/taoliu-forest/taoliu-forest-hd4x-20261202/spring/5cb281fbac3553af7f360a0bce6afd1b8b147f56308535cb2a6e2195c9b6d24d/tiles/r06_c08",
+      "sha256": "b790e8f757afcff54f84996846ce75f9e44f267aab7dce6bf4ec826fd0b799cb",
+      "bytes": 779259,
+      "derivedFrom": {
+        "masterSha256": "d6268dd18146a9e3ba128cfbb1cdf7fe8bd110cad8f96c62463ec61827f21904",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 7168,
+          "y": 5120,
+          "width": 1024,
+          "height": 492
+        },
+        "effectivePixels": 503808,
+        "paddingPixels": 544768
+      }
+    },
+    {
+      "row": 6,
+      "column": 9,
+      "resourcePath": "World/QdaoMaps20261102/taoliu-forest/taoliu-forest-hd4x-20261202/spring/5cb281fbac3553af7f360a0bce6afd1b8b147f56308535cb2a6e2195c9b6d24d/tiles/r06_c09",
+      "sha256": "a0d28bfef630a381fc5482ce5e2aa946fa33c662bbbe9049e3fd074facc6d947",
+      "bytes": 633893,
+      "derivedFrom": {
+        "masterSha256": "d6268dd18146a9e3ba128cfbb1cdf7fe8bd110cad8f96c62463ec61827f21904",
+        "operation": "lossless-crop-of-assembled-hd-master",
+        "sourcePixelRect": {
+          "x": 8192,
+          "y": 5120,
+          "width": 776,
+          "height": 492
+        },
+        "effectivePixels": 381792,
+        "paddingPixels": 666784
+      }
+    }
+  ]
+}
