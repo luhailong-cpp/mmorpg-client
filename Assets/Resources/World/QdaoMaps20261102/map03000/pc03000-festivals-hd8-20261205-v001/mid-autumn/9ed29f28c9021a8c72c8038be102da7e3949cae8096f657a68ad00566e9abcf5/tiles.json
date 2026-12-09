@@ -1,0 +1,2051 @@
+{
+  "schemaVersion": 2,
+  "deliveryStatus": "formal_runtime_tiles",
+  "hasAlpha": false,
+  "key": "map03000",
+  "sceneId": 3000,
+  "revision": "pc03000-festivals-hd8-20261205-v001",
+  "appearance": "mid-autumn",
+  "resourceRoot": "World/QdaoMaps20261102/map03000/pc03000-festivals-hd8-20261205-v001/mid-autumn/9ed29f28c9021a8c72c8038be102da7e3949cae8096f657a68ad00566e9abcf5/",
+  "layoutSha256": "9ed29f28c9021a8c72c8038be102da7e3949cae8096f657a68ad00566e9abcf5",
+  "columns": 7,
+  "rows": 7,
+  "tilePixels": 2048,
+  "worldRect": {
+    "x": 0.0,
+    "y": 1.6070711128967616,
+    "width": 158.39292888710324,
+    "height": 158.39292888710324
+  },
+  "effectiveWorldRect": {
+    "x": 0.0,
+    "y": 22.5,
+    "width": 137.5,
+    "height": 137.5
+  },
+  "imageRect": {
+    "x": 0,
+    "y": 0,
+    "width": 12445,
+    "height": 12445
+  },
+  "referenceWidth": 12445,
+  "referenceHeight": 12445,
+  "sourceKind": "multi_source_derived_canvas",
+  "derivedCanvasSource": {
+    "artMasterPath": "designs/pc-original-03000-festivals-hd8-20261205-v001/midautumn/03000-midautumn-12445x12445.png",
+    "artMasterSha256": "4c02c6a0cd9a9d72657263f1a954e958272cea566ad1d0e53146b6e1b519836a",
+    "artMasterWidth": 12445,
+    "artMasterHeight": 12445,
+    "scaledMasterPath": "designs/pc-original-03000-festivals-hd8-20261205-v001/midautumn/03000-midautumn-12445x12445.png",
+    "scaledMasterSha256": "4c02c6a0cd9a9d72657263f1a954e958272cea566ad1d0e53146b6e1b519836a",
+    "scaledMasterWidth": 12445,
+    "scaledMasterHeight": 12445,
+    "generationRecords": [
+      {
+        "recordPath": "designs/pc-original-03000-festivals-hd8-20261205-v001/sources/common/r01c01/native.png.generation.json",
+        "nativeSha256": "b968f97c9883e2a82a53d40eb0c7755872b27eba573312aad43d77cdf5d13545",
+        "nativeWidth": 1254,
+        "nativeHeight": 1254,
+        "recordSha256": "a73d3403248b7f147595fd15a8e01b2fab6b67bc808b8f6f9c38fbf2c783e349"
+      },
+      {
+        "recordPath": "designs/pc-original-03000-festivals-hd8-20261205-v001/sources/common/r01c02/native.png.generation.json",
+        "nativeSha256": "054385e6bad9a20171ef2120875aa5ab6290e29c12f1174648d685c411fc3baf",
+        "nativeWidth": 1254,
+        "nativeHeight": 1254,
+        "recordSha256": "0d2518d7e50dc4c95216eeceb70fade958d247044da581571f52a3c749a09562"
+      },
+      {
+        "recordPath": "designs/pc-original-03000-festivals-hd8-20261205-v001/sources/common/r01c03/native.png.generation.json",
+        "nativeSha256": "bfd6ddf5bd742a176af4daebe5d6ec61ebf9a1a650aa54036ac9c062e52e6a29",
+        "nativeWidth": 1254,
+        "nativeHeight": 1254,
+        "recordSha256": "238316d0229679e60a9ab0db332d4f9b1c1ee6ccad15d5574bf8cee98cea96b7"
+      },
+      {
+        "recordPath": "designs/pc-original-03000-festivals-hd8-20261205-v001/sources/common/r01c04/native.png.generation.json",
+        "nativeSha256": "1d5164f799202511bd27d0d7b106c1a7b78cefcb9071697774e906e4f44a6728",
+        "nativeWidth": 1254,
+        "nativeHeight": 1254,
+        "recordSha256": "4ab265999509ed423bccf7a6b385f909af8328ed09d09492e39003f204d3214f"
+      },
+      {
+        "recordPath": "designs/pc-original-03000-festivals-hd8-20261205-v001/sources/common/r01c05/native.png.generation.json",
+        "nativeSha256": "413c2aef4c20eb635b17cff61a85f4c53cb5c1c2291acbb38f7749fdf74234c9",
+        "nativeWidth": 1254,
+        "nativeHeight": 1254,
+        "recordSha256": "bf52f80ed83d0e9a6860807df560aafff4cb9b1f9c625eb7d4c20080910015f1"
+      },
+      {
+        "recordPath": "designs/pc-original-03000-festivals-hd8-20261205-v001/sources/common/r01c06/native.png.generation.json",
+        "nativeSha256": "3a9fde31bf5081b0d23b46c10da34e91c33eb73b4e94784cdcfe8d7791c77e7b",
+        "nativeWidth": 1254,
+        "nativeHeight": 1254,
+        "recordSha256": "6ff9d3dcb2e4b683f72e6bbcee662de04d17ab4f927d02bf085853cad8f9bec2"
+      },
+      {
+        "recordPath": "designs/pc-original-03000-festivals-hd8-20261205-v001/sources/common/r01c07/native.png.generation.json",
+        "nativeSha256": "9c68f3680e7a311361e708e570ed0bcb947bd68a75bef35ceb105e09b16a6e6c",
+        "nativeWidth": 1254,
+        "nativeHeight": 1254,
+        "recordSha256": "2ec6d550eb3ad15d55c541e57db3894a835d05336d2f1d2f4ea05bae429b0a66"
+      },
+      {
+        "recordPath": "designs/pc-original-03000-festivals-hd8-20261205-v001/sources/common/r01c08/native.png.generation.json",
+        "nativeSha256": "f70e61806a10a188ed2145d49edbba4a713ea1d6c9fdc71cdd809b31692af7bb",
+        "nativeWidth": 1254,
+        "nativeHeight": 1254,
+        "recordSha256": "61cce7f9ba1d56eaba7b5ebb1315bec1e1126249ffc10de11358ad6c62ff3605"
+      },
+      {
+        "recordPath": "designs/pc-original-03000-festivals-hd8-20261205-v001/sources/common/r01c09/native.png.generation.json",
+        "nativeSha256": "3adc8110b358a7f48d217c0b216a1733ffd741ca36c13e43dbd7ff7eebd342d9",
+        "nativeWidth": 1254,
+        "nativeHeight": 1254,
+        "recordSha256": "64ca05aff4cdadefe45ece687991222b6b433a157ca4d38eb9a665a0dbc11617"
+      },
+      {
+        "recordPath": "designs/pc-original-03000-festivals-hd8-20261205-v001/sources/common/r01c10/native.png.generation.json",
+        "nativeSha256": "f0155660b8b92c602101fad7ead257dc1c3da2b4de25b3d6461261ba0c937928",
+        "nativeWidth": 1254,
+        "nativeHeight": 1254,
+        "recordSha256": "b64730df8ca9994bcebf7da1d34143ecb25ccb538399fc376a5423fc99b2460e"
+      },
+      {
+        "recordPath": "designs/pc-original-03000-festivals-hd8-20261205-v001/sources/common/r01c11/native.png.generation.json",
+        "nativeSha256": "61ef4d2725c9abb26835f526f975beb03ac07c8065543805246add6bce4df69f",
+        "nativeWidth": 1254,
+        "nativeHeight": 1254,
+        "recordSha256": "3b7ac8ce100687cca569762e061ab7336da9c780591205a8d283d657cc7f9eec"
+      },
+      {
+        "recordPath": "designs/pc-original-03000-festivals-hd8-20261205-v001/sources/common/r01c12/native.png.generation.json",
+        "nativeSha256": "1ab04ae7f82924c9b8f5d183dc6014ab815c8677d19f0b5a68704b4735ab9797",
+        "nativeWidth": 1254,
+        "nativeHeight": 1254,
+        "recordSha256": "60afdb05801f5dca5f9c8b3d0e69778a85e02ae985bbfbd7dd37a85f07498f44"
+      },
+      {
+        "recordPath": "designs/pc-original-03000-festivals-hd8-20261205-v001/sources/common/r02c12/native.png.generation.json",
+        "nativeSha256": "1dfd76b1fcf8ab3f14ce95b2aace0d1ca689809183e3a06d11f414ad201cb662",
+        "nativeWidth": 1254,
+        "nativeHeight": 1254,
+        "recordSha256": "9472e048d8e2fdeebe185ab389e399f4a3cebe2d88b6d7009ef3b3f24a932cf5"
+      },
+      {
+        "recordPath": "designs/pc-original-03000-festivals-hd8-20261205-v001/sources/common/r02c11/native.png.generation.json",
+        "nativeSha256": "78e5dfa62cb5f555332e4504347a74a3612b8210088aa0ac45fd4f76bdf8b5ca",
+        "nativeWidth": 1254,
+        "nativeHeight": 1254,
+        "recordSha256": "cafc21eb6082e15eac764c80544fbe60cf557d4f867bb1fabf44250f2daa215b"
+      },
+      {
+        "recordPath": "designs/pc-original-03000-festivals-hd8-20261205-v001/sources/common/r02c10/native.png.generation.json",
+        "nativeSha256": "68bcea0bc6a98b959f718ae3e761ff1e88f034abb50cb78b938ab6a28e6be235",
+        "nativeWidth": 1254,
+        "nativeHeight": 1254,
+        "recordSha256": "52b1900d730eac7bd5d37202106c11fee82d495f845d7011cc6cc83edb77785a"
+      },
+      {
+        "recordPath": "designs/pc-original-03000-festivals-hd8-20261205-v001/sources/common/r02c09/native.png.generation.json",
+        "nativeSha256": "cd02b92908769e96927ea52ab04dd6a82e9e3b97aa23b904eff8899a4e2c8edc",
+        "nativeWidth": 1254,
+        "nativeHeight": 1254,
+        "recordSha256": "7aff5398c407a944c0ad82cb3895d4dbf687d9a4d6ee3e387c6712e204960e3f"
+      },
+      {
+        "recordPath": "designs/pc-original-03000-festivals-hd8-20261205-v001/sources/common/r02c08/native.png.generation.json",
+        "nativeSha256": "f5de6da120cdaba8888ab2beabb471578260c36f43e21014f9b3dd668d975314",
+        "nativeWidth": 1254,
+        "nativeHeight": 1254,
+        "recordSha256": "b7c73b34c54d95c7f4f631ba019d159bd324237c85f2c953f9fab7aa26b90262"
+      },
+      {
+        "recordPath": "designs/pc-original-03000-festivals-hd8-20261205-v001/sources/common/r02c07/native.png.generation.json",
+        "nativeSha256": "ab69334915d97fdb621a7ffef815334d02b2bb7e03494e7b529b73710cbc21cf",
+        "nativeWidth": 1254,
+        "nativeHeight": 1254,
+        "recordSha256": "a433cd7530387c138fa04b88f956e45bfe543a54470a3e2ee3bd702eaa3edc7c"
+      },
+      {
+        "recordPath": "designs/pc-original-03000-festivals-hd8-20261205-v001/sources/common/r02c06/native.png.generation.json",
+        "nativeSha256": "871edd22d748e3551ee3d5987735d24107d7804148cf1418ea20f559130dcc92",
+        "nativeWidth": 1254,
+        "nativeHeight": 1254,
+        "recordSha256": "7871a41d7d54cb3747bd67f6f176e8fcdcaa4b22a01077618826e18c0de9ae51"
+      },
+      {
+        "recordPath": "designs/pc-original-03000-festivals-hd8-20261205-v001/sources/common/r02c05/native.png.generation.json",
+        "nativeSha256": "1d47717737efd7ea50dac950bab578f486c23cb75058ec81d10359632ac191bd",
+        "nativeWidth": 1254,
+        "nativeHeight": 1254,
+        "recordSha256": "4a684515f0c104d6fb3534def3c643ddb9ae41d44805ffd46f1267de6ee25b86"
+      },
+      {
+        "recordPath": "designs/pc-original-03000-festivals-hd8-20261205-v001/sources/common/r02c04/native.png.generation.json",
+        "nativeSha256": "5acdb3995107ae68d5653f5a2ad2bc178f47f82573b489a315b09d1a2edb2a5d",
+        "nativeWidth": 1254,
+        "nativeHeight": 1254,
+        "recordSha256": "debeb4bbdfbada2a274d3ae6f155d96cdd76ed142c13a9b5a1dca5e7ea8ce52e"
+      },
+      {
+        "recordPath": "designs/pc-original-03000-festivals-hd8-20261205-v001/sources/common/r02c03/native.png.generation.json",
+        "nativeSha256": "d75084bebfbbb699921995ee13d55aa9008cdc13f72a8570c24bc1e541ec75c0",
+        "nativeWidth": 1254,
+        "nativeHeight": 1254,
+        "recordSha256": "72bc7e6553380e23d06a601d9503d3eecd7a39160e0a3dba6adc255abe6bc6cd"
+      },
+      {
+        "recordPath": "designs/pc-original-03000-festivals-hd8-20261205-v001/sources/common/r02c02/native.png.generation.json",
+        "nativeSha256": "a0c830b98313c5ba7858b30500326326d5cf18e4c88eebb48c519148aa52d8e8",
+        "nativeWidth": 1254,
+        "nativeHeight": 1254,
+        "recordSha256": "909404b59a606386b7cc4810d852a75d21d301d856908a9655244591f3d1c553"
+      },
+      {
+        "recordPath": "designs/pc-original-03000-festivals-hd8-20261205-v001/sources/common/r02c01/native.png.generation.json",
+        "nativeSha256": "624525dcf8d3bfd39dc2f77858e78920cbf679d348fa89c4a533339509d3ff9f",
+        "nativeWidth": 1254,
+        "nativeHeight": 1254,
+        "recordSha256": "2daea78cd60e28e4922d6a4934f689b67926d031f8d61864ba8b319dbe666ec5"
+      },
+      {
+        "recordPath": "designs/pc-original-03000-festivals-hd8-20261205-v001/sources/common/r03c01/native.png.generation.json",
+        "nativeSha256": "a6a7b1a33ac38990cc0008e5927208cf8ea13b8860dd7bcd47da23644fb4807f",
+        "nativeWidth": 1254,
+        "nativeHeight": 1254,
+        "recordSha256": "1fb7675fd167f79ba210708956eb850c0cb95e7298342097ce36d3c315af878e"
+      },
+      {
+        "recordPath": "designs/pc-original-03000-festivals-hd8-20261205-v001/sources/common/r03c02/native.png.generation.json",
+        "nativeSha256": "aa6ff82d1856a1f29471f855d017a20d6abc0c718bd9a4d45d5554b4bce8a9ca",
+        "nativeWidth": 1254,
+        "nativeHeight": 1254,
+        "recordSha256": "839eeb02da4741bb36c27ebda19a36ceb8804e26808bb14c7c2c607692552dbd"
+      },
+      {
+        "recordPath": "designs/pc-original-03000-festivals-hd8-20261205-v001/sources/common/r03c03/native.png.generation.json",
+        "nativeSha256": "9b622b13e812127829213580cbe662218fb1c810bebc6b8dffb20cc77e31e575",
+        "nativeWidth": 1254,
+        "nativeHeight": 1254,
+        "recordSha256": "fae928e9f1679bf0142da5bb7ece8ecba52192c9a9f2b2ef9d73a271079b55a4"
+      },
+      {
+        "recordPath": "designs/pc-original-03000-festivals-hd8-20261205-v001/sources/common/r03c04/native.png.generation.json",
+        "nativeSha256": "0413349113c987cc52d4d017fb9f8e4897fc3cac49efeaebde392952429aa64e",
+        "nativeWidth": 1254,
+        "nativeHeight": 1254,
+        "recordSha256": "2b818f8614abe41f0b0cf1df40a37fc8ef721b6b9df632bb74fbfb52c7111b36"
+      },
+      {
+        "recordPath": "designs/pc-original-03000-festivals-hd8-20261205-v001/sources/common/r03c05/native.png.generation.json",
+        "nativeSha256": "52a26f01f84d3f342c3cea46f4d2a636ece50fabbd71fbd173bc8d8c61e27187",
+        "nativeWidth": 1254,
+        "nativeHeight": 1254,
+        "recordSha256": "0a0676dc387b5f1228d1262c18ec72c9afe2ebb4eb114b329367a8627d5d33f8"
+      },
+      {
+        "recordPath": "designs/pc-original-03000-festivals-hd8-20261205-v001/sources/common/r03c06/native.png.generation.json",
+        "nativeSha256": "477617cc697b9b6ff0276d71be4a457801eeead56297466c90bb9828c31a6f52",
+        "nativeWidth": 1254,
+        "nativeHeight": 1254,
+        "recordSha256": "432c3eae55865b310b26f7c3d831fb53d20e83b3dcc1ec5f10168c3823158bda"
+      },
+      {
+        "recordPath": "designs/pc-original-03000-festivals-hd8-20261205-v001/sources/common/r03c07/native.png.generation.json",
+        "nativeSha256": "f5188d3cca5476369cece1cac8d8a155eeac14a791b0f8ebdbf6f69761da2863",
+        "nativeWidth": 1254,
+        "nativeHeight": 1254,
+        "recordSha256": "a2a7b390d2b9df6138fc9d66a8d3b4443a76e14b87af35ad4b6e81c75768f8fc"
+      },
+      {
+        "recordPath": "designs/pc-original-03000-festivals-hd8-20261205-v001/sources/common/r03c08/native.png.generation.json",
+        "nativeSha256": "11aff8c62e42020f611c57850bf9e91db7b4b28dd7a1967404d339b99dd89099",
+        "nativeWidth": 1254,
+        "nativeHeight": 1254,
+        "recordSha256": "b36ad1b94acf037c86c907c17ccea8956caa7afadf4959e674a7e359d3ac221a"
+      },
+      {
+        "recordPath": "designs/pc-original-03000-festivals-hd8-20261205-v001/sources/common/r03c09/native.png.generation.json",
+        "nativeSha256": "5c3f7fff1bd01088a343174c2b0da4973bc824be056c1a43c0a7571a26e76818",
+        "nativeWidth": 1254,
+        "nativeHeight": 1254,
+        "recordSha256": "b133205ef934959e5f1eae38a24aaf0e4bfcf2fc01d6aa1b397d42495e9e0005"
+      },
+      {
+        "recordPath": "designs/pc-original-03000-festivals-hd8-20261205-v001/sources/common/r03c10/native.png.generation.json",
+        "nativeSha256": "6dbdfe3c4f40067bcc68a15f50d2fd92028068a9219963c2826ea4487dee53dd",
+        "nativeWidth": 1254,
+        "nativeHeight": 1254,
+        "recordSha256": "4e5977c1a1305f7ca82b4740bab20c4adf42c73641e415f3d0eb2183f7a7ecb1"
+      },
+      {
+        "recordPath": "designs/pc-original-03000-festivals-hd8-20261205-v001/sources/common/r03c11/native.png.generation.json",
+        "nativeSha256": "20cd80d9e27ac3be1c17fc354a4bbc2f0f28f79e3994b31c124bd101e7350827",
+        "nativeWidth": 1254,
+        "nativeHeight": 1254,
+        "recordSha256": "10eb22f9c10679b4ee479b85842ec47019274b1643d4bd187fb263ee3de8be79"
+      },
+      {
+        "recordPath": "designs/pc-original-03000-festivals-hd8-20261205-v001/sources/common/r03c12/native.png.generation.json",
+        "nativeSha256": "f85dc626b3365efffbd7341f812d45b45e00284cb5eb37e0b15f47fb35e682c7",
+        "nativeWidth": 1254,
+        "nativeHeight": 1254,
+        "recordSha256": "f8c0d1b9248c74bf3f5c46490874c39a4db6ae0326f519027b589caa55f34488"
+      },
+      {
+        "recordPath": "designs/pc-original-03000-festivals-hd8-20261205-v001/sources/common/r04c12/native.png.generation.json",
+        "nativeSha256": "1370f906b3a212714295895fc2a12a7d3c2f9e33d932a798a4cb20215b72962d",
+        "nativeWidth": 1254,
+        "nativeHeight": 1254,
+        "recordSha256": "0fa39997a5648f6843fcd1163cc291841555aa58778bb5ec92baadabf61c1e73"
+      },
+      {
+        "recordPath": "designs/pc-original-03000-festivals-hd8-20261205-v001/sources/common/r04c11/native.png.generation.json",
+        "nativeSha256": "ebff0e652c6747cafaa7fe895487040df560c82f2c2531aab7b2479faa766361",
+        "nativeWidth": 1254,
+        "nativeHeight": 1254,
+        "recordSha256": "a66280933139d00387aea346a5cfa080476a26df32e59eead1e8c37c6c80a194"
+      },
+      {
+        "recordPath": "designs/pc-original-03000-festivals-hd8-20261205-v001/sources/common/r04c10/native.png.generation.json",
+        "nativeSha256": "c7c14f9d2cb543bc3180935a939d371044dca495a950a9f5b1f50477ad9917bb",
+        "nativeWidth": 1254,
+        "nativeHeight": 1254,
+        "recordSha256": "a363a17b9946acba5c18165a606a53f163e96d372367611c3c592d44df96fd68"
+      },
+      {
+        "recordPath": "designs/pc-original-03000-festivals-hd8-20261205-v001/sources/common/r04c09/native.png.generation.json",
+        "nativeSha256": "6c87a09f8140313fe7947a32e48bab4bbfa618440f142c794c2e92472ce071f7",
+        "nativeWidth": 1254,
+        "nativeHeight": 1254,
+        "recordSha256": "9f777e4181eb601fac1f513c90bb50e2ed02abd14b9c247de3ea29cd9fd5dab5"
+      },
+      {
+        "recordPath": "designs/pc-original-03000-festivals-hd8-20261205-v001/sources/common/r04c08/native.png.generation.json",
+        "nativeSha256": "c95bb81c93ea97d9eceb1eddcd2e9c381fba465d2a0b044b39e426ba3416ebc7",
+        "nativeWidth": 1254,
+        "nativeHeight": 1254,
+        "recordSha256": "5eae7cef77c871665aa59015b90a9eaaa9d019740ed49d0183b60aaec30aea88"
+      },
+      {
+        "recordPath": "designs/pc-original-03000-festivals-hd8-20261205-v001/sources/common/r04c07/native.png.generation.json",
+        "nativeSha256": "ca4426afdc424d8105678b4a93de590ec7605c8bfec3f8689af83d3c968d2b36",
+        "nativeWidth": 1254,
+        "nativeHeight": 1254,
+        "recordSha256": "86090d77301ad4d4e8db1eb8062a13318db73af4781648f61559190624043ebb"
+      },
+      {
+        "recordPath": "designs/pc-original-03000-festivals-hd8-20261205-v001/sources/common/r04c06/native.png.generation.json",
+        "nativeSha256": "d47d32d279d558b15f9af085f1301cde7c17f6c12c16309e761551b54f85bdfd",
+        "nativeWidth": 1254,
+        "nativeHeight": 1254,
+        "recordSha256": "7be62d50771ed33cac1fe86f1a197268b5a8e0a3dc0333b588919d48380e005b"
+      },
+      {
+        "recordPath": "designs/pc-original-03000-festivals-hd8-20261205-v001/sources/common/r04c05/native.png.generation.json",
+        "nativeSha256": "7b73d4d7a7f0d594b9e986025f29eb1e439362e38e9175d7113903910391eecf",
+        "nativeWidth": 1254,
+        "nativeHeight": 1254,
+        "recordSha256": "88df87cf68dbdc198065ae5194dab60f86ce979534fd78c83e5b6501e69c0d7e"
+      },
+      {
+        "recordPath": "designs/pc-original-03000-festivals-hd8-20261205-v001/sources/common/r04c04/native.png.generation.json",
+        "nativeSha256": "88afcb92c0abd3aff077e1a71e162cd4641967c889fed40320bda41972dd3e62",
+        "nativeWidth": 1254,
+        "nativeHeight": 1254,
+        "recordSha256": "a15c90d396984d17b55a6dc0ac468d20d7661c22e9961aa60534665760b8875d"
+      },
+      {
+        "recordPath": "designs/pc-original-03000-festivals-hd8-20261205-v001/sources/common/r04c03/native.png.generation.json",
+        "nativeSha256": "664158970d6c6b30987ba807ae2b4284a5a9d84136fe0304cd29c35c13b3f8a5",
+        "nativeWidth": 1254,
+        "nativeHeight": 1254,
+        "recordSha256": "a8b34399c51ffd05e0c2483baf9d5d5eb977b497adf32a6a555043f2e9963927"
+      },
+      {
+        "recordPath": "designs/pc-original-03000-festivals-hd8-20261205-v001/sources/common/r04c02/native.png.generation.json",
+        "nativeSha256": "4fa6fafcfb1f4c0a05662b985eac397119d01bf277daa8de57d470452fec19e3",
+        "nativeWidth": 1254,
+        "nativeHeight": 1254,
+        "recordSha256": "4dfb5edda38bbba04acf4f1df6c28f277c2148a26cd7e9c1c5861d15f32eb733"
+      },
+      {
+        "recordPath": "designs/pc-original-03000-festivals-hd8-20261205-v001/sources/common/r04c01/native.png.generation.json",
+        "nativeSha256": "ab3cef06d7bb14647ee389c12871a31cdc45f170fdc323e168749b03498c3248",
+        "nativeWidth": 1254,
+        "nativeHeight": 1254,
+        "recordSha256": "3b13060652e54b9ac36adabdce74a3be7df30c98e5dcf5dca049a502632b0f91"
+      },
+      {
+        "recordPath": "designs/pc-original-03000-festivals-hd8-20261205-v001/sources/common/r05c01/native.png.generation.json",
+        "nativeSha256": "05e1dcb8766972cb855f7eced18687cd8c10f80026d981d6b3aee06ae38e1f68",
+        "nativeWidth": 1254,
+        "nativeHeight": 1254,
+        "recordSha256": "322f951474c977a7301891934ad67b865956652cf1153af4fb1f66a92f89f26d"
+      },
+      {
+        "recordPath": "designs/pc-original-03000-festivals-hd8-20261205-v001/sources/common/r05c02/native.png.generation.json",
+        "nativeSha256": "e45db634221a1f5c02140e859e93d134d6d5cf4c9cfef3d02636f116ecbc85bc",
+        "nativeWidth": 1254,
+        "nativeHeight": 1254,
+        "recordSha256": "2797675a9c3fe145a9fbe2c9ac7aa64de3d38abf8ff907fccebdf24221964659"
+      },
+      {
+        "recordPath": "designs/pc-original-03000-festivals-hd8-20261205-v001/sources/common/r05c03/native.png.generation.json",
+        "nativeSha256": "447fa6b829d90041eb4d8003f1aa4a946ee38a5409ed7141a1f125e7f1968642",
+        "nativeWidth": 1254,
+        "nativeHeight": 1254,
+        "recordSha256": "ad6bd6b94b57e4f56f4a9eb59409bb431b52869c7375c98cd3a7e6935d2ff7d4"
+      },
+      {
+        "recordPath": "designs/pc-original-03000-festivals-hd8-20261205-v001/sources/common/r05c04/native.png.generation.json",
+        "nativeSha256": "2891bd06441604042502249ffa5fe9893c4bfb84a191a85fd82bfc45833134e9",
+        "nativeWidth": 1254,
+        "nativeHeight": 1254,
+        "recordSha256": "d2f77b3f79470af42dbd05aecf672dfc4efa9c8045fa7258cf26adb992dcce3f"
+      },
+      {
+        "recordPath": "designs/pc-original-03000-festivals-hd8-20261205-v001/sources/common/r05c05/native.png.generation.json",
+        "nativeSha256": "e2f6ebd1b388228bc7848be700f283841680ed24ce59c637f45e1f16ec8a6c35",
+        "nativeWidth": 1254,
+        "nativeHeight": 1254,
+        "recordSha256": "c0bbb20c630e1023fd803d7423e930728425ec8000f7ef8ddf7309d87dea3f38"
+      },
+      {
+        "recordPath": "designs/pc-original-03000-festivals-hd8-20261205-v001/sources/common/r05c06/native.png.generation.json",
+        "nativeSha256": "a68f5440d968512f765a07cda0a344641da5fa1ae15ff2fd0e7e011753957bfc",
+        "nativeWidth": 1254,
+        "nativeHeight": 1254,
+        "recordSha256": "8724d23dbb53f6eca09ddb12a4c18c65e6f02e4aa60b0acb919bf6c65bf8f19e"
+      },
+      {
+        "recordPath": "designs/pc-original-03000-festivals-hd8-20261205-v001/sources/common/r05c07/native.png.generation.json",
+        "nativeSha256": "4dc241e5f584a3f370bb3ac022ccda7f89122efccb8b5ab477241116e6560358",
+        "nativeWidth": 1254,
+        "nativeHeight": 1254,
+        "recordSha256": "848280441ee17ae43233dfe8e1ecc5486cb4fba9e5bcf3d1f82b10f44707bb5b"
+      },
+      {
+        "recordPath": "designs/pc-original-03000-festivals-hd8-20261205-v001/sources/common/r05c08/native.png.generation.json",
+        "nativeSha256": "55bcae901fb51994e4735e51726aa39b511996c116d6596d8cdfb3ddfce25345",
+        "nativeWidth": 1254,
+        "nativeHeight": 1254,
+        "recordSha256": "6121692c3e8015a6ce0953fa37f61d5a79a3eb0d171a328ef05f6aec8e11c520"
+      },
+      {
+        "recordPath": "designs/pc-original-03000-festivals-hd8-20261205-v001/sources/common/r05c09/native.png.generation.json",
+        "nativeSha256": "481bedf4284bbeae4dcc4a613e9ca68e454fb4b2e362063eec75dddc3ab38c5b",
+        "nativeWidth": 1254,
+        "nativeHeight": 1254,
+        "recordSha256": "38aa32642e76c8a811740903e19a21a9677084b7aeb06f620f786c50a64ca9bd"
+      },
+      {
+        "recordPath": "designs/pc-original-03000-festivals-hd8-20261205-v001/sources/common/r05c10/native.png.generation.json",
+        "nativeSha256": "5d184b37d6851901bdbb8a9718dab19d3bc20663c125a374d47a359e18eaa451",
+        "nativeWidth": 1254,
+        "nativeHeight": 1254,
+        "recordSha256": "46e003a9255634ac8b31722f8d614b7efe3f9d9478d6d518844baf26ed048fd2"
+      },
+      {
+        "recordPath": "designs/pc-original-03000-festivals-hd8-20261205-v001/sources/common/r05c11/native.png.generation.json",
+        "nativeSha256": "49ee5a73ac75b51c5aa5959f2e3c780562a596ed8294ee0d3b9248a5c9d4a76d",
+        "nativeWidth": 1254,
+        "nativeHeight": 1254,
+        "recordSha256": "7f5bf23253bcd254115ec3ba8b50d801370c1891b00f444f8e5eac5365fb8f41"
+      },
+      {
+        "recordPath": "designs/pc-original-03000-festivals-hd8-20261205-v001/sources/common/r05c12/native.png.generation.json",
+        "nativeSha256": "be0c2765b49cd91482359bc552616da15c73803941222b4a5b4bf6833b27d20c",
+        "nativeWidth": 1254,
+        "nativeHeight": 1254,
+        "recordSha256": "f2b5011ab638f98b7278861c24f0669af39b4ff5ed918099b62b47aae5ff8c16"
+      },
+      {
+        "recordPath": "designs/pc-original-03000-festivals-hd8-20261205-v001/sources/common/r06c12/native.png.generation.json",
+        "nativeSha256": "f638b30f35b9ca7950eec21c61fedf2e9142b752869a960bc0da4238491ae415",
+        "nativeWidth": 1254,
+        "nativeHeight": 1254,
+        "recordSha256": "51313d9699679ba5d88753a179eb0ec5085dd56ea5e17315f6636c398efc435c"
+      },
+      {
+        "recordPath": "designs/pc-original-03000-festivals-hd8-20261205-v001/sources/common/r06c11/native.png.generation.json",
+        "nativeSha256": "e76723384f939a60d84847a61171f2ced8dcbaf92edc35aec2476790db2dc404",
+        "nativeWidth": 1254,
+        "nativeHeight": 1254,
+        "recordSha256": "1c84c546bd54fb01a2deed77d4429139d3fb7840fe0dfb42e5a9c1b60b73eff4"
+      },
+      {
+        "recordPath": "designs/pc-original-03000-festivals-hd8-20261205-v001/sources/common/r06c10/native.png.generation.json",
+        "nativeSha256": "33f05af856be377f9eeb8a97958656e83bc24641313678123492ae17420c1f75",
+        "nativeWidth": 1254,
+        "nativeHeight": 1254,
+        "recordSha256": "79b3a228bbd971579f8875bf019d6908bf433e43f11baeaf6ebc5fdc2937acd2"
+      },
+      {
+        "recordPath": "designs/pc-original-03000-festivals-hd8-20261205-v001/sources/common/r06c09/native.png.generation.json",
+        "nativeSha256": "2094349133aec8d4f1c583759857a7b8795a9bc2967d2d0bc5f563c388093b4d",
+        "nativeWidth": 1254,
+        "nativeHeight": 1254,
+        "recordSha256": "76f053d34a31d399b07d47ac02019bf8aa17a15c1f6966c4b996f9989f740b53"
+      },
+      {
+        "recordPath": "designs/pc-original-03000-festivals-hd8-20261205-v001/sources/common/r06c08/native.png.generation.json",
+        "nativeSha256": "71cf2c76867dca43424c98f75f97663804110f545be03b719cbe00df7fe754d2",
+        "nativeWidth": 1254,
+        "nativeHeight": 1254,
+        "recordSha256": "19e5515b3a2b7e97e0c152b5dd671e0798f93d8c9695d6da52e449d4e41c316c"
+      },
+      {
+        "recordPath": "designs/pc-original-03000-festivals-hd8-20261205-v001/sources/common/r06c07/native.png.generation.json",
+        "nativeSha256": "47feabb6464244012d093831f8bc7d822a71cd8e2823f851982010bdb8d2ba59",
+        "nativeWidth": 1254,
+        "nativeHeight": 1254,
+        "recordSha256": "f012a8740d3cbc0a7b0c36da76bc64ad628a62621c72549d24d05068c54260da"
+      },
+      {
+        "recordPath": "designs/pc-original-03000-festivals-hd8-20261205-v001/sources/common/r06c06/native.png.generation.json",
+        "nativeSha256": "9e93ad93c53536e6b3ece0f19a4503a857255e6a8a64bb6387153bf31f0c20cb",
+        "nativeWidth": 1254,
+        "nativeHeight": 1254,
+        "recordSha256": "0f0b1b9b76c24e31753546d72c347264d1baadcb0fbab7ad967f5da5c1a081fd"
+      },
+      {
+        "recordPath": "designs/pc-original-03000-festivals-hd8-20261205-v001/sources/common/r06c05/native.png.generation.json",
+        "nativeSha256": "9ffcc40c4ac63901ff95bfaac414f6526a9d5a6a046f0f83be2ce73ff7295568",
+        "nativeWidth": 1254,
+        "nativeHeight": 1254,
+        "recordSha256": "d752207ac6cf794ac74afbebfd5bf6414503468f1f9b122a58acc9f610a9ec86"
+      },
+      {
+        "recordPath": "designs/pc-original-03000-festivals-hd8-20261205-v001/sources/common/r06c04/native.png.generation.json",
+        "nativeSha256": "9842fff22e8bdd51f667e974d5b38add8af8919c497335af0f572a35a8ff5d18",
+        "nativeWidth": 1254,
+        "nativeHeight": 1254,
+        "recordSha256": "34396ce4fa6caf863cd7eb7e824e8ecf4e5c759b22682e4b61d5106c593dec33"
+      },
+      {
+        "recordPath": "designs/pc-original-03000-festivals-hd8-20261205-v001/sources/common/r06c03/native.png.generation.json",
+        "nativeSha256": "a66b4f57f7646df8fc7eefea3470e2a1774e84f7f563ef2dce92411cbf04782b",
+        "nativeWidth": 1254,
+        "nativeHeight": 1254,
+        "recordSha256": "753f76c0dc188f8e64f9f3b75937e9178693e9dcf0f74b70391c6b4447ceda1b"
+      },
+      {
+        "recordPath": "designs/pc-original-03000-festivals-hd8-20261205-v001/sources/common/r06c02/native.png.generation.json",
+        "nativeSha256": "570d9ea2f83553e8e7deea500950d1a9695c8a3e3144db74518521042dec8875",
+        "nativeWidth": 1254,
+        "nativeHeight": 1254,
+        "recordSha256": "80be98da791e589c44c01ae7a2f279a6fa14a6fded880404b5f2f9524fd58e42"
+      },
+      {
+        "recordPath": "designs/pc-original-03000-festivals-hd8-20261205-v001/sources/common/r06c01/native.png.generation.json",
+        "nativeSha256": "0a563fa00d7e9adabfff8e9b2a5a8965af59d01c4c9bdb20a60d7b658497bfec",
+        "nativeWidth": 1254,
+        "nativeHeight": 1254,
+        "recordSha256": "5e169e7353685b3b41e01cf24bf24e626fd8aeba6d93af28b404f6524107e3ce"
+      },
+      {
+        "recordPath": "designs/pc-original-03000-festivals-hd8-20261205-v001/sources/common/r07c01/native.png.generation.json",
+        "nativeSha256": "47a2713721648215d5b93042fcf67815bcc8c1555ba77dbe50daaa659ff9797e",
+        "nativeWidth": 1254,
+        "nativeHeight": 1254,
+        "recordSha256": "126c9cf129aef6db02a6b5fb5dc7874608ccd24e3a7b8ec1acdee9655a9e81e2"
+      },
+      {
+        "recordPath": "designs/pc-original-03000-festivals-hd8-20261205-v001/sources/common/r07c02/native.png.generation.json",
+        "nativeSha256": "98e64d260b481661d220921856a3109aa46cb4efca93a12438b21c892ff7616d",
+        "nativeWidth": 1254,
+        "nativeHeight": 1254,
+        "recordSha256": "fb42ed36bbf284b8b308d0d9afe12a0797f6ad0f538e640b749b8d498b02bf15"
+      },
+      {
+        "recordPath": "designs/pc-original-03000-festivals-hd8-20261205-v001/sources/common/r07c03/native.png.generation.json",
+        "nativeSha256": "7a85488df71617d404bd4d6ee7027a13634962732dafb10f8c240928f42f2e32",
+        "nativeWidth": 1254,
+        "nativeHeight": 1254,
+        "recordSha256": "da6631afed216d438d8cdb53c44370c4825457177c77f2407a54b94bd23ba217"
+      },
+      {
+        "recordPath": "designs/pc-original-03000-festivals-hd8-20261205-v001/sources/common/r07c04/native.png.generation.json",
+        "nativeSha256": "96f8a82cf5e896c8250ac900ff404843369b73ab93a97409255f70771d1c5897",
+        "nativeWidth": 1254,
+        "nativeHeight": 1254,
+        "recordSha256": "d3d4ee200d0898acd5ec5c4800c2a42894f64ff19b6559663c29b704971ab4c8"
+      },
+      {
+        "recordPath": "designs/pc-original-03000-festivals-hd8-20261205-v001/sources/common/r07c05/native.png.generation.json",
+        "nativeSha256": "92399917db70029dc935762ab646855399e9aec53e330496ea5cd082de27d790",
+        "nativeWidth": 1254,
+        "nativeHeight": 1254,
+        "recordSha256": "016240bdfdd21709ea1343836801e36c0fefa973ce131d51a7c4e66aa39cbb6b"
+      },
+      {
+        "recordPath": "designs/pc-original-03000-festivals-hd8-20261205-v001/sources/common/r07c06/native.png.generation.json",
+        "nativeSha256": "0b2138051949219755cd9de0262f7750323fda0c37093d9e2ac894b65cb86bfb",
+        "nativeWidth": 1254,
+        "nativeHeight": 1254,
+        "recordSha256": "bc610f214a9ecde7c78311c01a1c9cb88ca7cd09f0da16ca026cce20f164cf50"
+      },
+      {
+        "recordPath": "designs/pc-original-03000-festivals-hd8-20261205-v001/sources/common/r07c07/native.png.generation.json",
+        "nativeSha256": "d2505ac5c8c3349a0761e140e6b421d5f2d7878c2129ad460080caac5e4c6452",
+        "nativeWidth": 1254,
+        "nativeHeight": 1254,
+        "recordSha256": "c3a5fbfff528c436744978aacb58c9fb4775c3ace4bdb3d15e47543a66a70148"
+      },
+      {
+        "recordPath": "designs/pc-original-03000-festivals-hd8-20261205-v001/sources/common/r07c08/native.png.generation.json",
+        "nativeSha256": "d41771a46edeba79bcde2fd82d36e3ca4f2c5eec88f9648edff719684ff8b322",
+        "nativeWidth": 1254,
+        "nativeHeight": 1254,
+        "recordSha256": "5176f750cdd5b6863bf25491bbfe08383c1825fd698dfdd0272a8464bdae91af"
+      },
+      {
+        "recordPath": "designs/pc-original-03000-festivals-hd8-20261205-v001/sources/common/r07c09/native.png.generation.json",
+        "nativeSha256": "a99646c700f42500b695adbd6cc174ecc285b1862dfe773a08471857069c1558",
+        "nativeWidth": 1254,
+        "nativeHeight": 1254,
+        "recordSha256": "a1956c49b91bf1f4c87b83294c1b7078e906176b842a474c7a446faf2f8a15a9"
+      },
+      {
+        "recordPath": "designs/pc-original-03000-festivals-hd8-20261205-v001/sources/common/r07c10/native.png.generation.json",
+        "nativeSha256": "b3041c7171390dc3d8cad65c3ccb73d1ce6afe04fa58d3d61a90ded9a0440b32",
+        "nativeWidth": 1254,
+        "nativeHeight": 1254,
+        "recordSha256": "db0214dc45393b57eade8e474012a40fa1f1119768935e093e1ad12c84df26c5"
+      },
+      {
+        "recordPath": "designs/pc-original-03000-festivals-hd8-20261205-v001/sources/common/r07c11/native.png.generation.json",
+        "nativeSha256": "c11c8ef4a9eb649a13e597a6e579fb5ad4bb201c30d9bf916d8e4cefedb5ed7f",
+        "nativeWidth": 1254,
+        "nativeHeight": 1254,
+        "recordSha256": "252456d89d7bf4c13c57444ad2aedc0bfbf4342893c0bb45919cd84a2468b148"
+      },
+      {
+        "recordPath": "designs/pc-original-03000-festivals-hd8-20261205-v001/sources/common/r07c12/native.png.generation.json",
+        "nativeSha256": "8598fac8a861c560587ec23c56207b253e333a522c6ddd934a20147375930213",
+        "nativeWidth": 1254,
+        "nativeHeight": 1254,
+        "recordSha256": "d4f29a846bfc8d13092f1254daa4069cd3e27473908212b22cccc1e5d65356dd"
+      },
+      {
+        "recordPath": "designs/pc-original-03000-festivals-hd8-20261205-v001/sources/common/r08c12/native.png.generation.json",
+        "nativeSha256": "12d631c5821cc2fcd565289561d769e5790d01af5586046eb710c1e2c14fcd21",
+        "nativeWidth": 1254,
+        "nativeHeight": 1254,
+        "recordSha256": "ca437be9640e03528c229a9830fc5e2c015a07ab6437b4c9e074ec7480a0acff"
+      },
+      {
+        "recordPath": "designs/pc-original-03000-festivals-hd8-20261205-v001/sources/common/r08c11/native.png.generation.json",
+        "nativeSha256": "24a2f6e8a4d7a77dac1d4dece68ec9a66934f0df5571286d5ad97d57fde62ab6",
+        "nativeWidth": 1254,
+        "nativeHeight": 1254,
+        "recordSha256": "206ed3d124b59c73e65ee0435612f1a0f785c6c34046cf1e6dbe08e2e09370e1"
+      },
+      {
+        "recordPath": "designs/pc-original-03000-festivals-hd8-20261205-v001/sources/common/r08c10/native.png.generation.json",
+        "nativeSha256": "8ae1dba785e992ef5c2df4edfb00f0e070dd098db87678dabcb51da82906abd5",
+        "nativeWidth": 1254,
+        "nativeHeight": 1254,
+        "recordSha256": "61497b09bc98e3d14241e18fbea38090d2fe62b2317dbf180ef04bd5e7e3b580"
+      },
+      {
+        "recordPath": "designs/pc-original-03000-festivals-hd8-20261205-v001/sources/common/r08c09/native.png.generation.json",
+        "nativeSha256": "ba0c3c9ea74067bdc9e4baacb77a709c3290bc8e3b9227d3640daedc7b580d86",
+        "nativeWidth": 1254,
+        "nativeHeight": 1254,
+        "recordSha256": "0f327bfc456cb805939e4f9a78e3e41227fc1f39e47eef6d9ced529d5f9c4a5d"
+      },
+      {
+        "recordPath": "designs/pc-original-03000-festivals-hd8-20261205-v001/sources/common/r08c08/native.png.generation.json",
+        "nativeSha256": "e3df12567dc9a2142fec77349ce45018333ecbba4e108268c21e7736de455576",
+        "nativeWidth": 1254,
+        "nativeHeight": 1254,
+        "recordSha256": "2870ae0464bec1811b86e76f9e1a7d914ffa99c01575c75910642531cf522476"
+      },
+      {
+        "recordPath": "designs/pc-original-03000-festivals-hd8-20261205-v001/sources/common/r08c07/native.png.generation.json",
+        "nativeSha256": "15f9fb54a72f9b6d4d53412e8930ad2901a80abe54522fb70eb2c07c384fe730",
+        "nativeWidth": 1254,
+        "nativeHeight": 1254,
+        "recordSha256": "839ab4621f1a4461417bdc973e9cb2f29f9da5fdb77a5cb0defbfb0766c7ef44"
+      },
+      {
+        "recordPath": "designs/pc-original-03000-festivals-hd8-20261205-v001/sources/common/r08c06/native.png.generation.json",
+        "nativeSha256": "5d2ce9ca76e01d0dbb7e4bc58a0801908f0c8b540cf823deaa2f06254bd49d3b",
+        "nativeWidth": 1254,
+        "nativeHeight": 1254,
+        "recordSha256": "0185f6d9e1c6f344d35e0a6a4846f531a4c4dc07c972e3cce95c1fb2ab7f72a5"
+      },
+      {
+        "recordPath": "designs/pc-original-03000-festivals-hd8-20261205-v001/sources/common/r08c05/native.png.generation.json",
+        "nativeSha256": "cecab4ac716863f2be269dff0fd1bee5649f1876904ffa3fd2fb11641ed967ed",
+        "nativeWidth": 1254,
+        "nativeHeight": 1254,
+        "recordSha256": "6791831d66529ec1a3b7f9061d219973ec4955968aaa285edf6e56616bd722fc"
+      },
+      {
+        "recordPath": "designs/pc-original-03000-festivals-hd8-20261205-v001/sources/common/r08c04/native.png.generation.json",
+        "nativeSha256": "a2666068dfbcc72b3e4a5a2a414775328eb2b17533419806b4d42b17b92596d6",
+        "nativeWidth": 1254,
+        "nativeHeight": 1254,
+        "recordSha256": "350a0e6b77d4bfef4fe2c84c6b772b1cef73fe8a4ddbf8025e055973ef27957f"
+      },
+      {
+        "recordPath": "designs/pc-original-03000-festivals-hd8-20261205-v001/sources/common/r08c03/native.png.generation.json",
+        "nativeSha256": "8c895b62e57edc7792783d8376507a4ab32ff962bbd50992e2391f31d0d40926",
+        "nativeWidth": 1254,
+        "nativeHeight": 1254,
+        "recordSha256": "8101c10912f5066924dd3278ba08fc8084d9590401b13254f0ba83f4f4864ebe"
+      },
+      {
+        "recordPath": "designs/pc-original-03000-festivals-hd8-20261205-v001/sources/common/r08c02/native.png.generation.json",
+        "nativeSha256": "8a952b4c70bc5e218c24fea3968ae749b4511d6a75514d4b009fa436fcbfcdfa",
+        "nativeWidth": 1254,
+        "nativeHeight": 1254,
+        "recordSha256": "fcb01ef1ed1669fe3ee400a3738e3d12bdf7322b43be9b523768337509339890"
+      },
+      {
+        "recordPath": "designs/pc-original-03000-festivals-hd8-20261205-v001/sources/common/r08c01/native.png.generation.json",
+        "nativeSha256": "d1230c422620de5f80db7b23afed00ea527f9bc853a674c60d44d788d45e4eaf",
+        "nativeWidth": 1254,
+        "nativeHeight": 1254,
+        "recordSha256": "0ee3f1436a5115e9d94681387d27afcd6db07a70bee4843c23821eb15940e589"
+      },
+      {
+        "recordPath": "designs/pc-original-03000-festivals-hd8-20261205-v001/sources/common/r09c01/native.png.generation.json",
+        "nativeSha256": "fdd2a54281ddbd633477298987ea90dcca93d27028f70ffe76a2c0ffb06bdb34",
+        "nativeWidth": 1254,
+        "nativeHeight": 1254,
+        "recordSha256": "172d28d5b1fca289599449605813ca6fad7529b5da88231561d543915e13f88c"
+      },
+      {
+        "recordPath": "designs/pc-original-03000-festivals-hd8-20261205-v001/sources/common/r09c02/native.png.generation.json",
+        "nativeSha256": "7a958498b5df08a4869a301ed1595ad45c33a0d6107110df840edf234979bf08",
+        "nativeWidth": 1254,
+        "nativeHeight": 1254,
+        "recordSha256": "6f4ded1c95f6603d6141a7bdc18b657937375e0cea52a6e4b9731085bf1b0ed7"
+      },
+      {
+        "recordPath": "designs/pc-original-03000-festivals-hd8-20261205-v001/sources/common/r09c03/native.png.generation.json",
+        "nativeSha256": "800edf995d01e582c3ede7ba56a99f80117427302173ff1acffecb58fd304b74",
+        "nativeWidth": 1254,
+        "nativeHeight": 1254,
+        "recordSha256": "73ab822193a2f8cb588ca40b33c0ce79044a5403c4a77643ddb87ab56895c22c"
+      },
+      {
+        "recordPath": "designs/pc-original-03000-festivals-hd8-20261205-v001/sources/common/r09c04/native.png.generation.json",
+        "nativeSha256": "7b8c12ef214ca54b394e84f8c1a4ae263cf11bb5b2e7d7abf8ebc793cb47fa71",
+        "nativeWidth": 1254,
+        "nativeHeight": 1254,
+        "recordSha256": "6b72e912db6a5d687466e122f28c23be34c148da0aa501bd5a3b597f34a55267"
+      },
+      {
+        "recordPath": "designs/pc-original-03000-festivals-hd8-20261205-v001/sources/common/r09c05/native.png.generation.json",
+        "nativeSha256": "3b08aca6a3128e54877718337930622661fabf1bda7b869aa491bf789515a893",
+        "nativeWidth": 1254,
+        "nativeHeight": 1254,
+        "recordSha256": "0d61008f2f41db9d5e03039e452c1c87eebc7bc639da5d5544a483d0fce1c7e4"
+      },
+      {
+        "recordPath": "designs/pc-original-03000-festivals-hd8-20261205-v001/sources/common/r09c06/native.png.generation.json",
+        "nativeSha256": "00cd9aaf120252ce508238d86f06a24040d3817508cdaa552f78e0dd4c9fd840",
+        "nativeWidth": 1254,
+        "nativeHeight": 1254,
+        "recordSha256": "d9c20ebb982ca3e1be164c6a0022d42b83ec88880675d14476f915159ad5cac4"
+      },
+      {
+        "recordPath": "designs/pc-original-03000-festivals-hd8-20261205-v001/sources/common/r09c07/native.png.generation.json",
+        "nativeSha256": "a63346364a86aa24da0081b5db82e71cc0a6b0b1e1203bdf0bbaf3a2e049b3a7",
+        "nativeWidth": 1254,
+        "nativeHeight": 1254,
+        "recordSha256": "6ca4fdb0232b192527042d44424382bc8b9a4a0f65531f9077efd3572ac71353"
+      },
+      {
+        "recordPath": "designs/pc-original-03000-festivals-hd8-20261205-v001/sources/common/r09c08/native.png.generation.json",
+        "nativeSha256": "eb16a076dfd0209a8753a6b40b5c62d89d2ec14b38b8ba2664d17aaf300df0ef",
+        "nativeWidth": 1254,
+        "nativeHeight": 1254,
+        "recordSha256": "b7ba2f1438185293ea0cee3747dba6b87338f2d03588c0a6ba14214b5916d410"
+      },
+      {
+        "recordPath": "designs/pc-original-03000-festivals-hd8-20261205-v001/sources/common/r09c09/native.png.generation.json",
+        "nativeSha256": "b437e84febc6e8f0cc5cfd6270f7c744d7c188cbaea3518916b5f88f1c9a728f",
+        "nativeWidth": 1254,
+        "nativeHeight": 1254,
+        "recordSha256": "14e0da5f3a930d8d453822c29dad7256ea5444416a8e5cd5a8efc776599a3ed7"
+      },
+      {
+        "recordPath": "designs/pc-original-03000-festivals-hd8-20261205-v001/sources/common/r09c10/native.png.generation.json",
+        "nativeSha256": "1f6085ae483c7e8470ac10d900387f6434a8b24e05d0531db0cf2a29574124f2",
+        "nativeWidth": 1254,
+        "nativeHeight": 1254,
+        "recordSha256": "d1071a5acf7832c8bfc6794b2f6fe936a04868c8e5a38022dbbea6e1a8e7ed75"
+      },
+      {
+        "recordPath": "designs/pc-original-03000-festivals-hd8-20261205-v001/sources/common/r09c11/native.png.generation.json",
+        "nativeSha256": "120b5837766f6e216b4fdfe98c18c4fc3cd0dad0e663b5655aead720b2beb055",
+        "nativeWidth": 1254,
+        "nativeHeight": 1254,
+        "recordSha256": "fe3cf28c533d8db6152abcd62bbd977e7bbf794220ff101830649ff319276091"
+      },
+      {
+        "recordPath": "designs/pc-original-03000-festivals-hd8-20261205-v001/sources/common/r09c12/native.png.generation.json",
+        "nativeSha256": "118eb540e1d6425a5fcaea5180453e1f4f3956f7a9b7b2e457fa7b074ae0ad0e",
+        "nativeWidth": 1254,
+        "nativeHeight": 1254,
+        "recordSha256": "b1505a3ff0ad47f791c121dff9ba13d42c5ea68ea94e715f3ebaa40051337a15"
+      },
+      {
+        "recordPath": "designs/pc-original-03000-festivals-hd8-20261205-v001/sources/common/r10c12/native.png.generation.json",
+        "nativeSha256": "6b3a7025906b9d9004a609796b7980f5b6c1786ec9e4bb94c68102e9abb0b056",
+        "nativeWidth": 1254,
+        "nativeHeight": 1254,
+        "recordSha256": "75004d7a5428c96a3a1347d044fcce63cb07f7a3123d82460c31ae745d46627b"
+      },
+      {
+        "recordPath": "designs/pc-original-03000-festivals-hd8-20261205-v001/sources/common/r10c11/native.png.generation.json",
+        "nativeSha256": "02179fab0955b1e75d4642c964089e5f878e65e63d0650bb0e0bc3241954e470",
+        "nativeWidth": 1254,
+        "nativeHeight": 1254,
+        "recordSha256": "47c36fd8c65d75c250894091e22838bd39bbd61798d6f665dbb48dc66ef41f8b"
+      },
+      {
+        "recordPath": "designs/pc-original-03000-festivals-hd8-20261205-v001/sources/common/r10c10/native.png.generation.json",
+        "nativeSha256": "d4a6b8ddbbcb249b5c0cc0960f9c6e3c68f9aed05c3339d3451930024f79a813",
+        "nativeWidth": 1254,
+        "nativeHeight": 1254,
+        "recordSha256": "9e948c6eaf474edd796ab6531b4bd7b2f06d7df1d46b5a8e337b0570cfae7a0e"
+      },
+      {
+        "recordPath": "designs/pc-original-03000-festivals-hd8-20261205-v001/sources/common/r10c09/native.png.generation.json",
+        "nativeSha256": "19f77bc5916f9f363a19846d090fdcadf0d8c36776f1acfbfe8d93254bad9109",
+        "nativeWidth": 1254,
+        "nativeHeight": 1254,
+        "recordSha256": "51d2a34b98b5885b305c7defe72b42aaba8b9bcc0a78dc169ac55c57e2916d22"
+      },
+      {
+        "recordPath": "designs/pc-original-03000-festivals-hd8-20261205-v001/sources/common/r10c08/native.png.generation.json",
+        "nativeSha256": "06b06c6a4a874695fa7dda465fcf80f2a416cec43169cd7d70bf47cd683ce903",
+        "nativeWidth": 1254,
+        "nativeHeight": 1254,
+        "recordSha256": "64de478fcfe11c38ceef5c3810d14371bd5ead2d8700efd6ed26f6bdfef76143"
+      },
+      {
+        "recordPath": "designs/pc-original-03000-festivals-hd8-20261205-v001/sources/common/r10c07/native.png.generation.json",
+        "nativeSha256": "7582e52417cfb59df759f95e2f674921fa566751c5f8eb5f8edcaeaa6a374aa5",
+        "nativeWidth": 1254,
+        "nativeHeight": 1254,
+        "recordSha256": "347465c1b27d0db638dabf0070fa27a774730b76068cd2b16c8380d6e64c675e"
+      },
+      {
+        "recordPath": "designs/pc-original-03000-festivals-hd8-20261205-v001/sources/common/r10c06/native.png.generation.json",
+        "nativeSha256": "0c2790146c4585dc8731c71a541ce31b26edf635b57f91e2cb8d8ca08be7d5a1",
+        "nativeWidth": 1254,
+        "nativeHeight": 1254,
+        "recordSha256": "337bb2f18a73838a309a750a01bb83dc3143c31abf967ad00d1da8b61e7c079b"
+      },
+      {
+        "recordPath": "designs/pc-original-03000-festivals-hd8-20261205-v001/sources/common/r10c05/native.png.generation.json",
+        "nativeSha256": "7092700205499e03efaa8e21ab33bf68309bfcf1d88f9b9bc4cf78c7c2bed266",
+        "nativeWidth": 1254,
+        "nativeHeight": 1254,
+        "recordSha256": "cd1ba8bad009803c5459ed712913aa98bf1ffeb33a085b37e23ea1b57fa46bf3"
+      },
+      {
+        "recordPath": "designs/pc-original-03000-festivals-hd8-20261205-v001/sources/common/r10c04/native.png.generation.json",
+        "nativeSha256": "182c91d2b312b65f721fc18775234ed4183df61af1183f5f2d9a174cfc0d53f9",
+        "nativeWidth": 1254,
+        "nativeHeight": 1254,
+        "recordSha256": "cfed16c82e84913ccf6ce000e983a8520641caebda233cf19f3d77ce8ae3fc1f"
+      },
+      {
+        "recordPath": "designs/pc-original-03000-festivals-hd8-20261205-v001/sources/common/r10c03/native.png.generation.json",
+        "nativeSha256": "d2be16b8930fd99047adf4c83913598ada15fb9160f2ae9eeee5281efa5a1608",
+        "nativeWidth": 1254,
+        "nativeHeight": 1254,
+        "recordSha256": "657808e1e3c7e1a0831d28a93bbe7d2c030745fc7005a7d08e92e794b282efbf"
+      },
+      {
+        "recordPath": "designs/pc-original-03000-festivals-hd8-20261205-v001/sources/common/r10c02/native.png.generation.json",
+        "nativeSha256": "8ce03c1a898d34a222f3f8655f72f131cefdbdd86f751894a1e735ec63de28d7",
+        "nativeWidth": 1254,
+        "nativeHeight": 1254,
+        "recordSha256": "f3a02e1288895386414f9b29df63ea6a5819ae419245570e85bb884aea2434a2"
+      },
+      {
+        "recordPath": "designs/pc-original-03000-festivals-hd8-20261205-v001/sources/common/r10c01/native.png.generation.json",
+        "nativeSha256": "f2534c845960a2299e159a4b97f84052bda6292cca5b06bb01163ff592974bcc",
+        "nativeWidth": 1254,
+        "nativeHeight": 1254,
+        "recordSha256": "aca22cf8785a0e2589dee8a5bb03762dd547d4a4aea061527bbe2e9eb370e4a1"
+      },
+      {
+        "recordPath": "designs/pc-original-03000-festivals-hd8-20261205-v001/sources/common/r11c01/native.png.generation.json",
+        "nativeSha256": "2ed8346d2ff6dcc34ac48a3d4a36635bd2d8089a256da4afe2196e5136f61fc9",
+        "nativeWidth": 1254,
+        "nativeHeight": 1254,
+        "recordSha256": "b87ada9f9b8feef49718717bb919511cabd7932a9ce8609d3fe545dd0d4cc946"
+      },
+      {
+        "recordPath": "designs/pc-original-03000-festivals-hd8-20261205-v001/sources/common/r11c02/native.png.generation.json",
+        "nativeSha256": "80924080985b3ae99012b91ce7135710733b863f378876380467fa668efe3825",
+        "nativeWidth": 1254,
+        "nativeHeight": 1254,
+        "recordSha256": "7c30ad94ba5b037c7e60ff45fa592e2a32287fa076298332ed67a161c69c0185"
+      },
+      {
+        "recordPath": "designs/pc-original-03000-festivals-hd8-20261205-v001/sources/common/r11c03/native.png.generation.json",
+        "nativeSha256": "84e2b6efa69e69790fa2417533fddf4708886856e1f85f3be17b9279a8e6eab1",
+        "nativeWidth": 1254,
+        "nativeHeight": 1254,
+        "recordSha256": "8d464a61a67562e4ae42dee48b10b9eb54750d7df036714a3519d564e92a7966"
+      },
+      {
+        "recordPath": "designs/pc-original-03000-festivals-hd8-20261205-v001/sources/common/r11c04/native.png.generation.json",
+        "nativeSha256": "9bff951e7ddca2804af30322e5c9291814ec4c1b0fad5b1f1eb593c5b6f92802",
+        "nativeWidth": 1254,
+        "nativeHeight": 1254,
+        "recordSha256": "69382de8b1611efe7bea24a37fc9dfd174f8587378fd13b1d0fac01607e2511a"
+      },
+      {
+        "recordPath": "designs/pc-original-03000-festivals-hd8-20261205-v001/sources/common/r11c05/native.png.generation.json",
+        "nativeSha256": "93d0ab2bcaa7ca06e81528b380e8971e4ac6f9e39fa05eb7bd06cfe2379a9bb1",
+        "nativeWidth": 1254,
+        "nativeHeight": 1254,
+        "recordSha256": "7203c3f829e6ade23a4a4fe30b2992ff9b5f55bcdcdb9dde75763f66572b00bf"
+      },
+      {
+        "recordPath": "designs/pc-original-03000-festivals-hd8-20261205-v001/sources/common/r11c06/native.png.generation.json",
+        "nativeSha256": "605b5f30e3eb74e4e1044752fc1a12ac3f741e901384ce68a526352c40e07d65",
+        "nativeWidth": 1254,
+        "nativeHeight": 1254,
+        "recordSha256": "dc41aea9418fd1e23a3104c444753f16a584fb154fab6e208fb82d4ef692b5a7"
+      },
+      {
+        "recordPath": "designs/pc-original-03000-festivals-hd8-20261205-v001/sources/common/r11c07/native.png.generation.json",
+        "nativeSha256": "5608e997b3da12a41cb2ffdb58ab5ebde9c27da9517df5830c62ee40365f6b53",
+        "nativeWidth": 1254,
+        "nativeHeight": 1254,
+        "recordSha256": "ee2be80cf1491d30dd67cbf7778baa2283537e25bf4b9d19b374c727d2255597"
+      },
+      {
+        "recordPath": "designs/pc-original-03000-festivals-hd8-20261205-v001/sources/common/r11c08/native.png.generation.json",
+        "nativeSha256": "53173781604f57a239da8f954b405dd8cc2661702efc7f7d8e14fcb843f2a91d",
+        "nativeWidth": 1254,
+        "nativeHeight": 1254,
+        "recordSha256": "b4fc2121e197568f4d67b51ca69e7c130319574333c9384ffa5de20d56eea91a"
+      },
+      {
+        "recordPath": "designs/pc-original-03000-festivals-hd8-20261205-v001/sources/common/r11c09/native.png.generation.json",
+        "nativeSha256": "6742af9d6bf33c4a80e46fbe04e3bc34b60baf41a71accf22e8752ca5038146f",
+        "nativeWidth": 1254,
+        "nativeHeight": 1254,
+        "recordSha256": "6659d32cd68f090c5854408f66d1f85982d20ce69b74637d2bbb7cf8175c54b2"
+      },
+      {
+        "recordPath": "designs/pc-original-03000-festivals-hd8-20261205-v001/sources/common/r11c10/native.png.generation.json",
+        "nativeSha256": "2468d9a62fb92b1fee817b9511b03a5bf6068acd30d177b4af60a0c711d9ad6c",
+        "nativeWidth": 1254,
+        "nativeHeight": 1254,
+        "recordSha256": "14387fb6033da53f4843fa82f4c87bf2e45f01d14e33a2f2aade63cb5a202c29"
+      },
+      {
+        "recordPath": "designs/pc-original-03000-festivals-hd8-20261205-v001/sources/common/r11c11/native.png.generation.json",
+        "nativeSha256": "23b81638cadb39383c0fb964b307ebee433c2fee8df10e1dd09eece0783beb1f",
+        "nativeWidth": 1254,
+        "nativeHeight": 1254,
+        "recordSha256": "5705b4a06f3df9180dbbd2a12da31dce49e669a3c324134f08d11288df48c1f8"
+      },
+      {
+        "recordPath": "designs/pc-original-03000-festivals-hd8-20261205-v001/sources/common/r11c12/native.png.generation.json",
+        "nativeSha256": "8f323f2e791e4a478ed7f259bf73b463d4cc9b639ab4ee58535ca5a698296dfb",
+        "nativeWidth": 1254,
+        "nativeHeight": 1254,
+        "recordSha256": "667bbab7c768ba480aa194c458679e398b6e7ce838fe75286f01084105d6a212"
+      },
+      {
+        "recordPath": "designs/pc-original-03000-festivals-hd8-20261205-v001/sources/common/r12c12/native.png.generation.json",
+        "nativeSha256": "5df2b1ad3d171016b83ab379abe4cf7e3b9f9af4d6e3c87b1d776090cb7a36d6",
+        "nativeWidth": 1254,
+        "nativeHeight": 1254,
+        "recordSha256": "0af67e9efdc9a894bd85efa278127494af25b67f6d5260dd2eff70b0eb50c60d"
+      },
+      {
+        "recordPath": "designs/pc-original-03000-festivals-hd8-20261205-v001/sources/common/r12c11/native.png.generation.json",
+        "nativeSha256": "58178577406ea9168e584d67c7ff25696ede70dda5dee4286eebe759c4530a6f",
+        "nativeWidth": 1254,
+        "nativeHeight": 1254,
+        "recordSha256": "5fb552c411745fca6dba5a2be423677211476aaba644bdb89c8692b23ad9f03a"
+      },
+      {
+        "recordPath": "designs/pc-original-03000-festivals-hd8-20261205-v001/sources/common/r12c10/native.png.generation.json",
+        "nativeSha256": "50e9b44554b86b952dde8e4f4649cb0ee73c3062d2aa1e801d4a6d6851632de4",
+        "nativeWidth": 1254,
+        "nativeHeight": 1254,
+        "recordSha256": "50f6bddbe7e8745f93c11a74a60974a747cc6af50e98d82da670b6b01f0a641c"
+      },
+      {
+        "recordPath": "designs/pc-original-03000-festivals-hd8-20261205-v001/sources/common/r12c09/native.png.generation.json",
+        "nativeSha256": "4bba3318ab94b4e3559a6ec0446d97a0a9ae98c911c28e8c65fd8bf365eb9f3c",
+        "nativeWidth": 1254,
+        "nativeHeight": 1254,
+        "recordSha256": "c792d6996a6d4e9330bad85049f32755d5ac9efb0273c5c9ab571ca820f5bfde"
+      },
+      {
+        "recordPath": "designs/pc-original-03000-festivals-hd8-20261205-v001/sources/common/r12c08/native.png.generation.json",
+        "nativeSha256": "1d107e1ba4067eca4362d1fe1b3bfc0cd25291848ac5138f07b8b84c3fd60fdd",
+        "nativeWidth": 1254,
+        "nativeHeight": 1254,
+        "recordSha256": "4edd3d3efe2af2797b818f218c52e810ebe2417d64229eddfe63fdf9b4ed1698"
+      },
+      {
+        "recordPath": "designs/pc-original-03000-festivals-hd8-20261205-v001/sources/common/r12c07/native.png.generation.json",
+        "nativeSha256": "8c451952bbfcee8a1c345297acee19a02ea3cfe5e3bd7bfe76b06fffecb1ca54",
+        "nativeWidth": 1254,
+        "nativeHeight": 1254,
+        "recordSha256": "ef47001e21fb3e324fcb3273e0f72ec0b3f888d5e55a265c91c0a701aab94ff2"
+      },
+      {
+        "recordPath": "designs/pc-original-03000-festivals-hd8-20261205-v001/sources/common/r12c06/native.png.generation.json",
+        "nativeSha256": "2db7ba8d670da74c3abe300efec82071a8ae0f9fb588db33bbda0eb03469e705",
+        "nativeWidth": 1254,
+        "nativeHeight": 1254,
+        "recordSha256": "bcd127f8f1fb5cc1198bc8f1cfe57014d3ae577195ea9296308fa8a0dc4443a0"
+      },
+      {
+        "recordPath": "designs/pc-original-03000-festivals-hd8-20261205-v001/sources/common/r12c05/native.png.generation.json",
+        "nativeSha256": "5ec9e09418d861c051ec0225a4420d67e1dd191c111c4dce0350d5005611d744",
+        "nativeWidth": 1254,
+        "nativeHeight": 1254,
+        "recordSha256": "986bf8497822444ed11512df5f23c10f30d136afca99a39559f051089b9d84d4"
+      },
+      {
+        "recordPath": "designs/pc-original-03000-festivals-hd8-20261205-v001/sources/common/r12c04/native.png.generation.json",
+        "nativeSha256": "d84b7373c43e87d364d257acc5b8a8fa37badd2d254486a46c391caf46d8e7c9",
+        "nativeWidth": 1254,
+        "nativeHeight": 1254,
+        "recordSha256": "84e47aff075a79e9ba71542c69d211464b381689a4c6bc1df278d66275bb5858"
+      },
+      {
+        "recordPath": "designs/pc-original-03000-festivals-hd8-20261205-v001/sources/common/r12c03/native.png.generation.json",
+        "nativeSha256": "9b08a9641f75014cff6c600859df38db4f88b106a17aaa5f28c9ef548d3ade56",
+        "nativeWidth": 1254,
+        "nativeHeight": 1254,
+        "recordSha256": "75b2798ad06db605f99bee2ae2c59f19ab56cb2fa305435f8c7b81f5d7a8874b"
+      },
+      {
+        "recordPath": "designs/pc-original-03000-festivals-hd8-20261205-v001/sources/common/r12c02/native.png.generation.json",
+        "nativeSha256": "988416e14ad902e00b0a28a7eeffa25d49a67ec076cef8a87a325845d32c628f",
+        "nativeWidth": 1254,
+        "nativeHeight": 1254,
+        "recordSha256": "56f2f126d1fc4b64a41a23af14b555b5e8add98d7ec7ffef5866ecd826b446e3"
+      },
+      {
+        "recordPath": "designs/pc-original-03000-festivals-hd8-20261205-v001/sources/common/r12c01/native.png.generation.json",
+        "nativeSha256": "e37156e24d0fc3ec05a17e11ed7f5c579c8645788c1cb3f765d28f5ef8739e40",
+        "nativeWidth": 1254,
+        "nativeHeight": 1254,
+        "recordSha256": "c0696e87dddc1959f988721ec337f2396142c1e1191f878c019c99fb019a7beb"
+      },
+      {
+        "recordPath": "designs/pc-original-03000-festivals-hd8-20261205-v001/sources/common/north-neck-accepted-repair/native.png.generation.json",
+        "nativeSha256": "e7c4ab63e2d1a59b105da210e30be6a0972bf95824ab061f1bdf63b9e8d82980",
+        "nativeWidth": 1254,
+        "nativeHeight": 1254,
+        "recordSha256": "a8ede09df6ede66e0a4d53805737c82652bf718d81f7015baf7aa654dc856706"
+      },
+      {
+        "recordPath": "designs/pc-original-03000-festivals-hd8-20261205-v001/sources/midautumn/northeast-center/native.png.generation.json",
+        "nativeSha256": "9310ac54808a7284ac85e7156b1274060ebd1191fb30a985ad6ece177b4f0f25",
+        "nativeWidth": 1254,
+        "nativeHeight": 1254,
+        "recordSha256": "b6936543bdf2fe4ba9d2ea17d9544c7f40cf23533b5931746fc62ff4f7f97dd8"
+      },
+      {
+        "recordPath": "designs/pc-original-03000-festivals-hd8-20261205-v001/sources/midautumn/northeast-left/native.png.generation.json",
+        "nativeSha256": "8efbe009079201fe91ddfc088252c7d6d5ff1981adbf758aec69b2ae209432bb",
+        "nativeWidth": 1254,
+        "nativeHeight": 1254,
+        "recordSha256": "0c45f94a658e76b4c4f17424a18a5a1d45aa1488aee1ee1b9d24f9636811bef6"
+      },
+      {
+        "recordPath": "designs/pc-original-03000-festivals-hd8-20261205-v001/sources/midautumn/northeast-right/native.png.generation.json",
+        "nativeSha256": "5e94670fe9109cee59632fa0a66a00c3e893d0277074e62eb3e7435e2c469d04",
+        "nativeWidth": 1254,
+        "nativeHeight": 1254,
+        "recordSha256": "ff3735a5b6c7d58229b0f979227018b1df104c700a63ba3e9879e46d542d7b2a"
+      },
+      {
+        "recordPath": "designs/pc-original-03000-festivals-hd8-20261205-v001/sources/midautumn/stele-left/native.png.generation.json",
+        "nativeSha256": "71474399b8bd57fc26ff82577cc7cd9e8aa7e28d8e2cbcfa9363039dfa332f12",
+        "nativeWidth": 1254,
+        "nativeHeight": 1254,
+        "recordSha256": "830be8119c92aea231d1014b129e06a6b34de7d2f517e25599f54c141c444763"
+      },
+      {
+        "recordPath": "designs/pc-original-03000-festivals-hd8-20261205-v001/sources/midautumn/stele-right/native.png.generation.json",
+        "nativeSha256": "c705f2b35d3002a9596ee417275fad06a5fa27c357bf642889cc5690e3d7e382",
+        "nativeWidth": 1254,
+        "nativeHeight": 1254,
+        "recordSha256": "c3469047b122ca6294fef4ce44ca1128aa088db4f356791d5448041b8f354c4c"
+      },
+      {
+        "recordPath": "designs/pc-original-03000-festivals-hd8-20261205-v001/sources/midautumn/stump-mooncakes/native.png.generation.json",
+        "nativeSha256": "5df8c52b066e3ed24487fa2143168ff3b4a512b2fb0663a4d6f3c45d90a88a90",
+        "nativeWidth": 1254,
+        "nativeHeight": 1254,
+        "recordSha256": "4ade2b58b251f061b2857e72e59a955ac32160affc85a3936cad591bcc738555"
+      },
+      {
+        "recordPath": "designs/pc-original-03000-festivals-hd8-20261205-v001/sources/midautumn/stump-pomelo/native.png.generation.json",
+        "nativeSha256": "1ab0d9894bd175c125c0823a08ee618fa810cdf8d48638dbc694fd6afd6ddee0",
+        "nativeWidth": 1254,
+        "nativeHeight": 1254,
+        "recordSha256": "a308a56dfdb3142d360dcb29cbd6b3dab261808632ae509a3af288f738953fe0"
+      },
+      {
+        "recordPath": "designs/pc-original-03000-festivals-hd8-20261205-v001/sources/midautumn/stump-rabbit/native.png.generation.json",
+        "nativeSha256": "c77cc2a5c8c30df1b30c4d7003f7adfe3db4da58f4535f66b17950f70bbf2546",
+        "nativeWidth": 1254,
+        "nativeHeight": 1254,
+        "recordSha256": "aebd1d6829d5e5d45eab44447c3558f401d6ed18f442da20a60751ce5feb3120"
+      }
+    ]
+  },
+  "tiles": [
+    {
+      "row": 1,
+      "column": 1,
+      "resourcePath": "World/QdaoMaps20261102/map03000/pc03000-festivals-hd8-20261205-v001/mid-autumn/9ed29f28c9021a8c72c8038be102da7e3949cae8096f657a68ad00566e9abcf5/tiles/r01_c01",
+      "sha256": "63a5e38aa2df1ba3fe5d828206ebfe286d15a19fbcb669eb40fe964084c8cbfd",
+      "bytes": 5329390,
+      "derivedFrom": {
+        "masterSha256": "4c02c6a0cd9a9d72657263f1a954e958272cea566ad1d0e53146b6e1b519836a",
+        "sourcePixelRect": {
+          "x": 0,
+          "y": 0,
+          "width": 2048,
+          "height": 2048
+        },
+        "operation": "lossless-crop-replicate-edge-padding",
+        "effectivePixels": 4194304,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 1,
+      "column": 2,
+      "resourcePath": "World/QdaoMaps20261102/map03000/pc03000-festivals-hd8-20261205-v001/mid-autumn/9ed29f28c9021a8c72c8038be102da7e3949cae8096f657a68ad00566e9abcf5/tiles/r01_c02",
+      "sha256": "7f542ea88bb45628371daad31ffb08bd44912386e56710a87022efd13aeb8c19",
+      "bytes": 3660087,
+      "derivedFrom": {
+        "masterSha256": "4c02c6a0cd9a9d72657263f1a954e958272cea566ad1d0e53146b6e1b519836a",
+        "sourcePixelRect": {
+          "x": 2048,
+          "y": 0,
+          "width": 2048,
+          "height": 2048
+        },
+        "operation": "lossless-crop-replicate-edge-padding",
+        "effectivePixels": 4194304,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 1,
+      "column": 3,
+      "resourcePath": "World/QdaoMaps20261102/map03000/pc03000-festivals-hd8-20261205-v001/mid-autumn/9ed29f28c9021a8c72c8038be102da7e3949cae8096f657a68ad00566e9abcf5/tiles/r01_c03",
+      "sha256": "28663481ec807d9ff3e81cc544663ef779b3d0b415fcbf281f3b1120376b1f88",
+      "bytes": 4826523,
+      "derivedFrom": {
+        "masterSha256": "4c02c6a0cd9a9d72657263f1a954e958272cea566ad1d0e53146b6e1b519836a",
+        "sourcePixelRect": {
+          "x": 4096,
+          "y": 0,
+          "width": 2048,
+          "height": 2048
+        },
+        "operation": "lossless-crop-replicate-edge-padding",
+        "effectivePixels": 4194304,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 1,
+      "column": 4,
+      "resourcePath": "World/QdaoMaps20261102/map03000/pc03000-festivals-hd8-20261205-v001/mid-autumn/9ed29f28c9021a8c72c8038be102da7e3949cae8096f657a68ad00566e9abcf5/tiles/r01_c04",
+      "sha256": "e8c527aa947825c413b67dee6e1ab91dcbe7f40bcb6ac453062cf1ddc79eeeca",
+      "bytes": 5767737,
+      "derivedFrom": {
+        "masterSha256": "4c02c6a0cd9a9d72657263f1a954e958272cea566ad1d0e53146b6e1b519836a",
+        "sourcePixelRect": {
+          "x": 6144,
+          "y": 0,
+          "width": 2048,
+          "height": 2048
+        },
+        "operation": "lossless-crop-replicate-edge-padding",
+        "effectivePixels": 4194304,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 1,
+      "column": 5,
+      "resourcePath": "World/QdaoMaps20261102/map03000/pc03000-festivals-hd8-20261205-v001/mid-autumn/9ed29f28c9021a8c72c8038be102da7e3949cae8096f657a68ad00566e9abcf5/tiles/r01_c05",
+      "sha256": "4528354445c83e2bdfc2d52c1b78bd54b397dd022c2674565d469a8203d92dbf",
+      "bytes": 5322715,
+      "derivedFrom": {
+        "masterSha256": "4c02c6a0cd9a9d72657263f1a954e958272cea566ad1d0e53146b6e1b519836a",
+        "sourcePixelRect": {
+          "x": 8192,
+          "y": 0,
+          "width": 2048,
+          "height": 2048
+        },
+        "operation": "lossless-crop-replicate-edge-padding",
+        "effectivePixels": 4194304,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 1,
+      "column": 6,
+      "resourcePath": "World/QdaoMaps20261102/map03000/pc03000-festivals-hd8-20261205-v001/mid-autumn/9ed29f28c9021a8c72c8038be102da7e3949cae8096f657a68ad00566e9abcf5/tiles/r01_c06",
+      "sha256": "18b472ad729d271f31dfb5e5e04da4f9e084b14d9b7ef8adf8a6205d9815cabd",
+      "bytes": 4002401,
+      "derivedFrom": {
+        "masterSha256": "4c02c6a0cd9a9d72657263f1a954e958272cea566ad1d0e53146b6e1b519836a",
+        "sourcePixelRect": {
+          "x": 10240,
+          "y": 0,
+          "width": 2048,
+          "height": 2048
+        },
+        "operation": "lossless-crop-replicate-edge-padding",
+        "effectivePixels": 4194304,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 1,
+      "column": 7,
+      "resourcePath": "World/QdaoMaps20261102/map03000/pc03000-festivals-hd8-20261205-v001/mid-autumn/9ed29f28c9021a8c72c8038be102da7e3949cae8096f657a68ad00566e9abcf5/tiles/r01_c07",
+      "sha256": "80e72780febaf7d09da27b25868fcff45f17458e6750d8df17cd748ca5e07a77",
+      "bytes": 250665,
+      "derivedFrom": {
+        "masterSha256": "4c02c6a0cd9a9d72657263f1a954e958272cea566ad1d0e53146b6e1b519836a",
+        "sourcePixelRect": {
+          "x": 12288,
+          "y": 0,
+          "width": 157,
+          "height": 2048
+        },
+        "operation": "lossless-crop-replicate-edge-padding",
+        "effectivePixels": 321536,
+        "paddingPixels": 3872768
+      }
+    },
+    {
+      "row": 2,
+      "column": 1,
+      "resourcePath": "World/QdaoMaps20261102/map03000/pc03000-festivals-hd8-20261205-v001/mid-autumn/9ed29f28c9021a8c72c8038be102da7e3949cae8096f657a68ad00566e9abcf5/tiles/r02_c01",
+      "sha256": "8fca54d4333216faaca3be1ef7213f870e6432372ddb1d1aaaaf3321f36b2bb4",
+      "bytes": 5184020,
+      "derivedFrom": {
+        "masterSha256": "4c02c6a0cd9a9d72657263f1a954e958272cea566ad1d0e53146b6e1b519836a",
+        "sourcePixelRect": {
+          "x": 0,
+          "y": 2048,
+          "width": 2048,
+          "height": 2048
+        },
+        "operation": "lossless-crop-replicate-edge-padding",
+        "effectivePixels": 4194304,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 2,
+      "column": 2,
+      "resourcePath": "World/QdaoMaps20261102/map03000/pc03000-festivals-hd8-20261205-v001/mid-autumn/9ed29f28c9021a8c72c8038be102da7e3949cae8096f657a68ad00566e9abcf5/tiles/r02_c02",
+      "sha256": "38cd0dcf3967bc9431c386cf36a569b31a8c0b493a3452b7e2afc3ec36673c37",
+      "bytes": 5825595,
+      "derivedFrom": {
+        "masterSha256": "4c02c6a0cd9a9d72657263f1a954e958272cea566ad1d0e53146b6e1b519836a",
+        "sourcePixelRect": {
+          "x": 2048,
+          "y": 2048,
+          "width": 2048,
+          "height": 2048
+        },
+        "operation": "lossless-crop-replicate-edge-padding",
+        "effectivePixels": 4194304,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 2,
+      "column": 3,
+      "resourcePath": "World/QdaoMaps20261102/map03000/pc03000-festivals-hd8-20261205-v001/mid-autumn/9ed29f28c9021a8c72c8038be102da7e3949cae8096f657a68ad00566e9abcf5/tiles/r02_c03",
+      "sha256": "98a56b766560535d219617b8214792e7e0928a5032c34006961d0db7dafbacf2",
+      "bytes": 6916760,
+      "derivedFrom": {
+        "masterSha256": "4c02c6a0cd9a9d72657263f1a954e958272cea566ad1d0e53146b6e1b519836a",
+        "sourcePixelRect": {
+          "x": 4096,
+          "y": 2048,
+          "width": 2048,
+          "height": 2048
+        },
+        "operation": "lossless-crop-replicate-edge-padding",
+        "effectivePixels": 4194304,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 2,
+      "column": 4,
+      "resourcePath": "World/QdaoMaps20261102/map03000/pc03000-festivals-hd8-20261205-v001/mid-autumn/9ed29f28c9021a8c72c8038be102da7e3949cae8096f657a68ad00566e9abcf5/tiles/r02_c04",
+      "sha256": "923b17d30111ecb1c3439a2a858cda7afabc7a2f1881f23e6e6e6d707f2991e0",
+      "bytes": 6488686,
+      "derivedFrom": {
+        "masterSha256": "4c02c6a0cd9a9d72657263f1a954e958272cea566ad1d0e53146b6e1b519836a",
+        "sourcePixelRect": {
+          "x": 6144,
+          "y": 2048,
+          "width": 2048,
+          "height": 2048
+        },
+        "operation": "lossless-crop-replicate-edge-padding",
+        "effectivePixels": 4194304,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 2,
+      "column": 5,
+      "resourcePath": "World/QdaoMaps20261102/map03000/pc03000-festivals-hd8-20261205-v001/mid-autumn/9ed29f28c9021a8c72c8038be102da7e3949cae8096f657a68ad00566e9abcf5/tiles/r02_c05",
+      "sha256": "4a80531a339c16542287b5386f47f4ea5b0043120d62f97b8ea03721dbaf3264",
+      "bytes": 6583859,
+      "derivedFrom": {
+        "masterSha256": "4c02c6a0cd9a9d72657263f1a954e958272cea566ad1d0e53146b6e1b519836a",
+        "sourcePixelRect": {
+          "x": 8192,
+          "y": 2048,
+          "width": 2048,
+          "height": 2048
+        },
+        "operation": "lossless-crop-replicate-edge-padding",
+        "effectivePixels": 4194304,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 2,
+      "column": 6,
+      "resourcePath": "World/QdaoMaps20261102/map03000/pc03000-festivals-hd8-20261205-v001/mid-autumn/9ed29f28c9021a8c72c8038be102da7e3949cae8096f657a68ad00566e9abcf5/tiles/r02_c06",
+      "sha256": "728dc568a498395db7726da37f97afac7e4be4abcb4931bc97f718d72cbbdbcd",
+      "bytes": 6683202,
+      "derivedFrom": {
+        "masterSha256": "4c02c6a0cd9a9d72657263f1a954e958272cea566ad1d0e53146b6e1b519836a",
+        "sourcePixelRect": {
+          "x": 10240,
+          "y": 2048,
+          "width": 2048,
+          "height": 2048
+        },
+        "operation": "lossless-crop-replicate-edge-padding",
+        "effectivePixels": 4194304,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 2,
+      "column": 7,
+      "resourcePath": "World/QdaoMaps20261102/map03000/pc03000-festivals-hd8-20261205-v001/mid-autumn/9ed29f28c9021a8c72c8038be102da7e3949cae8096f657a68ad00566e9abcf5/tiles/r02_c07",
+      "sha256": "a2b2b25ee74aad810f52b8112009c87101b7c054ddc14f80c49edacd1b38e62e",
+      "bytes": 554007,
+      "derivedFrom": {
+        "masterSha256": "4c02c6a0cd9a9d72657263f1a954e958272cea566ad1d0e53146b6e1b519836a",
+        "sourcePixelRect": {
+          "x": 12288,
+          "y": 2048,
+          "width": 157,
+          "height": 2048
+        },
+        "operation": "lossless-crop-replicate-edge-padding",
+        "effectivePixels": 321536,
+        "paddingPixels": 3872768
+      }
+    },
+    {
+      "row": 3,
+      "column": 1,
+      "resourcePath": "World/QdaoMaps20261102/map03000/pc03000-festivals-hd8-20261205-v001/mid-autumn/9ed29f28c9021a8c72c8038be102da7e3949cae8096f657a68ad00566e9abcf5/tiles/r03_c01",
+      "sha256": "16f9172ffaad7c8150ad6679ec3d3ac6e0ad6acdc1e00ec071b7ffeb6b6fee14",
+      "bytes": 5323206,
+      "derivedFrom": {
+        "masterSha256": "4c02c6a0cd9a9d72657263f1a954e958272cea566ad1d0e53146b6e1b519836a",
+        "sourcePixelRect": {
+          "x": 0,
+          "y": 4096,
+          "width": 2048,
+          "height": 2048
+        },
+        "operation": "lossless-crop-replicate-edge-padding",
+        "effectivePixels": 4194304,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 3,
+      "column": 2,
+      "resourcePath": "World/QdaoMaps20261102/map03000/pc03000-festivals-hd8-20261205-v001/mid-autumn/9ed29f28c9021a8c72c8038be102da7e3949cae8096f657a68ad00566e9abcf5/tiles/r03_c02",
+      "sha256": "866d910ba7893f1e91afc4ddb73f102bffb77c87f7d532b64b7ffae5f45cbe19",
+      "bytes": 6762591,
+      "derivedFrom": {
+        "masterSha256": "4c02c6a0cd9a9d72657263f1a954e958272cea566ad1d0e53146b6e1b519836a",
+        "sourcePixelRect": {
+          "x": 2048,
+          "y": 4096,
+          "width": 2048,
+          "height": 2048
+        },
+        "operation": "lossless-crop-replicate-edge-padding",
+        "effectivePixels": 4194304,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 3,
+      "column": 3,
+      "resourcePath": "World/QdaoMaps20261102/map03000/pc03000-festivals-hd8-20261205-v001/mid-autumn/9ed29f28c9021a8c72c8038be102da7e3949cae8096f657a68ad00566e9abcf5/tiles/r03_c03",
+      "sha256": "18e2454d864a823a19ffca4b49b70fbcdab668defca27a17edede83c62a7b2e6",
+      "bytes": 5950888,
+      "derivedFrom": {
+        "masterSha256": "4c02c6a0cd9a9d72657263f1a954e958272cea566ad1d0e53146b6e1b519836a",
+        "sourcePixelRect": {
+          "x": 4096,
+          "y": 4096,
+          "width": 2048,
+          "height": 2048
+        },
+        "operation": "lossless-crop-replicate-edge-padding",
+        "effectivePixels": 4194304,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 3,
+      "column": 4,
+      "resourcePath": "World/QdaoMaps20261102/map03000/pc03000-festivals-hd8-20261205-v001/mid-autumn/9ed29f28c9021a8c72c8038be102da7e3949cae8096f657a68ad00566e9abcf5/tiles/r03_c04",
+      "sha256": "8f413e884ee36a565dc3c81aa9f0fafd308285378a96475ad1cf1b60c213bd4d",
+      "bytes": 6259686,
+      "derivedFrom": {
+        "masterSha256": "4c02c6a0cd9a9d72657263f1a954e958272cea566ad1d0e53146b6e1b519836a",
+        "sourcePixelRect": {
+          "x": 6144,
+          "y": 4096,
+          "width": 2048,
+          "height": 2048
+        },
+        "operation": "lossless-crop-replicate-edge-padding",
+        "effectivePixels": 4194304,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 3,
+      "column": 5,
+      "resourcePath": "World/QdaoMaps20261102/map03000/pc03000-festivals-hd8-20261205-v001/mid-autumn/9ed29f28c9021a8c72c8038be102da7e3949cae8096f657a68ad00566e9abcf5/tiles/r03_c05",
+      "sha256": "2a0aab8350933c1e31cf338eec9fe64178e44a4c8d9122c20f824b8d2d4fb1d5",
+      "bytes": 6618222,
+      "derivedFrom": {
+        "masterSha256": "4c02c6a0cd9a9d72657263f1a954e958272cea566ad1d0e53146b6e1b519836a",
+        "sourcePixelRect": {
+          "x": 8192,
+          "y": 4096,
+          "width": 2048,
+          "height": 2048
+        },
+        "operation": "lossless-crop-replicate-edge-padding",
+        "effectivePixels": 4194304,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 3,
+      "column": 6,
+      "resourcePath": "World/QdaoMaps20261102/map03000/pc03000-festivals-hd8-20261205-v001/mid-autumn/9ed29f28c9021a8c72c8038be102da7e3949cae8096f657a68ad00566e9abcf5/tiles/r03_c06",
+      "sha256": "304613c1f2bec4aab1591ebdb4e614756bf0218b08f50d7d7585fbe2453b04a4",
+      "bytes": 6648527,
+      "derivedFrom": {
+        "masterSha256": "4c02c6a0cd9a9d72657263f1a954e958272cea566ad1d0e53146b6e1b519836a",
+        "sourcePixelRect": {
+          "x": 10240,
+          "y": 4096,
+          "width": 2048,
+          "height": 2048
+        },
+        "operation": "lossless-crop-replicate-edge-padding",
+        "effectivePixels": 4194304,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 3,
+      "column": 7,
+      "resourcePath": "World/QdaoMaps20261102/map03000/pc03000-festivals-hd8-20261205-v001/mid-autumn/9ed29f28c9021a8c72c8038be102da7e3949cae8096f657a68ad00566e9abcf5/tiles/r03_c07",
+      "sha256": "f5369ad2005493d639e0eca92ea56bcfc57f3b94c0526619318a9e9d1be4fb39",
+      "bytes": 550027,
+      "derivedFrom": {
+        "masterSha256": "4c02c6a0cd9a9d72657263f1a954e958272cea566ad1d0e53146b6e1b519836a",
+        "sourcePixelRect": {
+          "x": 12288,
+          "y": 4096,
+          "width": 157,
+          "height": 2048
+        },
+        "operation": "lossless-crop-replicate-edge-padding",
+        "effectivePixels": 321536,
+        "paddingPixels": 3872768
+      }
+    },
+    {
+      "row": 4,
+      "column": 1,
+      "resourcePath": "World/QdaoMaps20261102/map03000/pc03000-festivals-hd8-20261205-v001/mid-autumn/9ed29f28c9021a8c72c8038be102da7e3949cae8096f657a68ad00566e9abcf5/tiles/r04_c01",
+      "sha256": "3a865547518520f3a285ba0c553f64e43f5b98b5144e84e9b40265a17ca9fa0d",
+      "bytes": 6101346,
+      "derivedFrom": {
+        "masterSha256": "4c02c6a0cd9a9d72657263f1a954e958272cea566ad1d0e53146b6e1b519836a",
+        "sourcePixelRect": {
+          "x": 0,
+          "y": 6144,
+          "width": 2048,
+          "height": 2048
+        },
+        "operation": "lossless-crop-replicate-edge-padding",
+        "effectivePixels": 4194304,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 4,
+      "column": 2,
+      "resourcePath": "World/QdaoMaps20261102/map03000/pc03000-festivals-hd8-20261205-v001/mid-autumn/9ed29f28c9021a8c72c8038be102da7e3949cae8096f657a68ad00566e9abcf5/tiles/r04_c02",
+      "sha256": "8894fe89d1689e155b234d34c14a79275c4ce12028627d5d6f8272094b4772d1",
+      "bytes": 6659567,
+      "derivedFrom": {
+        "masterSha256": "4c02c6a0cd9a9d72657263f1a954e958272cea566ad1d0e53146b6e1b519836a",
+        "sourcePixelRect": {
+          "x": 2048,
+          "y": 6144,
+          "width": 2048,
+          "height": 2048
+        },
+        "operation": "lossless-crop-replicate-edge-padding",
+        "effectivePixels": 4194304,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 4,
+      "column": 3,
+      "resourcePath": "World/QdaoMaps20261102/map03000/pc03000-festivals-hd8-20261205-v001/mid-autumn/9ed29f28c9021a8c72c8038be102da7e3949cae8096f657a68ad00566e9abcf5/tiles/r04_c03",
+      "sha256": "98b5d0d5f4bd897c183f66db89cf18a1f4ba69d04eb155a763fa8f95bff06740",
+      "bytes": 5988955,
+      "derivedFrom": {
+        "masterSha256": "4c02c6a0cd9a9d72657263f1a954e958272cea566ad1d0e53146b6e1b519836a",
+        "sourcePixelRect": {
+          "x": 4096,
+          "y": 6144,
+          "width": 2048,
+          "height": 2048
+        },
+        "operation": "lossless-crop-replicate-edge-padding",
+        "effectivePixels": 4194304,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 4,
+      "column": 4,
+      "resourcePath": "World/QdaoMaps20261102/map03000/pc03000-festivals-hd8-20261205-v001/mid-autumn/9ed29f28c9021a8c72c8038be102da7e3949cae8096f657a68ad00566e9abcf5/tiles/r04_c04",
+      "sha256": "0a9f73f98fdbd799ca4d94798e7d74944d584e9f4eaee6f66adb3f7f2ffa6150",
+      "bytes": 6650141,
+      "derivedFrom": {
+        "masterSha256": "4c02c6a0cd9a9d72657263f1a954e958272cea566ad1d0e53146b6e1b519836a",
+        "sourcePixelRect": {
+          "x": 6144,
+          "y": 6144,
+          "width": 2048,
+          "height": 2048
+        },
+        "operation": "lossless-crop-replicate-edge-padding",
+        "effectivePixels": 4194304,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 4,
+      "column": 5,
+      "resourcePath": "World/QdaoMaps20261102/map03000/pc03000-festivals-hd8-20261205-v001/mid-autumn/9ed29f28c9021a8c72c8038be102da7e3949cae8096f657a68ad00566e9abcf5/tiles/r04_c05",
+      "sha256": "885d00dd36ba64b8ef1fa97868004eefff2126361e6a0cacd5419a2079069f0b",
+      "bytes": 6841885,
+      "derivedFrom": {
+        "masterSha256": "4c02c6a0cd9a9d72657263f1a954e958272cea566ad1d0e53146b6e1b519836a",
+        "sourcePixelRect": {
+          "x": 8192,
+          "y": 6144,
+          "width": 2048,
+          "height": 2048
+        },
+        "operation": "lossless-crop-replicate-edge-padding",
+        "effectivePixels": 4194304,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 4,
+      "column": 6,
+      "resourcePath": "World/QdaoMaps20261102/map03000/pc03000-festivals-hd8-20261205-v001/mid-autumn/9ed29f28c9021a8c72c8038be102da7e3949cae8096f657a68ad00566e9abcf5/tiles/r04_c06",
+      "sha256": "9b9327db710b36eaa361c0d51f48fe795fd19ac2bdfc56a241a2fce9dd07b26c",
+      "bytes": 6369308,
+      "derivedFrom": {
+        "masterSha256": "4c02c6a0cd9a9d72657263f1a954e958272cea566ad1d0e53146b6e1b519836a",
+        "sourcePixelRect": {
+          "x": 10240,
+          "y": 6144,
+          "width": 2048,
+          "height": 2048
+        },
+        "operation": "lossless-crop-replicate-edge-padding",
+        "effectivePixels": 4194304,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 4,
+      "column": 7,
+      "resourcePath": "World/QdaoMaps20261102/map03000/pc03000-festivals-hd8-20261205-v001/mid-autumn/9ed29f28c9021a8c72c8038be102da7e3949cae8096f657a68ad00566e9abcf5/tiles/r04_c07",
+      "sha256": "5d7735f18de67b5da8dd9458a825e81db04c4c265fd1098ee5e37d4acf96047c",
+      "bytes": 469642,
+      "derivedFrom": {
+        "masterSha256": "4c02c6a0cd9a9d72657263f1a954e958272cea566ad1d0e53146b6e1b519836a",
+        "sourcePixelRect": {
+          "x": 12288,
+          "y": 6144,
+          "width": 157,
+          "height": 2048
+        },
+        "operation": "lossless-crop-replicate-edge-padding",
+        "effectivePixels": 321536,
+        "paddingPixels": 3872768
+      }
+    },
+    {
+      "row": 5,
+      "column": 1,
+      "resourcePath": "World/QdaoMaps20261102/map03000/pc03000-festivals-hd8-20261205-v001/mid-autumn/9ed29f28c9021a8c72c8038be102da7e3949cae8096f657a68ad00566e9abcf5/tiles/r05_c01",
+      "sha256": "b920ed07f514172bd13609494c934ace6025def5ef78cc68817e3430952c4167",
+      "bytes": 6038420,
+      "derivedFrom": {
+        "masterSha256": "4c02c6a0cd9a9d72657263f1a954e958272cea566ad1d0e53146b6e1b519836a",
+        "sourcePixelRect": {
+          "x": 0,
+          "y": 8192,
+          "width": 2048,
+          "height": 2048
+        },
+        "operation": "lossless-crop-replicate-edge-padding",
+        "effectivePixels": 4194304,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 5,
+      "column": 2,
+      "resourcePath": "World/QdaoMaps20261102/map03000/pc03000-festivals-hd8-20261205-v001/mid-autumn/9ed29f28c9021a8c72c8038be102da7e3949cae8096f657a68ad00566e9abcf5/tiles/r05_c02",
+      "sha256": "6249cb1413620de1d9661091f235d983add9d7cf9b172b977f4f9d67871687d1",
+      "bytes": 5942669,
+      "derivedFrom": {
+        "masterSha256": "4c02c6a0cd9a9d72657263f1a954e958272cea566ad1d0e53146b6e1b519836a",
+        "sourcePixelRect": {
+          "x": 2048,
+          "y": 8192,
+          "width": 2048,
+          "height": 2048
+        },
+        "operation": "lossless-crop-replicate-edge-padding",
+        "effectivePixels": 4194304,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 5,
+      "column": 3,
+      "resourcePath": "World/QdaoMaps20261102/map03000/pc03000-festivals-hd8-20261205-v001/mid-autumn/9ed29f28c9021a8c72c8038be102da7e3949cae8096f657a68ad00566e9abcf5/tiles/r05_c03",
+      "sha256": "cb6ab6c58b2545ff60e2ef422414dbab629c14082119958fbc2a60945d3aa953",
+      "bytes": 6082158,
+      "derivedFrom": {
+        "masterSha256": "4c02c6a0cd9a9d72657263f1a954e958272cea566ad1d0e53146b6e1b519836a",
+        "sourcePixelRect": {
+          "x": 4096,
+          "y": 8192,
+          "width": 2048,
+          "height": 2048
+        },
+        "operation": "lossless-crop-replicate-edge-padding",
+        "effectivePixels": 4194304,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 5,
+      "column": 4,
+      "resourcePath": "World/QdaoMaps20261102/map03000/pc03000-festivals-hd8-20261205-v001/mid-autumn/9ed29f28c9021a8c72c8038be102da7e3949cae8096f657a68ad00566e9abcf5/tiles/r05_c04",
+      "sha256": "cb7be24ce7ae04286d6b3676b997c9f959e6e5fa021dd27efa6f953b34ca20fe",
+      "bytes": 6164517,
+      "derivedFrom": {
+        "masterSha256": "4c02c6a0cd9a9d72657263f1a954e958272cea566ad1d0e53146b6e1b519836a",
+        "sourcePixelRect": {
+          "x": 6144,
+          "y": 8192,
+          "width": 2048,
+          "height": 2048
+        },
+        "operation": "lossless-crop-replicate-edge-padding",
+        "effectivePixels": 4194304,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 5,
+      "column": 5,
+      "resourcePath": "World/QdaoMaps20261102/map03000/pc03000-festivals-hd8-20261205-v001/mid-autumn/9ed29f28c9021a8c72c8038be102da7e3949cae8096f657a68ad00566e9abcf5/tiles/r05_c05",
+      "sha256": "52b7eb66409415880bb21b8ea57c2ded94f4580eafd6ef497eb325ae8dbce989",
+      "bytes": 6382783,
+      "derivedFrom": {
+        "masterSha256": "4c02c6a0cd9a9d72657263f1a954e958272cea566ad1d0e53146b6e1b519836a",
+        "sourcePixelRect": {
+          "x": 8192,
+          "y": 8192,
+          "width": 2048,
+          "height": 2048
+        },
+        "operation": "lossless-crop-replicate-edge-padding",
+        "effectivePixels": 4194304,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 5,
+      "column": 6,
+      "resourcePath": "World/QdaoMaps20261102/map03000/pc03000-festivals-hd8-20261205-v001/mid-autumn/9ed29f28c9021a8c72c8038be102da7e3949cae8096f657a68ad00566e9abcf5/tiles/r05_c06",
+      "sha256": "ac1196ac0850f128c8932953f95432e24e60d1c8e4e479d9c4b3853d35f81a7d",
+      "bytes": 6059199,
+      "derivedFrom": {
+        "masterSha256": "4c02c6a0cd9a9d72657263f1a954e958272cea566ad1d0e53146b6e1b519836a",
+        "sourcePixelRect": {
+          "x": 10240,
+          "y": 8192,
+          "width": 2048,
+          "height": 2048
+        },
+        "operation": "lossless-crop-replicate-edge-padding",
+        "effectivePixels": 4194304,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 5,
+      "column": 7,
+      "resourcePath": "World/QdaoMaps20261102/map03000/pc03000-festivals-hd8-20261205-v001/mid-autumn/9ed29f28c9021a8c72c8038be102da7e3949cae8096f657a68ad00566e9abcf5/tiles/r05_c07",
+      "sha256": "aad125a35c9fab3be1ff63c2153bd59718e8cf1338344fe18af7cf13b7cc6885",
+      "bytes": 548259,
+      "derivedFrom": {
+        "masterSha256": "4c02c6a0cd9a9d72657263f1a954e958272cea566ad1d0e53146b6e1b519836a",
+        "sourcePixelRect": {
+          "x": 12288,
+          "y": 8192,
+          "width": 157,
+          "height": 2048
+        },
+        "operation": "lossless-crop-replicate-edge-padding",
+        "effectivePixels": 321536,
+        "paddingPixels": 3872768
+      }
+    },
+    {
+      "row": 6,
+      "column": 1,
+      "resourcePath": "World/QdaoMaps20261102/map03000/pc03000-festivals-hd8-20261205-v001/mid-autumn/9ed29f28c9021a8c72c8038be102da7e3949cae8096f657a68ad00566e9abcf5/tiles/r06_c01",
+      "sha256": "b433addcb58882757b2f1401414622c1e3fdd189162d55e09d905caeae6c3d47",
+      "bytes": 6340652,
+      "derivedFrom": {
+        "masterSha256": "4c02c6a0cd9a9d72657263f1a954e958272cea566ad1d0e53146b6e1b519836a",
+        "sourcePixelRect": {
+          "x": 0,
+          "y": 10240,
+          "width": 2048,
+          "height": 2048
+        },
+        "operation": "lossless-crop-replicate-edge-padding",
+        "effectivePixels": 4194304,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 6,
+      "column": 2,
+      "resourcePath": "World/QdaoMaps20261102/map03000/pc03000-festivals-hd8-20261205-v001/mid-autumn/9ed29f28c9021a8c72c8038be102da7e3949cae8096f657a68ad00566e9abcf5/tiles/r06_c02",
+      "sha256": "07ab687e9bb46a9a1c91d529bb6a072c49a7a8e324ec564a479f08a00c5ad4be",
+      "bytes": 6001030,
+      "derivedFrom": {
+        "masterSha256": "4c02c6a0cd9a9d72657263f1a954e958272cea566ad1d0e53146b6e1b519836a",
+        "sourcePixelRect": {
+          "x": 2048,
+          "y": 10240,
+          "width": 2048,
+          "height": 2048
+        },
+        "operation": "lossless-crop-replicate-edge-padding",
+        "effectivePixels": 4194304,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 6,
+      "column": 3,
+      "resourcePath": "World/QdaoMaps20261102/map03000/pc03000-festivals-hd8-20261205-v001/mid-autumn/9ed29f28c9021a8c72c8038be102da7e3949cae8096f657a68ad00566e9abcf5/tiles/r06_c03",
+      "sha256": "b26f57e57df57aa14998699b02ac104443b72bd10f336869b6ac2aaed88a2414",
+      "bytes": 5704378,
+      "derivedFrom": {
+        "masterSha256": "4c02c6a0cd9a9d72657263f1a954e958272cea566ad1d0e53146b6e1b519836a",
+        "sourcePixelRect": {
+          "x": 4096,
+          "y": 10240,
+          "width": 2048,
+          "height": 2048
+        },
+        "operation": "lossless-crop-replicate-edge-padding",
+        "effectivePixels": 4194304,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 6,
+      "column": 4,
+      "resourcePath": "World/QdaoMaps20261102/map03000/pc03000-festivals-hd8-20261205-v001/mid-autumn/9ed29f28c9021a8c72c8038be102da7e3949cae8096f657a68ad00566e9abcf5/tiles/r06_c04",
+      "sha256": "abe5e488f108178c65283bc049f8183c003c9c86377d6b1b76d16586bf096c16",
+      "bytes": 6192900,
+      "derivedFrom": {
+        "masterSha256": "4c02c6a0cd9a9d72657263f1a954e958272cea566ad1d0e53146b6e1b519836a",
+        "sourcePixelRect": {
+          "x": 6144,
+          "y": 10240,
+          "width": 2048,
+          "height": 2048
+        },
+        "operation": "lossless-crop-replicate-edge-padding",
+        "effectivePixels": 4194304,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 6,
+      "column": 5,
+      "resourcePath": "World/QdaoMaps20261102/map03000/pc03000-festivals-hd8-20261205-v001/mid-autumn/9ed29f28c9021a8c72c8038be102da7e3949cae8096f657a68ad00566e9abcf5/tiles/r06_c05",
+      "sha256": "9939460a51182f7b8fb4e44d42a181c0eee13e7efbf91388a9f79442d63da205",
+      "bytes": 6319988,
+      "derivedFrom": {
+        "masterSha256": "4c02c6a0cd9a9d72657263f1a954e958272cea566ad1d0e53146b6e1b519836a",
+        "sourcePixelRect": {
+          "x": 8192,
+          "y": 10240,
+          "width": 2048,
+          "height": 2048
+        },
+        "operation": "lossless-crop-replicate-edge-padding",
+        "effectivePixels": 4194304,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 6,
+      "column": 6,
+      "resourcePath": "World/QdaoMaps20261102/map03000/pc03000-festivals-hd8-20261205-v001/mid-autumn/9ed29f28c9021a8c72c8038be102da7e3949cae8096f657a68ad00566e9abcf5/tiles/r06_c06",
+      "sha256": "a6e5d3c77534a4c5cc0a5e59f70bc31f8969451fd4408b8d72da4f6d1e4e3782",
+      "bytes": 6256021,
+      "derivedFrom": {
+        "masterSha256": "4c02c6a0cd9a9d72657263f1a954e958272cea566ad1d0e53146b6e1b519836a",
+        "sourcePixelRect": {
+          "x": 10240,
+          "y": 10240,
+          "width": 2048,
+          "height": 2048
+        },
+        "operation": "lossless-crop-replicate-edge-padding",
+        "effectivePixels": 4194304,
+        "paddingPixels": 0
+      }
+    },
+    {
+      "row": 6,
+      "column": 7,
+      "resourcePath": "World/QdaoMaps20261102/map03000/pc03000-festivals-hd8-20261205-v001/mid-autumn/9ed29f28c9021a8c72c8038be102da7e3949cae8096f657a68ad00566e9abcf5/tiles/r06_c07",
+      "sha256": "9bc790d2a1d8e92bba47b7b1562b1590de98a584402c059375e4efc9b8e87305",
+      "bytes": 578894,
+      "derivedFrom": {
+        "masterSha256": "4c02c6a0cd9a9d72657263f1a954e958272cea566ad1d0e53146b6e1b519836a",
+        "sourcePixelRect": {
+          "x": 12288,
+          "y": 10240,
+          "width": 157,
+          "height": 2048
+        },
+        "operation": "lossless-crop-replicate-edge-padding",
+        "effectivePixels": 321536,
+        "paddingPixels": 3872768
+      }
+    },
+    {
+      "row": 7,
+      "column": 1,
+      "resourcePath": "World/QdaoMaps20261102/map03000/pc03000-festivals-hd8-20261205-v001/mid-autumn/9ed29f28c9021a8c72c8038be102da7e3949cae8096f657a68ad00566e9abcf5/tiles/r07_c01",
+      "sha256": "a33b99a1dd8406987683ba4d0c36d938ad079644c4a7f4d4b970328204dddaeb",
+      "bytes": 330177,
+      "derivedFrom": {
+        "masterSha256": "4c02c6a0cd9a9d72657263f1a954e958272cea566ad1d0e53146b6e1b519836a",
+        "sourcePixelRect": {
+          "x": 0,
+          "y": 12288,
+          "width": 2048,
+          "height": 157
+        },
+        "operation": "lossless-crop-replicate-edge-padding",
+        "effectivePixels": 321536,
+        "paddingPixels": 3872768
+      }
+    },
+    {
+      "row": 7,
+      "column": 2,
+      "resourcePath": "World/QdaoMaps20261102/map03000/pc03000-festivals-hd8-20261205-v001/mid-autumn/9ed29f28c9021a8c72c8038be102da7e3949cae8096f657a68ad00566e9abcf5/tiles/r07_c02",
+      "sha256": "9b4ab738ade643c1382065497c0bca71804c136a663872dd7c920bca560cd291",
+      "bytes": 498471,
+      "derivedFrom": {
+        "masterSha256": "4c02c6a0cd9a9d72657263f1a954e958272cea566ad1d0e53146b6e1b519836a",
+        "sourcePixelRect": {
+          "x": 2048,
+          "y": 12288,
+          "width": 2048,
+          "height": 157
+        },
+        "operation": "lossless-crop-replicate-edge-padding",
+        "effectivePixels": 321536,
+        "paddingPixels": 3872768
+      }
+    },
+    {
+      "row": 7,
+      "column": 3,
+      "resourcePath": "World/QdaoMaps20261102/map03000/pc03000-festivals-hd8-20261205-v001/mid-autumn/9ed29f28c9021a8c72c8038be102da7e3949cae8096f657a68ad00566e9abcf5/tiles/r07_c03",
+      "sha256": "bf3f18388b0396bd6805cdeef0d278573cb09621505c6a4a2816dbc42e18ad05",
+      "bytes": 457600,
+      "derivedFrom": {
+        "masterSha256": "4c02c6a0cd9a9d72657263f1a954e958272cea566ad1d0e53146b6e1b519836a",
+        "sourcePixelRect": {
+          "x": 4096,
+          "y": 12288,
+          "width": 2048,
+          "height": 157
+        },
+        "operation": "lossless-crop-replicate-edge-padding",
+        "effectivePixels": 321536,
+        "paddingPixels": 3872768
+      }
+    },
+    {
+      "row": 7,
+      "column": 4,
+      "resourcePath": "World/QdaoMaps20261102/map03000/pc03000-festivals-hd8-20261205-v001/mid-autumn/9ed29f28c9021a8c72c8038be102da7e3949cae8096f657a68ad00566e9abcf5/tiles/r07_c04",
+      "sha256": "60d93bda2f85b4ebf19d19f7733523f17cb7251cba27349f44ca6e5d7a3810ed",
+      "bytes": 493299,
+      "derivedFrom": {
+        "masterSha256": "4c02c6a0cd9a9d72657263f1a954e958272cea566ad1d0e53146b6e1b519836a",
+        "sourcePixelRect": {
+          "x": 6144,
+          "y": 12288,
+          "width": 2048,
+          "height": 157
+        },
+        "operation": "lossless-crop-replicate-edge-padding",
+        "effectivePixels": 321536,
+        "paddingPixels": 3872768
+      }
+    },
+    {
+      "row": 7,
+      "column": 5,
+      "resourcePath": "World/QdaoMaps20261102/map03000/pc03000-festivals-hd8-20261205-v001/mid-autumn/9ed29f28c9021a8c72c8038be102da7e3949cae8096f657a68ad00566e9abcf5/tiles/r07_c05",
+      "sha256": "35e19d35893ed4796e9bfce37f657ef66c6aea8cd8afcd4857b20d44e6380aef",
+      "bytes": 381438,
+      "derivedFrom": {
+        "masterSha256": "4c02c6a0cd9a9d72657263f1a954e958272cea566ad1d0e53146b6e1b519836a",
+        "sourcePixelRect": {
+          "x": 8192,
+          "y": 12288,
+          "width": 2048,
+          "height": 157
+        },
+        "operation": "lossless-crop-replicate-edge-padding",
+        "effectivePixels": 321536,
+        "paddingPixels": 3872768
+      }
+    },
+    {
+      "row": 7,
+      "column": 6,
+      "resourcePath": "World/QdaoMaps20261102/map03000/pc03000-festivals-hd8-20261205-v001/mid-autumn/9ed29f28c9021a8c72c8038be102da7e3949cae8096f657a68ad00566e9abcf5/tiles/r07_c06",
+      "sha256": "059a181cf1e559b906c3ffbf8ef0ef79d14aeed5e6f4f5d31f0bc055bbd00a06",
+      "bytes": 493142,
+      "derivedFrom": {
+        "masterSha256": "4c02c6a0cd9a9d72657263f1a954e958272cea566ad1d0e53146b6e1b519836a",
+        "sourcePixelRect": {
+          "x": 10240,
+          "y": 12288,
+          "width": 2048,
+          "height": 157
+        },
+        "operation": "lossless-crop-replicate-edge-padding",
+        "effectivePixels": 321536,
+        "paddingPixels": 3872768
+      }
+    },
+    {
+      "row": 7,
+      "column": 7,
+      "resourcePath": "World/QdaoMaps20261102/map03000/pc03000-festivals-hd8-20261205-v001/mid-autumn/9ed29f28c9021a8c72c8038be102da7e3949cae8096f657a68ad00566e9abcf5/tiles/r07_c07",
+      "sha256": "1b48ae22b558bb493b0377478ecb29743aea96ebd583f16a36be3a8d30c71852",
+      "bytes": 51701,
+      "derivedFrom": {
+        "masterSha256": "4c02c6a0cd9a9d72657263f1a954e958272cea566ad1d0e53146b6e1b519836a",
+        "sourcePixelRect": {
+          "x": 12288,
+          "y": 12288,
+          "width": 157,
+          "height": 157
+        },
+        "operation": "lossless-crop-replicate-edge-padding",
+        "effectivePixels": 24649,
+        "paddingPixels": 4169655
+      }
+    }
+  ]
+}

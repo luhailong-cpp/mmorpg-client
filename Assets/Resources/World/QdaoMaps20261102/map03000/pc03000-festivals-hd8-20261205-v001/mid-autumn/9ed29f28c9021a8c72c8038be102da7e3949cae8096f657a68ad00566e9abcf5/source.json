@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 2,
+  "key": "map03000",
+  "sceneId": 3000,
+  "name": "地图 03000",
+  "revision": "pc03000-festivals-hd8-20261205-v001",
+  "appearance": "mid-autumn",
+  "resourceRoot": "World/QdaoMaps20261102/map03000/pc03000-festivals-hd8-20261205-v001/mid-autumn/9ed29f28c9021a8c72c8038be102da7e3949cae8096f657a68ad00566e9abcf5/",
+  "hasAlpha": false,
+  "clientOnly": false,
+  "authoritativeServerRegistered": true,
+  "artStatus": "formal_tiles_overview",
+  "layoutPixels": {
+    "width": 2048,
+    "height": 2048
+  },
+  "layoutSha256": "9ed29f28c9021a8c72c8038be102da7e3949cae8096f657a68ad00566e9abcf5",
+  "layoutDerivation": "padded-runtime-overview-7x7-from-1to1-tiles",
+  "worldRect": {
+    "x": 0.0,
+    "y": 1.6070711128967616,
+    "width": 158.39292888710324,
+    "height": 158.39292888710324
+  },
+  "effectiveWorldRect": {
+    "x": 0.0,
+    "y": 22.5,
+    "width": 137.5,
+    "height": 137.5
+  },
+  "imageRect": {
+    "x": 0,
+    "y": 0,
+    "width": 12445,
+    "height": 12445
+  },
+  "referenceWidth": 12445,
+  "referenceHeight": 12445,
+  "cellSize": 0.5,
+  "walkmaskColumns": 317,
+  "walkmaskRows": 317,
+  "walkableCellCount": 25307,
+  "maskEncoding": "base64-msb-first-row-major-top-to-bottom",
+  "spawnWorld": {
+    "x": 74.0,
+    "y": 0.0,
+    "z": 134.0
+  },
+  "navigationPlanPath": "Docs/VerificationEvidence/pc03000-festivals-hd8-20261205-v001/navigation-plan.json",
+  "navigationPlanSha256": "2f9d42ad8239eaa746db482cd0b711a09f8a720ff29d7fb04a13b8c78d1245a9",
+  "navigationSha256": "d9ce261b42c3ccbebbf7d8f72d97ce93c898bae99c740e64e5d1c917bca6c27c",
+  "walkmaskSha256": "bad37d3d5222541906b8f14f3876c2d10f1cba100bbfcf8434fa3870a13cd148",
+  "walkmaskPackedSha256": "29540c40fbd670a76cb87ba1b3d6ef7d3ff9f0ae6c0a5bcde49947eae540d004",
+  "navigationStatus": "conservative_visible_ground",
+  "sourceImageCommit": "d63aee6096dad19b1fc0651e49c96f88f9a70bf1",
+  "remoteLfsReadbackVerified": true,
+  "sourceMasterPath": "designs/pc-original-03000-festivals-hd8-20261205-v001/midautumn/03000-midautumn-12445x12445.png",
+  "sourceMasterSha256": "4c02c6a0cd9a9d72657263f1a954e958272cea566ad1d0e53146b6e1b519836a",
+  "sourceMasterBytes": 230978081,
+  "runtimeEngineAcceptance": false
+}
