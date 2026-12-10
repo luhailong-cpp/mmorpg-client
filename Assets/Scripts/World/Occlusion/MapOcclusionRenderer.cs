@@ -110,6 +110,8 @@ namespace MmorpgClient.World.Occlusion
             return _fallbackActorMaterial;
         }
 
+        public static Func<SpriteRenderer, Material> ForegroundMaterialResolver { get; set; }
+
         /// <summary>Applies or restores the sprite material for an actor/pet/NPC without per-frame allocations.</summary>
         public static void SyncSpriteMaterial(SpriteRenderer spriteRenderer, Camera worldCamera, ref Material defaultMaterial)
         {
@@ -118,7 +120,9 @@ namespace MmorpgClient.World.Occlusion
                 defaultMaterial = spriteRenderer.sharedMaterial ?? ResolveFallbackDefaultSpriteMaterial();
 
             var occlusionMaterial = ResolveActorMaterial(worldCamera);
-            var target = occlusionMaterial != null ? occlusionMaterial : defaultMaterial;
+            var target = occlusionMaterial != null
+                ? occlusionMaterial
+                : (ForegroundMaterialResolver?.Invoke(spriteRenderer) ?? defaultMaterial);
             if (target != null && spriteRenderer.sharedMaterial != target)
                 spriteRenderer.sharedMaterial = target;
         }

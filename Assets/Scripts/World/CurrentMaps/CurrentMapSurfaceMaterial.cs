@@ -11,16 +11,41 @@ namespace MmorpgClient.World.CurrentMaps
     /// </summary>
     public static class CurrentMapSurfaceMaterial
     {
+        public const string OpaqueCustomShaderName = "World/CurrentMapUnlitOpaque";
+        public const string OpaqueCustomShaderResourcePath = "World/Shaders/CurrentMapUnlitOpaque";
         public const string TransparentShaderName = "World/CurrentMapUnlitTransparent";
         public const string TransparentShaderResourcePath = "World/Shaders/CurrentMapUnlitTransparent";
         public const string OpaqueShaderName = "Universal Render Pipeline/Unlit";
+
+        private static readonly int GroundSaturationId = Shader.PropertyToID("_GroundSaturation");
+        private static readonly int GroundContrastId = Shader.PropertyToID("_GroundContrast");
+        private static readonly int GroundBrightnessId = Shader.PropertyToID("_GroundBrightness");
+        private static readonly int GroundTintId = Shader.PropertyToID("_GroundTint");
+
+        public static void ApplyGroundLayerSeparation(Material material, string appearance)
+        {
+            if (material == null) return;
+            bool isMidAutumn = string.Equals(appearance, "mid-autumn", StringComparison.OrdinalIgnoreCase);
+            float saturation = isMidAutumn ? 0.86f : 0.88f;
+            float contrast = 0.94f;
+            float brightness = isMidAutumn ? 0.945f : 0.96f;
+            Color tint = isMidAutumn
+                ? new Color(0.975f, 0.985f, 1.015f, 1f)
+                : new Color(1.00f, 0.992f, 0.975f, 1f);
+
+            if (material.HasProperty(GroundSaturationId)) material.SetFloat(GroundSaturationId, saturation);
+            if (material.HasProperty(GroundContrastId)) material.SetFloat(GroundContrastId, contrast);
+            if (material.HasProperty(GroundBrightnessId)) material.SetFloat(GroundBrightnessId, brightness);
+            if (material.HasProperty(GroundTintId)) material.SetColor(GroundTintId, tint);
+        }
 
         public static Material Create(string materialName, Texture2D texture, bool hasAlpha, int renderQueue)
         {
             if (hasAlpha)
                 return CreateTransparent(materialName, texture, renderQueue);
 
-            var shader = Shader.Find(OpaqueShaderName)
+            var shader = ResolveOpaqueShader()
+                ?? Shader.Find(OpaqueShaderName)
                 ?? ResolveTransparentShader()
                 ?? Shader.Find("UI/Default");
             if (shader == null)
@@ -74,6 +99,13 @@ namespace MmorpgClient.World.CurrentMaps
                 color = color,
                 renderQueue = renderQueue,
             };
+        }
+
+        private static Shader ResolveOpaqueShader()
+        {
+            var shader = Resources.Load<Shader>(OpaqueCustomShaderResourcePath)
+                ?? Shader.Find(OpaqueCustomShaderName);
+            return shader != null && shader.isSupported ? shader : null;
         }
 
         private static Shader ResolveTransparentShader()

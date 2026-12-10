@@ -53,13 +53,28 @@ namespace MmorpgClient.UI.Ugui.CoreLoop
         private RectTransform _hudDesign;
         private Button _coreHubEntry;
         private RectTransform _expStripRoot;
+        private Image _expAvatarImage;
+        private GameObject _expAvatarFallback;
+        private string _expLoadedCharacterId;
+        private TMP_Text _playerNameLabel;
         private TMP_Text _expLabel;
+        private RectTransform _hpTrackRect;
+        private RectTransform _hpFillRect;
+        private TMP_Text _hpLabel;
+        private RectTransform _mpTrackRect;
+        private RectTransform _mpFillRect;
+        private TMP_Text _mpLabel;
         private RectTransform _expTrackRect;
         private RectTransform _expFillRect;
         private Button _expAllocButton;
         private TMP_Text _expAllocLabel;
         private RectTransform _progressPillRoot;
         private TMP_Text _progressPillLabel;
+        private RectTransform _chatBarRoot;
+        private TMP_Text _chatPreviewText;
+        private Button _chatExpandInlineButton;
+        private bool _chatExpanded = true;
+        private MmorpgClient.Game.Social.SocialState _boundSocialState;
         private RectTransform _windowLayer;
         private RectTransform _windowDesign;
         private RectTransform _battleDesign;
@@ -205,8 +220,15 @@ namespace MmorpgClient.UI.Ugui.CoreLoop
 
             _toastDesign = QdaoUguiFactory.CreateCenteredRect("CoreToastDesign", _battleSafeRoot, 2560f, 1080f);
             AddFit(_toastDesign);
-            CoreLoopUiArt.Image("ToastPlate", _toastDesign, 705f, 265f, 1150f, 68f,
-                "badge", new Color(0.09f, 0.28f, 0.22f, 0.95f));
+            var toastPlate = CoreLoopUiArt.Image("ToastPlate", _toastDesign, 705f, 265f, 1150f, 68f,
+                null, new Color(0.09f, 0.28f, 0.22f, 0.95f));
+            var pillSprite = Resources.Load<Sprite>(V3Art + "pill_btn_jade");
+            if (pillSprite != null)
+            {
+                toastPlate.sprite = pillSprite;
+                toastPlate.type = pillSprite.border.sqrMagnitude > 0f ? Image.Type.Sliced : Image.Type.Simple;
+                toastPlate.color = Color.white;
+            }
             _toastText = CoreLoopUiArt.Text("ToastText", _toastDesign, 728f, 272f, 1104f, 54f,
                 string.Empty, 28f, CoreLoopUiArt.Ivory, true, true, TextAlignmentOptions.Center);
             _toastDesign.gameObject.SetActive(false);
@@ -214,8 +236,8 @@ namespace MmorpgClient.UI.Ugui.CoreLoop
             _marketPreviewBanner = QdaoUguiFactory.CreateCenteredRect("CoreMarketPreviewBanner",
                 _battleSafeRoot, 2560f, 1080f);
             AddFit(_marketPreviewBanner);
-            CoreLoopUiArt.Image("MarketPreviewPlate", _marketPreviewBanner, 430f, 24f,
-                1700f, 56f, null, new Color(0.94f, 0.91f, 0.81f, 0.95f));
+            QdaoWindowShellV3.CreatePaperCard(_marketPreviewBanner, "MarketPreviewPlate", 430f, 24f,
+                1700f, 56f, new Color(0.94f, 0.91f, 0.81f, 0.95f));
             CoreLoopUiArt.Text("MarketPreviewText", _marketPreviewBanner, 455f, 28f,
                 1650f, 46f, UiText.Get(UiTextIds.UI_CORELOOP_0056),
                 25f, CoreLoopUiArt.DeepJade, true, false, TextAlignmentOptions.Center);
@@ -232,64 +254,161 @@ namespace MmorpgClient.UI.Ugui.CoreLoop
             WorldHudNavigation.Register(WorldHudEntry.CoreHub, (RectTransform)_coreHubEntry.transform,
                 _coreHubEntry, _coreHubEntry.GetComponentInChildren<TMP_Text>(true));
 
-            // 2. 左上「道行经验迷你玉带」（440×62，同源 WorldHudV3/exp_strip + icon_level_taiji + pill_btn_jade）
-            _expStripRoot = QdaoUguiFactory.CreateRect("CoreHudExpStrip", _hudDesign, 0f, 0f, 440f, 62f);
+            // 2. 左上角色信息框（440×104：真实角色头像 + 角色名/等级 + 气血条/灵力条 + 道行经验条 + 加点按钮）
+            _expStripRoot = QdaoUguiFactory.CreateRect("CoreHudExpStrip", _hudDesign, 0f, 0f, 440f, 104f);
             var expBg = _expStripRoot.gameObject.AddComponent<Image>();
-            expBg.sprite = Resources.Load<Sprite>(V3Art + "exp_strip");
-            expBg.type = expBg.sprite != null && expBg.sprite.border.sqrMagnitude > 0f
+            var plaqueSprite = QdaoWindowShellV3.LoadPaperCard() ?? Resources.Load<Sprite>(V3Art + "exp_strip");
+            expBg.sprite = plaqueSprite;
+            expBg.type = plaqueSprite != null && plaqueSprite.border.sqrMagnitude > 0f
                 ? Image.Type.Sliced : Image.Type.Simple;
-            expBg.color = expBg.sprite != null ? Color.white : new Color(0.95f, 0.92f, 0.85f, 0.95f);
+            expBg.color = plaqueSprite != null ? Color.white : new Color(0.95f, 0.92f, 0.85f, 0.96f);
             expBg.raycastTarget = true;
 
-            var taijiIcon = QdaoUguiFactory.CreateImage("ExpTaijiIcon", _expStripRoot, 10f, 8f, 46f, 46f,
+            var avatarFrameSprite = Resources.Load<Sprite>("UI/Ugui/TeamV2/portrait_frame");
+            var avatarBtn = QdaoUguiFactory.CreateArtButton("PlayerAvatarButton", _expStripRoot,
+                10f, 18f, 64f, 64f, avatarFrameSprite, out var avatarFrameImg);
+            avatarFrameImg.type = Image.Type.Simple;
+            avatarFrameImg.preserveAspect = true;
+            if (avatarFrameSprite == null) avatarFrameImg.color = new Color(0.82f, 0.77f, 0.62f, 0.92f);
+            avatarBtn.onClick.AddListener(() => AttributeUiRoot.Instance?.OpenPanel(false));
+
+            _expAvatarImage = QdaoUguiFactory.CreateImage("PlayerAvatarPortrait", avatarBtn.transform,
+                4f, 4f, 56f, 56f, null, false);
+            _expAvatarImage.preserveAspect = true;
+            _expAvatarImage.gameObject.SetActive(false);
+
+            var taijiIcon = QdaoUguiFactory.CreateImage("ExpTaijiIcon", avatarBtn.transform, 7f, 7f, 50f, 50f,
                 Resources.Load<Sprite>(V3Art + "icon_level_taiji") ?? CoreLoopUiArt.Load("badge"), false);
             taijiIcon.preserveAspect = true;
+            _expAvatarFallback = taijiIcon.gameObject;
 
-            _expLabel = CoreLoopUiArt.Text("ExpLevelText", _expStripRoot, 64f, 8f, 240f, 25f,
-                UiText.Get(UiTextIds.UI_CORELOOP_0058), 18f, CoreLoopUiArt.DeepJade, true, false, TextAlignmentOptions.MidlineLeft);
+            _playerNameLabel = CoreLoopUiArt.Text("PlayerNameText", _expStripRoot, 82f, 8f, 148f, 24f,
+                UiText.Get(UiTextIds.UI_ATTRIBUTE_0050), 17f, CoreLoopUiArt.DeepJade, true, false, TextAlignmentOptions.MidlineLeft);
+            _playerNameLabel.enableAutoSizing = true;
+            _playerNameLabel.fontSizeMin = 13f;
+            _playerNameLabel.fontSizeMax = 17f;
+
+            _expLabel = CoreLoopUiArt.Text("ExpLevelText", _expStripRoot, 230f, 8f, 186f, 24f,
+                UiText.Get(UiTextIds.UI_CORELOOP_0058), 15f, CoreLoopUiArt.Muted, true, false, TextAlignmentOptions.MidlineRight);
             _expLabel.enableAutoSizing = true;
-            _expLabel.fontSizeMin = 13f;
-            _expLabel.fontSizeMax = 18f;
+            _expLabel.fontSizeMin = 12f;
+            _expLabel.fontSizeMax = 15f;
 
-            var trackImg = QdaoUguiFactory.CreateImage("ExpTrack", _expStripRoot, 64f, 38f, 232f, 10f, null, false);
+            var hpTrack = QdaoUguiFactory.CreateImage("HpTrack", _expStripRoot, 82f, 39f, 202f, 12f, null, false);
+            hpTrack.color = new Color(0.82f, 0.78f, 0.68f, 0.94f);
+            _hpTrackRect = hpTrack.rectTransform;
+            var hpFill = QdaoUguiFactory.CreateImage("HpFill", _hpTrackRect, 0f, 0f, 202f, 12f, null, false);
+            hpFill.color = QdaoUguiTheme.Html("#2E8B57");
+            _hpFillRect = hpFill.rectTransform;
+            _hpLabel = CoreLoopUiArt.Text("HpValueText", _expStripRoot, 290f, 35f, 126f, 20f,
+                "气血 —", 12f, CoreLoopUiArt.DeepJade, true, false, TextAlignmentOptions.MidlineRight);
+            _hpLabel.enableAutoSizing = true;
+            _hpLabel.fontSizeMin = 10f;
+            _hpLabel.fontSizeMax = 13f;
+            _hpLabel.raycastTarget = false;
+
+            var mpTrack = QdaoUguiFactory.CreateImage("MpTrack", _expStripRoot, 82f, 60f, 202f, 12f, null, false);
+            mpTrack.color = new Color(0.82f, 0.78f, 0.68f, 0.94f);
+            _mpTrackRect = mpTrack.rectTransform;
+            var mpFill = QdaoUguiFactory.CreateImage("MpFill", _mpTrackRect, 0f, 0f, 202f, 12f, null, false);
+            mpFill.color = QdaoUguiTheme.Html("#2E74A6");
+            _mpFillRect = mpFill.rectTransform;
+            _mpLabel = CoreLoopUiArt.Text("MpValueText", _expStripRoot, 290f, 56f, 126f, 20f,
+                "灵力 —", 12f, CoreLoopUiArt.DeepJade, true, false, TextAlignmentOptions.MidlineRight);
+            _mpLabel.enableAutoSizing = true;
+            _mpLabel.fontSizeMin = 10f;
+            _mpLabel.fontSizeMax = 13f;
+            _mpLabel.raycastTarget = false;
+
+            var trackImg = QdaoUguiFactory.CreateImage("ExpTrack", _expStripRoot, 82f, 84f, 334f, 10f, null, false);
             trackImg.color = new Color(0.79f, 0.77f, 0.67f, 0.92f);
             _expTrackRect = trackImg.rectTransform;
             var fillImg = QdaoUguiFactory.CreateImage("ExpFill", _expTrackRect, 0f, 0f, 0f, 10f, null, false);
-            fillImg.color = CoreLoopUiArt.Jade;
+            fillImg.color = QdaoUguiTheme.Html("#C49238");
             _expFillRect = fillImg.rectTransform;
 
             var jadePill = Resources.Load<Sprite>(V3Art + "pill_btn_jade");
-            _expAllocButton = QdaoUguiFactory.CreateArtButton("ExpAllocBtn", _expStripRoot, 0f, 0f, 110f, 40f,
+            _expAllocButton = QdaoUguiFactory.CreateArtButton("ExpAllocBtn", _expStripRoot, 0f, 0f, 94f, 26f,
                 jadePill, out var allocArt);
             var allocRect = (RectTransform)_expAllocButton.transform;
-            allocRect.anchorMin = allocRect.anchorMax = allocRect.pivot = new Vector2(1f, 0.5f);
-            allocRect.anchoredPosition = new Vector2(-16f, 0f);
-            allocRect.sizeDelta = new Vector2(110f, 40f);
+            allocRect.anchorMin = allocRect.anchorMax = allocRect.pivot = new Vector2(1f, 1f);
+            allocRect.anchoredPosition = new Vector2(-14f, -7f);
+            allocRect.sizeDelta = new Vector2(94f, 26f);
             allocArt.type = jadePill != null && jadePill.border.sqrMagnitude > 0f ? Image.Type.Sliced : Image.Type.Simple;
             allocArt.color = jadePill != null ? Color.white : CoreLoopUiArt.Jade;
             _expAllocButton.onClick.AddListener(OpenAttributeAllocation);
-            _expAllocLabel = CoreLoopUiArt.Text("ExpAllocLabel", _expAllocButton.transform, 8f, 0f, 94f, 40f,
-                UiText.Get(UiTextIds.UI_ATTRIBUTE_0110), 16f, CoreLoopUiArt.Ivory, true, false, TextAlignmentOptions.Center);
+            _expAllocLabel = CoreLoopUiArt.Text("ExpAllocLabel", _expAllocButton.transform, 4f, 0f, 86f, 26f,
+                UiText.Get(UiTextIds.UI_ATTRIBUTE_0110), 13f, CoreLoopUiArt.Ivory, true, false, TextAlignmentOptions.Center);
             _expAllocLabel.enableAutoSizing = true;
-            _expAllocLabel.fontSizeMin = 13f;
-            _expAllocLabel.fontSizeMax = 16f;
+            _expAllocLabel.fontSizeMin = 11f;
+            _expAllocLabel.fontSizeMax = 14f;
             _expAllocButton.gameObject.SetActive(false);
             WorldHudNavigation.RegisterComposite(WorldHudEntry.PlayerExp, _expStripRoot);
 
-            // 3. 左下「轻进度胶囊」（540×58，同源 WorldHudV3/progress_pill + icon_progress_crystal + pill_btn_jade）
-            _progressPillRoot = QdaoUguiFactory.CreateRect("CoreHudProgressPill", _hudDesign, 0f, 0f, 540f, 58f);
-            var pillBg = _progressPillRoot.gameObject.AddComponent<Image>();
+            // 3. 左下「仙友传音预览 + 轻进度胶囊」（540×102 展开 / 540×58 收起聊天预览）
+            _progressPillRoot = QdaoUguiFactory.CreateRect("CoreHudProgressPill", _hudDesign, 0f, 0f, 540f, 102f);
+
+            // 3a. 顶部可收起实时聊天预览条
+            _chatBarRoot = QdaoUguiFactory.CreateRect("CoreHudChatBar", _progressPillRoot, 0f, 0f, 540f, 40f);
+            _chatBarRoot.anchorMin = new Vector2(0f, 1f);
+            _chatBarRoot.anchorMax = new Vector2(1f, 1f);
+            _chatBarRoot.pivot = new Vector2(0.5f, 1f);
+            _chatBarRoot.anchoredPosition = Vector2.zero;
+            _chatBarRoot.sizeDelta = new Vector2(0f, 40f);
+            var chatBg = _chatBarRoot.gameObject.AddComponent<Image>();
+            chatBg.sprite = plaqueSprite ?? Resources.Load<Sprite>(V3Art + "progress_pill");
+            chatBg.type = chatBg.sprite != null && chatBg.sprite.border.sqrMagnitude > 0f
+                ? Image.Type.Sliced : Image.Type.Simple;
+            chatBg.color = chatBg.sprite != null ? new Color(1f, 1f, 1f, 0.94f) : new Color(0.95f, 0.92f, 0.85f, 0.94f);
+            chatBg.raycastTarget = true;
+
+            var chatOpenBtn = QdaoUguiFactory.CreateHitButton("ChatPreviewBtn", _chatBarRoot, 0f, 0f, 444f, 40f);
+            var chatOpenRect = (RectTransform)chatOpenBtn.transform;
+            chatOpenRect.anchorMin = Vector2.zero;
+            chatOpenRect.anchorMax = Vector2.one;
+            chatOpenRect.offsetMin = new Vector2(8f, 2f);
+            chatOpenRect.offsetMax = new Vector2(-86f, -2f);
+            chatOpenBtn.onClick.AddListener(OpenWorldChatFromHud);
+            _chatPreviewText = CoreLoopUiArt.Text("ChatPreviewText", chatOpenBtn.transform, 10f, 0f, 420f, 36f,
+                "【仙友】点击展开世界/仙盟传音 [C]", 16f, CoreLoopUiArt.DeepJade, false, false, TextAlignmentOptions.MidlineLeft);
+            _chatPreviewText.rectTransform.anchorMin = Vector2.zero;
+            _chatPreviewText.rectTransform.anchorMax = Vector2.one;
+            _chatPreviewText.rectTransform.offsetMin = new Vector2(10f, 0f);
+            _chatPreviewText.rectTransform.offsetMax = new Vector2(-6f, 0f);
+            _chatPreviewText.overflowMode = TextOverflowModes.Ellipsis;
+
+            var chatCollapseBtn = QdaoUguiFactory.CreateArtButton("ChatCollapseBtn", _chatBarRoot,
+                0f, 0f, 70f, 30f, jadePill, out var collapseArt);
+            var collapseRect = (RectTransform)chatCollapseBtn.transform;
+            collapseRect.anchorMin = collapseRect.anchorMax = collapseRect.pivot = new Vector2(1f, 0.5f);
+            collapseRect.anchoredPosition = new Vector2(-10f, 0f);
+            collapseRect.sizeDelta = new Vector2(70f, 30f);
+            collapseArt.type = jadePill != null && jadePill.border.sqrMagnitude > 0f ? Image.Type.Sliced : Image.Type.Simple;
+            collapseArt.color = jadePill != null ? Color.white : CoreLoopUiArt.Jade;
+            chatCollapseBtn.onClick.AddListener(() => SetChatPreviewExpanded(false));
+            var collapseLbl = CoreLoopUiArt.Text("ChatCollapseLabel", chatCollapseBtn.transform, 4f, 0f, 62f, 30f,
+                "收起", 14f, CoreLoopUiArt.Ivory, true, false, TextAlignmentOptions.Center);
+            collapseLbl.raycastTarget = false;
+
+            // 3b. 底部进度胶囊行（540×58）
+            var progressRow = QdaoUguiFactory.CreateRect("CoreProgressRow", _progressPillRoot, 0f, 0f, 540f, 58f);
+            progressRow.anchorMin = new Vector2(0f, 0f);
+            progressRow.anchorMax = new Vector2(1f, 0f);
+            progressRow.pivot = new Vector2(0.5f, 0f);
+            progressRow.anchoredPosition = Vector2.zero;
+            progressRow.sizeDelta = new Vector2(0f, 58f);
+            var pillBg = progressRow.gameObject.AddComponent<Image>();
             pillBg.sprite = Resources.Load<Sprite>(V3Art + "progress_pill");
             pillBg.type = pillBg.sprite != null && pillBg.sprite.border.sqrMagnitude > 0f
                 ? Image.Type.Sliced : Image.Type.Simple;
             pillBg.color = pillBg.sprite != null ? Color.white : new Color(0.95f, 0.92f, 0.85f, 0.95f);
             pillBg.raycastTarget = true;
 
-            var crystal = QdaoUguiFactory.CreateImage("ProgressCrystalIcon", _progressPillRoot, 22f, 11f, 36f, 36f,
+            var crystal = QdaoUguiFactory.CreateImage("ProgressCrystalIcon", progressRow, 22f, 11f, 36f, 36f,
                 Resources.Load<Sprite>(V3Art + "icon_progress_crystal") ?? CoreLoopUiArt.Load("badge"), false);
             crystal.preserveAspect = true;
 
-            _progressPillLabel = CoreLoopUiArt.Text("ProgressSummaryText", _progressPillRoot, 0f, 0f, 356f, 40f,
+            _progressPillLabel = CoreLoopUiArt.Text("ProgressSummaryText", progressRow, 0f, 0f, 356f, 40f,
                 UiText.Get(UiTextIds.UI_CORELOOP_0059), 18f, CoreLoopUiArt.DeepJade, true, false, TextAlignmentOptions.MidlineLeft);
             _progressPillLabel.rectTransform.anchorMin = new Vector2(0f, 0f);
             _progressPillLabel.rectTransform.anchorMax = new Vector2(1f, 1f);
@@ -300,7 +419,21 @@ namespace MmorpgClient.UI.Ugui.CoreLoop
             _progressPillLabel.fontSizeMin = 13f;
             _progressPillLabel.fontSizeMax = 18f;
 
-            var overviewBtn = QdaoUguiFactory.CreateArtButton("ProgressOverviewBtn", _progressPillRoot, 0f, 0f, 92f, 40f,
+            _chatExpandInlineButton = QdaoUguiFactory.CreateArtButton("ChatExpandInlineBtn", progressRow, 0f, 0f, 66f, 38f,
+                jadePill, out var expandInlineArt);
+            var expandInlineRect = (RectTransform)_chatExpandInlineButton.transform;
+            expandInlineRect.anchorMin = expandInlineRect.anchorMax = expandInlineRect.pivot = new Vector2(1f, 0.5f);
+            expandInlineRect.anchoredPosition = new Vector2(-118f, 0f);
+            expandInlineRect.sizeDelta = new Vector2(66f, 38f);
+            expandInlineArt.type = jadePill != null && jadePill.border.sqrMagnitude > 0f ? Image.Type.Sliced : Image.Type.Simple;
+            expandInlineArt.color = jadePill != null ? Color.white : CoreLoopUiArt.Jade;
+            _chatExpandInlineButton.onClick.AddListener(() => SetChatPreviewExpanded(true));
+            var expandLbl = CoreLoopUiArt.Text("ChatExpandInlineLabel", _chatExpandInlineButton.transform, 4f, 0f, 58f, 38f,
+                "传音", 15f, CoreLoopUiArt.Ivory, true, false, TextAlignmentOptions.Center);
+            expandLbl.raycastTarget = false;
+            _chatExpandInlineButton.gameObject.SetActive(false);
+
+            var overviewBtn = QdaoUguiFactory.CreateArtButton("ProgressOverviewBtn", progressRow, 0f, 0f, 92f, 40f,
                 jadePill, out var overviewArt);
             var ovRect = (RectTransform)overviewBtn.transform;
             ovRect.anchorMin = ovRect.anchorMax = ovRect.pivot = new Vector2(1f, 0.5f);
@@ -315,6 +448,7 @@ namespace MmorpgClient.UI.Ugui.CoreLoop
             overviewLbl.fontSizeMin = 14f;
             overviewLbl.fontSizeMax = 18f;
             WorldHudNavigation.RegisterComposite(WorldHudEntry.CoreProgressPill, _progressPillRoot);
+            SyncChatPreviewLayout();
         }
 
         private static void AddFit(RectTransform rect)
@@ -441,6 +575,7 @@ namespace MmorpgClient.UI.Ugui.CoreLoop
                 _core.Changed -= RefreshAll;
                 _core.Notice -= ShowToast;
             }
+            UnbindSocialState();
             if (_game != null)
             {
                 if (_game.Ranked != null) _game.Ranked.Changed -= RefreshAll;
@@ -615,8 +750,9 @@ namespace MmorpgClient.UI.Ugui.CoreLoop
         {
             if (_core == null || _game == null) return;
 
-            // 1. 刷新左上道行经验迷你玉带
-            var expSnap = PlayerProgressionModels.BuildExpSnapshot(_game.Attributes?.Panel);
+            // 1. 刷新左上角色信息框（头像 + 名称/等级 + 气血/灵力 + 经验条）
+            var panelInfo = _game.Attributes?.Panel;
+            var expSnap = PlayerProgressionModels.BuildExpSnapshot(panelInfo);
             bool hasPoints = false;
             if (_expStripRoot != null)
             {
@@ -624,22 +760,69 @@ namespace MmorpgClient.UI.Ugui.CoreLoop
                 if (_expStripRoot.gameObject.activeSelf != showExp) _expStripRoot.gameObject.SetActive(showExp);
                 if (showExp)
                 {
+                    if (_playerNameLabel != null)
+                    {
+                        string roleName = _game.ResolveRoleName(_game.PlayerId);
+                        _playerNameLabel.text = string.IsNullOrWhiteSpace(roleName)
+                            ? UiText.Get(UiTextIds.UI_ATTRIBUTE_0050)
+                            : roleName.Trim();
+                    }
+
+                    string charId = _game.ResolveCharacterId(_game.PlayerId) ?? string.Empty;
+                    if (!string.Equals(_expLoadedCharacterId, charId, StringComparison.Ordinal))
+                    {
+                        _expLoadedCharacterId = charId;
+                        var portrait = !string.IsNullOrEmpty(charId) ? MmorpgClient.World.QdaoCharacterCatalog.LoadPortrait(charId) : null;
+                        if (_expAvatarImage != null)
+                        {
+                            _expAvatarImage.sprite = portrait;
+                            _expAvatarImage.gameObject.SetActive(portrait != null);
+                        }
+                        if (_expAvatarFallback != null)
+                            _expAvatarFallback.SetActive(portrait == null);
+                    }
+
                     hasPoints = expSnap.UnallocatedPoints > 0u;
                     if (_expLabel != null)
+                    {
                         _expLabel.text = $"Lv.{expSnap.Level} · {expSnap.CompactExpText}";
-                    float trackW = hasPoints ? 232f : 348f;
-                    if (_expLabel != null) _expLabel.rectTransform.sizeDelta = new Vector2(trackW, 25f);
-                    if (_expTrackRect != null) _expTrackRect.sizeDelta = new Vector2(trackW, 10f);
+                        float lblW = hasPoints ? 94f : 192f;
+                        _expLabel.rectTransform.sizeDelta = new Vector2(lblW, 24f);
+                    }
+                    const float vitalsBarW = 206f;
+                    const float expBarW = 342f;
+                    if (_hpFillRect != null && _hpLabel != null)
+                    {
+                        var derived = panelInfo?.Derived;
+                        ulong curHp = derived != null ? derived.Health : 0ul;
+                        ulong maxHp = derived != null ? derived.MaxHealth : 0ul;
+                        float hpRatio = maxHp > 0ul ? Mathf.Clamp01((float)curHp / (float)maxHp) : 1f;
+                        _hpFillRect.sizeDelta = new Vector2(vitalsBarW * hpRatio, 12f);
+                        _hpLabel.text = maxHp > 0ul ? $"气血 {curHp}/{maxHp}" : "气血 —";
+                    }
+                    if (_mpFillRect != null && _mpLabel != null)
+                    {
+                        var derived = panelInfo?.Derived;
+                        ulong curMp = derived != null ? derived.Mana : 0ul;
+                        ulong maxMp = derived != null ? derived.MaxMana : 0ul;
+                        float mpRatio = maxMp > 0ul ? Mathf.Clamp01((float)curMp / (float)maxMp) : 1f;
+                        _mpFillRect.sizeDelta = new Vector2(vitalsBarW * mpRatio, 12f);
+                        _mpLabel.text = maxMp > 0ul ? $"灵力 {curMp}/{maxMp}" : "灵力 —";
+                    }
+                    if (_expTrackRect != null) _expTrackRect.sizeDelta = new Vector2(expBarW, 10f);
                     if (_expFillRect != null)
-                        _expFillRect.sizeDelta = new Vector2(trackW * Mathf.Clamp01((float)expSnap.ProgressRatio), 10f);
+                        _expFillRect.sizeDelta = new Vector2(expBarW * Mathf.Clamp01((float)expSnap.ProgressRatio), 10f);
                     if (_expAllocButton != null)
                     {
                         _expAllocButton.gameObject.SetActive(hasPoints);
                         if (hasPoints && _expAllocLabel != null)
-                            _expAllocLabel.text = UiText.Format(UiTextIds.UI_CORELOOP_0061,expSnap.UnallocatedPoints);
+                            _expAllocLabel.text = UiText.Format(UiTextIds.UI_CORELOOP_0061, expSnap.UnallocatedPoints);
                     }
                 }
             }
+
+            SyncSocialBinding();
+            RefreshChatPreview();
 
             // 2. 刷新左下轻进度胶囊与右侧「五行玩法」亮金角标
             var afkClient = AfkPassUiRoot.Instance?.Client;
@@ -995,6 +1178,77 @@ namespace MmorpgClient.UI.Ugui.CoreLoop
             _toastExpiresAt = Time.unscaledTime + 2.7f;
             _toastDesign.gameObject.SetActive(true);
             _toastDesign.SetAsLastSibling();
+            Tweening.UiInteractiveFeedback.PlayPopupOpen(_toastDesign, null, 0.94f, 0.14f);
+        }
+
+        private void OpenWorldChatFromHud()
+        {
+            if (!CanOpenWorldPanel) return;
+            MmorpgClient.UI.Ugui.Social.SocialUiRoot.Instance?.OpenWorldChat();
+        }
+
+        private void SetChatPreviewExpanded(bool expanded)
+        {
+            if (_chatExpanded == expanded) return;
+            _chatExpanded = expanded;
+            SyncChatPreviewLayout();
+        }
+
+        private void SyncChatPreviewLayout()
+        {
+            if (_chatBarRoot != null) _chatBarRoot.gameObject.SetActive(_chatExpanded);
+            if (_chatExpandInlineButton != null) _chatExpandInlineButton.gameObject.SetActive(!_chatExpanded);
+            if (_progressPillLabel != null)
+                _progressPillLabel.rectTransform.offsetMax = new Vector2(_chatExpanded ? -118f : -190f, -8f);
+            float height = _chatExpanded ? 102f : 58f;
+            if (_progressPillRoot != null)
+            {
+                if (_progressPillRoot.anchorMin == Vector2.zero && _progressPillRoot.anchorMax == Vector2.one)
+                    _progressPillRoot.offsetMin = _progressPillRoot.offsetMax = Vector2.zero;
+                else
+                    _progressPillRoot.sizeDelta = new Vector2(_progressPillRoot.sizeDelta.x, height);
+            }
+            WorldHudNavigation.SetCompositePreferredHeight(WorldHudEntry.CoreProgressPill, height);
+        }
+
+        private void SyncSocialBinding()
+        {
+            var state = MmorpgClient.UI.Ugui.Social.SocialUiRoot.Instance?.State;
+            if (ReferenceEquals(_boundSocialState, state)) return;
+            UnbindSocialState();
+            _boundSocialState = state;
+            if (_boundSocialState != null) _boundSocialState.Changed += RefreshChatPreview;
+        }
+
+        private void UnbindSocialState()
+        {
+            if (_boundSocialState == null) return;
+            _boundSocialState.Changed -= RefreshChatPreview;
+            _boundSocialState = null;
+        }
+
+        private void RefreshChatPreview()
+        {
+            if (_chatPreviewText == null) return;
+            var state = _boundSocialState ?? MmorpgClient.UI.Ugui.Social.SocialUiRoot.Instance?.State;
+            if (state == null)
+            {
+                _chatPreviewText.text = "【仙友】点击展开世界/仙盟传音 [C]";
+                return;
+            }
+            var messages = state.Messages(state.Channel);
+            if (messages == null || messages.Count == 0)
+                messages = state.Messages(MmorpgClient.Game.Social.SocialChannel.World);
+            if (messages != null && messages.Count > 0)
+            {
+                var latest = messages[messages.Count - 1];
+                string chName = MmorpgClient.Game.Social.SocialState.ChannelName(state.Channel);
+                string sender = string.IsNullOrWhiteSpace(latest.SenderName) ? "" : latest.SenderName + ": ";
+                string body = string.IsNullOrWhiteSpace(latest.Text) ? latest.RawText : latest.Text;
+                _chatPreviewText.text = $"【{chName}】{sender}{body}";
+                return;
+            }
+            _chatPreviewText.text = "【仙友】暂无传音 · 点击前往世界聊天 [C]";
         }
 
         private void HandleEscapeKey()

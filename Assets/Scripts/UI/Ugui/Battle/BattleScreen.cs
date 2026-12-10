@@ -168,10 +168,11 @@ namespace MmorpgClient.UI.Ugui.Battle
         private readonly RectTransform _skillContent;
         private readonly UnityEngine.UI.ScrollRect _skillScroll;
         private readonly TMP_Text _skillEmptyText;
-        private readonly UiTextButton[] _petSkillTabs = new UiTextButton[3];
         private readonly TMP_Text _petSkillLimitText;
-        private int _petSkillTab;
-        private readonly List<UiTextButton> _skillButtons = new();
+        private readonly List<GameObject> _skillPanelRows = new(); // 分组头、技能键、只读被动行,每次重建前销毁
+        private const float SkillPanelTitleBottom = 72f;  // 标题下沿;宝宝「三类合计 1 招」提示从这里起
+        private const float SkillPanelListBottom = 376f;  // 技能列表视口下沿(面板高 400)
+        private const float SkillPanelRowPitch = 100f;    // 技能键 / 只读行的行距
 
         // 道具子面板(道具列表未随 BattleStateS2C 下发,先用输入 id 的极简方式,见 open_issues)
         private readonly RectTransform _itemPanel;
@@ -313,7 +314,7 @@ namespace MmorpgClient.UI.Ugui.Battle
         // 单位
         private readonly List<BattleUnitView> _views = new();
         private readonly Dictionary<ulong, BattleUnitView> _viewById = new();
-        private readonly HashSet<ulong> _coreTelegraphTargetIds = new();
+        private readonly Dictionary<ulong, string> _coreTelegraphTargetLabels = new(); // 预告目标 → 头顶短字角标
         private ulong _coreProtectedGuardActorId;
         private ulong _festivalTelegraphTargetId;
         private string _festivalTelegraphLabel;
@@ -494,20 +495,8 @@ namespace MmorpgClient.UI.Ugui.Battle
             skillClose.Button.onClick.AddListener(() => _skillPanel.gameObject.SetActive(false));
             _skillEmptyText = QdaoUguiFactory.CreateText("SkillEmpty", _skillPanel, 24f, 70f, 852f, 40f,
                 UiText.Get(UiTextIds.UI_BATTLE_0175), 24f, QdaoUguiTheme.Cream);
-            string[] petTabNames = { UiText.Get(UiTextIds.UI_BATTLE_0001), UiText.Get(UiTextIds.UI_BATTLE_0176), UiText.Get(UiTextIds.GAME_BATTLE_0167) };
-            for (int i = 0; i < _petSkillTabs.Length; i++)
-            {
-                int tabIndex = i;
-                var tab = BattleUiWidgets.CreateTextButton("PetSkillTab" + i, _skillPanel,
-                    24f + i * 286f, 69f, 274f, 48f, petTabNames[i], 23f,
-                    BattleUiStyle.ButtonPlate, BattleUiStyle.ButtonText);
-                BattleRoundCounter.ApplyNineSlice(tab.Plate, "button_9slice");
-                tab.Button.onClick.AddListener(() => { _petSkillTab = tabIndex; PopulateSkillPanel(); });
-                _petSkillTabs[i] = tab;
-                tab.SetVisible(false);
-            }
             _petSkillLimitText = QdaoUguiFactory.CreateText("PetSkillLimit", _skillPanel,
-                24f, 122f, 852f, 29f, UiText.Get(UiTextIds.UI_BATTLE_0177), 19f,
+                24f, SkillPanelTitleBottom, 852f, 29f, UiText.Get(UiTextIds.UI_BATTLE_0177), 19f,
                 QdaoUguiTheme.StatusCream, TextAlignmentOptions.Center);
             _petSkillLimitText.gameObject.SetActive(false);
             _skillViewport = QdaoUguiFactory.CreateRect("SkillViewport", _skillPanel, 24f, 76f, 852f, 300f);
@@ -1436,7 +1425,7 @@ namespace MmorpgClient.UI.Ugui.Battle
             _deadlineStartMs = 0;
             _pending = PendingKind.None;
             _selectedTargetId = 0;
-            _coreTelegraphTargetIds.Clear();
+            _coreTelegraphTargetLabels.Clear();
             _coreProtectedGuardActorId = 0;
             _shownOutcome = eBattleOutcome.BattleOutcomeOngoing;
             _notReadySince = -1f;   // 宽限期从本局第一次观察到未就绪起算
@@ -1493,7 +1482,7 @@ namespace MmorpgClient.UI.Ugui.Battle
             foreach (var view in _views) view.Destroy();
             _views.Clear();
             _viewById.Clear();
-            _coreTelegraphTargetIds.Clear();
+            _coreTelegraphTargetLabels.Clear();
             _coreProtectedGuardActorId = 0;
             _surrenderRequestPending = false;
             _surrenderButton?.SetVisible(false);
@@ -1574,21 +1563,23 @@ namespace MmorpgClient.UI.Ugui.Battle
         public void SetCoreLoopActorMarkers(ulong firstTargetId, ulong secondTargetId,
             ulong protectedGuardActorId)
         {
-            _coreTelegraphTargetIds.Clear();
-            if (firstTargetId != 0UL) _coreTelegraphTargetIds.Add(firstTargetId);
-            if (secondTargetId != 0UL) _coreTelegraphTargetIds.Add(secondTargetId);
+            _coreTelegraphTargetLabels.Clear();
+            string label = UiText.Get(UiTextIds.UI_BATTLE_0231);
+            if (firstTargetId != 0UL) _coreTelegraphTargetLabels[firstTargetId] = label;
+            if (secondTargetId != 0UL) _coreTelegraphTargetLabels[secondTargetId] = label;
             _coreProtectedGuardActorId = protectedGuardActorId;
             RefreshActorMarkers();
         }
 
-        public void SetCoreLoopActorMarkers(IReadOnlyList<ulong> telegraphTargetIds, ulong protectedGuardActorId)
+        /// <param name="telegraphTargetLabels">预告目标 → 短字角标(如「重劈·回春」),见 CoreGameplayLoopModels.CollectTelegraphTargetLabels。</param>
+        public void SetCoreLoopActorMarkers(IReadOnlyDictionary<ulong, string> telegraphTargetLabels, ulong protectedGuardActorId)
         {
-            _coreTelegraphTargetIds.Clear();
-            if (telegraphTargetIds != null)
+            _coreTelegraphTargetLabels.Clear();
+            if (telegraphTargetLabels != null)
             {
-                for (int i = 0; i < telegraphTargetIds.Count; i++)
+                foreach (var pair in telegraphTargetLabels)
                 {
-                    if (telegraphTargetIds[i] != 0UL) _coreTelegraphTargetIds.Add(telegraphTargetIds[i]);
+                    if (pair.Key != 0UL && !string.IsNullOrEmpty(pair.Value)) _coreTelegraphTargetLabels[pair.Key] = pair.Value;
                 }
             }
             _coreProtectedGuardActorId = protectedGuardActorId;
@@ -1607,11 +1598,11 @@ namespace MmorpgClient.UI.Ugui.Battle
             foreach (var pair in _viewById)
             {
                 bool festivalMarked = pair.Key != 0UL && pair.Key == _festivalTelegraphTargetId;
-                bool coreMarked = pair.Key != 0UL && _coreTelegraphTargetIds.Contains(pair.Key);
+                _coreTelegraphTargetLabels.TryGetValue(pair.Key, out var coreLabel);
                 pair.Value.SetCoreMarkers(
-                    festivalMarked || coreMarked,
+                    festivalMarked || coreLabel != null,
                     pair.Key == _coreProtectedGuardActorId && _coreProtectedGuardActorId != 0UL,
-                    festivalMarked ? _festivalTelegraphLabel : UiText.Get(UiTextIds.UI_BATTLE_0231));
+                    festivalMarked ? _festivalTelegraphLabel : coreLabel);
             }
         }
 
@@ -2081,14 +2072,17 @@ namespace MmorpgClient.UI.Ugui.Battle
         private void OnSkillPicked(uint skillTableId)
         {
             if (!CanAct()) return;
-            if (BattleSkillBanModels.IsSkillBanned(_state, skillTableId))
+            // 只认服务端回填的禁用原因(与提交校验同一条判定链),不在客户端另判
+            var me = FindMyActor();
+            if (me != null && me.SkillBlockReasons.TryGetValue(skillTableId, out var blockReason))
             {
-                SetHint(UiText.Get(UiTextIds.GAME_BATTLE_0054));
-                return;
-            }
-            if (BattleSkillBanModels.IsSkillBlockedByTrialVow(_state, skillTableId))
-            {
-                SetHint(UiText.Get(UiTextIds.UI_BATTLE_0249));
+                me.SkillCooldownRounds.TryGetValue(skillTableId, out uint cooldown);
+                SetHint(blockReason switch
+                {
+                    eBattleSkillBlockReason.BattleSkillBlockBanned => UiText.Get(UiTextIds.GAME_BATTLE_0054),
+                    eBattleSkillBlockReason.BattleSkillBlockTrialVowNoControl => UiText.Get(UiTextIds.UI_BATTLE_0249),
+                    _ => BattleSkillPanelLogic.BlockReasonText(blockReason, cooldown),
+                });
                 return;
             }
             var definition = Skills.SkillUiRoot.FindPresentation(skillTableId);
@@ -2785,159 +2779,137 @@ namespace MmorpgClient.UI.Ugui.Battle
 
         private void PopulateSkillPanel()
         {
-            foreach (var button in _skillButtons)
+            foreach (var row in _skillPanelRows)
             {
-                if (button.Rect != null)
-                {
-                    button.Rect.gameObject.SetActive(false);
-                    UnityEngine.Object.Destroy(button.Rect.gameObject);
-                }
+                if (row == null) continue;
+                row.SetActive(false);
+                UnityEngine.Object.Destroy(row);
             }
-            _skillButtons.Clear();
+            _skillPanelRows.Clear();
 
             var me = FindMyActor();
             bool isPet = me?.ActorType == eBattleActorType.BattleActorTypePet;
-            string[] petTabNames = { UiText.Get(UiTextIds.UI_BATTLE_0001), UiText.Get(UiTextIds.UI_BATTLE_0176), UiText.Get(UiTextIds.GAME_BATTLE_0167) };
-            for (int i = 0; i < _petSkillTabs.Length; i++)
-            {
-                var tab = _petSkillTabs[i];
-                tab.SetVisible(isPet);
-                if (!isPet) continue;
-                tab.Plate.color = i == _petSkillTab
-                    ? BattleUiStyle.PveSizeSelectedPlate : BattleUiStyle.ButtonPlate;
-                tab.SetText(i == _petSkillTab ? "√" + petTabNames[i] : petTabNames[i]);
-            }
             _petSkillLimitText.gameObject.SetActive(isPet);
-            _skillViewport.anchoredPosition = new Vector2(24f, isPet ? -156f : -76f);
-            _skillViewport.sizeDelta = new Vector2(852f, isPet ? 220f : 300f);
-            _skillEmptyText.rectTransform.anchoredPosition = new Vector2(24f, isPet ? -178f : -70f);
-            _skillEmptyText.text = isPet
-                ? _petSkillTab == 0 ? UiText.Get(UiTextIds.UI_BATTLE_0302)
-                    : _petSkillTab == 1 ? UiText.Get(UiTextIds.UI_BATTLE_0303) : UiText.Get(UiTextIds.UI_BATTLE_0304)
-                : UiText.Get(UiTextIds.UI_BATTLE_0175);
-            int index = 0;
+            float viewportTop = isPet ? SkillPanelTitleBottom + 34f : 76f;
+            float viewportHeight = SkillPanelListBottom - viewportTop;
+            _skillViewport.anchoredPosition = new Vector2(24f, -viewportTop);
+            _skillViewport.sizeDelta = new Vector2(852f, viewportHeight);
+            _skillEmptyText.rectTransform.anchoredPosition = new Vector2(24f, -viewportTop);
+
+            // 列表、分组与能否施放都来自战斗快照(skill_table_ids / runtime_skills / skill_block_reasons),这里只补显示元数据
+            var entries = BattleSkillPanelLogic.BuildEntries(me, Skills.SkillUiRoot.FindPresentation);
             uint lastUsedSkillId = _owner?.Client?.GetLastUsedSkillId(_actingId) ?? 0u;
-            if (me != null)
+            float y = 0f;
+            int column = 0;
+            BattleSkillPanelLogic.Group? group = null;
+            foreach (var entry in entries)
             {
-                var skillIds = new List<uint>(me.SkillTableIds);
-                skillIds.Sort((a, b) =>
+                if (entry.Group != group)
                 {
-                    var defA = Skills.SkillUiRoot.FindPresentation(a);
-                    var defB = Skills.SkillUiRoot.FindPresentation(b);
-                    int passA = defA?.IsPassive == true ? 1 : 0;
-                    int passB = defB?.IsPassive == true ? 1 : 0;
-                    if (passA != passB) return passA.CompareTo(passB);
-                    int group = SkillCategory(a).CompareTo(SkillCategory(b));
-                    return group != 0 ? group : a.CompareTo(b);
-                });
-                foreach (var skillId in skillIds)
-                {
-                    // 列表归属仍来自战斗快照；这里只补显示元数据，不授予技能或计算战斗规则。
-                    var definition = Skills.SkillUiRoot.FindPresentation(skillId);
-                    bool isPassive = definition?.IsPassive == true;
-                    if (isPet && !isPassive && SkillCategory(skillId) != _petSkillTab) continue;
-                    me.SkillCooldownRounds.TryGetValue(skillId, out uint cooldown);
-                    bool isBannedInBattle = BattleSkillBanModels.IsSkillBanned(_state, skillId);
-                    bool isBlockedByVow = !isBannedInBattle && BattleSkillBanModels.IsSkillBlockedByTrialVow(_state, skillId);
-                    string blockReason = isBannedInBattle
-                        ? UiText.Get(UiTextIds.UI_BATTLE_0305)
-                        : (isBlockedByVow ? UiText.Get(UiTextIds.UI_BATTLE_0306) : ResolveSkillBlockReason(me, cooldown, definition));
-                    bool canUse = string.IsNullOrEmpty(blockReason);
-                    bool isLastUsed = !isPassive && !isBannedInBattle && !isBlockedByVow && lastUsedSkillId != 0u && skillId == lastUsedSkillId;
-
-                    int row = index / 3;
-                    int col = index % 3;
-                    uint captured = skillId;
-                    var plateColor = isLastUsed ? BattleUiStyle.PveSizeSelectedPlate : BattleUiStyle.ButtonPlate;
-                    var button = BattleUiWidgets.CreateTextButton($"Skill_{skillId}", _skillContent,
-                        col * 284f, row * 100f, 270f, 88f,
-                        string.Empty, 24f, plateColor, BattleUiStyle.ButtonText);
-                    button.Label.gameObject.SetActive(false);
-                    BattleRoundCounter.ApplyNineSlice(button.Plate, "button_9slice");
-                    var iconSprite = CharacterPetArt.Skill(skillId, 64) ??
-                        (definition == null ? null : QdaoUguiTheme.LoadSprite(definition.IconResource)) ??
-                        SeasonV1UiArt.LoadSkillIcon(skillId);
-                    var icon = QdaoUguiFactory.CreateImage("Icon", button.Rect, 10f, 14f, 60f, 60f,
-                        iconSprite != null ? iconSprite : QdaoRefreshArt.Load("round_badge_taiji"));
-                    icon.preserveAspect = true;
-                    icon.raycastTarget = false;
-                    if (isBannedInBattle || isBlockedByVow)
-                    {
-                        icon.color = new Color(0.50f, 0.50f, 0.50f, 0.85f);
-                        var banStamp = SeasonEconomyUiArt.LoadBattlePrepSkillBanSlice("skill_banned_stamp");
-                        if (banStamp != null)
-                        {
-                            var stampImg = QdaoUguiFactory.CreateImage("BannedStamp", icon.transform, 0f, 0f, 60f, 60f, banStamp, false);
-                            stampImg.preserveAspect = true;
-                        }
-                    }
-                    if (MmorpgClient.Game.Season.SeasonModels.IsSeasonalSkill(skillId))
-                        SeasonV1UiArt.CreateSeasonCornerBadge(icon.transform, "SeasonCornerBadge", 38f, 2f, 20f);
-                    var skillName = QdaoUguiFactory.CreateText("Name", button.Rect, 80f, 7f, 182f, 36f,
-                        definition?.name ?? UiText.Format(UiTextIds.GAME_BATTLE_0169,skillId), 24f, QdaoUguiTheme.Cream);
-                    skillName.raycastTarget = false;
-                    skillName.textWrappingMode = TextWrappingModes.NoWrap;
-                    skillName.overflowMode = TextOverflowModes.Ellipsis;
-                    if (isLastUsed)
-                    {
-                        var lastTag = QdaoUguiFactory.CreateText("LastUsed", button.Rect, 198f, 4f, 66f, 20f,
-                            UiText.Get(UiTextIds.UI_BATTLE_0307), 13f, new Color(1f, 0.88f, 0.42f, 1f), TextAlignmentOptions.MidlineRight);
-                        lastTag.fontStyle = FontStyles.Bold;
-                        lastTag.raycastTarget = false;
-                    }
-                    var detail = !canUse ? blockReason :
-                        definition == null ? UiText.Get(UiTextIds.UI_BATTLE_0308) : UiText.Format(UiTextIds.UI_BATTLE_0309,definition.KindLabel,definition.TargetLabel,definition.manaPercent * 100);
-                    var caption = QdaoUguiFactory.CreateText("Detail", button.Rect, 80f, 45f, 182f, 30f,
-                        detail, 18f, !canUse ? BattleUiStyle.WarnText : QdaoUguiTheme.Cream);
-                    caption.raycastTarget = false;
-                    button.SetInteractable(canUse);
-                    button.Button.onClick.AddListener(() => OnSkillPicked(captured));
-                    BattleFidelityArt.Button(button.Button);
-                    _skillButtons.Add(button);
-                    index++;
+                    if (column > 0) { y += SkillPanelRowPitch; column = 0; }
+                    group = entry.Group;
+                    var header = QdaoUguiFactory.CreateText($"SkillGroup_{(int)entry.Group}", _skillContent,
+                        4f, y, 844f, 32f, BattleSkillPanelLogic.GroupTitle(entry.Group), 22f, QdaoUguiTheme.StatusCream);
+                    header.fontStyle = FontStyles.Bold;
+                    header.raycastTarget = false;
+                    _skillPanelRows.Add(header.gameObject);
+                    y += 38f;
                 }
+                if (entry.Group == BattleSkillPanelLogic.Group.Passive)
+                {
+                    CreatePassiveSkillRow(entry.SkillId, y);
+                    y += SkillPanelRowPitch;
+                    continue;
+                }
+                CreateSkillButton(me, entry, column * 284f, y, lastUsedSkillId);
+                if (++column == 3) { column = 0; y += SkillPanelRowPitch; }
             }
-            _skillContent.sizeDelta = new Vector2(852f,
-                Mathf.Max(isPet ? 220f : 300f, ((index + 2) / 3) * 100f));
+            if (column > 0) y += SkillPanelRowPitch;
+            _skillContent.sizeDelta = new Vector2(852f, Mathf.Max(viewportHeight, y));
             _skillScroll.verticalNormalizedPosition = 1f;
-            _skillEmptyText.gameObject.SetActive(index == 0);
+            _skillEmptyText.gameObject.SetActive(entries.Count == 0);
         }
 
-        private static string ResolveSkillBlockReason(BattleActorState me, uint cooldown, Skills.SkillDefinition definition)
+        private void CreateSkillButton(BattleActorState me, BattleSkillPanelLogic.Entry entry, float x, float y, uint lastUsedSkillId)
         {
-            if (definition?.IsPassive == true) return UiText.Get(UiTextIds.UI_BATTLE_0310);
-            if (cooldown > 0u) return UiText.Format(UiTextIds.UI_BATTLE_0311,cooldown);
-            if (me == null) return string.Empty;
-            if (definition != null && definition.manaPercent > 0d && me.MaxMana > 0ul)
+            uint skillId = entry.SkillId;
+            var definition = Skills.SkillUiRoot.FindPresentation(skillId);
+            me.SkillCooldownRounds.TryGetValue(skillId, out uint cooldown);
+            bool canUse = entry.Castable;
+            bool isRuleBan = BattleSkillPanelLogic.IsRuleBan(entry.BlockReason);
+            bool isLastUsed = !isRuleBan && lastUsedSkillId != 0u && skillId == lastUsedSkillId;
+            var plateColor = isLastUsed ? BattleUiStyle.PveSizeSelectedPlate : BattleUiStyle.ButtonPlate;
+            var button = BattleUiWidgets.CreateTextButton($"Skill_{skillId}", _skillContent, x, y, 270f, 88f,
+                string.Empty, 24f, plateColor, BattleUiStyle.ButtonText);
+            button.Label.gameObject.SetActive(false);
+            BattleRoundCounter.ApplyNineSlice(button.Plate, "button_9slice");
+            var icon = CreateSkillIcon(button.Rect, skillId, definition);
+            if (isRuleBan)
             {
-                ulong cost = (ulong)System.Math.Ceiling(me.MaxMana * definition.manaPercent);
-                if ((me.Attributes?.Mana ?? 0ul) < cost) return UiText.Get(UiTextIds.UI_BATTLE_0312);
-            }
-            if (me.Buffs != null)
-            {
-                var mgr = BuffTableManager.Instance;
-                for (int i = 0; i < me.Buffs.Count; i++)
+                icon.color = new Color(0.50f, 0.50f, 0.50f, 0.85f);
+                var banStamp = SeasonEconomyUiArt.LoadBattlePrepSkillBanSlice("skill_banned_stamp");
+                if (banStamp != null)
                 {
-                    var row = mgr?.FindById(me.Buffs[i].BuffTableId);
-                    if (row == null) continue;
-                    switch (row.StateKind)
-                    {
-                        case 4u:
-                        case 5u:
-                        case 6u: return UiText.Get(UiTextIds.UI_BATTLE_0313);
-                        case 1u: return UiText.Get(UiTextIds.UI_BATTLE_0314);
-                        case 2u when definition != null && (definition.actionTags & 2u) != 0u: return UiText.Get(UiTextIds.UI_BATTLE_0315);
-                        case 3u when definition != null && (definition.actionTags & 1u) != 0u: return UiText.Get(UiTextIds.UI_BATTLE_0316);
-                    }
+                    var stampImg = QdaoUguiFactory.CreateImage("BannedStamp", icon.transform, 0f, 0f, 60f, 60f, banStamp, false);
+                    stampImg.preserveAspect = true;
                 }
             }
-            return string.Empty;
+            if (MmorpgClient.Game.Season.SeasonModels.IsSeasonalSkill(skillId))
+                SeasonV1UiArt.CreateSeasonCornerBadge(icon.transform, "SeasonCornerBadge", 38f, 2f, 20f);
+            CreateSkillName(button.Rect, skillId, definition, 182f);
+            if (isLastUsed)
+            {
+                var lastTag = QdaoUguiFactory.CreateText("LastUsed", button.Rect, 198f, 4f, 66f, 20f,
+                    UiText.Get(UiTextIds.UI_BATTLE_0307), 13f, new Color(1f, 0.88f, 0.42f, 1f), TextAlignmentOptions.MidlineRight);
+                lastTag.fontStyle = FontStyles.Bold;
+                lastTag.raycastTarget = false;
+            }
+            var detail = !canUse ? BattleSkillPanelLogic.BlockReasonText(entry.BlockReason, cooldown) :
+                definition == null ? UiText.Get(UiTextIds.UI_BATTLE_0308) : UiText.Format(UiTextIds.UI_BATTLE_0309,definition.KindLabel,definition.TargetLabel,definition.manaPercent * 100);
+            var caption = QdaoUguiFactory.CreateText("Detail", button.Rect, 80f, 45f, 182f, 30f,
+                detail, 18f, !canUse ? BattleUiStyle.WarnText : QdaoUguiTheme.Cream);
+            caption.raycastTarget = false;
+            button.SetInteractable(canUse);
+            button.Button.onClick.AddListener(() => OnSkillPicked(skillId));
+            BattleFidelityArt.Button(button.Button);
+            _skillPanelRows.Add(button.Rect.gameObject);
         }
 
-        private static int SkillCategory(uint skillId)
+        /// <summary>被动 / 条件追击 / 开场技能整行只读:展示名字与说明,不可点施放。</summary>
+        private void CreatePassiveSkillRow(uint skillId, float y)
         {
-            var presentation = Skills.SkillUiRoot.FindPresentation(skillId);
-            return presentation?.IsObstacle == true ? 1 : presentation?.IsSupport == true ? 2 : 0;
+            var definition = Skills.SkillUiRoot.FindPresentation(skillId);
+            var row = BattleUiWidgets.CreatePanel($"Passive_{skillId}", _skillContent, 0f, y, 838f, 88f,
+                BattleUiStyle.PanelBg, false);
+            CreateSkillIcon(row.rectTransform, skillId, definition);
+            CreateSkillName(row.rectTransform, skillId, definition, 748f);
+            var description = QdaoUguiFactory.CreateText("Description", row.rectTransform, 80f, 40f, 748f, 44f,
+                string.IsNullOrEmpty(definition?.description) ? UiText.Get(UiTextIds.UI_BATTLE_0310) : definition.description,
+                17f, QdaoUguiTheme.StatusCream);
+            description.raycastTarget = false;
+            description.overflowMode = TextOverflowModes.Ellipsis;
+            _skillPanelRows.Add(row.gameObject);
+        }
+
+        private static Image CreateSkillIcon(RectTransform parent, uint skillId, Skills.SkillDefinition definition)
+        {
+            var iconSprite = CharacterPetArt.Skill(skillId, 64) ??
+                (definition == null ? null : QdaoUguiTheme.LoadSprite(definition.IconResource)) ??
+                SeasonV1UiArt.LoadSkillIcon(skillId);
+            var icon = QdaoUguiFactory.CreateImage("Icon", parent, 10f, 14f, 60f, 60f,
+                iconSprite != null ? iconSprite : QdaoRefreshArt.Load("round_badge_taiji"));
+            icon.preserveAspect = true;
+            icon.raycastTarget = false;
+            return icon;
+        }
+
+        private static void CreateSkillName(RectTransform parent, uint skillId, Skills.SkillDefinition definition, float width)
+        {
+            var skillName = QdaoUguiFactory.CreateText("Name", parent, 80f, 7f, width, 36f,
+                definition?.name ?? UiText.Format(UiTextIds.GAME_BATTLE_0169,skillId), 24f, QdaoUguiTheme.Cream);
+            skillName.raycastTarget = false;
+            skillName.textWrappingMode = TextWrappingModes.NoWrap;
+            skillName.overflowMode = TextOverflowModes.Ellipsis;
         }
 
         private void CloseSubPanels()

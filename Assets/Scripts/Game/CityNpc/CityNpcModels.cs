@@ -633,7 +633,7 @@ namespace MmorpgClient.Game.CityNpc
                 UiText.Get(UiTextIds.GAME_CITYNPC_0204),
                 UiText.Get(UiTextIds.GAME_CITYNPC_0205)),
             new CityNpcErrandDefinition(
-                "errand_biyuan_tea", UiText.Get(UiTextIds.GAME_CITYNPC_0206), 5u, UiText.Get(UiTextIds.GAME_GUILD_0253),
+                "errand_biyuan_tea", UiText.Get(UiTextIds.GAME_CITYNPC_0206), 4u, UiText.Get(UiTextIds.GAME_GUILD_0253),
                 UiText.Get(UiTextIds.GAME_CITYNPC_0207),
                 UiText.Get(UiTextIds.GAME_CITYNPC_0208))
         });
@@ -693,8 +693,7 @@ namespace MmorpgClient.Game.CityNpc
             1u => UiText.Get(UiTextIds.GAME_CITYNPC_0222),
             2u => UiText.Get(UiTextIds.GAME_GUILD_0251),
             3u => UiText.Get(UiTextIds.GAME_GUILD_0252),
-            4u => UiText.Get(UiTextIds.WORLD_TIANYONG_0003),
-            5u => UiText.Get(UiTextIds.GAME_GUILD_0253),
+            4u => UiText.Get(UiTextIds.GAME_GUILD_0253),
             _ => UiText.Get(UiTextIds.GAME_CITYNPC_0223)
         };
 

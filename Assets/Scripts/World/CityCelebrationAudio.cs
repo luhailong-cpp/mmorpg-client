@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using MmorpgClient.Audio;
 using MmorpgClient.Game.Appearance;
 using MmorpgClient.Game.SpiritShop;
 using UnityEngine;
@@ -7,14 +8,15 @@ using UnityEngine;
 namespace MmorpgClient.World
 {
     /// <summary>
-    /// 主城庆典「烟花与醒狮」音效播放器（最多 2 路并发、0.6s 节流、支持静默观礼即停与资源缺失合成回退）。
-    /// 优先加载 Resources/Audio/Celebration/* 正式音效，缺省时生成轻量确定性 PCM AudioClip 保证全平台可听。
+    /// 主城庆典「烟花与醒狮」音效播放器（最多 2 路并发、0.6s 节流、±4% 随机音高微变、
+    /// 统一路由至 AudioMixer/SFX 总线，并保留无音频文件时的轻量 PCM 回退）。
     /// </summary>
     [DisallowMultipleComponent]
     public sealed class CityCelebrationAudio : MonoBehaviour
     {
         private const int MaxConcurrentTracks = 2;
         private const float MinTriggerIntervalSec = 0.6f;
+        private const float PitchJitter = 0.04f;
         private const int SampleRate = 22050;
         private const string AudioResourceRoot = "Audio/Celebration/";
 
@@ -24,6 +26,7 @@ namespace MmorpgClient.World
         private int _nextSourceIndex;
         private float _lastTriggerAt = float.NegativeInfinity;
         private bool _muted;
+        private uint _pitchSeed = 0x51A92F13u;
 
         public bool Muted
         {
@@ -36,16 +39,24 @@ namespace MmorpgClient.World
             }
         }
 
-        private void Awake()
+        private void Awake() => EnsureSources();
+
+        private void EnsureSources()
         {
+            var sfxGroup = GameAudioService.ResolveSfxGroup();
             for (int i = 0; i < _sources.Length; i++)
             {
-                var src = gameObject.AddComponent<AudioSource>();
-                src.playOnAwake = false;
-                src.loop = false;
-                src.spatialBlend = 0f;
-                src.volume = 0.42f;
-                _sources[i] = src;
+                if (_sources[i] == null)
+                {
+                    var src = gameObject.AddComponent<AudioSource>();
+                    src.playOnAwake = false;
+                    src.loop = false;
+                    src.spatialBlend = 0f;
+                    src.volume = 0.42f;
+                    _sources[i] = src;
+                }
+                if (sfxGroup != null && _sources[i].outputAudioMixerGroup != sfxGroup)
+                    _sources[i].outputAudioMixerGroup = sfxGroup;
             }
         }
 
@@ -110,6 +121,7 @@ namespace MmorpgClient.World
         private void PlayCue(string cueKey, float volume, bool bypassCooldown)
         {
             if (_muted || string.IsNullOrEmpty(cueKey)) return;
+            EnsureSources();
             float now = Time.realtimeSinceStartup;
             if (!bypassCooldown && now - _lastTriggerAt < MinTriggerIntervalSec) return;
             var clip = ResolveClip(cueKey);
@@ -133,8 +145,14 @@ namespace MmorpgClient.World
                 _nextSourceIndex = (_nextSourceIndex + 1) % _sources.Length;
             }
             if (chosen == null) return;
+            var sfxGroup = GameAudioService.ResolveSfxGroup();
+            if (sfxGroup != null && chosen.outputAudioMixerGroup != sfxGroup)
+                chosen.outputAudioMixerGroup = sfxGroup;
+            _pitchSeed = _pitchSeed * 1664525u + 1013904223u;
+            float unitRand = (_pitchSeed >> 8) / 16777215f;
             chosen.Stop();
             chosen.clip = clip;
+            chosen.pitch = AudioMixMath.ResolvePitchMultiplier(unitRand, PitchJitter);
             chosen.volume = Mathf.Clamp01(volume);
             chosen.Play();
             _lastTriggerAt = now;

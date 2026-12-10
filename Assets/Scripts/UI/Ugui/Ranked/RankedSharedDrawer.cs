@@ -138,12 +138,11 @@ namespace MmorpgClient.UI.Ugui.Ranked
             var backdrop = QdaoUguiFactory.CreateHitButton("DrawerBackdrop", _root, 0f, 0f, DesignWidth, DesignHeight);
             backdrop.onClick.AddListener(Hide);
 
-            // 抽屉底板：采用已验收帮会同源宣纸底 + 细腻金边，避免旧论剑高光杂框（[918, 268, 854, 708]）
-            var outerBorder = QdaoUguiFactory.CreateImage("DrawerBorder", _root, 915f, 265f, 860f, 714f, null, true);
-            outerBorder.color = SeasonEconomyUiArt.BattleArenaWarmGold;
-            var panel = QdaoUguiFactory.CreateImage("DrawerPanel", _root, 918f, 268f, 854f, 708f, null, true);
-            panel.color = SeasonEconomyUiArt.BattleArenaPaper;
+            // 抽屉底板：采用已验收 9-slice 宣纸金边切片，彻底消除纯色矩形底板与旧论剑杂框
+            var panel = QdaoWindowShellV3.CreatePaperCard(_root, "DrawerPanel", 915f, 265f, 860f, 714f,
+                SeasonEconomyUiArt.BattleArenaPaper, raycast: true);
             panel.gameObject.AddComponent<Button>().transition = Selectable.Transition.None;
+            Tweening.UiInteractiveFeedback.AttachPopupReveal(_root);
 
             CreateGuildArt("DrawerHeaderBar", _root, 938f, 282f, 814f, 56f, "guild_table_header");
             CreateLabel("DrawerTitle", _root, 956f, 286f, 420f, 48f, UiText.Get(UiTextIds.UI_RANKED_0067), 30f, JadeHeading, bold: true);
@@ -510,20 +509,35 @@ namespace MmorpgClient.UI.Ugui.Ranked
 
             // 顶部实景预览卡（真实玩家头像由 QdaoCharacterCatalog.LoadPortrait 绑定，严禁回退旧论剑错误人物素材）
             var previewCard = CreateGuildArt("NamePreviewCard", body, 950f, 428f, 786f, 123f, "guild_row_normal");
-            _previewCardBg = CreateArt("PreviewCardPattern", previewCard.transform, 16f, 12f, 754f, 99f, "namecard-pattern");
-            _previewCardBg.color = new Color(1f, 1f, 1f, 0.35f);
+            _previewCardBg = CreateGuildArt("PreviewCardPattern", previewCard.transform, 16f, 12f, 754f, 99f, "guild_announcement");
+            _previewCardBg.color = new Color(1f, 1f, 1f, 0.42f);
             _previewAvatar = QdaoUguiFactory.CreateImage("PreviewAvatar", previewCard.transform, 32f, 22f, 78f, 78f, null, false);
             _previewAvatar.preserveAspect = true;
             _previewAvatar.color = SeasonEconomyUiArt.BattleArenaJade;
             _previewAvatarGlyph = CreateLabel("PreviewAvatarGlyph", _previewAvatar.transform, 0f, 0f, 78f, 78f,
                 UiText.Get(UiTextIds.UI_GAMEPLAY_0969), 32f, GoldCream, TextAlignmentOptions.Center, bold: true);
-            _previewFrame = CreateArt("PreviewFrame", previewCard.transform, 24f, 14f, 94f, 94f, "frame-pattern", preserveAspect: true);
+            var teamPortraitFrame = Resources.Load<Sprite>("UI/Ugui/TeamV2/portrait_frame");
+            _previewFrame = teamPortraitFrame != null
+                ? QdaoUguiFactory.CreateImage("PreviewFrame", previewCard.transform, 24f, 14f, 94f, 94f, teamPortraitFrame, false)
+                : CreateArt("PreviewFrame", previewCard.transform, 24f, 14f, 94f, 94f, "frame-pattern", preserveAspect: true);
+            _previewFrame.preserveAspect = true;
             _previewNameText = CreateLabel("PreviewPlayerName", previewCard.transform, 134f, 22f, 360f, 40f,
                 UiText.Get(UiTextIds.UI_ATTRIBUTE_0050), 26f, JadeDark, bold: true);
-            _previewTalisman = CreateArt("PreviewTalisman", previewCard.transform, 496f, 28f, 28f, 28f, "talisman", preserveAspect: true);
+            var mailTalismanSprite = Resources.Load<Sprite>("UI/Ugui/MailV1/icon-talisman");
+            _previewTalisman = mailTalismanSprite != null
+                ? QdaoUguiFactory.CreateImage("PreviewTalisman", previewCard.transform, 496f, 28f, 28f, 28f, mailTalismanSprite, false)
+                : CreateArt("PreviewTalisman", previewCard.transform, 496f, 28f, 28f, 28f, "talisman", preserveAspect: true);
+            _previewTalisman.preserveAspect = true;
             _previewSubtitleText = CreateLabel("PreviewSubtitle", previewCard.transform, 134f, 66f, 610f, 36f,
                 UiText.Get(UiTextIds.UI_RANKED_0117), 18f, InkMuted);
 
+            Sprite[] approvedCosmeticIcons =
+            {
+                Resources.Load<Sprite>("UI/Ugui/WorldHudV3/icon_role") ?? teamPortraitFrame,
+                Resources.Load<Sprite>("UI/Ugui/WorldHudV3/icon_cat_cultivation") ?? LoadGuildApproved("guild_badge_frame"),
+                mailTalismanSprite,
+                null
+            };
             string[] iconKeys = { "frame-pattern", "namecard-pattern", "talisman", "rank-3" };
             string[] titles = { UiText.Get(UiTextIds.UI_RANKED_0118), UiText.Get(UiTextIds.UI_RANKED_0119), UiText.Get(UiTextIds.UI_RANKED_0120), UiText.Get(UiTextIds.UI_RANKED_0121) };
             string[] subs = { UiText.Get(UiTextIds.UI_RANKED_0122), UiText.Get(UiTextIds.UI_RANKED_0123), UiText.Get(UiTextIds.UI_RANKED_0124), UiText.Get(UiTextIds.UI_RANKED_0125) };
@@ -532,7 +546,10 @@ namespace MmorpgClient.UI.Ugui.Ranked
                 int idx = i;
                 float rowY = 556f + i * 68f;
                 var rowBg = CreateGuildArt("CosmeticRow_" + i, body, 950f, rowY, 786f, 62f, "guild_row_normal");
-                var icon = CreateArt("CosmeticIcon_" + i, rowBg.transform, 18f, 8f, 46f, 46f, iconKeys[i], preserveAspect: true);
+                var icon = approvedCosmeticIcons[i] != null
+                    ? QdaoUguiFactory.CreateImage("CosmeticIcon_" + i, rowBg.transform, 18f, 8f, 46f, 46f, approvedCosmeticIcons[i], false)
+                    : CreateArt("CosmeticIcon_" + i, rowBg.transform, 18f, 8f, 46f, 46f, iconKeys[i], preserveAspect: true);
+                icon.preserveAspect = true;
                 var title = CreateLabel("CosmeticTitle_" + i, rowBg.transform, 78f, 6f, 480f, 28f, titles[i], 20f, JadeDark, bold: true);
                 var sub = CreateLabel("CosmeticSub_" + i, rowBg.transform, 78f, 34f, 480f, 24f, subs[i], 16f, InkMuted);
 
@@ -554,8 +571,7 @@ namespace MmorpgClient.UI.Ugui.Ranked
             for (int i = 0; i < 3; i++)
             {
                 float cardX = 950f + i * 266f;
-                var hBg = QdaoUguiFactory.CreateImage("SeasonHonorCard_" + i, body, cardX, 856f, 254f, 64f, null, false);
-                hBg.color = SeasonEconomyUiArt.BattleArenaPaper;
+                var hBg = CreateGuildArt("SeasonHonorCard_" + i, body, cardX, 856f, 254f, 64f, "guild_row_normal");
                 CreateArt("SeasonHonorIcon_" + i, hBg.transform, 8f, 10f, 44f, 44f, honorIcons[i], preserveAspect: true);
                 CreateLabel("SeasonHonorTitle_" + i, hBg.transform, 58f, 8f, 188f, 24f, honorTitles[i] + UiText.Get(UiTextIds.UI_RANKED_0131), 18f, JadeDark, bold: true);
                 _seasonHonorStatus[i] = CreateLabel("SeasonHonorSub_" + i, hBg.transform, 58f, 34f, 188f, 22f,

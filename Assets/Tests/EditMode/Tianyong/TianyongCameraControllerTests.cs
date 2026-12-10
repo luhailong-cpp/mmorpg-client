@@ -10,8 +10,7 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
     /// <summary>
     /// Top-down follow camera for the painted city: the painting's edge must
     /// never scroll into view (also while a wheel zoom is still easing), and
-    /// the follow lags the runner by about speed x smooth time without
-    /// overshooting when it stops.
+    /// the follow tracks the runner linearly 1:1 without lag or post-stop drift.
     /// </summary>
     public sealed class TianyongCameraControllerTests
     {
@@ -178,29 +177,42 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
         }
 
         [Test]
-        public void Follow_AtRunSpeed_LagsBySmoothTimeAndSettlesWithoutOvershoot()
+        public void Follow_AtRunSpeed_TracksLinearlyWithoutLagOrPostStopDrift()
         {
             var controller = CreateTopDown(27f, new Vector3(150f, 0f, 150f));
+            var step = new Vector3(RunSpeed * FrameTime, 0f, 0f);
+            var previousCamera = _camera.transform.position;
 
-            // Two seconds east at run speed: the critically damped follow
-            // settles about speed x 0.18 s (~1.55 u at 60 fps) behind the feet.
+            // Every frame during constant-speed travel shifts the camera by the exact player delta.
             for (var frame = 0; frame < 120; frame++)
             {
-                _target.transform.position += new Vector3(RunSpeed * FrameTime, 0f, 0f);
+                _target.transform.position += step;
                 controller.Tick(FrameTime, allowScrollZoom: false);
+                var cameraDelta = _camera.transform.position - previousCamera;
+                Assert.That(cameraDelta.x, Is.EqualTo(step.x).Within(0.0001f), $"linear X delta at frame {frame}");
+                Assert.That(cameraDelta.z, Is.EqualTo(0f).Within(0.0001f), $"linear Z delta at frame {frame}");
+                Assert.That(_camera.transform.position.x, Is.EqualTo(_target.transform.position.x).Within(0.0001f),
+                    $"zero follow lag at frame {frame}");
+                previousCamera = _camera.transform.position;
             }
-            var lag = _target.transform.position.x - _camera.transform.position.x;
-            Assert.That(lag, Is.InRange(1.3f, 1.7f), "steady-state follow lag at 9 u/s");
 
-            // Stop: within one 1080p screen pixel (0.05 u at zoom 27) in half
-            // a second and never past the feet.
+            // Direction reversal and immediate stop: zero lag, zero post-stop sliding.
+            var reverseStep = new Vector3(-RunSpeed * FrameTime, 0f, RunSpeed * FrameTime * 0.5f);
+            _target.transform.position += reverseStep;
+            controller.Tick(FrameTime, allowScrollZoom: false);
+            var reverseDelta = _camera.transform.position - previousCamera;
+            Assert.That(reverseDelta.x, Is.EqualTo(reverseStep.x).Within(0.0001f), "immediate linear reversal X");
+            Assert.That(reverseDelta.z, Is.EqualTo(reverseStep.z).Within(0.0001f), "immediate linear reversal Z");
+            var stopPosition = _camera.transform.position;
+
             for (var frame = 0; frame < 30; frame++)
             {
                 controller.Tick(FrameTime, allowScrollZoom: false);
-                Assert.That(_camera.transform.position.x,
-                    Is.LessThanOrEqualTo(_target.transform.position.x + 0.001f), $"overshoot at frame {frame}");
+                Assert.That(_camera.transform.position.x, Is.EqualTo(stopPosition.x).Within(0.0001f),
+                    $"zero post-stop X drift at frame {frame}");
+                Assert.That(_camera.transform.position.z, Is.EqualTo(stopPosition.z).Within(0.0001f),
+                    $"zero post-stop Z drift at frame {frame}");
             }
-            Assert.That(Mathf.Abs(_target.transform.position.x - _camera.transform.position.x), Is.LessThan(0.05f));
         }
 
         // Geometry fixtures exercise gameplay framing only. Actual authored art and TMP nameplates

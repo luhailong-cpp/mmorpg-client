@@ -4,6 +4,7 @@ using System.Runtime.InteropServices;
 using AOT;
 using Paymentpb;
 using UnityEngine;
+using MmorpgClient.Localization;
 
 namespace MmorpgClient.Game.Jubaozhai
 {
@@ -69,8 +70,8 @@ namespace MmorpgClient.Game.Jubaozhai
         public override void Launch(CreatePayIntentResponse intent, Action<PayLaunch> done)
         {
             var p = intent.WechatMinigame;
-            if (p == null) { done(new PayLaunch { Error = "支付参数缺失，请重试。" }); return; }
-            MinigamePay.Wechat(p.SignData, p.PaySig, p.Signature, error => done(new PayLaunch { Error = error.Length == 0 ? "" : "支付没有完成。" }));
+            if (p == null) { done(new PayLaunch { Error = UiText.Get(UiTextIds.GAME_JUBAOZHAI_0220) }); return; }
+            MinigamePay.Wechat(p.SignData, p.PaySig, p.Signature, error => done(new PayLaunch { Error = error.Length == 0 ? "" : UiText.Get(UiTextIds.GAME_JUBAOZHAI_0256) }));
         }
     }
 
@@ -89,14 +90,14 @@ namespace MmorpgClient.Game.Jubaozhai
         public override void Launch(CreatePayIntentResponse intent, Action<PayLaunch> done)
         {
             var p = intent.DouyinMinigame;
-            if (p == null) { done(new PayLaunch { Error = "支付参数缺失，请重试。" }); return; }
+            if (p == null) { done(new PayLaunch { Error = UiText.Get(UiTextIds.GAME_JUBAOZHAI_0220) }); return; }
             string json = JsonUtility.ToJson(new Options
             {
                 mode = p.Mode, env = p.Env, currencyType = p.CurrencyType, platform = p.Platform, buyQuantity = p.BuyQuantity,
                 zoneId = p.ZoneId, customId = p.CustomId, extraInfo = p.ExtraInfo, goodType = p.GoodType,
                 orderAmount = (long)p.OrderAmount, goodName = p.GoodName
             });
-            MinigamePay.Douyin(json, error => done(new PayLaunch { Error = error.Length == 0 ? "" : "支付没有完成。" }));
+            MinigamePay.Douyin(json, error => done(new PayLaunch { Error = error.Length == 0 ? "" : UiText.Get(UiTextIds.GAME_JUBAOZHAI_0256) }));
         }
     }
 }

@@ -272,8 +272,34 @@ namespace MmorpgClient.UI.Viewport
 
             if (!snapshot.IsPortrait)
             {
-                designRoot.anchoredPosition = Vector2.zero;
-                designRoot.localScale = Vector3.one;
+                bool hasInsets = snapshot.LogicalSafeLeftInsetPx > 0.5f ||
+                    snapshot.LogicalSafeRightInsetPx > 0.5f ||
+                    snapshot.LogicalSafeTopInsetPx > 0.5f ||
+                    snapshot.LogicalSafeBottomInsetPx > 0.5f ||
+                    snapshot.HasMinigameCapsule;
+                if (!hasInsets)
+                {
+                    designRoot.anchoredPosition = Vector2.zero;
+                    designRoot.localScale = Vector3.one;
+                    return;
+                }
+
+                float lLeft = snapshot.LogicalSafeLeftInsetPx;
+                float lRight = Mathf.Max(snapshot.LogicalSafeRightInsetPx,
+                    snapshot.HasMinigameCapsule ? snapshot.LogicalCapsuleWidthFromRightPx + 12f : 0f);
+                float lTop = Mathf.Max(snapshot.LogicalSafeTopInsetPx,
+                    snapshot.HasMinigameCapsule ? snapshot.LogicalCapsuleBottomFromTopPx + 8f : 0f);
+                float lBottom = snapshot.LogicalSafeBottomInsetPx;
+
+                float canvasW = snapshot.DesignWidthPx;
+                float canvasH = snapshot.DesignHeightPx;
+                float safeW = Mathf.Max(640f, canvasW - lLeft - lRight);
+                float safeH = Mathf.Max(420f, canvasH - lTop - lBottom);
+                float lFitScale = Mathf.Clamp(Mathf.Min(safeW / sourceWidthPx, safeH / sourceHeightPx), 0.55f, 1f);
+                float safeCx = lLeft + safeW * 0.5f - canvasW * 0.5f;
+                float safeCy = canvasH * 0.5f - (lTop + safeH * 0.5f);
+                designRoot.localScale = new Vector3(lFitScale, lFitScale, 1f);
+                designRoot.anchoredPosition = new Vector2(safeCx, safeCy);
                 return;
             }
 

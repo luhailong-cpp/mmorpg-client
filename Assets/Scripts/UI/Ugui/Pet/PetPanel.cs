@@ -65,6 +65,7 @@ namespace MmorpgClient.UI.Ugui.Pet
                 FidelityPetGeometry.WindowY, FidelityPetGeometry.WindowW, FidelityPetGeometry.WindowH, "window_frame");
             window.raycastTarget = true;
             _root = window.rectTransform;
+            Tweening.UiInteractiveFeedback.AttachPopupReveal(_root);
 
             CreatePaintedPanel("TitlePlate", _root, 630f, -70f, 780f, 131f, "title_plate");
             QdaoUguiFactory.CreateImage("Title", _root, 885f, -32f, 270f, 60f,

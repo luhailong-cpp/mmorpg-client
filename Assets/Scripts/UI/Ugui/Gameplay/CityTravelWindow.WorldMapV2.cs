@@ -53,10 +53,10 @@ namespace MmorpgClient.UI.Ugui.Gameplay
 
             _mapPins = new[]
             {
-                CreateMapPin(frame, 1, 1265, 545 + 30), // 下移牌面以盖住原城名，地标锚点仍是上方的金色珠饰。
-                CreateMapPin(frame, 2, 1375, 248),
-                CreateMapPin(frame, 5, 925, 252),
-                CreateMapPin(frame, 3, 1775, 245)
+                CreateMapPin(frame, 1, 1280, 485), // 归元城中心地标
+                CreateMapPin(frame, 2, 2055, 195), // 东海八景仙岛
+                CreateMapPin(frame, 4, 955, 435),  // 西北青岚古镇
+                CreateMapPin(frame, 3, 1760, 355)  // 东海月汐湾港
             };
         }
 
@@ -172,17 +172,54 @@ namespace MmorpgClient.UI.Ugui.Gameplay
 
         private void ReflowDestinationButtons()
         {
-            var page = _onlineDestinations;
+            var online = _onlineDestinations;
+            int totalPages = TotalPages;
+            _pageIndex = Mathf.Clamp(_pageIndex, 0, totalPages - 1);
             foreach (var button in _destinationButtons.Values) button.gameObject.SetActive(false);
-            for (int i = 0; i < page.Count; ++i)
+            int start = _pageIndex * DestinationsPerPage;
+            int end = Math.Min(online.Count, start + DestinationsPerPage);
+            for (int i = start; i < end; ++i)
             {
-                var button = _destinationButtons[page[i]];
-                ((RectTransform)button.transform).anchoredPosition = new Vector2(i * DestinationSpacing, 0);
+                int slot = i - start;
+                int col = slot % DestinationColumns;
+                int row = slot / DestinationColumns;
+                var button = _destinationButtons[online[i]];
+                ((RectTransform)button.transform).anchoredPosition = new Vector2(
+                    col * DestinationColumnStep, -(row * DestinationRowStep));
                 button.gameObject.SetActive(true);
             }
-            _destinationContent.sizeDelta = new Vector2(Mathf.Max(DestinationStripWidth, page.Count * DestinationSpacing), 58);
+            _destinationContent.sizeDelta = new Vector2(DestinationGridWidth, DestinationGridHeight);
             _destinationContent.anchoredPosition = Vector2.zero;
-            _destinationScroll.StopMovement();
+            RefreshDestinationPagination();
+        }
+
+        private void EnsureDestinationPageVisible(CityTravelDestination destination)
+        {
+            if (destination == null) return;
+            for (int i = 0; i < _onlineDestinations.Count; ++i)
+            {
+                if (_onlineDestinations[i] != destination) continue;
+                int targetPage = i / DestinationsPerPage;
+                if (targetPage != _pageIndex)
+                {
+                    _pageIndex = targetPage;
+                    ReflowDestinationButtons();
+                }
+                return;
+            }
+        }
+
+        private void RefreshDestinationPagination()
+        {
+            int totalPages = TotalPages;
+            bool multiPage = totalPages > 1;
+            _prevPageButton.gameObject.SetActive(multiPage);
+            _nextPageButton.gameObject.SetActive(multiPage);
+            _pageLabel.gameObject.SetActive(multiPage);
+            if (!multiPage) return;
+            _pageLabel.text = UiText.Format(UiTextIds.UI_RANKED_0075, _pageIndex + 1, totalPages);
+            _prevPageButton.interactable = !_busy && _pageIndex > 0;
+            _nextPageButton.interactable = !_busy && _pageIndex + 1 < totalPages;
         }
 
         private string ResolveWorldMapName(uint sceneConfigId)
@@ -194,11 +231,8 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                 2 => UiText.Get(UiTextIds.GAME_GUILD_0251),
                 3 => UiText.Get(UiTextIds.GAME_GUILD_0252),
                 4 => UiText.Get(UiTextIds.UI_GAMEPLAY_1183),
-                5 => UiText.Get(UiTextIds.GAME_GUILD_0253),
                 6 => UiText.Get(UiTextIds.UI_GAMEPLAY_1184),
                 7 => UiText.Get(UiTextIds.UI_GAMEPLAY_1185),
-                8 => UiText.Get(UiTextIds.UI_GAMEPLAY_1186),
-                9 => UiText.Get(UiTextIds.UI_GAMEPLAY_1187),
                 10 => UiText.Get(UiTextIds.UI_GAMEPLAY_1188),
                 11 => UiText.Get(UiTextIds.UI_GAMEPLAY_1189),
                 12 => UiText.Get(UiTextIds.UI_GAMEPLAY_1190),
@@ -210,7 +244,6 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                 23 => UiText.Get(UiTextIds.UI_GAMEPLAY_1196),
                 24 => UiText.Get(UiTextIds.UI_GAMEPLAY_1197),
                 25 => UiText.Get(UiTextIds.UI_GAMEPLAY_1198),
-                26 => UiText.Get(UiTextIds.UI_GAMEPLAY_1199),
                 27 => UiText.Get(UiTextIds.UI_GAMEPLAY_1200),
                 28 => UiText.Get(UiTextIds.UI_GAMEPLAY_1201),
                 29 => UiText.Get(UiTextIds.UI_GAMEPLAY_1202),
@@ -223,13 +256,11 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                 6000 => UiText.Get(UiTextIds.UI_GAMEPLAY_1209),
                 7001 => UiText.Get(UiTextIds.UI_GAMEPLAY_1210),
                 8000 => UiText.Get(UiTextIds.UI_GAMEPLAY_1211),
-                8001 => UiText.Get(UiTextIds.UI_GAMEPLAY_1212),
                 8100 => UiText.Get(UiTextIds.UI_GAMEPLAY_1213),
                 8200 => UiText.Get(UiTextIds.UI_GAMEPLAY_1214),
                 9000 => UiText.Get(UiTextIds.UI_GAMEPLAY_1215),
                 10100 => UiText.Get(UiTextIds.UI_GAMEPLAY_1216),
                 11000 => UiText.Get(UiTextIds.UI_GAMEPLAY_1217),
-                11005 => UiText.Get(UiTextIds.UI_GAMEPLAY_1218),
                 15000 => UiText.Get(UiTextIds.UI_GAMEPLAY_1219),
                 18000 => UiText.Get(UiTextIds.UI_GAMEPLAY_1220),
                 19000 => UiText.Get(UiTextIds.UI_GAMEPLAY_1221),

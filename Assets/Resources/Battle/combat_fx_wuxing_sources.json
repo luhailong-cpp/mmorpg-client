@@ -1,0 +1,125 @@
+{
+  "schemaVersion": 1,
+  "assets": [
+    {
+      "id": "wuxing_jin_slash",
+      "destination": "Assets/Resources/Battle/Fx/wuxing_jin_slash_strip.png",
+      "sha256": "238c05ae2cf3407270937dc789cc67b9cf4b441a03a32e3afcf9429a8c8135bd",
+      "width": 3072,
+      "height": 384,
+      "frames": 8,
+      "fps": 16,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "uniformScaleApplied": 1.0,
+      "unionSpanY": 286,
+      "used_openai_api_key": true,
+      "key_slot": 3,
+      "key_masked": "sk-proj-...O_MA",
+      "model_requested": "gpt-image-2.6-sunburst",
+      "quality_requested": "max",
+      "references": [
+        "Assets/Resources/Battle/Fx/xuanfu_luoyao_impact_strip.png"
+      ],
+      "raw_sha256": "ec95b73e3c4cca329262f17bdf4a48394b1502d555eacffa2337b6a9ff77a2a2"
+    },
+    {
+      "id": "wuxing_mu_vine",
+      "destination": "Assets/Resources/Battle/Fx/wuxing_mu_vine_strip.png",
+      "sha256": "f8309258b2b38865547e98641341b9e2e710739a4d48d6b8206897d48e64c11f",
+      "width": 3072,
+      "height": 384,
+      "frames": 8,
+      "fps": 14,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "uniformScaleApplied": 1.0,
+      "unionSpanY": 336,
+      "used_openai_api_key": true,
+      "key_slot": 3,
+      "key_masked": "sk-proj-...O_MA",
+      "model_requested": "gpt-image-2.6-sunburst",
+      "quality_requested": "max",
+      "references": [
+        "Assets/Resources/Battle/Fx/xuanfu_luoyao_impact_strip.png"
+      ],
+      "raw_sha256": "7b7602f45c18363ef6956614df4e8f51a166e3527b9733e1ad3ad44a0b3c3439"
+    },
+    {
+      "id": "wuxing_shui_wave",
+      "destination": "Assets/Resources/Battle/Fx/wuxing_shui_wave_strip.png",
+      "sha256": "b624d7f566e40c42f482b5cbba78ce27cd602df7e95762e35959e5da09b74d25",
+      "width": 3072,
+      "height": 384,
+      "frames": 8,
+      "fps": 16,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "uniformScaleApplied": 1.0,
+      "unionSpanY": 315,
+      "used_openai_api_key": true,
+      "key_slot": 3,
+      "key_masked": "sk-proj-...O_MA",
+      "model_requested": "gpt-image-2.6-sunburst",
+      "quality_requested": "max",
+      "references": [
+        "Assets/Resources/Battle/Fx/xuanfu_luoyao_impact_strip.png"
+      ],
+      "raw_sha256": "9eb3e01f4d6e95e4b2d48297bf038ed17b6e91320e6d5d39a1a4535d5f262eb5"
+    },
+    {
+      "id": "wuxing_huo_burst",
+      "destination": "Assets/Resources/Battle/Fx/wuxing_huo_burst_strip.png",
+      "sha256": "338030a94786cc4728fda1a8f1550a82e06902d82f423992d9bdbfd820ab3fd4",
+      "width": 3072,
+      "height": 384,
+      "frames": 8,
+      "fps": 16,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "uniformScaleApplied": 1.0,
+      "unionSpanY": 306,
+      "used_openai_api_key": true,
+      "key_slot": 3,
+      "key_masked": "sk-proj-...O_MA",
+      "model_requested": "gpt-image-2.6-sunburst",
+      "quality_requested": "max",
+      "references": [
+        "Assets/Resources/Battle/Fx/xuanfu_luoyao_impact_strip.png"
+      ],
+      "raw_sha256": "82cf458830bd38cc4eebfe92334462cfb0b69c057907f42283baa8a292351af5"
+    },
+    {
+      "id": "wuxing_tu_quake",
+      "destination": "Assets/Resources/Battle/Fx/wuxing_tu_quake_strip.png",
+      "sha256": "49c374374cca4b18ea7417ef265937d07aeb52ad9cd0f09e200f9ff31907a62e",
+      "width": 3072,
+      "height": 384,
+      "frames": 8,
+      "fps": 14,
+      "pivot": [
+        0.5,
+        0.1
+      ],
+      "uniformScaleApplied": 1.0,
+      "unionSpanY": 257,
+      "used_openai_api_key": true,
+      "key_slot": 3,
+      "key_masked": "sk-proj-...O_MA",
+      "model_requested": "gpt-image-2.6-sunburst",
+      "quality_requested": "max",
+      "references": [
+        "Assets/Resources/Battle/Fx/zixiao_leizhen_strike_strip.png"
+      ],
+      "raw_sha256": "4871211377f6da6aef11146fca4c19973a2f60199d4b1a86533b2c18719d41cb"
+    }
+  ]
+}

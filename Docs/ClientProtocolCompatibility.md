@@ -205,3 +205,13 @@ pwsh -File tools/build_client.ps1 -Development
   1. **只管表现与防误触**：客户端 `UnityHFSM` 只承载移动 / 骑乘 / 施法动作融合、特效挂点、取消窗口动画节奏以及基于 `SelfActorState` 的 UI 按钮防误触；**禁止**在客户端本地裁决状态互斥、强打断逻辑、真实冷却或受击结果。
   2. **由 `OnSelfActorStateChanged` 单向纠偏**：表现层状态机通过 `Bind` 订阅 `GameClient.OnSelfActorStateChanged(prev, next)`（并在 `Dispose` 对称退订），收到服务端沉默、脱离跟随、下马或被强制打断时，直接通过 `RequestStateChange(..., forceInstantly: true)` 向 `SelfActorState` 收敛，不得因本地动画 `needsExitTime` 未结束而拒绝服务端权威状态。
   3. **单线程有序与周期清零**：全部转换在 Unity 主线程 `Tick()` 或 `GameClient` 收包回调后有序执行；换场景或断线随 `ResetSelfActorStateFlags()` 同步复位状态机。
+
+## 战斗技能禁用原因与被动清单改由服务端下发（2026-12-09）
+
+- **协议**：`battle_data.proto` 的 `BattleActorState` 新增 `map<uint32, eBattleSkillBlockReason> skill_block_reasons = 51`；`runtime_skills`（本局生效的配置技能，含被动、条件追击、开场）改为对本人与本人宝宝下发。两者只给本人单位，对手、观战、回放都为空。设计见服务端仓 `docs/design/battle-skill-cast-verdict.md`。
+- **客户端约定**：
+  1. 技能能不能放只认 `skill_block_reasons`：不在表里即可施放；在表里就禁用并按原因码显示文案（`UI/Ugui/Battle/BattleSkillPanelLogic.BlockReasonText`）。客户端不再自己算耗蓝、封印、受控、誓约禁控，避免和服务端提交校验分叉。
+  2. 不认识的原因码按「当前不可施放」禁用（失败封闭），不当作可施放。
+  3. `runtime_skills` 里不在 `skill_table_ids` 的技能是只读的被动 / 条件追击 / 开场，只展示说明，不可施放。
+  4. 冷却原因的回合数取 `skill_cooldown_rounds`；旧技能按 `cooldown_id` 分组共享冷却，本技能键上可能没有回合数，这时只显示「冷却中」。
+- **混跑**：项目未上线，服务端与客户端同批发布。旧服务端不下发这两个字段时，面板表现为全部可点、没有被动行，提交仍由服务端校验。

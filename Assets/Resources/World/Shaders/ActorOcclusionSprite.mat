@@ -29,9 +29,14 @@ Material:
         m_Offset: {x: 0, y: 0}
     m_Ints: []
     m_Floats:
+    - _ContourStrength: 0
+    - _ForegroundBrightness: 1.02
+    - _ForegroundContrast: 1.06
+    - _ForegroundSaturation: 1.07
     - _OccludedAlpha: 0.45
     m_Colors:
     - _Color: {r: 1, g: 1, b: 1, a: 1}
+    - _ContourColor: {r: 0.14, g: 0.11, b: 0.08, a: 0.62}
     - _OccludedTint: {r: 1, g: 1, b: 1, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1

@@ -49,6 +49,7 @@ namespace MmorpgClient.World.CurrentMaps
                     texture,
                     texture.format == TextureFormat.RGBA32,
                     (int)UnityEngine.Rendering.RenderQueue.Geometry);
+                CurrentMapSurfaceMaterial.ApplyGroundLayerSeparation(material, definition.Appearance);
                 instance._materials.Add(material);
                 var renderer = ground.GetComponent<MeshRenderer>();
                 renderer.sharedMaterial = material;
@@ -56,6 +57,7 @@ namespace MmorpgClient.World.CurrentMaps
                 renderer.receiveShadows = false;
                 instance.ConfigureCurrentMapTiles(definition);
                 instance.SetOcclusion(MapOcclusionRenderer.TryAttachFromResources(root, definition.ResourceFolder, definition.WorldRect));
+                CurrentMapAtmosphere.Attach(root, instance, definition);
                 return instance;
             }
             catch

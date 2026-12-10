@@ -474,6 +474,86 @@
       ],
       "loop": true,
       "desc": "衣柜专属特效·寒星凝魄投射：赛季荣誉专属外观，朝右飞行，左向由程序镜像"
+    },
+    {
+      "path": "Fx/wuxing_jin_slash_strip.png",
+      "kind": "fx_strip",
+      "width": 3072,
+      "height": 384,
+      "frames": 8,
+      "cell_width": 384,
+      "cell_height": 384,
+      "fps_hint": 16,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "loop": false,
+      "desc": "五行·庚金剑气斩裂：暖金与月白交错剑气弧光 + 碎金符印（克制不挡脸），零基第3帧触发命中"
+    },
+    {
+      "path": "Fx/wuxing_mu_vine_strip.png",
+      "kind": "fx_strip",
+      "width": 3072,
+      "height": 384,
+      "frames": 8,
+      "cell_width": 384,
+      "cell_height": 384,
+      "fps_hint": 14,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "loop": false,
+      "desc": "五行·青木灵藤风叶：翠青竹叶与灵藤旋流环散，中心留空保证人物可读，零基第3帧触发命中"
+    },
+    {
+      "path": "Fx/wuxing_shui_wave_strip.png",
+      "kind": "fx_strip",
+      "width": 3072,
+      "height": 384,
+      "frames": 8,
+      "cell_width": 384,
+      "cell_height": 384,
+      "fps_hint": 16,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "loop": false,
+      "desc": "五行·玄水云涌浪环：青碧水纹浪卷与细碎水花四散，零基第3帧触发命中"
+    },
+    {
+      "path": "Fx/wuxing_huo_burst_strip.png",
+      "kind": "fx_strip",
+      "width": 3072,
+      "height": 384,
+      "frames": 8,
+      "cell_width": 384,
+      "cell_height": 384,
+      "fps_hint": 16,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "loop": false,
+      "desc": "五行·离火朱砂焰莲：克制温润朱砂赤金火莲爆裂（零白光过曝），零基第3帧触发命中"
+    },
+    {
+      "path": "Fx/wuxing_tu_quake_strip.png",
+      "kind": "fx_strip",
+      "width": 3072,
+      "height": 384,
+      "frames": 8,
+      "cell_width": 384,
+      "cell_height": 384,
+      "fps_hint": 14,
+      "pivot": [
+        0.5,
+        0.1
+      ],
+      "loop": false,
+      "desc": "五行·厚土山印震阵：目标脚底暖赭八角地阵波纹与碎岩溅起，零基第3帧触发命中"
     }
   ],
   "ui": [

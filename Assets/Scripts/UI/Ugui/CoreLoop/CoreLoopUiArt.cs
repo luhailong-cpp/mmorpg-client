@@ -199,13 +199,23 @@ namespace MmorpgClient.UI.Ugui.CoreLoop
             bool selected = false)
         {
             var image = Image(name, parent, x, y, width, height, "card", Ivory);
-            if (image.sprite == null && selected) image.color = QdaoUguiTheme.Html("#DFEEDA");
             if (image.sprite == null)
             {
-                Image(name + "GoldTop", parent, x, y, width, 3, null, Gold);
-                Image(name + "GoldBottom", parent, x, y + height - 3, width, 3, null, Gold);
-                Image(name + "GoldLeft", parent, x, y, 3, height, null, Gold);
-                Image(name + "GoldRight", parent, x + width - 3, y, 3, height, null, Gold);
+                var paperCard = QdaoWindowShellV3.LoadPaperCard();
+                if (paperCard != null)
+                {
+                    image.sprite = paperCard;
+                    image.type = paperCard.border.sqrMagnitude > 0f ? UnityEngine.UI.Image.Type.Sliced : UnityEngine.UI.Image.Type.Simple;
+                    image.color = selected ? QdaoUguiTheme.Html("#EAF3E4") : Color.white;
+                }
+                else
+                {
+                    if (selected) image.color = QdaoUguiTheme.Html("#DFEEDA");
+                    Image(name + "GoldTop", parent, x, y, width, 3, null, Gold);
+                    Image(name + "GoldBottom", parent, x, y + height - 3, width, 3, null, Gold);
+                    Image(name + "GoldLeft", parent, x, y, 3, height, null, Gold);
+                    Image(name + "GoldRight", parent, x + width - 3, y, 3, height, null, Gold);
+                }
             }
             if (selected)
                 Image(name + "Accent", parent, x, y, width, 7, null, Gold);
@@ -214,7 +224,8 @@ namespace MmorpgClient.UI.Ugui.CoreLoop
         internal static void Badge(UnityEngine.Transform parent, string name, float x, float y, float width, string value,
             Color color)
         {
-            Image(name + "Plate", parent, x, y, width, 42, null, new Color(0.89f, 0.86f, 0.72f, 0.8f));
+            QdaoWindowShellV3.CreatePaperCard(parent, name + "Plate", x, y, width, 42,
+                new Color(0.89f, 0.86f, 0.72f, 0.8f));
             // 太极徽章为 120×120；在长标签内单独等比放置，避免整图拉成横条。
             Image(name + "Icon", parent, x + 2, y + 1, 40, 40, "badge", Color.clear);
             Text(name, parent, x + 48, y + 3, width - 54, 36, value, 21, color, true,

@@ -33,6 +33,91 @@
   "referenceHeight": 2843,
   "sourceMasterSha256": "ab55f71d8c513bd098b07b5e6c972074d1490bd893fa501c6b9cc2dafd3a94bc",
   "reassembledPixelSha256": "919dbbb2e82d29070fb8a48fa68f070275d61427b062088f5da6e9d3483d6fdc",
+  "sourceKind": "multi_source_derived_canvas",
+  "derivedCanvasSource": {
+    "artMasterPath": "designs/pc-gallery-hd8x-20261124/named-map15/selection-67-65-hd4x-20261202-v001/mid-autumn/master.png",
+    "artMasterSha256": "ab55f71d8c513bd098b07b5e6c972074d1490bd893fa501c6b9cc2dafd3a94bc",
+    "artMasterWidth": 8854,
+    "artMasterHeight": 5686,
+    "scaledMasterPath": "designs/pc-gallery-hd8x-20261124/named-map15/selection-67-65-hd4x-20261202-v001/mid-autumn/master.png",
+    "scaledMasterSha256": "ab55f71d8c513bd098b07b5e6c972074d1490bd893fa501c6b9cc2dafd3a94bc",
+    "scaledMasterWidth": 8854,
+    "scaledMasterHeight": 5686,
+    "generationRecords": [
+      {
+        "recordPath": "designs/pc-gallery-hd8x-20261124/named-map15/selection-67-65-hd4x-20261202-v001/source/requests/r1-c1.native.png.generation.json",
+        "nativeSha256": "8a8eb46f0f45307a8473c1c4d735a867539cf36d1ee19344528c7c8586103ec1",
+        "nativeWidth": 2496,
+        "nativeHeight": 3312
+      },
+      {
+        "recordPath": "designs/pc-gallery-hd8x-20261124/named-map15/selection-67-65-hd4x-20261202-v001/source/requests/r1-c2.native.png.generation.json",
+        "nativeSha256": "12b19234aae2872da71a4f0dfd079efb5062ca5f7214e2c5779fdf0897f1b9d2",
+        "nativeWidth": 2496,
+        "nativeHeight": 3312
+      },
+      {
+        "recordPath": "designs/pc-gallery-hd8x-20261124/named-map15/selection-67-65-hd4x-20261202-v001/source/requests/r1-c3.native.png.generation.json",
+        "nativeSha256": "6e72581577dbc1175ef89c9c836f93be2650ca37fa8116b6f880b42ddf27e0dd",
+        "nativeWidth": 2496,
+        "nativeHeight": 3312
+      },
+      {
+        "recordPath": "designs/pc-gallery-hd8x-20261124/named-map15/selection-67-65-hd4x-20261202-v001/source/requests/r1-c4.native.png.generation.json",
+        "nativeSha256": "55d951373c63187295b6062497347ccaf2e131c7fa4fd05ee25d29a93cce894d",
+        "nativeWidth": 1089,
+        "nativeHeight": 1445
+      },
+      {
+        "recordPath": "designs/pc-gallery-hd8x-20261124/named-map15/selection-67-65-hd4x-20261202-v001/source/requests/r2-c1.native.png.generation.json",
+        "nativeSha256": "5f9bca90758d5c1551e585b26c349551a57c35794d40e9e3f34b7dd2712b53e1",
+        "nativeWidth": 1089,
+        "nativeHeight": 1445
+      },
+      {
+        "recordPath": "designs/pc-gallery-hd8x-20261124/named-map15/selection-67-65-hd4x-20261202-v001/source/requests/r2-c2.native.png.generation.json",
+        "nativeSha256": "0a36b9bd678786045c0abb99079df11e0187da9b72a71d6787b5b99cce441351",
+        "nativeWidth": 1089,
+        "nativeHeight": 1445
+      },
+      {
+        "recordPath": "designs/pc-gallery-hd8x-20261124/named-map15/selection-67-65-hd4x-20261202-v001/source/requests/r2-c3.native.png.generation.json",
+        "nativeSha256": "778926fc6f44e1cacfc467e208eeb0045727b9438897401e20d27d116b2c26cc",
+        "nativeWidth": 1089,
+        "nativeHeight": 1445
+      },
+      {
+        "recordPath": "designs/pc-gallery-hd8x-20261124/named-map15/selection-67-65-hd4x-20261202-v001/source/requests/r2-c4.native.png.generation.json",
+        "nativeSha256": "7fae6c08086d1af391061b8393f09c2847e4528b8c4255e06008e257df10bca8",
+        "nativeWidth": 1089,
+        "nativeHeight": 1445
+      },
+      {
+        "recordPath": "designs/pc-gallery-hd8x-20261124/named-map15/selection-67-65-hd4x-20261202-v001/source/requests/left-stairs-fallback.native.png.generation.json",
+        "nativeSha256": "09502ab9246f42e715434fc5376b04a57e69b8884ed00bc6b22c47f83fa83099",
+        "nativeWidth": 1254,
+        "nativeHeight": 1254
+      },
+      {
+        "recordPath": "designs/pc-gallery-hd8x-20261124/named-map15/selection-67-65-hd4x-20261202-v001/source/requests/fossil-fallback.native.png.generation.json",
+        "nativeSha256": "f4a4909d87e4b51ee20b40f0d5486514fccd8facbc046f52f2c5a710602e9a82",
+        "nativeWidth": 1536,
+        "nativeHeight": 1024
+      },
+      {
+        "recordPath": "designs/pc-gallery-hd8x-20261124/named-map15/selection-67-65-hd4x-20261202-v001/source/requests/right-stair-and-trench.native.png.generation.json",
+        "nativeSha256": "195675f348a541c3e1d0bc197648a126830798a6a1d5be25250e48564265b368",
+        "nativeWidth": 1789,
+        "nativeHeight": 879
+      },
+      {
+        "recordPath": "designs/pc-gallery-hd8x-20261124/named-map15/selection-67-65-hd4x-20261202-v001/source/requests/mid-autumn-ornaments.native.png.generation.json",
+        "nativeSha256": "e386af17ec951753a99c37d4bac7aeb154e0d131ac12ce34b80c9c5b63a6bec3",
+        "nativeWidth": 1146,
+        "nativeHeight": 1373
+      }
+    ]
+  },
   "tiles": [
     {
       "row": 1,

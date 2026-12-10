@@ -53,7 +53,7 @@ namespace MmorpgClient.UI.Ugui.CoreLoop
             _lastEscalationStacks = 0u;
             ActiveTopBannerBottomY = 0f;
             KillEscalationPulse();
-            BattleUiRoot.Instance?.ActiveBattleScreen?.SetCoreLoopActorMarkers((IReadOnlyList<ulong>)null, 0ul);
+            BattleUiRoot.Instance?.ActiveBattleScreen?.SetCoreLoopActorMarkers((IReadOnlyDictionary<ulong, string>)null, 0ul);
             gameObject.SetActive(false);
         }
 
@@ -114,30 +114,9 @@ namespace MmorpgClient.UI.Ugui.CoreLoop
             KillEscalationPulse();
             CoreLoopUiArt.Clear(transform);
             if (hud == null) return;
-            var targets = new List<ulong>(4);
-            if (hud.Telegraphs != null)
-            {
-                for (int i = 0; i < hud.Telegraphs.Count; ++i)
-                {
-                    var entry = hud.Telegraphs[i];
-                    if (entry == null || entry.Status == 4u || entry.Status == 5u) continue;
-                    if (entry.TargetActorIds != null && entry.TargetActorIds.Count > 0)
-                    {
-                        for (int t = 0; t < entry.TargetActorIds.Count; ++t)
-                        {
-                            ulong tid = entry.TargetActorIds[t];
-                            if (tid != 0ul && !targets.Contains(tid)) targets.Add(tid);
-                        }
-                    }
-                    else if (entry.TargetActorId != 0ul && !targets.Contains(entry.TargetActorId))
-                    {
-                        targets.Add(entry.TargetActorId);
-                    }
-                }
-            }
             if (IsVisible)
                 BattleUiRoot.Instance?.ActiveBattleScreen?.SetCoreLoopActorMarkers(
-                    targets, hud.ProtectedGuardActorId);
+                    CoreGameplayLoopModels.CollectTelegraphTargetLabels(hud.Telegraphs), hud.ProtectedGuardActorId);
 
             // 顶部信息带继承战斗画布安全区，在计时环下方及两列角色信息之间排列。
             var topBanners = transform;

@@ -33,6 +33,337 @@
   "referenceHeight": 1800,
   "sourceMasterSha256": "da8b57ef8ecf518126073e17ea2c71231cd9465caf63f5362e2eab6db8a58918",
   "reassembledPixelSha256": "e03cb892dc119cbe5af04493c0380eb4af5b38a86aaa6f174d65668705517692",
+  "sourceKind": "multi_source_derived_canvas",
+  "derivedCanvasSource": {
+    "artMasterPath": "designs/original-chitao-market-20261203/production-20261204/masters/spring.png",
+    "artMasterSha256": "da8b57ef8ecf518126073e17ea2c71231cd9465caf63f5362e2eab6db8a58918",
+    "artMasterWidth": 9600,
+    "artMasterHeight": 7200,
+    "scaledMasterPath": "designs/original-chitao-market-20261203/production-20261204/masters/spring.png",
+    "scaledMasterSha256": "da8b57ef8ecf518126073e17ea2c71231cd9465caf63f5362e2eab6db8a58918",
+    "scaledMasterWidth": 9600,
+    "scaledMasterHeight": 7200,
+    "generationRecords": [
+      {
+        "recordPath": "designs/original-chitao-market-20261203/hd-work-in-progress-20261204/returns/r01_c01.png.generation.json",
+        "nativeSha256": "790aa7785e4f70f6339be3b96db0eddc0e862446ed9304c6400b9ffd9aea6f7a",
+        "nativeWidth": 1448,
+        "nativeHeight": 1086
+      },
+      {
+        "recordPath": "designs/original-chitao-market-20261203/hd-work-in-progress-20261204/returns/r01_c02.png.generation.json",
+        "nativeSha256": "b922e6fd1525f33281360b47f55ba2bc4205b3200c69ac23ea9b2f623f295168",
+        "nativeWidth": 1448,
+        "nativeHeight": 1086
+      },
+      {
+        "recordPath": "designs/original-chitao-market-20261203/hd-work-in-progress-20261204/returns/r01_c03.png.generation.json",
+        "nativeSha256": "2442ec437fa7eca843dbcda946eae0444f2e07a915b194a909d3b9a3e8ac3625",
+        "nativeWidth": 1448,
+        "nativeHeight": 1086
+      },
+      {
+        "recordPath": "designs/original-chitao-market-20261203/hd-work-in-progress-20261204/returns/r01_c04.png.generation.json",
+        "nativeSha256": "1ab3ad973a61c854a213fd7b58a16669334868cc9104bcbd1b9c5f3ac07b7d62",
+        "nativeWidth": 1448,
+        "nativeHeight": 1086
+      },
+      {
+        "recordPath": "designs/original-chitao-market-20261203/hd-work-in-progress-20261204/returns/r01_c05.png.generation.json",
+        "nativeSha256": "75e57596c6cb714bca029da78234c2dd5d7a60dc4b7faf89c77dc539449183b3",
+        "nativeWidth": 1448,
+        "nativeHeight": 1086
+      },
+      {
+        "recordPath": "designs/original-chitao-market-20261203/hd-work-in-progress-20261204/returns/r01_c06.png.generation.json",
+        "nativeSha256": "0e70d53ead9ec39619b29edf2a84216508656f7dec2f3cc2dc55cb93c2d2cdc8",
+        "nativeWidth": 1448,
+        "nativeHeight": 1086
+      },
+      {
+        "recordPath": "designs/original-chitao-market-20261203/hd-work-in-progress-20261204/returns/r01_c07.png.generation.json",
+        "nativeSha256": "8f6d5b3c6ee52378e39f678c4da2aaeffa2b7ab324305f9ebc7bcf81ecce4e1e",
+        "nativeWidth": 1448,
+        "nativeHeight": 1086
+      },
+      {
+        "recordPath": "designs/original-chitao-market-20261203/hd-work-in-progress-20261204/returns/r02_c01.png.generation.json",
+        "nativeSha256": "73540e8a11d45b9a63c555bd5ddb7614ba9b1b6d8cfaea6c053cb314599839a7",
+        "nativeWidth": 1448,
+        "nativeHeight": 1086
+      },
+      {
+        "recordPath": "designs/original-chitao-market-20261203/hd-work-in-progress-20261204/returns/r02_c02.png.generation.json",
+        "nativeSha256": "d79a71c556a556446a5c5211f443b39b31171ece85dc3822def72496d2b9a79c",
+        "nativeWidth": 1448,
+        "nativeHeight": 1086
+      },
+      {
+        "recordPath": "designs/original-chitao-market-20261203/hd-work-in-progress-20261204/returns/r02_c03.png.generation.json",
+        "nativeSha256": "369b32d01c1cbc7532adb77e9dafb0f61b61f29a42310dc74d6207f363703a8a",
+        "nativeWidth": 1448,
+        "nativeHeight": 1086
+      },
+      {
+        "recordPath": "designs/original-chitao-market-20261203/hd-work-in-progress-20261204/returns/r02_c04.png.generation.json",
+        "nativeSha256": "e8af8d0266493c88be87ff588905b10410c7ba0a3105b0234722013ca4692628",
+        "nativeWidth": 1448,
+        "nativeHeight": 1086
+      },
+      {
+        "recordPath": "designs/original-chitao-market-20261203/hd-work-in-progress-20261204/returns/r06_c04.png.generation.json",
+        "nativeSha256": "68ddcc84f8a3530e16bce21fa80be205b31965d1850209f2a73f29e2f10be098",
+        "nativeWidth": 1448,
+        "nativeHeight": 1086
+      },
+      {
+        "recordPath": "designs/original-chitao-market-20261203/hd-native-additions-20261204-070921/returns/r02_c05.png.generation.json",
+        "nativeSha256": "da7e00101af832023253d5eefda988297908292e8822dec53b3c21c47dab1bfd",
+        "nativeWidth": 1448,
+        "nativeHeight": 1086
+      },
+      {
+        "recordPath": "designs/original-chitao-market-20261203/hd-native-additions-20261204-070921/returns/r02_c06.png.generation.json",
+        "nativeSha256": "7cff1ef400e26c67c0622ffdf0ab48837f6c29a7787022e8c12a855b97f0d017",
+        "nativeWidth": 1448,
+        "nativeHeight": 1086
+      },
+      {
+        "recordPath": "designs/original-chitao-market-20261203/hd-native-additions-20261204-070921/returns/r02_c07.png.generation.json",
+        "nativeSha256": "3c6f7b53b85e1cac16e5028a284a43ad2212b39a02234e377ce8013f33c1613d",
+        "nativeWidth": 1448,
+        "nativeHeight": 1086
+      },
+      {
+        "recordPath": "designs/original-chitao-market-20261203/hd-native-additions-20261204-070921/returns/r03_c01.png.generation.json",
+        "nativeSha256": "a6c524d3c392ad7b11fe1208ad245a17afa4e255976569e6891f796382a737d8",
+        "nativeWidth": 1448,
+        "nativeHeight": 1086
+      },
+      {
+        "recordPath": "designs/original-chitao-market-20261203/hd-native-additions-20261204-070921/returns/r03_c02.png.generation.json",
+        "nativeSha256": "e4a6cba649e8e62e2c991637eeb330a036b37a2657300fc52770afa4aaf2b4a7",
+        "nativeWidth": 1448,
+        "nativeHeight": 1086
+      },
+      {
+        "recordPath": "designs/original-chitao-market-20261203/hd-native-additions-20261204-070921/returns/r03_c03.png.generation.json",
+        "nativeSha256": "12a727f446c1d1e172c2c570768d2b292de73900af0d2214007aa5311e3f9110",
+        "nativeWidth": 1448,
+        "nativeHeight": 1086
+      },
+      {
+        "recordPath": "designs/original-chitao-market-20261203/hd-native-additions-20261204-070921/returns/r03_c04.png.generation.json",
+        "nativeSha256": "70c252cd8ff1293aca338456215a68938b57d275ec6bfdb9d70415075fd51534",
+        "nativeWidth": 1448,
+        "nativeHeight": 1086
+      },
+      {
+        "recordPath": "designs/original-chitao-market-20261203/hd-native-additions-20261204-070921/returns/r03_c05.png.generation.json",
+        "nativeSha256": "7759f2b0ad6cc8f2f5825f7566170649904cf375368a530e2276db46ca53412f",
+        "nativeWidth": 1448,
+        "nativeHeight": 1086
+      },
+      {
+        "recordPath": "designs/original-chitao-market-20261203/hd-native-additions-20261204-070921/returns/r03_c06.png.generation.json",
+        "nativeSha256": "e8d175c9f87b6e72ec9287c6d79f70afe8819165318b9b631fa08741ce985638",
+        "nativeWidth": 1448,
+        "nativeHeight": 1086
+      },
+      {
+        "recordPath": "designs/original-chitao-market-20261203/hd-native-additions-20261204-070921/returns/r03_c07.png.generation.json",
+        "nativeSha256": "1c8900934dec2737abd6be4540e856038ef0d91a07ea1686db933e1b054b3bd8",
+        "nativeWidth": 1448,
+        "nativeHeight": 1086
+      },
+      {
+        "recordPath": "designs/original-chitao-market-20261203/hd-native-additions-20261204/returns/r04_c01.png.generation.json",
+        "nativeSha256": "45933b564c4293c269284bceae52791b6066fcc851b2057a4629ce46291d48c6",
+        "nativeWidth": 1448,
+        "nativeHeight": 1086
+      },
+      {
+        "recordPath": "designs/original-chitao-market-20261203/hd-native-additions-20261204/returns/r04_c02.png.generation.json",
+        "nativeSha256": "01a4d4b84ca58e90bd1592d868624a442a12a40dd01f5a0f5d961af3148e24f9",
+        "nativeWidth": 1448,
+        "nativeHeight": 1086
+      },
+      {
+        "recordPath": "designs/original-chitao-market-20261203/hd-native-additions-20261204/returns/r04_c03.png.generation.json",
+        "nativeSha256": "b79c0edb3b83bd0d3a818632ed3f6206a2c011ce7b7dc22bd7da76fbc17be87b",
+        "nativeWidth": 1448,
+        "nativeHeight": 1086
+      },
+      {
+        "recordPath": "designs/original-chitao-market-20261203/hd-native-additions-20261204/returns/r04_c04.png.generation.json",
+        "nativeSha256": "ccb807a4349ad8b36f521dda10e223893d578c85c4c5d26e575f9ce0fe9bfc45",
+        "nativeWidth": 1448,
+        "nativeHeight": 1086
+      },
+      {
+        "recordPath": "designs/original-chitao-market-20261203/hd-native-additions-20261204/returns/r04_c05.png.generation.json",
+        "nativeSha256": "077488b39a3bfb31a7200908334bf4c450948c323867e37d45b6a931c429f8e0",
+        "nativeWidth": 1448,
+        "nativeHeight": 1086
+      },
+      {
+        "recordPath": "designs/original-chitao-market-20261203/hd-native-additions-20261204/returns/r04_c06.png.generation.json",
+        "nativeSha256": "c688817955398d89e30e71a99e78b35caa8e440216bb8c072ff78f7344f18f06",
+        "nativeWidth": 1448,
+        "nativeHeight": 1086
+      },
+      {
+        "recordPath": "designs/original-chitao-market-20261203/hd-native-additions-20261204/returns/r04_c07.png.generation.json",
+        "nativeSha256": "216da43af2402797f37f0c0068d32cdd0ca4f9a91a6bcfd7f4169620f99030d9",
+        "nativeWidth": 1448,
+        "nativeHeight": 1086
+      },
+      {
+        "recordPath": "designs/original-chitao-market-20261203/hd-native-additions-20261204/returns/r05_c01.png.generation.json",
+        "nativeSha256": "746a62c13e9a2966e63bad18abde2d030d0b0015d40286b08845d8ab0ec976c7",
+        "nativeWidth": 1448,
+        "nativeHeight": 1086
+      },
+      {
+        "recordPath": "designs/original-chitao-market-20261203/hd-native-additions-20261204/returns/r05_c02.png.generation.json",
+        "nativeSha256": "8cb21fa039606ee6c27097a74a5b5df75bc9ececef8351dd4786ac68a3e86bd7",
+        "nativeWidth": 1448,
+        "nativeHeight": 1086
+      },
+      {
+        "recordPath": "designs/original-chitao-market-20261203/hd-native-additions-20261204/returns/r05_c03.png.generation.json",
+        "nativeSha256": "bdd67096f39947d7eebc60a5dd101cf719d8e9692ab952bc4a8c94b4ee4a52d0",
+        "nativeWidth": 1448,
+        "nativeHeight": 1086
+      },
+      {
+        "recordPath": "designs/original-chitao-market-20261203/hd-native-additions-20261204/returns/r05_c04.png.generation.json",
+        "nativeSha256": "66b5832e38a0c2699661120abb413688e4a9ac2ef0c5a9fa302922f6ef567f15",
+        "nativeWidth": 1448,
+        "nativeHeight": 1086
+      },
+      {
+        "recordPath": "designs/original-chitao-market-20261203/hd-native-additions-20261204-103500/returns/r05_c05.png.generation.json",
+        "nativeSha256": "eeb59b4f5d6e9189b776f3dbf8c8edc4cca0aaa566d77e9d54f75291718836a7",
+        "nativeWidth": 1448,
+        "nativeHeight": 1086
+      },
+      {
+        "recordPath": "designs/original-chitao-market-20261203/hd-native-additions-20261204-103500/returns/r05_c06.png.generation.json",
+        "nativeSha256": "14804127e80df47c5a8863eb4acbe9b351f86c86ea79fa417c090ac46efdcff4",
+        "nativeWidth": 1448,
+        "nativeHeight": 1086
+      },
+      {
+        "recordPath": "designs/original-chitao-market-20261203/hd-native-additions-20261204-103500/returns/r05_c07.png.generation.json",
+        "nativeSha256": "e7ad4f14dba9471991135a7aba0fa62c3383059b5c058c438ef34e04a7d241dc",
+        "nativeWidth": 1448,
+        "nativeHeight": 1086
+      },
+      {
+        "recordPath": "designs/original-chitao-market-20261203/hd-native-additions-20261204-103500/returns/r06_c01.png.generation.json",
+        "nativeSha256": "6a18b80f577703a72bf6745143ef6dae09163d3e73b3377a09fe3e108a613621",
+        "nativeWidth": 1448,
+        "nativeHeight": 1086
+      },
+      {
+        "recordPath": "designs/original-chitao-market-20261203/hd-native-additions-20261204-103500/returns/r06_c02.png.generation.json",
+        "nativeSha256": "db9d792035848fbd87b7ca63610f1a5b1054209b53793ecff5eed5c5ef133ff4",
+        "nativeWidth": 1448,
+        "nativeHeight": 1086
+      },
+      {
+        "recordPath": "designs/original-chitao-market-20261203/hd-native-additions-20261204-103500/returns/r06_c03.png.generation.json",
+        "nativeSha256": "7f0090df85689df32442eec31c736a0076be08c31c0838c52c9f9c8523b59e65",
+        "nativeWidth": 1448,
+        "nativeHeight": 1086
+      },
+      {
+        "recordPath": "designs/original-chitao-market-20261203/hd-native-additions-20261204-103500/returns/r06_c05.png.generation.json",
+        "nativeSha256": "439e6ef1099bbad235a7c737bdc8d8f343ba8a3e75291798deb0753c01e1370e",
+        "nativeWidth": 1448,
+        "nativeHeight": 1086
+      },
+      {
+        "recordPath": "designs/original-chitao-market-20261203/hd-native-additions-20261204-103500/returns/r06_c06.png.generation.json",
+        "nativeSha256": "da34010eba1d84126d7bcb1c91df369ebcdda65a5b278dd6cdb5f2ffa27af19d",
+        "nativeWidth": 1448,
+        "nativeHeight": 1086
+      },
+      {
+        "recordPath": "designs/original-chitao-market-20261203/hd-native-additions-20261204-103500/returns/r06_c07.png.generation.json",
+        "nativeSha256": "01dd47bf968e014982a948ece39636affabcb2267a74457285153f0a1dc2bb73",
+        "nativeWidth": 1448,
+        "nativeHeight": 1086
+      },
+      {
+        "recordPath": "designs/original-chitao-market-20261203/hd-native-additions-20261204-103500/returns/r07_c01.png.generation.json",
+        "nativeSha256": "62382fac89a4a06798776ddf997b1af8dc8f428e3823bb09396b6718b8250833",
+        "nativeWidth": 1448,
+        "nativeHeight": 1086
+      },
+      {
+        "recordPath": "designs/original-chitao-market-20261203/hd-native-additions-20261204-103500/returns/r07_c02.png.generation.json",
+        "nativeSha256": "11e3a8b45ff95cb489d700f714440fd503ce2b601e3280cf141c2205e1702d89",
+        "nativeWidth": 1448,
+        "nativeHeight": 1086
+      },
+      {
+        "recordPath": "designs/original-chitao-market-20261203/hd-native-additions-20261204-103500/returns/r07_c03.png.generation.json",
+        "nativeSha256": "5940951392eff0dbec43d5a38dbc7050657c9aab89a96dc8866a59d6a12dd156",
+        "nativeWidth": 1448,
+        "nativeHeight": 1086
+      },
+      {
+        "recordPath": "designs/original-chitao-market-20261203/hd-native-additions-20261204-103500/returns/r07_c04.png.generation.json",
+        "nativeSha256": "529f245eb60fc8d6595a46ed5cdea562ccc7e325b21f9072eb6f295e61ea2d47",
+        "nativeWidth": 1448,
+        "nativeHeight": 1086
+      },
+      {
+        "recordPath": "designs/original-chitao-market-20261203/hd-native-additions-20261204-103500/returns/r07_c05.png.generation.json",
+        "nativeSha256": "f3130cba313f8fca0f7c1b5e31a2ddfa5c2ac72cc281c47b1ab50b317442f4ae",
+        "nativeWidth": 1448,
+        "nativeHeight": 1086
+      },
+      {
+        "recordPath": "designs/original-chitao-market-20261203/hd-native-additions-20261204-103500/returns/r07_c06.png.generation.json",
+        "nativeSha256": "20f6b94e4f97dbe6768a9ae33e86f2c98cd2d44f7f73775e82b9c5821d3def94",
+        "nativeWidth": 1448,
+        "nativeHeight": 1086
+      },
+      {
+        "recordPath": "designs/original-chitao-market-20261203/hd-native-additions-20261204-103500/returns/r07_c07.png.generation.json",
+        "nativeSha256": "ee5fcb3c3f170bb9cb26429ef020f039ec9b62c61772b1a62c6f931bf11b0490",
+        "nativeWidth": 1448,
+        "nativeHeight": 1086
+      },
+      {
+        "recordPath": "designs/original-chitao-market-20261203/production-20261204/evidence/festival-source/spring/west-shop-eaves/generation-source.raw.json",
+        "nativeSha256": "6d3337415d0a439adca5f01f9f8cb43ecf4b6507e35ac2f6c393bf29252962cb",
+        "nativeWidth": 1448,
+        "nativeHeight": 1086
+      },
+      {
+        "recordPath": "designs/original-chitao-market-20261203/production-20261204/evidence/festival-source/spring/east-shop-counter/generation-source.raw.json",
+        "nativeSha256": "7ef3a29ed78012df75cf164eaaf660480305f8f1f516a39c7ad65e232f7d3541",
+        "nativeWidth": 1448,
+        "nativeHeight": 1086
+      },
+      {
+        "recordPath": "designs/original-chitao-market-20261203/production-20261204/evidence/festival-source/spring/east-gate-trim/generation-source.raw.json",
+        "nativeSha256": "8a8a00a6017c9b6c0fb288b28b8f62f17763d94bf65a092b35ad418af05d9f84",
+        "nativeWidth": 1448,
+        "nativeHeight": 1086
+      },
+      {
+        "recordPath": "designs/original-chitao-market-20261203/production-20261204/evidence/festival-source/spring/north-kiln-rack/generation-source.raw.json",
+        "nativeSha256": "ef15dab8b5867b5252e3ee30cb28722ecf2f97e3ba826f585896a8ec99112d41",
+        "nativeWidth": 1448,
+        "nativeHeight": 1086
+      }
+    ]
+  },
   "tiles": [
     {
       "row": 1,

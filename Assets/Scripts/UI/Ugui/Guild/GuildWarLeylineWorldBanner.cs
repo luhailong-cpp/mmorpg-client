@@ -39,7 +39,7 @@ namespace MmorpgClient.UI.Ugui.Guild
         public static uint LeylineIdForScene(uint sceneConfigId) => sceneConfigId switch
         {
             2u => 1u, // 八景岛
-            5u => 2u, // 碧渊水宫
+            4u => 2u, // 青岚镇
             3u => 3u, // 月汐湾
             _ => 0u,
         };

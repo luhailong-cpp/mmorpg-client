@@ -85,8 +85,9 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
             Assert.That(destinations.Select(x => x.SceneConfigId).Distinct().Count(), Is.EqualTo(destinations.Length));
             Assert.That(destinations.Any(x => x.SceneConfigId == uint.MaxValue), Is.False);
             Assert.That(destinations.Any(x => x.SceneConfigId == 5000), Is.False);
-            Assert.That(destinations.Any(x => x.SceneConfigId == 19003), Is.False);
-            foreach (uint id in new uint[] { 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 1000, 1007, 2000, 3000, 4000, 6000, 7000, 7001, 8000, 8001, 8100, 8200, 9000, 10100, 11000, 11005, 15000, 18000, 19000, 19002, 20000, 23000, 23007, 24000, 33009, 40140, 41081, 50001, 60000 })
+            foreach (uint removedId in new uint[] { 5, 8, 9, 26, 32, 8001, 11005, 19003 })
+                Assert.That(destinations.Any(x => x.SceneConfigId == removedId), Is.False, "已删除地图不应出现：" + removedId);
+            foreach (uint id in new uint[] { 1, 2, 3, 4, 6, 7, 10, 11, 12, 13, 14, 15, 16, 22, 23, 24, 25, 27, 28, 29, 30, 31, 33, 34, 35, 1000, 1007, 2000, 3000, 4000, 6000, 7000, 7001, 8000, 8100, 8200, 9000, 10100, 11000, 15000, 18000, 19000, 19002, 20000, 23000, 23007, 24000, 33009, 40140, 41081, 50001, 60000 })
             {
                 var destination = destinations.Single(x => x.SceneConfigId == id);
                 Assert.That(destination.FestivalResourcePath, Does.StartWith(MapDeliveryContract.ResourceRoot));
@@ -149,7 +150,7 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
             ClickAppearance("mid-autumn");
             _window.SetState(1, "normal", true, "正在传送");
             ClickAppearance("spring");
-            Click("CityDestination_5");
+            Click("CityDestination_4");
             Assert.That(_window.SelectedSceneConfigId, Is.EqualTo(2));
             Assert.That(_window.SelectedAppearance, Is.EqualTo("mid-autumn"));
             Assert.That(FindAppearanceButton("mid-autumn").interactable, Is.False);
@@ -169,21 +170,60 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
         }
 
         [Test]
-        public void DynamicDestinationStrip_ScrollsWhenCatalogOutgrowsViewport()
+        public void DynamicDestinationGrid_UsesPagedMultiColumnGridWithoutHorizontalScroll()
         {
-            var destinations = Enumerable.Range(0, 12).Select(i => new CityTravelDestination
+            var destinations = Enumerable.Range(0, 25).Select(i => new CityTravelDestination
             {
                 SceneConfigId = (uint)(100 + i), Name = "测试地图" + i,
                 DayResourcePath = CurrentMapCatalog.Find(1u).TexturePath
             }).ToArray();
             _window.SetDestinations(destinations);
-            var scroll = _root.GetComponentsInChildren<ScrollRect>(true).Single(x => x.name == "Destinations");
-            Assert.That(scroll.horizontal, Is.True);
-            Assert.That(scroll.vertical, Is.False);
-            Assert.That(scroll.content.rect.width, Is.GreaterThan(scroll.viewport.rect.width));
-            Assert.That(scroll.viewport.GetComponent<RectMask2D>(), Is.Not.Null);
-            var last = FindButton("CityDestination_111").GetComponent<RectTransform>();
-            Assert.That(last.anchoredPosition.x + last.rect.width, Is.LessThanOrEqualTo(scroll.content.rect.width));
+            _window.Show(100, "normal");
+            Click("OpenCityTravelOptions");
+
+            var grid = FindRect(_root.transform, "Destinations");
+            Assert.That(grid.GetComponent<ScrollRect>(), Is.Null, "游历选图列表不应使用水平滑动 ScrollRect");
+            Assert.That(_window.TotalPages, Is.EqualTo(2));
+            Assert.That(_window.CurrentPageIndex, Is.EqualTo(0));
+            Assert.That(FindText("TravelDestinationsPageLabel"), Is.EqualTo("第 1 / 2 页"));
+            Assert.That(FindButton("TravelDestinationsPrevPage").interactable, Is.False);
+            Assert.That(FindButton("TravelDestinationsNextPage").interactable, Is.True);
+            AssertVisibleDestinations(destinations.Take(CityTravelWindow.DestinationsPerPage).ToArray());
+
+            var firstRect = FindButton("CityDestination_100").GetComponent<RectTransform>();
+            var secondRowRect = FindButton("CityDestination_105").GetComponent<RectTransform>();
+            var lastOnPage0 = FindButton("CityDestination_119").GetComponent<RectTransform>();
+            Assert.That(secondRowRect.anchoredPosition.y, Is.LessThan(firstRect.anchoredPosition.y));
+            Assert.That(lastOnPage0.anchoredPosition.x + lastOnPage0.rect.width, Is.LessThanOrEqualTo(grid.rect.width));
+            Assert.That(-lastOnPage0.anchoredPosition.y + lastOnPage0.rect.height, Is.LessThanOrEqualTo(grid.rect.height));
+
+            Click("TravelDestinationsNextPage");
+            Assert.That(_window.CurrentPageIndex, Is.EqualTo(1));
+            Assert.That(FindText("TravelDestinationsPageLabel"), Is.EqualTo("第 2 / 2 页"));
+            Assert.That(FindButton("TravelDestinationsPrevPage").interactable, Is.True);
+            Assert.That(FindButton("TravelDestinationsNextPage").interactable, Is.False);
+            AssertVisibleDestinations(destinations.Skip(CityTravelWindow.DestinationsPerPage).ToArray());
+
+            _window.SetState(100, "normal", true, "正在传送");
+            Assert.That(FindButton("TravelDestinationsPrevPage").interactable, Is.False);
+            _window.SetState(100, "normal", false, "");
+            Click("TravelDestinationsPrevPage");
+            Assert.That(_window.CurrentPageIndex, Is.EqualTo(0));
+
+            // 打开窗口位于第 2 页地图时自动定位到对应页
+            _window.Show(122, "normal");
+            Click("OpenCityTravelOptions");
+            Assert.That(_window.CurrentPageIndex, Is.EqualTo(1));
+            Assert.That(_window.SelectedSceneConfigId, Is.EqualTo(122));
+            Assert.That(FindButton("CityDestination_122").gameObject.activeInHierarchy, Is.True);
+
+            // 单页目录自动隐藏翻页栏
+            _window.SetDestinations(destinations.Take(6).ToArray());
+            _window.Show(100, "normal");
+            Click("OpenCityTravelOptions");
+            Assert.That(_window.TotalPages, Is.EqualTo(1));
+            Assert.That(FindButton("TravelDestinationsPrevPage").gameObject.activeSelf, Is.False);
+            Assert.That(FindButton("TravelDestinationsNextPage").gameObject.activeSelf, Is.False);
         }
 
         [Test]
@@ -216,7 +256,7 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
 
             _window.SetOverview(TideOverview(true), 10f);
             Assert.That(banner.gameObject.activeInHierarchy, Is.True);
-            Assert.That(FindText("WorldMapTideHeadline"), Is.EqualTo("灵潮涌动 · 碧渊水宫"));
+            Assert.That(FindText("WorldMapTideHeadline"), Is.EqualTo("灵潮涌动 · 青岚镇"));
             Assert.That(FindText("WorldMapTideCountdown"), Is.EqualTo("剩余 34:50"));
             Assert.That(quickTravel.interactable, Is.True);
             quickTravel.onClick.Invoke();
@@ -246,16 +286,16 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
             _window.SetOverview(TideOverview(true));
             var onlinePins = _window.Root.GetComponentsInChildren<Button>(false)
                 .Where(button => button.name.StartsWith("WorldMapPin_")).Select(button => button.name).ToArray();
-            var expected = new[] { "WorldMapPin_1", "WorldMapPin_2", "WorldMapPin_5" };
+            var expected = new[] { "WorldMapPin_1", "WorldMapPin_2", "WorldMapPin_4" };
             if (CurrentMapCatalog.FindForOnline(3)?.CanTravelOnline == true)
                 expected = expected.Append("WorldMapPin_3").ToArray();
             Assert.That(onlinePins, Is.EquivalentTo(expected));
 
-            Click("WorldMapPin_5");
+            Click("WorldMapPin_4");
             Assert.That(FindRect(_root.transform, "WorldTravelOptions").gameObject.activeInHierarchy, Is.True);
-            Assert.That(_window.SelectedSceneConfigId, Is.EqualTo(5));
+            Assert.That(_window.SelectedSceneConfigId, Is.EqualTo(4));
 
-            var pin = FindButton("WorldMapPin_5").transform;
+            var pin = FindButton("WorldMapPin_4").transform;
             var badges = new[] { "WorldMapPinHeat", "WorldMapPinTide", "WorldMapPinHotspot", "WorldMapPinMerchant" };
             foreach (string badge in badges)
                 Assert.That(FindRect(pin, badge).gameObject.activeInHierarchy, Is.True, badge);
@@ -303,23 +343,29 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
             _window.Show(1, "normal");
             Click("OpenCityTravelOptions");
             var all = CityTravelUiRoot.CreateDestinations();
+            var online = CityTravelUiRoot.FilterOnlineDestinations(all);
             Assert.That(_root.GetComponentsInChildren<Button>(true).Any(button => button.name == "WorldMapGalleryTab"), Is.False);
-            AssertVisibleDestinations(CityTravelUiRoot.FilterOnlineDestinations(all));
-            Assert.That(CityTravelUiRoot.FilterOnlineDestinations(all).Any(d => d.SceneConfigId == _window.SelectedSceneConfigId), Is.True);
+            Assert.That(_window.TotalPages, Is.EqualTo((online.Length + CityTravelWindow.DestinationsPerPage - 1) / CityTravelWindow.DestinationsPerPage));
+            for (int page = 0; page < _window.TotalPages; ++page)
+            {
+                _window.SetPage(page);
+                AssertVisibleDestinations(online.Skip(page * CityTravelWindow.DestinationsPerPage).Take(CityTravelWindow.DestinationsPerPage).ToArray());
+            }
+            Assert.That(online.Any(d => d.SceneConfigId == _window.SelectedSceneConfigId), Is.True);
         }
 
         private static WorldMapOverviewSnapshot TideOverview(bool? active)
         {
             ulong nowMs = active == false ? 6_100_000UL : 3_900_000UL;
             WorldTideSnapshotModel tide = active.HasValue
-                ? new WorldTideSnapshotModel(active.Value, 3600UL, 5u, 50001UL, 1u, 3_600_000UL, 6_000_000UL, 7_200_000UL)
+                ? new WorldTideSnapshotModel(active.Value, 3600UL, 4u, 40001UL, 1u, 3_600_000UL, 6_000_000UL, 7_200_000UL)
                 : null;
             return new WorldMapOverviewSnapshot(1, nowMs, nowMs, new[]
             {
                 new WorldMapOverviewItem(1, 12, 1, global::WorldMapHeatLevel.Crowded, 10001, 1, false, false),
                 new WorldMapOverviewItem(2, 0, 1, global::WorldMapHeatLevel.Quiet, 20001, 1, false, false),
-                new WorldMapOverviewItem(5, 3, 1, global::WorldMapHeatLevel.Active, 50001, 1, active == true, true),
-            }, tide, 5u);
+                new WorldMapOverviewItem(4, 3, 1, global::WorldMapHeatLevel.Active, 40001, 1, active == true, true),
+            }, tide, 4u);
         }
 
         private void AssertVisibleDestinations(CityTravelDestination[] expected)

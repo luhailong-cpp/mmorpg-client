@@ -484,7 +484,7 @@ namespace MmorpgClient.UI.Ugui.Battle
             return string.IsNullOrEmpty(petArtId) ? null : LoadCharacterAction(petArtId, action, facingEast);
         }
 
-        /// <summary>怪物头像(行动预告条);缺独立怪物头像时复用映射宝宝头像,仍缺返回剪影。</summary>
+        /// <summary>怪物头像(行动预告条);缺独立怪物头像时复用映射宝宝或 2D 骨骼怪物立绘,仍缺返回剪影。</summary>
         public static Sprite LoadMonsterPortrait(uint monsterId)
         {
             var direct = LoadSprite($"{MonstersRoot}/{monsterId}/portrait");
@@ -494,6 +494,11 @@ namespace MmorpgClient.UI.Ugui.Battle
             {
                 var petPortrait = QdaoPetCatalog.LoadPortrait(QdaoPetCatalog.Resolve(petId)?.id);
                 if (petPortrait != null) return petPortrait;
+            }
+            if (Qdao2DSkeletalRigCatalog.TryResolveMonsterRigId(monsterId, out var monsterRigId))
+            {
+                var rigPortrait = LoadSprite(Qdao2DSkeletalRigCatalog.MonsterPortraitResourcePath(monsterRigId));
+                if (rigPortrait != null) return rigPortrait;
             }
             return GetMonsterSilhouette(monsterId);
         }

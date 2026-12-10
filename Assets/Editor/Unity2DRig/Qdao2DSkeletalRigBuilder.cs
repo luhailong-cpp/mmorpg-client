@@ -361,12 +361,18 @@ namespace MmorpgClient.Editor.Unity2DRig
         [MenuItem("Tools/Qdao/2D Rig/Showcase/14. Style 5 古彩坐骑骑乘验收 (6坐骑 × 6名著主角同屏跑图)")]
         public static void OpenStyle5MountsShowcaseMenu()
         {
-            const string showcaseScenePath = "Assets/Scenes/World/Qdao2DRigShowcase_Style5_Mounts.unity";
+            OpenMountsShowcaseSceneForIds(
+                "Assets/Scenes/World/Qdao2DRigShowcase_Style5_Mounts.unity",
+                Qdao2DSkeletalRigCatalog.Style5MountRigIds,
+                "Style 5 古彩坐骑");
+        }
+
+        private static void OpenMountsShowcaseSceneForIds(string showcaseScenePath, string[] ids, string label)
+        {
             EnsureFolder("Assets/Scenes/World");
             var scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
 
             var mounts = new List<Qdao2DMountController>();
-            var ids = Qdao2DSkeletalRigCatalog.Style5MountRigIds;
             const int cols = 3;
             const int rows = 2;
             const float spacingX = 11.2f;
@@ -425,7 +431,7 @@ namespace MmorpgClient.Editor.Unity2DRig
 
             EditorSceneManager.SaveScene(scene, showcaseScenePath);
             AssetDatabase.Refresh();
-            Debug.Log($"[Qdao2DRig] 坐骑骑乘验收场景已生成 -> {showcaseScenePath}（共摆放 {mounts.Count} 只古彩坐骑，点 Play 自动上马演示 30fps 待机/奔跑/上下马/换骑手）。");
+            Debug.Log($"[Qdao2DRig] 坐骑骑乘验收场景 [{label}] 已生成 -> {showcaseScenePath}（共摆放 {mounts.Count} 只坐骑，点 Play 自动上马演示 30fps 待机/奔跑/上下马/换骑手）。");
         }
 
         private static readonly string[] SixStyleCompareIds =
@@ -718,6 +724,129 @@ namespace MmorpgClient.Editor.Unity2DRig
             }
             OpenLegacyOriginalShowcaseMenu();
             Debug.Log($"[Qdao2DRig] Legacy Original batch build complete: {builtChars}/{Qdao2DSkeletalRigCatalog.LegacyOriginalCharacterIds.Length} heroes + {builtPets}/{Qdao2DSkeletalRigCatalog.LegacyHumanoidPetRigIds.Length} humanoid pets + 2 showcase scenes saved.");
+        }
+
+        [MenuItem("Tools/Qdao/2D Rig/Showcase/18. P0 苍嶂麟 + P1 旧战斗 8 怪物 2D 骨骼全员验收")]
+        public static void OpenBattleLegacyMonstersShowcaseMenu()
+        {
+            var legacyAllPets = new List<string>(Qdao2DSkeletalRigCatalog.LegacyHumanoidPetRigIds);
+            legacyAllPets.AddRange(Qdao2DSkeletalRigCatalog.LegacyQuadrupedPetRigIds);
+            OpenShowcaseSceneForIds(
+                "Assets/Scenes/World/Qdao2DRigShowcase_LegacyOriginal_HumanoidPets.unity",
+                legacyAllPets,
+                4,
+                "原版 8 只经典灵宠 2D 骨骼（7 人形 + 07-cangzhanglin 苍嶂麟四足 · 30fps 5 动作）",
+                PetPrefabOutputFolder);
+            OpenShowcaseSceneForIds(
+                "Assets/Scenes/World/Qdao2DRigShowcase_P1_BattleLegacyMonsters.unity",
+                Qdao2DSkeletalRigCatalog.BattleLegacyMonsterRigIds,
+                4,
+                "P1 旧战斗 8 只怪物 2D 骨骼全员（野狼/山鬼/狐妖/石灵/蛇妖/山贼/破军/鼓噪 · 30fps 5 动作）",
+                MonsterPrefabOutputFolder);
+        }
+
+        [MenuItem("Tools/Qdao/2D Rig/Build P0 Cangzhanglin + P1 8 Battle Legacy Monsters (30fps)")]
+        public static void BuildP0P1FromCommandLine()
+        {
+            int builtPets = 0;
+            foreach (var petId in Qdao2DSkeletalRigCatalog.LegacyQuadrupedPetRigIds)
+            {
+                if (BuildPetRig(petId) != null) builtPets++;
+            }
+            int builtMonsters = 0;
+            foreach (var monId in Qdao2DSkeletalRigCatalog.BattleLegacyMonsterRigIds)
+            {
+                if (BuildMonsterRig(monId) != null) builtMonsters++;
+            }
+            OpenBattleLegacyMonstersShowcaseMenu();
+            Debug.Log($"[Qdao2DRig] P0+P1 batch build complete: {builtPets}/{Qdao2DSkeletalRigCatalog.LegacyQuadrupedPetRigIds.Length} quadruped pets + {builtMonsters}/{Qdao2DSkeletalRigCatalog.BattleLegacyMonsterRigIds.Length} battle legacy monsters + 2 showcase scenes saved.");
+        }
+
+        [MenuItem("Tools/Qdao/2D Rig/Showcase/19. P2 剩余 13 位历史角色 2D 骨骼全员验收")]
+        public static void OpenP2LegacyRemainingShowcaseMenu()
+        {
+            OpenShowcaseSceneForIds(
+                "Assets/Scenes/World/Qdao2DRigShowcase_P2_LegacyRemaining13.unity",
+                Qdao2DSkeletalRigCatalog.LegacyRemainingCharacterIds,
+                5,
+                "P2 剩余 13 位历史角色 2D 骨骼（8 位 OriginalEntries + 5 位 SocialV1 · 原画风还原 30fps 5 动作）",
+                PrefabOutputFolder);
+        }
+
+        [MenuItem("Tools/Qdao/2D Rig/Build P2 Remaining 13 Legacy Characters (30fps)")]
+        public static void BuildP2FromCommandLine()
+        {
+            int builtChars = 0;
+            foreach (var id in Qdao2DSkeletalRigCatalog.LegacyRemainingCharacterIds)
+            {
+                if (BuildCharacterRig(id) != null) builtChars++;
+            }
+            OpenP2LegacyRemainingShowcaseMenu();
+            Debug.Log($"[Qdao2DRig] P2 batch build complete: {builtChars}/{Qdao2DSkeletalRigCatalog.LegacyRemainingCharacterIds.Length} legacy characters + 1 showcase scene saved.");
+        }
+
+        [MenuItem("Tools/Qdao/2D Rig/Showcase/20. P3 Style 6 厚涂绘本生态全员 (8灵宠 + 8怪物 + 6坐骑)")]
+        public static void OpenP3Style6EcosystemShowcaseMenu()
+        {
+            OpenShowcaseSceneForIds(
+                "Assets/Scenes/World/Qdao2DRigShowcase_Style6_Pets.unity",
+                Qdao2DSkeletalRigCatalog.Style6PainterlyPetRigIds,
+                4,
+                "Style 6 精致厚涂绘本 · 首批 8 只灵宠 2D 骨骼（30fps 5 动作）",
+                PetPrefabOutputFolder);
+            OpenShowcaseSceneForIds(
+                "Assets/Scenes/World/Qdao2DRigShowcase_Style6_Monsters.unity",
+                Qdao2DSkeletalRigCatalog.Style6PainterlyMonsterRigIds,
+                4,
+                "Style 6 精致厚涂绘本 · 首批 8 只怪物/Boss 2D 骨骼（30fps 5 动作）",
+                MonsterPrefabOutputFolder);
+            OpenMountsShowcaseSceneForIds(
+                "Assets/Scenes/World/Qdao2DRigShowcase_Style6_Mounts.unity",
+                Qdao2DSkeletalRigCatalog.Style6MountRigIds,
+                "Style 6 精致厚涂绘本坐骑");
+        }
+
+        [MenuItem("Tools/Qdao/2D Rig/Build P3 Style 6 Ecosystem (8 Pets + 8 Monsters + 6 Mounts @ 30fps)")]
+        public static void BuildP3Style6FromCommandLine()
+        {
+            int pets = 0, monsters = 0, mounts = 0;
+            foreach (var id in Qdao2DSkeletalRigCatalog.Style6PainterlyPetRigIds)
+                if (BuildPetRig(id) != null) pets++;
+            foreach (var id in Qdao2DSkeletalRigCatalog.Style6PainterlyMonsterRigIds)
+                if (BuildMonsterRig(id) != null) monsters++;
+            foreach (var id in Qdao2DSkeletalRigCatalog.Style6MountRigIds)
+                if (BuildMountRig(id) != null) mounts++;
+            OpenP3Style6EcosystemShowcaseMenu();
+            Debug.Log($"[Qdao2DRig] P3 Style 6 ecosystem batch build complete: pets={pets}/8, monsters={monsters}/8, mounts={mounts}/6 + 3 showcase scenes saved.");
+        }
+
+        [MenuItem("Tools/Qdao/2D Rig/Showcase/21. P3 Style 5 温润古彩生态全员 (8灵宠 + 8怪物)")]
+        public static void OpenP3Style5EcosystemShowcaseMenu()
+        {
+            OpenShowcaseSceneForIds(
+                "Assets/Scenes/World/Qdao2DRigShowcase_Style5_Pets.unity",
+                Qdao2DSkeletalRigCatalog.Style5SoftPastelPetRigIds,
+                4,
+                "Style 5 温润古彩 · 首批 8 只灵宠 2D 骨骼（30fps 5 动作）",
+                PetPrefabOutputFolder);
+            OpenShowcaseSceneForIds(
+                "Assets/Scenes/World/Qdao2DRigShowcase_Style5_Monsters.unity",
+                Qdao2DSkeletalRigCatalog.Style5SoftPastelMonsterRigIds,
+                4,
+                "Style 5 温润古彩 · 首批 8 只怪物/Boss 2D 骨骼（30fps 5 动作）",
+                MonsterPrefabOutputFolder);
+        }
+
+        [MenuItem("Tools/Qdao/2D Rig/Build P3 Style 5 Ecosystem (8 Pets + 8 Monsters @ 30fps)")]
+        public static void BuildP3Style5FromCommandLine()
+        {
+            int pets = 0, monsters = 0;
+            foreach (var id in Qdao2DSkeletalRigCatalog.Style5SoftPastelPetRigIds)
+                if (BuildPetRig(id) != null) pets++;
+            foreach (var id in Qdao2DSkeletalRigCatalog.Style5SoftPastelMonsterRigIds)
+                if (BuildMonsterRig(id) != null) monsters++;
+            OpenP3Style5EcosystemShowcaseMenu();
+            Debug.Log($"[Qdao2DRig] P3 Style 5 ecosystem batch build complete: pets={pets}/8, monsters={monsters}/8 + 2 showcase scenes saved.");
         }
 
         [MenuItem("Tools/Qdao/2D Rig/Build All Mount 2D Skeletal Rigs (30fps)")]

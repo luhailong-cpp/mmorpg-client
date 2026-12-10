@@ -94,9 +94,9 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
         public void InstalledMainCityUsesDedicatedGuiyuanAssetsAndIndependentNavigation()
         {
             var main = CurrentMapCatalog.Find(1u);
-            var biyuan = CurrentMapCatalog.Find(5u);
+            var qinglan = CurrentMapCatalog.Find(4u);
             Assert.That(main, Is.Not.Null);
-            Assert.That(biyuan, Is.Not.Null);
+            Assert.That(qinglan, Is.Not.Null);
             Assert.That(main.Key, Is.EqualTo("main"));
             Assert.That(main.Name, Is.EqualTo("归元城"));
             Assert.That(main.Revision, Is.EqualTo("rebuild-20261204-hd4x-pure-q"));
@@ -105,56 +105,10 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
             Assert.That(main.CanTravelOnline, Is.True);
             Assert.That(CurrentMapCatalog.FindForOnline(1u), Is.SameAs(main));
             Assert.That(CurrentMapCatalog.FindForOnline("main"), Is.SameAs(main));
-            Assert.That(main.SharesNavigationWith(biyuan), Is.False);
+            Assert.That(main.SharesNavigationWith(qinglan), Is.False);
             Assert.That(main.Spawn, Is.EqualTo(new Vector3(150f, 0f, 64f)));
-        }
-
-        [Test]
-        public void InstalledBiyuanBodySharesNavigationAcrossFestivalsAndEnablesOnlineTravel()
-        {
-            var spring = CurrentMapCatalog.Find(5u);
-            Assert.That(spring, Is.Not.Null);
-            Assert.That(spring.Key, Is.EqualTo("biyuan-water-palace"));
-            Assert.That(spring.Revision, Is.EqualTo("biyuan-body-20261127-v2"));
-            Assert.That(spring.Appearance, Is.EqualTo("spring"));
-            Assert.That(spring.CanTravelOnline, Is.True);
-            Assert.That(CurrentMapCatalog.FindForOnline(5u), Is.SameAs(spring));
-            Assert.That(CurrentMapCatalog.FindForOnline("biyuan-water-palace"), Is.SameAs(spring));
-
-            var midAutumn = spring.ForAppearance("mid-autumn");
-            Assert.That(midAutumn, Is.Not.Null);
-            Assert.That(spring.SharesNavigationWith(midAutumn), Is.True);
-            Assert.That(spring.ForAppearance("normal"), Is.Null);
-            Assert.That(spring.Spawn, Is.EqualTo(new Vector3(222.5f, 0f, 58.5f)));
-            Assert.That(spring.WorldRect, Is.EqualTo(new Rect(0f, 0f, 320f, 256f)));
-            Assert.That(spring.EffectiveWorldRect, Is.EqualTo(new Rect(0f, 8f, 320f, 240f)));
-
-            var navigation = spring.CreateNavigation();
-            var mainHallDoor = new Vector3(116.25f, 0f, 186f);
-            var gongPavilion = new Vector3(261.25f, 0f, 185.375f);
-            var teaPavilion = new Vector3(80f, 0f, 53.5f);
-            Assert.That(navigation.FindPath(spring.Spawn, mainHallDoor).Count, Is.GreaterThanOrEqualTo(2));
-            Assert.That(navigation.FindPath(spring.Spawn, gongPavilion).Count, Is.GreaterThanOrEqualTo(2));
-            Assert.That(navigation.FindPath(spring.Spawn, teaPavilion).Count, Is.GreaterThanOrEqualTo(2));
-            // 上下 128px 衬边、荷花池、东廊边水岸、茶亭屋檐、主殿屋顶均应阻挡。
-            Assert.That(navigation.IsWalkable(new Vector3(160f, 0f, 252f)), Is.False);
-            Assert.That(navigation.IsWalkable(new Vector3(160f, 0f, 4f)), Is.False);
-            Assert.That(navigation.IsWalkable(new Vector3(200f, 0f, 143.5f)), Is.False);
-            Assert.That(navigation.IsWalkable(new Vector3(245.625f, 0f, 144.75f)), Is.False);
-            Assert.That(navigation.IsWalkable(new Vector3(80f, 0f, 74.75f)), Is.False);
-            Assert.That(navigation.IsWalkable(new Vector3(112.5f, 0f, 216f)), Is.False);
-
-            foreach (var appearance in new[] { spring, midAutumn })
-            {
-                var layout = appearance.LoadTexture();
-                Assert.That(layout.width, Is.EqualTo(5120));
-                Assert.That(layout.height, Is.EqualTo(4096));
-                Assert.That(layout.mipmapCount, Is.EqualTo(1));
-                var tile = Resources.Load<Texture2D>(appearance.ResourceFolder + "tiles/r04_c05");
-                Assert.That(tile, Is.Not.Null);
-                Assert.That(tile.width, Is.EqualTo(1024));
-                Assert.That(tile.height, Is.EqualTo(1024));
-            }
+            foreach (uint removedId in new[] { 5u, 8u, 9u, 26u, 32u, 8001u, 11005u })
+                Assert.That(CurrentMapCatalog.Find(removedId), Is.Null);
         }
 
         [Test]
@@ -339,78 +293,6 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
                 Assert.That(layout.height, Is.EqualTo(8192));
                 Assert.That(layout.mipmapCount, Is.EqualTo(1));
                 foreach (var tileId in new[] { "r01_c01", "r01_c06", "r08_c01", "r08_c06" })
-                {
-                    var tile = Resources.Load<Texture2D>(appearance.ResourceFolder + "tiles/" + tileId);
-                    Assert.That(tile, Is.Not.Null);
-                    Assert.That(tile.width, Is.EqualTo(1024));
-                    Assert.That(tile.height, Is.EqualTo(1024));
-                }
-            }
-        }
-
-        [Test]
-        public void InstalledYunxiaoPalaceSharesNavigationAcrossFestivalsAndEnablesOnlineTravel()
-        {
-            var spring = CurrentMapCatalog.Find(8u);
-            Assert.That(spring, Is.Not.Null);
-            Assert.That(spring.Key, Is.EqualTo("yunxiao-palace"));
-            Assert.That(spring.Name, Is.EqualTo("云霄天宫"));
-            Assert.That(spring.Revision, Is.EqualTo("yunxiao-palace-20261128-v001"));
-            Assert.That(spring.Appearance, Is.EqualTo("spring"));
-            Assert.That(spring.CanTravelOnline, Is.True);
-            Assert.That(CurrentMapCatalog.FindForOnline(8u), Is.SameAs(spring));
-            Assert.That(CurrentMapCatalog.FindForOnline("yunxiao-palace"), Is.SameAs(spring));
-
-            var midAutumn = spring.ForAppearance("mid-autumn");
-            Assert.That(midAutumn, Is.Not.Null);
-            Assert.That(midAutumn.CanTravelOnline, Is.True);
-            Assert.That(spring.SharesNavigationWith(midAutumn), Is.True);
-            Assert.That(spring.ForAppearance("normal"), Is.Null);
-            Assert.That(spring.Spawn.x, Is.EqualTo(80f).Within(0.001f));
-            Assert.That(spring.Spawn.y, Is.EqualTo(0f));
-            Assert.That(spring.Spawn.z, Is.EqualTo(73f).Within(0.001f));
-            Assert.That(spring.WorldRect, Is.EqualTo(new Rect(0f, 0f, 192f, 192f)));
-            Assert.That(spring.EffectiveWorldRect, Is.EqualTo(new Rect(0f, 0f, 192f, 192f)));
-
-            var navigation = spring.CreateNavigation();
-            var destinations = new[]
-            {
-                new Vector3(20f, 0f, 6f),          // 西南入山石道
-                new Vector3(33.25f, 0f, 24f),      // 西南山门门洞
-                new Vector3(57.5f, 0f, 93.5f),     // 练功场中庭
-                new Vector3(37.5f, 0f, 117f),      // 练功房后露台
-                new Vector3(51f, 0f, 149.75f),     // 荷池拱桥
-                new Vector3(33f, 0f, 147.75f),     // 荷亭前露台
-                new Vector3(96f, 0f, 152.25f),     // 上跨崖桥
-                new Vector3(159f, 0f, 151f),       // 主殿东前场
-                new Vector3(158.25f, 0f, 109.75f), // 钟亭前平台
-                new Vector3(108f, 0f, 77.75f),     // 下跨崖桥
-                new Vector3(145f, 0f, 54f),        // 东南工坊庭院
-            };
-            foreach (var target in destinations)
-            {
-                var path = navigation.FindPath(spring.Spawn, target);
-                Assert.That(path.Count, Is.GreaterThanOrEqualTo(2), "Path missing to " + target);
-                Assert.That(Vector3.Distance(path[path.Count - 1], target), Is.LessThan(2f), "Path did not reach " + target);
-            }
-            // 战鼓、木人桩、荷花池水面、云海悬崖、主殿铜香炉、双节主殿侧边装饰、大钟亭内与工坊木箱均应阻挡。
-            Assert.That(navigation.IsWalkable(new Vector3(42f, 0f, 94.5f)), Is.False);
-            Assert.That(navigation.IsWalkable(new Vector3(63f, 0f, 99f)), Is.False);
-            Assert.That(navigation.IsWalkable(new Vector3(62f, 0f, 150f)), Is.False);
-            Assert.That(navigation.IsWalkable(new Vector3(100f, 0f, 104.5f)), Is.False);
-            Assert.That(navigation.IsWalkable(new Vector3(147.5f, 0f, 153f)), Is.False);
-            Assert.That(navigation.IsWalkable(new Vector3(169f, 0f, 156f)), Is.False);
-            Assert.That(navigation.IsWalkable(new Vector3(168.5f, 0f, 113f)), Is.False);
-            Assert.That(navigation.IsWalkable(new Vector3(169.5f, 0f, 51f)), Is.False);
-            Assert.That(navigation.IsWalkable(new Vector3(222.5f, 0f, 58.5f)), Is.False);
-
-            foreach (var appearance in new[] { spring, midAutumn })
-            {
-                var layout = appearance.LoadTexture();
-                Assert.That(layout.width, Is.EqualTo(6144));
-                Assert.That(layout.height, Is.EqualTo(6144));
-                Assert.That(layout.mipmapCount, Is.EqualTo(1));
-                foreach (var tileId in new[] { "r01_c01", "r01_c06", "r06_c01", "r06_c06" })
                 {
                     var tile = Resources.Load<Texture2D>(appearance.ResourceFolder + "tiles/" + tileId);
                     Assert.That(tile, Is.Not.Null);
@@ -766,10 +648,6 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
                     lw: 3072, lh: 3584, cornerTile: "r14_c12", tilePx: 1024,
                     walk: new[] { new Vector3(55.25f, 0f, 55.25f), new Vector3(32.25f, 0f, 45.25f), new Vector3(62.25f, 0f, 42.25f), new Vector3(124.25f, 0f, 48.25f), new Vector3(174.25f, 0f, 30.25f), new Vector3(166.25f, 0f, 150.25f), new Vector3(184.25f, 0f, 166.25f), new Vector3(105.25f, 0f, 138.25f), new Vector3(134.25f, 0f, 204.25f), new Vector3(124.25f, 0f, 232.25f), new Vector3(56.25f, 0f, 198.25f) },
                     block: new[] { new Vector3(54.25f, 0f, 222.25f), new Vector3(84.25f, 0f, 204.25f), new Vector3(136.25f, 0f, 196.25f), new Vector3(150.25f, 0f, 160.25f), new Vector3(34.25f, 0f, 136.25f), new Vector3(142.25f, 0f, 90.25f), new Vector3(148.25f, 0f, 48.25f), new Vector3(24.25f, 0f, 24.25f), new Vector3(196.25f, 0f, 120.25f), new Vector3(100.25f, 0f, 0.25f) }),
-                (id: 26u, key: "yunqi-island", name: "云栖仙岛", rev: "yunqi-island-hd8x-20261127", alpha: false,
-                    lw: 4608, lh: 4096, cornerTile: "r08_c09", tilePx: 1024,
-                    walk: new[] { new Vector3(148.125f, 0f, 177.25f), new Vector3(63.75f, 0f, 206.3125f), new Vector3(52.5f, 0f, 229.125f), new Vector3(70.0f, 0f, 56.625f), new Vector3(202.65625f, 0f, 229.4375f), new Vector3(244.0625f, 0f, 246.0f), new Vector3(254.6875f, 0f, 204.4375f), new Vector3(234.0625f, 0f, 150.375f), new Vector3(200.3125f, 0f, 97.09375f), new Vector3(241.875f, 0f, 70.6875f) },
-                    block: new[] { new Vector3(65.625f, 0f, 171.625f), new Vector3(127.5f, 0f, 179.125f), new Vector3(253.4375f, 0f, 193.65625f), new Vector3(262.5f, 0f, 67.875f), new Vector3(285.625f, 0f, 143.5f), new Vector3(140.625f, 0f, 15.375f) }),
                 (id: 1u, key: "main", name: "归元城", rev: "rebuild-20261204-hd4x-pure-q", alpha: false,
                     lw: 8192, lh: 4096, cornerTile: "r10_c20", tilePx: 2048,
                     walk: new[] { new Vector3(35f, 0f, 132.5f), new Vector3(40f, 0f, 103.75f), new Vector3(208f, 0f, 96f), new Vector3(273.75f, 0f, 140.625f), new Vector3(65f, 0f, 70.625f), new Vector3(240f, 0f, 28f), new Vector3(266f, 0f, 21f), new Vector3(131f, 0f, 11f), new Vector3(29f, 0f, 20f) },
@@ -786,10 +664,6 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
                     lw: 2560, lh: 1536, cornerTile: "r06_c10", tilePx: 1024,
                     walk: new[] { new Vector3(80f, 0f, 86f), new Vector3(40f, 0f, 74f), new Vector3(127f, 0f, 72f), new Vector3(80f, 0f, 50f), new Vector3(112f, 0f, 40f), new Vector3(80f, 0f, 26f), new Vector3(64f, 0f, 19f), new Vector3(18f, 0f, 8f) },
                     block: new[] { new Vector3(20f, 0f, 84f), new Vector3(80f, 0f, 64f), new Vector3(104f, 0f, 60f), new Vector3(80f, 0f, 40f), new Vector3(96f, 0f, 38f), new Vector3(128f, 0f, 10f), new Vector3(4f, 0f, 48f), new Vector3(156f, 0f, 48f) }),
-                (id: 11005u, key: "map11005", name: "回潮埠", rev: "pc11005-full-density-20261204-v001", alpha: false,
-                    lw: 2560, lh: 1792, cornerTile: "r07_c10", tilePx: 2048,
-                    walk: new[] { new Vector3(39.9547f, 0f, 80.9815f), new Vector3(80.4547f, 0f, 133.9815f), new Vector3(167.4547f, 0f, 148.4815f), new Vector3(163.4547f, 0f, 80.9815f), new Vector3(150.4547f, 0f, 35.9815f), new Vector3(271.9547f, 0f, 151.9815f), new Vector3(258.4547f, 0f, 55.9815f), new Vector3(258.9547f, 0f, 42.9815f) },
-                    block: new[] { new Vector3(146.4547f, 0f, 189.9815f), new Vector3(169.9547f, 0f, 23.4815f), new Vector3(166.4547f, 0f, 119.9815f), new Vector3(316.4547f, 0f, 119.9815f) }),
                 (id: 24000u, key: "map24000", name: "地图 24000", rev: "festival24000hd4xnf1s499m496", alpha: false,
                     lw: 2048, lh: 2048, cornerTile: "r07_c07", tilePx: 2048,
                     walk: new[] { new Vector3(-63.25f, 0f, 60.5f), new Vector3(-38.5f, 0f, 37.125f), new Vector3(12.375f, 0f, 11f), new Vector3(4.125f, 0f, -19.25f), new Vector3(22f, 0f, -50.875f), new Vector3(0f, 0f, -64.625f) },
@@ -834,10 +708,6 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
                     lw: 3072, lh: 2560, cornerTile: "r05_c06", tilePx: 1024,
                     walk: new[] { new Vector3(79.25f, 0f, 148.75f), new Vector3(15.25f, 0f, 12.75f), new Vector3(183.25f, 0f, 42.75f), new Vector3(95.25f, 0f, 54.75f), new Vector3(165.25f, 0f, 128.75f), new Vector3(27.25f, 0f, 92.75f) },
                     block: new[] { new Vector3(1.25f, 0f, 158.75f), new Vector3(189.25f, 0f, 2.75f), new Vector3(161.25f, 0f, 158.75f), new Vector3(29.25f, 0f, 2.75f), new Vector3(109.25f, 0f, 68.75f), new Vector3(81.25f, 0f, 150.75f) }),
-                (id: 8001u, key: "map08001", name: "地图 08001", rev: "pc08001-hd4x-20261124-v001", alpha: true,
-                    lw: 3584, lh: 2560, cornerTile: "r05_c07", tilePx: 1024,
-                    walk: new[] { new Vector3(105.25f, 0f, 104.75f), new Vector3(177.25f, 0f, 60.75f), new Vector3(105.25f, 0f, 22.75f), new Vector3(39.25f, 0f, 60.75f), new Vector3(129.25f, 0f, 64.75f), new Vector3(81.25f, 0f, 58.75f) },
-                    block: new[] { new Vector3(1.25f, 0f, 158.75f), new Vector3(221.25f, 0f, 2.75f), new Vector3(167.25f, 0f, 158.75f), new Vector3(55.25f, 0f, 2.75f), new Vector3(85.25f, 0f, 98.75f), new Vector3(221.25f, 0f, 90.75f) }),
                 (id: 33009u, key: "map33009", name: "地图 33009", rev: "pc33009-festivals-20261123-v001", alpha: true,
                     lw: 2560, lh: 2048, cornerTile: "r04_c05", tilePx: 1024,
                     walk: new[] { new Vector3(71.25f, 0f, 120.75f), new Vector3(133.25f, 0f, 40.75f), new Vector3(19.25f, 0f, 46.75f), new Vector3(135.25f, 0f, 106.75f), new Vector3(77.25f, 0f, 60.75f), new Vector3(25.25f, 0f, 104.75f) },
@@ -854,10 +724,6 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
                     lw: 2304, lh: 1792, cornerTile: "r07_c09", tilePx: 2048,
                     walk: new[] { new Vector3(62.25f, 0f, 45.75f), new Vector3(85.25f, 0f, 85.75f), new Vector3(38.25f, 0f, 148.75f), new Vector3(72.25f, 0f, 144.75f), new Vector3(118.25f, 0f, 199.75f), new Vector3(173.25f, 0f, 190.75f), new Vector3(187.25f, 0f, 166.75f), new Vector3(208.25f, 0f, 125.75f), new Vector3(251.25f, 0f, 105.75f), new Vector3(185.25f, 0f, 51.75f), new Vector3(233.25f, 0f, 47.75f), new Vector3(136.25f, 0f, 31.75f) },
                     block: new[] { new Vector3(45.25f, 0f, 201.75f), new Vector3(140.25f, 0f, 211.75f), new Vector3(36.25f, 0f, 123.75f), new Vector3(120.25f, 0f, 80.75f), new Vector3(192.25f, 0f, 118.75f), new Vector3(66.25f, 0f, 165.75f), new Vector3(175.25f, 0f, 205.75f), new Vector3(195.25f, 0f, 78.75f), new Vector3(145.25f, 0f, 118.75f), new Vector3(276.25f, 0f, 123.75f), new Vector3(130.25f, 0f, 1.75f) }),
-                (id: 32u, key: "luting-ferry", name: "鹭汀渡", rev: "luting-ferry-v003-20261204", alpha: false,
-                    lw: 2048, lh: 1280, cornerTile: "r05_c08", tilePx: 1024,
-                    walk: new[] { new Vector3(12.375f, 0f, 45.6875f), new Vector3(21.75f, 0f, 26.625f), new Vector3(32.375f, 0f, 32.625f), new Vector3(44.125f, 0f, 38.875f), new Vector3(53.25f, 0f, 46.8125f), new Vector3(67.5f, 0f, 53.25f), new Vector3(80.3125f, 0f, 56.375f), new Vector3(83.125f, 0f, 57.125f), new Vector3(84.375f, 0f, 63.9375f), new Vector3(110f, 0f, 50.4375f), new Vector3(115.3125f, 0f, 74f), new Vector3(50.5f, 0f, 60.2875f), new Vector3(60.375f, 0f, 58.66625f) },
-                    block: new[] { new Vector3(59.9375f, 0f, 37.9375f), new Vector3(33.8125f, 0f, 61.25f), new Vector3(82.25f, 0f, 30.9375f), new Vector3(103.75f, 0f, 23.6875f), new Vector3(19.5625f, 0f, 31.625f), new Vector3(87.625f, 0f, 67.25f), new Vector3(82.6875f, 0f, 59.8125f), new Vector3(55.0625f, 0f, 54.5725f), new Vector3(124f, 0f, 45f), new Vector3(60f, 0f, 6f) }),
                 (id: 33u, key: "chitao-market", name: "赤陶集", rev: "chitao-market-hd4x-20261204", alpha: true,
                     lw: 2560, lh: 2048, cornerTile: "r08_c10", tilePx: 1024,
                     walk: new[] { new Vector3(23.3125f, 0f, 50.828125f), new Vector3(30.65625f, 0f, 79.71875f), new Vector3(36.46875f, 0f, 98.578125f), new Vector3(73.546875f, 0f, 107.171875f), new Vector3(92.203125f, 0f, 98.265625f), new Vector3(128.875f, 0f, 87.1875f), new Vector3(130.3125f, 0f, 54.140625f), new Vector3(114.15625f, 0f, 57.765625f), new Vector3(76.140625f, 0f, 61.90625f), new Vector3(72.203125f, 0f, 28.140625f) },
@@ -1085,60 +951,6 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
                     Assert.That(tile.mipmapCount, Is.EqualTo(1));
                 }
             }
-        }
-
-        [Test]
-        public void InstalledGuidengMarketSharesNavigationAcrossFestivalsAndCoversBridgeStreetsAndAlley()
-        {
-            var spring = CurrentMapCatalog.Find(9u);
-            Assert.That(spring, Is.Not.Null);
-            Assert.That(spring.Key, Is.EqualTo("guideng-market"));
-            Assert.That(spring.Name, Is.EqualTo("桂灯集"));
-            Assert.That(spring.Revision, Is.EqualTo("guideng-market-20261128-v001"));
-            Assert.That(spring.Appearance, Is.EqualTo("spring"));
-            Assert.That(spring.CanTravelOnline, Is.True);
-            Assert.That(CurrentMapCatalog.Find("guideng-market"), Is.SameAs(spring));
-            Assert.That(CurrentMapCatalog.FindForOnline(9u), Is.SameAs(spring));
-            Assert.That(CurrentMapCatalog.FindForOnline("guideng-market"), Is.SameAs(spring));
-
-            var midAutumn = spring.ForAppearance("mid-autumn");
-            Assert.That(midAutumn, Is.Not.Null);
-            Assert.That(midAutumn.CanTravelOnline, Is.True);
-            Assert.That(spring.SharesNavigationWith(midAutumn), Is.True);
-            Assert.That(spring.ForAppearance("normal"), Is.Null);
-            Assert.That(spring.Spawn, Is.EqualTo(new Vector3(85.15625f, 0f, 62.96875f)));
-            Assert.That(spring.WorldRect, Is.EqualTo(new Rect(0f, 0f, 160f, 120f)));
-            Assert.That(spring.EffectiveWorldRect, Is.EqualTo(new Rect(0f, 13.3203125f, 160f, 106.6796875f)));
-
-            var navigation = spring.CreateNavigation();
-            var destinations = new[]
-            {
-                new Vector3(10.3515625f, 0f, 24.8828125f), // 西南石桥桥面
-                new Vector3(57.03125f, 0f, 54.9609375f),   // 丝绸铺门前
-                new Vector3(84.765625f, 0f, 98.90625f),    // 北巷民居庭院
-                new Vector3(115.625f, 0f, 73.7109375f),    // 茶楼门前街道
-                new Vector3(150.0f, 0f, 102.03125f),       // 东北木牌坊入口
-                new Vector3(71.09375f, 0f, 18.828125f),    // 陶铺南街
-                new Vector3(127.34375f, 0f, 32.890625f),   // 糕点铺南侧广场
-            };
-            foreach (var target in destinations)
-            {
-                var path = navigation.FindPath(spring.Spawn, target);
-                Assert.That(path.Count, Is.GreaterThanOrEqualTo(2), "Path missing to " + target);
-                Assert.That(Vector3.Distance(path[path.Count - 1], target), Is.LessThan(1.5f), "Path did not reach " + target);
-            }
-
-            var blocked = new[]
-            {
-                new Vector3(111.71875f, 0f, 41.484375f),   // 糕点铺门前木推车
-                new Vector3(111.71875f, 0f, 86.40625f),    // 茶楼双节装饰内部
-                new Vector3(125.0f, 0f, 46.5625f),         // 糕点铺柜台双节编辑区
-                new Vector3(17.96875f, 0f, 26.25f),        // 西南石桥东南护栏
-                new Vector3(87.5f, 0f, 84.0625f),          // 中央桂花树干
-                new Vector3(80.0f, 0f, 6.71875f),          // 底部 341px 填充区
-            };
-            foreach (var point in blocked)
-                Assert.That(navigation.IsWalkable(point), Is.False, "Expected blocked: " + point);
         }
 
         [Test]
@@ -1415,7 +1227,7 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
         [TestCase("main", 1u)]
         [TestCase("island", 2u)]
         [TestCase("village", 3u)]
-        [TestCase("biyuan-water-palace", 5u)]
+        [TestCase("qinglan-town", 4u)]
         public void DeliveredMapBuildsMatchingTextureNavigationAndNoLegacyLayers(string key, uint scene)
         {
             var definition = CurrentMapCatalog.FindForOnline(key);
@@ -1468,11 +1280,11 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
         [TestCase("main", true)]
         [TestCase("island", true)]
         [TestCase("village", true)]
-        [TestCase("biyuan-water-palace", true)]
+        [TestCase("qinglan-town", true)]
         [TestCase("main", false)]
         [TestCase("island", false)]
         [TestCase("village", false)]
-        [TestCase("biyuan-water-palace", false)]
+        [TestCase("qinglan-town", false)]
         public void FarOffMapServerCorrectionRecoversToThisMapsWalkableSpawn(string key, bool explicitSpawn)
         {
             var definition = CurrentMapCatalog.FindForOnline(key);
@@ -1505,7 +1317,7 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
             {
                 runtime.Initialize(null, null, null, null);
                 GameObject previous = null;
-                foreach (uint scene in new[] { 1u, 2u, 3u, 4u, 5u, 6u, 18000u, 20000u, 1u })
+                foreach (uint scene in new[] { 1u, 2u, 3u, 4u, 6u, 18000u, 20000u, 1u })
                 {
                     Invoke(runtime, "HandleLocalPlayerChanged", (object)null);
                     Invoke(runtime, "EnterScene", scene);
@@ -1541,7 +1353,6 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
         [TestCase(27u)]
         [TestCase(31u)]
         [TestCase(33u)]
-        [TestCase(8001u)]
         [TestCase(8100u)]
         [TestCase(8200u)]
         [TestCase(10100u)]

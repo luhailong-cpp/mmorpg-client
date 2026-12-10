@@ -351,7 +351,7 @@
           "x": 0,
           "y": 0,
           "width": 0,
-          "height": 0
+          "height": 1024
         },
         "effectivePixels": 0,
         "paddingPixels": 1048576
@@ -577,9 +577,9 @@
         "operation": "lossless-1024-slice-from-10400x7776-hd4x-v004-master",
         "sourcePixelRect": {
           "x": 0,
-          "y": 0,
+          "y": 1024,
           "width": 0,
-          "height": 0
+          "height": 1024
         },
         "effectivePixels": 0,
         "paddingPixels": 1048576
@@ -805,9 +805,9 @@
         "operation": "lossless-1024-slice-from-10400x7776-hd4x-v004-master",
         "sourcePixelRect": {
           "x": 0,
-          "y": 0,
+          "y": 2048,
           "width": 0,
-          "height": 0
+          "height": 1024
         },
         "effectivePixels": 0,
         "paddingPixels": 1048576
@@ -1033,9 +1033,9 @@
         "operation": "lossless-1024-slice-from-10400x7776-hd4x-v004-master",
         "sourcePixelRect": {
           "x": 0,
-          "y": 0,
+          "y": 3072,
           "width": 0,
-          "height": 0
+          "height": 1024
         },
         "effectivePixels": 0,
         "paddingPixels": 1048576
@@ -1261,9 +1261,9 @@
         "operation": "lossless-1024-slice-from-10400x7776-hd4x-v004-master",
         "sourcePixelRect": {
           "x": 0,
-          "y": 0,
+          "y": 4096,
           "width": 0,
-          "height": 0
+          "height": 1024
         },
         "effectivePixels": 0,
         "paddingPixels": 1048576
@@ -1489,9 +1489,9 @@
         "operation": "lossless-1024-slice-from-10400x7776-hd4x-v004-master",
         "sourcePixelRect": {
           "x": 0,
-          "y": 0,
+          "y": 5120,
           "width": 0,
-          "height": 0
+          "height": 1024
         },
         "effectivePixels": 0,
         "paddingPixels": 1048576
@@ -1717,9 +1717,9 @@
         "operation": "lossless-1024-slice-from-10400x7776-hd4x-v004-master",
         "sourcePixelRect": {
           "x": 0,
-          "y": 0,
+          "y": 6144,
           "width": 0,
-          "height": 0
+          "height": 1024
         },
         "effectivePixels": 0,
         "paddingPixels": 1048576
@@ -1945,9 +1945,9 @@
         "operation": "lossless-1024-slice-from-10400x7776-hd4x-v004-master",
         "sourcePixelRect": {
           "x": 0,
-          "y": 0,
+          "y": 7168,
           "width": 0,
-          "height": 0
+          "height": 608
         },
         "effectivePixels": 0,
         "paddingPixels": 1048576

@@ -50,6 +50,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             _root.gameObject.AddComponent<MmorpgClient.World.Tianyong.GameplayInputBlocker>();
             _frame = QdaoUguiFactory.CreateCenteredRect("EquipmentComposition", _root, Width, Height);
             _frame.gameObject.AddComponent<EquipmentUiFit>();
+            Tweening.UiInteractiveFeedback.AttachPopupReveal(_frame);
             _surface = QdaoUguiFactory.CreateStretch("EquipmentSurface", _frame, Vector4.zero);
             _surfaceInput = _surface.gameObject.AddComponent<CanvasGroup>();
             Panel(_surface, "EquipmentPaper", 0, 0, Width, Height, true);

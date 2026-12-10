@@ -803,7 +803,7 @@ namespace MmorpgClient.Game.Guild
             1 => UiText.Get(UiTextIds.GAME_GUILD_0250),
             2 => UiText.Get(UiTextIds.GAME_GUILD_0251),
             3 => UiText.Get(UiTextIds.GAME_GUILD_0252),
-            5 => UiText.Get(UiTextIds.GAME_GUILD_0253),
+            4 => UiText.Get(UiTextIds.GAME_GUILD_0253),
             _ => sceneConfigId == 0 ? UiText.Get(UiTextIds.GAME_GUILD_0254) : UiText.Get(UiTextIds.GAME_GUILD_0255) + sceneConfigId.ToString(CultureInfo.InvariantCulture),
         };
 

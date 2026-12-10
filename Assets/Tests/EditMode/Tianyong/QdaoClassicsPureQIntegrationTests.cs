@@ -396,10 +396,225 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
                 Assert.That(portrait.texture.height, Is.EqualTo(1024), petId);
             }
 
-            // 确认已下线的非人形 07-cangzhanglin (tableId=12, modelId=1012) 无缝映射至 27-jade-qilin
-            var remapped = QdaoPetCatalog.Resolve(12u, 1012u);
-            Assert.That(remapped, Is.Not.Null);
-            Assert.That(remapped.id, Is.EqualTo("27-jade-qilin"));
+            // P0：确认 07-cangzhanglin 苍嶂麟 (tableId=12, modelId=1012) 已恢复独立四足 2D 骨骼映射（不再借用 27-jade-qilin）
+            var cangzhanglin = QdaoPetCatalog.Resolve(12u, 1012u);
+            Assert.That(cangzhanglin, Is.Not.Null);
+            Assert.That(cangzhanglin.id, Is.EqualTo("07-cangzhanglin"));
+            Assert.That(Qdao2DSkeletalRigCatalog.HasPetRig("07-cangzhanglin"), Is.True);
+            var cangPrefab = Qdao2DSkeletalRigCatalog.TryLoadPetPrefab("07-cangzhanglin");
+            Assert.That(cangPrefab, Is.Not.Null, "Missing 07-cangzhanglin 2DRig prefab");
+            var cangCtrl = cangPrefab.GetComponent<Qdao2DSkeletalActorController>();
+            Assert.That(cangCtrl?.RigAnimator?.runtimeAnimatorController, Is.Not.Null, "07-cangzhanglin AnimatorController");
+            var cangClips = cangCtrl.RigAnimator.runtimeAnimatorController.animationClips.Select(c => c.name).ToArray();
+            Assert.That(cangClips.Length, Is.EqualTo(5), "07-cangzhanglin must have 5 clips (idle/run/attack/cast/hit)");
+            Assert.That(cangClips.Any(n => n.EndsWith("_run_30fps")), Is.True, "07-cangzhanglin must include 30fps run clip");
+            var cangPortrait = QdaoPetCatalog.LoadPortrait("07-cangzhanglin");
+            Assert.That(cangPortrait, Is.Not.Null, "Missing 07-cangzhanglin portrait");
+            Assert.That(cangPortrait.texture.width, Is.EqualTo(1024));
+            Assert.That(cangPortrait.texture.height, Is.EqualTo(1024));
+        }
+
+        [Test]
+        public void P1BattleLegacyMonsters_All8Have30fps2DRigs_AndAll63MonsterTableIdsMapWithoutSilhouettes()
+        {
+            var legacyMonsters = Qdao2DSkeletalRigCatalog.BattleLegacyMonsterRigIds;
+            Assert.That(legacyMonsters.Length, Is.EqualTo(8));
+            foreach (var monId in legacyMonsters)
+            {
+                Assert.That(Qdao2DSkeletalRigCatalog.HasMonsterRig(monId), Is.True, monId);
+                var prefab = Qdao2DSkeletalRigCatalog.TryLoadMonsterPrefab(monId);
+                Assert.That(prefab, Is.Not.Null, "Missing P1 battle monster 2DRig prefab: " + monId);
+                var ctrl = prefab.GetComponent<Qdao2DSkeletalActorController>();
+                Assert.That(ctrl?.RigAnimator?.runtimeAnimatorController, Is.Not.Null, monId);
+                var clips = ctrl.RigAnimator.runtimeAnimatorController.animationClips.Select(c => c.name).ToArray();
+                Assert.That(clips.Length, Is.EqualTo(5), "Battle legacy monster must have 5 clips: " + monId);
+                Assert.That(clips.Any(n => n.EndsWith("_run_30fps")), Is.True, "Battle legacy monster must have 30fps run clip: " + monId);
+                var portraitTex = Resources.Load<Texture2D>(Qdao2DSkeletalRigCatalog.MonsterPortraitResourcePath(monId));
+                Assert.That(portraitTex, Is.Not.Null, "Missing P1 battle monster portrait: " + monId);
+                Assert.That(portraitTex.width, Is.EqualTo(1024), monId);
+                Assert.That(portraitTex.height, Is.EqualTo(1024), monId);
+            }
+
+            // 校验 monster.json 全部 63 行表 ID 均已映射至有效 30fps 2D 骨骼怪物（1..6 & 109..110 为专属一对一）
+            uint[] all63MonsterIds =
+            {
+                1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16,
+                101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116,
+                201, 202, 203, 204, 205, 206, 207, 208, 209,
+                211, 212, 213, 214, 215, 216, 217, 218, 219,
+                301, 302, 303, 304,
+                311, 312, 313, 314, 315, 316,
+                321, 322, 323,
+            };
+            Assert.That(all63MonsterIds.Length, Is.EqualTo(63));
+            Assert.That(Qdao2DSkeletalRigCatalog.MappedMonsterTableIds.Count, Is.EqualTo(63));
+            Assert.That(Qdao2DSkeletalRigCatalog.TryResolveMonsterRigId(1u, out var r1) ? r1 : null, Is.EqualTo("bm01_wild_wolf"));
+            Assert.That(Qdao2DSkeletalRigCatalog.TryResolveMonsterRigId(2u, out var r2) ? r2 : null, Is.EqualTo("bm02_mountain_imp"));
+            Assert.That(Qdao2DSkeletalRigCatalog.TryResolveMonsterRigId(3u, out var r3) ? r3 : null, Is.EqualTo("bm03_fox_demon"));
+            Assert.That(Qdao2DSkeletalRigCatalog.TryResolveMonsterRigId(4u, out var r4) ? r4 : null, Is.EqualTo("bm04_stone_golem"));
+            Assert.That(Qdao2DSkeletalRigCatalog.TryResolveMonsterRigId(5u, out var r5) ? r5 : null, Is.EqualTo("bm05_serpent_demon"));
+            Assert.That(Qdao2DSkeletalRigCatalog.TryResolveMonsterRigId(6u, out var r6) ? r6 : null, Is.EqualTo("bm06_mountain_bandit"));
+            Assert.That(Qdao2DSkeletalRigCatalog.TryResolveMonsterRigId(109u, out var r109) ? r109 : null, Is.EqualTo("bm109_vanguard_pojun"));
+            Assert.That(Qdao2DSkeletalRigCatalog.TryResolveMonsterRigId(110u, out var r110) ? r110 : null, Is.EqualTo("bm110_drummer_guzao"));
+
+            foreach (var monsterTableId in all63MonsterIds)
+            {
+                Assert.That(Qdao2DSkeletalRigCatalog.TryResolveMonsterRigId(monsterTableId, out var rigId), Is.True, $"MonsterTableId {monsterTableId} missing 2DRig mapping");
+                Assert.That(Qdao2DSkeletalRigCatalog.TryLoadMonsterPrefab(rigId), Is.Not.Null, $"MonsterTableId {monsterTableId} -> {rigId} prefab missing");
+            }
+        }
+
+        [Test]
+        public void P2LegacyRemaining13Heroes_AllHave30fps2DRigsAnd1024Portraits()
+        {
+            var p2Heroes = Qdao2DSkeletalRigCatalog.LegacyRemainingCharacterIds;
+            Assert.That(p2Heroes.Length, Is.EqualTo(13), "8 remaining OriginalEntries + 5 SocialV1 Entries");
+            foreach (var id in p2Heroes)
+            {
+                Assert.That(Qdao2DSkeletalRigCatalog.IsPureSkeletalCharacter(id), Is.True, id);
+                Assert.That(Qdao2DSkeletalRigCatalog.IsLegacyRemainingCharacter(id), Is.True, id);
+                Assert.That(QdaoCharacterCatalog.Find(id), Is.Not.Null, id);
+
+                var prefab = Qdao2DSkeletalRigCatalog.TryLoadPrefab(id);
+                Assert.That(prefab, Is.Not.Null, "Missing P2 legacy hero 2DRig prefab: " + id);
+                var ctrl = prefab.GetComponent<Qdao2DSkeletalActorController>();
+                Assert.That(ctrl?.RigAnimator?.runtimeAnimatorController, Is.Not.Null, id);
+                var clips = ctrl.RigAnimator.runtimeAnimatorController.animationClips.Select(c => c.name).ToArray();
+                Assert.That(clips.Length, Is.EqualTo(5), "P2 legacy hero must have 5 30fps clips: " + id);
+                Assert.That(clips.Any(n => n.EndsWith("_run_30fps")), Is.True, "P2 legacy hero must include 30fps run clip: " + id);
+
+                var portrait = QdaoCharacterCatalog.LoadPortrait(id);
+                Assert.That(portrait, Is.Not.Null, "Missing P2 legacy hero portrait: " + id);
+                Assert.That(portrait.texture.width, Is.EqualTo(1024), id);
+                Assert.That(portrait.texture.height, Is.EqualTo(1024), id);
+            }
+        }
+
+        [Test]
+        public void P3Style6PainterlyEcosystem_8Pets_8Monsters_6Mounts_8Npcs_AllReady()
+        {
+            Assert.That(Qdao2DSkeletalRigCatalog.Style6PainterlyPetRigIds.Length, Is.EqualTo(8));
+            foreach (var petId in Qdao2DSkeletalRigCatalog.Style6PainterlyPetRigIds)
+            {
+                Assert.That(Qdao2DSkeletalRigCatalog.HasPetRig(petId), Is.True, petId);
+                var prefab = Qdao2DSkeletalRigCatalog.TryLoadPetPrefab(petId);
+                Assert.That(prefab, Is.Not.Null, "Missing Style 6 pet prefab: " + petId);
+                var ctrl = prefab.GetComponent<Qdao2DSkeletalActorController>();
+                Assert.That(ctrl?.RigAnimator?.runtimeAnimatorController, Is.Not.Null, petId);
+                var clips = ctrl.RigAnimator.runtimeAnimatorController.animationClips.Select(c => c.name).ToArray();
+                Assert.That(clips.Length, Is.EqualTo(5), "Style 6 pet must have 5 clips: " + petId);
+                Assert.That(clips.Any(n => n.EndsWith("_run_30fps")), Is.True, petId);
+                var port = Resources.Load<Texture2D>(Qdao2DSkeletalRigCatalog.PetPortraitResourcePath(petId));
+                Assert.That(port, Is.Not.Null, "Missing Style 6 pet portrait: " + petId);
+                Assert.That(port.width, Is.EqualTo(1024), petId);
+                Assert.That(port.height, Is.EqualTo(1024), petId);
+            }
+
+            Assert.That(Qdao2DSkeletalRigCatalog.Style6PainterlyMonsterRigIds.Length, Is.EqualTo(8));
+            foreach (var monId in Qdao2DSkeletalRigCatalog.Style6PainterlyMonsterRigIds)
+            {
+                Assert.That(Qdao2DSkeletalRigCatalog.HasMonsterRig(monId), Is.True, monId);
+                var prefab = Qdao2DSkeletalRigCatalog.TryLoadMonsterPrefab(monId);
+                Assert.That(prefab, Is.Not.Null, "Missing Style 6 monster prefab: " + monId);
+                var ctrl = prefab.GetComponent<Qdao2DSkeletalActorController>();
+                Assert.That(ctrl?.RigAnimator?.runtimeAnimatorController, Is.Not.Null, monId);
+                var clips = ctrl.RigAnimator.runtimeAnimatorController.animationClips.Select(c => c.name).ToArray();
+                Assert.That(clips.Length, Is.EqualTo(5), "Style 6 monster must have 5 clips: " + monId);
+                Assert.That(clips.Any(n => n.EndsWith("_run_30fps")), Is.True, monId);
+                var port = Resources.Load<Texture2D>(Qdao2DSkeletalRigCatalog.MonsterPortraitResourcePath(monId));
+                Assert.That(port, Is.Not.Null, "Missing Style 6 monster portrait: " + monId);
+                Assert.That(port.width, Is.EqualTo(1024), monId);
+                Assert.That(port.height, Is.EqualTo(1024), monId);
+            }
+
+            Assert.That(Qdao2DSkeletalRigCatalog.Style6MountRigIds.Length, Is.EqualTo(6));
+            foreach (var mountId in Qdao2DSkeletalRigCatalog.Style6MountRigIds)
+            {
+                Assert.That(Qdao2DSkeletalRigCatalog.HasMountRig(mountId), Is.True, mountId);
+                var prefab = Qdao2DSkeletalRigCatalog.TryLoadMountPrefab(mountId);
+                Assert.That(prefab, Is.Not.Null, "Missing Style 6 mount prefab: " + mountId);
+                var rigCtrl = prefab.GetComponent<Qdao2DSkeletalActorController>();
+                var mountCtrl = prefab.GetComponent<Qdao2DMountController>();
+                Assert.That(rigCtrl?.RigAnimator?.runtimeAnimatorController, Is.Not.Null, mountId);
+                Assert.That(mountCtrl?.SeatAnchor, Is.Not.Null, "Missing Bone_Seat on Style 6 mount: " + mountId);
+                var clips = rigCtrl.RigAnimator.runtimeAnimatorController.animationClips.Select(c => c.name).ToArray();
+                Assert.That(clips.Length, Is.EqualTo(2), "Style 6 mount must have 2 clips (idle+run): " + mountId);
+                Assert.That(clips.Any(n => n.EndsWith("_idle_30fps")), Is.True, mountId);
+                Assert.That(clips.Any(n => n.EndsWith("_run_30fps")), Is.True, mountId);
+                var port = Resources.Load<Texture2D>(Qdao2DSkeletalRigCatalog.MountPortraitResourcePath(mountId));
+                Assert.That(port, Is.Not.Null, "Missing Style 6 mount portrait: " + mountId);
+                Assert.That(port.width, Is.EqualTo(1024), mountId);
+                Assert.That(port.height, Is.EqualTo(1024), mountId);
+            }
+
+            // 动态骑乘验证：青衣画师上 Style 6 绘卷云白驹
+            var playerGo = new GameObject("Style6MountTestPlayer");
+            try
+            {
+                Assert.That(QdaoBoySpriteAnimator.TryAttachSkeletalRig(playerGo, "pb_33_qingyi_huashi"), Is.True);
+                var anim = playerGo.GetComponent<QdaoBoySpriteAnimator>();
+                Assert.That(anim.TryMount("pb_mt01_cloud_pony"), Is.True);
+                Assert.That(anim.IsMounted, Is.True);
+                Assert.That(anim.ActiveMountId, Is.EqualTo("pb_mt01_cloud_pony"));
+                anim.Dismount();
+                Assert.That(anim.IsMounted, Is.False);
+            }
+            finally
+            {
+                Object.DestroyImmediate(playerGo);
+            }
+
+            Assert.That(Qdao2DSkeletalRigCatalog.Style6TianyongNpcIds.Length, Is.EqualTo(8));
+            foreach (var npcId in Qdao2DSkeletalRigCatalog.Style6TianyongNpcIds)
+            {
+                var tex = Resources.Load<Texture2D>($"World/Tianyong/Npcs/Sprites/{npcId}");
+                Assert.That(tex, Is.Not.Null, "Missing Style 6 City NPC sprite: " + npcId);
+            }
+        }
+
+        [Test]
+        public void P3Style5SoftPastelEcosystem_8Pets_8Monsters_8Npcs_AllReady()
+        {
+            Assert.That(Qdao2DSkeletalRigCatalog.Style5SoftPastelPetRigIds.Length, Is.EqualTo(8));
+            foreach (var petId in Qdao2DSkeletalRigCatalog.Style5SoftPastelPetRigIds)
+            {
+                Assert.That(Qdao2DSkeletalRigCatalog.HasPetRig(petId), Is.True, petId);
+                var prefab = Qdao2DSkeletalRigCatalog.TryLoadPetPrefab(petId);
+                Assert.That(prefab, Is.Not.Null, "Missing Style 5 pet prefab: " + petId);
+                var ctrl = prefab.GetComponent<Qdao2DSkeletalActorController>();
+                Assert.That(ctrl?.RigAnimator?.runtimeAnimatorController, Is.Not.Null, petId);
+                var clips = ctrl.RigAnimator.runtimeAnimatorController.animationClips.Select(c => c.name).ToArray();
+                Assert.That(clips.Length, Is.EqualTo(5), "Style 5 pet must have 5 clips: " + petId);
+                Assert.That(clips.Any(n => n.EndsWith("_run_30fps")), Is.True, petId);
+                var port = Resources.Load<Texture2D>(Qdao2DSkeletalRigCatalog.PetPortraitResourcePath(petId));
+                Assert.That(port, Is.Not.Null, "Missing Style 5 pet portrait: " + petId);
+                Assert.That(port.width, Is.EqualTo(1024), petId);
+                Assert.That(port.height, Is.EqualTo(1024), petId);
+            }
+
+            Assert.That(Qdao2DSkeletalRigCatalog.Style5SoftPastelMonsterRigIds.Length, Is.EqualTo(8));
+            foreach (var monId in Qdao2DSkeletalRigCatalog.Style5SoftPastelMonsterRigIds)
+            {
+                Assert.That(Qdao2DSkeletalRigCatalog.HasMonsterRig(monId), Is.True, monId);
+                var prefab = Qdao2DSkeletalRigCatalog.TryLoadMonsterPrefab(monId);
+                Assert.That(prefab, Is.Not.Null, "Missing Style 5 monster prefab: " + monId);
+                var ctrl = prefab.GetComponent<Qdao2DSkeletalActorController>();
+                Assert.That(ctrl?.RigAnimator?.runtimeAnimatorController, Is.Not.Null, monId);
+                var clips = ctrl.RigAnimator.runtimeAnimatorController.animationClips.Select(c => c.name).ToArray();
+                Assert.That(clips.Length, Is.EqualTo(5), "Style 5 monster must have 5 clips: " + monId);
+                Assert.That(clips.Any(n => n.EndsWith("_run_30fps")), Is.True, monId);
+                var port = Resources.Load<Texture2D>(Qdao2DSkeletalRigCatalog.MonsterPortraitResourcePath(monId));
+                Assert.That(port, Is.Not.Null, "Missing Style 5 monster portrait: " + monId);
+                Assert.That(port.width, Is.EqualTo(1024), monId);
+                Assert.That(port.height, Is.EqualTo(1024), monId);
+            }
+
+            Assert.That(Qdao2DSkeletalRigCatalog.Style5TianyongNpcIds.Length, Is.EqualTo(8));
+            foreach (var npcId in Qdao2DSkeletalRigCatalog.Style5TianyongNpcIds)
+            {
+                var tex = Resources.Load<Texture2D>($"World/Tianyong/Npcs/Sprites/{npcId}");
+                Assert.That(tex, Is.Not.Null, "Missing Style 5 City NPC sprite: " + npcId);
+            }
         }
     }
 }

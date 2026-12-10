@@ -35,6 +35,7 @@ namespace MmorpgClient.World
         public UnityEngine.Vector3 InterpFromPos;
         public UnityEngine.Vector3 InterpFromEuler;
         public bool    HasTarget;
+        internal float LastTickClock;
     }
 
     public enum ActorKind { Unknown = 0, Player = 1, Npc = 2 }
@@ -374,10 +375,18 @@ namespace MmorpgClient.World
         /// interpolation from the current transform so movement looks smooth
         /// even if the server's broadcast rate is sparse.
         /// </summary>
+        private static bool IsFinite(UnityEngine.Vector3 value)
+            => !(float.IsNaN(value.x) || float.IsNaN(value.y) || float.IsNaN(value.z)
+                || float.IsInfinity(value.x) || float.IsInfinity(value.y) || float.IsInfinity(value.z));
+
         public void ApplyMove(ulong entity, UnityEngine.Vector3 targetPos, UnityEngine.Vector3 targetEuler,
                       UnityEngine.Vector3 velocity, float interpDuration = 0.15f)
         {
             if (!_actors.TryGetValue(entity, out var v) || v.Go == null) return;
+            // shortcut: 丢弃非有限坐标/速度/时长，防止异常网络样本把本地显示坐标写为 NaN；服务端应同步以 std::isfinite 前置丢包。
+            if (!IsFinite(targetPos) || !IsFinite(targetEuler) || !IsFinite(velocity)
+                || float.IsNaN(interpDuration) || float.IsInfinity(interpDuration))
+                return;
             // The local actor is driven by CharacterController prediction.
             // Authoritative corrections arrive through Teleport/MoveAck; using
             // the remote interpolation path here would race the local motor.
@@ -390,6 +399,7 @@ namespace MmorpgClient.World
             v.TargetEuler     = targetEuler;
             v.Velocity        = velocity;
             v.InterpStart     = Clock();
+            v.LastTickClock   = v.InterpStart;
             v.InterpDuration  = Mathf.Max(0.001f, interpDuration);
             v.HasTarget       = true;
         }
@@ -448,7 +458,9 @@ namespace MmorpgClient.World
         /// </summary>
         public void Tick(float deltaTime)
         {
+            if (!(deltaTime > 0f) || float.IsNaN(deltaTime) || float.IsInfinity(deltaTime)) return;
             float now = Clock();
+            if (float.IsNaN(now) || float.IsInfinity(now)) return;
             foreach (var v in _actors.Values)
             {
                 if (IsLocallyControlled(v.Entity)) continue;
@@ -462,11 +474,17 @@ namespace MmorpgClient.World
                 // velocity * InterpDuration behind where it really is: 1.35 units at walking
                 // speed, a whole slot in a team-follow line. Advancing only the target would
                 // remove that lag but make the actor stall and lunge once per sample.
-                if (now - v.InterpStart > MaxExtrapolationSeconds)
+                float elapsed = Mathf.Max(0f, now - v.InterpStart);
+                float remainingCap = Mathf.Max(0f, MaxExtrapolationSeconds - Mathf.Max(0f, v.LastTickClock - v.InterpStart));
+                float stepDelta = Mathf.Min(deltaTime, remainingCap);
+                if (elapsed > MaxExtrapolationSeconds && remainingCap <= 0f)
                     v.Velocity = UnityEngine.Vector3.zero;
-                var advance = v.Velocity * deltaTime;
+                var advance = v.Velocity * stepDelta;
                 v.InterpFromPos += advance;
                 v.TargetPos += advance;
+                v.LastTickClock = now;
+                if (elapsed >= MaxExtrapolationSeconds)
+                    v.Velocity = UnityEngine.Vector3.zero;
                 float t = (now - v.InterpStart) / v.InterpDuration;
                 if (t < 1f)
                 {

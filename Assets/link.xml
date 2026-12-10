@@ -1,0 +1,7 @@
+<linker>
+  <assembly fullname="MmorpgClient" preserve="all"/>
+  <assembly fullname="Google.Protobuf" preserve="all"/>
+  <assembly fullname="Unity.TextMeshPro" preserve="all"/>
+  <assembly fullname="UnityEngine.UI" preserve="all"/>
+  <assembly fullname="UnityEngine.JSONSerializeModule" preserve="all"/>
+</linker>

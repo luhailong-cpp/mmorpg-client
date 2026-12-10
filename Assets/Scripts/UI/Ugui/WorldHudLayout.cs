@@ -18,8 +18,9 @@ namespace MmorpgClient.UI.Ugui
         private const float Margin = 20f;
         private const float Gap = 10f;
         private const float HeaderRowHeight = 82f;
-        private const float LocationWidth = 408f;
+        private const float LocationWidth = 486f;
         private const float MerchantWidth = 480f;
+        private const float TopCollapseWidth = 54f;
         private const float CategoryTabWidth = 134f;
         private const float CategoryTabGap = 8f;
         private const float CategoriesTotalWidth = CategoryTabWidth * 4f + CategoryTabGap * 3f; // 560
@@ -45,6 +46,7 @@ namespace MmorpgClient.UI.Ugui
         private readonly Canvas _canvas;
         private readonly CanvasScaler _scaler;
         private readonly Button[] _tabs;
+        private readonly RectTransform _collapseButton;
         private readonly RectTransform _safe, _header, _topRow, _secondRow, _categories;
         private readonly RectTransform _headerLeftSpacer, _headerRightSpacer;
         private readonly RectTransform _body, _leftColumn, _leftBottomSpacer, _actions, _actionsBottomSpacer, _panel, _tiles;
@@ -58,7 +60,8 @@ namespace MmorpgClient.UI.Ugui
         private static readonly Vector3[] Corners = new Vector3[4];
         private Rect _lastPixels, _lastSafe, _lastCapsule;
         private int _lastTileCount = -1;
-        private bool _dirty = true, _lastLocation, _lastCategory, _lastSideCollapsed, _lastPortraitMode;
+        private bool _dirty = true, _lastLocation, _lastCategory, _lastSideCollapsed, _lastPortraitMode, _lastCategoriesCollapsed;
+        private float _lastExpHeight = LeftExpHeight, _lastProgressHeight = LeftProgressHeight;
 
         public RectTransform Location { get; }
         public RectTransform Side { get; }
@@ -69,36 +72,22 @@ namespace MmorpgClient.UI.Ugui
         public bool LeftColumnCollidesWithPanel { get; private set; }
         public bool IsPortraitMode { get; private set; }
 
-        public WorldHudLayout(RectTransform root, RectTransform panel, Button[] tabs, GameObject locationPaper)
+        public WorldHudLayout(RectTransform root, RectTransform panel, Button[] tabs, GameObject locationPaper, Button collapseButton = null)
         {
             _canvas = root.GetComponentInParent<Canvas>();
             _scaler = _canvas.GetComponent<CanvasScaler>();
             _scaler.uiScaleMode = CanvasScaler.ScaleMode.ConstantPixelSize;
             _tabs = tabs;
+            _collapseButton = collapseButton != null ? (RectTransform)collapseButton.transform : null;
             _safe = QdaoUguiFactory.CreateStretch("HudSafeArea", root, Vector4.zero);
 
-            // ── 顶栏（横屏：顶左定位牌 + 顶中神秘商人 + 顶右四大分类）────────────────
+            // ── 顶栏（横屏：中置神秘商人 + 右上可折叠分类 + 右上小地图与换线卡）────────
             _header = QdaoUguiFactory.CreateRect("HudHeader", _safe, Margin, Margin, 1, HeaderRowHeight);
             var headerGroup = _header.gameObject.AddComponent<VerticalLayoutGroup>();
             Configure(headerGroup, TextAnchor.UpperRight);
             headerGroup.spacing = Gap;
 
             _topRow = Row("HudTopRow", _header, HeaderRowHeight);
-            Location = Element("LocationLayout", _topRow, LocationWidth, HeaderRowHeight);
-            var locationGroup = Location.gameObject.AddComponent<HorizontalLayoutGroup>();
-            Configure(locationGroup, TextAnchor.MiddleLeft);
-            // 左侧预留 48px 避让红绸中国结流苏，保证文字 100% 落在洁净暖宣纸内。
-            locationGroup.padding = new RectOffset(48, 18, 4, 4);
-            locationGroup.spacing = 4;
-            locationPaper.transform.SetParent(Location, false);
-            var paperRect = (RectTransform)locationPaper.transform;
-            paperRect.anchorMin = Vector2.zero;
-            paperRect.anchorMax = Vector2.one;
-            paperRect.offsetMin = paperRect.offsetMax = Vector2.zero;
-            locationPaper.AddComponent<LayoutElement>().ignoreLayout = true;
-            _proxies[WorldHudEntry.Map] = Element("MapLayout", Location, 214, 76);
-            _proxies[WorldHudEntry.Channel] = Element("ChannelLayout", Location, 124, 76);
-
             _headerLeftSpacer = Element("HeaderLeftFlex", _topRow, 0, 0);
             _headerLeftSpacer.GetComponent<LayoutElement>().flexibleWidth = 1;
             _proxies[WorldHudEntry.MysteryMerchant] = Element("MerchantLayout", _topRow, MerchantWidth, 78f);
@@ -115,7 +104,29 @@ namespace MmorpgClient.UI.Ugui
                 Size((RectTransform)tab.transform, CategoryTabWidth, HeaderRowHeight);
             }
 
+            if (_collapseButton != null)
+            {
+                _collapseButton.SetParent(_topRow, false);
+                Size(_collapseButton, TopCollapseWidth, HeaderRowHeight);
+            }
+
+            // 右上小地图与换线卡（预留红绸太极印章与缩略小地图左区 132px，确保文字零遮挡）
+            Location = Element("LocationLayout", _topRow, LocationWidth, HeaderRowHeight);
+            var locationGroup = Location.gameObject.AddComponent<HorizontalLayoutGroup>();
+            Configure(locationGroup, TextAnchor.MiddleLeft);
+            locationGroup.padding = new RectOffset(132, 16, 4, 4);
+            locationGroup.spacing = 4;
+            locationPaper.transform.SetParent(Location, false);
+            var paperRect = (RectTransform)locationPaper.transform;
+            paperRect.anchorMin = Vector2.zero;
+            paperRect.anchorMax = Vector2.one;
+            paperRect.offsetMin = paperRect.offsetMax = Vector2.zero;
+            locationPaper.AddComponent<LayoutElement>().ignoreLayout = true;
+            _proxies[WorldHudEntry.Map] = Element("MapLayout", Location, 212, 76);
+            _proxies[WorldHudEntry.Channel] = Element("ChannelLayout", Location, 122, 76);
+
             _secondRow = Row("HudSecondRow", _header, HeaderRowHeight);
+            ((HorizontalLayoutGroup)_secondRow.GetComponent<HorizontalLayoutGroup>()).childAlignment = TextAnchor.MiddleRight;
             _secondRow.gameObject.SetActive(false);
 
             // ── 竖屏专用顶栏容器、下沿条与底部拇指导航玉座（横屏默认隐藏）──────────
@@ -244,7 +255,13 @@ namespace MmorpgClient.UI.Ugui
             return proxy;
         }
 
-        public void Rebuild(int tileCount, bool locationAvailable, bool categoryOpen)
+        public void Rebuild(
+            int tileCount,
+            bool locationAvailable,
+            bool categoryOpen,
+            bool categoriesCollapsed = false,
+            float expPreferredHeight = LeftExpHeight,
+            float progressPreferredHeight = LeftProgressHeight)
         {
             // pixelRect 跟随当前窗口或离屏渲染目标；Screen.safeArea 仅用于真屏 Overlay。
             var pixels = _canvas.pixelRect;
@@ -270,10 +287,14 @@ namespace MmorpgClient.UI.Ugui
 
             bool portraitMode = viewportSnapshot.IsPortrait || pixels.height > pixels.width;
             bool sideCollapsed = WorldSideHudRoot.Instance != null && WorldSideHudRoot.Instance.IsCollapsed;
+            float expH = Mathf.Clamp(expPreferredHeight > 0f ? expPreferredHeight : LeftExpHeight, LeftExpHeight, 124f);
+            float progH = Mathf.Clamp(progressPreferredHeight > 0f ? progressPreferredHeight : LeftProgressHeight, LeftProgressHeight, 112f);
+
             if (!_dirty && pixels == _lastPixels && safe == _lastSafe && capsule == _lastCapsule &&
                 tileCount == _lastTileCount && locationAvailable == _lastLocation &&
                 categoryOpen == _lastCategory && sideCollapsed == _lastSideCollapsed &&
-                portraitMode == _lastPortraitMode)
+                portraitMode == _lastPortraitMode && categoriesCollapsed == _lastCategoriesCollapsed &&
+                Mathf.Approximately(expH, _lastExpHeight) && Mathf.Approximately(progH, _lastProgressHeight))
                 return;
 
             _lastPixels = pixels;
@@ -284,13 +305,16 @@ namespace MmorpgClient.UI.Ugui
             _lastCategory = categoryOpen;
             _lastSideCollapsed = sideCollapsed;
             _lastPortraitMode = portraitMode;
+            _lastCategoriesCollapsed = categoriesCollapsed;
+            _lastExpHeight = expH;
+            _lastProgressHeight = progH;
             _dirty = false;
             IsPortraitMode = portraitMode;
 
             if (portraitMode)
-                RebuildPortrait(pixels, safe, capsule, tileCount, locationAvailable, categoryOpen, sideCollapsed);
+                RebuildPortrait(pixels, safe, capsule, tileCount, locationAvailable, categoryOpen, sideCollapsed, expH, progH);
             else
-                RebuildLandscape(pixels, safe, capsule, tileCount, locationAvailable, categoryOpen, sideCollapsed);
+                RebuildLandscape(pixels, safe, capsule, tileCount, locationAvailable, categoryOpen, sideCollapsed, categoriesCollapsed, expH, progH);
         }
 
         private void RebuildLandscape(
@@ -300,7 +324,10 @@ namespace MmorpgClient.UI.Ugui
             int tileCount,
             bool locationAvailable,
             bool categoryOpen,
-            bool sideCollapsed)
+            bool sideCollapsed,
+            bool categoriesCollapsed,
+            float expH,
+            float progH)
         {
             RestoreLandscapeHierarchy();
 
@@ -328,15 +355,35 @@ namespace MmorpgClient.UI.Ugui
             Size(Location, LocationWidth, HeaderRowHeight);
             bool merchant = _proxies[WorldHudEntry.MysteryMerchant].gameObject.activeSelf;
             Size(_proxies[WorldHudEntry.MysteryMerchant], MerchantWidth, 78f);
+            bool showCategories = !categoriesCollapsed;
+            _categories.gameObject.SetActive(showCategories);
             Size(_categories, CategoriesTotalWidth, HeaderRowHeight);
             foreach (var tab in _tabs)
                 if (tab != null) Size((RectTransform)tab.transform, CategoryTabWidth, HeaderRowHeight);
+            if (_collapseButton != null)
+            {
+                _collapseButton.gameObject.SetActive(true);
+                Size(_collapseButton, TopCollapseWidth, HeaderRowHeight);
+            }
 
+            float collapseWidth = _collapseButton != null ? TopCollapseWidth + Gap : 0f;
             float firstRowWidth = (locationAvailable ? LocationWidth + Gap : 0) +
-                (merchant ? MerchantWidth + Gap : 0) + CategoriesTotalWidth;
-            bool wrap = firstRowWidth > width;
+                (merchant ? MerchantWidth + Gap : 0) +
+                collapseWidth +
+                (showCategories ? CategoriesTotalWidth : 0f);
+            bool wrap = showCategories && firstRowWidth > width;
             var categoryParent = wrap ? _secondRow : _topRow;
             if (_categories.parent != categoryParent) _categories.SetParent(categoryParent, false);
+            if (!wrap && _categories.parent == _topRow)
+            {
+                _headerLeftSpacer.SetSiblingIndex(0);
+                _proxies[WorldHudEntry.MysteryMerchant].SetSiblingIndex(1);
+                _headerRightSpacer.SetSiblingIndex(2);
+                _categories.SetSiblingIndex(3);
+                int nextIdx = 4;
+                if (_collapseButton != null) _collapseButton.SetSiblingIndex(nextIdx++);
+                Location.SetSiblingIndex(nextIdx);
+            }
             _secondRow.gameObject.SetActive(wrap);
 
             float wrapRowGap = wrap && merchant ? 24f : Gap;
@@ -366,17 +413,17 @@ namespace MmorpgClient.UI.Ugui
             Size(_proxies[WorldHudEntry.Bag], BagWidth, BagHeight);
             Place(_actions, fullWidth - RightRailWidth, 0, RightRailWidth, bodyHeight);
 
-            // ── 左栏（道行经验条 + 任务/组队侧栏 + 左下轻进度胶囊）──────────────
+            // ── 左栏（道行经验条/头像框 + 任务/组队侧栏 + 左下聊天与轻进度胶囊）───────
             bool expVisible = _proxies[WorldHudEntry.PlayerExp].gameObject.activeSelf;
             bool progressVisible = _proxies[WorldHudEntry.CoreProgressPill].gameObject.activeSelf;
             float maxLeftWidth = Mathf.Max(280f, fullWidth - RightRailWidth - 24f);
             float expW = Mathf.Min(LeftExpWidth, maxLeftWidth);
-            Size(_proxies[WorldHudEntry.PlayerExp], expW, LeftExpHeight);
+            Size(_proxies[WorldHudEntry.PlayerExp], expW, expH);
             float progW = Mathf.Min(LeftProgressMaxWidth, Mathf.Max(300f, fullWidth - BagWidth - 36f));
-            Size(_proxies[WorldHudEntry.CoreProgressPill], progW, LeftProgressHeight);
+            Size(_proxies[WorldHudEntry.CoreProgressPill], progW, progH);
 
-            float reservedLeftH = (expVisible ? LeftExpHeight + Gap : 0f) +
-                (progressVisible ? LeftProgressHeight + Gap : 0f) + Gap;
+            float reservedLeftH = (expVisible ? expH + Gap : 0f) +
+                (progressVisible ? progH + Gap : 0f) + Gap;
             float maxSideH = Mathf.Clamp(bodyHeight - reservedLeftH, 120f, 540f);
             float sideH = sideCollapsed ? 66f : maxSideH;
             bool showSideInLayout = !categoryOpen && (WorldSideHudRoot.Instance != null && WorldSideHudRoot.Instance.Panel != null);
@@ -424,7 +471,9 @@ namespace MmorpgClient.UI.Ugui
             int tileCount,
             bool locationAvailable,
             bool categoryOpen,
-            bool sideCollapsed)
+            bool sideCollapsed,
+            float expH,
+            float progH)
         {
             EnterPortraitHierarchy();
 
@@ -458,7 +507,7 @@ namespace MmorpgClient.UI.Ugui
 
             bool expVisible = _proxies[WorldHudEntry.PlayerExp].gameObject.activeSelf;
             float expW = Mathf.Min(LeftExpWidth, topAvailWidth);
-            Size(_proxies[WorldHudEntry.PlayerExp], expW, LeftExpHeight);
+            Size(_proxies[WorldHudEntry.PlayerExp], expW, expH);
 
             bool merchantVisible = _proxies[WorldHudEntry.MysteryMerchant].gameObject.activeSelf;
             float merchantW = Mathf.Min(MerchantWidth, fullWidth);
@@ -466,7 +515,7 @@ namespace MmorpgClient.UI.Ugui
 
             float topHeight = 0f;
             if (locationAvailable) topHeight += HeaderRowHeight;
-            if (expVisible) topHeight += (topHeight > 0f ? Gap : 0f) + LeftExpHeight;
+            if (expVisible) topHeight += (topHeight > 0f ? Gap : 0f) + expH;
             if (merchantVisible) topHeight += (topHeight > 0f ? Gap : 0f) + 78f;
             float topColW = Mathf.Max(locW, Mathf.Max(expVisible ? expW : 0f, merchantVisible ? merchantW : 0f));
             Place(_portraitTopColumn, Margin, Margin, Mathf.Max(340f, topColW), Mathf.Max(1f, topHeight));
@@ -500,10 +549,10 @@ namespace MmorpgClient.UI.Ugui
                 tabRect.sizeDelta = new Vector2(tabW, PortraitDockButtonHeight);
             }
 
-            // ── 3. 玉座上方下沿条（左轻进度胶囊 + 右招财福袋背包）────────────────
+            // ── 3. 玉座上方下沿条（左聊天+轻进度胶囊 + 右招财福袋背包）──────────────
             bool bagVisible = _proxies[WorldHudEntry.Bag].gameObject.activeSelf;
             bool progressVisible = _proxies[WorldHudEntry.CoreProgressPill].gameObject.activeSelf;
-            float lowerHeight = bagVisible ? PortraitBagHeight : (progressVisible ? LeftProgressHeight : 0f);
+            float lowerHeight = Mathf.Max(bagVisible ? PortraitBagHeight : 0f, progressVisible ? progH : 0f);
             float lowerTopY = lowerHeight > 0f ? dockY - Gap - lowerHeight : dockY;
             _portraitLowerStrip.gameObject.SetActive(lowerHeight > 0f);
             if (lowerHeight > 0f)
@@ -514,8 +563,8 @@ namespace MmorpgClient.UI.Ugui
                 if (progressVisible)
                 {
                     float progW = Mathf.Min(LeftProgressMaxWidth, fullWidth - (bagVisible ? PortraitBagWidth + Gap * 2f : 0f));
-                    float progY = lowerHeight - LeftProgressHeight;
-                    Place(_proxies[WorldHudEntry.CoreProgressPill], 0f, progY, Mathf.Max(260f, progW), LeftProgressHeight);
+                    float progY = lowerHeight - progH;
+                    Place(_proxies[WorldHudEntry.CoreProgressPill], 0f, progY, Mathf.Max(260f, progW), progH);
                 }
             }
 
@@ -597,6 +646,8 @@ namespace MmorpgClient.UI.Ugui
         private void EnterPortraitHierarchy()
         {
             _header.gameObject.SetActive(false);
+            _categories.gameObject.SetActive(true);
+            if (_collapseButton != null) _collapseButton.gameObject.SetActive(false);
             _portraitTopColumn.gameObject.SetActive(true);
             _portraitDock.gameObject.SetActive(true);
             _leftBottomSpacer.gameObject.SetActive(false);
@@ -632,15 +683,22 @@ namespace MmorpgClient.UI.Ugui
             _leftBottomSpacer.gameObject.SetActive(true);
             _actionsBottomSpacer.gameObject.SetActive(true);
 
-            if (Location.parent != _topRow) Location.SetParent(_topRow, false);
-            Location.SetSiblingIndex(0);
-            _headerLeftSpacer.SetSiblingIndex(1);
+            _headerLeftSpacer.SetSiblingIndex(0);
             if (_proxies[WorldHudEntry.MysteryMerchant].parent != _topRow)
                 _proxies[WorldHudEntry.MysteryMerchant].SetParent(_topRow, false);
-            _proxies[WorldHudEntry.MysteryMerchant].SetSiblingIndex(2);
-            _headerRightSpacer.SetSiblingIndex(3);
+            _proxies[WorldHudEntry.MysteryMerchant].SetSiblingIndex(1);
+            _headerRightSpacer.SetSiblingIndex(2);
             if (_categories.parent != _topRow && _categories.parent != _secondRow)
                 _categories.SetParent(_topRow, false);
+            if (_categories.parent == _topRow) _categories.SetSiblingIndex(3);
+            int nextHeaderIndex = _categories.parent == _topRow ? 4 : 3;
+            if (_collapseButton != null)
+            {
+                if (_collapseButton.parent != _topRow) _collapseButton.SetParent(_topRow, false);
+                _collapseButton.SetSiblingIndex(nextHeaderIndex++);
+            }
+            if (Location.parent != _topRow) Location.SetParent(_topRow, false);
+            Location.SetSiblingIndex(nextHeaderIndex);
 
             if (_proxies[WorldHudEntry.PlayerExp].parent != _leftColumn)
                 _proxies[WorldHudEntry.PlayerExp].SetParent(_leftColumn, false);

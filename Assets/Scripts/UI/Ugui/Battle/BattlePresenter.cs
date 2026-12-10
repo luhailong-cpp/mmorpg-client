@@ -231,6 +231,7 @@ namespace MmorpgClient.UI.Ugui.Battle
         {
             _pendingCast = null;
             RealtimeTween.Kill(_token);
+            BattleHitStop.Reset();
             Fx.Clear();
             Numbers.Clear();
             Ghosts.Clear();

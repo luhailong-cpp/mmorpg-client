@@ -176,6 +176,7 @@ namespace MmorpgClient.UI.Ugui.Battle
         private readonly Image _coreTargetMarker;
         private readonly TMP_Text _coreTargetLabel;
         private readonly Image _coreGuardMarker;
+        private readonly TMP_Text _coreGuardLabel;
         private readonly Image _targetFocusPlate;
         private readonly Image _targetFocusIcon;
         private readonly TMP_Text _targetFocusLabel;
@@ -393,6 +394,11 @@ namespace MmorpgClient.UI.Ugui.Battle
             _coreGuardMarker.color = guardShieldArt != null ? Color.white : QdaoUguiTheme.Html("#C19A4B");
             _coreGuardMarker.raycastTarget = false;
             _coreGuardMarker.gameObject.SetActive(false);
+            _coreGuardLabel = QdaoUguiFactory.CreateText("CoreProtectedGuardLabel", _plate,
+                barX + BarWidth + 2f, 4f, 52f, 18f, UiText.Get(UiTextIds.UI_BATTLE_0522), 14f, QdaoUguiTheme.Html("#FFF3D6"), TextAlignmentOptions.Center);
+            _coreGuardLabel.fontStyle = FontStyles.Bold;
+            _coreGuardLabel.raycastTarget = false;
+            _coreGuardLabel.gameObject.SetActive(false);
 
             _targetFocusPlate = BattleUiWidgets.CreatePanel("TargetFocusPlate", _plate, barX - 2f, 4f, BarWidth + 4f, 24f,
                 BattleUiStyle.PanelBg, false);
@@ -457,6 +463,8 @@ namespace MmorpgClient.UI.Ugui.Battle
             }
             if (_coreGuardMarker != null) _coreGuardMarker.rectTransform.anchoredPosition =
                 new Vector2(_coreGuardMarker.rectTransform.anchoredPosition.x, -(hpY - 26f));
+            if (_coreGuardLabel != null) _coreGuardLabel.rectTransform.anchoredPosition =
+                new Vector2(_coreGuardLabel.rectTransform.anchoredPosition.x, -(hpY - 44f)); // 盾标正上方,避开条右侧徽标
             if (_targetFocusPlate != null) _targetFocusPlate.rectTransform.anchoredPosition =
                 new Vector2(_targetFocusPlate.rectTransform.anchoredPosition.x, -(hpY - 58f));
             if (_tacticalPingPlate != null) _tacticalPingPlate.rectTransform.anchoredPosition =
@@ -475,7 +483,9 @@ namespace MmorpgClient.UI.Ugui.Battle
                 _coreTargetLabel.text = _coreTargetLabelText;
                 _coreTargetLabel.gameObject.SetActive(showTarget);
             }
-            if (_coreGuardMarker != null) _coreGuardMarker.gameObject.SetActive(_coreGuardMarked && !IsDead && !Fled);
+            bool showGuard = _coreGuardMarked && !IsDead && !Fled;
+            if (_coreGuardMarker != null) _coreGuardMarker.gameObject.SetActive(showGuard);
+            if (_coreGuardLabel != null) _coreGuardLabel.gameObject.SetActive(showGuard);
         }
 
         public void SetTargetFocusTag(string label, bool isPrimaryFocus, bool showFocusIcon = true)

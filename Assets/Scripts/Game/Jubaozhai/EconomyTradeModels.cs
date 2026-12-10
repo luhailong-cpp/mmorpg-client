@@ -651,6 +651,97 @@ namespace MmorpgClient.Game.Jubaozhai
         }
     }
 
+    /// <summary>
+    /// 交易界面上服务端状态码到本地化文案 ID 的对应（码表见 docs/design/jubaozhai-rmb-consignment-plan.md §3.13）。
+    /// 这些 state / phase 都是机器码，界面只显示查表后的文案；不认识的码一律显示「处理中」，不把原码露给玩家。
+    /// </summary>
+    public static class TradeStatusText
+    {
+        public const uint UnknownTextId = UiTextIds.GAME_JUBAOZHAI_0239;
+
+        // 人民币寄售。商城视图：state 为 LISTED / LOCKED / SOLD / RETURNING / RETURNED / MANUAL / FORFEITED，
+        // LISTED 时 phase 为 PUBLIC_NOTICE / ON_SALE / ENDED，其余 phase = state。
+        // trade 本地视图（商城还没有这条寄售时）：state 为 ESCROWING / CANCEL_PENDING / RETURNED / SOLD / MANUAL，phase 是合同阶段；
+        // 撤单受理回包两个字段都是 CANCEL_PENDING。
+        private static readonly Dictionary<string, uint> RmbConsignmentTextIds = new Dictionary<string, uint>(StringComparer.Ordinal)
+        {
+            ["PUBLIC_NOTICE"] = UiTextIds.GAME_JUBAOZHAI_0225,
+            ["ON_SALE"] = UiTextIds.GAME_JUBAOZHAI_0226,
+            ["ENDED"] = UiTextIds.GAME_JUBAOZHAI_0227,
+            ["LOCKED"] = UiTextIds.GAME_JUBAOZHAI_0228,
+            ["SOLD"] = UiTextIds.GAME_JUBAOZHAI_0229,
+            ["RETURNING"] = UiTextIds.GAME_JUBAOZHAI_0230,
+            ["RETURNED"] = UiTextIds.GAME_JUBAOZHAI_0231,
+            ["MANUAL"] = UiTextIds.GAME_JUBAOZHAI_0232,
+            ["FORFEITED"] = UiTextIds.GAME_JUBAOZHAI_0233,
+            ["CANCEL_PENDING"] = UiTextIds.GAME_JUBAOZHAI_0234,
+            ["rmb_escrow"] = UiTextIds.GAME_JUBAOZHAI_0243,
+            ["rmb_freezing"] = UiTextIds.GAME_JUBAOZHAI_0243,
+            ["rmb_ready"] = UiTextIds.GAME_JUBAOZHAI_0235,
+            ["rmb_registering"] = UiTextIds.GAME_JUBAOZHAI_0235,
+            ["rmb_listed"] = UiTextIds.GAME_JUBAOZHAI_0236,
+            ["rmb_delivery"] = UiTextIds.GAME_JUBAOZHAI_0237,
+            ["rmb_delivered"] = UiTextIds.GAME_JUBAOZHAI_0229,
+            ["rmb_refund"] = UiTextIds.GAME_JUBAOZHAI_0238,
+            ["rmb_return"] = UiTextIds.GAME_JUBAOZHAI_0230,
+            ["rmb_returned"] = UiTextIds.GAME_JUBAOZHAI_0231,
+            ["manual"] = UiTextIds.GAME_JUBAOZHAI_0232,
+        };
+
+        private static readonly Dictionary<string, uint> RmbWithdrawalTextIds = new Dictionary<string, uint>(StringComparer.Ordinal)
+        {
+            ["REQUESTED"] = UiTextIds.GAME_JUBAOZHAI_0240,
+            ["PAID"] = UiTextIds.GAME_JUBAOZHAI_0241,
+            ["FAILED"] = UiTextIds.GAME_JUBAOZHAI_0242,
+        };
+
+        // 材料市场挂单（合同 kind 4 母单）与竞拍拍品（kind 5）的 state 就是合同阶段名；done 的结局见 ContractTextId。
+        private static readonly Dictionary<string, uint> ContractStageTextIds = new Dictionary<string, uint>(StringComparer.Ordinal)
+        {
+            ["escrow"] = UiTextIds.GAME_JUBAOZHAI_0243,
+            ["market_open"] = UiTextIds.GAME_JUBAOZHAI_0244,
+            ["lot_open"] = UiTextIds.GAME_JUBAOZHAI_0245,
+            ["market_wait"] = UiTextIds.GAME_JUBAOZHAI_0246,
+            ["deliver"] = UiTextIds.GAME_JUBAOZHAI_0237,
+            ["return"] = UiTextIds.GAME_JUBAOZHAI_0230,
+            ["done"] = UiTextIds.GAME_JUBAOZHAI_0247,
+            ["manual"] = UiTextIds.GAME_JUBAOZHAI_0232,
+        };
+
+        /// <summary>
+        /// LISTED（商城）与 ESCROWING（trade 本地视图）只说明还在流程里，由 phase 细分；其余 state 本身就是结论，优先于 phase：
+        /// 撤单受理后合同阶段可能还停在 rmb_registering 等旧阶段，这时应显示「撤回中」。
+        /// </summary>
+        public static uint RmbConsignmentTextId(RmbConsignmentView item)
+        {
+            if (item == null) return UnknownTextId;
+            string code = item.State == "LISTED" || item.State == "ESCROWING" ? item.Phase : item.State;
+            return Lookup(RmbConsignmentTextIds, code);
+        }
+
+        public static uint RmbWithdrawalTextId(string state) => Lookup(RmbWithdrawalTextIds, state);
+
+        /// <summary>竞拍拍品：done 时售出显示「已售出」，没卖出或整单退回显示「已退回」。</summary>
+        public static uint AuctionLotTextId(AuctionLotView lot)
+            => lot == null ? UnknownTextId : ContractTextId(lot.State, lot.OrderState, UiTextIds.GAME_JUBAOZHAI_0229);
+
+        /// <summary>材料市场挂单：done 时全部成交显示「已成交」，撤单后余量退回显示「已退回」（已成交数量另行显示）。</summary>
+        public static uint MarketOrderTextId(MarketOrderView order)
+            => order == null ? UnknownTextId : ContractTextId(order.State, order.OrderState, UiTextIds.GAME_JUBAOZHAI_0248);
+
+        // done 既可能成交也可能退回，由合同订单状态区分，不看最高出价人（人工作废拍卖后出价人还在，拍品却已退回）。
+        // 没带 order_state 时（Java 版补上之前）显示中性的「已结束」。
+        private static uint ContractTextId(string stage, CommerceOrderState orderState, uint settledTextId)
+        {
+            if (stage == "done" && orderState == CommerceOrderState.Settled) return settledTextId;
+            if (stage == "done" && orderState == CommerceOrderState.Cancelled) return UiTextIds.GAME_JUBAOZHAI_0231;
+            return Lookup(ContractStageTextIds, stage);
+        }
+
+        private static uint Lookup(Dictionary<string, uint> table, string code)
+            => code != null && table.TryGetValue(code, out uint id) ? id : UnknownTextId;
+    }
+
     public readonly struct MarketWishlistAlert
     {
         public readonly bool HasTarget;

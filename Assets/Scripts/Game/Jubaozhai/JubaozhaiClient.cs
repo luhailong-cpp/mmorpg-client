@@ -224,7 +224,7 @@ namespace MmorpgClient.Game.Jubaozhai
             {
                 if (!Current(generation, player)) return;
                 Busy = false;
-                UnityEngine.Debug.LogWarning($"[Jubaozhai] 请求 {messageId} 失败: {error}");
+                UnityEngine.Debug.LogWarning($"[Jubaozhai] Request {messageId} failed: {error}");
                 if (error == TimeoutError)
                 {
                     RequiresReconnect = true;

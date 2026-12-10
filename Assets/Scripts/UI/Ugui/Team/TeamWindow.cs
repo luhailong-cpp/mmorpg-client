@@ -97,6 +97,7 @@ namespace MmorpgClient.UI.Ugui.Team
             var frame=QdaoUguiFactory.CreateCenteredRect("TeamFrame",_root,1931,814);
             frame.localScale=UnityEngine.Vector3.one*(2560f/1931f);
             _frameControls=frame.gameObject.AddComponent<CanvasGroup>();
+            Tweening.UiInteractiveFeedback.AttachPopupReveal(frame);
             // 使用透明去底正式底板 TeamV2/Fidelity20261016/team_skin，摘要与空余席位由原生文字渲染。
             var skin = Art(frame, "team_skin", 0, 0, 1931, 814);
             skin.name = "TeamSkin";

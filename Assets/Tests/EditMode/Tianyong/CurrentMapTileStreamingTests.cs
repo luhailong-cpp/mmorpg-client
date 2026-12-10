@@ -579,5 +579,102 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
             }
             finally { Object.DestroyImmediate(go); Object.DestroyImmediate(rgba); }
         }
+
+        [Test]
+        public void TileQuadAndMaterialPoolReusesAcrossPanningAndDisposesOnReleaseAll()
+        {
+            var go = new GameObject("CurrentTilePoolTest");
+            var texture = new Texture2D(2, 2);
+            try
+            {
+                var stream = go.AddComponent<CurrentMapTileStreaming>();
+                var manifest = Manifest(count: 2);
+                Invoke(stream, "Prepare", manifest);
+                var tiles = (Array)Field(stream, "_tiles");
+                var t0 = tiles.GetValue(0);
+                var t1 = tiles.GetValue(1);
+
+                Invoke(stream, "CreateQuad", t0, texture);
+                var firstQuad = (GameObject)Field(t0, "Quad");
+                var firstMat = (Material)Field(t0, "Material");
+                Assert.That(firstQuad, Is.Not.Null);
+                Assert.That(firstMat, Is.Not.Null);
+
+                Invoke(stream, "Release", t0);
+                Assert.That(firstQuad != null && !firstQuad.activeSelf, Is.True);
+
+                Invoke(stream, "CreateQuad", t1, texture);
+                var secondQuad = (GameObject)Field(t1, "Quad");
+                var secondMat = (Material)Field(t1, "Material");
+                Assert.That(secondQuad, Is.SameAs(firstQuad));
+                Assert.That(secondMat, Is.SameAs(firstMat));
+
+                stream.ReleaseAll();
+                Assert.That(firstQuad == null, Is.True);
+                Assert.That(firstMat == null, Is.True);
+            }
+            finally { Object.DestroyImmediate(go); Object.DestroyImmediate(texture); }
+        }
+
+        [Test]
+        public void WideViewportDirectionalPrefetchPrioritizesLeadingEdgeColumnOverSideTiles()
+        {
+            var go = new GameObject("CurrentTileWideLeadingPrefetchTest");
+            try
+            {
+                var stream = go.AddComponent<CurrentMapTileStreaming>();
+                // 模拟归元城 20x10、单块 16m 的高清切块，以及正交 24 下约 85x48 的宽屏视口。
+                var manifest = new CurrentMapTilesManifest
+                {
+                    schemaVersion = 2,
+                    deliveryStatus = "formal_runtime_tiles",
+                    key = "main",
+                    sceneId = 1u,
+                    revision = "test-rev",
+                    appearance = "spring",
+                    resourceRoot = RootFor("main"),
+                    layoutSha256 = Sha,
+                    columns = 20,
+                    rows = 10,
+                    tilePixels = 2048,
+                    worldRect = new Rect(0f, 0f, 320f, 160f),
+                    effectiveWorldRect = new MapDeliveryRect { x = 0f, y = 0f, width = 320f, height = 160f },
+                    imageRect = new MapDeliveryRect { x = 0f, y = 0f, width = 40960f, height = 20480f },
+                    referenceWidth = 40960,
+                    referenceHeight = 20480,
+                    tiles = new CurrentMapTilesManifest.Entry[200],
+                };
+                for (int i = 0; i < 200; i++)
+                {
+                    int row = i / 20 + 1, col = i % 20 + 1;
+                    manifest.tiles[i] = new CurrentMapTilesManifest.Entry
+                    {
+                        row = row,
+                        column = col,
+                        resourcePath = $"{RootFor("main")}tiles/r{row:00}_c{col:00}",
+                        sha256 = Sha,
+                        nativeSha256 = Sha,
+                        nativePixels = 2048,
+                        bytes = 2048,
+                    };
+                }
+                Invoke(stream, "Prepare", manifest);
+                // 初始视口覆及 cols 5..10（x=[68, 153]），向东移动 4m 至 [72, 157]（仍未跨入 col 11 的 x=160）。
+                Invoke(stream, "SelectTiles", new Rect(68f, 56f, 85f, 48f), 100f);
+                Invoke(stream, "SelectTiles", new Rect(72f, 56f, 85f, 48f), 101f);
+
+                var wantedCoords = new HashSet<(int row, int col)>();
+                foreach (var tile in (Array)Field(stream, "_tiles"))
+                {
+                    if (!(bool)Field(tile, "Wanted")) continue;
+                    var entry = (CurrentMapTilesManifest.Entry)Field(tile, "Entry");
+                    wantedCoords.Add((entry.row, entry.column));
+                }
+                // 视口前沿东侧尚未入画的 col 11（rows 5..6）必须在到达前就被纳入预取。
+                Assert.That(wantedCoords.Contains((5, 11)), Is.True, "东侧前沿分片 (5,11) 应提前预取。");
+                Assert.That(wantedCoords.Contains((6, 11)), Is.True, "东侧前沿分片 (6,11) 应提前预取。");
+            }
+            finally { Object.DestroyImmediate(go); }
+        }
     }
 }

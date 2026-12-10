@@ -271,7 +271,7 @@ namespace MmorpgClient.Tests.EditMode.Role
             var wildCases = new (string raw, uint dungeonId, uint sceneId, uint entryId, uint bossId, uint guardId, string sceneName)[]
             {
                 ("boss_trial:wild:wind", 113u, 2u, 401u, 111u, 112u, "八景岛"),
-                ("boss_trial:wild:bell", 114u, 5u, 402u, 113u, 114u, "碧渊水宫"),
+                ("boss_trial:wild:bell", 114u, 4u, 402u, 113u, 114u, "青岚镇"),
                 ("boss_trial:wild:tide", 115u, 3u, 403u, 115u, 116u, "月汐湾"),
             };
             foreach (var c in wildCases)
@@ -418,7 +418,7 @@ namespace MmorpgClient.Tests.EditMode.Role
         }
 
         [Test]
-        public void V3_InBattleHudVol4TelegraphQuickParryAndVowControlSkillBlock()
+        public void V3_InBattleHudVol4TelegraphQuickParryAndTidePhases()
         {
             // 1. 卷四风眼强袭（IntentKind=10）触发一键化劲防御与专属战报标题
             Assert.That(CoreGameplayLoopModels.TelegraphIntentTitle(CoreGameplayLoopModels.TelegraphKindWildWindGust), Is.EqualTo("风眼强袭"));
@@ -456,21 +456,8 @@ namespace MmorpgClient.Tests.EditMode.Role
                 BossTrialKind = CoreGameplayLoopModels.BossTrialKindWildTide,
             });
             Assert.That(tideHud.BossPhaseBannerText, Does.Contain("退潮窗口"));
-
-            // 3. 试炼誓约「禁控硬破」客户端技能栏前置拦截（与 C++ TurnBattleEngine::IsControlSkill 同口径）
-            var ctrlSkill = new SkillTable { Id = 10010u };
-            ctrlSkill.Effect.Add(9001u);
-            var dmgSkill = new SkillTable { Id = 10011u };
-            dmgSkill.Effect.Add(9002u);
-            var ctrlBuff = new BuffTable { Id = 9001u, BattleOp = 13u, StateKind = 1u };
-            var dmgBuff = new BuffTable { Id = 9002u, BattleOp = 1u, StateKind = 0u };
-            Func<uint, SkillTable> sLookup = id => id == 10010u ? ctrlSkill : (id == 10011u ? dmgSkill : null);
-            Func<uint, BuffTable> bLookup = id => id == 9001u ? ctrlBuff : (id == 9002u ? dmgBuff : null);
-
-            Assert.That(BattleSkillBanModels.IsSkillBlockedByTrialVow(windState, 10010u, sLookup, bLookup), Is.True);
-            Assert.That(BattleSkillBanModels.IsSkillBlockedByTrialVow(windState, 10011u, sLookup, bLookup), Is.False);
-            var noVowState = new BattleStateS2C { TrialVowMask = 0u };
-            Assert.That(BattleSkillBanModels.IsSkillBlockedByTrialVow(noVowState, 10010u, sLookup, bLookup), Is.False);
+            // 「禁控硬破」誓约的技能栏拦截改由服务端回填 skill_block_reasons(TRIAL_VOW_NO_CONTROL),
+            // 客户端不再复刻控制技能判定;覆盖见 Battle/BattleSkillPanelLogicTests 与服务端 turn_battle_engine_test。
         }
 
         [Test]

@@ -235,12 +235,12 @@ namespace MmorpgClient.Tests.EditMode.Guild
             {
                 TargetOnline = true,
                 InSafeZone = false,
-                SceneConfigId = 5,
+                SceneConfigId = 4,
                 ChannelNo = 1,
                 NextTrackAtMs = 1_795_430_425_000UL,
             });
             var tracked = _client.Overview.Bounties.First(x => x.BountyId == 70002UL);
-            Assert.That(tracked.LastSceneConfigId, Is.EqualTo(5u));
+            Assert.That(tracked.LastSceneConfigId, Is.EqualTo(4u));
             Assert.That(tracked.LastChannelNo, Is.EqualTo(1u));
         }
 
@@ -397,7 +397,7 @@ namespace MmorpgClient.Tests.EditMode.Guild
                 {
                     Kind = GuildWarAlertKind.PursuerEnteredMap,
                     AttackerGuildName = "青云阁",
-                    SceneConfigId = 5,
+                    SceneConfigId = 4,
                     ChannelNo = 1,
                 });
                 Assert.That(window.AlertRoot.gameObject.activeSelf, Is.True);
@@ -436,7 +436,7 @@ namespace MmorpgClient.Tests.EditMode.Guild
             try
             {
                 var hud = new GuildWarFieldHud(host.transform);
-                hud.SetContext(_client, 10002UL, 5u);
+                hud.SetContext(_client, 10002UL, 4u);
                 Assert.That(hud.Root.gameObject.activeSelf, Is.True);
                 Assert.That(FindButton(hud.Root, "NearbyAttack_0"), Is.Not.Null);
                 Assert.That(FindImage(hud.Root, "NearbyRivalBadge_0"), Is.Not.Null);
@@ -554,7 +554,8 @@ namespace MmorpgClient.Tests.EditMode.Guild
 
                 // 野外 3D 灵脉战旗实景实体与底栏旗台动作条
                 Assert.That(GuildWarLeylineWorldBanner.LeylineIdForScene(2u), Is.EqualTo(1u));
-                Assert.That(GuildWarLeylineWorldBanner.LeylineIdForScene(5u), Is.EqualTo(2u));
+                Assert.That(GuildWarLeylineWorldBanner.LeylineIdForScene(4u), Is.EqualTo(2u));
+                Assert.That(GuildWarLeylineWorldBanner.LeylineIdForScene(5u), Is.EqualTo(0u));
                 Assert.That(GuildWarLeylineWorldBanner.LeylineIdForScene(3u), Is.EqualTo(3u));
                 Assert.That(GuildWarLeylineWorldBanner.LeylineIdForScene(1u), Is.EqualTo(0u));
 
@@ -730,7 +731,7 @@ namespace MmorpgClient.Tests.EditMode.Guild
             resp.BannerHonor.RivalGuildIds.Add(10001UL);
             resp.BannerHonor.RivalGuildNames.Add("青云阁");
             resp.Leylines.Add(new GuildWarLeylineView { LeylineId = 1, Name = "八景岛 · 灵脉", SceneConfigId = 2, OwnerGuildId = 10001, OwnerGuildName = "青云阁", BannerHp = 820, BannerMaxHp = 1000, ActiveBattleCount = 2, FeaturedWatchBattleId = 900101, IsGoldLeyline = true, GarrisonCount = 4 });
-            resp.Leylines.Add(new GuildWarLeylineView { LeylineId = 2, Name = "碧渊水宫 · 灵脉", SceneConfigId = 5, OwnerGuildId = 10002, OwnerGuildName = "沧澜盟", BannerHp = 380, BannerMaxHp = 1000, UnderSiege = true, ActiveBattleCount = 1, FeaturedWatchBattleId = 900102, GarrisonCount = 5 });
+            resp.Leylines.Add(new GuildWarLeylineView { LeylineId = 2, Name = "青岚镇 · 灵脉", SceneConfigId = 4, OwnerGuildId = 10002, OwnerGuildName = "沧澜盟", BannerHp = 380, BannerMaxHp = 1000, UnderSiege = true, ActiveBattleCount = 1, FeaturedWatchBattleId = 900102, GarrisonCount = 5 });
             resp.Leylines.Add(new GuildWarLeylineView { LeylineId = 3, Name = "月汐湾 · 灵脉", SceneConfigId = 3, OwnerGuildId = 10003, OwnerGuildName = "归墟堂", BannerHp = 600, BannerMaxHp = 1000, ShieldUntilMs = 1_795_431_150_000UL, GarrisonCount = 3 });
             resp.Milestones.Add(new GuildWarMilestoneView { MilestoneId = 1, RequiredMerit = 300, GuildMerit = 1420, Claimed = true, Claimable = false });
             resp.Milestones.Add(new GuildWarMilestoneView { MilestoneId = 2, RequiredMerit = 1200, GuildMerit = 1420, Claimed = false, Claimable = true });

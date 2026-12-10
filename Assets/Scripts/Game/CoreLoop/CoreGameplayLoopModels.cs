@@ -888,6 +888,56 @@ namespace MmorpgClient.Game.CoreLoop
             _ => UiText.Get(UiTextIds.GAME_CORELOOP_0110),
         };
 
+        /// <summary>预告目标头顶的短字角标(两字),比 <see cref="TelegraphIntentTitle"/> 短,放得进单位名牌。</summary>
+        public static string TelegraphShortLabel(uint intentKind) => intentKind switch
+        {
+            1u => UiText.Get(UiTextIds.GAME_CORELOOP_0393),
+            2u => UiText.Get(UiTextIds.GAME_CORELOOP_0394),
+            3u => UiText.Get(UiTextIds.GAME_CORELOOP_0395),
+            4u => UiText.Get(UiTextIds.GAME_CORELOOP_0396),
+            5u => UiText.Get(UiTextIds.GAME_CORELOOP_0397),
+            6u => UiText.Get(UiTextIds.GAME_CORELOOP_0398),
+            7u => UiText.Get(UiTextIds.GAME_CORELOOP_0399),
+            8u => UiText.Get(UiTextIds.GAME_CORELOOP_0400),
+            9u => UiText.Get(UiTextIds.GAME_CORELOOP_0401),
+            TelegraphKindWildWindGust => UiText.Get(UiTextIds.GAME_CORELOOP_0402),
+            _ => UiText.Get(UiTextIds.UI_BATTLE_0221),
+        };
+
+        /// <summary>
+        /// 预告目标 → 头顶短字角标。已结算 / 已取消(Status 4、5)的预告不标;同一单位被多条预告点名时
+        /// 按预告顺序以「·」连接并去重(如「重劈·回春」),一眼分清谁挨哪一招。
+        /// </summary>
+        public static Dictionary<ulong, string> CollectTelegraphTargetLabels(IReadOnlyList<BattleTelegraphView> telegraphs)
+        {
+            var labelsByTarget = new Dictionary<ulong, List<string>>();
+            void Mark(ulong targetId, string label)
+            {
+                if (targetId == 0ul) return;
+                if (!labelsByTarget.TryGetValue(targetId, out var labels)) labelsByTarget[targetId] = labels = new List<string>(2);
+                if (!labels.Contains(label)) labels.Add(label);
+            }
+            if (telegraphs != null)
+            {
+                foreach (var telegraph in telegraphs)
+                {
+                    if (telegraph == null || telegraph.Status == 4u || telegraph.Status == 5u) continue;
+                    string label = TelegraphShortLabel(telegraph.IntentKind);
+                    if (telegraph.TargetActorIds != null && telegraph.TargetActorIds.Count > 0)
+                    {
+                        foreach (var targetId in telegraph.TargetActorIds) Mark(targetId, label);
+                    }
+                    else
+                    {
+                        Mark(telegraph.TargetActorId, label);
+                    }
+                }
+            }
+            var result = new Dictionary<ulong, string>(labelsByTarget.Count);
+            foreach (var pair in labelsByTarget) result[pair.Key] = string.Join("·", pair.Value);
+            return result;
+        }
+
         /// <summary>
         /// 收集本回合适合展示「一键化劲防御」快捷按钮的本人或本人存活出战宠 actor_id 列表：
         /// 仅当单位仍在 PendingActorIds 且被本回合发动的慢速重劈/法术重击/春禧重击点名时返回。

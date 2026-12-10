@@ -711,7 +711,7 @@ namespace MmorpgClient.UI.Ugui.Jubaozhai
                 string kindLabel = string.Equals(item.AssetKind, "PET", StringComparison.OrdinalIgnoreCase)
                     ? UiText.Get(UiTextIds.GAME_JUBAOZHAI_0130) : (string.Equals(item.AssetKind, "CHARACTER", StringComparison.OrdinalIgnoreCase) ? UiText.Get(UiTextIds.GAME_JUBAOZHAI_0129) : UiText.Get(UiTextIds.UI_JUBAOZHAI_0248));
                 GameplayUiArt.Text(row, $"{(isSelected ? "✓ " : "")}{item.Title}", 20f, 6f, 520f, 32f, 23f, isSelected ? JadeTint : GameplayUiArt.Ink);
-                GameplayUiArt.Text(row, $"#{item.ListingId} · {kindLabel} · {item.Phase}/{item.State}", 20f, 38f, 520f, 26f, 17f, GameplayUiArt.Muted);
+                GameplayUiArt.Text(row, $"#{item.ListingId} · {kindLabel} · {UiText.Get(TradeStatusText.RmbConsignmentTextId(item))}", 20f, 38f, 520f, 26f, 17f, GameplayUiArt.Muted);
 
                 GameplayUiArt.Text(row, EconomyFormat.FormatMoney(item.PriceFen, "CNY"), 560f, 14f, 240f, 40f, 25f, JadeTint);
 

@@ -53,7 +53,7 @@ namespace MmorpgClient.UI.Ugui.Guild
         }
 
         public static bool IsWildWarScene(uint sceneConfigId) =>
-            sceneConfigId == 2u || sceneConfigId == 3u || sceneConfigId == 5u;
+            sceneConfigId == 2u || sceneConfigId == 3u || sceneConfigId == 4u;
 
         public void SetContext(GuildWarClient client, ulong myGuildId, uint sceneConfigId)
         {

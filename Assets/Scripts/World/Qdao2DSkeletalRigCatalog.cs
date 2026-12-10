@@ -222,6 +222,27 @@ namespace MmorpgClient.World
             "mt04_yushizi_steed", "mt05_auspicious_crane", "mt06_golden_koi",
         };
 
+        /// <summary>风格线 5：温润古彩手绘 Q 版首批 8 只灵宠（30fps 5 动作 2D 骨骼）。</summary>
+        public static readonly string[] Style5SoftPastelPetRigIds =
+        {
+            "sp_pet_01_apricot_fox", "sp_pet_02_jade_hound", "sp_pet_03_peach_rabbit", "sp_pet_04_gilded_sparrow",
+            "sp_pet_05_celadon_turtle", "sp_pet_06_persimmon_cat", "sp_pet_07_cloud_carp", "sp_pet_08_bamboo_panda",
+        };
+
+        /// <summary>风格线 5：温润古彩手绘 Q 版首批 8 只战斗怪物/Boss（30fps 5 动作 2D 骨骼）。</summary>
+        public static readonly string[] Style5SoftPastelMonsterRigIds =
+        {
+            "sp_m01_clay_soldier", "sp_m02_vine_imp", "sp_m03_mountain_wolf", "sp_m04_amber_toad",
+            "sp_m05_silk_bandit", "sp_m06_river_serpent", "sp_m07_bronze_golem_boss", "sp_m08_crimson_general_boss",
+        };
+
+        /// <summary>风格线 5：温润古彩手绘 Q 版首批 8 位天墉城 2.5D NPC。</summary>
+        public static readonly string[] Style5TianyongNpcIds =
+        {
+            "sp_npc_01_innkeeper", "sp_npc_02_flower_girl", "sp_npc_03_blacksmith", "sp_npc_04_fortune_teller",
+            "sp_npc_05_pastry_chef", "sp_npc_06_ferryman", "sp_npc_07_guild_steward", "sp_npc_08_music_lady",
+        };
+
         /// <summary>风格线 6：精致厚涂绘本国风 Q 版全量 33 位主角（Wave 1-4 32 位名著主角 + 原创执笔青衣画师 pb_33，含 30fps 跑步 + 战斗 5 动作）。</summary>
         public static readonly string[] Style6PainterlyStorybookCharacterIds =
         {
@@ -234,6 +255,34 @@ namespace MmorpgClient.World
             "pb_25_zhou_yu", "pb_26_ma_chao", "pb_27_huang_zhong", "pb_28_sima_yi",
             "pb_29_hua_rong", "pb_30_shi_jin", "pb_31_qin_ming", "pb_32_ruan_xiaoqi",
             "pb_33_qingyi_huashi",
+        };
+
+        /// <summary>风格线 6：精致厚涂绘本国风 Q 版首批 8 只灵宠（30fps 5 动作 2D 骨骼）。</summary>
+        public static readonly string[] Style6PainterlyPetRigIds =
+        {
+            "pb_pet_01_jade_fox", "pb_pet_02_ink_panda", "pb_pet_03_cloud_deer", "pb_pet_04_plum_crane",
+            "pb_pet_05_lotus_carp", "pb_pet_06_cinnabar_lion", "pb_pet_07_moon_rabbit", "pb_pet_08_pine_owl",
+        };
+
+        /// <summary>风格线 6：精致厚涂绘本国风 Q 版首批 8 只战斗怪物/Boss（30fps 5 动作 2D 骨骼）。</summary>
+        public static readonly string[] Style6PainterlyMonsterRigIds =
+        {
+            "pb_m01_ink_sprite", "pb_m02_moss_golem", "pb_m03_bamboo_bandit", "pb_m04_lantern_wisp",
+            "pb_m05_iron_boar", "pb_m06_jade_serpent", "pb_m07_black_bear_boss", "pb_m08_painted_scroll_boss",
+        };
+
+        /// <summary>风格线 6：精致厚涂绘本国风 Q 版首批 6 只通用可骑乘坐骑（30fps idle/run，支持动态上马）。</summary>
+        public static readonly string[] Style6MountRigIds =
+        {
+            "pb_mt01_cloud_pony", "pb_mt02_celadon_deer", "pb_mt03_amber_tiger",
+            "pb_mt04_jade_qilin_mount", "pb_mt05_ink_crane_mount", "pb_mt06_gilded_koi_mount",
+        };
+
+        /// <summary>风格线 6：精致厚涂绘本国风 Q 版首批 8 位天墉城 2.5D NPC。</summary>
+        public static readonly string[] Style6TianyongNpcIds =
+        {
+            "pb_npc_01_calligrapher", "pb_npc_02_tea_maiden", "pb_npc_03_lantern_artisan", "pb_npc_04_herb_elder",
+            "pb_npc_05_silk_merchant", "pb_npc_06_storyteller", "pb_npc_07_bridge_guard", "pb_npc_08_porcelain_girl",
         };
 
         /// <summary>原版经典 11 位主角（保留各自原画风转制为 30fps 2D 骨骼，彻底替代旧版逐帧序列帧）。</summary>
@@ -252,7 +301,25 @@ namespace MmorpgClient.World
             "20_star_formation_master_girl",
         };
 
-        /// <summary>原版 7 只人形灵宠（保留各自原绘本画风转制为 30fps 2D 骨骼；非人形 07-cangzhanglin 已下线并由 27-jade-qilin 承接）。</summary>
+        /// <summary>P2 剩余 13 位历史角色全量转制 30fps 5 动作 2D 骨骼（8 位 OriginalEntries + 5 位有原图 SocialV1 Entries）。</summary>
+        public static readonly string[] LegacyRemainingCharacterIds =
+        {
+            "11_jade_fist_flat_top_boy",
+            "12_iron_saber_flat_top_boy",
+            "13_short_hair_wind_blade_girl",
+            "16_golden_bell_dancer_girl",
+            "18_desert_sun_monk_girl",
+            "19_spirit_beast_tamer_boy",
+            "21_lidazui_hair_cook_boy",
+            "22_lidazui_hair_waiter_saber_boy",
+            "24_lu_dongbin",
+            "25_lion_drum_guard",
+            "27_ink_kite_ranger",
+            "29_he_xiangu",
+            "30_han_xiangzi",
+        };
+
+        /// <summary>原版 7 只人形灵宠（保留各自原绘本画风转制为 30fps 2D 骨骼）。</summary>
         public static readonly string[] LegacyHumanoidPetRigIds =
         {
             "02-jiangling",
@@ -262,6 +329,25 @@ namespace MmorpgClient.World
             "14-feierling",
             "15-landuoxian",
             "16-luhualing",
+        };
+
+        /// <summary>原版非人形四足灵宠独立 2D 骨骼（07-cangzhanglin 苍嶂麟，独立承接 petTableId=12 / modelId=1012）。</summary>
+        public static readonly string[] LegacyQuadrupedPetRigIds =
+        {
+            "07-cangzhanglin",
+        };
+
+        /// <summary>P1 历史旧战斗 8 只怪物全量转制 30fps 5 动作 2D 骨骼（对应 Battle/Monsters/{1..6,109,110}）。</summary>
+        public static readonly string[] BattleLegacyMonsterRigIds =
+        {
+            "bm01_wild_wolf",
+            "bm02_mountain_imp",
+            "bm03_fox_demon",
+            "bm04_stone_golem",
+            "bm05_serpent_demon",
+            "bm06_mountain_bandit",
+            "bm109_vanguard_pojun",
+            "bm110_drummer_guzao",
         };
 
         public static readonly string[] AllPureSkeletalCharacterIds = BuildAllPureSkeletalIds();
@@ -327,12 +413,87 @@ namespace MmorpgClient.World
         private static readonly HashSet<string> SoftPastelSet = BuildHashSet(Style5SoftPastelCharacterIds);
         private static readonly HashSet<string> PainterlyStorybookSet = BuildHashSet(Style6PainterlyStorybookCharacterIds);
         private static readonly HashSet<string> LegacyOriginalSet = BuildHashSet(LegacyOriginalCharacterIds);
+        private static readonly HashSet<string> LegacyRemainingSet = BuildHashSet(LegacyRemainingCharacterIds);
         private static readonly HashSet<string> LegacyHumanoidPetSet = BuildHashSet(LegacyHumanoidPetRigIds);
-        private static readonly HashSet<string> PetRigSet = BuildHashSet(RegisteredPetRigIds, Wave3BattlePetRigIds, Wave4BattlePetRigIds, LegacyHumanoidPetRigIds);
-        private static readonly HashSet<string> MonsterRigSet = BuildHashSet(RegisteredMonsterRigIds, Wave4MonsterRigIds);
-        private static readonly HashSet<string> MountRigSet = BuildHashSet(Style5MountRigIds);
-        // 预留 MonsterTableId -> 2DRig 映射（等永久 Monster.xlsx 定稿入表后再绑定具体表 ID）
-        private static readonly Dictionary<uint, string> MonsterTableToRigId = new();
+        private static readonly HashSet<string> PetRigSet = BuildHashSet(RegisteredPetRigIds, Wave3BattlePetRigIds, Wave4BattlePetRigIds, LegacyHumanoidPetRigIds, LegacyQuadrupedPetRigIds, Style6PainterlyPetRigIds, Style5SoftPastelPetRigIds);
+        private static readonly HashSet<string> MonsterRigSet = BuildHashSet(RegisteredMonsterRigIds, Wave4MonsterRigIds, BattleLegacyMonsterRigIds, Style6PainterlyMonsterRigIds, Style5SoftPastelMonsterRigIds);
+        private static readonly HashSet<string> MountRigSet = BuildHashSet(Style5MountRigIds, Style6MountRigIds);
+        // 覆盖 monster.json 全部 63 行表 ID -> 30fps 2D 骨骼怪物映射（不修改永久 Monster.xlsx ID，彻底消灭战斗色块剪影）
+        private static readonly Dictionary<uint, string> MonsterTableToRigId = new()
+        {
+            // 1..6 原生战斗怪物 1:1 专属 2DRig
+            [1u] = "bm01_wild_wolf",
+            [2u] = "bm02_mountain_imp",
+            [3u] = "bm03_fox_demon",
+            [4u] = "bm04_stone_golem",
+            [5u] = "bm05_serpent_demon",
+            [6u] = "bm06_mountain_bandit",
+            // 7..16 主线递进敌军与首领
+            [7u] = "m01_huangjin_soldier",
+            [8u] = "m05_huangnigang_bandit",
+            [9u] = "m06_zheng_tu",
+            [10u] = "m07_lianhuan_cavalry",
+            [11u] = "m04_hua_xiong",
+            [12u] = "m10_yan_liang",
+            [13u] = "m15_zhu_biao",
+            [14u] = "m16_shi_wengong",
+            [15u] = "m12_zhu_rong",
+            [16u] = "m03_dong_zhuo",
+            // 101..116 试炼首领与护卫（109/110 专属破军/鼓噪 2DRig）
+            [101u] = "m04_hua_xiong",
+            [102u] = "m01_huangjin_soldier",
+            [103u] = "m07_lianhuan_cavalry",
+            [104u] = "m02_zhang_jiao",
+            [105u] = "bm03_fox_demon",
+            [106u] = "bm05_serpent_demon",
+            [107u] = "bm02_mountain_imp",
+            [108u] = "bm04_stone_golem",
+            [109u] = "bm109_vanguard_pojun",
+            [110u] = "bm110_drummer_guzao",
+            [111u] = "m08_fang_la",
+            [112u] = "bm01_wild_wolf",
+            [113u] = "m09_yuan_shao",
+            [114u] = "bm110_drummer_guzao",
+            [115u] = "m11_meng_huo",
+            [116u] = "m15_zhu_biao",
+            // 201..209 / 211..219 野外可遇敌（非捕捉态亦走 2DRig 零剪影）
+            [201u] = "bm01_wild_wolf",
+            [202u] = "bm03_fox_demon",
+            [203u] = "bm02_mountain_imp",
+            [204u] = "bm05_serpent_demon",
+            [205u] = "bm06_mountain_bandit",
+            [206u] = "bm04_stone_golem",
+            [207u] = "m01_huangjin_soldier",
+            [208u] = "m05_huangnigang_bandit",
+            [209u] = "m06_zheng_tu",
+            [211u] = "m07_lianhuan_cavalry",
+            [212u] = "bm02_mountain_imp",
+            [213u] = "bm03_fox_demon",
+            [214u] = "bm04_stone_golem",
+            [215u] = "bm05_serpent_demon",
+            [216u] = "bm01_wild_wolf",
+            [217u] = "m10_yan_liang",
+            [218u] = "m12_zhu_rong",
+            [219u] = "m15_zhu_biao",
+            // 301..304 演武木桩/试招靶
+            [301u] = "bm04_stone_golem",
+            [302u] = "m01_huangjin_soldier",
+            [303u] = "bm109_vanguard_pojun",
+            [304u] = "bm110_drummer_guzao",
+            // 311..316 回合残局试炼敌军
+            [311u] = "m02_zhang_jiao",
+            [312u] = "bm06_mountain_bandit",
+            [313u] = "m13_gao_qiu",
+            [314u] = "m14_xi_menqing",
+            [315u] = "m16_shi_wengong",
+            [316u] = "bm03_fox_demon",
+            // 321..323 天墉城传闻奇遇对手
+            [321u] = "m06_zheng_tu",
+            [322u] = "m14_xi_menqing",
+            [323u] = "m08_fang_la",
+        };
+
+        public static IReadOnlyCollection<uint> MappedMonsterTableIds => MonsterTableToRigId.Keys;
 
         private static HashSet<string> BuildHashSet(params string[][] groups)
         {
@@ -365,9 +526,10 @@ namespace MmorpgClient.World
 
         private static string[] BuildRegisteredRigIds()
         {
-            var list = new List<string>(AllPureSkeletalCharacterIds.Length + LegacyOriginalCharacterIds.Length);
+            var list = new List<string>(AllPureSkeletalCharacterIds.Length + LegacyOriginalCharacterIds.Length + LegacyRemainingCharacterIds.Length);
             list.AddRange(AllPureSkeletalCharacterIds);
             list.AddRange(LegacyOriginalCharacterIds);
+            list.AddRange(LegacyRemainingCharacterIds);
             return list.ToArray();
         }
 
@@ -407,10 +569,14 @@ namespace MmorpgClient.World
                    || WuxiaJadeSet.Contains(characterId)
                    || SoftPastelSet.Contains(characterId)
                    || PainterlyStorybookSet.Contains(characterId)
-                   || LegacyOriginalSet.Contains(characterId));
+                   || LegacyOriginalSet.Contains(characterId)
+                   || LegacyRemainingSet.Contains(characterId));
 
         public static bool IsLegacyOriginalCharacter(string characterId)
             => !string.IsNullOrWhiteSpace(characterId) && LegacyOriginalSet.Contains(characterId);
+
+        public static bool IsLegacyRemainingCharacter(string characterId)
+            => !string.IsNullOrWhiteSpace(characterId) && LegacyRemainingSet.Contains(characterId);
 
         public static bool IsLegacyHumanoidPet(string petArtKey)
             => !string.IsNullOrWhiteSpace(petArtKey) && LegacyHumanoidPetSet.Contains(petArtKey);
@@ -731,6 +897,19 @@ namespace MmorpgClient.World
                 case "14_short_hair_snow_summoner_girl": return "雪灵召唤师";
                 case "15_water_dragon_scholar_boy": return "水龙书生";
                 case "20_star_formation_master_girl": return "星阵宗师";
+                case "11_jade_fist_flat_top_boy": return "玉拳平头少年";
+                case "12_iron_saber_flat_top_boy": return "铁刀平头少年";
+                case "13_short_hair_wind_blade_girl": return "短发风刃少女";
+                case "16_golden_bell_dancer_girl": return "金铃舞姬";
+                case "18_desert_sun_monk_girl": return "大漠日僧少女";
+                case "19_spirit_beast_tamer_boy": return "灵兽驯师少年";
+                case "21_lidazui_hair_cook_boy": return "大嘴小厨师";
+                case "22_lidazui_hair_waiter_saber_boy": return "店小二刀客";
+                case "24_lu_dongbin": return "吕洞宾";
+                case "25_lion_drum_guard": return "狮鼓护卫";
+                case "27_ink_kite_ranger": return "墨鸢游侠";
+                case "29_he_xiangu": return "何仙姑";
+                case "30_han_xiangzi": return "韩湘子";
                 case "02-jiangling": return "绛铃";
                 case "04-guideng": return "桂灯童";
                 case "12-yuexianshi": return "月弦师";
@@ -738,6 +917,53 @@ namespace MmorpgClient.World
                 case "14-feierling": return "绯耳灵";
                 case "15-landuoxian": return "岚铎仙";
                 case "16-luhualing": return "露华灵";
+                case "07-cangzhanglin": return "苍嶂麟";
+                case "bm01_wild_wolf": return "野狼";
+                case "bm02_mountain_imp": return "山鬼";
+                case "bm03_fox_demon": return "狐妖";
+                case "bm04_stone_golem": return "石灵";
+                case "bm05_serpent_demon": return "蛇妖";
+                case "bm06_mountain_bandit": return "山贼";
+                case "bm109_vanguard_pojun": return "策应卫·破军";
+                case "bm110_drummer_guzao": return "策应卫·鼓噪";
+                case "pb_pet_01_jade_fox": return "绘本·青玉小灵狐";
+                case "pb_pet_02_ink_panda": return "绘本·墨竹小熊猫";
+                case "pb_pet_03_cloud_deer": return "绘本·青云小瑞鹿";
+                case "pb_pet_04_plum_crane": return "绘本·红梅小仙鹤";
+                case "pb_pet_05_lotus_carp": return "绘本·荷露金锦鲤";
+                case "pb_pet_06_cinnabar_lion": return "绘本·朱砂瑞狮幼崽";
+                case "pb_pet_07_moon_rabbit": return "绘本·桂月玉兔灵";
+                case "pb_pet_08_pine_owl": return "绘本·松风书灵鸮";
+                case "pb_m01_ink_sprite": return "绘本·墨潭小妖";
+                case "pb_m02_moss_golem": return "绘本·青苔古石灵";
+                case "pb_m03_bamboo_bandit": return "绘本·竹林山贼头目";
+                case "pb_m04_lantern_wisp": return "绘本·古道提灯怪";
+                case "pb_m05_iron_boar": return "绘本·铁鬃野山猪";
+                case "pb_m06_jade_serpent": return "绘本·翠鳞盘山蛇";
+                case "pb_m07_black_bear_boss": return "绘本·黑风山熊王";
+                case "pb_m08_painted_scroll_boss": return "绘本·丹青画灵尊";
+                case "pb_mt01_cloud_pony": return "绘本·绘卷云白驹";
+                case "pb_mt02_celadon_deer": return "绘本·青瓷九色鹿";
+                case "pb_mt03_amber_tiger": return "绘本·琥珀斑斓虎";
+                case "pb_mt04_jade_qilin_mount": return "绘本·青玉踏云麟";
+                case "pb_mt05_ink_crane_mount": return "绘本·松墨乘风鹤";
+                case "pb_mt06_gilded_koi_mount": return "绘本·描金游画鲤";
+                case "sp_pet_01_apricot_fox": return "古彩·杏花小赤狐";
+                case "sp_pet_02_jade_hound": return "古彩·青玉小灵犬";
+                case "sp_pet_03_peach_rabbit": return "古彩·桃夭垂耳兔";
+                case "sp_pet_04_gilded_sparrow": return "古彩·金羽报喜雀";
+                case "sp_pet_05_celadon_turtle": return "古彩·碧波玄玉龟";
+                case "sp_pet_06_persimmon_cat": return "古彩·柿橘招财猫";
+                case "sp_pet_07_cloud_carp": return "古彩·烟波素锦鲤";
+                case "sp_pet_08_bamboo_panda": return "古彩·春竹滚滚熊";
+                case "sp_m01_clay_soldier": return "古彩·陶俑哨兵";
+                case "sp_m02_vine_imp": return "古彩·藤萝小精怪";
+                case "sp_m03_mountain_wolf": return "古彩·霜毛山狼";
+                case "sp_m04_amber_toad": return "古彩·金蟾山怪";
+                case "sp_m05_silk_bandit": return "古彩·草莽红巾贼";
+                case "sp_m06_river_serpent": return "古彩·碧水大青蛇";
+                case "sp_m07_bronze_golem_boss": return "古彩·青铜镇殿傀儡";
+                case "sp_m08_crimson_general_boss": return "古彩·赤甲山寨大王";
                 default: return QdaoCharacterCatalog.Find(characterId)?.Name ?? characterId;
             }
         }

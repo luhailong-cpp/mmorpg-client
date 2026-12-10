@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using MmorpgClient.Audio;
 using MmorpgClient.UI.Ugui.Tweening;
 using UnityEngine;
 using MmorpgClient.Game.Battle.Presentation;
@@ -86,6 +87,12 @@ namespace MmorpgClient.UI.Ugui.Battle
             image.gameObject.SetActive(delay <= 0f);
             _active.Add(image);
 
+            if (delay <= 0f && (fxId == "cast_charge" || fxId == "buff_rise" ||
+                fxId == "zixiao_leizhen_telegraph" || fxId == "vfx_zixiao_alt_telegraph"))
+            {
+                GameAudioService.NotifyBattleFx(fxId, onImpact: false);
+            }
+
             bool hitFired = false;
             int clampedHit = Mathf.Clamp(hitFrame, 0, strip.Count - 1);
             int lastFrame = -1;
@@ -105,12 +112,18 @@ namespace MmorpgClient.UI.Ugui.Battle
                     if (!hitFired && frame >= clampedHit)
                     {
                         hitFired = true;
+                        GameAudioService.NotifyBattleFx(fxId, onImpact: true);
                         SafeInvoke(onHitFrame);
                     }
                 }))
                 .OnComplete((RealtimeTweenCallback)(() =>
                 {
-                    if (!hitFired) { hitFired = true; SafeInvoke(onHitFrame); }
+                    if (!hitFired)
+                    {
+                        hitFired = true;
+                        GameAudioService.NotifyBattleFx(fxId, onImpact: true);
+                        SafeInvoke(onHitFrame);
+                    }
                     Recycle(image);
                     SafeInvoke(onComplete);
                 }));
@@ -159,6 +172,7 @@ namespace MmorpgClient.UI.Ugui.Battle
             place(from);
             image.gameObject.SetActive(true);
             _active.Add(image);
+            GameAudioService.NotifyBattleProjectile(fxId);
             var go = image.gameObject;
             RealtimeTween.To(0f, 1f, seconds).SetEase(RealtimeEase.Linear).SetIgnoreEngineTimeScale(true)
                 .SetTarget(go)
@@ -194,10 +208,13 @@ namespace MmorpgClient.UI.Ugui.Battle
         public void Dispose()
         {
             Clear();
+            GameAudioService.NotifyBattleEnded();
             while (_pool.Count > 0)
             {
                 var image = _pool.Pop();
-                if (image != null) UnityEngine.Object.Destroy(image.gameObject);
+                if (image == null) continue;
+                if (Application.isPlaying) UnityEngine.Object.Destroy(image.gameObject);
+                else UnityEngine.Object.DestroyImmediate(image.gameObject);
             }
         }
 
@@ -279,6 +296,7 @@ namespace MmorpgClient.UI.Ugui.Battle
             rt.SetSiblingIndex(Mathf.Max(0, siblingIndex));
             image.gameObject.SetActive(true);
             _active.Add(image);
+            GameAudioService.NotifyAfterimageWhoosh();
 
             var go = image.gameObject;
             RealtimeTween.To(alpha, 0f, BattleTempo.Scale(seconds)).SetEase(RealtimeEase.QuadOut).SetIgnoreEngineTimeScale(true)
@@ -309,7 +327,9 @@ namespace MmorpgClient.UI.Ugui.Battle
             while (_pool.Count > 0)
             {
                 var image = _pool.Pop();
-                if (image != null) UnityEngine.Object.Destroy(image.gameObject);
+                if (image == null) continue;
+                if (Application.isPlaying) UnityEngine.Object.Destroy(image.gameObject);
+                else UnityEngine.Object.DestroyImmediate(image.gameObject);
             }
         }
 

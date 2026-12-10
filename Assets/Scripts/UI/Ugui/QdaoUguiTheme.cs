@@ -198,7 +198,23 @@ namespace MmorpgClient.UI.Ugui
                 if (_cjkFallback == null || !HasValidAtlas(_cjkFallback))
                 {
                     _cjkFallback = Resources.Load<TMP_FontAsset>(SimKaiSdfPath);
-                    if (_cjkFallback != null)
+                    if (_cjkFallback == null || !HasValidAtlas(_cjkFallback))
+                    {
+                        var simKaiSource = Resources.Load<Font>(SimKaiFontPath);
+                        if (simKaiSource != null)
+                        {
+                            _cjkFallback = TMP_FontAsset.CreateFontAsset(
+                                simKaiSource, 72, 7, UnityEngine.TextCore.LowLevel.GlyphRenderMode.SDFAA,
+                                1024, 1024, AtlasPopulationMode.Dynamic, true);
+                            if (_cjkFallback != null)
+                            {
+                                _cjkFallback.name = "SimKai Fallback SDF (Runtime)";
+                                _cjkFallback.hideFlags = HideFlags.DontSave;
+                                if (_cjkFallback.material != null) _cjkFallback.material.hideFlags = HideFlags.DontSave;
+                            }
+                        }
+                    }
+                    if (_cjkFallback != null && HasValidAtlas(_cjkFallback))
                     {
                         _cjkFallback.isMultiAtlasTexturesEnabled = true;
                         ProtectFontAtlas(_cjkFallback);

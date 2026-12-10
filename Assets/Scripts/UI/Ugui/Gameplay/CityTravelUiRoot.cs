@@ -67,6 +67,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
         private uint _pendingZoneId;
         private object _gateAtRequest;
         private string _pendingAppearance = "normal";
+        private bool _seamlessPortalTravelSilent;
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
         private static void AutoSpawn()
@@ -115,6 +116,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             _window.AppearanceTravelRequested += RequestTravel;
             _window.AppearanceZoneTravelRequested += RequestZoneTravel;
             _window.TideQuickTravelRequested += HandleTideQuickTravelRequested;
+            _window.CrossMapAutoNavigateRequested += HandleCrossMapAutoNavigateRequested;
             _hud.gameObject.SetActive(false);
         }
 
@@ -487,7 +489,38 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             if (_game == null || !_game.InGame || !_game.IsGateReady || !CanTravelNow() || _request.IsPending) return;
             var destination = CurrentMapCatalog.FindForOnline(sceneConfigId);
             if (destination == null || !destination.CanTravelOnline || destination.ForAppearance(appearance) == null || _app.WorldMap == null) return;
+            _seamlessPortalTravelSilent = false;
             BeginTravel(sceneConfigId, appearance);
+        }
+
+        /// <summary>大世界出口踩踏无缝切图入口：复用权威 EnterScene 与 75 秒交接预算，但不弹阻塞地图窗。</summary>
+        public bool RequestSeamlessPortalTravel(uint sceneConfigId, string appearance, out string error)
+        {
+            if (!CanAcceptDirectSceneTravel(sceneConfigId, out error)) return false;
+            var destination = CurrentMapCatalog.FindForOnline(sceneConfigId);
+            string resolved = !string.IsNullOrEmpty(appearance) && destination.ForAppearance(appearance) != null
+                ? appearance : (destination.Appearance ?? "spring");
+            _seamlessPortalTravelSilent = true;
+            BeginTravel(sceneConfigId, resolved);
+            return true;
+        }
+
+        private void HandleCrossMapAutoNavigateRequested(uint targetSceneConfigId)
+        {
+            if (targetSceneConfigId == 0u || targetSceneConfigId == CurrentScene)
+            {
+                HidePanel();
+                return;
+            }
+            var presenter = _app?.WorldMap?.PortalPresenter;
+            string error = null;
+            if (presenter != null && presenter.StartCrossMapAutoNavigate(targetSceneConfigId, out error))
+            {
+                HidePanel();
+                return;
+            }
+            _status = !string.IsNullOrEmpty(error) ? error : "暂无可用跨图路径。";
+            Refresh();
         }
 
 #if UNITY_EDITOR || DEVELOPMENT_BUILD
@@ -521,23 +554,21 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             if (generation == 0) return;
             _pendingAppearance = appearance;
             _status = UiText.Get(UiTextIds.UI_GAMEPLAY_1118);
-            Refresh();
+            if (!_seamlessPortalTravelSilent)
+                Refresh();
             // targetSceneId == 0 由服务端分配聚人线；非 0 时请求直达该分线（如跨图寻神秘商人）。
             StartCoroutine(_game.EnterScene(sceneConfigId, targetSceneId,
                 () =>
                 {
-                    // 受理不等于马上换图：目的地落在别的节点时，服务端要先冻结玩家、存盘、再重发进场请求，
-                    // 最坏一分钟左右才有结论（换图成功，或补推一条失败提示）。客户端分不清这次走没走这条路，
-                    // 所以受理后一律按服务端的交接预算顺延截止时间；仍用三十秒的话会先报“未收到抵达消息”，
-                    // 玩家却还被冻结着，随后又真的换了图，或失败提示到达时请求已不在途、原因看不到。
                     if (!_request.Accept(generation, Time.realtimeSinceStartup,
                             CityTravelRequest.AcceptedHandoffBudgetSeconds)) return;
                     _status = UiText.Get(UiTextIds.UI_GAMEPLAY_1119);
-                    Refresh();
+                    if (!_seamlessPortalTravelSilent) Refresh();
                 },
                 error =>
                 {
                     if (!_request.Fail(generation)) return;
+                    _seamlessPortalTravelSilent = false;
                     Debug.LogWarning("[CityTravel] 传送请求失败：" + error);
                     _status = UiText.Get(UiTextIds.UI_GAMEPLAY_1120);
                     Refresh();
@@ -661,6 +692,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             // 入场通知到了，这趟行程（不论同区还是跨区）到此有了结论；人在哪个区由连接层给出，这里不记。
             _pendingZoneId = 0;
             _gateAtRequest = null;
+            _seamlessPortalTravelSilent = false;
             if (_request.ReceiveScene(scene?.SceneConfigId ?? 0, out bool festival))
             {
                 bool applied = _app.WorldMap != null && _app.WorldMap.TrySetAppearance(_pendingAppearance);
@@ -745,7 +777,11 @@ namespace MmorpgClient.UI.Ugui.Gameplay
         private void OnDestroy()
         {
             CityPanelRegistry.Unregister(this);
-            if (_window != null) _window.TideQuickTravelRequested -= HandleTideQuickTravelRequested;
+            if (_window != null)
+            {
+                _window.TideQuickTravelRequested -= HandleTideQuickTravelRequested;
+                _window.CrossMapAutoNavigateRequested -= HandleCrossMapAutoNavigateRequested;
+            }
             BindChannelClient(null);
             Bind(null);
             if (Instance == this) Instance = null;
@@ -764,11 +800,8 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                         map.SceneConfigId == 2 ? UiText.Get(UiTextIds.UI_GAMEPLAY_1127) :
                         map.SceneConfigId == 3 ? UiText.Get(UiTextIds.UI_GAMEPLAY_1128) :
                         map.SceneConfigId == 4 ? UiText.Get(UiTextIds.UI_GAMEPLAY_1129) :
-                        map.SceneConfigId == 5 ? UiText.Get(UiTextIds.UI_GAMEPLAY_1130) :
                         map.SceneConfigId == 6 ? UiText.Get(UiTextIds.UI_GAMEPLAY_1131) :
                         map.SceneConfigId == 7 ? UiText.Get(UiTextIds.UI_GAMEPLAY_1132) :
-                        map.SceneConfigId == 8 ? UiText.Get(UiTextIds.UI_GAMEPLAY_1133) :
-                        map.SceneConfigId == 9 ? UiText.Get(UiTextIds.UI_GAMEPLAY_1134) :
                         map.SceneConfigId == 10 ? UiText.Get(UiTextIds.UI_GAMEPLAY_1135) :
                         map.SceneConfigId == 11 ? UiText.Get(UiTextIds.UI_GAMEPLAY_1136) :
                         map.SceneConfigId == 12 ? UiText.Get(UiTextIds.UI_GAMEPLAY_1137) :
@@ -780,7 +813,6 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                         map.SceneConfigId == 23 ? UiText.Get(UiTextIds.UI_GAMEPLAY_1143) :
                         map.SceneConfigId == 24 ? UiText.Get(UiTextIds.UI_GAMEPLAY_1144) :
                         map.SceneConfigId == 25 ? UiText.Get(UiTextIds.UI_GAMEPLAY_1145) :
-                        map.SceneConfigId == 26 ? UiText.Get(UiTextIds.UI_GAMEPLAY_1146) :
                         map.SceneConfigId == 27 ? UiText.Get(UiTextIds.UI_GAMEPLAY_1147) :
                         map.SceneConfigId == 28 ? UiText.Get(UiTextIds.UI_GAMEPLAY_1148) :
                         map.SceneConfigId == 29 ? UiText.Get(UiTextIds.UI_GAMEPLAY_1149) :
@@ -793,13 +825,11 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                         map.SceneConfigId == 6000 ? UiText.Get(UiTextIds.UI_GAMEPLAY_1156) :
                         map.SceneConfigId == 7001 ? UiText.Get(UiTextIds.UI_GAMEPLAY_1157) :
                         map.SceneConfigId == 8000 ? UiText.Get(UiTextIds.UI_GAMEPLAY_1158) :
-                        map.SceneConfigId == 8001 ? UiText.Get(UiTextIds.UI_GAMEPLAY_1159) :
                         map.SceneConfigId == 8100 ? UiText.Get(UiTextIds.UI_GAMEPLAY_1160) :
                         map.SceneConfigId == 8200 ? UiText.Get(UiTextIds.UI_GAMEPLAY_1161) :
                         map.SceneConfigId == 9000 ? UiText.Get(UiTextIds.UI_GAMEPLAY_1162) :
                         map.SceneConfigId == 10100 ? UiText.Get(UiTextIds.UI_GAMEPLAY_1163) :
                         map.SceneConfigId == 11000 ? UiText.Get(UiTextIds.UI_GAMEPLAY_1164) :
-                        map.SceneConfigId == 11005 ? UiText.Get(UiTextIds.UI_GAMEPLAY_1165) :
                         map.SceneConfigId == 15000 ? UiText.Get(UiTextIds.UI_GAMEPLAY_1166) :
                         map.SceneConfigId == 19000 ? UiText.Get(UiTextIds.UI_GAMEPLAY_1167) :
                         map.SceneConfigId == 20000 ? UiText.Get(UiTextIds.UI_GAMEPLAY_1168) :

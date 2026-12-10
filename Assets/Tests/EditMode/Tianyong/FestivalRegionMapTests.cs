@@ -15,11 +15,8 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
         [TestCase(2u)]
         [TestCase(3u)]
         [TestCase(4u)]
-        [TestCase(5u)]
         [TestCase(6u)]
         [TestCase(7u)]
-        [TestCase(8u)]
-        [TestCase(9u)]
         [TestCase(10u)]
         [TestCase(11u)]
         [TestCase(12u)]
@@ -31,13 +28,11 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
         [TestCase(23u)]
         [TestCase(24u)]
         [TestCase(25u)]
-        [TestCase(26u)]
         [TestCase(27u)]
         [TestCase(28u)]
         [TestCase(29u)]
         [TestCase(30u)]
         [TestCase(31u)]
-        [TestCase(32u)]
         [TestCase(33u)]
         [TestCase(34u)]
         [TestCase(35u)]
@@ -50,13 +45,11 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
         [TestCase(7000u)]
         [TestCase(7001u)]
         [TestCase(8000u)]
-        [TestCase(8001u)]
         [TestCase(8100u)]
         [TestCase(8200u)]
         [TestCase(9000u)]
         [TestCase(10100u)]
         [TestCase(11000u)]
-        [TestCase(11005u)]
         [TestCase(15000u)]
         [TestCase(18000u)]
         [TestCase(19000u)]
@@ -135,7 +128,7 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
                 runtime.Initialize(null, null, null, TianyongMapConfig.LoadDefault());
                 GameObject previousRoot = null;
                 TianyongNavigationGrid previousNavigation = null;
-                foreach (uint sceneId in new uint[] { 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 1000, 1007, 2000, 3000, 4000, 6000, 7000, 7001, 8000, 8001, 8100, 8200, 9000, 10100, 11000, 11005, 15000, 18000, 19000, 19002, 20000, 23000, 23007, 24000, 33009, 40140, 41081, 50001, 60000, 1 })
+                foreach (uint sceneId in new uint[] { 1, 2, 3, 4, 6, 7, 10, 11, 12, 13, 14, 15, 16, 22, 23, 24, 25, 27, 28, 29, 30, 31, 33, 34, 35, 1000, 1007, 2000, 3000, 4000, 6000, 7000, 7001, 8000, 8100, 8200, 9000, 10100, 11000, 15000, 18000, 19000, 19002, 20000, 23000, 23007, 24000, 33009, 40140, 41081, 50001, 60000, 1 })
                 {
                     // GameClient clears its actor world before publishing the scene notification.
                     Invoke(runtime, "HandleLocalPlayerChanged", (object)null);

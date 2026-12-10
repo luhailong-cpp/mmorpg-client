@@ -65,7 +65,6 @@ namespace MmorpgClient.Game.Jubaozhai
     /// <summary>Final category and school copy from jubaozhai-ui/copy.zh-CN.json.</summary>
     public static class JubaozhaiCatalog
     {
-        public const string Title = "万象阁";
         public static string SearchPlaceholder => UiText.Get(UiTextIds.GAME_JUBAOZHAI_0122);
         public static string EmptyTitle => UiText.Get(UiTextIds.GAME_JUBAOZHAI_0123);
         public static string EmptyDescription => UiText.Get(UiTextIds.GAME_JUBAOZHAI_0124);

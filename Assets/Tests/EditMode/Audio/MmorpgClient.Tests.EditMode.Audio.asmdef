@@ -1,0 +1,25 @@
+{
+  "name": "MmorpgClient.Tests.EditMode.Audio",
+  "rootNamespace": "MmorpgClient.Tests.EditMode.Audio",
+  "references": [
+    "MmorpgClient",
+    "UnityEngine.UI",
+    "Unity.TextMeshPro"
+  ],
+  "includePlatforms": [
+    "Editor"
+  ],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": true,
+  "precompiledReferences": [
+    "Google.Protobuf.dll"
+  ],
+  "autoReferenced": false,
+  "defineConstraints": [],
+  "versionDefines": [],
+  "noEngineReferences": false,
+  "optionalUnityReferences": [
+    "TestAssemblies"
+  ]
+}

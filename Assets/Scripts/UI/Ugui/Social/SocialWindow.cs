@@ -49,6 +49,7 @@ namespace MmorpgClient.UI.Ugui.Social
             _root=QdaoUguiFactory.CreateStretch("SocialWindow",parent,Vector4.zero);_root.gameObject.SetActive(false);
             var shade=_root.gameObject.AddComponent<Image>();shade.color=new Color(.025f,.11f,.08f,.69f);shade.raycastTarget=true;_root.gameObject.AddComponent<GameplayInputBlocker>();
             _frame=QdaoUguiFactory.CreateCenteredRect("SocialFrame",_root,2300,930);_frameControls=_frame.gameObject.AddComponent<CanvasGroup>();
+            Tweening.UiInteractiveFeedback.AttachPopupReveal(_frame);
             Art(_frame,"window_frame",0,0,2300,930);Art(_frame,"title_plate",804,-63,692,123);Art(_frame,"lantern",49,-35,55,96,true);Art(_frame,"close_tassel",2215,71,34,94,true);
             _title=Text(_frame,UiText.Get(UiTextIds.UI_SOCIAL_0022),874,-39,552,83,54,Cream,heading:true,align:TextAlignmentOptions.Center,name:"SocialTitle");
             Text(_frame,UiText.Get(UiTextIds.UI_SOCIAL_0023),130,16,430,48,28,Muted,heading:true);Text(_frame,UiText.Get(UiTextIds.UI_SOCIAL_0024),1660,18,478,43,26,Muted,heading:true,align:TextAlignmentOptions.MidlineRight);

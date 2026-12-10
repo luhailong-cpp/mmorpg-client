@@ -3053,7 +3053,7 @@ namespace MmorpgClient.Localization
         /// <summary>南门通衢</summary>
         public const uint GAME_CITYNPC_0130 = 303538u;
 
-        /// <summary>归元城通八景岛、月汐湾与碧渊水宫，灵潮每时辰轮换不催人。你若正好要出海寻宠打本，顺路替街坊捎个信物也挺有意思。</summary>
+        /// <summary>归元城通八景岛、月汐湾与青岚镇，灵潮每时辰轮换不催人。你若正好要出海寻宠打本，顺路替街坊捎个信物也挺有意思。</summary>
         public const uint GAME_CITYNPC_0131 = 303539u;
 
         /// <summary>三图灵潮轮转直传，不限时顺路捎物随时可接！</summary>
@@ -3068,13 +3068,13 @@ namespace MmorpgClient.Localization
         /// <summary>阿禾，真打算补好瓦就提着包出门当一回客人？渡口随时给你留头舱。</summary>
         public const uint GAME_CITYNPC_0135 = 303543u;
 
-        /// <summary>霜姑娘要往碧渊水宫走一遭吗？水宫石阶湿滑，倒正合你的步法。</summary>
+        /// <summary>霜姑娘要往青岚镇走一遭吗？青岚溪桥石阶湿滑，倒正合你的步法。</summary>
         public const uint GAME_CITYNPC_0136 = 303544u;
 
         /// <summary>小炽上船可收好火符，船板刚刷的桐油，最怕火星子！</summary>
         public const uint GAME_CITYNPC_0137 = 303545u;
 
-        /// <summary>苏大夫寄往碧渊水宫茶亭的安神莲心包我已经装盒，顺路哪位道友都能捎去。</summary>
+        /// <summary>苏大夫寄往青岚镇茶亭的安神莲心包我已经装盒，顺路哪位道友都能捎去。</summary>
         public const uint GAME_CITYNPC_0138 = 303546u;
 
         /// <summary>林姑娘乘舟听潮最惬意，八景岛风清，正宜抚琴。</summary>
@@ -3278,13 +3278,13 @@ namespace MmorpgClient.Localization
         /// <summary>新麻缆系上了旧渡船，船家夫妇连声道谢，还往你袖里塞了一枚海风贝壳。</summary>
         public const uint GAME_CITYNPC_0205 = 303613u;
 
-        /// <summary>碧渊水宫 · 安神莲心</summary>
+        /// <summary>青岚镇 · 安神莲心</summary>
         public const uint GAME_CITYNPC_0206 = 303614u;
 
-        /// <summary>替苏青莲捎一包双结安神莲心去碧渊水宫茶亭，不限时，顺路游历即可送达。</summary>
+        /// <summary>替苏青莲捎一包双结安神莲心去青岚镇茶亭，不限时，顺路游历即可送达。</summary>
         public const uint GAME_CITYNPC_0207 = 303615u;
 
-        /// <summary>莲心清香漫过水宫茶亭，恰逢钟鼓微鸣，远近道友皆感神清气爽。</summary>
+        /// <summary>莲心清香漫过青岚镇茶亭，恰逢钟鼓微鸣，远近道友皆感神清气爽。</summary>
         public const uint GAME_CITYNPC_0208 = 303616u;
 
         /// <summary>留灯院旧友</summary>
@@ -3680,10 +3680,10 @@ namespace MmorpgClient.Localization
         /// <summary>风眼蓄风点名时使用一键化劲防御或套盾，可点亮「御风」战法印</summary>
         public const uint GAME_CORELOOP_0084 = 300658u;
 
-        /// <summary>碧渊水宫 · 阳钟期（物理直伤 +20%，阴鼓期换法术点亮「和鸣」）</summary>
+        /// <summary>青岚镇 · 阳钟期（物理直伤 +20%，阴鼓期换法术点亮「和鸣」）</summary>
         public const uint GAME_CORELOOP_0085 = 300659u;
 
-        /// <summary>碧渊水宫 · 阴鼓期（法术直伤 +20%，阳钟期换物理点亮「和鸣」）</summary>
+        /// <summary>青岚镇 · 阴鼓期（法术直伤 +20%，阳钟期换物理点亮「和鸣」）</summary>
         public const uint GAME_CORELOOP_0086 = 300660u;
 
         /// <summary>当前阳钟（物理直伤 +20% · 每 2 回合切换阴鼓）</summary>
@@ -3890,7 +3890,7 @@ namespace MmorpgClient.Localization
         /// <summary>卷四明雷 · 八景岛</summary>
         public const uint GAME_CORELOOP_0154 = 300728u;
 
-        /// <summary>卷四明雷 · 碧渊水宫</summary>
+        /// <summary>卷四明雷 · 青岚镇</summary>
         public const uint GAME_CORELOOP_0155 = 300729u;
 
         /// <summary>卷四明雷 · 月汐湾</summary>
@@ -3905,7 +3905,7 @@ namespace MmorpgClient.Localization
         /// <summary>阳钟物理与阴鼓法术双系应律破阵</summary>
         public const uint GAME_CORELOOP_0159 = 300733u;
 
-        /// <summary>历时 {0} 回合攻克碧渊水宫明雷</summary>
+        /// <summary>历时 {0} 回合攻克青岚镇明雷</summary>
         public const uint GAME_CORELOOP_0160 = 300734u;
 
         /// <summary>精准把握退潮窗口完成终结收官</summary>
@@ -4603,6 +4603,36 @@ namespace MmorpgClient.Localization
 
         /// <summary> · 公平3×3</summary>
         public const uint GAME_CORELOOP_0392 = 300966u;
+
+        /// <summary>重劈</summary>
+        public const uint GAME_CORELOOP_0393 = 303931u;
+
+        /// <summary>回春</summary>
+        public const uint GAME_CORELOOP_0394 = 303932u;
+
+        /// <summary>物防</summary>
+        public const uint GAME_CORELOOP_0395 = 303933u;
+
+        /// <summary>法防</summary>
+        public const uint GAME_CORELOOP_0396 = 303934u;
+
+        /// <summary>蓄盾</summary>
+        public const uint GAME_CORELOOP_0397 = 303935u;
+
+        /// <summary>封灵</summary>
+        public const uint GAME_CORELOOP_0398 = 303936u;
+
+        /// <summary>法击</summary>
+        public const uint GAME_CORELOOP_0399 = 303937u;
+
+        /// <summary>群毒</summary>
+        public const uint GAME_CORELOOP_0400 = 303938u;
+
+        /// <summary>重击</summary>
+        public const uint GAME_CORELOOP_0401 = 303939u;
+
+        /// <summary>强袭</summary>
+        public const uint GAME_CORELOOP_0402 = 303940u;
 
 
         // ── Game_FestivalBeast ──
@@ -6080,7 +6110,7 @@ namespace MmorpgClient.Localization
         /// <summary>八景岛 · 灵脉</summary>
         public const uint GAME_GUILD_0246 = 301451u;
 
-        /// <summary>碧渊水宫 · 灵脉</summary>
+        /// <summary>青岚镇 · 灵脉</summary>
         public const uint GAME_GUILD_0247 = 301452u;
 
         /// <summary>月汐湾 · 灵脉</summary>
@@ -6098,7 +6128,7 @@ namespace MmorpgClient.Localization
         /// <summary>月汐湾</summary>
         public const uint GAME_GUILD_0252 = 301457u;
 
-        /// <summary>碧渊水宫</summary>
+        /// <summary>青岚镇</summary>
         public const uint GAME_GUILD_0253 = 301458u;
 
         /// <summary>行踪不明</summary>
@@ -7216,6 +7246,78 @@ namespace MmorpgClient.Localization
 
         /// <summary>读取应用商店商品失败，请稍后再试。</summary>
         public const uint GAME_JUBAOZHAI_0224 = 301827u;
+
+        /// <summary>公示中</summary>
+        public const uint GAME_JUBAOZHAI_0225 = 303907u;
+
+        /// <summary>在售</summary>
+        public const uint GAME_JUBAOZHAI_0226 = 303908u;
+
+        /// <summary>已到期</summary>
+        public const uint GAME_JUBAOZHAI_0227 = 303909u;
+
+        /// <summary>交易中</summary>
+        public const uint GAME_JUBAOZHAI_0228 = 303910u;
+
+        /// <summary>已售出</summary>
+        public const uint GAME_JUBAOZHAI_0229 = 303911u;
+
+        /// <summary>退回中</summary>
+        public const uint GAME_JUBAOZHAI_0230 = 303912u;
+
+        /// <summary>已退回</summary>
+        public const uint GAME_JUBAOZHAI_0231 = 303913u;
+
+        /// <summary>人工处理中</summary>
+        public const uint GAME_JUBAOZHAI_0232 = 303914u;
+
+        /// <summary>人工处理已结案</summary>
+        public const uint GAME_JUBAOZHAI_0233 = 303915u;
+
+        /// <summary>撤回中</summary>
+        public const uint GAME_JUBAOZHAI_0234 = 303916u;
+
+        /// <summary>上架中</summary>
+        public const uint GAME_JUBAOZHAI_0235 = 303917u;
+
+        /// <summary>已上架</summary>
+        public const uint GAME_JUBAOZHAI_0236 = 303918u;
+
+        /// <summary>交付中</summary>
+        public const uint GAME_JUBAOZHAI_0237 = 303919u;
+
+        /// <summary>退款中</summary>
+        public const uint GAME_JUBAOZHAI_0238 = 303920u;
+
+        /// <summary>处理中</summary>
+        public const uint GAME_JUBAOZHAI_0239 = 303921u;
+
+        /// <summary>待出款</summary>
+        public const uint GAME_JUBAOZHAI_0240 = 303922u;
+
+        /// <summary>已到账</summary>
+        public const uint GAME_JUBAOZHAI_0241 = 303923u;
+
+        /// <summary>出款失败</summary>
+        public const uint GAME_JUBAOZHAI_0242 = 303924u;
+
+        /// <summary>托管中</summary>
+        public const uint GAME_JUBAOZHAI_0243 = 303925u;
+
+        /// <summary>挂单中</summary>
+        public const uint GAME_JUBAOZHAI_0244 = 303926u;
+
+        /// <summary>竞拍中</summary>
+        public const uint GAME_JUBAOZHAI_0245 = 303927u;
+
+        /// <summary>结算中</summary>
+        public const uint GAME_JUBAOZHAI_0246 = 303928u;
+
+        /// <summary>已结束</summary>
+        public const uint GAME_JUBAOZHAI_0247 = 303929u;
+
+        /// <summary>已成交</summary>
+        public const uint GAME_JUBAOZHAI_0248 = 303930u;
 
 
         // ── Game_Mail ──
@@ -12335,7 +12437,7 @@ namespace MmorpgClient.Localization
         /// <summary>需前往八景岛挑战明雷首领（1–5人）</summary>
         public const uint GAME_TRIALJOURNAL_0065 = 303324u;
 
-        /// <summary>需前往碧渊水宫挑战明雷首领（1–5人）</summary>
+        /// <summary>需前往青岚镇挑战明雷首领（1–5人）</summary>
         public const uint GAME_TRIALJOURNAL_0066 = 303325u;
 
         /// <summary>需前往月汐湾挑战明雷首领（1–5人）</summary>
@@ -12680,7 +12782,7 @@ namespace MmorpgClient.Localization
         /// <summary>苍嶂麟（珍稀）、绛铃、桂灯童</summary>
         public const uint GAME_WORLDTRAVEL_0055 = 303878u;
 
-        /// <summary>碧渊水宫 · 灵宠栖息地</summary>
+        /// <summary>青岚镇 · 灵宠栖息地</summary>
         public const uint GAME_WORLDTRAVEL_0056 = 303879u;
 
         /// <summary>玄水水灵</summary>
@@ -14756,6 +14858,30 @@ namespace MmorpgClient.Localization
         /// <summary>亡</summary>
         public const uint UI_BATTLE_0514 = 405131u;
 
+        /// <summary>被沉默不可施放</summary>
+        public const uint UI_BATTLE_0515 = 405349u;
+
+        /// <summary>气血不足</summary>
+        public const uint UI_BATTLE_0516 = 405350u;
+
+        /// <summary>本场次数已用完</summary>
+        public const uint UI_BATTLE_0517 = 405351u;
+
+        /// <summary>蓄力中</summary>
+        public const uint UI_BATTLE_0518 = 405352u;
+
+        /// <summary>切磋禁控</summary>
+        public const uint UI_BATTLE_0519 = 405353u;
+
+        /// <summary>无可选目标</summary>
+        public const uint UI_BATTLE_0520 = 405354u;
+
+        /// <summary>当前不可施放</summary>
+        public const uint UI_BATTLE_0521 = 405355u;
+
+        /// <summary>护卫</summary>
+        public const uint UI_BATTLE_0522 = 405356u;
+
 
         // ── Ui_CoreLoop ──
 
@@ -14789,7 +14915,7 @@ namespace MmorpgClient.Localization
         /// <summary>八景岛 · 明雷</summary>
         public const uint UI_CORELOOP_0010 = 400625u;
 
-        /// <summary>碧渊水宫 · 明雷</summary>
+        /// <summary>青岚镇 · 明雷</summary>
         public const uint UI_CORELOOP_0011 = 400626u;
 
         /// <summary>月汐湾 · 明雷</summary>
@@ -19886,7 +20012,7 @@ namespace MmorpgClient.Localization
         /// <summary>暂无帮战战况快照</summary>
         public const uint UI_GUILD_0068 = 402182u;
 
-        /// <summary>无匹配池 0 秒直打 · 八景岛 / 碧渊水宫 / 月汐湾三灵脉争夺 · 四档周战功宝箱与江湖追杀令。</summary>
+        /// <summary>无匹配池 0 秒直打 · 八景岛 / 青岚镇 / 月汐湾三灵脉争夺 · 四档周战功宝箱与江湖追杀令。</summary>
         public const uint UI_GUILD_0069 = 402183u;
 
         /// <summary>重新同步战况</summary>
@@ -20198,10 +20324,10 @@ namespace MmorpgClient.Localization
         /// <summary>帮战限定</summary>
         public const uint UI_GUILD_0172 = 402286u;
 
-        /// <summary>野外三图（八景岛 / 碧渊水宫 / 月汐湾）路上任意异帮点选直打；归元城永久安全区；第 12 回合起触发「决胜煞气」防拖局。</summary>
+        /// <summary>野外三图（八景岛 / 青岚镇 / 月汐湾）路上任意异帮点选直打；归元城永久安全区；第 12 回合起触发「决胜煞气」防拖局。</summary>
         public const uint UI_GUILD_0173 = 402287u;
 
-        /// <summary>当前视野内暂无扫描到的异帮玩家（进入八景岛 / 碧渊水宫 / 月汐湾后由场景自动巡检同步）。</summary>
+        /// <summary>当前视野内暂无扫描到的异帮玩家（进入八景岛 / 青岚镇 / 月汐湾后由场景自动巡检同步）。</summary>
         public const uint UI_GUILD_0174 = 402288u;
 
         /// <summary> · 和平免战</summary>
@@ -21311,7 +21437,7 @@ namespace MmorpgClient.Localization
         /// <summary>确认申请官方提现 {0}？争议冻结中的金额不可提现，到账以服务端打款状态为准。</summary>
         public const uint UI_JUBAOZHAI_0030 = 402655u;
 
-        /// <summary>珍宝阁单 #{0} 状态已更新：{1} / {2}</summary>
+        /// <summary>珍宝阁单 #{0} 状态已更新：{1}</summary>
         public const uint UI_JUBAOZHAI_0031 = 402656u;
 
         /// <summary>提现申请已提交 提现单号：{0} 申请金额：{1} 状态：{2}</summary>

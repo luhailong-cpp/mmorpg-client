@@ -85,6 +85,7 @@ namespace MmorpgClient.World.CurrentMaps
         private readonly Matrix4x4 _localToWorld;
         private readonly HashSet<int> _seen = new();
         private readonly List<CurrentMapHexCell> _neighbors = new(7);
+        private readonly Point[] _queryPolygon = new Point[4];
         private int _minQ = int.MaxValue, _maxQ = int.MinValue, _minR = int.MaxValue, _maxR = int.MinValue;
         public int CellCount => _cells.Count;
 
@@ -128,13 +129,13 @@ namespace MmorpgClient.World.CurrentMaps
             foreach (var key in _neighbors) if (_cells.TryGetValue(key, out var cell)) Append(cell, output);
 
             // 大视野不能被中心七格截断：把真实视野覆盖的六边形也并入候选。
-            var polygon = MapRectangle(view);
-            Bounds(polygon, out int minQ, out int maxQ, out int minR, out int maxR);
+            FillRectangle(view, _queryPolygon);
+            Bounds(_queryPolygon, out int minQ, out int maxQ, out int minR, out int maxR);
             minQ = Math.Max(minQ, _minQ); maxQ = Math.Min(maxQ, _maxQ);
             minR = Math.Max(minR, _minR); maxR = Math.Min(maxR, _maxR);
             for (int q = minQ; q <= maxQ; q++)
             for (int r = minR; r <= maxR; r++)
-                if (_cells.TryGetValue(new CurrentMapHexCell(q, r), out var cell) && Intersects(polygon, cell.Polygon))
+                if (_cells.TryGetValue(new CurrentMapHexCell(q, r), out var cell) && Intersects(_queryPolygon, cell.Polygon))
                     Append(cell, output);
         }
 
@@ -150,9 +151,20 @@ namespace MmorpgClient.World.CurrentMaps
             return new Point(server.X, server.Y);
         }
 
-        private Point[] MapRectangle(Rect rect) => new[] {
-            MapPoint(new Vector2(rect.xMin, rect.yMin)), MapPoint(new Vector2(rect.xMax, rect.yMin)),
-            MapPoint(new Vector2(rect.xMax, rect.yMax)), MapPoint(new Vector2(rect.xMin, rect.yMax)) };
+        private Point[] MapRectangle(Rect rect)
+        {
+            var points = new Point[4];
+            FillRectangle(rect, points);
+            return points;
+        }
+
+        private void FillRectangle(Rect rect, Point[] output)
+        {
+            output[0] = MapPoint(new Vector2(rect.xMin, rect.yMin));
+            output[1] = MapPoint(new Vector2(rect.xMax, rect.yMin));
+            output[2] = MapPoint(new Vector2(rect.xMax, rect.yMax));
+            output[3] = MapPoint(new Vector2(rect.xMin, rect.yMax));
+        }
 
         private static Point[] HexPolygon(CurrentMapHexCell key)
             => CurrentMapHexGrid.ServerLayout.PolygonCorners(new Hex(key.Q, key.R, key.S)).ToArray();

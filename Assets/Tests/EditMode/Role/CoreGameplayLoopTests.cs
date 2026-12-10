@@ -693,5 +693,32 @@ namespace MmorpgClient.Tests.EditMode.Role
             Assert.That(banner, Is.Not.Null);
             Assert.That(banner.Title, Does.Contain("周常五行"));
         }
+
+        [Test]
+        public void TelegraphTargetLabels_JoinIntentsPerTargetAndSkipResolved()
+        {
+            string cleave = CoreGameplayLoopModels.TelegraphShortLabel(1u);
+            string heal = CoreGameplayLoopModels.TelegraphShortLabel(2u);
+            string venom = CoreGameplayLoopModels.TelegraphShortLabel(8u);
+            Assert.That(cleave, Is.Not.Empty.And.Not.EqualTo(heal));
+            var telegraphs = new List<BattleTelegraphView>
+            {
+                new BattleTelegraphView(5001ul, 101ul, 3u, 1u, 1u, "", "", ""),
+                new BattleTelegraphView(5002ul, 101ul, 3u, 2u, 2u, "", "", ""),
+                new BattleTelegraphView(5001ul, 101ul, 4u, 1u, 1u, "", "", ""), // 同一目标同名预告去重
+                new BattleTelegraphView(5003ul, 0ul, 3u, 8u, 1u, "", "", "", new[] { 102ul, 103ul }), // 多目标逐个标
+                new BattleTelegraphView(5004ul, 104ul, 2u, 1u, 4u, "", "", ""), // 已结算不标
+                new BattleTelegraphView(5004ul, 105ul, 2u, 1u, 5u, "", "", ""), // 已取消不标
+                new BattleTelegraphView(5005ul, 0ul, 3u, 1u, 1u, "", "", ""), // 没有目标不标
+            };
+
+            var labels = CoreGameplayLoopModels.CollectTelegraphTargetLabels(telegraphs);
+
+            Assert.That(labels.Count, Is.EqualTo(3));
+            Assert.That(labels[101ul], Is.EqualTo(cleave + "·" + heal));
+            Assert.That(labels[102ul], Is.EqualTo(venom));
+            Assert.That(labels[103ul], Is.EqualTo(venom));
+            Assert.That(CoreGameplayLoopModels.CollectTelegraphTargetLabels(null), Is.Empty);
+        }
     }
 }

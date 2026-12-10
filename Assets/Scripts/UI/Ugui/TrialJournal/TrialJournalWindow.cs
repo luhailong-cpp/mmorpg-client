@@ -63,6 +63,7 @@ namespace MmorpgClient.UI.Ugui.TrialJournal
         {
             _root = QdaoUguiFactory.CreateRect("TrialJournalWindow", parent, 0f, 0f,
                 TrialJournalUiArt.DesignWidth, TrialJournalUiArt.DesignHeight);
+            Tweening.UiInteractiveFeedback.AttachPopupReveal(_root);
 
             // 主外框、居中标题牌与关闭按钮（对齐 TrialJournalV2 1920×1080 基准坐标）
             TrialJournalUiArt.SlicedOrTint("MainFrame", _root,

@@ -609,6 +609,28 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
             }
         }
 
+        [Test]
+        public void RemoteActor_RejectsNonFiniteMoveSamples_AndClampsHitchExtrapolationAtCap()
+        {
+            float now = 10f;
+            _world = CreateWorld();
+            _world.Clock = () => now;
+            var origin = new Vector3(1f, 0f, 2f);
+            _world.SpawnActor(99, ActorKind.Player, 0, origin, Vector3.zero);
+            var actor = _world.Actors[99].Go.transform;
+
+            _world.ApplyMove(99, new Vector3(float.NaN, 0f, 0f), Vector3.zero, Vector3.right);
+            _world.ApplyMove(99, origin, Vector3.zero, new Vector3(float.PositiveInfinity, 0f, 0f));
+            Assert.That(_world.Actors[99].HasTarget, Is.False);
+            Assert.That(actor.localPosition, Is.EqualTo(origin));
+
+            _world.ApplyMove(99, origin, Vector3.zero, new Vector3(9f, 0f, 0f));
+            // 模拟单帧大卡顿 2.5s：外推仍严格封顶在 MaxExtrapolationSeconds (1s) 内。
+            now += 2.5f;
+            _world.Tick(2.5f);
+            Assert.That(actor.localPosition.x, Is.EqualTo(origin.x + 9f * ActorWorld.MaxExtrapolationSeconds).Within(0.01f));
+        }
+
         private static ActorWorld CreateWorld()
             => new($"[ActorWorld.Test.{Guid.NewGuid():N}]");
     }

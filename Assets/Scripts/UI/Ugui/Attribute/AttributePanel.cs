@@ -68,6 +68,7 @@ namespace MmorpgClient.UI.Ugui.Attribute
             CharacterAttributeVisuals.Skin(window, "window_frame");
             _root = (RectTransform)window.transform;
             _root.gameObject.AddComponent<MmorpgClient.World.Tianyong.GameplayInputBlocker>();
+            Tweening.UiInteractiveFeedback.AttachPopupReveal(_root);
 
             float titleX = (CharacterAttributeVisuals.WindowW - 820f) * 0.5f;
             CharacterAttributeVisuals.Panel("TitlePlate", _root, titleX, -64f, 820f, 138f, "title_plate");

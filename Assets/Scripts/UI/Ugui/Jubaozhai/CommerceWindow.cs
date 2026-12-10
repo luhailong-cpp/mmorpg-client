@@ -428,14 +428,14 @@ namespace MmorpgClient.UI.Ugui.Jubaozhai
             }
             else if (response is RmbConsignmentResponse rmbOne && rmbOne.Listing != null)
             {
-                _status.text = UiText.Format(UiTextIds.UI_JUBAOZHAI_0031,rmbOne.Listing.ListingId,rmbOne.Listing.Phase,rmbOne.Listing.State);
+                _status.text = UiText.Format(UiTextIds.UI_JUBAOZHAI_0031,rmbOne.Listing.ListingId,UiText.Get(TradeStatusText.RmbConsignmentTextId(rmbOne.Listing)));
                 _rmbSubTab = RmbConsignmentSubTab.All;
                 _client.ListRmbConsignments();
             }
             else if (response is WithdrawalResponse wd && wd.Withdrawal != null)
             {
                 Clear();
-                Text(UiText.Format(UiTextIds.UI_JUBAOZHAI_0032,wd.Withdrawal.WithdrawalId,EconomyFormat.FormatMoney(wd.Withdrawal.AmountFen, "CNY"),wd.Withdrawal.State),
+                Text(UiText.Format(UiTextIds.UI_JUBAOZHAI_0032,wd.Withdrawal.WithdrawalId,EconomyFormat.FormatMoney(wd.Withdrawal.AmountFen, "CNY"),UiText.Get(TradeStatusText.RmbWithdrawalTextId(wd.Withdrawal.State))),
                     24, 36, 1960, 260, 27);
                 Action(UiText.Get(UiTextIds.UI_JUBAOZHAI_0033), 24, 330, 360, () => _client.ListSellerIncomes());
                 Action(UiText.Get(UiTextIds.UI_JUBAOZHAI_0034), 410, 330, 320, () => SelectRmbSubTab(RmbConsignmentSubTab.All));
@@ -739,7 +739,7 @@ namespace MmorpgClient.UI.Ugui.Jubaozhai
             catch (OverflowException) { Text(UiText.Get(UiTextIds.UI_JUBAOZHAI_0058), 24, 24); return; }
             Text(UiText.Get(UiTextIds.UI_JUBAOZHAI_0059) + lot.LotId + UiText.Get(UiTextIds.UI_JUBAOZHAI_0060) + EconomyFormat.FormatCurrency(lot.HighestBid, lot.CurrencyType)
                 + UiText.Get(UiTextIds.UI_JUBAOZHAI_0061) + EconomyFormat.FormatCurrency(lot.MinimumIncrement, lot.CurrencyType)
-                + UiText.Get(UiTextIds.UI_JUBAOZHAI_0062) + EconomyFormat.FormatInteger(lot.EndMs > now ? (lot.EndMs - now) / 1000 : 0) + UiText.Get(UiTextIds.UI_JUBAOZHAI_0063) + lot.State, 24, 20, 1850, 220);
+                + UiText.Get(UiTextIds.UI_JUBAOZHAI_0062) + EconomyFormat.FormatInteger(lot.EndMs > now ? (lot.EndMs - now) / 1000 : 0) + UiText.Get(UiTextIds.UI_JUBAOZHAI_0063) + UiText.Get(TradeStatusText.AuctionLotTextId(lot)), 24, 20, 1850, 220);
             var amount = Input(UiText.Get(UiTextIds.UI_JUBAOZHAI_0064), 24, 260, 620, minimum.ToString(CultureInfo.InvariantCulture));
             Action(UiText.Get(UiTextIds.UI_JUBAOZHAI_0065), 690, 300, 320, () => { if (Positive(amount, out var bid)) Confirm(UiText.Get(UiTextIds.UI_JUBAOZHAI_0066) + EconomyFormat.FormatCurrency(bid, lot.CurrencyType) + UiText.Get(UiTextIds.UI_JUBAOZHAI_0067), () => _client.Bid(lot.LotId, bid)); }, true);
             Action(UiText.Get(UiTextIds.UI_JUBAOZHAI_0068), 1040, 300, 320, () => _client.GetLot(lot.LotId));
@@ -1003,7 +1003,7 @@ namespace MmorpgClient.UI.Ugui.Jubaozhai
                 var order = response.Orders[i]; float y = i * 68;
                 Text((order.Side == MarketOrderSide.Buy ? UiText.Get(UiTextIds.UI_JUBAOZHAI_0133) : UiText.Get(UiTextIds.UI_JUBAOZHAI_0134)) + UiText.Get(UiTextIds.UI_JUBAOZHAI_0135) + EconomyFormat.FormatInteger(order.Quantity)
                     + UiText.Get(UiTextIds.UI_JUBAOZHAI_0136) + EconomyFormat.FormatInteger(order.FilledQuantity)
-                    + UiText.Get(UiTextIds.UI_JUBAOZHAI_0137) + EconomyFormat.FormatCurrency(order.UnitPrice, order.CurrencyType) + " · " + order.State, 24, y, 1520);
+                    + UiText.Get(UiTextIds.UI_JUBAOZHAI_0137) + EconomyFormat.FormatCurrency(order.UnitPrice, order.CurrencyType) + " · " + UiText.Get(TradeStatusText.MarketOrderTextId(order)), 24, y, 1520);
                 Action(UiText.Get(UiTextIds.UI_JUBAOZHAI_0138), 1640, y, 370, () => Confirm(UiText.Get(UiTextIds.UI_JUBAOZHAI_0139), () => _client.CancelMarket(order.MarketOrderId)), true);
             }
             Action(UiText.Get(UiTextIds.UI_JUBAOZHAI_0018), 24, 592, 260, () => _client.ListMarket());

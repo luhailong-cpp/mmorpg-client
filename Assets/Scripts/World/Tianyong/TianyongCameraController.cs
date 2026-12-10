@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 namespace MmorpgClient.World.Tianyong
@@ -22,8 +23,10 @@ namespace MmorpgClient.World.Tianyong
         private readonly float _zoomMax;
         private float? _mapZoomMin;
         private Transform _target;
+        private Transform _cachedTargetRoot;
+        private SpriteRenderer _cachedTargetSprite;
+        private readonly List<WorldLabelBillboard> _cachedLabels = new(4);
         private Vector3 _focus = TianyongMapDefinition.DefaultSpawn;
-        private Vector3 _velocity;
         private float _orthographicSize;
         private bool _topDown;
         private Rect _bounds = new(0f, 0f, TianyongMapDefinition.Width, TianyongMapDefinition.Depth);
@@ -65,7 +68,6 @@ namespace MmorpgClient.World.Tianyong
         {
             var target = _target;
             var focus = _focus;
-            var velocity = _velocity;
             var zoom = _orthographicSize;
             var mapZoomMin = _mapZoomMin;
             var topDown = _topDown;
@@ -78,7 +80,7 @@ namespace MmorpgClient.World.Tianyong
             var sortAxis = _camera != null ? _camera.transparencySortAxis : Vector3.zero;
             return () =>
             {
-                _target = target; _focus = focus; _velocity = velocity;
+                _target = target; _focus = focus;
                 _orthographicSize = zoom; _mapZoomMin = mapZoomMin; _topDown = topDown; _bounds = bounds;
                 if (_camera == null) return;
                 _camera.transform.SetPositionAndRotation(position, rotation);
@@ -94,6 +96,9 @@ namespace MmorpgClient.World.Tianyong
         public void SetTarget(Transform target)
         {
             _target = target;
+            _cachedTargetRoot = target;
+            _cachedTargetSprite = null;
+            _cachedLabels.Clear();
             if (target != null)
             {
                 _focus = target.position;
@@ -163,18 +168,10 @@ namespace MmorpgClient.World.Tianyong
             _camera.orthographicSize = FitZoomToPainting(Mathf.Lerp(_camera.orthographicSize,
                 FitZoomToPainting(_orthographicSize),
                 1f - Mathf.Exp(-10f * Mathf.Max(0.0001f, deltaTime))));
+            // 1:1 线性锁定目标焦点，消除 SmoothDamp 弹簧起停滞后与非线性地图位移。
             if (_target != null)
-                _focus = Vector3.SmoothDamp(
-                    _focus,
-                    ClampFocus(TargetFocus(_camera.orthographicSize), _camera.orthographicSize),
-                    ref _velocity,
-                    0.18f,
-                    Mathf.Infinity,
-                    Mathf.Max(0.0001f, deltaTime));
+                _focus = TargetFocus(_camera.orthographicSize);
 
-            // A widening view can outpace smooth follow. Correct the final
-            // position using this frame's rendered size, so it needs no extra
-            // inward jump based on the requested zoom's future viewport.
             _focus = ClampFocus(_focus, _camera.orthographicSize);
             _focus = KeepCloseUpFrameVisible(_focus, _camera.orthographicSize);
             PositionCamera();
@@ -187,7 +184,6 @@ namespace MmorpgClient.World.Tianyong
             if (_target != null) _focus = TargetFocus(_camera.orthographicSize);
             _focus = ClampFocus(_focus, _camera.orthographicSize);
             _focus = KeepCloseUpFrameVisible(_focus, _camera.orthographicSize);
-            _velocity = Vector3.zero;
             PositionCamera();
         }
 
@@ -213,7 +209,12 @@ namespace MmorpgClient.World.Tianyong
         {
             frame = default;
             if (_target == null) return false;
-            var renderer = _target.Find("sprite")?.GetComponent<SpriteRenderer>();
+            if (!ReferenceEquals(_cachedTargetRoot, _target) || _cachedTargetSprite == null)
+            {
+                _cachedTargetRoot = _target;
+                _cachedTargetSprite = _target.Find("sprite")?.GetComponent<SpriteRenderer>();
+            }
+            var renderer = _cachedTargetSprite;
             if (renderer?.sprite == null) return false;
             frame = renderer.sprite.bounds;
             var scale = renderer.transform.lossyScale;
@@ -265,8 +266,6 @@ namespace MmorpgClient.World.Tianyong
             if (minUp <= maxUp) constrained += GroundShift(up, Mathf.Clamp(0f, minUp, maxUp));
             if (minRight <= maxRight) constrained += GroundShift(right, Mathf.Clamp(0f, minRight, maxRight));
             constrained = ClampFocus(constrained, zoom); // Painting containment remains authoritative at its boundary.
-            if (constrained.x != focus.x) _velocity.x = 0f;
-            if (constrained.z != focus.z) _velocity.z = 0f;
             return constrained;
         }
 
@@ -341,8 +340,11 @@ namespace MmorpgClient.World.Tianyong
             // Snap and normal gameplay Tick share exactly the same label layout. Captures do not
             // move or resize the character and need no screenshot-specific nameplate adjustment.
             if (_target != null)
-                foreach (var label in _target.GetComponentsInChildren<WorldLabelBillboard>())
-                    label.RefreshForCamera(_camera);
+            {
+                _target.GetComponentsInChildren(false, _cachedLabels);
+                for (int i = 0; i < _cachedLabels.Count; i++)
+                    _cachedLabels[i].RefreshForCamera(_camera);
+            }
         }
     }
 }

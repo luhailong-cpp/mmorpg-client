@@ -1,0 +1,299 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using MmorpgClient.Game.WorldTravel;
+using MmorpgClient.UI.Ugui;
+using MmorpgClient.UI.Ugui.Gameplay;
+using MmorpgClient.World.CurrentMaps;
+using NUnit.Framework;
+using UnityEngine;
+using UnityEngine.UI;
+
+namespace MmorpgClient.Tests.EditMode.Tianyong
+{
+    public sealed class WorldPortalAndTopologyTests
+    {
+        [SetUp]
+        public void SetUp()
+        {
+            CurrentMapCatalog.ReloadDeliveries();
+            WorldPortalCatalog.Reload();
+        }
+
+        [TearDown]
+        public void TearDown()
+        {
+            CurrentMapCatalog.ReloadDeliveries();
+            WorldPortalCatalog.Reload();
+        }
+
+        [Test]
+        public void RealCatalog_52Maps_PassAllGraphWalkmaskAndTarjanSccChecks()
+        {
+            var graph = WorldPortalCatalog.Graph;
+            Assert.That(graph, Is.Not.Null);
+            Assert.That(graph.Regions.Count, Is.EqualTo(7), "新世界地图应包含全部 7 大地理模块");
+
+            var catalogIds = CurrentMapCatalog.All.Select(m => m.SceneConfigId).ToArray();
+            Assert.That(catalogIds.Length, Is.GreaterThanOrEqualTo(52));
+
+            // 7 大地理模块应无遗漏、无重复地覆盖全部已接入地图
+            var covered = new HashSet<uint>();
+            foreach (var region in graph.Regions)
+            {
+                Assert.That(region.SceneIds.Count, Is.GreaterThan(0), region.Id);
+                foreach (uint sid in region.SceneIds)
+                    Assert.That(covered.Add(sid), Is.True, "地图重复出现在多个模块：" + sid);
+            }
+            Assert.That(covered, Is.EquivalentTo(catalogIds), "7 大模块必须完整覆盖全部已接入地图");
+
+            // 校验全图可达性（BFS）、强连通分量（Tarjan SCC=1）、对称配对、真实 walkmask 可行走与防乒乓间距
+            var issues = WorldTopologyValidator.Validate(
+                graph,
+                catalogIds,
+                (sceneId, unityX, unityZ) =>
+                {
+                    var map = CurrentMapCatalog.Find(sceneId);
+                    return map != null && map.IsWalkable(new UnityEngine.Vector3((float)unityX, 0f, (float)unityZ));
+                },
+                pingPongBufferMeters: 1.5f,
+                enabledOnly: true);
+
+            Assert.That(issues, Is.Empty, string.Join("\n", issues.Select(x => x.ToString())));
+
+            var sccs = WorldTopologyValidator.ComputeTarjanSccs(catalogIds, graph, enabledOnly: true);
+            Assert.That(sccs.Count, Is.EqualTo(1), "全部已接入地图应处于同一个强连通分量内");
+            Assert.That(sccs[0].Count, Is.EqualTo(catalogIds.Length));
+
+            var hops = CrossMapRoutePlanner.ComputeHopsFromRoot(graph, 1u);
+            Assert.That(hops.Count, Is.EqualTo(catalogIds.Length));
+            Assert.That(hops[1u], Is.EqualTo(0));
+            Assert.That(hops[4u], Is.EqualTo(1));
+        }
+
+        [Test]
+        public void Validator_DetectsIslandBlackHoleAsymmetricAndPingPong()
+        {
+            var edges = new[]
+            {
+                // 1 -> 2 正常，但缺少 2 -> 1（使 2 成为黑洞）
+                MakeEdge(1, 2, 1, 2, 10, 10, 50, 50),
+                // 2 -> 3 落点直接落在 3->2 出口旁 0.5m（触发防乒乓告警）
+                MakeEdge(3, 4, 2, 3, 20, 20, 30.5, 30),
+                MakeEdge(4, 3, 3, 2, 30, 30, 80, 80),
+            };
+            // 99 为孤岛地图
+            var graph = new WorldPortalGraph(1u, edges);
+            var issues = WorldTopologyValidator.Validate(graph, new uint[] { 1u, 2u, 3u, 99u });
+
+            Assert.That(issues.Any(i => i.RuleCode == "V2_UNREACHABLE_ISLAND" && i.SceneId == 99u), Is.True);
+            Assert.That(issues.Any(i => i.RuleCode == "V3_NOT_STRONGLY_CONNECTED" && i.SceneId == 2u), Is.True);
+            Assert.That(issues.Any(i => i.RuleCode == "V4_MISSING_PAIR" && i.PortalId == 1u), Is.True);
+            Assert.That(issues.Any(i => i.RuleCode == "V6_PINGPONG_LANDING" && i.PortalId == 3u), Is.True);
+        }
+
+        [Test]
+        public void RoutePlanner_BfsMinHops_And_DijkstraShortestTime_WorkCorrectly()
+        {
+            // 合成图测试：路线 A (1 -> 2 -> 4) 仅 2 跳但 2 号图内需走 600 米；路线 B (1 -> 3 -> 4) 同为 2 跳且图内仅走 15 米
+            var edges = new[]
+            {
+                MakeEdge(10, 11, 1, 2, 0, 0, 0, 0),
+                MakeEdge(11, 10, 2, 1, 0, 0, 0, 0),
+                MakeEdge(12, 13, 2, 4, 600, 0, 0, 0),
+                MakeEdge(13, 12, 4, 2, 0, 0, 600, 0),
+                MakeEdge(20, 21, 1, 3, 10, 0, 0, 0),
+                MakeEdge(21, 20, 3, 1, 0, 0, 10, 0),
+                MakeEdge(22, 23, 3, 4, 15, 0, 0, 0),
+                MakeEdge(23, 22, 4, 3, 0, 0, 15, 0),
+            };
+            var inner = new[]
+            {
+                new MapPortalInnerDistance(2, 10, 12, 600f),
+                new MapPortalInnerDistance(3, 20, 22, 15f),
+            };
+            var synthetic = new WorldPortalGraph(1u, edges, inner);
+
+            var fast = CrossMapRoutePlanner.PlanShortestTime(synthetic, 1u, 0, 0, 4u);
+            Assert.That(fast.Reachable, Is.True);
+            Assert.That(fast.HopCount, Is.EqualTo(2));
+            Assert.That(fast.Steps[0].ToSceneId, Is.EqualTo(3u), "Dijkstra 应避开 600m 长步行中转图而选择总耗时更短路线");
+
+            // 真实 52 图跨图规划：归元城(1) -> 轩辕坟三层(22) 与 山顶雪区(18000)
+            var realGraph = WorldPortalCatalog.Graph;
+            var toTomb3 = CrossMapRoutePlanner.PlanMinHops(realGraph, 1u, 22u);
+            Assert.That(toTomb3.Reachable, Is.True);
+            Assert.That(toTomb3.Steps[0].FromSceneId, Is.EqualTo(1u));
+            Assert.That(toTomb3.Steps[^1].ToSceneId, Is.EqualTo(22u));
+            for (int i = 1; i < toTomb3.Steps.Count; ++i)
+                Assert.That(toTomb3.Steps[i].FromSceneId, Is.EqualTo(toTomb3.Steps[i - 1].ToSceneId));
+
+            // 封印某边后自动绕行其他路径
+            uint blockedPortal = toTomb3.Steps[0].PortalId;
+            var rerouted = CrossMapRoutePlanner.PlanShortestTime(
+                realGraph, 1u, 150.0, 64.0, 22u, edgeFilter: e => e.PortalId != blockedPortal);
+            Assert.That(rerouted.Reachable, Is.True);
+            Assert.That(rerouted.Steps.Any(s => s.PortalId == blockedPortal), Is.False);
+        }
+
+        [Test]
+        public void SeamlessTriggerModel_PrefetchesBeforeExit_TriggersOnEntry_AndSuppressesPingPong()
+        {
+            var portal = MakeEdge(101, 102, 1, 4, 100, 100, 10, 10, triggerRadius: 3.2f, prefetchRadius: 20f);
+            var model = new SeamlessPortalTriggerModel();
+
+            // 刚落地在出口 1.0m 处 -> 自动进入滞回锁定与冷却期
+            model.OnSceneEntered(1u, 101.0, 100.0, nowSeconds: 10.0, new[] { portal }, arrivedFromPairPortalId: 101u);
+            var blocked = model.Evaluate(101.0, 100.0, nowSeconds: 15.0, canTriggerTransition: true);
+            Assert.That(blocked.ShouldTrigger, Is.False, "未出圈离开滞回半径前绝不重复触发回传");
+            Assert.That(blocked.SuppressedByHysteresis, Is.True);
+
+            // 走出 3.2 + 1.5 = 4.7m 外（如 112.0，距出口 12m）-> 滞回解锁且进入 20m 预热区
+            var prefetch = model.Evaluate(112.0, 100.0, nowSeconds: 15.2, canTriggerTransition: true);
+            Assert.That(prefetch.ShouldTrigger, Is.False);
+            Assert.That(prefetch.ShouldPrefetch, Is.True);
+            Assert.That(prefetch.PrefetchPortalId, Is.EqualTo(101u));
+
+            // 再次走回出口 2.0m 内 -> 顺利触发无缝切图
+            var trigger = model.Evaluate(102.0, 100.0, nowSeconds: 15.5, canTriggerTransition: true);
+            Assert.That(trigger.ShouldTrigger, Is.True);
+            Assert.That(trigger.TriggerPortalId, Is.EqualTo(101u));
+        }
+
+        [Test]
+        public void AutoNavigator_ChainsMultiHopJourney_CancelsCleanly_AndCapsReplans()
+        {
+            var edges = new[]
+            {
+                MakeEdge(1, 2, 1, 4, 50, 0, 10, 0),
+                MakeEdge(2, 1, 4, 1, 0, 0, 40, 0),
+                MakeEdge(3, 4, 4, 10100, 90, 0, 15, 0),
+                MakeEdge(4, 3, 10100, 4, 0, 0, 80, 0),
+            };
+            var graph = new WorldPortalGraph(1u, edges);
+            var nav = new CrossMapAutoNavigator();
+            var walkTargets = new List<(uint scene, double x, double z)>();
+            var triggeredPortals = new List<uint>();
+            CrossMapNavEndReason ended = CrossMapNavEndReason.None;
+
+            nav.WalkDestinationRequested += (s, x, z) => walkTargets.Add((s, x, z));
+            nav.PortalTransitionRequested += e => triggeredPortals.Add(e.PortalId);
+            nav.JourneyEnded += (r, _) => ended = r;
+
+            Assert.That(nav.StartJourney(graph, 777UL, 1, 1u, 0, 0, 10100u, 30, 0), Is.True);
+            Assert.That(nav.State, Is.EqualTo(CrossMapNavState.WalkingToPortal));
+            Assert.That(walkTargets[^1], Is.EqualTo((1u, 50.0, 0.0)));
+
+            // 抵达图 1 出口 -> 触发门 1
+            nav.Tick(777UL, 1, 1u, 49.0, 0.0);
+            Assert.That(nav.State, Is.EqualTo(CrossMapNavState.WaitingSceneTransition));
+            Assert.That(triggeredPortals, Is.EqualTo(new uint[] { 1u }));
+
+            // 落地 4 -> 自动走向门 3
+            nav.OnSceneEntered(777UL, 1, 4u, 10.0, 0.0);
+            Assert.That(nav.State, Is.EqualTo(CrossMapNavState.WalkingToPortal));
+            Assert.That(walkTargets[^1], Is.EqualTo((4u, 90.0, 0.0)));
+
+            // 抵达图 4 出口 -> 触发门 3
+            nav.Tick(777UL, 1, 4u, 89.5, 0.0);
+            Assert.That(triggeredPortals, Is.EqualTo(new uint[] { 1u, 3u }));
+
+            // 落地目标图 10100 -> 走向最终坐标 (30, 0) 并抵达
+            nav.OnSceneEntered(777UL, 1, 10100u, 15.0, 0.0);
+            Assert.That(nav.State, Is.EqualTo(CrossMapNavState.WalkingToFinalTarget));
+            nav.Tick(777UL, 1, 10100u, 29.5, 0.0);
+            Assert.That(nav.IsActive, Is.False);
+            Assert.That(ended, Is.EqualTo(CrossMapNavEndReason.Arrived));
+
+            // 偏离预期落地防死循环：最多重规划 1 次，第 2 次偏离直接终止
+            ended = CrossMapNavEndReason.None;
+            Assert.That(nav.StartJourney(graph, 777UL, 2, 1u, 0, 0, 10100u), Is.True);
+            nav.OnSceneEntered(777UL, 2, 1u, 0, 0); // 第 1 次偏离 -> 重规划
+            Assert.That(nav.IsActive, Is.True);
+            nav.OnSceneEntered(777UL, 2, 1u, 0, 0); // 第 2 次偏离 -> 终止
+            Assert.That(nav.IsActive, Is.False);
+            Assert.That(ended, Is.EqualTo(CrossMapNavEndReason.MaxReplansExceeded));
+        }
+
+        [Test]
+        public void WorldMapRegions_AllSevenModulesOpenSubMaps_AndClickEntersOrAutoNavigates()
+        {
+            var root = new GameObject("WorldMapRegionUiTest", typeof(RectTransform));
+            try
+            {
+                var design = QdaoUguiFactory.CreateCenteredRect("Design", root.transform, 2560, 1080);
+                var window = new CityTravelWindow(design);
+                window.SetDestinations(CityTravelUiRoot.CreateDestinations());
+                window.Show(1u, "spring");
+
+                // 确认新版世界地图已加载并存在全部 7 个地理模块入口按钮
+                var regions = WorldPortalCatalog.Graph.Regions;
+                Assert.That(regions.Count, Is.EqualTo(7));
+                var seenSubMaps = new HashSet<uint>();
+                foreach (var region in regions)
+                {
+                    var regionBtn = FindButton(root.transform, "WorldMapRegion_" + region.Id);
+                    Assert.That(regionBtn.gameObject.activeInHierarchy, Is.True);
+                    regionBtn.onClick.Invoke();
+                    Assert.That(window.IsRegionPanelVisible, Is.True);
+                    Assert.That(window.ActiveRegionId, Is.EqualTo(region.Id));
+                    foreach (uint sid in region.SceneIds)
+                    {
+                        var subCard = FindButton(root.transform, "WorldMapSubMap_" + sid);
+                        Assert.That(subCard.gameObject.activeInHierarchy, Is.True, "模块内小地图卡片应可见：" + sid);
+                        seenSubMaps.Add(sid);
+                    }
+                }
+                Assert.That(seenSubMaps.Count, Is.EqualTo(52), "7 个模块点击展开应覆盖全部 52 张小地图");
+
+                // 点击模块内小地图直接进入目标图
+                uint directScene = 0u;
+                string directAppearance = null;
+                window.AppearanceTravelRequested += (s, a) => { directScene = s; directAppearance = a; };
+                window.OpenRegionPanel("underworld");
+                FindButton(root.transform, "WorldMapSubMap_22").onClick.Invoke();
+                Assert.That(directScene, Is.EqualTo(22u));
+                Assert.That(directAppearance, Is.EqualTo("spring"));
+                Assert.That(window.IsRegionPanelVisible, Is.False);
+
+                // 点击模块内「寻路前往」触发无缝跨图自动寻路事件
+                uint navScene = 0u;
+                window.CrossMapAutoNavigateRequested += s => navScene = s;
+                window.OpenRegionPanel("north_snow");
+                FindButton(root.transform, "WorldMapSubMapWalk_18000").onClick.Invoke();
+                Assert.That(navScene, Is.EqualTo(18000u));
+                Assert.That(window.IsRegionPanelVisible, Is.False);
+            }
+            finally
+            {
+                UnityEngine.Object.DestroyImmediate(root);
+            }
+        }
+
+        private static WorldPortalEdge MakeEdge(
+            uint id,
+            uint pairId,
+            uint from,
+            uint to,
+            double fx,
+            double fz,
+            double tx,
+            double tz,
+            float triggerRadius = 3.2f,
+            float prefetchRadius = 20f)
+            => new(
+                id, pairId, from, to,
+                fx, fz, tx, tz,
+                fz, fx, 0.0, tz, tx, 0.0,
+                triggerRadius, prefetchRadius,
+                "East", "West", 1, "测试出口", true);
+
+        private static Button FindButton(UnityEngine.Transform root, string name)
+        {
+            foreach (var button in root.GetComponentsInChildren<Button>(true))
+                if (button.name == name) return button;
+            Assert.Fail("未找到按钮：" + name);
+            return null;
+        }
+    }
+}

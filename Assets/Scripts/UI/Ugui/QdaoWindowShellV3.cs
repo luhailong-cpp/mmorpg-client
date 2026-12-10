@@ -281,6 +281,9 @@ namespace MmorpgClient.UI.Ugui
                 glyph.raycastTarget = false;
             }
 
+            if (parent is RectTransform parentRect)
+                Tweening.UiInteractiveFeedback.AttachPopupReveal(parentRect);
+
             return new MountedShell(true, shellImg, titleLabel, closeBtn, new Rect(shellX, shellY, shellW, shellH));
         }
 

@@ -22,6 +22,7 @@ namespace MmorpgClient.World.Tianyong
         private GameClient _client;
         private TianyongMapInstance _map;
         private TianyongCameraController _cameraController;
+        private ScenePortalRuntimePresenter _portalPresenter;
         private ActorView _localPlayer;
         private uint _activeSceneConfigId;
         private CurrentMapDefinition _currentMap;
@@ -34,6 +35,9 @@ namespace MmorpgClient.World.Tianyong
         internal TianyongCameraController CameraRig => _cameraController;
         public Light DirectionalSun => directionalSun;
         public uint ActiveSceneConfigId => _activeSceneConfigId;
+        public GameClient BoundClient => _client;
+        public TianyongPlayerController LocalPlayerController => ResolveLocalController();
+        public ScenePortalRuntimePresenter PortalPresenter => _portalPresenter;
         public bool FestivalAppearance => _currentMap != null && _currentMap.Appearance != "normal";
         public string Appearance => _currentMap?.Appearance ?? "normal";
         public Vector3 CurrentSpawn => (_currentMap ?? CurrentMapCatalog.FindForOnline(1u)).Spawn;
@@ -73,6 +77,13 @@ namespace MmorpgClient.World.Tianyong
             UnloadMap();
 
             _client = client;
+            if (_portalPresenter == null)
+            {
+                _portalPresenter = GetComponent<ScenePortalRuntimePresenter>();
+                if (_portalPresenter == null) _portalPresenter = gameObject.AddComponent<ScenePortalRuntimePresenter>();
+            }
+            _portalPresenter.Initialize(this);
+            _portalPresenter.OnSessionReset(_client?.PlayerId ?? 0UL);
             config = mapConfig != null ? mapConfig : config != null ? config : TianyongMapConfig.LoadDefault();
             if (config != null) initialTheme = config.InitialTheme;
 
@@ -115,7 +126,21 @@ namespace MmorpgClient.World.Tianyong
         private void HandleSceneEntered(SceneInfoComp sceneInfo)
             => EnterScene(sceneInfo?.SceneConfigId ?? 0);
 
-        private void HandleDisconnected() => UnloadMap();
+        private void HandleDisconnected()
+        {
+            _portalPresenter?.OnSessionReset(0UL);
+            UnloadMap();
+        }
+
+        /// <summary>离线/本地沙盒模式下的类无缝切换入口，复用正式换图原子提交链。</summary>
+        public bool TrySeamlessLocalTransition(uint targetSceneConfigId)
+        {
+            if (targetSceneConfigId == 0u || targetSceneConfigId == _activeSceneConfigId) return false;
+            var nextDef = FindForServerScene(targetSceneConfigId);
+            if (nextDef == null) return false;
+            EnterScene(targetSceneConfigId);
+            return _activeSceneConfigId == targetSceneConfigId;
+        }
 
         private CurrentMapDefinition FindForServerScene(uint sceneConfigId)
         {
@@ -268,6 +293,7 @@ namespace MmorpgClient.World.Tianyong
                 TianyongCameraController.ResolveMapMinimumZoom(_currentMap.SceneConfigId, _currentMap.PixelsPerWorldUnit));
             _cameraController?.SetWorldBounds(_currentMap.EffectiveWorldRect);
             if (_localPlayer?.Go != null) AttachLocalController(_localPlayer, reportRelocation);
+            _portalPresenter?.OnMapReady(_activeSceneConfigId, _currentMap, ResolveLocalController(), _client?.PlayerId ?? 0UL);
             Debug.Log($"[CurrentMap] ready scene={_activeSceneConfigId} map={_currentMap.Key} spawn={CurrentSpawn}");
         }
 
@@ -347,13 +373,33 @@ namespace MmorpgClient.World.Tianyong
             _map.UpdateVisibleChunks(feetPosition, VisibleChunkRadius);
         }
 
+        private GameObject _cachedFocusGo;
+        private TianyongPlayerController _cachedFocusController;
+
+        private TianyongPlayerController ResolveLocalController()
+        {
+            var go = _localPlayer?.Go;
+            if (go == null)
+            {
+                _cachedFocusGo = null;
+                _cachedFocusController = null;
+                return null;
+            }
+            if (!ReferenceEquals(go, _cachedFocusGo) || _cachedFocusController == null)
+            {
+                _cachedFocusGo = go;
+                _cachedFocusController = go.GetComponent<TianyongPlayerController>();
+            }
+            return _cachedFocusController;
+        }
+
         private void ReportRelocatedPlayer()
         {
             if (!_playerRelocated) return;
             _playerRelocated = false;
             if (_localPlayer?.Go == null) return;
             // Network reporting occurs after commit; it cannot roll back artwork.
-            try { _localPlayer.Go.GetComponent<TianyongPlayerController>()?.ReportPositionToServer(); }
+            try { ResolveLocalController()?.ReportPositionToServer(); }
             catch (System.Exception error) { Debug.LogWarning("[CurrentMap] 位置同步失败：" + error.Message); }
         }
 
@@ -363,6 +409,7 @@ namespace MmorpgClient.World.Tianyong
 
             var focus = GetFocusPosition();
             _map.UpdateVisibleChunks(focus, VisibleChunkRadius);
+            _portalPresenter?.TickRuntime(ResolveLocalController(), _client);
         }
 
         private void LateUpdate()
@@ -375,7 +422,7 @@ namespace MmorpgClient.World.Tianyong
         private Vector3 GetFocusPosition()
         {
             if (_localPlayer?.Go == null) return CurrentSpawn;
-            var controller = _localPlayer.Go.GetComponent<TianyongPlayerController>();
+            var controller = ResolveLocalController();
             return controller != null && controller.Motor != null
                 ? controller.FeetPosition
                 : _localPlayer.Go.transform.position;
@@ -401,14 +448,12 @@ namespace MmorpgClient.World.Tianyong
 
         private void UnloadMap()
         {
-            if (_localPlayer?.Go != null)
+            _portalPresenter?.OnMapUnloaded();
+            var controller = ResolveLocalController();
+            if (controller != null)
             {
-                var controller = _localPlayer.Go.GetComponent<TianyongPlayerController>();
-                if (controller != null)
-                {
-                    controller.SuspendForMapChange();
-                    controller.enabled = false;
-                }
+                controller.SuspendForMapChange();
+                controller.enabled = false;
             }
 
             _map?.Dispose();
@@ -417,6 +462,8 @@ namespace MmorpgClient.World.Tianyong
             _activeSceneConfigId = 0;
             _appearance = "normal";
             _localPlayer = null;
+            _cachedFocusGo = null;
+            _cachedFocusController = null;
             _cameraController?.SetTarget(null);
         }
 

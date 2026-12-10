@@ -114,6 +114,7 @@ namespace MmorpgClient.UI.Ugui.Guild
             _frame.anchoredPosition = new Vector2(8f, 0f);
             _frame.localScale = UnityEngine.Vector3.one;
             _frameInput = _frame.gameObject.AddComponent<CanvasGroup>();
+            Tweening.UiInteractiveFeedback.AttachPopupReveal(_frame);
             // 使用透明去底正式底板 GuildFidelity20261016/guild_empty_shell，避免旧不透明外底遮挡场景。
             var shell = Art(_frame, "guild_empty_shell", 0, 0, 1932, 814);
             shell.name = "GuildShell";
@@ -1497,7 +1498,8 @@ namespace MmorpgClient.UI.Ugui.Guild
             var dim = _modal.gameObject.AddComponent<Image>();
             dim.color = new Color(.03f, .10f, .08f, .74f); dim.raycastTarget = true;
             var frame = QdaoUguiFactory.CreateCenteredRect("GuildModalFrame", _modal, 1100, 610);
-            Art(frame, "window_frame", 0, 0, 1100, 610);
+            QdaoWindowShellV3.CreatePaperCard(frame, "GuildModalPaper", 0, 0, 1100, 610, Cream, raycast: true);
+            Tweening.UiInteractiveFeedback.AttachPopupReveal(frame);
             Heading(frame, title, 66, 50, 960, 72, 42);
             Text(frame, description, 66, 140, 968, 106, 29, Muted, true);
             return frame;

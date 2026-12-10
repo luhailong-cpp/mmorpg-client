@@ -55,15 +55,20 @@ namespace MmorpgClient.UI.Ugui.Gameplay
         public bool SelectedFestival => _festival;
         public string SelectedAppearance => _appearance;
         public bool TravelEnabled => _travel.interactable;
+        public int CurrentPageIndex => _pageIndex;
+        public int TotalPages => Math.Max(1, (_onlineDestinations.Count + DestinationsPerPage - 1) / DestinationsPerPage);
         /// <summary>零表示留在本区（默认）。</summary>
         public uint SelectedZoneId => SelectedZone?.ZoneId ?? 0;
 
+        public const int DestinationColumns = 5;
+        public const int DestinationRows = 4;
+        public const int DestinationsPerPage = DestinationColumns * DestinationRows;
+
         private readonly RectTransform _root, _destinationList, _destinationContent, _travelPanel;
-        private readonly ScrollRect _destinationScroll;
         private readonly RawImage _preview;
         private readonly AspectRatioFitter _previewAspect;
-        private readonly TMP_Text _name, _description, _current, _status, _appearanceHint, _travelLabel;
-        private readonly Button _day, _festivalButton, _travel, _zoneButton;
+        private readonly TMP_Text _name, _description, _current, _status, _appearanceHint, _travelLabel, _pageLabel;
+        private readonly Button _day, _festivalButton, _travel, _autoWalk, _zoneButton, _prevPageButton, _nextPageButton;
         private readonly Button _onlineTab;
         private readonly TMP_Text _festivalLabel, _zoneLabel;
         private readonly List<Button> _appearanceButtons = new();
@@ -71,14 +76,19 @@ namespace MmorpgClient.UI.Ugui.Gameplay
         private string _appearance = "normal", _currentAppearance = "normal";
         private IReadOnlyList<CityTravelZone> _zones;
         private int _zoneIndex = -1; // 负一表示本区；其余是 _zones 的下标
-        private const float DestinationStripWidth = 922f;
-        private const float DestinationSpacing = 172f;
+        private const float DestinationGridWidth = 922f;
+        private const float DestinationGridHeight = 262f;
+        private const float DestinationButtonWidth = 176f;
+        private const float DestinationButtonHeight = 58f;
+        private const float DestinationColumnStep = 186f;
+        private const float DestinationRowStep = 68f;
         private readonly Dictionary<CityTravelDestination, Button> _destinationButtons = new();
         private IReadOnlyList<CityTravelDestination> _destinations;
         private IReadOnlyList<CityTravelDestination> _onlineDestinations = Array.Empty<CityTravelDestination>();
         private CityTravelDestination _selected;
         private WorldMapOverviewSnapshot _overview;
         private uint _currentScene;
+        private int _pageIndex;
         private bool _festival, _busy;
 
         public CityTravelWindow(UnityEngine.Transform parent)
@@ -87,9 +97,12 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             var shade=_root.gameObject.AddComponent<Image>();shade.color=new Color(.025f,.10f,.08f,.68f);shade.raycastTarget=true;
             _root.gameObject.AddComponent<GameplayInputBlocker>();
             var frame=QdaoUguiFactory.CreateCenteredRect("CityTravelFrame",_root,2560,1080);
-            QdaoUguiFactory.CreateImage("ApprovedWorldMap",frame,0,0,2560,1080,QdaoUguiTheme.RequireSprite(FidelityResourceRoot+"world_skin"));
+            Tweening.UiInteractiveFeedback.AttachPopupReveal(frame);
+            var worldMapSprite = Resources.Load<Sprite>(WorldMapResourceRoot + "world_map_52_regions")
+                ?? QdaoUguiTheme.RequireSprite(FidelityResourceRoot + "world_skin");
+            QdaoUguiFactory.CreateImage("ApprovedWorldMap",frame,0,0,2560,1080,worldMapSprite);
             var close=QdaoUguiFactory.CreateHitButton("CloseCityTravel",frame,2435,12,93,93);close.onClick.AddListener(Hide);
-            _current=Text(frame,"",278,984,170,40,26,Ink);_current.name="CityTravelCurrent";
+            _current=Text(frame,"",116,984,344,40,26,Ink);_current.name="CityTravelCurrent";
             var travelEntry=QdaoUguiFactory.CreateHitButton("OpenCityTravelOptions",frame,60,970,420,76);
             travelEntry.onClick.AddListener(()=>OpenOptions());
             var trials=QdaoUguiFactory.CreateHitButton("WorldMapTrials",frame,1895,960,305,80);
@@ -97,48 +110,55 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             trials.onClick.AddListener(()=>OpenOptions(UiText.Get(UiTextIds.UI_GAMEPLAY_0287)));
             realms.onClick.AddListener(()=>OpenOptions(UiText.Get(UiTextIds.UI_GAMEPLAY_0288)));
             BuildWorldMapOverlay(frame);
+            BuildWorldRegionModules(frame);
 
-            _travelPanel = QdaoUguiFactory.CreateRect("WorldTravelOptions", frame, 478, 710, 1400, 330);
-            WorldMapImage("TravelOptionsPaper", _travelPanel, 0, 0, 1400, 330,
+            _travelPanel = QdaoUguiFactory.CreateRect("WorldTravelOptions", frame, 478, 480, 1400, 560);
+            WorldMapImage("TravelOptionsPaper", _travelPanel, 0, 0, 1400, 560,
                 "world_map_paper_panel").raycastTarget = true;
             _onlineTab = WorldMapButton("WorldMapTravelTab", UiText.Get(UiTextIds.UI_GAMEPLAY_0289), _travelPanel, 32, 12, 190, 54,
                 "drawer_tab_active", Cream, 29, () => { });
+            _prevPageButton = FidelityButton(_travelPanel, UiText.Get(UiTextIds.UI_CORELOOP_0296), 446, 14, 136, 50,
+                () => SetPage(_pageIndex - 1), 24);
+            _prevPageButton.name = "TravelDestinationsPrevPage";
+            _pageLabel = Text(_travelPanel, "", 590, 14, 188, 50, 24, Ink, alignment: TextAlignmentOptions.Center);
+            _pageLabel.name = "TravelDestinationsPageLabel";
+            _nextPageButton = FidelityButton(_travelPanel, UiText.Get(UiTextIds.UI_CORELOOP_0297), 786, 14, 136, 50,
+                () => SetPage(_pageIndex + 1), 24);
+            _nextPageButton.name = "TravelDestinationsNextPage";
             var dismiss = FidelityButton(_travelPanel, UiText.Get(UiTextIds.UI_BATTLE_0139), 1215, 14, 154, 50,
                 () => _travelPanel.gameObject.SetActive(false), 24);
             dismiss.name = "CloseCityTravelOptions";
-            _destinationList = QdaoUguiFactory.CreateRect("Destinations", _travelPanel, 446, 72, DestinationStripWidth, 58);
-            _destinationList.gameObject.AddComponent<RectMask2D>();
-            _destinationContent = QdaoUguiFactory.CreateRect("DestinationItems", _destinationList, 0, 0, DestinationStripWidth, 58);
-            _destinationScroll = _destinationList.gameObject.AddComponent<ScrollRect>();
-            _destinationScroll.viewport = _destinationList;
-            _destinationScroll.content = _destinationContent;
-            _destinationScroll.horizontal = true;
-            _destinationScroll.vertical = false;
-            _destinationScroll.movementType = ScrollRect.MovementType.Clamped;
-            _destinationScroll.inertia = false;
-            _destinationScroll.scrollSensitivity = 35;
+            _destinationList = QdaoUguiFactory.CreateRect("Destinations", _travelPanel, 446, 76, DestinationGridWidth, DestinationGridHeight);
+            _destinationContent = QdaoUguiFactory.CreateRect("DestinationItems", _destinationList, 0, 0, DestinationGridWidth, DestinationGridHeight);
 
-            QdaoRefreshArt.Panel("MapPreviewPaper", _travelPanel, 32, 80, 390, 216);
-            var previewArea = QdaoUguiFactory.CreateRect("MapPreviewArea", _travelPanel, 40, 88, 374, 200);
+            QdaoRefreshArt.Panel("MapPreviewPaper", _travelPanel, 32, 76, 390, 432);
+            var previewArea = QdaoUguiFactory.CreateRect("MapPreviewArea", _travelPanel, 40, 84, 374, 416);
             var previewRect = QdaoUguiFactory.CreateStretch("SelectedMapPreview", previewArea, Vector4.zero);
             _preview = previewRect.gameObject.AddComponent<RawImage>();
             _preview.raycastTarget = false;
             _previewAspect = previewRect.gameObject.AddComponent<AspectRatioFitter>();
             _previewAspect.aspectMode = AspectRatioFitter.AspectMode.FitInParent;
-            _name=Text(_travelPanel,"",446,142,922,38,28,Ink);_name.name="SelectedDestinationName";
-            _description=Text(_travelPanel,"",446,181,922,30,23,Ink);_description.name="SelectedDestinationDescription";_description.overflowMode=TextOverflowModes.Ellipsis;
-            _appearanceHint=Text(_travelPanel,"",446,216,922,28,21,Muted);_appearanceHint.name="DestinationAppearanceHint";
-            _status=Text(_travelPanel,"",446,302,922,24,21,Ink);_status.name="CityTravelStatus";
-            _day=FidelityButton(_travelPanel,UiText.Get(UiTextIds.UI_GAMEPLAY_0290),446,251,94,46,()=>SelectFestival(false),25);_day.name="DayAppearance";
-            _festivalButton=FidelityButton(_travelPanel,UiText.Get(UiTextIds.UI_GAMEPLAY_0291),548,251,94,46,()=>SelectFestival(true),25);_festivalButton.name="FestivalAppearance";
+            _name=Text(_travelPanel,"",446,348,922,38,28,Ink);_name.name="SelectedDestinationName";
+            _description=Text(_travelPanel,"",446,388,922,30,23,Ink);_description.name="SelectedDestinationDescription";_description.overflowMode=TextOverflowModes.Ellipsis;
+            _appearanceHint=Text(_travelPanel,"",446,422,922,28,21,Muted);_appearanceHint.name="DestinationAppearanceHint";
+            _status=Text(_travelPanel,"",446,516,922,26,21,Ink);_status.name="CityTravelStatus";
+            _day=FidelityButton(_travelPanel,UiText.Get(UiTextIds.UI_GAMEPLAY_0290),446,458,94,46,()=>SelectFestival(false),25);_day.name="DayAppearance";
+            _festivalButton=FidelityButton(_travelPanel,UiText.Get(UiTextIds.UI_GAMEPLAY_0291),548,458,94,46,()=>SelectFestival(true),25);_festivalButton.name="FestivalAppearance";
             _festivalLabel=_festivalButton.GetComponentInChildren<TMP_Text>();
             _appearanceButtons.Add(_day);_appearanceButtons.Add(_festivalButton);
-            _appearanceButtons.Add(FidelityButton(_travelPanel,UiText.Get(UiTextIds.UI_GAMEPLAY_0292),650,251,94,46,()=>SelectAppearance("lantern"),25));
-            _appearanceButtons.Add(FidelityButton(_travelPanel,UiText.Get(UiTextIds.UI_GAMEPLAY_0293),752,251,94,46,()=>SelectAppearance("mid-autumn"),25));
-            _zoneButton=FidelityButton(_travelPanel,UiText.Get(UiTextIds.UI_GAMEPLAY_0294),854,251,150,46,CycleZone,25);_zoneButton.name="TravelZoneCycle";
+            _appearanceButtons.Add(FidelityButton(_travelPanel,UiText.Get(UiTextIds.UI_GAMEPLAY_0292),650,458,94,46,()=>SelectAppearance("lantern"),25));
+            _appearanceButtons.Add(FidelityButton(_travelPanel,UiText.Get(UiTextIds.UI_GAMEPLAY_0293),752,458,94,46,()=>SelectAppearance("mid-autumn"),25));
+            _zoneButton=FidelityButton(_travelPanel,UiText.Get(UiTextIds.UI_GAMEPLAY_0294),854,458,150,46,CycleZone,25);_zoneButton.name="TravelZoneCycle";
             _zoneLabel=_zoneButton.GetComponentInChildren<TMP_Text>();_zoneLabel.overflowMode=TextOverflowModes.Ellipsis;_zoneButton.gameObject.SetActive(false);
-            _travel=WorldMapButton("TravelToSelectedCity", UiText.Get(UiTextIds.UI_GAMEPLAY_0295), _travelPanel, 1018, 247, 350, 54,
-                "drawer_tab_active", Cream, 27, () =>
+            _autoWalk = FidelityButton(_travelPanel, "寻路前往", 978, 456, 134, 50, () =>
+            {
+                if (_selected == null || !_selected.Available || !_selected.OnlineAvailable || _busy) return;
+                if (_selected.SceneConfigId == _currentScene) return;
+                CrossMapAutoNavigateRequested?.Invoke(_selected.SceneConfigId);
+            }, 22);
+            _autoWalk.name = "AutoNavigateToSelectedCity";
+            _travel=WorldMapButton("TravelToSelectedCity", UiText.Get(UiTextIds.UI_GAMEPLAY_0295), _travelPanel, 1120, 454, 248, 54,
+                "drawer_tab_active", Cream, 25, () =>
             {
                 if(_selected==null||!_selected.Available||!_travel.interactable)return;var zone=SelectedZone;
                 if(zone!=null)
@@ -155,6 +175,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
 
         private void OpenOptions(string message=null)
         {
+            CloseRegionPanel();
             _travelPanel.gameObject.SetActive(true);
             if(!string.IsNullOrEmpty(message))_status.text=message;
         }
@@ -171,16 +192,29 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                 {
                     if (destination == null) continue;
                     var button = FidelityButton(_destinationContent, ResolveWorldMapName(destination.SceneConfigId),
-                        0, 0, 166, 58, () => Select(destination), 26);
+                        0, 0, DestinationButtonWidth, DestinationButtonHeight, () => Select(destination), 24);
                     button.name = "CityDestination_" + destination.SceneConfigId;
+                    var label = button.GetComponentInChildren<TMP_Text>();
+                    if (label != null) label.overflowMode = TextOverflowModes.Ellipsis;
                     _destinationButtons.Add(destination, button);
                 }
             }
 
             _selected = null;
+            _pageIndex = 0;
             ReflowDestinationButtons();
             if (_onlineDestinations.Count > 0) Select(_onlineDestinations[0]);
             else Refresh();
+        }
+
+        public void SetPage(int pageIndex)
+        {
+            if (_busy) return;
+            int clamped = Mathf.Clamp(pageIndex, 0, TotalPages - 1);
+            if (clamped == _pageIndex) return;
+            _pageIndex = clamped;
+            ReflowDestinationButtons();
+            Refresh();
         }
 
         public void SetOverview(WorldMapOverviewSnapshot overview, float overviewAgeSeconds = 0f)
@@ -233,11 +267,16 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                     Refresh();
                 }
             }
+            CloseRegionPanel();
             _travelPanel.gameObject.SetActive(false);
             _root.gameObject.SetActive(true);
         }
 
-        public void Hide() { if (_root != null) _root.gameObject.SetActive(false); }
+        public void Hide()
+        {
+            CloseRegionPanel();
+            if (_root != null) _root.gameObject.SetActive(false);
+        }
 
         public void SetState(uint currentScene, bool currentFestival, bool busy, string status)
             => SetState(currentScene,currentFestival ? "spring" : "normal",busy,status);
@@ -249,7 +288,10 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             _busy = busy;
             _status.text = status ?? "";
             var current = FindDestination(_destinations, currentScene);
-            _current.text = current != null ? ResolveWorldMapName(currentScene) : UiText.Get(UiTextIds.UI_GAMEPLAY_0296);
+            string currentName = current != null
+                ? WorldPortalCatalog.ResolveFriendlyName(currentScene, ResolveWorldMapName(currentScene))
+                : UiText.Get(UiTextIds.UI_GAMEPLAY_0296);
+            _current.text = "当前位置：" + currentName;
             if(busy || !string.IsNullOrEmpty(status))_travelPanel.gameObject.SetActive(true);
             Refresh();
         }
@@ -258,6 +300,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
         {
             if (_busy || destination == null || !destination.Available || !destination.OnlineAvailable) return;
             _selected = destination;
+            EnsureDestinationPageVisible(destination);
             _appearance = destination.SceneConfigId == _currentScene && destination.TexturePath(_currentAppearance) != null
                 ? _currentAppearance : destination.DefaultAppearance;
             _festival = _appearance != "normal";
@@ -279,7 +322,9 @@ namespace MmorpgClient.UI.Ugui.Gameplay
         {
             RefreshTideBanner(_overviewAgeSeconds);
             RefreshWorldMapPins();
+            RefreshRegionModulePins();
             _onlineTab.interactable = !_busy;
+            RefreshDestinationPagination();
             foreach (var entry in _destinationButtons)
             {
                 SetTab(entry.Value, entry.Key == _selected);
@@ -344,6 +389,11 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                 : sameScene ? (_selected.HasFestival ? UiText.Get(UiTextIds.UI_GAMEPLAY_0304) : UiText.Get(UiTextIds.UI_GAMEPLAY_0305)) : UiText.Get(UiTextIds.UI_GAMEPLAY_0295) + selectedName;
             _travel.interactable = !_busy && _selected.Available && _selected.OnlineAvailable &&
                 (crossZone || !sameScene || !string.IsNullOrEmpty(_selected.TexturePath(_currentAppearance)) && _appearance != _currentAppearance);
+            if (_autoWalk != null)
+            {
+                _autoWalk.gameObject.SetActive(!crossZone && _selected.OnlineAvailable);
+                _autoWalk.interactable = !_busy && _selected.Available && _selected.OnlineAvailable && !sameScene;
+            }
         }
 
         private const string FidelityResourceRoot="UI/Ugui/WorldMapOriginal/Fidelity20261016/";

@@ -137,31 +137,31 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
                 new[]
                 {
                     new WorldMapOverviewItem(1, 12, 1, global::WorldMapHeatLevel.Crowded, 10001, 1, false, false),
-                    new WorldMapOverviewItem(5, 3, 1, global::WorldMapHeatLevel.Active, 50001, 1, true, true),
+                    new WorldMapOverviewItem(4, 3, 1, global::WorldMapHeatLevel.Active, 40001, 1, true, true),
                 },
-                new WorldTideSnapshotModel(true, 3600UL, 5u, 50001UL, 1u, 3_600_000UL, 6_000_000UL, 7_200_000UL),
-                5u);
+                new WorldTideSnapshotModel(true, 3600UL, 4u, 40001UL, 1u, 3_600_000UL, 6_000_000UL, 7_200_000UL),
+                4u);
 
             ulong nowMs = WorldMapOverviewModels.EstimateServerNowMs(snapshot, 10.5f);
             Assert.That(nowMs, Is.EqualTo(3_910_500UL));
 
-            var banner = WorldMapOverviewModels.BuildTideBanner(snapshot, 1u, id => id == 5u ? "碧渊水宫" : "", nowMs, true);
+            var banner = WorldMapOverviewModels.BuildTideBanner(snapshot, 1u, id => id == 4u ? "青岚镇" : "", nowMs, true);
             Assert.That(banner.Visible, Is.True);
             Assert.That(banner.Active, Is.True);
-            Assert.That(banner.Headline, Is.EqualTo("灵潮涌动 · 碧渊水宫"));
+            Assert.That(banner.Headline, Is.EqualTo("灵潮涌动 · 青岚镇"));
             Assert.That(banner.CountdownText, Is.EqualTo("剩余 34:50"));
             Assert.That(banner.CanQuickTravel, Is.True);
             Assert.That(banner.ActionLabel, Is.EqualTo("立即前往"));
 
-            var onTargetBanner = WorldMapOverviewModels.BuildTideBanner(snapshot, 5u, id => "碧渊水宫", nowMs, true);
+            var onTargetBanner = WorldMapOverviewModels.BuildTideBanner(snapshot, 4u, id => "青岚镇", nowMs, true);
             Assert.That(onTargetBanner.IsOnTargetMap, Is.True);
             Assert.That(onTargetBanner.CanQuickTravel, Is.False);
             Assert.That(onTargetBanner.ActionLabel, Is.EqualTo("已在此地"));
 
             var resting = new WorldMapOverviewSnapshot(
                 1, 6_100_000UL, 6_100_000UL, snapshot.Maps,
-                new WorldTideSnapshotModel(false, 3600UL, 5u, 0UL, 0u, 3_600_000UL, 6_000_000UL, 7_200_000UL), 5u);
-            var restingBanner = WorldMapOverviewModels.BuildTideBanner(resting, 1u, id => "碧渊水宫", 6_100_000UL, true);
+                new WorldTideSnapshotModel(false, 3600UL, 4u, 0UL, 0u, 3_600_000UL, 6_000_000UL, 7_200_000UL), 4u);
+            var restingBanner = WorldMapOverviewModels.BuildTideBanner(resting, 1u, id => "青岚镇", 6_100_000UL, true);
             Assert.That(restingBanner.Visible, Is.True);
             Assert.That(restingBanner.Active, Is.False);
             Assert.That(restingBanner.Headline, Is.EqualTo("灵潮休歇"));
@@ -171,7 +171,7 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
             var hiddenBanner = WorldMapOverviewModels.BuildTideBanner(null, 1u, null, 0UL, true);
             Assert.That(hiddenBanner.Visible, Is.False);
 
-            var pin = WorldMapOverviewModels.BuildPinView(snapshot, 5u, 1u, true);
+            var pin = WorldMapOverviewModels.BuildPinView(snapshot, 4u, 1u, true);
             Assert.That(pin.HasOverviewEntry, Is.True);
             Assert.That(pin.HeatLevel, Is.EqualTo(global::WorldMapHeatLevel.Active));
             Assert.That(pin.HeatLabel, Is.EqualTo("有人"));
@@ -179,12 +179,12 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
             Assert.That(pin.IsDailyHotspot, Is.True);
             Assert.That(pin.HasMysteryMerchant, Is.True);
             Assert.That(pin.IsCurrentScene, Is.False);
-            Assert.That(pin.RecommendedSceneId, Is.EqualTo(50001UL));
+            Assert.That(pin.RecommendedSceneId, Is.EqualTo(40001UL));
 
             // HUD 入口角标：在非灵潮图显示，本轮看过后消失，身处灵潮图不显示，换轮重亮。
             Assert.That(WorldMapOverviewModels.ShouldShowMapEntryTideBadge(snapshot, 1u, 0UL), Is.True);
             Assert.That(WorldMapOverviewModels.ShouldShowMapEntryTideBadge(snapshot, 1u, 3600UL), Is.False);
-            Assert.That(WorldMapOverviewModels.ShouldShowMapEntryTideBadge(snapshot, 5u, 0UL), Is.False);
+            Assert.That(WorldMapOverviewModels.ShouldShowMapEntryTideBadge(snapshot, 4u, 0UL), Is.False);
             Assert.That(WorldMapOverviewModels.ShouldShowMapEntryTideBadge(resting, 1u, 0UL), Is.False);
 
             // 游历目的地过滤不丢失正式图也不把 clientOnly 混入联机列表。
@@ -264,7 +264,7 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
                     WorldMapOverview = new global::WorldMapOverview
                     {
                         ZoneId = 1,
-                        Tide = new global::WorldTideSnapshot { RoundId = roundId, SceneConfigId = 5, Active = active },
+                        Tide = new global::WorldTideSnapshot { RoundId = roundId, SceneConfigId = 4, Active = active },
                     },
                 };
                 message.SceneInfo.Add(new SceneInfoComp { SceneId = 100, SceneConfigId = 1 });
@@ -306,15 +306,15 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
                 {
                     Presence = MysteryMerchantPresence.Elsewhere,
                     ChannelNo = 2,
-                    TargetMapName = "碧渊水宫",
+                    TargetMapName = "青岚镇",
                     RemainingMs = 754_000,
                     CanTravel = true,
                     Ready = true,
                 };
                 merchantWindow.SetView(crossMapView);
                 merchantWindow.Show();
-                Assert.That(MysteryMerchantWindow.DescribeHeadline(crossMapView), Is.EqualTo("正在 碧渊水宫 · 2线 · 12:34 后离开"));
-                Assert.That(MysteryMerchantWindow.DescribeEmpty(crossMapView), Does.Contain("碧渊水宫 · 2线"));
+                Assert.That(MysteryMerchantWindow.DescribeHeadline(crossMapView), Is.EqualTo("正在 青岚镇 · 2线 · 12:34 后离开"));
+                Assert.That(MysteryMerchantWindow.DescribeEmpty(crossMapView), Does.Contain("青岚镇 · 2线"));
                 var sameMapView = crossMapView;
                 sameMapView.TargetMapName = "";
                 Assert.That(MysteryMerchantWindow.DescribeHeadline(sameMapView), Is.EqualTo("正在 2线 · 12:34 后离开"));
@@ -328,7 +328,7 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
                         break;
                     }
                 }
-                Assert.That(travelText, Is.EqualTo("前往 碧渊水宫 · 2线"));
+                Assert.That(travelText, Is.EqualTo("前往 青岚镇 · 2线"));
             }
             finally
             {
@@ -345,13 +345,14 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
 
             var bajing = WorldMapOverviewModels.FindHabitat(2u);
             var yuexi = WorldMapOverviewModels.FindHabitat(3u);
-            var biyuan = WorldMapOverviewModels.FindHabitat(5u);
+            var qinglan = WorldMapOverviewModels.FindHabitat(4u);
+            Assert.That(WorldMapOverviewModels.FindHabitat(5u), Is.Null);
             Assert.That(bajing.HasValue && bajing.Value.DungeonConfigId == 202u && bajing.Value.TideDungeonConfigId == 212u, Is.True);
             Assert.That(yuexi.HasValue && yuexi.Value.DungeonConfigId == 203u && yuexi.Value.TideDungeonConfigId == 213u, Is.True);
-            Assert.That(biyuan.HasValue && biyuan.Value.DungeonConfigId == 205u && biyuan.Value.TideDungeonConfigId == 215u, Is.True);
+            Assert.That(qinglan.HasValue && qinglan.Value.DungeonConfigId == 205u && qinglan.Value.TideDungeonConfigId == 215u, Is.True);
             Assert.That(WorldMapOverviewModels.FormatHabitatSummary(2u), Does.Contain("桂灯童"));
             Assert.That(WorldMapOverviewModels.FormatHabitatSummary(3u), Does.Contain("绯耳灵"));
-            Assert.That(WorldMapOverviewModels.FormatHabitatSummary(5u), Does.Contain("露华灵"));
+            Assert.That(WorldMapOverviewModels.FormatHabitatSummary(4u), Does.Contain("露华灵"));
 
             var tideOverview = new WorldMapOverviewSnapshot(
                 1u, 1000UL, 1000UL, System.Array.Empty<WorldMapOverviewItem>(),

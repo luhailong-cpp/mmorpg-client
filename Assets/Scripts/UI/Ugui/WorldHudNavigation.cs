@@ -48,6 +48,7 @@ namespace MmorpgClient.UI.Ugui
             public Button Button;
             public TMP_Text Label;
             public GameObject NoticeDot;
+            public float PreferredHeight;
             public bool Available => Source != null && Source.gameObject.activeInHierarchy;
         }
 
@@ -100,6 +101,9 @@ namespace MmorpgClient.UI.Ugui
         private TMP_Text _title, _description;
         private Image _categoryIllustration;
         private GameObject _locationBoard;
+        private Button _topCollapseButton;
+        private TMP_Text _topCollapseLabel;
+        private bool _categoriesCollapsed;
         private Slot _skills, _skillCraft, _proxyCraft, _citySettings;
         private WorldHudLayout _layout;
         private int _lastAppliedLanguageVersion = -1;
@@ -121,6 +125,26 @@ namespace MmorpgClient.UI.Ugui
             if (rect == null) return;
             EnsureInstance();
             Instance.AddSlot(id, rect, null, null);
+        }
+
+        public static void SetCompositePreferredHeight(WorldHudEntry id, float height)
+        {
+            if (Instance == null) return;
+            bool changed = false;
+            foreach (var slot in Instance._slots)
+            {
+                if (slot.Id != id) continue;
+                if (!Mathf.Approximately(slot.PreferredHeight, height))
+                {
+                    slot.PreferredHeight = height;
+                    changed = true;
+                }
+            }
+            if (changed)
+            {
+                Instance._layout?.MarkDirty();
+                Instance.RefreshPresentation();
+            }
         }
 
         public static void SetEntryNotice(WorldHudEntry id, bool active)
@@ -235,16 +259,37 @@ namespace MmorpgClient.UI.Ugui
                 _tabNames[i] = name;
             }
 
-            // 左上地图与线路整合宣纸横牌（红绸中国结同源切片 + 精致中间细金竖线）
-            var location = QdaoUguiFactory.CreateImage("LocationPaper", _chrome, 24, 24, 408, 86,
+            // 右上小地图与线路整合宣纸横牌（红绸中国结与太极印记完整避让 + 右移缩略小地图 + 中间细金竖线）
+            var location = QdaoUguiFactory.CreateImage("LocationPaper", _chrome, 24, 24, 486, 86,
                 LoadPreferred(V3Art + "location_plate", NewArt + "chrome/location"));
             location.type = Image.Type.Sliced;
-            var divider = QdaoUguiFactory.CreateImage("LocationDivider", location.transform, 264, 22, 2, 42, null);
+            var minimapFrame = QdaoUguiFactory.CreateImage("MinimapThumbFrame", location.transform, 84, 21, 42, 42,
+                QdaoWindowShellV3.LoadPaperCard(), false);
+            if (minimapFrame.sprite != null && minimapFrame.sprite.border.sqrMagnitude > 0f)
+                minimapFrame.type = Image.Type.Sliced;
+            var minimapArt = QdaoUguiFactory.CreateImage("MinimapThumbArt", minimapFrame.transform, 3, 3, 36, 36,
+                Resources.Load<Sprite>("UI/Ugui/WorldMapV2/world_map_paper_panel")
+                ?? QdaoWindowShellV3.LoadPaperCard(), false);
+            minimapArt.preserveAspect = true;
+            var minimapPin = QdaoUguiFactory.CreateImage("MinimapThumbPin", minimapFrame.transform, 10, 10, 22, 22,
+                Resources.Load<Sprite>("UI/Ugui/WorldMapV2/map_pin_base_normal") ?? Resources.Load<Sprite>(V3Art + "icon_map"), false);
+            minimapPin.preserveAspect = true;
+            var divider = QdaoUguiFactory.CreateImage("LocationDivider", location.transform, 346, 22, 2, 42, null);
             divider.color = DividerGold;
             divider.raycastTarget = false;
             _locationBoard = location.gameObject;
 
-            _layout = new WorldHudLayout(_chrome, _panel, _tabs, _locationBoard);
+            _topCollapseButton = QdaoUguiFactory.CreateArtButton("TopCategoryCollapseBtn", _chrome,
+                0, 0, 54, 82, _normalTab, out var collapsePlate);
+            collapsePlate.type = Image.Type.Sliced;
+            _topCollapseLabel = QdaoUguiFactory.CreateText("TopCategoryCollapseLabel", _topCollapseButton.transform,
+                4, 0, 46, 82, "收", 22, Ink, TextAlignmentOptions.Center);
+            _topCollapseLabel.fontStyle = FontStyles.Bold;
+            _topCollapseLabel.raycastTarget = false;
+            ConfigureFeedback(_topCollapseButton);
+            _topCollapseButton.onClick.AddListener(ToggleTopCategories);
+
+            _layout = new WorldHudLayout(_chrome, _panel, _tabs, _locationBoard, _topCollapseButton);
             Canvas.preWillRenderCanvases += SyncAllLayout;
             ViewportProfileService.OnViewportChanged += HandleViewportChanged;
 
@@ -310,9 +355,10 @@ namespace MmorpgClient.UI.Ugui
                 container.gameObject.AddComponent<WorldHudScrollRelay>().Target = _layout.TileScroll;
             rect.SetParent(container, false);
 
-            // 复合自绘常驻控件（左上道行经验条、左下轻进度胶囊）：保留内部所有控件与同源皮肤
+            // 复合自绘常驻控件（左上道行经验条/头像框、左下聊天+轻进度胶囊）：保留内部所有控件与同源皮肤
             if (id == WorldHudEntry.PlayerExp || id == WorldHudEntry.CoreProgressPill)
             {
+                float initialHeight = rect.sizeDelta.y;
                 rect.anchorMin = Vector2.zero;
                 rect.anchorMax = Vector2.one;
                 rect.pivot = new Vector2(0f, 1f);
@@ -322,7 +368,8 @@ namespace MmorpgClient.UI.Ugui
                 return new Slot
                 {
                     Id = id, Source = rect, Container = container, Button = button, Label = label,
-                    Visibility = group, Clip = clip, Proxy = _layout.Entry(id, false)
+                    Visibility = group, Clip = clip, Proxy = _layout.Entry(id, false),
+                    PreferredHeight = initialHeight
                 };
             }
 
@@ -503,10 +550,25 @@ namespace MmorpgClient.UI.Ugui
             colors.disabledColor = new Color(.6f, .6f, .6f, .65f);
             colors.fadeDuration = .08f;
             button.colors = colors;
+            Tweening.UiInteractiveFeedback.AttachButtonPress(button);
+        }
+
+        private void ToggleTopCategories()
+        {
+            _categoriesCollapsed = !_categoriesCollapsed;
+            if (_categoriesCollapsed && CurrentCategory.HasValue)
+            {
+                CurrentCategory = null;
+                _layout?.ResetScroll();
+            }
+            _layout?.MarkDirty();
+            RefreshPresentation();
         }
 
         public void ShowCategory(WorldHudCategory? category)
         {
+            if (category.HasValue && _categoriesCollapsed)
+                _categoriesCollapsed = false;
             if (CurrentCategory != category) _layout?.ResetScroll();
             CurrentCategory = category;
             RefreshPresentation();
@@ -623,7 +685,17 @@ namespace MmorpgClient.UI.Ugui
             _layout.Entry(WorldHudEntry.CitySettings, settingsShown);
             if (settingsShown) position++;
 
-            _layout.Rebuild(position, locationAvailable, available && CurrentCategory.HasValue);
+            if (_topCollapseLabel != null)
+                _topCollapseLabel.text = _categoriesCollapsed ? "展" : "收";
+            float expPrefH = 0f;
+            float progPrefH = 0f;
+            foreach (var s in _slots)
+            {
+                if (s.Id == WorldHudEntry.PlayerExp && s.PreferredHeight > expPrefH) expPrefH = s.PreferredHeight;
+                if (s.Id == WorldHudEntry.CoreProgressPill && s.PreferredHeight > progPrefH) progPrefH = s.PreferredHeight;
+            }
+            _layout.Rebuild(position, locationAvailable, available && CurrentCategory.HasValue,
+                _categoriesCollapsed, expPrefH, progPrefH);
 
             // 极窄屏打开分类抽屉时若横坐标触及左栏，临时自动隐去左栏经验条与轻进度胶囊，确保数学零重叠。
             if (_layout.LeftColumnCollidesWithPanel)

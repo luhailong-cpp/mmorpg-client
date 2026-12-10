@@ -45,8 +45,16 @@ namespace MmorpgClient.World.CurrentMaps
             public float Score;
         }
 
+        private struct PooledQuad
+        {
+            public GameObject Quad;
+            public MeshRenderer Renderer;
+        }
+
         // 请求不可取消。无引用的在途请求仍占全局预算，完成后立即释放，跨图不会突破上限。
         private static readonly Dictionary<string, Lease> Cache = new(StringComparer.Ordinal);
+        private readonly Stack<PooledQuad> _quadPool = new();
+        private readonly Stack<Material> _materialPool = new();
         private Tile[] _tiles = Array.Empty<Tile>();
         private readonly List<Tile> _ranked = new();
         private readonly List<int> _candidates = new();
@@ -109,6 +117,7 @@ namespace MmorpgClient.World.CurrentMaps
 
         private void Prepare(CurrentMapTilesManifest manifest)
         {
+            ClearPools();
             Manifest = manifest;
             _hasPrefetchAnchor = false;
             _prefetchDirection = Vector2.zero;
@@ -179,14 +188,28 @@ namespace MmorpgClient.World.CurrentMaps
             float width = Manifest.worldRect.width / Manifest.columns;
             float height = Manifest.worldRect.height / Manifest.rows;
             UpdatePrefetchDirection(view.center, Math.Min(width, height));
-            var prefetchCenter = view.center + new Vector2(_prefetchDirection.x * width, _prefetchDirection.y * height) * .75f;
+            // 预取锚点对准视口前沿而非中心，宽屏下优先加载即将入画的前进方向分片，避免移动露底图发糊。
+            var prefetchCenter = view.center + new Vector2(
+                _prefetchDirection.x * (view.width * 0.5f + width * 0.5f),
+                _prefetchDirection.y * (view.height * 0.5f + height * 0.5f));
             var renderRect = Manifest.RenderWorldRect;
             foreach (var tile in _tiles)
             {
                 tile.Wanted = false;
                 tile.Visible = tile.Rect.Overlaps(view) && tile.Rect.Overlaps(renderRect);
             }
-            _hexIndex.Query(view, _focusPoint ?? view.center, _candidates);
+            var queryView = view;
+            if (_prefetchDirection.sqrMagnitude > 0.0001f)
+            {
+                float leadX = _prefetchDirection.x * width;
+                float leadY = _prefetchDirection.y * height;
+                queryView = Rect.MinMaxRect(
+                    view.xMin + Mathf.Min(0f, leadX),
+                    view.yMin + Mathf.Min(0f, leadY),
+                    view.xMax + Mathf.Max(0f, leadX),
+                    view.yMax + Mathf.Max(0f, leadY));
+            }
+            _hexIndex.Query(queryView, _focusPoint ?? view.center, _candidates);
             foreach (int index in _candidates)
             {
                 var tile = _tiles[index];
@@ -349,24 +372,83 @@ namespace MmorpgClient.World.CurrentMaps
             // 确保覆盖同在 Geometry 队列的透明底图且仍早于角色透明层。
             int queue = (int)UnityEngine.Rendering.RenderQueue.Geometry + (Manifest.hasAlpha ? 1 : 0);
             var quadName = $"CurrentMapTile_r{tile.Entry.row:00}_c{tile.Entry.column:00}";
-            var material = CurrentMapSurfaceMaterial.Create(quadName, texture, Manifest.hasAlpha, queue);
+            Material material = PopPooledMaterial();
+            if (material != null)
+            {
+                material.name = quadName;
+                material.mainTexture = texture;
+                material.renderQueue = queue;
+            }
+            else
+            {
+                material = CurrentMapSurfaceMaterial.Create(quadName, texture, Manifest.hasAlpha, queue);
+            }
+            CurrentMapSurfaceMaterial.ApplyGroundLayerSeparation(material, Manifest.appearance);
             material.mainTextureOffset = uvOffset;
             material.mainTextureScale = uvScale;
-            var quad = GameObject.CreatePrimitive(PrimitiveType.Quad);
+
+            GameObject quad;
+            MeshRenderer renderer;
+            if (TryPopPooledQuad(out var pooled))
+            {
+                quad = pooled.Quad;
+                renderer = pooled.Renderer;
+                quad.SetActive(true);
+            }
+            else
+            {
+                quad = GameObject.CreatePrimitive(PrimitiveType.Quad);
+                var collider = quad.GetComponent<Collider>();
+                if (collider != null)
+                {
+                    collider.enabled = false;
+                    DestroyOwned(collider);
+                }
+                renderer = quad.GetComponent<MeshRenderer>();
+                renderer.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+                renderer.receiveShadows = false;
+            }
+
             tile.Quad = quad;
             quad.name = quadName;
             quad.transform.SetParent(transform, false);
             quad.transform.localPosition = new Vector3(quadRect.center.x, GroundHeight, quadRect.center.y);
             quad.transform.localRotation = Quaternion.Euler(90f, 0f, 0f);
             quad.transform.localScale = new Vector3(quadRect.width, quadRect.height, 1f);
-            var collider = quad.GetComponent<Collider>();
-            collider.enabled = false;
-            DestroyOwned(collider);
             tile.Material = material;
-            var renderer = quad.GetComponent<MeshRenderer>();
             renderer.sharedMaterial = tile.Material;
-            renderer.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
-            renderer.receiveShadows = false;
+        }
+
+        private Material PopPooledMaterial()
+        {
+            while (_materialPool.Count > 0)
+            {
+                var candidate = _materialPool.Pop();
+                if (candidate != null) return candidate;
+            }
+            return null;
+        }
+
+        private bool TryPopPooledQuad(out PooledQuad pooled)
+        {
+            while (_quadPool.Count > 0)
+            {
+                pooled = _quadPool.Pop();
+                if (pooled.Quad != null && pooled.Renderer != null) return true;
+            }
+            pooled = default;
+            return false;
+        }
+
+        private void ClearPools()
+        {
+            while (_quadPool.Count > 0) DestroyOwned(_quadPool.Pop().Quad);
+            while (_materialPool.Count > 0)
+            {
+                var mat = _materialPool.Pop();
+                if (mat != null) mat.mainTexture = null;
+                DestroyOwned(mat);
+            }
         }
 
         private static Lease Acquire(string path)
@@ -398,12 +480,26 @@ namespace MmorpgClient.World.CurrentMaps
             lease.Texture = null;
         }
 
-        private static void Release(Tile tile)
+        private void Release(Tile tile)
         {
-            if (tile.Material != null) tile.Material.mainTexture = null;
-            if (tile.Quad != null) tile.Quad.SetActive(false);
-            DestroyOwned(tile.Quad);
-            DestroyOwned(tile.Material);
+            if (tile.Material != null)
+            {
+                tile.Material.mainTexture = null;
+                _materialPool.Push(tile.Material);
+            }
+            if (tile.Quad != null)
+            {
+                tile.Quad.SetActive(false);
+                if (tile.Quad.TryGetComponent<MeshRenderer>(out var renderer))
+                {
+                    renderer.sharedMaterial = null;
+                    _quadPool.Push(new PooledQuad { Quad = tile.Quad, Renderer = renderer });
+                }
+                else
+                {
+                    DestroyOwned(tile.Quad);
+                }
+            }
             tile.Quad = null;
             tile.Material = null;
             if (tile.Lease == null) return;
@@ -415,6 +511,7 @@ namespace MmorpgClient.World.CurrentMaps
         public void ReleaseAll()
         {
             foreach (var tile in _tiles) Release(tile);
+            ClearPools();
             _tiles = Array.Empty<Tile>();
             _ranked.Clear();
             _candidates.Clear();

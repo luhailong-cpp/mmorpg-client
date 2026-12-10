@@ -48,6 +48,7 @@ namespace MmorpgClient.UI.Ugui.Mail
             float scale=Mathf.Min(2560f/1932f,1080f/814f);
             Frame.localScale=new UnityEngine.Vector3(scale,scale,1);
             _frameGroup=Frame.gameObject.AddComponent<CanvasGroup>();
+            Tweening.UiInteractiveFeedback.AttachPopupReveal(Frame);
             Art(Frame,"mail_empty_frame",0,0,1932,814);
             // 透明去底后的 mail_empty_frame 标题牌为空底，由原生文字渲染标题与副标题。
             Label(Frame,"MailTitle",UiText.Get(UiTextIds.UI_MAIL_0006),837,37,250,50,32,Cream,title:true,align:TextAlignmentOptions.Center);
@@ -344,7 +345,10 @@ namespace MmorpgClient.UI.Ugui.Mail
             _frameGroup.interactable=false;_frameGroup.blocksRaycasts=false;
             _dialog=QdaoUguiFactory.CreateStretch("MailDialog",_root,Vector4.zero);var dim=_dialog.gameObject.AddComponent<Image>();dim.color=new Color(.03f,.1f,.07f,.66f);
             bool activity=!string.IsNullOrEmpty(banner);float height=activity?745:460;
-            var panel=QdaoUguiFactory.CreateCenteredRect("MailDialogPanel",_dialog,1100,height);Art(panel,"window_frame",0,0,1100,height);
+            var panel=QdaoUguiFactory.CreateCenteredRect("MailDialogPanel",_dialog,1100,height);
+            QdaoWindowShellV3.CreatePaperCard(panel,"MailDialogPaper",0,0,1100,height,Cream,raycast:true);
+            QdaoUguiFactory.CreateImage("MailDialogHeaderRule",panel,56,112,988,2,null).color=Line;
+            Tweening.UiInteractiveFeedback.AttachPopupReveal(panel);
             Label(panel,"MailDialogTitle",title,78,44,915,69,40,Jade,title:true);
             Button(panel,"MailDialogClose","",998,21,66,66,()=>CloseDialog(),key:"close_button");
             float top=128;

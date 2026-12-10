@@ -196,6 +196,7 @@ namespace MmorpgClient.UI.Ugui
             colors.colorMultiplier = 1f;
             colors.fadeDuration = 0.08f;
             button.colors = colors;
+            Tweening.UiInteractiveFeedback.AttachButtonPress(button);
             return button;
         }
 

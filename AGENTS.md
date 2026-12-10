@@ -7,7 +7,7 @@
 
 **AI 没有可靠的跨会话记忆。** 每次新会话动手前必须按序确认：
 
-0. **新电脑 / 新 AI Agent 环境必先安装必装 Skills**（`mattpocock/skills`、`DietrichGebert/ponytail` 及精选 ≥2 万 Star 代码工程 Skills），清单与安装命令见 → [Docs/rules/required-skills.md](Docs/rules/required-skills.md)
+0. **新电脑 / 新 AI Agent 环境必先安装必装 Skills**（基础工程 8 仓 80 项 + 游戏开发全量 38 仓 / 96 项核心直装与 `gamedev-skills-hub`，Codex / Claude Code / Antigravity / Copilot 通用），清单与一键脚本见 → [Docs/rules/required-skills.md](Docs/rules/required-skills.md)
 1. 阅读 `AGENTS.md`（已通过导入文件自动加载的无需重复读取）及本次任务涉及的 `Docs/rules/*.md` 分章细则；**任何功能、网络、SDK、UI 与资源改动都必须同时满足「抖音/微信小游戏 + iOS/Android App 游戏」双形态硬约束**（见 [Docs/rules/minigame-and-app-platforms.md](Docs/rules/minigame-and-app-platforms.md)）
 2. 阅读 [Docs/ClientProtocolCompatibility.md](Docs/ClientProtocolCompatibility.md) 相关章节与 `Docs/` 下对应界面/系统文档；涉及跨端契约或玩法策划时同步核对同级服务端仓 `docs/planning/<玩法>.md`（策划）、`docs/planning/ui-handoff/<主题>.md`（UI 交接）或 `docs/design/<模块>.md`（技术设计；路径迁移表见服务端仓 `docs/planning/MIGRATION-MAP.md`）
 3. 执行 `git status -sb` 与 `git log -20 --oneline` —— 核对既有未提交改动与近期演进，严禁覆盖或回退他人工作
@@ -18,7 +18,8 @@
 
 | 领域 | 核心约束摘要 | 完整规范文档 |
 |---|---|---|
-| 必装 Skills | 新电脑 / 新 Agent 必装 `mattpocock/skills`、`ponytail` 等 8 个仓库共 618 个 Skills（含一键复原脚本与完整明细） | [Docs/rules/required-skills.md](Docs/rules/required-skills.md) |
+| 必装 Skills | 基础工程 8 仓 80 项 + 游戏开发全量 38 仓（96 项直装 + `gamedev-skills-hub`，三端通用，来源 `luyuan-cpp/gamedev-agent-skills-list`） | [Docs/rules/required-skills.md](Docs/rules/required-skills.md) |
+| **成品标杆品质门禁** | **核心逻辑已实现，UI/场景/角色动作手感/数值仿真四大 90 分成品门禁与截屏/仿真必交证据** | [Docs/rules/game-production-quality-gates.md](Docs/rules/game-production-quality-gates.md) |
 | **抖音/微信小游戏 + App 双形态（强制）** | **WebGL2 单线程禁阻塞 + App IL2CPP 防裁剪、HTTPS/WSS 合法域名（并发 ≤3 条）、前后台恢复、多端登录与官方按钮、支付渠道隔离（iOS 仅 IAP 禁外链）、实名防沉迷 / 7 天账号注销 / 内容安全、首包分包与异形屏/胶囊避让** | [Docs/rules/minigame-and-app-platforms.md](Docs/rules/minigame-and-app-platforms.md) |
 | 协议、配表与跨端不变量 | 生成物边界、3 步同步、`double` 坐标与 `uint64` 位宽、永久 ID 禁排禁拆、Tip 单轴、`*TableManager` 只存 `id` 禁存行引用、查表判空与位图容错、`RpcGuard` 限流熔断与幂等键 | [Docs/rules/proto-and-tables.md](Docs/rules/proto-and-tables.md) |
 | 命名与权限边界 | 见名知意+带单位、分层命名（`*Client` / `*Model` / `*Window`）、中文协作+英文诊断日志、`.meta` 守护与硬禁令 | [Docs/rules/naming-and-boundaries.md](Docs/rules/naming-and-boundaries.md) |

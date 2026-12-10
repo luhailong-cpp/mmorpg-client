@@ -51,8 +51,10 @@ Shader "Battle/UiAdditive"
 
             TEXTURE2D(_MainTex);
             SAMPLER(sampler_MainTex);
-            float4 _MainTex_ST;
-            half4 _Color;
+            CBUFFER_START(UnityPerMaterial)
+                float4 _MainTex_ST;
+                half4  _Color;
+            CBUFFER_END
 
             Varyings vert(Attributes IN)
             {

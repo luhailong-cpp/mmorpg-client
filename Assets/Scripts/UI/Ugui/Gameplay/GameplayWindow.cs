@@ -87,6 +87,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             var frame = QdaoUguiFactory.CreateCenteredRect("NativeGameplayDesign", _root, NativeWidth, NativeHeight);
             frame.gameObject.AddComponent<GameplayDesignFit>();
             _frameControls = frame.gameObject.AddComponent<CanvasGroup>();
+            Tweening.UiInteractiveFeedback.AttachPopupReveal(frame);
             _nativeFrame = QdaoUguiFactory.CreateImage("PageArtwork", frame, 0, 0, NativeWidth, NativeHeight, NativeSprite("inventory-frame"));
             _title = NativeText(frame, UiText.Get(UiTextIds.UI_GAMEPLAY_0957), 755, 27, 420, 67, 52, Cream, TextAlignmentOptions.Center);
             _title.enabled = false;

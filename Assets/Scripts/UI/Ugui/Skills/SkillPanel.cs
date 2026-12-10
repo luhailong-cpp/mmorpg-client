@@ -78,6 +78,7 @@ namespace MmorpgClient.UI.Ugui.Skills
             CharacterAttributeVisuals.Skin(frame, "window_frame");
             _root = frame.rectTransform;
             _root.gameObject.AddComponent<MmorpgClient.World.Tianyong.GameplayInputBlocker>();
+            Tweening.UiInteractiveFeedback.AttachPopupReveal(_root);
             CharacterAttributeVisuals.Panel("TitlePlate", _root, 598f, -64f, 820f, 138f, "title_plate");
             _title = Text("Title", _root, 678f, -22f, 660f, 65f, UiText.Get(UiTextIds.GAME_SKILLS_0054), 44f,
                 QdaoRefreshArt.Ivory, TextAlignmentOptions.Center);

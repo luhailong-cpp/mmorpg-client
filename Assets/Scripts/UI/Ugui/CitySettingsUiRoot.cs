@@ -434,22 +434,29 @@ namespace MmorpgClient.UI.Ugui
 
         private static Slider CreateSimpleSlider(UnityEngine.Transform parent, string name, float x, float y, float w, float h)
         {
+            var trackSprite = Resources.Load<Sprite>("UI/Ugui/WorldHudV3/exp_strip") ?? QdaoWindowShellV3.LoadPaperCard();
+            var fillSprite = Resources.Load<Sprite>("UI/Ugui/WorldHudV3/pill_btn_jade");
+            var knobSprite = Resources.Load<Sprite>("UI/Ugui/WorldHudV3/icon_level_taiji");
+
             var root = QdaoUguiFactory.CreateRect(name, parent, x, y, w, h);
-            var track = QdaoUguiFactory.CreateImage("Track", root, 0f, h * 0.30f, w, h * 0.40f, null, true);
-            track.color = QdaoUguiTheme.Html("#D7C39A");
-            var fillArea = QdaoUguiFactory.CreateRect("FillArea", root, 10f, h * 0.32f, w - 20f, h * 0.36f);
-            var fill = QdaoUguiFactory.CreateImage("Fill", fillArea, 0f, 0f, w - 20f, h * 0.36f, null, false);
-            fill.color = QdaoUguiTheme.Html("#2D7E5E");
+            var track = QdaoUguiFactory.CreateImage("Track", root, 0f, h * 0.24f, w, h * 0.52f, trackSprite, true);
+            track.type = trackSprite != null && trackSprite.border.sqrMagnitude > 0f ? Image.Type.Sliced : Image.Type.Simple;
+            track.color = trackSprite != null ? Color.white : QdaoUguiTheme.Html("#D7C39A");
+            var fillArea = QdaoUguiFactory.CreateRect("FillArea", root, 10f, h * 0.28f, w - 20f, h * 0.44f);
+            var fill = QdaoUguiFactory.CreateImage("Fill", fillArea, 0f, 0f, w - 20f, h * 0.44f, fillSprite, false);
+            fill.type = fillSprite != null && fillSprite.border.sqrMagnitude > 0f ? Image.Type.Sliced : Image.Type.Simple;
+            fill.color = fillSprite != null ? Color.white : QdaoUguiTheme.Html("#2D7E5E");
             fill.rectTransform.anchorMin = Vector2.zero;
             fill.rectTransform.anchorMax = Vector2.one;
             fill.rectTransform.offsetMin = fill.rectTransform.offsetMax = Vector2.zero;
             var handleArea = QdaoUguiFactory.CreateRect("HandleArea", root, 14f, 0f, w - 28f, h);
-            var handle = QdaoUguiFactory.CreateImage("Handle", handleArea, 0f, 0f, 34f, h, null, true);
-            handle.color = QdaoUguiTheme.Html("#C89B42");
+            var handle = QdaoUguiFactory.CreateImage("Handle", handleArea, 0f, 0f, 38f, h, knobSprite, true);
+            handle.preserveAspect = knobSprite != null;
+            handle.color = knobSprite != null ? Color.white : QdaoUguiTheme.Html("#C89B42");
             handle.rectTransform.pivot = new Vector2(0.5f, 0.5f);
             handle.rectTransform.anchorMin = handle.rectTransform.anchorMax = new Vector2(0f, 0.5f);
             handle.rectTransform.anchoredPosition = Vector2.zero;
-            handle.rectTransform.sizeDelta = new Vector2(34f, 0f);
+            handle.rectTransform.sizeDelta = new Vector2(38f, 0f);
             var slider = root.gameObject.AddComponent<Slider>();
             slider.fillRect = fill.rectTransform;
             slider.handleRect = handle.rectTransform;

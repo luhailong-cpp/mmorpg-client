@@ -15,15 +15,11 @@ Assets/Resources/World/CurrentMaps20261009/**/walkmask.txt -text
 /Docs/VerificationEvidence/yuexi-bay-preview-20261115/*.json -text whitespace=cr-at-eol
 /Docs/VerificationEvidence/bajing-body-20261114/**/*.json -text whitespace=cr-at-eol
 /Docs/VerificationEvidence/bajing-body-20261114/server-handoff/*.obj -text
-/Docs/VerificationEvidence/biyuan-body-20261127-v2/**/*.json -text
 /Docs/VerificationEvidence/qinglan-20261127-v002/**/*.json -text
-/Docs/VerificationEvidence/guideng-market-festivals-20261127-v001/**/*.json -text
 /Docs/VerificationEvidence/waterwheel-hd8-20261128/**/*.json -text
 /Docs/VerificationEvidence/canglan-harbor-20261128-v001/**/*.json -text
 /Docs/VerificationEvidence/linghe-ferry-20261128-v001/**/*.json -text
 /Docs/VerificationEvidence/pc18000-summit-hd8-20261128/**/*.json -text
-/Docs/VerificationEvidence/guideng-market-20261128-v001/**/*.json -text
-/Docs/VerificationEvidence/yunxiao-palace-20261128-v001/**/*.json -text
 /Docs/VerificationEvidence/xuanyuan-tomb-f1-hd4x-20261202-v001/**/*.json -text
 /Docs/VerificationEvidence/pc10100-hd8-20261128/**/*.json -text
 /Docs/VerificationEvidence/pc19002-hd8-20261128/**/*.json -text
@@ -39,10 +35,8 @@ Assets/Resources/World/CurrentMaps20261009/**/walkmask.txt -text
 /Docs/VerificationEvidence/yuexi-hd8x-20261128-v001/**/*.json -text
 /Docs/VerificationEvidence/taoliu-forest-hd4x-20261202/**/*.json -text
 /Docs/VerificationEvidence/pc09000-shoreline-v006-runtime2048-20261204/**/*.json -text
-/Docs/VerificationEvidence/yunqi-island-hd8x-20261127/**/*.json -text
 /Docs/VerificationEvidence/rebuild-20261204-hd4x-pure-q/**/*.json -text
 /Docs/VerificationEvidence/map09-02000-1to1-20261204/**/*.json -text
-/Docs/VerificationEvidence/pc11005-full-density-20261204-v001/**/*.json -text
 /Docs/VerificationEvidence/festival24000hd4xnf1s499m496/**/*.json -text
 /Docs/VerificationEvidence/taixuan-temple-dual-20261127-v001/**/*.json -text
 /Docs/VerificationEvidence/pc60000-double-halls-hd4x-close-detail-20261204/**/*.json -text
@@ -57,7 +51,6 @@ Assets/Resources/World/CurrentMaps20261009/**/walkmask.txt -text
 /Docs/VerificationEvidence/pc03000-festivals-hd8-20261205-v001/**/*.json -text
 /Docs/VerificationEvidence/pc07000-hd4x-20261202/**/*.json -text
 /Docs/VerificationEvidence/pc07001-festivals-20261123-v001/**/*.json -text
-/Docs/VerificationEvidence/pc08001-hd4x-20261124-v001/**/*.json -text
 /Docs/VerificationEvidence/pc33009-festivals-20261123-v001/**/*.json -text
 /Docs/VerificationEvidence/pc41081-festivals-20261123-v001/**/*.json -text
 /Docs/VerificationEvidence/pc08200-hd4x-20261202/**/*.json -text
@@ -71,7 +64,6 @@ Assets/Resources/World/CurrentMaps20261009/**/walkmask.txt -text
 /Docs/VerificationEvidence/pc23007-hd4x-v003-495-492/**/*.json -text
 /Docs/VerificationEvidence/pc04000-hd4x-20261202-v001/**/*.json -text
 /Docs/VerificationEvidence/pc19000-hd4x-20261202-v001/**/*.json -text
-/Docs/VerificationEvidence/luting-ferry-v003-20261204/**/*.json -text
 /Docs/VerificationEvidence/chitao-market-hd4x-20261204/**/*.json -text
 /Docs/VerificationEvidence/pc01000-map01-native-20261204/**/*.json -text
 /Docs/VerificationEvidence/pc07000-spring-255-20261203-v001/**/*.json -text

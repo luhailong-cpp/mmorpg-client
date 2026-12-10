@@ -88,6 +88,11 @@ namespace MmorpgClient.UI.Ugui.Social
             if(!_available)return;
             OpenPanel(State.Page);
         }
+        public void OpenWorldChat()
+        {
+            if(!HasView||!_available)return;
+            OpenPanel(SocialPage.World);
+        }
         /// <summary>从装备卡进入世界聊天，只填写草稿，发送仍须玩家确认。</summary>
         public bool TryComposeEquipment(BagItemInfo item)
         {

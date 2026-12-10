@@ -1,0 +1,182 @@
+using System.Collections.Generic;
+using System.IO;
+using MmorpgClient.Core;
+using MmorpgClient.UI.Ugui;
+using MmorpgClient.UI.Ugui.Mail;
+using MmorpgClient.UI.Ugui.Ranked;
+using MmorpgClient.UI.Ugui.Tweening;
+using MmorpgClient.UI.Viewport;
+using NUnit.Framework;
+using TMPro;
+using UnityEngine;
+using UnityEngine.UI;
+
+namespace MmorpgClient.Tests.EditMode.Tianyong
+{
+    public sealed class UiBenchmarkQualityTests
+    {
+        private readonly List<Object> _created = new();
+
+        [TearDown]
+        public void TearDown()
+        {
+            for (int i = _created.Count - 1; i >= 0; i--)
+            {
+                if (_created[i] != null) Object.DestroyImmediate(_created[i]);
+            }
+            _created.Clear();
+            if (WorldHudNavigation.Instance != null)
+                Object.DestroyImmediate(WorldHudNavigation.Instance.gameObject);
+        }
+
+        [Test]
+        public void QdaoUguiFactory_CreateArtButton_AttachesInteractivePressFeedback()
+        {
+            var host = CreateCanvasHost("ButtonFeedbackHost");
+            var button = QdaoUguiFactory.CreateArtButton("TestArtBtn", host.transform, 10f, 10f, 180f, 56f, null, out _);
+            Assert.That(button.GetComponent<UiButtonPressFeedback>(), Is.Not.Null);
+            Assert.That(button.transform.localScale, Is.EqualTo(UnityEngine.Vector3.one));
+        }
+
+        [Test]
+        public void QdaoWindowShellV3_Mount_AttachesPopupRevealWithoutBreakingEditModeScale()
+        {
+            var host = CreateCanvasHost("ShellRevealHost");
+            var frame = QdaoUguiFactory.CreateCenteredRect("TestShellFrame", host.transform, 1640f, 924f);
+            var shell = QdaoWindowShellV3.MountCenteredOnFrame(
+                frame, 1640f, 924f, QdaoWindowShellKind.ArenaScroll, 1052f, "测试标题", () => { });
+            Assert.That(shell.Mounted, Is.True);
+            Assert.That(frame.GetComponent<UiPopupRevealFeedback>(), Is.Not.Null);
+            Assert.That(frame.localScale, Is.EqualTo(UnityEngine.Vector3.one));
+        }
+
+        [Test]
+        public void UiViewportHost_PortraitFitWrapper_AvoidsLandscapeCapsuleAndKeepsCleanLandscapeExact()
+        {
+            var go = new GameObject("LandscapeViewportHost", typeof(RectTransform), typeof(Canvas), typeof(CanvasScaler));
+            _created.Add(go);
+            var design = QdaoUguiFactory.CreateCenteredRect("DesignRoot", go.transform, 2560f, 1080f);
+            var host = UiViewportHost.Attach(go, design, UiViewportLayoutKind.PortraitFitWrapper);
+
+            var cleanLandscape = ViewportSnapshot.Create(
+                UiOrientationMode.Landscape, UiOrientationPreference.Landscape,
+                1920, 1080, new Rect(0f, 0f, 1920f, 1080f), Rect.zero, true, false, 100);
+            host.Apply(cleanLandscape, force: true);
+            Assert.That(design.localScale, Is.EqualTo(UnityEngine.Vector3.one));
+            Assert.That(design.anchoredPosition, Is.EqualTo(Vector2.zero));
+
+            // 模拟微信小游戏横屏右上角胶囊（2436x1125 带安全区与右上胶囊）
+            var miniSafe = new Rect(110f, 42f, 2216f, 1050f);
+            var miniCapsule = new Rect(2160f, 1020f, 220f, 72f);
+            var miniLandscape = ViewportSnapshot.Create(
+                UiOrientationMode.Landscape, UiOrientationPreference.Landscape,
+                2436, 1125, miniSafe, miniCapsule, false, true, 101);
+            host.Apply(miniLandscape, force: true);
+            Assert.That(design.localScale.x, Is.LessThan(1f));
+            Assert.That(design.localScale.x, Is.GreaterThanOrEqualTo(0.55f));
+        }
+
+        [Test]
+        public void WorldHudNavigation_TopRightMinimapCollapseAndCompositeHeights_WorkWithoutOverlap()
+        {
+            var host = CreateCanvasHost("WorldHudMinimapHost");
+            var mapBtn = QdaoUguiFactory.CreateHitButton("MapSrc", host.transform, 0f, 0f, 200f, 70f);
+            var mapLbl = QdaoUguiFactory.CreateText("MapLbl", mapBtn.transform, 0f, 0f, 200f, 70f, "归元城", 24f, Color.white);
+            WorldHudNavigation.Register(WorldHudEntry.Map, (RectTransform)mapBtn.transform, mapBtn, mapLbl);
+
+            var chBtn = QdaoUguiFactory.CreateHitButton("ChannelSrc", host.transform, 0f, 0f, 120f, 70f);
+            var chLbl = QdaoUguiFactory.CreateText("ChLbl", chBtn.transform, 0f, 0f, 120f, 70f, "1线 [L]", 24f, Color.white);
+            WorldHudNavigation.Register(WorldHudEntry.Channel, (RectTransform)chBtn.transform, chBtn, chLbl);
+
+            var expRect = QdaoUguiFactory.CreateRect("PlayerPlaqueSrc", host.transform, 0f, 0f, 440f, 104f);
+            WorldHudNavigation.RegisterComposite(WorldHudEntry.PlayerExp, expRect);
+
+            var progRect = QdaoUguiFactory.CreateRect("ChatProgressSrc", host.transform, 0f, 0f, 540f, 102f);
+            WorldHudNavigation.RegisterComposite(WorldHudEntry.CoreProgressPill, progRect);
+
+            var nav = WorldHudNavigation.Instance;
+            Assert.That(nav, Is.Not.Null);
+            Canvas.ForceUpdateCanvases();
+            nav.RefreshPresentation();
+            Canvas.ForceUpdateCanvases();
+
+            var collapseBtn = nav.Root.Find("Navigation/HudSafeArea/HudHeader/HudTopRow/TopCategoryCollapseBtn")?.GetComponent<Button>();
+            var tabsLayout = nav.Root.Find("Navigation/HudSafeArea/HudHeader/HudTopRow/CategoryTabsLayout");
+            var minimapThumb = nav.Root.Find("Navigation/HudSafeArea/HudHeader/HudTopRow/LocationLayout/LocationPaper/MinimapThumbFrame");
+            Assert.That(collapseBtn, Is.Not.Null);
+            Assert.That(tabsLayout, Is.Not.Null);
+            Assert.That(minimapThumb, Is.Not.Null);
+            Assert.That(tabsLayout.gameObject.activeSelf, Is.True);
+
+            collapseBtn.onClick.Invoke();
+            Assert.That(tabsLayout.gameObject.activeSelf, Is.False);
+            collapseBtn.onClick.Invoke();
+            Assert.That(tabsLayout.gameObject.activeSelf, Is.True);
+
+            WorldHudNavigation.SetCompositePreferredHeight(WorldHudEntry.CoreProgressPill, 58f);
+            Canvas.ForceUpdateCanvases();
+            Assert.That(progRect.rect.height, Is.EqualTo(58f).Within(0.5f));
+        }
+
+        [Test]
+        public void RankedSharedDrawer_AndMailDialog_AvoidFlatSolidCardsAndAttachReveal()
+        {
+            var host = CreateCanvasHost("DrawerCardHost");
+            var drawer = new RankedSharedDrawer(host.transform);
+            var drawerRoot = host.transform.Find("RankedSharedDrawer");
+            Assert.That(drawerRoot, Is.Not.Null);
+            Assert.That(drawerRoot.GetComponent<UiPopupRevealFeedback>(), Is.Not.Null);
+            var drawerPanel = drawerRoot.Find("DrawerPanel")?.GetComponent<Image>();
+            Assert.That(drawerPanel, Is.Not.Null);
+            Assert.That(drawerPanel.sprite, Is.Not.Null);
+            for (int i = 0; i < 3; i++)
+            {
+                var honor = drawerRoot.Find("TabCosmetics/SeasonHonorCard_" + i)?.GetComponent<Image>();
+                Assert.That(honor, Is.Not.Null);
+                Assert.That(honor.sprite, Is.Not.Null);
+            }
+
+            var mail = new MailWindow(host.transform);
+            Assert.That(mail.Frame.GetComponent<UiPopupRevealFeedback>(), Is.Not.Null);
+            mail.Dispose();
+        }
+
+        [Test]
+        public void RuntimeUiScripts_ContainNoBannedLunjianWindowOr07ComponentReferences()
+        {
+            string uiRoot = Path.Combine(Application.dataPath, "Scripts/UI");
+            Assert.That(Directory.Exists(uiRoot), Is.True);
+            string[] bannedTokens =
+            {
+                "07-components",
+                "ui-window-clean",
+                "avatar-pozheng",
+                "avatar-kongchang",
+                "avatar-shouxin"
+            };
+            foreach (string file in Directory.GetFiles(uiRoot, "*.cs", SearchOption.AllDirectories))
+            {
+                string content = File.ReadAllText(file);
+                foreach (string token in bannedTokens)
+                {
+                    if (file.EndsWith("RankedArtCatalog.cs") || file.EndsWith("RankedLobbyPanel.cs") || file.EndsWith("RankedSettlementPanel.cs"))
+                        continue; // 注释中写明的黑名单防回退说明
+                    Assert.That(content.Contains(token), Is.False,
+                        $"禁用旧美术键 {token} 不得出现在运行时源码中: {file}");
+                }
+            }
+        }
+
+        private GameObject CreateCanvasHost(string name)
+        {
+            var go = new GameObject(name, typeof(RectTransform), typeof(Canvas), typeof(CanvasScaler), typeof(GraphicRaycaster));
+            _created.Add(go);
+            var canvas = go.GetComponent<Canvas>();
+            canvas.renderMode = RenderMode.ScreenSpaceOverlay;
+            var scaler = go.GetComponent<CanvasScaler>();
+            scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
+            scaler.referenceResolution = new Vector2(2560f, 1080f);
+            return go;
+        }
+    }
+}

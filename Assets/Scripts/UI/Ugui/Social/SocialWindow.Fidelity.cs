@@ -28,6 +28,7 @@ namespace MmorpgClient.UI.Ugui.Social
                 _fidelityRoot = QdaoUguiFactory.CreateCenteredRect("SocialDesign1931", _root, 1931, 814);
                 _fidelityRoot.localScale = UnityEngine.Vector3.one * (2560f / 1931f);
                 _fidelityControls = _fidelityRoot.gameObject.AddComponent<CanvasGroup>();
+                Tweening.UiInteractiveFeedback.AttachPopupReveal(_fidelityRoot);
                 _fidelitySkin = FImage(_fidelityRoot, "world_skin", 0, 0, 1931, 814);
                 _fidelityContent = QdaoUguiFactory.CreateRect("SocialNativeContent", _fidelityRoot, 0, 0, 1931, 814);
             }
