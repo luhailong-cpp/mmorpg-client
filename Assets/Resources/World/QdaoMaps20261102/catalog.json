@@ -5,20 +5,20 @@
       "key": "main",
       "sceneId": 1,
       "name": "归元城",
-      "revision": "guiyuan-rebuild-20261127",
+      "revision": "rebuild-20261204-hd4x-pure-q",
       "clientOnly": false,
       "defaultAppearance": "spring",
       "appearances": [
         {
           "id": "spring",
-          "resourceRoot": "World/QdaoMaps20261102/main/guiyuan-rebuild-20261127/spring/c104de393bc4fb4f597a3b71679b19c9010ff30fd87810664e6e93c53eb782a3/",
-          "layoutSha256": "c104de393bc4fb4f597a3b71679b19c9010ff30fd87810664e6e93c53eb782a3",
+          "resourceRoot": "World/QdaoMaps20261102/main/rebuild-20261204-hd4x-pure-q/spring/67fadb09e93c438e98655717e9640d2209208fc79a0d8a4ce152864c55938008/",
+          "layoutSha256": "67fadb09e93c438e98655717e9640d2209208fc79a0d8a4ce152864c55938008",
           "artStatus": "formal_art_delivery"
         },
         {
           "id": "mid-autumn",
-          "resourceRoot": "World/QdaoMaps20261102/main/guiyuan-rebuild-20261127/mid-autumn/1957c49dfaa2bae0cfd1e9215d4063e44cbf63a6507100a65b1d9439368d0d76/",
-          "layoutSha256": "1957c49dfaa2bae0cfd1e9215d4063e44cbf63a6507100a65b1d9439368d0d76",
+          "resourceRoot": "World/QdaoMaps20261102/main/rebuild-20261204-hd4x-pure-q/mid-autumn/77086b3aa5731c60fa6161d9fad715f972966408c4950b3beff38a1683a9f077/",
+          "layoutSha256": "77086b3aa5731c60fa6161d9fad715f972966408c4950b3beff38a1683a9f077",
           "artStatus": "formal_art_delivery"
         }
       ]
@@ -297,14 +297,14 @@
       "appearances": [
         {
           "id": "spring",
-          "resourceRoot": "World/QdaoMaps20261102/map08100/pc08100-hd4x-20261202/spring/78df4bdf415777c39a15f08cb1f853ec9d30088dcbe73ee876982646aee73ef2/",
-          "layoutSha256": "78df4bdf415777c39a15f08cb1f853ec9d30088dcbe73ee876982646aee73ef2",
+          "resourceRoot": "World/QdaoMaps20261102/map08100/pc08100-hd4x-20261202/spring/096e7468ecf04eb11794b18a8a8cf20ed13441c628f2a626a6d522e8d2663ab6/",
+          "layoutSha256": "096e7468ecf04eb11794b18a8a8cf20ed13441c628f2a626a6d522e8d2663ab6",
           "artStatus": "formal_art_delivery"
         },
         {
           "id": "mid-autumn",
-          "resourceRoot": "World/QdaoMaps20261102/map08100/pc08100-hd4x-20261202/mid-autumn/efffaacdba201ad059e4ee121124857f40544b59cf4691cda783709b2ca67672/",
-          "layoutSha256": "efffaacdba201ad059e4ee121124857f40544b59cf4691cda783709b2ca67672",
+          "resourceRoot": "World/QdaoMaps20261102/map08100/pc08100-hd4x-20261202/mid-autumn/beb814265035d3eb7d282ca9171b19f29f8a11afb8b3cfd7f0159300b3f5919f/",
+          "layoutSha256": "beb814265035d3eb7d282ca9171b19f29f8a11afb8b3cfd7f0159300b3f5919f",
           "artStatus": "formal_art_delivery"
         }
       ]
@@ -517,14 +517,14 @@
       "appearances": [
         {
           "id": "spring",
-          "resourceRoot": "World/QdaoMaps20261102/map08200/pc08200-hd4x-20261202/spring/5bf3bb163f70acf6e22f12f826bbba3cf64de236da93a0d6407e569285846841/",
-          "layoutSha256": "5bf3bb163f70acf6e22f12f826bbba3cf64de236da93a0d6407e569285846841",
+          "resourceRoot": "World/QdaoMaps20261102/map08200/pc08200-hd4x-20261202/spring/2d2c3fb4b92ec120b62c0015fffd81c74992f4f9ad83b34f125d430360535db5/",
+          "layoutSha256": "2d2c3fb4b92ec120b62c0015fffd81c74992f4f9ad83b34f125d430360535db5",
           "artStatus": "formal_art_delivery"
         },
         {
           "id": "mid-autumn",
-          "resourceRoot": "World/QdaoMaps20261102/map08200/pc08200-hd4x-20261202/mid-autumn/c8e11dd9be01f70698dc2984a59d9d1387dd49a55f1d081748c11386469f3476/",
-          "layoutSha256": "c8e11dd9be01f70698dc2984a59d9d1387dd49a55f1d081748c11386469f3476",
+          "resourceRoot": "World/QdaoMaps20261102/map08200/pc08200-hd4x-20261202/mid-autumn/cc2804eefdc23afd95efb67d3494ee4bb6d5352e558cd2196ba674cb784b1581/",
+          "layoutSha256": "cc2804eefdc23afd95efb67d3494ee4bb6d5352e558cd2196ba674cb784b1581",
           "artStatus": "formal_art_delivery"
         }
       ]
@@ -561,14 +561,14 @@
       "appearances": [
         {
           "id": "spring",
-          "resourceRoot": "World/QdaoMaps20261102/beihai-beach/beihai-beach-hd4x-20261202-v001/spring/40a8bd18aad5dc9e6cdeabec95b01dc678497c40cbd53b1dddd909b57881912f/",
-          "layoutSha256": "40a8bd18aad5dc9e6cdeabec95b01dc678497c40cbd53b1dddd909b57881912f",
+          "resourceRoot": "World/QdaoMaps20261102/beihai-beach/beihai-beach-hd4x-20261202-v001/spring/724bab8483f5e926713c1cf5d1ea390161a5e9f0e1be89652c50045f604890b9/",
+          "layoutSha256": "724bab8483f5e926713c1cf5d1ea390161a5e9f0e1be89652c50045f604890b9",
           "artStatus": "formal_art_delivery"
         },
         {
           "id": "mid-autumn",
-          "resourceRoot": "World/QdaoMaps20261102/beihai-beach/beihai-beach-hd4x-20261202-v001/mid-autumn/8bf687853d90bc2d9ab989d5fa31218129b3c93dc590e45f81940f0c6683c63b/",
-          "layoutSha256": "8bf687853d90bc2d9ab989d5fa31218129b3c93dc590e45f81940f0c6683c63b",
+          "resourceRoot": "World/QdaoMaps20261102/beihai-beach/beihai-beach-hd4x-20261202-v001/mid-autumn/f2d04d9b3f906ee6c81a7942cfef9c76d455b53241d396ba2df52a1d12068568/",
+          "layoutSha256": "f2d04d9b3f906ee6c81a7942cfef9c76d455b53241d396ba2df52a1d12068568",
           "artStatus": "formal_art_delivery"
         }
       ]
@@ -643,19 +643,19 @@
       "key": "map09000",
       "sceneId": 9000,
       "name": "地图 09000",
-      "revision": "historical-shoreline-v006",
+      "revision": "pc09000-shoreline-v006-runtime2048-20261204",
       "clientOnly": false,
       "defaultAppearance": "spring",
       "appearances": [
         {
           "id": "spring",
-          "resourceRoot": "World/QdaoMaps20261102/map09000/historical-shoreline-v006/spring/db03d91ed56d85b22b381040677e66fded579cea8a32a436ca865ea0baa41018/",
+          "resourceRoot": "World/QdaoMaps20261102/map09000/pc09000-shoreline-v006-runtime2048-20261204/spring/db03d91ed56d85b22b381040677e66fded579cea8a32a436ca865ea0baa41018/",
           "layoutSha256": "db03d91ed56d85b22b381040677e66fded579cea8a32a436ca865ea0baa41018",
           "artStatus": "formal_art_delivery"
         },
         {
           "id": "mid-autumn",
-          "resourceRoot": "World/QdaoMaps20261102/map09000/historical-shoreline-v006/mid-autumn/59cc9dc75db3d1aabacc2489ca5face3ab273746c7d4ca354c994f8ad2e77476/",
+          "resourceRoot": "World/QdaoMaps20261102/map09000/pc09000-shoreline-v006-runtime2048-20261204/mid-autumn/59cc9dc75db3d1aabacc2489ca5face3ab273746c7d4ca354c994f8ad2e77476/",
           "layoutSha256": "59cc9dc75db3d1aabacc2489ca5face3ab273746c7d4ca354c994f8ad2e77476",
           "artStatus": "formal_art_delivery"
         }
@@ -945,20 +945,20 @@
       "key": "map01000",
       "sceneId": 1000,
       "name": "地图 01000",
-      "revision": "pc01000-lowland-hd16x-20261202",
+      "revision": "pc01000-lowland-near-detail-v2-20261204",
       "clientOnly": false,
       "defaultAppearance": "spring",
       "appearances": [
         {
           "id": "spring",
-          "resourceRoot": "World/QdaoMaps20261102/map01000/pc01000-lowland-hd16x-20261202/spring/d0f2b4c89d2512b7239b41113559c9b74881084ac70cbbdf7473730e8a9326e7/",
-          "layoutSha256": "d0f2b4c89d2512b7239b41113559c9b74881084ac70cbbdf7473730e8a9326e7",
+          "resourceRoot": "World/QdaoMaps20261102/map01000/pc01000-lowland-near-detail-v2-20261204/spring/e4cfe088bd2211f7b04f2d3e807657bbc0916ffaf6c8953401cdb2174f16327b/",
+          "layoutSha256": "e4cfe088bd2211f7b04f2d3e807657bbc0916ffaf6c8953401cdb2174f16327b",
           "artStatus": "formal_art_delivery"
         },
         {
           "id": "mid-autumn",
-          "resourceRoot": "World/QdaoMaps20261102/map01000/pc01000-lowland-hd16x-20261202/mid-autumn/9cfa914467b9c2211bc918a47aac43550b64344af7b3330f086128fa4bd07859/",
-          "layoutSha256": "9cfa914467b9c2211bc918a47aac43550b64344af7b3330f086128fa4bd07859",
+          "resourceRoot": "World/QdaoMaps20261102/map01000/pc01000-lowland-near-detail-v2-20261204/mid-autumn/f23a2d52d1c29075e46d10c73f29a2f7bd224d43396493e3bb8d1aca6a9d06e1/",
+          "layoutSha256": "f23a2d52d1c29075e46d10c73f29a2f7bd224d43396493e3bb8d1aca6a9d06e1",
           "artStatus": "formal_art_delivery"
         }
       ]

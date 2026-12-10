@@ -328,5 +328,17 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
             }
             Assert.That(nameplate.transform.parent.localScale, Is.EqualTo(Vector3.one));
         }
+
+        [Test]
+        public void ResolveMapMinimumZoom_ScalesWithHdPixelDensityAndPreservesLegacyOverrides()
+        {
+            Assert.That(TianyongCameraController.ResolveMapMinimumZoom(1u, 128f), Is.EqualTo(8f));
+            Assert.That(TianyongCameraController.ResolveMapMinimumZoom(1000u, 129.9f), Is.EqualTo(8f));
+            Assert.That(TianyongCameraController.ResolveMapMinimumZoom(3000u, 90.5f), Is.EqualTo(8f));
+            Assert.That(TianyongCameraController.ResolveMapMinimumZoom(3u, 64f), Is.EqualTo(9f));
+            Assert.That(TianyongCameraController.ResolveMapMinimumZoom(8100u, 51.2f), Is.EqualTo(11f));
+            Assert.That(TianyongCameraController.ResolveMapMinimumZoom(20000u, 24f), Is.EqualTo(15f));
+            Assert.That(TianyongCameraController.ResolveMapMinimumZoom(41081u, 20f), Is.Null);
+        }
     }
 }

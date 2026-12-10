@@ -83,7 +83,7 @@ namespace MmorpgClient.World.Tianyong
                     worldCamera,
                     config != null ? config.CameraZoomMin : 24f,
                     config != null ? config.CameraZoomMax : 55f,
-                    config != null ? config.CameraZoomDefault : 35f)
+                    config != null ? config.CameraZoomDefault : 24f)
                 : null;
 
             if (_client == null) return;
@@ -265,7 +265,7 @@ namespace MmorpgClient.World.Tianyong
             _cameraController?.SetSceneBackgroundColorOverride(
                 TianyongCameraController.ResolveSceneBackgroundColorOverride(_currentMap.SceneConfigId));
             _cameraController?.SetMapMinimumZoom(
-                (_currentMap.SceneConfigId == 20000u || _currentMap.SceneConfigId == 19002u || _currentMap.SceneConfigId == 18000u) ? 15f : (float?)null);
+                TianyongCameraController.ResolveMapMinimumZoom(_currentMap.SceneConfigId, _currentMap.PixelsPerWorldUnit));
             _cameraController?.SetWorldBounds(_currentMap.EffectiveWorldRect);
             if (_localPlayer?.Go != null) AttachLocalController(_localPlayer, reportRelocation);
             Debug.Log($"[CurrentMap] ready scene={_activeSceneConfigId} map={_currentMap.Key} spawn={CurrentSpawn}");

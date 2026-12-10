@@ -99,7 +99,7 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
             Assert.That(biyuan, Is.Not.Null);
             Assert.That(main.Key, Is.EqualTo("main"));
             Assert.That(main.Name, Is.EqualTo("归元城"));
-            Assert.That(main.Revision, Is.EqualTo("guiyuan-rebuild-20261127"));
+            Assert.That(main.Revision, Is.EqualTo("rebuild-20261204-hd4x-pure-q"));
             Assert.That(main.AssetKey, Is.EqualTo("main"));
             Assert.That(main.AssetSceneConfigId, Is.EqualTo(1u));
             Assert.That(main.CanTravelOnline, Is.True);
@@ -622,8 +622,8 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
             foreach (var appearance in new[] { spring, midAutumn })
             {
                 var layout = appearance.LoadTexture();
-                Assert.That(layout.width, Is.EqualTo(2560));
-                Assert.That(layout.height, Is.EqualTo(1536));
+                Assert.That(layout.width, Is.EqualTo(5120));
+                Assert.That(layout.height, Is.EqualTo(3072));
                 Assert.That(layout.mipmapCount, Is.EqualTo(1));
                 Assert.That(layout.format, Is.EqualTo(TextureFormat.RGBA32));
                 foreach (var tileId in new[] { "r01_c01", "r01_c10", "r06_c01", "r06_c10" })
@@ -751,7 +751,7 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
                     walk: new[] { new Vector3(20.25f, 0f, 36.25f), new Vector3(58.25f, 0f, 31.25f), new Vector3(62.25f, 0f, 76.25f), new Vector3(37.25f, 0f, 90.25f), new Vector3(74.25f, 0f, 111.25f), new Vector3(93.25f, 0f, 102.25f), new Vector3(126.25f, 0f, 104.25f), new Vector3(138.25f, 0f, 76.25f), new Vector3(134.25f, 0f, 28.25f) },
                     block: new[] { new Vector3(36.25f, 0f, 16.25f), new Vector3(124.25f, 0f, 19.25f), new Vector3(38.25f, 0f, 35.25f), new Vector3(77.25f, 0f, 35.25f), new Vector3(93.25f, 0f, 112.25f), new Vector3(156.25f, 0f, 76.25f), new Vector3(186.25f, 0f, 60.25f), new Vector3(100.25f, 0f, 4.25f) }),
                 (id: 8200u, key: "map08200", name: "地图 08200", rev: "pc08200-hd4x-20261202", alpha: true,
-                    lw: 2560, lh: 1536, cornerTile: "r06_c10", tilePx: 1024,
+                    lw: 5120, lh: 3072, cornerTile: "r06_c10", tilePx: 1024,
                     walk: new[] { new Vector3(19.25f, 0f, 58.25f), new Vector3(96.25f, 0f, 98.25f), new Vector3(86.25f, 0f, 56.25f), new Vector3(118.25f, 0f, 60.25f), new Vector3(48.25f, 0f, 36.25f), new Vector3(72.25f, 0f, 22.25f), new Vector3(140.25f, 0f, 48.25f), new Vector3(158.25f, 0f, 55.25f) },
                     block: new[] { new Vector3(10.25f, 0f, 60.25f), new Vector3(27.25f, 0f, 62.25f), new Vector3(98.25f, 0f, 86.25f), new Vector3(90.25f, 0f, 66.25f), new Vector3(134.25f, 0f, 70.25f), new Vector3(134.25f, 0f, 56.25f), new Vector3(156.25f, 0f, 62.25f), new Vector3(70.25f, 0f, 33.25f), new Vector3(188.25f, 0f, 60.25f), new Vector3(65.25f, 0f, 71.75f), new Vector3(93.25f, 0f, 32.75f), new Vector3(115.75f, 0f, 69.25f), new Vector3(156.25f, 0f, 54.75f) }),
                 (id: 22u, key: "xuanyuan-tomb-f3", name: "轩辕坟三层", rev: "xuanyuan-tomb-f3-hd4x-20261202-v004", alpha: true,
@@ -759,7 +759,7 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
                     walk: new[] { new Vector3(88.25f, 0f, 22.25f), new Vector3(50.25f, 0f, 43.25f), new Vector3(16.25f, 0f, 56.25f), new Vector3(54.25f, 0f, 64.25f), new Vector3(88.25f, 0f, 81.25f), new Vector3(98.25f, 0f, 102.25f), new Vector3(108.25f, 0f, 65.25f), new Vector3(144.25f, 0f, 82.25f), new Vector3(160.25f, 0f, 64.25f), new Vector3(124.25f, 0f, 42.25f) },
                     block: new[] { new Vector3(44.25f, 0f, 80.25f), new Vector3(68.25f, 0f, 22.25f), new Vector3(80.25f, 0f, 88.25f), new Vector3(94.25f, 0f, 74.25f), new Vector3(56.25f, 0f, 56.25f), new Vector3(76.25f, 0f, 40.25f), new Vector3(136.25f, 0f, 64.25f), new Vector3(136.25f, 0f, 78.25f), new Vector3(186.25f, 0f, 60.25f) }),
                 (id: 23u, key: "beihai-beach", name: "北海沙滩", rev: "beihai-beach-hd4x-20261202-v001", alpha: false,
-                    lw: 1024, lh: 1024, cornerTile: "r08_c08", tilePx: 1024,
+                    lw: 4096, lh: 4096, cornerTile: "r08_c08", tilePx: 1024,
                     walk: new[] { new Vector3(78.25f, 0f, 122.25f), new Vector3(88.25f, 0f, 36.25f), new Vector3(14.25f, 0f, 48.25f), new Vector3(108.25f, 0f, 132.25f), new Vector3(144.25f, 0f, 136.25f), new Vector3(118.25f, 0f, 106.25f), new Vector3(128.25f, 0f, 76.25f), new Vector3(102.25f, 0f, 53.25f), new Vector3(139.25f, 0f, 67.25f), new Vector3(148.25f, 0f, 94.25f) },
                     block: new[] { new Vector3(28.25f, 0f, 124.25f), new Vector3(24.25f, 0f, 82.25f), new Vector3(16.25f, 0f, 58.25f), new Vector3(44.25f, 0f, 54.25f), new Vector3(62.25f, 0f, 96.25f), new Vector3(68.25f, 0f, 28.25f), new Vector3(132.25f, 0f, 102.25f), new Vector3(158.25f, 0f, 80.25f), new Vector3(80.25f, 0f, 10.25f) }),
                 (id: 24u, key: "wuming-town", name: "无名小镇", rev: "wuming-town-1to1-20261204", alpha: false,
@@ -770,10 +770,10 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
                     lw: 4608, lh: 4096, cornerTile: "r08_c09", tilePx: 1024,
                     walk: new[] { new Vector3(148.125f, 0f, 177.25f), new Vector3(63.75f, 0f, 206.3125f), new Vector3(52.5f, 0f, 229.125f), new Vector3(70.0f, 0f, 56.625f), new Vector3(202.65625f, 0f, 229.4375f), new Vector3(244.0625f, 0f, 246.0f), new Vector3(254.6875f, 0f, 204.4375f), new Vector3(234.0625f, 0f, 150.375f), new Vector3(200.3125f, 0f, 97.09375f), new Vector3(241.875f, 0f, 70.6875f) },
                     block: new[] { new Vector3(65.625f, 0f, 171.625f), new Vector3(127.5f, 0f, 179.125f), new Vector3(253.4375f, 0f, 193.65625f), new Vector3(262.5f, 0f, 67.875f), new Vector3(285.625f, 0f, 143.5f), new Vector3(140.625f, 0f, 15.375f) }),
-                (id: 1u, key: "main", name: "归元城", rev: "guiyuan-rebuild-20261127", alpha: false,
-                    lw: 8192, lh: 4096, cornerTile: "r05_c10", tilePx: 1024,
-                    walk: new[] { new Vector3(35f, 0f, 132.5f), new Vector3(40f, 0f, 103.75f), new Vector3(208f, 0f, 122.5f), new Vector3(273.75f, 0f, 140.625f), new Vector3(65f, 0f, 70.625f), new Vector3(240f, 0f, 28f), new Vector3(266f, 0f, 21f), new Vector3(131f, 0f, 11f), new Vector3(29f, 0f, 20f) },
-                    block: new[] { new Vector3(56f, 0f, 96f), new Vector3(32f, 0f, 48f), new Vector3(140f, 0f, 103.75f), new Vector3(240f, 0f, 120f), new Vector3(144f, 0f, 35f), new Vector3(240f, 0f, 72f), new Vector3(53.125f, 0f, 24f) }),
+                (id: 1u, key: "main", name: "归元城", rev: "rebuild-20261204-hd4x-pure-q", alpha: false,
+                    lw: 8192, lh: 4096, cornerTile: "r10_c20", tilePx: 2048,
+                    walk: new[] { new Vector3(35f, 0f, 132.5f), new Vector3(40f, 0f, 103.75f), new Vector3(208f, 0f, 96f), new Vector3(273.75f, 0f, 140.625f), new Vector3(65f, 0f, 70.625f), new Vector3(240f, 0f, 28f), new Vector3(266f, 0f, 21f), new Vector3(131f, 0f, 11f), new Vector3(29f, 0f, 20f) },
+                    block: new[] { new Vector3(56f, 0f, 96f), new Vector3(32f, 0f, 48f), new Vector3(140f, 0f, 103.75f), new Vector3(208f, 0f, 122.5f), new Vector3(240f, 0f, 120f), new Vector3(144f, 0f, 35f), new Vector3(240f, 0f, 72f), new Vector3(53.125f, 0f, 24f) }),
                 (id: 2000u, key: "map02000", name: "地图 02000", rev: "map09-02000-1to1-20261204", alpha: false,
                     lw: 2816, lh: 3072, cornerTile: "r12_c11", tilePx: 1024,
                     walk: new[] { new Vector3(225f, 0f, 356f), new Vector3(80f, 0f, 256f), new Vector3(80f, 0f, 224f), new Vector3(164f, 0f, 168f), new Vector3(84f, 0f, 126f), new Vector3(50f, 0f, 134f), new Vector3(104f, 0f, 84f), new Vector3(256f, 0f, 56f) },
@@ -810,7 +810,7 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
                     lw: 5120, lh: 3072, cornerTile: "r06_c10", tilePx: 1024,
                     walk: new[] { new Vector3(12f, 0f, 43f), new Vector3(68f, 0f, 22.5f), new Vector3(114f, 0f, 46f), new Vector3(53f, 0f, 72f), new Vector3(68f, 0f, 81.5f), new Vector3(138f, 0f, 62f) },
                     block: new[] { new Vector3(32f, 0f, 44f), new Vector3(66f, 0f, 44f), new Vector3(88f, 0f, 82f), new Vector3(88f, 0f, 68f), new Vector3(136f, 0f, 32f), new Vector3(152f, 0f, 48f), new Vector3(80f, 0f, 6f), new Vector3(56f, 0f, 52f), new Vector3(68f, 0f, 84f), new Vector3(70f, 0f, 72f), new Vector3(102f, 0f, 48f) }),
-                (id: 1000u, key: "map01000", name: "地图 01000", rev: "pc01000-lowland-hd16x-20261202", alpha: false,
+                (id: 1000u, key: "map01000", name: "地图 01000", rev: "pc01000-lowland-near-detail-v2-20261204", alpha: false,
                     lw: 5120, lh: 3328, cornerTile: "r13_c20", tilePx: 2048,
                     walk: new[] { new Vector3(-2f, 0f, -33f), new Vector3(118f, 0f, 4f), new Vector3(146f, 0f, 2f), new Vector3(102f, 0f, 23f), new Vector3(-22f, 0f, 82f), new Vector3(-126f, 0f, -58f), new Vector3(-114f, 0f, -86f), new Vector3(-144f, 0f, -18f), new Vector3(82f, 0f, -30f) },
                     block: new[] { new Vector3(0f, 0f, -8f), new Vector3(-80f, 0f, 0f), new Vector3(60f, 0f, 8f), new Vector3(-64f, 0f, 52f), new Vector3(36f, 0f, 68f), new Vector3(4f, 0f, -64f), new Vector3(-72f, 0f, -78f), new Vector3(0f, 0f, 97f), new Vector3(0f, 0f, -97f) }),

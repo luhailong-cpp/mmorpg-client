@@ -29,7 +29,7 @@ namespace MmorpgClient.World.Tianyong
         private Rect _bounds = new(0f, 0f, TianyongMapDefinition.Width, TianyongMapDefinition.Depth);
 
         public TianyongCameraController(Camera camera)
-            : this(camera, 24f, 55f, 35f)
+            : this(camera, 24f, 55f, 24f)
         {
         }
 
@@ -105,6 +105,16 @@ namespace MmorpgClient.World.Tianyong
 
         public static Color? ResolveSceneBackgroundColorOverride(uint sceneConfigId)
             => sceneConfigId == 8100u ? Map08100DeepRockClearColor : (Color?)null;
+
+        /// <summary>按超高清地图实际像素密度放宽最近缩放（1080p 半高 540px 对应 1:1 源纹素清晰度，钳制至 [8, 24]）。</summary>
+        public static float? ResolveMapMinimumZoom(uint sceneConfigId, float pixelsPerWorldUnit)
+        {
+            float? legacy = (sceneConfigId == 20000u || sceneConfigId == 19002u || sceneConfigId == 18000u) ? 15f : (float?)null;
+            if (float.IsNaN(pixelsPerWorldUnit) || float.IsInfinity(pixelsPerWorldUnit) || pixelsPerWorldUnit <= 22.5f)
+                return legacy;
+            float hdMin = Mathf.Clamp(Mathf.Ceil(540f / pixelsPerWorldUnit), 8f, 24f);
+            return legacy.HasValue ? Mathf.Min(legacy.Value, hdMin) : hdMin;
+        }
 
         public void SetSceneBackgroundColorOverride(Color? backgroundColorOverride)
         {

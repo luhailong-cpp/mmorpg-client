@@ -10,9 +10,14 @@ namespace MmorpgClient.World.CurrentMaps
     [DisallowMultipleComponent]
     public sealed class CurrentMapTileStreaming : MonoBehaviour
     {
-        // 六片共享预算包含尚未完成的请求，不能在换图时额外叠加一组预加载。
-        public const int MaxResidentAndPendingTiles = 6;
-        public const int MaxConcurrentLoads = 2;
+        // 桌面端放宽至 36 片以覆盖 16m/片级超高清地图全屏视口及预取；移动端与 WebGL 保持 12 片显存护栏。
+        public const int DesktopMaxResidentAndPendingTiles = 36;
+        public const int CompactMaxResidentAndPendingTiles = 12;
+        public static int MaxResidentAndPendingTiles =>
+            Application.isMobilePlatform || Application.platform == RuntimePlatform.WebGLPlayer
+                ? CompactMaxResidentAndPendingTiles
+                : DesktopMaxResidentAndPendingTiles;
+        public const int MaxConcurrentLoads = 4;
         private const float GroundHeight = -.04f;
         private const float ReleaseDelay = 2f;
         private const float RetryDelay = 10f;

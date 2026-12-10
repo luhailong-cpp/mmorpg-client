@@ -373,7 +373,7 @@ namespace MmorpgClient.Game.CityNpc
         });
         public static IReadOnlyList<string> CompanionOathPresets => __CompanionOathPresetsLocCache.Value;
 
-        /// <summary>主城已验单连通地标站位（全部取自 guiyuan-rebuild-20261127/navigation.json component=0，且与神秘商人 6 点零重合）。</summary>
+        /// <summary>主城已验单连通地标站位（全部取自 rebuild-20261204-hd4x-pure-q/navigation.json component=0，且与神秘商人 6 点零重合）。</summary>
         private static readonly UiLocalizationCache<IReadOnlyList<CityNpcDefinition>> __NpcsLocCache = new UiLocalizationCache<IReadOnlyList<CityNpcDefinition>>(() => new[]
         {
             new CityNpcDefinition(

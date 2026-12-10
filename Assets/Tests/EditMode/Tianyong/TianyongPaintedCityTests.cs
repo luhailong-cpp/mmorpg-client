@@ -16,7 +16,7 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
         {
             var main = CurrentMapCatalog.Find("main");
             Assert.That(main.SceneConfigId, Is.EqualTo(1u));
-            Assert.That(main.TexturePath, Does.StartWith(MapDeliveryContract.ResourceRoot + "main/guiyuan-rebuild-20261127/"));
+            Assert.That(main.TexturePath, Does.StartWith(MapDeliveryContract.ResourceRoot + "main/rebuild-20261204-hd4x-pure-q/"));
             var texture = main.LoadTexture();
             Assert.That(texture.width, Is.EqualTo(8192));
             Assert.That(texture.height, Is.EqualTo(4096));
@@ -87,11 +87,11 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
                 var runtime = host.AddComponent<TianyongMapRuntime>();
                 runtime.Initialize(null, camera, sunObject.GetComponent<Light>(), null);
                 Assert.That(camera.orthographic, Is.True);
-                Assert.That(camera.orthographicSize, Is.EqualTo(35f));
+                Assert.That(camera.orthographicSize, Is.EqualTo(24f));
                 var projectedHeight = frameWorldHeight * 1080f / (2f * camera.orthographicSize);
-                Assert.That(projectedHeight, Is.EqualTo(1024f / 104f * 1080f / 70f).Within(.01f));
+                Assert.That(projectedHeight, Is.EqualTo(1024f / 104f * 1080f / 48f).Within(.01f));
                 Assert.That(projectedHeight, Is.LessThanOrEqualTo(texture.height));
-                // 当前约152屏幕像素只验证实际35相机合同，不代表旧27相机约197像素的视觉SLO仍成立。
+                // 默认正交 24 保证初始视野 100% 落入原生高清切片预算，角色投影约 222 屏幕像素仍低于 1024 原生高度。
             }
             finally { Object.DestroyImmediate(host); Object.DestroyImmediate(cameraObject); Object.DestroyImmediate(sunObject); }
         }

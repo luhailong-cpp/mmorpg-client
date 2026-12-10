@@ -159,19 +159,28 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
         }
 
         [Test]
-        public void SelectionCapsWideViewAtSixAndPrioritizesVisibleCenter()
+        public void SelectionCapsWideViewAtActiveBudgetAndPrioritizesVisibleCenter()
         {
             var go = new GameObject("CurrentTileSelectionTest");
             try
             {
                 var stream = go.AddComponent<CurrentMapTileStreaming>();
-                var manifest = Manifest(count: 16);
+                var manifest = Manifest(count: 64, grid: 16);
                 Invoke(stream, "Prepare", manifest);
-                Invoke(stream, "SelectTiles", new Rect(50, 280, 300, 20), 100f);
-                var selected = new List<int>();
+                // 宽视野覆盖 4×16 = 64 块，桌面预算应截断为 MaxResidentAndPendingTiles（36）并优先中心块。
+                Invoke(stream, "SelectTiles", new Rect(50, 225, 300, 75), 100f);
+                var selected = new HashSet<(int row, int col)>();
                 foreach (var tile in (Array)Field(stream, "_tiles"))
-                    if ((bool)Field(tile, "Wanted")) selected.Add(((CurrentMapTilesManifest.Entry)Field(tile, "Entry")).column);
-                Assert.That(selected, Is.EqualTo(new[] { 6, 7, 8, 9, 10, 11 }));
+                    if ((bool)Field(tile, "Wanted"))
+                    {
+                        var entry = (CurrentMapTilesManifest.Entry)Field(tile, "Entry");
+                        selected.Add((entry.row, entry.column));
+                    }
+                Assert.That(selected.Count, Is.EqualTo(CurrentMapTileStreaming.MaxResidentAndPendingTiles));
+                Assert.That(selected.Contains((2, 8)), Is.True);
+                Assert.That(selected.Contains((3, 9)), Is.True);
+                Assert.That(selected.Contains((1, 1)), Is.False);
+                Assert.That(selected.Contains((4, 16)), Is.False);
                 Invoke(stream, "SelectTiles", new Rect(70, 283, 10, 10), 101f);
                 var ranked = (IList)Field(stream, "_ranked");
                 Assert.That(((CurrentMapTilesManifest.Entry)Field(ranked[0], "Entry")).column, Is.EqualTo(2));
@@ -230,7 +239,7 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
                 Assert.That((neighbour.row, neighbour.column), Is.EqualTo((8, nextColumn)));
                 int wanted = 0;
                 foreach (var tile in (Array)Field(stream, "_tiles")) if ((bool)Field(tile, "Wanted")) wanted++;
-                Assert.That(wanted, Is.EqualTo(6));
+                Assert.That(wanted, Is.EqualTo(Math.Min(CurrentMapTileStreaming.MaxResidentAndPendingTiles, ranked.Count)));
             }
             finally { Object.DestroyImmediate(go); }
         }
@@ -244,18 +253,30 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
             try
             {
                 stream = go.AddComponent<CurrentMapTileStreaming>();
-                Invoke(stream, "Prepare", Manifest(count: 16));
-                Invoke(stream, "SelectTiles", new Rect(50, 280, 300, 20), 100f);
+                Invoke(stream, "Prepare", Manifest(count: 64, grid: 16));
+                Invoke(stream, "SelectTiles", new Rect(50, 225, 300, 75), 100f);
                 var tiles = (Array)Field(stream, "_tiles");
-                foreach (var tile in tiles)
-                    if ((bool)Field(tile, "Wanted"))
-                        Set(tile, "Lease", FakeLease(((CurrentMapTilesManifest.Entry)Field(tile, "Entry")).resourcePath, true));
-                Invoke(stream, "SelectTiles", new Rect(60, 280, 300, 20), 101f);
+                var initialWanted = new HashSet<int>();
                 for (int i = 0; i < tiles.Length; i++)
-                    Assert.That(Field(tiles.GetValue(i), "Wanted"), Is.EqualTo(i >= 5 && i <= 10), "Resident boundary should not churn.");
-                Invoke(stream, "SelectTiles", new Rect(125, 280, 300, 20), 102f);
-                Assert.That(Field(tiles.GetValue(5), "Wanted"), Is.False);
-                Assert.That(Field(tiles.GetValue(14), "Wanted"), Is.True);
+                {
+                    var tile = tiles.GetValue(i);
+                    if ((bool)Field(tile, "Wanted"))
+                    {
+                        initialWanted.Add(i);
+                        Set(tile, "Lease", FakeLease(((CurrentMapTilesManifest.Entry)Field(tile, "Entry")).resourcePath, true));
+                    }
+                }
+                Assert.That(initialWanted.Count, Is.EqualTo(CurrentMapTileStreaming.MaxResidentAndPendingTiles));
+                Invoke(stream, "SelectTiles", new Rect(53, 225, 300, 75), 101f);
+                for (int i = 0; i < tiles.Length; i++)
+                    Assert.That(Field(tiles.GetValue(i), "Wanted"), Is.EqualTo(initialWanted.Contains(i)), "Resident boundary should not churn.");
+                Invoke(stream, "SelectTiles", new Rect(275, 225, 75, 75), 102f);
+                // 远东视野应释放西侧旧驻留块并纳入东缘块 (row 2, col 16 => index 31)。
+                int westMost = int.MaxValue;
+                foreach (int idx in initialWanted)
+                    if (idx % 16 < westMost % 16 || westMost == int.MaxValue) westMost = idx;
+                Assert.That(Field(tiles.GetValue(westMost), "Wanted"), Is.False);
+                Assert.That(Field(tiles.GetValue(31), "Wanted"), Is.True);
             }
             finally { stream?.ReleaseAll(); Object.DestroyImmediate(go); }
         }
@@ -268,24 +289,28 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
             var stream = go.AddComponent<CurrentMapTileStreaming>();
             try
             {
-                var manifest = Manifest(count: 7);
-                manifest.tiles[6].resourcePath = "World/QdaoMaps20261102/__pressure_async_fixture";
+                int budget = CurrentMapTileStreaming.MaxResidentAndPendingTiles;
+                var manifest = Manifest(count: budget + 1, grid: 16);
+                manifest.tiles[budget].resourcePath = "World/QdaoMaps20261102/__pressure_async_fixture";
                 Invoke(stream, "Prepare", manifest);
                 var tiles = (Array)Field(stream, "_tiles");
-                for (int i = 0; i < 6; i++)
+                for (int i = 0; i < budget; i++)
                 {
                     var tile = tiles.GetValue(i);
                     Set(tile, "Lease", FakeLease(manifest.tiles[i].resourcePath, true));
-                    // 已显示的完成块夹具，无需为预算测试分配六张 4K 纹理。
+                    // 已显示的完成块夹具，无需为预算测试分配多张 4K 纹理。
                     Set(tile, "Quad", new GameObject("CompletedTile" + i));
                     Set(tile, "LastWanted", 100f);
                 }
-                Invoke(stream, "TickView", new Rect(163, 282, 16, 16), 100.1f);
-                Assert.That(Field(tiles.GetValue(6), "Lease"), Is.Not.Null, "The new visible load starts before the two-second delay.");
-                Assert.That(Field(tiles.GetValue(0), "Lease"), Is.Null, "The farthest unwanted completed tile yields its slot.");
-                Assert.That(Field(tiles.GetValue(1), "Lease"), Is.Not.Null, "Only the slot needed for the visible request is evicted.");
-                Assert.That(CurrentMapTileStreaming.GlobalLeaseCount, Is.EqualTo(6));
-                Assert.That(CurrentMapTileStreaming.GlobalPendingCount, Is.LessThanOrEqualTo(2));
+                var targetRect = manifest.TileWorldRect(manifest.tiles[budget].row, manifest.tiles[budget].column);
+                Invoke(stream, "TickView", new Rect(targetRect.xMin + 2f, targetRect.yMin + 2f, 10f, 10f), 100.1f);
+                Assert.That(Field(tiles.GetValue(budget), "Lease"), Is.Not.Null, "The new visible load starts before the two-second delay.");
+                int evicted = 0;
+                for (int i = 0; i < budget; i++)
+                    if (Field(tiles.GetValue(i), "Lease") == null) evicted++;
+                Assert.That(evicted, Is.EqualTo(1), "Only the single farthest unwanted completed tile yields its slot.");
+                Assert.That(CurrentMapTileStreaming.GlobalLeaseCount, Is.EqualTo(budget));
+                Assert.That(CurrentMapTileStreaming.GlobalPendingCount, Is.LessThanOrEqualTo(CurrentMapTileStreaming.MaxConcurrentLoads));
                 stream.ReleaseAll();
                 float deadline = Time.realtimeSinceStartup + 10f;
                 while (Cache.Count != 0 && Time.realtimeSinceStartup < deadline) yield return null;
@@ -301,23 +326,25 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
             var leases = new List<object>();
             try
             {
-                for (int i = 0; i < 6; i++) leases.Add(FakeLease("__budget_" + i, i >= 2, i == 0 ? 0 : 1));
-                Assert.That(CurrentMapTileStreaming.GlobalLeaseCount, Is.EqualTo(6));
-                Assert.That(CurrentMapTileStreaming.GlobalPendingCount, Is.EqualTo(2));
+                int budget = CurrentMapTileStreaming.MaxResidentAndPendingTiles;
+                int maxPending = CurrentMapTileStreaming.MaxConcurrentLoads;
+                for (int i = 0; i < budget; i++) leases.Add(FakeLease("__budget_" + i, i >= maxPending, i == 0 ? 0 : 1));
+                Assert.That(CurrentMapTileStreaming.GlobalLeaseCount, Is.EqualTo(budget));
+                Assert.That(CurrentMapTileStreaming.GlobalPendingCount, Is.EqualTo(maxPending));
                 Assert.That(Static("Acquire", "__blocked_budget"), Is.Null);
                 var shared = Static("Acquire", "__budget_1");
                 Assert.That(shared, Is.SameAs(leases[1]));
                 Assert.That(Field(shared, "References"), Is.EqualTo(2));
                 Static("Evict", leases[0]);
-                Assert.That(Cache.Count, Is.EqualTo(6), "An abandoned request cannot be cancelled or stop counting early.");
+                Assert.That(Cache.Count, Is.EqualTo(budget), "An abandoned request cannot be cancelled or stop counting early.");
                 Set(leases[0], "Completed", true);
                 Static("Evict", leases[0]);
-                Assert.That(Cache.Count, Is.EqualTo(5));
-                // 即使未达到 6 块，总并发仍不能超过 2。
+                Assert.That(Cache.Count, Is.EqualTo(budget - 1));
+                // 即使未达到总预算，总并发仍不能超过 MaxConcurrentLoads。
                 var extra = FakeLease("__pending_extra", false);
                 leases.Add(extra);
-                Set(leases[5], "References", 0); Static("Evict", leases[5]);
-                Assert.That(Cache.Count, Is.EqualTo(5));
+                Set(leases[budget - 1], "References", 0); Static("Evict", leases[budget - 1]);
+                Assert.That(Cache.Count, Is.EqualTo(budget - 1));
                 Assert.That(Static("Acquire", "__blocked_concurrency"), Is.Null);
             }
             finally

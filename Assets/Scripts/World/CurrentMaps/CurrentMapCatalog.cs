@@ -97,6 +97,7 @@ namespace MmorpgClient.World.CurrentMaps
         public Rect WorldRect => Data.WorldRect;
         public Rect EffectiveWorldRect => Data.EffectiveWorldRect;
         public Rect NavigationWorldRect => WorldRect;
+        public float PixelsPerWorldUnit => Data.PixelsPerWorldUnit;
         public bool IsWalkable(Vector3 world) => Data.IsWalkable(world);
         public TianyongNavigationGrid CreateNavigation()
             => new(Data.CellSize, IsWalkable, NavigationWorldRect, EffectiveWorldRect);
@@ -134,7 +135,9 @@ namespace MmorpgClient.World.CurrentMaps
                 {
                     var tiles = Resources.Load<TextAsset>(ResourceFolder + "tiles");
                     if (tiles == null) throw new InvalidOperationException("新地图正式运行分片清单缺失。");
-                    CurrentMapTilesManifest.Parse(AssetKey, source.text, tiles.text, ResourceFolder, Revision, Appearance);
+                    var manifest = CurrentMapTilesManifest.Parse(AssetKey, source.text, tiles.text, ResourceFolder, Revision, Appearance);
+                    if (manifest.worldRect.width > 0f && manifest.columns > 0 && manifest.tilePixels > 0)
+                        loaded.SetPixelsPerWorldUnit((float)((double)manifest.columns * manifest.tilePixels / manifest.worldRect.width));
                 }
                 if (!loaded.IsWalkable(loaded.Spawn))
                     throw new InvalidOperationException($"当前地图出生点不可行走：{Key} {loaded.Spawn}");
@@ -178,6 +181,12 @@ namespace MmorpgClient.World.CurrentMaps
         public string Appearance { get; }
         public string LayoutSha256 { get; }
         public Vector3 Spawn { get; }
+        public float PixelsPerWorldUnit { get; private set; }
+
+        internal void SetPixelsPerWorldUnit(float value)
+        {
+            if (Finite(value) && value > 0f) PixelsPerWorldUnit = value;
+        }
 
         private CurrentMapData(Source source, byte[] walkMask)
         {
