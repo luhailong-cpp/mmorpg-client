@@ -29,6 +29,7 @@ SCRIPT_DIR = Path(__file__).resolve().parent
 CLIENT_ROOT = SCRIPT_DIR.parent.parent
 DEFAULT_IMAGE_REPO = CLIENT_ROOT.parent.parent / "image"
 INVOKE_SCRIPT = Path(os.environ.get("LOCALAPPDATA", "")) / "DaoGameImageApi" / "Invoke-ImageApi.ps1"
+CODEX_FORGE_WRAPPER = Path.home() / ".codex" / "runtimes" / "agent-sprite-forge" / "run-forge.ps1"
 
 sys.path.insert(0, str(SCRIPT_DIR))
 import build_2d_rig_assets as rig_builder  # noqa: E402
@@ -739,6 +740,153 @@ def is_valid_done(out_png: Path) -> bool:
         return False
 
 
+def _call_codex_cli_image(prompt: str, references: list[Path], out_png: Path,
+                          size: str = "1536x1024", max_retries: int = 5) -> dict:
+    """Generate/edit an image via the user's signed-in local Codex CLI (native image_gen, ChatGPT subscription)."""
+    global ABORT_REASON
+    if ABORT_EVENT.is_set():
+        raise RuntimeError(f"Aborted: {ABORT_REASON}")
+    if is_valid_done(out_png):
+        return {"status": "cached", "output": str(out_png)}
+    if not CODEX_FORGE_WRAPPER.is_file():
+        raise RuntimeError(f"Missing Codex forge wrapper: {CODEX_FORGE_WRAPPER}")
+
+    write_probe(out_png.parent)
+    orient = "landscape" if int(size.split("x")[0]) > int(size.split("x")[1]) else (
+        "portrait" if int(size.split("x")[0]) < int(size.split("x")[1]) else "square"
+    )
+    full_prompt = (
+        f'Generate a {size} {orient} PNG image with a 100% pure transparent RGBA background '
+        f'(background="transparent", output_format="png", quality="high", size="{size}"). '
+        + prompt
+    )
+
+    def _ps_quote(s: str) -> str:
+        return "'" + s.replace("'", "''") + "'"
+
+    for attempt in range(1, max_retries + 1):
+        if ABORT_EVENT.is_set():
+            raise RuntimeError(f"Aborted: {ABORT_REASON}")
+        write_probe(out_png.parent)
+        with tempfile.TemporaryDirectory(prefix="codex_img_") as tmp_s:
+            tmp_dir = Path(tmp_s)
+            pfile = tmp_dir / "prompt.txt"
+            pfile.write_text(full_prompt, encoding="utf-8")
+            out_dir = tmp_dir / "out"
+            tool_args = [
+                "image", "--route", "codex-cli",
+                "--prompt-file", str(pfile),
+                "--output-dir", str(out_dir),
+                "--project-dir", str(tmp_dir),
+                "--allow-duplicate",
+                "--purpose", f"2DRig {out_png.parent.parent.name}/{out_png.name}"[:180],
+                "--execute",
+            ]
+            for ref in references:
+                tool_args += ["--reference", str(ref)]
+            args_expr = "@(" + ",".join(_ps_quote(a) for a in tool_args) + ")"
+            ps_cmd = (
+                f"& {_ps_quote(str(CODEX_FORGE_WRAPPER))} "
+                f"-Skill 'generate2dmedia' -Tool 'cli_media.py' -ToolArgs {args_expr}; exit $LASTEXITCODE"
+            )
+            cmd = ["pwsh", "-NoProfile", "-ExecutionPolicy", "Bypass", "-Command", ps_cmd]
+            try:
+                res = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=360)
+            except subprocess.TimeoutExpired:
+                log(f"  [CODEX RETRY {attempt}/{max_retries}] {out_png.name} timeout after 360s")
+                time.sleep(random.uniform(6.0, 14.0))
+                continue
+
+            combined = (res.stdout or "") + "\n" + (res.stderr or "")
+            art_png = out_dir / "generated.png"
+            job_json = out_dir / "job.json"
+            if res.returncode == 0 and art_png.is_file() and art_png.stat().st_size > 10_000:
+                img = Image.open(art_png).convert("RGBA")
+                arr = np.array(img, dtype=np.uint8)
+                opaque_ratio = float((arr[:, :, 3] > 32).mean())
+                if opaque_ratio < 0.02:
+                    log(f"  [CODEX RETRY {attempt}/{max_retries}] {out_png.name} nearly empty image (opaque={opaque_ratio:.4f})")
+                    time.sleep(random.uniform(5.0, 10.0))
+                    continue
+                out_png.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copy2(art_png, out_png)
+                sha = hashlib.sha256(out_png.read_bytes()).hexdigest()
+                job_data = json.loads(job_json.read_text(encoding="utf-8")) if job_json.is_file() else {}
+                receipt = {
+                    "ok": True,
+                    "used_openai_api_key": False,
+                    "route": "local:codex-cli",
+                    "endpoint": "codex-cli/tools.image_gen__imagegen",
+                    "model_requested": "codex-image_gen",
+                    "quality_requested": "high/max",
+                    "size_requested": size,
+                    "size_actual": f"{img.width}x{img.height}",
+                    "background_requested": "transparent",
+                    "key_source": "chatgpt_subscription_codex_cli",
+                    "key_slot": 0,
+                    "key_label": "codex-cli-chatgpt",
+                    "key_masked": "ChatGPT-SignIn",
+                    "references": [str(Path(r).resolve()) for r in references],
+                    "output_path": str(out_png.resolve()),
+                    "sha256": sha,
+                    "bytes": out_png.stat().st_size,
+                    "created_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+                    "codex_cli_version": job_data.get("cliRun", {}).get("version", ""),
+                    "codex_thread_id": job_data.get("cliRun", {}).get("threadId", ""),
+                }
+                Path(str(out_png) + ".generation.json").write_text(
+                    json.dumps(receipt, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+                )
+                log(f"  [OK codex-cli] {out_png.parent.parent.name}/{out_png.name} ({img.width}x{img.height}, attempt {attempt})")
+                return {"status": "generated", "route": "local:codex-cli", "output": str(out_png)}
+
+            lower = combined.lower()
+            if any(tok in lower for tok in ("auth_required", "not_installed", "tool_unavailable")):
+                ABORT_REASON = f"Codex CLI unavailable on {out_png.name}: {combined[-400:]}"
+                ABORT_EVENT.set()
+                raise RuntimeError(ABORT_REASON)
+            wait_s = random.uniform(6.0, 15.0) + attempt * 2.0
+            log(f"  [CODEX RETRY {attempt}/{max_retries}] {out_png.name} rc={res.returncode} wait={wait_s:.1f}s | {combined.strip()[-220:]}")
+            time.sleep(wait_s)
+
+    raise RuntimeError(f"Codex CLI failed after {max_retries} retries: {out_png}")
+
+
+API_EXHAUSTED_EVENT = threading.Event()
+
+
+def _all_api_attempts_permanently_failed(combined_output: str) -> bool:
+    """True only when Invoke-ImageApi.ps1 exhausted every configured key with non-transient errors."""
+    perm_tokens = (
+        "invalid_api_key",
+        "insufficient_quota",
+        "credit_balance_exhausted",
+        "billing_hard_limit",
+        "account_deactivated",
+        "no_api_keys_configured",
+    )
+    # Parse trailing JSON emitted by Invoke-ImageApi.ps1 when possible
+    start = combined_output.find("{")
+    if start >= 0:
+        try:
+            payload = json.loads(combined_output[start:])
+            if payload.get("reason") == "no_api_keys_configured":
+                return True
+            attempts = payload.get("attempts") or []
+            if attempts:
+                for att in attempts:
+                    snippet = str(att.get("error_snippet", "")).lower()
+                    status = int(att.get("http_status", 0) or 0)
+                    is_perm = any(tok in snippet for tok in perm_tokens) or status in (401, 403)
+                    if not is_perm:
+                        return False
+                return True
+        except Exception:
+            pass
+    lower = combined_output.lower()
+    return any(tok in lower for tok in perm_tokens) and "rate_limit_exceeded" not in lower
+
+
 def call_openai_image(prompt: str, references: list[Path], out_png: Path,
                       size: str = "1536x1024", max_retries: int = 8) -> dict:
     global ABORT_REASON
@@ -746,6 +894,13 @@ def call_openai_image(prompt: str, references: list[Path], out_png: Path,
         raise RuntimeError(f"Aborted: {ABORT_REASON}")
     if is_valid_done(out_png):
         return {"status": "cached", "output": str(out_png)}
+
+    route_env = os.environ.get("IMAGE_GEN_ROUTE", "").strip().lower()
+    allow_codex_fallback = os.environ.get("IMAGE_GEN_ALLOW_CODEX_FALLBACK", "1").strip().lower() not in ("0", "false", "no")
+    if route_env == "codex-cli":
+        return _call_codex_cli_image(prompt, references, out_png, size=size)
+    if API_EXHAUSTED_EVENT.is_set() and allow_codex_fallback:
+        return _call_codex_cli_image(prompt, references, out_png, size=size)
 
     write_probe(out_png.parent)
 
@@ -771,16 +926,28 @@ def call_openai_image(prompt: str, references: list[Path], out_png: Path,
         for attempt in range(1, max_retries + 1):
             if ABORT_EVENT.is_set():
                 raise RuntimeError(f"Aborted: {ABORT_REASON}")
+            if API_EXHAUSTED_EVENT.is_set() and allow_codex_fallback:
+                return _call_codex_cli_image(prompt, references, out_png, size=size)
             write_probe(out_png.parent)
-            res = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=300)
+            try:
+                res = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=300)
+            except subprocess.TimeoutExpired:
+                wait_s = random.uniform(6.0, 14.0) + attempt * 2.0
+                log(f"  [API TIMEOUT {attempt}/{max_retries}] {out_png.name} timed out after 300s, wait={wait_s:.1f}s")
+                time.sleep(wait_s)
+                continue
             combined = (res.stdout or "") + "\n" + (res.stderr or "")
             if res.returncode == 0 and is_valid_done(out_png):
-                log(f"  [OK] {out_png.name} (attempt {attempt})")
-                return {"status": "generated", "output": str(out_png)}
+                log(f"  [OK api] {out_png.parent.parent.name}/{out_png.name} (attempt {attempt})")
+                return {"status": "generated", "route": "openai_images_api", "output": str(out_png)}
 
-            lower = combined.lower()
-            # Real unrecoverable key / quota / billing exhaustion -> abort immediately
-            if any(tok in lower for tok in ("invalid_api_key", "insufficient_quota", "credit_balance_exhausted", "billing_hard_limit", "account_deactivated")):
+            # All configured API keys permanently failed -> fall back to local codex-cli (or abort if disabled)
+            if res.returncode == 2 and _all_api_attempts_permanently_failed(combined):
+                if allow_codex_fallback:
+                    if not API_EXHAUSTED_EVENT.is_set():
+                        log("  [API -> CODEX FALLBACK] All configured OpenAI API keys exhausted/invalid; switching to local codex-cli.")
+                        API_EXHAUSTED_EVENT.set()
+                    return _call_codex_cli_image(prompt, references, out_png, size=size)
                 ABORT_REASON = f"OpenAI API Key exhausted/invalid (rc={res.returncode}, fallback=CODEX) on {out_png.name}: {combined[-400:]}"
                 ABORT_EVENT.set()
                 raise RuntimeError(ABORT_REASON)
@@ -790,6 +957,9 @@ def call_openai_image(prompt: str, references: list[Path], out_png: Path,
             log(f"  [RETRY {attempt}/{max_retries}] {out_png.name} rc={res.returncode} wait={wait_s:.1f}s | {combined.strip()[-220:]}")
             time.sleep(wait_s)
 
+        if allow_codex_fallback:
+            log(f"  [API -> CODEX FALLBACK] {out_png.name} exhausted {max_retries} API retries; falling back to local codex-cli.")
+            return _call_codex_cli_image(prompt, references, out_png, size=size)
         raise RuntimeError(f"Failed after {max_retries} retries: {out_png}")
     finally:
         prompt_file.unlink(missing_ok=True)
@@ -810,12 +980,22 @@ def split_pair_master(pair_png: Path, left_out: Path, right_out: Path) -> None:
         rgba[np.isin(h_lbls, list(border_ids))] = 0
 
     alpha = rgba[:, :, 3]
-    col_mass = (alpha > 20).sum(axis=0)
-    lo, hi = int(w * 0.32), int(w * 0.68)
-    split_x = lo + int(np.argmin(col_mass[lo:hi]))
+    col_mass = (alpha > 20).sum(axis=0).astype(np.int64)
+    total_mass = int(col_mass.sum())
+    cum = np.cumsum(col_mass)
+    lo, hi = int(w * 0.25), int(w * 0.75)
+    # Only consider split columns that leave at least 15% of foreground pixels on BOTH sides
+    valid_xs = [x for x in range(lo, hi) if total_mass == 0 or (cum[x] >= total_mass * 0.15 and (total_mass - cum[x]) >= total_mass * 0.15)]
+    if valid_xs:
+        min_m = min(col_mass[x] for x in valid_xs)
+        zero_xs = [x for x in valid_xs if col_mass[x] == min_m]
+        split_x = int(zero_xs[len(zero_xs) // 2])
+    else:
+        split_x = w // 2
 
-    # Assign every connected component to left or right by its centroid X (avoids clipping protruding tips)
+    # Assign every connected component to left or right by its centroid X (cut seam first so faint haze can never bridge both sides)
     mask = (alpha > 16).astype(np.uint8)
+    mask[:, max(0, split_x - 1):min(w, split_x + 2)] = 0
     num, labels, stats, centroids = cv2.connectedComponentsWithStats(mask, connectivity=8)
     left_rgba = np.zeros_like(rgba)
     right_rgba = np.zeros_like(rgba)

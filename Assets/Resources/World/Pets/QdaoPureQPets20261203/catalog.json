@@ -101,12 +101,10 @@
       "id": "27-jade-qilin",
       "displayName": "小玉麒麟",
       "petTableIds": [
-        27,
-        12
+        27
       ],
       "modelIds": [
-        1027,
-        1012
+        1027
       ]
     },
     {

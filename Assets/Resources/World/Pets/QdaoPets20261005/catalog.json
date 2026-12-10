@@ -22,6 +22,16 @@
       ]
     },
     {
+      "id": "07-cangzhanglin",
+      "displayName": "苍嶂麟",
+      "petTableIds": [
+        12
+      ],
+      "modelIds": [
+        1012
+      ]
+    },
+    {
       "id": "15-landuoxian",
       "displayName": "岚铎仙",
       "petTableIds": [

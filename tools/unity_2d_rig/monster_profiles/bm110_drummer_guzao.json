@@ -221,32 +221,32 @@
       },
       {
         "id": "cape_scarf",
-        "bone": "Bone_HairTassel",
-        "order": 15,
+        "bone": "Bone_Spine",
+        "order": 55,
         "pivot": [
-          0.8,
-          0.85
+          0.5,
+          0.55
         ],
-        "targetHeight": 240,
+        "targetHeight": 155,
         "restAngle": 0.0,
         "offset": [
-          0.0,
-          0.0
+          -4.0,
+          -92.0
         ]
       },
       {
         "id": "skirt_back",
-        "bone": "Bone_SkirtBack",
-        "order": 20,
+        "bone": "Bone_Spine",
+        "order": 12,
         "pivot": [
-          0.64,
-          0.24
+          0.76,
+          0.14
         ],
-        "targetHeight": 340,
+        "targetHeight": 370,
         "restAngle": 0.0,
         "offset": [
-          -36.0,
-          -45.0
+          -42.0,
+          -86.0
         ]
       },
       {

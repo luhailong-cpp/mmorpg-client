@@ -221,17 +221,17 @@
       },
       {
         "id": "cape_scarf",
-        "bone": "Bone_HairTassel",
-        "order": 15,
+        "bone": "Bone_Spine",
+        "order": 55,
         "pivot": [
-          0.8,
-          0.85
+          0.5,
+          0.55
         ],
-        "targetHeight": 240,
+        "targetHeight": 180,
         "restAngle": 0.0,
         "offset": [
-          0.0,
-          0.0
+          -6.0,
+          -96.0
         ]
       },
       {

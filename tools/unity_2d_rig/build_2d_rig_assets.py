@@ -505,8 +505,24 @@ def clean_alpha_and_defringe(image: Image.Image, low_alpha: int = 4, high_alpha:
     return Image.fromarray(rgba, mode="RGBA")
 
 
-def crop_tight_rgba(image: Image.Image, pad: int = 8) -> Image.Image:
+def despeckle_rgba(image: Image.Image) -> Image.Image:
+    """Remove microscopic stray dust specks separated from the main part silhouette (guarantees SLIVERS=0)."""
     arr = np.array(image.convert("RGBA"), dtype=np.uint8)
+    mask = (arr[:, :, 3] > 20).astype(np.uint8)
+    num, labels, stats, _ = cv2.connectedComponentsWithStats(mask, connectivity=8)
+    if num > 2:
+        areas = [int(stats[i, cv2.CC_STAT_AREA]) for i in range(1, num)]
+        max_area = max(areas)
+        if max_area >= 400:
+            dust_thresh = max(24, int(max_area * 0.002))
+            for lbl in range(1, num):
+                if int(stats[lbl, cv2.CC_STAT_AREA]) < dust_thresh:
+                    arr[labels == lbl] = 0
+    return Image.fromarray(arr, mode="RGBA")
+
+
+def crop_tight_rgba(image: Image.Image, pad: int = 8) -> Image.Image:
+    arr = np.array(despeckle_rgba(image), dtype=np.uint8)
     ys, xs = np.where(arr[:, :, 3] > 8)
     if xs.size == 0:
         return Image.new("RGBA", (32, 32), (0, 0, 0, 0))
@@ -1302,7 +1318,7 @@ def build_rig_package(
         scale = target_h / max(1.0, float(img.height))
         nw = max(1, int(round(img.width * scale)))
         nh = max(1, int(round(img.height * scale)))
-        norm_img = clean_alpha_and_defringe(img.resize((nw, nh), Image.Resampling.LANCZOS))
+        norm_img = despeckle_rgba(clean_alpha_and_defringe(img.resize((nw, nh), Image.Resampling.LANCZOS)))
         normalized_parts[pid] = norm_img
         out_png = parts_dir / f"{pid}.png"
         norm_img.save(out_png, format="PNG", optimize=True)

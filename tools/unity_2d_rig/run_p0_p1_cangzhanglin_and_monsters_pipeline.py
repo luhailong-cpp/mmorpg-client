@@ -358,11 +358,32 @@ def _build_biped_monster_profile(rig_id: str, spec: dict) -> dict:
                 part["targetHeight"] = 255
             elif part["id"] in ("arm_front", "arm_back"):
                 part["targetHeight"] = 245
-        elif rig_id == "bm110_drummer_guzao" and part["id"] == "skirt_back":
-            # Back cloud war banner rises behind shoulder/pelvis
-            part["pivot"] = [0.64, 0.24]
-            part["targetHeight"] = 340
-            part["offset"] = [-36.0, -45.0]
+            elif part["id"] == "cape_scarf":
+                part["bone"] = "Bone_Spine"
+                part["order"] = 55
+                part["pivot"] = [0.50, 0.55]
+                part["targetHeight"] = 180
+                part["offset"] = [-6.0, -96.0]
+        elif rig_id == "bm109_vanguard_pojun" and part["id"] == "cape_scarf":
+            part["bone"] = "Bone_Spine"
+            part["order"] = 55
+            part["pivot"] = [0.50, 0.55]
+            part["targetHeight"] = 155
+            part["offset"] = [-4.0, -92.0]
+        elif rig_id == "bm110_drummer_guzao":
+            if part["id"] == "cape_scarf":
+                part["bone"] = "Bone_Spine"
+                part["order"] = 55
+                part["pivot"] = [0.50, 0.55]
+                part["targetHeight"] = 155
+                part["offset"] = [-4.0, -92.0]
+            elif part["id"] == "skirt_back":
+                # Back cloud war banner rises proudly above rear shoulder
+                part["bone"] = "Bone_Spine"
+                part["order"] = 12
+                part["pivot"] = [0.76, 0.14]
+                part["targetHeight"] = 370
+                part["offset"] = [-42.0, -86.0]
     prof["clips"]["run"] = rig_builder.build_biped_run_clip(
         [b["name"] for b in prof["layout"]["bones"]], prof["layout"]
     )
