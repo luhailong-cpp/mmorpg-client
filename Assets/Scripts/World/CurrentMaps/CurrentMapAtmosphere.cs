@@ -19,6 +19,7 @@ namespace MmorpgClient.World.CurrentMaps
     /// 4. 补齐归元城专属立绘 NPC 与宠物（静态/骨骼）的柔和脚底椭圆投影，并与地面保持前景可读性分层。
     /// </summary>
     [DisallowMultipleComponent]
+    [ExecuteAlways]
     [DefaultExecutionOrder(250)]
     public sealed class CurrentMapAtmosphere : MonoBehaviour
     {
@@ -110,6 +111,7 @@ namespace MmorpgClient.World.CurrentMaps
 
         private static Texture2D _sharedShadowTexture;
         private static Sprite _sharedShadowSprite;
+        private static Material _sharedFallbackSpriteMaterial;
         private static CurrentMapAtmosphere _activeInstance;
 
         private readonly List<TrackedActorShadow> _trackedShadows = new();
@@ -117,8 +119,10 @@ namespace MmorpgClient.World.CurrentMaps
         private readonly List<SpriteRenderer> _tempSpriteBuffer = new(16);
 
         private Rect _worldBounds;
+        private string _mapKey;
         private string _appearance;
         private Transform _cloudTransform;
+        private bool _waterQuadsCreated;
         private Material _cloudMaterial;
         private Material _waterMaterial;
         private Material _motesMaterial;
@@ -155,11 +159,12 @@ namespace MmorpgClient.World.CurrentMaps
             _worldBounds = definition.EffectiveWorldRect.width > 0f && definition.EffectiveWorldRect.height > 0f
                 ? definition.EffectiveWorldRect
                 : definition.WorldRect;
+            _mapKey = definition.Key ?? "";
             _appearance = definition.Appearance ?? "spring";
 
             CreateForegroundSpriteMaterials(instance);
-            CreateCloudShadowLayer(instance);
-            CreateWaterRippleLayer(instance, definition.Key);
+            CreateCloudShadowMaterial(instance);
+            CreateWaterRippleMaterial(instance, _mapKey);
             CreateAmbientMotesMaterial(instance);
         }
 
@@ -219,6 +224,8 @@ namespace MmorpgClient.World.CurrentMaps
         {
             if (deltaTime > 0f && deltaTime < 1f) _elapsed += deltaTime;
 
+            EnsureCloudQuadInitialized();
+            EnsureWaterQuadsInitialized();
             UpdateCloudCoverage(worldCamera);
             UpdateAmbientMotes(worldCamera);
 
@@ -233,7 +240,13 @@ namespace MmorpgClient.World.CurrentMaps
 
         private static Material ResolveForegroundMaterialFromActive(SpriteRenderer sr)
         {
-            return _activeInstance != null ? _activeInstance.ResolveSpriteMaterial(sr) : null;
+            if (_activeInstance == null)
+            {
+                if (MapOcclusionRenderer.ForegroundMaterialResolver == ResolveForegroundMaterialFromActive)
+                    MapOcclusionRenderer.ForegroundMaterialResolver = null;
+                return null;
+            }
+            return _activeInstance.ResolveSpriteMaterial(sr);
         }
 
         internal Material ResolveSpriteMaterial(SpriteRenderer sr)
@@ -247,7 +260,9 @@ namespace MmorpgClient.World.CurrentMaps
                 sr.GetComponent<QdaoPetSpriteAnimator>() != null ||
                 sr.GetComponentInParent<TianyongCityNpcs>() != null;
 
-            return isWholeSingleSprite ? _wholeForegroundMaterial : _rigForegroundMaterial;
+            var target = isWholeSingleSprite ? _wholeForegroundMaterial : _rigForegroundMaterial;
+            if (target != null) RememberOriginalMaterial(sr);
+            return target;
         }
 
         private void CreateForegroundSpriteMaterials(TianyongMapInstance instance)
@@ -267,7 +282,7 @@ namespace MmorpgClient.World.CurrentMaps
             instance?._materials.Add(_wholeForegroundMaterial);
         }
 
-        private void CreateCloudShadowLayer(TianyongMapInstance instance)
+        private void CreateCloudShadowMaterial(TianyongMapInstance instance)
         {
             var shader = Resources.Load<Shader>(CloudShadowShaderPath) ?? Shader.Find("World/CurrentMapCloudShadow");
             if (shader == null || !shader.isSupported) return;
@@ -277,11 +292,15 @@ namespace MmorpgClient.World.CurrentMaps
             if (_cloudMaterial.HasProperty(ShadowColorId))
             {
                 _cloudMaterial.SetColor(ShadowColorId, isMidAutumn
-                    ? new Color(0.14f, 0.17f, 0.27f, 0.075f)
-                    : new Color(0.14f, 0.18f, 0.26f, 0.062f));
+                    ? new Color(0.14f, 0.17f, 0.27f, 0.090f)
+                    : new Color(0.14f, 0.18f, 0.26f, 0.082f));
             }
             instance?._materials.Add(_cloudMaterial);
+        }
 
+        private void EnsureCloudQuadInitialized()
+        {
+            if (_cloudMaterial == null || _cloudTransform != null) return;
             var quad = GameObject.CreatePrimitive(PrimitiveType.Quad);
             quad.name = CloudShadowObjectName;
             StripCollider(quad);
@@ -297,7 +316,7 @@ namespace MmorpgClient.World.CurrentMaps
             renderer.receiveShadows = false;
         }
 
-        private void CreateWaterRippleLayer(TianyongMapInstance instance, string mapKey)
+        private void CreateWaterRippleMaterial(TianyongMapInstance instance, string mapKey)
         {
             if (string.IsNullOrEmpty(mapKey) || !VerifiedWaterZones.TryGetValue(mapKey, out var zones) || zones.Length == 0)
                 return;
@@ -314,6 +333,13 @@ namespace MmorpgClient.World.CurrentMaps
                     : new Color(0.90f, 0.98f, 1.0f, 0.14f));
             }
             instance?._materials.Add(_waterMaterial);
+        }
+
+        private void EnsureWaterQuadsInitialized()
+        {
+            if (_waterQuadsCreated || _waterMaterial == null || string.IsNullOrEmpty(_mapKey)) return;
+            _waterQuadsCreated = true;
+            if (!VerifiedWaterZones.TryGetValue(_mapKey, out var zones) || zones.Length == 0) return;
 
             var group = new GameObject(WaterGroupObjectName);
             group.transform.SetParent(transform, false);
@@ -346,8 +372,8 @@ namespace MmorpgClient.World.CurrentMaps
             if (_motesMaterial.HasProperty(TintColorId))
             {
                 _motesMaterial.SetColor(TintColorId, isMidAutumn
-                    ? new Color(1.0f, 0.92f, 0.72f, 0.28f)
-                    : new Color(1.0f, 0.97f, 0.91f, 0.25f));
+                    ? new Color(1.0f, 0.92f, 0.72f, 0.44f)
+                    : new Color(1.0f, 0.97f, 0.92f, 0.42f));
             }
             instance?._materials.Add(_motesMaterial);
         }
@@ -374,8 +400,8 @@ namespace MmorpgClient.World.CurrentMaps
 
                 bool petal = (i % 4 == 0);
                 Color moteColor = isMidAutumn
-                    ? (petal ? new Color(0.99f, 0.87f, 0.56f, 0.78f) : new Color(1.0f, 0.97f, 0.88f, 0.60f))
-                    : (petal ? new Color(1.00f, 0.88f, 0.92f, 0.72f) : new Color(1.0f, 0.98f, 0.92f, 0.58f));
+                    ? (petal ? new Color(0.99f, 0.87f, 0.56f, 0.85f) : new Color(1.0f, 0.97f, 0.88f, 0.68f))
+                    : (petal ? new Color(1.00f, 0.84f, 0.90f, 0.82f) : new Color(1.0f, 0.98f, 0.92f, 0.65f));
 
                 _moteStates[i] = new MoteState
                 {
@@ -383,7 +409,7 @@ namespace MmorpgClient.World.CurrentMaps
                     Phase = h3 * Mathf.PI * 2f,
                     SpeedX = Mathf.Lerp(0.010f, 0.024f, h1),
                     SpeedZ = Mathf.Lerp(-0.008f, -0.020f, h2),
-                    BaseSize = petal ? Mathf.Lerp(0.28f, 0.42f, h3) : Mathf.Lerp(0.18f, 0.30f, h3),
+                    BaseSize = petal ? Mathf.Lerp(0.55f, 0.85f, h3) : Mathf.Lerp(0.36f, 0.56f, h3),
                     Tint = moteColor
                 };
 
@@ -550,7 +576,7 @@ namespace MmorpgClient.World.CurrentMaps
             shadowGo.transform.SetParent(actorRoot, false);
             var sr = shadowGo.AddComponent<SpriteRenderer>();
             sr.sprite = GetOrCreateSharedShadowSprite();
-            sr.color = new Color(0.16f, 0.12f, 0.08f, 0.54f);
+            sr.color = new Color(0.15f, 0.11f, 0.08f, 0.62f);
             Vector3 scale = new Vector3(width, width * TianyongMapConfig.DefaultGroundDiscAspect, 1f);
             shadowGo.transform.localScale = scale;
 
@@ -581,28 +607,65 @@ namespace MmorpgClient.World.CurrentMaps
                 if (!visible) continue;
 
                 Vector3 feet = item.ActorRoot.position;
+                float shadowX = feet.x;
+                float shadowZ = feet.z - 0.06f;
+                int minOrder = item.PrimaryActorRenderer.sortingOrder;
+
+                _tempSpriteBuffer.Clear();
+                item.ActorRoot.GetComponentsInChildren(false, _tempSpriteBuffer);
+                bool hasBounds = false;
+                Bounds combined = default;
+                for (int r = 0; r < _tempSpriteBuffer.Count; r++)
+                {
+                    var childSr = _tempSpriteBuffer[r];
+                    if (childSr == null || !childSr.enabled || childSr == item.ShadowRenderer ||
+                        string.Equals(childSr.name, "shadow", StringComparison.OrdinalIgnoreCase) ||
+                        childSr.sprite == null)
+                        continue;
+                    if (childSr.sortingOrder < minOrder) minOrder = childSr.sortingOrder;
+                    var b = childSr.bounds;
+                    if (b.size.sqrMagnitude <= 1e-5f) continue;
+                    if (!hasBounds) { combined = b; hasBounds = true; }
+                    else combined.Encapsulate(b);
+                }
+
+                if (hasBounds)
+                {
+                    shadowX = combined.center.x;
+                    shadowZ = combined.min.z + 0.16f;
+                    float targetWidth = Mathf.Clamp(combined.size.x * 0.72f, 1.9f, 3.4f);
+                    item.ShadowTransform.localScale = new Vector3(
+                        targetWidth,
+                        targetWidth * TianyongMapConfig.DefaultGroundDiscAspect,
+                        1f);
+                }
+
                 float shadowY = Mathf.Max(feet.y + OcclusionDepthMapper.ShadowDepthOffset, -0.010f);
-                item.ShadowTransform.SetPositionAndRotation(new Vector3(feet.x, shadowY, feet.z - 0.06f), rot);
-                item.ShadowRenderer.sortingOrder = item.PrimaryActorRenderer.sortingOrder - 2;
+                item.ShadowTransform.SetPositionAndRotation(new Vector3(shadowX, shadowY, shadowZ), rot);
+                item.ShadowRenderer.sortingOrder = minOrder - 2;
+            }
+        }
+
+        private void RememberOriginalMaterial(SpriteRenderer sr)
+        {
+            if (sr == null || _originalActorMaterials.ContainsKey(sr)) return;
+            var current = sr.sharedMaterial;
+            if (current != null && current.shader != null &&
+                (current.shader.name == ActorForegroundShaderName ||
+                 current.shader.name == MapOcclusionRenderer.ActorSpriteShaderName))
+            {
+                _originalActorMaterials[sr] = null;
+            }
+            else
+            {
+                _originalActorMaterials[sr] = current;
             }
         }
 
         private void ApplyForegroundMaterial(SpriteRenderer sr, Material target)
         {
             if (sr == null || target == null) return;
-            if (!_originalActorMaterials.ContainsKey(sr))
-            {
-                if (sr.sharedMaterial != null && sr.sharedMaterial.shader != null &&
-                    (sr.sharedMaterial.shader.name == ActorForegroundShaderName ||
-                     sr.sharedMaterial.shader.name == MapOcclusionRenderer.ActorSpriteShaderName))
-                {
-                    _originalActorMaterials[sr] = null;
-                }
-                else
-                {
-                    _originalActorMaterials[sr] = sr.sharedMaterial;
-                }
-            }
+            RememberOriginalMaterial(sr);
             if (sr.sharedMaterial != target)
                 sr.sharedMaterial = target;
         }
@@ -611,10 +674,25 @@ namespace MmorpgClient.World.CurrentMaps
         {
             foreach (var pair in _originalActorMaterials)
             {
-                if (pair.Key != null && pair.Value != null &&
-                    (pair.Key.sharedMaterial == _rigForegroundMaterial || pair.Key.sharedMaterial == _wholeForegroundMaterial))
+                if (pair.Key == null) continue;
+                if (pair.Key.sharedMaterial != _rigForegroundMaterial &&
+                    pair.Key.sharedMaterial != _wholeForegroundMaterial)
+                    continue;
+
+                if (pair.Value != null)
                 {
                     pair.Key.sharedMaterial = pair.Value;
+                }
+                else
+                {
+                    if (_sharedFallbackSpriteMaterial == null)
+                    {
+                        var defaultShader = Shader.Find("Sprites/Default");
+                        if (defaultShader != null)
+                            _sharedFallbackSpriteMaterial = new Material(defaultShader) { name = "Sprites-Default-Restored" };
+                    }
+                    if (_sharedFallbackSpriteMaterial != null)
+                        pair.Key.sharedMaterial = _sharedFallbackSpriteMaterial;
                 }
             }
             _originalActorMaterials.Clear();
@@ -639,8 +717,8 @@ namespace MmorpgClient.World.CurrentMaps
                     float dx = (x - half) / half;
                     float dy = (y - half) / half;
                     float r = Mathf.Sqrt(dx * dx + dy * dy);
-                    float a = Mathf.Clamp01(1f - Mathf.SmoothStep(0.18f, 0.96f, r));
-                    a *= a;
+                    float a = Mathf.Clamp01(1f - Mathf.SmoothStep(0.10f, 0.96f, r));
+                    a = Mathf.Pow(a, 1.35f);
                     pixels[y * size + x] = new Color32(255, 255, 255, (byte)Mathf.RoundToInt(a * 255f));
                 }
             }

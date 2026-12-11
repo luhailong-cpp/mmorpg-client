@@ -7319,6 +7319,30 @@ namespace MmorpgClient.Localization
         /// <summary>已成交</summary>
         public const uint GAME_JUBAOZHAI_0248 = 303930u;
 
+        /// <summary>支付界面不可用，请重试。</summary>
+        public const uint GAME_JUBAOZHAI_0249 = 303941u;
+
+        /// <summary>微信支付组件初始化失败。</summary>
+        public const uint GAME_JUBAOZHAI_0250 = 303942u;
+
+        /// <summary>没能打开微信，请确认已安装微信。</summary>
+        public const uint GAME_JUBAOZHAI_0251 = 303943u;
+
+        /// <summary>这个安装包没有带微信支付组件。</summary>
+        public const uint GAME_JUBAOZHAI_0252 = 303944u;
+
+        /// <summary>打开微信支付失败，请稍后再试。</summary>
+        public const uint GAME_JUBAOZHAI_0253 = 303945u;
+
+        /// <summary>这个安装包没有带支付宝支付组件。</summary>
+        public const uint GAME_JUBAOZHAI_0254 = 303946u;
+
+        /// <summary>打开支付宝失败，请稍后再试。</summary>
+        public const uint GAME_JUBAOZHAI_0255 = 303947u;
+
+        /// <summary>支付没有完成。</summary>
+        public const uint GAME_JUBAOZHAI_0256 = 303948u;
+
 
         // ── Game_Mail ──
 
@@ -19466,9 +19490,6 @@ namespace MmorpgClient.Localization
         /// <summary>沧澜渔港双码头与北鱼市、船厂石阶相连，春节与中秋双景自在游历。</summary>
         public const uint UI_GAMEPLAY_1131 = 405170u;
 
-        /// <summary>灵禾渡双岸木桥连通粮仓、农舍、水车坊与东西渡口，春节与中秋双景自在游历。</summary>
-        public const uint UI_GAMEPLAY_1132 = 405171u;
-
         /// <summary>云霄天宫双跨崖桥贯通山门、太极坪、练功场、荷池凉亭、主殿、钟亭与东南工坊，春节与中秋双景自在游历。</summary>
         public const uint UI_GAMEPLAY_1133 = 405172u;
 
@@ -19624,9 +19645,6 @@ namespace MmorpgClient.Localization
 
         /// <summary>沧澜港</summary>
         public const uint UI_GAMEPLAY_1184 = 405223u;
-
-        /// <summary>灵禾渡</summary>
-        public const uint UI_GAMEPLAY_1185 = 405224u;
 
         /// <summary>云霄天宫</summary>
         public const uint UI_GAMEPLAY_1186 = 405225u;

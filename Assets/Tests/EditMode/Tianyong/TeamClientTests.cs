@@ -1160,13 +1160,43 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
             }, () => revision);
         }
 
+        [Test]
+        public void UnknownStartHeldInMemoryPastTheRetentionIsSentAsANewRequest()
+        {
+            long utcNowMs = 1_800_000_000_000;
+            WithTemporaryMatchRecovery("team-start-retention-", store =>
+            {
+                Loaded();
+                Assert.That(_client.StartMatch(7), Is.True);
+                string requestId = LastRequest<StartTeamMatchRequest>().RequestId;
+                _net.Fail("rpc timeout");
+                _net.Identity = new object();
+                _client.ObserveConnection();
+                _now += 4;
+                _client.DrainQueued(false);
+                Assert.That(LastRequest<GetMyTeamRequest>().MatchRequestId, Is.EqualTo(requestId));
+                // 服务端答不出这笔请求的结果:原件留在内存里。
+                _net.Reply(new TeamResponse { Team = LeaderView(2) });
+                Assert.That(store.Load(10), Is.Not.Empty);
+
+                // 进程一直没退出(比如电脑休眠了很久),本机时间已走过保留期:再点开战按新请求发,不重放原件。
+                utcNowMs += (long)DurableRequestFileStore.MatchRequestMaxAge.TotalMilliseconds + 1;
+                _now += 4;
+                Assert.That(_client.StartMatch(7), Is.True, _client.Status);
+                var fresh = LastRequest<StartTeamMatchRequest>();
+                Assert.That(fresh.RequestId, Is.Not.EqualTo(requestId));
+                Assert.That(store.Load(10), Is.EqualTo(Convert.ToBase64String(fresh.ToByteArray())), "新请求顶替了过期记录的槽位");
+            }, null, DurableRequestFileStore.MatchRequestMaxAge, () => utcNowMs);
+        }
+
         // 恢复记录写在系统临时目录下的独立子目录,用完删除;删除前核对路径,不碰临时目录以外的文件。
-        private void WithTemporaryMatchRecovery(string prefix, Action<DurableRequestFileStore> body, Func<ulong> ownerRevision = null)
+        private void WithTemporaryMatchRecovery(string prefix, Action<DurableRequestFileStore> body, Func<ulong> ownerRevision = null,
+            TimeSpan? maxAge = null, Func<long> utcNowMs = null)
         {
             string directory = System.IO.Path.Combine(System.IO.Path.GetTempPath(), prefix + Guid.NewGuid().ToString("N"));
             try
             {
-                var store = new DurableRequestFileStore(directory, ownerRevision);
+                var store = new DurableRequestFileStore(directory, ownerRevision, maxAge, utcNowMs);
                 _client.MatchRecovery = store;
                 body(store);
             }

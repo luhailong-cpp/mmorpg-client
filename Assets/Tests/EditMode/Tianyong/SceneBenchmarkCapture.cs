@@ -25,6 +25,22 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
         {
             CaptureAll("baseline", neutralPreEditMode: true);
             CaptureAll("after", neutralPreEditMode: false);
+
+            // 按 craft-game-floors visual-scorecard 要求，切换至移动端最低默认档位（Medium / index 2）补采一帧校验。
+            int savedQuality = QualitySettings.GetQualityLevel();
+            try
+            {
+                QualitySettings.SetQualityLevel(2, true);
+                string outDir = Path.GetFullPath(Path.Combine(Application.dataPath, "../.codex-artifacts/scene-benchmark"));
+                CaptureMapView("after_medium", "main", "spring", 24f, null, 1920, 1080,
+                    Path.Combine(outDir, "after_main_24_medium.png"), includeCast: true, neutralPreEditMode: false);
+                Debug.Log("[SceneBenchmarkCapture] Lower-tier check qualityIndex=" + QualitySettings.GetQualityLevel() +
+                          " (" + QualitySettings.names[QualitySettings.GetQualityLevel()] + ")");
+            }
+            finally
+            {
+                QualitySettings.SetQualityLevel(savedQuality, true);
+            }
         }
 
         public static void CaptureAll(string stageTag, bool neutralPreEditMode = false)
@@ -176,6 +192,13 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
                 var npc = GuiyuanCityNpcActor.Create(parent, npcDef);
                 if (npc != null)
                 {
+                    var dedicated = Resources.Load<Sprite>(npcDef.DedicatedSpriteKey);
+                    if (dedicated != null)
+                    {
+                        typeof(GuiyuanCityNpcActor)
+                            .GetMethod("AttachDedicatedSprite", BindingFlags.Instance | BindingFlags.NonPublic)
+                            ?.Invoke(npc, new object[] { npc.gameObject, dedicated });
+                    }
                     npc.transform.position = focus + new Vector3(1.5f, 0f, 1.0f);
                     npc.RefreshDedicatedVisual(cam);
                 }
@@ -186,14 +209,14 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
             spritePetGo.transform.position = focus + new Vector3(-1.5f, 0f, -3.5f);
             var spritePet = spritePetGo.AddComponent<QdaoPetSpriteAnimator>();
             spritePet.SetIdentity("21-chitu-horse");
-            spritePet.Play("idle", "down_left");
+            spritePet.Play("idle", "E");
 
             var rigPetGo = new GameObject("BenchRigPet");
             rigPetGo.transform.SetParent(parent, false);
             rigPetGo.transform.position = focus + new Vector3(5.5f, 0f, -2.2f);
             var rigPet = rigPetGo.AddComponent<QdaoPetSpriteAnimator>();
             rigPet.SetIdentity("02-jiangling");
-            rigPet.Play("idle", "down_left");
+            rigPet.Play("idle", "E");
         }
 
         private static void InvokeAtmosphereAndActors(GameObject mapRoot, Transform benchRoot, Camera cam, bool enableAtmosphere)

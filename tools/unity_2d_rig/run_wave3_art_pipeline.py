@@ -1332,8 +1332,8 @@ def run_stage_masters(image_repo: Path, workers: int, only: set[str] | None) -> 
 
 
 def _enumerate_all_rigs(image_repo: Path) -> list[dict]:
-    tpl_human_a = image_repo / "qdao_original_roster_v14_hd/action-remake-20261001/characters/01_ice_sword_girl/unity_2d_rig/sheets/sheet_a_core_parts.png"
-    tpl_human_b = image_repo / "qdao_original_roster_v14_hd/action-remake-20261001/characters/01_ice_sword_girl/unity_2d_rig/sheets/sheet_b_limbs_weapons.png"
+    tpl_human_a = image_repo / "designs/legacy-original-2d-rig/01_ice_sword_girl/sheets/sheet_a_core_parts.png"
+    tpl_human_b = image_repo / "designs/legacy-original-2d-rig/01_ice_sword_girl/sheets/sheet_b_limbs_weapons.png"
     tpl_quad_a = image_repo / "designs/classics-pets-pure-q-2d-rig-20261204/21-chitu-horse/sheets/sheet_a_core_parts.png"
     tpl_quad_b = image_repo / "designs/classics-pets-pure-q-2d-rig-20261204/21-chitu-horse/sheets/sheet_b_limbs_weapons.png"
     tpl_wing_a = image_repo / "designs/zodiac-12-pets-pure-q-20261206/rigs/40-zodiac-rooster/sheets/sheet_a_core_parts.png"

@@ -156,28 +156,6 @@
       ]
     },
     {
-      "key": "linghe-ferry",
-      "sceneId": 7,
-      "name": "灵禾渡",
-      "revision": "linghe-ferry-20261128-v001",
-      "clientOnly": false,
-      "defaultAppearance": "spring",
-      "appearances": [
-        {
-          "id": "spring",
-          "resourceRoot": "World/QdaoMaps20261102/linghe-ferry/linghe-ferry-20261128-v001/spring/e1adb6c5f1f506b1e7d887cf3cf0220683fd8c41db781286d64433c6576bc7c4/",
-          "layoutSha256": "e1adb6c5f1f506b1e7d887cf3cf0220683fd8c41db781286d64433c6576bc7c4",
-          "artStatus": "formal_art_delivery"
-        },
-        {
-          "id": "mid-autumn",
-          "resourceRoot": "World/QdaoMaps20261102/linghe-ferry/linghe-ferry-20261128-v001/mid-autumn/f88041641acca750c6b32334402dec0389f91b8349e46cdd8ab0cd28f593967a/",
-          "layoutSha256": "f88041641acca750c6b32334402dec0389f91b8349e46cdd8ab0cd28f593967a",
-          "artStatus": "formal_art_delivery"
-        }
-      ]
-    },
-    {
       "key": "xuanyuan-tomb-f1",
       "sceneId": 10,
       "name": "轩辕坟一层",

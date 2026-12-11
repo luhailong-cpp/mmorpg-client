@@ -15,50 +15,91 @@ namespace MmorpgClient.Net
     /// 在途操作全部了结,所以这条记录已经作废,一律按不存在处理,不恢复也不重发。任一方未知(0、旧格式文件)时照旧保留,
     /// 不会把本人的记录藏起来。
     /// </para>
+    /// <para>
+    /// 构造时给了保留期(maxAge)的存储,另把这笔请求第一次落盘的时刻记在首部,状态转换时沿用不改。距今超过保留期的记录同样
+    /// 按不存在处理:服务端只把这类请求的收据留有限的时间,更老的原件重放过去会被当成新请求再办一次(见 MatchRequestMaxAge)。
+    /// 本机时钟被拨回时记录看起来来自未来,距离不超过保留期的仍然有效,所以真实寿命的上限是保留期的两倍。
+    /// 没给保留期的存储不记时刻、永不过期,文件格式与原来相同;时刻未知(没有这一行)的记录也不按时间作废。
+    /// </para>
     /// </summary>
     public sealed class DurableRequestFileStore
     {
         private const string OwnerPrefix = "@owner-revision:";
+        private const string FirstSavedPrefix = "@first-saved-utc-ms:";
+        /// <summary>
+        /// 匹配与组队请求(入队、组队动作、整队开战)的本机原件保留期。与服务端的约定:match 把这些请求的终态收据从第一次落库起留 30 天
+        /// (服务端 go/match/internal/logic/request_receipt_purge.go 的 requestReceiptRetention),客户端只重放 7 天内的原件。
+        /// 算上时钟拨回,原件最多活 14 天,仍远短于服务端那一头。要改长,先确认这一点还成立。
+        /// </summary>
+        public static readonly TimeSpan MatchRequestMaxAge = TimeSpan.FromDays(7);
         private readonly string _directory;
         private readonly Func<ulong> _ownerRevision;
-        public DurableRequestFileStore(string directory, Func<ulong> ownerRevision = null)
+        private readonly long _maxAgeMs; // 0 = 不限期
+        private readonly Func<long> _utcNowMs;
+        public DurableRequestFileStore(string directory, Func<ulong> ownerRevision = null, TimeSpan? maxAge = null, Func<long> utcNowMs = null)
         {
             _directory = directory ?? throw new ArgumentNullException(nameof(directory));
             _ownerRevision = ownerRevision;
+            if (maxAge.HasValue && maxAge.Value <= TimeSpan.Zero) throw new ArgumentOutOfRangeException(nameof(maxAge));
+            _maxAgeMs = maxAge.HasValue ? (long)maxAge.Value.TotalMilliseconds : 0;
+            _utcNowMs = utcNowMs ?? (() => DateTimeOffset.UtcNow.ToUnixTimeMilliseconds());
         }
-        public static DurableRequestFileStore ForOrigin(string directory,string gatewayBaseUrl,Func<ulong> ownerRevision=null)
+        public static DurableRequestFileStore ForOrigin(string directory,string gatewayBaseUrl,Func<ulong> ownerRevision=null,TimeSpan? maxAge=null,Func<long> utcNowMs=null)
         {
             using var hash=SHA256.Create();
             string origin=BitConverter.ToString(hash.ComputeHash(Encoding.UTF8.GetBytes(gatewayBaseUrl.TrimEnd('/')))).Replace("-","");
-            return new DurableRequestFileStore(Path.Combine(directory,origin),ownerRevision);
+            return new DurableRequestFileStore(Path.Combine(directory,origin),ownerRevision,maxAge,utcNowMs);
         }
         private string PathFor(ulong player) => Path.Combine(_directory, player.ToString(CultureInfo.InvariantCulture) + ".pending");
 
         private ulong CurrentRevision => _ownerRevision?.Invoke() ?? 0;
 
-        /// <summary>拆出首行记的修订号,返回正文。没有首行标记(旧格式,或写入时修订号未知)时 recorded 为 0、正文就是全文。</summary>
-        private static string Unwrap(string text, out ulong recorded)
+        /// <summary>
+        /// 拆出首部记的修订号与首次落盘时刻(各占一行,先修订号后时刻,都可以没有),返回正文。
+        /// 没有某一行(旧格式,或写入时未知)时对应的值为 0;两行都没有时正文就是全文。
+        /// </summary>
+        private static string Unwrap(string text, out ulong recorded, out long firstSavedMs)
         {
-            recorded = 0;
-            if (text == null || !text.StartsWith(OwnerPrefix, StringComparison.Ordinal)) return text;
-            int end = text.IndexOf('\n');
-            if (end < 0 || !ulong.TryParse(text.Substring(OwnerPrefix.Length, end - OwnerPrefix.Length), NumberStyles.None,
-                    CultureInfo.InvariantCulture, out recorded) || recorded == 0)
+            recorded = 0; firstSavedMs = 0;
+            string body = text;
+            // 首部不合规:不猜,整份原样交给调用方,由它按损坏处理。
+            if (!TakeHeaderLine(ref body, OwnerPrefix, out ulong revision) || !TakeHeaderLine(ref body, FirstSavedPrefix, out ulong saved)
+                || saved > long.MaxValue) return text;
+            recorded = revision; firstSavedMs = (long)saved;
+            return body;
+        }
+
+        /// <summary>body 以 prefix 开头时取出这一行的数值、把 body 推到下一行;不以它开头时 value 为 0。这一行不合规返回 false。</summary>
+        private static bool TakeHeaderLine(ref string body, string prefix, out ulong value)
+        {
+            value = 0;
+            if (body == null || !body.StartsWith(prefix, StringComparison.Ordinal)) return true;
+            int end = body.IndexOf('\n');
+            if (end < 0 || !ulong.TryParse(body.Substring(prefix.Length, end - prefix.Length), NumberStyles.None,
+                    CultureInfo.InvariantCulture, out value) || value == 0)
             {
-                // 首行不合规:不猜,整份原样交给调用方,由它按损坏处理。
-                recorded = 0;
-                return text;
+                value = 0;
+                return false;
             }
-            return text.Substring(end + 1);
+            body = body.Substring(end + 1);
+            return true;
         }
 
         /// <summary>这条记录是角色换主人之前留下的(两边修订号都已知且不同)。</summary>
         private static bool Superseded(ulong recorded, ulong current) => current != 0 && recorded != 0 && recorded != current;
 
-        private static ulong ReadRecorded(string path, out string value)
+        /// <summary>
+        /// 这条记录已作废:角色换主人之前留下的,或第一次落盘的时刻与现在相差(往前往后都算)超过保留期。
+        /// 存储不限期、或记录没记时刻时,不按时间作废。
+        /// </summary>
+        private bool Stale(ulong recorded, long firstSavedMs, ulong current) =>
+            Superseded(recorded, current) || (_maxAgeMs > 0 && firstSavedMs != 0 && Math.Abs(_utcNowMs() - firstSavedMs) > _maxAgeMs);
+
+        /// <summary>读出正文与首次落盘时刻,返回这条记录是否已作废(见 Stale)。</summary>
+        private bool ReadStale(string path, ulong current, out string value, out long firstSavedMs)
         {
-            value = Unwrap(File.ReadAllText(path, Encoding.UTF8), out ulong recorded);
-            return recorded;
+            value = Unwrap(File.ReadAllText(path, Encoding.UTF8), out ulong recorded, out firstSavedMs);
+            return Stale(recorded, firstSavedMs, current);
         }
 
         /// <summary>同一存储实例、角色与原始字节的快照；Value 只供解析，不能作为删除凭证。</summary>
@@ -129,6 +170,7 @@ namespace MmorpgClient.Net
             byte[] digest;
             string value = UiText.Get(UiTextIds.NET_DURABLEREQUESTFILESTORE_0001);
             ulong recorded = 0;
+            long firstSavedMs = 0;
             using (input)
             using (var hash = SHA256.Create())
             {
@@ -141,14 +183,14 @@ namespace MmorpgClient.Net
                     {
                         // 只接受 UTF8，兼容其 BOM；禁用其他编码探测，避免不同原始字节被容错解码成同一条记录。
                         using var reader = new StreamReader(input, new UTF8Encoding(true, true), false, 4096, true);
-                        string text = Unwrap(reader.ReadToEnd(), out recorded);
+                        string text = Unwrap(reader.ReadToEnd(), out recorded, out firstSavedMs);
                         if (!string.IsNullOrEmpty(text)) value = text;
                     }
                     catch (DecoderFallbackException) { value = UiText.Get(UiTextIds.NET_DURABLEREQUESTFILESTORE_0001); }
                 }
             }
-            // 换主人之前留下的记录已作废:两个调用方都持着 .lock,就地删掉,按不存在回。读取句柄此时已关闭。
-            if (Superseded(recorded, CurrentRevision)) { File.Delete(target); return null; }
+            // 换主人之前留下的、或超过保留期的记录已作废:两个调用方都持着 .lock,就地删掉,按不存在回。读取句柄此时已关闭。
+            if (Stale(recorded, firstSavedMs, CurrentRevision)) { File.Delete(target); return null; }
             return new Snapshot(this, player, target, length, digest, value);
         }
 
@@ -160,11 +202,26 @@ namespace MmorpgClient.Net
                 if (!File.Exists(path)) return "";
                 if (new FileInfo(path).Length > 65536) return UiText.Get(UiTextIds.NET_DURABLEREQUESTFILESTORE_0001);
                 // 不持锁,只读不删:作废记录留给下一次 Save / Clear / ReadSnapshot 在锁内处理。
-                if (Superseded(ReadRecorded(path, out string saved), CurrentRevision)) return "";
+                if (ReadStale(path, CurrentRevision, out string saved, out _)) return "";
                 return string.IsNullOrEmpty(saved) ? UiText.Get(UiTextIds.NET_DURABLEREQUESTFILESTORE_0001) : saved;
             }
             catch (IOException) { return UiText.Get(UiTextIds.NET_DURABLEREQUESTFILESTORE_0002); }
             catch (UnauthorizedAccessException) { return UiText.Get(UiTextIds.NET_DURABLEREQUESTFILESTORE_0002); }
+        }
+        /// <summary>
+        /// 调用方内存里还挂着的原件 value 是否已作废:磁盘上仍是这一份,而它超过了保留期、或是角色换主人之前留下的。
+        /// 作废的原件不能再重放。文件不在、已换成别的内容、或读不出来时回 false,交给调用方原有的流程。
+        /// </summary>
+        public bool Retired(ulong player, string value)
+        {
+            try
+            {
+                var path = PathFor(player);
+                return File.Exists(path) && new FileInfo(path).Length <= 65536
+                    && ReadStale(path, CurrentRevision, out string saved, out _) && saved == value;
+            }
+            catch (IOException) { return false; }
+            catch (UnauthorizedAccessException) { return false; }
         }
         public void Save(ulong player, string value) => Commit(player, value, null);
         public void Transition(ulong player, string expected, string value)
@@ -175,23 +232,29 @@ namespace MmorpgClient.Net
         private void Commit(ulong player, string value, string expected)
         {
             ulong revision = CurrentRevision;
-            // 修订号已知时记在首行;正文不得以首行标记开头,否则读回时会被当成修订号。
-            string content = revision == 0 ? value : OwnerPrefix + revision.ToString(CultureInfo.InvariantCulture) + "\n" + value;
+            // 正文不得以首部标记开头,否则读回时会被当成修订号或时刻。
             if (player == 0 || string.IsNullOrEmpty(value) || value.StartsWith(OwnerPrefix, StringComparison.Ordinal)
-                || Encoding.UTF8.GetByteCount(content) > 65536) throw new InvalidDataException("恢复记录越界");
+                || value.StartsWith(FirstSavedPrefix, StringComparison.Ordinal)) throw new InvalidDataException("恢复记录越界");
             Directory.CreateDirectory(_directory);
             var target = PathFor(player); var temporary = target + "." + Guid.NewGuid().ToString("N") + ".tmp";
             using var guard = new FileStream(target + ".lock", FileMode.OpenOrCreate, FileAccess.ReadWrite, FileShare.None);
             bool onDisk = File.Exists(target);
             string current = null;
-            // 换主人之前留下的记录已作废:当它不存在,新记录直接顶替。
-            bool exists = onDisk && !Superseded(ReadRecorded(target, out current), revision);
+            long firstSavedMs = 0;
+            // 换主人之前留下的、或超过保留期的记录已作废:当它不存在,新记录直接顶替。
+            bool exists = onDisk && !ReadStale(target, revision, out current, out firstSavedMs);
             if (exists)
             {
                 if (current == value) return;
                 if (expected == null || current != expected) throw new InvalidOperationException("已有另一笔待确认请求");
             }
             else if (expected != null) throw new InvalidOperationException("原待确认记录已变化");
+            // 状态转换沿用原记录的首次落盘时刻:保留期从这笔请求第一次出现算起。新记录、或原记录没记时刻的,记现在。
+            if (!exists || firstSavedMs == 0) firstSavedMs = _utcNowMs();
+            // 修订号已知时记一行;限期的存储再记一行首次落盘时刻。
+            string content = (revision == 0 ? "" : OwnerPrefix + revision.ToString(CultureInfo.InvariantCulture) + "\n")
+                + (_maxAgeMs > 0 ? FirstSavedPrefix + firstSavedMs.ToString(CultureInfo.InvariantCulture) + "\n" : "") + value;
+            if (Encoding.UTF8.GetByteCount(content) > 65536) throw new InvalidDataException("恢复记录越界");
             try
             {
                 using (var output = new FileStream(temporary, FileMode.CreateNew, FileAccess.Write, FileShare.None, 4096, FileOptions.WriteThrough))
@@ -206,9 +269,9 @@ namespace MmorpgClient.Net
         {
             Directory.CreateDirectory(_directory); var target = PathFor(player);
             using var guard = new FileStream(target + ".lock", FileMode.OpenOrCreate, FileAccess.ReadWrite, FileShare.None);
-            // 换主人之前留下的记录已作废,不参与比对,直接删。
+            // 换主人之前留下的、或超过保留期的记录已作废,不参与比对,直接删。
             if (expected != null && File.Exists(target)
-                && !Superseded(ReadRecorded(target, out string current), CurrentRevision) && current != expected)
+                && !ReadStale(target, CurrentRevision, out string current, out _) && current != expected)
                 throw new InvalidOperationException("待确认记录已被替换");
             File.Delete(target);
         }

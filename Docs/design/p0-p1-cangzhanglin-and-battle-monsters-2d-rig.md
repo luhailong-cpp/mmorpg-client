@@ -82,7 +82,7 @@
 （图仓相对路径：designs/battle-legacy-monsters-2d-rig-20261209/）
 
 各类型 3×2 拆件布局参照（仅参照 6 格摆放位置与朝向）：
-- 双足人形 A/B 布局参照：qdao_original_roster_v14_hd/action-remake-20261001/characters/01_ice_sword_girl/unity_2d_rig/sheets/sheet_a_core_parts.png 与 sheet_b_limbs_weapons.png
+- 双足人形 A/B 布局参照：designs/legacy-original-2d-rig/01_ice_sword_girl/sheets/sheet_a_core_parts.png 与 sheet_b_limbs_weapons.png
 - 四足兽型 A/B 布局参照：designs/classics-pets-pure-q-2d-rig-20261204/21-chitu-horse/sheets/sheet_a_core_parts.png 与 sheet_b_limbs_weapons.png
 - 盘蛇型 A/B 布局参照：designs/zodiac-12-pets-pure-q-20261206/rigs/36-zodiac-snake/sheets/sheet_a_core_parts.png 与 sheet_b_limbs_weapons.png
 

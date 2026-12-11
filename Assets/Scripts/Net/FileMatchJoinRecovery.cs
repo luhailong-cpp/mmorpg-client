@@ -16,7 +16,7 @@ namespace MmorpgClient.Net
         /// <param name="ownerRevision">当前角色的归属修订号来源;角色换主人之前留下的记录按不存在处理(见 DurableRequestFileStore)。</param>
         public FileMatchJoinRecovery(string directory, string gatewayBaseUrl, Func<ulong> ownerRevision = null)
         {
-            _files = DurableRequestFileStore.ForOrigin(directory,gatewayBaseUrl,ownerRevision);
+            _files = DurableRequestFileStore.ForOrigin(directory,gatewayBaseUrl,ownerRevision,DurableRequestFileStore.MatchRequestMaxAge);
         }
         public Match.JoinQueueRequest Read(ulong playerId, out bool cancellationRequested)
         {

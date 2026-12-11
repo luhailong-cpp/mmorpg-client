@@ -276,6 +276,47 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
             Assert.That(_store.Load(10), Is.Empty, "恢复原请求取得终态后再释放记录");
         }
 
+        // ── 保留期:进程没退出、内存里还挂着的原件,过了保留期同样不再重放 ──
+
+        private long _utcNowMs;
+
+        // 换成限期的存储(与正式客户端同一个保留期),发一笔申请并让它结果不明,然后本机时间走过保留期、重连读回队伍状态。
+        // 进程一直没退出(比如电脑休眠了很久),内存里的原件还在。返回那笔原请求的字节。
+        private byte[] HoldUnknownApplicationPastTheRetention()
+        {
+            _utcNowMs = 1_800_000_000_000;
+            _store = new DurableRequestFileStore(_directory, null, DurableRequestFileStore.MatchRequestMaxAge, () => _utcNowMs);
+            Recreate();
+            byte[] original = BeginApplication(out _);
+            _net.Fail("rpc timeout");
+            _utcNowMs += (long)DurableRequestFileStore.MatchRequestMaxAge.TotalMilliseconds + 1;
+            ReadAfterReconnect();
+            return original;
+        }
+
+        [Test]
+        public void UnknownActionHeldInMemoryPastTheRetentionIsNotReplayed()
+        {
+            HoldUnknownApplicationPastTheRetention();
+            int calls = _net.Calls.Count;
+            _client.DrainQueued(false);
+            for (int i = calls; i < _net.Calls.Count; i++)
+                Assert.That(_net.Calls[i].Id, Is.Not.EqualTo(MessageIds.ApplyJoinTeam),
+                    "过期的原件既不重放,也不会被当成新操作配上新请求号发出去");
+            Assert.That(_store.Load(10), Is.Empty);
+        }
+
+        [Test]
+        public void UnknownActionHeldInMemoryPastTheRetentionNoLongerBlocksADifferentWrite()
+        {
+            byte[] original = HoldUnknownApplicationPastTheRetention();
+            Assert.That(_client.Create(), Is.True, _client.Status);
+            Assert.That(LastId, Is.EqualTo(MessageIds.CreateTeam));
+            Assert.That(((CreateTeamRequest)LastRequest).RequestId,
+                Is.Not.EqualTo(ApplyJoinTeamRequest.Parser.ParseFrom(original).RequestId));
+            Assert.That(_store.Load(10), Is.Not.Empty, "新操作顶替了过期记录的槽位");
+        }
+
         private string RateLimitError => "server tip=" + (uint)common_error.KRateLimitExceeded;
 
         [Test]

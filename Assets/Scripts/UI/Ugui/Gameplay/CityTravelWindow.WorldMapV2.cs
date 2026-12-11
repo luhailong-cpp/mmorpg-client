@@ -232,7 +232,6 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                 3 => UiText.Get(UiTextIds.GAME_GUILD_0252),
                 4 => UiText.Get(UiTextIds.UI_GAMEPLAY_1183),
                 6 => UiText.Get(UiTextIds.UI_GAMEPLAY_1184),
-                7 => UiText.Get(UiTextIds.UI_GAMEPLAY_1185),
                 10 => UiText.Get(UiTextIds.UI_GAMEPLAY_1188),
                 11 => UiText.Get(UiTextIds.UI_GAMEPLAY_1189),
                 12 => UiText.Get(UiTextIds.UI_GAMEPLAY_1190),

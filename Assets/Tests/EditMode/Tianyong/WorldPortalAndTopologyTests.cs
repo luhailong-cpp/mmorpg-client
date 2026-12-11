@@ -28,14 +28,14 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
         }
 
         [Test]
-        public void RealCatalog_52Maps_PassAllGraphWalkmaskAndTarjanSccChecks()
+        public void RealCatalog_51Maps_PassAllGraphWalkmaskAndTarjanSccChecks()
         {
             var graph = WorldPortalCatalog.Graph;
             Assert.That(graph, Is.Not.Null);
             Assert.That(graph.Regions.Count, Is.EqualTo(7), "新世界地图应包含全部 7 大地理模块");
 
             var catalogIds = CurrentMapCatalog.All.Select(m => m.SceneConfigId).ToArray();
-            Assert.That(catalogIds.Length, Is.GreaterThanOrEqualTo(52));
+            Assert.That(catalogIds.Length, Is.GreaterThanOrEqualTo(51));
 
             // 7 大地理模块应无遗漏、无重复地覆盖全部已接入地图
             var covered = new HashSet<uint>();
@@ -119,7 +119,7 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
             Assert.That(fast.HopCount, Is.EqualTo(2));
             Assert.That(fast.Steps[0].ToSceneId, Is.EqualTo(3u), "Dijkstra 应避开 600m 长步行中转图而选择总耗时更短路线");
 
-            // 真实 52 图跨图规划：归元城(1) -> 轩辕坟三层(22) 与 山顶雪区(18000)
+            // 真实 51 图跨图规划：归元城(1) -> 轩辕坟三层(22) 与 山顶雪区(18000)
             var realGraph = WorldPortalCatalog.Graph;
             var toTomb3 = CrossMapRoutePlanner.PlanMinHops(realGraph, 1u, 22u);
             Assert.That(toTomb3.Reachable, Is.True);
@@ -244,7 +244,7 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
                         seenSubMaps.Add(sid);
                     }
                 }
-                Assert.That(seenSubMaps.Count, Is.EqualTo(52), "7 个模块点击展开应覆盖全部 52 张小地图");
+                Assert.That(seenSubMaps.Count, Is.EqualTo(51), "7 个模块点击展开应覆盖全部 51 张小地图");
 
                 // 点击模块内小地图直接进入目标图
                 uint directScene = 0u;

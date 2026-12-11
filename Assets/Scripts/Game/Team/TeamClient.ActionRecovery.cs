@@ -66,6 +66,10 @@ namespace MmorpgClient.Game.Team
         private bool BindActionIntent(TeamAction action, ulong target, uint message, ref IMessage request, out bool replay)
         {
             replay = false;
+            // 作废的原件在这里放下。这一发重放的正是它时(ReplayActionIntent 传进来的就是这份原件)到此为止,
+            // 不能落到下面被当成新操作、配上新请求号发出去;玩家新点的操作照常按新请求继续。
+            bool replayingPending = ReferenceEquals(request, _pendingActionRequest);
+            if (DropRetiredActionIntent() && replayingPending) return false;
             if (_actionRecoveryBlocked) { Reject(UiText.Get(UiTextIds.GAME_TEAM_0007)); return false; }
             if (_pendingActionRequest == null) return true;
             if (_pendingAction != action || _pendingActionTarget != target || _pendingActionMessage != message
@@ -154,6 +158,19 @@ namespace MmorpgClient.Game.Team
             return Send(_pendingAction, _pendingActionTarget, _pendingActionMessage, _pendingActionRequest,
                 TeamResponse.Parser, false,
                 reply => FinishWrite(_pendingAction, _pendingActionTarget, reply, UiText.Get(UiTextIds.GAME_TEAM_0011)));
+        }
+
+        /// <summary>
+        /// 内存里还挂着的原件被存储作废后(超过保留期,或角色已换主人)就此放下,不再重放:服务端到期会删掉这个请求号的收据,
+        /// 原件再发过去会被当成新请求重办一次。之后以重新拉到的队伍状态为准。作废的文件存储自己按不存在处理,不用删。
+        /// </summary>
+        /// <returns>这次是否放下了原件。</returns>
+        private bool DropRetiredActionIntent()
+        {
+            if (_pendingActionRequest == null || ActionRecovery == null || !ActionRecovery.Retired(PlayerId, _pendingActionSaved)) return false;
+            _pendingActionRequest = null; _pendingActionSaved = null; _actionHadUncertainAttempt = false;
+            RefreshQueued = true;
+            return true;
         }
 
         private static IMessage ParseAction(TeamAction action, uint message, byte[] bytes)

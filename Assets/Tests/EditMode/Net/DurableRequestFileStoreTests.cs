@@ -223,5 +223,112 @@ namespace MmorpgClient.Tests.EditMode.Net
             var store = new DurableRequestFileStore(_directory, () => revision);
             Assert.That(store.Load(1), Is.EqualTo("@owner-revision:x\n正文"), "首行不合规时整份原样交给调用方按损坏处理");
         }
+
+        // ── 保留期:限期的存储把超过保留期的原件按不存在处理 ──
+
+        private static readonly TimeSpan Week = TimeSpan.FromDays(7);
+        private const long DayMs = 24L * 60 * 60 * 1000;
+        private const long SavedAtMs = 1_800_000_000_000;
+
+        [Test]
+        public void RecordOlderThanTheRetentionIsAbsentAndDoesNotKeepItsSlot()
+        {
+            long now = SavedAtMs;
+            var store = new DurableRequestFileStore(_directory, null, Week, () => now);
+            store.Save(1, "原请求");
+            Assert.That(File.ReadAllText(PathFor(1), Encoding.UTF8), Is.EqualTo("@first-saved-utc-ms:1800000000000\n原请求"));
+
+            now += 7 * DayMs;
+            Assert.That(store.Load(1), Is.EqualTo("原请求"), "到期前的最后一刻仍然有效");
+            Assert.That(store.Retired(1, "原请求"), Is.False);
+
+            now += 1;
+            Assert.That(store.Load(1), Is.Empty);
+            Assert.That(store.Retired(1, "原请求"), Is.True);
+            Assert.That(store.Retired(1, "别的请求"), Is.False, "只认磁盘上仍是这一份原件");
+            Assert.That(File.Exists(PathFor(1)), Is.True, "Load 不持锁,不删文件");
+            Assert.Throws<InvalidOperationException>(() => store.Transition(1, "原请求", "换状态"), "过期记录不能当作原记录做状态转换");
+            Assert.DoesNotThrow(() => store.Save(1, "新请求"), "过期记录不占槽位");
+            Assert.That(store.Load(1), Is.EqualTo("新请求"));
+
+            now += 8 * DayMs;
+            Assert.DoesNotThrow(() => store.Clear(1, "对不上的内容"), "过期记录不参与比对,直接删");
+            Assert.That(File.Exists(PathFor(1)), Is.False);
+        }
+
+        [Test]
+        public void LockedReadDeletesARecordOlderThanTheRetention()
+        {
+            long now = SavedAtMs;
+            var store = new DurableRequestFileStore(_directory, null, Week, () => now);
+            store.Save(1, "原请求");
+            Assert.That(store.ReadSnapshot(1).Value, Is.EqualTo("原请求"));
+            now += 7 * DayMs + 1;
+            Assert.That(store.ReadSnapshot(1), Is.Null);
+            Assert.That(File.Exists(PathFor(1)), Is.False, "持锁读到过期记录就地删除");
+        }
+
+        [Test]
+        public void RetentionCountsFromTheFirstSaveAcrossResavesAndTransitions()
+        {
+            long now = SavedAtMs;
+            var store = new DurableRequestFileStore(_directory, null, Week, () => now);
+            store.Save(1, "原请求");
+            now += 3 * DayMs;
+            store.Save(1, "原请求"); // 重发之前再存一次同一份
+            store.Transition(1, "原请求", "已撤销的原请求");
+            Assert.That(File.ReadAllText(PathFor(1), Encoding.UTF8), Is.EqualTo("@first-saved-utc-ms:1800000000000\n已撤销的原请求"));
+            now += 4 * DayMs + 1;
+            Assert.That(store.Load(1), Is.Empty, "保留期从这笔请求第一次落盘算起,重存和状态转换都不延长");
+        }
+
+        [Test]
+        public void ClockSetBackKeepsARecordOnlyWithinOneRetentionOfItsSaveTime()
+        {
+            long now = SavedAtMs;
+            var store = new DurableRequestFileStore(_directory, null, Week, () => now);
+            store.Save(1, "原请求");
+            now -= 7 * DayMs;
+            Assert.That(store.Load(1), Is.EqualTo("原请求"), "时钟拨回不超过保留期,记录仍然有效");
+            now -= 1;
+            Assert.That(store.Load(1), Is.Empty, "看起来来自保留期以外的未来:无从判断真实年龄,同样作废");
+        }
+
+        [Test]
+        public void RevisionAndSaveTimeShareTheHeaderAndUnlimitedStoresDoNotExpireRecords()
+        {
+            long now = SavedAtMs;
+            ulong revision = 7;
+            var limited = new DurableRequestFileStore(_directory, () => revision, Week, () => now);
+            limited.Save(1, "原请求");
+            Assert.That(File.ReadAllText(PathFor(1), Encoding.UTF8),
+                Is.EqualTo("@owner-revision:7\n@first-saved-utc-ms:1800000000000\n原请求"));
+
+            now += 30 * DayMs;
+            Assert.That(limited.Load(1), Is.Empty);
+            Assert.That(_store.Load(1), Is.EqualTo("原请求"), "不限期的存储读得出正文,不按时间作废");
+            Assert.That(_store.Retired(1, "原请求"), Is.False);
+
+            now -= 30 * DayMs;
+            revision = 8;
+            Assert.That(limited.Load(1), Is.Empty, "没过期,但角色已换主人");
+            Assert.That(limited.Retired(1, "原请求"), Is.True);
+        }
+
+        [Test]
+        public void RecordWithoutASaveTimeDoesNotExpireAndAValueShapedLikeTheHeaderIsRejected()
+        {
+            long now = SavedAtMs;
+            _store.Save(1, "没记时刻的请求");
+            Assert.That(File.ReadAllText(PathFor(1), Encoding.UTF8), Is.EqualTo("没记时刻的请求"), "不限期的存储文件格式不变");
+            var limited = new DurableRequestFileStore(_directory, null, Week, () => now);
+            now += 365 * DayMs;
+            Assert.That(limited.Load(1), Is.EqualTo("没记时刻的请求"), "时刻未知的记录不按时间作废");
+
+            Assert.Throws<InvalidDataException>(() => _store.Save(2, "@first-saved-utc-ms:5\n伪造"));
+            File.WriteAllText(PathFor(3), "@first-saved-utc-ms:x\n正文", new UTF8Encoding(false));
+            Assert.That(limited.Load(3), Is.EqualTo("@first-saved-utc-ms:x\n正文"), "首部不合规时整份原样交给调用方按损坏处理");
+            Assert.Throws<ArgumentOutOfRangeException>(() => new DurableRequestFileStore(_directory, null, TimeSpan.Zero));
+        }
     }
 }

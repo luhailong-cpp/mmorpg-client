@@ -436,6 +436,7 @@ namespace MmorpgClient.Game.Team
             if (MatchNetworkPreparing) { Status = UiText.Get(UiTextIds.GAME_TEAM_0038); Changed?.Invoke(); return false; }
             if (matchMode == Match.MatchMode.Unspecified) matchMode = Match.MatchMode.PveTeam;
             RestoreStartIntent();
+            DropRetiredStartIntent();
             if(_startRecoveryBlocked){Status=UiText.Get(UiTextIds.GAME_TEAM_0039);Changed?.Invoke();return false;}
             if(_pendingStart!=null&&(_pendingStart.BattleConfigId!=battleConfigId||_pendingStart.TargetTeamSize!=targetTeamSize||EffectiveMode(_pendingStart.MatchMode)!=matchMode||_pendingStart.TrialVowMask!=trialVowMask)){Status=UiText.Get(UiTextIds.GAME_TEAM_0040);Changed?.Invoke();return false;}
             // 旧补位分支忽略 UUID。未知结果只能先读权威队列，不能盲目重发成为第二次开局。
@@ -485,6 +486,16 @@ namespace MmorpgClient.Game.Team
                 MatchRecovery?.Save(PlayerId,Convert.ToBase64String(request.ToByteArray()));
                 _pendingStart=request;_startRecoveryPlayer=PlayerId;_startExpectsQueue=backfill;
             });
+        }
+        /// <summary>
+        /// 内存里还挂着的开局原件被存储作废后(超过保留期,或角色已换主人)就此放下,这次点击按新请求发:
+        /// 服务端到期会删掉旧请求号的收据,原件再发过去会被当成新请求重办一次。作废的文件存储自己按不存在处理,不用删。
+        /// </summary>
+        private void DropRetiredStartIntent()
+        {
+            if (_pendingStart == null || MatchRecovery == null
+                || !MatchRecovery.Retired(PlayerId, Convert.ToBase64String(_pendingStart.ToByteArray()))) return;
+            _pendingStart = null; _startHadUncertainAttempt = false; _backfillIntentRecoverySupported = false;
         }
         private void RestoreStartIntent()
         {

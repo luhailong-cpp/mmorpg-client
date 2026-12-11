@@ -1,4 +1,5 @@
 using System.Linq;
+using System.Reflection;
 using MmorpgClient.Game.CityNpc;
 using MmorpgClient.World;
 using MmorpgClient.World.CurrentMaps;
@@ -106,13 +107,15 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
 
                 var atmosphere = map.Root.GetComponent<CurrentMapAtmosphere>();
                 Assert.That(atmosphere, Is.Not.Null);
+                Assert.That(map.Root.transform.childCount, Is.EqualTo(2),
+                    "构建完成时必须保持底图与导航碰撞两项，氛围层按首帧延迟挂接");
                 Assert.That(map.Root.GetComponentsInChildren<Collider>(true).Length, Is.EqualTo(1));
-                Assert.That(map.Root.transform.Find(CurrentMapAtmosphere.CloudShadowObjectName), Is.Not.Null);
-                Assert.That(map.Root.transform.Find(CurrentMapAtmosphere.WaterGroupObjectName), Is.Not.Null);
 
                 camGo.transform.position = def.Spawn + new Vector3(0f, 60f, 0f);
                 atmosphere.RefreshAndStepForTest(cam, 0.5f);
 
+                Assert.That(map.Root.transform.Find(CurrentMapAtmosphere.CloudShadowObjectName), Is.Not.Null);
+                Assert.That(map.Root.transform.Find(CurrentMapAtmosphere.WaterGroupObjectName), Is.Not.Null);
                 var motes = map.Root.transform.Find(CurrentMapAtmosphere.AmbientMotesObjectName);
                 Assert.That(motes, Is.Not.Null);
                 Assert.That(map.Root.GetComponentsInChildren<Collider>(true).Length, Is.EqualTo(1));
@@ -171,6 +174,11 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
                 // 2) 归元城专属立绘 NPC 原本无 shadow，应自动补齐并升级为单图前景色阶材质（含克制轮廓）。
                 var npcDef = CityNpcCatalog.Npcs.FirstOrDefault(n => n.Id == "guiyuan_elder") ?? CityNpcCatalog.Npcs.First();
                 var npc = GuiyuanCityNpcActor.Create(root.transform, npcDef);
+                var dedicatedSprite = Resources.Load<Sprite>(npcDef.DedicatedSpriteKey);
+                Assert.That(dedicatedSprite, Is.Not.Null, "缺少归元城专属立绘资源: " + npcDef.DedicatedSpriteKey);
+                typeof(GuiyuanCityNpcActor)
+                    .GetMethod("AttachDedicatedSprite", BindingFlags.Instance | BindingFlags.NonPublic)
+                    ?.Invoke(npc, new object[] { npc.gameObject, dedicatedSprite });
                 npc.transform.position = def.Spawn + new Vector3(2f, 0f, 0f);
                 npc.RefreshDedicatedVisual(cam);
 
@@ -180,7 +188,7 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
                 petGo.transform.position = def.Spawn + new Vector3(-2f, 0f, 0f);
                 var pet = petGo.AddComponent<QdaoPetSpriteAnimator>();
                 pet.SetIdentity("21-chitu-horse");
-                pet.Play("idle", "down_left");
+                pet.Play("idle", "E");
 
                 atmosphere.RefreshAndStepForTest(cam, 0.1f);
 

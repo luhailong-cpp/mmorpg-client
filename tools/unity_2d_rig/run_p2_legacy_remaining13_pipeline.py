@@ -392,8 +392,8 @@ def _prompt_sheet_b(spec: dict) -> str:
 
 
 def _prepare_rigs(image_repo: Path, only: set[str] | None) -> list[dict]:
-    tpl_a = image_repo / "qdao_original_roster_v14_hd/action-remake-20261001/characters/01_ice_sword_girl/unity_2d_rig/sheets/sheet_a_core_parts.png"
-    tpl_b = image_repo / "qdao_original_roster_v14_hd/action-remake-20261001/characters/01_ice_sword_girl/unity_2d_rig/sheets/sheet_b_limbs_weapons.png"
+    tpl_a = image_repo / "designs/legacy-original-2d-rig/01_ice_sword_girl/sheets/sheet_a_core_parts.png"
+    tpl_b = image_repo / "designs/legacy-original-2d-rig/01_ice_sword_girl/sheets/sheet_b_limbs_weapons.png"
     base_dir = image_repo / "designs" / OUT_DIR_NAME
     rigs = []
     for cid, spec in P2_CHAR_SPECS.items():

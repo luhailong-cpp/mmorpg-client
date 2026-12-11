@@ -16,7 +16,6 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
         [TestCase(3u)]
         [TestCase(4u)]
         [TestCase(6u)]
-        [TestCase(7u)]
         [TestCase(10u)]
         [TestCase(11u)]
         [TestCase(12u)]

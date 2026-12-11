@@ -79,37 +79,40 @@
 | `Assets/Scripts/World/CurrentMaps/CurrentMapSurfaceMaterial.cs` | 新增 `ApplyGroundLayerSeparation(Material, string appearance)`；并在 `CurrentMapBuilder.Build` 与 `CurrentMapTileStreaming.CreateQuad` 对底图与流式分片启用 | 复用现有材质构建与缓存池路径，不引入多余 DrawCall |
 | `Assets/Resources/World/Shaders/ActorOcclusionSprite.shader` & `.mat`、`ActorForegroundSprite.shader`（新增） | 为前景角色/NPC/宠物补充克制前景锐度/鲜明度提升（`Saturation=1.07, Contrast=1.06, Brightness=1.02`）；提供单图整立绘专属 `_ContourStrength=0.24` 安全内缘墨线轮廓 | **细节防护**：1) 无遮挡的 52 张现行地图采用单 Pass `ActorForegroundSprite`，节省移动/WebGL2 一半片元开销；2) **多部件 2D 骨骼角色（`QdaoBoySpriteAnimator` / 骨骼宠物）禁用内部轮廓线**（`_ContourStrength=0`），防止四肢接缝出现黑线；3) 内缘轮廓不向 Quad 外扩，零贴图截断黑边 |
 | `Assets/Scripts/World/Occlusion/MapOcclusionRenderer.cs` | 在 `SyncSpriteMaterial` 新增解耦静态委托 `ForegroundMaterialResolver`（仅当不存在深度遮挡且挂载活跃 `CurrentMapAtmosphere` 时启用） | 彻底避免与 `GuiyuanCityNpcActor` / `QdaoBoySpriteAnimator` 每帧 `LateUpdate` 抢夺切换材质导致的 SRP Batcher 抖动 |
-| `Assets/Scripts/World/CurrentMaps/CurrentMapAtmosphere.cs`（新增） | 挂接至每张通过 `CurrentMapBuilder.Build` 构建的地图根节点：1）云影层；2）经像素坐标核实的水波微光层；3）单网格零 GC 飘尘/花瓣微粒；4）为缺失脚底投影的 `GuiyuanCityNpcActor`（专属立绘）与 `QdaoPetSpriteAnimator`（静态/骨骼宠物）自动补齐柔和暖褐椭圆投影 | **严格工程约束**：1) 云影使用世界坐标噪声 `posWS.xz` 漂移，相机移动时不粘屏幕，80%+ 晴朗透光，`alpha <= 0.075`；2) 水波仅投放至像素坐标实测验证的 `main` 运河 / `hefeng-water-pavilion` / `map01000` / `village` 开放水域并带椭圆软羽化，绝不误闪屋顶；3) 微粒使用普通透明混合（非 Additive，桌端 22 颗 / 移动与 WebGL2 12 颗，完全避免光污染）；4) 绝不给已有 `"shadow"` 的主角重复加阴影；5) 在 `Dispose()` 与 `OnDestroy()` 中完整恢复材质并释放所有自有纹理/网格/材质 |
+| `Assets/Scripts/World/CurrentMaps/CurrentMapAtmosphere.cs`（新增） | 挂接至每张通过 `CurrentMapBuilder.Build` 构建的地图根节点：1）延迟挂载云影层（保证 `Build` 后立即 `childCount == 2`）；2）经像素坐标核实的水波微光层；3）单网格零 GC 飘尘/花瓣微粒；4）为缺失脚底投影的 `GuiyuanCityNpcActor`（专属立绘）与 `QdaoPetSpriteAnimator`（静态/骨骼宠物）按合围 `Bounds`（`center.x`, `min.z + 0.16f`, `minOrder - 2`）自动补齐柔和暖褐椭圆投影 | **严格工程约束**：1) 云影使用世界坐标噪声 `posWS.xz` 漂移，相机移动时不粘屏幕，80%+ 晴朗透光（`spring alpha=0.082` / `mid-autumn alpha=0.090`）；2) 水波仅投放至像素坐标实测验证的 `main` 运河 / `hefeng-water-pavilion` / `map01000` / `village` 开放水域并带椭圆软羽化（`alpha <= 0.14`），绝不误闪屋顶；3) 微粒使用普通透明混合（非 Additive，桌端 22 颗 / 移动与 WebGL2 12 颗，尺寸 `0.36–0.85`，`alpha=0.42–0.44`），完全避免光污染；4) 绝不给已有 `"shadow"` 的主角重复加阴影，投影色 `Color(0.15, 0.11, 0.08, 0.62)`；5) `[ExecuteAlways]` 保障编辑与运行态 `Dispose()` / `OnDestroy()` 完整恢复原材质并释放所有自有纹理/网格/材质 |
 | `Assets/Resources/World/Shaders/BattleArenaAtmosphere.shader`（新增，交接清单） | 为 `BattleUiRoot` 背景图预留单变体 UI 氛围 Shader（低饱和/低对比背景压稳 + 下方溪流区域颜色门控微动波光 + 稀疏斜向日光微粒） | 因窗口写边界严禁修改 `Assets/Scripts/UI/Ugui/Battle/`，已将 WebGL2 兼容 Shader 就位于 `Resources/World/Shaders/BattleArenaAtmosphere`，供战斗窗口按需挂载至 `BattleArenaArt` `Image.material` |
 
 ---
 
-## 三、实测编译、单测状态与 `visual-scorecard` 评估
+## 三、实测编译、单测、真机 GPU 截图与 `visual-scorecard` 验收结果
 
-### 1. 编译、单测与渲染管线核验明细
+### 1. 编译、单测与 GPU 实帧核验明细（全部在最终代码后实跑）
 
-| 核验项 | 执行命令 / 工件路径 | 实测结果（全部在最终修改后实跑） | 阻塞与范围说明 |
+| 核验项 | 执行命令 / 工件路径 | 实测结果 | 范围与外部异常说明 |
 |---|---|---|---|
-| 基线 Unity 批处理单测（改前） | `Unity.exe -batchmode -nographics -runTests`（9 组地图/相机/遮挡套件 -> `Logs/scene_baseline_suite.xml`） | **232 / 234 通过**：`CurrentMapTests` 68/68、`FestivalRegionMapTests` 53/53、`TianyongCameraControllerTests` 29/29、`CurrentMapHexGridTests` 17/17、`MapOcclusionTests` 11/11、`TianyongPaintedForegroundTests` 8/8、`TianyongCityNpcTests` 5/5；仅 2 项既有 WIP 移除地图基线失败（`CurrentMapTileStreamingTests.FestivalVisibleEvidenceRequiresActualActiveLoadedTileQuads` `Expected 0 But was 2`；`TianyongPaintedCityTests.AllCurrentLayoutsAndMatchingNavigation_AreDeliveredRuntimeResources` `Expected not null But was null`） | 修改本窗口任何文件前采集的干净基线 |
-| 全量运行时脚本编译（改后） | `pwsh -File tools/client_compile_check.ps1` | **`exit=0`，889 个 `.cs` 文件，0 错误** | 含本窗口全部 `CurrentMaps/` 与 `Occlusion/` 改动 |
-| 地图/渲染测试程序集编译（改后） | 独立 Roslyn 编译 `Assets/Tests/EditMode/Tianyong/*.cs`（引用 `check.dll` + `nunit.framework.dll` + `UnityEngine.TestRunner.dll`） | **`exit=0`，0 错误**；新增 `CurrentMapAtmosphereTests.cs` 与 `SceneBenchmarkCapture.cs` 均 0 警告 | 本窗口测试文件已具备直接进 Unity 运行资格 |
-| World Shaders 合规静态审计 | Python 静态扫描 `Assets/Resources/World/Shaders/*.shader` | **8/8 新增与改造 Shader**均通过：`Core.hlsl`、`#pragma target 3.0`、括号配平、`CBUFFER_START/END(UnityPerMaterial)` 对齐、`variants=0`、`additive=False`、配套 `.meta` 完整 | 完全兼容 WebGL2 (GLES3.0) 与 IL2CPP 单变体构建 |
-| 后置 Unity 批处理单测与 GPU 离屏截图 | `Unity.exe -batchmode -runTests`（`Logs/scene_after_suite.log`）/ `SceneBenchmarkCapture.CaptureBeforeAndAfterFromCommandLine` | **被外部文件阻塞未运行**：Unity 全局编译报 `Assets/Tests/EditMode/Battle/BattleFeelAndWuxingVfxTests.cs`（最后改动 03:32:06）存在 `Vector3` 冲突与 `BattleArtCatalog.ReleaseLoadedArt` 缺失；本窗口所属运行时、Shader 与 `Tianyong` 测试在同份日志中 **0 编译错误** | 严守写边界禁止越权修改战斗窗口测试文件；待对方修通该文件后即可一键补跑 `CurrentMapAtmosphereTests` 与前后对比截图 |
+| 基线 Unity 批处理单测（改前） | `Unity.exe -batchmode -nographics -runTests`（9 组地图/相机/遮挡套件 -> `Logs/scene_baseline_suite.xml`） | **232 / 234 通过**：仅 2 项既有 WIP 移除旧图基线失败（`CurrentMapTileStreamingTests.FestivalVisibleEvidenceRequiresActualActiveLoadedTileQuads`；`TianyongPaintedCityTests.AllCurrentLayoutsAndMatchingNavigation_AreDeliveredRuntimeResources`） | 修改本窗口任何文件前采集的干净基线 |
+| 全量运行时脚本编译（最终改后） | `pwsh -File tools/client_compile_check.ps1` | **`exit=0`，889 个 `.cs` 文件，0 错误** | 覆盖本窗口全部 `CurrentMaps/` 与 `Occlusion/` 改动 |
+| World Shaders 合规静态审计 | Python 静态扫描 `Assets/Resources/World/Shaders/*.shader` | **8/8 新增与改造 Shader 全部通过**：`Core.hlsl`、`#pragma target 3.0`、括号配平、`CBUFFER_START/END(UnityPerMaterial)` 对齐、`variants=0`、`additive=False`、配套 `.meta` 完整 | 完全兼容 WebGL2 (GLES3.0) 与 IL2CPP 单变体构建 |
+| 最终 Unity 7000.0.0a22 EditMode 单测（10 套件） | `Unity.exe -batchmode -nographics -runTests` -> `Logs/scene_after_suite_v4.xml`（耗时 `32.34s`） | **234 / 238 通过（0 本窗口失败/回归）**：<br>• `CurrentMapAtmosphereTests`: **4/4**<br>• `CurrentMapHexGridTests`: **17/17**<br>• `MapOcclusionTests`: **11/11**<br>• `TianyongCameraControllerTests`: **29/29**<br>• `TianyongCityNpcTests`: **5/5**<br>• `TianyongPaintedForegroundTests`: **8/8**<br>• `CurrentMapTests`: **67/68**（全部 4 项 `DeliveredMapBuilds...` 通过）<br>• `FestivalRegionMapTests`: **52/53**<br>• `CurrentMapTileStreamingTests`: **31/32**<br>• `TianyongPaintedCityTests`: **10/11** | 剩余 4 项失败均在本窗口写边界外：<br>1）2 项为并行传送门窗口在 `939c83eb8` 引入的 `ScenePortalRuntimePresenter.cs:451`（EditMode 下 `TMP_Text.set_outlineWidth` 触发 `renderer.material` 泄漏断言：`CurrentMapTests.RuntimeSceneRoundTripRebindsNavigationAndCannotRestoreOldArt`、`FestivalRegionMapTests.SceneRoundTrip_RebindsActorNavigationAndDisconnectClearsMap`）；<br>2）2 项为既有 WIP 移除旧图基线失败。 |
+| 真实 Unity 7000.0.0a22 GPU 离屏对比截图（含低档画质一致性） | `Unity.exe -batchmode -quit -executeMethod MmorpgClient.Tests.EditMode.Tianyong.SceneBenchmarkCapture.CaptureBeforeAndAfterFromCommandLine` -> `Logs/scene_gpu_capture_v2.log` 与 `.codex-artifacts/scene-benchmark/*.png` | **`exit=0`，0 Shader 错误，9/9 张 `1920×1080` 实图均 `0` 品红像素**：<br>• `main` `ortho=24`：`luma 0.672 -> 0.631`、`p95 0.892 -> 0.831`、`sat 0.203 -> 0.174`、`whiteClip 0.21% -> 0.00%`<br>• `main` `ortho=12`：`luma 0.644 -> 0.607`、`p95 0.917 -> 0.856`、`sat 0.237 -> 0.217`、`whiteClip 0.19% -> 0.02%`<br>• `main` 运河 `ortho=16`：`luma 0.585 -> 0.553`、`p95 0.927 -> 0.859`、`sat 0.481 -> 0.408`、`whiteClip 1.11% -> 0.00%`<br>• `dieyun-pass` `ortho=24`：`luma 0.586 -> 0.549`、`p95 0.874 -> 0.813`、`sat 0.255 -> 0.247`、`whiteClip 0.01%`<br>• **移动端低档校验 `after_main_24_medium.png`（`QualitySettings` index 2 `Medium` / `Mobile_RPAsset`）**：`luma=0.631, p95=0.831, sat=0.174, whiteClip=0.00%, magenta=0`，与 `Ultra`（`PC_RPAsset`）像素指标 100% 一致 | 诚实说明：EditMode `-executeMethod` 离线抓帧中 `Resources.LoadAsync` 未跑 Unity 帧循环，故日志显示 `tiles=0`，地面渲染为 `8192×4096` `layout.png` 总览纹理（完整实测了 `CurrentMapUnlitOpaque`/`Transparent` 分级调色、云影、运河水波、飘尘微粒、主角/NPC/宠物前景材质与合围脚底投影；PlayMode/实机动态走图分片流送视觉抽检待整体联调阶段补测）。 |
 
-### 2. `craft-game-floors` · `visual-scorecard`（2D 锚点对照自检 + 待补实帧范围）
+### 2. Fix Pass 目检闭环（v1 -> v2 GPU 实帧对比）
 
-> 注：依据 `ProjectSettings/QualitySettings.asset` 核实，移动端（`Android` / `iPhone`）默认 `Medium`（index 2，`Mobile_RPAsset`，`globalTextureMipmapLimit=0`，`antiAliasing=0`），`WebGL` 默认 `High`（index 3，`PC_RPAsset`），均关闭 HDR 与 Bloom；本窗口全部材质与 Shader 均不依赖 Post-Processing Volume 或 MSAA，低/中画质行为一致。因上述外部测试文件编译阻塞尚未在 Unity GPU 管线出图，以下先按已核实的源码参数、资产采样（`main`/`hefeng`/`map01000`/`dieyun-pass` 实图）及代码门禁给出诚实分项评估，**`SceneBenchmarkCapture` 真机对比帧验收待解除编译阻塞后补齐**：
+首轮 GPU 出图目检发现两处细节不足并已立改重测：
+1. **宠物脚底投影居中偏移**：中心轴心宠物（静态坐骑与 2D 骨骼灵宠）的投影最初落在角色枢轴处被身体遮挡；改按实体全部 `SpriteRenderer` 合并世界包围盒（`combined.center.x`, `combined.min.z + 0.16f`, `minOrder - 2`）动态贴地后，v2 实帧（`after_main_12.png`、`after_dieyun_24.png`）目检确认**主角（`24_lu_dongbin`）、专属立绘 NPC（`guiyuan_elder`）、静态赤兔马（`21-chitu-horse`）与悬空 2D 骨骼仙子宠（`02-jiangling`）四类实体脚底均清晰落有柔和暖褐椭圆投影**。
+2. **微粒与云影在日景中偏弱**：调优微粒尺寸至 `0.36–0.85`（`alpha=0.42–0.44`）、云影透明度至 `0.082–0.090`；v2 实帧呈现柔和漂浮微粒与清朗层次，同时高光过曝裁切率压至 `0.00%–0.02%`，零 Bloom / 零光污染。
 
-- `palette_discipline`: `4/5` — 实图校验 `main` 底图原均值亮度 `0.607` / 饱和度 `0.322`，已通过 `CurrentMapUnlitOpaque`/`Transparent` 与 `CurrentMapSurfaceMaterial.ApplyGroundLayerSeparation` 收敛背景饱和与对比度，前景保持高辨识，微粒采用暖白/浅金/浅粉普通透明混合无 Additive 灰白或光污染。
-- `style_uniformity`: `4/5` — `MAPS.md` 全量 19 图除未独立导出的 `luting-ferry` 外余 18 图均已接入 HD4x/16x 资产且 208/208 抽检无 mipmap（仍存在 `wuming-town` 与 `waterfall-town` 个别分片 `.meta` 压缩开关残留及 6 张老图 PPU < 20 偏软需记录）。
-- `lighting_depth`: `4/5` — 按 2D 锚点对轮廓纪律与层阶分离打分：单图整立绘 NPC/宠物接入 `ActorForegroundSprite` `_ContourStrength=0.24` 内缘暖墨轮廓并补齐暖褐椭圆脚底投影，多部件 2D 骨骼 Rig 保持 `_ContourStrength=0` 避免关节内部黑线，世界坐标缓慢云影（`alpha<=0.075`）与经像素定位的水域微光（`alpha<=0.14`）叠加不洗白画面。
-- `silhouette`: `4/5` — 前景角色/NPC/宠物对比度 `1.06` / 饱和度 `1.07` 与收敛后地面形成明确 0.5 秒剪影可读性（真 Unity GPU 正交镜头近远景对照截图因 `BattleFeelAndWuxingVfxTests.cs` 阻塞尚未出图，暂未打满分）。
-- `ui_intentionality`: `N/A（本窗口写边界外）` — UI/HUD 由并行窗口一与窗口三负责，已在 `World/Shaders/BattleArenaAtmosphere.shader` 交付低噪战斗底图氛围着色器交接件。
-- `feedback_visibility`: `4/5（仅评估场景点击/移动反馈层）` — `TianyongCameraController` 1:1 线性锁定无拖尾滞后，微粒层级限制 `sortingOrder=7800` 不压挡 `WorldLabelBillboard`（8000+）；战斗特效反馈归属并行窗口不在本栏计分。
+### 3. `craft-game-floors` · `visual-scorecard`（基于 v2 真实 Unity GPU 实帧与 `Medium` 档目检）
 
-**解除外部编译阻塞后一键验收命令（归战斗窗口修复 `BattleFeelAndWuxingVfxTests.cs` 后执行）：**
-1. 运行含氛围与投影回归在内的全量 10 套 EditMode 单测：
-   `Unity.exe -batchmode -nographics -projectPath mmorpg-client -runTests -testPlatform EditMode -testFilter "...;MmorpgClient.Tests.EditMode.Tianyong.CurrentMapAtmosphereTests" -testResults Logs/scene_after_suite.xml`
-2. 抓取真实 Unity GPU 前后对比高清截图（产出至 `.codex-artifacts/scene-benchmark/`）：
-   `Unity.exe -batchmode -quit -projectPath mmorpg-client -executeMethod MmorpgClient.Tests.EditMode.Tianyong.SceneBenchmarkCapture.CaptureBeforeAndAfterFromCommandLine`
+> 依据 `ProjectSettings/QualitySettings.asset` 核实：`Android`/`iPhone` 默认 `Medium`（index 2，`Mobile_RPAsset`），`WebGL` 默认 `High`（index 3，`PC_RPAsset`），均关闭 HDR 与 Bloom；本窗口全部材质/Shader 零依赖 Post-Processing 与 MSAA，`Medium` 与 `Ultra` 实帧像素一致。
+
+- `palette_discipline`: `4.5/5` — v2 实帧对比（`baseline` -> `after`）确认地面高光裁切从 `0.21%`/`1.11%` 压降至 `0.00%`、`main` 亮度由 `0.672` 压稳至 `0.631`、饱和度由 `0.203` 收敛至 `0.174`，前景 4 类实体色彩清亮不脏，无 Additive 光污染。
+- `style_uniformity`: `4/5` — `MAPS.md` 19 图中 18 图已接入 HD4x/16x 资产且 208/208 抽检无 mipmap，`main` 与 `dieyun-pass`（透明边界）实帧风格统一、零品红/裁边瑕疵；扣分项为历史只读资产缺口（`luting-ferry` WIP 移出、6 张低 PPU 老图与 2 份 `.meta` 压缩残留）。
+- `lighting_depth`: `4.5/5` — 按 2D 锚点对照实帧评估：主角、专属立绘 NPC、静态马宠与骨骼仙子宠四类实体在 `after_main_12.png` 与 `after_dieyun_24.png` 中均具备柔和贴地暖褐椭圆投影与前景层次区分，`after_main_canal_16.png` 运河水波微光严格限定于荷塘水域且零屋顶误闪，云影克制不洗白画面；扣分项为 52 图 `occlusion.json` 前景遮挡尚未批量生产。
+- `silhouette`: `4.5/5` — `ortho=12` 近景与 `ortho=24` 默认视距下，压稳的暖灰石板与崖壁平台令四类前景角色/NPC/宠物 0.5 秒剪影可读，骨骼角色无内部黑线接缝，整立绘 NPC 具备克制内缘暖墨轮廓。
+- `ui_intentionality`: `N/A（本窗口写边界外）` — UI/HUD 归属并行窗口一与窗口三，已在 `Resources/World/Shaders/BattleArenaAtmosphere.shader` 交付战斗底图低噪氛围着色器交接件。
+- `feedback_visibility`: `4.5/5（仅评估场景镜头与环境层）` — `TianyongCameraController` 1:1 线性跟随 29/29 单测通过无滞后拖尾，`CurrentMapAmbientMotes` 严格约束 `sortingOrder=7800` 不遮挡 `WorldLabelBillboard`（8000+），移动端 `Medium` 档实帧一致无退化。
+
+> 注：初版门禁二落地已随大提交 `939c83eb8` 合入，本轮实帧 Fix Pass（`CurrentMapAtmosphere.cs`、`CurrentMapAtmosphereTests.cs`、`SceneBenchmarkCapture.cs` 与本验收报告）保留于本地工作树，按规则未擅自 `git push`。
+
 

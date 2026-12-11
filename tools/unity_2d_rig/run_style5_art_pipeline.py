@@ -527,8 +527,8 @@ def run_stage_masters(image_repo: Path, workers: int, only: set[str] | None) -> 
 
 
 def _enumerate_style5_rigs(image_repo: Path) -> list[dict]:
-    tpl_a = image_repo / "qdao_original_roster_v14_hd/action-remake-20261001/characters/01_ice_sword_girl/unity_2d_rig/sheets/sheet_a_core_parts.png"
-    tpl_b = image_repo / "qdao_original_roster_v14_hd/action-remake-20261001/characters/01_ice_sword_girl/unity_2d_rig/sheets/sheet_b_limbs_weapons.png"
+    tpl_a = image_repo / "designs/legacy-original-2d-rig/01_ice_sword_girl/sheets/sheet_a_core_parts.png"
+    tpl_b = image_repo / "designs/legacy-original-2d-rig/01_ice_sword_girl/sheets/sheet_b_limbs_weapons.png"
     base_dir = image_repo / "designs" / STYLE5_DIR_NAME
     rigs = []
     for idx, (hid, spec) in enumerate(ALL_32_HERO_SPECS.items()):

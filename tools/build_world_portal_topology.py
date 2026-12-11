@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build and verify the 52-map world portal topology, region modules, and pre-baked inner walk distances.
+"""Build and verify the 51-map world portal topology, region modules, and pre-baked inner walk distances.
 
 Reads the client's formal QdaoMaps20261102 catalog and every map's source.json + walkmask.txt,
 places every exit portal on a verified walkable boundary road cell inside the map's spawn connected
@@ -26,7 +26,7 @@ RESOURCES_ROOT = REPO_ROOT / "Assets" / "Resources"
 CATALOG_PATH = RESOURCES_ROOT / "World" / "QdaoMaps20261102" / "catalog.json"
 OUTPUT_PATH = RESOURCES_ROOT / "World" / "QdaoMaps20261102" / "world_portals.json"
 
-# 7 geographic region modules covering all 52 integrated maps (0 omissions, 0 duplicates).
+# 7 geographic region modules covering all 51 integrated maps (0 omissions, 0 duplicates).
 # Each region stores its 2560x1080 World Map anchor coordinate (top-left origin) matching the
 # new 52-map World Map illustration layout.
 REGIONS = [
@@ -55,7 +55,7 @@ REGIONS = [
         "mapX": 1350,
         "mapY": 845,
         "badgeColorHex": "#2C7A68",
-        "sceneIds": [7, 12, 13, 20000, 34, 1007, 24000],
+        "sceneIds": [12, 13, 20000, 34, 1007, 24000],
     },
     {
         "id": "woods",
@@ -102,7 +102,6 @@ FRIENDLY_NAMES: Dict[int, str] = {
     3: "月汐湾",
     4: "青岚镇",
     6: "沧澜港",
-    7: "灵禾渡",
     10: "轩辕坟一层",
     11: "轩辕坟二层",
     12: "荷风水榭",
@@ -177,10 +176,8 @@ CONNECTIONS: List[Tuple[int, str, int, str, int]] = [
     (23000, "West", 11000, "East", 1),
     (11000, "North", 23007, "South", 1),
     # Region 3: Southern Riverlands
-    (33, "South", 7, "North", 1),
+    (33, "South", 13, "North", 1),
     (1000, "South", 12, "North", 1),
-    (12, "East", 7, "West", 2),
-    (7, "South", 13, "North", 2),
     (12, "South", 20000, "North", 1),
     (20000, "East", 13, "West", 1),
     (20000, "South", 34, "North", 1),
@@ -194,7 +191,7 @@ CONNECTIONS: List[Tuple[int, str, int, str, int]] = [
     (25, "South", 2000, "North", 1),
     (2000, "East", 4000, "West", 1),
     (35, "South", 4000, "North", 1),
-    (2000, "West", 7, "East", 1),
+    (2000, "West", 13, "East", 1),
     (2000, "South", 3000, "North", 1),
     (3000, "East", 6000, "West", 1),
     (4000, "South", 6000, "North", 1),

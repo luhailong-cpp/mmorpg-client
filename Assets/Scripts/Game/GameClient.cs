@@ -496,8 +496,9 @@ namespace MmorpgClient.Game
             // 本机待确认记录一律带上归属修订号来源:角色换主人之前留下的记录不恢复、不重发。
             Func<ulong> ownerRevision = () => OwnerRevision;
             Battle.QueueRecovery = new FileMatchJoinRecovery(System.IO.Path.Combine(Application.persistentDataPath, "match-intents"), gatewayBaseUrl, ownerRevision);
-            TeamMatchRecovery = DurableRequestFileStore.ForOrigin(System.IO.Path.Combine(Application.persistentDataPath,"team-match-intents"),gatewayBaseUrl,ownerRevision);
-            TeamActionRecovery = DurableRequestFileStore.ForOrigin(System.IO.Path.Combine(Application.persistentDataPath,"team-action-intents"),gatewayBaseUrl,ownerRevision);
+            // 匹配与组队这三处(上一行的入队记录在 FileMatchJoinRecovery 里设)只留 MatchRequestMaxAge:服务端到期会删这些请求的收据。
+            TeamMatchRecovery = DurableRequestFileStore.ForOrigin(System.IO.Path.Combine(Application.persistentDataPath,"team-match-intents"),gatewayBaseUrl,ownerRevision,DurableRequestFileStore.MatchRequestMaxAge);
+            TeamActionRecovery = DurableRequestFileStore.ForOrigin(System.IO.Path.Combine(Application.persistentDataPath,"team-action-intents"),gatewayBaseUrl,ownerRevision,DurableRequestFileStore.MatchRequestMaxAge);
             Spectate = SpectateClient.Attach(battleRoute, battleRoute);
             SpectateChat = BattleSpectateChatClient.Attach(new GameClientBattleTransport(this), () => GateConnectionIdentity,
                 () => Time.realtimeSinceStartup, RpcGuard);

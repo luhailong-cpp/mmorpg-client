@@ -801,7 +801,6 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                         map.SceneConfigId == 3 ? UiText.Get(UiTextIds.UI_GAMEPLAY_1128) :
                         map.SceneConfigId == 4 ? UiText.Get(UiTextIds.UI_GAMEPLAY_1129) :
                         map.SceneConfigId == 6 ? UiText.Get(UiTextIds.UI_GAMEPLAY_1131) :
-                        map.SceneConfigId == 7 ? UiText.Get(UiTextIds.UI_GAMEPLAY_1132) :
                         map.SceneConfigId == 10 ? UiText.Get(UiTextIds.UI_GAMEPLAY_1135) :
                         map.SceneConfigId == 11 ? UiText.Get(UiTextIds.UI_GAMEPLAY_1136) :
                         map.SceneConfigId == 12 ? UiText.Get(UiTextIds.UI_GAMEPLAY_1137) :
