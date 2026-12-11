@@ -804,7 +804,6 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                         map.SceneConfigId == 10 ? UiText.Get(UiTextIds.UI_GAMEPLAY_1135) :
                         map.SceneConfigId == 11 ? UiText.Get(UiTextIds.UI_GAMEPLAY_1136) :
                         map.SceneConfigId == 12 ? UiText.Get(UiTextIds.UI_GAMEPLAY_1137) :
-                        map.SceneConfigId == 13 ? UiText.Get(UiTextIds.UI_GAMEPLAY_1138) :
                         map.SceneConfigId == 14 ? UiText.Get(UiTextIds.UI_GAMEPLAY_1139) :
                         map.SceneConfigId == 15 ? UiText.Get(UiTextIds.UI_GAMEPLAY_1140) :
                         map.SceneConfigId == 16 ? UiText.Get(UiTextIds.UI_GAMEPLAY_1141) :
@@ -837,7 +836,6 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                         map.SceneConfigId == 23000 ? UiText.Get(UiTextIds.UI_GAMEPLAY_1171) :
                         map.SceneConfigId == 23007 ? UiText.Get(UiTextIds.UI_GAMEPLAY_1172) :
                         map.SceneConfigId == 24000 ? UiText.Get(UiTextIds.UI_GAMEPLAY_1173) :
-                        map.SceneConfigId == 33009 ? UiText.Get(UiTextIds.UI_GAMEPLAY_1174) :
                         map.SceneConfigId == 40140 ? UiText.Get(UiTextIds.UI_GAMEPLAY_1175) :
                         map.SceneConfigId == 41081 ? UiText.Get(UiTextIds.UI_GAMEPLAY_1176) :
                         map.SceneConfigId == 50001 ? UiText.Get(UiTextIds.UI_GAMEPLAY_1177) :

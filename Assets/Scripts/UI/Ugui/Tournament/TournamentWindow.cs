@@ -1187,12 +1187,15 @@ namespace MmorpgClient.UI.Ugui.Tournament
                     }
                     y += 50f;
 
-                    // 动态晋级线：精确画在 KnockoutTeamCount 名之后
-                    if (cut >= 2 && rank == cut)
+                    // 晋级线画在最后一支进了淘汰赛对阵树的队（种子 1..KnockoutTeamCount）之后。服务端把对阵树里的队排在榜首，
+                    // 晋级队数就是这一行的全榜序号。按名次比对会画错：入围数不是 2 的幂时没有第 K 名，名次有并列，没打满海选场次的队没有种子。
+                    bool nextIsKnockoutSeed = i + 1 < standings.Standings.Count && IsKnockoutSeed(standings.Standings[i + 1], cut);
+                    if (IsKnockoutSeed(sq, cut) && !nextIsKnockoutSeed)
                     {
+                        uint advancedCount = baseRank + (uint)i + 1u;
                         var cutBar = TournamentArtCatalog.Box("CutLine", content, 0f, y, InnerW - 4f, 32f, TournamentArtCatalog.CutLineBg).rectTransform;
                         TournamentArtCatalog.Label("CutTxt", cutBar, 0f, 0f, InnerW - 4f, 32f,
-                            UiText.Format(UiTextIds.UI_TOURNAMENT_0170,cut),
+                            UiText.Format(UiTextIds.UI_TOURNAMENT_0170,advancedCount),
                             14f, TournamentArtCatalog.GoldTagText, TextAlignmentOptions.Center, bold: true);
                         y += 32f;
                     }
@@ -1224,6 +1227,10 @@ namespace MmorpgClient.UI.Ugui.Tournament
                 () => RequestStandingsRequested?.Invoke(_model.SelectedStandingsSeasonId, Math.Min(totalPages, standings.Page + 1u)),
                 interactable: !isBusy && standings.Page < totalPages, fontSize: 15f);
         }
+
+        // 是否进了淘汰赛对阵树：种子在 1..KnockoutTeamCount。对阵树外的队种子大于 K，没打满海选场次的队没有种子。
+        private static bool IsKnockoutSeed(TournamentSquadView squad, uint knockoutTeamCount) =>
+            knockoutTeamCount >= 2 && squad.SeedRank > 0 && squad.SeedRank <= knockoutTeamCount;
 
         private static void RenderRankingRowColumns(RectTransform row, string cRank, string cName, string cMem,
             string cWdl, string cPts, string cCheer, string cOp, bool isHeader, float nameOffsetX = 0f)

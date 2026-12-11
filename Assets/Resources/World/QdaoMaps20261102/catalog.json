@@ -288,28 +288,6 @@
       ]
     },
     {
-      "key": "xuanchao-marsh",
-      "sceneId": 13,
-      "name": "玄潮泽",
-      "revision": "xuanchao-marsh-20261128-v001",
-      "clientOnly": false,
-      "defaultAppearance": "spring",
-      "appearances": [
-        {
-          "id": "spring",
-          "resourceRoot": "World/QdaoMaps20261102/xuanchao-marsh/xuanchao-marsh-20261128-v001/spring/a583a3fb66acb13c03a6c4efacfbd2e144134f93e4276dce4318a3758932fc50/",
-          "layoutSha256": "a583a3fb66acb13c03a6c4efacfbd2e144134f93e4276dce4318a3758932fc50",
-          "artStatus": "formal_art_delivery"
-        },
-        {
-          "id": "mid-autumn",
-          "resourceRoot": "World/QdaoMaps20261102/xuanchao-marsh/xuanchao-marsh-20261128-v001/mid-autumn/02ed4d365af0f8213b92d8394e547222078653e9aa145db4465d5d241cd01f5a/",
-          "layoutSha256": "02ed4d365af0f8213b92d8394e547222078653e9aa145db4465d5d241cd01f5a",
-          "artStatus": "formal_art_delivery"
-        }
-      ]
-    },
-    {
       "key": "tingzhu-village",
       "sceneId": 14,
       "name": "听竹里",
@@ -1019,28 +997,6 @@
           "id": "mid-autumn",
           "resourceRoot": "World/QdaoMaps20261102/map07001/pc07001-festivals-20261123-v001/mid-autumn/14fa6fbc9d1d9240e9eba501e4ea4dfc2d538623704394da942a598572c8f187/",
           "layoutSha256": "14fa6fbc9d1d9240e9eba501e4ea4dfc2d538623704394da942a598572c8f187",
-          "artStatus": "formal_art_delivery"
-        }
-      ]
-    },
-    {
-      "key": "map33009",
-      "sceneId": 33009,
-      "name": "地图 33009",
-      "revision": "pc33009-festivals-20261123-v001",
-      "clientOnly": false,
-      "defaultAppearance": "spring",
-      "appearances": [
-        {
-          "id": "spring",
-          "resourceRoot": "World/QdaoMaps20261102/map33009/pc33009-festivals-20261123-v001/spring/3f472dc7a16676a57b7d189f8892d53e498da017bd74aef19f1ae231e17ad8e0/",
-          "layoutSha256": "3f472dc7a16676a57b7d189f8892d53e498da017bd74aef19f1ae231e17ad8e0",
-          "artStatus": "formal_art_delivery"
-        },
-        {
-          "id": "mid-autumn",
-          "resourceRoot": "World/QdaoMaps20261102/map33009/pc33009-festivals-20261123-v001/mid-autumn/786d098b81f17236cec3bf831272ced54b7a720bd72824e59e79aa5c26bb07fb/",
-          "layoutSha256": "786d098b81f17236cec3bf831272ced54b7a720bd72824e59e79aa5c26bb07fb",
           "artStatus": "formal_art_delivery"
         }
       ]
