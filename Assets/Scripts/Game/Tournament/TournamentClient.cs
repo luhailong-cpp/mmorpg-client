@@ -923,11 +923,16 @@ namespace MmorpgClient.Game.Tournament
             return true;
         }
 
-        public static string DescribeTip(TipInfoMessage tip)
+        /// <param name="minLevel">本季参赛等级(总览里读到的),只用在等级不足的提示里;0 = 还不知道。</param>
+        public static string DescribeTip(TipInfoMessage tip, uint minLevel = 0u)
         {
             if (tip == null || tip.Id == 0) return string.Empty;
             switch (tip.Id)
             {
+                case (uint)match_error.KMatchTournamentLevelTooLow:
+                    return minLevel > 0u
+                        ? UiText.Format(UiTextIds.GAME_TOURNAMENT_0258, minLevel)
+                        : UiText.Get(UiTextIds.GAME_TOURNAMENT_0259);
                 case (uint)match_error.KMatchTournamentNotOpen:
                     return UiText.Get(UiTextIds.GAME_TOURNAMENT_0068);
                 case (uint)match_error.KMatchTournamentStageClosed:
@@ -1082,7 +1087,7 @@ namespace MmorpgClient.Game.Tournament
         private void FailServer(TipInfoMessage tip)
         {
             LastErrorTipId = tip?.Id ?? 0u;
-            LastError = DescribeTip(tip);
+            LastError = DescribeTip(tip, Overview?.Season?.MinLevel ?? 0u);
             Status = LastError;
             Changed?.Invoke();
         }

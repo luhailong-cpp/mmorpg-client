@@ -395,6 +395,9 @@ namespace MmorpgClient.Tests.EditMode.Tournament
             Assert.That(TournamentClient.DescribeTip(new TipInfoMessage { Id = (uint)match_error.KMatchTournamentPredictionClosed }), Does.Contain("封盘"));
             Assert.That(TournamentClient.DescribeTip(new TipInfoMessage { Id = (uint)match_error.KMatchTournamentPredictionTargetInvalid }), Does.Contain("对阵双方"));
             Assert.That(TournamentClient.DescribeTip(new TipInfoMessage { Id = (uint)match_error.KMatchTournamentWarmupUnavailable }), Does.Contain("热身"));
+            // 服务端按已落盘等级拒绝建队 / 接受邀请:知道本季参赛等级时写明几级,不知道时只说等级不足。
+            Assert.That(TournamentClient.DescribeTip(new TipInfoMessage { Id = (uint)match_error.KMatchTournamentLevelTooLow }, 15u), Does.Contain("15"));
+            Assert.That(TournamentClient.DescribeTip(new TipInfoMessage { Id = (uint)match_error.KMatchTournamentLevelTooLow }), Does.Contain("等级不足"));
 
             _client.Reset();
             Assert.That(_client.PredictionBoard, Is.Null);
