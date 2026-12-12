@@ -21,6 +21,19 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
         public static void CaptureBaselineFromCommandLine() => CaptureAll("baseline", neutralPreEditMode: true);
         public static void CaptureAfterFromCommandLine() => CaptureAll("after", neutralPreEditMode: false);
 
+        public static void CaptureModularYunyinFromCommandLine()
+        {
+            string outDir = Path.GetFullPath(Path.Combine(Application.dataPath, "../.codex-artifacts/modular-yunyin"));
+            Directory.CreateDirectory(outDir);
+            CaptureMapView("modular", "yunyin-estate", "spring", 64f, new Vector3(108f, 0f, 67.25f), 1920, 1080,
+                Path.Combine(outDir, "yunyin_spring_full.png"), includeCast: false, neutralPreEditMode: false);
+            CaptureMapView("modular", "yunyin-estate", "mid-autumn", 64f, new Vector3(108f, 0f, 67.25f), 1920, 1080,
+                Path.Combine(outDir, "yunyin_midautumn_full.png"), includeCast: false, neutralPreEditMode: false);
+            CaptureMapView("modular", "yunyin-estate", "spring", 22f, null, 1920, 1080,
+                Path.Combine(outDir, "yunyin_spring_closeup_cast.png"), includeCast: true, neutralPreEditMode: false);
+            Debug.Log("[SceneBenchmarkCapture] Saved modular yunyin-estate captures to " + outDir);
+        }
+
         public static void CaptureBeforeAndAfterFromCommandLine()
         {
             CaptureAll("baseline", neutralPreEditMode: true);

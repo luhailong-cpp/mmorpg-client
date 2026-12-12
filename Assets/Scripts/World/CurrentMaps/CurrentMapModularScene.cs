@@ -1,0 +1,337 @@
+using System;
+using System.Collections.Generic;
+using MmorpgClient.World.Tianyong;
+using UnityEngine;
+
+namespace MmorpgClient.World.CurrentMaps
+{
+    using Object = UnityEngine.Object;
+    using Vector3 = UnityEngine.Vector3;
+
+    /// <summary>
+    /// 路线 A 共享组件库模块化高清场景运行时：
+    /// 当 Resources/World/ModularMaps/Scenes/{mapKey}/modular-scene.json 存在时自动接管地表与透明组件层：
+    /// 1. 4 层无缝 1024x1024 共享地表（8m 平铺 = 全局恒定 128 PPU、零拼缝、WorldRect 全域无缝延展零黑边、含实时水波）；
+    /// 2. 独立透明建筑/植被/码头/船只/摆件全部复用 Shared 贴图库，按脚底 SpriteSortPoint.Pivot 与主角（-z*10）真遮挡；
+    /// 3. 春节/中秋装饰层原地显隐切换，不重画整张地图。
+    /// </summary>
+    [DisallowMultipleComponent]
+    public sealed class CurrentMapModularScene : MonoBehaviour
+    {
+        public const string SharedResourcePrefix = "World/ModularMaps/Shared/";
+        public const string ScenesResourcePrefix = "World/ModularMaps/Scenes/";
+        public const string ModularRootName = "[ModularScene]";
+        public const string TerrainShaderResourcePath = "World/Shaders/CurrentMapModularTerrain";
+        public const string TerrainShaderName = "World/CurrentMapModularTerrain";
+
+        private const float TerrainHeightY = -0.044f;
+        private const float ShadowHeightY = -0.041f;
+        private const float DecalHeightY = -0.036f;
+        private const float LowPropHeightY = -0.026f;
+        private const float PropHeightY = 0.0f;
+
+        [Serializable]
+        private sealed class ModularSceneDoc
+        {
+            public int schemaVersion;
+            public string mapKey;
+            public uint sceneId;
+            public string name;
+            public RectDoc worldRect;
+            public TerrainDoc terrain;
+            public PropSpecDoc[] props;
+            public PlacementDoc[] placements;
+        }
+
+        [Serializable]
+        private sealed class RectDoc { public float x, y, width, height; }
+
+        [Serializable]
+        private sealed class TerrainDoc
+        {
+            public string splatMap;
+            public float repeatMeters;
+            public string plaza;
+            public string path;
+            public string grass;
+            public string water;
+        }
+
+        [Serializable]
+        private sealed class PropSpecDoc
+        {
+            public string id;
+            public string texture;
+            public float[] pivotNorm;
+            public float worldHeightM;
+            public float worldWidthM;
+            public string occlusionClass;
+            public string festivalLayer;
+            public bool castShadow = true;
+        }
+
+        [Serializable]
+        private sealed class PlacementDoc
+        {
+            public string prop;
+            public float x;
+            public float z;
+            public float scale;
+            public bool flipX;
+            public string layer;
+        }
+
+        private static Texture2D _sharedShadowTex;
+        private static Sprite _sharedShadowSprite;
+
+        private readonly List<GameObject> _springObjects = new();
+        private readonly List<GameObject> _midAutumnObjects = new();
+        private readonly List<Sprite> _ownedSprites = new();
+        private readonly List<Material> _ownedMaterials = new();
+
+        public string ActiveAppearance { get; private set; } = "spring";
+        public int SpawnedPropCount { get; private set; }
+
+        public static CurrentMapModularScene TryAttach(GameObject mapRoot, TianyongMapInstance instance, CurrentMapDefinition definition)
+        {
+            if (mapRoot == null || definition == null || string.IsNullOrEmpty(definition.Key)) return null;
+            string sceneFolder = ScenesResourcePrefix + definition.Key + "/";
+            var jsonAsset = Resources.Load<TextAsset>(sceneFolder + "modular-scene");
+            if (jsonAsset == null) return null;
+
+            ModularSceneDoc doc;
+            try { doc = JsonUtility.FromJson<ModularSceneDoc>(jsonAsset.text); }
+            catch (Exception error)
+            {
+                Debug.LogError($"[CurrentMapModular] {definition.Key} 清单解析失败，回退常规底图：{error.Message}");
+                return null;
+            }
+            if (doc == null || doc.terrain == null || doc.props == null || doc.placements == null) return null;
+
+            var comp = mapRoot.GetComponent<CurrentMapModularScene>();
+            if (comp == null) comp = mapRoot.AddComponent<CurrentMapModularScene>();
+            if (!comp.Build(mapRoot, sceneFolder, doc, definition))
+            {
+                DestroyOwned(comp);
+                return null;
+            }
+            return comp;
+        }
+
+        private static Texture2D LoadModularTexture(string sceneFolder, string path)
+        {
+            if (string.IsNullOrEmpty(path)) return null;
+            return Resources.Load<Texture2D>(sceneFolder + path)
+                ?? Resources.Load<Texture2D>(SharedResourcePrefix + path);
+        }
+
+        private bool Build(GameObject mapRoot, string sceneFolder, ModularSceneDoc doc, CurrentMapDefinition definition)
+        {
+            var shader = Resources.Load<Shader>(TerrainShaderResourcePath) ?? Shader.Find(TerrainShaderName);
+            if (shader == null || !shader.isSupported)
+            {
+                Debug.LogWarning("[CurrentMapModular] 缺少 CurrentMapModularTerrain 着色器，回退常规底图。");
+                return false;
+            }
+
+            var splat = LoadModularTexture(sceneFolder, doc.terrain.splatMap);
+            var layerR = LoadModularTexture(sceneFolder, doc.terrain.plaza);
+            var layerG = LoadModularTexture(sceneFolder, doc.terrain.path);
+            var layerB = LoadModularTexture(sceneFolder, doc.terrain.grass);
+            var layerA = LoadModularTexture(sceneFolder, doc.terrain.water);
+            if (splat == null || layerR == null || layerG == null || layerB == null || layerA == null)
+            {
+                Debug.LogWarning($"[CurrentMapModular] {definition.Key} 缺少无缝地表贴图，回退常规底图。");
+                return false;
+            }
+
+            // 隐藏旧平面底图并停用旧分片流式加载，彻底零重绘冗余
+            var legacyGround = mapRoot.transform.Find(CurrentMapBuilder.GroundName);
+            if (legacyGround != null) legacyGround.gameObject.SetActive(false);
+            var legacyStreaming = mapRoot.GetComponent<CurrentMapTileStreaming>();
+            if (legacyStreaming != null)
+            {
+                legacyStreaming.ReleaseAll();
+                legacyStreaming.enabled = false;
+            }
+
+            Rect worldRect = definition.WorldRect;
+            Rect effRect = definition.EffectiveWorldRect.width > 0f && definition.EffectiveWorldRect.height > 0f
+                ? definition.EffectiveWorldRect
+                : worldRect;
+            if (worldRect.width <= 0f || worldRect.height <= 0f) worldRect = effRect;
+
+            float srcX = doc.worldRect != null ? doc.worldRect.x : 0f;
+            float srcY = doc.worldRect != null ? doc.worldRect.y : 0f;
+            float srcW = doc.worldRect != null && doc.worldRect.width > 0f ? doc.worldRect.width : effRect.width;
+            float srcH = doc.worldRect != null && doc.worldRect.height > 0f ? doc.worldRect.height : effRect.height;
+            float repeatM = doc.terrain.repeatMeters > 0.1f ? doc.terrain.repeatMeters : 8f;
+
+            // 单一顶层容器，保持 mapRoot 子节点结构整洁
+            var modularRoot = new GameObject(ModularRootName);
+            modularRoot.transform.SetParent(mapRoot.transform, false);
+
+            // 1. 铺设覆盖完整 WorldRect 的 4 层无缝 128 PPU 地表（EffectiveWorldRect 外自动延展草/海，零黑边）
+            var terrainGo = GameObject.CreatePrimitive(PrimitiveType.Quad);
+            terrainGo.name = "CurrentMapModularTerrain";
+            terrainGo.transform.SetParent(modularRoot.transform, false);
+            terrainGo.transform.localPosition = new Vector3(worldRect.center.x, TerrainHeightY, worldRect.center.y);
+            terrainGo.transform.localRotation = Quaternion.Euler(90f, 0f, 0f);
+            terrainGo.transform.localScale = new Vector3(worldRect.width, worldRect.height, 1f);
+            var col = terrainGo.GetComponent<Collider>();
+            if (col != null) DestroyOwned(col);
+
+            var terrainMat = new Material(shader) { name = "CurrentMapModularTerrain:" + definition.Key };
+            terrainMat.SetTexture("_SplatMap", splat);
+            terrainMat.SetTexture("_PlazaTex", layerR);
+            terrainMat.SetTexture("_PathTex", layerG);
+            terrainMat.SetTexture("_GrassTex", layerB);
+            terrainMat.SetTexture("_WaterTex", layerA);
+            terrainMat.SetVector("_TileScale", new Vector4(worldRect.width / repeatM, worldRect.height / repeatM, 0f, 0f));
+            terrainMat.SetVector("_SplatUvTransform", new Vector4(
+                worldRect.width / effRect.width,
+                worldRect.height / effRect.height,
+                (worldRect.xMin - effRect.xMin) / effRect.width,
+                (worldRect.yMin - effRect.yMin) / effRect.height));
+            _ownedMaterials.Add(terrainMat);
+
+            var mr = terrainGo.GetComponent<MeshRenderer>();
+            mr.sharedMaterial = terrainMat;
+            mr.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+            mr.receiveShadows = false;
+
+            // 2. 构建每个独立透明 Prop 的底边锚点 Sprite 缓存
+            var spriteMap = new Dictionary<string, (Sprite sprite, PropSpecDoc spec)>(StringComparer.Ordinal);
+            foreach (var spec in doc.props)
+            {
+                if (spec == null || string.IsNullOrEmpty(spec.id)) continue;
+                var tex = LoadModularTexture(sceneFolder, spec.texture);
+                if (tex == null) continue;
+                float px = spec.pivotNorm != null && spec.pivotNorm.Length >= 2 ? spec.pivotNorm[0] : 0.5f;
+                float py = spec.pivotNorm != null && spec.pivotNorm.Length >= 2 ? spec.pivotNorm[1] : 0.02f;
+                float ppu = spec.worldHeightM > 0.01f ? tex.height / spec.worldHeightM : 64f;
+                var sprite = Sprite.Create(tex, new Rect(0f, 0f, tex.width, tex.height), new Vector2(px, py), ppu, 0, SpriteMeshType.FullRect);
+                sprite.name = spec.id;
+                _ownedSprites.Add(sprite);
+                spriteMap[spec.id] = (sprite, spec);
+            }
+
+            // 3. 批量生成带接触投影、与主角（-z*10）同轨真遮挡的透明建筑/植被/船只/双节 Prop
+            var propsRoot = new GameObject("[ModularProps]");
+            propsRoot.transform.SetParent(modularRoot.transform, false);
+            var shadowSprite = EnsureSharedShadowSprite();
+            float scaleRatio = effRect.height / srcH;
+            int minMapOrder = Mathf.RoundToInt(-worldRect.yMax * 10f);
+
+            SpawnedPropCount = 0;
+            for (int i = 0; i < doc.placements.Length; i++)
+            {
+                var pl = doc.placements[i];
+                if (pl == null || !spriteMap.TryGetValue(pl.prop, out var entry)) continue;
+
+                float wx = effRect.xMin + ((pl.x - srcX) / srcW) * effRect.width;
+                float wz = effRect.yMin + ((pl.z - srcY) / srcH) * effRect.height;
+                float s = (pl.scale > 0.01f ? pl.scale : 1f) * scaleRatio;
+
+                var go = new GameObject($"Prop_{i:00}_{pl.prop}");
+                go.transform.SetParent(propsRoot.transform, false);
+                bool isDecal = string.Equals(entry.spec.occlusionClass, "decal", StringComparison.OrdinalIgnoreCase);
+                bool isLow = string.Equals(entry.spec.occlusionClass, "low", StringComparison.OrdinalIgnoreCase);
+                float posY = isDecal ? DecalHeightY : isLow ? LowPropHeightY : PropHeightY;
+                go.transform.localPosition = new Vector3(wx, posY, wz);
+                go.transform.localRotation = Quaternion.Euler(90f, 0f, 0f);
+                go.transform.localScale = new Vector3(s, s, 1f);
+
+                var sr = go.AddComponent<SpriteRenderer>();
+                sr.sprite = entry.sprite;
+                sr.flipX = pl.flipX;
+                sr.spriteSortPoint = SpriteSortPoint.Pivot;
+                // 与 QdaoBoySpriteAnimator.WorldSortingOrder（俯视相机 -z*10）严格同轨，保证主角与建筑按脚底 Z 真遮挡
+                sr.sortingOrder = isDecal
+                    ? (minMapOrder - 600)
+                    : isLow
+                        ? (minMapOrder - 200)
+                        : Mathf.RoundToInt(-wz * 10f);
+
+                // 柔和冷青接触投影（贴花不投射投影；其余始终位于桥面、建筑与主角下方）
+                if (!isDecal && entry.spec.castShadow && shadowSprite != null)
+                {
+                    var sh = new GameObject("ContactShadow");
+                    sh.transform.SetParent(go.transform, false);
+                    sh.transform.localPosition = new Vector3(0.45f, -0.25f, -(ShadowHeightY - posY));
+                    sh.transform.localRotation = Quaternion.identity;
+                    float sw = Math.Max(1.5f, entry.spec.worldWidthM * 0.72f);
+                    sh.transform.localScale = new Vector3(sw, sw * 0.28f, 1f);
+                    var shSr = sh.AddComponent<SpriteRenderer>();
+                    shSr.sprite = shadowSprite;
+                    shSr.color = new Color(0.10f, 0.20f, 0.22f, 0.34f);
+                    shSr.sortingOrder = minMapOrder - 500;
+                }
+
+                if (string.Equals(pl.layer, "spring", StringComparison.OrdinalIgnoreCase))
+                    _springObjects.Add(go);
+                else if (string.Equals(pl.layer, "mid-autumn", StringComparison.OrdinalIgnoreCase))
+                    _midAutumnObjects.Add(go);
+                SpawnedPropCount++;
+            }
+
+            SetAppearance(definition.Appearance);
+            return true;
+        }
+
+        public void SetAppearance(string appearance)
+        {
+            bool isMidAutumn = string.Equals(appearance, "mid-autumn", StringComparison.OrdinalIgnoreCase);
+            ActiveAppearance = isMidAutumn ? "mid-autumn" : "spring";
+            for (int i = 0; i < _springObjects.Count; i++)
+                if (_springObjects[i] != null) _springObjects[i].SetActive(!isMidAutumn);
+            for (int i = 0; i < _midAutumnObjects.Count; i++)
+                if (_midAutumnObjects[i] != null) _midAutumnObjects[i].SetActive(isMidAutumn);
+        }
+
+        private static Sprite EnsureSharedShadowSprite()
+        {
+            if (_sharedShadowSprite != null) return _sharedShadowSprite;
+            const int size = 64;
+            _sharedShadowTex = new Texture2D(size, size, TextureFormat.RGBA32, false)
+            {
+                name = "ModularContactShadowTex",
+                wrapMode = TextureWrapMode.Clamp,
+                filterMode = FilterMode.Bilinear,
+            };
+            var pixels = new Color32[size * size];
+            for (int y = 0; y < size; y++)
+            {
+                float dy = (y + 0.5f) / size * 2f - 1f;
+                for (int x = 0; x < size; x++)
+                {
+                    float dx = (x + 0.5f) / size * 2f - 1f;
+                    float d = Mathf.Sqrt(dx * dx + dy * dy);
+                    float a = Mathf.Clamp01(1f - Mathf.SmoothStep(0.25f, 1.0f, d));
+                    pixels[y * size + x] = new Color32(255, 255, 255, (byte)Mathf.RoundToInt(a * 255f));
+                }
+            }
+            _sharedShadowTex.SetPixels32(pixels);
+            _sharedShadowTex.Apply(false, true);
+            _sharedShadowSprite = Sprite.Create(_sharedShadowTex, new Rect(0f, 0f, size, size), new Vector2(0.5f, 0.5f), size);
+            return _sharedShadowSprite;
+        }
+
+        private void OnDestroy()
+        {
+            foreach (var sp in _ownedSprites) DestroyOwned(sp);
+            foreach (var mat in _ownedMaterials) DestroyOwned(mat);
+            _ownedSprites.Clear();
+            _ownedMaterials.Clear();
+            _springObjects.Clear();
+            _midAutumnObjects.Clear();
+        }
+
+        private static void DestroyOwned(Object value)
+        {
+            if (value == null) return;
+            if (Application.isPlaying) Destroy(value);
+            else DestroyImmediate(value);
+        }
+    }
+}

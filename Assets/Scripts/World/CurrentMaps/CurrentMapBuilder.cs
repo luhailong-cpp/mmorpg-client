@@ -56,6 +56,7 @@ namespace MmorpgClient.World.CurrentMaps
                 renderer.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
                 renderer.receiveShadows = false;
                 instance.ConfigureCurrentMapTiles(definition);
+                CurrentMapModularScene.TryAttach(root, instance, definition);
                 instance.SetOcclusion(MapOcclusionRenderer.TryAttachFromResources(root, definition.ResourceFolder, definition.WorldRect));
                 CurrentMapAtmosphere.Attach(root, instance, definition);
                 return instance;

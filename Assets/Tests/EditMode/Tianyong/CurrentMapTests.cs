@@ -1129,7 +1129,8 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
             {
                 map = CurrentMapBuilder.Build(parent.transform, definition);
                 Assert.That(map.Navigation.IsWalkable(definition.Spawn), Is.True);
-                Assert.That(map.Root.transform.childCount, Is.EqualTo(2));
+                var hasModular = map.Root.GetComponent<CurrentMapModularScene>() != null;
+                Assert.That(map.Root.transform.childCount, Is.EqualTo(hasModular ? 3 : 2));
                 var ground = map.Root.transform.Find(CurrentMapBuilder.GroundName);
                 Assert.That(ground.GetComponent<MeshRenderer>().sharedMaterial.mainTexture, Is.SameAs(texture));
                 Assert.That(ground.GetComponent<MeshRenderer>().sharedMaterial.renderQueue,
