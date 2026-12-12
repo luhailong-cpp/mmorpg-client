@@ -49,6 +49,7 @@ namespace MmorpgClient.World.CurrentMaps
         [Serializable]
         private sealed class TerrainDoc
         {
+            public string plate;
             public string splatMap;
             public float repeatMeters;
             public string plaza;
@@ -77,8 +78,14 @@ namespace MmorpgClient.World.CurrentMaps
             public float x;
             public float z;
             public float scale;
+            public float rotateDeg;
             public bool flipX;
             public string layer;
+            public float shadowRx;
+            public float shadowRy;
+            public float shadowDx;
+            public float shadowDy;
+            public float shadowOpacity;
         }
 
         private static Texture2D _sharedShadowTex;
@@ -127,22 +134,39 @@ namespace MmorpgClient.World.CurrentMaps
 
         private bool Build(GameObject mapRoot, string sceneFolder, ModularSceneDoc doc, CurrentMapDefinition definition)
         {
-            var shader = Resources.Load<Shader>(TerrainShaderResourcePath) ?? Shader.Find(TerrainShaderName);
-            if (shader == null || !shader.isSupported)
-            {
-                Debug.LogWarning("[CurrentMapModular] 缺少 CurrentMapModularTerrain 着色器，回退常规底图。");
-                return false;
-            }
+            bool usePlate = !string.IsNullOrEmpty(doc.terrain.plate);
+            Texture2D plateTex = null;
+            Shader shader = null;
+            Texture2D splat = null, layerR = null, layerG = null, layerB = null, layerA = null;
 
-            var splat = LoadModularTexture(sceneFolder, doc.terrain.splatMap);
-            var layerR = LoadModularTexture(sceneFolder, doc.terrain.plaza);
-            var layerG = LoadModularTexture(sceneFolder, doc.terrain.path);
-            var layerB = LoadModularTexture(sceneFolder, doc.terrain.grass);
-            var layerA = LoadModularTexture(sceneFolder, doc.terrain.water);
-            if (splat == null || layerR == null || layerG == null || layerB == null || layerA == null)
+            if (usePlate)
             {
-                Debug.LogWarning($"[CurrentMapModular] {definition.Key} 缺少无缝地表贴图，回退常规底图。");
-                return false;
+                plateTex = LoadModularTexture(sceneFolder, doc.terrain.plate);
+                if (plateTex == null)
+                {
+                    Debug.LogWarning($"[CurrentMapModular] {definition.Key} 缺少 HD-2D 手绘地形底盘：{doc.terrain.plate}，回退常规底图。");
+                    return false;
+                }
+            }
+            else
+            {
+                shader = Resources.Load<Shader>(TerrainShaderResourcePath) ?? Shader.Find(TerrainShaderName);
+                if (shader == null || !shader.isSupported)
+                {
+                    Debug.LogWarning("[CurrentMapModular] 缺少 CurrentMapModularTerrain 着色器，回退常规底图。");
+                    return false;
+                }
+
+                splat = LoadModularTexture(sceneFolder, doc.terrain.splatMap);
+                layerR = LoadModularTexture(sceneFolder, doc.terrain.plaza);
+                layerG = LoadModularTexture(sceneFolder, doc.terrain.path);
+                layerB = LoadModularTexture(sceneFolder, doc.terrain.grass);
+                layerA = LoadModularTexture(sceneFolder, doc.terrain.water);
+                if (splat == null || layerR == null || layerG == null || layerB == null || layerA == null)
+                {
+                    Debug.LogWarning($"[CurrentMapModular] {definition.Key} 缺少无缝地表贴图，回退常规底图。");
+                    return false;
+                }
             }
 
             // 隐藏旧平面底图并停用旧分片流式加载，彻底零重绘冗余
@@ -171,28 +195,41 @@ namespace MmorpgClient.World.CurrentMaps
             var modularRoot = new GameObject(ModularRootName);
             modularRoot.transform.SetParent(mapRoot.transform, false);
 
-            // 1. 铺设覆盖完整 WorldRect 的 4 层无缝 128 PPU 地表（EffectiveWorldRect 外自动延展草/海，零黑边）
+            // 1. 铺设地表（支持 HD-2D 有机手绘透明底盘，或 4 层无缝 128 PPU 地表）
             var terrainGo = GameObject.CreatePrimitive(PrimitiveType.Quad);
             terrainGo.name = "CurrentMapModularTerrain";
             terrainGo.transform.SetParent(modularRoot.transform, false);
-            terrainGo.transform.localPosition = new Vector3(worldRect.center.x, TerrainHeightY, worldRect.center.y);
+            Rect terrainRect = usePlate ? effRect : worldRect;
+            terrainGo.transform.localPosition = new Vector3(terrainRect.center.x, TerrainHeightY, terrainRect.center.y);
             terrainGo.transform.localRotation = Quaternion.Euler(90f, 0f, 0f);
-            terrainGo.transform.localScale = new Vector3(worldRect.width, worldRect.height, 1f);
+            terrainGo.transform.localScale = new Vector3(terrainRect.width, terrainRect.height, 1f);
             var col = terrainGo.GetComponent<Collider>();
             if (col != null) DestroyOwned(col);
 
-            var terrainMat = new Material(shader) { name = "CurrentMapModularTerrain:" + definition.Key };
-            terrainMat.SetTexture("_SplatMap", splat);
-            terrainMat.SetTexture("_PlazaTex", layerR);
-            terrainMat.SetTexture("_PathTex", layerG);
-            terrainMat.SetTexture("_GrassTex", layerB);
-            terrainMat.SetTexture("_WaterTex", layerA);
-            terrainMat.SetVector("_TileScale", new Vector4(worldRect.width / repeatM, worldRect.height / repeatM, 0f, 0f));
-            terrainMat.SetVector("_SplatUvTransform", new Vector4(
-                worldRect.width / effRect.width,
-                worldRect.height / effRect.height,
-                (worldRect.xMin - effRect.xMin) / effRect.width,
-                (worldRect.yMin - effRect.yMin) / effRect.height));
+            Material terrainMat;
+            if (usePlate)
+            {
+                terrainMat = CurrentMapSurfaceMaterial.Create(
+                    "CurrentMapHd2dPlate:" + definition.Key,
+                    plateTex,
+                    true,
+                    (int)UnityEngine.Rendering.RenderQueue.Geometry);
+            }
+            else
+            {
+                terrainMat = new Material(shader) { name = "CurrentMapModularTerrain:" + definition.Key };
+                terrainMat.SetTexture("_SplatMap", splat);
+                terrainMat.SetTexture("_PlazaTex", layerR);
+                terrainMat.SetTexture("_PathTex", layerG);
+                terrainMat.SetTexture("_GrassTex", layerB);
+                terrainMat.SetTexture("_WaterTex", layerA);
+                terrainMat.SetVector("_TileScale", new Vector4(worldRect.width / repeatM, worldRect.height / repeatM, 0f, 0f));
+                terrainMat.SetVector("_SplatUvTransform", new Vector4(
+                    worldRect.width / effRect.width,
+                    worldRect.height / effRect.height,
+                    (worldRect.xMin - effRect.xMin) / effRect.width,
+                    (worldRect.yMin - effRect.yMin) / effRect.height));
+            }
             _ownedMaterials.Add(terrainMat);
 
             var mr = terrainGo.GetComponent<MeshRenderer>();
@@ -231,7 +268,8 @@ namespace MmorpgClient.World.CurrentMaps
 
                 float wx = effRect.xMin + ((pl.x - srcX) / srcW) * effRect.width;
                 float wz = effRect.yMin + ((pl.z - srcY) / srcH) * effRect.height;
-                float s = (pl.scale > 0.01f ? pl.scale : 1f) * scaleRatio;
+                float plScale = pl.scale > 0.01f ? pl.scale : 1f;
+                float s = plScale * scaleRatio;
 
                 var go = new GameObject($"Prop_{i:00}_{pl.prop}");
                 go.transform.SetParent(propsRoot.transform, false);
@@ -239,7 +277,7 @@ namespace MmorpgClient.World.CurrentMaps
                 bool isLow = string.Equals(entry.spec.occlusionClass, "low", StringComparison.OrdinalIgnoreCase);
                 float posY = isDecal ? DecalHeightY : isLow ? LowPropHeightY : PropHeightY;
                 go.transform.localPosition = new Vector3(wx, posY, wz);
-                go.transform.localRotation = Quaternion.Euler(90f, 0f, 0f);
+                go.transform.localRotation = Quaternion.Euler(90f, -pl.rotateDeg, 0f);
                 go.transform.localScale = new Vector3(s, s, 1f);
 
                 var sr = go.AddComponent<SpriteRenderer>();
@@ -258,13 +296,18 @@ namespace MmorpgClient.World.CurrentMaps
                 {
                     var sh = new GameObject("ContactShadow");
                     sh.transform.SetParent(go.transform, false);
-                    sh.transform.localPosition = new Vector3(0.45f, -0.25f, -(ShadowHeightY - posY));
+                    bool customSh = pl.shadowRx > 0.01f && pl.shadowRy > 0.01f;
+                    sh.transform.localPosition = customSh
+                        ? new Vector3(pl.shadowDx / plScale, -pl.shadowDy / plScale, -(ShadowHeightY - posY))
+                        : new Vector3(0.45f, -0.25f, -(ShadowHeightY - posY));
                     sh.transform.localRotation = Quaternion.identity;
-                    float sw = Math.Max(1.5f, entry.spec.worldWidthM * 0.72f);
-                    sh.transform.localScale = new Vector3(sw, sw * 0.28f, 1f);
+                    float shW = customSh ? (pl.shadowRx * 2f / plScale) : Math.Max(1.5f, entry.spec.worldWidthM * 0.72f);
+                    float shH = customSh ? (pl.shadowRy * 2f / plScale) : (shW * 0.28f);
+                    sh.transform.localScale = new Vector3(shW, shH, 1f);
                     var shSr = sh.AddComponent<SpriteRenderer>();
                     shSr.sprite = shadowSprite;
-                    shSr.color = new Color(0.10f, 0.20f, 0.22f, 0.34f);
+                    float op = pl.shadowOpacity > 0.01f ? pl.shadowOpacity : 0.34f;
+                    shSr.color = new Color(0.10f, 0.20f, 0.22f, op);
                     shSr.sortingOrder = minMapOrder - 500;
                 }
 

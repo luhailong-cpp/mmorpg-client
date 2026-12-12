@@ -50,7 +50,8 @@ namespace MmorpgClient.Editor.CurrentMaps
                 return;
             }
 
-            if (assetPath.IndexOf("/props/", StringComparison.OrdinalIgnoreCase) >= 0)
+            if (assetPath.IndexOf("/props/", StringComparison.OrdinalIgnoreCase) >= 0
+                || assetPath.IndexOf("/plates/", StringComparison.OrdinalIgnoreCase) >= 0)
             {
                 importer.textureType = TextureImporterType.Default;
                 importer.sRGBTexture = true;

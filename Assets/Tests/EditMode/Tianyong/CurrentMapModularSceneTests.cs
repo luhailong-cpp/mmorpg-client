@@ -10,7 +10,7 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
 
     public sealed class CurrentMapModularSceneTests
     {
-        [TestCase("yunyin-estate", 35)]
+        [TestCase("yunyin-estate", 20)]
         public void ModularMapAttachesSharedTerrainSortedPropsAndSwapsFestivals(string mapKey, int minProps)
         {
             var definition = CurrentMapCatalog.Find(mapKey)?.ForAppearance("spring");
@@ -34,19 +34,26 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
                 var legacyStreaming = map.Root.GetComponent<CurrentMapTileStreaming>();
                 Assert.That(legacyStreaming == null || !legacyStreaming.enabled, Is.True);
 
-                // 4 层无缝地表材质与贴图校验（含 WorldRect 全域延展防黑边）
+                // 地表材质与贴图校验（支持 HD-2D 手绘底盘与 4 层无缝 SplatMap 两种模式）
                 var modularRoot = map.Root.transform.Find(CurrentMapModularScene.ModularRootName);
                 Assert.That(modularRoot, Is.Not.Null);
                 var terrain = modularRoot.Find("CurrentMapModularTerrain");
                 Assert.That(terrain, Is.Not.Null);
                 var terrainMat = terrain.GetComponent<MeshRenderer>().sharedMaterial;
                 Assert.That(terrainMat, Is.Not.Null);
-                Assert.That(terrainMat.shader.name, Is.EqualTo(CurrentMapModularScene.TerrainShaderName));
-                Assert.That(terrainMat.GetTexture("_SplatMap"), Is.Not.Null);
-                Assert.That(terrainMat.GetTexture("_PlazaTex"), Is.Not.Null);
-                Assert.That(terrainMat.GetTexture("_PathTex"), Is.Not.Null);
-                Assert.That(terrainMat.GetTexture("_GrassTex"), Is.Not.Null);
-                Assert.That(terrainMat.GetTexture("_WaterTex"), Is.Not.Null);
+                Assert.That(terrainMat.shader.name, Is.Not.EqualTo("Sprites/Default"));
+                if (terrainMat.shader.name == CurrentMapModularScene.TerrainShaderName)
+                {
+                    Assert.That(terrainMat.GetTexture("_SplatMap"), Is.Not.Null);
+                    Assert.That(terrainMat.GetTexture("_PlazaTex"), Is.Not.Null);
+                    Assert.That(terrainMat.GetTexture("_PathTex"), Is.Not.Null);
+                    Assert.That(terrainMat.GetTexture("_GrassTex"), Is.Not.Null);
+                    Assert.That(terrainMat.GetTexture("_WaterTex"), Is.Not.Null);
+                }
+                else
+                {
+                    Assert.That(terrainMat.mainTexture, Is.Not.Null);
+                }
 
                 // 脚底 Pivot、Z 排序（-z*10 同轨）及低层桥/码头与接触投影高度校验
                 var propsRoot = modularRoot.Find("[ModularProps]");
