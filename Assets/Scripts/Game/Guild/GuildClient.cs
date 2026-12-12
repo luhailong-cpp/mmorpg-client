@@ -510,7 +510,7 @@ namespace MmorpgClient.Game.Guild
             {
                 // 买断没扣成:帮会快照(已解锁位图 / 佩戴款)一点没变,重拉 GuildInfo 只看得到徽记还锁着、看不出这一笔已经了结,
                 // 还会用"帮会信息已更新"盖掉这句 —— 所以不排重拉,只明说。也不借 _pendingNotice:那是被请离 / 解散的专用位。
-                Status = "帮会徽记买断未成交，灵石未扣除，可重新买断。";
+                Status = UiText.Get(UiTextIds.GAME_GUILD_0327);
                 Changed?.Invoke();
                 return;
             }

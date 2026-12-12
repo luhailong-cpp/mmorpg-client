@@ -2,6 +2,7 @@ using System.Linq;
 using System.Reflection;
 using Loginpb;
 using MmorpgClient.Game;
+using MmorpgClient.Table;
 using MmorpgClient.UI;
 using MmorpgClient.UI.Ugui.Attribute;
 using NUnit.Framework;
@@ -17,6 +18,12 @@ namespace MmorpgClient.Tests.EditMode.Battle
     /// </summary>
     public sealed class AttributePanelDisplayTests
     {
+        // 服务端只发配置表行 ID；测试要的展示文字写进客户端配置表，每个用例结束还原。
+        private static readonly TableRowOverlay TableText = new TableRowOverlay();
+
+        [TearDown]
+        public void RestoreTableText() => TableText.Restore();
+
         private GameObject _uiRoot;
         private AttributePanel _panel;
         private AttributeUiRoot _owner;
@@ -90,10 +97,10 @@ namespace MmorpgClient.Tests.EditMode.Battle
         {
             var panel = MakePanel();
             // 故意乱序:显示顺序只看 sort,不看下标。
-            panel.Combat.Add(new CombatAttributeInfo { CombatId = 15, Name = "抗物理", Value = 4, Percent = true, Sort = 260 });
-            panel.Combat.Add(new CombatAttributeInfo { CombatId = 1, Name = "物理必杀率", Value = 8, Percent = true, Sort = 120 });
-            panel.Combat.Add(new CombatAttributeInfo { CombatId = 6, Name = "所有技能上升", Value = 5, Sort = 170 });
-            panel.Combat.Add(new CombatAttributeInfo { CombatId = 3, Name = "", Value = 0, Percent = true, Sort = 140 });
+            panel.Combat.Add(TableText.Describe(new CombatAttributeInfo { AttributeId = 9010u, CombatId = 15, Value = 4, Percent = true, Sort = 260 }, new EquipAttributeTable { Id = 9010u, Name = "抗物理" }));
+            panel.Combat.Add(TableText.Describe(new CombatAttributeInfo { AttributeId = 9009u, CombatId = 1, Value = 8, Percent = true, Sort = 120 }, new EquipAttributeTable { Id = 9009u, Name = "物理必杀率" }));
+            panel.Combat.Add(TableText.Describe(new CombatAttributeInfo { AttributeId = 9008u, CombatId = 6, Value = 5, Sort = 170 }, new EquipAttributeTable { Id = 9008u, Name = "所有技能上升" }));
+            panel.Combat.Add(new CombatAttributeInfo { CombatId = 3, Value = 0, Percent = true, Sort = 140 });
             _panel.ApplyPanel(panel);
 
             Assert.That(Find<Button>("CombatTabPlate").gameObject.activeSelf, Is.True, "服务器下发了战斗属性才有这个页签");
@@ -124,7 +131,7 @@ namespace MmorpgClient.Tests.EditMode.Battle
             Assert.That(Find<RectTransform>("AllocationPage").gameObject.activeSelf, Is.True);
 
             var withCombat = MakePanel();
-            withCombat.Combat.Add(new CombatAttributeInfo { CombatId = 1, Name = "物理必杀率", Value = 8, Percent = true, Sort = 120 });
+            withCombat.Combat.Add(TableText.Describe(new CombatAttributeInfo { AttributeId = 9007u, CombatId = 1, Value = 8, Percent = true, Sort = 120 }, new EquipAttributeTable { Id = 9007u, Name = "物理必杀率" }));
             _panel.ApplyPanel(withCombat);
             Find<Button>("CombatTabPlate").onClick.Invoke();
             Assert.That(CombatTexts("CombatName_").Length, Is.EqualTo(1));
@@ -142,10 +149,10 @@ namespace MmorpgClient.Tests.EditMode.Battle
         {
             var panel = MakePanel();
             for (uint i = 0; i < 24; i++)
-                panel.Combat.Add(new CombatAttributeInfo
+                panel.Combat.Add(TableText.Describe(new CombatAttributeInfo
                 {
-                    CombatId = i + 1, Name = $"<b>属性{i}</b>", Value = i, Sort = 1,
-                });
+                    AttributeId = 9100u + i, CombatId = i + 1, Value = i, Sort = 1,
+                }, new EquipAttributeTable { Id = 9100u + i, Name = $"<b>属性{i}</b>" }));
             _panel.ApplyPanel(panel);
             Find<Button>("CombatTabPlate").onClick.Invoke();
             var scroll = Find<ScrollRect>("CombatViewport");
@@ -162,7 +169,7 @@ namespace MmorpgClient.Tests.EditMode.Battle
         public void ResetSessionRemovesPreviousEquipmentBonusCombatRowsAndPendingPoints()
         {
             var panel = MakePanel();
-            panel.Combat.Add(new CombatAttributeInfo { CombatId = 1, Name = "物理必杀率", Value = 8, Percent = true });
+            panel.Combat.Add(TableText.Describe(new CombatAttributeInfo { AttributeId = 9005u, CombatId = 1, Value = 8, Percent = true }, new EquipAttributeTable { Id = 9005u, Name = "物理必杀率" }));
             _panel.ApplyPanel(panel);
             Find<Button>("Row0PlusPlate").onClick.Invoke();
             Find<Button>("CombatTabPlate").onClick.Invoke();
@@ -189,7 +196,7 @@ namespace MmorpgClient.Tests.EditMode.Battle
         public void EquipmentEntryRemainsAvailableAcrossAllCharacterPages()
         {
             var panel = MakePanel();
-            panel.Combat.Add(new CombatAttributeInfo { CombatId = 1, Name = "物理必杀率", Value = 8 });
+            panel.Combat.Add(TableText.Describe(new CombatAttributeInfo { AttributeId = 9004u, CombatId = 1, Value = 8 }, new EquipAttributeTable { Id = 9004u, Name = "物理必杀率" }));
             _panel.ApplyPanel(panel);
             var equipment = Find<Button>("EquipmentEntryPlate");
             foreach (var tab in new[] { "AttributeTabPlate", "AllocationTabPlate", "CombatTabPlate" })
@@ -322,18 +329,18 @@ namespace MmorpgClient.Tests.EditMode.Battle
         {
             var panel = new AttributePanelInfo { ActiveSchemeId = 1, MaxSchemes = 3, Level = 80 };
             panel.Schemes.Add(new AttributeSchemeInfo { SchemeId = 1, Name = "方案一" });
-            panel.Pools.Add(new AttributePoolInfo
+            panel.Pools.Add(TableText.Describe(new AttributePoolInfo
             {
-                PoolId = 1, Name = "属性点", Total = 320, Remaining = 10, Unlocked = true, DimensionCap = 300,
-            });
-            panel.Dimensions.Add(new AttributeDimensionInfo
+                PoolId = 1, Total = 320, Remaining = 10, Unlocked = true, DimensionCap = 300,
+            }, new AttributePoolTable { Id = 1, Name = "属性点" }));
+            panel.Dimensions.Add(TableText.Describe(new AttributeDimensionInfo
             {
-                DimensionId = 101, PoolId = 1, Name = "体质", Allocated = 60, Value = 170, Cap = 300, Sort = 0, Bonus = 15,
-            });
-            panel.Dimensions.Add(new AttributeDimensionInfo
+                DimensionId = 101, PoolId = 1, Allocated = 60, Value = 170, Cap = 300, Sort = 0, Bonus = 15,
+            }, new AttributeDimensionTable { Id = 101, Name = "体质" }));
+            panel.Dimensions.Add(TableText.Describe(new AttributeDimensionInfo
             {
-                DimensionId = 102, PoolId = 1, Name = "灵力", Allocated = 60, Value = 135, Cap = 300, Sort = 1,
-            });
+                DimensionId = 102, PoolId = 1, Allocated = 60, Value = 135, Cap = 300, Sort = 1,
+            }, new AttributeDimensionTable { Id = 102, Name = "灵力" }));
             panel.Derived = new DerivedAttributeInfo
             {
                 Health = 5800, MaxHealth = 5800, Mana = 2300, MaxMana = 2300,

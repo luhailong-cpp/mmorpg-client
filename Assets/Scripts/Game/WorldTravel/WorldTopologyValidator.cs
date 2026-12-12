@@ -26,7 +26,7 @@ namespace MmorpgClient.Game.WorldTravel
             var issues = new List<TopologyValidationIssue>();
             if (graph == null)
             {
-                issues.Add(new TopologyValidationIssue("V1_NULL_GRAPH", 0u, 0u, "传送门图为空。"));
+                issues.Add(new TopologyValidationIssue("V1_NULL_GRAPH", 0u, 0u, "Portal graph is null."));
                 return issues;
             }
 
@@ -50,23 +50,23 @@ namespace MmorpgClient.Game.WorldTravel
                 var p = graph.AllPortals[i];
                 if (p.PortalId == 0u)
                 {
-                    issues.Add(new TopologyValidationIssue("V1_ZERO_PORTAL_ID", p.FromSceneId, 0u, "存在 portalId 为 0 的传送门。"));
+                    issues.Add(new TopologyValidationIssue("V1_ZERO_PORTAL_ID", p.FromSceneId, 0u, "A portal has portalId 0."));
                     continue;
                 }
                 if (!seenPortalIds.Add(p.PortalId))
-                    issues.Add(new TopologyValidationIssue("V1_DUPLICATE_PORTAL_ID", p.FromSceneId, p.PortalId, "存在重复 portalId。"));
+                    issues.Add(new TopologyValidationIssue("V1_DUPLICATE_PORTAL_ID", p.FromSceneId, p.PortalId, "Duplicate portalId."));
                 if (p.FromSceneId == 0u || p.ToSceneId == 0u)
-                    issues.Add(new TopologyValidationIssue("V1_INVALID_SCENE_REF", p.FromSceneId, p.PortalId, "传送门源或目标 sceneId 非法。"));
+                    issues.Add(new TopologyValidationIssue("V1_INVALID_SCENE_REF", p.FromSceneId, p.PortalId, "Portal source or target sceneId is invalid."));
                 if (p.FromSceneId == p.ToSceneId && p.FromSceneId != 0u)
-                    issues.Add(new TopologyValidationIssue("V1_SELF_LOOP", p.FromSceneId, p.PortalId, "传送门源图与目标图相同。"));
+                    issues.Add(new TopologyValidationIssue("V1_SELF_LOOP", p.FromSceneId, p.PortalId, "Portal source and target scenes are the same."));
                 if (p.TriggerRadiusMeters <= 0f || float.IsNaN(p.TriggerRadiusMeters) || float.IsInfinity(p.TriggerRadiusMeters))
-                    issues.Add(new TopologyValidationIssue("V1_INVALID_RADIUS", p.FromSceneId, p.PortalId, "触发半径必须为有限正数。"));
+                    issues.Add(new TopologyValidationIssue("V1_INVALID_RADIUS", p.FromSceneId, p.PortalId, "Trigger radius must be a positive finite number."));
                 if (requiredSet.Count > 0)
                 {
                     if (!requiredSet.Contains(p.FromSceneId))
-                        issues.Add(new TopologyValidationIssue("V1_UNKNOWN_FROM_SCENE", p.FromSceneId, p.PortalId, "源地图不在目录中。"));
+                        issues.Add(new TopologyValidationIssue("V1_UNKNOWN_FROM_SCENE", p.FromSceneId, p.PortalId, "Source scene is not in the catalog."));
                     if (!requiredSet.Contains(p.ToSceneId))
-                        issues.Add(new TopologyValidationIssue("V1_UNKNOWN_TO_SCENE", p.ToSceneId, p.PortalId, "目标地图不在目录中。"));
+                        issues.Add(new TopologyValidationIssue("V1_UNKNOWN_TO_SCENE", p.ToSceneId, p.PortalId, "Target scene is not in the catalog."));
                 }
 
                 if (!enabledOnly || p.Enabled)
@@ -79,7 +79,7 @@ namespace MmorpgClient.Game.WorldTravel
             foreach (uint sid in requiredSet)
             {
                 if (!hops.ContainsKey(sid))
-                    issues.Add(new TopologyValidationIssue("V2_UNREACHABLE_ISLAND", sid, 0u, $"从主城({graph.MainCitySceneId})无法经传送门到达地图 {sid}。"));
+                    issues.Add(new TopologyValidationIssue("V2_UNREACHABLE_ISLAND", sid, 0u, $"Scene {sid} is unreachable through portals from main city {graph.MainCitySceneId}."));
             }
 
             // V3: Tarjan 强连通分量 (防黑洞图：进得去走不回主城)
@@ -98,7 +98,7 @@ namespace MmorpgClient.Game.WorldTravel
                 foreach (uint sid in requiredSet)
                 {
                     if (mainScc == null || !mainScc.Contains(sid))
-                        issues.Add(new TopologyValidationIssue("V3_NOT_STRONGLY_CONNECTED", sid, 0u, $"地图 {sid} 不在主城强连通分量内（存在黑洞/单向回城断裂）。"));
+                        issues.Add(new TopologyValidationIssue("V3_NOT_STRONGLY_CONNECTED", sid, 0u, $"Scene {sid} is outside the main city's strongly connected component (black hole or one-way return path)."));
                 }
             }
 
@@ -110,20 +110,20 @@ namespace MmorpgClient.Game.WorldTravel
                 {
                     if (!graph.TryGetPortal(p.PairPortalId, out var pair))
                     {
-                        issues.Add(new TopologyValidationIssue("V4_MISSING_PAIR", p.FromSceneId, p.PortalId, $"返程传送门 {p.PairPortalId} 不存在。"));
+                        issues.Add(new TopologyValidationIssue("V4_MISSING_PAIR", p.FromSceneId, p.PortalId, $"Return portal {p.PairPortalId} does not exist."));
                     }
                     else if (pair.FromSceneId != p.ToSceneId || pair.ToSceneId != p.FromSceneId || pair.PairPortalId != p.PortalId)
                     {
-                        issues.Add(new TopologyValidationIssue("V4_ASYMMETRIC_PAIR", p.FromSceneId, p.PortalId, $"返程传送门 {p.PairPortalId} 未与 {p.PortalId} 对称互指。"));
+                        issues.Add(new TopologyValidationIssue("V4_ASYMMETRIC_PAIR", p.FromSceneId, p.PortalId, $"Return portal {p.PairPortalId} does not point back to portal {p.PortalId}."));
                     }
                 }
 
                 if (isWalkableInMainComponent != null)
                 {
                     if (!isWalkableInMainComponent(p.FromSceneId, p.FromUnityX, p.FromUnityZ))
-                        issues.Add(new TopologyValidationIssue("V5_EXIT_NOT_WALKABLE", p.FromSceneId, p.PortalId, $"出口坐标 ({p.FromUnityX:F2},{p.FromUnityZ:F2}) 不在主连通可行走域。"));
+                        issues.Add(new TopologyValidationIssue("V5_EXIT_NOT_WALKABLE", p.FromSceneId, p.PortalId, $"Exit ({p.FromUnityX:F2},{p.FromUnityZ:F2}) is outside the main walkable component."));
                     if (!isWalkableInMainComponent(p.ToSceneId, p.ToLandingUnityX, p.ToLandingUnityZ))
-                        issues.Add(new TopologyValidationIssue("V5_LANDING_NOT_WALKABLE", p.ToSceneId, p.PortalId, $"落点坐标 ({p.ToLandingUnityX:F2},{p.ToLandingUnityZ:F2}) 不在目标图主连通可行走域。"));
+                        issues.Add(new TopologyValidationIssue("V5_LANDING_NOT_WALKABLE", p.ToSceneId, p.PortalId, $"Landing ({p.ToLandingUnityX:F2},{p.ToLandingUnityZ:F2}) is outside the main walkable component of the target scene."));
                 }
 
                 var targetExits = graph.GetOutgoingPortals(p.ToSceneId);
@@ -141,7 +141,7 @@ namespace MmorpgClient.Game.WorldTravel
                             "V6_PINGPONG_LANDING",
                             p.ToSceneId,
                             p.PortalId,
-                            $"落点距目标图出口 {other.PortalId} 仅 {dist:F2}m，小于安全防乒乓阈值 {minRequired:F2}m。"));
+                            $"Landing is only {dist:F2}m from target scene exit {other.PortalId}, below the anti-ping-pong threshold {minRequired:F2}m."));
                     }
                 }
             }

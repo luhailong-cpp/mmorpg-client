@@ -13,8 +13,6 @@ Assets/Resources/World/CurrentMaps20261009/**/walkmask.txt -text
 /Assets/Resources/World/QdaoMaps20261102/**/*.meta -text whitespace=cr-at-eol
 /Assets/Resources/World/QdaoMaps20261102.meta -text whitespace=cr-at-eol
 /Docs/VerificationEvidence/yuexi-bay-preview-20261115/*.json -text whitespace=cr-at-eol
-/Docs/VerificationEvidence/bajing-body-20261114/**/*.json -text whitespace=cr-at-eol
-/Docs/VerificationEvidence/bajing-body-20261114/server-handoff/*.obj -text
 /Docs/VerificationEvidence/qinglan-20261127-v002/**/*.json -text
 /Docs/VerificationEvidence/waterwheel-hd8-20261128/**/*.json -text
 /Docs/VerificationEvidence/canglan-harbor-20261128-v001/**/*.json -text
@@ -27,7 +25,6 @@ Assets/Resources/World/CurrentMaps20261009/**/walkmask.txt -text
 /Docs/VerificationEvidence/tingzhu-village-20261128-v001/**/*.json -text
 /Docs/VerificationEvidence/yunyin-estate-20261128-v001/**/*.json -text
 /Docs/VerificationEvidence/pc08000-taiji-hd4x-20261202/**/*.json -text
-/Docs/VerificationEvidence/bajing-continuous-20261127-v001/**/*.json -text
 /Docs/VerificationEvidence/xuanyuan-tomb-f3-hd4x-20261202-v004/**/*.json -text
 /Docs/VerificationEvidence/wuming-town-1to1-20261204/**/*.json -text
 /Docs/VerificationEvidence/yuexi-hd8x-20261128-v001/**/*.json -text

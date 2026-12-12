@@ -8,6 +8,7 @@ using MmorpgClient.Game.Battle;
 using MmorpgClient.Game.PlayerFeatures;
 using MmorpgClient.Net;
 using MmorpgClient.Net.Generated;
+using MmorpgClient.Table;
 using MmorpgClient.UI.Ugui;
 using MmorpgClient.UI.Ugui.Gameplay;
 using MmorpgClient.UI.Ugui.Tweening;
@@ -21,6 +22,9 @@ using UnityEngine.UI;
 /// <summary>真实强化界面的离线编辑器核验：只用内存假传输，不创建游戏连接或登录会话。</summary>
 public static class EquipmentForgeUiVerification
 {
+    // 服务端只发配置表行 ID；样例文字写进客户端配置表。验收在独立的编辑器进程里跑，跑完即退出，不还原。
+    private static readonly TableRowOverlay TableText = new TableRowOverlay();
+
     public static string OutputDirectory = System.IO.Path.GetFullPath(System.IO.Path.Combine(Application.dataPath,
         "../Docs/Verification/forge-ui-qa-20261016/screenshots"));
     private const ulong SwordId = 5001;
@@ -297,24 +301,23 @@ public static class EquipmentForgeUiVerification
 
     private static BagItemInfo Weapon(uint level = 4, uint failLoss = 0)
     {
-        var weapon = new BagItemInfo
+        var weapon = TableText.Describe(new BagItemInfo
         {
-            ItemId = SwordId, ConfigId = 1105, Count = 1, MaxStack = 1, EquipKind = 11, EquipLevel = 80,
-            Name = "惊雷剑", IconKey = "UI/Ugui/EquipmentV1/icon_sword", Description = "离线界面核验样例",
+            ItemId = SwordId, ConfigId = 1105, Count = 1, MaxStack = 1, EquipKind = 11, EquipLevel = 80, IconKey = "UI/Ugui/EquipmentV1/icon_sword",
             EnhanceLevel = level, EnhanceMaxLevel = 12,
-            EnhanceNext = new EquipEnhancePreview
+            EnhanceNext = TableText.Describe(new EquipEnhancePreview
             {
                 NextLevel = level + 1, SuccessRate = failLoss == 0 ? 9000u : 5500u,
                 CostGold = 16000, FailLevelLoss = failLoss,
-                MaterialConfigId = StoneId, MaterialName = "强化石", MaterialCount = 3,
-            },
-        };
-        weapon.BaseAttrs.Add(new EquipAttrLineInfo
-        { AttrId = 1, Name = "伤害", Value = 1620 + level * 20, EnhanceNextValue = 1640 + level * 20 });
-        weapon.BaseAttrs.Add(new EquipAttrLineInfo
-        { AttrId = 2, Name = "准确", Seq = 1, Value = 880 + level * 10, EnhanceNextValue = 890 + level * 10 });
-        weapon.GemSockets.Add(new EquipGemSocketInfo { Socket = 0, GemType = 1, Name = "攻击孔" });
-        weapon.GemSockets.Add(new EquipGemSocketInfo { Socket = 1, GemType = 0, Name = "通用孔" });
+                MaterialConfigId = StoneId, MaterialCount = 3,
+            }, new ItemTable { Id = StoneId, Name = "强化石" }),
+        }, new ItemTable { Id = 1105, Name = "惊雷剑", Description = "离线界面核验样例" });
+        weapon.BaseAttrs.Add(TableText.Describe(new EquipAttrLineInfo
+        { AttrId = 1, Value = 1620 + level * 20, EnhanceNextValue = 1640 + level * 20 }, new EquipAttributeTable { Id = 1, Name = "伤害" }));
+        weapon.BaseAttrs.Add(TableText.Describe(new EquipAttrLineInfo
+        { AttrId = 2, Seq = 1, Value = 880 + level * 10, EnhanceNextValue = 890 + level * 10 }, new EquipAttributeTable { Id = 2, Name = "准确" }));
+        weapon.GemSockets.Add(TableText.Describe(new EquipGemSocketInfo { SocketConfigId = 9002u, Socket = 0, GemType = 1 }, new EquipGemSocketTable { Id = 9002u, Name = "攻击孔" }));
+        weapon.GemSockets.Add(TableText.Describe(new EquipGemSocketInfo { SocketConfigId = 9001u, Socket = 1, GemType = 0 }, new EquipGemSocketTable { Id = 9001u, Name = "通用孔" }));
         return weapon;
     }
 
@@ -322,9 +325,9 @@ public static class EquipmentForgeUiVerification
     {
         var socket = weapon.GemSockets.Single(item => item.Socket == 0);
         socket.GemConfigId = AttackGemId;
-        socket.GemName = "攻击宝石·一级";
+        TableText.Add(new ItemTable { Id = AttackGemId, Name = "攻击宝石·一级" });
         socket.GemIconKey = "gem_2101";
-        socket.Attr = new EquipAttrLineInfo { AttrId = 1, Name = "伤害", Value = 30 };
+        socket.Attr = TableText.Describe(new EquipAttrLineInfo { AttrId = 1, Value = 30 }, new EquipAttributeTable { Id = 1, Name = "伤害" });
         return weapon;
     }
 
@@ -333,8 +336,8 @@ public static class EquipmentForgeUiVerification
         var bag = new BagInfo { Layout = new BagLayoutInfo { BagType = 0, Capacity = 56, CanSort = true }, Currency = new CurrencyComp() };
         bag.Currency.Values.Add(new ulong[] { gold, 280, 1680 });
         bag.Items.Add(weapon);
-        if (stoneCount > 0) bag.Items.Add(new BagItemInfo
-        { ItemId = 6001, ConfigId = StoneId, Count = stoneCount, MaxStack = 999, Name = "强化石" });
+        if (stoneCount > 0) bag.Items.Add(TableText.Describe(new BagItemInfo
+        { ItemId = 6001, ConfigId = StoneId, Count = stoneCount, MaxStack = 999 }, new ItemTable { Id = StoneId, Name = "强化石" }));
         if (attackGemCount > 0) bag.Items.Add(Gem(6002, AttackGemId, attackGemCount, 1, "攻击宝石·一级", 30));
         bag.Items.Add(Gem(6003, 2102, 2, 1, "攻击宝石·二级", 48));
         bag.Items.Add(Gem(6004, 2201, 2, 2, "防御宝石·一级", 25));
@@ -344,17 +347,17 @@ public static class EquipmentForgeUiVerification
     }
 
     private static BagItemInfo Gem(ulong id, uint config, uint count, uint type, string name, ulong value)
-        => new BagItemInfo
+        => TableText.Describe(new BagItemInfo
         {
-            ItemId = id, ConfigId = config, Count = count, MaxStack = 999, GemType = type, Name = name,
+            ItemId = id, ConfigId = config, Count = count, MaxStack = 999, GemType = type,
             IconKey = "gem_" + config,
-            GemAttr = new EquipAttrLineInfo { AttrId = type, Name = type == 1 ? "伤害" : "防御", Value = value },
-        };
+            GemAttr = TableText.Describe(new EquipAttrLineInfo { AttrId = type, Value = value }, new EquipAttributeTable { Id = type, Name = type == 1 ? "伤害" : "防御" }),
+        }, new ItemTable { Id = config, Name = name });
 
     private static BagInfo EquipmentFixture()
     {
         var equipment = new BagInfo { Layout = new BagLayoutInfo { BagType = 2, Capacity = 7 } };
-        equipment.Layout.EquipSlots.Add(new EquipSlotInfo { Slot = 3, EquipKind = 11, Name = "武器" });
+        equipment.Layout.EquipSlots.Add(TableText.Describe(new EquipSlotInfo { Slot = 3, EquipKind = 11 }, new EquipSlotTable { Id = 3, Name = "武器" }));
         var worn = WithAttackGem(Weapon(level: 3));
         worn.ItemId = 7001;
         equipment.Items.Add(worn);

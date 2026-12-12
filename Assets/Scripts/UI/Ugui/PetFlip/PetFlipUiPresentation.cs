@@ -329,7 +329,7 @@ namespace MmorpgClient.UI.Ugui.PetFlip
         {
             int cardCount = PetFlipConstants.GetCardCount(difficulty);
             if (slotIndex < 0 || slotIndex >= cardCount)
-                throw new ArgumentOutOfRangeException(nameof(slotIndex), slotIndex, $"槽位索引必须在 0..{cardCount - 1} 之间。");
+                throw new ArgumentOutOfRangeException(nameof(slotIndex), slotIndex, $"Slot index must be within 0..{cardCount - 1}.");
 
             if (difficulty == PetFlipDifficulty.Advanced16)
             {

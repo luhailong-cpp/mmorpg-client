@@ -25,14 +25,14 @@ namespace MmorpgClient.World.CurrentMaps
             catch (Exception error)
             {
                 _catalogRead = true;
-                Debug.LogError("[CurrentMap] 拒绝无效正式交付catalog，保留现有注册：" + error.Message);
+                Debug.LogError("[CurrentMap] Rejected an invalid formal delivery catalog; keeping the existing registrations: " + error.Message);
             }
         }
 
         public static void ApplyDeliveries(MapDeliveryCatalog catalog)
         {
             catalog?.Validate();
-            if (catalog == null) throw new InvalidOperationException("地图正式交付catalog为空。");
+            if (catalog == null) throw new InvalidOperationException("Formal map delivery catalog is empty.");
             var next = new List<CurrentMapDefinition>(catalog.maps.Length);
             foreach (var delivery in catalog.maps)
                 next.Add(new CurrentMapDefinition(delivery.Snapshot(), delivery.DefaultAppearance));
@@ -74,7 +74,7 @@ namespace MmorpgClient.World.CurrentMaps
         internal CurrentMapDefinition(MapDeliveryRegistration delivery, string appearance)
         {
             _delivery = delivery ?? throw new ArgumentNullException(nameof(delivery));
-            _appearance = delivery.Find(appearance) ?? throw new InvalidOperationException("未交付的地图外观：" + appearance);
+            _appearance = delivery.Find(appearance) ?? throw new InvalidOperationException("Map appearance has not been delivered: " + appearance);
             Key = delivery.key; Name = delivery.name; SceneConfigId = delivery.sceneId;
         }
         public string Key { get; }
@@ -112,9 +112,9 @@ namespace MmorpgClient.World.CurrentMaps
         public Texture2D LoadTexture()
         {
             var texture = Resources.Load<Texture2D>(TexturePath);
-            if (texture == null) throw new InvalidOperationException($"当前地图原图缺失：{TexturePath}");
+            if (texture == null) throw new InvalidOperationException($"Current map source image is missing: {TexturePath}");
             if (texture.width != Data.LayoutWidth || texture.height != Data.LayoutHeight)
-                throw new InvalidOperationException($"地图底图尺寸错误：{TexturePath}，要求{Data.LayoutWidth}×{Data.LayoutHeight}。");
+                throw new InvalidOperationException($"Map base image has the wrong size: {TexturePath}; expected {Data.LayoutWidth}x{Data.LayoutHeight}.");
             return texture;
         }
 
@@ -124,23 +124,23 @@ namespace MmorpgClient.World.CurrentMaps
             {
                 if (_data != null) return _data;
                 var source = Resources.Load<TextAsset>(SourcePath);
-                if (source == null) throw new InvalidOperationException($"当前地图来源清单缺失：{SourcePath}");
+                if (source == null) throw new InvalidOperationException($"Current map source manifest is missing: {SourcePath}");
                 var mask = Resources.Load<TextAsset>(MaskPath);
-                if (mask == null) throw new InvalidOperationException($"当前地图导航缺失：{MaskPath}");
+                if (mask == null) throw new InvalidOperationException($"Current map navigation is missing: {MaskPath}");
                 var loaded = CurrentMapData.Parse(AssetKey, AssetSceneConfigId, source.text, mask.text);
                 if (IsModern && (loaded.SchemaVersion != 2 || loaded.Revision != Revision || loaded.Appearance != Appearance ||
                     loaded.LayoutSha256 != _appearance.layoutSha256))
-                    throw new InvalidOperationException("地图实际source与选定revision/appearance/SHA不一致。");
+                    throw new InvalidOperationException("Actual map source does not match the selected revision/appearance/SHA.");
                 if (IsModern)
                 {
                     var tiles = Resources.Load<TextAsset>(ResourceFolder + "tiles");
-                    if (tiles == null) throw new InvalidOperationException("新地图正式运行分片清单缺失。");
+                    if (tiles == null) throw new InvalidOperationException("Formal runtime tile manifest of the new map is missing.");
                     var manifest = CurrentMapTilesManifest.Parse(AssetKey, source.text, tiles.text, ResourceFolder, Revision, Appearance);
                     if (manifest.worldRect.width > 0f && manifest.columns > 0 && manifest.tilePixels > 0)
                         loaded.SetPixelsPerWorldUnit((float)((double)manifest.columns * manifest.tilePixels / manifest.worldRect.width));
                 }
                 if (!loaded.IsWalkable(loaded.Spawn))
-                    throw new InvalidOperationException($"当前地图出生点不可行走：{Key} {loaded.Spawn}");
+                    throw new InvalidOperationException($"Current map spawn is not walkable: {Key} {loaded.Spawn}");
                 _data = loaded;
                 return _data;
             }
@@ -206,18 +206,18 @@ namespace MmorpgClient.World.CurrentMaps
         public static CurrentMapData Parse(string key, uint sceneId, string sourceJson, string maskBase64)
         {
             if (string.IsNullOrWhiteSpace(sourceJson))
-                throw new InvalidOperationException($"当前地图来源清单为空：{key}");
+                throw new InvalidOperationException($"Current map source manifest is empty: {key}");
             Source source;
             try { source = JsonUtility.FromJson<Source>(sourceJson); }
-            catch (Exception error) { throw new InvalidOperationException($"当前地图来源清单格式错误：{key}", error); }
+            catch (Exception error) { throw new InvalidOperationException($"Current map source manifest is malformed: {key}", error); }
             if (source == null || source.schemaVersion != 2)
-                throw new InvalidOperationException($"当前地图清单版本错误：{key}，要求 schemaVersion 2。");
+                throw new InvalidOperationException($"Current map manifest version mismatch: {key}; schemaVersion 2 is required.");
             if (sceneId == 0 || source.key != key || source.sceneId != sceneId)
-                throw new InvalidOperationException($"当前地图清单身份错误：{key}");
+                throw new InvalidOperationException($"Current map manifest identity mismatch: {key}");
             Rect rect = source.worldRect;
             if (!Finite(rect.x) || !Finite(rect.y) || !Finite(rect.width) || !Finite(rect.height) ||
                 rect.width <= 0 || rect.height <= 0)
-                throw new InvalidOperationException($"当前地图世界范围错误：{key}");
+                throw new InvalidOperationException($"Current map world bounds are invalid: {key}");
             if (source.artStatus != "formal_tiles_overview" || string.IsNullOrWhiteSpace(source.revision) ||
                 !MapDeliveryContract.IsAppearance(source.appearance) || !MapDeliveryContract.IsSha256(source.layoutSha256) ||
                 source.layoutPixels == null || source.layoutPixels.width < 1 || source.layoutPixels.height < 1 ||
@@ -229,22 +229,22 @@ namespace MmorpgClient.World.CurrentMaps
                 source.walkmaskColumns != Mathf.CeilToInt(rect.width / source.cellSize) ||
                 source.walkmaskRows != Mathf.CeilToInt(rect.height / source.cellSize) ||
                 !new MapDeliveryRect { x = rect.x, y = rect.y, width = rect.width, height = rect.height }.Contains(source.effectiveWorldRect))
-                throw new InvalidOperationException($"新地图必须包含正式图块总览、有效范围和同源矩形导航：{key}");
+                throw new InvalidOperationException($"New map must include the formal tile overview, effective bounds and rectangular navigation from the same source: {key}");
             var spawn = source.spawnWorld;
             if (!Finite(spawn.x) || !Finite(spawn.y) || !Finite(spawn.z) || spawn.y != 0f ||
                 spawn.x < rect.xMin || spawn.x >= rect.xMax || spawn.z < rect.yMin || spawn.z >= rect.yMax)
-                throw new InvalidOperationException($"当前地图出生点越界：{key} {spawn}");
+                throw new InvalidOperationException($"Current map spawn is out of bounds: {key} {spawn}");
             byte[] mask;
             try { mask = Convert.FromBase64String(maskBase64?.Trim() ?? ""); }
-            catch (FormatException error) { throw new InvalidOperationException($"当前地图导航不是有效 Base64：{key}", error); }
+            catch (FormatException error) { throw new InvalidOperationException($"Current map navigation is not valid Base64: {key}", error); }
             int bits = source.walkmaskColumns * source.walkmaskRows;
             if (mask.Length != (bits + 7) / 8)
-                throw new InvalidOperationException($"当前地图导航长度错误：{key}，要求 {(bits + 7) / 8} 字节。");
+                throw new InvalidOperationException($"Current map navigation has the wrong length: {key}; expected {(bits + 7) / 8} bytes.");
             if (bits % 8 != 0 && (mask[mask.Length - 1] & ((1 << (8 - bits % 8)) - 1)) != 0)
-                throw new InvalidOperationException($"当前地图导航填充位错误：{key}");
+                throw new InvalidOperationException($"Current map navigation has invalid padding bits: {key}");
             var data = new CurrentMapData(source, mask);
             if (!data.IsWalkable(spawn))
-                throw new InvalidOperationException($"当前地图出生点不可行走：{key} {spawn}");
+                throw new InvalidOperationException($"Current map spawn is not walkable: {key} {spawn}");
             return data;
         }
 

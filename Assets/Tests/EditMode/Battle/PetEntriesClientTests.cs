@@ -3,17 +3,24 @@ using System.Linq;
 using MmorpgClient.Game.Pet;
 using MmorpgClient.Net;
 using NUnit.Framework;
+using MmorpgClient.Table;
 
 namespace MmorpgClient.Tests.EditMode.Battle
 {
  public sealed class PetEntriesClientTests
  {
+     // 服务端只发配置表行 ID；测试要的展示文字写进客户端配置表，每个用例结束还原。
+     private static readonly TableRowOverlay TableText = new TableRowOverlay();
+
+     [TearDown]
+     public void RestoreTableText() => TableText.Restore();
+
   private FakeBattleTransport net;private PetClient client;private bool locked;
   private const ulong PetId=901;
   [SetUp] public void SetUp(){net=new FakeBattleTransport();locked=false;client=new PetClient(net,()=>locked);Publish(Info());}
   private static PetEntriesInfo Info(uint allocated=0,ulong version=1,string request=""){
    var i=new PetEntriesInfo{PetId=PetId,StateVersion=version,ConfigVersion=1,TotalPoints=20,RemainingPoints=20-allocated,Effective=true,LastRequestId=request};
-   i.Entries.Add(new PetEntryInfo{Id=503,Name="治疗效果",Cap=20,Allocated=allocated,PerPointBps=50,EffectiveBps=50*allocated,Category=3});return i;}
+   i.Entries.Add(TableText.Describe(new PetEntryInfo{Id=503,Cap=20,Allocated=allocated,PerPointBps=50,EffectiveBps=50*allocated,Category=3 }, new PetEntryTable { Id = 503, Name = "治疗效果" }));return i;}
   private void Publish(PetEntriesInfo info){var list=new PetListInfo();list.Pets.Add(new PetInfo{PetId=PetId,Entries=info});net.PushNotify(MessageIds.NotifyPetListChanged,new PetListChangedS2C{Pets=list});}
   [Test] public void PreviewNeverCommitsAndOnlyMatchingPetResponseIsAccepted(){
    PetEntriesInfo preview=null;client.PreviewEntries(PetId,1,1,new Dictionary<uint,uint>{{503,4}},(p,e)=>preview=p);

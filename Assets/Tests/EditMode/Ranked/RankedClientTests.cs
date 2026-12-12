@@ -10,11 +10,17 @@ using MmorpgClient.Net;
 using MmorpgClient.Net.Generated;
 using NUnit.Framework;
 using Teampb;
+using MmorpgClient.Table;
 
 namespace MmorpgClient.Tests.EditMode.Ranked
 {
     public sealed class RankedClientTests
     {
+        // 服务端只发配置表行 ID；测试要的展示文字写进客户端配置表，每个用例结束还原。
+        private static readonly TableRowOverlay TableText = new TableRowOverlay();
+
+        [TearDown]
+        public void RestoreTableText() => TableText.Restore();
         private sealed class FakeTransport : IBattleTransport
         {
             public sealed class SentCall
@@ -76,7 +82,7 @@ namespace MmorpgClient.Tests.EditMode.Ranked
             {
                 CurrentSeason = new RankedSeasonInfo
                 {
-                    SeasonId = 1, SeasonKey = "s1", SeasonName = "首测赛季",
+                    SeasonId = 1, SeasonKey = "s1",
                     RankGeneration = 1, RuleVersion = 1, State = RankedSeasonState.Active,
                     BattleConfigId = 5, WaitPromptSeconds = 120,
                 },
@@ -88,8 +94,8 @@ namespace MmorpgClient.Tests.EditMode.Ranked
                 SelectedPresets = new RankedPresetSelection { CharacterPresetId = 101, PetPresetId = 203 },
                 CosmeticLoadout = new RankedCosmeticLoadout { EquippedAvatarPatternCode = "s1_avatar_pattern" },
             };
-            resp.Presets.Add(new RankedPresetView { PresetId = 101, RoleKind = 1, Name = "破阵", Sort = 1 });
-            resp.Presets.Add(new RankedPresetView { PresetId = 203, RoleKind = 2, Name = "护主", Sort = 3 });
+            resp.Presets.Add(new RankedPresetView { PresetId = 101, RoleKind = 1, Sort = 1 });
+            resp.Presets.Add(new RankedPresetView { PresetId = 203, RoleKind = 2, Sort = 3 });
             _net.Calls[0].Reply(resp);
 
             Assert.That(_client.Profile, Is.Not.Null);
@@ -433,7 +439,7 @@ namespace MmorpgClient.Tests.EditMode.Ranked
             // 2. Profile 透传 FeaturedBuilds 与 TopRivals
             var profileResp = new GetRankedProfileResponse
             {
-                CurrentSeason = new RankedSeasonInfo { SeasonId = 1u, SeasonKey = "s1", SeasonName = "第一赛季" },
+                CurrentSeason = new RankedSeasonInfo { SeasonId = 1u, SeasonKey = "s1" },
             };
             profileResp.TopRivals.Add(new RankedRivalrySummary
             {
@@ -491,8 +497,8 @@ namespace MmorpgClient.Tests.EditMode.Ranked
 
             // 4. 抄作业计划：已拥有赛季印 + 拥有未出战宠（选最高等级实例）
             var season = new SeasonStateSnapshot { SeasonId = 1u, Available = true, EquippedSealId = 101u };
-            season.Seals.Add(new SeasonSealOption { SealId = 101u, Name = "破阵印" });
-            season.Seals.Add(new SeasonSealOption { SealId = 102u, Name = "镇魂印" });
+            season.Seals.Add(TableText.Describe(new SeasonSealOption { SealId = 101u }, new SeasonSealTable { Id = 101u, Name = "破阵印" }));
+            season.Seals.Add(TableText.Describe(new SeasonSealOption { SealId = 102u }, new SeasonSealTable { Id = 102u, Name = "镇魂印" }));
             var pets = new PetListInfo { ActivePetId = 5001UL };
             pets.Pets.Add(new PetInfo { PetId = 5001UL, PetTableId = 202u, Level = 40u, Name = "绛铃" });
             pets.Pets.Add(new PetInfo { PetId = 5002UL, PetTableId = 201u, Level = 35u, Name = "绯耳灵甲" });

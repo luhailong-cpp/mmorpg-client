@@ -16,7 +16,7 @@ namespace MmorpgClient.Game.Team
             get => _actionRecovery;
             set {
                 if (ReferenceEquals(_actionRecovery, value)) return;
-                if (_actionRecoveryPlayer != 0) throw new InvalidOperationException("组队恢复存储必须在首次请求前绑定。");
+                if (_actionRecoveryPlayer != 0) throw new InvalidOperationException("Team action recovery store must be bound before the first request.");
                 _actionRecovery = value;
             }
         }
@@ -96,7 +96,7 @@ namespace MmorpgClient.Game.Team
         {
             if (_pendingActionRequest != null) return;
             var field = request.Descriptor.FindFieldByName("request_id");
-            if (field == null) throw new InvalidOperationException("组队协议缺少稳定请求号");
+            if (field == null) throw new InvalidOperationException("Team action request has no request_id field.");
             field.Accessor.SetValue(request, Guid.NewGuid().ToString("D"));
             string raw = "1\n" + ((int)action).ToString(CultureInfo.InvariantCulture) + "\n"
                 + message.ToString(CultureInfo.InvariantCulture) + "\n" + target.ToString(CultureInfo.InvariantCulture)
@@ -188,7 +188,7 @@ namespace MmorpgClient.Game.Team
                 case TeamAction.ConfirmRankedPreset when message == ClientPlayerTeamRpc.ConfirmRankedPresetMessageId: return ConfirmRankedPresetRequest.Parser.ParseFrom(bytes);
                 case TeamAction.SetFormation when message == MessageIds.SetTeamFormation: return SetTeamFormationRequest.Parser.ParseFrom(bytes);
                 case TeamAction.RecallMembers when message == MessageIds.RecallTeamMembers: return RecallTeamMembersRequest.Parser.ParseFrom(bytes);
-                default: throw new InvalidOperationException("未知组队恢复操作");
+                default: throw new InvalidOperationException($"Unknown team recovery action={action} message_id={message}.");
             }
         }
     }

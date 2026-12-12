@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build and verify the 49-map world portal topology, region modules, and pre-baked inner walk distances.
+"""Build and verify the 48-map world portal topology, region modules, and pre-baked inner walk distances.
 
 Reads the client's formal QdaoMaps20261102 catalog and every map's source.json + walkmask.txt,
 places every exit portal on a verified walkable boundary road cell inside the map's spawn connected
@@ -26,7 +26,7 @@ RESOURCES_ROOT = REPO_ROOT / "Assets" / "Resources"
 CATALOG_PATH = RESOURCES_ROOT / "World" / "QdaoMaps20261102" / "catalog.json"
 OUTPUT_PATH = RESOURCES_ROOT / "World" / "QdaoMaps20261102" / "world_portals.json"
 
-# 7 geographic region modules covering all 49 integrated maps (0 omissions, 0 duplicates).
+# 7 geographic region modules covering all 48 integrated maps (0 omissions, 0 duplicates).
 # Each region stores its 2560x1080 World Map anchor coordinate (top-left origin) matching the
 # new 52-map World Map illustration layout.
 REGIONS = [
@@ -46,7 +46,7 @@ REGIONS = [
         "mapX": 2150,
         "mapY": 365,
         "badgeColorHex": "#1E6F8C",
-        "sceneIds": [2, 3, 6, 23, 9000, 11000, 23000, 23007],
+        "sceneIds": [3, 6, 23, 9000, 11000, 23000, 23007],
     },
     {
         "id": "riverlands",
@@ -98,7 +98,6 @@ REGIONS = [
 # Human-friendly display names for maps whose catalog name is a legacy numeric placeholder.
 FRIENDLY_NAMES: Dict[int, str] = {
     1: "归元城",
-    2: "八景岛",
     3: "月汐湾",
     4: "青岚镇",
     6: "沧澜港",
@@ -165,10 +164,9 @@ CONNECTIONS: List[Tuple[int, str, int, str, int]] = [
     (24, "East", 6, "West", 1),
     (14, "Northeast", 6, "South", 1),
     (6, "North", 3, "South", 2),
-    (3, "North", 2, "South", 2),
     (6, "East", 23007, "West", 2),
     (23007, "North", 23, "South", 2),
-    (23, "West", 2, "East", 2),
+    (23, "West", 3, "East", 2),
     (23, "East", 9000, "West", 2),
     (9000, "South", 23000, "North", 2),
     (23000, "West", 11000, "East", 1),
@@ -221,7 +219,7 @@ CONNECTIONS: List[Tuple[int, str, int, str, int]] = [
     (8000, "North", 50001, "West", 4),
     (50001, "East", 41081, "West", 4),
     (41081, "East", 60000, "West", 4),
-    (60000, "South", 2, "North", 4),
+    (60000, "South", 3, "North", 4),
     # Region 7: Ancient Tombs & Dragon Caverns
     (30, "South", 10, "North", 3),
     (10, "South", 11, "North", 3),

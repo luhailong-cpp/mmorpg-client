@@ -6,7 +6,6 @@ using MmorpgClient.Game.Guild;
 using MmorpgClient.Game.Social;
 using MmorpgClient.Game.Team;
 using MmorpgClient.Net;
-using MmorpgClient.Localization;
 
 namespace MmorpgClient.Game.Sync
 {
@@ -202,7 +201,7 @@ namespace MmorpgClient.Game.Sync
         public IDisposable RegisterConsumer(SyncDomain domain, Action<SyncPullTicket> onDirty)
         {
             if (onDirty == null) throw new ArgumentNullException(nameof(onDirty));
-            if (!IsKnown(domain)) throw new ArgumentOutOfRangeException(nameof(domain), domain, "未知的同步域");
+            if (!IsKnown(domain)) throw new ArgumentOutOfRangeException(nameof(domain), domain, "Unknown sync domain.");
             var consumer = new Consumer(this, domain, onDirty);
             if (_disposed)
             {
@@ -260,7 +259,7 @@ namespace MmorpgClient.Game.Sync
             ObserveLanding();
             if (_player == 0) return;
             float now = _clock();
-            if (_awaiting && now >= _deadline) Fail(now, UiText.Get(UiTextIds.GAME_SYNC_0001));
+            if (_awaiting && now >= _deadline) Fail(now, "timed out waiting for the digest push");
             if (!_awaiting && !_hasDigest && now >= _nextAttemptAt) SendRequest(now);
             DeliverDirty();
         }
@@ -328,7 +327,9 @@ namespace MmorpgClient.Game.Sync
                 if (now - _lastSendAt >= StalePushHorizonSeconds) _pushesReceived = _requestsSent;
                 _fullPullRequired = _requestsSent > _pushesReceived;
                 _record = LoadRecord(player);
-                Log(_fullPullRequired ? UiText.Get(UiTextIds.GAME_SYNC_0003) : UiText.Get(UiTextIds.GAME_SYNC_0004));
+                Log(_fullPullRequired
+                    ? "landed: the previous digest request may still answer late; pulling everything this time"
+                    : "landed: requesting digests");
             }
             if (hadState) Changed?.Invoke();
         }
@@ -358,7 +359,7 @@ namespace MmorpgClient.Game.Sync
             ++_failures;
             float backoff = RetryBackoffSeconds[Math.Min(_failures, RetryBackoffSeconds.Length) - 1];
             _nextAttemptAt = now + backoff;
-            Log(UiText.Format(UiTextIds.GAME_SYNC_0005,reason,backoff));
+            Log($"digest request failed ({reason}); retrying in {backoff:0}s");
             // 本次落地还没有任何摘要:先按全量拉处理,不让消费者干等。连到尚未实现摘要的服务端(Java 版待做,设计 §11)
             // 时功能就退化成每次落地全量拉。只在第一次失败时标脏,之后重试再失败不重复通知;重试拿到摘要时按摘要重算。
             if (!_dirtyValid) MarkAllDirty(versionsKnown: false);
@@ -375,7 +376,7 @@ namespace MmorpgClient.Game.Sync
             ++_pushesReceived;
             ObserveLanding();
             if (!_awaiting || !StampIsCurrent()) return;
-            Fail(_clock(), UiText.Format(UiTextIds.GAME_SYNC_0002,tipId));
+            Fail(_clock(), $"request rejected tip={tipId}");
         }
 
         /// <summary>NotifySyncDigest:摘要推送。</summary>
@@ -389,7 +390,7 @@ namespace MmorpgClient.Game.Sync
             if (_player == 0 || _hasDigest || _sentThisLanding == 0
                 || _stampPlayer != _player || !ReferenceEquals(_stampConnection, _connection))
             {
-                Log(UiText.Get(UiTextIds.GAME_SYNC_0006));
+                Log("dropped a digest push that does not belong to this landing request");
                 return;
             }
             SyncDigestS2C digest = null;
@@ -400,7 +401,7 @@ namespace MmorpgClient.Game.Sync
             catch (InvalidProtocolBufferException ex)
             {
                 // 坏包按「摘要不可用」处理(全量拉,只会多拉);推送是至多一次的,异常抛出去会打断收包循环。
-                Log(UiText.Format(UiTextIds.GAME_SYNC_0007,ex.Message));
+                Log($"digest push cannot be parsed; treating digests as unavailable: {ex.Message}");
             }
             _awaiting = false;
             _failures = 0;
@@ -416,7 +417,7 @@ namespace MmorpgClient.Game.Sync
             if (digest == null || digest.Status != SyncDigestStatus.Ok)
             {
                 // 摘要不可用(Redis 不可用 / 命令未发出 / 应答畸形):所有域全量拉,该玩家缓存整份作废(设计 §4.3 第 3 条)。
-                Log(UiText.Get(UiTextIds.GAME_SYNC_0008));
+                Log("digests unavailable; pulling every domain");
                 _record = null;
                 DeleteRecord(_player);
                 MarkAllDirty(versionsKnown: false);
@@ -448,7 +449,7 @@ namespace MmorpgClient.Game.Sync
                     _dirty[domain] = version;
             }
             MarkConsumersPending();
-            Log(fullPull ? UiText.Get(UiTextIds.GAME_SYNC_0009) : UiText.Format(UiTextIds.GAME_SYNC_0010,_dirty.Count));
+            Log(fullPull ? "digests received; pulling every domain" : $"digests received; {_dirty.Count} domain(s) need a pull");
         }
 
         private void MarkAllDirty(bool versionsKnown)
@@ -496,7 +497,7 @@ namespace MmorpgClient.Game.Sync
                 catch (Exception ex)
                 {
                     // 一个消费者出错不影响别的域;脏标保留,下次落地或打开面板再拉。
-                    Log(UiText.Format(UiTextIds.GAME_SYNC_0011,consumer.Domain,ex.Message));
+                    Log($"consumer of domain {consumer.Domain} threw while handling the dirty mark: {ex.Message}");
                 }
             }
         }
@@ -506,21 +507,21 @@ namespace MmorpgClient.Game.Sync
         private SyncDigestRecord LoadRecord(ulong player)
         {
             try { return _store.Load(player); }
-            catch (Exception ex) { Log(UiText.Format(UiTextIds.GAME_SYNC_0012,ex.Message)); return null; }
+            catch (Exception ex) { Log($"failed to read the digest cache; treating it as empty: {ex.Message}"); return null; }
         }
 
         private void SaveRecord()
         {
             if (_record == null || _player == 0) return;
             try { _store.Save(_player, _record); }
-            catch (Exception ex) { Log(UiText.Format(UiTextIds.GAME_SYNC_0013,ex.Message)); }
+            catch (Exception ex) { Log($"failed to write the digest cache: {ex.Message}"); }
         }
 
         private void DeleteRecord(ulong player)
         {
             if (player == 0) return;
             try { _store.Delete(player); }
-            catch (Exception ex) { Log(UiText.Format(UiTextIds.GAME_SYNC_0014,ex.Message)); }
+            catch (Exception ex) { Log($"failed to clear the digest cache: {ex.Message}"); }
         }
 
         private void Log(string message) => _log?.Invoke(message);

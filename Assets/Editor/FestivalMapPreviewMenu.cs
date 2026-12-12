@@ -6,7 +6,6 @@ namespace MmorpgClient.Editor.CurrentMaps
     /// <summary>Open the saved offline scene without changing or starting the live game.</summary>
     public static class FestivalMapPreviewMenu
     {
-        public const string BajingBodyScenePath = "Assets/Scenes/World/BajingBody.unity";
         public const string WaterwheelCourtyardScenePath = "Assets/Scenes/World/WaterwheelCourtyard.unity";
         public const string SummitSnowScenePath = "Assets/Scenes/World/SummitSnow.unity";
         public const string Map08000ScenePath = "Assets/Scenes/World/Map08000.unity";
@@ -56,9 +55,6 @@ namespace MmorpgClient.Editor.CurrentMaps
         public const string Map60000ScenePath = "Assets/Scenes/World/Map60000.unity";
         public const string YuexiBayScenePath = "Assets/Scenes/World/YuexiBayPreview.unity";
         public const string YuexiBayPlayableScenePath = "Assets/Scenes/World/YuexiBay.unity";
-
-        [MenuItem("MMORPG/Maps/八景岛双节本体预览")]
-        public static void OpenBajingBody() => OpenScene(BajingBodyScenePath);
 
         [MenuItem("MMORPG/Maps/水车庭院双节走图")]
         public static void OpenWaterwheelCourtyard() => OpenScene(WaterwheelCourtyardScenePath);
@@ -213,7 +209,6 @@ namespace MmorpgClient.Editor.CurrentMaps
             EditorSceneManager.OpenScene(scene, OpenSceneMode.Single);
         }
 
-        [MenuItem("MMORPG/Maps/八景岛双节本体预览", true)]
         [MenuItem("MMORPG/Maps/水车庭院双节走图", true)]
         [MenuItem("MMORPG/Maps/山顶雪区双节走图", true)]
         [MenuItem("MMORPG/Maps/地图 08000 双节走图", true)]

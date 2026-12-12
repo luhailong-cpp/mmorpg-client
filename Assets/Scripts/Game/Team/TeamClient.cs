@@ -488,7 +488,7 @@ namespace MmorpgClient.Game.Team
             });
         }
         /// <summary>
-        /// 内存里还挂着的开局原件被存储作废后(超过保留期,或角色已换主人)就此放下,这次点击按新请求发:
+        /// 内存里还挂着的开局原件被存储作废后(超过保留期,或角色已换主人)就此放下:再点开战按新请求发,查询没有答复时不再反复查询。
         /// 服务端到期会删掉旧请求号的收据,原件再发过去会被当成新请求重办一次。作废的文件存储自己按不存在处理,不用删。
         /// </summary>
         private void DropRetiredStartIntent()
@@ -550,7 +550,17 @@ namespace MmorpgClient.Game.Team
                 try{ClearStartIntent();}
                 catch(Exception){Status=UiText.Get(UiTextIds.GAME_TEAM_0049);return;}
                 if(announce)Status=view.State==5?UiText.Get(UiTextIds.GAME_TEAM_0048):UiText.Get(UiTextIds.GAME_TEAM_0050);
-            }else{RefreshQueued=true;_readRetryAt=_clock()+ReadRetryDelaySeconds;Status=UiText.Get(UiTextIds.GAME_TEAM_0051);}
+            }else{
+                // 原件已过本机保留期:服务端的收据可能早已清掉,再问也不会有答复。放下它、不再反复查询,之后以队伍状态为准。
+                DropRetiredStartIntent();
+                if (_pendingStart == null)
+                {
+                    // 只收掉「正在查询 / 尚未确认」这两句等待提示;别的提示(比如这次查询的错误)保留。
+                    if (Status == UiText.Get(UiTextIds.GAME_TEAM_0044) || Status == UiText.Get(UiTextIds.GAME_TEAM_0051)) Status = string.Empty;
+                    return;
+                }
+                RefreshQueued=true;_readRetryAt=_clock()+ReadRetryDelaySeconds;Status=UiText.Get(UiTextIds.GAME_TEAM_0051);
+            }
         }
         private void ClearStartIntent(){if(_pendingStart==null)return;MatchRecovery?.Clear(PlayerId,Convert.ToBase64String(_pendingStart.ToByteArray()));_pendingStart=null;_startHadUncertainAttempt=false;_backfillIntentRecoverySupported=false;}
 

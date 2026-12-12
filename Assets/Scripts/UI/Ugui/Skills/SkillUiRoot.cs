@@ -68,7 +68,7 @@ namespace MmorpgClient.UI.Ugui.Skills
                 return new SkillDefinition { id = id, name = row.Name, classId = row.ClassId,
                     type = row.BattleModel == 1 ? (row.AbilityKind == 1 ? "active" : "passive") :
                         (string.IsNullOrEmpty(row.PassiveStat) ? "active" : "passive"),
-                    category = row.Category, actionTags = row.ActionTags, description = row.Description, maxRank = row.MaxRank,
+                    actionTags = row.ActionTags, description = row.Description, maxRank = row.MaxRank,
                     targetTeam = MmorpgClient.Game.Skills.SkillBookMapper.TargetTeamName(row.TargetTeam),
                     allowDeadTarget = row.AllowDeadTarget != 0, maxTargets = row.MaxTargets,
                     manaPercent = row.ManaPercent, cooldownRounds = row.CooldownRounds,

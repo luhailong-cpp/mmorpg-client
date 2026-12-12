@@ -768,10 +768,9 @@ namespace MmorpgClient.UI.Ugui.Skills
                     rankLbl.alignment = TMPro.TextAlignmentOptions.Center;
                 }
 
-                string mName = string.IsNullOrWhiteSpace(stall.MasterName) ? UiText.Format(UiTextIds.UI_SKILLS_0097,stall.MasterPlayerId) : stall.MasterName;
-                string titlePrefix = stall.EquippedCraftTitleId != 0 ? SkillCraftModels.CraftTitleName(stall.EquippedCraftTitleId) + "·" : string.Empty;
+                string masterName = SkillCraftModels.MasterDisplayName(stall.EquippedCraftTitleId, stall.MasterName, stall.MasterPlayerId);
                 string rankPrefix = !string.IsNullOrEmpty(rankTag) ? $"{rankTag} · " : string.Empty;
-                var nameLbl = Label(_body, "HotMasterName_" + stall.HotRank, $"{rankPrefix}{titlePrefix}{mName}",
+                var nameLbl = Label(_body, "HotMasterName_" + stall.HotRank, $"{rankPrefix}{masterName}",
                     cx + 174f, cardY + 28f, 640f, 52f, 36, false, Jade);
                 nameLbl.fontStyle = TMPro.FontStyles.Bold;
 

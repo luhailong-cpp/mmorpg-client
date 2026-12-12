@@ -23,7 +23,7 @@ public static partial class MatchErrorTipReflection {
     byte[] descriptorData = global::System.Convert.FromBase64String(
         string.Concat(
           "Ci5nZW5lcmF0ZWQvY29kZS9wcm90by90aXAvbWF0Y2hfZXJyb3JfdGlwLnBy",
-          "b3RvKqwUCgttYXRjaF9lcnJvchISCg5rTWF0Y2hfZXJyb3JPSxAAEhMKDmtN",
+          "b3RvKs4UCgttYXRjaF9lcnJvchISCg5rTWF0Y2hfZXJyb3JPSxAAEhMKDmtN",
           "YXRjaEluQmF0dGxlEIB9EhgKE2tNYXRjaEFscmVhZHlRdWV1ZWQQgX0SFgoR",
           "a01hdGNoTW9kZU5vdE9wZW4Qgn0SIAoba01hdGNoVGVhbVNpemVOb3RDb25m",
           "aWd1cmVkEIN9EhMKDmtNYXRjaEludGVybmFsEIR9EhkKFGtNYXRjaFRpY2tl",
@@ -81,8 +81,8 @@ public static partial class MatchErrorTipReflection {
           "ZWN0YXRlQ2hhdENvb2xkb3duEMt9Eh8KGmtNYXRjaFNwZWN0YXRlQ2hhdFJv",
           "b21CdXN5EMx9EiYKIWtNYXRjaFNwZWN0YXRlQ2hhdENvbnRlbnRSZWplY3Rl",
           "ZBDNfRInCiJrTWF0Y2hTcGVjdGF0ZUNoYXRDaGVja1VuYXZhaWxhYmxlEM59",
-          "QiQKDmNvbS5nYW1lLnRhYmxlWhJnZW5lcmF0ZWQvcGIvdGFibGViBnByb3Rv",
-          "Mw=="));
+          "EiAKG2tNYXRjaFRvdXJuYW1lbnRMZXZlbFRvb0xvdxDPfUIkCg5jb20uZ2Ft",
+          "ZS50YWJsZVoSZ2VuZXJhdGVkL3BiL3RhYmxlYgZwcm90bzM="));
     descriptor = pbr::FileDescriptor.FromGeneratedCode(descriptorData,
         new pbr::FileDescriptor[] { },
         new pbr::GeneratedClrTypeInfo(new[] {typeof(global::match_error), }, null, null));
@@ -170,6 +170,7 @@ public enum match_error {
   [pbr::OriginalName("kMatchSpectateChatRoomBusy")] KMatchSpectateChatRoomBusy = 16076,
   [pbr::OriginalName("kMatchSpectateChatContentRejected")] KMatchSpectateChatContentRejected = 16077,
   [pbr::OriginalName("kMatchSpectateChatCheckUnavailable")] KMatchSpectateChatCheckUnavailable = 16078,
+  [pbr::OriginalName("kMatchTournamentLevelTooLow")] KMatchTournamentLevelTooLow = 16079,
 }
 
 #endregion

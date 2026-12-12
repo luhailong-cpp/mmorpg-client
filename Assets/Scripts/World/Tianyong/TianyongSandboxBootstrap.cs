@@ -119,15 +119,15 @@ namespace MmorpgClient.World.Tianyong
             {
                 bool allowed = !lockDeliveredMap || mapId == deliveredMapId;
                 if (!allowed || mapId == 0)
-                    throw new System.InvalidOperationException("所选地图不在本场景的预览范围内。");
+                    throw new System.InvalidOperationException("Selected map is outside the preview range of this scene.");
                 var installed = CurrentMapCatalog.Find(mapId);
                 var selected = installed?.ForAppearance(appearance ?? installed.Appearance);
                 if (selected == null || !selected.IsModern)
-                    throw new System.InvalidOperationException("所选地图或外观的正式资源尚未导入。");
+                    throw new System.InvalidOperationException("Formal resources of the selected map or appearance have not been imported.");
                 if (previousDefinition?.ContentIdentity == selected.ContentIdentity) return true;
                 bool sameMap = previousDefinition != null && previousDefinition.SceneConfigId == mapId;
                 if (sameMap && !previousDefinition.SharesNavigationWith(selected))
-                    throw new System.InvalidOperationException("同图外观必须保留相同的导航和有效范围。");
+                    throw new System.InvalidOperationException("An appearance of the same map must keep the same navigation and effective bounds.");
 
                 candidate = CurrentMapBuilder.Build(transform, selected);
                 candidate.Root.SetActive(false);
@@ -195,7 +195,7 @@ namespace MmorpgClient.World.Tianyong
                 restorePlayer?.Invoke();
                 restoreCamera?.Invoke();
                 _deliveryStatus = UiText.Get(UiTextIds.WORLD_TIANYONG_0029) + error.Message;
-                Debug.LogError("[FestivalMapPreview] " + _deliveryStatus);
+                Debug.LogError("[FestivalMapPreview] Map selection failed: " + error.Message);
                 return false;
             }
 

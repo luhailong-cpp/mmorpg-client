@@ -213,7 +213,9 @@ namespace MmorpgClient.Game.Role
         {
             switch (tipId)
             {
-                case (uint)login_error.KLoginDataSerializeFailed:
+                case (uint)login_error.KLoginCreatePlayerBusy:
+                // 读账号目录失败:服务端还没开始建,重试同样安全。
+                case (uint)login_error.KLoginAccountDataLoadFailed:
                 case (uint)login_error.KLoginInProgress:
                 case (uint)login_error.KLoginRedisSetFailed:
                     return UiText.Get(UiTextIds.ROLE_CREATE_RETRY_HINT);

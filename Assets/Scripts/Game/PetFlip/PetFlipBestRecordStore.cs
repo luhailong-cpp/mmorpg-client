@@ -50,7 +50,7 @@ namespace MmorpgClient.Game.PetFlip
                 throw new ArgumentOutOfRangeException(
                     nameof(bestFlipCount),
                     bestFlipCount,
-                    "最佳翻牌次数不能小于 6。");
+                    "Best flip count must be at least 6.");
             }
 
             return FormatVersion + "|" + bestFlipCount.ToString(CultureInfo.InvariantCulture);
@@ -81,7 +81,7 @@ namespace MmorpgClient.Game.PetFlip
         public static string EncodeTable(IReadOnlyDictionary<PetFlipRecordBucketKey, PetFlipStoredBestEntry> records)
         {
             if (records == null || records.Count == 0)
-                throw new ArgumentException("记录表不能为空。", nameof(records));
+                throw new ArgumentException("Record table must not be empty.", nameof(records));
 
             var defaultKey = new PetFlipRecordBucketKey(PetFlipDifficulty.Relaxed12, PetFlipGameMode.Classic);
             if (records.Count == 1 && records.TryGetValue(defaultKey, out PetFlipStoredBestEntry single) && single.DateKey == 0)
@@ -98,7 +98,7 @@ namespace MmorpgClient.Game.PetFlip
                 PetFlipStoredBestEntry entry = records[key];
                 int minFlips = PetFlipConstants.GetMinimumFlips(key.Difficulty);
                 if (entry.BestFlipCount < minFlips)
-                    throw new ArgumentOutOfRangeException(nameof(records), $"桶 ({key.Difficulty},{key.Mode}) 的最佳次数不能小于 {minFlips}。");
+                    throw new ArgumentOutOfRangeException(nameof(records), $"Best flip count of bucket ({key.Difficulty},{key.Mode}) must be at least {minFlips}.");
 
                 if (i > 0) sb.Append(',');
                 sb.Append(((int)key.Difficulty).ToString(CultureInfo.InvariantCulture))

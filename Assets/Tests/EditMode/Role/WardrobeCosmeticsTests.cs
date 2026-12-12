@@ -7,11 +7,18 @@ using MmorpgClient.Game.Jubaozhai;
 using MmorpgClient.Net;
 using NUnit.Framework;
 using Trade;
+using MmorpgClient.Table;
 
 namespace MmorpgClient.Tests.EditMode.Role
 {
     public sealed class WardrobeCosmeticsTests
     {
+        // 服务端只发配置表行 ID；测试要的展示文字写进客户端配置表，每个用例结束还原。
+        private static readonly TableRowOverlay TableText = new TableRowOverlay();
+
+        [TearDown]
+        public void RestoreTableText() => TableText.Restore();
+
         private sealed class FakeTransport : IBattleTransport
         {
             public ulong PlayerId { get; set; } = 91001;
@@ -64,50 +71,42 @@ namespace MmorpgClient.Tests.EditMode.Role
         public void Models_PetRowsEnforceLiveSkuGatingSpeciesFilterAndOwnershipStates()
         {
             var info = new PlayerAppearanceInfo();
-            info.PetCosmetics.Add(new PetCosmeticEntry
+            info.PetCosmetics.Add(TableText.Describe(new PetCosmeticEntry
             {
                 ConfigId = 1,
-                Name = "苍嶂麟·墨玉",
                 VisualArtKey = "07-cangzhanglin",
                 VisualPetTableId = 12,
                 TargetPetTableId = 0,
                 MallSkuId = 0,
-                AcquireHint = "暂未上架",
                 Owned = true,
-            });
-            info.PetCosmetics.Add(new PetCosmeticEntry
+            }, new PetCosmeticTable { Id = 1, Name = "苍嶂麟·墨玉", AcquireHint = "暂未上架" }));
+            info.PetCosmetics.Add(TableText.Describe(new PetCosmeticEntry
             {
                 ConfigId = 2,
-                Name = "绯耳灵·丹霞",
                 VisualArtKey = "14-feierling",
                 VisualPetTableId = 18,
                 TargetPetTableId = 0,
                 MallSkuId = 8801,
-                AcquireHint = "前往官方商城「永久衣柜」获取",
                 Owned = false,
-            });
-            info.PetCosmetics.Add(new PetCosmeticEntry
+            }, new PetCosmeticTable { Id = 2, Name = "绯耳灵·丹霞", AcquireHint = "前往官方商城「永久衣柜」获取" }));
+            info.PetCosmetics.Add(TableText.Describe(new PetCosmeticEntry
             {
                 ConfigId = 3,
-                Name = "月弦师·素月",
                 VisualArtKey = "12-yuexianshi",
                 VisualPetTableId = 16,
                 TargetPetTableId = 0,
                 MallSkuId = 8802,
-                AcquireHint = "暂未上架",
                 Owned = false,
-            });
-            info.PetCosmetics.Add(new PetCosmeticEntry
+            }, new PetCosmeticTable { Id = 3, Name = "月弦师·素月", AcquireHint = "暂未上架" }));
+            info.PetCosmetics.Add(TableText.Describe(new PetCosmeticEntry
             {
                 ConfigId = 4,
-                Name = "绯耳灵专属",
                 VisualArtKey = "14-feierling",
                 VisualPetTableId = 18,
                 TargetPetTableId = 18,
                 MallSkuId = 0,
-                AcquireHint = "仅限绯耳灵",
                 Owned = true,
-            });
+            }, new PetCosmeticTable { Id = 4, Name = "绯耳灵专属", AcquireHint = "仅限绯耳灵" }));
             info.EquippedPetCosmetics.Add(new PetEquippedCosmetic { PetId = 7001, CosmeticId = 1 });
 
             var petA = new WardrobePetTargetOption(7001, 12, 1012, "灵宠甲", "07-cangzhanglin", 1);
@@ -166,25 +165,23 @@ namespace MmorpgClient.Tests.EditMode.Role
             Assert.That(WardrobeCosmeticModels.TryParseTintHex("", out _, out _, out _), Is.False);
 
             var info = new PlayerAppearanceInfo();
-            info.SkillVfxCosmetics.Add(new SkillVfxCosmeticEntry
+            info.SkillVfxCosmetics.Add(TableText.Describe(new SkillVfxCosmeticEntry
             {
                 ConfigId = 1,
                 SkillTableId = 1201,
-                Name = "鎏金符纹",
                 FxId = "xuanfu_luoyao_impact",
                 TintHex = "#FFE28A",
                 Owned = true,
-            });
-            info.SkillVfxCosmetics.Add(new SkillVfxCosmeticEntry
+            }, new SkillVfxCosmeticTable { Id = 1, Name = "鎏金符纹" }));
+            info.SkillVfxCosmetics.Add(TableText.Describe(new SkillVfxCosmeticEntry
             {
                 ConfigId = 2,
                 SkillTableId = 1202,
-                Name = "紫霄惊雷",
                 FxId = "zixiao_leizhen_strike",
                 TintHex = "#D2A8FF",
                 MallSkuId = 9001,
                 Owned = false,
-            });
+            }, new SkillVfxCosmeticTable { Id = 2, Name = "紫霄惊雷" }));
             info.EquippedSkillVfx[1201] = 1;
 
             var allRows = WardrobeCosmeticModels.BuildSkillEffectRows(info, 0u, sku => sku == 9001ul);
@@ -359,42 +356,36 @@ namespace MmorpgClient.Tests.EditMode.Role
         public void Models_VoucherUnlockAndSpiritShopRedirectActionsResolveCorrectly()
         {
             var info = new PlayerAppearanceInfo();
-            info.PetCosmetics.Add(new PetCosmeticEntry
+            info.PetCosmetics.Add(TableText.Describe(new PetCosmeticEntry
             {
                 ConfigId = 1,
-                Name = "苍嶂麟",
                 VisualArtKey = "07-cangzhanglin",
                 Owned = false,
                 CardItemId = 3411,
                 CardItemCount = 1,
                 OwnedCardCount = 1,
                 SpiritShopGoodsId = 303,
-                AcquireHint = "百宝阁购「灵宠幻化符」解锁（120灵石）",
-            });
-            info.PetCosmetics.Add(new PetCosmeticEntry
+            }, new PetCosmeticTable { Id = 1, Name = "苍嶂麟", AcquireHint = "百宝阁购「灵宠幻化符」解锁（120灵石）" }));
+            info.PetCosmetics.Add(TableText.Describe(new PetCosmeticEntry
             {
                 ConfigId = 2,
-                Name = "绯耳灵",
                 VisualArtKey = "14-feierling",
                 Owned = false,
                 CardItemId = 3411,
                 CardItemCount = 1,
                 OwnedCardCount = 0,
                 SpiritShopGoodsId = 303,
-                AcquireHint = "百宝阁购「灵宠幻化符」解锁（120灵石）",
-            });
-            info.PetCosmetics.Add(new PetCosmeticEntry
+            }, new PetCosmeticTable { Id = 2, Name = "绯耳灵", AcquireHint = "百宝阁购「灵宠幻化符」解锁（120灵石）" }));
+            info.PetCosmetics.Add(TableText.Describe(new PetCosmeticEntry
             {
                 ConfigId = 3,
-                Name = "月弦师",
                 VisualArtKey = "12-yuexianshi",
                 Owned = false,
                 CardItemId = 0,
                 CardItemCount = 0,
                 OwnedCardCount = 0,
                 SpiritShopGoodsId = 0,
-                AcquireHint = "赛季荣誉或活动专属解锁",
-            });
+            }, new PetCosmeticTable { Id = 3, Name = "月弦师", AcquireHint = "赛季荣誉或活动专属解锁" }));
 
             var petA = new WardrobePetTargetOption(7001, 12, 1012, "灵宠甲", "07-cangzhanglin", 0);
             var rows = WardrobeCosmeticModels.BuildPetRows(info, petA, _ => false, isSpiritShopSupported: true);

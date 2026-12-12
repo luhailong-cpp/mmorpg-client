@@ -54,7 +54,7 @@ namespace MmorpgClient.UI.Ugui.Pet
             var selectedName=AttributeFidelityLayout.Find(_root,"V10SelectedPetName")?.GetComponent<TMP_Text>();
             if(selectedName==null)selectedName=QdaoUguiFactory.CreateText("V10SelectedPetName",_root,659.2f,194,363.2f,57.6f,"",38.4f,AttributeFidelityLayout.Ink);
             AttributeFidelityLayout.Place(selectedName.rectTransform,659.2f,194,363.2f,57.6f);
-            selectedName.text=selectedPet?.Name??UiText.Get(UiTextIds.UI_PET_0239);AttributeFidelityLayout.Font(selectedName,38.4f,AttributeFidelityLayout.Ink);
+            selectedName.text=selectedPet?.DisplayName??UiText.Get(UiTextIds.UI_PET_0239);AttributeFidelityLayout.Font(selectedName,38.4f,AttributeFidelityLayout.Ink);
             AttributeFidelityLayout.Place(_levelValue.rectTransform,659.2f,258,363.2f,30);AttributeFidelityLayout.Font(_levelValue,19.2f,AttributeFidelityLayout.Value);
             AttributeFidelityLayout.Place(_growthValue.rectTransform,659.2f,298,363.2f,30);AttributeFidelityLayout.Font(_growthValue,19.2f,AttributeFidelityLayout.Muted);
             AttributeFidelityLayout.Rule(_root,"ExactPetDetailRule",524.8f,331.2f,497.6f);

@@ -516,7 +516,7 @@ namespace MmorpgClient.Tests.EditMode.Role
             Assert.That(bossHealLoss.ReasonHeadline, Does.Contain("4200"));
             Assert.That(bossHealLoss.NextMoveTip, Does.Contain("反噬"));
 
-            // 2. 首领试炼失败：双卫同阵护势未破 -> 指向驱散 A34
+            // 2. 首领试炼失败：双卫同阵护势未破 -> 指向携带驱散技
             var dualStanceLoss = CoreGameplayLoopModels.BuildTacticalReview(new BattleEndS2C
             {
                 Settlement = new BattleSettlementData
@@ -535,7 +535,7 @@ namespace MmorpgClient.Tests.EditMode.Role
             });
             Assert.That(dualStanceLoss, Is.Not.Null);
             Assert.That(dualStanceLoss.ReasonHeadline, Does.Contain("护势联防阵"));
-            Assert.That(dualStanceLoss.NextMoveTip, Does.Contain("A34"));
+            Assert.That(dualStanceLoss.NextMoveTip, Does.Contain("驱散技"));
 
             // 3. 普通首领胜利（全程化劲破招）-> 引导进阶困难难度
             var bossNormalWin = CoreGameplayLoopModels.BuildTacticalReview(new BattleEndS2C

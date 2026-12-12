@@ -163,7 +163,7 @@ namespace MmorpgClient.World.Tianyong
                 // An installed-catalog refresh is not a server scene change.
                 if (_map != null && _activeSceneConfigId == sceneConfigId)
                 {
-                    Debug.LogError("[CurrentMap] 当前场景的新交付未就绪，保留现有地图。");
+                    Debug.LogError("[CurrentMap] New delivery for the active scene is not ready; keeping the current map.");
                     return;
                 }
                 UnloadMap();
@@ -200,7 +200,10 @@ namespace MmorpgClient.World.Tianyong
             try
             {
                 if (requireSameNavigation && !previousDefinition.SharesNavigationWith(definition))
-                    throw new System.InvalidOperationException("同图外观必须保留完全相同的导航和有效范围。");
+                    throw new System.InvalidOperationException("An appearance of the same map must keep exactly the same navigation and effective bounds.");
+                // 跨不同地图切换（含世界地图点选直传）时，在旧地图退场前截取实时相机画面用于抖音式流转过渡
+                if (previousMap != null && previousScene != 0u && previousScene != definition.SceneConfigId)
+                    _portalPresenter?.CaptureBeforeDirectSceneSwap(worldCamera);
                 candidate = CurrentMapBuilder.Build(transform, definition);
                 candidate.Root.SetActive(false);
                 // Prepare resources without registering another global NavMesh.
@@ -243,7 +246,7 @@ namespace MmorpgClient.World.Tianyong
                     try { previousMap?.ActivateNavigation(); }
                     catch (System.Exception restoreError)
                     {
-                        Debug.LogError("[CurrentMap] 旧导航恢复失败，禁用地图：" + restoreError.Message);
+                        Debug.LogError("[CurrentMap] Failed to restore the previous navigation; map disabled: " + restoreError.Message);
                         UnloadMap();
                         return false;
                     }
@@ -263,7 +266,7 @@ namespace MmorpgClient.World.Tianyong
                 }
                 if (preserveCurrentOnFailure)
                 {
-                    Debug.LogError("[CurrentMap] 新交付切换未完成，保留当前地图及导航：" + error.Message);
+                    Debug.LogError("[CurrentMap] New delivery switch did not complete; keeping the current map and navigation: " + error.Message);
                     return false;
                 }
                 // A real server scene change must not leave old navigation attached.
@@ -321,7 +324,7 @@ namespace MmorpgClient.World.Tianyong
             {
                 var failedController = view.Go.GetComponent<TianyongPlayerController>();
                 if (failedController != null) failedController.enabled = false;
-                Debug.LogError("[CurrentMap] 人物导航绑定失败，已停止移动：" + error.Message);
+                Debug.LogError("[CurrentMap] Failed to bind the actor to map navigation; movement stopped: " + error.Message);
             }
         }
 
@@ -341,7 +344,7 @@ namespace MmorpgClient.World.Tianyong
             if (!_map.ActiveNavigation.IsWalkable(feetPosition))
             {
                 if (_map.ActiveNavigation.IsAuthoredFlat)
-                    throw new System.InvalidOperationException("服务端脚点与手绘导航不一致，已停止本地图移动。");
+                    throw new System.InvalidOperationException("Server feet position does not match the authored navigation; local movement on this map stopped.");
                 if (!_map.ActiveNavigation.TryFindNearestWalkable(feetPosition, out feetPosition))
                     feetPosition = CurrentSpawn;
                 relocated = true;
@@ -400,7 +403,7 @@ namespace MmorpgClient.World.Tianyong
             if (_localPlayer?.Go == null) return;
             // Network reporting occurs after commit; it cannot roll back artwork.
             try { ResolveLocalController()?.ReportPositionToServer(); }
-            catch (System.Exception error) { Debug.LogWarning("[CurrentMap] 位置同步失败：" + error.Message); }
+            catch (System.Exception error) { Debug.LogWarning("[CurrentMap] Position report failed: " + error.Message); }
         }
 
         private void Update()
@@ -449,6 +452,7 @@ namespace MmorpgClient.World.Tianyong
         private void UnloadMap()
         {
             _portalPresenter?.OnMapUnloaded();
+            _cameraController?.ClearEntryGlide();
             var controller = ResolveLocalController();
             if (controller != null)
             {

@@ -25,175 +25,175 @@ public static partial class PlayerPetReflection {
           "Chxwcm90by9zY2VuZS9wbGF5ZXJfcGV0LnByb3RvGhtwcm90by9kYi9wcm90",
           "b19vcHRpb24ucHJvdG8aG3Byb3RvL2NvbW1vbi9iYXNlL3RpcC5wcm90bxod",
           "cHJvdG8vY29tbW9uL2Jhc2UvZW1wdHkucHJvdG8aNHByb3RvL2NvbW1vbi9j",
-          "b21wb25lbnQvcGV0X2N1bHRpdmF0aW9uX2VmZmVjdHMucHJvdG8ipAEKEFBl",
+          "b21wb25lbnQvcGV0X2N1bHRpdmF0aW9uX2VmZmVjdHMucHJvdG8ioAEKEFBl",
           "dERpbWVuc2lvbkluZm8SFAoMZGltZW5zaW9uX2lkGAEgASgNEg8KB3Bvb2xf",
-          "aWQYAiABKA0SDAoEbmFtZRgDIAEoCRIMCgRkZXNjGAQgASgJEhEKCWFsbG9j",
-          "YXRlZBgFIAEoDRINCgV2YWx1ZRgGIAEoBBILCgNjYXAYByABKA0SDAoEc29y",
-          "dBgIIAEoDRIQCghhcHRpdHVkZRgJIAEoDSKjAQoOUGV0RGVyaXZlZEluZm8S",
-          "EgoKbWF4X2hlYWx0aBgBIAEoBBIQCghtYXhfbWFuYRgCIAEoBBIXCg9waHlz",
-          "aWNhbF9hdHRhY2sYAyABKAQSFAoMbWFnaWNfYXR0YWNrGAQgASgEEg0KBXNw",
-          "ZWVkGAUgASgEEg8KB2RlZmVuc2UYBiABKAQSDgoGaGVhbHRoGAcgASgEEgwK",
-          "BG1hbmEYCCABKAQikAIKFFBldFRpZXJBc2NlbnNpb25JbmZvEhEKCW5leHRf",
-          "dGllchgBIAEoDRIWCg5uZXh0X3RpZXJfbmFtZRgCIAEoCRIUCgxuZXh0X2Fy",
-          "dF9rZXkYAyABKAkSFQoNbWluX3BldF9sZXZlbBgEIAEoDRIUCgxjb3N0X2l0",
-          "ZW1faWQYBSABKA0SFwoPY29zdF9pdGVtX2NvdW50GAYgASgNEhEKCWNvc3Rf",
-          "Z29sZBgHIAEoBBIaChJib251c19lbnRyeV9wb2ludHMYCCABKA0SGAoQb3du",
-          "ZWRfaXRlbV9jb3VudBgJIAEoBBISCgpjYW5fYXNjZW5kGAogASgIEhQKDGJs",
-          "b2NrX3RpcF9pZBgLIAEoDSKtBAoHUGV0SW5mbxIOCgZwZXRfaWQYASABKAQS",
-          "FAoMcGV0X3RhYmxlX2lkGAIgASgNEgwKBG5hbWUYAyABKAkSDQoFbGV2ZWwY",
-          "BCABKA0SDwoHcXVhbGl0eRgFIAEoDRIQCghtb2RlbF9pZBgGIAEoDRIRCglp",
-          "c19hY3RpdmUYByABKAgSFAoMdG90YWxfcG9pbnRzGAggASgNEhgKEHJlbWFp",
-          "bmluZ19wb2ludHMYCSABKA0SDwoHcG9vbF9pZBgKIAEoDRIXCg9yZXNldF9j",
-          "b3N0X2dvbGQYCyABKAQSDgoGZ3Jvd3RoGAwgASgNEiUKCmRpbWVuc2lvbnMY",
-          "DSADKAsyES5QZXREaW1lbnNpb25JbmZvEiAKB2Rlcml2ZWQYDiABKAsyDy5Q",
-          "ZXREZXJpdmVkSW5mbxIXCg9za2lsbF90YWJsZV9pZHMYDyADKA0SGAoQY3Vs",
-          "dGl2YXRpb25fdGllchgRIAEoDRIdChVjdWx0aXZhdGlvbl90aWVyX25hbWUY",
-          "EiABKAkSGwoTY3VsdGl2YXRpb25fYXJ0X2tleRgTIAEoCRIgCgdlbnRyaWVz",
-          "GBQgASgLMg8uUGV0RW50cmllc0luZm8SKAoJbmV4dF90aWVyGBUgASgLMhUu",
-          "UGV0VGllckFzY2Vuc2lvbkluZm8SDAoEZGVzYxgQIAEoCRITCgtjb3NtZXRp",
-          "Y19pZBgWIAEoDRIYChBjb3NtZXRpY19hcnRfa2V5GBcgASgJIkMKElBldFNx",
-          "dWFkUHJlc2V0SW5mbxIPCgdzbG90X2lkGAEgASgNEgsKA3RhZxgCIAEoDRIP",
-          "CgdwZXRfaWRzGAMgAygEIqYCCgtQZXRMaXN0SW5mbxIWCgRwZXRzGAEgAygL",
-          "MgguUGV0SW5mbxIVCg1hY3RpdmVfcGV0X2lkGAIgASgEEhAKCG1heF9wZXRz",
-          "GAMgASgNEhgKEHJlbmFtZV9jb3N0X2dvbGQYBCABKAQSKgoNc3F1YWRfcHJl",
-          "c2V0cxgFIAMoCzITLlBldFNxdWFkUHJlc2V0SW5mbxIjCht1bmxvY2tlZF9z",
-          "cXVhZF9wcmVzZXRfc2xvdHMYBiABKA0SJAocZWZmZWN0aXZlX3NxdWFkX3By",
-          "ZXNldF9zbG90cxgHIAEoDRIeChZtYXhfc3F1YWRfcHJlc2V0X3Nsb3RzGAgg",
-          "ASgNEiUKHW5leHRfc3F1YWRfc2xvdF9wcmljZV9kaWFtb25kGAkgASgEIhMK",
-          "EUdldFBldExpc3RSZXF1ZXN0IlgKEkdldFBldExpc3RSZXNwb25zZRImCg1l",
-          "cnJvcl9tZXNzYWdlGAEgASgLMg8uVGlwSW5mb01lc3NhZ2USGgoEcGV0cxgC",
-          "IAEoCzIMLlBldExpc3RJbmZvIiIKEFN1bW1vblBldFJlcXVlc3QSDgoGcGV0",
-          "X2lkGAEgASgEIlcKEVN1bW1vblBldFJlc3BvbnNlEiYKDWVycm9yX21lc3Nh",
+          "aWQYAiABKA0SEQoJYWxsb2NhdGVkGAUgASgNEg0KBXZhbHVlGAYgASgEEgsK",
+          "A2NhcBgHIAEoDRIMCgRzb3J0GAggASgNEhAKCGFwdGl0dWRlGAkgASgNSgQI",
+          "AxAESgQIBBAFUgRuYW1lUgRkZXNjIqMBCg5QZXREZXJpdmVkSW5mbxISCgpt",
+          "YXhfaGVhbHRoGAEgASgEEhAKCG1heF9tYW5hGAIgASgEEhcKD3BoeXNpY2Fs",
+          "X2F0dGFjaxgDIAEoBBIUCgxtYWdpY19hdHRhY2sYBCABKAQSDQoFc3BlZWQY",
+          "BSABKAQSDwoHZGVmZW5zZRgGIAEoBBIOCgZoZWFsdGgYByABKAQSDAoEbWFu",
+          "YRgIIAEoBCKOAgoUUGV0VGllckFzY2Vuc2lvbkluZm8SEQoJbmV4dF90aWVy",
+          "GAEgASgNEhQKDG5leHRfYXJ0X2tleRgDIAEoCRIVCg1taW5fcGV0X2xldmVs",
+          "GAQgASgNEhQKDGNvc3RfaXRlbV9pZBgFIAEoDRIXCg9jb3N0X2l0ZW1fY291",
+          "bnQYBiABKA0SEQoJY29zdF9nb2xkGAcgASgEEhoKEmJvbnVzX2VudHJ5X3Bv",
+          "aW50cxgIIAEoDRIYChBvd25lZF9pdGVtX2NvdW50GAkgASgEEhIKCmNhbl9h",
+          "c2NlbmQYCiABKAgSFAoMYmxvY2tfdGlwX2lkGAsgASgNSgQIAhADUg5uZXh0",
+          "X3RpZXJfbmFtZSKpBAoHUGV0SW5mbxIOCgZwZXRfaWQYASABKAQSFAoMcGV0",
+          "X3RhYmxlX2lkGAIgASgNEgwKBG5hbWUYAyABKAkSDQoFbGV2ZWwYBCABKA0S",
+          "DwoHcXVhbGl0eRgFIAEoDRIQCghtb2RlbF9pZBgGIAEoDRIRCglpc19hY3Rp",
+          "dmUYByABKAgSFAoMdG90YWxfcG9pbnRzGAggASgNEhgKEHJlbWFpbmluZ19w",
+          "b2ludHMYCSABKA0SDwoHcG9vbF9pZBgKIAEoDRIXCg9yZXNldF9jb3N0X2dv",
+          "bGQYCyABKAQSDgoGZ3Jvd3RoGAwgASgNEiUKCmRpbWVuc2lvbnMYDSADKAsy",
+          "ES5QZXREaW1lbnNpb25JbmZvEiAKB2Rlcml2ZWQYDiABKAsyDy5QZXREZXJp",
+          "dmVkSW5mbxIXCg9za2lsbF90YWJsZV9pZHMYDyADKA0SGAoQY3VsdGl2YXRp",
+          "b25fdGllchgRIAEoDRIbChNjdWx0aXZhdGlvbl9hcnRfa2V5GBMgASgJEiAK",
+          "B2VudHJpZXMYFCABKAsyDy5QZXRFbnRyaWVzSW5mbxIoCgluZXh0X3RpZXIY",
+          "FSABKAsyFS5QZXRUaWVyQXNjZW5zaW9uSW5mbxITCgtjb3NtZXRpY19pZBgW",
+          "IAEoDRIYChBjb3NtZXRpY19hcnRfa2V5GBcgASgJSgQIEBARSgQIEhATUhVj",
+          "dWx0aXZhdGlvbl90aWVyX25hbWVSBGRlc2MiQwoSUGV0U3F1YWRQcmVzZXRJ",
+          "bmZvEg8KB3Nsb3RfaWQYASABKA0SCwoDdGFnGAIgASgNEg8KB3BldF9pZHMY",
+          "AyADKAQipgIKC1BldExpc3RJbmZvEhYKBHBldHMYASADKAsyCC5QZXRJbmZv",
+          "EhUKDWFjdGl2ZV9wZXRfaWQYAiABKAQSEAoIbWF4X3BldHMYAyABKA0SGAoQ",
+          "cmVuYW1lX2Nvc3RfZ29sZBgEIAEoBBIqCg1zcXVhZF9wcmVzZXRzGAUgAygL",
+          "MhMuUGV0U3F1YWRQcmVzZXRJbmZvEiMKG3VubG9ja2VkX3NxdWFkX3ByZXNl",
+          "dF9zbG90cxgGIAEoDRIkChxlZmZlY3RpdmVfc3F1YWRfcHJlc2V0X3Nsb3Rz",
+          "GAcgASgNEh4KFm1heF9zcXVhZF9wcmVzZXRfc2xvdHMYCCABKA0SJQodbmV4",
+          "dF9zcXVhZF9zbG90X3ByaWNlX2RpYW1vbmQYCSABKAQiEwoRR2V0UGV0TGlz",
+          "dFJlcXVlc3QiWAoSR2V0UGV0TGlzdFJlc3BvbnNlEiYKDWVycm9yX21lc3Nh",
           "Z2UYASABKAsyDy5UaXBJbmZvTWVzc2FnZRIaCgRwZXRzGAIgASgLMgwuUGV0",
-          "TGlzdEluZm8iEgoQUmVjYWxsUGV0UmVxdWVzdCJXChFSZWNhbGxQZXRSZXNw",
-          "b25zZRImCg1lcnJvcl9tZXNzYWdlGAEgASgLMg8uVGlwSW5mb01lc3NhZ2US",
-          "GgoEcGV0cxgCIAEoCzIMLlBldExpc3RJbmZvIpkBChhBbGxvY2F0ZVBldFBv",
-          "aW50c1JlcXVlc3QSDgoGcGV0X2lkGAEgASgEEjsKCWFsbG9jYXRlZBgCIAMo",
-          "CzIoLkFsbG9jYXRlUGV0UG9pbnRzUmVxdWVzdC5BbGxvY2F0ZWRFbnRyeRow",
-          "Cg5BbGxvY2F0ZWRFbnRyeRILCgNrZXkYASABKA0SDQoFdmFsdWUYAiABKA06",
-          "AjgBIl8KGUFsbG9jYXRlUGV0UG9pbnRzUmVzcG9uc2USJgoNZXJyb3JfbWVz",
-          "c2FnZRgBIAEoCzIPLlRpcEluZm9NZXNzYWdlEhoKBHBldHMYAiABKAsyDC5Q",
-          "ZXRMaXN0SW5mbyInChVSZXNldFBldFBvaW50c1JlcXVlc3QSDgoGcGV0X2lk",
-          "GAEgASgEIlwKFlJlc2V0UGV0UG9pbnRzUmVzcG9uc2USJgoNZXJyb3JfbWVz",
-          "c2FnZRgBIAEoCzIPLlRpcEluZm9NZXNzYWdlEhoKBHBldHMYAiABKAsyDC5Q",
-          "ZXRMaXN0SW5mbyIuChxBdXRvQWxsb2NhdGVQZXRQb2ludHNSZXF1ZXN0Eg4K",
-          "BnBldF9pZBgBIAEoBCLLAQodQXV0b0FsbG9jYXRlUGV0UG9pbnRzUmVzcG9u",
-          "c2USJgoNZXJyb3JfbWVzc2FnZRgBIAEoCzIPLlRpcEluZm9NZXNzYWdlEg4K",
-          "BnBldF9pZBgCIAEoBBJACglzdWdnZXN0ZWQYAyADKAsyLS5BdXRvQWxsb2Nh",
-          "dGVQZXRQb2ludHNSZXNwb25zZS5TdWdnZXN0ZWRFbnRyeRowCg5TdWdnZXN0",
-          "ZWRFbnRyeRILCgNrZXkYASABKA0SDQoFdmFsdWUYAiABKA06AjgBIjAKEFJl",
-          "bmFtZVBldFJlcXVlc3QSDgoGcGV0X2lkGAEgASgEEgwKBG5hbWUYAiABKAki",
-          "VwoRUmVuYW1lUGV0UmVzcG9uc2USJgoNZXJyb3JfbWVzc2FnZRgBIAEoCzIP",
-          "LlRpcEluZm9NZXNzYWdlEhoKBHBldHMYAiABKAsyDC5QZXRMaXN0SW5mbyIv",
-          "ChFQZXRMaXN0Q2hhbmdlZFMyQxIaCgRwZXRzGAEgASgLMgwuUGV0TGlzdElu",
-          "Zm8iKQoRR21HcmFudFBldFJlcXVlc3QSFAoMcGV0X3RhYmxlX2lkGAEgASgN",
-          "ImgKEkdtR3JhbnRQZXRSZXNwb25zZRImCg1lcnJvcl9tZXNzYWdlGAEgASgL",
+          "TGlzdEluZm8iIgoQU3VtbW9uUGV0UmVxdWVzdBIOCgZwZXRfaWQYASABKAQi",
+          "VwoRU3VtbW9uUGV0UmVzcG9uc2USJgoNZXJyb3JfbWVzc2FnZRgBIAEoCzIP",
+          "LlRpcEluZm9NZXNzYWdlEhoKBHBldHMYAiABKAsyDC5QZXRMaXN0SW5mbyIS",
+          "ChBSZWNhbGxQZXRSZXF1ZXN0IlcKEVJlY2FsbFBldFJlc3BvbnNlEiYKDWVy",
+          "cm9yX21lc3NhZ2UYASABKAsyDy5UaXBJbmZvTWVzc2FnZRIaCgRwZXRzGAIg",
+          "ASgLMgwuUGV0TGlzdEluZm8imQEKGEFsbG9jYXRlUGV0UG9pbnRzUmVxdWVz",
+          "dBIOCgZwZXRfaWQYASABKAQSOwoJYWxsb2NhdGVkGAIgAygLMiguQWxsb2Nh",
+          "dGVQZXRQb2ludHNSZXF1ZXN0LkFsbG9jYXRlZEVudHJ5GjAKDkFsbG9jYXRl",
+          "ZEVudHJ5EgsKA2tleRgBIAEoDRINCgV2YWx1ZRgCIAEoDToCOAEiXwoZQWxs",
+          "b2NhdGVQZXRQb2ludHNSZXNwb25zZRImCg1lcnJvcl9tZXNzYWdlGAEgASgL",
           "Mg8uVGlwSW5mb01lc3NhZ2USGgoEcGV0cxgCIAEoCzIMLlBldExpc3RJbmZv",
-          "Eg4KBnBldF9pZBgDIAEoBCJ8CgxQZXRTaG9wT2ZmZXISFAoMcGV0X3RhYmxl",
-          "X2lkGAEgASgNEgwKBG5hbWUYAiABKAkSEAoIbW9kZWxfaWQYAyABKA0SFAoM",
-          "dW5sb2NrX2xldmVsGAQgASgNEhIKCnByaWNlX2dvbGQYBSABKAQSDAoEZGVz",
-          "YxgGIAEoCSITChFHZXRQZXRTaG9wUmVxdWVzdCKJAQoSR2V0UGV0U2hvcFJl",
-          "c3BvbnNlEiYKDWVycm9yX21lc3NhZ2UYASABKAsyDy5UaXBJbmZvTWVzc2Fn",
-          "ZRIdCgZvZmZlcnMYAiADKAsyDS5QZXRTaG9wT2ZmZXISDAoEZ29sZBgDIAEo",
-          "BBIeChZuZXh0X3B1cmNoYXNlX3NlcXVlbmNlGAQgASgEIlQKDUJ1eVBldFJl",
-          "cXVlc3QSFAoMcGV0X3RhYmxlX2lkGAEgASgNEhkKEXB1cmNoYXNlX3NlcXVl",
-          "bmNlGAIgASgEEhIKCnByaWNlX2dvbGQYAyABKAQikgEKDkJ1eVBldFJlc3Bv",
-          "bnNlEiYKDWVycm9yX21lc3NhZ2UYASABKAsyDy5UaXBJbmZvTWVzc2FnZRIa",
-          "CgRwZXRzGAIgASgLMgwuUGV0TGlzdEluZm8SDgoGcGV0X2lkGAMgASgEEgwK",
-          "BGdvbGQYBCABKAQSHgoWbmV4dF9wdXJjaGFzZV9zZXF1ZW5jZRgFIAEoBCLX",
-          "AQoMUGV0RW50cnlJbmZvEgoKAmlkGAEgASgNEgwKBG5hbWUYAiABKAkSDAoE",
-          "ZGVzYxgDIAEoCRIQCghjYXRlZ29yeRgEIAEoDRIPCgdjaGFubmVsGAUgASgN",
-          "EhIKCnN0YXRlX2tpbmQYBiABKA0SCwoDY2FwGAcgASgNEhUKDXBlcl9wb2lu",
-          "dF9icHMYCCABKA0SEQoJYWxsb2NhdGVkGAkgASgNEhUKDWVmZmVjdGl2ZV9i",
-          "cHMYCiABKA0SDAoEc29ydBgLIAEoDRIMCgRpY29uGAwgASgJIrYBChVQZXRF",
-          "bnRyeVByZXNldFN1bW1hcnkSDwoHc2xvdF9pZBgBIAEoDRILCgN0YWcYAiAB",
-          "KA0SEwoLdXNlZF9wb2ludHMYAyABKA0SOAoJYWxsb2NhdGVkGAQgAygLMiUu",
-          "UGV0RW50cnlQcmVzZXRTdW1tYXJ5LkFsbG9jYXRlZEVudHJ5GjAKDkFsbG9j",
-          "YXRlZEVudHJ5EgsKA2tleRgBIAEoDRINCgV2YWx1ZRgCIAEoDToCOAEi7gIK",
-          "DlBldEVudHJpZXNJbmZvEg4KBnBldF9pZBgBIAEoBBIVCg1zdGF0ZV92ZXJz",
-          "aW9uGAIgASgEEhYKDmNvbmZpZ192ZXJzaW9uGAMgASgNEhQKDHRvdGFsX3Bv",
-          "aW50cxgEIAEoDRIYChByZW1haW5pbmdfcG9pbnRzGAUgASgNEhYKDm1heF9k",
-          "aXJlY3Rpb25zGAYgASgNEh4KB2VudHJpZXMYByADKAsyDS5QZXRFbnRyeUlu",
-          "Zm8SJwoHZWZmZWN0cxgIIAEoCzIWLlBldEN1bHRpdmF0aW9uRWZmZWN0cxIR",
-          "CgllZmZlY3RpdmUYCSABKAgSGwoTdW5rbm93bl91c2VkX3BvaW50cxgKIAEo",
-          "BBIXCg9sYXN0X3JlcXVlc3RfaWQYCyABKAkSGgoSYWN0aXZlX3ByZXNldF9z",
-          "bG90GAwgASgNEicKB3ByZXNldHMYDSADKAsyFi5QZXRFbnRyeVByZXNldFN1",
-          "bW1hcnkiJgoUR2V0UGV0RW50cmllc1JlcXVlc3QSDgoGcGV0X2lkGAEgASgE",
-          "ImEKFUdldFBldEVudHJpZXNSZXNwb25zZRImCg1lcnJvcl9tZXNzYWdlGAEg",
-          "ASgLMg8uVGlwSW5mb01lc3NhZ2USIAoHZW50cmllcxgCIAEoCzIPLlBldEVu",
-          "dHJpZXNJbmZvIr8BChhQcmV2aWV3UGV0RW50cmllc1JlcXVlc3QSDgoGcGV0",
-          "X2lkGAEgASgEEhUKDXN0YXRlX3ZlcnNpb24YAiABKAQSFgoOY29uZmlnX3Zl",
-          "cnNpb24YAyABKA0SNQoGdGFyZ2V0GAQgAygLMiUuUHJldmlld1BldEVudHJp",
-          "ZXNSZXF1ZXN0LlRhcmdldEVudHJ5Gi0KC1RhcmdldEVudHJ5EgsKA2tleRgB",
-          "IAEoDRINCgV2YWx1ZRgCIAEoDToCOAEiZQoZUHJldmlld1BldEVudHJpZXNS",
+          "IicKFVJlc2V0UGV0UG9pbnRzUmVxdWVzdBIOCgZwZXRfaWQYASABKAQiXAoW",
+          "UmVzZXRQZXRQb2ludHNSZXNwb25zZRImCg1lcnJvcl9tZXNzYWdlGAEgASgL",
+          "Mg8uVGlwSW5mb01lc3NhZ2USGgoEcGV0cxgCIAEoCzIMLlBldExpc3RJbmZv",
+          "Ii4KHEF1dG9BbGxvY2F0ZVBldFBvaW50c1JlcXVlc3QSDgoGcGV0X2lkGAEg",
+          "ASgEIssBCh1BdXRvQWxsb2NhdGVQZXRQb2ludHNSZXNwb25zZRImCg1lcnJv",
+          "cl9tZXNzYWdlGAEgASgLMg8uVGlwSW5mb01lc3NhZ2USDgoGcGV0X2lkGAIg",
+          "ASgEEkAKCXN1Z2dlc3RlZBgDIAMoCzItLkF1dG9BbGxvY2F0ZVBldFBvaW50",
+          "c1Jlc3BvbnNlLlN1Z2dlc3RlZEVudHJ5GjAKDlN1Z2dlc3RlZEVudHJ5EgsK",
+          "A2tleRgBIAEoDRINCgV2YWx1ZRgCIAEoDToCOAEiMAoQUmVuYW1lUGV0UmVx",
+          "dWVzdBIOCgZwZXRfaWQYASABKAQSDAoEbmFtZRgCIAEoCSJXChFSZW5hbWVQ",
+          "ZXRSZXNwb25zZRImCg1lcnJvcl9tZXNzYWdlGAEgASgLMg8uVGlwSW5mb01l",
+          "c3NhZ2USGgoEcGV0cxgCIAEoCzIMLlBldExpc3RJbmZvIi8KEVBldExpc3RD",
+          "aGFuZ2VkUzJDEhoKBHBldHMYASABKAsyDC5QZXRMaXN0SW5mbyIpChFHbUdy",
+          "YW50UGV0UmVxdWVzdBIUCgxwZXRfdGFibGVfaWQYASABKA0iaAoSR21HcmFu",
+          "dFBldFJlc3BvbnNlEiYKDWVycm9yX21lc3NhZ2UYASABKAsyDy5UaXBJbmZv",
+          "TWVzc2FnZRIaCgRwZXRzGAIgASgLMgwuUGV0TGlzdEluZm8SDgoGcGV0X2lk",
+          "GAMgASgEIngKDFBldFNob3BPZmZlchIUCgxwZXRfdGFibGVfaWQYASABKA0S",
+          "EAoIbW9kZWxfaWQYAyABKA0SFAoMdW5sb2NrX2xldmVsGAQgASgNEhIKCnBy",
+          "aWNlX2dvbGQYBSABKARKBAgCEANKBAgGEAdSBG5hbWVSBGRlc2MiEwoRR2V0",
+          "UGV0U2hvcFJlcXVlc3QiiQEKEkdldFBldFNob3BSZXNwb25zZRImCg1lcnJv",
+          "cl9tZXNzYWdlGAEgASgLMg8uVGlwSW5mb01lc3NhZ2USHQoGb2ZmZXJzGAIg",
+          "AygLMg0uUGV0U2hvcE9mZmVyEgwKBGdvbGQYAyABKAQSHgoWbmV4dF9wdXJj",
+          "aGFzZV9zZXF1ZW5jZRgEIAEoBCJUCg1CdXlQZXRSZXF1ZXN0EhQKDHBldF90",
+          "YWJsZV9pZBgBIAEoDRIZChFwdXJjaGFzZV9zZXF1ZW5jZRgCIAEoBBISCgpw",
+          "cmljZV9nb2xkGAMgASgEIpIBCg5CdXlQZXRSZXNwb25zZRImCg1lcnJvcl9t",
+          "ZXNzYWdlGAEgASgLMg8uVGlwSW5mb01lc3NhZ2USGgoEcGV0cxgCIAEoCzIM",
+          "LlBldExpc3RJbmZvEg4KBnBldF9pZBgDIAEoBBIMCgRnb2xkGAQgASgEEh4K",
+          "Fm5leHRfcHVyY2hhc2Vfc2VxdWVuY2UYBSABKAQi0wEKDFBldEVudHJ5SW5m",
+          "bxIKCgJpZBgBIAEoDRIQCghjYXRlZ29yeRgEIAEoDRIPCgdjaGFubmVsGAUg",
+          "ASgNEhIKCnN0YXRlX2tpbmQYBiABKA0SCwoDY2FwGAcgASgNEhUKDXBlcl9w",
+          "b2ludF9icHMYCCABKA0SEQoJYWxsb2NhdGVkGAkgASgNEhUKDWVmZmVjdGl2",
+          "ZV9icHMYCiABKA0SDAoEc29ydBgLIAEoDRIMCgRpY29uGAwgASgJSgQIAhAD",
+          "SgQIAxAEUgRuYW1lUgRkZXNjIrYBChVQZXRFbnRyeVByZXNldFN1bW1hcnkS",
+          "DwoHc2xvdF9pZBgBIAEoDRILCgN0YWcYAiABKA0SEwoLdXNlZF9wb2ludHMY",
+          "AyABKA0SOAoJYWxsb2NhdGVkGAQgAygLMiUuUGV0RW50cnlQcmVzZXRTdW1t",
+          "YXJ5LkFsbG9jYXRlZEVudHJ5GjAKDkFsbG9jYXRlZEVudHJ5EgsKA2tleRgB",
+          "IAEoDRINCgV2YWx1ZRgCIAEoDToCOAEi7gIKDlBldEVudHJpZXNJbmZvEg4K",
+          "BnBldF9pZBgBIAEoBBIVCg1zdGF0ZV92ZXJzaW9uGAIgASgEEhYKDmNvbmZp",
+          "Z192ZXJzaW9uGAMgASgNEhQKDHRvdGFsX3BvaW50cxgEIAEoDRIYChByZW1h",
+          "aW5pbmdfcG9pbnRzGAUgASgNEhYKDm1heF9kaXJlY3Rpb25zGAYgASgNEh4K",
+          "B2VudHJpZXMYByADKAsyDS5QZXRFbnRyeUluZm8SJwoHZWZmZWN0cxgIIAEo",
+          "CzIWLlBldEN1bHRpdmF0aW9uRWZmZWN0cxIRCgllZmZlY3RpdmUYCSABKAgS",
+          "GwoTdW5rbm93bl91c2VkX3BvaW50cxgKIAEoBBIXCg9sYXN0X3JlcXVlc3Rf",
+          "aWQYCyABKAkSGgoSYWN0aXZlX3ByZXNldF9zbG90GAwgASgNEicKB3ByZXNl",
+          "dHMYDSADKAsyFi5QZXRFbnRyeVByZXNldFN1bW1hcnkiJgoUR2V0UGV0RW50",
+          "cmllc1JlcXVlc3QSDgoGcGV0X2lkGAEgASgEImEKFUdldFBldEVudHJpZXNS",
           "ZXNwb25zZRImCg1lcnJvcl9tZXNzYWdlGAEgASgLMg8uVGlwSW5mb01lc3Nh",
-          "Z2USIAoHZW50cmllcxgCIAEoCzIPLlBldEVudHJpZXNJbmZvIs0BChVTYXZl",
-          "UGV0RW50cmllc1JlcXVlc3QSDgoGcGV0X2lkGAEgASgEEhUKDXN0YXRlX3Zl",
-          "cnNpb24YAiABKAQSFgoOY29uZmlnX3ZlcnNpb24YAyABKA0SMgoGdGFyZ2V0",
-          "GAQgAygLMiIuU2F2ZVBldEVudHJpZXNSZXF1ZXN0LlRhcmdldEVudHJ5EhIK",
-          "CnJlcXVlc3RfaWQYBSABKAkaLQoLVGFyZ2V0RW50cnkSCwoDa2V5GAEgASgN",
-          "Eg0KBXZhbHVlGAIgASgNOgI4ASKIAQoWU2F2ZVBldEVudHJpZXNSZXNwb25z",
-          "ZRImCg1lcnJvcl9tZXNzYWdlGAEgASgLMg8uVGlwSW5mb01lc3NhZ2USIAoH",
-          "ZW50cmllcxgCIAEoCzIPLlBldEVudHJpZXNJbmZvEhIKCnJlcXVlc3RfaWQY",
-          "AyABKAkSEAoIcmVwbGF5ZWQYBCABKAgijgEKG1N3aXRjaFBldEVudHJ5UHJl",
-          "c2V0UmVxdWVzdBIOCgZwZXRfaWQYASABKAQSDwoHc2xvdF9pZBgCIAEoDRIL",
-          "CgN0YWcYAyABKA0SFQoNc3RhdGVfdmVyc2lvbhgEIAEoBBIWCg5jb25maWdf",
-          "dmVyc2lvbhgFIAEoDRISCgpyZXF1ZXN0X2lkGAYgASgJIo4BChxTd2l0Y2hQ",
-          "ZXRFbnRyeVByZXNldFJlc3BvbnNlEiYKDWVycm9yX21lc3NhZ2UYASABKAsy",
-          "Dy5UaXBJbmZvTWVzc2FnZRIgCgdlbnRyaWVzGAIgASgLMg8uUGV0RW50cmll",
-          "c0luZm8SEgoKcmVxdWVzdF9pZBgDIAEoCRIQCghyZXBsYXllZBgEIAEoCCJY",
-          "ChRBc2NlbmRQZXRUaWVyUmVxdWVzdBIOCgZwZXRfaWQYASABKAQSFQoNZXhw",
-          "ZWN0ZWRfdGllchgCIAEoDRIZChFjbGllbnRfcmVxdWVzdF9pZBgDIAEoBCKo",
-          "AQoVQXNjZW5kUGV0VGllclJlc3BvbnNlEiYKDWVycm9yX21lc3NhZ2UYASAB",
-          "KAsyDy5UaXBJbmZvTWVzc2FnZRIaCgRwZXRzGAIgASgLMgwuUGV0TGlzdElu",
-          "Zm8SDAoEZ29sZBgDIAEoBBIZChFjbGllbnRfcmVxdWVzdF9pZBgEIAEoBBIQ",
-          "CghyZXBsYXllZBgFIAEoCBIQCghuZXdfdGllchgGIAEoDSJgChlTYXZlUGV0",
-          "U3F1YWRQcmVzZXRSZXF1ZXN0Eg8KB3Nsb3RfaWQYASABKA0SCwoDdGFnGAIg",
-          "ASgNEg8KB3BldF9pZHMYAyADKAQSFAoMc3VtbW9uX2ZpcnN0GAQgASgIImAK",
-          "GlNhdmVQZXRTcXVhZFByZXNldFJlc3BvbnNlEiYKDWVycm9yX21lc3NhZ2UY",
-          "ASABKAsyDy5UaXBJbmZvTWVzc2FnZRIaCgRwZXRzGAIgASgLMgwuUGV0TGlz",
-          "dEluZm8ifQofVW5sb2NrUGV0U3F1YWRQcmVzZXRTbG90UmVxdWVzdBIZChFj",
-          "bGllbnRfcmVxdWVzdF9pZBgBIAEoBBIfChdleHBlY3RlZF91bmxvY2tlZF9z",
-          "bG90cxgCIAEoDRIeChZleHBlY3RlZF9wcmljZV9kaWFtb25kGAMgASgEIsAB",
-          "CiBVbmxvY2tQZXRTcXVhZFByZXNldFNsb3RSZXNwb25zZRImCg1lcnJvcl9t",
-          "ZXNzYWdlGAEgASgLMg8uVGlwSW5mb01lc3NhZ2USEAoIcmVwbGF5ZWQYAiAB",
-          "KAgSFgoOdW5sb2NrZWRfc2xvdHMYAyABKA0SFQoNc3BlbnRfZGlhbW9uZBgE",
-          "IAEoBBIXCg9kaWFtb25kX2JhbGFuY2UYBSABKAQSGgoEcGV0cxgGIAEoCzIM",
-          "LlBldExpc3RJbmZvMsQJChRTY2VuZVBldENsaWVudFBsYXllchI1CgpHZXRQ",
-          "ZXRMaXN0EhIuR2V0UGV0TGlzdFJlcXVlc3QaEy5HZXRQZXRMaXN0UmVzcG9u",
-          "c2USMgoJU3VtbW9uUGV0EhEuU3VtbW9uUGV0UmVxdWVzdBoSLlN1bW1vblBl",
-          "dFJlc3BvbnNlEjIKCVJlY2FsbFBldBIRLlJlY2FsbFBldFJlcXVlc3QaEi5S",
-          "ZWNhbGxQZXRSZXNwb25zZRJKChFBbGxvY2F0ZVBldFBvaW50cxIZLkFsbG9j",
-          "YXRlUGV0UG9pbnRzUmVxdWVzdBoaLkFsbG9jYXRlUGV0UG9pbnRzUmVzcG9u",
-          "c2USQQoOUmVzZXRQZXRQb2ludHMSFi5SZXNldFBldFBvaW50c1JlcXVlc3Qa",
-          "Fy5SZXNldFBldFBvaW50c1Jlc3BvbnNlElYKFUF1dG9BbGxvY2F0ZVBldFBv",
-          "aW50cxIdLkF1dG9BbGxvY2F0ZVBldFBvaW50c1JlcXVlc3QaHi5BdXRvQWxs",
-          "b2NhdGVQZXRQb2ludHNSZXNwb25zZRIyCglSZW5hbWVQZXQSES5SZW5hbWVQ",
-          "ZXRSZXF1ZXN0GhIuUmVuYW1lUGV0UmVzcG9uc2USOQoUTm90aWZ5UGV0TGlz",
-          "dENoYW5nZWQSEi5QZXRMaXN0Q2hhbmdlZFMyQxoGLkVtcHR5IgWImcgBAhI1",
-          "CgpHbUdyYW50UGV0EhIuR21HcmFudFBldFJlcXVlc3QaEy5HbUdyYW50UGV0",
-          "UmVzcG9uc2USNQoKR2V0UGV0U2hvcBISLkdldFBldFNob3BSZXF1ZXN0GhMu",
-          "R2V0UGV0U2hvcFJlc3BvbnNlEikKBkJ1eVBldBIOLkJ1eVBldFJlcXVlc3Qa",
-          "Dy5CdXlQZXRSZXNwb25zZRI+Cg1HZXRQZXRFbnRyaWVzEhUuR2V0UGV0RW50",
-          "cmllc1JlcXVlc3QaFi5HZXRQZXRFbnRyaWVzUmVzcG9uc2USSgoRUHJldmll",
-          "d1BldEVudHJpZXMSGS5QcmV2aWV3UGV0RW50cmllc1JlcXVlc3QaGi5QcmV2",
-          "aWV3UGV0RW50cmllc1Jlc3BvbnNlEkEKDlNhdmVQZXRFbnRyaWVzEhYuU2F2",
-          "ZVBldEVudHJpZXNSZXF1ZXN0GhcuU2F2ZVBldEVudHJpZXNSZXNwb25zZRJT",
-          "ChRTd2l0Y2hQZXRFbnRyeVByZXNldBIcLlN3aXRjaFBldEVudHJ5UHJlc2V0",
-          "UmVxdWVzdBodLlN3aXRjaFBldEVudHJ5UHJlc2V0UmVzcG9uc2USPgoNQXNj",
-          "ZW5kUGV0VGllchIVLkFzY2VuZFBldFRpZXJSZXF1ZXN0GhYuQXNjZW5kUGV0",
-          "VGllclJlc3BvbnNlEk0KElNhdmVQZXRTcXVhZFByZXNldBIaLlNhdmVQZXRT",
-          "cXVhZFByZXNldFJlcXVlc3QaGy5TYXZlUGV0U3F1YWRQcmVzZXRSZXNwb25z",
-          "ZRJfChhVbmxvY2tQZXRTcXVhZFByZXNldFNsb3QSIC5VbmxvY2tQZXRTcXVh",
-          "ZFByZXNldFNsb3RSZXF1ZXN0GiEuVW5sb2NrUGV0U3F1YWRQcmVzZXRTbG90",
-          "UmVzcG9uc2UaCoCowwEBiKjDAQFCDloFc2NlbmWAAQGY1GEDYgZwcm90bzM="));
+          "Z2USIAoHZW50cmllcxgCIAEoCzIPLlBldEVudHJpZXNJbmZvIr8BChhQcmV2",
+          "aWV3UGV0RW50cmllc1JlcXVlc3QSDgoGcGV0X2lkGAEgASgEEhUKDXN0YXRl",
+          "X3ZlcnNpb24YAiABKAQSFgoOY29uZmlnX3ZlcnNpb24YAyABKA0SNQoGdGFy",
+          "Z2V0GAQgAygLMiUuUHJldmlld1BldEVudHJpZXNSZXF1ZXN0LlRhcmdldEVu",
+          "dHJ5Gi0KC1RhcmdldEVudHJ5EgsKA2tleRgBIAEoDRINCgV2YWx1ZRgCIAEo",
+          "DToCOAEiZQoZUHJldmlld1BldEVudHJpZXNSZXNwb25zZRImCg1lcnJvcl9t",
+          "ZXNzYWdlGAEgASgLMg8uVGlwSW5mb01lc3NhZ2USIAoHZW50cmllcxgCIAEo",
+          "CzIPLlBldEVudHJpZXNJbmZvIs0BChVTYXZlUGV0RW50cmllc1JlcXVlc3QS",
+          "DgoGcGV0X2lkGAEgASgEEhUKDXN0YXRlX3ZlcnNpb24YAiABKAQSFgoOY29u",
+          "ZmlnX3ZlcnNpb24YAyABKA0SMgoGdGFyZ2V0GAQgAygLMiIuU2F2ZVBldEVu",
+          "dHJpZXNSZXF1ZXN0LlRhcmdldEVudHJ5EhIKCnJlcXVlc3RfaWQYBSABKAka",
+          "LQoLVGFyZ2V0RW50cnkSCwoDa2V5GAEgASgNEg0KBXZhbHVlGAIgASgNOgI4",
+          "ASKIAQoWU2F2ZVBldEVudHJpZXNSZXNwb25zZRImCg1lcnJvcl9tZXNzYWdl",
+          "GAEgASgLMg8uVGlwSW5mb01lc3NhZ2USIAoHZW50cmllcxgCIAEoCzIPLlBl",
+          "dEVudHJpZXNJbmZvEhIKCnJlcXVlc3RfaWQYAyABKAkSEAoIcmVwbGF5ZWQY",
+          "BCABKAgijgEKG1N3aXRjaFBldEVudHJ5UHJlc2V0UmVxdWVzdBIOCgZwZXRf",
+          "aWQYASABKAQSDwoHc2xvdF9pZBgCIAEoDRILCgN0YWcYAyABKA0SFQoNc3Rh",
+          "dGVfdmVyc2lvbhgEIAEoBBIWCg5jb25maWdfdmVyc2lvbhgFIAEoDRISCgpy",
+          "ZXF1ZXN0X2lkGAYgASgJIo4BChxTd2l0Y2hQZXRFbnRyeVByZXNldFJlc3Bv",
+          "bnNlEiYKDWVycm9yX21lc3NhZ2UYASABKAsyDy5UaXBJbmZvTWVzc2FnZRIg",
+          "CgdlbnRyaWVzGAIgASgLMg8uUGV0RW50cmllc0luZm8SEgoKcmVxdWVzdF9p",
+          "ZBgDIAEoCRIQCghyZXBsYXllZBgEIAEoCCJYChRBc2NlbmRQZXRUaWVyUmVx",
+          "dWVzdBIOCgZwZXRfaWQYASABKAQSFQoNZXhwZWN0ZWRfdGllchgCIAEoDRIZ",
+          "ChFjbGllbnRfcmVxdWVzdF9pZBgDIAEoBCKoAQoVQXNjZW5kUGV0VGllclJl",
+          "c3BvbnNlEiYKDWVycm9yX21lc3NhZ2UYASABKAsyDy5UaXBJbmZvTWVzc2Fn",
+          "ZRIaCgRwZXRzGAIgASgLMgwuUGV0TGlzdEluZm8SDAoEZ29sZBgDIAEoBBIZ",
+          "ChFjbGllbnRfcmVxdWVzdF9pZBgEIAEoBBIQCghyZXBsYXllZBgFIAEoCBIQ",
+          "CghuZXdfdGllchgGIAEoDSJgChlTYXZlUGV0U3F1YWRQcmVzZXRSZXF1ZXN0",
+          "Eg8KB3Nsb3RfaWQYASABKA0SCwoDdGFnGAIgASgNEg8KB3BldF9pZHMYAyAD",
+          "KAQSFAoMc3VtbW9uX2ZpcnN0GAQgASgIImAKGlNhdmVQZXRTcXVhZFByZXNl",
+          "dFJlc3BvbnNlEiYKDWVycm9yX21lc3NhZ2UYASABKAsyDy5UaXBJbmZvTWVz",
+          "c2FnZRIaCgRwZXRzGAIgASgLMgwuUGV0TGlzdEluZm8ifQofVW5sb2NrUGV0",
+          "U3F1YWRQcmVzZXRTbG90UmVxdWVzdBIZChFjbGllbnRfcmVxdWVzdF9pZBgB",
+          "IAEoBBIfChdleHBlY3RlZF91bmxvY2tlZF9zbG90cxgCIAEoDRIeChZleHBl",
+          "Y3RlZF9wcmljZV9kaWFtb25kGAMgASgEIsABCiBVbmxvY2tQZXRTcXVhZFBy",
+          "ZXNldFNsb3RSZXNwb25zZRImCg1lcnJvcl9tZXNzYWdlGAEgASgLMg8uVGlw",
+          "SW5mb01lc3NhZ2USEAoIcmVwbGF5ZWQYAiABKAgSFgoOdW5sb2NrZWRfc2xv",
+          "dHMYAyABKA0SFQoNc3BlbnRfZGlhbW9uZBgEIAEoBBIXCg9kaWFtb25kX2Jh",
+          "bGFuY2UYBSABKAQSGgoEcGV0cxgGIAEoCzIMLlBldExpc3RJbmZvMsQJChRT",
+          "Y2VuZVBldENsaWVudFBsYXllchI1CgpHZXRQZXRMaXN0EhIuR2V0UGV0TGlz",
+          "dFJlcXVlc3QaEy5HZXRQZXRMaXN0UmVzcG9uc2USMgoJU3VtbW9uUGV0EhEu",
+          "U3VtbW9uUGV0UmVxdWVzdBoSLlN1bW1vblBldFJlc3BvbnNlEjIKCVJlY2Fs",
+          "bFBldBIRLlJlY2FsbFBldFJlcXVlc3QaEi5SZWNhbGxQZXRSZXNwb25zZRJK",
+          "ChFBbGxvY2F0ZVBldFBvaW50cxIZLkFsbG9jYXRlUGV0UG9pbnRzUmVxdWVz",
+          "dBoaLkFsbG9jYXRlUGV0UG9pbnRzUmVzcG9uc2USQQoOUmVzZXRQZXRQb2lu",
+          "dHMSFi5SZXNldFBldFBvaW50c1JlcXVlc3QaFy5SZXNldFBldFBvaW50c1Jl",
+          "c3BvbnNlElYKFUF1dG9BbGxvY2F0ZVBldFBvaW50cxIdLkF1dG9BbGxvY2F0",
+          "ZVBldFBvaW50c1JlcXVlc3QaHi5BdXRvQWxsb2NhdGVQZXRQb2ludHNSZXNw",
+          "b25zZRIyCglSZW5hbWVQZXQSES5SZW5hbWVQZXRSZXF1ZXN0GhIuUmVuYW1l",
+          "UGV0UmVzcG9uc2USOQoUTm90aWZ5UGV0TGlzdENoYW5nZWQSEi5QZXRMaXN0",
+          "Q2hhbmdlZFMyQxoGLkVtcHR5IgWImcgBAhI1CgpHbUdyYW50UGV0EhIuR21H",
+          "cmFudFBldFJlcXVlc3QaEy5HbUdyYW50UGV0UmVzcG9uc2USNQoKR2V0UGV0",
+          "U2hvcBISLkdldFBldFNob3BSZXF1ZXN0GhMuR2V0UGV0U2hvcFJlc3BvbnNl",
+          "EikKBkJ1eVBldBIOLkJ1eVBldFJlcXVlc3QaDy5CdXlQZXRSZXNwb25zZRI+",
+          "Cg1HZXRQZXRFbnRyaWVzEhUuR2V0UGV0RW50cmllc1JlcXVlc3QaFi5HZXRQ",
+          "ZXRFbnRyaWVzUmVzcG9uc2USSgoRUHJldmlld1BldEVudHJpZXMSGS5QcmV2",
+          "aWV3UGV0RW50cmllc1JlcXVlc3QaGi5QcmV2aWV3UGV0RW50cmllc1Jlc3Bv",
+          "bnNlEkEKDlNhdmVQZXRFbnRyaWVzEhYuU2F2ZVBldEVudHJpZXNSZXF1ZXN0",
+          "GhcuU2F2ZVBldEVudHJpZXNSZXNwb25zZRJTChRTd2l0Y2hQZXRFbnRyeVBy",
+          "ZXNldBIcLlN3aXRjaFBldEVudHJ5UHJlc2V0UmVxdWVzdBodLlN3aXRjaFBl",
+          "dEVudHJ5UHJlc2V0UmVzcG9uc2USPgoNQXNjZW5kUGV0VGllchIVLkFzY2Vu",
+          "ZFBldFRpZXJSZXF1ZXN0GhYuQXNjZW5kUGV0VGllclJlc3BvbnNlEk0KElNh",
+          "dmVQZXRTcXVhZFByZXNldBIaLlNhdmVQZXRTcXVhZFByZXNldFJlcXVlc3Qa",
+          "Gy5TYXZlUGV0U3F1YWRQcmVzZXRSZXNwb25zZRJfChhVbmxvY2tQZXRTcXVh",
+          "ZFByZXNldFNsb3QSIC5VbmxvY2tQZXRTcXVhZFByZXNldFNsb3RSZXF1ZXN0",
+          "GiEuVW5sb2NrUGV0U3F1YWRQcmVzZXRTbG90UmVzcG9uc2UaCoCowwEBiKjD",
+          "AQFCDloFc2NlbmWAAQGY1GEDYgZwcm90bzM="));
     descriptor = pbr::FileDescriptor.FromGeneratedCode(descriptorData,
         new pbr::FileDescriptor[] { global::ProtoOptionReflection.Descriptor, global::TipReflection.Descriptor, global::EmptyReflection.Descriptor, global::PetCultivationEffectsReflection.Descriptor, },
         new pbr::GeneratedClrTypeInfo(null, null, new pbr::GeneratedClrTypeInfo[] {
-          new pbr::GeneratedClrTypeInfo(typeof(global::PetDimensionInfo), global::PetDimensionInfo.Parser, new[]{ "DimensionId", "PoolId", "Name", "Desc", "Allocated", "Value", "Cap", "Sort", "Aptitude" }, null, null, null, null),
+          new pbr::GeneratedClrTypeInfo(typeof(global::PetDimensionInfo), global::PetDimensionInfo.Parser, new[]{ "DimensionId", "PoolId", "Allocated", "Value", "Cap", "Sort", "Aptitude" }, null, null, null, null),
           new pbr::GeneratedClrTypeInfo(typeof(global::PetDerivedInfo), global::PetDerivedInfo.Parser, new[]{ "MaxHealth", "MaxMana", "PhysicalAttack", "MagicAttack", "Speed", "Defense", "Health", "Mana" }, null, null, null, null),
-          new pbr::GeneratedClrTypeInfo(typeof(global::PetTierAscensionInfo), global::PetTierAscensionInfo.Parser, new[]{ "NextTier", "NextTierName", "NextArtKey", "MinPetLevel", "CostItemId", "CostItemCount", "CostGold", "BonusEntryPoints", "OwnedItemCount", "CanAscend", "BlockTipId" }, null, null, null, null),
-          new pbr::GeneratedClrTypeInfo(typeof(global::PetInfo), global::PetInfo.Parser, new[]{ "PetId", "PetTableId", "Name", "Level", "Quality", "ModelId", "IsActive", "TotalPoints", "RemainingPoints", "PoolId", "ResetCostGold", "Growth", "Dimensions", "Derived", "SkillTableIds", "CultivationTier", "CultivationTierName", "CultivationArtKey", "Entries", "NextTier", "Desc", "CosmeticId", "CosmeticArtKey" }, null, null, null, null),
+          new pbr::GeneratedClrTypeInfo(typeof(global::PetTierAscensionInfo), global::PetTierAscensionInfo.Parser, new[]{ "NextTier", "NextArtKey", "MinPetLevel", "CostItemId", "CostItemCount", "CostGold", "BonusEntryPoints", "OwnedItemCount", "CanAscend", "BlockTipId" }, null, null, null, null),
+          new pbr::GeneratedClrTypeInfo(typeof(global::PetInfo), global::PetInfo.Parser, new[]{ "PetId", "PetTableId", "Name", "Level", "Quality", "ModelId", "IsActive", "TotalPoints", "RemainingPoints", "PoolId", "ResetCostGold", "Growth", "Dimensions", "Derived", "SkillTableIds", "CultivationTier", "CultivationArtKey", "Entries", "NextTier", "CosmeticId", "CosmeticArtKey" }, null, null, null, null),
           new pbr::GeneratedClrTypeInfo(typeof(global::PetSquadPresetInfo), global::PetSquadPresetInfo.Parser, new[]{ "SlotId", "Tag", "PetIds" }, null, null, null, null),
           new pbr::GeneratedClrTypeInfo(typeof(global::PetListInfo), global::PetListInfo.Parser, new[]{ "Pets", "ActivePetId", "MaxPets", "RenameCostGold", "SquadPresets", "UnlockedSquadPresetSlots", "EffectiveSquadPresetSlots", "MaxSquadPresetSlots", "NextSquadSlotPriceDiamond" }, null, null, null, null),
           new pbr::GeneratedClrTypeInfo(typeof(global::GetPetListRequest), global::GetPetListRequest.Parser, null, null, null, null, null),
@@ -213,12 +213,12 @@ public static partial class PlayerPetReflection {
           new pbr::GeneratedClrTypeInfo(typeof(global::PetListChangedS2C), global::PetListChangedS2C.Parser, new[]{ "Pets" }, null, null, null, null),
           new pbr::GeneratedClrTypeInfo(typeof(global::GmGrantPetRequest), global::GmGrantPetRequest.Parser, new[]{ "PetTableId" }, null, null, null, null),
           new pbr::GeneratedClrTypeInfo(typeof(global::GmGrantPetResponse), global::GmGrantPetResponse.Parser, new[]{ "ErrorMessage", "Pets", "PetId" }, null, null, null, null),
-          new pbr::GeneratedClrTypeInfo(typeof(global::PetShopOffer), global::PetShopOffer.Parser, new[]{ "PetTableId", "Name", "ModelId", "UnlockLevel", "PriceGold", "Desc" }, null, null, null, null),
+          new pbr::GeneratedClrTypeInfo(typeof(global::PetShopOffer), global::PetShopOffer.Parser, new[]{ "PetTableId", "ModelId", "UnlockLevel", "PriceGold" }, null, null, null, null),
           new pbr::GeneratedClrTypeInfo(typeof(global::GetPetShopRequest), global::GetPetShopRequest.Parser, null, null, null, null, null),
           new pbr::GeneratedClrTypeInfo(typeof(global::GetPetShopResponse), global::GetPetShopResponse.Parser, new[]{ "ErrorMessage", "Offers", "Gold", "NextPurchaseSequence" }, null, null, null, null),
           new pbr::GeneratedClrTypeInfo(typeof(global::BuyPetRequest), global::BuyPetRequest.Parser, new[]{ "PetTableId", "PurchaseSequence", "PriceGold" }, null, null, null, null),
           new pbr::GeneratedClrTypeInfo(typeof(global::BuyPetResponse), global::BuyPetResponse.Parser, new[]{ "ErrorMessage", "Pets", "PetId", "Gold", "NextPurchaseSequence" }, null, null, null, null),
-          new pbr::GeneratedClrTypeInfo(typeof(global::PetEntryInfo), global::PetEntryInfo.Parser, new[]{ "Id", "Name", "Desc", "Category", "Channel", "StateKind", "Cap", "PerPointBps", "Allocated", "EffectiveBps", "Sort", "Icon" }, null, null, null, null),
+          new pbr::GeneratedClrTypeInfo(typeof(global::PetEntryInfo), global::PetEntryInfo.Parser, new[]{ "Id", "Category", "Channel", "StateKind", "Cap", "PerPointBps", "Allocated", "EffectiveBps", "Sort", "Icon" }, null, null, null, null),
           new pbr::GeneratedClrTypeInfo(typeof(global::PetEntryPresetSummary), global::PetEntryPresetSummary.Parser, new[]{ "SlotId", "Tag", "UsedPoints", "Allocated" }, null, null, null, new pbr::GeneratedClrTypeInfo[] { null, }),
           new pbr::GeneratedClrTypeInfo(typeof(global::PetEntriesInfo), global::PetEntriesInfo.Parser, new[]{ "PetId", "StateVersion", "ConfigVersion", "TotalPoints", "RemainingPoints", "MaxDirections", "Entries", "Effects", "Effective", "UnknownUsedPoints", "LastRequestId", "ActivePresetSlot", "Presets" }, null, null, null, null),
           new pbr::GeneratedClrTypeInfo(typeof(global::GetPetEntriesRequest), global::GetPetEntriesRequest.Parser, new[]{ "PetId" }, null, null, null, null),
@@ -281,8 +281,6 @@ public sealed partial class PetDimensionInfo : pb::IMessage<PetDimensionInfo>
   public PetDimensionInfo(PetDimensionInfo other) : this() {
     dimensionId_ = other.dimensionId_;
     poolId_ = other.poolId_;
-    name_ = other.name_;
-    desc_ = other.desc_;
     allocated_ = other.allocated_;
     value_ = other.value_;
     cap_ = other.cap_;
@@ -318,33 +316,6 @@ public sealed partial class PetDimensionInfo : pb::IMessage<PetDimensionInfo>
     get { return poolId_; }
     set {
       poolId_ = value;
-    }
-  }
-
-  /// <summary>Field number for the "name" field.</summary>
-  public const int NameFieldNumber = 3;
-  private string name_ = "";
-  /// <summary>
-  /// 体质 / 灵力 / 力量 / 敏捷
-  /// </summary>
-  [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-  [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-  public string Name {
-    get { return name_; }
-    set {
-      name_ = pb::ProtoPreconditions.CheckNotNull(value, "value");
-    }
-  }
-
-  /// <summary>Field number for the "desc" field.</summary>
-  public const int DescFieldNumber = 4;
-  private string desc_ = "";
-  [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-  [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-  public string Desc {
-    get { return desc_; }
-    set {
-      desc_ = pb::ProtoPreconditions.CheckNotNull(value, "value");
     }
   }
 
@@ -437,8 +408,6 @@ public sealed partial class PetDimensionInfo : pb::IMessage<PetDimensionInfo>
     }
     if (DimensionId != other.DimensionId) return false;
     if (PoolId != other.PoolId) return false;
-    if (Name != other.Name) return false;
-    if (Desc != other.Desc) return false;
     if (Allocated != other.Allocated) return false;
     if (Value != other.Value) return false;
     if (Cap != other.Cap) return false;
@@ -453,8 +422,6 @@ public sealed partial class PetDimensionInfo : pb::IMessage<PetDimensionInfo>
     int hash = 1;
     if (DimensionId != 0) hash ^= DimensionId.GetHashCode();
     if (PoolId != 0) hash ^= PoolId.GetHashCode();
-    if (Name.Length != 0) hash ^= Name.GetHashCode();
-    if (Desc.Length != 0) hash ^= Desc.GetHashCode();
     if (Allocated != 0) hash ^= Allocated.GetHashCode();
     if (Value != 0UL) hash ^= Value.GetHashCode();
     if (Cap != 0) hash ^= Cap.GetHashCode();
@@ -485,14 +452,6 @@ public sealed partial class PetDimensionInfo : pb::IMessage<PetDimensionInfo>
     if (PoolId != 0) {
       output.WriteRawTag(16);
       output.WriteUInt32(PoolId);
-    }
-    if (Name.Length != 0) {
-      output.WriteRawTag(26);
-      output.WriteString(Name);
-    }
-    if (Desc.Length != 0) {
-      output.WriteRawTag(34);
-      output.WriteString(Desc);
     }
     if (Allocated != 0) {
       output.WriteRawTag(40);
@@ -532,14 +491,6 @@ public sealed partial class PetDimensionInfo : pb::IMessage<PetDimensionInfo>
       output.WriteRawTag(16);
       output.WriteUInt32(PoolId);
     }
-    if (Name.Length != 0) {
-      output.WriteRawTag(26);
-      output.WriteString(Name);
-    }
-    if (Desc.Length != 0) {
-      output.WriteRawTag(34);
-      output.WriteString(Desc);
-    }
     if (Allocated != 0) {
       output.WriteRawTag(40);
       output.WriteUInt32(Allocated);
@@ -576,12 +527,6 @@ public sealed partial class PetDimensionInfo : pb::IMessage<PetDimensionInfo>
     if (PoolId != 0) {
       size += 1 + pb::CodedOutputStream.ComputeUInt32Size(PoolId);
     }
-    if (Name.Length != 0) {
-      size += 1 + pb::CodedOutputStream.ComputeStringSize(Name);
-    }
-    if (Desc.Length != 0) {
-      size += 1 + pb::CodedOutputStream.ComputeStringSize(Desc);
-    }
     if (Allocated != 0) {
       size += 1 + pb::CodedOutputStream.ComputeUInt32Size(Allocated);
     }
@@ -614,12 +559,6 @@ public sealed partial class PetDimensionInfo : pb::IMessage<PetDimensionInfo>
     }
     if (other.PoolId != 0) {
       PoolId = other.PoolId;
-    }
-    if (other.Name.Length != 0) {
-      Name = other.Name;
-    }
-    if (other.Desc.Length != 0) {
-      Desc = other.Desc;
     }
     if (other.Allocated != 0) {
       Allocated = other.Allocated;
@@ -661,14 +600,6 @@ public sealed partial class PetDimensionInfo : pb::IMessage<PetDimensionInfo>
         }
         case 16: {
           PoolId = input.ReadUInt32();
-          break;
-        }
-        case 26: {
-          Name = input.ReadString();
-          break;
-        }
-        case 34: {
-          Desc = input.ReadString();
           break;
         }
         case 40: {
@@ -716,14 +647,6 @@ public sealed partial class PetDimensionInfo : pb::IMessage<PetDimensionInfo>
         }
         case 16: {
           PoolId = input.ReadUInt32();
-          break;
-        }
-        case 26: {
-          Name = input.ReadString();
-          break;
-        }
-        case 34: {
-          Desc = input.ReadString();
           break;
         }
         case 40: {
@@ -1214,7 +1137,7 @@ public sealed partial class PetDerivedInfo : pb::IMessage<PetDerivedInfo>
 }
 
 /// <summary>
-/// 宝宝灵阶突破（五阶养成闭环）下一阶预览，客户端零配表直接渲染。
+/// 宝宝灵阶突破（五阶养成闭环）下一阶预览；阶名由客户端按 next_tier 查 PetTier 表。
 /// </summary>
 [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
 public sealed partial class PetTierAscensionInfo : pb::IMessage<PetTierAscensionInfo>
@@ -1252,7 +1175,6 @@ public sealed partial class PetTierAscensionInfo : pb::IMessage<PetTierAscension
   [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
   public PetTierAscensionInfo(PetTierAscensionInfo other) : this() {
     nextTier_ = other.nextTier_;
-    nextTierName_ = other.nextTierName_;
     nextArtKey_ = other.nextArtKey_;
     minPetLevel_ = other.minPetLevel_;
     costItemId_ = other.costItemId_;
@@ -1283,18 +1205,6 @@ public sealed partial class PetTierAscensionInfo : pb::IMessage<PetTierAscension
     get { return nextTier_; }
     set {
       nextTier_ = value;
-    }
-  }
-
-  /// <summary>Field number for the "next_tier_name" field.</summary>
-  public const int NextTierNameFieldNumber = 2;
-  private string nextTierName_ = "";
-  [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-  [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-  public string NextTierName {
-    get { return nextTierName_; }
-    set {
-      nextTierName_ = pb::ProtoPreconditions.CheckNotNull(value, "value");
     }
   }
 
@@ -1434,7 +1344,6 @@ public sealed partial class PetTierAscensionInfo : pb::IMessage<PetTierAscension
       return true;
     }
     if (NextTier != other.NextTier) return false;
-    if (NextTierName != other.NextTierName) return false;
     if (NextArtKey != other.NextArtKey) return false;
     if (MinPetLevel != other.MinPetLevel) return false;
     if (CostItemId != other.CostItemId) return false;
@@ -1452,7 +1361,6 @@ public sealed partial class PetTierAscensionInfo : pb::IMessage<PetTierAscension
   public override int GetHashCode() {
     int hash = 1;
     if (NextTier != 0) hash ^= NextTier.GetHashCode();
-    if (NextTierName.Length != 0) hash ^= NextTierName.GetHashCode();
     if (NextArtKey.Length != 0) hash ^= NextArtKey.GetHashCode();
     if (MinPetLevel != 0) hash ^= MinPetLevel.GetHashCode();
     if (CostItemId != 0) hash ^= CostItemId.GetHashCode();
@@ -1483,10 +1391,6 @@ public sealed partial class PetTierAscensionInfo : pb::IMessage<PetTierAscension
     if (NextTier != 0) {
       output.WriteRawTag(8);
       output.WriteUInt32(NextTier);
-    }
-    if (NextTierName.Length != 0) {
-      output.WriteRawTag(18);
-      output.WriteString(NextTierName);
     }
     if (NextArtKey.Length != 0) {
       output.WriteRawTag(26);
@@ -1538,10 +1442,6 @@ public sealed partial class PetTierAscensionInfo : pb::IMessage<PetTierAscension
       output.WriteRawTag(8);
       output.WriteUInt32(NextTier);
     }
-    if (NextTierName.Length != 0) {
-      output.WriteRawTag(18);
-      output.WriteString(NextTierName);
-    }
     if (NextArtKey.Length != 0) {
       output.WriteRawTag(26);
       output.WriteString(NextArtKey);
@@ -1591,9 +1491,6 @@ public sealed partial class PetTierAscensionInfo : pb::IMessage<PetTierAscension
     if (NextTier != 0) {
       size += 1 + pb::CodedOutputStream.ComputeUInt32Size(NextTier);
     }
-    if (NextTierName.Length != 0) {
-      size += 1 + pb::CodedOutputStream.ComputeStringSize(NextTierName);
-    }
     if (NextArtKey.Length != 0) {
       size += 1 + pb::CodedOutputStream.ComputeStringSize(NextArtKey);
     }
@@ -1635,9 +1532,6 @@ public sealed partial class PetTierAscensionInfo : pb::IMessage<PetTierAscension
     }
     if (other.NextTier != 0) {
       NextTier = other.NextTier;
-    }
-    if (other.NextTierName.Length != 0) {
-      NextTierName = other.NextTierName;
     }
     if (other.NextArtKey.Length != 0) {
       NextArtKey = other.NextArtKey;
@@ -1687,10 +1581,6 @@ public sealed partial class PetTierAscensionInfo : pb::IMessage<PetTierAscension
           break;
         case 8: {
           NextTier = input.ReadUInt32();
-          break;
-        }
-        case 18: {
-          NextTierName = input.ReadString();
           break;
         }
         case 26: {
@@ -1750,10 +1640,6 @@ public sealed partial class PetTierAscensionInfo : pb::IMessage<PetTierAscension
           break;
         case 8: {
           NextTier = input.ReadUInt32();
-          break;
-        }
-        case 18: {
-          NextTierName = input.ReadString();
           break;
         }
         case 26: {
@@ -1850,11 +1736,9 @@ public sealed partial class PetInfo : pb::IMessage<PetInfo>
     derived_ = other.derived_ != null ? other.derived_.Clone() : null;
     skillTableIds_ = other.skillTableIds_.Clone();
     cultivationTier_ = other.cultivationTier_;
-    cultivationTierName_ = other.cultivationTierName_;
     cultivationArtKey_ = other.cultivationArtKey_;
     entries_ = other.entries_ != null ? other.entries_.Clone() : null;
     nextTier_ = other.nextTier_ != null ? other.nextTier_.Clone() : null;
-    desc_ = other.desc_;
     cosmeticId_ = other.cosmeticId_;
     cosmeticArtKey_ = other.cosmeticArtKey_;
     _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
@@ -1894,7 +1778,7 @@ public sealed partial class PetInfo : pb::IMessage<PetInfo>
   public const int NameFieldNumber = 3;
   private string name_ = "";
   /// <summary>
-  /// 展示名(玩家未改名时是 PetTable.name)
+  /// 玩家给灵宠起的名;没起过为空,客户端按灵宠种类 ID 查 Pet 表显示物种名。玩家写的字,客户端不解析 @@i18n 令牌
   /// </summary>
   [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
   [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
@@ -2083,18 +1967,6 @@ public sealed partial class PetInfo : pb::IMessage<PetInfo>
     }
   }
 
-  /// <summary>Field number for the "cultivation_tier_name" field.</summary>
-  public const int CultivationTierNameFieldNumber = 18;
-  private string cultivationTierName_ = "";
-  [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-  [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-  public string CultivationTierName {
-    get { return cultivationTierName_; }
-    set {
-      cultivationTierName_ = pb::ProtoPreconditions.CheckNotNull(value, "value");
-    }
-  }
-
   /// <summary>Field number for the "cultivation_art_key" field.</summary>
   public const int CultivationArtKeyFieldNumber = 19;
   private string cultivationArtKey_ = "";
@@ -2131,21 +2003,6 @@ public sealed partial class PetInfo : pb::IMessage<PetInfo>
     get { return nextTier_; }
     set {
       nextTier_ = value;
-    }
-  }
-
-  /// <summary>Field number for the "desc" field.</summary>
-  public const int DescFieldNumber = 16;
-  private string desc_ = "";
-  /// <summary>
-  /// 种类说明(PetTable.desc),客户端 tooltip 用
-  /// </summary>
-  [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-  [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-  public string Desc {
-    get { return desc_; }
-    set {
-      desc_ = pb::ProtoPreconditions.CheckNotNull(value, "value");
     }
   }
 
@@ -2210,11 +2067,9 @@ public sealed partial class PetInfo : pb::IMessage<PetInfo>
     if (!object.Equals(Derived, other.Derived)) return false;
     if(!skillTableIds_.Equals(other.skillTableIds_)) return false;
     if (CultivationTier != other.CultivationTier) return false;
-    if (CultivationTierName != other.CultivationTierName) return false;
     if (CultivationArtKey != other.CultivationArtKey) return false;
     if (!object.Equals(Entries, other.Entries)) return false;
     if (!object.Equals(NextTier, other.NextTier)) return false;
-    if (Desc != other.Desc) return false;
     if (CosmeticId != other.CosmeticId) return false;
     if (CosmeticArtKey != other.CosmeticArtKey) return false;
     return Equals(_unknownFields, other._unknownFields);
@@ -2240,11 +2095,9 @@ public sealed partial class PetInfo : pb::IMessage<PetInfo>
     if (derived_ != null) hash ^= Derived.GetHashCode();
     hash ^= skillTableIds_.GetHashCode();
     if (CultivationTier != 0) hash ^= CultivationTier.GetHashCode();
-    if (CultivationTierName.Length != 0) hash ^= CultivationTierName.GetHashCode();
     if (CultivationArtKey.Length != 0) hash ^= CultivationArtKey.GetHashCode();
     if (entries_ != null) hash ^= Entries.GetHashCode();
     if (nextTier_ != null) hash ^= NextTier.GetHashCode();
-    if (Desc.Length != 0) hash ^= Desc.GetHashCode();
     if (CosmeticId != 0) hash ^= CosmeticId.GetHashCode();
     if (CosmeticArtKey.Length != 0) hash ^= CosmeticArtKey.GetHashCode();
     if (_unknownFields != null) {
@@ -2319,17 +2172,9 @@ public sealed partial class PetInfo : pb::IMessage<PetInfo>
       output.WriteMessage(Derived);
     }
     skillTableIds_.WriteTo(output, _repeated_skillTableIds_codec);
-    if (Desc.Length != 0) {
-      output.WriteRawTag(130, 1);
-      output.WriteString(Desc);
-    }
     if (CultivationTier != 0) {
       output.WriteRawTag(136, 1);
       output.WriteUInt32(CultivationTier);
-    }
-    if (CultivationTierName.Length != 0) {
-      output.WriteRawTag(146, 1);
-      output.WriteString(CultivationTierName);
     }
     if (CultivationArtKey.Length != 0) {
       output.WriteRawTag(154, 1);
@@ -2415,17 +2260,9 @@ public sealed partial class PetInfo : pb::IMessage<PetInfo>
       output.WriteMessage(Derived);
     }
     skillTableIds_.WriteTo(ref output, _repeated_skillTableIds_codec);
-    if (Desc.Length != 0) {
-      output.WriteRawTag(130, 1);
-      output.WriteString(Desc);
-    }
     if (CultivationTier != 0) {
       output.WriteRawTag(136, 1);
       output.WriteUInt32(CultivationTier);
-    }
-    if (CultivationTierName.Length != 0) {
-      output.WriteRawTag(146, 1);
-      output.WriteString(CultivationTierName);
     }
     if (CultivationArtKey.Length != 0) {
       output.WriteRawTag(154, 1);
@@ -2501,9 +2338,6 @@ public sealed partial class PetInfo : pb::IMessage<PetInfo>
     if (CultivationTier != 0) {
       size += 2 + pb::CodedOutputStream.ComputeUInt32Size(CultivationTier);
     }
-    if (CultivationTierName.Length != 0) {
-      size += 2 + pb::CodedOutputStream.ComputeStringSize(CultivationTierName);
-    }
     if (CultivationArtKey.Length != 0) {
       size += 2 + pb::CodedOutputStream.ComputeStringSize(CultivationArtKey);
     }
@@ -2512,9 +2346,6 @@ public sealed partial class PetInfo : pb::IMessage<PetInfo>
     }
     if (nextTier_ != null) {
       size += 2 + pb::CodedOutputStream.ComputeMessageSize(NextTier);
-    }
-    if (Desc.Length != 0) {
-      size += 2 + pb::CodedOutputStream.ComputeStringSize(Desc);
     }
     if (CosmeticId != 0) {
       size += 2 + pb::CodedOutputStream.ComputeUInt32Size(CosmeticId);
@@ -2581,9 +2412,6 @@ public sealed partial class PetInfo : pb::IMessage<PetInfo>
     if (other.CultivationTier != 0) {
       CultivationTier = other.CultivationTier;
     }
-    if (other.CultivationTierName.Length != 0) {
-      CultivationTierName = other.CultivationTierName;
-    }
     if (other.CultivationArtKey.Length != 0) {
       CultivationArtKey = other.CultivationArtKey;
     }
@@ -2598,9 +2426,6 @@ public sealed partial class PetInfo : pb::IMessage<PetInfo>
         NextTier = new global::PetTierAscensionInfo();
       }
       NextTier.MergeFrom(other.NextTier);
-    }
-    if (other.Desc.Length != 0) {
-      Desc = other.Desc;
     }
     if (other.CosmeticId != 0) {
       CosmeticId = other.CosmeticId;
@@ -2691,16 +2516,8 @@ public sealed partial class PetInfo : pb::IMessage<PetInfo>
           skillTableIds_.AddEntriesFrom(input, _repeated_skillTableIds_codec);
           break;
         }
-        case 130: {
-          Desc = input.ReadString();
-          break;
-        }
         case 136: {
           CultivationTier = input.ReadUInt32();
-          break;
-        }
-        case 146: {
-          CultivationTierName = input.ReadString();
           break;
         }
         case 154: {
@@ -2812,16 +2629,8 @@ public sealed partial class PetInfo : pb::IMessage<PetInfo>
           skillTableIds_.AddEntriesFrom(ref input, _repeated_skillTableIds_codec);
           break;
         }
-        case 130: {
-          Desc = input.ReadString();
-          break;
-        }
         case 136: {
           CultivationTier = input.ReadUInt32();
-          break;
-        }
-        case 146: {
-          CultivationTierName = input.ReadString();
           break;
         }
         case 154: {
@@ -7545,11 +7354,9 @@ public sealed partial class PetShopOffer : pb::IMessage<PetShopOffer>
   [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
   public PetShopOffer(PetShopOffer other) : this() {
     petTableId_ = other.petTableId_;
-    name_ = other.name_;
     modelId_ = other.modelId_;
     unlockLevel_ = other.unlockLevel_;
     priceGold_ = other.priceGold_;
-    desc_ = other.desc_;
     _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
   }
 
@@ -7568,18 +7375,6 @@ public sealed partial class PetShopOffer : pb::IMessage<PetShopOffer>
     get { return petTableId_; }
     set {
       petTableId_ = value;
-    }
-  }
-
-  /// <summary>Field number for the "name" field.</summary>
-  public const int NameFieldNumber = 2;
-  private string name_ = "";
-  [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-  [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-  public string Name {
-    get { return name_; }
-    set {
-      name_ = pb::ProtoPreconditions.CheckNotNull(value, "value");
     }
   }
 
@@ -7619,18 +7414,6 @@ public sealed partial class PetShopOffer : pb::IMessage<PetShopOffer>
     }
   }
 
-  /// <summary>Field number for the "desc" field.</summary>
-  public const int DescFieldNumber = 6;
-  private string desc_ = "";
-  [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-  [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-  public string Desc {
-    get { return desc_; }
-    set {
-      desc_ = pb::ProtoPreconditions.CheckNotNull(value, "value");
-    }
-  }
-
   [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
   [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
   public override bool Equals(object other) {
@@ -7647,11 +7430,9 @@ public sealed partial class PetShopOffer : pb::IMessage<PetShopOffer>
       return true;
     }
     if (PetTableId != other.PetTableId) return false;
-    if (Name != other.Name) return false;
     if (ModelId != other.ModelId) return false;
     if (UnlockLevel != other.UnlockLevel) return false;
     if (PriceGold != other.PriceGold) return false;
-    if (Desc != other.Desc) return false;
     return Equals(_unknownFields, other._unknownFields);
   }
 
@@ -7660,11 +7441,9 @@ public sealed partial class PetShopOffer : pb::IMessage<PetShopOffer>
   public override int GetHashCode() {
     int hash = 1;
     if (PetTableId != 0) hash ^= PetTableId.GetHashCode();
-    if (Name.Length != 0) hash ^= Name.GetHashCode();
     if (ModelId != 0) hash ^= ModelId.GetHashCode();
     if (UnlockLevel != 0) hash ^= UnlockLevel.GetHashCode();
     if (PriceGold != 0UL) hash ^= PriceGold.GetHashCode();
-    if (Desc.Length != 0) hash ^= Desc.GetHashCode();
     if (_unknownFields != null) {
       hash ^= _unknownFields.GetHashCode();
     }
@@ -7687,10 +7466,6 @@ public sealed partial class PetShopOffer : pb::IMessage<PetShopOffer>
       output.WriteRawTag(8);
       output.WriteUInt32(PetTableId);
     }
-    if (Name.Length != 0) {
-      output.WriteRawTag(18);
-      output.WriteString(Name);
-    }
     if (ModelId != 0) {
       output.WriteRawTag(24);
       output.WriteUInt32(ModelId);
@@ -7702,10 +7477,6 @@ public sealed partial class PetShopOffer : pb::IMessage<PetShopOffer>
     if (PriceGold != 0UL) {
       output.WriteRawTag(40);
       output.WriteUInt64(PriceGold);
-    }
-    if (Desc.Length != 0) {
-      output.WriteRawTag(50);
-      output.WriteString(Desc);
     }
     if (_unknownFields != null) {
       _unknownFields.WriteTo(output);
@@ -7721,10 +7492,6 @@ public sealed partial class PetShopOffer : pb::IMessage<PetShopOffer>
       output.WriteRawTag(8);
       output.WriteUInt32(PetTableId);
     }
-    if (Name.Length != 0) {
-      output.WriteRawTag(18);
-      output.WriteString(Name);
-    }
     if (ModelId != 0) {
       output.WriteRawTag(24);
       output.WriteUInt32(ModelId);
@@ -7736,10 +7503,6 @@ public sealed partial class PetShopOffer : pb::IMessage<PetShopOffer>
     if (PriceGold != 0UL) {
       output.WriteRawTag(40);
       output.WriteUInt64(PriceGold);
-    }
-    if (Desc.Length != 0) {
-      output.WriteRawTag(50);
-      output.WriteString(Desc);
     }
     if (_unknownFields != null) {
       _unknownFields.WriteTo(ref output);
@@ -7754,9 +7517,6 @@ public sealed partial class PetShopOffer : pb::IMessage<PetShopOffer>
     if (PetTableId != 0) {
       size += 1 + pb::CodedOutputStream.ComputeUInt32Size(PetTableId);
     }
-    if (Name.Length != 0) {
-      size += 1 + pb::CodedOutputStream.ComputeStringSize(Name);
-    }
     if (ModelId != 0) {
       size += 1 + pb::CodedOutputStream.ComputeUInt32Size(ModelId);
     }
@@ -7765,9 +7525,6 @@ public sealed partial class PetShopOffer : pb::IMessage<PetShopOffer>
     }
     if (PriceGold != 0UL) {
       size += 1 + pb::CodedOutputStream.ComputeUInt64Size(PriceGold);
-    }
-    if (Desc.Length != 0) {
-      size += 1 + pb::CodedOutputStream.ComputeStringSize(Desc);
     }
     if (_unknownFields != null) {
       size += _unknownFields.CalculateSize();
@@ -7784,9 +7541,6 @@ public sealed partial class PetShopOffer : pb::IMessage<PetShopOffer>
     if (other.PetTableId != 0) {
       PetTableId = other.PetTableId;
     }
-    if (other.Name.Length != 0) {
-      Name = other.Name;
-    }
     if (other.ModelId != 0) {
       ModelId = other.ModelId;
     }
@@ -7795,9 +7549,6 @@ public sealed partial class PetShopOffer : pb::IMessage<PetShopOffer>
     }
     if (other.PriceGold != 0UL) {
       PriceGold = other.PriceGold;
-    }
-    if (other.Desc.Length != 0) {
-      Desc = other.Desc;
     }
     _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
   }
@@ -7822,10 +7573,6 @@ public sealed partial class PetShopOffer : pb::IMessage<PetShopOffer>
           PetTableId = input.ReadUInt32();
           break;
         }
-        case 18: {
-          Name = input.ReadString();
-          break;
-        }
         case 24: {
           ModelId = input.ReadUInt32();
           break;
@@ -7836,10 +7583,6 @@ public sealed partial class PetShopOffer : pb::IMessage<PetShopOffer>
         }
         case 40: {
           PriceGold = input.ReadUInt64();
-          break;
-        }
-        case 50: {
-          Desc = input.ReadString();
           break;
         }
       }
@@ -7865,10 +7608,6 @@ public sealed partial class PetShopOffer : pb::IMessage<PetShopOffer>
           PetTableId = input.ReadUInt32();
           break;
         }
-        case 18: {
-          Name = input.ReadString();
-          break;
-        }
         case 24: {
           ModelId = input.ReadUInt32();
           break;
@@ -7879,10 +7618,6 @@ public sealed partial class PetShopOffer : pb::IMessage<PetShopOffer>
         }
         case 40: {
           PriceGold = input.ReadUInt64();
-          break;
-        }
-        case 50: {
-          Desc = input.ReadString();
           break;
         }
       }
@@ -9038,8 +8773,6 @@ public sealed partial class PetEntryInfo : pb::IMessage<PetEntryInfo>
   [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
   public PetEntryInfo(PetEntryInfo other) : this() {
     id_ = other.id_;
-    name_ = other.name_;
-    desc_ = other.desc_;
     category_ = other.category_;
     channel_ = other.channel_;
     stateKind_ = other.stateKind_;
@@ -9067,30 +8800,6 @@ public sealed partial class PetEntryInfo : pb::IMessage<PetEntryInfo>
     get { return id_; }
     set {
       id_ = value;
-    }
-  }
-
-  /// <summary>Field number for the "name" field.</summary>
-  public const int NameFieldNumber = 2;
-  private string name_ = "";
-  [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-  [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-  public string Name {
-    get { return name_; }
-    set {
-      name_ = pb::ProtoPreconditions.CheckNotNull(value, "value");
-    }
-  }
-
-  /// <summary>Field number for the "desc" field.</summary>
-  public const int DescFieldNumber = 3;
-  private string desc_ = "";
-  [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-  [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-  public string Desc {
-    get { return desc_; }
-    set {
-      desc_ = pb::ProtoPreconditions.CheckNotNull(value, "value");
     }
   }
 
@@ -9218,8 +8927,6 @@ public sealed partial class PetEntryInfo : pb::IMessage<PetEntryInfo>
       return true;
     }
     if (Id != other.Id) return false;
-    if (Name != other.Name) return false;
-    if (Desc != other.Desc) return false;
     if (Category != other.Category) return false;
     if (Channel != other.Channel) return false;
     if (StateKind != other.StateKind) return false;
@@ -9237,8 +8944,6 @@ public sealed partial class PetEntryInfo : pb::IMessage<PetEntryInfo>
   public override int GetHashCode() {
     int hash = 1;
     if (Id != 0) hash ^= Id.GetHashCode();
-    if (Name.Length != 0) hash ^= Name.GetHashCode();
-    if (Desc.Length != 0) hash ^= Desc.GetHashCode();
     if (Category != 0) hash ^= Category.GetHashCode();
     if (Channel != 0) hash ^= Channel.GetHashCode();
     if (StateKind != 0) hash ^= StateKind.GetHashCode();
@@ -9269,14 +8974,6 @@ public sealed partial class PetEntryInfo : pb::IMessage<PetEntryInfo>
     if (Id != 0) {
       output.WriteRawTag(8);
       output.WriteUInt32(Id);
-    }
-    if (Name.Length != 0) {
-      output.WriteRawTag(18);
-      output.WriteString(Name);
-    }
-    if (Desc.Length != 0) {
-      output.WriteRawTag(26);
-      output.WriteString(Desc);
     }
     if (Category != 0) {
       output.WriteRawTag(32);
@@ -9328,14 +9025,6 @@ public sealed partial class PetEntryInfo : pb::IMessage<PetEntryInfo>
       output.WriteRawTag(8);
       output.WriteUInt32(Id);
     }
-    if (Name.Length != 0) {
-      output.WriteRawTag(18);
-      output.WriteString(Name);
-    }
-    if (Desc.Length != 0) {
-      output.WriteRawTag(26);
-      output.WriteString(Desc);
-    }
     if (Category != 0) {
       output.WriteRawTag(32);
       output.WriteUInt32(Category);
@@ -9385,12 +9074,6 @@ public sealed partial class PetEntryInfo : pb::IMessage<PetEntryInfo>
     if (Id != 0) {
       size += 1 + pb::CodedOutputStream.ComputeUInt32Size(Id);
     }
-    if (Name.Length != 0) {
-      size += 1 + pb::CodedOutputStream.ComputeStringSize(Name);
-    }
-    if (Desc.Length != 0) {
-      size += 1 + pb::CodedOutputStream.ComputeStringSize(Desc);
-    }
     if (Category != 0) {
       size += 1 + pb::CodedOutputStream.ComputeUInt32Size(Category);
     }
@@ -9432,12 +9115,6 @@ public sealed partial class PetEntryInfo : pb::IMessage<PetEntryInfo>
     }
     if (other.Id != 0) {
       Id = other.Id;
-    }
-    if (other.Name.Length != 0) {
-      Name = other.Name;
-    }
-    if (other.Desc.Length != 0) {
-      Desc = other.Desc;
     }
     if (other.Category != 0) {
       Category = other.Category;
@@ -9487,14 +9164,6 @@ public sealed partial class PetEntryInfo : pb::IMessage<PetEntryInfo>
           break;
         case 8: {
           Id = input.ReadUInt32();
-          break;
-        }
-        case 18: {
-          Name = input.ReadString();
-          break;
-        }
-        case 26: {
-          Desc = input.ReadString();
           break;
         }
         case 32: {
@@ -9554,14 +9223,6 @@ public sealed partial class PetEntryInfo : pb::IMessage<PetEntryInfo>
           break;
         case 8: {
           Id = input.ReadUInt32();
-          break;
-        }
-        case 18: {
-          Name = input.ReadString();
-          break;
-        }
-        case 26: {
-          Desc = input.ReadString();
           break;
         }
         case 32: {

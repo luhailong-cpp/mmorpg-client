@@ -64,43 +64,43 @@ namespace MmorpgClient.World.NavigationAuthoring
 
         public void Validate(bool requireSpawn = false)
         {
-            if (string.IsNullOrWhiteSpace(mapKey)) throw new InvalidOperationException("请填写地图标识。");
+            if (string.IsNullOrWhiteSpace(mapKey)) throw new InvalidOperationException("Map key is required.");
             if (imageWidth < 1 || imageHeight < 1 || backgroundTiles == null || backgroundTiles.Length == 0)
-                throw new InvalidOperationException("请先选择整图或完整分块目录。");
+                throw new InvalidOperationException("Select the whole image or a complete tile directory first.");
             if (!Finite(worldRect.x) || !Finite(worldRect.y) || !Finite(worldRect.width) || !Finite(worldRect.height) ||
                 worldRect.width <= 0 || worldRect.height <= 0 || worldRect.width > 100000 || worldRect.height > 100000)
-                throw new InvalidOperationException("世界范围必须是有限的正尺寸，单边不超过100000单位。");
+                throw new InvalidOperationException("World bounds must have finite positive dimensions, at most 100000 units per side.");
             if (Math.Abs((double)worldRect.width * imageHeight - (double)worldRect.height * imageWidth) >
                 Math.Max(imageWidth, imageHeight) * .001)
-                throw new InvalidOperationException("世界范围宽高比须与底图一致；请使用按底图比例计算高度。");
+                throw new InvalidOperationException("World bounds must keep the aspect ratio of the base image; compute the height from the image ratio.");
             if (!Finite(agentRadius) || !Finite(agentHeight) || !Finite(agentClimb) || !Finite(agentSlope) || !Finite(voxelSize) ||
                 agentRadius <= 0 || agentHeight <= 0 || agentClimb < 0 || agentClimb >= agentHeight ||
                 agentSlope < 0 || agentSlope > 60 || voxelSize < .01f || voxelSize > agentRadius)
-                throw new InvalidOperationException("角色参数无效：半径/高度须大于0，台阶小于高度，坡度0–60，体素0.01至角色半径。");
+                throw new InvalidOperationException("Agent parameters are invalid: radius/height must be > 0, climb < height, slope 0-60, voxel size from 0.01 to the agent radius.");
             var cells = new HashSet<string>();
             foreach (var tile in backgroundTiles)
                 if (tile == null || tile.row < 1 || tile.column < 1 || tile.pixelWidth < 1 || tile.pixelHeight < 1 ||
                     !cells.Add(tile.row + ":" + tile.column))
-                    throw new InvalidOperationException("底图分块坐标或尺寸无效。");
-            if (polygons == null) throw new InvalidOperationException("多边形列表为空。");
+                    throw new InvalidOperationException("Base image tile coordinates or dimensions are invalid.");
+            if (polygons == null) throw new InvalidOperationException("Polygon list is null.");
             foreach (var polygon in polygons)
             {
                 if (polygon?.points == null || polygon.points.Count < 3)
-                    throw new InvalidOperationException("每个区域至少需要三个顶点。");
+                    throw new InvalidOperationException("Each area needs at least three vertices.");
                 foreach (var point in polygon.points)
                     if (!Finite(point.x) || !Finite(point.y) || point.x < 0 || point.y < 0 || point.x > imageWidth || point.y > imageHeight)
-                        throw new InvalidOperationException("区域顶点超出底图范围。");
+                        throw new InvalidOperationException("Area vertex is outside the base image.");
             }
             if (spawnSet && (!Finite(spawn.x) || !Finite(spawn.y) || !worldRect.Contains(spawn)))
-                throw new InvalidOperationException("出生点超出地图范围。");
-            if (requireSpawn && !spawnSet) throw new InvalidOperationException("请先设置出生点。");
+                throw new InvalidOperationException("Spawn is outside the map bounds.");
+            if (requireSpawn && !spawnSet) throw new InvalidOperationException("Set the spawn point first.");
         }
 
         public NavMeshBuildSettings BuildSettings()
         {
             Validate();
             var settings = NavMesh.GetSettingsByID(agentTypeId);
-            if (settings.agentTypeID == -1) throw new InvalidOperationException("选择的官方NavMesh角色类型不存在。");
+            if (settings.agentTypeID == -1) throw new InvalidOperationException("The selected Unity NavMesh agent type does not exist.");
             settings.agentRadius = agentRadius;
             settings.agentHeight = agentHeight;
             settings.agentClimb = agentClimb;

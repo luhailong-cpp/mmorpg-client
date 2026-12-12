@@ -569,7 +569,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                 {
                     if (!_request.Fail(generation)) return;
                     _seamlessPortalTravelSilent = false;
-                    Debug.LogWarning("[CityTravel] 传送请求失败：" + error);
+                    Debug.LogWarning("[CityTravel] Travel request failed: " + error);
                     _status = UiText.Get(UiTextIds.UI_GAMEPLAY_1120);
                     Refresh();
                 }));
@@ -608,7 +608,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                     if (!_request.Fail(generation)) return;
                     _pendingZoneId = 0;
                     _gateAtRequest = null;
-                    Debug.LogWarning("[CityTravel] 跨区传送请求失败：" + error);
+                    Debug.LogWarning($"[CityTravel] Cross-zone travel request failed zone={zoneId} scene={sceneConfigId}: {_game.LastFlowFailure}");
                     // 错误文本由底层按提示码给出（认不出的码退回带编号的兜底文本），直接给玩家看，方便反馈问题。
                     _status = UiText.Get(UiTextIds.UI_GAMEPLAY_1122) + error + "）";
                     Refresh();
@@ -797,7 +797,6 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                 {
                     SceneConfigId = map.SceneConfigId, Name = map.Name, Map = map,
                     Description = map.SceneConfigId == 1 ? UiText.Get(UiTextIds.UI_GAMEPLAY_1126) :
-                        map.SceneConfigId == 2 ? UiText.Get(UiTextIds.UI_GAMEPLAY_1127) :
                         map.SceneConfigId == 3 ? UiText.Get(UiTextIds.UI_GAMEPLAY_1128) :
                         map.SceneConfigId == 4 ? UiText.Get(UiTextIds.UI_GAMEPLAY_1129) :
                         map.SceneConfigId == 6 ? UiText.Get(UiTextIds.UI_GAMEPLAY_1131) :

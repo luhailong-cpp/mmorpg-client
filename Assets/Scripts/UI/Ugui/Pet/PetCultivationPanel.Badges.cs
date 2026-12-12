@@ -130,7 +130,7 @@ namespace MmorpgClient.UI.Ugui.Pet
             const float boxW = 900f, boxH = 600f;
             var panel = Art("PetAscendFrame", _ascendDialog, Mathf.Round((_width - boxW) * 0.5f), 240f, boxW, boxH, "guild_announcement", true).rectTransform;
             Art("PetAscendTitlePlate", panel, 223f, 24f, 454f, 62f, "guild_tab_selected");
-            Label("PetAscendTitle", panel, 238f, 24f, 424f, 62f, UiText.Format(UiTextIds.UI_PET_0024,pet.Name), 34f, TitleCream,
+            Label("PetAscendTitle", panel, 238f, 24f, 424f, 62f, UiText.Format(UiTextIds.UI_PET_0024,pet.DisplayName), 34f, TitleCream,
                 TextAlignmentOptions.Center, autoSize: true, minSize: 22f, role: QdaoUiTypographyRole.Primary);
             ActionButton("PetAscendClose", panel, boxW - 76f, 16f, 58f, 58f, "", false,
                 () => { _ascendVisible = false; _ascendDialog.gameObject.SetActive(false); }, "guild_close");

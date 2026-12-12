@@ -31,6 +31,7 @@ namespace MmorpgClient.World.Tianyong
             public uint PairPortalId;
             public Vector3 LandingFeet;
             public Vector3 EntryStepDirection;
+            public DouyinTransitionStyle TransitionStyle;
             public string TargetDisplayName;
             public double ExpiresAtSeconds;
         }
@@ -50,6 +51,9 @@ namespace MmorpgClient.World.Tianyong
         private bool _transitionInFlight;
         private double _transitionInFlightUntilSeconds;
         private Vector3? _lastNavigatorDestination;
+        private Vector3 _lastSampledFeet;
+        private double _lastSampledTimeSeconds;
+        private bool _hasSampledFeet;
         private static Texture2D _sharedRingTexture;
 
         public CrossMapAutoNavigator Navigator => _navigator;
@@ -81,11 +85,19 @@ namespace MmorpgClient.World.Tianyong
             _pendingLanding = null;
             _transitionInFlight = false;
             _lastNavigatorDestination = null;
+            _hasSampledFeet = false;
             _triggerModel.Reset();
             _navigator.Cancel(CrossMapNavEndReason.Disconnected);
             _overlay?.CancelVeilImmediate();
             _overlay?.SetCrossMapNavigationBanner(false);
             ClearPortalVisuals();
+        }
+
+        /// <summary>供 <see cref="TianyongMapRuntime"/> 在世界地图直传切图前截取旧场景画面，避免任何跨图闪切。</summary>
+        public void CaptureBeforeDirectSceneSwap(Camera worldCamera)
+        {
+            if (_overlay == null || _overlay.IsVeilActive || worldCamera == null) return;
+            _overlay.BeginAlgorithmicTransition(worldCamera, "North", DouyinTransitionStyle.RadialZoomThrough);
         }
 
         /// <summary>在 <see cref="TianyongMapRuntime"/> 完成新地图安装与控制器绑定后调用。</summary>
@@ -101,13 +113,16 @@ namespace MmorpgClient.World.Tianyong
             string arrivalBannerSubtitle = null;
             Vector3 landedFeet = controller != null ? controller.FeetPosition : (definition?.Spawn ?? Vector3.zero);
 
-            // 若本次切图由出口传送触发且目标图匹配，应用对称入口安全落点与入图延续步
+            // 若本次切图由出口传送触发且目标图匹配，应用对称入口安全落点、镜头同向惯性滑入与入图延续步
             if (_pendingLanding != null &&
                 _pendingLanding.TargetSceneId == sceneConfigId &&
                 now <= _pendingLanding.ExpiresAtSeconds)
             {
                 arrivedPairPortalId = _pendingLanding.PairPortalId;
-                arrivalBannerSubtitle = "出口无缝直达 · " + _pendingLanding.TargetDisplayName;
+                arrivalBannerSubtitle = "出口无缝流转 · " + _pendingLanding.TargetDisplayName;
+                var landingStyle = _pendingLanding.TransitionStyle;
+                var entryDir = _pendingLanding.EntryStepDirection;
+
                 if (controller != null && !controller.ServerDriven &&
                     controller.ActiveNavigation != null &&
                     controller.ActiveNavigation.IsWalkable(_pendingLanding.LandingFeet))
@@ -116,20 +131,39 @@ namespace MmorpgClient.World.Tianyong
                     controller.ReportPositionToServer();
                     landedFeet = _pendingLanding.LandingFeet;
 
-                    // 仅在非跨图续跑状态下沿入图方向自然迈出 2.4m，延续走路动势
-                    if (!_navigator.IsActive && _pendingLanding.EntryStepDirection.sqrMagnitude > 0.01f)
+                    // 仅在非跨图续跑状态下沿入图方向自然迈出 2.8m，延续走路动势
+                    if (!_navigator.IsActive && entryDir.sqrMagnitude > 0.01f)
                     {
-                        var glideTarget = landedFeet + _pendingLanding.EntryStepDirection * 2.4f;
+                        var glideTarget = landedFeet + entryDir * 2.8f;
                         if (controller.ActiveNavigation.IsWalkable(glideTarget))
                             controller.SetDestination(glideTarget);
                     }
                 }
+
+                // 同步启动新图镜头惯性滑入：与抖音式 GPU 着色器推镜完全同频（0.62s/0.72s 后归零回 1:1 线性跟镜）
+                float glideDuration = DouyinTransitionCurveModel.DefaultDurationSeconds(landingStyle);
+                float zoomBoost = landingStyle == DouyinTransitionStyle.RadialZoomThrough ? 0.075f : 0.052f;
+                Vector3 glideOffset = landingStyle == DouyinTransitionStyle.DirectionalFlow && entryDir.sqrMagnitude > 0.01f
+                    ? -entryDir.normalized * 10.5f
+                    : Vector3.zero;
+                _runtime?.CameraRig?.BeginEntryGlide(glideOffset, zoomBoost, glideDuration);
+
                 _pendingLanding = null;
             }
             else if (_pendingLanding != null && now > _pendingLanding.ExpiresAtSeconds)
             {
                 _pendingLanding = null;
             }
+            else if (_overlay != null && _overlay.IsVeilActive)
+            {
+                // 世界地图直传切图也同步柔和推镜落定
+                _runtime?.CameraRig?.BeginEntryGlide(
+                    Vector3.zero, 0.068f, DouyinTransitionCurveModel.DefaultRadialDurationSeconds);
+            }
+
+            _hasSampledFeet = true;
+            _lastSampledFeet = landedFeet;
+            _lastSampledTimeSeconds = now;
 
             var graph = WorldPortalCatalog.Graph;
             var outgoing = graph != null ? graph.GetOutgoingPortals(sceneConfigId) : Array.Empty<WorldPortalEdge>();
@@ -147,7 +181,7 @@ namespace MmorpgClient.World.Tianyong
             var region = graph?.FindRegionForScene(sceneConfigId);
             if (string.IsNullOrEmpty(arrivalBannerSubtitle) && region != null)
                 arrivalBannerSubtitle = region.Name + " · " + region.Subtitle;
-            _overlay?.CompleteVeil(friendlyName, arrivalBannerSubtitle);
+            _overlay?.CompleteAlgorithmicTransition(friendlyName, arrivalBannerSubtitle);
 
             if (_navigator.IsActive)
             {
@@ -260,10 +294,32 @@ namespace MmorpgClient.World.Tianyong
             }
 
             var feet = controller.FeetPosition;
+            double velX = 0d;
+            double velZ = 0d;
+            if (_hasSampledFeet)
+            {
+                double dt = now - _lastSampledTimeSeconds;
+                if (dt > 0.005d && dt < 0.5d)
+                {
+                    velX = (feet.x - _lastSampledFeet.x) / dt;
+                    velZ = (feet.z - _lastSampledFeet.z) / dt;
+                }
+            }
+            _lastSampledFeet = feet;
+            _lastSampledTimeSeconds = now;
+            _hasSampledFeet = true;
+
             bool canAutoTrigger = !blocked && !_transitionInFlight && !GameplayInputGate.IsPointerBlocked;
             var eval = _triggerModel.Evaluate(feet.x, feet.z, now, canAutoTrigger, IsEdgeOpenForCurrentSession);
 
-            if (eval.ShouldPrefetch && WorldPortalCatalog.Graph.TryGetPortal(eval.PrefetchPortalId, out var prefetchEdge))
+            // 类抖音方向速度预测预热：结合当前行进方向提前 28m 预测玩家将走入的出口并静默预热目标邻图
+            var graph = WorldPortalCatalog.Graph;
+            uint predictedPortalId = graph != null
+                ? DouyinTransitionCurveModel.EvaluatePredictivePrewarm(
+                    feet.x, feet.z, velX, velZ, graph.GetOutgoingPortals(_activeSceneId), IsEdgeOpenForCurrentSession)
+                : 0u;
+            uint prefetchPortalId = predictedPortalId != 0u ? predictedPortalId : eval.PrefetchPortalId;
+            if (prefetchPortalId != 0u && graph != null && graph.TryGetPortal(prefetchPortalId, out var prefetchEdge))
             {
                 PrewarmTargetMapAsync(prefetchEdge.ToSceneId);
             }
@@ -334,19 +390,22 @@ namespace MmorpgClient.World.Tianyong
             PrewarmTargetMapAsync(edge.ToSceneId);
 
             string targetName = WorldPortalCatalog.ResolveFriendlyName(edge.ToSceneId, targetDef.Name);
+            var style = DouyinTransitionCurveModel.ResolveStyleForPortalKind(edge.PortalKind);
             _pendingLanding = new PendingLandingContext
             {
                 TargetSceneId = edge.ToSceneId,
                 PairPortalId = edge.PairPortalId,
                 LandingFeet = new Vector3((float)edge.ToLandingUnityX, 0f, (float)edge.ToLandingUnityZ),
                 EntryStepDirection = DirectionToInwardVector(edge.EntryDirection),
+                TransitionStyle = style,
                 TargetDisplayName = targetName,
                 ExpiresAtSeconds = Time.realtimeSinceStartupAsDouble + CityTravelRequest.AcceptedHandoffBudgetSeconds,
             };
 
             _transitionInFlight = true;
             _transitionInFlightUntilSeconds = Time.realtimeSinceStartupAsDouble + 12d;
-            _overlay?.BeginVeil();
+            // 在切换场景前截取旧地图真实相机画面，启动抖音式方向/径向 GPU 流转
+            _overlay?.BeginAlgorithmicTransition(_runtime?.WorldCamera, edge.ExitDirection, style);
 
             // 联网态：经 CityTravelUiRoot 复用正式 EnterScene 权威切图（不弹阻塞大地图窗）
             if (client != null && client.InGame && client.IsGateReady && CityTravelUiRoot.Instance != null)

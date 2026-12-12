@@ -500,7 +500,7 @@ namespace MmorpgClient.UI.Ugui.Jubaozhai
                 _officialSubTab,
                 _officialSkus,
                 subTab => { _officialSubTab = subTab; _selectedOfficialSkuId = 0UL; RenderOfficialShopPage(); Changed(); },
-                sku => Confirm(UiText.Get(UiTextIds.UI_JUBAOZHAI_0037) + sku.Title + UiText.Get(UiTextIds.UI_JUBAOZHAI_0038) + Money(sku.PriceMinor, sku.Currency)
+                sku => Confirm(UiText.Get(UiTextIds.UI_JUBAOZHAI_0037) + OfficialShopCatalogModel.SkuTitle(sku) + UiText.Get(UiTextIds.UI_JUBAOZHAI_0038) + Money(sku.PriceMinor, sku.Currency)
                     + UiText.Get(UiTextIds.UI_JUBAOZHAI_0039), () => _client.BuySku(sku.SkuId, 1)),
                 () =>
                 {
@@ -591,8 +591,8 @@ namespace MmorpgClient.UI.Ugui.Jubaozhai
 
                 bool canConfirm = order.State == CommerceOrderState.WaitingConfirmation
                     && response.SellerAssets != null && response.BuyerAssets != null
-                    && ((order.BuyerPlayerId == player && !order.BuyerConfirmed && HasTrustedSummary(response.SellerAssets, response.SellerItemInstances, response.SellerPet))
-                        || (order.SellerPlayerId == player && order.BuyerConfirmed && !order.SellerConfirmed && HasTrustedSummary(response.BuyerAssets, response.BuyerItemInstances, response.BuyerPet)));
+                    && ((order.BuyerPlayerId == player && !order.BuyerConfirmed && FaceToFaceTradeDiffModel.HasTrustedSummary(response.SellerAssets, response.SellerItemInstances, response.SellerPet))
+                        || (order.SellerPlayerId == player && order.BuyerConfirmed && !order.SellerConfirmed && FaceToFaceTradeDiffModel.HasTrustedSummary(response.BuyerAssets, response.BuyerItemInstances, response.BuyerPet)));
 
                 string lockKey = order.OrderId + ":" + order.Version.ToString(CultureInfo.InvariantCulture);
                 bool localLocked = canConfirm && string.Equals(_lockedTradeKey, lockKey, StringComparison.Ordinal);
@@ -714,21 +714,7 @@ namespace MmorpgClient.UI.Ugui.Jubaozhai
             if (itemsDesc != UiText.Get(UiTextIds.GAME_BATTLE_0175)) pieces.Add(itemsDesc);
             if (assets != null && assets.CurrencyAmount != 0)
                 pieces.Add(EconomyFormat.FormatCurrency(assets.CurrencyAmount, assets.CurrencyType));
-            return pieces.Count == 0 ? UiText.Get(UiTextIds.GAME_BATTLE_0175) : string.Join("、", pieces);
-        }
-
-        private static bool HasTrustedSummary(TradeAssetSelection assets, IEnumerable<TradeOfferInstance> instances, TradeOfferInstance pet)
-        {
-            if (assets == null) return false;
-            var configs = new Dictionary<uint, uint>(); var guids = new HashSet<ulong>();
-            foreach (var item in instances)
-            {
-                if (string.IsNullOrEmpty(item.Name) || item.Count == 0) return false;
-                configs[item.ConfigId] = item.Count; guids.Add(item.InstanceId);
-            }
-            foreach (var selected in assets.Items) if (!configs.TryGetValue(selected.Key, out var count) || count < selected.Value) return false;
-            foreach (var guid in assets.ItemUuids) if (!guids.Contains(guid)) return false;
-            return assets.PetId == 0 || (pet != null && pet.InstanceId == assets.PetId && !string.IsNullOrEmpty(pet.Name));
+            return pieces.Count == 0 ? UiText.Get(UiTextIds.GAME_BATTLE_0175) : string.Join(UiText.Get(UiTextIds.COMMON_LIST_SEPARATOR), pieces);
         }
 
         private void ShowLot(AuctionLotView lot, ulong now)
@@ -903,8 +889,8 @@ namespace MmorpgClient.UI.Ugui.Jubaozhai
                 else for (int i = start; i < list.Count && i < start + 7; i++)
                 {
                     var pet = list[i]; float y = (i - start) * 70;
-                    Text(pet.Name + UiText.Get(UiTextIds.UI_JUBAOZHAI_0116) + pet.Level + (pet.IsActive ? UiText.Get(UiTextIds.UI_JUBAOZHAI_0117) : ""), 24, y, 1450);
-                    var button = Action(UiText.Get(UiTextIds.UI_GAMEPLAY_0568), 1600, y, 350, () => { _selection = new TradeAssetSelection { PetId = pet.PetId }; _selectedName = pet.Name; Clear(); ShowActivePublishForm(); Changed(); });
+                    Text(pet.DisplayName + UiText.Get(UiTextIds.UI_JUBAOZHAI_0116) + pet.Level + (pet.IsActive ? UiText.Get(UiTextIds.UI_JUBAOZHAI_0117) : ""), 24, y, 1450);
+                    var button = Action(UiText.Get(UiTextIds.UI_GAMEPLAY_0568), 1600, y, 350, () => { _selection = new TradeAssetSelection { PetId = pet.PetId }; _selectedName = pet.DisplayName; Clear(); ShowActivePublishForm(); Changed(); });
                     button.interactable = !pet.IsActive;
                 }
             }
@@ -1077,10 +1063,7 @@ namespace MmorpgClient.UI.Ugui.Jubaozhai
         }
         private static string Describe(CommerceOfferView offer, ulong viewerPlayerId = 0)
         {
-            var pieces = new List<string>();
-            foreach (var item in offer.ItemInstances) pieces.Add(FaceToFaceTradeDiffModel.DescribeOfferItem(item));
-            if (offer.Pet != null && offer.Pet.InstanceId != 0) pieces.Add(offer.Pet.Name + UiText.Get(UiTextIds.UI_JUBAOZHAI_0116) + offer.Pet.Level);
-            if (offer.Assets != null) foreach (var item in offer.Assets.Items) pieces.Add(UiText.Get(UiTextIds.UI_JUBAOZHAI_0154) + item.Key + " × " + EconomyFormat.FormatInteger(item.Value));
+            string goods = FaceToFaceTradeDiffModel.DescribeInstances(offer.Assets, offer.ItemInstances, offer.Pet);
             string designatedTag = "";
             if (offer.Order != null && offer.Order.DesignatedBuyerPlayerId != 0)
             {
@@ -1088,7 +1071,7 @@ namespace MmorpgClient.UI.Ugui.Jubaozhai
                     ? UiText.Get(UiTextIds.UI_JUBAOZHAI_0155)
                     : UiText.Format(UiTextIds.UI_JUBAOZHAI_0156,offer.Order.DesignatedBuyerPlayerId);
             }
-            return string.Join("、", pieces) + " · " + Money(offer.Order.Amount, offer.Order.Currency) + designatedTag;
+            return goods + " · " + Money(offer.Order.Amount, offer.Order.Currency) + designatedTag;
         }
         private static string CurrencyName(uint type) => EconomyFormat.CurrencyName(type);
         private static string Money(ulong amount, string currency) => EconomyFormat.FormatMoney(amount, currency);

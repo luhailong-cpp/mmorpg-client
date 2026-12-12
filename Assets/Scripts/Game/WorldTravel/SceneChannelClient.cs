@@ -504,9 +504,8 @@ namespace MmorpgClient.Game.WorldTravel
             ObserveConnection();
             uint tipId = tip?.Id ?? 0;
             if (!SwitchPending || !IsSwitchFailureTip(tipId)) return;
-            // 服务端把 scene_manager 的各种拒绝统一折成一个码,拿不到「满了还是冷却中」,所以先给通用文案。
             // 1003 / 3028 是「结果未知」:这次切线可能其实成了,所以多记一份,入场通知随后到达时补结算。
-            FailSwitch(SwitchFailedMessage, refresh: true, rememberTarget: true,
+            FailSwitch(DescribeRejectionTip(tipId, SwitchTargetChannelNo), refresh: true, rememberTarget: true,
                 outcomeUnknown: IsOutcomeUnknownTip(tipId));
             Changed?.Invoke();
         }
@@ -572,9 +571,29 @@ namespace MmorpgClient.Game.WorldTravel
         }
 
         /// <summary>
-        /// 这条服务端提示是不是「在途的这次切线没成」。只认服务端在 EnterScene 受理之后会补推的三个码
+        /// 受理后收到的切线失败提示 → 给人看的文案。服务端说得出原因的(满 / 不可用 / 冷却)直接显示那个原因,
+        /// 其余给笼统文案,再由刷新到的目录追认(见 ReviewSwitchFailure)。
+        /// </summary>
+        public static string DescribeRejectionTip(uint tipId, uint channelNo)
+        {
+            switch (tipId)
+            {
+                case (uint)scene_error.KEnterSceneSceneFull: return LineFullText(channelNo);
+                case (uint)scene_error.KSceneChannelUnavailable:
+                    return SceneChannelModels.DescribeBlock(SceneChannelBlockReason.Unavailable);
+                // 服务端不下发剩余秒数,所以不带倒计时。
+                case (uint)scene_error.KSceneChannelSwitchCooldown:
+                    return SceneChannelModels.DescribeBlock(SceneChannelBlockReason.CoolingDown);
+                default: return SwitchFailedMessage;
+            }
+        }
+
+        /// <summary>
+        /// 这条服务端提示是不是「在途的这次切线没成」。只认服务端在 EnterScene 受理之后会补推的码
         /// (服务端 player_lifecycle.cpp 的换图应答 / 传输失败分支,gate 的路由失败分支):
-        ///  - kEnterSceneFailed:scene_manager 拒绝(满 / 冷却 / 回收中 / 功能关闭 …),或交接起不来、中途放弃;
+        ///  - kEnterSceneSceneFull / kSceneChannelUnavailable / kSceneChannelSwitchCooldown:scene_manager 选线预检的三个
+        ///    业务拒绝(满 / 正在回收或切线关闭 / 冷却中),只有切线会收到(服务端 SceneChangeRejectionTip);
+        ///  - kEnterSceneFailed:scene_manager 的其它拒绝,或交接起不来、中途放弃;
         ///  - kEnterSceneChangingScene:要起跨节点交接时发现已有一次交接在途,这次请求被丢弃;
         ///  - kServiceUnavailable:scene 到 scene_manager 的调用传输失败,或 gate 路由不到 scene 节点。
         ///  - kEnterSceneServerBusy:新版服务端在「换图时内部调用没拿到结果」时用它取代上一条(同样是结果未知)。
@@ -586,6 +605,9 @@ namespace MmorpgClient.Game.WorldTravel
         /// 认不出的码不下结论,交给等待期限兜底。
         /// </summary>
         public static bool IsSwitchFailureTip(uint tipId) =>
+            tipId == (uint)scene_error.KEnterSceneSceneFull ||
+            tipId == (uint)scene_error.KSceneChannelUnavailable ||
+            tipId == (uint)scene_error.KSceneChannelSwitchCooldown ||
             tipId == (uint)scene_error.KEnterSceneFailed ||
             tipId == (uint)scene_error.KEnterSceneChangingScene ||
             IsOutcomeUnknownTip(tipId);

@@ -7,11 +7,18 @@ using MmorpgClient.Game.TrialJournal;
 using MmorpgClient.Net;
 using MmorpgClient.Net.Generated;
 using NUnit.Framework;
+using MmorpgClient.Table;
 
 namespace MmorpgClient.Tests.EditMode.Role
 {
     public sealed class TrialJournalClientTests
     {
+        // 服务端只发配置表行 ID；测试要的展示文字写进客户端配置表，每个用例结束还原。
+        private static readonly TableRowOverlay TableText = new TableRowOverlay();
+
+        [TearDown]
+        public void RestoreTableText() => TableText.Restore();
+
         private sealed class FakeTransport : IBattleTransport
         {
             public ulong PlayerId { get; set; } = 9101;
@@ -153,15 +160,13 @@ namespace MmorpgClient.Tests.EditMode.Role
                 ScopeChapterId = 1,
                 Claimable = true,
             });
-            snap.Milestones.Add(new TrialJournalMilestoneView
+            snap.Milestones.Add(TableText.Describe(new TrialJournalMilestoneView
             {
                 MilestoneId = 104,
                 ScopeChapterId = 1,
                 Claimed = true,
                 CommentaryKey = "commentary_tingyun_trial_v1",
-                CommentaryTitle = "祝停云·破阵跋",
-                CommentaryBody = "枪穗上的旧船绳又沾了墨。",
-            });
+            }, new TrialJournalMilestoneTable { Id = 104, CommentaryTitle = "祝停云·破阵跋", CommentaryBody = "枪穗上的旧船绳又沾了墨。" }));
 
             Assert.That(TrialJournalModels.CountClaimableMilestones(snap, 1), Is.EqualTo(1));
             Assert.That(TrialJournalModels.SealSlotLabel(3), Is.EqualTo("巧"));
@@ -232,8 +237,8 @@ namespace MmorpgClient.Tests.EditMode.Role
             var snapshot = new TrialJournalSnapshot { Available = true, CanOperate = true };
             var ch2 = new TrialJournalChapterView { ChapterId = 2 };
             var entry201 = new TrialJournalEntryView { EntryId = 201 };
-            entry201.Seals.Add(new TrialJournalSealView { SealId = 2011, Title = "灵障初破" });
-            entry201.Seals.Add(new TrialJournalSealView { SealId = 2013, Title = "碎障之锋" });
+            entry201.Seals.Add(TableText.Describe(new TrialJournalSealView { SealId = 2011 }, new TrialJournalSealTable { Id = 2011, Title = "灵障初破" }));
+            entry201.Seals.Add(TableText.Describe(new TrialJournalSealView { SealId = 2013 }, new TrialJournalSealTable { Id = 2013, Title = "碎障之锋" }));
             ch2.Entries.Add(entry201);
             snapshot.Chapters.Add(ch2);
             snapshot.Milestones.Add(new TrialJournalMilestoneView
@@ -270,7 +275,7 @@ namespace MmorpgClient.Tests.EditMode.Role
             // 1. 卷四三境明雷跳转、地图绑定与怪物立绘映射
             var wildCases = new (string raw, uint dungeonId, uint sceneId, uint entryId, uint bossId, uint guardId, string sceneName)[]
             {
-                ("boss_trial:wild:wind", 113u, 2u, 401u, 111u, 112u, "八景岛"),
+                ("boss_trial:wild:wind", 113u, 6u, 401u, 111u, 112u, "沧澜港"),
                 ("boss_trial:wild:bell", 114u, 4u, 402u, 113u, 114u, "青岚镇"),
                 ("boss_trial:wild:tide", 115u, 3u, 403u, 115u, 116u, "月汐湾"),
             };
@@ -304,8 +309,8 @@ namespace MmorpgClient.Tests.EditMode.Role
 
             // 3. 结算摘要带誓约刷新 + 卷四导航页签过滤与 36 印总计
             var snap = new TrialJournalSnapshot { Available = true, CanOperate = true, TotalPermanentSeals = 36, TotalPermanentLitSeals = 10 };
-            var ch4 = new TrialJournalChapterView { ChapterId = TrialJournalModels.ChapterWildRealms, ChapterName = "卷四 · 三境明雷", TotalSealCount = 9 };
-            ch4.Entries.Add(new TrialJournalEntryView { EntryId = 401u, DisplayName = "八景岛 · 风眼引风", VowSupported = true, CanEnter = true });
+            var ch4 = TableText.Describe(new TrialJournalChapterView { ChapterId = TrialJournalModels.ChapterWildRealms, TotalSealCount = 9 }, new TrialJournalEntryTable { Id = 990000u + TrialJournalModels.ChapterWildRealms, ChapterId = TrialJournalModels.ChapterWildRealms, ChapterName = "卷四 · 三境明雷" });
+            ch4.Entries.Add(TableText.Describe(new TrialJournalEntryView { EntryId = 401u, VowSupported = true, CanEnter = true }, new TrialJournalEntryTable { Id = 401u, DisplayName = "沧澜港 · 风眼引风" }));
             snap.Chapters.Add(ch4);
             Assert.That(TrialJournalUiState.ResolveTabForEntry(snap, 401u), Is.EqualTo(TrialJournalNavTab.WildRealms));
             Assert.That(TrialJournalUiState.FilterEntries(snap, TrialJournalNavTab.WildRealms).Count, Is.EqualTo(1));
@@ -348,7 +353,7 @@ namespace MmorpgClient.Tests.EditMode.Role
             Assert.That(parsedId, Is.EqualTo(900123456789ul));
             string stripped = TrialJournalModels.StripChallengeCardTag(draft);
             Assert.That(stripped, Does.Not.Contain("#TJC:"));
-            Assert.That(stripped, Does.Contain("八景岛 · 风眼引风"));
+            Assert.That(stripped, Does.Contain("沧澜港 · 风眼引风"));
             Assert.That(TrialJournalModels.TryParseChallengeCardId("普通闲聊 #TJC:abc#", out _), Is.False);
             Assert.That(TrialJournalModels.TryParseChallengeCardId("普通闲聊 #TJC:0#", out _), Is.False);
         }
@@ -524,23 +529,22 @@ namespace MmorpgClient.Tests.EditMode.Role
                 VoucherBalance = 0,
                 BoundSandBalance = 0,
             };
-            var ch1 = new TrialJournalChapterView { ChapterId = 1, ChapterName = "卷一 · 破阵试炼", TotalSealCount = 15 };
-            var e101 = new TrialJournalEntryView { EntryId = 101, DisplayName = "普通·回春", RuleVersion = 1, RuleVersionName = "首测规则", CanEnter = true };
+            var ch1 = TableText.Describe(new TrialJournalChapterView { ChapterId = 1, TotalSealCount = 15 }, new TrialJournalEntryTable { Id = 990000u + 1, ChapterId = 1, ChapterName = "卷一 · 破阵试炼" });
+            var e101 = TableText.Describe(new TrialJournalEntryView { EntryId = 101, RuleVersion = 1, CanEnter = true }, new TrialJournalEntryTable { Id = 101, DisplayName = "普通·回春", RuleVersionName = "首测规则" });
             ch1.Entries.Add(e101);
-            var ch3 = new TrialJournalChapterView { ChapterId = 3, SeasonId = 1, ChapterName = "卷三 · 季游奇谈", TotalSealCount = 6 };
-            ch3.Entries.Add(new TrialJournalEntryView { EntryId = 302, DisplayName = "物法易势 5V5", SourceKind = 3, RuleVersion = 1, RuleVersionName = "首测规则", CanEnter = true });
+            var ch3 = TableText.Describe(new TrialJournalChapterView { ChapterId = 3, SeasonId = 1, TotalSealCount = 6 }, new TrialJournalEntryTable { Id = 990000u + 3, ChapterId = 3, ChapterName = "卷三 · 季游奇谈" });
+            ch3.Entries.Add(TableText.Describe(new TrialJournalEntryView { EntryId = 302, SourceKind = 3, RuleVersion = 1, CanEnter = true }, new TrialJournalEntryTable { Id = 302, DisplayName = "物法易势 5V5", RuleVersionName = "首测规则" }));
             snap.Chapters.Add(ch1);
             snap.Chapters.Add(ch3);
-            var m901 = new TrialJournalMilestoneView
+            var m901 = TableText.Describe(new TrialJournalMilestoneView
             {
                 MilestoneId = 901,
                 ScopeChapterId = 0,
                 RequiredSeals = 18,
                 GrantAppearanceId = "20_star_formation_master_girl",
-                GrantAppearanceName = "星阵宗师",
-            };
+            }, new CharacterAppearanceTable { Id = 990001u, AppearanceId = "20_star_formation_master_girl", Name = "星阵宗师" });
             snap.Milestones.Add(m901);
-            snap.RedeemableArtifacts.Add(new TrialRedeemableArtifactOption { ItemConfigId = 3301, ArtifactEffectId = 1, Name = "破阵刃" });
+            snap.RedeemableArtifacts.Add(TableText.Describe(new TrialRedeemableArtifactOption { ItemConfigId = 3301, ArtifactEffectId = 1 }, new EquipArtifactTable { Id = 1, Name = "破阵刃" }));
 
             // 2. Empty（真空档）
             var empty = TrialJournalUiState.Evaluate(snap, false, false, true, false, "", false,
@@ -636,13 +640,12 @@ namespace MmorpgClient.Tests.EditMode.Role
                     CanOperate = true,
                     TotalPermanentSeals = 36u,
                 };
-                snap.Chapters.Add(new TrialJournalChapterView
+                snap.Chapters.Add(TableText.Describe(new TrialJournalChapterView
                 {
                     ChapterId = TrialJournalModels.ChapterSeasonal,
                     SeasonId = sid,
-                    ChapterName = "卷三 · 季游奇谈",
                     TotalSealCount = 6u,
-                });
+                }, new TrialJournalEntryTable { Id = 990000u + TrialJournalModels.ChapterSeasonal, ChapterId = TrialJournalModels.ChapterSeasonal, ChapterName = "卷三 · 季游奇谈" }));
                 var view = TrialJournalUiState.Evaluate(snap, false, false, true, false, "", false, TrialJournalNavTab.Seasonal, 0u);
                 Assert.That(view.SeasonLabel, Is.EqualTo($"{name} · 卷三 · 季游奇谈"));
                 Assert.That(view.Phase, Is.EqualTo(TrialJournalVisualPhase.SeasonalIsolated));

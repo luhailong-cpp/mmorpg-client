@@ -1,4 +1,5 @@
 using System.Linq;
+using MmorpgClient.Table;
 using MmorpgClient.UI.Ugui.Gameplay;
 using NUnit.Framework;
 
@@ -10,11 +11,17 @@ namespace MmorpgClient.Tests.EditMode.Battle
     /// </summary>
     public sealed class EquipBagModelTests
     {
+        // 服务端只发配置表行 ID；测试要的展示文字写进客户端配置表，每个用例结束还原。
+        private static readonly TableRowOverlay TableText = new TableRowOverlay();
+
+        [TearDown]
+        public void RestoreTableText() => TableText.Restore();
+
         private static BagInfo Equipment(params (uint Slot, string Name)[] definitions)
         {
             var bag = new BagInfo { Layout = new BagLayoutInfo { BagType = 2, Capacity = 7 } };
             foreach (var (slot, name) in definitions)
-                bag.Layout.EquipSlots.Add(new EquipSlotInfo { Slot = slot, EquipKind = 11 + slot, Name = name });
+                bag.Layout.EquipSlots.Add(TableText.Describe(new EquipSlotInfo { Slot = slot, EquipKind = 11 + slot }, new EquipSlotTable { Id = slot, Name = name }));
             return bag;
         }
 
@@ -158,11 +165,11 @@ namespace MmorpgClient.Tests.EditMode.Battle
             Assert.That(EquipBagModel.LevelRequirement(unrestricted), Is.EqualTo("角色要求：等级 80"));
             Assert.That(EquipBagModel.ClassRequirement(unrestricted), Is.EqualTo("职业要求：无"));
 
-            var named = new BagItemInfo { EquipLevel = 20, EquipClass = 3, EquipClassName = "金系" };
-            Assert.That(EquipBagModel.ClassRequirement(named), Is.EqualTo("职业要求：金系"));
-            // 有职业限制但服务器没给名字:显示 id 占位,不编造职业名,也不能显示成「无」。
-            var unnamed = new BagItemInfo { EquipLevel = 20, EquipClass = 3 };
-            Assert.That(EquipBagModel.ClassRequirement(unnamed), Is.EqualTo("职业要求：职业 · 3"));
+            var named = new BagItemInfo { EquipLevel = 20, EquipClass = 3 };
+            Assert.That(EquipBagModel.ClassRequirement(named), Is.EqualTo("职业要求：丹心"));
+            // 客户端不认识的职业:显示 id 占位,不编造职业名,也不能显示成「无」。
+            var unknown = new BagItemInfo { EquipLevel = 20, EquipClass = 99 };
+            Assert.That(EquipBagModel.ClassRequirement(unknown), Is.EqualTo("职业要求：职业#99"));
         }
 
         [TestCase(0u, false, TestName = "LevelUnmet_UnknownCharacterLevelIsNotFlagged")]

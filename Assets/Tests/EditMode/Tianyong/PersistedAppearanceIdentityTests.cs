@@ -286,7 +286,7 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
                 var routine = (System.Collections.IEnumerator)typeof(DevAutoPilot)
                     .GetMethod("ChooseAppearance", BindingFlags.NonPublic | BindingFlags.Instance)?
                     .Invoke(pilot, new object[] { 1u, roles, choice });
-                if (!existing) LogAssert.Expect(LogType.Error, new Regex("RESULT=FAIL stage=appearance_select.*禁止自动创建替代角色"));
+                if (!existing) LogAssert.Expect(LogType.Error, new Regex("RESULT=FAIL stage=appearance_select.*refusing to auto-create a substitute role"));
                 Assert.That(routine, Is.Not.Null);
                 Assert.That(routine.MoveNext(), Is.False);
                 Assert.That(choice.CreateNew, Is.False);

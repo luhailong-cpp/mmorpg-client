@@ -304,7 +304,7 @@ namespace MmorpgClient.UI.Ugui.CoreLoop
                 {
                     for (int i = 0; i < pets.Pets.Count; ++i)
                         if (pets.Pets[i].PetId == pets.ActivePetId)
-                        { petSummary = UiText.Get(UiTextIds.UI_CORELOOP_0161) + pets.Pets[i].Name; break; }
+                        { petSummary = UiText.Get(UiTextIds.UI_CORELOOP_0161) + pets.Pets[i].DisplayName; break; }
                 }
             }
             var seasonSnap = _game.Season?.Snapshot;

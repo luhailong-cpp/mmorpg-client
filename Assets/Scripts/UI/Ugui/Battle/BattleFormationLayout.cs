@@ -34,7 +34,7 @@ namespace MmorpgClient.UI.Ugui.Battle
         {
             ValidateSlot(slot);
             if (!IsInsideCanvas(position))
-                throw new ArgumentOutOfRangeException(nameof(position), "站位必须位于战斗设计画布内。");
+                throw new ArgumentOutOfRangeException(nameof(position), "Slot position must be inside the battle design canvas.");
 
             ref Vector2[] positions = ref (teamIsMine ? ref ally : ref enemy);
             var offset = teamIsMine ? Vector2.zero : new Vector2(0f, enemyVerticalOffsetPixels);

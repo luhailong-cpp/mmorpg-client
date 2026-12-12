@@ -165,10 +165,10 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
             try
             {
                 var stream = go.AddComponent<CurrentMapTileStreaming>();
-                var manifest = Manifest(count: 64, grid: 16);
+                var manifest = Manifest(count: 112, grid: 16);
                 Invoke(stream, "Prepare", manifest);
-                // 宽视野覆盖 4×16 = 64 块，桌面预算应截断为 MaxResidentAndPendingTiles（36）并优先中心块。
-                Invoke(stream, "SelectTiles", new Rect(50, 225, 300, 75), 100f);
+                // 宽视野覆盖 7×16 = 112 块，桌面预算应截断为 MaxResidentAndPendingTiles（80）并优先中心块。
+                Invoke(stream, "SelectTiles", new Rect(50, 168.75f, 300, 131.25f), 100f);
                 var selected = new HashSet<(int row, int col)>();
                 foreach (var tile in (Array)Field(stream, "_tiles"))
                     if ((bool)Field(tile, "Wanted"))
@@ -177,10 +177,10 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
                         selected.Add((entry.row, entry.column));
                     }
                 Assert.That(selected.Count, Is.EqualTo(CurrentMapTileStreaming.MaxResidentAndPendingTiles));
-                Assert.That(selected.Contains((2, 8)), Is.True);
-                Assert.That(selected.Contains((3, 9)), Is.True);
+                Assert.That(selected.Contains((4, 8)), Is.True);
+                Assert.That(selected.Contains((4, 9)), Is.True);
                 Assert.That(selected.Contains((1, 1)), Is.False);
-                Assert.That(selected.Contains((4, 16)), Is.False);
+                Assert.That(selected.Contains((7, 16)), Is.False);
                 Invoke(stream, "SelectTiles", new Rect(70, 283, 10, 10), 101f);
                 var ranked = (IList)Field(stream, "_ranked");
                 Assert.That(((CurrentMapTilesManifest.Entry)Field(ranked[0], "Entry")).column, Is.EqualTo(2));
@@ -253,8 +253,8 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
             try
             {
                 stream = go.AddComponent<CurrentMapTileStreaming>();
-                Invoke(stream, "Prepare", Manifest(count: 64, grid: 16));
-                Invoke(stream, "SelectTiles", new Rect(50, 225, 300, 75), 100f);
+                Invoke(stream, "Prepare", Manifest(count: 112, grid: 16));
+                Invoke(stream, "SelectTiles", new Rect(50, 168.75f, 300, 131.25f), 100f);
                 var tiles = (Array)Field(stream, "_tiles");
                 var initialWanted = new HashSet<int>();
                 for (int i = 0; i < tiles.Length; i++)
@@ -267,10 +267,10 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
                     }
                 }
                 Assert.That(initialWanted.Count, Is.EqualTo(CurrentMapTileStreaming.MaxResidentAndPendingTiles));
-                Invoke(stream, "SelectTiles", new Rect(53, 225, 300, 75), 101f);
+                Invoke(stream, "SelectTiles", new Rect(53, 168.75f, 300, 131.25f), 101f);
                 for (int i = 0; i < tiles.Length; i++)
                     Assert.That(Field(tiles.GetValue(i), "Wanted"), Is.EqualTo(initialWanted.Contains(i)), "Resident boundary should not churn.");
-                Invoke(stream, "SelectTiles", new Rect(275, 225, 75, 75), 102f);
+                Invoke(stream, "SelectTiles", new Rect(275, 168.75f, 75, 131.25f), 102f);
                 // 远东视野应释放西侧旧驻留块并纳入东缘块 (row 2, col 16 => index 31)。
                 int westMost = int.MaxValue;
                 foreach (int idx in initialWanted)
@@ -367,7 +367,7 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
                 Set(failed, "Lease", FakeLease(manifest.tiles[0].resourcePath, true));
                 var other = FakeLease(manifest.tiles[1].resourcePath, false);
                 Set(tiles.GetValue(1), "Lease", other);
-                LogAssert.Expect(LogType.Error, "[CurrentMapTiles] 分片缺失或导入格式错误：" + manifest.tiles[0].resourcePath + "；保留当前布局底图。");
+                LogAssert.Expect(LogType.Error, "[CurrentMapTiles] Tile is missing or imported in the wrong format: " + manifest.tiles[0].resourcePath + "; keeping the current base map.");
                 Invoke(stream, "UpdateCompleted", 100f);
                 Assert.That(Field(failed, "Lease"), Is.Null);
                 Assert.That(Field(failed, "RetryAfter"), Is.EqualTo(110f));

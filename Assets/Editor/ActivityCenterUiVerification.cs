@@ -3,6 +3,7 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using MmorpgClient.Table;
 using MmorpgClient.UI.Ugui;
 using MmorpgClient.UI.Ugui.Gameplay;
 using TMPro;
@@ -15,6 +16,9 @@ using UnityEngine.UI;
 /// <summary>正式活动控件的隔离布局夹具；没有网络、账号或资产写入。</summary>
 public static class ActivityCenterUiVerification
 {
+    // 服务端只发配置表行 ID；样例文字写进客户端配置表。验收在独立的编辑器进程里跑，跑完即退出，不还原。
+    private static readonly TableRowOverlay TableText = new TableRowOverlay();
+
     public static string OutputDirectory { get; set; } = Path.GetFullPath(Path.Combine(Application.dataPath, "../.codex-artifacts/activity-ui-20261022"));
 
     [MenuItem("MMORPG/UI/活动中心/导出原生验证截图")]
@@ -124,7 +128,7 @@ public static class ActivityCenterUiVerification
                 Status = (PlayerActivityStatus)(i % 4), CanParticipate = i % 4 == 2, StartsAtMs = 1792627200000, EndsAtMs = 1792713600000,
                 CompletionCountKnown = true, CompletedCount = i % 3, CompletionLimit = i + 3, CompletionPeriod = "布局样例周期", VitalityPoints = i + 1 };
             activity.RewardTypes.Add((PlayerActivityRewardType)3); activity.RewardTypes.Add((PlayerActivityRewardType)4);
-            activity.Rewards.Add(new PlayerActivityRewardItem { ItemConfigId = 990001, Name = "布局样例灵符", Count = i + 1, BindingDescription = "绑定说明展示样例" });
+            activity.Rewards.Add(TableText.Describe(new PlayerActivityRewardItem { ItemConfigId = 990001, Count = i + 1, BindingDescription = "绑定说明展示样例" }, new ItemTable { Id = 990001, Name = "布局样例灵符" }));
             response.Activities.Add(activity);
         }
         response.Activities[0].Category = (PlayerActivityCategory)1;
@@ -133,7 +137,7 @@ public static class ActivityCenterUiVerification
         foreach (uint i in new uint[] { 21, 47, 83 })
         {
             var reward = new PlayerActivityVitalityReward { ThresholdId = i, RequiredPoints = i, CanClaim = i <= 37 };
-            reward.Items.Add(new PlayerActivityRewardItem { ItemConfigId = 990002, Name = "布局样例宝箱", Count = 2 });
+            reward.Items.Add(TableText.Describe(new PlayerActivityRewardItem { ItemConfigId = 990002, Count = 2 }, new ItemTable { Id = 990002, Name = "布局样例宝箱" }));
             response.Vitality.Rewards.Add(reward);
         }
         return response;

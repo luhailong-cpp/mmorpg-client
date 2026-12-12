@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using MmorpgClient.Game.MysteryMerchant;
+using MmorpgClient.Table;
 using MmorpgClient.UI.Ugui;
 using MmorpgClient.UI.Ugui.Gameplay;
 using MmorpgClient.World.Tianyong;
@@ -21,6 +22,12 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
     /// </summary>
     public sealed class MysteryMerchantWindowTests
     {
+        // 服务端只发配置表行 ID；测试要的展示文字写进客户端配置表，每个用例结束还原。
+        private static readonly TableRowOverlay TableText = new TableRowOverlay();
+
+        [TearDown]
+        public void RestoreTableText() => TableText.Restore();
+
         private GameObject _root;
         private MysteryMerchantWindow _window;
         private const ulong Round = 1_757_001_600;
@@ -54,12 +61,12 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
         // ── 样例 ────────────────────────────────────────────────────────────
 
         private static global::MysteryMerchantGoodsInfo Goods(uint id, ulong price, uint limit, uint bought = 0, uint percent = 60) =>
-            new global::MysteryMerchantGoodsInfo
+            TableText.Describe(new global::MysteryMerchantGoodsInfo
             {
-                GoodsId = id, ItemConfigId = 10 + id, ItemCount = 10, Name = "商品" + id, CurrencyType = 0,
+                GoodsId = id, ItemConfigId = 10 + id, ItemCount = 10, CurrencyType = 0,
                 OriginalPrice = price * 100 / percent, Price = price, DiscountPercent = percent,
                 LimitCount = limit, BoughtCount = bought,
-            };
+            }, new MysteryMerchantGoodsTable { Id = id, Name = "商品" + id });
 
         private static List<global::MysteryMerchantGoodsInfo> ThreeGoods() => new List<global::MysteryMerchantGoodsInfo>
         {

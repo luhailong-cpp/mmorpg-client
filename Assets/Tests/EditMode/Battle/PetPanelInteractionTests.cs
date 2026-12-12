@@ -2,6 +2,7 @@ using System.Linq;
 using System.Reflection;
 using MmorpgClient.Game.Pet;
 using MmorpgClient.Net;
+using MmorpgClient.Table;
 using MmorpgClient.UI.Ugui.Pet;
 using MmorpgClient.World;
 using NUnit.Framework;
@@ -14,6 +15,12 @@ namespace MmorpgClient.Tests.EditMode.Battle
     /// <summary>通过原生按钮驱动加点草稿，验证会刷新服务器列表的操作不能静默丢弃草稿。</summary>
     public sealed class PetPanelInteractionTests
     {
+        // 服务端只发配置表行 ID；测试要的展示文字写进客户端配置表，每个用例结束还原。
+        private static readonly TableRowOverlay TableText = new TableRowOverlay();
+
+        [TearDown]
+        public void RestoreTableText() => TableText.Restore();
+
         private const ulong PetId = 900001UL;
         private GameObject _uiRoot;
         private FakeBattleTransport _net;
@@ -97,7 +104,7 @@ namespace MmorpgClient.Tests.EditMode.Battle
         {
             Click("Tab商店");
             var response = new GetPetShopResponse { Gold = 1000, NextPurchaseSequence = 1 };
-            response.Offers.Add(new PetShopOffer { PetTableId = 12, Name = "苍嶂麟", ModelId = 1012, PriceGold = 500 });
+            response.Offers.Add(TableText.Describe(new PetShopOffer { PetTableId = 12, ModelId = 1012, PriceGold = 500 }, new PetTable { Id = 12, Name = "苍嶂麟" }));
             _net.CallsOf(MessageIds.GetPetShop).Single().Respond(response);
             Click("ShopBuy");
             Assert.That(_net.CallsOf(MessageIds.BuyPet), Is.Empty);
@@ -294,11 +301,11 @@ namespace MmorpgClient.Tests.EditMode.Battle
                 Growth = 10000, RemainingPoints = 5, TotalPoints = 5,
                 Derived = new PetDerivedInfo { Health = 400, MaxHealth = 400, Defense = 12 }
             };
-            pet.Dimensions.Add(new PetDimensionInfo
+            pet.Dimensions.Add(TableText.Describe(new PetDimensionInfo
             {
-                DimensionId = 401, Name = "体质", Value = 10, Allocated = 0, Cap = 100,
-                Aptitude = 10000, Desc = "提高宝宝气血上限和防御。"
-            });
+                DimensionId = 401, Value = 10, Allocated = 0, Cap = 100,
+                Aptitude = 10000
+            }, new AttributeDimensionTable { Id = 401, Name = "体质", Desc = "提高宝宝气血上限和防御。" }));
             var list = new PetListInfo { MaxPets = 8 };
             list.Pets.Add(pet);
             return list;

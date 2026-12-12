@@ -20,7 +20,7 @@ namespace MmorpgClient.World.Occlusion
             if (data == null) throw new ArgumentNullException(nameof(data));
             data.Validate();
             if (worldRect.width <= 0f || worldRect.height <= 0f)
-                throw new InvalidOperationException("地图世界矩形尺寸无效。");
+                throw new InvalidOperationException("Map world rectangle is invalid.");
             if (!data.HasOccluders) return null;
 
             var vertices = new List<Vector3>();

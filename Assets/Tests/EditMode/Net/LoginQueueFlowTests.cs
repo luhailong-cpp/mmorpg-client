@@ -35,6 +35,7 @@ namespace MmorpgClient.Tests.EditMode.Net
         private readonly List<CapturedRequest> _requests = new();
         private readonly List<long> _waitsMs = new();
         private readonly List<string> _statuses = new();
+        private readonly List<string> _logs = new();
         private readonly object _clockLock = new();
         private double _fakeNow;
         private string _admittedGate;
@@ -72,6 +73,7 @@ namespace MmorpgClient.Tests.EditMode.Net
             _requests.Clear();
             _waitsMs.Clear();
             _statuses.Clear();
+            _logs.Clear();
             _fakeNow = 1000.0;
             _admittedGate = null;
             _error = null;
@@ -83,6 +85,7 @@ namespace MmorpgClient.Tests.EditMode.Net
             _game.OnFlowStatus += s => _statuses.Add(s);
             _game.OnLog += msg =>
             {
+                _logs.Add(msg);
                 // 放行后 EnterZone 紧接着进 ConnectAndEnter;收到放行日志立刻翻世代停下,不触碰真实 gate TCP。
                 if (msg.StartsWith("assigned gate ", StringComparison.Ordinal))
                 {
@@ -106,6 +109,7 @@ namespace MmorpgClient.Tests.EditMode.Net
             }
             if (_game?.World.Root != null)
                 UnityEngine.Object.DestroyImmediate(_game.World.Root.gameObject);
+            Assert.That(string.Join("\n", _logs), Does.Not.Match("[\u4e00-\u9fff]"), "界面文案不能写进日志");
         }
 
         /// <summary>
@@ -354,7 +358,9 @@ namespace MmorpgClient.Tests.EditMode.Net
 
             Assert.That(_serverError, Is.Null);
             Assert.That(_admittedGate, Is.Null, "无 code 字段的 Spring 错误页绝不能被 JsonUtility 读成 code=0 放行");
-            Assert.That(_error, Does.StartWith("POST /api/assign-gate failed:"));
+            Assert.That(_error, Is.EqualTo("连接登录服务失败，请稍后重试"), "接口路径和状态码不给玩家看");
+            Assert.That(_game.LastFlowFailure, Does.StartWith("POST /api/assign-gate failed:"));
+            Assert.That(_logs, Has.Some.EqualTo("[flow] failed: " + _game.LastFlowFailure));
         }
 
         /// <summary>HTTP 204(UnityWebRequest.result == Success 但 responseCode != 200 且 req.error 可能为空串)必须报 HTTP 204。</summary>
@@ -367,7 +373,7 @@ namespace MmorpgClient.Tests.EditMode.Net
 
             Assert.That(_serverError, Is.Null);
             Assert.That(_admittedGate, Is.Null);
-            Assert.That(_error, Does.Contain("HTTP 204"));
+            Assert.That(_game.LastFlowFailure, Does.Contain("HTTP 204"));
         }
 
         /// <summary>真实 WaitQueueMs(不注入等待替换)在 30s 退避期间被 Disconnect 翻世代,应在下几帧内立刻退出。</summary>

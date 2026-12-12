@@ -29,10 +29,10 @@ namespace MmorpgClient.World.Tianyong
             if (_walkMask == null)
             {
                 var source = Resources.Load<TextAsset>(MaskPath);
-                if (source == null) throw new InvalidOperationException($"地区导航缺失：{MaskPath}");
+                if (source == null) throw new InvalidOperationException($"Region navigation is missing: {MaskPath}");
                 _walkMask = Convert.FromBase64String(source.text.Trim());
                 if (_walkMask.Length != (150 * 150 + 7) / 8)
-                    throw new InvalidOperationException($"地区导航长度错误：{MaskPath}");
+                    throw new InvalidOperationException($"Region navigation has the wrong length: {MaskPath}");
             }
             int x = Mathf.FloorToInt((world.x - rect.xMin) / 2f);
             int y = Mathf.FloorToInt((rect.yMax - world.z) / 2f);
@@ -63,9 +63,9 @@ namespace MmorpgClient.World.Tianyong
         {
             if (region == null) throw new ArgumentNullException(nameof(region));
             var texture = Resources.Load<Texture2D>(region.TexturePath(festival));
-            if (texture == null) throw new InvalidOperationException($"地区原图缺失：{region.TexturePath(festival)}");
+            if (texture == null) throw new InvalidOperationException($"Region source image is missing: {region.TexturePath(festival)}");
             var navigation = region.CreateNavigation();
-            if (!navigation.IsWalkable(region.Spawn)) throw new InvalidOperationException($"地区出生点不可行走：{region.Name}");
+            if (!navigation.IsWalkable(region.Spawn)) throw new InvalidOperationException($"Region spawn is not walkable: {region.Key}");
             var root = new GameObject($"[FestivalRegion:{region.Key}:{(festival ? "festival" : "day")}]");
             root.transform.SetParent(parent, false);
             var instance = new TianyongMapInstance(root, TianyongTheme.City, navigation);
@@ -106,7 +106,7 @@ namespace MmorpgClient.World.Tianyong
         {
             var texture = Resources.Load<Texture2D>(region.TexturePath(festival));
             var ground = map?.Root?.transform.Find(GroundName);
-            if (texture == null || ground == null) throw new InvalidOperationException($"地区外观无法载入：{region.Name}");
+            if (texture == null || ground == null) throw new InvalidOperationException($"Region appearance cannot be loaded: {region.Key}");
             var material = ground.GetComponent<MeshRenderer>().sharedMaterial;
             var oldTexture = material.mainTexture;
             var oldName = map.Root.name;

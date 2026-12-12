@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using MmorpgClient.World.Tianyong;
 using UnityEngine;
-using MmorpgClient.Localization;
 
 namespace MmorpgClient.World.CurrentMaps
 {
@@ -86,19 +85,19 @@ namespace MmorpgClient.World.CurrentMaps
             var manifest = JsonUtility.FromJson<CurrentMapTilesManifest>(manifestJson);
             if (source == null || source.schemaVersion != 2 ||
                 source.key != expectedKey || !IsSha256(source.layoutSha256))
-                throw new InvalidOperationException("当前布局来源身份或 SHA 无效。");
-            if (manifest == null) throw new InvalidOperationException("当前地图分片清单为空。");
+                throw new InvalidOperationException("Source identity or SHA of the current layout is invalid.");
+            if (manifest == null) throw new InvalidOperationException("Current map tile manifest is empty.");
             if (manifest.schemaVersion != 2)
-                throw new InvalidOperationException("地图来源和分片清单版本不一致，要求 schemaVersion 2。");
+                throw new InvalidOperationException("Map source and tile manifest versions differ; schemaVersion 2 is required.");
             if (source.artStatus != "formal_tiles_overview" ||
                 source.revision != manifest.revision || source.appearance != manifest.appearance ||
                 (Rect)source.worldRect != manifest.WorldRect ||
                 !SameRect(source.effectiveWorldRect, manifest.effectiveWorldRect) ||
                 expectedResourceRoot != manifest.resourceRoot || expectedRevision != manifest.revision ||
                 expectedAppearance != manifest.appearance)
-                throw new InvalidOperationException("新正式地图必须匹配已选择的外观、版本、来源和有效范围。");
+                throw new InvalidOperationException("New formal map must match the selected appearance, revision, source and effective bounds.");
             if (!manifest.Validate(expectedKey, source.sceneId, source.layoutSha256, out var error))
-                throw new InvalidOperationException("当前地图分片清单无效：" + error);
+                throw new InvalidOperationException("Current map tile manifest is invalid: " + error);
             return manifest;
         }
 
@@ -106,15 +105,15 @@ namespace MmorpgClient.World.CurrentMaps
         {
             error = null;
             if (schemaVersion != 2 || deliveryStatus != "formal_runtime_tiles")
-                error = UiText.Get(UiTextIds.WORLD_CURRENTMAPS_0001);
+                error = "schemaVersion 2 and formal_runtime_tiles are required.";
             else if (expectedSceneId == 0 || key != expectedKey || sceneId != expectedSceneId)
-                error = UiText.Get(UiTextIds.WORLD_CURRENTMAPS_0002);
+                error = "Tiles do not match the identity of the current map.";
             else if (!IsSha256(layoutSha256) || !IsSha256(expectedLayoutSha) ||
                      !string.Equals(layoutSha256, expectedLayoutSha, StringComparison.OrdinalIgnoreCase))
-                error = UiText.Get(UiTextIds.WORLD_CURRENTMAPS_0003);
+                error = "Tiles must be bound to layoutSha256 of the current source.json.";
             else if (string.IsNullOrWhiteSpace(revision) || !MapDeliveryContract.IsAppearance(appearance) ||
                      !MapDeliveryContract.IsResourcePath(resourceRoot, true))
-                error = UiText.Get(UiTextIds.WORLD_CURRENTMAPS_0004);
+                error = "New map revision, appearance or resource directory is invalid.";
             else if (renderFullCanvas && HasArtImageRect)
                 error = "Full-canvas rendering and explicit artImageRect are mutually exclusive.";
             else if (renderFullCanvas && (!DeliveryWorldRect.Contains(effectiveWorldRect) ||
@@ -128,7 +127,7 @@ namespace MmorpgClient.World.CurrentMaps
                      DeliveryWorldRect, renderFullCanvas ? DeliveryWorldRect : effectiveWorldRect,
                      imageRect, referenceWidth, referenceHeight)) != null) { }
             else if (tiles == null || tiles.Length != columns * rows)
-                error = UiText.Get(UiTextIds.WORLD_CURRENTMAPS_0005);
+                error = "New formal maps require a complete tile set; previews cannot fill gaps.";
             else
             {
                 bool multiSourceDerived = string.Equals(sourceKind, MapDeliveryContract.MultiSourceDerivedCanvasKind, StringComparison.Ordinal);
@@ -136,7 +135,7 @@ namespace MmorpgClient.World.CurrentMaps
                     string.Equals(sourceKind, MapDeliveryContract.SingleNativeSourceKind, StringComparison.Ordinal);
                 if (!multiSourceDerived && !singleNative)
                 {
-                    error = UiText.Get(UiTextIds.WORLD_CURRENTMAPS_0006);
+                    error = "Unsupported tile source type.";
                     return false;
                 }
                 var activeArtRect = ActiveArtImageRect;
@@ -153,20 +152,20 @@ namespace MmorpgClient.World.CurrentMaps
                 {
                     if (tile == null || tile.row < 1 || tile.row > rows || tile.column < 1 || tile.column > columns ||
                         !occupied.Add((tile.row - 1) * columns + tile.column - 1))
-                    { error = UiText.Get(UiTextIds.WORLD_CURRENTMAPS_0007); break; }
+                    { error = "Tile coordinates are out of range or duplicated."; break; }
                     var expectedPath = $"{resourceRoot}tiles/r{tile.row:00}_c{tile.column:00}";
                     if (tile.resourcePath != expectedPath || !IsSha256(tile.sha256) || tile.bytes <= 0)
-                    { error = UiText.Get(UiTextIds.WORLD_CURRENTMAPS_0008); break; }
+                    { error = "Tile path, source SHA or byte size is invalid."; break; }
                     if (multiSourceDerived)
                     {
                         if (!string.IsNullOrEmpty(tile.nativeSha256) || tile.nativePixels != 0)
-                        { error = UiText.Get(UiTextIds.WORLD_CURRENTMAPS_0009); break; }
+                        { error = "Tiles derived from multiple sources must not claim a single native hash or pixel size."; break; }
                         error = MapDeliveryContract.ValidateDerivedTileSource(tile.derivedFrom, derivedCanvasSource,
                             tile.row, tile.column, tilePixels, activeArtRect, tile.sha256);
                         if (error != null) break;
                     }
                     else if (!IsSha256(tile.nativeSha256) || tile.nativePixels < tilePixels)
-                    { error = UiText.Get(UiTextIds.WORLD_CURRENTMAPS_0010); break; }
+                    { error = "1024 runtime derivatives must keep the identity of the highest actual native source."; break; }
                 }
             }
             return error == null;

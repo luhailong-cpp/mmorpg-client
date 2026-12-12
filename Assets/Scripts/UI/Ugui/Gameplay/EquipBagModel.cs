@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using MmorpgClient.Game.Battle;
 using MmorpgClient.Game.PlayerFeatures;
 using MmorpgClient.Localization;
 
@@ -239,13 +240,10 @@ namespace MmorpgClient.UI.Ugui.Gameplay
         /// <summary>等级要求行。全角冒号与 EquipDisplay 的基础属性行同口径。</summary>
         public static string LevelRequirement(BagItemInfo item) => UiText.Format(UiTextIds.UI_GAMEPLAY_0313,item.EquipLevel);
 
-        /// <summary>职业要求行:不限显示「无」;有限制但服务器没给职业名时退回带 id 的占位。</summary>
+        /// <summary>职业要求行:不限显示「无」。</summary>
         public static string ClassRequirement(BagItemInfo item)
-        {
-            string name = item.EquipClass == 0 ? UiText.Get(UiTextIds.GAME_BATTLE_0175) :
-                string.IsNullOrWhiteSpace(item.EquipClassName) ? UiText.Format(UiTextIds.UI_GAMEPLAY_0314,item.EquipClass) : item.EquipClassName;
-            return UiText.Format(UiTextIds.UI_GAMEPLAY_0315,name);
-        }
+            => UiText.Format(UiTextIds.UI_GAMEPLAY_0315,
+                item.EquipClass == 0 ? UiText.Get(UiTextIds.GAME_BATTLE_0175) : BattleReportClient.ClassName(item.EquipClass));
 
         /// <summary>
         /// 角色等级够不够。只是给要求行标红的提示,能不能穿由服务器裁决;

@@ -301,6 +301,17 @@ namespace MmorpgClient.Net.Generated
             RpcDone<global::Match.GetTournamentHighlightsResponse> done)
             => channel.CallMethod(GetTournamentHighlightsMessageId, request, global::Match.GetTournamentHighlightsResponse.Parser, done);
 
+        public const uint GmAdvanceTournamentStageMessageId = 605;
+        /// <summary>
+        /// ---- 《群仙问道赛》开发期 GM:把当前赛季推进到下一阶段(docs/design/smoke-only-defect-gates.md 第 7 节 B) ----
+        /// 只在 dev / test 运行模式放行,与 GmSetPlayerLevel 同一条放行链:gate 按消息号拦
+        /// (cpp/nodes/gate/gate_gm_client_messages.h、SECURITY.md §3),match 再按 MATCH_RUN_MODE 拦一次。
+        /// 生产两道都关,没有配置项能打开。
+        /// </summary>
+        public static void GmAdvanceTournamentStage(IRpcChannel channel, global::Match.GmAdvanceTournamentStageRequest request,
+            RpcDone<global::Match.GmAdvanceTournamentStageResponse> done)
+            => channel.CallMethod(GmAdvanceTournamentStageMessageId, request, global::Match.GmAdvanceTournamentStageResponse.Parser, done);
+
         public const uint CreateJianghuDuelInviteMessageId = 548;
         /// <summary>
         /// ---- 江湖恩怨与天墉生死状一期(docs/design/battle-jianghu-grudge-duel-bounty-v1.md):请求只认会话本人 ----

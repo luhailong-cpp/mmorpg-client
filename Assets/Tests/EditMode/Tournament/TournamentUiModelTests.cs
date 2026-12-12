@@ -20,7 +20,6 @@ namespace MmorpgClient.Tests.EditMode.Tournament
                 {
                     SeasonId = 2,
                     SeasonKey = "t2",
-                    SeasonName = "第二赛季·群仙问道赛",
                     Stage = stage,
                     Enabled = enabled,
                     BattleTeamSize = 3,
@@ -52,7 +51,6 @@ namespace MmorpgClient.Tests.EditMode.Tournament
             resp.HallOfFame.Add(new TournamentSeasonView
             {
                 SeasonId = 1,
-                SeasonName = "第一赛季",
                 ChampionSquadId = 8001UL,
                 ChampionSquadName = "玉衡星河",
             });

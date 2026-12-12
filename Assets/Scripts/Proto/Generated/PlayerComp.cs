@@ -35,7 +35,7 @@ public static partial class PlayerCompReflection {
           "aG9zdGVkX3JlY2FwX3NpbHZlcl9nYWluZWQYCSABKAQSHwoXaG9zdGVkX3Jl",
           "Y2FwX2l0ZW1fY291bnQYCiABKA0SIAoYaG9zdGVkX3JlY2FwX3BlbmRpbmdf",
           "YWNrGAsgASgIIiEKEFBsYXllclVpbnQzMkNvbXASDQoFY2xhc3MYASABKA0i",
-          "7ggKEVBsYXllclByb2ZpbGVDb21wEgwKBG5hbWUYASABKAkSFQoNYXBwZWFy",
+          "6ggKEVBsYXllclByb2ZpbGVDb21wEgwKBG5hbWUYASABKAkSFQoNYXBwZWFy",
           "YW5jZV9pZBgCIAEoCRIOCgZnZW5kZXIYAyABKA0SEgoKcmVuYW1lX3NlcRgE",
           "IAEoBBISCgpyZW5hbWVkX21zGAUgASgEEiIKCXJlbmFtZV9vcBgGIAEoCzIP",
           "LlBsYXllclJlbmFtZU9wEiIKGmFwcGVhcmFuY2VfdHJpYWxfdXNlZF9iaXRz",
@@ -50,29 +50,29 @@ public static partial class PlayerCompReflection {
           "Y2FyZF90cmlhbF91c2VkGBEgASgNEiQKHHNob3djYXNlX2Nvc21ldGljX293",
           "bmVkX2JpdHMYEiABKAwSVgobZXF1aXBwZWRfc2hvd2Nhc2VfY29zbWV0aWNz",
           "GBMgAygLMjEuUGxheWVyUHJvZmlsZUNvbXAuRXF1aXBwZWRTaG93Y2FzZUNv",
-          "c21ldGljc0VudHJ5EiEKGWNlbGVicmF0aW9uX3dlZWtfc3RhcnRfbXMYFCAB",
-          "KAQSJQodY2VsZWJyYXRpb25fYmluZF9nb2xkX2NsYWltZWQYFSABKA0SIwob",
-          "Y29zbWV0aWNfZ2lmdF93ZWVrX3N0YXJ0X21zGBYgASgEEiAKGGNvc21ldGlj",
-          "X2dpZnRfc2VudF9jb3VudBgXIAEoDRJGCiBjb3NtZXRpY19naWZ0X3BlbmRp",
-          "bmdfZGVsaXZlcmllcxgYIAMoCzIcLkNvc21ldGljR2lmdFBlbmRpbmdEZWxp",
-          "dmVyeRIiChpjZWxlYnJhdGlvbl9mb3J0dW5lX3BvaW50cxgaIAEoBBIiChpj",
-          "ZWxlYnJhdGlvbl9jaGVlcl9yZWNlaXZlZBgbIAEoDRo3ChVFcXVpcHBlZFNr",
-          "aWxsVmZ4RW50cnkSCwoDa2V5GAEgASgNEg0KBXZhbHVlGAIgASgNOgI4ARpA",
-          "Ch5FcXVpcHBlZFNob3djYXNlQ29zbWV0aWNzRW50cnkSCwoDa2V5GAEgASgN",
-          "Eg0KBXZhbHVlGAIgASgNOgI4AUoECBkQGlIdY29zbWV0aWNfZ2lmdF9wZW5k",
-          "aW5nX3JlZnVuZHMiegoOUGxheWVyUmVuYW1lT3ASCwoDc2VxGAEgASgEEgwK",
-          "BG5hbWUYAiABKAkSDwoHaG9sZF9pZBgDIAEoBBIUCgxjYXJkX2l0ZW1faWQY",
-          "BCABKA0SEgoKY2FyZF9jb3VudBgFIAEoDRISCgpzdGFydGVkX21zGAYgASgE",
-          "ItIBChtDb3NtZXRpY0dpZnRQZW5kaW5nRGVsaXZlcnkSFQoNZ2lmdF9vcmRl",
-          "cl9pZBgBIAEoBBIYChB0YXJnZXRfcGxheWVyX2lkGAIgASgEEhMKC3Rhcmdl",
-          "dF9raW5kGAMgASgNEhUKDXRhcmdldF9pZF91MzIYBCABKA0SFQoNdGFyZ2V0",
-          "X2lkX3N0chgFIAEoCRIUCgxwYWlkX2RpYW1vbmQYBiABKAQSEwoLc2VuZGVy",
-          "X25hbWUYByABKAkSFAoMaXNzdWVkX2F0X21zGAggASgEIjsKFVBsYXllclN0",
-          "cmVzc1Rlc3RQcm9iZRIQCgh0ZXN0X3NlcRgBIAEoBBIQCgh0ZXN0X3NpZxgC",
-          "IAEoDCp6ChdlU3BlY3RhdGVDaGF0UHJlZmVyZW5jZRIiCh5TUEVDVEFURV9D",
-          "SEFUX1BSRUZfVU5TUEVDSUZJRUQQABIcChhTUEVDVEFURV9DSEFUX1BSRUZf",
-          "QUxMT1cQARIdChlTUEVDVEFURV9DSEFUX1BSRUZfRk9SQklEEAJCEloQY29t",
-          "bW9uL2NvbXBvbmVudGIGcHJvdG8z"));
+          "c21ldGljc0VudHJ5EiMKG2Nvc21ldGljX2dpZnRfd2Vla19zdGFydF9tcxgW",
+          "IAEoBBIgChhjb3NtZXRpY19naWZ0X3NlbnRfY291bnQYFyABKA0SRgogY29z",
+          "bWV0aWNfZ2lmdF9wZW5kaW5nX2RlbGl2ZXJpZXMYGCADKAsyHC5Db3NtZXRp",
+          "Y0dpZnRQZW5kaW5nRGVsaXZlcnkSIgoaY2VsZWJyYXRpb25fZm9ydHVuZV9w",
+          "b2ludHMYGiABKAQSIgoaY2VsZWJyYXRpb25fY2hlZXJfcmVjZWl2ZWQYGyAB",
+          "KA0aNwoVRXF1aXBwZWRTa2lsbFZmeEVudHJ5EgsKA2tleRgBIAEoDRINCgV2",
+          "YWx1ZRgCIAEoDToCOAEaQAoeRXF1aXBwZWRTaG93Y2FzZUNvc21ldGljc0Vu",
+          "dHJ5EgsKA2tleRgBIAEoDRINCgV2YWx1ZRgCIAEoDToCOAFKBAgUEBVKBAgV",
+          "EBZKBAgZEBpSGWNlbGVicmF0aW9uX3dlZWtfc3RhcnRfbXNSHWNlbGVicmF0",
+          "aW9uX2JpbmRfZ29sZF9jbGFpbWVkUh1jb3NtZXRpY19naWZ0X3BlbmRpbmdf",
+          "cmVmdW5kcyJ4Cg5QbGF5ZXJSZW5hbWVPcBILCgNzZXEYASABKAQSDAoEbmFt",
+          "ZRgCIAEoCRIPCgdob2xkX2lkGAMgASgEEhQKDGNhcmRfaXRlbV9pZBgEIAEo",
+          "DRISCgpjYXJkX2NvdW50GAUgASgNSgQIBhAHUgpzdGFydGVkX21zItIBChtD",
+          "b3NtZXRpY0dpZnRQZW5kaW5nRGVsaXZlcnkSFQoNZ2lmdF9vcmRlcl9pZBgB",
+          "IAEoBBIYChB0YXJnZXRfcGxheWVyX2lkGAIgASgEEhMKC3RhcmdldF9raW5k",
+          "GAMgASgNEhUKDXRhcmdldF9pZF91MzIYBCABKA0SFQoNdGFyZ2V0X2lkX3N0",
+          "chgFIAEoCRIUCgxwYWlkX2RpYW1vbmQYBiABKAQSEwoLc2VuZGVyX25hbWUY",
+          "ByABKAkSFAoMaXNzdWVkX2F0X21zGAggASgEIjsKFVBsYXllclN0cmVzc1Rl",
+          "c3RQcm9iZRIQCgh0ZXN0X3NlcRgBIAEoBBIQCgh0ZXN0X3NpZxgCIAEoDCp6",
+          "ChdlU3BlY3RhdGVDaGF0UHJlZmVyZW5jZRIiCh5TUEVDVEFURV9DSEFUX1BS",
+          "RUZfVU5TUEVDSUZJRUQQABIcChhTUEVDVEFURV9DSEFUX1BSRUZfQUxMT1cQ",
+          "ARIdChlTUEVDVEFURV9DSEFUX1BSRUZfRk9SQklEEAJCEloQY29tbW9uL2Nv",
+          "bXBvbmVudGIGcHJvdG8z"));
     descriptor = pbr::FileDescriptor.FromGeneratedCode(descriptorData,
         new pbr::FileDescriptor[] { },
         new pbr::GeneratedClrTypeInfo(new[] {typeof(global::eSpectateChatPreference), }, null, new pbr::GeneratedClrTypeInfo[] {
@@ -83,8 +83,8 @@ public static partial class PlayerCompReflection {
           new pbr::GeneratedClrTypeInfo(typeof(global::UnregisterPlayer), global::UnregisterPlayer.Parser, new[]{ "LogoutInitiatedMs" }, null, null, null, null),
           new pbr::GeneratedClrTypeInfo(typeof(global::PlayerUint64Comp), global::PlayerUint64Comp.Parser, new[]{ "RegistrationTimestamp", "AfkPassExpiresAt", "AfkAutoReturnCityOnTeamEnd", "HostedRecapStartedAt", "HostedRecapEndedAt", "HostedRecapBattleCount", "HostedRecapWinCount", "HostedRecapExpGained", "HostedRecapSilverGained", "HostedRecapItemCount", "HostedRecapPendingAck" }, null, null, null, null),
           new pbr::GeneratedClrTypeInfo(typeof(global::PlayerUint32Comp), global::PlayerUint32Comp.Parser, new[]{ "Class" }, null, null, null, null),
-          new pbr::GeneratedClrTypeInfo(typeof(global::PlayerProfileComp), global::PlayerProfileComp.Parser, new[]{ "Name", "AppearanceId", "Gender", "RenameSeq", "RenamedMs", "RenameOp", "AppearanceTrialUsedBits", "TrialAppearanceId", "TrialExpiresAt", "AppearanceSwitchSeq", "AppearanceOwnedBits", "PetCosmeticOwnedBits", "SkillVfxOwnedBits", "EquippedSkillVfx", "SpectateChatPref", "LightCardTrialWeekStartMs", "LightCardTrialUsed", "ShowcaseCosmeticOwnedBits", "EquippedShowcaseCosmetics", "CelebrationWeekStartMs", "CelebrationBindGoldClaimed", "CosmeticGiftWeekStartMs", "CosmeticGiftSentCount", "CosmeticGiftPendingDeliveries", "CelebrationFortunePoints", "CelebrationCheerReceived" }, null, null, null, new pbr::GeneratedClrTypeInfo[] { null, null, }),
-          new pbr::GeneratedClrTypeInfo(typeof(global::PlayerRenameOp), global::PlayerRenameOp.Parser, new[]{ "Seq", "Name", "HoldId", "CardItemId", "CardCount", "StartedMs" }, null, null, null, null),
+          new pbr::GeneratedClrTypeInfo(typeof(global::PlayerProfileComp), global::PlayerProfileComp.Parser, new[]{ "Name", "AppearanceId", "Gender", "RenameSeq", "RenamedMs", "RenameOp", "AppearanceTrialUsedBits", "TrialAppearanceId", "TrialExpiresAt", "AppearanceSwitchSeq", "AppearanceOwnedBits", "PetCosmeticOwnedBits", "SkillVfxOwnedBits", "EquippedSkillVfx", "SpectateChatPref", "LightCardTrialWeekStartMs", "LightCardTrialUsed", "ShowcaseCosmeticOwnedBits", "EquippedShowcaseCosmetics", "CosmeticGiftWeekStartMs", "CosmeticGiftSentCount", "CosmeticGiftPendingDeliveries", "CelebrationFortunePoints", "CelebrationCheerReceived" }, null, null, null, new pbr::GeneratedClrTypeInfo[] { null, null, }),
+          new pbr::GeneratedClrTypeInfo(typeof(global::PlayerRenameOp), global::PlayerRenameOp.Parser, new[]{ "Seq", "Name", "HoldId", "CardItemId", "CardCount" }, null, null, null, null),
           new pbr::GeneratedClrTypeInfo(typeof(global::CosmeticGiftPendingDelivery), global::CosmeticGiftPendingDelivery.Parser, new[]{ "GiftOrderId", "TargetPlayerId", "TargetKind", "TargetIdU32", "TargetIdStr", "PaidDiamond", "SenderName", "IssuedAtMs" }, null, null, null, null),
           new pbr::GeneratedClrTypeInfo(typeof(global::PlayerStressTestProbe), global::PlayerStressTestProbe.Parser, new[]{ "TestSeq", "TestSig" }, null, null, null, null)
         }));
@@ -1868,8 +1868,6 @@ public sealed partial class PlayerProfileComp : pb::IMessage<PlayerProfileComp>
     lightCardTrialUsed_ = other.lightCardTrialUsed_;
     showcaseCosmeticOwnedBits_ = other.showcaseCosmeticOwnedBits_;
     equippedShowcaseCosmetics_ = other.equippedShowcaseCosmetics_.Clone();
-    celebrationWeekStartMs_ = other.celebrationWeekStartMs_;
-    celebrationBindGoldClaimed_ = other.celebrationBindGoldClaimed_;
     cosmeticGiftWeekStartMs_ = other.cosmeticGiftWeekStartMs_;
     cosmeticGiftSentCount_ = other.cosmeticGiftSentCount_;
     cosmeticGiftPendingDeliveries_ = other.cosmeticGiftPendingDeliveries_.Clone();
@@ -2169,36 +2167,6 @@ public sealed partial class PlayerProfileComp : pb::IMessage<PlayerProfileComp>
     get { return equippedShowcaseCosmetics_; }
   }
 
-  /// <summary>Field number for the "celebration_week_start_ms" field.</summary>
-  public const int CelebrationWeekStartMsFieldNumber = 20;
-  private ulong celebrationWeekStartMs_;
-  /// <summary>
-  /// 全城同乐绑定银两周上限账本（UTC+8 周一 05:00 毫秒，抗时钟回拨）。
-  /// </summary>
-  [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-  [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-  public ulong CelebrationWeekStartMs {
-    get { return celebrationWeekStartMs_; }
-    set {
-      celebrationWeekStartMs_ = value;
-    }
-  }
-
-  /// <summary>Field number for the "celebration_bind_gold_claimed" field.</summary>
-  public const int CelebrationBindGoldClaimedFieldNumber = 21;
-  private uint celebrationBindGoldClaimed_;
-  /// <summary>
-  /// 本周通过全城同乐已领取的绑定银两累计（硬封顶 3000，仅 CURRENCY_TYPE_BIND_GOLD=3）。
-  /// </summary>
-  [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-  [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-  public uint CelebrationBindGoldClaimed {
-    get { return celebrationBindGoldClaimed_; }
-    set {
-      celebrationBindGoldClaimed_ = value;
-    }
-  }
-
   /// <summary>Field number for the "cosmetic_gift_week_start_ms" field.</summary>
   public const int CosmeticGiftWeekStartMsFieldNumber = 22;
   private ulong cosmeticGiftWeekStartMs_;
@@ -2309,8 +2277,6 @@ public sealed partial class PlayerProfileComp : pb::IMessage<PlayerProfileComp>
     if (LightCardTrialUsed != other.LightCardTrialUsed) return false;
     if (ShowcaseCosmeticOwnedBits != other.ShowcaseCosmeticOwnedBits) return false;
     if (!EquippedShowcaseCosmetics.Equals(other.EquippedShowcaseCosmetics)) return false;
-    if (CelebrationWeekStartMs != other.CelebrationWeekStartMs) return false;
-    if (CelebrationBindGoldClaimed != other.CelebrationBindGoldClaimed) return false;
     if (CosmeticGiftWeekStartMs != other.CosmeticGiftWeekStartMs) return false;
     if (CosmeticGiftSentCount != other.CosmeticGiftSentCount) return false;
     if(!cosmeticGiftPendingDeliveries_.Equals(other.cosmeticGiftPendingDeliveries_)) return false;
@@ -2342,8 +2308,6 @@ public sealed partial class PlayerProfileComp : pb::IMessage<PlayerProfileComp>
     if (LightCardTrialUsed != 0) hash ^= LightCardTrialUsed.GetHashCode();
     if (ShowcaseCosmeticOwnedBits.Length != 0) hash ^= ShowcaseCosmeticOwnedBits.GetHashCode();
     hash ^= EquippedShowcaseCosmetics.GetHashCode();
-    if (CelebrationWeekStartMs != 0UL) hash ^= CelebrationWeekStartMs.GetHashCode();
-    if (CelebrationBindGoldClaimed != 0) hash ^= CelebrationBindGoldClaimed.GetHashCode();
     if (CosmeticGiftWeekStartMs != 0UL) hash ^= CosmeticGiftWeekStartMs.GetHashCode();
     if (CosmeticGiftSentCount != 0) hash ^= CosmeticGiftSentCount.GetHashCode();
     hash ^= cosmeticGiftPendingDeliveries_.GetHashCode();
@@ -2437,14 +2401,6 @@ public sealed partial class PlayerProfileComp : pb::IMessage<PlayerProfileComp>
       output.WriteBytes(ShowcaseCosmeticOwnedBits);
     }
     equippedShowcaseCosmetics_.WriteTo(output, _map_equippedShowcaseCosmetics_codec);
-    if (CelebrationWeekStartMs != 0UL) {
-      output.WriteRawTag(160, 1);
-      output.WriteUInt64(CelebrationWeekStartMs);
-    }
-    if (CelebrationBindGoldClaimed != 0) {
-      output.WriteRawTag(168, 1);
-      output.WriteUInt32(CelebrationBindGoldClaimed);
-    }
     if (CosmeticGiftWeekStartMs != 0UL) {
       output.WriteRawTag(176, 1);
       output.WriteUInt64(CosmeticGiftWeekStartMs);
@@ -2542,14 +2498,6 @@ public sealed partial class PlayerProfileComp : pb::IMessage<PlayerProfileComp>
       output.WriteBytes(ShowcaseCosmeticOwnedBits);
     }
     equippedShowcaseCosmetics_.WriteTo(ref output, _map_equippedShowcaseCosmetics_codec);
-    if (CelebrationWeekStartMs != 0UL) {
-      output.WriteRawTag(160, 1);
-      output.WriteUInt64(CelebrationWeekStartMs);
-    }
-    if (CelebrationBindGoldClaimed != 0) {
-      output.WriteRawTag(168, 1);
-      output.WriteUInt32(CelebrationBindGoldClaimed);
-    }
     if (CosmeticGiftWeekStartMs != 0UL) {
       output.WriteRawTag(176, 1);
       output.WriteUInt64(CosmeticGiftWeekStartMs);
@@ -2630,12 +2578,6 @@ public sealed partial class PlayerProfileComp : pb::IMessage<PlayerProfileComp>
       size += 2 + pb::CodedOutputStream.ComputeBytesSize(ShowcaseCosmeticOwnedBits);
     }
     size += equippedShowcaseCosmetics_.CalculateSize(_map_equippedShowcaseCosmetics_codec);
-    if (CelebrationWeekStartMs != 0UL) {
-      size += 2 + pb::CodedOutputStream.ComputeUInt64Size(CelebrationWeekStartMs);
-    }
-    if (CelebrationBindGoldClaimed != 0) {
-      size += 2 + pb::CodedOutputStream.ComputeUInt32Size(CelebrationBindGoldClaimed);
-    }
     if (CosmeticGiftWeekStartMs != 0UL) {
       size += 2 + pb::CodedOutputStream.ComputeUInt64Size(CosmeticGiftWeekStartMs);
     }
@@ -2717,12 +2659,6 @@ public sealed partial class PlayerProfileComp : pb::IMessage<PlayerProfileComp>
       ShowcaseCosmeticOwnedBits = other.ShowcaseCosmeticOwnedBits;
     }
     equippedShowcaseCosmetics_.MergeFrom(other.equippedShowcaseCosmetics_);
-    if (other.CelebrationWeekStartMs != 0UL) {
-      CelebrationWeekStartMs = other.CelebrationWeekStartMs;
-    }
-    if (other.CelebrationBindGoldClaimed != 0) {
-      CelebrationBindGoldClaimed = other.CelebrationBindGoldClaimed;
-    }
     if (other.CosmeticGiftWeekStartMs != 0UL) {
       CosmeticGiftWeekStartMs = other.CosmeticGiftWeekStartMs;
     }
@@ -2832,14 +2768,6 @@ public sealed partial class PlayerProfileComp : pb::IMessage<PlayerProfileComp>
         }
         case 154: {
           equippedShowcaseCosmetics_.AddEntriesFrom(input, _map_equippedShowcaseCosmetics_codec);
-          break;
-        }
-        case 160: {
-          CelebrationWeekStartMs = input.ReadUInt64();
-          break;
-        }
-        case 168: {
-          CelebrationBindGoldClaimed = input.ReadUInt32();
           break;
         }
         case 176: {
@@ -2960,14 +2888,6 @@ public sealed partial class PlayerProfileComp : pb::IMessage<PlayerProfileComp>
           equippedShowcaseCosmetics_.AddEntriesFrom(ref input, _map_equippedShowcaseCosmetics_codec);
           break;
         }
-        case 160: {
-          CelebrationWeekStartMs = input.ReadUInt64();
-          break;
-        }
-        case 168: {
-          CelebrationBindGoldClaimed = input.ReadUInt32();
-          break;
-        }
         case 176: {
           CosmeticGiftWeekStartMs = input.ReadUInt64();
           break;
@@ -3039,7 +2959,6 @@ public sealed partial class PlayerRenameOp : pb::IMessage<PlayerRenameOp>
     holdId_ = other.holdId_;
     cardItemId_ = other.cardItemId_;
     cardCount_ = other.cardCount_;
-    startedMs_ = other.startedMs_;
     _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
   }
 
@@ -3118,18 +3037,6 @@ public sealed partial class PlayerRenameOp : pb::IMessage<PlayerRenameOp>
     }
   }
 
-  /// <summary>Field number for the "started_ms" field.</summary>
-  public const int StartedMsFieldNumber = 6;
-  private ulong startedMs_;
-  [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-  [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-  public ulong StartedMs {
-    get { return startedMs_; }
-    set {
-      startedMs_ = value;
-    }
-  }
-
   [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
   [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
   public override bool Equals(object other) {
@@ -3150,7 +3057,6 @@ public sealed partial class PlayerRenameOp : pb::IMessage<PlayerRenameOp>
     if (HoldId != other.HoldId) return false;
     if (CardItemId != other.CardItemId) return false;
     if (CardCount != other.CardCount) return false;
-    if (StartedMs != other.StartedMs) return false;
     return Equals(_unknownFields, other._unknownFields);
   }
 
@@ -3163,7 +3069,6 @@ public sealed partial class PlayerRenameOp : pb::IMessage<PlayerRenameOp>
     if (HoldId != 0UL) hash ^= HoldId.GetHashCode();
     if (CardItemId != 0) hash ^= CardItemId.GetHashCode();
     if (CardCount != 0) hash ^= CardCount.GetHashCode();
-    if (StartedMs != 0UL) hash ^= StartedMs.GetHashCode();
     if (_unknownFields != null) {
       hash ^= _unknownFields.GetHashCode();
     }
@@ -3202,10 +3107,6 @@ public sealed partial class PlayerRenameOp : pb::IMessage<PlayerRenameOp>
       output.WriteRawTag(40);
       output.WriteUInt32(CardCount);
     }
-    if (StartedMs != 0UL) {
-      output.WriteRawTag(48);
-      output.WriteUInt64(StartedMs);
-    }
     if (_unknownFields != null) {
       _unknownFields.WriteTo(output);
     }
@@ -3236,10 +3137,6 @@ public sealed partial class PlayerRenameOp : pb::IMessage<PlayerRenameOp>
       output.WriteRawTag(40);
       output.WriteUInt32(CardCount);
     }
-    if (StartedMs != 0UL) {
-      output.WriteRawTag(48);
-      output.WriteUInt64(StartedMs);
-    }
     if (_unknownFields != null) {
       _unknownFields.WriteTo(ref output);
     }
@@ -3264,9 +3161,6 @@ public sealed partial class PlayerRenameOp : pb::IMessage<PlayerRenameOp>
     }
     if (CardCount != 0) {
       size += 1 + pb::CodedOutputStream.ComputeUInt32Size(CardCount);
-    }
-    if (StartedMs != 0UL) {
-      size += 1 + pb::CodedOutputStream.ComputeUInt64Size(StartedMs);
     }
     if (_unknownFields != null) {
       size += _unknownFields.CalculateSize();
@@ -3294,9 +3188,6 @@ public sealed partial class PlayerRenameOp : pb::IMessage<PlayerRenameOp>
     }
     if (other.CardCount != 0) {
       CardCount = other.CardCount;
-    }
-    if (other.StartedMs != 0UL) {
-      StartedMs = other.StartedMs;
     }
     _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
   }
@@ -3337,10 +3228,6 @@ public sealed partial class PlayerRenameOp : pb::IMessage<PlayerRenameOp>
           CardCount = input.ReadUInt32();
           break;
         }
-        case 48: {
-          StartedMs = input.ReadUInt64();
-          break;
-        }
       }
     }
   #endif
@@ -3378,10 +3265,6 @@ public sealed partial class PlayerRenameOp : pb::IMessage<PlayerRenameOp>
         }
         case 40: {
           CardCount = input.ReadUInt32();
-          break;
-        }
-        case 48: {
-          StartedMs = input.ReadUInt64();
           break;
         }
       }

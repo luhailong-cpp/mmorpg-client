@@ -7,6 +7,7 @@ using MmorpgClient.Game.Season;
 using MmorpgClient.Game.Skills;
 using MmorpgClient.Net;
 using MmorpgClient.Net.Generated;
+using MmorpgClient.Table;
 using MmorpgClient.UI.Ugui.Skills;
 using NUnit.Framework;
 
@@ -14,6 +15,12 @@ namespace MmorpgClient.Tests.EditMode.Role
 {
     public sealed class SeasonClientTests
     {
+        // 服务端只发配置表行 ID；测试要的展示文字写进客户端配置表，每个用例结束还原。
+        private static readonly TableRowOverlay TableText = new TableRowOverlay();
+
+        [TearDown]
+        public void RestoreTableText() => TableText.Restore();
+
         private sealed class FakeTransport : IBattleTransport
         {
             public ulong PlayerId { get; set; } = 9201;
@@ -59,11 +66,10 @@ namespace MmorpgClient.Tests.EditMode.Role
             {
                 if (msgId == SceneSeasonClientPlayerRpc.GetSeasonStateMessageId)
                 {
-                    var snap = new SeasonStateSnapshot
+                    var snap = TableText.Describe(new SeasonStateSnapshot
                     {
                         Available = true,
                         SeasonId = 1,
-                        SeasonName = "首测赛季",
                         EquippedSealId = equipped,
                         ProgressPoints = 40,
                         MaxPoints = 100,
@@ -72,9 +78,9 @@ namespace MmorpgClient.Tests.EditMode.Role
                         CanCatchup = true,
                         CatchupCurrencyType = 0,
                         CatchupPricePerPoint = 10,
-                    };
-                    snap.Seals.Add(new SeasonSealOption { SealId = 1, Name = "破军印", Equipped = equipped == 1 });
-                    snap.Seals.Add(new SeasonSealOption { SealId = 2, Name = "玄甲印", Equipped = equipped == 2 });
+                    }, new SeasonRuleTable { Id = 1, Name = "首测赛季" });
+                    snap.Seals.Add(TableText.Describe(new SeasonSealOption { SealId = 1, Equipped = equipped == 1 }, new SeasonSealTable { Id = 1, Name = "破军印" }));
+                    snap.Seals.Add(TableText.Describe(new SeasonSealOption { SealId = 2, Equipped = equipped == 2 }, new SeasonSealTable { Id = 2, Name = "玄甲印" }));
                     return (new GetSeasonStateResponse { State = snap }, null);
                 }
                 if (msgId == SceneSeasonClientPlayerRpc.EquipSeasonSealMessageId)
@@ -92,8 +98,8 @@ namespace MmorpgClient.Tests.EditMode.Role
                         Revision = rev,
                         CanSwitchSeal = true,
                     };
-                    snap.Seals.Add(new SeasonSealOption { SealId = 1, Name = "破军印", Equipped = equipped == 1 });
-                    snap.Seals.Add(new SeasonSealOption { SealId = 2, Name = "玄甲印", Equipped = equipped == 2 });
+                    snap.Seals.Add(TableText.Describe(new SeasonSealOption { SealId = 1, Equipped = equipped == 1 }, new SeasonSealTable { Id = 1, Name = "破军印" }));
+                    snap.Seals.Add(TableText.Describe(new SeasonSealOption { SealId = 2, Equipped = equipped == 2 }, new SeasonSealTable { Id = 2, Name = "玄甲印" }));
                     return (new EquipSeasonSealResponse { State = snap }, null);
                 }
                 return (null, "unexpected");
@@ -363,11 +369,10 @@ namespace MmorpgClient.Tests.EditMode.Role
         [Test]
         public void SeasonV2Models_BuildSettlementDeltaPresetsWeeklyAffixAndHonors()
         {
-            var snap = new SeasonStateSnapshot
+            var snap = TableText.Describe(new SeasonStateSnapshot
             {
                 Available = true,
                 SeasonId = 1u,
-                SeasonName = "破阵之季",
                 EquippedSealId = 101u,
                 ProgressPoints = 12u,
                 MaxPoints = 12u,
@@ -378,27 +383,25 @@ namespace MmorpgClient.Tests.EditMode.Role
                     Name = "护盾过载周",
                     Description = "全员对称：双方技能护盾 +15%",
                 },
-            };
+            }, new SeasonRuleTable { Id = 1u, Name = "破阵之季" });
             snap.WeeklyAffix.RecommendedSealIds.Add(101u);
             snap.WeeklyAffix.RecommendedSealIds.Add(102u);
-            snap.Seals.Add(new SeasonSealOption { SealId = 101u, Name = "破阵锐印", EffectId = 1u, Equipped = true });
-            snap.Seals.Add(new SeasonSealOption { SealId = 103u, Name = "固阵守印", EffectId = 6u });
-            snap.Seals.Add(new SeasonSealOption { SealId = 104u, Name = "聚息援印", EffectId = 7u });
-            snap.SeasonSkills.Add(new SeasonSkillSummary { SkillTableId = 15001u, Name = "破阵裂锋", TargetTeam = 1u });
-            snap.SeasonSkills.Add(new SeasonSkillSummary { SkillTableId = 15002u, Name = "破阵灵雷", TargetTeam = 1u });
-            snap.SeasonSkills.Add(new SeasonSkillSummary { SkillTableId = 15003u, Name = "固阵灵障", TargetTeam = 2u });
-            snap.SeasonSkills.Add(new SeasonSkillSummary { SkillTableId = 15004u, Name = "破阵蓄势", TargetTeam = 2u });
-            snap.Honors.Add(new SeasonHonorView
+            snap.Seals.Add(TableText.Describe(new SeasonSealOption { SealId = 101u, EffectId = 1u, Equipped = true }, new SeasonSealTable { Id = 101u, Name = "破阵锐印" }));
+            snap.Seals.Add(TableText.Describe(new SeasonSealOption { SealId = 103u, EffectId = 6u }, new SeasonSealTable { Id = 103u, Name = "固阵守印" }));
+            snap.Seals.Add(TableText.Describe(new SeasonSealOption { SealId = 104u, EffectId = 7u }, new SeasonSealTable { Id = 104u, Name = "聚息援印" }));
+            snap.SeasonSkills.Add(TableText.Describe(new SeasonSkillSummary { SkillTableId = 15001u, TargetTeam = 1u }, new SkillTable { Id = 15001u, Name = "破阵裂锋" }));
+            snap.SeasonSkills.Add(TableText.Describe(new SeasonSkillSummary { SkillTableId = 15002u, TargetTeam = 1u }, new SkillTable { Id = 15002u, Name = "破阵灵雷" }));
+            snap.SeasonSkills.Add(TableText.Describe(new SeasonSkillSummary { SkillTableId = 15003u, TargetTeam = 2u }, new SkillTable { Id = 15003u, Name = "固阵灵障" }));
+            snap.SeasonSkills.Add(TableText.Describe(new SeasonSkillSummary { SkillTableId = 15004u, TargetTeam = 2u }, new SkillTable { Id = 15004u, Name = "破阵蓄势" }));
+            snap.Honors.Add(TableText.Describe(new SeasonHonorView
             {
                 SeasonId = 1u,
-                SeasonName = "破阵之季",
-                HonorTitleName = "破阵宗师",
                 HonorBadgeIconKey = "UI/SeasonHonors/honor_s1_pozhen",
                 ProgressPoints = 12u,
                 MaxPoints = 12u,
                 Unlocked = true,
                 IsCurrentSeason = true,
-            });
+            }, new SeasonRuleTable { Id = 1u, Name = "破阵之季", HonorTitleName = "破阵宗师" }));
 
             // 1. 结算进度增量与首次解锁永久零数值纪念称谓
             var battleEnd = new BattleEndS2C
@@ -464,8 +467,8 @@ namespace MmorpgClient.Tests.EditMode.Role
             Assert.That(SeasonModels.DescribeSealResonance(1u, 104u), Does.Contain("破阵蓄势"));
             Assert.That(SeasonModels.DescribeSealResonance(2u, 201u), Is.Empty);
 
-            var snap = new SeasonStateSnapshot { Available = true, SeasonId = 1u, SeasonName = "破阵之季" };
-            snap.Seals.Add(new SeasonSealOption { SealId = 104u, Name = "聚息援印", EffectId = 7u });
+            var snap = TableText.Describe(new SeasonStateSnapshot { Available = true, SeasonId = 1u }, new SeasonRuleTable { Id = 1u, Name = "破阵之季" });
+            snap.Seals.Add(TableText.Describe(new SeasonSealOption { SealId = 104u, EffectId = 7u }, new SeasonSealTable { Id = 104u, Name = "聚息援印" }));
 
             // 带赛季进度 + 本场赛季印功劳摘要
             var endWithProgress = new BattleEndS2C
@@ -523,40 +526,35 @@ namespace MmorpgClient.Tests.EditMode.Role
                 Is.EqualTo("技印共鸣 · 厚土援印增盾 +140"));
 
             // 2. 数据驱动共鸣描述 + resonance_kind=0 紧急回滚隐藏
-            var s2Seal = new SeasonSealOption
+            var s2Seal = TableText.Describe(new SeasonSealOption
             {
                 SealId = 204u,
-                Name = "济脉愈印",
                 ResonanceSkillId = 15104u,
                 ResonanceKind = 5u,
                 ResonanceParam = 2500u,
-                ResonanceDesc = "技印共鸣 · 搭配「玄脉回春」急救触发返还 25% 法力",
-            };
+            }, new SeasonSealTable { Id = 204u, Name = "济脉愈印", ResonanceDesc = "技印共鸣 · 搭配「玄脉回春」急救触发返还 25% 法力" });
             Assert.That(SeasonModels.DescribeSealResonance(s2Seal, 2u), Does.Contain("玄脉回春"));
-            var rolledBackSeal = new SeasonSealOption
+            var rolledBackSeal = TableText.Describe(new SeasonSealOption
             {
                 SealId = 101u,
                 ResonanceSkillId = 15001u,
                 ResonanceKind = 0u,
-                ResonanceDesc = "不应显示",
-            };
+            }, new SeasonSealTable { Id = 101u, ResonanceDesc = "不应显示" });
             Assert.That(SeasonModels.DescribeSealResonance(rolledBackSeal, 1u), Is.Empty);
 
             // 3. 无限期号横幅格式化 + 34012/34013 错误码提示
-            Assert.That(SeasonModels.FormatSeasonTermBanner(new SeasonStateSnapshot
+            Assert.That(SeasonModels.FormatSeasonTermBanner(TableText.Describe(new SeasonStateSnapshot
             {
-                SeasonName = "破阵之季",
-                SeasonTerm = 11u,
+                SeasonId = 9027u, SeasonTerm = 11u,
                 CycleIndex = 2u,
                 CyclePoolSize = 10u,
-            }), Is.EqualTo("第 2 轮 · 第 11 届 · 破阵之季"));
-            Assert.That(SeasonModels.FormatSeasonTermBanner(new SeasonStateSnapshot
+            }, new SeasonRuleTable { Id = 9027u, Name = "破阵之季" })), Is.EqualTo("第 2 轮 · 第 11 届 · 破阵之季"));
+            Assert.That(SeasonModels.FormatSeasonTermBanner(TableText.Describe(new SeasonStateSnapshot
             {
-                SeasonName = "破阵之季",
-                SeasonTerm = 1u,
+                SeasonId = 9026u, SeasonTerm = 1u,
                 CycleIndex = 1u,
                 CyclePoolSize = 0u,
-            }), Is.EqualTo("破阵之季 · 单槽赛季印"));
+            }, new SeasonRuleTable { Id = 9026u, Name = "破阵之季" })), Is.EqualTo("破阵之季 · 单槽赛季印"));
             Assert.That(SeasonModels.DescribeTip((uint)season_error.KSeasonHonorAlreadyUnlocked), Does.Contain("已解锁"));
             Assert.That(SeasonModels.DescribeTip((uint)season_error.KSeasonHonorTargetInvalid), Does.Contain("无效"));
 
@@ -571,17 +569,16 @@ namespace MmorpgClient.Tests.EditMode.Role
                 {
                     return (new GetSeasonStateResponse
                     {
-                        State = new SeasonStateSnapshot
+                        State = TableText.Describe(new SeasonStateSnapshot
                         {
                             Available = true,
                             SeasonId = 1u,
-                            SeasonName = "破阵之季",
                             SeasonTerm = 1u,
                             Revision = 10UL,
                             CanSwitchSeal = true,
                             RetroHonorTargetSeasonId = targetSeason,
                             RetroHonorTargetExplicit = explicitTarget,
-                        },
+                        }, new SeasonRuleTable { Id = 1u, Name = "破阵之季" }),
                     }, null);
                 }
                 if (msgId == SceneSeasonClientPlayerRpc.SetRetroHonorTargetMessageId)
@@ -591,17 +588,16 @@ namespace MmorpgClient.Tests.EditMode.Role
                     targetSeason = r.SeasonId != 0u ? r.SeasonId : 2u;
                     return (new SetRetroHonorTargetResponse
                     {
-                        State = new SeasonStateSnapshot
+                        State = TableText.Describe(new SeasonStateSnapshot
                         {
                             Available = true,
                             SeasonId = 1u,
-                            SeasonName = "破阵之季",
                             SeasonTerm = 1u,
                             Revision = 10UL,
                             CanSwitchSeal = true,
                             RetroHonorTargetSeasonId = targetSeason,
                             RetroHonorTargetExplicit = explicitTarget,
-                        },
+                        }, new SeasonRuleTable { Id = 1u, Name = "破阵之季" }),
                     }, null);
                 }
                 return (null, "unexpected");
@@ -630,17 +626,15 @@ namespace MmorpgClient.Tests.EditMode.Role
             Assert.That(client.Snapshot?.RetroHonorTargetExplicit, Is.False);
 
             // 5. 战后结算往季徽章追忆视图（含仅追忆无本季增点场景）
-            var honorSnap = new SeasonStateSnapshot { Available = true, SeasonId = 1u, SeasonName = "破阵之季" };
-            honorSnap.Honors.Add(new SeasonHonorView
+            var honorSnap = TableText.Describe(new SeasonStateSnapshot { Available = true, SeasonId = 1u }, new SeasonRuleTable { Id = 1u, Name = "破阵之季" });
+            honorSnap.Honors.Add(TableText.Describe(new SeasonHonorView
             {
                 SeasonId = 5u,
-                SeasonName = "玄水之季",
-                HonorTitleName = "玄水清流",
                 HonorBadgeIconKey = "UI/SeasonHonors/honor_s5_xuanshui",
                 ProgressPoints = 12u,
                 MaxPoints = 12u,
                 Unlocked = true,
-            });
+            }, new SeasonRuleTable { Id = 5u, Name = "玄水之季", HonorTitleName = "玄水清流" }));
             var retroEnd = new BattleEndS2C
             {
                 SeasonId = 1u,

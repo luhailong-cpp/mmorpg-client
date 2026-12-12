@@ -397,7 +397,7 @@ namespace MmorpgClient.UI.Ugui.Guild
                     () => WatchBattleRequested?.Invoke(activeBid), danger: true, fontSize: 20f);
             }
 
-            // ── 中栏：八仙岛 / 碧渊水宫 / 月汐湾 三座灵脉卡 ──
+            // ── 中栏：沧澜港 / 青岚镇 / 月汐湾 三座灵脉卡 ──
             for (int i = 0; i < Math.Min(3, ov.Leylines.Count); i++)
             {
                 var ley = ov.Leylines[i];
@@ -415,7 +415,7 @@ namespace MmorpgClient.UI.Ugui.Guild
                 float titleW = isGold && ownerIsRival ? 386f : (isGold || ownerIsRival) ? 442f : 496f;
                 string tagText = isGold ? UiText.Get(UiTextIds.UI_GUILD_0085) : ley.UnderSiege ? UiText.Get(UiTextIds.UI_GUILD_0086) : ley.ActiveBattleCount > 0 ? UiText.Format(UiTextIds.UI_GUILD_0087,ley.ActiveBattleCount) : UiText.Get(UiTextIds.UI_GUILD_0088);
                 Label(_body, "LeylineName_" + ley.LeylineId,
-                    (string.IsNullOrEmpty(ley.Name) ? GuildWarText.LeylineName(ley.LeylineId) : ley.Name) + " · " + tagText,
+                    GuildWarText.LeylineName(ley.LeylineId) + " · " + tagText,
                     lx + 18f, 160f, titleW, 34f, 23f, LightText);
                 string ownerText = ley.IsUnclaimed ? UiText.Get(UiTextIds.UI_GUILD_0089) : UiText.Get(UiTextIds.UI_GUILD_0090) + ley.OwnerGuildName + UiText.Format(UiTextIds.UI_GUILD_0091,ley.GarrisonCount) + (ownerIsRival ? UiText.Get(UiTextIds.UI_GUILD_0092) : string.Empty);
                 Label(_body, "LeylineOwner_" + ley.LeylineId, ownerText, lx + 18f, 198f, titleW, 30f, 21f, LightText);
@@ -544,7 +544,7 @@ namespace MmorpgClient.UI.Ugui.Guild
                         bool rival = t.IsRivalGuild || IsRivalGuild(ov.BannerHonor, t.GuildId);
                         if (rival)
                             Art(_body, "LiveTargetRivalBadge_" + i, "badge_rival_guild", 24f, ry + 4f, 34f, 34f, true);
-                        string rowText = UiText.Format(UiTextIds.UI_GUILD_0109,t.GuildName,t.PlayerName,t.Level,t.PetName,t.PartySize)
+                        string rowText = UiText.Format(UiTextIds.UI_GUILD_0109,t.GuildName,t.PlayerName,t.PartySize)
                             + (t.Streak >= 3 ? UiText.Format(UiTextIds.UI_GUILD_0110,t.Streak) : string.Empty)
                             + (rival ? UiText.Get(UiTextIds.UI_GUILD_0111) : string.Empty);
                         Label(_body, "LiveTargetRow_" + i, rowText, rival ? 64f : 24f, ry + 4f, rival ? 940f : 980f, 38f, 21f, BodyInk);
@@ -580,11 +580,10 @@ namespace MmorpgClient.UI.Ugui.Guild
 
             // 右下：0 秒一键快速开战（无匹配池）+ 上场约战荣光摘要 + 帮会商店直达
             Card(_body, "QuickActionCard", 1288f, 376f, 348f, 212f);
-            string quickHint = !string.IsNullOrEmpty(ov.LastFeudSummary)
-                ? ov.LastFeudSummary
-                : UiText.Get(UiTextIds.UI_GUILD_0114);
+            bool hasFeudResult = ov.LastFinishedFeud != null;
+            string quickHint = hasFeudResult ? GuildWarText.FormatFeudResult(ov.LastFinishedFeud) : UiText.Get(UiTextIds.UI_GUILD_0114);
             Label(_body, "QuickActionHint", quickHint,
-                1308f, 390f, 308f, 64f, 18f, !string.IsNullOrEmpty(ov.LastFeudSummary) ? TitleJade : LabelBrown, wrap: true);
+                1308f, 390f, 308f, 64f, 18f, hasFeudResult ? TitleJade : LabelBrown, wrap: true);
             ActionButton(_body, "QuickBattleBtn", UiText.Get(UiTextIds.UI_GUILD_0115), 1308f, 464f, 308f, 62f,
                 () => _client.StartQuickBattle(ov.GoldLeylineId), danger: true, enabled: !busy, fontSize: 26f);
             ActionButton(_body, "WarToShopBtn", UiText.Get(UiTextIds.UI_GUILD_0116), 1308f, 534f, 308f, 42f,
@@ -869,7 +868,8 @@ namespace MmorpgClient.UI.Ugui.Guild
                     Art(_body, "FieldRivalBadge_" + i, "badge_rival_guild", 1288f, ry + 18f, 52f, 52f, true);
 
                 Label(_body, "FieldTargetText_" + i,
-                    $"[{t.GuildName}] {t.PlayerName}" + (t.PeaceMode ? UiText.Get(UiTextIds.UI_GUILD_0175) : UiText.Get(UiTextIds.UI_GUILD_0176))
+                    (t.GuildId == 0 ? string.Empty : $"[{t.GuildName}] ") + t.PlayerName
+                    + (t.PeaceMode ? UiText.Get(UiTextIds.UI_GUILD_0175) : UiText.Get(UiTextIds.UI_GUILD_0176))
                     + (t.IsRivalGuild ? UiText.Get(UiTextIds.UI_GUILD_0177) : string.Empty)
                     + (t.ActiveBountyId != 0 ? UiText.Format(UiTextIds.UI_GUILD_0178,t.ActiveBountyRewardSilver) : ""),
                     96f, ry + 22f, t.IsRivalGuild ? 1176f : 1236f, 42f, 23f, BodyInk);

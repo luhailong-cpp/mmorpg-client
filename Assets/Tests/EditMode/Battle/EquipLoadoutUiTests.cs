@@ -8,6 +8,7 @@ using MmorpgClient.Game.PlayerFeatures;
 using MmorpgClient.Game.Skills;
 using MmorpgClient.Net;
 using MmorpgClient.Net.Generated;
+using MmorpgClient.Table;
 using MmorpgClient.UI.Ugui.Gameplay;
 using MmorpgClient.UI.Ugui.Skills;
 using NUnit.Framework;
@@ -16,6 +17,12 @@ namespace MmorpgClient.Tests.EditMode.Battle
 {
     public sealed class EquipLoadoutUiTests
     {
+        // 服务端只发配置表行 ID；测试要的展示文字写进客户端配置表，每个用例结束还原。
+        private static readonly TableRowOverlay TableText = new TableRowOverlay();
+
+        [TearDown]
+        public void RestoreTableText() => TableText.Restore();
+
         private const ulong Player = 9201UL;
         private string _directory;
         private DurableRequestFileStore _unlockStore;
@@ -104,14 +111,13 @@ namespace MmorpgClient.Tests.EditMode.Battle
                 };
                 if (id == 1u || id == 2u || (id == 5u && savedInScheme5))
                 {
-                    scheme.Slots.Add(new EquipLoadoutSlotView
+                    scheme.Slots.Add(TableText.Describe(new EquipLoadoutSlotView
                     {
                         Slot = 3u,
-                        SlotName = "武器",
                         EquipKind = 11u,
                         ItemGuid = 5001UL,
                         Status = EquipLoadoutSlotStatus.EquipLoadoutSlotEquipped,
-                    });
+                    }, new EquipSlotTable { Id = 3u, Name = "武器" }));
                 }
                 snap.Schemes.Add(scheme);
             }

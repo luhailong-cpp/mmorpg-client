@@ -32,6 +32,12 @@ namespace MmorpgClient.Tests.EditMode.Localization
     /// </summary>
     public sealed class LocalizationTests
     {
+        // 服务端只发配置表行 ID；测试要的展示文字写进客户端配置表，每个用例结束还原。
+        private static readonly TableRowOverlay TableText = new TableRowOverlay();
+
+        [TearDown]
+        public void RestoreTableText() => TableText.Restore();
+
         private string _localizationDir;
 
         [SetUp]
@@ -383,36 +389,14 @@ namespace MmorpgClient.Tests.EditMode.Localization
         }
 
         [Test]
-        public void OfficialShopClassifySkuAndUnsealTalismanWorkInEnglish()
+        public void OfficialShopSkuTitleFollowsTheClientLanguage()
         {
             LoadEnglishPack();
-            try
-            {
-                // 服务端仍下发中文标题时，在英文客户端下分类与解封符判定不得失效
-                Assert.That(OfficialShopCatalogModel.ClassifySku(new OfficialSkuView { SkuId = 1UL, Title = "仙途轻享卡（30天）" }),
-                    Is.EqualTo(OfficialShopTab.LightCard));
-                Assert.That(OfficialShopCatalogModel.ClassifySku(new OfficialSkuView { SkuId = 2UL, Title = "永久外观 · 青云道袍" }),
-                    Is.EqualTo(OfficialShopTab.PermanentWardrobe));
-                Assert.That(OfficialShopCatalogModel.ClassifySku(new OfficialSkuView { SkuId = 3UL, Title = "首套追赶礼匣" }),
-                    Is.EqualTo(OfficialShopTab.CatchupBundle));
-                Assert.That(OfficialShopCatalogModel.ClassifySku(new OfficialSkuView { SkuId = 4UL, Title = "解封剥离符" }),
-                    Is.EqualTo(OfficialShopTab.ArtisanSupport));
-                Assert.That(PaymentCashierViewModel.IsUnsealTalismanSku(new OfficialSkuView { SkuId = 4UL, Title = "解封剥离符" }),
-                    Is.True);
-
-                // 按稳定 SkuId 注册后，无论标题是什么语种或文案都能精准分类
-                OfficialShopCatalogModel.RegisterSkuTab(9001UL, OfficialShopTab.PermanentWardrobe);
-                PaymentCashierViewModel.RegisterUnsealTalismanSkuId(9002UL);
-                Assert.That(OfficialShopCatalogModel.ClassifySku(new OfficialSkuView { SkuId = 9001UL, Title = "Opaque Title" }),
-                    Is.EqualTo(OfficialShopTab.PermanentWardrobe));
-                Assert.That(PaymentCashierViewModel.IsUnsealTalismanSku(new OfficialSkuView { SkuId = 9002UL, Title = "Opaque Title" }),
-                    Is.True);
-            }
-            finally
-            {
-                OfficialShopCatalogModel.ClearRegisteredSkuTabs();
-                PaymentCashierViewModel.ClearUnsealTalismanSkuIds();
-            }
+            var talismans = TableText.Describe(new OfficialSkuView { GrantItemConfigId = 3409u, GrantItemCount = 2u },
+                new ItemTable { Id = 3409u, Name = "Unseal Talisman" });
+            Assert.That(OfficialShopCatalogModel.SkuTitle(talismans), Is.EqualTo("Unseal Talisman × 2"));
+            Assert.That(OfficialShopCatalogModel.SkuTitle(new OfficialSkuView { GrantCurrencyType = 1u, GrantCurrencyAmount = 300UL }),
+                Is.EqualTo("300 " + UiText.Get(UiTextIds.CURRENCY_DIAMOND)));
         }
 
         [Test]
@@ -420,10 +404,10 @@ namespace MmorpgClient.Tests.EditMode.Localization
         {
             LoadEnglishPack();
             var panel = new global::AttributePanelInfo { Level = 60 };
-            panel.Dimensions.Add(new global::AttributeDimensionInfo { DimensionId = 101u, Name = "Constitution", Allocated = 5 });
-            panel.Dimensions.Add(new global::AttributeDimensionInfo { DimensionId = 102u, Name = "Spirit", Allocated = 5 });
-            panel.Dimensions.Add(new global::AttributeDimensionInfo { DimensionId = 103u, Name = "Strength", Allocated = 45 });
-            panel.Dimensions.Add(new global::AttributeDimensionInfo { DimensionId = 104u, Name = "Agility", Allocated = 5 });
+            panel.Dimensions.Add(TableText.Describe(new global::AttributeDimensionInfo { DimensionId = 101u, Allocated = 5 }, new AttributeDimensionTable { Id = 101u, Name = "Constitution" }));
+            panel.Dimensions.Add(TableText.Describe(new global::AttributeDimensionInfo { DimensionId = 102u, Allocated = 5 }, new AttributeDimensionTable { Id = 102u, Name = "Spirit" }));
+            panel.Dimensions.Add(TableText.Describe(new global::AttributeDimensionInfo { DimensionId = 103u, Allocated = 45 }, new AttributeDimensionTable { Id = 103u, Name = "Strength" }));
+            panel.Dimensions.Add(TableText.Describe(new global::AttributeDimensionInfo { DimensionId = 104u, Allocated = 5 }, new AttributeDimensionTable { Id = 104u, Name = "Agility" }));
 
             Assert.That(CityNpcCatalog.DeriveBuildStyleTag(panel), Is.EqualTo(UiText.Get(UiTextIds.GAME_CITYNPC_0251)));
 
@@ -436,10 +420,10 @@ namespace MmorpgClient.Tests.EditMode.Localization
         {
             LoadEnglishPack();
             var panel = new global::AttributePanelInfo();
-            panel.Pools.Add(new global::AttributePoolInfo { PoolId = 2u, Name = "Affinity Pool" });
-            panel.Pools.Add(new global::AttributePoolInfo { PoolId = 1u, Name = "Core Stats Pool" });
-            panel.Dimensions.Add(new global::AttributeDimensionInfo { PoolId = 2u, DimensionId = 201u, Name = "Metal" });
-            panel.Dimensions.Add(new global::AttributeDimensionInfo { PoolId = 1u, DimensionId = 101u, Name = "Constitution" });
+            panel.Pools.Add(TableText.Describe(new global::AttributePoolInfo { PoolId = 2u }, new AttributePoolTable { Id = 2u, Name = "Affinity Pool" }));
+            panel.Pools.Add(TableText.Describe(new global::AttributePoolInfo { PoolId = 1u }, new AttributePoolTable { Id = 1u, Name = "Core Stats Pool" }));
+            panel.Dimensions.Add(TableText.Describe(new global::AttributeDimensionInfo { PoolId = 2u, DimensionId = 201u }, new AttributeDimensionTable { Id = 201u, Name = "Metal" }));
+            panel.Dimensions.Add(TableText.Describe(new global::AttributeDimensionInfo { PoolId = 1u, DimensionId = 101u }, new AttributeDimensionTable { Id = 101u, Name = "Constitution" }));
 
             var primary = AttributePanel.ResolvePrimaryAttributePool(panel);
             Assert.That(primary, Is.Not.Null);

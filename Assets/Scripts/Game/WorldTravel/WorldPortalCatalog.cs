@@ -38,18 +38,18 @@ namespace MmorpgClient.Game.WorldTravel
             {
                 _graph = new WorldPortalGraph(1u, Array.Empty<WorldPortalEdge>());
                 _loaded = true;
-                Debug.LogError("[WorldPortalCatalog] 加载世界传送门拓扑失败：" + error.Message);
+                Debug.LogError("[WorldPortalCatalog] Failed to load the world portal topology: " + error.Message);
             }
         }
 
         public static void ApplyJson(string json)
         {
             if (string.IsNullOrWhiteSpace(json))
-                throw new InvalidOperationException("world_portals JSON 为空。");
+                throw new InvalidOperationException("world_portals JSON is empty.");
 
             var raw = JsonUtility.FromJson<RawTopologyFile>(json);
             if (raw == null || raw.schemaVersion != 1)
-                throw new InvalidOperationException("world_portals schemaVersion 不匹配（要求 1）。");
+                throw new InvalidOperationException("world_portals schemaVersion mismatch (expected 1).");
 
             var portals = new List<WorldPortalEdge>(raw.portals?.Length ?? 0);
             if (raw.portals != null)

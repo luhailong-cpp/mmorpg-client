@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.IO;
 using MmorpgClient.Game.Jubaozhai;
 using MmorpgClient.Localization;
+using MmorpgClient.Table;
 using NUnit.Framework;
 using Paymentpb;
 using Trade;
@@ -11,6 +12,12 @@ namespace MmorpgClient.Tests.EditMode.Jubaozhai
 {
     public sealed class EconomyTradeModelsTests
     {
+        // 服务端只发配置表行 ID；测试要的展示文字写进客户端配置表，每个用例结束还原。
+        private static readonly TableRowOverlay TableText = new TableRowOverlay();
+
+        [TearDown]
+        public void RestoreTableText() => TableText.Restore();
+
         private sealed class MemoryRecovery : ICommerceRecoveryStore
         {
             public readonly Dictionary<ulong, string> Saved = new();
@@ -37,17 +44,18 @@ namespace MmorpgClient.Tests.EditMode.Jubaozhai
         [Test]
         public void FaceToFaceDiffDetectsSilverDropAndEquipmentSwapAndClearsLock()
         {
+            TableText.Add(new ItemTable { Id = 3001, Name = "青云灵剑" });
             var before = new CommerceOrderResponse
             {
                 Order = new CommerceOrderView { OrderId = "pt-1", Kind = CommerceOrderKind.PlayerTrade, Version = 1, SellerPlayerId = 1001, BuyerPlayerId = 2002 },
                 BuyerAssets = new TradeAssetSelection { CurrencyType = 0, CurrencyAmount = 100000 },
-                BuyerItemInstances = { new TradeOfferInstance { ConfigId = 3001, InstanceId = 0xA8F2, Name = "青云灵剑", Level = 5, Count = 1 } },
+                BuyerItemInstances = { new TradeOfferInstance { ConfigId = 3001, InstanceId = 0xA8F2, Level = 5, Count = 1 } },
             };
             var after = new CommerceOrderResponse
             {
                 Order = new CommerceOrderView { OrderId = "pt-1", Kind = CommerceOrderKind.PlayerTrade, Version = 2, SellerPlayerId = 1001, BuyerPlayerId = 2002 },
                 BuyerAssets = new TradeAssetSelection { CurrencyType = 0, CurrencyAmount = 10000 },
-                BuyerItemInstances = { new TradeOfferInstance { ConfigId = 3001, InstanceId = 0xB109, Name = "青云灵剑", Level = 0, Count = 1 } },
+                BuyerItemInstances = { new TradeOfferInstance { ConfigId = 3001, InstanceId = 0xB109, Level = 0, Count = 1 } },
             };
 
             var diff = FaceToFaceTradeDiffModel.Compare(before, after, viewerPlayerId: 1001);
@@ -60,6 +68,33 @@ namespace MmorpgClient.Tests.EditMode.Jubaozhai
             var unchanged = FaceToFaceTradeDiffModel.Compare(after, after.Clone(), viewerPlayerId: 1001);
             Assert.That(unchanged.HasChanges, Is.False);
             Assert.That(unchanged.LockCleared, Is.False);
+        }
+
+        [Test]
+        public void FaceToFaceTermsIgnoreMaterialOrderAndAcceptUnnamedPet()
+        {
+            TableText.Add(
+                new ItemTable { Id = 3001, Name = "打造材料" },
+                new ItemTable { Id = 3002, Name = "百炼石" },
+                new PetTable { Id = 7, Name = "青鸾" });
+            var stones = new TradeOfferInstance { ConfigId = 3002, Count = 5 };
+            var materials = new TradeOfferInstance { ConfigId = 3001, Count = 2 };
+            var pet = new TradeOfferInstance { ConfigId = 7, InstanceId = 0xB1, Level = 12 };
+            var assets = new TradeAssetSelection { PetId = 0xB1, Items = { { 3002, 5 }, { 3001, 2 } } };
+
+            string terms = FaceToFaceTradeDiffModel.DescribeInstances(assets, new[] { stones, materials }, pet);
+            Assert.That(terms, Is.EqualTo("打造材料 × 2、百炼石 × 5、青鸾 Lv.12 (实例#00B1)"));
+            Assert.That(FaceToFaceTradeDiffModel.DescribeInstances(assets, new[] { materials, stones }, pet), Is.EqualTo(terms),
+                "服务端的材料来自 map，先后会变，换了顺序不算改条款");
+            pet.PetCustomName = "小青";
+            Assert.That(FaceToFaceTradeDiffModel.DescribeInstances(assets, new[] { stones, materials }, pet), Does.Contain("小青 Lv.12"));
+            pet.PetCustomName = string.Empty;
+
+            Assert.That(FaceToFaceTradeDiffModel.HasTrustedSummary(assets, new[] { stones, materials }, pet), Is.True, "没起过名字的灵宠也能确认");
+            Assert.That(FaceToFaceTradeDiffModel.HasTrustedSummary(assets, new[] { stones }, pet), Is.False, "少了一种材料");
+            Assert.That(FaceToFaceTradeDiffModel.HasTrustedSummary(assets, new[] { stones, materials }, null), Is.False, "少了灵宠");
+            var unknown = new TradeOfferInstance { ConfigId = uint.MaxValue, Count = 1 };
+            Assert.That(FaceToFaceTradeDiffModel.HasTrustedSummary(assets, new[] { stones, materials, unknown }, pet), Is.False, "本地查不到的物品认不出来");
         }
 
         [Test]
@@ -169,10 +204,17 @@ namespace MmorpgClient.Tests.EditMode.Jubaozhai
         [Test]
         public void OfficialShopCatalogClassifiesTabsAndEnforcesIosIapIsolation()
         {
-            Assert.That(OfficialShopCatalogModel.ClassifySku(new OfficialSkuView { Title = "仙途轻享卡（30天）" }), Is.EqualTo(OfficialShopTab.LightCard));
-            Assert.That(OfficialShopCatalogModel.ClassifySku(new OfficialSkuView { Title = "永久外观 · 青云道袍" }), Is.EqualTo(OfficialShopTab.PermanentWardrobe));
-            Assert.That(OfficialShopCatalogModel.ClassifySku(new OfficialSkuView { Title = "解封剥离符" }), Is.EqualTo(OfficialShopTab.ArtisanSupport));
-            Assert.That(OfficialShopCatalogModel.ClassifySku(new OfficialSkuView { Title = "首套追赶礼匣" }), Is.EqualTo(OfficialShopTab.CatchupBundle));
+            static OfficialSkuView Sells(uint itemId, uint count = 1) => new OfficialSkuView { GrantItemConfigId = itemId, GrantItemCount = count };
+            var recharge = new OfficialSkuView { GrantCurrencyType = 1, GrantCurrencyAmount = 300UL };
+            Assert.That(OfficialShopCatalogModel.ClassifySku(recharge), Is.EqualTo(OfficialShopTab.LightCard));
+            Assert.That(OfficialShopCatalogModel.ClassifySku(Sells(3402)), Is.EqualTo(OfficialShopTab.PermanentWardrobe));
+            Assert.That(OfficialShopCatalogModel.ClassifySku(Sells(3409)), Is.EqualTo(OfficialShopTab.ArtisanSupport));
+            Assert.That(OfficialShopCatalogModel.ClassifySku(Sells(3001, 30)), Is.EqualTo(OfficialShopTab.CatchupBundle));
+
+            TableText.Add(new ItemTable { Id = 3409, Name = "解封剥离符" });
+            Assert.That(OfficialShopCatalogModel.SkuTitle(recharge), Is.EqualTo("300 灵石"));
+            Assert.That(OfficialShopCatalogModel.SkuTitle(Sells(3409)), Is.EqualTo("解封剥离符"));
+            Assert.That(OfficialShopCatalogModel.SkuTitle(Sells(3409, 2)), Is.EqualTo("解封剥离符 × 2"));
 
             Assert.That(OfficialShopCatalogModel.AllowThirdPartyPaymentIconsInShop(PayClientPlatform.IosApp), Is.False);
             Assert.That(OfficialShopCatalogModel.AllowThirdPartyPaymentIconsInShop(PayClientPlatform.AndroidApp), Is.False);
@@ -541,10 +583,8 @@ namespace MmorpgClient.Tests.EditMode.Jubaozhai
             Assert.That(PaymentCashierViewModel.FormatCountdownText(61_100UL), Is.EqualTo("剩余支付时间：01分02秒"));
             Assert.That(PaymentCashierViewModel.FormatCountdownText(3_665_000UL), Is.EqualTo("剩余支付时间：1时01分05秒"));
 
-            var skuA = new OfficialSkuView { SkuId = 101UL, Title = "解封剥离符", Available = 5UL };
-            var skuB = new OfficialSkuView { SkuId = 102UL, Title = "首套礼匣", Available = 2UL };
-            Assert.That(PaymentCashierViewModel.IsUnsealTalismanSku(skuA), Is.True);
-            Assert.That(PaymentCashierViewModel.IsUnsealTalismanSku(skuB), Is.False);
+            var skuA = new OfficialSkuView { SkuId = 101UL, Available = 5UL };
+            var skuB = new OfficialSkuView { SkuId = 102UL, Available = 2UL };
             Assert.That(PaymentCashierViewModel.IsSkuRowHighlighted(skuA, 0UL, 0), Is.True);
             Assert.That(PaymentCashierViewModel.IsSkuRowHighlighted(skuB, 0UL, 1), Is.False);
             Assert.That(PaymentCashierViewModel.IsSkuRowHighlighted(skuB, 102UL, 1), Is.True);

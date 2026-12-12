@@ -43,21 +43,21 @@ namespace MmorpgClient.World.NavigationAuthoring
         {
             try
             {
-                if (draft == null) throw new InvalidOperationException("请先选择导航草稿。");
+                if (draft == null) throw new InvalidOperationException("Select a navigation draft first.");
                 // Keep authoring edits made during Play from mutating the geometry,
                 // bounds, or agent settings of this running preview.
                 _runtimeDraft = Instantiate(draft);
                 _runtimeDraft.name = draft.name + " (runtime snapshot)";
                 _runtimeDraft.Validate(true);
-                if (_runtimeDraft.bakedData == null) throw new InvalidOperationException("请先烘焙此草稿的 Unity NavMesh。");
+                if (_runtimeDraft.bakedData == null) throw new InvalidOperationException("Bake the Unity NavMesh of this draft first.");
                 // Unity NavMesh queries span all loaded instances. A clean preview
                 // scene prevents an unrelated NavMesh from satisfying these checks.
                 var existing = NavMesh.CalculateTriangulation();
                 if (existing.vertices != null && existing.vertices.Length != 0)
-                    throw new InvalidOperationException("请在不含其他 NavMesh 的独立预览场景中运行。");
+                    throw new InvalidOperationException("Run in a separate preview scene that contains no other NavMesh.");
                 _filter = new NavMeshQueryFilter { agentTypeID = _runtimeDraft.agentTypeId, areaMask = NavMesh.AllAreas };
                 _ownedData = NavMesh.AddNavMeshData(_runtimeDraft.bakedData);
-                if (!_ownedData.valid) throw new InvalidOperationException("无法加载草稿的 NavMesh 数据。");
+                if (!_ownedData.valid) throw new InvalidOperationException("Failed to load the NavMesh data of the draft.");
                 Build();
                 IsReady = true;
                 _status = UiText.Get(UiTextIds.WORLD_NAVIGATIONAUTHORING_0003);
@@ -66,7 +66,7 @@ namespace MmorpgClient.World.NavigationAuthoring
             {
                 IsReady = false;
                 _status = UiText.Get(UiTextIds.WORLD_NAVIGATIONAUTHORING_0004) + error.Message;
-                Debug.LogWarning("[NavMeshDraftPreview] " + _status);
+                Debug.LogWarning("[NavMeshDraftPreview] Preview is unavailable: " + error.Message);
                 ReleasePreview();
             }
         }
@@ -92,29 +92,29 @@ namespace MmorpgClient.World.NavigationAuthoring
         {
             var tiles = _runtimeDraft.backgroundTiles;
             if (tiles == null || tiles.Length == 0 || _runtimeDraft.imageWidth <= 0 || _runtimeDraft.imageHeight <= 0)
-                throw new InvalidOperationException("缺少地图图块或图像尺寸。");
+                throw new InvalidOperationException("Map tiles or image dimensions are missing.");
             int maxColumn = 0, maxRow = 0;
             foreach (var tile in tiles)
             {
                 if (tile == null || tile.texture == null || tile.row < 1 || tile.column < 1 ||
                     tile.pixelWidth <= 0 || tile.pixelHeight <= 0)
-                    throw new InvalidOperationException("图块记录或纹理尺寸无效。");
+                    throw new InvalidOperationException("Tile record or texture dimensions are invalid.");
                 maxColumn = Mathf.Max(maxColumn, tile.column);
                 maxRow = Mathf.Max(maxRow, tile.row);
             }
             if ((long)maxColumn * maxRow != tiles.Length)
-                throw new InvalidOperationException("地图图块不是完整矩形网格。");
+                throw new InvalidOperationException("Map tiles do not form a complete rectangular grid.");
             var widths = new int[maxColumn];
             var heights = new int[maxRow];
             var seen = new bool[maxRow, maxColumn];
             foreach (var tile in tiles)
             {
                 int column = tile.column - 1, row = tile.row - 1;
-                if (seen[row, column]) throw new InvalidOperationException("地图图块坐标重复。");
+                if (seen[row, column]) throw new InvalidOperationException("Map tile coordinates are duplicated.");
                 seen[row, column] = true;
                 if ((widths[column] != 0 && widths[column] != tile.pixelWidth) ||
                     (heights[row] != 0 && heights[row] != tile.pixelHeight))
-                    throw new InvalidOperationException("同列图块宽度或同行图块高度不一致。");
+                    throw new InvalidOperationException("Tile widths in a column or tile heights in a row are inconsistent.");
                 widths[column] = tile.pixelWidth;
                 heights[row] = tile.pixelHeight;
             }
@@ -123,9 +123,9 @@ namespace MmorpgClient.World.NavigationAuthoring
             for (int i = 0; i < maxColumn; i++) xs[i + 1] = checked(xs[i] + widths[i]);
             for (int i = 0; i < maxRow; i++) ys[i + 1] = checked(ys[i] + heights[i]);
             if (xs[maxColumn] != _runtimeDraft.imageWidth || ys[maxRow] != _runtimeDraft.imageHeight)
-                throw new InvalidOperationException("图块像素总尺寸与地图尺寸不一致。");
+                throw new InvalidOperationException("Total tile pixels do not match the map dimensions.");
             var shader = Shader.Find("Universal Render Pipeline/Unlit") ?? Shader.Find("Sprites/Default") ?? Shader.Find("Unlit/Texture");
-            if (shader == null) throw new InvalidOperationException("缺少 URP/Unlit 或 Unlit/Texture 着色器。");
+            if (shader == null) throw new InvalidOperationException("URP/Unlit or Unlit/Texture shader is missing.");
             Rect world = _runtimeDraft.worldRect;
             foreach (var tile in tiles)
             {
@@ -157,10 +157,10 @@ namespace MmorpgClient.World.NavigationAuthoring
         private void BuildAgent()
         {
             var shader = Shader.Find("Universal Render Pipeline/Unlit") ?? Shader.Find("Sprites/Default") ?? Shader.Find("Unlit/Color");
-            if (shader == null) throw new InvalidOperationException("缺少 URP/Unlit 或 Unlit/Color 着色器。");
+            if (shader == null) throw new InvalidOperationException("URP/Unlit or Unlit/Color shader is missing.");
             float tolerance = SnapTolerance();
             if (!TrySample(_runtimeDraft.spawn, out UVector3 spawnPosition))
-                throw new InvalidOperationException("出生点不在该 NavMesh 上。");
+                throw new InvalidOperationException("Spawn is not on this NavMesh.");
 
             var agentObject = new GameObject("[NavMeshDraftAgent]");
             // Configure the intended agent type before Unity can bind this
@@ -183,7 +183,7 @@ namespace MmorpgClient.World.NavigationAuthoring
             _agent.enabled = true;
             agentObject.SetActive(true);
             if (!_agent.Warp(spawnPosition) || !_agent.isOnNavMesh)
-                throw new InvalidOperationException("角色无法绑定到该 NavMesh；请核对代理类型与出生点。");
+                throw new InvalidOperationException("Agent cannot be bound to this NavMesh; check the agent type and spawn.");
 
             var material = new Material(shader) { name = "NavDraftPlayer", color = new Color(1f, .24f, .08f, 1f) };
             _materials.Add(material);
@@ -223,7 +223,7 @@ namespace MmorpgClient.World.NavigationAuthoring
         private void BuildPathLine()
         {
             var shader = Shader.Find("Universal Render Pipeline/Unlit") ?? Shader.Find("Sprites/Default") ?? Shader.Find("Unlit/Color");
-            if (shader == null) throw new InvalidOperationException("缺少路径线着色器。");
+            if (shader == null) throw new InvalidOperationException("Path line shader is missing.");
             var material = new Material(shader) { name = "NavDraftPath", color = new Color(1f, .55f, .04f, 1f) };
             _materials.Add(material);
             var go = new GameObject("[NavMeshDraftPath]", typeof(LineRenderer));

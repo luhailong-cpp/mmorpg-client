@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using MmorpgClient.Game.Pet;
 using MmorpgClient.Net;
+using MmorpgClient.Table;
 using MmorpgClient.UI.Ugui;
 using MmorpgClient.UI.Ugui.Pet;
 using MmorpgClient.UI.Ugui.Skills;
@@ -15,6 +16,12 @@ namespace MmorpgClient.Tests.EditMode.Battle
 {
     public sealed class PetCultivationInteractionTests
     {
+        // 服务端只发配置表行 ID；测试要的展示文字写进客户端配置表，每个用例结束还原。
+        private static readonly TableRowOverlay TableText = new TableRowOverlay();
+
+        [TearDown]
+        public void RestoreTableText() => TableText.Restore();
+
         private GameObject _root;
         private FakeBattleTransport _net;
         private PetClient _client;
@@ -352,8 +359,7 @@ namespace MmorpgClient.Tests.EditMode.Battle
             {
                 var pet = new PetInfo { PetId = 900001 + i, PetTableId = 6, ModelId = 1006, Name = "测试宝宝" + i, Level = 12, RemainingPoints = 3 };
                 string[] names = { "体质", "灵力", "力量", "敏捷" };
-                for (uint d = 0; d < 4; d++) pet.Dimensions.Add(new PetDimensionInfo { DimensionId = 401 + d,
-                    Name = names[d], Allocated = 2, Value = 35, Cap = d == 0 ? 3u : 100u });
+                for (uint d = 0; d < 4; d++) pet.Dimensions.Add(TableText.Describe(new PetDimensionInfo { DimensionId = 401 + d, Allocated = 2, Value = 35, Cap = d == 0 ? 3u : 100u }, new AttributeDimensionTable { Id = 401 + d, Name = names[d] }));
                 list.Pets.Add(pet);
             }
             return list;
@@ -363,10 +369,10 @@ namespace MmorpgClient.Tests.EditMode.Battle
         {
             var entry = new PetEntriesInfo { PetId = _list.Pets[0].PetId, StateVersion = version, ConfigVersion = 1,
                 TotalPoints = 20, RemainingPoints = 20 - allocated, Effective = true };
-            entry.Entries.Add(new PetEntryInfo { Id = 503, Name = "治疗效果", Category = 3, Channel = 3,
-                Cap = 20, PerPointBps = 50, Allocated = allocated, EffectiveBps = allocated * 50, Icon = "healing" });
+            entry.Entries.Add(TableText.Describe(new PetEntryInfo { Id = 503, Category = 3, Channel = 3,
+                Cap = 20, PerPointBps = 50, Allocated = allocated, EffectiveBps = allocated * 50, Icon = "healing" }, new PetEntryTable { Id = 503, Name = "治疗效果" }));
             _list.Pets[0].Entries = entry;
-            _list.Pets[0].CultivationTier = 4; _list.Pets[0].CultivationTierName = "神兽"; _list.Pets[0].CultivationArtKey = "divine";
+            _list.Pets[0].CultivationTier = 4; TableText.Add(new PetTierTable { Id = 4, Name = "神兽" }); _list.Pets[0].CultivationArtKey = "divine";
             _net.PushNotify(MessageIds.NotifyPetListChanged, new PetListChangedS2C { Pets = _list });
         }
 
@@ -445,12 +451,12 @@ namespace MmorpgClient.Tests.EditMode.Battle
             entries.Presets.Add(new PetEntryPresetSummary { SlotId = 1, Tag = 1, UsedPoints = 2 });
             entries.Presets.Add(new PetEntryPresetSummary { SlotId = 2, Tag = 2, UsedPoints = 0 });
             entries.Presets.Add(new PetEntryPresetSummary { SlotId = 3, Tag = 3, UsedPoints = 0 });
-            _list.Pets[0].NextTier = new PetTierAscensionInfo
+            _list.Pets[0].NextTier = TableText.Describe(new PetTierAscensionInfo
             {
-                NextTier = 5, NextTierName = "圣兽", MinPetLevel = 10,
+                NextTier = 5, MinPetLevel = 10,
                 CostItemId = 3406, CostItemCount = 5, OwnedItemCount = 8,
                 CostGold = 5000, BonusEntryPoints = 8, CanAscend = true,
-            };
+            }, new PetTierTable { Id = 5, Name = "圣兽" });
             _net.PushNotify(MessageIds.NotifyPetListChanged, new PetListChangedS2C { Pets = _list });
 
             // UI-2: 切换至方案 2
@@ -487,7 +493,7 @@ namespace MmorpgClient.Tests.EditMode.Battle
             var ascendReq = (AscendPetTierRequest)ascendCall.Request;
             Assert.That(ascendReq.ExpectedTier, Is.EqualTo(4u));
             var upgradedList = _list.Clone();
-            upgradedList.Pets[0].CultivationTier = 5; upgradedList.Pets[0].CultivationTierName = "圣兽"; upgradedList.Pets[0].NextTier = null;
+            upgradedList.Pets[0].CultivationTier = 5; TableText.Add(new PetTierTable { Id = 5, Name = "圣兽" }); upgradedList.Pets[0].NextTier = null;
             upgradedList.Pets[0].Entries = cleared.Clone(); upgradedList.Pets[0].Entries.StateVersion = 4;
             upgradedList.Pets[0].Entries.TotalPoints = upgradedList.Pets[0].Entries.RemainingPoints = 28;
             ascendCall.Respond(new AscendPetTierResponse { ClientRequestId = ascendReq.ClientRequestId, NewTier = 5, Pets = upgradedList });

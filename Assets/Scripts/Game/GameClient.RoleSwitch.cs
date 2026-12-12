@@ -172,7 +172,7 @@ namespace MmorpgClient.Game
                         continue;
                     }
                     default:
-                        FailPipeline(gen, onError, $"enter game: {error}");
+                        FailPipeline(gen, onError, UiText.Get(UiTextIds.GAME_GAMECLIENT_0048), $"enter game: {error}");
                         yield break;
                 }
             }
@@ -208,8 +208,7 @@ namespace MmorpgClient.Game
                     Log($"[enter] leave game outcome unknown ({error}); resending");
                     continue;
                 }
-                Log($"[enter] leave game failed: {error}");
-                FailPipeline(gen, onError, UiText.Get(UiTextIds.GAME_GAMECLIENTROLESWITCH_0003));
+                FailPipeline(gen, onError, UiText.Get(UiTextIds.GAME_GAMECLIENTROLESWITCH_0003), $"leave game: {error}");
                 done(false);
                 yield break;
             }
@@ -226,13 +225,13 @@ namespace MmorpgClient.Game
             if (gen != _pipelineGen) yield break;
             if (response == null)
             {
-                FailPipeline(gen, onError, $"login: {error}");
+                FailPipeline(gen, onError, UiText.Get(UiTextIds.GAME_GAMECLIENT_0008), $"login: {error}");
                 done(false);
                 yield break;
             }
             if (response.ErrorMessage != null && response.ErrorMessage.Id != 0)
             {
-                FailPipeline(gen, onError, UiText.Format(UiTextIds.GAME_GAMECLIENT_0023,response.ErrorMessage.Id));
+                FailPipeline(gen, onError, UiText.Format(UiTextIds.GAME_GAMECLIENT_0023,response.ErrorMessage.Id), $"login rejected tip={response.ErrorMessage.Id}");
                 done(false);
                 yield break;
             }

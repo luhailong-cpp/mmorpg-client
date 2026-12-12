@@ -67,7 +67,7 @@ namespace MmorpgClient.App
             if (choice != null && !string.IsNullOrEmpty(choice.RejectHint))
             {
                 choice.Cancelled = true;
-                Reject("建角被服务端退回: " + choice.RejectHint);
+                Reject($"server rejected role creation shown_text=\"{choice.RejectHint}\"");
                 yield break;
             }
             var definition = QdaoCharacterCatalog.Find(_options.AppearanceId);
@@ -76,18 +76,18 @@ namespace MmorpgClient.App
                 string.IsNullOrWhiteSpace(_options.ShotDir) || _options.RoleClass < 1 || _options.RoleClass > 4 ||
                 _options.RoleGender < 1 || _options.RoleGender > 2 || roles == null ||
                 _disconnectedCapture != null && _scope != "disconnected_ui_fixture")
-            { Reject("正式角色UI/原Chooser/齐套外观/截图目录/职业性别参数不完整"); yield break; }
+            { Reject("incomplete setup: role UI, original chooser, complete appearance, screenshot directory or class/gender arguments"); yield break; }
 
             var matches = roles.Where(role => role != null && role.AppearanceId == _options.AppearanceId).ToArray();
             if (matches.Length > 1 || matches.Length == 0 && _options.RequireAppearanceRole)
-            { Reject("服务器角色列表缺少唯一指定外观，禁止重登创建替代角色"); yield break; }
+            { Reject("server role list has no unique role with the requested appearance; refusing to create a substitute on relogin"); yield break; }
             var selected = matches.SingleOrDefault();
             if (selected != null && (selected.PlayerId == 0 || selected.ClassId != _options.RoleClass || selected.Gender != _options.RoleGender))
-            { Reject("服务器角色职业/性别与验收目标不一致"); yield break; }
+            { Reject("server role class/gender does not match the requested target"); yield break; }
             if (selected == null && !QdaoCharacterCatalog.IsCreatableAppearance(_options.AppearanceId))
-            { Reject("指定外观不可用于新建"); yield break; }
+            { Reject("requested appearance is not available for role creation"); yield break; }
             if (selected == null && roles.Count >= 5)
-            { Reject("正式角色位已满，不能自动创建或删除已有角色"); yield break; }
+            { Reject("role slots are full; refusing to auto-create or delete existing roles"); yield break; }
             foreach (var role in roles.Where(role => role != null))
                 _log?.Invoke($"appearance_ui_server_role player_id={role.PlayerId} appearance_id={role.AppearanceId} class_id={role.ClassId} gender={role.Gender} zone={zone}");
 
@@ -110,14 +110,14 @@ namespace MmorpgClient.App
                 }
                 else { yield return Click("Role_" + selected.PlayerId); if (Stopped) yield break; }
 
-                if (!PreviewMatches()) { Reject("真实角色预览头像/外观名称与目标不一致"); yield break; }
+                if (!PreviewMatches()) { Reject("live preview portrait/appearance name does not match the target"); yield break; }
                 // Batch-mode Editor tests cannot wait for a player EndOfFrame. Their explicit
                 // disconnected camera capture is recorded separately and never used online.
                 if (_disconnectedCapture == null) yield return new WaitForEndOfFrame();
                 else yield return null;
                 if (Stopped) yield break;
                 try { capture = Capture(zone, roles, selected); }
-                catch (Exception error) { Reject("角色UI截图失败: " + error.Message); }
+                catch (Exception error) { Reject("role UI screenshot failed: " + error.Message); }
                 if (Stopped) yield break;
                 yield return Click(selected == null ? "ConfirmCreate" : "EnterSanctuary");
                 if (Stopped) yield break;
@@ -127,16 +127,16 @@ namespace MmorpgClient.App
                 bool choiceMatches = resolved && !choice.Cancelled && (selected == null
                     ? choice.CreateNew && choice.AppearanceId == _options.AppearanceId && choice.ClassId == _options.RoleClass && choice.Gender == _options.RoleGender
                     : !choice.CreateNew && choice.SelectedPlayerId == selected.PlayerId);
-                if (!choiceMatches) { Reject("实际按钮未完成原Chooser或返回了错误角色身份"); yield break; }
+                if (!choiceMatches) { Reject("live buttons did not complete the original chooser or returned the wrong role identity"); yield break; }
                 try
                 {
                     capture.uiChoiceVerified = true;
                     capture.buttons = _buttons.ToArray();
                     WriteNew(capture.screenshot + ".json", System.Text.Encoding.UTF8.GetBytes(JsonUtility.ToJson(capture, true)));
                     if (!File.Exists(capture.screenshot) || new FileInfo(capture.screenshot).Length == 0)
-                        throw new IOException("截图文件未保存");
+                        throw new IOException("Screenshot file was not saved.");
                 }
-                catch (Exception error) { Reject("角色UI证据保存失败: " + error.Message); }
+                catch (Exception error) { Reject("failed to save role UI evidence: " + error.Message); }
                 if (Stopped) yield break;
                 _log?.Invoke($"appearance_ui action={capture.action} appearance_id={_options.AppearanceId} player_id={selected?.PlayerId ?? 0} class_id={_options.RoleClass} gender={_options.RoleGender} input=programmatic_unity_buttons scope={_scope} screenshot={capture.screenshot} sha256={capture.screenshotSha256}");
             }
@@ -151,7 +151,7 @@ namespace MmorpgClient.App
         {
             IEnumerator original = null;
             try { original = _original(zone, roles, choice); }
-            catch (Exception error) { Reject("原Chooser启动失败: " + error.Message); }
+            catch (Exception error) { Reject("original chooser failed to start: " + error.Message); }
             if (original == null) yield break;
             try
             {
@@ -159,7 +159,7 @@ namespace MmorpgClient.App
                 {
                     bool next = false;
                     try { next = original.MoveNext(); }
-                    catch (Exception error) { Reject("原Chooser执行失败: " + error.Message); }
+                    catch (Exception error) { Reject("original chooser failed while running: " + error.Message); }
                     if (Stopped) yield break;
                     if (!next) { complete(); yield break; }
                     yield return original.Current;
@@ -190,7 +190,7 @@ namespace MmorpgClient.App
             if (Stopped) yield break;
             var buttons = _ui.GetComponentsInChildren<Button>(false).Where(button => button.name == name).ToArray();
             if (buttons.Length != 1 || !buttons[0].isActiveAndEnabled || !buttons[0].IsInteractable() || EventSystem.current == null)
-            { Reject("真实按钮不可用: " + name); yield break; }
+            { Reject("live button is unavailable: " + name); yield break; }
             var button = buttons[0];
             Canvas.ForceUpdateCanvases();
             var rect = (RectTransform)button.transform;
@@ -199,11 +199,11 @@ namespace MmorpgClient.App
             var hits = new List<RaycastResult>();
             EventSystem.current.RaycastAll(pointer, hits);
             if (hits.Count == 0 || hits[0].gameObject.GetComponentInParent<Button>() != button)
-            { Reject("真实按钮被遮挡或未命中: " + name); yield break; }
+            { Reject("live button is covered or was not hit: " + name); yield break; }
             ExecuteEvents.Execute(button.gameObject, pointer, ExecuteEvents.pointerDownHandler);
             yield return null;
             if (Stopped) yield break;
-            if (!button.isActiveAndEnabled || !button.IsInteractable()) { Reject("点击前按钮状态变化: " + name); yield break; }
+            if (!button.isActiveAndEnabled || !button.IsInteractable()) { Reject("button state changed before click: " + name); yield break; }
             ExecuteEvents.Execute(button.gameObject, pointer, ExecuteEvents.pointerUpHandler);
             _buttons.Add(name);
             ExecuteEvents.Execute(button.gameObject, pointer, ExecuteEvents.pointerClickHandler);
@@ -219,7 +219,7 @@ namespace MmorpgClient.App
                 var path = Path.GetFullPath(Path.Combine(_options.ShotDir,
                     "role-ui-" + _options.AppearanceId + "-" + Guid.NewGuid().ToString("N") + ".png"));
                 texture = _disconnectedCapture == null ? ScreenCapture.CaptureScreenshotAsTexture() : _disconnectedCapture();
-                if (texture == null || texture.width <= 0 || texture.height <= 0) throw new IOException("没有实际屏幕帧");
+                if (texture == null || texture.width <= 0 || texture.height <= 0) throw new IOException("No real screen frame.");
                 var png = texture.EncodeToPNG();
                 WriteNew(path, png);
                 using var hash = SHA256.Create();

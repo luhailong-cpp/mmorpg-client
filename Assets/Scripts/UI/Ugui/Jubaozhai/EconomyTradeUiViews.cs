@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using MmorpgClient.Game.Jubaozhai;
+using MmorpgClient.Game.SpiritShop;
 using MmorpgClient.UI.Ugui.Gameplay;
 using Paymentpb;
 using TMPro;
@@ -178,9 +179,9 @@ namespace MmorpgClient.UI.Ugui.Jubaozhai
                 }
 
                 Sprite rowIcon = defaultGiftSprite;
-                if (PaymentCashierViewModel.IsUnsealTalismanSku(sku) && talisman != null)
+                if (sku.GrantItemConfigId == SpiritShopModels.ItemUnsealTalisman && talisman != null)
                     rowIcon = talisman;
-                else if ((sku.Title ?? string.Empty).Contains(UiText.Get(UiTextIds.UI_JUBAOZHAI_0191)) && inheritTalisman != null)
+                else if (sku.GrantItemConfigId == SpiritShopModels.ItemInheritTalisman && inheritTalisman != null)
                     rowIcon = inheritTalisman;
                 float textX = 24f;
                 if (rowIcon != null)
@@ -190,7 +191,7 @@ namespace MmorpgClient.UI.Ugui.Jubaozhai
                     textX = 82f;
                 }
                 string catName = OfficialShopCatalogModel.TabTitles[(int)OfficialShopCatalogModel.ClassifySku(sku)];
-                string line = UiText.Format(UiTextIds.UI_JUBAOZHAI_0192,catName,sku.Title,EconomyFormat.FormatMoney(sku.PriceMinor, sku.Currency),EconomyFormat.FormatInteger(sku.Available));
+                string line = UiText.Format(UiTextIds.UI_JUBAOZHAI_0192,catName,OfficialShopCatalogModel.SkuTitle(sku),EconomyFormat.FormatMoney(sku.PriceMinor, sku.Currency),EconomyFormat.FormatInteger(sku.Available));
                 GameplayUiArt.Text(rowRect, line, textX, 6f, 990f - textX, 54f, 22f);
                 var buyBtn = SeasonEconomyUiArt.CreateCashierButton(rowRect, UiText.Get(UiTextIds.UI_JUBAOZHAI_0193), 1002f, 7f, 296f, 52f, () => onBuySku(sku), primary: true, fontSize: 22f);
                 registerWriteButton?.Invoke(buyBtn);

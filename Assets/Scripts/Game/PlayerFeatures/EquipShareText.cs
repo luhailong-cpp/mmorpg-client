@@ -1,5 +1,6 @@
 using System.Globalization;
 using System.Text;
+using MmorpgClient.Game.Battle;
 using MmorpgClient.Game.Social;
 using MmorpgClient.Localization;
 
@@ -18,8 +19,7 @@ namespace MmorpgClient.Game.PlayerFeatures
             var text = new StringBuilder("【").Append(name).Append("】 ")
                 .Append(item.EquipLevel.ToString(CultureInfo.InvariantCulture)).Append(UiText.Get(UiTextIds.GAME_PLAYERFEATURES_0008));
             if (item.EquipClass == 0) text.Append(UiText.Get(UiTextIds.GAME_PLAYERFEATURES_0009));
-            else text.Append(" · ").Append(string.IsNullOrWhiteSpace(item.EquipClassName)
-                ? UiText.Get(UiTextIds.GAME_PLAYERFEATURES_0010) + item.EquipClass.ToString(CultureInfo.InvariantCulture) : item.EquipClassName.Trim());
+            else text.Append(" · ").Append(BattleReportClient.ClassName(item.EquipClass));
 
             foreach (var line in EquipDisplay.LinesOf(item))
                 text.Append("；").Append(EquipDisplay.FormatLine(line));

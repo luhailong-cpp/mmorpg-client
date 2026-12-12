@@ -20,7 +20,7 @@ namespace MmorpgClient.World.CurrentMaps
             var texture = definition.LoadTexture();
             var navigation = definition.CreateNavigation();
             if (!navigation.IsWalkable(definition.Spawn))
-                throw new InvalidOperationException($"当前地图出生点不在导航网格上：{definition.Key}");
+                throw new InvalidOperationException($"Spawn of the current map is not on the navigation mesh: {definition.Key}");
             var root = new GameObject($"[CurrentMap:{definition.Key}]");
             var instance = new TianyongMapInstance(root, TianyongTheme.City, navigation);
             try

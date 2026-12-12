@@ -10,7 +10,7 @@ namespace MmorpgClient.UI.Ugui.Guild
     using Transform = UnityEngine.Transform;
     using Vector3 = UnityEngine.Vector3;
     /// <summary>
-    /// 野外三图（八景岛=2 / 碧渊水宫=5 / 月汐湾=3）3D 灵脉战旗实景交互实体：
+    /// 野外三图（沧澜港=6 / 青岚镇=4 / 月汐湾=3）3D 灵脉战旗实景交互实体：
     /// - 优先加载 V2.5 独立切片 banner_leyline_world_flag，未落盘前自动回退到 banner_guild_flag；
     /// - 挂载 BoxCollider 供野外点击射线命中后唤起底栏灵脉旗台动作条；
     /// - 复用项目既有 WorldNameplate + WorldLabelBillboard 与 WorldSortingOrder 深度排序，无线程/阻塞依赖。
@@ -38,7 +38,7 @@ namespace MmorpgClient.UI.Ugui.Guild
 
         public static uint LeylineIdForScene(uint sceneConfigId) => sceneConfigId switch
         {
-            2u => 1u, // 八景岛
+            6u => 1u, // 沧澜港
             4u => 2u, // 青岚镇
             3u => 3u, // 月汐湾
             _ => 0u,
@@ -196,9 +196,7 @@ namespace MmorpgClient.UI.Ugui.Guild
             ulong serverNowMs,
             bool isGold)
         {
-            string title = leyline != null && !string.IsNullOrEmpty(leyline.Name)
-                ? leyline.Name
-                : GuildWarText.LeylineName(leylineId);
+            string title = GuildWarText.LeylineName(leylineId);
             if (leyline == null)
                 return title + (isGold ? UiText.Get(UiTextIds.UI_GUILD_0029) : UiText.Get(UiTextIds.UI_GUILD_0036));
 

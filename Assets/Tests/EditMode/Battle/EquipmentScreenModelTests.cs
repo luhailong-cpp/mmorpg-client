@@ -1,5 +1,6 @@
 using System.Globalization;
 using System.Linq;
+using MmorpgClient.Table;
 using MmorpgClient.UI.Ugui.Gameplay;
 using NUnit.Framework;
 
@@ -8,19 +9,25 @@ namespace MmorpgClient.Tests.EditMode.Battle
     /// <summary>只测试服务器快照到装备页文字的契约，不加载 Unity 或配置表。</summary>
     public sealed class EquipmentScreenModelTests
     {
+        // 服务端只发配置表行 ID；测试要的展示文字写进客户端配置表，每个用例结束还原。
+        private static readonly TableRowOverlay TableText = new TableRowOverlay();
+
+        [TearDown]
+        public void RestoreTableText() => TableText.Restore();
+
         private const string Icons = "UI/Ugui/Equipment20261117/Icons/";
 
         private static EquipFixedAffixInfo Affix(uint id, uint effect, uint parameter, uint unit, uint value, string name)
-            => new EquipFixedAffixInfo
+            => TableText.Describe(new EquipFixedAffixInfo
             {
-                AffixId = id, Effect = effect, EffectParam = parameter, Unit = unit, ValueBps = value, Name = name,
-            };
+                AffixId = id, Effect = effect, EffectParam = parameter, Unit = unit, ValueBps = value,
+            }, new EquipV1AffixTable { Id = id, Name = name });
 
         private static void Select(BagItemInfo item, uint slot, uint pool, EquipFixedAffixInfo affix)
             => item.FixedAffixSlots.Add(new EquipFixedAffixSlotInfo { Slot = slot, Pool = pool, Selected = affix });
 
         private static BagItemInfo Item(ulong id, uint config = 3301)
-            => new BagItemInfo { ItemId = id, ConfigId = config, Count = 1, EquipKind = 16, EquipProfile = 3, Name = "同名法宝" };
+            => TableText.Describe(new BagItemInfo { ItemId = id, ConfigId = config, Count = 1, EquipKind = 16, EquipProfile = 3 }, new ItemTable { Id = config, Name = "同名法宝" });
 
         [Test]
         public void MissingSnapshotsDoNotInventDisplayOrOwnership()
@@ -38,15 +45,15 @@ namespace MmorpgClient.Tests.EditMode.Battle
         [Test]
         public void LegacyDetailsKeepRequirementsRandomCapsAndBothGemStates()
         {
-            var item = new BagItemInfo { EquipKind = 11, Description = "旧装备说明", EquipLevel = 30, EquipClass = 7 };
-            item.BaseAttrs.Add(new EquipAttrLineInfo { AttrId = 1, Name = "伤害", Value = 46, EnhanceBonus = 6 });
-            item.Affixes.Add(new EquipAttrLineInfo { AttrId = 2, Name = "物理必杀率", Tier = 1, Value = 8, Cap = 10, Percent = true });
-            item.GemSockets.Add(new EquipGemSocketInfo { Socket = 1, Name = "防御孔", GemConfigId = 90, GemName = "旧宝石" });
-            item.GemSockets.Add(new EquipGemSocketInfo
+            var item = TableText.Describe(new BagItemInfo { ConfigId = 9025u, EquipKind = 11, EquipLevel = 30, EquipClass = 7 }, new ItemTable { Id = 9025u, Description = "旧装备说明" });
+            item.BaseAttrs.Add(TableText.Describe(new EquipAttrLineInfo { AttrId = 1, Value = 46, EnhanceBonus = 6 }, new EquipAttributeTable { Id = 1, Name = "伤害" }));
+            item.Affixes.Add(TableText.Describe(new EquipAttrLineInfo { AttrId = 2, Tier = 1, Value = 8, Cap = 10, Percent = true }, new EquipAttributeTable { Id = 2, Name = "物理必杀率" }));
+            item.GemSockets.Add(TableText.Describe(new EquipGemSocketInfo { SocketConfigId = 9024u, Socket = 1, GemConfigId = 90 }, new EquipGemSocketTable { Id = 9024u, Name = "防御孔" }, new ItemTable { Id = 90, Name = "旧宝石" }));
+            item.GemSockets.Add(TableText.Describe(new EquipGemSocketInfo
             {
-                Socket = 0, Name = "攻击孔", GemConfigId = 91, GemName = "攻击石",
-                Attr = new EquipAttrLineInfo { AttrId = 1, Name = "伤害", Value = 30 },
-            });
+                SocketConfigId = 9023u, Socket = 0, GemConfigId = 91,
+                Attr = TableText.Describe(new EquipAttrLineInfo { AttrId = 1, Value = 30 }, new EquipAttributeTable { Id = 1, Name = "伤害" }),
+            }, new EquipGemSocketTable { Id = 9023u, Name = "攻击孔" }, new ItemTable { Id = 91, Name = "攻击石" }));
 
             var lines = EquipmentScreenModel.DetailLines(item);
 
@@ -66,7 +73,7 @@ namespace MmorpgClient.Tests.EditMode.Battle
             Select(item, 2, 2, null);
             var selected = Affix(101, 1, 0, 1, 800, "物理攻击");
             selected.SourceCapBps = 3200;
-            selected.Description = "仅增加物理攻击";
+            TableText.Add(new EquipV1AffixTable { Id = 101, Description = "仅增加物理攻击" });
             Select(item, 1, 1, selected);
             var original = item.Clone();
 
@@ -119,14 +126,14 @@ namespace MmorpgClient.Tests.EditMode.Battle
             var item = new BagItemInfo
             {
                 EquipKind = 14, EquipProfile = 1, EnhanceLevel = 9, EnhanceMaxLevel = 10, EnhanceBonusPermyriad = 1800,
-                EnhanceNext = new EquipEnhancePreview
+                EnhanceNext = TableText.Describe(new EquipEnhancePreview
                 {
                     NextLevel = 10, SuccessRate = 10000, BonusPermyriad = 2000,
-                    MaterialConfigId = 3002, MaterialName = "百炼石", MaterialCount = 15,
-                },
+                    MaterialConfigId = 3002, MaterialCount = 15,
+                }, new ItemTable { Id = 3002, Name = "百炼石" }),
             };
-            item.BaseAttrs.Add(new EquipAttrLineInfo { AttrId = 3, Name = "防御", Value = 573, EnhanceBonus = 87, EnhanceNextValue = 583 });
-            item.BaseAttrs.Add(new EquipAttrLineInfo { AttrId = 4, Name = "速度", Value = 328, Seq = 1, EnhanceNextValue = 328 });
+            item.BaseAttrs.Add(TableText.Describe(new EquipAttrLineInfo { AttrId = 3, Value = 573, EnhanceBonus = 87, EnhanceNextValue = 583 }, new EquipAttributeTable { Id = 3, Name = "防御" }));
+            item.BaseAttrs.Add(TableText.Describe(new EquipAttrLineInfo { AttrId = 4, Value = 328, Seq = 1, EnhanceNextValue = 328 }, new EquipAttributeTable { Id = 4, Name = "速度" }));
 
             var lines = EquipmentScreenModel.DetailLines(item);
 
@@ -142,7 +149,7 @@ namespace MmorpgClient.Tests.EditMode.Battle
         public void MissingEnhancePreviewDoesNotMeanMaximumOrZeroNextAttributes()
         {
             var item = new BagItemInfo { EquipKind = 11, EquipProfile = 1, EnhanceLevel = 3, EnhanceMaxLevel = 10 };
-            item.BaseAttrs.Add(new EquipAttrLineInfo { AttrId = 1, Name = "物理攻击", Value = 100 });
+            item.BaseAttrs.Add(TableText.Describe(new EquipAttrLineInfo { AttrId = 1, Value = 100 }, new EquipAttributeTable { Id = 1, Name = "物理攻击" }));
             var lines = EquipmentScreenModel.DetailLines(item);
             Assert.That(lines, Does.Contain("下一次强化暂不可用"));
             Assert.That(lines.Any(line => line.Contains("已满级") || line.Contains("→ 0")), Is.False);
@@ -206,8 +213,8 @@ namespace MmorpgClient.Tests.EditMode.Battle
         [Test]
         public void JewelryComparisonReportsSpeedLossAndSpecificResistanceGain()
         {
-            var current = new BagItemInfo { ItemId = 101, Name = "相同玉饰", EquipKind = 15, EquipProfile = 2 };
-            var candidate = new BagItemInfo { ItemId = 102, Name = "相同玉饰", EquipKind = 15, EquipProfile = 2 };
+            var current = TableText.Describe(new BagItemInfo { ConfigId = 9022u, ItemId = 101, EquipKind = 15, EquipProfile = 2 }, new ItemTable { Id = 9022u, Name = "相同玉饰" });
+            var candidate = TableText.Describe(new BagItemInfo { ConfigId = 9021u, ItemId = 102, EquipKind = 15, EquipProfile = 2 }, new ItemTable { Id = 9021u, Name = "相同玉饰" });
             Select(current, 1, 3, Affix(301, 3, 0, 1, 400, "气血上限"));
             Select(current, 2, 3, Affix(302, 4, 0, 1, 100, "速度"));
             Select(candidate, 1, 3, Affix(301, 3, 0, 1, 400, "气血上限"));
@@ -225,9 +232,9 @@ namespace MmorpgClient.Tests.EditMode.Battle
         {
             var current = new BagItemInfo();
             var candidate = new BagItemInfo();
-            current.BaseAttrs.Add(new EquipAttrLineInfo { AttrId = 8, Name = "速度", Value = 328 });
-            candidate.BaseAttrs.Add(new EquipAttrLineInfo { AttrId = 8, Name = "改过显示名的速度", Value = 330 });
-            candidate.Affixes.Add(new EquipAttrLineInfo { AttrId = 8, Name = "速度", Value = 2, Percent = true });
+            current.BaseAttrs.Add(TableText.Describe(new EquipAttrLineInfo { AttrId = 8, Value = 328 }, new EquipAttributeTable { Id = 8, Name = "速度" }));
+            candidate.BaseAttrs.Add(TableText.Describe(new EquipAttrLineInfo { AttrId = 8, Value = 330 }, new EquipAttributeTable { Id = 8, Name = "速度" }));
+            candidate.Affixes.Add(TableText.Describe(new EquipAttrLineInfo { AttrId = 8, Value = 2, Percent = true }, new EquipAttributeTable { Id = 8, Name = "速度" }));
             Select(current, 1, 1, Affix(100, 11, 5, 2, 400, "同名障碍"));
             Select(candidate, 1, 1, Affix(101, 11, 6, 2, 400, "同名障碍"));
             Select(candidate, 2, 2, Affix(102, 11, 5, 1, 400, "同名障碍"));
@@ -257,16 +264,16 @@ namespace MmorpgClient.Tests.EditMode.Battle
         public void ComparisonIncludesLegacyAffixesAndActiveGemsWithoutUnsignedUnderflow()
         {
             var current = new BagItemInfo();
-            current.BaseAttrs.Add(new EquipAttrLineInfo { AttrId = 1, Name = "伤害", Value = 46 });
-            current.Affixes.Add(new EquipAttrLineInfo { AttrId = 1, Name = "伤害", Tier = 1, Value = 4 });
+            current.BaseAttrs.Add(TableText.Describe(new EquipAttrLineInfo { AttrId = 1, Value = 46 }, new EquipAttributeTable { Id = 1, Name = "伤害" }));
+            current.Affixes.Add(TableText.Describe(new EquipAttrLineInfo { AttrId = 1, Tier = 1, Value = 4 }, new EquipAttributeTable { Id = 1, Name = "伤害" }));
             current.GemSockets.Add(new EquipGemSocketInfo
             {
-                GemConfigId = 91, Attr = new EquipAttrLineInfo { AttrId = 1, Name = "伤害", Value = 30 },
+                GemConfigId = 91, Attr = TableText.Describe(new EquipAttrLineInfo { AttrId = 1, Value = 30 }, new EquipAttributeTable { Id = 1, Name = "伤害" }),
             });
             current.GemSockets.Add(new EquipGemSocketInfo { Socket = 1, GemConfigId = 92 });
-            current.BaseAttrs.Add(new EquipAttrLineInfo { AttrId = 2, Name = "大数", Value = ulong.MaxValue });
+            current.BaseAttrs.Add(TableText.Describe(new EquipAttrLineInfo { AttrId = 2, Value = ulong.MaxValue }, new EquipAttributeTable { Id = 2, Name = "大数" }));
             var candidate = new BagItemInfo();
-            candidate.BaseAttrs.Add(new EquipAttrLineInfo { AttrId = 1, Name = "伤害", Value = 70 });
+            candidate.BaseAttrs.Add(TableText.Describe(new EquipAttrLineInfo { AttrId = 1, Value = 70 }, new EquipAttributeTable { Id = 1, Name = "伤害" }));
 
             var lines = EquipmentScreenModel.CompareLines(current, candidate);
 
@@ -279,7 +286,7 @@ namespace MmorpgClient.Tests.EditMode.Battle
         {
             var current = Item(10);
             var candidate = Item(11);
-            current.Artifact = new EquipArtifactInfo { EffectId = 1, Name = "破阵刃", BonusBps = 2000, PerRoundLimit = 1 };
+            current.Artifact = TableText.Describe(new EquipArtifactInfo { EffectId = 1, BonusBps = 2000, PerRoundLimit = 1 }, new EquipArtifactTable { Id = 1, Name = "破阵刃" });
             candidate.Artifact = current.Artifact.Clone();
             Select(current, 1, 1, null);
             var before = current.Clone();
@@ -296,9 +303,9 @@ namespace MmorpgClient.Tests.EditMode.Battle
         public void RecipesUseServerKindsAndLevelOrderAndKeepSameNamedProducts()
         {
             var rules = new GetEquipmentCraftRulesResponse();
-            rules.Recipes.Add(new EquipmentCraftRecipe { Product = new BagItemInfo { ConfigId = 3181, EquipKind = 11, EquipLevel = 80, Name = "同名" } });
-            rules.Recipes.Add(new EquipmentCraftRecipe { Product = new BagItemInfo { ConfigId = 3301, EquipKind = 16, Name = "法宝" } });
-            rules.Recipes.Add(new EquipmentCraftRecipe { Product = new BagItemInfo { ConfigId = 3101, EquipKind = 11, EquipLevel = 1, Name = "同名" } });
+            rules.Recipes.Add(new EquipmentCraftRecipe { Product = TableText.Describe(new BagItemInfo { ConfigId = 3181, EquipKind = 11, EquipLevel = 80 }, new ItemTable { Id = 3181, Name = "同名" }) });
+            rules.Recipes.Add(new EquipmentCraftRecipe { Product = TableText.Describe(new BagItemInfo { ConfigId = 3301, EquipKind = 16 }, new ItemTable { Id = 3301, Name = "法宝" }) });
+            rules.Recipes.Add(new EquipmentCraftRecipe { Product = TableText.Describe(new BagItemInfo { ConfigId = 3101, EquipKind = 11, EquipLevel = 1 }, new ItemTable { Id = 3101, Name = "同名" }) });
             rules.Recipes.Add(new EquipmentCraftRecipe());
             rules.Recipes.Add(new EquipmentCraftRecipe { Product = new BagItemInfo { ConfigId = 3001, EquipKind = 0 } });
             var original = rules.Clone();
@@ -352,7 +359,7 @@ namespace MmorpgClient.Tests.EditMode.Battle
         public void ArtifactIconsUseEffectIdentityEvenWhenNamesAreEqual(uint effect, string expected)
         {
             var item = Item(1);
-            item.Artifact = new EquipArtifactInfo { EffectId = effect, Name = "同名" };
+            item.Artifact = TableText.Describe(new EquipArtifactInfo { EffectId = effect }, new EquipArtifactTable { Id = effect, Name = "同名" });
             Assert.That(EquipmentScreenModel.IconKey(item), Is.EqualTo(Icons + expected));
         }
 
@@ -377,9 +384,9 @@ namespace MmorpgClient.Tests.EditMode.Battle
         [Test]
         public void QualityTierPitySpeedExemptCrafterSignatureAndOddsFormatFromServerFields()
         {
-            var item = new BagItemInfo { EquipKind = 15, EquipProfile = 2, CrafterName = "清风道人" };
+            var item = new BagItemInfo { EquipKind = 15, EquipProfile = 2, CrafterName = "清风道人", CrafterPlayerId = 7 };
             var hp = Affix(301, 5, 0, 1, 380, "气血上限");
-            hp.QualityTier = 4; hp.QualityName = "珍品"; hp.MaxValueBps = 400; hp.PolishPityCount = 7; hp.PolishPityLimit = 8;
+            hp.QualityTier = 4; TableText.Add(new EquipAffixQualityTable { Id = 4, Name = "珍品" }); hp.MaxValueBps = 400; hp.PolishPityCount = 7; hp.PolishPityLimit = 8;
             var speed = Affix(302, 6, 0, 1, 100, "速度");
             speed.PolishExempt = true; speed.QualityTier = 5; speed.MaxValueBps = 100;
             Select(item, 1, 3, hp);
@@ -395,11 +402,11 @@ namespace MmorpgClient.Tests.EditMode.Battle
             {
                 ForgeMastery = new CraftMasteryInfo { Tier = 2, TierName = "巧匠", Exp = 25, NextTierExp = 50, TopQualityRateBps = 700 },
             };
-            rules.QualityTiers.Add(new EquipAffixQualityInfo
+            rules.QualityTiers.Add(TableText.Describe(new EquipAffixQualityInfo
             {
-                QualityTier = 5, Name = "极品", RatioPct = 100,
+                QualityTier = 5, RatioPct = 100,
                 ApprenticeRateBps = 500, ArtisanRateBps = 700, MasterRateBps = 1000,
-            });
+            }, new EquipAffixQualityTable { Id = 5, Name = "极品" }));
             var odds = EquipmentScreenModel.FormatQualityOddsLines(rules);
             Assert.That(odds[0], Does.Contain("极品（满值 100%）：当前 7%"));
             Assert.That(EquipmentScreenModel.FormatForgeMastery(rules.ForgeMastery), Does.Contain("巧匠").And.Contain("7%"));
@@ -413,32 +420,30 @@ namespace MmorpgClient.Tests.EditMode.Battle
         [Test]
         public void EquipTooltipBuildData_ShowsV1QualityPityAndMasterSignatureWithoutBreakingLegacyItems()
         {
-            var v1Item = new BagItemInfo
+            var v1Item = TableText.Describe(new BagItemInfo
             {
                 ItemId = 9001,
                 ConfigId = 3101,
-                Name = "青云灵剑",
                 EquipKind = 11,
                 EquipLevel = 80,
                 EnhanceLevel = 5,
                 CrafterName = "欧冶子",
-            };
+                CrafterPlayerId = 20,
+            }, new ItemTable { Id = 3101, Name = "青云灵剑" });
             v1Item.FixedAffixSlots.Add(new EquipFixedAffixSlotInfo
             {
                 Slot = 1,
                 Pool = 1,
-                Selected = new EquipFixedAffixInfo
+                Selected = TableText.Describe(new EquipFixedAffixInfo
                 {
                     AffixId = 101,
-                    Name = "物理攻击",
                     ValueBps = 760,
                     MaxValueBps = 800,
                     Unit = 1,
                     QualityTier = 4,
-                    QualityName = "珍品",
                     PolishPityCount = 5,
                     PolishPityLimit = 8,
-                },
+                }, new EquipV1AffixTable { Id = 101, Name = "物理攻击" }, new EquipAffixQualityTable { Id = 4, Name = "珍品" }),
             });
 
             var lines = EquipmentScreenModel.BagTooltipV1Lines(v1Item);
@@ -448,7 +453,7 @@ namespace MmorpgClient.Tests.EditMode.Battle
             Assert.That(lines[0].Tone, Is.EqualTo(EquipmentScreenModel.TooltipLineTone.Precious));
             Assert.That(lines[lines.Count - 1].Tone, Is.EqualTo(EquipmentScreenModel.TooltipLineTone.Supreme));
 
-            var legacyItem = new BagItemInfo { ItemId = 9002, ConfigId = 1001, Name = "玄铁剑", EquipKind = 11, EquipLevel = 60 };
+            var legacyItem = TableText.Describe(new BagItemInfo { ItemId = 9002, ConfigId = 1001, EquipKind = 11, EquipLevel = 60 }, new ItemTable { Id = 1001, Name = "玄铁剑" });
             Assert.That(EquipmentScreenModel.BagTooltipV1Lines(legacyItem), Is.Empty);
         }
 
@@ -520,14 +525,13 @@ namespace MmorpgClient.Tests.EditMode.Battle
                 ConfigId = 3414,
                 Count = 1,
                 Bound = false,
-                SealedSkillBook = new SealedSkillBookInfo
+                CrafterName = "欧冶子",
+                CrafterPlayerId = 20,
+                SealedSkillBook = TableText.Describe(new SealedSkillBookInfo
                 {
                     SkillTableId = 12020,
-                    SkillName = "愈战愈勇",
                     ScrollId = 3,
-                    ScrollName = "兵法成长卷",
-                    CrafterName = "欧冶子",
-                },
+                }, new SkillTable { Id = 12020, Name = "愈战愈勇" }, new SkillScrollCraftTable { Id = 3, Name = "兵法成长卷" }),
             };
             var tooltipLines = EquipmentScreenModel.BagTooltipV1Lines(sealedBook);
             Assert.That(tooltipLines.Any(l => l.Text.Contains("愈战愈勇") && l.Text.Contains("兵法成长卷")), Is.True);
@@ -538,8 +542,13 @@ namespace MmorpgClient.Tests.EditMode.Battle
         public void V2ToV5QualityAuditBatchPolishSummaryAndFormattedTitleWork()
         {
             // V2 雅号署名不重复拼接「宗师·」
-            Assert.That(EquipmentScreenModel.FormatCrafterLine("双绝天工·欧冶子", false), Is.EqualTo("双绝天工·欧冶子 亲手铸造"));
-            Assert.That(EquipmentScreenModel.FormatCrafterLine("欧冶子", true), Is.EqualTo("宗师·欧冶子 亲手撰"));
+            Assert.That(EquipmentScreenModel.FormatCrafterLine(new BagItemInfo { CrafterTitleId = 6, CrafterName = "欧冶子", CrafterPlayerId = 20 }),
+                Is.EqualTo("双绝天工·欧冶子 亲手铸造"));
+            Assert.That(EquipmentScreenModel.FormatCrafterLine(new BagItemInfo { CrafterName = "欧冶子", CrafterPlayerId = 20, SealedSkillBook = new SealedSkillBookInfo() }),
+                Is.EqualTo("宗师·欧冶子 亲手撰"));
+            // 服务端取不到宗师名字时只有玩家 ID，显示占位，不显示令牌原文
+            Assert.That(EquipmentScreenModel.FormatCrafterLine(new BagItemInfo { CrafterPlayerId = 20 }), Is.EqualTo("宗师#20 亲手铸造"));
+            Assert.That(EquipmentScreenModel.FormatCrafterLine(new BagItemInfo { CrafterName = "欧冶子" }), Is.Empty, "没有宗师玩家 ID 就是没有署名");
 
             // V3 全身品相工坊健检：1 极品 + 1 凡品(保底2/8 -> 最坏剩6砂) + 1 速度豁免
             var gear = new BagItemInfo { ItemId = 501, ConfigId = 3101 };
@@ -574,7 +583,7 @@ namespace MmorpgClient.Tests.EditMode.Battle
                 Available = true,
                 GoldCost = 20,
                 ProxyFeeGold = 0,
-                ProxyMasterName = "双绝天工·欧冶子",
+                ProxyMasterPlayerId = 20, ProxyMasterTitleId = 6, ProxyMasterName = "欧冶子",
                 TeamFreeProxyApplied = true,
                 MaxPolishAttempts = 6,
                 MaxPolishSandCost = 6,
@@ -615,9 +624,9 @@ namespace MmorpgClient.Tests.EditMode.Battle
                 EnhanceNext = new EquipEnhancePreview { NextLevel = 11, SuccessRate = 1000, BonusPermyriad = 2400 },
             };
             var heal = Affix(103, 5, 0, 1, 880, "施放治疗");
-            heal.MaxValueBps = 800; heal.SourceCapBps = 3520; heal.QualityTier = 5; heal.QualityName = "极品";
+            heal.MaxValueBps = 800; heal.SourceCapBps = 3520; heal.QualityTier = 5; TableText.Add(new EquipAffixQualityTable { Id = 5, Name = "极品" });
             var ctrl = Affix(105, 11, 1, 2, 420, "封灵命中");
-            ctrl.MaxValueBps = 400; ctrl.SourceCapBps = 1680; ctrl.QualityTier = 5; ctrl.QualityName = "极品";
+            ctrl.MaxValueBps = 400; ctrl.SourceCapBps = 1680; ctrl.QualityTier = 5;
             Select(weapon, 1, 1, heal);
             Select(weapon, 2, 2, ctrl);
 
@@ -625,7 +634,7 @@ namespace MmorpgClient.Tests.EditMode.Battle
             Assert.That(EquipmentScreenModel.FormatAffixQualityTag(ctrl), Is.EqualTo(" [极品 · 强化+0.2个百分点]"));
 
             var enhancedTier4 = Affix(103, 5, 0, 1, 851, "施放治疗");
-            enhancedTier4.MaxValueBps = 800; enhancedTier4.QualityTier = 4; enhancedTier4.QualityName = "珍品";
+            enhancedTier4.MaxValueBps = 800; enhancedTier4.QualityTier = 4; TableText.Add(new EquipAffixQualityTable { Id = 4, Name = "珍品" });
             Assert.That(EquipmentScreenModel.FormatAffixQualityTag(enhancedTier4), Is.EqualTo(" [珍品 · 含强化 / 基础满值 +8%]"));
 
             var benefitLines = EquipmentScreenModel.EnhanceAffixBenefitLines(weapon);
@@ -657,20 +666,18 @@ namespace MmorpgClient.Tests.EditMode.Battle
                 EnhanceLevel = 10,
                 EnhanceMaxLevel = 15,
                 EnhanceBonusPermyriad = 2000,
-                EnhanceNext = new EquipEnhancePreview
+                EnhanceNext = TableText.Describe(new EquipEnhancePreview
                 {
                     NextLevel = 11,
                     SuccessRate = 1000,
                     BonusPermyriad = 2100,
                     MaterialConfigId = 3002,
-                    MaterialName = "百炼石",
                     MaterialCount = 1,
                     ExtraMaterialConfigId = 3421,
-                    ExtraMaterialName = "天工淬灵符",
                     ExtraMaterialCount = 29,
-                },
+                }, new ItemTable { Id = 3002, Name = "百炼石" }, new ItemTable { Id = 3421, Name = "天工淬灵符" }),
             };
-            item.BaseAttrs.Add(new EquipAttrLineInfo { AttrId = 1, Name = "物理攻击", Value = 1200, EnhanceBonus = 200, EnhanceNextValue = 1210 });
+            item.BaseAttrs.Add(TableText.Describe(new EquipAttrLineInfo { AttrId = 1, Value = 1200, EnhanceBonus = 200, EnhanceNextValue = 1210 }, new EquipAttributeTable { Id = 1, Name = "物理攻击" }));
 
             var lockedLines = EquipmentScreenModel.DetailLines(item, highEnhanceUnlocked: false);
             Assert.That(lockedLines, Does.Contain("强化：+10 / +10（已满级）"));

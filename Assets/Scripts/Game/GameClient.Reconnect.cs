@@ -45,6 +45,7 @@ namespace MmorpgClient.Game
             _reconnectDeadline = MonotonicSeconds + ReconnectBudgetSeconds;
             int gen = ++_pipelineGen;
             ResetConnectionState();
+            Log($"[gate] reconnecting player_id={_reconnectPlayerId} zone={zoneId}");
             Status(UiText.Get(UiTextIds.GAME_GAMECLIENTRECONNECT_0001));
             CoroutineRunner(ReconnectFlow(gen, zoneId, battleId, spectateBattleId, spectateRequestId));
             return true;
@@ -69,7 +70,7 @@ namespace MmorpgClient.Game
                         SetTokens(null, null, 0);
                         OnSessionInvalidated?.Invoke();
                     }
-                    FailReconnect(gen, "refresh failed");
+                    FailReconnect(gen, $"refresh failed: {refreshError ?? $"code={refreshed?.code} msg={refreshed?.message}"}");
                     yield break;
                 }
                 SetTokens(refreshed.access_token, refreshed.refresh_token, refreshed.access_token_expire);
@@ -111,7 +112,7 @@ namespace MmorpgClient.Game
                             if (battleId != 0) BattleLink?.HandleReconnectHint(battleId);
                             if (spectateBattleId != 0 && !string.IsNullOrEmpty(spectateRequestId))
                                 Spectate?.ResumeLobbyWatch(spectateBattleId, spectateRequestId);
-                        }, e => enterError = e, wsUrl: assigned.gate_ws_url);
+                        }, _ => enterError = LastFlowFailure, wsUrl: assigned.gate_ws_url);
                     if (gen != _pipelineGen || entered) yield break;
                     // 票据被拒、或新 gate 接受票据之后登录 / 进场被拒（令牌失效、被顶号、角色不能进）都是服务端结论，
                     // 重试只会和它对抗；只有连不上、验票前断线或超时才算暂时故障。

@@ -25,33 +25,33 @@ public static partial class PlayerTrialJournalCompReflection {
           "CjZwcm90by9jb21tb24vY29tcG9uZW50L3BsYXllcl90cmlhbF9qb3VybmFs",
           "X2NvbXAucHJvdG8iaAobVHJpYWxKb3VybmFsTG9hZG91dFNuYXBzaG90EhQK",
           "DHBldF90YWJsZV9pZBgBIAEoDRIbChNhcnRpZmFjdF9lZmZlY3RfaWRzGAIg",
-          "AygNEhYKDnNlYXNvbl9zZWFsX2lkGAMgASgNIocBChZUcmlhbEpvdXJuYWxT",
-          "b2xvUmVjb3JkEhMKC2Jlc3Rfcm91bmRzGAEgASgNEhYKDmFjaGlldmVkX2F0",
-          "X21zGAIgASgEEi0KB2xvYWRvdXQYAyABKAsyHC5UcmlhbEpvdXJuYWxMb2Fk",
-          "b3V0U25hcHNob3QSEQoJYmF0dGxlX2lkGAQgASgEIpoBChZUcmlhbEpvdXJu",
-          "YWxDb29wUmVjb3JkEhMKC2Jlc3Rfcm91bmRzGAEgASgNEhIKCnBhcnR5X3Np",
-          "emUYAiABKA0SFgoOYWNoaWV2ZWRfYXRfbXMYAyABKAQSFAoMcGV0X3RhYmxl",
-          "X2lkGAQgASgNEhYKDnRlYW1tYXRlX25hbWVzGAUgAygJEhEKCWJhdHRsZV9p",
-          "ZBgGIAEoBCL9AQoXVHJpYWxKb3VybmFsRW50cnlSZWNvcmQSEAoIZW50cnlf",
-          "aWQYASABKA0SFAoMcnVsZV92ZXJzaW9uGAIgASgNEioKCXNvbG9fYmVzdBgD",
-          "IAEoCzIXLlRyaWFsSm91cm5hbFNvbG9SZWNvcmQSKgoJY29vcF9iZXN0GAQg",
-          "ASgLMhcuVHJpYWxKb3VybmFsQ29vcFJlY29yZBIVCg1iZXN0X3Zvd19tYXNr",
-          "GAUgASgNEhYKDmJlc3Rfdm93X2NvdW50GAYgASgNEhcKD2Jlc3Rfdm93X3Jv",
-          "dW5kcxgHIAEoDRIaChJiZXN0X3Zvd19iYXR0bGVfaWQYCCABKAQiYwoZU2Vh",
-          "c29uVHJpYWxKb3VybmFsQXJjaGl2ZRIRCglzZWFzb25faWQYASABKA0SFAoM",
-          "bGl0X3NlYWxfaWRzGAIgAygNEh0KFWNsYWltZWRfbWlsZXN0b25lX2lkcxgD",
-          "IAMoDSLpAQoWUGxheWVyVHJpYWxKb3VybmFsQ29tcBIVCg1saXRfc2VhbF9i",
-          "aXRzGAEgASgMEh4KFmNsYWltZWRfbWlsZXN0b25lX2JpdHMYAiABKAwSFgoO",
-          "c3RhdGVfcmV2aXNpb24YAyABKAQSKQoHcmVjb3JkcxgEIAMoCzIYLlRyaWFs",
-          "Sm91cm5hbEVudHJ5UmVjb3JkEjIKDnNlYXNvbl9yZWNvcmRzGAUgAygLMhou",
-          "U2Vhc29uVHJpYWxKb3VybmFsQXJjaGl2ZRIhChlub3JtYWxfYm9zc190cmlh",
-          "bF9jbGVhcmVkGAYgASgIQhJaEGNvbW1vbi9jb21wb25lbnRiBnByb3RvMw=="));
+          "AygNEhYKDnNlYXNvbl9zZWFsX2lkGAMgASgNIoUBChZUcmlhbEpvdXJuYWxT",
+          "b2xvUmVjb3JkEhMKC2Jlc3Rfcm91bmRzGAEgASgNEi0KB2xvYWRvdXQYAyAB",
+          "KAsyHC5UcmlhbEpvdXJuYWxMb2Fkb3V0U25hcHNob3QSEQoJYmF0dGxlX2lk",
+          "GAQgASgESgQIAhADUg5hY2hpZXZlZF9hdF9tcyKYAQoWVHJpYWxKb3VybmFs",
+          "Q29vcFJlY29yZBITCgtiZXN0X3JvdW5kcxgBIAEoDRISCgpwYXJ0eV9zaXpl",
+          "GAIgASgNEhQKDHBldF90YWJsZV9pZBgEIAEoDRIWCg50ZWFtbWF0ZV9uYW1l",
+          "cxgFIAMoCRIRCgliYXR0bGVfaWQYBiABKARKBAgDEARSDmFjaGlldmVkX2F0",
+          "X21zIv0BChdUcmlhbEpvdXJuYWxFbnRyeVJlY29yZBIQCghlbnRyeV9pZBgB",
+          "IAEoDRIUCgxydWxlX3ZlcnNpb24YAiABKA0SKgoJc29sb19iZXN0GAMgASgL",
+          "MhcuVHJpYWxKb3VybmFsU29sb1JlY29yZBIqCgljb29wX2Jlc3QYBCABKAsy",
+          "Fy5UcmlhbEpvdXJuYWxDb29wUmVjb3JkEhUKDWJlc3Rfdm93X21hc2sYBSAB",
+          "KA0SFgoOYmVzdF92b3dfY291bnQYBiABKA0SFwoPYmVzdF92b3dfcm91bmRz",
+          "GAcgASgNEhoKEmJlc3Rfdm93X2JhdHRsZV9pZBgIIAEoBCJjChlTZWFzb25U",
+          "cmlhbEpvdXJuYWxBcmNoaXZlEhEKCXNlYXNvbl9pZBgBIAEoDRIUCgxsaXRf",
+          "c2VhbF9pZHMYAiADKA0SHQoVY2xhaW1lZF9taWxlc3RvbmVfaWRzGAMgAygN",
+          "IukBChZQbGF5ZXJUcmlhbEpvdXJuYWxDb21wEhUKDWxpdF9zZWFsX2JpdHMY",
+          "ASABKAwSHgoWY2xhaW1lZF9taWxlc3RvbmVfYml0cxgCIAEoDBIWCg5zdGF0",
+          "ZV9yZXZpc2lvbhgDIAEoBBIpCgdyZWNvcmRzGAQgAygLMhguVHJpYWxKb3Vy",
+          "bmFsRW50cnlSZWNvcmQSMgoOc2Vhc29uX3JlY29yZHMYBSADKAsyGi5TZWFz",
+          "b25UcmlhbEpvdXJuYWxBcmNoaXZlEiEKGW5vcm1hbF9ib3NzX3RyaWFsX2Ns",
+          "ZWFyZWQYBiABKAhCEloQY29tbW9uL2NvbXBvbmVudGIGcHJvdG8z"));
     descriptor = pbr::FileDescriptor.FromGeneratedCode(descriptorData,
         new pbr::FileDescriptor[] { },
         new pbr::GeneratedClrTypeInfo(null, null, new pbr::GeneratedClrTypeInfo[] {
           new pbr::GeneratedClrTypeInfo(typeof(global::TrialJournalLoadoutSnapshot), global::TrialJournalLoadoutSnapshot.Parser, new[]{ "PetTableId", "ArtifactEffectIds", "SeasonSealId" }, null, null, null, null),
-          new pbr::GeneratedClrTypeInfo(typeof(global::TrialJournalSoloRecord), global::TrialJournalSoloRecord.Parser, new[]{ "BestRounds", "AchievedAtMs", "Loadout", "BattleId" }, null, null, null, null),
-          new pbr::GeneratedClrTypeInfo(typeof(global::TrialJournalCoopRecord), global::TrialJournalCoopRecord.Parser, new[]{ "BestRounds", "PartySize", "AchievedAtMs", "PetTableId", "TeammateNames", "BattleId" }, null, null, null, null),
+          new pbr::GeneratedClrTypeInfo(typeof(global::TrialJournalSoloRecord), global::TrialJournalSoloRecord.Parser, new[]{ "BestRounds", "Loadout", "BattleId" }, null, null, null, null),
+          new pbr::GeneratedClrTypeInfo(typeof(global::TrialJournalCoopRecord), global::TrialJournalCoopRecord.Parser, new[]{ "BestRounds", "PartySize", "PetTableId", "TeammateNames", "BattleId" }, null, null, null, null),
           new pbr::GeneratedClrTypeInfo(typeof(global::TrialJournalEntryRecord), global::TrialJournalEntryRecord.Parser, new[]{ "EntryId", "RuleVersion", "SoloBest", "CoopBest", "BestVowMask", "BestVowCount", "BestVowRounds", "BestVowBattleId" }, null, null, null, null),
           new pbr::GeneratedClrTypeInfo(typeof(global::SeasonTrialJournalArchive), global::SeasonTrialJournalArchive.Parser, new[]{ "SeasonId", "LitSealIds", "ClaimedMilestoneIds" }, null, null, null, null),
           new pbr::GeneratedClrTypeInfo(typeof(global::PlayerTrialJournalComp), global::PlayerTrialJournalComp.Parser, new[]{ "LitSealBits", "ClaimedMilestoneBits", "StateRevision", "Records", "SeasonRecords", "NormalBossTrialCleared" }, null, null, null, null)
@@ -375,7 +375,6 @@ public sealed partial class TrialJournalSoloRecord : pb::IMessage<TrialJournalSo
   [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
   public TrialJournalSoloRecord(TrialJournalSoloRecord other) : this() {
     bestRounds_ = other.bestRounds_;
-    achievedAtMs_ = other.achievedAtMs_;
     loadout_ = other.loadout_ != null ? other.loadout_.Clone() : null;
     battleId_ = other.battleId_;
     _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
@@ -396,18 +395,6 @@ public sealed partial class TrialJournalSoloRecord : pb::IMessage<TrialJournalSo
     get { return bestRounds_; }
     set {
       bestRounds_ = value;
-    }
-  }
-
-  /// <summary>Field number for the "achieved_at_ms" field.</summary>
-  public const int AchievedAtMsFieldNumber = 2;
-  private ulong achievedAtMs_;
-  [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-  [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-  public ulong AchievedAtMs {
-    get { return achievedAtMs_; }
-    set {
-      achievedAtMs_ = value;
     }
   }
 
@@ -454,7 +441,6 @@ public sealed partial class TrialJournalSoloRecord : pb::IMessage<TrialJournalSo
       return true;
     }
     if (BestRounds != other.BestRounds) return false;
-    if (AchievedAtMs != other.AchievedAtMs) return false;
     if (!object.Equals(Loadout, other.Loadout)) return false;
     if (BattleId != other.BattleId) return false;
     return Equals(_unknownFields, other._unknownFields);
@@ -465,7 +451,6 @@ public sealed partial class TrialJournalSoloRecord : pb::IMessage<TrialJournalSo
   public override int GetHashCode() {
     int hash = 1;
     if (BestRounds != 0) hash ^= BestRounds.GetHashCode();
-    if (AchievedAtMs != 0UL) hash ^= AchievedAtMs.GetHashCode();
     if (loadout_ != null) hash ^= Loadout.GetHashCode();
     if (BattleId != 0UL) hash ^= BattleId.GetHashCode();
     if (_unknownFields != null) {
@@ -490,10 +475,6 @@ public sealed partial class TrialJournalSoloRecord : pb::IMessage<TrialJournalSo
       output.WriteRawTag(8);
       output.WriteUInt32(BestRounds);
     }
-    if (AchievedAtMs != 0UL) {
-      output.WriteRawTag(16);
-      output.WriteUInt64(AchievedAtMs);
-    }
     if (loadout_ != null) {
       output.WriteRawTag(26);
       output.WriteMessage(Loadout);
@@ -516,10 +497,6 @@ public sealed partial class TrialJournalSoloRecord : pb::IMessage<TrialJournalSo
       output.WriteRawTag(8);
       output.WriteUInt32(BestRounds);
     }
-    if (AchievedAtMs != 0UL) {
-      output.WriteRawTag(16);
-      output.WriteUInt64(AchievedAtMs);
-    }
     if (loadout_ != null) {
       output.WriteRawTag(26);
       output.WriteMessage(Loadout);
@@ -541,9 +518,6 @@ public sealed partial class TrialJournalSoloRecord : pb::IMessage<TrialJournalSo
     if (BestRounds != 0) {
       size += 1 + pb::CodedOutputStream.ComputeUInt32Size(BestRounds);
     }
-    if (AchievedAtMs != 0UL) {
-      size += 1 + pb::CodedOutputStream.ComputeUInt64Size(AchievedAtMs);
-    }
     if (loadout_ != null) {
       size += 1 + pb::CodedOutputStream.ComputeMessageSize(Loadout);
     }
@@ -564,9 +538,6 @@ public sealed partial class TrialJournalSoloRecord : pb::IMessage<TrialJournalSo
     }
     if (other.BestRounds != 0) {
       BestRounds = other.BestRounds;
-    }
-    if (other.AchievedAtMs != 0UL) {
-      AchievedAtMs = other.AchievedAtMs;
     }
     if (other.loadout_ != null) {
       if (loadout_ == null) {
@@ -598,10 +569,6 @@ public sealed partial class TrialJournalSoloRecord : pb::IMessage<TrialJournalSo
           break;
         case 8: {
           BestRounds = input.ReadUInt32();
-          break;
-        }
-        case 16: {
-          AchievedAtMs = input.ReadUInt64();
           break;
         }
         case 26: {
@@ -636,10 +603,6 @@ public sealed partial class TrialJournalSoloRecord : pb::IMessage<TrialJournalSo
           break;
         case 8: {
           BestRounds = input.ReadUInt32();
-          break;
-        }
-        case 16: {
-          AchievedAtMs = input.ReadUInt64();
           break;
         }
         case 26: {
@@ -700,7 +663,6 @@ public sealed partial class TrialJournalCoopRecord : pb::IMessage<TrialJournalCo
   public TrialJournalCoopRecord(TrialJournalCoopRecord other) : this() {
     bestRounds_ = other.bestRounds_;
     partySize_ = other.partySize_;
-    achievedAtMs_ = other.achievedAtMs_;
     petTableId_ = other.petTableId_;
     teammateNames_ = other.teammateNames_.Clone();
     battleId_ = other.battleId_;
@@ -734,18 +696,6 @@ public sealed partial class TrialJournalCoopRecord : pb::IMessage<TrialJournalCo
     get { return partySize_; }
     set {
       partySize_ = value;
-    }
-  }
-
-  /// <summary>Field number for the "achieved_at_ms" field.</summary>
-  public const int AchievedAtMsFieldNumber = 3;
-  private ulong achievedAtMs_;
-  [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-  [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-  public ulong AchievedAtMs {
-    get { return achievedAtMs_; }
-    set {
-      achievedAtMs_ = value;
     }
   }
 
@@ -807,7 +757,6 @@ public sealed partial class TrialJournalCoopRecord : pb::IMessage<TrialJournalCo
     }
     if (BestRounds != other.BestRounds) return false;
     if (PartySize != other.PartySize) return false;
-    if (AchievedAtMs != other.AchievedAtMs) return false;
     if (PetTableId != other.PetTableId) return false;
     if(!teammateNames_.Equals(other.teammateNames_)) return false;
     if (BattleId != other.BattleId) return false;
@@ -820,7 +769,6 @@ public sealed partial class TrialJournalCoopRecord : pb::IMessage<TrialJournalCo
     int hash = 1;
     if (BestRounds != 0) hash ^= BestRounds.GetHashCode();
     if (PartySize != 0) hash ^= PartySize.GetHashCode();
-    if (AchievedAtMs != 0UL) hash ^= AchievedAtMs.GetHashCode();
     if (PetTableId != 0) hash ^= PetTableId.GetHashCode();
     hash ^= teammateNames_.GetHashCode();
     if (BattleId != 0UL) hash ^= BattleId.GetHashCode();
@@ -850,10 +798,6 @@ public sealed partial class TrialJournalCoopRecord : pb::IMessage<TrialJournalCo
       output.WriteRawTag(16);
       output.WriteUInt32(PartySize);
     }
-    if (AchievedAtMs != 0UL) {
-      output.WriteRawTag(24);
-      output.WriteUInt64(AchievedAtMs);
-    }
     if (PetTableId != 0) {
       output.WriteRawTag(32);
       output.WriteUInt32(PetTableId);
@@ -881,10 +825,6 @@ public sealed partial class TrialJournalCoopRecord : pb::IMessage<TrialJournalCo
       output.WriteRawTag(16);
       output.WriteUInt32(PartySize);
     }
-    if (AchievedAtMs != 0UL) {
-      output.WriteRawTag(24);
-      output.WriteUInt64(AchievedAtMs);
-    }
     if (PetTableId != 0) {
       output.WriteRawTag(32);
       output.WriteUInt32(PetTableId);
@@ -910,9 +850,6 @@ public sealed partial class TrialJournalCoopRecord : pb::IMessage<TrialJournalCo
     if (PartySize != 0) {
       size += 1 + pb::CodedOutputStream.ComputeUInt32Size(PartySize);
     }
-    if (AchievedAtMs != 0UL) {
-      size += 1 + pb::CodedOutputStream.ComputeUInt64Size(AchievedAtMs);
-    }
     if (PetTableId != 0) {
       size += 1 + pb::CodedOutputStream.ComputeUInt32Size(PetTableId);
     }
@@ -937,9 +874,6 @@ public sealed partial class TrialJournalCoopRecord : pb::IMessage<TrialJournalCo
     }
     if (other.PartySize != 0) {
       PartySize = other.PartySize;
-    }
-    if (other.AchievedAtMs != 0UL) {
-      AchievedAtMs = other.AchievedAtMs;
     }
     if (other.PetTableId != 0) {
       PetTableId = other.PetTableId;
@@ -973,10 +907,6 @@ public sealed partial class TrialJournalCoopRecord : pb::IMessage<TrialJournalCo
         }
         case 16: {
           PartySize = input.ReadUInt32();
-          break;
-        }
-        case 24: {
-          AchievedAtMs = input.ReadUInt64();
           break;
         }
         case 32: {
@@ -1016,10 +946,6 @@ public sealed partial class TrialJournalCoopRecord : pb::IMessage<TrialJournalCo
         }
         case 16: {
           PartySize = input.ReadUInt32();
-          break;
-        }
-        case 24: {
-          AchievedAtMs = input.ReadUInt64();
           break;
         }
         case 32: {

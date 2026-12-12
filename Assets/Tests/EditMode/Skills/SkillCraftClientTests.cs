@@ -5,6 +5,7 @@ using MmorpgClient.Game.PlayerFeatures;
 using MmorpgClient.Game.Skills;
 using MmorpgClient.Net;
 using MmorpgClient.Net.Generated;
+using MmorpgClient.Table;
 using MmorpgClient.UI.Ugui.Skills;
 using NUnit.Framework;
 using TradePb = Trade;
@@ -17,6 +18,12 @@ namespace MmorpgClient.Tests.EditMode.Skills
     /// </summary>
     public sealed class SkillCraftClientTests
     {
+        // 服务端只发配置表行 ID；测试要的展示文字写进客户端配置表，每个用例结束还原。
+        private static readonly TableRowOverlay TableText = new TableRowOverlay();
+
+        [TearDown]
+        public void RestoreTableText() => TableText.Restore();
+
         private const ulong Player = 9201;
         private string _directory;
         private DurableRequestFileStore _store;
@@ -67,21 +74,21 @@ namespace MmorpgClient.Tests.EditMode.Skills
                 RareScrollOwned = rareScroll,
                 RareInkOwned = rareInk,
             };
-            var regular = new SkillScrollCatalogInfo
+            var regular = TableText.Describe(new SkillScrollCatalogInfo
             {
-                ScrollId = 3, Name = "兵法成长卷", RarityTier = 0,
+                ScrollId = 3, RarityTier = 0,
                 FragmentItemId = 3406, RandomFragmentCount = 20, RandomGoldCost = 50,
                 TargetedFragmentCount = 40, TargetedGoldCost = 100, DismantleFragmentCount = 16,
-            };
+            }, new SkillScrollCraftTable { Id = 3, Name = "兵法成长卷" });
             regular.SkillTableIds.Add(12020);
             regular.SkillTableIds.Add(12021);
             regular.SkillTableIds.Add(12022);
-            var rare = new SkillScrollCatalogInfo
+            var rare = TableText.Describe(new SkillScrollCatalogInfo
             {
-                ScrollId = 2, Name = "首发绝学卷", RarityTier = 1,
+                ScrollId = 2, RarityTier = 1,
                 RareScrollItemId = 3407, RareScrollCount = 1,
                 RareInkItemId = 3408, RareInkCount = 1, RareGoldCost = 100,
-            };
+            }, new SkillScrollCraftTable { Id = 2, Name = "首发绝学卷" });
             rare.SkillTableIds.Add(10041);
             state.Scrolls.Add(regular);
             state.Scrolls.Add(rare);
@@ -144,7 +151,7 @@ namespace MmorpgClient.Tests.EditMode.Skills
             var nextState = MakeState(revision: 6, fragments: 22, gold: 340);
             nextState.SkillBooks.Add(new CraftedSkillBookEntry
             {
-                BookId = 101, SkillTableId = 12020, ScrollId = 3, RarityTier = 0, Bound = false, CrafterName = "清风道人",
+                BookId = 101, SkillTableId = 12020, ScrollId = 3, RarityTier = 0, Bound = false, CrafterName = "清风道人", CrafterPlayerId = 777,
             });
             _net.Reply(new CraftSkillBookResponse
             {
@@ -274,7 +281,7 @@ namespace MmorpgClient.Tests.EditMode.Skills
             Assert.That(SkillCraftModels.CanDismantleBook(new CraftedSkillBookEntry { RarityTier = 0 }), Is.True);
             Assert.That(SkillCraftModels.CanDismantleBook(new CraftedSkillBookEntry { RarityTier = 1 }), Is.False);
             Assert.That(SkillCraftModels.DescribeBook(
-                new CraftedSkillBookEntry { BookId = 1, SkillTableId = 10041, ScrollId = 2, RarityTier = 1, Bound = true, CrafterName = "玄机子" },
+                new CraftedSkillBookEntry { BookId = 1, SkillTableId = 10041, ScrollId = 2, RarityTier = 1, Bound = true, CrafterName = "玄机子", CrafterPlayerId = 30 },
                 state, _ => "玄镜映法"),
                 Is.EqualTo("玄镜映法（首发绝学卷 · 稀世绝学 · 仅自用 · 宗师·玄机子 亲手撰）"));
         }
@@ -289,7 +296,7 @@ namespace MmorpgClient.Tests.EditMode.Skills
             var init = MakeState(revision: 3);
             init.SkillBooks.Add(new CraftedSkillBookEntry
             {
-                BookId = 55, SkillTableId = 12020, ScrollId = 3, RarityTier = 0, Bound = false, CrafterName = "欧冶子",
+                BookId = 55, SkillTableId = 12020, ScrollId = 3, RarityTier = 0, Bound = false, CrafterName = "欧冶子", CrafterPlayerId = 20,
             });
             LoadState(init);
 
@@ -339,7 +346,7 @@ namespace MmorpgClient.Tests.EditMode.Skills
             var restoredState = MakeState(revision: 5);
             restoredState.SkillBooks.Add(new CraftedSkillBookEntry
             {
-                BookId = 56, SkillTableId = 12020, ScrollId = 3, RarityTier = 0, Bound = false, CrafterName = "欧冶子",
+                BookId = 56, SkillTableId = 12020, ScrollId = 3, RarityTier = 0, Bound = false, CrafterName = "欧冶子", CrafterPlayerId = 20,
             });
             _net.Reply(new UnsealSkillBookResponse
             {
@@ -352,7 +359,7 @@ namespace MmorpgClient.Tests.EditMode.Skills
             Assert.That(SkillCraftModels.DescribeSealedBook(new BagItemInfo
             {
                 ItemId = 888001, ConfigId = 3414, Bound = false,
-                SealedSkillBook = new SealedSkillBookInfo { SkillTableId = 12020, SkillName = "愈战愈勇", ScrollId = 3, ScrollName = "兵法成长卷", CrafterName = "欧冶子" },
+                SealedSkillBook = TableText.Describe(new SealedSkillBookInfo { SkillTableId = 12020, ScrollId = 3, CrafterName = "欧冶子", CrafterPlayerId = 20 }, new SkillTable { Id = 12020, Name = "愈战愈勇" }, new SkillScrollCraftTable { Id = 3, Name = "兵法成长卷" }),
             }), Is.EqualTo("【背包封卷】愈战愈勇（兵法成长卷 · 可交易 · 宗师·欧冶子 亲手撰）"));
         }
 
@@ -440,7 +447,7 @@ namespace MmorpgClient.Tests.EditMode.Skills
             var mine = new TradePb.WantedSkillBookOrderView
             {
                 OrderId = "7", PosterPlayerId = Player, PosterName = "买书道友",
-                SkillTableId = 12020, SkillName = "愈战愈勇", ScrollId = 3,
+                SkillTableId = 12020, ScrollId = 3,
                 RequireMasterSignature = true, RewardGold = 1000, SellerNetGold = 950,
                 Phase = TradePb.WantedSkillBookOrderPhase.Escrowing, IsMine = true,
             };
@@ -485,7 +492,7 @@ namespace MmorpgClient.Tests.EditMode.Skills
             var other = new TradePb.WantedSkillBookOrderView
             {
                 OrderId = "8", PosterPlayerId = 888, PosterName = "买书道友",
-                SkillTableId = 12020, SkillName = "愈战愈勇", ScrollId = 3,
+                SkillTableId = 12020, ScrollId = 3,
                 RequireMasterSignature = true, RewardGold = 1000, SellerNetGold = 950,
                 Phase = TradePb.WantedSkillBookOrderPhase.Open,
             };
@@ -507,7 +514,7 @@ namespace MmorpgClient.Tests.EditMode.Skills
             bag.Items.Add(new BagItemInfo
             {
                 ItemId = 9002, ConfigId = 3414, Count = 1, Bound = false,
-                SealedSkillBook = new SealedSkillBookInfo { SkillTableId = 12020, RarityTier = 0, CrafterName = "双绝天工·欧冶子", CrafterPlayerId = 20 },
+                SealedSkillBook = new SealedSkillBookInfo { SkillTableId = 12020, RarityTier = 0, CrafterTitleId = 6, CrafterName = "欧冶子", CrafterPlayerId = 20 },
             });
             var match = SkillCraftModels.FindMatchingFulfillSource(other, _client.State, bag);
             Assert.That(match.SealedItemId, Is.EqualTo(9002UL));

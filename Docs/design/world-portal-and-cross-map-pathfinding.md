@@ -1,7 +1,7 @@
 # 大世界地图传送门、跨图分层寻路与拓扑图校验设计
 
-> 创建日期：2026-12-10  
-> 状态：**客户端全链路已落地并验证（52 图真实 walkmask 传送门拓扑 `world_portals.json`、纯 C# 图模型与 BFS/Dijkstra/Tarjan SCC 校验、类无缝切图过渡层与跨图自动寻路、新版 52 图 7 区域世界地图 `world_map_52_regions.png` 与全量可点击子图面板、EditMode 单测均已落盘；服务端 `ScenePortal` 表 / `EnterScene` 落点坐标协议为后续双服增强项）**  
+> 创建日期：2026-12-10（2026-12-11 升级：实景截帧 + 抖音式 GPU 推镜/径向流转着色器与镜头惯性滑入）  
+> 状态：**客户端全链路已落地并验证（52 图真实 walkmask 传送门拓扑 `world_portals.json`、纯 C# 图模型与 BFS/Dijkstra/Tarjan SCC 校验、抖音式实景截帧 GPU 流转着色器 `SeamlessDouyinTransition.shader` + 速度预测预热 + 镜头入场惯性滑入 + 跨图自动寻路、新版 52 图 7 区域世界地图 `world_map_52_regions.png` 与全量可点击子图面板、EditMode 单测均已落盘；服务端 `ScenePortal` 表 / `EnterScene` 落点坐标协议为后续双服增强项）**  
 > 适用仓库：`mmorpg-client`（客户端实现、EditMode 图校验单测与跨图寻路；依赖权威服务端 `xuanming-server-mmo-cpp` 与 `xuanming-server-mmo` 对齐配表与切图落点契约）  
 > 关联规格：服务端 `docs/planning/world-map-play-v2.md`（开服控图与灵潮）、`Docs/rules/proto-and-tables.md`、`Docs/rules/minigame-and-app-platforms.md`
 

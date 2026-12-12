@@ -657,7 +657,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                     var p = petList.Pets[i];
                     if (p.PetId == petList.ActivePetId || p.IsActive)
                     {
-                        activePetName = !string.IsNullOrWhiteSpace(p.Name) ? p.Name : UiText.Format(UiTextIds.UI_BATTLE_0390,p.PetTableId);
+                        activePetName = !string.IsNullOrWhiteSpace(p.DisplayName) ? p.DisplayName : UiText.Format(UiTextIds.UI_BATTLE_0390,p.PetTableId);
                         break;
                     }
                 }

@@ -240,7 +240,8 @@ namespace MmorpgClient.Tests.EditMode.Role
             Assert.That(RoleNameRules.RetryableCreateHint((uint)login_error.KLoginAccountPlayerFull), Is.Null);
         }
 
-        [TestCase(login_error.KLoginDataSerializeFailed)]
+        [TestCase(login_error.KLoginCreatePlayerBusy)]
+        [TestCase(login_error.KLoginAccountDataLoadFailed)]
         [TestCase(login_error.KLoginInProgress)]
         [TestCase(login_error.KLoginRedisSetFailed)]
         public void RetryableCreateFailuresHaveHint(login_error tip)

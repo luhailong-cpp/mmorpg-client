@@ -3,6 +3,7 @@ using System;
 using System.IO;
 using System.Linq;
 
+using MmorpgClient.Table;
 using MmorpgClient.UI.Ugui;
 using MmorpgClient.UI.Ugui.Attribute;
 using MmorpgClient.UI.Ugui.Pet;
@@ -17,6 +18,9 @@ using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 public static class ClientUiQaCapture
 {
+    // 服务端只发配置表行 ID；样例文字写进客户端配置表。验收在独立的编辑器进程里跑，跑完即退出，不还原。
+    private static readonly TableRowOverlay TableText = new TableRowOverlay();
+
 
     static void Invoke(Component target,string method) { target.SendMessage(method,SendMessageOptions.DontRequireReceiver); }
     static GameObject Named(GameObject root,string name) { return root.GetComponentsInChildren<UnityEngine.Transform>(true).First(t=>t.name==name).gameObject; }
@@ -106,15 +110,15 @@ public static class ClientUiQaCapture
             var data = new AttributePanelInfo { ActiveSchemeId=1,MaxSchemes=3,Level=75,CreateSchemeCostGold=100000 };
             data.Schemes.Add(new AttributeSchemeInfo{SchemeId=1,Name="\u65b9\u6848\u4e00"});
             data.Schemes.Add(new AttributeSchemeInfo{SchemeId=2,Name="\u5168\u7075\u65b9\u6848"});
-            data.Pools.Add(new AttributePoolInfo{PoolId=1,Name="\u5c5e\u6027\u70b9",Total=300,Remaining=10,Unlocked=true,DimensionCap=300});
-            data.Pools.Add(new AttributePoolInfo{PoolId=2,Name="\u76f8\u6027\u70b9",Total=40,Remaining=5,Unlocked=true,DimensionCap=30});
-            data.Pools.Add(new AttributePoolInfo{PoolId=3,Name="\u4ed9\u9b54\u70b9",Total=20,Remaining=4,Unlocked=true,DimensionCap=20});
+            data.Pools.Add(TableText.Describe(new AttributePoolInfo{PoolId=1,Total=300,Remaining=10,Unlocked=true,DimensionCap=300 }, new AttributePoolTable { Id = 1, Name = "\u5c5e\u6027\u70b9" }));
+            data.Pools.Add(TableText.Describe(new AttributePoolInfo{PoolId=2,Total=40,Remaining=5,Unlocked=true,DimensionCap=30 }, new AttributePoolTable { Id = 2, Name = "\u76f8\u6027\u70b9" }));
+            data.Pools.Add(TableText.Describe(new AttributePoolInfo{PoolId=3,Total=20,Remaining=4,Unlocked=true,DimensionCap=20 }, new AttributePoolTable { Id = 3, Name = "\u4ed9\u9b54\u70b9" }));
             string[] names={"\u4f53\u8d28","\u7075\u529b","\u529b\u91cf","\u654f\u6377"};
-            for(uint i=0;i<4;i++) data.Dimensions.Add(new AttributeDimensionInfo{DimensionId=101+i,PoolId=1,Name=names[i],Desc="\u4fee\u884c\u5c5e\u6027\uff0c\u63d0\u9ad8\u89d2\u8272\u6218\u6597\u80fd\u529b\u3002",Allocated=60,Value=135,Cap=300,Sort=i});
+            for(uint i=0;i<4;i++) data.Dimensions.Add(TableText.Describe(new AttributeDimensionInfo{DimensionId=101+i,PoolId=1,Allocated=60,Value=135,Cap=300,Sort=i }, new AttributeDimensionTable { Id = 101+i, Name = names[i], Desc = "\u4fee\u884c\u5c5e\u6027\uff0c\u63d0\u9ad8\u89d2\u8272\u6218\u6597\u80fd\u529b\u3002" }));
             data.Derived = new DerivedAttributeInfo{Health=5800,MaxHealth=5800,Mana=2300,MaxMana=2300,PhysicalAttack=1380,MagicAttack=2180,Speed=860,Defense=960};
             attribute.SendMessage("HandlePanel",data); Named(attributeGo,"AttributeWindow").SetActive(true);
             Shoot("07-attribute-native");
-            for(uint i=4;i<8;i++) data.Dimensions.Add(new AttributeDimensionInfo{DimensionId=101+i,PoolId=1,Name=new[]{"\u6839\u9aa8","\u609f\u6027","\u8eab\u6cd5","\u5b9a\u529b"}[i-4],Desc="\u6700\u5927\u516b\u884c\u5e03\u5c40\u9a8c\u6536\u3002",Allocated=10,Value=25,Cap=300,Sort=i});
+            for(uint i=4;i<8;i++) data.Dimensions.Add(TableText.Describe(new AttributeDimensionInfo{DimensionId=101+i,PoolId=1,Allocated=10,Value=25,Cap=300,Sort=i }, new AttributeDimensionTable { Id = 101+i, Name = new[]{"\u6839\u9aa8","\u609f\u6027","\u8eab\u6cd5","\u5b9a\u529b"}[i-4], Desc = "\u6700\u5927\u516b\u884c\u5e03\u5c40\u9a8c\u6536\u3002" }));
             attribute.SendMessage("HandlePanel",data); Canvas.ForceUpdateCanvases();
             foreach(var scroll in attributeGo.GetComponentsInChildren<ScrollRect>(true)) scroll.verticalNormalizedPosition = 0f;
             Shoot("07b-attribute-eight-rows-native");

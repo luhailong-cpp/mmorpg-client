@@ -207,7 +207,7 @@ namespace MmorpgClient.Game.Guild
         public void NoteBountyEscrowSettled(bool activated)
         {
             if (_disposed) return;
-            _pendingNotice = activated ? UiText.Get(UiTextIds.GAME_GUILD_0230) : "追杀令赏金扣款未成功，追杀令已作废。";
+            _pendingNotice = UiText.Get(activated ? UiTextIds.GAME_GUILD_0230 : UiTextIds.GAME_GUILD_0328);
             Status = _pendingNotice;
             OverviewStale = true;
             if (!OverviewLoading) RefreshOverview();
@@ -242,7 +242,7 @@ namespace MmorpgClient.Game.Guild
         }
 
         // 帮战入账没有全部到账(领取回包报部分到账 / 被拒 / 中止,或推送 WAR_CREDIT_NOT_DELIVERED)时的同一句提示。
-        private static string RewardNotDeliveredText() => "奖励发放异常，未能全部到账，请联系客服处理。";
+        private static string RewardNotDeliveredText() => UiText.Get(UiTextIds.GAME_GUILD_0320);
 
         public void SetPeaceMode(bool enabled)
         {
@@ -513,7 +513,7 @@ namespace MmorpgClient.Game.Guild
                     // 扣款未成 = 托管没扣成、追杀令作废;其余(追杀中;公费档发单即生效)= 已发布。
                     var bountyStatus = resp.Bounty?.Status ?? GuildWarBountyStatus.Unspecified;
                     if (bountyStatus == GuildWarBountyStatus.EscrowPending) Status = UiText.Get(UiTextIds.GAME_GUILD_0229);
-                    else if (bountyStatus == GuildWarBountyStatus.EscrowFailed) Status = "追杀令赏金扣款未成功，追杀令已作废。";
+                    else if (bountyStatus == GuildWarBountyStatus.EscrowFailed) Status = UiText.Get(UiTextIds.GAME_GUILD_0328);
                     else Status = UiText.Get(UiTextIds.GAME_GUILD_0230);
                     if (bountyStatus != GuildWarBountyStatus.EscrowPending) AssetsChanged?.Invoke();
                     Changed?.Invoke();

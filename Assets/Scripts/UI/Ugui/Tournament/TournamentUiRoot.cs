@@ -52,6 +52,8 @@ namespace MmorpgClient.UI.Ugui.Tournament
         private bool _awaitingMutationResult;
         private bool _autoRefreshArmed;
         private float _nextCountdownTickAt;
+        private float _nextRegionProbeAt;
+        private float _nextOverviewRequestAt;
         private string _lastHudLabel = string.Empty;
         private BattlePhase _observedBattlePhase = BattlePhase.None;
 
@@ -248,6 +250,8 @@ namespace MmorpgClient.UI.Ugui.Tournament
                 _gateIdentity = gate;
                 _awaitingMutationResult = false;
                 _autoRefreshArmed = false;
+                _nextRegionProbeAt = 0f;
+                _nextOverviewRequestAt = 0f;
                 _model.ResetSession();
                 _spectateCheerOverlay?.ResetAndHide();
                 Hide();
@@ -264,6 +268,7 @@ namespace MmorpgClient.UI.Ugui.Tournament
                 Hide();
                 return;
             }
+            KeepSquadRegionProbeFresh(nowTime, battleVisible);
             if (battleVisible && IsWindowVisible)
             {
                 Hide();
@@ -646,6 +651,30 @@ namespace MmorpgClient.UI.Ugui.Tournament
             }
             ulong selfId = _client?.PlayerId ?? _playerId;
             candidates = TournamentUiModel.FilterInviteCandidates(raw, selfId, _client?.Overview?.MySquad);
+        }
+
+        // 锦标赛成局要阵容里每名队员的地域探测都没过期(match 的 buildGlobalDirect,默认 120 秒有效),
+        // 可开局时多数队员不在操作:对方队长一就绪就开打,BO3 局间到点自动开下一局。所以本队可能被拉进一局时
+        // (TournamentOverviewSnapshot.SquadMayStartMatch:海选或淘汰赛期间、还没出局)后台续探测,同组队(TeamClient 每 25 秒);
+        // RegionProbe 提交成功后缓存 30 秒,缓存期内的调用不发包,实际约 50 秒探测一次。
+        // 不开赛事界面的队员没有总览,不知道自己在战队里:进游戏后先拉一次(不带历届),拉失败一分钟后再拉。
+        private void KeepSquadRegionProbeFresh(float now, bool battleVisible)
+        {
+            if (_client == null || battleVisible) return;
+            var overview = _client.Overview;
+            if (overview == null)
+            {
+                // 先排下一次:请求被熔断或限流拒绝时也不能每帧重试。
+                if (now < _nextOverviewRequestAt) return;
+                _nextOverviewRequestAt = now + 60f;
+                _client.RequestOverview(includeHistory: false);
+                return;
+            }
+            var probe = _game?.Battle?.RegionProbe;
+            if (probe == null || probe.Busy || now < _nextRegionProbeAt) return;
+            if (!overview.SquadMayStartMatch(now)) return;
+            _nextRegionProbeAt = now + 25f;
+            probe.Prepare(_ => { }, _ => { });
         }
 
         private void UpdateHudEntryLabel()

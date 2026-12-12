@@ -343,14 +343,15 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
             Assert.That(WorldMapOverviewModels.FindHabitat(1u), Is.Null);
             Assert.That(WorldMapOverviewModels.FormatHabitatSummary(1u), Is.EqualTo(""));
 
-            var bajing = WorldMapOverviewModels.FindHabitat(2u);
+            var canglan = WorldMapOverviewModels.FindHabitat(6u);
             var yuexi = WorldMapOverviewModels.FindHabitat(3u);
             var qinglan = WorldMapOverviewModels.FindHabitat(4u);
+            Assert.That(WorldMapOverviewModels.FindHabitat(2u), Is.Null);
             Assert.That(WorldMapOverviewModels.FindHabitat(5u), Is.Null);
-            Assert.That(bajing.HasValue && bajing.Value.DungeonConfigId == 202u && bajing.Value.TideDungeonConfigId == 212u, Is.True);
+            Assert.That(canglan.HasValue && canglan.Value.DungeonConfigId == 202u && canglan.Value.TideDungeonConfigId == 212u, Is.True);
             Assert.That(yuexi.HasValue && yuexi.Value.DungeonConfigId == 203u && yuexi.Value.TideDungeonConfigId == 213u, Is.True);
             Assert.That(qinglan.HasValue && qinglan.Value.DungeonConfigId == 205u && qinglan.Value.TideDungeonConfigId == 215u, Is.True);
-            Assert.That(WorldMapOverviewModels.FormatHabitatSummary(2u), Does.Contain("桂灯童"));
+            Assert.That(WorldMapOverviewModels.FormatHabitatSummary(6u), Does.Contain("桂灯童"));
             Assert.That(WorldMapOverviewModels.FormatHabitatSummary(3u), Does.Contain("绯耳灵"));
             Assert.That(WorldMapOverviewModels.FormatHabitatSummary(4u), Does.Contain("露华灵"));
 
@@ -359,18 +360,18 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
                 new WorldTideSnapshotModel(true, 3600UL, 3u, 30001UL, 1u, 0UL, 2_400_000UL, 3_600_000UL), 3u);
             Assert.That(WorldMapOverviewModels.IsTideActiveOnScene(tideOverview, 3u, 1000UL), Is.True);
             Assert.That(WorldMapOverviewModels.IsTideActiveOnScene(tideOverview, 3u, 2_400_000UL), Is.False);
-            Assert.That(WorldMapOverviewModels.IsTideActiveOnScene(tideOverview, 2u, 1000UL), Is.False);
+            Assert.That(WorldMapOverviewModels.IsTideActiveOnScene(tideOverview, 6u, 1000UL), Is.False);
             Assert.That(WorldMapOverviewModels.ResolveActiveHabitatDungeonId(tideOverview, 3u, 1000UL), Is.EqualTo(213u));
             Assert.That(WorldMapOverviewModels.ResolveActiveHabitatDungeonId(tideOverview, 3u, 2_400_000UL), Is.EqualTo(203u));
-            Assert.That(WorldMapOverviewModels.ResolveActiveHabitatDungeonId(tideOverview, 2u, 1000UL), Is.EqualTo(202u));
+            Assert.That(WorldMapOverviewModels.ResolveActiveHabitatDungeonId(tideOverview, 6u, 1000UL), Is.EqualTo(202u));
             Assert.That(WorldMapOverviewModels.FormatWildHabitatHeadline(tideOverview, 3u, 1000UL), Does.Contain("灵潮珍兽现身"));
             Assert.That(WorldMapOverviewModels.FormatWildHabitatActionLabel(tideOverview, 3u, 1000UL), Is.EqualTo("寻潮遇兽"));
-            Assert.That(WorldMapOverviewModels.FormatWildHabitatActionLabel(tideOverview, 2u, 1000UL), Is.EqualTo("寻宠遇敌"));
+            Assert.That(WorldMapOverviewModels.FormatWildHabitatActionLabel(tideOverview, 6u, 1000UL), Is.EqualTo("寻宠遇敌"));
             Assert.That(WorldMapOverviewModels.FormatHabitatSummary(3u, tideOverview, 1000UL), Does.Contain("苍嶂麟"));
-            Assert.That(WorldMapOverviewModels.FormatDrawerHabitatSummary(tideOverview, 2u, 1000UL), Does.Contain("岚铎仙"));
-            Assert.That(WorldMapOverviewModels.FormatWildHabitatHeadline(tideOverview, 2u, 1000UL), Does.Not.Contain("灵潮"));
+            Assert.That(WorldMapOverviewModels.FormatDrawerHabitatSummary(tideOverview, 6u, 1000UL), Does.Contain("岚铎仙"));
+            Assert.That(WorldMapOverviewModels.FormatWildHabitatHeadline(tideOverview, 6u, 1000UL), Does.Not.Contain("灵潮"));
 
-            // 抽屉在选中野外开放图（八景岛 2）时应展示可捕灵宠摘要。
+            // 抽屉在选中野外开放图（沧澜港 6）时应展示可捕灵宠摘要。
             CurrentMapCatalog.ReloadDeliveries();
             var root = new GameObject("WildHabitatDrawerTest", typeof(RectTransform));
             try
@@ -378,7 +379,7 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
                 var design = QdaoUguiFactory.CreateCenteredRect("Design", root.transform, 2560, 1080);
                 var travelWindow = new CityTravelWindow(design);
                 travelWindow.SetDestinations(CityTravelUiRoot.CreateDestinations());
-                travelWindow.Show(2u, false);
+                travelWindow.Show(6u, false);
                 var desc = travelWindow.Root.GetComponentsInChildren<TMP_Text>(true)
                     .Single(t => t.name == "SelectedDestinationDescription");
                 Assert.That(desc.text, Does.Contain("可捕灵宠："));
@@ -406,7 +407,7 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
             teamNet.Reply(new TeamResponse { Team = new TeamView { TeamId = 0, Version = 1, MembershipEpoch = 1 } });
             now += 1f;
 
-            // 单人请求八景岛栖息地(202) -> 发送 PVE_SOLO + BattleConfigId=202。
+            // 单人请求沧澜港栖息地(202) -> 发送 PVE_SOLO + BattleConfigId=202。
             Assert.That(entry.StartWildPetHabitat(202u), Is.True);
             Assert.That(battleNet.Calls.Count, Is.EqualTo(1));
             var joinReq = (Match.JoinQueueRequest)battleNet.Calls[0].Request;

@@ -11,7 +11,7 @@ using MmorpgClient.Localization;
 namespace MmorpgClient.UI.Ugui.Guild
 {
     /// <summary>
-    /// 野外三图（八仙岛/碧渊水宫/月汐湾）与天墉城安全区的常驻轻量化帮战现场 HUD：
+    /// 野外三图（沧澜港/青岚镇/月汐湾）与归元城安全区的常驻轻量化帮战现场 HUD：
     /// - 右上角安全区下方展示当前战区、战意/和平免战一键切换与「帮战」直达；
     /// - 野外三图同屏自动列出附近异帮玩家（最多 3 人快捷直打/追杀/观战）；
     /// - 玩家在 3D 野外地图点击任意异帮角色后，于底部弹出选中目标动作条（直接开战 / 执行追杀 / 实时观战）。
@@ -53,7 +53,7 @@ namespace MmorpgClient.UI.Ugui.Guild
         }
 
         public static bool IsWildWarScene(uint sceneConfigId) =>
-            sceneConfigId == 2u || sceneConfigId == 3u || sceneConfigId == 4u;
+            sceneConfigId == 6u || sceneConfigId == 3u || sceneConfigId == 4u;
 
         public void SetContext(GuildWarClient client, ulong myGuildId, uint sceneConfigId)
         {
@@ -219,8 +219,7 @@ namespace MmorpgClient.UI.Ugui.Guild
                     else if (t.InBattle) Art(_nearbyRoot, "NearbyMark_" + i, "badge_spectate_swords", 8f, ry + 10f, 48f, 48f, true);
                     else if (t.Streak >= 3) Art(_nearbyRoot, "NearbyMark_" + i, StreakBadgeKey(t.Streak), 8f, ry + 10f, 48f, 48f, true);
 
-                    string prefix = string.IsNullOrEmpty(t.GuildName) ? UiText.Get(UiTextIds.UI_GUILD_0013) : $"[{t.GuildName}]";
-                    string line = $"{prefix} {t.PlayerName}" + (t.IsRivalGuild ? UiText.Get(UiTextIds.UI_GUILD_0014) : string.Empty);
+                    string line = $"[{t.GuildName}] {t.PlayerName}" + (t.IsRivalGuild ? UiText.Get(UiTextIds.UI_GUILD_0014) : string.Empty);
                     float textW = t.IsRivalGuild ? 214f : 248f;
                     Label(_nearbyRoot, "NearbyName_" + i, line, 62f, ry + 8f, textW, 28f, 18f, BodyInk);
                     string sub = t.ActiveBountyId != 0 ? UiText.Format(UiTextIds.UI_GUILD_0015,t.ActiveBountyRewardSilver)
@@ -296,7 +295,7 @@ namespace MmorpgClient.UI.Ugui.Guild
                 if (isGold)
                     Art(_targetBarRoot, "PickedLeylineGoldBadge", "badge_gold_leyline", 412f, 30f, 48f, 48f, true);
 
-                string leyTitle = (ley != null && !string.IsNullOrEmpty(ley.Name) ? ley.Name : GuildWarText.LeylineName(_selectedLeylineId))
+                string leyTitle = GuildWarText.LeylineName(_selectedLeylineId)
                     + (isGold ? UiText.Get(UiTextIds.UI_GUILD_0029) : string.Empty);
                 string leySub = ley == null
                     ? UiText.Get(UiTextIds.UI_GUILD_0030)

@@ -84,7 +84,6 @@ namespace MmorpgClient.Game.Skills
                         name = row.Name,
                         type = row.Passive ? "passive" : "active",
                         originLabel = row.AbilityKind == 3 ? UiText.Get(UiTextIds.GAME_SKILLS_0055) : row.AbilityKind == 4 ? UiText.Get(UiTextIds.GAME_SKILLS_0056) : null,
-                        category = row.Category,
                         actionTags = row.ActionTags,
                         unlockLevel = row.UnlockLevel,
                         maxRank = row.MaxRank,

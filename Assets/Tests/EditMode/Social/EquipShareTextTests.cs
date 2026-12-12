@@ -3,21 +3,28 @@ using System.Text;
 using MmorpgClient.Game.PlayerFeatures;
 using MmorpgClient.Game.Social;
 using NUnit.Framework;
+using MmorpgClient.Table;
 
 namespace MmorpgClient.Tests.EditMode.Social
 {
     public sealed class EquipShareTextTests
     {
-        private static BagItemInfo Equipment(string name="青锋剑") => new BagItemInfo
-        { ItemId=42,ConfigId=1102,Count=1,EquipKind=11,Name=name,EquipLevel=20,EquipClass=2,EquipClassName="玄霄" };
+        // 服务端只发配置表行 ID；测试要的展示文字写进客户端配置表，每个用例结束还原。
+        private static readonly TableRowOverlay TableText = new TableRowOverlay();
+
+        [TearDown]
+        public void RestoreTableText() => TableText.Restore();
+
+        private static BagItemInfo Equipment(string name="青锋剑") => TableText.Describe(new BagItemInfo
+        { ItemId=42,ConfigId=1102,Count=1,EquipKind=11,EquipLevel=20,EquipClass=2 }, new ItemTable { Id = 1102, Name = name });
 
         [Test]
         public void DraftUsesAuthoritativeRequirementsAndSortedAttributes()
         {
             var item=Equipment();
-            item.Affixes.Add(new EquipAttrLineInfo{Name="物理必杀率",Tier=2,Value=8,Cap=10,Percent=true});
-            item.BaseAttrs.Add(new EquipAttrLineInfo{Name="伤害",Value=420});
-            item.Affixes.Add(new EquipAttrLineInfo{Name="力量",Tier=1,Value=3,Cap=5});
+            item.Affixes.Add(TableText.Describe(new EquipAttrLineInfo{AttrId = 9030u, Tier=2,Value=8,Cap=10,Percent=true }, new EquipAttributeTable { Id = 9030u, Name = "物理必杀率" }));
+            item.BaseAttrs.Add(TableText.Describe(new EquipAttrLineInfo{AttrId = 9029u, Value=420 }, new EquipAttributeTable { Id = 9029u, Name = "伤害" }));
+            item.Affixes.Add(TableText.Describe(new EquipAttrLineInfo{AttrId = 9028u, Tier=1,Value=3,Cap=5 }, new EquipAttributeTable { Id = 9028u, Name = "力量" }));
             Assert.That(EquipShareText.Build(item),Is.EqualTo("【青锋剑】 20级 · 玄霄；伤害：420；力量 3/5；物理必杀率 8%/10%"));
         }
 
@@ -69,8 +76,8 @@ namespace MmorpgClient.Tests.EditMode.Social
         [Test]
         public void MissingNamesUseIdentifiersWithoutInventingMetadata()
         {
-            var item=Equipment("");item.EquipClassName="";
-            Assert.That(EquipShareText.Build(item),Is.EqualTo("【装备 #1102】 20级 · 职业 #2"));
+            var item=Equipment("");item.EquipClass=99;
+            Assert.That(EquipShareText.Build(item),Is.EqualTo("【装备 #1102】 20级 · 职业#99"));
         }
 
         [Test]

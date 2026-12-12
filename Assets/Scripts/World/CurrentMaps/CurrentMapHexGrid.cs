@@ -68,7 +68,7 @@ namespace MmorpgClient.World.CurrentMaps
         private static void RequireCoordinate(double value)
         {
             if (double.IsNaN(value) || double.IsInfinity(value) || Math.Abs(value) > 1000000000)
-                throw new ArgumentOutOfRangeException(nameof(value), "六边形坐标必须有限且位于整数网格范围内。");
+                throw new ArgumentOutOfRangeException(nameof(value), "Hex coordinate must be finite and within the integer grid range.");
         }
     }
 

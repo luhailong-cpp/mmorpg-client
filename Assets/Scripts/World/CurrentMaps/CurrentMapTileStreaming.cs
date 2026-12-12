@@ -10,8 +10,8 @@ namespace MmorpgClient.World.CurrentMaps
     [DisallowMultipleComponent]
     public sealed class CurrentMapTileStreaming : MonoBehaviour
     {
-        // 桌面端放宽至 36 片以覆盖 16m/片级超高清地图全屏视口及预取；移动端与 WebGL 保持 12 片显存护栏。
-        public const int DesktopMaxResidentAndPendingTiles = 36;
+        // 桌面端放宽至 80 片以覆盖拉远/宽屏视口下的 1024/2048 切片与预取，避免边缘回退低清总览；移动端与 WebGL 保持 12 片显存护栏。
+        public const int DesktopMaxResidentAndPendingTiles = 80;
         public const int CompactMaxResidentAndPendingTiles = 12;
         public static int MaxResidentAndPendingTiles =>
             Application.isMobilePlatform || Application.platform == RuntimePlatform.WebGLPlayer
@@ -106,13 +106,13 @@ namespace MmorpgClient.World.CurrentMaps
             try
             {
                 var source = Resources.Load<TextAsset>(root + "source");
-                if (source == null) throw new InvalidOperationException("当前布局 source.json 缺失。");
+                if (source == null) throw new InvalidOperationException("source.json of the current layout is missing.");
                 Prepare(CurrentMapTilesManifest.Parse(assetKey, source.text, manifestText.text,
                     definition.IsModern ? root : null, definition.IsModern ? definition.Revision : null,
                     definition.IsModern ? definition.Appearance : null));
             }
             catch (Exception error)
-            { Debug.LogError($"[CurrentMapTiles] {key}: {error.Message} 保留当前布局底图。"); }
+            { Debug.LogError($"[CurrentMapTiles] {key}: {error.Message} Keeping the current base map."); }
         }
 
         private void Prepare(CurrentMapTilesManifest manifest)
@@ -171,7 +171,7 @@ namespace MmorpgClient.World.CurrentMaps
                 catch (Exception error)
                 {
                     tile.RetryAfter = now + RetryDelay;
-                    Debug.LogError($"[CurrentMapTiles] 请求分片失败：{tile.Entry.resourcePath}: {error.Message}");
+                    Debug.LogError($"[CurrentMapTiles] Tile request failed: {tile.Entry.resourcePath}: {error.Message}");
                 }
             }
             ResidentTileCount = PendingTileCount = 0;
@@ -277,7 +277,7 @@ namespace MmorpgClient.World.CurrentMaps
                 if (texture == null || texture.width != Manifest.tilePixels || texture.height != Manifest.tilePixels ||
                     texture.format != expectedFormat || texture.mipmapCount != 1)
                 {
-                    Debug.LogError($"[CurrentMapTiles] 分片缺失或导入格式错误：{tile.Entry.resourcePath}；保留当前布局底图。");
+                    Debug.LogError($"[CurrentMapTiles] Tile is missing or imported in the wrong format: {tile.Entry.resourcePath}; keeping the current base map.");
                     Release(tile);
                     tile.RetryAfter = now + RetryDelay;
                     continue;
@@ -285,7 +285,7 @@ namespace MmorpgClient.World.CurrentMaps
                 try { CreateQuad(tile, texture); }
                 catch (Exception error)
                 {
-                    Debug.LogError($"[CurrentMapTiles] 创建分片失败：{tile.Entry.resourcePath}: {error.Message}");
+                    Debug.LogError($"[CurrentMapTiles] Failed to create tile: {tile.Entry.resourcePath}: {error.Message}");
                     Release(tile);
                     tile.RetryAfter = now + RetryDelay;
                 }

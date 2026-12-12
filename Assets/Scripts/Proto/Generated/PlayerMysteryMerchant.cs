@@ -35,46 +35,46 @@ public static partial class PlayerMysteryMerchantReflection {
           "CzIILlZlY3RvcjMSFAoMYXBwZWFyX2F0X21zGAkgASgEEhQKDGV4cGlyZV9h",
           "dF9tcxgKIAEoBBIYChBpbnRlcnZhbF9zZWNvbmRzGAsgASgNEikKBXNoZWxm",
           "GAwgAygLMhouTXlzdGVyeU1lcmNoYW50U2hlbGZFbnRyeRIVCg11cGRhdGVk",
-          "X2F0X21zGA0gASgEIpACChhNeXN0ZXJ5TWVyY2hhbnRHb29kc0luZm8SEAoI",
+          "X2F0X21zGA0gASgEIowCChhNeXN0ZXJ5TWVyY2hhbnRHb29kc0luZm8SEAoI",
           "Z29vZHNfaWQYASABKA0SFgoOaXRlbV9jb25maWdfaWQYAiABKA0SEgoKaXRl",
-          "bV9jb3VudBgDIAEoDRIMCgRuYW1lGAQgASgJEhMKC2Rlc2NyaXB0aW9uGAUg",
-          "ASgJEhAKCGljb25fa2V5GAYgASgJEhUKDWN1cnJlbmN5X3R5cGUYByABKA0S",
-          "FgoOb3JpZ2luYWxfcHJpY2UYCCABKAQSDQoFcHJpY2UYCSABKAQSGAoQZGlz",
-          "Y291bnRfcGVyY2VudBgKIAEoDRITCgtsaW1pdF9jb3VudBgLIAEoDRIUCgxi",
-          "b3VnaHRfY291bnQYDCABKA0iwQIKE015c3RlcnlNZXJjaGFudEluZm8SDgoG",
-          "YWN0aXZlGAEgASgIEhAKCHJvdW5kX2lkGAIgASgEEhcKD3NjZW5lX2NvbmZp",
-          "Z19pZBgDIAEoDRIQCghzY2VuZV9pZBgEIAEoBBISCgpjaGFubmVsX25vGAUg",
-          "ASgNEhoKCHBvc2l0aW9uGAYgASgLMgguVmVjdG9yMxIUCgxhcHBlYXJfYXRf",
-          "bXMYByABKAQSFAoMZXhwaXJlX2F0X21zGAggASgEEhkKEW5leHRfYXBwZWFy",
-          "X2F0X21zGAkgASgEEhYKDnNlcnZlcl90aW1lX21zGAogASgEEgwKBGhlcmUY",
-          "CyABKAgSKAoFZ29vZHMYDCADKAsyGS5NeXN0ZXJ5TWVyY2hhbnRHb29kc0lu",
-          "Zm8SFgoOaW50ZXJhY3RfcmFuZ2UYDSABKA0iHwodR2V0TXlzdGVyeU1lcmNo",
-          "YW50SW5mb1JlcXVlc3QibAoeR2V0TXlzdGVyeU1lcmNoYW50SW5mb1Jlc3Bv",
-          "bnNlEiYKDWVycm9yX21lc3NhZ2UYASABKAsyDy5UaXBJbmZvTWVzc2FnZRIi",
-          "CgRpbmZvGAIgASgLMhQuTXlzdGVyeU1lcmNoYW50SW5mbyLkAQoeQnV5TXlz",
-          "dGVyeU1lcmNoYW50R29vZHNSZXF1ZXN0EhAKCHJvdW5kX2lkGAEgASgEEhAK",
-          "CGdvb2RzX2lkGAIgASgNEg0KBWNvdW50GAMgASgNEhYKDmV4cGVjdGVkX3By",
-          "aWNlGAQgASgEEh4KFmV4cGVjdGVkX2N1cnJlbmN5X3R5cGUYBSABKA0SHwoX",
-          "ZXhwZWN0ZWRfaXRlbV9jb25maWdfaWQYBiABKA0SGwoTZXhwZWN0ZWRfaXRl",
-          "bV9jb3VudBgHIAEoDRIZChFjbGllbnRfcmVxdWVzdF9pZBgIIAEoBCKWAQof",
-          "QnV5TXlzdGVyeU1lcmNoYW50R29vZHNSZXNwb25zZRImCg1lcnJvcl9tZXNz",
-          "YWdlGAEgASgLMg8uVGlwSW5mb01lc3NhZ2USIgoEaW5mbxgCIAEoCzIULk15",
-          "c3RlcnlNZXJjaGFudEluZm8SFQoDYmFnGAMgASgLMgguQmFnSW5mbxIQCghy",
-          "ZXBsYXllZBgEIAEoCCI7ChVNeXN0ZXJ5TWVyY2hhbnROb3RpZnkSIgoEaW5m",
-          "bxgBIAEoCzIULk15c3RlcnlNZXJjaGFudEluZm8ypwIKIFNjZW5lTXlzdGVy",
-          "eU1lcmNoYW50Q2xpZW50UGxheWVyElkKFkdldE15c3RlcnlNZXJjaGFudElu",
-          "Zm8SHi5HZXRNeXN0ZXJ5TWVyY2hhbnRJbmZvUmVxdWVzdBofLkdldE15c3Rl",
-          "cnlNZXJjaGFudEluZm9SZXNwb25zZRJcChdCdXlNeXN0ZXJ5TWVyY2hhbnRH",
-          "b29kcxIfLkJ1eU15c3RlcnlNZXJjaGFudEdvb2RzUmVxdWVzdBogLkJ1eU15",
-          "c3RlcnlNZXJjaGFudEdvb2RzUmVzcG9uc2USPgoVTm90aWZ5TXlzdGVyeU1l",
-          "cmNoYW50EhYuTXlzdGVyeU1lcmNoYW50Tm90aWZ5GgYuRW1wdHkiBYiZyAEC",
-          "GgqAqMMBAYiowwEBQg5aBXNjZW5lgAEBmNRhA2IGcHJvdG8z"));
+          "bV9jb3VudBgDIAEoDRIQCghpY29uX2tleRgGIAEoCRIVCg1jdXJyZW5jeV90",
+          "eXBlGAcgASgNEhYKDm9yaWdpbmFsX3ByaWNlGAggASgEEg0KBXByaWNlGAkg",
+          "ASgEEhgKEGRpc2NvdW50X3BlcmNlbnQYCiABKA0SEwoLbGltaXRfY291bnQY",
+          "CyABKA0SFAoMYm91Z2h0X2NvdW50GAwgASgNSgQIBBAFSgQIBRAGUgRuYW1l",
+          "UgtkZXNjcmlwdGlvbiLBAgoTTXlzdGVyeU1lcmNoYW50SW5mbxIOCgZhY3Rp",
+          "dmUYASABKAgSEAoIcm91bmRfaWQYAiABKAQSFwoPc2NlbmVfY29uZmlnX2lk",
+          "GAMgASgNEhAKCHNjZW5lX2lkGAQgASgEEhIKCmNoYW5uZWxfbm8YBSABKA0S",
+          "GgoIcG9zaXRpb24YBiABKAsyCC5WZWN0b3IzEhQKDGFwcGVhcl9hdF9tcxgH",
+          "IAEoBBIUCgxleHBpcmVfYXRfbXMYCCABKAQSGQoRbmV4dF9hcHBlYXJfYXRf",
+          "bXMYCSABKAQSFgoOc2VydmVyX3RpbWVfbXMYCiABKAQSDAoEaGVyZRgLIAEo",
+          "CBIoCgVnb29kcxgMIAMoCzIZLk15c3RlcnlNZXJjaGFudEdvb2RzSW5mbxIW",
+          "Cg5pbnRlcmFjdF9yYW5nZRgNIAEoDSIfCh1HZXRNeXN0ZXJ5TWVyY2hhbnRJ",
+          "bmZvUmVxdWVzdCJsCh5HZXRNeXN0ZXJ5TWVyY2hhbnRJbmZvUmVzcG9uc2US",
+          "JgoNZXJyb3JfbWVzc2FnZRgBIAEoCzIPLlRpcEluZm9NZXNzYWdlEiIKBGlu",
+          "Zm8YAiABKAsyFC5NeXN0ZXJ5TWVyY2hhbnRJbmZvIuQBCh5CdXlNeXN0ZXJ5",
+          "TWVyY2hhbnRHb29kc1JlcXVlc3QSEAoIcm91bmRfaWQYASABKAQSEAoIZ29v",
+          "ZHNfaWQYAiABKA0SDQoFY291bnQYAyABKA0SFgoOZXhwZWN0ZWRfcHJpY2UY",
+          "BCABKAQSHgoWZXhwZWN0ZWRfY3VycmVuY3lfdHlwZRgFIAEoDRIfChdleHBl",
+          "Y3RlZF9pdGVtX2NvbmZpZ19pZBgGIAEoDRIbChNleHBlY3RlZF9pdGVtX2Nv",
+          "dW50GAcgASgNEhkKEWNsaWVudF9yZXF1ZXN0X2lkGAggASgEIpYBCh9CdXlN",
+          "eXN0ZXJ5TWVyY2hhbnRHb29kc1Jlc3BvbnNlEiYKDWVycm9yX21lc3NhZ2UY",
+          "ASABKAsyDy5UaXBJbmZvTWVzc2FnZRIiCgRpbmZvGAIgASgLMhQuTXlzdGVy",
+          "eU1lcmNoYW50SW5mbxIVCgNiYWcYAyABKAsyCC5CYWdJbmZvEhAKCHJlcGxh",
+          "eWVkGAQgASgIIjsKFU15c3RlcnlNZXJjaGFudE5vdGlmeRIiCgRpbmZvGAEg",
+          "ASgLMhQuTXlzdGVyeU1lcmNoYW50SW5mbzKnAgogU2NlbmVNeXN0ZXJ5TWVy",
+          "Y2hhbnRDbGllbnRQbGF5ZXISWQoWR2V0TXlzdGVyeU1lcmNoYW50SW5mbxIe",
+          "LkdldE15c3RlcnlNZXJjaGFudEluZm9SZXF1ZXN0Gh8uR2V0TXlzdGVyeU1l",
+          "cmNoYW50SW5mb1Jlc3BvbnNlElwKF0J1eU15c3RlcnlNZXJjaGFudEdvb2Rz",
+          "Eh8uQnV5TXlzdGVyeU1lcmNoYW50R29vZHNSZXF1ZXN0GiAuQnV5TXlzdGVy",
+          "eU1lcmNoYW50R29vZHNSZXNwb25zZRI+ChVOb3RpZnlNeXN0ZXJ5TWVyY2hh",
+          "bnQSFi5NeXN0ZXJ5TWVyY2hhbnROb3RpZnkaBi5FbXB0eSIFiJnIAQIaCoCo",
+          "wwEBiKjDAQFCDloFc2NlbmWAAQGY1GEDYgZwcm90bzM="));
     descriptor = pbr::FileDescriptor.FromGeneratedCode(descriptorData,
         new pbr::FileDescriptor[] { global::ProtoOptionReflection.Descriptor, global::TipReflection.Descriptor, global::EmptyReflection.Descriptor, global::BaseCompReflection.Descriptor, global::PlayerBagReflection.Descriptor, },
         new pbr::GeneratedClrTypeInfo(null, null, new pbr::GeneratedClrTypeInfo[] {
           new pbr::GeneratedClrTypeInfo(typeof(global::MysteryMerchantShelfEntry), global::MysteryMerchantShelfEntry.Parser, new[]{ "GoodsId", "DiscountPercent" }, null, null, null, null),
           new pbr::GeneratedClrTypeInfo(typeof(global::MysteryMerchantState), global::MysteryMerchantState.Parser, new[]{ "ZoneId", "RoundId", "Revision", "SceneConfigId", "SceneId", "ChannelNo", "SpotId", "Position", "AppearAtMs", "ExpireAtMs", "IntervalSeconds", "Shelf", "UpdatedAtMs" }, null, null, null, null),
-          new pbr::GeneratedClrTypeInfo(typeof(global::MysteryMerchantGoodsInfo), global::MysteryMerchantGoodsInfo.Parser, new[]{ "GoodsId", "ItemConfigId", "ItemCount", "Name", "Description", "IconKey", "CurrencyType", "OriginalPrice", "Price", "DiscountPercent", "LimitCount", "BoughtCount" }, null, null, null, null),
+          new pbr::GeneratedClrTypeInfo(typeof(global::MysteryMerchantGoodsInfo), global::MysteryMerchantGoodsInfo.Parser, new[]{ "GoodsId", "ItemConfigId", "ItemCount", "IconKey", "CurrencyType", "OriginalPrice", "Price", "DiscountPercent", "LimitCount", "BoughtCount" }, null, null, null, null),
           new pbr::GeneratedClrTypeInfo(typeof(global::MysteryMerchantInfo), global::MysteryMerchantInfo.Parser, new[]{ "Active", "RoundId", "SceneConfigId", "SceneId", "ChannelNo", "Position", "AppearAtMs", "ExpireAtMs", "NextAppearAtMs", "ServerTimeMs", "Here", "Goods", "InteractRange" }, null, null, null, null),
           new pbr::GeneratedClrTypeInfo(typeof(global::GetMysteryMerchantInfoRequest), global::GetMysteryMerchantInfoRequest.Parser, null, null, null, null, null),
           new pbr::GeneratedClrTypeInfo(typeof(global::GetMysteryMerchantInfoResponse), global::GetMysteryMerchantInfoResponse.Parser, new[]{ "ErrorMessage", "Info" }, null, null, null, null),
@@ -1021,7 +1021,7 @@ public sealed partial class MysteryMerchantState : pb::IMessage<MysteryMerchantS
 }
 
 /// <summary>
-/// 一件商品对客户端可见的全部信息。客户端零配表:名称、图标、价格全部由服务器下发。
+/// 一件商品对客户端可见的全部信息。图标、价格、限购由服务器下发;名称、说明由客户端按 ID 查自己的配置表。
 /// </summary>
 [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
 public sealed partial class MysteryMerchantGoodsInfo : pb::IMessage<MysteryMerchantGoodsInfo>
@@ -1061,8 +1061,6 @@ public sealed partial class MysteryMerchantGoodsInfo : pb::IMessage<MysteryMerch
     goodsId_ = other.goodsId_;
     itemConfigId_ = other.itemConfigId_;
     itemCount_ = other.itemCount_;
-    name_ = other.name_;
-    description_ = other.description_;
     iconKey_ = other.iconKey_;
     currencyType_ = other.currencyType_;
     originalPrice_ = other.originalPrice_;
@@ -1118,33 +1116,6 @@ public sealed partial class MysteryMerchantGoodsInfo : pb::IMessage<MysteryMerch
     get { return itemCount_; }
     set {
       itemCount_ = value;
-    }
-  }
-
-  /// <summary>Field number for the "name" field.</summary>
-  public const int NameFieldNumber = 4;
-  private string name_ = "";
-  /// <summary>
-  /// 商品表有名字用商品表的,否则用物品表的;都没有则为空,客户端不许编造
-  /// </summary>
-  [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-  [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-  public string Name {
-    get { return name_; }
-    set {
-      name_ = pb::ProtoPreconditions.CheckNotNull(value, "value");
-    }
-  }
-
-  /// <summary>Field number for the "description" field.</summary>
-  public const int DescriptionFieldNumber = 5;
-  private string description_ = "";
-  [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-  [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-  public string Description {
-    get { return description_; }
-    set {
-      description_ = pb::ProtoPreconditions.CheckNotNull(value, "value");
     }
   }
 
@@ -1268,8 +1239,6 @@ public sealed partial class MysteryMerchantGoodsInfo : pb::IMessage<MysteryMerch
     if (GoodsId != other.GoodsId) return false;
     if (ItemConfigId != other.ItemConfigId) return false;
     if (ItemCount != other.ItemCount) return false;
-    if (Name != other.Name) return false;
-    if (Description != other.Description) return false;
     if (IconKey != other.IconKey) return false;
     if (CurrencyType != other.CurrencyType) return false;
     if (OriginalPrice != other.OriginalPrice) return false;
@@ -1287,8 +1256,6 @@ public sealed partial class MysteryMerchantGoodsInfo : pb::IMessage<MysteryMerch
     if (GoodsId != 0) hash ^= GoodsId.GetHashCode();
     if (ItemConfigId != 0) hash ^= ItemConfigId.GetHashCode();
     if (ItemCount != 0) hash ^= ItemCount.GetHashCode();
-    if (Name.Length != 0) hash ^= Name.GetHashCode();
-    if (Description.Length != 0) hash ^= Description.GetHashCode();
     if (IconKey.Length != 0) hash ^= IconKey.GetHashCode();
     if (CurrencyType != 0) hash ^= CurrencyType.GetHashCode();
     if (OriginalPrice != 0UL) hash ^= OriginalPrice.GetHashCode();
@@ -1325,14 +1292,6 @@ public sealed partial class MysteryMerchantGoodsInfo : pb::IMessage<MysteryMerch
     if (ItemCount != 0) {
       output.WriteRawTag(24);
       output.WriteUInt32(ItemCount);
-    }
-    if (Name.Length != 0) {
-      output.WriteRawTag(34);
-      output.WriteString(Name);
-    }
-    if (Description.Length != 0) {
-      output.WriteRawTag(42);
-      output.WriteString(Description);
     }
     if (IconKey.Length != 0) {
       output.WriteRawTag(50);
@@ -1384,14 +1343,6 @@ public sealed partial class MysteryMerchantGoodsInfo : pb::IMessage<MysteryMerch
       output.WriteRawTag(24);
       output.WriteUInt32(ItemCount);
     }
-    if (Name.Length != 0) {
-      output.WriteRawTag(34);
-      output.WriteString(Name);
-    }
-    if (Description.Length != 0) {
-      output.WriteRawTag(42);
-      output.WriteString(Description);
-    }
     if (IconKey.Length != 0) {
       output.WriteRawTag(50);
       output.WriteString(IconKey);
@@ -1439,12 +1390,6 @@ public sealed partial class MysteryMerchantGoodsInfo : pb::IMessage<MysteryMerch
     if (ItemCount != 0) {
       size += 1 + pb::CodedOutputStream.ComputeUInt32Size(ItemCount);
     }
-    if (Name.Length != 0) {
-      size += 1 + pb::CodedOutputStream.ComputeStringSize(Name);
-    }
-    if (Description.Length != 0) {
-      size += 1 + pb::CodedOutputStream.ComputeStringSize(Description);
-    }
     if (IconKey.Length != 0) {
       size += 1 + pb::CodedOutputStream.ComputeStringSize(IconKey);
     }
@@ -1486,12 +1431,6 @@ public sealed partial class MysteryMerchantGoodsInfo : pb::IMessage<MysteryMerch
     }
     if (other.ItemCount != 0) {
       ItemCount = other.ItemCount;
-    }
-    if (other.Name.Length != 0) {
-      Name = other.Name;
-    }
-    if (other.Description.Length != 0) {
-      Description = other.Description;
     }
     if (other.IconKey.Length != 0) {
       IconKey = other.IconKey;
@@ -1543,14 +1482,6 @@ public sealed partial class MysteryMerchantGoodsInfo : pb::IMessage<MysteryMerch
         }
         case 24: {
           ItemCount = input.ReadUInt32();
-          break;
-        }
-        case 34: {
-          Name = input.ReadString();
-          break;
-        }
-        case 42: {
-          Description = input.ReadString();
           break;
         }
         case 50: {
@@ -1610,14 +1541,6 @@ public sealed partial class MysteryMerchantGoodsInfo : pb::IMessage<MysteryMerch
         }
         case 24: {
           ItemCount = input.ReadUInt32();
-          break;
-        }
-        case 34: {
-          Name = input.ReadString();
-          break;
-        }
-        case 42: {
-          Description = input.ReadString();
           break;
         }
         case 50: {

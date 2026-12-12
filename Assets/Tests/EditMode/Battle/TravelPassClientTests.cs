@@ -8,6 +8,7 @@ using MmorpgClient.Game.Tournament;
 using MmorpgClient.Game.TravelPass;
 using MmorpgClient.Net;
 using MmorpgClient.Net.Generated;
+using MmorpgClient.Table;
 using MmorpgClient.UI.Ugui.Tournament;
 using NUnit.Framework;
 using TMPro;
@@ -18,6 +19,12 @@ namespace MmorpgClient.Tests.EditMode.Battle
 {
     public sealed class TravelPassClientTests
     {
+        // 服务端只发配置表行 ID；测试要的展示文字写进客户端配置表，每个用例结束还原。
+        private static readonly TableRowOverlay TableText = new TableRowOverlay();
+
+        [TearDown]
+        public void RestoreTableText() => TableText.Restore();
+
         private sealed class FakeTransport : IBattleTransport
         {
             public ulong PlayerId { get; set; } = 9101;
@@ -60,6 +67,10 @@ namespace MmorpgClient.Tests.EditMode.Battle
             bool free1Claimed = false,
             bool prem1Claimed = false)
         {
+            TableText.Add(
+                new TravelPassSeasonTable { Id = 202601, Name = "青云游历手记 · 第一期" },
+                new ItemTable { Id = 3405, Name = "定星保底符" },
+                new TravelPassTierTable { Id = 20260101, PremiumCosmeticName = "青云游历头像框" });
             var snap = new global::TravelPassSnapshot
             {
                 Available = true,
@@ -67,7 +78,6 @@ namespace MmorpgClient.Tests.EditMode.Battle
                 PassRevision = 1,
                 PassId = 202601,
                 ConfigRevision = 1,
-                Name = "青云游历手记 · 第一期",
                 OpenForProgress = true,
                 OpenForUnlock = true,
                 ProgressPoints = points,
@@ -95,9 +105,7 @@ namespace MmorpgClient.Tests.EditMode.Battle
                 FreeCanClaim = points >= 30 && !free1Claimed,
                 PremiumItemId = 3405,
                 PremiumItemCount = 1,
-                PremiumItemName = "定星保底符",
                 PremiumCosmeticKey = "frame_travel_qingyun_s1",
-                PremiumCosmeticName = "青云游历头像框",
                 PremiumClaimed = prem1Claimed,
                 PremiumCanClaim = unlocked && points >= 30 && !prem1Claimed,
             });
@@ -526,7 +534,6 @@ namespace MmorpgClient.Tests.EditMode.Battle
                     CurrentSeason = new TournamentSeasonView
                     {
                         SeasonId = 2u,
-                        SeasonName = "第二赛季",
                         Stage = TournamentStage.Knockout,
                         Enabled = true,
                         BattleTeamSize = 3u,
@@ -621,11 +628,11 @@ namespace MmorpgClient.Tests.EditMode.Battle
             object conn = new object();
             float now = 10f;
             var snap2 = SampleSnapshot(points: 30, unlocked: false);
+            TableText.Add(new TravelPassSeasonTable { Id = 202602, Name = "山海游历手记 · 第二期" });
             snap2.PassId = 202602;
             snap2.ActivePassId = 202602;
-            snap2.Name = "山海游历手记 · 第二期";
-            snap2.Bookshelf.Add(new global::TravelPassCatalogEntry { PassId = 202601, Name = "第一期", ClaimableCount = 2 });
-            snap2.Bookshelf.Add(new global::TravelPassCatalogEntry { PassId = 202602, Name = "第二期", ClaimableCount = 1, IsActive = true });
+            snap2.Bookshelf.Add(new global::TravelPassCatalogEntry { PassId = 202601, ClaimableCount = 2 });
+            snap2.Bookshelf.Add(new global::TravelPassCatalogEntry { PassId = 202602, ClaimableCount = 1, IsActive = true });
 
             net.Responder = (msgId, req) =>
             {

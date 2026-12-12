@@ -112,7 +112,7 @@ namespace MmorpgClient.UI.Ugui.Battle
             }
             catch (Exception e)
             {
-                Debug.LogWarning($"[BattleStage] PetOwnerResolver 异常 actor={actor.ActorId}:{e.Message}");
+                Debug.LogWarning($"[BattleStage] PetOwnerResolver threw actor={actor.ActorId}: {e.Message}");
                 return 0UL;
             }
         }

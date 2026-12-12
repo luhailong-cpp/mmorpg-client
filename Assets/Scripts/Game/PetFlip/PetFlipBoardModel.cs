@@ -44,7 +44,7 @@ namespace MmorpgClient.Game.PetFlip
             PetFlipDifficulty difficulty = PetFlipDifficulty.Relaxed12)
         {
             if (year < 1 || month < 1 || month > 12 || day < 1 || day > 31)
-                throw new ArgumentOutOfRangeException(nameof(day), "日期参数超出合法范围。");
+                throw new ArgumentOutOfRangeException(nameof(day), "Date arguments are out of range.");
 
             uint hash = 2166136261u;
             unchecked
@@ -73,7 +73,7 @@ namespace MmorpgClient.Game.PetFlip
             if (deck.Count != expectedCards)
             {
                 throw new ArgumentException(
-                    $"难度 {difficulty} 的牌组必须恰好包含 {expectedCards} 张牌，当前为 {deck.Count} 张。",
+                    $"Deck for difficulty {difficulty} must contain exactly {expectedCards} cards; actual={deck.Count}.",
                     nameof(deck));
             }
 
@@ -84,7 +84,7 @@ namespace MmorpgClient.Game.PetFlip
                 if (index < 0 || index >= expectedPairs)
                 {
                     throw new ArgumentException(
-                        $"槽位 {i} 存在超出难度 {difficulty} 范围的图案枚举值：{deck[i]}。",
+                        $"Slot {i} holds a pattern outside difficulty {difficulty}: {deck[i]}.",
                         nameof(deck));
                 }
 
@@ -96,7 +96,7 @@ namespace MmorpgClient.Game.PetFlip
                 if (counts[p] != 2)
                 {
                     throw new ArgumentException(
-                        $"图案 {(SpiritPetCardPattern)p} 必须恰好出现 2 张，当前为 {counts[p]} 张。",
+                        $"Pattern {(SpiritPetCardPattern)p} must appear exactly twice; actual={counts[p]}.",
                         nameof(deck));
                 }
             }

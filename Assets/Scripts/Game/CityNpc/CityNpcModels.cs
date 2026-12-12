@@ -625,7 +625,7 @@ namespace MmorpgClient.Game.CityNpc
         private static readonly UiLocalizationCache<IReadOnlyList<CityNpcErrandDefinition>> __ErrandsLocCache = new UiLocalizationCache<IReadOnlyList<CityNpcErrandDefinition>>(() => new[]
         {
             new CityNpcErrandDefinition(
-                "errand_bajing_ink", UiText.Get(UiTextIds.GAME_CITYNPC_0200), 2u, UiText.Get(UiTextIds.GAME_GUILD_0251),
+                "errand_canglan_ink", UiText.Get(UiTextIds.GAME_CITYNPC_0200), 6u, UiText.Get(UiTextIds.GAME_GUILD_0251),
                 UiText.Get(UiTextIds.GAME_CITYNPC_0201),
                 UiText.Get(UiTextIds.GAME_CITYNPC_0202)),
             new CityNpcErrandDefinition(
@@ -691,7 +691,7 @@ namespace MmorpgClient.Game.CityNpc
         public static string ResolveMapDisplayName(uint sceneConfigId) => sceneConfigId switch
         {
             1u => UiText.Get(UiTextIds.GAME_CITYNPC_0222),
-            2u => UiText.Get(UiTextIds.GAME_GUILD_0251),
+            6u => UiText.Get(UiTextIds.GAME_GUILD_0251),
             3u => UiText.Get(UiTextIds.GAME_GUILD_0252),
             4u => UiText.Get(UiTextIds.GAME_GUILD_0253),
             _ => UiText.Get(UiTextIds.GAME_CITYNPC_0223)

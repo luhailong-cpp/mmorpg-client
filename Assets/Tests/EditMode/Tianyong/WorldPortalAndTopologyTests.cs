@@ -28,14 +28,14 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
         }
 
         [Test]
-        public void RealCatalog_49Maps_PassAllGraphWalkmaskAndTarjanSccChecks()
+        public void RealCatalog_48Maps_PassAllGraphWalkmaskAndTarjanSccChecks()
         {
             var graph = WorldPortalCatalog.Graph;
             Assert.That(graph, Is.Not.Null);
             Assert.That(graph.Regions.Count, Is.EqualTo(7), "新世界地图应包含全部 7 大地理模块");
 
             var catalogIds = CurrentMapCatalog.All.Select(m => m.SceneConfigId).ToArray();
-            Assert.That(catalogIds.Length, Is.GreaterThanOrEqualTo(49));
+            Assert.That(catalogIds.Length, Is.GreaterThanOrEqualTo(48));
 
             // 7 大地理模块应无遗漏、无重复地覆盖全部已接入地图
             var covered = new HashSet<uint>();
@@ -119,7 +119,7 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
             Assert.That(fast.HopCount, Is.EqualTo(2));
             Assert.That(fast.Steps[0].ToSceneId, Is.EqualTo(3u), "Dijkstra 应避开 600m 长步行中转图而选择总耗时更短路线");
 
-            // 真实 49 图跨图规划：归元城(1) -> 轩辕坟三层(22) 与 山顶雪区(18000)
+            // 真实 48 图跨图规划：归元城(1) -> 轩辕坟三层(22) 与 山顶雪区(18000)
             var realGraph = WorldPortalCatalog.Graph;
             var toTomb3 = CrossMapRoutePlanner.PlanMinHops(realGraph, 1u, 22u);
             Assert.That(toTomb3.Reachable, Is.True);
@@ -244,7 +244,7 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
                         seenSubMaps.Add(sid);
                     }
                 }
-                Assert.That(seenSubMaps.Count, Is.EqualTo(49), "7 个模块点击展开应覆盖全部 49 张小地图");
+                Assert.That(seenSubMaps.Count, Is.EqualTo(48), "7 个模块点击展开应覆盖全部 48 张小地图");
 
                 // 点击模块内小地图直接进入目标图
                 uint directScene = 0u;
@@ -268,6 +268,45 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
             {
                 UnityEngine.Object.DestroyImmediate(root);
             }
+        }
+
+        [Test]
+        public void DouyinTransitionCurve_ContinuousHandoff_BellBlur_AndPredictivePrewarm()
+        {
+            // 等待期微推进 -> 落地无缝承接，验证零跳变连续性与收尾严格归位
+            var waitEnd = DouyinTransitionCurveModel.EvaluateWaitingDrift(0.35f, DouyinTransitionStyle.DirectionalFlow);
+            Assert.That(waitEnd.SlideAmount, Is.GreaterThan(0f).And.LessThan(0.1f));
+            Assert.That(waitEnd.OutgoingZoomScale, Is.GreaterThan(1f).And.LessThan(1.04f));
+
+            var start = DouyinTransitionCurveModel.EvaluateMorph(
+                0f, DouyinTransitionStyle.DirectionalFlow, waitEnd.SlideAmount, waitEnd.OutgoingZoomScale);
+            var mid = DouyinTransitionCurveModel.EvaluateMorph(
+                0.5f, DouyinTransitionStyle.DirectionalFlow, waitEnd.SlideAmount, waitEnd.OutgoingZoomScale);
+            var end = DouyinTransitionCurveModel.EvaluateMorph(
+                1f, DouyinTransitionStyle.DirectionalFlow, waitEnd.SlideAmount, waitEnd.OutgoingZoomScale);
+
+            Assert.That(start.SlideAmount, Is.EqualTo(waitEnd.SlideAmount).Within(1e-5f), "等待期切入主过渡应零跳变");
+            Assert.That(start.OutgoingZoomScale, Is.EqualTo(waitEnd.OutgoingZoomScale).Within(1e-5f));
+            Assert.That(start.MotionBlurStrength, Is.EqualTo(0f).Within(1e-5f));
+            Assert.That(mid.MotionBlurStrength, Is.GreaterThan(0.6f), "中段速度钟形曲线应驱动显著动态模糊");
+            Assert.That(end.MotionBlurStrength, Is.EqualTo(0f).Within(1e-5f), "收尾动态模糊必须严格归零");
+            Assert.That(end.SlideAmount, Is.EqualTo(1f).Within(1e-5f));
+            Assert.That(end.IncomingCameraGlideRemaining, Is.EqualTo(0f).Within(1e-5f), "收尾镜头惯性必须归零回 1:1 线性跟镜");
+            Assert.That(end.IncomingCameraZoomBoost, Is.EqualTo(0f).Within(1e-5f));
+
+            // 风格分派：陆路/渡口用方向流转，地宫/云坛用中心推镜穿越
+            Assert.That(DouyinTransitionCurveModel.ResolveStyleForPortalKind(1), Is.EqualTo(DouyinTransitionStyle.DirectionalFlow));
+            Assert.That(DouyinTransitionCurveModel.ResolveStyleForPortalKind(3), Is.EqualTo(DouyinTransitionStyle.RadialZoomThrough));
+
+            // 速度方向预测预热：玩家在 (0,0) 向东高速奔跑，提前 25m 预测东门(101)而非同距身后的西门(102)
+            var eastPortal = MakeEdge(101, 201, 1, 14, 25, 0, 5, 0, prefetchRadius: 15f);
+            var westPortal = MakeEdge(102, 202, 1, 40140, -25, 0, 5, 0, prefetchRadius: 15f);
+            uint predictedEast = DouyinTransitionCurveModel.EvaluatePredictivePrewarm(
+                0, 0, 9.0, 0.0, new[] { eastPortal, westPortal });
+            uint predictedWest = DouyinTransitionCurveModel.EvaluatePredictivePrewarm(
+                0, 0, -9.0, 0.0, new[] { eastPortal, westPortal });
+            Assert.That(predictedEast, Is.EqualTo(101u), "向东跑动应提前 25m 预测预热东门目标图");
+            Assert.That(predictedWest, Is.EqualTo(102u), "向西跑动应提前 25m 预测预热西门目标图");
         }
 
         private static WorldPortalEdge MakeEdge(

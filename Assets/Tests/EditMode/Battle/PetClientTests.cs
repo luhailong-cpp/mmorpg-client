@@ -5,6 +5,7 @@ using MmorpgClient.Game.Guild;
 using MmorpgClient.Game.Pet;
 using MmorpgClient.Net;
 using NUnit.Framework;
+using MmorpgClient.Table;
 
 namespace MmorpgClient.Tests.EditMode.Battle
 {
@@ -17,6 +18,12 @@ namespace MmorpgClient.Tests.EditMode.Battle
     /// </summary>
     public sealed class PetClientTests
     {
+        // 服务端只发配置表行 ID；测试要的展示文字写进客户端配置表，每个用例结束还原。
+        private static readonly TableRowOverlay TableText = new TableRowOverlay();
+
+        [TearDown]
+        public void RestoreTableText() => TableText.Restore();
+
         private FakeBattleTransport _net;
         private PetClient _client;
 
@@ -44,11 +51,11 @@ namespace MmorpgClient.Tests.EditMode.Battle
                 Growth = 10500,
                 IsActive = activePetId == PetA,
             };
-            pet.Dimensions.Add(new PetDimensionInfo
+            pet.Dimensions.Add(TableText.Describe(new PetDimensionInfo
             {
-                DimensionId = 401, PoolId = 4, Name = "体质", Desc = "体质:提高宝宝气血上限和防御。",
+                DimensionId = 401, PoolId = 4,
                 Allocated = allocated, Value = 10 + allocated, Aptitude = 11000,
-            });
+            }, new AttributeDimensionTable { Id = 401, Name = "体质", Desc = "体质:提高宝宝气血上限和防御。" }));
             pet.Derived = new PetDerivedInfo { MaxHealth = 400, Health = 400, Defense = 12 };
             list.Pets.Add(pet);
             return list;
@@ -72,7 +79,7 @@ namespace MmorpgClient.Tests.EditMode.Battle
             _net.PushNotify(MessageIds.NotifyPetListChanged, new PetListChangedS2C { Pets = MakeList() });
             _client.RequestShop();
             var response = new GetPetShopResponse { Gold = gold, NextPurchaseSequence = sequence };
-            response.Offers.Add(new PetShopOffer { PetTableId = 6, Name = "绛铃", PriceGold = price });
+            response.Offers.Add(TableText.Describe(new PetShopOffer { PetTableId = 6, PriceGold = price }, new PetTable { Id = 6, Name = "绛铃" }));
             _net.CallsOf(MessageIds.GetPetShop).Last().Respond(response);
         }
 

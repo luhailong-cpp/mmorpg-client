@@ -25,91 +25,90 @@ public static partial class PlayerTrialJournalReflection {
           "CiZwcm90by9zY2VuZS9wbGF5ZXJfdHJpYWxfam91cm5hbC5wcm90bxobcHJv",
           "dG8vZGIvcHJvdG9fb3B0aW9uLnByb3RvGhtwcm90by9jb21tb24vYmFzZS90",
           "aXAucHJvdG8aNnByb3RvL2NvbW1vbi9jb21wb25lbnQvcGxheWVyX3RyaWFs",
-          "X2pvdXJuYWxfY29tcC5wcm90byKaAQoUVHJpYWxKb3VybmFsU2VhbFZpZXcS",
+          "X2pvdXJuYWxfY29tcC5wcm90byKWAQoUVHJpYWxKb3VybmFsU2VhbFZpZXcS",
           "DwoHc2VhbF9pZBgBIAEoDRIWCg5zZWFsX3Nsb3Rfa2luZBgCIAEoDRIWCg5j",
           "b25kaXRpb25fdHlwZRgDIAEoDRIXCg9jb25kaXRpb25fcGFyYW0YBCABKA0S",
-          "DQoFdGl0bGUYBSABKAkSDAoEZGVzYxgGIAEoCRILCgNsaXQYByABKAgiyAUK",
-          "FVRyaWFsSm91cm5hbEVudHJ5VmlldxIQCghlbnRyeV9pZBgBIAEoDRISCgpj",
-          "aGFwdGVyX2lkGAIgASgNEhEKCXNlYXNvbl9pZBgDIAEoDRITCgtzb3VyY2Vf",
-          "a2luZBgEIAEoDRISCgpkaWZmaWN1bHR5GAUgASgNEhMKC3ZhcmlhbnRfa2V5",
-          "GAYgASgJEhQKDHJ1bGVfdmVyc2lvbhgHIAEoDRIZChFydWxlX3ZlcnNpb25f",
-          "bmFtZRgIIAEoCRISCgpzb3J0X29yZGVyGAkgASgNEhQKDGRpc3BsYXlfbmFt",
-          "ZRgKIAEoCRIQCghpY29uX2tleRgLIAEoCRIMCgRkZXNjGAwgASgJEiQKBXNl",
-          "YWxzGA0gAygLMhUuVHJpYWxKb3VybmFsU2VhbFZpZXcSFgoObGl0X3NlYWxf",
-          "Y291bnQYDiABKA0SGAoQdG90YWxfc2VhbF9jb3VudBgPIAEoDRIVCg1zb2xv",
-          "X3JlY29yZGVkGBAgASgIEioKCXNvbG9fYmVzdBgRIAEoCzIXLlRyaWFsSm91",
-          "cm5hbFNvbG9SZWNvcmQSFQoNY29vcF9yZWNvcmRlZBgSIAEoCBIqCgljb29w",
-          "X2Jlc3QYEyABKAsyFy5UcmlhbEpvdXJuYWxDb29wUmVjb3JkEh4KFmhhc19s",
-          "ZWdhY3lfcmVjb3JkX29ubHkYFCABKAgSEQoJY2FuX2VudGVyGBUgASgIEhwK",
-          "FGVudGVyX2Jsb2NrZWRfcmVhc29uGBYgASgJEhMKC2p1bXBfdGFyZ2V0GBcg",
-          "ASgJEhUKDXZvd19zdXBwb3J0ZWQYGCABKAgSFQoNYmVzdF92b3dfbWFzaxgZ",
-          "IAEoDRIWCg5iZXN0X3Zvd19jb3VudBgaIAEoDRIXCg9iZXN0X3Zvd19yb3Vu",
-          "ZHMYGyABKA0SGgoSYmVzdF92b3dfYmF0dGxlX2lkGBwgASgEIrEBChdUcmlh",
-          "bEpvdXJuYWxDaGFwdGVyVmlldxISCgpjaGFwdGVyX2lkGAEgASgNEhEKCXNl",
-          "YXNvbl9pZBgCIAEoDRIUCgxjaGFwdGVyX25hbWUYAyABKAkSFgoObGl0X3Nl",
-          "YWxfY291bnQYBCABKA0SGAoQdG90YWxfc2VhbF9jb3VudBgFIAEoDRInCgdl",
-          "bnRyaWVzGAYgAygLMhYuVHJpYWxKb3VybmFsRW50cnlWaWV3IscEChlUcmlh",
-          "bEpvdXJuYWxNaWxlc3RvbmVWaWV3EhQKDG1pbGVzdG9uZV9pZBgBIAEoDRIY",
-          "ChBzY29wZV9jaGFwdGVyX2lkGAIgASgNEhEKCXNlYXNvbl9pZBgDIAEoDRIW",
-          "Cg5yZXF1aXJlZF9zZWFscxgEIAEoDRIVCg1jdXJyZW50X3NlYWxzGAUgASgN",
-          "Eg0KBXRpdGxlGAYgASgJEgwKBGRlc2MYByABKAkSGAoQYm91bmRfc2FuZF9j",
-          "b3VudBgIIAEoDRIkChxib3VuZF9hcnRpZmFjdF92b3VjaGVyX2NvdW50GAkg",
-          "ASgNEhEKCWJhZGdlX2tleRgKIAEoCRISCgpiYWRnZV9uYW1lGAsgASgJEhYK",
-          "DmNvbW1lbnRhcnlfa2V5GAwgASgJEhgKEGNvbW1lbnRhcnlfdGl0bGUYDSAB",
-          "KAkSFwoPY29tbWVudGFyeV9ib2R5GA4gASgJEhsKE2dyYW50X2FwcGVhcmFu",
-          "Y2VfaWQYDyABKAkSHQoVZ3JhbnRfYXBwZWFyYW5jZV9uYW1lGBAgASgJEg8K",
-          "B3JlYWNoZWQYESABKAgSDwoHY2xhaW1lZBgSIAEoCBIRCgljbGFpbWFibGUY",
-          "EyABKAgSHQoVZ3JhbnRfcGV0X2Nvc21ldGljX2lkGBQgASgNEh8KF2dyYW50",
-          "X3BldF9jb3NtZXRpY19uYW1lGBUgASgJEhoKEmdyYW50X3NraWxsX3ZmeF9p",
-          "ZBgWIAEoDRIcChRncmFudF9za2lsbF92ZnhfbmFtZRgXIAEoCSKdAQodVHJp",
-          "YWxSZWRlZW1hYmxlQXJ0aWZhY3RPcHRpb24SFgoOaXRlbV9jb25maWdfaWQY",
-          "ASABKA0SGgoSYXJ0aWZhY3RfZWZmZWN0X2lkGAIgASgNEgwKBG5hbWUYAyAB",
-          "KAkSEwoLZGVzY3JpcHRpb24YBCABKAkSEAoIaWNvbl9rZXkYBSABKAkSEwoL",
-          "b3duZWRfY291bnQYBiABKA0i3wMKFFRyaWFsSm91cm5hbFNuYXBzaG90EhEK",
-          "CWF2YWlsYWJsZRgBIAEoCBIaChJ1bmF2YWlsYWJsZV9yZWFzb24YAiABKAkS",
-          "FgoOc3RhdGVfcmV2aXNpb24YAyABKAQSFQoNc2VydmVyX25vd19tcxgEIAEo",
-          "BBIhChl0b3RhbF9wZXJtYW5lbnRfbGl0X3NlYWxzGAUgASgNEh0KFXRvdGFs",
-          "X3Blcm1hbmVudF9zZWFscxgGIAEoDRIXCg92b3VjaGVyX2JhbGFuY2UYByAB",
-          "KAQSGgoSYm91bmRfc2FuZF9iYWxhbmNlGAggASgEEhMKC2Nhbl9vcGVyYXRl",
-          "GAkgASgIEiEKGWFjdGlvbl91bmF2YWlsYWJsZV9yZWFzb24YCiABKAkSKgoI",
-          "Y2hhcHRlcnMYCyADKAsyGC5UcmlhbEpvdXJuYWxDaGFwdGVyVmlldxIuCgpt",
-          "aWxlc3RvbmVzGAwgAygLMhouVHJpYWxKb3VybmFsTWlsZXN0b25lVmlldxI8",
-          "ChRyZWRlZW1hYmxlX2FydGlmYWN0cxgNIAMoCzIeLlRyaWFsUmVkZWVtYWJs",
-          "ZUFydGlmYWN0T3B0aW9uEiAKGGhhcmRfYm9zc190cmlhbF91bmxvY2tlZBgO",
-          "IAEoCCIYChZHZXRUcmlhbEpvdXJuYWxSZXF1ZXN0ImoKF0dldFRyaWFsSm91",
-          "cm5hbFJlc3BvbnNlEiYKDWVycm9yX21lc3NhZ2UYASABKAsyDy5UaXBJbmZv",
-          "TWVzc2FnZRInCghzbmFwc2hvdBgCIAEoCzIVLlRyaWFsSm91cm5hbFNuYXBz",
-          "aG90IlQKIUNsYWltVHJpYWxKb3VybmFsTWlsZXN0b25lUmVxdWVzdBIZChFj",
-          "bGllbnRfcmVxdWVzdF9pZBgBIAEoBBIUCgxtaWxlc3RvbmVfaWQYAiABKA0i",
-          "oAIKIkNsYWltVHJpYWxKb3VybmFsTWlsZXN0b25lUmVzcG9uc2USJgoNZXJy",
-          "b3JfbWVzc2FnZRgBIAEoCzIPLlRpcEluZm9NZXNzYWdlEicKCHNuYXBzaG90",
-          "GAIgASgLMhUuVHJpYWxKb3VybmFsU25hcHNob3QSEAoIcmVwbGF5ZWQYAyAB",
-          "KAgSGgoSZ3JhbnRlZF9zYW5kX2NvdW50GAQgASgNEh0KFWdyYW50ZWRfdm91",
-          "Y2hlcl9jb3VudBgFIAEoDRIdChVncmFudGVkX2FwcGVhcmFuY2VfaWQYBiAB",
-          "KAkSHwoXZ3JhbnRlZF9wZXRfY29zbWV0aWNfaWQYByABKA0SHAoUZ3JhbnRl",
-          "ZF9za2lsbF92ZnhfaWQYCCABKA0iXwohUmVkZWVtQm91bmRBcnRpZmFjdFZv",
-          "dWNoZXJSZXF1ZXN0EhkKEWNsaWVudF9yZXF1ZXN0X2lkGAEgASgEEh8KF2Fy",
-          "dGlmYWN0X2l0ZW1fY29uZmlnX2lkGAIgASgNIsEBCiJSZWRlZW1Cb3VuZEFy",
-          "dGlmYWN0Vm91Y2hlclJlc3BvbnNlEiYKDWVycm9yX21lc3NhZ2UYASABKAsy",
-          "Dy5UaXBJbmZvTWVzc2FnZRInCghzbmFwc2hvdBgCIAEoCzIVLlRyaWFsSm91",
-          "cm5hbFNuYXBzaG90EhAKCHJlcGxheWVkGAMgASgIEhcKD2NyZWF0ZWRfaXRl",
-          "bV9pZBgEIAEoBBIfChdhcnRpZmFjdF9pdGVtX2NvbmZpZ19pZBgFIAEoDTK/",
-          "AgodU2NlbmVUcmlhbEpvdXJuYWxDbGllbnRQbGF5ZXISRAoPR2V0VHJpYWxK",
-          "b3VybmFsEhcuR2V0VHJpYWxKb3VybmFsUmVxdWVzdBoYLkdldFRyaWFsSm91",
-          "cm5hbFJlc3BvbnNlEmUKGkNsYWltVHJpYWxKb3VybmFsTWlsZXN0b25lEiIu",
-          "Q2xhaW1UcmlhbEpvdXJuYWxNaWxlc3RvbmVSZXF1ZXN0GiMuQ2xhaW1Ucmlh",
-          "bEpvdXJuYWxNaWxlc3RvbmVSZXNwb25zZRJlChpSZWRlZW1Cb3VuZEFydGlm",
-          "YWN0Vm91Y2hlchIiLlJlZGVlbUJvdW5kQXJ0aWZhY3RWb3VjaGVyUmVxdWVz",
-          "dBojLlJlZGVlbUJvdW5kQXJ0aWZhY3RWb3VjaGVyUmVzcG9uc2UaCoCowwEB",
-          "iKjDAQFCDloFc2NlbmWAAQGY1GEDYgZwcm90bzM="));
+          "CwoDbGl0GAcgASgISgQIBRAGSgQIBhAHUgV0aXRsZVIEZGVzYyLCBQoVVHJp",
+          "YWxKb3VybmFsRW50cnlWaWV3EhAKCGVudHJ5X2lkGAEgASgNEhIKCmNoYXB0",
+          "ZXJfaWQYAiABKA0SEQoJc2Vhc29uX2lkGAMgASgNEhMKC3NvdXJjZV9raW5k",
+          "GAQgASgNEhIKCmRpZmZpY3VsdHkYBSABKA0SEwoLdmFyaWFudF9rZXkYBiAB",
+          "KAkSFAoMcnVsZV92ZXJzaW9uGAcgASgNEhIKCnNvcnRfb3JkZXIYCSABKA0S",
+          "EAoIaWNvbl9rZXkYCyABKAkSJAoFc2VhbHMYDSADKAsyFS5UcmlhbEpvdXJu",
+          "YWxTZWFsVmlldxIWCg5saXRfc2VhbF9jb3VudBgOIAEoDRIYChB0b3RhbF9z",
+          "ZWFsX2NvdW50GA8gASgNEhUKDXNvbG9fcmVjb3JkZWQYECABKAgSKgoJc29s",
+          "b19iZXN0GBEgASgLMhcuVHJpYWxKb3VybmFsU29sb1JlY29yZBIVCg1jb29w",
+          "X3JlY29yZGVkGBIgASgIEioKCWNvb3BfYmVzdBgTIAEoCzIXLlRyaWFsSm91",
+          "cm5hbENvb3BSZWNvcmQSHgoWaGFzX2xlZ2FjeV9yZWNvcmRfb25seRgUIAEo",
+          "CBIRCgljYW5fZW50ZXIYFSABKAgSHAoUZW50ZXJfYmxvY2tlZF9yZWFzb24Y",
+          "FiABKAkSEwoLanVtcF90YXJnZXQYFyABKAkSFQoNdm93X3N1cHBvcnRlZBgY",
+          "IAEoCBIVCg1iZXN0X3Zvd19tYXNrGBkgASgNEhYKDmJlc3Rfdm93X2NvdW50",
+          "GBogASgNEhcKD2Jlc3Rfdm93X3JvdW5kcxgbIAEoDRIaChJiZXN0X3Zvd19i",
+          "YXR0bGVfaWQYHCABKARKBAgIEAlKBAgKEAtKBAgMEA1SEXJ1bGVfdmVyc2lv",
+          "bl9uYW1lUgxkaXNwbGF5X25hbWVSBGRlc2MirwEKF1RyaWFsSm91cm5hbENo",
+          "YXB0ZXJWaWV3EhIKCmNoYXB0ZXJfaWQYASABKA0SEQoJc2Vhc29uX2lkGAIg",
+          "ASgNEhYKDmxpdF9zZWFsX2NvdW50GAQgASgNEhgKEHRvdGFsX3NlYWxfY291",
+          "bnQYBSABKA0SJwoHZW50cmllcxgGIAMoCzIWLlRyaWFsSm91cm5hbEVudHJ5",
+          "Vmlld0oECAMQBFIMY2hhcHRlcl9uYW1lIrcEChlUcmlhbEpvdXJuYWxNaWxl",
+          "c3RvbmVWaWV3EhQKDG1pbGVzdG9uZV9pZBgBIAEoDRIYChBzY29wZV9jaGFw",
+          "dGVyX2lkGAIgASgNEhEKCXNlYXNvbl9pZBgDIAEoDRIWCg5yZXF1aXJlZF9z",
+          "ZWFscxgEIAEoDRIVCg1jdXJyZW50X3NlYWxzGAUgASgNEhgKEGJvdW5kX3Nh",
+          "bmRfY291bnQYCCABKA0SJAocYm91bmRfYXJ0aWZhY3Rfdm91Y2hlcl9jb3Vu",
+          "dBgJIAEoDRIRCgliYWRnZV9rZXkYCiABKAkSFgoOY29tbWVudGFyeV9rZXkY",
+          "DCABKAkSGwoTZ3JhbnRfYXBwZWFyYW5jZV9pZBgPIAEoCRIPCgdyZWFjaGVk",
+          "GBEgASgIEg8KB2NsYWltZWQYEiABKAgSEQoJY2xhaW1hYmxlGBMgASgIEh0K",
+          "FWdyYW50X3BldF9jb3NtZXRpY19pZBgUIAEoDRIaChJncmFudF9za2lsbF92",
+          "ZnhfaWQYFiABKA1KBAgGEAdKBAgHEAhKBAgLEAxKBAgNEA5KBAgOEA9KBAgQ",
+          "EBFKBAgVEBZKBAgXEBhSBXRpdGxlUgRkZXNjUgpiYWRnZV9uYW1lUhBjb21t",
+          "ZW50YXJ5X3RpdGxlUg9jb21tZW50YXJ5X2JvZHlSFWdyYW50X2FwcGVhcmFu",
+          "Y2VfbmFtZVIXZ3JhbnRfcGV0X2Nvc21ldGljX25hbWVSFGdyYW50X3NraWxs",
+          "X3ZmeF9uYW1lIpkBCh1UcmlhbFJlZGVlbWFibGVBcnRpZmFjdE9wdGlvbhIW",
+          "Cg5pdGVtX2NvbmZpZ19pZBgBIAEoDRIaChJhcnRpZmFjdF9lZmZlY3RfaWQY",
+          "AiABKA0SEAoIaWNvbl9rZXkYBSABKAkSEwoLb3duZWRfY291bnQYBiABKA1K",
+          "BAgDEARKBAgEEAVSBG5hbWVSC2Rlc2NyaXB0aW9uIt8DChRUcmlhbEpvdXJu",
+          "YWxTbmFwc2hvdBIRCglhdmFpbGFibGUYASABKAgSGgoSdW5hdmFpbGFibGVf",
+          "cmVhc29uGAIgASgJEhYKDnN0YXRlX3JldmlzaW9uGAMgASgEEhUKDXNlcnZl",
+          "cl9ub3dfbXMYBCABKAQSIQoZdG90YWxfcGVybWFuZW50X2xpdF9zZWFscxgF",
+          "IAEoDRIdChV0b3RhbF9wZXJtYW5lbnRfc2VhbHMYBiABKA0SFwoPdm91Y2hl",
+          "cl9iYWxhbmNlGAcgASgEEhoKEmJvdW5kX3NhbmRfYmFsYW5jZRgIIAEoBBIT",
+          "CgtjYW5fb3BlcmF0ZRgJIAEoCBIhChlhY3Rpb25fdW5hdmFpbGFibGVfcmVh",
+          "c29uGAogASgJEioKCGNoYXB0ZXJzGAsgAygLMhguVHJpYWxKb3VybmFsQ2hh",
+          "cHRlclZpZXcSLgoKbWlsZXN0b25lcxgMIAMoCzIaLlRyaWFsSm91cm5hbE1p",
+          "bGVzdG9uZVZpZXcSPAoUcmVkZWVtYWJsZV9hcnRpZmFjdHMYDSADKAsyHi5U",
+          "cmlhbFJlZGVlbWFibGVBcnRpZmFjdE9wdGlvbhIgChhoYXJkX2Jvc3NfdHJp",
+          "YWxfdW5sb2NrZWQYDiABKAgiGAoWR2V0VHJpYWxKb3VybmFsUmVxdWVzdCJq",
+          "ChdHZXRUcmlhbEpvdXJuYWxSZXNwb25zZRImCg1lcnJvcl9tZXNzYWdlGAEg",
+          "ASgLMg8uVGlwSW5mb01lc3NhZ2USJwoIc25hcHNob3QYAiABKAsyFS5Ucmlh",
+          "bEpvdXJuYWxTbmFwc2hvdCJUCiFDbGFpbVRyaWFsSm91cm5hbE1pbGVzdG9u",
+          "ZVJlcXVlc3QSGQoRY2xpZW50X3JlcXVlc3RfaWQYASABKAQSFAoMbWlsZXN0",
+          "b25lX2lkGAIgASgNIqACCiJDbGFpbVRyaWFsSm91cm5hbE1pbGVzdG9uZVJl",
+          "c3BvbnNlEiYKDWVycm9yX21lc3NhZ2UYASABKAsyDy5UaXBJbmZvTWVzc2Fn",
+          "ZRInCghzbmFwc2hvdBgCIAEoCzIVLlRyaWFsSm91cm5hbFNuYXBzaG90EhAK",
+          "CHJlcGxheWVkGAMgASgIEhoKEmdyYW50ZWRfc2FuZF9jb3VudBgEIAEoDRId",
+          "ChVncmFudGVkX3ZvdWNoZXJfY291bnQYBSABKA0SHQoVZ3JhbnRlZF9hcHBl",
+          "YXJhbmNlX2lkGAYgASgJEh8KF2dyYW50ZWRfcGV0X2Nvc21ldGljX2lkGAcg",
+          "ASgNEhwKFGdyYW50ZWRfc2tpbGxfdmZ4X2lkGAggASgNIl8KIVJlZGVlbUJv",
+          "dW5kQXJ0aWZhY3RWb3VjaGVyUmVxdWVzdBIZChFjbGllbnRfcmVxdWVzdF9p",
+          "ZBgBIAEoBBIfChdhcnRpZmFjdF9pdGVtX2NvbmZpZ19pZBgCIAEoDSLBAQoi",
+          "UmVkZWVtQm91bmRBcnRpZmFjdFZvdWNoZXJSZXNwb25zZRImCg1lcnJvcl9t",
+          "ZXNzYWdlGAEgASgLMg8uVGlwSW5mb01lc3NhZ2USJwoIc25hcHNob3QYAiAB",
+          "KAsyFS5UcmlhbEpvdXJuYWxTbmFwc2hvdBIQCghyZXBsYXllZBgDIAEoCBIX",
+          "Cg9jcmVhdGVkX2l0ZW1faWQYBCABKAQSHwoXYXJ0aWZhY3RfaXRlbV9jb25m",
+          "aWdfaWQYBSABKA0yvwIKHVNjZW5lVHJpYWxKb3VybmFsQ2xpZW50UGxheWVy",
+          "EkQKD0dldFRyaWFsSm91cm5hbBIXLkdldFRyaWFsSm91cm5hbFJlcXVlc3Qa",
+          "GC5HZXRUcmlhbEpvdXJuYWxSZXNwb25zZRJlChpDbGFpbVRyaWFsSm91cm5h",
+          "bE1pbGVzdG9uZRIiLkNsYWltVHJpYWxKb3VybmFsTWlsZXN0b25lUmVxdWVz",
+          "dBojLkNsYWltVHJpYWxKb3VybmFsTWlsZXN0b25lUmVzcG9uc2USZQoaUmVk",
+          "ZWVtQm91bmRBcnRpZmFjdFZvdWNoZXISIi5SZWRlZW1Cb3VuZEFydGlmYWN0",
+          "Vm91Y2hlclJlcXVlc3QaIy5SZWRlZW1Cb3VuZEFydGlmYWN0Vm91Y2hlclJl",
+          "c3BvbnNlGgqAqMMBAYiowwEBQg5aBXNjZW5lgAEBmNRhA2IGcHJvdG8z"));
     descriptor = pbr::FileDescriptor.FromGeneratedCode(descriptorData,
         new pbr::FileDescriptor[] { global::ProtoOptionReflection.Descriptor, global::TipReflection.Descriptor, global::PlayerTrialJournalCompReflection.Descriptor, },
         new pbr::GeneratedClrTypeInfo(null, null, new pbr::GeneratedClrTypeInfo[] {
-          new pbr::GeneratedClrTypeInfo(typeof(global::TrialJournalSealView), global::TrialJournalSealView.Parser, new[]{ "SealId", "SealSlotKind", "ConditionType", "ConditionParam", "Title", "Desc", "Lit" }, null, null, null, null),
-          new pbr::GeneratedClrTypeInfo(typeof(global::TrialJournalEntryView), global::TrialJournalEntryView.Parser, new[]{ "EntryId", "ChapterId", "SeasonId", "SourceKind", "Difficulty", "VariantKey", "RuleVersion", "RuleVersionName", "SortOrder", "DisplayName", "IconKey", "Desc", "Seals", "LitSealCount", "TotalSealCount", "SoloRecorded", "SoloBest", "CoopRecorded", "CoopBest", "HasLegacyRecordOnly", "CanEnter", "EnterBlockedReason", "JumpTarget", "VowSupported", "BestVowMask", "BestVowCount", "BestVowRounds", "BestVowBattleId" }, null, null, null, null),
-          new pbr::GeneratedClrTypeInfo(typeof(global::TrialJournalChapterView), global::TrialJournalChapterView.Parser, new[]{ "ChapterId", "SeasonId", "ChapterName", "LitSealCount", "TotalSealCount", "Entries" }, null, null, null, null),
-          new pbr::GeneratedClrTypeInfo(typeof(global::TrialJournalMilestoneView), global::TrialJournalMilestoneView.Parser, new[]{ "MilestoneId", "ScopeChapterId", "SeasonId", "RequiredSeals", "CurrentSeals", "Title", "Desc", "BoundSandCount", "BoundArtifactVoucherCount", "BadgeKey", "BadgeName", "CommentaryKey", "CommentaryTitle", "CommentaryBody", "GrantAppearanceId", "GrantAppearanceName", "Reached", "Claimed", "Claimable", "GrantPetCosmeticId", "GrantPetCosmeticName", "GrantSkillVfxId", "GrantSkillVfxName" }, null, null, null, null),
-          new pbr::GeneratedClrTypeInfo(typeof(global::TrialRedeemableArtifactOption), global::TrialRedeemableArtifactOption.Parser, new[]{ "ItemConfigId", "ArtifactEffectId", "Name", "Description", "IconKey", "OwnedCount" }, null, null, null, null),
+          new pbr::GeneratedClrTypeInfo(typeof(global::TrialJournalSealView), global::TrialJournalSealView.Parser, new[]{ "SealId", "SealSlotKind", "ConditionType", "ConditionParam", "Lit" }, null, null, null, null),
+          new pbr::GeneratedClrTypeInfo(typeof(global::TrialJournalEntryView), global::TrialJournalEntryView.Parser, new[]{ "EntryId", "ChapterId", "SeasonId", "SourceKind", "Difficulty", "VariantKey", "RuleVersion", "SortOrder", "IconKey", "Seals", "LitSealCount", "TotalSealCount", "SoloRecorded", "SoloBest", "CoopRecorded", "CoopBest", "HasLegacyRecordOnly", "CanEnter", "EnterBlockedReason", "JumpTarget", "VowSupported", "BestVowMask", "BestVowCount", "BestVowRounds", "BestVowBattleId" }, null, null, null, null),
+          new pbr::GeneratedClrTypeInfo(typeof(global::TrialJournalChapterView), global::TrialJournalChapterView.Parser, new[]{ "ChapterId", "SeasonId", "LitSealCount", "TotalSealCount", "Entries" }, null, null, null, null),
+          new pbr::GeneratedClrTypeInfo(typeof(global::TrialJournalMilestoneView), global::TrialJournalMilestoneView.Parser, new[]{ "MilestoneId", "ScopeChapterId", "SeasonId", "RequiredSeals", "CurrentSeals", "BoundSandCount", "BoundArtifactVoucherCount", "BadgeKey", "CommentaryKey", "GrantAppearanceId", "Reached", "Claimed", "Claimable", "GrantPetCosmeticId", "GrantSkillVfxId" }, null, null, null, null),
+          new pbr::GeneratedClrTypeInfo(typeof(global::TrialRedeemableArtifactOption), global::TrialRedeemableArtifactOption.Parser, new[]{ "ItemConfigId", "ArtifactEffectId", "IconKey", "OwnedCount" }, null, null, null, null),
           new pbr::GeneratedClrTypeInfo(typeof(global::TrialJournalSnapshot), global::TrialJournalSnapshot.Parser, new[]{ "Available", "UnavailableReason", "StateRevision", "ServerNowMs", "TotalPermanentLitSeals", "TotalPermanentSeals", "VoucherBalance", "BoundSandBalance", "CanOperate", "ActionUnavailableReason", "Chapters", "Milestones", "RedeemableArtifacts", "HardBossTrialUnlocked" }, null, null, null, null),
           new pbr::GeneratedClrTypeInfo(typeof(global::GetTrialJournalRequest), global::GetTrialJournalRequest.Parser, null, null, null, null, null),
           new pbr::GeneratedClrTypeInfo(typeof(global::GetTrialJournalResponse), global::GetTrialJournalResponse.Parser, new[]{ "ErrorMessage", "Snapshot" }, null, null, null, null),
@@ -162,8 +161,6 @@ public sealed partial class TrialJournalSealView : pb::IMessage<TrialJournalSeal
     sealSlotKind_ = other.sealSlotKind_;
     conditionType_ = other.conditionType_;
     conditionParam_ = other.conditionParam_;
-    title_ = other.title_;
-    desc_ = other.desc_;
     lit_ = other.lit_;
     _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
   }
@@ -225,30 +222,6 @@ public sealed partial class TrialJournalSealView : pb::IMessage<TrialJournalSeal
     }
   }
 
-  /// <summary>Field number for the "title" field.</summary>
-  public const int TitleFieldNumber = 5;
-  private string title_ = "";
-  [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-  [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-  public string Title {
-    get { return title_; }
-    set {
-      title_ = pb::ProtoPreconditions.CheckNotNull(value, "value");
-    }
-  }
-
-  /// <summary>Field number for the "desc" field.</summary>
-  public const int DescFieldNumber = 6;
-  private string desc_ = "";
-  [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-  [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-  public string Desc {
-    get { return desc_; }
-    set {
-      desc_ = pb::ProtoPreconditions.CheckNotNull(value, "value");
-    }
-  }
-
   /// <summary>Field number for the "lit" field.</summary>
   public const int LitFieldNumber = 7;
   private bool lit_;
@@ -280,8 +253,6 @@ public sealed partial class TrialJournalSealView : pb::IMessage<TrialJournalSeal
     if (SealSlotKind != other.SealSlotKind) return false;
     if (ConditionType != other.ConditionType) return false;
     if (ConditionParam != other.ConditionParam) return false;
-    if (Title != other.Title) return false;
-    if (Desc != other.Desc) return false;
     if (Lit != other.Lit) return false;
     return Equals(_unknownFields, other._unknownFields);
   }
@@ -294,8 +265,6 @@ public sealed partial class TrialJournalSealView : pb::IMessage<TrialJournalSeal
     if (SealSlotKind != 0) hash ^= SealSlotKind.GetHashCode();
     if (ConditionType != 0) hash ^= ConditionType.GetHashCode();
     if (ConditionParam != 0) hash ^= ConditionParam.GetHashCode();
-    if (Title.Length != 0) hash ^= Title.GetHashCode();
-    if (Desc.Length != 0) hash ^= Desc.GetHashCode();
     if (Lit != false) hash ^= Lit.GetHashCode();
     if (_unknownFields != null) {
       hash ^= _unknownFields.GetHashCode();
@@ -331,14 +300,6 @@ public sealed partial class TrialJournalSealView : pb::IMessage<TrialJournalSeal
       output.WriteRawTag(32);
       output.WriteUInt32(ConditionParam);
     }
-    if (Title.Length != 0) {
-      output.WriteRawTag(42);
-      output.WriteString(Title);
-    }
-    if (Desc.Length != 0) {
-      output.WriteRawTag(50);
-      output.WriteString(Desc);
-    }
     if (Lit != false) {
       output.WriteRawTag(56);
       output.WriteBool(Lit);
@@ -369,14 +330,6 @@ public sealed partial class TrialJournalSealView : pb::IMessage<TrialJournalSeal
       output.WriteRawTag(32);
       output.WriteUInt32(ConditionParam);
     }
-    if (Title.Length != 0) {
-      output.WriteRawTag(42);
-      output.WriteString(Title);
-    }
-    if (Desc.Length != 0) {
-      output.WriteRawTag(50);
-      output.WriteString(Desc);
-    }
     if (Lit != false) {
       output.WriteRawTag(56);
       output.WriteBool(Lit);
@@ -402,12 +355,6 @@ public sealed partial class TrialJournalSealView : pb::IMessage<TrialJournalSeal
     }
     if (ConditionParam != 0) {
       size += 1 + pb::CodedOutputStream.ComputeUInt32Size(ConditionParam);
-    }
-    if (Title.Length != 0) {
-      size += 1 + pb::CodedOutputStream.ComputeStringSize(Title);
-    }
-    if (Desc.Length != 0) {
-      size += 1 + pb::CodedOutputStream.ComputeStringSize(Desc);
     }
     if (Lit != false) {
       size += 1 + 1;
@@ -435,12 +382,6 @@ public sealed partial class TrialJournalSealView : pb::IMessage<TrialJournalSeal
     }
     if (other.ConditionParam != 0) {
       ConditionParam = other.ConditionParam;
-    }
-    if (other.Title.Length != 0) {
-      Title = other.Title;
-    }
-    if (other.Desc.Length != 0) {
-      Desc = other.Desc;
     }
     if (other.Lit != false) {
       Lit = other.Lit;
@@ -480,14 +421,6 @@ public sealed partial class TrialJournalSealView : pb::IMessage<TrialJournalSeal
           ConditionParam = input.ReadUInt32();
           break;
         }
-        case 42: {
-          Title = input.ReadString();
-          break;
-        }
-        case 50: {
-          Desc = input.ReadString();
-          break;
-        }
         case 56: {
           Lit = input.ReadBool();
           break;
@@ -525,14 +458,6 @@ public sealed partial class TrialJournalSealView : pb::IMessage<TrialJournalSeal
         }
         case 32: {
           ConditionParam = input.ReadUInt32();
-          break;
-        }
-        case 42: {
-          Title = input.ReadString();
-          break;
-        }
-        case 50: {
-          Desc = input.ReadString();
           break;
         }
         case 56: {
@@ -588,11 +513,8 @@ public sealed partial class TrialJournalEntryView : pb::IMessage<TrialJournalEnt
     difficulty_ = other.difficulty_;
     variantKey_ = other.variantKey_;
     ruleVersion_ = other.ruleVersion_;
-    ruleVersionName_ = other.ruleVersionName_;
     sortOrder_ = other.sortOrder_;
-    displayName_ = other.displayName_;
     iconKey_ = other.iconKey_;
-    desc_ = other.desc_;
     seals_ = other.seals_.Clone();
     litSealCount_ = other.litSealCount_;
     totalSealCount_ = other.totalSealCount_;
@@ -702,18 +624,6 @@ public sealed partial class TrialJournalEntryView : pb::IMessage<TrialJournalEnt
     }
   }
 
-  /// <summary>Field number for the "rule_version_name" field.</summary>
-  public const int RuleVersionNameFieldNumber = 8;
-  private string ruleVersionName_ = "";
-  [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-  [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-  public string RuleVersionName {
-    get { return ruleVersionName_; }
-    set {
-      ruleVersionName_ = pb::ProtoPreconditions.CheckNotNull(value, "value");
-    }
-  }
-
   /// <summary>Field number for the "sort_order" field.</summary>
   public const int SortOrderFieldNumber = 9;
   private uint sortOrder_;
@@ -726,18 +636,6 @@ public sealed partial class TrialJournalEntryView : pb::IMessage<TrialJournalEnt
     }
   }
 
-  /// <summary>Field number for the "display_name" field.</summary>
-  public const int DisplayNameFieldNumber = 10;
-  private string displayName_ = "";
-  [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-  [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-  public string DisplayName {
-    get { return displayName_; }
-    set {
-      displayName_ = pb::ProtoPreconditions.CheckNotNull(value, "value");
-    }
-  }
-
   /// <summary>Field number for the "icon_key" field.</summary>
   public const int IconKeyFieldNumber = 11;
   private string iconKey_ = "";
@@ -747,18 +645,6 @@ public sealed partial class TrialJournalEntryView : pb::IMessage<TrialJournalEnt
     get { return iconKey_; }
     set {
       iconKey_ = pb::ProtoPreconditions.CheckNotNull(value, "value");
-    }
-  }
-
-  /// <summary>Field number for the "desc" field.</summary>
-  public const int DescFieldNumber = 12;
-  private string desc_ = "";
-  [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-  [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-  public string Desc {
-    get { return desc_; }
-    set {
-      desc_ = pb::ProtoPreconditions.CheckNotNull(value, "value");
     }
   }
 
@@ -993,11 +879,8 @@ public sealed partial class TrialJournalEntryView : pb::IMessage<TrialJournalEnt
     if (Difficulty != other.Difficulty) return false;
     if (VariantKey != other.VariantKey) return false;
     if (RuleVersion != other.RuleVersion) return false;
-    if (RuleVersionName != other.RuleVersionName) return false;
     if (SortOrder != other.SortOrder) return false;
-    if (DisplayName != other.DisplayName) return false;
     if (IconKey != other.IconKey) return false;
-    if (Desc != other.Desc) return false;
     if(!seals_.Equals(other.seals_)) return false;
     if (LitSealCount != other.LitSealCount) return false;
     if (TotalSealCount != other.TotalSealCount) return false;
@@ -1028,11 +911,8 @@ public sealed partial class TrialJournalEntryView : pb::IMessage<TrialJournalEnt
     if (Difficulty != 0) hash ^= Difficulty.GetHashCode();
     if (VariantKey.Length != 0) hash ^= VariantKey.GetHashCode();
     if (RuleVersion != 0) hash ^= RuleVersion.GetHashCode();
-    if (RuleVersionName.Length != 0) hash ^= RuleVersionName.GetHashCode();
     if (SortOrder != 0) hash ^= SortOrder.GetHashCode();
-    if (DisplayName.Length != 0) hash ^= DisplayName.GetHashCode();
     if (IconKey.Length != 0) hash ^= IconKey.GetHashCode();
-    if (Desc.Length != 0) hash ^= Desc.GetHashCode();
     hash ^= seals_.GetHashCode();
     if (LitSealCount != 0) hash ^= LitSealCount.GetHashCode();
     if (TotalSealCount != 0) hash ^= TotalSealCount.GetHashCode();
@@ -1095,25 +975,13 @@ public sealed partial class TrialJournalEntryView : pb::IMessage<TrialJournalEnt
       output.WriteRawTag(56);
       output.WriteUInt32(RuleVersion);
     }
-    if (RuleVersionName.Length != 0) {
-      output.WriteRawTag(66);
-      output.WriteString(RuleVersionName);
-    }
     if (SortOrder != 0) {
       output.WriteRawTag(72);
       output.WriteUInt32(SortOrder);
     }
-    if (DisplayName.Length != 0) {
-      output.WriteRawTag(82);
-      output.WriteString(DisplayName);
-    }
     if (IconKey.Length != 0) {
       output.WriteRawTag(90);
       output.WriteString(IconKey);
-    }
-    if (Desc.Length != 0) {
-      output.WriteRawTag(98);
-      output.WriteString(Desc);
     }
     seals_.WriteTo(output, _repeated_seals_codec);
     if (LitSealCount != 0) {
@@ -1214,25 +1082,13 @@ public sealed partial class TrialJournalEntryView : pb::IMessage<TrialJournalEnt
       output.WriteRawTag(56);
       output.WriteUInt32(RuleVersion);
     }
-    if (RuleVersionName.Length != 0) {
-      output.WriteRawTag(66);
-      output.WriteString(RuleVersionName);
-    }
     if (SortOrder != 0) {
       output.WriteRawTag(72);
       output.WriteUInt32(SortOrder);
     }
-    if (DisplayName.Length != 0) {
-      output.WriteRawTag(82);
-      output.WriteString(DisplayName);
-    }
     if (IconKey.Length != 0) {
       output.WriteRawTag(90);
       output.WriteString(IconKey);
-    }
-    if (Desc.Length != 0) {
-      output.WriteRawTag(98);
-      output.WriteString(Desc);
     }
     seals_.WriteTo(ref output, _repeated_seals_codec);
     if (LitSealCount != 0) {
@@ -1326,20 +1182,11 @@ public sealed partial class TrialJournalEntryView : pb::IMessage<TrialJournalEnt
     if (RuleVersion != 0) {
       size += 1 + pb::CodedOutputStream.ComputeUInt32Size(RuleVersion);
     }
-    if (RuleVersionName.Length != 0) {
-      size += 1 + pb::CodedOutputStream.ComputeStringSize(RuleVersionName);
-    }
     if (SortOrder != 0) {
       size += 1 + pb::CodedOutputStream.ComputeUInt32Size(SortOrder);
     }
-    if (DisplayName.Length != 0) {
-      size += 1 + pb::CodedOutputStream.ComputeStringSize(DisplayName);
-    }
     if (IconKey.Length != 0) {
       size += 1 + pb::CodedOutputStream.ComputeStringSize(IconKey);
-    }
-    if (Desc.Length != 0) {
-      size += 1 + pb::CodedOutputStream.ComputeStringSize(Desc);
     }
     size += seals_.CalculateSize(_repeated_seals_codec);
     if (LitSealCount != 0) {
@@ -1420,20 +1267,11 @@ public sealed partial class TrialJournalEntryView : pb::IMessage<TrialJournalEnt
     if (other.RuleVersion != 0) {
       RuleVersion = other.RuleVersion;
     }
-    if (other.RuleVersionName.Length != 0) {
-      RuleVersionName = other.RuleVersionName;
-    }
     if (other.SortOrder != 0) {
       SortOrder = other.SortOrder;
     }
-    if (other.DisplayName.Length != 0) {
-      DisplayName = other.DisplayName;
-    }
     if (other.IconKey.Length != 0) {
       IconKey = other.IconKey;
-    }
-    if (other.Desc.Length != 0) {
-      Desc = other.Desc;
     }
     seals_.Add(other.seals_);
     if (other.LitSealCount != 0) {
@@ -1534,24 +1372,12 @@ public sealed partial class TrialJournalEntryView : pb::IMessage<TrialJournalEnt
           RuleVersion = input.ReadUInt32();
           break;
         }
-        case 66: {
-          RuleVersionName = input.ReadString();
-          break;
-        }
         case 72: {
           SortOrder = input.ReadUInt32();
           break;
         }
-        case 82: {
-          DisplayName = input.ReadString();
-          break;
-        }
         case 90: {
           IconKey = input.ReadString();
-          break;
-        }
-        case 98: {
-          Desc = input.ReadString();
           break;
         }
         case 106: {
@@ -1671,24 +1497,12 @@ public sealed partial class TrialJournalEntryView : pb::IMessage<TrialJournalEnt
           RuleVersion = input.ReadUInt32();
           break;
         }
-        case 66: {
-          RuleVersionName = input.ReadString();
-          break;
-        }
         case 72: {
           SortOrder = input.ReadUInt32();
           break;
         }
-        case 82: {
-          DisplayName = input.ReadString();
-          break;
-        }
         case 90: {
           IconKey = input.ReadString();
-          break;
-        }
-        case 98: {
-          Desc = input.ReadString();
           break;
         }
         case 106: {
@@ -1805,7 +1619,6 @@ public sealed partial class TrialJournalChapterView : pb::IMessage<TrialJournalC
   public TrialJournalChapterView(TrialJournalChapterView other) : this() {
     chapterId_ = other.chapterId_;
     seasonId_ = other.seasonId_;
-    chapterName_ = other.chapterName_;
     litSealCount_ = other.litSealCount_;
     totalSealCount_ = other.totalSealCount_;
     entries_ = other.entries_.Clone();
@@ -1839,18 +1652,6 @@ public sealed partial class TrialJournalChapterView : pb::IMessage<TrialJournalC
     get { return seasonId_; }
     set {
       seasonId_ = value;
-    }
-  }
-
-  /// <summary>Field number for the "chapter_name" field.</summary>
-  public const int ChapterNameFieldNumber = 3;
-  private string chapterName_ = "";
-  [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-  [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-  public string ChapterName {
-    get { return chapterName_; }
-    set {
-      chapterName_ = pb::ProtoPreconditions.CheckNotNull(value, "value");
     }
   }
 
@@ -1906,7 +1707,6 @@ public sealed partial class TrialJournalChapterView : pb::IMessage<TrialJournalC
     }
     if (ChapterId != other.ChapterId) return false;
     if (SeasonId != other.SeasonId) return false;
-    if (ChapterName != other.ChapterName) return false;
     if (LitSealCount != other.LitSealCount) return false;
     if (TotalSealCount != other.TotalSealCount) return false;
     if(!entries_.Equals(other.entries_)) return false;
@@ -1919,7 +1719,6 @@ public sealed partial class TrialJournalChapterView : pb::IMessage<TrialJournalC
     int hash = 1;
     if (ChapterId != 0) hash ^= ChapterId.GetHashCode();
     if (SeasonId != 0) hash ^= SeasonId.GetHashCode();
-    if (ChapterName.Length != 0) hash ^= ChapterName.GetHashCode();
     if (LitSealCount != 0) hash ^= LitSealCount.GetHashCode();
     if (TotalSealCount != 0) hash ^= TotalSealCount.GetHashCode();
     hash ^= entries_.GetHashCode();
@@ -1949,10 +1748,6 @@ public sealed partial class TrialJournalChapterView : pb::IMessage<TrialJournalC
       output.WriteRawTag(16);
       output.WriteUInt32(SeasonId);
     }
-    if (ChapterName.Length != 0) {
-      output.WriteRawTag(26);
-      output.WriteString(ChapterName);
-    }
     if (LitSealCount != 0) {
       output.WriteRawTag(32);
       output.WriteUInt32(LitSealCount);
@@ -1980,10 +1775,6 @@ public sealed partial class TrialJournalChapterView : pb::IMessage<TrialJournalC
       output.WriteRawTag(16);
       output.WriteUInt32(SeasonId);
     }
-    if (ChapterName.Length != 0) {
-      output.WriteRawTag(26);
-      output.WriteString(ChapterName);
-    }
     if (LitSealCount != 0) {
       output.WriteRawTag(32);
       output.WriteUInt32(LitSealCount);
@@ -2009,9 +1800,6 @@ public sealed partial class TrialJournalChapterView : pb::IMessage<TrialJournalC
     if (SeasonId != 0) {
       size += 1 + pb::CodedOutputStream.ComputeUInt32Size(SeasonId);
     }
-    if (ChapterName.Length != 0) {
-      size += 1 + pb::CodedOutputStream.ComputeStringSize(ChapterName);
-    }
     if (LitSealCount != 0) {
       size += 1 + pb::CodedOutputStream.ComputeUInt32Size(LitSealCount);
     }
@@ -2036,9 +1824,6 @@ public sealed partial class TrialJournalChapterView : pb::IMessage<TrialJournalC
     }
     if (other.SeasonId != 0) {
       SeasonId = other.SeasonId;
-    }
-    if (other.ChapterName.Length != 0) {
-      ChapterName = other.ChapterName;
     }
     if (other.LitSealCount != 0) {
       LitSealCount = other.LitSealCount;
@@ -2072,10 +1857,6 @@ public sealed partial class TrialJournalChapterView : pb::IMessage<TrialJournalC
         }
         case 16: {
           SeasonId = input.ReadUInt32();
-          break;
-        }
-        case 26: {
-          ChapterName = input.ReadString();
           break;
         }
         case 32: {
@@ -2115,10 +1896,6 @@ public sealed partial class TrialJournalChapterView : pb::IMessage<TrialJournalC
         }
         case 16: {
           SeasonId = input.ReadUInt32();
-          break;
-        }
-        case 26: {
-          ChapterName = input.ReadString();
           break;
         }
         case 32: {
@@ -2180,24 +1957,16 @@ public sealed partial class TrialJournalMilestoneView : pb::IMessage<TrialJourna
     seasonId_ = other.seasonId_;
     requiredSeals_ = other.requiredSeals_;
     currentSeals_ = other.currentSeals_;
-    title_ = other.title_;
-    desc_ = other.desc_;
     boundSandCount_ = other.boundSandCount_;
     boundArtifactVoucherCount_ = other.boundArtifactVoucherCount_;
     badgeKey_ = other.badgeKey_;
-    badgeName_ = other.badgeName_;
     commentaryKey_ = other.commentaryKey_;
-    commentaryTitle_ = other.commentaryTitle_;
-    commentaryBody_ = other.commentaryBody_;
     grantAppearanceId_ = other.grantAppearanceId_;
-    grantAppearanceName_ = other.grantAppearanceName_;
     reached_ = other.reached_;
     claimed_ = other.claimed_;
     claimable_ = other.claimable_;
     grantPetCosmeticId_ = other.grantPetCosmeticId_;
-    grantPetCosmeticName_ = other.grantPetCosmeticName_;
     grantSkillVfxId_ = other.grantSkillVfxId_;
-    grantSkillVfxName_ = other.grantSkillVfxName_;
     _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
   }
 
@@ -2270,30 +2039,6 @@ public sealed partial class TrialJournalMilestoneView : pb::IMessage<TrialJourna
     }
   }
 
-  /// <summary>Field number for the "title" field.</summary>
-  public const int TitleFieldNumber = 6;
-  private string title_ = "";
-  [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-  [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-  public string Title {
-    get { return title_; }
-    set {
-      title_ = pb::ProtoPreconditions.CheckNotNull(value, "value");
-    }
-  }
-
-  /// <summary>Field number for the "desc" field.</summary>
-  public const int DescFieldNumber = 7;
-  private string desc_ = "";
-  [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-  [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-  public string Desc {
-    get { return desc_; }
-    set {
-      desc_ = pb::ProtoPreconditions.CheckNotNull(value, "value");
-    }
-  }
-
   /// <summary>Field number for the "bound_sand_count" field.</summary>
   public const int BoundSandCountFieldNumber = 8;
   private uint boundSandCount_;
@@ -2330,18 +2075,6 @@ public sealed partial class TrialJournalMilestoneView : pb::IMessage<TrialJourna
     }
   }
 
-  /// <summary>Field number for the "badge_name" field.</summary>
-  public const int BadgeNameFieldNumber = 11;
-  private string badgeName_ = "";
-  [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-  [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-  public string BadgeName {
-    get { return badgeName_; }
-    set {
-      badgeName_ = pb::ProtoPreconditions.CheckNotNull(value, "value");
-    }
-  }
-
   /// <summary>Field number for the "commentary_key" field.</summary>
   public const int CommentaryKeyFieldNumber = 12;
   private string commentaryKey_ = "";
@@ -2354,30 +2087,6 @@ public sealed partial class TrialJournalMilestoneView : pb::IMessage<TrialJourna
     }
   }
 
-  /// <summary>Field number for the "commentary_title" field.</summary>
-  public const int CommentaryTitleFieldNumber = 13;
-  private string commentaryTitle_ = "";
-  [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-  [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-  public string CommentaryTitle {
-    get { return commentaryTitle_; }
-    set {
-      commentaryTitle_ = pb::ProtoPreconditions.CheckNotNull(value, "value");
-    }
-  }
-
-  /// <summary>Field number for the "commentary_body" field.</summary>
-  public const int CommentaryBodyFieldNumber = 14;
-  private string commentaryBody_ = "";
-  [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-  [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-  public string CommentaryBody {
-    get { return commentaryBody_; }
-    set {
-      commentaryBody_ = pb::ProtoPreconditions.CheckNotNull(value, "value");
-    }
-  }
-
   /// <summary>Field number for the "grant_appearance_id" field.</summary>
   public const int GrantAppearanceIdFieldNumber = 15;
   private string grantAppearanceId_ = "";
@@ -2387,18 +2096,6 @@ public sealed partial class TrialJournalMilestoneView : pb::IMessage<TrialJourna
     get { return grantAppearanceId_; }
     set {
       grantAppearanceId_ = pb::ProtoPreconditions.CheckNotNull(value, "value");
-    }
-  }
-
-  /// <summary>Field number for the "grant_appearance_name" field.</summary>
-  public const int GrantAppearanceNameFieldNumber = 16;
-  private string grantAppearanceName_ = "";
-  [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-  [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-  public string GrantAppearanceName {
-    get { return grantAppearanceName_; }
-    set {
-      grantAppearanceName_ = pb::ProtoPreconditions.CheckNotNull(value, "value");
     }
   }
 
@@ -2453,18 +2150,6 @@ public sealed partial class TrialJournalMilestoneView : pb::IMessage<TrialJourna
     }
   }
 
-  /// <summary>Field number for the "grant_pet_cosmetic_name" field.</summary>
-  public const int GrantPetCosmeticNameFieldNumber = 21;
-  private string grantPetCosmeticName_ = "";
-  [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-  [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-  public string GrantPetCosmeticName {
-    get { return grantPetCosmeticName_; }
-    set {
-      grantPetCosmeticName_ = pb::ProtoPreconditions.CheckNotNull(value, "value");
-    }
-  }
-
   /// <summary>Field number for the "grant_skill_vfx_id" field.</summary>
   public const int GrantSkillVfxIdFieldNumber = 22;
   private uint grantSkillVfxId_;
@@ -2474,18 +2159,6 @@ public sealed partial class TrialJournalMilestoneView : pb::IMessage<TrialJourna
     get { return grantSkillVfxId_; }
     set {
       grantSkillVfxId_ = value;
-    }
-  }
-
-  /// <summary>Field number for the "grant_skill_vfx_name" field.</summary>
-  public const int GrantSkillVfxNameFieldNumber = 23;
-  private string grantSkillVfxName_ = "";
-  [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-  [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-  public string GrantSkillVfxName {
-    get { return grantSkillVfxName_; }
-    set {
-      grantSkillVfxName_ = pb::ProtoPreconditions.CheckNotNull(value, "value");
     }
   }
 
@@ -2509,24 +2182,16 @@ public sealed partial class TrialJournalMilestoneView : pb::IMessage<TrialJourna
     if (SeasonId != other.SeasonId) return false;
     if (RequiredSeals != other.RequiredSeals) return false;
     if (CurrentSeals != other.CurrentSeals) return false;
-    if (Title != other.Title) return false;
-    if (Desc != other.Desc) return false;
     if (BoundSandCount != other.BoundSandCount) return false;
     if (BoundArtifactVoucherCount != other.BoundArtifactVoucherCount) return false;
     if (BadgeKey != other.BadgeKey) return false;
-    if (BadgeName != other.BadgeName) return false;
     if (CommentaryKey != other.CommentaryKey) return false;
-    if (CommentaryTitle != other.CommentaryTitle) return false;
-    if (CommentaryBody != other.CommentaryBody) return false;
     if (GrantAppearanceId != other.GrantAppearanceId) return false;
-    if (GrantAppearanceName != other.GrantAppearanceName) return false;
     if (Reached != other.Reached) return false;
     if (Claimed != other.Claimed) return false;
     if (Claimable != other.Claimable) return false;
     if (GrantPetCosmeticId != other.GrantPetCosmeticId) return false;
-    if (GrantPetCosmeticName != other.GrantPetCosmeticName) return false;
     if (GrantSkillVfxId != other.GrantSkillVfxId) return false;
-    if (GrantSkillVfxName != other.GrantSkillVfxName) return false;
     return Equals(_unknownFields, other._unknownFields);
   }
 
@@ -2539,24 +2204,16 @@ public sealed partial class TrialJournalMilestoneView : pb::IMessage<TrialJourna
     if (SeasonId != 0) hash ^= SeasonId.GetHashCode();
     if (RequiredSeals != 0) hash ^= RequiredSeals.GetHashCode();
     if (CurrentSeals != 0) hash ^= CurrentSeals.GetHashCode();
-    if (Title.Length != 0) hash ^= Title.GetHashCode();
-    if (Desc.Length != 0) hash ^= Desc.GetHashCode();
     if (BoundSandCount != 0) hash ^= BoundSandCount.GetHashCode();
     if (BoundArtifactVoucherCount != 0) hash ^= BoundArtifactVoucherCount.GetHashCode();
     if (BadgeKey.Length != 0) hash ^= BadgeKey.GetHashCode();
-    if (BadgeName.Length != 0) hash ^= BadgeName.GetHashCode();
     if (CommentaryKey.Length != 0) hash ^= CommentaryKey.GetHashCode();
-    if (CommentaryTitle.Length != 0) hash ^= CommentaryTitle.GetHashCode();
-    if (CommentaryBody.Length != 0) hash ^= CommentaryBody.GetHashCode();
     if (GrantAppearanceId.Length != 0) hash ^= GrantAppearanceId.GetHashCode();
-    if (GrantAppearanceName.Length != 0) hash ^= GrantAppearanceName.GetHashCode();
     if (Reached != false) hash ^= Reached.GetHashCode();
     if (Claimed != false) hash ^= Claimed.GetHashCode();
     if (Claimable != false) hash ^= Claimable.GetHashCode();
     if (GrantPetCosmeticId != 0) hash ^= GrantPetCosmeticId.GetHashCode();
-    if (GrantPetCosmeticName.Length != 0) hash ^= GrantPetCosmeticName.GetHashCode();
     if (GrantSkillVfxId != 0) hash ^= GrantSkillVfxId.GetHashCode();
-    if (GrantSkillVfxName.Length != 0) hash ^= GrantSkillVfxName.GetHashCode();
     if (_unknownFields != null) {
       hash ^= _unknownFields.GetHashCode();
     }
@@ -2595,14 +2252,6 @@ public sealed partial class TrialJournalMilestoneView : pb::IMessage<TrialJourna
       output.WriteRawTag(40);
       output.WriteUInt32(CurrentSeals);
     }
-    if (Title.Length != 0) {
-      output.WriteRawTag(50);
-      output.WriteString(Title);
-    }
-    if (Desc.Length != 0) {
-      output.WriteRawTag(58);
-      output.WriteString(Desc);
-    }
     if (BoundSandCount != 0) {
       output.WriteRawTag(64);
       output.WriteUInt32(BoundSandCount);
@@ -2615,29 +2264,13 @@ public sealed partial class TrialJournalMilestoneView : pb::IMessage<TrialJourna
       output.WriteRawTag(82);
       output.WriteString(BadgeKey);
     }
-    if (BadgeName.Length != 0) {
-      output.WriteRawTag(90);
-      output.WriteString(BadgeName);
-    }
     if (CommentaryKey.Length != 0) {
       output.WriteRawTag(98);
       output.WriteString(CommentaryKey);
     }
-    if (CommentaryTitle.Length != 0) {
-      output.WriteRawTag(106);
-      output.WriteString(CommentaryTitle);
-    }
-    if (CommentaryBody.Length != 0) {
-      output.WriteRawTag(114);
-      output.WriteString(CommentaryBody);
-    }
     if (GrantAppearanceId.Length != 0) {
       output.WriteRawTag(122);
       output.WriteString(GrantAppearanceId);
-    }
-    if (GrantAppearanceName.Length != 0) {
-      output.WriteRawTag(130, 1);
-      output.WriteString(GrantAppearanceName);
     }
     if (Reached != false) {
       output.WriteRawTag(136, 1);
@@ -2655,17 +2288,9 @@ public sealed partial class TrialJournalMilestoneView : pb::IMessage<TrialJourna
       output.WriteRawTag(160, 1);
       output.WriteUInt32(GrantPetCosmeticId);
     }
-    if (GrantPetCosmeticName.Length != 0) {
-      output.WriteRawTag(170, 1);
-      output.WriteString(GrantPetCosmeticName);
-    }
     if (GrantSkillVfxId != 0) {
       output.WriteRawTag(176, 1);
       output.WriteUInt32(GrantSkillVfxId);
-    }
-    if (GrantSkillVfxName.Length != 0) {
-      output.WriteRawTag(186, 1);
-      output.WriteString(GrantSkillVfxName);
     }
     if (_unknownFields != null) {
       _unknownFields.WriteTo(output);
@@ -2697,14 +2322,6 @@ public sealed partial class TrialJournalMilestoneView : pb::IMessage<TrialJourna
       output.WriteRawTag(40);
       output.WriteUInt32(CurrentSeals);
     }
-    if (Title.Length != 0) {
-      output.WriteRawTag(50);
-      output.WriteString(Title);
-    }
-    if (Desc.Length != 0) {
-      output.WriteRawTag(58);
-      output.WriteString(Desc);
-    }
     if (BoundSandCount != 0) {
       output.WriteRawTag(64);
       output.WriteUInt32(BoundSandCount);
@@ -2717,29 +2334,13 @@ public sealed partial class TrialJournalMilestoneView : pb::IMessage<TrialJourna
       output.WriteRawTag(82);
       output.WriteString(BadgeKey);
     }
-    if (BadgeName.Length != 0) {
-      output.WriteRawTag(90);
-      output.WriteString(BadgeName);
-    }
     if (CommentaryKey.Length != 0) {
       output.WriteRawTag(98);
       output.WriteString(CommentaryKey);
     }
-    if (CommentaryTitle.Length != 0) {
-      output.WriteRawTag(106);
-      output.WriteString(CommentaryTitle);
-    }
-    if (CommentaryBody.Length != 0) {
-      output.WriteRawTag(114);
-      output.WriteString(CommentaryBody);
-    }
     if (GrantAppearanceId.Length != 0) {
       output.WriteRawTag(122);
       output.WriteString(GrantAppearanceId);
-    }
-    if (GrantAppearanceName.Length != 0) {
-      output.WriteRawTag(130, 1);
-      output.WriteString(GrantAppearanceName);
     }
     if (Reached != false) {
       output.WriteRawTag(136, 1);
@@ -2757,17 +2358,9 @@ public sealed partial class TrialJournalMilestoneView : pb::IMessage<TrialJourna
       output.WriteRawTag(160, 1);
       output.WriteUInt32(GrantPetCosmeticId);
     }
-    if (GrantPetCosmeticName.Length != 0) {
-      output.WriteRawTag(170, 1);
-      output.WriteString(GrantPetCosmeticName);
-    }
     if (GrantSkillVfxId != 0) {
       output.WriteRawTag(176, 1);
       output.WriteUInt32(GrantSkillVfxId);
-    }
-    if (GrantSkillVfxName.Length != 0) {
-      output.WriteRawTag(186, 1);
-      output.WriteString(GrantSkillVfxName);
     }
     if (_unknownFields != null) {
       _unknownFields.WriteTo(ref output);
@@ -2794,12 +2387,6 @@ public sealed partial class TrialJournalMilestoneView : pb::IMessage<TrialJourna
     if (CurrentSeals != 0) {
       size += 1 + pb::CodedOutputStream.ComputeUInt32Size(CurrentSeals);
     }
-    if (Title.Length != 0) {
-      size += 1 + pb::CodedOutputStream.ComputeStringSize(Title);
-    }
-    if (Desc.Length != 0) {
-      size += 1 + pb::CodedOutputStream.ComputeStringSize(Desc);
-    }
     if (BoundSandCount != 0) {
       size += 1 + pb::CodedOutputStream.ComputeUInt32Size(BoundSandCount);
     }
@@ -2809,23 +2396,11 @@ public sealed partial class TrialJournalMilestoneView : pb::IMessage<TrialJourna
     if (BadgeKey.Length != 0) {
       size += 1 + pb::CodedOutputStream.ComputeStringSize(BadgeKey);
     }
-    if (BadgeName.Length != 0) {
-      size += 1 + pb::CodedOutputStream.ComputeStringSize(BadgeName);
-    }
     if (CommentaryKey.Length != 0) {
       size += 1 + pb::CodedOutputStream.ComputeStringSize(CommentaryKey);
     }
-    if (CommentaryTitle.Length != 0) {
-      size += 1 + pb::CodedOutputStream.ComputeStringSize(CommentaryTitle);
-    }
-    if (CommentaryBody.Length != 0) {
-      size += 1 + pb::CodedOutputStream.ComputeStringSize(CommentaryBody);
-    }
     if (GrantAppearanceId.Length != 0) {
       size += 1 + pb::CodedOutputStream.ComputeStringSize(GrantAppearanceId);
-    }
-    if (GrantAppearanceName.Length != 0) {
-      size += 2 + pb::CodedOutputStream.ComputeStringSize(GrantAppearanceName);
     }
     if (Reached != false) {
       size += 2 + 1;
@@ -2839,14 +2414,8 @@ public sealed partial class TrialJournalMilestoneView : pb::IMessage<TrialJourna
     if (GrantPetCosmeticId != 0) {
       size += 2 + pb::CodedOutputStream.ComputeUInt32Size(GrantPetCosmeticId);
     }
-    if (GrantPetCosmeticName.Length != 0) {
-      size += 2 + pb::CodedOutputStream.ComputeStringSize(GrantPetCosmeticName);
-    }
     if (GrantSkillVfxId != 0) {
       size += 2 + pb::CodedOutputStream.ComputeUInt32Size(GrantSkillVfxId);
-    }
-    if (GrantSkillVfxName.Length != 0) {
-      size += 2 + pb::CodedOutputStream.ComputeStringSize(GrantSkillVfxName);
     }
     if (_unknownFields != null) {
       size += _unknownFields.CalculateSize();
@@ -2875,12 +2444,6 @@ public sealed partial class TrialJournalMilestoneView : pb::IMessage<TrialJourna
     if (other.CurrentSeals != 0) {
       CurrentSeals = other.CurrentSeals;
     }
-    if (other.Title.Length != 0) {
-      Title = other.Title;
-    }
-    if (other.Desc.Length != 0) {
-      Desc = other.Desc;
-    }
     if (other.BoundSandCount != 0) {
       BoundSandCount = other.BoundSandCount;
     }
@@ -2890,23 +2453,11 @@ public sealed partial class TrialJournalMilestoneView : pb::IMessage<TrialJourna
     if (other.BadgeKey.Length != 0) {
       BadgeKey = other.BadgeKey;
     }
-    if (other.BadgeName.Length != 0) {
-      BadgeName = other.BadgeName;
-    }
     if (other.CommentaryKey.Length != 0) {
       CommentaryKey = other.CommentaryKey;
     }
-    if (other.CommentaryTitle.Length != 0) {
-      CommentaryTitle = other.CommentaryTitle;
-    }
-    if (other.CommentaryBody.Length != 0) {
-      CommentaryBody = other.CommentaryBody;
-    }
     if (other.GrantAppearanceId.Length != 0) {
       GrantAppearanceId = other.GrantAppearanceId;
-    }
-    if (other.GrantAppearanceName.Length != 0) {
-      GrantAppearanceName = other.GrantAppearanceName;
     }
     if (other.Reached != false) {
       Reached = other.Reached;
@@ -2920,14 +2471,8 @@ public sealed partial class TrialJournalMilestoneView : pb::IMessage<TrialJourna
     if (other.GrantPetCosmeticId != 0) {
       GrantPetCosmeticId = other.GrantPetCosmeticId;
     }
-    if (other.GrantPetCosmeticName.Length != 0) {
-      GrantPetCosmeticName = other.GrantPetCosmeticName;
-    }
     if (other.GrantSkillVfxId != 0) {
       GrantSkillVfxId = other.GrantSkillVfxId;
-    }
-    if (other.GrantSkillVfxName.Length != 0) {
-      GrantSkillVfxName = other.GrantSkillVfxName;
     }
     _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
   }
@@ -2968,14 +2513,6 @@ public sealed partial class TrialJournalMilestoneView : pb::IMessage<TrialJourna
           CurrentSeals = input.ReadUInt32();
           break;
         }
-        case 50: {
-          Title = input.ReadString();
-          break;
-        }
-        case 58: {
-          Desc = input.ReadString();
-          break;
-        }
         case 64: {
           BoundSandCount = input.ReadUInt32();
           break;
@@ -2988,28 +2525,12 @@ public sealed partial class TrialJournalMilestoneView : pb::IMessage<TrialJourna
           BadgeKey = input.ReadString();
           break;
         }
-        case 90: {
-          BadgeName = input.ReadString();
-          break;
-        }
         case 98: {
           CommentaryKey = input.ReadString();
           break;
         }
-        case 106: {
-          CommentaryTitle = input.ReadString();
-          break;
-        }
-        case 114: {
-          CommentaryBody = input.ReadString();
-          break;
-        }
         case 122: {
           GrantAppearanceId = input.ReadString();
-          break;
-        }
-        case 130: {
-          GrantAppearanceName = input.ReadString();
           break;
         }
         case 136: {
@@ -3028,16 +2549,8 @@ public sealed partial class TrialJournalMilestoneView : pb::IMessage<TrialJourna
           GrantPetCosmeticId = input.ReadUInt32();
           break;
         }
-        case 170: {
-          GrantPetCosmeticName = input.ReadString();
-          break;
-        }
         case 176: {
           GrantSkillVfxId = input.ReadUInt32();
-          break;
-        }
-        case 186: {
-          GrantSkillVfxName = input.ReadString();
           break;
         }
       }
@@ -3079,14 +2592,6 @@ public sealed partial class TrialJournalMilestoneView : pb::IMessage<TrialJourna
           CurrentSeals = input.ReadUInt32();
           break;
         }
-        case 50: {
-          Title = input.ReadString();
-          break;
-        }
-        case 58: {
-          Desc = input.ReadString();
-          break;
-        }
         case 64: {
           BoundSandCount = input.ReadUInt32();
           break;
@@ -3099,28 +2604,12 @@ public sealed partial class TrialJournalMilestoneView : pb::IMessage<TrialJourna
           BadgeKey = input.ReadString();
           break;
         }
-        case 90: {
-          BadgeName = input.ReadString();
-          break;
-        }
         case 98: {
           CommentaryKey = input.ReadString();
           break;
         }
-        case 106: {
-          CommentaryTitle = input.ReadString();
-          break;
-        }
-        case 114: {
-          CommentaryBody = input.ReadString();
-          break;
-        }
         case 122: {
           GrantAppearanceId = input.ReadString();
-          break;
-        }
-        case 130: {
-          GrantAppearanceName = input.ReadString();
           break;
         }
         case 136: {
@@ -3139,16 +2628,8 @@ public sealed partial class TrialJournalMilestoneView : pb::IMessage<TrialJourna
           GrantPetCosmeticId = input.ReadUInt32();
           break;
         }
-        case 170: {
-          GrantPetCosmeticName = input.ReadString();
-          break;
-        }
         case 176: {
           GrantSkillVfxId = input.ReadUInt32();
-          break;
-        }
-        case 186: {
-          GrantSkillVfxName = input.ReadString();
           break;
         }
       }
@@ -3195,8 +2676,6 @@ public sealed partial class TrialRedeemableArtifactOption : pb::IMessage<TrialRe
   public TrialRedeemableArtifactOption(TrialRedeemableArtifactOption other) : this() {
     itemConfigId_ = other.itemConfigId_;
     artifactEffectId_ = other.artifactEffectId_;
-    name_ = other.name_;
-    description_ = other.description_;
     iconKey_ = other.iconKey_;
     ownedCount_ = other.ownedCount_;
     _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
@@ -3235,30 +2714,6 @@ public sealed partial class TrialRedeemableArtifactOption : pb::IMessage<TrialRe
     get { return artifactEffectId_; }
     set {
       artifactEffectId_ = value;
-    }
-  }
-
-  /// <summary>Field number for the "name" field.</summary>
-  public const int NameFieldNumber = 3;
-  private string name_ = "";
-  [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-  [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-  public string Name {
-    get { return name_; }
-    set {
-      name_ = pb::ProtoPreconditions.CheckNotNull(value, "value");
-    }
-  }
-
-  /// <summary>Field number for the "description" field.</summary>
-  public const int DescriptionFieldNumber = 4;
-  private string description_ = "";
-  [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-  [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-  public string Description {
-    get { return description_; }
-    set {
-      description_ = pb::ProtoPreconditions.CheckNotNull(value, "value");
     }
   }
 
@@ -3306,8 +2761,6 @@ public sealed partial class TrialRedeemableArtifactOption : pb::IMessage<TrialRe
     }
     if (ItemConfigId != other.ItemConfigId) return false;
     if (ArtifactEffectId != other.ArtifactEffectId) return false;
-    if (Name != other.Name) return false;
-    if (Description != other.Description) return false;
     if (IconKey != other.IconKey) return false;
     if (OwnedCount != other.OwnedCount) return false;
     return Equals(_unknownFields, other._unknownFields);
@@ -3319,8 +2772,6 @@ public sealed partial class TrialRedeemableArtifactOption : pb::IMessage<TrialRe
     int hash = 1;
     if (ItemConfigId != 0) hash ^= ItemConfigId.GetHashCode();
     if (ArtifactEffectId != 0) hash ^= ArtifactEffectId.GetHashCode();
-    if (Name.Length != 0) hash ^= Name.GetHashCode();
-    if (Description.Length != 0) hash ^= Description.GetHashCode();
     if (IconKey.Length != 0) hash ^= IconKey.GetHashCode();
     if (OwnedCount != 0) hash ^= OwnedCount.GetHashCode();
     if (_unknownFields != null) {
@@ -3349,14 +2800,6 @@ public sealed partial class TrialRedeemableArtifactOption : pb::IMessage<TrialRe
       output.WriteRawTag(16);
       output.WriteUInt32(ArtifactEffectId);
     }
-    if (Name.Length != 0) {
-      output.WriteRawTag(26);
-      output.WriteString(Name);
-    }
-    if (Description.Length != 0) {
-      output.WriteRawTag(34);
-      output.WriteString(Description);
-    }
     if (IconKey.Length != 0) {
       output.WriteRawTag(42);
       output.WriteString(IconKey);
@@ -3383,14 +2826,6 @@ public sealed partial class TrialRedeemableArtifactOption : pb::IMessage<TrialRe
       output.WriteRawTag(16);
       output.WriteUInt32(ArtifactEffectId);
     }
-    if (Name.Length != 0) {
-      output.WriteRawTag(26);
-      output.WriteString(Name);
-    }
-    if (Description.Length != 0) {
-      output.WriteRawTag(34);
-      output.WriteString(Description);
-    }
     if (IconKey.Length != 0) {
       output.WriteRawTag(42);
       output.WriteString(IconKey);
@@ -3415,12 +2850,6 @@ public sealed partial class TrialRedeemableArtifactOption : pb::IMessage<TrialRe
     if (ArtifactEffectId != 0) {
       size += 1 + pb::CodedOutputStream.ComputeUInt32Size(ArtifactEffectId);
     }
-    if (Name.Length != 0) {
-      size += 1 + pb::CodedOutputStream.ComputeStringSize(Name);
-    }
-    if (Description.Length != 0) {
-      size += 1 + pb::CodedOutputStream.ComputeStringSize(Description);
-    }
     if (IconKey.Length != 0) {
       size += 1 + pb::CodedOutputStream.ComputeStringSize(IconKey);
     }
@@ -3444,12 +2873,6 @@ public sealed partial class TrialRedeemableArtifactOption : pb::IMessage<TrialRe
     }
     if (other.ArtifactEffectId != 0) {
       ArtifactEffectId = other.ArtifactEffectId;
-    }
-    if (other.Name.Length != 0) {
-      Name = other.Name;
-    }
-    if (other.Description.Length != 0) {
-      Description = other.Description;
     }
     if (other.IconKey.Length != 0) {
       IconKey = other.IconKey;
@@ -3482,14 +2905,6 @@ public sealed partial class TrialRedeemableArtifactOption : pb::IMessage<TrialRe
         }
         case 16: {
           ArtifactEffectId = input.ReadUInt32();
-          break;
-        }
-        case 26: {
-          Name = input.ReadString();
-          break;
-        }
-        case 34: {
-          Description = input.ReadString();
           break;
         }
         case 42: {
@@ -3525,14 +2940,6 @@ public sealed partial class TrialRedeemableArtifactOption : pb::IMessage<TrialRe
         }
         case 16: {
           ArtifactEffectId = input.ReadUInt32();
-          break;
-        }
-        case 26: {
-          Name = input.ReadString();
-          break;
-        }
-        case 34: {
-          Description = input.ReadString();
           break;
         }
         case 42: {

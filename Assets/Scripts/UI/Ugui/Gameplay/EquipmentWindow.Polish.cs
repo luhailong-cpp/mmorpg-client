@@ -144,11 +144,11 @@ namespace MmorpgClient.UI.Ugui.Gameplay
 
             Icon(_body, current, 1110, 550, 180);
             string header = UiText.Format(UiTextIds.UI_GAMEPLAY_0748,Name(current),current.EquipLevel,(current.Bound ? UiText.Get(UiTextIds.UI_GAMEPLAY_0743) : UiText.Get(UiTextIds.UI_CORELOOP_0094)));
-            bool hasSignature = !string.IsNullOrWhiteSpace(current.CrafterName);
+            bool hasSignature = current.CrafterPlayerId != 0;
             Label(_body, "PolishCurrentItem", header, 1320, 556, 820, hasSignature ? 84 : 175, 40, true);
             if (hasSignature)
             {
-                string sigText = EquipmentScreenModel.FormatCrafterLine(current.CrafterName, isBook: false);
+                string sigText = EquipmentScreenModel.FormatCrafterLine(current);
                 var sealSprite = SeasonEconomyUiArt.LoadCraftControl("seal_master_signature");
                 if (sealSprite != null)
                 {
@@ -432,7 +432,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             var found = masters.FirstOrDefault(m => m.MasterPlayerId == id);
             if (found == null) return UiText.Format(UiTextIds.UI_GAMEPLAY_0774,id);
             string feeLabel = found.ViewerGetsFreeProxy ? UiText.Get(UiTextIds.UI_GAMEPLAY_0775) : UiText.Format(UiTextIds.UI_GAMEPLAY_0776,found.ProxyForgeFeeGold);
-            return UiText.Format(UiTextIds.UI_GAMEPLAY_0777,found.MasterName,EquipDisplay.FormatSuccessRate(found.TopQualityRateBps),feeLabel);
+            return UiText.Format(UiTextIds.UI_GAMEPLAY_0777,SkillCraftModels.MasterDisplayName(0, found.MasterName, found.MasterPlayerId),EquipDisplay.FormatSuccessRate(found.TopQualityRateBps),feeLabel);
         }
 
         private void RenderPolishOddsModal()

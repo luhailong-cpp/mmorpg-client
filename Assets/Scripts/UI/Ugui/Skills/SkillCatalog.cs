@@ -29,11 +29,11 @@ namespace MmorpgClient.UI.Ugui.Skills
             if (_loaded) return;
             _loaded = true;
             var asset = Resources.Load<TextAsset>("Skills/catalog");
-            if (asset == null) { Debug.LogWarning("技能图鉴目录尚未导入。"); return; }
+            if (asset == null) { Debug.LogWarning("[SkillCatalog] Skills/catalog has not been imported."); return; }
             try
             {
                 var data = JsonUtility.FromJson<CatalogFile>(asset.text);
-                if (data?.skills == null) throw new FormatException("缺少技能目录");
+                if (data?.skills == null) throw new FormatException("Skill catalog has no skills array.");
                 foreach (var entry in data.skills)
                 {
                     if (entry == null || entry.id == 0 || string.IsNullOrWhiteSpace(entry.name) || Index.ContainsKey(entry.id))
@@ -43,7 +43,7 @@ namespace MmorpgClient.UI.Ugui.Skills
                 }
                 Entries.Sort((left, right) => left.id.CompareTo(right.id));
             }
-            catch (Exception error) { Debug.LogWarning("技能图鉴读取失败：" + error.Message); }
+            catch (Exception error) { Debug.LogWarning("[SkillCatalog] Failed to load the skill catalog: " + error.Message); }
         }
     }
 }

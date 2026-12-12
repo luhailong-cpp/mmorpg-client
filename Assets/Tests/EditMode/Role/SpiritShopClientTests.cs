@@ -5,11 +5,18 @@ using MmorpgClient.Game.Battle;
 using MmorpgClient.Game.SpiritShop;
 using MmorpgClient.Net;
 using NUnit.Framework;
+using MmorpgClient.Table;
 
 namespace MmorpgClient.Tests.EditMode.Role
 {
     public sealed class SpiritShopClientTests
     {
+        // 服务端只发配置表行 ID；测试要的展示文字写进客户端配置表，每个用例结束还原。
+        private static readonly TableRowOverlay TableText = new TableRowOverlay();
+
+        [TearDown]
+        public void RestoreTableText() => TableText.Restore();
+
         private sealed class FakeTransport : IBattleTransport
         {
             public ulong PlayerId { get; set; } = 8101;
@@ -54,21 +61,18 @@ namespace MmorpgClient.Tests.EditMode.Role
                 DiamondBalance = diamond,
                 BindDiamondBalance = bindDiamond,
             };
-            info.LimitGroups.Add(new global::SpiritShopLimitGroupView
+            info.LimitGroups.Add(TableText.Describe(new global::SpiritShopLimitGroupView
             {
                 GroupId = SpiritShopModels.StarterLimitGroupId,
-                Name = "首套修行提速终身限额",
                 ResetKind = 0,
                 MaxWeight = 300,
                 UsedWeight = groupUsed,
-            });
-            var g101 = new global::SpiritShopGoodsView
+            }, new SpiritShopLimitGroupTable { Id = SpiritShopModels.StarterLimitGroupId, Name = "首套修行提速终身限额" }));
+            var g101 = TableText.Describe(new global::SpiritShopGoodsView
             {
                 GoodsId = SpiritShopModels.GoodsStarterPack60,
                 TabId = SpiritShopModels.TabStarterPacks,
                 SortOrder = 1,
-                Name = "初阶修行提速包",
-                Description = "永久绑定仅自用",
                 CurrencyType = SpiritShopModels.CurrencyDiamond,
                 UnitPrice = unitPrice,
                 MaxBuyPerRequest = 1,
@@ -76,21 +80,20 @@ namespace MmorpgClient.Tests.EditMode.Role
                 LimitCount = 0,
                 LimitGroupId = SpiritShopModels.StarterLimitGroupId,
                 LimitGroupWeight = 60,
-            };
+            }, new SpiritShopGoodsTable { Id = SpiritShopModels.GoodsStarterPack60, Name = "初阶修行提速包", Description = "永久绑定仅自用" });
             g101.Items.Add(new global::SpiritShopItemEntry { ItemConfigId = 3001, ItemCount = 30, Bound = true });
             g101.Items.Add(new global::SpiritShopItemEntry { ItemConfigId = 3002, ItemCount = 30, Bound = true });
             info.Goods.Add(g101);
 
-            var g201 = new global::SpiritShopGoodsView
+            var g201 = TableText.Describe(new global::SpiritShopGoodsView
             {
                 GoodsId = SpiritShopModels.GoodsStarGuaranteeCharm,
                 TabId = SpiritShopModels.TabAdvancement,
                 SortOrder = 1,
-                Name = "定星保底符",
                 CurrencyType = SpiritShopModels.CurrencyDiamond,
                 UnitPrice = 60,
                 MaxBuyPerRequest = 20,
-            };
+            }, new SpiritShopGoodsTable { Id = SpiritShopModels.GoodsStarGuaranteeCharm, Name = "定星保底符" });
             g201.Items.Add(new global::SpiritShopItemEntry { ItemConfigId = 3405, ItemCount = 1, Bound = true });
             info.Goods.Add(g201);
             return info;
@@ -300,12 +303,11 @@ namespace MmorpgClient.Tests.EditMode.Role
             var info = SampleShopInfo(diamond: 500, bindDiamond: 0);
             info.ServerTimeMs = startMs;
 
-            var g401 = new global::SpiritShopGoodsView
+            var g401 = TableText.Describe(new global::SpiritShopGoodsView
             {
                 GoodsId = SpiritShopModels.GoodsSpringBundle401,
                 TabId = SpiritShopModels.TabFestival,
                 SortOrder = 1,
-                Name = "新春四喜大礼盒",
                 CurrencyType = SpiritShopModels.CurrencyDiamond,
                 UnitPrice = 180,
                 OriginalPrice = 300,
@@ -315,19 +317,18 @@ namespace MmorpgClient.Tests.EditMode.Role
                 EndTimeMs = endMs,
                 MinLevel = 10,
                 LimitCount = 1,
-            };
+            }, new SpiritShopGoodsTable { Id = SpiritShopModels.GoodsSpringBundle401, Name = "新春四喜大礼盒" });
             g401.Items.Add(new global::SpiritShopItemEntry { ItemConfigId = 3001, ItemCount = 60, Bound = true });
             g401.Items.Add(new global::SpiritShopItemEntry { ItemConfigId = 3002, ItemCount = 60, Bound = true });
             g401.Items.Add(new global::SpiritShopItemEntry { ItemConfigId = 3405, ItemCount = 2, Bound = true });
             g401.Items.Add(new global::SpiritShopItemEntry { ItemConfigId = 3402, ItemCount = 1, Bound = true });
             info.Goods.Add(g401);
 
-            var g402 = new global::SpiritShopGoodsView
+            var g402 = TableText.Describe(new global::SpiritShopGoodsView
             {
                 GoodsId = SpiritShopModels.GoodsSpringChoice402,
                 TabId = SpiritShopModels.TabFestival,
                 SortOrder = 2,
-                Name = "新春秘宝自选匣",
                 CurrencyType = SpiritShopModels.CurrencyDiamond,
                 UnitPrice = 120,
                 OriginalPrice = 180,
@@ -337,7 +338,7 @@ namespace MmorpgClient.Tests.EditMode.Role
                 EndTimeMs = endMs,
                 MinLevel = 10,
                 LimitCount = 2,
-            };
+            }, new SpiritShopGoodsTable { Id = SpiritShopModels.GoodsSpringChoice402, Name = "新春秘宝自选匣" });
             g402.Items.Add(new global::SpiritShopItemEntry { ItemConfigId = 3408, ItemCount = 1, Bound = true });
             g402.Items.Add(new global::SpiritShopItemEntry { ItemConfigId = 3412, ItemCount = 1, Bound = true });
             g402.Items.Add(new global::SpiritShopItemEntry { ItemConfigId = 3411, ItemCount = 1, Bound = true });
@@ -403,33 +404,30 @@ namespace MmorpgClient.Tests.EditMode.Role
         public void HighEnhanceGoods205To207AreHiddenUntilHighEnhanceUnlocked()
         {
             var info = SampleShopInfo();
-            info.Goods.Add(new global::SpiritShopGoodsView
+            info.Goods.Add(TableText.Describe(new global::SpiritShopGoodsView
             {
                 GoodsId = SpiritShopModels.GoodsRefineTalisman60,
                 TabId = SpiritShopModels.TabAdvancement,
                 SortOrder = 50,
-                Name = "天工淬灵符（60枚）",
                 CurrencyType = SpiritShopModels.CurrencyDiamond,
                 UnitPrice = 60,
-            });
-            info.Goods.Add(new global::SpiritShopGoodsView
+            }, new SpiritShopGoodsTable { Id = SpiritShopModels.GoodsRefineTalisman60, Name = "天工淬灵符（60枚）" }));
+            info.Goods.Add(TableText.Describe(new global::SpiritShopGoodsView
             {
                 GoodsId = SpiritShopModels.GoodsRefineTalisman300,
                 TabId = SpiritShopModels.TabAdvancement,
                 SortOrder = 60,
-                Name = "天工淬灵符匣（300枚）",
                 CurrencyType = SpiritShopModels.CurrencyDiamond,
                 UnitPrice = 300,
-            });
-            info.Goods.Add(new global::SpiritShopGoodsView
+            }, new SpiritShopGoodsTable { Id = SpiritShopModels.GoodsRefineTalisman300, Name = "天工淬灵符匣（300枚）" }));
+            info.Goods.Add(TableText.Describe(new global::SpiritShopGoodsView
             {
                 GoodsId = SpiritShopModels.GoodsRefineStoneSupply60,
                 TabId = SpiritShopModels.TabAdvancement,
                 SortOrder = 70,
-                Name = "百炼石补给包（60枚）",
                 CurrencyType = SpiritShopModels.CurrencyDiamond,
                 UnitPrice = 60,
-            });
+            }, new SpiritShopGoodsTable { Id = SpiritShopModels.GoodsRefineStoneSupply60, Name = "百炼石补给包（60枚）" }));
 
             Assert.IsTrue(SpiritShopModels.IsHighEnhanceGoods(SpiritShopModels.GoodsRefineTalisman60));
             Assert.IsTrue(SpiritShopModels.IsHighEnhanceGoods(SpiritShopModels.GoodsRefineTalisman300));

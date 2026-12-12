@@ -89,6 +89,7 @@ namespace MmorpgClient.Game
             int shown = Math.Max(1, (int)Math.Ceiling(remainingMs / 60_000.0));
             _minorReminderNext++;
             if (remainingMs <= 0) return;
+            Log($"[anti-addiction] play time reminder minutes_left={shown}");
             Status(UiText.Format(UiTextIds.GAME_GAMECLIENTANTIADDICTION_0011,shown));
         }
     }

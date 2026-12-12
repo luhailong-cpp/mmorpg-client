@@ -143,7 +143,7 @@ namespace MmorpgClient.App
             }
             if (!DevAutoPilot.IsActive || DevAutoPilot.Current.MoveTest || !string.IsNullOrEmpty(DevAutoPilot.Current.AutoQueue))
             {
-                Finish(false, "需要 -zone 自动登录，且不能同时开启 -moveTest 或 -autoQueue。");
+                Finish(false, "requires -zone auto login without -moveTest or -autoQueue");
                 return;
             }
             StartCoroutine(Run());
@@ -152,10 +152,10 @@ namespace MmorpgClient.App
         private void Update()
         {
             if (_done) return;
-            if (!string.IsNullOrEmpty(_exception)) { Finish(false, "运行时异常：" + _exception); return; }
-            if (Time.realtimeSinceStartup >= _deadline) { Finish(false, "验收总超时。"); return; }
+            if (!string.IsNullOrEmpty(_exception)) { Finish(false, "runtime exception: " + _exception); return; }
+            if (Time.realtimeSinceStartup >= _deadline) { Finish(false, "overall verification timeout"); return; }
             if (_connectedOnce && (_game == null || !_game.InGame || !_game.IsGateReady))
-                Finish(false, "验收过程中连接已断开。");
+                Finish(false, "disconnected during verification");
         }
 
         private IEnumerator Run()
@@ -171,7 +171,7 @@ namespace MmorpgClient.App
             }
             if (_done) yield break;
             if (_game == null || !_game.InGame || !TryController(out _controller))
-            { Finish(false, "90 秒内登录或地图控制器未就绪。"); yield break; }
+            { Finish(false, "login or map controller not ready within 90s"); yield break; }
             _connectedOnce = true;
             _game.OnSceneEntered += HandleSceneEntered;
             _report.playerId = _game.PlayerId.ToString(CultureInfo.InvariantCulture);
@@ -193,10 +193,10 @@ namespace MmorpgClient.App
 
             const int expectedRecords = 3;
             if (_report.scenes.Count != expectedRecords || _report.screenshots != expectedRecords)
-            { Finish(false, "场景或截图数量不完整。"); yield break; }
+            { Finish(false, "scene or screenshot count is incomplete"); yield break; }
             foreach (var scene in _report.scenes)
-                if (!scene.passed) { Finish(false, "存在未通过的场景记录。"); yield break; }
-            Finish(true, "三张当前地图真实传送、原图加载、导航一致性、移动及返城验收通过。");
+                if (!scene.passed) { Finish(false, "some scene records did not pass"); yield break; }
+            Finish(true, "three current maps passed real travel, original art loading, navigation consistency, movement and return to the city");
         }
 
 #if UNITY_EDITOR || DEVELOPMENT_BUILD
@@ -207,11 +207,11 @@ namespace MmorpgClient.App
         private IEnumerator VerifyYuexiBay()
         {
             if (!CanUseYuexiBay())
-            { Finish(false, "实际网关或 Gate 不属于显式指定的月汐湾隔离开发服。"); yield break; }
+            { Finish(false, "actual gateway or gate is not the explicitly specified isolated dev server of Yuexi Bay"); yield break; }
             var region = CurrentMapCatalog.Find(YuexiBaySceneId);
             if (!FestivalMapLocalTestPolicy.IsYuexiBayTarget(region, "spring") ||
                 !FestivalMapLocalTestPolicy.IsYuexiBayTarget(region, "mid-autumn"))
-            { Finish(false, "月汐湾双节交付未就绪。"); yield break; }
+            { Finish(false, "Yuexi Bay dual-festival delivery is not ready"); yield break; }
 
             var travel = CityTravelUiRoot.Instance;
             if (_game.CurrentSceneConfigId == YuexiBaySceneId)
@@ -224,7 +224,7 @@ namespace MmorpgClient.App
                     yield return null;
                 if (_done) yield break;
                 if (_game.CurrentSceneConfigId != 1 || _sceneNotifications == beforeLeave)
-                { Finish(false, "已有角色未按服务器通知离开月汐湾。"); yield break; }
+                { Finish(false, "existing role did not leave Yuexi Bay on the server notification"); yield break; }
                 yield return null;
             }
 
@@ -248,7 +248,7 @@ namespace MmorpgClient.App
             try
             {
                 if (!travel.RequestLocalFestivalTravel(YuexiBaySceneId, spring.Appearance))
-                { Finish(false, "月汐湾真实传送请求被本机门禁或传送状态机拒绝。"); yield break; }
+                { Finish(false, "Yuexi Bay travel request was rejected by the local test policy or the travel state machine"); yield break; }
                 float entryDeadline = Time.realtimeSinceStartup + 60f;
                 while (!_done && Time.realtimeSinceStartup < entryDeadline &&
                        (_game.CurrentSceneConfigId != YuexiBaySceneId || _sceneNotifications <= noticeBefore ||
@@ -261,14 +261,14 @@ namespace MmorpgClient.App
                 entry.serverSpawnVerified = serverSpawn.HasValue && Vector3.Distance(serverSpawn.Value, spring.Spawn) < .05f;
                 if (!entry.serverSpawnVerified || _game.CurrentSceneConfigId != YuexiBaySceneId || entry.sceneNotifications <= 0 ||
                     _game.CurrentSceneId == 0 || !TryController(out _controller))
-                { Finish(false, "服务器入场、原始出生坐标或角色控制器未匹配。"); yield break; }
+                { Finish(false, "server scene entry, original spawn position or player controller did not match"); yield break; }
             }
             finally { _game.World.OnActorSpawned -= ObserveSpawn; }
 
             // 和玩家滚轮拉近使用相同的相机范围。全景时可见分片超出流送预算，底图会补齐。
             var cameraRig = _app.WorldMap.CameraRig;
             if (cameraRig == null)
-            { Finish(false, "月汐湾没有活动地图相机。"); yield break; }
+            { Finish(false, "Yuexi Bay has no active map camera"); yield break; }
             cameraRig.SetZoom(cameraRig.MinimumZoom);
             cameraRig.Snap();
             SetPhase("spring_spawn_tiles");
@@ -289,7 +289,7 @@ namespace MmorpgClient.App
             }
             if (entry.walkableCells != 952 || entry.walkableCells + entry.blockedCells != 24912 ||
                 entry.navigationMismatches != 0 || entry.spawnError > .05f || !spring.SharesNavigationWith(autumn))
-            { Finish(false, "客户端活动导航与已发布的双节掩码或出生点不同。"); yield break; }
+            { Finish(false, "client active navigation differs from the published dual-festival mask or spawn"); yield break; }
 
             SetPhase("spring_south_dock");
             yield return WalkYuexiDock(spring, YuexiSouthDock, entry);
@@ -303,7 +303,7 @@ namespace MmorpgClient.App
             ulong instance = _game.CurrentSceneId, entity = _game.World.LocalEntity;
             int notices = _sceneNotifications;
             if (!travel.RequestLocalFestivalTravel(YuexiBaySceneId, autumn.Appearance))
-            { Finish(false, "月汐湾中秋外观未通过同图切换入口。"); yield break; }
+            { Finish(false, "Yuexi Bay mid-autumn appearance did not pass the same-map switch entry"); yield break; }
             yield return WaitForTiles(autumn);
             if (_done || !ControllerValid()) yield break;
             var second = new SceneEvidence {
@@ -315,7 +315,7 @@ namespace MmorpgClient.App
             };
             _report.scenes.Add(second);
             if (!second.feetPreservedOnSwitch)
-            { Finish(false, "双节切换改变了服务器场景、人物或脚点。"); yield break; }
+            { Finish(false, "festival switch changed the server scene, actor or feet position"); yield break; }
 
             SetPhase("mid_autumn_north_dock");
             yield return WalkYuexiDock(autumn, YuexiNorthDock, second);
@@ -323,7 +323,7 @@ namespace MmorpgClient.App
             if (_done) yield break;
             second.passed = true;
             CaptureTileEvidence(second);
-            Finish(true, "月汐湾真实进场、服务器出生、双码头权威落点、禁行输入拒绝及双节切换通过。");
+            Finish(true, "Yuexi Bay passed real entry, server spawn, both authoritative dock landings, blocked input rejection and the festival switch");
         }
 
         private IEnumerator WalkYuexiDock(CurrentMapDefinition region, Vector3 target, SceneEvidence evidence)
@@ -331,14 +331,14 @@ namespace MmorpgClient.App
             evidence.pathTarget = Coordinates(target);
             int beforeReconcile = _game.MoveReconcileCount, beforeAck = _game.MoveAckCount;
             if (!_controller.ClickAt(target))
-            { Finish(false, "实际控制器拒绝月汐湾码头的点击目标。"); yield break; }
+            { Finish(false, "live controller rejected the Yuexi Bay dock click target"); yield break; }
             float deadline = Time.realtimeSinceStartup + 30f;
             while (!_done && Time.realtimeSinceStartup < deadline &&
                    (_controller.PathDestination.HasValue || _controller.IsMoving || _game.IsMoving))
             {
                 if (!ControllerValid()) yield break;
                 if (!_controller.Navigation.IsWalkable(_controller.FeetPosition))
-                { Finish(false, "控制器脚点进入已标阻挡格。"); yield break; }
+                { Finish(false, "controller feet entered a blocked cell"); yield break; }
                 yield return null;
             }
             if (_done || !ControllerValid()) yield break;
@@ -350,12 +350,12 @@ namespace MmorpgClient.App
             evidence.movementAcks = _game.MoveAckCount - beforeAck;
             evidence.movementReconciles = _game.MoveReconcileCount - beforeReconcile;
             if (evidence.pathError >= .4f || _controller.IsMoving || _game.IsMoving)
-            { Finish(false, $"实际联网控制器没有停在目标码头。误差 {evidence.pathError:F3} 米。"); yield break; }
+            { Finish(false, $"live controller did not stop at the target dock error_m={evidence.pathError:F3}"); yield break; }
 
             // 两个码头的北侧都是水面。选择足够深的邻近点，让阻挡位移越过服务端 0.5 米回执阈值。
             var forbidden = target + Vector3.forward * 4f;
             if (region.IsWalkable(forbidden) || !CanUseYuexiBay())
-            { Finish(false, "码头北侧水面探针有效性检查失败，或当前连接不再属于隔离开发服。"); yield break; }
+            { Finish(false, "water probe north of the dock failed its validity check, or the connection no longer belongs to the isolated dev server"); yield break; }
 
             Vector3? authoritative = null;
             uint sequence = 0;
@@ -385,14 +385,14 @@ namespace MmorpgClient.App
                     Distance(authoritative.Value, stopped) <= .4f &&
                     Distance(authoritative.Value, _controller.FeetPosition) <= .3f;
                 if (!evidence.authoritativeLegalEndpointConfirmed)
-                    Finish(false, "未收到匹配的服务端阻挡裁决，或权威位置未到达码头。");
+                    Finish(false, "no matching server block verdict received, or the authoritative position did not reach the dock");
             }
             finally { _game.OnMoveAcknowledged -= Observe; }
         }
 #else
         private IEnumerator VerifyYuexiBay()
         {
-            Finish(false, "月汐湾联调只允许在开发构建运行。");
+            Finish(false, "Yuexi Bay integration check only runs in development builds");
             yield break;
         }
 #endif
@@ -416,7 +416,7 @@ namespace MmorpgClient.App
             var evidence = new SceneEvidence { sceneConfigId = sceneConfigId };
             _report.scenes.Add(evidence);
             var region = CurrentMapCatalog.FindForOnline(sceneConfigId);
-            if (region == null) { Finish(false, "目标场景没有当前地图交付。"); yield break; }
+            if (region == null) { Finish(false, "target scene has no current map delivery"); yield break; }
             evidence.mapKey = region.Key;
             evidence.appearance = region.Appearance;
             evidence.resourcePath = region.TexturePath;
@@ -435,7 +435,7 @@ namespace MmorpgClient.App
             if (_done) yield break;
             if (_game.CurrentSceneConfigId != sceneConfigId || _sceneNotifications <= notificationStart ||
                 !TryController(out _controller) || !MapReady(region))
-            { Finish(false, "目标场景未同时收到服务端通知、地图贴图和控制器就绪。"); yield break; }
+            { Finish(false, "target scene did not get the server notification, map texture and a ready controller together"); yield break; }
             CityTravelUiRoot.Instance.HidePanel();
             _controller.SetScriptedInputOwner(true);
             yield return new WaitForSecondsRealtime(.8f);
@@ -446,7 +446,7 @@ namespace MmorpgClient.App
             evidence.spawnError = Distance(_controller.FeetPosition, expectedSpawn);
             var nav = _controller.Navigation;
             if (!nav.IsWalkable(_controller.FeetPosition) || evidence.spawnError > 2f)
-            { Finish(false, "服务端出生点与当前地图的可走出生点不一致。"); yield break; }
+            { Finish(false, "server spawn does not match the walkable spawn of the current map"); yield break; }
             for (int x = 0; x < nav.Width; ++x)
             for (int z = 0; z < nav.Depth; ++z)
             {
@@ -458,14 +458,14 @@ namespace MmorpgClient.App
             Debug.Log($"{Prefix} NAV scene={sceneConfigId} walkable={evidence.walkableCells} blocked={evidence.blockedCells} " +
                 $"mismatches={evidence.navigationMismatches} spawn_error={evidence.spawnError:F3}");
             if (evidence.walkableCells == 0 || evidence.blockedCells == 0 || evidence.navigationMismatches != 0)
-            { Finish(false, "导航探针不完整或控制器导航与地图不一致。"); yield break; }
+            { Finish(false, "navigation probe is incomplete or controller navigation does not match the map"); yield break; }
 
             SetPhase("move_" + sceneConfigId);
             int acksStart = _game.MoveAckCount;
             int reconcilesStart = _game.MoveReconcileCount;
             var wasdStart = _controller.FeetPosition;
             if (!FindStraightDirection(nav, wasdStart, out var direction, 8f))
-            { Finish(false, "出生点附近找不到本轮要求的合法直路。"); yield break; }
+            { Finish(false, "no legal straight path of the required length near the spawn"); yield break; }
             _controller.SetDebugDirection(direction);
             yield return new WaitForSecondsRealtime(.6f);
             if (!ControllerValid()) yield break;
@@ -474,12 +474,12 @@ namespace MmorpgClient.App
             if (!ControllerValid()) yield break;
             evidence.wasdDistance = Distance(wasdStart, _controller.FeetPosition);
             if (evidence.wasdDistance < 2f || !nav.IsWalkable(_controller.FeetPosition))
-            { Finish(false, "合法方向的 WASD 移动未生效或越出道路。"); yield break; }
+            { Finish(false, "WASD move in a legal direction had no effect or left the road"); yield break; }
             if (!FindPathTarget(nav, _controller.FeetPosition, out var target, 8f))
-            { Finish(false, "找不到本轮要求距离的连通寻路目标。"); yield break; }
+            { Finish(false, "no connected path target at the required distance"); yield break; }
             evidence.pathTarget = Coordinates(target);
             if (!_controller.ClickAt(target))
-            { Finish(false, "正式点击寻路接口拒绝了可达目标。"); yield break; }
+            { Finish(false, "click-to-move rejected a reachable target"); yield break; }
             deadline = Time.realtimeSinceStartup + 25f;
             while (!_done && Time.realtimeSinceStartup < deadline)
             {
@@ -499,7 +499,7 @@ namespace MmorpgClient.App
             // NotifyMoveAck 仅在服务器纠偏时发送；合法移动不应期待 ACK。
             // 此处只证明客户端行走且没有被回拉，权威接受需另取服务端/旁观者位置证据。
             if (evidence.pathError > 1.5f || !nav.IsWalkable(_controller.FeetPosition) || evidence.movementReconciles != 0)
-            { Finish(false, "合法道路寻路未抵达或出现服务端回拉。"); yield break; }
+            { Finish(false, "legal road path did not arrive or was snapped back by the server"); yield break; }
             evidence.dayScreenshot = "scene-" + sceneConfigId + "-" + region.Appearance + ".png";
             yield return WaitForTiles(region);
             if (_done) yield break;
@@ -570,7 +570,7 @@ namespace MmorpgClient.App
         {
             float deadline = Time.realtimeSinceStartup + 20f;
             while (!_done && Time.realtimeSinceStartup < deadline && !MapReady(region)) yield return null;
-            if (!_done && !MapReady(region)) Finish(false, "运行分片在20秒内未按实际视域全部就绪，底图回退不算通过。");
+            if (!_done && !MapReady(region)) Finish(false, "runtime tiles for the actual view were not all ready within 20s; the base map fallback does not count as a pass");
         }
 
         private void CaptureTileEvidence(SceneEvidence evidence)
@@ -586,7 +586,7 @@ namespace MmorpgClient.App
         private bool ControllerValid()
         {
             if (TryController(out var current) && ReferenceEquals(current, _controller)) return true;
-            Finish(false, "当前阶段的角色控制器意外消失。");
+            Finish(false, "player controller disappeared during the current phase");
             return false;
         }
 
@@ -637,16 +637,16 @@ namespace MmorpgClient.App
             Texture2D screenshot = null;
             try
             {
-                if (Screen.width < 640 || Screen.height < 360) throw new InvalidOperationException("图形窗口分辨率不足。");
+                if (Screen.width < 640 || Screen.height < 360) throw new InvalidOperationException("Game window resolution is too low.");
                 // Ask Unity for the completed game view; ReadPixels without an explicit target
                 // can read a stale backbuffer on D3D12 even after WaitForEndOfFrame.
                 screenshot = ScreenCapture.CaptureScreenshotAsTexture(1);
-                if (screenshot == null) throw new InvalidOperationException("未取得游戏最终帧。");
+                if (screenshot == null) throw new InvalidOperationException("Final game frame is unavailable.");
                 var pixels = screenshot.GetPixels32();
                 byte min = 255, max = 0;
                 for (int i = 0; i < pixels.Length; i += 401)
                 { min = Math.Min(min, pixels[i].r); max = Math.Max(max, pixels[i].r); }
-                if (max - min < 25) throw new InvalidOperationException("截图疑似空白画面。");
+                if (max - min < 25) throw new InvalidOperationException("Screenshot appears to be blank.");
                 File.WriteAllBytes(Path.Combine(_output, name), screenshot.EncodeToPNG());
                 ++_report.screenshots;
                 _report.screenWidth = Screen.width;
@@ -654,7 +654,7 @@ namespace MmorpgClient.App
                 Debug.Log(Prefix + " SCREENSHOT " + name);
                 SaveReport();
             }
-            catch (Exception error) { Finish(false, "截图失败：" + error.Message); }
+            catch (Exception error) { Finish(false, "screenshot failed: " + error.Message); }
             finally { if (screenshot != null) Destroy(screenshot); }
         }
 

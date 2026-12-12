@@ -81,10 +81,9 @@ namespace MmorpgClient.UI.Ugui.Pet
             float scrollH = panelH - 186f;
             Scroll("PetSkillDetail", _body, x + 24f, scrollY, width - 48f, scrollH, out var content);
             float textWidth = width - 48f;
-            string category = string.IsNullOrEmpty(definition.category) ||
-                string.Equals(definition.category, definition.KindLabel, StringComparison.Ordinal)
+            string category = string.Equals(definition.CategoryLabel, definition.KindLabel, StringComparison.Ordinal)
                 ? definition.KindLabel
-                : definition.KindLabel + " · " + definition.category;
+                : definition.KindLabel + " · " + definition.CategoryLabel;
             Label("PetSkillCategory", content, 0f, 0f, textWidth, 34f, UiText.Get(UiTextIds.UI_PET_0164) + category, 22f, Ink);
             string descText = UiText.Get(UiTextIds.UI_PET_0165) + (string.IsNullOrEmpty(definition.description) ? "—" : definition.description);
             var description = Label("PetSkillDescription", content, 0f, 40f, textWidth, 120f, descText, 22f, Ink,

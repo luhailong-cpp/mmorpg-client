@@ -7,6 +7,7 @@ using Google.Protobuf;
 using MmorpgClient.Game.Battle;
 using MmorpgClient.Game.Pet;
 using MmorpgClient.Net;
+using MmorpgClient.Table;
 using MmorpgClient.UI.Ugui;
 using MmorpgClient.UI.Ugui.Pet;
 using MmorpgClient.UI.Ugui.Skills;
@@ -26,6 +27,9 @@ namespace MmorpgClient.UI.EditorTools
     /// </summary>
     public static class PetCultivationFidelityCapture
     {
+        // 服务端只发配置表行 ID；样例文字写进客户端配置表。验收在独立的编辑器进程里跑，跑完即退出，不还原。
+        private static readonly TableRowOverlay TableText = new TableRowOverlay();
+
         public static string OutputDirectory { get; set; } = Path.GetFullPath(Path.Combine(
             Application.dataPath, "../.codex-artifacts/pet-ui-fidelity-v1"));
 
@@ -380,63 +384,63 @@ namespace MmorpgClient.UI.EditorTools
         {
             var list = new PetListInfo { MaxPets = 8, ActivePetId = 900001 };
 
-            var jiangling = new PetInfo
+            var jiangling = TableText.Describe(new PetInfo
             {
                 PetId = 900001, PetTableId = 6, ModelId = 1006, Name = "绛铃", Level = 65,
                 Growth = 11850, RemainingPoints = 6, TotalPoints = 32, IsActive = true,
-                CultivationTier = 4, CultivationTierName = "神兽", CultivationArtKey = "divine",
+                CultivationTier = 4, CultivationArtKey = "divine",
                 Derived = new PetDerivedInfo
                 {
                     Health = 4280, MaxHealth = 4280, Mana = 1860, MaxMana = 1860,
                     PhysicalAttack = 1140, MagicAttack = 1695, Defense = 742, Speed = 588
                 },
-                NextTier = new PetTierAscensionInfo
+                NextTier = TableText.Describe(new PetTierAscensionInfo
                 {
-                    NextTier = 5, NextTierName = "圣兽", MinPetLevel = 60,
+                    NextTier = 5, MinPetLevel = 60,
                     CostItemId = 3406, CostItemCount = 5, OwnedItemCount = 8,
                     CostGold = 50000, BonusEntryPoints = 8, CanAscend = true
-                },
+                }, new PetTierTable { Id = 5, Name = "圣兽" }),
                 Entries = new PetEntriesInfo
                 {
                     PetId = 900001, StateVersion = 1, ConfigVersion = 1,
                     TotalPoints = 26, RemainingPoints = 22, Effective = true, ActivePresetSlot = 1
                 }
-            };
+            }, new PetTierTable { Id = 4, Name = "神兽" });
             AddDimensions(jiangling, 8, 12, 4, 8);
             jiangling.Entries.Presets.Add(new PetEntryPresetSummary { SlotId = 1, Tag = 1, UsedPoints = 4 });
             jiangling.Entries.Presets.Add(new PetEntryPresetSummary { SlotId = 2, Tag = 2, UsedPoints = 0 });
             jiangling.Entries.Presets.Add(new PetEntryPresetSummary { SlotId = 3, Tag = 3, UsedPoints = 0 });
-            jiangling.Entries.Entries.Add(new PetEntryInfo { Id = 501, Sort = 1, Name = "物理伤害", Category = 1, Channel = 1, Cap = 20, PerPointBps = 50, Allocated = 0, EffectiveBps = 0, Icon = "physical" });
-            jiangling.Entries.Entries.Add(new PetEntryInfo { Id = 502, Sort = 2, Name = "法术伤害", Category = 1, Channel = 1, Cap = 20, PerPointBps = 50, Allocated = 4, EffectiveBps = 200, Icon = "magic" });
-            jiangling.Entries.Entries.Add(new PetEntryInfo { Id = 503, Sort = 3, Name = "封物命中", Category = 2, Channel = 2, Cap = 20, PerPointBps = 50, Allocated = 0, EffectiveBps = 0, Icon = "seal" });
-            jiangling.Entries.Entries.Add(new PetEntryInfo { Id = 504, Sort = 4, Name = "混乱命中", Category = 2, Channel = 2, Cap = 20, PerPointBps = 50, Allocated = 0, EffectiveBps = 0, Icon = "confusion" });
-            jiangling.Entries.Entries.Add(new PetEntryInfo { Id = 505, Sort = 5, Name = "治疗效果", Category = 3, Channel = 3, Cap = 20, PerPointBps = 50, Allocated = 0, EffectiveBps = 0, Icon = "healing" });
-            jiangling.Entries.Entries.Add(new PetEntryInfo { Id = 506, Sort = 6, Name = "护盾容量", Category = 3, Channel = 3, Cap = 20, PerPointBps = 50, Allocated = 0, EffectiveBps = 0, Icon = "shield" });
+            jiangling.Entries.Entries.Add(TableText.Describe(new PetEntryInfo { Id = 501, Sort = 1, Category = 1, Channel = 1, Cap = 20, PerPointBps = 50, Allocated = 0, EffectiveBps = 0, Icon = "physical" }, new PetEntryTable { Id = 501, Name = "物理伤害" }));
+            jiangling.Entries.Entries.Add(TableText.Describe(new PetEntryInfo { Id = 502, Sort = 2, Category = 1, Channel = 1, Cap = 20, PerPointBps = 50, Allocated = 4, EffectiveBps = 200, Icon = "magic" }, new PetEntryTable { Id = 502, Name = "法术伤害" }));
+            jiangling.Entries.Entries.Add(TableText.Describe(new PetEntryInfo { Id = 503, Sort = 3, Category = 2, Channel = 2, Cap = 20, PerPointBps = 50, Allocated = 0, EffectiveBps = 0, Icon = "seal" }, new PetEntryTable { Id = 503, Name = "封物命中" }));
+            jiangling.Entries.Entries.Add(TableText.Describe(new PetEntryInfo { Id = 504, Sort = 4, Category = 2, Channel = 2, Cap = 20, PerPointBps = 50, Allocated = 0, EffectiveBps = 0, Icon = "confusion" }, new PetEntryTable { Id = 504, Name = "混乱命中" }));
+            jiangling.Entries.Entries.Add(TableText.Describe(new PetEntryInfo { Id = 505, Sort = 5, Category = 3, Channel = 3, Cap = 20, PerPointBps = 50, Allocated = 0, EffectiveBps = 0, Icon = "healing" }, new PetEntryTable { Id = 505, Name = "治疗效果" }));
+            jiangling.Entries.Entries.Add(TableText.Describe(new PetEntryInfo { Id = 506, Sort = 6, Category = 3, Channel = 3, Cap = 20, PerPointBps = 50, Allocated = 0, EffectiveBps = 0, Icon = "shield" }, new PetEntryTable { Id = 506, Name = "护盾容量" }));
 
-            var guideng = new PetInfo
+            var guideng = TableText.Describe(new PetInfo
             {
                 PetId = 900002, PetTableId = 8, ModelId = 1008, Name = "桂灯童", Level = 61,
                 Growth = 11200, RemainingPoints = 4, TotalPoints = 28, IsActive = false,
-                CultivationTier = 2, CultivationTierName = "变异", CultivationArtKey = "mutant",
+                CultivationTier = 2, CultivationArtKey = "mutant",
                 Derived = new PetDerivedInfo
                 {
                     Health = 3650, MaxHealth = 3650, Mana = 1420, MaxMana = 1420,
                     PhysicalAttack = 1320, MagicAttack = 880, Defense = 660, Speed = 640
                 }
-            };
+            }, new PetTierTable { Id = 2, Name = "变异" });
             AddDimensions(guideng, 6, 4, 12, 6);
 
-            var landuoxian = new PetInfo
+            var landuoxian = TableText.Describe(new PetInfo
             {
                 PetId = 900003, PetTableId = 10, ModelId = 1010, Name = "岚铎仙", Level = 58,
                 Growth = 10940, RemainingPoints = 2, TotalPoints = 24, IsActive = false,
-                CultivationTier = 3, CultivationTierName = "灵兽", CultivationArtKey = "spirit",
+                CultivationTier = 3, CultivationArtKey = "spirit",
                 Derived = new PetDerivedInfo
                 {
                     Health = 4920, MaxHealth = 4920, Mana = 1580, MaxMana = 1580,
                     PhysicalAttack = 840, MagicAttack = 1120, Defense = 910, Speed = 495
                 }
-            };
+            }, new PetTierTable { Id = 3, Name = "灵兽" });
             AddDimensions(landuoxian, 14, 6, 2, 2);
 
             list.Pets.Add(jiangling);
@@ -450,10 +454,10 @@ namespace MmorpgClient.UI.EditorTools
             string[] names = { "体质", "灵力", "力量", "敏捷" };
             uint[] vals = { con, spr, str, agi };
             for (uint i = 0; i < 4; i++)
-                pet.Dimensions.Add(new PetDimensionInfo
+                pet.Dimensions.Add(TableText.Describe(new PetDimensionInfo
                 {
-                    DimensionId = 401 + i, Name = names[i], Allocated = vals[i], Value = 40 + vals[i] * 3, Cap = 100
-                });
+                    DimensionId = 401 + i, Allocated = vals[i], Value = 40 + vals[i] * 3, Cap = 100
+                }, new AttributeDimensionTable { Id = 401 + i, Name = names[i] }));
         }
 
         private static void Require(bool condition, string message)

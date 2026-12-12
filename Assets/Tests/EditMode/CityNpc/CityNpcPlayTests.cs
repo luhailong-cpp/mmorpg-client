@@ -5,6 +5,7 @@ using Google.Protobuf.WellKnownTypes;
 using MmorpgClient.Game.Battle;
 using MmorpgClient.Game.CityNpc;
 using MmorpgClient.Game.Team;
+using MmorpgClient.Table;
 using MmorpgClient.Tests.EditMode.Tianyong;
 using MmorpgClient.UI.Ugui.Gameplay;
 using NUnit.Framework;
@@ -18,6 +19,12 @@ namespace MmorpgClient.Tests.EditMode.CityNpc
     /// </summary>
     public sealed class CityNpcPlayTests
     {
+        // 服务端只发配置表行 ID；测试要的展示文字写进客户端配置表，每个用例结束还原。
+        private static readonly TableRowOverlay TableText = new TableRowOverlay();
+
+        [TearDown]
+        public void RestoreTableText() => TableText.Restore();
+
         private static readonly string[] OfficialNineAppearanceIds =
         {
             "00_reference_topright_boy",
@@ -92,7 +99,7 @@ namespace MmorpgClient.Tests.EditMode.CityNpc
 
             // 地名映射表同样 100% 去问道化
             Assert.That(CityNpcCatalog.ResolveMapDisplayName(1u), Is.EqualTo("归元城"));
-            Assert.That(CityNpcCatalog.ResolveMapDisplayName(2u), Is.EqualTo("八景岛"));
+            Assert.That(CityNpcCatalog.ResolveMapDisplayName(6u), Is.EqualTo("沧澜港"));
             Assert.That(CityNpcCatalog.ResolveMapDisplayName(3u), Is.EqualTo("月汐湾"));
             Assert.That(CityNpcCatalog.ResolveMapDisplayName(4u), Is.EqualTo("青岚镇"));
         }
@@ -172,16 +179,16 @@ namespace MmorpgClient.Tests.EditMode.CityNpc
             ulong day1UtcMs = 1_764_120_000_000UL;
             ulong day2UtcMs = day1UtcMs + 86_400_000UL;
 
-            var f1 = CityNpcCatalog.DrawWuxingFortune(10001UL, day1UtcMs, 2u);
-            var f1Again = CityNpcCatalog.DrawWuxingFortune(10001UL, day1UtcMs + 3_600_000UL, 2u);
+            var f1 = CityNpcCatalog.DrawWuxingFortune(10001UL, day1UtcMs, 6u);
+            var f1Again = CityNpcCatalog.DrawWuxingFortune(10001UL, day1UtcMs + 3_600_000UL, 6u);
             var fTide4 = CityNpcCatalog.DrawWuxingFortune(10001UL, day1UtcMs, 4u);
-            var fDay2 = CityNpcCatalog.DrawWuxingFortune(10001UL, day2UtcMs, 2u);
+            var fDay2 = CityNpcCatalog.DrawWuxingFortune(10001UL, day2UtcMs, 6u);
 
             Assert.That(f1.DateKeyUtc8, Is.EqualTo(f1Again.DateKeyUtc8));
             Assert.That(f1.ElementName, Is.EqualTo(f1Again.ElementName));
             Assert.That(f1.SignGrade, Is.EqualTo(f1Again.SignGrade));
             Assert.That(f1.OverheadTag, Is.EqualTo(f1Again.OverheadTag));
-            Assert.That(f1.TravelHint, Does.Contain("八景岛"));
+            Assert.That(f1.TravelHint, Does.Contain("沧澜港"));
             Assert.That(fTide4.TravelHint, Does.Contain("青岚镇"));
             Assert.That(fDay2.DateKeyUtc8, Is.Not.EqualTo(f1.DateKeyUtc8));
         }
@@ -225,15 +232,15 @@ namespace MmorpgClient.Tests.EditMode.CityNpc
             var state = new CityNpcState();
             state.BindPlayer(8801UL);
 
-            // 1. 顺路捎物：接单 -> 进入无关图不变 -> 进入目标图八景岛(2)送达 -> 归档计数 +1
-            Assert.That(state.AcceptErrand("errand_bajing_ink"), Is.True);
-            Assert.That(state.AcceptErrand("errand_bajing_ink"), Is.False);
-            Assert.That(state.GetErrandStatus("errand_bajing_ink"), Is.EqualTo(CityNpcErrandStatus.Active));
+            // 1. 顺路捎物：接单 -> 进入无关图不变 -> 进入目标图沧澜港(6)送达 -> 归档计数 +1
+            Assert.That(state.AcceptErrand("errand_canglan_ink"), Is.True);
+            Assert.That(state.AcceptErrand("errand_canglan_ink"), Is.False);
+            Assert.That(state.GetErrandStatus("errand_canglan_ink"), Is.EqualTo(CityNpcErrandStatus.Active));
             Assert.That(state.ObserveAuthoritativeScene(1u), Is.False);
             Assert.That(state.ObserveAuthoritativeScene(3u), Is.False);
-            Assert.That(state.ObserveAuthoritativeScene(2u), Is.True);
-            Assert.That(state.GetErrandStatus("errand_bajing_ink"), Is.EqualTo(CityNpcErrandStatus.ReadyToArchive));
-            Assert.That(state.ArchiveErrand("errand_bajing_ink"), Is.True);
+            Assert.That(state.ObserveAuthoritativeScene(6u), Is.True);
+            Assert.That(state.GetErrandStatus("errand_canglan_ink"), Is.EqualTo(CityNpcErrandStatus.ReadyToArchive));
+            Assert.That(state.ArchiveErrand("errand_canglan_ink"), Is.True);
             Assert.That(state.ArchivedErrandCount, Is.EqualTo(1));
 
             // 2. 战斗结算：木桩(301)记录实战输出与历史最佳对比；残局(311)逃跑/战败不点亮，权威胜利点亮一次
@@ -446,10 +453,10 @@ namespace MmorpgClient.Tests.EditMode.CityNpc
             uint body, uint spirit, uint power, uint agility, double healBps = 0d, double shieldBps = 0d)
         {
             var panel = new global::AttributePanelInfo { Level = 60 };
-            panel.Dimensions.Add(new global::AttributeDimensionInfo { DimensionId = 101u, Name = "体质", Allocated = body });
-            panel.Dimensions.Add(new global::AttributeDimensionInfo { DimensionId = 102u, Name = "灵力", Allocated = spirit });
-            panel.Dimensions.Add(new global::AttributeDimensionInfo { DimensionId = 103u, Name = "力量", Allocated = power });
-            panel.Dimensions.Add(new global::AttributeDimensionInfo { DimensionId = 104u, Name = "敏捷", Allocated = agility });
+            panel.Dimensions.Add(TableText.Describe(new global::AttributeDimensionInfo { DimensionId = 101u, Allocated = body }, new AttributeDimensionTable { Id = 101u, Name = "体质" }));
+            panel.Dimensions.Add(TableText.Describe(new global::AttributeDimensionInfo { DimensionId = 102u, Allocated = spirit }, new AttributeDimensionTable { Id = 102u, Name = "灵力" }));
+            panel.Dimensions.Add(TableText.Describe(new global::AttributeDimensionInfo { DimensionId = 103u, Allocated = power }, new AttributeDimensionTable { Id = 103u, Name = "力量" }));
+            panel.Dimensions.Add(TableText.Describe(new global::AttributeDimensionInfo { DimensionId = 104u, Allocated = agility }, new AttributeDimensionTable { Id = 104u, Name = "敏捷" }));
             if (healBps > 0d || shieldBps > 0d)
             {
                 panel.SupportEffects = new global::SupportEffectSummary

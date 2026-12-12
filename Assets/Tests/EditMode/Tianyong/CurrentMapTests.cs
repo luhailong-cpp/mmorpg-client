@@ -54,43 +54,6 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
         }
 
         [Test]
-        public void InstalledBajingBodySharesNavigationAcrossFestivalsAndEnablesOnlineTravel()
-        {
-            var spring = CurrentMapCatalog.Find(2u);
-            Assert.That(spring.Revision, Is.EqualTo("bajing-continuous-20261127-v001"));
-            Assert.That(spring.Appearance, Is.EqualTo("spring"));
-            Assert.That(spring.CanTravelOnline, Is.True);
-            var midAutumn = spring.ForAppearance("mid-autumn");
-            Assert.That(midAutumn, Is.Not.Null);
-            Assert.That(spring.SharesNavigationWith(midAutumn), Is.True);
-            Assert.That(spring.Spawn, Is.EqualTo(new Vector3(205, 0, 70)));
-            Assert.That(spring.EffectiveWorldRect.width, Is.EqualTo(420f));
-            Assert.That(spring.EffectiveWorldRect.height, Is.EqualTo(420f));
-            var navigation = spring.CreateNavigation();
-            var centralTaiji = new Vector3(166.66667f, 0f, 200.41667f);
-            Assert.That(navigation.FindPath(spring.Spawn, centralTaiji).Count, Is.GreaterThanOrEqualTo(2));
-            Assert.That(navigation.IsWalkable(new Vector3(-12.5f, 0f, 198.33333f)), Is.False);
-
-            foreach (var appearance in new[] { spring, midAutumn })
-            {
-                var layout = appearance.LoadTexture();
-                Assert.That(layout.width, Is.EqualTo(8184));
-                Assert.That(layout.height, Is.EqualTo(5952));
-                Assert.That(layout.mipmapCount, Is.EqualTo(1));
-                var tile = Resources.Load<Texture2D>(appearance.ResourceFolder + "tiles/r08_c11");
-                Assert.That(tile, Is.Not.Null);
-                Assert.That(tile.width, Is.EqualTo(1024));
-                Assert.That(tile.height, Is.EqualTo(1024));
-            }
-
-            var online = CurrentMapCatalog.FindForOnline(2u);
-            Assert.That(online, Is.SameAs(spring));
-            Assert.That(online.IsModern, Is.True);
-            Assert.That(online.CanTravelOnline, Is.True);
-            Assert.That(online.ForAppearance("spring"), Is.Not.Null);
-        }
-
-        [Test]
         public void InstalledMainCityUsesDedicatedGuiyuanAssetsAndIndependentNavigation()
         {
             var main = CurrentMapCatalog.Find(1u);
@@ -107,7 +70,7 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
             Assert.That(CurrentMapCatalog.FindForOnline("main"), Is.SameAs(main));
             Assert.That(main.SharesNavigationWith(qinglan), Is.False);
             Assert.That(main.Spawn, Is.EqualTo(new Vector3(150f, 0f, 64f)));
-            foreach (uint removedId in new[] { 5u, 8u, 9u, 26u, 32u, 8001u, 11005u })
+            foreach (uint removedId in new[] { 2u, 5u, 7u, 8u, 9u, 13u, 26u, 32u, 8001u, 11005u, 19003u, 33009u })
                 Assert.That(CurrentMapCatalog.Find(removedId), Is.Null);
         }
 

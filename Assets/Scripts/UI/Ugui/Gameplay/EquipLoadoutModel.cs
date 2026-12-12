@@ -564,7 +564,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                 {
                     var p = pets[i];
                     if (p != null && p.PetId == selectedPetId)
-                        return string.IsNullOrWhiteSpace(p.Name) ? UiText.Format(UiTextIds.GAME_CORELOOP_0389,p.PetTableId) : p.Name;
+                        return string.IsNullOrWhiteSpace(p.DisplayName) ? UiText.Format(UiTextIds.GAME_CORELOOP_0389,p.PetTableId) : p.DisplayName;
                 }
             }
             return UiText.Get(UiTextIds.UI_GAMEPLAY_0408);

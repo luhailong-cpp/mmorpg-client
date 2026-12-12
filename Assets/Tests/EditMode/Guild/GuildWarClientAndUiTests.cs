@@ -75,7 +75,7 @@ namespace MmorpgClient.Tests.EditMode.Guild
             // 部分到账 / 被拒 / 中止都不能说"已到账"。
             _client.ClaimDividend();
             _net.Reply(new ClaimGuildWarDividendResponse { ClaimedCount = 2, AssetOrderStatus = GuildAssetOrderStatus.AppliedPartial });
-            Assert.That(_client.Status, Is.EqualTo("奖励发放异常，未能全部到账，请联系客服处理。"));
+            Assert.That(_client.Status, Is.EqualTo(UiText.Get(UiTextIds.GAME_GUILD_0320)));
             Assert.That(assets, Is.EqualTo(2));
         }
 
@@ -91,7 +91,7 @@ namespace MmorpgClient.Tests.EditMode.Guild
 
             _client.PostBounty(20011UL, GuildWarBountyTier.NormalSilver, true);
             _net.Reply(new PostGuildWarBountyResponse { Bounty = new GuildWarBountyView { BountyId = 2, Status = GuildWarBountyStatus.EscrowFailed } });
-            Assert.That(_client.Status, Is.EqualTo("追杀令赏金扣款未成功，追杀令已作废。"));
+            Assert.That(_client.Status, Is.EqualTo(UiText.Get(UiTextIds.GAME_GUILD_0328)));
 
             _client.PostBounty(20011UL, GuildWarBountyTier.NormalSilver, true);
             _net.Reply(new PostGuildWarBountyResponse { Bounty = new GuildWarBountyView { BountyId = 3, Status = GuildWarBountyStatus.Active } });
@@ -109,7 +109,7 @@ namespace MmorpgClient.Tests.EditMode.Guild
             Assert.That(_net.LastMessageId, Is.EqualTo(GuildServiceRpc.GetGuildWarOverviewMessageId));
             _net.Reply(OverviewFixture());
             // 重拉成功不拿"总览已更新"盖掉结局提示。
-            Assert.That(_client.Status, Is.EqualTo("追杀令赏金扣款未成功，追杀令已作废。"));
+            Assert.That(_client.Status, Is.EqualTo(UiText.Get(UiTextIds.GAME_GUILD_0328)));
             Assert.That(_client.OverviewStale, Is.False);
 
             _client.NoteBountyEscrowSettled(true);
@@ -123,10 +123,10 @@ namespace MmorpgClient.Tests.EditMode.Guild
             _client.RefreshOverview(); _net.Reply(OverviewFixture());
             int calls = _net.CallCount;
             _client.NoteWarCreditNotDelivered();
-            Assert.That(_client.Status, Is.EqualTo("奖励发放异常，未能全部到账，请联系客服处理。"));
+            Assert.That(_client.Status, Is.EqualTo(UiText.Get(UiTextIds.GAME_GUILD_0320)));
             Assert.That(_net.CallCount, Is.EqualTo(calls), "总览没有变化,不重拉");
             _client.RefreshOverview(); _net.Reply(OverviewFixture());
-            Assert.That(_client.Status, Is.EqualTo("奖励发放异常，未能全部到账，请联系客服处理。"), "不被总览已更新盖掉");
+            Assert.That(_client.Status, Is.EqualTo(UiText.Get(UiTextIds.GAME_GUILD_0320)), "不被总览已更新盖掉");
         }
 
         [Test]
@@ -381,7 +381,13 @@ namespace MmorpgClient.Tests.EditMode.Guild
 
                 // 大事记 / 结算 / 野外现场页渲染无异常
                 window.ShowPage(GuildWarPage.Logs);
+                _client.InspectFieldWarTargets(new[] { 20012UL });
+                var strangers = new InspectFieldWarTargetsResponse();
+                strangers.Targets.Add(new FieldWarTargetBrief { PlayerId = 20012UL, PlayerName = "散修" });
+                _net.Reply(strangers);
                 window.ShowPage(GuildWarPage.FieldHud);
+                // 没有帮会的人只显示名字,前面不留一对空括号。
+                Assert.That(window.Root.GetComponentsInChildren<TMP_Text>(true).Single(t => t.name == "FieldTargetText_0").text, Does.StartWith("散修"));
                 _client.QueryBattleResult(900188UL);
                 _net.Reply(new GetGuildWarBattleResultResponse
                 {
@@ -455,7 +461,7 @@ namespace MmorpgClient.Tests.EditMode.Guild
                 win.SetContext(_client, 10002UL, true);
                 win.Show(GuildWarPage.Main);
                 FindButton(win.Root, "TravelLeyline_1").onClick.Invoke();
-                Assert.That(traveledSceneConf, Is.EqualTo(2u));
+                Assert.That(traveledSceneConf, Is.EqualTo(6u));
                 Assert.That(traveledSceneId, Is.EqualTo(0UL));
 
                 hud.Dispose();
@@ -553,14 +559,15 @@ namespace MmorpgClient.Tests.EditMode.Guild
                 Assert.That(FindButton(win.AlertRoot, "AlertActionFeud"), Is.Not.Null);
 
                 // 野外 3D 灵脉战旗实景实体与底栏旗台动作条
-                Assert.That(GuildWarLeylineWorldBanner.LeylineIdForScene(2u), Is.EqualTo(1u));
+                Assert.That(GuildWarLeylineWorldBanner.LeylineIdForScene(6u), Is.EqualTo(1u));
+                Assert.That(GuildWarLeylineWorldBanner.LeylineIdForScene(2u), Is.EqualTo(0u));
                 Assert.That(GuildWarLeylineWorldBanner.LeylineIdForScene(4u), Is.EqualTo(2u));
                 Assert.That(GuildWarLeylineWorldBanner.LeylineIdForScene(5u), Is.EqualTo(0u));
                 Assert.That(GuildWarLeylineWorldBanner.LeylineIdForScene(3u), Is.EqualTo(3u));
                 Assert.That(GuildWarLeylineWorldBanner.LeylineIdForScene(1u), Is.EqualTo(0u));
 
                 var ley1 = _client.Overview.Leylines[0];
-                banner.Sync(2u, ley1, 10002UL, _client.EstimatedServerNowMs, true, new UnityEngine.Vector3(10f, 0f, 10f));
+                banner.Sync(6u, ley1, 10002UL, _client.EstimatedServerNowMs, true, new UnityEngine.Vector3(10f, 0f, 10f));
                 Assert.That(banner.IsActive, Is.True);
                 Assert.That(banner.ActiveLeylineId, Is.EqualTo(1u));
                 Assert.That(banner.RootObject, Is.Not.Null);
@@ -568,7 +575,7 @@ namespace MmorpgClient.Tests.EditMode.Guild
                 banner.Tick(1.25f);
 
                 var hud = new GuildWarFieldHud(host.transform);
-                hud.SetContext(_client, 10002UL, 2u);
+                hud.SetContext(_client, 10002UL, 6u);
                 hud.UpdateBannerDistance(7.2f);
                 Assert.That(FindButton(hud.Root, "FieldLeylineFlagBtn"), Is.Not.Null);
                 FindButton(hud.Root, "FieldLeylineFlagBtn").onClick.Invoke();
@@ -633,6 +640,46 @@ namespace MmorpgClient.Tests.EditMode.Guild
             Assert.That(counterKill.CounterKills, Is.EqualTo(1u));
             Assert.That(counterKill.CounterKillTear, Is.EqualTo(2u));
             Assert.That(GuildWarText.FormatAlert(counterKill), Does.Contain("云中客").And.Contain("剑尘").And.Contain("1/2"));
+        }
+
+        [Test]
+        public void EmptyNamesShowAPlaceholderByIdAndNoGuildStaysEmpty()
+        {
+            var target = new GuildWarLiveTargetSnapshot(new GuildWarLiveTargetView { PlayerId = 20011UL, GuildId = 10001UL });
+            Assert.That(target.PlayerName, Is.EqualTo(GuildClient.DisplayName(20011UL, null)));
+            Assert.That(target.GuildName, Is.EqualTo(UiText.Format(UiTextIds.GAME_GUILD_0318, 10001UL)));
+            Assert.That(GuildWarText.GuildName(10001UL, "青云阁"), Is.EqualTo("青云阁"));
+            Assert.That(GuildWarText.GuildName(0UL, string.Empty), Is.Empty);
+        }
+
+        [Test]
+        public void BattlesAgainstTheVeinGuardsNameTheGuardsInsteadOfAPlayer()
+        {
+            // 攻打无主灵脉:没有守方帮,也没有守方玩家。攻方名单逐个补占位,按当前语种的分隔符拼。
+            var siege = new GuildWarRecentLogView { AttackerGuildId = 10002UL, AttackerGuildName = "沧澜盟" };
+            siege.AttackerPlayerIds.Add(new[] { 2001UL, 2002UL });
+            siege.AttackerNames.Add(new[] { "云中客", string.Empty });
+            var log = new GuildWarRecentLogSnapshot(siege);
+            Assert.That(log.DefenderGuildName, Is.EqualTo(UiText.Get(UiTextIds.UI_GUILD_0037)));
+            Assert.That(log.DefenderSummary, Is.EqualTo(UiText.Get(UiTextIds.GAME_GUILD_0319)));
+            Assert.That(log.AttackerSummary, Is.EqualTo("云中客" + UiText.Get(UiTextIds.COMMON_LIST_SEPARATOR) + GuildClient.DisplayName(2002UL, null)));
+
+            var enemy = new GuildWarEnemySnapshot(new GuildWarEnemyView { PlayerId = 20011UL, PlayerName = "剑尘" });
+            Assert.That(enemy.VictimName, Is.EqualTo(UiText.Get(UiTextIds.GAME_GUILD_0319)));
+        }
+
+        [Test]
+        public void FinishedFeudIsReportedWinnerFirst()
+        {
+            string Report(ulong winner, uint issuerWins, uint targetWins) => GuildWarText.FormatFeudResult(new GuildWarFeudSnapshot(new GuildWarFeudView
+            {
+                FeudId = 88001UL, IssuerGuildId = 10001UL, IssuerGuildName = "青云阁", TargetGuildId = 10002UL, TargetGuildName = "沧澜盟",
+                WinnerGuildId = winner, IssuerWins = issuerWins, TargetWins = targetWins,
+            }));
+            Assert.That(Report(10001UL, 5, 3), Is.EqualTo(UiText.Format(UiTextIds.GAME_GUILD_0325, "青云阁", 5, 3, "沧澜盟")));
+            Assert.That(Report(10002UL, 3, 5), Is.EqualTo(UiText.Format(UiTextIds.GAME_GUILD_0325, "沧澜盟", 5, 3, "青云阁")));
+            Assert.That(Report(0UL, 4, 4), Is.EqualTo(UiText.Format(UiTextIds.GAME_GUILD_0326, "青云阁", 4, 4, "沧澜盟")));
+            Assert.That(GuildWarText.FormatFeudResult(null), Is.Empty);
         }
 
         [Test]
@@ -730,17 +777,20 @@ namespace MmorpgClient.Tests.EditMode.Guild
             };
             resp.BannerHonor.RivalGuildIds.Add(10001UL);
             resp.BannerHonor.RivalGuildNames.Add("青云阁");
-            resp.Leylines.Add(new GuildWarLeylineView { LeylineId = 1, Name = "八景岛 · 灵脉", SceneConfigId = 2, OwnerGuildId = 10001, OwnerGuildName = "青云阁", BannerHp = 820, BannerMaxHp = 1000, ActiveBattleCount = 2, FeaturedWatchBattleId = 900101, IsGoldLeyline = true, GarrisonCount = 4 });
-            resp.Leylines.Add(new GuildWarLeylineView { LeylineId = 2, Name = "青岚镇 · 灵脉", SceneConfigId = 4, OwnerGuildId = 10002, OwnerGuildName = "沧澜盟", BannerHp = 380, BannerMaxHp = 1000, UnderSiege = true, ActiveBattleCount = 1, FeaturedWatchBattleId = 900102, GarrisonCount = 5 });
-            resp.Leylines.Add(new GuildWarLeylineView { LeylineId = 3, Name = "月汐湾 · 灵脉", SceneConfigId = 3, OwnerGuildId = 10003, OwnerGuildName = "归墟堂", BannerHp = 600, BannerMaxHp = 1000, ShieldUntilMs = 1_795_431_150_000UL, GarrisonCount = 3 });
+            resp.Leylines.Add(new GuildWarLeylineView { LeylineId = 1, SceneConfigId = 6, OwnerGuildId = 10001, OwnerGuildName = "青云阁", BannerHp = 820, BannerMaxHp = 1000, ActiveBattleCount = 2, FeaturedWatchBattleId = 900101, IsGoldLeyline = true, GarrisonCount = 4 });
+            resp.Leylines.Add(new GuildWarLeylineView { LeylineId = 2, SceneConfigId = 4, OwnerGuildId = 10002, OwnerGuildName = "沧澜盟", BannerHp = 380, BannerMaxHp = 1000, UnderSiege = true, ActiveBattleCount = 1, FeaturedWatchBattleId = 900102, GarrisonCount = 5 });
+            resp.Leylines.Add(new GuildWarLeylineView { LeylineId = 3, SceneConfigId = 3, OwnerGuildId = 10003, OwnerGuildName = "归墟堂", BannerHp = 600, BannerMaxHp = 1000, ShieldUntilMs = 1_795_431_150_000UL, GarrisonCount = 3 });
             resp.Milestones.Add(new GuildWarMilestoneView { MilestoneId = 1, RequiredMerit = 300, GuildMerit = 1420, Claimed = true, Claimable = false });
             resp.Milestones.Add(new GuildWarMilestoneView { MilestoneId = 2, RequiredMerit = 1200, GuildMerit = 1420, Claimed = false, Claimable = true });
             resp.Milestones.Add(new GuildWarMilestoneView { MilestoneId = 3, RequiredMerit = 3000, GuildMerit = 1420, Claimed = false, Claimable = false });
             resp.Milestones.Add(new GuildWarMilestoneView { MilestoneId = 4, RequiredMerit = 6000, GuildMerit = 1420, Claimed = false, Claimable = false });
             resp.StreakBounties.Add(new GuildWarStreakBountyView { PlayerId = 20011, PlayerName = "剑尘", GuildId = 10001, GuildName = "青云阁", Streak = 5, BonusContribution = 200, BonusSilver = 6000 });
-            resp.LiveTargets.Add(new GuildWarLiveTargetView { PlayerId = 20011, PlayerName = "剑尘", GuildId = 10001, GuildName = "青云阁", Level = 60, PetName = "青鸾", PartySize = 1, Streak = 5, LeylineId = 1, IsRivalGuild = true });
-            resp.Enemies.Add(new GuildWarEnemyView { PlayerId = 20011, PlayerName = "剑尘", GuildId = 10001, GuildName = "青云阁", VictimName = "松风道童", BattleKind = GuildWarBattleKind.LeylinePvp, CanPostBounty = true });
-            resp.RecentLogs.Add(new GuildWarRecentLogView { BattleId = 900100, WarBattleKind = GuildWarBattleKind.LeylinePvp, AttackerGuildName = "沧澜盟", DefenderGuildName = "青云阁", AttackerSummary = "云中客", DefenderSummary = "剑尘", Rounds = 7, BannerHpDelta = -100, SelfParticipated = true });
+            resp.LiveTargets.Add(new GuildWarLiveTargetView { PlayerId = 20011, PlayerName = "剑尘", GuildId = 10001, GuildName = "青云阁", PartySize = 1, Streak = 5, LeylineId = 1, IsRivalGuild = true });
+            resp.Enemies.Add(new GuildWarEnemyView { PlayerId = 20011, PlayerName = "剑尘", GuildId = 10001, GuildName = "青云阁", VictimPlayerId = 2002, VictimName = "松风道童", BattleKind = GuildWarBattleKind.LeylinePvp, CanPostBounty = true });
+            var log = new GuildWarRecentLogView { BattleId = 900100, WarBattleKind = GuildWarBattleKind.LeylinePvp, AttackerGuildId = 10002, AttackerGuildName = "沧澜盟", DefenderGuildId = 10001, DefenderGuildName = "青云阁", Rounds = 7, BannerHpDelta = -100, SelfParticipated = true };
+            log.AttackerPlayerIds.Add(2001UL); log.AttackerNames.Add("云中客");
+            log.DefenderPlayerIds.Add(20011UL); log.DefenderNames.Add("剑尘");
+            resp.RecentLogs.Add(log);
             return resp;
         }
 

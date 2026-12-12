@@ -3,6 +3,7 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using MmorpgClient.Table;
 using MmorpgClient.UI.Ugui;
 using MmorpgClient.UI.Ugui.Gameplay;
 using MmorpgClient.UI.Ugui.Tweening;
@@ -16,6 +17,9 @@ using UnityEngine.UI;
 /// <summary>Isolated production-view fixtures. No session, transport, inventory mutations or refine RPC.</summary>
 public static class EquipmentUiVerification
 {
+    // 服务端只发配置表行 ID；样例文字写进客户端配置表。验收在独立的编辑器进程里跑，跑完即退出，不还原。
+    private static readonly TableRowOverlay TableText = new TableRowOverlay();
+
     public static string OutputDirectory = "E:/work/image/designs/equipment-ui-20261009/qa";
 
     [MenuItem("MMORPG/UI/Capture equipment artwork")]
@@ -167,7 +171,7 @@ public static class EquipmentUiVerification
         for(uint i=0;i<20;i++)
         {
             ulong id=900000+i;
-            bag.Items.Add(new BagItemInfo{ItemId=id,ConfigId=1000+i,Name=names[i%4],IconKey=keys[i%4],Description="编辑器布局样例",Count=1,MaxStack=1,EquipKind=1});
+            bag.Items.Add(TableText.Describe(new BagItemInfo{ItemId=id,ConfigId=1000+i,IconKey=keys[i%4],Count=1,MaxStack=1,EquipKind=1 }, new ItemTable { Id = 1000+i, Name = names[i%4], Description = "编辑器布局样例" }));
             bag.Layout.Slots.Add(new BagSlotInfo{Slot=i,ItemId=id,Width=1,Height=1});
         }
         return bag;

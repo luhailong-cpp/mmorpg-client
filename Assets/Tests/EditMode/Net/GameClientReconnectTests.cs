@@ -381,7 +381,8 @@ namespace MmorpgClient.Tests.EditMode.Net
                 Assert.That(_game.InGame, Is.True);
                 Assert.That(_game.PlayerId, Is.EqualTo(42ul));
                 Assert.That(_disconnected, Is.Zero, "期限内恢复成功，不能弹断线");
-                Assert.That(logs.Exists(line => line.Contains("reconnect attempt 1 failed")), Is.True, string.Join("\n", logs));
+                Assert.That(logs.Exists(line => line.Contains("reconnect attempt 1 failed") && line.Contains("connect gate: ")), Is.True,
+                    "日志里是英文原因，不是给玩家看的文案\n" + string.Join("\n", logs));
             }
             finally { release.Set(); freshListener.Stop(); _gatewayListener.Stop(); Assert.That(server.Join(3000), Is.True); }
         }

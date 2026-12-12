@@ -9,6 +9,7 @@ using MmorpgClient.Game.Battle;
 using MmorpgClient.Game.PlayerFeatures;
 using MmorpgClient.Net;
 using MmorpgClient.Net.Generated;
+using MmorpgClient.Table;
 using MmorpgClient.UI.Ugui;
 using MmorpgClient.UI.Ugui.Gameplay;
 using TMPro;
@@ -22,6 +23,9 @@ using UnityEngine.UI;
 /// <summary>真实装备窗口的离线编辑器夹具。只在隔离预览场景工作，不启动 Play 或连接服务器。</summary>
 public static class EquipmentWindowVerification
 {
+    // 服务端只发配置表行 ID；样例文字写进客户端配置表。验收在独立的编辑器进程里跑，跑完即退出，不还原。
+    private static readonly TableRowOverlay TableText = new TableRowOverlay();
+
     private const ulong FixturePlayer = 2026111701;
     private const ulong WornSword = 910101;
     private const ulong FirstJewelry = 910105;
@@ -449,9 +453,9 @@ public static class EquipmentWindowVerification
             foreach (var row in Items.Values.Where(row => row.EquipProfile != 0).OrderBy(row => row.Id))
                 Rules.Recipes.Add(new EquipmentCraftRecipe { Product = Product(row.Id), MaterialConfigId = row.ForgeMaterialId, MaterialCount = row.ForgeMaterialCount });
             foreach (var row in affixes.OrderBy(row => row.Id))
-                Rules.Affixes.Add(new EquipFixedAffixInfo { AffixId = row.Id, Pool = row.Pool, Name = row.Name, Description = row.Description,
+                Rules.Affixes.Add(TableText.Describe(new EquipFixedAffixInfo { AffixId = row.Id, Pool = row.Pool,
                     ValueBps = row.ValuePermyriad, SourceCapBps = row.SourceCap, Effect = row.Effect, EffectParam = row.EffectParam,
-                    Unit = row.Effect >= 7 && row.Effect <= 12 ? 2u : 1u, MaterialConfigId = row.MaterialId, MaterialCount = row.MaterialCount });
+                    Unit = row.Effect >= 7 && row.Effect <= 12 ? 2u : 1u, MaterialConfigId = row.MaterialId, MaterialCount = row.MaterialCount }, new EquipV1AffixTable { Id = row.Id, Name = row.Name, Description = row.Description }));
             Check(Rules.Recipes.Count == 53 && Rules.Affixes.Count == 36 && Artifacts.Count == 8 && Slots.Count == 8,
                 "The fixture requires the formal 53 recipes, 36 affixes, eight artifacts and eight slots.");
         }
@@ -459,27 +463,26 @@ public static class EquipmentWindowVerification
         public BagItemInfo Product(uint config, ulong id = 0, uint enhancement = 0)
         {
             var row = Items[config];
-            var product = new BagItemInfo { ItemId = id, ConfigId = config, Count = 1, MaxStack = row.MaxStackSize,
+            var product = TableText.Describe(new BagItemInfo { ItemId = id, ConfigId = config, Count = 1, MaxStack = row.MaxStackSize,
                 EquipKind = row.EquipKind, EquipProfile = row.EquipProfile, EquipLevel = row.EquipLevel,
-                EquipClass = row.EquipClass, Name = row.Name, Description = row.Description, IconKey = row.IconKey };
+                EquipClass = row.EquipClass, IconKey = row.IconKey }, new ItemTable { Id = config, Name = row.Name, Description = row.Description });
             if (row.EquipProfile == 1 || row.EquipProfile == 2)
                 for (uint slot = 1; slot <= 2; slot++) product.FixedAffixSlots.Add(new EquipFixedAffixSlotInfo { Slot = slot, Pool = row.EquipProfile == 1 ? slot : 3 });
             if (row.EquipProfile == 3)
             {
                 var artifact = Artifacts[row.ArtifactId];
-                product.Artifact = new EquipArtifactInfo { EffectId = artifact.Id, Name = artifact.Name, Description = artifact.Description,
+                product.Artifact = TableText.Describe(new EquipArtifactInfo { EffectId = artifact.Id,
                     BonusBps = artifact.BonusBps, CapBps = artifact.CapBps, PerRoundLimit = artifact.PerRoundLimit,
-                    BattleLimit = artifact.BattleLimit, ActiveRounds = artifact.ActiveRounds, HealthThresholdBps = artifact.HealthThresholdBps };
+                    BattleLimit = artifact.BattleLimit, ActiveRounds = artifact.ActiveRounds, HealthThresholdBps = artifact.HealthThresholdBps }, new EquipArtifactTable { Id = artifact.Id, Name = artifact.Name, Description = artifact.Description });
             }
             if (row.EquipProfile == 1)
             {
                 product.EnhanceLevel = enhancement; product.EnhanceMaxLevel = Enhancement.Keys.Max();
                 product.EnhanceBonusPermyriad = enhancement == 0 ? 0 : Enhancement[enhancement].BonusPermyriad;
                 if (Enhancement.TryGetValue(enhancement + 1, out var next))
-                    product.EnhanceNext = new EquipEnhancePreview { NextLevel = next.Level, SuccessRate = next.SuccessRate,
+                    product.EnhanceNext = TableText.Describe(new EquipEnhancePreview { NextLevel = next.Level, SuccessRate = next.SuccessRate,
                         BonusPermyriad = next.BonusPermyriad, CostGold = next.CostGold, FailLevelLoss = next.FailLevelLoss,
-                        MaterialConfigId = next.MaterialId, MaterialCount = next.MaterialCount,
-                        MaterialName = Items[next.MaterialId].Name, MaterialIconKey = Items[next.MaterialId].IconKey };
+                        MaterialConfigId = next.MaterialId, MaterialCount = next.MaterialCount, MaterialIconKey = Items[next.MaterialId].IconKey }, new ItemTable { Id = next.MaterialId, Name = Items[next.MaterialId].Name });
             }
             foreach (var basic in row.BaseAttr)
             {
@@ -488,9 +491,9 @@ public static class EquipmentWindowVerification
                     (attribute.EffectParam == 3 || attribute.EffectParam == 4 || attribute.EffectParam == 6));
                 ulong value = basic.BaseAttrValue;
                 ulong bonus = eligible ? value * product.EnhanceBonusPermyriad / 10000 : 0;
-                product.BaseAttrs.Add(new EquipAttrLineInfo { AttrId = attribute.Id, Name = attribute.Name, Percent = attribute.Percent != 0,
+                product.BaseAttrs.Add(TableText.Describe(new EquipAttrLineInfo { AttrId = attribute.Id, Percent = attribute.Percent != 0,
                     Seq = (uint)product.BaseAttrs.Count, Value = value + bonus, EnhanceBonus = bonus,
-                    EnhanceNextValue = product.EnhanceNext == null ? 0 : value + (eligible ? value * product.EnhanceNext.BonusPermyriad / 10000 : 0) });
+                    EnhanceNextValue = product.EnhanceNext == null ? 0 : value + (eligible ? value * product.EnhanceNext.BonusPermyriad / 10000 : 0) }, new EquipAttributeTable { Id = attribute.Id, Name = attribute.Name }));
             }
             return product;
         }
@@ -530,7 +533,7 @@ public static class EquipmentWindowVerification
                     foreach (var position in item.FixedAffixSlots)
                         position.Selected = tables.Rules.Affixes.Single(a => a.AffixId == (position.Slot == 1 ? 301u : 302u)).Clone();
                 Equipment.Items.Add(item);
-                Equipment.Layout.EquipSlots.Add(new EquipSlotInfo { Slot = slot.Id, EquipKind = slot.EquipKind, Name = slot.Name });
+                Equipment.Layout.EquipSlots.Add(TableText.Describe(new EquipSlotInfo { Slot = slot.Id, EquipKind = slot.EquipKind }, new EquipSlotTable { Id = slot.Id, Name = slot.Name }));
                 Equipment.Layout.Slots.Add(new BagSlotInfo { Slot = slot.Id, ItemId = item.ItemId, Width = 1, Height = 1 });
             }
             Bag.Items.Add(tables.Product(3181, CandidateSword));
@@ -538,8 +541,8 @@ public static class EquipmentWindowVerification
             foreach (uint material in new uint[] { 3001, 3002 })
             {
                 var row = tables.Items[material];
-                Bag.Items.Add(new BagItemInfo { ItemId = material + 990000UL, ConfigId = material, Count = 300,
-                    MaxStack = row.MaxStackSize, Name = row.Name, IconKey = row.IconKey });
+                Bag.Items.Add(TableText.Describe(new BagItemInfo { ItemId = material + 990000UL, ConfigId = material, Count = 300,
+                    MaxStack = row.MaxStackSize, IconKey = row.IconKey }, new ItemTable { Id = material, Name = row.Name }));
             }
             Relayout();
         }
@@ -604,8 +607,8 @@ public static class EquipmentWindowVerification
             {
                 var row = _tables.Items[config];
                 ulong owned = MaterialCount(Bag, config);
-                return new EquipmentCraftMaterial { ConfigId = config, Name = row.Name, IconKey = row.IconKey,
-                    Count = 1, Owned = owned, Available = owned };
+                return TableText.Describe(new EquipmentCraftMaterial { ConfigId = config, IconKey = row.IconKey,
+                    Count = 1, Owned = owned, Available = owned }, new ItemTable { Id = config, Name = row.Name });
             }
             ulong start = (ulong)new DateTimeOffset(2026, 11, 16, 21, 0, 0, TimeSpan.Zero).ToUnixTimeMilliseconds();
             return new EquipmentMaterialRewardSnapshot
@@ -640,8 +643,8 @@ public static class EquipmentWindowVerification
                 if (item == null)
                 {
                     var row = _tables.Items[config];
-                    item = new BagItemInfo { ItemId = ++_nextItem, ConfigId = config, Name = row.Name,
-                        IconKey = row.IconKey, MaxStack = row.MaxStackSize };
+                    item = TableText.Describe(new BagItemInfo { ItemId = ++_nextItem, ConfigId = config,
+                        IconKey = row.IconKey, MaxStack = row.MaxStackSize }, new ItemTable { Id = config, Name = row.Name });
                     Bag.Items.Add(item);
                 }
                 item.Count = checked(item.Count + count);
@@ -682,7 +685,7 @@ public static class EquipmentWindowVerification
             ulong owned = (ulong)Bag.Items.Where(item => item.ConfigId == material).Sum(item => (long)item.Count);
             return new EquipmentCraftPreview { Choice = choice.Clone(), Result = product, RulesFingerprint = _tables.Rules.RulesFingerprint,
                 ExpectedForgeRevision = _revision, Available = owned >= count,
-                Material = new EquipmentCraftMaterial { ConfigId = material, Name = row.Name, IconKey = row.IconKey, Count = count, Owned = owned, Available = owned } };
+                Material = TableText.Describe(new EquipmentCraftMaterial { ConfigId = material, IconKey = row.IconKey, Count = count, Owned = owned, Available = owned }, new ItemTable { Id = material, Name = row.Name }) };
         }
 
         private CommitEquipmentCraftResponse Commit(CommitEquipmentCraftRequest request)

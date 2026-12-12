@@ -2,6 +2,7 @@ using System.Linq;
 using Google.Protobuf;
 using MmorpgClient.Game.PlayerFeatures;
 using MmorpgClient.Net;
+using MmorpgClient.Table;
 using MmorpgClient.UI.Ugui.Gameplay;
 using NUnit.Framework;
 
@@ -9,6 +10,12 @@ namespace MmorpgClient.Tests.EditMode.Battle
 {
     public sealed class EquipSlotTargetTests
     {
+        // 服务端只发配置表行 ID；测试要的展示文字写进客户端配置表，每个用例结束还原。
+        private static readonly TableRowOverlay TableText = new TableRowOverlay();
+
+        [TearDown]
+        public void RestoreTableText() => TableText.Restore();
+
         private FakeBattleTransport _net;
         private PlayerFeaturesClient _client;
 
@@ -24,10 +31,10 @@ namespace MmorpgClient.Tests.EditMode.Battle
 
         private FakeBattleTransport.RecordedCall Last => _net.Calls.Last();
 
-        private static BagItemInfo Item(ulong id, uint kind = 55) => new BagItemInfo
+        private static BagItemInfo Item(ulong id, uint kind = 55) => TableText.Describe(new BagItemInfo
         {
-            ItemId = id, ConfigId = 3501, Name = "同名装备", EquipKind = kind, Count = 1, MaxStack = 1,
-        };
+            ItemId = id, ConfigId = 3501, EquipKind = kind, Count = 1, MaxStack = 1,
+        }, new ItemTable { Id = 3501, Name = "同名装备" });
 
         private static BagInfo Bag(params BagItemInfo[] items)
         {
@@ -40,12 +47,11 @@ namespace MmorpgClient.Tests.EditMode.Battle
         {
             var bag = new BagInfo { Layout = new BagLayoutInfo { BagType = 2, Capacity = 11 } };
             for (uint slot = 3; slot <= 10; ++slot)
-                bag.Layout.EquipSlots.Add(new EquipSlotInfo
+                bag.Layout.EquipSlots.Add(TableText.Describe(new EquipSlotInfo
                 {
                     Slot = slot,
                     EquipKind = slot < 7 ? slot + 8 : slot < 9 ? 55u : 66u,
-                    Name = "服务器槽位" + slot,
-                });
+                }, new EquipSlotTable { Id = slot, Name = "服务器槽位" + slot }));
             return bag;
         }
 
@@ -213,7 +219,7 @@ namespace MmorpgClient.Tests.EditMode.Battle
         public void DefinedZeroSlotCanHaveCandidates()
         {
             var equipment = Equipment();
-            equipment.Layout.EquipSlots.Add(new EquipSlotInfo { Slot = 0, EquipKind = 55, Name = "自定义槽" });
+            equipment.Layout.EquipSlots.Add(TableText.Describe(new EquipSlotInfo { Slot = 0, EquipKind = 55 }, new EquipSlotTable { Id = 0, Name = "自定义槽" }));
             Assert.That(EquipBagModel.EquipCandidates(Bag(Item(5001)), equipment, 0).Single().ItemId, Is.EqualTo(5001));
         }
     }

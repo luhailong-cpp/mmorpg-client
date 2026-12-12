@@ -54,226 +54,228 @@ namespace Trade {
             "IpoBChpMaXN0Q29tbWVyY2VPcmRlcnNSZXNwb25zZRImCg1lcnJvcl9tZXNz",
             "YWdlGAEgASgLMg8uVGlwSW5mb01lc3NhZ2USKAoGb3JkZXJzGAIgAygLMhgu",
             "dHJhZGUuQ29tbWVyY2VPcmRlclZpZXcSEwoLbmV4dF9jdXJzb3IYAyABKAkS",
-            "FQoNc2VydmVyX25vd19tcxgEIAEoBCJoChJUcmFkZU9mZmVySW5zdGFuY2US",
+            "FQoNc2VydmVyX25vd19tcxgEIAEoBCJzChJUcmFkZU9mZmVySW5zdGFuY2US",
             "EwoLaW5zdGFuY2VfaWQYASABKAQSEQoJY29uZmlnX2lkGAIgASgNEg0KBWNv",
-            "dW50GAMgASgNEgwKBG5hbWUYBCABKAkSDQoFbGV2ZWwYBSABKA0i6wEKEUNv",
-            "bW1lcmNlT2ZmZXJWaWV3EicKBW9yZGVyGAEgASgLMhgudHJhZGUuQ29tbWVy",
-            "Y2VPcmRlclZpZXcSKgoGYXNzZXRzGAIgASgLMhoudHJhZGUuVHJhZGVBc3Nl",
-            "dFNlbGVjdGlvbhIxCg5pdGVtX2luc3RhbmNlcxgDIAMoCzIZLnRyYWRlLlRy",
-            "YWRlT2ZmZXJJbnN0YW5jZRImCgNwZXQYBCABKAsyGS50cmFkZS5UcmFkZU9m",
-            "ZmVySW5zdGFuY2USJgoHYXVjdGlvbhgFIAEoCzIVLnRyYWRlLkF1Y3Rpb25M",
-            "b3RWaWV3ImQKG0Jyb3dzZUNvbW1lcmNlT2ZmZXJzUmVxdWVzdBImCgRraW5k",
-            "GAEgASgOMhgudHJhZGUuQ29tbWVyY2VPcmRlcktpbmQSDgoGY3Vyc29yGAIg",
-            "ASgJEg0KBWxpbWl0GAMgASgNIpwBChxCcm93c2VDb21tZXJjZU9mZmVyc1Jl",
-            "c3BvbnNlEiYKDWVycm9yX21lc3NhZ2UYASABKAsyDy5UaXBJbmZvTWVzc2Fn",
-            "ZRIoCgZvZmZlcnMYAiADKAsyGC50cmFkZS5Db21tZXJjZU9mZmVyVmlldxIT",
-            "CgtuZXh0X2N1cnNvchgDIAEoCRIVCg1zZXJ2ZXJfbm93X21zGAQgASgEImoK",
-            "D09mZmljaWFsU2t1VmlldxIOCgZza3VfaWQYASABKAQSDQoFdGl0bGUYAiAB",
-            "KAkSEwoLcHJpY2VfbWlub3IYAyABKAQSEAoIY3VycmVuY3kYBCABKAkSEQoJ",
-            "YXZhaWxhYmxlGAUgASgEIj4KF0xpc3RPZmZpY2lhbFNrdXNSZXF1ZXN0EhQK",
-            "DGFmdGVyX3NrdV9pZBgBIAEoBBINCgVsaW1pdBgCIAEoDSJ9ChhMaXN0T2Zm",
-            "aWNpYWxTa3VzUmVzcG9uc2USJgoNZXJyb3JfbWVzc2FnZRgBIAEoCzIPLlRp",
-            "cEluZm9NZXNzYWdlEiQKBHNrdXMYAiADKAsyFi50cmFkZS5PZmZpY2lhbFNr",
-            "dVZpZXcSEwoLbmV4dF9za3VfaWQYAyABKAQiWQoaQ3JlYXRlT2ZmaWNpYWxP",
-            "cmRlclJlcXVlc3QSGQoRY2xpZW50X3JlcXVlc3RfaWQYASABKAkSDgoGc2t1",
-            "X2lkGAIgASgEEhAKCHF1YW50aXR5GAMgASgNIrMBChhDcmVhdGVQbGF5ZXJU",
-            "cmFkZVJlcXVlc3QSGQoRY2xpZW50X3JlcXVlc3RfaWQYASABKAkSFwoPYnV5",
-            "ZXJfcGxheWVyX2lkGAIgASgEEjEKDXNlbGxlcl9hc3NldHMYAyABKAsyGi50",
-            "cmFkZS5UcmFkZUFzc2V0U2VsZWN0aW9uEjAKDGJ1eWVyX2Fzc2V0cxgEIAEo",
-            "CzIaLnRyYWRlLlRyYWRlQXNzZXRTZWxlY3Rpb24iLQoZQ29uZmlybVBsYXll",
-            "clRyYWRlUmVxdWVzdBIQCghvcmRlcl9pZBgBIAEoCSLAAQoYQ3JlYXRlQ29u",
-            "c2lnbm1lbnRSZXF1ZXN0EhkKEWNsaWVudF9yZXF1ZXN0X2lkGAEgASgJEioK",
-            "BmFzc2V0cxgCIAEoCzIaLnRyYWRlLlRyYWRlQXNzZXRTZWxlY3Rpb24SFQoN",
-            "Y3VycmVuY3lfdHlwZRgDIAEoDRINCgVwcmljZRgEIAEoBBITCgtkdXJhdGlv",
-            "bl9tcxgFIAEoBBIiChpkZXNpZ25hdGVkX2J1eWVyX3BsYXllcl9pZBgGIAEo",
-            "BCJGChVCdXlDb25zaWdubWVudFJlcXVlc3QSEgoKbGlzdGluZ19pZBgBIAEo",
-            "CRIZChFjbGllbnRfcmVxdWVzdF9pZBgCIAEoCSIuChhDYW5jZWxDb25zaWdu",
-            "bWVudFJlcXVlc3QSEgoKbGlzdGluZ19pZBgBIAEoCSLCAQoXUGxhY2VNYXJr",
-            "ZXRPcmRlclJlcXVlc3QSGQoRY2xpZW50X3JlcXVlc3RfaWQYASABKAkSEQoJ",
-            "bWFya2V0X2lkGAIgASgNEhYKDml0ZW1fY29uZmlnX2lkGAMgASgNEiQKBHNp",
-            "ZGUYBCABKA4yFi50cmFkZS5NYXJrZXRPcmRlclNpZGUSEAoIcXVhbnRpdHkY",
-            "BSABKA0SEgoKdW5pdF9wcmljZRgGIAEoBBIVCg1jdXJyZW5jeV90eXBlGAcg",
-            "ASgNIjMKGENhbmNlbE1hcmtldE9yZGVyUmVxdWVzdBIXCg9tYXJrZXRfb3Jk",
-            "ZXJfaWQYASABKAkipAIKD01hcmtldE9yZGVyVmlldxIXCg9tYXJrZXRfb3Jk",
-            "ZXJfaWQYASABKAkSEQoJbWFya2V0X2lkGAIgASgNEhYKDml0ZW1fY29uZmln",
-            "X2lkGAMgASgNEiQKBHNpZGUYBCABKA4yFi50cmFkZS5NYXJrZXRPcmRlclNp",
-            "ZGUSEAoIcXVhbnRpdHkYBSABKA0SFwoPZmlsbGVkX3F1YW50aXR5GAYgASgN",
-            "EhIKCnVuaXRfcHJpY2UYByABKAQSFQoNY3VycmVuY3lfdHlwZRgIIAEoDRIN",
-            "CgVzdGF0ZRgJIAEoCRISCgpjcmVhdGVkX21zGAogASgEEi4KC29yZGVyX3N0",
-            "YXRlGAsgASgOMhkudHJhZGUuQ29tbWVyY2VPcmRlclN0YXRlImQKE01hcmtl",
-            "dE9yZGVyUmVzcG9uc2USJgoNZXJyb3JfbWVzc2FnZRgBIAEoCzIPLlRpcElu",
-            "Zm9NZXNzYWdlEiUKBW9yZGVyGAIgASgLMhYudHJhZGUuTWFya2V0T3JkZXJW",
-            "aWV3IjgKF0xpc3RNYXJrZXRPcmRlcnNSZXF1ZXN0Eg4KBmN1cnNvchgBIAEo",
-            "CRINCgVsaW1pdBgCIAEoDSJ/ChhMaXN0TWFya2V0T3JkZXJzUmVzcG9uc2US",
-            "JgoNZXJyb3JfbWVzc2FnZRgBIAEoCzIPLlRpcEluZm9NZXNzYWdlEiYKBm9y",
-            "ZGVycxgCIAMoCzIWLnRyYWRlLk1hcmtldE9yZGVyVmlldxITCgtuZXh0X2N1",
-            "cnNvchgDIAEoCSJRChVHZXRNYXJrZXREZXB0aFJlcXVlc3QSEQoJbWFya2V0",
-            "X2lkGAEgASgNEhYKDml0ZW1fY29uZmlnX2lkGAIgASgNEg0KBWxpbWl0GAMg",
-            "ASgNIjgKEE1hcmtldERlcHRoTGV2ZWwSEgoKdW5pdF9wcmljZRgBIAEoBBIQ",
-            "CghxdWFudGl0eRgCIAEoBCKlAQoWR2V0TWFya2V0RGVwdGhSZXNwb25zZRIm",
-            "Cg1lcnJvcl9tZXNzYWdlGAEgASgLMg8uVGlwSW5mb01lc3NhZ2USJQoEYXNr",
-            "cxgCIAMoCzIXLnRyYWRlLk1hcmtldERlcHRoTGV2ZWwSJQoEYmlkcxgDIAMo",
-            "CzIXLnRyYWRlLk1hcmtldERlcHRoTGV2ZWwSFQoNc2VydmVyX25vd19tcxgE",
-            "IAEoBCJiCg9UcmFkZU1hcmtldFZpZXcSEQoJbWFya2V0X2lkGAEgASgNEhYK",
-            "Dml0ZW1fY29uZmlnX2lkGAIgASgNEg0KBXRpdGxlGAMgASgJEhUKDWN1cnJl",
-            "bmN5X3R5cGUYBCABKA0iGQoXTGlzdFRyYWRlTWFya2V0c1JlcXVlc3QiawoY",
-            "TGlzdFRyYWRlTWFya2V0c1Jlc3BvbnNlEiYKDWVycm9yX21lc3NhZ2UYASAB",
-            "KAsyDy5UaXBJbmZvTWVzc2FnZRInCgdtYXJrZXRzGAIgAygLMhYudHJhZGUu",
-            "VHJhZGVNYXJrZXRWaWV3Ir4BChdDcmVhdGVBdWN0aW9uTG90UmVxdWVzdBIZ",
-            "ChFjbGllbnRfcmVxdWVzdF9pZBgBIAEoCRIqCgZhc3NldHMYAiABKAsyGi50",
-            "cmFkZS5UcmFkZUFzc2V0U2VsZWN0aW9uEhUKDWN1cnJlbmN5X3R5cGUYAyAB",
-            "KA0SFQoNb3BlbmluZ19wcmljZRgEIAEoBBIZChFtaW5pbXVtX2luY3JlbWVu",
-            "dBgFIAEoBBITCgtkdXJhdGlvbl9tcxgGIAEoBCJTChZQbGFjZUF1Y3Rpb25C",
-            "aWRSZXF1ZXN0Eg4KBmxvdF9pZBgBIAEoCRIZChFjbGllbnRfcmVxdWVzdF9p",
-            "ZBgCIAEoCRIOCgZhbW91bnQYAyABKAQiJgoUR2V0QXVjdGlvbkxvdFJlcXVl",
-            "c3QSDgoGbG90X2lkGAEgASgJIikKF0NhbmNlbEF1Y3Rpb25Mb3RSZXF1ZXN0",
-            "Eg4KBmxvdF9pZBgBIAEoCSKiAgoOQXVjdGlvbkxvdFZpZXcSDgoGbG90X2lk",
-            "GAEgASgJEhgKEHNlbGxlcl9wbGF5ZXJfaWQYAiABKAQSFQoNY3VycmVuY3lf",
-            "dHlwZRgDIAEoDRIVCg1vcGVuaW5nX3ByaWNlGAQgASgEEhkKEW1pbmltdW1f",
-            "aW5jcmVtZW50GAUgASgEEhMKC2hpZ2hlc3RfYmlkGAYgASgEEhYKDmhpZ2hl",
-            "c3RfYmlkZGVyGAcgASgEEg4KBmVuZF9tcxgIIAEoBBINCgVzdGF0ZRgJIAEo",
-            "CRIPCgd2ZXJzaW9uGAogASgEEhAKCG9yZGVyX2lkGAsgASgJEi4KC29yZGVy",
-            "X3N0YXRlGAwgASgOMhkudHJhZGUuQ29tbWVyY2VPcmRlclN0YXRlIncKEkF1",
-            "Y3Rpb25Mb3RSZXNwb25zZRImCg1lcnJvcl9tZXNzYWdlGAEgASgLMg8uVGlw",
-            "SW5mb01lc3NhZ2USIgoDbG90GAIgASgLMhUudHJhZGUuQXVjdGlvbkxvdFZp",
-            "ZXcSFQoNc2VydmVyX25vd19tcxgDIAEoBCLHAQobQ3JlYXRlUm1iQ29uc2ln",
-            "bm1lbnRSZXF1ZXN0EhkKEWNsaWVudF9yZXF1ZXN0X2lkGAEgASgJEioKBmFz",
-            "c2V0cxgCIAEoCzIaLnRyYWRlLlRyYWRlQXNzZXRTZWxlY3Rpb24SGwoTY2hh",
-            "cmFjdGVyX3BsYXllcl9pZBgDIAEoBBIRCglwcmljZV9mZW4YBCABKAQSDQoF",
-            "dGl0bGUYBSABKAkSIgoaZGVzaWduYXRlZF9idXllcl9wbGF5ZXJfaWQYBiAB",
-            "KAQiLgoYR2V0Um1iQ29uc2lnbm1lbnRSZXF1ZXN0EhIKCmxpc3RpbmdfaWQY",
-            "ASABKAQiOwoaTGlzdFJtYkNvbnNpZ25tZW50c1JlcXVlc3QSDgoGY3Vyc29y",
-            "GAEgASgJEg0KBWxpbWl0GAIgASgNIkkKGEJ1eVJtYkNvbnNpZ25tZW50UmVx",
-            "dWVzdBISCgpsaXN0aW5nX2lkGAEgASgEEhkKEWNsaWVudF9yZXF1ZXN0X2lk",
-            "GAIgASgJIjEKG0NhbmNlbFJtYkNvbnNpZ25tZW50UmVxdWVzdBISCgpsaXN0",
-            "aW5nX2lkGAEgASgEIqcCChJSbWJDb25zaWdubWVudFZpZXcSEgoKbGlzdGlu",
-            "Z19pZBgBIAEoBBIYChBzZWxsZXJfcGxheWVyX2lkGAIgASgEEhMKC21hcmtl",
-            "dF96b25lGAMgASgNEhIKCmFzc2V0X2tpbmQYBCABKAkSDQoFdGl0bGUYBSAB",
-            "KAkSEQoJcHJpY2VfZmVuGAYgASgEEg8KB2ZlZV9icHMYByABKA0SEgoKY29v",
-            "bGluZ19tcxgIIAEoBBIVCg1ub3RpY2VfZW5kX21zGAkgASgEEhMKC3NhbGVf",
-            "ZW5kX21zGAogASgEEg0KBXN0YXRlGAsgASgJEg0KBXBoYXNlGAwgASgJEhAK",
-            "CG9yZGVyX2lkGA0gASgJEhcKD2Rlc2lnbmF0ZWRfb25seRgOIAEoCCKDAQoW",
-            "Um1iQ29uc2lnbm1lbnRSZXNwb25zZRImCg1lcnJvcl9tZXNzYWdlGAEgASgL",
-            "Mg8uVGlwSW5mb01lc3NhZ2USKgoHbGlzdGluZxgCIAEoCzIZLnRyYWRlLlJt",
-            "YkNvbnNpZ25tZW50VmlldxIVCg1zZXJ2ZXJfbm93X21zGAMgASgEIp4BChtM",
-            "aXN0Um1iQ29uc2lnbm1lbnRzUmVzcG9uc2USJgoNZXJyb3JfbWVzc2FnZRgB",
-            "IAEoCzIPLlRpcEluZm9NZXNzYWdlEisKCGxpc3RpbmdzGAIgAygLMhkudHJh",
-            "ZGUuUm1iQ29uc2lnbm1lbnRWaWV3EhMKC25leHRfY3Vyc29yGAMgASgJEhUK",
-            "DXNlcnZlcl9ub3dfbXMYBCABKAQiOQoYTGlzdFNlbGxlckluY29tZXNSZXF1",
-            "ZXN0Eg4KBmN1cnNvchgBIAEoCRINCgVsaW1pdBgCIAEoDSLLAQoPUm1iU2Vs",
-            "bGVySW5jb21lEhAKCG9yZGVyX2lkGAEgASgJEhEKCWdyb3NzX2ZlbhgCIAEo",
-            "BBIPCgdmZWVfZmVuGAMgASgEEg8KB25ldF9mZW4YBCABKAQSFAoMcmVzZXJ2",
-            "ZWRfZmVuGAUgASgEEhAKCHBhaWRfZmVuGAYgASgEEhQKDGF2YWlsYWJsZV9t",
-            "cxgHIAEoBBIaChJkaXNwdXRlX2Zyb3plbl9mZW4YCCABKAQSFwoPZGlzcHV0",
-            "ZV9jYXNlX2lkGAkgASgJIpgBChlMaXN0U2VsbGVySW5jb21lc1Jlc3BvbnNl",
-            "EiYKDWVycm9yX21lc3NhZ2UYASABKAsyDy5UaXBJbmZvTWVzc2FnZRInCgdp",
-            "bmNvbWVzGAIgAygLMhYudHJhZGUuUm1iU2VsbGVySW5jb21lEhMKC25leHRf",
-            "Y3Vyc29yGAMgASgJEhUKDXNlcnZlcl9ub3dfbXMYBCABKAQiSAoXQ3JlYXRl",
-            "V2l0aGRyYXdhbFJlcXVlc3QSGQoRY2xpZW50X3JlcXVlc3RfaWQYASABKAkS",
-            "EgoKYW1vdW50X2ZlbhgCIAEoBCItChRHZXRXaXRoZHJhd2FsUmVxdWVzdBIV",
-            "Cg13aXRoZHJhd2FsX2lkGAEgASgJInYKEVJtYldpdGhkcmF3YWxWaWV3EhUK",
-            "DXdpdGhkcmF3YWxfaWQYASABKAkSEgoKYW1vdW50X2ZlbhgCIAEoBBINCgVz",
-            "dGF0ZRgDIAEoCRIPCgdjaGFubmVsGAQgASgJEhYKDnRyYW5zYWN0aW9uX2lk",
-            "GAUgASgJImoKEldpdGhkcmF3YWxSZXNwb25zZRImCg1lcnJvcl9tZXNzYWdl",
-            "GAEgASgLMg8uVGlwSW5mb01lc3NhZ2USLAoKd2l0aGRyYXdhbBgCIAEoCzIY",
-            "LnRyYWRlLlJtYldpdGhkcmF3YWxWaWV3IoMDChhXYW50ZWRTa2lsbEJvb2tP",
-            "cmRlclZpZXcSEAoIb3JkZXJfaWQYASABKAkSGAoQcG9zdGVyX3BsYXllcl9p",
-            "ZBgCIAEoBBITCgtwb3N0ZXJfbmFtZRgDIAEoCRIWCg5za2lsbF90YWJsZV9p",
-            "ZBgEIAEoDRISCgpza2lsbF9uYW1lGAUgASgJEhEKCXNjcm9sbF9pZBgGIAEo",
-            "DRITCgtzY3JvbGxfbmFtZRgHIAEoCRIgChhyZXF1aXJlX21hc3Rlcl9zaWdu",
-            "YXR1cmUYCCABKAgSEwoLcmV3YXJkX2dvbGQYCSABKAQSFwoPc2VsbGVyX25l",
-            "dF9nb2xkGAogASgEEi8KBXBoYXNlGAsgASgOMiAudHJhZGUuV2FudGVkU2tp",
-            "bGxCb29rT3JkZXJQaGFzZRIbChNmdWxmaWxsZXJfcGxheWVyX2lkGAwgASgE",
-            "EhIKCmNyZWF0ZWRfbXMYDSABKAQSDwoHdmVyc2lvbhgOIAEoBBIPCgdpc19t",
-            "aW5lGA8gASgIIo0BCiFDcmVhdGVXYW50ZWRTa2lsbEJvb2tPcmRlclJlcXVl",
-            "c3QSGQoRY2xpZW50X3JlcXVlc3RfaWQYASABKAkSFgoOc2tpbGxfdGFibGVf",
-            "aWQYAiABKA0SIAoYcmVxdWlyZV9tYXN0ZXJfc2lnbmF0dXJlGAMgASgIEhMK",
-            "C3Jld2FyZF9nb2xkGAQgASgEImkKIkZ1bGZpbGxXYW50ZWRTa2lsbEJvb2tP",
-            "cmRlclJlcXVlc3QSEAoIb3JkZXJfaWQYASABKAkSGQoRY2xpZW50X3JlcXVl",
-            "c3RfaWQYAiABKAkSFgoOc2VhbGVkX2l0ZW1faWQYAyABKAQijQEKHFdhbnRl",
-            "ZFNraWxsQm9va09yZGVyUmVzcG9uc2USJgoNZXJyb3JfbWVzc2FnZRgBIAEo",
-            "CzIPLlRpcEluZm9NZXNzYWdlEi4KBW9yZGVyGAIgASgLMh8udHJhZGUuV2Fu",
-            "dGVkU2tpbGxCb29rT3JkZXJWaWV3EhUKDXNlcnZlcl9ub3dfbXMYAyABKAQi",
-            "cwogTGlzdFdhbnRlZFNraWxsQm9va09yZGVyc1JlcXVlc3QSHQoVZmlsdGVy",
-            "X3NraWxsX3RhYmxlX2lkGAEgASgNEhEKCW9ubHlfbWluZRgCIAEoCBIOCgZj",
-            "dXJzb3IYAyABKAkSDQoFbGltaXQYBCABKA0iqAEKIUxpc3RXYW50ZWRTa2ls",
-            "bEJvb2tPcmRlcnNSZXNwb25zZRImCg1lcnJvcl9tZXNzYWdlGAEgASgLMg8u",
-            "VGlwSW5mb01lc3NhZ2USLwoGb3JkZXJzGAIgAygLMh8udHJhZGUuV2FudGVk",
-            "U2tpbGxCb29rT3JkZXJWaWV3EhMKC25leHRfY3Vyc29yGAMgASgJEhUKDXNl",
-            "cnZlcl9ub3dfbXMYBCABKAQi0gMKEFNlbGxlckNyZWRpdFZpZXcSGAoQc2Vs",
-            "bGVyX3BsYXllcl9pZBgBIAEoBBIWCg5vd25lcl9yZXZpc2lvbhgCIAEoBBIZ",
-            "ChFvd25lcnNoaXBfY2hhbmdlZBgDIAEoCBIfChdvd25lcnNoaXBfY2hhbmdl",
-            "ZF9hdF9tcxgEIAEoBBIbChNlcG9jaF9zdGFydGVkX2F0X21zGAUgASgEEhgK",
-            "EGNvbXBsZXRlZF9vcmRlcnMYBiABKAQSGAoQcG9zaXRpdmVfcmV2aWV3cxgH",
-            "IAEoBBIXCg9uZXV0cmFsX3Jldmlld3MYCCABKAQSGAoQbmVnYXRpdmVfcmV2",
-            "aWV3cxgJIAEoBBIXCg92aW9sYXRpb25fY291bnQYCiABKAQSGgoSZW52X2Ny",
-            "ZWRpdF9jbGVhcmVkGAsgASgIEhcKD2Vudl9yZXNldF9jb3VudBgMIAEoBBIe",
-            "ChZsYXN0X2Vudl9jaGFuZ2VkX2F0X21zGA0gASgEEhQKDGNyZWRpdF9zY29y",
-            "ZRgOIAEoDRIaChJzdGFyX3JhdGluZ190ZW50aHMYDyABKA0SGQoRcG9zaXRp",
-            "dmVfcmF0ZV9icHMYECABKA0SEQoJcmlza190aWVyGBEgASgJIjIKFkdldFNl",
-            "bGxlckNyZWRpdFJlcXVlc3QSGAoQc2VsbGVyX3BsYXllcl9pZBgBIAEoBCJ/",
-            "ChRTZWxsZXJDcmVkaXRSZXNwb25zZRImCg1lcnJvcl9tZXNzYWdlGAEgASgL",
-            "Mg8uVGlwSW5mb01lc3NhZ2USKAoHcHJvZmlsZRgCIAEoCzIXLnRyYWRlLlNl",
-            "bGxlckNyZWRpdFZpZXcSFQoNc2VydmVyX25vd19tcxgDIAEoBCJpChlTdWJt",
-            "aXRTZWxsZXJSZXZpZXdSZXF1ZXN0EhAKCG9yZGVyX2lkGAEgASgJEikKBnJh",
-            "dGluZxgCIAEoDjIZLnRyYWRlLlNlbGxlclJldmlld1JhdGluZxIPCgdjb21t",
-            "ZW50GAMgASgJIrIBChpTdWJtaXRTZWxsZXJSZXZpZXdSZXNwb25zZRImCg1l",
-            "cnJvcl9tZXNzYWdlGAEgASgLMg8uVGlwSW5mb01lc3NhZ2USGQoRY291bnRl",
-            "ZF9mb3Jfc2NvcmUYAiABKAgSEAoIcmVwbGF5ZWQYAyABKAgSKAoHcHJvZmls",
-            "ZRgEIAEoCzIXLnRyYWRlLlNlbGxlckNyZWRpdFZpZXcSFQoNc2VydmVyX25v",
-            "d19tcxgFIAEoBCJPCh5HZXRNYXJrZXRSZWZlcmVuY2VQcmljZVJlcXVlc3QS",
-            "FgoOaXRlbV9jb25maWdfaWQYASABKA0SFQoNY3VycmVuY3lfdHlwZRgCIAEo",
-            "DSLyAQofR2V0TWFya2V0UmVmZXJlbmNlUHJpY2VSZXNwb25zZRImCg1lcnJv",
-            "cl9tZXNzYWdlGAEgASgLMg8uVGlwSW5mb01lc3NhZ2USFgoOaXRlbV9jb25m",
-            "aWdfaWQYAiABKA0SFQoNY3VycmVuY3lfdHlwZRgDIAEoDRIZChFtZWRpYW5f",
-            "dW5pdF9wcmljZRgEIAEoBBIUCgxzYW1wbGVfY291bnQYBSABKA0SGwoTaW5z",
-            "dWZmaWNpZW50X3NhbXBsZRgGIAEoCBITCgt3aW5kb3dfZGF5cxgHIAEoDRIV",
-            "Cg1zZXJ2ZXJfbm93X21zGAggASgEIjMKGkdldFBsYXllclRyYWRlUXVvdGFS",
-            "ZXF1ZXN0EhUKDWN1cnJlbmN5X3R5cGUYASABKA0i4gIKG0dldFBsYXllclRy",
-            "YWRlUXVvdGFSZXNwb25zZRImCg1lcnJvcl9tZXNzYWdlGAEgASgLMg8uVGlw",
-            "SW5mb01lc3NhZ2USDAoEbW9kZRgCIAEoCRIVCg1jdXJyZW5jeV90eXBlGAMg",
-            "ASgNEhwKFGRhaWx5X2N1cnJlbmN5X2xpbWl0GAQgASgEEhsKE2RhaWx5X2N1",
-            "cnJlbmN5X3VzZWQYBSABKAQSIAoYZGFpbHlfY3VycmVuY3lfcmVtYWluaW5n",
-            "GAYgASgEEhsKE2NvbnN1bWFibGVfaXRlbV9pZHMYByADKA0SHgoWbWluX2Zy",
-            "aWVuZF9kdXJhdGlvbl9tcxgIIAEoBBIjChttYXhfcmVmZXJlbmNlX2Rldmlh",
-            "dGlvbl9wY3QYCSABKA0SIAoYY29vbGluZ19sb2NrX2R1cmF0aW9uX21zGAog",
-            "ASgEEhUKDXNlcnZlcl9ub3dfbXMYCyABKAQqxAIKEUNvbW1lcmNlT3JkZXJL",
-            "aW5kEiMKH0NPTU1FUkNFX09SREVSX0tJTkRfVU5TUEVDSUZJRUQQABIgChxD",
-            "T01NRVJDRV9PUkRFUl9LSU5EX09GRklDSUFMEAESJAogQ09NTUVSQ0VfT1JE",
-            "RVJfS0lORF9QTEFZRVJfVFJBREUQAhIjCh9DT01NRVJDRV9PUkRFUl9LSU5E",
-            "X0NPTlNJR05NRU5UEAMSJAogQ09NTUVSQ0VfT1JERVJfS0lORF9NQVJLRVRf",
-            "TUFUQ0gQBBIjCh9DT01NRVJDRV9PUkRFUl9LSU5EX0FVQ1RJT05fTE9UEAUS",
-            "JwojQ09NTUVSQ0VfT1JERVJfS0lORF9STUJfQ09OU0lHTk1FTlQQBhIpCiVD",
-            "T01NRVJDRV9PUkRFUl9LSU5EX1NLSUxMX0JPT0tfV0FOVEVEEAcqpAQKEkNv",
-            "bW1lcmNlT3JkZXJTdGF0ZRIkCiBDT01NRVJDRV9PUkRFUl9TVEFURV9VTlNQ",
-            "RUNJRklFRBAAEi0KKUNPTU1FUkNFX09SREVSX1NUQVRFX1dBSVRJTkdfQ09O",
-            "RklSTUFUSU9OEAESKQolQ09NTUVSQ0VfT1JERVJfU1RBVEVfQVdBSVRJTkdf",
-            "UEFZTUVOVBACEiIKHkNPTU1FUkNFX09SREVSX1NUQVRFX0VTQ1JPV0lORxAD",
-            "EiMKH0NPTU1FUkNFX09SREVSX1NUQVRFX0RFTElWRVJJTkcQBBIiCh5DT01N",
-            "RVJDRV9PUkRFUl9TVEFURV9ERUxJVkVSRUQQBRInCiNDT01NRVJDRV9PUkRF",
-            "Ul9TVEFURV9DQU5DRUxfUEVORElORxAGEiIKHkNPTU1FUkNFX09SREVSX1NU",
-            "QVRFX0NBTkNFTExFRBAHEicKI0NPTU1FUkNFX09SREVSX1NUQVRFX1JFRlVO",
-            "RF9QRU5ESU5HEAgSIQodQ09NTUVSQ0VfT1JERVJfU1RBVEVfUkVGVU5ERUQQ",
-            "CRIfChtDT01NRVJDRV9PUkRFUl9TVEFURV9NQU5VQUwQChIgChxDT01NRVJD",
-            "RV9PUkRFUl9TVEFURV9TRVRUTEVEEAsSIgoeQ09NTUVSQ0VfT1JERVJfU1RB",
-            "VEVfUkVWRVJTSU5HEAwSIQodQ09NTUVSQ0VfT1JERVJfU1RBVEVfUkVWRVJT",
-            "RUQQDSprCg9NYXJrZXRPcmRlclNpZGUSIQodTUFSS0VUX09SREVSX1NJREVf",
-            "VU5TUEVDSUZJRUQQABIZChVNQVJLRVRfT1JERVJfU0lERV9CVVkQARIaChZN",
-            "QVJLRVRfT1JERVJfU0lERV9TRUxMEAIqqwMKGVdhbnRlZFNraWxsQm9va09y",
-            "ZGVyUGhhc2USLQopV0FOVEVEX1NLSUxMX0JPT0tfT1JERVJfUEhBU0VfVU5T",
-            "UEVDSUZJRUQQABIrCidXQU5URURfU0tJTExfQk9PS19PUkRFUl9QSEFTRV9F",
-            "U0NST1dJTkcQARImCiJXQU5URURfU0tJTExfQk9PS19PUkRFUl9QSEFTRV9P",
-            "UEVOEAISLAooV0FOVEVEX1NLSUxMX0JPT0tfT1JERVJfUEhBU0VfRlVMRklM",
-            "TElORxADEiwKKFdBTlRFRF9TS0lMTF9CT09LX09SREVSX1BIQVNFX0RFTElW",
-            "RVJJTkcQBBIpCiVXQU5URURfU0tJTExfQk9PS19PUkRFUl9QSEFTRV9TRVRU",
-            "TEVEEAUSLAooV0FOVEVEX1NLSUxMX0JPT0tfT1JERVJfUEhBU0VfQ0FOQ0VM",
-            "TElORxAGEisKJ1dBTlRFRF9TS0lMTF9CT09LX09SREVSX1BIQVNFX0NBTkNF",
-            "TExFRBAHEigKJFdBTlRFRF9TS0lMTF9CT09LX09SREVSX1BIQVNFX01BTlVB",
-            "TBAIKqIBChJTZWxsZXJSZXZpZXdSYXRpbmcSJAogU0VMTEVSX1JFVklFV19S",
-            "QVRJTkdfVU5TUEVDSUZJRUQQABIhCh1TRUxMRVJfUkVWSUVXX1JBVElOR19Q",
-            "T1NJVElWRRABEiAKHFNFTExFUl9SRVZJRVdfUkFUSU5HX05FVVRSQUwQAhIh",
-            "Ch1TRUxMRVJfUkVWSUVXX1JBVElOR19ORUdBVElWRRADQgdaBXRyYWRlYgZw",
-            "cm90bzM="));
+            "dW50GAMgASgNEhcKD3BldF9jdXN0b21fbmFtZRgEIAEoCRINCgVsZXZlbBgF",
+            "IAEoDSLrAQoRQ29tbWVyY2VPZmZlclZpZXcSJwoFb3JkZXIYASABKAsyGC50",
+            "cmFkZS5Db21tZXJjZU9yZGVyVmlldxIqCgZhc3NldHMYAiABKAsyGi50cmFk",
+            "ZS5UcmFkZUFzc2V0U2VsZWN0aW9uEjEKDml0ZW1faW5zdGFuY2VzGAMgAygL",
+            "MhkudHJhZGUuVHJhZGVPZmZlckluc3RhbmNlEiYKA3BldBgEIAEoCzIZLnRy",
+            "YWRlLlRyYWRlT2ZmZXJJbnN0YW5jZRImCgdhdWN0aW9uGAUgASgLMhUudHJh",
+            "ZGUuQXVjdGlvbkxvdFZpZXciZAobQnJvd3NlQ29tbWVyY2VPZmZlcnNSZXF1",
+            "ZXN0EiYKBGtpbmQYASABKA4yGC50cmFkZS5Db21tZXJjZU9yZGVyS2luZBIO",
+            "CgZjdXJzb3IYAiABKAkSDQoFbGltaXQYAyABKA0inAEKHEJyb3dzZUNvbW1l",
+            "cmNlT2ZmZXJzUmVzcG9uc2USJgoNZXJyb3JfbWVzc2FnZRgBIAEoCzIPLlRp",
+            "cEluZm9NZXNzYWdlEigKBm9mZmVycxgCIAMoCzIYLnRyYWRlLkNvbW1lcmNl",
+            "T2ZmZXJWaWV3EhMKC25leHRfY3Vyc29yGAMgASgJEhUKDXNlcnZlcl9ub3df",
+            "bXMYBCABKAQi3AEKD09mZmljaWFsU2t1VmlldxIOCgZza3VfaWQYASABKAQS",
+            "EwoLcHJpY2VfbWlub3IYAyABKAQSEAoIY3VycmVuY3kYBCABKAkSEQoJYXZh",
+            "aWxhYmxlGAUgASgEEhwKFGdyYW50X2l0ZW1fY29uZmlnX2lkGAYgASgNEhgK",
+            "EGdyYW50X2l0ZW1fY291bnQYByABKA0SGwoTZ3JhbnRfY3VycmVuY3lfdHlw",
+            "ZRgIIAEoDRIdChVncmFudF9jdXJyZW5jeV9hbW91bnQYCSABKARKBAgCEANS",
+            "BXRpdGxlIj4KF0xpc3RPZmZpY2lhbFNrdXNSZXF1ZXN0EhQKDGFmdGVyX3Nr",
+            "dV9pZBgBIAEoBBINCgVsaW1pdBgCIAEoDSJ9ChhMaXN0T2ZmaWNpYWxTa3Vz",
+            "UmVzcG9uc2USJgoNZXJyb3JfbWVzc2FnZRgBIAEoCzIPLlRpcEluZm9NZXNz",
+            "YWdlEiQKBHNrdXMYAiADKAsyFi50cmFkZS5PZmZpY2lhbFNrdVZpZXcSEwoL",
+            "bmV4dF9za3VfaWQYAyABKAQiWQoaQ3JlYXRlT2ZmaWNpYWxPcmRlclJlcXVl",
+            "c3QSGQoRY2xpZW50X3JlcXVlc3RfaWQYASABKAkSDgoGc2t1X2lkGAIgASgE",
+            "EhAKCHF1YW50aXR5GAMgASgNIrMBChhDcmVhdGVQbGF5ZXJUcmFkZVJlcXVl",
+            "c3QSGQoRY2xpZW50X3JlcXVlc3RfaWQYASABKAkSFwoPYnV5ZXJfcGxheWVy",
+            "X2lkGAIgASgEEjEKDXNlbGxlcl9hc3NldHMYAyABKAsyGi50cmFkZS5UcmFk",
+            "ZUFzc2V0U2VsZWN0aW9uEjAKDGJ1eWVyX2Fzc2V0cxgEIAEoCzIaLnRyYWRl",
+            "LlRyYWRlQXNzZXRTZWxlY3Rpb24iLQoZQ29uZmlybVBsYXllclRyYWRlUmVx",
+            "dWVzdBIQCghvcmRlcl9pZBgBIAEoCSLAAQoYQ3JlYXRlQ29uc2lnbm1lbnRS",
+            "ZXF1ZXN0EhkKEWNsaWVudF9yZXF1ZXN0X2lkGAEgASgJEioKBmFzc2V0cxgC",
+            "IAEoCzIaLnRyYWRlLlRyYWRlQXNzZXRTZWxlY3Rpb24SFQoNY3VycmVuY3lf",
+            "dHlwZRgDIAEoDRINCgVwcmljZRgEIAEoBBITCgtkdXJhdGlvbl9tcxgFIAEo",
+            "BBIiChpkZXNpZ25hdGVkX2J1eWVyX3BsYXllcl9pZBgGIAEoBCJGChVCdXlD",
+            "b25zaWdubWVudFJlcXVlc3QSEgoKbGlzdGluZ19pZBgBIAEoCRIZChFjbGll",
+            "bnRfcmVxdWVzdF9pZBgCIAEoCSIuChhDYW5jZWxDb25zaWdubWVudFJlcXVl",
+            "c3QSEgoKbGlzdGluZ19pZBgBIAEoCSLCAQoXUGxhY2VNYXJrZXRPcmRlclJl",
+            "cXVlc3QSGQoRY2xpZW50X3JlcXVlc3RfaWQYASABKAkSEQoJbWFya2V0X2lk",
+            "GAIgASgNEhYKDml0ZW1fY29uZmlnX2lkGAMgASgNEiQKBHNpZGUYBCABKA4y",
+            "Fi50cmFkZS5NYXJrZXRPcmRlclNpZGUSEAoIcXVhbnRpdHkYBSABKA0SEgoK",
+            "dW5pdF9wcmljZRgGIAEoBBIVCg1jdXJyZW5jeV90eXBlGAcgASgNIjMKGENh",
+            "bmNlbE1hcmtldE9yZGVyUmVxdWVzdBIXCg9tYXJrZXRfb3JkZXJfaWQYASAB",
+            "KAkipAIKD01hcmtldE9yZGVyVmlldxIXCg9tYXJrZXRfb3JkZXJfaWQYASAB",
+            "KAkSEQoJbWFya2V0X2lkGAIgASgNEhYKDml0ZW1fY29uZmlnX2lkGAMgASgN",
+            "EiQKBHNpZGUYBCABKA4yFi50cmFkZS5NYXJrZXRPcmRlclNpZGUSEAoIcXVh",
+            "bnRpdHkYBSABKA0SFwoPZmlsbGVkX3F1YW50aXR5GAYgASgNEhIKCnVuaXRf",
+            "cHJpY2UYByABKAQSFQoNY3VycmVuY3lfdHlwZRgIIAEoDRINCgVzdGF0ZRgJ",
+            "IAEoCRISCgpjcmVhdGVkX21zGAogASgEEi4KC29yZGVyX3N0YXRlGAsgASgO",
+            "MhkudHJhZGUuQ29tbWVyY2VPcmRlclN0YXRlImQKE01hcmtldE9yZGVyUmVz",
+            "cG9uc2USJgoNZXJyb3JfbWVzc2FnZRgBIAEoCzIPLlRpcEluZm9NZXNzYWdl",
+            "EiUKBW9yZGVyGAIgASgLMhYudHJhZGUuTWFya2V0T3JkZXJWaWV3IjgKF0xp",
+            "c3RNYXJrZXRPcmRlcnNSZXF1ZXN0Eg4KBmN1cnNvchgBIAEoCRINCgVsaW1p",
+            "dBgCIAEoDSJ/ChhMaXN0TWFya2V0T3JkZXJzUmVzcG9uc2USJgoNZXJyb3Jf",
+            "bWVzc2FnZRgBIAEoCzIPLlRpcEluZm9NZXNzYWdlEiYKBm9yZGVycxgCIAMo",
+            "CzIWLnRyYWRlLk1hcmtldE9yZGVyVmlldxITCgtuZXh0X2N1cnNvchgDIAEo",
+            "CSJRChVHZXRNYXJrZXREZXB0aFJlcXVlc3QSEQoJbWFya2V0X2lkGAEgASgN",
+            "EhYKDml0ZW1fY29uZmlnX2lkGAIgASgNEg0KBWxpbWl0GAMgASgNIjgKEE1h",
+            "cmtldERlcHRoTGV2ZWwSEgoKdW5pdF9wcmljZRgBIAEoBBIQCghxdWFudGl0",
+            "eRgCIAEoBCKlAQoWR2V0TWFya2V0RGVwdGhSZXNwb25zZRImCg1lcnJvcl9t",
+            "ZXNzYWdlGAEgASgLMg8uVGlwSW5mb01lc3NhZ2USJQoEYXNrcxgCIAMoCzIX",
+            "LnRyYWRlLk1hcmtldERlcHRoTGV2ZWwSJQoEYmlkcxgDIAMoCzIXLnRyYWRl",
+            "Lk1hcmtldERlcHRoTGV2ZWwSFQoNc2VydmVyX25vd19tcxgEIAEoBCJgCg9U",
+            "cmFkZU1hcmtldFZpZXcSEQoJbWFya2V0X2lkGAEgASgNEhYKDml0ZW1fY29u",
+            "ZmlnX2lkGAIgASgNEhUKDWN1cnJlbmN5X3R5cGUYBCABKA1KBAgDEARSBXRp",
+            "dGxlIhkKF0xpc3RUcmFkZU1hcmtldHNSZXF1ZXN0ImsKGExpc3RUcmFkZU1h",
+            "cmtldHNSZXNwb25zZRImCg1lcnJvcl9tZXNzYWdlGAEgASgLMg8uVGlwSW5m",
+            "b01lc3NhZ2USJwoHbWFya2V0cxgCIAMoCzIWLnRyYWRlLlRyYWRlTWFya2V0",
+            "VmlldyK+AQoXQ3JlYXRlQXVjdGlvbkxvdFJlcXVlc3QSGQoRY2xpZW50X3Jl",
+            "cXVlc3RfaWQYASABKAkSKgoGYXNzZXRzGAIgASgLMhoudHJhZGUuVHJhZGVB",
+            "c3NldFNlbGVjdGlvbhIVCg1jdXJyZW5jeV90eXBlGAMgASgNEhUKDW9wZW5p",
+            "bmdfcHJpY2UYBCABKAQSGQoRbWluaW11bV9pbmNyZW1lbnQYBSABKAQSEwoL",
+            "ZHVyYXRpb25fbXMYBiABKAQiUwoWUGxhY2VBdWN0aW9uQmlkUmVxdWVzdBIO",
+            "CgZsb3RfaWQYASABKAkSGQoRY2xpZW50X3JlcXVlc3RfaWQYAiABKAkSDgoG",
+            "YW1vdW50GAMgASgEIiYKFEdldEF1Y3Rpb25Mb3RSZXF1ZXN0Eg4KBmxvdF9p",
+            "ZBgBIAEoCSIpChdDYW5jZWxBdWN0aW9uTG90UmVxdWVzdBIOCgZsb3RfaWQY",
+            "ASABKAkiogIKDkF1Y3Rpb25Mb3RWaWV3Eg4KBmxvdF9pZBgBIAEoCRIYChBz",
+            "ZWxsZXJfcGxheWVyX2lkGAIgASgEEhUKDWN1cnJlbmN5X3R5cGUYAyABKA0S",
+            "FQoNb3BlbmluZ19wcmljZRgEIAEoBBIZChFtaW5pbXVtX2luY3JlbWVudBgF",
+            "IAEoBBITCgtoaWdoZXN0X2JpZBgGIAEoBBIWCg5oaWdoZXN0X2JpZGRlchgH",
+            "IAEoBBIOCgZlbmRfbXMYCCABKAQSDQoFc3RhdGUYCSABKAkSDwoHdmVyc2lv",
+            "bhgKIAEoBBIQCghvcmRlcl9pZBgLIAEoCRIuCgtvcmRlcl9zdGF0ZRgMIAEo",
+            "DjIZLnRyYWRlLkNvbW1lcmNlT3JkZXJTdGF0ZSJ3ChJBdWN0aW9uTG90UmVz",
+            "cG9uc2USJgoNZXJyb3JfbWVzc2FnZRgBIAEoCzIPLlRpcEluZm9NZXNzYWdl",
+            "EiIKA2xvdBgCIAEoCzIVLnRyYWRlLkF1Y3Rpb25Mb3RWaWV3EhUKDXNlcnZl",
+            "cl9ub3dfbXMYAyABKAQixwEKG0NyZWF0ZVJtYkNvbnNpZ25tZW50UmVxdWVz",
+            "dBIZChFjbGllbnRfcmVxdWVzdF9pZBgBIAEoCRIqCgZhc3NldHMYAiABKAsy",
+            "Gi50cmFkZS5UcmFkZUFzc2V0U2VsZWN0aW9uEhsKE2NoYXJhY3Rlcl9wbGF5",
+            "ZXJfaWQYAyABKAQSEQoJcHJpY2VfZmVuGAQgASgEEg0KBXRpdGxlGAUgASgJ",
+            "EiIKGmRlc2lnbmF0ZWRfYnV5ZXJfcGxheWVyX2lkGAYgASgEIi4KGEdldFJt",
+            "YkNvbnNpZ25tZW50UmVxdWVzdBISCgpsaXN0aW5nX2lkGAEgASgEIjsKGkxp",
+            "c3RSbWJDb25zaWdubWVudHNSZXF1ZXN0Eg4KBmN1cnNvchgBIAEoCRINCgVs",
+            "aW1pdBgCIAEoDSJJChhCdXlSbWJDb25zaWdubWVudFJlcXVlc3QSEgoKbGlz",
+            "dGluZ19pZBgBIAEoBBIZChFjbGllbnRfcmVxdWVzdF9pZBgCIAEoCSIxChtD",
+            "YW5jZWxSbWJDb25zaWdubWVudFJlcXVlc3QSEgoKbGlzdGluZ19pZBgBIAEo",
+            "BCKnAgoSUm1iQ29uc2lnbm1lbnRWaWV3EhIKCmxpc3RpbmdfaWQYASABKAQS",
+            "GAoQc2VsbGVyX3BsYXllcl9pZBgCIAEoBBITCgttYXJrZXRfem9uZRgDIAEo",
+            "DRISCgphc3NldF9raW5kGAQgASgJEg0KBXRpdGxlGAUgASgJEhEKCXByaWNl",
+            "X2ZlbhgGIAEoBBIPCgdmZWVfYnBzGAcgASgNEhIKCmNvb2xpbmdfbXMYCCAB",
+            "KAQSFQoNbm90aWNlX2VuZF9tcxgJIAEoBBITCgtzYWxlX2VuZF9tcxgKIAEo",
+            "BBINCgVzdGF0ZRgLIAEoCRINCgVwaGFzZRgMIAEoCRIQCghvcmRlcl9pZBgN",
+            "IAEoCRIXCg9kZXNpZ25hdGVkX29ubHkYDiABKAgigwEKFlJtYkNvbnNpZ25t",
+            "ZW50UmVzcG9uc2USJgoNZXJyb3JfbWVzc2FnZRgBIAEoCzIPLlRpcEluZm9N",
+            "ZXNzYWdlEioKB2xpc3RpbmcYAiABKAsyGS50cmFkZS5SbWJDb25zaWdubWVu",
+            "dFZpZXcSFQoNc2VydmVyX25vd19tcxgDIAEoBCKeAQobTGlzdFJtYkNvbnNp",
+            "Z25tZW50c1Jlc3BvbnNlEiYKDWVycm9yX21lc3NhZ2UYASABKAsyDy5UaXBJ",
+            "bmZvTWVzc2FnZRIrCghsaXN0aW5ncxgCIAMoCzIZLnRyYWRlLlJtYkNvbnNp",
+            "Z25tZW50VmlldxITCgtuZXh0X2N1cnNvchgDIAEoCRIVCg1zZXJ2ZXJfbm93",
+            "X21zGAQgASgEIjkKGExpc3RTZWxsZXJJbmNvbWVzUmVxdWVzdBIOCgZjdXJz",
+            "b3IYASABKAkSDQoFbGltaXQYAiABKA0iywEKD1JtYlNlbGxlckluY29tZRIQ",
+            "CghvcmRlcl9pZBgBIAEoCRIRCglncm9zc19mZW4YAiABKAQSDwoHZmVlX2Zl",
+            "bhgDIAEoBBIPCgduZXRfZmVuGAQgASgEEhQKDHJlc2VydmVkX2ZlbhgFIAEo",
+            "BBIQCghwYWlkX2ZlbhgGIAEoBBIUCgxhdmFpbGFibGVfbXMYByABKAQSGgoS",
+            "ZGlzcHV0ZV9mcm96ZW5fZmVuGAggASgEEhcKD2Rpc3B1dGVfY2FzZV9pZBgJ",
+            "IAEoCSKYAQoZTGlzdFNlbGxlckluY29tZXNSZXNwb25zZRImCg1lcnJvcl9t",
+            "ZXNzYWdlGAEgASgLMg8uVGlwSW5mb01lc3NhZ2USJwoHaW5jb21lcxgCIAMo",
+            "CzIWLnRyYWRlLlJtYlNlbGxlckluY29tZRITCgtuZXh0X2N1cnNvchgDIAEo",
+            "CRIVCg1zZXJ2ZXJfbm93X21zGAQgASgEIkgKF0NyZWF0ZVdpdGhkcmF3YWxS",
+            "ZXF1ZXN0EhkKEWNsaWVudF9yZXF1ZXN0X2lkGAEgASgJEhIKCmFtb3VudF9m",
+            "ZW4YAiABKAQiLQoUR2V0V2l0aGRyYXdhbFJlcXVlc3QSFQoNd2l0aGRyYXdh",
+            "bF9pZBgBIAEoCSJ2ChFSbWJXaXRoZHJhd2FsVmlldxIVCg13aXRoZHJhd2Fs",
+            "X2lkGAEgASgJEhIKCmFtb3VudF9mZW4YAiABKAQSDQoFc3RhdGUYAyABKAkS",
+            "DwoHY2hhbm5lbBgEIAEoCRIWCg50cmFuc2FjdGlvbl9pZBgFIAEoCSJqChJX",
+            "aXRoZHJhd2FsUmVzcG9uc2USJgoNZXJyb3JfbWVzc2FnZRgBIAEoCzIPLlRp",
+            "cEluZm9NZXNzYWdlEiwKCndpdGhkcmF3YWwYAiABKAsyGC50cmFkZS5SbWJX",
+            "aXRoZHJhd2FsVmlldyL/AgoYV2FudGVkU2tpbGxCb29rT3JkZXJWaWV3EhAK",
+            "CG9yZGVyX2lkGAEgASgJEhgKEHBvc3Rlcl9wbGF5ZXJfaWQYAiABKAQSEwoL",
+            "cG9zdGVyX25hbWUYAyABKAkSFgoOc2tpbGxfdGFibGVfaWQYBCABKA0SEQoJ",
+            "c2Nyb2xsX2lkGAYgASgNEiAKGHJlcXVpcmVfbWFzdGVyX3NpZ25hdHVyZRgI",
+            "IAEoCBITCgtyZXdhcmRfZ29sZBgJIAEoBBIXCg9zZWxsZXJfbmV0X2dvbGQY",
+            "CiABKAQSLwoFcGhhc2UYCyABKA4yIC50cmFkZS5XYW50ZWRTa2lsbEJvb2tP",
+            "cmRlclBoYXNlEhsKE2Z1bGZpbGxlcl9wbGF5ZXJfaWQYDCABKAQSEgoKY3Jl",
+            "YXRlZF9tcxgNIAEoBBIPCgd2ZXJzaW9uGA4gASgEEg8KB2lzX21pbmUYDyAB",
+            "KAhKBAgFEAZKBAgHEAhSCnNraWxsX25hbWVSC3Njcm9sbF9uYW1lIo0BCiFD",
+            "cmVhdGVXYW50ZWRTa2lsbEJvb2tPcmRlclJlcXVlc3QSGQoRY2xpZW50X3Jl",
+            "cXVlc3RfaWQYASABKAkSFgoOc2tpbGxfdGFibGVfaWQYAiABKA0SIAoYcmVx",
+            "dWlyZV9tYXN0ZXJfc2lnbmF0dXJlGAMgASgIEhMKC3Jld2FyZF9nb2xkGAQg",
+            "ASgEImkKIkZ1bGZpbGxXYW50ZWRTa2lsbEJvb2tPcmRlclJlcXVlc3QSEAoI",
+            "b3JkZXJfaWQYASABKAkSGQoRY2xpZW50X3JlcXVlc3RfaWQYAiABKAkSFgoO",
+            "c2VhbGVkX2l0ZW1faWQYAyABKAQijQEKHFdhbnRlZFNraWxsQm9va09yZGVy",
+            "UmVzcG9uc2USJgoNZXJyb3JfbWVzc2FnZRgBIAEoCzIPLlRpcEluZm9NZXNz",
+            "YWdlEi4KBW9yZGVyGAIgASgLMh8udHJhZGUuV2FudGVkU2tpbGxCb29rT3Jk",
+            "ZXJWaWV3EhUKDXNlcnZlcl9ub3dfbXMYAyABKAQicwogTGlzdFdhbnRlZFNr",
+            "aWxsQm9va09yZGVyc1JlcXVlc3QSHQoVZmlsdGVyX3NraWxsX3RhYmxlX2lk",
+            "GAEgASgNEhEKCW9ubHlfbWluZRgCIAEoCBIOCgZjdXJzb3IYAyABKAkSDQoF",
+            "bGltaXQYBCABKA0iqAEKIUxpc3RXYW50ZWRTa2lsbEJvb2tPcmRlcnNSZXNw",
+            "b25zZRImCg1lcnJvcl9tZXNzYWdlGAEgASgLMg8uVGlwSW5mb01lc3NhZ2US",
+            "LwoGb3JkZXJzGAIgAygLMh8udHJhZGUuV2FudGVkU2tpbGxCb29rT3JkZXJW",
+            "aWV3EhMKC25leHRfY3Vyc29yGAMgASgJEhUKDXNlcnZlcl9ub3dfbXMYBCAB",
+            "KAQi0gMKEFNlbGxlckNyZWRpdFZpZXcSGAoQc2VsbGVyX3BsYXllcl9pZBgB",
+            "IAEoBBIWCg5vd25lcl9yZXZpc2lvbhgCIAEoBBIZChFvd25lcnNoaXBfY2hh",
+            "bmdlZBgDIAEoCBIfChdvd25lcnNoaXBfY2hhbmdlZF9hdF9tcxgEIAEoBBIb",
+            "ChNlcG9jaF9zdGFydGVkX2F0X21zGAUgASgEEhgKEGNvbXBsZXRlZF9vcmRl",
+            "cnMYBiABKAQSGAoQcG9zaXRpdmVfcmV2aWV3cxgHIAEoBBIXCg9uZXV0cmFs",
+            "X3Jldmlld3MYCCABKAQSGAoQbmVnYXRpdmVfcmV2aWV3cxgJIAEoBBIXCg92",
+            "aW9sYXRpb25fY291bnQYCiABKAQSGgoSZW52X2NyZWRpdF9jbGVhcmVkGAsg",
+            "ASgIEhcKD2Vudl9yZXNldF9jb3VudBgMIAEoBBIeChZsYXN0X2Vudl9jaGFu",
+            "Z2VkX2F0X21zGA0gASgEEhQKDGNyZWRpdF9zY29yZRgOIAEoDRIaChJzdGFy",
+            "X3JhdGluZ190ZW50aHMYDyABKA0SGQoRcG9zaXRpdmVfcmF0ZV9icHMYECAB",
+            "KA0SEQoJcmlza190aWVyGBEgASgJIjIKFkdldFNlbGxlckNyZWRpdFJlcXVl",
+            "c3QSGAoQc2VsbGVyX3BsYXllcl9pZBgBIAEoBCJ/ChRTZWxsZXJDcmVkaXRS",
+            "ZXNwb25zZRImCg1lcnJvcl9tZXNzYWdlGAEgASgLMg8uVGlwSW5mb01lc3Nh",
+            "Z2USKAoHcHJvZmlsZRgCIAEoCzIXLnRyYWRlLlNlbGxlckNyZWRpdFZpZXcS",
+            "FQoNc2VydmVyX25vd19tcxgDIAEoBCJpChlTdWJtaXRTZWxsZXJSZXZpZXdS",
+            "ZXF1ZXN0EhAKCG9yZGVyX2lkGAEgASgJEikKBnJhdGluZxgCIAEoDjIZLnRy",
+            "YWRlLlNlbGxlclJldmlld1JhdGluZxIPCgdjb21tZW50GAMgASgJIrIBChpT",
+            "dWJtaXRTZWxsZXJSZXZpZXdSZXNwb25zZRImCg1lcnJvcl9tZXNzYWdlGAEg",
+            "ASgLMg8uVGlwSW5mb01lc3NhZ2USGQoRY291bnRlZF9mb3Jfc2NvcmUYAiAB",
+            "KAgSEAoIcmVwbGF5ZWQYAyABKAgSKAoHcHJvZmlsZRgEIAEoCzIXLnRyYWRl",
+            "LlNlbGxlckNyZWRpdFZpZXcSFQoNc2VydmVyX25vd19tcxgFIAEoBCJPCh5H",
+            "ZXRNYXJrZXRSZWZlcmVuY2VQcmljZVJlcXVlc3QSFgoOaXRlbV9jb25maWdf",
+            "aWQYASABKA0SFQoNY3VycmVuY3lfdHlwZRgCIAEoDSLyAQofR2V0TWFya2V0",
+            "UmVmZXJlbmNlUHJpY2VSZXNwb25zZRImCg1lcnJvcl9tZXNzYWdlGAEgASgL",
+            "Mg8uVGlwSW5mb01lc3NhZ2USFgoOaXRlbV9jb25maWdfaWQYAiABKA0SFQoN",
+            "Y3VycmVuY3lfdHlwZRgDIAEoDRIZChFtZWRpYW5fdW5pdF9wcmljZRgEIAEo",
+            "BBIUCgxzYW1wbGVfY291bnQYBSABKA0SGwoTaW5zdWZmaWNpZW50X3NhbXBs",
+            "ZRgGIAEoCBITCgt3aW5kb3dfZGF5cxgHIAEoDRIVCg1zZXJ2ZXJfbm93X21z",
+            "GAggASgEIjMKGkdldFBsYXllclRyYWRlUXVvdGFSZXF1ZXN0EhUKDWN1cnJl",
+            "bmN5X3R5cGUYASABKA0i4gIKG0dldFBsYXllclRyYWRlUXVvdGFSZXNwb25z",
+            "ZRImCg1lcnJvcl9tZXNzYWdlGAEgASgLMg8uVGlwSW5mb01lc3NhZ2USDAoE",
+            "bW9kZRgCIAEoCRIVCg1jdXJyZW5jeV90eXBlGAMgASgNEhwKFGRhaWx5X2N1",
+            "cnJlbmN5X2xpbWl0GAQgASgEEhsKE2RhaWx5X2N1cnJlbmN5X3VzZWQYBSAB",
+            "KAQSIAoYZGFpbHlfY3VycmVuY3lfcmVtYWluaW5nGAYgASgEEhsKE2NvbnN1",
+            "bWFibGVfaXRlbV9pZHMYByADKA0SHgoWbWluX2ZyaWVuZF9kdXJhdGlvbl9t",
+            "cxgIIAEoBBIjChttYXhfcmVmZXJlbmNlX2RldmlhdGlvbl9wY3QYCSABKA0S",
+            "IAoYY29vbGluZ19sb2NrX2R1cmF0aW9uX21zGAogASgEEhUKDXNlcnZlcl9u",
+            "b3dfbXMYCyABKAQqxAIKEUNvbW1lcmNlT3JkZXJLaW5kEiMKH0NPTU1FUkNF",
+            "X09SREVSX0tJTkRfVU5TUEVDSUZJRUQQABIgChxDT01NRVJDRV9PUkRFUl9L",
+            "SU5EX09GRklDSUFMEAESJAogQ09NTUVSQ0VfT1JERVJfS0lORF9QTEFZRVJf",
+            "VFJBREUQAhIjCh9DT01NRVJDRV9PUkRFUl9LSU5EX0NPTlNJR05NRU5UEAMS",
+            "JAogQ09NTUVSQ0VfT1JERVJfS0lORF9NQVJLRVRfTUFUQ0gQBBIjCh9DT01N",
+            "RVJDRV9PUkRFUl9LSU5EX0FVQ1RJT05fTE9UEAUSJwojQ09NTUVSQ0VfT1JE",
+            "RVJfS0lORF9STUJfQ09OU0lHTk1FTlQQBhIpCiVDT01NRVJDRV9PUkRFUl9L",
+            "SU5EX1NLSUxMX0JPT0tfV0FOVEVEEAcqpAQKEkNvbW1lcmNlT3JkZXJTdGF0",
+            "ZRIkCiBDT01NRVJDRV9PUkRFUl9TVEFURV9VTlNQRUNJRklFRBAAEi0KKUNP",
+            "TU1FUkNFX09SREVSX1NUQVRFX1dBSVRJTkdfQ09ORklSTUFUSU9OEAESKQol",
+            "Q09NTUVSQ0VfT1JERVJfU1RBVEVfQVdBSVRJTkdfUEFZTUVOVBACEiIKHkNP",
+            "TU1FUkNFX09SREVSX1NUQVRFX0VTQ1JPV0lORxADEiMKH0NPTU1FUkNFX09S",
+            "REVSX1NUQVRFX0RFTElWRVJJTkcQBBIiCh5DT01NRVJDRV9PUkRFUl9TVEFU",
+            "RV9ERUxJVkVSRUQQBRInCiNDT01NRVJDRV9PUkRFUl9TVEFURV9DQU5DRUxf",
+            "UEVORElORxAGEiIKHkNPTU1FUkNFX09SREVSX1NUQVRFX0NBTkNFTExFRBAH",
+            "EicKI0NPTU1FUkNFX09SREVSX1NUQVRFX1JFRlVORF9QRU5ESU5HEAgSIQod",
+            "Q09NTUVSQ0VfT1JERVJfU1RBVEVfUkVGVU5ERUQQCRIfChtDT01NRVJDRV9P",
+            "UkRFUl9TVEFURV9NQU5VQUwQChIgChxDT01NRVJDRV9PUkRFUl9TVEFURV9T",
+            "RVRUTEVEEAsSIgoeQ09NTUVSQ0VfT1JERVJfU1RBVEVfUkVWRVJTSU5HEAwS",
+            "IQodQ09NTUVSQ0VfT1JERVJfU1RBVEVfUkVWRVJTRUQQDSprCg9NYXJrZXRP",
+            "cmRlclNpZGUSIQodTUFSS0VUX09SREVSX1NJREVfVU5TUEVDSUZJRUQQABIZ",
+            "ChVNQVJLRVRfT1JERVJfU0lERV9CVVkQARIaChZNQVJLRVRfT1JERVJfU0lE",
+            "RV9TRUxMEAIqqwMKGVdhbnRlZFNraWxsQm9va09yZGVyUGhhc2USLQopV0FO",
+            "VEVEX1NLSUxMX0JPT0tfT1JERVJfUEhBU0VfVU5TUEVDSUZJRUQQABIrCidX",
+            "QU5URURfU0tJTExfQk9PS19PUkRFUl9QSEFTRV9FU0NST1dJTkcQARImCiJX",
+            "QU5URURfU0tJTExfQk9PS19PUkRFUl9QSEFTRV9PUEVOEAISLAooV0FOVEVE",
+            "X1NLSUxMX0JPT0tfT1JERVJfUEhBU0VfRlVMRklMTElORxADEiwKKFdBTlRF",
+            "RF9TS0lMTF9CT09LX09SREVSX1BIQVNFX0RFTElWRVJJTkcQBBIpCiVXQU5U",
+            "RURfU0tJTExfQk9PS19PUkRFUl9QSEFTRV9TRVRUTEVEEAUSLAooV0FOVEVE",
+            "X1NLSUxMX0JPT0tfT1JERVJfUEhBU0VfQ0FOQ0VMTElORxAGEisKJ1dBTlRF",
+            "RF9TS0lMTF9CT09LX09SREVSX1BIQVNFX0NBTkNFTExFRBAHEigKJFdBTlRF",
+            "RF9TS0lMTF9CT09LX09SREVSX1BIQVNFX01BTlVBTBAIKqIBChJTZWxsZXJS",
+            "ZXZpZXdSYXRpbmcSJAogU0VMTEVSX1JFVklFV19SQVRJTkdfVU5TUEVDSUZJ",
+            "RUQQABIhCh1TRUxMRVJfUkVWSUVXX1JBVElOR19QT1NJVElWRRABEiAKHFNF",
+            "TExFUl9SRVZJRVdfUkFUSU5HX05FVVRSQUwQAhIhCh1TRUxMRVJfUkVWSUVX",
+            "X1JBVElOR19ORUdBVElWRRADQgdaBXRyYWRlYgZwcm90bzM="));
       descriptor = pbr::FileDescriptor.FromGeneratedCode(descriptorData,
           new pbr::FileDescriptor[] { global::TipReflection.Descriptor, },
           new pbr::GeneratedClrTypeInfo(new[] {typeof(global::Trade.CommerceOrderKind), typeof(global::Trade.CommerceOrderState), typeof(global::Trade.MarketOrderSide), typeof(global::Trade.WantedSkillBookOrderPhase), typeof(global::Trade.SellerReviewRating), }, null, new pbr::GeneratedClrTypeInfo[] {
@@ -284,11 +286,11 @@ namespace Trade {
             new pbr::GeneratedClrTypeInfo(typeof(global::Trade.CancelCommerceOrderRequest), global::Trade.CancelCommerceOrderRequest.Parser, new[]{ "OrderId" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::Trade.ListCommerceOrdersRequest), global::Trade.ListCommerceOrdersRequest.Parser, new[]{ "Cursor", "Limit" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::Trade.ListCommerceOrdersResponse), global::Trade.ListCommerceOrdersResponse.Parser, new[]{ "ErrorMessage", "Orders", "NextCursor", "ServerNowMs" }, null, null, null, null),
-            new pbr::GeneratedClrTypeInfo(typeof(global::Trade.TradeOfferInstance), global::Trade.TradeOfferInstance.Parser, new[]{ "InstanceId", "ConfigId", "Count", "Name", "Level" }, null, null, null, null),
+            new pbr::GeneratedClrTypeInfo(typeof(global::Trade.TradeOfferInstance), global::Trade.TradeOfferInstance.Parser, new[]{ "InstanceId", "ConfigId", "Count", "PetCustomName", "Level" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::Trade.CommerceOfferView), global::Trade.CommerceOfferView.Parser, new[]{ "Order", "Assets", "ItemInstances", "Pet", "Auction" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::Trade.BrowseCommerceOffersRequest), global::Trade.BrowseCommerceOffersRequest.Parser, new[]{ "Kind", "Cursor", "Limit" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::Trade.BrowseCommerceOffersResponse), global::Trade.BrowseCommerceOffersResponse.Parser, new[]{ "ErrorMessage", "Offers", "NextCursor", "ServerNowMs" }, null, null, null, null),
-            new pbr::GeneratedClrTypeInfo(typeof(global::Trade.OfficialSkuView), global::Trade.OfficialSkuView.Parser, new[]{ "SkuId", "Title", "PriceMinor", "Currency", "Available" }, null, null, null, null),
+            new pbr::GeneratedClrTypeInfo(typeof(global::Trade.OfficialSkuView), global::Trade.OfficialSkuView.Parser, new[]{ "SkuId", "PriceMinor", "Currency", "Available", "GrantItemConfigId", "GrantItemCount", "GrantCurrencyType", "GrantCurrencyAmount" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::Trade.ListOfficialSkusRequest), global::Trade.ListOfficialSkusRequest.Parser, new[]{ "AfterSkuId", "Limit" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::Trade.ListOfficialSkusResponse), global::Trade.ListOfficialSkusResponse.Parser, new[]{ "ErrorMessage", "Skus", "NextSkuId" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::Trade.CreateOfficialOrderRequest), global::Trade.CreateOfficialOrderRequest.Parser, new[]{ "ClientRequestId", "SkuId", "Quantity" }, null, null, null, null),
@@ -306,7 +308,7 @@ namespace Trade {
             new pbr::GeneratedClrTypeInfo(typeof(global::Trade.GetMarketDepthRequest), global::Trade.GetMarketDepthRequest.Parser, new[]{ "MarketId", "ItemConfigId", "Limit" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::Trade.MarketDepthLevel), global::Trade.MarketDepthLevel.Parser, new[]{ "UnitPrice", "Quantity" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::Trade.GetMarketDepthResponse), global::Trade.GetMarketDepthResponse.Parser, new[]{ "ErrorMessage", "Asks", "Bids", "ServerNowMs" }, null, null, null, null),
-            new pbr::GeneratedClrTypeInfo(typeof(global::Trade.TradeMarketView), global::Trade.TradeMarketView.Parser, new[]{ "MarketId", "ItemConfigId", "Title", "CurrencyType" }, null, null, null, null),
+            new pbr::GeneratedClrTypeInfo(typeof(global::Trade.TradeMarketView), global::Trade.TradeMarketView.Parser, new[]{ "MarketId", "ItemConfigId", "CurrencyType" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::Trade.ListTradeMarketsRequest), global::Trade.ListTradeMarketsRequest.Parser, null, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::Trade.ListTradeMarketsResponse), global::Trade.ListTradeMarketsResponse.Parser, new[]{ "ErrorMessage", "Markets" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::Trade.CreateAuctionLotRequest), global::Trade.CreateAuctionLotRequest.Parser, new[]{ "ClientRequestId", "Assets", "CurrencyType", "OpeningPrice", "MinimumIncrement", "DurationMs" }, null, null, null, null),
@@ -330,7 +332,7 @@ namespace Trade {
             new pbr::GeneratedClrTypeInfo(typeof(global::Trade.GetWithdrawalRequest), global::Trade.GetWithdrawalRequest.Parser, new[]{ "WithdrawalId" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::Trade.RmbWithdrawalView), global::Trade.RmbWithdrawalView.Parser, new[]{ "WithdrawalId", "AmountFen", "State", "Channel", "TransactionId" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::Trade.WithdrawalResponse), global::Trade.WithdrawalResponse.Parser, new[]{ "ErrorMessage", "Withdrawal" }, null, null, null, null),
-            new pbr::GeneratedClrTypeInfo(typeof(global::Trade.WantedSkillBookOrderView), global::Trade.WantedSkillBookOrderView.Parser, new[]{ "OrderId", "PosterPlayerId", "PosterName", "SkillTableId", "SkillName", "ScrollId", "ScrollName", "RequireMasterSignature", "RewardGold", "SellerNetGold", "Phase", "FulfillerPlayerId", "CreatedMs", "Version", "IsMine" }, null, null, null, null),
+            new pbr::GeneratedClrTypeInfo(typeof(global::Trade.WantedSkillBookOrderView), global::Trade.WantedSkillBookOrderView.Parser, new[]{ "OrderId", "PosterPlayerId", "PosterName", "SkillTableId", "ScrollId", "RequireMasterSignature", "RewardGold", "SellerNetGold", "Phase", "FulfillerPlayerId", "CreatedMs", "Version", "IsMine" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::Trade.CreateWantedSkillBookOrderRequest), global::Trade.CreateWantedSkillBookOrderRequest.Parser, new[]{ "ClientRequestId", "SkillTableId", "RequireMasterSignature", "RewardGold" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::Trade.FulfillWantedSkillBookOrderRequest), global::Trade.FulfillWantedSkillBookOrderRequest.Parser, new[]{ "OrderId", "ClientRequestId", "SealedItemId" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::Trade.WantedSkillBookOrderResponse), global::Trade.WantedSkillBookOrderResponse.Parser, new[]{ "ErrorMessage", "Order", "ServerNowMs" }, null, null, null, null),
@@ -2904,6 +2906,7 @@ namespace Trade {
 
   /// <summary>
   /// 新合同的公开发现入口；旧P1 listing种子不冒充已托管商品，不与新ID混用。
+  /// 一件可交易实例的展示数据。物品名、灵宠种类名不下发:客户端按 config_id 查自己的表显示(docs/design/localization-ui-text-system.md §八)。
   /// </summary>
   [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
   public sealed partial class TradeOfferInstance : pb::IMessage<TradeOfferInstance>
@@ -2943,7 +2946,7 @@ namespace Trade {
       instanceId_ = other.instanceId_;
       configId_ = other.configId_;
       count_ = other.count_;
-      name_ = other.name_;
+      petCustomName_ = other.petCustomName_;
       level_ = other.level_;
       _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
     }
@@ -2969,6 +2972,9 @@ namespace Trade {
     /// <summary>Field number for the "config_id" field.</summary>
     public const int ConfigIdFieldNumber = 2;
     private uint configId_;
+    /// <summary>
+    /// 物品是 Item 表行 ID,灵宠是 Pet 表行 ID
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint ConfigId {
@@ -2990,21 +2996,27 @@ namespace Trade {
       }
     }
 
-    /// <summary>Field number for the "name" field.</summary>
-    public const int NameFieldNumber = 4;
-    private string name_ = "";
+    /// <summary>Field number for the "pet_custom_name" field.</summary>
+    public const int PetCustomNameFieldNumber = 4;
+    private string petCustomName_ = "";
+    /// <summary>
+    /// 玩家给灵宠起的名;没起过为空,客户端显示种类名。物品恒为空。玩家写的字,客户端不解析 @@i18n 令牌
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public string Name {
-      get { return name_; }
+    public string PetCustomName {
+      get { return petCustomName_; }
       set {
-        name_ = pb::ProtoPreconditions.CheckNotNull(value, "value");
+        petCustomName_ = pb::ProtoPreconditions.CheckNotNull(value, "value");
       }
     }
 
     /// <summary>Field number for the "level" field.</summary>
     public const int LevelFieldNumber = 5;
     private uint level_;
+    /// <summary>
+    /// 装备是强化等级(+N),灵宠是等级;其它物品为 0
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint Level {
@@ -3032,7 +3044,7 @@ namespace Trade {
       if (InstanceId != other.InstanceId) return false;
       if (ConfigId != other.ConfigId) return false;
       if (Count != other.Count) return false;
-      if (Name != other.Name) return false;
+      if (PetCustomName != other.PetCustomName) return false;
       if (Level != other.Level) return false;
       return Equals(_unknownFields, other._unknownFields);
     }
@@ -3044,7 +3056,7 @@ namespace Trade {
       if (InstanceId != 0UL) hash ^= InstanceId.GetHashCode();
       if (ConfigId != 0) hash ^= ConfigId.GetHashCode();
       if (Count != 0) hash ^= Count.GetHashCode();
-      if (Name.Length != 0) hash ^= Name.GetHashCode();
+      if (PetCustomName.Length != 0) hash ^= PetCustomName.GetHashCode();
       if (Level != 0) hash ^= Level.GetHashCode();
       if (_unknownFields != null) {
         hash ^= _unknownFields.GetHashCode();
@@ -3076,9 +3088,9 @@ namespace Trade {
         output.WriteRawTag(24);
         output.WriteUInt32(Count);
       }
-      if (Name.Length != 0) {
+      if (PetCustomName.Length != 0) {
         output.WriteRawTag(34);
-        output.WriteString(Name);
+        output.WriteString(PetCustomName);
       }
       if (Level != 0) {
         output.WriteRawTag(40);
@@ -3106,9 +3118,9 @@ namespace Trade {
         output.WriteRawTag(24);
         output.WriteUInt32(Count);
       }
-      if (Name.Length != 0) {
+      if (PetCustomName.Length != 0) {
         output.WriteRawTag(34);
-        output.WriteString(Name);
+        output.WriteString(PetCustomName);
       }
       if (Level != 0) {
         output.WriteRawTag(40);
@@ -3133,8 +3145,8 @@ namespace Trade {
       if (Count != 0) {
         size += 1 + pb::CodedOutputStream.ComputeUInt32Size(Count);
       }
-      if (Name.Length != 0) {
-        size += 1 + pb::CodedOutputStream.ComputeStringSize(Name);
+      if (PetCustomName.Length != 0) {
+        size += 1 + pb::CodedOutputStream.ComputeStringSize(PetCustomName);
       }
       if (Level != 0) {
         size += 1 + pb::CodedOutputStream.ComputeUInt32Size(Level);
@@ -3160,8 +3172,8 @@ namespace Trade {
       if (other.Count != 0) {
         Count = other.Count;
       }
-      if (other.Name.Length != 0) {
-        Name = other.Name;
+      if (other.PetCustomName.Length != 0) {
+        PetCustomName = other.PetCustomName;
       }
       if (other.Level != 0) {
         Level = other.Level;
@@ -3198,7 +3210,7 @@ namespace Trade {
             break;
           }
           case 34: {
-            Name = input.ReadString();
+            PetCustomName = input.ReadString();
             break;
           }
           case 40: {
@@ -3237,7 +3249,7 @@ namespace Trade {
             break;
           }
           case 34: {
-            Name = input.ReadString();
+            PetCustomName = input.ReadString();
             break;
           }
           case 40: {
@@ -4201,6 +4213,11 @@ namespace Trade {
 
   }
 
+  /// <summary>
+  /// 官方商品。商品名不下发:客户端按发放物编号查自己的物品表 / 货币名,自己拼「回血药 ×2」「灵石 ×180」。
+  /// 发放物二选一,另一种全为 0:物品(grant_item_config_id × grant_item_count)或货币(grant_currency_type × grant_currency_amount)。
+  /// 币种 0 是银两,所以是不是货币商品看 grant_currency_amount 是否大于 0。数量都是每份的,不含购买份数。
+  /// </summary>
   [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
   public sealed partial class OfficialSkuView : pb::IMessage<OfficialSkuView>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
@@ -4237,10 +4254,13 @@ namespace Trade {
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public OfficialSkuView(OfficialSkuView other) : this() {
       skuId_ = other.skuId_;
-      title_ = other.title_;
       priceMinor_ = other.priceMinor_;
       currency_ = other.currency_;
       available_ = other.available_;
+      grantItemConfigId_ = other.grantItemConfigId_;
+      grantItemCount_ = other.grantItemCount_;
+      grantCurrencyType_ = other.grantCurrencyType_;
+      grantCurrencyAmount_ = other.grantCurrencyAmount_;
       _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
     }
 
@@ -4262,18 +4282,6 @@ namespace Trade {
       }
     }
 
-    /// <summary>Field number for the "title" field.</summary>
-    public const int TitleFieldNumber = 2;
-    private string title_ = "";
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public string Title {
-      get { return title_; }
-      set {
-        title_ = pb::ProtoPreconditions.CheckNotNull(value, "value");
-      }
-    }
-
     /// <summary>Field number for the "price_minor" field.</summary>
     public const int PriceMinorFieldNumber = 3;
     private ulong priceMinor_;
@@ -4289,6 +4297,9 @@ namespace Trade {
     /// <summary>Field number for the "currency" field.</summary>
     public const int CurrencyFieldNumber = 4;
     private string currency_ = "";
+    /// <summary>
+    /// 付款币种(CNY 等),不是游戏币种
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string Currency {
@@ -4310,6 +4321,60 @@ namespace Trade {
       }
     }
 
+    /// <summary>Field number for the "grant_item_config_id" field.</summary>
+    public const int GrantItemConfigIdFieldNumber = 6;
+    private uint grantItemConfigId_;
+    /// <summary>
+    /// Item 表行 ID
+    /// </summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public uint GrantItemConfigId {
+      get { return grantItemConfigId_; }
+      set {
+        grantItemConfigId_ = value;
+      }
+    }
+
+    /// <summary>Field number for the "grant_item_count" field.</summary>
+    public const int GrantItemCountFieldNumber = 7;
+    private uint grantItemCount_;
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public uint GrantItemCount {
+      get { return grantItemCount_; }
+      set {
+        grantItemCount_ = value;
+      }
+    }
+
+    /// <summary>Field number for the "grant_currency_type" field.</summary>
+    public const int GrantCurrencyTypeFieldNumber = 8;
+    private uint grantCurrencyType_;
+    /// <summary>
+    /// CurrencyType
+    /// </summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public uint GrantCurrencyType {
+      get { return grantCurrencyType_; }
+      set {
+        grantCurrencyType_ = value;
+      }
+    }
+
+    /// <summary>Field number for the "grant_currency_amount" field.</summary>
+    public const int GrantCurrencyAmountFieldNumber = 9;
+    private ulong grantCurrencyAmount_;
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public ulong GrantCurrencyAmount {
+      get { return grantCurrencyAmount_; }
+      set {
+        grantCurrencyAmount_ = value;
+      }
+    }
+
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public override bool Equals(object other) {
@@ -4326,10 +4391,13 @@ namespace Trade {
         return true;
       }
       if (SkuId != other.SkuId) return false;
-      if (Title != other.Title) return false;
       if (PriceMinor != other.PriceMinor) return false;
       if (Currency != other.Currency) return false;
       if (Available != other.Available) return false;
+      if (GrantItemConfigId != other.GrantItemConfigId) return false;
+      if (GrantItemCount != other.GrantItemCount) return false;
+      if (GrantCurrencyType != other.GrantCurrencyType) return false;
+      if (GrantCurrencyAmount != other.GrantCurrencyAmount) return false;
       return Equals(_unknownFields, other._unknownFields);
     }
 
@@ -4338,10 +4406,13 @@ namespace Trade {
     public override int GetHashCode() {
       int hash = 1;
       if (SkuId != 0UL) hash ^= SkuId.GetHashCode();
-      if (Title.Length != 0) hash ^= Title.GetHashCode();
       if (PriceMinor != 0UL) hash ^= PriceMinor.GetHashCode();
       if (Currency.Length != 0) hash ^= Currency.GetHashCode();
       if (Available != 0UL) hash ^= Available.GetHashCode();
+      if (GrantItemConfigId != 0) hash ^= GrantItemConfigId.GetHashCode();
+      if (GrantItemCount != 0) hash ^= GrantItemCount.GetHashCode();
+      if (GrantCurrencyType != 0) hash ^= GrantCurrencyType.GetHashCode();
+      if (GrantCurrencyAmount != 0UL) hash ^= GrantCurrencyAmount.GetHashCode();
       if (_unknownFields != null) {
         hash ^= _unknownFields.GetHashCode();
       }
@@ -4364,10 +4435,6 @@ namespace Trade {
         output.WriteRawTag(8);
         output.WriteUInt64(SkuId);
       }
-      if (Title.Length != 0) {
-        output.WriteRawTag(18);
-        output.WriteString(Title);
-      }
       if (PriceMinor != 0UL) {
         output.WriteRawTag(24);
         output.WriteUInt64(PriceMinor);
@@ -4379,6 +4446,22 @@ namespace Trade {
       if (Available != 0UL) {
         output.WriteRawTag(40);
         output.WriteUInt64(Available);
+      }
+      if (GrantItemConfigId != 0) {
+        output.WriteRawTag(48);
+        output.WriteUInt32(GrantItemConfigId);
+      }
+      if (GrantItemCount != 0) {
+        output.WriteRawTag(56);
+        output.WriteUInt32(GrantItemCount);
+      }
+      if (GrantCurrencyType != 0) {
+        output.WriteRawTag(64);
+        output.WriteUInt32(GrantCurrencyType);
+      }
+      if (GrantCurrencyAmount != 0UL) {
+        output.WriteRawTag(72);
+        output.WriteUInt64(GrantCurrencyAmount);
       }
       if (_unknownFields != null) {
         _unknownFields.WriteTo(output);
@@ -4394,10 +4477,6 @@ namespace Trade {
         output.WriteRawTag(8);
         output.WriteUInt64(SkuId);
       }
-      if (Title.Length != 0) {
-        output.WriteRawTag(18);
-        output.WriteString(Title);
-      }
       if (PriceMinor != 0UL) {
         output.WriteRawTag(24);
         output.WriteUInt64(PriceMinor);
@@ -4409,6 +4488,22 @@ namespace Trade {
       if (Available != 0UL) {
         output.WriteRawTag(40);
         output.WriteUInt64(Available);
+      }
+      if (GrantItemConfigId != 0) {
+        output.WriteRawTag(48);
+        output.WriteUInt32(GrantItemConfigId);
+      }
+      if (GrantItemCount != 0) {
+        output.WriteRawTag(56);
+        output.WriteUInt32(GrantItemCount);
+      }
+      if (GrantCurrencyType != 0) {
+        output.WriteRawTag(64);
+        output.WriteUInt32(GrantCurrencyType);
+      }
+      if (GrantCurrencyAmount != 0UL) {
+        output.WriteRawTag(72);
+        output.WriteUInt64(GrantCurrencyAmount);
       }
       if (_unknownFields != null) {
         _unknownFields.WriteTo(ref output);
@@ -4423,9 +4518,6 @@ namespace Trade {
       if (SkuId != 0UL) {
         size += 1 + pb::CodedOutputStream.ComputeUInt64Size(SkuId);
       }
-      if (Title.Length != 0) {
-        size += 1 + pb::CodedOutputStream.ComputeStringSize(Title);
-      }
       if (PriceMinor != 0UL) {
         size += 1 + pb::CodedOutputStream.ComputeUInt64Size(PriceMinor);
       }
@@ -4434,6 +4526,18 @@ namespace Trade {
       }
       if (Available != 0UL) {
         size += 1 + pb::CodedOutputStream.ComputeUInt64Size(Available);
+      }
+      if (GrantItemConfigId != 0) {
+        size += 1 + pb::CodedOutputStream.ComputeUInt32Size(GrantItemConfigId);
+      }
+      if (GrantItemCount != 0) {
+        size += 1 + pb::CodedOutputStream.ComputeUInt32Size(GrantItemCount);
+      }
+      if (GrantCurrencyType != 0) {
+        size += 1 + pb::CodedOutputStream.ComputeUInt32Size(GrantCurrencyType);
+      }
+      if (GrantCurrencyAmount != 0UL) {
+        size += 1 + pb::CodedOutputStream.ComputeUInt64Size(GrantCurrencyAmount);
       }
       if (_unknownFields != null) {
         size += _unknownFields.CalculateSize();
@@ -4450,9 +4554,6 @@ namespace Trade {
       if (other.SkuId != 0UL) {
         SkuId = other.SkuId;
       }
-      if (other.Title.Length != 0) {
-        Title = other.Title;
-      }
       if (other.PriceMinor != 0UL) {
         PriceMinor = other.PriceMinor;
       }
@@ -4461,6 +4562,18 @@ namespace Trade {
       }
       if (other.Available != 0UL) {
         Available = other.Available;
+      }
+      if (other.GrantItemConfigId != 0) {
+        GrantItemConfigId = other.GrantItemConfigId;
+      }
+      if (other.GrantItemCount != 0) {
+        GrantItemCount = other.GrantItemCount;
+      }
+      if (other.GrantCurrencyType != 0) {
+        GrantCurrencyType = other.GrantCurrencyType;
+      }
+      if (other.GrantCurrencyAmount != 0UL) {
+        GrantCurrencyAmount = other.GrantCurrencyAmount;
       }
       _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
     }
@@ -4485,10 +4598,6 @@ namespace Trade {
             SkuId = input.ReadUInt64();
             break;
           }
-          case 18: {
-            Title = input.ReadString();
-            break;
-          }
           case 24: {
             PriceMinor = input.ReadUInt64();
             break;
@@ -4499,6 +4608,22 @@ namespace Trade {
           }
           case 40: {
             Available = input.ReadUInt64();
+            break;
+          }
+          case 48: {
+            GrantItemConfigId = input.ReadUInt32();
+            break;
+          }
+          case 56: {
+            GrantItemCount = input.ReadUInt32();
+            break;
+          }
+          case 64: {
+            GrantCurrencyType = input.ReadUInt32();
+            break;
+          }
+          case 72: {
+            GrantCurrencyAmount = input.ReadUInt64();
             break;
           }
         }
@@ -4524,10 +4649,6 @@ namespace Trade {
             SkuId = input.ReadUInt64();
             break;
           }
-          case 18: {
-            Title = input.ReadString();
-            break;
-          }
           case 24: {
             PriceMinor = input.ReadUInt64();
             break;
@@ -4538,6 +4659,22 @@ namespace Trade {
           }
           case 40: {
             Available = input.ReadUInt64();
+            break;
+          }
+          case 48: {
+            GrantItemConfigId = input.ReadUInt32();
+            break;
+          }
+          case 56: {
+            GrantItemCount = input.ReadUInt32();
+            break;
+          }
+          case 64: {
+            GrantCurrencyType = input.ReadUInt32();
+            break;
+          }
+          case 72: {
+            GrantCurrencyAmount = input.ReadUInt64();
             break;
           }
         }
@@ -9467,7 +9604,6 @@ namespace Trade {
     public TradeMarketView(TradeMarketView other) : this() {
       marketId_ = other.marketId_;
       itemConfigId_ = other.itemConfigId_;
-      title_ = other.title_;
       currencyType_ = other.currencyType_;
       _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
     }
@@ -9493,24 +9629,15 @@ namespace Trade {
     /// <summary>Field number for the "item_config_id" field.</summary>
     public const int ItemConfigIdFieldNumber = 2;
     private uint itemConfigId_;
+    /// <summary>
+    /// Item 表行 ID,客户端查表显示名字
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint ItemConfigId {
       get { return itemConfigId_; }
       set {
         itemConfigId_ = value;
-      }
-    }
-
-    /// <summary>Field number for the "title" field.</summary>
-    public const int TitleFieldNumber = 3;
-    private string title_ = "";
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public string Title {
-      get { return title_; }
-      set {
-        title_ = pb::ProtoPreconditions.CheckNotNull(value, "value");
       }
     }
 
@@ -9543,7 +9670,6 @@ namespace Trade {
       }
       if (MarketId != other.MarketId) return false;
       if (ItemConfigId != other.ItemConfigId) return false;
-      if (Title != other.Title) return false;
       if (CurrencyType != other.CurrencyType) return false;
       return Equals(_unknownFields, other._unknownFields);
     }
@@ -9554,7 +9680,6 @@ namespace Trade {
       int hash = 1;
       if (MarketId != 0) hash ^= MarketId.GetHashCode();
       if (ItemConfigId != 0) hash ^= ItemConfigId.GetHashCode();
-      if (Title.Length != 0) hash ^= Title.GetHashCode();
       if (CurrencyType != 0) hash ^= CurrencyType.GetHashCode();
       if (_unknownFields != null) {
         hash ^= _unknownFields.GetHashCode();
@@ -9582,10 +9707,6 @@ namespace Trade {
         output.WriteRawTag(16);
         output.WriteUInt32(ItemConfigId);
       }
-      if (Title.Length != 0) {
-        output.WriteRawTag(26);
-        output.WriteString(Title);
-      }
       if (CurrencyType != 0) {
         output.WriteRawTag(32);
         output.WriteUInt32(CurrencyType);
@@ -9608,10 +9729,6 @@ namespace Trade {
         output.WriteRawTag(16);
         output.WriteUInt32(ItemConfigId);
       }
-      if (Title.Length != 0) {
-        output.WriteRawTag(26);
-        output.WriteString(Title);
-      }
       if (CurrencyType != 0) {
         output.WriteRawTag(32);
         output.WriteUInt32(CurrencyType);
@@ -9631,9 +9748,6 @@ namespace Trade {
       }
       if (ItemConfigId != 0) {
         size += 1 + pb::CodedOutputStream.ComputeUInt32Size(ItemConfigId);
-      }
-      if (Title.Length != 0) {
-        size += 1 + pb::CodedOutputStream.ComputeStringSize(Title);
       }
       if (CurrencyType != 0) {
         size += 1 + pb::CodedOutputStream.ComputeUInt32Size(CurrencyType);
@@ -9655,9 +9769,6 @@ namespace Trade {
       }
       if (other.ItemConfigId != 0) {
         ItemConfigId = other.ItemConfigId;
-      }
-      if (other.Title.Length != 0) {
-        Title = other.Title;
       }
       if (other.CurrencyType != 0) {
         CurrencyType = other.CurrencyType;
@@ -9689,10 +9800,6 @@ namespace Trade {
             ItemConfigId = input.ReadUInt32();
             break;
           }
-          case 26: {
-            Title = input.ReadString();
-            break;
-          }
           case 32: {
             CurrencyType = input.ReadUInt32();
             break;
@@ -9722,10 +9829,6 @@ namespace Trade {
           }
           case 16: {
             ItemConfigId = input.ReadUInt32();
-            break;
-          }
-          case 26: {
-            Title = input.ReadString();
             break;
           }
           case 32: {
@@ -16746,9 +16849,7 @@ namespace Trade {
       posterPlayerId_ = other.posterPlayerId_;
       posterName_ = other.posterName_;
       skillTableId_ = other.skillTableId_;
-      skillName_ = other.skillName_;
       scrollId_ = other.scrollId_;
-      scrollName_ = other.scrollName_;
       requireMasterSignature_ = other.requireMasterSignature_;
       rewardGold_ = other.rewardGold_;
       sellerNetGold_ = other.sellerNetGold_;
@@ -16814,6 +16915,9 @@ namespace Trade {
     /// <summary>Field number for the "skill_table_id" field.</summary>
     public const int SkillTableIdFieldNumber = 4;
     private uint skillTableId_;
+    /// <summary>
+    /// Skill 表行 ID,客户端查表显示技能名
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint SkillTableId {
@@ -16823,42 +16927,18 @@ namespace Trade {
       }
     }
 
-    /// <summary>Field number for the "skill_name" field.</summary>
-    public const int SkillNameFieldNumber = 5;
-    private string skillName_ = "";
-    /// <summary>
-    /// 服务端按当前配表填;查不到为空
-    /// </summary>
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public string SkillName {
-      get { return skillName_; }
-      set {
-        skillName_ = pb::ProtoPreconditions.CheckNotNull(value, "value");
-      }
-    }
-
     /// <summary>Field number for the "scroll_id" field.</summary>
     public const int ScrollIdFieldNumber = 6;
     private uint scrollId_;
+    /// <summary>
+    /// SkillScrollCraft 表行 ID,客户端查表显示卷宗名
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint ScrollId {
       get { return scrollId_; }
       set {
         scrollId_ = value;
-      }
-    }
-
-    /// <summary>Field number for the "scroll_name" field.</summary>
-    public const int ScrollNameFieldNumber = 7;
-    private string scrollName_ = "";
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public string ScrollName {
-      get { return scrollName_; }
-      set {
-        scrollName_ = pb::ProtoPreconditions.CheckNotNull(value, "value");
       }
     }
 
@@ -16989,9 +17069,7 @@ namespace Trade {
       if (PosterPlayerId != other.PosterPlayerId) return false;
       if (PosterName != other.PosterName) return false;
       if (SkillTableId != other.SkillTableId) return false;
-      if (SkillName != other.SkillName) return false;
       if (ScrollId != other.ScrollId) return false;
-      if (ScrollName != other.ScrollName) return false;
       if (RequireMasterSignature != other.RequireMasterSignature) return false;
       if (RewardGold != other.RewardGold) return false;
       if (SellerNetGold != other.SellerNetGold) return false;
@@ -17011,9 +17089,7 @@ namespace Trade {
       if (PosterPlayerId != 0UL) hash ^= PosterPlayerId.GetHashCode();
       if (PosterName.Length != 0) hash ^= PosterName.GetHashCode();
       if (SkillTableId != 0) hash ^= SkillTableId.GetHashCode();
-      if (SkillName.Length != 0) hash ^= SkillName.GetHashCode();
       if (ScrollId != 0) hash ^= ScrollId.GetHashCode();
-      if (ScrollName.Length != 0) hash ^= ScrollName.GetHashCode();
       if (RequireMasterSignature != false) hash ^= RequireMasterSignature.GetHashCode();
       if (RewardGold != 0UL) hash ^= RewardGold.GetHashCode();
       if (SellerNetGold != 0UL) hash ^= SellerNetGold.GetHashCode();
@@ -17056,17 +17132,9 @@ namespace Trade {
         output.WriteRawTag(32);
         output.WriteUInt32(SkillTableId);
       }
-      if (SkillName.Length != 0) {
-        output.WriteRawTag(42);
-        output.WriteString(SkillName);
-      }
       if (ScrollId != 0) {
         output.WriteRawTag(48);
         output.WriteUInt32(ScrollId);
-      }
-      if (ScrollName.Length != 0) {
-        output.WriteRawTag(58);
-        output.WriteString(ScrollName);
       }
       if (RequireMasterSignature != false) {
         output.WriteRawTag(64);
@@ -17126,17 +17194,9 @@ namespace Trade {
         output.WriteRawTag(32);
         output.WriteUInt32(SkillTableId);
       }
-      if (SkillName.Length != 0) {
-        output.WriteRawTag(42);
-        output.WriteString(SkillName);
-      }
       if (ScrollId != 0) {
         output.WriteRawTag(48);
         output.WriteUInt32(ScrollId);
-      }
-      if (ScrollName.Length != 0) {
-        output.WriteRawTag(58);
-        output.WriteString(ScrollName);
       }
       if (RequireMasterSignature != false) {
         output.WriteRawTag(64);
@@ -17192,14 +17252,8 @@ namespace Trade {
       if (SkillTableId != 0) {
         size += 1 + pb::CodedOutputStream.ComputeUInt32Size(SkillTableId);
       }
-      if (SkillName.Length != 0) {
-        size += 1 + pb::CodedOutputStream.ComputeStringSize(SkillName);
-      }
       if (ScrollId != 0) {
         size += 1 + pb::CodedOutputStream.ComputeUInt32Size(ScrollId);
-      }
-      if (ScrollName.Length != 0) {
-        size += 1 + pb::CodedOutputStream.ComputeStringSize(ScrollName);
       }
       if (RequireMasterSignature != false) {
         size += 1 + 1;
@@ -17249,14 +17303,8 @@ namespace Trade {
       if (other.SkillTableId != 0) {
         SkillTableId = other.SkillTableId;
       }
-      if (other.SkillName.Length != 0) {
-        SkillName = other.SkillName;
-      }
       if (other.ScrollId != 0) {
         ScrollId = other.ScrollId;
-      }
-      if (other.ScrollName.Length != 0) {
-        ScrollName = other.ScrollName;
       }
       if (other.RequireMasterSignature != false) {
         RequireMasterSignature = other.RequireMasterSignature;
@@ -17317,16 +17365,8 @@ namespace Trade {
             SkillTableId = input.ReadUInt32();
             break;
           }
-          case 42: {
-            SkillName = input.ReadString();
-            break;
-          }
           case 48: {
             ScrollId = input.ReadUInt32();
-            break;
-          }
-          case 58: {
-            ScrollName = input.ReadString();
             break;
           }
           case 64: {
@@ -17396,16 +17436,8 @@ namespace Trade {
             SkillTableId = input.ReadUInt32();
             break;
           }
-          case 42: {
-            SkillName = input.ReadString();
-            break;
-          }
           case 48: {
             ScrollId = input.ReadUInt32();
-            break;
-          }
-          case 58: {
-            ScrollName = input.ReadString();
             break;
           }
           case 64: {

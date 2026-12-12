@@ -2,11 +2,18 @@ using System.Globalization;
 using MmorpgClient.Game.Skills;
 using NUnit.Framework;
 using UnityEngine;
+using MmorpgClient.Table;
 
 namespace MmorpgClient.Tests.EditMode.Battle
 {
     public sealed class CharacterPetIconTests
     {
+        // 服务端只发配置表行 ID；测试要的展示文字写进客户端配置表，每个用例结束还原。
+        private static readonly TableRowOverlay TableText = new TableRowOverlay();
+
+        [TearDown]
+        public void RestoreTableText() => TableText.Restore();
+
         [TestCase(64)]
         [TestCase(128)]
         [TestCase(256)]
@@ -28,7 +35,7 @@ namespace MmorpgClient.Tests.EditMode.Battle
         public void CharacterAndPetBooksUseTheSameDeliveredIconForASharedSkill()
         {
             var character = new ListSkillsResponse();
-            character.Catalog.Add(new SkillCatalogEntry { SkillTableId = 10010, Name = "青莲润生", IconKey = "UI/Skills/10010" });
+            character.Catalog.Add(TableText.Describe(new SkillCatalogEntry { SkillTableId = 10010, IconKey = "UI/Skills/10010" }, new SkillTable { Id = 10010, Name = "青莲润生" }));
             var pet = character.Clone(); pet.PetId = 900001;
             string characterKey = SkillBookMapper.ToSnapshot(character, _ => null).Find(10010).Definition.IconResource;
             string petKey = SkillBookMapper.ToSnapshot(pet, _ => null).Find(10010).Definition.IconResource;

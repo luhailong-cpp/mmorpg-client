@@ -1,4 +1,5 @@
 using System.Linq;
+using MmorpgClient.Table;
 using MmorpgClient.UI.Ugui.Attribute;
 using MmorpgClient.UI.Ugui.Skills;
 using NUnit.Framework;
@@ -7,6 +8,12 @@ namespace MmorpgClient.Tests.EditMode.Battle
 {
     public sealed class CharacterSupportModelTests
     {
+        // 服务端只发配置表行 ID；测试要的展示文字写进客户端配置表，每个用例结束还原。
+        private static readonly TableRowOverlay TableText = new TableRowOverlay();
+
+        [TearDown]
+        public void RestoreTableText() => TableText.Restore();
+
         [Test]
         public void MissingPanelAndAuthoritativeZeroRemainDifferent()
         {
@@ -31,9 +38,9 @@ namespace MmorpgClient.Tests.EditMode.Battle
         public void SourcesUseServerItemNamesAndAmountsWithoutSummingUncappedContributions()
         {
             var bag = new BagInfo();
-            var item = new BagItemInfo { ItemId = 97, Name = "实际装备" };
-            item.FixedAffixSlots.Add(new EquipFixedAffixSlotInfo { Slot = 1, Selected = new EquipFixedAffixInfo { Effect = 5, Unit = 1, Name = "施疗", ValueBps = 900 } });
-            item.FixedAffixSlots.Add(new EquipFixedAffixSlotInfo { Slot = 2, Selected = new EquipFixedAffixInfo { Effect = 6, Unit = 1, Name = "护盾", ValueBps = 500 } });
+            var item = TableText.Describe(new BagItemInfo { ConfigId = 9013u, ItemId = 97 }, new ItemTable { Id = 9013u, Name = "实际装备" });
+            item.FixedAffixSlots.Add(new EquipFixedAffixSlotInfo { Slot = 1, Selected = TableText.Describe(new EquipFixedAffixInfo { AffixId = 9012u, Effect = 5, Unit = 1, ValueBps = 900 }, new EquipV1AffixTable { Id = 9012u, Name = "施疗" }) });
+            item.FixedAffixSlots.Add(new EquipFixedAffixSlotInfo { Slot = 2, Selected = TableText.Describe(new EquipFixedAffixInfo { AffixId = 9011u, Effect = 6, Unit = 1, ValueBps = 500 }, new EquipV1AffixTable { Id = 9011u, Name = "护盾" }) });
             bag.Items.Add(item);
             var rows = CharacterSupportModel.Sources(new AttributePanelInfo { EquipmentEffects = new EquipmentEffects { OutgoingHealBps = 800 } }, bag, false);
             Assert.That(rows[0].Name, Is.EqualTo("实际装备 · 施疗"));

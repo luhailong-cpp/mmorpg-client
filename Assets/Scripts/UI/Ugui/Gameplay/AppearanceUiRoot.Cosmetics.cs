@@ -1017,7 +1017,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                     string baseArt = QdaoPetCatalog.Resolve(p.PetTableId, p.ModelId)?.id ?? "";
                     uint equipped = WardrobeCosmeticModels.FindEquippedPetCosmeticId(info, p.PetId);
                     if (equipped == 0u) equipped = p.CosmeticId;
-                    _petTargetBuffer.Add(new WardrobePetTargetOption(p.PetId, p.PetTableId, p.ModelId, p.Name, baseArt, equipped));
+                    _petTargetBuffer.Add(new WardrobePetTargetOption(p.PetId, p.PetTableId, p.ModelId, p.DisplayName, baseArt, equipped));
                 }
                 return;
             }

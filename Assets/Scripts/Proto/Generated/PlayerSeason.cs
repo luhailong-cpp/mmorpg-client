@@ -24,192 +24,191 @@ public static partial class PlayerSeasonReflection {
         string.Concat(
           "Ch9wcm90by9zY2VuZS9wbGF5ZXJfc2Vhc29uLnByb3RvGhtwcm90by9kYi9w",
           "cm90b19vcHRpb24ucHJvdG8aG3Byb3RvL2NvbW1vbi9iYXNlL3RpcC5wcm90",
-          "byLqAgoQU2Vhc29uU2VhbE9wdGlvbhIPCgdzZWFsX2lkGAEgASgNEgwKBG5h",
-          "bWUYAiABKAkSEwoLZGVzY3JpcHRpb24YAyABKAkSEAoIaWNvbl9rZXkYBCAB",
-          "KAkSEQoJZWZmZWN0X2lkGAUgASgNEhEKCWJvbnVzX2JwcxgGIAEoDRIPCgdj",
-          "YXBfYnBzGAcgASgNEhcKD3Blcl9yb3VuZF9saW1pdBgIIAEoDRIUCgxiYXR0",
-          "bGVfbGltaXQYCSABKA0SFQoNYWN0aXZlX3JvdW5kcxgKIAEoDRIcChRoZWFs",
-          "dGhfdGhyZXNob2xkX2JwcxgLIAEoDRIQCghlcXVpcHBlZBgMIAEoCBIaChJy",
-          "ZXNvbmFuY2Vfc2tpbGxfaWQYDSABKA0SFgoOcmVzb25hbmNlX2tpbmQYDiAB",
-          "KA0SFwoPcmVzb25hbmNlX3BhcmFtGA8gASgNEhYKDnJlc29uYW5jZV9kZXNj",
-          "GBAgASgJIt4CChJTZWFzb25Ta2lsbFN1bW1hcnkSFgoOc2tpbGxfdGFibGVf",
-          "aWQYASABKA0SDAoEbmFtZRgCIAEoCRITCgtkZXNjcmlwdGlvbhgDIAEoCRIQ",
-          "CghpY29uX2tleRgEIAEoCRIQCghjYXRlZ29yeRgFIAEoCRITCgt0YXJnZXRf",
-          "dGVhbRgGIAEoDRITCgttYXhfdGFyZ2V0cxgHIAEoDRIUCgxtYW5hX3BlcmNl",
-          "bnQYCCABKAESFwoPY29vbGRvd25fcm91bmRzGAkgASgNEhQKDHVubG9ja19s",
-          "ZXZlbBgKIAEoDRIQCghtYXhfcmFuaxgLIAEoDRIWCg5lZmZlY3RpdmVfcmFu",
-          "axgMIAEoDRIQCgh1bmxvY2tlZBgNIAEoCBIUCgxhYmlsaXR5X2tpbmQYDiAB",
-          "KA0SEwoLY2FzdGVyX21hc2sYDyABKA0SEwoLYWN0aW9uX3RhZ3MYECABKA0i",
-          "gwIKD1NlYXNvbkhvbm9yVmlldxIRCglzZWFzb25faWQYASABKA0SEwoLc2Vh",
-          "c29uX25hbWUYAiABKAkSGAoQaG9ub3JfdGl0bGVfbmFtZRgDIAEoCRIcChRo",
-          "b25vcl9iYWRnZV9pY29uX2tleRgEIAEoCRIXCg9wcm9ncmVzc19wb2ludHMY",
-          "BSABKA0SEgoKbWF4X3BvaW50cxgGIAEoDRIQCgh1bmxvY2tlZBgHIAEoCBIZ",
-          "ChFpc19jdXJyZW50X3NlYXNvbhgIIAEoCBIXCg9pc19yZXRyb190YXJnZXQY",
-          "CSABKAgSHQoVcmV0cm9fcHJvZ3Jlc3NfcG9pbnRzGAogASgNIpQBChVTZWFz",
-          "b25XZWVrbHlBZmZpeFZpZXcSEgoKd2Vla19pbmRleBgBIAEoDRIQCghhZmZp",
-          "eF9pZBgCIAEoDRIMCgRuYW1lGAMgASgJEhMKC2Rlc2NyaXB0aW9uGAQgASgJ",
-          "EhQKDHN0cmF0ZWd5X3RpcBgFIAEoCRIcChRyZWNvbW1lbmRlZF9zZWFsX2lk",
-          "cxgGIAMoDSLHCQoTU2Vhc29uU3RhdGVTbmFwc2hvdBIRCglhdmFpbGFibGUY",
-          "ASABKAgSGgoSdW5hdmFpbGFibGVfcmVhc29uGAIgASgJEhEKCXNlYXNvbl9p",
-          "ZBgDIAEoDRITCgtzZWFzb25fbmFtZRgEIAEoCRITCgtzZWFzb25fZGVzYxgF",
-          "IAEoCRIUCgxzdGFydHNfYXRfbXMYBiABKAQSEgoKZW5kc19hdF9tcxgHIAEo",
-          "BBIVCg1zZXJ2ZXJfbm93X21zGAggASgEEhgKEGVxdWlwcGVkX3NlYWxfaWQY",
-          "CSABKA0SFwoPcHJvZ3Jlc3NfcG9pbnRzGAogASgNEhIKCm1heF9wb2ludHMY",
-          "CyABKA0SFQoNYmF0dGxlX3BvaW50cxgMIAEoDRIWCg5jYXRjaHVwX3BvaW50",
-          "cxgNIAEoDRIeChZjdXJyZW50X21heF9oZWFsdGhfYnBzGA4gASgNEhoKEmNh",
-          "cF9tYXhfaGVhbHRoX2JwcxgPIAEoDRIbChNjdXJyZW50X2RlZmVuc2VfYnBz",
-          "GBAgASgNEhcKD2NhcF9kZWZlbnNlX2JwcxgRIAEoDRIWCg5wdmVfd2luX3Bv",
-          "aW50cxgSIAEoDRIWCg5wdnBfd2luX3BvaW50cxgTIAEoDRIYChBwdnBfb3Ro",
-          "ZXJfcG9pbnRzGBQgASgNEh0KFWNhdGNodXBfY3VycmVuY3lfdHlwZRgVIAEo",
-          "DRIfChdjYXRjaHVwX3ByaWNlX3Blcl9wb2ludBgWIAEoBBIlCh1jYXRjaHVw",
-          "X3JlbWFpbmluZ190b3RhbF9wcmljZRgXIAEoBBIYChBjdXJyZW5jeV9iYWxh",
-          "bmNlGBggASgEEhcKD2Nhbl9zd2l0Y2hfc2VhbBgZIAEoCBITCgtjYW5fY2F0",
-          "Y2h1cBgaIAEoCBIhChlhY3Rpb25fdW5hdmFpbGFibGVfcmVhc29uGBsgASgJ",
-          "EhAKCHJldmlzaW9uGBwgASgEEiAKBXNlYWxzGB0gAygLMhEuU2Vhc29uU2Vh",
-          "bE9wdGlvbhIqCg1zZWFzb25fc2tpbGxzGB4gAygLMhMuU2Vhc29uU2tpbGxT",
-          "dW1tYXJ5Eh0KFWVxdWlwcGVkX2Zvcm1hdGlvbl9pZBgfIAEoDRIzCgxzYXZl",
-          "ZF9idWlsZHMYICADKAsyHS5TYXZlZEJhdHRsZUJ1aWxkQm9va21hcmtWaWV3",
-          "EiAKBmhvbm9ycxghIAMoCzIQLlNlYXNvbkhvbm9yVmlldxIsCgx3ZWVrbHlf",
-          "YWZmaXgYIiABKAsyFi5TZWFzb25XZWVrbHlBZmZpeFZpZXcSEwoLc2Vhc29u",
-          "X3Rlcm0YIyABKA0SEwoLY3ljbGVfaW5kZXgYJCABKA0SFwoPY3ljbGVfcG9v",
-          "bF9zaXplGCUgASgNEiQKHHJldHJvX2hvbm9yX3RhcmdldF9zZWFzb25faWQY",
-          "JiABKA0SIwobcmV0cm9faG9ub3JfdGFyZ2V0X2V4cGxpY2l0GCcgASgIEhwK",
-          "FHNhdmVkX2J1aWxkX2NhcGFjaXR5GCggASgNEiAKGG1heF9zYXZlZF9idWls",
-          "ZF9jYXBhY2l0eRgpIAEoDRItCiVuZXh0X3NhdmVkX2J1aWxkX2V4cGFuZF9w",
-          "cmljZV9kaWFtb25kGCogASgEIuQCChxTYXZlZEJhdHRsZUJ1aWxkQm9va21h",
-          "cmtWaWV3EhMKC2Jvb2ttYXJrX2lkGAEgASgEEg0KBXRpdGxlGAIgASgJEhgK",
-          "EHNvdXJjZV9iYXR0bGVfaWQYAyABKAQSGAoQc291cmNlX3BsYXllcl9pZBgE",
-          "IAEoBBIaChJzb3VyY2VfcGxheWVyX25hbWUYBSABKAkSEAoIY2xhc3NfaWQY",
-          "BiABKA0SFAoMZm9ybWF0aW9uX2lkGAcgASgNEhYKDnNlYXNvbl9zZWFsX2lk",
-          "GAggASgNEhsKE2FjdGl2ZV9wZXRfdGFibGVfaWQYCSABKA0SFwoPYWN0aXZl",
-          "X3BldF9uYW1lGAogASgJEhcKD3NraWxsX3RhYmxlX2lkcxgLIAMoDRIYChB3",
-          "dXhpbmdfc2lnaWxfaWRzGAwgAygNEhMKC3NhdmVkX2F0X21zGA0gASgEEhIK",
-          "CnBpbl9yZXBsYXkYDiABKAgiMwobRXF1aXBXdXhpbmdGb3JtYXRpb25SZXF1",
-          "ZXN0EhQKDGZvcm1hdGlvbl9pZBgBIAEoDSKKAQocRXF1aXBXdXhpbmdGb3Jt",
-          "YXRpb25SZXNwb25zZRImCg1lcnJvcl9tZXNzYWdlGAEgASgLMg8uVGlwSW5m",
-          "b01lc3NhZ2USHQoVZXF1aXBwZWRfZm9ybWF0aW9uX2lkGAIgASgNEiMKBXN0",
-          "YXRlGAMgASgLMhQuU2Vhc29uU3RhdGVTbmFwc2hvdCLZAQobV3V4aW5nVG93",
-          "ZXJMZWFkZXJib2FyZEVudHJ5EgwKBHJhbmsYASABKA0SEQoJcGxheWVyX2lk",
-          "GAIgASgEEhMKC3BsYXllcl9uYW1lGAMgASgJEhIKCmJlc3RfZmxvb3IYBCAB",
-          "KA0SEwoLYmVzdF9yb3VuZHMYBSABKA0SFAoMZm9ybWF0aW9uX2lkGAYgASgN",
-          "EhEKCXNpZ2lsX2lkcxgHIAMoDRIXCg91c2VfZnJlZV9wcmVzZXQYCCABKAgS",
-          "GQoRcmVzb25hbmNlX2VsZW1lbnQYCSABKA0i4wYKGFd1eGluZ1Rvd2VyU3Rh",
-          "dGVTbmFwc2hvdBIQCgh3ZWVrX2tleRgBIAEoDRISCgpydW5fYWN0aXZlGAIg",
-          "ASgIEg4KBnJ1bl9pZBgDIAEoBBIVCg1jdXJyZW50X2Zsb29yGAQgASgNEhIK",
-          "Cm1heF9mbG9vcnMYBSABKA0SIAoYY3VycmVudF9mbG9vcl9kdW5nZW9uX2lk",
-          "GAYgASgNEiUKHWN1cnJlbnRfZmxvb3JfbGV5bGluZV9lbGVtZW50GAcgASgN",
-          "EhgKEHJ1bl90b3RhbF9yb3VuZHMYCCABKA0SGAoQYWN0aXZlX3NpZ2lsX2lk",
-          "cxgJIAMoDRIfChdwZW5kaW5nX29mZmVyX3NpZ2lsX2lkcxgKIAMoDRIbChN3",
-          "ZWVrbHlfY2xlYXJlZF9tYXNrGAsgASgNEhkKEXdlZWtseV9iZXN0X2Zsb29y",
-          "GAwgASgNEhoKEndlZWtseV9iZXN0X3JvdW5kcxgNIAEoDRIQCghyZXZpc2lv",
-          "bhgOIAEoBBI4ChJ3ZWVrbHlfbGVhZGVyYm9hcmQYDyADKAsyHC5XdXhpbmdU",
-          "b3dlckxlYWRlcmJvYXJkRW50cnkSFAoMcnVuX3dlZWtfa2V5GBAgASgNEhUK",
-          "DXJlYWxtX3ZlcnNpb24YESABKA0SFwoPdXNlX2ZyZWVfcHJlc2V0GBIgASgI",
-          "EhsKE2NoYXJhY3Rlcl9wcmVzZXRfaWQYEyABKA0SFQoNcGV0X3ByZXNldF9p",
-          "ZBgUIAEoDRIZChFjdXJyZW50X25vZGVfa2luZBgVIAEoDRIaChJwZW5kaW5n",
-          "X2V2ZW50X2tpbmQYFiABKA0SIAoYYWN0aXZlX3Jlc29uYW5jZV9lbGVtZW50",
-          "GBcgASgNEhkKEXJvdXRlX2Nob2ljZV9tYXNrGBggASgNEhgKEGJlc3Rfcm91",
-          "bmRzX3NlbGYYGSABKA0SGgoSYmVzdF9yb3VuZHNfcHJlc2V0GBogASgNEiAK",
-          "GHdlZWtseV9iZXN0X2Zsb29yX3ByZXNldBgbIAEoDRIhChl3ZWVrbHlfYmVz",
-          "dF9yb3VuZHNfcHJlc2V0GBwgASgNEj8KGXdlZWtseV9sZWFkZXJib2FyZF9w",
-          "cmVzZXQYHSADKAsyHC5XdXhpbmdUb3dlckxlYWRlcmJvYXJkRW50cnkiHAoa",
-          "R2V0V3V4aW5nVG93ZXJTdGF0ZVJlcXVlc3QibwobR2V0V3V4aW5nVG93ZXJT",
-          "dGF0ZVJlc3BvbnNlEiYKDWVycm9yX21lc3NhZ2UYASABKAsyDy5UaXBJbmZv",
-          "TWVzc2FnZRIoCgVzdGF0ZRgCIAEoCzIZLld1eGluZ1Rvd2VyU3RhdGVTbmFw",
-          "c2hvdCJpChpTdGFydFd1eGluZ1Rvd2VyUnVuUmVxdWVzdBIXCg91c2VfZnJl",
-          "ZV9wcmVzZXQYASABKAgSGwoTY2hhcmFjdGVyX3ByZXNldF9pZBgCIAEoDRIV",
-          "Cg1wZXRfcHJlc2V0X2lkGAMgASgNIm8KG1N0YXJ0V3V4aW5nVG93ZXJSdW5S",
-          "ZXNwb25zZRImCg1lcnJvcl9tZXNzYWdlGAEgASgLMg8uVGlwSW5mb01lc3Nh",
-          "Z2USKAoFc3RhdGUYAiABKAsyGS5XdXhpbmdUb3dlclN0YXRlU25hcHNob3Qi",
-          "SAobUGlja1d1eGluZ1Rvd2VyU2lnaWxSZXF1ZXN0EhcKD2V4cGVjdGVkX3J1",
-          "bl9pZBgBIAEoBBIQCghzaWdpbF9pZBgCIAEoDSJwChxQaWNrV3V4aW5nVG93",
-          "ZXJTaWdpbFJlc3BvbnNlEiYKDWVycm9yX21lc3NhZ2UYASABKAsyDy5UaXBJ",
-          "bmZvTWVzc2FnZRIoCgVzdGF0ZRgCIAEoCzIZLld1eGluZ1Rvd2VyU3RhdGVT",
-          "bmFwc2hvdCI3ChxBYmFuZG9uV3V4aW5nVG93ZXJSdW5SZXF1ZXN0EhcKD2V4",
-          "cGVjdGVkX3J1bl9pZBgBIAEoBCJxCh1BYmFuZG9uV3V4aW5nVG93ZXJSdW5S",
-          "ZXNwb25zZRImCg1lcnJvcl9tZXNzYWdlGAEgASgLMg8uVGlwSW5mb01lc3Nh",
-          "Z2USKAoFc3RhdGUYAiABKAsyGS5XdXhpbmdUb3dlclN0YXRlU25hcHNob3Qi",
-          "SQoeQ2hvb3NlV3V4aW5nUmVhbG1CcmFuY2hSZXF1ZXN0EhcKD2V4cGVjdGVk",
-          "X3J1bl9pZBgBIAEoBBIOCgZicmFuY2gYAiABKA0icwofQ2hvb3NlV3V4aW5n",
-          "UmVhbG1CcmFuY2hSZXNwb25zZRImCg1lcnJvcl9tZXNzYWdlGAEgASgLMg8u",
-          "VGlwSW5mb01lc3NhZ2USKAoFc3RhdGUYAiABKAsyGS5XdXhpbmdUb3dlclN0",
-          "YXRlU25hcHNob3QiZwoeUmVzb2x2ZVd1eGluZ1JlYWxtRXZlbnRSZXF1ZXN0",
-          "EhcKD2V4cGVjdGVkX3J1bl9pZBgBIAEoBBIUCgxvcHRpb25faW5kZXgYAiAB",
-          "KA0SFgoOdGFyZ2V0X2Jvb25faWQYAyABKA0ijAEKH1Jlc29sdmVXdXhpbmdS",
-          "ZWFsbUV2ZW50UmVzcG9uc2USJgoNZXJyb3JfbWVzc2FnZRgBIAEoCzIPLlRp",
-          "cEluZm9NZXNzYWdlEigKBXN0YXRlGAIgASgLMhkuV3V4aW5nVG93ZXJTdGF0",
-          "ZVNuYXBzaG90EhcKD2dyYW50ZWRfYm9vbl9pZBgDIAEoDSJRCh5TYXZlQmF0",
-          "dGxlQnVpbGRCb29rbWFya1JlcXVlc3QSLwoIYm9va21hcmsYASABKAsyHS5T",
-          "YXZlZEJhdHRsZUJ1aWxkQm9va21hcmtWaWV3Iq0BCh9TYXZlQmF0dGxlQnVp",
-          "bGRCb29rbWFya1Jlc3BvbnNlEiYKDWVycm9yX21lc3NhZ2UYASABKAsyDy5U",
-          "aXBJbmZvTWVzc2FnZRIsCgVzYXZlZBgCIAEoCzIdLlNhdmVkQmF0dGxlQnVp",
-          "bGRCb29rbWFya1ZpZXcSNAoNYWxsX2Jvb2ttYXJrcxgDIAMoCzIdLlNhdmVk",
-          "QmF0dGxlQnVpbGRCb29rbWFya1ZpZXciNwogRGVsZXRlQmF0dGxlQnVpbGRC",
-          "b29rbWFya1JlcXVlc3QSEwoLYm9va21hcmtfaWQYASABKAQigQEKIURlbGV0",
-          "ZUJhdHRsZUJ1aWxkQm9va21hcmtSZXNwb25zZRImCg1lcnJvcl9tZXNzYWdl",
-          "GAEgASgLMg8uVGlwSW5mb01lc3NhZ2USNAoNYWxsX2Jvb2ttYXJrcxgCIAMo",
-          "CzIdLlNhdmVkQmF0dGxlQnVpbGRCb29rbWFya1ZpZXciFwoVR2V0U2Vhc29u",
-          "U3RhdGVSZXF1ZXN0ImUKFkdldFNlYXNvblN0YXRlUmVzcG9uc2USJgoNZXJy",
-          "b3JfbWVzc2FnZRgBIAEoCzIPLlRpcEluZm9NZXNzYWdlEiMKBXN0YXRlGAIg",
-          "ASgLMhQuU2Vhc29uU3RhdGVTbmFwc2hvdCI8ChZFcXVpcFNlYXNvblNlYWxS",
-          "ZXF1ZXN0EhEKCXNlYXNvbl9pZBgBIAEoDRIPCgdzZWFsX2lkGAIgASgNImYK",
-          "F0VxdWlwU2Vhc29uU2VhbFJlc3BvbnNlEiYKDWVycm9yX21lc3NhZ2UYASAB",
-          "KAsyDy5UaXBJbmZvTWVzc2FnZRIjCgVzdGF0ZRgCIAEoCzIULlNlYXNvblN0",
-          "YXRlU25hcHNob3QinQEKGENhdGNodXBTZWFzb25TZWFsUmVxdWVzdBIZChFj",
-          "bGllbnRfcmVxdWVzdF9pZBgBIAEoBBIRCglzZWFzb25faWQYAiABKA0SFQoN",
-          "cG9pbnRzX3RvX2J1eRgDIAEoDRIeChZleHBlY3RlZF9jdXJyZW5jeV90eXBl",
-          "GAQgASgNEhwKFGV4cGVjdGVkX3RvdGFsX3ByaWNlGAUgASgEIqgBChlDYXRj",
-          "aHVwU2Vhc29uU2VhbFJlc3BvbnNlEiYKDWVycm9yX21lc3NhZ2UYASABKAsy",
-          "Dy5UaXBJbmZvTWVzc2FnZRIjCgVzdGF0ZRgCIAEoCzIULlNlYXNvblN0YXRl",
-          "U25hcHNob3QSEAoIcmVwbGF5ZWQYAyABKAgSFAoMYWRkZWRfcG9pbnRzGAQg",
-          "ASgNEhYKDnNwZW50X2N1cnJlbmN5GAUgASgEIi8KGlNldFJldHJvSG9ub3JU",
-          "YXJnZXRSZXF1ZXN0EhEKCXNlYXNvbl9pZBgBIAEoDSJqChtTZXRSZXRyb0hv",
-          "bm9yVGFyZ2V0UmVzcG9uc2USJgoNZXJyb3JfbWVzc2FnZRgBIAEoCzIPLlRp",
-          "cEluZm9NZXNzYWdlEiMKBXN0YXRlGAIgASgLMhQuU2Vhc29uU3RhdGVTbmFw",
-          "c2hvdCJ0ChxFeHBhbmRTYXZlZEJ1aWxkU2xvdHNSZXF1ZXN0EhkKEWNsaWVu",
-          "dF9yZXF1ZXN0X2lkGAEgASgEEhkKEWV4cGVjdGVkX2NhcGFjaXR5GAIgASgN",
-          "Eh4KFmV4cGVjdGVkX3ByaWNlX2RpYW1vbmQYAyABKAQi2gEKHUV4cGFuZFNh",
-          "dmVkQnVpbGRTbG90c1Jlc3BvbnNlEiYKDWVycm9yX21lc3NhZ2UYASABKAsy",
-          "Dy5UaXBJbmZvTWVzc2FnZRIQCghyZXBsYXllZBgCIAEoCBIUCgxuZXdfY2Fw",
-          "YWNpdHkYAyABKA0SFAoMbWF4X2NhcGFjaXR5GAQgASgNEhUKDXNwZW50X2Rp",
-          "YW1vbmQYBSABKAQSFwoPZGlhbW9uZF9iYWxhbmNlGAYgASgEEiMKBXN0YXRl",
-          "GAcgASgLMhQuU2Vhc29uU3RhdGVTbmFwc2hvdDLICQoXU2NlbmVTZWFzb25D",
-          "bGllbnRQbGF5ZXISQQoOR2V0U2Vhc29uU3RhdGUSFi5HZXRTZWFzb25TdGF0",
-          "ZVJlcXVlc3QaFy5HZXRTZWFzb25TdGF0ZVJlc3BvbnNlEkQKD0VxdWlwU2Vh",
-          "c29uU2VhbBIXLkVxdWlwU2Vhc29uU2VhbFJlcXVlc3QaGC5FcXVpcFNlYXNv",
-          "blNlYWxSZXNwb25zZRJKChFDYXRjaHVwU2Vhc29uU2VhbBIZLkNhdGNodXBT",
-          "ZWFzb25TZWFsUmVxdWVzdBoaLkNhdGNodXBTZWFzb25TZWFsUmVzcG9uc2US",
-          "UwoURXF1aXBXdXhpbmdGb3JtYXRpb24SHC5FcXVpcFd1eGluZ0Zvcm1hdGlv",
-          "blJlcXVlc3QaHS5FcXVpcFd1eGluZ0Zvcm1hdGlvblJlc3BvbnNlElAKE0dl",
-          "dFd1eGluZ1Rvd2VyU3RhdGUSGy5HZXRXdXhpbmdUb3dlclN0YXRlUmVxdWVz",
-          "dBocLkdldFd1eGluZ1Rvd2VyU3RhdGVSZXNwb25zZRJQChNTdGFydFd1eGlu",
-          "Z1Rvd2VyUnVuEhsuU3RhcnRXdXhpbmdUb3dlclJ1blJlcXVlc3QaHC5TdGFy",
-          "dFd1eGluZ1Rvd2VyUnVuUmVzcG9uc2USUwoUUGlja1d1eGluZ1Rvd2VyU2ln",
-          "aWwSHC5QaWNrV3V4aW5nVG93ZXJTaWdpbFJlcXVlc3QaHS5QaWNrV3V4aW5n",
-          "VG93ZXJTaWdpbFJlc3BvbnNlElYKFUFiYW5kb25XdXhpbmdUb3dlclJ1bhId",
-          "LkFiYW5kb25XdXhpbmdUb3dlclJ1blJlcXVlc3QaHi5BYmFuZG9uV3V4aW5n",
-          "VG93ZXJSdW5SZXNwb25zZRJcChdTYXZlQmF0dGxlQnVpbGRCb29rbWFyaxIf",
-          "LlNhdmVCYXR0bGVCdWlsZEJvb2ttYXJrUmVxdWVzdBogLlNhdmVCYXR0bGVC",
-          "dWlsZEJvb2ttYXJrUmVzcG9uc2USYgoZRGVsZXRlQmF0dGxlQnVpbGRCb29r",
-          "bWFyaxIhLkRlbGV0ZUJhdHRsZUJ1aWxkQm9va21hcmtSZXF1ZXN0GiIuRGVs",
-          "ZXRlQmF0dGxlQnVpbGRCb29rbWFya1Jlc3BvbnNlElAKE1NldFJldHJvSG9u",
-          "b3JUYXJnZXQSGy5TZXRSZXRyb0hvbm9yVGFyZ2V0UmVxdWVzdBocLlNldFJl",
-          "dHJvSG9ub3JUYXJnZXRSZXNwb25zZRJcChdDaG9vc2VXdXhpbmdSZWFsbUJy",
-          "YW5jaBIfLkNob29zZVd1eGluZ1JlYWxtQnJhbmNoUmVxdWVzdBogLkNob29z",
-          "ZVd1eGluZ1JlYWxtQnJhbmNoUmVzcG9uc2USXAoXUmVzb2x2ZVd1eGluZ1Jl",
-          "YWxtRXZlbnQSHy5SZXNvbHZlV3V4aW5nUmVhbG1FdmVudFJlcXVlc3QaIC5S",
-          "ZXNvbHZlV3V4aW5nUmVhbG1FdmVudFJlc3BvbnNlElYKFUV4cGFuZFNhdmVk",
-          "QnVpbGRTbG90cxIdLkV4cGFuZFNhdmVkQnVpbGRTbG90c1JlcXVlc3QaHi5F",
-          "eHBhbmRTYXZlZEJ1aWxkU2xvdHNSZXNwb25zZRoKgKjDAQGIqMMBAUIOWgVz",
-          "Y2VuZYABAZjUYQNiBnByb3RvMw=="));
+          "byLkAgoQU2Vhc29uU2VhbE9wdGlvbhIPCgdzZWFsX2lkGAEgASgNEhAKCGlj",
+          "b25fa2V5GAQgASgJEhEKCWVmZmVjdF9pZBgFIAEoDRIRCglib251c19icHMY",
+          "BiABKA0SDwoHY2FwX2JwcxgHIAEoDRIXCg9wZXJfcm91bmRfbGltaXQYCCAB",
+          "KA0SFAoMYmF0dGxlX2xpbWl0GAkgASgNEhUKDWFjdGl2ZV9yb3VuZHMYCiAB",
+          "KA0SHAoUaGVhbHRoX3RocmVzaG9sZF9icHMYCyABKA0SEAoIZXF1aXBwZWQY",
+          "DCABKAgSGgoScmVzb25hbmNlX3NraWxsX2lkGA0gASgNEhYKDnJlc29uYW5j",
+          "ZV9raW5kGA4gASgNEhcKD3Jlc29uYW5jZV9wYXJhbRgPIAEoDUoECAIQA0oE",
+          "CAMQBEoECBAQEVIEbmFtZVILZGVzY3JpcHRpb25SDnJlc29uYW5jZV9kZXNj",
+          "ItgCChJTZWFzb25Ta2lsbFN1bW1hcnkSFgoOc2tpbGxfdGFibGVfaWQYASAB",
+          "KA0SEAoIaWNvbl9rZXkYBCABKAkSEwoLdGFyZ2V0X3RlYW0YBiABKA0SEwoL",
+          "bWF4X3RhcmdldHMYByABKA0SFAoMbWFuYV9wZXJjZW50GAggASgBEhcKD2Nv",
+          "b2xkb3duX3JvdW5kcxgJIAEoDRIUCgx1bmxvY2tfbGV2ZWwYCiABKA0SEAoI",
+          "bWF4X3JhbmsYCyABKA0SFgoOZWZmZWN0aXZlX3JhbmsYDCABKA0SEAoIdW5s",
+          "b2NrZWQYDSABKAgSFAoMYWJpbGl0eV9raW5kGA4gASgNEhMKC2Nhc3Rlcl9t",
+          "YXNrGA8gASgNEhMKC2FjdGlvbl90YWdzGBAgASgNSgQIAhADSgQIAxAESgQI",
+          "BRAGUgRuYW1lUgtkZXNjcmlwdGlvblIIY2F0ZWdvcnki/wEKD1NlYXNvbkhv",
+          "bm9yVmlldxIRCglzZWFzb25faWQYASABKA0SHAoUaG9ub3JfYmFkZ2VfaWNv",
+          "bl9rZXkYBCABKAkSFwoPcHJvZ3Jlc3NfcG9pbnRzGAUgASgNEhIKCm1heF9w",
+          "b2ludHMYBiABKA0SEAoIdW5sb2NrZWQYByABKAgSGQoRaXNfY3VycmVudF9z",
+          "ZWFzb24YCCABKAgSFwoPaXNfcmV0cm9fdGFyZ2V0GAkgASgIEh0KFXJldHJv",
+          "X3Byb2dyZXNzX3BvaW50cxgKIAEoDUoECAIQA0oECAMQBFILc2Vhc29uX25h",
+          "bWVSEGhvbm9yX3RpdGxlX25hbWUilAEKFVNlYXNvbldlZWtseUFmZml4Vmll",
+          "dxISCgp3ZWVrX2luZGV4GAEgASgNEhAKCGFmZml4X2lkGAIgASgNEgwKBG5h",
+          "bWUYAyABKAkSEwoLZGVzY3JpcHRpb24YBCABKAkSFAoMc3RyYXRlZ3lfdGlw",
+          "GAUgASgJEhwKFHJlY29tbWVuZGVkX3NlYWxfaWRzGAYgAygNIsMJChNTZWFz",
+          "b25TdGF0ZVNuYXBzaG90EhEKCWF2YWlsYWJsZRgBIAEoCBIaChJ1bmF2YWls",
+          "YWJsZV9yZWFzb24YAiABKAkSEQoJc2Vhc29uX2lkGAMgASgNEhQKDHN0YXJ0",
+          "c19hdF9tcxgGIAEoBBISCgplbmRzX2F0X21zGAcgASgEEhUKDXNlcnZlcl9u",
+          "b3dfbXMYCCABKAQSGAoQZXF1aXBwZWRfc2VhbF9pZBgJIAEoDRIXCg9wcm9n",
+          "cmVzc19wb2ludHMYCiABKA0SEgoKbWF4X3BvaW50cxgLIAEoDRIVCg1iYXR0",
+          "bGVfcG9pbnRzGAwgASgNEhYKDmNhdGNodXBfcG9pbnRzGA0gASgNEh4KFmN1",
+          "cnJlbnRfbWF4X2hlYWx0aF9icHMYDiABKA0SGgoSY2FwX21heF9oZWFsdGhf",
+          "YnBzGA8gASgNEhsKE2N1cnJlbnRfZGVmZW5zZV9icHMYECABKA0SFwoPY2Fw",
+          "X2RlZmVuc2VfYnBzGBEgASgNEhYKDnB2ZV93aW5fcG9pbnRzGBIgASgNEhYK",
+          "DnB2cF93aW5fcG9pbnRzGBMgASgNEhgKEHB2cF9vdGhlcl9wb2ludHMYFCAB",
+          "KA0SHQoVY2F0Y2h1cF9jdXJyZW5jeV90eXBlGBUgASgNEh8KF2NhdGNodXBf",
+          "cHJpY2VfcGVyX3BvaW50GBYgASgEEiUKHWNhdGNodXBfcmVtYWluaW5nX3Rv",
+          "dGFsX3ByaWNlGBcgASgEEhgKEGN1cnJlbmN5X2JhbGFuY2UYGCABKAQSFwoP",
+          "Y2FuX3N3aXRjaF9zZWFsGBkgASgIEhMKC2Nhbl9jYXRjaHVwGBogASgIEiEK",
+          "GWFjdGlvbl91bmF2YWlsYWJsZV9yZWFzb24YGyABKAkSEAoIcmV2aXNpb24Y",
+          "HCABKAQSIAoFc2VhbHMYHSADKAsyES5TZWFzb25TZWFsT3B0aW9uEioKDXNl",
+          "YXNvbl9za2lsbHMYHiADKAsyEy5TZWFzb25Ta2lsbFN1bW1hcnkSHQoVZXF1",
+          "aXBwZWRfZm9ybWF0aW9uX2lkGB8gASgNEjMKDHNhdmVkX2J1aWxkcxggIAMo",
+          "CzIdLlNhdmVkQmF0dGxlQnVpbGRCb29rbWFya1ZpZXcSIAoGaG9ub3JzGCEg",
+          "AygLMhAuU2Vhc29uSG9ub3JWaWV3EiwKDHdlZWtseV9hZmZpeBgiIAEoCzIW",
+          "LlNlYXNvbldlZWtseUFmZml4VmlldxITCgtzZWFzb25fdGVybRgjIAEoDRIT",
+          "CgtjeWNsZV9pbmRleBgkIAEoDRIXCg9jeWNsZV9wb29sX3NpemUYJSABKA0S",
+          "JAoccmV0cm9faG9ub3JfdGFyZ2V0X3NlYXNvbl9pZBgmIAEoDRIjChtyZXRy",
+          "b19ob25vcl90YXJnZXRfZXhwbGljaXQYJyABKAgSHAoUc2F2ZWRfYnVpbGRf",
+          "Y2FwYWNpdHkYKCABKA0SIAoYbWF4X3NhdmVkX2J1aWxkX2NhcGFjaXR5GCkg",
+          "ASgNEi0KJW5leHRfc2F2ZWRfYnVpbGRfZXhwYW5kX3ByaWNlX2RpYW1vbmQY",
+          "KiABKARKBAgEEAVKBAgFEAZSC3NlYXNvbl9uYW1lUgtzZWFzb25fZGVzYyLk",
+          "AgocU2F2ZWRCYXR0bGVCdWlsZEJvb2ttYXJrVmlldxITCgtib29rbWFya19p",
+          "ZBgBIAEoBBINCgV0aXRsZRgCIAEoCRIYChBzb3VyY2VfYmF0dGxlX2lkGAMg",
+          "ASgEEhgKEHNvdXJjZV9wbGF5ZXJfaWQYBCABKAQSGgoSc291cmNlX3BsYXll",
+          "cl9uYW1lGAUgASgJEhAKCGNsYXNzX2lkGAYgASgNEhQKDGZvcm1hdGlvbl9p",
+          "ZBgHIAEoDRIWCg5zZWFzb25fc2VhbF9pZBgIIAEoDRIbChNhY3RpdmVfcGV0",
+          "X3RhYmxlX2lkGAkgASgNEhcKD2FjdGl2ZV9wZXRfbmFtZRgKIAEoCRIXCg9z",
+          "a2lsbF90YWJsZV9pZHMYCyADKA0SGAoQd3V4aW5nX3NpZ2lsX2lkcxgMIAMo",
+          "DRITCgtzYXZlZF9hdF9tcxgNIAEoBBISCgpwaW5fcmVwbGF5GA4gASgIIjMK",
+          "G0VxdWlwV3V4aW5nRm9ybWF0aW9uUmVxdWVzdBIUCgxmb3JtYXRpb25faWQY",
+          "ASABKA0iigEKHEVxdWlwV3V4aW5nRm9ybWF0aW9uUmVzcG9uc2USJgoNZXJy",
+          "b3JfbWVzc2FnZRgBIAEoCzIPLlRpcEluZm9NZXNzYWdlEh0KFWVxdWlwcGVk",
+          "X2Zvcm1hdGlvbl9pZBgCIAEoDRIjCgVzdGF0ZRgDIAEoCzIULlNlYXNvblN0",
+          "YXRlU25hcHNob3Qi2QEKG1d1eGluZ1Rvd2VyTGVhZGVyYm9hcmRFbnRyeRIM",
+          "CgRyYW5rGAEgASgNEhEKCXBsYXllcl9pZBgCIAEoBBITCgtwbGF5ZXJfbmFt",
+          "ZRgDIAEoCRISCgpiZXN0X2Zsb29yGAQgASgNEhMKC2Jlc3Rfcm91bmRzGAUg",
+          "ASgNEhQKDGZvcm1hdGlvbl9pZBgGIAEoDRIRCglzaWdpbF9pZHMYByADKA0S",
+          "FwoPdXNlX2ZyZWVfcHJlc2V0GAggASgIEhkKEXJlc29uYW5jZV9lbGVtZW50",
+          "GAkgASgNIuMGChhXdXhpbmdUb3dlclN0YXRlU25hcHNob3QSEAoId2Vla19r",
+          "ZXkYASABKA0SEgoKcnVuX2FjdGl2ZRgCIAEoCBIOCgZydW5faWQYAyABKAQS",
+          "FQoNY3VycmVudF9mbG9vchgEIAEoDRISCgptYXhfZmxvb3JzGAUgASgNEiAK",
+          "GGN1cnJlbnRfZmxvb3JfZHVuZ2Vvbl9pZBgGIAEoDRIlCh1jdXJyZW50X2Zs",
+          "b29yX2xleWxpbmVfZWxlbWVudBgHIAEoDRIYChBydW5fdG90YWxfcm91bmRz",
+          "GAggASgNEhgKEGFjdGl2ZV9zaWdpbF9pZHMYCSADKA0SHwoXcGVuZGluZ19v",
+          "ZmZlcl9zaWdpbF9pZHMYCiADKA0SGwoTd2Vla2x5X2NsZWFyZWRfbWFzaxgL",
+          "IAEoDRIZChF3ZWVrbHlfYmVzdF9mbG9vchgMIAEoDRIaChJ3ZWVrbHlfYmVz",
+          "dF9yb3VuZHMYDSABKA0SEAoIcmV2aXNpb24YDiABKAQSOAoSd2Vla2x5X2xl",
+          "YWRlcmJvYXJkGA8gAygLMhwuV3V4aW5nVG93ZXJMZWFkZXJib2FyZEVudHJ5",
+          "EhQKDHJ1bl93ZWVrX2tleRgQIAEoDRIVCg1yZWFsbV92ZXJzaW9uGBEgASgN",
+          "EhcKD3VzZV9mcmVlX3ByZXNldBgSIAEoCBIbChNjaGFyYWN0ZXJfcHJlc2V0",
+          "X2lkGBMgASgNEhUKDXBldF9wcmVzZXRfaWQYFCABKA0SGQoRY3VycmVudF9u",
+          "b2RlX2tpbmQYFSABKA0SGgoScGVuZGluZ19ldmVudF9raW5kGBYgASgNEiAK",
+          "GGFjdGl2ZV9yZXNvbmFuY2VfZWxlbWVudBgXIAEoDRIZChFyb3V0ZV9jaG9p",
+          "Y2VfbWFzaxgYIAEoDRIYChBiZXN0X3JvdW5kc19zZWxmGBkgASgNEhoKEmJl",
+          "c3Rfcm91bmRzX3ByZXNldBgaIAEoDRIgChh3ZWVrbHlfYmVzdF9mbG9vcl9w",
+          "cmVzZXQYGyABKA0SIQoZd2Vla2x5X2Jlc3Rfcm91bmRzX3ByZXNldBgcIAEo",
+          "DRI/Chl3ZWVrbHlfbGVhZGVyYm9hcmRfcHJlc2V0GB0gAygLMhwuV3V4aW5n",
+          "VG93ZXJMZWFkZXJib2FyZEVudHJ5IhwKGkdldFd1eGluZ1Rvd2VyU3RhdGVS",
+          "ZXF1ZXN0Im8KG0dldFd1eGluZ1Rvd2VyU3RhdGVSZXNwb25zZRImCg1lcnJv",
+          "cl9tZXNzYWdlGAEgASgLMg8uVGlwSW5mb01lc3NhZ2USKAoFc3RhdGUYAiAB",
+          "KAsyGS5XdXhpbmdUb3dlclN0YXRlU25hcHNob3QiaQoaU3RhcnRXdXhpbmdU",
+          "b3dlclJ1blJlcXVlc3QSFwoPdXNlX2ZyZWVfcHJlc2V0GAEgASgIEhsKE2No",
+          "YXJhY3Rlcl9wcmVzZXRfaWQYAiABKA0SFQoNcGV0X3ByZXNldF9pZBgDIAEo",
+          "DSJvChtTdGFydFd1eGluZ1Rvd2VyUnVuUmVzcG9uc2USJgoNZXJyb3JfbWVz",
+          "c2FnZRgBIAEoCzIPLlRpcEluZm9NZXNzYWdlEigKBXN0YXRlGAIgASgLMhku",
+          "V3V4aW5nVG93ZXJTdGF0ZVNuYXBzaG90IkgKG1BpY2tXdXhpbmdUb3dlclNp",
+          "Z2lsUmVxdWVzdBIXCg9leHBlY3RlZF9ydW5faWQYASABKAQSEAoIc2lnaWxf",
+          "aWQYAiABKA0icAocUGlja1d1eGluZ1Rvd2VyU2lnaWxSZXNwb25zZRImCg1l",
+          "cnJvcl9tZXNzYWdlGAEgASgLMg8uVGlwSW5mb01lc3NhZ2USKAoFc3RhdGUY",
+          "AiABKAsyGS5XdXhpbmdUb3dlclN0YXRlU25hcHNob3QiNwocQWJhbmRvbld1",
+          "eGluZ1Rvd2VyUnVuUmVxdWVzdBIXCg9leHBlY3RlZF9ydW5faWQYASABKAQi",
+          "cQodQWJhbmRvbld1eGluZ1Rvd2VyUnVuUmVzcG9uc2USJgoNZXJyb3JfbWVz",
+          "c2FnZRgBIAEoCzIPLlRpcEluZm9NZXNzYWdlEigKBXN0YXRlGAIgASgLMhku",
+          "V3V4aW5nVG93ZXJTdGF0ZVNuYXBzaG90IkkKHkNob29zZVd1eGluZ1JlYWxt",
+          "QnJhbmNoUmVxdWVzdBIXCg9leHBlY3RlZF9ydW5faWQYASABKAQSDgoGYnJh",
+          "bmNoGAIgASgNInMKH0Nob29zZVd1eGluZ1JlYWxtQnJhbmNoUmVzcG9uc2US",
+          "JgoNZXJyb3JfbWVzc2FnZRgBIAEoCzIPLlRpcEluZm9NZXNzYWdlEigKBXN0",
+          "YXRlGAIgASgLMhkuV3V4aW5nVG93ZXJTdGF0ZVNuYXBzaG90ImcKHlJlc29s",
+          "dmVXdXhpbmdSZWFsbUV2ZW50UmVxdWVzdBIXCg9leHBlY3RlZF9ydW5faWQY",
+          "ASABKAQSFAoMb3B0aW9uX2luZGV4GAIgASgNEhYKDnRhcmdldF9ib29uX2lk",
+          "GAMgASgNIowBCh9SZXNvbHZlV3V4aW5nUmVhbG1FdmVudFJlc3BvbnNlEiYK",
+          "DWVycm9yX21lc3NhZ2UYASABKAsyDy5UaXBJbmZvTWVzc2FnZRIoCgVzdGF0",
+          "ZRgCIAEoCzIZLld1eGluZ1Rvd2VyU3RhdGVTbmFwc2hvdBIXCg9ncmFudGVk",
+          "X2Jvb25faWQYAyABKA0iUQoeU2F2ZUJhdHRsZUJ1aWxkQm9va21hcmtSZXF1",
+          "ZXN0Ei8KCGJvb2ttYXJrGAEgASgLMh0uU2F2ZWRCYXR0bGVCdWlsZEJvb2tt",
+          "YXJrVmlldyKtAQofU2F2ZUJhdHRsZUJ1aWxkQm9va21hcmtSZXNwb25zZRIm",
+          "Cg1lcnJvcl9tZXNzYWdlGAEgASgLMg8uVGlwSW5mb01lc3NhZ2USLAoFc2F2",
+          "ZWQYAiABKAsyHS5TYXZlZEJhdHRsZUJ1aWxkQm9va21hcmtWaWV3EjQKDWFs",
+          "bF9ib29rbWFya3MYAyADKAsyHS5TYXZlZEJhdHRsZUJ1aWxkQm9va21hcmtW",
+          "aWV3IjcKIERlbGV0ZUJhdHRsZUJ1aWxkQm9va21hcmtSZXF1ZXN0EhMKC2Jv",
+          "b2ttYXJrX2lkGAEgASgEIoEBCiFEZWxldGVCYXR0bGVCdWlsZEJvb2ttYXJr",
+          "UmVzcG9uc2USJgoNZXJyb3JfbWVzc2FnZRgBIAEoCzIPLlRpcEluZm9NZXNz",
+          "YWdlEjQKDWFsbF9ib29rbWFya3MYAiADKAsyHS5TYXZlZEJhdHRsZUJ1aWxk",
+          "Qm9va21hcmtWaWV3IhcKFUdldFNlYXNvblN0YXRlUmVxdWVzdCJlChZHZXRT",
+          "ZWFzb25TdGF0ZVJlc3BvbnNlEiYKDWVycm9yX21lc3NhZ2UYASABKAsyDy5U",
+          "aXBJbmZvTWVzc2FnZRIjCgVzdGF0ZRgCIAEoCzIULlNlYXNvblN0YXRlU25h",
+          "cHNob3QiPAoWRXF1aXBTZWFzb25TZWFsUmVxdWVzdBIRCglzZWFzb25faWQY",
+          "ASABKA0SDwoHc2VhbF9pZBgCIAEoDSJmChdFcXVpcFNlYXNvblNlYWxSZXNw",
+          "b25zZRImCg1lcnJvcl9tZXNzYWdlGAEgASgLMg8uVGlwSW5mb01lc3NhZ2US",
+          "IwoFc3RhdGUYAiABKAsyFC5TZWFzb25TdGF0ZVNuYXBzaG90Ip0BChhDYXRj",
+          "aHVwU2Vhc29uU2VhbFJlcXVlc3QSGQoRY2xpZW50X3JlcXVlc3RfaWQYASAB",
+          "KAQSEQoJc2Vhc29uX2lkGAIgASgNEhUKDXBvaW50c190b19idXkYAyABKA0S",
+          "HgoWZXhwZWN0ZWRfY3VycmVuY3lfdHlwZRgEIAEoDRIcChRleHBlY3RlZF90",
+          "b3RhbF9wcmljZRgFIAEoBCKoAQoZQ2F0Y2h1cFNlYXNvblNlYWxSZXNwb25z",
+          "ZRImCg1lcnJvcl9tZXNzYWdlGAEgASgLMg8uVGlwSW5mb01lc3NhZ2USIwoF",
+          "c3RhdGUYAiABKAsyFC5TZWFzb25TdGF0ZVNuYXBzaG90EhAKCHJlcGxheWVk",
+          "GAMgASgIEhQKDGFkZGVkX3BvaW50cxgEIAEoDRIWCg5zcGVudF9jdXJyZW5j",
+          "eRgFIAEoBCIvChpTZXRSZXRyb0hvbm9yVGFyZ2V0UmVxdWVzdBIRCglzZWFz",
+          "b25faWQYASABKA0iagobU2V0UmV0cm9Ib25vclRhcmdldFJlc3BvbnNlEiYK",
+          "DWVycm9yX21lc3NhZ2UYASABKAsyDy5UaXBJbmZvTWVzc2FnZRIjCgVzdGF0",
+          "ZRgCIAEoCzIULlNlYXNvblN0YXRlU25hcHNob3QidAocRXhwYW5kU2F2ZWRC",
+          "dWlsZFNsb3RzUmVxdWVzdBIZChFjbGllbnRfcmVxdWVzdF9pZBgBIAEoBBIZ",
+          "ChFleHBlY3RlZF9jYXBhY2l0eRgCIAEoDRIeChZleHBlY3RlZF9wcmljZV9k",
+          "aWFtb25kGAMgASgEItoBCh1FeHBhbmRTYXZlZEJ1aWxkU2xvdHNSZXNwb25z",
+          "ZRImCg1lcnJvcl9tZXNzYWdlGAEgASgLMg8uVGlwSW5mb01lc3NhZ2USEAoI",
+          "cmVwbGF5ZWQYAiABKAgSFAoMbmV3X2NhcGFjaXR5GAMgASgNEhQKDG1heF9j",
+          "YXBhY2l0eRgEIAEoDRIVCg1zcGVudF9kaWFtb25kGAUgASgEEhcKD2RpYW1v",
+          "bmRfYmFsYW5jZRgGIAEoBBIjCgVzdGF0ZRgHIAEoCzIULlNlYXNvblN0YXRl",
+          "U25hcHNob3QyyAkKF1NjZW5lU2Vhc29uQ2xpZW50UGxheWVyEkEKDkdldFNl",
+          "YXNvblN0YXRlEhYuR2V0U2Vhc29uU3RhdGVSZXF1ZXN0GhcuR2V0U2Vhc29u",
+          "U3RhdGVSZXNwb25zZRJECg9FcXVpcFNlYXNvblNlYWwSFy5FcXVpcFNlYXNv",
+          "blNlYWxSZXF1ZXN0GhguRXF1aXBTZWFzb25TZWFsUmVzcG9uc2USSgoRQ2F0",
+          "Y2h1cFNlYXNvblNlYWwSGS5DYXRjaHVwU2Vhc29uU2VhbFJlcXVlc3QaGi5D",
+          "YXRjaHVwU2Vhc29uU2VhbFJlc3BvbnNlElMKFEVxdWlwV3V4aW5nRm9ybWF0",
+          "aW9uEhwuRXF1aXBXdXhpbmdGb3JtYXRpb25SZXF1ZXN0Gh0uRXF1aXBXdXhp",
+          "bmdGb3JtYXRpb25SZXNwb25zZRJQChNHZXRXdXhpbmdUb3dlclN0YXRlEhsu",
+          "R2V0V3V4aW5nVG93ZXJTdGF0ZVJlcXVlc3QaHC5HZXRXdXhpbmdUb3dlclN0",
+          "YXRlUmVzcG9uc2USUAoTU3RhcnRXdXhpbmdUb3dlclJ1bhIbLlN0YXJ0V3V4",
+          "aW5nVG93ZXJSdW5SZXF1ZXN0GhwuU3RhcnRXdXhpbmdUb3dlclJ1blJlc3Bv",
+          "bnNlElMKFFBpY2tXdXhpbmdUb3dlclNpZ2lsEhwuUGlja1d1eGluZ1Rvd2Vy",
+          "U2lnaWxSZXF1ZXN0Gh0uUGlja1d1eGluZ1Rvd2VyU2lnaWxSZXNwb25zZRJW",
+          "ChVBYmFuZG9uV3V4aW5nVG93ZXJSdW4SHS5BYmFuZG9uV3V4aW5nVG93ZXJS",
+          "dW5SZXF1ZXN0Gh4uQWJhbmRvbld1eGluZ1Rvd2VyUnVuUmVzcG9uc2USXAoX",
+          "U2F2ZUJhdHRsZUJ1aWxkQm9va21hcmsSHy5TYXZlQmF0dGxlQnVpbGRCb29r",
+          "bWFya1JlcXVlc3QaIC5TYXZlQmF0dGxlQnVpbGRCb29rbWFya1Jlc3BvbnNl",
+          "EmIKGURlbGV0ZUJhdHRsZUJ1aWxkQm9va21hcmsSIS5EZWxldGVCYXR0bGVC",
+          "dWlsZEJvb2ttYXJrUmVxdWVzdBoiLkRlbGV0ZUJhdHRsZUJ1aWxkQm9va21h",
+          "cmtSZXNwb25zZRJQChNTZXRSZXRyb0hvbm9yVGFyZ2V0EhsuU2V0UmV0cm9I",
+          "b25vclRhcmdldFJlcXVlc3QaHC5TZXRSZXRyb0hvbm9yVGFyZ2V0UmVzcG9u",
+          "c2USXAoXQ2hvb3NlV3V4aW5nUmVhbG1CcmFuY2gSHy5DaG9vc2VXdXhpbmdS",
+          "ZWFsbUJyYW5jaFJlcXVlc3QaIC5DaG9vc2VXdXhpbmdSZWFsbUJyYW5jaFJl",
+          "c3BvbnNlElwKF1Jlc29sdmVXdXhpbmdSZWFsbUV2ZW50Eh8uUmVzb2x2ZVd1",
+          "eGluZ1JlYWxtRXZlbnRSZXF1ZXN0GiAuUmVzb2x2ZVd1eGluZ1JlYWxtRXZl",
+          "bnRSZXNwb25zZRJWChVFeHBhbmRTYXZlZEJ1aWxkU2xvdHMSHS5FeHBhbmRT",
+          "YXZlZEJ1aWxkU2xvdHNSZXF1ZXN0Gh4uRXhwYW5kU2F2ZWRCdWlsZFNsb3Rz",
+          "UmVzcG9uc2UaCoCowwEBiKjDAQFCDloFc2NlbmWAAQGY1GEDYgZwcm90bzM="));
     descriptor = pbr::FileDescriptor.FromGeneratedCode(descriptorData,
         new pbr::FileDescriptor[] { global::ProtoOptionReflection.Descriptor, global::TipReflection.Descriptor, },
         new pbr::GeneratedClrTypeInfo(null, null, new pbr::GeneratedClrTypeInfo[] {
-          new pbr::GeneratedClrTypeInfo(typeof(global::SeasonSealOption), global::SeasonSealOption.Parser, new[]{ "SealId", "Name", "Description", "IconKey", "EffectId", "BonusBps", "CapBps", "PerRoundLimit", "BattleLimit", "ActiveRounds", "HealthThresholdBps", "Equipped", "ResonanceSkillId", "ResonanceKind", "ResonanceParam", "ResonanceDesc" }, null, null, null, null),
-          new pbr::GeneratedClrTypeInfo(typeof(global::SeasonSkillSummary), global::SeasonSkillSummary.Parser, new[]{ "SkillTableId", "Name", "Description", "IconKey", "Category", "TargetTeam", "MaxTargets", "ManaPercent", "CooldownRounds", "UnlockLevel", "MaxRank", "EffectiveRank", "Unlocked", "AbilityKind", "CasterMask", "ActionTags" }, null, null, null, null),
-          new pbr::GeneratedClrTypeInfo(typeof(global::SeasonHonorView), global::SeasonHonorView.Parser, new[]{ "SeasonId", "SeasonName", "HonorTitleName", "HonorBadgeIconKey", "ProgressPoints", "MaxPoints", "Unlocked", "IsCurrentSeason", "IsRetroTarget", "RetroProgressPoints" }, null, null, null, null),
+          new pbr::GeneratedClrTypeInfo(typeof(global::SeasonSealOption), global::SeasonSealOption.Parser, new[]{ "SealId", "IconKey", "EffectId", "BonusBps", "CapBps", "PerRoundLimit", "BattleLimit", "ActiveRounds", "HealthThresholdBps", "Equipped", "ResonanceSkillId", "ResonanceKind", "ResonanceParam" }, null, null, null, null),
+          new pbr::GeneratedClrTypeInfo(typeof(global::SeasonSkillSummary), global::SeasonSkillSummary.Parser, new[]{ "SkillTableId", "IconKey", "TargetTeam", "MaxTargets", "ManaPercent", "CooldownRounds", "UnlockLevel", "MaxRank", "EffectiveRank", "Unlocked", "AbilityKind", "CasterMask", "ActionTags" }, null, null, null, null),
+          new pbr::GeneratedClrTypeInfo(typeof(global::SeasonHonorView), global::SeasonHonorView.Parser, new[]{ "SeasonId", "HonorBadgeIconKey", "ProgressPoints", "MaxPoints", "Unlocked", "IsCurrentSeason", "IsRetroTarget", "RetroProgressPoints" }, null, null, null, null),
           new pbr::GeneratedClrTypeInfo(typeof(global::SeasonWeeklyAffixView), global::SeasonWeeklyAffixView.Parser, new[]{ "WeekIndex", "AffixId", "Name", "Description", "StrategyTip", "RecommendedSealIds" }, null, null, null, null),
-          new pbr::GeneratedClrTypeInfo(typeof(global::SeasonStateSnapshot), global::SeasonStateSnapshot.Parser, new[]{ "Available", "UnavailableReason", "SeasonId", "SeasonName", "SeasonDesc", "StartsAtMs", "EndsAtMs", "ServerNowMs", "EquippedSealId", "ProgressPoints", "MaxPoints", "BattlePoints", "CatchupPoints", "CurrentMaxHealthBps", "CapMaxHealthBps", "CurrentDefenseBps", "CapDefenseBps", "PveWinPoints", "PvpWinPoints", "PvpOtherPoints", "CatchupCurrencyType", "CatchupPricePerPoint", "CatchupRemainingTotalPrice", "CurrencyBalance", "CanSwitchSeal", "CanCatchup", "ActionUnavailableReason", "Revision", "Seals", "SeasonSkills", "EquippedFormationId", "SavedBuilds", "Honors", "WeeklyAffix", "SeasonTerm", "CycleIndex", "CyclePoolSize", "RetroHonorTargetSeasonId", "RetroHonorTargetExplicit", "SavedBuildCapacity", "MaxSavedBuildCapacity", "NextSavedBuildExpandPriceDiamond" }, null, null, null, null),
+          new pbr::GeneratedClrTypeInfo(typeof(global::SeasonStateSnapshot), global::SeasonStateSnapshot.Parser, new[]{ "Available", "UnavailableReason", "SeasonId", "StartsAtMs", "EndsAtMs", "ServerNowMs", "EquippedSealId", "ProgressPoints", "MaxPoints", "BattlePoints", "CatchupPoints", "CurrentMaxHealthBps", "CapMaxHealthBps", "CurrentDefenseBps", "CapDefenseBps", "PveWinPoints", "PvpWinPoints", "PvpOtherPoints", "CatchupCurrencyType", "CatchupPricePerPoint", "CatchupRemainingTotalPrice", "CurrencyBalance", "CanSwitchSeal", "CanCatchup", "ActionUnavailableReason", "Revision", "Seals", "SeasonSkills", "EquippedFormationId", "SavedBuilds", "Honors", "WeeklyAffix", "SeasonTerm", "CycleIndex", "CyclePoolSize", "RetroHonorTargetSeasonId", "RetroHonorTargetExplicit", "SavedBuildCapacity", "MaxSavedBuildCapacity", "NextSavedBuildExpandPriceDiamond" }, null, null, null, null),
           new pbr::GeneratedClrTypeInfo(typeof(global::SavedBattleBuildBookmarkView), global::SavedBattleBuildBookmarkView.Parser, new[]{ "BookmarkId", "Title", "SourceBattleId", "SourcePlayerId", "SourcePlayerName", "ClassId", "FormationId", "SeasonSealId", "ActivePetTableId", "ActivePetName", "SkillTableIds", "WuxingSigilIds", "SavedAtMs", "PinReplay" }, null, null, null, null),
           new pbr::GeneratedClrTypeInfo(typeof(global::EquipWuxingFormationRequest), global::EquipWuxingFormationRequest.Parser, new[]{ "FormationId" }, null, null, null, null),
           new pbr::GeneratedClrTypeInfo(typeof(global::EquipWuxingFormationResponse), global::EquipWuxingFormationResponse.Parser, new[]{ "ErrorMessage", "EquippedFormationId", "State" }, null, null, null, null),
@@ -283,8 +282,6 @@ public sealed partial class SeasonSealOption : pb::IMessage<SeasonSealOption>
   [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
   public SeasonSealOption(SeasonSealOption other) : this() {
     sealId_ = other.sealId_;
-    name_ = other.name_;
-    description_ = other.description_;
     iconKey_ = other.iconKey_;
     effectId_ = other.effectId_;
     bonusBps_ = other.bonusBps_;
@@ -297,7 +294,6 @@ public sealed partial class SeasonSealOption : pb::IMessage<SeasonSealOption>
     resonanceSkillId_ = other.resonanceSkillId_;
     resonanceKind_ = other.resonanceKind_;
     resonanceParam_ = other.resonanceParam_;
-    resonanceDesc_ = other.resonanceDesc_;
     _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
   }
 
@@ -316,30 +312,6 @@ public sealed partial class SeasonSealOption : pb::IMessage<SeasonSealOption>
     get { return sealId_; }
     set {
       sealId_ = value;
-    }
-  }
-
-  /// <summary>Field number for the "name" field.</summary>
-  public const int NameFieldNumber = 2;
-  private string name_ = "";
-  [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-  [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-  public string Name {
-    get { return name_; }
-    set {
-      name_ = pb::ProtoPreconditions.CheckNotNull(value, "value");
-    }
-  }
-
-  /// <summary>Field number for the "description" field.</summary>
-  public const int DescriptionFieldNumber = 3;
-  private string description_ = "";
-  [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-  [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-  public string Description {
-    get { return description_; }
-    set {
-      description_ = pb::ProtoPreconditions.CheckNotNull(value, "value");
     }
   }
 
@@ -487,18 +459,6 @@ public sealed partial class SeasonSealOption : pb::IMessage<SeasonSealOption>
     }
   }
 
-  /// <summary>Field number for the "resonance_desc" field.</summary>
-  public const int ResonanceDescFieldNumber = 16;
-  private string resonanceDesc_ = "";
-  [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-  [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-  public string ResonanceDesc {
-    get { return resonanceDesc_; }
-    set {
-      resonanceDesc_ = pb::ProtoPreconditions.CheckNotNull(value, "value");
-    }
-  }
-
   [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
   [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
   public override bool Equals(object other) {
@@ -515,8 +475,6 @@ public sealed partial class SeasonSealOption : pb::IMessage<SeasonSealOption>
       return true;
     }
     if (SealId != other.SealId) return false;
-    if (Name != other.Name) return false;
-    if (Description != other.Description) return false;
     if (IconKey != other.IconKey) return false;
     if (EffectId != other.EffectId) return false;
     if (BonusBps != other.BonusBps) return false;
@@ -529,7 +487,6 @@ public sealed partial class SeasonSealOption : pb::IMessage<SeasonSealOption>
     if (ResonanceSkillId != other.ResonanceSkillId) return false;
     if (ResonanceKind != other.ResonanceKind) return false;
     if (ResonanceParam != other.ResonanceParam) return false;
-    if (ResonanceDesc != other.ResonanceDesc) return false;
     return Equals(_unknownFields, other._unknownFields);
   }
 
@@ -538,8 +495,6 @@ public sealed partial class SeasonSealOption : pb::IMessage<SeasonSealOption>
   public override int GetHashCode() {
     int hash = 1;
     if (SealId != 0) hash ^= SealId.GetHashCode();
-    if (Name.Length != 0) hash ^= Name.GetHashCode();
-    if (Description.Length != 0) hash ^= Description.GetHashCode();
     if (IconKey.Length != 0) hash ^= IconKey.GetHashCode();
     if (EffectId != 0) hash ^= EffectId.GetHashCode();
     if (BonusBps != 0) hash ^= BonusBps.GetHashCode();
@@ -552,7 +507,6 @@ public sealed partial class SeasonSealOption : pb::IMessage<SeasonSealOption>
     if (ResonanceSkillId != 0) hash ^= ResonanceSkillId.GetHashCode();
     if (ResonanceKind != 0) hash ^= ResonanceKind.GetHashCode();
     if (ResonanceParam != 0) hash ^= ResonanceParam.GetHashCode();
-    if (ResonanceDesc.Length != 0) hash ^= ResonanceDesc.GetHashCode();
     if (_unknownFields != null) {
       hash ^= _unknownFields.GetHashCode();
     }
@@ -575,14 +529,6 @@ public sealed partial class SeasonSealOption : pb::IMessage<SeasonSealOption>
       output.WriteRawTag(8);
       output.WriteUInt32(SealId);
     }
-    if (Name.Length != 0) {
-      output.WriteRawTag(18);
-      output.WriteString(Name);
-    }
-    if (Description.Length != 0) {
-      output.WriteRawTag(26);
-      output.WriteString(Description);
-    }
     if (IconKey.Length != 0) {
       output.WriteRawTag(34);
       output.WriteString(IconKey);
@@ -630,10 +576,6 @@ public sealed partial class SeasonSealOption : pb::IMessage<SeasonSealOption>
     if (ResonanceParam != 0) {
       output.WriteRawTag(120);
       output.WriteUInt32(ResonanceParam);
-    }
-    if (ResonanceDesc.Length != 0) {
-      output.WriteRawTag(130, 1);
-      output.WriteString(ResonanceDesc);
     }
     if (_unknownFields != null) {
       _unknownFields.WriteTo(output);
@@ -649,14 +591,6 @@ public sealed partial class SeasonSealOption : pb::IMessage<SeasonSealOption>
       output.WriteRawTag(8);
       output.WriteUInt32(SealId);
     }
-    if (Name.Length != 0) {
-      output.WriteRawTag(18);
-      output.WriteString(Name);
-    }
-    if (Description.Length != 0) {
-      output.WriteRawTag(26);
-      output.WriteString(Description);
-    }
     if (IconKey.Length != 0) {
       output.WriteRawTag(34);
       output.WriteString(IconKey);
@@ -705,10 +639,6 @@ public sealed partial class SeasonSealOption : pb::IMessage<SeasonSealOption>
       output.WriteRawTag(120);
       output.WriteUInt32(ResonanceParam);
     }
-    if (ResonanceDesc.Length != 0) {
-      output.WriteRawTag(130, 1);
-      output.WriteString(ResonanceDesc);
-    }
     if (_unknownFields != null) {
       _unknownFields.WriteTo(ref output);
     }
@@ -721,12 +651,6 @@ public sealed partial class SeasonSealOption : pb::IMessage<SeasonSealOption>
     int size = 0;
     if (SealId != 0) {
       size += 1 + pb::CodedOutputStream.ComputeUInt32Size(SealId);
-    }
-    if (Name.Length != 0) {
-      size += 1 + pb::CodedOutputStream.ComputeStringSize(Name);
-    }
-    if (Description.Length != 0) {
-      size += 1 + pb::CodedOutputStream.ComputeStringSize(Description);
     }
     if (IconKey.Length != 0) {
       size += 1 + pb::CodedOutputStream.ComputeStringSize(IconKey);
@@ -764,9 +688,6 @@ public sealed partial class SeasonSealOption : pb::IMessage<SeasonSealOption>
     if (ResonanceParam != 0) {
       size += 1 + pb::CodedOutputStream.ComputeUInt32Size(ResonanceParam);
     }
-    if (ResonanceDesc.Length != 0) {
-      size += 2 + pb::CodedOutputStream.ComputeStringSize(ResonanceDesc);
-    }
     if (_unknownFields != null) {
       size += _unknownFields.CalculateSize();
     }
@@ -781,12 +702,6 @@ public sealed partial class SeasonSealOption : pb::IMessage<SeasonSealOption>
     }
     if (other.SealId != 0) {
       SealId = other.SealId;
-    }
-    if (other.Name.Length != 0) {
-      Name = other.Name;
-    }
-    if (other.Description.Length != 0) {
-      Description = other.Description;
     }
     if (other.IconKey.Length != 0) {
       IconKey = other.IconKey;
@@ -824,9 +739,6 @@ public sealed partial class SeasonSealOption : pb::IMessage<SeasonSealOption>
     if (other.ResonanceParam != 0) {
       ResonanceParam = other.ResonanceParam;
     }
-    if (other.ResonanceDesc.Length != 0) {
-      ResonanceDesc = other.ResonanceDesc;
-    }
     _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
   }
 
@@ -848,14 +760,6 @@ public sealed partial class SeasonSealOption : pb::IMessage<SeasonSealOption>
           break;
         case 8: {
           SealId = input.ReadUInt32();
-          break;
-        }
-        case 18: {
-          Name = input.ReadString();
-          break;
-        }
-        case 26: {
-          Description = input.ReadString();
           break;
         }
         case 34: {
@@ -904,10 +808,6 @@ public sealed partial class SeasonSealOption : pb::IMessage<SeasonSealOption>
         }
         case 120: {
           ResonanceParam = input.ReadUInt32();
-          break;
-        }
-        case 130: {
-          ResonanceDesc = input.ReadString();
           break;
         }
       }
@@ -933,14 +833,6 @@ public sealed partial class SeasonSealOption : pb::IMessage<SeasonSealOption>
           SealId = input.ReadUInt32();
           break;
         }
-        case 18: {
-          Name = input.ReadString();
-          break;
-        }
-        case 26: {
-          Description = input.ReadString();
-          break;
-        }
         case 34: {
           IconKey = input.ReadString();
           break;
@@ -987,10 +879,6 @@ public sealed partial class SeasonSealOption : pb::IMessage<SeasonSealOption>
         }
         case 120: {
           ResonanceParam = input.ReadUInt32();
-          break;
-        }
-        case 130: {
-          ResonanceDesc = input.ReadString();
           break;
         }
       }
@@ -1036,10 +924,7 @@ public sealed partial class SeasonSkillSummary : pb::IMessage<SeasonSkillSummary
   [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
   public SeasonSkillSummary(SeasonSkillSummary other) : this() {
     skillTableId_ = other.skillTableId_;
-    name_ = other.name_;
-    description_ = other.description_;
     iconKey_ = other.iconKey_;
-    category_ = other.category_;
     targetTeam_ = other.targetTeam_;
     maxTargets_ = other.maxTargets_;
     manaPercent_ = other.manaPercent_;
@@ -1072,30 +957,6 @@ public sealed partial class SeasonSkillSummary : pb::IMessage<SeasonSkillSummary
     }
   }
 
-  /// <summary>Field number for the "name" field.</summary>
-  public const int NameFieldNumber = 2;
-  private string name_ = "";
-  [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-  [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-  public string Name {
-    get { return name_; }
-    set {
-      name_ = pb::ProtoPreconditions.CheckNotNull(value, "value");
-    }
-  }
-
-  /// <summary>Field number for the "description" field.</summary>
-  public const int DescriptionFieldNumber = 3;
-  private string description_ = "";
-  [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-  [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-  public string Description {
-    get { return description_; }
-    set {
-      description_ = pb::ProtoPreconditions.CheckNotNull(value, "value");
-    }
-  }
-
   /// <summary>Field number for the "icon_key" field.</summary>
   public const int IconKeyFieldNumber = 4;
   private string iconKey_ = "";
@@ -1105,18 +966,6 @@ public sealed partial class SeasonSkillSummary : pb::IMessage<SeasonSkillSummary
     get { return iconKey_; }
     set {
       iconKey_ = pb::ProtoPreconditions.CheckNotNull(value, "value");
-    }
-  }
-
-  /// <summary>Field number for the "category" field.</summary>
-  public const int CategoryFieldNumber = 5;
-  private string category_ = "";
-  [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-  [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-  public string Category {
-    get { return category_; }
-    set {
-      category_ = pb::ProtoPreconditions.CheckNotNull(value, "value");
     }
   }
 
@@ -1271,10 +1120,7 @@ public sealed partial class SeasonSkillSummary : pb::IMessage<SeasonSkillSummary
       return true;
     }
     if (SkillTableId != other.SkillTableId) return false;
-    if (Name != other.Name) return false;
-    if (Description != other.Description) return false;
     if (IconKey != other.IconKey) return false;
-    if (Category != other.Category) return false;
     if (TargetTeam != other.TargetTeam) return false;
     if (MaxTargets != other.MaxTargets) return false;
     if (!pbc::ProtobufEqualityComparers.BitwiseDoubleEqualityComparer.Equals(ManaPercent, other.ManaPercent)) return false;
@@ -1294,10 +1140,7 @@ public sealed partial class SeasonSkillSummary : pb::IMessage<SeasonSkillSummary
   public override int GetHashCode() {
     int hash = 1;
     if (SkillTableId != 0) hash ^= SkillTableId.GetHashCode();
-    if (Name.Length != 0) hash ^= Name.GetHashCode();
-    if (Description.Length != 0) hash ^= Description.GetHashCode();
     if (IconKey.Length != 0) hash ^= IconKey.GetHashCode();
-    if (Category.Length != 0) hash ^= Category.GetHashCode();
     if (TargetTeam != 0) hash ^= TargetTeam.GetHashCode();
     if (MaxTargets != 0) hash ^= MaxTargets.GetHashCode();
     if (ManaPercent != 0D) hash ^= pbc::ProtobufEqualityComparers.BitwiseDoubleEqualityComparer.GetHashCode(ManaPercent);
@@ -1331,21 +1174,9 @@ public sealed partial class SeasonSkillSummary : pb::IMessage<SeasonSkillSummary
       output.WriteRawTag(8);
       output.WriteUInt32(SkillTableId);
     }
-    if (Name.Length != 0) {
-      output.WriteRawTag(18);
-      output.WriteString(Name);
-    }
-    if (Description.Length != 0) {
-      output.WriteRawTag(26);
-      output.WriteString(Description);
-    }
     if (IconKey.Length != 0) {
       output.WriteRawTag(34);
       output.WriteString(IconKey);
-    }
-    if (Category.Length != 0) {
-      output.WriteRawTag(42);
-      output.WriteString(Category);
     }
     if (TargetTeam != 0) {
       output.WriteRawTag(48);
@@ -1405,21 +1236,9 @@ public sealed partial class SeasonSkillSummary : pb::IMessage<SeasonSkillSummary
       output.WriteRawTag(8);
       output.WriteUInt32(SkillTableId);
     }
-    if (Name.Length != 0) {
-      output.WriteRawTag(18);
-      output.WriteString(Name);
-    }
-    if (Description.Length != 0) {
-      output.WriteRawTag(26);
-      output.WriteString(Description);
-    }
     if (IconKey.Length != 0) {
       output.WriteRawTag(34);
       output.WriteString(IconKey);
-    }
-    if (Category.Length != 0) {
-      output.WriteRawTag(42);
-      output.WriteString(Category);
     }
     if (TargetTeam != 0) {
       output.WriteRawTag(48);
@@ -1478,17 +1297,8 @@ public sealed partial class SeasonSkillSummary : pb::IMessage<SeasonSkillSummary
     if (SkillTableId != 0) {
       size += 1 + pb::CodedOutputStream.ComputeUInt32Size(SkillTableId);
     }
-    if (Name.Length != 0) {
-      size += 1 + pb::CodedOutputStream.ComputeStringSize(Name);
-    }
-    if (Description.Length != 0) {
-      size += 1 + pb::CodedOutputStream.ComputeStringSize(Description);
-    }
     if (IconKey.Length != 0) {
       size += 1 + pb::CodedOutputStream.ComputeStringSize(IconKey);
-    }
-    if (Category.Length != 0) {
-      size += 1 + pb::CodedOutputStream.ComputeStringSize(Category);
     }
     if (TargetTeam != 0) {
       size += 1 + pb::CodedOutputStream.ComputeUInt32Size(TargetTeam);
@@ -1538,17 +1348,8 @@ public sealed partial class SeasonSkillSummary : pb::IMessage<SeasonSkillSummary
     if (other.SkillTableId != 0) {
       SkillTableId = other.SkillTableId;
     }
-    if (other.Name.Length != 0) {
-      Name = other.Name;
-    }
-    if (other.Description.Length != 0) {
-      Description = other.Description;
-    }
     if (other.IconKey.Length != 0) {
       IconKey = other.IconKey;
-    }
-    if (other.Category.Length != 0) {
-      Category = other.Category;
     }
     if (other.TargetTeam != 0) {
       TargetTeam = other.TargetTeam;
@@ -1606,20 +1407,8 @@ public sealed partial class SeasonSkillSummary : pb::IMessage<SeasonSkillSummary
           SkillTableId = input.ReadUInt32();
           break;
         }
-        case 18: {
-          Name = input.ReadString();
-          break;
-        }
-        case 26: {
-          Description = input.ReadString();
-          break;
-        }
         case 34: {
           IconKey = input.ReadString();
-          break;
-        }
-        case 42: {
-          Category = input.ReadString();
           break;
         }
         case 48: {
@@ -1689,20 +1478,8 @@ public sealed partial class SeasonSkillSummary : pb::IMessage<SeasonSkillSummary
           SkillTableId = input.ReadUInt32();
           break;
         }
-        case 18: {
-          Name = input.ReadString();
-          break;
-        }
-        case 26: {
-          Description = input.ReadString();
-          break;
-        }
         case 34: {
           IconKey = input.ReadString();
-          break;
-        }
-        case 42: {
-          Category = input.ReadString();
           break;
         }
         case 48: {
@@ -1795,8 +1572,6 @@ public sealed partial class SeasonHonorView : pb::IMessage<SeasonHonorView>
   [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
   public SeasonHonorView(SeasonHonorView other) : this() {
     seasonId_ = other.seasonId_;
-    seasonName_ = other.seasonName_;
-    honorTitleName_ = other.honorTitleName_;
     honorBadgeIconKey_ = other.honorBadgeIconKey_;
     progressPoints_ = other.progressPoints_;
     maxPoints_ = other.maxPoints_;
@@ -1822,30 +1597,6 @@ public sealed partial class SeasonHonorView : pb::IMessage<SeasonHonorView>
     get { return seasonId_; }
     set {
       seasonId_ = value;
-    }
-  }
-
-  /// <summary>Field number for the "season_name" field.</summary>
-  public const int SeasonNameFieldNumber = 2;
-  private string seasonName_ = "";
-  [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-  [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-  public string SeasonName {
-    get { return seasonName_; }
-    set {
-      seasonName_ = pb::ProtoPreconditions.CheckNotNull(value, "value");
-    }
-  }
-
-  /// <summary>Field number for the "honor_title_name" field.</summary>
-  public const int HonorTitleNameFieldNumber = 3;
-  private string honorTitleName_ = "";
-  [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-  [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-  public string HonorTitleName {
-    get { return honorTitleName_; }
-    set {
-      honorTitleName_ = pb::ProtoPreconditions.CheckNotNull(value, "value");
     }
   }
 
@@ -1955,8 +1706,6 @@ public sealed partial class SeasonHonorView : pb::IMessage<SeasonHonorView>
       return true;
     }
     if (SeasonId != other.SeasonId) return false;
-    if (SeasonName != other.SeasonName) return false;
-    if (HonorTitleName != other.HonorTitleName) return false;
     if (HonorBadgeIconKey != other.HonorBadgeIconKey) return false;
     if (ProgressPoints != other.ProgressPoints) return false;
     if (MaxPoints != other.MaxPoints) return false;
@@ -1972,8 +1721,6 @@ public sealed partial class SeasonHonorView : pb::IMessage<SeasonHonorView>
   public override int GetHashCode() {
     int hash = 1;
     if (SeasonId != 0) hash ^= SeasonId.GetHashCode();
-    if (SeasonName.Length != 0) hash ^= SeasonName.GetHashCode();
-    if (HonorTitleName.Length != 0) hash ^= HonorTitleName.GetHashCode();
     if (HonorBadgeIconKey.Length != 0) hash ^= HonorBadgeIconKey.GetHashCode();
     if (ProgressPoints != 0) hash ^= ProgressPoints.GetHashCode();
     if (MaxPoints != 0) hash ^= MaxPoints.GetHashCode();
@@ -2002,14 +1749,6 @@ public sealed partial class SeasonHonorView : pb::IMessage<SeasonHonorView>
     if (SeasonId != 0) {
       output.WriteRawTag(8);
       output.WriteUInt32(SeasonId);
-    }
-    if (SeasonName.Length != 0) {
-      output.WriteRawTag(18);
-      output.WriteString(SeasonName);
-    }
-    if (HonorTitleName.Length != 0) {
-      output.WriteRawTag(26);
-      output.WriteString(HonorTitleName);
     }
     if (HonorBadgeIconKey.Length != 0) {
       output.WriteRawTag(34);
@@ -2053,14 +1792,6 @@ public sealed partial class SeasonHonorView : pb::IMessage<SeasonHonorView>
       output.WriteRawTag(8);
       output.WriteUInt32(SeasonId);
     }
-    if (SeasonName.Length != 0) {
-      output.WriteRawTag(18);
-      output.WriteString(SeasonName);
-    }
-    if (HonorTitleName.Length != 0) {
-      output.WriteRawTag(26);
-      output.WriteString(HonorTitleName);
-    }
     if (HonorBadgeIconKey.Length != 0) {
       output.WriteRawTag(34);
       output.WriteString(HonorBadgeIconKey);
@@ -2102,12 +1833,6 @@ public sealed partial class SeasonHonorView : pb::IMessage<SeasonHonorView>
     if (SeasonId != 0) {
       size += 1 + pb::CodedOutputStream.ComputeUInt32Size(SeasonId);
     }
-    if (SeasonName.Length != 0) {
-      size += 1 + pb::CodedOutputStream.ComputeStringSize(SeasonName);
-    }
-    if (HonorTitleName.Length != 0) {
-      size += 1 + pb::CodedOutputStream.ComputeStringSize(HonorTitleName);
-    }
     if (HonorBadgeIconKey.Length != 0) {
       size += 1 + pb::CodedOutputStream.ComputeStringSize(HonorBadgeIconKey);
     }
@@ -2143,12 +1868,6 @@ public sealed partial class SeasonHonorView : pb::IMessage<SeasonHonorView>
     }
     if (other.SeasonId != 0) {
       SeasonId = other.SeasonId;
-    }
-    if (other.SeasonName.Length != 0) {
-      SeasonName = other.SeasonName;
-    }
-    if (other.HonorTitleName.Length != 0) {
-      HonorTitleName = other.HonorTitleName;
     }
     if (other.HonorBadgeIconKey.Length != 0) {
       HonorBadgeIconKey = other.HonorBadgeIconKey;
@@ -2192,14 +1911,6 @@ public sealed partial class SeasonHonorView : pb::IMessage<SeasonHonorView>
           break;
         case 8: {
           SeasonId = input.ReadUInt32();
-          break;
-        }
-        case 18: {
-          SeasonName = input.ReadString();
-          break;
-        }
-        case 26: {
-          HonorTitleName = input.ReadString();
           break;
         }
         case 34: {
@@ -2251,14 +1962,6 @@ public sealed partial class SeasonHonorView : pb::IMessage<SeasonHonorView>
           break;
         case 8: {
           SeasonId = input.ReadUInt32();
-          break;
-        }
-        case 18: {
-          SeasonName = input.ReadString();
-          break;
-        }
-        case 26: {
-          HonorTitleName = input.ReadString();
           break;
         }
         case 34: {
@@ -2714,8 +2417,6 @@ public sealed partial class SeasonStateSnapshot : pb::IMessage<SeasonStateSnapsh
     available_ = other.available_;
     unavailableReason_ = other.unavailableReason_;
     seasonId_ = other.seasonId_;
-    seasonName_ = other.seasonName_;
-    seasonDesc_ = other.seasonDesc_;
     startsAtMs_ = other.startsAtMs_;
     endsAtMs_ = other.endsAtMs_;
     serverNowMs_ = other.serverNowMs_;
@@ -2795,30 +2496,6 @@ public sealed partial class SeasonStateSnapshot : pb::IMessage<SeasonStateSnapsh
     get { return seasonId_; }
     set {
       seasonId_ = value;
-    }
-  }
-
-  /// <summary>Field number for the "season_name" field.</summary>
-  public const int SeasonNameFieldNumber = 4;
-  private string seasonName_ = "";
-  [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-  [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-  public string SeasonName {
-    get { return seasonName_; }
-    set {
-      seasonName_ = pb::ProtoPreconditions.CheckNotNull(value, "value");
-    }
-  }
-
-  /// <summary>Field number for the "season_desc" field.</summary>
-  public const int SeasonDescFieldNumber = 5;
-  private string seasonDesc_ = "";
-  [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-  [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-  public string SeasonDesc {
-    get { return seasonDesc_; }
-    set {
-      seasonDesc_ = pb::ProtoPreconditions.CheckNotNull(value, "value");
     }
   }
 
@@ -3322,8 +2999,6 @@ public sealed partial class SeasonStateSnapshot : pb::IMessage<SeasonStateSnapsh
     if (Available != other.Available) return false;
     if (UnavailableReason != other.UnavailableReason) return false;
     if (SeasonId != other.SeasonId) return false;
-    if (SeasonName != other.SeasonName) return false;
-    if (SeasonDesc != other.SeasonDesc) return false;
     if (StartsAtMs != other.StartsAtMs) return false;
     if (EndsAtMs != other.EndsAtMs) return false;
     if (ServerNowMs != other.ServerNowMs) return false;
@@ -3371,8 +3046,6 @@ public sealed partial class SeasonStateSnapshot : pb::IMessage<SeasonStateSnapsh
     if (Available != false) hash ^= Available.GetHashCode();
     if (UnavailableReason.Length != 0) hash ^= UnavailableReason.GetHashCode();
     if (SeasonId != 0) hash ^= SeasonId.GetHashCode();
-    if (SeasonName.Length != 0) hash ^= SeasonName.GetHashCode();
-    if (SeasonDesc.Length != 0) hash ^= SeasonDesc.GetHashCode();
     if (StartsAtMs != 0UL) hash ^= StartsAtMs.GetHashCode();
     if (EndsAtMs != 0UL) hash ^= EndsAtMs.GetHashCode();
     if (ServerNowMs != 0UL) hash ^= ServerNowMs.GetHashCode();
@@ -3439,14 +3112,6 @@ public sealed partial class SeasonStateSnapshot : pb::IMessage<SeasonStateSnapsh
     if (SeasonId != 0) {
       output.WriteRawTag(24);
       output.WriteUInt32(SeasonId);
-    }
-    if (SeasonName.Length != 0) {
-      output.WriteRawTag(34);
-      output.WriteString(SeasonName);
-    }
-    if (SeasonDesc.Length != 0) {
-      output.WriteRawTag(42);
-      output.WriteString(SeasonDesc);
     }
     if (StartsAtMs != 0UL) {
       output.WriteRawTag(48);
@@ -3606,14 +3271,6 @@ public sealed partial class SeasonStateSnapshot : pb::IMessage<SeasonStateSnapsh
       output.WriteRawTag(24);
       output.WriteUInt32(SeasonId);
     }
-    if (SeasonName.Length != 0) {
-      output.WriteRawTag(34);
-      output.WriteString(SeasonName);
-    }
-    if (SeasonDesc.Length != 0) {
-      output.WriteRawTag(42);
-      output.WriteString(SeasonDesc);
-    }
     if (StartsAtMs != 0UL) {
       output.WriteRawTag(48);
       output.WriteUInt64(StartsAtMs);
@@ -3769,12 +3426,6 @@ public sealed partial class SeasonStateSnapshot : pb::IMessage<SeasonStateSnapsh
     if (SeasonId != 0) {
       size += 1 + pb::CodedOutputStream.ComputeUInt32Size(SeasonId);
     }
-    if (SeasonName.Length != 0) {
-      size += 1 + pb::CodedOutputStream.ComputeStringSize(SeasonName);
-    }
-    if (SeasonDesc.Length != 0) {
-      size += 1 + pb::CodedOutputStream.ComputeStringSize(SeasonDesc);
-    }
     if (StartsAtMs != 0UL) {
       size += 1 + pb::CodedOutputStream.ComputeUInt64Size(StartsAtMs);
     }
@@ -3898,12 +3549,6 @@ public sealed partial class SeasonStateSnapshot : pb::IMessage<SeasonStateSnapsh
     }
     if (other.SeasonId != 0) {
       SeasonId = other.SeasonId;
-    }
-    if (other.SeasonName.Length != 0) {
-      SeasonName = other.SeasonName;
-    }
-    if (other.SeasonDesc.Length != 0) {
-      SeasonDesc = other.SeasonDesc;
     }
     if (other.StartsAtMs != 0UL) {
       StartsAtMs = other.StartsAtMs;
@@ -4040,14 +3685,6 @@ public sealed partial class SeasonStateSnapshot : pb::IMessage<SeasonStateSnapsh
         }
         case 24: {
           SeasonId = input.ReadUInt32();
-          break;
-        }
-        case 34: {
-          SeasonName = input.ReadString();
-          break;
-        }
-        case 42: {
-          SeasonDesc = input.ReadString();
           break;
         }
         case 48: {
@@ -4230,14 +3867,6 @@ public sealed partial class SeasonStateSnapshot : pb::IMessage<SeasonStateSnapsh
         }
         case 24: {
           SeasonId = input.ReadUInt32();
-          break;
-        }
-        case 34: {
-          SeasonName = input.ReadString();
-          break;
-        }
-        case 42: {
-          SeasonDesc = input.ReadString();
           break;
         }
         case 48: {

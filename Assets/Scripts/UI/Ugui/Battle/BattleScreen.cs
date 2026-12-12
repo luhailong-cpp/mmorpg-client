@@ -3284,7 +3284,7 @@ namespace MmorpgClient.UI.Ugui.Battle
                     slot.Portrait.sprite = portrait;
                     slot.Portrait.gameObject.SetActive(portrait != null);
                     slot.FallbackPlaque.gameObject.SetActive(portrait == null);
-                    slot.NameText.text = opt.PetName;
+                    slot.NameText.text = opt.DisplayName;
                     slot.NameText.color = active ? petSelectedName
                         : !canEdit ? SeasonEconomyUiArt.BattleArenaDisabled : petNormalName;
                     slot.LevelText.text = $"Lv.{opt.Level}";
@@ -4286,7 +4286,7 @@ namespace MmorpgClient.UI.Ugui.Battle
                 dot.color = ps.Ready ? chipReadyDot : chipAdjustDot;
                 string who = pid == _myId ? UiText.Get(UiTextIds.UI_BATTLE_0363) : ResolveName(pid);
                 string sealName = ResolvePrepSealName(_prepState, ps.SelectedSealId);
-                string petName = string.IsNullOrEmpty(ps.SelectedPetName) ? UiText.Get(UiTextIds.UI_BATTLE_0364) : ps.SelectedPetName;
+                string petName = string.IsNullOrEmpty(ps.SelectedPetDisplayName) ? UiText.Get(UiTextIds.UI_BATTLE_0364) : ps.SelectedPetDisplayName;
                 string stateLabel = ps.Ready ? UiText.Get(UiTextIds.UI_BATTLE_0365) : UiText.Get(UiTextIds.UI_BATTLE_0366);
 
                 var topLine = QdaoUguiFactory.CreateText("Top", chipBg.transform, padLeft + 16f, 0f, chipW - padLeft - 88f, 24f,
@@ -4690,7 +4690,7 @@ namespace MmorpgClient.UI.Ugui.Battle
                     slot.Portrait.sprite = portrait;
                     slot.Portrait.gameObject.SetActive(portrait != null);
                     slot.FallbackPlaque.gameObject.SetActive(portrait == null);
-                    slot.NameText.text = string.IsNullOrEmpty(opt.PetName) ? UiText.Format(UiTextIds.UI_BATTLE_0390,opt.PetTableId) : opt.PetName;
+                    slot.NameText.text = string.IsNullOrEmpty(opt.DisplayName) ? UiText.Format(UiTextIds.UI_BATTLE_0390,opt.PetTableId) : opt.DisplayName;
                     slot.NameText.color = selected ? selName : normName;
                     slot.StatsText.text = UiText.Format(UiTextIds.UI_BATTLE_0391,opt.Level,opt.Speed);
                     slot.StatsText.color = selected ? selStats : normStats;

@@ -4,6 +4,7 @@ using MmorpgClient.Game.PlayerFeatures;
 using MmorpgClient.Net;
 using MmorpgClient.Net.Generated;
 using NUnit.Framework;
+using MmorpgClient.Table;
 
 namespace MmorpgClient.Tests.EditMode.Battle
 {
@@ -14,6 +15,12 @@ namespace MmorpgClient.Tests.EditMode.Battle
     /// </summary>
     public sealed class EquipClientTests
     {
+        // 服务端只发配置表行 ID；测试要的展示文字写进客户端配置表，每个用例结束还原。
+        private static readonly TableRowOverlay TableText = new TableRowOverlay();
+
+        [TearDown]
+        public void RestoreTableText() => TableText.Restore();
+
         private FakeBattleTransport _net;
         private PlayerFeaturesClient _client;
         private List<string> _errors;
@@ -63,7 +70,7 @@ namespace MmorpgClient.Tests.EditMode.Battle
             var bag = new BagInfo { Layout = new BagLayoutInfo { BagType = 2, Capacity = 7 } };
             string[] names = { "武器", "帽子", "衣服", "鞋子" };
             for (uint i = 0; i < names.Length; ++i)
-                bag.Layout.EquipSlots.Add(new EquipSlotInfo { Slot = 3 + i, EquipKind = 11 + i, Name = names[i] });
+                bag.Layout.EquipSlots.Add(TableText.Describe(new EquipSlotInfo { Slot = 3 + i, EquipKind = 11 + i }, new EquipSlotTable { Id = 3 + i, Name = names[i] }));
             uint slot = 3;
             foreach (ulong id in equippedIds)
             {
@@ -876,8 +883,20 @@ namespace MmorpgClient.Tests.EditMode.Battle
         // ── EquipDisplay ────────────────────────────────────
 
         private static EquipAttrLineInfo Line(uint tier, uint seq, string name, ulong value, ulong cap = 0,
-            bool percent = false, uint attrId = 1)
-            => new EquipAttrLineInfo { AttrId = attrId, Name = name, Tier = tier, Seq = seq, Value = value, Cap = cap, Percent = percent };
+            bool percent = false, uint attrId = 0)
+        {
+            if (attrId == 0) attrId = RowIdOf(name);
+            return TableText.Describe(new EquipAttrLineInfo { AttrId = attrId, Tier = tier, Seq = seq, Value = value, Cap = cap, Percent = percent }, new EquipAttributeTable { Id = attrId, Name = name });
+        }
+
+        private static readonly Dictionary<string, uint> RowIds = new Dictionary<string, uint>();
+
+        /// <summary>名字来自表行：不同名字给不同的行 ID，同名共用一行。</summary>
+        private static uint RowIdOf(string name)
+        {
+            if (!RowIds.TryGetValue(name, out uint id)) RowIds[name] = id = 9100u + (uint)RowIds.Count;
+            return id;
+        }
 
         private static string[] Names(IEnumerable<EquipAttrLineInfo> lines) => lines.Select(line => line.Name).ToArray();
 

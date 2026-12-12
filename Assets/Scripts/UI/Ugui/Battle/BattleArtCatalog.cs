@@ -368,6 +368,10 @@ namespace MmorpgClient.UI.Ugui.Battle
                 case 114: return 6;  // 钟鼓护卫 → 绛铃
                 case 115: return 18; // 潮汐妖尊 → 绯耳灵
                 case 116: return 18; // 赶海护卫 → 绯耳灵
+                // 帮战灵脉没人驻守时出战的守卫(沧澜港 / 青岚镇 / 月汐湾)
+                case 401: return 10; // 岚铎仙
+                case 402: return 12; // 苍嶂麟
+                case 403: return 16; // 月弦师
                 // 109(策应卫·破军)、110(策应卫·鼓噪)已接入专属 Battle/Monsters/{109,110} 帧条与头像，不再借用宝宝视觉
                 default: return 0;
             }
@@ -404,6 +408,9 @@ namespace MmorpgClient.UI.Ugui.Battle
                 case 114: return UiText.Get(UiTextIds.UI_BATTLE_0481);
                 case 115: return UiText.Get(UiTextIds.GAME_TRIALJOURNAL_0019);
                 case 116: return UiText.Get(UiTextIds.UI_BATTLE_0482);
+                case 401:
+                case 402:
+                case 403: return UiText.Get(UiTextIds.GAME_GUILD_0319);
                 default: return null;
             }
         }
@@ -795,7 +802,7 @@ namespace MmorpgClient.UI.Ugui.Battle
             }
             catch (Exception e)
             {
-                Debug.LogWarning($"[BattleArtCatalog] 读取 {resourcePath} 失败:{e.Message}");
+                Debug.LogWarning($"[BattleArtCatalog] Failed to load {resourcePath}: {e.Message}");
                 sprite = null;
             }
             s_sprites[resourcePath] = sprite;
@@ -912,7 +919,7 @@ namespace MmorpgClient.UI.Ugui.Battle
                 }
                 catch (Exception e)
                 {
-                    Debug.LogWarning($"[BattleArtCatalog] 闪白材质不可用:{e.Message}");
+                    Debug.LogWarning($"[BattleArtCatalog] Flash material unavailable: {e.Message}");
                     s_flashMaterial = null;
                 }
                 return s_flashMaterial;
@@ -1105,7 +1112,7 @@ namespace MmorpgClient.UI.Ugui.Battle
             }
             catch (Exception e)
             {
-                Debug.LogWarning($"[BattleArtCatalog] 可见范围测量失败 {sprite.name}:{e.Message}");
+                Debug.LogWarning($"[BattleArtCatalog] Failed to measure visible bounds of {sprite.name}: {e.Message}");
             }
             finally
             {
@@ -1131,7 +1138,7 @@ namespace MmorpgClient.UI.Ugui.Battle
                 (ReferenceEquals(cached, null) || cached != null)) return cached;
             Texture2D tex = null;
             try { tex = Resources.Load<Texture2D>(resourcePath); }
-            catch (Exception e) { Debug.LogWarning($"[BattleArtCatalog] 读取 {resourcePath} 失败:{e.Message}"); }
+            catch (Exception e) { Debug.LogWarning($"[BattleArtCatalog] Failed to load {resourcePath}: {e.Message}"); }
             if (tex != null) s_loadedAssets.Add(tex);
             s_textures[resourcePath] = tex;
             return tex;
@@ -1302,7 +1309,7 @@ namespace MmorpgClient.UI.Ugui.Battle
             }
             catch (Exception e)
             {
-                Debug.LogWarning($"[BattleArtCatalog] skill_presentation.json 解析失败:{e.Message}");
+                Debug.LogWarning($"[BattleArtCatalog] Failed to parse skill_presentation.json: {e.Message}");
             }
         }
 
@@ -1316,7 +1323,7 @@ namespace MmorpgClient.UI.Ugui.Battle
             }
             catch (Exception e)
             {
-                Debug.LogWarning($"[BattleArtCatalog] {resourcePath} 解析失败:{e.Message}");
+                Debug.LogWarning($"[BattleArtCatalog] Failed to parse {resourcePath}: {e.Message}");
                 return null;
             }
         }

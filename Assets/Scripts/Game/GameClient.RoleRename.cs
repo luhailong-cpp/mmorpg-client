@@ -96,6 +96,7 @@ namespace MmorpgClient.Game
                     // 已受理:不强行改写 _roleRenameInFlight = true,防止极快回环时推先于应答清掉标志后再被覆写。
                     string pendingMsg = UiText.Get(UiTextIds.ROLE_RENAME_SUBMITTED);
                     onImmediateOutcome?.Invoke(true, pendingMsg);
+                    Log("[rename] submitted; waiting for the result");
                     Status(pendingMsg);
                 });
             return true;

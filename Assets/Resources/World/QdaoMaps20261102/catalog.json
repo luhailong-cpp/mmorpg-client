@@ -46,28 +46,6 @@
       ]
     },
     {
-      "key": "island",
-      "sceneId": 2,
-      "name": "八景岛",
-      "revision": "bajing-continuous-20261127-v001",
-      "clientOnly": false,
-      "defaultAppearance": "spring",
-      "appearances": [
-        {
-          "id": "spring",
-          "resourceRoot": "World/QdaoMaps20261102/island/bajing-continuous-20261127-v001/spring/85c5e282256b4e6b501102d84e20df366899defc1c4ca7e709fe2f6333544fed/",
-          "layoutSha256": "85c5e282256b4e6b501102d84e20df366899defc1c4ca7e709fe2f6333544fed",
-          "artStatus": "formal_art_delivery"
-        },
-        {
-          "id": "mid-autumn",
-          "resourceRoot": "World/QdaoMaps20261102/island/bajing-continuous-20261127-v001/mid-autumn/da3aa81a783487480b6f91d6b6d422d25fb7bb692678984a0261196e68be3de2/",
-          "layoutSha256": "da3aa81a783487480b6f91d6b6d422d25fb7bb692678984a0261196e68be3de2",
-          "artStatus": "formal_art_delivery"
-        }
-      ]
-    },
-    {
       "key": "waterwheel-courtyard",
       "sceneId": 20000,
       "name": "水车庭院",

@@ -252,7 +252,7 @@ namespace MmorpgClient.UI.Ugui.Pet
         private void BusyChanged(bool busy) { if (_client?.HasList != true) ApplyList(null); else RefreshFields(); }
         private void Error(string message) { _message = message; RefreshFields(); }
         private void SkillsChanged() { if (_page == PetCultivationPage.Skills) Render(); }
-        private SkillBookContext Context => Selected == null ? null : SkillBookContext.Pet(Selected.PetId, Selected.Name);
+        private SkillBookContext Context => Selected == null ? null : SkillBookContext.Pet(Selected.PetId, Selected.DisplayName);
         private SkillBookViewState SkillState => Context?.Matches(_skills?.State?.Context) == true ? _skills.State : null;
         private void RefreshSkills() { if (Context != null) _skills?.Refresh(Context); else Render(); }
         private void SelectPage(PetCultivationPage page)
@@ -426,7 +426,7 @@ namespace MmorpgClient.UI.Ugui.Pet
                 portrait.preserveAspect = true;
                 Art("PetPortraitRing" + i, parent, 40f, 9f, 92f, 92f,
                     string.IsNullOrEmpty(pet.CultivationArtKey) ? "portrait_frame" : "ring-" + pet.CultivationArtKey).preserveAspect = true;
-                Label("PetName" + i, parent, 146f, 13f, width - 252f, 42f, pet.Name, 29f,
+                Label("PetName" + i, parent, 146f, 13f, width - 252f, 42f, pet.DisplayName, 29f,
                     selected ? Green : RichInk, role: QdaoUiTypographyRole.Heading);
                 Label("PetLevel" + i, parent, 146f, 60f, width - 258f, 32f,
                     UiText.Format(UiTextIds.UI_PET_0058,pet.Level,(string.IsNullOrEmpty(pet.CultivationTierName) ? "—" : pet.CultivationTierName)), 20f,
@@ -461,7 +461,7 @@ namespace MmorpgClient.UI.Ugui.Pet
                 // 单宠模式（高 344px）：复刻帮会原图左侧「大圆头像 + 名称/灵阶牌 + 3行紧实属性 + 底部灵阶印记」结构
                 CreateCircularMedallion(card, "PetSummaryPortrait", 22f, 18f, 120f, Portrait(pet),
                     string.IsNullOrEmpty(pet.CultivationArtKey) ? "portrait_frame" : "ring-" + pet.CultivationArtKey);
-                Label("PetTierSummaryTitle", card, 158f, 22f, width - 178f, 40f, pet.Name, 31f, Green, role: QdaoUiTypographyRole.Heading);
+                Label("PetTierSummaryTitle", card, 158f, 22f, width - 178f, 40f, pet.DisplayName, 31f, Green, role: QdaoUiTypographyRole.Heading);
                 var pill = Art("PetTierSummaryPill", card, 158f, 68f, 138f, 34f, "stat_field").rectTransform;
                 Label("PetTierSummaryPillText", pill, 6f, 0f, 126f, 34f, tierName + UiText.Get(UiTextIds.UI_PET_0068), 19f, RichInk, TextAlignmentOptions.Center, role: QdaoUiTypographyRole.Heading);
                 Label("PetTierSummaryMeta", card, 158f, 108f, width - 178f, 28f,
@@ -483,7 +483,7 @@ namespace MmorpgClient.UI.Ugui.Pet
                 // 双宠模式（高 232px）：中号头像 + 核心摘要 + 灵阶印记
                 CreateCircularMedallion(card, "PetSummaryPortrait", 20f, 14f, 88f, Portrait(pet),
                     string.IsNullOrEmpty(pet.CultivationArtKey) ? "portrait_frame" : "ring-" + pet.CultivationArtKey);
-                Label("PetTierSummaryTitle", card, 122f, 16f, width - 142f, 34f, UiText.Format(UiTextIds.UI_PET_0076,pet.Name,tierName), 25f, Green, role: QdaoUiTypographyRole.Heading);
+                Label("PetTierSummaryTitle", card, 122f, 16f, width - 142f, 34f, UiText.Format(UiTextIds.UI_PET_0076,pet.DisplayName,tierName), 25f, Green, role: QdaoUiTypographyRole.Heading);
                 Label("PetTierSummaryMeta", card, 122f, 54f, width - 142f, 26f, UiText.Format(UiTextIds.UI_PET_0077,pet.Level,growthText), 19f, Ink);
                 Label("PetTierSummaryBudgetLine", card, 122f, 82f, width - 142f, 26f, UiText.Format(UiTextIds.UI_PET_0078,budgetText), 18f, Muted);
                 GuildUiArt.Line(card, "PetSummaryBottomRule", 20f, 120f, width - 40f);
@@ -495,7 +495,7 @@ namespace MmorpgClient.UI.Ugui.Pet
             // 多宠或空列表模式（高 120px）：紧凑宣纸灵阶卡 + 清晰玉印字标
             BuildTierSealDisc(card, "PetTierSummaryBadge", 18f, 22f, 76f, artKey, tierGlyph, 31f);
             Label("PetTierSummaryTitle", card, 108f, 18f, width - 126f, 32f,
-                pet == null ? UiText.Get(UiTextIds.UI_PET_0079) : UiText.Format(UiTextIds.UI_PET_0076,pet.Name,tierName), 23f, Green, role: QdaoUiTypographyRole.Heading);
+                pet == null ? UiText.Get(UiTextIds.UI_PET_0079) : UiText.Format(UiTextIds.UI_PET_0076,pet.DisplayName,tierName), 23f, Green, role: QdaoUiTypographyRole.Heading);
             string compactMeta = pet == null
                 ? UiText.Get(UiTextIds.UI_PET_0080)
                 : UiText.Format(UiTextIds.UI_PET_0082,pet.Level,growthText,(EntryState != null ? EntryState.TotalPoints + UiText.Get(UiTextIds.UI_PET_0081) : "—"));
@@ -688,7 +688,7 @@ namespace MmorpgClient.UI.Ugui.Pet
         private void BuildAttributes(float x, float width)
         {
             var pet = Selected;
-            Label("PetOverviewTitle", _body, x + 16f, 172f, 260f, 40f, pet?.Name ?? UiText.Get(UiTextIds.UI_PET_0114), 32f, Green, role: QdaoUiTypographyRole.Heading);
+            Label("PetOverviewTitle", _body, x + 16f, 172f, 260f, 40f, pet?.DisplayName ?? UiText.Get(UiTextIds.UI_PET_0114), 32f, Green, role: QdaoUiTypographyRole.Heading);
             GuildUiArt.Line(_body, "PetOverviewHeadingRule", x + 206f, 192f, width - 212f);
             var d = pet?.Derived;
             string[] names = { UiText.Get(UiTextIds.UI_ATTRIBUTE_0096), UiText.Get(UiTextIds.UI_ATTRIBUTE_0097), UiText.Get(UiTextIds.UI_ATTRIBUTE_0098), UiText.Get(UiTextIds.UI_ATTRIBUTE_0099), UiText.Get(UiTextIds.UI_ATTRIBUTE_0100), UiText.Get(UiTextIds.UI_ATTRIBUTE_0101) };

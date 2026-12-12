@@ -4,6 +4,7 @@ using Google.Protobuf;
 using MmorpgClient.Game.Battle;
 using MmorpgClient.Game.Skills;
 using MmorpgClient.Net;
+using MmorpgClient.Table;
 using MmorpgClient.UI.Ugui.Skills;
 using NUnit.Framework;
 
@@ -15,6 +16,12 @@ namespace MmorpgClient.Tests.EditMode.Skills
     /// </summary>
     public sealed class SkillBookClientTests
     {
+        // 服务端只发配置表行 ID；测试要的展示文字写进客户端配置表，每个用例结束还原。
+        private static readonly TableRowOverlay TableText = new TableRowOverlay();
+
+        [TearDown]
+        public void RestoreTableText() => TableText.Restore();
+
         private SkillFakeTransport _net;
         private object _connection;
         private SkillBookClient _client;
@@ -33,13 +40,12 @@ namespace MmorpgClient.Tests.EditMode.Skills
 
         private static SkillCatalogEntry Row(uint id, uint rank, uint limit, ulong cost, uint blockTip = 0,
             bool passive = false, uint team = 1)
-            => new SkillCatalogEntry
+            => TableText.Describe(new SkillCatalogEntry
             {
-                SkillTableId = id, Name = "技能" + id, Description = "说明", IconKey = "UI/Skills/" + id, ClassId = 1,
-                Category = passive ? "被动" : "主动", Passive = passive, TargetTeam = team, MaxTargets = 1,
+                SkillTableId = id, IconKey = "UI/Skills/" + id, ClassId = 1, Passive = passive, TargetTeam = team, MaxTargets = 1,
                 UnlockLevel = 1, MaxRank = 10, Rank = rank, RankLimit = limit, ManaPercent = 0.03,
                 CooldownRounds = 0, NextRankCost = cost, UpgradeBlockTipId = blockTip,
-            };
+            }, new SkillTable { Id = id, Name = "技能" + id, Description = "说明" });
 
         private static ListSkillsResponse Book(ulong balance, params SkillCatalogEntry[] rows)
         {

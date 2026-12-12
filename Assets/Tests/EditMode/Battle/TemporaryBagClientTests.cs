@@ -3,6 +3,7 @@ using System.Linq;
 using MmorpgClient.Game.PlayerFeatures;
 using MmorpgClient.Net;
 using MmorpgClient.Net.Generated;
+using MmorpgClient.Table;
 using MmorpgClient.UI.Ugui.Gameplay;
 using NUnit.Framework;
 
@@ -15,6 +16,12 @@ namespace MmorpgClient.Tests.EditMode.Battle
     /// </summary>
     public sealed class TemporaryBagClientTests
     {
+        // 服务端只发配置表行 ID；测试要的展示文字写进客户端配置表，每个用例结束还原。
+        private static readonly TableRowOverlay TableText = new TableRowOverlay();
+
+        [TearDown]
+        public void RestoreTableText() => TableText.Restore();
+
         private const ulong Potion = 3001;  // 临时格里的一堆丹药
         private const ulong Blade = 3002;   // 临时格里的一把 +3 装备
 
@@ -62,10 +69,10 @@ namespace MmorpgClient.Tests.EditMode.Battle
                 .Select(call => ((GetBagRequest)call.Request).BagType).ToArray();
 
         private static BagItemInfo Stack(ulong id, uint count)
-            => new BagItemInfo { ItemId = id, ConfigId = 2001, Count = count, MaxStack = 99, Name = "回春丹" };
+            => TableText.Describe(new BagItemInfo { ItemId = id, ConfigId = 2001, Count = count, MaxStack = 99 }, new ItemTable { Id = 2001, Name = "回春丹" });
 
         private static BagItemInfo Equip(ulong id, uint level)
-            => new BagItemInfo { ItemId = id, ConfigId = 1101, Count = 1, MaxStack = 1, EquipKind = 11, Name = "青铜剑", EnhanceLevel = level };
+            => TableText.Describe(new BagItemInfo { ItemId = id, ConfigId = 1101, Count = 1, MaxStack = 1, EquipKind = 11, EnhanceLevel = level }, new ItemTable { Id = 1101, Name = "青铜剑" });
 
         /// <summary>一个包:每件一格,格位从 0 起。</summary>
         private static BagInfo Bag(uint bagType, uint capacity, params BagItemInfo[] items)

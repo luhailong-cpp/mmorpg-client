@@ -23,7 +23,7 @@ namespace MmorpgClient.Game.TrialJournal
         public uint Difficulty { get; }
         public string VariantKey { get; }
         public string DisplayHint { get; }
-        /// <summary>卷四三境明雷绑定的野外地图场景配置 ID（2=八景岛 / 4=青岚镇 / 3=月汐湾；其余为 0）。</summary>
+        /// <summary>卷四三境明雷绑定的野外地图场景配置 ID（6=沧澜港 / 4=青岚镇 / 3=月汐湾；其余为 0）。</summary>
         public uint RequiredSceneConfigId { get; }
 
         public bool IsValid => Kind != TrialJumpKind.None && DungeonConfigId != 0;
@@ -137,7 +137,7 @@ namespace MmorpgClient.Game.TrialJournal
         {
             switch (sceneConfigId)
             {
-                case 2u:
+                case 6u:
                     entryId = 401u; dungeonConfigId = 113u; bossTitle = UiText.Get(UiTextIds.GAME_TRIALJOURNAL_0017); return true;
                 case 4u:
                     entryId = 402u; dungeonConfigId = 114u; bossTitle = UiText.Get(UiTextIds.GAME_TRIALJOURNAL_0018); return true;
@@ -150,7 +150,7 @@ namespace MmorpgClient.Game.TrialJournal
 
         public static string WildSceneName(uint sceneConfigId) => sceneConfigId switch
         {
-            2u => UiText.Get(UiTextIds.GAME_GUILD_0251),
+            6u => UiText.Get(UiTextIds.GAME_GUILD_0251),
             3u => UiText.Get(UiTextIds.GAME_GUILD_0252),
             4u => UiText.Get(UiTextIds.GAME_GUILD_0253),
             _ => UiText.Format(UiTextIds.GAME_TRIALJOURNAL_0020,sceneConfigId),
@@ -486,7 +486,7 @@ namespace MmorpgClient.Game.TrialJournal
                     target = new TrialJumpTarget(TrialJumpKind.BossTrial, 109u, 1u, "rescue", UiText.Get(UiTextIds.GAME_TRIALJOURNAL_0062));
                     return true;
                 case "boss_trial:wild:wind":
-                    target = new TrialJumpTarget(TrialJumpKind.BossTrial, 113u, 1u, "wild_wind", UiText.Get(UiTextIds.GAME_TRIALJOURNAL_0065), 2u);
+                    target = new TrialJumpTarget(TrialJumpKind.BossTrial, 113u, 1u, "wild_wind", UiText.Get(UiTextIds.GAME_TRIALJOURNAL_0065), 6u);
                     return true;
                 case "boss_trial:wild:bell":
                     target = new TrialJumpTarget(TrialJumpKind.BossTrial, 114u, 1u, "wild_bell", UiText.Get(UiTextIds.GAME_TRIALJOURNAL_0066), 4u);

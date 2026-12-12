@@ -76,7 +76,6 @@ namespace MmorpgClient.Tests.EditMode.Tournament
                 {
                     SeasonId = 1,
                     SeasonKey = "t1",
-                    SeasonName = "第一赛季·群仙问道赛",
                     Stage = TournamentStage.Registration,
                     Enabled = true,
                     BattleTeamSize = 3,
@@ -459,7 +458,6 @@ namespace MmorpgClient.Tests.EditMode.Tournament
             hiResp.Highlights.Add(new TournamentHighlightEntry
             {
                 Tag = TournamentHighlightTag.Final,
-                TagLabel = "总决赛巅峰局",
                 Match = new TournamentMatchView { MatchId = 7200UL, BestOf = 3u, WinsA = 2u, WinsB = 1u, MvpScore = 950u },
             });
             _net.Calls[3].Reply(hiResp);

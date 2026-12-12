@@ -7,11 +7,18 @@ using MmorpgClient.Game.PlayerFeatures;
 using MmorpgClient.Net;
 using MmorpgClient.Net.Generated;
 using NUnit.Framework;
+using MmorpgClient.Table;
 
 namespace MmorpgClient.Tests.EditMode.Battle
 {
     public sealed class EquipmentMaterialRewardClientTests
     {
+        // 服务端只发配置表行 ID；测试要的展示文字写进客户端配置表，每个用例结束还原。
+        private static readonly TableRowOverlay TableText = new TableRowOverlay();
+
+        [TearDown]
+        public void RestoreTableText() => TableText.Restore();
+
         private const ulong Player = 8107;
         private string _directory;
         private DurableRequestFileStore _store, _craftStore, _activityStore;
@@ -61,8 +68,8 @@ namespace MmorpgClient.Tests.EditMode.Battle
             Available = true, CanClaim = balance != 0, Revision = revision, AvailableUnits = balance,
             BatchUnits = (uint)Math.Min(20UL, balance), EarnedToday = 20, DailyLimit = 20,
             DayStartsAtMs = 1000, NextResetAtMs = 86401000,
-            CraftingMaterial = new EquipmentCraftMaterial { ConfigId = 3001, Name = "打造材料", Owned = 5 },
-            EnhancementStone = new EquipmentCraftMaterial { ConfigId = 3002, Name = "百炼石", Owned = 6 },
+            CraftingMaterial = TableText.Describe(new EquipmentCraftMaterial { ConfigId = 3001, Owned = 5 }, new ItemTable { Id = 3001, Name = "打造材料" }),
+            EnhancementStone = TableText.Describe(new EquipmentCraftMaterial { ConfigId = 3002, Owned = 6 }, new ItemTable { Id = 3002, Name = "百炼石" }),
         };
         private static BagInfo Bag(uint type = 0, uint count = 15)
         {
@@ -452,7 +459,7 @@ namespace MmorpgClient.Tests.EditMode.Battle
             // 阶段二（WeeklyPhaseActive=true 且带 RefineTalisman）允许 1:19 分配（0 + 1 + 19）并正确落盘/恢复
             var s2 = Snapshot(revision: 12, balance: 20);
             s2.WeeklyPhaseActive = true;
-            s2.RefineTalisman = new EquipmentCraftMaterial { ConfigId = 3421, Name = "天工淬灵符", Owned = 0 };
+            s2.RefineTalisman = TableText.Describe(new EquipmentCraftMaterial { ConfigId = 3421, Owned = 0 }, new ItemTable { Id = 3421, Name = "天工淬灵符" });
             Load(s2);
             _client.ClaimEquipmentMaterialReward(0, 1, 19);
             Assert.That(Claims.Count, Is.EqualTo(1));

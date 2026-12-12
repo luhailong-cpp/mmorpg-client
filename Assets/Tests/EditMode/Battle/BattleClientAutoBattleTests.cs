@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using MmorpgClient.Game.Battle;
 using MmorpgClient.Net;
 using NUnit.Framework;
+using MmorpgClient.Table;
 
 namespace MmorpgClient.Tests.EditMode.Battle
 {
@@ -13,6 +14,12 @@ namespace MmorpgClient.Tests.EditMode.Battle
     /// </summary>
     public sealed class BattleClientAutoBattleTests
     {
+        // 服务端只发配置表行 ID；测试要的展示文字写进客户端配置表，每个用例结束还原。
+        private static readonly TableRowOverlay TableText = new TableRowOverlay();
+
+        [TearDown]
+        public void RestoreTableText() => TableText.Restore();
+
         private const ulong MyId = 1001;
         private const ulong EnemyId = 2002;
         private const ulong TheBattleId = 7700;
@@ -539,8 +546,8 @@ namespace MmorpgClient.Tests.EditMode.Battle
                 DeadlineMs = 999999999UL,
                 DurationSeconds = 15u,
             };
-            prep.SelfAvailableSeals.Add(new BattlePrepSealOption { SealId = 101u, EffectId = 1u, Name = "破阵锐印" });
-            prep.SelfAvailableSeals.Add(new BattlePrepSealOption { SealId = 103u, EffectId = 6u, Name = "固阵守印" });
+            prep.SelfAvailableSeals.Add(TableText.Describe(new BattlePrepSealOption { SealId = 101u, EffectId = 1u }, new SeasonSealTable { Id = 101u, Name = "破阵锐印" }));
+            prep.SelfAvailableSeals.Add(TableText.Describe(new BattlePrepSealOption { SealId = 103u, EffectId = 6u }, new SeasonSealTable { Id = 103u, Name = "固阵守印" }));
             prep.SelfAvailablePets.Add(new BattlePrepPetOption { PetId = 5001UL, PetTableId = 6u, PetName = "绛铃", Level = 30u });
             prep.SelfAvailablePets.Add(new BattlePrepPetOption { PetId = 5002UL, PetTableId = 12u, PetName = "苍嶂麟", Level = 30u });
             prep.TeamStates.Add(new BattlePrepPlayerState

@@ -4,9 +4,13 @@ using System.Globalization;
 using Guildpb;
 using MmorpgClient.Net.Generated;
 using MmorpgClient.Localization;
+using MmorpgClient.Table;
 
 namespace MmorpgClient.Game.Guild
 {
+    // 本文件各快照里的人名、帮名属性都可以直接显示：服务端查不到名字时发空串，属性在读取时按编号补当前语种的占位
+    // （服务端仓库 docs/design/localization-ui-text-system.md 第八节），界面不用再判空。
+
     /// <summary>帮会全天帮战 V2 不可变快照与文案格式化（纯 C#，不依赖 UnityEngine，WebGL2/IL2CPP 安全）。</summary>
     public sealed class GuildWarStanceSnapshot
     {
@@ -41,39 +45,40 @@ namespace MmorpgClient.Game.Guild
 
     public sealed class GuildWarBannerHonorSnapshot
     {
+        private readonly IReadOnlyList<ulong> _weeklyMvpPlayerIds = Array.Empty<ulong>();
+        private readonly IReadOnlyList<string> _weeklyMvpNames = Array.Empty<string>();
+        private readonly IReadOnlyList<ulong> _firstWinPlayerIds = Array.Empty<ulong>();
+        private readonly IReadOnlyList<string> _firstWinNames = Array.Empty<string>();
+        private readonly IReadOnlyList<string> _rivalGuildNames = Array.Empty<string>();
+
         public uint OccupiedLeylineId { get; }
-        public IReadOnlyList<string> WeeklyMvps { get; }
-        public IReadOnlyList<string> FirstWinNames { get; }
+        public IReadOnlyList<string> WeeklyMvps => GuildWarText.ResolveNames(_weeklyMvpPlayerIds, _weeklyMvpNames, GuildClient.DisplayName);
+        public IReadOnlyList<string> FirstWinNames => GuildWarText.ResolveNames(_firstWinPlayerIds, _firstWinNames, GuildClient.DisplayName);
         public ulong FirstWinAtMs { get; }
-        public IReadOnlyList<ulong> RivalGuildIds { get; }
-        public IReadOnlyList<string> RivalGuildNames { get; }
+        public IReadOnlyList<ulong> RivalGuildIds { get; } = Array.Empty<ulong>();
+        public IReadOnlyList<string> RivalGuildNames => GuildWarText.ResolveNames(RivalGuildIds, _rivalGuildNames, GuildWarText.GuildName);
 
         public GuildWarBannerHonorSnapshot(GuildWarBannerHonorView src)
         {
-            if (src == null)
-            {
-                WeeklyMvps = Array.Empty<string>();
-                FirstWinNames = Array.Empty<string>();
-                RivalGuildIds = Array.Empty<ulong>();
-                RivalGuildNames = Array.Empty<string>();
-                return;
-            }
+            if (src == null) return;
             OccupiedLeylineId = src.OccupiedLeylineId;
-            WeeklyMvps = new List<string>(src.WeeklyMvps).AsReadOnly();
-            FirstWinNames = new List<string>(src.FirstWinNames).AsReadOnly();
+            _weeklyMvpPlayerIds = new List<ulong>(src.WeeklyMvpPlayerIds);
+            _weeklyMvpNames = new List<string>(src.WeeklyMvps);
+            _firstWinPlayerIds = new List<ulong>(src.FirstWinPlayerIds);
+            _firstWinNames = new List<string>(src.FirstWinNames);
             FirstWinAtMs = src.FirstWinAtMs;
             RivalGuildIds = new List<ulong>(src.RivalGuildIds).AsReadOnly();
-            RivalGuildNames = new List<string>(src.RivalGuildNames).AsReadOnly();
+            _rivalGuildNames = new List<string>(src.RivalGuildNames);
         }
     }
 
     public sealed class GuildWarLeylineSnapshot
     {
+        private readonly string _ownerGuildName;
         public uint LeylineId { get; }
-        public string Name { get; }
         public uint SceneConfigId { get; }
         public ulong OwnerGuildId { get; }
-        public string OwnerGuildName { get; }
+        public string OwnerGuildName => GuildWarText.GuildName(OwnerGuildId, _ownerGuildName);
         public uint BannerHp { get; }
         public uint BannerMaxHp { get; }
         public ulong ShieldUntilMs { get; }
@@ -90,12 +95,11 @@ namespace MmorpgClient.Game.Guild
 
         public GuildWarLeylineSnapshot(GuildWarLeylineView src)
         {
-            if (src == null) { Name = string.Empty; OwnerGuildName = string.Empty; return; }
+            if (src == null) return;
             LeylineId = src.LeylineId;
-            Name = src.Name ?? string.Empty;
             SceneConfigId = src.SceneConfigId;
             OwnerGuildId = src.OwnerGuildId;
-            OwnerGuildName = src.OwnerGuildName ?? string.Empty;
+            _ownerGuildName = src.OwnerGuildName;
             BannerHp = src.BannerHp;
             BannerMaxHp = src.BannerMaxHp;
             ShieldUntilMs = src.ShieldUntilMs;
@@ -116,19 +120,17 @@ namespace MmorpgClient.Game.Guild
         public ulong GuildMerit { get; }
         public bool Claimed { get; }
         public bool Claimable { get; }
-        public string RewardPreview { get; }
         public ulong RewardSilver { get; }
         public ulong RewardContribution { get; }
 
         public GuildWarMilestoneSnapshot(GuildWarMilestoneView src)
         {
-            if (src == null) { RewardPreview = string.Empty; return; }
+            if (src == null) return;
             MilestoneId = src.MilestoneId;
             RequiredMerit = src.RequiredMerit;
             GuildMerit = src.GuildMerit;
             Claimed = src.Claimed;
             Claimable = src.Claimable;
-            RewardPreview = src.RewardPreview ?? string.Empty;
             RewardSilver = src.RewardSilver;
             RewardContribution = src.RewardContribution;
         }
@@ -157,10 +159,12 @@ namespace MmorpgClient.Game.Guild
 
     public sealed class GuildWarStreakBountySnapshot
     {
+        private readonly string _playerName;
+        private readonly string _guildName;
         public ulong PlayerId { get; }
-        public string PlayerName { get; }
+        public string PlayerName => GuildClient.DisplayName(PlayerId, _playerName);
         public ulong GuildId { get; }
-        public string GuildName { get; }
+        public string GuildName => GuildWarText.GuildName(GuildId, _guildName);
         public uint Streak { get; }
         public ulong BonusContribution { get; }
         public ulong BonusSilver { get; }
@@ -169,11 +173,11 @@ namespace MmorpgClient.Game.Guild
 
         public GuildWarStreakBountySnapshot(GuildWarStreakBountyView src)
         {
-            if (src == null) { PlayerName = string.Empty; GuildName = string.Empty; return; }
+            if (src == null) return;
             PlayerId = src.PlayerId;
-            PlayerName = src.PlayerName ?? string.Empty;
+            _playerName = src.PlayerName;
             GuildId = src.GuildId;
-            GuildName = src.GuildName ?? string.Empty;
+            _guildName = src.GuildName;
             Streak = src.Streak;
             BonusContribution = src.BonusContribution;
             BonusSilver = src.BonusSilver;
@@ -184,12 +188,12 @@ namespace MmorpgClient.Game.Guild
 
     public sealed class GuildWarLiveTargetSnapshot
     {
+        private readonly string _playerName;
+        private readonly string _guildName;
         public ulong PlayerId { get; }
-        public string PlayerName { get; }
+        public string PlayerName => GuildClient.DisplayName(PlayerId, _playerName);
         public ulong GuildId { get; }
-        public string GuildName { get; }
-        public uint Level { get; }
-        public string PetName { get; }
+        public string GuildName => GuildWarText.GuildName(GuildId, _guildName);
         public uint PartySize { get; }
         public uint Streak { get; }
         public bool InBattle { get; }
@@ -200,13 +204,11 @@ namespace MmorpgClient.Game.Guild
 
         public GuildWarLiveTargetSnapshot(GuildWarLiveTargetView src)
         {
-            if (src == null) { PlayerName = string.Empty; GuildName = string.Empty; PetName = string.Empty; return; }
+            if (src == null) return;
             PlayerId = src.PlayerId;
-            PlayerName = src.PlayerName ?? string.Empty;
+            _playerName = src.PlayerName;
             GuildId = src.GuildId;
-            GuildName = src.GuildName ?? string.Empty;
-            Level = src.Level;
-            PetName = src.PetName ?? string.Empty;
+            _guildName = src.GuildName;
             PartySize = src.PartySize;
             Streak = src.Streak;
             InBattle = src.InBattle;
@@ -219,24 +221,29 @@ namespace MmorpgClient.Game.Guild
 
     public sealed class GuildWarGarrisonSlotSnapshot
     {
+        private readonly string _playerName;
+        private readonly string _petName;
         public uint SlotIndex { get; }
         public ulong PlayerId { get; }
-        public string PlayerName { get; }
+        public string PlayerName => GuildClient.DisplayName(PlayerId, _playerName);
         public uint Level { get; }
         public string AppearanceId { get; }
-        public string PetName { get; }
+        /// <summary>出战宠：玩家起的名，没起过用种类名，没带宠显示“无”。</summary>
+        public string PetName => !string.IsNullOrEmpty(_petName)
+            ? _petName
+            : PetTableManager.Instance.FindById(PetTableId)?.Name ?? UiText.Get(UiTextIds.GAME_BATTLE_0175);
         public uint PetTableId { get; }
         public ulong UpdatedMs { get; }
 
         public GuildWarGarrisonSlotSnapshot(GuildWarGarrisonSlotView src)
         {
-            if (src == null) { PlayerName = string.Empty; AppearanceId = string.Empty; PetName = string.Empty; return; }
+            if (src == null) { AppearanceId = string.Empty; return; }
             SlotIndex = src.SlotIndex;
             PlayerId = src.PlayerId;
-            PlayerName = src.PlayerName ?? string.Empty;
+            _playerName = src.PlayerName;
             Level = src.Level;
             AppearanceId = src.AppearanceId ?? string.Empty;
-            PetName = src.PetName ?? string.Empty;
+            _petName = src.PetName;
             PetTableId = src.PetTableId;
             UpdatedMs = src.UpdatedMs;
         }
@@ -244,11 +251,18 @@ namespace MmorpgClient.Game.Guild
 
     public sealed class GuildWarEnemySnapshot
     {
+        private readonly string _playerName;
+        private readonly string _guildName;
+        private readonly string _victimName;
         public ulong PlayerId { get; }
-        public string PlayerName { get; }
+        public string PlayerName => GuildClient.DisplayName(PlayerId, _playerName);
         public ulong GuildId { get; }
-        public string GuildName { get; }
-        public string VictimName { get; }
+        public string GuildName => GuildWarText.GuildName(GuildId, _guildName);
+        public ulong VictimPlayerId { get; }
+        /// <summary>本帮被击败的人；编号 0 = 这一场是灵脉守卫替本帮守旗，没有玩家出场。</summary>
+        public string VictimName => VictimPlayerId == 0
+            ? UiText.Get(UiTextIds.GAME_GUILD_0319)
+            : GuildClient.DisplayName(VictimPlayerId, _victimName);
         public GuildWarBattleKind BattleKind { get; }
         public ulong OccurredAtMs { get; }
         public bool CanPostBounty { get; }
@@ -256,12 +270,13 @@ namespace MmorpgClient.Game.Guild
 
         public GuildWarEnemySnapshot(GuildWarEnemyView src)
         {
-            if (src == null) { PlayerName = string.Empty; GuildName = string.Empty; VictimName = string.Empty; return; }
+            if (src == null) return;
             PlayerId = src.PlayerId;
-            PlayerName = src.PlayerName ?? string.Empty;
+            _playerName = src.PlayerName;
             GuildId = src.GuildId;
-            GuildName = src.GuildName ?? string.Empty;
-            VictimName = src.VictimName ?? string.Empty;
+            _guildName = src.GuildName;
+            VictimPlayerId = src.VictimPlayerId;
+            _victimName = src.VictimName;
             BattleKind = src.BattleKind;
             OccurredAtMs = src.OccurredAtMs;
             CanPostBounty = src.CanPostBounty;
@@ -271,13 +286,16 @@ namespace MmorpgClient.Game.Guild
 
     public sealed class GuildWarBountySnapshot
     {
+        private readonly string _targetName;
+        private readonly string _targetGuildName;
+        private readonly string _issuerGuildName;
         public ulong BountyId { get; }
         public ulong TargetPlayerId { get; }
-        public string TargetName { get; }
+        public string TargetName => GuildClient.DisplayName(TargetPlayerId, _targetName);
         public ulong TargetGuildId { get; }
-        public string TargetGuildName { get; }
+        public string TargetGuildName => GuildWarText.GuildName(TargetGuildId, _targetGuildName);
         public ulong IssuerGuildId { get; }
-        public string IssuerGuildName { get; }
+        public string IssuerGuildName => GuildWarText.GuildName(IssuerGuildId, _issuerGuildName);
         public GuildWarBountyTier Tier { get; }
         public ulong RewardSilver { get; }
         public bool PublicBoard { get; }
@@ -295,14 +313,14 @@ namespace MmorpgClient.Game.Guild
 
         public GuildWarBountySnapshot(GuildWarBountyView src, ulong lastSceneId = 0)
         {
-            if (src == null) { TargetName = string.Empty; TargetGuildName = string.Empty; IssuerGuildName = string.Empty; return; }
+            if (src == null) return;
             BountyId = src.BountyId;
             TargetPlayerId = src.TargetPlayerId;
-            TargetName = src.TargetName ?? string.Empty;
+            _targetName = src.TargetName;
             TargetGuildId = src.TargetGuildId;
-            TargetGuildName = src.TargetGuildName ?? string.Empty;
+            _targetGuildName = src.TargetGuildName;
             IssuerGuildId = src.IssuerGuildId;
-            IssuerGuildName = src.IssuerGuildName ?? string.Empty;
+            _issuerGuildName = src.IssuerGuildName;
             Tier = src.Tier;
             RewardSilver = src.RewardSilver;
             PublicBoard = src.PublicBoard;
@@ -326,11 +344,12 @@ namespace MmorpgClient.Game.Guild
             {
                 BountyId = BountyId,
                 TargetPlayerId = TargetPlayerId,
-                TargetName = TargetName,
+                // 抄原始名字，不抄补过占位的显示名：占位要跟着语种变。
+                TargetName = _targetName ?? string.Empty,
                 TargetGuildId = TargetGuildId,
-                TargetGuildName = TargetGuildName,
+                TargetGuildName = _targetGuildName ?? string.Empty,
                 IssuerGuildId = IssuerGuildId,
-                IssuerGuildName = IssuerGuildName,
+                IssuerGuildName = _issuerGuildName ?? string.Empty,
                 Tier = Tier,
                 RewardSilver = RewardSilver,
                 PublicBoard = PublicBoard,
@@ -351,13 +370,29 @@ namespace MmorpgClient.Game.Guild
 
     public sealed class GuildWarRecentLogSnapshot
     {
+        private readonly string _attackerGuildName;
+        private readonly string _defenderGuildName;
+        private readonly IReadOnlyList<ulong> _attackerPlayerIds = Array.Empty<ulong>();
+        private readonly IReadOnlyList<string> _attackerNames = Array.Empty<string>();
+        private readonly IReadOnlyList<ulong> _defenderPlayerIds = Array.Empty<ulong>();
+        private readonly IReadOnlyList<string> _defenderNames = Array.Empty<string>();
+
         public ulong BattleId { get; }
         public GuildWarBattleKind WarBattleKind { get; }
         public uint LeylineId { get; }
-        public string AttackerGuildName { get; }
-        public string DefenderGuildName { get; }
-        public string AttackerSummary { get; }
-        public string DefenderSummary { get; }
+        public ulong AttackerGuildId { get; }
+        public string AttackerGuildName => GuildWarText.GuildName(AttackerGuildId, _attackerGuildName);
+        public ulong DefenderGuildId { get; }
+        /// <summary>守方帮名；帮会号 0 = 打的是无主灵脉。</summary>
+        public string DefenderGuildName => DefenderGuildId == 0
+            ? UiText.Get(UiTextIds.UI_GUILD_0037)
+            : GuildWarText.GuildName(DefenderGuildId, _defenderGuildName);
+        /// <summary>攻方出场名单，按当前语种的分隔符拼好。</summary>
+        public string AttackerSummary => GuildWarText.JoinPlayerNames(_attackerPlayerIds, _attackerNames);
+        /// <summary>守方出场名单；没有玩家出场 = 灵脉守卫守的旗。</summary>
+        public string DefenderSummary => _defenderPlayerIds.Count == 0
+            ? UiText.Get(UiTextIds.GAME_GUILD_0319)
+            : GuildWarText.JoinPlayerNames(_defenderPlayerIds, _defenderNames);
         public uint Outcome { get; }
         public uint Rounds { get; }
         public int BannerHpDelta { get; }
@@ -367,21 +402,18 @@ namespace MmorpgClient.Game.Guild
 
         public GuildWarRecentLogSnapshot(GuildWarRecentLogView src)
         {
-            if (src == null)
-            {
-                AttackerGuildName = string.Empty;
-                DefenderGuildName = string.Empty;
-                AttackerSummary = string.Empty;
-                DefenderSummary = string.Empty;
-                return;
-            }
+            if (src == null) return;
             BattleId = src.BattleId;
             WarBattleKind = src.WarBattleKind;
             LeylineId = src.LeylineId;
-            AttackerGuildName = src.AttackerGuildName ?? string.Empty;
-            DefenderGuildName = src.DefenderGuildName ?? string.Empty;
-            AttackerSummary = src.AttackerSummary ?? string.Empty;
-            DefenderSummary = src.DefenderSummary ?? string.Empty;
+            AttackerGuildId = src.AttackerGuildId;
+            _attackerGuildName = src.AttackerGuildName;
+            _attackerPlayerIds = new List<ulong>(src.AttackerPlayerIds);
+            _attackerNames = new List<string>(src.AttackerNames);
+            DefenderGuildId = src.DefenderGuildId;
+            _defenderGuildName = src.DefenderGuildName;
+            _defenderPlayerIds = new List<ulong>(src.DefenderPlayerIds);
+            _defenderNames = new List<string>(src.DefenderNames);
             Outcome = src.Outcome;
             Rounds = src.Rounds;
             BannerHpDelta = src.BannerHpDelta;
@@ -393,11 +425,13 @@ namespace MmorpgClient.Game.Guild
 
     public sealed class GuildWarFeudSnapshot
     {
+        private readonly string _issuerGuildName;
+        private readonly string _targetGuildName;
         public ulong FeudId { get; }
         public ulong IssuerGuildId { get; }
-        public string IssuerGuildName { get; }
+        public string IssuerGuildName => GuildWarText.GuildName(IssuerGuildId, _issuerGuildName);
         public ulong TargetGuildId { get; }
-        public string TargetGuildName { get; }
+        public string TargetGuildName => GuildWarText.GuildName(TargetGuildId, _targetGuildName);
         public GuildWarFeudStatus Status { get; }
         public uint IssuerWins { get; }
         public uint TargetWins { get; }
@@ -419,12 +453,12 @@ namespace MmorpgClient.Game.Guild
 
         public GuildWarFeudSnapshot(GuildWarFeudView src)
         {
-            if (src == null) { IssuerGuildName = string.Empty; TargetGuildName = string.Empty; return; }
+            if (src == null) return;
             FeudId = src.FeudId;
             IssuerGuildId = src.IssuerGuildId;
-            IssuerGuildName = src.IssuerGuildName ?? string.Empty;
+            _issuerGuildName = src.IssuerGuildName;
             TargetGuildId = src.TargetGuildId;
-            TargetGuildName = src.TargetGuildName ?? string.Empty;
+            _targetGuildName = src.TargetGuildName;
             Status = src.Status;
             IssuerWins = src.IssuerWins;
             TargetWins = src.TargetWins;
@@ -461,7 +495,8 @@ namespace MmorpgClient.Game.Guild
         public uint PublicBountyUsedToday { get; }
         public uint PublicBountyDailyLimit { get; }
         public GuildWarFeudSnapshot ActiveFeud { get; }
-        public string LastFeudSummary { get; }
+        /// <summary>最近一场打完的宿敌约战；没有为 null。</summary>
+        public GuildWarFeudSnapshot LastFinishedFeud { get; }
         public ulong NextFeudIssueAtMs { get; }
 
         public bool HasClaimableReward
@@ -500,7 +535,8 @@ namespace MmorpgClient.Game.Guild
             PublicBountyDailyLimit = resp.PublicBountyDailyLimit;
             ActiveFeud = resp.ActiveFeud != null && resp.ActiveFeud.FeudId != 0
                 ? new GuildWarFeudSnapshot(resp.ActiveFeud) : null;
-            LastFeudSummary = resp.LastFeudSummary ?? string.Empty;
+            LastFinishedFeud = resp.LastFinishedFeud != null && resp.LastFinishedFeud.FeudId != 0
+                ? new GuildWarFeudSnapshot(resp.LastFinishedFeud) : null;
             NextFeudIssueAtMs = resp.NextFeudIssueAtMs;
         }
 
@@ -536,7 +572,7 @@ namespace MmorpgClient.Game.Guild
             PublicBountyUsedToday = src.PublicBountyUsedToday;
             PublicBountyDailyLimit = src.PublicBountyDailyLimit;
             ActiveFeud = replaceFeud ? feud : src.ActiveFeud;
-            LastFeudSummary = src.LastFeudSummary;
+            LastFinishedFeud = src.LastFinishedFeud;
             NextFeudIssueAtMs = nextFeudIssueAtMs ?? src.NextFeudIssueAtMs;
         }
 
@@ -632,8 +668,9 @@ namespace MmorpgClient.Game.Guild
         public uint BannerHpAfter { get; }
         public bool BannerShielded { get; }
         public bool CanPostBounty { get; }
+        private readonly string _bountyCandidateName;
         public ulong BountyCandidatePlayerId { get; }
-        public string BountyCandidateName { get; }
+        public string BountyCandidateName => GuildClient.DisplayName(BountyCandidatePlayerId, _bountyCandidateName);
         public bool GoldLeylineBonus { get; }
         public bool RivalryBonus { get; }
         public bool FeudBonus { get; }
@@ -641,7 +678,7 @@ namespace MmorpgClient.Game.Guild
         /// <param name="battleEnd">客户端收到的最近一局 BattleEndS2C;是同一局才取其中的材料事实。</param>
         public GuildWarBattleSettlementSnapshot(GetGuildWarBattleResultResponse resp, global::BattleEndS2C battleEnd = null)
         {
-            if (resp == null) { BountyCandidateName = string.Empty; return; }
+            if (resp == null) return;
             Settled = resp.Settled;
             BattleId = resp.BattleId;
             WarBattleKind = resp.WarBattleKind;
@@ -669,7 +706,7 @@ namespace MmorpgClient.Game.Guild
             BannerShielded = resp.BannerShielded;
             CanPostBounty = resp.CanPostBounty;
             BountyCandidatePlayerId = resp.BountyCandidatePlayerId;
-            BountyCandidateName = resp.BountyCandidateName ?? string.Empty;
+            _bountyCandidateName = resp.BountyCandidateName;
             GoldLeylineBonus = resp.GoldLeylineBonus;
             RivalryBonus = resp.RivalryBonus;
             FeudBonus = resp.FeudBonus;
@@ -682,10 +719,18 @@ namespace MmorpgClient.Game.Guild
         public uint LeylineId { get; }
         public uint SceneConfigId { get; }
         public uint ChannelNo { get; }
-        public string AttackerGuildName { get; }
-        public string DefenderGuildName { get; }
-        public string ActorName { get; }
-        public string TargetName { get; }
+        private readonly string _attackerGuildName;
+        private readonly string _defenderGuildName;
+        private readonly string _actorName;
+        private readonly string _targetName;
+        public ulong AttackerGuildId { get; }
+        public string AttackerGuildName => GuildWarText.GuildName(AttackerGuildId, _attackerGuildName);
+        public ulong DefenderGuildId { get; }
+        public string DefenderGuildName => GuildWarText.GuildName(DefenderGuildId, _defenderGuildName);
+        public ulong ActorPlayerId { get; }
+        public string ActorName => GuildClient.DisplayName(ActorPlayerId, _actorName);
+        public ulong TargetPlayerId { get; }
+        public string TargetName => GuildClient.DisplayName(TargetPlayerId, _targetName);
         public uint BannerHpPercent { get; }
         public ulong BountyId { get; }
         public ulong BattleId { get; }
@@ -702,22 +747,19 @@ namespace MmorpgClient.Game.Guild
 
         public GuildWarAlertSnapshot(GuildWarAlertS2C msg)
         {
-            if (msg == null)
-            {
-                AttackerGuildName = string.Empty;
-                DefenderGuildName = string.Empty;
-                ActorName = string.Empty;
-                TargetName = string.Empty;
-                return;
-            }
+            if (msg == null) return;
             Kind = msg.Kind;
             LeylineId = msg.LeylineId;
             SceneConfigId = msg.SceneConfigId;
             ChannelNo = msg.ChannelNo;
-            AttackerGuildName = msg.AttackerGuildName ?? string.Empty;
-            DefenderGuildName = msg.DefenderGuildName ?? string.Empty;
-            ActorName = msg.ActorName ?? string.Empty;
-            TargetName = msg.TargetName ?? string.Empty;
+            AttackerGuildId = msg.AttackerGuildId;
+            _attackerGuildName = msg.AttackerGuildName;
+            DefenderGuildId = msg.DefenderGuildId;
+            _defenderGuildName = msg.DefenderGuildName;
+            ActorPlayerId = msg.ActorPlayerId;
+            _actorName = msg.ActorName;
+            TargetPlayerId = msg.TargetPlayerId;
+            _targetName = msg.TargetName;
             BannerHpPercent = msg.BannerHpPercent;
             BountyId = msg.BountyId;
             BattleId = msg.BattleId;
@@ -752,10 +794,13 @@ namespace MmorpgClient.Game.Guild
 
     public sealed class GuildWarFieldTargetSnapshot
     {
+        private readonly string _playerName;
+        private readonly string _guildName;
         public ulong PlayerId { get; }
-        public string PlayerName { get; }
+        public string PlayerName => GuildClient.DisplayName(PlayerId, _playerName);
         public ulong GuildId { get; }
-        public string GuildName { get; }
+        /// <summary>帮会号 0 = 没有帮会，返回空串。</summary>
+        public string GuildName => GuildWarText.GuildName(GuildId, _guildName);
         public bool PeaceMode { get; }
         public ulong ProtectUntilMs { get; }
         public uint Streak { get; }
@@ -769,11 +814,11 @@ namespace MmorpgClient.Game.Guild
 
         public GuildWarFieldTargetSnapshot(FieldWarTargetBrief src)
         {
-            if (src == null) { PlayerName = string.Empty; GuildName = string.Empty; return; }
+            if (src == null) return;
             PlayerId = src.PlayerId;
-            PlayerName = src.PlayerName ?? string.Empty;
+            _playerName = src.PlayerName;
             GuildId = src.GuildId;
-            GuildName = src.GuildName ?? string.Empty;
+            _guildName = src.GuildName;
             PeaceMode = src.PeaceMode;
             ProtectUntilMs = src.ProtectUntilMs;
             Streak = src.Streak;
@@ -798,10 +843,37 @@ namespace MmorpgClient.Game.Guild
             _ => UiText.Get(UiTextIds.GAME_GUILD_0249),
         };
 
+        /// <summary>帮会展示名：空名按帮会号补占位；帮会号 0 = 没有这个帮，返回空串。玩家名的同类规则在 <see cref="GuildClient.DisplayName"/>。</summary>
+        public static string GuildName(ulong guildId, string name) =>
+            guildId != 0 && string.IsNullOrWhiteSpace(name) ? UiText.Format(UiTextIds.GAME_GUILD_0318, guildId) : name ?? string.Empty;
+
+        /// <summary>一组名字与编号按下标一一对应，逐个补占位。</summary>
+        public static IReadOnlyList<string> ResolveNames(IReadOnlyList<ulong> ids, IReadOnlyList<string> names, Func<ulong, string, string> displayName)
+        {
+            var result = new string[ids.Count];
+            for (int i = 0; i < result.Length; i++)
+                result[i] = displayName(ids[i], i < names.Count ? names[i] : null);
+            return result;
+        }
+
+        public static string JoinPlayerNames(IReadOnlyList<ulong> playerIds, IReadOnlyList<string> names) =>
+            string.Join(UiText.Get(UiTextIds.COMMON_LIST_SEPARATOR), ResolveNames(playerIds, names, GuildClient.DisplayName));
+
+        /// <summary>打完的宿敌约战的一句话战报，胜方写在前面；没有打完的约战返回空串。</summary>
+        public static string FormatFeudResult(GuildWarFeudSnapshot feud)
+        {
+            if (feud == null) return string.Empty;
+            if (feud.WinnerGuildId == 0)
+                return UiText.Format(UiTextIds.GAME_GUILD_0326, feud.IssuerGuildName, feud.IssuerWins, feud.TargetWins, feud.TargetGuildName);
+            return feud.WinnerGuildId == feud.IssuerGuildId
+                ? UiText.Format(UiTextIds.GAME_GUILD_0325, feud.IssuerGuildName, feud.IssuerWins, feud.TargetWins, feud.TargetGuildName)
+                : UiText.Format(UiTextIds.GAME_GUILD_0325, feud.TargetGuildName, feud.TargetWins, feud.IssuerWins, feud.IssuerGuildName);
+        }
+
         public static string SceneName(uint sceneConfigId) => sceneConfigId switch
         {
             1 => UiText.Get(UiTextIds.GAME_GUILD_0250),
-            2 => UiText.Get(UiTextIds.GAME_GUILD_0251),
+            6 => UiText.Get(UiTextIds.GAME_GUILD_0251),
             3 => UiText.Get(UiTextIds.GAME_GUILD_0252),
             4 => UiText.Get(UiTextIds.GAME_GUILD_0253),
             _ => sceneConfigId == 0 ? UiText.Get(UiTextIds.GAME_GUILD_0254) : UiText.Get(UiTextIds.GAME_GUILD_0255) + sceneConfigId.ToString(CultureInfo.InvariantCulture),
@@ -859,20 +931,20 @@ namespace MmorpgClient.Game.Guild
                     UiText.Format(UiTextIds.GAME_GUILD_0274,alert.AttackerGuildName,LeylineName(alert.LeylineId)),
                 // 灵脉回归无主:攻方帮破了占领帮的大旗却占不了(已占着别座,或开战之后已解散),守方帮名一定有。
                 GuildWarAlertKind.LeylineReturnedUnowned =>
-                    $"【{alert.AttackerGuildName}】击溃了【{alert.DefenderGuildName}】镇守的【{LeylineName(alert.LeylineId)}】大旗，灵脉回归无主！",
+                    UiText.Format(UiTextIds.GAME_GUILD_0321, alert.AttackerGuildName, alert.DefenderGuildName, LeylineName(alert.LeylineId)),
                 GuildWarAlertKind.PursuerEnteredMap =>
                     UiText.Format(UiTextIds.GAME_GUILD_0275,alert.AttackerGuildName,SceneName(alert.SceneConfigId),alert.ChannelNo),
                 // 追杀令播报口径:攻方帮 / actor 是追兵,守方帮 / target 是被追杀的目标。撕单时 RewardSilver 是目标拿走的那一半赏金。
                 GuildWarAlertKind.BountyResolved => alert.BountyStatus switch
                 {
                     GuildWarBountyStatus.Completed =>
-                        $"【{alert.AttackerGuildName}】{alert.ActorName} 追杀【{alert.DefenderGuildName}】{alert.TargetName} 得手，追杀令销单，赏金 {alert.RewardSilver} 银两归追兵！",
+                        UiText.Format(UiTextIds.GAME_GUILD_0322, alert.AttackerGuildName, alert.ActorName, alert.DefenderGuildName, alert.TargetName, alert.RewardSilver),
                     GuildWarBountyStatus.TornByTarget =>
-                        $"【{alert.DefenderGuildName}】{alert.TargetName} 连续反杀追兵，撕毁追杀令，夺走一半赏金 {alert.RewardSilver} 银两！",
+                        UiText.Format(UiTextIds.GAME_GUILD_0323, alert.DefenderGuildName, alert.TargetName, alert.RewardSilver),
                     _ => UiText.Format(UiTextIds.GAME_GUILD_0276,alert.ActorName,alert.TargetName),
                 },
                 GuildWarAlertKind.BountyCounterKill =>
-                    $"【{alert.DefenderGuildName}】{alert.TargetName} 反杀了【{alert.AttackerGuildName}】的追兵 {alert.ActorName}！不同追兵反杀 {alert.CounterKills}/{alert.CounterKillTear}，满数即撕毁追杀令。",
+                    UiText.Format(UiTextIds.GAME_GUILD_0324, alert.DefenderGuildName, alert.TargetName, alert.AttackerGuildName, alert.ActorName, alert.CounterKills, alert.CounterKillTear),
                 GuildWarAlertKind.StreakBounty => alert.RewardSilver > 0
                     ? UiText.Format(UiTextIds.GAME_GUILD_0277,alert.AttackerGuildName,alert.ActorName,alert.DefenderGuildName,alert.TargetName,alert.StreakCount,alert.RewardSilver)
                     : UiText.Format(UiTextIds.GAME_GUILD_0278,alert.AttackerGuildName,alert.ActorName,alert.StreakCount),

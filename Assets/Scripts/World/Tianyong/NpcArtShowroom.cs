@@ -59,10 +59,10 @@ namespace MmorpgClient.World.Tianyong
             try
             {
                 var source = Resources.Load<TextAsset>(ManifestPath);
-                if (source == null) throw new InvalidOperationException("缺少 NPC 名单，无法开始展示。");
+                if (source == null) throw new InvalidOperationException("NPC manifest is missing; cannot start the showroom.");
                 var manifest = JsonUtility.FromJson<Manifest>(source.text);
                 if (manifest == null || manifest.entries == null || manifest.entries.Length == 0)
-                    throw new InvalidOperationException("NPC 名单为空或格式不正确。");
+                    throw new InvalidOperationException("NPC manifest is empty or malformed.");
                 _entries = manifest.entries;
                 Select(0);
             }

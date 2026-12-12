@@ -28,57 +28,57 @@ public static partial class PlayerAfkPassReflection {
           "ZWNhcFN1bW1hcnkSEgoKc3RhcnRlZF9hdBgBIAEoBBIQCghlbmRlZF9hdBgC",
           "IAEoBBIUCgxiYXR0bGVfY291bnQYAyABKA0SEQoJd2luX2NvdW50GAQgASgN",
           "EhIKCmV4cF9nYWluZWQYBSABKAQSFQoNc2lsdmVyX2dhaW5lZBgGIAEoBBIS",
-          "CgppdGVtX2NvdW50GAcgASgNEhMKC3BlbmRpbmdfYWNrGAggASgIIpYCCg9B",
-          "ZmtQYXNzUGxhblZpZXcSDwoHcGxhbl9pZBgBIAEoDRIRCglwbGFuX25hbWUY",
-          "AiABKAkSEwoLcGVyaW9kX2RheXMYAyABKA0SGwoTcHJpY2VfY3VycmVuY3lf",
-          "dHlwZRgEIAEoDRINCgVwcmljZRgFIAEoBBIVCg1ib251c19pdGVtX2lkGAYg",
-          "ASgNEhgKEGJvbnVzX2l0ZW1fY291bnQYByABKA0SFwoPYm9udXNfaXRlbV9u",
-          "YW1lGAggASgJEhsKE2JvbnVzX2l0ZW1faWNvbl9rZXkYCSABKAkSFwoPYm9u",
-          "dXNfZnJhbWVfa2V5GAogASgJEhAKCGljb25fa2V5GAsgASgJEgwKBGRlc2MY",
-          "DCABKAki8AMKC0Fma1Bhc3NJbmZvEhIKCmV4cGlyZXNfYXQYASABKAQSEgoK",
-          "c2VydmVyX25vdxgCIAEoBBIbChNwcmljZV9jdXJyZW5jeV90eXBlGAMgASgN",
-          "Eg0KBXByaWNlGAQgASgEEhMKC3BlcmlvZF9kYXlzGAUgASgNEhoKEm1heF9y",
-          "ZW1haW5pbmdfZGF5cxgGIAEoDRIbChNyZW1pbmRfYmVmb3JlX2hvdXJzGAcg",
-          "ASgNEg8KB2JhbGFuY2UYCCABKAQSJAocYXV0b19yZXR1cm5fY2l0eV9vbl90",
-          "ZWFtX2VuZBgJIAEoCBIpCgxob3N0ZWRfcmVjYXAYCiABKAsyEy5Ib3N0ZWRS",
-          "ZWNhcFN1bW1hcnkSHgoWdW5sb2NrZWRfbG9hZG91dF9zbG90cxgLIAEoDRIf",
-          "ChdzdGFnZTJfdHJhZGFibGVfZW5hYmxlZBgMIAEoCBIcChRtYXJrZXRfbGlz",
-          "dGluZ19saW1pdBgNIAEoDRIcChRzdGFsbF9kdXJhdGlvbl9ob3VycxgOIAEo",
-          "DRIfChd3ZWVrbHlfZnJlZV90cmlhbF9xdW90YRgPIAEoDRIeChZ3ZWVrbHlf",
-          "ZnJlZV90cmlhbF91c2VkGBAgASgNEh8KBXBsYW5zGBEgAygLMhAuQWZrUGFz",
-          "c1BsYW5WaWV3IhMKEUdldEFma1Bhc3NSZXF1ZXN0IlgKEkdldEFma1Bhc3NS",
+          "CgppdGVtX2NvdW50GAcgASgNEhMKC3BlbmRpbmdfYWNrGAggASgIIpACCg9B",
+          "ZmtQYXNzUGxhblZpZXcSDwoHcGxhbl9pZBgBIAEoDRITCgtwZXJpb2RfZGF5",
+          "cxgDIAEoDRIbChNwcmljZV9jdXJyZW5jeV90eXBlGAQgASgNEg0KBXByaWNl",
+          "GAUgASgEEhUKDWJvbnVzX2l0ZW1faWQYBiABKA0SGAoQYm9udXNfaXRlbV9j",
+          "b3VudBgHIAEoDRIbChNib251c19pdGVtX2ljb25fa2V5GAkgASgJEhcKD2Jv",
+          "bnVzX2ZyYW1lX2tleRgKIAEoCRIQCghpY29uX2tleRgLIAEoCUoECAIQA0oE",
+          "CAgQCUoECAwQDVIJcGxhbl9uYW1lUg9ib251c19pdGVtX25hbWVSBGRlc2Mi",
+          "8AMKC0Fma1Bhc3NJbmZvEhIKCmV4cGlyZXNfYXQYASABKAQSEgoKc2VydmVy",
+          "X25vdxgCIAEoBBIbChNwcmljZV9jdXJyZW5jeV90eXBlGAMgASgNEg0KBXBy",
+          "aWNlGAQgASgEEhMKC3BlcmlvZF9kYXlzGAUgASgNEhoKEm1heF9yZW1haW5p",
+          "bmdfZGF5cxgGIAEoDRIbChNyZW1pbmRfYmVmb3JlX2hvdXJzGAcgASgNEg8K",
+          "B2JhbGFuY2UYCCABKAQSJAocYXV0b19yZXR1cm5fY2l0eV9vbl90ZWFtX2Vu",
+          "ZBgJIAEoCBIpCgxob3N0ZWRfcmVjYXAYCiABKAsyEy5Ib3N0ZWRSZWNhcFN1",
+          "bW1hcnkSHgoWdW5sb2NrZWRfbG9hZG91dF9zbG90cxgLIAEoDRIfChdzdGFn",
+          "ZTJfdHJhZGFibGVfZW5hYmxlZBgMIAEoCBIcChRtYXJrZXRfbGlzdGluZ19s",
+          "aW1pdBgNIAEoDRIcChRzdGFsbF9kdXJhdGlvbl9ob3VycxgOIAEoDRIfChd3",
+          "ZWVrbHlfZnJlZV90cmlhbF9xdW90YRgPIAEoDRIeChZ3ZWVrbHlfZnJlZV90",
+          "cmlhbF91c2VkGBAgASgNEh8KBXBsYW5zGBEgAygLMhAuQWZrUGFzc1BsYW5W",
+          "aWV3IhMKEUdldEFma1Bhc3NSZXF1ZXN0IlgKEkdldEFma1Bhc3NSZXNwb25z",
+          "ZRImCg1lcnJvcl9tZXNzYWdlGAEgASgLMg8uVGlwSW5mb01lc3NhZ2USGgoE",
+          "aW5mbxgCIAEoCzIMLkFma1Bhc3NJbmZvIpUBChFCdXlBZmtQYXNzUmVxdWVz",
+          "dBIZChFjbGllbnRfcmVxdWVzdF9pZBgBIAEoBBIeChZleHBlY3RlZF9jdXJy",
+          "ZW5jeV90eXBlGAIgASgNEhYKDmV4cGVjdGVkX3ByaWNlGAMgASgEEg8KB3Bs",
+          "YW5faWQYBCABKA0SHAoUZXhwZWN0ZWRfcGVyaW9kX2RheXMYBSABKA0igQEK",
+          "EkJ1eUFma1Bhc3NSZXNwb25zZRImCg1lcnJvcl9tZXNzYWdlGAEgASgLMg8u",
+          "VGlwSW5mb01lc3NhZ2USGgoEaW5mbxgCIAEoCzIMLkFma1Bhc3NJbmZvEhAK",
+          "CHJlcGxheWVkGAMgASgIEhUKA2JhZxgEIAEoCzIILkJhZ0luZm8iMAoTR21T",
+          "ZXRBZmtQYXNzUmVxdWVzdBIZChFyZW1haW5pbmdfc2Vjb25kcxgBIAEoDSJa",
+          "ChRHbVNldEFma1Bhc3NSZXNwb25zZRImCg1lcnJvcl9tZXNzYWdlGAEgASgL",
+          "Mg8uVGlwSW5mb01lc3NhZ2USGgoEaW5mbxgCIAEoCzIMLkFma1Bhc3NJbmZv",
+          "IkEKGVNldEFma1Bhc3NTZXR0aW5nc1JlcXVlc3QSJAocYXV0b19yZXR1cm5f",
+          "Y2l0eV9vbl90ZWFtX2VuZBgBIAEoCCJgChpTZXRBZmtQYXNzU2V0dGluZ3NS",
           "ZXNwb25zZRImCg1lcnJvcl9tZXNzYWdlGAEgASgLMg8uVGlwSW5mb01lc3Nh",
-          "Z2USGgoEaW5mbxgCIAEoCzIMLkFma1Bhc3NJbmZvIpUBChFCdXlBZmtQYXNz",
-          "UmVxdWVzdBIZChFjbGllbnRfcmVxdWVzdF9pZBgBIAEoBBIeChZleHBlY3Rl",
-          "ZF9jdXJyZW5jeV90eXBlGAIgASgNEhYKDmV4cGVjdGVkX3ByaWNlGAMgASgE",
-          "Eg8KB3BsYW5faWQYBCABKA0SHAoUZXhwZWN0ZWRfcGVyaW9kX2RheXMYBSAB",
-          "KA0igQEKEkJ1eUFma1Bhc3NSZXNwb25zZRImCg1lcnJvcl9tZXNzYWdlGAEg",
-          "ASgLMg8uVGlwSW5mb01lc3NhZ2USGgoEaW5mbxgCIAEoCzIMLkFma1Bhc3NJ",
-          "bmZvEhAKCHJlcGxheWVkGAMgASgIEhUKA2JhZxgEIAEoCzIILkJhZ0luZm8i",
-          "MAoTR21TZXRBZmtQYXNzUmVxdWVzdBIZChFyZW1haW5pbmdfc2Vjb25kcxgB",
-          "IAEoDSJaChRHbVNldEFma1Bhc3NSZXNwb25zZRImCg1lcnJvcl9tZXNzYWdl",
-          "GAEgASgLMg8uVGlwSW5mb01lc3NhZ2USGgoEaW5mbxgCIAEoCzIMLkFma1Bh",
-          "c3NJbmZvIkEKGVNldEFma1Bhc3NTZXR0aW5nc1JlcXVlc3QSJAocYXV0b19y",
-          "ZXR1cm5fY2l0eV9vbl90ZWFtX2VuZBgBIAEoCCJgChpTZXRBZmtQYXNzU2V0",
-          "dGluZ3NSZXNwb25zZRImCg1lcnJvcl9tZXNzYWdlGAEgASgLMg8uVGlwSW5m",
-          "b01lc3NhZ2USGgoEaW5mbxgCIAEoCzIMLkFma1Bhc3NJbmZvIisKFUFja0hv",
-          "c3RlZFJlY2FwUmVxdWVzdBISCgpzdGFydGVkX2F0GAEgASgEIlwKFkFja0hv",
-          "c3RlZFJlY2FwUmVzcG9uc2USJgoNZXJyb3JfbWVzc2FnZRgBIAEoCzIPLlRp",
-          "cEluZm9NZXNzYWdlEhoKBGluZm8YAiABKAsyDC5BZmtQYXNzSW5mbzLjAgoY",
-          "U2NlbmVBZmtQYXNzQ2xpZW50UGxheWVyEjUKCkdldEFma1Bhc3MSEi5HZXRB",
-          "ZmtQYXNzUmVxdWVzdBoTLkdldEFma1Bhc3NSZXNwb25zZRI1CgpCdXlBZmtQ",
-          "YXNzEhIuQnV5QWZrUGFzc1JlcXVlc3QaEy5CdXlBZmtQYXNzUmVzcG9uc2US",
-          "OwoMR21TZXRBZmtQYXNzEhQuR21TZXRBZmtQYXNzUmVxdWVzdBoVLkdtU2V0",
-          "QWZrUGFzc1Jlc3BvbnNlEk0KElNldEFma1Bhc3NTZXR0aW5ncxIaLlNldEFm",
-          "a1Bhc3NTZXR0aW5nc1JlcXVlc3QaGy5TZXRBZmtQYXNzU2V0dGluZ3NSZXNw",
-          "b25zZRJBCg5BY2tIb3N0ZWRSZWNhcBIWLkFja0hvc3RlZFJlY2FwUmVxdWVz",
-          "dBoXLkFja0hvc3RlZFJlY2FwUmVzcG9uc2UaCoCowwEBiKjDAQFCDloFc2Nl",
-          "bmWAAQGY1GEDYgZwcm90bzM="));
+          "Z2USGgoEaW5mbxgCIAEoCzIMLkFma1Bhc3NJbmZvIisKFUFja0hvc3RlZFJl",
+          "Y2FwUmVxdWVzdBISCgpzdGFydGVkX2F0GAEgASgEIlwKFkFja0hvc3RlZFJl",
+          "Y2FwUmVzcG9uc2USJgoNZXJyb3JfbWVzc2FnZRgBIAEoCzIPLlRpcEluZm9N",
+          "ZXNzYWdlEhoKBGluZm8YAiABKAsyDC5BZmtQYXNzSW5mbzLjAgoYU2NlbmVB",
+          "ZmtQYXNzQ2xpZW50UGxheWVyEjUKCkdldEFma1Bhc3MSEi5HZXRBZmtQYXNz",
+          "UmVxdWVzdBoTLkdldEFma1Bhc3NSZXNwb25zZRI1CgpCdXlBZmtQYXNzEhIu",
+          "QnV5QWZrUGFzc1JlcXVlc3QaEy5CdXlBZmtQYXNzUmVzcG9uc2USOwoMR21T",
+          "ZXRBZmtQYXNzEhQuR21TZXRBZmtQYXNzUmVxdWVzdBoVLkdtU2V0QWZrUGFz",
+          "c1Jlc3BvbnNlEk0KElNldEFma1Bhc3NTZXR0aW5ncxIaLlNldEFma1Bhc3NT",
+          "ZXR0aW5nc1JlcXVlc3QaGy5TZXRBZmtQYXNzU2V0dGluZ3NSZXNwb25zZRJB",
+          "Cg5BY2tIb3N0ZWRSZWNhcBIWLkFja0hvc3RlZFJlY2FwUmVxdWVzdBoXLkFj",
+          "a0hvc3RlZFJlY2FwUmVzcG9uc2UaCoCowwEBiKjDAQFCDloFc2NlbmWAAQGY",
+          "1GEDYgZwcm90bzM="));
     descriptor = pbr::FileDescriptor.FromGeneratedCode(descriptorData,
         new pbr::FileDescriptor[] { global::ProtoOptionReflection.Descriptor, global::TipReflection.Descriptor, global::PlayerBagReflection.Descriptor, },
         new pbr::GeneratedClrTypeInfo(null, null, new pbr::GeneratedClrTypeInfo[] {
           new pbr::GeneratedClrTypeInfo(typeof(global::HostedRecapSummary), global::HostedRecapSummary.Parser, new[]{ "StartedAt", "EndedAt", "BattleCount", "WinCount", "ExpGained", "SilverGained", "ItemCount", "PendingAck" }, null, null, null, null),
-          new pbr::GeneratedClrTypeInfo(typeof(global::AfkPassPlanView), global::AfkPassPlanView.Parser, new[]{ "PlanId", "PlanName", "PeriodDays", "PriceCurrencyType", "Price", "BonusItemId", "BonusItemCount", "BonusItemName", "BonusItemIconKey", "BonusFrameKey", "IconKey", "Desc" }, null, null, null, null),
+          new pbr::GeneratedClrTypeInfo(typeof(global::AfkPassPlanView), global::AfkPassPlanView.Parser, new[]{ "PlanId", "PeriodDays", "PriceCurrencyType", "Price", "BonusItemId", "BonusItemCount", "BonusItemIconKey", "BonusFrameKey", "IconKey" }, null, null, null, null),
           new pbr::GeneratedClrTypeInfo(typeof(global::AfkPassInfo), global::AfkPassInfo.Parser, new[]{ "ExpiresAt", "ServerNow", "PriceCurrencyType", "Price", "PeriodDays", "MaxRemainingDays", "RemindBeforeHours", "Balance", "AutoReturnCityOnTeamEnd", "HostedRecap", "UnlockedLoadoutSlots", "Stage2TradableEnabled", "MarketListingLimit", "StallDurationHours", "WeeklyFreeTrialQuota", "WeeklyFreeTrialUsed", "Plans" }, null, null, null, null),
           new pbr::GeneratedClrTypeInfo(typeof(global::GetAfkPassRequest), global::GetAfkPassRequest.Parser, null, null, null, null, null),
           new pbr::GeneratedClrTypeInfo(typeof(global::GetAfkPassResponse), global::GetAfkPassResponse.Parser, new[]{ "ErrorMessage", "Info" }, null, null, null, null),
@@ -619,17 +619,14 @@ public sealed partial class AfkPassPlanView : pb::IMessage<AfkPassPlanView>
   [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
   public AfkPassPlanView(AfkPassPlanView other) : this() {
     planId_ = other.planId_;
-    planName_ = other.planName_;
     periodDays_ = other.periodDays_;
     priceCurrencyType_ = other.priceCurrencyType_;
     price_ = other.price_;
     bonusItemId_ = other.bonusItemId_;
     bonusItemCount_ = other.bonusItemCount_;
-    bonusItemName_ = other.bonusItemName_;
     bonusItemIconKey_ = other.bonusItemIconKey_;
     bonusFrameKey_ = other.bonusFrameKey_;
     iconKey_ = other.iconKey_;
-    desc_ = other.desc_;
     _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
   }
 
@@ -651,21 +648,6 @@ public sealed partial class AfkPassPlanView : pb::IMessage<AfkPassPlanView>
     get { return planId_; }
     set {
       planId_ = value;
-    }
-  }
-
-  /// <summary>Field number for the "plan_name" field.</summary>
-  public const int PlanNameFieldNumber = 2;
-  private string planName_ = "";
-  /// <summary>
-  /// 套餐展示名
-  /// </summary>
-  [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-  [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-  public string PlanName {
-    get { return planName_; }
-    set {
-      planName_ = pb::ProtoPreconditions.CheckNotNull(value, "value");
     }
   }
 
@@ -744,21 +726,6 @@ public sealed partial class AfkPassPlanView : pb::IMessage<AfkPassPlanView>
     }
   }
 
-  /// <summary>Field number for the "bonus_item_name" field.</summary>
-  public const int BonusItemNameFieldNumber = 8;
-  private string bonusItemName_ = "";
-  /// <summary>
-  /// 道具展示名
-  /// </summary>
-  [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-  [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-  public string BonusItemName {
-    get { return bonusItemName_; }
-    set {
-      bonusItemName_ = pb::ProtoPreconditions.CheckNotNull(value, "value");
-    }
-  }
-
   /// <summary>Field number for the "bonus_item_icon_key" field.</summary>
   public const int BonusItemIconKeyFieldNumber = 9;
   private string bonusItemIconKey_ = "";
@@ -804,21 +771,6 @@ public sealed partial class AfkPassPlanView : pb::IMessage<AfkPassPlanView>
     }
   }
 
-  /// <summary>Field number for the "desc" field.</summary>
-  public const int DescFieldNumber = 12;
-  private string desc_ = "";
-  /// <summary>
-  /// 套餐说明
-  /// </summary>
-  [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-  [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-  public string Desc {
-    get { return desc_; }
-    set {
-      desc_ = pb::ProtoPreconditions.CheckNotNull(value, "value");
-    }
-  }
-
   [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
   [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
   public override bool Equals(object other) {
@@ -835,17 +787,14 @@ public sealed partial class AfkPassPlanView : pb::IMessage<AfkPassPlanView>
       return true;
     }
     if (PlanId != other.PlanId) return false;
-    if (PlanName != other.PlanName) return false;
     if (PeriodDays != other.PeriodDays) return false;
     if (PriceCurrencyType != other.PriceCurrencyType) return false;
     if (Price != other.Price) return false;
     if (BonusItemId != other.BonusItemId) return false;
     if (BonusItemCount != other.BonusItemCount) return false;
-    if (BonusItemName != other.BonusItemName) return false;
     if (BonusItemIconKey != other.BonusItemIconKey) return false;
     if (BonusFrameKey != other.BonusFrameKey) return false;
     if (IconKey != other.IconKey) return false;
-    if (Desc != other.Desc) return false;
     return Equals(_unknownFields, other._unknownFields);
   }
 
@@ -854,17 +803,14 @@ public sealed partial class AfkPassPlanView : pb::IMessage<AfkPassPlanView>
   public override int GetHashCode() {
     int hash = 1;
     if (PlanId != 0) hash ^= PlanId.GetHashCode();
-    if (PlanName.Length != 0) hash ^= PlanName.GetHashCode();
     if (PeriodDays != 0) hash ^= PeriodDays.GetHashCode();
     if (PriceCurrencyType != 0) hash ^= PriceCurrencyType.GetHashCode();
     if (Price != 0UL) hash ^= Price.GetHashCode();
     if (BonusItemId != 0) hash ^= BonusItemId.GetHashCode();
     if (BonusItemCount != 0) hash ^= BonusItemCount.GetHashCode();
-    if (BonusItemName.Length != 0) hash ^= BonusItemName.GetHashCode();
     if (BonusItemIconKey.Length != 0) hash ^= BonusItemIconKey.GetHashCode();
     if (BonusFrameKey.Length != 0) hash ^= BonusFrameKey.GetHashCode();
     if (IconKey.Length != 0) hash ^= IconKey.GetHashCode();
-    if (Desc.Length != 0) hash ^= Desc.GetHashCode();
     if (_unknownFields != null) {
       hash ^= _unknownFields.GetHashCode();
     }
@@ -887,10 +833,6 @@ public sealed partial class AfkPassPlanView : pb::IMessage<AfkPassPlanView>
       output.WriteRawTag(8);
       output.WriteUInt32(PlanId);
     }
-    if (PlanName.Length != 0) {
-      output.WriteRawTag(18);
-      output.WriteString(PlanName);
-    }
     if (PeriodDays != 0) {
       output.WriteRawTag(24);
       output.WriteUInt32(PeriodDays);
@@ -911,10 +853,6 @@ public sealed partial class AfkPassPlanView : pb::IMessage<AfkPassPlanView>
       output.WriteRawTag(56);
       output.WriteUInt32(BonusItemCount);
     }
-    if (BonusItemName.Length != 0) {
-      output.WriteRawTag(66);
-      output.WriteString(BonusItemName);
-    }
     if (BonusItemIconKey.Length != 0) {
       output.WriteRawTag(74);
       output.WriteString(BonusItemIconKey);
@@ -926,10 +864,6 @@ public sealed partial class AfkPassPlanView : pb::IMessage<AfkPassPlanView>
     if (IconKey.Length != 0) {
       output.WriteRawTag(90);
       output.WriteString(IconKey);
-    }
-    if (Desc.Length != 0) {
-      output.WriteRawTag(98);
-      output.WriteString(Desc);
     }
     if (_unknownFields != null) {
       _unknownFields.WriteTo(output);
@@ -945,10 +879,6 @@ public sealed partial class AfkPassPlanView : pb::IMessage<AfkPassPlanView>
       output.WriteRawTag(8);
       output.WriteUInt32(PlanId);
     }
-    if (PlanName.Length != 0) {
-      output.WriteRawTag(18);
-      output.WriteString(PlanName);
-    }
     if (PeriodDays != 0) {
       output.WriteRawTag(24);
       output.WriteUInt32(PeriodDays);
@@ -969,10 +899,6 @@ public sealed partial class AfkPassPlanView : pb::IMessage<AfkPassPlanView>
       output.WriteRawTag(56);
       output.WriteUInt32(BonusItemCount);
     }
-    if (BonusItemName.Length != 0) {
-      output.WriteRawTag(66);
-      output.WriteString(BonusItemName);
-    }
     if (BonusItemIconKey.Length != 0) {
       output.WriteRawTag(74);
       output.WriteString(BonusItemIconKey);
@@ -984,10 +910,6 @@ public sealed partial class AfkPassPlanView : pb::IMessage<AfkPassPlanView>
     if (IconKey.Length != 0) {
       output.WriteRawTag(90);
       output.WriteString(IconKey);
-    }
-    if (Desc.Length != 0) {
-      output.WriteRawTag(98);
-      output.WriteString(Desc);
     }
     if (_unknownFields != null) {
       _unknownFields.WriteTo(ref output);
@@ -1001,9 +923,6 @@ public sealed partial class AfkPassPlanView : pb::IMessage<AfkPassPlanView>
     int size = 0;
     if (PlanId != 0) {
       size += 1 + pb::CodedOutputStream.ComputeUInt32Size(PlanId);
-    }
-    if (PlanName.Length != 0) {
-      size += 1 + pb::CodedOutputStream.ComputeStringSize(PlanName);
     }
     if (PeriodDays != 0) {
       size += 1 + pb::CodedOutputStream.ComputeUInt32Size(PeriodDays);
@@ -1020,9 +939,6 @@ public sealed partial class AfkPassPlanView : pb::IMessage<AfkPassPlanView>
     if (BonusItemCount != 0) {
       size += 1 + pb::CodedOutputStream.ComputeUInt32Size(BonusItemCount);
     }
-    if (BonusItemName.Length != 0) {
-      size += 1 + pb::CodedOutputStream.ComputeStringSize(BonusItemName);
-    }
     if (BonusItemIconKey.Length != 0) {
       size += 1 + pb::CodedOutputStream.ComputeStringSize(BonusItemIconKey);
     }
@@ -1031,9 +947,6 @@ public sealed partial class AfkPassPlanView : pb::IMessage<AfkPassPlanView>
     }
     if (IconKey.Length != 0) {
       size += 1 + pb::CodedOutputStream.ComputeStringSize(IconKey);
-    }
-    if (Desc.Length != 0) {
-      size += 1 + pb::CodedOutputStream.ComputeStringSize(Desc);
     }
     if (_unknownFields != null) {
       size += _unknownFields.CalculateSize();
@@ -1050,9 +963,6 @@ public sealed partial class AfkPassPlanView : pb::IMessage<AfkPassPlanView>
     if (other.PlanId != 0) {
       PlanId = other.PlanId;
     }
-    if (other.PlanName.Length != 0) {
-      PlanName = other.PlanName;
-    }
     if (other.PeriodDays != 0) {
       PeriodDays = other.PeriodDays;
     }
@@ -1068,9 +978,6 @@ public sealed partial class AfkPassPlanView : pb::IMessage<AfkPassPlanView>
     if (other.BonusItemCount != 0) {
       BonusItemCount = other.BonusItemCount;
     }
-    if (other.BonusItemName.Length != 0) {
-      BonusItemName = other.BonusItemName;
-    }
     if (other.BonusItemIconKey.Length != 0) {
       BonusItemIconKey = other.BonusItemIconKey;
     }
@@ -1079,9 +986,6 @@ public sealed partial class AfkPassPlanView : pb::IMessage<AfkPassPlanView>
     }
     if (other.IconKey.Length != 0) {
       IconKey = other.IconKey;
-    }
-    if (other.Desc.Length != 0) {
-      Desc = other.Desc;
     }
     _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
   }
@@ -1106,10 +1010,6 @@ public sealed partial class AfkPassPlanView : pb::IMessage<AfkPassPlanView>
           PlanId = input.ReadUInt32();
           break;
         }
-        case 18: {
-          PlanName = input.ReadString();
-          break;
-        }
         case 24: {
           PeriodDays = input.ReadUInt32();
           break;
@@ -1130,10 +1030,6 @@ public sealed partial class AfkPassPlanView : pb::IMessage<AfkPassPlanView>
           BonusItemCount = input.ReadUInt32();
           break;
         }
-        case 66: {
-          BonusItemName = input.ReadString();
-          break;
-        }
         case 74: {
           BonusItemIconKey = input.ReadString();
           break;
@@ -1144,10 +1040,6 @@ public sealed partial class AfkPassPlanView : pb::IMessage<AfkPassPlanView>
         }
         case 90: {
           IconKey = input.ReadString();
-          break;
-        }
-        case 98: {
-          Desc = input.ReadString();
           break;
         }
       }
@@ -1173,10 +1065,6 @@ public sealed partial class AfkPassPlanView : pb::IMessage<AfkPassPlanView>
           PlanId = input.ReadUInt32();
           break;
         }
-        case 18: {
-          PlanName = input.ReadString();
-          break;
-        }
         case 24: {
           PeriodDays = input.ReadUInt32();
           break;
@@ -1197,10 +1085,6 @@ public sealed partial class AfkPassPlanView : pb::IMessage<AfkPassPlanView>
           BonusItemCount = input.ReadUInt32();
           break;
         }
-        case 66: {
-          BonusItemName = input.ReadString();
-          break;
-        }
         case 74: {
           BonusItemIconKey = input.ReadString();
           break;
@@ -1211,10 +1095,6 @@ public sealed partial class AfkPassPlanView : pb::IMessage<AfkPassPlanView>
         }
         case 90: {
           IconKey = input.ReadString();
-          break;
-        }
-        case 98: {
-          Desc = input.ReadString();
           break;
         }
       }

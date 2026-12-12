@@ -23,29 +23,29 @@ namespace MmorpgClient.World.NavigationAuthoring
             if (draft == null) throw new ArgumentNullException(nameof(draft));
             draft.Validate(false);
             if (draft.polygons == null || draft.polygons.Count == 0)
-                throw new InvalidOperationException("请先绘制至少一个可走区域。");
+                throw new InvalidOperationException("Draw at least one walkable area first.");
             var walkable = new List<List<Point>>();
             var blockers = new List<List<Point>>();
             double extent = Math.Max(draft.worldRect.width, draft.worldRect.height);
             double epsilon = Math.Max(1e-8, extent * 1e-8);
             foreach (var area in draft.polygons)
             {
-                if (area == null || area.points == null) throw new InvalidOperationException("多边形或顶点为空。");
+                if (area == null || area.points == null) throw new InvalidOperationException("Polygon or its vertices are null.");
                 var converted = new List<Point>(area.points.Count);
                 foreach (var pixel in area.points)
                 {
                     if (!Finite(pixel.x) || !Finite(pixel.y) || pixel.x < 0 || pixel.y < 0 ||
                         pixel.x > draft.imageWidth || pixel.y > draft.imageHeight)
-                        throw new InvalidOperationException("多边形顶点超出底图范围或不是有效数字。");
+                        throw new InvalidOperationException("Polygon vertex is outside the base image or not a finite number.");
                     Vector2 world = draft.PixelToWorld(pixel);
-                    if (!Finite(world.x) || !Finite(world.y)) throw new InvalidOperationException("多边形坐标无法映射到世界。");
+                    if (!Finite(world.x) || !Finite(world.y)) throw new InvalidOperationException("Polygon coordinates cannot be mapped to the world.");
                     converted.Add(new Point(world.x, world.y));
                 }
                 var polygon = NormalizeAndValidate(converted, epsilon);
                 var triangles = Triangulate(polygon, epsilon);
                 (area.blocked ? blockers : walkable).AddRange(triangles);
             }
-            if (walkable.Count == 0) throw new InvalidOperationException("没有可走区域。");
+            if (walkable.Count == 0) throw new InvalidOperationException("There is no walkable area.");
 
             // Every ear triangle is convex. Subtracting convex clips produces disjoint convex
             // pieces; subtract already accepted pieces too, so overlapping walks form a union.
@@ -64,9 +64,9 @@ namespace MmorpgClient.World.NavigationAuthoring
                 for (int i = 0; i < existingCount && pieces.Count > 0; i++)
                     pieces = SubtractAll(pieces, accepted[i], epsilon, ref operations);
                 accepted.AddRange(pieces);
-                if (accepted.Count > MaxPieces) throw new InvalidOperationException("多边形相减后的片段过多，请简化形状。");
+                if (accepted.Count > MaxPieces) throw new InvalidOperationException("Too many pieces after polygon subtraction; simplify the shapes.");
             }
-            if (accepted.Count == 0) throw new InvalidOperationException("障碍覆盖了全部可走区域。");
+            if (accepted.Count == 0) throw new InvalidOperationException("Obstacles cover every walkable area.");
             var vertices = new List<UnityEngine.Vector3>();
             var indices = new List<int>();
             foreach (var piece in accepted)
@@ -75,7 +75,7 @@ namespace MmorpgClient.World.NavigationAuthoring
                 for (int i = 1; i + 1 < piece.Count; i++)
                 {
                     if (Cross(piece[0], piece[i], piece[i + 1]) <= epsilon * epsilon) continue;
-                    if (vertices.Count > 3 * MaxPieces) throw new InvalidOperationException("输出三角形过多，请简化形状。");
+                    if (vertices.Count > 3 * MaxPieces) throw new InvalidOperationException("Too many output triangles; simplify the shapes.");
                     int start = vertices.Count;
                     vertices.Add(new UnityEngine.Vector3((float)piece[0].x, 0f, (float)piece[0].y));
                     vertices.Add(new UnityEngine.Vector3((float)piece[i].x, 0f, (float)piece[i].y));
@@ -84,7 +84,7 @@ namespace MmorpgClient.World.NavigationAuthoring
                     indices.Add(start); indices.Add(start + 2); indices.Add(start + 1);
                 }
             }
-            if (indices.Count == 0) throw new InvalidOperationException("可走区域没有有效三角形。");
+            if (indices.Count == 0) throw new InvalidOperationException("Walkable area has no valid triangles.");
             var result = new Mesh { name = "Navigation authored ground" };
             if (vertices.Count > 65535) result.indexFormat = IndexFormat.UInt32;
             result.SetVertices(vertices);
@@ -103,7 +103,7 @@ namespace MmorpgClient.World.NavigationAuthoring
             double maxX = double.NegativeInfinity, maxY = double.NegativeInfinity;
             foreach (var p in points)
             {
-                if (!Finite(p.x) || !Finite(p.y)) throw new InvalidOperationException("顶点必须是有限数字。");
+                if (!Finite(p.x) || !Finite(p.y)) throw new InvalidOperationException("Vertices must be finite numbers.");
                 copy.Add(new Point(p.x, p.y));
                 minX = Math.Min(minX, p.x); maxX = Math.Max(maxX, p.x);
                 minY = Math.Min(minY, p.y); maxY = Math.Max(maxY, p.y);
@@ -125,7 +125,7 @@ namespace MmorpgClient.World.NavigationAuthoring
             for (int i = 0; i < points.Count; i++)
             {
                 var p = points[i];
-                if (!Finite(p.x) || !Finite(p.y)) throw new InvalidOperationException("顶点必须是有限数字。");
+                if (!Finite(p.x) || !Finite(p.y)) throw new InvalidOperationException("Vertices must be finite numbers.");
                 copy.Add(new Point(p.x, p.y));
                 minX = Math.Min(minX, p.x); maxX = Math.Max(maxX, p.x);
                 minY = Math.Min(minY, p.y); maxY = Math.Max(maxY, p.y);
@@ -143,7 +143,7 @@ namespace MmorpgClient.World.NavigationAuthoring
                 flatVertices.Add(new Vector2((float)tri[1].x, (float)tri[1].y));
                 flatVertices.Add(new Vector2((float)tri[2].x, (float)tri[2].y));
             }
-            if (flatVertices.Count == 0) throw new InvalidOperationException("多边形没有有效三角形。");
+            if (flatVertices.Count == 0) throw new InvalidOperationException("Polygon has no valid triangles.");
             return flatVertices;
         }
 
@@ -197,7 +197,7 @@ namespace MmorpgClient.World.NavigationAuthoring
 
         private static List<Point> NormalizeAndValidate(List<Point> input, double eps)
         {
-            if (input.Count > MaxPolygonVertices) throw new InvalidOperationException("单个多边形顶点超过 4096 个。");
+            if (input.Count > MaxPolygonVertices) throw new InvalidOperationException("A polygon must not exceed 4096 vertices.");
             var result = new List<Point>(input.Count);
             foreach (var p in input)
                 if (result.Count == 0 || DistanceSquared(p, result[result.Count - 1]) > eps * eps) result.Add(p);
@@ -217,17 +217,17 @@ namespace MmorpgClient.World.NavigationAuthoring
                 }
             }
             if (result.Count < 3 || Math.Abs(SignedArea(result)) <= eps * eps)
-                throw new InvalidOperationException("多边形至少需要三个不共线的顶点。");
+                throw new InvalidOperationException("Polygon needs at least three non-collinear vertices.");
             int intersectionChecks = 0;
             for (int i = 0; i < result.Count; i++)
             for (int j = i + 1; j < result.Count; j++)
             {
                 if (++intersectionChecks > MaxClipOperations)
-                    throw new InvalidOperationException("多边形边线检查过于复杂，请减少顶点。");
+                    throw new InvalidOperationException("Polygon edge check is too complex; reduce the vertices.");
                 int iNext = (i + 1) % result.Count, jNext = (j + 1) % result.Count;
                 if (i == j || iNext == j || jNext == i) continue;
                 if (SegmentsIntersect(result[i], result[iNext], result[j], result[jNext], eps))
-                    throw new InvalidOperationException("多边形边线自交或重叠，请调整顶点。");
+                    throw new InvalidOperationException("Polygon edges self-intersect or overlap; adjust the vertices.");
             }
             if (SignedArea(result) < 0) result.Reverse();
             return result;
@@ -263,7 +263,7 @@ namespace MmorpgClient.World.NavigationAuthoring
                     for (int j = 0; j < remaining.Count; j++)
                     {
                         if (++earChecks > MaxClipOperations)
-                            throw new InvalidOperationException("多边形三角化过于复杂，请减少顶点。");
+                            throw new InvalidOperationException("Polygon triangulation is too complex; reduce the vertices.");
                         if (j == i || j == (i + remaining.Count - 1) % remaining.Count || j == (i + 1) % remaining.Count) continue;
                         Point p = remaining[j];
                         if (Cross(a, b, p) >= -eps * eps && Cross(b, c, p) >= -eps * eps && Cross(c, a, p) >= -eps * eps)
@@ -275,7 +275,7 @@ namespace MmorpgClient.World.NavigationAuthoring
                     found = true;
                     break;
                 }
-                if (!found) throw new InvalidOperationException("多边形无法安全三角化，请检查相交边和极窄区域。");
+                if (!found) throw new InvalidOperationException("Polygon cannot be triangulated safely; check intersecting edges and very narrow areas.");
             }
             result.Add(remaining);
             return result;
@@ -286,7 +286,7 @@ namespace MmorpgClient.World.NavigationAuthoring
             var output = new List<List<Point>>();
             foreach (var piece in pieces)
             {
-                if (++operations > MaxClipOperations) throw new InvalidOperationException("几何运算过于复杂，请简化多边形。");
+                if (++operations > MaxClipOperations) throw new InvalidOperationException("Geometry operation is too complex; simplify the polygons.");
                 if (!BoxesOverlap(piece, clip, eps)) { output.Add(piece); continue; }
                 var remainder = piece;
                 for (int edge = 0; edge < clip.Count && remainder.Count >= 3; edge++)
@@ -296,7 +296,7 @@ namespace MmorpgClient.World.NavigationAuthoring
                     if (outside.Count >= 3 && SignedArea(outside) > eps * eps) output.Add(outside);
                     remainder = ClipHalfPlane(remainder, a, b, true, eps);
                 }
-                if (output.Count > MaxPieces) throw new InvalidOperationException("多边形相减后的片段过多，请简化形状。");
+                if (output.Count > MaxPieces) throw new InvalidOperationException("Too many pieces after polygon subtraction; simplify the shapes.");
             }
             return output;
         }

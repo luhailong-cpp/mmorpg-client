@@ -3,6 +3,7 @@ using Google.Protobuf;
 using MmorpgClient.Game.MysteryMerchant;
 using MmorpgClient.Net;
 using NUnit.Framework;
+using MmorpgClient.Table;
 
 namespace MmorpgClient.Tests.EditMode.Tianyong
 {
@@ -13,6 +14,12 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
     /// </summary>
     public sealed class MysteryMerchantClientTests
     {
+        // 服务端只发配置表行 ID；测试要的展示文字写进客户端配置表，每个用例结束还原。
+        private static readonly TableRowOverlay TableText = new TableRowOverlay();
+
+        [TearDown]
+        public void RestoreTableText() => TableText.Restore();
+
         private const ulong PlayerScene = 100;
         private const ulong MerchantScene = 300;
         private const ulong Appear = 10_000_000;
@@ -51,11 +58,11 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
         // ── 样例数据 ────────────────────────────────────────────────────────
 
         private static global::MysteryMerchantGoodsInfo Goods(uint id, ulong price, uint limit, uint bought = 0) =>
-            new global::MysteryMerchantGoodsInfo
+            TableText.Describe(new global::MysteryMerchantGoodsInfo
             {
-                GoodsId = id, ItemConfigId = 10 + id, ItemCount = 10, Name = "商品" + id, CurrencyType = 0,
+                GoodsId = id, ItemConfigId = 10 + id, ItemCount = 10, CurrencyType = 0,
                 OriginalPrice = price * 2, Price = price, DiscountPercent = 50, LimitCount = limit, BoughtCount = bought,
-            };
+            }, new MysteryMerchantGoodsTable { Id = id, Name = "商品" + id });
 
         /// <summary>服务端在 <paramref name="serverNowMs"/> 给出的结论:商人在场;<paramref name="here"/> 时带两件货。</summary>
         private static global::MysteryMerchantInfo ActiveInfo(ulong serverNowMs, bool here, ulong round = Round,

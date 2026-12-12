@@ -7,6 +7,7 @@ using Guildpb;
 using MmorpgClient.Game.Battle;
 using MmorpgClient.Game.Guild;
 using MmorpgClient.Net;
+using MmorpgClient.Table;
 using MmorpgClient.UI.Ugui;
 using MmorpgClient.UI.Ugui.Guild;
 using TMPro;
@@ -20,6 +21,9 @@ using UnityEngine.UI;
 /// <summary>帮会正式窗口的离线样例验收；不连接服务端，不保存或覆盖用户场景。</summary>
 public static class GuildUiVerification
 {
+    // 服务端只发配置表行 ID；样例文字写进客户端配置表。验收在独立的编辑器进程里跑，跑完即退出，不还原。
+    private static readonly TableRowOverlay TableText = new TableRowOverlay();
+
     public static string OutputDirectory = Path.GetFullPath(Path.Combine(Application.dataPath, "../.codex-artifacts/guild-ui-v2"));
     private static GameObject _preview;
     private static GuildClient _previewClient;
@@ -275,12 +279,12 @@ public static class GuildUiVerification
         private static GetGuildDonateOptionsResponse DonateFixture()
         {
             var response = new GetGuildDonateOptionsResponse { ContributionTotal = 3560, ContributionBalance = 1240 };
-            response.Options.Add(new GuildDonateOptionView { DonateId = 1, Name = "银两小捐", CurrencyType = 0, CostAmount = 10000,
-                ContributionGain = 10, FundsGain = 1000, DailyLimit = 5, UsedToday = 2, MinGuildLevel = 1, Unlocked = true });
-            response.Options.Add(new GuildDonateOptionView { DonateId = 2, Name = "银两大捐", CurrencyType = 0, CostAmount = 100000,
-                ContributionGain = 120, FundsGain = 12000, DailyLimit = 2, UsedToday = 2, MinGuildLevel = 1, Unlocked = true });
-            response.Options.Add(new GuildDonateOptionView { DonateId = 3, Name = "灵石捐献", CurrencyType = 1, CostAmount = 100,
-                ContributionGain = 200, FundsGain = 20000, DailyLimit = 1, UsedToday = 1, MinGuildLevel = 1, Unlocked = true });
+            response.Options.Add(TableText.Describe(new GuildDonateOptionView { DonateId = 1, CurrencyType = 0, CostAmount = 10000,
+                ContributionGain = 10, FundsGain = 1000, DailyLimit = 5, UsedToday = 2, MinGuildLevel = 1, Unlocked = true }, new GuildDonateTable { Id = 1, Name = "银两小捐" }));
+            response.Options.Add(TableText.Describe(new GuildDonateOptionView { DonateId = 2, CurrencyType = 0, CostAmount = 100000,
+                ContributionGain = 120, FundsGain = 12000, DailyLimit = 2, UsedToday = 2, MinGuildLevel = 1, Unlocked = true }, new GuildDonateTable { Id = 2, Name = "银两大捐" }));
+            response.Options.Add(TableText.Describe(new GuildDonateOptionView { DonateId = 3, CurrencyType = 1, CostAmount = 100,
+                ContributionGain = 200, FundsGain = 20000, DailyLimit = 1, UsedToday = 1, MinGuildLevel = 1, Unlocked = true }, new GuildDonateTable { Id = 3, Name = "灵石捐献" }));
             response.PendingDonations.Add(new GuildDonationView { OpId = 7001, DonateId = 3, Status = GuildAssetOrderStatus.Pending,
                 CurrencyType = 1, CostAmount = 100, ContributionGain = 200, FundsGain = 20000, ReasonTipId = GuildAssetReasons.InBattle });
             return response;
@@ -290,9 +294,9 @@ public static class GuildUiVerification
         {
             var response = new GetGuildShopResponse { ContributionBalance = 1240 };
             void Add(uint id, string name, uint category, uint count, ulong cost, uint level, uint period, uint limit, uint used = 0) =>
-                response.Goods.Add(new GuildShopGoodsView { GoodsId = id, Name = name, Category = category, ItemId = id, ItemCount = count,
+                response.Goods.Add(TableText.Describe(new GuildShopGoodsView { GoodsId = id, Category = category, ItemId = id, ItemCount = count,
                     CostContribution = cost, RequiredGuildLevel = level, Unlocked = level <= 5, LimitPeriod = period, LimitCount = limit,
-                    UsedCount = used, MaxBuyCount = 1 });
+                    UsedCount = used, MaxBuyCount = 1 }, new GuildShopTable { Id = id, Name = name }));
             Add(101, "培元丹", 1, 5, 30, 1, 1, 10, 3); Add(102, "回灵散", 1, 5, 30, 1, 1, 10);
             Add(103, "精炼石", 1, 1, 80, 2, 1, 5); Add(104, "修行秘录残页", 1, 1, 150, 3, 2, 5);
             Add(201, "帮会令牌", 2, 1, 300, 3, 2, 3); Add(202, "玄铁护符", 2, 1, 800, 4, 2, 1);
@@ -309,12 +313,14 @@ public static class GuildUiVerification
         {
             ulong now = (ulong)DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
             ulong nextReset = now + (7 * 60 + 25) * 60000ul;
+            TableText.Add(new GuildActivityTable { Id = 1, Name = "元宵灯会" }, new GuildActivityTable { Id = 2, Name = "中秋团圆" }, new GuildActivityTable { Id = 3, Name = "同道历练" },
+                new ItemTable { Id = 1, Name = "打造材料" }, new ItemTable { Id = 2, Name = "百炼石" });
             var response = new GetGuildActivitiesResponse();
-            response.Activities.Add(new GuildActivityView { ActivityId = 1, Type = GuildActivityType.Lantern, Name = "元宵灯会",
+            response.Activities.Add(new GuildActivityView { ActivityId = 1, Type = GuildActivityType.Lantern,
                 State = GuildActivityState.Open, MinGuildLevel = 1, PersonalContribution = 20, GuildFunds = 500, GuildThreshold = 3,
                 DailyLimit = 1, MyUsedCount = 0, Progress = 2, ServerTimeMs = now, NextResetMs = nextReset });
             // 团圆带档期(还有三天结束),顺带验"至 MM-dd HH:mm 结束"这一格的宽度。
-            var reunion = new GuildActivityView { ActivityId = 2, Type = GuildActivityType.Reunion, Name = "中秋团圆",
+            var reunion = new GuildActivityView { ActivityId = 2, Type = GuildActivityType.Reunion,
                 State = GuildActivityState.Open, StartAtMs = now - 86400000ul, EndAtMs = now + 3 * 86400000ul, MinGuildLevel = 1,
                 PersonalContribution = 30, GuildThreshold = 3, DailyLimit = 1, MyUsedCount = 1, ThresholdReached = true,
                 BlockedTipId = (uint)guild_error.KGuildActivityAlreadyClaimed,
@@ -322,7 +328,7 @@ public static class GuildUiVerification
                 ServerTimeMs = now, NextResetMs = nextReset };
             reunion.RewardItems.Add(new GuildRewardItem { ItemId = 1, Count = 4 });
             response.Activities.Add(reunion);
-            var trial = new GuildActivityView { ActivityId = 3, Type = GuildActivityType.Trial, Name = "同道历练",
+            var trial = new GuildActivityView { ActivityId = 3, Type = GuildActivityType.Trial,
                 State = GuildActivityState.Open, MinGuildLevel = 1, PersonalContribution = 50, GuildFunds = 300, GuildThreshold = 3,
                 DailyLimit = 2, MyUsedCount = 1, Progress = 1, DungeonId = 1, TeamSizeMin = 2, TeamSizeMax = 5,
                 ServerTimeMs = now, NextResetMs = nextReset };

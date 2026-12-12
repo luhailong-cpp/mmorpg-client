@@ -23,32 +23,32 @@ public static partial class PlayerCraftCompReflection {
     byte[] descriptorData = global::System.Convert.FromBase64String(
         string.Concat(
           "Ci5wcm90by9jb21tb24vY29tcG9uZW50L3BsYXllcl9jcmFmdF9jb21wLnBy",
-          "b3RvIqgBChVDcmFmdGVkU2tpbGxCb29rRW50cnkSDwoHYm9va19pZBgBIAEo",
+          "b3RvIsIBChVDcmFmdGVkU2tpbGxCb29rRW50cnkSDwoHYm9va19pZBgBIAEo",
           "BBIWCg5za2lsbF90YWJsZV9pZBgCIAEoDRIRCglzY3JvbGxfaWQYAyABKA0S",
           "EwoLcmFyaXR5X3RpZXIYBCABKA0SDQoFYm91bmQYBSABKAgSFAoMY3JhZnRl",
-          "cl9uYW1lGAYgASgJEhkKEWNyYWZ0ZXJfcGxheWVyX2lkGAcgASgEIvMFCg9Q",
-          "bGF5ZXJDcmFmdENvbXASGQoRZm9yZ2VfbWFzdGVyeV9leHAYASABKA0SGgoS",
-          "c2Nyb2xsX21hc3RlcnlfZXhwGAIgASgNEh0KFXNjcm9sbF9jcmFmdF9yZXZp",
-          "c2lvbhgDIAEoBBIVCg1uZXh0X2Jvb2tfc2VxGAQgASgEEisKC3NraWxsX2Jv",
-          "b2tzGAUgAygLMhYuQ3JhZnRlZFNraWxsQm9va0VudHJ5EhgKEHByb3h5X3N0",
-          "YWxsX29wZW4YBiABKAgSHAoUcHJveHlfZm9yZ2VfZmVlX2dvbGQYByABKAQS",
-          "HQoVcHJveHlfc2Nyb2xsX2ZlZV9nb2xkGAggASgEEh8KF2Jvb2tfdW5sb2Nr",
-          "ZWRfc2tpbGxfaWRzGAkgAygNEh4KFnByb3h5X29yZGVyc19jb21wbGV0ZWQY",
-          "CiABKA0SHAoUc3VwcmVtZV9mb3JnZWRfY291bnQYCyABKA0SIAoYcmFyZV9i",
-          "b29rc19jcmFmdGVkX2NvdW50GAwgASgNEhsKE21hc3Rlcl9zaG93Y2FzZV90",
-          "YWcYDSABKA0SHwoXZXF1aXBwZWRfY3JhZnRfdGl0bGVfaWQYDiABKA0SJQod",
-          "Y2xhaW1lZF9zY3JvbGxfbWlsZXN0b25lX2JpdHMYDyABKAwSFwoPdGVhbV9m",
-          "cmVlX3Byb3h5GBIgASgIEiIKGnVucmVhZF9wcm94eV9kaWdlc3Rfb3JkZXJz",
-          "GBMgASgNEiMKG3VucmVhZF9wcm94eV9kaWdlc3Rfc3VwcmVtZRgUIAEoDRIg",
-          "Chh1bnJlYWRfcHJveHlfZGlnZXN0X3JhcmUYFSABKA0SJAocdW5yZWFkX3By",
-          "b3h5X2RpZ2VzdF9uZXRfZ29sZBgWIAEoBBImCh51bnJlYWRfcHJveHlfZGln",
-          "ZXN0X2xhc3RfYnV5ZXIYFyABKAkSKwojdW5yZWFkX3Byb3h5X2RpZ2VzdF9u",
-          "ZXdfdGl0bGVzX21hc2sYGCABKA1KBAgQEBFKBAgREBJCEloQY29tbW9uL2Nv",
-          "bXBvbmVudGIGcHJvdG8z"));
+          "cl9uYW1lGAYgASgJEhkKEWNyYWZ0ZXJfcGxheWVyX2lkGAcgASgEEhgKEGNy",
+          "YWZ0ZXJfdGl0bGVfaWQYCCABKA0i8wUKD1BsYXllckNyYWZ0Q29tcBIZChFm",
+          "b3JnZV9tYXN0ZXJ5X2V4cBgBIAEoDRIaChJzY3JvbGxfbWFzdGVyeV9leHAY",
+          "AiABKA0SHQoVc2Nyb2xsX2NyYWZ0X3JldmlzaW9uGAMgASgEEhUKDW5leHRf",
+          "Ym9va19zZXEYBCABKAQSKwoLc2tpbGxfYm9va3MYBSADKAsyFi5DcmFmdGVk",
+          "U2tpbGxCb29rRW50cnkSGAoQcHJveHlfc3RhbGxfb3BlbhgGIAEoCBIcChRw",
+          "cm94eV9mb3JnZV9mZWVfZ29sZBgHIAEoBBIdChVwcm94eV9zY3JvbGxfZmVl",
+          "X2dvbGQYCCABKAQSHwoXYm9va191bmxvY2tlZF9za2lsbF9pZHMYCSADKA0S",
+          "HgoWcHJveHlfb3JkZXJzX2NvbXBsZXRlZBgKIAEoDRIcChRzdXByZW1lX2Zv",
+          "cmdlZF9jb3VudBgLIAEoDRIgChhyYXJlX2Jvb2tzX2NyYWZ0ZWRfY291bnQY",
+          "DCABKA0SGwoTbWFzdGVyX3Nob3djYXNlX3RhZxgNIAEoDRIfChdlcXVpcHBl",
+          "ZF9jcmFmdF90aXRsZV9pZBgOIAEoDRIlCh1jbGFpbWVkX3Njcm9sbF9taWxl",
+          "c3RvbmVfYml0cxgPIAEoDBIXCg90ZWFtX2ZyZWVfcHJveHkYEiABKAgSIgoa",
+          "dW5yZWFkX3Byb3h5X2RpZ2VzdF9vcmRlcnMYEyABKA0SIwobdW5yZWFkX3By",
+          "b3h5X2RpZ2VzdF9zdXByZW1lGBQgASgNEiAKGHVucmVhZF9wcm94eV9kaWdl",
+          "c3RfcmFyZRgVIAEoDRIkChx1bnJlYWRfcHJveHlfZGlnZXN0X25ldF9nb2xk",
+          "GBYgASgEEiYKHnVucmVhZF9wcm94eV9kaWdlc3RfbGFzdF9idXllchgXIAEo",
+          "CRIrCiN1bnJlYWRfcHJveHlfZGlnZXN0X25ld190aXRsZXNfbWFzaxgYIAEo",
+          "DUoECBAQEUoECBEQEkISWhBjb21tb24vY29tcG9uZW50YgZwcm90bzM="));
     descriptor = pbr::FileDescriptor.FromGeneratedCode(descriptorData,
         new pbr::FileDescriptor[] { },
         new pbr::GeneratedClrTypeInfo(null, null, new pbr::GeneratedClrTypeInfo[] {
-          new pbr::GeneratedClrTypeInfo(typeof(global::CraftedSkillBookEntry), global::CraftedSkillBookEntry.Parser, new[]{ "BookId", "SkillTableId", "ScrollId", "RarityTier", "Bound", "CrafterName", "CrafterPlayerId" }, null, null, null, null),
+          new pbr::GeneratedClrTypeInfo(typeof(global::CraftedSkillBookEntry), global::CraftedSkillBookEntry.Parser, new[]{ "BookId", "SkillTableId", "ScrollId", "RarityTier", "Bound", "CrafterName", "CrafterPlayerId", "CrafterTitleId" }, null, null, null, null),
           new pbr::GeneratedClrTypeInfo(typeof(global::PlayerCraftComp), global::PlayerCraftComp.Parser, new[]{ "ForgeMasteryExp", "ScrollMasteryExp", "ScrollCraftRevision", "NextBookSeq", "SkillBooks", "ProxyStallOpen", "ProxyForgeFeeGold", "ProxyScrollFeeGold", "BookUnlockedSkillIds", "ProxyOrdersCompleted", "SupremeForgedCount", "RareBooksCraftedCount", "MasterShowcaseTag", "EquippedCraftTitleId", "ClaimedScrollMilestoneBits", "TeamFreeProxy", "UnreadProxyDigestOrders", "UnreadProxyDigestSupreme", "UnreadProxyDigestRare", "UnreadProxyDigestNetGold", "UnreadProxyDigestLastBuyer", "UnreadProxyDigestNewTitlesMask" }, null, null, null, null)
         }));
   }
@@ -102,6 +102,7 @@ public sealed partial class CraftedSkillBookEntry : pb::IMessage<CraftedSkillBoo
     bound_ = other.bound_;
     crafterName_ = other.crafterName_;
     crafterPlayerId_ = other.crafterPlayerId_;
+    crafterTitleId_ = other.crafterTitleId_;
     _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
   }
 
@@ -190,7 +191,7 @@ public sealed partial class CraftedSkillBookEntry : pb::IMessage<CraftedSkillBoo
   public const int CrafterNameFieldNumber = 6;
   private string crafterName_ = "";
   /// <summary>
-  /// 宗师署名（非空时展示「宗师 XXX 亲手撰」或佩戴雅号印款）。
+  /// 宗师署名，只存玩家名。
   /// </summary>
   [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
   [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
@@ -205,7 +206,7 @@ public sealed partial class CraftedSkillBookEntry : pb::IMessage<CraftedSkillBoo
   public const int CrafterPlayerIdFieldNumber = 7;
   private ulong crafterPlayerId_;
   /// <summary>
-  /// 宗师玩家 ID（仅追溯，0 = 非宗师出品）。
+  /// 宗师玩家 ID；0 = 非宗师出品。
   /// </summary>
   [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
   [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
@@ -213,6 +214,21 @@ public sealed partial class CraftedSkillBookEntry : pb::IMessage<CraftedSkillBoo
     get { return crafterPlayerId_; }
     set {
       crafterPlayerId_ = value;
+    }
+  }
+
+  /// <summary>Field number for the "crafter_title_id" field.</summary>
+  public const int CrafterTitleIdFieldNumber = 8;
+  private uint crafterTitleId_;
+  /// <summary>
+  /// 署名时佩戴的名匠雅号 ID（0 = 没戴，1..6）；客户端按它与 crafter_name 拼「雅号·名字」。
+  /// </summary>
+  [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+  [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+  public uint CrafterTitleId {
+    get { return crafterTitleId_; }
+    set {
+      crafterTitleId_ = value;
     }
   }
 
@@ -238,6 +254,7 @@ public sealed partial class CraftedSkillBookEntry : pb::IMessage<CraftedSkillBoo
     if (Bound != other.Bound) return false;
     if (CrafterName != other.CrafterName) return false;
     if (CrafterPlayerId != other.CrafterPlayerId) return false;
+    if (CrafterTitleId != other.CrafterTitleId) return false;
     return Equals(_unknownFields, other._unknownFields);
   }
 
@@ -252,6 +269,7 @@ public sealed partial class CraftedSkillBookEntry : pb::IMessage<CraftedSkillBoo
     if (Bound != false) hash ^= Bound.GetHashCode();
     if (CrafterName.Length != 0) hash ^= CrafterName.GetHashCode();
     if (CrafterPlayerId != 0UL) hash ^= CrafterPlayerId.GetHashCode();
+    if (CrafterTitleId != 0) hash ^= CrafterTitleId.GetHashCode();
     if (_unknownFields != null) {
       hash ^= _unknownFields.GetHashCode();
     }
@@ -298,6 +316,10 @@ public sealed partial class CraftedSkillBookEntry : pb::IMessage<CraftedSkillBoo
       output.WriteRawTag(56);
       output.WriteUInt64(CrafterPlayerId);
     }
+    if (CrafterTitleId != 0) {
+      output.WriteRawTag(64);
+      output.WriteUInt32(CrafterTitleId);
+    }
     if (_unknownFields != null) {
       _unknownFields.WriteTo(output);
     }
@@ -336,6 +358,10 @@ public sealed partial class CraftedSkillBookEntry : pb::IMessage<CraftedSkillBoo
       output.WriteRawTag(56);
       output.WriteUInt64(CrafterPlayerId);
     }
+    if (CrafterTitleId != 0) {
+      output.WriteRawTag(64);
+      output.WriteUInt32(CrafterTitleId);
+    }
     if (_unknownFields != null) {
       _unknownFields.WriteTo(ref output);
     }
@@ -366,6 +392,9 @@ public sealed partial class CraftedSkillBookEntry : pb::IMessage<CraftedSkillBoo
     }
     if (CrafterPlayerId != 0UL) {
       size += 1 + pb::CodedOutputStream.ComputeUInt64Size(CrafterPlayerId);
+    }
+    if (CrafterTitleId != 0) {
+      size += 1 + pb::CodedOutputStream.ComputeUInt32Size(CrafterTitleId);
     }
     if (_unknownFields != null) {
       size += _unknownFields.CalculateSize();
@@ -399,6 +428,9 @@ public sealed partial class CraftedSkillBookEntry : pb::IMessage<CraftedSkillBoo
     }
     if (other.CrafterPlayerId != 0UL) {
       CrafterPlayerId = other.CrafterPlayerId;
+    }
+    if (other.CrafterTitleId != 0) {
+      CrafterTitleId = other.CrafterTitleId;
     }
     _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
   }
@@ -447,6 +479,10 @@ public sealed partial class CraftedSkillBookEntry : pb::IMessage<CraftedSkillBoo
           CrafterPlayerId = input.ReadUInt64();
           break;
         }
+        case 64: {
+          CrafterTitleId = input.ReadUInt32();
+          break;
+        }
       }
     }
   #endif
@@ -492,6 +528,10 @@ public sealed partial class CraftedSkillBookEntry : pb::IMessage<CraftedSkillBoo
         }
         case 56: {
           CrafterPlayerId = input.ReadUInt64();
+          break;
+        }
+        case 64: {
+          CrafterTitleId = input.ReadUInt32();
           break;
         }
       }

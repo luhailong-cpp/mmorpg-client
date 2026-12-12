@@ -2,6 +2,7 @@
 using System;
 using System.IO;
 using System.Linq;
+using MmorpgClient.Table;
 using MmorpgClient.UI.Ugui;
 using MmorpgClient.UI.Ugui.Attribute;
 using MmorpgClient.UI.Ugui.Gameplay;
@@ -16,6 +17,9 @@ using UnityEngine.UI;
 /// <summary>Production UI integration fixtures. No account, game session or live requests are created.</summary>
 public static class EquipmentIntegrationVerification
 {
+    // 服务端只发配置表行 ID；样例文字写进客户端配置表。验收在独立的编辑器进程里跑，跑完即退出，不还原。
+    private static readonly TableRowOverlay TableText = new TableRowOverlay();
+
     public static string OutputDirectory = "E:/work/image/designs/equipment-ui-20261009/integration-qa";
 
     [MenuItem("MMORPG/UI/Capture connected equipment screens")]
@@ -202,10 +206,10 @@ public static class EquipmentIntegrationVerification
     {
         var bag = new BagInfo { Layout = new BagLayoutInfo { BagType = 0, Capacity = 56, CanSort = true }, Currency = new CurrencyComp() };
         bag.Currency.Values.Add(new ulong[] { 128640, 280, 1680 });
-        bag.Items.Add(new BagItemInfo { ItemId = 9001, ConfigId = 101, Name = "回春草", Count = 3, MaxStack = 99 });
+        bag.Items.Add(TableText.Describe(new BagItemInfo { ItemId = 9001, ConfigId = 101, Count = 3, MaxStack = 99 }, new ItemTable { Id = 101, Name = "回春草" }));
         bag.Layout.Slots.Add(new BagSlotInfo { Slot = 0, ItemId = 9001, Width = 1, Height = 1 });
-        var sword = new BagItemInfo { ItemId = 5001, ConfigId = 1105, Name = "惊雷剑", Count = 1, MaxStack = 1,
-            EquipKind = 11, EquipLevel = 80, IconKey = "UI/Ugui/EquipmentV1/icon_sword", Description = "编辑器布局样例" };
+        var sword = TableText.Describe(new BagItemInfo { ItemId = 5001, ConfigId = 1105, Count = 1, MaxStack = 1,
+            EquipKind = 11, EquipLevel = 80, IconKey = "UI/Ugui/EquipmentV1/icon_sword" }, new ItemTable { Id = 1105, Name = "惊雷剑", Description = "编辑器布局样例" });
         sword.BaseAttrs.Add(Line(1, "伤害", 0, 0, 1620));
         sword.Affixes.Add(Line(17, "所有技能上升", 1, 0, 5, 5));
         sword.Affixes.Add(Line(12, "物理必杀率", 1, 1, 8, 10, true));
@@ -221,9 +225,9 @@ public static class EquipmentIntegrationVerification
     {
         var equipment = new BagInfo { Layout = new BagLayoutInfo { BagType = 2, Capacity = 7 } };
         string[] names = { "武器", "帽子", "衣服", "鞋子" };
-        for (uint i = 0; i < 4; i++) equipment.Layout.EquipSlots.Add(new EquipSlotInfo { Slot = i + 3, EquipKind = i + 11, Name = names[i] });
-        var boots = new BagItemInfo { ItemId = 7001, ConfigId = 1405, Name = "惊雷靴", Count = 1, MaxStack = 1,
-            EquipKind = 14, EquipLevel = 80, IconKey = "UI/Ugui/EquipmentV1/icon_boots", Description = "编辑器布局样例" };
+        for (uint i = 0; i < 4; i++) equipment.Layout.EquipSlots.Add(TableText.Describe(new EquipSlotInfo { Slot = i + 3, EquipKind = i + 11 }, new EquipSlotTable { Id = i + 3, Name = names[i] }));
+        var boots = TableText.Describe(new BagItemInfo { ItemId = 7001, ConfigId = 1405, Count = 1, MaxStack = 1,
+            EquipKind = 14, EquipLevel = 80, IconKey = "UI/Ugui/EquipmentV1/icon_boots" }, new ItemTable { Id = 1405, Name = "惊雷靴", Description = "编辑器布局样例" });
         boots.BaseAttrs.Add(Line(8, "防御", 0, 0, 486));
         boots.BaseAttrs.Add(Line(11, "速度", 0, 1, 328));
         boots.Affixes.Add(Line(6, "敏捷", 1, 0, 15, 20));
@@ -235,22 +239,20 @@ public static class EquipmentIntegrationVerification
     }
 
     private static EquipAttrLineInfo Line(uint id, string name, uint tier, uint seq, ulong value, ulong cap = 0, bool percent = false)
-        => new EquipAttrLineInfo { AttrId = id, Name = name, Tier = tier, Seq = seq, Value = value, Cap = cap, Percent = percent };
+        => TableText.Describe(new EquipAttrLineInfo { AttrId = id, Tier = tier, Seq = seq, Value = value, Cap = cap, Percent = percent }, new EquipAttributeTable { Id = id, Name = name });
 
     private static AttributePanelInfo CharacterFixture()
     {
         var data = new AttributePanelInfo { ActiveSchemeId = 1, MaxSchemes = 3, Level = 80, CreateSchemeCostGold = 100000 };
         data.Schemes.Add(new AttributeSchemeInfo { SchemeId = 1, Name = "方案一" });
-        data.Pools.Add(new AttributePoolInfo { PoolId = 1, Name = "属性点", Total = 320, Remaining = 10, Unlocked = true, DimensionCap = 320 });
+        data.Pools.Add(TableText.Describe(new AttributePoolInfo { PoolId = 1, Total = 320, Remaining = 10, Unlocked = true, DimensionCap = 320 }, new AttributePoolTable { Id = 1, Name = "属性点" }));
         string[] names = { "体质", "灵力", "力量", "敏捷" };
-        for (uint i = 0; i < 4; i++) data.Dimensions.Add(new AttributeDimensionInfo { DimensionId = 101 + i, PoolId = 1,
-            Name = names[i], Desc = "编辑器样例：装备加成由服务器提供", Value = 152 + i * 15, Allocated = 60, Bonus = 12 + i * 15, Cap = 320, Sort = i });
+        for (uint i = 0; i < 4; i++) data.Dimensions.Add(TableText.Describe(new AttributeDimensionInfo { DimensionId = 101 + i, PoolId = 1, Value = 152 + i * 15, Allocated = 60, Bonus = 12 + i * 15, Cap = 320, Sort = i }, new AttributeDimensionTable { Id = 101 + i, Name = names[i], Desc = "编辑器样例：装备加成由服务器提供" }));
         data.Derived = new DerivedAttributeInfo { Health = 5800, MaxHealth = 5800, Mana = 2300, MaxMana = 2300,
             PhysicalAttack = 1380, MagicAttack = 2180, Speed = 860, Defense = 960 };
         string[] combatNames = { "物理必杀率", "法术必杀率", "连击率", "反击率", "反震率", "所有技能上升", "忽视所有抗异常",
             "抗中毒", "抗冰冻", "抗昏睡", "抗遗忘", "抗混乱", "所有抗异常", "法术抗性", "物理抗性" };
-        for (uint i = 0; i < combatNames.Length; i++) data.Combat.Add(new CombatAttributeInfo { CombatId = i + 1,
-            Name = combatNames[i], Value = i == 5 ? 5UL : 8 + i, Percent = i != 5, Sort = i });
+        for (uint i = 0; i < combatNames.Length; i++) data.Combat.Add(TableText.Describe(new CombatAttributeInfo { AttributeId = 9100u + i, CombatId = i + 1, Value = i == 5 ? 5UL : 8 + i, Percent = i != 5, Sort = i }, new EquipAttributeTable { Id = 9100u + i, Name = combatNames[i] }));
         return data;
     }
 }

@@ -827,9 +827,9 @@ namespace MmorpgClient.Game.Battle
                             break;
                         case Match.QueueState.NotQueued:
                             if (_recoveryBlocked) return;
-                            if (_globalQueue && _joinIntent != null && (_joinOutcomeUnknown || _cancelRequested) && !resp.RequestCancelled)
+                            if (_globalQueue && _joinIntent != null && (_joinOutcomeUnknown || _cancelRequested) && !resp.RequestCancelled && !JoinIntentExpired())
                             {
-                                // 迟到 Join 仍可能提交。只有同一请求的撤销墓碑才证明它不会再入队。
+                                // 迟到 Join 仍可能提交。只有同一请求的撤销墓碑才证明它不会再入队;原件已过保留期的例外见 JoinIntentExpired。
                                 if (_cancelRequested) SendGlobalCancellation();
                                 return;
                             }
@@ -872,6 +872,16 @@ namespace MmorpgClient.Game.Battle
                 if (_joinIntent != null) { _globalQueue = true; _joinSent = true; _joinOutcomeUnknown = true; if (Phase == BattlePhase.None) SetPhase(BattlePhase.Queued); }
             }
             catch (Exception) { _recoveryBlocked = true; _globalQueue = true; _joinSent = true; OnError?.Invoke(UiText.Get(UiTextIds.GAME_BATTLE_0016)); SetPhase(BattlePhase.Queued); }
+        }
+        /// <summary>
+        /// 这笔入队的本机原件是否已作废(过了保留期,存储按不存在处理)。服务端到期会清掉它的收据(go/match 的 requestReceiptRetention),
+        /// 再也不会回「已撤销」;客户端从不重发入队,过了保留期的请求也不可能还在路上,所以这时「不在排」就是最终结论,不再等撤销墓碑。
+        /// 读不出来时回 false,照旧等服务端答复。
+        /// </summary>
+        private bool JoinIntentExpired()
+        {
+            try { return QueueRecovery != null && QueueRecovery.Read(MyPlayerId, out _) == null; }
+            catch (Exception) { return false; }
         }
         private void TryClearRecovery()
         {

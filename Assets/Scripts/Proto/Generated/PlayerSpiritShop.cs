@@ -26,49 +26,48 @@ public static partial class PlayerSpiritShopReflection {
           "L2RiL3Byb3RvX29wdGlvbi5wcm90bxobcHJvdG8vY29tbW9uL2Jhc2UvdGlw",
           "LnByb3RvGhxwcm90by9zY2VuZS9wbGF5ZXJfYmFnLnByb3RvIlAKE1NwaXJp",
           "dFNob3BJdGVtRW50cnkSFgoOaXRlbV9jb25maWdfaWQYASABKA0SEgoKaXRl",
-          "bV9jb3VudBgCIAEoDRINCgVib3VuZBgDIAEoCCKOAQoYU3Bpcml0U2hvcExp",
-          "bWl0R3JvdXBWaWV3EhAKCGdyb3VwX2lkGAEgASgNEgwKBG5hbWUYAiABKAkS",
-          "EgoKcmVzZXRfa2luZBgDIAEoDRISCgptYXhfd2VpZ2h0GAQgASgNEhMKC3Vz",
-          "ZWRfd2VpZ2h0GAUgASgNEhUKDW5leHRfcmVzZXRfbXMYBiABKAQijwQKE1Nw",
-          "aXJpdFNob3BHb29kc1ZpZXcSEAoIZ29vZHNfaWQYASABKA0SDgoGdGFiX2lk",
-          "GAIgASgNEhIKCnNvcnRfb3JkZXIYAyABKA0SDAoEbmFtZRgEIAEoCRITCgtk",
-          "ZXNjcmlwdGlvbhgFIAEoCRIQCghpY29uX2tleRgGIAEoCRISCgpiYWRnZV90",
-          "ZXh0GAcgASgJEhUKDWN1cnJlbmN5X3R5cGUYCCABKA0SEgoKdW5pdF9wcmlj",
-          "ZRgJIAEoBBIbChNtYXhfYnV5X3Blcl9yZXF1ZXN0GAogASgNEiMKBWl0ZW1z",
-          "GAsgAygLMhQuU3Bpcml0U2hvcEl0ZW1FbnRyeRIYChBsaW1pdF9yZXNldF9r",
-          "aW5kGAwgASgNEhMKC2xpbWl0X2NvdW50GA0gASgNEhQKDGJvdWdodF9jb3Vu",
-          "dBgOIAEoDRIWCg5saW1pdF9ncm91cF9pZBgPIAEoDRIaChJsaW1pdF9ncm91",
-          "cF93ZWlnaHQYECABKA0SFQoNbmV4dF9yZXNldF9tcxgRIAEoBBIVCg1zdGFy",
-          "dF90aW1lX21zGBIgASgEEhMKC2VuZF90aW1lX21zGBMgASgEEhIKCmdyYW50",
-          "X21vZGUYFCABKA0SFgoOb3JpZ2luYWxfcHJpY2UYFSABKAQSEQoJbWluX2xl",
-          "dmVsGBYgASgNEhEKCW1heF9sZXZlbBgXIAEoDSLMAQoOU3Bpcml0U2hvcElu",
-          "Zm8SFgoOc2VydmVyX3RpbWVfbXMYASABKAQSFQoNc2hvcF9yZXZpc2lvbhgC",
-          "IAEoBBIXCg9kaWFtb25kX2JhbGFuY2UYAyABKAQSHAoUYmluZF9kaWFtb25k",
-          "X2JhbGFuY2UYBCABKAQSLwoMbGltaXRfZ3JvdXBzGAUgAygLMhkuU3Bpcml0",
-          "U2hvcExpbWl0R3JvdXBWaWV3EiMKBWdvb2RzGAYgAygLMhQuU3Bpcml0U2hv",
-          "cEdvb2RzVmlldyIaChhHZXRTcGlyaXRTaG9wSW5mb1JlcXVlc3QiYgoZR2V0",
-          "U3Bpcml0U2hvcEluZm9SZXNwb25zZRImCg1lcnJvcl9tZXNzYWdlGAEgASgL",
-          "Mg8uVGlwSW5mb01lc3NhZ2USHQoEaW5mbxgCIAEoCzIPLlNwaXJpdFNob3BJ",
-          "bmZvIt0BChlCdXlTcGlyaXRTaG9wR29vZHNSZXF1ZXN0EhkKEWNsaWVudF9y",
-          "ZXF1ZXN0X2lkGAEgASgEEhAKCGdvb2RzX2lkGAIgASgNEg0KBWNvdW50GAMg",
-          "ASgNEh4KFmV4cGVjdGVkX2N1cnJlbmN5X3R5cGUYBCABKA0SGwoTZXhwZWN0",
-          "ZWRfdW5pdF9wcmljZRgFIAEoBBIsCg5leHBlY3RlZF9pdGVtcxgGIAMoCzIU",
-          "LlNwaXJpdFNob3BJdGVtRW50cnkSGQoRY2hvc2VuX2l0ZW1faW5kZXgYByAB",
-          "KA0ijAEKGkJ1eVNwaXJpdFNob3BHb29kc1Jlc3BvbnNlEiYKDWVycm9yX21l",
-          "c3NhZ2UYASABKAsyDy5UaXBJbmZvTWVzc2FnZRIdCgRpbmZvGAIgASgLMg8u",
-          "U3Bpcml0U2hvcEluZm8SFQoDYmFnGAMgASgLMgguQmFnSW5mbxIQCghyZXBs",
-          "YXllZBgEIAEoCDLEAQobU2NlbmVTcGlyaXRTaG9wQ2xpZW50UGxheWVyEkoK",
-          "EUdldFNwaXJpdFNob3BJbmZvEhkuR2V0U3Bpcml0U2hvcEluZm9SZXF1ZXN0",
-          "GhouR2V0U3Bpcml0U2hvcEluZm9SZXNwb25zZRJNChJCdXlTcGlyaXRTaG9w",
-          "R29vZHMSGi5CdXlTcGlyaXRTaG9wR29vZHNSZXF1ZXN0GhsuQnV5U3Bpcml0",
-          "U2hvcEdvb2RzUmVzcG9uc2UaCoCowwEBiKjDAQFCDloFc2NlbmWAAQGY1GED",
-          "YgZwcm90bzM="));
+          "bV9jb3VudBgCIAEoDRINCgVib3VuZBgDIAEoCCKMAQoYU3Bpcml0U2hvcExp",
+          "bWl0R3JvdXBWaWV3EhAKCGdyb3VwX2lkGAEgASgNEhIKCnJlc2V0X2tpbmQY",
+          "AyABKA0SEgoKbWF4X3dlaWdodBgEIAEoDRITCgt1c2VkX3dlaWdodBgFIAEo",
+          "DRIVCg1uZXh0X3Jlc2V0X21zGAYgASgESgQIAhADUgRuYW1lIokEChNTcGly",
+          "aXRTaG9wR29vZHNWaWV3EhAKCGdvb2RzX2lkGAEgASgNEg4KBnRhYl9pZBgC",
+          "IAEoDRISCgpzb3J0X29yZGVyGAMgASgNEhAKCGljb25fa2V5GAYgASgJEhUK",
+          "DWN1cnJlbmN5X3R5cGUYCCABKA0SEgoKdW5pdF9wcmljZRgJIAEoBBIbChNt",
+          "YXhfYnV5X3Blcl9yZXF1ZXN0GAogASgNEiMKBWl0ZW1zGAsgAygLMhQuU3Bp",
+          "cml0U2hvcEl0ZW1FbnRyeRIYChBsaW1pdF9yZXNldF9raW5kGAwgASgNEhMK",
+          "C2xpbWl0X2NvdW50GA0gASgNEhQKDGJvdWdodF9jb3VudBgOIAEoDRIWCg5s",
+          "aW1pdF9ncm91cF9pZBgPIAEoDRIaChJsaW1pdF9ncm91cF93ZWlnaHQYECAB",
+          "KA0SFQoNbmV4dF9yZXNldF9tcxgRIAEoBBIVCg1zdGFydF90aW1lX21zGBIg",
+          "ASgEEhMKC2VuZF90aW1lX21zGBMgASgEEhIKCmdyYW50X21vZGUYFCABKA0S",
+          "FgoOb3JpZ2luYWxfcHJpY2UYFSABKAQSEQoJbWluX2xldmVsGBYgASgNEhEK",
+          "CW1heF9sZXZlbBgXIAEoDUoECAQQBUoECAUQBkoECAcQCFIEbmFtZVILZGVz",
+          "Y3JpcHRpb25SCmJhZGdlX3RleHQizAEKDlNwaXJpdFNob3BJbmZvEhYKDnNl",
+          "cnZlcl90aW1lX21zGAEgASgEEhUKDXNob3BfcmV2aXNpb24YAiABKAQSFwoP",
+          "ZGlhbW9uZF9iYWxhbmNlGAMgASgEEhwKFGJpbmRfZGlhbW9uZF9iYWxhbmNl",
+          "GAQgASgEEi8KDGxpbWl0X2dyb3VwcxgFIAMoCzIZLlNwaXJpdFNob3BMaW1p",
+          "dEdyb3VwVmlldxIjCgVnb29kcxgGIAMoCzIULlNwaXJpdFNob3BHb29kc1Zp",
+          "ZXciGgoYR2V0U3Bpcml0U2hvcEluZm9SZXF1ZXN0ImIKGUdldFNwaXJpdFNo",
+          "b3BJbmZvUmVzcG9uc2USJgoNZXJyb3JfbWVzc2FnZRgBIAEoCzIPLlRpcElu",
+          "Zm9NZXNzYWdlEh0KBGluZm8YAiABKAsyDy5TcGlyaXRTaG9wSW5mbyLdAQoZ",
+          "QnV5U3Bpcml0U2hvcEdvb2RzUmVxdWVzdBIZChFjbGllbnRfcmVxdWVzdF9p",
+          "ZBgBIAEoBBIQCghnb29kc19pZBgCIAEoDRINCgVjb3VudBgDIAEoDRIeChZl",
+          "eHBlY3RlZF9jdXJyZW5jeV90eXBlGAQgASgNEhsKE2V4cGVjdGVkX3VuaXRf",
+          "cHJpY2UYBSABKAQSLAoOZXhwZWN0ZWRfaXRlbXMYBiADKAsyFC5TcGlyaXRT",
+          "aG9wSXRlbUVudHJ5EhkKEWNob3Nlbl9pdGVtX2luZGV4GAcgASgNIowBChpC",
+          "dXlTcGlyaXRTaG9wR29vZHNSZXNwb25zZRImCg1lcnJvcl9tZXNzYWdlGAEg",
+          "ASgLMg8uVGlwSW5mb01lc3NhZ2USHQoEaW5mbxgCIAEoCzIPLlNwaXJpdFNo",
+          "b3BJbmZvEhUKA2JhZxgDIAEoCzIILkJhZ0luZm8SEAoIcmVwbGF5ZWQYBCAB",
+          "KAgyxAEKG1NjZW5lU3Bpcml0U2hvcENsaWVudFBsYXllchJKChFHZXRTcGly",
+          "aXRTaG9wSW5mbxIZLkdldFNwaXJpdFNob3BJbmZvUmVxdWVzdBoaLkdldFNw",
+          "aXJpdFNob3BJbmZvUmVzcG9uc2USTQoSQnV5U3Bpcml0U2hvcEdvb2RzEhou",
+          "QnV5U3Bpcml0U2hvcEdvb2RzUmVxdWVzdBobLkJ1eVNwaXJpdFNob3BHb29k",
+          "c1Jlc3BvbnNlGgqAqMMBAYiowwEBQg5aBXNjZW5lgAEBmNRhA2IGcHJvdG8z"));
     descriptor = pbr::FileDescriptor.FromGeneratedCode(descriptorData,
         new pbr::FileDescriptor[] { global::ProtoOptionReflection.Descriptor, global::TipReflection.Descriptor, global::PlayerBagReflection.Descriptor, },
         new pbr::GeneratedClrTypeInfo(null, null, new pbr::GeneratedClrTypeInfo[] {
           new pbr::GeneratedClrTypeInfo(typeof(global::SpiritShopItemEntry), global::SpiritShopItemEntry.Parser, new[]{ "ItemConfigId", "ItemCount", "Bound" }, null, null, null, null),
-          new pbr::GeneratedClrTypeInfo(typeof(global::SpiritShopLimitGroupView), global::SpiritShopLimitGroupView.Parser, new[]{ "GroupId", "Name", "ResetKind", "MaxWeight", "UsedWeight", "NextResetMs" }, null, null, null, null),
-          new pbr::GeneratedClrTypeInfo(typeof(global::SpiritShopGoodsView), global::SpiritShopGoodsView.Parser, new[]{ "GoodsId", "TabId", "SortOrder", "Name", "Description", "IconKey", "BadgeText", "CurrencyType", "UnitPrice", "MaxBuyPerRequest", "Items", "LimitResetKind", "LimitCount", "BoughtCount", "LimitGroupId", "LimitGroupWeight", "NextResetMs", "StartTimeMs", "EndTimeMs", "GrantMode", "OriginalPrice", "MinLevel", "MaxLevel" }, null, null, null, null),
+          new pbr::GeneratedClrTypeInfo(typeof(global::SpiritShopLimitGroupView), global::SpiritShopLimitGroupView.Parser, new[]{ "GroupId", "ResetKind", "MaxWeight", "UsedWeight", "NextResetMs" }, null, null, null, null),
+          new pbr::GeneratedClrTypeInfo(typeof(global::SpiritShopGoodsView), global::SpiritShopGoodsView.Parser, new[]{ "GoodsId", "TabId", "SortOrder", "IconKey", "CurrencyType", "UnitPrice", "MaxBuyPerRequest", "Items", "LimitResetKind", "LimitCount", "BoughtCount", "LimitGroupId", "LimitGroupWeight", "NextResetMs", "StartTimeMs", "EndTimeMs", "GrantMode", "OriginalPrice", "MinLevel", "MaxLevel" }, null, null, null, null),
           new pbr::GeneratedClrTypeInfo(typeof(global::SpiritShopInfo), global::SpiritShopInfo.Parser, new[]{ "ServerTimeMs", "ShopRevision", "DiamondBalance", "BindDiamondBalance", "LimitGroups", "Goods" }, null, null, null, null),
           new pbr::GeneratedClrTypeInfo(typeof(global::GetSpiritShopInfoRequest), global::GetSpiritShopInfoRequest.Parser, null, null, null, null, null),
           new pbr::GeneratedClrTypeInfo(typeof(global::GetSpiritShopInfoResponse), global::GetSpiritShopInfoResponse.Parser, new[]{ "ErrorMessage", "Info" }, null, null, null, null),
@@ -388,7 +387,6 @@ public sealed partial class SpiritShopLimitGroupView : pb::IMessage<SpiritShopLi
   [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
   public SpiritShopLimitGroupView(SpiritShopLimitGroupView other) : this() {
     groupId_ = other.groupId_;
-    name_ = other.name_;
     resetKind_ = other.resetKind_;
     maxWeight_ = other.maxWeight_;
     usedWeight_ = other.usedWeight_;
@@ -411,18 +409,6 @@ public sealed partial class SpiritShopLimitGroupView : pb::IMessage<SpiritShopLi
     get { return groupId_; }
     set {
       groupId_ = value;
-    }
-  }
-
-  /// <summary>Field number for the "name" field.</summary>
-  public const int NameFieldNumber = 2;
-  private string name_ = "";
-  [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-  [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-  public string Name {
-    get { return name_; }
-    set {
-      name_ = pb::ProtoPreconditions.CheckNotNull(value, "value");
     }
   }
 
@@ -502,7 +488,6 @@ public sealed partial class SpiritShopLimitGroupView : pb::IMessage<SpiritShopLi
       return true;
     }
     if (GroupId != other.GroupId) return false;
-    if (Name != other.Name) return false;
     if (ResetKind != other.ResetKind) return false;
     if (MaxWeight != other.MaxWeight) return false;
     if (UsedWeight != other.UsedWeight) return false;
@@ -515,7 +500,6 @@ public sealed partial class SpiritShopLimitGroupView : pb::IMessage<SpiritShopLi
   public override int GetHashCode() {
     int hash = 1;
     if (GroupId != 0) hash ^= GroupId.GetHashCode();
-    if (Name.Length != 0) hash ^= Name.GetHashCode();
     if (ResetKind != 0) hash ^= ResetKind.GetHashCode();
     if (MaxWeight != 0) hash ^= MaxWeight.GetHashCode();
     if (UsedWeight != 0) hash ^= UsedWeight.GetHashCode();
@@ -541,10 +525,6 @@ public sealed partial class SpiritShopLimitGroupView : pb::IMessage<SpiritShopLi
     if (GroupId != 0) {
       output.WriteRawTag(8);
       output.WriteUInt32(GroupId);
-    }
-    if (Name.Length != 0) {
-      output.WriteRawTag(18);
-      output.WriteString(Name);
     }
     if (ResetKind != 0) {
       output.WriteRawTag(24);
@@ -576,10 +556,6 @@ public sealed partial class SpiritShopLimitGroupView : pb::IMessage<SpiritShopLi
       output.WriteRawTag(8);
       output.WriteUInt32(GroupId);
     }
-    if (Name.Length != 0) {
-      output.WriteRawTag(18);
-      output.WriteString(Name);
-    }
     if (ResetKind != 0) {
       output.WriteRawTag(24);
       output.WriteUInt32(ResetKind);
@@ -609,9 +585,6 @@ public sealed partial class SpiritShopLimitGroupView : pb::IMessage<SpiritShopLi
     if (GroupId != 0) {
       size += 1 + pb::CodedOutputStream.ComputeUInt32Size(GroupId);
     }
-    if (Name.Length != 0) {
-      size += 1 + pb::CodedOutputStream.ComputeStringSize(Name);
-    }
     if (ResetKind != 0) {
       size += 1 + pb::CodedOutputStream.ComputeUInt32Size(ResetKind);
     }
@@ -638,9 +611,6 @@ public sealed partial class SpiritShopLimitGroupView : pb::IMessage<SpiritShopLi
     }
     if (other.GroupId != 0) {
       GroupId = other.GroupId;
-    }
-    if (other.Name.Length != 0) {
-      Name = other.Name;
     }
     if (other.ResetKind != 0) {
       ResetKind = other.ResetKind;
@@ -675,10 +645,6 @@ public sealed partial class SpiritShopLimitGroupView : pb::IMessage<SpiritShopLi
           break;
         case 8: {
           GroupId = input.ReadUInt32();
-          break;
-        }
-        case 18: {
-          Name = input.ReadString();
           break;
         }
         case 24: {
@@ -718,10 +684,6 @@ public sealed partial class SpiritShopLimitGroupView : pb::IMessage<SpiritShopLi
           break;
         case 8: {
           GroupId = input.ReadUInt32();
-          break;
-        }
-        case 18: {
-          Name = input.ReadString();
           break;
         }
         case 24: {
@@ -785,10 +747,7 @@ public sealed partial class SpiritShopGoodsView : pb::IMessage<SpiritShopGoodsVi
     goodsId_ = other.goodsId_;
     tabId_ = other.tabId_;
     sortOrder_ = other.sortOrder_;
-    name_ = other.name_;
-    description_ = other.description_;
     iconKey_ = other.iconKey_;
-    badgeText_ = other.badgeText_;
     currencyType_ = other.currencyType_;
     unitPrice_ = other.unitPrice_;
     maxBuyPerRequest_ = other.maxBuyPerRequest_;
@@ -853,30 +812,6 @@ public sealed partial class SpiritShopGoodsView : pb::IMessage<SpiritShopGoodsVi
     }
   }
 
-  /// <summary>Field number for the "name" field.</summary>
-  public const int NameFieldNumber = 4;
-  private string name_ = "";
-  [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-  [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-  public string Name {
-    get { return name_; }
-    set {
-      name_ = pb::ProtoPreconditions.CheckNotNull(value, "value");
-    }
-  }
-
-  /// <summary>Field number for the "description" field.</summary>
-  public const int DescriptionFieldNumber = 5;
-  private string description_ = "";
-  [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-  [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-  public string Description {
-    get { return description_; }
-    set {
-      description_ = pb::ProtoPreconditions.CheckNotNull(value, "value");
-    }
-  }
-
   /// <summary>Field number for the "icon_key" field.</summary>
   public const int IconKeyFieldNumber = 6;
   private string iconKey_ = "";
@@ -886,18 +821,6 @@ public sealed partial class SpiritShopGoodsView : pb::IMessage<SpiritShopGoodsVi
     get { return iconKey_; }
     set {
       iconKey_ = pb::ProtoPreconditions.CheckNotNull(value, "value");
-    }
-  }
-
-  /// <summary>Field number for the "badge_text" field.</summary>
-  public const int BadgeTextFieldNumber = 7;
-  private string badgeText_ = "";
-  [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-  [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-  public string BadgeText {
-    get { return badgeText_; }
-    set {
-      badgeText_ = pb::ProtoPreconditions.CheckNotNull(value, "value");
     }
   }
 
@@ -1158,10 +1081,7 @@ public sealed partial class SpiritShopGoodsView : pb::IMessage<SpiritShopGoodsVi
     if (GoodsId != other.GoodsId) return false;
     if (TabId != other.TabId) return false;
     if (SortOrder != other.SortOrder) return false;
-    if (Name != other.Name) return false;
-    if (Description != other.Description) return false;
     if (IconKey != other.IconKey) return false;
-    if (BadgeText != other.BadgeText) return false;
     if (CurrencyType != other.CurrencyType) return false;
     if (UnitPrice != other.UnitPrice) return false;
     if (MaxBuyPerRequest != other.MaxBuyPerRequest) return false;
@@ -1188,10 +1108,7 @@ public sealed partial class SpiritShopGoodsView : pb::IMessage<SpiritShopGoodsVi
     if (GoodsId != 0) hash ^= GoodsId.GetHashCode();
     if (TabId != 0) hash ^= TabId.GetHashCode();
     if (SortOrder != 0) hash ^= SortOrder.GetHashCode();
-    if (Name.Length != 0) hash ^= Name.GetHashCode();
-    if (Description.Length != 0) hash ^= Description.GetHashCode();
     if (IconKey.Length != 0) hash ^= IconKey.GetHashCode();
-    if (BadgeText.Length != 0) hash ^= BadgeText.GetHashCode();
     if (CurrencyType != 0) hash ^= CurrencyType.GetHashCode();
     if (UnitPrice != 0UL) hash ^= UnitPrice.GetHashCode();
     if (MaxBuyPerRequest != 0) hash ^= MaxBuyPerRequest.GetHashCode();
@@ -1238,21 +1155,9 @@ public sealed partial class SpiritShopGoodsView : pb::IMessage<SpiritShopGoodsVi
       output.WriteRawTag(24);
       output.WriteUInt32(SortOrder);
     }
-    if (Name.Length != 0) {
-      output.WriteRawTag(34);
-      output.WriteString(Name);
-    }
-    if (Description.Length != 0) {
-      output.WriteRawTag(42);
-      output.WriteString(Description);
-    }
     if (IconKey.Length != 0) {
       output.WriteRawTag(50);
       output.WriteString(IconKey);
-    }
-    if (BadgeText.Length != 0) {
-      output.WriteRawTag(58);
-      output.WriteString(BadgeText);
     }
     if (CurrencyType != 0) {
       output.WriteRawTag(64);
@@ -1337,21 +1242,9 @@ public sealed partial class SpiritShopGoodsView : pb::IMessage<SpiritShopGoodsVi
       output.WriteRawTag(24);
       output.WriteUInt32(SortOrder);
     }
-    if (Name.Length != 0) {
-      output.WriteRawTag(34);
-      output.WriteString(Name);
-    }
-    if (Description.Length != 0) {
-      output.WriteRawTag(42);
-      output.WriteString(Description);
-    }
     if (IconKey.Length != 0) {
       output.WriteRawTag(50);
       output.WriteString(IconKey);
-    }
-    if (BadgeText.Length != 0) {
-      output.WriteRawTag(58);
-      output.WriteString(BadgeText);
     }
     if (CurrencyType != 0) {
       output.WriteRawTag(64);
@@ -1433,17 +1326,8 @@ public sealed partial class SpiritShopGoodsView : pb::IMessage<SpiritShopGoodsVi
     if (SortOrder != 0) {
       size += 1 + pb::CodedOutputStream.ComputeUInt32Size(SortOrder);
     }
-    if (Name.Length != 0) {
-      size += 1 + pb::CodedOutputStream.ComputeStringSize(Name);
-    }
-    if (Description.Length != 0) {
-      size += 1 + pb::CodedOutputStream.ComputeStringSize(Description);
-    }
     if (IconKey.Length != 0) {
       size += 1 + pb::CodedOutputStream.ComputeStringSize(IconKey);
-    }
-    if (BadgeText.Length != 0) {
-      size += 1 + pb::CodedOutputStream.ComputeStringSize(BadgeText);
     }
     if (CurrencyType != 0) {
       size += 1 + pb::CodedOutputStream.ComputeUInt32Size(CurrencyType);
@@ -1512,17 +1396,8 @@ public sealed partial class SpiritShopGoodsView : pb::IMessage<SpiritShopGoodsVi
     if (other.SortOrder != 0) {
       SortOrder = other.SortOrder;
     }
-    if (other.Name.Length != 0) {
-      Name = other.Name;
-    }
-    if (other.Description.Length != 0) {
-      Description = other.Description;
-    }
     if (other.IconKey.Length != 0) {
       IconKey = other.IconKey;
-    }
-    if (other.BadgeText.Length != 0) {
-      BadgeText = other.BadgeText;
     }
     if (other.CurrencyType != 0) {
       CurrencyType = other.CurrencyType;
@@ -1601,20 +1476,8 @@ public sealed partial class SpiritShopGoodsView : pb::IMessage<SpiritShopGoodsVi
           SortOrder = input.ReadUInt32();
           break;
         }
-        case 34: {
-          Name = input.ReadString();
-          break;
-        }
-        case 42: {
-          Description = input.ReadString();
-          break;
-        }
         case 50: {
           IconKey = input.ReadString();
-          break;
-        }
-        case 58: {
-          BadgeText = input.ReadString();
           break;
         }
         case 64: {
@@ -1712,20 +1575,8 @@ public sealed partial class SpiritShopGoodsView : pb::IMessage<SpiritShopGoodsVi
           SortOrder = input.ReadUInt32();
           break;
         }
-        case 34: {
-          Name = input.ReadString();
-          break;
-        }
-        case 42: {
-          Description = input.ReadString();
-          break;
-        }
         case 50: {
           IconKey = input.ReadString();
-          break;
-        }
-        case 58: {
-          BadgeText = input.ReadString();
           break;
         }
         case 64: {

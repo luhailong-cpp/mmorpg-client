@@ -1,4 +1,5 @@
 using MmorpgClient.Game.Skills;
+using MmorpgClient.Table;
 using MmorpgClient.UI.Ugui.Skills;
 using NUnit.Framework;
 
@@ -7,6 +8,12 @@ namespace MmorpgClient.Tests.EditMode.Skills
     /// <summary>技能书协议 → UI 模型的纯映射(服务端 docs/design/class-skills.md §4)。</summary>
     public sealed class SkillBookMapperTests
     {
+        // 服务端只发配置表行 ID；测试要的展示文字写进客户端配置表，每个用例结束还原。
+        private static readonly TableRowOverlay TableText = new TableRowOverlay();
+
+        [TearDown]
+        public void RestoreTableText() => TableText.Restore();
+
         private static ListSkillsResponse OneRow(SkillCatalogEntry row, uint classId = 3)
         {
             var book = new ListSkillsResponse { ClassId = classId, PlayerLevel = 12, CurrencyBalance = 777 };
@@ -17,13 +24,12 @@ namespace MmorpgClient.Tests.EditMode.Skills
         [Test]
         public void MapsEveryDisplayFieldFromTheServer()
         {
-            var row = new SkillCatalogEntry
+            var row = TableText.Describe(new SkillCatalogEntry
             {
-                SkillTableId = 1304, Name = "灵鼎护元", Description = "提升防御", IconKey = "UI/Skills/1304", ClassId = 3,
-                Category = "主动", Passive = false, TargetTeam = 2, MaxTargets = 3, UnlockLevel = 30, MaxRank = 10,
+                SkillTableId = 1304, IconKey = "UI/Skills/1304", ClassId = 3, Passive = false, TargetTeam = 2, MaxTargets = 3, UnlockLevel = 30, MaxRank = 10,
                 Rank = 0, RankLimit = 0, ManaPercent = 0.06, CooldownRounds = 3, NextRankCost = 400,
                 UpgradeBlockTipId = (uint)skill_error.KSkillLevelNotEnough, DurationRounds = 2,
-            };
+            }, new SkillTable { Id = 1304, Name = "灵鼎护元", Description = "提升防御" });
             var snapshot = SkillBookMapper.ToSnapshot(OneRow(row),
                 id => new SkillDefinition { id = id, className = "丹心", iconPath = "icons/1304.png" });
 
@@ -53,9 +59,21 @@ namespace MmorpgClient.Tests.EditMode.Skills
         public void PassiveRowsAreMarkedPassive()
         {
             var snapshot = SkillBookMapper.ToSnapshot(OneRow(new SkillCatalogEntry
-                { SkillTableId = 1306, ClassId = 3, Passive = true, TargetTeam = 3, Category = "被动" }), _ => null);
+                { SkillTableId = 1306, ClassId = 3, Passive = true, TargetTeam = 3 }), _ => null);
             Assert.That(snapshot.Find(1306).Definition.IsPassive, Is.True);
             Assert.That(snapshot.Find(1306).Definition.targetTeam, Is.EqualTo("self"));
+        }
+
+        [TestCase(0u, false, "主动")]
+        [TestCase(0u, true, "被动")]
+        [TestCase(1u, false, "主动")]
+        [TestCase(2u, true, "被动")]
+        [TestCase(3u, true, "追击")]
+        [TestCase(4u, true, "开场")]
+        public void CategoryLabelComesFromAbilityKindAndPassiveFlag(uint abilityKind, bool passive, string expected)
+        {
+            var row = new SkillCatalogEntry { SkillTableId = 1306, AbilityKind = abilityKind, Passive = passive };
+            Assert.That(SkillBookMapper.ToSnapshot(OneRow(row), _ => null).Find(1306).Definition.CategoryLabel, Is.EqualTo(expected));
         }
 
         [Test]
@@ -83,7 +101,7 @@ namespace MmorpgClient.Tests.EditMode.Skills
             foreach (var item in new[] { (10010u, 4u, true, false), (10040u, 8u, true, false),
                 (10020u, 16u, false, true), (10019u, 18u, false, false) })
             {
-                var book = OneRow(new SkillCatalogEntry { SkillTableId = item.Item1, Category = "主动", ActionTags = item.Item2 });
+                var book = OneRow(new SkillCatalogEntry { SkillTableId = item.Item1, ActionTags = item.Item2 });
                 var definition = SkillBookMapper.ToSnapshot(book, _ => null).Find(item.Item1).Definition;
                 Assert.That(definition.IsSupport, Is.EqualTo(item.Item3));
                 Assert.That(definition.IsObstacle, Is.EqualTo(item.Item4));
@@ -121,18 +139,18 @@ namespace MmorpgClient.Tests.EditMode.Skills
         [Test]
         public void MapsScrollRarityBookUnlockFieldsAndNewCraftTips()
         {
-            var row = new SkillCatalogEntry
+            var row = TableText.Describe(new SkillCatalogEntry
             {
-                SkillTableId = 12020, Name = "愈战愈勇", Passive = true, TargetTeam = 3,
+                SkillTableId = 12020, Passive = true, TargetTeam = 3,
                 MaxRank = 10, Rank = 0, RankLimit = 10, NextRankCost = 100,
                 ScrollId = 3, RarityTier = 0, CraftUnlockRequired = true, UnlockedByBook = false,
-            };
-            var rare = new SkillCatalogEntry
+            }, new SkillTable { Id = 12020, Name = "愈战愈勇" });
+            var rare = TableText.Describe(new SkillCatalogEntry
             {
-                SkillTableId = 10041, Name = "玄镜映法", Passive = false, TargetTeam = 1,
+                SkillTableId = 10041, Passive = false, TargetTeam = 1,
                 MaxRank = 10, Rank = 0, RankLimit = 10, NextRankCost = 100,
                 ScrollId = 2, RarityTier = 1, CraftUnlockRequired = true, UnlockedByBook = true,
-            };
+            }, new SkillTable { Id = 10041, Name = "玄镜映法" });
             var book = new ListSkillsResponse { ClassId = 1, PlayerLevel = 60, CurrencyBalance = 5000 };
             book.Catalog.Add(row);
             book.Catalog.Add(rare);

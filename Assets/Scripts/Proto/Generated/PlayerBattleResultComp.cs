@@ -26,7 +26,7 @@ public static partial class PlayerBattleResultCompReflection {
           "X2NvbXAucHJvdG8iQwoaUGxheWVyQmF0dGxlUmVzdWx0Q3VycmVuY3kSFQoN",
           "Y3VycmVuY3lfdHlwZRgBIAEoDRIOCgZhbW91bnQYAiABKAQiPgoWUGxheWVy",
           "QmF0dGxlUmVzdWx0SXRlbRIVCg1pdGVtX3RhYmxlX2lkGAEgASgNEg0KBWNv",
-          "dW50GAIgASgEIs8MChJQbGF5ZXJCYXR0bGVSZXN1bHQSEgoKcmVzdWx0X3Nl",
+          "dW50GAIgASgEIssMChJQbGF5ZXJCYXR0bGVSZXN1bHQSEgoKcmVzdWx0X3Nl",
           "cRgBIAEoBBIRCgliYXR0bGVfaWQYAiABKAQSDwoHb3V0Y29tZRgDIAEoDRIS",
           "Cgp0ZWFtX2luZGV4GAQgASgNEg8KB2lzX2RlYWQYBSABKAgSDAoEZmxlZBgG",
           "IAEoCBIUCgx0b3RhbF9yb3VuZHMYByABKA0SFgoOZmluaXNoZWRfYXRfbXMY",
@@ -54,23 +54,23 @@ public static partial class PlayerBattleResultCompReflection {
           "b25faG9ub3JfbmV3bHlfdW5sb2NrZWQYJiABKAgSEwoLc3VycmVuZGVyZWQY",
           "JyABKAgSFAoMbGV2ZWxfYmVmb3JlGCggASgNEhMKC2xldmVsX2FmdGVyGCkg",
           "ASgNEhcKD3RvdGFsX2V4cF9hZnRlchgqIAEoBBIcChRuZXh0X2xldmVsX3Rv",
-          "dGFsX2V4cBgrIAEoBBIhChliYXR0bGVfc2lsdmVyX3dlZWtseV91c2VkGCwg",
-          "ASgEEiUKHWJhdHRsZV9zaWx2ZXJfd2Vla2x5X3NvZnRfY2FwGC0gASgEEiAK",
-          "GGJhdHRsZV9zaWx2ZXJfZGltaW5pc2hlZBguIAEoCBIWCg50cmlhbF92b3df",
-          "bWFzaxgvIAEoDRIaChJ0cmlhbF9uZXdfdm93X2Jlc3QYMCABKAgSFwoPdHJp",
-          "YWxfYmF0dGxlX2lkGDEgASgEEh0KFXJldHJvX2hvbm9yX3NlYXNvbl9pZBgy",
-          "IAEoDRIgChhyZXRyb19ob25vcl9wb2ludHNfYWRkZWQYMyABKA0SIgoacmV0",
-          "cm9faG9ub3JfcHJvZ3Jlc3NfYWZ0ZXIYNCABKA0SHgoWcmV0cm9faG9ub3Jf",
-          "bWF4X3BvaW50cxg1IAEoDRIiChpyZXRyb19ob25vcl9uZXdseV91bmxvY2tl",
-          "ZBg2IAEoCCJXChZQbGF5ZXJCYXR0bGVSZXN1bHRDb21wEhcKD2xhc3RfcmVz",
-          "dWx0X3NlcRgBIAEoBBIkCgdlbnRyaWVzGAIgAygLMhMuUGxheWVyQmF0dGxl",
-          "UmVzdWx0QhJaEGNvbW1vbi9jb21wb25lbnRiBnByb3RvMw=="));
+          "dGFsX2V4cBgrIAEoBBIgChhiYXR0bGVfc2lsdmVyX2RpbWluaXNoZWQYLiAB",
+          "KAgSFgoOdHJpYWxfdm93X21hc2sYLyABKA0SGgoSdHJpYWxfbmV3X3Zvd19i",
+          "ZXN0GDAgASgIEhcKD3RyaWFsX2JhdHRsZV9pZBgxIAEoBBIdChVyZXRyb19o",
+          "b25vcl9zZWFzb25faWQYMiABKA0SIAoYcmV0cm9faG9ub3JfcG9pbnRzX2Fk",
+          "ZGVkGDMgASgNEiIKGnJldHJvX2hvbm9yX3Byb2dyZXNzX2FmdGVyGDQgASgN",
+          "Eh4KFnJldHJvX2hvbm9yX21heF9wb2ludHMYNSABKA0SIgoacmV0cm9faG9u",
+          "b3JfbmV3bHlfdW5sb2NrZWQYNiABKAhKBAgsEC1KBAgtEC5SGWJhdHRsZV9z",
+          "aWx2ZXJfd2Vla2x5X3VzZWRSHWJhdHRsZV9zaWx2ZXJfd2Vla2x5X3NvZnRf",
+          "Y2FwIlcKFlBsYXllckJhdHRsZVJlc3VsdENvbXASFwoPbGFzdF9yZXN1bHRf",
+          "c2VxGAEgASgEEiQKB2VudHJpZXMYAiADKAsyEy5QbGF5ZXJCYXR0bGVSZXN1",
+          "bHRCEloQY29tbW9uL2NvbXBvbmVudGIGcHJvdG8z"));
     descriptor = pbr::FileDescriptor.FromGeneratedCode(descriptorData,
         new pbr::FileDescriptor[] { },
         new pbr::GeneratedClrTypeInfo(null, null, new pbr::GeneratedClrTypeInfo[] {
           new pbr::GeneratedClrTypeInfo(typeof(global::PlayerBattleResultCurrency), global::PlayerBattleResultCurrency.Parser, new[]{ "CurrencyType", "Amount" }, null, null, null, null),
           new pbr::GeneratedClrTypeInfo(typeof(global::PlayerBattleResultItem), global::PlayerBattleResultItem.Parser, new[]{ "ItemTableId", "Count" }, null, null, null, null),
-          new pbr::GeneratedClrTypeInfo(typeof(global::PlayerBattleResult), global::PlayerBattleResult.Parser, new[]{ "ResultSeq", "BattleId", "Outcome", "TeamIndex", "IsDead", "Fled", "TotalRounds", "FinishedAtMs", "SettledAtMs", "Currencies", "ItemsGained", "ItemsConsumed", "LinesTruncated", "Seen", "MatchMode", "BattleConfigId", "ItemsMailed", "ExpGain", "MaterialCreditUnitsAdded", "SeasonId", "TrialJournalEntryId", "TrialNewlyLitSealIds", "TrialNewSoloBest", "TrialNewCoopBest", "MaterialTradableUnitsAdded", "MaterialPvpLossIneligible", "FestivalActivityInstanceId", "FestivalRewardIdentity", "FestivalWinsBefore", "FestivalWinsAfter", "FestivalRequiredWins", "FestivalNewlyEligible", "MaterialAvailableUnitsAfter", "MaterialEarnableRemainingAfter", "SeasonSealPointsAdded", "SeasonSealProgressAfter", "SeasonSealMaxPoints", "SeasonHonorNewlyUnlocked", "Surrendered", "LevelBefore", "LevelAfter", "TotalExpAfter", "NextLevelTotalExp", "BattleSilverWeeklyUsed", "BattleSilverWeeklySoftCap", "BattleSilverDiminished", "TrialVowMask", "TrialNewVowBest", "TrialBattleId", "RetroHonorSeasonId", "RetroHonorPointsAdded", "RetroHonorProgressAfter", "RetroHonorMaxPoints", "RetroHonorNewlyUnlocked" }, null, null, null, null),
+          new pbr::GeneratedClrTypeInfo(typeof(global::PlayerBattleResult), global::PlayerBattleResult.Parser, new[]{ "ResultSeq", "BattleId", "Outcome", "TeamIndex", "IsDead", "Fled", "TotalRounds", "FinishedAtMs", "SettledAtMs", "Currencies", "ItemsGained", "ItemsConsumed", "LinesTruncated", "Seen", "MatchMode", "BattleConfigId", "ItemsMailed", "ExpGain", "MaterialCreditUnitsAdded", "SeasonId", "TrialJournalEntryId", "TrialNewlyLitSealIds", "TrialNewSoloBest", "TrialNewCoopBest", "MaterialTradableUnitsAdded", "MaterialPvpLossIneligible", "FestivalActivityInstanceId", "FestivalRewardIdentity", "FestivalWinsBefore", "FestivalWinsAfter", "FestivalRequiredWins", "FestivalNewlyEligible", "MaterialAvailableUnitsAfter", "MaterialEarnableRemainingAfter", "SeasonSealPointsAdded", "SeasonSealProgressAfter", "SeasonSealMaxPoints", "SeasonHonorNewlyUnlocked", "Surrendered", "LevelBefore", "LevelAfter", "TotalExpAfter", "NextLevelTotalExp", "BattleSilverDiminished", "TrialVowMask", "TrialNewVowBest", "TrialBattleId", "RetroHonorSeasonId", "RetroHonorPointsAdded", "RetroHonorProgressAfter", "RetroHonorMaxPoints", "RetroHonorNewlyUnlocked" }, null, null, null, null),
           new pbr::GeneratedClrTypeInfo(typeof(global::PlayerBattleResultComp), global::PlayerBattleResultComp.Parser, new[]{ "LastResultSeq", "Entries" }, null, null, null, null)
         }));
   }
@@ -641,8 +641,6 @@ public sealed partial class PlayerBattleResult : pb::IMessage<PlayerBattleResult
     levelAfter_ = other.levelAfter_;
     totalExpAfter_ = other.totalExpAfter_;
     nextLevelTotalExp_ = other.nextLevelTotalExp_;
-    battleSilverWeeklyUsed_ = other.battleSilverWeeklyUsed_;
-    battleSilverWeeklySoftCap_ = other.battleSilverWeeklySoftCap_;
     battleSilverDiminished_ = other.battleSilverDiminished_;
     trialVowMask_ = other.trialVowMask_;
     trialNewVowBest_ = other.trialNewVowBest_;
@@ -1261,30 +1259,6 @@ public sealed partial class PlayerBattleResult : pb::IMessage<PlayerBattleResult
     }
   }
 
-  /// <summary>Field number for the "battle_silver_weekly_used" field.</summary>
-  public const int BattleSilverWeeklyUsedFieldNumber = 44;
-  private ulong battleSilverWeeklyUsed_;
-  [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-  [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-  public ulong BattleSilverWeeklyUsed {
-    get { return battleSilverWeeklyUsed_; }
-    set {
-      battleSilverWeeklyUsed_ = value;
-    }
-  }
-
-  /// <summary>Field number for the "battle_silver_weekly_soft_cap" field.</summary>
-  public const int BattleSilverWeeklySoftCapFieldNumber = 45;
-  private ulong battleSilverWeeklySoftCap_;
-  [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-  [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-  public ulong BattleSilverWeeklySoftCap {
-    get { return battleSilverWeeklySoftCap_; }
-    set {
-      battleSilverWeeklySoftCap_ = value;
-    }
-  }
-
   /// <summary>Field number for the "battle_silver_diminished" field.</summary>
   public const int BattleSilverDiminishedFieldNumber = 46;
   private bool battleSilverDiminished_;
@@ -1463,8 +1437,6 @@ public sealed partial class PlayerBattleResult : pb::IMessage<PlayerBattleResult
     if (LevelAfter != other.LevelAfter) return false;
     if (TotalExpAfter != other.TotalExpAfter) return false;
     if (NextLevelTotalExp != other.NextLevelTotalExp) return false;
-    if (BattleSilverWeeklyUsed != other.BattleSilverWeeklyUsed) return false;
-    if (BattleSilverWeeklySoftCap != other.BattleSilverWeeklySoftCap) return false;
     if (BattleSilverDiminished != other.BattleSilverDiminished) return false;
     if (TrialVowMask != other.TrialVowMask) return false;
     if (TrialNewVowBest != other.TrialNewVowBest) return false;
@@ -1524,8 +1496,6 @@ public sealed partial class PlayerBattleResult : pb::IMessage<PlayerBattleResult
     if (LevelAfter != 0) hash ^= LevelAfter.GetHashCode();
     if (TotalExpAfter != 0UL) hash ^= TotalExpAfter.GetHashCode();
     if (NextLevelTotalExp != 0UL) hash ^= NextLevelTotalExp.GetHashCode();
-    if (BattleSilverWeeklyUsed != 0UL) hash ^= BattleSilverWeeklyUsed.GetHashCode();
-    if (BattleSilverWeeklySoftCap != 0UL) hash ^= BattleSilverWeeklySoftCap.GetHashCode();
     if (BattleSilverDiminished != false) hash ^= BattleSilverDiminished.GetHashCode();
     if (TrialVowMask != 0) hash ^= TrialVowMask.GetHashCode();
     if (TrialNewVowBest != false) hash ^= TrialNewVowBest.GetHashCode();
@@ -1712,14 +1682,6 @@ public sealed partial class PlayerBattleResult : pb::IMessage<PlayerBattleResult
     if (NextLevelTotalExp != 0UL) {
       output.WriteRawTag(216, 2);
       output.WriteUInt64(NextLevelTotalExp);
-    }
-    if (BattleSilverWeeklyUsed != 0UL) {
-      output.WriteRawTag(224, 2);
-      output.WriteUInt64(BattleSilverWeeklyUsed);
-    }
-    if (BattleSilverWeeklySoftCap != 0UL) {
-      output.WriteRawTag(232, 2);
-      output.WriteUInt64(BattleSilverWeeklySoftCap);
     }
     if (BattleSilverDiminished != false) {
       output.WriteRawTag(240, 2);
@@ -1927,14 +1889,6 @@ public sealed partial class PlayerBattleResult : pb::IMessage<PlayerBattleResult
       output.WriteRawTag(216, 2);
       output.WriteUInt64(NextLevelTotalExp);
     }
-    if (BattleSilverWeeklyUsed != 0UL) {
-      output.WriteRawTag(224, 2);
-      output.WriteUInt64(BattleSilverWeeklyUsed);
-    }
-    if (BattleSilverWeeklySoftCap != 0UL) {
-      output.WriteRawTag(232, 2);
-      output.WriteUInt64(BattleSilverWeeklySoftCap);
-    }
     if (BattleSilverDiminished != false) {
       output.WriteRawTag(240, 2);
       output.WriteBool(BattleSilverDiminished);
@@ -2102,12 +2056,6 @@ public sealed partial class PlayerBattleResult : pb::IMessage<PlayerBattleResult
     if (NextLevelTotalExp != 0UL) {
       size += 2 + pb::CodedOutputStream.ComputeUInt64Size(NextLevelTotalExp);
     }
-    if (BattleSilverWeeklyUsed != 0UL) {
-      size += 2 + pb::CodedOutputStream.ComputeUInt64Size(BattleSilverWeeklyUsed);
-    }
-    if (BattleSilverWeeklySoftCap != 0UL) {
-      size += 2 + pb::CodedOutputStream.ComputeUInt64Size(BattleSilverWeeklySoftCap);
-    }
     if (BattleSilverDiminished != false) {
       size += 2 + 1;
     }
@@ -2267,12 +2215,6 @@ public sealed partial class PlayerBattleResult : pb::IMessage<PlayerBattleResult
     }
     if (other.NextLevelTotalExp != 0UL) {
       NextLevelTotalExp = other.NextLevelTotalExp;
-    }
-    if (other.BattleSilverWeeklyUsed != 0UL) {
-      BattleSilverWeeklyUsed = other.BattleSilverWeeklyUsed;
-    }
-    if (other.BattleSilverWeeklySoftCap != 0UL) {
-      BattleSilverWeeklySoftCap = other.BattleSilverWeeklySoftCap;
     }
     if (other.BattleSilverDiminished != false) {
       BattleSilverDiminished = other.BattleSilverDiminished;
@@ -2491,14 +2433,6 @@ public sealed partial class PlayerBattleResult : pb::IMessage<PlayerBattleResult
         }
         case 344: {
           NextLevelTotalExp = input.ReadUInt64();
-          break;
-        }
-        case 352: {
-          BattleSilverWeeklyUsed = input.ReadUInt64();
-          break;
-        }
-        case 360: {
-          BattleSilverWeeklySoftCap = input.ReadUInt64();
           break;
         }
         case 368: {
@@ -2727,14 +2661,6 @@ public sealed partial class PlayerBattleResult : pb::IMessage<PlayerBattleResult
         }
         case 344: {
           NextLevelTotalExp = input.ReadUInt64();
-          break;
-        }
-        case 352: {
-          BattleSilverWeeklyUsed = input.ReadUInt64();
-          break;
-        }
-        case 360: {
-          BattleSilverWeeklySoftCap = input.ReadUInt64();
           break;
         }
         case 368: {

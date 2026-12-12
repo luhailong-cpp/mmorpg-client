@@ -102,16 +102,23 @@ namespace MmorpgClient.UI.Ugui.Skills
                 ? sealedInfo.ScrollName
                 : (sealedInfo.ScrollId != 0 ? UiText.Format(UiTextIds.UI_SKILLS_0070,sealedInfo.ScrollId.ToString(CultureInfo.InvariantCulture)) : UiText.Get(UiTextIds.UI_GAMEPLAY_0446));
             string bind = item.Bound ? UiText.Get(UiTextIds.UI_GAMEPLAY_0743) : UiText.Get(UiTextIds.UI_CORELOOP_0094);
-            string signer = string.IsNullOrWhiteSpace(sealedInfo.CrafterName) ? string.Empty
-                : UiText.Format(UiTextIds.UI_SKILLS_0071,FormatCrafterSignature(sealedInfo.CrafterName));
+            string signer = sealedInfo.CrafterPlayerId == 0 ? string.Empty
+                : UiText.Format(UiTextIds.UI_SKILLS_0071,CrafterSignature(sealedInfo.CrafterTitleId, sealedInfo.CrafterName, sealedInfo.CrafterPlayerId));
             return UiText.Format(UiTextIds.UI_SKILLS_0072,skillName,scrollName,bind,signer);
         }
 
-        public static string FormatCrafterSignature(string crafterName)
+        /// <summary>宗师称呼：戴了雅号是「雅号·名字」，没戴只有名字；服务端取不到名字时用「宗师#ID」。</summary>
+        public static string MasterDisplayName(uint titleId, string name, ulong playerId)
         {
-            if (string.IsNullOrWhiteSpace(crafterName)) return string.Empty;
-            return crafterName.Contains("·") ? crafterName : UiText.Format(UiTextIds.UI_SKILLS_0073,crafterName);
+            string who = string.IsNullOrWhiteSpace(name) ? UiText.Format(UiTextIds.UI_SKILLS_0097,playerId) : name;
+            return titleId == 0 ? who : $"{CraftTitleName(titleId)}·{who}";
         }
+
+        /// <summary>宗师署名：没戴雅号时补「宗师·」前缀。有没有署名看 crafter_player_id。</summary>
+        public static string CrafterSignature(uint titleId, string name, ulong playerId)
+            => titleId == 0 && !string.IsNullOrWhiteSpace(name)
+                ? UiText.Format(UiTextIds.UI_SKILLS_0073,name)
+                : MasterDisplayName(titleId, name, playerId);
 
         public static string ShowcaseTagName(uint tag) => tag switch
         {
@@ -164,8 +171,8 @@ namespace MmorpgClient.UI.Ugui.Skills
             string scrollName = ScrollNameOf(state, book.ScrollId);
             string rarity = book.RarityTier == 1 ? UiText.Get(UiTextIds.UI_SKILLS_0086) : UiText.Get(UiTextIds.UI_SKILLS_0087);
             string bind = book.Bound ? UiText.Get(UiTextIds.UI_GAMEPLAY_0743) : UiText.Get(UiTextIds.UI_CORELOOP_0094);
-            string signer = string.IsNullOrWhiteSpace(book.CrafterName) ? string.Empty
-                : UiText.Format(UiTextIds.UI_SKILLS_0071,FormatCrafterSignature(book.CrafterName));
+            string signer = book.CrafterPlayerId == 0 ? string.Empty
+                : UiText.Format(UiTextIds.UI_SKILLS_0071,CrafterSignature(book.CrafterTitleId, book.CrafterName, book.CrafterPlayerId));
             return $"{skillName}（{scrollName} · {rarity} · {bind}{signer}）";
         }
 
@@ -266,10 +273,7 @@ namespace MmorpgClient.UI.Ugui.Skills
         public static string DescribeProxyStall(CraftProxyStallInfo stall)
         {
             if (stall == null) return string.Empty;
-            string name = string.IsNullOrWhiteSpace(stall.MasterName) ? UiText.Format(UiTextIds.UI_SKILLS_0097,stall.MasterPlayerId) : stall.MasterName;
-            string displayName = stall.EquippedCraftTitleId != 0
-                ? $"{CraftTitleName(stall.EquippedCraftTitleId)}·{name}"
-                : name;
+            string displayName = MasterDisplayName(stall.EquippedCraftTitleId, stall.MasterName, stall.MasterPlayerId);
             var parts = new List<string>();
             if (stall.HotRank >= 1 && stall.HotRank <= 3) parts.Add(UiText.Format(UiTextIds.UI_SKILLS_0098,HotRankLabel(stall.HotRank)));
             parts.Add($"{displayName}【{ShowcaseTagName(stall.MasterShowcaseTag)}】");
@@ -435,7 +439,6 @@ namespace MmorpgClient.UI.Ugui.Skills
 
         public static string ResolveWantedSkillName(TradePb.WantedSkillBookOrderView order, Func<uint, string> skillNameResolver = null)
             => order == null ? string.Empty
-                : !string.IsNullOrWhiteSpace(order.SkillName) ? order.SkillName
                 : (skillNameResolver?.Invoke(order.SkillTableId) ?? UiText.Format(UiTextIds.UI_GAMEPLAY_0445,order.SkillTableId));
 
         /// <summary>求购单阶段文案(服务端按合同状态推导的 WantedSkillBookOrderPhase)。</summary>
@@ -479,7 +482,7 @@ namespace MmorpgClient.UI.Ugui.Skills
                     if (it.ConfigId != SealedSkillBookConfigId || it.SealedSkillBook == null) continue;
                     var sb = it.SealedSkillBook;
                     if (sb.RarityTier != 0 || sb.SkillTableId != order.SkillTableId) continue;
-                    if (order.RequireMasterSignature && (string.IsNullOrWhiteSpace(sb.CrafterName) || sb.CrafterPlayerId == 0)) continue;
+                    if (order.RequireMasterSignature && sb.CrafterPlayerId == 0) continue;
                     return new WantedFulfillMatch(it.ItemId, 0);
                 }
             }
@@ -489,7 +492,7 @@ namespace MmorpgClient.UI.Ugui.Skills
                 {
                     if (book == null || book.BookId == 0 || book.Bound || book.RarityTier != 0) continue;
                     if (book.SkillTableId != order.SkillTableId) continue;
-                    if (order.RequireMasterSignature && (string.IsNullOrWhiteSpace(book.CrafterName) || book.CrafterPlayerId == 0)) continue;
+                    if (order.RequireMasterSignature && book.CrafterPlayerId == 0) continue;
                     return new WantedFulfillMatch(0, book.BookId);
                 }
             }

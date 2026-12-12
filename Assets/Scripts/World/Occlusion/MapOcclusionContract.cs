@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using MmorpgClient.World.NavigationAuthoring;
 using UnityEngine;
-using MmorpgClient.Localization;
 
 namespace MmorpgClient.World.Occlusion
 {
@@ -150,11 +149,11 @@ namespace MmorpgClient.World.Occlusion
         public static MapOcclusionData Parse(string json)
         {
             if (string.IsNullOrWhiteSpace(json))
-                throw new InvalidOperationException("遮挡配置 JSON 为空。");
+                throw new InvalidOperationException("Occlusion config JSON is empty.");
 
             var data = JsonUtility.FromJson<MapOcclusionData>(json);
             if (data == null)
-                throw new InvalidOperationException("遮挡配置 JSON 解析结果为空。");
+                throw new InvalidOperationException("Occlusion config JSON parsed to null.");
 
             if (data.occluders == null) data.occluders = Array.Empty<MapOccluderDefinition>();
             if (data.fadeZones == null) data.fadeZones = Array.Empty<MapFadeZoneDefinition>();
@@ -187,9 +186,9 @@ namespace MmorpgClient.World.Occlusion
         public void Validate()
         {
             if (schemaVersion != CurrentSchemaVersion)
-                throw new InvalidOperationException($"不支持的遮挡配置版本：{schemaVersion}（期望 {CurrentSchemaVersion}）。");
+                throw new InvalidOperationException($"Unsupported occlusion config version: {schemaVersion} (expected {CurrentSchemaVersion}).");
             if (imageWidth < 1 || imageHeight < 1)
-                throw new InvalidOperationException("遮挡配置缺少有效的底图像素尺寸。");
+                throw new InvalidOperationException("Occlusion config has no valid base image dimensions.");
 
             var occluderIds = new HashSet<string>(StringComparer.Ordinal);
             if (occluders != null)
@@ -198,18 +197,18 @@ namespace MmorpgClient.World.Occlusion
                 {
                     var item = occluders[i];
                     if (item == null)
-                        throw new InvalidOperationException($"遮挡物 #{i + 1} 为空。");
+                        throw new InvalidOperationException($"Occluder #{i + 1} is null.");
                     if (string.IsNullOrWhiteSpace(item.id) || !occluderIds.Add(item.id))
-                        throw new InvalidOperationException($"遮挡物标识缺失或重复：{item.id ?? $"#{i + 1}"}");
+                        throw new InvalidOperationException($"Occluder id is missing or duplicated: {item.id ?? $"#{i + 1}"}");
 
-                    ValidatePixelPolygon(UiText.Format(UiTextIds.WORLD_OCCLUSION_0001,item.id), item.polygonPixels, imageWidth, imageHeight);
+                    ValidatePixelPolygon($"Occluder {item.id}", item.polygonPixels, imageWidth, imageHeight);
 
                     if (item.baselinePixels != null && item.baselinePixels.Length > 0)
                     {
                         if (item.baselinePixels.Length != 2)
-                            throw new InvalidOperationException($"遮挡物 {item.id} 的接地线必须包含 2 个端点。");
+                            throw new InvalidOperationException($"Baseline of occluder {item.id} must have exactly 2 endpoints.");
                         for (int b = 0; b < item.baselinePixels.Length; b++)
-                            ValidatePixelPoint(UiText.Format(UiTextIds.WORLD_OCCLUSION_0002,item.id), item.baselinePixels[b], imageWidth, imageHeight);
+                            ValidatePixelPoint($"Baseline endpoint of occluder {item.id}", item.baselinePixels[b], imageWidth, imageHeight);
                     }
                 }
             }
@@ -221,15 +220,15 @@ namespace MmorpgClient.World.Occlusion
                 {
                     var zone = fadeZones[i];
                     if (zone == null)
-                        throw new InvalidOperationException($"半透明区域 #{i + 1} 为空。");
+                        throw new InvalidOperationException($"Fade zone #{i + 1} is null.");
                     if (string.IsNullOrWhiteSpace(zone.id) || !fadeZoneIds.Add(zone.id))
-                        throw new InvalidOperationException($"半透明区域标识缺失或重复：{zone.id ?? $"#{i + 1}"}");
+                        throw new InvalidOperationException($"Fade zone id is missing or duplicated: {zone.id ?? $"#{i + 1}"}");
                     if (!IsFinite(zone.targetAlpha) || zone.targetAlpha < 0f || zone.targetAlpha > 1f)
-                        throw new InvalidOperationException($"半透明区域 {zone.id} 的目标透明度必须在 0 到 1 之间。");
+                        throw new InvalidOperationException($"Target alpha of fade zone {zone.id} must be between 0 and 1.");
                     if (!IsFinite(zone.fadeDurationSec) || zone.fadeDurationSec < 0f || zone.fadeDurationSec > 30f)
-                        throw new InvalidOperationException($"半透明区域 {zone.id} 的渐变时长必须在 0 到 30 秒之间。");
+                        throw new InvalidOperationException($"Fade duration of fade zone {zone.id} must be between 0 and 30 seconds.");
 
-                    ValidatePixelPolygon(UiText.Format(UiTextIds.WORLD_OCCLUSION_0003,zone.id), zone.polygonPixels, imageWidth, imageHeight);
+                    ValidatePixelPolygon($"Fade zone {zone.id}", zone.polygonPixels, imageWidth, imageHeight);
                 }
             }
         }
@@ -237,7 +236,7 @@ namespace MmorpgClient.World.Occlusion
         private static void ValidatePixelPolygon(string label, MapOcclusionPoint[] points, int width, int height)
         {
             if (points == null || points.Length < 3)
-                throw new InvalidOperationException($"{label} 至少需要 3 个顶点。");
+                throw new InvalidOperationException($"{label} needs at least 3 vertices.");
 
             var vectors = new Vector2[points.Length];
             for (int i = 0; i < points.Length; i++)
@@ -252,9 +251,9 @@ namespace MmorpgClient.World.Occlusion
         private static void ValidatePixelPoint(string label, MapOcclusionPoint point, int width, int height)
         {
             if (!IsFinite(point.x) || !IsFinite(point.y))
-                throw new InvalidOperationException($"{label} 包含无效数值坐标。");
+                throw new InvalidOperationException($"{label} has a non-finite coordinate.");
             if (point.x < 0f || point.y < 0f || point.x > width || point.y > height)
-                throw new InvalidOperationException($"{label} 顶点超出底图范围（{width}×{height}）。");
+                throw new InvalidOperationException($"{label} has a vertex outside the base image ({width}x{height}).");
         }
 
         private static bool IsFinite(float value) => !float.IsNaN(value) && !float.IsInfinity(value);

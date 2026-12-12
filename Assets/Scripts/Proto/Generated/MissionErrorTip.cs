@@ -23,13 +23,11 @@ public static partial class MissionErrorTipReflection {
     byte[] descriptorData = global::System.Convert.FromBase64String(
         string.Concat(
           "CjBnZW5lcmF0ZWQvY29kZS9wcm90by90aXAvbWlzc2lvbl9lcnJvcl90aXAu",
-          "cHJvdG8q/AEKDW1pc3Npb25fZXJyb3ISFAoQa01pc3Npb25fZXJyb3JPSxAA",
+          "cHJvdG8qnQEKDW1pc3Npb25fZXJyb3ISFAoQa01pc3Npb25fZXJyb3JPSxAA",
           "Eh4KGWtNaXNzaW9uVHlwZUFscmVhZHlFeGlzdHMQiCcSHQoYa01pc3Npb25B",
           "bHJlYWR5Q29tcGxldGVkEIknEh4KGWtNaXNzaW9uSWROb3RJblJld2FyZExp",
-          "c3QQiicSJAofa1BsYXllck1pc3Npb25Db21wb25lbnROb3RGb3VuZBCLJxIX",
-          "ChJrTWlzc2lvbklkUmVwZWF0ZWQQjCcSGwoWa0NvbmRpdGlvbklkT3V0T2ZS",
-          "YW5nZRCNJxIaChVrTWlzc2lvbk5vdEluUHJvZ3Jlc3MQjidCJAoOY29tLmdh",
-          "bWUudGFibGVaEmdlbmVyYXRlZC9wYi90YWJsZWIGcHJvdG8z"));
+          "c3QQiicSFwoSa01pc3Npb25JZFJlcGVhdGVkEIwnQiQKDmNvbS5nYW1lLnRh",
+          "YmxlWhJnZW5lcmF0ZWQvcGIvdGFibGViBnByb3RvMw=="));
     descriptor = pbr::FileDescriptor.FromGeneratedCode(descriptorData,
         new pbr::FileDescriptor[] { },
         new pbr::GeneratedClrTypeInfo(new[] {typeof(global::mission_error), }, null, null));
@@ -43,10 +41,7 @@ public enum mission_error {
   [pbr::OriginalName("kMissionTypeAlreadyExists")] KMissionTypeAlreadyExists = 5000,
   [pbr::OriginalName("kMissionAlreadyCompleted")] KMissionAlreadyCompleted = 5001,
   [pbr::OriginalName("kMissionIdNotInRewardList")] KMissionIdNotInRewardList = 5002,
-  [pbr::OriginalName("kPlayerMissionComponentNotFound")] KPlayerMissionComponentNotFound = 5003,
   [pbr::OriginalName("kMissionIdRepeated")] KMissionIdRepeated = 5004,
-  [pbr::OriginalName("kConditionIdOutOfRange")] KConditionIdOutOfRange = 5005,
-  [pbr::OriginalName("kMissionNotInProgress")] KMissionNotInProgress = 5006,
 }
 
 #endregion

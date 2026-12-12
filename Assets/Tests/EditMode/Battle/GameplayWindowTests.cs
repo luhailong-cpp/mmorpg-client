@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
+using MmorpgClient.Table;
 using MmorpgClient.UI.Ugui.Gameplay;
 using MmorpgClient.UI.Ugui.Mail;
 using NUnit.Framework;
@@ -93,6 +94,12 @@ namespace MmorpgClient.Tests.EditMode.Battle
     /// <summary>使用正式窗口和原生控件验证展示交互，不建立账号或网络会话。</summary>
     public sealed class GameplayWindowTests
     {
+        // 服务端只发配置表行 ID；测试要的展示文字写进客户端配置表，每个用例结束还原。
+        private static readonly TableRowOverlay TableText = new TableRowOverlay();
+
+        [TearDown]
+        public void RestoreTableText() => TableText.Restore();
+
         private GameObject _fixture;
         private GameplayWindow _window;
         private int _bagReads, _missionReads, _activityReads, _sorts;
@@ -541,7 +548,7 @@ namespace MmorpgClient.Tests.EditMode.Battle
         public void OccupiedCompactFourthRowFitsApprovedGridWithoutClippingOrMutatingSlots()
         {
             var bag = MakeBag(); bag.Layout.Capacity = 20;
-            bag.Items.Add(new BagItemInfo { ItemId = 9015, ConfigId = 315, Name = "末排灵物", Count = 2, MaxStack = 99 });
+            bag.Items.Add(TableText.Describe(new BagItemInfo { ItemId = 9015, ConfigId = 315, Count = 2, MaxStack = 99 }, new ItemTable { Id = 315, Name = "末排灵物" }));
             bag.Layout.Slots.Add(new BagSlotInfo { Slot = 15, ItemId = 9015, Width = 1, Height = 1 });
             var before = bag.Clone(); _window.SetBag(bag, false, null, false); _window.Show(GameplayPage.Bag);
             var cell = _fixture.GetComponentsInChildren<Button>().Single(b => b.name == "BagSlot_15");
@@ -823,8 +830,8 @@ namespace MmorpgClient.Tests.EditMode.Battle
         private static BagInfo MakeBag()
         {
             var bag = new BagInfo { Layout = new BagLayoutInfo { BagType = 0, Capacity = 40, CanSort = true } };
-            bag.Items.Add(new BagItemInfo { ItemId = 9001, ConfigId = 101, Name = "回春草", Count = 3, MaxStack = 99 });
-            bag.Items.Add(new BagItemInfo { ItemId = 9002, ConfigId = 202, Name = "青竹剑", EquipKind = 1, Count = 1, MaxStack = 1 });
+            bag.Items.Add(TableText.Describe(new BagItemInfo { ItemId = 9001, ConfigId = 101, Count = 3, MaxStack = 99 }, new ItemTable { Id = 101, Name = "回春草" }));
+            bag.Items.Add(TableText.Describe(new BagItemInfo { ItemId = 9002, ConfigId = 202, EquipKind = 1, Count = 1, MaxStack = 1 }, new ItemTable { Id = 202, Name = "青竹剑" }));
             bag.Layout.Slots.Add(new BagSlotInfo { Slot = 0, ItemId = 9001, Width = 1, Height = 1 });
             bag.Layout.Slots.Add(new BagSlotInfo { Slot = 9, ItemId = 9002, Width = 1, Height = 1 });
             return bag;

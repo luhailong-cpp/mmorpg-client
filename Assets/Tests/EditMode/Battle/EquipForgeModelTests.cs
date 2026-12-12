@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using MmorpgClient.Game.PlayerFeatures;
+using MmorpgClient.Table;
 using MmorpgClient.UI.Ugui.Gameplay;
 using NUnit.Framework;
 
@@ -13,29 +14,47 @@ namespace MmorpgClient.Tests.EditMode.Battle
     /// </summary>
     public sealed class EquipForgeModelTests
     {
+        // 服务端只发配置表行 ID；测试要的展示文字写进客户端配置表，每个用例结束还原。
+        private static readonly TableRowOverlay TableText = new TableRowOverlay();
+
+        [TearDown]
+        public void RestoreTableText() => TableText.Restore();
+
         private const uint Stone = 2001;
 
+        private static readonly Dictionary<string, uint> RowIds = new Dictionary<string, uint>();
+
+        /// <summary>名字来自表行：不同名字给不同的行 ID，同名共用一行。</summary>
+        private static uint RowIdOf(string name)
+        {
+            if (!RowIds.TryGetValue(name, out uint id)) RowIds[name] = id = 9100u + (uint)RowIds.Count;
+            return id;
+        }
+
         private static EquipAttrLineInfo Line(uint tier, uint seq, string name, ulong value, ulong bonus = 0, ulong next = 0,
-            bool percent = false, ulong cap = 0, uint attrId = 1)
-            => new EquipAttrLineInfo
+            bool percent = false, ulong cap = 0, uint attrId = 0)
+        {
+            if (attrId == 0) attrId = RowIdOf(name);
+            return TableText.Describe(new EquipAttrLineInfo
             {
-                AttrId = attrId, Name = name, Tier = tier, Seq = seq, Value = value, Cap = cap, Percent = percent,
+                AttrId = attrId, Tier = tier, Seq = seq, Value = value, Cap = cap, Percent = percent,
                 EnhanceBonus = bonus, EnhanceNextValue = next,
-            };
+            }, new EquipAttributeTable { Id = attrId, Name = name });
+        }
 
         private static EquipGemSocketInfo Socket(uint socket, string name, uint gemType = 0, uint gemConfigId = 0,
             string gemName = "", EquipAttrLineInfo attr = null)
         {
-            var info = new EquipGemSocketInfo
+            var info = TableText.Describe(new EquipGemSocketInfo
             {
-                Socket = socket, Name = name, GemType = gemType, GemConfigId = gemConfigId, GemName = gemName,
-            };
+                SocketConfigId = RowIdOf(name), Socket = socket, GemType = gemType, GemConfigId = gemConfigId,
+            }, new EquipGemSocketTable { Id = RowIdOf(name), Name = name }, new ItemTable { Id = gemConfigId, Name = gemName });
             if (attr != null) info.Attr = attr;
             return info;
         }
 
         private static BagItemInfo Stack(ulong id, uint configId, uint count, uint gemType = 0, string name = "")
-            => new BagItemInfo { ItemId = id, ConfigId = configId, Count = count, MaxStack = 999, GemType = gemType, Name = name };
+            => TableText.Describe(new BagItemInfo { ItemId = id, ConfigId = configId, Count = count, MaxStack = 999, GemType = gemType }, new ItemTable { Id = configId, Name = name });
 
         /// <summary>人物背包;gold 为 null = 快照不带货币。</summary>
         private static BagInfo Bag(ulong? gold, params BagItemInfo[] items)
@@ -59,11 +78,11 @@ namespace MmorpgClient.Tests.EditMode.Battle
                 EnhanceLevel = level, EnhanceMaxLevel = maxLevel,
             };
             if (withNext)
-                item.EnhanceNext = new EquipEnhancePreview
+                item.EnhanceNext = TableText.Describe(new EquipEnhancePreview
                 {
                     NextLevel = level + 1, SuccessRate = 9000, CostGold = cost,
-                    MaterialConfigId = stones == 0 ? 0u : Stone, MaterialName = "强化石", MaterialCount = stones,
-                };
+                    MaterialConfigId = stones == 0 ? 0u : Stone, MaterialCount = stones,
+                }, new ItemTable { Id = stones == 0 ? 0u : Stone, Name = "强化石" });
             return item;
         }
 
@@ -158,19 +177,19 @@ namespace MmorpgClient.Tests.EditMode.Battle
         [Test]
         public void EnhanceCostListsGoldThenMaterial()
         {
-            var next = new EquipEnhancePreview { CostGold = 5000, MaterialConfigId = Stone, MaterialName = "强化石", MaterialCount = 2 };
+            var next = TableText.Describe(new EquipEnhancePreview { CostGold = 5000, MaterialConfigId = Stone, MaterialCount = 2 }, new ItemTable { Id = Stone, Name = "强化石" });
             Assert.That(EquipDisplay.FormatEnhanceCost(next), Is.EqualTo("银两 5000、强化石 ×2"));
 
             // 不要材料:config 为 0,或数量为 0。
             Assert.That(EquipDisplay.FormatEnhanceCost(new EquipEnhancePreview { CostGold = 1000 }), Is.EqualTo("银两 1000"));
-            Assert.That(EquipDisplay.FormatEnhanceCost(new EquipEnhancePreview { CostGold = 1000, MaterialConfigId = Stone, MaterialName = "强化石" }),
+            Assert.That(EquipDisplay.FormatEnhanceCost(TableText.Describe(new EquipEnhancePreview { CostGold = 1000, MaterialConfigId = Stone }, new ItemTable { Id = Stone, Name = "强化石" })),
                 Is.EqualTo("银两 1000"));
             // 不收银两也照写,数值不省。
-            Assert.That(EquipDisplay.FormatEnhanceCost(new EquipEnhancePreview { MaterialConfigId = Stone, MaterialName = "强化石", MaterialCount = 1 }),
+            Assert.That(EquipDisplay.FormatEnhanceCost(TableText.Describe(new EquipEnhancePreview { MaterialConfigId = Stone, MaterialCount = 1 }, new ItemTable { Id = Stone, Name = "强化石" })),
                 Is.EqualTo("银两 0、强化石 ×1"));
-            // 材料的 Item 行查不到:服务器给空名,退回带 id 的占位,不编造名称。
-            Assert.That(EquipDisplay.FormatEnhanceCost(new EquipEnhancePreview { CostGold = 5000, MaterialConfigId = Stone, MaterialCount = 2 }),
-                Is.EqualTo("银两 5000、物品 · 2001 ×2"));
+            // 材料的 Item 行查不到:退回带 id 的占位,不编造名称。
+            Assert.That(EquipDisplay.FormatEnhanceCost(new EquipEnhancePreview { CostGold = 5000, MaterialConfigId = 2999, MaterialCount = 2 }),
+                Is.EqualTo("银两 5000、物品 · 2999 ×2"));
             Assert.That(EquipDisplay.FormatEnhanceCost(new EquipEnhancePreview { CostGold = ulong.MaxValue }), Is.EqualTo("银两 18446744073709551615"));
             Assert.That(EquipDisplay.FormatEnhanceCost(null), Is.Empty);
         }
@@ -362,7 +381,7 @@ namespace MmorpgClient.Tests.EditMode.Battle
                 Stack(6002, 2102, 1, 1, "攻击宝石·二级"),
                 Stack(6003, 2101, 2, 1, "攻击宝石·一级"),
                 Stack(6004, Stone, 9),                        // 不是宝石
-                Stack(6005, 2101, 3, 1, "攻击宝石·一级(第二堆)"),
+                Stack(6005, 2101, 3, 1, "攻击宝石·一级"),
                 Stack(6006, 2103, 0, 1, "攻击宝石·三级"));   // 0 颗的残留堆不算
 
             var attack = EquipBagModel.GemChoices(Socket(0, "攻击孔", 1), bag);

@@ -4,6 +4,7 @@ using MmorpgClient.Game.Attribute;
 using MmorpgClient.Game.Guild;
 using MmorpgClient.Net;
 using NUnit.Framework;
+using MmorpgClient.Table;
 
 namespace MmorpgClient.Tests.EditMode.Battle
 {
@@ -15,6 +16,12 @@ namespace MmorpgClient.Tests.EditMode.Battle
     /// </summary>
     public sealed class AttributeClientTests
     {
+        // 服务端只发配置表行 ID；测试要的展示文字写进客户端配置表，每个用例结束还原。
+        private static readonly TableRowOverlay TableText = new TableRowOverlay();
+
+        [TearDown]
+        public void RestoreTableText() => TableText.Restore();
+
         private FakeBattleTransport _net;
         private AttributeClient _client;
         private object _connection;
@@ -33,15 +40,15 @@ namespace MmorpgClient.Tests.EditMode.Battle
         private static AttributePanelInfo MakePanel(uint remaining = 5, uint allocated = 0)
         {
             var panel = new AttributePanelInfo { ActiveSchemeId = 1, MaxSchemes = 3, Level = 10 };
-            panel.Pools.Add(new AttributePoolInfo
+            panel.Pools.Add(TableText.Describe(new AttributePoolInfo
             {
-                PoolId = 1, Name = "属性点", Total = remaining + allocated, Remaining = remaining, Unlocked = true,
-            });
-            panel.Dimensions.Add(new AttributeDimensionInfo
+                PoolId = 1, Total = remaining + allocated, Remaining = remaining, Unlocked = true,
+            }, new AttributePoolTable { Id = 1, Name = "属性点" }));
+            panel.Dimensions.Add(TableText.Describe(new AttributeDimensionInfo
             {
-                DimensionId = 101, PoolId = 1, Name = "体质", Desc = "体质:提高气血上限和防御。",
+                DimensionId = 101, PoolId = 1,
                 Allocated = allocated, Value = 10 + allocated,
-            });
+            }, new AttributeDimensionTable { Id = 101, Name = "体质", Desc = "体质:提高气血上限和防御。" }));
             panel.Schemes.Add(new AttributeSchemeInfo { SchemeId = 1, Name = "方案一" });
             panel.Derived = new DerivedAttributeInfo { MaxHealth = 500, Health = 500, Defense = 20 };
             return panel;

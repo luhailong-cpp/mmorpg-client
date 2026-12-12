@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using MmorpgClient.Game.AfkPass;
 using MmorpgClient.Net;
+using MmorpgClient.Table;
 using MmorpgClient.UI.Ugui.Gameplay;
 using NUnit.Framework;
 using UnityEngine;
@@ -13,6 +14,12 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
     /// </summary>
     public sealed class AfkPassClientTests
     {
+        // 服务端只发配置表行 ID；测试要的展示文字写进客户端配置表，每个用例结束还原。
+        private static readonly TableRowOverlay TableText = new TableRowOverlay();
+
+        [TearDown]
+        public void RestoreTableText() => TableText.Restore();
+
         private const ulong Now = 1_800_000_000;
         private const ulong Day = 86400;
         // 只用于内存传输测试;不代表线上服务器的协议分配。
@@ -426,18 +433,18 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
             info.MarketListingLimit = 20;
             info.StallDurationHours = 96;
             info.WeeklyFreeTrialQuota = 3;
-            info.Plans.Add(new global::AfkPassPlanView
+            info.Plans.Add(TableText.Describe(new global::AfkPassPlanView
             {
-                PlanId = 1, PlanName = "仙途轻享卡（30天）", PeriodDays = 30,
+                PlanId = 1, PeriodDays = 30,
                 PriceCurrencyType = 1, Price = 300, BonusItemId = 3405, BonusItemCount = 1,
                 BonusFrameKey = "frame_lightcard_s1",
-            });
-            info.Plans.Add(new global::AfkPassPlanView
+            }, new AfkPassRuleTable { Id = 1, PlanName = "仙途轻享卡（30天）" }));
+            info.Plans.Add(TableText.Describe(new global::AfkPassPlanView
             {
-                PlanId = 2, PlanName = "仙途季享卡（90天）", PeriodDays = 90,
+                PlanId = 2, PeriodDays = 90,
                 PriceCurrencyType = 1, Price = 780, BonusItemId = 3405, BonusItemCount = 3,
                 BonusFrameKey = "frame_lightcard_season_s1", IconKey = "icon_season_pass_90d",
-            });
+            }, new AfkPassRuleTable { Id = 2, PlanName = "仙途季享卡（90天）" }));
             EnterWith(info);
 
             Assert.That(AfkPassModels.FormatPlanBonus(info.Plans[1]), Does.Contain("定星保底符×3").And.Contain("头像框"));

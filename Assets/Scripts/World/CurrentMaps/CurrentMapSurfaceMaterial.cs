@@ -49,7 +49,7 @@ namespace MmorpgClient.World.CurrentMaps
                 ?? ResolveTransparentShader()
                 ?? Shader.Find("UI/Default");
             if (shader == null)
-                throw new InvalidOperationException("当前地图缺少可用的非光照纹理 Shader。");
+                throw new InvalidOperationException("No unlit texture shader is available for the current map.");
             return new Material(shader)
             {
                 name = materialName,
@@ -91,7 +91,7 @@ namespace MmorpgClient.World.CurrentMaps
 
             var uiDefault = Shader.Find("UI/Default");
             if (uiDefault == null)
-                throw new InvalidOperationException("当前地图缺少可用的透明非光照纹理 Shader。");
+                throw new InvalidOperationException("No transparent unlit texture shader is available for the current map.");
             return new Material(uiDefault)
             {
                 name = materialName,

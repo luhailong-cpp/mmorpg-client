@@ -43,25 +43,25 @@ public static partial class EquipmentEffectsReflection {
           "bnRIaXRCcHNFbnRyeRILCgNrZXkYASABKA0SDQoFdmFsdWUYAiABKA06AjgB",
           "GjcKFUFpbG1lbnRSZXNpc3RCcHNFbnRyeRILCgNrZXkYASABKA0SDQoFdmFs",
           "dWUYAiABKA06AjgBGjcKFU1hbmFSZWR1Y3Rpb25CcHNFbnRyeRILCgNrZXkY",
-          "ASABKA0SDQoFdmFsdWUYAiABKA06AjgBIqwCChBTZWFzb25TZWFsRWZmZWN0",
+          "ASABKA0SDQoFdmFsdWUYAiABKA06AjgBIqoCChBTZWFzb25TZWFsRWZmZWN0",
           "EhEKCXNlYXNvbl9pZBgBIAEoDRIPCgdzZWFsX2lkGAIgASgNEhEKCWVmZmVj",
           "dF9pZBgDIAEoDRIRCglib251c19icHMYBCABKA0SDwoHY2FwX2JwcxgFIAEo",
           "DRIXCg9wZXJfcm91bmRfbGltaXQYBiABKA0SFAoMYmF0dGxlX2xpbWl0GAcg",
           "ASgNEhUKDWFjdGl2ZV9yb3VuZHMYCCABKA0SHAoUaGVhbHRoX3RocmVzaG9s",
-          "ZF9icHMYCSABKA0SDAoEbmFtZRgKIAEoCRIaChJyZXNvbmFuY2Vfc2tpbGxf",
-          "aWQYCyABKA0SFgoOcmVzb25hbmNlX2tpbmQYDCABKA0SFwoPcmVzb25hbmNl",
-          "X3BhcmFtGA0gASgNItMBChdFcXVpcG1lbnRBcnRpZmFjdFNvdXJjZRIPCgdp",
-          "dGVtX2lkGAEgASgEEhEKCWVmZmVjdF9pZBgCIAEoDRIRCglib251c19icHMY",
-          "AyABKA0SDwoHY2FwX2JwcxgEIAEoDRIXCg9wZXJfcm91bmRfbGltaXQYBSAB",
-          "KA0SFAoMYmF0dGxlX2xpbWl0GAYgASgNEhUKDWFjdGl2ZV9yb3VuZHMYByAB",
-          "KA0SHAoUaGVhbHRoX3RocmVzaG9sZF9icHMYCCABKA0SDAoEbmFtZRgJIAEo",
-          "CUISWhBjb21tb24vY29tcG9uZW50YgZwcm90bzM="));
+          "ZF9icHMYCSABKA0SGgoScmVzb25hbmNlX3NraWxsX2lkGAsgASgNEhYKDnJl",
+          "c29uYW5jZV9raW5kGAwgASgNEhcKD3Jlc29uYW5jZV9wYXJhbRgNIAEoDUoE",
+          "CAoQC1IEbmFtZSLRAQoXRXF1aXBtZW50QXJ0aWZhY3RTb3VyY2USDwoHaXRl",
+          "bV9pZBgBIAEoBBIRCgllZmZlY3RfaWQYAiABKA0SEQoJYm9udXNfYnBzGAMg",
+          "ASgNEg8KB2NhcF9icHMYBCABKA0SFwoPcGVyX3JvdW5kX2xpbWl0GAUgASgN",
+          "EhQKDGJhdHRsZV9saW1pdBgGIAEoDRIVCg1hY3RpdmVfcm91bmRzGAcgASgN",
+          "EhwKFGhlYWx0aF90aHJlc2hvbGRfYnBzGAggASgNSgQICRAKUgRuYW1lQhJa",
+          "EGNvbW1vbi9jb21wb25lbnRiBnByb3RvMw=="));
     descriptor = pbr::FileDescriptor.FromGeneratedCode(descriptorData,
         new pbr::FileDescriptor[] { global::SupportEffectsReflection.Descriptor, },
         new pbr::GeneratedClrTypeInfo(null, null, new pbr::GeneratedClrTypeInfo[] {
           new pbr::GeneratedClrTypeInfo(typeof(global::EquipmentEffects), global::EquipmentEffects.Parser, new[]{ "PhysicalAttackBps", "MagicAttackBps", "MaxHealthBps", "SpeedBps", "OutgoingHealBps", "ShieldCapacityBps", "PhysicalCritBps", "MagicCritBps", "PhysicalResistBps", "MagicResistBps", "AilmentHitBps", "AilmentResistBps", "ManaReductionBps", "Artifacts", "SupportSources", "SupportSourcesComplete", "SeasonSeal", "SeasonMaxHealthBps", "SeasonDefenseBps" }, null, null, null, new pbr::GeneratedClrTypeInfo[] { null, null, null, }),
-          new pbr::GeneratedClrTypeInfo(typeof(global::SeasonSealEffect), global::SeasonSealEffect.Parser, new[]{ "SeasonId", "SealId", "EffectId", "BonusBps", "CapBps", "PerRoundLimit", "BattleLimit", "ActiveRounds", "HealthThresholdBps", "Name", "ResonanceSkillId", "ResonanceKind", "ResonanceParam" }, null, null, null, null),
-          new pbr::GeneratedClrTypeInfo(typeof(global::EquipmentArtifactSource), global::EquipmentArtifactSource.Parser, new[]{ "ItemId", "EffectId", "BonusBps", "CapBps", "PerRoundLimit", "BattleLimit", "ActiveRounds", "HealthThresholdBps", "Name" }, null, null, null, null)
+          new pbr::GeneratedClrTypeInfo(typeof(global::SeasonSealEffect), global::SeasonSealEffect.Parser, new[]{ "SeasonId", "SealId", "EffectId", "BonusBps", "CapBps", "PerRoundLimit", "BattleLimit", "ActiveRounds", "HealthThresholdBps", "ResonanceSkillId", "ResonanceKind", "ResonanceParam" }, null, null, null, null),
+          new pbr::GeneratedClrTypeInfo(typeof(global::EquipmentArtifactSource), global::EquipmentArtifactSource.Parser, new[]{ "ItemId", "EffectId", "BonusBps", "CapBps", "PerRoundLimit", "BattleLimit", "ActiveRounds", "HealthThresholdBps" }, null, null, null, null)
         }));
   }
   #endregion
@@ -960,7 +960,6 @@ public sealed partial class SeasonSealEffect : pb::IMessage<SeasonSealEffect>
     battleLimit_ = other.battleLimit_;
     activeRounds_ = other.activeRounds_;
     healthThresholdBps_ = other.healthThresholdBps_;
-    name_ = other.name_;
     resonanceSkillId_ = other.resonanceSkillId_;
     resonanceKind_ = other.resonanceKind_;
     resonanceParam_ = other.resonanceParam_;
@@ -1093,18 +1092,6 @@ public sealed partial class SeasonSealEffect : pb::IMessage<SeasonSealEffect>
     }
   }
 
-  /// <summary>Field number for the "name" field.</summary>
-  public const int NameFieldNumber = 10;
-  private string name_ = "";
-  [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-  [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-  public string Name {
-    get { return name_; }
-    set {
-      name_ = pb::ProtoPreconditions.CheckNotNull(value, "value");
-    }
-  }
-
   /// <summary>Field number for the "resonance_skill_id" field.</summary>
   public const int ResonanceSkillIdFieldNumber = 11;
   private uint resonanceSkillId_;
@@ -1174,7 +1161,6 @@ public sealed partial class SeasonSealEffect : pb::IMessage<SeasonSealEffect>
     if (BattleLimit != other.BattleLimit) return false;
     if (ActiveRounds != other.ActiveRounds) return false;
     if (HealthThresholdBps != other.HealthThresholdBps) return false;
-    if (Name != other.Name) return false;
     if (ResonanceSkillId != other.ResonanceSkillId) return false;
     if (ResonanceKind != other.ResonanceKind) return false;
     if (ResonanceParam != other.ResonanceParam) return false;
@@ -1194,7 +1180,6 @@ public sealed partial class SeasonSealEffect : pb::IMessage<SeasonSealEffect>
     if (BattleLimit != 0) hash ^= BattleLimit.GetHashCode();
     if (ActiveRounds != 0) hash ^= ActiveRounds.GetHashCode();
     if (HealthThresholdBps != 0) hash ^= HealthThresholdBps.GetHashCode();
-    if (Name.Length != 0) hash ^= Name.GetHashCode();
     if (ResonanceSkillId != 0) hash ^= ResonanceSkillId.GetHashCode();
     if (ResonanceKind != 0) hash ^= ResonanceKind.GetHashCode();
     if (ResonanceParam != 0) hash ^= ResonanceParam.GetHashCode();
@@ -1251,10 +1236,6 @@ public sealed partial class SeasonSealEffect : pb::IMessage<SeasonSealEffect>
     if (HealthThresholdBps != 0) {
       output.WriteRawTag(72);
       output.WriteUInt32(HealthThresholdBps);
-    }
-    if (Name.Length != 0) {
-      output.WriteRawTag(82);
-      output.WriteString(Name);
     }
     if (ResonanceSkillId != 0) {
       output.WriteRawTag(88);
@@ -1314,10 +1295,6 @@ public sealed partial class SeasonSealEffect : pb::IMessage<SeasonSealEffect>
       output.WriteRawTag(72);
       output.WriteUInt32(HealthThresholdBps);
     }
-    if (Name.Length != 0) {
-      output.WriteRawTag(82);
-      output.WriteString(Name);
-    }
     if (ResonanceSkillId != 0) {
       output.WriteRawTag(88);
       output.WriteUInt32(ResonanceSkillId);
@@ -1367,9 +1344,6 @@ public sealed partial class SeasonSealEffect : pb::IMessage<SeasonSealEffect>
     if (HealthThresholdBps != 0) {
       size += 1 + pb::CodedOutputStream.ComputeUInt32Size(HealthThresholdBps);
     }
-    if (Name.Length != 0) {
-      size += 1 + pb::CodedOutputStream.ComputeStringSize(Name);
-    }
     if (ResonanceSkillId != 0) {
       size += 1 + pb::CodedOutputStream.ComputeUInt32Size(ResonanceSkillId);
     }
@@ -1417,9 +1391,6 @@ public sealed partial class SeasonSealEffect : pb::IMessage<SeasonSealEffect>
     }
     if (other.HealthThresholdBps != 0) {
       HealthThresholdBps = other.HealthThresholdBps;
-    }
-    if (other.Name.Length != 0) {
-      Name = other.Name;
     }
     if (other.ResonanceSkillId != 0) {
       ResonanceSkillId = other.ResonanceSkillId;
@@ -1483,10 +1454,6 @@ public sealed partial class SeasonSealEffect : pb::IMessage<SeasonSealEffect>
         }
         case 72: {
           HealthThresholdBps = input.ReadUInt32();
-          break;
-        }
-        case 82: {
-          Name = input.ReadString();
           break;
         }
         case 88: {
@@ -1556,10 +1523,6 @@ public sealed partial class SeasonSealEffect : pb::IMessage<SeasonSealEffect>
           HealthThresholdBps = input.ReadUInt32();
           break;
         }
-        case 82: {
-          Name = input.ReadString();
-          break;
-        }
         case 88: {
           ResonanceSkillId = input.ReadUInt32();
           break;
@@ -1622,7 +1585,6 @@ public sealed partial class EquipmentArtifactSource : pb::IMessage<EquipmentArti
     battleLimit_ = other.battleLimit_;
     activeRounds_ = other.activeRounds_;
     healthThresholdBps_ = other.healthThresholdBps_;
-    name_ = other.name_;
     _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
   }
 
@@ -1740,21 +1702,6 @@ public sealed partial class EquipmentArtifactSource : pb::IMessage<EquipmentArti
     }
   }
 
-  /// <summary>Field number for the "name" field.</summary>
-  public const int NameFieldNumber = 9;
-  private string name_ = "";
-  /// <summary>
-  /// 只读来源显示名；效果仍由effect_id及已校验参数裁决。
-  /// </summary>
-  [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-  [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-  public string Name {
-    get { return name_; }
-    set {
-      name_ = pb::ProtoPreconditions.CheckNotNull(value, "value");
-    }
-  }
-
   [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
   [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
   public override bool Equals(object other) {
@@ -1778,7 +1725,6 @@ public sealed partial class EquipmentArtifactSource : pb::IMessage<EquipmentArti
     if (BattleLimit != other.BattleLimit) return false;
     if (ActiveRounds != other.ActiveRounds) return false;
     if (HealthThresholdBps != other.HealthThresholdBps) return false;
-    if (Name != other.Name) return false;
     return Equals(_unknownFields, other._unknownFields);
   }
 
@@ -1794,7 +1740,6 @@ public sealed partial class EquipmentArtifactSource : pb::IMessage<EquipmentArti
     if (BattleLimit != 0) hash ^= BattleLimit.GetHashCode();
     if (ActiveRounds != 0) hash ^= ActiveRounds.GetHashCode();
     if (HealthThresholdBps != 0) hash ^= HealthThresholdBps.GetHashCode();
-    if (Name.Length != 0) hash ^= Name.GetHashCode();
     if (_unknownFields != null) {
       hash ^= _unknownFields.GetHashCode();
     }
@@ -1845,10 +1790,6 @@ public sealed partial class EquipmentArtifactSource : pb::IMessage<EquipmentArti
       output.WriteRawTag(64);
       output.WriteUInt32(HealthThresholdBps);
     }
-    if (Name.Length != 0) {
-      output.WriteRawTag(74);
-      output.WriteString(Name);
-    }
     if (_unknownFields != null) {
       _unknownFields.WriteTo(output);
     }
@@ -1891,10 +1832,6 @@ public sealed partial class EquipmentArtifactSource : pb::IMessage<EquipmentArti
       output.WriteRawTag(64);
       output.WriteUInt32(HealthThresholdBps);
     }
-    if (Name.Length != 0) {
-      output.WriteRawTag(74);
-      output.WriteString(Name);
-    }
     if (_unknownFields != null) {
       _unknownFields.WriteTo(ref output);
     }
@@ -1928,9 +1865,6 @@ public sealed partial class EquipmentArtifactSource : pb::IMessage<EquipmentArti
     }
     if (HealthThresholdBps != 0) {
       size += 1 + pb::CodedOutputStream.ComputeUInt32Size(HealthThresholdBps);
-    }
-    if (Name.Length != 0) {
-      size += 1 + pb::CodedOutputStream.ComputeStringSize(Name);
     }
     if (_unknownFields != null) {
       size += _unknownFields.CalculateSize();
@@ -1967,9 +1901,6 @@ public sealed partial class EquipmentArtifactSource : pb::IMessage<EquipmentArti
     }
     if (other.HealthThresholdBps != 0) {
       HealthThresholdBps = other.HealthThresholdBps;
-    }
-    if (other.Name.Length != 0) {
-      Name = other.Name;
     }
     _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
   }
@@ -2022,10 +1953,6 @@ public sealed partial class EquipmentArtifactSource : pb::IMessage<EquipmentArti
           HealthThresholdBps = input.ReadUInt32();
           break;
         }
-        case 74: {
-          Name = input.ReadString();
-          break;
-        }
       }
     }
   #endif
@@ -2075,10 +2002,6 @@ public sealed partial class EquipmentArtifactSource : pb::IMessage<EquipmentArti
         }
         case 64: {
           HealthThresholdBps = input.ReadUInt32();
-          break;
-        }
-        case 74: {
-          Name = input.ReadString();
           break;
         }
       }

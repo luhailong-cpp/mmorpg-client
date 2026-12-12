@@ -17,7 +17,7 @@ namespace MmorpgClient.Game.PetFlip
         public PlayerPrefsPetFlipBestRecordStore(string storageKey = StorageKey)
         {
             if (string.IsNullOrWhiteSpace(storageKey))
-                throw new ArgumentException("存储键不能为空。", nameof(storageKey));
+                throw new ArgumentException("Storage key must not be empty.", nameof(storageKey));
 
             _storageKey = storageKey;
         }

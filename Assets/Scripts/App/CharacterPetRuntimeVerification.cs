@@ -133,7 +133,7 @@ namespace MmorpgClient.App
             string loginError = null;
             _client.PlayerChooser = null; // 与既有 DevAutoPilot 相同的正常建角/选角管线，仅作用于专用账号。
             app.Run(_client.EnterZone(_plan.zone, _plan.account, password, _plan.account,
-                () => entered = true, error => loginError = error));
+                () => entered = true, _ => loginError = _client.LastFlowFailure));
             yield return WaitFor(() => entered || loginError != null, 90, "Login/EnterZone timed out");
             if (loginError != null) { _failure = "Login failed: " + loginError; Debug.LogWarning("[CharacterPetRuntimeVerification] " + _failure); }
             if (_failure != null) yield return Capture("00-login-failed", "login");
@@ -217,7 +217,7 @@ namespace MmorpgClient.App
             if (_failure == null && _client.Pets.Pets.Pets.Count > 0)
             {
                 var pet = _client.Pets.Pets.Pets[0];
-                yield return Learn(SkillBookContext.Pet(pet.PetId, pet.Name), _plan.petSkills);
+                yield return Learn(SkillBookContext.Pet(pet.PetId, pet.DisplayName), _plan.petSkills);
             }
         }
 
@@ -268,7 +268,7 @@ namespace MmorpgClient.App
                 _client.Skills.Upgrade(context, id, 0, 1);
                 yield return WaitFor(() => !_client.Skills.State.IsBusy, 20, "Skill upgrade timed out");
                 if ((_client.Skills.State.Snapshot?.Find(id)?.Rank ?? 0) == 0)
-                { _failure = "Live skill learning failed: " + id + " " + _client.Skills.State.Error + " " + _client.Skills.State.Message; yield break; }
+                { _failure = $"Live skill learning failed: {id} error={_client.Skills.State.Error} shown_text=\"{_client.Skills.State.Message}\""; yield break; }
                 yield return new WaitForSecondsRealtime(0.85f);
             }
         }
@@ -469,7 +469,7 @@ namespace MmorpgClient.App
             if (_client?.Attributes.Panel != null) File.WriteAllText(Path.Combine(_plan.outputDirectory, label + "-attributes.json"), _client.Attributes.Panel.ToString());
             if (_client?.Pets.Pets != null) File.WriteAllText(Path.Combine(_plan.outputDirectory, label + "-pets.json"), _client.Pets.Pets.ToString());
         }
-        private void OnClientError(string error) { _failure = error; }
+        private void OnClientError(string shownText) { _failure = $"Client error shown_text=\"{shownText}\""; }
         private void OnLog(string condition, string stack, LogType type)
         {
             if (_report != null && (type == LogType.Error || type == LogType.Exception || type == LogType.Assert))

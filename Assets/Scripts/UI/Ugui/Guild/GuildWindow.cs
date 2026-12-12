@@ -4,6 +4,7 @@ using System.Globalization;
 using System.Text;
 using Guildpb;
 using MmorpgClient.Game.Guild;
+using MmorpgClient.Game.SpiritShop;
 using MmorpgClient.World.Tianyong;
 using TMPro;
 using UnityEngine;
@@ -755,8 +756,8 @@ namespace MmorpgClient.UI.Ugui.Guild
                 uint id = option.DonateId;
                 string description = option.Name + UiText.Get(UiTextIds.UI_GUILD_0298) + GuildClient.FormatAmount(option.CostAmount) + " " + currency
                     + UiText.Get(UiTextIds.UI_GUILD_0299) + option.ContributionGain + UiText.Get(UiTextIds.GAME_GUILD_0046) + GuildClient.FormatAmount(option.FundsGain) + "。";
-                // 一个选项独占宽按钮;两个并排,标签取名称去掉货币前缀("小捐" / "大捐")。
-                string label = options.Count == 1 ? UiText.Get(UiTextIds.UI_GUILD_0300) : option.Name.Length > 2 ? option.Name.Substring(2) : option.Name;
+                // 一个选项独占宽按钮;两个并排时标签用选项全名,不按字数截:各语种的货币前缀长短不同。
+                string label = options.Count == 1 ? UiText.Get(UiTextIds.UI_GUILD_0300) : option.Name;
                 bool enabled = option.Unlocked && option.UsedToday < option.DailyLimit && !Busy;
                 float bx = options.Count == 1 ? x + 66 : x + 24 + j * 224, bw = options.Count == 1 ? 352 : 212;
                 NamedButton(_body, "GuildDonate_" + id, label, bx, 484, bw, 64,
@@ -1278,7 +1279,7 @@ namespace MmorpgClient.UI.Ugui.Guild
 
         /// <summary>
         /// 奖励(三行以内)。"帮会资金已入库"写在这里而不是进度行(设计稿拼在进度后面,30 号字下一行放不下)。
-        /// 物品只有编号与数量(视图不带名字,客户端也不为此加载物品表),最多列两种,其余写"等 N 种"。
+        /// 物品按编号查本地物品表显示名字;三行放不下更多,最多列两种,其余写"等 N 种"。
         /// </summary>
         public static string ActivityRewardText(GuildActivityView view)
         {
@@ -1295,8 +1296,8 @@ namespace MmorpgClient.UI.Ugui.Guild
                 text.Append(UiText.Get(UiTextIds.UI_GUILD_0387));
                 for (int i = 0; i < view.RewardItems.Count && i < 2; i++)
                 {
-                    if (i > 0) text.Append("、");
-                    text.Append('#').Append(view.RewardItems[i].ItemId).Append('×').Append(view.RewardItems[i].Count);
+                    if (i > 0) text.Append(UiText.Get(UiTextIds.COMMON_LIST_SEPARATOR));
+                    text.Append(SpiritShopModels.ResolveItemName(view.RewardItems[i].ItemId)).Append('×').Append(view.RewardItems[i].Count);
                 }
                 if (view.RewardItems.Count > 2) text.Append(UiText.Get(UiTextIds.UI_GUILD_0388)).Append(view.RewardItems.Count).Append(UiText.Get(UiTextIds.UI_GUILD_0389));
             }

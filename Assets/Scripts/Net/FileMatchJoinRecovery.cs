@@ -22,15 +22,15 @@ namespace MmorpgClient.Net
         {
             string value = _files.Load(playerId); cancellationRequested = false;
             if (value.Length == 0) return null;
-            if (value.Length > 8192 || value.Length < 3 || value[1] != ':' || (value[0] != 'J' && value[0] != 'C')) throw new InvalidDataException("匹配恢复记录损坏或无法读取");
+            if (value.Length > 8192 || value.Length < 3 || value[1] != ':' || (value[0] != 'J' && value[0] != 'C')) throw new InvalidDataException("Match join recovery record is corrupt or unreadable.");
             var request = Match.JoinQueueRequest.Parser.ParseFrom(Convert.FromBase64String(value.Substring(2)));
-            if (request.PlayerId != playerId || !Guid.TryParseExact(request.RequestId, "D", out _)) throw new InvalidDataException("匹配恢复身份无效");
+            if (request.PlayerId != playerId || !Guid.TryParseExact(request.RequestId, "D", out _)) throw new InvalidDataException("Match join recovery identity is invalid.");
             cancellationRequested = value[0] == 'C'; _owned[playerId] = value;
             return request;
         }
         public void Save(Match.JoinQueueRequest request, bool cancellationRequested)
         {
-            if (request.PlayerId == 0 || !Guid.TryParseExact(request.RequestId, "D", out _)) throw new ArgumentException("匹配恢复请求无效");
+            if (request.PlayerId == 0 || !Guid.TryParseExact(request.RequestId, "D", out _)) throw new ArgumentException("Match join recovery request is invalid.");
             string body = Convert.ToBase64String(request.ToByteArray());
             string wanted = (cancellationRequested ? "C:" : "J:") + body;
             string before = _files.Load(request.PlayerId);

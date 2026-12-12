@@ -373,6 +373,22 @@ namespace MmorpgClient.Game.Tournament
             return ServerTimeMs + (ulong)(delta * 1000.0);
         }
 
+        /// <summary>
+        /// 本队此刻可能被拉进一局：还没出局，赛季在海选或淘汰赛。成局要求全员的地域探测没过期，界面层据此在后台续探测，
+        /// 报名期与结算后不探测（一季 42 天报名期里探测只是白耗服务端）。
+        /// 被动队员可能整局不开窗，快照停在报名期，所以报名期的快照按估算的服务端时刻判断海选是否已开始；
+        /// 草稿队也算：海选开始时人数够的草稿队自动转为已报名。
+        /// </summary>
+        public bool SquadMayStartMatch(float nowLocalSeconds)
+        {
+            if (!HasSquad || !HasSeason) return false;
+            if (MySquad.State != TournamentSquadState.Draft && MySquad.State != TournamentSquadState.Registered) return false;
+            if (Season.Stage == TournamentStage.Qualifier || Season.Stage == TournamentStage.Knockout) return true;
+            return Season.Stage == TournamentStage.Registration
+                && Season.QualifierStartMs != 0UL
+                && EstimateServerNowMs(nowLocalSeconds) >= Season.QualifierStartMs;
+        }
+
         /// <summary>当前阶段剩余毫秒数（以服务端下发的四阶段边界为准）。</summary>
         public ulong CurrentStageRemainingMs(float nowLocalSeconds)
         {

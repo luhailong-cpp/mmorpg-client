@@ -204,7 +204,7 @@ namespace MmorpgClient.App
             var app = AppBootstrap.Instance;
             if (app == null)
             {
-                Debug.LogError($"{Tag} AppBootstrap 未就绪,放弃");
+                Debug.LogError($"{Tag} AppBootstrap not ready, giving up");
                 Quit(1);
                 yield break;
             }
@@ -236,7 +236,7 @@ namespace MmorpgClient.App
             yield return null;   // BattleUiRoot.Update → EnsureBound 绑到假客户端
             if (BattleUiRoot.Instance == null || BattleUiRoot.Instance.Client != _client)
             {
-                Debug.LogWarning($"{Tag} BattleUiRoot 未绑到演出客户端(client={(BattleUiRoot.Instance?.Client == null ? "null" : "other")})");
+                Debug.LogWarning($"{Tag} BattleUiRoot is not bound to the showcase client (client={(BattleUiRoot.Instance?.Client == null ? "null" : "other")})");
             }
 
             // 3) 开局
@@ -298,16 +298,16 @@ namespace MmorpgClient.App
         /// <summary>验收点对照(a–j;写进日志便于报告对账)。</summary>
         private static readonly string[] CoverageLegend =
         {
-            "a=单体普攻(ATTACK+DAMAGE 同 group) → r1",
-            "b=暴击(is_critical) → r1 / r5",
-            "c=群攻(SKILL + 同 group 多 DAMAGE,hit_index 递增,5 目标) → r2 / r4 / r5",
+            "a=single-target attack (ATTACK+DAMAGE in the same group) -> r1",
+            "b=critical hit (is_critical) -> r1 / r5",
+            "c=area attack (SKILL + multiple DAMAGE in the same group, increasing hit_index, 5 targets) -> r2 / r4 / r5",
             "d=MISS → r1",
             "e=HEAL → r3",
-            "f=BUFF_ADD / BUFF_TICK(回血 tick) / BUFF_REMOVE → r3(add) r4(tick+remove)",
-            "g=MANA(耗蓝,source==target) → r2 / r3",
-            "h=DEATH(群攻中首个目标死亡,不拆拍) → r2 / r4 / r5",
+            "f=BUFF_ADD / BUFF_TICK (healing tick) / BUFF_REMOVE -> r3(add) r4(tick+remove)",
+            "g=MANA (mana cost, source==target) -> r2 / r3",
+            "h=DEATH (first target dies during the area attack, beat not split) -> r2 / r4 / r5",
             "i=DEFEND / ITEM → r1(defend) r3(item)",
-            "j=多回合(5 回合)与 action_order 变化 → r1..r5",
+            "j=multiple rounds (5 rounds) with changing action_order -> r1..r5",
         };
 
         private void Quit(int code)
@@ -351,7 +351,7 @@ namespace MmorpgClient.App
             while (_client.Phase == BattlePhase.Resolving && !_client.IsAwaitingSettlement && Time.realtimeSinceStartup < deadline)
                 yield return null;
             if (_client.Phase == BattlePhase.Resolving && !_client.IsAwaitingSettlement)
-                Debug.LogWarning($"{Tag} round={_round} 播放超时({_opt.TurnTimeout}s),继续推下一回合");
+                Debug.LogWarning($"{Tag} round={_round} playback timed out after {_opt.TurnTimeout}s, moving on to the next round");
             yield return WaitSeconds(0.6f);   // 落终态后留几帧给截图
         }
 
@@ -759,7 +759,7 @@ namespace MmorpgClient.App
             }
             catch (Exception e)
             {
-                Debug.LogWarning($"{Tag} 截图目录创建失败,关闭截图: {_opt.ShotDir} {e.Message}");
+                Debug.LogWarning($"{Tag} cannot create screenshot directory, screenshots disabled dir={_opt.ShotDir} error={e.Message}");
                 _opt.ShotDir = null;
                 return;
             }
@@ -803,7 +803,7 @@ namespace MmorpgClient.App
             }
             catch (Exception e)
             {
-                Debug.LogWarning($"{Tag} 截图失败 {name}: {e.Message}");
+                Debug.LogWarning($"{Tag} screenshot failed name={name} error={e.Message}");
             }
             finally
             {
@@ -841,7 +841,7 @@ namespace MmorpgClient.App
             {
                 IMessage payload = null;
                 try { payload = ResponseFor?.Invoke(messageId); }
-                catch (Exception e) { Debug.LogWarning($"{Tag} 假响应构造失败 id={messageId}: {e.Message}"); }
+                catch (Exception e) { Debug.LogWarning($"{Tag} failed to build fake response id={messageId}: {e.Message}"); }
                 try
                 {
                     onResponse(parser.ParseFrom(payload != null ? payload.ToByteString() : ByteString.Empty));
@@ -859,7 +859,7 @@ namespace MmorpgClient.App
             {
                 if (!_notify.TryGetValue(messageId, out var handler))
                 {
-                    Debug.LogError($"{Tag} 没有注册 message_id={messageId} 的推送处理器");
+                    Debug.LogError($"{Tag} no push handler registered message_id={messageId}");
                     return;
                 }
                 handler(new MessageContent

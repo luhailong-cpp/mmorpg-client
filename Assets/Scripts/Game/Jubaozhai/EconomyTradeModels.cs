@@ -1,9 +1,12 @@
 using System;
 using System.Collections.Generic;
 using System.Globalization;
+using System.Linq;
 using Paymentpb;
 using Trade;
+using MmorpgClient.Game.SpiritShop;
 using MmorpgClient.Localization;
+using MmorpgClient.Table;
 
 namespace MmorpgClient.Game.Jubaozhai
 {
@@ -159,7 +162,7 @@ namespace MmorpgClient.Game.Jubaozhai
         public static string DescribeOfferItem(TradeOfferInstance item)
         {
             if (item == null) return UiText.Get(UiTextIds.GAME_JUBAOZHAI_0030);
-            string name = string.IsNullOrWhiteSpace(item.Name) ? UiText.Format(UiTextIds.GAME_JUBAOZHAI_0031,item.ConfigId) : item.Name;
+            string name = SpiritShopModels.ResolveItemName(item.ConfigId);
             string levelPart = item.Level > 0 ? $" +{item.Level}" : string.Empty;
             string countPart = item.Count > 1 ? $" × {EconomyFormat.FormatInteger(item.Count)}" : string.Empty;
             string instPart = item.InstanceId != 0UL ? $" ({EconomyFormat.FormatInstanceTag(item.InstanceId)})" : string.Empty;
@@ -176,9 +179,9 @@ namespace MmorpgClient.Game.Jubaozhai
             var describedGuids = new HashSet<ulong>();
             if (instances != null)
             {
-                foreach (var inst in instances)
+                // 材料在服务端是 map，每次下发的先后不固定：排好序再拼，条款比较才不会把换了顺序当成改了条款。
+                foreach (var inst in instances.OrderBy(item => item.ConfigId).ThenBy(item => item.InstanceId))
                 {
-                    if (inst == null) continue;
                     parts.Add(DescribeOfferItem(inst));
                     describedConfigs.Add(inst.ConfigId);
                     if (inst.InstanceId != 0UL) describedGuids.Add(inst.InstanceId);
@@ -186,23 +189,49 @@ namespace MmorpgClient.Game.Jubaozhai
             }
             if (assets != null)
             {
-                foreach (var kv in assets.Items)
+                foreach (var kv in assets.Items.OrderBy(item => item.Key))
                     if (!describedConfigs.Contains(kv.Key))
-                        parts.Add(UiText.Format(UiTextIds.GAME_JUBAOZHAI_0032,kv.Key,EconomyFormat.FormatInteger(kv.Value)));
+                        parts.Add(DescribeOfferItem(new TradeOfferInstance { ConfigId = kv.Key, Count = kv.Value }));
                 foreach (var guid in assets.ItemUuids)
                     if (!describedGuids.Contains(guid))
                         parts.Add(UiText.Format(UiTextIds.GAME_JUBAOZHAI_0033,EconomyFormat.FormatInstanceTag(guid)));
             }
             if (pet != null && pet.InstanceId != 0UL)
             {
-                string petName = string.IsNullOrWhiteSpace(pet.Name) ? UiText.Format(UiTextIds.GAME_JUBAOZHAI_0034,pet.InstanceId) : pet.Name;
+                string petName = PetDisplayNames.Of(pet.PetCustomName, pet.ConfigId);
+                if (petName.Length == 0) petName = UiText.Format(UiTextIds.GAME_JUBAOZHAI_0034,pet.InstanceId);
                 parts.Add($"{petName} Lv.{pet.Level} ({EconomyFormat.FormatInstanceTag(pet.InstanceId)})");
             }
             else if (assets != null && assets.PetId != 0UL)
             {
                 parts.Add(UiText.Format(UiTextIds.GAME_JUBAOZHAI_0035,EconomyFormat.FormatInstanceTag(assets.PetId)));
             }
-            return parts.Count == 0 ? UiText.Get(UiTextIds.GAME_BATTLE_0175) : string.Join("、", parts);
+            return parts.Count == 0 ? UiText.Get(UiTextIds.GAME_BATTLE_0175) : string.Join(UiText.Get(UiTextIds.COMMON_LIST_SEPARATOR), parts);
+        }
+
+        /// <summary>
+        /// 对方拿出的每一样都认得出来才允许确认：实例号与条款对得上，物品和灵宠种类在本地配置表里查得到。
+        /// 灵宠没起过名字是正常情况，界面显示种类名，不挡确认。
+        /// </summary>
+        public static bool HasTrustedSummary(
+            TradeAssetSelection assets,
+            IEnumerable<TradeOfferInstance> instances,
+            TradeOfferInstance pet)
+        {
+            if (assets == null) return false;
+            var configs = new Dictionary<uint, uint>();
+            var guids = new HashSet<ulong>();
+            foreach (var item in instances)
+            {
+                if (item.Count == 0 || ItemTableManager.Instance.FindById(item.ConfigId) == null) return false;
+                configs[item.ConfigId] = item.Count;
+                guids.Add(item.InstanceId);
+            }
+            foreach (var selected in assets.Items)
+                if (!configs.TryGetValue(selected.Key, out var count) || count < selected.Value) return false;
+            foreach (var guid in assets.ItemUuids)
+                if (!guids.Contains(guid)) return false;
+            return assets.PetId == 0 || (pet != null && pet.InstanceId == assets.PetId && PetTableManager.Instance.FindById(pet.ConfigId) != null);
         }
 
         public static string FormatQuotaSummary(GetPlayerTradeQuotaResponse quota)
@@ -494,39 +523,22 @@ namespace MmorpgClient.Game.Jubaozhai
         });
         public static string[] TabTitles => __TabTitlesLocCache.Value;
 
-        private static readonly Dictionary<ulong, OfficialShopTab> SkuTabById = new Dictionary<ulong, OfficialShopTab>();
-
-        /// <summary>按稳定 SKU ID 注册商城分栏映射（优先级高于标题兜底）。</summary>
-        public static void RegisterSkuTab(ulong skuId, OfficialShopTab tab)
+        /// <summary>按商品实际发放的东西归栏。新物品上架时没列在这里就归匠心配套。</summary>
+        public static OfficialShopTab ClassifySku(OfficialSkuView sku) => sku.GrantItemConfigId switch
         {
-            if (skuId != 0UL) SkuTabById[skuId] = tab;
-        }
+            // 不发物品就是灵石充值档位：各处「去充值」打开的是这一栏，轻享卡也用灵石开通。
+            0u => OfficialShopTab.LightCard,
+            SpiritShopModels.ItemAppearanceCard or SpiritShopModels.ItemPetMorphCard
+                or SpiritShopModels.ItemSkillVfxCard or SpiritShopModels.ItemShowcaseVoucher => OfficialShopTab.PermanentWardrobe,
+            // 首套装备的两种养成材料，与灵石百宝阁「首套提速」页一致。
+            SpiritShopModels.ItemCraftMaterial or SpiritShopModels.ItemRefineStone => OfficialShopTab.CatchupBundle,
+            _ => OfficialShopTab.ArtisanSupport,
+        };
 
-        public static void ClearRegisteredSkuTabs() => SkuTabById.Clear();
-
-        public static OfficialShopTab ClassifySku(OfficialSkuView sku)
-        {
-            if (sku == null) return OfficialShopTab.ArtisanSupport;
-            if (sku.SkuId != 0UL && SkuTabById.TryGetValue(sku.SkuId, out var mapped))
-                return mapped;
-            // shortcut: OfficialSkuView proto 暂未下发 category/sku_type/item_id 字段，此处按语言无关关键词兜底；待服务端补齐字段后改纯枚举判定。
-            string title = (sku.Title ?? string.Empty).Trim();
-            if (ContainsAnyIgnoreCase(title, "轻享卡", "月卡", "挂机卡", "light card", "monthly card", "afk card"))
-                return OfficialShopTab.LightCard;
-            if (ContainsAnyIgnoreCase(title, "外观", "衣柜", "时装", "形象", "wardrobe", "appearance", "costume", "outfit", "skin"))
-                return OfficialShopTab.PermanentWardrobe;
-            if (ContainsAnyIgnoreCase(title, "追赶", "礼匣", "首套", "catch-up", "catchup", "bundle", "starter"))
-                return OfficialShopTab.CatchupBundle;
-            return OfficialShopTab.ArtisanSupport;
-        }
-
-        private static bool ContainsAnyIgnoreCase(string text, params string[] tokens)
-        {
-            if (string.IsNullOrEmpty(text)) return false;
-            for (int i = 0; i < tokens.Length; i++)
-                if (text.IndexOf(tokens[i], StringComparison.OrdinalIgnoreCase) >= 0) return true;
-            return false;
-        }
+        /// <summary>商品名：发什么就叫什么，例如「解封剥离符 × 2」「300 灵石」。</summary>
+        public static string SkuTitle(OfficialSkuView sku) => sku.GrantItemConfigId == 0u
+            ? EconomyFormat.FormatCurrency(sku.GrantCurrencyAmount, sku.GrantCurrencyType)
+            : FaceToFaceTradeDiffModel.DescribeOfferItem(new TradeOfferInstance { ConfigId = sku.GrantItemConfigId, Count = sku.GrantItemCount });
 
         /// <summary>
         /// 商城商品展示卡片严格禁止绘出微信/支付宝/扫码等外链支付图标；具体支付渠道仅在订单付款阶段按平台安全拉起。
@@ -885,28 +897,6 @@ namespace MmorpgClient.Game.Jubaozhai
             if (hours > 0UL)
                 return UiText.Format(UiTextIds.GAME_JUBAOZHAI_0093,hours,minutes,seconds);
             return UiText.Format(UiTextIds.GAME_JUBAOZHAI_0094,minutes,seconds);
-        }
-
-        private static readonly HashSet<ulong> UnsealTalismanSkuIds = new HashSet<ulong>();
-
-        /// <summary>按稳定 SKU ID 注册解封剥离符商品（优先级高于标题兜底）。</summary>
-        public static void RegisterUnsealTalismanSkuId(ulong skuId)
-        {
-            if (skuId != 0UL) UnsealTalismanSkuIds.Add(skuId);
-        }
-
-        public static void ClearUnsealTalismanSkuIds() => UnsealTalismanSkuIds.Clear();
-
-        public static bool IsUnsealTalismanSku(OfficialSkuView sku)
-        {
-            if (sku == null) return false;
-            if (sku.SkuId != 0UL && UnsealTalismanSkuIds.Contains(sku.SkuId))
-                return true;
-            // shortcut: OfficialSkuView proto 暂未下发 item_config_id/sku_type 字段，此处按语言无关关键词兜底；待服务端补齐字段后改纯 ID/类型判定。
-            string title = sku.Title ?? string.Empty;
-            return title.IndexOf("解封", StringComparison.OrdinalIgnoreCase) >= 0
-                || title.IndexOf("剥离", StringComparison.OrdinalIgnoreCase) >= 0
-                || title.IndexOf("unseal", StringComparison.OrdinalIgnoreCase) >= 0;
         }
 
         public static bool IsSkuRowHighlighted(OfficialSkuView sku, ulong selectedSkuId, int rowIndex)

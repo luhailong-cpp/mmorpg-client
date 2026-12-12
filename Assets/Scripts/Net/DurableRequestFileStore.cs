@@ -149,12 +149,12 @@ namespace MmorpgClient.Net
         {
             if (expected == null) throw new ArgumentNullException(nameof(expected));
             string target = Path.GetFullPath(PathFor(player));
-            if (!expected.BelongsTo(this, player, target)) throw new ArgumentException("快照不属于当前角色或存储", nameof(expected));
+            if (!expected.BelongsTo(this, player, target)) throw new ArgumentException("Snapshot does not belong to the current player or store.", nameof(expected));
             Directory.CreateDirectory(Path.GetDirectoryName(target));
             using var guard = new FileStream(target + ".lock", FileMode.OpenOrCreate, FileAccess.ReadWrite, FileShare.None);
             Snapshot current = ReadSnapshotUnderLock(player, target);
             if (current == null) return;
-            if (!expected.Matches(current)) throw new InvalidOperationException("待确认记录已被替换");
+            if (!expected.Matches(current)) throw new InvalidOperationException("Pending record has been replaced.");
             // 读取句柄已关闭，否则 Windows 的 FileShare.Read 会挡住自己的删除。
             // 比较至删除始终持 .lock，和 Save / Transition / Clear 共用同库写者协议；不承诺阻止绕锁的外部文件操作。
             File.Delete(target);
@@ -226,7 +226,7 @@ namespace MmorpgClient.Net
         public void Save(ulong player, string value) => Commit(player, value, null);
         public void Transition(ulong player, string expected, string value)
         {
-            if (string.IsNullOrEmpty(expected)) throw new ArgumentException("缺少原待确认记录");
+            if (string.IsNullOrEmpty(expected)) throw new ArgumentException("Original pending record is required.");
             Commit(player, value, expected);
         }
         private void Commit(ulong player, string value, string expected)
@@ -234,7 +234,7 @@ namespace MmorpgClient.Net
             ulong revision = CurrentRevision;
             // 正文不得以首部标记开头,否则读回时会被当成修订号或时刻。
             if (player == 0 || string.IsNullOrEmpty(value) || value.StartsWith(OwnerPrefix, StringComparison.Ordinal)
-                || value.StartsWith(FirstSavedPrefix, StringComparison.Ordinal)) throw new InvalidDataException("恢复记录越界");
+                || value.StartsWith(FirstSavedPrefix, StringComparison.Ordinal)) throw new InvalidDataException("Recovery record rejected: empty player or value, or the value starts with a reserved header prefix.");
             Directory.CreateDirectory(_directory);
             var target = PathFor(player); var temporary = target + "." + Guid.NewGuid().ToString("N") + ".tmp";
             using var guard = new FileStream(target + ".lock", FileMode.OpenOrCreate, FileAccess.ReadWrite, FileShare.None);
@@ -246,15 +246,15 @@ namespace MmorpgClient.Net
             if (exists)
             {
                 if (current == value) return;
-                if (expected == null || current != expected) throw new InvalidOperationException("已有另一笔待确认请求");
+                if (expected == null || current != expected) throw new InvalidOperationException("Another pending request already exists.");
             }
-            else if (expected != null) throw new InvalidOperationException("原待确认记录已变化");
+            else if (expected != null) throw new InvalidOperationException("Original pending record has changed.");
             // 状态转换沿用原记录的首次落盘时刻:保留期从这笔请求第一次出现算起。新记录、或原记录没记时刻的,记现在。
             if (!exists || firstSavedMs == 0) firstSavedMs = _utcNowMs();
             // 修订号已知时记一行;限期的存储再记一行首次落盘时刻。
             string content = (revision == 0 ? "" : OwnerPrefix + revision.ToString(CultureInfo.InvariantCulture) + "\n")
                 + (_maxAgeMs > 0 ? FirstSavedPrefix + firstSavedMs.ToString(CultureInfo.InvariantCulture) + "\n" : "") + value;
-            if (Encoding.UTF8.GetByteCount(content) > 65536) throw new InvalidDataException("恢复记录越界");
+            if (Encoding.UTF8.GetByteCount(content) > 65536) throw new InvalidDataException("Recovery record exceeds 65536 bytes.");
             try
             {
                 using (var output = new FileStream(temporary, FileMode.CreateNew, FileAccess.Write, FileShare.None, 4096, FileOptions.WriteThrough))
@@ -272,7 +272,7 @@ namespace MmorpgClient.Net
             // 换主人之前留下的、或超过保留期的记录已作废,不参与比对,直接删。
             if (expected != null && File.Exists(target)
                 && !ReadStale(target, CurrentRevision, out string current, out _) && current != expected)
-                throw new InvalidOperationException("待确认记录已被替换");
+                throw new InvalidOperationException("Pending record has been replaced.");
             File.Delete(target);
         }
     }

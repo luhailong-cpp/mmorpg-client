@@ -302,7 +302,7 @@ namespace MmorpgClient.UI.Ugui.Pet
         {
             var pet = FindPet(_selectedPetId);
             if (pet == null) { SetStatus(UiText.Get(UiTextIds.UI_PET_0188), true); return; }
-            Skills.SkillUiRoot.OpenPet(pet.PetId, pet.Name);
+            Skills.SkillUiRoot.OpenPet(pet.PetId, pet.DisplayName);
         }
 
         private void OpenShop()
@@ -455,7 +455,7 @@ namespace MmorpgClient.UI.Ugui.Pet
             if (_archivePreview != null) _archivePreview.gameObject.SetActive(false);
             var pet = FindPet(_selectedPetId);
             if (pet == null) { SetStatus(UiText.Get(UiTextIds.UI_PET_0188), true); return; }
-            _detailText.text = UiText.Format(UiTextIds.UI_PET_0209,pet.Name,pet.Level,pet.Growth / 100f) +
+            _detailText.text = UiText.Format(UiTextIds.UI_PET_0209,pet.DisplayName,pet.Level,pet.Growth / 100f) +
                 pet.Desc + UiText.Get(UiTextIds.UI_PET_0210);
             _renameInput.SetTextWithoutNotify(pet.Name);
             _renameConfirm.SetText(_list.RenameCostGold > 0 ? UiText.Format(UiTextIds.UI_PET_0211,_list.RenameCostGold) : UiText.Get(UiTextIds.UI_ATTRIBUTE_0094));
@@ -694,7 +694,7 @@ namespace MmorpgClient.UI.Ugui.Pet
                 var pet = _list.Pets[i];
                 _petItemIds[i] = pet.PetId;
                 bool selected = pet.PetId == _selectedPetId;
-                _petItems[i].SetText(pet.Name);
+                _petItems[i].SetText(pet.DisplayName);
                 SkinPainted(_petItems[i].Plate, selected ? "pet_card_selected" : "pet_card_normal");
                 _petItems[i].Label.color = selected ? QdaoRefreshArt.Ivory : PetUiStyle.FieldLabel;
                 _petLevels[i].text = pet.Level.ToString();

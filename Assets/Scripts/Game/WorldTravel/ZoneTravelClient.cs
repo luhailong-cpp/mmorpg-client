@@ -62,12 +62,18 @@ namespace MmorpgClient.Game.WorldTravel
         public IEnumerator TravelToZone(uint targetZoneId, uint sceneConfigId,
                                         Action onAccepted, Action<string> onError)
         {
-            if (targetZoneId == 0) { onError?.Invoke(UiText.Get(UiTextIds.GAME_WORLDTRAVEL_0032)); yield break; }
+            if (targetZoneId == 0)
+            { _game.ReportFlowFailure(onError, UiText.Get(UiTextIds.GAME_WORLDTRAVEL_0032), "zone travel has no target zone"); yield break; }
 
             // 先记下当前连接再进在途:后面靠它判断"连接是不是已经被 RedirectFlow 换掉了"。
             object gateAtStart = _game.GateConnectionIdentity;
             string rejected = _game.BeginZoneTravel(TravelBudgetSec);
-            if (rejected != null) { onError?.Invoke(rejected); yield break; }
+            if (rejected != null)
+            {
+                _game.ReportFlowFailure(onError, rejected, $"zone travel rejected locally in_game={_game.InGame} gate_ready={_game.IsGateReady} " +
+                    $"redirecting={_game.IsRedirecting} travel_pending={_game.IsTravelPending}");
+                yield break;
+            }
 
             TravelToZoneResponse resp = null;
             string callErr = null;
@@ -88,8 +94,9 @@ namespace MmorpgClient.Game.WorldTravel
             {
                 // RPC 层失败(发不出 / 15s 超时 / 信封错误 / 断线)。"rpc timeout" 时服务端其实可能已经受理,
                 // 这里仍然收口:迟到的 msg 124 不依赖在途标志,照样会把人搬过去,不会卡死。
-                _game.EndZoneTravel(UiText.Format(UiTextIds.GAME_WORLDTRAVEL_0033,callErr));
-                onError?.Invoke(UiText.Format(UiTextIds.GAME_WORLDTRAVEL_0033,callErr));
+                string text = UiText.Format(UiTextIds.GAME_WORLDTRAVEL_0033,callErr);
+                _game.EndZoneTravel(text);
+                _game.ReportFlowFailure(onError, text, $"zone travel request failed: {callErr}");
                 yield break;
             }
             // GameClient.Call 只折算信封里的 error_message;业务拒绝码(目标区不存在 / 战斗中 / 组队中 /
@@ -98,7 +105,7 @@ namespace MmorpgClient.Game.WorldTravel
             {
                 string text = GameClient.DescribeTravelTip(resp.ErrorMessage.Id);
                 _game.EndZoneTravel(text);
-                onError?.Invoke(text);
+                _game.ReportFlowFailure(onError, text, $"zone travel rejected tip={resp.ErrorMessage.Id}");
                 yield break;
             }
 

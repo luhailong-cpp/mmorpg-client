@@ -30,7 +30,7 @@ namespace MmorpgClient.Game.Sync
 
         public void SetCount(int domain, ulong count)
         {
-            if (domain <= 0) throw new ArgumentOutOfRangeException(nameof(domain), domain, "域号必须为正");
+            if (domain <= 0) throw new ArgumentOutOfRangeException(nameof(domain), domain, "Domain id must be positive.");
             _counts[domain] = count;
         }
     }
@@ -119,7 +119,7 @@ namespace MmorpgClient.Game.Sync
         public PlayerPrefsSyncDigestStore(string keyNamespace)
         {
             if (string.IsNullOrEmpty(keyNamespace) || keyNamespace.IndexOf('.') >= 0)
-                throw new ArgumentException("命名空间必须非空且不含 '.'", nameof(keyNamespace));
+                throw new ArgumentException("Key namespace must not be empty or contain '.'.", nameof(keyNamespace));
             _keyNamespace = keyNamespace;
         }
 

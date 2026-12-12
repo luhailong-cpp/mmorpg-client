@@ -2,6 +2,7 @@ using System.Linq;
 using MmorpgClient.Game.PlayerFeatures;
 using MmorpgClient.Net;
 using MmorpgClient.Net.Generated;
+using MmorpgClient.Table;
 using MmorpgClient.UI.Ugui.Gameplay;
 using NUnit.Framework;
 using TMPro;
@@ -17,6 +18,12 @@ namespace MmorpgClient.Tests.EditMode.Battle
     /// </summary>
     public sealed class EquipWindowTests
     {
+        // 服务端只发配置表行 ID；测试要的展示文字写进客户端配置表，每个用例结束还原。
+        private static readonly TableRowOverlay TableText = new TableRowOverlay();
+
+        [TearDown]
+        public void RestoreTableText() => TableText.Restore();
+
         private const ulong Herb = 9001, Sword = 5001, Boots = 7001;
         /// <summary>行囊自身读取失败时状态行的通用提示(GameplayWindow.StateLine)。</summary>
         private const string SyncFailedText = "暂时未能同步，请点击刷新重试";
@@ -107,7 +114,7 @@ namespace MmorpgClient.Tests.EditMode.Battle
         {
             var equipment = new BagInfo { Layout = new BagLayoutInfo { BagType = 2, Capacity = 30 } };
             for (uint slot = 0; slot < 30; ++slot)
-                equipment.Layout.EquipSlots.Add(new EquipSlotInfo { Slot = slot, EquipKind = 11, Name = "部位" + slot });
+                equipment.Layout.EquipSlots.Add(TableText.Describe(new EquipSlotInfo { Slot = slot, EquipKind = 11 }, new EquipSlotTable { Id = slot, Name = "部位" + slot }));
             Open(MakeBag(false), equipment);
             Click("已穿戴");
             Assert.That(SlotNamesVisible().Length, Is.EqualTo(20));
@@ -223,7 +230,7 @@ namespace MmorpgClient.Tests.EditMode.Battle
         public void TooltipShowsServerDescriptionBetweenAttributeLinesAndActionButton()
         {
             var bag = MakeBag(true);
-            bag.Items[1].Description = "<b>雷泽</b>深处所铸，剑鸣如雷。";
+            TableText.Add(new ItemTable { Id = bag.Items[1].ConfigId, Description = "<b>雷泽</b>深处所铸，剑鸣如雷。" });
             Open(bag, MakeEquipment(true));
             BagSlot(1).onClick.Invoke();
 
@@ -250,9 +257,9 @@ namespace MmorpgClient.Tests.EditMode.Battle
             // 同名同值词条也必须完整保留;14条正常显示,50条长文本进入可滚动正文。
             var bag = MakeBag(true);
             var sword = bag.Items[1];
-            sword.Description = "雷泽深处所铸，剑鸣如雷。";
+            TableText.Add(new ItemTable { Id = sword.ConfigId, Description = "雷泽深处所铸，剑鸣如雷。" });
             string duplicateName = expectScroll ? "重复属性名称很长时必须自动换行并保留完整词条内容" : "速度";
-            for (int i = 6; i < rowCount; i++) sword.BaseAttrs.Add(Line(11, duplicateName, 0, 1, 328, 0));
+            for (int i = 6; i < rowCount; i++) sword.BaseAttrs.Add(Line(99, duplicateName, 0, 1, 328, 0));
             Open(bag, MakeEquipment(true));
             BagSlot(1).onClick.Invoke();
 
@@ -654,8 +661,8 @@ namespace MmorpgClient.Tests.EditMode.Battle
             _window.EquipmentShareRequested += item => shared = item;
             Buttons().Single(b => b.name == "EquipShare").onClick.Invoke();
             Assert.That(shared.ItemId, Is.EqualTo(Sword));
-            shared.Name = "草稿改名";
-            Assert.That(_client.Bag.Items.Single(i => i.ItemId == Sword).Name, Is.EqualTo("惊雷剑"));
+            shared.EnhanceLevel += 1;
+            Assert.That(_client.Bag.Items.Single(i => i.ItemId == Sword).EnhanceLevel, Is.EqualTo(shared.EnhanceLevel - 1), "改副本不影响背包里的原件");
             Assert.That(_net.Calls, Is.Empty, "分享入口只交给草稿流程，不能穿脱或直接发送");
         }
 
@@ -727,7 +734,7 @@ namespace MmorpgClient.Tests.EditMode.Battle
                 Layout = new BagLayoutInfo { BagType = 0, Capacity = 40, CanSort = true },
                 Currency = new CurrencyComp(),
             };
-            bag.Items.Add(new BagItemInfo { ItemId = Herb, ConfigId = 101, Name = "回春草", Count = 3, MaxStack = 99 });
+            bag.Items.Add(TableText.Describe(new BagItemInfo { ItemId = Herb, ConfigId = 101, Count = 3, MaxStack = 99 }, new ItemTable { Id = 101, Name = "回春草" }));
             bag.Layout.Slots.Add(new BagSlotInfo { Slot = 0, ItemId = Herb, Width = 1, Height = 1 });
             if (withSword)
             {
@@ -741,10 +748,10 @@ namespace MmorpgClient.Tests.EditMode.Battle
         private static BagInfo MakeEquipment(bool withBoots)
         {
             var bag = new BagInfo { Layout = new BagLayoutInfo { BagType = 2, Capacity = 7 } };
-            bag.Layout.EquipSlots.Add(new EquipSlotInfo { Slot = 5, EquipKind = 13, Name = "衣服" });
-            bag.Layout.EquipSlots.Add(new EquipSlotInfo { Slot = 3, EquipKind = 11, Name = "武器" });
-            bag.Layout.EquipSlots.Add(new EquipSlotInfo { Slot = 6, EquipKind = 14, Name = "鞋子" });
-            bag.Layout.EquipSlots.Add(new EquipSlotInfo { Slot = 4, EquipKind = 12, Name = "帽子" });
+            bag.Layout.EquipSlots.Add(TableText.Describe(new EquipSlotInfo { Slot = 5, EquipKind = 13 }, new EquipSlotTable { Id = 5, Name = "衣服" }));
+            bag.Layout.EquipSlots.Add(TableText.Describe(new EquipSlotInfo { Slot = 3, EquipKind = 11 }, new EquipSlotTable { Id = 3, Name = "武器" }));
+            bag.Layout.EquipSlots.Add(TableText.Describe(new EquipSlotInfo { Slot = 6, EquipKind = 14 }, new EquipSlotTable { Id = 6, Name = "鞋子" }));
+            bag.Layout.EquipSlots.Add(TableText.Describe(new EquipSlotInfo { Slot = 4, EquipKind = 12 }, new EquipSlotTable { Id = 4, Name = "帽子" }));
             if (withBoots) Wear(bag, 6, MakeBoots());
             return bag;
         }
@@ -758,10 +765,10 @@ namespace MmorpgClient.Tests.EditMode.Battle
         /// <summary>设计文档 §2.6 的 80 级武器样例;随机属性故意乱序放。</summary>
         private static BagItemInfo MakeSword()
         {
-            var item = new BagItemInfo
+            var item = TableText.Describe(new BagItemInfo
             {
-                ItemId = Sword, ConfigId = 1105, Name = "惊雷剑", Count = 1, MaxStack = 1, EquipKind = 11, EquipLevel = 80,
-            };
+                ItemId = Sword, ConfigId = 1105, Count = 1, MaxStack = 1, EquipKind = 11, EquipLevel = 80,
+            }, new ItemTable { Id = 1105, Name = "惊雷剑" });
             item.BaseAttrs.Add(Line(1, "伤害", 0, 0, 1620, 0));
             item.Affixes.Add(Line(2, "准确", 3, 0, 1200, 1600));
             item.Affixes.Add(Line(3, "力量", 1, 2, 15, 20));
@@ -773,10 +780,10 @@ namespace MmorpgClient.Tests.EditMode.Battle
 
         private static BagItemInfo MakeBoots()
         {
-            var item = new BagItemInfo
+            var item = TableText.Describe(new BagItemInfo
             {
-                ItemId = Boots, ConfigId = 1405, Name = "惊雷靴", Count = 1, MaxStack = 1, EquipKind = 14, EquipLevel = 80,
-            };
+                ItemId = Boots, ConfigId = 1405, Count = 1, MaxStack = 1, EquipKind = 14, EquipLevel = 80,
+            }, new ItemTable { Id = 1405, Name = "惊雷靴" });
             item.BaseAttrs.Add(Line(8, "防御", 0, 0, 486, 0));
             item.BaseAttrs.Add(Line(11, "速度", 0, 1, 328, 0));
             item.Affixes.Add(Line(6, "敏捷", 1, 0, 15, 20));
@@ -787,7 +794,7 @@ namespace MmorpgClient.Tests.EditMode.Battle
 
         private static EquipAttrLineInfo Line(uint attrId, string name, uint tier, uint seq, ulong value, ulong cap,
             bool percent = false)
-            => new EquipAttrLineInfo { AttrId = attrId, Name = name, Tier = tier, Seq = seq, Value = value, Cap = cap, Percent = percent };
+            => TableText.Describe(new EquipAttrLineInfo { AttrId = attrId, Tier = tier, Seq = seq, Value = value, Cap = cap, Percent = percent }, new EquipAttributeTable { Id = attrId, Name = name });
 
         private Button[] Buttons() => _fixture.GetComponentsInChildren<Button>(true).Where(button => button.gameObject.activeInHierarchy).ToArray();
 

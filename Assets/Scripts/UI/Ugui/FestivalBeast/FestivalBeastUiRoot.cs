@@ -499,7 +499,7 @@ namespace MmorpgClient.UI.Ugui.FestivalBeast
                 var p = list.Pets[i];
                 if (p.PetId != list.ActivePetId) continue;
                 hasPet = true;
-                petName = !string.IsNullOrWhiteSpace(p.Name) ? p.Name : UiText.Get(UiTextIds.GAME_FESTIVALBEAST_0141);
+                petName = !string.IsNullOrWhiteSpace(p.DisplayName) ? p.DisplayName : UiText.Get(UiTextIds.GAME_FESTIVALBEAST_0141);
                 bool derivedAlive = p.Derived == null || p.Derived.Health > 0UL;
                 petAlive = derivedAlive && (_client?.Detail?.StartBlockCode != global::FestivalBeastActionBlockCode.FestivalBeastBlockPetDead);
                 return;

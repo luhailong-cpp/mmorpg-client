@@ -884,6 +884,26 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
             Assert.That(_client.StatusIsError, Is.True);
         }
 
+        // 服务端说得出原因的拒绝直接显示那个原因,不等刷新到的目录来追认。
+        [TestCase((uint)scene_error.KEnterSceneSceneFull, "2线已满，请选择其他线路。")]
+        [TestCase((uint)scene_error.KSceneChannelUnavailable, "该线路暂不可用。")]
+        [TestCase((uint)scene_error.KSceneChannelSwitchCooldown, "切线冷却中，请稍候。")]
+        public void Accepted_ThenRejectionWithAReason_ShowsThatReason(uint tipId, string expected)
+        {
+            Assert.That(SceneChannelClient.IsSwitchFailureTip(tipId), Is.True);
+            LoadDirectory();
+            _now = 3f;
+            _client.RequestSwitch(Line2);
+            _net.Calls[0].Reply(Accepted());
+
+            _client.HandleServerTip(Tip(tipId));
+
+            Assert.That(_client.SwitchPending, Is.False);
+            Assert.That(_client.Status, Is.EqualTo(expected));
+            Assert.That(_client.StatusIsError, Is.True);
+            Assert.That(_client.ListPending, Is.True, "照旧刷新目录");
+        }
+
         // ── 切线:失败文案的寿命 ─────────────────────────────────────────────
 
         [Test]

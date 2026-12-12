@@ -30,6 +30,11 @@ namespace MmorpgClient.World.Tianyong
         private float _orthographicSize;
         private bool _topDown;
         private Rect _bounds = new(0f, 0f, TianyongMapDefinition.Width, TianyongMapDefinition.Depth);
+        // 仅在类无缝切图入场（~0.6s）期间生效的瞬态方向惯性滑入偏移；结束后严格回归 1:1 线性跟镜。
+        private Vector3 _entryGlideInitialOffset;
+        private float _entryGlideZoomBoost;
+        private float _entryGlideElapsed;
+        private float _entryGlideDuration;
 
         public TianyongCameraController(Camera camera)
             : this(camera, 24f, 55f, 24f)
@@ -155,6 +160,44 @@ namespace MmorpgClient.World.Tianyong
             Snap();
         }
 
+        public bool IsEntryGlideActive => _entryGlideDuration > 0f && _entryGlideElapsed < _entryGlideDuration;
+
+        /// <summary>
+        /// 启动切图入场瞬态方向滑入（匹配抖音式转场推镜惯性）：
+        /// 镜头从入口后方偏移点三次方平滑收归主角焦点，并叠加轻微视野落定呼吸；结束后恢复 1:1 线性跟镜。
+        /// </summary>
+        public void BeginEntryGlide(Vector3 initialOffsetXZ, float zoomBoostRatio = 0.05f, float durationSeconds = 0.62f)
+        {
+            if (durationSeconds <= 0.01f)
+            {
+                ClearEntryGlide();
+                return;
+            }
+            _entryGlideInitialOffset = new Vector3(initialOffsetXZ.x, 0f, initialOffsetXZ.z);
+            _entryGlideZoomBoost = Mathf.Clamp(zoomBoostRatio, 0f, 0.2f);
+            _entryGlideElapsed = 0f;
+            _entryGlideDuration = durationSeconds;
+
+            // 首帧立即落到滑入起点，消除 MapReady 与首帧 LateUpdate 之间的单帧闪烁
+            if (_camera != null)
+            {
+                _camera.orthographicSize = FitZoomToPainting(_orthographicSize * (1f + _entryGlideZoomBoost));
+                if (_target != null) _focus = TargetFocus(_camera.orthographicSize);
+                _focus += _entryGlideInitialOffset;
+                _focus = ClampFocus(_focus, _camera.orthographicSize);
+                _focus = KeepCloseUpFrameVisible(_focus, _camera.orthographicSize);
+                PositionCamera();
+            }
+        }
+
+        public void ClearEntryGlide()
+        {
+            _entryGlideInitialOffset = Vector3.zero;
+            _entryGlideZoomBoost = 0f;
+            _entryGlideElapsed = 0f;
+            _entryGlideDuration = 0f;
+        }
+
         public void Tick(float deltaTime, bool allowScrollZoom = true)
         {
             if (_camera == null) return;
@@ -165,12 +208,36 @@ namespace MmorpgClient.World.Tianyong
                     SetZoom(_orthographicSize - wheel * 4f);
             }
 
-            _camera.orthographicSize = FitZoomToPainting(Mathf.Lerp(_camera.orthographicSize,
-                FitZoomToPainting(_orthographicSize),
-                1f - Mathf.Exp(-10f * Mathf.Max(0.0001f, deltaTime))));
-            // 1:1 线性锁定目标焦点，消除 SmoothDamp 弹簧起停滞后与非线性地图位移。
+            float glideRemaining = 0f;
+            if (_entryGlideDuration > 0f)
+            {
+                _entryGlideElapsed += Mathf.Max(0f, deltaTime);
+                if (_entryGlideElapsed >= _entryGlideDuration)
+                {
+                    ClearEntryGlide();
+                }
+                else
+                {
+                    float inv = 1f - Mathf.Clamp01(_entryGlideElapsed / _entryGlideDuration);
+                    glideRemaining = inv * inv * inv;
+                }
+            }
+
+            float baseZoom = FitZoomToPainting(_orthographicSize);
+            float targetZoom = glideRemaining > 0f
+                ? FitZoomToPainting(_orthographicSize * (1f + _entryGlideZoomBoost * glideRemaining))
+                : baseZoom;
+
+            _camera.orthographicSize = glideRemaining > 0f
+                ? targetZoom
+                : FitZoomToPainting(Mathf.Lerp(_camera.orthographicSize,
+                    baseZoom,
+                    1f - Mathf.Exp(-10f * Mathf.Max(0.0001f, deltaTime))));
+            // 1:1 线性锁定目标焦点，消除 SmoothDamp 弹簧起停滞后与非线性地图位移（仅入场转场期叠加瞬态滑入衰减）。
             if (_target != null)
                 _focus = TargetFocus(_camera.orthographicSize);
+            if (glideRemaining > 0f)
+                _focus += _entryGlideInitialOffset * glideRemaining;
 
             _focus = ClampFocus(_focus, _camera.orthographicSize);
             _focus = KeepCloseUpFrameVisible(_focus, _camera.orthographicSize);

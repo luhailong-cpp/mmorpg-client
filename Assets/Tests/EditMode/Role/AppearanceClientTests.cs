@@ -13,6 +13,12 @@ namespace MmorpgClient.Tests.EditMode.Role
 {
     public sealed class AppearanceClientTests
     {
+        // 服务端只发配置表行 ID；测试要的展示文字写进客户端配置表，每个用例结束还原。
+        private static readonly TableRowOverlay TableText = new TableRowOverlay();
+
+        [TearDown]
+        public void RestoreTableText() => TableText.Restore();
+
         private sealed class FakeTransport : IBattleTransport
         {
             public ulong PlayerId { get; set; } = 9001;
@@ -490,18 +496,16 @@ namespace MmorpgClient.Tests.EditMode.Role
                 },
                 SeriesProgress =
                 {
-                    new CharacterAppearanceSeriesProgress
+                    TableText.Describe(new CharacterAppearanceSeriesProgress
                     {
-                        SeriesId = 1, SeriesKey = "lantern_courtyard", Name = "留灯院旧友",
-                        OwnedCount = 3, TotalCount = 3, Completed = true,
-                        CompletionBadgeName = "留灯同袍", EpilogueTitle = "灯下三碗面"
-                    },
-                    new CharacterAppearanceSeriesProgress
+                        SeriesId = 1, SeriesKey = "lantern_courtyard",
+                        OwnedCount = 3, TotalCount = 3, Completed = true
+                    }, new AppearanceSeriesTable { Id = 1, Name = "留灯院旧友", CompletionBadgeName = "留灯同袍", EpilogueTitle = "灯下三碗面" }),
+                    TableText.Describe(new CharacterAppearanceSeriesProgress
                     {
-                        SeriesId = 2, SeriesKey = "elemental_blades", Name = "水火冰锋",
-                        OwnedCount = 0, TotalCount = 3, Completed = false,
-                        CompletionBadgeName = "三灵同契", EpilogueTitle = "霜火沧澜试"
-                    }
+                        SeriesId = 2, SeriesKey = "elemental_blades",
+                        OwnedCount = 0, TotalCount = 3, Completed = false
+                    }, new AppearanceSeriesTable { Id = 2, Name = "水火冰锋", CompletionBadgeName = "三灵同契", EpilogueTitle = "霜火沧澜试" })
                 }
             };
 
@@ -530,9 +534,9 @@ namespace MmorpgClient.Tests.EditMode.Role
             // 单行四页签宽度分配：3 个现役系列 + 全部 刚好填满 612px 视口；扩展到 5 个系列时自动保留舒适宽度交由横向滚动
             var threeSeries = new List<CharacterAppearanceSeriesProgress>
             {
-                new CharacterAppearanceSeriesProgress { SeriesId = 1, Name = "留灯院旧友" },
-                new CharacterAppearanceSeriesProgress { SeriesId = 2, Name = "水火冰锋" },
-                new CharacterAppearanceSeriesProgress { SeriesId = 3, Name = "清音济世" },
+                TableText.Describe(new CharacterAppearanceSeriesProgress { SeriesId = 1 }, new AppearanceSeriesTable { Id = 1, Name = "留灯院旧友" }),
+                TableText.Describe(new CharacterAppearanceSeriesProgress { SeriesId = 2 }, new AppearanceSeriesTable { Id = 2, Name = "水火冰锋" }),
+                TableText.Describe(new CharacterAppearanceSeriesProgress { SeriesId = 3 }, new AppearanceSeriesTable { Id = 3, Name = "清音济世" }),
             };
             float[] singleRowWidths = AppearanceSeriesModels.ComputeSeriesTabWidths(threeSeries);
             Assert.That(singleRowWidths.Length, Is.EqualTo(4));
@@ -544,8 +548,8 @@ namespace MmorpgClient.Tests.EditMode.Role
 
             var fiveSeries = new List<CharacterAppearanceSeriesProgress>(threeSeries)
             {
-                new CharacterAppearanceSeriesProgress { SeriesId = 4, Name = "星河问道" },
-                new CharacterAppearanceSeriesProgress { SeriesId = 5, Name = "碧渊游侠" },
+                TableText.Describe(new CharacterAppearanceSeriesProgress { SeriesId = 4 }, new AppearanceSeriesTable { Id = 4, Name = "星河问道" }),
+                TableText.Describe(new CharacterAppearanceSeriesProgress { SeriesId = 5 }, new AppearanceSeriesTable { Id = 5, Name = "碧渊游侠" }),
             };
             float[] overflowWidths = AppearanceSeriesModels.ComputeSeriesTabWidths(fiveSeries);
             float overflowTotal = AppearanceSeriesModels.DefaultTabGap * 5f;
@@ -585,10 +589,9 @@ namespace MmorpgClient.Tests.EditMode.Role
             var net = new FakeTransport();
             float now = 100f;
             var conn = new object();
-            var series = new CharacterAppearanceSeriesProgress
+            var series = TableText.Describe(new CharacterAppearanceSeriesProgress
             {
                 SeriesId = 1,
-                Name = "留灯院旧友",
                 OwnedCount = 1,
                 TotalCount = 3,
                 Completed = false,
@@ -596,7 +599,7 @@ namespace MmorpgClient.Tests.EditMode.Role
                 BundleOriginalDiamond = 200,
                 BundleDiscountDiamond = 170,
                 BundleDiscountBps = 8500,
-            };
+            }, new AppearanceSeriesTable { Id = 1, Name = "留灯院旧友" });
             series.MissingAppearanceIds.Add("10_crimson_spear_girl");
             series.MissingAppearanceIds.Add("01_bamboo_flute_girl");
             var initInfo = new PlayerAppearanceInfo
@@ -679,30 +682,28 @@ namespace MmorpgClient.Tests.EditMode.Role
                 CelebrationBindGoldWeeklyCap = 3000,
                 CosmeticGiftWeeklyLimit = 5,
             };
-            info.ShowcaseCosmetics.Add(new ShowcaseCosmeticEntry
+            info.ShowcaseCosmetics.Add(TableText.Describe(new ShowcaseCosmeticEntry
             {
                 ConfigId = 1,
                 CosmeticKey = "formation_metal",
                 SlotKind = 1,
-                Name = "庚金阵纹",
                 AssetKey = "formation_skin_metal",
                 Owned = false,
                 CardItemId = 3417,
                 CardItemCount = 1,
                 OwnedCardCount = 1,
                 SpiritShopGoodsId = 307,
-            });
-            info.ShowcaseCosmetics.Add(new ShowcaseCosmeticEntry
+            }, new CosmeticShowcaseTable { Id = 1, Name = "庚金阵纹" }));
+            info.ShowcaseCosmetics.Add(TableText.Describe(new ShowcaseCosmeticEntry
             {
                 ConfigId = 13,
                 CosmeticKey = "formation_founder",
                 SlotKind = 1,
-                Name = "留灯创始阵纹",
                 AssetKey = "formation_skin_founder",
                 Owned = false,
                 CardItemId = 0,
                 SpiritShopGoodsId = 0,
-            });
+            }, new CosmeticShowcaseTable { Id = 13, Name = "留灯创始阵纹" }));
 
             var rows = WardrobeCosmeticModels.BuildShowcaseRows(info, 1u, isSpiritShopSupported: true);
             Assert.That(rows.Count, Is.EqualTo(3));

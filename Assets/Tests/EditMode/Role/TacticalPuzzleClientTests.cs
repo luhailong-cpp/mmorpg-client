@@ -153,7 +153,6 @@ namespace MmorpgClient.Tests.EditMode.Role
                             TotalClearedCount = 3u,
                             TotalLikesReceived = 2u,
                             HonorTier = 1u,
-                            HonorTitle = "破局国手",
                         },
                     };
                     resp.Puzzles.Add(summary.Clone());

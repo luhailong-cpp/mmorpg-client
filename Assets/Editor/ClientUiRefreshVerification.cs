@@ -2,6 +2,7 @@
 using System;
 using System.IO;
 using System.Reflection;
+using MmorpgClient.Table;
 using MmorpgClient.UI.Ugui;
 using MmorpgClient.UI.Ugui.Role;
 using MmorpgClient.UI.Ugui.Attribute;
@@ -17,6 +18,9 @@ using UnityEngine.UI;
 /// <summary>Offline screenshots of production controls; fixture values never enter a live session.</summary>
 public static class ClientUiRefreshVerification
 {
+    // 服务端只发配置表行 ID；样例文字写进客户端配置表。验收在独立的编辑器进程里跑，跑完即退出，不还原。
+    private static readonly TableRowOverlay TableText = new TableRowOverlay();
+
     public static string OutputDirectory { get; set; } = Path.GetFullPath(Path.Combine(Application.dataPath,
         "../.codex-artifacts/ui-refresh-20260909"));
 
@@ -115,10 +119,10 @@ public static class ClientUiRefreshVerification
         var data = new AttributePanelInfo { ActiveSchemeId = 1, MaxSchemes = 3, Level = 75, CreateSchemeCostGold = 100000 };
         data.Schemes.Add(new AttributeSchemeInfo { SchemeId = 1, Name = "方案一" });
         data.Schemes.Add(new AttributeSchemeInfo { SchemeId = 2, Name = "全灵方案" });
-        data.Pools.Add(new AttributePoolInfo { PoolId = 1, Name = "属性点", Total = 300, Remaining = 10, Unlocked = true, DimensionCap = 300 });
-        data.Pools.Add(new AttributePoolInfo { PoolId = 2, Name = "相性点", Total = 40, Remaining = 5, Unlocked = true, DimensionCap = 30 });
+        data.Pools.Add(TableText.Describe(new AttributePoolInfo { PoolId = 1, Total = 300, Remaining = 10, Unlocked = true, DimensionCap = 300 }, new AttributePoolTable { Id = 1, Name = "属性点" }));
+        data.Pools.Add(TableText.Describe(new AttributePoolInfo { PoolId = 2, Total = 40, Remaining = 5, Unlocked = true, DimensionCap = 30 }, new AttributePoolTable { Id = 2, Name = "相性点" }));
         string[] names = { "体质", "灵力", "力量", "敏捷" };
-        for (uint i = 0; i < 4; i++) data.Dimensions.Add(new AttributeDimensionInfo { DimensionId = 101 + i, PoolId = 1, Name = names[i], Desc = "提高角色战斗能力。", Allocated = 60, Value = 135, Cap = 300, Sort = i });
+        for (uint i = 0; i < 4; i++) data.Dimensions.Add(TableText.Describe(new AttributeDimensionInfo { DimensionId = 101 + i, PoolId = 1, Allocated = 60, Value = 135, Cap = 300, Sort = i }, new AttributeDimensionTable { Id = 101 + i, Name = names[i], Desc = "提高角色战斗能力。" }));
         data.Derived = new DerivedAttributeInfo { Health = 5800, MaxHealth = 5800, Mana = 2300, MaxMana = 2300, PhysicalAttack = 1380, MagicAttack = 2180, Speed = 860, Defense = 960 };
         return data;
     }
@@ -134,7 +138,7 @@ public static class ClientUiRefreshVerification
         {
             var pet = new PetInfo { PetId = i + 1, PetTableId = tableIds[i], ModelId = modelIds[i], Name = names[i], Level = 75, IsActive = i == 0, Growth = 10000, RemainingPoints = 12 };
             pet.Derived = new PetDerivedInfo { Health = 4280, MaxHealth = 4280, Mana = 2980, MaxMana = 2980, PhysicalAttack = 1026, MagicAttack = 1850, Speed = 728, Defense = 980 };
-            for (uint j = 0; j < 4; j++) pet.Dimensions.Add(new PetDimensionInfo { DimensionId = 101 + j, Name = dimensions[j], Desc = "服务器属性说明。", Allocated = 50, Value = 125, Cap = 300, Sort = j });
+            for (uint j = 0; j < 4; j++) pet.Dimensions.Add(TableText.Describe(new PetDimensionInfo { DimensionId = 101 + j, Allocated = 50, Value = 125, Cap = 300, Sort = j }, new AttributeDimensionTable { Id = 101 + j, Name = dimensions[j], Desc = "服务器属性说明。" }));
             data.Pets.Add(pet);
         }
         return data;

@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Text;
 using MmorpgClient.Game.MysteryMerchant;
+using MmorpgClient.Table;
 using MmorpgClient.UI.Ugui;
 using MmorpgClient.UI.Ugui.Gameplay;
 using TMPro;
@@ -19,6 +20,9 @@ using UnityEngine.UI;
 /// </summary>
 public static class MysteryMerchantUiVerification
 {
+    // 服务端只发配置表行 ID；样例文字写进客户端配置表。验收在独立的编辑器进程里跑，跑完即退出，不还原。
+    private static readonly TableRowOverlay TableText = new TableRowOverlay();
+
     public static string OutputDirectory { get; set; } = Path.GetFullPath(Path.Combine(
         Application.dataPath, "../.codex-artifacts/mystery-merchant-ui"));
 
@@ -264,13 +268,12 @@ public static class MysteryMerchantUiVerification
         for (int i = 0; i < count && i < Samples.Length; i++)
         {
             var sample = Samples[i];
-            goods.Add(new global::MysteryMerchantGoodsInfo
+            goods.Add(TableText.Describe(new global::MysteryMerchantGoodsInfo
             {
-                GoodsId = (uint)(i + 1), ItemConfigId = (uint)(10 + i), ItemCount = sample.Limit > 1 ? 10u : 1u,
-                Name = sample.Name, CurrencyType = 0, OriginalPrice = sample.Price,
+                GoodsId = (uint)(i + 1), ItemConfigId = (uint)(10 + i), ItemCount = sample.Limit > 1 ? 10u : 1u, CurrencyType = 0, OriginalPrice = sample.Price,
                 Price = (sample.Price * sample.Percent + 99) / 100, DiscountPercent = sample.Percent,
                 LimitCount = sample.Limit, BoughtCount = sample.Bought,
-            });
+            }, new MysteryMerchantGoodsTable { Id = (uint)(i + 1), Name = sample.Name }));
         }
         return goods;
     }

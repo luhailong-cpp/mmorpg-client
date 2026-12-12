@@ -4,6 +4,7 @@ using System.Globalization;
 using System.Linq;
 using MmorpgClient.Game.PlayerFeatures;
 using MmorpgClient.Localization;
+using MmorpgClient.UI.Ugui.Skills;
 
 namespace MmorpgClient.UI.Ugui.Gameplay
 {
@@ -63,21 +64,17 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                 string scrollName = string.IsNullOrWhiteSpace(sb.ScrollName) ? UiText.Get(UiTextIds.UI_GAMEPLAY_0446) : sb.ScrollName;
                 lines.Add(UiText.Format(UiTextIds.UI_GAMEPLAY_0447,skillName,scrollName));
                 lines.Add(item.Bound ? UiText.Get(UiTextIds.UI_GAMEPLAY_0448) : UiText.Get(UiTextIds.UI_GAMEPLAY_0449));
-                if (!string.IsNullOrWhiteSpace(sb.CrafterName)) lines.Add(FormatCrafterLine(sb.CrafterName, isBook: true));
             }
-            else if (!string.IsNullOrWhiteSpace(item.CrafterName))
-            {
-                lines.Add(FormatCrafterLine(item.CrafterName, isBook: false));
-            }
+            if (item.CrafterPlayerId != 0) lines.Add(FormatCrafterLine(item));
             return lines;
         }
 
-        public static string FormatCrafterLine(string crafterName, bool isBook)
+        /// <summary>署名行：封卷道籍是「… 亲手撰」，装备是「… 亲手铸造」；没有署名返回空串。</summary>
+        public static string FormatCrafterLine(BagItemInfo item)
         {
-            if (string.IsNullOrWhiteSpace(crafterName)) return string.Empty;
-            string verb = isBook ? UiText.Get(UiTextIds.UI_GAMEPLAY_0450) : UiText.Get(UiTextIds.UI_GAMEPLAY_0451);
-            // V2 宗师佩戴雅号后服务端直接下发「双绝天工·欧冶子」；未戴雅号时补「宗师·」前缀。
-            return crafterName.Contains("·") ? $"{crafterName} {verb}" : UiText.Format(UiTextIds.UI_GAMEPLAY_0452,crafterName,verb);
+            if (item.CrafterPlayerId == 0) return string.Empty;
+            string verb = UiText.Get(item.SealedSkillBook != null ? UiTextIds.UI_GAMEPLAY_0450 : UiTextIds.UI_GAMEPLAY_0451);
+            return $"{SkillCraftModels.CrafterSignature(item.CrafterTitleId, item.CrafterName, item.CrafterPlayerId)} {verb}";
         }
 
         /// <summary>
@@ -276,12 +273,12 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                     : UiText.Format(UiTextIds.GAME_PLAYERFEATURES_0001,Number(preview.GoldCost));
                 if (preview.TeamFreeProxyApplied)
                 {
-                    string master = string.IsNullOrWhiteSpace(preview.ProxyMasterName) ? UiText.Get(UiTextIds.UI_GAMEPLAY_0488) : preview.ProxyMasterName;
+                    string master = ProxyMasterName(preview, UiTextIds.UI_GAMEPLAY_0488);
                     gold += UiText.Format(UiTextIds.UI_GAMEPLAY_0489,master);
                 }
                 else if (preview.ProxyFeeGold != 0)
                 {
-                    string master = string.IsNullOrWhiteSpace(preview.ProxyMasterName) ? UiText.Get(UiTextIds.UI_GAMEPLAY_0490) : preview.ProxyMasterName;
+                    string master = ProxyMasterName(preview, UiTextIds.UI_GAMEPLAY_0490);
                     gold += UiText.Format(UiTextIds.UI_GAMEPLAY_0491,master,Number(preview.ProxyFeeGold));
                 }
                 parts.Add(gold);
@@ -681,15 +678,15 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                 string scrollName = string.IsNullOrWhiteSpace(sb.ScrollName) ? UiText.Get(UiTextIds.UI_GAMEPLAY_0446) : sb.ScrollName;
                 lines.Add((UiText.Format(UiTextIds.UI_GAMEPLAY_0447,skillName,scrollName), TooltipLineTone.Rare));
                 lines.Add((item.Bound ? UiText.Get(UiTextIds.UI_GAMEPLAY_0542) : UiText.Get(UiTextIds.UI_GAMEPLAY_0543), TooltipLineTone.Muted));
-                if (!string.IsNullOrWhiteSpace(sb.CrafterName))
-                    lines.Add((UiText.Format(UiTextIds.UI_GAMEPLAY_0544,sb.CrafterName), TooltipLineTone.Supreme));
             }
-            else if (!string.IsNullOrWhiteSpace(item.CrafterName))
-            {
-                lines.Add((UiText.Format(UiTextIds.UI_GAMEPLAY_0545,item.CrafterName), TooltipLineTone.Supreme));
-            }
+            if (item.CrafterPlayerId != 0) lines.Add((FormatCrafterLine(item), TooltipLineTone.Supreme));
             return lines;
         }
+
+        private static string ProxyMasterName(EquipmentCraftPreview preview, uint anonymousTextId)
+            => preview.ProxyMasterPlayerId == 0
+                ? UiText.Get(anonymousTextId)
+                : SkillCraftModels.MasterDisplayName(preview.ProxyMasterTitleId, preview.ProxyMasterName, preview.ProxyMasterPlayerId);
 
         private static void CollectInstances(BagInfo bag, uint configId, HashSet<ulong> ids)
         {

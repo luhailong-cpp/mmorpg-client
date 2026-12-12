@@ -215,6 +215,20 @@ namespace MmorpgClient.Tests.EditMode.Battle
         }
 
         [Test]
+        public void UnknownJoinWhoseOriginalHasExpiredLeavesTheQueueOnNotQueued()
+        {
+            var net = new FakeBattleTransport(); var recovery = new Recovery();
+            var battle = new BattleClient(net) { QueueRecovery = recovery };
+            var join = StartGlobal(net, battle);
+            join.FailWith("reply lost");
+            // 本机原件过了保留期:存储按不存在处理;服务端的收据也可能已清掉,永远不会回「已撤销」。
+            recovery.Request = null;
+            net.CallsOf(MessageIds.GetQueueStatus).Last().Respond(new Match.GetQueueStatusResponse { State = Match.QueueState.NotQueued });
+            Assert.That(battle.Phase, Is.EqualTo(BattlePhase.None), "客户端从不重发入队,原件过期后的「不在排」就是最终结论");
+            Assert.That(net.CallsOf(MessageIds.CancelQueue), Is.Empty);
+        }
+
+        [Test]
         public void RecreatedClientResumesExactUnknownCancellationIntent()
         {
             var net = new FakeBattleTransport(); var recovery = new Recovery();

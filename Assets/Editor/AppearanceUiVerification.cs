@@ -23,6 +23,9 @@ using UnityEngine.UI;
 /// </summary>
 public static class AppearanceUiVerification
 {
+    // 服务端只发配置表行 ID；样例文字写进客户端配置表。验收在独立的编辑器进程里跑，跑完即退出，不还原。
+    private static readonly TableRowOverlay TableText = new TableRowOverlay();
+
     public static string OutputDirectory { get; set; } =
         Path.GetFullPath(Path.Combine(Application.dataPath, "../.codex-artifacts/appearance-ui-verify"));
 
@@ -604,78 +607,67 @@ public static class AppearanceUiVerification
         };
         foreach (var (id, rawId, name, sortOrder, trialUsed, owned, seriesId, cardUnlockable) in roster)
         {
-            info.Appearances.Add(new CharacterAppearanceEntry
+            info.Appearances.Add(TableText.Describe(new CharacterAppearanceEntry
             {
                 ConfigId = id,
                 AppearanceId = rawId,
-                Name = name,
                 SortOrder = sortOrder,
                 TrialUsed = trialUsed,
                 Owned = owned,
                 CardUnlockable = cardUnlockable,
                 SeriesId = seriesId,
-            });
+            }, new CharacterAppearanceTable { Id = id, Name = name }));
         }
         if (includeNoBioProbe)
         {
-            info.Appearances.Add(new CharacterAppearanceEntry
+            info.Appearances.Add(TableText.Describe(new CharacterAppearanceEntry
             {
                 ConfigId = 99,
                 AppearanceId = "99_no_biography_probe",
-                Name = "无档案探针",
                 SortOrder = 99,
                 TrialUsed = false,
                 Owned = false,
                 CardUnlockable = true,
                 SeriesId = 0u,
-            });
+            }, new CharacterAppearanceTable { Id = 99, Name = "无档案探针" }));
         }
-        var s1 = new CharacterAppearanceSeriesProgress
+        var s1 = TableText.Describe(new CharacterAppearanceSeriesProgress
         {
             SeriesId = 1u,
             SeriesKey = "lantern_courtyard",
-            Name = "留灯院旧友",
             SortOrder = 1u,
             OwnedCount = 0u,
             TotalCount = 3u,
             Completed = false,
-            CompletionBadgeName = "留灯同袍",
-            EpilogueTitle = "灯下三碗面",
-        };
+        }, new AppearanceSeriesTable { Id = 1u, Name = "留灯院旧友", CompletionBadgeName = "留灯同袍", EpilogueTitle = "灯下三碗面" });
         s1.MemberAppearanceIds.Add("00_reference_topright_boy");
         s1.MemberAppearanceIds.Add("09_bamboo_archer_girl");
         s1.MemberAppearanceIds.Add("10_crimson_spear_girl");
         info.SeriesProgress.Add(s1);
 
-        var s2 = new CharacterAppearanceSeriesProgress
+        var s2 = TableText.Describe(new CharacterAppearanceSeriesProgress
         {
             SeriesId = 2u,
             SeriesKey = "elemental_blades",
-            Name = "水火冰锋",
             SortOrder = 2u,
             OwnedCount = 0u,
             TotalCount = 3u,
             Completed = false,
-            CompletionBadgeName = "三灵同契",
-            EpilogueTitle = "霜火沧澜试",
-        };
+        }, new AppearanceSeriesTable { Id = 2u, Name = "水火冰锋", CompletionBadgeName = "三灵同契", EpilogueTitle = "霜火沧澜试" });
         s2.MemberAppearanceIds.Add("01_ice_sword_girl");
         s2.MemberAppearanceIds.Add("02_fire_talisman_boy");
         s2.MemberAppearanceIds.Add("15_water_dragon_scholar_boy");
         info.SeriesProgress.Add(s2);
 
-        var s3 = new CharacterAppearanceSeriesProgress
+        var s3 = TableText.Describe(new CharacterAppearanceSeriesProgress
         {
             SeriesId = 3u,
             SeriesKey = "lotus_melody",
-            Name = "清音济世",
             SortOrder = 3u,
             OwnedCount = 2u,
             TotalCount = 2u,
             Completed = true,
-            CompletionBadgeName = "清音杏林",
-            EpilogueTitle = "青莲闻琴",
-        };
+        }, new AppearanceSeriesTable { Id = 3u, Name = "清音济世", CompletionBadgeName = "清音杏林", EpilogueTitle = "青莲闻琴" });
         s3.MemberAppearanceIds.Add("03_lotus_healer_girl");
         s3.MemberAppearanceIds.Add("05_celestial_musician_girl");
         info.SeriesProgress.Add(s3);

@@ -54,7 +54,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             _mapPins = new[]
             {
                 CreateMapPin(frame, 1, 1280, 485), // 归元城中心地标
-                CreateMapPin(frame, 2, 2055, 195), // 东海八景仙岛
+                CreateMapPin(frame, 6, 2055, 195), // 东海沧澜港
                 CreateMapPin(frame, 4, 955, 435),  // 西北青岚古镇
                 CreateMapPin(frame, 3, 1760, 355)  // 东海月汐湾港
             };
@@ -228,7 +228,6 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             return sceneConfigId switch
             {
                 1 => UiText.Get(UiTextIds.GAME_CITYNPC_0222),
-                2 => UiText.Get(UiTextIds.GAME_GUILD_0251),
                 3 => UiText.Get(UiTextIds.GAME_GUILD_0252),
                 4 => UiText.Get(UiTextIds.UI_GAMEPLAY_1183),
                 6 => UiText.Get(UiTextIds.UI_GAMEPLAY_1184),

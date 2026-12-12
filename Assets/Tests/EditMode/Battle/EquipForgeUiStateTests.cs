@@ -6,6 +6,7 @@ using MmorpgClient.Game.Battle;
 using MmorpgClient.Game.PlayerFeatures;
 using MmorpgClient.Net;
 using MmorpgClient.Net.Generated;
+using MmorpgClient.Table;
 using MmorpgClient.UI.Ugui.Gameplay;
 using NUnit.Framework;
 
@@ -18,6 +19,12 @@ namespace MmorpgClient.Tests.EditMode.Battle
     /// </summary>
     public sealed class EquipForgeUiStateTests
     {
+        // 服务端只发配置表行 ID；测试要的展示文字写进客户端配置表，每个用例结束还原。
+        private static readonly TableRowOverlay TableText = new TableRowOverlay();
+
+        [TearDown]
+        public void RestoreTableText() => TableText.Restore();
+
         private const ulong Sword = 5001;      // 行囊里的武器:+0,0 号攻击孔(只接类型 1)、1 号通用孔,都空
         private const ulong WornSword = 7001;  // 穿着的武器:+3,0 号孔嵌着攻击宝石
         private const ulong Nowhere = 4040;    // 两份快照里都没有
@@ -68,21 +75,21 @@ namespace MmorpgClient.Tests.EditMode.Battle
         private static BagItemInfo Weapon(ulong id, uint level = 0, uint maxLevel = 12, ulong cost = 1000, uint stones = 1,
             uint rate = 10000, uint failLoss = 0)
         {
-            var item = new BagItemInfo
+            var item = TableText.Describe(new BagItemInfo
             {
-                ItemId = id, ConfigId = 1101, Count = 1, MaxStack = 1, EquipKind = 11, Name = "青铜剑", IconKey = "sword_1101",
+                ItemId = id, ConfigId = 1101, Count = 1, MaxStack = 1, EquipKind = 11, IconKey = "sword_1101",
                 EnhanceLevel = level, EnhanceMaxLevel = maxLevel,
-            };
-            item.BaseAttrs.Add(new EquipAttrLineInfo { AttrId = 1, Name = "伤害", Tier = 0, Value = 40 + level * 2, EnhanceNextValue = 42 + level * 2 });
+            }, new ItemTable { Id = 1101, Name = "青铜剑" });
+            item.BaseAttrs.Add(TableText.Describe(new EquipAttrLineInfo { AttrId = 1, Tier = 0, Value = 40 + level * 2, EnhanceNextValue = 42 + level * 2 }, new EquipAttributeTable { Id = 1, Name = "伤害" }));
             if (maxLevel != 0 && level < maxLevel)
-                item.EnhanceNext = new EquipEnhancePreview
+                item.EnhanceNext = TableText.Describe(new EquipEnhancePreview
                 {
                     NextLevel = level + 1, SuccessRate = rate, CostGold = cost, FailLevelLoss = failLoss,
-                    MaterialConfigId = stones == 0 ? 0u : Stone, MaterialName = stones == 0 ? string.Empty : "强化石",
+                    MaterialConfigId = stones == 0 ? 0u : Stone,
                     MaterialCount = stones,
-                };
-            item.GemSockets.Add(new EquipGemSocketInfo { Socket = 0, GemType = 1, Name = "攻击孔" });
-            item.GemSockets.Add(new EquipGemSocketInfo { Socket = 1, GemType = 0, Name = "通用孔" });
+                }, new ItemTable { Id = stones == 0 ? 0u : Stone, Name = stones == 0 ? string.Empty : "强化石" });
+            item.GemSockets.Add(TableText.Describe(new EquipGemSocketInfo { SocketConfigId = 9018u, Socket = 0, GemType = 1 }, new EquipGemSocketTable { Id = 9018u, Name = "攻击孔" }));
+            item.GemSockets.Add(TableText.Describe(new EquipGemSocketInfo { SocketConfigId = 9017u, Socket = 1, GemType = 0 }, new EquipGemSocketTable { Id = 9017u, Name = "通用孔" }));
             return item;
         }
 
@@ -91,22 +98,21 @@ namespace MmorpgClient.Tests.EditMode.Battle
         {
             var hole = weapon.GemSockets.First(entry => entry.Socket == socket);
             hole.GemConfigId = AttackGem;
-            hole.GemName = "攻击宝石·一级";
+            TableText.Add(new ItemTable { Id = AttackGem, Name = "攻击宝石·一级" });
             hole.GemIconKey = "gem_2101";
-            hole.Attr = active ? new EquipAttrLineInfo { AttrId = 1, Name = "伤害", Value = 30 } : null;
+            hole.Attr = active ? TableText.Describe(new EquipAttrLineInfo { AttrId = 1, Value = 30 }, new EquipAttributeTable { Id = 1, Name = "伤害" }) : null;
             return weapon;
         }
 
         private static BagItemInfo Stack(ulong id, uint configId, uint count)
-            => new BagItemInfo { ItemId = id, ConfigId = configId, Count = count, MaxStack = 999, Name = "强化石" };
+            => TableText.Describe(new BagItemInfo { ItemId = id, ConfigId = configId, Count = count, MaxStack = 999 }, new ItemTable { Id = configId, Name = "强化石" });
 
         private static BagItemInfo Gem(ulong id, uint configId, uint count, uint gemType)
-            => new BagItemInfo
+            => TableText.Describe(new BagItemInfo
             {
-                ItemId = id, ConfigId = configId, Count = count, MaxStack = 999, GemType = gemType,
-                Name = gemType == 1 ? "攻击宝石·一级" : "防御宝石·一级", IconKey = $"gem_{configId}",
-                GemAttr = new EquipAttrLineInfo { AttrId = gemType, Name = gemType == 1 ? "伤害" : "防御", Value = 30 },
-            };
+                ItemId = id, ConfigId = configId, Count = count, MaxStack = 999, GemType = gemType, IconKey = $"gem_{configId}",
+                GemAttr = TableText.Describe(new EquipAttrLineInfo { AttrId = gemType, Value = 30 }, new EquipAttributeTable { Id = gemType, Name = gemType == 1 ? "伤害" : "防御" }),
+            }, new ItemTable { Id = configId, Name = gemType == 1 ? "攻击宝石·一级" : "防御宝石·一级" });
 
         /// <summary>人物背包:每件一格。gold 为 null = 快照不带货币。</summary>
         private static BagInfo CharacterBag(ulong? gold, params BagItemInfo[] items)
@@ -130,7 +136,7 @@ namespace MmorpgClient.Tests.EditMode.Battle
         private static BagInfo EquipmentBag(params BagItemInfo[] worn)
         {
             var bag = new BagInfo { Layout = new BagLayoutInfo { BagType = 2, Capacity = 7 } };
-            bag.Layout.EquipSlots.Add(new EquipSlotInfo { Slot = 3, EquipKind = 11, Name = "武器" });
+            bag.Layout.EquipSlots.Add(TableText.Describe(new EquipSlotInfo { Slot = 3, EquipKind = 11 }, new EquipSlotTable { Id = 3, Name = "武器" }));
             uint slot = 3;
             foreach (var item in worn)
             {

@@ -318,7 +318,7 @@ namespace MmorpgClient.App
             if (_prefix == null) _prefix = $"[AutoPilot][{_opt?.LogTag}]";
             if (_app == null || _app.GameClient == null || _opt == null || !_opt.Active)
             {
-                Fail("boot", "AppBootstrap/GameClient 未就绪或参数未激活");
+                Fail("boot", "AppBootstrap/GameClient not ready or auto pilot options not active");
                 return;
             }
 
@@ -339,7 +339,7 @@ namespace MmorpgClient.App
                 var originalChooser = _client.PlayerChooser;
                 if (ui == null || originalChooser?.Target != ui || string.IsNullOrEmpty(_opt.AppearanceId) ||
                     string.IsNullOrWhiteSpace(_opt.ShotDir))
-                { Fail("appearance_ui", "-appearanceUi需要原角色UI、明确外观及-shotDir"); return; }
+                { Fail("appearance_ui", "-appearanceUi requires the original role UI, an explicit appearance id and -shotDir"); return; }
                 var driver = new DevRoleUiDriver(this, ui, originalChooser, _opt, Log,
                     error => { Fail("appearance_ui", error); _client.Disconnect(); }, () => _finished);
                 _client.PlayerChooser = driver.Choose;
@@ -369,7 +369,7 @@ namespace MmorpgClient.App
 
             if (string.IsNullOrEmpty(_opt.Account) || _opt.Password == null)
             {
-                Fail("login", "缺少 -account / -password");
+                Fail("login", "missing -account / -password");
                 return;
             }
 
@@ -377,7 +377,7 @@ namespace MmorpgClient.App
             _deadline = Time.realtimeSinceStartup + _opt.LoginTimeout;
             // deviceId 用账号:双实例同机 SystemInfo.deviceUniqueIdentifier 相同,按任务约定区分
             _app.Run(_client.EnterZone(_opt.Zone, _opt.Account, _opt.Password, _opt.Account,
-                HandleEnterSuccess, err => Fail("login", err)));
+                HandleEnterSuccess, _ => Fail("login", _client.LastFlowFailure)));
         }
 
         private void Update()
@@ -386,11 +386,11 @@ namespace MmorpgClient.App
             if (Time.realtimeSinceStartup < _deadline) return;
             switch (_stage)
             {
-                case Stage.Login:  Fail("login", $"登录/进场景超时({_opt.LoginTimeout}s)"); break;
-                case Stage.Queue:  Fail("queue", $"排队等 BattleStart 超时({_opt.QueueTimeout}s) phase={_battle?.Phase}"); break;
-                case Stage.Battle: Fail("battle", $"战斗超时({_opt.BattleTimeout}s) battle_id={_battleId} turns={_turns} phase={_battle?.Phase}"); break;
-                case Stage.MoveTest: Fail("move_test", $"移动验收超时({_opt.MoveTestTimeout}s) phase={_movePhase}"); break;
-                case Stage.Travel: Fail("travel", $"传送超时({_opt.TravelTimeout}s) phase={_travelPhase} " +
+                case Stage.Login:  Fail("login", $"login/enter scene timed out after {_opt.LoginTimeout}s"); break;
+                case Stage.Queue:  Fail("queue", $"timed out after {_opt.QueueTimeout}s waiting for BattleStart in queue phase={_battle?.Phase}"); break;
+                case Stage.Battle: Fail("battle", $"battle timed out after {_opt.BattleTimeout}s battle_id={_battleId} turns={_turns} phase={_battle?.Phase}"); break;
+                case Stage.MoveTest: Fail("move_test", $"move test timed out after {_opt.MoveTestTimeout}s phase={_movePhase}"); break;
+                case Stage.Travel: Fail("travel", $"travel timed out after {_opt.TravelTimeout}s phase={_travelPhase} " +
                                         $"gate_before={_travelGateBefore ?? "-"} gate_now={_client?.AssignedGate ?? "-"} " +
                                         $"redirecting={_client?.IsRedirecting} pending={_client?.IsTravelPending}"); break;
                 default: _deadline = 0f; break;
@@ -426,14 +426,14 @@ namespace MmorpgClient.App
             if (!string.IsNullOrEmpty(choice.RejectHint))
             {
                 choice.Cancelled = true;
-                Fail("appearance_select", "建角被服务端退回: " + choice.RejectHint);
+                Fail("appearance_select", $"server rejected role creation shown_text=\"{choice.RejectHint}\"");
                 yield break;
             }
             var definition = QdaoCharacterCatalog.Find(_opt.AppearanceId);
             if (definition?.ResolveAppearance() == null)
             {
                 choice.Cancelled = true;
-                Fail("appearance_select", "指定外观不是当前保留且完整验收的人物: " + _opt.AppearanceId);
+                Fail("appearance_select", "requested appearance is not a retained, fully accepted character: " + _opt.AppearanceId);
                 yield break;
             }
             foreach (var role in roles)
@@ -446,13 +446,13 @@ namespace MmorpgClient.App
             if (_opt.RequireAppearanceRole)
             {
                 choice.Cancelled = true;
-                Fail("appearance_select", "重登角色列表未恢复指定外观，禁止自动创建替代角色: " + _opt.AppearanceId);
+                Fail("appearance_select", "relogin role list did not restore the requested appearance; refusing to auto-create a substitute role: " + _opt.AppearanceId);
                 yield break;
             }
             if (!QdaoCharacterCatalog.IsCreatableAppearance(_opt.AppearanceId))
             {
                 choice.Cancelled = true;
-                Fail("appearance_select", "指定外观不可用于新建: " + _opt.AppearanceId);
+                Fail("appearance_select", "requested appearance is not available for role creation: " + _opt.AppearanceId);
                 yield break;
             }
             choice.CreateNew = true;
@@ -493,7 +493,7 @@ namespace MmorpgClient.App
                 }
                 yield return null;
             }
-            if (!_finished) Fail("appearance_city", "等待正式ActorWorld外观超时");
+            if (!_finished) Fail("appearance_city", "timed out waiting for the ActorWorld appearance");
         }
 
         private void HandleVerifiedEnterSuccess()
@@ -501,7 +501,7 @@ namespace MmorpgClient.App
             if (_finished) return;
             if (_client == null || _client.World == null)
             {
-                Fail("login", "GameClient/World 未就绪");
+                Fail("login", "GameClient/World not ready");
                 return;
             }
             // gate 地址是"真落在哪个 zone"的运行时证据(脚本据此断言 A/B 不同 gate)
@@ -512,7 +512,7 @@ namespace MmorpgClient.App
             if (_opt.MoveTest)
             {
                 if (!string.IsNullOrEmpty(_opt.AutoQueue))
-                    Debug.LogWarning($"{_prefix} -moveTest 与 -autoQueue 同时给出,忽略 -autoQueue");
+                    Debug.LogWarning($"{_prefix} -moveTest and -autoQueue both given; ignoring -autoQueue");
                 _stage = Stage.MoveTest;
                 _deadline = Time.realtimeSinceStartup + _opt.MoveTestTimeout;
                 StartCoroutine(MoveTestRoutine());
@@ -522,7 +522,7 @@ namespace MmorpgClient.App
             if (_opt.TravelZone != 0)
             {
                 if (!string.IsNullOrEmpty(_opt.AutoQueue))
-                    Debug.LogWarning($"{_prefix} -travelZone 与 -autoQueue 同时给出,忽略 -autoQueue");
+                    Debug.LogWarning($"{_prefix} -travelZone and -autoQueue both given; ignoring -autoQueue");
                 BeginTravelStage();
                 return;
             }
@@ -536,7 +536,7 @@ namespace MmorpgClient.App
             }
             if (_battle == null)
             {
-                Fail("queue", "BattleClient 未初始化");
+                Fail("queue", "BattleClient not initialized");
                 return;
             }
 
@@ -545,7 +545,7 @@ namespace MmorpgClient.App
             {
                 case "1v1": mode = Match.MatchMode._1V1; break;
                 default:
-                    Fail("queue", $"不支持的 -autoQueue={_opt.AutoQueue}(当前只支持 1v1)");
+                    Fail("queue", $"unsupported -autoQueue={_opt.AutoQueue} (only 1v1 is supported)");
                     return;
             }
             // 队列按 (mode, battle_config_id) 分 key:必须与服务端 robot 跨区冒烟
@@ -558,7 +558,7 @@ namespace MmorpgClient.App
             // 直接判失败并把真实原因写进 RESULT,不让它伪装成"匹配服务没响应"。
             if (_battle.Phase != BattlePhase.None)
             {
-                Fail("queue", $"进场时战斗相位={_battle.Phase}(上次残留战斗/排队,需等 scene 侧 battle:lock 解冻后再跑)");
+                Fail("queue", $"battle phase on entry={_battle.Phase} (leftover battle/queue from the previous run; rerun after the scene side releases battle:lock)");
                 return;
             }
 
@@ -578,7 +578,7 @@ namespace MmorpgClient.App
             if (phase == BattlePhase.Queued || phase == BattlePhase.Preparing) _queuedSeen = true;
             // 排队/准备阶段回落 None = 入队被拒 / 取消 / Preparing 15s 超时(BattleClient 已抛 OnError)
             if (phase == BattlePhase.None && _queuedSeen)
-                Fail("queue", _lastBattleError ?? "排队相位回落 None");
+                Fail("queue", _lastBattleError ?? "queue phase fell back to None");
         }
 
         private void HandleBattleStart(BattleStartS2C ev)
@@ -617,7 +617,7 @@ namespace MmorpgClient.App
         private System.Collections.IEnumerator VerifyBattleAppearance(ulong battleId)
         {
             var appearance = QdaoCharacterCatalog.Find(_opt.AppearanceId)?.ResolveAppearance();
-            if (appearance == null) { Fail("appearance_battle_view", "完整同身份资源不存在"); yield break; }
+            if (appearance == null) { Fail("appearance_battle_view", "complete artwork for the same identity does not exist"); yield break; }
             var untilView = Time.realtimeSinceStartup + 15f;
             bool sawIdle = false;
             var movingFrames = new HashSet<string>();
@@ -632,7 +632,7 @@ namespace MmorpgClient.App
                     view.BodyImage == null || !view.BodyImage.isActiveAndEnabled ||
                     view.Root.GetComponent<CanvasGroup>()?.alpha < .95f)
                 {
-                    if (Time.realtimeSinceStartup > untilView) Fail("appearance_battle_view", "等待真实 BattleScreen/Body/Portrait 超时");
+                    if (Time.realtimeSinceStartup > untilView) Fail("appearance_battle_view", "timed out waiting for the live BattleScreen/Body/Portrait");
                     continue;
                 }
                 var body = view.BodyImage.sprite;
@@ -640,10 +640,10 @@ namespace MmorpgClient.App
                 if (view.CharacterId != _opt.AppearanceId || view.LastState?.AppearanceId != _opt.AppearanceId ||
                     expectedPortrait == null || portrait.sprite != expectedPortrait ||
                     !TryBattleFrameResource(appearance, body, out var path, out var walking))
-                { Fail("appearance_battle_view", "正式战斗角色/头像/实际本体帧与保存身份不一致"); yield break; }
+                { Fail("appearance_battle_view", "battle character/portrait/body frame does not match the persisted identity"); yield break; }
                 var geometry = appearance.GeometryForResource(path);
                 if (!geometry.Matches(body) || Resources.Load<Texture2D>(path) != body.texture)
-                { Fail("appearance_battle_view", "实际本体贴图、逐帧尺寸、PPU 或 pivot 与合同不一致: " + path); yield break; }
+                { Fail("appearance_battle_view", "body texture, frame size, PPU or pivot does not match the contract: " + path); yield break; }
                 var position = view.Root.anchoredPosition;
                 float distance = positioned ? Vector2.Distance(previous, position) : 0f;
                 previous = position;
@@ -742,14 +742,14 @@ namespace MmorpgClient.App
             // 已知会命中的既有缺陷:上一局阵亡玩家带 0 血再入队,引擎开局即判负。
             if (_turns < 1)
             {
-                Fail("battle", $"zero_turns battle_id={_battleId} outcome={ev.Outcome}(开局即终局,期望 turns ≥ 1)");
+                Fail("battle", $"zero_turns battle_id={_battleId} outcome={ev.Outcome} (battle ended at start; expected turns >= 1)");
                 return;
             }
             // 收缩后的不变量(turn-based §22 D74 / §19.3 第 4 步判据):回合结果全部经战斗直连到达
             if (_directTurns != _turns)
             {
                 Fail("battle_direct", $"direct_turns={_directTurns} turns={_turns} battle_id={_battleId}" +
-                                      "(期望相等:直连是战斗唯一通路,有回合结果在直连未就绪时到达)");
+                                      " (expected equal: the direct link is the only battle channel, but turn results arrived while it was not ready)");
                 return;
             }
             if (!string.IsNullOrEmpty(_opt.AppearanceId)) StartCoroutine(FinishAfterBattleAppearance(ev));
@@ -763,29 +763,30 @@ namespace MmorpgClient.App
             while (!_finished && !_appearanceBattleViewVerified && Time.realtimeSinceStartup < until) yield return null;
             if (_finished) yield break;
             if (!_appearanceBattleViewVerified)
-            { Fail("appearance_battle_view", "真实战斗未观测到同身份头像、待机及至少两个移动中的行走帧"); yield break; }
+            { Fail("appearance_battle_view", "live battle never showed the matching portrait, an idle frame and at least two walking frames while moving"); yield break; }
             Finish(true, $"RESULT=PASS battle_id={_battleId} outcome={ev.Outcome} turns={_turns} gate={_client?.AssignedGate ?? "-"}");
         }
 
-        private void HandleBattleError(string message)
+        private void HandleBattleError(string shownText)
         {
             if (_finished) return;
-            _lastBattleError = message;
-            Debug.LogWarning($"{_prefix} battle error: {message}");
+            // 事件只带给玩家看的文案,随界面语言变:原文放进 shown_text 当数据,能检索的是前面的英文。
+            _lastBattleError = $"battle error phase={_battle?.Phase} shown_text=\"{shownText}\"";
+            Debug.LogWarning($"{_prefix} {_lastBattleError}");
             // 排队阶段的错误若没伴随相位回落(JoinQueue 前置拒绝 / 迟到的 ErrInBattle 响应,
             // 相位仍是重连恢复的 WaitingAction 等),HandlePhaseChanged 永远等不到 None,
             // 这里直接判失败;正常的入队失败(Queued → None)仍由 HandlePhaseChanged 收口。
             if (_stage == Stage.Queue && _battle != null
                 && _battle.Phase != BattlePhase.Queued && _battle.Phase != BattlePhase.Preparing)
             {
-                Fail("queue", $"{message} phase={_battle.Phase}");
+                Fail("queue", _lastBattleError);
             }
         }
 
         private void HandleDisconnected()
         {
             if (_finished) return;
-            Fail(_stage.ToString().ToLowerInvariant(), "与服务器断开连接");
+            Fail(_stage.ToString().ToLowerInvariant(), "disconnected from server");
         }
 
         private void HandleBattleChannelReady()
@@ -795,13 +796,13 @@ namespace MmorpgClient.App
             Log($"battle_direct ready battle_id={_battleId} turns={_turns} direct_turns={_directTurns}");
         }
 
-        private void HandleBattleChannelFailed(string message)
+        private void HandleBattleChannelFailed(string _)
         {
             if (_finished) return;
             // 恢复预算已用完(同票重连 + 退避补签都失败):收缩后没有 gate 回落,本局只能靠服务端超时默认出手,
             // 自动驾驶等不出可信结论 —— 立即失败,不空等战斗总超时
             var link = _client?.BattleLink;
-            Fail("battle_direct", $"{message} battle_id={_battleId} turns={_turns} direct_turns={_directTurns} " +
+            Fail("battle_direct", $"direct link recovery budget used up battle_id={_battleId} turns={_turns} direct_turns={_directTurns} " +
                                   $"link_state={link?.State} endpoint={link?.Assignment?.Host ?? "-"}:{link?.Assignment?.Port ?? 0}");
         }
 
@@ -829,7 +830,7 @@ namespace MmorpgClient.App
 
             if (_client.ZoneTravel == null)
             {
-                Fail("travel", "GameClient.ZoneTravel 未初始化");
+                Fail("travel", "GameClient.ZoneTravel not initialized");
                 return;
             }
             _client.OnSceneEntered += HandleTravelSceneEntered;
@@ -840,9 +841,9 @@ namespace MmorpgClient.App
                 {
                     if (_finished) return;
                     _travelPhase = "accepted";
-                    Log("stage=travel_accepted (等 msg 124 重定向)");
+                    Log("stage=travel_accepted (waiting for msg 124 redirect)");
                 },
-                err => Fail("travel", err)));
+                _ => Fail("travel", _client.LastFlowFailure)));
         }
 
         private void UnhookTravel()
@@ -888,8 +889,8 @@ namespace MmorpgClient.App
             string detail = $"stage=travel target_zone={_opt.TravelZone} gate_before={_travelGateBefore ?? "-"} " +
                             $"gate_after={gateAfter ?? "-"} player_before={_travelPlayerBefore} player_after={playerAfter} " +
                             $"scene_config={arrivedSceneConfig} scene_match={sceneMatch}";
-            if (!moved) { Finish(false, $"RESULT=FAIL {detail} reason=gate 地址没变(没有真的换区)"); yield break; }
-            if (!samePlayer) { Finish(false, $"RESULT=FAIL {detail} reason=重定向后角色 id 变了"); yield break; }
+            if (!moved) { Finish(false, $"RESULT=FAIL {detail} reason=gate address unchanged (no real zone change)"); yield break; }
+            if (!samePlayer) { Finish(false, $"RESULT=FAIL {detail} reason=player id changed after redirect"); yield break; }
             Finish(true, $"RESULT=PASS {detail}");
         }
 
@@ -927,7 +928,7 @@ namespace MmorpgClient.App
         private bool MoveCtrlGone(TianyongPlayerController ctrl)
         {
             if (ctrl != null && ctrl.Motor != null) return false;
-            Fail("move_test", $"本地角色/控制器在 {_movePhase} 阶段被销毁(重进场景/断线/ActorDestroy)");
+            Fail("move_test", $"local actor/controller destroyed phase={_movePhase} (scene re-entry/disconnect/ActorDestroy)");
             return true;
         }
 
@@ -971,7 +972,7 @@ namespace MmorpgClient.App
             }
             if (ctrl == null)
             {
-                Fail("move_test", "本地角色/移动控制器 15s 内未就绪(没收到自身 ActorCreate 或地图未加载)");
+                Fail("move_test", "local actor/movement controller not ready within 15s (own ActorCreate not received or map not loaded)");
                 yield break;
             }
             _moveCtrl = ctrl;
@@ -987,7 +988,7 @@ namespace MmorpgClient.App
             Log($"move: spawn feet={F(spawn)} walkable={spawnWalkable} acks={acks0} snaps={snaps0}");
             if (!spawnWalkable)
             {
-                Fail("move_test", $"出生点不可走 feet={F(spawn)}");
+                Fail("move_test", $"spawn is not walkable feet={F(spawn)}");
                 yield break;
             }
 
@@ -1014,18 +1015,18 @@ namespace MmorpgClient.App
                 Log($"move: wasd dir={name} from={F(from)} to={F(to)} moved={N(moved)} walkable={walkable} snaps={snapped}");
                 if (!walkable)
                 {
-                    Fail("move_test", $"WASD {name} 后落在不可走点 feet={F(to)}");
+                    Fail("move_test", $"WASD {name} ended on a non-walkable point feet={F(to)}");
                     yield break;
                 }
                 if (snapped > 0)
                 {
-                    Fail("move_test", $"WASD {name} 合法移动被服务器回拉 {snapped} 次(from={F(from)} to={F(to)})");
+                    Fail("move_test", $"WASD {name} legal move snapped back by server snaps={snapped} from={F(from)} to={F(to)}");
                     yield break;
                 }
             }
             if (maxMoved < 2f)
             {
-                Fail("move_test", $"WASD 四向最大位移仅 {N(maxMoved)}m,角色被卡住");
+                Fail("move_test", $"WASD max displacement over four directions is only {N(maxMoved)}m; actor is stuck");
                 yield break;
             }
 
@@ -1071,12 +1072,12 @@ namespace MmorpgClient.App
                 Log($"move: wall dir={wallName} wall_at={N(wallDist, "F0")}m hold={N(hold, "F1")}s from={F(from)} to={F(to)} along={N(along)} walkable={walkable} snaps={snapped}");
                 if (!walkable || along > wallDist + 0.5f)
                 {
-                    Fail("move_test", $"客户端撞墙穿透:沿 {wallName} 走了 {N(along)}m(墙在 {N(wallDist, "F0")}m)walkable={walkable}");
+                    Fail("move_test", $"client wall penetration dir={wallName} along={N(along)}m wall_at={N(wallDist, "F0")}m walkable={walkable}");
                     yield break;
                 }
                 if (snapped > 0)
                 {
-                    Fail("move_test", $"贴墙停下的合法位置被服务器回拉 {snapped} 次(to={F(to)})");
+                    Fail("move_test", $"legal stop at wall snapped back by server snaps={snapped} to={F(to)}");
                     yield break;
                 }
 
@@ -1104,12 +1105,12 @@ namespace MmorpgClient.App
                 Log($"move: server_wall dir={wallName} wall_at={N(wallDist, "F0")}m from={F(from)} to={F(to)} along={N(along)} walkable={walkable} acks={acksGot} snaps={snapped}");
                 if (acksGot == 0)
                 {
-                    Fail("move_test", $"绕过客户端 mask 冲墙 {wallName} 后服务器没有回 MoveAck(服务端无导航或未校验) to={F(to)}");
+                    Fail("move_test", $"no MoveAck after bypassing the client mask into the wall dir={wallName} (server has no navigation or does not validate) to={F(to)}");
                     yield break;
                 }
                 if (!walkable || along > wallDist + 2.5f)
                 {
-                    Fail("move_test", $"服务器纠偏后仍在墙内:along={N(along)}m(墙在 {N(wallDist, "F0")}m)walkable={walkable} to={F(to)}");
+                    Fail("move_test", $"still inside the wall after server correction along={N(along)}m wall_at={N(wallDist, "F0")}m walkable={walkable} to={F(to)}");
                     yield break;
                 }
             }
@@ -1135,14 +1136,14 @@ namespace MmorpgClient.App
             }
             if (target == null)
             {
-                Fail("move_test", $"从 {F(start)} 找不到任何 ≥8m 可达的寻路目标");
+                Fail("move_test", $"no reachable path target >= 8m away from={F(start)}");
                 yield break;
             }
             {
                 int snapsBefore = _client.MoveReconcileCount;
                 if (!ctrl.SetDestination(target.Value))
                 {
-                    Fail("move_test", $"SetDestination({F(target.Value)}) 无合法路径");
+                    Fail("move_test", $"SetDestination({F(target.Value)}) found no legal path");
                     yield break;
                 }
                 float pathDeadline = Time.realtimeSinceStartup + 25f;
@@ -1171,12 +1172,12 @@ namespace MmorpgClient.App
                 {
                     // 寻路阶段走正常 Update 路径,受 UI 键盘门控影响(脚本 WASD 阶段不受),
                     // 失败时把门控状态一起打出来,免得误判成导航问题
-                    Fail("move_test", $"点击寻路未到达 target={F(target.Value)} end={F(end)} remain={N(remain)} started={started} keyboardBlocked={GameplayInputGate.IsKeyboardBlocked}");
+                    Fail("move_test", $"click-to-move did not arrive target={F(target.Value)} end={F(end)} remain={N(remain)} started={started} keyboardBlocked={GameplayInputGate.IsKeyboardBlocked}");
                     yield break;
                 }
                 if (snapped > 0)
                 {
-                    Fail("move_test", $"寻路途中被服务器回拉 {snapped} 次");
+                    Fail("move_test", $"snapped back by server while pathing snaps={snapped}");
                     yield break;
                 }
             }
@@ -1253,7 +1254,7 @@ namespace MmorpgClient.App
             }
             catch (Exception e)
             {
-                Debug.LogWarning($"{_prefix} 截图目录创建失败,关闭截图: {_opt.ShotDir} {e.Message}");
+                Debug.LogWarning($"{_prefix} cannot create screenshot directory, screenshots disabled dir={_opt.ShotDir} error={e.Message}");
                 _opt.ShotDir = null;
                 return;
             }
@@ -1291,7 +1292,7 @@ namespace MmorpgClient.App
             }
             catch (Exception e)
             {
-                Debug.LogWarning($"{_prefix} 截图失败 {name}: {e.Message}");
+                Debug.LogWarning($"{_prefix} screenshot failed name={name} error={e.Message}");
             }
         }
 

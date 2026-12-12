@@ -211,7 +211,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             float plusX = x + (compact ? 510f : 720f);
             float countX = x + (compact ? 255f : 425f);
             float countW = compact ? 240f : 260f;
-            Icon(_modalLayer, new BagItemInfo { ConfigId = material.ConfigId, Name = material.Name, IconKey = material.IconKey }, iconX, 582, iconSize);
+            Icon(_modalLayer, new BagItemInfo { ConfigId = material.ConfigId, IconKey = material.IconKey }, iconX, 582, iconSize);
             string prefix = slot == 0 ? "MaterialCraft" : (slot == 1 ? "MaterialStone" : "MaterialTalisman");
             Label(_modalLayer, prefix + "Name", material.Name + UiText.Get(UiTextIds.UI_GAMEPLAY_0705) + material.Owned, textX, 582, textW, 84, compact ? 36 : 44, true);
             Label(_modalLayer, prefix + "Usage", slot == 0 ? UiText.Get(UiTextIds.UI_GAMEPLAY_0706) : UiText.Get(UiTextIds.UI_GAMEPLAY_0707), textX, 672, textW, 108, compact ? 30 : 37, true, Muted);

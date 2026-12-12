@@ -716,6 +716,10 @@ namespace MmorpgClient.UI.Ugui.Skills
             (string.IsNullOrEmpty(iconResource) ? "UI/Skills/" + id : iconResource);
         public string KindLabel => !string.IsNullOrEmpty(originLabel) ? originLabel :
             IsPassive ? UiText.Get(UiTextIds.UI_ATTRIBUTE_0065) : IsObstacle ? UiText.Get(UiTextIds.UI_BATTLE_0176) : IsSupport ? UiText.Get(UiTextIds.GAME_BATTLE_0167) : UiText.Get(UiTextIds.UI_SKILLS_0050);
+        /// <summary>展示分类：追击、开场由 ability_kind 定，其余看是否被动（服务端 IsPassiveSkill 同一判据）。</summary>
+        public string CategoryLabel => abilityKind == 3 ? UiText.Get(UiTextIds.GAME_SKILLS_0055) :
+            abilityKind == 4 ? UiText.Get(UiTextIds.GAME_SKILLS_0056) :
+            IsPassive ? UiText.Get(UiTextIds.UI_ATTRIBUTE_0065) : UiText.Get(UiTextIds.UI_SKILLS_0050);
         // 按稳定配表/协议分类码与 actionTags 位掩码判定，不依赖当前 UI 本地化文本。
         public bool IsObstacle =>
             string.Equals(category, "obstacle", StringComparison.OrdinalIgnoreCase) ||

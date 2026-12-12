@@ -3,6 +3,7 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using MmorpgClient.Table;
 using MmorpgClient.UI.Ugui;
 using MmorpgClient.UI.Ugui.Attribute;
 using MmorpgClient.UI.Ugui.Pet;
@@ -21,6 +22,9 @@ using UnityEngine.UI;
 /// </summary>
 public static class AttributePanelV10Verification
 {
+    // 服务端只发配置表行 ID；样例文字写进客户端配置表。验收在独立的编辑器进程里跑，跑完即退出，不还原。
+    private static readonly TableRowOverlay TableText = new TableRowOverlay();
+
     public static string OutputDirectory { get; set; } = Path.GetFullPath(Path.Combine(
         Application.dataPath, "../.codex-artifacts/attribute-ui-v10-20260911"));
 
@@ -423,15 +427,15 @@ public static class AttributePanelV10Verification
         var data = new AttributePanelInfo { ActiveSchemeId = 1, MaxSchemes = 3, Level = 75, CreateSchemeCostGold = 100000 };
         data.Schemes.Add(new AttributeSchemeInfo { SchemeId = 1, Name = "方案一" });
         data.Schemes.Add(new AttributeSchemeInfo { SchemeId = 2, Name = "全灵方案" });
-        data.Pools.Add(new AttributePoolInfo { PoolId = 1, Name = "属性点", Total = 300, Remaining = 10, Unlocked = true, DimensionCap = 300 });
-        data.Pools.Add(new AttributePoolInfo { PoolId = 2, Name = "相性点", Total = 40, Remaining = 5, Unlocked = true, DimensionCap = 30 });
+        data.Pools.Add(TableText.Describe(new AttributePoolInfo { PoolId = 1, Total = 300, Remaining = 10, Unlocked = true, DimensionCap = 300 }, new AttributePoolTable { Id = 1, Name = "属性点" }));
+        data.Pools.Add(TableText.Describe(new AttributePoolInfo { PoolId = 2, Total = 40, Remaining = 5, Unlocked = true, DimensionCap = 30 }, new AttributePoolTable { Id = 2, Name = "相性点" }));
         string[] names = { "体质", "灵力", "力量", "敏捷", "根骨", "悟性", "身法", "定力" };
         for (int i = 0; i < dimensionCount; i++)
-            data.Dimensions.Add(new AttributeDimensionInfo
+            data.Dimensions.Add(TableText.Describe(new AttributeDimensionInfo
             {
-                DimensionId = (uint)(101 + i), PoolId = 1, Name = names[i], Desc = "编辑器视觉样例：提高角色战斗能力。",
+                DimensionId = (uint)(101 + i), PoolId = 1,
                 Allocated = i < 4 ? 60u : 10u, Value = i < 4 ? 135u : 25u, Cap = 300, Sort = (uint)i
-            });
+            }, new AttributeDimensionTable { Id = (uint)(101 + i), Name = names[i], Desc = "编辑器视觉样例：提高角色战斗能力。" }));
         data.Derived = new DerivedAttributeInfo
         {
             Health = 5800, MaxHealth = 5800, Mana = 2300, MaxMana = 2300,
@@ -449,23 +453,23 @@ public static class AttributePanelV10Verification
         string[] dimensions = { "体质", "灵力", "力量", "敏捷" };
         for (int i = 0; i < count; i++)
         {
-            var pet = new PetInfo
+            var pet = TableText.Describe(new PetInfo
             {
                 PetId = (ulong)(i + 1), PetTableId = tableIds[i % 4], ModelId = modelIds[i % 4],
                 Name = names[i % 4] + (i < 4 ? string.Empty : "·" + (i + 1)), Level = 75, IsActive = i == 0,
-                Growth = 10000, RemainingPoints = 12, TotalPoints = 212, Desc = "编辑器宝宝培养视觉样例。"
-            };
+                Growth = 10000, RemainingPoints = 12, TotalPoints = 212
+            }, new PetTable { Id = tableIds[i % 4], Desc = "编辑器宝宝培养视觉样例。" });
             pet.Derived = new PetDerivedInfo
             {
                 Health = 4280, MaxHealth = 4280, Mana = 2980, MaxMana = 2980,
                 PhysicalAttack = 1026, MagicAttack = 1850, Speed = 728, Defense = 980
             };
             for (uint j = 0; j < dimensions.Length; j++)
-                pet.Dimensions.Add(new PetDimensionInfo
+                pet.Dimensions.Add(TableText.Describe(new PetDimensionInfo
                 {
-                    DimensionId = 101 + j, Name = dimensions[j], Desc = "编辑器视觉样例属性说明。",
+                    DimensionId = 101 + j,
                     Allocated = 50, Value = 125, Cap = 300, Sort = j
-                });
+                }, new AttributeDimensionTable { Id = 101 + j, Name = dimensions[j], Desc = "编辑器视觉样例属性说明。" }));
             data.Pets.Add(pet);
         }
         return data;

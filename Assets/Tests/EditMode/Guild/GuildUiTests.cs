@@ -5,7 +5,9 @@ using Google.Protobuf;
 using Guildpb;
 using MmorpgClient.Game.Battle;
 using MmorpgClient.Game.Guild;
+using MmorpgClient.Localization;
 using MmorpgClient.Net;
+using MmorpgClient.Table;
 using MmorpgClient.UI.Ugui;
 using MmorpgClient.UI.Ugui.Guild;
 using NUnit.Framework;
@@ -564,7 +566,7 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
             _net.Push(MessageIds.NotifyGuildChanged, new GuildChangedS2C
                 { GuildId = 555, Kind = GuildChangeKind.EmblemUnlockNotCharged, TargetPlayerId = 1 });
             // 帮会快照没变:重拉只会用"帮会信息已更新"盖掉这句,所以不排;灵石没扣,也不重拉背包。
-            Assert.That(_client.Status, Is.EqualTo("帮会徽记买断未成交，灵石未扣除，可重新买断。"));
+            Assert.That(_client.Status, Is.EqualTo(UiText.Get(UiTextIds.GAME_GUILD_0327)));
             Assert.That(_client.RefreshQueued, Is.False);
             Assert.That(assets, Is.EqualTo(0));
         }
@@ -1706,15 +1708,15 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
         public static GetGuildActivitiesResponse ActivitiesFixture()
         {
             var response = new GetGuildActivitiesResponse();
-            response.Activities.Add(new GuildActivityView { ActivityId = 1, Type = GuildActivityType.Lantern, Name = "元宵灯会",
+            response.Activities.Add(new GuildActivityView { ActivityId = 1, Type = GuildActivityType.Lantern,
                 State = GuildActivityState.Open, MinGuildLevel = 1, PersonalContribution = 20, GuildFunds = 500, GuildThreshold = 3,
                 DailyLimit = 1, Progress = 2 });
-            var reunion = new GuildActivityView { ActivityId = 2, Type = GuildActivityType.Reunion, Name = "中秋团圆",
+            var reunion = new GuildActivityView { ActivityId = 2, Type = GuildActivityType.Reunion,
                 State = GuildActivityState.Open, MinGuildLevel = 1, PersonalContribution = 30, GuildThreshold = 3,
                 DailyLimit = 1, Progress = 2, BlockedTipId = (uint)guild_error.KGuildActivityThresholdNotReached };
             reunion.RewardItems.Add(new GuildRewardItem { ItemId = 1, Count = 4 });
             response.Activities.Add(reunion);
-            var trial = new GuildActivityView { ActivityId = 3, Type = GuildActivityType.Trial, Name = "同道历练",
+            var trial = new GuildActivityView { ActivityId = 3, Type = GuildActivityType.Trial,
                 State = GuildActivityState.Disabled, MinGuildLevel = 1, PersonalContribution = 50, GuildFunds = 300, GuildThreshold = 3,
                 DailyLimit = 2, DungeonId = 1, TeamSizeMin = 2, TeamSizeMax = 5,
                 BlockedTipId = (uint)guild_error.KGuildActivityNotOpen };
@@ -1756,11 +1758,11 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
         public static GetGuildDonateOptionsResponse DonateFixture()
         {
             var response = new GetGuildDonateOptionsResponse { ContributionTotal = 440, ContributionBalance = 440 };
-            response.Options.Add(new GuildDonateOptionView { DonateId = 1, Name = "银两小捐", CurrencyType = 0, CostAmount = 10000,
+            response.Options.Add(new GuildDonateOptionView { DonateId = 1, CurrencyType = 0, CostAmount = 10000,
                 ContributionGain = 10, FundsGain = 1000, DailyLimit = 5, UsedToday = 0, MinGuildLevel = 1, Unlocked = true });
-            response.Options.Add(new GuildDonateOptionView { DonateId = 2, Name = "银两大捐", CurrencyType = 0, CostAmount = 100000,
+            response.Options.Add(new GuildDonateOptionView { DonateId = 2, CurrencyType = 0, CostAmount = 100000,
                 ContributionGain = 120, FundsGain = 12000, DailyLimit = 2, UsedToday = 2, MinGuildLevel = 1, Unlocked = true });
-            response.Options.Add(new GuildDonateOptionView { DonateId = 3, Name = "灵石捐献", CurrencyType = 1, CostAmount = 100,
+            response.Options.Add(new GuildDonateOptionView { DonateId = 3, CurrencyType = 1, CostAmount = 100,
                 ContributionGain = 200, FundsGain = 20000, DailyLimit = 1, UsedToday = 0, MinGuildLevel = 1, Unlocked = true });
             return response;
         }
@@ -1768,15 +1770,15 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
         public static GetGuildShopResponse ShopFixture(ulong balance)
         {
             var response = new GetGuildShopResponse { ContributionBalance = balance };
-            void Add(uint id, string name, uint category, ulong cost, uint level, uint period, uint limit, uint used = 0) =>
-                response.Goods.Add(new GuildShopGoodsView { GoodsId = id, Name = name, Category = category, ItemId = id, ItemCount = 1,
+            void Add(uint id, uint category, ulong cost, uint level, uint period, uint limit, uint used = 0) =>
+                response.Goods.Add(new GuildShopGoodsView { GoodsId = id, Category = category, ItemId = id, ItemCount = 1,
                     CostContribution = cost, RequiredGuildLevel = level, Unlocked = level <= 2, LimitPeriod = period, LimitCount = limit,
                     UsedCount = used, MaxBuyCount = 1 });
-            Add(101, "培元丹", 1, 30, 1, 1, 10); Add(102, "回灵散", 1, 30, 1, 1, 10);
-            Add(103, "精炼石", 1, 80, 2, 1, 5); Add(104, "修行秘录残页", 1, 150, 3, 2, 5);
-            Add(201, "帮会令牌", 2, 300, 3, 2, 3); Add(202, "玄铁护符", 2, 800, 4, 2, 1);
-            Add(203, "灵兽口粮", 2, 120, 2, 1, 3); Add(204, "藏经阁手札", 2, 1500, 6, 2, 1);
-            Add(301, "花灯", 3, 50, 1, 1, 5, 5); Add(302, "月饼礼盒", 3, 100, 1, 2, 7); Add(303, "同心结", 3, 200, 5, 0, 0);
+            Add(101, 1, 30, 1, 1, 10); Add(102, 1, 30, 1, 1, 10);
+            Add(103, 1, 80, 2, 1, 5); Add(104, 1, 150, 3, 2, 5);
+            Add(201, 2, 300, 3, 2, 3); Add(202, 2, 800, 4, 2, 1);
+            Add(203, 2, 120, 2, 1, 3); Add(204, 2, 1500, 6, 2, 1);
+            Add(301, 3, 50, 1, 1, 5, 5); Add(302, 3, 100, 1, 2, 7); Add(303, 3, 200, 5, 0, 0);
             return response;
         }
         public static GuildInfo Fixture()
@@ -1795,15 +1797,24 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
         private GuildWindow _window;
         private GuildClient _client;
         private GuildFakeTransport _net;
+        // 服务端只发行 ID;窗口上的捐献项、活动与奖励物品名字来自客户端配置表。
+        private readonly TableRowOverlay _tableText = new TableRowOverlay();
         [SetUp] public void SetUp()
         {
+            _tableText.Add(
+                new GuildDonateTable { Id = 1, Name = "银两小捐" }, new GuildDonateTable { Id = 2, Name = "银两大捐" },
+                new GuildDonateTable { Id = 3, Name = "灵石捐献" },
+                new GuildActivityTable { Id = 1, Name = "元宵灯会" }, new GuildActivityTable { Id = 2, Name = "中秋团圆" },
+                new GuildActivityTable { Id = 3, Name = "同道历练" },
+                new ItemTable { Id = 1, Name = "打造材料" }, new ItemTable { Id = 2, Name = "百炼石" },
+                new ItemTable { Id = 1001, Name = "解封剥离符" });
             _root = new GameObject("GuildWindowTest", typeof(RectTransform));
             var design = QdaoUguiFactory.CreateCenteredRect("Design", _root.transform, 2560, 1080);
             _window = new GuildWindow(design); _net = new GuildFakeTransport(); _client = new GuildClient(_net);
             _client.Refresh(); _net.Reply(new GetPlayerGuildResponse { Guild = GuildClientTests.Fixture() });
             _window.SetClient(_client);
         }
-        [TearDown] public void TearDown() { _window.Hide(); _client.Dispose(); UnityEngine.Object.DestroyImmediate(_root); }
+        [TearDown] public void TearDown() { _window.Hide(); _client.Dispose(); UnityEngine.Object.DestroyImmediate(_root); _tableText.Restore(); }
         [Test] public void OverviewStatisticsUpdateOnlyFromTheGuildSnapshot()
         {
             _window.Show();
@@ -2130,7 +2141,8 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
             Assert.That(buttons.Single(b => b.name == "GuildUnavailable_Donate_2").interactable, Is.False);
             // 大捐今日 2/2:次数用尽的那一档点不动。
             Assert.That(buttons.Single(b => b.name == "GuildDonate_2").interactable, Is.False);
-            Assert.That(Label("GuildDonate_1"), Is.EqualTo("小捐"));
+            // 两档并排时标签用配置表里的全名。
+            Assert.That(Label("GuildDonate_1"), Is.EqualTo("银两小捐"));
             Assert.That(Label("GuildDonate_3"), Is.EqualTo("捐献"));
             Assert.That(ActiveText(), Does.Contain("本周 2/2"));
             Click("GuildDonate_3");
@@ -2477,8 +2489,8 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
             Assert.That(NamedText("GuildActivityProgress_1"), Is.EqualTo("同时在线 2 / 3"));
             Assert.That(NamedText("GuildActivityProgress_2"), Is.EqualTo("今日资金胜场 0 / 3"));
             Assert.That(NamedText("GuildActivityReward_0"), Is.EqualTo("帮贡 +20 · 达成后帮会资金 +500"));
-            Assert.That(NamedText("GuildActivityReward_1"), Is.EqualTo("帮贡 +30 · 物品 #1×4"));
-            Assert.That(NamedText("GuildActivityReward_2"), Is.EqualTo("帮贡 +50 · 胜利帮会资金 +300 · 物品 #2×1"));
+            Assert.That(NamedText("GuildActivityReward_1"), Is.EqualTo("帮贡 +30 · 物品 打造材料×4"));
+            Assert.That(NamedText("GuildActivityReward_2"), Is.EqualTo("帮贡 +50 · 胜利帮会资金 +300 · 物品 百炼石×1"));
             Assert.That(NamedText("GuildActivityMine_0"), Is.EqualTo("今日 0 / 1"));
             Assert.That(NamedText("GuildActivityMine_2"), Is.EqualTo("今日 0 / 2"));
             // 样例不带服务端时刻:只写规则,不编一个倒计时。

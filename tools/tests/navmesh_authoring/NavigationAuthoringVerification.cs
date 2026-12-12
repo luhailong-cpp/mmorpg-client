@@ -80,7 +80,6 @@ public static class NavigationAuthoringVerification
             RunCheck("agent clearance closes narrow connection", TestClearance);
             RunCheck("invalid draft geometry and parameters rejected", TestInvalidDraft);
             RunCheck("editor imports whole image with source SHA", TestImageImport);
-            RunCheck("editor imports actual legacy island polygon source", TestExistingIslandImport);
             RunCheck("editor imports complete row/column tile set", TestTileImport);
             RunCheck("editor rejects missing tile coordinate", TestMissingTile);
             RunCheck("editor polygon edit undo/redo and canvas coordinate mapping", TestWindowEditing);
@@ -307,15 +306,6 @@ public static class NavigationAuthoringVerification
         var d = (NavMeshAuthoringDraft)InvokeIO("CreateFromTileFolder", Path.GetFullPath("Assets/TestArt/Tiles"), _caseRoot + "/ImportedTiles.asset");
         Assert(d.backgroundTiles.Length == 4 && d.imageWidth == 128 && d.imageHeight == 64, "2x2 tiles wrong geometry");
         Assert(d.backgroundTiles.Select(t=>t.row+":"+t.column).Distinct().Count()==4, "Tile coordinate duplicated");
-    }
-
-    private static void TestExistingIslandImport()
-    {
-        var folder = Path.Combine(SourceProject,"Assets/Resources/World/QdaoMaps20261102/island/bajing-continuous-20261127-v001/spring/85c5e282256b4e6b501102d84e20df366899defc1c4ca7e709fe2f6333544fed");
-        var d = (NavMeshAuthoringDraft)InvokeIO("ImportExistingMap", folder, _caseRoot + "/ImportedIsland.asset");
-        Assert(d.mapKey == "island" && d.imageWidth == 8184 && d.imageHeight == 5952, "Delivered island identity/dimensions differ");
-        Assert(d.polygons.Any(p=>!p.blocked) && d.spawnSet, "Delivered island lost polygon authoring/spawn");
-        Assert(d.backgroundTiles[0].sha256 == Sha(File.ReadAllBytes(Path.Combine(folder,"layout.png"))), "Delivered import changed source art identity");
     }
 
     private static void TestMissingTile()

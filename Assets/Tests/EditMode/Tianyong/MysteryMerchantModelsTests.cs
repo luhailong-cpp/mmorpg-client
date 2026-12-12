@@ -1,11 +1,18 @@
 using MmorpgClient.Game.MysteryMerchant;
 using NUnit.Framework;
+using MmorpgClient.Table;
 
 namespace MmorpgClient.Tests.EditMode.Tianyong
 {
     /// <summary>神秘商人的纯规则与文案。样例:整点 1,000,000 出现、停留 30 分钟、每小时一轮,在 3 线(scene 300)。</summary>
     public sealed class MysteryMerchantModelsTests
     {
+        // 服务端只发配置表行 ID；测试要的展示文字写进客户端配置表，每个用例结束还原。
+        private static readonly TableRowOverlay TableText = new TableRowOverlay();
+
+        [TearDown]
+        public void RestoreTableText() => TableText.Restore();
+
         private const ulong Appear = 1_000_000;
         private const ulong Stay = 1_800_000;
         private const ulong Hour = 3_600_000;
@@ -26,11 +33,11 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
         };
 
         private static global::MysteryMerchantGoodsInfo Goods(uint limit = 5, uint bought = 0, ulong price = 240) =>
-            new global::MysteryMerchantGoodsInfo
+            TableText.Describe(new global::MysteryMerchantGoodsInfo
             {
-                GoodsId = 1, ItemConfigId = 10, ItemCount = 10, Name = "回血丹", CurrencyType = 0,
+                GoodsId = 1, ItemConfigId = 10, ItemCount = 10, CurrencyType = 0,
                 OriginalPrice = 400, Price = price, DiscountPercent = 60, LimitCount = limit, BoughtCount = bought,
-            };
+            }, new MysteryMerchantGoodsTable { Id = 1, Name = "回血丹" });
 
         // ── 在不在 ──────────────────────────────────────────────────────────
 
@@ -127,7 +134,7 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
         {
             Assert.That(MysteryMerchantModels.GoodsName(Goods()), Is.EqualTo("回血丹"));
             var unnamed = Goods();
-            unnamed.Name = " ";
+            unnamed.GoodsId = 2;  // 商品表、物品表都没有名字
             Assert.That(MysteryMerchantModels.GoodsName(unnamed), Is.EqualTo("物品 · 10"));
             Assert.That(MysteryMerchantModels.GoodsName(null), Is.EqualTo(""));
         }

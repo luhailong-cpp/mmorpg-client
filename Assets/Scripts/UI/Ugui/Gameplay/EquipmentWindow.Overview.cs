@@ -91,7 +91,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             if (current != null)
             {
                 Icon(_body, current, 2100, 475, 230);
-                bool hasSignature = !string.IsNullOrWhiteSpace(current.CrafterName);
+                bool hasSignature = current.CrafterPlayerId != 0;
                 Label(_body, "EquipmentDetailName", Name(current), 2370, 495, 560, hasSignature ? 135 : 155, 48, true);
                 if (hasSignature)
                 {
@@ -100,12 +100,12 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                     {
                         SeasonEconomyUiArt.CreateSlicedOrSimple(_body, "EquipmentDetailMasterSealBg",
                             2370, 636, 560, 64, sealSprite, new Color(0.95f, 0.91f, 0.80f, 0.95f));
-                        Label(_body, "EquipmentDetailMasterSealText", UiText.Format(UiTextIds.UI_GAMEPLAY_0545,current.CrafterName),
+                        Label(_body, "EquipmentDetailMasterSealText", EquipmentScreenModel.FormatCrafterLine(current),
                             2428, 640, 450, 56, 32, false, Jade);
                     }
                     else
                     {
-                        Label(_body, "EquipmentDetailMasterSealText", UiText.Format(UiTextIds.UI_GAMEPLAY_0545,current.CrafterName),
+                        Label(_body, "EquipmentDetailMasterSealText", EquipmentScreenModel.FormatCrafterLine(current),
                             2370, 638, 560, 60, 34, false, Jade);
                     }
                 }

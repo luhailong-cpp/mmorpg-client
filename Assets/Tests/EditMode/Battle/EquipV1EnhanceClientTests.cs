@@ -3,6 +3,7 @@ using System.Linq;
 using Google.Protobuf;
 using MmorpgClient.Game.PlayerFeatures;
 using MmorpgClient.Net;
+using MmorpgClient.Table;
 using MmorpgClient.UI.Ugui.Gameplay;
 using NUnit.Framework;
 
@@ -14,6 +15,12 @@ namespace MmorpgClient.Tests.EditMode.Battle
     /// </summary>
     public sealed class EquipV1EnhanceClientTests
     {
+        // 服务端只发配置表行 ID；测试要的展示文字写进客户端配置表，每个用例结束还原。
+        private static readonly TableRowOverlay TableText = new TableRowOverlay();
+
+        [TearDown]
+        public void RestoreTableText() => TableText.Restore();
+
         private const ulong EquipmentId = 9007199254740993UL;
         private const ulong StoneStackId = 6001;
         // 仅用于协议夹具，不能据此分配正式模板或材料编号。
@@ -40,19 +47,19 @@ namespace MmorpgClient.Tests.EditMode.Battle
 
         private static BagItemInfo Equipment(uint level = 0, uint kind = 11, uint maxLevel = 10)
         {
-            var item = new BagItemInfo
+            var item = TableText.Describe(new BagItemInfo
             {
                 ItemId = EquipmentId, ConfigId = EquipmentConfigId, Count = 1, MaxStack = 1,
-                EquipKind = kind, EquipLevel = 80, Name = "V1装备夹具",
+                EquipKind = kind, EquipLevel = 80,
                 EnhanceLevel = level, EnhanceMaxLevel = maxLevel,
-            };
+            }, new ItemTable { Id = EquipmentConfigId, Name = "V1装备夹具" });
             if (maxLevel != 0 && level < maxLevel)
-                item.EnhanceNext = new EquipEnhancePreview
+                item.EnhanceNext = TableText.Describe(new EquipEnhancePreview
                 {
                     NextLevel = level + 1, SuccessRate = 10000, CostGold = 0,
-                    MaterialConfigId = StoneConfigId, MaterialName = "强化石", MaterialCount = 2,
+                    MaterialConfigId = StoneConfigId, MaterialCount = 2,
                     BonusPermyriad = 200, FailLevelLoss = 0,
-                };
+                }, new ItemTable { Id = StoneConfigId, Name = "强化石" });
             return item;
         }
 
@@ -77,7 +84,7 @@ namespace MmorpgClient.Tests.EditMode.Battle
         private static BagInfo EquipmentBag(BagItemInfo item = null)
         {
             var bag = new BagInfo { Layout = new BagLayoutInfo { BagType = 2, Capacity = 11 } };
-            bag.Layout.EquipSlots.Add(new EquipSlotInfo { Slot = 3, EquipKind = 11, Name = "武器" });
+            bag.Layout.EquipSlots.Add(TableText.Describe(new EquipSlotInfo { Slot = 3, EquipKind = 11 }, new EquipSlotTable { Id = 3, Name = "武器" }));
             if (item != null)
             {
                 bag.Items.Add(item);
@@ -171,14 +178,14 @@ namespace MmorpgClient.Tests.EditMode.Battle
         {
             var item = Equipment(kind: 14);
             // 故意倒序下发；位置由显式 seq 决定，数值只取服务端各行。
-            item.BaseAttrs.Add(new EquipAttrLineInfo
+            item.BaseAttrs.Add(TableText.Describe(new EquipAttrLineInfo
             {
-                AttrId = 12, Name = "速度", Tier = 0, Seq = 1, Value = 328, EnhanceNextValue = 328,
-            });
-            item.BaseAttrs.Add(new EquipAttrLineInfo
+                AttrId = 12, Tier = 0, Seq = 1, Value = 328, EnhanceNextValue = 328,
+            }, new EquipAttributeTable { Id = 12, Name = "速度" }));
+            item.BaseAttrs.Add(TableText.Describe(new EquipAttrLineInfo
             {
-                AttrId = 11, Name = "防御", Tier = 0, Seq = 0, Value = 486, EnhanceNextValue = 495,
-            });
+                AttrId = 11, Tier = 0, Seq = 0, Value = 486, EnhanceNextValue = 495,
+            }, new EquipAttributeTable { Id = 11, Name = "防御" }));
             Load(CharacterBag(2, item), EquipmentBag());
             var loaded = _client.CharacterBag.Items.Single(entry => entry.ItemId == EquipmentId);
             byte[] before = loaded.ToByteArray();
@@ -248,7 +255,7 @@ namespace MmorpgClient.Tests.EditMode.Battle
             item.EquipProfile = 1;
             item.EnhanceNext.MaterialCount = 9;
             item.EnhanceNext.ExtraMaterialConfigId = talismanConfigId;
-            item.EnhanceNext.ExtraMaterialName = "天工淬灵符";
+            TableText.Add(new ItemTable { Id = talismanConfigId, Name = "天工淬灵符" });
             item.EnhanceNext.ExtraMaterialCount = 21;
             item.EnhanceNext.SuccessRate = 1000;
             item.EnhanceNext.PityLimit = 20;
