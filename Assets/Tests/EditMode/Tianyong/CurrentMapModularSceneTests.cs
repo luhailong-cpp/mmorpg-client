@@ -11,6 +11,8 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
     public sealed class CurrentMapModularSceneTests
     {
         [TestCase("yunyin-estate", 20)]
+        [TestCase("qinglan-town", 40)]
+        [TestCase("canglan-harbor", 40)]
         public void ModularMapAttachesSharedTerrainSortedPropsAndSwapsFestivals(string mapKey, int minProps)
         {
             var definition = CurrentMapCatalog.Find(mapKey)?.ForAppearance("spring");
