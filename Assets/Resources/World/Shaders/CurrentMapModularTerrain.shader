@@ -6,6 +6,7 @@ Shader "World/CurrentMapModularTerrain"
     Properties
     {
         _SplatMap ("Splat Map (RGBA)", 2D) = "blue" {}
+        _MacroMap ("Macro Hand-Painted Terrain (RGB)", 2D) = "white" {}
         _PlazaTex ("Layer R (Plaza/Sand)", 2D) = "white" {}
         _PathTex  ("Layer G (Cobble Path)", 2D) = "white" {}
         _GrassTex ("Layer B (Lush Grass)", 2D) = "green" {}
@@ -13,6 +14,9 @@ Shader "World/CurrentMapModularTerrain"
         _TileScale ("World Tile Repeats (XY)", Vector) = (20, 11.25, 0, 0)
         _SplatUvTransform ("Splat UV Scale(XY) Offset(ZW)", Vector) = (1, 1, 0, 0)
         _WaterDrift ("Water Ripple Drift Speed", Float) = 0.018
+        _MacroBlend ("Macro Terrain Blend", Range(0, 1)) = 0.0
+        _DetailStrength ("128-PPU Detail Modulation", Range(0, 2)) = 0.95
+        _IsoPlaza ("Isometric 2:1 Plaza UV", Range(0, 1)) = 0.0
     }
 
     SubShader
@@ -53,6 +57,7 @@ Shader "World/CurrentMapModularTerrain"
             };
 
             TEXTURE2D(_SplatMap); SAMPLER(sampler_SplatMap);
+            TEXTURE2D(_MacroMap); SAMPLER(sampler_MacroMap);
             TEXTURE2D(_PlazaTex); SAMPLER(sampler_PlazaTex);
             TEXTURE2D(_PathTex);  SAMPLER(sampler_PathTex);
             TEXTURE2D(_GrassTex); SAMPLER(sampler_GrassTex);
@@ -62,6 +67,9 @@ Shader "World/CurrentMapModularTerrain"
                 float4 _TileScale;
                 float4 _SplatUvTransform;
                 float  _WaterDrift;
+                half   _MacroBlend;
+                half   _DetailStrength;
+                half   _IsoPlaza;
             CBUFFER_END
 
             Varyings vert(Attributes IN)
@@ -81,7 +89,11 @@ Shader "World/CurrentMapModularTerrain"
                 splat /= weightSum;
 
                 float2 tiledUv = IN.uv * _TileScale.xy;
-                half3 layerR = SAMPLE_TEXTURE2D(_PlazaTex, sampler_PlazaTex, tiledUv).rgb;
+                // 斜 2.5D（45°顺时针偏航 + 30°俯角 = 2:1 轴测投影）时将石板砖缝投影到斜菱格
+                float2 plazaUv = _IsoPlaza > 0.5h
+                    ? float2(tiledUv.x * 0.5 + tiledUv.y, -tiledUv.x * 0.5 + tiledUv.y)
+                    : tiledUv;
+                half3 layerR = SAMPLE_TEXTURE2D(_PlazaTex, sampler_PlazaTex, plazaUv).rgb;
                 half3 layerG = SAMPLE_TEXTURE2D(_PathTex,  sampler_PathTex,  tiledUv).rgb;
                 half3 layerB = SAMPLE_TEXTURE2D(_GrassTex, sampler_GrassTex, tiledUv).rgb;
 
@@ -93,10 +105,27 @@ Shader "World/CurrentMapModularTerrain"
 
                 half3 rgb = layerR * splat.r + layerG * splat.g + layerB * splat.b + layerA * splat.a;
 
-                // 缘石与池岸自然微暗收边，强化地块层次
+                // 缘石与池岸自然微暗收边（纯 Splat 模式）
                 half rEdge = saturate(splat.r * (1.0h - splat.r) * 4.0h);
                 half wEdge = saturate(splat.a * (1.0h - splat.a) * 4.0h);
                 rgb *= (1.0h - 0.11h * rEdge) * (1.0h - 0.18h * wEdge);
+
+                // 手绘宏观纯地形底画 × 128 PPU 高频微纹理叠乘：远看保留手绘美感与斜照光影，近看保持 128 PPU 锐利肌理
+                if (_MacroBlend > 0.001h)
+                {
+                    half3 macroRgb = SAMPLE_TEXTURE2D(_MacroMap, sampler_MacroMap, splatUv).rgb;
+                    half3 lumaW = half3(0.299h, 0.587h, 0.114h);
+                    half dR = (dot(layerR, lumaW) - 0.815h) / 0.815h;
+                    half dG = (dot(layerG, lumaW) - 0.770h) / 0.770h;
+                    half dB = (dot(layerB, lumaW) - 0.620h) / 0.620h;
+                    half dA = (dot(layerA, lumaW) - 0.447h) / 0.447h;
+                    half microRel = dR * splat.r * 0.88h + dG * splat.g * 0.78h + dB * splat.b * 1.15h + dA * splat.a * 0.88h;
+                    half3 detailFused = saturate(
+                        macroRgb * (1.0h + microRel * _DetailStrength)
+                        + (layerB - half3(0.573h, 0.730h, 0.174h)) * (0.16h * splat.b * _DetailStrength)
+                        + (layerA - half3(0.115h, 0.606h, 0.500h)) * (0.26h * splat.a * _DetailStrength));
+                    rgb = lerp(rgb, detailFused, _MacroBlend);
+                }
 
                 return half4(rgb, 1.0h);
             }

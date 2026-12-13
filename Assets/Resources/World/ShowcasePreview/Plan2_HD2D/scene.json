@@ -1,0 +1,529 @@
+{
+  "schemaVersion": 2,
+  "mapKey": "yunyin-estate",
+  "sceneId": 15,
+  "name": "云隐仙府（HD-2D v2 有机手绘底盘 + 透明分层）",
+  "worldRect": {
+    "x": 0.0,
+    "y": 0.0,
+    "width": 1672.0,
+    "height": 941.0
+  },
+  "terrain": {
+    "plate": "plates/terrain_plate_clean",
+    "splatMap": "",
+    "repeatMeters": 8.0,
+    "plaza": "",
+    "path": "",
+    "grass": "",
+    "water": ""
+  },
+  "props": [
+    {
+      "id": "daoist_main_hall",
+      "texture": "props/daoist_main_hall",
+      "pivotNorm": [
+        0.5,
+        0.1195
+      ],
+      "worldHeightM": 50.8584,
+      "worldWidthM": 100.0,
+      "occlusionClass": "tall",
+      "festivalLayer": "neutral",
+      "castShadow": true
+    },
+    {
+      "id": "octagonal_pavilion",
+      "texture": "props/octagonal_pavilion",
+      "pivotNorm": [
+        0.5,
+        0.0998
+      ],
+      "worldHeightM": 105.3061,
+      "worldWidthM": 100.0,
+      "occlusionClass": "tall",
+      "festivalLayer": "neutral",
+      "castShadow": true
+    },
+    {
+      "id": "jade_archway_gate",
+      "texture": "props/jade_archway_gate",
+      "pivotNorm": [
+        0.5005,
+        0.0996
+      ],
+      "worldHeightM": 75.5213,
+      "worldWidthM": 100.0,
+      "occlusionClass": "tall",
+      "festivalLayer": "neutral",
+      "castShadow": true
+    },
+    {
+      "id": "stone_arch_bridge",
+      "texture": "props/stone_arch_bridge",
+      "pivotNorm": [
+        0.5,
+        0.22
+      ],
+      "worldHeightM": 56.9885,
+      "worldWidthM": 100.0,
+      "occlusionClass": "low",
+      "festivalLayer": "neutral",
+      "castShadow": true
+    },
+    {
+      "id": "gnarled_pine_tree",
+      "texture": "props/gnarled_pine_tree",
+      "pivotNorm": [
+        0.5398,
+        0.0999
+      ],
+      "worldHeightM": 59.0849,
+      "worldWidthM": 100.0,
+      "occlusionClass": "tall",
+      "festivalLayer": "neutral",
+      "castShadow": true
+    },
+    {
+      "id": "bamboo_rock_cluster",
+      "texture": "props/bamboo_rock_cluster",
+      "pivotNorm": [
+        0.5,
+        0.1004
+      ],
+      "worldHeightM": 74.4288,
+      "worldWidthM": 100.0,
+      "occlusionClass": "tall",
+      "festivalLayer": "neutral",
+      "castShadow": true
+    },
+    {
+      "id": "spring_lantern_post",
+      "texture": "props/spring_lantern_post",
+      "pivotNorm": [
+        0.5,
+        0.0497
+      ],
+      "worldHeightM": 131.1594,
+      "worldWidthM": 100.0,
+      "occlusionClass": "tall",
+      "festivalLayer": "spring",
+      "castShadow": true
+    },
+    {
+      "id": "spring_kumquat_bonsai",
+      "texture": "props/spring_kumquat_bonsai",
+      "pivotNorm": [
+        0.4991,
+        0.0593
+      ],
+      "worldHeightM": 94.9343,
+      "worldWidthM": 100.0,
+      "occlusionClass": "tall",
+      "festivalLayer": "spring",
+      "castShadow": true
+    },
+    {
+      "id": "spring_fortune_screen",
+      "texture": "props/spring_fortune_screen",
+      "pivotNorm": [
+        0.5,
+        0.0599
+      ],
+      "worldHeightM": 90.9774,
+      "worldWidthM": 100.0,
+      "occlusionClass": "tall",
+      "festivalLayer": "spring",
+      "castShadow": true
+    },
+    {
+      "id": "spring_peony_planter",
+      "texture": "props/spring_peony_planter",
+      "pivotNorm": [
+        0.5,
+        0.0599
+      ],
+      "worldHeightM": 89.9628,
+      "worldWidthM": 100.0,
+      "occlusionClass": "tall",
+      "festivalLayer": "spring",
+      "castShadow": true
+    },
+    {
+      "id": "midautumn_lotus_lantern",
+      "texture": "props/midautumn_lotus_lantern",
+      "pivotNorm": [
+        0.5018,
+        0.0508
+      ],
+      "worldHeightM": 200.3636,
+      "worldWidthM": 100.0,
+      "occlusionClass": "tall",
+      "festivalLayer": "mid-autumn",
+      "castShadow": true
+    },
+    {
+      "id": "midautumn_jade_rabbit",
+      "texture": "props/midautumn_jade_rabbit",
+      "pivotNorm": [
+        0.5,
+        0.06
+      ],
+      "worldHeightM": 152.439,
+      "worldWidthM": 100.0,
+      "occlusionClass": "tall",
+      "festivalLayer": "mid-autumn",
+      "castShadow": true
+    },
+    {
+      "id": "midautumn_osmanthus_bonsai",
+      "texture": "props/midautumn_osmanthus_bonsai",
+      "pivotNorm": [
+        0.5,
+        0.0595
+      ],
+      "worldHeightM": 95.0943,
+      "worldWidthM": 100.0,
+      "occlusionClass": "tall",
+      "festivalLayer": "mid-autumn",
+      "castShadow": true
+    },
+    {
+      "id": "midautumn_mooncake_table",
+      "texture": "props/midautumn_mooncake_table",
+      "pivotNorm": [
+        0.5,
+        0.0808
+      ],
+      "worldHeightM": 75.448,
+      "worldWidthM": 100.0,
+      "occlusionClass": "tall",
+      "festivalLayer": "mid-autumn",
+      "castShadow": true
+    }
+  ],
+  "placements": [
+    {
+      "prop": "gnarled_pine_tree",
+      "x": 388.0,
+      "z": 693.0,
+      "scale": 4.6,
+      "rotateDeg": 0.0,
+      "flipX": false,
+      "layer": "neutral",
+      "shadowRx": 92.0,
+      "shadowRy": 26.0,
+      "shadowDx": -6.0,
+      "shadowDy": 4.0,
+      "shadowOpacity": 0.24
+    },
+    {
+      "prop": "bamboo_rock_cluster",
+      "x": 665.0,
+      "z": 673.0,
+      "scale": 2.35,
+      "rotateDeg": 0.0,
+      "flipX": false,
+      "layer": "neutral",
+      "shadowRx": 82.0,
+      "shadowRy": 22.0,
+      "shadowDx": 0.0,
+      "shadowDy": 4.0,
+      "shadowOpacity": 0.22
+    },
+    {
+      "prop": "octagonal_pavilion",
+      "x": 518.0,
+      "z": 662.0,
+      "scale": 1.92,
+      "rotateDeg": 0.0,
+      "flipX": false,
+      "layer": "neutral",
+      "shadowRx": 60.0,
+      "shadowRy": 20.0,
+      "shadowDx": 3.0,
+      "shadowDy": 4.0,
+      "shadowOpacity": 0.26
+    },
+    {
+      "prop": "daoist_main_hall",
+      "x": 1214.0,
+      "z": 649.0,
+      "scale": 5.72,
+      "rotateDeg": 0.0,
+      "flipX": false,
+      "layer": "neutral",
+      "shadowRx": 240.0,
+      "shadowRy": 42.0,
+      "shadowDx": 6.0,
+      "shadowDy": 8.0,
+      "shadowOpacity": 0.27
+    },
+    {
+      "prop": "bamboo_rock_cluster",
+      "x": 198.0,
+      "z": 567.0,
+      "scale": 2.05,
+      "rotateDeg": 0.0,
+      "flipX": true,
+      "layer": "neutral",
+      "shadowRx": 70.0,
+      "shadowRy": 20.0,
+      "shadowDx": 0.0,
+      "shadowDy": 4.0,
+      "shadowOpacity": 0.22
+    },
+    {
+      "prop": "stone_arch_bridge",
+      "x": 408.0,
+      "z": 483.0,
+      "scale": 2.74,
+      "rotateDeg": 4.0,
+      "flipX": false,
+      "layer": "neutral",
+      "shadowRx": 88.0,
+      "shadowRy": 22.0,
+      "shadowDx": 4.0,
+      "shadowDy": 14.0,
+      "shadowOpacity": 0.24
+    },
+    {
+      "prop": "jade_archway_gate",
+      "x": 512.0,
+      "z": 173.0,
+      "scale": 3.02,
+      "rotateDeg": 0.0,
+      "flipX": false,
+      "layer": "neutral",
+      "shadowRx": 46.0,
+      "shadowRy": 17.0,
+      "shadowDx": 2.0,
+      "shadowDy": 6.0,
+      "shadowOpacity": 0.26
+    },
+    {
+      "prop": "spring_kumquat_bonsai",
+      "x": 1012.0,
+      "z": 529.0,
+      "scale": 0.74,
+      "rotateDeg": 0.0,
+      "flipX": false,
+      "layer": "spring",
+      "shadowRx": 24.0,
+      "shadowRy": 9.0,
+      "shadowDx": 2.0,
+      "shadowDy": 2.0,
+      "shadowOpacity": 0.26
+    },
+    {
+      "prop": "spring_kumquat_bonsai",
+      "x": 1268.0,
+      "z": 505.0,
+      "scale": 0.74,
+      "rotateDeg": 0.0,
+      "flipX": true,
+      "layer": "spring",
+      "shadowRx": 24.0,
+      "shadowRy": 9.0,
+      "shadowDx": 2.0,
+      "shadowDy": 2.0,
+      "shadowOpacity": 0.26
+    },
+    {
+      "prop": "spring_fortune_screen",
+      "x": 846.0,
+      "z": 495.0,
+      "scale": 1.14,
+      "rotateDeg": 0.0,
+      "flipX": false,
+      "layer": "spring",
+      "shadowRx": 45.0,
+      "shadowRy": 13.0,
+      "shadowDx": 3.0,
+      "shadowDy": 3.0,
+      "shadowOpacity": 0.28
+    },
+    {
+      "prop": "spring_lantern_post",
+      "x": 1208.0,
+      "z": 435.0,
+      "scale": 0.78,
+      "rotateDeg": 0.0,
+      "flipX": false,
+      "layer": "spring",
+      "shadowRx": 20.0,
+      "shadowRy": 8.0,
+      "shadowDx": 2.0,
+      "shadowDy": 2.0,
+      "shadowOpacity": 0.26
+    },
+    {
+      "prop": "spring_lantern_post",
+      "x": 765.0,
+      "z": 379.0,
+      "scale": 0.8,
+      "rotateDeg": 0.0,
+      "flipX": false,
+      "layer": "spring",
+      "shadowRx": 20.0,
+      "shadowRy": 8.0,
+      "shadowDx": 2.0,
+      "shadowDy": 2.0,
+      "shadowOpacity": 0.26
+    },
+    {
+      "prop": "spring_peony_planter",
+      "x": 1088.0,
+      "z": 347.0,
+      "scale": 0.78,
+      "rotateDeg": 0.0,
+      "flipX": false,
+      "layer": "spring",
+      "shadowRx": 26.0,
+      "shadowRy": 10.0,
+      "shadowDx": 2.0,
+      "shadowDy": 2.0,
+      "shadowOpacity": 0.26
+    },
+    {
+      "prop": "spring_peony_planter",
+      "x": 412.0,
+      "z": 119.0,
+      "scale": 0.7,
+      "rotateDeg": 0.0,
+      "flipX": false,
+      "layer": "spring",
+      "shadowRx": 23.0,
+      "shadowRy": 9.0,
+      "shadowDx": 2.0,
+      "shadowDy": 2.0,
+      "shadowOpacity": 0.26
+    },
+    {
+      "prop": "spring_peony_planter",
+      "x": 616.0,
+      "z": 95.0,
+      "scale": 0.7,
+      "rotateDeg": 0.0,
+      "flipX": true,
+      "layer": "spring",
+      "shadowRx": 23.0,
+      "shadowRy": 9.0,
+      "shadowDx": 2.0,
+      "shadowDy": 2.0,
+      "shadowOpacity": 0.26
+    },
+    {
+      "prop": "midautumn_osmanthus_bonsai",
+      "x": 1012.0,
+      "z": 529.0,
+      "scale": 0.76,
+      "rotateDeg": 0.0,
+      "flipX": false,
+      "layer": "mid-autumn",
+      "shadowRx": 24.0,
+      "shadowRy": 9.0,
+      "shadowDx": 2.0,
+      "shadowDy": 2.0,
+      "shadowOpacity": 0.26
+    },
+    {
+      "prop": "midautumn_osmanthus_bonsai",
+      "x": 1268.0,
+      "z": 505.0,
+      "scale": 0.76,
+      "rotateDeg": 0.0,
+      "flipX": true,
+      "layer": "mid-autumn",
+      "shadowRx": 24.0,
+      "shadowRy": 9.0,
+      "shadowDx": 2.0,
+      "shadowDy": 2.0,
+      "shadowOpacity": 0.26
+    },
+    {
+      "prop": "midautumn_jade_rabbit",
+      "x": 846.0,
+      "z": 495.0,
+      "scale": 0.78,
+      "rotateDeg": 0.0,
+      "flipX": false,
+      "layer": "mid-autumn",
+      "shadowRx": 26.0,
+      "shadowRy": 10.0,
+      "shadowDx": 2.0,
+      "shadowDy": 3.0,
+      "shadowOpacity": 0.26
+    },
+    {
+      "prop": "midautumn_lotus_lantern",
+      "x": 1208.0,
+      "z": 435.0,
+      "scale": 0.56,
+      "rotateDeg": 0.0,
+      "flipX": false,
+      "layer": "mid-autumn",
+      "shadowRx": 18.0,
+      "shadowRy": 8.0,
+      "shadowDx": 2.0,
+      "shadowDy": 2.0,
+      "shadowOpacity": 0.26
+    },
+    {
+      "prop": "midautumn_lotus_lantern",
+      "x": 765.0,
+      "z": 379.0,
+      "scale": 0.58,
+      "rotateDeg": 0.0,
+      "flipX": false,
+      "layer": "mid-autumn",
+      "shadowRx": 18.0,
+      "shadowRy": 8.0,
+      "shadowDx": 2.0,
+      "shadowDy": 2.0,
+      "shadowOpacity": 0.26
+    },
+    {
+      "prop": "midautumn_mooncake_table",
+      "x": 1110.0,
+      "z": 361.0,
+      "scale": 1.34,
+      "rotateDeg": 0.0,
+      "flipX": false,
+      "layer": "mid-autumn",
+      "shadowRx": 56.0,
+      "shadowRy": 18.0,
+      "shadowDx": 3.0,
+      "shadowDy": 4.0,
+      "shadowOpacity": 0.26
+    },
+    {
+      "prop": "midautumn_osmanthus_bonsai",
+      "x": 412.0,
+      "z": 119.0,
+      "scale": 0.7,
+      "rotateDeg": 0.0,
+      "flipX": false,
+      "layer": "mid-autumn",
+      "shadowRx": 23.0,
+      "shadowRy": 9.0,
+      "shadowDx": 2.0,
+      "shadowDy": 2.0,
+      "shadowOpacity": 0.26
+    },
+    {
+      "prop": "midautumn_osmanthus_bonsai",
+      "x": 616.0,
+      "z": 95.0,
+      "scale": 0.7,
+      "rotateDeg": 0.0,
+      "flipX": true,
+      "layer": "mid-autumn",
+      "shadowRx": 23.0,
+      "shadowRy": 9.0,
+      "shadowDx": 2.0,
+      "shadowDy": 2.0,
+      "shadowOpacity": 0.26
+    }
+  ]
+}

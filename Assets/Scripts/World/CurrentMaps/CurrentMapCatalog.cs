@@ -139,6 +139,7 @@ namespace MmorpgClient.World.CurrentMaps
                     if (manifest.worldRect.width > 0f && manifest.columns > 0 && manifest.tilePixels > 0)
                         loaded.SetPixelsPerWorldUnit((float)((double)manifest.columns * manifest.tilePixels / manifest.worldRect.width));
                 }
+                CurrentMapModularScene.TryApplyNavigationOverride(Key, loaded);
                 if (!loaded.IsWalkable(loaded.Spawn))
                     throw new InvalidOperationException($"Current map spawn is not walkable: {Key} {loaded.Spawn}");
                 _data = loaded;
@@ -168,24 +169,38 @@ namespace MmorpgClient.World.CurrentMaps
         [Serializable]
         private sealed class PixelSize { public int width; public int height; }
 
-        private readonly byte[] _walkMask;
-        public Rect WorldRect { get; }
-        public Rect EffectiveWorldRect { get; }
-        public float CellSize { get; }
-        public int Columns { get; }
-        public int Rows { get; }
+        private byte[] _walkMask;
+        public Rect WorldRect { get; private set; }
+        public Rect EffectiveWorldRect { get; private set; }
+        public float CellSize { get; private set; }
+        public int Columns { get; private set; }
+        public int Rows { get; private set; }
         public int LayoutWidth { get; }
         public int LayoutHeight { get; }
         public int SchemaVersion { get; }
         public string Revision { get; }
         public string Appearance { get; }
         public string LayoutSha256 { get; }
-        public Vector3 Spawn { get; }
+        public Vector3 Spawn { get; private set; }
         public float PixelsPerWorldUnit { get; private set; }
 
         internal void SetPixelsPerWorldUnit(float value)
         {
             if (Finite(value) && value > 0f) PixelsPerWorldUnit = value;
+        }
+
+        internal void ApplyModularNavigationOverride(Rect worldRect, Rect effectiveRect, Vector3 spawn,
+            float cellSize, int columns, int rows, byte[] walkMask, float pixelsPerWorldUnit)
+        {
+            WorldRect = worldRect;
+            EffectiveWorldRect = effectiveRect;
+            Spawn = spawn;
+            CellSize = cellSize;
+            Columns = columns;
+            Rows = rows;
+            _walkMask = walkMask;
+            if (Finite(pixelsPerWorldUnit) && pixelsPerWorldUnit > 0f)
+                PixelsPerWorldUnit = pixelsPerWorldUnit;
         }
 
         private CurrentMapData(Source source, byte[] walkMask)

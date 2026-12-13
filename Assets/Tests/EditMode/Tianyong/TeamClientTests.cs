@@ -1189,6 +1189,39 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
             }, null, DurableRequestFileStore.MatchRequestMaxAge, () => utcNowMs);
         }
 
+        [Test]
+        public void UnknownStartPastTheRetentionStopsBeingQueriedWhenTheServerHasNoAnswer()
+        {
+            long utcNowMs = 1_800_000_000_000;
+            WithTemporaryMatchRecovery("team-start-retention-query-", store =>
+            {
+                Loaded();
+                Assert.That(_client.StartMatch(7), Is.True);
+                string requestId = LastRequest<StartTeamMatchRequest>().RequestId;
+                _net.Fail("rpc timeout");
+                _net.Identity = new object();
+                _client.ObserveConnection();
+                _now += 4;
+                _client.DrainQueued(false);
+                Assert.That(LastRequest<GetMyTeamRequest>().MatchRequestId, Is.EqualTo(requestId));
+                // 保留期内服务端答不出:隔一会儿接着问。
+                _net.Reply(new TeamResponse { Team = LeaderView(2) });
+                _now += TeamClient.ReadRetryDelaySeconds + 1;
+                _client.DrainQueued(false);
+                Assert.That(LastRequest<GetMyTeamRequest>().MatchRequestId, Is.EqualTo(requestId));
+
+                // 本机时间走过保留期,服务端的收据可能早已清掉:再没有答复就放下原件,不再反复问。
+                utcNowMs += (long)DurableRequestFileStore.MatchRequestMaxAge.TotalMilliseconds + 1;
+                _net.Reply(new TeamResponse { Team = LeaderView(3) });
+                Assert.That(_client.Status, Is.Empty, "收掉「尚未确认」的提示");
+                int calls = _net.Calls.Count;
+                _now += TeamClient.ReadRetryDelaySeconds + 1;
+                _client.DrainQueued(false);
+                for (int i = calls; i < _net.Calls.Count; i++)
+                    Assert.That(_net.Calls[i].Id, Is.Not.EqualTo(MessageIds.GetMyTeam));
+            }, null, DurableRequestFileStore.MatchRequestMaxAge, () => utcNowMs);
+        }
+
         // 恢复记录写在系统临时目录下的独立子目录,用完删除;删除前核对路径,不碰临时目录以外的文件。
         private void WithTemporaryMatchRecovery(string prefix, Action<DurableRequestFileStore> body, Func<ulong> ownerRevision = null,
             TimeSpan? maxAge = null, Func<long> utcNowMs = null)

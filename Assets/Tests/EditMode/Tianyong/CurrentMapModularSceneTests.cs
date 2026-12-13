@@ -7,10 +7,13 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
 {
     using Object = UnityEngine.Object;
     using Transform = UnityEngine.Transform;
+    using Vector3 = UnityEngine.Vector3;
 
     public sealed class CurrentMapModularSceneTests
     {
         [TestCase("yunyin-estate", 20)]
+        [TestCase("qinglan-town", 40)]
+        [TestCase("canglan-harbor", 40)]
         public void ModularMapAttachesSharedTerrainSortedPropsAndSwapsFestivals(string mapKey, int minProps)
         {
             var definition = CurrentMapCatalog.Find(mapKey)?.ForAppearance("spring");
@@ -68,7 +71,7 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
                     if (child.name.Contains("spring_") && springProp == null) springProp = child;
                     if (child.name.Contains("midautumn_") && midAutumnProp == null) midAutumnProp = child;
                     if ((child.name.Contains("bridge") || child.name.Contains("pier")) && lowProp == null) lowProp = child;
-                    else if (!child.name.Contains("bridge") && !child.name.Contains("pier") && !child.name.Contains("decal_") && tallProp == null) tallProp = child;
+                    else if (!child.name.Contains("bridge") && !child.name.Contains("pier") && !child.name.Contains("platform") && !child.name.Contains("stairs") && !child.name.Contains("decal_") && tallProp == null) tallProp = child;
                 }
 
                 Assert.That(tallProp, Is.Not.Null);
@@ -103,6 +106,40 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
                 map?.Dispose();
                 Object.DestroyImmediate(parent);
             }
+        }
+
+        [Test]
+        public void YunyinEstateMeets8xClarityAnd80PercentWalkableAreaTarget()
+        {
+            var spring = CurrentMapCatalog.Find("yunyin-estate")?.ForAppearance("spring");
+            var midAutumn = CurrentMapCatalog.Find("yunyin-estate")?.ForAppearance("mid-autumn");
+            Assert.That(spring, Is.Not.Null);
+            Assert.That(midAutumn, Is.Not.Null);
+            Assert.That(spring.SharesNavigationWith(midAutumn), Is.True, "双节必须共用同一份 320x200 导航网格");
+
+            Assert.That(spring.WorldRect.width, Is.GreaterThanOrEqualTo(320f));
+            Assert.That(spring.WorldRect.height, Is.GreaterThanOrEqualTo(200f));
+            Assert.That(spring.PixelsPerWorldUnit, Is.GreaterThanOrEqualTo(128f));
+            Assert.That(TianyongCameraController.ResolveMapMinimumZoom(spring.SceneConfigId, spring.PixelsPerWorldUnit),
+                Is.EqualTo(8f), "128 PPU 模块化场景必须解锁 8m 近景推镜");
+
+            int walkable = 0, total = 0;
+            for (int z = 0; z < 208; z += 2)
+            {
+                for (int x = 0; x < 320; x += 2)
+                {
+                    total++;
+                    if (spring.IsWalkable(new Vector3(x + 0.5f, 0f, z + 0.5f))) walkable++;
+                }
+            }
+            float ratio = (float)walkable / total;
+            Assert.That(ratio, Is.GreaterThanOrEqualTo(0.80f), $"云隐仙府可跑面积占比 {ratio:P1} 未达 80%");
+            Assert.That(spring.IsWalkable(spring.Spawn), Is.True);
+            Assert.That(spring.IsWalkable(new Vector3(218f, 0f, 146f)), Is.True, "高台礼仪大台阶必须可通行");
+            Assert.That(spring.IsWalkable(new Vector3(112f, 0f, 166f)), Is.True, "汉白玉石拱桥必须可通行");
+            Assert.That(spring.IsWalkable(new Vector3(68f, 0f, 39f)), Is.True, "西南牌楼山门门洞必须可通行");
+            Assert.That(spring.IsWalkable(new Vector3(248f, 0f, 44f)), Is.True, "东南演武高台必须可通行");
+            Assert.That(spring.IsWalkable(new Vector3(30f, 0f, 108f)), Is.False, "翡翠荷花水湾深水必须阻挡");
         }
     }
 }
