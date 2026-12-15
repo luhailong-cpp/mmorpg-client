@@ -8,45 +8,94 @@ using UnityEngine.Rendering;
 namespace MmorpgClient.World.CurrentMaps
 {
     using Object = UnityEngine.Object;
+    using Transform = UnityEngine.Transform;
     using Vector3 = UnityEngine.Vector3;
 
     /// <summary>
-    /// 独立离线对比预览：默认展示「方案 1 · 云隐仙府 16K 原生重画整图 (16384×9216 · 40×2048px)」，
-    /// 并支持原地 0ms 切换至「方案 2 · HD-2D v2 有机手绘底盘 + 14 透明分层物件 (春节 / 中秋)」。
-    /// 直接读取原版云隐仙府 source/walkmask，不受 ModularMaps 目录并发改动影响，无需连接服务器。
+    /// 全游离线地图【原版 vs 方案2】实机对比与筛选标注预览器：
+    /// 自动扫描 CurrentMapCatalog 中已在 ShowcasePreview/Plan2* 落盘的所有地图，
+    /// 支持同位置/同视距 0ms 秒切【原版】【方案2·2K/4K/8K/16K 春节/中秋】，并在画面顶部居中醒目标注
+    /// 当前方案标签与磁盘路径（不污染正式贴图像素），方便用户试完直接筛选与删除。
     /// </summary>
     [DisallowMultipleComponent]
     public sealed class YunyinComparisonPreview : MonoBehaviour
     {
         public enum PreviewMode
         {
-            Plan1_16K = 0,
-            Plan2_Hd2dSpring = 1,
-            Plan2_Hd2dMidAutumn = 2,
+            Original = 0,
+            Plan2_Hd2dSpring = 2,
+            Plan2_Hd2dMidAutumn = 3,
+            Plan2_4KSpring = 4,
+            Plan2_4KMidAutumn = 5,
+            Plan2_8KSpring = 6,
+            Plan2_8KMidAutumn = 7,
+            Plan2_16KSpring = 8,
+            Plan2_16KMidAutumn = 9,
         }
 
-        private const string FallbackResourceRoot =
+        private const string LegacyYunyinRoot =
             "World/QdaoMaps20261102/yunyin-estate/yunyin-estate-20261128-v001/spring/d18e9e1be0694d14a204be227180971d5f9b20c99c6a5ac56bab45967fb6c518/";
-        private const string Plan1TilePrefix = "World/ShowcasePreview/Plan1_16K/tiles/";
-        private const string Plan2Prefix = "World/ShowcasePreview/Plan2_HD2D/";
-
-        private const int Plan1Cols = 8;
-        private const int Plan1Rows = 5;
-        private const float Plan1TilePixels = 2048f;
-        private const float Plan1MasterHeight = 9216f;
+        private const string Plan2RootPrefix = "World/ShowcasePreview/Plan2/";
+        private const string Plan2_4KRootPrefix = "World/ShowcasePreview/Plan2_4K/";
+        private const string Plan2_8KRootPrefix = "World/ShowcasePreview/Plan2_8K/";
+        private const string Plan2_8KWebglRootPrefix = "World/ShowcasePreview/Plan2_8K_WebGL/";
+        private const string Plan2_16KRootPrefix = "World/ShowcasePreview/Plan2_16K/";
+        private const string LegacyYunyinPlan2Prefix = "World/ShowcasePreview/Plan2_HD2D/";
 
         private const float GroundHeightY = -0.044f;
         private const float ShadowHeightY = -0.041f;
         private const float LowPropHeightY = -0.026f;
         private const float PropHeightY = 0.0f;
 
-        [SerializeField] private PreviewMode initialMode = PreviewMode.Plan1_16K;
+        [SerializeField] private PreviewMode initialMode = PreviewMode.Plan2_16KSpring;
         [SerializeField] private string characterId = QdaoCharacterCatalog.DefaultId;
         [SerializeField] private bool showHud = true;
+
+        private sealed class CandidateMap
+        {
+            public string Key;
+            public uint SceneId;
+            public string Name;
+            public string SourcePath;
+            public string MaskPath;
+            public string OriginalLayoutPath;
+            public string AssetKey;
+            public uint AssetSceneId;
+            public bool HasPlan2;
+            public string Plan2Prefix;
+            public bool HasPlan2_4K;
+            public string Plan2_4KPrefix;
+            public float Plan2_4KWorldScale;
+            public bool HasPlan2_8K;
+            public string Plan2_8KPrefix;
+            public float Plan2_8KWorldScale;
+            public bool HasPlan2_16K;
+            public string Plan2_16KPrefix;
+            public float Plan2_16KWorldScale;
+        }
+
+        private sealed class StreamingTileSlot
+        {
+            public Transform Parent;
+            public string MaterialPrefix;
+            public string Id;
+            public string RootPrefix;
+            public string MapPrefix;
+            public string RelTexture;
+            public Rect WorldBounds;
+            public GameObject Quad;
+            public Material Mat;
+            public Texture2D Tex;
+        }
 
         [Serializable]
         private sealed class Hd2dSceneDoc
         {
+            public string planTag;
+            public string displayName;
+            public string name;
+            public string sourceDir;
+            public float worldScaleFactor;
             public RectDoc worldRect;
             public TerrainDoc terrain;
             public PropSpecDoc[] props;
@@ -57,7 +106,26 @@ namespace MmorpgClient.World.CurrentMaps
         private sealed class RectDoc { public float x, y, width, height; }
 
         [Serializable]
-        private sealed class TerrainDoc { public string plate; }
+        private sealed class TerrainDoc
+        {
+            public string plate;
+            public bool tiled;
+            public bool streaming;
+            public int masterWidth;
+            public int masterHeight;
+            public TerrainTileDoc[] tiles;
+        }
+
+        [Serializable]
+        private sealed class TerrainTileDoc
+        {
+            public string id;
+            public string texture;
+            public int x;
+            public int y;
+            public int width;
+            public int height;
+        }
 
         [Serializable]
         private sealed class PropSpecDoc
@@ -94,47 +162,65 @@ namespace MmorpgClient.World.CurrentMaps
         private TianyongPlayerController _playerController;
         private TMP_Text _playerLabel;
 
-        private GameObject _plan1Root;
+        private readonly List<CandidateMap> _maps = new();
+        private int _currentMapIndex;
+        private CandidateMap _currentMap;
+        private CurrentMapData _currentMapData;
+
+        private GameObject _mapContainer;
+        private BoxCollider _groundCollider;
+        private GameObject _originalRoot;
         private GameObject _plan2Root;
+        private GameObject _plan2_4kRoot;
+        private GameObject _plan2_8kRoot;
+        private GameObject _plan2_16kRoot;
         private readonly List<GameObject> _plan2SpringObjects = new();
         private readonly List<GameObject> _plan2MidAutumnObjects = new();
+        private readonly List<GameObject> _plan2_4kSpringObjects = new();
+        private readonly List<GameObject> _plan2_4kMidAutumnObjects = new();
+        private readonly List<GameObject> _plan2_8kSpringObjects = new();
+        private readonly List<GameObject> _plan2_8kMidAutumnObjects = new();
+        private readonly List<GameObject> _plan2_16kSpringObjects = new();
+        private readonly List<GameObject> _plan2_16kMidAutumnObjects = new();
+        private readonly List<StreamingTileSlot> _plan2_16kTiles = new();
+        private int _plan2_16kActiveTiles;
         private readonly List<Material> _ownedMaterials = new();
         private readonly List<Sprite> _ownedSprites = new();
         private Texture2D _shadowTex;
         private Sprite _shadowSprite;
 
-        private PreviewMode _activeMode = PreviewMode.Plan1_16K;
-        private int _plan1LoadedTiles;
+        private PreviewMode _activeMode = PreviewMode.Plan2_16KSpring;
+        private float _activeWorldScale = 1f;
+        private bool _force1xDensity;
         private int _plan2SpawnedProps;
+        private string _plan2DisplayLabel = string.Empty;
+        private Vector2Int _plan2PlateSize;
+        private int _plan2_4kSpawnedProps;
+        private string _plan2_4kDisplayLabel = string.Empty;
+        private Vector2Int _plan2_4kPlateSize;
+        private int _plan2_8kSpawnedProps;
+        private string _plan2_8kDisplayLabel = string.Empty;
+        private Vector2Int _plan2_8kPlateSize;
+        private int _plan2_16kSpawnedProps;
+        private string _plan2_16kDisplayLabel = string.Empty;
+        private Vector2Int _plan2_16kPlateSize;
         private string _errorMessage = string.Empty;
+
+        private GUIStyle _bannerStyle;
+        private GUIStyle _subStyle;
 
         private void Start()
         {
             try
             {
                 ResolveSceneRig();
-                var mapData = LoadOriginalYunyinData();
-                var navigation = new TianyongNavigationGrid(
-                    mapData.CellSize,
-                    mapData.IsWalkable,
-                    mapData.WorldRect,
-                    mapData.EffectiveWorldRect);
+                DiscoverMaps();
+                if (_maps.Count == 0)
+                    throw new InvalidOperationException("未在 ShowcasePreview/Plan2* 发现任何可对比地图。");
 
-                BuildGroundCollider(mapData.WorldRect);
-                _plan1Root = BuildPlan1_16K(mapData.EffectiveWorldRect);
-                _plan2Root = BuildPlan2_Hd2d(mapData.WorldRect, mapData.EffectiveWorldRect);
-
-                SpawnPlayer(navigation, mapData.Spawn);
-
-                _cameraController = new TianyongCameraController(_worldCamera, 8f, 55f, 22f);
-                _cameraController.SetTheme(TianyongTheme.City, true);
-                _cameraController.SetMapMinimumZoom(8f);
-                _cameraController.SetWorldBounds(mapData.EffectiveWorldRect);
-                _cameraController.SetTarget(_playerController.transform);
-                TianyongLighting.Apply(TianyongTheme.City, _directionalLight);
-
-                SetMode(initialMode);
-                Debug.Log($"[YunyinComparisonPreview] Ready mode={_activeMode} plan1Tiles={_plan1LoadedTiles}/40 plan2Props={_plan2SpawnedProps}");
+                int startIdx = _maps.FindIndex(m => string.Equals(m.Key, "yunyin-estate", StringComparison.Ordinal));
+                if (startIdx < 0) startIdx = 0;
+                LoadMapAt(startIdx, initialMode);
             }
             catch (Exception error)
             {
@@ -146,25 +232,304 @@ namespace MmorpgClient.World.CurrentMaps
         private void Update()
         {
             if (_playerController == null || GameplayInputGate.IsKeyboardBlocked) return;
-            if (Input.GetKeyDown(KeyCode.Alpha1)) SetMode(PreviewMode.Plan1_16K);
-            else if (Input.GetKeyDown(KeyCode.Alpha2)) SetMode(PreviewMode.Plan2_Hd2dSpring);
-            else if (Input.GetKeyDown(KeyCode.Alpha3)) SetMode(PreviewMode.Plan2_Hd2dMidAutumn);
+            if (Input.GetKeyDown(KeyCode.Alpha0)) SetMode(PreviewMode.Original);
+            else if (Input.GetKeyDown(KeyCode.Alpha2) && _currentMap?.HasPlan2 == true) SetMode(PreviewMode.Plan2_Hd2dSpring);
+            else if (Input.GetKeyDown(KeyCode.Alpha3) && _currentMap?.HasPlan2 == true) SetMode(PreviewMode.Plan2_Hd2dMidAutumn);
+            else if (Input.GetKeyDown(KeyCode.Alpha4) && _currentMap?.HasPlan2_4K == true) SetMode(PreviewMode.Plan2_4KSpring);
+            else if (Input.GetKeyDown(KeyCode.Alpha5) && _currentMap?.HasPlan2_4K == true) SetMode(PreviewMode.Plan2_4KMidAutumn);
+            else if (Input.GetKeyDown(KeyCode.Alpha6) && _currentMap?.HasPlan2_8K == true) SetMode(PreviewMode.Plan2_8KSpring);
+            else if (Input.GetKeyDown(KeyCode.Alpha7) && _currentMap?.HasPlan2_8K == true) SetMode(PreviewMode.Plan2_8KMidAutumn);
+            else if (Input.GetKeyDown(KeyCode.Alpha8) && _currentMap?.HasPlan2_16K == true) SetMode(PreviewMode.Plan2_16KSpring);
+            else if (Input.GetKeyDown(KeyCode.Alpha9) && _currentMap?.HasPlan2_16K == true) SetMode(PreviewMode.Plan2_16KMidAutumn);
+            else if (Input.GetKeyDown(KeyCode.T)) ToggleForce1xDensity();
+            else if (Input.GetKeyDown(KeyCode.LeftBracket) && _maps.Count > 1)
+                LoadMapAt((_currentMapIndex - 1 + _maps.Count) % _maps.Count, _activeMode);
+            else if (Input.GetKeyDown(KeyCode.RightBracket) && _maps.Count > 1)
+                LoadMapAt((_currentMapIndex + 1) % _maps.Count, _activeMode);
             else if (Input.GetKeyDown(KeyCode.F5)) CycleCharacter();
         }
 
         private void LateUpdate()
         {
             _cameraController?.Tick(Time.deltaTime, !GameplayInputGate.IsPointerBlocked);
+            UpdateStreamingTiles();
+        }
+
+        private void DiscoverMaps()
+        {
+            _maps.Clear();
+            foreach (var def in CurrentMapCatalog.All)
+            {
+                var cand = TryBuildCandidate(def);
+                if (cand != null && (cand.HasPlan2 || cand.HasPlan2_4K || cand.HasPlan2_8K || cand.HasPlan2_16K))
+                    _maps.Add(cand);
+            }
+
+            if (_maps.Count == 0)
+            {
+                _maps.Add(new CandidateMap
+                {
+                    Key = "yunyin-estate",
+                    SceneId = 15u,
+                    Name = "云隐仙府",
+                    AssetKey = "yunyin-estate",
+                    AssetSceneId = 15u,
+                    SourcePath = LegacyYunyinRoot + "source",
+                    MaskPath = LegacyYunyinRoot + "walkmask",
+                    OriginalLayoutPath = LegacyYunyinRoot + "layout",
+                    HasPlan2 = true,
+                    Plan2Prefix = LegacyYunyinPlan2Prefix,
+                });
+            }
+        }
+
+        private static CandidateMap TryBuildCandidate(CurrentMapDefinition def)
+        {
+            if (def == null || string.IsNullOrEmpty(def.Key)) return null;
+            string key = def.Key;
+
+            bool hasPlan2 = false;
+            string p2Prefix = null;
+            if (Resources.Load<TextAsset>(Plan2RootPrefix + key + "/scene") != null)
+            {
+                hasPlan2 = true;
+                p2Prefix = Plan2RootPrefix + key + "/";
+            }
+            else if (string.Equals(key, "yunyin-estate", StringComparison.Ordinal) &&
+                     Resources.Load<TextAsset>(LegacyYunyinPlan2Prefix + "scene") != null)
+            {
+                hasPlan2 = true;
+                p2Prefix = LegacyYunyinPlan2Prefix;
+            }
+
+            bool hasPlan2_4K = false;
+            string p2_4kPrefix = null;
+            float p2_4kWorldScale = 2f;
+            var p2_4kJson = Resources.Load<TextAsset>(Plan2_4KRootPrefix + key + "/scene");
+            if (p2_4kJson != null)
+            {
+                hasPlan2_4K = true;
+                p2_4kPrefix = Plan2_4KRootPrefix + key + "/";
+                try
+                {
+                    var doc4k = JsonUtility.FromJson<Hd2dSceneDoc>(p2_4kJson.text);
+                    if (doc4k != null && doc4k.worldScaleFactor > 0.01f)
+                        p2_4kWorldScale = doc4k.worldScaleFactor;
+                }
+                catch { /* keep default 2x */ }
+            }
+
+            bool hasPlan2_8K = false;
+            string p2_8kPrefix = null;
+            float p2_8kWorldScale = 4f;
+            var p2_8kWebglJson = Resources.Load<TextAsset>(Plan2_8KWebglRootPrefix + key + "/scene");
+            var p2_8kJson = p2_8kWebglJson ?? Resources.Load<TextAsset>(Plan2_8KRootPrefix + key + "/scene");
+            if (p2_8kJson != null)
+            {
+                hasPlan2_8K = true;
+                p2_8kPrefix = (p2_8kWebglJson != null ? Plan2_8KWebglRootPrefix : Plan2_8KRootPrefix) + key + "/";
+                p2_8kWorldScale = p2_8kWebglJson != null ? 1f : 4f;
+                try
+                {
+                    var doc8k = JsonUtility.FromJson<Hd2dSceneDoc>(p2_8kJson.text);
+                    if (doc8k != null && doc8k.worldScaleFactor > 0.01f)
+                        p2_8kWorldScale = doc8k.worldScaleFactor;
+                }
+                catch { /* keep default scale */ }
+            }
+
+            bool hasPlan2_16K = false;
+            string p2_16kPrefix = null;
+            float p2_16kWorldScale = 1f;
+            var p2_16kJson = Resources.Load<TextAsset>(Plan2_16KRootPrefix + key + "/scene");
+            if (p2_16kJson != null)
+            {
+                hasPlan2_16K = true;
+                p2_16kPrefix = Plan2_16KRootPrefix + key + "/";
+                try
+                {
+                    var doc16k = JsonUtility.FromJson<Hd2dSceneDoc>(p2_16kJson.text);
+                    if (doc16k != null && doc16k.worldScaleFactor > 0.01f)
+                        p2_16kWorldScale = doc16k.worldScaleFactor;
+                }
+                catch { /* keep default 1x */ }
+            }
+
+            return new CandidateMap
+            {
+                Key = key,
+                SceneId = def.SceneConfigId,
+                Name = def.Name,
+                AssetKey = def.AssetKey,
+                AssetSceneId = def.AssetSceneConfigId,
+                SourcePath = def.SourcePath,
+                MaskPath = def.MaskPath,
+                OriginalLayoutPath = def.TexturePath,
+                HasPlan2 = hasPlan2,
+                Plan2Prefix = p2Prefix,
+                HasPlan2_4K = hasPlan2_4K,
+                Plan2_4KPrefix = p2_4kPrefix,
+                Plan2_4KWorldScale = p2_4kWorldScale,
+                HasPlan2_8K = hasPlan2_8K,
+                Plan2_8KPrefix = p2_8kPrefix,
+                Plan2_8KWorldScale = p2_8kWorldScale,
+                HasPlan2_16K = hasPlan2_16K,
+                Plan2_16KPrefix = p2_16kPrefix,
+                Plan2_16KWorldScale = p2_16kWorldScale,
+            };
+        }
+
+        private static Rect ScaleRect(Rect rect, float scale)
+            => Mathf.Approximately(scale, 1f)
+                ? rect
+                : new Rect(rect.x * scale, rect.y * scale, rect.width * scale, rect.height * scale);
+
+        private static bool IsPlan2_4KMode(PreviewMode mode)
+            => mode == PreviewMode.Plan2_4KSpring || mode == PreviewMode.Plan2_4KMidAutumn;
+
+        private static bool IsPlan2_8KMode(PreviewMode mode)
+            => mode == PreviewMode.Plan2_8KSpring || mode == PreviewMode.Plan2_8KMidAutumn;
+
+        private static bool IsPlan2_16KMode(PreviewMode mode)
+            => mode == PreviewMode.Plan2_16KSpring || mode == PreviewMode.Plan2_16KMidAutumn;
+
+        private float ResolveWorldScale(CandidateMap map, PreviewMode mode)
+        {
+            if (_force1xDensity) return 1f;
+            if (IsPlan2_16KMode(mode) && map != null && map.Plan2_16KWorldScale > 0.01f) return map.Plan2_16KWorldScale;
+            if (IsPlan2_8KMode(mode) && map != null && map.Plan2_8KWorldScale > 0.01f) return map.Plan2_8KWorldScale;
+            if (IsPlan2_4KMode(mode) && map != null && map.Plan2_4KWorldScale > 0.01f) return map.Plan2_4KWorldScale;
+            return 1f;
+        }
+
+        private void ToggleForce1xDensity()
+        {
+            _force1xDensity = !_force1xDensity;
+            // 重建受尺寸倍率影响的 4K/8K 图层，让旧大尺寸版也能即时按 1× 高密度预览对比
+            if (_plan2_4kRoot != null) { DestroyOwned(_plan2_4kRoot); _plan2_4kRoot = null; _plan2_4kSpringObjects.Clear(); _plan2_4kMidAutumnObjects.Clear(); }
+            if (_plan2_8kRoot != null) { DestroyOwned(_plan2_8kRoot); _plan2_8kRoot = null; _plan2_8kSpringObjects.Clear(); _plan2_8kMidAutumnObjects.Clear(); }
+            SetMode(_activeMode);
+        }
+
+        private void ApplyWorldScaleBinding(float worldScale, Vector3? desiredFeet)
+        {
+            _activeWorldScale = worldScale;
+            var scaledWorld = ScaleRect(_currentMapData.WorldRect, worldScale);
+            var scaledEff = ScaleRect(_currentMapData.EffectiveWorldRect, worldScale);
+            var scaledSpawn = new Vector3(_currentMapData.Spawn.x * worldScale, _currentMapData.Spawn.y, _currentMapData.Spawn.z * worldScale);
+
+            if (_groundCollider != null)
+            {
+                _groundCollider.center = new Vector3(scaledWorld.center.x, -0.55f, scaledWorld.center.y);
+                _groundCollider.size = new Vector3(scaledWorld.width, 1f, scaledWorld.height);
+            }
+
+            float invScale = 1f / worldScale;
+            var navigation = new TianyongNavigationGrid(
+                _currentMapData.CellSize * worldScale,
+                p => _currentMapData.IsWalkable(new Vector3(p.x * invScale, p.y, p.z * invScale)),
+                scaledWorld,
+                scaledEff);
+
+            EnsurePlayer(navigation, scaledSpawn, desiredFeet ?? scaledSpawn);
+
+            if (_cameraController == null)
+                _cameraController = new TianyongCameraController(_worldCamera, 8f, 110f, 22f);
+            _cameraController.SetTheme(TianyongTheme.City, true);
+            _cameraController.SetMapMinimumZoom(8f);
+            _cameraController.SetWorldBounds(scaledEff);
+            _cameraController.SetTarget(_playerController.transform);
+            TianyongLighting.Apply(TianyongTheme.City, _directionalLight);
+        }
+
+        private void LoadMapAt(int index, PreviewMode preferredMode)
+        {
+            _errorMessage = string.Empty;
+            ReleaseMapObjects();
+
+            _currentMapIndex = index;
+            _currentMap = _maps[index];
+            _currentMapData = LoadOriginalMapData(_currentMap);
+
+            _mapContainer = new GameObject($"[CompareMap:{_currentMap.Key}]");
+            _mapContainer.transform.SetParent(transform, false);
+
+            _groundCollider = BuildGroundCollider(_mapContainer.transform, _currentMapData.WorldRect);
+            PreviewMode resolved = ResolveAvailableMode(_currentMap, preferredMode);
+            ApplyWorldScaleBinding(ResolveWorldScale(_currentMap, resolved), null);
+            SetMode(resolved);
+            Debug.Log($"[YunyinComparisonPreview] Loaded map={_currentMap.Key} ({_currentMap.Name}) mode={resolved} scale={_activeWorldScale}x hasPlan2={_currentMap.HasPlan2} hasPlan2_4K={_currentMap.HasPlan2_4K} hasPlan2_8K={_currentMap.HasPlan2_8K} hasPlan2_16K={_currentMap.HasPlan2_16K}");
+        }
+
+        private static PreviewMode ResolveAvailableMode(CandidateMap map, PreviewMode preferred)
+        {
+            if ((preferred == PreviewMode.Plan2_Hd2dSpring || preferred == PreviewMode.Plan2_Hd2dMidAutumn) && map.HasPlan2) return preferred;
+            if (IsPlan2_4KMode(preferred) && map.HasPlan2_4K) return preferred;
+            if (IsPlan2_8KMode(preferred) && map.HasPlan2_8K) return preferred;
+            if (IsPlan2_16KMode(preferred) && map.HasPlan2_16K) return preferred;
+            if (preferred == PreviewMode.Original) return preferred;
+            if (map.HasPlan2_16K) return PreviewMode.Plan2_16KSpring;
+            if (map.HasPlan2_8K) return PreviewMode.Plan2_8KSpring;
+            if (map.HasPlan2_4K) return PreviewMode.Plan2_4KSpring;
+            if (map.HasPlan2) return PreviewMode.Plan2_Hd2dSpring;
+            return PreviewMode.Original;
         }
 
         public void SetMode(PreviewMode mode)
         {
-            _activeMode = mode;
-            bool isPlan1 = mode == PreviewMode.Plan1_16K;
-            if (_plan1Root != null) _plan1Root.SetActive(isPlan1);
-            if (_plan2Root != null) _plan2Root.SetActive(!isPlan1);
+            if (_currentMap == null || _currentMapData == null || _mapContainer == null) return;
+            if ((mode == PreviewMode.Plan2_Hd2dSpring || mode == PreviewMode.Plan2_Hd2dMidAutumn) && !_currentMap.HasPlan2) return;
+            if (IsPlan2_4KMode(mode) && !_currentMap.HasPlan2_4K) return;
+            if (IsPlan2_8KMode(mode) && !_currentMap.HasPlan2_8K) return;
+            if (IsPlan2_16KMode(mode) && !_currentMap.HasPlan2_16K) return;
 
-            if (!isPlan1)
+            float targetScale = ResolveWorldScale(_currentMap, mode);
+            if (!Mathf.Approximately(targetScale, _activeWorldScale))
+            {
+                float ratio = targetScale / _activeWorldScale;
+                Vector3? mappedFeet = _playerController != null
+                    ? new Vector3(_playerController.transform.position.x * ratio, _playerController.transform.position.y, _playerController.transform.position.z * ratio)
+                    : (Vector3?)null;
+                ApplyWorldScaleBinding(targetScale, mappedFeet);
+            }
+
+            _activeMode = mode;
+
+            // 懒加载对应方案图层，切图不浪费显存
+            if (mode == PreviewMode.Original && _originalRoot == null)
+                _originalRoot = BuildOriginal(_mapContainer.transform, _currentMap, _currentMapData.WorldRect);
+            else if ((mode == PreviewMode.Plan2_Hd2dSpring || mode == PreviewMode.Plan2_Hd2dMidAutumn) && _plan2Root == null)
+                _plan2Root = BuildPlan2Layer(
+                    _mapContainer.transform, _currentMap, Plan2RootPrefix, _currentMap.Plan2Prefix,
+                    _currentMapData.WorldRect, _currentMapData.EffectiveWorldRect,
+                    _plan2SpringObjects, _plan2MidAutumnObjects,
+                    out _plan2SpawnedProps, out _plan2DisplayLabel, out _plan2PlateSize, "[Plan2_HD2D_Root]");
+            else if (IsPlan2_4KMode(mode) && _plan2_4kRoot == null)
+                _plan2_4kRoot = BuildPlan2Layer(
+                    _mapContainer.transform, _currentMap, Plan2_4KRootPrefix, _currentMap.Plan2_4KPrefix,
+                    ScaleRect(_currentMapData.WorldRect, targetScale), ScaleRect(_currentMapData.EffectiveWorldRect, targetScale),
+                    _plan2_4kSpringObjects, _plan2_4kMidAutumnObjects,
+                    out _plan2_4kSpawnedProps, out _plan2_4kDisplayLabel, out _plan2_4kPlateSize, "[Plan2_4K_Root]");
+            else if (IsPlan2_8KMode(mode) && _plan2_8kRoot == null)
+                _plan2_8kRoot = BuildPlan2Layer(
+                    _mapContainer.transform, _currentMap, Plan2_8KRootPrefix, _currentMap.Plan2_8KPrefix,
+                    ScaleRect(_currentMapData.WorldRect, targetScale), ScaleRect(_currentMapData.EffectiveWorldRect, targetScale),
+                    _plan2_8kSpringObjects, _plan2_8kMidAutumnObjects,
+                    out _plan2_8kSpawnedProps, out _plan2_8kDisplayLabel, out _plan2_8kPlateSize, "[Plan2_8K_Root]");
+            else if (IsPlan2_16KMode(mode) && _plan2_16kRoot == null)
+                _plan2_16kRoot = BuildPlan2Layer(
+                    _mapContainer.transform, _currentMap, Plan2_16KRootPrefix, _currentMap.Plan2_16KPrefix,
+                    ScaleRect(_currentMapData.WorldRect, targetScale), ScaleRect(_currentMapData.EffectiveWorldRect, targetScale),
+                    _plan2_16kSpringObjects, _plan2_16kMidAutumnObjects,
+                    out _plan2_16kSpawnedProps, out _plan2_16kDisplayLabel, out _plan2_16kPlateSize, "[Plan2_16K_Root]", _plan2_16kTiles);
+
+            if (_originalRoot != null) _originalRoot.SetActive(mode == PreviewMode.Original);
+            if (_plan2Root != null) _plan2Root.SetActive(mode == PreviewMode.Plan2_Hd2dSpring || mode == PreviewMode.Plan2_Hd2dMidAutumn);
+            if (_plan2_4kRoot != null) _plan2_4kRoot.SetActive(IsPlan2_4KMode(mode));
+            if (_plan2_8kRoot != null) _plan2_8kRoot.SetActive(IsPlan2_8KMode(mode));
+            if (_plan2_16kRoot != null) _plan2_16kRoot.SetActive(IsPlan2_16KMode(mode));
+
+            if (mode == PreviewMode.Plan2_Hd2dSpring || mode == PreviewMode.Plan2_Hd2dMidAutumn)
             {
                 bool isMidAutumn = mode == PreviewMode.Plan2_Hd2dMidAutumn;
                 for (int i = 0; i < _plan2SpringObjects.Count; i++)
@@ -172,129 +537,209 @@ namespace MmorpgClient.World.CurrentMaps
                 for (int i = 0; i < _plan2MidAutumnObjects.Count; i++)
                     if (_plan2MidAutumnObjects[i] != null) _plan2MidAutumnObjects[i].SetActive(isMidAutumn);
             }
+            else if (IsPlan2_4KMode(mode))
+            {
+                bool isMidAutumn = mode == PreviewMode.Plan2_4KMidAutumn;
+                for (int i = 0; i < _plan2_4kSpringObjects.Count; i++)
+                    if (_plan2_4kSpringObjects[i] != null) _plan2_4kSpringObjects[i].SetActive(!isMidAutumn);
+                for (int i = 0; i < _plan2_4kMidAutumnObjects.Count; i++)
+                    if (_plan2_4kMidAutumnObjects[i] != null) _plan2_4kMidAutumnObjects[i].SetActive(isMidAutumn);
+            }
+            else if (IsPlan2_8KMode(mode))
+            {
+                bool isMidAutumn = mode == PreviewMode.Plan2_8KMidAutumn;
+                for (int i = 0; i < _plan2_8kSpringObjects.Count; i++)
+                    if (_plan2_8kSpringObjects[i] != null) _plan2_8kSpringObjects[i].SetActive(!isMidAutumn);
+                for (int i = 0; i < _plan2_8kMidAutumnObjects.Count; i++)
+                    if (_plan2_8kMidAutumnObjects[i] != null) _plan2_8kMidAutumnObjects[i].SetActive(isMidAutumn);
+            }
+            else if (IsPlan2_16KMode(mode))
+            {
+                bool isMidAutumn = mode == PreviewMode.Plan2_16KMidAutumn;
+                for (int i = 0; i < _plan2_16kSpringObjects.Count; i++)
+                    if (_plan2_16kSpringObjects[i] != null) _plan2_16kSpringObjects[i].SetActive(!isMidAutumn);
+                for (int i = 0; i < _plan2_16kMidAutumnObjects.Count; i++)
+                    if (_plan2_16kMidAutumnObjects[i] != null) _plan2_16kMidAutumnObjects[i].SetActive(isMidAutumn);
+            }
+
+            UpdateStreamingTiles();
         }
 
-        private static CurrentMapData LoadOriginalYunyinData()
+        private static CurrentMapData LoadOriginalMapData(CandidateMap map)
         {
-            var def = CurrentMapCatalog.Find("yunyin-estate");
-            string sourcePath = def != null ? def.SourcePath : FallbackResourceRoot + "source";
-            string maskPath = def != null ? def.MaskPath : FallbackResourceRoot + "walkmask";
-            string key = def != null ? def.AssetKey : "yunyin-estate";
-            uint sceneId = def != null ? def.AssetSceneConfigId : 15u;
-
-            var sourceAsset = Resources.Load<TextAsset>(sourcePath);
+            var sourceAsset = Resources.Load<TextAsset>(map.SourcePath);
             if (sourceAsset == null)
-                throw new InvalidOperationException("Missing original yunyin-estate source.json: " + sourcePath);
-            var maskAsset = Resources.Load<TextAsset>(maskPath);
+                throw new InvalidOperationException("缺少原版 source.json: " + map.SourcePath);
+            var maskAsset = Resources.Load<TextAsset>(map.MaskPath);
             if (maskAsset == null)
-                throw new InvalidOperationException("Missing original yunyin-estate walkmask.txt: " + maskPath);
+                throw new InvalidOperationException("缺少原版 walkmask.txt: " + map.MaskPath);
 
-            // 直接解析原版 source + walkmask，绕开 ModularMaps 并发改动对云隐仙府坐标系的覆盖。
-            return CurrentMapData.Parse(key, sceneId, sourceAsset.text, maskAsset.text);
+            // 直接解析原版 source + walkmask，绕开 ModularMaps 并发覆盖。
+            return CurrentMapData.Parse(map.AssetKey, map.AssetSceneId, sourceAsset.text, maskAsset.text);
         }
 
-        private void BuildGroundCollider(Rect worldRect)
+        private static BoxCollider BuildGroundCollider(Transform parent, Rect worldRect)
         {
             var floor = new GameObject(TianyongMapBuilder.GroundColliderName);
-            floor.transform.SetParent(transform, false);
+            floor.transform.SetParent(parent, false);
             var collider = floor.AddComponent<BoxCollider>();
             collider.center = new Vector3(worldRect.center.x, -0.55f, worldRect.center.y);
             collider.size = new Vector3(worldRect.width, 1f, worldRect.height);
+            return collider;
         }
 
-        private GameObject BuildPlan1_16K(Rect effRect)
+        private GameObject BuildOriginal(Transform parent, CandidateMap map, Rect worldRect)
         {
-            var root = new GameObject("[Plan1_16K_Root]");
-            root.transform.SetParent(transform, false);
-
-            float tileW = effRect.width / Plan1Cols;
-            float tileH = effRect.height * (Plan1TilePixels / Plan1MasterHeight);
-            _plan1LoadedTiles = 0;
-
-            for (int r = 1; r <= Plan1Rows; r++)
+            var root = new GameObject("[Original_Root]");
+            root.transform.SetParent(parent, false);
+            var tex = Resources.Load<Texture2D>(map.OriginalLayoutPath);
+            if (tex == null)
             {
-                for (int c = 1; c <= Plan1Cols; c++)
+                Debug.LogWarning("[YunyinComparisonPreview] Missing original layout: " + map.OriginalLayoutPath);
+                return root;
+            }
+            var quad = GameObject.CreatePrimitive(PrimitiveType.Quad);
+            quad.name = "Original_Layout";
+            quad.transform.SetParent(root.transform, false);
+            quad.transform.localPosition = new Vector3(worldRect.center.x, GroundHeightY, worldRect.center.y);
+            quad.transform.localRotation = Quaternion.Euler(90f, 0f, 0f);
+            quad.transform.localScale = new Vector3(worldRect.width, worldRect.height, 1f);
+            var mc = quad.GetComponent<Collider>();
+            if (mc != null) DestroyOwned(mc);
+
+            var mat = CurrentMapSurfaceMaterial.Create(
+                "Original_" + map.Key,
+                tex,
+                tex.format == TextureFormat.RGBA32,
+                (int)RenderQueue.Geometry);
+            _ownedMaterials.Add(mat);
+
+            var mr = quad.GetComponent<MeshRenderer>();
+            mr.sharedMaterial = mat;
+            mr.shadowCastingMode = ShadowCastingMode.Off;
+            mr.receiveShadows = false;
+            return root;
+        }
+
+        private static Texture2D LoadPlan2Texture(string rootPrefix, string mapPrefix, string relPath)
+        {
+            if (string.IsNullOrEmpty(relPath)) return null;
+            if (relPath.StartsWith("shared_props/", StringComparison.OrdinalIgnoreCase))
+                return Resources.Load<Texture2D>(rootPrefix + relPath)
+                    ?? Resources.Load<Texture2D>(Plan2RootPrefix + relPath)
+                    ?? Resources.Load<Texture2D>(mapPrefix + relPath);
+            return Resources.Load<Texture2D>(mapPrefix + relPath)
+                ?? Resources.Load<Texture2D>(rootPrefix + relPath)
+                ?? Resources.Load<Texture2D>(Plan2RootPrefix + relPath);
+        }
+
+        private GameObject BuildPlan2Layer(
+            Transform parent,
+            CandidateMap map,
+            string rootPrefix,
+            string mapPrefix,
+            Rect worldRect,
+            Rect effRect,
+            List<GameObject> springObjects,
+            List<GameObject> midAutumnObjects,
+            out int spawnedProps,
+            out string displayLabel,
+            out Vector2Int plateSize,
+            string rootName,
+            List<StreamingTileSlot> streamingSlots = null)
+        {
+            var root = new GameObject(rootName);
+            root.transform.SetParent(parent, false);
+            springObjects.Clear();
+            midAutumnObjects.Clear();
+            streamingSlots?.Clear();
+            spawnedProps = 0;
+            displayLabel = $"【方案2】{map.Name}";
+            plateSize = Vector2Int.zero;
+
+            var jsonAsset = Resources.Load<TextAsset>(mapPrefix + "scene");
+            if (jsonAsset == null) return root;
+
+            var doc = JsonUtility.FromJson<Hd2dSceneDoc>(jsonAsset.text);
+            if (doc?.terrain == null) return root;
+            displayLabel = !string.IsNullOrEmpty(doc.displayName) ? doc.displayName
+                : (!string.IsNullOrEmpty(doc.name) ? doc.name : $"【方案2】{map.Name}");
+
+            if (doc.terrain.tiled && doc.terrain.tiles != null && doc.terrain.tiles.Length > 0)
+            {
+                float mw = doc.terrain.masterWidth > 0 ? doc.terrain.masterWidth : (doc.worldRect != null ? doc.worldRect.width : effRect.width);
+                float mh = doc.terrain.masterHeight > 0 ? doc.terrain.masterHeight : (doc.worldRect != null ? doc.worldRect.height : effRect.height);
+                plateSize = new Vector2Int(Mathf.RoundToInt(mw), Mathf.RoundToInt(mh));
+                bool useStreaming = doc.terrain.streaming && streamingSlots != null;
+                for (int i = 0; i < doc.terrain.tiles.Length; i++)
                 {
-                    string tileName = $"r{r:00}_c{c:00}";
-                    var tex = Resources.Load<Texture2D>(Plan1TilePrefix + tileName);
-                    if (tex == null)
+                    var t = doc.terrain.tiles[i];
+                    if (t == null || string.IsNullOrEmpty(t.texture)) continue;
+                    float cx = effRect.xMin + effRect.width * ((t.x + t.width * 0.5f) / mw);
+                    float cz = effRect.yMax - effRect.height * ((t.y + t.height * 0.5f) / mh);
+                    float qw = effRect.width * (t.width / mw);
+                    float qh = effRect.height * (t.height / mh);
+                    if (useStreaming)
                     {
-                        Debug.LogError("[YunyinComparisonPreview] Missing 16K tile: " + Plan1TilePrefix + tileName);
+                        streamingSlots.Add(new StreamingTileSlot
+                        {
+                            Parent = root.transform,
+                            MaterialPrefix = $"{rootName}_{map.Key}",
+                            Id = t.id,
+                            RootPrefix = rootPrefix,
+                            MapPrefix = mapPrefix,
+                            RelTexture = t.texture,
+                            WorldBounds = new Rect(cx - qw * 0.5f, cz - qh * 0.5f, qw, qh),
+                        });
                         continue;
                     }
-
+                    var tileTex = LoadPlan2Texture(rootPrefix, mapPrefix, t.texture);
+                    if (tileTex == null) continue;
                     var quad = GameObject.CreatePrimitive(PrimitiveType.Quad);
-                    quad.name = "Tile_" + tileName;
+                    quad.name = "Tile_" + t.id;
                     quad.transform.SetParent(root.transform, false);
-                    float cx = effRect.xMin + (c - 0.5f) * tileW;
-                    float cz = effRect.yMax - (r - 0.5f) * tileH;
                     quad.transform.localPosition = new Vector3(cx, GroundHeightY, cz);
                     quad.transform.localRotation = Quaternion.Euler(90f, 0f, 0f);
-                    quad.transform.localScale = new Vector3(tileW, tileH, 1f);
-
-                    var mc = quad.GetComponent<Collider>();
-                    if (mc != null) DestroyOwned(mc);
-
+                    quad.transform.localScale = new Vector3(qw, qh, 1f);
+                    var col = quad.GetComponent<Collider>();
+                    if (col != null) DestroyOwned(col);
                     var mat = CurrentMapSurfaceMaterial.Create(
-                        "Plan1_16K_" + tileName,
-                        tex,
-                        true,
-                        (int)RenderQueue.Geometry);
+                        $"{rootName}_{map.Key}_{t.id}", tileTex, true, (int)RenderQueue.Geometry);
                     _ownedMaterials.Add(mat);
-
                     var mr = quad.GetComponent<MeshRenderer>();
                     mr.sharedMaterial = mat;
                     mr.shadowCastingMode = ShadowCastingMode.Off;
                     mr.receiveShadows = false;
-                    _plan1LoadedTiles++;
                 }
             }
-
-            return root;
-        }
-
-        private GameObject BuildPlan2_Hd2d(Rect worldRect, Rect effRect)
-        {
-            var root = new GameObject("[Plan2_HD2D_Root]");
-            root.transform.SetParent(transform, false);
-
-            var jsonAsset = Resources.Load<TextAsset>(Plan2Prefix + "scene");
-            if (jsonAsset == null)
+            else
             {
-                Debug.LogWarning("[YunyinComparisonPreview] Missing Plan 2 scene.json at " + Plan2Prefix + "scene");
-                return root;
+                if (string.IsNullOrEmpty(doc.terrain.plate)) return root;
+                var plateTex = LoadPlan2Texture(rootPrefix, mapPrefix, doc.terrain.plate);
+                if (plateTex == null) return root;
+                plateSize = new Vector2Int(plateTex.width, plateTex.height);
+
+                var plateQuad = GameObject.CreatePrimitive(PrimitiveType.Quad);
+                plateQuad.name = "Plan2_TerrainPlate";
+                plateQuad.transform.SetParent(root.transform, false);
+                plateQuad.transform.localPosition = new Vector3(effRect.center.x, GroundHeightY, effRect.center.y);
+                plateQuad.transform.localRotation = Quaternion.Euler(90f, 0f, 0f);
+                plateQuad.transform.localScale = new Vector3(effRect.width, effRect.height, 1f);
+                var col = plateQuad.GetComponent<Collider>();
+                if (col != null) DestroyOwned(col);
+
+                var plateMat = CurrentMapSurfaceMaterial.Create(
+                    rootName + "_Plate_" + map.Key,
+                    plateTex,
+                    true,
+                    (int)RenderQueue.Geometry);
+                _ownedMaterials.Add(plateMat);
+
+                var mr = plateQuad.GetComponent<MeshRenderer>();
+                mr.sharedMaterial = plateMat;
+                mr.shadowCastingMode = ShadowCastingMode.Off;
+                mr.receiveShadows = false;
             }
-
-            var doc = JsonUtility.FromJson<Hd2dSceneDoc>(jsonAsset.text);
-            if (doc?.terrain == null || string.IsNullOrEmpty(doc.terrain.plate)) return root;
-
-            var plateTex = Resources.Load<Texture2D>(Plan2Prefix + doc.terrain.plate);
-            if (plateTex == null)
-            {
-                Debug.LogWarning("[YunyinComparisonPreview] Missing Plan 2 plate: " + Plan2Prefix + doc.terrain.plate);
-                return root;
-            }
-
-            var plateQuad = GameObject.CreatePrimitive(PrimitiveType.Quad);
-            plateQuad.name = "Plan2_TerrainPlate";
-            plateQuad.transform.SetParent(root.transform, false);
-            plateQuad.transform.localPosition = new Vector3(effRect.center.x, GroundHeightY, effRect.center.y);
-            plateQuad.transform.localRotation = Quaternion.Euler(90f, 0f, 0f);
-            plateQuad.transform.localScale = new Vector3(effRect.width, effRect.height, 1f);
-            var col = plateQuad.GetComponent<Collider>();
-            if (col != null) DestroyOwned(col);
-
-            var plateMat = CurrentMapSurfaceMaterial.Create(
-                "Plan2_HD2D_Plate",
-                plateTex,
-                true,
-                (int)RenderQueue.Geometry);
-            _ownedMaterials.Add(plateMat);
-
-            var mr = plateQuad.GetComponent<MeshRenderer>();
-            mr.sharedMaterial = plateMat;
-            mr.shadowCastingMode = ShadowCastingMode.Off;
-            mr.receiveShadows = false;
 
             var spriteMap = new Dictionary<string, (Sprite sprite, PropSpecDoc spec)>(StringComparer.Ordinal);
             if (doc.props != null)
@@ -302,7 +747,7 @@ namespace MmorpgClient.World.CurrentMaps
                 foreach (var spec in doc.props)
                 {
                     if (spec == null || string.IsNullOrEmpty(spec.id)) continue;
-                    var tex = Resources.Load<Texture2D>(Plan2Prefix + spec.texture);
+                    var tex = LoadPlan2Texture(rootPrefix, mapPrefix, spec.texture);
                     if (tex == null) continue;
                     float px = spec.pivotNorm != null && spec.pivotNorm.Length >= 2 ? spec.pivotNorm[0] : 0.5f;
                     float py = spec.pivotNorm != null && spec.pivotNorm.Length >= 2 ? spec.pivotNorm[1] : 0.05f;
@@ -327,7 +772,6 @@ namespace MmorpgClient.World.CurrentMaps
             float scaleRatio = effRect.height / srcH;
             int minMapOrder = Mathf.RoundToInt(-worldRect.yMax * 10f);
 
-            _plan2SpawnedProps = 0;
             for (int i = 0; i < doc.placements.Length; i++)
             {
                 var pl = doc.placements[i];
@@ -372,34 +816,136 @@ namespace MmorpgClient.World.CurrentMaps
                 }
 
                 if (string.Equals(pl.layer, "spring", StringComparison.OrdinalIgnoreCase))
-                    _plan2SpringObjects.Add(go);
+                    springObjects.Add(go);
                 else if (string.Equals(pl.layer, "mid-autumn", StringComparison.OrdinalIgnoreCase))
-                    _plan2MidAutumnObjects.Add(go);
+                    midAutumnObjects.Add(go);
 
-                _plan2SpawnedProps++;
+                spawnedProps++;
             }
 
             return root;
         }
 
-        private void SpawnPlayer(IMapNavigation navigation, Vector3 spawn)
+        private Rect ComputeCameraGroundRect()
+        {
+            var plane = new Plane(Vector3.up, new Vector3(0f, GroundHeightY, 0f));
+            float minX = float.MaxValue, maxX = float.MinValue, minZ = float.MaxValue, maxZ = float.MinValue;
+            int hits = 0;
+            for (int sy = 0; sy <= 1; sy++)
+            {
+                for (int sx = 0; sx <= 1; sx++)
+                {
+                    var ray = _worldCamera.ViewportPointToRay(new Vector3(sx, sy, 0f));
+                    if (plane.Raycast(ray, out float enter) && enter > 0f)
+                    {
+                        var pt = ray.GetPoint(enter);
+                        if (pt.x < minX) minX = pt.x;
+                        if (pt.x > maxX) maxX = pt.x;
+                        if (pt.z < minZ) minZ = pt.z;
+                        if (pt.z > maxZ) maxZ = pt.z;
+                        hits++;
+                    }
+                }
+            }
+            if (hits == 4)
+                return Rect.MinMaxRect(minX, minZ, maxX, maxZ);
+
+            var center = _playerController != null ? _playerController.transform.position : _worldCamera.transform.position;
+            float halfH = _worldCamera.orthographic ? _worldCamera.orthographicSize : 32f;
+            float halfW = halfH * Mathf.Max(1f, _worldCamera.aspect);
+            return new Rect(center.x - halfW, center.z - halfH, halfW * 2f, halfH * 2f);
+        }
+
+        private void UnloadStreamingSlot(StreamingTileSlot slot)
+        {
+            if (slot.Quad != null) { DestroyOwned(slot.Quad); slot.Quad = null; }
+            if (slot.Mat != null) { DestroyOwned(slot.Mat); slot.Mat = null; }
+            if (slot.Tex != null) { Resources.UnloadAsset(slot.Tex); slot.Tex = null; }
+        }
+
+        private void UpdateStreamingTiles()
+        {
+            if (_plan2_16kTiles.Count == 0) return;
+            if (!IsPlan2_16KMode(_activeMode) || _worldCamera == null)
+            {
+                if (_plan2_16kActiveTiles > 0)
+                {
+                    for (int i = 0; i < _plan2_16kTiles.Count; i++) UnloadStreamingSlot(_plan2_16kTiles[i]);
+                    _plan2_16kActiveTiles = 0;
+                }
+                return;
+            }
+
+            var vis = ComputeCameraGroundRect();
+            float tileW = _plan2_16kTiles[0].WorldBounds.width;
+            float tileH = _plan2_16kTiles[0].WorldBounds.height;
+            float loadPadX = tileW * 0.75f, loadPadZ = tileH * 0.75f;
+            float unloadPadX = tileW * 1.6f, unloadPadZ = tileH * 1.6f;
+            var loadRect = Rect.MinMaxRect(vis.xMin - loadPadX, vis.yMin - loadPadZ, vis.xMax + loadPadX, vis.yMax + loadPadZ);
+            var keepRect = Rect.MinMaxRect(vis.xMin - unloadPadX, vis.yMin - unloadPadZ, vis.xMax + unloadPadX, vis.yMax + unloadPadZ);
+
+            int active = 0;
+            for (int i = 0; i < _plan2_16kTiles.Count; i++)
+            {
+                var slot = _plan2_16kTiles[i];
+                if (slot.Quad == null)
+                {
+                    if (!slot.WorldBounds.Overlaps(loadRect)) continue;
+                    var tex = LoadPlan2Texture(slot.RootPrefix, slot.MapPrefix, slot.RelTexture);
+                    if (tex == null) continue;
+                    var quad = GameObject.CreatePrimitive(PrimitiveType.Quad);
+                    quad.name = "Tile_" + slot.Id;
+                    quad.transform.SetParent(slot.Parent, false);
+                    quad.transform.localPosition = new Vector3(slot.WorldBounds.center.x, GroundHeightY, slot.WorldBounds.center.y);
+                    quad.transform.localRotation = Quaternion.Euler(90f, 0f, 0f);
+                    quad.transform.localScale = new Vector3(slot.WorldBounds.width, slot.WorldBounds.height, 1f);
+                    var col = quad.GetComponent<Collider>();
+                    if (col != null) DestroyOwned(col);
+                    var mat = CurrentMapSurfaceMaterial.Create(
+                        $"{slot.MaterialPrefix}_{slot.Id}", tex, true, (int)RenderQueue.Geometry);
+                    var mr = quad.GetComponent<MeshRenderer>();
+                    mr.sharedMaterial = mat;
+                    mr.shadowCastingMode = ShadowCastingMode.Off;
+                    mr.receiveShadows = false;
+                    slot.Tex = tex;
+                    slot.Mat = mat;
+                    slot.Quad = quad;
+                    active++;
+                }
+                else
+                {
+                    if (!slot.WorldBounds.Overlaps(keepRect))
+                        UnloadStreamingSlot(slot);
+                    else
+                        active++;
+                }
+            }
+            _plan2_16kActiveTiles = active;
+        }
+
+        private void EnsurePlayer(IMapNavigation navigation, Vector3 spawn, Vector3 desiredFeet)
         {
             var config = TianyongMapConfig.LoadDefault();
-            var feet = TianyongPlayerController.ResolveFallbackSpawn(navigation, spawn, spawn);
-            var prefab = config?.DebugPlayerPrefab;
-            var player = prefab != null ? Instantiate(prefab, transform) : GameObject.CreatePrimitive(PrimitiveType.Capsule);
-            player.name = "[Plan1PreviewPlayer]";
-            if (player.transform.parent == null) player.transform.SetParent(transform, true);
-            player.transform.position = feet;
+            var feet = TianyongPlayerController.ResolveFallbackSpawn(navigation, desiredFeet, spawn);
 
-            characterId = QdaoCharacterCatalog.ResolveVisualId(characterId);
-            QdaoBoySpriteAnimator.TryAttach(player, characterId);
-            var displayName = QdaoCharacterCatalog.Find(characterId)?.Name ?? "云隐道童";
-            _playerLabel = WorldNameplate.Create(player.transform, displayName, WorldNameplate.LocalPlayerColor);
-            WorldLabelBillboard.Attach(_playerLabel.gameObject);
+            if (_playerController == null)
+            {
+                var prefab = config?.DebugPlayerPrefab;
+                var player = prefab != null ? Instantiate(prefab, transform) : GameObject.CreatePrimitive(PrimitiveType.Capsule);
+                player.name = "[PlanComparePlayer]";
+                if (player.transform.parent == null) player.transform.SetParent(transform, true);
+                player.transform.position = feet;
 
-            _playerController = player.GetComponent<TianyongPlayerController>();
-            if (_playerController == null) _playerController = player.AddComponent<TianyongPlayerController>();
+                characterId = QdaoCharacterCatalog.ResolveVisualId(characterId);
+                QdaoBoySpriteAnimator.TryAttach(player, characterId);
+                var displayName = QdaoCharacterCatalog.Find(characterId)?.Name ?? "云隐道童";
+                _playerLabel = WorldNameplate.Create(player.transform, displayName, WorldNameplate.LocalPlayerColor);
+                WorldLabelBillboard.Attach(_playerLabel.gameObject);
+
+                _playerController = player.GetComponent<TianyongPlayerController>();
+                if (_playerController == null) _playerController = player.AddComponent<TianyongPlayerController>();
+            }
+
             _playerController.Initialize(null, navigation, _worldCamera, config, spawn);
             _playerController.WarpTo(feet);
         }
@@ -474,47 +1020,234 @@ namespace MmorpgClient.World.CurrentMaps
             return _shadowSprite;
         }
 
+        private void EnsureGuiStyles()
+        {
+            if (_bannerStyle == null)
+            {
+                _bannerStyle = new GUIStyle(GUI.skin.box)
+                {
+                    fontSize = 22,
+                    fontStyle = FontStyle.Bold,
+                    alignment = TextAnchor.MiddleCenter,
+                };
+            }
+            if (_subStyle == null)
+            {
+                _subStyle = new GUIStyle(GUI.skin.label)
+                {
+                    fontSize = 13,
+                    wordWrap = true,
+                };
+            }
+        }
+
         private void OnGUI()
         {
             if (!showHud) return;
-            GUI.Box(new Rect(16f, 16f, 488f, 152f), "方案 1 · 云隐仙府离线对比预览（16K 整图 vs HD-2D）");
-            GUI.Label(new Rect(30f, 44f, 460f, 24f), "WASD / 鼠标左键移动，滚轮缩放到近景看清晰度，F5 换角色，1/2/3 秒切");
+            EnsureGuiStyles();
 
-            if (GUI.Button(new Rect(30f, 74f, 148f, 34f),
-                _activeMode == PreviewMode.Plan1_16K ? "▶ 方案1·16K整图" : "方案1·16K整图"))
-                SetMode(PreviewMode.Plan1_16K);
-
-            if (GUI.Button(new Rect(186f, 74f, 148f, 34f),
-                _activeMode == PreviewMode.Plan2_Hd2dSpring ? "▶ 方案2·HD2D春节" : "方案2·HD2D春节"))
-                SetMode(PreviewMode.Plan2_Hd2dSpring);
-
-            if (GUI.Button(new Rect(342f, 74f, 148f, 34f),
-                _activeMode == PreviewMode.Plan2_Hd2dMidAutumn ? "▶ 方案2·HD2D中秋" : "方案2·HD2D中秋"))
-                SetMode(PreviewMode.Plan2_Hd2dMidAutumn);
-
-            string modeDesc = _activeMode switch
+            // 1. 画面顶部正中醒目大字标注：绝对区分【原版】【方案2】
+            if (_currentMap != null)
             {
-                PreviewMode.Plan1_16K => $"当前：方案 1 · 16K 原生重画整图 (16384×9216 · {_plan1LoadedTiles}/40 片)",
-                PreviewMode.Plan2_Hd2dSpring => $"当前：方案 2 · HD-2D v2 春节 (手绘底盘 + {_plan2SpawnedProps} 分层物件 · 12.4MB)",
-                _ => $"当前：方案 2 · HD-2D v2 中秋 (手绘底盘 + {_plan2SpawnedProps} 分层物件 · 12.4MB)",
-            };
-            float zoom = _worldCamera != null ? _worldCamera.orthographicSize : 0f;
-            string line = string.IsNullOrEmpty(_errorMessage)
-                ? $"{modeDesc} | 视距 {zoom:F1}m"
-                : "初始化失败：" + _errorMessage;
-            GUI.Label(new Rect(30f, 118f, 460f, 36f), line);
+                string badgeText;
+                Color badgeColor;
+                switch (_activeMode)
+                {
+                    case PreviewMode.Original:
+                        badgeText = $"【原版】{_currentMap.Name}  (ID {_currentMap.SceneId} · {_currentMap.Key})";
+                        badgeColor = new Color(0.92f, 0.92f, 0.92f);
+                        break;
+                    case PreviewMode.Plan2_Hd2dSpring:
+                        badgeText = $"【方案2 · 2K底盘(1×) · 春节】{_currentMap.Name}  (ID {_currentMap.SceneId} · {_currentMap.Key})";
+                        badgeColor = new Color(0.45f, 0.96f, 0.65f);
+                        break;
+                    case PreviewMode.Plan2_Hd2dMidAutumn:
+                        badgeText = $"【方案2 · 2K底盘(1×) · 中秋】{_currentMap.Name}  (ID {_currentMap.SceneId} · {_currentMap.Key})";
+                        badgeColor = new Color(0.50f, 0.86f, 1.0f);
+                        break;
+                    case PreviewMode.Plan2_4KSpring:
+                        badgeText = $"【方案2 · 真4K大尺寸({_activeWorldScale:0.#}×) · 春节】{_currentMap.Name}  (ID {_currentMap.SceneId} · {_currentMap.Key})";
+                        badgeColor = new Color(1.0f, 0.62f, 0.35f);
+                        break;
+                    case PreviewMode.Plan2_4KMidAutumn:
+                        badgeText = $"【方案2 · 真4K大尺寸({_activeWorldScale:0.#}×) · 中秋】{_currentMap.Name}  (ID {_currentMap.SceneId} · {_currentMap.Key})";
+                        badgeColor = new Color(0.76f, 0.68f, 1.0f);
+                        break;
+                    case PreviewMode.Plan2_8KSpring:
+                        badgeText = $"【方案2 · 真8K({_activeWorldScale:0.#}×) · 春节】{_currentMap.Name}  (ID {_currentMap.SceneId} · {_currentMap.Key})";
+                        badgeColor = new Color(1.0f, 0.42f, 0.68f);
+                        break;
+                    case PreviewMode.Plan2_8KMidAutumn:
+                        badgeText = $"【方案2 · 真8K({_activeWorldScale:0.#}×) · 中秋】{_currentMap.Name}  (ID {_currentMap.SceneId} · {_currentMap.Key})";
+                        badgeColor = new Color(0.45f, 0.92f, 0.95f);
+                        break;
+                    case PreviewMode.Plan2_16KSpring:
+                        badgeText = $"【方案2 · 真16K极清({_activeWorldScale:0.#}×流式) · 春节】{_currentMap.Name}  (ID {_currentMap.SceneId} · {_currentMap.Key})";
+                        badgeColor = new Color(1.0f, 0.92f, 0.40f);
+                        break;
+                    default:
+                        badgeText = $"【方案2 · 真16K极清({_activeWorldScale:0.#}×流式) · 中秋】{_currentMap.Name}  (ID {_currentMap.SceneId} · {_currentMap.Key})";
+                        badgeColor = new Color(0.55f, 0.98f, 1.0f);
+                        break;
+                }
+                float bw = Mathf.Min(Screen.width - 40f, 820f);
+                var prevColor = GUI.contentColor;
+                GUI.contentColor = badgeColor;
+                GUI.Box(new Rect((Screen.width - bw) * 0.5f, 12f, bw, 42f), badgeText, _bannerStyle);
+                GUI.contentColor = prevColor;
+            }
+
+            // 2. 左上角对比切换与目录路径标注面板（便于对比后精准筛选删除）
+            GUI.Box(new Rect(16f, 64f, 540f, 356f), "地图方案对比与筛选标注台（不污染贴图 · 原版完整保留）");
+
+            if (_maps.Count > 0 && _currentMap != null)
+            {
+                string avail = "原版"
+                    + (_currentMap.HasPlan2 ? " | 2K" : "")
+                    + (_currentMap.HasPlan2_4K ? " | 4K" : "")
+                    + (_currentMap.HasPlan2_8K ? " | 8K" : "")
+                    + (_currentMap.HasPlan2_16K ? " | 16K" : "");
+
+                bool prevEnabled = GUI.enabled;
+                GUI.enabled = _maps.Count > 1;
+                if (GUI.Button(new Rect(28f, 92f, 82f, 28f), "◀ 上一图"))
+                    LoadMapAt((_currentMapIndex - 1 + _maps.Count) % _maps.Count, _activeMode);
+                if (GUI.Button(new Rect(462f, 92f, 82f, 28f), "下一图 ▶"))
+                    LoadMapAt((_currentMapIndex + 1) % _maps.Count, _activeMode);
+                GUI.enabled = prevEnabled;
+
+                GUI.Label(new Rect(118f, 95f, 336f, 24f),
+                    $"[{_currentMapIndex + 1}/{_maps.Count}] {_currentMap.Name}（{_currentMap.Key}）可用：{avail}");
+
+                GUI.Label(new Rect(28f, 124f, 516f, 22f),
+                    "0原版 2/3=2K 4/5=4K 6/7=8K 8/9=16K极清 · T切换1×密度 · [/]切图 · F5换角");
+
+                if (GUI.Button(new Rect(28f, 150f, 168f, 34f),
+                    _activeMode == PreviewMode.Original ? "▶ [0] 原版" : "[0] 原版"))
+                    SetMode(PreviewMode.Original);
+
+                GUI.enabled = _currentMap.HasPlan2;
+                if (GUI.Button(new Rect(202f, 150f, 168f, 34f),
+                    _activeMode == PreviewMode.Plan2_Hd2dSpring ? "▶ [2] 2K·春节" : (_currentMap.HasPlan2 ? "[2] 2K·春节" : "[2] 2K(待做)")))
+                    SetMode(PreviewMode.Plan2_Hd2dSpring);
+
+                if (GUI.Button(new Rect(376f, 150f, 168f, 34f),
+                    _activeMode == PreviewMode.Plan2_Hd2dMidAutumn ? "▶ [3] 2K·中秋" : (_currentMap.HasPlan2 ? "[3] 2K·中秋" : "[3] 2K(待做)")))
+                    SetMode(PreviewMode.Plan2_Hd2dMidAutumn);
+
+                GUI.enabled = _currentMap.HasPlan2_4K;
+                if (GUI.Button(new Rect(28f, 190f, 255f, 34f),
+                    _activeMode == PreviewMode.Plan2_4KSpring ? "▶ [4] 方案2·真4K春节" : (_currentMap.HasPlan2_4K ? "[4] 方案2·真4K春节" : "[4] 真4K(待做)")))
+                    SetMode(PreviewMode.Plan2_4KSpring);
+
+                if (GUI.Button(new Rect(289f, 190f, 255f, 34f),
+                    _activeMode == PreviewMode.Plan2_4KMidAutumn ? "▶ [5] 方案2·真4K中秋" : (_currentMap.HasPlan2_4K ? "[5] 方案2·真4K中秋" : "[5] 真4K(待做)")))
+                    SetMode(PreviewMode.Plan2_4KMidAutumn);
+
+                GUI.enabled = _currentMap.HasPlan2_8K;
+                if (GUI.Button(new Rect(28f, 230f, 255f, 34f),
+                    _activeMode == PreviewMode.Plan2_8KSpring ? "▶ [6] 方案2·真8K春节" : (_currentMap.HasPlan2_8K ? "[6] 方案2·真8K春节" : "[6] 真8K(暂止)")))
+                    SetMode(PreviewMode.Plan2_8KSpring);
+
+                if (GUI.Button(new Rect(289f, 230f, 255f, 34f),
+                    _activeMode == PreviewMode.Plan2_8KMidAutumn ? "▶ [7] 方案2·真8K中秋" : (_currentMap.HasPlan2_8K ? "[7] 方案2·真8K中秋" : "[7] 真8K(暂止)")))
+                    SetMode(PreviewMode.Plan2_8KMidAutumn);
+
+                GUI.enabled = _currentMap.HasPlan2_16K;
+                if (GUI.Button(new Rect(28f, 270f, 255f, 34f),
+                    _activeMode == PreviewMode.Plan2_16KSpring ? "▶ [8] 方案2·真16K春节 (1×极清)" : (_currentMap.HasPlan2_16K ? "[8] 方案2·真16K春节 (1×极清)" : "[8] 真16K(生成中)")))
+                    SetMode(PreviewMode.Plan2_16KSpring);
+
+                if (GUI.Button(new Rect(289f, 270f, 255f, 34f),
+                    _activeMode == PreviewMode.Plan2_16KMidAutumn ? "▶ [9] 方案2·真16K中秋 (1×极清)" : (_currentMap.HasPlan2_16K ? "[9] 方案2·真16K中秋 (1×极清)" : "[9] 真16K(生成中)")))
+                    SetMode(PreviewMode.Plan2_16KMidAutumn);
+
+                GUI.enabled = prevEnabled;
+                if (GUI.Button(new Rect(28f, 310f, 516f, 28f),
+                    _force1xDensity
+                        ? "[T] 当前：强制 1× 极清密度模式（4K/8K 也按原尺寸渲染，清晰度立即提升 2~4 倍）"
+                        : "[T] 当前：各版本默认尺寸（按 T 将 4K/8K 也切到 1× 极清密度对比）"))
+                    ToggleForce1xDensity();
+
+                float zoom = _worldCamera != null ? _worldCamera.orthographicSize : 0f;
+                float effW = _currentMapData != null ? (_currentMapData.EffectiveWorldRect.width * _activeWorldScale) : 1f;
+                string detail;
+                string folderHint;
+                if (_activeMode == PreviewMode.Original)
+                {
+                    detail = $"【原版】{_currentMap.Name} | 1×尺寸 | 视距 {zoom:F1}m";
+                    folderHint = "资源目录：Resources/" + _currentMap.OriginalLayoutPath;
+                }
+                else if (IsPlan2_16KMode(_activeMode))
+                {
+                    float ppm = effW > 0.1f ? _plan2_16kPlateSize.x / effW : 0f;
+                    detail = $"{_plan2_16kDisplayLabel} | {_plan2_16kPlateSize.x}×{_plan2_16kPlateSize.y} ({ppm:F1} px/m · 流式 {_plan2_16kActiveTiles}/{_plan2_16kTiles.Count}片 · {_plan2_16kSpawnedProps}物件) | 视距 {zoom:F1}m";
+                    folderHint = "客户端目录：Resources/" + _currentMap.Plan2_16KPrefix;
+                }
+                else if (IsPlan2_8KMode(_activeMode))
+                {
+                    float ppm = effW > 0.1f ? _plan2_8kPlateSize.x / effW : 0f;
+                    detail = $"{_plan2_8kDisplayLabel} | {_plan2_8kPlateSize.x}×{_plan2_8kPlateSize.y} · {_activeWorldScale:0.#}× ({ppm:F1} px/m · {_plan2_8kSpawnedProps}物件) | 视距 {zoom:F1}m";
+                    folderHint = "客户端目录：Resources/" + _currentMap.Plan2_8KPrefix;
+                }
+                else if (IsPlan2_4KMode(_activeMode))
+                {
+                    float ppm = effW > 0.1f ? _plan2_4kPlateSize.x / effW : 0f;
+                    detail = $"{_plan2_4kDisplayLabel} | {_plan2_4kPlateSize.x}×{_plan2_4kPlateSize.y} · {_activeWorldScale:0.#}× ({ppm:F1} px/m · {_plan2_4kSpawnedProps}物件) | 视距 {zoom:F1}m";
+                    folderHint = "客户端目录：Resources/" + _currentMap.Plan2_4KPrefix;
+                }
+                else
+                {
+                    float ppm = effW > 0.1f ? _plan2PlateSize.x / effW : 0f;
+                    detail = $"{_plan2DisplayLabel} | {_plan2PlateSize.x}×{_plan2PlateSize.y} · 1× ({ppm:F1} px/m · {_plan2SpawnedProps}物件) | 视距 {zoom:F1}m";
+                    folderHint = "客户端目录：Resources/" + _currentMap.Plan2Prefix;
+                }
+
+                string status = string.IsNullOrEmpty(_errorMessage)
+                    ? $"{detail}\n{folderHint}"
+                    : "初始化失败：" + _errorMessage;
+                GUI.Label(new Rect(28f, 344f, 516f, 68f), status, _subStyle);
+            }
+            else if (!string.IsNullOrEmpty(_errorMessage))
+            {
+                GUI.Label(new Rect(28f, 96f, 516f, 60f), "初始化失败：" + _errorMessage, _subStyle);
+            }
         }
 
-        private void OnDestroy()
+        private void ReleaseMapObjects()
         {
+            for (int i = 0; i < _plan2_16kTiles.Count; i++) UnloadStreamingSlot(_plan2_16kTiles[i]);
+            _plan2_16kTiles.Clear();
+            _plan2_16kActiveTiles = 0;
+            if (_mapContainer != null) DestroyOwned(_mapContainer);
+            _mapContainer = null;
+            _groundCollider = null;
+            _originalRoot = null;
+            _plan2Root = null;
+            _plan2_4kRoot = null;
+            _plan2_8kRoot = null;
+            _plan2_16kRoot = null;
+            _activeWorldScale = 1f;
+            _plan2SpringObjects.Clear();
+            _plan2MidAutumnObjects.Clear();
+            _plan2_4kSpringObjects.Clear();
+            _plan2_4kMidAutumnObjects.Clear();
+            _plan2_8kSpringObjects.Clear();
+            _plan2_8kMidAutumnObjects.Clear();
+            _plan2_16kSpringObjects.Clear();
+            _plan2_16kMidAutumnObjects.Clear();
             foreach (var sp in _ownedSprites) DestroyOwned(sp);
             foreach (var mat in _ownedMaterials) DestroyOwned(mat);
             _ownedSprites.Clear();
             _ownedMaterials.Clear();
+            Resources.UnloadUnusedAssets();
+        }
+
+        private void OnDestroy()
+        {
+            ReleaseMapObjects();
             if (_shadowSprite != null) DestroyOwned(_shadowSprite);
             if (_shadowTex != null) DestroyOwned(_shadowTex);
-            _plan2SpringObjects.Clear();
-            _plan2MidAutumnObjects.Clear();
             GameplayInputGate.ResetForTests();
         }
 

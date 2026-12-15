@@ -6,18 +6,16 @@ namespace MmorpgClient.Editor.CurrentMaps
 {
     /// <summary>
     /// 隔离预览目录 Assets/Resources/World/ShowcasePreview/ 的无损 RGBA32 贴图导入器。
-    /// 方案 1（16K 40×2048px 分片）禁用 mipmap 防止独立瓦片边缝渗色；
-    /// 方案 2（HD-2D v2 底盘与透明物件）启用 Trilinear + mipmap 保证缩放平滑。
+    /// 方案 2 分片底图（Plan2_8K / Plan2_8K_WebGL / Plan2_16K 下所有 /tiles/ 分片）禁用 mipmap 防止独立瓦片边缝渗色；
+    /// 方案 2（Plan2 / Plan2_4K / Plan2_HD2D 下底盘、微纹与透明物件）启用 Trilinear + mipmap 保证缩放平滑。
     /// </summary>
     [InitializeOnLoad]
     public sealed class YunyinComparisonPreviewImporter : AssetPostprocessor
     {
         private const string PreviewRoot = "Assets/Resources/World/ShowcasePreview/";
-        private const string Plan1TileSegment = "/Plan1_16K/tiles/";
 
         static YunyinComparisonPreviewImporter()
         {
-            // 若新图先于本脚本编译被 Unity 用默认压缩/Repeat 导入，首次域重载自动修正一次。
             EditorApplication.delayCall += EnsureImportedSettings;
         }
 
@@ -26,26 +24,35 @@ namespace MmorpgClient.Editor.CurrentMaps
                path.StartsWith(PreviewRoot, StringComparison.OrdinalIgnoreCase) &&
                path.EndsWith(".png", StringComparison.OrdinalIgnoreCase);
 
-        private static bool IsPlan1Tile(string path)
-            => path.IndexOf(Plan1TileSegment, StringComparison.OrdinalIgnoreCase) >= 0;
+        private static bool IsTiledPlate(string path)
+            => (path.IndexOf("/Plan2_8K/", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                path.IndexOf("/Plan2_8K_WebGL/", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                path.IndexOf("/Plan2_16K/", StringComparison.OrdinalIgnoreCase) >= 0) &&
+               path.IndexOf("/tiles/", StringComparison.OrdinalIgnoreCase) >= 0;
+
+        private static bool IsMicroDetail(string path)
+            => path.IndexOf("micro_detail", StringComparison.OrdinalIgnoreCase) >= 0;
+
+        private static int ResolveMaxTextureSize(string path)
+            => path.IndexOf("/Plan2_4K/", StringComparison.OrdinalIgnoreCase) >= 0 ? 4096 : 2048;
 
         private void OnPreprocessTexture()
         {
             if (!IsPreviewTexture(assetPath)) return;
-            ApplySettings((TextureImporter)assetImporter, IsPlan1Tile(assetPath));
+            ApplySettings((TextureImporter)assetImporter, IsTiledPlate(assetPath), IsMicroDetail(assetPath), ResolveMaxTextureSize(assetPath));
         }
 
-        private static void ApplySettings(TextureImporter importer, bool isPlan1Tile)
+        private static void ApplySettings(TextureImporter importer, bool isTiledPlate, bool isMicroDetail, int maxTextureSize)
         {
             importer.textureType = TextureImporterType.Default;
             importer.textureShape = TextureImporterShape.Texture2D;
-            importer.maxTextureSize = 2048;
+            importer.maxTextureSize = maxTextureSize;
             importer.npotScale = TextureImporterNPOTScale.None;
             importer.isReadable = false;
-            importer.wrapMode = TextureWrapMode.Clamp;
-            importer.filterMode = isPlan1Tile ? FilterMode.Bilinear : FilterMode.Trilinear;
-            importer.mipmapEnabled = !isPlan1Tile;
-            importer.anisoLevel = isPlan1Tile ? 1 : 4;
+            importer.wrapMode = isMicroDetail ? TextureWrapMode.Repeat : TextureWrapMode.Clamp;
+            importer.filterMode = isTiledPlate ? FilterMode.Bilinear : FilterMode.Trilinear;
+            importer.mipmapEnabled = !isTiledPlate;
+            importer.anisoLevel = isTiledPlate ? 1 : 4;
             importer.sRGBTexture = true;
             importer.alphaSource = TextureImporterAlphaSource.FromInput;
             importer.alphaIsTransparency = true;
@@ -53,7 +60,7 @@ namespace MmorpgClient.Editor.CurrentMaps
             importer.crunchedCompression = false;
 
             var defaults = importer.GetDefaultPlatformTextureSettings();
-            defaults.maxTextureSize = 2048;
+            defaults.maxTextureSize = maxTextureSize;
             defaults.format = TextureImporterFormat.RGBA32;
             defaults.textureCompression = TextureImporterCompression.Uncompressed;
             importer.SetPlatformTextureSettings(defaults);
@@ -80,18 +87,22 @@ namespace MmorpgClient.Editor.CurrentMaps
                     if (!IsPreviewTexture(path)) continue;
                     var importer = AssetImporter.GetAtPath(path) as TextureImporter;
                     if (importer == null) continue;
-                    bool isPlan1 = IsPlan1Tile(path);
-                    bool wantMipmap = !isPlan1;
+                    bool isTiled = IsTiledPlate(path);
+                    bool isMicro = IsMicroDetail(path);
+                    int wantMaxSize = ResolveMaxTextureSize(path);
+                    bool wantMipmap = !isTiled;
+                    var wantWrap = isMicro ? TextureWrapMode.Repeat : TextureWrapMode.Clamp;
                     var defaults = importer.GetDefaultPlatformTextureSettings();
                     bool needsFix =
-                        importer.maxTextureSize != 2048 ||
-                        importer.wrapMode != TextureWrapMode.Clamp ||
+                        importer.maxTextureSize != wantMaxSize ||
+                        defaults.maxTextureSize != wantMaxSize ||
+                        importer.wrapMode != wantWrap ||
                         importer.mipmapEnabled != wantMipmap ||
                         importer.textureCompression != TextureImporterCompression.Uncompressed ||
                         !importer.alphaIsTransparency ||
                         defaults.format != TextureImporterFormat.RGBA32;
                     if (!needsFix) continue;
-                    ApplySettings(importer, isPlan1);
+                    ApplySettings(importer, isTiled, isMicro, wantMaxSize);
                     importer.SaveAndReimport();
                     fixedCount++;
                 }
