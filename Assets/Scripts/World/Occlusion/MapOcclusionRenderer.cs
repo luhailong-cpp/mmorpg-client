@@ -17,21 +17,29 @@ namespace MmorpgClient.World.Occlusion
         public const string ChildObjectName = "[MapOcclusion]";
         public const string DepthMaskMaterialResourcePath = "World/Shaders/OcclusionDepthMask";
         public const string ActorSpriteMaterialResourcePath = "World/Shaders/ActorOcclusionSprite";
+        public const string PropSpriteMaterialResourcePath = "World/Shaders/MapPropOcclusionSprite";
+        public const string GroundOverlaySpriteMaterialResourcePath = "World/Shaders/MapGroundOverlaySprite";
         public const string DepthMaskShaderName = "World/OcclusionDepthMask";
         public const string ActorSpriteShaderName = "World/ActorOcclusionSprite";
+        public const string PropSpriteShaderName = "World/MapPropOcclusionSprite";
+        public const string GroundOverlaySpriteShaderName = "World/MapGroundOverlaySprite";
 
         private static readonly List<MapOcclusionRenderer> Registered = new();
         private static Material _fallbackActorMaterial;
+        private static Material _fallbackPropMaterial;
+        private static Material _fallbackGroundOverlayMaterial;
         private static Material _fallbackDefaultSpriteMaterial;
 
         private Mesh _ownedMesh;
         private Material _ownedDepthMaterial;
         private MeshRenderer _meshRenderer;
         private Rect _worldRect;
+        private bool _hasPropDepthOccluders;
         private CompiledFadeZone[] _fadeZones = Array.Empty<CompiledFadeZone>();
 
         public Rect WorldRect => _worldRect;
-        public bool HasDepthOccluders => _ownedMesh != null;
+        public bool HasDepthOccluders => _ownedMesh != null || _hasPropDepthOccluders;
+        public bool HasPropDepthOccluders => _hasPropDepthOccluders;
         public bool HasFadeZones => _fadeZones.Length > 0;
         public IReadOnlyList<CompiledFadeZone> FadeZones => _fadeZones;
         public Mesh DepthMaskMesh => _ownedMesh;
@@ -110,6 +118,34 @@ namespace MmorpgClient.World.Occlusion
             return _fallbackActorMaterial;
         }
 
+        public static Material ResolvePropOcclusionMaterial()
+        {
+            var resourceMaterial = Resources.Load<Material>(PropSpriteMaterialResourcePath);
+            if (resourceMaterial != null) return resourceMaterial;
+
+            if (_fallbackPropMaterial == null)
+            {
+                var shader = Resources.Load<Shader>(PropSpriteMaterialResourcePath) ?? Shader.Find(PropSpriteShaderName);
+                if (shader != null && shader.isSupported)
+                    _fallbackPropMaterial = new Material(shader) { name = "MapPropOcclusionSpriteFallback" };
+            }
+            return _fallbackPropMaterial;
+        }
+
+        public static Material ResolveGroundOverlayMaterial()
+        {
+            var resourceMaterial = Resources.Load<Material>(GroundOverlaySpriteMaterialResourcePath);
+            if (resourceMaterial != null) return resourceMaterial;
+
+            if (_fallbackGroundOverlayMaterial == null)
+            {
+                var shader = Resources.Load<Shader>(GroundOverlaySpriteMaterialResourcePath) ?? Shader.Find(GroundOverlaySpriteShaderName);
+                if (shader != null && shader.isSupported)
+                    _fallbackGroundOverlayMaterial = new Material(shader) { name = "MapGroundOverlaySpriteFallback" };
+            }
+            return _fallbackGroundOverlayMaterial;
+        }
+
         public static Func<SpriteRenderer, Material> ForegroundMaterialResolver { get; set; }
 
         /// <summary>Applies or restores the sprite material for an actor/pet/NPC without per-frame allocations.</summary>
@@ -146,31 +182,53 @@ namespace MmorpgClient.World.Occlusion
         }
 
         /// <summary>
-        /// Optionally loads <c>&lt;resourceFolder&gt;occlusion.json</c> and attaches a renderer to <paramref name="mapRoot"/>.
-        /// Missing occlusion config is normal and returns null quietly; malformed config logs an error and skips occlusion.
+        /// Optionally loads <c>occlusion.json</c> (checking appearance leaf, revision parent, then map key folder)
+        /// and attaches a renderer to <paramref name="mapRoot"/>.
+        /// When <paramref name="enablePropDepth"/> is true, still activates the top-down depth band so
+        /// alpha-tested transparent props (city gates, buildings, trees) occlude actors with semi-transparent silhouettes.
         /// </summary>
-        public static MapOcclusionRenderer TryAttachFromResources(GameObject mapRoot, string resourceFolder, Rect worldRect)
+        public static MapOcclusionRenderer TryAttachFromResources(
+            GameObject mapRoot,
+            string resourceFolder,
+            Rect worldRect,
+            string mapKey = null,
+            bool enablePropDepth = false,
+            bool includeBakedPlateOnly = true)
         {
-            if (mapRoot == null || string.IsNullOrEmpty(resourceFolder)) return null;
-            var asset = Resources.Load<TextAsset>(resourceFolder + MapOcclusionData.ResourceFileName);
-            if (asset == null) return null;
+            if (mapRoot == null) return null;
+            var data = TryLoadOcclusionData(resourceFolder, mapKey);
+            if (data != null && !data.IsEmpty)
+                return Attach(mapRoot, data, worldRect, enablePropDepth, includeBakedPlateOnly);
+            return enablePropDepth ? AttachPropDepthOnly(mapRoot, worldRect) : null;
+        }
 
-            try
-            {
-                var data = MapOcclusionData.Parse(asset.text);
-                return Attach(mapRoot, data, worldRect);
-            }
-            catch (Exception ex)
-            {
-                Debug.LogError($"[MapOcclusion] Failed to load {resourceFolder}{MapOcclusionData.ResourceFileName}: {ex.Message}");
-                return null;
-            }
+        /// <summary>
+        /// Activates top-down depth occlusion for maps whose foreground gates/buildings/trees are separate
+        /// alpha-tested transparent prop sprites (e.g. modular scenes or layered Plan 2 maps).
+        /// </summary>
+        public static MapOcclusionRenderer AttachPropDepthOnly(GameObject mapRoot, Rect worldRect)
+        {
+            if (mapRoot == null || worldRect.width <= 0f || worldRect.height <= 0f) return null;
+            var go = new GameObject(ChildObjectName);
+            go.transform.SetParent(mapRoot.transform, false);
+            go.transform.localPosition = Vector3.zero;
+            go.transform.localRotation = Quaternion.identity;
+            go.transform.localScale = Vector3.one;
+
+            var component = go.AddComponent<MapOcclusionRenderer>();
+            component.ConfigurePropDepthOnly(worldRect);
+            return component;
         }
 
         /// <summary>Attaches a depth-mask renderer and compiled fade zones built from <paramref name="data"/>.</summary>
-        public static MapOcclusionRenderer Attach(GameObject mapRoot, MapOcclusionData data, Rect worldRect)
+        public static MapOcclusionRenderer Attach(
+            GameObject mapRoot,
+            MapOcclusionData data,
+            Rect worldRect,
+            bool enablePropDepth = false,
+            bool includeBakedPlateOnly = true)
         {
-            if (mapRoot == null || data == null || data.IsEmpty) return null;
+            if (mapRoot == null || data == null || (data.IsEmpty && !enablePropDepth)) return null;
             data.Validate();
 
             var go = new GameObject(ChildObjectName);
@@ -182,7 +240,7 @@ namespace MmorpgClient.World.Occlusion
             var component = go.AddComponent<MapOcclusionRenderer>();
             try
             {
-                component.Configure(data, worldRect);
+                component.Configure(data, worldRect, enablePropDepth, includeBakedPlateOnly);
                 return component;
             }
             catch
@@ -193,15 +251,88 @@ namespace MmorpgClient.World.Occlusion
             }
         }
 
-        private void Configure(MapOcclusionData data, Rect worldRect)
+        public static string[] ResolveOcclusionResourceCandidates(string resourceFolder, string mapKey = null)
+        {
+            var candidates = new List<string>(3);
+            if (!string.IsNullOrEmpty(resourceFolder))
+            {
+                string normalized = resourceFolder.Replace('\\', '/');
+                if (!normalized.EndsWith("/", StringComparison.Ordinal)) normalized += "/";
+                candidates.Add(normalized + MapOcclusionData.ResourceFileName);
+
+                // Revision-level fallback: strip "/spring/<sha>/" or "/mid-autumn/<sha>/" so both festivals share one file.
+                foreach (var marker in new[] { "/spring/", "/mid-autumn/", "/normal/" })
+                {
+                    int idx = normalized.IndexOf(marker, StringComparison.OrdinalIgnoreCase);
+                    if (idx > 0)
+                    {
+                        string revCandidate = normalized.Substring(0, idx + 1) + MapOcclusionData.ResourceFileName;
+                        if (!candidates.Contains(revCandidate)) candidates.Add(revCandidate);
+                        break;
+                    }
+                }
+
+                // Infer mapKey from "World/QdaoMaps20261102/<mapKey>/..." when caller omitted mapKey.
+                if (string.IsNullOrEmpty(mapKey))
+                {
+                    const string prefix = "World/QdaoMaps20261102/";
+                    int pIdx = normalized.IndexOf(prefix, StringComparison.OrdinalIgnoreCase);
+                    if (pIdx >= 0)
+                    {
+                        int start = pIdx + prefix.Length;
+                        int slash = normalized.IndexOf('/', start);
+                        if (slash > start) mapKey = normalized.Substring(start, slash - start);
+                    }
+                }
+            }
+
+            if (!string.IsNullOrEmpty(mapKey))
+            {
+                string mapCandidate = $"World/QdaoMaps20261102/{mapKey}/{MapOcclusionData.ResourceFileName}";
+                if (!candidates.Contains(mapCandidate)) candidates.Add(mapCandidate);
+            }
+
+            return candidates.ToArray();
+        }
+
+        private static MapOcclusionData TryLoadOcclusionData(string resourceFolder, string mapKey)
+        {
+            var candidates = ResolveOcclusionResourceCandidates(resourceFolder, mapKey);
+            for (int i = 0; i < candidates.Length; i++)
+            {
+                var asset = Resources.Load<TextAsset>(candidates[i]);
+                if (asset == null) continue;
+                try
+                {
+                    return MapOcclusionData.Parse(asset.text);
+                }
+                catch (Exception ex)
+                {
+                    Debug.LogError($"[MapOcclusion] Failed to load {candidates[i]}: {ex.Message}");
+                    return null;
+                }
+            }
+            return null;
+        }
+
+        private void ConfigurePropDepthOnly(Rect worldRect)
         {
             _worldRect = worldRect;
+            _hasPropDepthOccluders = true;
+            _fadeZones = Array.Empty<CompiledFadeZone>();
+            RegisterAsTopmost();
+        }
+
+        private void Configure(MapOcclusionData data, Rect worldRect, bool enablePropDepth, bool includeBakedPlateOnly)
+        {
+            _worldRect = worldRect;
+            _hasPropDepthOccluders = enablePropDepth;
             _fadeZones = OcclusionDepthMapper.CompileFadeZones(data, worldRect);
             RegisterAsTopmost();
 
             if (!data.HasOccluders) return;
 
-            var mesh = MapOcclusionMeshBuilder.BuildMergedMesh(data, worldRect);
+            var mesh = MapOcclusionMeshBuilder.BuildMergedMesh(data, worldRect, includeBakedPlateOnly);
             if (mesh == null) return;
 
             var material = ResolveDepthMaskMaterial(out bool owned);
@@ -271,6 +402,7 @@ namespace MmorpgClient.World.Occlusion
             DestroyOwned(_ownedDepthMaterial);
             _ownedMesh = null;
             _ownedDepthMaterial = null;
+            _hasPropDepthOccluders = false;
             _fadeZones = Array.Empty<CompiledFadeZone>();
         }
 
@@ -279,8 +411,12 @@ namespace MmorpgClient.World.Occlusion
         public static void ResetSharedFallbackMaterialsForTests()
         {
             DestroyOwned(_fallbackActorMaterial);
+            DestroyOwned(_fallbackPropMaterial);
+            DestroyOwned(_fallbackGroundOverlayMaterial);
             DestroyOwned(_fallbackDefaultSpriteMaterial);
             _fallbackActorMaterial = null;
+            _fallbackPropMaterial = null;
+            _fallbackGroundOverlayMaterial = null;
             _fallbackDefaultSpriteMaterial = null;
         }
 

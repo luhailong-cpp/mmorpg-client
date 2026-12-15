@@ -115,7 +115,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             var shade=_root.gameObject.AddComponent<Image>();shade.color=new Color(.025f,.10f,.08f,.68f);shade.raycastTarget=true;
             _root.gameObject.AddComponent<GameplayInputBlocker>();
             var frame=QdaoUguiFactory.CreateCenteredRect("SceneChannelFrame",_root,FrameWidth,FrameHeight);
-            frame.localScale=UnityEngine.Vector3.one*(2560f/1931f);
+            QdaoMaster1to1.AttachSafeFit(frame,FrameWidth,FrameHeight,1352f,FrameHeight);
             FidelityArt(frame,"scene_skin",0,0,FrameWidth,FrameHeight);
             var topClose=QdaoUguiFactory.CreateHitButton("SceneChannelTopClose",frame,1547,30,86,86);topClose.onClick.AddListener(Hide);
             _current=Text(frame,"",600,112,730,40,26,Ink,alignment:TextAlignmentOptions.Center);_current.name="SceneChannelCurrent";

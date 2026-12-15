@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using MmorpgClient.Game.WorldTravel;
+using MmorpgClient.Localization;
 using MmorpgClient.World.CurrentMaps;
 using TMPro;
 using UnityEngine;
@@ -10,7 +11,7 @@ using static MmorpgClient.UI.Ugui.Gameplay.GameplayUiArt;
 namespace MmorpgClient.UI.Ugui.Gameplay
 {
     /// <summary>
-    /// 世界地图 7 大地理模块交互与模块内小地图点击直入面板（覆盖全部 52 张接入地图）。
+    /// 世界地图 7 大地理模块交互与模块内小地图点击直入面板（覆盖全部已接入地图）。
     /// 点击大地图任意地理模块 → 展示该模块下全部小地图卡片（带缩略图、连通提示、一键进入与无缝寻路前往）。
     /// </summary>
     public sealed partial class CityTravelWindow
@@ -32,6 +33,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
         private sealed class RegionSubMapCard
         {
             public uint SceneConfigId;
+            public bool Online;
             public GameObject Root;
             public Button CardButton;
             public Button EnterButton;
@@ -47,6 +49,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
         private RectTransform _regionCardsRoot;
         private TMP_Text _regionPanelTitle;
         private TMP_Text _regionPanelSubtitle;
+        private TMP_Text _regionAllDestinationsLabel;
         private WorldRegionModule _activeRegion;
 
         private void BuildWorldRegionModules(RectTransform frame)
@@ -74,15 +77,16 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             _regionPanelSubtitle = Text(_regionPanel, "", 48f, 68f, 1280f, 30f, 22f, Muted);
             _regionPanelSubtitle.name = "WorldMapRegionPanelSubtitle";
 
-            var allBtn = WorldMapButton("RegionOpenAllDestinations", "全部 52 处", _regionPanel, 1368f, 24f, 214f, 52f,
+            var allBtn = WorldMapButton("RegionOpenAllDestinations", "", _regionPanel, 1368f, 24f, 214f, 52f,
                 "drawer_tab_active", Cream, 24f, () =>
                 {
                     CloseRegionPanel();
                     OpenOptions();
                 });
             allBtn.name = "RegionOpenAllDestinations";
+            _regionAllDestinationsLabel = allBtn.GetComponentInChildren<TMP_Text>();
 
-            var closeBtn = FidelityButton(_regionPanel, "返回全图", 1598f, 24f, 160f, 52f, CloseRegionPanel, 24f);
+            var closeBtn = FidelityButton(_regionPanel, UiText.Get(UiTextIds.UI_GAMEPLAY_1237), 1598f, 24f, 160f, 52f, CloseRegionPanel, 24f);
             closeBtn.name = "CloseRegionPanel";
 
             _regionCardsRoot = QdaoUguiFactory.CreateRect("WorldMapRegionCards", _regionPanel, 40f, 114f, 1720f, 554f);
@@ -110,15 +114,16 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                 OpenRegionPanel(region);
             });
 
-            var title = Text(button.transform, region.Name, 26f, 12f, w - 52f, 44f, 25f, Ink,
+            var title = Text(button.transform, WorldPortalCatalog.ResolveRegionName(region), 26f, 12f, w - 52f, 44f, 25f, Ink,
                 alignment: TextAlignmentOptions.Center);
             title.name = "RegionPinTitle";
             title.raycastTarget = false;
+            ShrinkToFit(title);
 
             // 与 WorldMapV2 官方图钉一致：小胶囊挂在玉牌正下方，避免双行压到下金边
             var subPill = WorldMapImage("RegionPinSubPill", button.transform, (w - 156f) * 0.5f, 65f, 156f, 32f, "heat_pill_quiet");
             subPill.raycastTarget = false;
-            var sub = Text(subPill.transform, $"{region.SceneIds.Count}处地图 · 进入", 8f, 0f, 140f, 32f, 17f, QuietInk,
+            var sub = Text(subPill.transform, UiText.Format(UiTextIds.UI_GAMEPLAY_1238, region.SceneIds.Count), 8f, 0f, 140f, 32f, 17f, QuietInk,
                 alignment: TextAlignmentOptions.Center);
             sub.name = "RegionPinSub";
             sub.raycastTarget = false;
@@ -158,8 +163,11 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             _activeRegion = region;
             _travelPanel.gameObject.SetActive(false);
             _regionPanel.gameObject.SetActive(true);
-            _regionPanelTitle.text = $"{region.Name}（{region.SceneIds.Count} 张已接入地图）";
-            _regionPanelSubtitle.text = region.Subtitle + " · 点击任意小地图直接进入，或选择「寻路前往」沿出口无缝走到";
+            _regionPanelTitle.text = UiText.Format(UiTextIds.UI_GAMEPLAY_1239,
+                WorldPortalCatalog.ResolveRegionName(region), region.SceneIds.Count);
+            _regionPanelSubtitle.text = UiText.Format(UiTextIds.UI_GAMEPLAY_1240,
+                WorldPortalCatalog.ResolveRegionSubtitle(region));
+            _regionAllDestinationsLabel.text = UiText.Format(UiTextIds.UI_GAMEPLAY_1236, _onlineDestinations.Count);
             RebuildRegionSubMapCards(region);
         }
 
@@ -220,13 +228,14 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                 if (!string.IsNullOrEmpty(previewPath))
                     rawImg.texture = Resources.Load<Texture2D>(previewPath);
 
-                string friendlyName = WorldPortalCatalog.ResolveFriendlyName(sceneId, ResolveWorldMapName(sceneId));
+                string friendlyName = ResolveWorldMapName(sceneId);
                 bool isCurrent = sceneId == _currentScene;
-                var nameLabel = Text(cardRect, isCurrent ? friendlyName + " · 当前所在" : friendlyName,
+                var nameLabel = Text(cardRect, isCurrent ? UiText.Format(UiTextIds.UI_GAMEPLAY_1241, friendlyName) : friendlyName,
                     16f, 152f, cardW - 32f, 30f, 24f, isCurrent ? Gold : Ink);
                 nameLabel.name = "SubMapName";
                 nameLabel.overflowMode = TextOverflowModes.Ellipsis;
                 nameLabel.raycastTarget = false;
+                ShrinkToFit(nameLabel);
 
                 var meta = graph?.FindSceneMeta(sceneId);
                 string neighborSummary = BuildNeighborSummary(graph, sceneId, meta);
@@ -238,7 +247,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                 // 双操作钮：左侧「进入地图」（直传），右侧「寻路前往」（无缝出口自动跑图）
                 var enterBtn = WorldMapButton(
                     "WorldMapSubMapEnter_" + sceneId,
-                    isCurrent ? "景致切换" : "进入地图",
+                    UiText.Get(isCurrent ? UiTextIds.UI_GAMEPLAY_1242 : UiTextIds.UI_GAMEPLAY_1243),
                     cardRect,
                     16f,
                     210f,
@@ -252,7 +261,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
 
                 var walkBtn = FidelityButton(
                     cardRect,
-                    isCurrent ? "当前场景" : "寻路前往",
+                    UiText.Get(isCurrent ? UiTextIds.UI_GAMEPLAY_1244 : UiTextIds.UI_GAMEPLAY_1234),
                     210f,
                     210f,
                     186f,
@@ -265,6 +274,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                 _regionSubMapCards.Add(new RegionSubMapCard
                 {
                     SceneConfigId = sceneId,
+                    Online = online,
                     Root = cardRect.gameObject,
                     CardButton = cardButton,
                     EnterButton = enterBtn,
@@ -349,8 +359,8 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                 pin.Title.color = containsTide || containsCurrent || selected ? Cream : Ink;
                 pin.SubLabel.color = QuietInk;
                 pin.SubLabel.text = containsCurrent
-                    ? $"当前域 · {onlineCount}图"
-                    : $"{onlineCount}处地图 · 进入";
+                    ? UiText.Format(UiTextIds.UI_GAMEPLAY_1245, onlineCount)
+                    : UiText.Format(UiTextIds.UI_GAMEPLAY_1238, onlineCount);
                 pin.TideDot.gameObject.SetActive(containsTide);
             }
 
@@ -360,18 +370,18 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                 {
                     var card = _regionSubMapCards[i];
                     bool isCurrent = card.SceneConfigId == _currentScene;
-                    card.CardButton.interactable = !_busy;
-                    card.EnterButton.interactable = !_busy;
-                    card.AutoWalkButton.interactable = !_busy && !isCurrent;
+                    card.CardButton.interactable = card.Online && !_busy;
+                    card.EnterButton.interactable = card.Online && !_busy;
+                    card.AutoWalkButton.interactable = card.Online && !_busy && !isCurrent;
                 }
             }
         }
 
         private static string BuildNeighborSummary(WorldPortalGraph graph, uint sceneId, WorldSceneTopologyMeta meta)
         {
-            if (graph == null) return "点击进入";
+            if (graph == null) return UiText.Get(UiTextIds.UI_GAMEPLAY_1246);
             var outgoing = graph.GetOutgoingPortals(sceneId);
-            if (outgoing.Count == 0) return "独立场景";
+            if (outgoing.Count == 0) return UiText.Get(UiTextIds.UI_GAMEPLAY_1247);
             int shown = Math.Min(2, outgoing.Count);
             string names = "";
             for (int i = 0; i < shown; ++i)
@@ -379,9 +389,10 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                 if (i > 0) names += " / ";
                 names += WorldPortalCatalog.ResolveFriendlyName(outgoing[i].ToSceneId, outgoing[i].ToSceneId.ToString());
             }
-            if (outgoing.Count > shown) names += $" 等{outgoing.Count}处";
-            string hopPrefix = meta != null ? $"{meta.HopsFromMainCity}跳 · 通" : "通";
-            return hopPrefix + names;
+            if (outgoing.Count > shown) names = UiText.Format(UiTextIds.UI_GAMEPLAY_1248, names, outgoing.Count);
+            return meta != null
+                ? UiText.Format(UiTextIds.UI_GAMEPLAY_1249, meta.HopsFromMainCity, names)
+                : UiText.Format(UiTextIds.UI_GAMEPLAY_1250, names);
         }
     }
 }

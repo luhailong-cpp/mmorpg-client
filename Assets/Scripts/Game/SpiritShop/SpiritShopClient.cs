@@ -25,7 +25,7 @@ namespace MmorpgClient.Game.SpiritShop
         public static string UnsupportedMessage => UiText.Get(UiTextIds.GAME_SPIRITSHOP_0001);
         public static string InfoPendingMessage => UiText.Get(UiTextIds.GAME_SPIRITSHOP_0002);
         public static string BuyPendingMessage => UiText.Get(UiTextIds.GAME_MYSTERYMERCHANT_0003);
-        public const string TooFastMessage = "操作太快了，请稍候再试。";
+        public static string TooFastMessage => UiText.Get(UiTextIds.GAME_AFKPASS_0028);
         public static string RecoveryMessage => UiText.Get(UiTextIds.GAME_SPIRITSHOP_0003);
 
         private const string ServerTipPrefix = "server tip=";

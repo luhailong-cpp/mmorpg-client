@@ -60,8 +60,9 @@ namespace MmorpgClient.UI.Ugui.BattleScripts
             shade.raycastTarget = true;
             _root.gameObject.AddComponent<GameplayInputBlocker>();
             var frame = QdaoUguiFactory.CreateCenteredRect("BattleScriptFrame", _root, 1640, 924);
+            QdaoMaster1to1.AttachSafeFit(frame, 1913f, 1020f);
             var shell = QdaoWindowShellV3.MountCenteredOnFrame(
-                frame, 1640f, 924f, QdaoWindowShellKind.ArenaScroll, 1052f,
+                frame, 1640f, 924f, QdaoWindowShellKind.ArenaScroll, 1020f,
                 UiText.Get(UiTextIds.UI_BATTLESCRIPTS_0008), Hide,
                 shellObjectName: "BattleScriptShellV3",
                 titleObjectName: "BattleScriptTitleText",

@@ -956,7 +956,7 @@ namespace MmorpgClient.UI.Ugui.Tournament
                     () =>
                     {
                         string st = unlocked ? UiText.Get(UiTextIds.UI_TOURNAMENT_0142) : UiText.Get(UiTextIds.UI_RANKED_0126);
-                        ShowToast($"【{info.Name}】{st} · {info.ConditionDesc}", isError: false, Time.realtimeSinceStartup);
+                        ShowToast(UiText.Format(UiTextIds.COMMON_BRACKETED_LEAD_FMT, info.Name, $"{st} · {info.ConditionDesc}"), isError: false, Time.realtimeSinceStartup);
                     }, fontSize: 12f);
                 var hRect = (RectTransform)hBtn.transform;
                 TournamentArtCatalog.HonorBadge("Icon", hRect, 34f, 6f, 44f, info, unlocked);
@@ -1389,7 +1389,7 @@ namespace MmorpgClient.UI.Ugui.Tournament
                             TournamentArtCatalog.Load(leyInfo.SpriteKey), false);
                         lImg.preserveAspect = true;
                         leyBtn.targetGraphic = lImg;
-                        string tipMsg = $"{leyInfo.FullName}：{leyInfo.EffectSummary}";
+                        string tipMsg = UiText.Format(UiTextIds.COMMON_LABEL_VALUE_FMT, leyInfo.FullName, leyInfo.EffectSummary);
                         leyBtn.onClick.AddListener(() => ShowToast(tipMsg, isError: false, Time.realtimeSinceStartup));
                         bottomLeftX += 38f;
                     }
@@ -1849,7 +1849,7 @@ namespace MmorpgClient.UI.Ugui.Tournament
                     UiText.Format(UiTextIds.UI_TOURNAMENT_0224,s.SeasonId,s.ChampionSquadName), 20f, TournamentArtCatalog.JadeDeep, bold: true);
                 string subLine = !string.IsNullOrEmpty(s.ChampionMemberSummary) ? s.ChampionMemberSummary : UiText.Get(UiTextIds.GAME_TOURNAMENT_0098);
                 if (s.FinalMvpPlayerId != 0UL && !string.IsNullOrEmpty(s.FinalMvpPlayerName))
-                    subLine += $"  ·  MVP：{s.FinalMvpPlayerName}";
+                    subLine += "  ·  " + UiText.Format(UiTextIds.COMMON_LABEL_VALUE_FMT, "MVP", s.FinalMvpPlayerName);
                 if (s.ThirdPlaceSquadId != 0UL && !string.IsNullOrEmpty(s.ThirdPlaceSquadName))
                     subLine += UiText.Format(UiTextIds.UI_TOURNAMENT_0225,s.ThirdPlaceSquadName);
                 if (s.ChampionHonorBits != 0u)
@@ -2406,7 +2406,7 @@ namespace MmorpgClient.UI.Ugui.Tournament
             var leyCard = TournamentArtCatalog.BorderedCard("LeylineDescCard", _modalContent, 56f, 198f, w - 112f, 44f,
                 TournamentArtCatalog.Ivory, TournamentArtCatalog.Gold, 1.2f);
             TournamentArtCatalog.Label("LeyDesc", leyCard, 14f, 4f, w - 140f, 36f,
-                $"{leyTag}{inspectInfo.FullName}：{inspectInfo.EffectSummary}",
+                UiText.Format(UiTextIds.COMMON_LABEL_VALUE_FMT, leyTag + inspectInfo.FullName, inspectInfo.EffectSummary),
                 15f, TournamentArtCatalog.JadeDeep, TextAlignmentOptions.Center, bold: true);
 
             // 首发 / 替补换阵区（微调行高至 48px，为下方 BO3 局间个人 1..5 换流派快捷条腾出空间，保持 760×540 原图零拉伸）
@@ -2628,7 +2628,7 @@ namespace MmorpgClient.UI.Ugui.Tournament
 
             var selLeyInfo = TournamentFormatting.GetLeylineInfo(_model.WarmupLeylineDraft);
             TournamentArtCatalog.Label("LeyEffect", _modalContent, 52f, 266f, w - 104f, 22f,
-                $"{selLeyInfo.FullName}：{selLeyInfo.EffectSummary}", 13f, TournamentArtCatalog.GoldTagText);
+                UiText.Format(UiTextIds.COMMON_LABEL_VALUE_FMT, selLeyInfo.FullName, selLeyInfo.EffectSummary), 13f, TournamentArtCatalog.GoldTagText);
 
             // 出战阵容勾选（2×2 紧凑排布）
             uint teamSize = overview?.Season?.BattleTeamSize > 0 ? overview.Season.BattleTeamSize : 3u;

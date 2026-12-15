@@ -15,7 +15,7 @@ namespace MmorpgClient.World.Occlusion
     /// </summary>
     public static class MapOcclusionMeshBuilder
     {
-        public static Mesh BuildMergedMesh(MapOcclusionData data, Rect worldRect)
+        public static Mesh BuildMergedMesh(MapOcclusionData data, Rect worldRect, bool includeBakedPlateOnly = true)
         {
             if (data == null) throw new ArgumentNullException(nameof(data));
             data.Validate();
@@ -31,6 +31,8 @@ namespace MmorpgClient.World.Occlusion
             {
                 var occluder = data.occluders[i];
                 if (occluder == null || occluder.polygonPixels == null || occluder.polygonPixels.Length < 3)
+                    continue;
+                if (!includeBakedPlateOnly && occluder.bakedPlateOnly)
                     continue;
 
                 worldPolygon.Clear();

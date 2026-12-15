@@ -59,12 +59,12 @@ namespace MmorpgClient.UI.Ugui.Attribute
                     if (!source.Conditional && source.RawBonusBps != source.EffectiveBonusBps)
                     {
                         string rawText = UiText.Get(UiTextIds.UI_ATTRIBUTE_0068) + Percent(source.RawBonusBps);
-                        detail = string.IsNullOrEmpty(detail) ? rawText : rawText + "；" + detail;
+                        detail = string.IsNullOrEmpty(detail) ? rawText : rawText + UiText.Get(UiTextIds.COMMON_CLAUSE_SEPARATOR) + detail;
                     }
                     if (source.Kind == 3 && !source.Infinite)
                     {
                         string roundsText = UiText.Get(UiTextIds.GAME_AFKPASS_0014) + Number(source.RemainRounds) + UiText.Get(UiTextIds.UI_ATTRIBUTE_0069);
-                        detail = string.IsNullOrEmpty(detail) ? roundsText : roundsText + "；" + detail;
+                        detail = string.IsNullOrEmpty(detail) ? roundsText : roundsText + UiText.Get(UiTextIds.COMMON_CLAUSE_SEPARATOR) + detail;
                     }
                     lines.Add(new SourceLine(kind + " · " + UiText.ResolveServerText(source.Name), value, detail));
                 }
@@ -98,7 +98,7 @@ namespace MmorpgClient.UI.Ugui.Attribute
             var skill = entry?.Definition;
             if (skill == null) return new[] { Unknown, Unknown, Unknown, Unknown };
             string targets = skill.maxTargets == 0 || skill.TargetLabel == Unknown ? Unknown :
-                skill.TargetLabel + UiText.Get(UiTextIds.UI_ATTRIBUTE_0078) + Number(skill.maxTargets) + UiText.Get(UiTextIds.UI_ATTRIBUTE_0079);
+                UiText.Format(UiTextIds.UI_ATTRIBUTE_0078, skill.TargetLabel, Number(skill.maxTargets));
             string mana = (skill.manaPercent * 100).ToString("0.##", CultureInfo.InvariantCulture) + UiText.Get(UiTextIds.UI_ATTRIBUTE_0080);
             string cooldown = Number(skill.cooldownRounds) + UiText.Get(UiTextIds.UI_ATTRIBUTE_0069);
             var preview = current?.Previews.FirstOrDefault(p => p.SkillTableId == id);
@@ -106,14 +106,14 @@ namespace MmorpgClient.UI.Ugui.Attribute
             bool known = preview?.Complete == true && preview.SkillTableId == id &&
                 !double.IsNaN(preview.BaseValue) && !double.IsInfinity(preview.BaseValue);
             if (known) mana = Number(preview.ManaCost) + UiText.Get(UiTextIds.UI_ATTRIBUTE_0081);
-            string amount = known ? Number(preview.ReferenceValue) + UiText.Get(UiTextIds.UI_ATTRIBUTE_0082) +
-                preview.BaseValue.ToString("0.##", CultureInfo.InvariantCulture) + "）" : Unknown;
+            string amount = known ? UiText.Format(UiTextIds.UI_ATTRIBUTE_0082, Number(preview.ReferenceValue),
+                preview.BaseValue.ToString("0.##", CultureInfo.InvariantCulture)) : Unknown;
             if (id == ShieldSkillId)
                 return new[] { known && !preview.Learned ? UiText.Get(UiTextIds.UI_ATTRIBUTE_0083) : UiText.Get(UiTextIds.UI_ATTRIBUTE_0084), targets, (known ? amount : UiText.Get(UiTextIds.UI_ATTRIBUTE_0085)) + UiText.Get(UiTextIds.UI_ATTRIBUTE_0086),
                     (skill.durationRounds == 0 ? Unknown : Number(skill.durationRounds) + UiText.Get(UiTextIds.UI_ATTRIBUTE_0069)) + " / " + mana + " / " + cooldown };
             return new[] { known ? UiText.Get(UiTextIds.UI_ATTRIBUTE_0087) + amount : UiText.Get(UiTextIds.UI_ATTRIBUTE_0088), targets,
-                known ? preview.Learned ? Number(preview.ReferenceRank) + UiText.Get(UiTextIds.UI_ATTRIBUTE_0089) : UiText.Get(UiTextIds.UI_ATTRIBUTE_0090) :
-                    entry.Rank == 0 ? UiText.Get(UiTextIds.UI_ATTRIBUTE_0091) : Number(entry.Rank) + UiText.Get(UiTextIds.UI_ATTRIBUTE_0092), mana + " / " + cooldown };
+                known ? preview.Learned ? UiText.Format(UiTextIds.UI_ATTRIBUTE_0089, Number(preview.ReferenceRank)) : UiText.Get(UiTextIds.UI_ATTRIBUTE_0090) :
+                    entry.Rank == 0 ? UiText.Get(UiTextIds.UI_ATTRIBUTE_0091) : UiText.Format(UiTextIds.UI_ATTRIBUTE_0092, Number(entry.Rank)), mana + " / " + cooldown };
         }
     }
 }

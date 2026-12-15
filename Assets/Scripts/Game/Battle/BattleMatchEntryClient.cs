@@ -212,7 +212,7 @@ namespace MmorpgClient.Game.Battle
             if (!CanStart()) return false;
             if (dungeonConfigId == 0)
             {
-                ShowStatus("请选择技能克隆玩法子模式");
+                ShowStatus(UiText.Get(UiTextIds.GAME_BATTLE_0236));
                 return false;
             }
             if (sideSize < CurrentSize || sideSize > 5)
@@ -233,7 +233,7 @@ namespace MmorpgClient.Game.Battle
             }
             if (!ConsumeLocalQuota(MessageIds.JoinQueue)) return false;
             _battle.JoinQueue(Match.MatchMode.SkillClone, dungeonConfigId, sideSize, 0u, 0u, 0u);
-            ShowSoloStatus($"已开始匹配万法同源 {sideSize}V{sideSize}…");
+            ShowSoloStatus(UiText.Format(UiTextIds.GAME_BATTLE_0237, sideSize));
             return _battle.Phase != BattlePhase.None;
         }
 

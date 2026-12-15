@@ -143,6 +143,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             shade.raycastTarget = true;
             _root.gameObject.AddComponent<GameplayInputBlocker>();
             var frame = QdaoUguiFactory.CreateCenteredRect("MysteryMerchantFrame", _root, FrameWidth, FrameHeight);
+            QdaoMaster1to1.AttachSafeFit(frame, 2228f, 1044f);
             var shell = QdaoWindowShellV3.MountCenteredOnFrame(
                 frame, FrameWidth, FrameHeight, QdaoWindowShellKind.ShopTreasure, 1044f,
                 TitleText, Hide,

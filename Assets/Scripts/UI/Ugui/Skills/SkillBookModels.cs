@@ -115,7 +115,7 @@ namespace MmorpgClient.UI.Ugui.Skills
             5 => UiText.Get(UiTextIds.UI_SKILLS_0002),
             6 => UiText.Get(UiTextIds.UI_SKILLS_0003),
             7 => UiText.Get(UiTextIds.UI_SKILLS_0004),
-            _ => UiText.Get(UiTextIds.UI_GAMEPLAY_0366) + schemeId,
+            _ => UiText.Format(UiTextIds.UI_GAMEPLAY_0366, schemeId),
         };
 
         public static string DescribeRoleTag(uint roleTag) => roleTag switch

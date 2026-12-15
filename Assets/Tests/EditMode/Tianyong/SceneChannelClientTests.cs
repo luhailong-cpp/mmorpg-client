@@ -602,12 +602,12 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
 
         // ── 切线:同步应答 ───────────────────────────────────────────────────
 
-        [TestCase((uint)scene_error.KEnterSceneYouInCurrentScene, SceneChannelClient.AlreadyOnLineMessage)]
-        [TestCase((uint)scene_error.KEnterSceneChangingScene, SceneChannelClient.ChangingSceneMessage)]
-        [TestCase((uint)scene_error.KEnterSceneFailed, SceneChannelClient.SwitchRejectedMessage)]
-        [TestCase((uint)common_error.KRateLimitExceeded, SceneChannelClient.TooFastMessage)]
-        [TestCase((uint)common_error.KServiceUnavailable, SceneChannelClient.ServerBusyMessage)]
-        [TestCase((uint)scene_error.KEnterSceneServerBusy, SceneChannelClient.ServerBusyMessage)]
+        [TestCase((uint)scene_error.KEnterSceneYouInCurrentScene, "已在该线路。")]
+        [TestCase((uint)scene_error.KEnterSceneChangingScene, "正在切换场景，请稍候。")]
+        [TestCase((uint)scene_error.KEnterSceneFailed, "当前无法切线（战斗中或服务器繁忙）。")]
+        [TestCase((uint)common_error.KRateLimitExceeded, "操作太快了，请稍候再试。")]
+        [TestCase((uint)common_error.KServiceUnavailable, "服务器繁忙，请稍后再试。")]
+        [TestCase((uint)scene_error.KEnterSceneServerBusy, "服务器繁忙，请稍后再试。")]
         public void SyncReply_WithTip_FailsImmediatelyWithMatchingText(uint tipId, string expected)
         {
             LoadDirectory();

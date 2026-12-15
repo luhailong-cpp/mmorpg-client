@@ -115,7 +115,8 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             Viewport.UiViewportHost.Attach(canvasObject, null, Viewport.UiViewportLayoutKind.NativeDual);
             _hud = QdaoUguiFactory.CreateStretch("HudRoot", design, Vector4.zero);
             QdaoUguiFactory.ConfigureHudCanvas(_hud);
-            _safeRoot = QdaoUguiFactory.CreateStretch("CityNpcSafeArea", canvasObject.transform, Vector4.zero);
+            var windowCanvas = QdaoMaster1to1.CreateWindowCanvas(transform, "CityNpcWindowCanvas", CanvasSortingOrder);
+            _safeRoot = QdaoUguiFactory.CreateStretch("CityNpcSafeArea", windowCanvas.transform, Vector4.zero);
 
             for (int i = 0; i < CityNpcCatalog.Npcs.Count; ++i)
             {
@@ -692,8 +693,8 @@ namespace MmorpgClient.UI.Ugui.Gameplay
         private static string ResolveArchiveName(string rawAppearanceId)
         {
             if (AppearanceBiographyCatalog.TryGetByRawAppearanceId(rawAppearanceId, out var bio) && bio != null)
-                return string.IsNullOrEmpty(bio.Nickname) ? bio.ArchiveName : $"{bio.ArchiveName}（{bio.Nickname}）";
-            return QdaoCharacterCatalog.Find(rawAppearanceId)?.Name ?? UiText.Get(UiTextIds.UI_GAMEPLAY_0220);
+                return bio.DisplayArchiveName;
+            return QdaoCharacterCatalog.ResolvePlayerFacingName(rawAppearanceId) ?? UiText.Get(UiTextIds.UI_GAMEPLAY_0220);
         }
 
         private static uint ResolveActiveTideSceneId()

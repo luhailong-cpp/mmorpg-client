@@ -1543,7 +1543,7 @@ namespace MmorpgClient.Game.Guild
             switch (lobby.State)
             {
                 case GuildTrialLobbyState.Pending:
-                    return UiText.Get(UiTextIds.GAME_GUILD_0093) + lobby.AcceptedPlayerIds.Count + "/" + lobby.MemberPlayerIds.Count + "）。";
+                    return UiText.Format(UiTextIds.GAME_GUILD_0093, lobby.AcceptedPlayerIds.Count, lobby.MemberPlayerIds.Count);
                 case GuildTrialLobbyState.Launching:
                 case GuildTrialLobbyState.Launched:
                     return UiText.Get(UiTextIds.GAME_GUILD_0094);
@@ -1925,7 +1925,7 @@ namespace MmorpgClient.Game.Guild
                 case GuildTrialLobbyState.Pending:
                     if (AwaitsTrialResponse(lobby, PlayerId))
                         return MemberDisplayName(lobby.InitiatorPlayerId) + UiText.Get(UiTextIds.GAME_GUILD_0141);
-                    return UiText.Get(UiTextIds.GAME_GUILD_0142) + lobby.AcceptedPlayerIds.Count + "/" + lobby.MemberPlayerIds.Count + "）。";
+                    return UiText.Format(UiTextIds.GAME_GUILD_0142, lobby.AcceptedPlayerIds.Count, lobby.MemberPlayerIds.Count);
                 case GuildTrialLobbyState.Launching: return UiText.Get(UiTextIds.GAME_GUILD_0143);
                 case GuildTrialLobbyState.Launched: return UiText.Get(UiTextIds.GAME_GUILD_0144);
                 case GuildTrialLobbyState.Ended: return LobbyEndText(lobby);

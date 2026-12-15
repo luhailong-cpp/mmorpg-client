@@ -1,5 +1,6 @@
 using System;
 using MmorpgClient.Game.WorldTravel;
+using MmorpgClient.Localization;
 using MmorpgClient.UI.Ugui;
 using TMPro;
 using UnityEngine;
@@ -121,6 +122,9 @@ namespace MmorpgClient.World.Tianyong
                 QdaoUguiTheme.Html("#FFF3D6"), TextAlignmentOptions.MidlineLeft);
             _navBannerText.raycastTarget = false;
             _navBannerText.overflowMode = TextOverflowModes.Ellipsis;
+            _navBannerText.fontSizeMax = 22f;
+            _navBannerText.fontSizeMin = 14f;
+            _navBannerText.enableAutoSizing = true;
 
             var cancelRect = QdaoUguiFactory.CreateRect("CancelCrossMapNavBtn", _navBannerRoot, 616f, 9f, 124f, 36f);
             var cancelImg = cancelRect.gameObject.AddComponent<Image>();
@@ -128,7 +132,7 @@ namespace MmorpgClient.World.Tianyong
             _navCancelButton = cancelRect.gameObject.AddComponent<Button>();
             _navCancelButton.targetGraphic = cancelImg;
             _navCancelButton.onClick.AddListener(() => _onCancelNavigation?.Invoke());
-            var cancelLabel = QdaoUguiFactory.CreateText("CancelLabel", cancelRect, 0f, 0f, 124f, 36f, "停止寻路", 20f,
+            var cancelLabel = QdaoUguiFactory.CreateText("CancelLabel", cancelRect, 0f, 0f, 124f, 36f, UiText.Get(UiTextIds.WORLD_TIANYONG_0049), 20f,
                 QdaoUguiTheme.Html("#FFF8E8"), TextAlignmentOptions.Center);
             cancelLabel.raycastTarget = false;
 
@@ -211,8 +215,8 @@ namespace MmorpgClient.World.Tianyong
         public void ShowArrivalBanner(string sceneName, string subtitle = null)
         {
             if (_arrivalGroup == null || _arrivalTitle == null) return;
-            _arrivalTitle.text = "踏入 · " + sceneName;
-            _arrivalSubtitle.text = string.IsNullOrWhiteSpace(subtitle) ? "山海通衢 · 无缝流转" : subtitle;
+            _arrivalTitle.text = UiText.Format(UiTextIds.WORLD_TIANYONG_0050, sceneName);
+            _arrivalSubtitle.text = string.IsNullOrWhiteSpace(subtitle) ? UiText.Get(UiTextIds.WORLD_TIANYONG_0051) : subtitle;
             _arrivalGroup.gameObject.SetActive(true);
             _arrivalGroup.alpha = 1f;
             _arrivalRemaining = ArrivalHoldSeconds + ArrivalFadeSeconds;

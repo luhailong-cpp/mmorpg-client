@@ -776,8 +776,8 @@ namespace MmorpgClient.UI.Ugui.Jubaozhai
                 string designatedNote = designatedId != 0 ? UiText.Format(UiTextIds.UI_JUBAOZHAI_0084,designatedId) : "";
                 string noticeNote = MarketP50DisplayModel.DescribeNoticeTier(assets.ItemUuids.Count > 0 || assets.PetId != 0);
                 string loadoutWarn = FormatSelectedLoadoutWarning(assets, auction ? UiText.Get(UiTextIds.UI_JUBAOZHAI_0085) : UiText.Get(UiTextIds.GAME_JUBAOZHAI_0085));
-                Confirm(UiText.Get(UiTextIds.UI_JUBAOZHAI_0086) + _selectedName + "」，" + (auction ? UiText.Get(UiTextIds.UI_JUBAOZHAI_0087) : UiText.Get(UiTextIds.UI_JUBAOZHAI_0088)) + EconomyFormat.FormatSilver(amount)
-                    + UiText.Get(UiTextIds.UI_JUBAOZHAI_0089) + hour + UiText.Get(UiTextIds.UI_GUILD_0267) + designatedNote + UiText.Get(UiTextIds.UI_JUBAOZHAI_0090) + noticeNote + UiText.Get(UiTextIds.UI_JUBAOZHAI_0091) + loadoutWarn,
+                string priceText = UiText.Format(auction ? UiTextIds.UI_JUBAOZHAI_0087 : UiTextIds.UI_JUBAOZHAI_0088, EconomyFormat.FormatSilver(amount));
+                Confirm(UiText.Format(UiTextIds.UI_JUBAOZHAI_0086, _selectedName, priceText, hour, designatedNote, noticeNote, loadoutWarn),
                     () => { if (auction) _client.CreateLot(assets, 0, amount, step, duration); else _client.Consign(assets, 0, amount, duration, designatedId); });
             };
             Action(UiText.Get(UiTextIds.UI_JUBAOZHAI_0092), 24, 296, 440, () => publish(false), true);
@@ -792,8 +792,7 @@ namespace MmorpgClient.UI.Ugui.Jubaozhai
                 if (!Positive(target, out var buyer) || !Positive(wanted, out var gold)) return;
                 var seller = _selection.Clone();
                 string loadoutWarn = FormatSelectedLoadoutWarning(seller, UiText.Get(UiTextIds.UI_JUBAOZHAI_0097));
-                Confirm(UiText.Get(UiTextIds.UI_JUBAOZHAI_0098) + buyer + UiText.Get(UiTextIds.UI_JUBAOZHAI_0099) + _selectedName + UiText.Get(UiTextIds.UI_JUBAOZHAI_0100) + EconomyFormat.FormatSilver(gold)
-                    + UiText.Get(UiTextIds.UI_JUBAOZHAI_0101) + loadoutWarn,
+                Confirm(UiText.Format(UiTextIds.UI_JUBAOZHAI_0098, buyer, _selectedName, EconomyFormat.FormatSilver(gold), loadoutWarn),
                     () => _client.CreateTrade(buyer, seller, new TradeAssetSelection { CurrencyType = 0, CurrencyAmount = gold }));
             }, true);
         }
@@ -912,7 +911,7 @@ namespace MmorpgClient.UI.Ugui.Jubaozhai
                     var loadoutRefs = item.MaxStack == 1
                         ? EquipLoadoutModel.ReferencedSchemesOf(loadouts, item.ItemId)
                         : Array.Empty<string>();
-                    string loadoutTag = loadoutRefs.Count > 0 ? UiText.Get(UiTextIds.UI_JUBAOZHAI_0119) + string.Join("/", loadoutRefs) + "】" : "";
+                    string loadoutTag = loadoutRefs.Count > 0 ? UiText.Format(UiTextIds.UI_JUBAOZHAI_0119, string.Join("/", loadoutRefs)) : "";
                     Text(item.Name + " × " + item.Count + (item.MaxStack == 1 ? UiText.Get(UiTextIds.UI_JUBAOZHAI_0120) : "")
                         + loadoutTag
                         + (held != 0 ? UiText.Get(UiTextIds.UI_JUBAOZHAI_0121) + held + UiText.Get(UiTextIds.UI_JUBAOZHAI_0122) + available : ""), 24, y, 1450);

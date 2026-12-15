@@ -283,7 +283,7 @@ namespace MmorpgClient.UI.Ugui.Team
                 TeamUiArt.Art(row, "application_card", 0, 0, 996, 132);
                 Portrait(row, role);
                 Label(row, TeamViewMapper.DisplayName(role), 142, 7, 568, 49, 30, Jade);
-                string details = (role.Level > 0 ? role.Level + UiText.Get(UiTextIds.UI_GUILD_0374) : "") +
+                string details = (role.Level > 0 ? UiText.Format(UiTextIds.UI_GUILD_0374, role.Level) : "") +
                     (!string.IsNullOrEmpty(role.SchoolName) ? "  " + role.SchoolName : "") +
                     (!role.OnlineStatusKnown ? UiText.Get(UiTextIds.UI_TEAM_0089) : role.IsOnline ? UiText.Get(UiTextIds.UI_TEAM_0090) : UiText.Get(UiTextIds.UI_TEAM_0091));
                 Label(row, details.Trim(), 142, 50, 568, 42, 23, Muted);

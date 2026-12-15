@@ -180,9 +180,13 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             UiText.Get(UiTextIds.UI_GAMEPLAY_0889) + activity.CompletedCount + "/" + (activity.CompletionLimit == 0 ? "—" : activity.CompletionLimit.ToString());
         private static string ActivityRewardText(IEnumerable<PlayerActivityRewardItem> rewards)
         {
-            var list = rewards?.Select(r => (string.IsNullOrWhiteSpace(r.Name) ? UiText.Get(UiTextIds.GAME_MAIL_0009) + r.ItemConfigId : UiText.ResolveServerText(r.Name)) + " ×" + r.Count +
-                (string.IsNullOrWhiteSpace(r.BindingDescription) ? string.Empty : "（" + UiText.ResolveServerText(r.BindingDescription) + "）")).ToArray();
-            return list == null || list.Length == 0 ? UiText.Get(UiTextIds.UI_GAMEPLAY_0890) : string.Join("、", list);
+            var list = rewards?.Select(r =>
+            {
+                string text = (string.IsNullOrWhiteSpace(r.Name) ? UiText.Get(UiTextIds.GAME_MAIL_0009) + r.ItemConfigId : UiText.ResolveServerText(r.Name)) + " ×" + r.Count;
+                return string.IsNullOrWhiteSpace(r.BindingDescription) ? text
+                    : UiText.Format(UiTextIds.COMMON_NAME_NOTE_FMT, text, UiText.ResolveServerText(r.BindingDescription));
+            }).ToArray();
+            return list == null || list.Length == 0 ? UiText.Get(UiTextIds.UI_GAMEPLAY_0890) : string.Join(UiText.Get(UiTextIds.COMMON_LIST_SEPARATOR), list);
         }
 
         private void RenderActivities()
@@ -442,7 +446,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                         () => { _activityClaimConfirmation = reward.ThresholdId; _activityClaimRule = vitality.RuleId;
                             _activityClaimPeriod = vitality.PeriodId; _activityClaimRevision = vitality.ConfigurationRevision; Render(); }, !_activityRewardBusy);
                     NativeArt(button.transform, i < 2 ? "activity-chest-inactive-purple" : "activity-chest-inactive-red", 3, 9, 73, 66);
-                    var label = NativeText(button.transform, reward.RequiredPoints + UiText.Get(UiTextIds.UI_GAMEPLAY_0948) + state, -24, 75, 130, 36, 14, Muted, TextAlignmentOptions.Center);
+                    var label = NativeText(button.transform, UiText.Format(UiTextIds.UI_GAMEPLAY_0948, reward.RequiredPoints, state), -24, 75, 130, 36, 14, Muted, TextAlignmentOptions.Center);
                     label.textWrappingMode = TextWrappingModes.Normal; label.overflowMode = TextOverflowModes.Overflow;
                 }
             }
@@ -460,7 +464,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             var shade = QdaoUguiFactory.CreateRect("ActivityConfirmationShade", _body, 526, 164, 1238, 468).gameObject.AddComponent<Image>();
             shade.color = new Color(.02f, .12f, .08f, .48f); shade.raycastTarget = true;
             var panel = ActivityPanel(_body, "ActivityClaimConfirmation", 750, 245, 780, 329);
-            NativeText(panel, reward.RequiredPoints + UiText.Get(UiTextIds.UI_GAMEPLAY_0950), 28, 19, 723, 52, 34);
+            NativeText(panel, UiText.Format(UiTextIds.UI_GAMEPLAY_0950, reward.RequiredPoints), 28, 19, 723, 52, 34);
             NativeParagraph(panel, ActivityRewardText(reward.Items), 28, 86, 723, 109, 25);
             string reason = reward.Claimed ? (reward.Durable ? UiText.Get(UiTextIds.UI_GAMEPLAY_0951) : UiText.Get(UiTextIds.UI_GAMEPLAY_0952)) : !reward.CanClaim ? UiText.ResolveServerText(reward.UnavailableReason) : string.Empty;
             NativeText(panel, reason, 28, 203, 723, 39, 22, Muted);

@@ -401,7 +401,7 @@ namespace MmorpgClient.Game.Guild
                         return;
                     }
                     LastLaunchedBattleId = resp.BattleId;
-                    Status = UiText.Get(UiTextIds.GAME_GUILD_0221) + GuildWarText.BattleKindLabel(resp.WarBattleKind) + "！";
+                    Status = UiText.Format(UiTextIds.GAME_GUILD_0340, GuildWarText.BattleKindLabel(resp.WarBattleKind));
                     Changed?.Invoke();
                     if (resp.BattleId != 0) BattleLaunched?.Invoke(resp.BattleId, resp.WarBattleKind);
                 },

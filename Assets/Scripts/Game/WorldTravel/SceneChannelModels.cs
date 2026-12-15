@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.Globalization;
 using MmorpgClient.Localization;
 
 namespace MmorpgClient.Game.WorldTravel
@@ -188,7 +187,7 @@ namespace MmorpgClient.Game.WorldTravel
 
         /// <summary>线名「N线」;线号为 0(目录里找不到当前线)时退回「线路」。</summary>
         public static string LineName(uint channelNo) =>
-            channelNo == 0 ? UiText.Get(UiTextIds.GAME_WORLDTRAVEL_0010) : channelNo.ToString(CultureInfo.InvariantCulture) + UiText.Get(UiTextIds.GAME_WORLDTRAVEL_0011);
+            channelNo == 0 ? UiText.Get(UiTextIds.GAME_WORLDTRAVEL_0010) : UiText.Format(UiTextIds.GAME_WORLDTRAVEL_0011, channelNo);
 
         /// <summary>状态文案。用词与选服界面一致:繁忙,不是拥挤。</summary>
         public static string LoadText(SceneChannelLoad load)
@@ -232,7 +231,7 @@ namespace MmorpgClient.Game.WorldTravel
                 {
                     int seconds = CooldownSecondsCeil(cooldownRemainingSeconds);
                     return seconds > 0
-                        ? UiText.Get(UiTextIds.GAME_WORLDTRAVEL_0023) + seconds.ToString(CultureInfo.InvariantCulture) + UiText.Get(UiTextIds.GAME_WORLDTRAVEL_0024)
+                        ? UiText.Format(UiTextIds.GAME_WORLDTRAVEL_0023, seconds)
                         : UiText.Get(UiTextIds.GAME_WORLDTRAVEL_0025);
                 }
                 case SceneChannelBlockReason.LineMissing: return UiText.Get(UiTextIds.GAME_WORLDTRAVEL_0026);

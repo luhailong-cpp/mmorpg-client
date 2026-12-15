@@ -16,7 +16,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
         {
             if (_rect == null) _rect = transform as RectTransform;
             if (_rect == null || !(_rect.parent is RectTransform parent)) return;
-            float scale = Math.Min(parent.rect.width / 1932f, parent.rect.height / 814f);
+            float scale = QdaoMaster1to1Fit.ComputeScale(parent.rect.width, parent.rect.height, 1932f, 814f, 1840f, 814f);
             if (scale > 0 && Math.Abs(_rect.localScale.x - scale) > .0001f) _rect.localScale = new UnityEngine.Vector3(scale, scale, 1);
         }
     }

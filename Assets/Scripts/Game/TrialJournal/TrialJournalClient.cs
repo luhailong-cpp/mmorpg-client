@@ -90,7 +90,7 @@ namespace MmorpgClient.Game.TrialJournal
         public static string ClaimedMessage => UiText.Get(UiTextIds.GAME_TRIALJOURNAL_0004);
         public static string RedeemPendingMessage => UiText.Get(UiTextIds.GAME_TRIALJOURNAL_0005);
         public static string RedeemedMessage => UiText.Get(UiTextIds.GAME_TRIALJOURNAL_0006);
-        public const string TooFastMessage = "操作太快了，请稍候再试。";
+        public static string TooFastMessage => UiText.Get(UiTextIds.GAME_AFKPASS_0028);
         public static string RecoveryMessage => UiText.Get(UiTextIds.GAME_APPEARANCE_0122);
 
         private readonly IBattleTransport _net;

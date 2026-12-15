@@ -707,8 +707,9 @@ namespace MmorpgClient.Tests.EditMode.Role
                 new BattleTelegraphView(5002ul, 101ul, 3u, 2u, 2u, "", "", ""),
                 new BattleTelegraphView(5001ul, 101ul, 4u, 1u, 1u, "", "", ""), // 同一目标同名预告去重
                 new BattleTelegraphView(5003ul, 0ul, 3u, 8u, 1u, "", "", "", new[] { 102ul, 103ul }), // 多目标逐个标
-                new BattleTelegraphView(5004ul, 104ul, 2u, 1u, 4u, "", "", ""), // 已结算不标
-                new BattleTelegraphView(5004ul, 105ul, 2u, 1u, 5u, "", "", ""), // 已取消不标
+                new BattleTelegraphView(5004ul, 104ul, 2u, 1u, 3u, "", "", ""), // 已发动不标
+                new BattleTelegraphView(5004ul, 105ul, 2u, 1u, 4u, "", "", ""), // 受控取消不标
+                new BattleTelegraphView(5004ul, 106ul, 2u, 1u, 5u, "", "", ""), // 目标失效取消不标
                 new BattleTelegraphView(5005ul, 0ul, 3u, 1u, 1u, "", "", ""), // 没有目标不标
             };
 

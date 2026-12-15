@@ -11,6 +11,7 @@ using MmorpgClient.Game.Jubaozhai;
 using MmorpgClient.Game.Mail;
 using MmorpgClient.Game.Role;
 using MmorpgClient.Game.Social;
+using MmorpgClient.Game.Team.Voice;
 using MmorpgClient.Game.TrialJournal;
 using MmorpgClient.Localization;
 using MmorpgClient.Localization.Generated;
@@ -618,6 +619,21 @@ namespace MmorpgClient.Tests.EditMode.Localization
             Assert.That(QdaoCharacterCatalog.OriginalAll[0].Name, Is.EqualTo(zhOrig0));
             Assert.That(QdaoCharacterCatalog.RetainedOriginalAll[0].Name, Is.EqualTo(zhRetained0));
             Assert.That(QdaoCharacterCatalog.CreationOriginalAll[0].Name, Is.EqualTo(zhCreation0));
+        }
+
+        [Test]
+        public void TeamVoiceStringsFollowTheSelectedLanguage()
+        {
+            Assert.That(TeamVoiceStrings.JoinVoice, Is.EqualTo("开启语音"));
+            Assert.That(TeamVoiceStrings.JoinFailed("timeout"), Is.EqualTo("加入语音失败：timeout"));
+            Assert.That(TeamVoiceStrings.JoinFailed(" "), Is.EqualTo("加入语音失败"));
+            Assert.That(TeamVoiceStrings.FormatServerTip((uint)common_error.KFeatureUnavailable), Is.EqualTo("当前区服暂未开放组队语音"));
+            Assert.That(TeamVoiceStrings.FormatServerTip(987654u), Is.EqualTo("语音凭证获取失败(987654)"));
+
+            LoadEnglishPack();
+            Assert.That(TeamVoiceStrings.JoinVoice, Is.EqualTo("Join Voice"));
+            Assert.That(TeamVoiceStrings.JoinFailed("timeout"), Is.EqualTo("Failed to join voice: timeout"));
+            Assert.That(TeamVoiceStrings.FormatServerTip(987654u), Is.EqualTo("Voice credential error (987654)"));
         }
 
         private void LoadEnglishPack()

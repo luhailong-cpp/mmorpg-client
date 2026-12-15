@@ -44,7 +44,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                     Render();
                 }, selected, !_craft.Pending && !_craft.Busy);
                 Icon(button.transform, item, 10, 15, 110);
-                Label(button.transform, "CraftSelectionLabel", item.EquipLevel + UiText.Get(UiTextIds.UI_GAMEPLAY_0549) + Name(item), 145, 20, 370, 110, 38, true);
+                Label(button.transform, "CraftSelectionLabel", UiText.Format(UiTextIds.UI_GAMEPLAY_0549, item.EquipLevel, Name(item)), 145, 20, 370, 110, 38, true);
             }
             if (count == 0) Label(_body, "CraftRecipeEmpty", _craft.LoadingRules ? UiText.Get(UiTextIds.GAME_JUBAOZHAI_0009) : _craftOwnedMode ? UiText.Get(UiTextIds.UI_GAMEPLAY_0550) : UiText.Get(UiTextIds.UI_GAMEPLAY_0551), 930, 620, 450, 220, 44, true, Muted);
             Button(_body, "CraftMode", _craftOwnedMode ? UiText.Get(UiTextIds.UI_GAMEPLAY_0552) : UiText.Get(UiTextIds.UI_GAMEPLAY_0553), 170, 1350, 1350, () =>
@@ -72,7 +72,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                 return;
             }
             Icon(_body, product, 1740, 520, 360);
-            Label(_body, "CraftProductName", Name(product) + " · " + product.EquipLevel + UiText.Get(UiTextIds.GAME_PLAYERFEATURES_0008), 2160, 510, 1480, 100, 56);
+            Label(_body, "CraftProductName", Name(product) + " · " + UiText.Format(UiTextIds.UI_ATTRIBUTE_0051, product.EquipLevel), 2160, 510, 1480, 100, 56);
             bool highEnhanceUnlocked = EquipBagModel.IsHighEnhanceUnlocked(
                 _client?.Equipment, _client?.CharacterBag, _client?.EquipmentMaterialReward);
             TextLines(_body, "CraftProductDetails", EquipmentScreenModel.DetailLines(product, highEnhanceUnlocked), 2160, 650, 1450, 470, 42);
@@ -82,7 +82,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                 foreach (var slot in product.FixedAffixSlots.OrderBy(s => s.Slot))
                 {
                     var selected = slot;
-                    Button(_body, "CraftOwnedAffix_" + slot.Slot, slot.Selected == null ? UiText.Get(UiTextIds.UI_GAMEPLAY_0557) + EquipmentScreenModel.PoolName(slot.Pool) : EquipmentScreenModel.PoolName(slot.Pool) + UiText.Get(UiTextIds.UI_GAMEPLAY_0558),
+                    Button(_body, "CraftOwnedAffix_" + slot.Slot, UiText.Format(slot.Selected == null ? UiTextIds.UI_GAMEPLAY_0557 : UiTextIds.UI_GAMEPLAY_0558, EquipmentScreenModel.PoolName(slot.Pool)),
                         1730 + index++ * 990, 1150, 930, () => OpenAffix(product.ItemId, selected.Slot), slot.Selected == null, slot.Selected == null && !WriteBlocked);
                 }
                 if (product.FixedAffixSlots.Count == 0) Label(_body, "CraftNoAffix", UiText.Get(UiTextIds.UI_GAMEPLAY_0559), 1750, 1180, 1820, 80, 42, color: Muted);
@@ -168,7 +168,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             var item = FindItem(_affixItem);
             var position = item?.FixedAffixSlots.FirstOrDefault(s => s.Slot == _affixSlot);
             var candidates = _craft.Rules?.Affixes.Where(a => a.Pool == position?.Pool).OrderBy(a => a.AffixId).ToList() ?? new List<EquipFixedAffixInfo>();
-            Label(_modalLayer, "AffixPickerTitle", UiText.Get(UiTextIds.UI_GAMEPLAY_0568) + EquipmentScreenModel.PoolName(position?.Pool ?? 0), 750, 210, 2380, 100, 64, color: Jade);
+            Label(_modalLayer, "AffixPickerTitle", UiText.Format(UiTextIds.UI_GAMEPLAY_1252, EquipmentScreenModel.PoolName(position?.Pool ?? 0)), 750, 210, 2380, 100, 64, color: Jade);
             Label(_modalLayer, "AffixPickerContext", Name(item) + UiText.Get(UiTextIds.UI_GAMEPLAY_0569), 760, 325, 2350, 90, 40, color: Muted);
             var list = Scroll(_modalLayer, "AffixCandidateList", 740, 440, 1250, 735, Math.Max(735, candidates.Count * 160));
             var choice = _craft.Choice;

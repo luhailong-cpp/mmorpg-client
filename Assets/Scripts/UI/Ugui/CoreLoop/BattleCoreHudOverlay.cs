@@ -144,7 +144,7 @@ namespace MmorpgClient.UI.Ugui.CoreLoop
                     uint enemyForm = myTeam == 0u ? liveState.TeamBFormationId : liveState.TeamAFormationId;
                     string counter = WuxingExpansionModels.FormationCounterLabel(myForm, enemyForm);
                     string fText = UiText.Format(UiTextIds.UI_CORELOOP_0001,WuxingExpansionModels.FormationName(myForm),WuxingExpansionModels.FormationName(enemyForm));
-                    if (!string.IsNullOrEmpty(counter)) fText += $"（{counter}）";
+                    if (!string.IsNullOrEmpty(counter)) fText = UiText.Format(UiTextIds.COMMON_NAME_NOTE_FMT, fText, counter);
                     wuxingTags.Add(fText);
                 }
                 if (liveState.TowerContext != null && liveState.TowerContext.Floor > 0u)
@@ -390,7 +390,7 @@ namespace MmorpgClient.UI.Ugui.CoreLoop
                 }
                 else
                 {
-                    string escText = $"{escTitle}（{escSub}）";
+                    string escText = UiText.Format(UiTextIds.COMMON_NAME_NOTE_FMT, escTitle, escSub);
                     var escStrip = CoreLoopUiArt.Image("EscalationBanner", topBanners, 900f, nextY, 760f, 40f,
                         "hud-strip", stacks > 0u ? new Color(.97f, .86f, .72f, .94f) : new Color(.95f, .92f, .83f, .9f),
                         raycast: false);

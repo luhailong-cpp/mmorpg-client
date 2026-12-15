@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using MmorpgClient.Game;
 using MmorpgClient.Game.Battle;
 using MmorpgClient.Game.WorldTravel;
+using MmorpgClient.Localization;
 using MmorpgClient.UI.Ugui.Battle;
 using MmorpgClient.UI.Ugui.Gameplay;
 using MmorpgClient.World.CurrentMaps;
@@ -58,6 +59,18 @@ namespace MmorpgClient.World.Tianyong
 
         public CrossMapAutoNavigator Navigator => _navigator;
         public bool IsCrossMapNavigating => _navigator.IsActive;
+
+        private void OnEnable() => UiText.LanguageChanged += HandleLanguageChanged;
+
+        private void OnDisable() => UiText.LanguageChanged -= HandleLanguageChanged;
+
+        // 路牌和寻路条是拼好的整句，切换语种后按新语种重画。
+        private void HandleLanguageChanged(string _)
+        {
+            if (_activeSceneId != 0u)
+                RebuildPortalVisuals(WorldPortalCatalog.Graph.GetOutgoingPortals(_activeSceneId));
+            HandleNavigatorStateChanged(_navigator.State, _navigator.CurrentPlan, _navigator.CurrentStepIndex);
+        }
 
         public void Initialize(TianyongMapRuntime runtime)
         {
@@ -119,7 +132,7 @@ namespace MmorpgClient.World.Tianyong
                 now <= _pendingLanding.ExpiresAtSeconds)
             {
                 arrivedPairPortalId = _pendingLanding.PairPortalId;
-                arrivalBannerSubtitle = "出口无缝流转 · " + _pendingLanding.TargetDisplayName;
+                arrivalBannerSubtitle = UiText.Format(UiTextIds.WORLD_TIANYONG_0040, _pendingLanding.TargetDisplayName);
                 var landingStyle = _pendingLanding.TransitionStyle;
                 var entryDir = _pendingLanding.EntryStepDirection;
 
@@ -180,7 +193,7 @@ namespace MmorpgClient.World.Tianyong
             string friendlyName = WorldPortalCatalog.ResolveFriendlyName(sceneConfigId, definition?.Name ?? "");
             var region = graph?.FindRegionForScene(sceneConfigId);
             if (string.IsNullOrEmpty(arrivalBannerSubtitle) && region != null)
-                arrivalBannerSubtitle = region.Name + " · " + region.Subtitle;
+                arrivalBannerSubtitle = WorldPortalCatalog.ResolveRegionName(region) + " · " + WorldPortalCatalog.ResolveRegionSubtitle(region);
             _overlay?.CompleteAlgorithmicTransition(friendlyName, arrivalBannerSubtitle);
 
             if (_navigator.IsActive)
@@ -206,23 +219,23 @@ namespace MmorpgClient.World.Tianyong
             error = "";
             if (_runtime == null || _activeSceneId == 0u)
             {
-                error = "当前场景尚未就绪。";
+                error = UiText.Get(UiTextIds.WORLD_TIANYONG_0041);
                 return false;
             }
             var controller = _runtime.LocalPlayerController;
             if (controller == null)
             {
-                error = "主角控制器尚未就绪。";
+                error = UiText.Get(UiTextIds.WORLD_TIANYONG_0042);
                 return false;
             }
             if (controller.ServerDriven)
             {
-                error = "组队跟随期间无法独立跨图寻路。";
+                error = UiText.Get(UiTextIds.WORLD_TIANYONG_0043);
                 return false;
             }
             if (IsCombatOrOverlayBlocking())
             {
-                error = "当前状态暂无法发起跨图寻路。";
+                error = UiText.Get(UiTextIds.WORLD_TIANYONG_0044);
                 return false;
             }
 
@@ -243,7 +256,7 @@ namespace MmorpgClient.World.Tianyong
 
             if (!started)
             {
-                error = "暂无可通行路线前往该地图。";
+                error = UiText.Get(UiTextIds.WORLD_TIANYONG_0045);
                 return false;
             }
             return true;
@@ -367,11 +380,11 @@ namespace MmorpgClient.World.Tianyong
                 string nextName = WorldPortalCatalog.ResolveFriendlyName(step.ToSceneId, step.ToSceneId.ToString());
                 _overlay.SetCrossMapNavigationBanner(
                     true,
-                    $"自动寻路前往「{targetName}」· 下一站：{nextName}（{stepIndex + 1}/{plan.Steps.Count}）");
+                    UiText.Format(UiTextIds.WORLD_TIANYONG_0046, targetName, nextName, stepIndex + 1, plan.Steps.Count));
             }
             else
             {
-                _overlay.SetCrossMapNavigationBanner(true, $"自动寻路前往「{targetName}」· 即将抵达");
+                _overlay.SetCrossMapNavigationBanner(true, UiText.Format(UiTextIds.WORLD_TIANYONG_0047, targetName));
             }
         }
 
@@ -501,9 +514,8 @@ namespace MmorpgClient.World.Tianyong
                 labelGo.transform.localPosition = new Vector3(0f, 0.6f, 0.8f);
                 labelGo.transform.localRotation = Quaternion.Euler(90f, 0f, 0f);
                 var tmp = labelGo.AddComponent<TextMeshPro>();
-                tmp.text = string.IsNullOrWhiteSpace(edge.DisplayName)
-                    ? "通往" + WorldPortalCatalog.ResolveFriendlyName(edge.ToSceneId, edge.ToSceneId.ToString())
-                    : edge.DisplayName;
+                tmp.text = UiText.Format(UiTextIds.WORLD_TIANYONG_0048,
+                    WorldPortalCatalog.ResolveFriendlyName(edge.ToSceneId, edge.ToSceneId.ToString()));
                 tmp.fontSize = 11f;
                 tmp.alignment = TextAlignmentOptions.Center;
                 tmp.color = new Color(1f, 0.96f, 0.82f, 0.95f);

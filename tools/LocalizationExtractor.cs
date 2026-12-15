@@ -43,6 +43,14 @@ namespace LocalizationTools
             "IsMatch", "Match", "Matches", "Replace", "Split",
         };
 
+        // 与守卫 DiagnosticTextScanner.LogMethodName 同一条规则：Log、_log、OnLog、Trace 这类调用写的是诊断日志，
+        // 只用英文，不进本地化表；抽进表会让日志语言跟着界面走。
+        private static readonly Regex DiagnosticCallRegex = new Regex(
+            @"^((_|_?[Oo]n)?([Ll]og|[Tt]race|[Dd]iagnose)([A-Z]\w*)?|_error)$", RegexOptions.Compiled);
+
+        // 这个文件的 Log(...) 写的是玩家看的战报，照常抽取。
+        private const string BattleReportFile = "UI/Ugui/Battle/BattlePresenter.cs";
+
         private static readonly string[] BannedCompliancePhrases =
         {
             "收款码", "个人收款", "微信转账", "支付宝转账", "爱发电",
@@ -230,7 +238,7 @@ namespace LocalizationTools
                         .WithUsingKeyword(
                             SyntaxFactory.Token(SyntaxKind.UsingKeyword)
                                 .WithTrailingTrivia(SyntaxFactory.Space))
-                        .WithTrailingTrivia(SyntaxFactory.CarriageReturnLineFeed);
+                        .WithTrailingTrivia(source.Contains("\r\n") ? SyntaxFactory.CarriageReturnLineFeed : SyntaxFactory.LineFeed);
                     // Put with existing usings if any; preserve leading trivia of first node if inserting at top
                     if (newRoot.Usings.Count > 0)
                     {
@@ -527,6 +535,7 @@ namespace LocalizationTools
             {
                 string typeName = node.Type.ToString();
                 if (typeName.EndsWith("Exception", StringComparison.Ordinal) ||
+                    typeName.EndsWith("Issue", StringComparison.Ordinal) ||
                     typeName == "Regex" ||
                     typeName.EndsWith(".Regex", StringComparison.Ordinal))
                 {
@@ -535,15 +544,29 @@ namespace LocalizationTools
                 return base.VisitObjectCreationExpression(node);
             }
 
+            private static string NameOf(ExpressionSyntax expression) => expression switch
+            {
+                IdentifierNameSyntax id => id.Identifier.ValueText,
+                MemberAccessExpressionSyntax ma => ma.Name.Identifier.ValueText,
+                MemberBindingExpressionSyntax mb => mb.Name.Identifier.ValueText,
+                _ => "",
+            };
+
+            // 委托的 X.Invoke(...) 和 X?.Invoke(...) 就是调用 X。
+            private static string CalleeName(InvocationExpressionSyntax node)
+            {
+                string name = NameOf(node.Expression);
+                if (name != "Invoke") return name;
+                return NameOf(node.Expression is MemberAccessExpressionSyntax ma
+                    ? ma.Expression
+                    : (node.Parent as ConditionalAccessExpressionSyntax)?.Expression);
+            }
+
             public override SyntaxNode VisitInvocationExpression(InvocationExpressionSyntax node)
             {
-                string methodName = node.Expression switch
-                {
-                    IdentifierNameSyntax id => id.Identifier.ValueText,
-                    MemberAccessExpressionSyntax ma => ma.Name.Identifier.ValueText,
-                    _ => "",
-                };
-                if (LogMethodNames.Contains(methodName))
+                string methodName = CalleeName(node);
+                bool isBattleReport = methodName == "Log" && _relPath == BattleReportFile;
+                if (LogMethodNames.Contains(methodName) || DiagnosticCallRegex.IsMatch(methodName) && !isBattleReport)
                 {
                     return node;
                 }

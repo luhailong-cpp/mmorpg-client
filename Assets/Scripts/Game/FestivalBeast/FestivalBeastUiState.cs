@@ -194,7 +194,7 @@ namespace MmorpgClient.Game.FestivalBeast
     public static class FestivalBeastUiState
     {
         public static string DefaultActivityName => UiText.Get(UiTextIds.GAME_FESTIVALBEAST_0040);
-        public const string DefaultBossName = "春禧兽";
+        public static string DefaultBossName => UiText.Get(UiTextIds.GAME_FESTIVALBEAST_0151);
         public static string DefaultGoalCopy => UiText.Get(UiTextIds.GAME_FESTIVALBEAST_0041);
         public static string DefaultCombatPrepTip => UiText.Get(UiTextIds.GAME_FESTIVALBEAST_0042);
         public static string BattleDefendHint => UiText.Get(UiTextIds.GAME_FESTIVALBEAST_0043);
@@ -344,7 +344,7 @@ namespace MmorpgClient.Game.FestivalBeast
             FestivalBeastTelegraphSnapshot activeTelegraph,
             FestivalBeastTelegraphSnapshot lastResolvedTelegraph,
             Func<ulong, string> resolveActorName,
-            string bossName = DefaultBossName)
+            string bossName = null)
         {
             uint effectiveLimit = roundLimit == 0u ? 12u : roundLimit;
             uint effectiveRound = currentRound == 0u ? 1u : currentRound;
@@ -411,7 +411,7 @@ namespace MmorpgClient.Game.FestivalBeast
             FestivalBeastDetailSnapshot detail,
             bool claimBusy,
             bool hasPendingClaim,
-            string bossName = DefaultBossName)
+            string bossName = null)
         {
             string effectiveBoss = string.IsNullOrWhiteSpace(bossName) ? DefaultBossName : bossName;
             if (settlement == null)

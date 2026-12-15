@@ -55,7 +55,8 @@ namespace MmorpgClient.UI.Ugui.Mail
             var entry=GameplayUiArt.Button(_hud,UiText.Get(UiTextIds.UI_MAIL_0003),EntryX,EntryY,BattleUiStyle.HudEntryWidth,BattleUiStyle.HudEntryHeight,Toggle,true,fontSize:32);
             entry.name="MailEntry";
             WorldHudNavigation.Register(WorldHudEntry.Mail,(RectTransform)entry.transform,entry,entry.GetComponentInChildren<TMP_Text>());
-            _window=new MailWindow(design);_hud.gameObject.SetActive(false);
+            var windowCanvas=QdaoMaster1to1.CreateWindowCanvas(transform,"MailWindowCanvas",189);
+            _window=new MailWindow(windowCanvas.transform);_hud.gameObject.SetActive(false);
             _entryText=entry.GetComponentInChildren<TMP_Text>();
         }
         public static void ConfigureScaler(CanvasScaler scaler)

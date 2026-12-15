@@ -72,7 +72,7 @@ namespace MmorpgClient.UI.Ugui.Team
             canvasObject.transform.SetParent(transform, false);
             var canvas = canvasObject.GetComponent<Canvas>();
             canvas.renderMode = RenderMode.ScreenSpaceOverlay;
-            canvas.sortingOrder = 186;
+            canvas.sortingOrder = 187;
             var scaler = canvasObject.GetComponent<CanvasScaler>();
             scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
             scaler.referenceResolution = new Vector2(2560, 1080);
@@ -87,7 +87,8 @@ namespace MmorpgClient.UI.Ugui.Team
             _entry.name = "TeamEntry";
             _entryLabel = _entry.GetComponentInChildren<TMP_Text>();
             WorldHudNavigation.Register(WorldHudEntry.Team, (RectTransform)_entry.transform, _entry, _entryLabel);
-            _window = new TeamWindow(design);
+            var windowCanvas = QdaoMaster1to1.CreateWindowCanvas(transform, "TeamWindowCanvas", 186);
+            _window = new TeamWindow(windowCanvas.transform);
             _window.FreshViewAvailable = () => _client?.HasFreshView == true;
             _window.GetNearbyPlayers = () =>
             {

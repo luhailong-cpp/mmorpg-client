@@ -174,7 +174,8 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                 float y = 760 + i * 285;
                 string summary = affix == null
                     ? UiText.Format(UiTextIds.UI_GAMEPLAY_0749,EquipmentScreenModel.PoolName(slot.Pool),slot.Slot)
-                    : $"{EquipmentScreenModel.PoolName(slot.Pool)}：{affix.Name} {EquipmentScreenModel.AffixValue(affix)}{EquipmentScreenModel.FormatAffixQualityTag(affix)}";
+                    : UiText.Format(UiTextIds.COMMON_LABEL_VALUE_FMT, EquipmentScreenModel.PoolName(slot.Pool),
+                        $"{affix.Name} {EquipmentScreenModel.AffixValue(affix)}{EquipmentScreenModel.FormatAffixQualityTag(affix)}");
                 if (affix != null)
                 {
                     string pity = EquipmentScreenModel.FormatPolishPity(affix);
@@ -742,7 +743,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             if (loadoutSchemes.Count > 0)
             {
                 string ackText = (_unsealLoadoutAck ? "✓ " : "□ ")
-                    + UiText.Format(UiTextIds.UI_GAMEPLAY_0813,string.Join("、", loadoutSchemes));
+                    + UiText.Format(UiTextIds.UI_GAMEPLAY_0813,string.Join(UiText.Get(UiTextIds.COMMON_LIST_SEPARATOR), loadoutSchemes));
                 ChoiceRow(_modalLayer, "UnsealLoadoutAck", ackText, 760, 1015, 2360, 118,
                     () => { _unsealLoadoutAck = !_unsealLoadoutAck; Render(); },
                     selected: _unsealLoadoutAck);
@@ -912,7 +913,8 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             for (int i = 0; i < sources.Count; i++)
             {
                 var src = sources[i];
-                string label = $"{Name(src)}  +{src.EnhanceLevel}（{(src.Bound ? UiText.Get(UiTextIds.UI_CORELOOP_0095) : UiText.Get(UiTextIds.UI_CORELOOP_0094))}）";
+                string label = UiText.Format(UiTextIds.COMMON_NAME_NOTE_FMT, $"{Name(src)}  +{src.EnhanceLevel}",
+                    UiText.Get(src.Bound ? UiTextIds.UI_CORELOOP_0095 : UiTextIds.UI_CORELOOP_0094));
                 ChoiceRow(list, "InheritSource_" + src.ItemId, label, 5, i * 155, 1200, 138, () =>
                 {
                     if (_craft.Busy || _craft.Pending) return;

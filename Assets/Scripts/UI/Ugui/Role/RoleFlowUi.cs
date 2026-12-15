@@ -451,8 +451,8 @@ namespace MmorpgClient.UI.Ugui.Role
             var selected = QdaoCharacterCatalog.Find(PickedAppearanceId);
             _appearanceLabel.text = string.IsNullOrEmpty(PickedAppearanceId) ?
                 (_appearanceChoices.Count == 0 ? UiText.Format(UiTextIds.UI_ROLE_0014,QdaoCharacterCatalog.CreationOriginalAll.Count) : UiText.Get(UiTextIds.UI_ROLE_0015)) :
-                UiText.Get(UiTextIds.UI_ROLE_0016) + (selected?.Name ?? PickedAppearanceId) +
-                (_appearanceChoice > 0 ? $"（{_appearanceChoice}/{_appearanceChoices.Count}）" : UiText.Get(UiTextIds.UI_ROLE_0017));
+                UiText.Format(UiTextIds.UI_ROLE_0016, selected?.Name ?? PickedAppearanceId,
+                    _appearanceChoice > 0 ? $"{_appearanceChoice}/{_appearanceChoices.Count}" : UiText.Get(UiTextIds.UI_ROLE_0017));
             string resolvedId = QdaoCharacterCatalog.ResolveRole(_pickedClassId, _pickedGender, PickedAppearanceId);
             bool creatable = QdaoCharacterCatalog.IsCreatableAppearance(resolvedId) &&
                 (string.IsNullOrEmpty(PickedAppearanceId) || QdaoCharacterCatalog.IsCreatableAppearance(PickedAppearanceId));
@@ -1011,7 +1011,7 @@ namespace MmorpgClient.UI.Ugui.Role
         }
 
         private static string CharacterName(uint classId, uint gender, string appearanceId = null)
-            => QdaoCharacterCatalog.Find(QdaoCharacterCatalog.ResolveRole(classId, gender, appearanceId))?.Name
+            => QdaoCharacterCatalog.ResolvePlayerFacingName(QdaoCharacterCatalog.ResolveRole(classId, gender, appearanceId))
                ?? ClassName(classId);
 
         private Sprite ResolvePortrait(uint classId, uint gender, string appearanceId = null)

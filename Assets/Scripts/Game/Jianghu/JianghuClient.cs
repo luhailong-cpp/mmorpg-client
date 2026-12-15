@@ -27,7 +27,7 @@ namespace MmorpgClient.Game.Jianghu
 
         public static string UnsupportedMessage => UiText.Get(UiTextIds.GAME_JIANGHU_0001);
         public static string RecoveryMessage => UiText.Get(UiTextIds.GAME_JIANGHU_0002);
-        public const string TooFastMessage = "操作太快了，请稍候再试。";
+        public static string TooFastMessage => UiText.Get(UiTextIds.GAME_AFKPASS_0028);
         private const string ServerTipPrefix = "server tip=";
 
         private readonly IBattleTransport _net;

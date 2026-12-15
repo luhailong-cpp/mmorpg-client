@@ -5,8 +5,10 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Reflection;
+using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 using MmorpgClient.Game.Battle.Presentation;
+using MmorpgClient.Localization;
 using MmorpgClient.UI.Ugui;
 using MmorpgClient.UI.Ugui.Battle;
 using TMPro;
@@ -409,9 +411,13 @@ namespace MmorpgClient.App
                 ImageConversion.EncodeArrayToPNG(pixels, format, (uint)width, (uint)height))));
         }
 
+        // 战报跟着界面语言变，按当前语言的伤害模板认，不认死某个中文词。
+        internal static bool IsDamageReport(string line) =>
+            Regex.Split(UiText.Get(UiTextIds.UI_BATTLE_0495), @"\{\d+\}").All(line.Contains);
+
         private void OnPresentationLog(string line)
         {
-            if (!line.Contains("受到") || !line.Contains("伤害")) return;
+            if (!IsDamageReport(line)) return;
             string impactId = BattleArtCatalog.ResolveSkillFx(_current.skillId, false).FxId;
             if (!ActiveFx.Any(image => image.name.Contains(impactId) && FrameIndex(image, impactId) >= 3))
                 _current.resultBeforeImpact = true;

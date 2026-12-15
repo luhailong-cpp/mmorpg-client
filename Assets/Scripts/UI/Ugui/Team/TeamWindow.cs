@@ -93,9 +93,9 @@ namespace MmorpgClient.UI.Ugui.Team
             _root.gameObject.SetActive(false);
             var shade=_root.gameObject.AddComponent<Image>();shade.color=new Color(.025f,.10f,.08f,.68f);shade.raycastTarget=true;
             _root.gameObject.AddComponent<GameplayInputBlocker>();
-            // All main-panel measurements are original-art pixels, with one uniform display scale.
+            // All main-panel measurements are original-art pixels (1931×814, opaque width 1738px); lock 1:1 on >=1920px viewports.
             var frame=QdaoUguiFactory.CreateCenteredRect("TeamFrame",_root,1931,814);
-            frame.localScale=UnityEngine.Vector3.one*(2560f/1931f);
+            QdaoMaster1to1.AttachSafeFit(frame,1931f,814f,1744f,814f);
             _frameControls=frame.gameObject.AddComponent<CanvasGroup>();
             Tweening.UiInteractiveFeedback.AttachPopupReveal(frame);
             // 使用透明去底正式底板 TeamV2/Fidelity20261016/team_skin，摘要与空余席位由原生文字渲染。

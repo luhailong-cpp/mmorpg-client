@@ -84,21 +84,21 @@ namespace MmorpgClient.Game.Battle
                 || state.TeamBClonedSkillIds.Count > 0;
         }
 
-        /// <summary>技能克隆模式子规则中文名。</summary>
+        /// <summary>技能克隆模式子规则名。</summary>
         public static string SkillCloneRuleTitle(SkillCloneRuleKind rule) => rule switch
         {
-            SkillCloneRuleKind.SkillCloneGlobalSet => "镜像百法",
-            SkillCloneRuleKind.SkillCloneTeamSplit => "暗弈共池",
-            SkillCloneRuleKind.SkillCloneSingleSkill => "万法归一",
+            SkillCloneRuleKind.SkillCloneGlobalSet => UiText.Get(UiTextIds.GAME_BATTLE_0227),
+            SkillCloneRuleKind.SkillCloneTeamSplit => UiText.Get(UiTextIds.GAME_BATTLE_0228),
+            SkillCloneRuleKind.SkillCloneSingleSkill => UiText.Get(UiTextIds.GAME_BATTLE_0229),
             _ => string.Empty,
         };
 
         /// <summary>技能克隆模式子规则战前一句说明。</summary>
         public static string SkillCloneRuleSubtitle(SkillCloneRuleKind rule) => rule switch
         {
-            SkillCloneRuleKind.SkillCloneGlobalSet => "全员暗投最多 4 招，按全局票数取前 4 招同源对决",
-            SkillCloneRuleKind.SkillCloneTeamSplit => "两队暗投各取前 2 招，开局合并去重为双方共池",
-            SkillCloneRuleKind.SkillCloneSingleSkill => "全员单投全局第 1 招，全场同招且冷却≤1、蓝耗减半",
+            SkillCloneRuleKind.SkillCloneGlobalSet => UiText.Get(UiTextIds.GAME_BATTLE_0230),
+            SkillCloneRuleKind.SkillCloneTeamSplit => UiText.Get(UiTextIds.GAME_BATTLE_0231),
+            SkillCloneRuleKind.SkillCloneSingleSkill => UiText.Get(UiTextIds.GAME_BATTLE_0232),
             _ => string.Empty,
         };
 
@@ -173,13 +173,13 @@ namespace MmorpgClient.Game.Battle
                 string aText = FormatSkillList(state.TeamAClonedSkillIds, lookup);
                 string bText = FormatSkillList(state.TeamBClonedSkillIds, lookup);
                 string merged = FormatSkillList(state.ClonedSkillIds, lookup);
-                return $"{title} · 甲方提名：{aText} ｜ 乙方提名：{bText} ｜ 共池生效：{merged}";
+                return UiText.Format(UiTextIds.GAME_BATTLE_0233, title, aText, bText, merged);
             }
             if (state.SkillCloneRule == SkillCloneRuleKind.SkillCloneSingleSkill)
             {
-                return $"{title}（急律：冷却≤1、蓝耗减半） · 全场同招：{FormatSkillList(state.ClonedSkillIds, lookup)}";
+                return UiText.Format(UiTextIds.GAME_BATTLE_0234, title, FormatSkillList(state.ClonedSkillIds, lookup));
             }
-            return $"{title} · 全场共享技能：{FormatSkillList(state.ClonedSkillIds, lookup)}";
+            return UiText.Format(UiTextIds.GAME_BATTLE_0235, title, FormatSkillList(state.ClonedSkillIds, lookup));
         }
 
         /// <summary>战前禁选 V2：判定某候选技能是否已被同队其他队友携带（仅读服务端脱敏下发的 TeammateEquippedSkillIds）。</summary>
@@ -356,7 +356,7 @@ namespace MmorpgClient.Game.Battle
             {
                 if (ids[i] != 0u) names.Add(lookup(ids[i]));
             }
-            return names.Count > 0 ? string.Join("、", names) : UiText.Get(UiTextIds.GAME_BATTLE_0175);
+            return names.Count > 0 ? string.Join(UiText.Get(UiTextIds.COMMON_LIST_SEPARATOR), names) : UiText.Get(UiTextIds.GAME_BATTLE_0175);
         }
 
         /// <summary>

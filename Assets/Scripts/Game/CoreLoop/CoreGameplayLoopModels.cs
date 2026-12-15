@@ -905,7 +905,7 @@ namespace MmorpgClient.Game.CoreLoop
         };
 
         /// <summary>
-        /// 预告目标 → 头顶短字角标。已结算 / 已取消(Status 4、5)的预告不标;同一单位被多条预告点名时
+        /// 预告目标 → 头顶短字角标。已发动(Status 3)、已取消(4、5)的预告不标;同一单位被多条预告点名时
         /// 按预告顺序以「·」连接并去重(如「重劈·回春」),一眼分清谁挨哪一招。
         /// </summary>
         public static Dictionary<ulong, string> CollectTelegraphTargetLabels(IReadOnlyList<BattleTelegraphView> telegraphs)
@@ -921,7 +921,7 @@ namespace MmorpgClient.Game.CoreLoop
             {
                 foreach (var telegraph in telegraphs)
                 {
-                    if (telegraph == null || telegraph.Status == 4u || telegraph.Status == 5u) continue;
+                    if (telegraph == null || telegraph.Status >= 3u) continue;
                     string label = TelegraphShortLabel(telegraph.IntentKind);
                     if (telegraph.TargetActorIds != null && telegraph.TargetActorIds.Count > 0)
                     {

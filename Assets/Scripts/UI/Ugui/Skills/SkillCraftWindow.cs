@@ -300,7 +300,8 @@ namespace MmorpgClient.UI.Ugui.Skills
             // 中栏：拓印案台
             Panel(_body, "ScrollDeskPaper", 890, 390, 1620, 1020);
             var activeScroll = scrolls.FirstOrDefault(s => s.ScrollId == _selectedScrollId);
-            Label(_body, "ScrollDeskTitle", activeScroll == null ? UiText.Get(UiTextIds.UI_SKILLS_0143) : $"{activeScroll.Name}（{(activeScroll.RarityTier == 1 ? UiText.Get(UiTextIds.UI_SKILLS_0086) : UiText.Get(UiTextIds.UI_GAMEPLAY_0446))}）",
+            Label(_body, "ScrollDeskTitle", activeScroll == null ? UiText.Get(UiTextIds.UI_SKILLS_0143) : UiText.Format(UiTextIds.COMMON_NAME_NOTE_FMT, activeScroll.Name,
+                    UiText.Get(activeScroll.RarityTier == 1 ? UiTextIds.UI_SKILLS_0086 : UiTextIds.UI_GAMEPLAY_0446)),
                 960, 440, 1240, 70, 46, color: Jade);
             if (activeScroll != null && activeScroll.RarityTier == 1)
             {
@@ -896,7 +897,7 @@ namespace MmorpgClient.UI.Ugui.Skills
                     textW = 1326f;
                 }
                 var unlockedLbl = Label(_modalLayer, "ProxyDigestUnlockedBanner",
-                    UiText.Format(UiTextIds.UI_SKILLS_0218,string.Join("、", unlockedTitles)),
+                    UiText.Format(UiTextIds.UI_SKILLS_0218,string.Join(UiText.Get(UiTextIds.COMMON_LIST_SEPARATOR), unlockedTitles)),
                     textX, 872, textW, 112, 38, false, Jade);
                 unlockedLbl.fontStyle = TMPro.FontStyles.Bold;
                 unlockedLbl.alignment = titleBadge != null ? TMPro.TextAlignmentOptions.MidlineLeft : TMPro.TextAlignmentOptions.Center;
@@ -985,7 +986,7 @@ namespace MmorpgClient.UI.Ugui.Skills
                     if (names.Count < 8) names.Add(ResolveSkillName(b.SkillTableId));
                 }
             }
-            string previewNames = names.Count > 0 ? string.Join("、", names) + (_batchDismantleIds.Count > names.Count ? UiText.Get(UiTextIds.UI_SKILLS_0226) : string.Empty) : UiText.Get(UiTextIds.GAME_BATTLE_0175);
+            string previewNames = names.Count > 0 ? string.Join(UiText.Get(UiTextIds.COMMON_LIST_SEPARATOR), names) + (_batchDismantleIds.Count > names.Count ? UiText.Get(UiTextIds.UI_SKILLS_0226) : string.Empty) : UiText.Get(UiTextIds.GAME_BATTLE_0175);
             Label(_modalLayer, "BatchDismantleTitle", UiText.Get(UiTextIds.UI_SKILLS_0227), 900, 390, 2160, 90, 56, color: Jade);
             Label(_modalLayer, "BatchDismantleBody",
                 UiText.Format(UiTextIds.UI_SKILLS_0228,_batchDismantleIds.Count,previewNames) +

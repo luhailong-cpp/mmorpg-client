@@ -324,13 +324,13 @@ namespace MmorpgClient.Game.CityNpc
             sb.Append(UiText.Get(UiTextIds.GAME_CITYNPC_0018)).Append(ActivePetName);
             sb.Append(UiText.Get(UiTextIds.GAME_CITYNPC_0019)).Append(OwnedCharacterCount).Append('/').Append(Math.Max(1, TotalCharacterCount));
             if (CompletedSeriesBadges.Count > 0)
-                sb.Append(UiText.Get(UiTextIds.GAME_CITYNPC_0020)).Append(string.Join("、", CompletedSeriesBadges));
+                sb.Append(UiText.Get(UiTextIds.GAME_CITYNPC_0020)).Append(string.Join(UiText.Get(UiTextIds.COMMON_LIST_SEPARATOR), CompletedSeriesBadges));
             if (SeasonHonorTitles.Count > 0)
-                sb.Append(UiText.Get(UiTextIds.GAME_CITYNPC_0021)).Append(string.Join("、", SeasonHonorTitles));
+                sb.Append(UiText.Get(UiTextIds.GAME_CITYNPC_0021)).Append(string.Join(UiText.Get(UiTextIds.COMMON_LIST_SEPARATOR), SeasonHonorTitles));
             sb.Append(UiText.Get(UiTextIds.GAME_CITYNPC_0022)).Append(ClearedPuzzleCount).Append("/3");
             sb.Append(UiText.Get(UiTextIds.GAME_CITYNPC_0023)).Append(ClearedTaleCount).Append("/3");
             if (!string.IsNullOrWhiteSpace(CompanionOathPhrase))
-                sb.Append(UiText.Get(UiTextIds.GAME_CITYNPC_0024)).Append(CompanionOathPhrase).Append('」');
+                sb.Append(UiText.Format(UiTextIds.GAME_CITYNPC_0024, CompanionOathPhrase));
             return sb.ToString();
         }
     }

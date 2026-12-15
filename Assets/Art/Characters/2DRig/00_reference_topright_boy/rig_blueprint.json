@@ -48,8 +48,8 @@
         "name": "Bone_HairBack",
         "parent": "Bone_Head",
         "pos": [
-          436.0,
-          386.0
+          374.0,
+          378.0
         ],
         "length": 220.0
       },
@@ -141,16 +141,15 @@
         "bone": "Bone_HairBack",
         "order": 10,
         "pivot": [
-          0.74,
-          0.82
+          0.81,
+          0.69
         ],
-        "targetHeight": 300,
+        "targetHeight": 170,
         "restAngle": 0.0,
         "offset": [
           0.0,
           0.0
-        ],
-        "flipX": true
+        ]
       },
       {
         "id": "cape_scarf",
@@ -247,10 +246,10 @@
         "bone": "Bone_Spine",
         "order": 50,
         "pivot": [
-          0.5,
+          0.51,
           0.16
         ],
-        "targetHeight": 225,
+        "targetHeight": 235,
         "restAngle": 0.0,
         "offset": [
           0.0,
@@ -277,14 +276,14 @@
         "bone": "Bone_Head",
         "order": 70,
         "pivot": [
-          0.72,
-          0.13
+          0.633,
+          0.04
         ],
         "targetHeight": 415,
         "restAngle": 0.0,
         "offset": [
-          0.0,
-          2.0
+          2.0,
+          18.0
         ]
       },
       {
@@ -365,35 +364,35 @@
     {
       "id": "hair_back",
       "file": "parts/hair_back.png",
-      "width": 447,
-      "height": 300,
+      "width": 256,
+      "height": 170,
       "pivot": [
-        0.74,
-        0.82
+        0.81,
+        0.69
       ],
-      "sha256": "6d8c59863e0dd710748d2a6783568658096937c3d75edca070a4dd8b904a589f"
+      "sha256": "b44d96dacddcc1c0f845be012658f64607f700ee9b71ff02439262f25e336c44"
     },
     {
       "id": "head_hit",
       "file": "parts/head_hit.png",
-      "width": 549,
+      "width": 406,
       "height": 415,
       "pivot": [
-        0.72,
-        0.13
+        0.633,
+        0.04
       ],
-      "sha256": "3e0ce439339961a42ea31a79b4ebb5ae1056989a8095632949427dce45289e28"
+      "sha256": "7ed7ef7f3599cb41d6ae3490c6336afb60f395c60798d3828cf15c1ed9de7183"
     },
     {
       "id": "head_normal",
       "file": "parts/head_normal.png",
-      "width": 549,
+      "width": 406,
       "height": 415,
       "pivot": [
-        0.72,
-        0.13
+        0.633,
+        0.04
       ],
-      "sha256": "d176db8fd6e78cde687fafd3f2a80242db17eae52f013183fe4ee71f09f01d49"
+      "sha256": "ab954683f6cba9b368338eb878836ba146ab8acde3e720365c2b7a03ec8dda97"
     },
     {
       "id": "leg_back",
@@ -453,13 +452,13 @@
     {
       "id": "torso",
       "file": "parts/torso.png",
-      "width": 191,
-      "height": 225,
+      "width": 186,
+      "height": 235,
       "pivot": [
-        0.5,
+        0.51,
         0.16
       ],
-      "sha256": "5bcbe5c1ac2e7637b405143dc67c50c75c500f77b6dd15d01a55d1f54dc894c7"
+      "sha256": "2ed2a2c99f0ef957befed3b6e16e1becf1b8be37988b6f36d747ab80eb0fbdd2"
     },
     {
       "id": "weapon_spirit_gourd",

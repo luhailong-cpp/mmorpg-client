@@ -46,21 +46,8 @@ namespace MmorpgClient.UI.Ugui.TravelPass
             Instance = this;
             CityPanelRegistry.Register(this, HidePanel);
 
-            var canvasObject = new GameObject("TravelPassCanvas", typeof(RectTransform), typeof(Canvas),
-                typeof(CanvasScaler), typeof(GraphicRaycaster));
-            canvasObject.transform.SetParent(transform, false);
-            var canvas = canvasObject.GetComponent<Canvas>();
-            canvas.renderMode = RenderMode.ScreenSpaceOverlay;
-            canvas.sortingOrder = CanvasSortingOrder;
-            var scaler = canvasObject.GetComponent<CanvasScaler>();
-            scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
-            scaler.referenceResolution = new Vector2(QdaoUguiTheme.DesignWidth, QdaoUguiTheme.DesignHeight);
-            scaler.screenMatchMode = CanvasScaler.ScreenMatchMode.Expand;
-
-            var design = QdaoUguiFactory.CreateCenteredRect("DesignRoot", canvasObject.transform,
-                QdaoUguiTheme.DesignWidth, QdaoUguiTheme.DesignHeight);
-            Viewport.UiViewportHost.Attach(canvasObject, design, Viewport.UiViewportLayoutKind.PortraitFitWrapper);
-            _window = new TravelPassWindow(design, OpenRechargeMall);
+            var canvasObject = QdaoMaster1to1.CreateWindowCanvas(transform, "TravelPassCanvas", CanvasSortingOrder);
+            _window = new TravelPassWindow(canvasObject.transform, OpenRechargeMall);
         }
 
         private void Update()

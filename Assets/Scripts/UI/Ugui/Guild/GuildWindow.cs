@@ -380,7 +380,7 @@ namespace MmorpgClient.UI.Ugui.Guild
                 return;
             }
             Art(_rail, "guild_level_plate", 274, 74, 171, 55);
-            FidelityLabel(_rail, "GuildLevel", info.Level + UiText.Get(UiTextIds.UI_GUILD_0203), 283, 79, 153, 44, 25, Ink, align: TextAlignmentOptions.Center);
+            FidelityLabel(_rail, "GuildLevel", UiText.Format(UiTextIds.UI_GUILD_0203, info.Level), 283, 79, 153, 44, 25, Ink, align: TextAlignmentOptions.Center);
             if (_client.IsLeader)
             {
                 NamedButton(_rail, "RenameGuild", UiText.Get(UiTextIds.UI_GUILD_0204), 453, 81, 74, 42, ShowRename, enabled: !Busy, fontSize: 21);
@@ -588,7 +588,7 @@ namespace MmorpgClient.UI.Ugui.Guild
                 {
                     if (member.Role == GuildRoles.Member)
                         NamedButton(_body, "GuildMemberPromote_" + id, UiText.Get(UiTextIds.UI_GUILD_0247), 1096, y + 9, 128, 60,
-                            () => Confirm(UiText.Get(UiTextIds.UI_GUILD_0248), UiText.Get(UiTextIds.UI_GUILD_0249) + display + UiText.Get(UiTextIds.UI_GUILD_0250) + info.OfficerCount + "/" + info.MaxOfficers + "。",
+                            () => Confirm(UiText.Get(UiTextIds.UI_GUILD_0248), UiText.Format(UiTextIds.UI_GUILD_0249, display, info.OfficerCount, info.MaxOfficers),
                                 () => RoleRequested?.Invoke(id, GuildRoles.Officer)),
                             enabled: !Busy && info.OfficerCount < info.MaxOfficers, fontSize: 26);
                     else if (member.Role == GuildRoles.Officer)
@@ -748,14 +748,14 @@ namespace MmorpgClient.UI.Ugui.Guild
                 var option = options[j];
                 // 两行各 46 高、行距 48;第二个选项底边 262+106+48+46 = 462,不压 484 的按钮。
                 float y0 = 262 + j * 106;
-                Text(_body, option.Name + "：" + GuildClient.FormatAmount(option.CostAmount), x + 24, y0, 300, 46, 30);
-                Text(_body, option.Unlocked ? UiText.Get(UiTextIds.UI_GUILD_0294) + option.UsedToday + "/" + option.DailyLimit : "Lv." + option.MinGuildLevel + UiText.Get(UiTextIds.UI_GUILD_0295),
+                Text(_body, UiText.Format(UiTextIds.COMMON_LABEL_VALUE_FMT, option.Name, GuildClient.FormatAmount(option.CostAmount)), x + 24, y0, 300, 46, 30);
+                Text(_body, option.Unlocked ? UiText.Get(UiTextIds.UI_GUILD_0294) + option.UsedToday + "/" + option.DailyLimit : UiText.Format(UiTextIds.UI_GUILD_0295, option.MinGuildLevel),
                     x + 310, y0, 150, 46, 30, option.Unlocked ? Muted : Gold, alignment: TextAlignmentOptions.MidlineRight);
                 Text(_body, UiText.Get(UiTextIds.UI_GUILD_0296) + option.ContributionGain + UiText.Get(UiTextIds.UI_GUILD_0297) + GuildClient.FormatAmount(option.FundsGain),
                     x + 24, y0 + 48, 436, 46, 30, Muted);
                 uint id = option.DonateId;
-                string description = option.Name + UiText.Get(UiTextIds.UI_GUILD_0298) + GuildClient.FormatAmount(option.CostAmount) + " " + currency
-                    + UiText.Get(UiTextIds.UI_GUILD_0299) + option.ContributionGain + UiText.Get(UiTextIds.GAME_GUILD_0046) + GuildClient.FormatAmount(option.FundsGain) + "。";
+                string description = UiText.Format(UiTextIds.UI_GUILD_0298, option.Name, GuildClient.FormatAmount(option.CostAmount), currency,
+                    option.ContributionGain, GuildClient.FormatAmount(option.FundsGain));
                 // 一个选项独占宽按钮;两个并排时标签用选项全名,不按字数截:各语种的货币前缀长短不同。
                 string label = options.Count == 1 ? UiText.Get(UiTextIds.UI_GUILD_0300) : option.Name;
                 bool enabled = option.Unlocked && option.UsedToday < option.DailyLimit && !Busy;
@@ -824,7 +824,7 @@ namespace MmorpgClient.UI.Ugui.Guild
                 string name = item.Name; ulong cost = item.CostContribution; uint count = item.ItemCount;
                 // 本期每次 1 份;多份兑换(max_buy_count)留给后续的数量选择器。
                 NamedButton(_body, "GuildShopBuy_" + id, UiText.Get(UiTextIds.UI_GAMEPLAY_0588), x + 300, y + 146, 164, 58,
-                    () => Confirm(UiText.Get(UiTextIds.UI_GUILD_0309), UiText.Get(UiTextIds.UI_GUILD_0310) + GuildClient.FormatAmount(cost) + UiText.Get(UiTextIds.UI_GUILD_0311) + name + " ×" + count + "？",
+                    () => Confirm(UiText.Get(UiTextIds.UI_GUILD_0309), UiText.Format(UiTextIds.UI_GUILD_0310, GuildClient.FormatAmount(cost), name, count),
                         () => ShopBuyRequested?.Invoke(id)), true, enabled, fontSize: 27);
             }
             Pager(_body, "Shop", _shopPage + 1, pages, delta => { _shopPage += delta; Render(); }, true);
@@ -851,7 +851,7 @@ namespace MmorpgClient.UI.Ugui.Guild
 
         public static string ShopLimitText(GuildShopGoodsView item)
         {
-            if (!item.Unlocked) return UiText.Get(UiTextIds.UI_GUILD_0316) + item.RequiredGuildLevel + UiText.Get(UiTextIds.UI_GUILD_0295);
+            if (!item.Unlocked) return UiText.Format(UiTextIds.UI_GUILD_0316, item.RequiredGuildLevel);
             return item.LimitPeriod switch
             {
                 0 => UiText.Get(UiTextIds.UI_GUILD_0317),
@@ -1167,7 +1167,7 @@ namespace MmorpgClient.UI.Ugui.Guild
             int pages = Math.Max(1, (candidates.Count + TrialMembersPerPage - 1) / TrialMembersPerPage);
             _trialPage = Math.Max(0, Math.Min(_trialPage, pages - 1));
             string range = _trialMinOthers == _trialMaxOthers ? _trialMaxOthers.ToString() : _trialMinOthers + "–" + _trialMaxOthers;
-            var frame = Modal(UiText.Get(UiTextIds.UI_GUILD_0322), UiText.Get(UiTextIds.UI_GUILD_0359) + range + UiText.Get(UiTextIds.UI_GUILD_0360) + _trialSelected.Count + UiText.Get(UiTextIds.UI_GUILD_0361)
+            var frame = Modal(UiText.Get(UiTextIds.UI_GUILD_0322), UiText.Format(UiTextIds.UI_GUILD_0359, range, _trialSelected.Count)
                 + (pages > 1 ? UiText.Get(UiTextIds.UI_GUILD_0362) + (_trialPage + 1) + "/" + pages + UiText.Get(UiTextIds.UI_GUILD_0363) : ""));
             if (candidates.Count == 0)
                 Text(frame, UiText.Get(UiTextIds.UI_GUILD_0364), 66, 260, 968, 60, 30, Muted).name = "GuildTrialPickerEmpty";
@@ -1238,7 +1238,7 @@ namespace MmorpgClient.UI.Ugui.Guild
             if (reset == 0 || now == 0) return UiText.Get(UiTextIds.UI_GUILD_0368);
             if (now >= reset) return UiText.Get(UiTextIds.UI_GUILD_0369);
             ulong minutes = (reset - now + 59999) / 60000;
-            return UiText.Get(UiTextIds.UI_GUILD_0370) + minutes / 60 + UiText.Get(UiTextIds.UI_GUILD_0371) + minutes % 60 + UiText.Get(UiTextIds.GAME_JUBAOZHAI_0046);
+            return UiText.Format(UiTextIds.UI_GUILD_0370, minutes / 60, minutes % 60);
         }
 
         /// <summary>
@@ -1252,8 +1252,8 @@ namespace MmorpgClient.UI.Ugui.Guild
                 case GuildActivityState.Open:
                     bool always = view.StartAtMs == 0 && view.EndAtMs == 0; // 0 / 0 = 常开(仅开发配表)
                     if (view.MinGuildLevel > guildLevel)
-                        return (always ? UiText.Get(UiTextIds.UI_GUILD_0372) : UiText.Get(UiTextIds.GAME_FESTIVALBEAST_0121)) + UiText.Get(UiTextIds.UI_GUILD_0373) + view.MinGuildLevel + UiText.Get(UiTextIds.UI_GUILD_0374);
-                    return always ? UiText.Get(UiTextIds.UI_GUILD_0372) : view.EndAtMs == 0 ? UiText.Get(UiTextIds.GAME_FESTIVALBEAST_0121) : UiText.Get(UiTextIds.UI_GUILD_0375) + ActivityTime(view.EndAtMs) + UiText.Get(UiTextIds.UI_GUILD_0376);
+                        return (always ? UiText.Get(UiTextIds.UI_GUILD_0372) : UiText.Get(UiTextIds.GAME_FESTIVALBEAST_0121)) + UiText.Format(UiTextIds.UI_GUILD_0373, view.MinGuildLevel);
+                    return always ? UiText.Get(UiTextIds.UI_GUILD_0372) : view.EndAtMs == 0 ? UiText.Get(UiTextIds.GAME_FESTIVALBEAST_0121) : UiText.Format(UiTextIds.UI_GUILD_0375, ActivityTime(view.EndAtMs));
                 case GuildActivityState.Upcoming:
                     return view.StartAtMs == 0 ? UiText.Get(UiTextIds.GAME_FESTIVALBEAST_0120) : ActivityTime(view.StartAtMs) + UiText.Get(UiTextIds.UI_GUILD_0377);
                 case GuildActivityState.Ended: return UiText.Get(UiTextIds.GAME_FESTIVALBEAST_0125);
@@ -1299,7 +1299,7 @@ namespace MmorpgClient.UI.Ugui.Guild
                     if (i > 0) text.Append(UiText.Get(UiTextIds.COMMON_LIST_SEPARATOR));
                     text.Append(SpiritShopModels.ResolveItemName(view.RewardItems[i].ItemId)).Append('×').Append(view.RewardItems[i].Count);
                 }
-                if (view.RewardItems.Count > 2) text.Append(UiText.Get(UiTextIds.UI_GUILD_0388)).Append(view.RewardItems.Count).Append(UiText.Get(UiTextIds.UI_GUILD_0389));
+                if (view.RewardItems.Count > 2) text.Append(UiText.Format(UiTextIds.UI_GUILD_0388, view.RewardItems.Count));
             }
             return text.ToString();
         }
@@ -1356,8 +1356,8 @@ namespace MmorpgClient.UI.Ugui.Guild
             // 文案按打开这一刻的等级写死,确认时也带这一刻的等级:确认框开着时推送可能把快照刷成新等级
             // (别的长老先升了),按点确认那一刻的等级发会按下一级的花费再扣一次(GuildClient.Upgrade 注释)。
             uint level = info.Level;
-            Confirm(UiText.Get(UiTextIds.UI_GUILD_0396), UiText.Get(UiTextIds.UI_GUILD_0397) + GuildClient.FormatAmount(info.UpgradeCostFunds) + UiText.Get(UiTextIds.UI_GUILD_0398) + GuildClient.FormatAmount(info.Funds)
-                + UiText.Get(UiTextIds.UI_GUILD_0399) + (level + 1) + UiText.Get(UiTextIds.UI_GUILD_0400), () => UpgradeRequested?.Invoke(level));
+            Confirm(UiText.Get(UiTextIds.UI_GUILD_0396), UiText.Format(UiTextIds.UI_GUILD_0397, GuildClient.FormatAmount(info.UpgradeCostFunds), GuildClient.FormatAmount(info.Funds), level + 1),
+                () => UpgradeRequested?.Invoke(level));
         }
         private void RenderUnavailable(string title, string subtitle, string[] titles, string[] descriptions)
         {

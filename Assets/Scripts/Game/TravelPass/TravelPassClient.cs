@@ -27,7 +27,7 @@ namespace MmorpgClient.Game.TravelPass
         public static string UnlockPendingMessage => UiText.Get(UiTextIds.GAME_TRAVELPASS_0003);
         public static string ClaimPendingMessage => UiText.Get(UiTextIds.GAME_TRAVELPASS_0004);
         public static string EquipPendingMessage => UiText.Get(UiTextIds.GAME_TRAVELPASS_0005);
-        public const string TooFastMessage = "操作太快了，请稍候再试。";
+        public static string TooFastMessage => UiText.Get(UiTextIds.GAME_AFKPASS_0028);
         public static string RecoveryMessage => UiText.Get(UiTextIds.GAME_TRAVELPASS_0006);
 
         private const string ServerTipPrefix = "server tip=";

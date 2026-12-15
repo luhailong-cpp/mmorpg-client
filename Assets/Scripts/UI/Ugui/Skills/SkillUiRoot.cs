@@ -164,19 +164,10 @@ namespace MmorpgClient.UI.Ugui.Skills
         private void EnsurePanel()
         {
             if (_panel != null) return;
-            var canvasObject = new GameObject("[SkillUgui]", typeof(RectTransform), typeof(Canvas),
-                typeof(CanvasScaler), typeof(GraphicRaycaster));
-            canvasObject.transform.SetParent(transform, false);
-            var canvas = _canvas = canvasObject.GetComponent<Canvas>();
-            canvas.renderMode = RenderMode.ScreenSpaceOverlay;
-            canvas.sortingOrder = 162;
-            var scaler = canvasObject.GetComponent<CanvasScaler>();
-            scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
-            scaler.referenceResolution = new Vector2(QdaoUguiTheme.DesignWidth, QdaoUguiTheme.DesignHeight);
-            scaler.screenMatchMode = CanvasScaler.ScreenMatchMode.Expand;
+            var canvasObject = QdaoMaster1to1.CreateWindowCanvas(transform, "[SkillUgui]", 162);
+            _canvas = canvasObject.GetComponent<Canvas>();
             _skillWindowRoot = QdaoUguiFactory.CreateCenteredRect("SkillWindowRoot", canvasObject.transform,
                 QdaoUguiTheme.DesignWidth, QdaoUguiTheme.DesignHeight);
-            Viewport.UiViewportHost.Attach(canvasObject, _skillWindowRoot, Viewport.UiViewportLayoutKind.PortraitFitWrapper);
             _panel = new SkillPanel(this, _skillWindowRoot);
             _craftWindow = new SkillCraftWindow(canvasObject.transform);
             _craftWindow.RequestProxyEquipmentPolish += masterId =>

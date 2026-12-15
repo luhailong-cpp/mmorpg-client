@@ -137,7 +137,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                 var item = candidates[i];
                 var button = ChoiceRow(list, "EquipmentCandidate_" + item.ItemId, "", 5, i * 180, 510, 160, () => BeginCompare(item.ItemId));
                 Icon(button.transform, item, 8, 15, 120);
-                Label(button.transform, "CandidateName", Name(item) + UiText.Get(UiTextIds.UI_GAMEPLAY_0717) + item.EquipLevel + UiText.Get(UiTextIds.GAME_PLAYERFEATURES_0008), 150, 15, 335, 130, 36, true);
+                Label(button.transform, "CandidateName", Name(item) + UiText.Get(UiTextIds.UI_GAMEPLAY_0717) + UiText.Format(UiTextIds.UI_ATTRIBUTE_0051, item.EquipLevel), 150, 15, 335, 130, 36, true);
                 DrawLoadoutInUseBadge(button.transform, item.ItemId, 360f, 114f, 138f, 36f);
             }
             if (candidates.Count == 0) Label(_body, "EquipmentCandidatesEmpty", _client?.BagLoading == true ? UiText.Get(UiTextIds.UI_GAMEPLAY_0718) : UiText.Get(UiTextIds.UI_GAMEPLAY_0719), 3210, 600, 490, 180, 43, true, Muted);
@@ -282,7 +282,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             string reason = candidate == null ? UiText.Get(UiTextIds.UI_GAMEPLAY_0728) : !unchanged ? UiText.Get(UiTextIds.UI_GAMEPLAY_0729) : WriteBlocked ? WriteReason : UiText.Get(UiTextIds.UI_GAMEPLAY_0730);
             Label(_modalLayer, "EquipmentComparisonReason", reason, 740, 1195, 2390, 70, 38, color: Muted);
             Button(_modalLayer, "EquipmentCompareCancel", UiText.Get(UiTextIds.COMMON_CANCEL), 870, 1290, 700, CloseModal);
-            Button(_modalLayer, "EquipmentCompareCommit", UiText.Get(UiTextIds.UI_GAMEPLAY_0731) + slot.Name, 2270, 1290, 880, () =>
+            Button(_modalLayer, "EquipmentCompareCommit", UiText.Format(UiTextIds.UI_GAMEPLAY_0731, slot.Name), 2270, 1290, 880, () =>
             {
                 if (!_comparisonTargetSlot.HasValue || WriteBlocked) return;
                 uint target = _comparisonTargetSlot.Value;
@@ -306,7 +306,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             if (_detailProduct == null && item != null)
             {
                 var empty = item.FixedAffixSlots.FirstOrDefault(s => s.Selected == null);
-                if (empty != null) Button(_modalLayer, "EquipmentInstallAffix", UiText.Get(UiTextIds.UI_GAMEPLAY_0557) + EquipmentScreenModel.PoolName(empty.Pool), 1490, 1290, 820,
+                if (empty != null) Button(_modalLayer, "EquipmentInstallAffix", UiText.Format(UiTextIds.UI_GAMEPLAY_0557, EquipmentScreenModel.PoolName(empty.Pool)), 1490, 1290, 820,
                     () => OpenAffix(item.ItemId, empty.Slot), true, !WriteBlocked);
                 else if (item.FixedAffixSlots.Any(s => s.Selected != null))
                     Button(_modalLayer, "EquipmentOpenPolish", UiText.Get(UiTextIds.UI_GAMEPLAY_0733), 1490, 1290, 820,

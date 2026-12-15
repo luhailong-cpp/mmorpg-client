@@ -7,7 +7,6 @@ using MmorpgClient.UI.Ugui.Attribute;
 using MmorpgClient.UI.Ugui.Battle;
 using MmorpgClient.UI.Ugui.Pet;
 using MmorpgClient.World;
-using MmorpgClient.World.CurrentMaps;
 using MmorpgClient.World.Tianyong;
 using TMPro;
 using UnityEngine;
@@ -113,7 +112,8 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             _entry.gameObject.SetActive(false);
             WorldHudNavigation.Register(WorldHudEntry.MysteryMerchant,
                 (RectTransform)_entry.transform, _entry, _entryLabel);
-            _window = new MysteryMerchantWindow(design);
+            var windowCanvas = QdaoMaster1to1.CreateWindowCanvas(transform, "MysteryMerchantWindowCanvas", CanvasSortingOrder);
+            _window = new MysteryMerchantWindow(windowCanvas.transform);
             _window.BuyRequested += quote => { if (_available) _client?.Buy(quote, 1); };
             _window.TravelRequested += TravelToMerchant;
             _window.AdRefreshRequested += HandleAdRefreshRequested;
@@ -328,7 +328,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             var info = _client?.Info;
             if (info != null && _game != null && info.SceneConfigId != 0 && info.SceneConfigId != _game.CurrentSceneConfigId)
             {
-                targetMapName = CurrentMapCatalog.FindForOnline(info.SceneConfigId)?.Name ?? "";
+                targetMapName = WorldPortalCatalog.ResolveFriendlyName(info.SceneConfigId, "");
             }
             _window.SetView(BuildView(_client, DisplayCurrency(_client?.Currency, _bagAtPurchase, bag),
                 canTravel, travelBlocked, targetMapName));
@@ -459,7 +459,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                 if (cityTravel != null && cityTravel.RequestTravelToScene(info.SceneConfigId, info.SceneId, out crossError))
                 {
                     HidePanel();
-                    string mapName = CurrentMapCatalog.FindForOnline(info.SceneConfigId)?.Name ?? UiText.Get(UiTextIds.UI_GAMEPLAY_1031);
+                    string mapName = WorldPortalCatalog.ResolveFriendlyName(info.SceneConfigId, UiText.Get(UiTextIds.UI_GAMEPLAY_1031));
                     BattleUiRoot.Instance?.ShowToast(UiText.Get(UiTextIds.UI_GAMEPLAY_1032) + mapName + " · " + MysteryMerchantModels.LineName(info.ChannelNo) + "…");
                     return;
                 }

@@ -463,7 +463,7 @@ namespace MmorpgClient.UI.Ugui.Pet
                     string.IsNullOrEmpty(pet.CultivationArtKey) ? "portrait_frame" : "ring-" + pet.CultivationArtKey);
                 Label("PetTierSummaryTitle", card, 158f, 22f, width - 178f, 40f, pet.DisplayName, 31f, Green, role: QdaoUiTypographyRole.Heading);
                 var pill = Art("PetTierSummaryPill", card, 158f, 68f, 138f, 34f, "stat_field").rectTransform;
-                Label("PetTierSummaryPillText", pill, 6f, 0f, 126f, 34f, tierName + UiText.Get(UiTextIds.UI_PET_0068), 19f, RichInk, TextAlignmentOptions.Center, role: QdaoUiTypographyRole.Heading);
+                Label("PetTierSummaryPillText", pill, 6f, 0f, 126f, 34f, UiText.Format(UiTextIds.UI_PET_0068, tierName), 19f, RichInk, TextAlignmentOptions.Center, role: QdaoUiTypographyRole.Heading);
                 Label("PetTierSummaryMeta", card, 158f, 108f, width - 178f, 28f,
                     UiText.Format(UiTextIds.UI_PET_0071,pet.Level,(pet.IsActive ? UiText.Get(UiTextIds.UI_PET_0069) : UiText.Get(UiTextIds.UI_PET_0070))), 19f, pet.IsActive ? Green : Muted);
 
@@ -498,7 +498,7 @@ namespace MmorpgClient.UI.Ugui.Pet
                 pet == null ? UiText.Get(UiTextIds.UI_PET_0079) : UiText.Format(UiTextIds.UI_PET_0076,pet.DisplayName,tierName), 23f, Green, role: QdaoUiTypographyRole.Heading);
             string compactMeta = pet == null
                 ? UiText.Get(UiTextIds.UI_PET_0080)
-                : UiText.Format(UiTextIds.UI_PET_0082,pet.Level,growthText,(EntryState != null ? EntryState.TotalPoints + UiText.Get(UiTextIds.UI_PET_0081) : "—"));
+                : UiText.Format(UiTextIds.UI_PET_0082,pet.Level,growthText,(EntryState != null ? UiText.Format(UiTextIds.UI_PET_0081, EntryState.TotalPoints) : "—"));
             Label("PetTierSummaryMeta", card, 108f, 52f, width - 126f, 26f, compactMeta, 18f, Ink);
             Label("PetTierSummaryNext", card, 108f, 80f, width - 126f, 26f, nextHint, 17f, nextColor);
         }

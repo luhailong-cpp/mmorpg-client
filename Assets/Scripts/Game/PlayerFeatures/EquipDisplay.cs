@@ -55,8 +55,11 @@ namespace MmorpgClient.Game.PlayerFeatures
             string name = AttrName(line);
             string value = FormatValue(line.Value, line.Percent);
             if (TierOf(line.Tier) == EquipAttrTier.Base)
-                return line.EnhanceBonus == 0 ? $"{name}：{value}"
-                    : $"{name}：{value}（+{FormatValue(line.EnhanceBonus, line.Percent)}）";
+            {
+                string text = UiText.Format(UiTextIds.COMMON_LABEL_VALUE_FMT, name, value);
+                return line.EnhanceBonus == 0 ? text
+                    : UiText.Format(UiTextIds.COMMON_NAME_NOTE_FMT, text, "+" + FormatValue(line.EnhanceBonus, line.Percent));
+            }
             // 随机属性没给上限(缺配)时只显示当前值,不显示「/0」。
             return line.Cap == 0 ? $"{name} {value}" : $"{name} {value}/{FormatValue(line.Cap, line.Percent)}";
         }
@@ -68,7 +71,8 @@ namespace MmorpgClient.Game.PlayerFeatures
         public static string FormatEnhancePreviewLine(EquipAttrLineInfo line)
         {
             if (line == null) return string.Empty;
-            return $"{AttrName(line)}：{FormatValue(line.Value, line.Percent)} → {FormatValue(line.EnhanceNextValue, line.Percent)}";
+            return UiText.Format(UiTextIds.COMMON_LABEL_VALUE_FMT, AttrName(line),
+                $"{FormatValue(line.Value, line.Percent)} → {FormatValue(line.EnhanceNextValue, line.Percent)}");
         }
 
         /// <summary>
@@ -107,12 +111,12 @@ namespace MmorpgClient.Game.PlayerFeatures
         public static string FormatEnhanceCost(EquipEnhancePreview next)
         {
             if (next == null) return string.Empty;
-            string text = UiText.Format(UiTextIds.GAME_PLAYERFEATURES_0001, next.CostGold.ToString(CultureInfo.InvariantCulture));
+            var parts = new List<string> { UiText.Format(UiTextIds.GAME_PLAYERFEATURES_0001, next.CostGold.ToString(CultureInfo.InvariantCulture)) };
             if (next.MaterialConfigId != 0 && next.MaterialCount != 0)
-                text += $"、{ItemNameOr(next.MaterialName, next.MaterialConfigId)} ×{next.MaterialCount.ToString(CultureInfo.InvariantCulture)}";
+                parts.Add($"{ItemNameOr(next.MaterialName, next.MaterialConfigId)} ×{next.MaterialCount.ToString(CultureInfo.InvariantCulture)}");
             if (next.ExtraMaterialConfigId != 0 && next.ExtraMaterialCount != 0)
-                text += $"、{ItemNameOr(next.ExtraMaterialName, next.ExtraMaterialConfigId)} ×{next.ExtraMaterialCount.ToString(CultureInfo.InvariantCulture)}";
-            return text;
+                parts.Add($"{ItemNameOr(next.ExtraMaterialName, next.ExtraMaterialConfigId)} ×{next.ExtraMaterialCount.ToString(CultureInfo.InvariantCulture)}");
+            return string.Join(UiText.Get(UiTextIds.COMMON_LIST_SEPARATOR), parts);
         }
 
         /// <summary>物品名;为空时退回带 id 的占位,不编造名称(与 GameplayUiArt.ItemName 逐字同口径)。</summary>
@@ -142,7 +146,8 @@ namespace MmorpgClient.Game.PlayerFeatures
             string name = SocketName(socket);
             if (socket.GemConfigId == 0) return UiText.Format(UiTextIds.GAME_PLAYERFEATURES_0004,name);
             string gem = ItemNameOr(socket.GemName, socket.GemConfigId);
-            return socket.Attr == null ? UiText.Format(UiTextIds.GAME_PLAYERFEATURES_0005,name,gem) : $"{name}：{gem}（{FormatGemAttr(socket.Attr)}）";
+            return socket.Attr == null ? UiText.Format(UiTextIds.GAME_PLAYERFEATURES_0005,name,gem)
+                : UiText.Format(UiTextIds.COMMON_NAME_NOTE_FMT, UiText.Format(UiTextIds.COMMON_LABEL_VALUE_FMT, name, gem), FormatGemAttr(socket.Attr));
         }
 
         /// <summary>

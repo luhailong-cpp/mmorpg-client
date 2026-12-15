@@ -152,9 +152,7 @@ namespace MmorpgClient.Game.MysteryMerchant
         {
             if (discountPercent == 0 || discountPercent >= 100) return UiText.Get(UiTextIds.GAME_MYSTERYMERCHANT_0015);
             uint tens = discountPercent / 10, ones = discountPercent % 10;
-            return ones == 0
-                ? tens.ToString(CultureInfo.InvariantCulture) + UiText.Get(UiTextIds.GAME_MYSTERYMERCHANT_0016)
-                : tens.ToString(CultureInfo.InvariantCulture) + "." + ones.ToString(CultureInfo.InvariantCulture) + UiText.Get(UiTextIds.GAME_MYSTERYMERCHANT_0016);
+            return UiText.Format(UiTextIds.GAME_APPEARANCE_0165, ones == 0 ? $"{tens}" : $"{tens}.{ones}");
         }
 
         /// <summary>货币叫法,与背包窗 / 帮会窗一致:0 银两、1 灵石、2 绑定灵石、3 绑定银两。</summary>
@@ -225,11 +223,11 @@ namespace MmorpgClient.Game.MysteryMerchant
         public static string AnnouncementText(uint channelNo, bool here, long remainingMs)
         {
             string where = here ? UiText.Get(UiTextIds.GAME_MYSTERYMERCHANT_0018) : LineName(channelNo);
-            if (remainingMs <= 0) return MerchantName + UiText.Get(UiTextIds.GAME_MYSTERYMERCHANT_0019) + where + "。";
+            if (remainingMs <= 0) return UiText.Format(UiTextIds.GAME_MYSTERYMERCHANT_0019, MerchantName, where);
             long minutes = (remainingMs + 59_999) / 60_000;
             return minutes <= 1
-                ? MerchantName + UiText.Get(UiTextIds.GAME_MYSTERYMERCHANT_0019) + where + UiText.Get(UiTextIds.GAME_MYSTERYMERCHANT_0020)
-                : MerchantName + UiText.Get(UiTextIds.GAME_MYSTERYMERCHANT_0019) + where + UiText.Get(UiTextIds.GAME_MYSTERYMERCHANT_0021) + minutes.ToString(CultureInfo.InvariantCulture) + UiText.Get(UiTextIds.GAME_MYSTERYMERCHANT_0022);
+                ? UiText.Format(UiTextIds.GAME_MYSTERYMERCHANT_0020, MerchantName, where)
+                : UiText.Format(UiTextIds.GAME_MYSTERYMERCHANT_0021, MerchantName, where, minutes);
         }
 
         /// <summary>

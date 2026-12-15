@@ -11,11 +11,15 @@
   默认退出时清理本次临时目录；-KeepArtifacts 保留，-ArtifactDir 指定证据根目录并自动保留。
   证据包含 poll.rsp、compiler.log、result.json，以及编译成功时的 check.dll。
   用途:出包前的绿灯检查;并行会话把工程改成半成品时,轮询等它恢复再出包(别改对方的文件)。
+  默认用编辑器的宏,编不到 `#if UNITY_ANDROID && !UNITY_EDITOR` 这类只在真机编译的代码(支付、登录、语音、广告的平台桥);
+  改到它们时再带 -Platform Android / WebGL / iOS 各跑一次。只换宏并去掉 UnityEditor 的引用,其余引用仍是编辑器那一套:
+  抓得到拼写、签名、缺 using 和误用 UnityEditor,抓不到平台专有 DLL 的差异,那要真出包。
   输出的 "skipped missing references" 若非空,说明引用 DLL 缺失(Library 正在重建 / 插件被拆),红灯可能只是引用问题。
 
 .EXAMPLE
   pwsh -File tools/client_compile_check.ps1
   pwsh -File tools/client_compile_check.ps1 -ShowErrors 40
+  pwsh -File tools/client_compile_check.ps1 -Platform Android
   pwsh -File tools/client_compile_check.ps1 -ArtifactDir '.codex-artifacts/compile checks'
 #>
 [CmdletBinding()]
@@ -25,6 +29,7 @@ param(
     [string]$FallbackRsp = (Join-Path $PSScriptRoot "compile_check/runtime_refs.rsp"),
     [string]$CscDll = "",
     [string]$UnityRoot = "",
+    [ValidateSet('Editor', 'Android', 'WebGL', 'iOS')][string]$Platform = 'Editor',
     [int]$ShowErrors = 8,
     [string]$ArtifactDir = "",
     [switch]$KeepArtifacts
@@ -93,6 +98,12 @@ if (Test-Path $Csproj) {
     $source = "fallback rsp ($($refs.Count) refs)"
 }
 
+if ($Platform -ne 'Editor') {
+    $opts = @($opts | Where-Object { $_ -notmatch '^-define:(UNITY_EDITOR|UNITY_STANDALONE|PLATFORM_STANDALONE)' })
+    $opts += '-define:UNITY_' + $Platform.ToUpperInvariant()
+    $refs = @($refs | Where-Object { (Split-Path $_ -Leaf) -notlike 'UnityEditor*' })
+}
+
 # csproj 的 Unity 路径可能停在旧版本:把 ...\Hub\Editor\<旧版本>\ 映射到已安装版本。
 $missing = @(); $remapped = 0
 $refArgs = foreach ($ref in $refs) {
@@ -129,12 +140,12 @@ try {
     $errs = @($out | Where-Object { $_ -match ': error ' })
     Set-Content -LiteralPath (Join-Path $tmp 'compiler.log') -Value ($out | ForEach-Object { $_.ToString() }) -Encoding utf8 -ErrorAction Stop
     [ordered]@{
-        schemaVersion = 1; projectPath = $ProjectPath; compiler = $CscDll; unityRoot = $UnityRoot
+        schemaVersion = 1; projectPath = $ProjectPath; compiler = $CscDll; unityRoot = $UnityRoot; platform = $Platform
         sourceCount = @($srcs).Count; referenceSource = $source; missingReferences = @($missing)
         exitCode = $code; errorCount = $errs.Count; responseFile = $rspPoll; assembly = $assemblyPath
         startedUtc = $startedUtc; finishedUtc = [DateTimeOffset]::UtcNow.ToString('o')
     } | ConvertTo-Json -Depth 4 | Set-Content -LiteralPath (Join-Path $tmp 'result.json') -Encoding utf8 -ErrorAction Stop
-    "$(Get-Date -Format T) exit=$code files=$($srcs.Count) errors=$($errs.Count) refs=$source unity=$UnityRoot csc=$CscDll"
+    "$(Get-Date -Format T) exit=$code files=$($srcs.Count) errors=$($errs.Count) refs=$source unity=$UnityRoot csc=$CscDll platform=$Platform"
     $errs | Select-Object -First $ShowErrors | ForEach-Object { "  " + $_.ToString().Substring(0, [Math]::Min(200, $_.ToString().Length)) }
     if ($errs.Count -gt 0) {
         "files with errors: " + (($errs | ForEach-Object { ($_ -split '\(')[0].Trim() } | Sort-Object -Unique) -join ', ')

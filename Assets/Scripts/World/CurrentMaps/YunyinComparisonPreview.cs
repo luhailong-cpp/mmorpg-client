@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using MmorpgClient.World.Occlusion;
 using MmorpgClient.World.Tianyong;
 using TMPro;
 using UnityEngine;
@@ -216,7 +217,7 @@ namespace MmorpgClient.World.CurrentMaps
                 ResolveSceneRig();
                 DiscoverMaps();
                 if (_maps.Count == 0)
-                    throw new InvalidOperationException("未在 ShowcasePreview/Plan2* 发现任何可对比地图。");
+                    throw new InvalidOperationException("No comparison maps found under ShowcasePreview/Plan2*.");
 
                 int startIdx = _maps.FindIndex(m => string.Equals(m.Key, "yunyin-estate", StringComparison.Ordinal));
                 if (startIdx < 0) startIdx = 0;
@@ -569,10 +570,10 @@ namespace MmorpgClient.World.CurrentMaps
         {
             var sourceAsset = Resources.Load<TextAsset>(map.SourcePath);
             if (sourceAsset == null)
-                throw new InvalidOperationException("缺少原版 source.json: " + map.SourcePath);
+                throw new InvalidOperationException("Missing original source.json: " + map.SourcePath);
             var maskAsset = Resources.Load<TextAsset>(map.MaskPath);
             if (maskAsset == null)
-                throw new InvalidOperationException("缺少原版 walkmask.txt: " + map.MaskPath);
+                throw new InvalidOperationException("Missing original walkmask.txt: " + map.MaskPath);
 
             // 直接解析原版 source + walkmask，绕开 ModularMaps 并发覆盖。
             return CurrentMapData.Parse(map.AssetKey, map.AssetSceneId, sourceAsset.text, maskAsset.text);
@@ -618,7 +619,21 @@ namespace MmorpgClient.World.CurrentMaps
             mr.sharedMaterial = mat;
             mr.shadowCastingMode = ShadowCastingMode.Off;
             mr.receiveShadows = false;
+            MapOcclusionRenderer.TryAttachFromResources(
+                root,
+                ExtractResourceFolder(map.SourcePath),
+                worldRect,
+                map.Key,
+                enablePropDepth: false,
+                includeBakedPlateOnly: true);
             return root;
+        }
+
+        private static string ExtractResourceFolder(string resourcePath)
+        {
+            if (string.IsNullOrEmpty(resourcePath)) return string.Empty;
+            int slash = resourcePath.LastIndexOf('/');
+            return slash >= 0 ? resourcePath.Substring(0, slash + 1) : string.Empty;
         }
 
         private static Texture2D LoadPlan2Texture(string rootPrefix, string mapPrefix, string relPath)
@@ -759,11 +774,23 @@ namespace MmorpgClient.World.CurrentMaps
                 }
             }
 
-            if (doc.placements == null) return root;
+            if (doc.placements == null)
+            {
+                MapOcclusionRenderer.TryAttachFromResources(
+                    root,
+                    ExtractResourceFolder(map.SourcePath),
+                    worldRect,
+                    map.Key,
+                    enablePropDepth: false,
+                    includeBakedPlateOnly: true);
+                return root;
+            }
 
             var propsRoot = new GameObject("[Plan2_Props]");
             propsRoot.transform.SetParent(root.transform, false);
             var shadowSprite = EnsureShadowSprite();
+            var propOcclusionMat = MapOcclusionRenderer.ResolvePropOcclusionMaterial();
+            var groundOverlayMat = MapOcclusionRenderer.ResolveGroundOverlayMaterial();
 
             float srcX = doc.worldRect != null ? doc.worldRect.x : 0f;
             float srcY = doc.worldRect != null ? doc.worldRect.y : 0f;
@@ -771,6 +798,7 @@ namespace MmorpgClient.World.CurrentMaps
             float srcH = doc.worldRect != null && doc.worldRect.height > 0f ? doc.worldRect.height : effRect.height;
             float scaleRatio = effRect.height / srcH;
             int minMapOrder = Mathf.RoundToInt(-worldRect.yMax * 10f);
+            bool spawnedTallProp = false;
 
             for (int i = 0; i < doc.placements.Length; i++)
             {
@@ -785,7 +813,11 @@ namespace MmorpgClient.World.CurrentMaps
                 var go = new GameObject($"Prop_{i:00}_{pl.prop}");
                 go.transform.SetParent(propsRoot.transform, false);
                 bool isLow = string.Equals(entry.spec.occlusionClass, "low", StringComparison.OrdinalIgnoreCase);
-                float posY = isLow ? LowPropHeightY : PropHeightY;
+                float posY = isLow
+                    ? LowPropHeightY
+                    : propOcclusionMat != null
+                        ? OcclusionDepthMapper.WorldZToDepthY(wz, worldRect)
+                        : PropHeightY;
                 go.transform.localPosition = new Vector3(wx, posY, wz);
                 go.transform.localRotation = Quaternion.Euler(90f, -pl.rotateDeg, 0f);
                 go.transform.localScale = new Vector3(s, s, 1f);
@@ -794,6 +826,15 @@ namespace MmorpgClient.World.CurrentMaps
                 sr.sprite = entry.sprite;
                 sr.flipX = pl.flipX;
                 sr.spriteSortPoint = SpriteSortPoint.Pivot;
+                if (isLow)
+                {
+                    if (groundOverlayMat != null) sr.sharedMaterial = groundOverlayMat;
+                }
+                else if (propOcclusionMat != null)
+                {
+                    sr.sharedMaterial = propOcclusionMat;
+                    spawnedTallProp = true;
+                }
                 sr.sortingOrder = isLow ? (minMapOrder - 200) : Mathf.RoundToInt(-wz * 10f);
 
                 if (entry.spec.castShadow && shadowSprite != null)
@@ -810,6 +851,7 @@ namespace MmorpgClient.World.CurrentMaps
                     sh.transform.localScale = new Vector3(shW, shH, 1f);
                     var shSr = sh.AddComponent<SpriteRenderer>();
                     shSr.sprite = shadowSprite;
+                    if (groundOverlayMat != null) shSr.sharedMaterial = groundOverlayMat;
                     float op = pl.shadowOpacity > 0.01f ? pl.shadowOpacity : 0.30f;
                     shSr.color = new Color(0.10f, 0.20f, 0.22f, op);
                     shSr.sortingOrder = minMapOrder - 500;
@@ -822,6 +864,14 @@ namespace MmorpgClient.World.CurrentMaps
 
                 spawnedProps++;
             }
+
+            MapOcclusionRenderer.TryAttachFromResources(
+                root,
+                ExtractResourceFolder(map.SourcePath),
+                worldRect,
+                map.Key,
+                enablePropDepth: spawnedTallProp,
+                includeBakedPlateOnly: !spawnedTallProp);
 
             return root;
         }

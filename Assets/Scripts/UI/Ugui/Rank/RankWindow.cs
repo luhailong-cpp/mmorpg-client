@@ -61,8 +61,9 @@ namespace MmorpgClient.UI.Ugui.Rank
             shade.raycastTarget = true;
             _root.gameObject.AddComponent<GameplayInputBlocker>();
             var frame = QdaoUguiFactory.CreateCenteredRect("RankFrame", _root, 1640, 924);
+            QdaoMaster1to1.AttachSafeFit(frame, 1913f, 1020f);
             var shell = QdaoWindowShellV3.MountCenteredOnFrame(
-                frame, 1640f, 924f, QdaoWindowShellKind.ArenaScroll, 1052f,
+                frame, 1640f, 924f, QdaoWindowShellKind.ArenaScroll, 1020f,
                 UiText.Get(UiTextIds.UI_RANK_0003), Hide,
                 shellObjectName: "RankShellV3",
                 titleObjectName: "RankTitleText",

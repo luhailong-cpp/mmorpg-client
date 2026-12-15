@@ -360,8 +360,8 @@ namespace MmorpgClient.UI.Ugui.Battle
                 if (member.TeamIndex == 0) teamA.Add(item);
                 else teamB.Add(item);
             }
-            string left = teamA.Count > 0 ? string.Join("、", teamA) : UiText.Get(UiTextIds.UI_BATTLE_0101);
-            string right = teamB.Count > 0 ? string.Join("、", teamB) : UiText.Get(UiTextIds.UI_BATTLE_0102);
+            string left = teamA.Count > 0 ? string.Join(UiText.Get(UiTextIds.COMMON_LIST_SEPARATOR), teamA) : UiText.Get(UiTextIds.UI_BATTLE_0101);
+            string right = teamB.Count > 0 ? string.Join(UiText.Get(UiTextIds.COMMON_LIST_SEPARATOR), teamB) : UiText.Get(UiTextIds.UI_BATTLE_0102);
             return $"{left}  VS  {right}";
         }
 

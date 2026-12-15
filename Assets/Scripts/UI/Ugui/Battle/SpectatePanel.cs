@@ -275,7 +275,7 @@ namespace MmorpgClient.UI.Ugui.Battle
         private static string FormatPlayers(Match.BattleWatchSummary summary)
         {
             if (summary.PlayerNames == null || summary.PlayerNames.Count == 0) return UiText.Get(UiTextIds.UI_BATTLE_0473);
-            return string.Join("、", summary.PlayerNames);
+            return string.Join(UiText.Get(UiTextIds.COMMON_LIST_SEPARATOR), summary.PlayerNames);
         }
     }
 }

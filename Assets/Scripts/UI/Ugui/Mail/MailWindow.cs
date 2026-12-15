@@ -43,10 +43,9 @@ namespace MmorpgClient.UI.Ugui.Mail
             _root.gameObject.SetActive(false);
             var shade=_root.gameObject.AddComponent<Image>();shade.color=new Color(.03f,.10f,.075f,.65f);shade.raycastTarget=true;
             _root.gameObject.AddComponent<GameplayInputBlocker>();
-            // All measurements below are native skin pixels. One uniform parent scale preserves the approved art.
+            // All measurements below are native skin pixels (1932×814, opaque width 1653px); lock 1:1 on >=1920px viewports.
             Frame=QdaoUguiFactory.CreateCenteredRect("MailFrame",_root,1932,814);
-            float scale=Mathf.Min(2560f/1932f,1080f/814f);
-            Frame.localScale=new UnityEngine.Vector3(scale,scale,1);
+            QdaoMaster1to1.AttachSafeFit(Frame,1932f,814f,1660f,814f);
             _frameGroup=Frame.gameObject.AddComponent<CanvasGroup>();
             Tweening.UiInteractiveFeedback.AttachPopupReveal(Frame);
             Art(Frame,"mail_empty_frame",0,0,1932,814);

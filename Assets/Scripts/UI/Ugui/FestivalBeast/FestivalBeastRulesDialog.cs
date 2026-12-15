@@ -31,9 +31,10 @@ namespace MmorpgClient.UI.Ugui.FestivalBeast
         {
             FestivalBeastUiArt.Clear(transform);
 
-            var frame = FestivalBeastUiArt.Rect("RulesFrameRoot", transform, FrameX, FrameY, FrameW, FrameH);
+            var frame = QdaoUguiFactory.CreateCenteredRect("RulesFrameRoot", transform, FrameW, FrameH);
+            QdaoMaster1to1.AttachSafeFit(frame, 1914f, 920f);
             var shell = QdaoWindowShellV3.MountCenteredOnFrame(
-                frame, FrameW, FrameH, QdaoWindowShellKind.FestivalSpring, 970f,
+                frame, FrameW, FrameH, QdaoWindowShellKind.FestivalSpring, 920f,
                 UiText.Get(UiTextIds.UI_FESTIVALBEAST_0012), _onClose,
                 shellObjectName: "WindowFrame",
                 titleObjectName: "TitleText",

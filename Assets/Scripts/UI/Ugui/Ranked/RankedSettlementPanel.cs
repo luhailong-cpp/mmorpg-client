@@ -456,7 +456,7 @@ namespace MmorpgClient.UI.Ugui.Ranked
                 {
                     var names = new List<string>(view.NewlyUnlockedRewards.Count);
                     foreach (var r in view.NewlyUnlockedRewards) names.Add(RankedFormatting.RewardKindName(r.Kind));
-                    _card2Main.text = UiText.Get(UiTextIds.UI_RANKED_0049) + string.Join("、", names);
+                    _card2Main.text = UiText.Format(UiTextIds.UI_RANKED_0049, string.Join(UiText.Get(UiTextIds.COMMON_LIST_SEPARATOR), names));
                     _card2Sub.text = UiText.Get(UiTextIds.UI_RANKED_0050);
                 }
                 else

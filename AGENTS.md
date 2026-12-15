@@ -64,7 +64,7 @@
 
 1. **先在权威 C++/Go 服务端仓生成**（或直接在本仓运行 `.\gen.bat` 一键串联步骤 1–3）：运行 `dev.bat proto`（若改动了 `Tip.xlsx` 或配置表，运行 `dev.bat gen`），更新服务端绑定、`proto/message_id.txt`、`generated/tables/*.pb`（服务端全量）、`generated/client_tables/*.pb`（已按 `owner` 剔除 `server` 私有列）与本仓 `Assets/Scripts/Net/Generated/Rpc/*Rpc.cs`、`Assets/Scripts/Table/Generated/`。
 2. **再在本仓同步客户端表数据、protobuf 与消息号**：`tools/sync_tables.ps1` 仅从服务端裁剪产物 `generated/client_tables/*.pb` 同步到 `Assets/StreamingAssets/Tables/*.pb`（缺目录即失败，绝不回落拷贝服务端未裁剪表）并补齐 `Table/Generated`、`Net/Generated/Rpc` 的 `.meta`；`tools/gen_proto.ps1` 自动扫描 `Rpc/*.cs`、递归 `import`、全部 `generated/code/proto/tip/*_tip.proto` 与底层信封种子并同步 `.meta`；三份脚本均自动探测同级权威服务端仓与仓库 `protoc`。
-3. **最后过编译门禁**：执行 `tools/client_compile_check.ps1`；若改动涉及公共签名或测试文件，一并确认受影响的 EditMode/PlayMode 测试程序集编译通过（任一程序集报错都会令 Unity 触发 Safe Mode）。
+3. **最后过编译门禁**：执行 `tools/client_compile_check.ps1`；它默认用编辑器的宏，改到 `#if UNITY_ANDROID` / `UNITY_WEBGL` / `UNITY_IOS` 里的代码（支付、登录、语音、广告的平台桥）时，再带 `-Platform Android`、`-Platform WebGL`、`-Platform iOS` 各跑一次；若改动涉及公共签名或测试文件，一并确认受影响的 EditMode/PlayMode 测试程序集编译通过（任一程序集报错都会令 Unity 触发 Safe Mode）。
 
 ```powershell
 # 1. 一键完成「表 + 协议」全链路生成与编译体检（默认含服务端导表 + proto-gen + 客户端全同步）

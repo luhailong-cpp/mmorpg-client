@@ -58,7 +58,7 @@ namespace MmorpgClient.Game.Team
 
         private static string NotInGameMessage => UiText.Get(UiTextIds.GAME_TEAM_0018);
         private static string BusyMessage => UiText.Get(UiTextIds.GAME_TEAM_0019);
-        private const string TooFastMessage = "操作太快了，请稍候再试。";
+        private static string TooFastMessage => UiText.Get(UiTextIds.GAME_AFKPASS_0028);
         private static string InvalidTargetMessage => UiText.Get(UiTextIds.GAME_TEAM_0020);
         private static string MatchLockedMessage => UiText.Get(UiTextIds.GAME_TEAM_0021);
         public DurableRequestFileStore MatchRecovery { get; set; }

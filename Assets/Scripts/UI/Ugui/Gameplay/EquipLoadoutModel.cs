@@ -121,9 +121,8 @@ namespace MmorpgClient.UI.Ugui.Gameplay
         private static string[] RoleTagNames => __RoleTagNamesLocCache.Value;
 
         public static string DefaultSchemeName(uint schemeId)
-            => schemeId >= 1u && schemeId <= (uint)SchemeOrdinals.Length
-                ? UiText.Get(UiTextIds.UI_GAMEPLAY_0366) + SchemeOrdinals[schemeId - 1]
-                : UiText.Get(UiTextIds.UI_GAMEPLAY_0366) + schemeId;
+            => UiText.Format(UiTextIds.UI_GAMEPLAY_0366,
+                schemeId >= 1u && schemeId <= (uint)SchemeOrdinals.Length ? SchemeOrdinals[schemeId - 1] : schemeId.ToString());
 
         public static string RoleTagName(uint roleTag)
             => roleTag < (uint)RoleTagNames.Length ? RoleTagNames[roleTag] : RoleTagNames[0];
@@ -239,7 +238,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                 8u => UiText.Get(UiTextIds.UI_GAMEPLAY_0375),
                 9u => UiText.Get(UiTextIds.UI_GAMEPLAY_0376),
                 10u => UiText.Get(UiTextIds.UI_GAMEPLAY_0377),
-                _ => UiText.Get(UiTextIds.UI_GAMEPLAY_0378) + slot.Slot,
+                _ => UiText.Format(UiTextIds.UI_GAMEPLAY_0378, slot.Slot),
             };
         }
 
@@ -262,7 +261,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             }
             return names.Count == 0
                 ? string.Empty
-                : UiText.Format(UiTextIds.UI_GAMEPLAY_0382,string.Join("、", names));
+                : UiText.Format(UiTextIds.UI_GAMEPLAY_0382,string.Join(UiText.Get(UiTextIds.COMMON_LIST_SEPARATOR), names));
         }
 
         /// <summary>
@@ -310,7 +309,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
         {
             if (schemeLabels == null || schemeLabels.Count == 0) return string.Empty;
             string verb = string.IsNullOrWhiteSpace(actionVerb) ? UiText.Get(UiTextIds.UI_GAMEPLAY_0384) : actionVerb;
-            return UiText.Format(UiTextIds.UI_GAMEPLAY_0385,string.Join("、", schemeLabels),verb);
+            return UiText.Format(UiTextIds.UI_GAMEPLAY_0385,string.Join(UiText.Get(UiTextIds.COMMON_LIST_SEPARATOR), schemeLabels),verb);
         }
 
         /// <summary>前端名称草稿预检（与服务端 UTF-8 1..12 字符规则同口径，最终裁决仍在服务端）。</summary>
@@ -402,9 +401,9 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             var sb = new StringBuilder();
             sb.Append(scheme != null ? UiText.Format(UiTextIds.UI_GAMEPLAY_0391,SchemeDisplayName(scheme)) : UiText.Get(UiTextIds.UI_GAMEPLAY_0390));
             string missing = FormatMissingSlotsNotice(response.MissingSlots, scheme);
-            if (!string.IsNullOrEmpty(missing)) sb.Append("；").Append(missing);
+            if (!string.IsNullOrEmpty(missing)) sb.Append(UiText.Get(UiTextIds.COMMON_CLAUSE_SEPARATOR)).Append(missing);
             if (response.LinkedNotices != null && response.LinkedNotices.Count > 0)
-                sb.Append("；").Append(string.Join("；", response.LinkedNotices.Select(n => UiText.ResolveServerText(n))));
+                sb.Append(UiText.Get(UiTextIds.COMMON_CLAUSE_SEPARATOR)).Append(string.Join(UiText.Get(UiTextIds.COMMON_CLAUSE_SEPARATOR), response.LinkedNotices.Select(n => UiText.ResolveServerText(n))));
             return sb.ToString();
         }
 
@@ -551,7 +550,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
         public static string FormatCompactSlotLabel(PreBattleLoadoutSlotView slot, bool narrow)
         {
             if (slot == null) return string.Empty;
-            if (narrow && !slot.Unlocked && !slot.Active) return UiText.Get(UiTextIds.UI_GAMEPLAY_0406) + slot.SchemeId;
+            if (narrow && !slot.Unlocked && !slot.Active) return UiText.Format(UiTextIds.UI_GAMEPLAY_0406, slot.SchemeId);
             return slot.Label;
         }
 

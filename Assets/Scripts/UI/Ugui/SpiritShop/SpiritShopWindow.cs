@@ -266,6 +266,7 @@ namespace MmorpgClient.UI.Ugui.SpiritShop
             _viewWidth = ContentWidth - 36f;
             _viewHeight = ContentHeight - 36f;
             _frame = QdaoUguiFactory.CreateCenteredRect("SpiritShopFrame", _root, FrameWidth, FrameHeight);
+            QdaoMaster1to1.AttachSafeFit(_frame, 2228f, 1044f);
             var shell = QdaoWindowShellV3.MountCenteredOnFrame(
                 _frame, FrameWidth, FrameHeight, QdaoWindowShellKind.ShopTreasure, 1044f,
                 UiText.Get(UiTextIds.UI_SPIRITSHOP_0001), Hide,

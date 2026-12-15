@@ -1,9 +1,11 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
+using Google.Protobuf;
 using MmorpgClient.Game.Battle;
 using MmorpgClient.Game.Battle.Presentation;
 using MmorpgClient.Net;
+using MmorpgClient.Table;
 using MmorpgClient.UI.Ugui.Battle;
 using MmorpgClient.UI.Ugui.Tweening;
 using NUnit.Framework;
@@ -63,6 +65,54 @@ namespace MmorpgClient.Tests.EditMode.Battle
             Assert.That(BattleTargetPresentation.AllowsTarget("ally", 1001, 7, 2001, 9, true, false, true), Is.False);
             Assert.That(BattleTargetPresentation.AllowsTarget("ally", 1001, 7, 1002, 7, true, true, true), Is.False);
         }
+
+        // 下面两条用例里效果 id 直接当 BattleOp 用，只测规则，不依赖正式配表的技能 id。
+        private static BuffTable EffectWithOpEqualToId(uint id) => new BuffTable { Id = id, BattleOp = id };
+
+        [Test]
+        public void ConfiguredTargetRulesMatchTheServer()
+        {
+            var self = new BattleActorState { ActorId = 1003, ActorType = eBattleActorType.BattleActorTypePet };
+            var player = new BattleActorState { ActorId = 2001, ActorType = eBattleActorType.BattleActorTypePlayer };
+            var pet = new BattleActorState { ActorId = 2003, ActorType = eBattleActorType.BattleActorTypePet };
+            var boss = new BattleActorState { ActorId = 2004, ActorType = eBattleActorType.BattleActorTypeMonster, IsBoss = true };
+            bool Allows(SkillTable skill, BattleActorState target) =>
+                BattleTargetPresentation.AllowsConfiguredTarget(skill, EffectWithOpEqualToId, self.ActorId, target);
+
+            var retreatPet = new SkillTable { BattleModel = 1, Effect = { 17u } };
+            Assert.That(Allows(retreatPet, pet), Is.True);
+            Assert.That(Allows(retreatPet, player), Is.False);
+            Assert.That(Allows(retreatPet, boss), Is.False);
+
+            var sacrificeHeal = new SkillTable { BattleModel = 1, HealthCostMode = 2, Effect = { 2u, 4u } };
+            Assert.That(Allows(sacrificeHeal, self), Is.False);
+            Assert.That(Allows(sacrificeHeal, player), Is.True);
+
+            var mirrorCopy = new SkillTable { BattleModel = 1, Effect = { 26u } };
+            Assert.That(Allows(mirrorCopy, boss), Is.False);
+            Assert.That(Allows(mirrorCopy, player), Is.True);
+
+            // 职业技能、旧技能与查不到的技能不受这组规则约束。
+            Assert.That(Allows(new SkillTable { Effect = { 17u } }, player), Is.True);
+            Assert.That(Allows(null, player), Is.True);
+        }
+
+        [Test]
+        public void DirectDamageTargetCountUsesThePetColumnAndIgnoresSkillsWithoutDirectDamage()
+        {
+            uint Count(SkillTable skill, bool casterIsPet) =>
+                BattleTargetPresentation.DirectDamageTargetCount(skill, EffectWithOpEqualToId, casterIsPet);
+
+            var areaDamage = new SkillTable { BattleModel = 1, MaxTargets = 5, PetMaxTargets = 1, Effect = { 1u, 6u } };
+            Assert.That(Count(areaDamage, false), Is.EqualTo(5u));
+            Assert.That(Count(areaDamage, true), Is.EqualTo(1u));
+            Assert.That(Count(new SkillTable { BattleModel = 1, MaxTargets = 5, PetMaxTargets = 1, Effect = { 27u } }, false),
+                Is.EqualTo(5u), "蓄力后的直伤同样分主副目标");
+            Assert.That(Count(new SkillTable { BattleModel = 1, MaxTargets = 5, PetMaxTargets = 2, Effect = { 13u } }, false),
+                Is.EqualTo(0u), "群体控制没有直伤，不标聚火与溅射");
+            Assert.That(Count(new SkillTable { MaxTargets = 3 }, false), Is.EqualTo(3u), "职业技能没有效果行");
+            Assert.That(Count(null, false), Is.EqualTo(0u));
+        }
     }
 
     /// <summary>真实 BattleScreen 的按钮、单位点击、快照和确认链路；只用假传输记录出站请求。</summary>
@@ -76,6 +126,7 @@ namespace MmorpgClient.Tests.EditMode.Battle
         private FakeBattleTransport _transport;
         private FakeBattleChannel _channel;
         private BattleStateS2C _state;
+        private System.Action _restoreTables;
 
         [SetUp]
         public void SetUp()
@@ -115,6 +166,8 @@ namespace MmorpgClient.Tests.EditMode.Battle
                 }
             }
             if (_canvas != null) Object.DestroyImmediate(_canvas);
+            _restoreTables?.Invoke();
+            _restoreTables = null;
         }
 
         [Test]
@@ -330,6 +383,7 @@ namespace MmorpgClient.Tests.EditMode.Battle
         [Test]
         public void MirrorCopyRejectsBossClicksAndExplainsWhy()
         {
+            UseSkillRow(TurnPlan.MirrorCopySkillId, battleOp: 26u);
             var boss = _state.Actors.Single(actor => actor.ActorId == EnemyId);
             boss.IsBoss = true;
             _screen.ApplyState(_state);
@@ -348,6 +402,22 @@ namespace MmorpgClient.Tests.EditMode.Battle
             AssertHighlight(SlotHighlight.Targetable, EnemyId);
             Assert.That(_canvas.GetComponentsInChildren<TMPro.TMP_Text>()
                 .Any(label => label.name == "TargetFocusLabel"), Is.False);
+        }
+
+        [Test]
+        public void RetreatSkillHighlightsOnlyEnemyPets()
+        {
+            UseSkillRow(EnemySkill, battleOp: 17u);
+            Pick(EnemySkill);
+            AssertHighlight(SlotHighlight.None, MyId, AllyId, PetId, EnemyId, DeadId, FledId);
+            ClickUnit(EnemyId);
+            Assert.That(IsVisible("ConfirmAction"), Is.False);
+
+            _state.Actors.Single(actor => actor.ActorId == EnemyId).ActorType = eBattleActorType.BattleActorTypePet;
+            _screen.ApplyState(_state);
+            Pick(EnemySkill);
+            AssertHighlight(SlotHighlight.Targetable, EnemyId);
+            AssertHighlight(SlotHighlight.None, MyId, AllyId, PetId, DeadId, FledId);
         }
 
         [Test]
@@ -388,6 +458,15 @@ namespace MmorpgClient.Tests.EditMode.Battle
             AssertHighlight(SlotHighlight.Selected, MyId);
             Click("ConfirmAction");
             AssertSubmitted(SelfSkill, MyId);
+        }
+
+        [Test]
+        public void SelfSkillPreselectsSelfEvenWhileATacticalPingIsArmed()
+        {
+            Click("PingBtn_0");
+            Pick(SelfSkill);
+            AssertHighlight(SlotHighlight.Selected, MyId);
+            Assert.That(_transport.CallsOf(MessageIds.SendBattlePing), Is.Empty);
         }
 
         [Test]
@@ -525,6 +604,20 @@ namespace MmorpgClient.Tests.EditMode.Battle
             AssertSubmitted(EnemySkill, EnemyId);
         }
 
+        [Test]
+        public void PingFocusTagAndTelegraphLabelStackWithoutCoveringEachOther()
+        {
+            // 同一单位会同时挂三样:首领身上有回春预告,又被选为主目标、被队友标记。
+            var plate = Views[EnemyId].Plate;
+            (float Top, float Bottom) Range(string name)
+            {
+                var rect = (RectTransform)plate.Find(name);
+                return (-rect.anchoredPosition.y, -rect.anchoredPosition.y + rect.sizeDelta.y);
+            }
+            Assert.That(Range("TacticalPingPlate").Bottom, Is.LessThanOrEqualTo(Range("TargetFocusPlate").Top + 0.01f));
+            Assert.That(Range("TargetFocusPlate").Bottom, Is.LessThanOrEqualTo(Range("CoreTelegraphTargetLabel").Top + 0.01f));
+        }
+
         private void AssertSelectionHidden()
         {
             AssertHighlight(SlotHighlight.None, MyId, AllyId, PetId, EnemyId);
@@ -545,6 +638,26 @@ namespace MmorpgClient.Tests.EditMode.Battle
         private void ClickUnit(ulong id) => Views[id].Root.Find("Hit").GetComponent<Button>().onClick.Invoke();
         // 个别用例直接调用技能卡绑定的回调，避免为无关的资源列表反复重建对象。
         private void Pick(uint id) => typeof(BattleScreen).GetMethod("OnSkillPicked", Hidden).Invoke(_screen, new object[] { id });
+        /// <summary>把技能表换成只有这一行配置技能；TearDown 还原原来的表。</summary>
+        private void UseSkillRow(uint skillId, uint battleOp)
+        {
+            byte[] skills = SkillTableManager.Instance.Container.ToByteArray();
+            byte[] buffs = BuffTableManager.Instance.Container.ToByteArray();
+            _restoreTables = () =>
+            {
+                SkillTableManager.Instance.LoadFromBytes(skills);
+                BuffTableManager.Instance.LoadFromBytes(buffs);
+            };
+            const uint effectId = 1u;
+            SkillTableManager.Instance.LoadFromBytes(new SkillTableData
+            {
+                Data = { new SkillTable { Id = skillId, BattleModel = 1, Effect = { effectId } } },
+            }.ToByteArray());
+            BuffTableManager.Instance.LoadFromBytes(new BuffTableData
+            {
+                Data = { new BuffTable { Id = effectId, BattleOp = battleOp } },
+            }.ToByteArray());
+        }
         private void RefreshChannel() => typeof(BattleScreen).GetMethod("RefreshChannelState", Hidden).Invoke(_screen, null);
         private void AssertHighlight(SlotHighlight expected, params ulong[] ids)
         {

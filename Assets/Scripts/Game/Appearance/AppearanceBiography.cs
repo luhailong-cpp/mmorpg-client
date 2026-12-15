@@ -18,7 +18,7 @@ namespace MmorpgClient.Game.Appearance
 
         public string DisplayArchiveName => string.IsNullOrEmpty(Nickname)
             ? ArchiveName
-            : $"{ArchiveName}（{Nickname}）";
+            : UiText.Format(UiTextIds.COMMON_NAME_NOTE_FMT, ArchiveName, Nickname);
 
         public AppearanceBiography(
             string rawAppearanceId,
@@ -177,8 +177,6 @@ namespace MmorpgClient.Game.Appearance
         });
         private static AppearanceBiography[] FallbackEntries => __FallbackEntriesLocCache.Value;
 
-        private static readonly Dictionary<string, AppearanceBiography> FallbackByRawId = BuildFallbackIndex();
-
         public static IReadOnlyList<AppearanceBiography> All
         {
             get
@@ -218,7 +216,8 @@ namespace MmorpgClient.Game.Appearance
                 biography = null;
                 return false;
             }
-            return FallbackByRawId.TryGetValue(rawAppearanceId, out biography);
+            biography = Array.Find(FallbackEntries, entry => entry.RawAppearanceId == rawAppearanceId);
+            return biography != null;
         }
 
         private static bool TryFromTableRow(CharacterAppearanceTable row, out AppearanceBiography biography)
@@ -241,14 +240,6 @@ namespace MmorpgClient.Game.Appearance
                 row.StoryTitle,
                 row.StoryBody);
             return true;
-        }
-
-        private static Dictionary<string, AppearanceBiography> BuildFallbackIndex()
-        {
-            var map = new Dictionary<string, AppearanceBiography>(FallbackEntries.Length, StringComparer.Ordinal);
-            for (int i = 0; i < FallbackEntries.Length; i++)
-                map[FallbackEntries[i].RawAppearanceId] = FallbackEntries[i];
-            return map;
         }
     }
 

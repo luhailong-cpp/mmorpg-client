@@ -116,8 +116,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             _root.gameObject.AddComponent<GameplayInputBlocker>();
 
             _fittedRoot = QdaoUguiFactory.CreateCenteredRect("CityNpcFittedRoot", _root, DesignWidth, DesignHeight);
-            var fit = _fittedRoot.gameObject.AddComponent<EquipmentUiFit>();
-            fit.referenceSize = new Vector2(DesignWidth, DesignHeight);
+            QdaoMaster1to1.AttachSafeFit(_fittedRoot, DesignWidth, DesignHeight);
 
             // 主对话面板：严格按 Codex npc_dialog_panel.png 1560×820 内部几何锚点排布
             var panelBg = CreateOptionalArt(_fittedRoot, "npc_dialog_panel", "panel_main", 0, 0, 1560, 820, true);
@@ -450,7 +449,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
 
             bool showEpilogue = cleared && _expandedStoryDungeonId == tale.DungeonConfigId;
             string bodyText = showEpilogue
-                ? $"【{tale.HiddenEpilogueTitle}】{tale.HiddenEpilogueBody}"
+                ? UiText.Format(UiTextIds.COMMON_BRACKETED_LEAD_FMT, tale.HiddenEpilogueTitle, tale.HiddenEpilogueBody)
                 : tale.StoryIntro;
             Text(_featureBody, bodyText, 8f, 66f, 824f, 152f, 19, Ink, true);
 
@@ -492,7 +491,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                     CreateDedicatedIcon(_featureBody, "icon_character_tale", 4f, 4f, 48f);
                     Text(_featureBody, $"{tale.Title} {(cleared ? UiText.Format(UiTextIds.UI_GAMEPLAY_0244,tale.ClearBadgeName) : UiText.Get(UiTextIds.UI_GAMEPLAY_0252))}",
                         62f, 6f, 770f, 28f, 20, Gold);
-                    string body = cleared ? $"【{tale.HiddenEpilogueTitle}】{tale.HiddenEpilogueBody}" : tale.StoryIntro;
+                    string body = cleared ? UiText.Format(UiTextIds.COMMON_BRACKETED_LEAD_FMT, tale.HiddenEpilogueTitle, tale.HiddenEpilogueBody) : tale.StoryIntro;
                     Text(_featureBody, body, 8f, 58f, 824f, 104f, 18, Ink, true);
                     DedicatedButton(_featureBody, UiText.Get(UiTextIds.UI_GAMEPLAY_0253), 8f, 170f, 210f, 50f,
                         () => StartEncounterRequested?.Invoke(tale, false), primary: false, fontSize: 19);
@@ -645,12 +644,12 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                     482f, 138f, 656f, 86f, 22, Ink, true);
                 row1.richText = false;
 
-                string seriesText = card.CompletedSeriesBadges.Count > 0 ? string.Join("、", card.CompletedSeriesBadges) : UiText.Get(UiTextIds.UI_GAMEPLAY_0280);
+                string seriesText = card.CompletedSeriesBadges.Count > 0 ? string.Join(UiText.Get(UiTextIds.COMMON_LIST_SEPARATOR), card.CompletedSeriesBadges) : UiText.Get(UiTextIds.UI_GAMEPLAY_0280);
                 Text(_callingCardBody,
                     UiText.Format(UiTextIds.UI_GAMEPLAY_0281,card.OwnedCharacterCount,Math.Max(1, card.TotalCharacterCount),card.TrialSealCount,seriesText),
                     482f, 254f, 656f, 96f, 21, Ink, true);
 
-                string honorText = card.SeasonHonorTitles.Count > 0 ? string.Join("、", card.SeasonHonorTitles) : UiText.Get(UiTextIds.UI_GAMEPLAY_0282);
+                string honorText = card.SeasonHonorTitles.Count > 0 ? string.Join(UiText.Get(UiTextIds.COMMON_LIST_SEPARATOR), card.SeasonHonorTitles) : UiText.Get(UiTextIds.UI_GAMEPLAY_0282);
                 Text(_callingCardBody,
                     UiText.Format(UiTextIds.UI_GAMEPLAY_0283,honorText,card.ClearedPuzzleCount,card.ClearedTaleCount,card.ArchivedErrandCount),
                     482f, 386f, 656f, 98f, 21, Ink, true);

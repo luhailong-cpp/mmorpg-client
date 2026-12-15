@@ -34,7 +34,7 @@ namespace MmorpgClient.UI.Ugui.Pet
                 AttributeFidelityLayout.Place(item.Label.rectTransform,116.8f,13,208,58);AttributeFidelityLayout.Font(item.Label,36.8f);
                 AttributeFidelityLayout.Place(_petDescriptions[i].rectTransform,116.8f,73,208,34);AttributeFidelityLayout.Font(_petDescriptions[i],17.6f);
                 AttributeFidelityLayout.Place(_petStates[i].rectTransform,334,30,46.4f,64);_petStates[i].rectTransform.localEulerAngles=UnityEngine.Vector3.zero;AttributeFidelityLayout.Font(_petStates[i],17.6f);
-                _petStates[i].text=_petStates[i].text.Replace("参战","参\n战").Replace("休息","休\n息");
+                _petStates[i].enableAutoSizing=true;_petStates[i].fontSizeMin=12;_petStates[i].fontSizeMax=17.6f; // 英文放不下竖排小牌时自动缩字
             }
             for(int i=0;i<6;i++)
             {

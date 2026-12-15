@@ -601,7 +601,7 @@ namespace MmorpgClient.Game.Battle
 
         private static string DescribeTransport(string prefix, string err)
         {
-            return string.IsNullOrWhiteSpace(err) ? prefix : $"{prefix}：{err}";
+            return string.IsNullOrWhiteSpace(err) ? prefix : UiText.Format(UiTextIds.COMMON_LABEL_VALUE_FMT, prefix, err);
         }
     }
 }

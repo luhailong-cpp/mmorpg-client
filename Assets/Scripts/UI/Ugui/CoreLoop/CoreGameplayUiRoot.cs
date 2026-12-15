@@ -46,9 +46,11 @@ namespace MmorpgClient.UI.Ugui.CoreLoop
 
         private Canvas _hudCanvas;
         private Canvas _windowCanvas;
+        private Canvas _masterWindowCanvas;
         private Canvas _battleCanvas;
         private RectTransform _hudSafeRoot;
         private RectTransform _windowSafeRoot;
+        private RectTransform _masterWindowSafeRoot;
         private RectTransform _battleSafeRoot;
         private RectTransform _hudDesign;
         private Button _coreHubEntry;
@@ -77,6 +79,8 @@ namespace MmorpgClient.UI.Ugui.CoreLoop
         private MmorpgClient.Game.Social.SocialState _boundSocialState;
         private RectTransform _windowLayer;
         private RectTransform _windowDesign;
+        private RectTransform _masterWindowLayer;
+        private RectTransform _masterWindowDesign;
         private RectTransform _battleDesign;
         private RectTransform _spendPreview;
         private TMP_Text _spendPreviewTitle;
@@ -129,7 +133,13 @@ namespace MmorpgClient.UI.Ugui.CoreLoop
             BuildCanvas();
         }
 
-        private void OnEnable() => ApplySafeArea();
+        private void OnEnable()
+        {
+            UiText.LanguageChanged += HandleLanguageChanged;
+            ApplySafeArea();
+        }
+
+        private void HandleLanguageChanged(string _) => RefreshAll();
 
         private void Update()
         {
@@ -213,6 +223,13 @@ namespace MmorpgClient.UI.Ugui.CoreLoop
             AddFit(_windowDesign);
             _windowLayer.gameObject.SetActive(false);
 
+            var masterCanvasGo = QdaoMaster1to1.CreateWindowCanvas(transform, "CoreMasterWindowCanvas", WindowCanvasSortingOrder);
+            _masterWindowCanvas = masterCanvasGo.GetComponent<Canvas>();
+            _masterWindowSafeRoot = QdaoUguiFactory.CreateStretch("CoreMasterWindowSafeArea", masterCanvasGo.transform, Vector4.zero);
+            _masterWindowLayer = QdaoMaster1to1.CreateDimBackdrop(_masterWindowSafeRoot, "CoreMasterWindowLayer", new Color(0.025f, 0.08f, 0.07f, 0.56f));
+            _masterWindowDesign = QdaoUguiFactory.CreateStretch("CoreMasterWindowDesign", _masterWindowLayer, Vector4.zero);
+            _masterWindowLayer.gameObject.SetActive(false);
+
             _battleCanvas = CreateLayerCanvas("CoreBattleOverlayCanvas", BattleOverlayCanvasSortingOrder, interactive: false, out _battleSafeRoot);
             _battleDesign = QdaoUguiFactory.CreateCenteredRect("CoreBattleHudDesign", _battleSafeRoot, 2560f, 1080f);
             AddFit(_battleDesign);
@@ -238,9 +255,9 @@ namespace MmorpgClient.UI.Ugui.CoreLoop
             AddFit(_marketPreviewBanner);
             QdaoWindowShellV3.CreatePaperCard(_marketPreviewBanner, "MarketPreviewPlate", 430f, 24f,
                 1700f, 56f, new Color(0.94f, 0.91f, 0.81f, 0.95f));
-            CoreLoopUiArt.Text("MarketPreviewText", _marketPreviewBanner, 455f, 28f,
-                1650f, 46f, UiText.Get(UiTextIds.UI_CORELOOP_0056),
-                25f, CoreLoopUiArt.DeepJade, true, false, TextAlignmentOptions.Center);
+            var marketPreviewText = CoreLoopUiArt.Text("MarketPreviewText", _marketPreviewBanner, 455f, 28f,
+                1650f, 46f, string.Empty, 25f, CoreLoopUiArt.DeepJade, true, false, TextAlignmentOptions.Center);
+            BindStaticText(marketPreviewText, UiTextIds.UI_CORELOOP_0056);
             _marketPreviewBanner.gameObject.SetActive(false);
             ApplySafeArea();
         }
@@ -251,8 +268,10 @@ namespace MmorpgClient.UI.Ugui.CoreLoop
             _coreHubEntry = GameplayUiArt.Button(_hudDesign, UiText.Get(UiTextIds.UI_CORELOOP_0057), 0f, 0f, 264f, 74f,
                 OpenCoreHubModal, true, false, fontSize: 28f);
             _coreHubEntry.name = "CoreHubEntry";
+            var coreHubLabel = _coreHubEntry.GetComponentInChildren<TMP_Text>(true);
+            BindStaticText(coreHubLabel, UiTextIds.UI_CORELOOP_0057);
             WorldHudNavigation.Register(WorldHudEntry.CoreHub, (RectTransform)_coreHubEntry.transform,
-                _coreHubEntry, _coreHubEntry.GetComponentInChildren<TMP_Text>(true));
+                _coreHubEntry, coreHubLabel);
 
             // 2. 左上角色信息框（440×104：真实角色头像 + 角色名/等级 + 气血条/灵力条 + 道行经验条 + 加点按钮）
             _expStripRoot = QdaoUguiFactory.CreateRect("CoreHudExpStrip", _hudDesign, 0f, 0f, 440f, 104f);
@@ -301,7 +320,7 @@ namespace MmorpgClient.UI.Ugui.CoreLoop
             hpFill.color = QdaoUguiTheme.Html("#2E8B57");
             _hpFillRect = hpFill.rectTransform;
             _hpLabel = CoreLoopUiArt.Text("HpValueText", _expStripRoot, 290f, 35f, 126f, 20f,
-                "气血 —", 12f, CoreLoopUiArt.DeepJade, true, false, TextAlignmentOptions.MidlineRight);
+                UiText.Get(UiTextIds.UI_CORELOOP_0384), 12f, CoreLoopUiArt.DeepJade, true, false, TextAlignmentOptions.MidlineRight);
             _hpLabel.enableAutoSizing = true;
             _hpLabel.fontSizeMin = 10f;
             _hpLabel.fontSizeMax = 13f;
@@ -314,7 +333,7 @@ namespace MmorpgClient.UI.Ugui.CoreLoop
             mpFill.color = QdaoUguiTheme.Html("#2E74A6");
             _mpFillRect = mpFill.rectTransform;
             _mpLabel = CoreLoopUiArt.Text("MpValueText", _expStripRoot, 290f, 56f, 126f, 20f,
-                "灵力 —", 12f, CoreLoopUiArt.DeepJade, true, false, TextAlignmentOptions.MidlineRight);
+                UiText.Get(UiTextIds.UI_CORELOOP_0386), 12f, CoreLoopUiArt.DeepJade, true, false, TextAlignmentOptions.MidlineRight);
             _mpLabel.enableAutoSizing = true;
             _mpLabel.fontSizeMin = 10f;
             _mpLabel.fontSizeMax = 13f;
@@ -370,7 +389,7 @@ namespace MmorpgClient.UI.Ugui.CoreLoop
             chatOpenRect.offsetMax = new Vector2(-86f, -2f);
             chatOpenBtn.onClick.AddListener(OpenWorldChatFromHud);
             _chatPreviewText = CoreLoopUiArt.Text("ChatPreviewText", chatOpenBtn.transform, 10f, 0f, 420f, 36f,
-                "【仙友】点击展开世界/仙盟传音 [C]", 16f, CoreLoopUiArt.DeepJade, false, false, TextAlignmentOptions.MidlineLeft);
+                UiText.Get(UiTextIds.UI_CORELOOP_0388), 16f, CoreLoopUiArt.DeepJade, false, false, TextAlignmentOptions.MidlineLeft);
             _chatPreviewText.rectTransform.anchorMin = Vector2.zero;
             _chatPreviewText.rectTransform.anchorMax = Vector2.one;
             _chatPreviewText.rectTransform.offsetMin = new Vector2(10f, 0f);
@@ -387,7 +406,8 @@ namespace MmorpgClient.UI.Ugui.CoreLoop
             collapseArt.color = jadePill != null ? Color.white : CoreLoopUiArt.Jade;
             chatCollapseBtn.onClick.AddListener(() => SetChatPreviewExpanded(false));
             var collapseLbl = CoreLoopUiArt.Text("ChatCollapseLabel", chatCollapseBtn.transform, 4f, 0f, 62f, 30f,
-                "收起", 14f, CoreLoopUiArt.Ivory, true, false, TextAlignmentOptions.Center);
+                string.Empty, 14f, CoreLoopUiArt.Ivory, true, false, TextAlignmentOptions.Center);
+            BindStaticText(collapseLbl, UiTextIds.UI_CORELOOP_0389);
             collapseLbl.raycastTarget = false;
 
             // 3b. 底部进度胶囊行（540×58）
@@ -429,7 +449,8 @@ namespace MmorpgClient.UI.Ugui.CoreLoop
             expandInlineArt.color = jadePill != null ? Color.white : CoreLoopUiArt.Jade;
             _chatExpandInlineButton.onClick.AddListener(() => SetChatPreviewExpanded(true));
             var expandLbl = CoreLoopUiArt.Text("ChatExpandInlineLabel", _chatExpandInlineButton.transform, 4f, 0f, 58f, 38f,
-                "传音", 15f, CoreLoopUiArt.Ivory, true, false, TextAlignmentOptions.Center);
+                string.Empty, 15f, CoreLoopUiArt.Ivory, true, false, TextAlignmentOptions.Center);
+            BindStaticText(expandLbl, UiTextIds.UI_SOCIAL_0037);
             expandLbl.raycastTarget = false;
             _chatExpandInlineButton.gameObject.SetActive(false);
 
@@ -443,13 +464,17 @@ namespace MmorpgClient.UI.Ugui.CoreLoop
             overviewArt.color = jadePill != null ? Color.white : CoreLoopUiArt.Jade;
             overviewBtn.onClick.AddListener(OpenCoreHubModal);
             var overviewLbl = CoreLoopUiArt.Text("ProgressOverviewLabel", overviewBtn.transform, 6f, 0f, 80f, 40f,
-                UiText.Get(UiTextIds.UI_CORELOOP_0060), 18f, CoreLoopUiArt.Ivory, true, false, TextAlignmentOptions.Center);
+                string.Empty, 18f, CoreLoopUiArt.Ivory, true, false, TextAlignmentOptions.Center);
+            BindStaticText(overviewLbl, UiTextIds.UI_CORELOOP_0060);
             overviewLbl.enableAutoSizing = true;
             overviewLbl.fontSizeMin = 14f;
             overviewLbl.fontSizeMax = 18f;
             WorldHudNavigation.RegisterComposite(WorldHudEntry.CoreProgressPill, _progressPillRoot);
             SyncChatPreviewLayout();
         }
+
+        private static void BindStaticText(TMP_Text label, uint textId) =>
+            label.gameObject.AddComponent<LocalizedTmpText>().Bind(label, textId);
 
         private static void AddFit(RectTransform rect)
         {
@@ -478,6 +503,7 @@ namespace MmorpgClient.UI.Ugui.CoreLoop
                 (safe.yMax - pixels.yMin) / pixels.height);
             ApplySafeAnchors(_hudSafeRoot, anchorMin, anchorMax);
             ApplySafeAnchors(_windowSafeRoot, anchorMin, anchorMax);
+            ApplySafeAnchors(_masterWindowSafeRoot, anchorMin, anchorMax);
             ApplySafeAnchors(_battleSafeRoot, anchorMin, anchorMax);
             // 微信与抖音宿主胶囊位于右上；所有子屏顶栏与战斗倒计时只使用 x < TopSafeRightX。
             // 这块保守留白与 Screen.safeArea 同时生效，不依赖尚未装入客户端的宿主 JS 尺寸接口。
@@ -508,11 +534,11 @@ namespace MmorpgClient.UI.Ugui.CoreLoop
             _core = new CoreGameplayLoopClient(game.Battle, matchEntry, game.Ranked,
                 game.TrialJournal, game.Season, game.Features);
 
-            _mainCity = CreatePanel<CoreMainCityHubPanel>("CoreMainCityHubPanel", _windowDesign);
-            _bossTrials = CreatePanel<BossTrialPrepPanel>("BossTrialPrepPanel", _windowDesign);
+            _mainCity = CreatePanel<CoreMainCityHubPanel>("CoreMainCityHubPanel", _masterWindowDesign);
+            _bossTrials = CreatePanel<BossTrialPrepPanel>("BossTrialPrepPanel", _masterWindowDesign);
             _formalPvp = CreatePanel<FormalPvpLobbyPanel>("FormalPvpLobbyPanel", _windowDesign);
             _rotations = CreatePanel<SeasonRotationPanel>("SeasonRotationPanel", _windowDesign);
-            _seasonSeal = CreatePanel<SeasonSealPanel>("SeasonSealPanel", _windowDesign);
+            _seasonSeal = CreatePanel<SeasonSealPanel>("SeasonSealPanel", _masterWindowDesign);
             _wuxingTower = CreatePanel<WuxingTowerPanel>("WuxingTowerPanel", _windowDesign);
             _customDuel = CreatePanel<CustomDuelChallengePanel>("CustomDuelChallengePanel", _windowDesign);
             _battleHud = CreatePanel<BattleCoreHudOverlay>("BattleCoreHudOverlay", _battleDesign);
@@ -668,7 +694,9 @@ namespace MmorpgClient.UI.Ugui.CoreLoop
 
         private void HandleEquipLoadoutSwitched(SwitchEquipLoadoutResponse response)
         {
-            if (!HasLiveSession || _windowLayer == null || !_windowLayer.gameObject.activeSelf) return;
+            bool anyWindowOpen = (_windowLayer != null && _windowLayer.gameObject.activeSelf) ||
+                (_masterWindowLayer != null && _masterWindowLayer.gameObject.activeSelf);
+            if (!HasLiveSession || !anyWindowOpen) return;
             ShowToast(EquipLoadoutModel.BuildSwitchToast(response));
         }
 
@@ -732,7 +760,9 @@ namespace MmorpgClient.UI.Ugui.CoreLoop
                 _hudDesign.gameObject.SetActive(world);
             if (!world)
             {
-                if (_windowLayer != null && _windowLayer.gameObject.activeSelf) HideWindows();
+                if ((_windowLayer != null && _windowLayer.gameObject.activeSelf) ||
+                    (_masterWindowLayer != null && _masterWindowLayer.gameObject.activeSelf))
+                    HideWindows();
             }
 
             var phase = _game.Battle?.Phase ?? BattlePhase.None;
@@ -798,7 +828,7 @@ namespace MmorpgClient.UI.Ugui.CoreLoop
                         ulong maxHp = derived != null ? derived.MaxHealth : 0ul;
                         float hpRatio = maxHp > 0ul ? Mathf.Clamp01((float)curHp / (float)maxHp) : 1f;
                         _hpFillRect.sizeDelta = new Vector2(vitalsBarW * hpRatio, 12f);
-                        _hpLabel.text = maxHp > 0ul ? $"气血 {curHp}/{maxHp}" : "气血 —";
+                        _hpLabel.text = maxHp > 0ul ? UiText.Format(UiTextIds.UI_CORELOOP_0385, curHp, maxHp) : UiText.Get(UiTextIds.UI_CORELOOP_0384);
                     }
                     if (_mpFillRect != null && _mpLabel != null)
                     {
@@ -807,7 +837,7 @@ namespace MmorpgClient.UI.Ugui.CoreLoop
                         ulong maxMp = derived != null ? derived.MaxMana : 0ul;
                         float mpRatio = maxMp > 0ul ? Mathf.Clamp01((float)curMp / (float)maxMp) : 1f;
                         _mpFillRect.sizeDelta = new Vector2(vitalsBarW * mpRatio, 12f);
-                        _mpLabel.text = maxMp > 0ul ? $"灵力 {curMp}/{maxMp}" : "灵力 —";
+                        _mpLabel.text = maxMp > 0ul ? UiText.Format(UiTextIds.UI_CORELOOP_0387, curMp, maxMp) : UiText.Get(UiTextIds.UI_CORELOOP_0386);
                     }
                     if (_expTrackRect != null) _expTrackRect.sizeDelta = new Vector2(expBarW, 10f);
                     if (_expFillRect != null)
@@ -855,7 +885,7 @@ namespace MmorpgClient.UI.Ugui.CoreLoop
             if (!CanOpenWorldPanel || _mainCity == null) return;
             CityPanelRegistry.HideOthers(this);
             HideWindows();
-            _windowLayer.gameObject.SetActive(true);
+            _masterWindowLayer.gameObject.SetActive(true);
             _mainCity.Show();
             _mainCity.Refresh();
         }
@@ -865,7 +895,7 @@ namespace MmorpgClient.UI.Ugui.CoreLoop
             if (!CanOpenWorldPanel || _bossTrials == null) return;
             CityPanelRegistry.HideOthers(this);
             HideWindows();
-            _windowLayer.gameObject.SetActive(true);
+            _masterWindowLayer.gameObject.SetActive(true);
             _bossTrials.Show();
             _game.TrialJournal?.RequestSnapshot();
             _bossTrials.Refresh();
@@ -899,7 +929,7 @@ namespace MmorpgClient.UI.Ugui.CoreLoop
             if (!CanOpenWorldPanel || _seasonSeal == null) return;
             CityPanelRegistry.HideOthers(this);
             HideWindows();
-            _windowLayer.gameObject.SetActive(true);
+            _masterWindowLayer.gameObject.SetActive(true);
             _seasonSeal.Show();
         }
 
@@ -908,7 +938,7 @@ namespace MmorpgClient.UI.Ugui.CoreLoop
             if (!CanOpenWorldPanel || _seasonSeal == null) return;
             CityPanelRegistry.HideOthers(this);
             HideWindows();
-            _windowLayer.gameObject.SetActive(true);
+            _masterWindowLayer.gameObject.SetActive(true);
             _seasonSeal.ShowFormations();
         }
 
@@ -943,7 +973,7 @@ namespace MmorpgClient.UI.Ugui.CoreLoop
             if (_seasonSeal == null) return;
             CityPanelRegistry.HideOthers(this);
             HideWindows();
-            _windowLayer.gameObject.SetActive(true);
+            _masterWindowLayer.gameObject.SetActive(true);
             _seasonSeal.ShowTrialJournal();
         }
 
@@ -1153,17 +1183,25 @@ namespace MmorpgClient.UI.Ugui.CoreLoop
             _customDuel?.Hide();
             if (_spendPreview != null) _spendPreview.gameObject.SetActive(false);
             if (_windowLayer != null) _windowLayer.gameObject.SetActive(false);
+            if (_masterWindowLayer != null) _masterWindowLayer.gameObject.SetActive(false);
         }
 
         private void SyncWindowLayer()
         {
-            if (_windowLayer == null) return;
-            _windowLayer.gameObject.SetActive((_mainCity?.IsVisible ?? false) ||
-                (_bossTrials?.IsVisible ?? false) ||
-                (_formalPvp?.IsVisible ?? false) || (_rotations?.IsVisible ?? false) ||
-                (_seasonSeal?.IsVisible ?? false) || (_wuxingTower?.IsVisible ?? false) ||
-                (_customDuel?.IsVisible ?? false) ||
-                (_spendPreview != null && _spendPreview.gameObject.activeSelf));
+            if (_windowLayer != null)
+            {
+                _windowLayer.gameObject.SetActive(
+                    (_formalPvp?.IsVisible ?? false) || (_rotations?.IsVisible ?? false) ||
+                    (_wuxingTower?.IsVisible ?? false) ||
+                    (_customDuel?.IsVisible ?? false) ||
+                    (_spendPreview != null && _spendPreview.gameObject.activeSelf));
+            }
+            if (_masterWindowLayer != null)
+            {
+                _masterWindowLayer.gameObject.SetActive(
+                    (_mainCity?.IsVisible ?? false) || (_bossTrials?.IsVisible ?? false) ||
+                    (_seasonSeal?.IsVisible ?? false));
+            }
         }
 
         public void ShowToast(string message)
@@ -1233,27 +1271,33 @@ namespace MmorpgClient.UI.Ugui.CoreLoop
             var state = _boundSocialState ?? MmorpgClient.UI.Ugui.Social.SocialUiRoot.Instance?.State;
             if (state == null)
             {
-                _chatPreviewText.text = "【仙友】点击展开世界/仙盟传音 [C]";
+                _chatPreviewText.text = UiText.Get(UiTextIds.UI_CORELOOP_0388);
                 return;
             }
-            var messages = state.Messages(state.Channel);
+            var channel = state.Channel;
+            var messages = state.Messages(channel);
             if (messages == null || messages.Count == 0)
-                messages = state.Messages(MmorpgClient.Game.Social.SocialChannel.World);
+            {
+                channel = MmorpgClient.Game.Social.SocialChannel.World;
+                messages = state.Messages(channel);
+            }
             if (messages != null && messages.Count > 0)
             {
                 var latest = messages[messages.Count - 1];
-                string chName = MmorpgClient.Game.Social.SocialState.ChannelName(state.Channel);
+                string chName = MmorpgClient.Game.Social.SocialState.ChannelName(channel);
                 string sender = string.IsNullOrWhiteSpace(latest.SenderName) ? "" : latest.SenderName + ": ";
                 string body = string.IsNullOrWhiteSpace(latest.Text) ? latest.RawText : latest.Text;
-                _chatPreviewText.text = $"【{chName}】{sender}{body}";
+                _chatPreviewText.text = UiText.Format(UiTextIds.COMMON_BRACKETED_LEAD_FMT, chName, sender + body);
                 return;
             }
-            _chatPreviewText.text = "【仙友】暂无传音 · 点击前往世界聊天 [C]";
+            _chatPreviewText.text = UiText.Get(UiTextIds.UI_CORELOOP_0390);
         }
 
         private void HandleEscapeKey()
         {
-            if (_windowLayer == null || !_windowLayer.gameObject.activeSelf) return;
+            bool anyWindowOpen = (_windowLayer != null && _windowLayer.gameObject.activeSelf) ||
+                (_masterWindowLayer != null && _masterWindowLayer.gameObject.activeSelf);
+            if (!anyWindowOpen) return;
             if (RankedUiRoot.Instance?.IsDrawerVisible == true) return;
             bool pressed = false;
 #if ENABLE_INPUT_SYSTEM
@@ -1264,7 +1308,11 @@ namespace MmorpgClient.UI.Ugui.CoreLoop
             if (pressed) CloseCurrent();
         }
 
-        private void OnDisable() => Unbind();
+        private void OnDisable()
+        {
+            UiText.LanguageChanged -= HandleLanguageChanged;
+            Unbind();
+        }
 
         private void OnDestroy()
         {

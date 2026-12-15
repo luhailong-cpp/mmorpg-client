@@ -47,7 +47,7 @@ namespace MmorpgClient.UI.Ugui.Social
                 FText(row,"GroupName",group.Name,116,17,group.Pinned?112:214,39,25,Jade);
                 FText(row,"GroupTime",group.Messages.LastOrDefault()?.TimeLabel??"",329,14,65,30,18,Muted,align:TextAlignmentOptions.MidlineRight);
                 var last=group.Messages.LastOrDefault();
-                string snippet=last==null?UiText.Get(UiTextIds.UI_SOCIAL_0045):State.Person(last.Sender).Name+"："+last.Text;
+                string snippet=last==null?UiText.Get(UiTextIds.UI_SOCIAL_0045):UiText.Format(UiTextIds.COMMON_LABEL_VALUE_FMT,State.Person(last.Sender).Name,last.Text);
                 FText(row,"GroupLastMessage",snippet,116,62,274,37,20,Muted);
                 if(group.Pinned)FImage(row,"exact_pinned_badge",233,23,57,31).name="GroupPinned";
                 if(group.Unread>0)FText(row,"GroupUnread",group.Unread.ToString(),353,53,36,32,20,QdaoUguiTheme.Html("#A95C3E"),align:TextAlignmentOptions.Center);
@@ -65,7 +65,7 @@ namespace MmorpgClient.UI.Ugui.Social
             }
             FText(_fidelityContent,"SocialSelectedGroupName",current.Name,725,168,240,43,28,Jade);
             int online=current.Members.Count(id=>State.Person(id).Online);
-            FText(_fidelityContent,"SocialSelectedGroupOnline",current.Members.Count+UiText.Get(UiTextIds.UI_SOCIAL_0166)+online+UiText.Get(UiTextIds.UI_SOCIAL_0167),964,175,280,30,20,Muted);
+            FText(_fidelityContent,"SocialSelectedGroupOnline",UiText.Format(UiTextIds.UI_SOCIAL_0166,current.Members.Count,online),964,175,280,30,20,Muted);
             FText(_fidelityContent,"SocialSelectedGroupAnnouncement",UiText.Get(UiTextIds.UI_SOCIAL_0168)+current.Announcement,776,216,527,37,21,Ink);
             FHit(_fidelityContent,"SocialGroupMore","···",1254,164,58,45,ShowEdit,current.Owner==State.PlayerId,30,Jade);
             _chatScroll=FPageScroll(_fidelityContent,"SocialGroupChatScroll",602,273,727,425,out var messages);
@@ -165,7 +165,7 @@ namespace MmorpgClient.UI.Ugui.Social
                 FImage(row,icon,rumor.Category==RumorCategory.Victory?108:132,6,
                     rumor.Category==RumorCategory.Victory?205:150,rumor.Ended?73:116);
                 string headline=rumor.Text??rumor.Title??UiText.Get(UiTextIds.UI_SOCIAL_0183);
-                int split=headline.IndexOf('，');
+                int split=headline.IndexOfAny(new[]{'，',','});
                 if(split>0)headline=headline.Substring(0,split);
                 FText(row,"RumorHeadline",headline,452,4,620,38,28,Jade);
                 FText(row,"RumorText",rumor.Text,452,42,807,38,23,Ink);
@@ -174,7 +174,7 @@ namespace MmorpgClient.UI.Ugui.Social
                     if(!string.IsNullOrEmpty(rumor.Place))
                     {
                         FImage(row,"exact_rumor_location",452,78,258,42);
-                        FText(row,"RumorPlace_"+rumor.Id,rumor.Place+"（"+rumor.Coordinates+"）",501,83,202,33,20,Jade);
+                        FText(row,"RumorPlace_"+rumor.Id,UiText.Format(UiTextIds.COMMON_NAME_NOTE_FMT,rumor.Place,rumor.Coordinates),501,83,202,33,20,Jade);
                         FHit(row,"SocialRumorLocation_"+rumor.Id,"",452,78,258,42,()=>ShowRumor(captured));
                     }
                     bool numeric=rumor.AppearsAtMs>0;
@@ -232,10 +232,11 @@ namespace MmorpgClient.UI.Ugui.Social
             if(quote>=0&&end>quote+1)return text.Substring(quote+1,end-quote-1);
             if(rumor.Category==RumorCategory.Victory)
             {
-                int start=text.IndexOf(UiText.Get(UiTextIds.UI_QDAOSERVERSELECTVIEWLOGINUTILITIES_0008),StringComparison.Ordinal);
+                string marker=UiText.Get(UiTextIds.UI_QDAOSERVERSELECTVIEWLOGINUTILITIES_0008);
+                int start=text.IndexOf(marker,StringComparison.Ordinal);
                 if(start>=0)
                 {
-                    start+=2;
+                    start+=marker.Length;
                     end=text.IndexOfAny(new[]{'，','。',',','！','!'},start);
                     if(end>start)return text.Substring(start,end-start);
                 }

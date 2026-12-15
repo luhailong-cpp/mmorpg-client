@@ -57,7 +57,7 @@ namespace MmorpgClient.Game.TacticalPuzzle
 
         public static string UnsupportedMessage => UiText.Get(UiTextIds.GAME_TACTICALPUZZLE_0001);
         public static string NotConnectedMessage => UiText.Get(UiTextIds.GAME_TACTICALPUZZLE_0002);
-        public const string TooFastMessage = "操作太快了，请稍候再试。";
+        public static string TooFastMessage => UiText.Get(UiTextIds.GAME_AFKPASS_0028);
         public static string TransportErrorMessage => UiText.Get(UiTextIds.GAME_TACTICALPUZZLE_0003);
 
         private readonly IBattleTransport _net;

@@ -333,7 +333,7 @@ namespace MmorpgClient.Game.BattleScripts
                 _ => "",
             };
             if (view.ApprovedRevision != 0 && view.ApprovedRevision != view.Revision)
-                current += UiText.Get(UiTextIds.GAME_BATTLESCRIPTS_0017) + view.ApprovedRevision.ToString(CultureInfo.InvariantCulture) + UiText.Get(UiTextIds.GAME_BATTLESCRIPTS_0018);
+                current += UiText.Format(UiTextIds.GAME_BATTLESCRIPTS_0017, view.ApprovedRevision);
             return current;
         }
 
@@ -350,7 +350,7 @@ namespace MmorpgClient.Game.BattleScripts
             (uint)match_error.KMatchInternal => UiText.Get(UiTextIds.GAME_BATTLESCRIPTS_0027),
             (uint)common_error.KRateLimitExceeded => UiText.Get(UiTextIds.GAME_BATTLESCRIPTS_0028),
             (uint)common_error.KServiceUnavailable => UiText.Get(UiTextIds.GAME_BATTLESCRIPTS_0029),
-            _ => UiText.Get(UiTextIds.GAME_BATTLESCRIPTS_0030) + tipId.ToString(CultureInfo.InvariantCulture) + ")。",
+            _ => UiText.Format(UiTextIds.GAME_BATTLESCRIPTS_0030, tipId),
         };
 
         public static uint ParseEnvelopeTip(string error) => error != null

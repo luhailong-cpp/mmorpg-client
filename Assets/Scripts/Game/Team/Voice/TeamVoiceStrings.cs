@@ -1,54 +1,49 @@
-using System;
 using MmorpgClient.Localization;
-using Teampb;
 
 namespace MmorpgClient.Game.Team.Voice
 {
-    /// <summary>组队实时语音双语文案（随 <see cref="UiText.CurrentLanguage"/> 自动切换中/英，避免英文包残留硬编码中文）。</summary>
+    /// <summary>组队实时语音的界面文案，全部取自本地化表。</summary>
     public static class TeamVoiceStrings
     {
-        public static bool IsEnglish =>
-            string.Equals(UiText.CurrentLanguage, "en", StringComparison.OrdinalIgnoreCase);
+        public static string JoinVoice => UiText.Get(UiTextIds.GAME_TEAM_0177);
+        public static string LeaveVoice => UiText.Get(UiTextIds.GAME_TEAM_0178);
+        public static string Connecting => UiText.Get(UiTextIds.GAME_TEAM_0179);
+        public static string MicOn => UiText.Get(UiTextIds.GAME_TEAM_0180);
+        public static string MicMuted => UiText.Get(UiTextIds.GAME_TEAM_0181);
+        public static string SpeakerOn => UiText.Get(UiTextIds.GAME_TEAM_0182);
+        public static string SpeakerMuted => UiText.Get(UiTextIds.GAME_TEAM_0183);
+        public static string SpeakingTag => UiText.Get(UiTextIds.GAME_TEAM_0184);
 
-        public static string JoinVoice => IsEnglish ? "Join Voice" : "开启语音";
-        public static string LeaveVoice => IsEnglish ? "Leave Voice" : "退出语音";
-        public static string Connecting => IsEnglish ? "Joining..." : "连接中…";
-        public static string MicOn => IsEnglish ? "Mic On" : "麦克风开";
-        public static string MicMuted => IsEnglish ? "Mic Off" : "已闭麦";
-        public static string SpeakerOn => IsEnglish ? "Audio On" : "听筒开";
-        public static string SpeakerMuted => IsEnglish ? "Muted" : "已静音";
-        public static string SpeakingTag => IsEnglish ? " [Voice]" : " [语音]";
+        public static string Preparing => UiText.Get(UiTextIds.GAME_TEAM_0185);
+        public static string RequestingToken => UiText.Get(UiTextIds.GAME_TEAM_0186);
+        public static string Connected => UiText.Get(UiTextIds.GAME_TEAM_0187);
+        public static string TeamChangedLeft => UiText.Get(UiTextIds.GAME_TEAM_0188);
+        public static string DisconnectedLeft => UiText.Get(UiTextIds.GAME_TEAM_0189);
+        public static string ChannelDisconnected => UiText.Get(UiTextIds.GAME_TEAM_0190);
+        public static string MismatchedTeam => UiText.Get(UiTextIds.GAME_TEAM_0191);
 
-        public static string Preparing => IsEnglish ? "Preparing team voice..." : "正在准备组队语音…";
-        public static string RequestingToken => IsEnglish ? "Requesting voice credentials..." : "正在申请语音凭证…";
-        public static string Connected => IsEnglish ? "Team voice connected" : "队内语音已连接";
-        public static string TeamChangedLeft => IsEnglish ? "Left voice due to team change" : "队伍变动，已自动退出语音";
-        public static string DisconnectedLeft => IsEnglish ? "Voice ended after disconnect" : "连接断开，语音已退出";
-        public static string ChannelDisconnected => IsEnglish ? "Voice disconnected" : "语音已断开";
-        public static string MismatchedTeam => IsEnglish ? "Voice credentials do not match current team" : "语音凭证与当前队伍不匹配";
-
-        public static string PrepareFailed(string detail) => FormatError(IsEnglish ? "Voice setup failed" : "语音准备失败", detail);
-        public static string JoinFailed(string detail) => FormatError(IsEnglish ? "Failed to join voice" : "加入语音失败", detail);
-        public static string TokenFailed(string detail) => FormatError(IsEnglish ? "Failed to fetch voice credentials" : "获取语音凭证失败", detail);
-        public static string Interrupted(string detail) => FormatError(IsEnglish ? "Voice interrupted" : "语音中断", detail);
+        public static string PrepareFailed(string detail) => FormatError(UiTextIds.GAME_TEAM_0192, detail);
+        public static string JoinFailed(string detail) => FormatError(UiTextIds.GAME_TEAM_0193, detail);
+        public static string TokenFailed(string detail) => FormatError(UiTextIds.GAME_TEAM_0194, detail);
+        public static string Interrupted(string detail) => FormatError(UiTextIds.GAME_TEAM_0195, detail);
 
         public static string FormatServerTip(uint tipId)
         {
             if (tipId == (uint)common_error.KFeatureUnavailable)
-                return IsEnglish ? "Team voice is not enabled on this server" : "当前区服暂未开放组队语音";
+                return UiText.Get(UiTextIds.GAME_TEAM_0196);
             if (tipId == (uint)team_error.KTeamHasNotTeamId)
-                return IsEnglish ? "Team state changed, please try again" : "当前队伍状态已变更，请重试";
+                return UiText.Get(UiTextIds.GAME_TEAM_0197);
             if (tipId == (uint)common_error.KRateLimitExceeded)
-                return IsEnglish ? "Too many requests, please wait" : "操作过于频繁，请稍候再试";
+                return UiText.Get(UiTextIds.GAME_TEAM_0198);
             if (tipId != 0)
-                return IsEnglish ? "Voice credential error (" + tipId + ")" : "语音凭证获取失败(" + tipId + ")";
-            return IsEnglish ? "Failed to fetch voice credentials" : "语音凭证获取失败";
+                return UiText.Format(UiTextIds.GAME_TEAM_0199, tipId);
+            return UiText.Get(UiTextIds.GAME_TEAM_0200);
         }
 
-        private static string FormatError(string prefix, string detail)
+        private static string FormatError(uint titleId, string detail)
         {
-            if (string.IsNullOrWhiteSpace(detail)) return prefix;
-            return IsEnglish ? prefix + ": " + detail : prefix + "：" + detail;
+            string title = UiText.Get(titleId);
+            return string.IsNullOrWhiteSpace(detail) ? title : UiText.Format(UiTextIds.COMMON_LABEL_VALUE_FMT, title, detail);
         }
     }
 }

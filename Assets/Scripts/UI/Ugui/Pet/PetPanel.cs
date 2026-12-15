@@ -293,7 +293,7 @@ namespace MmorpgClient.UI.Ugui.Pet
                 {
                     tab.SetInteractable(false);
                     var hover = tab.Rect.gameObject.AddComponent<UiPointerHoverRelay>();
-                    hover.OnEnter = () => SetStatus(label + UiText.Get(UiTextIds.UI_PET_0187));
+                    hover.OnEnter = () => SetStatus(UiText.Format(UiTextIds.UI_PET_0187, label));
                 }
             }
         }
@@ -699,7 +699,7 @@ namespace MmorpgClient.UI.Ugui.Pet
                 _petItems[i].Label.color = selected ? QdaoRefreshArt.Ivory : PetUiStyle.FieldLabel;
                 _petLevels[i].text = pet.Level.ToString();
                 _petPortraits[i].sprite = PortraitAsset(pet);
-                _petStates[i].text = pet.IsActive ? UiText.Get(UiTextIds.GAME_BATTLE_0178) : UiText.Get(UiTextIds.UI_PET_0060);
+                _petStates[i].text = UiText.Get(pet.IsActive ? UiTextIds.UI_PET_0261 : UiTextIds.UI_PET_0262);
                 _petStates[i].color = selected ? QdaoRefreshArt.Ivory : PetUiStyle.HintText;
                 _petDescriptions[i].text = UiText.Format(UiTextIds.UI_PET_0217,pet.Growth / 100f);
                 _petDescriptions[i].color = selected ? QdaoRefreshArt.Ivory : PetUiStyle.HintText;

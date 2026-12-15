@@ -27,16 +27,6 @@ namespace MmorpgClient.Net
     public sealed class PassportSignIn : MonoBehaviour
     {
         private const string HostName = "__MmorpgPassportSignIn";
-        private const string CallbackHtml =
-            "<!DOCTYPE html><html lang=\"zh-CN\"><head><meta charset=\"utf-8\">"
-            + "<title>官方通行证</title><style>"
-            + "body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;"
-            + "background:#244C3E;color:#FFF3D3;font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif;}"
-            + ".card{padding:32px 40px;border:2px solid #E5CC80;border-radius:14px;background:#FFF3D3;color:#244C3E;text-align:center;box-shadow:0 12px 32px rgba(0,0,0,.3);}"
-            + "h1{margin:0 0 12px;font-size:22px;}p{margin:0;font-size:15px;opacity:.88;}"
-            + "</style></head><body><div class=\"card\"><h1>通行证授权已完成</h1>"
-            + "<p>请切回游戏继续，本页面可直接关闭。</p></div></body></html>";
-        private static string StaleCallbackHtml => UiText.Get(UiTextIds.NET_PASSPORTSIGNIN_0001);
 
         private static PassportSignIn _instance;
 
@@ -371,6 +361,19 @@ namespace MmorpgClient.Net
             }
         }
 
+        /// <summary>浏览器里的授权回调页(完成页与过期页共用),文字跟随游戏语种。在回调线程上取文案:语种快照整份替换、只读,可以跨线程读。</summary>
+        private static string BuildCallbackPage(uint headingId, uint messageId)
+            => "<!DOCTYPE html><html lang=\"" + UiText.CurrentLanguage.Replace('_', '-') + "\"><head><meta charset=\"utf-8\">"
+               + "<title>" + EncodedText(UiTextIds.NET_PASSPORTSIGNIN_0002) + "</title><style>"
+               + "body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;"
+               + "background:#244C3E;color:#FFF3D3;font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif;}"
+               + ".card{padding:32px 40px;border:2px solid #E5CC80;border-radius:14px;background:#FFF3D3;color:#244C3E;text-align:center;box-shadow:0 12px 32px rgba(0,0,0,.3);}"
+               + "h1{margin:0 0 12px;font-size:22px;}p{margin:0;font-size:15px;opacity:.88;}"
+               + "</style></head><body><div class=\"card\"><h1>" + EncodedText(headingId) + "</h1>"
+               + "<p>" + EncodedText(messageId) + "</p></div></body></html>";
+
+        private static string EncodedText(uint textId) => WebUtility.HtmlEncode(UiText.Get(textId));
+
         private void OnHttpContext(IAsyncResult ar)
         {
             var listener = (HttpListener)ar.AsyncState;
@@ -393,7 +396,9 @@ namespace MmorpgClient.Net
             bool accepted = expectedState != null && PassportOAuthProtocol.CallbackStateMatches(requestUrl, expectedState);
             try
             {
-                byte[] htmlBytes = Encoding.UTF8.GetBytes(accepted ? CallbackHtml : StaleCallbackHtml);
+                byte[] htmlBytes = Encoding.UTF8.GetBytes(accepted
+                    ? BuildCallbackPage(UiTextIds.NET_PASSPORTSIGNIN_0003, UiTextIds.NET_PASSPORTSIGNIN_0004)
+                    : BuildCallbackPage(UiTextIds.NET_PASSPORTSIGNIN_0005, UiTextIds.NET_PASSPORTSIGNIN_0006));
                 ctx.Response.StatusCode = accepted ? 200 : 400;
                 ctx.Response.ContentType = "text/html; charset=utf-8";
                 ctx.Response.ContentLength64 = htmlBytes.Length;

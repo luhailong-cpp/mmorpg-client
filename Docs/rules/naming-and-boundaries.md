@@ -20,6 +20,24 @@
 ### 中文协作与英文日志约定
 - **协作产出全中文**：AI 回复、代码注释、设计/交接文档、Commit Message 统一使用中文。
 - **运行期诊断日志用英文**：写入控制台与日志文件的诊断/网络/协议日志（如 `[rpc] late reply dropped`、`[client-request] key reused`）保持结构化英文，便于跨端与服务端英文日志对照检索；面向玩家界面展示的提示文案使用中文（或走 `Tip` 表文案）。
+  - **范围**：`Debug.Log*`，`Log` / `_log` / `OnLog` / `_error` 一类的方法和委托，`new …Exception(...)`，`new …Issue(...)`（校验问题描述），以及经别的方法转手写进这些地方的文字。编辑器工具（`Assets/Editor`）不算运行期日志。
+  - **写法**：`[模块] 一句话: 明细` 或 `key=value`，带上原因和定位用的 ID，如 `[flow] failed: connection lost while waiting for scene entry`。
+  - **日志不从本地化表取字**：`UiText.Get` / `Format` 的结果跟着界面语言变，换个语言的玩家，日志里就搜不到同一句话。
+  - **一次失败写两段文字**：玩家文案走 `UiText`，日志写英文原因，各走各的参数。样板是 `GameClient.ReportFlowFailure(onError, playerText, diagnostic)`，失败回调里要原因就读 `LastFlowFailure`，不要拿玩家文案当原因。反过来也一样，英文原因不能直接弹给玩家。
+  - **要记下屏幕上出现过的文字**：只能当数据写成 `shown_text="…"`，原因另写英文。
+
+#### 日志英文守卫：`DiagnosticTextEnglishTests`
+- **位置**：`Assets/Tests/EditMode/Localization/`，扫描器是同目录的 `DiagnosticTextScanner.cs`，扫 `Assets/Scripts` 下除生成代码和 `ThirdParty` 以外的全部 C#。
+- **谁跑、何时跑**：客户端代码有改动，Gemini 就跑一次。只查这一条用下面的命令，不用开 Unity；EditMode 全量里也有它。
+  ```powershell
+  pwsh -File tools/run_localization_tests.ps1 -Filter DiagnosticText
+  ```
+- **红了怎么办**：报告每行是 `文件:行号 调用: 文字`，分三种情况。
+  1. 文字本来就是诊断：改成英文。
+  2. 文字给玩家看、顺带进了日志：按上面「一次失败写两段文字」拆开。
+  3. 名字像日志、其实写给玩家看（如战报 `BattlePresenter.Log`）：在测试的 `PlayerFacingCalls` 里登记文件、调用名和理由。登记对不上源码时测试也会红，不会留下过期的豁免。
+- **查得到**：直接写的中文；`UiText` 取的字；同一个方法里先赋给变量再写进日志的；当成字符串参数传给别的方法、由那个方法写进日志的，转几手、跨文件都算。
+- **查不到，评审时靠人看**：先存进字段或列表再写的；从事件、返回值、`out` 参数拿到的；泛型方法转手的；`File` / `StreamWriter` 直接写的文件；操作系统给的异常文字（中文 Windows 上 `SocketException.Message` 就是中文）。
 
 ## 2. 禁止事项与权限边界
 

@@ -68,7 +68,7 @@ namespace MmorpgClient.Game.MysteryMerchant
 
         public static string InfoUnavailableMessage => UiText.Get(UiTextIds.GAME_MYSTERYMERCHANT_0002);
         public static string BuyPendingMessage => UiText.Get(UiTextIds.GAME_MYSTERYMERCHANT_0003);
-        public const string TooFastMessage = "操作太快了，请稍候再试。";
+        public static string TooFastMessage => UiText.Get(UiTextIds.GAME_AFKPASS_0028);
         public static string RecoveryMessage => UiText.Get(UiTextIds.GAME_MYSTERYMERCHANT_0004);
         public static string NotConnectedMessage => UiText.Get(UiTextIds.GAME_AFKPASS_0032);
 

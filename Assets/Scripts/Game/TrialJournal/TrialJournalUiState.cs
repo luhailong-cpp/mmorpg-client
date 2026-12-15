@@ -42,6 +42,8 @@ namespace MmorpgClient.Game.TrialJournal
     public sealed class TrialJournalUiView
     {
         public TrialJournalVisualPhase Phase { get; set; }
+        /// <summary>服务端已答复整本不可用：没有内容可画，沿用首次载入的占位块，但各处文字不能再说「正在载入」。</summary>
+        public bool Unavailable { get; set; }
         public string SeasonLabel { get; set; } = "";
         public string RuleLabel { get; set; } = "";
         public string SyncPillText { get; set; } = "";
@@ -113,6 +115,14 @@ namespace MmorpgClient.Game.TrialJournal
                     ? UiText.Get(UiTextIds.GAME_TRIALJOURNAL_0082)
                     : (string.IsNullOrEmpty(clientStatus) ? UiText.Get(UiTextIds.GAME_TRIALJOURNAL_0083) : clientStatus);
                 view.VoucherHintText = UiText.Get(UiTextIds.GAME_TRIALJOURNAL_0084);
+                // 服务端答复「当前不可用」时照实显示原因，不能一直停在「正在读取」。
+                if (!disconnected && !string.IsNullOrEmpty(snapshot?.UnavailableReason))
+                {
+                    view.Unavailable = true;
+                    view.AlertText = view.FooterText = UiText.ResolveServerText(snapshot.UnavailableReason);
+                    view.AlertTone = TrialJournalBannerTone.Warn;
+                    view.VoucherHintText = "";
+                }
                 view.RedeemButtonText = UiText.Get(UiTextIds.GAME_TRIALJOURNAL_0077);
                 view.RedeemButtonEnabled = false;
                 view.OnlineWriteEnabled = false;
@@ -243,6 +253,14 @@ namespace MmorpgClient.Game.TrialJournal
                 view.FooterText = !string.IsNullOrEmpty(clientStatus)
                     ? clientStatus
                     : UiText.Get(UiTextIds.GAME_TRIALJOURNAL_0107);
+            }
+
+            // 连接正常但角色现在不能操作（如战斗中）：领取、兑换、前往都会置灰，把服务端给的原因说出来。断线、出错、刷新中的提示优先。
+            if (!snapshot.CanOperate && !snapshotPending && view.AlertTone != TrialJournalBannerTone.Error
+                && !string.IsNullOrEmpty(snapshot.ActionUnavailableReason))
+            {
+                view.AlertText = UiText.ResolveServerText(snapshot.ActionUnavailableReason);
+                view.AlertTone = TrialJournalBannerTone.Warn;
             }
 
             // 拓印券状态

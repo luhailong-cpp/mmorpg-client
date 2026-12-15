@@ -119,7 +119,7 @@ namespace MmorpgClient.UI.Ugui.CoreLoop
 
             // 技能克隆（万法同源）：关闭 / 镜像百法 / 暗弈共池 / 万法归一
             CoreLoopUiArt.Text("SkillCloneLbl", transform, 480f, 594f, 220f, 42f,
-                "技能克隆模式", 23f, CoreLoopUiArt.DeepJade, true);
+                UiText.Get(UiTextIds.UI_CORELOOP_0377), 23f, CoreLoopUiArt.DeepJade, true);
             global::SkillCloneRuleKind[] cloneRules =
             {
                 global::SkillCloneRuleKind.SkillCloneNone,
@@ -127,7 +127,7 @@ namespace MmorpgClient.UI.Ugui.CoreLoop
                 global::SkillCloneRuleKind.SkillCloneTeamSplit,
                 global::SkillCloneRuleKind.SkillCloneSingleSkill,
             };
-            string[] cloneLabels = { "关闭", "镜像百法(共投4招)", "暗弈共池(2+2)", "万法归一(单技极限)" };
+            string[] cloneLabels = { UiText.Get(UiTextIds.UI_CORELOOP_0378), UiText.Get(UiTextIds.UI_CORELOOP_0379), UiText.Get(UiTextIds.UI_CORELOOP_0380), UiText.Get(UiTextIds.UI_CORELOOP_0381) };
             for (int i = 0; i < cloneRules.Length; ++i)
             {
                 var capturedRule = cloneRules[i];
@@ -150,8 +150,8 @@ namespace MmorpgClient.UI.Ugui.CoreLoop
             {
                 CoreLoopUiArt.Card(transform, "SkillCloneHintCard", 480f, 654f, 1600f, 108f, true);
                 CoreLoopUiArt.Text("SkillCloneHintText", transform, 510f, 672f, 1540f, 72f,
-                    $"{BattleSkillBanModels.SkillCloneRuleTitle(_skillCloneRule)}：{BattleSkillBanModels.SkillCloneRuleSubtitle(_skillCloneRule)}\n" +
-                    "纯人物无灵宠 · 双攻镜像对齐 · 零养成门槛 · 战前暗投同源技能",
+                    UiText.Format(UiTextIds.COMMON_LABEL_VALUE_FMT, BattleSkillBanModels.SkillCloneRuleTitle(_skillCloneRule),
+                        BattleSkillBanModels.SkillCloneRuleSubtitle(_skillCloneRule)) + "\n" + UiText.Get(UiTextIds.UI_CORELOOP_0382),
                     21f, CoreLoopUiArt.DeepJade, true, true, TextAlignmentOptions.Center);
             }
             else if (_useFreePreset)

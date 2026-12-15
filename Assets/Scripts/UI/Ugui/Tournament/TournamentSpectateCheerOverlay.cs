@@ -429,7 +429,7 @@ namespace MmorpgClient.UI.Ugui.Tournament
             if (hasLeyline)
             {
                 _topLeylineIcon.sprite = TournamentArtCatalog.Load(info.SpriteKey);
-                _leylineTooltipText.text = $"{info.FullName}：{info.EffectSummary}";
+                _leylineTooltipText.text = UiText.Format(UiTextIds.COMMON_LABEL_VALUE_FMT, info.FullName, info.EffectSummary);
             }
             else if (_leylineTooltip != null)
             {
@@ -541,9 +541,10 @@ namespace MmorpgClient.UI.Ugui.Tournament
                     ? new Color(0.13f, 0.36f, 0.27f, 0.88f)
                     : new Color(0.62f, 0.26f, 0.20f, 0.88f);
                 bg.raycastTarget = false;
-                string prefix = !string.IsNullOrEmpty(item.SenderName) ? $"{item.SenderName}：" : string.Empty;
+                string text = string.IsNullOrEmpty(item.SenderName) ? preset.Label
+                    : UiText.Format(UiTextIds.COMMON_LABEL_VALUE_FMT, item.SenderName, preset.Label);
                 TournamentArtCatalog.Label("Txt", rect, 8f, 0f, 224f, 32f,
-                    prefix + preset.Label, 15f, TournamentArtCatalog.PrimaryBtnText, TextAlignmentOptions.Center, bold: true);
+                    text, 15f, TournamentArtCatalog.PrimaryBtnText, TextAlignmentOptions.Center, bold: true);
             }
 
             _floats.Add(new ActiveFloatItem

@@ -424,7 +424,7 @@ namespace MmorpgClient.Game.Rank
         /// <summary>"我的名次"那一格:精确时"第 N 名",排在上限之后显示「{rank_limit}+」。</summary>
         public static string FormatSelfRank(RankEntry self, ulong rankLimit) => self.BeyondRankLimit
             ? BeyondRankLabel(rankLimit)
-            : UiText.Get(UiTextIds.GAME_RANK_0007) + self.Rank.ToString(CultureInfo.InvariantCulture) + UiText.Get(UiTextIds.GAME_RANK_0008);
+            : UiText.Format(UiTextIds.GAME_RANK_0007, self.Rank);
 
         /// <summary>上限之后的名次标签。服务端置 BeyondRankLimit 时总会带上限;万一没带,不编数字,显示"未计名次"。</summary>
         public static string BeyondRankLabel(ulong rankLimit) => rankLimit == 0
@@ -442,7 +442,7 @@ namespace MmorpgClient.Game.Rank
             (uint)common_error.KInvalidParameter => UiText.Get(UiTextIds.GAME_RANK_0014),
             (uint)common_error.KServiceUnavailable => UiText.Get(UiTextIds.GAME_RANK_0015),
             (uint)common_error.KRateLimitExceeded => UiText.Get(UiTextIds.GAME_RANK_0016),
-            _ => UiText.Get(UiTextIds.GAME_RANK_0017) + tipId.ToString(CultureInfo.InvariantCulture) + ")。",
+            _ => UiText.Format(UiTextIds.GAME_RANK_0017, tipId),
         };
 
         public static uint ParseEnvelopeTip(string error) => error != null

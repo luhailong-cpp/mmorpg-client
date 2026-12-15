@@ -119,7 +119,7 @@ namespace MmorpgClient.UI.Ugui.Social
             int index=0;foreach(var channel in SocialState.ChatChannels){var c=channel;string label=(State.Channel==c?"◆ ":"")+SocialState.ChannelName(c);if(State.Unread(c)>0)label+=" · "+State.Unread(c);Button(_body,"SocialChannel_"+c,label,4,86+index*96,283,69,()=>{_forceBottom=true;State.SelectChannel(c);if(!State.IsPreview&&State.Supports(c))RefreshRequested?.Invoke(c);},State.Channel==c,size:29);index++;}
             Text(_body,State.IsPreview?UiText.Get(UiTextIds.UI_SOCIAL_0035):UiText.Get(UiTextIds.UI_SOCIAL_0036),7,505,286,120,25,Muted,wrap:true);
             Line(_body,322,0,1);var chat=QdaoUguiFactory.CreateRect("WorldChat",_body,346,0,1786,653);
-            Text(chat,SocialState.ChannelName(State.Channel)+UiText.Get(UiTextIds.UI_SOCIAL_0037),0,0,660,58,36,Jade,heading:true);
+            Text(chat,UiText.Format(UiTextIds.UI_SOCIAL_0188,SocialState.ChannelName(State.Channel)),0,0,660,58,36,Jade,heading:true);
             Button(chat,"SocialRefresh",UiText.Get(UiTextIds.UI_BATTLE_0456),1613,0,167,57,()=>RefreshRequested?.Invoke(State.Channel),enabled:!State.IsPreview&&State.Supports(State.Channel)&&State.IsReady&&!State.Busy&&!State.RequiresReconnect,size:26);
             if(!State.Supports(State.Channel))
             {Empty(chat,UiText.Get(UiTextIds.UI_SOCIAL_0038),UiText.Get(UiTextIds.UI_SOCIAL_0039),1780,574);return;}
@@ -133,9 +133,9 @@ namespace MmorpgClient.UI.Ugui.Social
             if(_latestLabel==null||_chatScroll==null)return;
             if(_chatScroll.verticalNormalizedPosition<=.025f)State.MarkRead(State.Channel);
             if(State.Page==SocialPage.World&&_fidelityRoot!=null&&_fidelityRoot.gameObject.activeSelf)
-            {_latestLabel.transform.parent.gameObject.SetActive(true);_latestLabel.text=State.Unread(State.Channel)>0?State.Unread(State.Channel)+UiText.Get(UiTextIds.UI_SOCIAL_0041):UiText.Get(UiTextIds.UI_SOCIAL_0042);return;}
+            {_latestLabel.transform.parent.gameObject.SetActive(true);_latestLabel.text=State.Unread(State.Channel)>0?UiText.Format(UiTextIds.UI_SOCIAL_0041,State.Unread(State.Channel)):UiText.Get(UiTextIds.UI_SOCIAL_0042);return;}
             bool visible=_chatScroll.verticalNormalizedPosition>.025f||State.Unread(State.Channel)>0;
-            _latestLabel.transform.parent.gameObject.SetActive(visible);_latestLabel.text=State.Unread(State.Channel)>0?State.Unread(State.Channel)+UiText.Get(UiTextIds.UI_SOCIAL_0043):UiText.Get(UiTextIds.UI_SOCIAL_0044);
+            _latestLabel.transform.parent.gameObject.SetActive(visible);_latestLabel.text=State.Unread(State.Channel)>0?UiText.Format(UiTextIds.UI_SOCIAL_0043,State.Unread(State.Channel)):UiText.Get(UiTextIds.UI_SOCIAL_0044);
         }
         private void RenderMessages(RectTransform content,IReadOnlyList<SocialMessage> messages,float width)
         {
@@ -155,7 +155,7 @@ namespace MmorpgClient.UI.Ugui.Social
                 var row=QdaoUguiFactory.CreateRect("SocialMessage_"+m.Id,content,0,y,width,height);
                 float avatarX=self?width-83:0,bubbleX=self?width-105-bubble:104;
                 Portrait(row,"SocialPortrait_"+m.Sender,person.Portrait,avatarX,0,77,()=>ShowProfile(m.Sender));
-                Text(row,person.Name+(person.Level>0?"  "+person.Level+UiText.Get(UiTextIds.GAME_PLAYERFEATURES_0008):"")+(self?UiText.Get(UiTextIds.UI_SOCIAL_0049):""),bubbleX,0,bubble-126,43,25,Jade,name:"Sender");Text(row,m.TimeLabel,bubbleX+bubble-116,0,116,43,20,Muted,align:TextAlignmentOptions.MidlineRight);
+                Text(row,person.Name+(person.Level>0?"  "+UiText.Format(UiTextIds.UI_ATTRIBUTE_0051,person.Level):"")+(self?UiText.Get(UiTextIds.UI_SOCIAL_0049):""),bubbleX,0,bubble-126,43,25,Jade,name:"Sender");Text(row,m.TimeLabel,bubbleX+bubble-116,0,116,43,20,Muted,align:TextAlignmentOptions.MidlineRight);
                 var paper=Art(row,"stat_field",bubbleX,46,bubble,textH+26+cardH);paper.color=self?QdaoUguiTheme.Html("#E7EED6"):Color.white;
                 Text(row,displayText,bubbleX+20,55,bubble-40,textH+8,28,Ink,wrap:true,name:"MessageText");
                 if(hasTrialCard)
@@ -171,7 +171,7 @@ namespace MmorpgClient.UI.Ugui.Social
         }
         private void BuildComposer(UnityEngine.Transform parent,float width,float y,bool group)
         {
-            Line(parent,0,y-9,width);Text(parent,group?UiText.Get(UiTextIds.UI_SOCIAL_0055):UiText.Get(UiTextIds.UI_SOCIAL_0056)+SocialState.ChannelName(State.Channel),0,y,width-470,45,26,Jade,heading:true);
+            Line(parent,0,y-9,width);Text(parent,group?UiText.Get(UiTextIds.UI_SOCIAL_0055):UiText.Format(UiTextIds.UI_SOCIAL_0056,SocialState.ChannelName(State.Channel)),0,y,width-470,45,26,Jade,heading:true);
             Button(parent,"SocialEmoji",UiText.Get(UiTextIds.UI_SOCIAL_0057),width-429,y,130,44,ShowEmoji,size:23,enabled:State.IsPreview||State.CanSend(State.Channel));
             Button(parent,"SocialShare",UiText.Get(UiTextIds.UI_GAMEPLAY_0317),width-282,y,130,44,ShowShare,size:23,enabled:State.IsPreview&&!group);
             _counter=Text(parent,"0/120",width-135,y,135,42,22,Muted,align:TextAlignmentOptions.MidlineRight);
@@ -219,7 +219,7 @@ namespace MmorpgClient.UI.Ugui.Social
             var info=QdaoUguiFactory.CreateRect("SocialGroupInfo",_body,1455,0,677,653);Text(info,UiText.Get(UiTextIds.UI_SOCIAL_0072),0,0,430,60,34,Jade,heading:true);Button(info,"SocialGroupEdit",UiText.Get(UiTextIds.UI_SOCIAL_0073),517,0,157,55,ShowEdit,size:24,enabled:current.Owner==State.PlayerId);
             Text(info,UiText.Get(UiTextIds.UI_SOCIAL_0074),0,69,660,43,28,Jade,heading:true);Art(info,"stat_field",0,119,672,150);Text(info,current.Announcement,18,128,636,125,27,Ink,wrap:true);
             Text(info,UiText.Get(UiTextIds.UI_SOCIAL_0075)+current.Members.Count+" / 50",0,283,660,49,28,Jade,heading:true);Scroll(info,"SocialGroupMembers",0,341,672,159,out var members);
-            int n=0;foreach(ulong id in current.Members){var p=State.Person(id);float mx=(n%2)*330,my=(n/2)*78;Portrait(members,"GroupMember_"+id,p.Portrait,mx,my,61,()=>ShowProfile(id));Text(members,p.Name+(id==current.Owner?UiText.Get(UiTextIds.UI_SOCIAL_0076):""),mx+75,my-1,250,42,23,Jade);Text(members,(p.Online?UiText.Get(UiTextIds.UI_JIANGHU_0048):UiText.Get(UiTextIds.UI_SOCIAL_0077))+"  "+p.Level+UiText.Get(UiTextIds.GAME_PLAYERFEATURES_0008),mx+75,my+35,250,35,19,Muted);n++;}members.sizeDelta=new Vector2(656,Mathf.Max(159,((n+1)/2)*78));
+            int n=0;foreach(ulong id in current.Members){var p=State.Person(id);float mx=(n%2)*330,my=(n/2)*78;Portrait(members,"GroupMember_"+id,p.Portrait,mx,my,61,()=>ShowProfile(id));Text(members,p.Name+(id==current.Owner?UiText.Get(UiTextIds.UI_SOCIAL_0076):""),mx+75,my-1,250,42,23,Jade);Text(members,(p.Online?UiText.Get(UiTextIds.UI_JIANGHU_0048):UiText.Get(UiTextIds.UI_SOCIAL_0077))+"  "+UiText.Format(UiTextIds.UI_ATTRIBUTE_0051,p.Level),mx+75,my+35,250,35,19,Muted);n++;}members.sizeDelta=new Vector2(656,Mathf.Max(159,((n+1)/2)*78));
             Button(info,"SocialGroupPin",current.Pinned?UiText.Get(UiTextIds.UI_SOCIAL_0078):UiText.Get(UiTextIds.UI_SOCIAL_0079),0,513,318,56,()=>State.SetGroupPinned(!current.Pinned),current.Pinned,size:24);
             Button(info,"SocialGroupAlerts",current.Alerts?UiText.Get(UiTextIds.UI_SOCIAL_0080):UiText.Get(UiTextIds.UI_SOCIAL_0081),346,513,326,56,()=>State.SetGroupAlerts(!current.Alerts),current.Alerts,size:24);
             Button(info,"SocialGroupInvite",UiText.Get(UiTextIds.UI_SOCIAL_0082),0,591,318,59,ShowInvite,true,size:26);
@@ -241,7 +241,7 @@ namespace MmorpgClient.UI.Ugui.Social
                 Text(row,TimeLabel(rumor.TimeMs),1870,10,218,42,22,Muted,align:TextAlignmentOptions.MidlineRight);
                 Text(row,rumor.Text,126,57,1760,54,28,Ink);
                 var status=Text(row,FRumorStateLabel(rumor),128,109,1128,43,22,Muted,name:"SocialRumorCountdown_"+rumor.Id);_countdowns.Add(new KeyValuePair<TMP_Text,SocialRumor>(status,rumor));
-                if(!string.IsNullOrEmpty(rumor.Place))Button(row,"SocialRumorLocation_"+rumor.Id,rumor.Place+"（"+rumor.Coordinates+"）",1279,105,514,44,()=>ShowRumor(rumor),size:21);
+                if(!string.IsNullOrEmpty(rumor.Place))Button(row,"SocialRumorLocation_"+rumor.Id,UiText.Format(UiTextIds.COMMON_NAME_NOTE_FMT,rumor.Place,rumor.Coordinates),1279,105,514,44,()=>ShowRumor(rumor),size:21);
                 Button(row,"SocialRumorDetail_"+rumor.Id,UiText.Get(UiTextIds.UI_GAMEPLAY_0712),1840,102,248,49,()=>ShowRumor(rumor),size:24);y+=175;
             }
             if(y==0){Empty(content,UiText.Get(UiTextIds.UI_SOCIAL_0089),UiText.Get(UiTextIds.UI_SOCIAL_0090),2112,377);Button(content,"SocialRumorClear",UiText.Get(UiTextIds.UI_SOCIAL_0091),842,302,428,60,()=>State.FilterRumors(RumorCategory.All,""),size:26);}
@@ -275,7 +275,7 @@ namespace MmorpgClient.UI.Ugui.Social
         private void ShowProfile(ulong id)
         {
             var person=State.Person(id);var panel=Modal(UiText.Get(UiTextIds.UI_SOCIAL_0094),850,555);Portrait(panel,"SocialProfilePortrait",person.Portrait,92,151,149);
-            Text(panel,person.Name,283,141,473,73,37,Jade);Text(panel,person.Level>0?person.Level+UiText.Get(UiTextIds.UI_GAMEPLAY_0549)+person.Title:UiText.Get(UiTextIds.UI_SOCIAL_0095),283,223,473,76,27,Muted,wrap:true);
+            Text(panel,person.Name,283,141,473,73,37,Jade);Text(panel,person.Level>0?UiText.Format(UiTextIds.UI_GAMEPLAY_0549,person.Level,person.Title):UiText.Get(UiTextIds.UI_SOCIAL_0095),283,223,473,76,27,Muted,wrap:true);
             Text(panel,State.IsPreview?UiText.Get(UiTextIds.UI_SOCIAL_0096)
                 : UiText.Get(UiTextIds.UI_SOCIAL_0097) + id + (id == State.PlayerId ? UiText.Get(UiTextIds.UI_SOCIAL_0098) : UiText.Get(UiTextIds.UI_SOCIAL_0099)),84,338,682,113,27,Muted,wrap:true);
             bool isOtherPlayer = id != 0 && id != State.PlayerId;
@@ -311,7 +311,7 @@ namespace MmorpgClient.UI.Ugui.Social
         {
             var panel=Modal(rumor.Title,960,623);Art(panel,rumor.Icon??"round_badge_taiji",405,120,150,150,true);
             Text(panel,rumor.Text,87,285,786,106,29,Ink,wrap:true);
-            if(!string.IsNullOrEmpty(rumor.Place))Text(panel,rumor.Place+"（"+rumor.Coordinates+"）",87,399,786,50,27,Jade);
+            if(!string.IsNullOrEmpty(rumor.Place))Text(panel,UiText.Format(UiTextIds.COMMON_NAME_NOTE_FMT,rumor.Place,rumor.Coordinates),87,399,786,50,27,Jade);
             var timer=Text(panel,FRumorStateLabel(rumor),87,450,786,48,24,Muted,name:"SocialRumorModalCountdown");_countdowns.Add(new KeyValuePair<TMP_Text,SocialRumor>(timer,rumor));
             Text(panel,UiText.Get(UiTextIds.UI_SOCIAL_0107),87,496,786,42,21,Muted);Button(panel,"SocialModalDone",UiText.Get(UiTextIds.UI_BATTLE_0143),349,549,262,55,()=>CloseModal(),true,size:25);
         }
@@ -339,7 +339,7 @@ namespace MmorpgClient.UI.Ugui.Social
             foreach(var person in State.People.Where(p=>!g.Members.Contains(p.Id)))
             {
                 float y=row*96;Portrait(list,"InvitePortrait_"+person.Id,person.Portrait,5,y+9,70);
-                Text(list,person.Name+" · "+person.Level+UiText.Get(UiTextIds.GAME_PLAYERFEATURES_0008),96,y+14,409,56,28,Jade);
+                Text(list,person.Name+" · "+UiText.Format(UiTextIds.UI_ATTRIBUTE_0051,person.Level),96,y+14,409,56,28,Jade);
                 Button choice=null;choice=Button(list,"SocialInviteSelect_"+person.Id,UiText.Get(UiTextIds.UI_GAMEPLAY_0568),564,y+15,223,60,()=>{if(!selected.Add(person.Id))selected.Remove(person.Id);choice.GetComponentInChildren<TMP_Text>().text=selected.Contains(person.Id)?UiText.Get(UiTextIds.UI_SOCIAL_0118):UiText.Get(UiTextIds.UI_GAMEPLAY_0568);},size:26);row++;
             }
             if(row==0)Text(list,UiText.Get(UiTextIds.UI_SOCIAL_0119),12,73,783,100,29,Muted,wrap:true);list.sizeDelta=new Vector2(802,Mathf.Max(317,row*96));
@@ -371,7 +371,7 @@ namespace MmorpgClient.UI.Ugui.Social
             if(message==null||message.Sender==0||message.TimeMs<=0||State.IsPreview)return;
             uint selectedReason=1;
             var panel=Modal(UiText.Get(UiTextIds.UI_SOCIAL_0137),920,620);
-            Text(panel,UiText.Get(UiTextIds.UI_SOCIAL_0138)+State.Person(message.Sender).Name+"）",80,126,760,46,26,Muted);
+            Text(panel,UiText.Format(UiTextIds.UI_SOCIAL_0138,State.Person(message.Sender).Name),80,126,760,46,26,Muted);
             string[] reasons={UiText.Get(UiTextIds.UI_SOCIAL_0139),UiText.Get(UiTextIds.UI_SOCIAL_0140),UiText.Get(UiTextIds.UI_SOCIAL_0141),UiText.Get(UiTextIds.UI_SOCIAL_0142)};
             Button[] reasonButtons=new Button[reasons.Length];
             void RefreshReasons()

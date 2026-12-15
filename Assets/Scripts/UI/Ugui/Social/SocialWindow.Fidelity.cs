@@ -26,7 +26,7 @@ namespace MmorpgClient.UI.Ugui.Social
             if (_fidelityRoot == null)
             {
                 _fidelityRoot = QdaoUguiFactory.CreateCenteredRect("SocialDesign1931", _root, 1931, 814);
-                _fidelityRoot.localScale = UnityEngine.Vector3.one * (2560f / 1931f);
+                QdaoMaster1to1.AttachSafeFit(_fidelityRoot, 1931f, 814f, 1732f, 814f);
                 _fidelityControls = _fidelityRoot.gameObject.AddComponent<CanvasGroup>();
                 Tweening.UiInteractiveFeedback.AttachPopupReveal(_fidelityRoot);
                 _fidelitySkin = FImage(_fidelityRoot, "world_skin", 0, 0, 1931, 814);
@@ -151,7 +151,7 @@ namespace MmorpgClient.UI.Ugui.Social
                 float nameWidth=Mathf.Min(Mathf.Max(80,SocialState.TextLength(person.Name)*23),bubble-90);
                 FText(row,"Sender",person.Name,bubbleX,0,nameWidth,32,23,Jade);
                 float levelWidth=bubble-85-nameWidth-14;
-                if(person.Level>0&&levelWidth>=65)FText(row,"Level",person.Level+UiText.Get(UiTextIds.GAME_PLAYERFEATURES_0008)+(levelWidth>=160?" · "+(person.Title??""):""),bubbleX+nameWidth+14,0,levelWidth,32,18,Muted);
+                if(person.Level>0&&levelWidth>=65)FText(row,"Level",UiText.Format(UiTextIds.UI_ATTRIBUTE_0051,person.Level)+(levelWidth>=160?" · "+(person.Title??""):""),bubbleX+nameWidth+14,0,levelWidth,32,18,Muted);
                 bool canReport=!self&&!message.Local&&!State.IsPreview&&message.TimeMs>0&&State.Page==SocialPage.World;
                 FText(row,"Time",message.TimeLabel,bubbleX+bubble-(canReport?135:75),0,75,32,17,Muted,align:TextAlignmentOptions.MidlineRight);
                 if(canReport)
@@ -269,7 +269,7 @@ namespace MmorpgClient.UI.Ugui.Social
         private void RenderFidelityWorld()
         {
             FText(_fidelityContent,"ChannelHeading",UiText.Get(UiTextIds.UI_SOCIAL_0157),184,134,251,52,34,Jade,align:TextAlignmentOptions.Center);
-            FText(_fidelityContent,"WorldHeading",SocialState.ChannelName(State.Channel)+UiText.Get(UiTextIds.UI_SOCIAL_0158),506,143,169,45,30,Jade);
+            FText(_fidelityContent,"WorldHeading",UiText.Format(UiTextIds.UI_SOCIAL_0158,SocialState.ChannelName(State.Channel)),506,143,169,45,30,Jade);
             FText(_fidelityContent,"WorldDescription",UiText.Get(UiTextIds.UI_SOCIAL_0159),667,149,680,36,22,Jade);
             FText(_fidelityContent,"CommunityNotice",UiText.Get(UiTextIds.UI_SOCIAL_0160),184,703,247,50,22,Ink,align:TextAlignmentOptions.Center);
             int index=0;
@@ -295,7 +295,7 @@ namespace MmorpgClient.UI.Ugui.Social
             _latestLabel=latest.GetComponentInChildren<TMP_Text>();
             FHit(_fidelityContent,"SocialRefresh","",1690,151,56,38,()=>RefreshRequested?.Invoke(State.Channel),
                 !State.IsPreview&&State.IsReady&&!State.Busy&&!State.RequiresReconnect);
-            _composer=FInput(_fidelityContent,"SocialComposer",UiText.Get(UiTextIds.UI_SOCIAL_0162)+SocialState.ChannelName(State.Channel)+UiText.Get(UiTextIds.UI_SOCIAL_0163),State.Draft(State.Channel),
+            _composer=FInput(_fidelityContent,"SocialComposer",UiText.Format(UiTextIds.UI_SOCIAL_0162,SocialState.ChannelName(State.Channel)),State.Draft(State.Channel),
                 680,708,727,50,true);
             _composer.interactable=State.CanSend(State.Channel);
             _counter=FText(_fidelityContent,"SocialCharacterCount","0/120",1415,713,87,43,22,Muted,align:TextAlignmentOptions.MidlineRight);

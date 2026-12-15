@@ -70,7 +70,8 @@ namespace MmorpgClient.UI.Ugui.Rank
                 BattleUiStyle.HudEntryWidth, BattleUiStyle.HudEntryHeight, Toggle, true, fontSize: 32);
             entry.name = "RankEntry";
             WorldHudNavigation.Register(WorldHudEntry.Rank, (RectTransform)entry.transform, entry, entry.GetComponentInChildren<TMP_Text>());
-            _window = new RankWindow(design);
+            var windowCanvas = QdaoMaster1to1.CreateWindowCanvas(transform, "RankWindowCanvas", 186);
+            _window = new RankWindow(windowCanvas.transform);
             _window.PageRequested += page => { if (_available) _client?.Load(page); };
             _window.RefreshRequested += () => { if (_available) _client?.Refresh(); };
             // 附近名次沿用选中榜正在显示的榜键(RankClient.LoadAround),不会落到别的模式的榜上。

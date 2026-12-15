@@ -39,6 +39,8 @@ try {
     $runtimeSources = @(Get-ChildItem -LiteralPath (Join-Path $ProjectPath 'Assets/Scripts') -Recurse -Filter '*.cs' | ForEach-Object FullName)
     $testSources = @(
         'Assets/Tests/EditMode/Localization/LocalizationTests.cs',
+        'Assets/Tests/EditMode/Localization/DiagnosticTextScanner.cs',
+        'Assets/Tests/EditMode/Localization/DiagnosticTextEnglishTests.cs',
         'Assets/Tests/EditMode/Role/RoleRenameClientTests.cs',
         'Assets/Tests/EditMode/Role/RewardedAdModelAndComplianceTests.cs'
     ) | ForEach-Object { Join-Path $ProjectPath $_ }
@@ -67,6 +69,7 @@ try {
         # 仅离线执行纯 C# 测试（含 RoleRenameClientTests 的纯 C# 提示回归）；需要 Unity 引擎宿主对象的用例留由 Unity EditMode Runner 执行。
         $fixtureSpecs = @(
             @{ Type = 'MmorpgClient.Tests.EditMode.Localization.LocalizationTests'; ExcludeMethods = @() },
+            @{ Type = 'MmorpgClient.Tests.EditMode.Localization.DiagnosticTextEnglishTests'; ExcludeMethods = @() },
             @{ Type = 'MmorpgClient.Tests.EditMode.Role.RoleRenameClientTests'; ExcludeMethods = @('RequestRoleRenameRejectsWhenNotInGameAndPublishesOutcome') },
             @{ Type = 'MmorpgClient.Tests.EditMode.Role.RewardedAdModelAndComplianceTests'; ExcludeMethods = @() }
         )

@@ -213,7 +213,7 @@ namespace MmorpgClient.Game.Skills
         /// <summary>修习结果的一句话:实际修成几重;少于请求次数时带上停止原因。</summary>
         public static string DescribeUpgrade(string skillName, uint upgradedCount, uint stopTipId)
         {
-            string name = string.IsNullOrEmpty(skillName) ? UiText.Get(UiTextIds.GAME_SKILLS_0088) : $"【{skillName}】";
+            string name = string.IsNullOrEmpty(skillName) ? UiText.Get(UiTextIds.GAME_SKILLS_0088) : UiText.Format(UiTextIds.COMMON_BRACKETED_NAME_FMT, skillName);
             string done = UiText.Format(UiTextIds.GAME_SKILLS_0089,name,upgradedCount);
             return stopTipId == 0 ? done : UiText.Format(UiTextIds.GAME_SKILLS_0090,done,DescribeTip(stopTipId));
         }

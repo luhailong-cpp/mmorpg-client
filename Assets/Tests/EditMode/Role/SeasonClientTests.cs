@@ -380,8 +380,6 @@ namespace MmorpgClient.Tests.EditMode.Role
                 {
                     WeekIndex = 1u,
                     AffixId = 1u,
-                    Name = "护盾过载周",
-                    Description = "全员对称：双方技能护盾 +15%",
                 },
             }, new SeasonRuleTable { Id = 1u, Name = "破阵之季" });
             snap.WeeklyAffix.RecommendedSealIds.Add(101u);

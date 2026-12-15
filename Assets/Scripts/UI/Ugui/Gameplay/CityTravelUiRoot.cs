@@ -519,7 +519,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                 HidePanel();
                 return;
             }
-            _status = !string.IsNullOrEmpty(error) ? error : "暂无可用跨图路径。";
+            _status = !string.IsNullOrEmpty(error) ? error : UiText.Get(UiTextIds.UI_GAMEPLAY_1233);
             Refresh();
         }
 
@@ -610,7 +610,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                     _gateAtRequest = null;
                     Debug.LogWarning($"[CityTravel] Cross-zone travel request failed zone={zoneId} scene={sceneConfigId}: {_game.LastFlowFailure}");
                     // 错误文本由底层按提示码给出（认不出的码退回带编号的兜底文本），直接给玩家看，方便反馈问题。
-                    _status = UiText.Get(UiTextIds.UI_GAMEPLAY_1122) + error + "）";
+                    _status = UiText.Format(UiTextIds.UI_GAMEPLAY_1122, error);
                     Refresh();
                 }));
         }
@@ -646,7 +646,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                 result.Add(new CityTravelZone
                 {
                     ZoneId = zone.zone_id,
-                    Name = string.IsNullOrWhiteSpace(zone.name) ? zone.zone_id + UiText.Get(UiTextIds.UI_GAMEPLAY_1123) : zone.name
+                    Name = string.IsNullOrWhiteSpace(zone.name) ? UiText.Format(UiTextIds.UI_QDAOSERVERSELECTVIEW_0052, zone.zone_id) : zone.name
                 });
             }
             return result;
@@ -795,7 +795,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                 var map = CurrentMapCatalog.FindForOnline(installed.SceneConfigId) ?? installed;
                 destinations.Add(new CityTravelDestination
                 {
-                    SceneConfigId = map.SceneConfigId, Name = map.Name, Map = map,
+                    SceneConfigId = map.SceneConfigId, Name = WorldPortalCatalog.ResolveFriendlyName(map.SceneConfigId, map.Name), Map = map,
                     Description = map.SceneConfigId == 1 ? UiText.Get(UiTextIds.UI_GAMEPLAY_1126) :
                         map.SceneConfigId == 3 ? UiText.Get(UiTextIds.UI_GAMEPLAY_1128) :
                         map.SceneConfigId == 4 ? UiText.Get(UiTextIds.UI_GAMEPLAY_1129) :

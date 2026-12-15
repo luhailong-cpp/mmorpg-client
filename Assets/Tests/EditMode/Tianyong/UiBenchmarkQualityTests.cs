@@ -167,6 +167,22 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
             }
         }
 
+        [Test]
+        public void QdaoMaster1to1Fit_LocksInteger1to1OnDesktopAndShrinksSafelyOnNarrowViewports()
+        {
+            // 1932×814 含透明外边（实像素 1840×814）在 1920×1080 和 2560×1080 上严格锁定 1.000 绝不放大模糊
+            Assert.That(QdaoMaster1to1Fit.ComputeScale(1920f, 1080f, 1932f, 814f, 1840f, 814f), Is.EqualTo(1f).Within(1e-5f));
+            Assert.That(QdaoMaster1to1Fit.ComputeScale(2560f, 1080f, 1932f, 814f, 1840f, 814f), Is.EqualTo(1f).Within(1e-5f));
+            // 1752×897 / 1493×985 在 1920×1080 锁定 1.000
+            Assert.That(QdaoMaster1to1Fit.ComputeScale(1920f, 1080f, 1752f, 897f), Is.EqualTo(1f).Within(1e-5f));
+            Assert.That(QdaoMaster1to1Fit.ComputeScale(1920f, 1080f, 1493f, 985f), Is.EqualTo(1f).Within(1e-5f));
+            // 2228×1044 宽壳在 1920×1080 等比缩至 1920/2228 避免裁切，在 2560×1080 锁定 1.000
+            Assert.That(QdaoMaster1to1Fit.ComputeScale(1920f, 1080f, 2228f, 1044f), Is.EqualTo(1920f / 2228f).Within(1e-4f));
+            Assert.That(QdaoMaster1to1Fit.ComputeScale(2560f, 1080f, 2228f, 1044f), Is.EqualTo(1f).Within(1e-5f));
+            // 竖屏 1080×1920 自动按宽等比防裁切
+            Assert.That(QdaoMaster1to1Fit.ComputeScale(1080f, 1920f, 1920f, 1080f), Is.EqualTo(1080f / 1920f).Within(1e-4f));
+        }
+
         private GameObject CreateCanvasHost(string name)
         {
             var go = new GameObject(name, typeof(RectTransform), typeof(Canvas), typeof(CanvasScaler), typeof(GraphicRaycaster));

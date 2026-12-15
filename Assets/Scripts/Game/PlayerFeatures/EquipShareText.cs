@@ -16,13 +16,13 @@ namespace MmorpgClient.Game.PlayerFeatures
 
             string name = string.IsNullOrWhiteSpace(item.Name)
                 ? UiText.Get(UiTextIds.GAME_PLAYERFEATURES_0007) + item.ConfigId.ToString(CultureInfo.InvariantCulture) : item.Name.Trim();
-            var text = new StringBuilder("【").Append(name).Append("】 ")
-                .Append(item.EquipLevel.ToString(CultureInfo.InvariantCulture)).Append(UiText.Get(UiTextIds.GAME_PLAYERFEATURES_0008));
+            var text = new StringBuilder(UiText.Format(UiTextIds.COMMON_BRACKETED_NAME_FMT, name)).Append(' ')
+                .Append(UiText.Format(UiTextIds.UI_ATTRIBUTE_0051, item.EquipLevel));
             if (item.EquipClass == 0) text.Append(UiText.Get(UiTextIds.GAME_PLAYERFEATURES_0009));
             else text.Append(" · ").Append(BattleReportClient.ClassName(item.EquipClass));
 
             foreach (var line in EquipDisplay.LinesOf(item))
-                text.Append("；").Append(EquipDisplay.FormatLine(line));
+                text.Append(UiText.Get(UiTextIds.COMMON_CLAUSE_SEPARATOR)).Append(EquipDisplay.FormatLine(line));
             return Limit(text.ToString());
         }
 

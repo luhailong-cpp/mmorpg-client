@@ -145,7 +145,7 @@ namespace MmorpgClient.UI.Ugui.Skills
             Label("SkillsDetailKicker",1305,104.796875f,314,25,className+(pet?UiText.Get(UiTextIds.UI_SKILLS_0398):UiText.Get(UiTextIds.UI_SKILLS_0399)),12,SkillsMuted).alignment=TextAlignmentOptions.Center;
             Place(_selectedIcon.rectTransform,1357,138.984375f,210,210);Place(_selectedName.rectTransform,1305,363.984375f,314,42);Font(_selectedName,32,SkillsInk);_selectedName.fontStyle=FontStyles.Bold;_selectedName.alignment=TextAlignmentOptions.Center;
             string tags=skill==null?string.Empty:skill.KindLabel+" · "+skill.TargetLabel
-                +(readOnly?UiText.Get(UiTextIds.UI_SKILLS_0400):selected.Rank>0?UiText.Get(UiTextIds.UI_SKILLS_0401)+selected.Rank+UiText.Get(UiTextIds.UI_GUILD_0374):UiText.Get(UiTextIds.UI_SKILLS_0402));
+                +(readOnly?UiText.Get(UiTextIds.UI_SKILLS_0400):selected.Rank>0?UiText.Format(UiTextIds.UI_SKILLS_0401,selected.Rank):UiText.Get(UiTextIds.UI_SKILLS_0402));
             Label("SkillsDetailTags",1305,409,314,24,tags,HasLoadout?17:11,SkillsMuted,!HasLoadout).alignment=TextAlignmentOptions.Center;
             var modifierTags = new System.Collections.Generic.List<string>(3);
             if (!string.IsNullOrEmpty(skill?.SecondaryTargetLabel)) modifierTags.Add(skill.SecondaryTargetLabel);
@@ -161,9 +161,9 @@ namespace MmorpgClient.UI.Ugui.Skills
             _description.rectTransform.sizeDelta=new Vector2(304,height);_descriptionContent.sizeDelta=new Vector2(314,height);Place(Find("DescriptionScrollbar"),1624,457.171875f,10,70);
             Rule("SkillsMetricsTop",1305,542.171875f,314,1);Rule("SkillsMetricsBottom",1305,661.140625f,314,1);
             Label("SkillsManaLabel",1305,554,150,20,UiText.Get(UiTextIds.UI_SKILLS_0403),11,SkillsMuted);Label("SkillsManaValue",1305,577,150,26,skill==null?"—":skill.IsPassive?UiText.Get(UiTextIds.UI_PET_0167):(skill.manaPercent*100).ToString("0.#")+UiText.Get(UiTextIds.UI_SKILLS_0404),14,SkillsInk,null,true);
-            Label("SkillsCooldownLabel",1469,554,150,20,UiText.Get(UiTextIds.UI_SKILLS_0405),11,SkillsMuted);Label("SkillsCooldownValue",1469,577,150,26,skill==null?"—":skill.cooldownRounds==0?UiText.Get(UiTextIds.GAME_BATTLE_0175):skill.cooldownRounds+UiText.Get(UiTextIds.GAME_TRIALJOURNAL_0059),14,SkillsInk,null,true);
+            Label("SkillsCooldownLabel",1469,554,150,20,UiText.Get(UiTextIds.UI_SKILLS_0405),11,SkillsMuted);Label("SkillsCooldownValue",1469,577,150,26,skill==null?"—":skill.cooldownRounds==0?UiText.Get(UiTextIds.GAME_BATTLE_0175):UiText.Format(UiTextIds.UI_CORELOOP_0312,skill.cooldownRounds),14,SkillsInk,null,true);
             Label("SkillsKindLabel",1305,607,150,20,UiText.Get(UiTextIds.UI_SKILLS_0406),11,SkillsMuted);Label("SkillsKindValue",1305,630,150,26,skill?.KindLabel??"—",14,SkillsInk,null,true);
-            Label("SkillsUnlockLabel",1469,607,150,20,UiText.Get(UiTextIds.UI_SKILLS_0407),11,SkillsMuted);Label("SkillsUnlockValue",1469,630,150,26,skill==null?"—":skill.unlockLevel+UiText.Get(UiTextIds.GAME_PLAYERFEATURES_0008),14,SkillsInk,null,true);
+            Label("SkillsUnlockLabel",1469,607,150,20,UiText.Get(UiTextIds.UI_SKILLS_0407),11,SkillsMuted);Label("SkillsUnlockValue",1469,630,150,26,skill==null?"—":UiText.Format(UiTextIds.UI_ATTRIBUTE_0051,skill.unlockLevel),14,SkillsInk,null,true);
             Place(_condition.rectTransform,1305,695,314,48);Font(_condition,12,SkillsMuted,true);Place(_balance.rectTransform,1305,744,314,22);Font(_balance,12,SkillsInk,true);Place(_cost.rectTransform,1305,768,314,22);Font(_cost,12,SkillsInk,true);
             Button(_upgrade,1305,794.296875f,152,48,19);Button(_upgradeTen,1467,794.296875f,152,48,19);CharacterAttributeVisuals.Skin(_upgradeTen.Plate,"button_secondary");_upgradeTen.Label.color=SkillsInk;
             if(_seasonFreeBadge!=null)Place(_seasonFreeBadge,1372,796,180,44);

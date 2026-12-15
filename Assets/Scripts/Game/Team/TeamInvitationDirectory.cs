@@ -123,7 +123,7 @@ namespace MmorpgClient.Game.Team
             }
             if (RequiresReconnect) { Publish(RecoveryMessage); return; }
             _queued = IsLoading = true;
-            Publish(UiText.Get(UiTextIds.GAME_TEAM_0139) + SourceName(source) + UiText.Get(UiTextIds.GAME_TEAM_0140));
+            Publish(UiText.Format(UiTextIds.GAME_TEAM_0139, SourceName(source)));
             Drain();
         }
 
@@ -156,7 +156,7 @@ namespace MmorpgClient.Game.Team
             }
             catch
             {
-                _candidates.Clear(); Publish(UiText.Get(UiTextIds.GAME_TEAM_0144) + SourceName(Source) + UiText.Get(UiTextIds.GAME_TEAM_0145));
+                _candidates.Clear(); Publish(UiText.Format(UiTextIds.GAME_TEAM_0144, SourceName(Source)));
             }
         }
 

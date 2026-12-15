@@ -133,5 +133,28 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
             Assert.That(tianyong2x, Is.InRange(1.35f, 1.50f));
             Assert.That(clampedMax, Is.EqualTo(1.55f));
         }
+
+        [Test]
+        public void ResolveSkeletalFacingEast_FollowsHorizontalTravelAndHoldsPureNorthSouth()
+        {
+            Assert.That(QdaoBoySpriteAnimator.ResolveSkeletalFacingEast(90f, false), Is.True, "East");
+            Assert.That(QdaoBoySpriteAnimator.ResolveSkeletalFacingEast(45f, false), Is.True, "NE");
+            Assert.That(QdaoBoySpriteAnimator.ResolveSkeletalFacingEast(135f, false), Is.True, "SE");
+            Assert.That(QdaoBoySpriteAnimator.ResolveSkeletalFacingEast(270f, true), Is.False, "West");
+            Assert.That(QdaoBoySpriteAnimator.ResolveSkeletalFacingEast(315f, true), Is.False, "NW");
+            Assert.That(QdaoBoySpriteAnimator.ResolveSkeletalFacingEast(225f, true), Is.False, "SW");
+
+            // Steep diagonals (e.g. 20 deg off North/South) still flip to match actual horizontal drift.
+            Assert.That(QdaoBoySpriteAnimator.ResolveSkeletalFacingEast(340f, true), Is.False, "Steep NNW");
+            Assert.That(QdaoBoySpriteAnimator.ResolveSkeletalFacingEast(20f, false), Is.True, "Steep NNE");
+            Assert.That(QdaoBoySpriteAnimator.ResolveSkeletalFacingEast(200f, true), Is.False, "Steep SSW");
+            Assert.That(QdaoBoySpriteAnimator.ResolveSkeletalFacingEast(160f, false), Is.True, "Steep SSE");
+
+            // Pure North / South hold current facing without flickering.
+            Assert.That(QdaoBoySpriteAnimator.ResolveSkeletalFacingEast(0f, true), Is.True, "North keeps East");
+            Assert.That(QdaoBoySpriteAnimator.ResolveSkeletalFacingEast(0f, false), Is.False, "North keeps West");
+            Assert.That(QdaoBoySpriteAnimator.ResolveSkeletalFacingEast(180f, true), Is.True, "South keeps East");
+            Assert.That(QdaoBoySpriteAnimator.ResolveSkeletalFacingEast(180f, false), Is.False, "South keeps West");
+        }
     }
 }

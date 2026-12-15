@@ -36,6 +36,11 @@ namespace MmorpgClient.World.Occlusion
         /// <summary>Reserved toggle: true draws translucent silhouette behind this occluder.</summary>
         public bool showSilhouette = true;
         /// <summary>
+        /// When true, this polygon covers a structure baked only on the flat base plate that is replaced
+        /// by a separate alpha-tested transparent prop in layered/Plan2 views.
+        /// </summary>
+        public bool bakedPlateOnly;
+        /// <summary>
         /// Optional two-point ground-contact baseline in source-image pixels (supports diagonal walls/eaves).
         /// When omitted, defaults to a horizontal baseline at the polygon's southmost Y edge.
         /// </summary>

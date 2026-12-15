@@ -150,7 +150,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             _appearanceButtons.Add(FidelityButton(_travelPanel,UiText.Get(UiTextIds.UI_GAMEPLAY_0293),752,458,94,46,()=>SelectAppearance("mid-autumn"),25));
             _zoneButton=FidelityButton(_travelPanel,UiText.Get(UiTextIds.UI_GAMEPLAY_0294),854,458,150,46,CycleZone,25);_zoneButton.name="TravelZoneCycle";
             _zoneLabel=_zoneButton.GetComponentInChildren<TMP_Text>();_zoneLabel.overflowMode=TextOverflowModes.Ellipsis;_zoneButton.gameObject.SetActive(false);
-            _autoWalk = FidelityButton(_travelPanel, "寻路前往", 978, 456, 134, 50, () =>
+            _autoWalk = FidelityButton(_travelPanel, UiText.Get(UiTextIds.UI_GAMEPLAY_1234), 978, 456, 134, 50, () =>
             {
                 if (_selected == null || !_selected.Available || !_selected.OnlineAvailable || _busy) return;
                 if (_selected.SceneConfigId == _currentScene) return;
@@ -289,9 +289,9 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             _status.text = status ?? "";
             var current = FindDestination(_destinations, currentScene);
             string currentName = current != null
-                ? WorldPortalCatalog.ResolveFriendlyName(currentScene, ResolveWorldMapName(currentScene))
+                ? ResolveWorldMapName(currentScene)
                 : UiText.Get(UiTextIds.UI_GAMEPLAY_0296);
-            _current.text = "当前位置：" + currentName;
+            _current.text = UiText.Format(UiTextIds.UI_GAMEPLAY_1235, currentName);
             if(busy || !string.IsNullOrEmpty(status))_travelPanel.gameObject.SetActive(true);
             Refresh();
         }
@@ -385,8 +385,8 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                     : UiText.Get(UiTextIds.UI_GAMEPLAY_0303);
             _appearanceHint.text = string.IsNullOrEmpty(overviewHint) ? baseHint : overviewHint;
             _travelLabel.text = _busy ? UiText.Get(UiTextIds.GAME_GAMECLIENT_0052)
-                : crossZone ? UiText.Get(UiTextIds.UI_GAMEPLAY_0295) + zone.Name + " · " + selectedName
-                : sameScene ? (_selected.HasFestival ? UiText.Get(UiTextIds.UI_GAMEPLAY_0304) : UiText.Get(UiTextIds.UI_GAMEPLAY_0305)) : UiText.Get(UiTextIds.UI_GAMEPLAY_0295) + selectedName;
+                : crossZone ? UiText.Format(UiTextIds.UI_GAMEPLAY_1251, zone.Name + " · " + selectedName)
+                : sameScene ? (_selected.HasFestival ? UiText.Get(UiTextIds.UI_GAMEPLAY_0304) : UiText.Get(UiTextIds.UI_GAMEPLAY_0305)) : UiText.Format(UiTextIds.UI_GAMEPLAY_1251, selectedName);
             _travel.interactable = !_busy && _selected.Available && _selected.OnlineAvailable &&
                 (crossZone || !sameScene || !string.IsNullOrEmpty(_selected.TexturePath(_currentAppearance)) && _appearance != _currentAppearance);
             if (_autoWalk != null)
@@ -401,7 +401,15 @@ namespace MmorpgClient.UI.Ugui.Gameplay
         {
             var button=QdaoRefreshArt.Button(value,parent,x,y,w,h,"tab_normal",out var image);
             button.navigation=new Navigation{mode=Navigation.Mode.Automatic};button.onClick.AddListener(()=>click?.Invoke());
-            Text(button.transform,value,12,0,w-24,h,size,Ink,alignment:TextAlignmentOptions.Center);return button;
+            ShrinkToFit(Text(button.transform,value,12,0,w-24,h,size,Ink,alignment:TextAlignmentOptions.Center));return button;
+        }
+
+        /// <summary>牌匾和按钮按汉字定宽；英文地名放不下时缩字而不是截断，否则「轩辕坟一、二、三层」截完都一样。</summary>
+        private static void ShrinkToFit(TMP_Text label)
+        {
+            label.fontSizeMax = label.fontSize;
+            label.fontSizeMin = 12f;
+            label.enableAutoSizing = true;
         }
 
         private static void SetTab(Button button,bool selected)

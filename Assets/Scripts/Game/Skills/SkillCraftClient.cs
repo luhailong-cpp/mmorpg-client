@@ -1095,9 +1095,9 @@ namespace MmorpgClient.Game.Skills
 
         private bool ReadWantedList(string what, RpcStatus status, TradePb.ListWantedSkillBookOrdersResponse response)
         {
-            if (!status.IsOk) { Fail($"{what}：" + DescribeFailure(status)); return false; }
+            if (!status.IsOk) { Fail(UiText.Format(UiTextIds.COMMON_LABEL_VALUE_FMT, what, DescribeFailure(status))); return false; }
             if (response == null) { Fail(UiText.Format(UiTextIds.GAME_SKILLS_0184,what)); return false; }
-            if (HasTip(response.ErrorMessage)) { Fail($"{what}：" + DescribeWantedTip(response.ErrorMessage.Id)); return false; }
+            if (HasTip(response.ErrorMessage)) { Fail(UiText.Format(UiTextIds.COMMON_LABEL_VALUE_FMT, what, DescribeWantedTip(response.ErrorMessage.Id))); return false; }
             return true;
         }
 

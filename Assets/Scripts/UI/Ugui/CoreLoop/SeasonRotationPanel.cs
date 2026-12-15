@@ -257,7 +257,12 @@ namespace MmorpgClient.UI.Ugui.CoreLoop
                 CoreGameplayLoopModels.SkillCloneTeamSplitDungeonId,
                 CoreGameplayLoopModels.SkillCloneSingleDungeonId,
             };
-            string[] modeNames = { "镜像百法", "暗弈共池", "万法归一" };
+            string[] modeNames =
+            {
+                BattleSkillBanModels.SkillCloneRuleTitle(global::SkillCloneRuleKind.SkillCloneGlobalSet),
+                BattleSkillBanModels.SkillCloneRuleTitle(global::SkillCloneRuleKind.SkillCloneTeamSplit),
+                BattleSkillBanModels.SkillCloneRuleTitle(global::SkillCloneRuleKind.SkillCloneSingleSkill),
+            };
             for (int i = 0; i < dungeons.Length; ++i)
             {
                 uint did = dungeons[i];
@@ -274,7 +279,7 @@ namespace MmorpgClient.UI.Ugui.CoreLoop
                     $"{sz}V{sz}", () => { _skillCloneSideSize = sz; Refresh(); }, interactable, sel, 19);
             }
             CoreLoopUiArt.Button("EnterSkillClone", transform, 1786, 884, 452, 66,
-                $"匹配万法同源({_skillCloneSideSize}V{_skillCloneSideSize})",
+                UiText.Format(UiTextIds.UI_CORELOOP_0383, _skillCloneSideSize),
                 () => _core.EnterSkillClone(_skillCloneDungeonId, _skillCloneSideSize),
                 interactable, true, 23, "btn_primary_gold");
         }

@@ -386,7 +386,7 @@ namespace MmorpgClient.Game.Season
                 _ => value > 0 ? UiText.Format(UiTextIds.GAME_SEASON_0123,value) : UiText.Get(UiTextIds.GAME_SEASON_0124),
             };
 
-        /// <summary>按权威周词缀编号返回战斗 HUD 简洁名称（0 = 无）。</summary>
+        /// <summary>按权威周词缀编号返回名称（0 = 无）。服务端只发编号，战斗 HUD、赛季面板、排位大厅共用这一份。</summary>
         public static string DescribeWeeklyAffixShort(uint affixId) => affixId switch
         {
             1u => UiText.Get(UiTextIds.GAME_SEASON_0125),
@@ -396,7 +396,7 @@ namespace MmorpgClient.Game.Season
             _ => string.Empty,
         };
 
-        /// <summary>按权威周词缀编号返回全员对称效果简述（供战斗 HUD 与排位摘要使用）。</summary>
+        /// <summary>按权威周词缀编号返回全员对称效果简述（战斗 HUD 与赛季面板共用）。</summary>
         public static string DescribeWeeklyAffixDetail(uint affixId) => affixId switch
         {
             1u => UiText.Get(UiTextIds.GAME_SEASON_0129),

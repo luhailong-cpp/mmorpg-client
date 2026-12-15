@@ -1,0 +1,222 @@
+{
+  "schema": "qdao-ui-1to1-layout-v1",
+  "masterWidth": 1536,
+  "masterHeight": 1024,
+  "masterApprovedFiles": [
+    "designs/season-ui-v1/screens/01-season-seal-main-transparent.png"
+  ],
+  "masterSha256": "ed7eda5f5e38e5e278ff0cb02cef8e4e873a24dda3cebe73815badd8c9234f1b",
+  "derivationMethod": "lossless_programmatic_connected_component_inpaint_plus_static_pixel_lock",
+  "aiModelUsed": "none (pure lossless derivation from approved master, zero AI redraw)",
+  "staticLockDiffMax": {
+    "outerTopFrameAndTaiji": 0,
+    "outerBottomFrameAndLotuses": 0,
+    "outerLeftFrameAndTassel": 0,
+    "outerRightFrameAndTassel": 0,
+    "leftSealEmblemAndScroll": 0,
+    "bottomCrystalIcon": 0,
+    "bottomBookIcon": 0
+  },
+  "rects": {
+    "titleMain": [
+      524,
+      48,
+      488,
+      68
+    ],
+    "timePill": [
+      1196,
+      90,
+      166,
+      44
+    ],
+    "closeHit": [
+      1394,
+      44,
+      92,
+      92
+    ],
+    "subTabsBar": [
+      112,
+      94,
+      308,
+      40
+    ],
+    "progressFraction": [
+      304,
+      156,
+      200,
+      48
+    ],
+    "progressTrack": [
+      297,
+      215,
+      208,
+      16
+    ],
+    "progressBreakdown": [
+      290,
+      240,
+      224,
+      32
+    ],
+    "hpTag": [
+      634,
+      158,
+      114,
+      36
+    ],
+    "hpVal": [
+      758,
+      158,
+      238,
+      36
+    ],
+    "defTag": [
+      1068,
+      158,
+      116,
+      36
+    ],
+    "defVal": [
+      1192,
+      158,
+      220,
+      36
+    ],
+    "noSpeedNote": [
+      824,
+      200,
+      294,
+      32
+    ],
+    "sourceRuleLine": [
+      580,
+      240,
+      814,
+      36
+    ],
+    "sealRow0": [
+      96,
+      296,
+      1330,
+      116
+    ],
+    "sealRow1": [
+      96,
+      414,
+      1330,
+      106
+    ],
+    "sealRow2": [
+      96,
+      522,
+      1330,
+      106
+    ],
+    "sealRow3": [
+      96,
+      630,
+      1330,
+      106
+    ],
+    "dividerHint": [
+      626,
+      760,
+      274,
+      42
+    ],
+    "currencyBalance": [
+      236,
+      830,
+      280,
+      52
+    ],
+    "btnCatchupOne": [
+      570,
+      814,
+      376,
+      84
+    ],
+    "btnCatchupFull": [
+      972,
+      814,
+      410,
+      84
+    ],
+    "freeSkillsTag": [
+      256,
+      920,
+      402,
+      42
+    ],
+    "freeSkillsSummary": [
+      696,
+      920,
+      592,
+      42
+    ],
+    "freeSkillsToggleHit": [
+      1292,
+      916,
+      60,
+      52
+    ]
+  },
+  "assets": {
+    "season_seal_shell_empty": {
+      "file": "season_seal_shell_empty.png",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "303278d5e45c8a3623c5a2fafe1eb54176cea3ba5e37d3a57b0061255044160b"
+    },
+    "seal_row_selected": {
+      "file": "seal_row_selected.png",
+      "width": 1330,
+      "height": 116,
+      "sha256": "2d936a1f3d2b08908cf29712c8e87156e6a7a0b49260963c97543cbf43525dbb"
+    },
+    "seal_row_normal": {
+      "file": "seal_row_normal.png",
+      "width": 1330,
+      "height": 106,
+      "sha256": "5c9179b5251c4fe35eafbd6747631db65588c169b2280bb93a7df0e44e316290"
+    },
+    "seal_icon_0": {
+      "file": "seal_icon_0.png",
+      "width": 116,
+      "height": 116,
+      "sha256": "d9ae5870588e9dd605e2bb1711d143cd6e82d61a505194294c3a07a1b6cfa0fe"
+    },
+    "seal_icon_1": {
+      "file": "seal_icon_1.png",
+      "width": 116,
+      "height": 116,
+      "sha256": "cf3938fdc692564ecfc14b178347f4ca7b64c70cdf4fedc76768d6b8e16c40c8"
+    },
+    "seal_icon_2": {
+      "file": "seal_icon_2.png",
+      "width": 116,
+      "height": 116,
+      "sha256": "7ca5210c04118386b4ef5eac446a007b11aacf8e5b4e8a60407cf5bc1e6a8f87"
+    },
+    "seal_icon_3": {
+      "file": "seal_icon_3.png",
+      "width": 116,
+      "height": 116,
+      "sha256": "1a0bf1ecf78a1755b5116f7c1a446113e84991924ac3f1f38a3e0b74cfdf1b1f"
+    },
+    "btn_catchup_one": {
+      "file": "btn_catchup_one.png",
+      "width": 376,
+      "height": 84,
+      "sha256": "f132eb729a3a120300f6fe6a774bca33df11c1971ad2f1ff28860a085e551275"
+    },
+    "btn_catchup_full": {
+      "file": "btn_catchup_full.png",
+      "width": 410,
+      "height": 84,
+      "sha256": "673ff9d302eea16c2e29e38ce739517d7cd7dfb34755935e1e7179d1ff069885"
+    }
+  }
+}

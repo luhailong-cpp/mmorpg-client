@@ -2101,7 +2101,12 @@ namespace MmorpgClient.UI.Ugui.Battle
             var name = definition?.name ?? UiText.Format(UiTextIds.GAME_BATTLE_0169,skillTableId);
             EnterTargetMode(self ? UiText.Format(UiTextIds.UI_BATTLE_0252,name) : UiText.Format(UiTextIds.UI_BATTLE_0253,name));
             // 自身技能只预选本人，复用现有确认按钮；选择技能本身不发送行动。
-            if (self) OnUnitClicked(_actingId);
+            // 不走 OnUnitClicked：战术标记已点选时，那里会把这次当成给自己发标记。
+            if (self)
+            {
+                _selectedTargetId = _actingId;
+                RefreshTargetSelection();
+            }
         }
 
         private void OnItemPicked()
@@ -2371,8 +2376,11 @@ namespace MmorpgClient.UI.Ugui.Battle
             if (view == null || _pending == PendingKind.None) return false;
             if (_pending == PendingKind.RecallPet) return CanRecallPet(FindActor(view.ActorId));
             if (_pending == PendingKind.Capture) return CanCapture(FindActor(view.ActorId));
-            if (IsSelectingMirrorCopy && view.LastState?.IsBoss == true) return false;
             // 这里只过滤可见目标；最终施放资格和战斗规则仍由业务与服务端校验。
+            if (_pending == PendingKind.Skill && !BattleTargetPresentation.AllowsConfiguredTarget(
+                    SkillTableManager.Instance.FindById(_pendingSkillId), BuffTableManager.Instance.FindById,
+                    _actingId, view.LastState))
+                return false;
             var targetTeam = _pending == PendingKind.Attack || IsSelectingMirrorCopy ? "enemy" :
                 _pending == PendingKind.Skill ? Skills.SkillUiRoot.FindPresentation(_pendingSkillId)?.targetTeam : null;
             bool allowDead = _pending == PendingKind.Skill &&
@@ -2393,9 +2401,10 @@ namespace MmorpgClient.UI.Ugui.Battle
                 _selectedTargetId = 0;
             // 临时断线只收起高亮与确认，保留本回合的选择，连接恢复后可以继续确认。
             bool ready = IsChannelReady();
-            var pendingDef = _pending == PendingKind.Skill ? Skills.SkillUiRoot.FindPresentation(_pendingSkillId) : null;
             bool splashFocus = _pending == PendingKind.Skill && ready &&
-                CoreGameplayLoopModels.IsSplashFocusApplicable(_state, pendingDef?.maxTargets ?? 0u);
+                CoreGameplayLoopModels.IsSplashFocusApplicable(_state, BattleTargetPresentation.DirectDamageTargetCount(
+                    SkillTableManager.Instance.FindById(_pendingSkillId), BuffTableManager.Instance.FindById,
+                    FindMyActor()?.ActorType == eBattleActorType.BattleActorTypePet));
             foreach (var view in _views)
             {
                 bool targetable = IsTargetable(view);
@@ -2935,7 +2944,7 @@ namespace MmorpgClient.UI.Ugui.Battle
             }
             var names = new List<string>();
             foreach (var actorId in _state.PendingActorIds) names.Add(ResolveName(actorId));
-            _pendingText.text = UiText.Format(UiTextIds.UI_BATTLE_0317,string.Join("、", names));
+            _pendingText.text = UiText.Format(UiTextIds.UI_BATTLE_0317,string.Join(UiText.Get(UiTextIds.COMMON_LIST_SEPARATOR), names));
         }
 
         private void RefreshActionBar()
@@ -3158,7 +3167,7 @@ namespace MmorpgClient.UI.Ugui.Battle
                 if (_spectatorPrepText != null)
                 {
                     _spectatorPrepText.text = hasSkillClone
-                        ? "双方正在暗投技能克隆池…"
+                        ? UiText.Get(UiTextIds.UI_BATTLE_0530)
                         : ((prepActive && _prepState.SkillBanSlotsPerTeam > 0u) ? UiText.Get(UiTextIds.UI_BATTLE_0329) : UiText.Get(UiTextIds.UI_BATTLE_0218));
                 }
             }
@@ -3408,7 +3417,7 @@ namespace MmorpgClient.UI.Ugui.Battle
             {
                 bool hasLoadoutChoices = _prepState.SelfAvailableSeals.Count > 0 || _prepState.SelfAvailablePets.Count > 0;
                 _prepTitleText.text = hasSkillClone
-                    ? $"{BattleSkillBanModels.SkillCloneRuleTitle(_prepState.SkillCloneRule)} · 战前技能投票"
+                    ? UiText.Format(UiTextIds.UI_BATTLE_0531, BattleSkillBanModels.SkillCloneRuleTitle(_prepState.SkillCloneRule))
                     : hasSkillBan
                         ? (hasLoadoutChoices ? UiText.Get(UiTextIds.UI_BATTLE_0338) : UiText.Get(UiTextIds.UI_BATTLE_0339))
                         : UiText.Get(UiTextIds.UI_BATTLE_0193);
@@ -3736,7 +3745,7 @@ namespace MmorpgClient.UI.Ugui.Battle
                 slot.SkillIcon.gameObject.SetActive(filled);
                 if (filled) slot.SkillIcon.sprite = LoadSkillIconForBan(sid);
                 slot.Stamp.gameObject.SetActive(false);
-                slot.NameText.text = filled ? BattleSkillBanModels.ResolveSkillName(sid) : $"待选#{i + 1}";
+                slot.NameText.text = filled ? BattleSkillBanModels.ResolveSkillName(sid) : UiText.Format(UiTextIds.UI_BATTLE_0532, i + 1);
             }
 
             if (_prepProtectSlotRoot != null && _prepProtectSlot != null)
@@ -3752,17 +3761,17 @@ namespace MmorpgClient.UI.Ugui.Battle
                     _prepProtectSlot.SkillIcon.gameObject.SetActive(filled4);
                     if (filled4) _prepProtectSlot.SkillIcon.sprite = LoadSkillIconForBan(sid4);
                     _prepProtectSlot.Stamp.gameObject.SetActive(false);
-                    _prepProtectSlot.NameText.text = filled4 ? BattleSkillBanModels.ResolveSkillName(sid4) : "待选#4";
+                    _prepProtectSlot.NameText.text = filled4 ? BattleSkillBanModels.ResolveSkillName(sid4) : UiText.Format(UiTextIds.UI_BATTLE_0532, 4);
                 }
             }
 
             int selfCount = selfState?.NominatedCloneSkillIds.Count ?? 0;
             if (_prepBanCountText != null)
             {
-                string teamLabel = _prepState.SkillCloneRule == SkillCloneRuleKind.SkillCloneTeamSplit ? "本队" : "暂定";
+                bool teamSplit = _prepState.SkillCloneRule == SkillCloneRuleKind.SkillCloneTeamSplit;
                 _prepBanCountText.text = locked
-                    ? $"已锁定 · {teamLabel}预览 {previewIds.Count}/{maxSlots} 招（等待全员锁定或倒计时结束）"
-                    : $"已投 {selfCount}/{maxSlots} 招 · {teamLabel}预览 {previewIds.Count}/{maxSlots} 招（点击技能投票）";
+                    ? UiText.Format(teamSplit ? UiTextIds.UI_BATTLE_0533 : UiTextIds.UI_BATTLE_0534, previewIds.Count, maxSlots)
+                    : UiText.Format(teamSplit ? UiTextIds.UI_BATTLE_0535 : UiTextIds.UI_BATTLE_0536, selfCount, maxSlots, previewIds.Count, maxSlots);
             }
             if (_prepBanModeButton != null)
                 _prepBanModeButton.SetVisible(false);
@@ -3868,7 +3877,7 @@ namespace MmorpgClient.UI.Ugui.Battle
             }
             if (!BattleSkillBanModels.ToggleCloneNomination(nextClones, skillId, _prepState.CloneVoteSlotsPerPlayer))
             {
-                SetHint($"本模式每人最多投票 {_prepState.CloneVoteSlotsPerPlayer} 个技能，可先取消已选再改投");
+                SetHint(UiText.Format(UiTextIds.UI_BATTLE_0537, _prepState.CloneVoteSlotsPerPlayer));
                 return;
             }
             SendPrepCloneUpdate(nextClones);
@@ -3967,7 +3976,7 @@ namespace MmorpgClient.UI.Ugui.Battle
 
             if (hasClone)
             {
-                if (_banStripCenterText != null) _banStripCenterText.text = "万法同源";
+                if (_banStripCenterText != null) _banStripCenterText.text = UiText.Get(UiTextIds.GAME_BATTLE_0238);
                 var leftIds = new List<uint>(3);
                 var rightIds = new List<uint>(3);
                 if (state.SkillCloneRule == SkillCloneRuleKind.SkillCloneTeamSplit)
@@ -4054,14 +4063,14 @@ namespace MmorpgClient.UI.Ugui.Battle
             {
                 string title = BattleSkillBanModels.SkillCloneRuleTitle(state.SkillCloneRule);
                 if (_banRevealTitleText != null)
-                    _banRevealTitleText.text = $"{title} · 全场同源技能揭晓";
+                    _banRevealTitleText.text = UiText.Format(UiTextIds.UI_BATTLE_0538, title);
                 if (_banRevealCenterText != null)
                 {
                     _banRevealCenterText.text = state.SkillCloneRule == SkillCloneRuleKind.SkillCloneSingleSkill
-                        ? "急律生效\n冷≤1·蓝减半"
+                        ? UiText.Get(UiTextIds.UI_BATTLE_0539)
                         : state.SkillCloneRule == SkillCloneRuleKind.SkillCloneTeamSplit
-                            ? $"双边合池\n共 {state.ClonedSkillIds.Count} 招"
-                            : $"全局同源\n共 {state.ClonedSkillIds.Count} 招";
+                            ? UiText.Format(UiTextIds.UI_BATTLE_0540, state.ClonedSkillIds.Count)
+                            : UiText.Format(UiTextIds.UI_BATTLE_0541, state.ClonedSkillIds.Count);
                 }
                 var leftClones = new List<uint>(4);
                 var rightClones = new List<uint>(4);
@@ -4985,6 +4994,43 @@ namespace MmorpgClient.UI.Ugui.Battle
     /// <summary>技能元数据对应的目标显示范围，不计算伤害、消耗或施放资格。</summary>
     public static class BattleTargetPresentation
     {
+        // BuffTable.BattleOp 的取值，与服务端 BattleEffectOp 一致。
+        private const uint BattleOpDamage = 1u;
+        private const uint BattleOpRetreatPet = 17u;
+        private const uint BattleOpCopyTargetSkill = 26u;
+        private const uint BattleOpPrepareCast = 27u;
+
+        /// <summary>
+        /// 配置技能在阵营、生死之外的目标限制，与服务端 ConfiguredTargetAllowed 读同一份配表、用同一组规则：
+        /// 舍身类不能对自己放，退敌只认宝宝，复制不认首领。只决定点得到谁，能否出手仍由服务端校验。
+        /// </summary>
+        public static bool AllowsConfiguredTarget(SkillTable skill, System.Func<uint, BuffTable> findBuff,
+            ulong actingId, BattleActorState target)
+        {
+            if (skill == null || skill.BattleModel != 1u || target == null) return true;
+            if (skill.HealthCostMode == 2u && target.ActorId == actingId) return false;
+            foreach (uint effectId in skill.Effect)
+            {
+                uint battleOp = findBuff(effectId)?.BattleOp ?? 0u;
+                if (battleOp == BattleOpRetreatPet && target.ActorType != eBattleActorType.BattleActorTypePet) return false;
+                if (battleOp == BattleOpCopyTargetSkill && target.IsBoss) return false;
+            }
+            return true;
+        }
+
+        /// <summary>
+        /// 直接伤害技能一次最多打几个目标，宝宝看 pet_max_targets（与服务端 isMultiTargetSkill 同口径）。
+        /// 配置技能没有直伤（含蓄力后直伤）时返回 0：首领试炼的「聚火 / 溅射」折减只作用于直伤。
+        /// </summary>
+        public static uint DirectDamageTargetCount(SkillTable skill, System.Func<uint, BuffTable> findBuff, bool casterIsPet)
+        {
+            if (skill == null) return 0u;
+            bool dealsDirectDamage = skill.BattleModel != 1u;
+            foreach (uint effectId in skill.Effect)
+                dealsDirectDamage |= findBuff(effectId)?.BattleOp is BattleOpDamage or BattleOpPrepareCast;
+            return !dealsDirectDamage ? 0u : casterIsPet ? skill.PetMaxTargets : skill.MaxTargets;
+        }
+
         public static bool AllowsTarget(string targetTeam, ulong actingId, uint actingTeam,
             ulong targetId, uint targetTeamIndex, bool isDead, bool fled, bool allowDeadTarget = false)
         {

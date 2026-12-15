@@ -466,7 +466,7 @@ namespace MmorpgClient.UI.Ugui.Battle
             if (_coreGuardLabel != null) _coreGuardLabel.rectTransform.anchoredPosition =
                 new Vector2(_coreGuardLabel.rectTransform.anchoredPosition.x, -(hpY - 44f)); // 盾标正上方,避开条右侧徽标
             if (_targetFocusPlate != null) _targetFocusPlate.rectTransform.anchoredPosition =
-                new Vector2(_targetFocusPlate.rectTransform.anchoredPosition.x, -(hpY - 58f));
+                new Vector2(_targetFocusPlate.rectTransform.anchoredPosition.x, -(hpY - 66f)); // 夹在战术标记与预告短字之间,不压字
             if (_tacticalPingPlate != null) _tacticalPingPlate.rectTransform.anchoredPosition =
                 new Vector2(_tacticalPingPlate.rectTransform.anchoredPosition.x, -(hpY - 92f));
         }

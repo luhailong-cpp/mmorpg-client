@@ -640,7 +640,9 @@ namespace MmorpgClient.World.CurrentMaps
                         1f);
                 }
 
-                float shadowY = Mathf.Max(feet.y + OcclusionDepthMapper.ShadowDepthOffset, -0.010f);
+                float shadowY = MapOcclusionRenderer.TryResolveTopDownDepthY(feet, worldCamera, out float depthY)
+                    ? depthY + OcclusionDepthMapper.ShadowDepthOffset
+                    : Mathf.Max(feet.y + OcclusionDepthMapper.ShadowDepthOffset, -0.010f);
                 item.ShadowTransform.SetPositionAndRotation(new Vector3(shadowX, shadowY, shadowZ), rot);
                 item.ShadowRenderer.sortingOrder = minOrder - 2;
             }

@@ -83,6 +83,7 @@ namespace MmorpgClient.UI.Ugui.TravelPass
             _root.gameObject.AddComponent<GameplayInputBlocker>();
 
             _frame = QdaoUguiFactory.CreateCenteredRect("TravelPassFrame", _root, FrameWidth, FrameHeight);
+            QdaoMaster1to1.AttachSafeFit(_frame, 2228f, 1044f);
             var shell = QdaoWindowShellV3.MountCenteredOnFrame(
                 _frame, FrameWidth, FrameHeight, QdaoWindowShellKind.ShopTreasure, 1044f,
                 UiText.Get(UiTextIds.UI_TRAVELPASS_0001), Hide,

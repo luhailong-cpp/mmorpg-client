@@ -1700,8 +1700,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
         {
             var entry = FindEntry(info, rawId);
             if (entry != null && !string.IsNullOrEmpty(entry.Name)) return entry.Name;
-            var def = QdaoCharacterCatalog.Find(rawId);
-            return def != null ? def.Name : rawId ?? "";
+            return QdaoCharacterCatalog.ResolvePlayerFacingName(rawId) ?? rawId ?? "";
         }
 
         private static string LookupTableDescription(uint configId)

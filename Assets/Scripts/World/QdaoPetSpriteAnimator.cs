@@ -21,6 +21,7 @@ namespace MmorpgClient.World
         private Qdao2DSkeletalActorController _skeletalRig;
         private SortingGroup _skeletalSortingGroup;
         private SpriteRenderer[] _skeletalPartRenderers;
+        private Material[] _skeletalDefaultMaterials;
         private string _skeletalRigId;
         private string _id, _action, _direction = "E";
         private float _elapsed;
@@ -59,6 +60,7 @@ namespace MmorpgClient.World
             _skeletalRigId = id;
             _skeletalSortingGroup = inst.GetComponent<SortingGroup>();
             _skeletalPartRenderers = inst.GetComponentsInChildren<SpriteRenderer>(true);
+            _skeletalDefaultMaterials = new Material[_skeletalPartRenderers.Length];
             if (_renderer != null) _renderer.enabled = false;
             return true;
         }
@@ -73,6 +75,7 @@ namespace MmorpgClient.World
             _skeletalRig = null;
             _skeletalSortingGroup = null;
             _skeletalPartRenderers = null;
+            _skeletalDefaultMaterials = null;
             _skeletalRigId = null;
             if (_renderer != null) _renderer.enabled = true;
         }
@@ -138,10 +141,13 @@ namespace MmorpgClient.World
                     float nextAlpha = _translucency.Step(insideFade, fadeTarget, fadeDuration, Time.unscaledDeltaTime);
                     if (_skeletalPartRenderers != null)
                     {
+                        if (_skeletalDefaultMaterials == null || _skeletalDefaultMaterials.Length != _skeletalPartRenderers.Length)
+                            _skeletalDefaultMaterials = new Material[_skeletalPartRenderers.Length];
                         for (int i = 0; i < _skeletalPartRenderers.Length; i++)
                         {
                             var sr = _skeletalPartRenderers[i];
                             if (sr == null) continue;
+                            MapOcclusionRenderer.SyncSpriteMaterial(sr, camera, ref _skeletalDefaultMaterials[i]);
                             var tint = sr.color;
                             if (Mathf.Abs(tint.a - nextAlpha) > 1e-4f)
                             {

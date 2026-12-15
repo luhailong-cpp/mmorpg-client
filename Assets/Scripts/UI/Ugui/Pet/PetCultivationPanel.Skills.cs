@@ -49,7 +49,7 @@ namespace MmorpgClient.UI.Ugui.Pet
                 Label("PetSkillName" + entry.Id, parent, 78f, 6f, listW - 92f, 34f, entry.Definition.name, 26f,
                     isSelected ? Green : RichInk, role: QdaoUiTypographyRole.Heading);
                 Label("PetSkillSummary" + entry.Id, parent, 78f, 40f, listW - 92f, 26f,
-                    entry.Definition.KindLabel + " · " + (entry.Rank > 0 ? entry.Rank + UiText.Get(UiTextIds.GAME_PLAYERFEATURES_0008) : UiText.Get(UiTextIds.UI_ATTRIBUTE_0091)), 19f,
+                    entry.Definition.KindLabel + " · " + (entry.Rank > 0 ? UiText.Format(UiTextIds.UI_ATTRIBUTE_0051, entry.Rank) : UiText.Get(UiTextIds.UI_ATTRIBUTE_0091)), 19f,
                     isSelected ? SelectedInk : Muted);
                 GuildUiArt.Line(parent, "PetSkillRule" + entry.Id, 4f, 70f, listW - 8f);
             }
@@ -74,7 +74,7 @@ namespace MmorpgClient.UI.Ugui.Pet
             CreateCircularMedallion(_body, "PetSelectedSkillIcon", x + 22f, topY + 18f, 88f,
                 CharacterPetArt.Skill(entry.Id, 128) ?? CharacterPetArt.Get("round_badge_taiji"));
             Label("PetSelectedSkillName", _body, x + 124f, topY + 20f, width - 146f, 46f, definition.name, 33f, Green, role: QdaoUiTypographyRole.Heading);
-            Label("PetSelectedSkillKind", _body, x + 124f, topY + 68f, width - 146f, 32f, definition.KindLabel + UiText.Get(UiTextIds.GAME_SKILLS_0088), 21f, Muted);
+            Label("PetSelectedSkillKind", _body, x + 124f, topY + 68f, width - 146f, 32f, UiText.Format(UiTextIds.UI_PET_0263, definition.KindLabel), 21f, Muted);
             GuildUiArt.Line(_body, "PetSkillDetailHeaderRule", x + 22f, topY + 116f, width - 44f);
 
             float scrollY = topY + 126f;
@@ -93,7 +93,7 @@ namespace MmorpgClient.UI.Ugui.Pet
             description.rectTransform.sizeDelta = new Vector2(textWidth, descriptionHeight);
             float y = 40f + descriptionHeight + 10f;
             string targets = definition.TargetLabel == "—" || (!definition.IsPassive && definition.targetTeam != "self" && definition.maxTargets == 0) ? "—" :
-                definition.TargetLabel + (definition.IsPassive || definition.targetTeam == "self" ? "" : " " + definition.maxTargets + UiText.Get(UiTextIds.UI_ATTRIBUTE_0079));
+                definition.IsPassive || definition.targetTeam == "self" ? definition.TargetLabel : UiText.Format(UiTextIds.UI_ATTRIBUTE_0079, definition.TargetLabel, definition.maxTargets);
             Label("PetSkillTargets", content, 0f, y, textWidth, 34f, UiText.Get(UiTextIds.UI_PET_0166) + targets, 22f, Ink);
             y += 42f;
             string mana = definition.IsPassive ? UiText.Get(UiTextIds.UI_PET_0167) : UiText.Format(UiTextIds.UI_PET_0168,definition.manaPercent * 100);

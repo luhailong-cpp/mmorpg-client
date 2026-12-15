@@ -625,7 +625,7 @@ namespace MmorpgClient.Game.Ranked
             {
                 return DescribeTip(new TipInfoMessage { Id = tipId });
             }
-            return $"{prefix}：{err}";
+            return UiText.Format(UiTextIds.COMMON_LABEL_VALUE_FMT, prefix, err);
         }
     }
 }

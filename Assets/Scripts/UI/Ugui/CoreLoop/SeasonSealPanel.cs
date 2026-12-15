@@ -15,6 +15,10 @@ namespace MmorpgClient.UI.Ugui.CoreLoop
     /// </summary>
     public sealed class SeasonSealPanel : MonoBehaviour
     {
+        private const string MasterRoot = "UI/Ugui/SeasonV1/Master1to1";
+        private const float MasterW = 1536f;
+        private const float MasterH = 1024f;
+
         private CoreGameplayUiRoot _root;
         private GameClient _game;
         private int _activeTab; // 0=赛季印, 1=五行阵法, 2=试炼志, 3=十季荣誉墙
@@ -93,6 +97,12 @@ namespace MmorpgClient.UI.Ugui.CoreLoop
                     => UiText.Format(UiTextIds.UI_CORELOOP_0217,snapshot.SeasonName),
                 _ => UiText.Get(UiTextIds.UI_CORELOOP_0218),
             };
+            if (_activeTab == 0 && snapshot != null && snapshot.Available &&
+                TryRenderMaster1to1Tab0(season, snapshot, frameTitle))
+            {
+                return;
+            }
+            ConfigureSurfaceMode(masterMode: false);
             CoreLoopUiArt.Frame(transform, frameTitle, _root.CloseCurrent);
 
             CoreLoopUiArt.Button("SeasonTab", transform, 295f, 246f, 150f, 48f,
@@ -255,10 +265,8 @@ namespace MmorpgClient.UI.Ugui.CoreLoop
             CoreLoopUiArt.Card(transform, "WeeklyAffixCard", 295f, y, 760f, 56f);
             if (hasAffix)
             {
-                string title = UiText.Format(UiTextIds.UI_CORELOOP_0231,affix.WeekIndex,UiText.ResolveServerText(affix.Name));
-                string desc = !string.IsNullOrWhiteSpace(affix.Description)
-                    ? UiText.ResolveServerText(affix.Description)
-                    : SeasonModels.DescribeWeeklyAffixDetail(affix.AffixId);
+                string title = UiText.Format(UiTextIds.UI_CORELOOP_0231,affix.WeekIndex,SeasonModels.DescribeWeeklyAffixShort(affix.AffixId));
+                string desc = SeasonModels.DescribeWeeklyAffixDetail(affix.AffixId);
                 CoreLoopUiArt.Text("WeeklyAffixTitle", transform, 312f, y + 4f, 728f, 24f,
                     title, 19f, CoreLoopUiArt.DeepJade, true);
                 var descLbl = CoreLoopUiArt.Text("WeeklyAffixDesc", transform, 312f, y + 28f, 728f, 24f,
@@ -832,6 +840,340 @@ namespace MmorpgClient.UI.Ugui.CoreLoop
         {
             _root?.CloseCurrent();
             SkillUiRoot.Open();
+        }
+
+        private void ConfigureSurfaceMode(bool masterMode)
+        {
+            if (!(transform is RectTransform rt)) return;
+            var fit = GetComponent<QdaoMaster1to1Fit>();
+            if (masterMode)
+            {
+                if (fit != null) fit.enabled = false;
+                rt.anchorMin = Vector2.zero;
+                rt.anchorMax = Vector2.one;
+                rt.pivot = new Vector2(0.5f, 0.5f);
+                rt.offsetMin = Vector2.zero;
+                rt.offsetMax = Vector2.zero;
+                rt.localScale = UnityEngine.Vector3.one;
+            }
+            else
+            {
+                rt.anchorMin = rt.anchorMax = rt.pivot = new Vector2(0.5f, 0.5f);
+                rt.anchoredPosition = Vector2.zero;
+                rt.sizeDelta = new Vector2(2560f, 1080f);
+                var safeFit = QdaoMaster1to1.AttachSafeFit(rt, 2560f, 1080f);
+                if (safeFit != null) safeFit.enabled = true;
+            }
+        }
+
+        /// <summary>
+        /// 1:1 同源母图还原（01-season-seal-main-transparent.png 1536×1024 原像素装配，静态区 0 差，
+        /// 完整保留全部 4 页签切换、进度/追赶、4 选 1 赛季印、免费技能折叠展开与二次确认报价弹窗）。
+        /// </summary>
+        private bool TryRenderMaster1to1Tab0(SeasonClient season, global::SeasonStateSnapshot snapshot, string frameTitle)
+        {
+            ConfigureSurfaceMode(masterMode: true);
+            var frame = QdaoMaster1to1.MountMasterFrame(
+                transform, "SeasonSealMasterRoot", MasterRoot, "season_seal_shell_empty", MasterW, MasterH, out _);
+            if (frame == null) return false;
+
+            bool busy = season.ActionPending || season.RequiresReconnect;
+            bool maxed = snapshot.MaxPoints > 0u && snapshot.ProgressPoints >= snapshot.MaxPoints;
+
+            // 1. 顶部居中翡翠玉匾主标题 + 右上赛季常开/时间胶囊 + 右上关闭钮热区
+            QdaoMaster1to1.CreateStyledText(frame, "SeasonMasterTitle", frameTitle,
+                524f, 48f, 488f, 68f, 42f, QdaoUguiTheme.GuildTabCream, QdaoUiTypographyRole.Title,
+                TextAlignmentOptions.Center, autoSize: true, minFontSize: 22f);
+
+            string timeLabel = SeasonModels.FormatSeasonTimeLabel(snapshot.EndsAtMs, snapshot.ServerNowMs);
+            QdaoMaster1to1.CreateStyledText(frame, "SeasonTimePill", timeLabel,
+                1196f, 90f, 166f, 44f, 22f, CoreLoopUiArt.DeepJade, QdaoUiTypographyRole.Heading,
+                TextAlignmentOptions.Center, autoSize: true, minFontSize: 13f);
+
+            var closeBtn = QdaoUguiFactory.CreateHitButton("CloseSeasonSeal", frame, 1394f, 44f, 92f, 92f);
+            closeBtn.onClick.AddListener(_root.CloseCurrent);
+
+            // 左上宣纸留白区：4 个轻量页签入口，保留荣誉墙/阵法/试炼志全部跳转能力且绝不遮挡玉匾
+            CoreLoopUiArt.Button("SeasonTab", frame, 112f, 96f, 76f, 34f,
+                UiText.Get(UiTextIds.GAME_CORELOOP_0251), Show, true, true, 15f, "tab_active");
+            CoreLoopUiArt.Button("HonorsTab", frame, 192f, 96f, 76f, 34f,
+                UiText.Get(UiTextIds.UI_CORELOOP_0219), ShowHonorsWall, true, false, 15f, "tab_normal");
+            CoreLoopUiArt.Button("FormationTab", frame, 272f, 96f, 76f, 34f,
+                UiText.Get(UiTextIds.UI_CORELOOP_0220), ShowFormations, true, false, 15f, "tab_normal");
+            CoreLoopUiArt.Button("JournalTab", frame, 352f, 96f, 76f, 34f,
+                UiText.Get(UiTextIds.UI_CORELOOP_0221), () => _root.OpenTrialJournal(), true, false, 15f, "tab_normal");
+
+            // 2. 左上翡翠进度玉牌（6 / 12 + 动态翡翠进度条 + 战斗/追赶来源拆解）
+            QdaoMaster1to1.CreateStyledText(frame, "ProgressFraction", $"{snapshot.ProgressPoints} / {snapshot.MaxPoints}",
+                304f, 156f, 200f, 48f, 34f, QdaoUguiTheme.GuildTabCream, QdaoUiTypographyRole.Title,
+                TextAlignmentOptions.Center, autoSize: true, minFontSize: 20f);
+            float ratio = SeasonEconomyUiArt.ComputeProgressRatio(snapshot.ProgressPoints, snapshot.MaxPoints);
+            if (ratio > 0f)
+            {
+                var fill = QdaoUguiFactory.CreateImage("ProgressFill", frame, 297f, 215f, Mathf.Max(6f, 208f * ratio), 16f, null, false);
+                fill.color = QdaoUguiTheme.Html("#47C986");
+            }
+            QdaoMaster1to1.CreateStyledText(frame, "ProgressBreakdown", SeasonModels.DescribeProgressBreakdown(snapshot),
+                290f, 240f, 224f, 32f, 18f, QdaoUguiTheme.GuildTabCream, QdaoUiTypographyRole.Body,
+                TextAlignmentOptions.Center, autoSize: true, minFontSize: 12f);
+
+            // 3. 右上轻属性区（心形/盾形图标锁定在母壳上，原位灌入气血与防御实时加成及规则行）
+            string hpValText = UiText.Format(UiTextIds.UI_CORELOOP_0226,
+                SeasonModels.FormatBpsOneDecimal(snapshot.CurrentMaxHealthBps),
+                SeasonModels.FormatBpsOneDecimal(snapshot.CapMaxHealthBps));
+            string defValText = UiText.Format(UiTextIds.UI_CORELOOP_0227,
+                SeasonModels.FormatBpsOneDecimal(snapshot.CurrentDefenseBps),
+                SeasonModels.FormatBpsOneDecimal(snapshot.CapDefenseBps));
+            QdaoMaster1to1.CreateStyledText(frame, "HealthBonus", hpValText,
+                634f, 158f, 360f, 36f, 20f, CoreLoopUiArt.DeepJade, QdaoUiTypographyRole.Heading,
+                TextAlignmentOptions.MidlineLeft, autoSize: true, minFontSize: 13f);
+            QdaoMaster1to1.CreateStyledText(frame, "DefenseBonus", defValText,
+                1068f, 158f, 344f, 36f, 20f, CoreLoopUiArt.DeepJade, QdaoUiTypographyRole.Heading,
+                TextAlignmentOptions.MidlineLeft, autoSize: true, minFontSize: 13f);
+            QdaoMaster1to1.CreateStyledText(frame, "NoSpeedNote", UiText.Get(UiTextIds.UI_CORELOOP_0228),
+                740f, 200f, 460f, 32f, 18f, CoreLoopUiArt.Muted, QdaoUiTypographyRole.Body,
+                TextAlignmentOptions.Center, autoSize: true, minFontSize: 12f);
+            QdaoMaster1to1.CreateStyledText(frame, "SourceRuleLine", BuildRuleAndHonorLine(snapshot),
+                566f, 240f, 840f, 36f, 18f, CoreLoopUiArt.Ink, QdaoUiTypographyRole.Body,
+                TextAlignmentOptions.Center, autoSize: true, minFontSize: 12f);
+
+            // 4. 中部主区：4 选 1 赛季印列表 或 展开态 2×2 免费技能网格
+            if (_skillsExpanded)
+            {
+                DrawMasterExpandedSkills(frame, snapshot);
+            }
+            else
+            {
+                float[] rowYs = { 296f, 414f, 522f, 630f };
+                float[] iconCenterYs = { 354f, 467f, 575f, 683f };
+                var selRowSprite = QdaoMaster1to1.LoadOptionalSprite(MasterRoot, "seal_row_selected");
+                var nrmRowSprite = QdaoMaster1to1.LoadOptionalSprite(MasterRoot, "seal_row_normal");
+                int count = Mathf.Min(snapshot.Seals.Count, 4);
+                for (int i = 0; i < count; ++i)
+                {
+                    var seal = snapshot.Seals[i];
+                    if (seal == null) continue;
+                    bool isEquipped = seal.SealId == snapshot.EquippedSealId || seal.Equipped;
+                    float ry = rowYs[i];
+                    float rh = isEquipped ? 116f : 106f;
+                    var rowBg = QdaoUguiFactory.CreateImage("SealCard_" + seal.SealId, frame, 96f, ry, 1330f, rh,
+                        isEquipped ? selRowSprite : nrmRowSprite, false);
+                    rowBg.type = Image.Type.Simple;
+                    rowBg.color = Color.white;
+
+                    var iconSprite = QdaoMaster1to1.LoadOptionalSprite(MasterRoot, "seal_icon_" + i)
+                        ?? SeasonV1UiArt.LoadSealIcon(seal.SealId, seal.IconKey);
+                    if (iconSprite != null)
+                    {
+                        var iconImg = QdaoUguiFactory.CreateImage("SealIcon_" + seal.SealId, frame,
+                            235f - 58f, iconCenterYs[i] - 58f, 116f, 116f, iconSprite, false);
+                        iconImg.type = Image.Type.Simple;
+                        iconImg.color = Color.white;
+                    }
+
+                    QdaoMaster1to1.CreateStyledText(frame, "SealName_" + seal.SealId, seal.Name,
+                        312f, ry + 18f, 194f, rh - 36f, 32f, CoreLoopUiArt.DeepJade, QdaoUiTypographyRole.Heading,
+                        TextAlignmentOptions.Center, autoSize: true, minFontSize: 18f);
+
+                    string resonanceHint = SeasonModels.DescribeSealResonance(seal, snapshot.SeasonId);
+                    string descFull = string.IsNullOrEmpty(resonanceHint) ? seal.Description : $"{seal.Description}\n{resonanceHint}";
+                    QdaoMaster1to1.CreateStyledText(frame, "SealDesc_" + seal.SealId, descFull,
+                        536f, ry + 14f, 626f, rh - 28f, 20f, QdaoUguiTheme.GuildRichInk, QdaoUiTypographyRole.Body,
+                        TextAlignmentOptions.MidlineLeft, wrap: true, autoSize: true, minFontSize: 13f);
+
+                    // 右侧按钮区（已佩戴翡翠胶囊 / 可切换暖宣纸钮）
+                    float btnY = ry + (rh - 58f) * 0.5f;
+                    if (isEquipped)
+                    {
+                        QdaoMaster1to1.CreateStyledText(frame, "SealEquipped_" + seal.SealId, UiText.Get(UiTextIds.UI_CORELOOP_0268),
+                            1186f, btnY, 196f, 58f, 24f, QdaoUguiTheme.GuildTabCream, QdaoUiTypographyRole.Primary,
+                            TextAlignmentOptions.Center, autoSize: true, minFontSize: 15f);
+                    }
+                    else
+                    {
+                        uint capturedId = seal.SealId;
+                        bool canSwitch = !busy && snapshot.CanSwitchSeal;
+                        var swBtn = QdaoUguiFactory.CreateHitButton("EquipSeal_" + capturedId, frame, 1180f, btnY, 208f, 58f);
+                        swBtn.interactable = canSwitch;
+                        swBtn.onClick.AddListener(() => season.EquipSeal(capturedId));
+                        QdaoMaster1to1.CreateStyledText(swBtn.transform, "Label", UiText.Get(UiTextIds.UI_CORELOOP_0269),
+                            0f, 0f, 208f, 58f, 24f, canSwitch ? QdaoUguiTheme.GuildRichInk : CoreLoopUiArt.Muted,
+                            QdaoUiTypographyRole.Heading, TextAlignmentOptions.Center, autoSize: true, minFontSize: 15f);
+                    }
+                }
+            }
+
+            // 5. 云纹分隔线动态切换提示
+            string switchHint = snapshot.CanSwitchSeal
+                ? UiText.Get(UiTextIds.UI_CORELOOP_0257)
+                : (!string.IsNullOrWhiteSpace(snapshot.ActionUnavailableReason)
+                    ? UiText.ResolveServerText(snapshot.ActionUnavailableReason)
+                    : UiText.Get(UiTextIds.UI_CORELOOP_0258));
+            QdaoMaster1to1.CreateStyledText(frame, "SwitchHint", switchHint,
+                620f, 758f, 296f, 42f, 22f, snapshot.CanSwitchSeal ? QdaoUguiTheme.GuildRichInk : CoreLoopUiArt.Warning,
+                QdaoUiTypographyRole.Heading, TextAlignmentOptions.Center, autoSize: true, minFontSize: 14f);
+
+            // 6. 底部追赶栏（未满级显示余额+补1点+一键补满；已满级显示满级荣誉与荣誉墙直达）
+            string currencyName = SeasonModels.CurrencyName(snapshot.CatchupCurrencyType);
+            QdaoMaster1to1.CreateStyledText(frame, "CurrencyBalance",
+                UiText.Format(UiTextIds.UI_CORELOOP_0259, currencyName, snapshot.CurrencyBalance),
+                236f, 830f, 282f, 52f, 25f, QdaoUguiTheme.GuildRichInk, QdaoUiTypographyRole.Heading,
+                TextAlignmentOptions.MidlineLeft, autoSize: true, minFontSize: 15f);
+
+            if (maxed)
+            {
+                var currentHonor = SeasonModels.FindCurrentHonor(snapshot);
+                string maxedMsg = currentHonor != null && currentHonor.Unlocked && !string.IsNullOrWhiteSpace(currentHonor.HonorTitleName)
+                    ? UiText.Format(UiTextIds.UI_CORELOOP_0265, currentHonor.HonorTitleName)
+                    : UiText.Get(UiTextIds.UI_CORELOOP_0266);
+                QdaoMaster1to1.CreateStyledText(frame, "MaxedNoticeText", maxedMsg,
+                    564f, 830f, 570f, 52f, 21f, CoreLoopUiArt.DeepJade, QdaoUiTypographyRole.Heading,
+                    TextAlignmentOptions.MidlineLeft, autoSize: true, minFontSize: 14f);
+                QdaoMaster1to1.CreateMasterButton(frame, "OpenHonorsWallFromMaxed", UiText.Get(UiTextIds.UI_CORELOOP_0267),
+                    1148f, 816f, 234f, 80f, MasterRoot, "btn_catchup_full", ShowHonorsWall, primary: true, fontSize: 22f);
+            }
+            else if (snapshot.CatchupPricePerPoint > 0UL)
+            {
+                bool hasOneQuote = SeasonModels.TryBuildCatchupQuote(snapshot, 1u, out var oneQuote);
+                bool hasFullQuote = SeasonModels.TryBuildCatchupQuote(snapshot, 0u, out var fullQuote);
+                bool canOpenOne = !busy && hasOneQuote;
+                bool canOpenFull = !busy && hasFullQuote;
+
+                QdaoMaster1to1.CreateMasterButton(frame, "CatchupOne",
+                    UiText.Format(UiTextIds.UI_CORELOOP_0260, snapshot.CatchupPricePerPoint, currencyName),
+                    570f, 814f, 376f, 84f, MasterRoot, "btn_catchup_one",
+                    () => OpenCatchupConfirm(oneQuote), primary: false, fontSize: 24f, enabled: canOpenOne);
+
+                ulong fullPrice = hasFullQuote ? fullQuote.TotalPrice : snapshot.CatchupRemainingTotalPrice;
+                uint rem = SeasonModels.RemainingCatchupPoints(snapshot);
+                QdaoMaster1to1.CreateMasterButton(frame, "CatchupFull",
+                    UiText.Format(UiTextIds.UI_CORELOOP_0261, rem, fullPrice, currencyName),
+                    972f, 814f, 410f, 84f, MasterRoot, "btn_catchup_full",
+                    () => OpenCatchupConfirm(fullQuote), primary: true, fontSize: 24f, enabled: canOpenFull);
+            }
+            else
+            {
+                QdaoMaster1to1.CreateStyledText(frame, "CatchupDisabled", UiText.Get(UiTextIds.UI_CORELOOP_0262),
+                    570f, 830f, 810f, 52f, 21f, CoreLoopUiArt.Muted, QdaoUiTypographyRole.Body,
+                    TextAlignmentOptions.MidlineRight, autoSize: true, minFontSize: 14f);
+            }
+
+            // 7. 底部免费技能折叠条（整条与右箭头可点击展开/收起免费技能 2×2 预览）
+            QdaoMaster1to1.CreateStyledText(frame, "FreeSkillsTagText",
+                UiText.Format(UiTextIds.UI_CORELOOP_0270, snapshot.SeasonSkills.Count),
+                256f, 920f, 402f, 42f, 20f, QdaoUguiTheme.GuildTabCream, QdaoUiTypographyRole.Primary,
+                TextAlignmentOptions.Center, autoSize: true, minFontSize: 13f);
+            QdaoMaster1to1.CreateStyledText(frame, "FreeSkillsSummary", UiText.Get(UiTextIds.UI_CORELOOP_0271),
+                696f, 920f, 592f, 42f, 18f, QdaoUguiTheme.GuildRichInk, QdaoUiTypographyRole.Body,
+                TextAlignmentOptions.MidlineLeft, autoSize: true, minFontSize: 12f);
+            var toggleBtn = QdaoUguiFactory.CreateHitButton("ToggleSkillsPreview", frame, 180f, 914f, 1180f, 54f);
+            toggleBtn.onClick.AddListener(() => { _skillsExpanded = !_skillsExpanded; Refresh(); });
+
+            if (!string.IsNullOrEmpty(season.Status))
+            {
+                QdaoMaster1to1.CreateStyledText(frame, "SeasonStatus", season.Status,
+                    180f, 968f, 1176f, 28f, 16f, season.StatusIsError ? CoreLoopUiArt.Warning : CoreLoopUiArt.DeepJade,
+                    QdaoUiTypographyRole.Body, TextAlignmentOptions.Center, autoSize: true, minFontSize: 12f);
+            }
+
+            if (_pendingCatchupQuote.HasValue)
+                DrawMasterCatchupConfirmModal(frame, season, snapshot, _pendingCatchupQuote.Value, busy);
+
+            return true;
+        }
+
+        private void DrawMasterExpandedSkills(RectTransform frame, global::SeasonStateSnapshot snapshot)
+        {
+            QdaoMaster1to1.CreateStyledText(frame, "ExpandedSkillsTitle",
+                UiText.Format(UiTextIds.UI_CORELOOP_0276, snapshot.SeasonSkills.Count),
+                136f, 304f, 860f, 42f, 24f, CoreLoopUiArt.DeepJade, QdaoUiTypographyRole.Heading,
+                TextAlignmentOptions.MidlineLeft, autoSize: true, minFontSize: 15f);
+            CoreLoopUiArt.Button("CollapseSkillsPreview", frame, 1020f, 304f, 176f, 42f,
+                UiText.Get(UiTextIds.UI_CORELOOP_0277), () => { _skillsExpanded = false; Refresh(); }, true, false, 18f);
+            CoreLoopUiArt.Button("OpenSkillBookExpanded", frame, 1210f, 304f, 196f, 42f,
+                UiText.Get(UiTextIds.UI_CORELOOP_0278), OpenSkillBook, true, true, 18f);
+
+            int count = Mathf.Min(snapshot.SeasonSkills.Count, 4);
+            const float cardW = 626f;
+            const float cardH = 182f;
+            const float gapX = 24f;
+            const float gapY = 16f;
+            for (int i = 0; i < count; ++i)
+            {
+                var skill = snapshot.SeasonSkills[i];
+                if (skill == null) continue;
+                int col = i % 2;
+                int row = i / 2;
+                float x = 132f + col * (cardW + gapX);
+                float y = 358f + row * (cardH + gapY);
+                CoreLoopUiArt.Card(frame, "SeasonSkillCard_" + skill.SkillTableId, x, y, cardW, cardH);
+                var icon = SeasonV1UiArt.CreateFixedIcon(frame, "SeasonSkillIcon_" + skill.SkillTableId,
+                    x + 16f, y + 36f, 108f, 108f,
+                    SeasonV1UiArt.LoadSkillIcon(skill.SkillTableId, skill.IconKey), CoreLoopUiArt.DeepJade);
+                SeasonV1UiArt.CreateSeasonCornerBadge(icon.transform, "CornerBadge", 82f, 2f, 24f);
+                QdaoMaster1to1.CreateStyledText(frame, "SeasonSkillName_" + skill.SkillTableId, skill.Name,
+                    x + 138f, y + 14f, 320f, 36f, 23f, CoreLoopUiArt.DeepJade, QdaoUiTypographyRole.Heading,
+                    TextAlignmentOptions.MidlineLeft, autoSize: true, minFontSize: 15f);
+                string badgeText = skill.Unlocked ? UiText.Get(UiTextIds.UI_CORELOOP_0279) : UiText.Format(UiTextIds.UI_CORELOOP_0280, skill.UnlockLevel);
+                SeasonV1UiArt.CreateBadgePill(frame, "SeasonSkillFreeBadge_" + skill.SkillTableId,
+                    x + cardW - 146f, y + 14f, 130f, 34f, "season_badge_free", badgeText, 16f,
+                    CoreLoopUiArt.Jade, SeasonV1UiArt.BadgeIvoryText);
+                string rankText = skill.Unlocked
+                    ? UiText.Format(UiTextIds.UI_CORELOOP_0281, skill.EffectiveRank, skill.MaxRank)
+                    : UiText.Format(UiTextIds.UI_CORELOOP_0282, skill.UnlockLevel);
+                QdaoMaster1to1.CreateStyledText(frame, "SeasonSkillRank_" + skill.SkillTableId, rankText,
+                    x + 138f, y + 52f, cardW - 154f, 26f, 17f, CoreLoopUiArt.Jade, QdaoUiTypographyRole.Body);
+                QdaoMaster1to1.CreateStyledText(frame, "SeasonSkillDesc_" + skill.SkillTableId, skill.Description,
+                    x + 138f, y + 80f, cardW - 154f, 90f, 17f, CoreLoopUiArt.Muted, QdaoUiTypographyRole.Body,
+                    TextAlignmentOptions.TopLeft, wrap: true, autoSize: true, minFontSize: 12f);
+            }
+        }
+
+        private void DrawMasterCatchupConfirmModal(
+            RectTransform frame,
+            SeasonClient season,
+            global::SeasonStateSnapshot snapshot,
+            SeasonCatchupQuote quote,
+            bool busy)
+        {
+            var shade = QdaoUguiFactory.CreateImage("CatchupModalShade", frame, 0f, 0f, MasterW, MasterH, null, true);
+            shade.color = new Color(0.02f, 0.08f, 0.06f, 0.65f);
+            const float mw = 860f;
+            const float mh = 490f;
+            float mx = (MasterW - mw) * 0.5f;
+            float my = (MasterH - mh) * 0.5f;
+            CoreLoopUiArt.Card(frame, "CatchupModalFrame", mx, my, mw, mh, selected: true);
+            QdaoMaster1to1.CreateStyledText(frame, "CatchupModalTitle", UiText.Get(UiTextIds.UI_CORELOOP_0283),
+                mx + 80f, my + 24f, mw - 160f, 56f, 30f, CoreLoopUiArt.DeepJade, QdaoUiTypographyRole.Title,
+                TextAlignmentOptions.Center, autoSize: true, minFontSize: 20f);
+            string currencyName = SeasonModels.CurrencyName(quote.CurrencyType);
+            bool affordable = snapshot.CurrencyBalance >= quote.TotalPrice;
+            QdaoMaster1to1.CreateStyledText(frame, "CatchupCostText",
+                UiText.Format(UiTextIds.UI_CORELOOP_0284, quote.TotalPrice, currencyName),
+                mx + 60f, my + 104f, mw - 120f, 64f, 34f,
+                affordable ? CoreLoopUiArt.DeepJade : CoreLoopUiArt.Warning, QdaoUiTypographyRole.Title,
+                TextAlignmentOptions.Center, autoSize: true, minFontSize: 20f);
+            QdaoMaster1to1.CreateStyledText(frame, "CatchupProgressArrow",
+                $"{quote.ProgressBefore}/{quote.MaxPoints}  →  {quote.ProgressAfter}/{quote.MaxPoints}",
+                mx + 120f, my + 184f, mw - 240f, 52f, 28f, CoreLoopUiArt.DeepJade, QdaoUiTypographyRole.Heading,
+                TextAlignmentOptions.Center);
+            QdaoMaster1to1.CreateStyledText(frame, "CatchupPromiseText",
+                affordable
+                    ? UiText.Get(UiTextIds.UI_CORELOOP_0285)
+                    : UiText.Format(UiTextIds.UI_CORELOOP_0286, currencyName, snapshot.CurrencyBalance, quote.TotalPrice),
+                mx + 70f, my + 252f, mw - 140f, 96f, 21f, affordable ? CoreLoopUiArt.Ink : CoreLoopUiArt.Warning,
+                QdaoUiTypographyRole.Body, TextAlignmentOptions.Center, wrap: true, autoSize: true, minFontSize: 14f);
+            QdaoMaster1to1.CreateMasterButton(frame, "CatchupConfirmCancel", UiText.Get(UiTextIds.COMMON_CANCEL),
+                mx + 60f, my + 376f, 340f, 78f, MasterRoot, "btn_catchup_one",
+                () => { _pendingCatchupQuote = null; Refresh(); }, primary: false, fontSize: 26f, enabled: !busy);
+            var capturedQuote = quote;
+            QdaoMaster1to1.CreateMasterButton(frame, "CatchupConfirmSubmit", UiText.Get(UiTextIds.UI_CORELOOP_0287),
+                mx + mw - 400f, my + 376f, 340f, 78f, MasterRoot, "btn_catchup_full",
+                () =>
+                {
+                    _pendingCatchupQuote = null;
+                    season.CatchupSeal(capturedQuote.RequestPoints);
+                }, primary: true, fontSize: 26f, enabled: !busy && affordable && snapshot.CanCatchup);
         }
 
         private void DrawTrialJournal()

@@ -390,7 +390,7 @@ namespace MmorpgClient.Game.CoreLoop
             if (rules.BanControlSkills) tags.Add(UiText.Get(UiTextIds.GAME_CORELOOP_0384));
             if (rules.SkillBanSlotsPerTeam > 0u) tags.Add(UiText.Format(UiTextIds.GAME_CORELOOP_0385,rules.SkillBanSlotsPerTeam));
             if (rules.SkillCloneRule != global::SkillCloneRuleKind.SkillCloneNone)
-                tags.Add("技能克隆·" + MmorpgClient.Game.Battle.BattleSkillBanModels.SkillCloneRuleTitle(rules.SkillCloneRule));
+                tags.Add(UiText.Format(UiTextIds.GAME_CORELOOP_0403, MmorpgClient.Game.Battle.BattleSkillBanModels.SkillCloneRuleTitle(rules.SkillCloneRule)));
             if (rules.AllowPublicSpectate) tags.Add(UiText.Get(UiTextIds.GAME_CORELOOP_0386));
             return string.Join(" · ", tags);
         }
@@ -400,7 +400,6 @@ namespace MmorpgClient.Game.CoreLoop
             if (build == null) return string.Empty;
             var sb = new StringBuilder();
             string name = string.IsNullOrWhiteSpace(build.Name) ? UiText.Format(UiTextIds.COMMON_PLAYER_FALLBACK_FMT,build.PlayerId) : build.Name;
-            sb.Append(name);
             sb.Append(UiText.Format(UiTextIds.GAME_CORELOOP_0387,ElementName(build.WuxingElement),FormationName(build.FormationId)));
             if (build.SeasonSealId > 0u) sb.Append(UiText.Format(UiTextIds.GAME_CORELOOP_0388,build.SeasonSealId));
             if (build.ActivePetTableId > 0u)
@@ -411,8 +410,7 @@ namespace MmorpgClient.Game.CoreLoop
                     sb.Append(UiText.Get(UiTextIds.GAME_CORELOOP_0391));
             }
             if (build.UsedFreePreset) sb.Append(UiText.Get(UiTextIds.GAME_CORELOOP_0392));
-            sb.Append("）");
-            return sb.ToString();
+            return UiText.Format(UiTextIds.COMMON_NAME_NOTE_FMT, name, sb.ToString());
         }
     }
 }

@@ -283,8 +283,11 @@ namespace MmorpgClient.UI.Ugui
                 0, 0, 54, 82, _normalTab, out var collapsePlate);
             collapsePlate.type = Image.Type.Sliced;
             _topCollapseLabel = QdaoUguiFactory.CreateText("TopCategoryCollapseLabel", _topCollapseButton.transform,
-                4, 0, 46, 82, "收", 22, Ink, TextAlignmentOptions.Center);
+                4, 0, 46, 82, UiText.Get(UiTextIds.UI_WORLDHUDNAVIGATION_0031), 22, Ink, TextAlignmentOptions.Center);
             _topCollapseLabel.fontStyle = FontStyles.Bold;
+            _topCollapseLabel.enableAutoSizing = true;
+            _topCollapseLabel.fontSizeMin = 14;
+            _topCollapseLabel.fontSizeMax = 22;
             _topCollapseLabel.raycastTarget = false;
             ConfigureFeedback(_topCollapseButton);
             _topCollapseButton.onClick.AddListener(ToggleTopCategories);
@@ -686,7 +689,7 @@ namespace MmorpgClient.UI.Ugui
             if (settingsShown) position++;
 
             if (_topCollapseLabel != null)
-                _topCollapseLabel.text = _categoriesCollapsed ? "展" : "收";
+                _topCollapseLabel.text = UiText.Get(_categoriesCollapsed ? UiTextIds.UI_WORLDHUDNAVIGATION_0032 : UiTextIds.UI_WORLDHUDNAVIGATION_0031);
             float expPrefH = 0f;
             float progPrefH = 0f;
             foreach (var s in _slots)

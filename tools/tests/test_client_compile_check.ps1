@@ -50,7 +50,8 @@ function New-Fixture([string]$Name, [string]$SourceFile, [string]$Content) {
     Set-Content -LiteralPath (Join-Path $sources $SourceFile) -Value $Content -Encoding utf8
     $escapedRef = [Security.SecurityElement]::Escape($runtimeRef)
     @"
-<Project><PropertyGroup><LangVersion>9.0</LangVersion></PropertyGroup><ItemGroup>
+<Project><PropertyGroup><LangVersion>9.0</LangVersion>
+<DefineConstants>UNITY_EDITOR;UNITY_EDITOR_WIN;UNITY_STANDALONE;UNITY_STANDALONE_WIN;PLATFORM_STANDALONE</DefineConstants></PropertyGroup><ItemGroup>
 <Reference Include="System.Runtime"><HintPath>$escapedRef</HintPath></Reference>
 </ItemGroup></Project>
 "@ | Set-Content -LiteralPath (Join-Path $root 'MmorpgClient.csproj') -Encoding utf8
@@ -104,6 +105,13 @@ function Check([string]$Name, [scriptblock]$Body) {
 
 $good = New-Fixture 'good' 'Good.cs' 'public sealed class Good { public int Value => 42; }'
 $bad = New-Fixture 'bad' 'Broken.cs' 'public sealed class Broken { public int Value => ; }'
+$device = New-Fixture 'device' 'Device.cs' @'
+public sealed class Device {
+#if UNITY_ANDROID && !UNITY_EDITOR && !UNITY_STANDALONE
+    public int Value => ;
+#endif
+}
+'@
 $spaces = New-Fixture 'project with spaces' 'File With Spaces.cs' 'public sealed class Spaces { public string Value => "space path"; }'
 try {
     Check 'legacy-success-and-default-cleanup' {
@@ -133,6 +141,14 @@ try {
         $path = Read-Artifacts $result
         $rsp = Get-Content -LiteralPath (Join-Path $path 'poll.rsp') -Raw
         Assert-True ($rsp.Contains('"Assets/Scripts/File With Spaces.cs"')) 'Source path was not preserved and quoted.'
+    }
+    Check 'platform-switch-compiles-device-only-code' {
+        # The same broken Android-only branch: invisible to the default check, red for Android, green for WebGL.
+        $expected = [ordered]@{ Editor = 0; Android = 1; WebGL = 0 }
+        foreach ($platform in $expected.Keys) {
+            $result = Complete-Compile (Start-Compile "platform-$platform" $device @('-Platform', $platform, '-ArtifactDir', $artifactRoot))
+            Assert-True ($result.ExitCode -eq $expected[$platform]) ("$platform returned $($result.ExitCode): " + $result.Stdout + $result.Stderr)
+        }
     }
     Check 'concurrent-projects-keep-distinct-results' {
         $first = Start-Compile 'parallel-good' $good @('-ArtifactDir', $artifactRoot)

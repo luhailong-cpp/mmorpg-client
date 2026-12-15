@@ -71,7 +71,8 @@ namespace MmorpgClient.UI.Ugui.Jubaozhai
                 BattleUiStyle.HudEntryWidth, BattleUiStyle.HudEntryHeight, Toggle, true, fontSize: 32);
             entry.name = "JubaozhaiEntry";
             WorldHudNavigation.Register(WorldHudEntry.Trade, (RectTransform)entry.transform, entry, entry.GetComponentInChildren<TMP_Text>());
-            _window = new JubaozhaiWindow(design);
+            var windowCanvas = QdaoMaster1to1.CreateWindowCanvas(transform, "JubaozhaiWindowCanvas", 188);
+            _window = new JubaozhaiWindow(windowCanvas.transform);
             _commerceWindow = new CommerceWindow(design, () => _game);
             _window.CommerceRequested += ShowCommerce;
             _hud.gameObject.SetActive(false);

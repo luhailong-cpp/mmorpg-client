@@ -182,7 +182,7 @@ namespace MmorpgClient.App
             var title = _ui.GetComponentsInChildren<TMPro.TMP_Text>(false).SingleOrDefault(text => text.name == "PreviewTitle");
             return hero != null && hero.enabled && hero.sprite != null &&
                 hero.sprite == QdaoCharacterCatalog.LoadPortrait(_options.AppearanceId) &&
-                title != null && title.text == QdaoCharacterCatalog.Find(_options.AppearanceId).Name;
+                title != null && title.text == QdaoCharacterCatalog.ResolvePlayerFacingName(_options.AppearanceId);
         }
 
         private IEnumerator Click(string name)

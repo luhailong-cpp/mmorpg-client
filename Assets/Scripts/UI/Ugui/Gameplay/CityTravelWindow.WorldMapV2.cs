@@ -78,6 +78,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             var name = Text(button.transform, "", 32, 12, 136, 42, 26, Ink,
                 alignment: TextAlignmentOptions.Center);
             name.name = "WorldMapPinName";
+            ShrinkToFit(name);
             var heat = WorldMapImage("WorldMapPinHeat", button.transform, 8, 67, 92, 34, "heat_pill_quiet");
             var heatLabel = Text(heat.transform, "", 9, 0, 74, 34, 20, QuietInk,
                 alignment: TextAlignmentOptions.Center);
@@ -223,56 +224,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
         }
 
         private string ResolveWorldMapName(uint sceneConfigId)
-        {
-            // 地图标牌用地标正式名，目录中的临时底图名与皮肤名仍随原有资料保存。
-            return sceneConfigId switch
-            {
-                1 => UiText.Get(UiTextIds.GAME_CITYNPC_0222),
-                3 => UiText.Get(UiTextIds.GAME_GUILD_0252),
-                4 => UiText.Get(UiTextIds.UI_GAMEPLAY_1183),
-                6 => UiText.Get(UiTextIds.UI_GAMEPLAY_1184),
-                10 => UiText.Get(UiTextIds.UI_GAMEPLAY_1188),
-                11 => UiText.Get(UiTextIds.UI_GAMEPLAY_1189),
-                12 => UiText.Get(UiTextIds.UI_GAMEPLAY_1190),
-                14 => UiText.Get(UiTextIds.UI_GAMEPLAY_1192),
-                15 => UiText.Get(UiTextIds.UI_GAMEPLAY_1193),
-                16 => UiText.Get(UiTextIds.UI_GAMEPLAY_1194),
-                22 => UiText.Get(UiTextIds.UI_GAMEPLAY_1195),
-                23 => UiText.Get(UiTextIds.UI_GAMEPLAY_1196),
-                24 => UiText.Get(UiTextIds.UI_GAMEPLAY_1197),
-                25 => UiText.Get(UiTextIds.UI_GAMEPLAY_1198),
-                27 => UiText.Get(UiTextIds.UI_GAMEPLAY_1200),
-                28 => UiText.Get(UiTextIds.UI_GAMEPLAY_1201),
-                29 => UiText.Get(UiTextIds.UI_GAMEPLAY_1202),
-                30 => UiText.Get(UiTextIds.UI_GAMEPLAY_1203),
-                1000 => UiText.Get(UiTextIds.UI_GAMEPLAY_1204),
-                1007 => UiText.Get(UiTextIds.UI_GAMEPLAY_1205),
-                2000 => UiText.Get(UiTextIds.UI_GAMEPLAY_1206),
-                3000 => UiText.Get(UiTextIds.UI_GAMEPLAY_1207),
-                4000 => UiText.Get(UiTextIds.UI_GAMEPLAY_1208),
-                6000 => UiText.Get(UiTextIds.UI_GAMEPLAY_1209),
-                7001 => UiText.Get(UiTextIds.UI_GAMEPLAY_1210),
-                8000 => UiText.Get(UiTextIds.UI_GAMEPLAY_1211),
-                8100 => UiText.Get(UiTextIds.UI_GAMEPLAY_1213),
-                8200 => UiText.Get(UiTextIds.UI_GAMEPLAY_1214),
-                9000 => UiText.Get(UiTextIds.UI_GAMEPLAY_1215),
-                10100 => UiText.Get(UiTextIds.UI_GAMEPLAY_1216),
-                11000 => UiText.Get(UiTextIds.UI_GAMEPLAY_1217),
-                15000 => UiText.Get(UiTextIds.UI_GAMEPLAY_1219),
-                18000 => UiText.Get(UiTextIds.UI_GAMEPLAY_1220),
-                19000 => UiText.Get(UiTextIds.UI_GAMEPLAY_1221),
-                19002 => UiText.Get(UiTextIds.UI_GAMEPLAY_1222),
-                20000 => UiText.Get(UiTextIds.UI_GAMEPLAY_1223),
-                23000 => UiText.Get(UiTextIds.UI_GAMEPLAY_1224),
-                23007 => UiText.Get(UiTextIds.UI_GAMEPLAY_1225),
-                24000 => UiText.Get(UiTextIds.UI_GAMEPLAY_1226),
-                40140 => UiText.Get(UiTextIds.UI_GAMEPLAY_1228),
-                41081 => UiText.Get(UiTextIds.UI_GAMEPLAY_1229),
-                50001 => UiText.Get(UiTextIds.UI_GAMEPLAY_1230),
-                60000 => UiText.Get(UiTextIds.UI_GAMEPLAY_1231),
-                _ => FindDestination(_destinations, sceneConfigId)?.Name ?? ""
-            };
-        }
+            => WorldPortalCatalog.ResolveFriendlyName(sceneConfigId, FindDestination(_destinations, sceneConfigId)?.Name);
 
         private static CityTravelDestination FindDestination(IReadOnlyList<CityTravelDestination> destinations, uint sceneConfigId)
         {
@@ -300,8 +252,8 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             image.type = Image.Type.Sliced;
             button.navigation = new Navigation { mode = Navigation.Mode.Automatic };
             button.onClick.AddListener(() => click());
-            Text(button.transform, value, 30, 0, width - 60, height, fontSize, ink,
-                alignment: TextAlignmentOptions.Center);
+            ShrinkToFit(Text(button.transform, value, 30, 0, width - 60, height, fontSize, ink,
+                alignment: TextAlignmentOptions.Center));
             return button;
         }
     }

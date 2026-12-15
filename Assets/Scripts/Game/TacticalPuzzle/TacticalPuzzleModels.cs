@@ -443,10 +443,9 @@ namespace MmorpgClient.Game.TacticalPuzzle
             };
         }
 
-        public static string FormatTagSummary(uint tagMask, string emptyFallback = "常规残局")
+        public static string FormatTagSummary(uint tagMask)
         {
             uint m = tagMask & ValidTagMask;
-            if (m == 0u) return emptyFallback;
             var sb = new StringBuilder();
             for (int i = 0; i < TagNames.Length; i++)
             {
@@ -454,7 +453,7 @@ namespace MmorpgClient.Game.TacticalPuzzle
                 if (sb.Length > 0) sb.Append(" · ");
                 sb.Append(TagNames[i]);
             }
-            return sb.Length > 0 ? sb.ToString() : emptyFallback;
+            return sb.Length > 0 ? sb.ToString() : UiText.Get(UiTextIds.GAME_TACTICALPUZZLE_0124);
         }
 
         public static string FormatClearRate(uint attempts, uint clears)

@@ -493,7 +493,7 @@ namespace MmorpgClient.App
 
         private void OnPresentationLog(string line)
         {
-            if (!line.Contains("受到") || !line.Contains("伤害")) return;
+            if (!CombatFxVerification.IsDamageReport(line)) return;
             if (!ActiveFx.Any(image => image.name.Contains(Impact) && FrameIndex(image, Impact) >= 3))
                 _current.resultBeforeImpact = true;
             _damageFrames.Add(Time.frameCount);

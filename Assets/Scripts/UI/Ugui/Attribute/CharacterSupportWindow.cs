@@ -243,9 +243,9 @@ namespace MmorpgClient.UI.Ugui.Attribute
             _equippedFrameKey = tpState?.EquippedFrameKey ?? string.Empty;
             _equippedTitleKey = tpState?.EquippedTitleKey ?? string.Empty;
             _overviewName.text = _detailName.text = string.IsNullOrWhiteSpace(_identity) ? "—" : _identity;
-            string levelLine = _panel == null ? UiText.Get(UiTextIds.UI_ATTRIBUTE_0052) : CharacterSupportModel.Number(_panel.Level) + UiText.Get(UiTextIds.GAME_PLAYERFEATURES_0008);
+            string levelLine = _panel == null ? UiText.Get(UiTextIds.UI_ATTRIBUTE_0052) : UiText.Format(UiTextIds.UI_ATTRIBUTE_0051, CharacterSupportModel.Number(_panel.Level));
             if (!string.IsNullOrWhiteSpace(_equippedTitleKey))
-                levelLine += " · 「" + MmorpgClient.Game.TravelPass.TravelPassModels.ResolveCosmeticName(tpState, _equippedTitleKey) + "」";
+                levelLine += " · " + UiText.Format(UiTextIds.COMMON_QUOTED_FMT, MmorpgClient.Game.TravelPass.TravelPassModels.ResolveCosmeticName(tpState, _equippedTitleKey));
             _overviewLevel.text = _detailLevel.text = levelLine;
             var expSnap = MmorpgClient.Game.CoreLoop.PlayerProgressionModels.BuildExpSnapshot(_panel);
             _overviewExpText.text = expSnap == null ? UiText.Get(UiTextIds.UI_ATTRIBUTE_0095) : expSnap.ExpProgressText;

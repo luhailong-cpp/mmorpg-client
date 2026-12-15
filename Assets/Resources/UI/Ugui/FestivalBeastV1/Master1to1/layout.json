@@ -1,0 +1,186 @@
+{
+  "schema": "qdao-ui-1to1-layout-v1",
+  "masterWidth": 1752,
+  "masterHeight": 897,
+  "masterApprovedFiles": [
+    "designs/spring-beast-ui-20261124/screens/01-activity-main.png"
+  ],
+  "masterSha256": "8136458a7dd9a2804e9921ffa5fa95ff4e3f127d4e70e11a6cc3cc3e11291142",
+  "derivationMethod": "lossless_programmatic_connected_component_inpaint_plus_static_pixel_lock",
+  "aiModelUsed": "none (pure lossless derivation from approved master, zero AI redraw)",
+  "staticLockDiffMax": {
+    "frameAndPeachBlossomsAndBeastAndPedestalAndEmptyRows": 0
+  },
+  "rects": {
+    "titleLabel": [
+      706,
+      62,
+      340,
+      70
+    ],
+    "closeHit": [
+      1562,
+      56,
+      98,
+      98
+    ],
+    "phaseTimeBar": [
+      612,
+      138,
+      938,
+      34
+    ],
+    "subtitleLabel": [
+      842,
+      178,
+      398,
+      50
+    ],
+    "progressNode0": [
+      734,
+      261,
+      88,
+      88
+    ],
+    "progressNode1": [
+      941,
+      261,
+      88,
+      88
+    ],
+    "progressNode2": [
+      1145,
+      260,
+      88,
+      88
+    ],
+    "progressLink0": [
+      820,
+      301,
+      123,
+      9
+    ],
+    "progressLink1": [
+      1027,
+      301,
+      120,
+      9
+    ],
+    "progressCounter": [
+      1322,
+      276,
+      118,
+      52
+    ],
+    "row1Text": [
+      776,
+      366,
+      708,
+      66
+    ],
+    "row2Text": [
+      776,
+      460,
+      540,
+      66
+    ],
+    "row2Action": [
+      1324,
+      466,
+      154,
+      52
+    ],
+    "row3PetName": [
+      814,
+      564,
+      542,
+      38
+    ],
+    "row3PetHint": [
+      814,
+      604,
+      542,
+      32
+    ],
+    "row3CombatTip": [
+      814,
+      638,
+      542,
+      54
+    ],
+    "row3ViewPets": [
+      1364,
+      602,
+      152,
+      54
+    ],
+    "statusBanner": [
+      610,
+      706,
+      920,
+      26
+    ],
+    "btnRules": [
+      608,
+      736,
+      260,
+      88
+    ],
+    "btnPrimary": [
+      906,
+      718,
+      448,
+      118
+    ],
+    "primarySubtext": [
+      906,
+      838,
+      448,
+      30
+    ],
+    "beastReceipt": [
+      108,
+      742,
+      468,
+      86
+    ],
+    "btnAppearance": [
+      610,
+      826,
+      260,
+      42
+    ]
+  },
+  "assets": {
+    "shell_empty": {
+      "file": "shell_empty.png",
+      "width": 1752,
+      "height": 897,
+      "sha256": "cb968bd6be0144924042dd3d7bffa266cdea0f312cd125ed32924cce06f18ee3"
+    },
+    "btn_rules": {
+      "file": "btn_rules.png",
+      "width": 260,
+      "height": 88,
+      "sha256": "7ef1c3e9f250bb8134bc189a6a189429d13a5bb8748ec733c9e8d5c0449c3820"
+    },
+    "btn_primary": {
+      "file": "btn_primary.png",
+      "width": 448,
+      "height": 118,
+      "sha256": "a3c57a3505a2bf5f3288ef677617c98bf84ca270411e42fadb86f48964286753"
+    },
+    "node_done": {
+      "file": "node_done.png",
+      "width": 88,
+      "height": 88,
+      "sha256": "9b6875865f54dfc694c27b9bcafff7f230f91ce9e6301192250d744f383f9c46"
+    },
+    "node_pending": {
+      "file": "node_pending.png",
+      "width": 88,
+      "height": 88,
+      "sha256": "b279e4336e1c8fa93846f9694e2790ac0eea018504e455a1417eea6ccea0cae3"
+    }
+  }
+}

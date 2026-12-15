@@ -74,8 +74,9 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                 var entryId = i == 0 ? WorldHudEntry.Bag : i == 1 ? WorldHudEntry.Missions : WorldHudEntry.Activities;
                 WorldHudNavigation.Register(entryId, (RectTransform)b.transform, b, b.GetComponentInChildren<TMP_Text>());
             }
-            _window = new GameplayWindow(design, _forge);
-            _equipmentWindow = new EquipmentWindow(design);
+            var windowCanvas = QdaoMaster1to1.CreateWindowCanvas(transform, "PlayerFeaturesWindowCanvas", 180);
+            _window = new GameplayWindow(windowCanvas.transform, _forge);
+            _equipmentWindow = new EquipmentWindow(windowCanvas.transform);
             _window.EquipmentOverviewRequested += OpenEquipment;
             _window.BagRequested += type => _client?.RequestBag(type);
             _window.WarehouseExpandRequested += expectedCap => _client?.ExpandWarehouseCapacity(expectedCap, 60ul);

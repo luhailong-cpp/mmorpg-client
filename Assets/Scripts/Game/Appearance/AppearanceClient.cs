@@ -163,7 +163,7 @@ namespace MmorpgClient.Game.Appearance
         public static string TrialStartedMessage => UiText.Get(UiTextIds.GAME_APPEARANCE_0119);
         public static string CancelPendingMessage => UiText.Get(UiTextIds.GAME_APPEARANCE_0120);
         public static string TrialCancelledMessage => UiText.Get(UiTextIds.GAME_APPEARANCE_0121);
-        public const string TooFastMessage = "操作太快了，请稍候再试。";
+        public static string TooFastMessage => UiText.Get(UiTextIds.GAME_AFKPASS_0028);
         public static string RecoveryMessage => UiText.Get(UiTextIds.GAME_APPEARANCE_0122);
 
         private readonly IBattleTransport _net;

@@ -103,8 +103,10 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             _entry.name = EntryName;
             WorldHudNavigation.Register(WorldHudEntry.AfkPass, (RectTransform)_entry.transform, _entry,
                 _entry.GetComponentInChildren<TMP_Text>(true));
-            BuildWindow(design);
-            BuildRecapWindow(design);
+            var windowCanvas = QdaoMaster1to1.CreateWindowCanvas(transform, "AfkPassWindowCanvas", CanvasSortingOrder);
+            var windowRoot = (RectTransform)windowCanvas.transform;
+            BuildWindow(windowRoot);
+            BuildRecapWindow(windowRoot);
             _hud.gameObject.SetActive(false);
         }
 
@@ -116,6 +118,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             shade.raycastTarget = true;
             _window.gameObject.AddComponent<GameplayInputBlocker>();
             var frame = QdaoUguiFactory.CreateCenteredRect("AfkPassFrame", _window, FrameWidth, FrameHeight);
+            QdaoMaster1to1.AttachSafeFit(frame, FrameWidth, FrameHeight);
             bool hasCustomBg = GameplayUiArt.TryLoadAfkTeamArt("afk_pass_panel_bg") != null;
             GameplayUiArt.ApplyOptionalAfkTeamSprite(GameplayUiArt.Art(frame, "main_frame", 0, 0, FrameWidth, FrameHeight), "afk_pass_panel_bg");
             var infoCardSprite = GameplayUiArt.TryLoadAfkTeamArt("afk_pass_info_card");
@@ -205,6 +208,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             shade.raycastTarget = true;
             _recapWindow.gameObject.AddComponent<GameplayInputBlocker>();
             var frame = QdaoUguiFactory.CreateCenteredRect("HostedRecapFrame", _recapWindow, RecapWidth, RecapHeight);
+            QdaoMaster1to1.AttachSafeFit(frame, RecapWidth, RecapHeight);
             bool hasCustomRecapBg = GameplayUiArt.TryLoadAfkTeamArt("hosted_recap_bg") != null;
             GameplayUiArt.ApplyOptionalAfkTeamSprite(GameplayUiArt.Art(frame, "main_frame", 0, 0, RecapWidth, RecapHeight), "hosted_recap_bg");
             var recapTitle = hasCustomRecapBg

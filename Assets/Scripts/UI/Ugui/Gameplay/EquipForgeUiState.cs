@@ -619,8 +619,8 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                 view.Confirm = new EquipForgeConfirm
                 {
                     Title = UiText.Get(UiTextIds.UI_GAMEPLAY_0325),
-                    Message = $"{view.SuccessRateText}，{view.CostText}。\n" +
-                        UiText.Format(UiTextIds.UI_GAMEPLAY_0345,Number(confirmLoss),Number(item.EnhanceLevel),Number(item.EnhanceLevel - confirmLoss)),
+                    Message = UiText.Format(UiTextIds.UI_GAMEPLAY_0345, view.SuccessRateText, view.CostText,
+                        Number(confirmLoss), Number(item.EnhanceLevel), Number(item.EnhanceLevel - confirmLoss)),
                     ConfirmLabel = UiText.Get(UiTextIds.UI_GAMEPLAY_0325),
                     CancelLabel = UiText.Get(UiTextIds.COMMON_CANCEL),
                     CanConfirm = gate == null,
@@ -796,14 +796,14 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             var currency = bag?.Currency;
             string gold = currency != null && currency.Values.Count > PlayerFeaturesClient.GoldCurrencyIndex
                 ? currency.Values[PlayerFeaturesClient.GoldCurrencyIndex].ToString(CultureInfo.InvariantCulture) : "—";
-            string text = UiText.Get(UiTextIds.UI_GAMEPLAY_0352) + gold;
+            var parts = new List<string> { UiText.Format(UiTextIds.UI_GAMEPLAY_0352, gold) };
             if (next.MaterialConfigId != 0 && next.MaterialCount != 0)
-                text += $"、{EquipDisplay.ItemNameOr(next.MaterialName, next.MaterialConfigId)} ×" +
-                    EquipBagModel.CountOf(bag, next.MaterialConfigId).ToString(CultureInfo.InvariantCulture);
+                parts.Add($"{EquipDisplay.ItemNameOr(next.MaterialName, next.MaterialConfigId)} ×" +
+                    EquipBagModel.CountOf(bag, next.MaterialConfigId).ToString(CultureInfo.InvariantCulture));
             if (next.ExtraMaterialConfigId != 0 && next.ExtraMaterialCount != 0)
-                text += $"、{EquipDisplay.ItemNameOr(next.ExtraMaterialName, next.ExtraMaterialConfigId)} ×" +
-                    EquipBagModel.CountOf(bag, next.ExtraMaterialConfigId).ToString(CultureInfo.InvariantCulture);
-            return text;
+                parts.Add($"{EquipDisplay.ItemNameOr(next.ExtraMaterialName, next.ExtraMaterialConfigId)} ×" +
+                    EquipBagModel.CountOf(bag, next.ExtraMaterialConfigId).ToString(CultureInfo.InvariantCulture));
+            return string.Join(UiText.Get(UiTextIds.COMMON_LIST_SEPARATOR), parts);
         }
 
         /// <summary>强化结果的一句话。等级以服务器回的为准;比发出时低 = 失败掉了级;保底档位明确汇报当前保底进度与下一次必成。</summary>

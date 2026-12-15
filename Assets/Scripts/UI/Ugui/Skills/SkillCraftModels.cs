@@ -35,7 +35,8 @@ namespace MmorpgClient.UI.Ugui.Skills
             string tierName = string.IsNullOrWhiteSpace(mastery.TierName) ? UiText.Format(UiTextIds.UI_GAMEPLAY_0480,mastery.Tier) : UiText.ResolveServerText(mastery.TierName);
             string rateLabel = isScroll ? UiText.Get(UiTextIds.UI_SKILLS_0058) : UiText.Get(UiTextIds.UI_SKILLS_0059);
             string progress = mastery.NextTierExp == 0 ? UiText.Get(UiTextIds.UI_GAMEPLAY_0481) : $"{mastery.Exp}/{mastery.NextTierExp}";
-            return $"{title} · {tierName}（{rateLabel} {EquipDisplay.FormatSuccessRate(mastery.BonusRateBps)} · {progress}）";
+            return UiText.Format(UiTextIds.COMMON_NAME_NOTE_FMT, $"{title} · {tierName}",
+                $"{rateLabel} {EquipDisplay.FormatSuccessRate(mastery.BonusRateBps)} · {progress}");
         }
 
         public static bool CanCraftRegularRandom(SkillCraftingStateSnapshot state, SkillScrollCatalogInfo scroll,
@@ -173,7 +174,7 @@ namespace MmorpgClient.UI.Ugui.Skills
             string bind = book.Bound ? UiText.Get(UiTextIds.UI_GAMEPLAY_0743) : UiText.Get(UiTextIds.UI_CORELOOP_0094);
             string signer = book.CrafterPlayerId == 0 ? string.Empty
                 : UiText.Format(UiTextIds.UI_SKILLS_0071,CrafterSignature(book.CrafterTitleId, book.CrafterName, book.CrafterPlayerId));
-            return $"{skillName}（{scrollName} · {rarity} · {bind}{signer}）";
+            return UiText.Format(UiTextIds.COMMON_NAME_NOTE_FMT, skillName, $"{scrollName} · {rarity} · {bind}{signer}");
         }
 
         public static List<CraftProxyStallInfo> SortAndFilterProxyStalls(IEnumerable<CraftProxyStallInfo> stalls,
@@ -258,7 +259,7 @@ namespace MmorpgClient.UI.Ugui.Skills
                 lines.Add(UiText.Format(UiTextIds.UI_SKILLS_0095,digest.LastBuyerName));
             var titles = DecodeUnlockedTitleNames(digest.NewlyUnlockedTitleMask);
             if (titles.Count > 0)
-                lines.Add(UiText.Format(UiTextIds.UI_SKILLS_0096,string.Join("、", titles)));
+                lines.Add(UiText.Format(UiTextIds.UI_SKILLS_0096,string.Join(UiText.Get(UiTextIds.COMMON_LIST_SEPARATOR), titles)));
             return string.Join("\n", lines);
         }
 
@@ -276,7 +277,7 @@ namespace MmorpgClient.UI.Ugui.Skills
             string displayName = MasterDisplayName(stall.EquippedCraftTitleId, stall.MasterName, stall.MasterPlayerId);
             var parts = new List<string>();
             if (stall.HotRank >= 1 && stall.HotRank <= 3) parts.Add(UiText.Format(UiTextIds.UI_SKILLS_0098,HotRankLabel(stall.HotRank)));
-            parts.Add($"{displayName}【{ShowcaseTagName(stall.MasterShowcaseTag)}】");
+            parts.Add(UiText.Format(UiTextIds.COMMON_NAME_TAG_FMT, displayName, ShowcaseTagName(stall.MasterShowcaseTag)));
             if (stall.ViewerGetsFreeProxy) parts.Add(UiText.Get(UiTextIds.UI_SKILLS_0099));
             else if (stall.TeamFreeProxy) parts.Add(UiText.Get(UiTextIds.UI_SKILLS_0100));
             string repPart = UiText.Format(UiTextIds.UI_SKILLS_0101,stall.ProxyOrdersCompleted,stall.SupremeForgedCount,stall.RareBooksCraftedCount);

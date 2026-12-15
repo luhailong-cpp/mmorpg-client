@@ -84,8 +84,8 @@ namespace MmorpgClient.UI.Ugui.CoreLoop
             bool seasonJournalReady = seasonState?.Available == true && journalState?.Available == true;
 
             // ── 1. 同源 1:1 精装无字宣纸空底壳（1493×985 原比例居中，零拉伸）─────
-            var shellRoot = QdaoUguiFactory.CreateRect("CoreHubShellRoot", transform,
-                ShellOffsetX, ShellOffsetY, ShellWidth, ShellHeight);
+            var shellRoot = QdaoUguiFactory.CreateCenteredRect("CoreHubShellRoot", transform, ShellWidth, ShellHeight);
+            QdaoMaster1to1.AttachSafeFit(shellRoot, ShellWidth, ShellHeight);
             var shellSprite = Resources.Load<Sprite>(V3Art + "core_hub_shell");
             if (shellSprite != null)
             {

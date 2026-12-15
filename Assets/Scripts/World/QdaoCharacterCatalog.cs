@@ -4,6 +4,7 @@ using System.Security.Cryptography;
 using System.Text;
 using UnityEngine;
 using MmorpgClient.Localization;
+using MmorpgClient.Table;
 
 namespace MmorpgClient.World
 {
@@ -589,7 +590,7 @@ namespace MmorpgClient.World
             new("16_golden_bell_dancer_girl", UiText.Get(UiTextIds.WORLD_QDAOCHARACTERCATALOG_0014), true),
             new("18_desert_sun_monk_girl", UiText.Get(UiTextIds.WORLD_QDAOCHARACTERCATALOG_0015), true),
             new("19_spirit_beast_tamer_boy", UiText.Get(UiTextIds.WORLD_QDAOCHARACTERCATALOG_0016), true),
-            new("20_star_formation_master_girl", UiText.Get(UiTextIds.WORLD_QDAOCHARACTERCATALOG_0017), true),
+            new("20_star_formation_master_girl", UiText.Get(UiTextIds.GAME_APPEARANCE_0069), true),
             new("21_lidazui_hair_cook_boy", UiText.Get(UiTextIds.WORLD_QDAOCHARACTERCATALOG_0018), true),
             new("22_lidazui_hair_waiter_saber_boy", UiText.Get(UiTextIds.WORLD_QDAOCHARACTERCATALOG_0019), true),
         });
@@ -713,6 +714,14 @@ namespace MmorpgClient.World
             foreach (var entry in SkeletalEntries)
                 if (entry.Id == id) return entry;
             return null;
+        }
+
+        /// <summary>给玩家看的形象名。玩家能拥有的形象都在 CharacterAppearance 表里，以表为准（随语种、可热更）；没进表的旧形象才用目录里的名字。</summary>
+        public static string ResolvePlayerFacingName(string id)
+        {
+            foreach (var row in CharacterAppearanceTableManager.Instance.FindAll())
+                if (row.AppearanceId == id) return row.Name;
+            return Find(id)?.Name;
         }
 
         /// <summary>

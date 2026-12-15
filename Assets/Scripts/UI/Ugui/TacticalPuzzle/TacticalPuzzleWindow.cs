@@ -518,7 +518,7 @@ namespace MmorpgClient.UI.Ugui.TacticalPuzzle
 
                 string statsLine = isDraft
                     ? UiText.Get(UiTextIds.UI_TACTICALPUZZLE_0044)
-                    : UiText.Format(UiTextIds.UI_TACTICALPUZZLE_0045,TacticalPuzzleModels.FormatClearRate(p.AttemptCount, p.ClearCount),(p.GlobalBestRounds > 0u ? p.GlobalBestRounds + UiText.Get(UiTextIds.GAME_TRIALJOURNAL_0059) : "--"),p.AuthorBestRounds,p.LikeCount)
+                    : UiText.Format(UiTextIds.UI_TACTICALPUZZLE_0045,TacticalPuzzleModels.FormatClearRate(p.AttemptCount, p.ClearCount),(p.GlobalBestRounds > 0u ? UiText.Format(UiTextIds.UI_CORELOOP_0312, p.GlobalBestRounds) : "--"),p.AuthorBestRounds,p.LikeCount)
                       + (p.SelfCleared && p.SelfBestRounds > 0u ? UiText.Format(UiTextIds.UI_TACTICALPUZZLE_0046,p.SelfBestRounds) : "");
                 Label("Stats", card, 26f, 102f, CardW - 52f, 24f, statsLine, 15f, GoldInk);
 

@@ -29,6 +29,7 @@ namespace MmorpgClient.UI.Ugui.SpiritShop
         private GameClient _game;
         private SpiritShopClient _client;
         private RectTransform _design;
+        private RectTransform _windowDesign;
         private RectTransform _hud;
         private SpiritShopWindow _window;
         private bool _available;
@@ -74,19 +75,21 @@ namespace MmorpgClient.UI.Ugui.SpiritShop
             WorldHudNavigation.Register(WorldHudEntry.SpiritShop, (RectTransform)entry.transform, entry,
                 entry.GetComponentInChildren<TMP_Text>(true));
 
-            Viewport.UiViewportHost.Attach(canvasObject, _design, Viewport.UiViewportLayoutKind.NativeDual, HandleViewportApplied);
-            _window = new SpiritShopWindow(_design, OpenRechargeMall, OpenAfkPassPanel, Viewport.ViewportProfileService.IsPortrait);
+            Viewport.UiViewportHost.Attach(canvasObject, _design, Viewport.UiViewportLayoutKind.PortraitFitWrapper);
+            QdaoMaster1to1.CreateDualWindowCanvas(transform, "SpiritShopWindowCanvas", CanvasSortingOrder,
+                out _windowDesign, HandleViewportApplied);
+            _window = new SpiritShopWindow(_windowDesign, OpenRechargeMall, OpenAfkPassPanel, Viewport.ViewportProfileService.IsPortrait);
             _hud.gameObject.SetActive(false);
         }
 
         private void HandleViewportApplied(Viewport.ViewportSnapshot snapshot)
         {
-            if (_design == null || _window == null || _window.IsPortrait == snapshot.IsPortrait) return;
+            if (_windowDesign == null || _window == null || _window.IsPortrait == snapshot.IsPortrait) return;
             bool wasVisible = _window.IsVisible;
             uint activeTab = _window.ActiveTab;
             uint focusedGoods = _window.FocusedGoodsId;
             _window.Dispose();
-            _window = new SpiritShopWindow(_design, OpenRechargeMall, OpenAfkPassPanel, snapshot.IsPortrait);
+            _window = new SpiritShopWindow(_windowDesign, OpenRechargeMall, OpenAfkPassPanel, snapshot.IsPortrait);
             if (_client != null) _window.Bind(_client);
             if (wasVisible) _window.Show(activeTab, focusedGoods);
         }

@@ -33,8 +33,9 @@ namespace MmorpgClient.UI.Ugui.Social
             shade.color = new Color(.025f, .11f, .08f, .76f); shade.raycastTarget = true;
             _root.gameObject.AddComponent<GameplayInputBlocker>();
             var frame = QdaoUguiFactory.CreateCenteredRect("FriendRequestsFrame", _root, 1800, 890);
+            QdaoMaster1to1.AttachSafeFit(frame, 1913f, 1020f);
             var shell = QdaoWindowShellV3.MountCenteredOnFrame(
-                frame, 1800f, 890f, QdaoWindowShellKind.ArenaScroll, 1060f,
+                frame, 1800f, 890f, QdaoWindowShellKind.ArenaScroll, 1020f,
                 UiText.Get(UiTextIds.UI_SOCIAL_0001), Hide,
                 shellObjectName: "FriendRequestsShellV3",
                 titleObjectName: "FriendRequestsTitle",

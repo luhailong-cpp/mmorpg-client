@@ -42,7 +42,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                 string cap = affix.SourceCapBps == 0 ? string.Empty :
                     UiText.Format(UiTextIds.UI_GAMEPLAY_0443,FixedAmount(affix.SourceCapBps, affix.Unit));
                 string quality = FormatAffixQualityTag(affix);
-                lines.Add($"{label}：{AffixName(affix)} {AffixValue(affix)}{quality}{cap}");
+                lines.Add(UiText.Format(UiTextIds.COMMON_LABEL_VALUE_FMT, label, $"{AffixName(affix)} {AffixValue(affix)}{quality}{cap}"));
                 string pity = FormatPolishPity(affix);
                 if (!string.IsNullOrEmpty(pity)) lines.Add(pity);
                 if (!string.IsNullOrWhiteSpace(affix.Description)) lines.Add(affix.Description);
@@ -98,7 +98,8 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                 decimal difference = row.Candidate - row.Current;
                 string delta = difference == 0 ? UiText.Get(UiTextIds.UI_GAMEPLAY_0453) :
                     (difference > 0 ? "+" : string.Empty) + ComparisonAmount(difference, fixedValue, entry.Key.Unit);
-                lines.Add($"{row.Name}：{before} → {after}（{delta}）");
+                lines.Add(UiText.Format(UiTextIds.COMMON_NAME_NOTE_FMT,
+                    UiText.Format(UiTextIds.COMMON_LABEL_VALUE_FMT, row.Name, $"{before} → {after}"), delta));
             }
 
             var pools = new SortedSet<uint>();
@@ -430,7 +431,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             if ((artifact.EffectId >= 1 && artifact.EffectId <= 5) || artifact.EffectId == 8)
                 parts.Add(UiText.Get(UiTextIds.UI_GAMEPLAY_0523));
             parts.Add(UiText.Get(UiTextIds.UI_GAMEPLAY_0524));
-            return string.Join("；", parts) + "。";
+            return UiText.Format(UiTextIds.COMMON_SENTENCE_FMT, string.Join(UiText.Get(UiTextIds.COMMON_CLAUSE_SEPARATOR), parts));
         }
 
         /// <summary>仅列出服务器下发配方；同名不同模板保留，不根据已拥有数量隐藏再次打造。</summary>
@@ -660,7 +661,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                 var tone = affix.QualityTier >= 5 ? TooltipLineTone.Supreme
                     : affix.QualityTier == 4 ? TooltipLineTone.Precious
                     : TooltipLineTone.Rare;
-                lines.Add(($"{label}：{AffixName(affix)} {AffixValue(affix)}{FormatAffixQualityTag(affix)}", tone));
+                lines.Add((UiText.Format(UiTextIds.COMMON_LABEL_VALUE_FMT, label, $"{AffixName(affix)} {AffixValue(affix)}{FormatAffixQualityTag(affix)}"), tone));
                 string pity = FormatPolishPity(affix);
                 if (!string.IsNullOrEmpty(pity))
                     lines.Add((pity, TooltipLineTone.Muted));

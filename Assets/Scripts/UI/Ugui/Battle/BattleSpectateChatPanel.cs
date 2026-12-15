@@ -445,8 +445,7 @@ namespace MmorpgClient.UI.Ugui.Battle
                 var m = msgs[i];
                 if (sb.Length > 0) sb.Append('\n');
                 sb.Append('[').Append(m.RoleTag).Append("] ")
-                  .Append(m.SenderName).Append("：")
-                  .Append(m.Content);
+                  .Append(UiText.Format(UiTextIds.COMMON_LABEL_VALUE_FMT, m.SenderName, m.Content));
             }
             _messagesText.text = sb.ToString();
             float preferredH = Math.Max(ViewportHeight - 12f, _messagesText.GetPreferredValues(_messagesText.text, PanelRect.width - 60f, float.PositiveInfinity).y + 18f);

@@ -403,18 +403,10 @@ namespace MmorpgClient.Game.TrialJournal
         {
             if (coop == null || coop.BestRounds == 0) return "";
             var sb = new StringBuilder(64);
-            sb.Append(coop.BestRounds).Append(UiText.Get(UiTextIds.GAME_TRIALJOURNAL_0059));
-            if (coop.PartySize > 0) sb.Append(" · ").Append(coop.PartySize).Append(UiText.Get(UiTextIds.GAME_TRIALJOURNAL_0060));
+            sb.Append(UiText.Format(UiTextIds.UI_CORELOOP_0312, coop.BestRounds));
+            if (coop.PartySize > 0) sb.Append(" · ").Append(UiText.Format(UiTextIds.GAME_TRIALJOURNAL_0060, coop.PartySize));
             if (coop.TeammateNames != null && coop.TeammateNames.Count > 0)
-            {
-                sb.Append(UiText.Get(UiTextIds.GAME_TRIALJOURNAL_0061));
-                for (int i = 0; i < coop.TeammateNames.Count; i++)
-                {
-                    if (i > 0) sb.Append("、");
-                    sb.Append(coop.TeammateNames[i]);
-                }
-                sb.Append("）");
-            }
+                sb.Append(UiText.Format(UiTextIds.GAME_TRIALJOURNAL_0061, string.Join(UiText.Get(UiTextIds.COMMON_LIST_SEPARATOR), coop.TeammateNames)));
             return sb.ToString();
         }
 
@@ -596,32 +588,29 @@ namespace MmorpgClient.Game.TrialJournal
             var sb = new StringBuilder(96);
             if (result.TrialNewlyLitSealIds != null && result.TrialNewlyLitSealIds.Count > 0)
             {
-                sb.Append(UiText.Get(UiTextIds.GAME_TRIALJOURNAL_0070));
                 var entry = FindEntry(snapshot, result.TrialJournalEntryId);
-                for (int i = 0; i < result.TrialNewlyLitSealIds.Count; i++)
+                var titles = new List<string>();
+                foreach (uint sealId in result.TrialNewlyLitSealIds)
                 {
-                    if (i > 0) sb.Append("、");
-                    uint sealId = result.TrialNewlyLitSealIds[i];
                     string title = FindSealTitle(entry, sealId);
-                    sb.Append(string.IsNullOrEmpty(title) ? UiText.Format(UiTextIds.GAME_TRIALJOURNAL_0071,sealId) : title);
+                    titles.Add(string.IsNullOrEmpty(title) ? UiText.Format(UiTextIds.GAME_TRIALJOURNAL_0071,sealId) : title);
                 }
+                sb.Append(UiText.Format(UiTextIds.GAME_TRIALJOURNAL_0070, string.Join(UiText.Get(UiTextIds.COMMON_LIST_SEPARATOR), titles)));
             }
             if (result.TrialNewSoloBest)
             {
                 if (sb.Length > 0) sb.Append("  ·  ");
-                sb.Append(UiText.Get(UiTextIds.GAME_TRIALJOURNAL_0072));
-                if (result.TotalRounds > 0) sb.Append('（').Append(result.TotalRounds).Append(UiText.Get(UiTextIds.GAME_TRIALJOURNAL_0073));
+                sb.Append(FormatNewRecord(UiTextIds.GAME_TRIALJOURNAL_0072, result.TotalRounds));
             }
             if (result.TrialNewCoopBest)
             {
                 if (sb.Length > 0) sb.Append("  ·  ");
-                sb.Append(UiText.Get(UiTextIds.GAME_TRIALJOURNAL_0074));
-                if (result.TotalRounds > 0) sb.Append('（').Append(result.TotalRounds).Append(UiText.Get(UiTextIds.GAME_TRIALJOURNAL_0073));
+                sb.Append(FormatNewRecord(UiTextIds.GAME_TRIALJOURNAL_0074, result.TotalRounds));
             }
             if (result.TrialNewVowBest && result.TrialVowMask != 0u)
             {
                 if (sb.Length > 0) sb.Append("  ·  ");
-                sb.Append(UiText.Get(UiTextIds.GAME_TRIALJOURNAL_0075)).Append(FormatVowSummary(result.TrialVowMask)).Append('）');
+                sb.Append(UiText.Format(UiTextIds.GAME_TRIALJOURNAL_0075, FormatVowSummary(result.TrialVowMask)));
             }
             else if (result.TrialVowMask != 0u)
             {
@@ -630,6 +619,10 @@ namespace MmorpgClient.Game.TrialJournal
             }
             return sb.ToString();
         }
+
+        private static string FormatNewRecord(uint titleId, uint rounds)
+            => rounds == 0 ? UiText.Get(titleId)
+                : UiText.Format(UiTextIds.COMMON_NAME_NOTE_FMT, UiText.Get(titleId), UiText.Format(UiTextIds.UI_CORELOOP_0312, rounds));
 
         private static string FindSealTitle(global::TrialJournalEntryView entry, uint sealId)
         {

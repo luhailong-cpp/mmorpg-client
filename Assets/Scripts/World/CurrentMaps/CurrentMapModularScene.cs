@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using MmorpgClient.World.Occlusion;
 using MmorpgClient.World.Tianyong;
 using UnityEngine;
 
@@ -330,10 +331,12 @@ namespace MmorpgClient.World.CurrentMaps
                 spriteMap[spec.id] = (sprite, spec);
             }
 
-            // 3. 批量生成带接触投影、与主角（-z*10）同轨真遮挡的透明建筑/植被/船只/双节 Prop
+            // 3. 批量生成带接触投影、像素级顶视深度遮挡（角色走至门洞/建筑/树冠后自动半透明透视）的透明 Prop
             var propsRoot = new GameObject("[ModularProps]");
             propsRoot.transform.SetParent(modularRoot.transform, false);
             var shadowSprite = EnsureSharedShadowSprite();
+            var propOcclusionMat = MapOcclusionRenderer.ResolvePropOcclusionMaterial();
+            var groundOverlayMat = MapOcclusionRenderer.ResolveGroundOverlayMaterial();
             float scaleRatio = effRect.height / srcH;
             int minMapOrder = Mathf.RoundToInt(-worldRect.yMax * 10f);
 
@@ -352,7 +355,13 @@ namespace MmorpgClient.World.CurrentMaps
                 go.transform.SetParent(propsRoot.transform, false);
                 bool isDecal = string.Equals(entry.spec.occlusionClass, "decal", StringComparison.OrdinalIgnoreCase);
                 bool isLow = string.Equals(entry.spec.occlusionClass, "low", StringComparison.OrdinalIgnoreCase);
-                float posY = isDecal ? DecalHeightY : isLow ? LowPropHeightY : PropHeightY;
+                float posY = isDecal
+                    ? DecalHeightY
+                    : isLow
+                        ? LowPropHeightY
+                        : propOcclusionMat != null
+                            ? OcclusionDepthMapper.WorldZToDepthY(wz, worldRect)
+                            : PropHeightY;
                 go.transform.localPosition = new Vector3(wx, posY, wz);
                 go.transform.localRotation = Quaternion.Euler(90f, -pl.rotateDeg, 0f);
                 go.transform.localScale = new Vector3(s, s, 1f);
@@ -361,6 +370,14 @@ namespace MmorpgClient.World.CurrentMaps
                 sr.sprite = entry.sprite;
                 sr.flipX = pl.flipX;
                 sr.spriteSortPoint = SpriteSortPoint.Pivot;
+                if (isDecal || isLow)
+                {
+                    if (groundOverlayMat != null) sr.sharedMaterial = groundOverlayMat;
+                }
+                else if (propOcclusionMat != null)
+                {
+                    sr.sharedMaterial = propOcclusionMat;
+                }
                 // 与 QdaoBoySpriteAnimator.WorldSortingOrder（俯视相机 -z*10）严格同轨，保证主角与建筑按脚底 Z 真遮挡
                 sr.sortingOrder = isDecal
                     ? (minMapOrder - 600)
@@ -383,6 +400,7 @@ namespace MmorpgClient.World.CurrentMaps
                     sh.transform.localScale = new Vector3(shW, shH, 1f);
                     var shSr = sh.AddComponent<SpriteRenderer>();
                     shSr.sprite = shadowSprite;
+                    if (groundOverlayMat != null) shSr.sharedMaterial = groundOverlayMat;
                     float op = pl.shadowOpacity > 0.01f ? pl.shadowOpacity : 0.34f;
                     shSr.color = new Color(0.10f, 0.20f, 0.22f, op);
                     shSr.sortingOrder = minMapOrder - 500;

@@ -148,8 +148,8 @@ namespace MmorpgClient.UI.Ugui.Pet
                 item.Value.SetInteractable(available);
                 (available ? ready : missing).Add(item.Value.Label.text);
             }
-            if (_status != null) _status.text = UiText.Get(UiTextIds.UI_PET_0012) + string.Join("、", ready) +
-                (missing.Count > 0 ? UiText.Get(UiTextIds.UI_PET_0013) + string.Join("、", missing) : string.Empty);
+            if (_status != null) _status.text = UiText.Get(UiTextIds.UI_PET_0012) + string.Join(UiText.Get(UiTextIds.COMMON_LIST_SEPARATOR), ready) +
+                (missing.Count > 0 ? UiText.Get(UiTextIds.UI_PET_0013) + string.Join(UiText.Get(UiTextIds.COMMON_LIST_SEPARATOR), missing) : string.Empty);
         }
 
         public bool Play(string action)

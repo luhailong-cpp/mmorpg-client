@@ -419,9 +419,8 @@ namespace MmorpgClient.UI.Ugui.Ranked
             string stateTag = s.State == RankedSeasonState.Settling ? UiText.Get(UiTextIds.UI_RANKED_0093)
                 : s.State == RankedSeasonState.Closed ? UiText.Get(UiTextIds.UI_RANKED_0094) : UiText.Get(UiTextIds.GAME_FESTIVALBEAST_0121);
             string periodTag = FormatSeasonWindow(s.StartMs, s.EndMs);
-            _seasonTitleText.text = string.IsNullOrEmpty(periodTag)
-                ? $"{s.SeasonName}（{s.SeasonKey}） · {stateTag}"
-                : $"{s.SeasonName}（{periodTag}） · {stateTag}";
+            _seasonTitleText.text = UiText.Format(UiTextIds.COMMON_NAME_NOTE_FMT, s.SeasonName,
+                string.IsNullOrEmpty(periodTag) ? s.SeasonKey : periodTag) + " · " + stateTag;
             if (p != null)
             {
                 string tier = RankedFormatting.TierDisplayName(p.CurrentTier, p.Qualified);

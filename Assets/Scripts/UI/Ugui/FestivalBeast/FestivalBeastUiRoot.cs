@@ -32,6 +32,7 @@ namespace MmorpgClient.UI.Ugui.FestivalBeast
 
         private Canvas _canvas;
         private RectTransform _safeRoot;
+        private RectTransform _windowSafeRoot;
         private RectTransform _windowLayer;
         private RectTransform _windowDesign;
         private RectTransform _battleDesign;
@@ -227,15 +228,17 @@ namespace MmorpgClient.UI.Ugui.FestivalBeast
 
             _safeRoot = QdaoUguiFactory.CreateStretch("FestivalSafeArea", canvasObj.transform, Vector4.zero);
 
-            _windowLayer = QdaoUguiFactory.CreateStretch("FestivalWindowLayer", _safeRoot, Vector4.zero);
+            var windowCanvasObj = QdaoMaster1to1.CreateWindowCanvas(transform, "FestivalBeastWindowCanvas", 215);
+            _windowSafeRoot = QdaoUguiFactory.CreateStretch("FestivalWindowSafeArea", windowCanvasObj.transform, Vector4.zero);
+            _windowLayer = QdaoUguiFactory.CreateStretch("FestivalWindowLayer", _windowSafeRoot, Vector4.zero);
             var shade = _windowLayer.gameObject.AddComponent<Image>();
             shade.color = new Color(0.02f, 0.08f, 0.06f, 0.58f);
             shade.raycastTarget = true;
-            _windowDesign = QdaoUguiFactory.CreateCenteredRect("FestivalWindowDesign", _windowLayer, 2560f, 1080f);
-            AddFit(_windowDesign);
+            _windowLayer.gameObject.AddComponent<MmorpgClient.World.Tianyong.GameplayInputBlocker>();
+            _windowDesign = QdaoUguiFactory.CreateStretch("FestivalWindowDesign", _windowLayer, Vector4.zero);
             _windowLayer.gameObject.SetActive(false);
 
-            var mainObj = QdaoUguiFactory.CreateRect("FestivalBeastMainPanel", _windowDesign, 0f, 0f, 2560f, 1080f);
+            var mainObj = QdaoUguiFactory.CreateStretch("FestivalBeastMainPanel", _windowDesign, Vector4.zero);
             _mainPanel = mainObj.gameObject.AddComponent<FestivalBeastMainPanel>();
             _mainPanel.Configure(
                 HideWindows,
@@ -247,7 +250,7 @@ namespace MmorpgClient.UI.Ugui.FestivalBeast
                 OpenAppearance);
             _mainPanel.Hide();
 
-            var rulesObj = QdaoUguiFactory.CreateRect("FestivalBeastRulesDialog", _windowDesign, 0f, 0f, 2560f, 1080f);
+            var rulesObj = QdaoUguiFactory.CreateStretch("FestivalBeastRulesDialog", _windowDesign, Vector4.zero);
             _rulesDialog = rulesObj.gameObject.AddComponent<FestivalBeastRulesDialog>();
             _rulesDialog.Configure(CloseRules);
             _rulesDialog.Hide();
@@ -526,13 +529,21 @@ namespace MmorpgClient.UI.Ugui.FestivalBeast
             _safeRoot.anchorMax = max;
             _safeRoot.offsetMin = Vector2.zero;
             _safeRoot.offsetMax = Vector2.zero;
+            if (_windowSafeRoot != null)
+            {
+                _windowSafeRoot.anchorMin = min;
+                _windowSafeRoot.anchorMax = max;
+                _windowSafeRoot.offsetMin = Vector2.zero;
+                _windowSafeRoot.offsetMax = Vector2.zero;
+            }
         }
 
         private static void AddFit(RectTransform rect)
         {
             if (rect == null) return;
-            var fit = rect.gameObject.GetComponent<GameplayDesignFit>() ?? rect.gameObject.AddComponent<GameplayDesignFit>();
-            fit.enabled = true;
+            var fit = rect.gameObject.GetComponent<EquipmentUiFit>() ?? rect.gameObject.AddComponent<EquipmentUiFit>();
+            fit.referenceSize = new Vector2(2560f, 1080f);
+            fit.Fit();
         }
 
         private void HandleEscapeKey()

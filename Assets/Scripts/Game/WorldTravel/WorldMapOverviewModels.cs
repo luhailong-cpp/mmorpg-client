@@ -275,7 +275,7 @@ namespace MmorpgClient.Game.WorldTravel
                 ulong remainSec = (overview.Tide.EndsAtMs - overview.ServerTimeMs) / 1000UL;
                 ulong remainMin = Math.Max(1UL, (remainSec + 59UL) / 60UL);
                 if (sb.Length > 0) sb.Append(" · ");
-                sb.Append(UiText.Get(UiTextIds.GAME_WORLDTRAVEL_0040)).Append(remainMin).Append(UiText.Get(UiTextIds.GAME_JUBAOZHAI_0046));
+                sb.Append(UiText.Format(UiTextIds.GAME_WORLDTRAVEL_0040, remainMin));
             }
             if (item.HasMysteryMerchant)
             {

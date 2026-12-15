@@ -1,13 +1,79 @@
 using System;
 using System.Collections.Generic;
+using MmorpgClient.Localization;
 using UnityEngine;
 
 namespace MmorpgClient.Game.WorldTravel
 {
-    /// <summary>加载全量 52 图世界传送门拓扑、7 大地理模块与图内预烘焙步行距离。</summary>
+    /// <summary>加载世界传送门拓扑、地理模块与图内预烘焙步行距离，并统一给出地图和模块的显示名。</summary>
     public static class WorldPortalCatalog
     {
         public const string ResourcePath = "World/QdaoMaps20261102/world_portals";
+
+        // 大地图、区域面板、出口路牌、寻路提示和踏入横幅都从这里取名。拓扑 JSON 里的中文名只给还没登记的新图兜底，
+        // 漏登记由 WorldPortalAndTopologyTests 拦下。
+        private static readonly Dictionary<uint, uint> SceneNameTextIds = new()
+        {
+            { 1u, UiTextIds.GAME_CITYNPC_0222 },
+            { 3u, UiTextIds.GAME_GUILD_0252 },
+            { 4u, UiTextIds.UI_GAMEPLAY_1183 },
+            { 6u, UiTextIds.UI_GAMEPLAY_1184 },
+            { 10u, UiTextIds.UI_GAMEPLAY_1188 },
+            { 11u, UiTextIds.UI_GAMEPLAY_1189 },
+            { 12u, UiTextIds.UI_GAMEPLAY_1190 },
+            { 14u, UiTextIds.UI_GAMEPLAY_1192 },
+            { 15u, UiTextIds.UI_GAMEPLAY_1193 },
+            { 16u, UiTextIds.UI_GAMEPLAY_1194 },
+            { 22u, UiTextIds.UI_GAMEPLAY_1195 },
+            { 23u, UiTextIds.UI_GAMEPLAY_1196 },
+            { 24u, UiTextIds.UI_GAMEPLAY_1197 },
+            { 25u, UiTextIds.UI_GAMEPLAY_1198 },
+            { 27u, UiTextIds.UI_GAMEPLAY_1200 },
+            { 28u, UiTextIds.UI_GAMEPLAY_1201 },
+            { 29u, UiTextIds.UI_GAMEPLAY_1202 },
+            { 30u, UiTextIds.UI_GAMEPLAY_1203 },
+            { 31u, UiTextIds.GAME_WORLDTRAVEL_0083 },
+            { 33u, UiTextIds.GAME_WORLDTRAVEL_0084 },
+            { 34u, UiTextIds.GAME_WORLDTRAVEL_0085 },
+            { 35u, UiTextIds.GAME_WORLDTRAVEL_0086 },
+            { 1000u, UiTextIds.UI_GAMEPLAY_1204 },
+            { 1007u, UiTextIds.UI_GAMEPLAY_1205 },
+            { 2000u, UiTextIds.UI_GAMEPLAY_1206 },
+            { 3000u, UiTextIds.UI_GAMEPLAY_1207 },
+            { 4000u, UiTextIds.UI_GAMEPLAY_1208 },
+            { 6000u, UiTextIds.UI_GAMEPLAY_1209 },
+            { 7000u, UiTextIds.GAME_WORLDTRAVEL_0087 },
+            { 7001u, UiTextIds.UI_GAMEPLAY_1210 },
+            { 8000u, UiTextIds.UI_GAMEPLAY_1211 },
+            { 8100u, UiTextIds.UI_GAMEPLAY_1213 },
+            { 8200u, UiTextIds.UI_GAMEPLAY_1214 },
+            { 9000u, UiTextIds.UI_GAMEPLAY_1215 },
+            { 10100u, UiTextIds.UI_GAMEPLAY_1216 },
+            { 11000u, UiTextIds.UI_GAMEPLAY_1217 },
+            { 15000u, UiTextIds.UI_GAMEPLAY_1219 },
+            { 18000u, UiTextIds.UI_GAMEPLAY_1220 },
+            { 19000u, UiTextIds.UI_GAMEPLAY_1221 },
+            { 19002u, UiTextIds.UI_GAMEPLAY_1222 },
+            { 20000u, UiTextIds.UI_GAMEPLAY_1223 },
+            { 23000u, UiTextIds.UI_GAMEPLAY_1224 },
+            { 23007u, UiTextIds.UI_GAMEPLAY_1225 },
+            { 24000u, UiTextIds.UI_GAMEPLAY_1226 },
+            { 40140u, UiTextIds.UI_GAMEPLAY_1228 },
+            { 41081u, UiTextIds.UI_GAMEPLAY_1229 },
+            { 50001u, UiTextIds.UI_GAMEPLAY_1230 },
+            { 60000u, UiTextIds.UI_GAMEPLAY_1231 },
+        };
+
+        private static readonly Dictionary<string, (uint Name, uint Subtitle)> RegionTextIds = new(StringComparer.Ordinal)
+        {
+            { "central", (UiTextIds.GAME_WORLDTRAVEL_0069, UiTextIds.GAME_WORLDTRAVEL_0076) },
+            { "east_sea", (UiTextIds.GAME_WORLDTRAVEL_0070, UiTextIds.GAME_WORLDTRAVEL_0077) },
+            { "riverlands", (UiTextIds.GAME_WORLDTRAVEL_0071, UiTextIds.GAME_WORLDTRAVEL_0078) },
+            { "woods", (UiTextIds.GAME_WORLDTRAVEL_0072, UiTextIds.GAME_WORLDTRAVEL_0079) },
+            { "west_peaks", (UiTextIds.GAME_WORLDTRAVEL_0073, UiTextIds.GAME_WORLDTRAVEL_0080) },
+            { "north_snow", (UiTextIds.GAME_WORLDTRAVEL_0074, UiTextIds.GAME_WORLDTRAVEL_0081) },
+            { "underworld", (UiTextIds.GAME_WORLDTRAVEL_0075, UiTextIds.GAME_WORLDTRAVEL_0082) },
+        };
 
         private static WorldPortalGraph _graph;
         private static bool _loaded;
@@ -133,14 +199,23 @@ namespace MmorpgClient.Game.WorldTravel
             _loaded = true;
         }
 
-        /// <summary>返回更具可读性的地图显示名（对数字占位名如“地图 01000”自动提供中文地名）。</summary>
+        /// <summary>地图显示名，随界面语种变化。没登记的新图先用拓扑里的中文名，再用 <paramref name="fallback"/>。</summary>
         public static string ResolveFriendlyName(uint sceneId, string fallback)
         {
+            if (SceneNameTextIds.TryGetValue(sceneId, out uint textId)) return UiText.Get(textId);
             var meta = Graph?.FindSceneMeta(sceneId);
             if (meta != null && !string.IsNullOrWhiteSpace(meta.DisplayName))
                 return meta.DisplayName;
             return fallback ?? "";
         }
+
+        /// <summary>地理模块显示名，随界面语种变化；没登记的新模块用拓扑里的中文名。</summary>
+        public static string ResolveRegionName(WorldRegionModule region)
+            => RegionTextIds.TryGetValue(region.Id, out var textIds) ? UiText.Get(textIds.Name) : region.Name;
+
+        /// <summary>地理模块副标题，规则同 <see cref="ResolveRegionName"/>。</summary>
+        public static string ResolveRegionSubtitle(WorldRegionModule region)
+            => RegionTextIds.TryGetValue(region.Id, out var textIds) ? UiText.Get(textIds.Subtitle) : region.Subtitle;
 
         [Serializable]
         private sealed class RawTopologyFile

@@ -459,7 +459,7 @@ namespace MmorpgClient.UI.Ugui.Jubaozhai
             if (model.HideReferenceCurve)
             {
                 DrawAlertBanner(body, "MarketP50GuardBanner", 24f, 4f, 1740f, 76f,
-                    $"{model.Headline}（{model.SampleText}）· {model.SubNotice}", highDanger: false);
+                    UiText.Format(UiTextIds.UI_JUBAOZHAI_0340, model.Headline, model.SampleText, model.SubNotice), highDanger: false);
             }
             else
             {
@@ -551,7 +551,7 @@ namespace MmorpgClient.UI.Ugui.Jubaozhai
             float columnsTop = 104f;
             if (diff.HasChanges)
             {
-                string diffSummary = diff.BannerText + "\n" + string.Join("；", diff.DiffLines);
+                string diffSummary = diff.BannerText + "\n" + string.Join(UiText.Get(UiTextIds.COMMON_CLAUSE_SEPARATOR), diff.DiffLines);
                 DrawAlertBanner(body, "FaceToFaceDiffBanner", 24f, 100f, 2072f, 96f, diffSummary, highDanger: true);
                 columnsTop = 206f;
             }

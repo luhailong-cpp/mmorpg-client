@@ -46,9 +46,10 @@ namespace MmorpgClient.UI.Ugui.Social
             var entry=GameplayUiArt.Button(_hud,UiText.Get(UiTextIds.UI_SOCIAL_0012),EntryX,EntryY,BattleUiStyle.HudEntryWidth,BattleUiStyle.HudEntryHeight,Toggle,true,fontSize:32);entry.name="SocialEntry";
             _entryText=entry.GetComponentInChildren<TMP_Text>();
             WorldHudNavigation.Register(WorldHudEntry.Social,(RectTransform)entry.transform,entry,_entryText);
-            Window=new SocialWindow(design,State);Window.RefreshRequested+=channel=>{if(_available)Client?.Refresh(channel);};Window.SendRequested+=(channel,text)=>{if(_available)Client?.Send(channel,text);};Window.ReportRequested+=(channel,msg,reason,detail)=>{if(_available&&msg!=null)Client?.Report(channel,msg.Sender,msg.TimeMs,reason,detail);};_hud.gameObject.SetActive(false);
+            var windowCanvas=QdaoMaster1to1.CreateWindowCanvas(transform,"SocialWindowCanvas",190);
+            Window=new SocialWindow(windowCanvas.transform,State);Window.RefreshRequested+=channel=>{if(_available)Client?.Refresh(channel);};Window.SendRequested+=(channel,text)=>{if(_available)Client?.Send(channel,text);};Window.ReportRequested+=(channel,msg,reason,detail)=>{if(_available&&msg!=null)Client?.Report(channel,msg.Sender,msg.TimeMs,reason,detail);};_hud.gameObject.SetActive(false);
             Window.TeamInviteRequested += id => { if (_available) Team.TeamUiRoot.Instance?.OpenInviteForPlayer(id); };
-            FriendRequests = new FriendRequestsWindow(design);
+            FriendRequests = new FriendRequestsWindow(windowCanvas.transform);
             Window.FriendRequestsRequested += OpenFriendRequests;
         }
         private void Update()

@@ -115,8 +115,8 @@
         "name": "Bone_HairBack",
         "parent": "Bone_Head",
         "pos": [
-          436.0,
-          386.0
+          374.0,
+          378.0
         ],
         "length": 220.0
       },
@@ -208,16 +208,15 @@
         "bone": "Bone_HairBack",
         "order": 10,
         "pivot": [
-          0.74,
-          0.82
+          0.81,
+          0.69
         ],
-        "targetHeight": 300,
+        "targetHeight": 170,
         "restAngle": 0.0,
         "offset": [
           0.0,
           0.0
-        ],
-        "flipX": true
+        ]
       },
       {
         "id": "cape_scarf",
@@ -314,10 +313,10 @@
         "bone": "Bone_Spine",
         "order": 50,
         "pivot": [
-          0.5,
+          0.51,
           0.16
         ],
-        "targetHeight": 225,
+        "targetHeight": 235,
         "restAngle": 0.0,
         "offset": [
           0.0,
@@ -344,14 +343,14 @@
         "bone": "Bone_Head",
         "order": 70,
         "pivot": [
-          0.72,
-          0.13
+          0.633,
+          0.04
         ],
         "targetHeight": 415,
         "restAngle": 0.0,
         "offset": [
-          0.0,
-          2.0
+          2.0,
+          18.0
         ]
       },
       {

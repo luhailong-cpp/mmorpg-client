@@ -199,21 +199,19 @@ namespace MmorpgClient.UI.Ugui.TrialJournal
             uint lastErrorTipId = 0u)
         {
             _demoBadgeVisible = demoMode;
-            if (liveSnapshot != null && liveSnapshot.Available)
+            // 有快照就以它为准，包括服务端答复「整本不可用」：这时不拿旧记录顶着，把原因显示出来。断线或重新读取、手上没有快照时，才沿用上一份。
+            if (liveSnapshot != null)
             {
-                _lastValidSnapshot = liveSnapshot;
+                _lastValidSnapshot = liveSnapshot.Available ? liveSnapshot : null;
             }
-            else if (liveSnapshot == null && ready && !requiresReconnect && !snapshotPending)
+            else if (ready && !requiresReconnect && !snapshotPending)
             {
                 _lastValidSnapshot = null;
             }
 
-            var effectiveSnapshot = (liveSnapshot != null && liveSnapshot.Available)
-                ? liveSnapshot
-                : _lastValidSnapshot;
-
+            var effectiveSnapshot = _lastValidSnapshot;
             var view = TrialJournalUiState.Evaluate(
-                effectiveSnapshot, snapshotPending, actionPending, ready,
+                effectiveSnapshot ?? liveSnapshot, snapshotPending, actionPending, ready,
                 requiresReconnect, clientStatus, statusIsError,
                 _activeTab, _selectedEntryId,
                 lastErrorTipId);
@@ -435,7 +433,7 @@ namespace MmorpgClient.UI.Ugui.TrialJournal
                 loading);
 
             // 2. 分节标题条 (section_plate, 14, 133, 372×56)
-            string sectionTitle = loading ? UiText.Get(UiTextIds.UI_TRIALJOURNAL_0050)
+            string sectionTitle = loading && !view.Unavailable ? UiText.Get(UiTextIds.UI_TRIALJOURNAL_0050)
                 : _activeTab == TrialJournalNavTab.Milestones ? UiText.Get(UiTextIds.UI_TRIALJOURNAL_0033)
                 : _activeTab == TrialJournalNavTab.Breakthrough ? UiText.Get(UiTextIds.UI_TRIALJOURNAL_0027)
                 : _activeTab == TrialJournalNavTab.ThreeRealms ? UiText.Get(UiTextIds.UI_TRIALJOURNAL_0029)
@@ -884,7 +882,7 @@ namespace MmorpgClient.UI.Ugui.TrialJournal
                 if (!string.IsNullOrEmpty(m.GrantAppearanceName)) rewardParts.Add(UiText.Format(UiTextIds.UI_TRIALJOURNAL_0102,m.GrantAppearanceName));
                 if (!string.IsNullOrEmpty(m.GrantPetCosmeticName)) rewardParts.Add(UiText.Format(UiTextIds.UI_TRIALJOURNAL_0103,m.GrantPetCosmeticName));
                 if (!string.IsNullOrEmpty(m.GrantSkillVfxName)) rewardParts.Add(UiText.Format(UiTextIds.UI_TRIALJOURNAL_0104,m.GrantSkillVfxName));
-                if (!string.IsNullOrEmpty(m.CommentaryTitle)) rewardParts.Add($"《{m.CommentaryTitle}》");
+                if (!string.IsNullOrEmpty(m.CommentaryTitle)) rewardParts.Add(UiText.Format(UiTextIds.COMMON_BOOK_TITLE_FMT, m.CommentaryTitle));
                 TrialJournalUiArt.Label("Rewards", card.transform, textX, 48f, textW, 28f,
                     UiText.Get(UiTextIds.UI_TRIALJOURNAL_0105) + string.Join(" · ", rewardParts), 16.5f, TrialJournalUiArt.Sub);
 
@@ -1018,7 +1016,7 @@ namespace MmorpgClient.UI.Ugui.TrialJournal
             uint totalPerm = snapshot != null && snapshot.TotalPermanentSeals > 0u ? snapshot.TotalPermanentSeals : 27u;
             uint tol = totalPerm > view.GrandmasterRequiredSeals ? totalPerm - view.GrandmasterRequiredSeals : 0u;
             string unlockSummary = loading
-                ? UiText.Get(UiTextIds.UI_TRIALJOURNAL_0111)
+                ? (view.Unavailable ? view.AlertText : UiText.Get(UiTextIds.UI_TRIALJOURNAL_0111))
                 : tol > 0u
                     ? UiText.Format(UiTextIds.UI_TRIALJOURNAL_0112,view.GrandmasterRequiredSeals,tol)
                     : UiText.Format(UiTextIds.UI_TRIALJOURNAL_0113,view.GrandmasterRequiredSeals);
@@ -1083,7 +1081,8 @@ namespace MmorpgClient.UI.Ugui.TrialJournal
                     }
                 });
 
-            string footnote = loading ? UiText.Get(UiTextIds.UI_TRIALJOURNAL_0117)
+            string footnote = view.Unavailable ? ""
+                : loading ? UiText.Get(UiTextIds.UI_TRIALJOURNAL_0117)
                 : view.GrandmasterClaimed ? UiText.Get(UiTextIds.UI_TRIALJOURNAL_0118)
                 : view.GrandmasterClaimable ? UiText.Get(UiTextIds.UI_TRIALJOURNAL_0119)
                 : UiText.Get(UiTextIds.UI_TRIALJOURNAL_0120);
@@ -1211,7 +1210,7 @@ namespace MmorpgClient.UI.Ugui.TrialJournal
                 float bodyX = hasSidebar ? 356f : 72f;
                 float bodyW = hasSidebar ? 624f : 896f;
                 TrialJournalUiArt.Label("Title", card.transform, bodyX, 148f, bodyW, 42f,
-                    $"《{_readingCommentary.Title}》", 26f, TrialJournalUiArt.Jade, bold: true,
+                    UiText.Format(UiTextIds.COMMON_BOOK_TITLE_FMT, _readingCommentary.Title), 26f, TrialJournalUiArt.Jade, bold: true,
                     alignment: TextAlignmentOptions.Center);
                 TrialJournalUiArt.Label("Body", card.transform, bodyX, 206f, bodyW, 316f,
                     _readingCommentary.Body, 21f, TrialJournalUiArt.Ink, bold: false, wrap: true,

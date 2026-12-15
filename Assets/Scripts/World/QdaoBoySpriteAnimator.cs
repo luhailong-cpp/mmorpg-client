@@ -269,6 +269,18 @@ namespace MmorpgClient.World
             return SelectDirectionRaw(yaw);
         }
 
+        /// <summary>
+        /// 2D 骨骼双朝向水平判定：沿相机屏幕右向投影超过死区（sin≈0.15，约 ±8.6°）即随真实水平位移切向，
+        /// 既避免纯上/下移动抖动，又消除大角度斜上/斜下点击寻路时反向滑步。
+        /// </summary>
+        public static bool ResolveSkeletalFacingEast(float relativeYawDegrees, bool currentFacingEast)
+        {
+            float screenRight = Mathf.Sin(relativeYawDegrees * Mathf.Deg2Rad);
+            if (screenRight > 0.15f) return true;
+            if (screenRight < -0.15f) return false;
+            return currentFacingEast;
+        }
+
         /// <summary>Change artwork in place without moving the actor or adding another shadow.</summary>
         public bool SetAppearance(string characterId)
         {
@@ -1068,8 +1080,7 @@ namespace MmorpgClient.World
                 var movementYaw = Mathf.Atan2(delta.x, delta.z) * Mathf.Rad2Deg;
                 var relativeYaw = Mathf.Repeat(movementYaw - cameraYaw, 360f);
                 _lastDirection = SelectDirection(relativeYaw, _lastDirection);
-                if (_lastDirection >= 1 && _lastDirection <= 3) _actionFacesEast = true;
-                else if (_lastDirection >= 5 && _lastDirection <= 7) _actionFacesEast = false;
+                _actionFacesEast = ResolveSkeletalFacingEast(relativeYaw, _actionFacesEast);
                 State = LocomotionState.Run;
                 if (_mountRig != null)
                 {

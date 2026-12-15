@@ -33,6 +33,7 @@ namespace MmorpgClient.UI.Ugui
         {
             public readonly string ResourcePath;
             public readonly float Aspect;
+            public readonly float NativeWidth, NativeHeight;
             public readonly float TitleNx, TitleNy, TitleNw, TitleNh;
             public readonly float CloseNcx, CloseNcy, CloseNhitW, CloseNhitH;
             public readonly float ParchmentNx, ParchmentNy, ParchmentNw, ParchmentNh;
@@ -40,12 +41,15 @@ namespace MmorpgClient.UI.Ugui
             public ShellMetrics(
                 string resourcePath,
                 float aspect,
+                float nativeWidth, float nativeHeight,
                 float titleNx, float titleNy, float titleNw, float titleNh,
                 float closeNcx, float closeNcy, float closeNhitW, float closeNhitH,
                 float parchmentNx, float parchmentNy, float parchmentNw, float parchmentNh)
             {
                 ResourcePath = resourcePath;
                 Aspect = aspect;
+                NativeWidth = nativeWidth;
+                NativeHeight = nativeHeight;
                 TitleNx = titleNx;
                 TitleNy = titleNy;
                 TitleNw = titleNw;
@@ -88,42 +92,42 @@ namespace MmorpgClient.UI.Ugui
         public static ShellMetrics GetMetrics(QdaoWindowShellKind kind) => kind switch
         {
             QdaoWindowShellKind.CoreWide => new ShellMetrics(
-                "UI/Ugui/WindowShellsV3/core_wide_shell", 2.32955f,
+                "UI/Ugui/WindowShellsV3/core_wide_shell", 2.32955f, 1640f, 704f,
                 0.39268f, 0.06960f, 0.22622f, 0.07386f,
                 0.94634f, 0.10369f, 0.05122f, 0.11932f,
                 0.07683f, 0.13778f, 0.85610f, 0.77557f),
             QdaoWindowShellKind.ShopTreasure => new ShellMetrics(
-                "UI/Ugui/WindowShellsV3/shop_treasure_shell", 2.13389f,
+                "UI/Ugui/WindowShellsV3/shop_treasure_shell", 2.13389f, 2040f, 956f,
                 0.39853f, 0.06695f, 0.20588f, 0.05753f,
                 0.94706f, 0.09414f, 0.04755f, 0.10146f,
                 0.08676f, 0.14017f, 0.82990f, 0.78556f),
             QdaoWindowShellKind.FestivalSpring => new ShellMetrics(
-                "UI/Ugui/WindowShellsV3/festival_spring_shell", 2.08068f,
+                "UI/Ugui/WindowShellsV3/festival_spring_shell", 2.08068f, 1960f, 942f,
                 0.37755f, 0.07962f, 0.25306f, 0.05945f,
                 0.95842f, 0.10456f, 0.04745f, 0.09873f,
                 0.07806f, 0.14650f, 0.85357f, 0.79406f),
             QdaoWindowShellKind.ArenaScroll => new ShellMetrics(
-                "UI/Ugui/WindowShellsV3/arena_scroll_shell", 1.87564f,
+                "UI/Ugui/WindowShellsV3/arena_scroll_shell", 1.87564f, 1840f, 981f,
                 0.38370f, 0.06116f, 0.24239f, 0.06116f,
                 0.95136f, 0.09786f, 0.05543f, 0.10398f,
                 0.07609f, 0.12742f, 0.85380f, 0.78491f),
             QdaoWindowShellKind.PortraitCoreTall => new ShellMetrics(
-                "UI/Ugui/WindowShellsV3/Portrait/portrait_core_tall_shell", 0.68197f,
+                "UI/Ugui/WindowShellsV3/Portrait/portrait_core_tall_shell", 0.68197f, 995f, 1459f,
                 0.33065f, 0.04524f, 0.35276f, 0.03633f,
                 0.90905f, 0.06340f, 0.09347f, 0.06374f,
                 0.15879f, 0.09801f, 0.69347f, 0.83208f),
             QdaoWindowShellKind.PortraitShopTreasure => new ShellMetrics(
-                "UI/Ugui/WindowShellsV3/Portrait/portrait_shop_treasure_shell", 0.65592f,
+                "UI/Ugui/WindowShellsV3/Portrait/portrait_shop_treasure_shell", 0.65592f, 997f, 1520f,
                 0.31494f, 0.05132f, 0.38716f, 0.04013f,
                 0.92277f, 0.06447f, 0.09930f, 0.06513f,
                 0.18556f, 0.12566f, 0.64694f, 0.77171f),
             QdaoWindowShellKind.PortraitDialogCompact => new ShellMetrics(
-                "UI/Ugui/WindowShellsV3/Portrait/portrait_dialog_compact_shell", 0.90750f,
+                "UI/Ugui/WindowShellsV3/Portrait/portrait_dialog_compact_shell", 0.90750f, 883f, 973f,
                 0.31710f, 0.06064f, 0.36693f, 0.05139f,
                 0.91846f, 0.08325f, 0.08154f, 0.07400f,
                 0.14383f, 0.14697f, 0.70668f, 0.76876f),
             _ => new ShellMetrics(
-                "UI/Ugui/WorldHudV3/core_hub_shell", 1.51574f,
+                "UI/Ugui/WorldHudV3/core_hub_shell", 1.51574f, 1493f, 985f,
                 0.34695f, 0.05787f, 0.31882f, 0.06904f,
                 0.93269f, 0.09036f, 0.05626f, 0.08528f,
                 0.10500f, 0.14800f, 0.79000f, 0.76000f),

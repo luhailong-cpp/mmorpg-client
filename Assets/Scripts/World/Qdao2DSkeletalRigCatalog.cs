@@ -635,6 +635,7 @@ namespace MmorpgClient.World
             return string.IsNullOrEmpty(path) ? null : Resources.Load<GameObject>(path);
         }
 
+        /// <summary>骨骼素材的中文开发名，只在沙盒场景的换装展示里出现，所以不进文案表；玩家看到的名字取 <see cref="QdaoCharacterCatalog.ResolvePlayerFacingName"/>。</summary>
         public static string ResolveDisplayName(string characterId)
         {
             switch (characterId)

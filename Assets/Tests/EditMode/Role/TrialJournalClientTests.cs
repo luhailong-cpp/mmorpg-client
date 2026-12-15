@@ -611,6 +611,39 @@ namespace MmorpgClient.Tests.EditMode.Role
         }
 
         [Test]
+        public void UiState_ShowsTheServerReasonWhenUnavailableOrReadOnly()
+        {
+            // 整本不可用：显示原因，不停在「正在读取」。
+            var unavailable = TrialJournalUiState.Evaluate(
+                new TrialJournalSnapshot { Available = false, UnavailableReason = "@@i18n:202210" },
+                false, false, true, false, "", false, TrialJournalNavTab.Overview, 0u);
+            Assert.That(unavailable.Unavailable, Is.True);
+            Assert.That(unavailable.AlertText, Is.EqualTo("试炼志暂不可用"));
+            Assert.That(unavailable.FooterText, Is.EqualTo("试炼志暂不可用"));
+            Assert.That(unavailable.OnlineWriteEnabled, Is.False);
+
+            // 战斗中：按钮置灰，同时说明为什么。
+            var inBattle = new TrialJournalSnapshot
+            {
+                Available = true,
+                CanOperate = false,
+                ActionUnavailableReason = "@@i18n:202208",
+                TotalPermanentLitSeals = 7,
+                TotalPermanentSeals = 27,
+            };
+            var readOnly = TrialJournalUiState.Evaluate(inBattle, false, false, true, false, "", false,
+                TrialJournalNavTab.Overview, 0u);
+            Assert.That(readOnly.OnlineWriteEnabled, Is.False);
+            Assert.That(readOnly.AlertText, Does.Contain("请在结算后重试"));
+            Assert.That(readOnly.AlertTone, Is.EqualTo(TrialJournalBannerTone.Warn));
+
+            // 断线提示更要紧，不被盖掉。
+            var disconnected = TrialJournalUiState.Evaluate(inBattle, false, false, false, true,
+                TrialJournalClient.RecoveryMessage, true, TrialJournalNavTab.Overview, 0u);
+            Assert.That(disconnected.AlertText, Is.EqualTo(TrialJournalClient.RecoveryMessage));
+        }
+
+        [Test]
         public void TrialJournalV4_SeasonS2ToS10LabelsAndHonorBadgeFallbacks()
         {
             var expectedSeasonNames = new (uint sid, string name, string honorPath)[]

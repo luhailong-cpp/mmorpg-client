@@ -521,7 +521,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                     epilogueUnlocked ? AppearanceUiArt.DeepJade : AppearanceUiArt.SeriesDimBg);
             }
             string titleHint = !string.IsNullOrWhiteSpace(series.EpilogueTitle)
-                ? $"《{series.EpilogueTitle}》" : UiText.Get(UiTextIds.UI_GAMEPLAY_0206);
+                ? UiText.Format(UiTextIds.COMMON_BOOK_TITLE_FMT, series.EpilogueTitle) : UiText.Get(UiTextIds.UI_GAMEPLAY_0206);
             _seriesEpilogueBtnLabel.text = epilogueUnlocked
                 ? UiText.Format(UiTextIds.UI_GAMEPLAY_0207,epilogue.EpilogueTitle)
                 : UiText.Format(UiTextIds.UI_GAMEPLAY_0208,titleHint);
@@ -538,7 +538,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             {
                 ApplySealVisual(_seriesEpilogueSealIcon, _seriesEpilogueSealFallbackBg, _seriesEpilogueSealFallbackLabel,
                     epilogue.SeriesKey, completed: true);
-                _seriesEpilogueTitleText.text = $"《{epilogue.EpilogueTitle}》";
+                _seriesEpilogueTitleText.text = UiText.Format(UiTextIds.COMMON_BOOK_TITLE_FMT, epilogue.EpilogueTitle);
                 string badgePart = string.IsNullOrWhiteSpace(epilogue.BadgeName)
                     ? "" : UiText.Format(UiTextIds.UI_GAMEPLAY_0209,epilogue.BadgeName);
                 _seriesEpilogueMetaText.text = UiText.Format(UiTextIds.UI_GAMEPLAY_0210,epilogue.SeriesName,badgePart);

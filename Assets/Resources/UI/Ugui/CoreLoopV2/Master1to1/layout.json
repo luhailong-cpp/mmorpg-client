@@ -1,0 +1,269 @@
+{
+  "schema": "qdao-ui-1to1-layout-v1",
+  "masterWidth": 1920,
+  "masterHeight": 1080,
+  "masterApprovedFiles": [
+    "designs/season-economy-ui-20261124/screens/01-season-boss-trials.png"
+  ],
+  "masterSha256": "8fe8b15b5d65ad5c5060ad5019f487c30810635ec3c9a4ab6fb706ca473b7630",
+  "derivationMethod": "lossless_programmatic_connected_component_inpaint_plus_static_pixel_lock",
+  "aiModelUsed": "none (pure lossless derivation from approved master, zero AI redraw)",
+  "staticLockDiffMax": {
+    "outerTopAndTaiji": 0,
+    "outerBottomFrame": 0,
+    "outerLeftFrameAndTassel": 0,
+    "outerRightFrameAndClose": 0,
+    "leftInkMountainsLower": 0,
+    "fiveRewardIcons": 0
+  },
+  "rects": {
+    "titleMain": [
+      804,
+      68,
+      312,
+      64
+    ],
+    "titleSub": [
+      876,
+      138,
+      168,
+      32
+    ],
+    "closeHit": [
+      1764,
+      64,
+      96,
+      96
+    ],
+    "tab0": [
+      80,
+      200,
+      256,
+      100
+    ],
+    "tab0Label": [
+      182,
+      224,
+      144,
+      52
+    ],
+    "tab1": [
+      92,
+      322,
+      238,
+      92
+    ],
+    "tab1Label": [
+      180,
+      344,
+      140,
+      48
+    ],
+    "tab2": [
+      92,
+      444,
+      238,
+      92
+    ],
+    "tab2Label": [
+      180,
+      466,
+      140,
+      48
+    ],
+    "centerHeading": [
+      384,
+      166,
+      440,
+      56
+    ],
+    "trialJournalBtn": [
+      860,
+      170,
+      286,
+      48
+    ],
+    "centerSubOrAffix": [
+      384,
+      224,
+      762,
+      54
+    ],
+    "card0": [
+      352,
+      294,
+      396,
+      344
+    ],
+    "card1": [
+      758,
+      294,
+      396,
+      344
+    ],
+    "card2": [
+      352,
+      650,
+      396,
+      344
+    ],
+    "card3": [
+      758,
+      650,
+      396,
+      344
+    ],
+    "rightTitlePill": [
+      1264,
+      170,
+      272,
+      54
+    ],
+    "rightShowcase": [
+      1188,
+      230,
+      256,
+      174
+    ],
+    "rightMechHeader": [
+      1478,
+      248,
+      134,
+      36
+    ],
+    "rightMechBody": [
+      1464,
+      292,
+      344,
+      110
+    ],
+    "rightDiffHeading": [
+      1222,
+      412,
+      160,
+      38
+    ],
+    "diffNormalRow": [
+      1192,
+      456,
+      616,
+      94
+    ],
+    "diffHardRow": [
+      1192,
+      558,
+      616,
+      94
+    ],
+    "teamHintText": [
+      1310,
+      668,
+      496,
+      58
+    ],
+    "dropsHeading": [
+      1266,
+      740,
+      150,
+      38
+    ],
+    "rewardRuleText": [
+      1418,
+      742,
+      390,
+      36
+    ],
+    "btnPrimary": [
+      1274,
+      890,
+      442,
+      112
+    ],
+    "loadoutQuickBar": [
+      1192,
+      1002,
+      616,
+      44
+    ]
+  },
+  "assets": {
+    "boss_trials_shell_empty": {
+      "file": "boss_trials_shell_empty.png",
+      "width": 1920,
+      "height": 1080,
+      "sha256": "eaa3c2f83d68e9d4dd74e9ea52c807729b24ab4e67f5c8c09d07886c23e78115"
+    },
+    "boss_card_0": {
+      "file": "boss_card_0.png",
+      "width": 396,
+      "height": 344,
+      "sha256": "cb67c882a974340e36b54f36e5445625cc3ff1c0bf6f7c251a8d7ba5f86f742f"
+    },
+    "boss_card_1": {
+      "file": "boss_card_1.png",
+      "width": 396,
+      "height": 344,
+      "sha256": "bb964fd9a08e5499d1a721ec6b9a2cc50ee6f63419c192eb17a45ee6ce2144c5"
+    },
+    "boss_card_2": {
+      "file": "boss_card_2.png",
+      "width": 396,
+      "height": 344,
+      "sha256": "48557a1e6d3a72795d4147190dc1ab5efd51cf5281a346bf4157d66d1e662097"
+    },
+    "boss_card_3": {
+      "file": "boss_card_3.png",
+      "width": 396,
+      "height": 344,
+      "sha256": "4be7237e0aa0c07941781004ac17b0c0c004c165f54f408f5253a148c8080c3f"
+    },
+    "boss_card_selected_overlay": {
+      "file": "boss_card_selected_overlay.png",
+      "width": 396,
+      "height": 344,
+      "sha256": "63ae7bceab36bae3f3468201ba2b88c4c911b71acc4ed80adbd70df057dd804d"
+    },
+    "boss_showcase_0": {
+      "file": "boss_showcase_0.png",
+      "width": 256,
+      "height": 174,
+      "sha256": "37259a225b93ada347fbb5f606d7c28093cd5d671b8bd514b8f8fc2c59f60b1b"
+    },
+    "boss_showcase_1": {
+      "file": "boss_showcase_1.png",
+      "width": 256,
+      "height": 174,
+      "sha256": "7b58af22b03e7f999a8b5d1cbf5123c1ecefb4820b8e34787eeb397ede887007"
+    },
+    "boss_showcase_2": {
+      "file": "boss_showcase_2.png",
+      "width": 256,
+      "height": 174,
+      "sha256": "f8a85fe898482bb86ef488e1b0e519cab71b0bd7679bfd7734d586211e3ffe7b"
+    },
+    "boss_showcase_3": {
+      "file": "boss_showcase_3.png",
+      "width": 256,
+      "height": 174,
+      "sha256": "26746c33e8a4ea08ce129e668185738f3250f550c4837a4174a719fa3ce5094c"
+    },
+    "diff_row_selected": {
+      "file": "diff_row_selected.png",
+      "width": 616,
+      "height": 94,
+      "sha256": "711d22af91c274bc6bf34eaff4ceb83872c13f6b67c84d911e2bee10862474fd"
+    },
+    "diff_row_normal": {
+      "file": "diff_row_normal.png",
+      "width": 616,
+      "height": 94,
+      "sha256": "1164dfcce91dc3e316e4cd6be34f6f4462a4af79ac643e667d512cd71b164c05"
+    },
+    "btn_primary_ornate": {
+      "file": "btn_primary_ornate.png",
+      "width": 442,
+      "height": 112,
+      "sha256": "2a27c840a1daf354bb4dbe2c1a5bfd0da99d0341363c2f8449ea51f2eadf60d5"
+    }
+  }
+}
