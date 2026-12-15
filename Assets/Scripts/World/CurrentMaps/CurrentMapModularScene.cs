@@ -65,6 +65,7 @@ namespace MmorpgClient.World.CurrentMaps
         {
             public string plate;
             public string macroMap;
+            public bool tintOnly;
             public float detailStrength;
             public bool isoPlaza;
             public string splatMap;
@@ -172,7 +173,7 @@ namespace MmorpgClient.World.CurrentMaps
             try { doc = JsonUtility.FromJson<ModularSceneDoc>(jsonAsset.text); }
             catch (Exception error)
             {
-                Debug.LogError($"[CurrentMapModular] {definition.Key} 清单解析失败，回退常规底图：{error.Message}");
+                Debug.LogError($"[CurrentMapModular] {definition.Key} manifest cannot be parsed; falling back to the regular base map: {error.Message}");
                 return null;
             }
             if (doc == null || doc.terrain == null || doc.props == null || doc.placements == null) return null;
@@ -207,7 +208,7 @@ namespace MmorpgClient.World.CurrentMaps
                 plateTex = LoadModularTexture(sceneFolder, doc.terrain.plate);
                 if (plateTex == null)
                 {
-                    Debug.LogWarning($"[CurrentMapModular] {definition.Key} 缺少 HD-2D 手绘地形底盘：{doc.terrain.plate}，回退常规底图。");
+                    Debug.LogWarning($"[CurrentMapModular] {definition.Key} hand-painted terrain plate is missing; falling back to the regular base map: {doc.terrain.plate}");
                     return false;
                 }
             }
@@ -216,7 +217,7 @@ namespace MmorpgClient.World.CurrentMaps
                 shader = Resources.Load<Shader>(TerrainShaderResourcePath) ?? Shader.Find(TerrainShaderName);
                 if (shader == null || !shader.isSupported)
                 {
-                    Debug.LogWarning("[CurrentMapModular] 缺少 CurrentMapModularTerrain 着色器，回退常规底图。");
+                    Debug.LogWarning("[CurrentMapModular] CurrentMapModularTerrain shader is missing; falling back to the regular base map.");
                     return false;
                 }
 
@@ -229,7 +230,7 @@ namespace MmorpgClient.World.CurrentMaps
                     macroTex = LoadModularTexture(sceneFolder, doc.terrain.macroMap);
                 if (splat == null || layerR == null || layerG == null || layerB == null || layerA == null)
                 {
-                    Debug.LogWarning($"[CurrentMapModular] {definition.Key} 缺少无缝地表贴图，回退常规底图。");
+                    Debug.LogWarning($"[CurrentMapModular] {definition.Key} seamless ground texture is missing; falling back to the regular base map.");
                     return false;
                 }
             }
@@ -291,7 +292,7 @@ namespace MmorpgClient.World.CurrentMaps
                 if (macroTex != null)
                 {
                     terrainMat.SetTexture("_MacroMap", macroTex);
-                    terrainMat.SetFloat("_MacroBlend", 1f);
+                    terrainMat.SetFloat("_MacroBlend", doc.terrain.tintOnly ? 2f : 1f);
                     terrainMat.SetFloat("_DetailStrength", doc.terrain.detailStrength > 0.01f ? doc.terrain.detailStrength : 0.95f);
                 }
                 else

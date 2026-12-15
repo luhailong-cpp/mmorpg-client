@@ -135,11 +135,11 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
             float ratio = (float)walkable / total;
             Assert.That(ratio, Is.GreaterThanOrEqualTo(0.80f), $"云隐仙府可跑面积占比 {ratio:P1} 未达 80%");
             Assert.That(spring.IsWalkable(spring.Spawn), Is.True);
-            Assert.That(spring.IsWalkable(new Vector3(218f, 0f, 146f)), Is.True, "高台礼仪大台阶必须可通行");
-            Assert.That(spring.IsWalkable(new Vector3(112f, 0f, 166f)), Is.True, "汉白玉石拱桥必须可通行");
-            Assert.That(spring.IsWalkable(new Vector3(68f, 0f, 39f)), Is.True, "西南牌楼山门门洞必须可通行");
-            Assert.That(spring.IsWalkable(new Vector3(248f, 0f, 44f)), Is.True, "东南演武高台必须可通行");
-            Assert.That(spring.IsWalkable(new Vector3(30f, 0f, 108f)), Is.False, "翡翠荷花水湾深水必须阻挡");
+            Assert.That(spring.IsWalkable(new Vector3(94.5f, 0f, 134.75f)), Is.True, "高台礼仪大台阶必须可通行");
+            Assert.That(spring.IsWalkable(new Vector3(225.5f, 0f, 140.75f)), Is.True, "汉白玉石拱桥必须可通行");
+            Assert.That(spring.IsWalkable(new Vector3(236f, 0f, 64f)), Is.True, "东南牌楼山门门洞必须可通行");
+            Assert.That(spring.IsWalkable(new Vector3(75f, 0f, 57.5f)), Is.True, "西南演武高台必须可通行");
+            Assert.That(spring.IsWalkable(new Vector3(296f, 0f, 118f)), Is.False, "翡翠荷花水湾深水必须阻挡");
         }
     }
 }

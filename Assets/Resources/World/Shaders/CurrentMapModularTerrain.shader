@@ -14,7 +14,7 @@ Shader "World/CurrentMapModularTerrain"
         _TileScale ("World Tile Repeats (XY)", Vector) = (20, 11.25, 0, 0)
         _SplatUvTransform ("Splat UV Scale(XY) Offset(ZW)", Vector) = (1, 1, 0, 0)
         _WaterDrift ("Water Ripple Drift Speed", Float) = 0.018
-        _MacroBlend ("Macro Terrain Blend", Range(0, 1)) = 0.0
+        _MacroBlend ("Macro Mode (0=Splat, 1=MacroDetail, 2=Sharp170PPU+Tint)", Range(0, 2)) = 0.0
         _DetailStrength ("128-PPU Detail Modulation", Range(0, 2)) = 0.95
         _IsoPlaza ("Isometric 2:1 Plaza UV", Range(0, 1)) = 0.0
     }
@@ -84,9 +84,15 @@ Shader "World/CurrentMapModularTerrain"
             {
                 // EffectiveWorldRect 内 [0..1]，外部按 Clamp 自动无缝延展边界地形，彻底消灭黑边
                 float2 splatUv = saturate(IN.uv * _SplatUvTransform.xy + _SplatUvTransform.zw);
-                half4 splat = SAMPLE_TEXTURE2D(_SplatMap, sampler_SplatMap, splatUv);
-                half weightSum = max(splat.r + splat.g + splat.b + splat.a, 0.0001h);
-                splat /= weightSum;
+                half4 rawSplat = SAMPLE_TEXTURE2D(_SplatMap, sampler_SplatMap, splatUv);
+                half weightSum = max(rawSplat.r + rawSplat.g + rawSplat.b + rawSplat.a, 0.0001h);
+                half4 splat = rawSplat / weightSum;
+
+                // 纯无缝 170 PPU 模式（_MacroBlend >= 1.5 表示纯低频日光调色，彻底消灭低分底图糊边）时锐化地块接缝，消除喷枪糊边
+                half isTintOnly = step(1.5h, _MacroBlend);
+                half4 sharpW = splat * splat * splat;
+                sharpW /= max(sharpW.r + sharpW.g + sharpW.b + sharpW.a, 0.0001h);
+                splat = lerp(splat, sharpW, isTintOnly);
 
                 float2 tiledUv = IN.uv * _TileScale.xy;
                 // 斜 2.5D（45°顺时针偏航 + 30°俯角 = 2:1 轴测投影）时将石板砖缝投影到斜菱格
@@ -105,14 +111,20 @@ Shader "World/CurrentMapModularTerrain"
 
                 half3 rgb = layerR * splat.r + layerG * splat.g + layerB * splat.b + layerA * splat.a;
 
-                // 缘石与池岸自然微暗收边（纯 Splat 模式）
+                // 缘石与池岸 crisp 微暗收边（避免大范围脏黑边，同时清晰勾勒石缘与岸线）
                 half rEdge = saturate(splat.r * (1.0h - splat.r) * 4.0h);
                 half wEdge = saturate(splat.a * (1.0h - splat.a) * 4.0h);
-                rgb *= (1.0h - 0.11h * rEdge) * (1.0h - 0.18h * wEdge);
+                rgb *= (1.0h - 0.14h * rEdge) * (1.0h - 0.22h * wEdge);
 
-                // 手绘宏观纯地形底画 × 128 PPU 高频微纹理叠乘：远看保留手绘美感与斜照光影，近看保持 128 PPU 锐利肌理
-                if (_MacroBlend > 0.001h)
+                if (isTintOnly > 0.5h)
                 {
+                    // 纯低频日光冷暖调色乘算（_MacroMap 仅存 0.85..1.12 柔和光影色温，绝无低分硬轮廓 -> 100% 原生 170 PPU 刀锋锐利）
+                    half3 tint = SAMPLE_TEXTURE2D(_MacroMap, sampler_MacroMap, splatUv).rgb;
+                    rgb = saturate(rgb * lerp(half3(1.0h, 1.0h, 1.0h), tint * 2.0h, saturate(_DetailStrength)));
+                }
+                else if (_MacroBlend > 0.001h)
+                {
+                    // 兼容旧 Macro x Micro 叠乘模式
                     half3 macroRgb = SAMPLE_TEXTURE2D(_MacroMap, sampler_MacroMap, splatUv).rgb;
                     half3 lumaW = half3(0.299h, 0.587h, 0.114h);
                     half dR = (dot(layerR, lumaW) - 0.815h) / 0.815h;

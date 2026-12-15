@@ -2,7 +2,7 @@
   "schemaVersion": 2,
   "mapKey": "yunyin-estate",
   "sceneId": 15,
-  "name": "云隐仙府（40140商业旗舰终稿）",
+  "name": "云隐仙府（天墉城同向SE主轴·40140刀锋超清70-170PPU终稿）",
   "worldRect": {
     "x": 0.0,
     "y": 0.0,
@@ -15,20 +15,21 @@
     "cellSize": 1.0,
     "columns": 320,
     "rows": 208,
-    "spawnX": 132.0,
-    "spawnZ": 88.0,
-    "pixelsPerWorldUnit": 128.0
+    "spawnX": 184.0,
+    "spawnZ": 90.0,
+    "pixelsPerWorldUnit": 170.67
   },
   "terrain": {
-    "macroMap": "macro_ground",
-    "detailStrength": 0.56,
+    "macroMap": "lighting_tint",
+    "tintOnly": true,
+    "detailStrength": 0.55,
     "isoPlaza": true,
     "splatMap": "splatmap",
-    "repeatMeters": 8.0,
-    "plaza": "terrain/tile_jade_plaza",
+    "repeatMeters": 6.0,
+    "plaza": "terrain/tile_plaza_40140",
     "path": "terrain/tile_cobble_path",
-    "grass": "terrain/tile_lush_grass",
-    "water": "terrain/tile_emerald_water"
+    "grass": "terrain/tile_grass_40140",
+    "water": "terrain/tile_water_40140"
   },
   "props": [
     {
@@ -42,25 +43,25 @@
         0.5,
         0.14
       ],
-      "worldHeightM": 27.5,
-      "worldWidthM": 32.19,
+      "worldHeightM": 14.5,
+      "worldWidthM": 16.97,
       "occlusionClass": "tall",
       "festivalLayer": "neutral",
       "castShadow": true
     },
     {
-      "id": "iso_cloister_hall_sw",
-      "texture": "props/iso_cloister_hall_sw",
+      "id": "iso_hd_cloister_hall_sw",
+      "texture": "props/iso_hd_cloister_hall_sw",
       "pixelSize": [
-        825,
-        582
+        1357,
+        964
       ],
       "pivotNorm": [
         0.5,
-        0.18
+        0.16
       ],
-      "worldHeightM": 19.5,
-      "worldWidthM": 27.64,
+      "worldHeightM": 13.4,
+      "worldWidthM": 18.86,
       "occlusionClass": "tall",
       "festivalLayer": "neutral",
       "castShadow": true
@@ -76,79 +77,232 @@
         0.52,
         0.14
       ],
-      "worldHeightM": 18.5,
-      "worldWidthM": 23.27,
+      "worldHeightM": 10.8,
+      "worldWidthM": 13.58,
       "occlusionClass": "tall",
       "festivalLayer": "neutral",
       "castShadow": true
     },
     {
-      "id": "iso_scripture_pagoda",
-      "texture": "props/iso_scripture_pagoda",
+      "id": "iso_hd_scripture_pagoda",
+      "texture": "props/iso_hd_scripture_pagoda",
       "pixelSize": [
-        512,
-        734
+        889,
+        1384
       ],
       "pivotNorm": [
         0.48,
         0.08
       ],
-      "worldHeightM": 28.0,
-      "worldWidthM": 19.53,
+      "worldHeightM": 19.5,
+      "worldWidthM": 12.53,
       "occlusionClass": "tall",
       "festivalLayer": "neutral",
       "castShadow": true
     },
     {
-      "id": "iso_lotus_veranda_pier",
-      "texture": "props/iso_lotus_veranda_pier",
+      "id": "iso_hd_sparring_platform",
+      "texture": "props/iso_hd_sparring_platform",
       "pixelSize": [
-        660,
-        767
-      ],
-      "pivotNorm": [
-        0.52,
-        0.24
-      ],
-      "worldHeightM": 26.5,
-      "worldWidthM": 22.8,
-      "occlusionClass": "low",
-      "festivalLayer": "neutral",
-      "castShadow": false
-    },
-    {
-      "id": "iso_sparring_platform",
-      "texture": "props/iso_sparring_platform",
-      "pixelSize": [
-        815,
-        573
+        1413,
+        948
       ],
       "pivotNorm": [
         0.5,
         0.36
       ],
-      "worldHeightM": 33.0,
-      "worldWidthM": 46.94,
+      "worldHeightM": 14.0,
+      "worldWidthM": 20.87,
       "occlusionClass": "low",
       "festivalLayer": "neutral",
       "castShadow": false
     },
     {
-      "id": "iso_jade_archway_sw",
-      "texture": "props/iso_jade_archway_sw",
+      "id": "iso_hd_lotus_veranda_pier",
+      "texture": "props/iso_hd_lotus_veranda_pier",
       "pixelSize": [
-        856,
-        585
+        1381,
+        735
+      ],
+      "pivotNorm": [
+        0.52,
+        0.28
+      ],
+      "worldHeightM": 10.6,
+      "worldWidthM": 19.92,
+      "occlusionClass": "low",
+      "festivalLayer": "neutral",
+      "castShadow": false
+    },
+    {
+      "id": "iso_hd_jade_archway_sw",
+      "texture": "props/iso_hd_jade_archway_sw",
+      "pixelSize": [
+        1376,
+        948
       ],
       "pivotNorm": [
         0.5,
         0.24
       ],
-      "worldHeightM": 20.0,
-      "worldWidthM": 29.26,
+      "worldHeightM": 13.4,
+      "worldWidthM": 19.45,
       "occlusionClass": "tall",
       "festivalLayer": "neutral",
       "castShadow": true
+    },
+    {
+      "id": "iso_hd_stone_bridge_nwse",
+      "texture": "props/iso_hd_stone_bridge_nwse",
+      "pixelSize": [
+        1398,
+        907
+      ],
+      "pivotNorm": [
+        0.5,
+        0.44
+      ],
+      "worldHeightM": 12.6,
+      "worldWidthM": 19.42,
+      "occlusionClass": "low",
+      "festivalLayer": "neutral",
+      "castShadow": false
+    },
+    {
+      "id": "iso_hd_retaining_wall_nwse",
+      "texture": "props/iso_hd_retaining_wall_nwse",
+      "pixelSize": [
+        1352,
+        980
+      ],
+      "pivotNorm": [
+        0.5,
+        0.26
+      ],
+      "worldHeightM": 12.2,
+      "worldWidthM": 16.83,
+      "occlusionClass": "tall",
+      "festivalLayer": "neutral",
+      "castShadow": true
+    },
+    {
+      "id": "iso_hd_grand_stairs_sw",
+      "texture": "props/iso_hd_grand_stairs_sw",
+      "pixelSize": [
+        1248,
+        913
+      ],
+      "pivotNorm": [
+        0.5,
+        0.42
+      ],
+      "worldHeightM": 12.8,
+      "worldWidthM": 17.5,
+      "occlusionClass": "low",
+      "festivalLayer": "neutral",
+      "castShadow": false
+    },
+    {
+      "id": "iso_hd_taiji_diamond",
+      "texture": "props/iso_hd_taiji_diamond",
+      "pixelSize": [
+        1397,
+        705
+      ],
+      "pivotNorm": [
+        0.5,
+        0.5
+      ],
+      "worldHeightM": 10.2,
+      "worldWidthM": 20.21,
+      "occlusionClass": "decal",
+      "festivalLayer": "neutral",
+      "castShadow": false
+    },
+    {
+      "id": "iso_hd_lotus_cluster",
+      "texture": "props/iso_hd_lotus_cluster",
+      "pixelSize": [
+        970,
+        480
+      ],
+      "pivotNorm": [
+        0.5,
+        0.5
+      ],
+      "worldHeightM": 4.2,
+      "worldWidthM": 8.49,
+      "occlusionClass": "decal",
+      "festivalLayer": "neutral",
+      "castShadow": false
+    },
+    {
+      "id": "iso_hd_cloud_corner_top",
+      "texture": "props/iso_hd_cloud_corner_top",
+      "pixelSize": [
+        970,
+        264
+      ],
+      "pivotNorm": [
+        0.5,
+        0.5
+      ],
+      "worldHeightM": 3.5,
+      "worldWidthM": 12.86,
+      "occlusionClass": "decal",
+      "festivalLayer": "neutral",
+      "castShadow": false
+    },
+    {
+      "id": "iso_hd_cloud_corner_bot",
+      "texture": "props/iso_hd_cloud_corner_bot",
+      "pixelSize": [
+        970,
+        264
+      ],
+      "pivotNorm": [
+        0.5,
+        0.5
+      ],
+      "worldHeightM": 3.5,
+      "worldWidthM": 12.86,
+      "occlusionClass": "decal",
+      "festivalLayer": "neutral",
+      "castShadow": false
+    },
+    {
+      "id": "iso_hd_canal_curb_swne",
+      "texture": "props/iso_hd_canal_curb_swne",
+      "pixelSize": [
+        970,
+        515
+      ],
+      "pivotNorm": [
+        0.5,
+        0.5
+      ],
+      "worldHeightM": 6.2,
+      "worldWidthM": 11.68,
+      "occlusionClass": "decal",
+      "festivalLayer": "neutral",
+      "castShadow": false
+    },
+    {
+      "id": "iso_hd_flower_rock_bed",
+      "texture": "props/iso_hd_flower_rock_bed",
+      "pixelSize": [
+        971,
+        517
+      ],
+      "pivotNorm": [
+        0.5,
+        0.14
+      ],
+      "worldHeightM": 5.2,
+      "worldWidthM": 9.77,
+      "occlusionClass": "tall",
+      "festivalLayer": "neutral",
+      "castShadow": false
     },
     {
       "id": "iso_courtyard_wall_nwse",
@@ -161,8 +315,8 @@
         0.5,
         0.22
       ],
-      "worldHeightM": 14.5,
-      "worldWidthM": 18.27,
+      "worldHeightM": 8.4,
+      "worldWidthM": 10.59,
       "occlusionClass": "tall",
       "festivalLayer": "neutral",
       "castShadow": true
@@ -178,8 +332,8 @@
         0.5,
         0.22
       ],
-      "worldHeightM": 16.5,
-      "worldWidthM": 20.37,
+      "worldHeightM": 9.6,
+      "worldWidthM": 11.85,
       "occlusionClass": "tall",
       "festivalLayer": "neutral",
       "castShadow": true
@@ -195,42 +349,8 @@
         0.48,
         0.12
       ],
-      "worldHeightM": 17.0,
-      "worldWidthM": 14.24,
-      "occlusionClass": "tall",
-      "festivalLayer": "neutral",
-      "castShadow": true
-    },
-    {
-      "id": "iso_stone_bridge_nwse",
-      "texture": "props/iso_stone_bridge_nwse",
-      "pixelSize": [
-        866,
-        517
-      ],
-      "pivotNorm": [
-        0.5,
-        0.44
-      ],
-      "worldHeightM": 15.2,
-      "worldWidthM": 25.46,
-      "occlusionClass": "low",
-      "festivalLayer": "neutral",
-      "castShadow": false
-    },
-    {
-      "id": "iso_balustrade_nwse",
-      "texture": "props/iso_balustrade_nwse",
-      "pixelSize": [
-        864,
-        507
-      ],
-      "pivotNorm": [
-        0.5,
-        0.28
-      ],
-      "worldHeightM": 7.8,
-      "worldWidthM": 13.29,
+      "worldHeightM": 10.2,
+      "worldWidthM": 8.54,
       "occlusionClass": "tall",
       "festivalLayer": "neutral",
       "castShadow": true
@@ -246,8 +366,8 @@
         0.48,
         0.08
       ],
-      "worldHeightM": 23.0,
-      "worldWidthM": 24.64,
+      "worldHeightM": 12.0,
+      "worldWidthM": 12.86,
       "occlusionClass": "tall",
       "festivalLayer": "neutral",
       "castShadow": true
@@ -263,28 +383,11 @@
         0.5,
         0.14
       ],
-      "worldHeightM": 13.5,
-      "worldWidthM": 14.64,
+      "worldHeightM": 9.8,
+      "worldWidthM": 10.63,
       "occlusionClass": "tall",
       "festivalLayer": "neutral",
       "castShadow": true
-    },
-    {
-      "id": "iso_decal_taiji_diamond",
-      "texture": "props/iso_decal_taiji_diamond",
-      "pixelSize": [
-        957,
-        494
-      ],
-      "pivotNorm": [
-        0.5,
-        0.5
-      ],
-      "worldHeightM": 20.5,
-      "worldWidthM": 39.71,
-      "occlusionClass": "decal",
-      "festivalLayer": "neutral",
-      "castShadow": false
     },
     {
       "id": "iso_manicured_hedge_nwse",
@@ -297,8 +400,8 @@
         0.5,
         0.26
       ],
-      "worldHeightM": 7.2,
-      "worldWidthM": 12.67,
+      "worldHeightM": 5.6,
+      "worldWidthM": 9.85,
       "occlusionClass": "tall",
       "festivalLayer": "neutral",
       "castShadow": true
@@ -314,8 +417,8 @@
         0.5,
         0.08
       ],
-      "worldHeightM": 15.5,
-      "worldWidthM": 20.78,
+      "worldHeightM": 9.2,
+      "worldWidthM": 12.34,
       "occlusionClass": "tall",
       "festivalLayer": "neutral",
       "castShadow": true
@@ -331,8 +434,8 @@
         0.48,
         0.07
       ],
-      "worldHeightM": 16.5,
-      "worldWidthM": 18.65,
+      "worldHeightM": 11.0,
+      "worldWidthM": 12.43,
       "occlusionClass": "tall",
       "festivalLayer": "neutral",
       "castShadow": true
@@ -348,8 +451,8 @@
         0.5,
         0.07
       ],
-      "worldHeightM": 14.5,
-      "worldWidthM": 12.83,
+      "worldHeightM": 11.4,
+      "worldWidthM": 10.09,
       "occlusionClass": "tall",
       "festivalLayer": "neutral",
       "castShadow": true
@@ -365,8 +468,8 @@
         0.5,
         0.07
       ],
-      "worldHeightM": 15.0,
-      "worldWidthM": 14.63,
+      "worldHeightM": 11.2,
+      "worldWidthM": 10.92,
       "occlusionClass": "tall",
       "festivalLayer": "neutral",
       "castShadow": true
@@ -382,8 +485,8 @@
         0.5,
         0.08
       ],
-      "worldHeightM": 7.4,
-      "worldWidthM": 6.06,
+      "worldHeightM": 5.8,
+      "worldWidthM": 4.75,
       "occlusionClass": "tall",
       "festivalLayer": "neutral",
       "castShadow": true
@@ -399,8 +502,8 @@
         0.5,
         0.06
       ],
-      "worldHeightM": 5.6,
-      "worldWidthM": 3.68,
+      "worldHeightM": 4.6,
+      "worldWidthM": 3.02,
       "occlusionClass": "tall",
       "festivalLayer": "neutral",
       "castShadow": true
@@ -416,8 +519,8 @@
         0.5,
         0.14
       ],
-      "worldHeightM": 6.2,
-      "worldWidthM": 10.48,
+      "worldHeightM": 4.8,
+      "worldWidthM": 8.11,
       "occlusionClass": "tall",
       "festivalLayer": "neutral",
       "castShadow": true
@@ -433,8 +536,8 @@
         0.5,
         0.05
       ],
-      "worldHeightM": 8.6,
-      "worldWidthM": 5.86,
+      "worldHeightM": 7.2,
+      "worldWidthM": 4.9,
       "occlusionClass": "tall",
       "festivalLayer": "spring",
       "castShadow": true
@@ -450,8 +553,8 @@
         0.5,
         0.08
       ],
-      "worldHeightM": 5.2,
-      "worldWidthM": 4.86,
+      "worldHeightM": 4.2,
+      "worldWidthM": 3.92,
       "occlusionClass": "tall",
       "festivalLayer": "spring",
       "castShadow": true
@@ -467,8 +570,8 @@
         0.5,
         0.08
       ],
-      "worldHeightM": 4.8,
-      "worldWidthM": 5.45,
+      "worldHeightM": 3.8,
+      "worldWidthM": 4.31,
       "occlusionClass": "tall",
       "festivalLayer": "spring",
       "castShadow": true
@@ -484,8 +587,8 @@
         0.5,
         0.06
       ],
-      "worldHeightM": 7.8,
-      "worldWidthM": 8.26,
+      "worldHeightM": 6.4,
+      "worldWidthM": 6.78,
       "occlusionClass": "tall",
       "festivalLayer": "spring",
       "castShadow": true
@@ -501,8 +604,8 @@
         0.5,
         0.05
       ],
-      "worldHeightM": 8.6,
-      "worldWidthM": 4.18,
+      "worldHeightM": 7.2,
+      "worldWidthM": 3.5,
       "occlusionClass": "tall",
       "festivalLayer": "mid-autumn",
       "castShadow": true
@@ -518,8 +621,8 @@
         0.5,
         0.08
       ],
-      "worldHeightM": 6.0,
-      "worldWidthM": 5.15,
+      "worldHeightM": 4.8,
+      "worldWidthM": 4.12,
       "occlusionClass": "tall",
       "festivalLayer": "mid-autumn",
       "castShadow": true
@@ -535,8 +638,8 @@
         0.5,
         0.08
       ],
-      "worldHeightM": 5.4,
-      "worldWidthM": 5.28,
+      "worldHeightM": 4.4,
+      "worldWidthM": 4.3,
       "occlusionClass": "tall",
       "festivalLayer": "mid-autumn",
       "castShadow": true
@@ -552,8 +655,8 @@
         0.5,
         0.12
       ],
-      "worldHeightM": 6.6,
-      "worldWidthM": 7.17,
+      "worldHeightM": 5.2,
+      "worldWidthM": 5.65,
       "occlusionClass": "tall",
       "festivalLayer": "mid-autumn",
       "castShadow": true
@@ -561,249 +664,1454 @@
   ],
   "placements": [
     {
-      "prop": "iso_decal_taiji_diamond",
-      "x": 162.0,
-      "z": 103.0,
+      "prop": "iso_main_hall_sw",
+      "x": 68.0,
+      "z": 148.0,
+      "scale": 1.0,
+      "rotateDeg": 0.0,
+      "flipX": true,
+      "layer": "neutral",
+      "shadowRx": 8.6,
+      "shadowRy": 3.2,
+      "shadowDx": -1.2,
+      "shadowDy": -0.9,
+      "shadowOpacity": 0.26
+    },
+    {
+      "prop": "iso_hd_taiji_diamond",
+      "x": 160.0,
+      "z": 102.0,
+      "scale": 1.0,
+      "rotateDeg": 0.0,
+      "flipX": true,
+      "layer": "neutral"
+    },
+    {
+      "prop": "iso_hd_cloud_corner_top",
+      "x": 160.0,
+      "z": 140.0,
+      "scale": 1.0,
+      "rotateDeg": 0.0,
+      "flipX": true,
+      "layer": "neutral"
+    },
+    {
+      "prop": "iso_hd_cloud_corner_bot",
+      "x": 160.0,
+      "z": 64.0,
+      "scale": 1.0,
+      "rotateDeg": 0.0,
+      "flipX": true,
+      "layer": "neutral"
+    },
+    {
+      "prop": "iso_hd_canal_curb_swne",
+      "x": 235.8,
+      "z": 127.9,
+      "scale": 1.0,
+      "rotateDeg": 0.0,
+      "flipX": true,
+      "layer": "neutral"
+    },
+    {
+      "prop": "iso_hd_canal_curb_swne",
+      "x": 225.2,
+      "z": 133.2,
+      "scale": 1.0,
+      "rotateDeg": 0.0,
+      "flipX": true,
+      "layer": "neutral"
+    },
+    {
+      "prop": "iso_hd_canal_curb_swne",
+      "x": 214.6,
+      "z": 138.5,
+      "scale": 1.0,
+      "rotateDeg": 0.0,
+      "flipX": true,
+      "layer": "neutral"
+    },
+    {
+      "prop": "iso_hd_canal_curb_swne",
+      "x": 204.0,
+      "z": 143.8,
+      "scale": 1.0,
+      "rotateDeg": 0.0,
+      "flipX": true,
+      "layer": "neutral"
+    },
+    {
+      "prop": "iso_hd_canal_curb_swne",
+      "x": 193.4,
+      "z": 149.1,
+      "scale": 1.0,
+      "rotateDeg": 0.0,
+      "flipX": true,
+      "layer": "neutral"
+    },
+    {
+      "prop": "iso_hd_canal_curb_swne",
+      "x": 182.8,
+      "z": 154.4,
+      "scale": 1.0,
+      "rotateDeg": 0.0,
+      "flipX": true,
+      "layer": "neutral"
+    },
+    {
+      "prop": "iso_hd_canal_curb_swne",
+      "x": 172.2,
+      "z": 159.7,
+      "scale": 1.0,
+      "rotateDeg": 0.0,
+      "flipX": true,
+      "layer": "neutral"
+    },
+    {
+      "prop": "iso_hd_canal_curb_swne",
+      "x": 161.6,
+      "z": 165.0,
+      "scale": 1.0,
+      "rotateDeg": 0.0,
+      "flipX": true,
+      "layer": "neutral"
+    },
+    {
+      "prop": "iso_hd_canal_curb_swne",
+      "x": 151.0,
+      "z": 170.3,
+      "scale": 1.0,
+      "rotateDeg": 0.0,
+      "flipX": true,
+      "layer": "neutral"
+    },
+    {
+      "prop": "iso_hd_canal_curb_swne",
+      "x": 140.4,
+      "z": 175.6,
+      "scale": 1.0,
+      "rotateDeg": 0.0,
+      "flipX": true,
+      "layer": "neutral"
+    },
+    {
+      "prop": "iso_hd_canal_curb_swne",
+      "x": 129.8,
+      "z": 180.9,
+      "scale": 1.0,
+      "rotateDeg": 0.0,
+      "flipX": true,
+      "layer": "neutral"
+    },
+    {
+      "prop": "iso_hd_canal_curb_swne",
+      "x": 119.2,
+      "z": 186.2,
+      "scale": 1.0,
+      "rotateDeg": 0.0,
+      "flipX": true,
+      "layer": "neutral"
+    },
+    {
+      "prop": "iso_hd_canal_curb_swne",
+      "x": 108.6,
+      "z": 191.5,
+      "scale": 1.0,
+      "rotateDeg": 0.0,
+      "flipX": true,
+      "layer": "neutral"
+    },
+    {
+      "prop": "iso_hd_canal_curb_swne",
+      "x": 241.6,
+      "z": 140.8,
+      "scale": 1.0,
+      "rotateDeg": 0.0,
+      "flipX": true,
+      "layer": "neutral"
+    },
+    {
+      "prop": "iso_hd_canal_curb_swne",
+      "x": 231.0,
+      "z": 146.1,
+      "scale": 1.0,
+      "rotateDeg": 0.0,
+      "flipX": true,
+      "layer": "neutral"
+    },
+    {
+      "prop": "iso_hd_canal_curb_swne",
+      "x": 220.4,
+      "z": 151.4,
+      "scale": 1.0,
+      "rotateDeg": 0.0,
+      "flipX": true,
+      "layer": "neutral"
+    },
+    {
+      "prop": "iso_hd_canal_curb_swne",
+      "x": 209.8,
+      "z": 156.7,
+      "scale": 1.0,
+      "rotateDeg": 0.0,
+      "flipX": true,
+      "layer": "neutral"
+    },
+    {
+      "prop": "iso_hd_canal_curb_swne",
+      "x": 199.2,
+      "z": 162.0,
+      "scale": 1.0,
+      "rotateDeg": 0.0,
+      "flipX": true,
+      "layer": "neutral"
+    },
+    {
+      "prop": "iso_hd_canal_curb_swne",
+      "x": 188.6,
+      "z": 167.3,
+      "scale": 1.0,
+      "rotateDeg": 0.0,
+      "flipX": true,
+      "layer": "neutral"
+    },
+    {
+      "prop": "iso_hd_canal_curb_swne",
+      "x": 178.0,
+      "z": 172.6,
+      "scale": 1.0,
+      "rotateDeg": 0.0,
+      "flipX": true,
+      "layer": "neutral"
+    },
+    {
+      "prop": "iso_hd_canal_curb_swne",
+      "x": 167.4,
+      "z": 177.9,
+      "scale": 1.0,
+      "rotateDeg": 0.0,
+      "flipX": true,
+      "layer": "neutral"
+    },
+    {
+      "prop": "iso_hd_canal_curb_swne",
+      "x": 156.8,
+      "z": 183.2,
+      "scale": 1.0,
+      "rotateDeg": 0.0,
+      "flipX": true,
+      "layer": "neutral"
+    },
+    {
+      "prop": "iso_hd_canal_curb_swne",
+      "x": 146.2,
+      "z": 188.5,
+      "scale": 1.0,
+      "rotateDeg": 0.0,
+      "flipX": true,
+      "layer": "neutral"
+    },
+    {
+      "prop": "iso_hd_canal_curb_swne",
+      "x": 135.6,
+      "z": 193.8,
+      "scale": 1.0,
+      "rotateDeg": 0.0,
+      "flipX": true,
+      "layer": "neutral"
+    },
+    {
+      "prop": "iso_hd_canal_curb_swne",
+      "x": 125.0,
+      "z": 199.1,
+      "scale": 1.0,
+      "rotateDeg": 0.0,
+      "flipX": true,
+      "layer": "neutral"
+    },
+    {
+      "prop": "iso_hd_canal_curb_swne",
+      "x": 150.7,
+      "z": 62.35,
+      "scale": 1.0,
+      "rotateDeg": 0.0,
+      "flipX": true,
+      "layer": "neutral"
+    },
+    {
+      "prop": "iso_hd_canal_curb_swne",
+      "x": 140.1,
+      "z": 67.65,
+      "scale": 1.0,
+      "rotateDeg": 0.0,
+      "flipX": true,
+      "layer": "neutral"
+    },
+    {
+      "prop": "iso_hd_canal_curb_swne",
+      "x": 129.5,
+      "z": 72.95,
+      "scale": 1.0,
+      "rotateDeg": 0.0,
+      "flipX": true,
+      "layer": "neutral"
+    },
+    {
+      "prop": "iso_hd_canal_curb_swne",
+      "x": 118.9,
+      "z": 78.25,
+      "scale": 1.0,
+      "rotateDeg": 0.0,
+      "flipX": true,
+      "layer": "neutral"
+    },
+    {
+      "prop": "iso_hd_canal_curb_swne",
+      "x": 108.3,
+      "z": 83.55,
+      "scale": 1.0,
+      "rotateDeg": 0.0,
+      "flipX": true,
+      "layer": "neutral"
+    },
+    {
+      "prop": "iso_hd_canal_curb_swne",
+      "x": 97.7,
+      "z": 88.85,
+      "scale": 1.0,
+      "rotateDeg": 0.0,
+      "flipX": true,
+      "layer": "neutral"
+    },
+    {
+      "prop": "iso_hd_canal_curb_swne",
+      "x": 87.1,
+      "z": 94.15,
+      "scale": 1.0,
+      "rotateDeg": 0.0,
+      "flipX": true,
+      "layer": "neutral"
+    },
+    {
+      "prop": "iso_hd_canal_curb_swne",
+      "x": 76.5,
+      "z": 99.45,
+      "scale": 1.0,
+      "rotateDeg": 0.0,
+      "flipX": true,
+      "layer": "neutral"
+    },
+    {
+      "prop": "iso_hd_canal_curb_swne",
+      "x": 103.0,
+      "z": 60.5,
+      "scale": 1.0,
+      "rotateDeg": 0.0,
+      "flipX": true,
+      "layer": "neutral"
+    },
+    {
+      "prop": "iso_hd_canal_curb_swne",
+      "x": 92.4,
+      "z": 65.8,
+      "scale": 1.0,
+      "rotateDeg": 0.0,
+      "flipX": true,
+      "layer": "neutral"
+    },
+    {
+      "prop": "iso_hd_canal_curb_swne",
+      "x": 81.8,
+      "z": 71.1,
+      "scale": 1.0,
+      "rotateDeg": 0.0,
+      "flipX": true,
+      "layer": "neutral"
+    },
+    {
+      "prop": "iso_hd_canal_curb_swne",
+      "x": 69.0,
+      "z": 43.5,
+      "scale": 1.0,
+      "rotateDeg": 0.0,
+      "flipX": true,
+      "layer": "neutral"
+    },
+    {
+      "prop": "iso_hd_canal_curb_swne",
+      "x": 58.4,
+      "z": 48.8,
+      "scale": 1.0,
+      "rotateDeg": 0.0,
+      "flipX": true,
+      "layer": "neutral"
+    },
+    {
+      "prop": "iso_hd_canal_curb_swne",
+      "x": 47.8,
+      "z": 54.1,
+      "scale": 1.0,
+      "rotateDeg": 0.0,
+      "flipX": true,
+      "layer": "neutral"
+    },
+    {
+      "prop": "iso_hd_canal_curb_swne",
+      "x": 102.0,
+      "z": 55.0,
       "scale": 1.0,
       "rotateDeg": 0.0,
       "flipX": false,
       "layer": "neutral"
     },
     {
-      "prop": "iso_main_hall_sw",
-      "x": 252.0,
-      "z": 165.0,
-      "scale": 1.06,
+      "prop": "iso_hd_canal_curb_swne",
+      "x": 91.4,
+      "z": 49.7,
+      "scale": 1.0,
+      "rotateDeg": 0.0,
+      "flipX": false,
+      "layer": "neutral"
+    },
+    {
+      "prop": "iso_hd_canal_curb_swne",
+      "x": 80.8,
+      "z": 44.4,
+      "scale": 1.0,
+      "rotateDeg": 0.0,
+      "flipX": false,
+      "layer": "neutral"
+    },
+    {
+      "prop": "iso_hd_canal_curb_swne",
+      "x": 70.0,
+      "z": 71.0,
+      "scale": 1.0,
+      "rotateDeg": 0.0,
+      "flipX": false,
+      "layer": "neutral"
+    },
+    {
+      "prop": "iso_hd_canal_curb_swne",
+      "x": 59.4,
+      "z": 65.7,
+      "scale": 1.0,
+      "rotateDeg": 0.0,
+      "flipX": false,
+      "layer": "neutral"
+    },
+    {
+      "prop": "iso_hd_canal_curb_swne",
+      "x": 48.8,
+      "z": 60.4,
+      "scale": 1.0,
+      "rotateDeg": 0.0,
+      "flipX": false,
+      "layer": "neutral"
+    },
+    {
+      "prop": "iso_hd_lotus_cluster",
+      "x": 298.0,
+      "z": 117.0,
+      "scale": 1.0,
+      "rotateDeg": 0.0,
+      "flipX": true,
+      "layer": "neutral"
+    },
+    {
+      "prop": "iso_hd_lotus_cluster",
+      "x": 292.0,
+      "z": 128.0,
+      "scale": 0.92,
+      "rotateDeg": 0.0,
+      "flipX": false,
+      "layer": "neutral"
+    },
+    {
+      "prop": "iso_hd_lotus_cluster",
+      "x": 264.0,
+      "z": 128.0,
+      "scale": 0.86,
+      "rotateDeg": 0.0,
+      "flipX": true,
+      "layer": "neutral"
+    },
+    {
+      "prop": "iso_hd_lotus_cluster",
+      "x": 280.0,
+      "z": 110.0,
+      "scale": 0.88,
+      "rotateDeg": 0.0,
+      "flipX": false,
+      "layer": "neutral"
+    },
+    {
+      "prop": "iso_hd_lotus_cluster",
+      "x": 245.0,
+      "z": 130.5,
+      "scale": 0.82,
+      "rotateDeg": 0.0,
+      "flipX": true,
+      "layer": "neutral"
+    },
+    {
+      "prop": "iso_hd_lotus_cluster",
+      "x": 210.0,
+      "z": 149.0,
+      "scale": 0.84,
+      "rotateDeg": 0.0,
+      "flipX": false,
+      "layer": "neutral"
+    },
+    {
+      "prop": "iso_hd_lotus_cluster",
+      "x": 193.0,
+      "z": 156.5,
+      "scale": 0.8,
+      "rotateDeg": 0.0,
+      "flipX": true,
+      "layer": "neutral"
+    },
+    {
+      "prop": "iso_hd_lotus_cluster",
+      "x": 156.0,
+      "z": 176.0,
+      "scale": 0.84,
+      "rotateDeg": 0.0,
+      "flipX": true,
+      "layer": "neutral"
+    },
+    {
+      "prop": "iso_hd_lotus_cluster",
+      "x": 137.0,
+      "z": 184.5,
+      "scale": 0.8,
+      "rotateDeg": 0.0,
+      "flipX": false,
+      "layer": "neutral"
+    },
+    {
+      "prop": "iso_hd_lotus_cluster",
+      "x": 120.0,
+      "z": 194.0,
+      "scale": 0.82,
+      "rotateDeg": 0.0,
+      "flipX": true,
+      "layer": "neutral"
+    },
+    {
+      "prop": "iso_hd_cloister_hall_sw",
+      "x": 95.0,
+      "z": 159.5,
+      "scale": 1.0,
       "rotateDeg": 0.0,
       "flipX": false,
       "layer": "neutral",
-      "shadowRx": 14.8,
-      "shadowRy": 5.2,
-      "shadowDx": 1.8,
-      "shadowDy": -1.4,
-      "shadowOpacity": 0.26
+      "shadowRx": 8.8,
+      "shadowRy": 3.0,
+      "shadowDx": -1.0,
+      "shadowDy": -0.8,
+      "shadowOpacity": 0.24
     },
     {
-      "prop": "iso_cloister_hall_sw",
-      "x": 214.0,
-      "z": 185.0,
-      "scale": 0.94,
+      "prop": "iso_hd_cloister_hall_sw",
+      "x": 46.0,
+      "z": 161.0,
+      "scale": 1.0,
       "rotateDeg": 0.0,
       "flipX": true,
       "layer": "neutral",
-      "shadowRx": 11.5,
-      "shadowRy": 3.8,
-      "shadowDx": 1.4,
-      "shadowDy": -1.0,
+      "shadowRx": 8.8,
+      "shadowRy": 3.0,
+      "shadowDx": -1.0,
+      "shadowDy": -0.8,
       "shadowOpacity": 0.24
     },
     {
       "prop": "iso_side_hall_sw",
-      "x": 298.0,
-      "z": 144.0,
-      "scale": 1.02,
-      "rotateDeg": 0.0,
-      "flipX": false,
-      "layer": "neutral",
-      "shadowRx": 9.2,
-      "shadowRy": 3.2,
-      "shadowDx": 1.4,
-      "shadowDy": -1.0,
-      "shadowOpacity": 0.25
-    },
-    {
-      "prop": "iso_sparring_platform",
-      "x": 248.0,
-      "z": 39.5,
+      "x": 44.0,
+      "z": 134.0,
       "scale": 1.0,
       "rotateDeg": 0.0,
-      "flipX": false,
+      "flipX": true,
+      "layer": "neutral",
+      "shadowRx": 6.2,
+      "shadowRy": 2.2,
+      "shadowDx": -0.9,
+      "shadowDy": -0.7,
+      "shadowOpacity": 0.24
+    },
+    {
+      "prop": "iso_side_hall_sw",
+      "x": 4.0,
+      "z": 136.0,
+      "scale": 1.0,
+      "rotateDeg": 0.0,
+      "flipX": true,
+      "layer": "neutral",
+      "shadowRx": 6.2,
+      "shadowRy": 2.2,
+      "shadowDx": -0.9,
+      "shadowDy": -0.7,
+      "shadowOpacity": 0.24
+    },
+    {
+      "prop": "iso_courtyard_wall_nwse",
+      "x": 26.5,
+      "z": 151.25,
+      "scale": 1.0,
+      "rotateDeg": 0.0,
+      "flipX": true,
+      "layer": "neutral",
+      "shadowRx": 5.4,
+      "shadowRy": 1.6,
+      "shadowDx": -0.5,
+      "shadowDy": -0.4,
+      "shadowOpacity": 0.18
+    },
+    {
+      "prop": "iso_courtyard_wall_nwse",
+      "x": 14.0,
+      "z": 145.0,
+      "scale": 1.0,
+      "rotateDeg": 0.0,
+      "flipX": true,
+      "layer": "neutral",
+      "shadowRx": 5.4,
+      "shadowRy": 1.6,
+      "shadowDx": -0.5,
+      "shadowDy": -0.4,
+      "shadowOpacity": 0.18
+    },
+    {
+      "prop": "iso_hd_grand_stairs_sw",
+      "x": 94.5,
+      "z": 134.75,
+      "scale": 1.0,
+      "rotateDeg": 0.0,
+      "flipX": true,
       "layer": "neutral"
     },
     {
-      "prop": "iso_lotus_veranda_pier",
-      "x": 56.8,
-      "z": 103.2,
-      "scale": 1.04,
+      "prop": "iso_hd_stone_bridge_nwse",
+      "x": 225.5,
+      "z": 140.75,
+      "scale": 1.03,
       "rotateDeg": 0.0,
-      "flipX": false,
+      "flipX": true,
       "layer": "neutral"
     },
     {
-      "prop": "iso_stone_bridge_nwse",
-      "x": 109.5,
-      "z": 168.0,
-      "scale": 1.3,
+      "prop": "iso_hd_stone_bridge_nwse",
+      "x": 175.5,
+      "z": 165.75,
+      "scale": 1.03,
       "rotateDeg": 0.0,
-      "flipX": false,
+      "flipX": true,
       "layer": "neutral"
     },
     {
-      "prop": "iso_balustrade_nwse",
-      "x": 174.5,
-      "z": 173.8,
-      "scale": 0.95,
+      "prop": "iso_hd_lotus_veranda_pier",
+      "x": 256.5,
+      "z": 118.25,
+      "scale": 1.0,
       "rotateDeg": 0.0,
-      "flipX": false,
-      "layer": "neutral",
-      "shadowRx": 5.0,
-      "shadowRy": 1.3,
-      "shadowDx": 0.4,
-      "shadowDy": -0.3,
-      "shadowOpacity": 0.16
+      "flipX": true,
+      "layer": "neutral"
     },
     {
-      "prop": "iso_balustrade_nwse",
-      "x": 186.2,
-      "z": 168.0,
-      "scale": 0.95,
+      "prop": "iso_hd_sparring_platform",
+      "x": 75.0,
+      "z": 57.5,
+      "scale": 1.0,
       "rotateDeg": 0.0,
-      "flipX": false,
-      "layer": "neutral",
-      "shadowRx": 5.0,
-      "shadowRy": 1.3,
-      "shadowDx": 0.4,
-      "shadowDy": -0.3,
-      "shadowOpacity": 0.16
+      "flipX": true,
+      "layer": "neutral"
     },
     {
-      "prop": "iso_balustrade_nwse",
-      "x": 261.0,
-      "z": 138.6,
-      "scale": 0.95,
+      "prop": "iso_hd_retaining_wall_nwse",
+      "x": 110.6,
+      "z": 143.3,
+      "scale": 1.0,
       "rotateDeg": 0.0,
-      "flipX": false,
+      "flipX": true,
       "layer": "neutral",
-      "shadowRx": 5.0,
-      "shadowRy": 1.3,
-      "shadowDx": 0.4,
-      "shadowDy": -0.3,
-      "shadowOpacity": 0.16
+      "shadowRx": 6.8,
+      "shadowRy": 1.8,
+      "shadowDx": -0.5,
+      "shadowDy": -0.4,
+      "shadowOpacity": 0.2
     },
     {
-      "prop": "iso_balustrade_nwse",
-      "x": 272.8,
-      "z": 132.7,
-      "scale": 0.95,
+      "prop": "iso_hd_retaining_wall_nwse",
+      "x": 125.0,
+      "z": 150.5,
+      "scale": 1.0,
       "rotateDeg": 0.0,
-      "flipX": false,
+      "flipX": true,
       "layer": "neutral",
-      "shadowRx": 5.0,
-      "shadowRy": 1.3,
-      "shadowDx": 0.4,
-      "shadowDy": -0.3,
-      "shadowOpacity": 0.16
+      "shadowRx": 6.8,
+      "shadowRy": 1.8,
+      "shadowDx": -0.5,
+      "shadowDy": -0.4,
+      "shadowOpacity": 0.2
     },
     {
-      "prop": "iso_balustrade_nwse",
-      "x": 284.6,
-      "z": 126.8,
-      "scale": 0.95,
+      "prop": "iso_hd_retaining_wall_nwse",
+      "x": 139.4,
+      "z": 157.7,
+      "scale": 1.0,
       "rotateDeg": 0.0,
-      "flipX": false,
+      "flipX": true,
       "layer": "neutral",
-      "shadowRx": 5.0,
-      "shadowRy": 1.3,
-      "shadowDx": 0.4,
-      "shadowDy": -0.3,
-      "shadowOpacity": 0.16
+      "shadowRx": 6.8,
+      "shadowRy": 1.8,
+      "shadowDx": -0.5,
+      "shadowDy": -0.4,
+      "shadowOpacity": 0.2
+    },
+    {
+      "prop": "iso_hd_retaining_wall_nwse",
+      "x": 77.4,
+      "z": 126.7,
+      "scale": 1.0,
+      "rotateDeg": 0.0,
+      "flipX": true,
+      "layer": "neutral",
+      "shadowRx": 6.8,
+      "shadowRy": 1.8,
+      "shadowDx": -0.5,
+      "shadowDy": -0.4,
+      "shadowOpacity": 0.2
+    },
+    {
+      "prop": "iso_hd_retaining_wall_nwse",
+      "x": 63.0,
+      "z": 119.5,
+      "scale": 1.0,
+      "rotateDeg": 0.0,
+      "flipX": true,
+      "layer": "neutral",
+      "shadowRx": 6.8,
+      "shadowRy": 1.8,
+      "shadowDx": -0.5,
+      "shadowDy": -0.4,
+      "shadowOpacity": 0.2
+    },
+    {
+      "prop": "iso_hd_retaining_wall_nwse",
+      "x": 48.6,
+      "z": 112.3,
+      "scale": 1.0,
+      "rotateDeg": 0.0,
+      "flipX": true,
+      "layer": "neutral",
+      "shadowRx": 6.8,
+      "shadowRy": 1.8,
+      "shadowDx": -0.5,
+      "shadowDy": -0.4,
+      "shadowOpacity": 0.2
+    },
+    {
+      "prop": "iso_hd_retaining_wall_nwse",
+      "x": 34.2,
+      "z": 105.1,
+      "scale": 1.0,
+      "rotateDeg": 0.0,
+      "flipX": true,
+      "layer": "neutral",
+      "shadowRx": 6.8,
+      "shadowRy": 1.8,
+      "shadowDx": -0.5,
+      "shadowDy": -0.4,
+      "shadowOpacity": 0.2
+    },
+    {
+      "prop": "iso_hd_retaining_wall_nwse",
+      "x": 19.8,
+      "z": 97.9,
+      "scale": 1.0,
+      "rotateDeg": 0.0,
+      "flipX": true,
+      "layer": "neutral",
+      "shadowRx": 6.8,
+      "shadowRy": 1.8,
+      "shadowDx": -0.5,
+      "shadowDy": -0.4,
+      "shadowOpacity": 0.2
+    },
+    {
+      "prop": "iso_hd_retaining_wall_nwse",
+      "x": 5.4,
+      "z": 90.7,
+      "scale": 1.0,
+      "rotateDeg": 0.0,
+      "flipX": true,
+      "layer": "neutral",
+      "shadowRx": 6.8,
+      "shadowRy": 1.8,
+      "shadowDx": -0.5,
+      "shadowDy": -0.4,
+      "shadowOpacity": 0.2
     },
     {
       "prop": "iso_peach_apricot_pair",
-      "x": 272.0,
-      "z": 196.0,
+      "x": 82.0,
+      "z": 175.0,
+      "scale": 1.0,
+      "rotateDeg": 0.0,
+      "flipX": true,
+      "layer": "neutral"
+    },
+    {
+      "prop": "iso_pine_rock_40140",
+      "x": 8.0,
+      "z": 152.0,
+      "scale": 1.02,
+      "rotateDeg": 0.0,
+      "flipX": true,
+      "layer": "neutral"
+    },
+    {
+      "prop": "iso_bamboo_rock_40140",
+      "x": 102.0,
+      "z": 177.0,
+      "scale": 0.96,
+      "rotateDeg": 0.0,
+      "flipX": true,
+      "layer": "neutral"
+    },
+    {
+      "prop": "iso_bamboo_rock_40140",
+      "x": 12.0,
+      "z": 164.0,
       "scale": 0.96,
       "rotateDeg": 0.0,
       "flipX": false,
       "layer": "neutral"
     },
     {
-      "prop": "iso_pine_rock_40140",
-      "x": 304.0,
-      "z": 186.0,
-      "scale": 1.04,
+      "prop": "iso_peach_apricot_pair",
+      "x": 24.0,
+      "z": 118.0,
+      "scale": 0.94,
       "rotateDeg": 0.0,
       "flipX": false,
       "layer": "neutral"
     },
     {
-      "prop": "iso_bamboo_rock_40140",
-      "x": 242.0,
-      "z": 199.0,
-      "scale": 0.98,
-      "rotateDeg": 0.0,
-      "flipX": false,
-      "layer": "neutral"
-    },
-    {
-      "prop": "iso_bamboo_rock_40140",
-      "x": 312.0,
-      "z": 166.0,
-      "scale": 0.9,
+      "prop": "iso_hd_flower_rock_bed",
+      "x": 128.0,
+      "z": 142.0,
+      "scale": 0.92,
       "rotateDeg": 0.0,
       "flipX": true,
       "layer": "neutral"
     },
     {
-      "prop": "iso_scripture_pagoda",
-      "x": 84.0,
-      "z": 184.0,
-      "scale": 1.02,
+      "prop": "iso_hd_flower_rock_bed",
+      "x": 142.0,
+      "z": 149.0,
+      "scale": 0.86,
+      "rotateDeg": 0.0,
+      "flipX": false,
+      "layer": "neutral"
+    },
+    {
+      "prop": "iso_hd_flower_rock_bed",
+      "x": 80.0,
+      "z": 118.0,
+      "scale": 0.92,
+      "rotateDeg": 0.0,
+      "flipX": true,
+      "layer": "neutral"
+    },
+    {
+      "prop": "iso_hd_flower_rock_bed",
+      "x": 66.0,
+      "z": 111.0,
+      "scale": 0.88,
+      "rotateDeg": 0.0,
+      "flipX": false,
+      "layer": "neutral"
+    },
+    {
+      "prop": "iso_hd_scripture_pagoda",
+      "x": 222.0,
+      "z": 177.0,
+      "scale": 1.0,
       "rotateDeg": 0.0,
       "flipX": false,
       "layer": "neutral",
-      "shadowRx": 8.2,
-      "shadowRy": 3.4,
-      "shadowDx": 1.2,
-      "shadowDy": -0.8,
+      "shadowRx": 6.2,
+      "shadowRy": 2.6,
+      "shadowDx": -1.0,
+      "shadowDy": -0.7,
       "shadowOpacity": 0.26
     },
     {
       "prop": "iso_waterfall_rockery",
-      "x": 28.0,
-      "z": 180.0,
-      "scale": 1.04,
+      "x": 266.0,
+      "z": 165.0,
+      "scale": 1.02,
       "rotateDeg": 0.0,
-      "flipX": false,
+      "flipX": true,
       "layer": "neutral",
-      "shadowRx": 9.0,
-      "shadowRy": 3.0,
-      "shadowDx": 0.8,
-      "shadowDy": -0.6,
+      "shadowRx": 6.5,
+      "shadowRy": 2.2,
+      "shadowDx": -0.6,
+      "shadowDy": -0.5,
       "shadowOpacity": 0.22
     },
     {
+      "prop": "iso_octagonal_pavilion",
+      "x": 280.0,
+      "z": 146.0,
+      "scale": 1.0,
+      "rotateDeg": 0.0,
+      "flipX": false,
+      "layer": "neutral",
+      "shadowRx": 4.8,
+      "shadowRy": 2.0,
+      "shadowDx": -0.8,
+      "shadowDy": -0.6,
+      "shadowOpacity": 0.24
+    },
+    {
+      "prop": "iso_octagonal_pavilion",
+      "x": 282.0,
+      "z": 85.0,
+      "scale": 1.0,
+      "rotateDeg": 0.0,
+      "flipX": false,
+      "layer": "neutral",
+      "shadowRx": 4.8,
+      "shadowRy": 2.0,
+      "shadowDx": -0.8,
+      "shadowDy": -0.6,
+      "shadowOpacity": 0.24
+    },
+    {
       "prop": "iso_pine_rock_40140",
-      "x": 12.0,
-      "z": 193.0,
-      "scale": 1.05,
+      "x": 292.0,
+      "z": 168.0,
+      "scale": 1.04,
+      "rotateDeg": 0.0,
+      "flipX": true,
+      "layer": "neutral"
+    },
+    {
+      "prop": "iso_pine_rock_40140",
+      "x": 320.0,
+      "z": 146.0,
+      "scale": 0.96,
       "rotateDeg": 0.0,
       "flipX": false,
       "layer": "neutral"
     },
     {
       "prop": "iso_bamboo_rock_40140",
-      "x": 54.0,
-      "z": 195.0,
-      "scale": 0.98,
+      "x": 256.0,
+      "z": 176.0,
+      "scale": 1.0,
+      "rotateDeg": 0.0,
+      "flipX": true,
+      "layer": "neutral"
+    },
+    {
+      "prop": "iso_bamboo_rock_40140",
+      "x": 294.0,
+      "z": 163.0,
+      "scale": 0.94,
       "rotateDeg": 0.0,
       "flipX": false,
       "layer": "neutral"
     },
     {
       "prop": "iso_peach_apricot_pair",
-      "x": 122.0,
-      "z": 194.0,
-      "scale": 0.94,
+      "x": 198.0,
+      "z": 189.0,
+      "scale": 1.0,
+      "rotateDeg": 0.0,
+      "flipX": true,
+      "layer": "neutral"
+    },
+    {
+      "prop": "iso_peach_apricot_pair",
+      "x": 318.0,
+      "z": 135.0,
+      "scale": 0.96,
+      "rotateDeg": 0.0,
+      "flipX": true,
+      "layer": "neutral"
+    },
+    {
+      "prop": "iso_willow_40140",
+      "x": 166.0,
+      "z": 193.0,
+      "scale": 0.96,
       "rotateDeg": 0.0,
       "flipX": false,
       "layer": "neutral"
     },
     {
       "prop": "iso_willow_40140",
-      "x": 14.0,
-      "z": 146.0,
+      "x": 302.0,
+      "z": 145.0,
       "scale": 0.96,
+      "rotateDeg": 0.0,
+      "flipX": true,
+      "layer": "neutral"
+    },
+    {
+      "prop": "iso_willow_40140",
+      "x": 304.0,
+      "z": 98.0,
+      "scale": 0.94,
+      "rotateDeg": 0.0,
+      "flipX": false,
+      "layer": "neutral"
+    },
+    {
+      "prop": "iso_bamboo_rock_40140",
+      "x": 302.0,
+      "z": 85.0,
+      "scale": 0.94,
+      "rotateDeg": 0.0,
+      "flipX": true,
+      "layer": "neutral"
+    },
+    {
+      "prop": "iso_hd_flower_rock_bed",
+      "x": 232.0,
+      "z": 164.0,
+      "scale": 0.96,
+      "rotateDeg": 0.0,
+      "flipX": true,
+      "layer": "neutral"
+    },
+    {
+      "prop": "iso_hd_flower_rock_bed",
+      "x": 200.0,
+      "z": 180.0,
+      "scale": 0.92,
+      "rotateDeg": 0.0,
+      "flipX": false,
+      "layer": "neutral"
+    },
+    {
+      "prop": "iso_hd_flower_rock_bed",
+      "x": 262.0,
+      "z": 149.0,
+      "scale": 0.9,
+      "rotateDeg": 0.0,
+      "flipX": true,
+      "layer": "neutral"
+    },
+    {
+      "prop": "iso_hd_flower_rock_bed",
+      "x": 262.0,
+      "z": 85.0,
+      "scale": 0.94,
+      "rotateDeg": 0.0,
+      "flipX": true,
+      "layer": "neutral"
+    },
+    {
+      "prop": "iso_hd_flower_rock_bed",
+      "x": 134.0,
+      "z": 175.0,
+      "scale": 0.86,
+      "rotateDeg": 0.0,
+      "flipX": true,
+      "layer": "neutral"
+    },
+    {
+      "prop": "iso_hd_flower_rock_bed",
+      "x": 276.0,
+      "z": 176.0,
+      "scale": 0.94,
+      "rotateDeg": 0.0,
+      "flipX": true,
+      "layer": "neutral"
+    },
+    {
+      "prop": "iso_hd_jade_archway_sw",
+      "x": 236.0,
+      "z": 64.0,
+      "scale": 1.0,
+      "rotateDeg": 0.0,
+      "flipX": true,
+      "layer": "neutral",
+      "shadowRx": 9.2,
+      "shadowRy": 2.8,
+      "shadowDx": -1.2,
+      "shadowDy": -0.8,
+      "shadowOpacity": 0.25
+    },
+    {
+      "prop": "iso_courtyard_wall_nwse",
+      "x": 251.2,
+      "z": 71.6,
+      "scale": 1.0,
+      "rotateDeg": 0.0,
+      "flipX": true,
+      "layer": "neutral",
+      "shadowRx": 5.5,
+      "shadowRy": 1.6,
+      "shadowDx": -0.6,
+      "shadowDy": -0.5,
+      "shadowOpacity": 0.2
+    },
+    {
+      "prop": "iso_courtyard_wall_nwse",
+      "x": 220.8,
+      "z": 56.4,
+      "scale": 1.0,
+      "rotateDeg": 0.0,
+      "flipX": true,
+      "layer": "neutral",
+      "shadowRx": 5.5,
+      "shadowRy": 1.6,
+      "shadowDx": -0.6,
+      "shadowDy": -0.5,
+      "shadowOpacity": 0.2
+    },
+    {
+      "prop": "stone_lantern",
+      "x": 254.0,
+      "z": 63.0,
+      "scale": 0.96,
+      "rotateDeg": 0.0,
+      "flipX": true,
+      "layer": "neutral"
+    },
+    {
+      "prop": "stone_lantern",
+      "x": 238.0,
+      "z": 55.0,
+      "scale": 0.96,
+      "rotateDeg": 0.0,
+      "flipX": true,
+      "layer": "neutral"
+    },
+    {
+      "prop": "iso_peach_apricot_pair",
+      "x": 248.0,
+      "z": 90.0,
+      "scale": 0.98,
+      "rotateDeg": 0.0,
+      "flipX": true,
+      "layer": "neutral"
+    },
+    {
+      "prop": "iso_pine_rock_40140",
+      "x": 280.0,
+      "z": 66.0,
+      "scale": 0.96,
+      "rotateDeg": 0.0,
+      "flipX": true,
+      "layer": "neutral"
+    },
+    {
+      "prop": "iso_peach_apricot_pair",
+      "x": 182.0,
+      "z": 53.0,
+      "scale": 0.98,
+      "rotateDeg": 0.0,
+      "flipX": false,
+      "layer": "neutral"
+    },
+    {
+      "prop": "iso_pine_rock_40140",
+      "x": 230.0,
+      "z": 33.0,
+      "scale": 0.96,
+      "rotateDeg": 0.0,
+      "flipX": false,
+      "layer": "neutral"
+    },
+    {
+      "prop": "iso_bamboo_rock_40140",
+      "x": 228.0,
+      "z": 44.0,
+      "scale": 0.96,
+      "rotateDeg": 0.0,
+      "flipX": true,
+      "layer": "neutral"
+    },
+    {
+      "prop": "iso_bamboo_rock_40140",
+      "x": 300.0,
+      "z": 58.0,
+      "scale": 0.94,
+      "rotateDeg": 0.0,
+      "flipX": true,
+      "layer": "neutral"
+    },
+    {
+      "prop": "iso_hd_flower_rock_bed",
+      "x": 183.0,
+      "z": 67.5,
+      "scale": 1.02,
+      "rotateDeg": 0.0,
+      "flipX": true,
+      "layer": "neutral"
+    },
+    {
+      "prop": "iso_hd_flower_rock_bed",
+      "x": 246.0,
+      "z": 81.0,
+      "scale": 0.9,
+      "rotateDeg": 0.0,
+      "flipX": true,
+      "layer": "neutral"
+    },
+    {
+      "prop": "iso_hd_flower_rock_bed",
+      "x": 202.0,
+      "z": 51.0,
+      "scale": 0.92,
+      "rotateDeg": 0.0,
+      "flipX": false,
+      "layer": "neutral"
+    },
+    {
+      "prop": "iso_hd_flower_rock_bed",
+      "x": 202.0,
+      "z": 37.0,
+      "scale": 0.94,
+      "rotateDeg": 0.0,
+      "flipX": true,
+      "layer": "neutral"
+    },
+    {
+      "prop": "iso_tea_pavilion_stall",
+      "x": 194.0,
+      "z": 137.0,
+      "scale": 1.0,
+      "rotateDeg": 0.0,
+      "flipX": false,
+      "layer": "neutral",
+      "shadowRx": 4.8,
+      "shadowRy": 1.8,
+      "shadowDx": -0.7,
+      "shadowDy": -0.5,
+      "shadowOpacity": 0.22
+    },
+    {
+      "prop": "iso_tea_pavilion_stall",
+      "x": 138.5,
+      "z": 75.25,
+      "scale": 1.0,
+      "rotateDeg": 0.0,
+      "flipX": true,
+      "layer": "neutral",
+      "shadowRx": 4.8,
+      "shadowRy": 1.8,
+      "shadowDx": -0.7,
+      "shadowDy": -0.5,
+      "shadowOpacity": 0.22
+    },
+    {
+      "prop": "bronze_taiji_censer",
+      "x": 128.0,
+      "z": 118.0,
+      "scale": 1.0,
+      "rotateDeg": 0.0,
+      "flipX": true,
+      "layer": "neutral"
+    },
+    {
+      "prop": "iso_manicured_hedge_nwse",
+      "x": 215.0,
+      "z": 121.5,
+      "scale": 0.96,
+      "rotateDeg": 0.0,
+      "flipX": false,
+      "layer": "neutral"
+    },
+    {
+      "prop": "iso_manicured_hedge_nwse",
+      "x": 173.0,
+      "z": 142.5,
+      "scale": 0.96,
+      "rotateDeg": 0.0,
+      "flipX": false,
+      "layer": "neutral"
+    },
+    {
+      "prop": "iso_manicured_hedge_nwse",
+      "x": 105.0,
+      "z": 82.5,
+      "scale": 0.96,
+      "rotateDeg": 0.0,
+      "flipX": false,
+      "layer": "neutral"
+    },
+    {
+      "prop": "iso_manicured_hedge_nwse",
+      "x": 89.0,
+      "z": 90.5,
+      "scale": 0.96,
+      "rotateDeg": 0.0,
+      "flipX": false,
+      "layer": "neutral"
+    },
+    {
+      "prop": "stone_lantern",
+      "x": 154.0,
+      "z": 135.0,
+      "scale": 0.96,
+      "rotateDeg": 0.0,
+      "flipX": true,
+      "layer": "neutral"
+    },
+    {
+      "prop": "stone_lantern",
+      "x": 94.0,
+      "z": 105.0,
+      "scale": 0.96,
+      "rotateDeg": 0.0,
+      "flipX": true,
+      "layer": "neutral"
+    },
+    {
+      "prop": "stone_lantern",
+      "x": 226.0,
+      "z": 99.0,
+      "scale": 0.96,
+      "rotateDeg": 0.0,
+      "flipX": true,
+      "layer": "neutral"
+    },
+    {
+      "prop": "stone_lantern",
+      "x": 166.0,
+      "z": 69.0,
+      "scale": 0.96,
+      "rotateDeg": 0.0,
+      "flipX": true,
+      "layer": "neutral"
+    },
+    {
+      "prop": "stone_lantern",
+      "x": 100.0,
+      "z": 58.0,
+      "scale": 0.92,
+      "rotateDeg": 0.0,
+      "flipX": true,
+      "layer": "neutral"
+    },
+    {
+      "prop": "stone_lantern",
+      "x": 76.0,
+      "z": 70.0,
+      "scale": 0.92,
+      "rotateDeg": 0.0,
+      "flipX": true,
+      "layer": "neutral"
+    },
+    {
+      "prop": "stone_lantern",
+      "x": 74.0,
+      "z": 45.0,
+      "scale": 0.92,
+      "rotateDeg": 0.0,
+      "flipX": true,
+      "layer": "neutral"
+    },
+    {
+      "prop": "stone_lantern",
+      "x": 50.0,
+      "z": 57.0,
+      "scale": 0.92,
+      "rotateDeg": 0.0,
+      "flipX": true,
+      "layer": "neutral"
+    },
+    {
+      "prop": "iso_octagonal_pavilion",
+      "x": 32.0,
+      "z": 72.0,
+      "scale": 1.0,
+      "rotateDeg": 0.0,
+      "flipX": true,
+      "layer": "neutral",
+      "shadowRx": 4.8,
+      "shadowRy": 2.0,
+      "shadowDx": -0.8,
+      "shadowDy": -0.6,
+      "shadowOpacity": 0.24
+    },
+    {
+      "prop": "stone_table_stools",
+      "x": 124.0,
+      "z": 48.0,
+      "scale": 1.0,
+      "rotateDeg": 0.0,
+      "flipX": true,
+      "layer": "neutral"
+    },
+    {
+      "prop": "iso_pine_rock_40140",
+      "x": 42.0,
+      "z": 89.0,
+      "scale": 1.02,
+      "rotateDeg": 0.0,
+      "flipX": false,
+      "layer": "neutral"
+    },
+    {
+      "prop": "iso_pine_rock_40140",
+      "x": 100.0,
+      "z": 26.0,
+      "scale": 0.96,
+      "rotateDeg": 0.0,
+      "flipX": true,
+      "layer": "neutral"
+    },
+    {
+      "prop": "iso_peach_apricot_pair",
+      "x": 110.0,
+      "z": 39.0,
+      "scale": 0.98,
+      "rotateDeg": 0.0,
+      "flipX": true,
+      "layer": "neutral"
+    },
+    {
+      "prop": "iso_peach_apricot_pair",
+      "x": 22.0,
+      "z": 51.0,
+      "scale": 0.98,
+      "rotateDeg": 0.0,
+      "flipX": false,
+      "layer": "neutral"
+    },
+    {
+      "prop": "iso_peach_apricot_pair",
+      "x": 58.0,
+      "z": 35.0,
+      "scale": 0.92,
+      "rotateDeg": 0.0,
+      "flipX": true,
+      "layer": "neutral"
+    },
+    {
+      "prop": "iso_bamboo_rock_40140",
+      "x": 72.0,
+      "z": 28.0,
+      "scale": 0.96,
+      "rotateDeg": 0.0,
+      "flipX": true,
+      "layer": "neutral"
+    },
+    {
+      "prop": "iso_bamboo_rock_40140",
+      "x": 6.0,
+      "z": 63.0,
+      "scale": 0.94,
       "rotateDeg": 0.0,
       "flipX": false,
       "layer": "neutral"
@@ -811,445 +2119,253 @@
     {
       "prop": "iso_willow_40140",
       "x": 148.0,
-      "z": 195.0,
-      "scale": 0.92,
-      "rotateDeg": 0.0,
-      "flipX": true,
-      "layer": "neutral"
-    },
-    {
-      "prop": "iso_jade_archway_sw",
-      "x": 68.0,
-      "z": 39.0,
-      "scale": 1.04,
-      "rotateDeg": 0.0,
-      "flipX": false,
-      "layer": "neutral",
-      "shadowRx": 11.5,
-      "shadowRy": 3.5,
-      "shadowDx": 1.4,
-      "shadowDy": -0.9,
-      "shadowOpacity": 0.25
-    },
-    {
-      "prop": "iso_courtyard_wall_nwse",
-      "x": 48.2,
-      "z": 48.9,
-      "scale": 0.96,
-      "rotateDeg": 0.0,
-      "flipX": false,
-      "layer": "neutral",
-      "shadowRx": 7.5,
-      "shadowRy": 2.2,
-      "shadowDx": 0.8,
-      "shadowDy": -0.6,
-      "shadowOpacity": 0.22
-    },
-    {
-      "prop": "iso_courtyard_wall_nwse",
-      "x": 87.8,
-      "z": 29.1,
-      "scale": 0.96,
-      "rotateDeg": 0.0,
-      "flipX": false,
-      "layer": "neutral",
-      "shadowRx": 7.5,
-      "shadowRy": 2.2,
-      "shadowDx": 0.8,
-      "shadowDy": -0.6,
-      "shadowOpacity": 0.22
-    },
-    {
-      "prop": "iso_octagonal_pavilion",
-      "x": 28.0,
-      "z": 62.0,
-      "scale": 0.98,
-      "rotateDeg": 0.0,
-      "flipX": false,
-      "layer": "neutral",
-      "shadowRx": 6.2,
-      "shadowRy": 2.4,
-      "shadowDx": 1.0,
-      "shadowDy": -0.7,
-      "shadowOpacity": 0.25
-    },
-    {
-      "prop": "iso_willow_40140",
-      "x": 10.0,
-      "z": 82.0,
-      "scale": 0.92,
-      "rotateDeg": 0.0,
-      "flipX": true,
-      "layer": "neutral"
-    },
-    {
-      "prop": "iso_bamboo_rock_40140",
-      "x": 10.0,
-      "z": 48.0,
-      "scale": 0.88,
-      "rotateDeg": 0.0,
-      "flipX": false,
-      "layer": "neutral"
-    },
-    {
-      "prop": "iso_peach_apricot_pair",
-      "x": 118.0,
-      "z": 20.0,
-      "scale": 0.96,
-      "rotateDeg": 0.0,
-      "flipX": false,
-      "layer": "neutral"
-    },
-    {
-      "prop": "iso_pine_rock_40140",
-      "x": 72.0,
-      "z": 10.0,
-      "scale": 0.9,
-      "rotateDeg": 0.0,
-      "flipX": false,
-      "layer": "neutral"
-    },
-    {
-      "prop": "stone_lantern",
-      "x": 54.0,
-      "z": 30.0,
-      "scale": 0.94,
-      "rotateDeg": 0.0,
-      "flipX": false,
-      "layer": "neutral"
-    },
-    {
-      "prop": "stone_lantern",
-      "x": 77.0,
-      "z": 19.0,
-      "scale": 0.94,
-      "rotateDeg": 0.0,
-      "flipX": false,
-      "layer": "neutral"
-    },
-    {
-      "prop": "iso_tea_pavilion_stall",
-      "x": 122.0,
-      "z": 146.0,
-      "scale": 0.94,
-      "rotateDeg": 0.0,
-      "flipX": true,
-      "layer": "neutral",
-      "shadowRx": 5.5,
-      "shadowRy": 2.2,
-      "shadowDx": 0.8,
-      "shadowDy": -0.6,
-      "shadowOpacity": 0.22
-    },
-    {
-      "prop": "iso_tea_pavilion_stall",
-      "x": 179.0,
-      "z": 68.0,
-      "scale": 0.96,
-      "rotateDeg": 0.0,
-      "flipX": false,
-      "layer": "neutral",
-      "shadowRx": 5.6,
-      "shadowRy": 2.2,
-      "shadowDx": 0.8,
-      "shadowDy": -0.6,
-      "shadowOpacity": 0.22
-    },
-    {
-      "prop": "bronze_taiji_censer",
-      "x": 196.0,
-      "z": 121.0,
-      "scale": 1.02,
-      "rotateDeg": 0.0,
-      "flipX": false,
-      "layer": "neutral"
-    },
-    {
-      "prop": "stone_lantern",
-      "x": 159.0,
-      "z": 142.0,
-      "scale": 0.92,
-      "rotateDeg": 0.0,
-      "flipX": false,
-      "layer": "neutral"
-    },
-    {
-      "prop": "stone_lantern",
-      "x": 164.0,
-      "z": 63.0,
-      "scale": 0.92,
-      "rotateDeg": 0.0,
-      "flipX": false,
-      "layer": "neutral"
-    },
-    {
-      "prop": "stone_lantern",
-      "x": 82.0,
-      "z": 104.0,
-      "scale": 0.92,
-      "rotateDeg": 0.0,
-      "flipX": false,
-      "layer": "neutral"
-    },
-    {
-      "prop": "stone_lantern",
-      "x": 242.0,
-      "z": 104.0,
-      "scale": 0.92,
-      "rotateDeg": 0.0,
-      "flipX": false,
-      "layer": "neutral"
-    },
-    {
-      "prop": "iso_pine_rock_40140",
-      "x": 304.0,
-      "z": 72.0,
-      "scale": 1.02,
-      "rotateDeg": 0.0,
-      "flipX": true,
-      "layer": "neutral"
-    },
-    {
-      "prop": "iso_peach_apricot_pair",
-      "x": 188.0,
-      "z": 18.0,
-      "scale": 0.94,
-      "rotateDeg": 0.0,
-      "flipX": true,
-      "layer": "neutral"
-    },
-    {
-      "prop": "iso_peach_apricot_pair",
-      "x": 282.0,
-      "z": 14.0,
-      "scale": 0.9,
-      "rotateDeg": 0.0,
-      "flipX": false,
-      "layer": "neutral"
-    },
-    {
-      "prop": "iso_bamboo_rock_40140",
-      "x": 150.0,
-      "z": 14.0,
-      "scale": 0.92,
-      "rotateDeg": 0.0,
-      "flipX": false,
-      "layer": "neutral"
-    },
-    {
-      "prop": "iso_bamboo_rock_40140",
-      "x": 312.0,
       "z": 44.0,
+      "scale": 0.92,
+      "rotateDeg": 0.0,
+      "flipX": true,
+      "layer": "neutral"
+    },
+    {
+      "prop": "iso_hd_flower_rock_bed",
+      "x": 66.0,
+      "z": 81.0,
+      "scale": 0.94,
+      "rotateDeg": 0.0,
+      "flipX": true,
+      "layer": "neutral"
+    },
+    {
+      "prop": "iso_hd_flower_rock_bed",
+      "x": 90.0,
+      "z": 39.0,
+      "scale": 0.92,
+      "rotateDeg": 0.0,
+      "flipX": false,
+      "layer": "neutral"
+    },
+    {
+      "prop": "iso_hd_flower_rock_bed",
+      "x": 44.0,
+      "z": 44.0,
+      "scale": 0.94,
+      "rotateDeg": 0.0,
+      "flipX": true,
+      "layer": "neutral"
+    },
+    {
+      "prop": "iso_hd_flower_rock_bed",
+      "x": 2.0,
+      "z": 69.0,
       "scale": 0.9,
       "rotateDeg": 0.0,
-      "flipX": false,
+      "flipX": true,
       "layer": "neutral"
     },
     {
-      "prop": "stone_table_stools",
-      "x": 162.0,
+      "prop": "iso_hd_flower_rock_bed",
+      "x": 132.0,
       "z": 32.0,
-      "scale": 0.96,
+      "scale": 0.92,
       "rotateDeg": 0.0,
-      "flipX": false,
+      "flipX": true,
       "layer": "neutral"
     },
     {
       "prop": "spring_red_lantern_post",
-      "x": 182.0,
-      "z": 124.0,
+      "x": 158.0,
+      "z": 121.0,
       "scale": 0.96,
       "rotateDeg": 0.0,
-      "flipX": false,
-      "layer": "spring"
-    },
-    {
-      "prop": "spring_red_lantern_post",
-      "x": 206.0,
-      "z": 112.0,
-      "scale": 0.96,
-      "rotateDeg": 0.0,
-      "flipX": false,
+      "flipX": true,
       "layer": "spring"
     },
     {
       "prop": "spring_red_lantern_post",
       "x": 122.0,
-      "z": 94.0,
+      "z": 103.0,
       "scale": 0.96,
       "rotateDeg": 0.0,
-      "flipX": false,
+      "flipX": true,
       "layer": "spring"
     },
     {
       "prop": "spring_red_lantern_post",
-      "x": 146.0,
-      "z": 82.0,
+      "x": 198.0,
+      "z": 101.0,
       "scale": 0.96,
       "rotateDeg": 0.0,
-      "flipX": false,
+      "flipX": true,
+      "layer": "spring"
+    },
+    {
+      "prop": "spring_red_lantern_post",
+      "x": 162.0,
+      "z": 83.0,
+      "scale": 0.96,
+      "rotateDeg": 0.0,
+      "flipX": true,
       "layer": "spring"
     },
     {
       "prop": "spring_kumquat_bonsai",
-      "x": 228.0,
-      "z": 166.0,
+      "x": 94.0,
+      "z": 147.0,
       "scale": 0.96,
       "rotateDeg": 0.0,
-      "flipX": false,
+      "flipX": true,
       "layer": "spring"
     },
     {
       "prop": "spring_kumquat_bonsai",
-      "x": 260.0,
-      "z": 150.0,
+      "x": 70.0,
+      "z": 135.0,
       "scale": 0.96,
       "rotateDeg": 0.0,
-      "flipX": false,
+      "flipX": true,
       "layer": "spring"
     },
     {
       "prop": "spring_kumquat_bonsai",
-      "x": 190.0,
-      "z": 132.0,
+      "x": 120.0,
+      "z": 134.0,
       "scale": 0.94,
       "rotateDeg": 0.0,
-      "flipX": false,
+      "flipX": true,
       "layer": "spring"
     },
     {
       "prop": "spring_kumquat_bonsai",
-      "x": 226.0,
-      "z": 114.0,
+      "x": 96.0,
+      "z": 122.0,
       "scale": 0.94,
       "rotateDeg": 0.0,
-      "flipX": false,
+      "flipX": true,
       "layer": "spring"
     },
     {
       "prop": "spring_auspicious_stand",
-      "x": 142.0,
+      "x": 168.0,
       "z": 132.0,
       "scale": 0.96,
       "rotateDeg": 0.0,
-      "flipX": false,
+      "flipX": true,
       "layer": "spring"
     },
     {
       "prop": "spring_peony_planter",
-      "x": 62.0,
-      "z": 50.0,
+      "x": 237.0,
+      "z": 74.5,
       "scale": 0.96,
       "rotateDeg": 0.0,
-      "flipX": false,
+      "flipX": true,
       "layer": "spring"
     },
     {
       "prop": "spring_peony_planter",
-      "x": 84.0,
-      "z": 39.0,
+      "x": 215.0,
+      "z": 63.5,
       "scale": 0.96,
       "rotateDeg": 0.0,
-      "flipX": false,
+      "flipX": true,
       "layer": "spring"
     },
     {
       "prop": "midautumn_lotus_lantern_post",
-      "x": 182.0,
-      "z": 124.0,
-      "scale": 0.96,
-      "rotateDeg": 0.0,
-      "flipX": false,
-      "layer": "mid-autumn"
-    },
-    {
-      "prop": "midautumn_lotus_lantern_post",
-      "x": 206.0,
-      "z": 112.0,
-      "scale": 0.96,
-      "rotateDeg": 0.0,
-      "flipX": false,
-      "layer": "mid-autumn"
-    },
-    {
-      "prop": "midautumn_lotus_lantern_post",
-      "x": 122.0,
-      "z": 94.0,
-      "scale": 0.96,
-      "rotateDeg": 0.0,
-      "flipX": false,
-      "layer": "mid-autumn"
-    },
-    {
-      "prop": "midautumn_lotus_lantern_post",
-      "x": 146.0,
-      "z": 82.0,
-      "scale": 0.96,
-      "rotateDeg": 0.0,
-      "flipX": false,
-      "layer": "mid-autumn"
-    },
-    {
-      "prop": "midautumn_osmanthus_bonsai",
-      "x": 228.0,
-      "z": 166.0,
-      "scale": 0.96,
-      "rotateDeg": 0.0,
-      "flipX": false,
-      "layer": "mid-autumn"
-    },
-    {
-      "prop": "midautumn_osmanthus_bonsai",
-      "x": 260.0,
-      "z": 150.0,
-      "scale": 0.96,
-      "rotateDeg": 0.0,
-      "flipX": false,
-      "layer": "mid-autumn"
-    },
-    {
-      "prop": "midautumn_rabbit_lantern",
-      "x": 190.0,
-      "z": 132.0,
-      "scale": 0.96,
-      "rotateDeg": 0.0,
-      "flipX": false,
-      "layer": "mid-autumn"
-    },
-    {
-      "prop": "midautumn_rabbit_lantern",
-      "x": 226.0,
-      "z": 114.0,
+      "x": 158.0,
+      "z": 121.0,
       "scale": 0.96,
       "rotateDeg": 0.0,
       "flipX": true,
       "layer": "mid-autumn"
     },
     {
-      "prop": "midautumn_moon_tea_table",
-      "x": 142.0,
-      "z": 132.0,
+      "prop": "midautumn_lotus_lantern_post",
+      "x": 122.0,
+      "z": 103.0,
+      "scale": 0.96,
+      "rotateDeg": 0.0,
+      "flipX": true,
+      "layer": "mid-autumn"
+    },
+    {
+      "prop": "midautumn_lotus_lantern_post",
+      "x": 198.0,
+      "z": 101.0,
+      "scale": 0.96,
+      "rotateDeg": 0.0,
+      "flipX": true,
+      "layer": "mid-autumn"
+    },
+    {
+      "prop": "midautumn_lotus_lantern_post",
+      "x": 162.0,
+      "z": 83.0,
+      "scale": 0.96,
+      "rotateDeg": 0.0,
+      "flipX": true,
+      "layer": "mid-autumn"
+    },
+    {
+      "prop": "midautumn_osmanthus_bonsai",
+      "x": 94.0,
+      "z": 147.0,
+      "scale": 0.96,
+      "rotateDeg": 0.0,
+      "flipX": true,
+      "layer": "mid-autumn"
+    },
+    {
+      "prop": "midautumn_osmanthus_bonsai",
+      "x": 70.0,
+      "z": 135.0,
+      "scale": 0.96,
+      "rotateDeg": 0.0,
+      "flipX": true,
+      "layer": "mid-autumn"
+    },
+    {
+      "prop": "midautumn_rabbit_lantern",
+      "x": 120.0,
+      "z": 134.0,
+      "scale": 0.96,
+      "rotateDeg": 0.0,
+      "flipX": true,
+      "layer": "mid-autumn"
+    },
+    {
+      "prop": "midautumn_rabbit_lantern",
+      "x": 96.0,
+      "z": 122.0,
       "scale": 0.96,
       "rotateDeg": 0.0,
       "flipX": false,
       "layer": "mid-autumn"
     },
     {
-      "prop": "midautumn_osmanthus_bonsai",
-      "x": 62.0,
-      "z": 50.0,
-      "scale": 0.94,
+      "prop": "midautumn_moon_tea_table",
+      "x": 168.0,
+      "z": 132.0,
+      "scale": 0.96,
       "rotateDeg": 0.0,
-      "flipX": false,
+      "flipX": true,
       "layer": "mid-autumn"
     },
     {
       "prop": "midautumn_osmanthus_bonsai",
-      "x": 84.0,
-      "z": 39.0,
+      "x": 237.0,
+      "z": 74.5,
       "scale": 0.94,
       "rotateDeg": 0.0,
-      "flipX": false,
+      "flipX": true,
+      "layer": "mid-autumn"
+    },
+    {
+      "prop": "midautumn_osmanthus_bonsai",
+      "x": 215.0,
+      "z": 63.5,
+      "scale": 0.94,
+      "rotateDeg": 0.0,
+      "flipX": true,
       "layer": "mid-autumn"
     }
   ]
