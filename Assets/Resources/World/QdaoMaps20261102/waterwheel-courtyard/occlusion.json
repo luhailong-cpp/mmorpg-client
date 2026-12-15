@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 1,
+  "mapKey": "waterwheel-courtyard",
+  "imageWidth": 4096,
+  "imageHeight": 4096,
+  "occluders": [
+    {
+      "id": "south_bridge_rail",
+      "name": "南石桥南栏",
+      "showSilhouette": true,
+      "bakedPlateOnly": false,
+      "polygonPixels": [
+        {
+          "x": 1485.0,
+          "y": 2975.0
+        },
+        {
+          "x": 1910.0,
+          "y": 2910.0
+        },
+        {
+          "x": 2330.0,
+          "y": 3015.0
+        },
+        {
+          "x": 2315.0,
+          "y": 3230.0
+        },
+        {
+          "x": 1905.0,
+          "y": 3110.0
+        },
+        {
+          "x": 1495.0,
+          "y": 3190.0
+        }
+      ],
+      "baselinePixels": [
+        {
+          "x": 1495.0,
+          "y": 3205.0
+        },
+        {
+          "x": 2315.0,
+          "y": 3235.0
+        }
+      ]
+    },
+    {
+      "id": "sw_octagonal_pavilion",
+      "name": "西南八角亭",
+      "showSilhouette": true,
+      "bakedPlateOnly": true,
+      "polygonPixels": [
+        {
+          "x": 620.0,
+          "y": 2740.0
+        },
+        {
+          "x": 1030.0,
+          "y": 2410.0
+        },
+        {
+          "x": 1460.0,
+          "y": 2740.0
+        },
+        {
+          "x": 1410.0,
+          "y": 3180.0
+        },
+        {
+          "x": 680.0,
+          "y": 3180.0
+        }
+      ],
+      "baselinePixels": [
+        {
+          "x": 680.0,
+          "y": 3190.0
+        },
+        {
+          "x": 1410.0,
+          "y": 3190.0
+        }
+      ]
+    }
+  ],
+  "fadeZones": []
+}

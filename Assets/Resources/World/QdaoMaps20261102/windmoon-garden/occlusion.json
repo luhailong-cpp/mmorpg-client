@@ -1,0 +1,217 @@
+{
+  "schemaVersion": 1,
+  "mapKey": "windmoon-garden",
+  "imageWidth": 2304,
+  "imageHeight": 1792,
+  "occluders": [
+    {
+      "id": "se_archway_lintel",
+      "name": "风月谷南门门楼屋檐",
+      "showSilhouette": true,
+      "bakedPlateOnly": false,
+      "polygonPixels": [
+        {
+          "x": 1350.0,
+          "y": 1080.0
+        },
+        {
+          "x": 1560.0,
+          "y": 1015.0
+        },
+        {
+          "x": 1770.0,
+          "y": 1080.0
+        },
+        {
+          "x": 1745.0,
+          "y": 1185.0
+        },
+        {
+          "x": 1375.0,
+          "y": 1185.0
+        }
+      ],
+      "baselinePixels": [
+        {
+          "x": 1395.0,
+          "y": 1345.0
+        },
+        {
+          "x": 1715.0,
+          "y": 1335.0
+        }
+      ]
+    },
+    {
+      "id": "se_archway_pillar_l",
+      "name": "风月谷南门左柱",
+      "showSilhouette": true,
+      "bakedPlateOnly": false,
+      "polygonPixels": [
+        {
+          "x": 1395.0,
+          "y": 1175.0
+        },
+        {
+          "x": 1500.0,
+          "y": 1175.0
+        },
+        {
+          "x": 1500.0,
+          "y": 1345.0
+        },
+        {
+          "x": 1395.0,
+          "y": 1345.0
+        }
+      ],
+      "baselinePixels": [
+        {
+          "x": 1395.0,
+          "y": 1345.0
+        },
+        {
+          "x": 1715.0,
+          "y": 1335.0
+        }
+      ]
+    },
+    {
+      "id": "se_archway_pillar_r",
+      "name": "风月谷南门右柱",
+      "showSilhouette": true,
+      "bakedPlateOnly": false,
+      "polygonPixels": [
+        {
+          "x": 1605.0,
+          "y": 1175.0
+        },
+        {
+          "x": 1715.0,
+          "y": 1175.0
+        },
+        {
+          "x": 1715.0,
+          "y": 1335.0
+        },
+        {
+          "x": 1605.0,
+          "y": 1335.0
+        }
+      ],
+      "baselinePixels": [
+        {
+          "x": 1395.0,
+          "y": 1345.0
+        },
+        {
+          "x": 1715.0,
+          "y": 1335.0
+        }
+      ]
+    },
+    {
+      "id": "se_wall_west",
+      "name": "南门西围墙",
+      "showSilhouette": true,
+      "bakedPlateOnly": false,
+      "polygonPixels": [
+        {
+          "x": 1245.0,
+          "y": 1195.0
+        },
+        {
+          "x": 1395.0,
+          "y": 1195.0
+        },
+        {
+          "x": 1395.0,
+          "y": 1345.0
+        },
+        {
+          "x": 1245.0,
+          "y": 1345.0
+        }
+      ],
+      "baselinePixels": [
+        {
+          "x": 1245.0,
+          "y": 1345.0
+        },
+        {
+          "x": 1395.0,
+          "y": 1345.0
+        }
+      ]
+    },
+    {
+      "id": "sw_bridge_rail",
+      "name": "西南木桥南栏",
+      "showSilhouette": true,
+      "bakedPlateOnly": false,
+      "polygonPixels": [
+        {
+          "x": 540.0,
+          "y": 1035.0
+        },
+        {
+          "x": 710.0,
+          "y": 1115.0
+        },
+        {
+          "x": 695.0,
+          "y": 1175.0
+        },
+        {
+          "x": 525.0,
+          "y": 1095.0
+        }
+      ],
+      "baselinePixels": [
+        {
+          "x": 528.0,
+          "y": 1098.0
+        },
+        {
+          "x": 695.0,
+          "y": 1175.0
+        }
+      ]
+    },
+    {
+      "id": "se_bridge_rail",
+      "name": "东南木桥南栏",
+      "showSilhouette": true,
+      "bakedPlateOnly": false,
+      "polygonPixels": [
+        {
+          "x": 1780.0,
+          "y": 1380.0
+        },
+        {
+          "x": 1975.0,
+          "y": 1330.0
+        },
+        {
+          "x": 1985.0,
+          "y": 1395.0
+        },
+        {
+          "x": 1790.0,
+          "y": 1455.0
+        }
+      ],
+      "baselinePixels": [
+        {
+          "x": 1790.0,
+          "y": 1455.0
+        },
+        {
+          "x": 1985.0,
+          "y": 1398.0
+        }
+      ]
+    }
+  ],
+  "fadeZones": []
+}

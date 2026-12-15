@@ -1,0 +1,149 @@
+{
+  "schemaVersion": 1,
+  "mapKey": "map14-courtyard",
+  "imageWidth": 2048,
+  "imageHeight": 1536,
+  "occluders": [
+    {
+      "id": "courtyard_archway_lintel",
+      "name": "庭院南牌坊门楼屋檐",
+      "showSilhouette": true,
+      "bakedPlateOnly": false,
+      "polygonPixels": [
+        {
+          "x": 1315.0,
+          "y": 1055.0
+        },
+        {
+          "x": 1400.0,
+          "y": 1005.0
+        },
+        {
+          "x": 1485.0,
+          "y": 1040.0
+        },
+        {
+          "x": 1470.0,
+          "y": 1085.0
+        },
+        {
+          "x": 1325.0,
+          "y": 1095.0
+        }
+      ],
+      "baselinePixels": [
+        {
+          "x": 1330.0,
+          "y": 1166.0
+        },
+        {
+          "x": 1456.0,
+          "y": 1142.0
+        }
+      ]
+    },
+    {
+      "id": "courtyard_archway_pillar_l",
+      "name": "庭院南牌坊左柱",
+      "showSilhouette": true,
+      "bakedPlateOnly": false,
+      "polygonPixels": [
+        {
+          "x": 1328.0,
+          "y": 1085.0
+        },
+        {
+          "x": 1362.0,
+          "y": 1082.0
+        },
+        {
+          "x": 1362.0,
+          "y": 1165.0
+        },
+        {
+          "x": 1328.0,
+          "y": 1168.0
+        }
+      ],
+      "baselinePixels": [
+        {
+          "x": 1330.0,
+          "y": 1166.0
+        },
+        {
+          "x": 1456.0,
+          "y": 1142.0
+        }
+      ]
+    },
+    {
+      "id": "courtyard_archway_pillar_r",
+      "name": "庭院南牌坊右柱",
+      "showSilhouette": true,
+      "bakedPlateOnly": false,
+      "polygonPixels": [
+        {
+          "x": 1422.0,
+          "y": 1072.0
+        },
+        {
+          "x": 1458.0,
+          "y": 1068.0
+        },
+        {
+          "x": 1458.0,
+          "y": 1142.0
+        },
+        {
+          "x": 1422.0,
+          "y": 1148.0
+        }
+      ],
+      "baselinePixels": [
+        {
+          "x": 1330.0,
+          "y": 1166.0
+        },
+        {
+          "x": 1456.0,
+          "y": 1142.0
+        }
+      ]
+    },
+    {
+      "id": "courtyard_sw_wall",
+      "name": "庭院西南廊墙",
+      "showSilhouette": true,
+      "bakedPlateOnly": false,
+      "polygonPixels": [
+        {
+          "x": 820.0,
+          "y": 990.0
+        },
+        {
+          "x": 1120.0,
+          "y": 1130.0
+        },
+        {
+          "x": 1120.0,
+          "y": 1205.0
+        },
+        {
+          "x": 820.0,
+          "y": 1065.0
+        }
+      ],
+      "baselinePixels": [
+        {
+          "x": 820.0,
+          "y": 1065.0
+        },
+        {
+          "x": 1120.0,
+          "y": 1205.0
+        }
+      ]
+    }
+  ],
+  "fadeZones": []
+}

@@ -1,0 +1,389 @@
+{
+  "schemaVersion": 1,
+  "mapKey": "taixuan-temple",
+  "imageWidth": 4096,
+  "imageHeight": 4096,
+  "occluders": [
+    {
+      "id": "south_gate_lintel",
+      "name": "太玄南山门门楼屋檐",
+      "showSilhouette": true,
+      "bakedPlateOnly": true,
+      "polygonPixels": [
+        {
+          "x": 1480.0,
+          "y": 2600.0
+        },
+        {
+          "x": 1750.0,
+          "y": 2410.0
+        },
+        {
+          "x": 2260.0,
+          "y": 2410.0
+        },
+        {
+          "x": 2510.0,
+          "y": 2600.0
+        },
+        {
+          "x": 2480.0,
+          "y": 2750.0
+        },
+        {
+          "x": 1510.0,
+          "y": 2750.0
+        }
+      ],
+      "baselinePixels": [
+        {
+          "x": 1540.0,
+          "y": 3020.0
+        },
+        {
+          "x": 2460.0,
+          "y": 3020.0
+        }
+      ]
+    },
+    {
+      "id": "south_gate_pillar_l",
+      "name": "太玄南山门左柱",
+      "showSilhouette": true,
+      "bakedPlateOnly": true,
+      "polygonPixels": [
+        {
+          "x": 1540.0,
+          "y": 2720.0
+        },
+        {
+          "x": 1860.0,
+          "y": 2720.0
+        },
+        {
+          "x": 1860.0,
+          "y": 3025.0
+        },
+        {
+          "x": 1540.0,
+          "y": 3025.0
+        }
+      ],
+      "baselinePixels": [
+        {
+          "x": 1540.0,
+          "y": 3020.0
+        },
+        {
+          "x": 2460.0,
+          "y": 3020.0
+        }
+      ]
+    },
+    {
+      "id": "south_gate_pillar_r",
+      "name": "太玄南山门右柱",
+      "showSilhouette": true,
+      "bakedPlateOnly": true,
+      "polygonPixels": [
+        {
+          "x": 2135.0,
+          "y": 2720.0
+        },
+        {
+          "x": 2460.0,
+          "y": 2720.0
+        },
+        {
+          "x": 2460.0,
+          "y": 3025.0
+        },
+        {
+          "x": 2135.0,
+          "y": 3025.0
+        }
+      ],
+      "baselinePixels": [
+        {
+          "x": 1540.0,
+          "y": 3020.0
+        },
+        {
+          "x": 2460.0,
+          "y": 3020.0
+        }
+      ]
+    },
+    {
+      "id": "south_wall_west",
+      "name": "山门西墙",
+      "showSilhouette": true,
+      "bakedPlateOnly": false,
+      "polygonPixels": [
+        {
+          "x": 980.0,
+          "y": 2680.0
+        },
+        {
+          "x": 1540.0,
+          "y": 2790.0
+        },
+        {
+          "x": 1540.0,
+          "y": 2970.0
+        },
+        {
+          "x": 980.0,
+          "y": 2860.0
+        }
+      ],
+      "baselinePixels": [
+        {
+          "x": 980.0,
+          "y": 2860.0
+        },
+        {
+          "x": 1540.0,
+          "y": 2970.0
+        }
+      ]
+    },
+    {
+      "id": "south_wall_east",
+      "name": "山门东墙",
+      "showSilhouette": true,
+      "bakedPlateOnly": false,
+      "polygonPixels": [
+        {
+          "x": 2460.0,
+          "y": 2790.0
+        },
+        {
+          "x": 3500.0,
+          "y": 2680.0
+        },
+        {
+          "x": 3500.0,
+          "y": 2860.0
+        },
+        {
+          "x": 2460.0,
+          "y": 2970.0
+        }
+      ],
+      "baselinePixels": [
+        {
+          "x": 2460.0,
+          "y": 2970.0
+        },
+        {
+          "x": 3500.0,
+          "y": 2860.0
+        }
+      ]
+    },
+    {
+      "id": "left_leaning_pine",
+      "name": "广场西古松",
+      "showSilhouette": true,
+      "bakedPlateOnly": false,
+      "polygonPixels": [
+        {
+          "x": 840.0,
+          "y": 2320.0
+        },
+        {
+          "x": 1320.0,
+          "y": 2080.0
+        },
+        {
+          "x": 1760.0,
+          "y": 2240.0
+        },
+        {
+          "x": 1700.0,
+          "y": 2440.0
+        },
+        {
+          "x": 1200.0,
+          "y": 2500.0
+        },
+        {
+          "x": 860.0,
+          "y": 2430.0
+        }
+      ],
+      "baselinePixels": [
+        {
+          "x": 1100.0,
+          "y": 2520.0
+        },
+        {
+          "x": 1520.0,
+          "y": 2520.0
+        }
+      ]
+    },
+    {
+      "id": "sw_bridge_rail",
+      "name": "西南石桥南栏",
+      "showSilhouette": true,
+      "bakedPlateOnly": false,
+      "polygonPixels": [
+        {
+          "x": 940.0,
+          "y": 3360.0
+        },
+        {
+          "x": 1240.0,
+          "y": 3260.0
+        },
+        {
+          "x": 1490.0,
+          "y": 3340.0
+        },
+        {
+          "x": 1480.0,
+          "y": 3530.0
+        },
+        {
+          "x": 1230.0,
+          "y": 3440.0
+        },
+        {
+          "x": 960.0,
+          "y": 3540.0
+        }
+      ],
+      "baselinePixels": [
+        {
+          "x": 960.0,
+          "y": 3550.0
+        },
+        {
+          "x": 1480.0,
+          "y": 3540.0
+        }
+      ]
+    },
+    {
+      "id": "west_corridor",
+      "name": "西侧回廊",
+      "showSilhouette": true,
+      "bakedPlateOnly": true,
+      "polygonPixels": [
+        {
+          "x": 480.0,
+          "y": 1540.0
+        },
+        {
+          "x": 1530.0,
+          "y": 1240.0
+        },
+        {
+          "x": 1660.0,
+          "y": 1410.0
+        },
+        {
+          "x": 1580.0,
+          "y": 1750.0
+        },
+        {
+          "x": 880.0,
+          "y": 2010.0
+        },
+        {
+          "x": 520.0,
+          "y": 1890.0
+        }
+      ],
+      "baselinePixels": [
+        {
+          "x": 850.0,
+          "y": 2020.0
+        },
+        {
+          "x": 1600.0,
+          "y": 1730.0
+        }
+      ]
+    },
+    {
+      "id": "main_hall",
+      "name": "太玄主殿",
+      "showSilhouette": true,
+      "bakedPlateOnly": true,
+      "polygonPixels": [
+        {
+          "x": 2620.0,
+          "y": 620.0
+        },
+        {
+          "x": 3120.0,
+          "y": 350.0
+        },
+        {
+          "x": 3680.0,
+          "y": 620.0
+        },
+        {
+          "x": 3620.0,
+          "y": 1080.0
+        },
+        {
+          "x": 2660.0,
+          "y": 1080.0
+        }
+      ],
+      "baselinePixels": [
+        {
+          "x": 2660.0,
+          "y": 1085.0
+        },
+        {
+          "x": 3620.0,
+          "y": 1085.0
+        }
+      ]
+    },
+    {
+      "id": "east_pavilion",
+      "name": "东侧八角亭",
+      "showSilhouette": true,
+      "bakedPlateOnly": true,
+      "polygonPixels": [
+        {
+          "x": 3110.0,
+          "y": 1690.0
+        },
+        {
+          "x": 3360.0,
+          "y": 1520.0
+        },
+        {
+          "x": 3610.0,
+          "y": 1690.0
+        },
+        {
+          "x": 3560.0,
+          "y": 2100.0
+        },
+        {
+          "x": 3160.0,
+          "y": 2100.0
+        }
+      ],
+      "baselinePixels": [
+        {
+          "x": 3160.0,
+          "y": 2110.0
+        },
+        {
+          "x": 3560.0,
+          "y": 2110.0
+        }
+      ]
+    }
+  ],
+  "fadeZones": []
+}
