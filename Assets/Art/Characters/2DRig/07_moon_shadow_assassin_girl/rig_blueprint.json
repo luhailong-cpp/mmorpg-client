@@ -141,16 +141,15 @@
         "bone": "Bone_HairBack",
         "order": 10,
         "pivot": [
-          0.74,
-          0.82
+          0.5,
+          0.5
         ],
-        "targetHeight": 300,
+        "targetHeight": 16,
         "restAngle": 0.0,
         "offset": [
           0.0,
           0.0
-        ],
-        "flipX": true
+        ]
       },
       {
         "id": "cape_scarf",
@@ -277,8 +276,8 @@
         "bone": "Bone_Head",
         "order": 70,
         "pivot": [
-          0.72,
-          0.13
+          0.589,
+          0.116
         ],
         "targetHeight": 415,
         "restAngle": 0.0,
@@ -365,13 +364,13 @@
     {
       "id": "hair_back",
       "file": "parts/hair_back.png",
-      "width": 354,
-      "height": 300,
+      "width": 16,
+      "height": 16,
       "pivot": [
-        0.74,
-        0.82
+        0.5,
+        0.5
       ],
-      "sha256": "08f6eaf658576d4b91dff6f264ac01943b357a2eeffb99594f254f15e52bfab9"
+      "sha256": "232c2eac760eae604f9dd43352c0b272396b7cfaf220081b54583b6d0cbc2320"
     },
     {
       "id": "head_hit",
@@ -379,21 +378,21 @@
       "width": 489,
       "height": 415,
       "pivot": [
-        0.72,
-        0.13
+        0.589,
+        0.116
       ],
-      "sha256": "328360fe90bfe2be3a4f626deeba573405590648ebfc97212c883ea669ee125a"
+      "sha256": "b4e4d36f5725a38805d9272ac06b50d9a3e52a937f735250d218c29139ecc63b"
     },
     {
       "id": "head_normal",
       "file": "parts/head_normal.png",
-      "width": 484,
+      "width": 489,
       "height": 415,
       "pivot": [
-        0.72,
-        0.13
+        0.589,
+        0.116
       ],
-      "sha256": "1e1f2f0cdc6575b0e760994f15452b811d044a2a08fd4559af27e483bb7bb32b"
+      "sha256": "6803dd592f4c52f111fcafeee71ce5c30980379add9c3964f561676a7068af1f"
     },
     {
       "id": "leg_back",
@@ -459,7 +458,7 @@
         0.5,
         0.16
       ],
-      "sha256": "2d0ce8bff62dad18adf19892103534ac538f011d5961275189b737e1a79d90c0"
+      "sha256": "c1794ee4e52dd7d3291b7c360c1ae9cf2d356157eab2f093125486fcd968a6cd"
     },
     {
       "id": "weapon_moon_dagger",

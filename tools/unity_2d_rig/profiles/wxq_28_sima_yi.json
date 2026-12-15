@@ -344,8 +344,8 @@
         "bone": "Bone_Head",
         "order": 70,
         "pivot": [
-          0.72,
-          0.13
+          0.574,
+          0.113
         ],
         "targetHeight": 415,
         "restAngle": 0.0,

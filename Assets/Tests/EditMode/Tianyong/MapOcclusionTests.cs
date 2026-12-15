@@ -313,11 +313,140 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
         {
             var depthMat = Resources.Load<Material>(MapOcclusionRenderer.DepthMaskMaterialResourcePath);
             var actorMat = Resources.Load<Material>(MapOcclusionRenderer.ActorSpriteMaterialResourcePath);
+            var propMat = Resources.Load<Material>(MapOcclusionRenderer.PropSpriteMaterialResourcePath);
+            var groundOverlayMat = Resources.Load<Material>(MapOcclusionRenderer.GroundOverlaySpriteMaterialResourcePath);
 
             Assert.That(depthMat, Is.Not.Null, "OcclusionDepthMask.mat 必须存在于 Resources 防止构建裁剪");
             Assert.That(actorMat, Is.Not.Null, "ActorOcclusionSprite.mat 必须存在于 Resources 防止构建裁剪");
+            Assert.That(propMat, Is.Not.Null, "MapPropOcclusionSprite.mat 必须存在于 Resources 防止构建裁剪");
+            Assert.That(groundOverlayMat, Is.Not.Null, "MapGroundOverlaySprite.mat 必须存在于 Resources 防止构建裁剪");
             Assert.That(depthMat.shader.name, Is.EqualTo(MapOcclusionRenderer.DepthMaskShaderName));
             Assert.That(actorMat.shader.name, Is.EqualTo(MapOcclusionRenderer.ActorSpriteShaderName));
+            Assert.That(propMat.shader.name, Is.EqualTo(MapOcclusionRenderer.PropSpriteShaderName));
+            Assert.That(groundOverlayMat.shader.name, Is.EqualTo(MapOcclusionRenderer.GroundOverlaySpriteShaderName));
+        }
+
+        [Test]
+        public void AttachPropDepthOnly_ActivatesTopDownDepthBandAndDisposesCleanly()
+        {
+            var mapRoot = new GameObject("MapOcclusionPropDepthRoot");
+            try
+            {
+                var renderer = MapOcclusionRenderer.AttachPropDepthOnly(mapRoot, MapRect);
+                Assert.That(renderer, Is.Not.Null);
+                Assert.That(MapOcclusionRenderer.Active, Is.SameAs(renderer));
+                Assert.That(renderer.HasDepthOccluders, Is.True);
+                Assert.That(renderer.HasPropDepthOccluders, Is.True);
+                Assert.That(renderer.DepthMaskMesh, Is.Null);
+
+                Assert.That(MapOcclusionRenderer.TryResolveTopDownDepthY(new Vector3(150f, 0f, 150f), _topDownCamera, out float depthY), Is.True);
+                Assert.That(depthY, Is.InRange(OcclusionDepthMapper.DepthYMin, OcclusionDepthMapper.DepthYMax));
+                Assert.That(MapOcclusionRenderer.TryResolveTopDownLabelClearance(_topDownCamera, out float clearance), Is.True);
+                Assert.That(clearance, Is.EqualTo(OcclusionDepthMapper.LabelClearanceY).Within(0.001f));
+                Assert.That(MapOcclusionRenderer.ResolveActorMaterial(_topDownCamera), Is.Not.Null);
+
+                renderer.DisposeOwnedResources();
+                Assert.That(MapOcclusionRenderer.Active, Is.Null);
+                Assert.That(renderer.HasDepthOccluders, Is.False);
+                Assert.That(renderer.HasPropDepthOccluders, Is.False);
+            }
+            finally
+            {
+                UnityEngine.Object.DestroyImmediate(mapRoot);
+            }
+        }
+
+        [Test]
+        public void MeshBuilder_SkipsBakedPlateOnlyOccludersWhenExcluded()
+        {
+            var data = CreateSampleData();
+            data.occluders[0].bakedPlateOnly = true;
+            data.occluders[1].bakedPlateOnly = false;
+
+            var fullMesh = MapOcclusionMeshBuilder.BuildMergedMesh(data, MapRect, includeBakedPlateOnly: true);
+            var filteredMesh = MapOcclusionMeshBuilder.BuildMergedMesh(data, MapRect, includeBakedPlateOnly: false);
+            Assert.That(fullMesh, Is.Not.Null);
+            Assert.That(filteredMesh, Is.Not.Null);
+            try
+            {
+                Assert.That(fullMesh.triangles.Length, Is.EqualTo(12));
+                Assert.That(filteredMesh.triangles.Length, Is.EqualTo(6));
+            }
+            finally
+            {
+                UnityEngine.Object.DestroyImmediate(fullMesh);
+                UnityEngine.Object.DestroyImmediate(filteredMesh);
+            }
+        }
+
+        [Test]
+        public void ResourceCandidates_ResolveAppearanceRevisionAndSharedMapFallback()
+        {
+            var candidates = MapOcclusionRenderer.ResolveOcclusionResourceCandidates(
+                "World/QdaoMaps20261102/yunyin-estate/rev_2026/spring/deadbeef",
+                mapKey: null);
+
+            Assert.That(candidates, Is.EqualTo(new[]
+            {
+                "World/QdaoMaps20261102/yunyin-estate/rev_2026/spring/deadbeef/occlusion",
+                "World/QdaoMaps20261102/yunyin-estate/rev_2026/occlusion",
+                "World/QdaoMaps20261102/yunyin-estate/occlusion"
+            }));
+
+            var explicitMap = MapOcclusionRenderer.ResolveOcclusionResourceCandidates(
+                "World/Plan2Preview/yunyin-estate",
+                mapKey: "yunyin-estate");
+            Assert.That(explicitMap, Is.EqualTo(new[]
+            {
+                "World/Plan2Preview/yunyin-estate/occlusion",
+                "World/QdaoMaps20261102/yunyin-estate/occlusion"
+            }));
+        }
+
+        [Test]
+        public void InstalledCityMapOcclusions_AllParseValidateAndBuildMergedMesh()
+        {
+            string[] mapKeys =
+            {
+                "main",
+                "yunyin-estate",
+                "taixuan-temple",
+                "qinglan-town",
+                "dieyun-pass",
+                "map40140",
+                "map41081",
+                "tingzhu-village",
+                "chitao-market",
+                "map01000",
+                "windmoon-garden",
+                "map23007",
+                "palace-gallery",
+                "waterwheel-courtyard",
+                "map14-courtyard"
+            };
+
+            foreach (var mapKey in mapKeys)
+            {
+                var asset = Resources.Load<TextAsset>($"World/QdaoMaps20261102/{mapKey}/{MapOcclusionData.ResourceFileName}");
+                Assert.That(asset, Is.Not.Null, $"Missing occlusion.json for map '{mapKey}'");
+
+                var data = MapOcclusionData.Parse(asset.text);
+                Assert.That(data.mapKey, Is.EqualTo(mapKey));
+                Assert.That(data.HasOccluders, Is.True, $"Map '{mapKey}' has no occluders");
+
+                var mesh = MapOcclusionMeshBuilder.BuildMergedMesh(data, MapRect, includeBakedPlateOnly: true);
+                Assert.That(mesh, Is.Not.Null, $"Failed to build occlusion mesh for map '{mapKey}'");
+                try
+                {
+                    Assert.That(mesh.vertexCount, Is.GreaterThan(0), $"Empty mesh for map '{mapKey}'");
+                    foreach (var v in mesh.vertices)
+                        Assert.That(v.y, Is.InRange(OcclusionDepthMapper.DepthYMin, OcclusionDepthMapper.DepthYMax));
+                }
+                finally
+                {
+                    UnityEngine.Object.DestroyImmediate(mesh);
+                }
+            }
         }
 
         private static MapOcclusionData CreateSampleData()

@@ -141,16 +141,15 @@
         "bone": "Bone_HairBack",
         "order": 10,
         "pivot": [
-          0.74,
-          0.82
+          0.5,
+          0.5
         ],
-        "targetHeight": 300,
+        "targetHeight": 16,
         "restAngle": 0.0,
         "offset": [
           0.0,
           0.0
-        ],
-        "flipX": true
+        ]
       },
       {
         "id": "cape_scarf",
@@ -277,10 +276,10 @@
         "bone": "Bone_Head",
         "order": 70,
         "pivot": [
-          0.72,
-          0.13
+          0.572,
+          0.099
         ],
-        "targetHeight": 415,
+        "targetHeight": 416,
         "restAngle": 0.0,
         "offset": [
           0.0,
@@ -365,35 +364,35 @@
     {
       "id": "hair_back",
       "file": "parts/hair_back.png",
-      "width": 391,
-      "height": 300,
+      "width": 16,
+      "height": 16,
       "pivot": [
-        0.74,
-        0.82
+        0.5,
+        0.5
       ],
-      "sha256": "d2649ccd18b90901c03d9c8105c46cf6cc993a79eddcab974595a3488e6ca018"
+      "sha256": "232c2eac760eae604f9dd43352c0b272396b7cfaf220081b54583b6d0cbc2320"
     },
     {
       "id": "head_hit",
       "file": "parts/head_hit.png",
-      "width": 481,
-      "height": 415,
+      "width": 484,
+      "height": 416,
       "pivot": [
-        0.72,
-        0.13
+        0.572,
+        0.099
       ],
-      "sha256": "897747d2648ef40c68e8291afdf7fcec687db5b6e0193bda9c01679f2e0bf272"
+      "sha256": "a8fffbb1dc82e78a41307d5a2e8554a234e036ad7b11c82874ee08683a9e5427"
     },
     {
       "id": "head_normal",
       "file": "parts/head_normal.png",
       "width": 484,
-      "height": 415,
+      "height": 416,
       "pivot": [
-        0.72,
-        0.13
+        0.572,
+        0.099
       ],
-      "sha256": "f4e18e50142b18391efdc17215317ce569742d381da0733641c79593add23ece"
+      "sha256": "a35c54d42700bf34ca92c211753dda07f1b8b1678965f97b187ab44f5e1c630b"
     },
     {
       "id": "leg_back",
@@ -459,7 +458,7 @@
         0.5,
         0.16
       ],
-      "sha256": "4a578ae402d7c0e78c778cd6f7412c25d822d4439c7017ee36c17588aca9edbd"
+      "sha256": "490f8055206e07e5911ef7209562b2501c96fba5a04cd79a6b0aafed2a8c062d"
     },
     {
       "id": "weapon_jade_gauntlet",

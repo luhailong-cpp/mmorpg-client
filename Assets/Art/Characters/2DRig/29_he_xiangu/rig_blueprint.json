@@ -141,16 +141,15 @@
         "bone": "Bone_HairBack",
         "order": 10,
         "pivot": [
-          0.74,
-          0.84
+          0.5,
+          0.5
         ],
-        "targetHeight": 340,
+        "targetHeight": 16,
         "restAngle": 0.0,
         "offset": [
           0.0,
           0.0
-        ],
-        "flipX": true
+        ]
       },
       {
         "id": "hair_tassel",
@@ -277,10 +276,10 @@
         "bone": "Bone_Head",
         "order": 48,
         "pivot": [
-          0.5,
-          0.08
+          0.59,
+          0.188
         ],
-        "targetHeight": 395,
+        "targetHeight": 397,
         "restAngle": 0.0,
         "offset": [
           2.0,
@@ -354,13 +353,13 @@
     {
       "id": "hair_back",
       "file": "parts/hair_back.png",
-      "width": 354,
-      "height": 340,
+      "width": 16,
+      "height": 16,
       "pivot": [
-        0.74,
-        0.84
+        0.5,
+        0.5
       ],
-      "sha256": "71788e8d49d37ca3f0bb7ed8c6dc57654f6a818ef2690232dc36a6bc0e765c0e"
+      "sha256": "232c2eac760eae604f9dd43352c0b272396b7cfaf220081b54583b6d0cbc2320"
     },
     {
       "id": "hair_tassel",
@@ -376,24 +375,24 @@
     {
       "id": "head_hit",
       "file": "parts/head_hit.png",
-      "width": 394,
-      "height": 395,
+      "width": 400,
+      "height": 397,
       "pivot": [
-        0.5,
-        0.08
+        0.59,
+        0.188
       ],
-      "sha256": "3ab2fe79fa6673e1146b2e8c58248a7a0f91331ba18c4dc5a38b213437359e12"
+      "sha256": "e7d1f5ccb9032883338978d66dd1b6a13b48de8a5e4e5f332d269fb055307a4b"
     },
     {
       "id": "head_normal",
       "file": "parts/head_normal.png",
-      "width": 394,
-      "height": 395,
+      "width": 400,
+      "height": 397,
       "pivot": [
-        0.5,
-        0.08
+        0.59,
+        0.188
       ],
-      "sha256": "d37b572d1b9cb4a49570b93d6d577e61c096f8a359b15b243ff26575d85f5eff"
+      "sha256": "cea1babfd1e7e65c0106492249a84bd20e1da6aa9bdeab5cd06f6e8846944663"
     },
     {
       "id": "leg_back",
@@ -459,7 +458,7 @@
         0.5,
         0.46
       ],
-      "sha256": "c88746185ed65b326eefd912d86a28e573d190ea4829612c34d1fef0d02c2dda"
+      "sha256": "15c2fb9a782fdf851a2857cedebc89bfda23ec9817da751798330bbc543275e1"
     },
     {
       "id": "weapon_immortal_lotus_bud",

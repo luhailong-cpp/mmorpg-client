@@ -141,16 +141,15 @@
         "bone": "Bone_HairBack",
         "order": 10,
         "pivot": [
-          0.74,
-          0.84
+          0.5,
+          0.5
         ],
-        "targetHeight": 340,
+        "targetHeight": 16,
         "restAngle": 0.0,
         "offset": [
           0.0,
           0.0
-        ],
-        "flipX": true
+        ]
       },
       {
         "id": "hair_tassel",
@@ -277,10 +276,10 @@
         "bone": "Bone_Head",
         "order": 48,
         "pivot": [
-          0.5,
-          0.08
+          0.546,
+          0.115
         ],
-        "targetHeight": 395,
+        "targetHeight": 397,
         "restAngle": 0.0,
         "offset": [
           2.0,
@@ -354,13 +353,13 @@
     {
       "id": "hair_back",
       "file": "parts/hair_back.png",
-      "width": 422,
-      "height": 340,
+      "width": 16,
+      "height": 16,
       "pivot": [
-        0.74,
-        0.84
+        0.5,
+        0.5
       ],
-      "sha256": "6c28ef495a27d5a7ae21d08637db152b439bab6e7ff672e96feaf68d0454f2d4"
+      "sha256": "232c2eac760eae604f9dd43352c0b272396b7cfaf220081b54583b6d0cbc2320"
     },
     {
       "id": "hair_tassel",
@@ -376,24 +375,24 @@
     {
       "id": "head_hit",
       "file": "parts/head_hit.png",
-      "width": 476,
-      "height": 395,
+      "width": 478,
+      "height": 397,
       "pivot": [
-        0.5,
-        0.08
+        0.546,
+        0.115
       ],
-      "sha256": "676fe460fb9f2f33eebfe502dd19845579e5ea573c77b9ae47af83b156006a6d"
+      "sha256": "777ca565d5949f29983ebf961deb52dc363ce0905310f57b92bed00ef007a222"
     },
     {
       "id": "head_normal",
       "file": "parts/head_normal.png",
-      "width": 476,
-      "height": 395,
+      "width": 478,
+      "height": 397,
       "pivot": [
-        0.5,
-        0.08
+        0.546,
+        0.115
       ],
-      "sha256": "dc1c7ed5a1334879c22511d4eda245903d5631494364fde5d01ebd4626602309"
+      "sha256": "5e64e848dbf92f14c08685277610b6c2c8b99354114b615eef0182e38ae73551"
     },
     {
       "id": "leg_back",

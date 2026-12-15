@@ -141,16 +141,15 @@
         "bone": "Bone_HairBack",
         "order": 10,
         "pivot": [
-          0.74,
-          0.82
+          0.5,
+          0.5
         ],
-        "targetHeight": 300,
+        "targetHeight": 16,
         "restAngle": 0.0,
         "offset": [
           0.0,
           0.0
-        ],
-        "flipX": true
+        ]
       },
       {
         "id": "cape_scarf",
@@ -277,10 +276,10 @@
         "bone": "Bone_Head",
         "order": 70,
         "pivot": [
-          0.72,
-          0.13
+          0.624,
+          0.084
         ],
-        "targetHeight": 415,
+        "targetHeight": 416,
         "restAngle": 0.0,
         "offset": [
           0.0,
@@ -365,35 +364,35 @@
     {
       "id": "hair_back",
       "file": "parts/hair_back.png",
-      "width": 432,
-      "height": 300,
+      "width": 16,
+      "height": 16,
       "pivot": [
-        0.74,
-        0.82
+        0.5,
+        0.5
       ],
-      "sha256": "c1b1fb6104f1327b543b24c59da6a61dc8ff1e664cbb6b6197167a2ce1606483"
+      "sha256": "232c2eac760eae604f9dd43352c0b272396b7cfaf220081b54583b6d0cbc2320"
     },
     {
       "id": "head_hit",
       "file": "parts/head_hit.png",
-      "width": 606,
-      "height": 415,
+      "width": 607,
+      "height": 416,
       "pivot": [
-        0.72,
-        0.13
+        0.624,
+        0.084
       ],
-      "sha256": "2c92fd885f5f4320c56bc63afb715e7769902431d346e56e70733ee7834a5c21"
+      "sha256": "36cdcef2e51dbd2d55e3d30d7548398849d4e7bd66f3c15f29b9ef46479e230d"
     },
     {
       "id": "head_normal",
       "file": "parts/head_normal.png",
-      "width": 602,
-      "height": 415,
+      "width": 607,
+      "height": 416,
       "pivot": [
-        0.72,
-        0.13
+        0.624,
+        0.084
       ],
-      "sha256": "e71899ab5a75640bc39c609463a73abe20e9e09295c2ab69f42138c12f4700c3"
+      "sha256": "e9fa939483999133c96023544a75477f77dcce035de8a68dc59276ae2e22147f"
     },
     {
       "id": "leg_back",
@@ -459,7 +458,7 @@
         0.5,
         0.16
       ],
-      "sha256": "2363f83a02dd7fc3832cadb66e2843cafe0a21b187a1088753985b6e63adb244"
+      "sha256": "5e4a996029c305fc32cdbf9836b48c2c5a57fd0f6fa8c2248d5e6c2f2bdba92a"
     },
     {
       "id": "weapon_wave_fan",

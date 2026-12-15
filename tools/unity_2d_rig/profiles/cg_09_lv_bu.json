@@ -359,10 +359,10 @@
         "bone": "Bone_Head",
         "order": 70,
         "pivot": [
-          0.56,
-          0.06
+          0.712,
+          0.02
         ],
-        "targetHeight": 500,
+        "targetHeight": 502,
         "restAngle": 0.0,
         "offset": [
           -24.0,

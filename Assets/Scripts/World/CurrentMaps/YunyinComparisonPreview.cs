@@ -155,6 +155,8 @@ namespace MmorpgClient.World.CurrentMaps
             public float shadowDx;
             public float shadowDy;
             public float shadowOpacity;
+            public float shadowAngleDeg;
+            public float sortZ;
         }
 
         private Camera _worldCamera;
@@ -812,12 +814,19 @@ namespace MmorpgClient.World.CurrentMaps
 
                 var go = new GameObject($"Prop_{i:00}_{pl.prop}");
                 go.transform.SetParent(propsRoot.transform, false);
+                bool isDecal = string.Equals(entry.spec.occlusionClass, "decal", StringComparison.OrdinalIgnoreCase);
                 bool isLow = string.Equals(entry.spec.occlusionClass, "low", StringComparison.OrdinalIgnoreCase);
-                float posY = isLow
-                    ? LowPropHeightY
-                    : propOcclusionMat != null
-                        ? OcclusionDepthMapper.WorldZToDepthY(wz, worldRect)
-                        : PropHeightY;
+                bool isEave = string.Equals(entry.spec.occlusionClass, "eave", StringComparison.OrdinalIgnoreCase);
+                float sortWorldZ = pl.sortZ > 0.01f
+                    ? (effRect.yMin + ((pl.sortZ - srcY) / srcH) * effRect.height)
+                    : wz;
+                float posY = isDecal
+                    ? (GroundHeightY + 0.004f)
+                    : isLow
+                        ? LowPropHeightY
+                        : propOcclusionMat != null
+                            ? OcclusionDepthMapper.WorldZToDepthY(sortWorldZ, worldRect) + (isEave ? 0.02f : 0f)
+                            : PropHeightY;
                 go.transform.localPosition = new Vector3(wx, posY, wz);
                 go.transform.localRotation = Quaternion.Euler(90f, -pl.rotateDeg, 0f);
                 go.transform.localScale = new Vector3(s, s, 1f);
@@ -826,7 +835,7 @@ namespace MmorpgClient.World.CurrentMaps
                 sr.sprite = entry.sprite;
                 sr.flipX = pl.flipX;
                 sr.spriteSortPoint = SpriteSortPoint.Pivot;
-                if (isLow)
+                if (isDecal || isLow)
                 {
                     if (groundOverlayMat != null) sr.sharedMaterial = groundOverlayMat;
                 }
@@ -835,9 +844,13 @@ namespace MmorpgClient.World.CurrentMaps
                     sr.sharedMaterial = propOcclusionMat;
                     spawnedTallProp = true;
                 }
-                sr.sortingOrder = isLow ? (minMapOrder - 200) : Mathf.RoundToInt(-wz * 10f);
+                sr.sortingOrder = isDecal
+                    ? (minMapOrder - 350)
+                    : isLow
+                        ? (minMapOrder - 200)
+                        : Mathf.RoundToInt(-sortWorldZ * 10f) + (isEave ? 5 : 0);
 
-                if (entry.spec.castShadow && shadowSprite != null)
+                if (entry.spec.castShadow && !isDecal && !isEave && shadowSprite != null)
                 {
                     var sh = new GameObject("ContactShadow");
                     sh.transform.SetParent(go.transform, false);
@@ -845,15 +858,15 @@ namespace MmorpgClient.World.CurrentMaps
                     sh.transform.localPosition = customSh
                         ? new Vector3(pl.shadowDx / plScale, -pl.shadowDy / plScale, -(ShadowHeightY - posY))
                         : new Vector3(0.45f, -0.25f, -(ShadowHeightY - posY));
-                    sh.transform.localRotation = Quaternion.identity;
+                    sh.transform.localRotation = Quaternion.Euler(0f, 0f, -pl.rotateDeg - pl.shadowAngleDeg);
                     float shW = customSh ? (pl.shadowRx * 2f / plScale) : Math.Max(1.5f, entry.spec.worldWidthM * 0.72f);
                     float shH = customSh ? (pl.shadowRy * 2f / plScale) : (shW * 0.28f);
                     sh.transform.localScale = new Vector3(shW, shH, 1f);
                     var shSr = sh.AddComponent<SpriteRenderer>();
                     shSr.sprite = shadowSprite;
                     if (groundOverlayMat != null) shSr.sharedMaterial = groundOverlayMat;
-                    float op = pl.shadowOpacity > 0.01f ? pl.shadowOpacity : 0.30f;
-                    shSr.color = new Color(0.10f, 0.20f, 0.22f, op);
+                    float op = pl.shadowOpacity > 0.01f ? Mathf.Clamp(pl.shadowOpacity, 0.05f, 0.65f) : 0.34f;
+                    shSr.color = new Color(0.08f, 0.16f, 0.18f, op);
                     shSr.sortingOrder = minMapOrder - 500;
                 }
 
@@ -1060,7 +1073,10 @@ namespace MmorpgClient.World.CurrentMaps
                 {
                     float dx = (x + 0.5f) / size * 2f - 1f;
                     float d = Mathf.Sqrt(dx * dx + dy * dy);
-                    float a = Mathf.Clamp01(1f - Mathf.SmoothStep(0.25f, 1.0f, d));
+                    // Two-zone grounded AO: firm contact core + smooth ambient penumbra
+                    float core = Mathf.Clamp01(1f - Mathf.SmoothStep(0.10f, 0.62f, d));
+                    float penumbra = Mathf.Clamp01(1f - Mathf.SmoothStep(0.35f, 1.0f, d));
+                    float a = Mathf.Clamp01(core * 0.68f + penumbra * 0.48f);
                     pixels[y * size + x] = new Color32(255, 255, 255, (byte)Mathf.RoundToInt(a * 255f));
                 }
             }

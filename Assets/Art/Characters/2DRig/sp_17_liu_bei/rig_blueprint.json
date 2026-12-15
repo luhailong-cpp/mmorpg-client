@@ -277,10 +277,10 @@
         "bone": "Bone_Head",
         "order": 70,
         "pivot": [
-          0.72,
-          0.13
+          0.505,
+          0.142
         ],
-        "targetHeight": 415,
+        "targetHeight": 416,
         "restAngle": 0.0,
         "offset": [
           0.0,
@@ -376,24 +376,24 @@
     {
       "id": "head_hit",
       "file": "parts/head_hit.png",
-      "width": 364,
-      "height": 415,
+      "width": 373,
+      "height": 416,
       "pivot": [
-        0.72,
-        0.13
+        0.505,
+        0.142
       ],
-      "sha256": "9620a45da29078b9d21b4bc682aaee8453a2ff1881c987fd7b1162e049564c3b"
+      "sha256": "1c713adb6eb7e174083344f4c223ad16551763a084f46db3e0bc1d95cbf920aa"
     },
     {
       "id": "head_normal",
       "file": "parts/head_normal.png",
-      "width": 368,
-      "height": 415,
+      "width": 373,
+      "height": 416,
       "pivot": [
-        0.72,
-        0.13
+        0.505,
+        0.142
       ],
-      "sha256": "f866fc049b70e11783ca03f92131d395d790771481fb7887e73213cab47a5b08"
+      "sha256": "6a8f71d2683b6a6b146165fb9bbbbf92ce63749df9ae5f3bf3a9722f1a4fd079"
     },
     {
       "id": "leg_back",

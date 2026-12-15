@@ -141,16 +141,15 @@
         "bone": "Bone_HairBack",
         "order": 10,
         "pivot": [
-          0.74,
-          0.84
+          0.5,
+          0.5
         ],
-        "targetHeight": 340,
+        "targetHeight": 16,
         "restAngle": 0.0,
         "offset": [
           0.0,
           0.0
-        ],
-        "flipX": true
+        ]
       },
       {
         "id": "hair_tassel",
@@ -277,8 +276,8 @@
         "bone": "Bone_Head",
         "order": 48,
         "pivot": [
-          0.5,
-          0.08
+          0.549,
+          0.154
         ],
         "targetHeight": 395,
         "restAngle": 0.0,
@@ -354,13 +353,13 @@
     {
       "id": "hair_back",
       "file": "parts/hair_back.png",
-      "width": 397,
-      "height": 340,
+      "width": 16,
+      "height": 16,
       "pivot": [
-        0.74,
-        0.84
+        0.5,
+        0.5
       ],
-      "sha256": "d4dfb9ee947de0b9ebe1feda14fec2d1bfa688556974b425ef5ac413a3b3fb57"
+      "sha256": "232c2eac760eae604f9dd43352c0b272396b7cfaf220081b54583b6d0cbc2320"
     },
     {
       "id": "hair_tassel",
@@ -379,10 +378,10 @@
       "width": 468,
       "height": 395,
       "pivot": [
-        0.5,
-        0.08
+        0.549,
+        0.154
       ],
-      "sha256": "74de011e9ef6f54d27dfadca1d19d845a1fc14830b2cb38e25d62748a7c15da6"
+      "sha256": "2d7b09d9d85fd87439cb0d24ad3a795dc7c7c435427dc304d007637dd6b6c32f"
     },
     {
       "id": "head_normal",
@@ -390,10 +389,10 @@
       "width": 468,
       "height": 395,
       "pivot": [
-        0.5,
-        0.08
+        0.549,
+        0.154
       ],
-      "sha256": "49fd1b717c7ff14f1d6b384a600597963f0de5aa1ec4a899e1d68d1ace5a39ea"
+      "sha256": "68ae75e9d967d0195e417a2a44daecbbb7f01a57e172c2dd5124d4f74a9bf82d"
     },
     {
       "id": "leg_back",

@@ -277,10 +277,10 @@
         "bone": "Bone_Head",
         "order": 70,
         "pivot": [
-          0.6,
-          0.08
+          0.635,
+          0.2
         ],
-        "targetHeight": 445,
+        "targetHeight": 446,
         "restAngle": 0.0,
         "offset": [
           -14.0,
@@ -360,7 +360,7 @@
         0.8,
         0.85
       ],
-      "sha256": "8528894f62451e35ad5d362f5f610fad6fb19ed8950d6aef0b1fa7abfb969b28"
+      "sha256": "2bed9bf669ed608cd15c061f2b4b8ef2fbe9a514f4c834d564fa29512afa85e7"
     },
     {
       "id": "hair_back",
@@ -371,29 +371,29 @@
         0.74,
         0.82
       ],
-      "sha256": "4d908bd2e5389198af80c6a2d82154fa90039a662a09aecf8e834b64e84ecee9"
+      "sha256": "640af4bb5fdd59393469aa431ec67ce9413fa5c48e62796b8567360bbbc0554b"
     },
     {
       "id": "head_hit",
       "file": "parts/head_hit.png",
-      "width": 459,
-      "height": 445,
+      "width": 461,
+      "height": 446,
       "pivot": [
-        0.6,
-        0.08
+        0.635,
+        0.2
       ],
-      "sha256": "ca7419964a7e0ded5807a58be608a833acc40e9b54be93cd8d7ad89b1aedb936"
+      "sha256": "5eb8f93f3e28ffab85ebe2753e9b2823ba92e4573c37f6eafbb82353128c4d59"
     },
     {
       "id": "head_normal",
       "file": "parts/head_normal.png",
-      "width": 453,
-      "height": 445,
+      "width": 461,
+      "height": 446,
       "pivot": [
-        0.6,
-        0.08
+        0.635,
+        0.2
       ],
-      "sha256": "2899e2c26e251f2ca0ffa9d4640df929fb6108561f723b2faaecfc963c1e37ce"
+      "sha256": "a36f08ac636ccbb66f8dd5ba817a6f246ec5390e9e44c6f0ca62a0838d659d74"
     },
     {
       "id": "leg_back",
@@ -448,7 +448,7 @@
         0.5,
         0.9
       ],
-      "sha256": "123ea887816102968ad34249a2746188305cce0cd77ade57d6f5afe9fddd087d"
+      "sha256": "a3b37534991bd8753e432405509d7e366b2a9c4101fed176e7eef100ba817f80"
     },
     {
       "id": "torso",
@@ -459,7 +459,7 @@
         0.5,
         0.18
       ],
-      "sha256": "c46a1304c30340d8b8366c45b02b9362452e3cc9e937719acc35a05b316a2e42"
+      "sha256": "578d4a6d9cd0fd64956fac46f8a47720b25d24d4a542997981f90b447a5857ea"
     },
     {
       "id": "weapon_jade_fan",

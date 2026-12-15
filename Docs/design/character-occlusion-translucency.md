@@ -289,3 +289,23 @@ $$t = \text{clamp01}\!\left(\frac{z_{\max} - z}{z_{\max} - z_{\min}}\right), \qq
   - Roslyn 编译：Runtime（832 文件）、Editor（86 文件）、Tianyong EditMode（67 文件）、CityNpc EditMode（1 文件）、PlayMode（19 文件）全部 **0 错误**；
   - Unity 6000.6.0f1 EditMode 实测：`MapOcclusionTests`（11 项）+ `TianyongClickMarkerTests` + `TianyongCityNpcTests` + `CurrentMapTests` + `QdaoBoySpriteAnimatorLogicTests` + `TianyongPaintedForegroundTests` 共 **85/85 全部通过**。
 
+---
+
+## 8. 2026-12-15 三管线全覆盖、独立透明建筑深写与 15 张主城/城门地图实装
+
+针对玩家走过城门、牌坊、墙体、屋檐、桥梁护栏与独立透明建筑（ModularMaps / Plan 2 对比场景）时浮在建筑上方或完全被遮死无半透明的问题，补齐了以下 4 块内容：
+
+1. **单变体着色器与渲染队列重排（零冲突）**：
+   - `OcclusionDepthMask.shader` 队列由 `Geometry+10` 调至 `Geometry+60 (2060)`，避开水波纹（`2010`）与云影（`2050`）。
+   - 新增 `Assets/Resources/World/Shaders/MapPropOcclusionSprite.shader`（+ `.mat`，`AlphaTest 2450` 双 Pass）：独立透明城门/建筑/树木精灵不透明芯部（`alpha >= 0.45`）写入精确像素深度，门洞透明处 `clip()` 自动放行保持角色 100% 清晰，边缘柔边（`0.015 <= alpha < 0.45`）平滑抗锯齿且不写深度。
+   - 新增 `Assets/Resources/World/Shaders/MapGroundOverlaySprite.shader`（+ `.mat`，`Geometry+5 (2005)`、`ZWrite Off`）：贴地 decal、`low` 矮件（桥/阶梯/地台）与建筑贴地阴影永远在遮挡深度之前绘制，不被深度遮罩裁切。
+2. **全管线运行时接入与缺陷修复**：
+   - `MapOcclusionContract.MapOccluderDefinition` 新增可选字段 `bakedPlateOnly`：原版平铺底盘上绘制全部建筑遮挡；Plan 2 场景下由独立透明 Prop 接管对应建筑时自动跳过 `bakedPlateOnly` 多边形，保留底盘上的围墙/桥梁/歪脖树等混合遮挡。
+   - `MapOcclusionRenderer` 新增 3 级资源回退查找（外观目录 → revision 目录 → 地图共享 `World/QdaoMaps20261102/<mapKey>/occlusion`）与 `AttachPropDepthOnly(...)`，使 `spring` / `mid-autumn`、正式服分片地图与 Plan 2 预览共用同一份配置。
+   - 补齐 `CurrentMapModularScene`（Route A 模块化高清图）、`YunyinComparisonPreview`（`[0] 原版` + Plan 2/4K/8K/16K 对比预览）与 `CurrentMapBuilder` 的统一深度带接入。
+   - 修复 `QdaoPetSpriteAnimator` 骨骼 2DRig 宠物遗漏 `SyncSpriteMaterial` 与 `CurrentMapAtmosphere.UpdateTrackedShadows` 阴影高度未随 `TryResolveTopDownDepthY` 同步的问题。
+3. **15 张城门/主城/牌坊/古街地图实装 `occlusion.json`（共 131 个校验通过的遮挡体）**：
+   - 已交付 `Assets/Resources/World/QdaoMaps20261102/<key>/occlusion.json`（+ `.meta`）：`main`（归元城，含东南西北 4 座城门/通天塔/大殿/4 战旗/4 石桥）、`yunyin-estate`（云隐仙府）、`taixuan-temple`（太玄道观）、`qinglan-town`（青岚镇）、`dieyun-pass`（叠云关上下双关门）、`map40140`、`map41081`、`tingzhu-village`、`chitao-market`、`map01000`、`windmoon-garden`、`map23007`、`palace-gallery`、`waterwheel-courtyard`、`map14-courtyard`。
+   - 所有开放城门/牌坊统一拆分为「门楼屋檐 + 左柱 + 右柱」三段式，门洞中段保持角色 100% 清晰，穿过门楼与柱后平滑呈现 `alpha = 0.45` 半透明轮廓；全部 15 张地图均已叠加 `walkmask` 视觉复核。
+
+

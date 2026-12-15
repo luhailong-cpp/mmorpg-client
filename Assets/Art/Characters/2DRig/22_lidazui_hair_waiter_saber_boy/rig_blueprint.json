@@ -141,16 +141,15 @@
         "bone": "Bone_HairBack",
         "order": 10,
         "pivot": [
-          0.74,
-          0.82
+          0.5,
+          0.5
         ],
-        "targetHeight": 300,
+        "targetHeight": 16,
         "restAngle": 0.0,
         "offset": [
           0.0,
           0.0
-        ],
-        "flipX": true
+        ]
       },
       {
         "id": "cape_scarf",
@@ -277,10 +276,10 @@
         "bone": "Bone_Head",
         "order": 70,
         "pivot": [
-          0.72,
-          0.13
+          0.572,
+          0.079
         ],
-        "targetHeight": 415,
+        "targetHeight": 416,
         "restAngle": 0.0,
         "offset": [
           0.0,
@@ -365,35 +364,35 @@
     {
       "id": "hair_back",
       "file": "parts/hair_back.png",
-      "width": 340,
-      "height": 300,
+      "width": 16,
+      "height": 16,
       "pivot": [
-        0.74,
-        0.82
+        0.5,
+        0.5
       ],
-      "sha256": "6e05daf90df4d910e946d4e19d4530e51ec130b15487c3a0f8ecc6262f9a26f5"
+      "sha256": "232c2eac760eae604f9dd43352c0b272396b7cfaf220081b54583b6d0cbc2320"
     },
     {
       "id": "head_hit",
       "file": "parts/head_hit.png",
-      "width": 473,
-      "height": 415,
+      "width": 475,
+      "height": 416,
       "pivot": [
-        0.72,
-        0.13
+        0.572,
+        0.079
       ],
-      "sha256": "f915ad549d225010baeea1d6bc60298635cdf99ee3d373b0ab8d37d011364473"
+      "sha256": "7e0eb3c57dd61dba3d787c26601650f98e0304806c9ebfdd3172193f2128b16b"
     },
     {
       "id": "head_normal",
       "file": "parts/head_normal.png",
-      "width": 470,
-      "height": 415,
+      "width": 475,
+      "height": 416,
       "pivot": [
-        0.72,
-        0.13
+        0.572,
+        0.079
       ],
-      "sha256": "68cebc382a877b88b59d0b47a70a88272463c1b015e31c72f454b2fd4f09da5f"
+      "sha256": "bb8fce7bdef4887f3b4ff407228c4efe861725dda23eaa334ce8087cb22d8533"
     },
     {
       "id": "leg_back",
@@ -459,7 +458,7 @@
         0.5,
         0.16
       ],
-      "sha256": "4bbea6579917415f25a0508cb3e1f87dee08adc13fdd2f5dc21abaf0c2543d77"
+      "sha256": "ec8a714334bd5954ab89f286e8ea685669e0ac293e74c47a5366218faab46348"
     },
     {
       "id": "weapon_waiter_chopper",
