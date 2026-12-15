@@ -129,7 +129,7 @@ if (-not $SkipBuild) {
         "-logFile", $buildLog)
     if (-not $ub.WaitForExit($BuildTimeout * 1000)) {
         L "BUILD TIMEOUT ${BuildTimeout}s - killing Unity"
-        try { $ub.Kill() } catch {}
+        try { $ub.Kill() } catch { L "Unity kill failed: $_" }
         exit 4
     }
     L "unity exit=$($ub.ExitCode)"
@@ -162,7 +162,7 @@ L "run player: $exe $($playerArgs -join ' ')"
 $p = Start-Process -FilePath $exe -WindowStyle Hidden -ArgumentList $playerArgs -PassThru
 if (-not $p.WaitForExit($RunTimeout * 1000)) {
     L "RUN TIMEOUT ${RunTimeout}s - killing player"
-    try { $p.Kill() } catch {}
+    try { $p.Kill() } catch { L "player kill failed: $_" }
     exit 6
 }
 Start-Sleep -Seconds 1

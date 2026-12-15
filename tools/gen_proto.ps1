@@ -176,8 +176,8 @@ try {
     Write-Host "[gen_proto] output dir: $outDir"
     Write-Host "[gen_proto] discovered: $($files.Count) proto files (rpc stubs=$($rpcStubs.Count), tips=$($tipFiles.Count))"
 
-    $args = @("--proto_path=$ProtoRoot", "--csharp_out=$outDir") + $files
-    & $Protoc @args
+    $protocArgs = @("--proto_path=$ProtoRoot", "--csharp_out=$outDir") + $files
+    & $Protoc @protocArgs
     if ($LASTEXITCODE -ne 0) { throw "protoc exited with $LASTEXITCODE" }
 
     # protoc 不写 Unity 元数据；无效 GUID 会令 Unity 忽略源码，而直接 Roslyn 编译仍通过。

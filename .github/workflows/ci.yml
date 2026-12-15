@@ -76,4 +76,4 @@ jobs:
       - shell: pwsh
         run: |
           Install-Module -Name PSScriptAnalyzer -Force -Scope CurrentUser
-          Invoke-ScriptAnalyzer -Path tools/ -Recurse -Severity Warning -EnableExit
+          Invoke-ScriptAnalyzer -Path tools/ -Recurse -Severity Warning -Settings ./PSScriptAnalyzerSettings.psd1 -EnableExit

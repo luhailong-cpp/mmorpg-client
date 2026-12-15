@@ -75,8 +75,6 @@ $opts = @()
 $refs = @()
 if (Test-Path $Csproj) {
     [xml]$xml = Get-Content $Csproj -Raw
-    $ns = @{ m = $xml.Project.NamespaceURI }
-    $pg = $xml.Project.PropertyGroup | Select-Object -First 1
     $lang = ($xml.Project.PropertyGroup | ForEach-Object { $_.LangVersion } | Where-Object { $_ } | Select-Object -First 1)
     $nowarn = ($xml.Project.PropertyGroup | ForEach-Object { $_.NoWarn } | Where-Object { $_ } | Select-Object -First 1)
     $defines = ($xml.Project.PropertyGroup | ForEach-Object { $_.DefineConstants } | Where-Object { $_ } | Select-Object -First 1)
