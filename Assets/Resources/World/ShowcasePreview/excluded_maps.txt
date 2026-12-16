@@ -1,1 +1,3 @@
-# All 29 excluded maps (including taoliu-forest) have been permanently deleted across Client, Server, and Image repos.
+# 30 permanently deleted maps (including taoliu-forest and map08100) have been removed across Client, Server, and Image repos.
+# 4 reserved 16K-only test maps (map01007, village, map15000, map03000) are archived in F:/work/image (protected from cleanup) and excluded from active Client/Server until explicitly re-enabled.
+# Active in-game maps: 14 (+ main_32k 2x Guiyuan City).

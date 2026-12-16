@@ -563,7 +563,8 @@ namespace MmorpgClient.Tests.EditMode.Guild
                 Assert.That(GuildWarLeylineWorldBanner.LeylineIdForScene(2u), Is.EqualTo(0u));
                 Assert.That(GuildWarLeylineWorldBanner.LeylineIdForScene(34u), Is.EqualTo(2u));
                 Assert.That(GuildWarLeylineWorldBanner.LeylineIdForScene(5u), Is.EqualTo(0u));
-                Assert.That(GuildWarLeylineWorldBanner.LeylineIdForScene(3u), Is.EqualTo(3u));
+                Assert.That(GuildWarLeylineWorldBanner.LeylineIdForScene(3u), Is.EqualTo(0u));
+                Assert.That(GuildWarLeylineWorldBanner.LeylineIdForScene(23007u), Is.EqualTo(3u));
                 Assert.That(GuildWarLeylineWorldBanner.LeylineIdForScene(1u), Is.EqualTo(0u));
 
                 var ley1 = _client.Overview.Leylines[0];

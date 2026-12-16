@@ -46,7 +46,7 @@ REGIONS = [
         "mapX": 2150,
         "mapY": 365,
         "badgeColorHex": "#1E6F8C",
-        "sceneIds": [3, 6, 9000, 23007],
+        "sceneIds": [6, 9000, 23007],
     },
     {
         "id": "riverlands",
@@ -55,7 +55,7 @@ REGIONS = [
         "mapX": 1350,
         "mapY": 845,
         "badgeColorHex": "#2C7A68",
-        "sceneIds": [20000, 34, 1007],
+        "sceneIds": [20000, 34],
     },
     {
         "id": "woods",
@@ -64,7 +64,7 @@ REGIONS = [
         "mapX": 2120,
         "mapY": 645,
         "badgeColorHex": "#4B7A3B",
-        "sceneIds": [3000, 7000],
+        "sceneIds": [7000],
     },
     {
         "id": "west_peaks",
@@ -73,7 +73,7 @@ REGIONS = [
         "mapX": 390,
         "mapY": 465,
         "badgeColorHex": "#8A5E2B",
-        "sceneIds": [15, 30, 15000],
+        "sceneIds": [15, 30],
     },
     {
         "id": "north_snow",
@@ -84,32 +84,18 @@ REGIONS = [
         "badgeColorHex": "#3A648E",
         "sceneIds": [18000, 19000, 8000, 50001],
     },
-    {
-        "id": "underworld",
-        "name": "幽冥秘窟",
-        "subtitle": "幽洞石厅 · 古窟秘境",
-        "mapX": 520,
-        "mapY": 770,
-        "badgeColorHex": "#6B456A",
-        "sceneIds": [8100],
-    },
 ]
 
 # Human-friendly display names for maps whose catalog name is a legacy numeric placeholder.
 FRIENDLY_NAMES: Dict[int, str] = {
     1: "归元城",
-    3: "月汐湾",
     6: "沧澜港",
     15: "云隐仙府",
     30: "古庙庭院",
     34: "瀑布镇",
-    1007: "溪桥梯田",
-    3000: "碧溪石渡",
     7000: "幽谷溪桥",
     8000: "云纹太极崖",
-    8100: "幽洞石厅",
     9000: "观海长堤",
-    15000: "飞瀑仙潭",
     18000: "山顶雪区",
     19000: "雪崖琼宫",
     20000: "水车庭院",
@@ -118,7 +104,7 @@ FRIENDLY_NAMES: Dict[int, str] = {
     50001: "云海莲台",
 }
 
-# Bidirectional world connections across all 19 kept maps: (sceneA, dirA_to_B, sceneB, dirB_to_A, portalKind)
+# Bidirectional world connections across all 14 active maps: (sceneA, dirA_to_B, sceneB, dirB_to_A, portalKind)
 # portalKind: 1=road/gate, 2=ferry/harbor, 3=cavern/tomb, 4=cloud/immortal
 CONNECTIONS: List[Tuple[int, str, int, str, int]] = [
     # Region 1: Central Heartland
@@ -126,36 +112,27 @@ CONNECTIONS: List[Tuple[int, str, int, str, int]] = [
     (1, "East", 6, "West", 1),
     (1, "South", 34, "North", 1),
     (1, "North", 18000, "South", 4),
-    (1, "Northeast", 3000, "North", 1),
     # Region 2: East Sea Isles & Harbors
-    (6, "North", 3, "South", 2),
     (6, "East", 23007, "West", 2),
+    (6, "North", 9000, "West", 2),
     (23007, "North", 9000, "South", 2),
-    (9000, "West", 3, "East", 2),
-    # Region 3: Southern Riverlands
-    (34, "East", 1007, "West", 1),
+    # Region 3 & 4: Southern Riverlands & Verdant Woods
     (34, "South", 20000, "North", 1),
-    (20000, "East", 1007, "South", 1),
     (40140, "South", 20000, "West", 1),
-    # Region 4: Verdant Woods & Valleys
-    (6, "South", 3000, "East", 1),
-    (3000, "South", 7000, "North", 1),
-    (7000, "West", 1007, "East", 1),
+    (6, "South", 7000, "North", 1),
+    (34, "East", 7000, "West", 1),
+    (20000, "East", 7000, "South", 1),
     # Region 5: Western Immortal Peaks & Temples
     (40140, "West", 15, "East", 1),
-    (15, "West", 15000, "East", 1),
-    (15000, "South", 30, "West", 1),
     (15, "South", 30, "North", 1),
+    (30, "East", 34, "West", 1),
     # Region 6: Northern Snow Peaks & Cloud Altars
     (18000, "West", 19000, "East", 4),
     (15, "North", 19000, "South", 4),
     (19000, "West", 8000, "East", 4),
     (18000, "North", 50001, "South", 4),
     (8000, "North", 50001, "West", 4),
-    (50001, "East", 3, "North", 4),
-    # Region 7: Cavern Sanctuary
-    (30, "South", 8100, "North", 3),
-    (8100, "East", 34, "West", 3),
+    (50001, "East", 9000, "North", 4),
 ]
 
 DIR_VECTORS: Dict[str, Tuple[float, float]] = {

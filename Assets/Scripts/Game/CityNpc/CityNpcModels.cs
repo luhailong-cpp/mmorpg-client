@@ -629,7 +629,7 @@ namespace MmorpgClient.Game.CityNpc
                 UiText.Get(UiTextIds.GAME_CITYNPC_0201),
                 UiText.Get(UiTextIds.GAME_CITYNPC_0202)),
             new CityNpcErrandDefinition(
-                "errand_yuexi_rope", UiText.Get(UiTextIds.GAME_CITYNPC_0203), 3u, UiText.Get(UiTextIds.GAME_GUILD_0252),
+                "errand_yuexi_rope", UiText.Get(UiTextIds.GAME_CITYNPC_0203), 23007u, UiText.Get(UiTextIds.GAME_GUILD_0252),
                 UiText.Get(UiTextIds.GAME_CITYNPC_0204),
                 UiText.Get(UiTextIds.GAME_CITYNPC_0205)),
             new CityNpcErrandDefinition(
@@ -692,7 +692,7 @@ namespace MmorpgClient.Game.CityNpc
         {
             1u => UiText.Get(UiTextIds.GAME_CITYNPC_0222),
             6u => UiText.Get(UiTextIds.GAME_GUILD_0251),
-            3u => UiText.Get(UiTextIds.GAME_GUILD_0252),
+            23007u => UiText.Get(UiTextIds.GAME_GUILD_0252),
             34u => UiText.Get(UiTextIds.GAME_GUILD_0253),
             _ => UiText.Get(UiTextIds.GAME_CITYNPC_0223)
         };

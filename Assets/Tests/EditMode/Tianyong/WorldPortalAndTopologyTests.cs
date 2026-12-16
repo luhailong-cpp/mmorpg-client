@@ -32,10 +32,10 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
         {
             var graph = WorldPortalCatalog.Graph;
             Assert.That(graph, Is.Not.Null);
-            Assert.That(graph.Regions.Count, Is.EqualTo(7), "新世界地图应包含全部 7 大地理模块");
+            Assert.That(graph.Regions.Count, Is.EqualTo(6), "新世界地图应包含全部 6 大地理模块");
 
             var catalogIds = CurrentMapCatalog.All.Select(m => m.SceneConfigId).ToArray();
-            Assert.That(catalogIds.Length, Is.EqualTo(19));
+            Assert.That(catalogIds.Length, Is.EqualTo(14));
 
             // 7 大地理模块应无遗漏、无重复地覆盖全部已接入地图
             var covered = new HashSet<uint>();
@@ -119,19 +119,19 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
             Assert.That(fast.HopCount, Is.EqualTo(2));
             Assert.That(fast.Steps[0].ToSceneId, Is.EqualTo(3u), "Dijkstra 应避开 600m 长步行中转图而选择总耗时更短路线");
 
-            // 真实 20 图跨图规划：归元城(1) -> 幽洞石厅(8100) 与 山顶雪区(18000)
+            // 真实 14 图跨图规划：归元城(1) -> 云纹太极崖(8000) 与 山顶雪区(18000)
             var realGraph = WorldPortalCatalog.Graph;
-            var toCavern = CrossMapRoutePlanner.PlanMinHops(realGraph, 1u, 8100u);
-            Assert.That(toCavern.Reachable, Is.True);
-            Assert.That(toCavern.Steps[0].FromSceneId, Is.EqualTo(1u));
-            Assert.That(toCavern.Steps[^1].ToSceneId, Is.EqualTo(8100u));
-            for (int i = 1; i < toCavern.Steps.Count; ++i)
-                Assert.That(toCavern.Steps[i].FromSceneId, Is.EqualTo(toCavern.Steps[i - 1].ToSceneId));
+            var toPeak = CrossMapRoutePlanner.PlanMinHops(realGraph, 1u, 8000u);
+            Assert.That(toPeak.Reachable, Is.True);
+            Assert.That(toPeak.Steps[0].FromSceneId, Is.EqualTo(1u));
+            Assert.That(toPeak.Steps[^1].ToSceneId, Is.EqualTo(8000u));
+            for (int i = 1; i < toPeak.Steps.Count; ++i)
+                Assert.That(toPeak.Steps[i].FromSceneId, Is.EqualTo(toPeak.Steps[i - 1].ToSceneId));
 
             // 封印某边后自动绕行其他路径
-            uint blockedPortal = toCavern.Steps[0].PortalId;
+            uint blockedPortal = toPeak.Steps[0].PortalId;
             var rerouted = CrossMapRoutePlanner.PlanShortestTime(
-                realGraph, 1u, 150.0, 64.0, 8100u, edgeFilter: e => e.PortalId != blockedPortal);
+                realGraph, 1u, 150.0, 64.0, 8000u, edgeFilter: e => e.PortalId != blockedPortal);
             Assert.That(rerouted.Reachable, Is.True);
             Assert.That(rerouted.Steps.Any(s => s.PortalId == blockedPortal), Is.False);
         }
@@ -226,9 +226,9 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
                 window.SetDestinations(CityTravelUiRoot.CreateDestinations());
                 window.Show(1u, "spring");
 
-                // 确认新版世界地图已加载并存在全部 7 个地理模块入口按钮
+                // 确认新版世界地图已加载并存在全部 6 个地理模块入口按钮
                 var regions = WorldPortalCatalog.Graph.Regions;
-                Assert.That(regions.Count, Is.EqualTo(7));
+                Assert.That(regions.Count, Is.EqualTo(6));
                 var seenSubMaps = new HashSet<uint>();
                 foreach (var region in regions)
                 {
@@ -244,15 +244,15 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
                         seenSubMaps.Add(sid);
                     }
                 }
-                Assert.That(seenSubMaps.Count, Is.EqualTo(19), "7 个模块点击展开应覆盖全部 19 张小地图");
+                Assert.That(seenSubMaps.Count, Is.EqualTo(14), "6 个模块点击展开应覆盖全部 14 张小地图");
 
                 // 点击模块内小地图直接进入目标图
                 uint directScene = 0u;
                 string directAppearance = null;
                 window.AppearanceTravelRequested += (s, a) => { directScene = s; directAppearance = a; };
-                window.OpenRegionPanel("underworld");
-                FindButton(root.transform, "WorldMapSubMap_8100").onClick.Invoke();
-                Assert.That(directScene, Is.EqualTo(8100u));
+                window.OpenRegionPanel("east_sea");
+                FindButton(root.transform, "WorldMapSubMap_23007").onClick.Invoke();
+                Assert.That(directScene, Is.EqualTo(23007u));
                 Assert.That(directAppearance, Is.EqualTo("spring"));
                 Assert.That(window.IsRegionPanelVisible, Is.False);
 

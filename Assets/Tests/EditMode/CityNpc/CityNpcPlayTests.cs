@@ -100,7 +100,7 @@ namespace MmorpgClient.Tests.EditMode.CityNpc
             // 地名映射表同样 100% 去问道化
             Assert.That(CityNpcCatalog.ResolveMapDisplayName(1u), Is.EqualTo("归元城"));
             Assert.That(CityNpcCatalog.ResolveMapDisplayName(6u), Is.EqualTo("沧澜港"));
-            Assert.That(CityNpcCatalog.ResolveMapDisplayName(3u), Is.EqualTo("月汐湾"));
+            Assert.That(CityNpcCatalog.ResolveMapDisplayName(23007u), Is.EqualTo("听涛渔寨"));
             Assert.That(CityNpcCatalog.ResolveMapDisplayName(34u), Is.EqualTo("瀑布镇"));
         }
 

@@ -55,8 +55,8 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             {
                 CreateMapPin(frame, 1, 1280, 485), // 归元城中心地标
                 CreateMapPin(frame, 6, 2055, 195), // 东海沧澜港
-                CreateMapPin(frame, 34, 955, 435), // 江南瀑布镇
-                CreateMapPin(frame, 3, 1760, 355)  // 东海月汐湾港
+                CreateMapPin(frame, 34, 955, 435),   // 江南瀑布镇
+                CreateMapPin(frame, 23007, 1760, 355) // 东海听涛渔寨
             };
         }
 

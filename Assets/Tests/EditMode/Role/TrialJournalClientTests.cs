@@ -277,7 +277,7 @@ namespace MmorpgClient.Tests.EditMode.Role
             {
                 ("boss_trial:wild:wind", 113u, 6u, 401u, 111u, 112u, "沧澜港"),
                 ("boss_trial:wild:bell", 114u, 34u, 402u, 113u, 114u, "瀑布镇"),
-                ("boss_trial:wild:tide", 115u, 3u, 403u, 115u, 116u, "月汐湾"),
+                ("boss_trial:wild:tide", 115u, 23007u, 403u, 115u, 116u, "听涛渔寨"),
             };
             foreach (var c in wildCases)
             {
