@@ -112,28 +112,6 @@
       ]
     },
     {
-      "key": "map08000",
-      "sceneId": 8000,
-      "name": "地图 08000",
-      "revision": "pc08000-taiji-hd4x-20261202",
-      "clientOnly": false,
-      "defaultAppearance": "spring",
-      "appearances": [
-        {
-          "id": "spring",
-          "resourceRoot": "World/QdaoMaps20261102/map08000/pc08000-taiji-hd4x-20261202/spring/d0aa70dd1c54ab063eae6e8da62191972d425b22aea1092697595b7b4a2a8698/",
-          "layoutSha256": "d0aa70dd1c54ab063eae6e8da62191972d425b22aea1092697595b7b4a2a8698",
-          "artStatus": "formal_art_delivery"
-        },
-        {
-          "id": "mid-autumn",
-          "resourceRoot": "World/QdaoMaps20261102/map08000/pc08000-taiji-hd4x-20261202/mid-autumn/0adeddb8985799e5cbea344980a0925e5204b81a6064393f5a446ae34b462290/",
-          "layoutSha256": "0adeddb8985799e5cbea344980a0925e5204b81a6064393f5a446ae34b462290",
-          "artStatus": "formal_art_delivery"
-        }
-      ]
-    },
-    {
       "key": "map09000",
       "sceneId": 9000,
       "name": "地图 09000",

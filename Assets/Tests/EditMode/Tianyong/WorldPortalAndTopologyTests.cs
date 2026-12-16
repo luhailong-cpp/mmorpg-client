@@ -35,7 +35,7 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
             Assert.That(graph.Regions.Count, Is.EqualTo(6), "新世界地图应包含全部 6 大地理模块");
 
             var catalogIds = CurrentMapCatalog.All.Select(m => m.SceneConfigId).ToArray();
-            Assert.That(catalogIds.Length, Is.EqualTo(12));
+            Assert.That(catalogIds.Length, Is.EqualTo(11));
 
             // 7 大地理模块应无遗漏、无重复地覆盖全部已接入地图
             var covered = new HashSet<uint>();
@@ -119,19 +119,19 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
             Assert.That(fast.HopCount, Is.EqualTo(2));
             Assert.That(fast.Steps[0].ToSceneId, Is.EqualTo(3u), "Dijkstra 应避开 600m 长步行中转图而选择总耗时更短路线");
 
-            // 真实 12 图跨图规划：归元城(1) -> 云纹太极崖(8000) 与 山顶雪区(18000)
+            // 真实 11 图跨图规划：归元城(1) -> 雪崖琼宫(19000) 与 山顶雪区(18000)
             var realGraph = WorldPortalCatalog.Graph;
-            var toPeak = CrossMapRoutePlanner.PlanMinHops(realGraph, 1u, 8000u);
+            var toPeak = CrossMapRoutePlanner.PlanMinHops(realGraph, 1u, 19000u);
             Assert.That(toPeak.Reachable, Is.True);
             Assert.That(toPeak.Steps[0].FromSceneId, Is.EqualTo(1u));
-            Assert.That(toPeak.Steps[^1].ToSceneId, Is.EqualTo(8000u));
+            Assert.That(toPeak.Steps[^1].ToSceneId, Is.EqualTo(19000u));
             for (int i = 1; i < toPeak.Steps.Count; ++i)
                 Assert.That(toPeak.Steps[i].FromSceneId, Is.EqualTo(toPeak.Steps[i - 1].ToSceneId));
 
             // 封印某边后自动绕行其他路径
             uint blockedPortal = toPeak.Steps[0].PortalId;
             var rerouted = CrossMapRoutePlanner.PlanShortestTime(
-                realGraph, 1u, 150.0, 64.0, 8000u, edgeFilter: e => e.PortalId != blockedPortal);
+                realGraph, 1u, 150.0, 64.0, 19000u, edgeFilter: e => e.PortalId != blockedPortal);
             Assert.That(rerouted.Reachable, Is.True);
             Assert.That(rerouted.Steps.Any(s => s.PortalId == blockedPortal), Is.False);
         }
@@ -244,7 +244,7 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
                         seenSubMaps.Add(sid);
                     }
                 }
-                Assert.That(seenSubMaps.Count, Is.EqualTo(12), "6 个模块点击展开应覆盖全部 12 张小地图");
+                Assert.That(seenSubMaps.Count, Is.EqualTo(11), "6 个模块点击展开应覆盖全部 11 张小地图");
 
                 // 点击模块内小地图直接进入目标图
                 uint directScene = 0u;

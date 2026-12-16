@@ -7,7 +7,6 @@ namespace MmorpgClient.Editor.CurrentMaps
     public static class FestivalMapPreviewMenu
     {
         public const string SummitSnowScenePath = "Assets/Scenes/World/SummitSnow.unity";
-        public const string Map08000ScenePath = "Assets/Scenes/World/Map08000.unity";
         public const string Map08100ScenePath = "Assets/Scenes/World/Map08100.unity";
         public const string Map08200ScenePath = "Assets/Scenes/World/Map08200.unity";
         public const string Map10100ScenePath = "Assets/Scenes/World/Map10100.unity";
@@ -55,9 +54,6 @@ namespace MmorpgClient.Editor.CurrentMaps
 
         [MenuItem("MMORPG/Maps/山顶雪区双节走图")]
         public static void OpenSummitSnow() => OpenScene(SummitSnowScenePath);
-
-        [MenuItem("MMORPG/Maps/地图 08000 双节走图")]
-        public static void OpenMap08000() => OpenScene(Map08000ScenePath);
 
         [MenuItem("MMORPG/Maps/地图 08100 双节走图")]
         public static void OpenMap08100() => OpenScene(Map08100ScenePath);
@@ -198,7 +194,6 @@ namespace MmorpgClient.Editor.CurrentMaps
         }
 
         [MenuItem("MMORPG/Maps/山顶雪区双节走图", true)]
-        [MenuItem("MMORPG/Maps/地图 08000 双节走图", true)]
         [MenuItem("MMORPG/Maps/地图 08100 双节走图", true)]
         [MenuItem("MMORPG/Maps/地图 08200 双节走图", true)]
         [MenuItem("MMORPG/Maps/地图 10100 双节走图", true)]

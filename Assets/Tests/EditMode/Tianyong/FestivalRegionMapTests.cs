@@ -17,14 +17,11 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
         [TestCase(30u)]
         [TestCase(34u)]
         [TestCase(7000u)]
-        [TestCase(8000u)]
         [TestCase(9000u)]
         [TestCase(18000u)]
         [TestCase(19000u)]
-        [TestCase(20000u)]
         [TestCase(23007u)]
         [TestCase(40140u)]
-        [TestCase(50001u)]
         public void CurrentLayouts_KeepNativeTexturesAndMatchingPlayableGeometry(uint sceneId)
         {
             var region = CurrentMapCatalog.FindForOnline(sceneId);

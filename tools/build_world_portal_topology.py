@@ -82,7 +82,7 @@ REGIONS = [
         "mapX": 845,
         "mapY": 250,
         "badgeColorHex": "#3A648E",
-        "sceneIds": [18000, 19000, 8000],
+        "sceneIds": [18000, 19000],
     },
 ]
 
@@ -94,7 +94,6 @@ FRIENDLY_NAMES: Dict[int, str] = {
     30: "古庙庭院",
     34: "瀑布镇",
     7000: "幽谷溪桥",
-    8000: "云纹太极崖",
     9000: "观海长堤",
     18000: "山顶雪区",
     19000: "雪崖琼宫",
@@ -102,7 +101,7 @@ FRIENDLY_NAMES: Dict[int, str] = {
     40140: "归元旧坊",
 }
 
-# Bidirectional world connections across all 12 active maps: (sceneA, dirA_to_B, sceneB, dirB_to_A, portalKind)
+# Bidirectional world connections across all 11 active maps: (sceneA, dirA_to_B, sceneB, dirB_to_A, portalKind)
 # portalKind: 1=road/gate, 2=ferry/harbor, 3=cavern/tomb, 4=cloud/immortal
 CONNECTIONS: List[Tuple[int, str, int, str, int]] = [
     # Region 1: Central Heartland
@@ -124,8 +123,6 @@ CONNECTIONS: List[Tuple[int, str, int, str, int]] = [
     # Region 6: Northern Snow Peaks & Cloud Altars
     (18000, "West", 19000, "East", 4),
     (15, "North", 19000, "South", 4),
-    (19000, "West", 8000, "East", 4),
-    (8000, "South", 15, "West", 4),
     (18000, "East", 9000, "North", 4),
 ]
 
