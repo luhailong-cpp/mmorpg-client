@@ -26,14 +26,18 @@ namespace MmorpgClient.Editor.CurrentMaps
 
         private static bool IsTiledPlate(string path)
             => (path.IndexOf("/Plan2_16K/", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                path.IndexOf("/Plan2_16K_PureQ/", StringComparison.OrdinalIgnoreCase) >= 0 ||
                 path.IndexOf("/Plan2_8K_WebGL/", StringComparison.OrdinalIgnoreCase) >= 0 ||
-                path.IndexOf("/Plan2_32K/", StringComparison.OrdinalIgnoreCase) >= 0) &&
+                path.IndexOf("/Plan2_32K/", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                path.IndexOf("/Plan2_32K_PureQ/", StringComparison.OrdinalIgnoreCase) >= 0) &&
                path.IndexOf("/tiles/", StringComparison.OrdinalIgnoreCase) >= 0;
 
         // 32K/16K 分片在 WebGL 端自动降半为 16K/8K（2048 -> 1024），无需磁盘另存第二套 WebGL 重复贴图。
         private static bool ShouldHalveOnWebGl(string path)
             => (path.IndexOf("/Plan2_32K/", StringComparison.OrdinalIgnoreCase) >= 0 ||
-                path.IndexOf("/Plan2_16K/", StringComparison.OrdinalIgnoreCase) >= 0) &&
+                path.IndexOf("/Plan2_32K_PureQ/", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                path.IndexOf("/Plan2_16K/", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                path.IndexOf("/Plan2_16K_PureQ/", StringComparison.OrdinalIgnoreCase) >= 0) &&
                path.IndexOf("/tiles/", StringComparison.OrdinalIgnoreCase) >= 0;
 
         private static bool IsMicroDetail(string path)

@@ -32,6 +32,8 @@ namespace MmorpgClient.World.CurrentMaps
             "World/QdaoMaps20261102/yunyin-estate/yunyin-estate-20261128-v001/spring/d18e9e1be0694d14a204be227180971d5f9b20c99c6a5ac56bab45967fb6c518/";
         private const string Plan2_16KRootPrefix = "World/ShowcasePreview/Plan2_16K/";
         private const string Plan2_32KRootPrefix = "World/ShowcasePreview/Plan2_32K/";
+        private const string Plan2_16KPureQRootPrefix = "World/ShowcasePreview/Plan2_16K_PureQ/";
+        private const string Plan2_32KPureQRootPrefix = "World/ShowcasePreview/Plan2_32K_PureQ/";
 
         private const float GroundHeightY = -0.044f;
         private const float ShadowHeightY = -0.041f;
@@ -58,6 +60,12 @@ namespace MmorpgClient.World.CurrentMaps
             public bool HasPlan2_32K;
             public string Plan2_32KPrefix;
             public float Plan2_32KWorldScale;
+            public bool HasPureQ_16K;
+            public string PureQ_16KPrefix;
+            public float PureQ_16KWorldScale;
+            public bool HasPureQ_32K;
+            public string PureQ_32KPrefix;
+            public float PureQ_32KWorldScale;
         }
 
         private sealed class StreamingTileSlot
@@ -177,6 +185,7 @@ namespace MmorpgClient.World.CurrentMaps
         private bool _force1xDensity;
         private bool _enableHdClarity = true;
         private bool _prefer32K = true;
+        private bool _preferPureQ = true;
         private int _plan2_16kSpawnedProps;
         private string _plan2_16kDisplayLabel = string.Empty;
         private Vector2Int _plan2_16kPlateSize;
@@ -214,6 +223,7 @@ namespace MmorpgClient.World.CurrentMaps
             else if (Input.GetKeyDown(KeyCode.T)) ToggleForce1xDensity();
             else if (Input.GetKeyDown(KeyCode.H)) ToggleHdClarity();
             else if (Input.GetKeyDown(KeyCode.K) && _currentMap?.HasPlan2_32K == true && _currentMap?.HasPlan2_16K == true) TogglePrefer32K();
+            else if (Input.GetKeyDown(KeyCode.Q) && HasAnyPureQ(_currentMap)) TogglePreferPureQ();
             else if (Input.GetKeyDown(KeyCode.LeftBracket) && _maps.Count > 1)
                 LoadMapAt((_currentMapIndex - 1 + _maps.Count) % _maps.Count, _activeMode);
             else if (Input.GetKeyDown(KeyCode.RightBracket) && _maps.Count > 1)
@@ -306,6 +316,40 @@ namespace MmorpgClient.World.CurrentMaps
                 catch { /* keep default 2x */ }
             }
 
+            bool hasPureQ_16K = false;
+            string pq_16kPrefix = null;
+            float pq_16kWorldScale = 1f;
+            var pq_16kJson = Resources.Load<TextAsset>(Plan2_16KPureQRootPrefix + key + "/scene");
+            if (pq_16kJson != null)
+            {
+                hasPureQ_16K = true;
+                pq_16kPrefix = Plan2_16KPureQRootPrefix + key + "/";
+                try
+                {
+                    var docPq16 = JsonUtility.FromJson<Hd2dSceneDoc>(pq_16kJson.text);
+                    if (docPq16 != null && docPq16.worldScaleFactor > 0.01f)
+                        pq_16kWorldScale = docPq16.worldScaleFactor;
+                }
+                catch { /* keep default 1x */ }
+            }
+
+            bool hasPureQ_32K = false;
+            string pq_32kPrefix = null;
+            float pq_32kWorldScale = 2f;
+            var pq_32kJson = Resources.Load<TextAsset>(Plan2_32KPureQRootPrefix + key + "/scene");
+            if (pq_32kJson != null)
+            {
+                hasPureQ_32K = true;
+                pq_32kPrefix = Plan2_32KPureQRootPrefix + key + "/";
+                try
+                {
+                    var docPq32 = JsonUtility.FromJson<Hd2dSceneDoc>(pq_32kJson.text);
+                    if (docPq32 != null && docPq32.worldScaleFactor > 0.01f)
+                        pq_32kWorldScale = docPq32.worldScaleFactor;
+                }
+                catch { /* keep default 2x */ }
+            }
+
             return new CandidateMap
             {
                 Key = key,
@@ -322,6 +366,12 @@ namespace MmorpgClient.World.CurrentMaps
                 HasPlan2_32K = hasPlan2_32K,
                 Plan2_32KPrefix = p2_32kPrefix,
                 Plan2_32KWorldScale = p2_32kWorldScale,
+                HasPureQ_16K = hasPureQ_16K,
+                PureQ_16KPrefix = pq_16kPrefix,
+                PureQ_16KWorldScale = pq_16kWorldScale,
+                HasPureQ_32K = hasPureQ_32K,
+                PureQ_32KPrefix = pq_32kPrefix,
+                PureQ_32KWorldScale = pq_32kWorldScale,
             };
         }
 
@@ -333,18 +383,50 @@ namespace MmorpgClient.World.CurrentMaps
         private static bool IsPlan2_16KMode(PreviewMode mode)
             => mode == PreviewMode.Plan2_16KSpring || mode == PreviewMode.Plan2_16KMidAutumn;
 
+        private static bool HasAnyPureQ(CandidateMap map)
+            => map != null && (map.HasPureQ_16K || map.HasPureQ_32K);
+
+        private bool UsePureQActive(CandidateMap map)
+            => _preferPureQ && HasAnyPureQ(map);
+
         private bool Use32KActive(CandidateMap map)
-            => map != null && map.HasPlan2_32K && (_prefer32K || !map.HasPlan2_16K);
+        {
+            if (map == null) return false;
+            if (UsePureQActive(map)) return map.HasPureQ_32K && (_prefer32K || !map.HasPureQ_16K);
+            return map.HasPlan2_32K && (_prefer32K || !map.HasPlan2_16K);
+        }
+
+        private string ResolveActivePlan2Prefix(CandidateMap map)
+        {
+            if (UsePureQActive(map))
+                return Use32KActive(map) ? map.PureQ_32KPrefix : map.PureQ_16KPrefix;
+            return Use32KActive(map) ? map.Plan2_32KPrefix : map.Plan2_16KPrefix;
+        }
 
         private float ResolveWorldScale(CandidateMap map, PreviewMode mode)
         {
             if (_force1xDensity) return 1f;
             if (IsPlan2_16KMode(mode) && map != null)
             {
+                if (UsePureQActive(map))
+                {
+                    if (Use32KActive(map) && map.PureQ_32KWorldScale > 0.01f) return map.PureQ_32KWorldScale;
+                    if (map.PureQ_16KWorldScale > 0.01f) return map.PureQ_16KWorldScale;
+                }
                 if (Use32KActive(map) && map.Plan2_32KWorldScale > 0.01f) return map.Plan2_32KWorldScale;
                 if (map.Plan2_16KWorldScale > 0.01f) return map.Plan2_16KWorldScale;
             }
             return 1f;
+        }
+
+        private void TogglePreferPureQ()
+        {
+            _preferPureQ = !_preferPureQ;
+            for (int i = 0; i < _plan2_16kTiles.Count; i++) UnloadStreamingSlot(_plan2_16kTiles[i]);
+            _plan2_16kTiles.Clear();
+            _plan2_16kActiveTiles = 0;
+            if (_plan2_16kRoot != null) { DestroyOwned(_plan2_16kRoot); _plan2_16kRoot = null; _plan2_16kSpringObjects.Clear(); _plan2_16kMidAutumnObjects.Clear(); }
+            SetMode(_activeMode);
         }
 
         private void TogglePrefer32K()
@@ -477,13 +559,16 @@ namespace MmorpgClient.World.CurrentMaps
                 _originalRoot = BuildOriginal(_mapContainer.transform, _currentMap, _currentMapData.WorldRect);
             else if (IsPlan2_16KMode(mode) && _plan2_16kRoot == null)
             {
-                string hiPrefix = Use32KActive(_currentMap) ? _currentMap.Plan2_32KPrefix : _currentMap.Plan2_16KPrefix;
+                string hiPrefix = ResolveActivePlan2Prefix(_currentMap);
+                string rootPrefix = UsePureQActive(_currentMap)
+                    ? (Use32KActive(_currentMap) ? Plan2_32KPureQRootPrefix : Plan2_16KPureQRootPrefix)
+                    : Plan2_16KRootPrefix;
                 _plan2_16kRoot = BuildPlan2Layer(
-                    _mapContainer.transform, _currentMap, Plan2_16KRootPrefix, hiPrefix,
+                    _mapContainer.transform, _currentMap, rootPrefix, hiPrefix,
                     ScaleRect(_currentMapData.WorldRect, targetScale), ScaleRect(_currentMapData.EffectiveWorldRect, targetScale),
                     _plan2_16kSpringObjects, _plan2_16kMidAutumnObjects,
                     out _plan2_16kSpawnedProps, out _plan2_16kDisplayLabel, out _plan2_16kPlateSize,
-                    Use32KActive(_currentMap) ? "[Plan2_32K_Root]" : "[Plan2_16K_Root]", _plan2_16kTiles);
+                    UsePureQActive(_currentMap) ? "[Plan2_PureQ_Root]" : (Use32KActive(_currentMap) ? "[Plan2_32K_Root]" : "[Plan2_16K_Root]"), _plan2_16kTiles);
             }
 
             if (_originalRoot != null) _originalRoot.SetActive(mode == PreviewMode.Original);
@@ -1081,15 +1166,17 @@ namespace MmorpgClient.World.CurrentMaps
                         badgeColor = new Color(0.92f, 0.92f, 0.92f);
                         break;
                     case PreviewMode.Plan2_16KSpring:
+                        string qTagS = UsePureQActive(_currentMap) ? "V5纯Q·" : "方案2·";
                         badgeText = Use32KActive(_currentMap)
-                            ? $"【方案2 · 真32K大主城({_activeWorldScale:0.##}×流式) · 春节】{_currentMap.Name}  (ID {_currentMap.SceneId} · {_currentMap.Key})"
-                            : $"【方案2 · 真16K极清({_activeWorldScale:0.##}×流式) · 春节】{_currentMap.Name}  (ID {_currentMap.SceneId} · {_currentMap.Key})";
-                        badgeColor = new Color(1.0f, 0.92f, 0.40f);
+                            ? $"【{qTagS}真32K大主城({_activeWorldScale:0.##}×流式) · 春节】{_currentMap.Name}  (ID {_currentMap.SceneId} · {_currentMap.Key})"
+                            : $"【{qTagS}真16K极清({_activeWorldScale:0.##}×流式) · 春节】{_currentMap.Name}  (ID {_currentMap.SceneId} · {_currentMap.Key})";
+                        badgeColor = UsePureQActive(_currentMap) ? new Color(0.62f, 1.0f, 0.72f) : new Color(1.0f, 0.92f, 0.40f);
                         break;
                     default:
+                        string qTagM = UsePureQActive(_currentMap) ? "V5纯Q·" : "方案2·";
                         badgeText = Use32KActive(_currentMap)
-                            ? $"【方案2 · 真32K大主城({_activeWorldScale:0.##}×流式) · 中秋】{_currentMap.Name}  (ID {_currentMap.SceneId} · {_currentMap.Key})"
-                            : $"【方案2 · 真16K极清({_activeWorldScale:0.##}×流式) · 中秋】{_currentMap.Name}  (ID {_currentMap.SceneId} · {_currentMap.Key})";
+                            ? $"【{qTagM}真32K大主城({_activeWorldScale:0.##}×流式) · 中秋】{_currentMap.Name}  (ID {_currentMap.SceneId} · {_currentMap.Key})"
+                            : $"【{qTagM}真16K极清({_activeWorldScale:0.##}×流式) · 中秋】{_currentMap.Name}  (ID {_currentMap.SceneId} · {_currentMap.Key})";
                         badgeColor = new Color(0.55f, 0.98f, 1.0f);
                         break;
                 }
@@ -1100,16 +1187,18 @@ namespace MmorpgClient.World.CurrentMaps
                 GUI.contentColor = prevColor;
             }
 
-            // 2. 左上角对比切换与目录路径标注面板（仅保留 16K / 32K 与原版）
+            // 2. 左上角对比切换与目录路径标注面板（保留原版 + 旧版 16K/32K + V5 纯 Q 16K/32K）
             bool canToggle32K = _currentMap != null && _currentMap.HasPlan2_32K && _currentMap.HasPlan2_16K;
-            float panelHeight = canToggle32K ? 314f : 282f;
-            GUI.Box(new Rect(16f, 64f, 540f, panelHeight), "地图方案对比台（原版 vs 16K / 32K 极清）");
+            bool canTogglePureQ = HasAnyPureQ(_currentMap);
+            float panelHeight = 282f + (canToggle32K ? 32f : 0f) + (canTogglePureQ ? 34f : 0f);
+            GUI.Box(new Rect(16f, 64f, 540f, panelHeight), "地图方案对比台（原版 vs 旧版16K/32K vs V5纯Q）");
 
             if (_maps.Count > 0 && _currentMap != null)
             {
                 string avail = "原版"
                     + (_currentMap.HasPlan2_16K ? " | 16K" : "")
-                    + (_currentMap.HasPlan2_32K ? $" | 32K({_currentMap.Plan2_32KWorldScale:0.##}×)" : "");
+                    + (_currentMap.HasPlan2_32K ? $" | 32K({_currentMap.Plan2_32KWorldScale:0.##}×)" : "")
+                    + (canTogglePureQ ? " | V5纯Q" : "");
 
                 bool prevEnabled = GUI.enabled;
                 GUI.enabled = _maps.Count > 1;
@@ -1123,7 +1212,7 @@ namespace MmorpgClient.World.CurrentMaps
                     $"[{_currentMapIndex + 1}/{_maps.Count}] {_currentMap.Name}（{_currentMap.Key}）可用：{avail}");
 
                 GUI.Label(new Rect(28f, 124f, 516f, 22f),
-                    "0原版 8/9=16K(32K)春节/中秋 · K切32K/16K · T切1× · H锐化微纹 · [/]切图 · F5换角");
+                    "0原版 8/9=16K(32K)春节/中秋 · Q切V5纯Q/旧版 · K切32K/16K · T切1× · H微纹 · [/]切图");
 
                 if (GUI.Button(new Rect(28f, 150f, 130f, 34f),
                     _activeMode == PreviewMode.Original ? "▶ [0] 原版" : "[0] 原版"))
@@ -1153,14 +1242,23 @@ namespace MmorpgClient.World.CurrentMaps
                     ToggleHdClarity();
 
                 float statusY = 258f;
+                if (canTogglePureQ)
+                {
+                    if (GUI.Button(new Rect(28f, statusY - 2f, 516f, 28f),
+                        _preferPureQ
+                            ? "[Q] 画风：当前 V5 纯 Q 零光污染版（按 Q 实时切回旧版 16K/32K 对比）"
+                            : "[Q] 画风：当前旧版 16K/32K（按 Q 实时切换 V5 纯 Q 零光污染版）"))
+                        TogglePreferPureQ();
+                    statusY += 34f;
+                }
                 if (canToggle32K)
                 {
-                    if (GUI.Button(new Rect(28f, 256f, 516f, 28f),
+                    if (GUI.Button(new Rect(28f, statusY - 2f, 516f, 28f),
                         _prefer32K
                             ? $"[K] {_currentMap.Name}专属：当前 真32K {_currentMap.Plan2_32KWorldScale:0.##}×大主城（按 K 实时切回 16K 1×原尺寸对比）"
                             : $"[K] {_currentMap.Name}专属：当前 16K 1×原尺寸（按 K 切回 真32K {_currentMap.Plan2_32KWorldScale:0.##}×大主城）"))
                         TogglePrefer32K();
-                    statusY = 290f;
+                    statusY += 34f;
                 }
 
                 float zoom = _worldCamera != null ? _worldCamera.orthographicSize : 0f;
@@ -1176,7 +1274,7 @@ namespace MmorpgClient.World.CurrentMaps
                 {
                     float ppm = effW > 0.1f ? _plan2_16kPlateSize.x / effW : 0f;
                     detail = $"{_plan2_16kDisplayLabel} | {_plan2_16kPlateSize.x}×{_plan2_16kPlateSize.y} ({ppm:F1} px/m · 流式 {_plan2_16kActiveTiles}/{_plan2_16kTiles.Count}片 · {_plan2_16kSpawnedProps}物件) | 视距 {zoom:F1}m";
-                    folderHint = "客户端目录：Resources/" + (Use32KActive(_currentMap) ? _currentMap.Plan2_32KPrefix : _currentMap.Plan2_16KPrefix);
+                    folderHint = "客户端目录：Resources/" + ResolveActivePlan2Prefix(_currentMap);
                 }
 
                 string status = string.IsNullOrEmpty(_errorMessage)
