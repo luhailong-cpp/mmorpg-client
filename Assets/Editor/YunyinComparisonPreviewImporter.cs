@@ -6,8 +6,8 @@ namespace MmorpgClient.Editor.CurrentMaps
 {
     /// <summary>
     /// 隔离预览目录 Assets/Resources/World/ShowcasePreview/ 的无损 RGBA32 贴图导入器。
-    /// 方案 2 分片底图（Plan2_8K / Plan2_8K_WebGL / Plan2_16K 下所有 /tiles/ 分片）禁用 mipmap 防止独立瓦片边缝渗色；
-    /// 方案 2（Plan2 / Plan2_4K / Plan2_HD2D 下底盘、微纹与透明物件）启用 Trilinear + mipmap 保证缩放平滑。
+    /// 方案 2 16K/32K 分片底图（Plan2_16K / Plan2_16K_WebGL / Plan2_32K 下所有 /tiles/ 分片）禁用 mipmap 防止独立瓦片边缝渗色；
+    /// 共享微纹与透明物件启用 Trilinear + mipmap 保证缩放平滑。
     /// </summary>
     [InitializeOnLoad]
     public sealed class YunyinComparisonPreviewImporter : AssetPostprocessor
@@ -25,9 +25,7 @@ namespace MmorpgClient.Editor.CurrentMaps
                path.EndsWith(".png", StringComparison.OrdinalIgnoreCase);
 
         private static bool IsTiledPlate(string path)
-            => (path.IndexOf("/Plan2_8K/", StringComparison.OrdinalIgnoreCase) >= 0 ||
-                path.IndexOf("/Plan2_8K_WebGL/", StringComparison.OrdinalIgnoreCase) >= 0 ||
-                path.IndexOf("/Plan2_16K/", StringComparison.OrdinalIgnoreCase) >= 0 ||
+            => (path.IndexOf("/Plan2_16K/", StringComparison.OrdinalIgnoreCase) >= 0 ||
                 path.IndexOf("/Plan2_16K_WebGL/", StringComparison.OrdinalIgnoreCase) >= 0 ||
                 path.IndexOf("/Plan2_32K/", StringComparison.OrdinalIgnoreCase) >= 0) &&
                path.IndexOf("/tiles/", StringComparison.OrdinalIgnoreCase) >= 0;
@@ -35,8 +33,7 @@ namespace MmorpgClient.Editor.CurrentMaps
         private static bool IsMicroDetail(string path)
             => path.IndexOf("micro_detail", StringComparison.OrdinalIgnoreCase) >= 0;
 
-        private static int ResolveMaxTextureSize(string path)
-            => path.IndexOf("/Plan2_4K/", StringComparison.OrdinalIgnoreCase) >= 0 ? 4096 : 2048;
+        private static int ResolveMaxTextureSize(string path) => 2048;
 
         private void OnPreprocessTexture()
         {

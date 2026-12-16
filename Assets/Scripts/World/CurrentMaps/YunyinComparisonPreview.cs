@@ -13,10 +13,10 @@ namespace MmorpgClient.World.CurrentMaps
     using Vector3 = UnityEngine.Vector3;
 
     /// <summary>
-    /// 全游离线地图【原版 vs 方案2】实机对比与筛选标注预览器：
-    /// 自动扫描 CurrentMapCatalog 中已在 ShowcasePreview/Plan2* 落盘的所有地图，
-    /// 支持同位置/同视距 0ms 秒切【原版】【方案2·2K/4K/8K/16K 春节/中秋】，并在画面顶部居中醒目标注
-    /// 当前方案标签与磁盘路径（不污染正式贴图像素），方便用户试完直接筛选与删除。
+    /// 全游离线地图【原版 vs 方案2 · 16K/32K】实机对比与筛选标注预览器：
+    /// 自动扫描 CurrentMapCatalog 中已在 ShowcasePreview/Plan2_16K 或 Plan2_32K 落盘的所有未排除地图，
+    /// 支持同位置/同视距 0ms 秒切【原版】【方案2·16K/32K 春节/中秋】，并在画面顶部居中醒目标注
+    /// 当前方案标签与磁盘路径（不污染正式贴图像素）。
     /// </summary>
     [DisallowMultipleComponent]
     public sealed class YunyinComparisonPreview : MonoBehaviour
@@ -24,25 +24,14 @@ namespace MmorpgClient.World.CurrentMaps
         public enum PreviewMode
         {
             Original = 0,
-            Plan2_Hd2dSpring = 2,
-            Plan2_Hd2dMidAutumn = 3,
-            Plan2_4KSpring = 4,
-            Plan2_4KMidAutumn = 5,
-            Plan2_8KSpring = 6,
-            Plan2_8KMidAutumn = 7,
             Plan2_16KSpring = 8,
             Plan2_16KMidAutumn = 9,
         }
 
         private const string LegacyYunyinRoot =
             "World/QdaoMaps20261102/yunyin-estate/yunyin-estate-20261128-v001/spring/d18e9e1be0694d14a204be227180971d5f9b20c99c6a5ac56bab45967fb6c518/";
-        private const string Plan2RootPrefix = "World/ShowcasePreview/Plan2/";
-        private const string Plan2_4KRootPrefix = "World/ShowcasePreview/Plan2_4K/";
-        private const string Plan2_8KRootPrefix = "World/ShowcasePreview/Plan2_8K/";
-        private const string Plan2_8KWebglRootPrefix = "World/ShowcasePreview/Plan2_8K_WebGL/";
         private const string Plan2_16KRootPrefix = "World/ShowcasePreview/Plan2_16K/";
         private const string Plan2_32KRootPrefix = "World/ShowcasePreview/Plan2_32K/";
-        private const string LegacyYunyinPlan2Prefix = "World/ShowcasePreview/Plan2_HD2D/";
 
         private const float GroundHeightY = -0.044f;
         private const float ShadowHeightY = -0.041f;
@@ -63,14 +52,6 @@ namespace MmorpgClient.World.CurrentMaps
             public string OriginalLayoutPath;
             public string AssetKey;
             public uint AssetSceneId;
-            public bool HasPlan2;
-            public string Plan2Prefix;
-            public bool HasPlan2_4K;
-            public string Plan2_4KPrefix;
-            public float Plan2_4KWorldScale;
-            public bool HasPlan2_8K;
-            public string Plan2_8KPrefix;
-            public float Plan2_8KWorldScale;
             public bool HasPlan2_16K;
             public string Plan2_16KPrefix;
             public float Plan2_16KWorldScale;
@@ -179,16 +160,7 @@ namespace MmorpgClient.World.CurrentMaps
         private GameObject _mapContainer;
         private BoxCollider _groundCollider;
         private GameObject _originalRoot;
-        private GameObject _plan2Root;
-        private GameObject _plan2_4kRoot;
-        private GameObject _plan2_8kRoot;
         private GameObject _plan2_16kRoot;
-        private readonly List<GameObject> _plan2SpringObjects = new();
-        private readonly List<GameObject> _plan2MidAutumnObjects = new();
-        private readonly List<GameObject> _plan2_4kSpringObjects = new();
-        private readonly List<GameObject> _plan2_4kMidAutumnObjects = new();
-        private readonly List<GameObject> _plan2_8kSpringObjects = new();
-        private readonly List<GameObject> _plan2_8kMidAutumnObjects = new();
         private readonly List<GameObject> _plan2_16kSpringObjects = new();
         private readonly List<GameObject> _plan2_16kMidAutumnObjects = new();
         private readonly List<StreamingTileSlot> _plan2_16kTiles = new();
@@ -205,15 +177,6 @@ namespace MmorpgClient.World.CurrentMaps
         private bool _force1xDensity;
         private bool _enableHdClarity = true;
         private bool _prefer32K = true;
-        private int _plan2SpawnedProps;
-        private string _plan2DisplayLabel = string.Empty;
-        private Vector2Int _plan2PlateSize;
-        private int _plan2_4kSpawnedProps;
-        private string _plan2_4kDisplayLabel = string.Empty;
-        private Vector2Int _plan2_4kPlateSize;
-        private int _plan2_8kSpawnedProps;
-        private string _plan2_8kDisplayLabel = string.Empty;
-        private Vector2Int _plan2_8kPlateSize;
         private int _plan2_16kSpawnedProps;
         private string _plan2_16kDisplayLabel = string.Empty;
         private Vector2Int _plan2_16kPlateSize;
@@ -229,7 +192,7 @@ namespace MmorpgClient.World.CurrentMaps
                 ResolveSceneRig();
                 DiscoverMaps();
                 if (_maps.Count == 0)
-                    throw new InvalidOperationException("No comparison maps found under ShowcasePreview/Plan2*.");
+                    throw new InvalidOperationException("No comparison maps found under ShowcasePreview/Plan2_16K or Plan2_32K.");
 
                 int startIdx = _maps.FindIndex(m => string.Equals(m.Key, "yunyin-estate", StringComparison.Ordinal));
                 if (startIdx < 0) startIdx = 0;
@@ -246,12 +209,6 @@ namespace MmorpgClient.World.CurrentMaps
         {
             if (_playerController == null || GameplayInputGate.IsKeyboardBlocked) return;
             if (Input.GetKeyDown(KeyCode.Alpha0)) SetMode(PreviewMode.Original);
-            else if (Input.GetKeyDown(KeyCode.Alpha2) && _currentMap?.HasPlan2 == true) SetMode(PreviewMode.Plan2_Hd2dSpring);
-            else if (Input.GetKeyDown(KeyCode.Alpha3) && _currentMap?.HasPlan2 == true) SetMode(PreviewMode.Plan2_Hd2dMidAutumn);
-            else if (Input.GetKeyDown(KeyCode.Alpha4) && _currentMap?.HasPlan2_4K == true) SetMode(PreviewMode.Plan2_4KSpring);
-            else if (Input.GetKeyDown(KeyCode.Alpha5) && _currentMap?.HasPlan2_4K == true) SetMode(PreviewMode.Plan2_4KMidAutumn);
-            else if (Input.GetKeyDown(KeyCode.Alpha6) && _currentMap?.HasPlan2_8K == true) SetMode(PreviewMode.Plan2_8KSpring);
-            else if (Input.GetKeyDown(KeyCode.Alpha7) && _currentMap?.HasPlan2_8K == true) SetMode(PreviewMode.Plan2_8KMidAutumn);
             else if (Input.GetKeyDown(KeyCode.Alpha8) && _currentMap?.HasPlan2_16K == true) SetMode(PreviewMode.Plan2_16KSpring);
             else if (Input.GetKeyDown(KeyCode.Alpha9) && _currentMap?.HasPlan2_16K == true) SetMode(PreviewMode.Plan2_16KMidAutumn);
             else if (Input.GetKeyDown(KeyCode.T)) ToggleForce1xDensity();
@@ -287,7 +244,7 @@ namespace MmorpgClient.World.CurrentMaps
             {
                 if (def != null && excluded.Contains(def.Key)) continue;
                 var cand = TryBuildCandidate(def);
-                if (cand != null && (cand.HasPlan2 || cand.HasPlan2_4K || cand.HasPlan2_8K || cand.HasPlan2_16K))
+                if (cand != null && (cand.HasPlan2_16K || cand.HasPlan2_32K))
                     _maps.Add(cand);
             }
 
@@ -303,8 +260,9 @@ namespace MmorpgClient.World.CurrentMaps
                     SourcePath = LegacyYunyinRoot + "source",
                     MaskPath = LegacyYunyinRoot + "walkmask",
                     OriginalLayoutPath = LegacyYunyinRoot + "layout",
-                    HasPlan2 = true,
-                    Plan2Prefix = LegacyYunyinPlan2Prefix,
+                    HasPlan2_16K = true,
+                    Plan2_16KPrefix = Plan2_16KRootPrefix + "yunyin-estate/",
+                    Plan2_16KWorldScale = 1f,
                 });
             }
         }
@@ -313,56 +271,6 @@ namespace MmorpgClient.World.CurrentMaps
         {
             if (def == null || string.IsNullOrEmpty(def.Key)) return null;
             string key = def.Key;
-
-            bool hasPlan2 = false;
-            string p2Prefix = null;
-            if (Resources.Load<TextAsset>(Plan2RootPrefix + key + "/scene") != null)
-            {
-                hasPlan2 = true;
-                p2Prefix = Plan2RootPrefix + key + "/";
-            }
-            else if (string.Equals(key, "yunyin-estate", StringComparison.Ordinal) &&
-                     Resources.Load<TextAsset>(LegacyYunyinPlan2Prefix + "scene") != null)
-            {
-                hasPlan2 = true;
-                p2Prefix = LegacyYunyinPlan2Prefix;
-            }
-
-            bool hasPlan2_4K = false;
-            string p2_4kPrefix = null;
-            float p2_4kWorldScale = 2f;
-            var p2_4kJson = Resources.Load<TextAsset>(Plan2_4KRootPrefix + key + "/scene");
-            if (p2_4kJson != null)
-            {
-                hasPlan2_4K = true;
-                p2_4kPrefix = Plan2_4KRootPrefix + key + "/";
-                try
-                {
-                    var doc4k = JsonUtility.FromJson<Hd2dSceneDoc>(p2_4kJson.text);
-                    if (doc4k != null && doc4k.worldScaleFactor > 0.01f)
-                        p2_4kWorldScale = doc4k.worldScaleFactor;
-                }
-                catch { /* keep default 2x */ }
-            }
-
-            bool hasPlan2_8K = false;
-            string p2_8kPrefix = null;
-            float p2_8kWorldScale = 4f;
-            var p2_8kWebglJson = Resources.Load<TextAsset>(Plan2_8KWebglRootPrefix + key + "/scene");
-            var p2_8kJson = p2_8kWebglJson ?? Resources.Load<TextAsset>(Plan2_8KRootPrefix + key + "/scene");
-            if (p2_8kJson != null)
-            {
-                hasPlan2_8K = true;
-                p2_8kPrefix = (p2_8kWebglJson != null ? Plan2_8KWebglRootPrefix : Plan2_8KRootPrefix) + key + "/";
-                p2_8kWorldScale = p2_8kWebglJson != null ? 1f : 4f;
-                try
-                {
-                    var doc8k = JsonUtility.FromJson<Hd2dSceneDoc>(p2_8kJson.text);
-                    if (doc8k != null && doc8k.worldScaleFactor > 0.01f)
-                        p2_8kWorldScale = doc8k.worldScaleFactor;
-                }
-                catch { /* keep default scale */ }
-            }
 
             bool hasPlan2_16K = false;
             string p2_16kPrefix = null;
@@ -408,14 +316,6 @@ namespace MmorpgClient.World.CurrentMaps
                 SourcePath = def.SourcePath,
                 MaskPath = def.MaskPath,
                 OriginalLayoutPath = def.TexturePath,
-                HasPlan2 = hasPlan2,
-                Plan2Prefix = p2Prefix,
-                HasPlan2_4K = hasPlan2_4K,
-                Plan2_4KPrefix = p2_4kPrefix,
-                Plan2_4KWorldScale = p2_4kWorldScale,
-                HasPlan2_8K = hasPlan2_8K,
-                Plan2_8KPrefix = p2_8kPrefix,
-                Plan2_8KWorldScale = p2_8kWorldScale,
                 HasPlan2_16K = hasPlan2_16K,
                 Plan2_16KPrefix = p2_16kPrefix,
                 Plan2_16KWorldScale = p2_16kWorldScale,
@@ -429,12 +329,6 @@ namespace MmorpgClient.World.CurrentMaps
             => Mathf.Approximately(scale, 1f)
                 ? rect
                 : new Rect(rect.x * scale, rect.y * scale, rect.width * scale, rect.height * scale);
-
-        private static bool IsPlan2_4KMode(PreviewMode mode)
-            => mode == PreviewMode.Plan2_4KSpring || mode == PreviewMode.Plan2_4KMidAutumn;
-
-        private static bool IsPlan2_8KMode(PreviewMode mode)
-            => mode == PreviewMode.Plan2_8KSpring || mode == PreviewMode.Plan2_8KMidAutumn;
 
         private static bool IsPlan2_16KMode(PreviewMode mode)
             => mode == PreviewMode.Plan2_16KSpring || mode == PreviewMode.Plan2_16KMidAutumn;
@@ -450,8 +344,6 @@ namespace MmorpgClient.World.CurrentMaps
                 if (Use32KActive(map) && map.Plan2_32KWorldScale > 0.01f) return map.Plan2_32KWorldScale;
                 if (map.Plan2_16KWorldScale > 0.01f) return map.Plan2_16KWorldScale;
             }
-            if (IsPlan2_8KMode(mode) && map != null && map.Plan2_8KWorldScale > 0.01f) return map.Plan2_8KWorldScale;
-            if (IsPlan2_4KMode(mode) && map != null && map.Plan2_4KWorldScale > 0.01f) return map.Plan2_4KWorldScale;
             return 1f;
         }
 
@@ -468,9 +360,10 @@ namespace MmorpgClient.World.CurrentMaps
         private void ToggleForce1xDensity()
         {
             _force1xDensity = !_force1xDensity;
-            // 重建受尺寸倍率影响的 4K/8K 图层，让旧大尺寸版也能即时按 1× 高密度预览对比
-            if (_plan2_4kRoot != null) { DestroyOwned(_plan2_4kRoot); _plan2_4kRoot = null; _plan2_4kSpringObjects.Clear(); _plan2_4kMidAutumnObjects.Clear(); }
-            if (_plan2_8kRoot != null) { DestroyOwned(_plan2_8kRoot); _plan2_8kRoot = null; _plan2_8kSpringObjects.Clear(); _plan2_8kMidAutumnObjects.Clear(); }
+            for (int i = 0; i < _plan2_16kTiles.Count; i++) UnloadStreamingSlot(_plan2_16kTiles[i]);
+            _plan2_16kTiles.Clear();
+            _plan2_16kActiveTiles = 0;
+            if (_plan2_16kRoot != null) { DestroyOwned(_plan2_16kRoot); _plan2_16kRoot = null; _plan2_16kSpringObjects.Clear(); _plan2_16kMidAutumnObjects.Clear(); }
             SetMode(_activeMode);
         }
 
@@ -487,8 +380,7 @@ namespace MmorpgClient.World.CurrentMaps
         {
             if (mat == null) return;
             if (_microDetailTex == null)
-                _microDetailTex = Resources.Load<Texture2D>(Plan2_16KRootPrefix + "shared_props/ground_micro_detail")
-                    ?? Resources.Load<Texture2D>(Plan2RootPrefix + "shared_props/ground_micro_detail");
+                _microDetailTex = Resources.Load<Texture2D>(Plan2_16KRootPrefix + "shared_props/ground_micro_detail");
             if (mat.HasProperty("_SharpenStrength"))
                 mat.SetFloat("_SharpenStrength", _enableHdClarity ? 0.55f : 0f);
             if (mat.HasProperty("_DetailTex") && _microDetailTex != null)
@@ -548,30 +440,21 @@ namespace MmorpgClient.World.CurrentMaps
             _groundCollider = BuildGroundCollider(_mapContainer.transform, _currentMapData.WorldRect);
             ApplyWorldScaleBinding(ResolveWorldScale(_currentMap, resolved), null);
             SetMode(resolved);
-            Debug.Log($"[YunyinComparisonPreview] Loaded map={_currentMap.Key} ({_currentMap.Name}) mode={resolved} scale={_activeWorldScale}x hasPlan2={_currentMap.HasPlan2} hasPlan2_4K={_currentMap.HasPlan2_4K} hasPlan2_8K={_currentMap.HasPlan2_8K} hasPlan2_16K={_currentMap.HasPlan2_16K}");
+            Debug.Log($"[YunyinComparisonPreview] Loaded map={_currentMap.Key} ({_currentMap.Name}) mode={resolved} scale={_activeWorldScale}x has16K={_currentMap.HasPlan2_16K} has32K={_currentMap.HasPlan2_32K}");
         }
 
         private static PreviewMode ResolveAvailableMode(CandidateMap map, PreviewMode preferred)
         {
-            if ((preferred == PreviewMode.Plan2_Hd2dSpring || preferred == PreviewMode.Plan2_Hd2dMidAutumn) && map.HasPlan2) return preferred;
-            if (IsPlan2_4KMode(preferred) && map.HasPlan2_4K) return preferred;
-            if (IsPlan2_8KMode(preferred) && map.HasPlan2_8K) return preferred;
-            if (IsPlan2_16KMode(preferred) && map.HasPlan2_16K) return preferred;
+            if (IsPlan2_16KMode(preferred) && (map.HasPlan2_16K || map.HasPlan2_32K)) return preferred;
             if (preferred == PreviewMode.Original) return preferred;
-            if (map.HasPlan2_16K) return PreviewMode.Plan2_16KSpring;
-            if (map.HasPlan2_8K) return PreviewMode.Plan2_8KSpring;
-            if (map.HasPlan2_4K) return PreviewMode.Plan2_4KSpring;
-            if (map.HasPlan2) return PreviewMode.Plan2_Hd2dSpring;
+            if (map.HasPlan2_16K || map.HasPlan2_32K) return PreviewMode.Plan2_16KSpring;
             return PreviewMode.Original;
         }
 
         public void SetMode(PreviewMode mode)
         {
             if (_currentMap == null || _currentMapData == null || _mapContainer == null) return;
-            if ((mode == PreviewMode.Plan2_Hd2dSpring || mode == PreviewMode.Plan2_Hd2dMidAutumn) && !_currentMap.HasPlan2) return;
-            if (IsPlan2_4KMode(mode) && !_currentMap.HasPlan2_4K) return;
-            if (IsPlan2_8KMode(mode) && !_currentMap.HasPlan2_8K) return;
-            if (IsPlan2_16KMode(mode) && !_currentMap.HasPlan2_16K) return;
+            if (IsPlan2_16KMode(mode) && !_currentMap.HasPlan2_16K && !_currentMap.HasPlan2_32K) return;
 
             var desiredData = (mode == PreviewMode.Original || _plan2MapData == null) ? _originalMapData : _plan2MapData;
             bool navChanged = desiredData != _currentMapData;
@@ -592,24 +475,6 @@ namespace MmorpgClient.World.CurrentMaps
             // 懒加载对应方案图层，切图不浪费显存
             if (mode == PreviewMode.Original && _originalRoot == null)
                 _originalRoot = BuildOriginal(_mapContainer.transform, _currentMap, _currentMapData.WorldRect);
-            else if ((mode == PreviewMode.Plan2_Hd2dSpring || mode == PreviewMode.Plan2_Hd2dMidAutumn) && _plan2Root == null)
-                _plan2Root = BuildPlan2Layer(
-                    _mapContainer.transform, _currentMap, Plan2RootPrefix, _currentMap.Plan2Prefix,
-                    _currentMapData.WorldRect, _currentMapData.EffectiveWorldRect,
-                    _plan2SpringObjects, _plan2MidAutumnObjects,
-                    out _plan2SpawnedProps, out _plan2DisplayLabel, out _plan2PlateSize, "[Plan2_HD2D_Root]");
-            else if (IsPlan2_4KMode(mode) && _plan2_4kRoot == null)
-                _plan2_4kRoot = BuildPlan2Layer(
-                    _mapContainer.transform, _currentMap, Plan2_4KRootPrefix, _currentMap.Plan2_4KPrefix,
-                    ScaleRect(_currentMapData.WorldRect, targetScale), ScaleRect(_currentMapData.EffectiveWorldRect, targetScale),
-                    _plan2_4kSpringObjects, _plan2_4kMidAutumnObjects,
-                    out _plan2_4kSpawnedProps, out _plan2_4kDisplayLabel, out _plan2_4kPlateSize, "[Plan2_4K_Root]");
-            else if (IsPlan2_8KMode(mode) && _plan2_8kRoot == null)
-                _plan2_8kRoot = BuildPlan2Layer(
-                    _mapContainer.transform, _currentMap, Plan2_8KRootPrefix, _currentMap.Plan2_8KPrefix,
-                    ScaleRect(_currentMapData.WorldRect, targetScale), ScaleRect(_currentMapData.EffectiveWorldRect, targetScale),
-                    _plan2_8kSpringObjects, _plan2_8kMidAutumnObjects,
-                    out _plan2_8kSpawnedProps, out _plan2_8kDisplayLabel, out _plan2_8kPlateSize, "[Plan2_8K_Root]");
             else if (IsPlan2_16KMode(mode) && _plan2_16kRoot == null)
             {
                 string hiPrefix = Use32KActive(_currentMap) ? _currentMap.Plan2_32KPrefix : _currentMap.Plan2_16KPrefix;
@@ -622,36 +487,9 @@ namespace MmorpgClient.World.CurrentMaps
             }
 
             if (_originalRoot != null) _originalRoot.SetActive(mode == PreviewMode.Original);
-            if (_plan2Root != null) _plan2Root.SetActive(mode == PreviewMode.Plan2_Hd2dSpring || mode == PreviewMode.Plan2_Hd2dMidAutumn);
-            if (_plan2_4kRoot != null) _plan2_4kRoot.SetActive(IsPlan2_4KMode(mode));
-            if (_plan2_8kRoot != null) _plan2_8kRoot.SetActive(IsPlan2_8KMode(mode));
             if (_plan2_16kRoot != null) _plan2_16kRoot.SetActive(IsPlan2_16KMode(mode));
 
-            if (mode == PreviewMode.Plan2_Hd2dSpring || mode == PreviewMode.Plan2_Hd2dMidAutumn)
-            {
-                bool isMidAutumn = mode == PreviewMode.Plan2_Hd2dMidAutumn;
-                for (int i = 0; i < _plan2SpringObjects.Count; i++)
-                    if (_plan2SpringObjects[i] != null) _plan2SpringObjects[i].SetActive(!isMidAutumn);
-                for (int i = 0; i < _plan2MidAutumnObjects.Count; i++)
-                    if (_plan2MidAutumnObjects[i] != null) _plan2MidAutumnObjects[i].SetActive(isMidAutumn);
-            }
-            else if (IsPlan2_4KMode(mode))
-            {
-                bool isMidAutumn = mode == PreviewMode.Plan2_4KMidAutumn;
-                for (int i = 0; i < _plan2_4kSpringObjects.Count; i++)
-                    if (_plan2_4kSpringObjects[i] != null) _plan2_4kSpringObjects[i].SetActive(!isMidAutumn);
-                for (int i = 0; i < _plan2_4kMidAutumnObjects.Count; i++)
-                    if (_plan2_4kMidAutumnObjects[i] != null) _plan2_4kMidAutumnObjects[i].SetActive(isMidAutumn);
-            }
-            else if (IsPlan2_8KMode(mode))
-            {
-                bool isMidAutumn = mode == PreviewMode.Plan2_8KMidAutumn;
-                for (int i = 0; i < _plan2_8kSpringObjects.Count; i++)
-                    if (_plan2_8kSpringObjects[i] != null) _plan2_8kSpringObjects[i].SetActive(!isMidAutumn);
-                for (int i = 0; i < _plan2_8kMidAutumnObjects.Count; i++)
-                    if (_plan2_8kMidAutumnObjects[i] != null) _plan2_8kMidAutumnObjects[i].SetActive(isMidAutumn);
-            }
-            else if (IsPlan2_16KMode(mode))
+            if (IsPlan2_16KMode(mode))
             {
                 bool isMidAutumn = mode == PreviewMode.Plan2_16KMidAutumn;
                 for (int i = 0; i < _plan2_16kSpringObjects.Count; i++)
@@ -687,8 +525,7 @@ namespace MmorpgClient.World.CurrentMaps
 
             // 直接解析原版 source + walkmask，绕开 ModularMaps 并发覆盖。
             var orig = CurrentMapData.Parse(map.AssetKey, map.AssetSceneId, sourceAsset.text, maskAsset.text);
-            var plan2Mask = Resources.Load<TextAsset>(Plan2_16KRootPrefix + map.Key + "/walkmask_plan2")
-                ?? Resources.Load<TextAsset>(Plan2RootPrefix + map.Key + "/walkmask_plan2");
+            var plan2Mask = Resources.Load<TextAsset>(Plan2_16KRootPrefix + map.Key + "/walkmask_plan2");
             plan2ExpandedData = plan2Mask != null
                 ? CurrentMapData.Parse(map.AssetKey, map.AssetSceneId, sourceAsset.text, plan2Mask.text)
                 : null;
@@ -757,11 +594,11 @@ namespace MmorpgClient.World.CurrentMaps
             if (string.IsNullOrEmpty(relPath)) return null;
             if (relPath.StartsWith("shared_props/", StringComparison.OrdinalIgnoreCase))
                 return Resources.Load<Texture2D>(rootPrefix + relPath)
-                    ?? Resources.Load<Texture2D>(Plan2RootPrefix + relPath)
+                    ?? Resources.Load<Texture2D>(Plan2_16KRootPrefix + relPath)
                     ?? Resources.Load<Texture2D>(mapPrefix + relPath);
             return Resources.Load<Texture2D>(mapPrefix + relPath)
                 ?? Resources.Load<Texture2D>(rootPrefix + relPath)
-                ?? Resources.Load<Texture2D>(Plan2RootPrefix + relPath);
+                ?? Resources.Load<Texture2D>(Plan2_16KRootPrefix + relPath);
         }
 
         private GameObject BuildPlan2Layer(
@@ -1242,30 +1079,6 @@ namespace MmorpgClient.World.CurrentMaps
                         badgeText = $"【原版】{_currentMap.Name}  (ID {_currentMap.SceneId} · {_currentMap.Key})";
                         badgeColor = new Color(0.92f, 0.92f, 0.92f);
                         break;
-                    case PreviewMode.Plan2_Hd2dSpring:
-                        badgeText = $"【方案2 · 2K底盘(1×) · 春节】{_currentMap.Name}  (ID {_currentMap.SceneId} · {_currentMap.Key})";
-                        badgeColor = new Color(0.45f, 0.96f, 0.65f);
-                        break;
-                    case PreviewMode.Plan2_Hd2dMidAutumn:
-                        badgeText = $"【方案2 · 2K底盘(1×) · 中秋】{_currentMap.Name}  (ID {_currentMap.SceneId} · {_currentMap.Key})";
-                        badgeColor = new Color(0.50f, 0.86f, 1.0f);
-                        break;
-                    case PreviewMode.Plan2_4KSpring:
-                        badgeText = $"【方案2 · 真4K大尺寸({_activeWorldScale:0.#}×) · 春节】{_currentMap.Name}  (ID {_currentMap.SceneId} · {_currentMap.Key})";
-                        badgeColor = new Color(1.0f, 0.62f, 0.35f);
-                        break;
-                    case PreviewMode.Plan2_4KMidAutumn:
-                        badgeText = $"【方案2 · 真4K大尺寸({_activeWorldScale:0.#}×) · 中秋】{_currentMap.Name}  (ID {_currentMap.SceneId} · {_currentMap.Key})";
-                        badgeColor = new Color(0.76f, 0.68f, 1.0f);
-                        break;
-                    case PreviewMode.Plan2_8KSpring:
-                        badgeText = $"【方案2 · 真8K({_activeWorldScale:0.#}×) · 春节】{_currentMap.Name}  (ID {_currentMap.SceneId} · {_currentMap.Key})";
-                        badgeColor = new Color(1.0f, 0.42f, 0.68f);
-                        break;
-                    case PreviewMode.Plan2_8KMidAutumn:
-                        badgeText = $"【方案2 · 真8K({_activeWorldScale:0.#}×) · 中秋】{_currentMap.Name}  (ID {_currentMap.SceneId} · {_currentMap.Key})";
-                        badgeColor = new Color(0.45f, 0.92f, 0.95f);
-                        break;
                     case PreviewMode.Plan2_16KSpring:
                         badgeText = Use32KActive(_currentMap)
                             ? $"【方案2 · 真32K双倍主城({_activeWorldScale:0.#}×流式) · 春节】{_currentMap.Name}  (ID {_currentMap.SceneId} · {_currentMap.Key})"
@@ -1286,16 +1099,13 @@ namespace MmorpgClient.World.CurrentMaps
                 GUI.contentColor = prevColor;
             }
 
-            // 2. 左上角对比切换与目录路径标注面板（便于对比后精准筛选删除）
-            float panelHeight = (_currentMap != null && _currentMap.HasPlan2_32K) ? 422f : 390f;
-            GUI.Box(new Rect(16f, 64f, 540f, panelHeight), "地图方案对比与筛选标注台（不污染贴图 · 原版完整保留）");
+            // 2. 左上角对比切换与目录路径标注面板（仅保留 16K / 32K 与原版）
+            float panelHeight = (_currentMap != null && _currentMap.HasPlan2_32K) ? 314f : 282f;
+            GUI.Box(new Rect(16f, 64f, 540f, panelHeight), "地图方案对比台（原版 vs 16K / 32K 极清）");
 
             if (_maps.Count > 0 && _currentMap != null)
             {
                 string avail = "原版"
-                    + (_currentMap.HasPlan2 ? " | 2K" : "")
-                    + (_currentMap.HasPlan2_4K ? " | 4K" : "")
-                    + (_currentMap.HasPlan2_8K ? " | 8K" : "")
                     + (_currentMap.HasPlan2_16K ? " | 16K" : "")
                     + (_currentMap.HasPlan2_32K ? " | 32K(2×)" : "");
 
@@ -1311,70 +1121,44 @@ namespace MmorpgClient.World.CurrentMaps
                     $"[{_currentMapIndex + 1}/{_maps.Count}] {_currentMap.Name}（{_currentMap.Key}）可用：{avail}");
 
                 GUI.Label(new Rect(28f, 124f, 516f, 22f),
-                    "0原版 2/3=2K 4/5=4K 6/7=8K 8/9=16K极清 · T切换1× · H锐化微纹 · [/]切图 · F5换角");
+                    "0原版 8/9=16K(32K)春节/中秋 · K切32K/16K · T切1× · H锐化微纹 · [/]切图 · F5换角");
 
-                if (GUI.Button(new Rect(28f, 150f, 168f, 34f),
+                if (GUI.Button(new Rect(28f, 150f, 130f, 34f),
                     _activeMode == PreviewMode.Original ? "▶ [0] 原版" : "[0] 原版"))
                     SetMode(PreviewMode.Original);
 
-                GUI.enabled = _currentMap.HasPlan2;
-                if (GUI.Button(new Rect(202f, 150f, 168f, 34f),
-                    _activeMode == PreviewMode.Plan2_Hd2dSpring ? "▶ [2] 2K·春节" : (_currentMap.HasPlan2 ? "[2] 2K·春节" : "[2] 2K(待做)")))
-                    SetMode(PreviewMode.Plan2_Hd2dSpring);
-
-                if (GUI.Button(new Rect(376f, 150f, 168f, 34f),
-                    _activeMode == PreviewMode.Plan2_Hd2dMidAutumn ? "▶ [3] 2K·中秋" : (_currentMap.HasPlan2 ? "[3] 2K·中秋" : "[3] 2K(待做)")))
-                    SetMode(PreviewMode.Plan2_Hd2dMidAutumn);
-
-                GUI.enabled = _currentMap.HasPlan2_4K;
-                if (GUI.Button(new Rect(28f, 190f, 255f, 34f),
-                    _activeMode == PreviewMode.Plan2_4KSpring ? "▶ [4] 方案2·真4K春节" : (_currentMap.HasPlan2_4K ? "[4] 方案2·真4K春节" : "[4] 真4K(待做)")))
-                    SetMode(PreviewMode.Plan2_4KSpring);
-
-                if (GUI.Button(new Rect(289f, 190f, 255f, 34f),
-                    _activeMode == PreviewMode.Plan2_4KMidAutumn ? "▶ [5] 方案2·真4K中秋" : (_currentMap.HasPlan2_4K ? "[5] 方案2·真4K中秋" : "[5] 真4K(待做)")))
-                    SetMode(PreviewMode.Plan2_4KMidAutumn);
-
-                GUI.enabled = _currentMap.HasPlan2_8K;
-                if (GUI.Button(new Rect(28f, 230f, 255f, 34f),
-                    _activeMode == PreviewMode.Plan2_8KSpring ? "▶ [6] 方案2·真8K春节" : (_currentMap.HasPlan2_8K ? "[6] 方案2·真8K春节" : "[6] 真8K(暂止)")))
-                    SetMode(PreviewMode.Plan2_8KSpring);
-
-                if (GUI.Button(new Rect(289f, 230f, 255f, 34f),
-                    _activeMode == PreviewMode.Plan2_8KMidAutumn ? "▶ [7] 方案2·真8K中秋" : (_currentMap.HasPlan2_8K ? "[7] 方案2·真8K中秋" : "[7] 真8K(暂止)")))
-                    SetMode(PreviewMode.Plan2_8KMidAutumn);
-
-                GUI.enabled = _currentMap.HasPlan2_16K;
-                if (GUI.Button(new Rect(28f, 270f, 255f, 34f),
-                    _activeMode == PreviewMode.Plan2_16KSpring ? "▶ [8] 方案2·真16K春节 (1×极清)" : (_currentMap.HasPlan2_16K ? "[8] 方案2·真16K春节 (1×极清)" : "[8] 真16K(生成中)")))
+                GUI.enabled = _currentMap.HasPlan2_16K || _currentMap.HasPlan2_32K;
+                string tierLabel = Use32KActive(_currentMap) ? "真32K" : "真16K";
+                if (GUI.Button(new Rect(164f, 150f, 187f, 34f),
+                    _activeMode == PreviewMode.Plan2_16KSpring ? $"▶ [8] {tierLabel}·春节" : $"[8] {tierLabel}·春节"))
                     SetMode(PreviewMode.Plan2_16KSpring);
 
-                if (GUI.Button(new Rect(289f, 270f, 255f, 34f),
-                    _activeMode == PreviewMode.Plan2_16KMidAutumn ? "▶ [9] 方案2·真16K中秋 (1×极清)" : (_currentMap.HasPlan2_16K ? "[9] 方案2·真16K中秋 (1×极清)" : "[9] 真16K(生成中)")))
+                if (GUI.Button(new Rect(357f, 150f, 187f, 34f),
+                    _activeMode == PreviewMode.Plan2_16KMidAutumn ? $"▶ [9] {tierLabel}·中秋" : $"[9] {tierLabel}·中秋"))
                     SetMode(PreviewMode.Plan2_16KMidAutumn);
 
                 GUI.enabled = prevEnabled;
-                if (GUI.Button(new Rect(28f, 310f, 516f, 28f),
+                if (GUI.Button(new Rect(28f, 192f, 516f, 28f),
                     _force1xDensity
-                        ? "[T] 当前：强制 1× 极清密度模式（4K/8K 也按原尺寸渲染，清晰度立即提升 2~4 倍）"
-                        : "[T] 当前：各版本默认尺寸（按 T 将 4K/8K 也切到 1× 极清密度对比）"))
+                        ? "[T] 当前：强制 1× 极清密度模式（按 T 恢复各档默认世界尺寸）"
+                        : "[T] 当前：默认世界尺寸（按 T 强制 1× 极清密度对比）"))
                     ToggleForce1xDensity();
 
-                if (GUI.Button(new Rect(28f, 342f, 516f, 28f),
+                if (GUI.Button(new Rect(28f, 224f, 516f, 28f),
                     _enableHdClarity
                         ? "[H] 极清微锐化 + 世界坐标纸石微纹：已开启（0.5MB 显存，按 H 实时开关对比）"
                         : "[H] 极清微锐化 + 世界坐标纸石微纹：已关闭（按 H 开启对比清晰度提升）"))
                     ToggleHdClarity();
 
-                float statusY = 376f;
+                float statusY = 258f;
                 if (_currentMap.HasPlan2_32K)
                 {
-                    if (GUI.Button(new Rect(28f, 374f, 516f, 28f),
+                    if (GUI.Button(new Rect(28f, 256f, 516f, 28f),
                         _prefer32K
                             ? "[K] 归元城专属：当前 真32K 2×双倍主城（按 K 实时切回 16K 1×原尺寸对比）"
                             : "[K] 归元城专属：当前 16K 1×原尺寸（按 K 切回 真32K 2×双倍主城）"))
                         TogglePrefer32K();
-                    statusY = 408f;
+                    statusY = 290f;
                 }
 
                 float zoom = _worldCamera != null ? _worldCamera.orthographicSize : 0f;
@@ -1386,29 +1170,11 @@ namespace MmorpgClient.World.CurrentMaps
                     detail = $"【原版】{_currentMap.Name} | 1×尺寸 | 视距 {zoom:F1}m";
                     folderHint = "资源目录：Resources/" + _currentMap.OriginalLayoutPath;
                 }
-                else if (IsPlan2_16KMode(_activeMode))
+                else
                 {
                     float ppm = effW > 0.1f ? _plan2_16kPlateSize.x / effW : 0f;
                     detail = $"{_plan2_16kDisplayLabel} | {_plan2_16kPlateSize.x}×{_plan2_16kPlateSize.y} ({ppm:F1} px/m · 流式 {_plan2_16kActiveTiles}/{_plan2_16kTiles.Count}片 · {_plan2_16kSpawnedProps}物件) | 视距 {zoom:F1}m";
                     folderHint = "客户端目录：Resources/" + (Use32KActive(_currentMap) ? _currentMap.Plan2_32KPrefix : _currentMap.Plan2_16KPrefix);
-                }
-                else if (IsPlan2_8KMode(_activeMode))
-                {
-                    float ppm = effW > 0.1f ? _plan2_8kPlateSize.x / effW : 0f;
-                    detail = $"{_plan2_8kDisplayLabel} | {_plan2_8kPlateSize.x}×{_plan2_8kPlateSize.y} · {_activeWorldScale:0.#}× ({ppm:F1} px/m · {_plan2_8kSpawnedProps}物件) | 视距 {zoom:F1}m";
-                    folderHint = "客户端目录：Resources/" + _currentMap.Plan2_8KPrefix;
-                }
-                else if (IsPlan2_4KMode(_activeMode))
-                {
-                    float ppm = effW > 0.1f ? _plan2_4kPlateSize.x / effW : 0f;
-                    detail = $"{_plan2_4kDisplayLabel} | {_plan2_4kPlateSize.x}×{_plan2_4kPlateSize.y} · {_activeWorldScale:0.#}× ({ppm:F1} px/m · {_plan2_4kSpawnedProps}物件) | 视距 {zoom:F1}m";
-                    folderHint = "客户端目录：Resources/" + _currentMap.Plan2_4KPrefix;
-                }
-                else
-                {
-                    float ppm = effW > 0.1f ? _plan2PlateSize.x / effW : 0f;
-                    detail = $"{_plan2DisplayLabel} | {_plan2PlateSize.x}×{_plan2PlateSize.y} · 1× ({ppm:F1} px/m · {_plan2SpawnedProps}物件) | 视距 {zoom:F1}m";
-                    folderHint = "客户端目录：Resources/" + _currentMap.Plan2Prefix;
                 }
 
                 string status = string.IsNullOrEmpty(_errorMessage)
@@ -1432,17 +1198,8 @@ namespace MmorpgClient.World.CurrentMaps
             _mapContainer = null;
             _groundCollider = null;
             _originalRoot = null;
-            _plan2Root = null;
-            _plan2_4kRoot = null;
-            _plan2_8kRoot = null;
             _plan2_16kRoot = null;
             _activeWorldScale = 1f;
-            _plan2SpringObjects.Clear();
-            _plan2MidAutumnObjects.Clear();
-            _plan2_4kSpringObjects.Clear();
-            _plan2_4kMidAutumnObjects.Clear();
-            _plan2_8kSpringObjects.Clear();
-            _plan2_8kMidAutumnObjects.Clear();
             _plan2_16kSpringObjects.Clear();
             _plan2_16kMidAutumnObjects.Clear();
             foreach (var sp in _ownedSprites) DestroyOwned(sp);
