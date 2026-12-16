@@ -24,28 +24,6 @@
       ]
     },
     {
-      "key": "waterwheel-courtyard",
-      "sceneId": 20000,
-      "name": "水车庭院",
-      "revision": "waterwheel-hd8-20261128",
-      "clientOnly": false,
-      "defaultAppearance": "spring",
-      "appearances": [
-        {
-          "id": "spring",
-          "resourceRoot": "World/QdaoMaps20261102/waterwheel-courtyard/waterwheel-hd8-20261128/spring/3b20918c9ddf8815d250e88ed6a9bc8478ab72921aac03e3df4bb156e6d6aa98/",
-          "layoutSha256": "3b20918c9ddf8815d250e88ed6a9bc8478ab72921aac03e3df4bb156e6d6aa98",
-          "artStatus": "formal_art_delivery"
-        },
-        {
-          "id": "mid-autumn",
-          "resourceRoot": "World/QdaoMaps20261102/waterwheel-courtyard/waterwheel-hd8-20261128/mid-autumn/739ae1458cfbead8c1f5ff1eba3c39b026b19f80d561f53927ac96703ddea312/",
-          "layoutSha256": "739ae1458cfbead8c1f5ff1eba3c39b026b19f80d561f53927ac96703ddea312",
-          "artStatus": "formal_art_delivery"
-        }
-      ]
-    },
-    {
       "key": "canglan-harbor",
       "sceneId": 6,
       "name": "沧澜港",
@@ -195,22 +173,6 @@
           "id": "mid-autumn",
           "resourceRoot": "World/QdaoMaps20261102/map23007/pc23007-hd4x-v003-495-492/mid-autumn/88ad8352d1686f3acf9439c35434547b86c75a166453d46e434fbd981907bbc6/",
           "layoutSha256": "88ad8352d1686f3acf9439c35434547b86c75a166453d46e434fbd981907bbc6",
-          "artStatus": "formal_art_delivery"
-        }
-      ]
-    },
-    {
-      "key": "map50001",
-      "sceneId": 50001,
-      "name": "地图 50001",
-      "revision": "pc50001-spring-hd4x-20261204-v004",
-      "clientOnly": false,
-      "defaultAppearance": "spring",
-      "appearances": [
-        {
-          "id": "spring",
-          "resourceRoot": "World/QdaoMaps20261102/map50001/pc50001-spring-hd4x-20261204-v004/spring/438fea899df23b3079dd9d54a11eead75c22127cd824ccba54fffacb22915189/",
-          "layoutSha256": "438fea899df23b3079dd9d54a11eead75c22127cd824ccba54fffacb22915189",
           "artStatus": "formal_art_delivery"
         }
       ]

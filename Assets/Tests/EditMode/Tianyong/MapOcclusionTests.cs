@@ -412,7 +412,6 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
                 "yunyin-estate",
                 "map40140",
                 "map23007",
-                "waterwheel-courtyard",
                 "map14-courtyard"
             };
 

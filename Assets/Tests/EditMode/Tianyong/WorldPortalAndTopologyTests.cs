@@ -35,7 +35,7 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
             Assert.That(graph.Regions.Count, Is.EqualTo(6), "新世界地图应包含全部 6 大地理模块");
 
             var catalogIds = CurrentMapCatalog.All.Select(m => m.SceneConfigId).ToArray();
-            Assert.That(catalogIds.Length, Is.EqualTo(14));
+            Assert.That(catalogIds.Length, Is.EqualTo(12));
 
             // 7 大地理模块应无遗漏、无重复地覆盖全部已接入地图
             var covered = new HashSet<uint>();
@@ -119,7 +119,7 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
             Assert.That(fast.HopCount, Is.EqualTo(2));
             Assert.That(fast.Steps[0].ToSceneId, Is.EqualTo(3u), "Dijkstra 应避开 600m 长步行中转图而选择总耗时更短路线");
 
-            // 真实 14 图跨图规划：归元城(1) -> 云纹太极崖(8000) 与 山顶雪区(18000)
+            // 真实 12 图跨图规划：归元城(1) -> 云纹太极崖(8000) 与 山顶雪区(18000)
             var realGraph = WorldPortalCatalog.Graph;
             var toPeak = CrossMapRoutePlanner.PlanMinHops(realGraph, 1u, 8000u);
             Assert.That(toPeak.Reachable, Is.True);
@@ -244,7 +244,7 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
                         seenSubMaps.Add(sid);
                     }
                 }
-                Assert.That(seenSubMaps.Count, Is.EqualTo(14), "6 个模块点击展开应覆盖全部 14 张小地图");
+                Assert.That(seenSubMaps.Count, Is.EqualTo(12), "6 个模块点击展开应覆盖全部 12 张小地图");
 
                 // 点击模块内小地图直接进入目标图
                 uint directScene = 0u;

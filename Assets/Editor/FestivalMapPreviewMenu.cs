@@ -6,7 +6,6 @@ namespace MmorpgClient.Editor.CurrentMaps
     /// <summary>Open the saved offline scene without changing or starting the live game.</summary>
     public static class FestivalMapPreviewMenu
     {
-        public const string WaterwheelCourtyardScenePath = "Assets/Scenes/World/WaterwheelCourtyard.unity";
         public const string SummitSnowScenePath = "Assets/Scenes/World/SummitSnow.unity";
         public const string Map08000ScenePath = "Assets/Scenes/World/Map08000.unity";
         public const string Map08100ScenePath = "Assets/Scenes/World/Map08100.unity";
@@ -50,13 +49,9 @@ namespace MmorpgClient.Editor.CurrentMaps
         public const string Map24000ScenePath = "Assets/Scenes/World/Map24000.unity";
         public const string Map40140ScenePath = "Assets/Scenes/World/Map40140.unity";
         public const string Map41081ScenePath = "Assets/Scenes/World/Map41081.unity";
-        public const string Map50001ScenePath = "Assets/Scenes/World/Map50001.unity";
         public const string Map60000ScenePath = "Assets/Scenes/World/Map60000.unity";
         public const string YuexiBayScenePath = "Assets/Scenes/World/YuexiBayPreview.unity";
         public const string YuexiBayPlayableScenePath = "Assets/Scenes/World/YuexiBay.unity";
-
-        [MenuItem("MMORPG/Maps/水车庭院双节走图")]
-        public static void OpenWaterwheelCourtyard() => OpenScene(WaterwheelCourtyardScenePath);
 
         [MenuItem("MMORPG/Maps/山顶雪区双节走图")]
         public static void OpenSummitSnow() => OpenScene(SummitSnowScenePath);
@@ -187,9 +182,6 @@ namespace MmorpgClient.Editor.CurrentMaps
         [MenuItem("MMORPG/Maps/地图 41081 双节走图")]
         public static void OpenMap41081() => OpenScene(Map41081ScenePath);
 
-        [MenuItem("MMORPG/Maps/地图 50001 春节走图")]
-        public static void OpenMap50001() => OpenScene(Map50001ScenePath);
-
         [MenuItem("MMORPG/Maps/地图 60000 双节走图")]
         public static void OpenMap60000() => OpenScene(Map60000ScenePath);
 
@@ -205,7 +197,6 @@ namespace MmorpgClient.Editor.CurrentMaps
             EditorSceneManager.OpenScene(scene, OpenSceneMode.Single);
         }
 
-        [MenuItem("MMORPG/Maps/水车庭院双节走图", true)]
         [MenuItem("MMORPG/Maps/山顶雪区双节走图", true)]
         [MenuItem("MMORPG/Maps/地图 08000 双节走图", true)]
         [MenuItem("MMORPG/Maps/地图 08100 双节走图", true)]
@@ -246,7 +237,6 @@ namespace MmorpgClient.Editor.CurrentMaps
         [MenuItem("MMORPG/Maps/地图 24000 双节走图", true)]
         [MenuItem("MMORPG/Maps/地图 40140 双节走图", true)]
         [MenuItem("MMORPG/Maps/地图 41081 双节走图", true)]
-        [MenuItem("MMORPG/Maps/地图 50001 春节走图", true)]
         [MenuItem("MMORPG/Maps/地图 60000 双节走图", true)]
         [MenuItem("MMORPG/Maps/月汐湾双节离线预览", true)]
         [MenuItem("MMORPG/Maps/月汐湾双节走图", true)]
