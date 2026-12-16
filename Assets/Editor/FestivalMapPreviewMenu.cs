@@ -25,7 +25,6 @@ namespace MmorpgClient.Editor.CurrentMaps
         public const string PalaceGalleryScenePath = "Assets/Scenes/World/PalaceGallery.unity";
         public const string BeihaiBeachScenePath = "Assets/Scenes/World/BeihaiBeach.unity";
         public const string WumingTownScenePath = "Assets/Scenes/World/WumingTown.unity";
-        public const string TaoliuForestScenePath = "Assets/Scenes/World/TaoliuForest.unity";
         public const string GuiyuanCityScenePath = "Assets/Scenes/World/GuiyuanCity.unity";
         public const string TaixuanTempleScenePath = "Assets/Scenes/World/TaixuanTemple.unity";
         public const string WulongCavernScenePath = "Assets/Scenes/World/WulongCavern.unity";
@@ -112,9 +111,6 @@ namespace MmorpgClient.Editor.CurrentMaps
 
         [MenuItem("MMORPG/Maps/无名小镇双节走图")]
         public static void OpenWumingTown() => OpenScene(WumingTownScenePath);
-
-        [MenuItem("MMORPG/Maps/桃柳林双节走图")]
-        public static void OpenTaoliuForest() => OpenScene(TaoliuForestScenePath);
 
         [MenuItem("MMORPG/Maps/归元城双节走图")]
         public static void OpenGuiyuanCity() => OpenScene(GuiyuanCityScenePath);
@@ -228,7 +224,6 @@ namespace MmorpgClient.Editor.CurrentMaps
         [MenuItem("MMORPG/Maps/宫观阶台双节走图", true)]
         [MenuItem("MMORPG/Maps/北海沙滩双节走图", true)]
         [MenuItem("MMORPG/Maps/无名小镇双节走图", true)]
-        [MenuItem("MMORPG/Maps/桃柳林双节走图", true)]
         [MenuItem("MMORPG/Maps/归元城双节走图", true)]
         [MenuItem("MMORPG/Maps/太玄道观双节走图", true)]
         [MenuItem("MMORPG/Maps/五龙窟双节走图", true)]

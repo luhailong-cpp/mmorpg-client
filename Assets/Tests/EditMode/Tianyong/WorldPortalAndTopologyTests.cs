@@ -35,7 +35,7 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
             Assert.That(graph.Regions.Count, Is.EqualTo(7), "新世界地图应包含全部 7 大地理模块");
 
             var catalogIds = CurrentMapCatalog.All.Select(m => m.SceneConfigId).ToArray();
-            Assert.That(catalogIds.Length, Is.EqualTo(20));
+            Assert.That(catalogIds.Length, Is.EqualTo(19));
 
             // 7 大地理模块应无遗漏、无重复地覆盖全部已接入地图
             var covered = new HashSet<uint>();
@@ -244,7 +244,7 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
                         seenSubMaps.Add(sid);
                     }
                 }
-                Assert.That(seenSubMaps.Count, Is.EqualTo(20), "7 个模块点击展开应覆盖全部 20 张小地图");
+                Assert.That(seenSubMaps.Count, Is.EqualTo(19), "7 个模块点击展开应覆盖全部 19 张小地图");
 
                 // 点击模块内小地图直接进入目标图
                 uint directScene = 0u;

@@ -1,1 +1,1 @@
-# All 28 excluded maps have been permanently deleted across Client, Server, and Image repos.
+# All 29 excluded maps (including taoliu-forest) have been permanently deleted across Client, Server, and Image repos.

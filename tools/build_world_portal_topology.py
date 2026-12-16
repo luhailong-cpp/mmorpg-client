@@ -59,12 +59,12 @@ REGIONS = [
     },
     {
         "id": "woods",
-        "name": "桃柳林野",
+        "name": "翠谷林野",
         "subtitle": "翠谷花原 · 清溪石桥",
         "mapX": 2120,
         "mapY": 645,
         "badgeColorHex": "#4B7A3B",
-        "sceneIds": [25, 3000, 7000],
+        "sceneIds": [3000, 7000],
     },
     {
         "id": "west_peaks",
@@ -101,7 +101,6 @@ FRIENDLY_NAMES: Dict[int, str] = {
     3: "月汐湾",
     6: "沧澜港",
     15: "云隐仙府",
-    25: "桃柳林",
     30: "古庙庭院",
     34: "瀑布镇",
     1007: "溪桥梯田",
@@ -119,7 +118,7 @@ FRIENDLY_NAMES: Dict[int, str] = {
     50001: "云海莲台",
 }
 
-# Bidirectional world connections across all 20 kept maps: (sceneA, dirA_to_B, sceneB, dirB_to_A, portalKind)
+# Bidirectional world connections across all 19 kept maps: (sceneA, dirA_to_B, sceneB, dirB_to_A, portalKind)
 # portalKind: 1=road/gate, 2=ferry/harbor, 3=cavern/tomb, 4=cloud/immortal
 CONNECTIONS: List[Tuple[int, str, int, str, int]] = [
     # Region 1: Central Heartland
@@ -127,7 +126,7 @@ CONNECTIONS: List[Tuple[int, str, int, str, int]] = [
     (1, "East", 6, "West", 1),
     (1, "South", 34, "North", 1),
     (1, "North", 18000, "South", 4),
-    (1, "Northeast", 25, "West", 1),
+    (1, "Northeast", 3000, "North", 1),
     # Region 2: East Sea Isles & Harbors
     (6, "North", 3, "South", 2),
     (6, "East", 23007, "West", 2),
@@ -139,8 +138,7 @@ CONNECTIONS: List[Tuple[int, str, int, str, int]] = [
     (20000, "East", 1007, "South", 1),
     (40140, "South", 20000, "West", 1),
     # Region 4: Verdant Woods & Valleys
-    (25, "East", 6, "South", 1),
-    (25, "South", 3000, "North", 1),
+    (6, "South", 3000, "East", 1),
     (3000, "South", 7000, "North", 1),
     (7000, "West", 1007, "East", 1),
     # Region 5: Western Immortal Peaks & Temples

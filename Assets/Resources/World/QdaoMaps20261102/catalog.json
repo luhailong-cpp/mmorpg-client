@@ -200,28 +200,6 @@
       ]
     },
     {
-      "key": "taoliu-forest",
-      "sceneId": 25,
-      "name": "桃柳林",
-      "revision": "taoliu-forest-hd4x-20261202",
-      "clientOnly": false,
-      "defaultAppearance": "spring",
-      "appearances": [
-        {
-          "id": "spring",
-          "resourceRoot": "World/QdaoMaps20261102/taoliu-forest/taoliu-forest-hd4x-20261202/spring/5cb281fbac3553af7f360a0bce6afd1b8b147f56308535cb2a6e2195c9b6d24d/",
-          "layoutSha256": "5cb281fbac3553af7f360a0bce6afd1b8b147f56308535cb2a6e2195c9b6d24d",
-          "artStatus": "formal_art_delivery"
-        },
-        {
-          "id": "mid-autumn",
-          "resourceRoot": "World/QdaoMaps20261102/taoliu-forest/taoliu-forest-hd4x-20261202/mid-autumn/d3a3b06e087ac3b25a0cf6634bab9a2aab943b1f0ced2f3491d58a33d4c2ce61/",
-          "layoutSha256": "d3a3b06e087ac3b25a0cf6634bab9a2aab943b1f0ced2f3491d58a33d4c2ce61",
-          "artStatus": "formal_art_delivery"
-        }
-      ]
-    },
-    {
       "key": "map01007",
       "sceneId": 1007,
       "name": "地图 01007",
