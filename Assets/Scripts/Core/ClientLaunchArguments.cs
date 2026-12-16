@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using MmorpgClient.Localization;
 
 namespace MmorpgClient.Core
 {
@@ -13,7 +14,7 @@ namespace MmorpgClient.Core
         public static string PassportRedirectUriOverride => GetValue(Environment.GetCommandLineArgs(), "-passport-redirect-uri");
         public static string LanguageOverride => ParseLanguageOverride(Environment.GetCommandLineArgs());
 
-        public static string ParseLanguageOverride(IReadOnlyList<string> args) => GetValue(args, "-lang");
+        public static string ParseLanguageOverride(IReadOnlyList<string> args) => ClientLocalizationBootstrap.ParseLanguageOverride(args);
 
         internal static bool HasFlag(IReadOnlyList<string> args, string flag)
         {

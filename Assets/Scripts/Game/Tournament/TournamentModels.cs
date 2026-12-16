@@ -242,14 +242,7 @@ namespace MmorpgClient.Game.Tournament
             return count;
         }
 
-        public static string HighlightTagDisplayName(TournamentHighlightTag tag) => tag switch
-        {
-            TournamentHighlightTag.Final => UiText.Get(UiTextIds.GAME_TOURNAMENT_0173),
-            TournamentHighlightTag.Bo3Thriller => UiText.Get(UiTextIds.GAME_TOURNAMENT_0174),
-            TournamentHighlightTag.ThirdPlace => UiText.Get(UiTextIds.GAME_TOURNAMENT_0175),
-            TournamentHighlightTag.HighMvp => UiText.Get(UiTextIds.GAME_TOURNAMENT_0176),
-            _ => UiText.Get(UiTextIds.GAME_TOURNAMENT_0177),
-        };
+        public static string HighlightTagDisplayName(TournamentHighlightTag tag) => Match.TournamentHighlightEntry.FormatTagLabel(tag);
 
         public static string FormatMvpMetrics(TournamentMatchView match)
         {

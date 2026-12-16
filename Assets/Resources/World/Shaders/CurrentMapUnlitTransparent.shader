@@ -13,6 +13,10 @@ Shader "World/CurrentMapUnlitTransparent"
         _GroundContrast ("Ground Contrast", Range(0, 2)) = 1
         _GroundBrightness ("Ground Brightness", Range(0, 2)) = 1
         _GroundTint ("Ground Tint", Color) = (1, 1, 1, 1)
+        _DetailTex ("Micro Detail", 2D) = "gray" {}
+        _DetailStrength ("Detail Strength", Range(0, 0.5)) = 0
+        _DetailWorldScale ("Detail World Scale", Float) = 0.22
+        _SharpenStrength ("Micro Sharpen", Range(0, 1)) = 0
     }
 
     SubShader
@@ -51,10 +55,13 @@ Shader "World/CurrentMapUnlitTransparent"
             {
                 float4 positionHCS : SV_POSITION;
                 float2 uv          : TEXCOORD0;
+                float2 worldXZ     : TEXCOORD1;
             };
 
             TEXTURE2D(_MainTex);
             SAMPLER(sampler_MainTex);
+            TEXTURE2D(_DetailTex);
+            SAMPLER(sampler_DetailTex);
 
             CBUFFER_START(UnityPerMaterial)
                 float4 _MainTex_ST;
@@ -64,13 +71,18 @@ Shader "World/CurrentMapUnlitTransparent"
                 half   _GroundContrast;
                 half   _GroundBrightness;
                 half4  _GroundTint;
+                half   _DetailStrength;
+                float  _DetailWorldScale;
+                half   _SharpenStrength;
             CBUFFER_END
 
             Varyings vert(Attributes IN)
             {
                 Varyings OUT;
-                OUT.positionHCS = TransformObjectToHClip(IN.positionOS.xyz);
+                float3 posWS = TransformObjectToWorld(IN.positionOS.xyz);
+                OUT.positionHCS = TransformWorldToHClip(posWS);
                 OUT.uv = TRANSFORM_TEX(IN.uv, _MainTex);
+                OUT.worldXZ = posWS.xz;
                 return OUT;
             }
 
@@ -85,17 +97,33 @@ Shader "World/CurrentMapUnlitTransparent"
                 float2 texelFootprint = footprint * _MainTex_TexelSize.zw;
                 float maxFootprint = max(texelFootprint.x, texelFootprint.y);
 
-                if (maxFootprint <= 1.25)
-                {
-                    return SAMPLE_TEXTURE2D_LOD(_MainTex, sampler_MainTex, uv, 0);
-                }
-
                 float2 stMin = min(_MainTex_ST.zw, _MainTex_ST.zw + _MainTex_ST.xy);
                 float2 stMax = max(_MainTex_ST.zw, _MainTex_ST.zw + _MainTex_ST.xy);
                 float2 halfTexel = 0.5 * _MainTex_TexelSize.xy;
                 float2 uvMin = max(stMin, halfTexel);
                 float2 uvMax = min(stMax, 1.0 - halfTexel);
                 uvMin = min(uvMin, uvMax);
+
+                if (maxFootprint <= 1.25)
+                {
+                    half4 c = SAMPLE_TEXTURE2D_LOD(_MainTex, sampler_MainTex, uv, 0);
+                    // 仅在近距且显式开启时执行防振铃 5-tap 对比自适应微锐化，边界严格锁在单块内防接缝渗色。
+                    if (_SharpenStrength > 0.001h && c.a > 0.5h)
+                    {
+                        float2 tx = float2(_MainTex_TexelSize.x, 0.0);
+                        float2 ty = float2(0.0, _MainTex_TexelSize.y);
+                        half3 n = SAMPLE_TEXTURE2D_LOD(_MainTex, sampler_MainTex, clamp(uv + ty, uvMin, uvMax), 0).rgb;
+                        half3 s = SAMPLE_TEXTURE2D_LOD(_MainTex, sampler_MainTex, clamp(uv - ty, uvMin, uvMax), 0).rgb;
+                        half3 e = SAMPLE_TEXTURE2D_LOD(_MainTex, sampler_MainTex, clamp(uv + tx, uvMin, uvMax), 0).rgb;
+                        half3 w = SAMPLE_TEXTURE2D_LOD(_MainTex, sampler_MainTex, clamp(uv - tx, uvMin, uvMax), 0).rgb;
+                        half3 mn = min(c.rgb, min(min(n, s), min(e, w)));
+                        half3 mx = max(c.rgb, max(max(n, s), max(e, w)));
+                        half3 avg = (n + s + e + w) * 0.25h;
+                        half3 sharp = c.rgb + (c.rgb - avg) * (_SharpenStrength * 1.35h);
+                        c.rgb = saturate(clamp(sharp, mn - 0.035h, mx + 0.035h));
+                    }
+                    return c;
+                }
 
                 half3 rgbSum = 0.0h;
                 half alphaSum = 0.0h;
@@ -169,6 +197,13 @@ Shader "World/CurrentMapUnlitTransparent"
             {
                 half4 tex = SampleCurrentMapTransparent(IN.uv);
                 half3 rgb = ApplyGroundGrading(tex.rgb * _Color.rgb);
+                // 世界坐标连续平铺 512×512 手绘纸石微纹，跨 2048 瓦片零接缝，远距由 MipMap 自动柔化。
+                if (_DetailStrength > 0.001h && tex.a > 0.5h)
+                {
+                    half3 det = SAMPLE_TEXTURE2D(_DetailTex, sampler_DetailTex, IN.worldXZ * _DetailWorldScale).rgb;
+                    half lumaDelta = (dot(det, half3(0.299h, 0.587h, 0.114h)) - 0.5h) * 2.0h;
+                    rgb = saturate(rgb * (1.0h + lumaDelta * _DetailStrength));
+                }
                 return half4(rgb, tex.a * _Color.a);
             }
             ENDHLSL

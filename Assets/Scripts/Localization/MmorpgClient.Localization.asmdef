@@ -1,0 +1,20 @@
+{
+  "name": "MmorpgClient.Localization",
+  "rootNamespace": "MmorpgClient.Localization",
+  "references": [
+    "MmorpgClient.Table",
+    "UnityEngine.UI",
+    "Unity.TextMeshPro"
+  ],
+  "includePlatforms": [],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": true,
+  "precompiledReferences": [
+    "Google.Protobuf.dll"
+  ],
+  "autoReferenced": true,
+  "defineConstraints": [],
+  "versionDefines": [],
+  "noEngineReferences": false
+}

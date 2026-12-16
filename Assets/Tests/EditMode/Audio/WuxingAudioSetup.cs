@@ -117,11 +117,12 @@ namespace MmorpgClient.Tests.EditMode.Audio
                 if (importer == null) continue;
 
                 bool isBgm = path.IndexOf("/BGM/", StringComparison.OrdinalIgnoreCase) >= 0;
+                bool targetForceToMono = !isBgm; // 2D 立体声场景/战斗音乐保留声场；短促 SFX/UI 单声道省内存
                 bool changed = false;
 
-                if (!importer.forceToMono)
+                if (importer.forceToMono != targetForceToMono)
                 {
-                    importer.forceToMono = true;
+                    importer.forceToMono = targetForceToMono;
                     changed = true;
                 }
                 if (importer.loadInBackground != isBgm)
@@ -133,7 +134,7 @@ namespace MmorpgClient.Tests.EditMode.Audio
                 var settings = importer.defaultSampleSettings;
                 var targetLoad = isBgm ? AudioClipLoadType.CompressedInMemory : AudioClipLoadType.DecompressOnLoad;
                 var targetComp = AudioCompressionFormat.Vorbis;
-                float targetQuality = isBgm ? 0.60f : 0.72f;
+                float targetQuality = isBgm ? 0.58f : 0.72f;
 
                 if (settings.loadType != targetLoad ||
                     settings.compressionFormat != targetComp ||

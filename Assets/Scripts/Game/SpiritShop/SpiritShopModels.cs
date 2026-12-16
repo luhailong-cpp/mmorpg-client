@@ -432,32 +432,7 @@ namespace MmorpgClient.Game.SpiritShop
             || tipId == (uint)spirit_shop_error.KSpiritShopLevelNotMet
             || tipId == (uint)spirit_shop_error.KSpiritShopInvalidChoice;
 
-        public static string ResolveItemName(uint itemConfigId)
-        {
-            var row = itemConfigId != 0 ? ItemTableManager.Instance.FindById(itemConfigId) : null;
-            if (row != null && !string.IsNullOrWhiteSpace(row.Name)) return row.Name;
-            return itemConfigId switch
-            {
-                ItemCraftMaterial => UiText.Get(UiTextIds.GAME_SPIRITSHOP_0035),
-                ItemRefineStone => UiText.Get(UiTextIds.GAME_SPIRITSHOP_0036),
-                ItemRenameCard => UiText.Get(UiTextIds.GAME_SPIRITSHOP_0037),
-                ItemAppearanceCard => UiText.Get(UiTextIds.GAME_SPIRITSHOP_0038),
-                ItemStarGuaranteeCharm => UiText.Get(UiTextIds.GAME_SPIRITSHOP_0039),
-                ItemCelestialInk => UiText.Get(UiTextIds.GAME_SPIRITSHOP_0040),
-                ItemUnsealTalisman => UiText.Get(UiTextIds.GAME_SPIRITSHOP_0041),
-                ItemInheritTalisman => UiText.Get(UiTextIds.GAME_SPIRITSHOP_0042),
-                ItemPetMorphCard => UiText.Get(UiTextIds.GAME_SPIRITSHOP_0043),
-                ItemSkillVfxCard => UiText.Get(UiTextIds.GAME_SPIRITSHOP_0044),
-                ItemShowcaseVoucher => UiText.Get(UiTextIds.GAME_SPIRITSHOP_0045),
-                ItemCityLantern => UiText.Get(UiTextIds.GAME_SPIRITSHOP_0046),
-                ItemCityFirework => UiText.Get(UiTextIds.GAME_SPIRITSHOP_0047),
-                ItemCityTeaTable => UiText.Get(UiTextIds.GAME_SPIRITSHOP_0048),
-                ItemSpringFirecracker => UiText.Get(UiTextIds.GAME_CELEBRATION_0001),
-                ItemLionDance => UiText.Get(UiTextIds.GAME_CELEBRATION_0002),
-                ItemGrandFireworks => UiText.Get(UiTextIds.GAME_CELEBRATION_0003),
-                _ => UiText.Format(UiTextIds.GAME_JUBAOZHAI_0031,itemConfigId),
-            };
-        }
+        public static string ResolveItemName(uint itemConfigId) => Trade.TradeMarketView.ResolveItemName(itemConfigId);
 
         public static string FormatSingleItem(global::SpiritShopItemEntry item, uint count = 1)
         {

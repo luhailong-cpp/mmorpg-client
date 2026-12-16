@@ -1,7 +1,7 @@
 using System;
 using System.Collections;
+using System.Collections.Generic;
 using System.IO;
-using MmorpgClient.Core;
 using UnityEngine;
 using UnityEngine.Networking;
 
@@ -19,6 +19,8 @@ namespace MmorpgClient.Localization
     public static class ClientLocalizationBootstrap
     {
         public const string StreamingLocalizationFolder = "Localization";
+        public const string UiLanguagePrefsKey = "mmorpg.ui.language";
+        private const string LanguageArgKey = "-lang";
 
         private static bool _bootstrapped;
         private static bool _switching;
@@ -32,19 +34,51 @@ namespace MmorpgClient.Localization
         public static string DefaultStreamingLocalizationDir
             => Path.Combine(Application.streamingAssetsPath, StreamingLocalizationFolder);
 
+        /// <summary>玩家选择的界面语种代码（持久化于 PlayerPrefs，与 <c>ClientSettings.UiLanguage</c> 共用同一键）。</summary>
+        public static string SavedUiLanguage
+        {
+            get => UiLanguageCatalog.NormalizeOrDefault(PlayerPrefs.GetString(UiLanguagePrefsKey, UiLanguageCatalog.DefaultLanguage));
+            set
+            {
+                PlayerPrefs.SetString(UiLanguagePrefsKey, UiLanguageCatalog.NormalizeOrDefault(value));
+                PlayerPrefs.Save();
+            }
+        }
+
+        /// <summary>解析命令行 <c>-lang</c> 参数，不写入已保存设置。</summary>
+        public static string ParseLanguageOverride(IReadOnlyList<string> args)
+        {
+            if (args == null) return null;
+            for (int i = 1; i < args.Count; i++)
+            {
+                var arg = args[i];
+                if (string.Equals(arg, LanguageArgKey, StringComparison.OrdinalIgnoreCase))
+                {
+                    if (i + 1 < args.Count && !string.IsNullOrWhiteSpace(args[i + 1]) && !args[i + 1].StartsWith("-"))
+                        return args[i + 1];
+                }
+                else if (arg != null && arg.StartsWith(LanguageArgKey + "=", StringComparison.OrdinalIgnoreCase))
+                {
+                    var value = arg.Substring(LanguageArgKey.Length + 1);
+                    if (!string.IsNullOrWhiteSpace(value)) return value;
+                }
+            }
+            return null;
+        }
+
         /// <summary>
-        /// 解析本次启动首选语种：编辑器/开发包命令行 <c>-lang</c> 优先，其次持久化设置 <see cref="ClientSettings.UiLanguage"/>，最后默认语种。
+        /// 解析本次启动首选语种：编辑器/开发包命令行 <c>-lang</c> 优先，其次持久化设置 <see cref="SavedUiLanguage"/>，最后默认语种。
         /// </summary>
         public static string ResolvePreferredLanguage()
         {
 #if UNITY_EDITOR || DEVELOPMENT_BUILD
-            string cliOverride = ClientLaunchArguments.LanguageOverride;
+            string cliOverride = ParseLanguageOverride(Environment.GetCommandLineArgs());
             if (!string.IsNullOrWhiteSpace(cliOverride) && UiLanguageCatalog.IsSupported(cliOverride))
             {
                 return UiLanguageCatalog.NormalizeOrDefault(cliOverride);
             }
 #endif
-            return ClientSettings.UiLanguage;
+            return SavedUiLanguage;
         }
 
         /// <summary>
@@ -99,7 +133,7 @@ namespace MmorpgClient.Localization
             {
                 if (persistPreference)
                 {
-                    ClientSettings.UiLanguage = targetLang;
+                    SavedUiLanguage = targetLang;
                 }
                 onCompleted?.Invoke(true);
                 return;
@@ -183,7 +217,7 @@ namespace MmorpgClient.Localization
                 UiText.LoadPackBytes(bytes, asFallback: false);
                 if (persistPreference)
                 {
-                    ClientSettings.UiLanguage = UiText.CurrentLanguage;
+                    SavedUiLanguage = UiText.CurrentLanguage;
                 }
                 LastError = null;
                 Debug.Log($"[ClientLocalizationBootstrap] Loaded localization pack '{UiText.CurrentLanguage}' ({bytes.Length} bytes) from {filePath}");
@@ -305,7 +339,7 @@ namespace MmorpgClient.Localization
                     UiText.LoadPackBytes(bytes, asFallback: false);
                     if (persistPreference)
                     {
-                        ClientSettings.UiLanguage = UiText.CurrentLanguage;
+                        SavedUiLanguage = UiText.CurrentLanguage;
                     }
                     LastError = null;
                     succeeded = true;

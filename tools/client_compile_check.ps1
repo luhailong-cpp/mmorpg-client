@@ -117,10 +117,20 @@ $refArgs = foreach ($ref in $refs) {
 if ($remapped -gt 0) { "remapped $remapped Unity references to $UnityRoot (csproj still points at an uninstalled editor; regenerate project files in Unity to silence this)" }
 if ($missing.Count -gt 0) { "skipped missing references ($($missing.Count)): " + (($missing | Select-Object -First 6) -join '; ') + $(if ($missing.Count -gt 6) { " ..." } else { "" }) }
 
-# ── 源文件 ────────────────────────────────────────
-$srcs = Get-ChildItem Assets\Scripts -Recurse -Filter *.cs | ForEach-Object {
-    '"' + $_.FullName.Substring($ProjectPath.Length).TrimStart('\', '/').Replace('\', '/') + '"'
-}
+# ── 源文件（按 Unity .asmdef 分层 DAG 顺序编译，拦截反向依赖） ────────────────
+$allScriptFiles = @(Get-ChildItem Assets\Scripts -Recurse -Filter *.cs | ForEach-Object {
+    $_.FullName.Substring($ProjectPath.Length).TrimStart('\', '/').Replace('\', '/')
+})
+$tableSrcs = @($allScriptFiles | Where-Object { $_ -like 'Assets/Scripts/Table/*' })
+$locSrcs   = @($allScriptFiles | Where-Object { $_ -like 'Assets/Scripts/Localization/*' })
+$protoSrcs = @($allScriptFiles | Where-Object { $_ -like 'Assets/Scripts/Proto/*' })
+$mainSrcs  = @($allScriptFiles | Where-Object {
+    $_ -notlike 'Assets/Scripts/Table/*' -and
+    $_ -notlike 'Assets/Scripts/Localization/*' -and
+    $_ -notlike 'Assets/Scripts/Proto/*'
+})
+$nonEngineRefArgs = @($refArgs | Where-Object { $_ -notmatch 'UnityEngine|UnityEditor|Unity\.TextMeshPro' })
+
 $runName = "run-$PID-" + [Guid]::NewGuid().ToString('N')
 $tmp = [IO.Path]::GetFullPath((Join-Path $artifactRoot $runName))
 $rspPoll = Join-Path $tmp 'poll.rsp'
@@ -133,19 +143,41 @@ try {
     # No -Force: even an unexpected name collision must not reuse another run.
     $null = New-Item -ItemType Directory -Path $tmp -ErrorAction Stop
     $ownsDirectory = $true
-    Set-Content -LiteralPath $rspPoll -Value ($opts + $refArgs + "-out:`"$assemblyPath`"" + $srcs) -Encoding utf8 -ErrorAction Stop
 
-    $out = @(& dotnet exec $CscDll "@$rspPoll" 2>&1)
-    $code = $LASTEXITCODE
+    $tableDll = Join-Path $tmp 'MmorpgClient.Table.dll'
+    $locDll   = Join-Path $tmp 'MmorpgClient.Localization.dll'
+    $protoDll = Join-Path $tmp 'MmorpgClient.Proto.dll'
+    $stages = @(
+        @{ Name = 'MmorpgClient.Table';        Out = $tableDll;    Rsp = (Join-Path $tmp 'table.rsp');        Refs = $refArgs;          ExtraRefs = @();                                              Srcs = $tableSrcs }
+        @{ Name = 'MmorpgClient.Localization'; Out = $locDll;      Rsp = (Join-Path $tmp 'localization.rsp'); Refs = $refArgs;          ExtraRefs = @("-r:`"$tableDll`"");                             Srcs = $locSrcs }
+        @{ Name = 'MmorpgClient.Proto';        Out = $protoDll;    Rsp = (Join-Path $tmp 'proto.rsp');        Refs = $nonEngineRefArgs; ExtraRefs = @("-r:`"$tableDll`"", "-r:`"$locDll`"");           Srcs = $protoSrcs }
+        @{ Name = 'MmorpgClient';              Out = $assemblyPath; Rsp = $rspPoll;                            Refs = $refArgs;          ExtraRefs = @("-r:`"$tableDll`"", "-r:`"$locDll`"", "-r:`"$protoDll`""); Srcs = $mainSrcs }
+    )
+
+    $allOut = [Collections.Generic.List[string]]::new()
+    $code = 0
+    foreach ($stage in $stages) {
+        $quotedSrcs = @($stage.Srcs | ForEach-Object { '"' + $_ + '"' })
+        Set-Content -LiteralPath $stage.Rsp -Value ($opts + $stage.Refs + $stage.ExtraRefs + "-out:`"$($stage.Out)`"" + $quotedSrcs) -Encoding utf8 -ErrorAction Stop
+        $stageOut = @(& dotnet exec $CscDll "@$($stage.Rsp)" 2>&1)
+        $stageCode = $LASTEXITCODE
+        foreach ($line in $stageOut) { $allOut.Add("[$($stage.Name)] $line") }
+        if ($stageCode -ne 0) {
+            $code = $stageCode
+            break
+        }
+    }
+
+    $out = $allOut.ToArray()
     $errs = @($out | Where-Object { $_ -match ': error ' })
-    Set-Content -LiteralPath (Join-Path $tmp 'compiler.log') -Value ($out | ForEach-Object { $_.ToString() }) -Encoding utf8 -ErrorAction Stop
+    Set-Content -LiteralPath (Join-Path $tmp 'compiler.log') -Value $out -Encoding utf8 -ErrorAction Stop
     [ordered]@{
         schemaVersion = 1; projectPath = $ProjectPath; compiler = $CscDll; unityRoot = $UnityRoot; platform = $Platform
-        sourceCount = @($srcs).Count; referenceSource = $source; missingReferences = @($missing)
+        sourceCount = $allScriptFiles.Count; referenceSource = $source; missingReferences = @($missing)
         exitCode = $code; errorCount = $errs.Count; responseFile = $rspPoll; assembly = $assemblyPath
         startedUtc = $startedUtc; finishedUtc = [DateTimeOffset]::UtcNow.ToString('o')
     } | ConvertTo-Json -Depth 4 | Set-Content -LiteralPath (Join-Path $tmp 'result.json') -Encoding utf8 -ErrorAction Stop
-    "$(Get-Date -Format T) exit=$code files=$($srcs.Count) errors=$($errs.Count) refs=$source unity=$UnityRoot csc=$CscDll platform=$Platform"
+    "$(Get-Date -Format T) exit=$code files=$($allScriptFiles.Count) (table=$($tableSrcs.Count), loc=$($locSrcs.Count), proto=$($protoSrcs.Count), main=$($mainSrcs.Count)) errors=$($errs.Count) refs=$source unity=$UnityRoot csc=$CscDll platform=$Platform"
     $errs | Select-Object -First $ShowErrors | ForEach-Object { "  " + $_.ToString().Substring(0, [Math]::Min(200, $_.ToString().Length)) }
     if ($errs.Count -gt 0) {
         "files with errors: " + (($errs | ForEach-Object { ($_ -split '\(')[0].Trim() } | Sort-Object -Unique) -join ', ')

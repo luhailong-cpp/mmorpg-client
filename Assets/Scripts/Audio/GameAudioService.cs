@@ -18,7 +18,7 @@ namespace MmorpgClient.Audio
     [DisallowMultipleComponent]
     public sealed class GameAudioService : MonoBehaviour
     {
-        public const int SfxPoolSize = 8;
+        public const int SfxPoolSize = 12;
         public const int UiPoolSize = 3;
         public const float DefaultBgmVolume = 0.65f;
         public const float DefaultSfxVolume = 0.85f;
@@ -51,6 +51,9 @@ namespace MmorpgClient.Audio
 
         private int _activeBgmIndex;
         private string _currentBgmCue;
+        private string _lastSceneBgmCue = AudioMixMath.BgmCityMain;
+        private uint _lastSceneConfigId;
+        private uint _hitVariantCounter;
         private float _bgmFadeProgress = 1f;
         private float _bgmFadeDuration = 0.8f;
         private float _bgmFromGain;
@@ -89,6 +92,8 @@ namespace MmorpgClient.Audio
         public float LastAppliedUiDb { get; private set; }
         public float CurrentDuckDb => _currentDuckDb;
         public string CurrentBgmCue => _currentBgmCue;
+        public string LastSceneBgmCue => _lastSceneBgmCue;
+        public uint LastSceneConfigId => _lastSceneConfigId;
         public bool IsInBattleMusic => _inBattleMusic;
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
@@ -145,13 +150,37 @@ namespace MmorpgClient.Audio
             return groups != null && groups.Length > 0 ? groups[0] : null;
         }
 
+        /// <summary>由 TianyongMapRuntime / 场景加载器调用：进入对应地图并平滑切换场景音乐。</summary>
+        public static void NotifySceneEntered(uint sceneConfigId, string mapKeyOrSceneName = null)
+        {
+            if (_quitting || !Application.isPlaying) return;
+            var svc = _instance ?? EnsureInstance(false);
+            svc?.EnterSceneMusic(sceneConfigId, mapKeyOrSceneName);
+        }
+
+        /// <summary>退回登录/选角大厅时切回问仙登录音乐。</summary>
+        public static void NotifyReturnToLogin()
+        {
+            if (_quitting || !Application.isPlaying) return;
+            var svc = _instance ?? EnsureInstance(false);
+            svc?.EnterLoginMusic();
+        }
+
+        /// <summary>由 BattleUiRoot.OpenBattle 调用：立即切入常规战斗或首领/论剑战斗音乐。</summary>
+        public static void NotifyBattleStarted(bool isBossOrRanked = false)
+        {
+            if (_quitting || !Application.isPlaying) return;
+            var svc = _instance ?? EnsureInstance(false);
+            svc?.EnterBattleMusic(isBossOrRanked);
+        }
+
         /// <summary>由 BattleFxPlayer / BattleHitStop 调用：战斗表现启动（仅在 PlayMode 生效）。</summary>
         public static void NotifyBattleFx(string fxId, bool onImpact = true)
         {
             if (_quitting || !Application.isPlaying) return;
             var svc = _instance ?? EnsureInstance(false);
             if (svc == null) return;
-            svc.EnterBattleMusic();
+            if (!svc._inBattleMusic) svc.EnterBattleMusic(false);
             string cue = AudioMixMath.ResolveBattleFxAudioCue(fxId, out bool duck, out float duckStrength, out float jitter);
             if (!string.IsNullOrEmpty(cue))
             {
@@ -163,14 +192,94 @@ namespace MmorpgClient.Audio
             if (onImpact && duck) svc.TriggerDuck(duckStrength, 0.24f);
         }
 
-        /// <summary>由 BattleFxPlayer.PlayTravel 调用：弹道出手轻盈风声。</summary>
+        /// <summary>由 BattlePresenter.PlayAttack 调用：近战出手挥砍破空声。</summary>
+        public static void NotifyBattleAttackSwing(uint skillId = 0u)
+        {
+            if (_quitting || !Application.isPlaying) return;
+            var svc = _instance ?? EnsureInstance(false);
+            if (svc == null) return;
+            if (!svc._inBattleMusic) svc.EnterBattleMusic(false);
+            string cue = skillId != 0u && AudioMixMath.ResolveSkillElement(skillId) != WuxingElement.None
+                ? AudioMixMath.ResolveSkillCastCue(skillId)
+                : "Battle/sfx_attack_basic";
+            svc.PlaySfxCue(cue, 0.72f, 0.05f, 0.05f, 3);
+        }
+
+        /// <summary>由 BattlePresenter.PlayCast 调用：技能释放起手音效（与命中爆发分层）。</summary>
+        public static void NotifyBattleCast(uint skillId, string fxId = null)
+        {
+            if (_quitting || !Application.isPlaying) return;
+            var svc = _instance ?? EnsureInstance(false);
+            if (svc == null) return;
+            if (!svc._inBattleMusic) svc.EnterBattleMusic(false);
+            string cue = AudioMixMath.ResolveSkillCastCue(skillId, fxId);
+            svc.PlaySfxCue(cue, 0.76f, 0.04f, 0.06f, 3);
+        }
+
+        /// <summary>由 BattleFxPlayer.PlayTravel 调用：弹道出手破空风声。</summary>
         public static void NotifyBattleProjectile(string fxId)
         {
             if (_quitting || !Application.isPlaying) return;
             var svc = _instance ?? EnsureInstance(false);
             if (svc == null) return;
-            svc.EnterBattleMusic();
-            svc.PlaySfxCue("Battle/sfx_dodge", 0.52f, 0.05f, 0.07f, 2);
+            if (!svc._inBattleMusic) svc.EnterBattleMusic(false);
+            svc.PlaySfxCue("Battle/sfx_projectile_whoosh", 0.64f, 0.05f, 0.06f, 3);
+        }
+
+        /// <summary>由 BattlePresenter.ApplyOutcomes 调用：受击音效（普通/暴击/法术/格挡，双变体轮播防机枪感）。</summary>
+        public static void NotifyBattleHit(bool isCrit, bool isBlock = false, bool isMagic = false, uint skillId = 0u)
+        {
+            if (_quitting || !Application.isPlaying) return;
+            var svc = _instance ?? EnsureInstance(false);
+            if (svc == null) return;
+            string cue = AudioMixMath.ResolveHitImpactCue(isCrit, isBlock, isMagic, svc._hitVariantCounter++);
+            float vol = isCrit ? 0.92f : (isBlock ? 0.80f : 0.76f);
+            svc.PlaySfxCue(cue, vol, 0.045f, 0.04f, 4);
+            if (isCrit) svc.TriggerDuck(0.80f, 0.24f);
+        }
+
+        /// <summary>由 BattlePresenter 调用：身法闪避。</summary>
+        public static void NotifyBattleDodge()
+        {
+            if (_quitting || !Application.isPlaying) return;
+            var svc = _instance ?? EnsureInstance(false);
+            svc?.PlaySfxCue("Battle/sfx_dodge", 0.66f, 0.05f, 0.05f, 3);
+        }
+
+        /// <summary>由 BattlePresenter 调用：防御/护盾聚气。</summary>
+        public static void NotifyBattleDefend()
+        {
+            if (_quitting || !Application.isPlaying) return;
+            var svc = _instance ?? EnsureInstance(false);
+            svc?.PlaySfxCue("Battle/sfx_defend", 0.72f, 0.04f, 0.06f, 2);
+        }
+
+        /// <summary>由 BattlePresenter 调用：治疗回春。</summary>
+        public static void NotifyBattleHeal()
+        {
+            if (_quitting || !Application.isPlaying) return;
+            var svc = _instance ?? EnsureInstance(false);
+            svc?.PlaySfxCue("Battle/sfx_heal", 0.76f, 0.03f, 0.07f, 2);
+        }
+
+        /// <summary>由 BattlePresenter 调用：单位阵亡。</summary>
+        public static void NotifyBattleDeath()
+        {
+            if (_quitting || !Application.isPlaying) return;
+            var svc = _instance ?? EnsureInstance(false);
+            if (svc == null) return;
+            svc.PlaySfxCue("Battle/sfx_death", 0.82f, 0.04f, 0.08f, 2);
+            svc.TriggerDuck(0.45f, 0.20f);
+        }
+
+        /// <summary>由 BattlePresenter.PlayVictory 调用：战斗胜负提示音。</summary>
+        public static void NotifyBattleOutcome(bool playerWon)
+        {
+            if (_quitting || !Application.isPlaying) return;
+            var svc = _instance ?? EnsureInstance(false);
+            if (svc == null) return;
+            svc.TriggerDuck(0.65f, 0.45f);
+            svc.PlaySfxCue(playerWon ? "Battle/sfx_victory" : "Battle/sfx_defeat", 0.86f, 0.01f, 0.25f, 1);
         }
 
         /// <summary>由 BattleAfterimagePool.Spawn 调用：冲刺/闪现残影风声（节流防连发）。</summary>
@@ -191,21 +300,21 @@ namespace MmorpgClient.Audio
             if (strength >= 0.4f) svc.TriggerDuck(strength, Mathf.Max(0.18f, freezeSeconds * 2.5f));
         }
 
-        /// <summary>由 BattleFxPlayer.Dispose 调用：退出战斗切回柔和主城环境音。</summary>
+        /// <summary>由 BattleUiRoot.CloseBattle / BattleFxPlayer.Dispose 调用：退出战斗切回当前地图场景音乐。</summary>
         public static void NotifyBattleEnded()
         {
             if (_quitting || !Application.isPlaying || _instance == null) return;
-            _instance.EnterCityAmbient();
+            _instance.ExitBattleToSceneMusic();
         }
 
-        /// <summary>外部场景或世界技能系统快捷播五行/基础战斗音效。</summary>
+        /// <summary>外部场景或世界技能系统快捷播五行/基础技能释放音效。</summary>
         public static void NotifyWorldSkillCast(uint skillId)
         {
             if (_quitting || !Application.isPlaying) return;
             var svc = _instance ?? EnsureInstance(false);
             if (svc == null) return;
-            string cue = ElementToCue(AudioMixMath.ResolveSkillElement(skillId));
-            svc.PlaySfxCue(cue, 0.72f, 0.04f, 0.06f, 3);
+            string castCue = AudioMixMath.ResolveSkillCastCue(skillId);
+            svc.PlaySfxCue(castCue, 0.74f, 0.04f, 0.06f, 3);
         }
 
         public static void NotifyWorldHit(bool isCrit, uint skillId = 0u)
@@ -213,7 +322,9 @@ namespace MmorpgClient.Audio
             if (_quitting || !Application.isPlaying) return;
             var svc = _instance ?? EnsureInstance(false);
             if (svc == null) return;
-            svc.PlaySfxCue(isCrit ? "Battle/sfx_hit_crit" : "Battle/sfx_hit_normal", isCrit ? 0.90f : 0.74f, 0.04f, 0.05f, 4);
+            bool isMagic = skillId != 0u && AudioMixMath.ResolveSkillElement(skillId) != WuxingElement.None;
+            string hitCue = AudioMixMath.ResolveHitImpactCue(isCrit, isBlock: false, isMagic: isMagic, svc._hitVariantCounter++);
+            svc.PlaySfxCue(hitCue, isCrit ? 0.90f : 0.74f, 0.04f, 0.05f, 4);
             if (isCrit) svc.TriggerDuck(0.75f, 0.22f);
             if (skillId != 0u)
             {
@@ -319,6 +430,12 @@ namespace MmorpgClient.Audio
             _boundVolumeSliders.RemoveWhere(s => s == null);
             _nextButtonScanRealtime = 0f;
             ScanAndBindUiButtons();
+            if (!_inBattleMusic && !string.IsNullOrEmpty(scene.name))
+            {
+                string sceneCue = AudioMixMath.ResolveSceneBgmCue(0u, scene.name);
+                if (!string.Equals(sceneCue, AudioMixMath.BgmLogin, StringComparison.Ordinal))
+                    EnterSceneMusic(0u, scene.name);
+            }
         }
 
         private void Update()
@@ -413,16 +530,40 @@ namespace MmorpgClient.Audio
             _mixer.SetFloat(AudioMixMath.ParamMasterDb, LastAppliedMasterDb);
         }
 
-        public void EnterCityAmbient()
+        public void EnterLoginMusic()
         {
             _inBattleMusic = false;
-            PlayBgm("BGM/bgm_tianyong_ambient", targetGain: 0.34f, fadeSeconds: 0.9f);
+            _lastSceneConfigId = 0u;
+            _lastSceneBgmCue = AudioMixMath.BgmLogin;
+            PlayBgm(AudioMixMath.BgmLogin, targetGain: AudioMixMath.ResolveBgmTargetGain(AudioMixMath.BgmLogin), fadeSeconds: 1.0f);
         }
 
-        public void EnterBattleMusic()
+        public void EnterCityAmbient()
+        {
+            EnterSceneMusic(1u, "main");
+        }
+
+        public void EnterSceneMusic(uint sceneConfigId, string mapKeyOrSceneName = null)
+        {
+            _lastSceneConfigId = sceneConfigId;
+            string cue = AudioMixMath.ResolveSceneBgmCue(sceneConfigId, mapKeyOrSceneName);
+            _lastSceneBgmCue = cue;
+            if (_inBattleMusic) return;
+            PlayBgm(cue, targetGain: AudioMixMath.ResolveBgmTargetGain(cue), fadeSeconds: 1.0f);
+        }
+
+        public void EnterBattleMusic(bool isBossOrRanked = false)
         {
             _inBattleMusic = true;
-            PlayBgm("BGM/bgm_battle_wuxing", targetGain: 0.42f, fadeSeconds: 0.55f);
+            string cue = AudioMixMath.ResolveBattleBgmCue(isBossOrRanked);
+            PlayBgm(cue, targetGain: AudioMixMath.ResolveBgmTargetGain(cue), fadeSeconds: 0.55f);
+        }
+
+        public void ExitBattleToSceneMusic()
+        {
+            _inBattleMusic = false;
+            string cue = string.IsNullOrEmpty(_lastSceneBgmCue) ? AudioMixMath.BgmCityMain : _lastSceneBgmCue;
+            PlayBgm(cue, targetGain: AudioMixMath.ResolveBgmTargetGain(cue), fadeSeconds: 0.9f);
         }
 
         public void PlayBgm(string resourceRelativePath, float targetGain = 0.40f, float fadeSeconds = 0.8f)
@@ -609,11 +750,22 @@ namespace MmorpgClient.Audio
             {
                 var sl = sliders[i];
                 if (sl == null) continue;
-                if (!string.Equals(sl.name, "CitySettingsVolumeSlider", StringComparison.Ordinal) &&
-                    !string.Equals(sl.name, "SettingsVolumeSlider", StringComparison.Ordinal))
-                    continue;
-                if (_boundVolumeSliders.Add(sl))
-                    sl.onValueChanged.AddListener(HandleBoundMasterSliderChanged);
+                if (string.Equals(sl.name, "CitySettingsVolumeSlider", StringComparison.Ordinal) ||
+                    string.Equals(sl.name, "SettingsVolumeSlider", StringComparison.Ordinal))
+                {
+                    if (_boundVolumeSliders.Add(sl))
+                        sl.onValueChanged.AddListener(HandleBoundMasterSliderChanged);
+                }
+                else if (string.Equals(sl.name, "SettingsBgmVolumeSlider", StringComparison.Ordinal))
+                {
+                    if (_boundVolumeSliders.Add(sl))
+                        sl.onValueChanged.AddListener(HandleBoundBgmSliderChanged);
+                }
+                else if (string.Equals(sl.name, "SettingsSfxVolumeSlider", StringComparison.Ordinal))
+                {
+                    if (_boundVolumeSliders.Add(sl))
+                        sl.onValueChanged.AddListener(HandleBoundSfxSliderChanged);
+                }
             }
         }
 
@@ -622,6 +774,16 @@ namespace MmorpgClient.Audio
         private void HandleBoundMasterSliderChanged(float value)
         {
             SetMasterVolume01(value, persist: false);
+        }
+
+        private void HandleBoundBgmSliderChanged(float value)
+        {
+            SetBgmVolume01(value, persist: true);
+        }
+
+        private void HandleBoundSfxSliderChanged(float value)
+        {
+            SetSfxVolume01(value, persist: true);
         }
     }
 }

@@ -44,6 +44,17 @@ namespace MmorpgClient.Audio
         public const string ParamSfxDb = "SfxVolumeDb";
         public const string ParamUiDb = "UiVolumeDb";
 
+        // ── 场景与战斗 BGM 曲目契约（100% 原创五声国风立体声无缝循环） ──
+        public const string BgmLogin = "BGM/bgm_login_xianxia";
+        public const string BgmCityMain = "BGM/bgm_tianyong_ambient";
+        public const string BgmVillagePastoral = "BGM/bgm_village_pastoral";
+        public const string BgmHarborWater = "BGM/bgm_harbor_water";
+        public const string BgmSectImmortal = "BGM/bgm_sect_immortal";
+        public const string BgmMountainMajestic = "BGM/bgm_mountain_majestic";
+        public const string BgmDungeonMystery = "BGM/bgm_dungeon_mystery";
+        public const string BgmBattleNormal = "BGM/bgm_battle_wuxing";
+        public const string BgmBattleBoss = "BGM/bgm_battle_boss";
+
         /// <summary>
         /// 人耳响度感知呈对数：将 [0, 1] 线性滑块先平方再转 dB，0 点严格静音(-80 dB)。
         /// gain = v^2 => dB = 20 * log10(gain) = 40 * log10(v)。
@@ -227,6 +238,182 @@ namespace MmorpgClient.Audio
                 return "Battle/sfx_death";
             }
             return "Battle/sfx_hit_normal";
+        }
+
+        /// <summary>
+        /// 按场景配置 ID 与地图/Unity 场景名解析对应国风场景音乐（覆盖全 48 张正式地图与登录界面）。
+        /// </summary>
+        public static string ResolveSceneBgmCue(uint sceneConfigId, string mapKeyOrSceneName = null)
+        {
+            if (sceneConfigId != 0u)
+            {
+                switch (sceneConfigId)
+                {
+                    // 主城 · 归元城
+                    case 1u:
+                        return BgmCityMain;
+
+                    // 田园村镇与花林（月汐湾、青岚镇、听竹里、无名小镇、桃柳林、赤陶集、瀑布镇、风月谷、水车庭院及平原城郊）
+                    case 3u:
+                    case 4u:
+                    case 14u:
+                    case 24u:
+                    case 25u:
+                    case 33u:
+                    case 34u:
+                    case 35u:
+                    case 1000u:
+                    case 1007u:
+                    case 2000u:
+                    case 3000u:
+                    case 4000u:
+                    case 20000u:
+                        return BgmVillagePastoral;
+
+                    // 水乡港湾（沧澜港、荷风水榭、北海沙滩及水泽海域）
+                    case 6u:
+                    case 12u:
+                    case 23u:
+                    case 6000u:
+                    case 7000u:
+                    case 7001u:
+                    case 23000u:
+                    case 23007u:
+                        return BgmHarborWater;
+
+                    // 仙府道观与宫观（云隐仙府、宫观阶台、太玄道观、古庙庭院及宗门圣地）
+                    case 15u:
+                    case 16u:
+                    case 27u:
+                    case 30u:
+                    case 8000u:
+                    case 8100u:
+                    case 8200u:
+                    case 9000u:
+                    case 10100u:
+                    case 11000u:
+                        return BgmSectImmortal;
+
+                    // 高山雪峰与雄关（山顶雪区、凤凰山、叠云关及山岳险道）
+                    case 29u:
+                    case 31u:
+                    case 15000u:
+                    case 18000u:
+                    case 19000u:
+                    case 19002u:
+                    case 24000u:
+                        return BgmMountainMajestic;
+
+                    // 古墓地宫与秘境深层（轩辕坟一至三层、五龙窟及高阶地宫）
+                    case 10u:
+                    case 11u:
+                    case 22u:
+                    case 28u:
+                    case 40140u:
+                    case 41081u:
+                    case 50001u:
+                    case 60000u:
+                        return BgmDungeonMystery;
+                }
+            }
+
+            if (!string.IsNullOrWhiteSpace(mapKeyOrSceneName))
+            {
+                string key = mapKeyOrSceneName.Trim().ToLowerInvariant();
+                if (key.Contains("login") || key.Contains("bootstrap"))
+                    return BgmLogin;
+                if (key == "main" || key.Contains("guiyuan") || key.Contains("tianyong"))
+                    return BgmCityMain;
+                if (key.Contains("tomb") || key.Contains("xuanyuan") || key.Contains("wulong") ||
+                    key.Contains("cavern") || key.Contains("dungeon") || key.Contains("crypt"))
+                    return BgmDungeonMystery;
+                if (key.Contains("summit") || key.Contains("snow") || key.Contains("fenghuang") ||
+                    key.Contains("mountain") || key.Contains("dieyun") || key.Contains("pass"))
+                    return BgmMountainMajestic;
+                if (key.Contains("yunyin") || key.Contains("taixuan") || key.Contains("temple") ||
+                    key.Contains("palace") || key.Contains("courtyard"))
+                    return BgmSectImmortal;
+                if (key.Contains("harbor") || key.Contains("canglan") || key.Contains("hefeng") ||
+                    key.Contains("pavilion") || key.Contains("beihai") || key.Contains("beach"))
+                    return BgmHarborWater;
+                if (key.Contains("village") || key.Contains("yuexi") || key.Contains("qinglan") ||
+                    key.Contains("tingzhu") || key.Contains("wuming") || key.Contains("taoliu") ||
+                    key.Contains("forest") || key.Contains("chitao") || key.Contains("waterfall") ||
+                    key.Contains("windmoon") || key.Contains("garden") || key.Contains("waterwheel"))
+                    return BgmVillagePastoral;
+            }
+
+            return sceneConfigId == 0u ? BgmLogin : BgmCityMain;
+        }
+
+        /// <summary>战斗背景音乐路由（常规回合战 vs Boss/论剑高潮战）。</summary>
+        public static string ResolveBattleBgmCue(bool isBossOrRanked)
+            => isBossOrRanked ? BgmBattleBoss : BgmBattleNormal;
+
+        /// <summary>根据 BGM 曲目类型返回建议基准增益（留足战斗 SFX 穿透空间）。</summary>
+        public static float ResolveBgmTargetGain(string bgmCue)
+        {
+            if (string.Equals(bgmCue, BgmBattleNormal, StringComparison.Ordinal) ||
+                string.Equals(bgmCue, BgmBattleBoss, StringComparison.Ordinal))
+                return 0.42f;
+            if (string.Equals(bgmCue, BgmDungeonMystery, StringComparison.Ordinal) ||
+                string.Equals(bgmCue, BgmSectImmortal, StringComparison.Ordinal))
+                return 0.36f;
+            return 0.34f;
+        }
+
+        /// <summary>
+        /// 技能释放起手音效路由（与命中爆发音效严格分层，体现五行施法辨识度）。
+        /// </summary>
+        public static string ResolveSkillCastCue(uint skillId, string fxId = null)
+        {
+            if (!string.IsNullOrEmpty(fxId))
+            {
+                if (fxId == "heal_ring" || fxId == "buff_rise" || fxId == "cast_charge" ||
+                    fxId.StartsWith("mirror_", StringComparison.Ordinal))
+                    return "Battle/sfx_cast_charge";
+                if (fxId.StartsWith("wuxing_jin", StringComparison.Ordinal) ||
+                    fxId.StartsWith("xuanfu_", StringComparison.Ordinal) ||
+                    fxId.StartsWith("vfx_xuanfu", StringComparison.Ordinal))
+                    return "Battle/sfx_cast_jin";
+                if (fxId.StartsWith("wuxing_mu", StringComparison.Ordinal))
+                    return "Battle/sfx_cast_mu";
+                if (fxId.StartsWith("wuxing_shui", StringComparison.Ordinal) ||
+                    fxId.StartsWith("hanxing_", StringComparison.Ordinal) ||
+                    fxId.StartsWith("vfx_hanxing", StringComparison.Ordinal) ||
+                    fxId == "ice_shard")
+                    return "Battle/sfx_cast_shui";
+                if (fxId.StartsWith("wuxing_huo", StringComparison.Ordinal) || fxId == "fire_burst")
+                    return "Battle/sfx_cast_huo";
+                if (fxId.StartsWith("wuxing_tu", StringComparison.Ordinal))
+                    return "Battle/sfx_cast_tu";
+                if (fxId.StartsWith("zixiao_", StringComparison.Ordinal) ||
+                    fxId.StartsWith("vfx_zixiao", StringComparison.Ordinal) ||
+                    fxId == "lightning_strike")
+                    return "Battle/sfx_cast_lei";
+            }
+
+            return ResolveSkillElement(skillId) switch
+            {
+                WuxingElement.Jin => "Battle/sfx_cast_jin",
+                WuxingElement.Mu => "Battle/sfx_cast_mu",
+                WuxingElement.Shui => "Battle/sfx_cast_shui",
+                WuxingElement.Huo => "Battle/sfx_cast_huo",
+                WuxingElement.Tu => "Battle/sfx_cast_tu",
+                WuxingElement.Lei => "Battle/sfx_cast_lei",
+                _ => "Battle/sfx_cast_charge",
+            };
+        }
+
+        /// <summary>
+        /// 受击音效分层与变体轮换路由（格挡 / 暴击 / 法术受击双变体 / 物理受击双变体）。
+        /// </summary>
+        public static string ResolveHitImpactCue(bool isCrit, bool isBlock, bool isMagic, uint variantIndex)
+        {
+            if (isBlock) return "Battle/sfx_hit_block";
+            if (isCrit) return "Battle/sfx_hit_crit";
+            if (isMagic) return (variantIndex & 1u) == 0u ? "Battle/sfx_hit_magic" : "Battle/sfx_hit_magic_v2";
+            return (variantIndex & 1u) == 0u ? "Battle/sfx_hit_normal" : "Battle/sfx_hit_normal_v2";
         }
     }
 }

@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using MmorpgClient.Audio;
 using MmorpgClient.UI.Ugui.Skills;
 using MmorpgClient.UI.Ugui.Tweening;
 using UnityEngine;
@@ -340,6 +341,7 @@ namespace MmorpgClient.UI.Ugui.Battle
         /// <summary>胜利方存活单位做胜利姿势。</summary>
         public void PlayVictory(IEnumerable<BattleUnitView> views, bool winnersAreMine)
         {
+            GameAudioService.NotifyBattleOutcome(winnersAreMine);
             if (views == null) return;
             foreach (var view in views)
             {
@@ -375,10 +377,12 @@ namespace MmorpgClient.UI.Ugui.Battle
                     break;
                 case BeatKind.Death:
                     Log(UiText.Format(UiTextIds.UI_BATTLE_0484,Name(beat.ActorId)));
+                    GameAudioService.NotifyBattleDeath();
                     if (actor != null) actor.PlayDeath();
                     break;
                 case BeatKind.Defend:
                     Log(UiText.Format(UiTextIds.UI_BATTLE_0485,Name(beat.ActorId)));
+                    GameAudioService.NotifyBattleDefend();
                     actor?.PlayDefend();
                     break;
                 case BeatKind.Flee:
@@ -480,6 +484,7 @@ namespace MmorpgClient.UI.Ugui.Battle
             string fxId = BattleArtCatalog.FxForSkill(beat.SkillId, true);
             var targetFoot = first != null ? first.FootPosition : actor.FootPosition;
             bool mirror = !actor.FacingEast;
+            GameAudioService.NotifyBattleAttackSwing(beat.SkillId);
             actor.PlayAttackLunge(targetFoot, () =>
             {
                 foreach (var view in DistinctTargetViews(beat))
@@ -506,6 +511,7 @@ namespace MmorpgClient.UI.Ugui.Battle
             }
             var pres = BattleArtCatalog.ResolveSkillFxForActor(actor.LastState, beat.SkillId, false);
             bool mirror = !actor.FacingEast;
+            GameAudioService.NotifyBattleCast(beat.SkillId, pres.FxId);
             actor.PlayCast(() =>
             {
                 if (mirrorLabel != null)
@@ -619,13 +625,23 @@ namespace MmorpgClient.UI.Ugui.Battle
                     case TargetEffect.Damage:
                         if (view != null)
                         {
+                            bool isMagicDamage = beat.Kind == BeatKind.Cast;
                             if (delay > 0f)
                             {
                                 var v = view;
                                 bool crit = target.IsCrit;
-                                Delay(delay, () => v.PlayHit(crit));
+                                uint castSkillId = beat.SkillId;
+                                Delay(delay, () =>
+                                {
+                                    v.PlayHit(crit);
+                                    GameAudioService.NotifyBattleHit(crit, isBlock: false, isMagic: isMagicDamage, skillId: castSkillId);
+                                });
                             }
-                            else view.PlayHit(target.IsCrit);
+                            else
+                            {
+                                view.PlayHit(target.IsCrit);
+                                GameAudioService.NotifyBattleHit(target.IsCrit, isBlock: false, isMagic: isMagicDamage, skillId: beat.SkillId);
+                            }
                             var focusMode = target.IsPrimaryFocus ? DamageNumberFocusMode.PrimaryFocus
                                 : target.IsSplashReduced ? DamageNumberFocusMode.SplashReduced
                                 : DamageNumberFocusMode.None;
@@ -642,12 +658,14 @@ namespace MmorpgClient.UI.Ugui.Battle
                         {
                             long healed = target.Value != 0 ? Math.Abs(target.Value) : (long)(target.HealthAfter - view.CurrentHealth);
                             view.SpawnFx("heal_ring", true, 320f);
+                            GameAudioService.NotifyBattleHeal();
                             view.ShowNumber(healed, NumberKind.Heal, groupX, delay);
                             Log(UiText.Format(UiTextIds.UI_BATTLE_0496,Name(target.ActorId),healed,target.BuffId));
                         }
                         else
                         {
                             view?.PlayHit(false);
+                            GameAudioService.NotifyBattleHit(false, isBlock: false, isMagic: true, skillId: beat.SkillId);
                             view?.ShowNumber(target.Value, NumberKind.Normal, groupX, delay);
                             Log(UiText.Format(UiTextIds.UI_BATTLE_0497,Name(target.ActorId),target.Value,target.BuffId));
                         }
@@ -655,11 +673,13 @@ namespace MmorpgClient.UI.Ugui.Battle
                     }
                     case TargetEffect.Block:
                         view?.PlayHit(false);
+                        GameAudioService.NotifyBattleHit(false, isBlock: true, isMagic: beat.Kind == BeatKind.Cast, skillId: beat.SkillId);
                         view?.ShowNumber(target.Value, NumberKind.Normal, groupX, delay);
                         Log(UiText.Format(UiTextIds.UI_BATTLE_0498,Name(target.ActorId),target.Value));
                         break;
                     case TargetEffect.Miss:
                         view?.PlayDodge();
+                        GameAudioService.NotifyBattleDodge();
                         view?.ShowNumber(0, NumberKind.Miss, groupX, delay);
                         Log(UiText.Format(UiTextIds.UI_BATTLE_0499,Name(target.ActorId)));
                         break;
@@ -670,6 +690,7 @@ namespace MmorpgClient.UI.Ugui.Battle
                         break;
                     case TargetEffect.Heal:
                         view?.SpawnFx("heal_ring", true, 320f);
+                        GameAudioService.NotifyBattleHeal();
                         view?.ShowNumber(target.Value, NumberKind.Heal, groupX, delay);
                         Log(UiText.Format(UiTextIds.UI_BATTLE_0500,Name(target.ActorId),target.Value));
                         break;
@@ -687,6 +708,7 @@ namespace MmorpgClient.UI.Ugui.Battle
                     case TargetEffect.Revive:
                         view?.ReviveDuringPlayback(target.HealthAfter, target.MaxHealthAfter);
                         view?.SpawnFx("heal_ring", true, 320f);
+                        GameAudioService.NotifyBattleHeal();
                         Log(UiText.Format(UiTextIds.UI_BATTLE_0504,Name(target.ActorId)));
                         break;
                     case TargetEffect.MaxHealth:
@@ -700,6 +722,7 @@ namespace MmorpgClient.UI.Ugui.Battle
                         Log($"{Name(target.ActorId)} {(target.Value == 0 ? UiText.Get(UiTextIds.UI_BATTLE_0507) : UiText.Get(UiTextIds.UI_BATTLE_0508))}");
                         break;
                     case TargetEffect.Shield:
+                        GameAudioService.NotifyBattleDefend();
                         view?.SpawnFloatText(UiText.Format(UiTextIds.UI_BATTLE_0039,target.ShieldAfter), BattleUiStyle.WarnText, false);
                         Log(UiText.Format(UiTextIds.UI_BATTLE_0509,Name(target.ActorId),target.ShieldAfter));
                         break;

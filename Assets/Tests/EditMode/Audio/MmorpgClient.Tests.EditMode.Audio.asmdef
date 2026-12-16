@@ -3,6 +3,9 @@
   "rootNamespace": "MmorpgClient.Tests.EditMode.Audio",
   "references": [
     "MmorpgClient",
+    "MmorpgClient.Table",
+    "MmorpgClient.Localization",
+    "MmorpgClient.Proto",
     "UnityEngine.UI",
     "Unity.TextMeshPro"
   ],

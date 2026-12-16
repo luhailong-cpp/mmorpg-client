@@ -27,7 +27,9 @@ namespace MmorpgClient.Editor.CurrentMaps
         private static bool IsTiledPlate(string path)
             => (path.IndexOf("/Plan2_8K/", StringComparison.OrdinalIgnoreCase) >= 0 ||
                 path.IndexOf("/Plan2_8K_WebGL/", StringComparison.OrdinalIgnoreCase) >= 0 ||
-                path.IndexOf("/Plan2_16K/", StringComparison.OrdinalIgnoreCase) >= 0) &&
+                path.IndexOf("/Plan2_16K/", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                path.IndexOf("/Plan2_16K_WebGL/", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                path.IndexOf("/Plan2_32K/", StringComparison.OrdinalIgnoreCase) >= 0) &&
                path.IndexOf("/tiles/", StringComparison.OrdinalIgnoreCase) >= 0;
 
         private static bool IsMicroDetail(string path)

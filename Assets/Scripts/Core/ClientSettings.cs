@@ -37,7 +37,6 @@ namespace MmorpgClient.Core
         private const string K_PassportOrigin = "mmorpg.passport.origin";
         private const string K_PassportClientId = "mmorpg.passport.clientid";
         private const string K_PassportRedirectUri = "mmorpg.passport.redirecturi";
-        private const string K_UiLanguage = "mmorpg.ui.language";
         private const string K_UiOrientation = "mmorpg.ui.orientation";
 
         /// <summary>
@@ -127,12 +126,8 @@ namespace MmorpgClient.Core
         /// <summary>玩家选择的界面语种代码（如 <c>"zh_cn"</c>、<c>"en"</c>），非法值自动规范化回默认语种。</summary>
         public static string UiLanguage
         {
-            get => UiLanguageCatalog.NormalizeOrDefault(PlayerPrefs.GetString(K_UiLanguage, UiLanguageCatalog.DefaultLanguage));
-            set
-            {
-                PlayerPrefs.SetString(K_UiLanguage, UiLanguageCatalog.NormalizeOrDefault(value));
-                PlayerPrefs.Save();
-            }
+            get => ClientLocalizationBootstrap.SavedUiLanguage;
+            set => ClientLocalizationBootstrap.SavedUiLanguage = value;
         }
 
         /// <summary>玩家选择的屏幕方向偏好（Auto / Landscape / Portrait），非法值回落 Auto。</summary>

@@ -58,6 +58,7 @@ namespace MmorpgClient.World
             {
                 var flasher = target.GetComponent<Flasher>() ?? target.AddComponent<Flasher>();
                 flasher.Init(target, color, flashTtl);
+                GameAudioService.NotifyWorldHit(isCrit: false);
             }
         }
 

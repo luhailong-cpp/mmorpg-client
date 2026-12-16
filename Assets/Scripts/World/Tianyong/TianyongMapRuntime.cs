@@ -1,3 +1,4 @@
+using MmorpgClient.Audio;
 using MmorpgClient.Game;
 using MmorpgClient.World.CurrentMaps;
 using UnityEngine;
@@ -130,6 +131,7 @@ namespace MmorpgClient.World.Tianyong
         {
             _portalPresenter?.OnSessionReset(0UL);
             UnloadMap();
+            GameAudioService.NotifyReturnToLogin();
         }
 
         /// <summary>离线/本地沙盒模式下的类无缝切换入口，复用正式换图原子提交链。</summary>
@@ -297,6 +299,7 @@ namespace MmorpgClient.World.Tianyong
             _cameraController?.SetWorldBounds(_currentMap.EffectiveWorldRect);
             if (_localPlayer?.Go != null) AttachLocalController(_localPlayer, reportRelocation);
             _portalPresenter?.OnMapReady(_activeSceneConfigId, _currentMap, ResolveLocalController(), _client?.PlayerId ?? 0UL);
+            GameAudioService.NotifySceneEntered(_activeSceneConfigId, _currentMap?.Key);
             Debug.Log($"[CurrentMap] ready scene={_activeSceneConfigId} map={_currentMap.Key} spawn={CurrentSpawn}");
         }
 

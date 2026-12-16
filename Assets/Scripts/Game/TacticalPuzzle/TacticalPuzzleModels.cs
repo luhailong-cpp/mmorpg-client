@@ -464,17 +464,7 @@ namespace MmorpgClient.Game.TacticalPuzzle
             return UiText.Format(UiTextIds.GAME_TACTICALPUZZLE_0098,pct,clampedClears,attempts);
         }
 
-        public static string DeriveHonorTitle(uint tier, string serverTitle = null)
-        {
-            if (!string.IsNullOrWhiteSpace(serverTitle)) return serverTitle.Trim();
-            return tier switch
-            {
-                >= 3u => UiText.Get(UiTextIds.GAME_TACTICALPUZZLE_0099),
-                2u => UiText.Get(UiTextIds.GAME_TACTICALPUZZLE_0100),
-                1u => UiText.Get(UiTextIds.GAME_TACTICALPUZZLE_0101),
-                _ => UiText.Get(UiTextIds.GAME_TACTICALPUZZLE_0102),
-            };
-        }
+        public static string DeriveHonorTitle(uint tier, string serverTitle = null) => Match.TacticalPuzzleProfileView.FormatHonorTitle(tier, serverTitle);
 
         public static string DescribeSpecBrief(global::TacticalPuzzleSpec spec)
         {

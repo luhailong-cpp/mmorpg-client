@@ -2,7 +2,7 @@
 // 玩家写的字不解析 @@i18n 令牌。说明见服务端仓库 docs/design/localization-ui-text-system.md 第九节。
 using MmorpgClient.Table;
 
-internal static class PetDisplayNames
+public static class PetDisplayNames
 {
     public static string Of(string customName, uint petTableId)
         => string.IsNullOrWhiteSpace(customName) ? PetTableManager.Instance.FindById(petTableId)?.Name ?? string.Empty : customName;

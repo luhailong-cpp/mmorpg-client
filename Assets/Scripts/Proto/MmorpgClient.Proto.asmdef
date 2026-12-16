@@ -1,0 +1,19 @@
+{
+  "name": "MmorpgClient.Proto",
+  "rootNamespace": "MmorpgClient.Proto",
+  "references": [
+    "MmorpgClient.Table",
+    "MmorpgClient.Localization"
+  ],
+  "includePlatforms": [],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": true,
+  "precompiledReferences": [
+    "Google.Protobuf.dll"
+  ],
+  "autoReferenced": true,
+  "defineConstraints": [],
+  "versionDefines": [],
+  "noEngineReferences": true
+}

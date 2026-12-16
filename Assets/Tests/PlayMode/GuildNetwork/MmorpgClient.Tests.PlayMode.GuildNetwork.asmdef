@@ -2,7 +2,10 @@
   "name": "MmorpgClient.Tests.PlayMode.GuildNetwork",
   "rootNamespace": "MmorpgClient.Tests.PlayMode",
   "references": [
-    "MmorpgClient"
+    "MmorpgClient",
+    "MmorpgClient.Table",
+    "MmorpgClient.Localization",
+    "MmorpgClient.Proto"
   ],
   "includePlatforms": [],
   "excludePlatforms": [],

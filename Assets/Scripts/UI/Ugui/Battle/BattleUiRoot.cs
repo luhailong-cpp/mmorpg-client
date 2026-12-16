@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using MmorpgClient.Audio;
 using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -1326,8 +1327,24 @@ namespace MmorpgClient.UI.Ugui.Battle
             _battleLayerGo.SetActive(true);
             _battleScreen.Open(state, _client?.MyPlayerId ?? 0);
             _battleScreen.OnPhaseChanged(_client?.Phase ?? BattlePhase.None);
+            GameAudioService.NotifyBattleStarted(IsBossOrRankedBattle(state));
             _queuePanel?.Hide();
             _reportPanel?.Hide();
+        }
+
+        private static bool IsBossOrRankedBattle(BattleStateS2C state)
+        {
+            if (state == null) return false;
+            if (state.BossTrialKind != 0u) return true;
+            if (state.PrepState != null && state.PrepState.Active) return true;
+            if (state.Actors != null)
+            {
+                for (int i = 0; i < state.Actors.Count; i++)
+                {
+                    if (state.Actors[i] != null && state.Actors[i].IsBoss) return true;
+                }
+            }
+            return false;
         }
 
         private void CloseBattle()
@@ -1337,6 +1354,7 @@ namespace MmorpgClient.UI.Ugui.Battle
             if (!_battleOpen && (_battleLayerGo == null || !_battleLayerGo.activeSelf)) return;
             _battleOpen = false;
             _battleScreen?.Close();
+            GameAudioService.NotifyBattleEnded();
             if (_battleLayerGo != null) _battleLayerGo.SetActive(false);
         }
 

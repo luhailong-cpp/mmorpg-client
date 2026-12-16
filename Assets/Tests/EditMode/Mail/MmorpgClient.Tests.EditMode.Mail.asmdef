@@ -2,6 +2,9 @@
   "name": "MmorpgClient.Tests.EditMode.Mail",
   "references": [
     "MmorpgClient",
+    "MmorpgClient.Table",
+    "MmorpgClient.Localization",
+    "MmorpgClient.Proto",
     "UnityEngine.UI",
     "Unity.TextMeshPro"
   ],
@@ -13,5 +16,7 @@
   ],
   "autoReferenced": false,
   "overrideReferences": true,
-  "precompiledReferences": ["Google.Protobuf.dll"]
+  "precompiledReferences": [
+    "Google.Protobuf.dll"
+  ]
 }

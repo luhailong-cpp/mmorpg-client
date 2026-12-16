@@ -102,6 +102,14 @@ namespace MmorpgClient.Tests.EditMode.Audio
                 "Audio/UI/ui_popup",
                 "Audio/UI/ui_close",
                 "Audio/Battle/sfx_attack_basic",
+                "Audio/Battle/sfx_projectile_whoosh",
+                "Audio/Battle/sfx_cast_charge",
+                "Audio/Battle/sfx_cast_jin",
+                "Audio/Battle/sfx_cast_mu",
+                "Audio/Battle/sfx_cast_shui",
+                "Audio/Battle/sfx_cast_huo",
+                "Audio/Battle/sfx_cast_tu",
+                "Audio/Battle/sfx_cast_lei",
                 "Audio/Battle/sfx_wuxing_jin",
                 "Audio/Battle/sfx_wuxing_mu",
                 "Audio/Battle/sfx_wuxing_shui",
@@ -109,7 +117,11 @@ namespace MmorpgClient.Tests.EditMode.Audio
                 "Audio/Battle/sfx_wuxing_tu",
                 "Audio/Battle/sfx_thunder_cast",
                 "Audio/Battle/sfx_hit_normal",
+                "Audio/Battle/sfx_hit_normal_v2",
                 "Audio/Battle/sfx_hit_crit",
+                "Audio/Battle/sfx_hit_magic",
+                "Audio/Battle/sfx_hit_magic_v2",
+                "Audio/Battle/sfx_hit_block",
                 "Audio/Battle/sfx_heal",
                 "Audio/Battle/sfx_buff",
                 "Audio/Battle/sfx_dodge",
@@ -117,26 +129,34 @@ namespace MmorpgClient.Tests.EditMode.Audio
                 "Audio/Battle/sfx_death",
                 "Audio/Battle/sfx_level_up",
                 "Audio/Battle/sfx_victory",
+                "Audio/Battle/sfx_defeat",
                 "Audio/Celebration/sfx_firecracker",
                 "Audio/Celebration/sfx_firework_burst",
                 "Audio/Celebration/sfx_lion_dance_drum",
                 "Audio/Celebration/sfx_lantern_chime",
                 "Audio/Celebration/sfx_cheer_gong",
+                "Audio/BGM/bgm_login_xianxia",
                 "Audio/BGM/bgm_tianyong_ambient",
+                "Audio/BGM/bgm_village_pastoral",
+                "Audio/BGM/bgm_harbor_water",
+                "Audio/BGM/bgm_sect_immortal",
+                "Audio/BGM/bgm_mountain_majestic",
+                "Audio/BGM/bgm_dungeon_mystery",
                 "Audio/BGM/bgm_battle_wuxing",
+                "Audio/BGM/bgm_battle_boss",
             };
 
             foreach (string resPath in requiredClips)
             {
                 var clip = Resources.Load<AudioClip>(resPath);
                 Assert.That(clip, Is.Not.Null, "缺失音效: " + resPath);
-                Assert.That(clip.length, Is.GreaterThan(0.05f), resPath);
+                bool isBgm = resPath.Contains("/BGM/");
+                Assert.That(clip.length, Is.GreaterThan(isBgm ? 20f : 0.05f), resPath);
 
                 string assetPath = "Assets/Resources/" + resPath + ".wav";
                 var importer = AssetImporter.GetAtPath(assetPath) as AudioImporter;
                 Assert.That(importer, Is.Not.Null, assetPath);
-                Assert.That(importer.forceToMono, Is.True, assetPath);
-                bool isBgm = resPath.Contains("/BGM/");
+                Assert.That(importer.forceToMono, Is.EqualTo(!isBgm), assetPath);
                 Assert.That(importer.defaultSampleSettings.loadType,
                     Is.EqualTo(isBgm ? AudioClipLoadType.CompressedInMemory : AudioClipLoadType.DecompressOnLoad),
                     assetPath);
@@ -200,6 +220,52 @@ namespace MmorpgClient.Tests.EditMode.Audio
             Assert.That(AudioMixMath.ResolveBattleFxAudioCue("wuxing_tu_quake", out bool duckTu, out _, out _),
                 Is.EqualTo("Battle/sfx_wuxing_tu"));
             Assert.That(duckTu, Is.True);
+        }
+
+        [Test]
+        public void SceneBgmRouter_CoversAllWendaoStyleBiomesAndBattleReturn()
+        {
+            Assert.That(AudioMixMath.ResolveSceneBgmCue(0u), Is.EqualTo(AudioMixMath.BgmLogin));
+            Assert.That(AudioMixMath.ResolveSceneBgmCue(1u, "main"), Is.EqualTo(AudioMixMath.BgmCityMain));
+            Assert.That(AudioMixMath.ResolveSceneBgmCue(3u, "village"), Is.EqualTo(AudioMixMath.BgmVillagePastoral));
+            Assert.That(AudioMixMath.ResolveSceneBgmCue(4u, "qinglan-town"), Is.EqualTo(AudioMixMath.BgmVillagePastoral));
+            Assert.That(AudioMixMath.ResolveSceneBgmCue(6u, "canglan-harbor"), Is.EqualTo(AudioMixMath.BgmHarborWater));
+            Assert.That(AudioMixMath.ResolveSceneBgmCue(15u, "yunyin-estate"), Is.EqualTo(AudioMixMath.BgmSectImmortal));
+            Assert.That(AudioMixMath.ResolveSceneBgmCue(27u, "taixuan-temple"), Is.EqualTo(AudioMixMath.BgmSectImmortal));
+            Assert.That(AudioMixMath.ResolveSceneBgmCue(18000u, "summit-snow"), Is.EqualTo(AudioMixMath.BgmMountainMajestic));
+            Assert.That(AudioMixMath.ResolveSceneBgmCue(10u, "xuanyuan-tomb-f1"), Is.EqualTo(AudioMixMath.BgmDungeonMystery));
+            Assert.That(AudioMixMath.ResolveSceneBgmCue(28u, "wulong-cavern"), Is.EqualTo(AudioMixMath.BgmDungeonMystery));
+            Assert.That(AudioMixMath.ResolveSceneBgmCue(0u, "XuanyuanTombF2"), Is.EqualTo(AudioMixMath.BgmDungeonMystery));
+            Assert.That(AudioMixMath.ResolveBattleBgmCue(false), Is.EqualTo(AudioMixMath.BgmBattleNormal));
+            Assert.That(AudioMixMath.ResolveBattleBgmCue(true), Is.EqualTo(AudioMixMath.BgmBattleBoss));
+
+            _service = GameAudioService.CreateForTests();
+            _service.EnterSceneMusic(10u, "xuanyuan-tomb-f1");
+            Assert.That(_service.CurrentBgmCue, Is.EqualTo(AudioMixMath.BgmDungeonMystery));
+            _service.EnterBattleMusic(isBossOrRanked: true);
+            Assert.That(_service.CurrentBgmCue, Is.EqualTo(AudioMixMath.BgmBattleBoss));
+            _service.ExitBattleToSceneMusic();
+            Assert.That(_service.CurrentBgmCue, Is.EqualTo(AudioMixMath.BgmDungeonMystery),
+                "战斗结束后应精准切回玩家所在地图的场景音乐，而非硬切回主城");
+        }
+
+        [Test]
+        public void SkillCastAndHitImpactRouter_SeparatesCastVsHitAndRotatesVariants()
+        {
+            Assert.That(AudioMixMath.ResolveSkillCastCue(1101u), Is.EqualTo("Battle/sfx_cast_jin"));
+            Assert.That(AudioMixMath.ResolveSkillCastCue(1202u), Is.EqualTo("Battle/sfx_cast_lei"));
+            Assert.That(AudioMixMath.ResolveSkillCastCue(1303u), Is.EqualTo("Battle/sfx_cast_mu"));
+            Assert.That(AudioMixMath.ResolveSkillCastCue(15401u), Is.EqualTo("Battle/sfx_cast_shui"));
+            Assert.That(AudioMixMath.ResolveSkillCastCue(15201u), Is.EqualTo("Battle/sfx_cast_huo"));
+            Assert.That(AudioMixMath.ResolveSkillCastCue(15501u), Is.EqualTo("Battle/sfx_cast_tu"));
+            Assert.That(AudioMixMath.ResolveSkillCastCue(0u, "heal_ring"), Is.EqualTo("Battle/sfx_cast_charge"));
+
+            Assert.That(AudioMixMath.ResolveHitImpactCue(false, false, false, 0u), Is.EqualTo("Battle/sfx_hit_normal"));
+            Assert.That(AudioMixMath.ResolveHitImpactCue(false, false, false, 1u), Is.EqualTo("Battle/sfx_hit_normal_v2"));
+            Assert.That(AudioMixMath.ResolveHitImpactCue(false, false, true, 0u), Is.EqualTo("Battle/sfx_hit_magic"));
+            Assert.That(AudioMixMath.ResolveHitImpactCue(false, false, true, 1u), Is.EqualTo("Battle/sfx_hit_magic_v2"));
+            Assert.That(AudioMixMath.ResolveHitImpactCue(true, false, false, 0u), Is.EqualTo("Battle/sfx_hit_crit"));
+            Assert.That(AudioMixMath.ResolveHitImpactCue(false, true, false, 0u), Is.EqualTo("Battle/sfx_hit_block"));
         }
 
         [Test]

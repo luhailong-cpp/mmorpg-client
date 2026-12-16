@@ -2894,7 +2894,7 @@ namespace MmorpgClient.Game
                     Presentation?.BeginCastPresentation(ev.SkillTableId);
                 if (World.TryGetActor(ev.Entity, out var caster))
                 {
-                    SkillFx.PlayCast(caster.Go);
+                    SkillFx.PlayCast(caster.Go, ev.SkillTableId);
                     foreach (var tid in ev.TargetEntity)
                     {
                         if (World.TryGetActor(tid, out var tv))
@@ -2902,7 +2902,7 @@ namespace MmorpgClient.Game
                             SkillFx.PlayBeam(caster.Go.transform.position + UnityEngine.Vector3.up,
                                              tv.Go.transform.position + UnityEngine.Vector3.up,
                                              new Color(1f, 0.9f, 0.3f));
-                            SkillFx.PlayHit(tv.Go, new Color(1f, 0.2f, 0.2f));
+                            SkillFx.PlayHitWithFeel(tv.Go, caster.Go.transform.position, new Color(1f, 0.2f, 0.2f), isCrit: false, skillId: ev.SkillTableId);
                         }
                     }
                 }

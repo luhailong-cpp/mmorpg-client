@@ -1,15 +1,28 @@
 {
   "name": "MmorpgClient.Tests.EditMode.Social",
   "rootNamespace": "MmorpgClient.Tests.EditMode.Social",
-  "references": ["MmorpgClient", "UnityEngine.UI", "Unity.TextMeshPro"],
-  "includePlatforms": ["Editor"],
+  "references": [
+    "MmorpgClient",
+    "MmorpgClient.Table",
+    "MmorpgClient.Localization",
+    "MmorpgClient.Proto",
+    "UnityEngine.UI",
+    "Unity.TextMeshPro"
+  ],
+  "includePlatforms": [
+    "Editor"
+  ],
   "excludePlatforms": [],
   "allowUnsafeCode": false,
   "overrideReferences": true,
-  "precompiledReferences": ["Google.Protobuf.dll"],
+  "precompiledReferences": [
+    "Google.Protobuf.dll"
+  ],
   "autoReferenced": false,
   "defineConstraints": [],
   "versionDefines": [],
   "noEngineReferences": false,
-  "optionalUnityReferences": ["TestAssemblies"]
+  "optionalUnityReferences": [
+    "TestAssemblies"
+  ]
 }

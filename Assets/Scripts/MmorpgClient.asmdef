@@ -2,6 +2,9 @@
   "name": "MmorpgClient",
   "rootNamespace": "MmorpgClient",
   "references": [
+    "MmorpgClient.Table",
+    "MmorpgClient.Localization",
+    "MmorpgClient.Proto",
     "UnityEngine.UI",
     "Unity.TextMeshPro",
     "Unity.Purchasing"
