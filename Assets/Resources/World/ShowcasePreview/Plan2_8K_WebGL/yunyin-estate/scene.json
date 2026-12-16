@@ -3,7 +3,7 @@
   "mapKey": "yunyin-estate",
   "sceneId": 15,
   "name": "云隐仙府（方案2 · WebGL 8K 1×超采 ~38px/m + ≤2048流式分块 + 共享透明物件库）",
-  "hasAlpha": true,
+  "hasAlpha": false,
   "plateTarget": [
     8192,
     4608
