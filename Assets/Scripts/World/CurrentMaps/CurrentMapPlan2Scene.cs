@@ -153,7 +153,7 @@ namespace MmorpgClient.World.CurrentMaps
 
             string[] candidates = isWebGl
                 ? (isMain
-                    ? new[] { Plan2_16KWebGlRootPrefix, Plan2_8KWebGlRootPrefix, Plan2_16KRootPrefix }
+                    ? new[] { Plan2_32KRootPrefix, Plan2_16KWebGlRootPrefix, Plan2_8KWebGlRootPrefix, Plan2_16KRootPrefix }
                     : new[] { Plan2_8KWebGlRootPrefix, Plan2_16KRootPrefix })
                 : (isMain
                     ? new[] { Plan2_32KRootPrefix, Plan2_16KRootPrefix, Plan2_8KWebGlRootPrefix }

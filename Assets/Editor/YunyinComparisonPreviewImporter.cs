@@ -26,8 +26,14 @@ namespace MmorpgClient.Editor.CurrentMaps
 
         private static bool IsTiledPlate(string path)
             => (path.IndexOf("/Plan2_16K/", StringComparison.OrdinalIgnoreCase) >= 0 ||
-                path.IndexOf("/Plan2_16K_WebGL/", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                path.IndexOf("/Plan2_8K_WebGL/", StringComparison.OrdinalIgnoreCase) >= 0 ||
                 path.IndexOf("/Plan2_32K/", StringComparison.OrdinalIgnoreCase) >= 0) &&
+               path.IndexOf("/tiles/", StringComparison.OrdinalIgnoreCase) >= 0;
+
+        // 32K/16K 分片在 WebGL 端自动降半为 16K/8K（2048 -> 1024），无需磁盘另存第二套 WebGL 重复贴图。
+        private static bool ShouldHalveOnWebGl(string path)
+            => (path.IndexOf("/Plan2_32K/", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                path.IndexOf("/Plan2_16K/", StringComparison.OrdinalIgnoreCase) >= 0) &&
                path.IndexOf("/tiles/", StringComparison.OrdinalIgnoreCase) >= 0;
 
         private static bool IsMicroDetail(string path)
@@ -38,10 +44,10 @@ namespace MmorpgClient.Editor.CurrentMaps
         private void OnPreprocessTexture()
         {
             if (!IsPreviewTexture(assetPath)) return;
-            ApplySettings((TextureImporter)assetImporter, IsTiledPlate(assetPath), IsMicroDetail(assetPath), ResolveMaxTextureSize(assetPath));
+            ApplySettings((TextureImporter)assetImporter, IsTiledPlate(assetPath), IsMicroDetail(assetPath), ResolveMaxTextureSize(assetPath), ShouldHalveOnWebGl(assetPath));
         }
 
-        private static void ApplySettings(TextureImporter importer, bool isTiledPlate, bool isMicroDetail, int maxTextureSize)
+        private static void ApplySettings(TextureImporter importer, bool isTiledPlate, bool isMicroDetail, int maxTextureSize, bool halveOnWebGl)
         {
             importer.textureType = TextureImporterType.Default;
             importer.textureShape = TextureImporterShape.Texture2D;
@@ -64,12 +70,26 @@ namespace MmorpgClient.Editor.CurrentMaps
             defaults.textureCompression = TextureImporterCompression.Uncompressed;
             importer.SetPlatformTextureSettings(defaults);
 
-            foreach (var platform in new[] { "Standalone", "Android", "iPhone", "WebGL" })
+            foreach (var platform in new[] { "Standalone", "Android", "iPhone" })
             {
                 var settings = importer.GetPlatformTextureSettings(platform);
                 settings.overridden = false;
                 importer.SetPlatformTextureSettings(settings);
             }
+
+            var webgl = importer.GetPlatformTextureSettings("WebGL");
+            if (halveOnWebGl)
+            {
+                webgl.overridden = true;
+                webgl.maxTextureSize = 1024;
+                webgl.format = TextureImporterFormat.Automatic;
+                webgl.textureCompression = TextureImporterCompression.Compressed;
+            }
+            else
+            {
+                webgl.overridden = false;
+            }
+            importer.SetPlatformTextureSettings(webgl);
         }
 
         private static void EnsureImportedSettings()
@@ -88,10 +108,15 @@ namespace MmorpgClient.Editor.CurrentMaps
                     if (importer == null) continue;
                     bool isTiled = IsTiledPlate(path);
                     bool isMicro = IsMicroDetail(path);
+                    bool wantWebGlHalf = ShouldHalveOnWebGl(path);
                     int wantMaxSize = ResolveMaxTextureSize(path);
                     bool wantMipmap = !isTiled;
                     var wantWrap = isMicro ? TextureWrapMode.Repeat : TextureWrapMode.Clamp;
                     var defaults = importer.GetDefaultPlatformTextureSettings();
+                    var webgl = importer.GetPlatformTextureSettings("WebGL");
+                    bool webglNeedsFix = wantWebGlHalf
+                        ? (!webgl.overridden || webgl.maxTextureSize != 1024 || webgl.textureCompression != TextureImporterCompression.Compressed)
+                        : webgl.overridden;
                     bool needsFix =
                         importer.maxTextureSize != wantMaxSize ||
                         defaults.maxTextureSize != wantMaxSize ||
@@ -99,9 +124,10 @@ namespace MmorpgClient.Editor.CurrentMaps
                         importer.mipmapEnabled != wantMipmap ||
                         importer.textureCompression != TextureImporterCompression.Uncompressed ||
                         !importer.alphaIsTransparency ||
-                        defaults.format != TextureImporterFormat.RGBA32;
+                        defaults.format != TextureImporterFormat.RGBA32 ||
+                        webglNeedsFix;
                     if (!needsFix) continue;
-                    ApplySettings(importer, isTiled, isMicro, wantMaxSize);
+                    ApplySettings(importer, isTiled, isMicro, wantMaxSize, wantWebGlHalf);
                     importer.SaveAndReimport();
                     fixedCount++;
                 }

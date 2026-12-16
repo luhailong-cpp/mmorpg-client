@@ -209,11 +209,11 @@ namespace MmorpgClient.World.CurrentMaps
         {
             if (_playerController == null || GameplayInputGate.IsKeyboardBlocked) return;
             if (Input.GetKeyDown(KeyCode.Alpha0)) SetMode(PreviewMode.Original);
-            else if (Input.GetKeyDown(KeyCode.Alpha8) && _currentMap?.HasPlan2_16K == true) SetMode(PreviewMode.Plan2_16KSpring);
-            else if (Input.GetKeyDown(KeyCode.Alpha9) && _currentMap?.HasPlan2_16K == true) SetMode(PreviewMode.Plan2_16KMidAutumn);
+            else if (Input.GetKeyDown(KeyCode.Alpha8) && (_currentMap?.HasPlan2_16K == true || _currentMap?.HasPlan2_32K == true)) SetMode(PreviewMode.Plan2_16KSpring);
+            else if (Input.GetKeyDown(KeyCode.Alpha9) && (_currentMap?.HasPlan2_16K == true || _currentMap?.HasPlan2_32K == true)) SetMode(PreviewMode.Plan2_16KMidAutumn);
             else if (Input.GetKeyDown(KeyCode.T)) ToggleForce1xDensity();
             else if (Input.GetKeyDown(KeyCode.H)) ToggleHdClarity();
-            else if (Input.GetKeyDown(KeyCode.K) && _currentMap?.HasPlan2_32K == true) TogglePrefer32K();
+            else if (Input.GetKeyDown(KeyCode.K) && _currentMap?.HasPlan2_32K == true && _currentMap?.HasPlan2_16K == true) TogglePrefer32K();
             else if (Input.GetKeyDown(KeyCode.LeftBracket) && _maps.Count > 1)
                 LoadMapAt((_currentMapIndex - 1 + _maps.Count) % _maps.Count, _activeMode);
             else if (Input.GetKeyDown(KeyCode.RightBracket) && _maps.Count > 1)
@@ -334,7 +334,7 @@ namespace MmorpgClient.World.CurrentMaps
             => mode == PreviewMode.Plan2_16KSpring || mode == PreviewMode.Plan2_16KMidAutumn;
 
         private bool Use32KActive(CandidateMap map)
-            => _prefer32K && map != null && map.HasPlan2_32K;
+            => map != null && map.HasPlan2_32K && (_prefer32K || !map.HasPlan2_16K);
 
         private float ResolveWorldScale(CandidateMap map, PreviewMode mode)
         {
@@ -525,7 +525,8 @@ namespace MmorpgClient.World.CurrentMaps
 
             // 直接解析原版 source + walkmask，绕开 ModularMaps 并发覆盖。
             var orig = CurrentMapData.Parse(map.AssetKey, map.AssetSceneId, sourceAsset.text, maskAsset.text);
-            var plan2Mask = Resources.Load<TextAsset>(Plan2_16KRootPrefix + map.Key + "/walkmask_plan2");
+            var plan2Mask = Resources.Load<TextAsset>(Plan2_16KRootPrefix + map.Key + "/walkmask_plan2")
+                ?? Resources.Load<TextAsset>(Plan2_32KRootPrefix + map.Key + "/walkmask_plan2");
             plan2ExpandedData = plan2Mask != null
                 ? CurrentMapData.Parse(map.AssetKey, map.AssetSceneId, sourceAsset.text, plan2Mask.text)
                 : null;
@@ -1081,14 +1082,14 @@ namespace MmorpgClient.World.CurrentMaps
                         break;
                     case PreviewMode.Plan2_16KSpring:
                         badgeText = Use32KActive(_currentMap)
-                            ? $"【方案2 · 真32K双倍主城({_activeWorldScale:0.#}×流式) · 春节】{_currentMap.Name}  (ID {_currentMap.SceneId} · {_currentMap.Key})"
-                            : $"【方案2 · 真16K极清({_activeWorldScale:0.#}×流式) · 春节】{_currentMap.Name}  (ID {_currentMap.SceneId} · {_currentMap.Key})";
+                            ? $"【方案2 · 真32K大主城({_activeWorldScale:0.##}×流式) · 春节】{_currentMap.Name}  (ID {_currentMap.SceneId} · {_currentMap.Key})"
+                            : $"【方案2 · 真16K极清({_activeWorldScale:0.##}×流式) · 春节】{_currentMap.Name}  (ID {_currentMap.SceneId} · {_currentMap.Key})";
                         badgeColor = new Color(1.0f, 0.92f, 0.40f);
                         break;
                     default:
                         badgeText = Use32KActive(_currentMap)
-                            ? $"【方案2 · 真32K双倍主城({_activeWorldScale:0.#}×流式) · 中秋】{_currentMap.Name}  (ID {_currentMap.SceneId} · {_currentMap.Key})"
-                            : $"【方案2 · 真16K极清({_activeWorldScale:0.#}×流式) · 中秋】{_currentMap.Name}  (ID {_currentMap.SceneId} · {_currentMap.Key})";
+                            ? $"【方案2 · 真32K大主城({_activeWorldScale:0.##}×流式) · 中秋】{_currentMap.Name}  (ID {_currentMap.SceneId} · {_currentMap.Key})"
+                            : $"【方案2 · 真16K极清({_activeWorldScale:0.##}×流式) · 中秋】{_currentMap.Name}  (ID {_currentMap.SceneId} · {_currentMap.Key})";
                         badgeColor = new Color(0.55f, 0.98f, 1.0f);
                         break;
                 }
@@ -1100,14 +1101,15 @@ namespace MmorpgClient.World.CurrentMaps
             }
 
             // 2. 左上角对比切换与目录路径标注面板（仅保留 16K / 32K 与原版）
-            float panelHeight = (_currentMap != null && _currentMap.HasPlan2_32K) ? 314f : 282f;
+            bool canToggle32K = _currentMap != null && _currentMap.HasPlan2_32K && _currentMap.HasPlan2_16K;
+            float panelHeight = canToggle32K ? 314f : 282f;
             GUI.Box(new Rect(16f, 64f, 540f, panelHeight), "地图方案对比台（原版 vs 16K / 32K 极清）");
 
             if (_maps.Count > 0 && _currentMap != null)
             {
                 string avail = "原版"
                     + (_currentMap.HasPlan2_16K ? " | 16K" : "")
-                    + (_currentMap.HasPlan2_32K ? " | 32K(2×)" : "");
+                    + (_currentMap.HasPlan2_32K ? $" | 32K({_currentMap.Plan2_32KWorldScale:0.##}×)" : "");
 
                 bool prevEnabled = GUI.enabled;
                 GUI.enabled = _maps.Count > 1;
@@ -1151,12 +1153,12 @@ namespace MmorpgClient.World.CurrentMaps
                     ToggleHdClarity();
 
                 float statusY = 258f;
-                if (_currentMap.HasPlan2_32K)
+                if (canToggle32K)
                 {
                     if (GUI.Button(new Rect(28f, 256f, 516f, 28f),
                         _prefer32K
-                            ? "[K] 归元城专属：当前 真32K 2×双倍主城（按 K 实时切回 16K 1×原尺寸对比）"
-                            : "[K] 归元城专属：当前 16K 1×原尺寸（按 K 切回 真32K 2×双倍主城）"))
+                            ? $"[K] {_currentMap.Name}专属：当前 真32K {_currentMap.Plan2_32KWorldScale:0.##}×大主城（按 K 实时切回 16K 1×原尺寸对比）"
+                            : $"[K] {_currentMap.Name}专属：当前 16K 1×原尺寸（按 K 切回 真32K {_currentMap.Plan2_32KWorldScale:0.##}×大主城）"))
                         TogglePrefer32K();
                     statusY = 290f;
                 }
