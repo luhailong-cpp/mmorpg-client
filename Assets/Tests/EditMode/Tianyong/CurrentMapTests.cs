@@ -108,7 +108,7 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
                 new Vector3(148.266339535f, 0f, 120.533616179f), // 中央码头
                 new Vector3(239.644502001f, 0f, 242.844505022f), // 北鱼市
                 new Vector3(288.710859205f, 0f, 247.466325457f), // 北码头
-                new Vector3(196.266330985f, 0f, 44.4445403606f), // 船厂前场
+                new Vector3(180f, 0f, 50f), // 船厂前场
             };
             foreach (var target in destinations)
             {
@@ -229,7 +229,7 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
                     block: new[] { new Vector3(39.25f, 0f, 135.75f), new Vector3(76.75f, 0f, 122.25f), new Vector3(99.25f, 0f, 127.75f), new Vector3(124.25f, 0f, 115.25f), new Vector3(78.25f, 0f, 34.75f) }),
                 (id: 15u, key: "yunyin-estate", name: "云隐仙府", rev: "yunyin-estate-20261128-v001", alpha: true,
                     lw: 4096, lh: 2048, cornerTile: "r02_c04", tilePx: 1024,
-                    walk: new[] { new Vector3(64.25f, 0f, 18.25f), new Vector3(53.25f, 0f, 76.75f), new Vector3(69.75f, 0f, 89.25f), new Vector3(118.25f, 0f, 98.25f), new Vector3(156.25f, 0f, 91.25f), new Vector3(180.25f, 0f, 50.25f), new Vector3(196.25f, 0f, 82.25f) },
+                    walk: new[] { new Vector3(64.25f, 0f, 18.25f), new Vector3(53.25f, 0f, 72.0f), new Vector3(69.75f, 0f, 89.25f), new Vector3(118.25f, 0f, 98.25f), new Vector3(156.25f, 0f, 91.25f), new Vector3(180.25f, 0f, 50.25f), new Vector3(196.25f, 0f, 82.25f) },
                     block: new[] { new Vector3(54.25f, 0f, 58.25f), new Vector3(53.25f, 0f, 82.25f), new Vector3(68.25f, 0f, 96.25f), new Vector3(156.25f, 0f, 100.25f), new Vector3(184.25f, 0f, 92.25f), new Vector3(232.25f, 0f, 64.25f), new Vector3(120.25f, 0f, 2.25f) }),
                 (id: 8000u, key: "map08000", name: "地图 08000", rev: "pc08000-taiji-hd4x-20261202", alpha: false,
                     lw: 2048, lh: 1536, cornerTile: "r06_c08", tilePx: 1024,
@@ -237,12 +237,12 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
                     block: new[] { new Vector3(32.25f, 0f, 55.25f), new Vector3(98.25f, 0f, 82.25f), new Vector3(132.25f, 0f, 95.25f), new Vector3(167.25f, 0f, 123.25f), new Vector3(159.25f, 0f, 28.25f), new Vector3(176.25f, 0f, 28.25f), new Vector3(112.25f, 0f, 64.25f), new Vector3(70.25f, 0f, 139.25f) }),
                 (id: 1u, key: "main", name: "归元城", rev: "rebuild-20261204-hd4x-pure-q", alpha: false,
                     lw: 8192, lh: 4096, cornerTile: "r10_c20", tilePx: 2048,
-                    walk: new[] { new Vector3(35f, 0f, 132.5f), new Vector3(40f, 0f, 103.75f), new Vector3(208f, 0f, 96f), new Vector3(273.75f, 0f, 140.625f), new Vector3(65f, 0f, 70.625f), new Vector3(240f, 0f, 28f), new Vector3(266f, 0f, 21f), new Vector3(131f, 0f, 11f), new Vector3(29f, 0f, 20f) },
-                    block: new[] { new Vector3(56f, 0f, 96f), new Vector3(32f, 0f, 48f), new Vector3(140f, 0f, 103.75f), new Vector3(208f, 0f, 122.5f), new Vector3(240f, 0f, 120f), new Vector3(144f, 0f, 35f), new Vector3(240f, 0f, 72f), new Vector3(53.125f, 0f, 24f) }),
+                    walk: new[] { new Vector3(35f, 0f, 132.5f), new Vector3(40f, 0f, 103.75f), new Vector3(208f, 0f, 96f), new Vector3(273.75f, 0f, 140.625f), new Vector3(65f, 0f, 70.625f), new Vector3(240f, 0f, 28f), new Vector3(266f, 0f, 21f), new Vector3(131f, 0f, 11f), new Vector3(29f, 0f, 20f), new Vector3(252f, 0f, 70f) },
+                    block: new[] { new Vector3(56f, 0f, 96f), new Vector3(32f, 0f, 48f), new Vector3(140f, 0f, 103.75f), new Vector3(208f, 0f, 122.5f), new Vector3(240f, 0f, 120f), new Vector3(95f, 0f, 76f), new Vector3(252f, 0f, 99f), new Vector3(53.125f, 0f, 24f) }),
                 (id: 40140u, key: "map40140", name: "地图 40140", rev: "pc40140-hd4x-20261202", alpha: false,
                     lw: 1536, lh: 1024, cornerTile: "r06_c09", tilePx: 1024,
                     walk: new[] { new Vector3(14f, 0f, 63.5f), new Vector3(37.5f, 0f, 73.5f), new Vector3(68.5f, 0f, 87.5f), new Vector3(118f, 0f, 44f), new Vector3(83f, 0f, 80.5f), new Vector3(58f, 0f, 17.5f), new Vector3(46f, 0f, 10.5f), new Vector3(90f, 0f, 30f) },
-                    block: new[] { new Vector3(24f, 0f, 66f), new Vector3(14f, 0f, 36f), new Vector3(42f, 0f, 60f), new Vector3(110f, 0f, 34f), new Vector3(116f, 0f, 74f), new Vector3(148f, 0f, 48f), new Vector3(80f, 0f, 2f) }),
+                    block: new[] { new Vector3(24f, 0f, 66f), new Vector3(14f, 0f, 36f), new Vector3(36f, 0f, 44f), new Vector3(92f, 0f, 46f), new Vector3(116f, 0f, 74f), new Vector3(148f, 0f, 48f), new Vector3(80f, 0f, 2f) }),
                 (id: 30u, key: "map14-courtyard", name: "古庙庭院", rev: "pc08000-map14-courtyard-hd-v001", alpha: false,
                     lw: 2048, lh: 1536, cornerTile: "r06_c08", tilePx: 1024,
                     walk: new[] { new Vector3(5.25f, 0f, 136.75f), new Vector3(185.25f, 0f, 6.75f), new Vector3(47.25f, 0f, 6.75f), new Vector3(139.25f, 0f, 132.75f), new Vector3(111.25f, 0f, 56.75f), new Vector3(5.25f, 0f, 64.75f) },
