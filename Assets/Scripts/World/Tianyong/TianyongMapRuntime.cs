@@ -55,6 +55,12 @@ namespace MmorpgClient.World.Tianyong
             var selected = FindForServerScene(_activeSceneConfigId)?.ForAppearance(appearance);
             if (selected == null) return false;
             if (selected.ContentIdentity == _currentMap.ContentIdentity) return true;
+            if (_map != null && _currentMap.SharesNavigationWith(selected) && _map.TrySwitchAppearanceInPlace(selected.Appearance))
+            {
+                _currentMap = selected;
+                _appearance = selected.Appearance;
+                return true;
+            }
             return TryInstallMap(selected, true, true);
         }
 

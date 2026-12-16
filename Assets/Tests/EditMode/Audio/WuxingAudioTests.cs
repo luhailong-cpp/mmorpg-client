@@ -228,19 +228,19 @@ namespace MmorpgClient.Tests.EditMode.Audio
             Assert.That(AudioMixMath.ResolveSceneBgmCue(0u), Is.EqualTo(AudioMixMath.BgmLogin));
             Assert.That(AudioMixMath.ResolveSceneBgmCue(1u, "main"), Is.EqualTo(AudioMixMath.BgmCityMain));
             Assert.That(AudioMixMath.ResolveSceneBgmCue(3u, "village"), Is.EqualTo(AudioMixMath.BgmVillagePastoral));
-            Assert.That(AudioMixMath.ResolveSceneBgmCue(4u, "qinglan-town"), Is.EqualTo(AudioMixMath.BgmVillagePastoral));
+            Assert.That(AudioMixMath.ResolveSceneBgmCue(34u, "waterfall-town"), Is.EqualTo(AudioMixMath.BgmVillagePastoral));
             Assert.That(AudioMixMath.ResolveSceneBgmCue(6u, "canglan-harbor"), Is.EqualTo(AudioMixMath.BgmHarborWater));
             Assert.That(AudioMixMath.ResolveSceneBgmCue(15u, "yunyin-estate"), Is.EqualTo(AudioMixMath.BgmSectImmortal));
-            Assert.That(AudioMixMath.ResolveSceneBgmCue(27u, "taixuan-temple"), Is.EqualTo(AudioMixMath.BgmSectImmortal));
+            Assert.That(AudioMixMath.ResolveSceneBgmCue(30u, "map14-courtyard"), Is.EqualTo(AudioMixMath.BgmSectImmortal));
             Assert.That(AudioMixMath.ResolveSceneBgmCue(18000u, "summit-snow"), Is.EqualTo(AudioMixMath.BgmMountainMajestic));
-            Assert.That(AudioMixMath.ResolveSceneBgmCue(10u, "xuanyuan-tomb-f1"), Is.EqualTo(AudioMixMath.BgmDungeonMystery));
-            Assert.That(AudioMixMath.ResolveSceneBgmCue(28u, "wulong-cavern"), Is.EqualTo(AudioMixMath.BgmDungeonMystery));
-            Assert.That(AudioMixMath.ResolveSceneBgmCue(0u, "XuanyuanTombF2"), Is.EqualTo(AudioMixMath.BgmDungeonMystery));
+            Assert.That(AudioMixMath.ResolveSceneBgmCue(40140u, "map40140"), Is.EqualTo(AudioMixMath.BgmDungeonMystery));
+            Assert.That(AudioMixMath.ResolveSceneBgmCue(50001u, "map50001"), Is.EqualTo(AudioMixMath.BgmDungeonMystery));
+            Assert.That(AudioMixMath.ResolveSceneBgmCue(0u, "DungeonCrypt"), Is.EqualTo(AudioMixMath.BgmDungeonMystery));
             Assert.That(AudioMixMath.ResolveBattleBgmCue(false), Is.EqualTo(AudioMixMath.BgmBattleNormal));
             Assert.That(AudioMixMath.ResolveBattleBgmCue(true), Is.EqualTo(AudioMixMath.BgmBattleBoss));
 
             _service = GameAudioService.CreateForTests();
-            _service.EnterSceneMusic(10u, "xuanyuan-tomb-f1");
+            _service.EnterSceneMusic(40140u, "map40140");
             Assert.That(_service.CurrentBgmCue, Is.EqualTo(AudioMixMath.BgmDungeonMystery));
             _service.EnterBattleMusic(isBossOrRanked: true);
             Assert.That(_service.CurrentBgmCue, Is.EqualTo(AudioMixMath.BgmBattleBoss));

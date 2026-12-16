@@ -410,17 +410,8 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
             {
                 "main",
                 "yunyin-estate",
-                "taixuan-temple",
-                "qinglan-town",
-                "dieyun-pass",
                 "map40140",
-                "map41081",
-                "tingzhu-village",
-                "chitao-market",
-                "map01000",
-                "windmoon-garden",
                 "map23007",
-                "palace-gallery",
                 "waterwheel-courtyard",
                 "map14-courtyard"
             };

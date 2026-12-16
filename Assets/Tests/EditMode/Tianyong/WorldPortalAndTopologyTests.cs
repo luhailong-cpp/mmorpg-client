@@ -35,7 +35,7 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
             Assert.That(graph.Regions.Count, Is.EqualTo(7), "新世界地图应包含全部 7 大地理模块");
 
             var catalogIds = CurrentMapCatalog.All.Select(m => m.SceneConfigId).ToArray();
-            Assert.That(catalogIds.Length, Is.GreaterThanOrEqualTo(48));
+            Assert.That(catalogIds.Length, Is.EqualTo(20));
 
             // 7 大地理模块应无遗漏、无重复地覆盖全部已接入地图
             var covered = new HashSet<uint>();
@@ -68,7 +68,7 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
             var hops = CrossMapRoutePlanner.ComputeHopsFromRoot(graph, 1u);
             Assert.That(hops.Count, Is.EqualTo(catalogIds.Length));
             Assert.That(hops[1u], Is.EqualTo(0));
-            Assert.That(hops[4u], Is.EqualTo(1));
+            Assert.That(hops[34u], Is.EqualTo(1));
         }
 
         [Test]
@@ -119,19 +119,19 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
             Assert.That(fast.HopCount, Is.EqualTo(2));
             Assert.That(fast.Steps[0].ToSceneId, Is.EqualTo(3u), "Dijkstra 应避开 600m 长步行中转图而选择总耗时更短路线");
 
-            // 真实 48 图跨图规划：归元城(1) -> 轩辕坟三层(22) 与 山顶雪区(18000)
+            // 真实 20 图跨图规划：归元城(1) -> 幽洞石厅(8100) 与 山顶雪区(18000)
             var realGraph = WorldPortalCatalog.Graph;
-            var toTomb3 = CrossMapRoutePlanner.PlanMinHops(realGraph, 1u, 22u);
-            Assert.That(toTomb3.Reachable, Is.True);
-            Assert.That(toTomb3.Steps[0].FromSceneId, Is.EqualTo(1u));
-            Assert.That(toTomb3.Steps[^1].ToSceneId, Is.EqualTo(22u));
-            for (int i = 1; i < toTomb3.Steps.Count; ++i)
-                Assert.That(toTomb3.Steps[i].FromSceneId, Is.EqualTo(toTomb3.Steps[i - 1].ToSceneId));
+            var toCavern = CrossMapRoutePlanner.PlanMinHops(realGraph, 1u, 8100u);
+            Assert.That(toCavern.Reachable, Is.True);
+            Assert.That(toCavern.Steps[0].FromSceneId, Is.EqualTo(1u));
+            Assert.That(toCavern.Steps[^1].ToSceneId, Is.EqualTo(8100u));
+            for (int i = 1; i < toCavern.Steps.Count; ++i)
+                Assert.That(toCavern.Steps[i].FromSceneId, Is.EqualTo(toCavern.Steps[i - 1].ToSceneId));
 
             // 封印某边后自动绕行其他路径
-            uint blockedPortal = toTomb3.Steps[0].PortalId;
+            uint blockedPortal = toCavern.Steps[0].PortalId;
             var rerouted = CrossMapRoutePlanner.PlanShortestTime(
-                realGraph, 1u, 150.0, 64.0, 22u, edgeFilter: e => e.PortalId != blockedPortal);
+                realGraph, 1u, 150.0, 64.0, 8100u, edgeFilter: e => e.PortalId != blockedPortal);
             Assert.That(rerouted.Reachable, Is.True);
             Assert.That(rerouted.Steps.Any(s => s.PortalId == blockedPortal), Is.False);
         }
@@ -244,15 +244,15 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
                         seenSubMaps.Add(sid);
                     }
                 }
-                Assert.That(seenSubMaps.Count, Is.EqualTo(48), "7 个模块点击展开应覆盖全部 48 张小地图");
+                Assert.That(seenSubMaps.Count, Is.EqualTo(20), "7 个模块点击展开应覆盖全部 20 张小地图");
 
                 // 点击模块内小地图直接进入目标图
                 uint directScene = 0u;
                 string directAppearance = null;
                 window.AppearanceTravelRequested += (s, a) => { directScene = s; directAppearance = a; };
                 window.OpenRegionPanel("underworld");
-                FindButton(root.transform, "WorldMapSubMap_22").onClick.Invoke();
-                Assert.That(directScene, Is.EqualTo(22u));
+                FindButton(root.transform, "WorldMapSubMap_8100").onClick.Invoke();
+                Assert.That(directScene, Is.EqualTo(8100u));
                 Assert.That(directAppearance, Is.EqualTo("spring"));
                 Assert.That(window.IsRegionPanelVisible, Is.False);
 

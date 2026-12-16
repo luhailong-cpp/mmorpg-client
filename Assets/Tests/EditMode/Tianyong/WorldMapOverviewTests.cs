@@ -345,15 +345,15 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
 
             var canglan = WorldMapOverviewModels.FindHabitat(6u);
             var yuexi = WorldMapOverviewModels.FindHabitat(3u);
-            var qinglan = WorldMapOverviewModels.FindHabitat(4u);
+            var waterfall = WorldMapOverviewModels.FindHabitat(34u);
             Assert.That(WorldMapOverviewModels.FindHabitat(2u), Is.Null);
             Assert.That(WorldMapOverviewModels.FindHabitat(5u), Is.Null);
             Assert.That(canglan.HasValue && canglan.Value.DungeonConfigId == 202u && canglan.Value.TideDungeonConfigId == 212u, Is.True);
             Assert.That(yuexi.HasValue && yuexi.Value.DungeonConfigId == 203u && yuexi.Value.TideDungeonConfigId == 213u, Is.True);
-            Assert.That(qinglan.HasValue && qinglan.Value.DungeonConfigId == 205u && qinglan.Value.TideDungeonConfigId == 215u, Is.True);
+            Assert.That(waterfall.HasValue && waterfall.Value.DungeonConfigId == 205u && waterfall.Value.TideDungeonConfigId == 215u, Is.True);
             Assert.That(WorldMapOverviewModels.FormatHabitatSummary(6u), Does.Contain("桂灯童"));
             Assert.That(WorldMapOverviewModels.FormatHabitatSummary(3u), Does.Contain("绯耳灵"));
-            Assert.That(WorldMapOverviewModels.FormatHabitatSummary(4u), Does.Contain("露华灵"));
+            Assert.That(WorldMapOverviewModels.FormatHabitatSummary(34u), Does.Contain("露华灵"));
 
             var tideOverview = new WorldMapOverviewSnapshot(
                 1u, 1000UL, 1000UL, System.Array.Empty<WorldMapOverviewItem>(),

@@ -78,7 +78,8 @@ namespace MmorpgClient.Game.Appearance
         public const uint BlessingTemplateMin = 1u;
         public const uint BlessingTemplateMax = 8u;
         public const uint SafeSceneGuiyuanCity = 1u;
-        public const uint SafeSceneQinglanTown = 4u;
+        public const uint SafeSceneWaterfallTown = 34u;
+        public const uint SafeSceneQinglanTown = SafeSceneWaterfallTown;
         public const string QuietModePrefsKey = "xuanming.city_celebration.quiet_mode";
         public const float DefaultLionParadeSpeed = 6.2f;
 

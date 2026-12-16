@@ -56,8 +56,9 @@ namespace MmorpgClient.World.CurrentMaps
                 renderer.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
                 renderer.receiveShadows = false;
                 instance.ConfigureCurrentMapTiles(definition);
-                var modularScene = CurrentMapModularScene.TryAttach(root, instance, definition);
-                instance.SetOcclusion(modularScene != null
+                var plan2Scene = CurrentMapPlan2Scene.TryAttach(root, instance, definition);
+                var modularScene = plan2Scene == null ? CurrentMapModularScene.TryAttach(root, instance, definition) : null;
+                instance.SetOcclusion(plan2Scene != null || modularScene != null
                     ? MapOcclusionRenderer.AttachPropDepthOnly(root, definition.WorldRect)
                     : MapOcclusionRenderer.TryAttachFromResources(root, definition.ResourceFolder, definition.WorldRect, definition.Key));
                 CurrentMapAtmosphere.Attach(root, instance, definition);

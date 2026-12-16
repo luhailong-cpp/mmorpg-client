@@ -86,18 +86,6 @@ namespace MmorpgClient.World.CurrentMaps
                     new WaterZoneSpec(32.3f, 41.6f, 8.5f, 4.8f, -26.5f),
                     new WaterZoneSpec(131.4f, 109.1f, 7.5f, 4.5f, -26.5f),
                 },
-                ["hefeng-water-pavilion"] = new[]
-                {
-                    new WaterZoneSpec(119.5f, 135.4f, 24.0f, 12.0f, 0f),
-                    new WaterZoneSpec(96.6f, 98.8f, 24.0f, 13.0f, 0f),
-                    new WaterZoneSpec(203.2f, 180.8f, 22.0f, 18.0f, 0f),
-                },
-                ["map01000"] = new[]
-                {
-                    new WaterZoneSpec(86.8f, 81.6f, 38.0f, 14.0f, -20.0f),
-                    new WaterZoneSpec(-70.0f, -79.4f, 40.0f, 18.0f, -24.0f),
-                    new WaterZoneSpec(-137.7f, -0.4f, 24.0f, 34.0f, 0f),
-                },
                 ["village"] = new[]
                 {
                     new WaterZoneSpec(204.1f, 111.4f, 86.0f, 96.0f, 0f),

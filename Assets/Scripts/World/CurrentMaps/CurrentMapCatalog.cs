@@ -140,6 +140,7 @@ namespace MmorpgClient.World.CurrentMaps
                         loaded.SetPixelsPerWorldUnit((float)((double)manifest.columns * manifest.tilePixels / manifest.worldRect.width));
                 }
                 CurrentMapModularScene.TryApplyNavigationOverride(Key, loaded);
+                CurrentMapPlan2Scene.TryApplyMetadataOverride(Key, loaded);
                 if (!loaded.IsWalkable(loaded.Spawn))
                     throw new InvalidOperationException($"Current map spawn is not walkable: {Key} {loaded.Spawn}");
                 _data = loaded;

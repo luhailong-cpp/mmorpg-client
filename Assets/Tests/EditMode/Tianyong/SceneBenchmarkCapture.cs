@@ -67,8 +67,8 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
                 Path.Combine(outDir, stageTag + "_main_12.png"), includeCast: true, neutralPreEditMode);
             CaptureMapView(stageTag, "main", "spring", 16f, new Vector3(68f, 0f, 94f), 1920, 1080,
                 Path.Combine(outDir, stageTag + "_main_canal_16.png"), includeCast: false, neutralPreEditMode);
-            CaptureMapView(stageTag, "dieyun-pass", "spring", 24f, null, 1920, 1080,
-                Path.Combine(outDir, stageTag + "_dieyun_24.png"), includeCast: true, neutralPreEditMode);
+            CaptureMapView(stageTag, "waterfall-town", "spring", 24f, null, 1920, 1080,
+                Path.Combine(outDir, stageTag + "_waterfall_24.png"), includeCast: true, neutralPreEditMode);
 
             Debug.Log("[SceneBenchmarkCapture] Saved screenshots for stage=" + stageTag + " to " + outDir);
         }

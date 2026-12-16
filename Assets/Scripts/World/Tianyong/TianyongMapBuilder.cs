@@ -29,11 +29,23 @@ namespace MmorpgClient.World.Tianyong
         internal readonly Dictionary<Vector2Int, GameObject> _chunks = new();
         internal readonly List<Material> _materials = new();
         private MmorpgClient.World.CurrentMaps.CurrentMapTileStreaming _currentMapTiles;
+        private MmorpgClient.World.CurrentMaps.CurrentMapPlan2Scene _plan2Scene;
         private MmorpgClient.World.Occlusion.MapOcclusionRenderer _occlusion;
 
         public MmorpgClient.World.Occlusion.MapOcclusionRenderer Occlusion => _occlusion;
+        public MmorpgClient.World.CurrentMaps.CurrentMapPlan2Scene Plan2Scene => _plan2Scene;
 
         internal void SetOcclusion(MmorpgClient.World.Occlusion.MapOcclusionRenderer occlusion) => _occlusion = occlusion;
+
+        internal void ConfigurePlan2Scene(MmorpgClient.World.CurrentMaps.CurrentMapPlan2Scene plan2Scene)
+            => _plan2Scene = plan2Scene;
+
+        internal bool TrySwitchAppearanceInPlace(string appearance)
+        {
+            if (_plan2Scene == null) return false;
+            _plan2Scene.SetAppearance(appearance);
+            return true;
+        }
 
         internal void ConfigureCurrentMapTiles(string key)
             => ConfigureCurrentMapTiles(MmorpgClient.World.CurrentMaps.CurrentMapCatalog.Find(key));
@@ -47,7 +59,8 @@ namespace MmorpgClient.World.Tianyong
 
         public void UpdateCityTiles(Camera camera, Vector3? worldFocus = null)
         {
-            _currentMapTiles?.Tick(camera, worldFocus);
+            if (_plan2Scene != null) _plan2Scene.Tick(camera, worldFocus);
+            else _currentMapTiles?.Tick(camera, worldFocus);
         }
 
         public void UpdateVisibleChunks(Vector3 focus, int radius = 3)
@@ -68,6 +81,7 @@ namespace MmorpgClient.World.Tianyong
         {
             _authoredNavigation?.Dispose();
             _authoredNavigation = null;
+            if (_plan2Scene != null) { _plan2Scene.ReleaseAll(); _plan2Scene = null; }
             if (_currentMapTiles != null) _currentMapTiles.ReleaseAll();
             if (_occlusion != null)
             {

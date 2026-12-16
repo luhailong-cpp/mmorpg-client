@@ -256,7 +256,7 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
 
             _window.SetOverview(TideOverview(true), 10f);
             Assert.That(banner.gameObject.activeInHierarchy, Is.True);
-            Assert.That(FindText("WorldMapTideHeadline"), Is.EqualTo("灵潮涌动 · 青岚镇"));
+            Assert.That(FindText("WorldMapTideHeadline"), Is.EqualTo("灵潮涌动 · 瀑布镇"));
             Assert.That(FindText("WorldMapTideCountdown"), Is.EqualTo("剩余 34:50"));
             Assert.That(quickTravel.interactable, Is.True);
             quickTravel.onClick.Invoke();
@@ -286,16 +286,16 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
             _window.SetOverview(TideOverview(true));
             var onlinePins = _window.Root.GetComponentsInChildren<Button>(false)
                 .Where(button => button.name.StartsWith("WorldMapPin_")).Select(button => button.name).ToArray();
-            var expected = new[] { "WorldMapPin_1", "WorldMapPin_2", "WorldMapPin_4" };
+            var expected = new[] { "WorldMapPin_1", "WorldMapPin_6", "WorldMapPin_34" };
             if (CurrentMapCatalog.FindForOnline(3)?.CanTravelOnline == true)
                 expected = expected.Append("WorldMapPin_3").ToArray();
             Assert.That(onlinePins, Is.EquivalentTo(expected));
 
-            Click("WorldMapPin_4");
+            Click("WorldMapPin_34");
             Assert.That(FindRect(_root.transform, "WorldTravelOptions").gameObject.activeInHierarchy, Is.True);
-            Assert.That(_window.SelectedSceneConfigId, Is.EqualTo(4));
+            Assert.That(_window.SelectedSceneConfigId, Is.EqualTo(34));
 
-            var pin = FindButton("WorldMapPin_4").transform;
+            var pin = FindButton("WorldMapPin_34").transform;
             var badges = new[] { "WorldMapPinHeat", "WorldMapPinTide", "WorldMapPinHotspot", "WorldMapPinMerchant" };
             foreach (string badge in badges)
                 Assert.That(FindRect(pin, badge).gameObject.activeInHierarchy, Is.True, badge);
@@ -358,14 +358,14 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
         {
             ulong nowMs = active == false ? 6_100_000UL : 3_900_000UL;
             WorldTideSnapshotModel tide = active.HasValue
-                ? new WorldTideSnapshotModel(active.Value, 3600UL, 4u, 40001UL, 1u, 3_600_000UL, 6_000_000UL, 7_200_000UL)
+                ? new WorldTideSnapshotModel(active.Value, 3600UL, 34u, 40001UL, 1u, 3_600_000UL, 6_000_000UL, 7_200_000UL)
                 : null;
             return new WorldMapOverviewSnapshot(1, nowMs, nowMs, new[]
             {
                 new WorldMapOverviewItem(1, 12, 1, global::WorldMapHeatLevel.Crowded, 10001, 1, false, false),
-                new WorldMapOverviewItem(2, 0, 1, global::WorldMapHeatLevel.Quiet, 20001, 1, false, false),
-                new WorldMapOverviewItem(4, 3, 1, global::WorldMapHeatLevel.Active, 40001, 1, active == true, true),
-            }, tide, 4u);
+                new WorldMapOverviewItem(6, 0, 1, global::WorldMapHeatLevel.Quiet, 20001, 1, false, false),
+                new WorldMapOverviewItem(34, 3, 1, global::WorldMapHeatLevel.Active, 40001, 1, active == true, true),
+            }, tide, 34u);
         }
 
         private void AssertVisibleDestinations(CityTravelDestination[] expected)

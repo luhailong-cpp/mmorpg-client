@@ -846,12 +846,6 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                     OnlineAvailable = map.CanTravelOnline
                 });
             }
-            if (CurrentMapCatalog.Find(4u) == null)
-                destinations.Add(new CityTravelDestination
-                {
-                    SceneConfigId = 4, Name = UiText.Get(UiTextIds.UI_GAMEPLAY_1180), Description = UiText.Get(UiTextIds.UI_GAMEPLAY_1181),
-                    Available = false, OnlineAvailable = false
-                });
             return destinations.ToArray();
         }
 

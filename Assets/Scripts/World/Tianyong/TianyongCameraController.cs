@@ -112,9 +112,15 @@ namespace MmorpgClient.World.Tianyong
         }
 
         public static readonly Color Map08100DeepRockClearColor = new Color32(14, 12, 16, 255);
+        public static readonly Color FloatingCloudMistClearColor = new Color(0.84f, 0.90f, 0.89f, 1f);
 
-        public static Color? ResolveSceneBackgroundColorOverride(uint sceneConfigId)
-            => sceneConfigId == 8100u ? Map08100DeepRockClearColor : (Color?)null;
+        public static Color? ResolveSceneBackgroundColorOverride(uint sceneConfigId) => sceneConfigId switch
+        {
+            8100u => Map08100DeepRockClearColor,
+            15u => FloatingCloudMistClearColor,
+            50001u => FloatingCloudMistClearColor,
+            _ => (Color?)null,
+        };
 
         /// <summary>按超高清地图实际像素密度放宽最近缩放（1080p 半高 540px 对应 1:1 源纹素清晰度，钳制至 [8, 24]）。</summary>
         public static float? ResolveMapMinimumZoom(uint sceneConfigId, float pixelsPerWorldUnit)
@@ -142,7 +148,9 @@ namespace MmorpgClient.World.Tianyong
                 ? new Color(0.025f, 0.055f, 0.11f)
                 : theme == TianyongTheme.Snow
                     ? new Color(0.60f, 0.76f, 0.88f)
-                    : new Color(0.35f, 0.72f, 0.92f);
+                    : paintedCity
+                        ? new Color(0.08f, 0.12f, 0.12f, 1f)
+                        : new Color(0.35f, 0.72f, 0.92f);
 
             _topDown = paintedCity;
             _bounds = paintedCity

@@ -101,7 +101,7 @@ namespace MmorpgClient.Tests.EditMode.CityNpc
             Assert.That(CityNpcCatalog.ResolveMapDisplayName(1u), Is.EqualTo("归元城"));
             Assert.That(CityNpcCatalog.ResolveMapDisplayName(6u), Is.EqualTo("沧澜港"));
             Assert.That(CityNpcCatalog.ResolveMapDisplayName(3u), Is.EqualTo("月汐湾"));
-            Assert.That(CityNpcCatalog.ResolveMapDisplayName(4u), Is.EqualTo("青岚镇"));
+            Assert.That(CityNpcCatalog.ResolveMapDisplayName(34u), Is.EqualTo("瀑布镇"));
         }
 
         [Test]
@@ -181,7 +181,7 @@ namespace MmorpgClient.Tests.EditMode.CityNpc
 
             var f1 = CityNpcCatalog.DrawWuxingFortune(10001UL, day1UtcMs, 6u);
             var f1Again = CityNpcCatalog.DrawWuxingFortune(10001UL, day1UtcMs + 3_600_000UL, 6u);
-            var fTide4 = CityNpcCatalog.DrawWuxingFortune(10001UL, day1UtcMs, 4u);
+            var fTide4 = CityNpcCatalog.DrawWuxingFortune(10001UL, day1UtcMs, 34u);
             var fDay2 = CityNpcCatalog.DrawWuxingFortune(10001UL, day2UtcMs, 6u);
 
             Assert.That(f1.DateKeyUtc8, Is.EqualTo(f1Again.DateKeyUtc8));
@@ -189,7 +189,7 @@ namespace MmorpgClient.Tests.EditMode.CityNpc
             Assert.That(f1.SignGrade, Is.EqualTo(f1Again.SignGrade));
             Assert.That(f1.OverheadTag, Is.EqualTo(f1Again.OverheadTag));
             Assert.That(f1.TravelHint, Does.Contain("沧澜港"));
-            Assert.That(fTide4.TravelHint, Does.Contain("青岚镇"));
+            Assert.That(fTide4.TravelHint, Does.Contain("瀑布镇"));
             Assert.That(fDay2.DateKeyUtc8, Is.Not.EqualTo(f1.DateKeyUtc8));
         }
 

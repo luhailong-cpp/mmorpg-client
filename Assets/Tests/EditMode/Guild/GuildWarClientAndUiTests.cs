@@ -561,7 +561,7 @@ namespace MmorpgClient.Tests.EditMode.Guild
                 // 野外 3D 灵脉战旗实景实体与底栏旗台动作条
                 Assert.That(GuildWarLeylineWorldBanner.LeylineIdForScene(6u), Is.EqualTo(1u));
                 Assert.That(GuildWarLeylineWorldBanner.LeylineIdForScene(2u), Is.EqualTo(0u));
-                Assert.That(GuildWarLeylineWorldBanner.LeylineIdForScene(4u), Is.EqualTo(2u));
+                Assert.That(GuildWarLeylineWorldBanner.LeylineIdForScene(34u), Is.EqualTo(2u));
                 Assert.That(GuildWarLeylineWorldBanner.LeylineIdForScene(5u), Is.EqualTo(0u));
                 Assert.That(GuildWarLeylineWorldBanner.LeylineIdForScene(3u), Is.EqualTo(3u));
                 Assert.That(GuildWarLeylineWorldBanner.LeylineIdForScene(1u), Is.EqualTo(0u));
