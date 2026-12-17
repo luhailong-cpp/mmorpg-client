@@ -1,3 +1,3 @@
 # 32 permanently deleted maps (including taoliu-forest, map08100, waterwheel-courtyard, and map50001) have been removed across Client and Server repos.
-# 5 reserved 16K-only test maps (map01007, village, map15000, map03000, map08000) are archived in F:/work/image (protected from cleanup) and excluded from active Client/Server until explicitly re-enabled.
-# Active in-game maps: 11 (+ main_32k 2x Guiyuan City).
+# 6 detached/reserved 16K-only maps (map01007, village, map15000, map03000, map08000, canglan-harbor) are archived in F:/work/image and excluded from active Client/Server until explicitly re-enabled.
+# Active in-game maps: 10 (+ main_32k 2x Guiyuan City & map40140_32k 4.75x Map 40140).

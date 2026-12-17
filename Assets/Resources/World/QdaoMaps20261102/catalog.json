@@ -24,28 +24,6 @@
       ]
     },
     {
-      "key": "canglan-harbor",
-      "sceneId": 6,
-      "name": "沧澜港",
-      "revision": "canglan-harbor-20261128-v001",
-      "clientOnly": false,
-      "defaultAppearance": "spring",
-      "appearances": [
-        {
-          "id": "spring",
-          "resourceRoot": "World/QdaoMaps20261102/canglan-harbor/canglan-harbor-20261128-v001/spring/ac60977706a2119809d0988b80b3a3d4ef09096e8bcd38063b4d853b8fdbd985/",
-          "layoutSha256": "ac60977706a2119809d0988b80b3a3d4ef09096e8bcd38063b4d853b8fdbd985",
-          "artStatus": "formal_art_delivery"
-        },
-        {
-          "id": "mid-autumn",
-          "resourceRoot": "World/QdaoMaps20261102/canglan-harbor/canglan-harbor-20261128-v001/mid-autumn/6335a0fe971a63ba71babefa623b8945e74e02cf88e10d75e60c24c913336c13/",
-          "layoutSha256": "6335a0fe971a63ba71babefa623b8945e74e02cf88e10d75e60c24c913336c13",
-          "artStatus": "formal_art_delivery"
-        }
-      ]
-    },
-    {
       "key": "summit-snow",
       "sceneId": 18000,
       "name": "山顶雪区",

@@ -12,7 +12,7 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
     {
         [TestCase("main", 30)]
         [TestCase("yunyin-estate", 15)]
-        [TestCase("canglan-harbor", 15)]
+        [TestCase("map09000", 15)]
         [TestCase("waterfall-town", 15)]
         public void Plan2MapAttachesStreamingTilesSortedQStylePropsAndSwapsFestivalsInPlace(string mapKey, int minProps)
         {

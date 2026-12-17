@@ -873,7 +873,7 @@ namespace MmorpgClient.Game.Guild
         public static string SceneName(uint sceneConfigId) => sceneConfigId switch
         {
             1 => UiText.Get(UiTextIds.GAME_GUILD_0250),
-            6 => UiText.Get(UiTextIds.GAME_GUILD_0251),
+            9000 => UiText.Get(UiTextIds.GAME_GUILD_0251),
             23007 => UiText.Get(UiTextIds.GAME_GUILD_0252),
             34 => UiText.Get(UiTextIds.GAME_GUILD_0253),
             _ => sceneConfigId == 0 ? UiText.Get(UiTextIds.GAME_GUILD_0254) : UiText.Get(UiTextIds.GAME_GUILD_0255) + sceneConfigId.ToString(CultureInfo.InvariantCulture),

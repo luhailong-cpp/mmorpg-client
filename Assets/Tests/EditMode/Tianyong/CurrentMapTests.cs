@@ -70,74 +70,8 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
             Assert.That(CurrentMapCatalog.FindForOnline("main"), Is.SameAs(main));
             Assert.That(main.SharesNavigationWith(waterfall), Is.False);
             Assert.That(main.Spawn, Is.EqualTo(new Vector3(150f, 0f, 64f)));
-            foreach (uint removedId in new[] { 2u, 4u, 5u, 7u, 8u, 9u, 10u, 13u, 26u, 27u, 32u, 8001u, 11005u, 19003u, 33009u })
+            foreach (uint removedId in new[] { 2u, 4u, 5u, 6u, 7u, 8u, 9u, 10u, 13u, 26u, 27u, 32u, 8001u, 11005u, 19003u, 33009u })
                 Assert.That(CurrentMapCatalog.Find(removedId), Is.Null);
-        }
-
-        [Test]
-        public void InstalledCanglanHarborSharesNavigationAcrossFestivalsAndEnablesOnlineTravel()
-        {
-            var spring = CurrentMapCatalog.Find(6u);
-            Assert.That(spring, Is.Not.Null);
-            Assert.That(spring.Key, Is.EqualTo("canglan-harbor"));
-            Assert.That(spring.Name, Is.EqualTo("沧澜港"));
-            Assert.That(spring.Revision, Is.EqualTo("canglan-harbor-20261128-v001"));
-            Assert.That(spring.Appearance, Is.EqualTo("spring"));
-            Assert.That(spring.CanTravelOnline, Is.True);
-            Assert.That(CurrentMapCatalog.FindForOnline(6u), Is.SameAs(spring));
-            Assert.That(CurrentMapCatalog.FindForOnline("canglan-harbor"), Is.SameAs(spring));
-
-            var midAutumn = spring.ForAppearance("mid-autumn");
-            Assert.That(midAutumn, Is.Not.Null);
-            Assert.That(midAutumn.CanTravelOnline, Is.True);
-            Assert.That(spring.SharesNavigationWith(midAutumn), Is.True);
-            Assert.That(spring.ForAppearance("normal"), Is.Null);
-            Assert.That(spring.Spawn.x, Is.EqualTo(23.110906512290242f).Within(0.001f));
-            Assert.That(spring.Spawn.y, Is.EqualTo(0f));
-            Assert.That(spring.Spawn.z, Is.EqualTo(129.4218017965555f).Within(0.001f));
-            Assert.That(spring.WorldRect, Is.EqualTo(new Rect(0f, -49.52916717529297f, 369.52911376953125f, 369.52911376953125f)));
-            Assert.That(spring.EffectiveWorldRect.xMin, Is.EqualTo(0f));
-            Assert.That(spring.EffectiveWorldRect.yMin, Is.GreaterThanOrEqualTo(0f));
-            Assert.That(spring.EffectiveWorldRect.xMax, Is.LessThanOrEqualTo(320f));
-            Assert.That(spring.EffectiveWorldRect.yMax, Is.LessThanOrEqualTo(320f));
-
-            var navigation = spring.CreateNavigation();
-            var destinations = new[]
-            {
-                new Vector3(120.889067839f, 0f, 126.221802367f), // 中央石阶
-                new Vector3(148.266339535f, 0f, 120.533616179f), // 中央码头
-                new Vector3(239.644502001f, 0f, 242.844505022f), // 北鱼市
-                new Vector3(288.710859205f, 0f, 247.466325457f), // 北码头
-                new Vector3(180f, 0f, 50f), // 船厂前场
-            };
-            foreach (var target in destinations)
-            {
-                var path = navigation.FindPath(spring.Spawn, target);
-                Assert.That(path.Count, Is.GreaterThanOrEqualTo(2), "Path missing to " + target);
-                Assert.That(Vector3.Distance(path[path.Count - 1], target), Is.LessThan(2f), "Path did not reach " + target);
-            }
-            // 水面、北鱼市货摊、官署室内、船体与右/下填充边均应阻挡。
-            Assert.That(navigation.IsWalkable(new Vector3(270.22177312672136f, 0f, 159.99997509270906f)), Is.False);
-            Assert.That(navigation.IsWalkable(new Vector3(195.55542048290374f, 0f, 230.75541780441995f)), Is.False);
-            Assert.That(navigation.IsWalkable(new Vector3(142.22179592549801f, 0f, 99.19998592212798f)), Is.False);
-            Assert.That(navigation.IsWalkable(new Vector3(145.0663401044905f, 0f, 190.2217909671366f)), Is.False);
-            Assert.That(navigation.IsWalkable(new Vector3(331.99881315231323f, 0f, 256.84799844026566f)), Is.False);
-            Assert.That(navigation.IsWalkable(new Vector3(72.17365503311157f, 0f, -15.60754930973053f)), Is.False);
-
-            foreach (var appearance in new[] { spring, midAutumn })
-            {
-                var layout = appearance.LoadTexture();
-                Assert.That(layout.width, Is.EqualTo(4096));
-                Assert.That(layout.height, Is.EqualTo(4096));
-                Assert.That(layout.mipmapCount, Is.EqualTo(1));
-                foreach (var tileId in new[] { "r01_c01", "r04_c04" })
-                {
-                    var tile = Resources.Load<Texture2D>(appearance.ResourceFolder + "tiles/" + tileId);
-                    Assert.That(tile, Is.Not.Null);
-                    Assert.That(tile.width, Is.EqualTo(1024));
-                    Assert.That(tile.height, Is.EqualTo(1024));
-                }
-            }
         }
 
         [Test]
@@ -468,7 +402,7 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
         }
 
         [TestCase("main", 1u)]
-        [TestCase("canglan-harbor", 6u)]
+        [TestCase("map09000", 9000u)]
         [TestCase("map23007", 23007u)]
         [TestCase("waterfall-town", 34u)]
         public void DeliveredMapBuildsMatchingTextureNavigationAndNoLegacyLayers(string key, uint scene)
@@ -523,11 +457,11 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
         }
 
         [TestCase("main", true)]
-        [TestCase("canglan-harbor", true)]
+        [TestCase("map09000", true)]
         [TestCase("map23007", true)]
         [TestCase("waterfall-town", true)]
         [TestCase("main", false)]
-        [TestCase("canglan-harbor", false)]
+        [TestCase("map09000", false)]
         [TestCase("map23007", false)]
         [TestCase("waterfall-town", false)]
         public void FarOffMapServerCorrectionRecoversToThisMapsWalkableSpawn(string key, bool explicitSpawn)
@@ -562,7 +496,7 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
             {
                 runtime.Initialize(null, null, null, null);
                 GameObject previous = null;
-                foreach (uint scene in new[] { 1u, 23007u, 6u, 34u, 18000u, 20000u, 1u })
+                foreach (uint scene in new[] { 1u, 23007u, 9000u, 34u, 18000u, 20000u, 1u })
                 {
                     Invoke(runtime, "HandleLocalPlayerChanged", (object)null);
                     Invoke(runtime, "EnterScene", scene);

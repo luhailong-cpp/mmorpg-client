@@ -12,7 +12,6 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
     public sealed class FestivalRegionMapTests
     {
         [TestCase(1u)]
-        [TestCase(6u)]
         [TestCase(15u)]
         [TestCase(30u)]
         [TestCase(34u)]

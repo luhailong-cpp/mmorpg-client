@@ -559,7 +559,8 @@ namespace MmorpgClient.Tests.EditMode.Guild
                 Assert.That(FindButton(win.AlertRoot, "AlertActionFeud"), Is.Not.Null);
 
                 // 野外 3D 灵脉战旗实景实体与底栏旗台动作条
-                Assert.That(GuildWarLeylineWorldBanner.LeylineIdForScene(6u), Is.EqualTo(1u));
+                Assert.That(GuildWarLeylineWorldBanner.LeylineIdForScene(9000u), Is.EqualTo(1u));
+                Assert.That(GuildWarLeylineWorldBanner.LeylineIdForScene(6u), Is.EqualTo(0u));
                 Assert.That(GuildWarLeylineWorldBanner.LeylineIdForScene(2u), Is.EqualTo(0u));
                 Assert.That(GuildWarLeylineWorldBanner.LeylineIdForScene(34u), Is.EqualTo(2u));
                 Assert.That(GuildWarLeylineWorldBanner.LeylineIdForScene(5u), Is.EqualTo(0u));
@@ -568,7 +569,7 @@ namespace MmorpgClient.Tests.EditMode.Guild
                 Assert.That(GuildWarLeylineWorldBanner.LeylineIdForScene(1u), Is.EqualTo(0u));
 
                 var ley1 = _client.Overview.Leylines[0];
-                banner.Sync(6u, ley1, 10002UL, _client.EstimatedServerNowMs, true, new UnityEngine.Vector3(10f, 0f, 10f));
+                banner.Sync(9000u, ley1, 10002UL, _client.EstimatedServerNowMs, true, new UnityEngine.Vector3(10f, 0f, 10f));
                 Assert.That(banner.IsActive, Is.True);
                 Assert.That(banner.ActiveLeylineId, Is.EqualTo(1u));
                 Assert.That(banner.RootObject, Is.Not.Null);
@@ -576,7 +577,7 @@ namespace MmorpgClient.Tests.EditMode.Guild
                 banner.Tick(1.25f);
 
                 var hud = new GuildWarFieldHud(host.transform);
-                hud.SetContext(_client, 10002UL, 6u);
+                hud.SetContext(_client, 10002UL, 9000u);
                 hud.UpdateBannerDistance(7.2f);
                 Assert.That(FindButton(hud.Root, "FieldLeylineFlagBtn"), Is.Not.Null);
                 FindButton(hud.Root, "FieldLeylineFlagBtn").onClick.Invoke();

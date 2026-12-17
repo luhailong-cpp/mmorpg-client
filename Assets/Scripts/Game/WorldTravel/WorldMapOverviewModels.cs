@@ -368,8 +368,8 @@ namespace MmorpgClient.Game.WorldTravel
         {
             switch (sceneConfigId)
             {
-                case 6u:
-                    return new WorldMapHabitatInfo(6u, 202u, 212u, UiText.Get(UiTextIds.GAME_WORLDTRAVEL_0048), UiText.Get(UiTextIds.GAME_WORLDTRAVEL_0049),
+                case 9000u:
+                    return new WorldMapHabitatInfo(9000u, 202u, 212u, UiText.Get(UiTextIds.GAME_WORLDTRAVEL_0048), UiText.Get(UiTextIds.GAME_WORLDTRAVEL_0049),
                         UiText.Get(UiTextIds.GAME_WORLDTRAVEL_0050), UiText.Get(UiTextIds.GAME_WORLDTRAVEL_0051));
                 case 23007u:
                     return new WorldMapHabitatInfo(23007u, 203u, 213u, UiText.Get(UiTextIds.GAME_WORLDTRAVEL_0052), UiText.Get(UiTextIds.GAME_WORLDTRAVEL_0053),

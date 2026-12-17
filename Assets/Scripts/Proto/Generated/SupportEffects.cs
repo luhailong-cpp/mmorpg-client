@@ -33,23 +33,23 @@ public static partial class SupportEffectsReflection {
           "AQoWU3VwcG9ydEVmZmVjdEJyZWFrZG93bhIQCghjb21wbGV0ZRgBIAEoCBIX",
           "Cg90b3RhbF9ib251c19icHMYAiABKAESGQoRZXF1aXBtZW50X2NhcF9icHMY",
           "AyABKA0SJQoHc291cmNlcxgEIAMoCzIULlN1cHBvcnRFZmZlY3RTb3VyY2Ui",
-          "hAIKE1N1cHBvcnRTa2lsbFByZXZpZXcSFgoOc2tpbGxfdGFibGVfaWQYASAB",
+          "ggIKE1N1cHBvcnRTa2lsbFByZXZpZXcSFgoOc2tpbGxfdGFibGVfaWQYASAB",
           "KA0SEwoLZWZmZWN0X2tpbmQYAiABKA0SFgoOcmVmZXJlbmNlX3JhbmsYAyAB",
           "KA0SDwoHbGVhcm5lZBgEIAEoCBIQCghjb21wbGV0ZRgFIAEoCBISCgpiYXNl",
           "X3ZhbHVlGAYgASgBEhcKD3JlZmVyZW5jZV92YWx1ZRgHIAEoBBIaChJvdXRn",
           "b2luZ19ib251c19icHMYCCABKAESGgoSb3JpZ2luYWxfbWFuYV9jb3N0GAkg",
-          "ASgEEhEKCW1hbmFfY29zdBgKIAEoBBINCgVzY29wZRgLIAEoCSK5AQoUU3Vw",
-          "cG9ydEVmZmVjdFN1bW1hcnkSKAoHaGVhbGluZxgBIAEoCzIXLlN1cHBvcnRF",
-          "ZmZlY3RCcmVha2Rvd24SJwoGc2hpZWxkGAIgASgLMhcuU3VwcG9ydEVmZmVj",
-          "dEJyZWFrZG93bhImCghwcmV2aWV3cxgDIAMoCzIULlN1cHBvcnRTa2lsbFBy",
-          "ZXZpZXcSEQoJaW5fYmF0dGxlGAQgASgIEhMKC3JvdW5kX2luZGV4GAUgASgN",
-          "QhJaEGNvbW1vbi9jb21wb25lbnRiBnByb3RvMw=="));
+          "ASgEEhEKCW1hbmFfY29zdBgKIAEoBEoECAsQDFIFc2NvcGUiuQEKFFN1cHBv",
+          "cnRFZmZlY3RTdW1tYXJ5EigKB2hlYWxpbmcYASABKAsyFy5TdXBwb3J0RWZm",
+          "ZWN0QnJlYWtkb3duEicKBnNoaWVsZBgCIAEoCzIXLlN1cHBvcnRFZmZlY3RC",
+          "cmVha2Rvd24SJgoIcHJldmlld3MYAyADKAsyFC5TdXBwb3J0U2tpbGxQcmV2",
+          "aWV3EhEKCWluX2JhdHRsZRgEIAEoCBITCgtyb3VuZF9pbmRleBgFIAEoDUIS",
+          "WhBjb21tb24vY29tcG9uZW50YgZwcm90bzM="));
     descriptor = pbr::FileDescriptor.FromGeneratedCode(descriptorData,
         new pbr::FileDescriptor[] { },
         new pbr::GeneratedClrTypeInfo(null, null, new pbr::GeneratedClrTypeInfo[] {
           new pbr::GeneratedClrTypeInfo(typeof(global::SupportEffectSource), global::SupportEffectSource.Parser, new[]{ "Kind", "Name", "ItemId", "AffixId", "SkillTableId", "BuffInstanceId", "RawBonusBps", "EffectiveBonusBps", "Conditional", "Reason", "RemainRounds", "Infinite", "EffectKind", "SourceCapBps" }, null, null, null, null),
           new pbr::GeneratedClrTypeInfo(typeof(global::SupportEffectBreakdown), global::SupportEffectBreakdown.Parser, new[]{ "Complete", "TotalBonusBps", "EquipmentCapBps", "Sources" }, null, null, null, null),
-          new pbr::GeneratedClrTypeInfo(typeof(global::SupportSkillPreview), global::SupportSkillPreview.Parser, new[]{ "SkillTableId", "EffectKind", "ReferenceRank", "Learned", "Complete", "BaseValue", "ReferenceValue", "OutgoingBonusBps", "OriginalManaCost", "ManaCost", "Scope" }, null, null, null, null),
+          new pbr::GeneratedClrTypeInfo(typeof(global::SupportSkillPreview), global::SupportSkillPreview.Parser, new[]{ "SkillTableId", "EffectKind", "ReferenceRank", "Learned", "Complete", "BaseValue", "ReferenceValue", "OutgoingBonusBps", "OriginalManaCost", "ManaCost" }, null, null, null, null),
           new pbr::GeneratedClrTypeInfo(typeof(global::SupportEffectSummary), global::SupportEffectSummary.Parser, new[]{ "Healing", "Shield", "Previews", "InBattle", "RoundIndex" }, null, null, null, null)
         }));
   }
@@ -1108,7 +1108,6 @@ public sealed partial class SupportSkillPreview : pb::IMessage<SupportSkillPrevi
     outgoingBonusBps_ = other.outgoingBonusBps_;
     originalManaCost_ = other.originalManaCost_;
     manaCost_ = other.manaCost_;
-    scope_ = other.scope_;
     _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
   }
 
@@ -1247,18 +1246,6 @@ public sealed partial class SupportSkillPreview : pb::IMessage<SupportSkillPrevi
     }
   }
 
-  /// <summary>Field number for the "scope" field.</summary>
-  public const int ScopeFieldNumber = 11;
-  private string scope_ = "";
-  [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-  [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-  public string Scope {
-    get { return scope_; }
-    set {
-      scope_ = pb::ProtoPreconditions.CheckNotNull(value, "value");
-    }
-  }
-
   [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
   [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
   public override bool Equals(object other) {
@@ -1284,7 +1271,6 @@ public sealed partial class SupportSkillPreview : pb::IMessage<SupportSkillPrevi
     if (!pbc::ProtobufEqualityComparers.BitwiseDoubleEqualityComparer.Equals(OutgoingBonusBps, other.OutgoingBonusBps)) return false;
     if (OriginalManaCost != other.OriginalManaCost) return false;
     if (ManaCost != other.ManaCost) return false;
-    if (Scope != other.Scope) return false;
     return Equals(_unknownFields, other._unknownFields);
   }
 
@@ -1302,7 +1288,6 @@ public sealed partial class SupportSkillPreview : pb::IMessage<SupportSkillPrevi
     if (OutgoingBonusBps != 0D) hash ^= pbc::ProtobufEqualityComparers.BitwiseDoubleEqualityComparer.GetHashCode(OutgoingBonusBps);
     if (OriginalManaCost != 0UL) hash ^= OriginalManaCost.GetHashCode();
     if (ManaCost != 0UL) hash ^= ManaCost.GetHashCode();
-    if (Scope.Length != 0) hash ^= Scope.GetHashCode();
     if (_unknownFields != null) {
       hash ^= _unknownFields.GetHashCode();
     }
@@ -1361,10 +1346,6 @@ public sealed partial class SupportSkillPreview : pb::IMessage<SupportSkillPrevi
       output.WriteRawTag(80);
       output.WriteUInt64(ManaCost);
     }
-    if (Scope.Length != 0) {
-      output.WriteRawTag(90);
-      output.WriteString(Scope);
-    }
     if (_unknownFields != null) {
       _unknownFields.WriteTo(output);
     }
@@ -1415,10 +1396,6 @@ public sealed partial class SupportSkillPreview : pb::IMessage<SupportSkillPrevi
       output.WriteRawTag(80);
       output.WriteUInt64(ManaCost);
     }
-    if (Scope.Length != 0) {
-      output.WriteRawTag(90);
-      output.WriteString(Scope);
-    }
     if (_unknownFields != null) {
       _unknownFields.WriteTo(ref output);
     }
@@ -1458,9 +1435,6 @@ public sealed partial class SupportSkillPreview : pb::IMessage<SupportSkillPrevi
     }
     if (ManaCost != 0UL) {
       size += 1 + pb::CodedOutputStream.ComputeUInt64Size(ManaCost);
-    }
-    if (Scope.Length != 0) {
-      size += 1 + pb::CodedOutputStream.ComputeStringSize(Scope);
     }
     if (_unknownFields != null) {
       size += _unknownFields.CalculateSize();
@@ -1503,9 +1477,6 @@ public sealed partial class SupportSkillPreview : pb::IMessage<SupportSkillPrevi
     }
     if (other.ManaCost != 0UL) {
       ManaCost = other.ManaCost;
-    }
-    if (other.Scope.Length != 0) {
-      Scope = other.Scope;
     }
     _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
   }
@@ -1566,10 +1537,6 @@ public sealed partial class SupportSkillPreview : pb::IMessage<SupportSkillPrevi
           ManaCost = input.ReadUInt64();
           break;
         }
-        case 90: {
-          Scope = input.ReadString();
-          break;
-        }
       }
     }
   #endif
@@ -1627,10 +1594,6 @@ public sealed partial class SupportSkillPreview : pb::IMessage<SupportSkillPrevi
         }
         case 80: {
           ManaCost = input.ReadUInt64();
-          break;
-        }
-        case 90: {
-          Scope = input.ReadString();
           break;
         }
       }

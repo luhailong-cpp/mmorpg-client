@@ -137,7 +137,7 @@ namespace MmorpgClient.Game.TrialJournal
         {
             switch (sceneConfigId)
             {
-                case 6u:
+                case 9000u:
                     entryId = 401u; dungeonConfigId = 113u; bossTitle = UiText.Get(UiTextIds.GAME_TRIALJOURNAL_0017); return true;
                 case 34u:
                     entryId = 402u; dungeonConfigId = 114u; bossTitle = UiText.Get(UiTextIds.GAME_TRIALJOURNAL_0018); return true;
@@ -150,7 +150,7 @@ namespace MmorpgClient.Game.TrialJournal
 
         public static string WildSceneName(uint sceneConfigId) => sceneConfigId switch
         {
-            6u => UiText.Get(UiTextIds.GAME_GUILD_0251),
+            9000u => UiText.Get(UiTextIds.GAME_GUILD_0251),
             23007u => UiText.Get(UiTextIds.GAME_GUILD_0252),
             34u => UiText.Get(UiTextIds.GAME_GUILD_0253),
             _ => UiText.Format(UiTextIds.GAME_TRIALJOURNAL_0020,sceneConfigId),
@@ -478,7 +478,7 @@ namespace MmorpgClient.Game.TrialJournal
                     target = new TrialJumpTarget(TrialJumpKind.BossTrial, 109u, 1u, "rescue", UiText.Get(UiTextIds.GAME_TRIALJOURNAL_0062));
                     return true;
                 case "boss_trial:wild:wind":
-                    target = new TrialJumpTarget(TrialJumpKind.BossTrial, 113u, 1u, "wild_wind", UiText.Get(UiTextIds.GAME_TRIALJOURNAL_0065), 6u);
+                    target = new TrialJumpTarget(TrialJumpKind.BossTrial, 113u, 1u, "wild_wind", UiText.Get(UiTextIds.GAME_TRIALJOURNAL_0065), 9000u);
                     return true;
                 case "boss_trial:wild:bell":
                     target = new TrialJumpTarget(TrialJumpKind.BossTrial, 114u, 1u, "wild_bell", UiText.Get(UiTextIds.GAME_TRIALJOURNAL_0066), 34u);

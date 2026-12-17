@@ -99,7 +99,7 @@ namespace MmorpgClient.Tests.EditMode.CityNpc
 
             // 地名映射表同样 100% 去问道化
             Assert.That(CityNpcCatalog.ResolveMapDisplayName(1u), Is.EqualTo("归元城"));
-            Assert.That(CityNpcCatalog.ResolveMapDisplayName(6u), Is.EqualTo("沧澜港"));
+            Assert.That(CityNpcCatalog.ResolveMapDisplayName(9000u), Is.EqualTo("观海长堤"));
             Assert.That(CityNpcCatalog.ResolveMapDisplayName(23007u), Is.EqualTo("听涛渔寨"));
             Assert.That(CityNpcCatalog.ResolveMapDisplayName(34u), Is.EqualTo("瀑布镇"));
         }
@@ -179,16 +179,16 @@ namespace MmorpgClient.Tests.EditMode.CityNpc
             ulong day1UtcMs = 1_764_120_000_000UL;
             ulong day2UtcMs = day1UtcMs + 86_400_000UL;
 
-            var f1 = CityNpcCatalog.DrawWuxingFortune(10001UL, day1UtcMs, 6u);
-            var f1Again = CityNpcCatalog.DrawWuxingFortune(10001UL, day1UtcMs + 3_600_000UL, 6u);
+            var f1 = CityNpcCatalog.DrawWuxingFortune(10001UL, day1UtcMs, 9000u);
+            var f1Again = CityNpcCatalog.DrawWuxingFortune(10001UL, day1UtcMs + 3_600_000UL, 9000u);
             var fTide4 = CityNpcCatalog.DrawWuxingFortune(10001UL, day1UtcMs, 34u);
-            var fDay2 = CityNpcCatalog.DrawWuxingFortune(10001UL, day2UtcMs, 6u);
+            var fDay2 = CityNpcCatalog.DrawWuxingFortune(10001UL, day2UtcMs, 9000u);
 
             Assert.That(f1.DateKeyUtc8, Is.EqualTo(f1Again.DateKeyUtc8));
             Assert.That(f1.ElementName, Is.EqualTo(f1Again.ElementName));
             Assert.That(f1.SignGrade, Is.EqualTo(f1Again.SignGrade));
             Assert.That(f1.OverheadTag, Is.EqualTo(f1Again.OverheadTag));
-            Assert.That(f1.TravelHint, Does.Contain("沧澜港"));
+            Assert.That(f1.TravelHint, Does.Contain("观海长堤"));
             Assert.That(fTide4.TravelHint, Does.Contain("瀑布镇"));
             Assert.That(fDay2.DateKeyUtc8, Is.Not.EqualTo(f1.DateKeyUtc8));
         }
@@ -232,13 +232,13 @@ namespace MmorpgClient.Tests.EditMode.CityNpc
             var state = new CityNpcState();
             state.BindPlayer(8801UL);
 
-            // 1. 顺路捎物：接单 -> 进入无关图不变 -> 进入目标图沧澜港(6)送达 -> 归档计数 +1
+            // 1. 顺路捎物：接单 -> 进入无关图不变 -> 进入目标图观海长堤(9000)送达 -> 归档计数 +1
             Assert.That(state.AcceptErrand("errand_canglan_ink"), Is.True);
             Assert.That(state.AcceptErrand("errand_canglan_ink"), Is.False);
             Assert.That(state.GetErrandStatus("errand_canglan_ink"), Is.EqualTo(CityNpcErrandStatus.Active));
             Assert.That(state.ObserveAuthoritativeScene(1u), Is.False);
             Assert.That(state.ObserveAuthoritativeScene(3u), Is.False);
-            Assert.That(state.ObserveAuthoritativeScene(6u), Is.True);
+            Assert.That(state.ObserveAuthoritativeScene(9000u), Is.True);
             Assert.That(state.GetErrandStatus("errand_canglan_ink"), Is.EqualTo(CityNpcErrandStatus.ReadyToArchive));
             Assert.That(state.ArchiveErrand("errand_canglan_ink"), Is.True);
             Assert.That(state.ArchivedErrandCount, Is.EqualTo(1));

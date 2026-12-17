@@ -343,16 +343,17 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
             Assert.That(WorldMapOverviewModels.FindHabitat(1u), Is.Null);
             Assert.That(WorldMapOverviewModels.FormatHabitatSummary(1u), Is.EqualTo(""));
 
-            var canglan = WorldMapOverviewModels.FindHabitat(6u);
+            var causeway = WorldMapOverviewModels.FindHabitat(9000u);
             var hamlet = WorldMapOverviewModels.FindHabitat(23007u);
             var waterfall = WorldMapOverviewModels.FindHabitat(34u);
             Assert.That(WorldMapOverviewModels.FindHabitat(2u), Is.Null);
             Assert.That(WorldMapOverviewModels.FindHabitat(3u), Is.Null);
             Assert.That(WorldMapOverviewModels.FindHabitat(5u), Is.Null);
-            Assert.That(canglan.HasValue && canglan.Value.DungeonConfigId == 202u && canglan.Value.TideDungeonConfigId == 212u, Is.True);
+            Assert.That(WorldMapOverviewModels.FindHabitat(6u), Is.Null);
+            Assert.That(causeway.HasValue && causeway.Value.DungeonConfigId == 202u && causeway.Value.TideDungeonConfigId == 212u, Is.True);
             Assert.That(hamlet.HasValue && hamlet.Value.DungeonConfigId == 203u && hamlet.Value.TideDungeonConfigId == 213u, Is.True);
             Assert.That(waterfall.HasValue && waterfall.Value.DungeonConfigId == 205u && waterfall.Value.TideDungeonConfigId == 215u, Is.True);
-            Assert.That(WorldMapOverviewModels.FormatHabitatSummary(6u), Does.Contain("桂灯童"));
+            Assert.That(WorldMapOverviewModels.FormatHabitatSummary(9000u), Does.Contain("桂灯童"));
             Assert.That(WorldMapOverviewModels.FormatHabitatSummary(23007u), Does.Contain("绯耳灵"));
             Assert.That(WorldMapOverviewModels.FormatHabitatSummary(34u), Does.Contain("露华灵"));
 
@@ -361,18 +362,18 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
                 new WorldTideSnapshotModel(true, 3600UL, 23007u, 30001UL, 1u, 0UL, 2_400_000UL, 3_600_000UL), 23007u);
             Assert.That(WorldMapOverviewModels.IsTideActiveOnScene(tideOverview, 23007u, 1000UL), Is.True);
             Assert.That(WorldMapOverviewModels.IsTideActiveOnScene(tideOverview, 23007u, 2_400_000UL), Is.False);
-            Assert.That(WorldMapOverviewModels.IsTideActiveOnScene(tideOverview, 6u, 1000UL), Is.False);
+            Assert.That(WorldMapOverviewModels.IsTideActiveOnScene(tideOverview, 9000u, 1000UL), Is.False);
             Assert.That(WorldMapOverviewModels.ResolveActiveHabitatDungeonId(tideOverview, 23007u, 1000UL), Is.EqualTo(213u));
             Assert.That(WorldMapOverviewModels.ResolveActiveHabitatDungeonId(tideOverview, 23007u, 2_400_000UL), Is.EqualTo(203u));
-            Assert.That(WorldMapOverviewModels.ResolveActiveHabitatDungeonId(tideOverview, 6u, 1000UL), Is.EqualTo(202u));
+            Assert.That(WorldMapOverviewModels.ResolveActiveHabitatDungeonId(tideOverview, 9000u, 1000UL), Is.EqualTo(202u));
             Assert.That(WorldMapOverviewModels.FormatWildHabitatHeadline(tideOverview, 23007u, 1000UL), Does.Contain("灵潮珍兽现身"));
             Assert.That(WorldMapOverviewModels.FormatWildHabitatActionLabel(tideOverview, 23007u, 1000UL), Is.EqualTo("寻潮遇兽"));
-            Assert.That(WorldMapOverviewModels.FormatWildHabitatActionLabel(tideOverview, 6u, 1000UL), Is.EqualTo("寻宠遇敌"));
+            Assert.That(WorldMapOverviewModels.FormatWildHabitatActionLabel(tideOverview, 9000u, 1000UL), Is.EqualTo("寻宠遇敌"));
             Assert.That(WorldMapOverviewModels.FormatHabitatSummary(23007u, tideOverview, 1000UL), Does.Contain("苍嶂麟"));
-            Assert.That(WorldMapOverviewModels.FormatDrawerHabitatSummary(tideOverview, 6u, 1000UL), Does.Contain("岚铎仙"));
-            Assert.That(WorldMapOverviewModels.FormatWildHabitatHeadline(tideOverview, 6u, 1000UL), Does.Not.Contain("灵潮"));
+            Assert.That(WorldMapOverviewModels.FormatDrawerHabitatSummary(tideOverview, 9000u, 1000UL), Does.Contain("岚铎仙"));
+            Assert.That(WorldMapOverviewModels.FormatWildHabitatHeadline(tideOverview, 9000u, 1000UL), Does.Not.Contain("灵潮"));
 
-            // 抽屉在选中野外开放图（沧澜港 6）时应展示可捕灵宠摘要。
+            // 抽屉在选中野外开放图（观海长堤 9000）时应展示可捕灵宠摘要。
             CurrentMapCatalog.ReloadDeliveries();
             var root = new GameObject("WildHabitatDrawerTest", typeof(RectTransform));
             try
@@ -380,7 +381,7 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
                 var design = QdaoUguiFactory.CreateCenteredRect("Design", root.transform, 2560, 1080);
                 var travelWindow = new CityTravelWindow(design);
                 travelWindow.SetDestinations(CityTravelUiRoot.CreateDestinations());
-                travelWindow.Show(6u, false);
+                travelWindow.Show(9000u, false);
                 var desc = travelWindow.Root.GetComponentsInChildren<TMP_Text>(true)
                     .Single(t => t.name == "SelectedDestinationDescription");
                 Assert.That(desc.text, Does.Contain("可捕灵宠："));

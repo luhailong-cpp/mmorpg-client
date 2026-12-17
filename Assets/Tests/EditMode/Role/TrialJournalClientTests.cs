@@ -275,7 +275,7 @@ namespace MmorpgClient.Tests.EditMode.Role
             // 1. 卷四三境明雷跳转、地图绑定与怪物立绘映射
             var wildCases = new (string raw, uint dungeonId, uint sceneId, uint entryId, uint bossId, uint guardId, string sceneName)[]
             {
-                ("boss_trial:wild:wind", 113u, 6u, 401u, 111u, 112u, "沧澜港"),
+                ("boss_trial:wild:wind", 113u, 9000u, 401u, 111u, 112u, "观海长堤"),
                 ("boss_trial:wild:bell", 114u, 34u, 402u, 113u, 114u, "瀑布镇"),
                 ("boss_trial:wild:tide", 115u, 23007u, 403u, 115u, 116u, "听涛渔寨"),
             };

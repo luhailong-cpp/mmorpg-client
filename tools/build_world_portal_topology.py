@@ -46,7 +46,7 @@ REGIONS = [
         "mapX": 2150,
         "mapY": 365,
         "badgeColorHex": "#1E6F8C",
-        "sceneIds": [6, 9000, 23007],
+        "sceneIds": [9000, 23007],
     },
     {
         "id": "riverlands",
@@ -89,7 +89,6 @@ REGIONS = [
 # Human-friendly display names for maps whose catalog name is a legacy numeric placeholder.
 FRIENDLY_NAMES: Dict[int, str] = {
     1: "归元城",
-    6: "沧澜港",
     15: "云隐仙府",
     30: "古庙庭院",
     34: "瀑布镇",
@@ -101,20 +100,18 @@ FRIENDLY_NAMES: Dict[int, str] = {
     40140: "归元旧坊",
 }
 
-# Bidirectional world connections across all 11 active maps: (sceneA, dirA_to_B, sceneB, dirB_to_A, portalKind)
+# Bidirectional world connections across all 10 active maps: (sceneA, dirA_to_B, sceneB, dirB_to_A, portalKind)
 # portalKind: 1=road/gate, 2=ferry/harbor, 3=cavern/tomb, 4=cloud/immortal
 CONNECTIONS: List[Tuple[int, str, int, str, int]] = [
     # Region 1: Central Heartland
     (1, "West", 40140, "East", 1),
-    (1, "East", 6, "West", 1),
+    (1, "East", 9000, "West", 1),
     (1, "South", 34, "North", 1),
     (1, "North", 18000, "South", 4),
     # Region 2: East Sea Isles & Harbors
-    (6, "East", 23007, "West", 2),
-    (6, "North", 9000, "West", 2),
     (23007, "North", 9000, "South", 2),
     # Region 3 & 4: Southern Riverlands & Verdant Woods
-    (6, "South", 7000, "North", 1),
+    (23007, "South", 7000, "North", 1),
     (34, "East", 7000, "West", 1),
     # Region 5: Western Immortal Peaks & Temples
     (40140, "West", 15, "East", 1),
