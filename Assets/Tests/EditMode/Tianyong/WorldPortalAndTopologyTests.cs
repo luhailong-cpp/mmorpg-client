@@ -32,10 +32,10 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
         {
             var graph = WorldPortalCatalog.Graph;
             Assert.That(graph, Is.Not.Null);
-            Assert.That(graph.Regions.Count, Is.EqualTo(6), "新世界地图应包含全部 6 大地理模块");
+            Assert.That(graph.Regions.Count, Is.EqualTo(5), "新世界地图应包含全部 5 大地理模块");
 
             var catalogIds = CurrentMapCatalog.All.Select(m => m.SceneConfigId).ToArray();
-            Assert.That(catalogIds.Length, Is.EqualTo(10));
+            Assert.That(catalogIds.Length, Is.EqualTo(9));
 
             // 7 大地理模块应无遗漏、无重复地覆盖全部已接入地图
             var covered = new HashSet<uint>();
@@ -226,9 +226,9 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
                 window.SetDestinations(CityTravelUiRoot.CreateDestinations());
                 window.Show(1u, "spring");
 
-                // 确认新版世界地图已加载并存在全部 6 个地理模块入口按钮
+                // 确认新版世界地图已加载并存在全部 5 个地理模块入口按钮
                 var regions = WorldPortalCatalog.Graph.Regions;
-                Assert.That(regions.Count, Is.EqualTo(6));
+                Assert.That(regions.Count, Is.EqualTo(5));
                 var seenSubMaps = new HashSet<uint>();
                 foreach (var region in regions)
                 {
@@ -244,7 +244,7 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
                         seenSubMaps.Add(sid);
                     }
                 }
-                Assert.That(seenSubMaps.Count, Is.EqualTo(10), "6 个模块点击展开应覆盖全部 10 张小地图");
+                Assert.That(seenSubMaps.Count, Is.EqualTo(9), "5 个模块点击展开应覆盖全部 9 张小地图");
 
                 // 点击模块内小地图直接进入目标图
                 uint directScene = 0u;

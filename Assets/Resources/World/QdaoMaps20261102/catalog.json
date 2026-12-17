@@ -178,28 +178,6 @@
       ]
     },
     {
-      "key": "map07000",
-      "sceneId": 7000,
-      "name": "地图 07000",
-      "revision": "pc07000-hd4x-20261202",
-      "clientOnly": false,
-      "defaultAppearance": "spring",
-      "appearances": [
-        {
-          "id": "spring",
-          "resourceRoot": "World/QdaoMaps20261102/map07000/pc07000-hd4x-20261202/spring/4a2cf422671442bd66b7a582b138899ce3b41dac0379b62e1da590f570c6a6f0/",
-          "layoutSha256": "4a2cf422671442bd66b7a582b138899ce3b41dac0379b62e1da590f570c6a6f0",
-          "artStatus": "formal_art_delivery"
-        },
-        {
-          "id": "mid-autumn",
-          "resourceRoot": "World/QdaoMaps20261102/map07000/pc07000-hd4x-20261202/mid-autumn/cbb289694cbb35ed814187c2c794f6f14d7fd361f40fa08a33a86c76c3204984/",
-          "layoutSha256": "cbb289694cbb35ed814187c2c794f6f14d7fd361f40fa08a33a86c76c3204984",
-          "artStatus": "formal_art_delivery"
-        }
-      ]
-    },
-    {
       "key": "waterfall-town",
       "sceneId": 34,
       "name": "瀑布镇",

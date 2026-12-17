@@ -37,7 +37,6 @@ namespace MmorpgClient.Editor.CurrentMaps
         public const string Map03000ScenePath = "Assets/Scenes/World/Map03000.unity";
         public const string Map04000ScenePath = "Assets/Scenes/World/Map04000.unity";
         public const string Map06000ScenePath = "Assets/Scenes/World/Map06000.unity";
-        public const string Map07000ScenePath = "Assets/Scenes/World/Map07000.unity";
         public const string Map07001ScenePath = "Assets/Scenes/World/Map07001.unity";
         public const string Map09000ScenePath = "Assets/Scenes/World/Map09000.unity";
         public const string Map11000ScenePath = "Assets/Scenes/World/Map11000.unity";
@@ -144,9 +143,6 @@ namespace MmorpgClient.Editor.CurrentMaps
         [MenuItem("MMORPG/Maps/地图 06000 双节走图")]
         public static void OpenMap06000() => OpenScene(Map06000ScenePath);
 
-        [MenuItem("MMORPG/Maps/地图 07000 双节走图")]
-        public static void OpenMap07000() => OpenScene(Map07000ScenePath);
-
         [MenuItem("MMORPG/Maps/地图 07001 双节走图")]
         public static void OpenMap07001() => OpenScene(Map07001ScenePath);
 
@@ -196,7 +192,6 @@ namespace MmorpgClient.Editor.CurrentMaps
         [MenuItem("MMORPG/Maps/地图 19000 双节走图", true)]
         [MenuItem("MMORPG/Maps/地图 19002 双节走图", true)]
         [MenuItem("MMORPG/Maps/青岚镇双节走图", true)]
-        [MenuItem("MMORPG/Maps/沧澜港双节走图", true)]
         [MenuItem("MMORPG/Maps/轩辕坟一层双节走图", true)]
         [MenuItem("MMORPG/Maps/轩辕坟二层双节走图", true)]
         [MenuItem("MMORPG/Maps/轩辕坟三层双节走图", true)]
@@ -218,7 +213,6 @@ namespace MmorpgClient.Editor.CurrentMaps
         [MenuItem("MMORPG/Maps/地图 03000 双节走图", true)]
         [MenuItem("MMORPG/Maps/地图 04000 双节走图", true)]
         [MenuItem("MMORPG/Maps/地图 06000 双节走图", true)]
-        [MenuItem("MMORPG/Maps/地图 07000 双节走图", true)]
         [MenuItem("MMORPG/Maps/地图 07001 双节走图", true)]
         [MenuItem("MMORPG/Maps/地图 09000 双节走图", true)]
         [MenuItem("MMORPG/Maps/地图 11000 双节走图", true)]
