@@ -185,7 +185,7 @@ namespace MmorpgClient.World.CurrentMaps
         private bool _force1xDensity;
         private bool _enableHdClarity = true;
         private bool _prefer32K = true;
-        private bool _preferPureQ = true;
+        private bool _preferPureQ = false;
         private int _plan2_16kSpawnedProps;
         private string _plan2_16kDisplayLabel = string.Empty;
         private Vector2Int _plan2_16kPlateSize;
@@ -219,7 +219,6 @@ namespace MmorpgClient.World.CurrentMaps
             if (_playerController == null || GameplayInputGate.IsKeyboardBlocked) return;
             if (Input.GetKeyDown(KeyCode.Alpha0)) SetMode(PreviewMode.Original);
             else if (Input.GetKeyDown(KeyCode.Alpha8) && (_currentMap?.HasPlan2_16K == true || _currentMap?.HasPlan2_32K == true)) SetMode(PreviewMode.Plan2_16KSpring);
-            else if (Input.GetKeyDown(KeyCode.Alpha9) && (_currentMap?.HasPlan2_16K == true || _currentMap?.HasPlan2_32K == true)) SetMode(PreviewMode.Plan2_16KMidAutumn);
             else if (Input.GetKeyDown(KeyCode.T)) ToggleForce1xDensity();
             else if (Input.GetKeyDown(KeyCode.H)) ToggleHdClarity();
             else if (Input.GetKeyDown(KeyCode.K) && _currentMap?.HasPlan2_32K == true && _currentMap?.HasPlan2_16K == true) TogglePrefer32K();
@@ -493,13 +492,18 @@ namespace MmorpgClient.World.CurrentMaps
                 scaledWorld,
                 scaledEff);
 
-            EnsurePlayer(navigation, scaledSpawn, desiredFeet ?? scaledSpawn);
+            float actorScale = MapVisualScalePolicy.ResolveActorVisualScale(_currentMap.Key, worldScale);
+            EnsurePlayer(navigation, scaledSpawn, desiredFeet ?? scaledSpawn, actorScale);
 
+            var zoomWindow = MapVisualScalePolicy.ResolveZoomWindow(
+                _currentMap.Key,
+                MapVisualScalePolicy.IsMobileZoomProfile(),
+                worldScale);
             if (_cameraController == null)
-                _cameraController = new TianyongCameraController(_worldCamera, 8f, 110f, 22f);
+                _cameraController = new TianyongCameraController(_worldCamera, zoomWindow.Min, zoomWindow.Max, zoomWindow.Default);
             _cameraController.SetTheme(TianyongTheme.City, true);
             _cameraController.SetSceneBackgroundColorOverride(ResolvePreviewBackdropColor(_currentMap));
-            _cameraController.SetMapMinimumZoom(8f);
+            _cameraController.SetZoomRange(zoomWindow.Min, zoomWindow.Max, zoomWindow.Default, zoomWindow.ScrollStep);
             _cameraController.SetWorldBounds(scaledEff);
             _cameraController.SetTarget(_playerController.transform);
             TianyongLighting.Apply(TianyongTheme.City, _directionalLight);
@@ -576,11 +580,11 @@ namespace MmorpgClient.World.CurrentMaps
 
             if (IsPlan2_16KMode(mode))
             {
-                bool isMidAutumn = mode == PreviewMode.Plan2_16KMidAutumn;
+                // 春节与中秋摆件已合并为常驻双节合版，不再来回切换显隐
                 for (int i = 0; i < _plan2_16kSpringObjects.Count; i++)
-                    if (_plan2_16kSpringObjects[i] != null) _plan2_16kSpringObjects[i].SetActive(!isMidAutumn);
+                    if (_plan2_16kSpringObjects[i] != null) _plan2_16kSpringObjects[i].SetActive(true);
                 for (int i = 0; i < _plan2_16kMidAutumnObjects.Count; i++)
-                    if (_plan2_16kMidAutumnObjects[i] != null) _plan2_16kMidAutumnObjects[i].SetActive(isMidAutumn);
+                    if (_plan2_16kMidAutumnObjects[i] != null) _plan2_16kMidAutumnObjects[i].SetActive(true);
             }
 
             UpdateStreamingTiles();
@@ -1028,7 +1032,7 @@ namespace MmorpgClient.World.CurrentMaps
             _plan2_16kActiveTiles = active;
         }
 
-        private void EnsurePlayer(IMapNavigation navigation, Vector3 spawn, Vector3 desiredFeet)
+        private void EnsurePlayer(IMapNavigation navigation, Vector3 spawn, Vector3 desiredFeet, float actorScale)
         {
             var config = TianyongMapConfig.LoadDefault();
             var feet = TianyongPlayerController.ResolveFallbackSpawn(navigation, desiredFeet, spawn);
@@ -1040,6 +1044,7 @@ namespace MmorpgClient.World.CurrentMaps
                 player.name = "[PlanComparePlayer]";
                 if (player.transform.parent == null) player.transform.SetParent(transform, true);
                 player.transform.position = feet;
+                player.transform.localScale = Vector3.one * actorScale;
 
                 characterId = QdaoCharacterCatalog.ResolveVisualId(characterId);
                 QdaoBoySpriteAnimator.TryAttach(player, characterId);
@@ -1049,6 +1054,10 @@ namespace MmorpgClient.World.CurrentMaps
 
                 _playerController = player.GetComponent<TianyongPlayerController>();
                 if (_playerController == null) _playerController = player.AddComponent<TianyongPlayerController>();
+            }
+            else
+            {
+                _playerController.transform.localScale = Vector3.one * actorScale;
             }
 
             _playerController.Initialize(null, navigation, _worldCamera, config, spawn);
@@ -1165,19 +1174,12 @@ namespace MmorpgClient.World.CurrentMaps
                         badgeText = $"【原版】{_currentMap.Name}  (ID {_currentMap.SceneId} · {_currentMap.Key})";
                         badgeColor = new Color(0.92f, 0.92f, 0.92f);
                         break;
-                    case PreviewMode.Plan2_16KSpring:
-                        string qTagS = UsePureQActive(_currentMap) ? "V5纯Q·" : "方案2·";
-                        badgeText = Use32KActive(_currentMap)
-                            ? $"【{qTagS}真32K大主城({_activeWorldScale:0.##}×流式) · 春节】{_currentMap.Name}  (ID {_currentMap.SceneId} · {_currentMap.Key})"
-                            : $"【{qTagS}真16K极清({_activeWorldScale:0.##}×流式) · 春节】{_currentMap.Name}  (ID {_currentMap.SceneId} · {_currentMap.Key})";
-                        badgeColor = UsePureQActive(_currentMap) ? new Color(0.62f, 1.0f, 0.72f) : new Color(1.0f, 0.92f, 0.40f);
-                        break;
                     default:
-                        string qTagM = UsePureQActive(_currentMap) ? "V5纯Q·" : "方案2·";
+                        string qTag = UsePureQActive(_currentMap) ? "V5纯Q·" : "方案2·";
                         badgeText = Use32KActive(_currentMap)
-                            ? $"【{qTagM}真32K大主城({_activeWorldScale:0.##}×流式) · 中秋】{_currentMap.Name}  (ID {_currentMap.SceneId} · {_currentMap.Key})"
-                            : $"【{qTagM}真16K极清({_activeWorldScale:0.##}×流式) · 中秋】{_currentMap.Name}  (ID {_currentMap.SceneId} · {_currentMap.Key})";
-                        badgeColor = new Color(0.55f, 0.98f, 1.0f);
+                            ? $"【{qTag}真32K大主城({_activeWorldScale:0.##}×流式) · 双节合版】{_currentMap.Name}  (ID {_currentMap.SceneId} · {_currentMap.Key})"
+                            : $"【{qTag}真16K极清({_activeWorldScale:0.##}×流式) · 双节合版】{_currentMap.Name}  (ID {_currentMap.SceneId} · {_currentMap.Key})";
+                        badgeColor = UsePureQActive(_currentMap) ? new Color(0.62f, 1.0f, 0.72f) : new Color(1.0f, 0.92f, 0.40f);
                         break;
                 }
                 float bw = Mathf.Min(Screen.width - 40f, 820f);
@@ -1212,7 +1214,7 @@ namespace MmorpgClient.World.CurrentMaps
                     $"[{_currentMapIndex + 1}/{_maps.Count}] {_currentMap.Name}（{_currentMap.Key}）可用：{avail}");
 
                 GUI.Label(new Rect(28f, 124f, 516f, 22f),
-                    "0原版 8/9=16K(32K)春节/中秋 · Q切V5纯Q/旧版 · K切32K/16K · T切1× · H微纹 · [/]切图");
+                    "0原版 8=16K(32K)双节合版 · Q切V5纯Q/旧版 · K切32K/16K · T切1× · H微纹 · [/]切图");
 
                 if (GUI.Button(new Rect(28f, 150f, 130f, 34f),
                     _activeMode == PreviewMode.Original ? "▶ [0] 原版" : "[0] 原版"))
@@ -1220,13 +1222,9 @@ namespace MmorpgClient.World.CurrentMaps
 
                 GUI.enabled = _currentMap.HasPlan2_16K || _currentMap.HasPlan2_32K;
                 string tierLabel = Use32KActive(_currentMap) ? "真32K" : "真16K";
-                if (GUI.Button(new Rect(164f, 150f, 187f, 34f),
-                    _activeMode == PreviewMode.Plan2_16KSpring ? $"▶ [8] {tierLabel}·春节" : $"[8] {tierLabel}·春节"))
+                if (GUI.Button(new Rect(164f, 150f, 380f, 34f),
+                    IsPlan2_16KMode(_activeMode) ? $"▶ [8] {tierLabel}·双节合版（春节+中秋常驻）" : $"[8] {tierLabel}·双节合版（春节+中秋常驻）"))
                     SetMode(PreviewMode.Plan2_16KSpring);
-
-                if (GUI.Button(new Rect(357f, 150f, 187f, 34f),
-                    _activeMode == PreviewMode.Plan2_16KMidAutumn ? $"▶ [9] {tierLabel}·中秋" : $"[9] {tierLabel}·中秋"))
-                    SetMode(PreviewMode.Plan2_16KMidAutumn);
 
                 GUI.enabled = prevEnabled;
                 if (GUI.Button(new Rect(28f, 192f, 516f, 28f),

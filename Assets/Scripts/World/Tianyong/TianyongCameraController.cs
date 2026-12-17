@@ -22,6 +22,8 @@ namespace MmorpgClient.World.Tianyong
         private readonly float _zoomMin;
         private readonly float _zoomMax;
         private float? _mapZoomMin;
+        private float? _mapZoomMax;
+        private float? _scrollZoomStep;
         private Transform _target;
         private Transform _cachedTargetRoot;
         private SpriteRenderer _cachedTargetSprite;
@@ -54,7 +56,8 @@ namespace MmorpgClient.World.Tianyong
         public bool IsTopDown => _topDown;
         public Camera RenderCamera => _camera;
         public Rect WorldBounds => _bounds;
-        internal float MinimumZoom => _mapZoomMin ?? _zoomMin;
+        public float MinimumZoom => _mapZoomMin ?? _zoomMin;
+        public float MaximumZoom => _mapZoomMax ?? _zoomMax;
         public void SetWorldBounds(Rect bounds)
         {
             ValidateWorldBounds(bounds);
@@ -75,6 +78,8 @@ namespace MmorpgClient.World.Tianyong
             var focus = _focus;
             var zoom = _orthographicSize;
             var mapZoomMin = _mapZoomMin;
+            var mapZoomMax = _mapZoomMax;
+            var scrollZoomStep = _scrollZoomStep;
             var topDown = _topDown;
             var bounds = _bounds;
             var position = _camera != null ? _camera.transform.position : Vector3.zero;
@@ -86,7 +91,8 @@ namespace MmorpgClient.World.Tianyong
             return () =>
             {
                 _target = target; _focus = focus;
-                _orthographicSize = zoom; _mapZoomMin = mapZoomMin; _topDown = topDown; _bounds = bounds;
+                _orthographicSize = zoom; _mapZoomMin = mapZoomMin; _mapZoomMax = mapZoomMax; _scrollZoomStep = scrollZoomStep;
+                _topDown = topDown; _bounds = bounds;
                 if (_camera == null) return;
                 _camera.transform.SetPositionAndRotation(position, rotation);
                 _camera.orthographicSize = size;
@@ -213,7 +219,18 @@ namespace MmorpgClient.World.Tianyong
             {
                 var wheel = Input.mouseScrollDelta.y;
                 if (Mathf.Abs(wheel) > 0.01f)
-                    SetZoom(_orthographicSize - wheel * 4f);
+                    SetZoom(_orthographicSize - wheel * (_scrollZoomStep ?? 4f));
+
+                // 手游双指捏合缩放：按双指间距比例平滑缩放并严格钳制在 [MinimumZoom, MaximumZoom]。
+                if (Input.touchCount == 2)
+                {
+                    var t0 = Input.GetTouch(0);
+                    var t1 = Input.GetTouch(1);
+                    float prevDist = ((t0.position - t0.deltaPosition) - (t1.position - t1.deltaPosition)).magnitude;
+                    float currDist = (t0.position - t1.position).magnitude;
+                    if (prevDist > 1f && currDist > 1f && Mathf.Abs(currDist - prevDist) > 0.5f)
+                        SetZoom(_orthographicSize * (prevDist / currDist));
+                }
             }
 
             float glideRemaining = 0f;
@@ -267,11 +284,23 @@ namespace MmorpgClient.World.Tianyong
         /// clamped to the configured window.
         /// </summary>
         public void SetZoom(float orthographicSize)
-            => _orthographicSize = Mathf.Clamp(orthographicSize, MinimumZoom, _zoomMax);
+            => _orthographicSize = Mathf.Clamp(orthographicSize, MinimumZoom, MaximumZoom);
+
+        /// <summary>锁定当前地图的固定放大/缩小窗口（问道端游/手游参数），并可选重置默认焦距与滚轮步进。</summary>
+        public void SetZoomRange(float minZoom, float maxZoom, float? resetZoom = null, float? scrollStep = null)
+        {
+            float resolvedMin = Mathf.Max(1f, minZoom);
+            float resolvedMax = Mathf.Max(resolvedMin, maxZoom);
+            _mapZoomMin = resolvedMin;
+            _mapZoomMax = resolvedMax;
+            _scrollZoomStep = scrollStep.HasValue && scrollStep.Value > 0.01f ? scrollStep.Value : (float?)null;
+            SetZoom(resetZoom ?? _orthographicSize);
+            Snap();
+        }
 
         internal void SetMapMinimumZoom(float? zoom)
         {
-            _mapZoomMin = zoom.HasValue ? Mathf.Clamp(zoom.Value, 1f, _zoomMax) : null;
+            _mapZoomMin = zoom.HasValue ? Mathf.Clamp(zoom.Value, 1f, MaximumZoom) : null;
             SetZoom(_orthographicSize);
         }
 
@@ -372,7 +401,7 @@ namespace MmorpgClient.World.Tianyong
             const float portraitHorizontalRetention = 0.62f;
             float clampedAspect = Mathf.Max(0.42f, aspect);
             float factor = Mathf.Max(1f, (landscapeBaselineAspect * portraitHorizontalRetention) / clampedAspect);
-            return Mathf.Clamp(requestedSize * factor, MinimumZoom, Mathf.Max(_zoomMax, requestedSize * 2.2f));
+            return Mathf.Clamp(requestedSize * factor, MinimumZoom, Mathf.Max(MaximumZoom, requestedSize * 2.2f));
         }
 
         private Vector3 ClampFocus(Vector3 world, float orthographicSize)

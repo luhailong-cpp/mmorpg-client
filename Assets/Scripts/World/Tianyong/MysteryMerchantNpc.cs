@@ -100,10 +100,11 @@ namespace MmorpgClient.World.Tianyong
             feetScreen = default;
             size = default;
             if (worldCamera == null) return false;
+            float actorScale = Mathf.Max(0.05f, Mathf.Abs(transform.lossyScale.y));
             var feet = worldCamera.WorldToScreenPoint(FeetPosition);
             // 贴图是始终正对相机的面片,所以「头顶」沿相机的上方向取,而不是世界的上方向
             // (俯视角下世界上方向投到屏幕上会被压短,热区就比看到的人矮一截)。
-            var head = worldCamera.WorldToScreenPoint(FeetPosition + worldCamera.transform.up * HitWorldHeight);
+            var head = worldCamera.WorldToScreenPoint(FeetPosition + worldCamera.transform.up * (HitWorldHeight * actorScale));
             if (feet.z <= 0f || head.z <= 0f) return false;
             float height = Mathf.Abs(head.y - feet.y);
             if (height < 1f) return false;

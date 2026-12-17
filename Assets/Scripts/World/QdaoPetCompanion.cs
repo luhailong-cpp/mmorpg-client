@@ -63,10 +63,12 @@ namespace MmorpgClient.World
                 go.transform.SetParent(_world.Root, false);
                 _visual = go.AddComponent<QdaoPetSpriteAnimator>();
             }
+            float actorScale = Mathf.Clamp(Mathf.Abs(actor.Go.transform.lossyScale.y), 0.1f, 4f);
+            _visual.transform.localScale = Vector3.one * actorScale;
             var camera = Camera.main;
             var right = camera != null ? camera.transform.right : Vector3.right;
             right.y = 0f;
-            var target = actor.Go.transform.position - right.normalized * 3.2f;
+            var target = actor.Go.transform.position - right.normalized * (3.2f * actorScale);
             float targetY = MapOcclusionRenderer.TryResolveTopDownDepthY(target, camera, out float petDepthY) ? petDepthY : .1f;
             target.y = targetY;
             bool changed = _activePetId != pet.PetId || _visual.PetIdentity != entry.id || !_visual.gameObject.activeSelf;
@@ -77,13 +79,14 @@ namespace MmorpgClient.World
             var planarTarget = new Vector3(target.x, 0f, target.z);
             var planarCurrent = new Vector3(current.x, 0f, current.z);
             var delta = planarTarget - planarCurrent;
-            Vector3 nextPlanar = delta.sqrMagnitude > 900f
+            float snapThresholdSq = 900f * actorScale * actorScale;
+            Vector3 nextPlanar = delta.sqrMagnitude > snapThresholdSq
                 ? planarTarget
-                : Vector3.MoveTowards(planarCurrent, planarTarget, Time.deltaTime * 12f);
+                : Vector3.MoveTowards(planarCurrent, planarTarget, Time.deltaTime * 12f * actorScale);
             float resolvedY = MapOcclusionRenderer.TryResolveTopDownDepthY(nextPlanar, camera, out float movedDepthY) ? movedDepthY : .1f;
             _visual.transform.position = new Vector3(nextPlanar.x, resolvedY, nextPlanar.z);
-            if (Mathf.Abs(Vector3.Dot(delta, right)) > .03f) _facing = Vector3.Dot(delta, right) < 0f ? "W" : "E";
-            _visual.Play(delta.sqrMagnitude > .02f ? "run" : "idle", _facing);
+            if (Mathf.Abs(Vector3.Dot(delta, right)) > .03f * actorScale) _facing = Vector3.Dot(delta, right) < 0f ? "W" : "E";
+            _visual.Play(delta.sqrMagnitude > .02f * actorScale * actorScale ? "run" : "idle", _facing);
             _activePetId = pet.PetId;
         }
 

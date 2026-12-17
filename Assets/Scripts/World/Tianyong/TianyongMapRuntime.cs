@@ -99,9 +99,9 @@ namespace MmorpgClient.World.Tianyong
             _cameraController = worldCamera != null
                 ? new TianyongCameraController(
                     worldCamera,
-                    config != null ? config.CameraZoomMin : 24f,
-                    config != null ? config.CameraZoomMax : 55f,
-                    config != null ? config.CameraZoomDefault : 24f)
+                    config != null ? config.CameraZoomMin : MapVisualScalePolicy.PcBaseZoomMin,
+                    config != null ? config.CameraZoomMax : MapVisualScalePolicy.PcBaseZoomMax,
+                    config != null ? config.CameraZoomDefault : MapVisualScalePolicy.PcBaseZoomDefault)
                 : null;
 
             if (_client == null) return;
@@ -202,6 +202,7 @@ namespace MmorpgClient.World.Tianyong
             var previousPosition = playerObject != null ? playerObject.transform.position : Vector3.zero;
             var previousHasTarget = previousPlayer != null && previousPlayer.HasTarget;
             var previousVelocity = previousPlayer != null ? previousPlayer.Velocity : Vector3.zero;
+            float previousActorScale = _client?.World?.ActorVisualScale ?? 1f;
             System.Action restorePlayer = null;
             System.Action restoreCamera = null;
             TianyongMapInstance candidate = null;
@@ -247,6 +248,7 @@ namespace MmorpgClient.World.Tianyong
                 _appearance = previousAppearance;
                 _localPlayer = previousPlayer;
                 _playerRelocated = previousRelocated;
+                _client?.World?.SetActorVisualScale(previousActorScale);
                 candidate?.Root.SetActive(false);
                 candidate?.Dispose();
                 if (preserveCurrentOnFailure)
@@ -297,16 +299,20 @@ namespace MmorpgClient.World.Tianyong
             _map.Root.SetActive(true);
             _map.UpdateVisibleChunks(CurrentSpawn, VisibleChunkRadius);
             TianyongLighting.Apply(TianyongTheme.City, directionalSun);
+            float actorScale = MapVisualScalePolicy.ResolveActorVisualScale(_currentMap.Key);
+            _client?.World?.SetActorVisualScale(actorScale);
+            var zoomWindow = MapVisualScalePolicy.ResolveZoomWindow(
+                _currentMap.Key,
+                MapVisualScalePolicy.IsMobileZoomProfile());
             _cameraController?.SetTheme(TianyongTheme.City, true);
             _cameraController?.SetSceneBackgroundColorOverride(
                 TianyongCameraController.ResolveSceneBackgroundColorOverride(_currentMap.SceneConfigId));
-            _cameraController?.SetMapMinimumZoom(
-                TianyongCameraController.ResolveMapMinimumZoom(_currentMap.SceneConfigId, _currentMap.PixelsPerWorldUnit));
+            _cameraController?.SetZoomRange(zoomWindow.Min, zoomWindow.Max, zoomWindow.Default, zoomWindow.ScrollStep);
             _cameraController?.SetWorldBounds(_currentMap.EffectiveWorldRect);
             if (_localPlayer?.Go != null) AttachLocalController(_localPlayer, reportRelocation);
             _portalPresenter?.OnMapReady(_activeSceneConfigId, _currentMap, ResolveLocalController(), _client?.PlayerId ?? 0UL);
             GameAudioService.NotifySceneEntered(_activeSceneConfigId, _currentMap?.Key);
-            Debug.Log($"[CurrentMap] ready scene={_activeSceneConfigId} map={_currentMap.Key} spawn={CurrentSpawn}");
+            Debug.Log($"[CurrentMap] ready scene={_activeSceneConfigId} map={_currentMap.Key} spawn={CurrentSpawn} actorScale={actorScale:0.###} zoom=[{zoomWindow.Min:0.##},{zoomWindow.Max:0.##}] default={zoomWindow.Default:0.##}");
         }
 
         private void HandleLocalPlayerChanged(ActorView view)
@@ -475,6 +481,7 @@ namespace MmorpgClient.World.Tianyong
             _activeSceneConfigId = 0;
             _appearance = "normal";
             _localPlayer = null;
+            _client?.World?.SetActorVisualScale(1f);
             _cachedFocusGo = null;
             _cachedFocusController = null;
             _cameraController?.SetTarget(null);

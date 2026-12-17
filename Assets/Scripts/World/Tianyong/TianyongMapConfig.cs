@@ -32,10 +32,10 @@ namespace MmorpgClient.World.Tianyong
         [Header("Painted main city")]
         [Tooltip("City theme renders the painted city artwork as the ground instead of the generated 3D town (colliders and navigation stay active).")]
         [SerializeField] private bool paintedCityGround = true;
-        [SerializeField, Min(1f)] private float cameraZoomMin = 6f;
-        [SerializeField, Min(1f)] private float cameraZoomMax = 30f;
-        [Tooltip("27 keeps the 6144 px painted city at roughly one source texel per screen pixel at 1080p. Closer defaults magnify and blur the artwork.")]
-        [SerializeField, Min(1f)] private float cameraZoomDefault = 27f;
+        [SerializeField, Min(1f)] private float cameraZoomMin = 18f;
+        [SerializeField, Min(1f)] private float cameraZoomMax = 40f;
+        [Tooltip("参照问道端游标准视野（1× 尺度默认 28，人物约占 14.4% 屏高；最近 18，最远 40），切图时再按地图建筑比例自动换算。")]
+        [SerializeField, Min(1f)] private float cameraZoomDefault = 28f;
 
         [Header("Ground presentation")]
         [Tooltip("Height/width of discs drawn on the painted ground (actor contact shadow, click marker). The town art draws ground circles as circles (straight-down painting) while figures are seen from the side, so a mild ellipse reads as 'lying on the ground' under the sprite. 1 = circle.")]
@@ -63,10 +63,10 @@ namespace MmorpgClient.World.Tianyong
 
         // Zoom getters normalize because assets serialized before these fields
         // existed deserialize them as 0; OnValidate only runs in the editor.
-        public float CameraZoomMin => cameraZoomMin >= 1f ? cameraZoomMin : 6f;
-        public float CameraZoomMax => Mathf.Max(CameraZoomMin, cameraZoomMax >= 1f ? cameraZoomMax : 30f);
+        public float CameraZoomMin => cameraZoomMin >= 1f ? cameraZoomMin : 18f;
+        public float CameraZoomMax => Mathf.Max(CameraZoomMin, cameraZoomMax >= 1f ? cameraZoomMax : 40f);
         public float CameraZoomDefault => Mathf.Clamp(
-            cameraZoomDefault >= 1f ? cameraZoomDefault : 27f, CameraZoomMin, CameraZoomMax);
+            cameraZoomDefault >= 1f ? cameraZoomDefault : 28f, CameraZoomMin, CameraZoomMax);
 
         public const float DefaultGroundDiscAspect = 0.66f;
 

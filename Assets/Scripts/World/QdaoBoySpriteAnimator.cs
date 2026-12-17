@@ -965,7 +965,9 @@ namespace MmorpgClient.World
             delta.y = 0f;
             var distance = delta.magnitude;
             var dt = Mathf.Max(Time.deltaTime, 0.0001f);
-            var speed = distance / dt;
+            float actorScale = Mathf.Max(0.05f, Mathf.Abs(transform.lossyScale.y));
+            float scaledDistance = distance / actorScale;
+            var speed = scaledDistance / dt;
             var running = speed >= WalkSpeedThreshold && speed < TeleportSpeedThreshold;
             var wasRunning = State == LocomotionState.Run;
 
@@ -988,7 +990,7 @@ namespace MmorpgClient.World
                 if (State == LocomotionState.Idle)
                     _animationClock = _frames != null ? _frames.ContactFrame(_lastDirection) : IdleFrame(_lastDirection); // first step leaves the standing pose
                 State = LocomotionState.Run;
-                _animationClock = Mathf.Repeat(_animationClock + distance * _frames.FramesPerUnit, _frames.Count);
+                _animationClock = Mathf.Repeat(_animationClock + scaledDistance * _frames.FramesPerUnit, _frames.Count);
             }
             else
             {
@@ -1017,7 +1019,7 @@ namespace MmorpgClient.World
             _renderer.sprite = State == LocomotionState.Idle
                 ? _frames.Idle[_lastDirection]
                 : _frames.Walk[_lastDirection][frame];
-            RenderArchivedActions(running, wasRunning, distance, Time.deltaTime);
+            RenderArchivedActions(running, wasRunning, scaledDistance, Time.deltaTime);
 
             // The root rotates with the actor facing, but the sprite must face
             // the camera: under the isometric camera it stands up, under the
@@ -1052,7 +1054,7 @@ namespace MmorpgClient.World
                 var yawRad = cameraYaw * Mathf.Deg2Rad;
                 var screenDown = new Vector3(-Mathf.Sin(yawRad), 0f, -Mathf.Cos(yawRad));
                 _shadow.rotation = _groundRotation;
-                var shadowGround = position + screenDown * ShadowScreenDownOffset;
+                var shadowGround = position + screenDown * (ShadowScreenDownOffset * actorScale);
                 _shadow.position = hasDepthOcclusion
                     ? new Vector3(shadowGround.x, depthY + OcclusionDepthMapper.ShadowDepthOffset, shadowGround.z)
                     : shadowGround + new Vector3(0f, ShadowLift, 0f);
@@ -1072,7 +1074,8 @@ namespace MmorpgClient.World
             delta.y = 0f;
             var distance = delta.magnitude;
             var dt = Mathf.Max(Time.deltaTime, 0.0001f);
-            var speed = distance / dt;
+            float actorScale = Mathf.Max(0.05f, Mathf.Abs(transform.lossyScale.y));
+            var speed = (distance / actorScale) / dt;
             var running = speed >= WalkSpeedThreshold && speed < TeleportSpeedThreshold;
 
             if (running)
@@ -1144,7 +1147,7 @@ namespace MmorpgClient.World
                 var yawRad = cameraYaw * Mathf.Deg2Rad;
                 var screenDown = new Vector3(-Mathf.Sin(yawRad), 0f, -Mathf.Cos(yawRad));
                 _shadow.rotation = _groundRotation;
-                var shadowGround = position + screenDown * ShadowScreenDownOffset;
+                var shadowGround = position + screenDown * (ShadowScreenDownOffset * actorScale);
                 _shadow.position = hasDepthOcclusion
                     ? new Vector3(shadowGround.x, depthY + OcclusionDepthMapper.ShadowDepthOffset, shadowGround.z)
                     : shadowGround + new Vector3(0f, ShadowLift, 0f);

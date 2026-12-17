@@ -12,8 +12,9 @@ namespace MmorpgClient.World.CurrentMaps
     using Vector3 = UnityEngine.Vector3;
 
     /// <summary>
-    /// 方案2（True-16K / WebGL-8K / 归元城 True-32K）实时流式场景运行时：
-    /// 1. 平台自适应分档：WebGL 自动加载 Plan2_8K_WebGL（主城 Plan2_16K_WebGL），APP/PC 自动加载 Plan2_16K（主城 Plan2_32K）；
+    /// 方案2（True-16K / WebGL-8K / 桌面端 True-32K）实时流式场景运行时：
+    /// 1. 平台自适应分档：WebGL 自动加载 Plan2_8K_WebGL（主城优先 Plan2_32K/16K_WebGL），APP/PC 自动优先加载 Plan2_32K 再回退 Plan2_16K；
+    ///    纯 Q 版目录（Plan2_*_PureQ）仅保留在磁盘备档，绝不接入正式游戏运行时；
     /// 2. 视口裁剪按需流式挂载 &lt;=2048x2048 分块 + GPU 5-tap 锐化与世界空间微纹理（显存可控、近景清晰）；
     /// 3. 39 件道家 Q 版透明节庆/十二生肖摆件按脚底 Z 遮挡 + 柔和接触阴影，支持 0ms 原地切换春节/中秋/常态。
     /// </summary>
@@ -151,13 +152,12 @@ namespace MmorpgClient.World.CurrentMaps
             bool isWebGl = Application.platform == RuntimePlatform.WebGLPlayer;
             bool isMain = string.Equals(mapKey, "main", StringComparison.Ordinal);
 
+            // 正式游戏仅读取经典非 Q 档位（Plan2_32K / Plan2_16K / WebGL），绝不加载 Plan2_*_PureQ 目录。
             string[] candidates = isWebGl
                 ? (isMain
                     ? new[] { Plan2_32KRootPrefix, Plan2_16KWebGlRootPrefix, Plan2_8KWebGlRootPrefix, Plan2_16KRootPrefix }
                     : new[] { Plan2_8KWebGlRootPrefix, Plan2_16KRootPrefix })
-                : (isMain
-                    ? new[] { Plan2_32KRootPrefix, Plan2_16KRootPrefix, Plan2_8KWebGlRootPrefix }
-                    : new[] { Plan2_16KRootPrefix, Plan2_8KWebGlRootPrefix });
+                : new[] { Plan2_32KRootPrefix, Plan2_16KRootPrefix, Plan2_8KWebGlRootPrefix };
 
             for (int i = 0; i < candidates.Length; i++)
             {

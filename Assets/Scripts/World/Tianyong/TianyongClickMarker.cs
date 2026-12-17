@@ -99,6 +99,7 @@ namespace MmorpgClient.World.Tianyong
 
         private SpriteRenderer _renderer;
         private float _aspect = TianyongMapConfig.DefaultGroundDiscAspect;
+        private float _visualScale = 1f;
         private float _age;
 
         /// <summary>Number of markers currently alive (destroyed ones are pruned on read).</summary>
@@ -134,7 +135,7 @@ namespace MmorpgClient.World.Tianyong
         /// <see cref="Lifetime"/>. When <see cref="MaxLive"/> markers are
         /// already alive the oldest is retired first.
         /// </summary>
-        public static TianyongClickMarker Spawn(Vector3 groundPoint, Camera worldCamera)
+        public static TianyongClickMarker Spawn(Vector3 groundPoint, Camera worldCamera, float visualScale = 1f)
         {
             Prune();
             while (Live.Count >= MaxLive)
@@ -149,6 +150,7 @@ namespace MmorpgClient.World.Tianyong
             var go = new GameObject("[ClickMarker]");
             var marker = go.AddComponent<TianyongClickMarker>();
             marker._aspect = _groundAspect;
+            marker._visualScale = Mathf.Clamp(visualScale, 0.1f, 4f);
             marker._renderer = go.AddComponent<SpriteRenderer>();
             marker._renderer.sprite = GetRingSprite();
             marker._renderer.color = Color.white;
@@ -208,7 +210,7 @@ namespace MmorpgClient.World.Tianyong
                 alpha = 1f - u;
             }
 
-            var diameter = BaseDiameter * scale;
+            var diameter = BaseDiameter * _visualScale * scale;
             transform.localScale = new Vector3(diameter, diameter * _aspect, 1f);
             _renderer.color = new Color(1f, 1f, 1f, Mathf.Clamp01(alpha));
         }

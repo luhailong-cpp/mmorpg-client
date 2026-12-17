@@ -7,6 +7,7 @@ using MmorpgClient.UI.Ugui.Attribute;
 using MmorpgClient.UI.Ugui.Battle;
 using MmorpgClient.UI.Ugui.Pet;
 using MmorpgClient.World;
+using MmorpgClient.World.CurrentMaps;
 using MmorpgClient.World.Tianyong;
 using TMPro;
 using UnityEngine;
@@ -504,6 +505,8 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             {
                 _npc.MoveTo(feet);
             }
+            float actorScale = MapVisualScalePolicy.ResolveActorVisualScale(worldMap.ActiveSceneConfigId);
+            _npc.transform.localScale = Vector3.one * actorScale;
             PlaceHotspot(worldMap.WorldCamera);
         }
 

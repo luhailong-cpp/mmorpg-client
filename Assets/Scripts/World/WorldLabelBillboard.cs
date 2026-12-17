@@ -132,9 +132,11 @@ namespace MmorpgClient.World
             if (worldCamera == null || parent == null) return;
 
             var cameraTransform = worldCamera.transform;
+            float parentScale = Mathf.Max(0.05f, Mathf.Abs(parent.lossyScale.y));
+            float scaledOffset = OffsetBelowFeet * parentScale;
             float weight = 0f;
             float closeScale = 1f;
-            float closeOffset = OffsetBelowFeet;
+            float closeOffset = scaledOffset;
             var body = ResolveBody(parent);
             if (body?.sprite != null && worldCamera.orthographic)
             {
@@ -143,18 +145,18 @@ namespace MmorpgClient.World
                 // At nearest zoom keep a readable ~40 px name instead of a 150 px world-space label.
                 // Its small backdrop fits the authored transparent space below the unchanged feet pivot.
                 closeScale = Mathf.Min(.3f, 40f * 2f * worldCamera.orthographicSize /
-                    (Mathf.Max(1, worldCamera.pixelHeight) * WorldNameplate.WorldEmHeight));
-                float halfBox = (WorldNameplate.WorldEmHeight * .5f + WorldNameplate.BackdropPaddingY) * closeScale;
+                    (Mathf.Max(1, worldCamera.pixelHeight) * WorldNameplate.WorldEmHeight * parentScale));
+                float halfBox = (WorldNameplate.WorldEmHeight * .5f + WorldNameplate.BackdropPaddingY) * closeScale * parentScale;
                 float labelBottom = -halfBox, labelTop = halfBox;
                 var backdrop = ResolveBackdrop();
                 if (backdrop?.sprite != null)
                 {
                     var bounds = backdrop.sprite.bounds;
-                    labelBottom = (backdrop.transform.localPosition.y + bounds.min.y * backdrop.transform.localScale.y) * closeScale;
-                    labelTop = (backdrop.transform.localPosition.y + bounds.max.y * backdrop.transform.localScale.y) * closeScale;
+                    labelBottom = (backdrop.transform.localPosition.y + bounds.min.y * backdrop.transform.localScale.y) * closeScale * parentScale;
+                    labelTop = (backdrop.transform.localPosition.y + bounds.max.y * backdrop.transform.localScale.y) * closeScale * parentScale;
                 }
-                closeOffset = Mathf.Max(labelTop + .08f,
-                    -body.sprite.bounds.min.y * Mathf.Abs(body.transform.lossyScale.y) + labelBottom - .12f);
+                closeOffset = Mathf.Max(labelTop + .08f * parentScale,
+                    -body.sprite.bounds.min.y * Mathf.Abs(body.transform.lossyScale.y) + labelBottom - .12f * parentScale);
             }
             float forwardClearance = MapOcclusionRenderer.TryResolveTopDownLabelClearance(worldCamera, out float occlusionClearance)
                 ? occlusionClearance
@@ -162,7 +164,7 @@ namespace MmorpgClient.World
             transform.localScale = _normalScale * Mathf.Lerp(1f, closeScale, weight);
             transform.rotation = cameraTransform.rotation;
             transform.position = parent.position
-                                 - cameraTransform.up * Mathf.Lerp(OffsetBelowFeet, closeOffset, weight)
+                                 - cameraTransform.up * Mathf.Lerp(scaledOffset, closeOffset, weight)
                                  - cameraTransform.forward * forwardClearance; // keep clear of ground, sprites and occluders
 
             var order = QdaoBoySpriteAnimator.WorldSortingOrder(parent.position, worldCamera)

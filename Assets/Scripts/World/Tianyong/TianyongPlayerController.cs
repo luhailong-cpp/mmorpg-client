@@ -270,7 +270,8 @@ namespace MmorpgClient.World.Tianyong
 
         private void ConfigureMotor(IMapNavigation navigation)
         {
-            _moveSpeed = _mapConfig != null ? _mapConfig.MoveSpeed : DefaultMoveSpeed;
+            float visualScale = Mathf.Clamp(Mathf.Abs(transform.lossyScale.y), 0.1f, 4f);
+            _moveSpeed = (_mapConfig != null ? _mapConfig.MoveSpeed : DefaultMoveSpeed) * visualScale;
             if (UsesPreciseNetworkMovement) _moveSpeed = Mathf.Min(_moveSpeed, BaseMoveSpeed);
             var height = navigation != null && navigation.IsAuthoredFlat ? 1.8f : _mapConfig != null ? _mapConfig.PlayerHeight : DefaultHeight;
             var radius = navigation != null && navigation.IsAuthoredFlat ? 0.4f : _mapConfig != null ? _mapConfig.PlayerRadius : DefaultRadius;
@@ -282,7 +283,7 @@ namespace MmorpgClient.World.Tianyong
             _motor.slopeLimit = 45f;
             _motor.skinWidth = Mathf.Clamp(_motor.radius * 0.15f, 0.02f, 0.1f);
             _motor.minMoveDistance = 0f;
-            _arrivalDistance = Mathf.Max(0.25f, _motor.radius * 0.9f);
+            _arrivalDistance = Mathf.Max(0.25f * visualScale, _motor.radius * visualScale * 0.9f);
         }
 
         private Vector3 ClampToMap(Vector3 world, float margin = 2f)
@@ -669,11 +670,12 @@ namespace MmorpgClient.World.Tianyong
         /// </summary>
         public bool ClickAt(Vector3 groundPoint)
         {
+            float markerScale = Mathf.Clamp(Mathf.Abs(transform.lossyScale.y), 0.1f, 4f);
             if (!SetDestination(groundPoint))
             {
                 if (_alreadyAtApproachTarget && _path.Count == 1)
                 {
-                    TianyongClickMarker.Spawn(_path[0], _camera);
+                    TianyongClickMarker.Spawn(_path[0], _camera, markerScale);
                     return true;
                 }
                 if (_navigation != null && _navigation.IsAuthoredFlat && !_serverDriven)
@@ -684,7 +686,7 @@ namespace MmorpgClient.World.Tianyong
                 }
                 return false;
             }
-            TianyongClickMarker.Spawn(_path[^1], _camera);
+            TianyongClickMarker.Spawn(_path[^1], _camera, markerScale);
             return true;
         }
 

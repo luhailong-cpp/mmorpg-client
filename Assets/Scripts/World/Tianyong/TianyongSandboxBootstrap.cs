@@ -115,6 +115,7 @@ namespace MmorpgClient.World.Tianyong
             var previousDefinition = _deliveredDefinition;
             var controller = _playerController;
             var label = _playerLabel;
+            var previousPlayerScale = controller != null ? controller.transform.localScale : Vector3.one;
             try
             {
                 bool allowed = !lockDeliveredMap || mapId == deliveredMapId;
@@ -139,6 +140,7 @@ namespace MmorpgClient.World.Tianyong
                 candidate.UpdateVisibleChunks(feet, config?.VisibleChunkRadius ?? 3);
                 restoreCamera = _cameraController?.CaptureMapBinding();
 
+                float actorScale = MapVisualScalePolicy.ResolveActorVisualScale(selected.Key);
                 if (controller == null)
                 {
                     var prefab = debugPlayerPrefab != null ? debugPlayerPrefab : config?.DebugPlayerPrefab;
@@ -147,6 +149,7 @@ namespace MmorpgClient.World.Tianyong
                     newPlayer.SetActive(false);
                     if (newPlayer.transform.parent == null) newPlayer.transform.SetParent(transform, true);
                     newPlayer.transform.position = feet;
+                    newPlayer.transform.localScale = Vector3.one * actorScale;
                     characterId = QdaoCharacterCatalog.ResolveVisualId(characterId);
                     QdaoBoySpriteAnimator.TryAttach(newPlayer, characterId);
                     label = WorldNameplate.Create(newPlayer.transform,
@@ -160,15 +163,18 @@ namespace MmorpgClient.World.Tianyong
                 else
                 {
                     restorePlayer = controller.CaptureMapBinding();
+                    controller.transform.localScale = Vector3.one * actorScale;
                     controller.ApplyPreparedMapNavigation(candidate.Navigation, fallback, feet);
                 }
 
+                var zoomWindow = MapVisualScalePolicy.ResolveZoomWindow(
+                    selected.Key,
+                    MapVisualScalePolicy.IsMobileZoomProfile());
                 if (_cameraController == null) _cameraController = CreateCameraController();
                 _cameraController.SetTheme(TianyongTheme.City, true);
                 _cameraController.SetSceneBackgroundColorOverride(
                     TianyongCameraController.ResolveSceneBackgroundColorOverride(selected.SceneConfigId));
-                _cameraController.SetMapMinimumZoom(
-                    TianyongCameraController.ResolveMapMinimumZoom(selected.SceneConfigId, selected.PixelsPerWorldUnit));
+                _cameraController.SetZoomRange(zoomWindow.Min, zoomWindow.Max, zoomWindow.Default, zoomWindow.ScrollStep);
                 _cameraController.SetWorldBounds(selected.EffectiveWorldRect);
                 _cameraController.SetTarget(controller.transform);
                 candidate.Root.SetActive(true);
@@ -192,6 +198,7 @@ namespace MmorpgClient.World.Tianyong
                     newPlayer.SetActive(false);
                     if (Application.isPlaying) Destroy(newPlayer); else DestroyImmediate(newPlayer);
                 }
+                if (newPlayer == null && controller != null) controller.transform.localScale = previousPlayerScale;
                 restorePlayer?.Invoke();
                 restoreCamera?.Invoke();
                 _deliveryStatus = UiText.Get(UiTextIds.WORLD_TIANYONG_0029) + error.Message;

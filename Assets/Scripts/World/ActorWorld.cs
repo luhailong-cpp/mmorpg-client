@@ -130,6 +130,22 @@ namespace MmorpgClient.World
         /// </summary>
         public bool HasLocalPlayer => _hasLocal;
 
+        private float _actorVisualScale = 1f;
+
+        /// <summary>当前地图锁定的人物/NPC 视觉缩放倍数（仅缩放角色表现根节点，不改变服务端世界坐标）。</summary>
+        public float ActorVisualScale => _actorVisualScale;
+
+        public void SetActorVisualScale(float scale)
+        {
+            float clamped = Mathf.Clamp(scale, 0.1f, 4f);
+            _actorVisualScale = clamped;
+            var vec = UnityEngine.Vector3.one * clamped;
+            foreach (var v in _actors.Values)
+            {
+                if (v?.Go != null) v.Go.transform.localScale = vec;
+            }
+        }
+
         /// <summary>
         /// 组队跟随中本地角色由服务器驱动(服务端 docs/design/team-follow-server-trail.md §5):
         /// 为 true 时本地角色和远端角色一样,按发给自己的 <c>ActorMoveS2C</c> 插值 / 外推显示,
@@ -231,6 +247,7 @@ namespace MmorpgClient.World
             prim.transform.SetParent(_root, false);
             prim.transform.localPosition = position;
             prim.transform.localEulerAngles = eulerDeg;
+            prim.transform.localScale = UnityEngine.Vector3.one * _actorVisualScale;
 
             var view = new ActorView
             {

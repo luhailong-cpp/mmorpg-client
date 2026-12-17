@@ -18,6 +18,7 @@ using MmorpgClient.UI.Ugui.Team;
 using MmorpgClient.UI.Ugui.TravelPass;
 using MmorpgClient.UI.Ugui.TrialJournal;
 using MmorpgClient.World;
+using MmorpgClient.World.CurrentMaps;
 using MmorpgClient.World.Tianyong;
 using TMPro;
 using UnityEngine;
@@ -315,9 +316,12 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             ClearWorldActors();
             var mapRuntime = UnityEngine.Object.FindFirstObjectByType<TianyongMapRuntime>();
             UnityEngine.Transform parent = mapRuntime?.Map?.Root != null ? mapRuntime.Map.Root.transform : null;
+            float actorScale = MapVisualScalePolicy.ResolveActorVisualScale(CityNpcCatalog.GuiyuanCitySceneConfigId);
             for (int i = 0; i < CityNpcCatalog.Npcs.Count; ++i)
             {
-                _actors.Add(GuiyuanCityNpcActor.Create(parent, CityNpcCatalog.Npcs[i]));
+                var actor = GuiyuanCityNpcActor.Create(parent, CityNpcCatalog.Npcs[i]);
+                actor.transform.localScale = UnityEngine.Vector3.one * actorScale;
+                _actors.Add(actor);
             }
             _spawnedForCity = true;
         }

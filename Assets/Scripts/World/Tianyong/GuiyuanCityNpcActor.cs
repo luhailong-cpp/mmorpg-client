@@ -178,8 +178,9 @@ namespace MmorpgClient.World.Tianyong
             bool hasDepthOcclusion = MapOcclusionRenderer.TryResolveTopDownDepthY(feet, worldCamera, out float depthY);
             MapOcclusionRenderer.SyncSpriteMaterial(_dedicatedRenderer, worldCamera, ref _dedicatedDefaultMaterial);
 
+            float actorScale = Mathf.Max(0.05f, Mathf.Abs(transform.lossyScale.y));
             _dedicatedVisual.rotation = rotation;
-            var positioned = feet + screenUp * _dedicatedScreenUpOffset;
+            var positioned = feet + screenUp * (_dedicatedScreenUpOffset * actorScale);
             _dedicatedVisual.position = hasDepthOcclusion
                 ? new Vector3(positioned.x, depthY, positioned.z)
                 : new Vector3(positioned.x, feet.y + 0.1f, positioned.z);
@@ -191,8 +192,9 @@ namespace MmorpgClient.World.Tianyong
             feetScreen = default;
             size = default;
             if (worldCamera == null) return false;
+            float actorScale = Mathf.Max(0.05f, Mathf.Abs(transform.lossyScale.y));
             var feet = worldCamera.WorldToScreenPoint(FeetPosition);
-            var head = worldCamera.WorldToScreenPoint(FeetPosition + worldCamera.transform.up * HitWorldHeight);
+            var head = worldCamera.WorldToScreenPoint(FeetPosition + worldCamera.transform.up * (HitWorldHeight * actorScale));
             if (feet.z <= 0f || head.z <= 0f) return false;
             float height = Mathf.Abs(head.y - feet.y);
             if (height < 1f) return false;
