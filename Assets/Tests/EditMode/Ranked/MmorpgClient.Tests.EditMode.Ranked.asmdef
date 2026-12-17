@@ -1,0 +1,28 @@
+{
+  "name": "MmorpgClient.Tests.EditMode.Ranked",
+  "rootNamespace": "MmorpgClient.Tests.EditMode.Ranked",
+  "references": [
+    "MmorpgClient",
+    "MmorpgClient.Table",
+    "MmorpgClient.Localization",
+    "MmorpgClient.Proto",
+    "UnityEngine.UI",
+    "Unity.TextMeshPro"
+  ],
+  "includePlatforms": [
+    "Editor"
+  ],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": true,
+  "precompiledReferences": [
+    "Google.Protobuf.dll"
+  ],
+  "autoReferenced": false,
+  "defineConstraints": [],
+  "versionDefines": [],
+  "noEngineReferences": false,
+  "optionalUnityReferences": [
+    "TestAssemblies"
+  ]
+}
