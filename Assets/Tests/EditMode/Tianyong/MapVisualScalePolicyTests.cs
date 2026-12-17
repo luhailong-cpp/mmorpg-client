@@ -169,5 +169,18 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
                 Object.DestroyImmediate(camGo);
             }
         }
+
+        [Test]
+        public void YunyinEstate_UsesFormalSignedNavigationInsteadOfRetiredModularOverride()
+        {
+            var yunyin = CurrentMapCatalog.Find("yunyin-estate");
+            Assert.That(yunyin, Is.Not.Null);
+            Assert.That(yunyin.EffectiveWorldRect, Is.EqualTo(new Rect(0f, 6.5f, 216f, 121.5f)));
+            Assert.That(yunyin.Spawn, Is.EqualTo(new Vector3(125.25f, 0f, 65.25f)));
+            Assert.That(yunyin.IsWalkable(yunyin.Spawn), Is.True);
+            Assert.That(yunyin.IsWalkable(new Vector3(54.25f, 0f, 58.25f)), Is.False, "莲池不可走");
+            Assert.That(yunyin.IsWalkable(new Vector3(156.25f, 0f, 100.25f)), Is.False, "主殿墙内不可走");
+            Assert.That(yunyin.IsWalkable(new Vector3(232.25f, 0f, 64.25f)), Is.False, "有效区外不可走");
+        }
     }
 }

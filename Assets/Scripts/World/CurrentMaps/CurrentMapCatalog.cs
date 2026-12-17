@@ -139,8 +139,9 @@ namespace MmorpgClient.World.CurrentMaps
                     if (manifest.worldRect.width > 0f && manifest.columns > 0 && manifest.tilePixels > 0)
                         loaded.SetPixelsPerWorldUnit((float)((double)manifest.columns * manifest.tilePixels / manifest.worldRect.width));
                 }
-                CurrentMapModularScene.TryApplyNavigationOverride(Key, loaded);
-                CurrentMapPlan2Scene.TryApplyMetadataOverride(Key, loaded);
+                // Plan 2 正式场景（True-16K/32K/WebGL）以自身签名导航为准，不得被退役的 ModularMaps 覆盖边界与可走格。
+                if (!CurrentMapPlan2Scene.TryApplyMetadataOverride(Key, loaded))
+                    CurrentMapModularScene.TryApplyNavigationOverride(Key, loaded);
                 if (!loaded.IsWalkable(loaded.Spawn))
                     throw new InvalidOperationException($"Current map spawn is not walkable: {Key} {loaded.Spawn}");
                 _data = loaded;

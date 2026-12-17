@@ -10,7 +10,7 @@
     "height": 208.0
   },
   "navigation": {
-    "enabled": true,
+    "enabled": false,
     "walkmask": "walkmask",
     "cellSize": 1.0,
     "columns": 320,
