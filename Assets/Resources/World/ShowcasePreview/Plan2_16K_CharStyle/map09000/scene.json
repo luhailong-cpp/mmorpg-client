@@ -1,0 +1,1087 @@
+{
+  "schemaVersion": 2,
+  "mapKey": "map09000",
+  "sceneId": 9000,
+  "planTag": "Plan2_16K_CharStyle",
+  "displayName": "角色画风·真16K",
+  "sourceDir": "designs/plan2-hd2d-16k-1x-20261214/maps/map09000",
+  "name": "海滨礁路（角色同款画风 · 真16K极清 64块流式 + 共享透明物件库）",
+  "hasAlpha": false,
+  "plateTarget": [
+    16384,
+    14720
+  ],
+  "worldRect": {
+    "x": 0.0,
+    "y": 0.0,
+    "width": 16384.0,
+    "height": 14720.0
+  },
+  "effectiveWorldRect": {
+    "x": 0.0,
+    "y": 0.0,
+    "width": 400.0,
+    "height": 360.0
+  },
+  "terrain": {
+    "plate": "plates/overview_4k",
+    "tiled": true,
+    "streaming": true,
+    "masterWidth": 16384,
+    "masterHeight": 14720,
+    "tileMax": 2048,
+    "cols": 8,
+    "rows": 8,
+    "tiles": [
+      {
+        "id": "r01_c01",
+        "texture": "tiles/r01_c01",
+        "x": 0,
+        "y": 0,
+        "width": 2048,
+        "height": 2048
+      },
+      {
+        "id": "r01_c02",
+        "texture": "tiles/r01_c02",
+        "x": 2048,
+        "y": 0,
+        "width": 2048,
+        "height": 2048
+      },
+      {
+        "id": "r01_c03",
+        "texture": "tiles/r01_c03",
+        "x": 4096,
+        "y": 0,
+        "width": 2048,
+        "height": 2048
+      },
+      {
+        "id": "r01_c04",
+        "texture": "tiles/r01_c04",
+        "x": 6144,
+        "y": 0,
+        "width": 2048,
+        "height": 2048
+      },
+      {
+        "id": "r01_c05",
+        "texture": "tiles/r01_c05",
+        "x": 8192,
+        "y": 0,
+        "width": 2048,
+        "height": 2048
+      },
+      {
+        "id": "r01_c06",
+        "texture": "tiles/r01_c06",
+        "x": 10240,
+        "y": 0,
+        "width": 2048,
+        "height": 2048
+      },
+      {
+        "id": "r01_c07",
+        "texture": "tiles/r01_c07",
+        "x": 12288,
+        "y": 0,
+        "width": 2048,
+        "height": 2048
+      },
+      {
+        "id": "r01_c08",
+        "texture": "tiles/r01_c08",
+        "x": 14336,
+        "y": 0,
+        "width": 2048,
+        "height": 2048
+      },
+      {
+        "id": "r02_c01",
+        "texture": "tiles/r02_c01",
+        "x": 0,
+        "y": 2048,
+        "width": 2048,
+        "height": 2048
+      },
+      {
+        "id": "r02_c02",
+        "texture": "tiles/r02_c02",
+        "x": 2048,
+        "y": 2048,
+        "width": 2048,
+        "height": 2048
+      },
+      {
+        "id": "r02_c03",
+        "texture": "tiles/r02_c03",
+        "x": 4096,
+        "y": 2048,
+        "width": 2048,
+        "height": 2048
+      },
+      {
+        "id": "r02_c04",
+        "texture": "tiles/r02_c04",
+        "x": 6144,
+        "y": 2048,
+        "width": 2048,
+        "height": 2048
+      },
+      {
+        "id": "r02_c05",
+        "texture": "tiles/r02_c05",
+        "x": 8192,
+        "y": 2048,
+        "width": 2048,
+        "height": 2048
+      },
+      {
+        "id": "r02_c06",
+        "texture": "tiles/r02_c06",
+        "x": 10240,
+        "y": 2048,
+        "width": 2048,
+        "height": 2048
+      },
+      {
+        "id": "r02_c07",
+        "texture": "tiles/r02_c07",
+        "x": 12288,
+        "y": 2048,
+        "width": 2048,
+        "height": 2048
+      },
+      {
+        "id": "r02_c08",
+        "texture": "tiles/r02_c08",
+        "x": 14336,
+        "y": 2048,
+        "width": 2048,
+        "height": 2048
+      },
+      {
+        "id": "r03_c01",
+        "texture": "tiles/r03_c01",
+        "x": 0,
+        "y": 4096,
+        "width": 2048,
+        "height": 2048
+      },
+      {
+        "id": "r03_c02",
+        "texture": "tiles/r03_c02",
+        "x": 2048,
+        "y": 4096,
+        "width": 2048,
+        "height": 2048
+      },
+      {
+        "id": "r03_c03",
+        "texture": "tiles/r03_c03",
+        "x": 4096,
+        "y": 4096,
+        "width": 2048,
+        "height": 2048
+      },
+      {
+        "id": "r03_c04",
+        "texture": "tiles/r03_c04",
+        "x": 6144,
+        "y": 4096,
+        "width": 2048,
+        "height": 2048
+      },
+      {
+        "id": "r03_c05",
+        "texture": "tiles/r03_c05",
+        "x": 8192,
+        "y": 4096,
+        "width": 2048,
+        "height": 2048
+      },
+      {
+        "id": "r03_c06",
+        "texture": "tiles/r03_c06",
+        "x": 10240,
+        "y": 4096,
+        "width": 2048,
+        "height": 2048
+      },
+      {
+        "id": "r03_c07",
+        "texture": "tiles/r03_c07",
+        "x": 12288,
+        "y": 4096,
+        "width": 2048,
+        "height": 2048
+      },
+      {
+        "id": "r03_c08",
+        "texture": "tiles/r03_c08",
+        "x": 14336,
+        "y": 4096,
+        "width": 2048,
+        "height": 2048
+      },
+      {
+        "id": "r04_c01",
+        "texture": "tiles/r04_c01",
+        "x": 0,
+        "y": 6144,
+        "width": 2048,
+        "height": 2048
+      },
+      {
+        "id": "r04_c02",
+        "texture": "tiles/r04_c02",
+        "x": 2048,
+        "y": 6144,
+        "width": 2048,
+        "height": 2048
+      },
+      {
+        "id": "r04_c03",
+        "texture": "tiles/r04_c03",
+        "x": 4096,
+        "y": 6144,
+        "width": 2048,
+        "height": 2048
+      },
+      {
+        "id": "r04_c04",
+        "texture": "tiles/r04_c04",
+        "x": 6144,
+        "y": 6144,
+        "width": 2048,
+        "height": 2048
+      },
+      {
+        "id": "r04_c05",
+        "texture": "tiles/r04_c05",
+        "x": 8192,
+        "y": 6144,
+        "width": 2048,
+        "height": 2048
+      },
+      {
+        "id": "r04_c06",
+        "texture": "tiles/r04_c06",
+        "x": 10240,
+        "y": 6144,
+        "width": 2048,
+        "height": 2048
+      },
+      {
+        "id": "r04_c07",
+        "texture": "tiles/r04_c07",
+        "x": 12288,
+        "y": 6144,
+        "width": 2048,
+        "height": 2048
+      },
+      {
+        "id": "r04_c08",
+        "texture": "tiles/r04_c08",
+        "x": 14336,
+        "y": 6144,
+        "width": 2048,
+        "height": 2048
+      },
+      {
+        "id": "r05_c01",
+        "texture": "tiles/r05_c01",
+        "x": 0,
+        "y": 8192,
+        "width": 2048,
+        "height": 2048
+      },
+      {
+        "id": "r05_c02",
+        "texture": "tiles/r05_c02",
+        "x": 2048,
+        "y": 8192,
+        "width": 2048,
+        "height": 2048
+      },
+      {
+        "id": "r05_c03",
+        "texture": "tiles/r05_c03",
+        "x": 4096,
+        "y": 8192,
+        "width": 2048,
+        "height": 2048
+      },
+      {
+        "id": "r05_c04",
+        "texture": "tiles/r05_c04",
+        "x": 6144,
+        "y": 8192,
+        "width": 2048,
+        "height": 2048
+      },
+      {
+        "id": "r05_c05",
+        "texture": "tiles/r05_c05",
+        "x": 8192,
+        "y": 8192,
+        "width": 2048,
+        "height": 2048
+      },
+      {
+        "id": "r05_c06",
+        "texture": "tiles/r05_c06",
+        "x": 10240,
+        "y": 8192,
+        "width": 2048,
+        "height": 2048
+      },
+      {
+        "id": "r05_c07",
+        "texture": "tiles/r05_c07",
+        "x": 12288,
+        "y": 8192,
+        "width": 2048,
+        "height": 2048
+      },
+      {
+        "id": "r05_c08",
+        "texture": "tiles/r05_c08",
+        "x": 14336,
+        "y": 8192,
+        "width": 2048,
+        "height": 2048
+      },
+      {
+        "id": "r06_c01",
+        "texture": "tiles/r06_c01",
+        "x": 0,
+        "y": 10240,
+        "width": 2048,
+        "height": 2048
+      },
+      {
+        "id": "r06_c02",
+        "texture": "tiles/r06_c02",
+        "x": 2048,
+        "y": 10240,
+        "width": 2048,
+        "height": 2048
+      },
+      {
+        "id": "r06_c03",
+        "texture": "tiles/r06_c03",
+        "x": 4096,
+        "y": 10240,
+        "width": 2048,
+        "height": 2048
+      },
+      {
+        "id": "r06_c04",
+        "texture": "tiles/r06_c04",
+        "x": 6144,
+        "y": 10240,
+        "width": 2048,
+        "height": 2048
+      },
+      {
+        "id": "r06_c05",
+        "texture": "tiles/r06_c05",
+        "x": 8192,
+        "y": 10240,
+        "width": 2048,
+        "height": 2048
+      },
+      {
+        "id": "r06_c06",
+        "texture": "tiles/r06_c06",
+        "x": 10240,
+        "y": 10240,
+        "width": 2048,
+        "height": 2048
+      },
+      {
+        "id": "r06_c07",
+        "texture": "tiles/r06_c07",
+        "x": 12288,
+        "y": 10240,
+        "width": 2048,
+        "height": 2048
+      },
+      {
+        "id": "r06_c08",
+        "texture": "tiles/r06_c08",
+        "x": 14336,
+        "y": 10240,
+        "width": 2048,
+        "height": 2048
+      },
+      {
+        "id": "r07_c01",
+        "texture": "tiles/r07_c01",
+        "x": 0,
+        "y": 12288,
+        "width": 2048,
+        "height": 2048
+      },
+      {
+        "id": "r07_c02",
+        "texture": "tiles/r07_c02",
+        "x": 2048,
+        "y": 12288,
+        "width": 2048,
+        "height": 2048
+      },
+      {
+        "id": "r07_c03",
+        "texture": "tiles/r07_c03",
+        "x": 4096,
+        "y": 12288,
+        "width": 2048,
+        "height": 2048
+      },
+      {
+        "id": "r07_c04",
+        "texture": "tiles/r07_c04",
+        "x": 6144,
+        "y": 12288,
+        "width": 2048,
+        "height": 2048
+      },
+      {
+        "id": "r07_c05",
+        "texture": "tiles/r07_c05",
+        "x": 8192,
+        "y": 12288,
+        "width": 2048,
+        "height": 2048
+      },
+      {
+        "id": "r07_c06",
+        "texture": "tiles/r07_c06",
+        "x": 10240,
+        "y": 12288,
+        "width": 2048,
+        "height": 2048
+      },
+      {
+        "id": "r07_c07",
+        "texture": "tiles/r07_c07",
+        "x": 12288,
+        "y": 12288,
+        "width": 2048,
+        "height": 2048
+      },
+      {
+        "id": "r07_c08",
+        "texture": "tiles/r07_c08",
+        "x": 14336,
+        "y": 12288,
+        "width": 2048,
+        "height": 2048
+      },
+      {
+        "id": "r08_c01",
+        "texture": "tiles/r08_c01",
+        "x": 0,
+        "y": 14336,
+        "width": 2048,
+        "height": 384
+      },
+      {
+        "id": "r08_c02",
+        "texture": "tiles/r08_c02",
+        "x": 2048,
+        "y": 14336,
+        "width": 2048,
+        "height": 384
+      },
+      {
+        "id": "r08_c03",
+        "texture": "tiles/r08_c03",
+        "x": 4096,
+        "y": 14336,
+        "width": 2048,
+        "height": 384
+      },
+      {
+        "id": "r08_c04",
+        "texture": "tiles/r08_c04",
+        "x": 6144,
+        "y": 14336,
+        "width": 2048,
+        "height": 384
+      },
+      {
+        "id": "r08_c05",
+        "texture": "tiles/r08_c05",
+        "x": 8192,
+        "y": 14336,
+        "width": 2048,
+        "height": 384
+      },
+      {
+        "id": "r08_c06",
+        "texture": "tiles/r08_c06",
+        "x": 10240,
+        "y": 14336,
+        "width": 2048,
+        "height": 384
+      },
+      {
+        "id": "r08_c07",
+        "texture": "tiles/r08_c07",
+        "x": 12288,
+        "y": 14336,
+        "width": 2048,
+        "height": 384
+      },
+      {
+        "id": "r08_c08",
+        "texture": "tiles/r08_c08",
+        "x": 14336,
+        "y": 14336,
+        "width": 2048,
+        "height": 384
+      }
+    ]
+  },
+  "props": [
+    {
+      "id": "q_midautumn_jade_rabbit_mooncake",
+      "texture": "shared_props/q_midautumn_jade_rabbit_mooncake",
+      "pivotNorm": [
+        0.5,
+        0.0993
+      ],
+      "worldWidthM": 100.0,
+      "worldHeightM": 105.6818,
+      "occlusionClass": "tall",
+      "festivalLayer": "mid-autumn",
+      "castShadow": true,
+      "shared": true
+    },
+    {
+      "id": "q_midautumn_osmanthus_tree",
+      "texture": "shared_props/q_midautumn_osmanthus_tree",
+      "pivotNorm": [
+        0.5,
+        0.1006
+      ],
+      "worldWidthM": 100.0,
+      "worldHeightM": 110.8844,
+      "occlusionClass": "tall",
+      "festivalLayer": "mid-autumn",
+      "castShadow": true,
+      "shared": true
+    },
+    {
+      "id": "q_midautumn_palace_lantern_post",
+      "texture": "shared_props/q_midautumn_palace_lantern_post",
+      "pivotNorm": [
+        0.5,
+        0.0969
+      ],
+      "worldWidthM": 100.0,
+      "worldHeightM": 129.2208,
+      "occlusionClass": "tall",
+      "festivalLayer": "mid-autumn",
+      "castShadow": true,
+      "shared": true
+    },
+    {
+      "id": "q_midautumn_rabbit_lantern_stand",
+      "texture": "shared_props/q_midautumn_rabbit_lantern_stand",
+      "pivotNorm": [
+        0.5,
+        0.0952
+      ],
+      "worldWidthM": 100.0,
+      "worldHeightM": 99.1031,
+      "occlusionClass": "tall",
+      "festivalLayer": "mid-autumn",
+      "castShadow": true,
+      "shared": true
+    },
+    {
+      "id": "q_midautumn_reunion_table",
+      "texture": "shared_props/q_midautumn_reunion_table",
+      "pivotNorm": [
+        0.5,
+        0.0988
+      ],
+      "worldWidthM": 100.0,
+      "worldHeightM": 96.4646,
+      "occlusionClass": "tall",
+      "festivalLayer": "mid-autumn",
+      "castShadow": true,
+      "shared": true
+    },
+    {
+      "id": "q_midautumn_zodiac_01_rat",
+      "texture": "shared_props/q_midautumn_zodiac_01_rat",
+      "pivotNorm": [
+        0.5,
+        0.085
+      ],
+      "worldWidthM": 100.0,
+      "worldHeightM": 104.1451,
+      "occlusionClass": "tall",
+      "festivalLayer": "mid-autumn",
+      "castShadow": true,
+      "shared": true
+    },
+    {
+      "id": "q_midautumn_zodiac_02_ox",
+      "texture": "shared_props/q_midautumn_zodiac_02_ox",
+      "pivotNorm": [
+        0.5,
+        0.085
+      ],
+      "worldWidthM": 100.0,
+      "worldHeightM": 114.3617,
+      "occlusionClass": "tall",
+      "festivalLayer": "mid-autumn",
+      "castShadow": true,
+      "shared": true
+    },
+    {
+      "id": "q_midautumn_zodiac_03_tiger",
+      "texture": "shared_props/q_midautumn_zodiac_03_tiger",
+      "pivotNorm": [
+        0.5,
+        0.085
+      ],
+      "worldWidthM": 100.0,
+      "worldHeightM": 95.6757,
+      "occlusionClass": "tall",
+      "festivalLayer": "mid-autumn",
+      "castShadow": true,
+      "shared": true
+    },
+    {
+      "id": "q_spring_firecrackers_gifts",
+      "texture": "shared_props/q_spring_firecrackers_gifts",
+      "pivotNorm": [
+        0.5,
+        0.0971
+      ],
+      "worldWidthM": 100.0,
+      "worldHeightM": 98.5,
+      "occlusionClass": "tall",
+      "festivalLayer": "spring",
+      "castShadow": true,
+      "shared": true
+    },
+    {
+      "id": "q_spring_golden_toad_ingots",
+      "texture": "shared_props/q_spring_golden_toad_ingots",
+      "pivotNorm": [
+        0.5,
+        0.0952
+      ],
+      "worldWidthM": 100.0,
+      "worldHeightM": 103.7559,
+      "occlusionClass": "tall",
+      "festivalLayer": "spring",
+      "castShadow": true,
+      "shared": true
+    },
+    {
+      "id": "q_spring_kumquat_peony_pot",
+      "texture": "shared_props/q_spring_kumquat_peony_pot",
+      "pivotNorm": [
+        0.5,
+        0.0983
+      ],
+      "worldWidthM": 100.0,
+      "worldHeightM": 116.0714,
+      "occlusionClass": "tall",
+      "festivalLayer": "spring",
+      "castShadow": true,
+      "shared": true
+    },
+    {
+      "id": "q_spring_lantern_altar",
+      "texture": "shared_props/q_spring_lantern_altar",
+      "pivotNorm": [
+        0.5,
+        0.099
+      ],
+      "worldWidthM": 100.0,
+      "worldHeightM": 100.0,
+      "occlusionClass": "tall",
+      "festivalLayer": "spring",
+      "castShadow": true,
+      "shared": true
+    },
+    {
+      "id": "q_spring_lion_dance",
+      "texture": "shared_props/q_spring_lion_dance",
+      "pivotNorm": [
+        0.5,
+        0.0982
+      ],
+      "worldWidthM": 100.0,
+      "worldHeightM": 126.4516,
+      "occlusionClass": "tall",
+      "festivalLayer": "spring",
+      "castShadow": true,
+      "shared": true
+    },
+    {
+      "id": "q_spring_money_tree",
+      "texture": "shared_props/q_spring_money_tree",
+      "pivotNorm": [
+        0.5,
+        0.0979
+      ],
+      "worldWidthM": 100.0,
+      "worldHeightM": 107.5676,
+      "occlusionClass": "tall",
+      "festivalLayer": "spring",
+      "castShadow": true,
+      "shared": true
+    },
+    {
+      "id": "q_spring_treasure_basin",
+      "texture": "shared_props/q_spring_treasure_basin",
+      "pivotNorm": [
+        0.5,
+        0.0978
+      ],
+      "worldWidthM": 100.0,
+      "worldHeightM": 86.6379,
+      "occlusionClass": "tall",
+      "festivalLayer": "spring",
+      "castShadow": true,
+      "shared": true
+    },
+    {
+      "id": "q_spring_zodiac_01_rat",
+      "texture": "shared_props/q_spring_zodiac_01_rat",
+      "pivotNorm": [
+        0.5,
+        0.085
+      ],
+      "worldWidthM": 100.0,
+      "worldHeightM": 134.0909,
+      "occlusionClass": "tall",
+      "festivalLayer": "spring",
+      "castShadow": true,
+      "shared": true
+    },
+    {
+      "id": "q_spring_zodiac_02_ox",
+      "texture": "shared_props/q_spring_zodiac_02_ox",
+      "pivotNorm": [
+        0.5,
+        0.085
+      ],
+      "worldWidthM": 100.0,
+      "worldHeightM": 132.8767,
+      "occlusionClass": "tall",
+      "festivalLayer": "spring",
+      "castShadow": true,
+      "shared": true
+    },
+    {
+      "id": "q_spring_zodiac_03_tiger",
+      "texture": "shared_props/q_spring_zodiac_03_tiger",
+      "pivotNorm": [
+        0.5,
+        0.085
+      ],
+      "worldWidthM": 100.0,
+      "worldHeightM": 121.7949,
+      "occlusionClass": "tall",
+      "festivalLayer": "spring",
+      "castShadow": true,
+      "shared": true
+    }
+  ],
+  "placements": [
+    {
+      "prop": "q_spring_lion_dance",
+      "x": 11919.2,
+      "z": 12307.2,
+      "scale": 2.328,
+      "rotateDeg": 0.0,
+      "flipX": false,
+      "layer": "common",
+      "shadowRx": 83.84,
+      "shadowRy": 25.12,
+      "shadowDx": 28.0,
+      "shadowDy": 40.0,
+      "shadowOpacity": 0.25
+    },
+    {
+      "prop": "q_spring_money_tree",
+      "x": 4219.2,
+      "z": 4947.2,
+      "scale": 2.8888,
+      "rotateDeg": 0.0,
+      "flipX": false,
+      "layer": "common",
+      "shadowRx": 104.0,
+      "shadowRy": 31.2,
+      "shadowDx": 28.0,
+      "shadowDy": 40.0,
+      "shadowOpacity": 0.25
+    },
+    {
+      "prop": "q_spring_treasure_basin",
+      "x": 11504.0,
+      "z": 4096.0,
+      "scale": 2.6432,
+      "rotateDeg": 0.0,
+      "flipX": false,
+      "layer": "common",
+      "shadowRx": 95.12,
+      "shadowRy": 28.56,
+      "shadowDx": 28.0,
+      "shadowDy": 40.0,
+      "shadowOpacity": 0.25
+    },
+    {
+      "prop": "q_spring_golden_toad_ingots",
+      "x": 8560.8,
+      "z": 10999.2,
+      "scale": 2.2856,
+      "rotateDeg": 0.0,
+      "flipX": false,
+      "layer": "common",
+      "shadowRx": 82.32,
+      "shadowRy": 24.72,
+      "shadowDx": 28.0,
+      "shadowDy": 40.0,
+      "shadowOpacity": 0.25
+    },
+    {
+      "prop": "q_spring_firecrackers_gifts",
+      "x": 6267.2,
+      "z": 9772.8,
+      "scale": 2.3248,
+      "rotateDeg": 0.0,
+      "flipX": false,
+      "layer": "common",
+      "shadowRx": 83.68,
+      "shadowRy": 25.12,
+      "shadowDx": 28.0,
+      "shadowDy": 40.0,
+      "shadowOpacity": 0.25
+    },
+    {
+      "prop": "q_spring_kumquat_peony_pot",
+      "x": 4382.4,
+      "z": 8136.8,
+      "scale": 2.0432,
+      "rotateDeg": 0.0,
+      "flipX": false,
+      "layer": "common",
+      "shadowRx": 73.52,
+      "shadowRy": 22.08,
+      "shadowDx": 28.0,
+      "shadowDy": 40.0,
+      "shadowOpacity": 0.25
+    },
+    {
+      "prop": "q_spring_lantern_altar",
+      "x": 7987.2,
+      "z": 7973.6,
+      "scale": 4.0072,
+      "rotateDeg": 0.0,
+      "flipX": false,
+      "layer": "common",
+      "shadowRx": 144.24,
+      "shadowRy": 43.28,
+      "shadowDx": 28.0,
+      "shadowDy": 40.0,
+      "shadowOpacity": 0.25
+    },
+    {
+      "prop": "q_spring_zodiac_01_rat",
+      "x": 6512.8,
+      "z": 6010.4,
+      "scale": 2.0736,
+      "rotateDeg": 0.0,
+      "flipX": false,
+      "layer": "common",
+      "shadowRx": 74.64,
+      "shadowRy": 22.4,
+      "shadowDx": 28.0,
+      "shadowDy": 40.0,
+      "shadowOpacity": 0.25
+    },
+    {
+      "prop": "q_spring_zodiac_02_ox",
+      "x": 1433.6,
+      "z": 4947.2,
+      "scale": 2.0928,
+      "rotateDeg": 0.0,
+      "flipX": false,
+      "layer": "common",
+      "shadowRx": 75.36,
+      "shadowRy": 22.64,
+      "shadowDx": 28.0,
+      "shadowDy": 40.0,
+      "shadowOpacity": 0.25
+    },
+    {
+      "prop": "q_spring_zodiac_03_tiger",
+      "x": 7987.2,
+      "z": 4048.0,
+      "scale": 2.2832,
+      "rotateDeg": 0.0,
+      "flipX": false,
+      "layer": "common",
+      "shadowRx": 82.16,
+      "shadowRy": 24.64,
+      "shadowDx": 28.0,
+      "shadowDy": 40.0,
+      "shadowOpacity": 0.25
+    },
+    {
+      "prop": "q_midautumn_reunion_table",
+      "x": 15459.93,
+      "z": 7806.27,
+      "scale": 2.8824,
+      "rotateDeg": 0.0,
+      "flipX": false,
+      "layer": "common",
+      "shadowRx": 103.76,
+      "shadowRy": 31.12,
+      "shadowDx": 28.0,
+      "shadowDy": 40.0,
+      "shadowOpacity": 0.25
+    },
+    {
+      "prop": "q_midautumn_osmanthus_tree",
+      "x": 15623.09,
+      "z": 2247.88,
+      "scale": 2.876,
+      "rotateDeg": 0.0,
+      "flipX": false,
+      "layer": "common",
+      "shadowRx": 103.52,
+      "shadowRy": 31.04,
+      "shadowDx": 28.0,
+      "shadowDy": 40.0,
+      "shadowOpacity": 0.25
+    },
+    {
+      "prop": "q_midautumn_palace_lantern_post",
+      "x": 2814.6,
+      "z": 858.28,
+      "scale": 2.9744,
+      "rotateDeg": 0.0,
+      "flipX": false,
+      "layer": "common",
+      "shadowRx": 107.04,
+      "shadowRy": 32.08,
+      "shadowDx": 28.0,
+      "shadowDy": 40.0,
+      "shadowOpacity": 0.25
+    },
+    {
+      "prop": "q_midautumn_rabbit_lantern_stand",
+      "x": 15623.09,
+      "z": 12628.99,
+      "scale": 3.8784,
+      "rotateDeg": 0.0,
+      "flipX": false,
+      "layer": "common",
+      "shadowRx": 139.6,
+      "shadowRy": 41.84,
+      "shadowDx": 28.0,
+      "shadowDy": 40.0,
+      "shadowOpacity": 0.25
+    },
+    {
+      "prop": "q_midautumn_jade_rabbit_mooncake",
+      "x": 6485.83,
+      "z": 694.8,
+      "scale": 2.5536,
+      "rotateDeg": 0.0,
+      "flipX": false,
+      "layer": "common",
+      "shadowRx": 91.92,
+      "shadowRy": 27.6,
+      "shadowDx": 28.0,
+      "shadowDy": 40.0,
+      "shadowOpacity": 0.25
+    },
+    {
+      "prop": "q_midautumn_reunion_table",
+      "x": 11870.29,
+      "z": 8623.68,
+      "scale": 2.8824,
+      "rotateDeg": 0.0,
+      "flipX": false,
+      "layer": "common",
+      "shadowRx": 103.76,
+      "shadowRy": 31.12,
+      "shadowDx": 28.0,
+      "shadowDy": 40.0,
+      "shadowOpacity": 0.25
+    },
+    {
+      "prop": "q_midautumn_osmanthus_tree",
+      "x": 12441.37,
+      "z": 694.8,
+      "scale": 2.876,
+      "rotateDeg": 0.0,
+      "flipX": false,
+      "layer": "common",
+      "shadowRx": 103.52,
+      "shadowRy": 31.04,
+      "shadowDx": 28.0,
+      "shadowDy": 40.0,
+      "shadowOpacity": 0.25
+    },
+    {
+      "prop": "q_midautumn_zodiac_01_rat",
+      "x": 9504.39,
+      "z": 1430.47,
+      "scale": 2.6696,
+      "rotateDeg": 0.0,
+      "flipX": false,
+      "layer": "common",
+      "shadowRx": 96.08,
+      "shadowRy": 28.8,
+      "shadowDx": 28.0,
+      "shadowDy": 40.0,
+      "shadowOpacity": 0.25
+    },
+    {
+      "prop": "q_midautumn_zodiac_02_ox",
+      "x": 14399.35,
+      "z": 4945.33,
+      "scale": 2.4312,
+      "rotateDeg": 0.0,
+      "flipX": false,
+      "layer": "common",
+      "shadowRx": 87.52,
+      "shadowRy": 26.24,
+      "shadowDx": 28.0,
+      "shadowDy": 40.0,
+      "shadowOpacity": 0.25
+    },
+    {
+      "prop": "q_midautumn_zodiac_03_tiger",
+      "x": 775.04,
+      "z": 2411.36,
+      "scale": 2.9064,
+      "rotateDeg": 0.0,
+      "flipX": false,
+      "layer": "common",
+      "shadowRx": 104.64,
+      "shadowRy": 31.36,
+      "shadowDx": 28.0,
+      "shadowDy": 40.0,
+      "shadowOpacity": 0.25
+    }
+  ],
+  "worldScaleFactor": 1.0
+}
