@@ -1,0 +1,23 @@
+{
+  "mapKey": "summit-snow",
+  "cnName": "山顶雪区",
+  "tier": "Plan2_16K_CharStyle",
+  "master": [
+    13056,
+    16384
+  ],
+  "outputTiles": 56,
+  "generatedWindows": 56,
+  "maxCenterShiftPx": 30.0,
+  "meanSharpnessGain": 74.14,
+  "hSeamMAE": 2.19,
+  "hInteriorMAE": 2.17,
+  "hSeamExcess": 0.01,
+  "vSeamMAE": 2.73,
+  "vInteriorMAE": 2.71,
+  "vSeamExcess": 0.02,
+  "routes": {
+    "local_codex_cli:gpt-6.3-astra": 56
+  },
+  "destDir": "F:\\work\\xuanming-ai-workspace\\mmorpg-client\\Assets\\Resources\\World\\ShowcasePreview\\Plan2_16K_CharStyle\\summit-snow"
+}
