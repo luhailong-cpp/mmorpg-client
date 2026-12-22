@@ -1,0 +1,24 @@
+{
+  "mapKey": "main",
+  "cnName": "归元城",
+  "dstTier": "Plan2_32K_CharStyle",
+  "outputTiles": 128,
+  "generatedWindows": 128,
+  "master": [
+    32768,
+    16384
+  ],
+  "stitchMethod": "9-patch_affine_alignment + 2-band_Burt-Adelson_blending",
+  "maxCenterShiftPx": 48.64,
+  "meanSharpnessGain": 75.22,
+  "hSeamMAE": 4.15,
+  "hInteriorMAE": 4.12,
+  "hSeamExcess": 0.04,
+  "vSeamMAE": 3.24,
+  "vInteriorMAE": 3.18,
+  "vSeamExcess": 0.06,
+  "routes": {
+    "local_codex_cli:gpt-6.3-astra": 128
+  },
+  "destDir": "F:\\work\\xuanming-ai-workspace\\mmorpg-client\\Assets\\Resources\\World\\ShowcasePreview\\Plan2_32K_CharStyle\\main"
+}
