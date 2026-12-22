@@ -1,0 +1,23 @@
+{
+  "mapKey": "map14-courtyard",
+  "cnName": "古庙庭院",
+  "tier": "Plan2_16K_CharStyle",
+  "master": [
+    16384,
+    12288
+  ],
+  "outputTiles": 48,
+  "generatedWindows": 48,
+  "maxCenterShiftPx": 7.99,
+  "meanSharpnessGain": 77.01,
+  "hSeamMAE": 2.78,
+  "hInteriorMAE": 2.77,
+  "hSeamExcess": 0.01,
+  "vSeamMAE": 2.39,
+  "vInteriorMAE": 2.34,
+  "vSeamExcess": 0.05,
+  "routes": {
+    "local_codex_cli:gpt-6.3-astra": 48
+  },
+  "destDir": "F:\\work\\xuanming-ai-workspace\\mmorpg-client\\Assets\\Resources\\World\\ShowcasePreview\\Plan2_16K_CharStyle\\map14-courtyard"
+}
