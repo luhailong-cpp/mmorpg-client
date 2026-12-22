@@ -1,21 +1,22 @@
 {
   "mapKey": "summit-snow",
   "cnName": "山顶雪区",
-  "tier": "Plan2_16K_CharStyle",
+  "dstTier": "Plan2_16K_CharStyle",
+  "outputTiles": 56,
+  "generatedWindows": 56,
   "master": [
     13056,
     16384
   ],
-  "outputTiles": 56,
-  "generatedWindows": 56,
-  "maxCenterShiftPx": 30.0,
-  "meanSharpnessGain": 74.14,
-  "hSeamMAE": 2.19,
-  "hInteriorMAE": 2.17,
-  "hSeamExcess": 0.01,
-  "vSeamMAE": 2.73,
-  "vInteriorMAE": 2.71,
-  "vSeamExcess": 0.02,
+  "stitchMethod": "9-patch_edge_replicated_affine_alignment_ncc_guarded + 2-band_Burt-Adelson_blending",
+  "maxCenterShiftPx": 34.14,
+  "meanSharpnessGain": 30.9,
+  "hSeamMAE": 2.38,
+  "hInteriorMAE": 2.36,
+  "hSeamExcess": 0.02,
+  "vSeamMAE": 2.79,
+  "vInteriorMAE": 2.74,
+  "vSeamExcess": 0.05,
   "routes": {
     "local_codex_cli:gpt-6.3-astra": 56
   },
