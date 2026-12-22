@@ -552,7 +552,10 @@ namespace MmorpgClient.World.CurrentMaps
             if (string.IsNullOrEmpty(relPath)) return null;
             if (relPath.StartsWith("shared_props/", StringComparison.OrdinalIgnoreCase))
             {
+                bool isCharStyle = string.Equals(rootPrefix, Plan2_16KCharStyleRootPrefix, StringComparison.OrdinalIgnoreCase)
+                    || string.Equals(rootPrefix, Plan2_32KCharStyleRootPrefix, StringComparison.OrdinalIgnoreCase);
                 return Resources.Load<Texture2D>(rootPrefix + relPath)
+                    ?? (isCharStyle ? Resources.Load<Texture2D>(Plan2_16KCharStyleRootPrefix + relPath) : null)
                     ?? Resources.Load<Texture2D>(Plan2_16KRootPrefix + relPath)
                     ?? Resources.Load<Texture2D>(Plan2_8KWebGlRootPrefix + relPath)
                     ?? Resources.Load<Texture2D>(mapPrefix + relPath);

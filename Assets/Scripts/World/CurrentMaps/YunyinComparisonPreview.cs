@@ -641,9 +641,11 @@ namespace MmorpgClient.World.CurrentMaps
             else if (IsPlan2_16KMode(mode) && _plan2_16kRoot == null)
             {
                 string hiPrefix = ResolveActivePlan2Prefix(_currentMap);
-                string rootPrefix = UsePureQActive(_currentMap)
-                    ? (Use32KActive(_currentMap) ? Plan2_32KPureQRootPrefix : Plan2_16KPureQRootPrefix)
-                    : Plan2_16KRootPrefix;
+                string rootPrefix = UseCharStyleActive(_currentMap)
+                    ? Plan2_16KCharStyleRootPrefix
+                    : (UsePureQActive(_currentMap)
+                        ? (Use32KActive(_currentMap) ? Plan2_32KPureQRootPrefix : Plan2_16KPureQRootPrefix)
+                        : Plan2_16KRootPrefix);
                 _plan2_16kRoot = BuildPlan2Layer(
                     _mapContainer.transform, _currentMap, rootPrefix, hiPrefix,
                     ScaleRect(_currentMapData.WorldRect, targetScale), ScaleRect(_currentMapData.EffectiveWorldRect, targetScale),
