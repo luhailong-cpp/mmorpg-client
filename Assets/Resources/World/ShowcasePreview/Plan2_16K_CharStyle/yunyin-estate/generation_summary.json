@@ -1,0 +1,20 @@
+{
+  "tiles": 40,
+  "master": [
+    16384,
+    9216
+  ],
+  "stitchMethod": "9-patch_affine_alignment + 2-band_Burt-Adelson_blending",
+  "maxCenterShiftPx": 16.65,
+  "meanSharpnessGain": 71.03,
+  "hSeamMAE": 4.59,
+  "hInteriorMAE": 4.63,
+  "hSeamExcess": -0.04,
+  "vSeamMAE": 3.79,
+  "vInteriorMAE": 3.76,
+  "vSeamExcess": 0.03,
+  "routes": {
+    "local_codex_cli:gpt-6.3-astra": 40
+  },
+  "destDir": "F:\\work\\xuanming-ai-workspace\\mmorpg-client\\Assets\\Resources\\World\\ShowcasePreview\\Plan2_16K_CharStyle\\yunyin-estate"
+}
