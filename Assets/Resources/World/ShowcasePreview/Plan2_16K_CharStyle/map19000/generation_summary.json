@@ -1,0 +1,24 @@
+{
+  "mapKey": "map19000",
+  "cnName": "雪庭宫观",
+  "dstTier": "Plan2_16K_CharStyle",
+  "outputTiles": 64,
+  "generatedWindows": 64,
+  "master": [
+    16384,
+    16384
+  ],
+  "stitchMethod": "9-patch_affine_alignment + 2-band_Burt-Adelson_blending",
+  "maxCenterShiftPx": 38.48,
+  "meanSharpnessGain": 24.18,
+  "hSeamMAE": 2.4,
+  "hInteriorMAE": 2.38,
+  "hSeamExcess": 0.02,
+  "vSeamMAE": 1.53,
+  "vInteriorMAE": 1.48,
+  "vSeamExcess": 0.05,
+  "routes": {
+    "local_codex_cli:gpt-6.3-astra": 64
+  },
+  "destDir": "F:\\work\\xuanming-ai-workspace\\mmorpg-client\\Assets\\Resources\\World\\ShowcasePreview\\Plan2_16K_CharStyle\\map19000"
+}
