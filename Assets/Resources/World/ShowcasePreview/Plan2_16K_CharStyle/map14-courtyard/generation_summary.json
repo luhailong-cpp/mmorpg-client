@@ -1,21 +1,22 @@
 {
   "mapKey": "map14-courtyard",
   "cnName": "古庙庭院",
-  "tier": "Plan2_16K_CharStyle",
+  "dstTier": "Plan2_16K_CharStyle",
+  "outputTiles": 48,
+  "generatedWindows": 48,
   "master": [
     16384,
     12288
   ],
-  "outputTiles": 48,
-  "generatedWindows": 48,
-  "maxCenterShiftPx": 7.99,
-  "meanSharpnessGain": 77.01,
-  "hSeamMAE": 2.78,
-  "hInteriorMAE": 2.77,
-  "hSeamExcess": 0.01,
-  "vSeamMAE": 2.39,
-  "vInteriorMAE": 2.34,
-  "vSeamExcess": 0.05,
+  "stitchMethod": "9-patch_affine_alignment + 2-band_Burt-Adelson_blending",
+  "maxCenterShiftPx": 26.51,
+  "meanSharpnessGain": 74.4,
+  "hSeamMAE": 2.97,
+  "hInteriorMAE": 2.95,
+  "hSeamExcess": 0.02,
+  "vSeamMAE": 2.54,
+  "vInteriorMAE": 2.52,
+  "vSeamExcess": 0.02,
   "routes": {
     "local_codex_cli:gpt-6.3-astra": 48
   },
