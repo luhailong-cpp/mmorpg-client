@@ -26,6 +26,8 @@ namespace MmorpgClient.World.CurrentMaps
         public const string Plan2_8KWebGlRootPrefix = "World/ShowcasePreview/Plan2_8K_WebGL/";
         public const string Plan2_32KRootPrefix = "World/ShowcasePreview/Plan2_32K/";
         public const string Plan2_16KWebGlRootPrefix = "World/ShowcasePreview/Plan2_16K_WebGL/";
+        public const string Plan2_16KCharStyleRootPrefix = "World/ShowcasePreview/Plan2_16K_CharStyle/";
+        public const string Plan2_32KCharStyleRootPrefix = "World/ShowcasePreview/Plan2_32K_CharStyle/";
 
         private const float GroundHeightY = -0.044f;
         private const float OverviewHeightY = -0.046f;
@@ -152,12 +154,12 @@ namespace MmorpgClient.World.CurrentMaps
             bool isWebGl = Application.platform == RuntimePlatform.WebGLPlayer;
             bool isMain = string.Equals(mapKey, "main", StringComparison.Ordinal);
 
-            // 正式游戏仅读取经典非 Q 档位（Plan2_32K / Plan2_16K / WebGL），绝不加载 Plan2_*_PureQ 目录。
+            // 正式游戏优先加载角色同款画风档位（Plan2_32K_CharStyle / Plan2_16K_CharStyle），未升级图回退原经典档位；绝不加载 Plan2_*_PureQ 目录。
             string[] candidates = isWebGl
                 ? (isMain
-                    ? new[] { Plan2_32KRootPrefix, Plan2_16KWebGlRootPrefix, Plan2_8KWebGlRootPrefix, Plan2_16KRootPrefix }
-                    : new[] { Plan2_8KWebGlRootPrefix, Plan2_16KRootPrefix })
-                : new[] { Plan2_32KRootPrefix, Plan2_16KRootPrefix, Plan2_8KWebGlRootPrefix };
+                    ? new[] { Plan2_32KCharStyleRootPrefix, Plan2_32KRootPrefix, Plan2_16KCharStyleRootPrefix, Plan2_16KWebGlRootPrefix, Plan2_8KWebGlRootPrefix, Plan2_16KRootPrefix }
+                    : new[] { Plan2_32KCharStyleRootPrefix, Plan2_16KCharStyleRootPrefix, Plan2_8KWebGlRootPrefix, Plan2_16KRootPrefix })
+                : new[] { Plan2_32KCharStyleRootPrefix, Plan2_16KCharStyleRootPrefix, Plan2_32KRootPrefix, Plan2_16KRootPrefix, Plan2_8KWebGlRootPrefix };
 
             for (int i = 0; i < candidates.Length; i++)
             {
