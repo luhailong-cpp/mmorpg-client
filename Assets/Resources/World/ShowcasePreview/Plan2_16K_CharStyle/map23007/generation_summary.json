@@ -1,0 +1,24 @@
+{
+  "mapKey": "map23007",
+  "cnName": "海岛渔村",
+  "dstTier": "Plan2_16K_CharStyle",
+  "outputTiles": 56,
+  "generatedWindows": 56,
+  "master": [
+    13056,
+    16384
+  ],
+  "stitchMethod": "9-patch_affine_alignment + 2-band_Burt-Adelson_blending",
+  "maxCenterShiftPx": 18.74,
+  "meanSharpnessGain": 75.2,
+  "hSeamMAE": 3.97,
+  "hInteriorMAE": 3.96,
+  "hSeamExcess": 0.0,
+  "vSeamMAE": 3.47,
+  "vInteriorMAE": 3.46,
+  "vSeamExcess": 0.01,
+  "routes": {
+    "local_codex_cli:gpt-6.3-astra": 56
+  },
+  "destDir": "F:\\work\\xuanming-ai-workspace\\mmorpg-client\\Assets\\Resources\\World\\ShowcasePreview\\Plan2_16K_CharStyle\\map23007"
+}
