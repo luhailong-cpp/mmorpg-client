@@ -1,0 +1,24 @@
+{
+  "mapKey": "map40140",
+  "cnName": "地图 40140",
+  "dstTier": "Plan2_32K_CharStyle",
+  "outputTiles": 176,
+  "generatedWindows": 176,
+  "master": [
+    32768,
+    22272
+  ],
+  "stitchMethod": "9-patch_affine_alignment + 2-band_Burt-Adelson_blending",
+  "maxCenterShiftPx": 34.19,
+  "meanSharpnessGain": 111.57,
+  "hSeamMAE": 5.26,
+  "hInteriorMAE": 5.24,
+  "hSeamExcess": 0.02,
+  "vSeamMAE": 3.92,
+  "vInteriorMAE": 3.86,
+  "vSeamExcess": 0.05,
+  "routes": {
+    "local_codex_cli:gpt-6.3-astra": 176
+  },
+  "destDir": "F:\\work\\xuanming-ai-workspace\\mmorpg-client\\Assets\\Resources\\World\\ShowcasePreview\\Plan2_32K_CharStyle\\map40140"
+}
