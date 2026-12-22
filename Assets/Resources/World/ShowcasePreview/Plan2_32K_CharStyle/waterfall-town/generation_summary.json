@@ -1,0 +1,24 @@
+{
+  "mapKey": "waterfall-town",
+  "cnName": "瀑布镇",
+  "dstTier": "Plan2_32K_CharStyle",
+  "outputTiles": 160,
+  "generatedWindows": 160,
+  "master": [
+    32768,
+    20224
+  ],
+  "stitchMethod": "9-patch_affine_alignment + 2-band_Burt-Adelson_blending",
+  "maxCenterShiftPx": 48.4,
+  "meanSharpnessGain": 99.72,
+  "hSeamMAE": 4.77,
+  "hInteriorMAE": 4.78,
+  "hSeamExcess": -0.0,
+  "vSeamMAE": 4.14,
+  "vInteriorMAE": 4.11,
+  "vSeamExcess": 0.03,
+  "routes": {
+    "local_codex_cli:gpt-6.3-astra": 160
+  },
+  "destDir": "F:\\work\\xuanming-ai-workspace\\mmorpg-client\\Assets\\Resources\\World\\ShowcasePreview\\Plan2_32K_CharStyle\\waterfall-town"
+}
