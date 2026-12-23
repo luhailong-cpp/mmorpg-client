@@ -8,7 +8,7 @@
     32768,
     20224
   ],
-  "stitchMethod": "9-patch_affine_alignment + 2-band_Burt-Adelson_blending",
+  "stitchMethod": "v2_border_safe_affine + symmetric_DIS_optical_flow + DP_optimal_seam + 2band_blend",
   "maxCenterShiftPx": 48.4,
   "meanSharpnessGain": 99.72,
   "hSeamMAE": 4.77,
@@ -20,5 +20,188 @@
   "routes": {
     "local_codex_cli:gpt-6.3-astra": 160
   },
-  "destDir": "F:\\work\\xuanming-ai-workspace\\mmorpg-client\\Assets\\Resources\\World\\ShowcasePreview\\Plan2_32K_CharStyle\\waterfall-town"
+  "destDir": "F:\\work\\xuanming-ai-workspace\\mmorpg-client\\Assets\\Resources\\World\\ShowcasePreview\\Plan2_32K_CharStyle\\waterfall-town",
+  "v2ResidualHotspots": 98,
+  "v2TopHotspots": [
+    {
+      "axis": "H",
+      "a": "wy5888",
+      "b": "wy7936",
+      "cx": 14592,
+      "cy": 8192,
+      "meanErr": 70.07,
+      "p90Err": 188.62
+    },
+    {
+      "axis": "V",
+      "a": "r05_c07",
+      "b": "r05_c08",
+      "cx": 14336,
+      "cy": 8896,
+      "meanErr": 83.88,
+      "p90Err": 187.8
+    },
+    {
+      "axis": "V",
+      "a": "r03_c12",
+      "b": "r03_c13",
+      "cx": 24576,
+      "cy": 4160,
+      "meanErr": 68.78,
+      "p90Err": 143.54
+    },
+    {
+      "axis": "H",
+      "a": "wy1792",
+      "b": "wy3840",
+      "cx": 22784,
+      "cy": 4096,
+      "meanErr": 50.33,
+      "p90Err": 123.48
+    },
+    {
+      "axis": "H",
+      "a": "wy1792",
+      "b": "wy3840",
+      "cx": 23808,
+      "cy": 4096,
+      "meanErr": 57.29,
+      "p90Err": 118.59
+    },
+    {
+      "axis": "H",
+      "a": "wy14080",
+      "b": "wy16128",
+      "cx": 24320,
+      "cy": 16384,
+      "meanErr": 50.0,
+      "p90Err": 114.93
+    },
+    {
+      "axis": "H",
+      "a": "wy5888",
+      "b": "wy7936",
+      "cx": 16128,
+      "cy": 8192,
+      "meanErr": 47.68,
+      "p90Err": 112.13
+    },
+    {
+      "axis": "V",
+      "a": "r05_c07",
+      "b": "r05_c08",
+      "cx": 14336,
+      "cy": 9536,
+      "meanErr": 45.09,
+      "p90Err": 111.33
+    },
+    {
+      "axis": "H",
+      "a": "wy1792",
+      "b": "wy3840",
+      "cx": 2816,
+      "cy": 4096,
+      "meanErr": 55.63,
+      "p90Err": 109.08
+    },
+    {
+      "axis": "V",
+      "a": "r05_c07",
+      "b": "r05_c08",
+      "cx": 14336,
+      "cy": 8256,
+      "meanErr": 48.09,
+      "p90Err": 108.09
+    },
+    {
+      "axis": "V",
+      "a": "r05_c08",
+      "b": "r05_c09",
+      "cx": 16384,
+      "cy": 9536,
+      "meanErr": 46.23,
+      "p90Err": 101.36
+    },
+    {
+      "axis": "H",
+      "a": "wy1792",
+      "b": "wy3840",
+      "cx": 23296,
+      "cy": 4096,
+      "meanErr": 47.96,
+      "p90Err": 101.21
+    },
+    {
+      "axis": "V",
+      "a": "r03_c06",
+      "b": "r03_c07",
+      "cx": 12288,
+      "cy": 4160,
+      "meanErr": 35.35,
+      "p90Err": 97.88
+    },
+    {
+      "axis": "V",
+      "a": "r05_c08",
+      "b": "r05_c09",
+      "cx": 16384,
+      "cy": 8256,
+      "meanErr": 42.5,
+      "p90Err": 91.08
+    },
+    {
+      "axis": "H",
+      "a": "wy7936",
+      "b": "wy9984",
+      "cx": 9984,
+      "cy": 10240,
+      "meanErr": 41.11,
+      "p90Err": 90.05
+    },
+    {
+      "axis": "H",
+      "a": "wy14080",
+      "b": "wy16128",
+      "cx": 768,
+      "cy": 16384,
+      "meanErr": 37.38,
+      "p90Err": 88.96
+    },
+    {
+      "axis": "H",
+      "a": "wy1792",
+      "b": "wy3840",
+      "cx": 24320,
+      "cy": 4096,
+      "meanErr": 45.29,
+      "p90Err": 87.3
+    },
+    {
+      "axis": "H",
+      "a": "wy14080",
+      "b": "wy16128",
+      "cx": 256,
+      "cy": 16384,
+      "meanErr": 43.54,
+      "p90Err": 82.61
+    },
+    {
+      "axis": "H",
+      "a": "wy7936",
+      "b": "wy9984",
+      "cx": 28928,
+      "cy": 10240,
+      "meanErr": 30.7,
+      "p90Err": 80.57
+    },
+    {
+      "axis": "V",
+      "a": "r05_c08",
+      "b": "r05_c09",
+      "cx": 16384,
+      "cy": 8896,
+      "meanErr": 31.71,
+      "p90Err": 80.14
+    }
+  ]
 }
