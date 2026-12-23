@@ -12,9 +12,8 @@ namespace MmorpgClient.World.CurrentMaps
     using Vector3 = UnityEngine.Vector3;
 
     /// <summary>
-    /// 方案2（True-16K / WebGL-8K / 桌面端 True-32K）实时流式场景运行时：
-    /// 1. 平台自适应分档：WebGL 自动加载 Plan2_8K_WebGL（主城优先 Plan2_32K/16K_WebGL），APP/PC 自动优先加载 Plan2_32K 再回退 Plan2_16K；
-    ///    纯 Q 版目录（Plan2_*_PureQ）仅保留在磁盘备档，绝不接入正式游戏运行时；
+    /// 方案2 角色同款极清画风（True-16K / 桌面端 True-32K，WebGL 自动降半压缩）实时流式场景运行时：
+    /// 1. 仅保留角色同款极清正式目录（Plan2_32K_CharStyle / Plan2_16K_CharStyle），不再保留旧经典版与纯 Q 版重复目录；
     /// 2. 视口裁剪按需流式挂载 &lt;=2048x2048 分块 + GPU 5-tap 锐化与世界空间微纹理（显存可控、近景清晰）；
     /// 3. 39 件道家 Q 版透明节庆/十二生肖摆件按脚底 Z 遮挡 + 柔和接触阴影，支持 0ms 原地切换春节/中秋/常态。
     /// </summary>
@@ -22,10 +21,6 @@ namespace MmorpgClient.World.CurrentMaps
     public sealed class CurrentMapPlan2Scene : MonoBehaviour
     {
         public const string Plan2RootName = "[Plan2Scene]";
-        public const string Plan2_16KRootPrefix = "World/ShowcasePreview/Plan2_16K/";
-        public const string Plan2_8KWebGlRootPrefix = "World/ShowcasePreview/Plan2_8K_WebGL/";
-        public const string Plan2_32KRootPrefix = "World/ShowcasePreview/Plan2_32K/";
-        public const string Plan2_16KWebGlRootPrefix = "World/ShowcasePreview/Plan2_16K_WebGL/";
         public const string Plan2_16KCharStyleRootPrefix = "World/ShowcasePreview/Plan2_16K_CharStyle/";
         public const string Plan2_32KCharStyleRootPrefix = "World/ShowcasePreview/Plan2_32K_CharStyle/";
 
@@ -151,15 +146,8 @@ namespace MmorpgClient.World.CurrentMaps
             sceneAsset = null;
             if (string.IsNullOrEmpty(mapKey)) return false;
 
-            bool isWebGl = Application.platform == RuntimePlatform.WebGLPlayer;
-            bool isMain = string.Equals(mapKey, "main", StringComparison.Ordinal);
-
-            // 正式游戏优先加载角色同款画风档位（Plan2_32K_CharStyle / Plan2_16K_CharStyle），未升级图回退原经典档位；绝不加载 Plan2_*_PureQ 目录。
-            string[] candidates = isWebGl
-                ? (isMain
-                    ? new[] { Plan2_32KCharStyleRootPrefix, Plan2_32KRootPrefix, Plan2_16KCharStyleRootPrefix, Plan2_16KWebGlRootPrefix, Plan2_8KWebGlRootPrefix, Plan2_16KRootPrefix }
-                    : new[] { Plan2_32KCharStyleRootPrefix, Plan2_16KCharStyleRootPrefix, Plan2_8KWebGlRootPrefix, Plan2_16KRootPrefix })
-                : new[] { Plan2_32KCharStyleRootPrefix, Plan2_16KCharStyleRootPrefix, Plan2_32KRootPrefix, Plan2_16KRootPrefix, Plan2_8KWebGlRootPrefix };
+            // 仅加载正式保留的角色同款极清画风目录（32K 优先，16K 兜底；WebGL 通过 TextureImporter 自动降半压缩）。
+            string[] candidates = { Plan2_32KCharStyleRootPrefix, Plan2_16KCharStyleRootPrefix };
 
             for (int i = 0; i < candidates.Length; i++)
             {
@@ -552,17 +540,13 @@ namespace MmorpgClient.World.CurrentMaps
             if (string.IsNullOrEmpty(relPath)) return null;
             if (relPath.StartsWith("shared_props/", StringComparison.OrdinalIgnoreCase))
             {
-                bool isCharStyle = string.Equals(rootPrefix, Plan2_16KCharStyleRootPrefix, StringComparison.OrdinalIgnoreCase)
-                    || string.Equals(rootPrefix, Plan2_32KCharStyleRootPrefix, StringComparison.OrdinalIgnoreCase);
                 return Resources.Load<Texture2D>(rootPrefix + relPath)
-                    ?? (isCharStyle ? Resources.Load<Texture2D>(Plan2_16KCharStyleRootPrefix + relPath) : null)
-                    ?? Resources.Load<Texture2D>(Plan2_16KRootPrefix + relPath)
-                    ?? Resources.Load<Texture2D>(Plan2_8KWebGlRootPrefix + relPath)
+                    ?? Resources.Load<Texture2D>(Plan2_16KCharStyleRootPrefix + relPath)
                     ?? Resources.Load<Texture2D>(mapPrefix + relPath);
             }
             return Resources.Load<Texture2D>(mapPrefix + relPath)
                 ?? Resources.Load<Texture2D>(rootPrefix + relPath)
-                ?? Resources.Load<Texture2D>(Plan2_16KRootPrefix + relPath);
+                ?? Resources.Load<Texture2D>(Plan2_16KCharStyleRootPrefix + relPath);
         }
 
         private static void ApplyHdClarity(Material mat)
@@ -570,8 +554,7 @@ namespace MmorpgClient.World.CurrentMaps
             if (mat == null) return;
             if (_sharedMicroDetailTex == null)
             {
-                _sharedMicroDetailTex = Resources.Load<Texture2D>(Plan2_16KRootPrefix + "shared_props/ground_micro_detail")
-                    ?? Resources.Load<Texture2D>(Plan2_8KWebGlRootPrefix + "shared_props/ground_micro_detail");
+                _sharedMicroDetailTex = Resources.Load<Texture2D>(Plan2_16KCharStyleRootPrefix + "shared_props/ground_micro_detail");
             }
             if (mat.HasProperty("_SharpenStrength")) mat.SetFloat("_SharpenStrength", 0.55f);
             if (mat.HasProperty("_DetailTex") && _sharedMicroDetailTex != null) mat.SetTexture("_DetailTex", _sharedMicroDetailTex);

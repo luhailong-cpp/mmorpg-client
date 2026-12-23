@@ -30,10 +30,6 @@ namespace MmorpgClient.World.CurrentMaps
 
         private const string LegacyYunyinRoot =
             "World/QdaoMaps20261102/yunyin-estate/yunyin-estate-20261128-v001/spring/d18e9e1be0694d14a204be227180971d5f9b20c99c6a5ac56bab45967fb6c518/";
-        private const string Plan2_16KRootPrefix = "World/ShowcasePreview/Plan2_16K/";
-        private const string Plan2_32KRootPrefix = "World/ShowcasePreview/Plan2_32K/";
-        private const string Plan2_16KPureQRootPrefix = "World/ShowcasePreview/Plan2_16K_PureQ/";
-        private const string Plan2_32KPureQRootPrefix = "World/ShowcasePreview/Plan2_32K_PureQ/";
         private const string Plan2_16KCharStyleRootPrefix = "World/ShowcasePreview/Plan2_16K_CharStyle/";
         private const string Plan2_32KCharStyleRootPrefix = "World/ShowcasePreview/Plan2_32K_CharStyle/";
 
@@ -56,18 +52,6 @@ namespace MmorpgClient.World.CurrentMaps
             public string OriginalLayoutPath;
             public string AssetKey;
             public uint AssetSceneId;
-            public bool HasPlan2_16K;
-            public string Plan2_16KPrefix;
-            public float Plan2_16KWorldScale;
-            public bool HasPlan2_32K;
-            public string Plan2_32KPrefix;
-            public float Plan2_32KWorldScale;
-            public bool HasPureQ_16K;
-            public string PureQ_16KPrefix;
-            public float PureQ_16KWorldScale;
-            public bool HasPureQ_32K;
-            public string PureQ_32KPrefix;
-            public float PureQ_32KWorldScale;
             public bool HasCharStyle_16K;
             public string CharStyle_16KPrefix;
             public float CharStyle_16KWorldScale;
@@ -192,9 +176,6 @@ namespace MmorpgClient.World.CurrentMaps
         private float _activeWorldScale = 1f;
         private bool _force1xDensity;
         private bool _enableHdClarity = true;
-        private bool _prefer32K = true;
-        private bool _preferPureQ = false;
-        private bool _preferCharStyle = true;
         private int _plan2_16kSpawnedProps;
         private string _plan2_16kDisplayLabel = string.Empty;
         private Vector2Int _plan2_16kPlateSize;
@@ -210,7 +191,7 @@ namespace MmorpgClient.World.CurrentMaps
                 ResolveSceneRig();
                 DiscoverMaps();
                 if (_maps.Count == 0)
-                    throw new InvalidOperationException("No comparison maps found under ShowcasePreview/Plan2_16K or Plan2_32K.");
+                    throw new InvalidOperationException("No comparison maps found under ShowcasePreview/Plan2_16K_CharStyle or Plan2_32K_CharStyle.");
 
                 int startIdx = _maps.FindIndex(m => string.Equals(m.Key, "yunyin-estate", StringComparison.Ordinal));
                 if (startIdx < 0) startIdx = 0;
@@ -227,12 +208,9 @@ namespace MmorpgClient.World.CurrentMaps
         {
             if (_playerController == null || GameplayInputGate.IsKeyboardBlocked) return;
             if (Input.GetKeyDown(KeyCode.Alpha0)) SetMode(PreviewMode.Original);
-            else if (Input.GetKeyDown(KeyCode.Alpha8) && (_currentMap?.HasPlan2_16K == true || _currentMap?.HasPlan2_32K == true)) SetMode(PreviewMode.Plan2_16KSpring);
+            else if (Input.GetKeyDown(KeyCode.Alpha8) && HasAnyCharStyle(_currentMap)) SetMode(PreviewMode.Plan2_16KSpring);
             else if (Input.GetKeyDown(KeyCode.T)) ToggleForce1xDensity();
             else if (Input.GetKeyDown(KeyCode.H)) ToggleHdClarity();
-            else if (Input.GetKeyDown(KeyCode.K) && _currentMap?.HasPlan2_32K == true && _currentMap?.HasPlan2_16K == true) TogglePrefer32K();
-            else if (Input.GetKeyDown(KeyCode.Q) && HasAnyPureQ(_currentMap)) TogglePreferPureQ();
-            else if (Input.GetKeyDown(KeyCode.C) && HasAnyCharStyle(_currentMap)) TogglePreferCharStyle();
             else if (Input.GetKeyDown(KeyCode.LeftBracket) && _maps.Count > 1)
                 LoadMapAt((_currentMapIndex - 1 + _maps.Count) % _maps.Count, _activeMode);
             else if (Input.GetKeyDown(KeyCode.RightBracket) && _maps.Count > 1)
@@ -263,7 +241,7 @@ namespace MmorpgClient.World.CurrentMaps
             {
                 if (def != null && excluded.Contains(def.Key)) continue;
                 var cand = TryBuildCandidate(def);
-                if (cand != null && (cand.HasPlan2_16K || cand.HasPlan2_32K))
+                if (cand != null && HasAnyCharStyle(cand))
                     _maps.Add(cand);
             }
 
@@ -279,9 +257,9 @@ namespace MmorpgClient.World.CurrentMaps
                     SourcePath = LegacyYunyinRoot + "source",
                     MaskPath = LegacyYunyinRoot + "walkmask",
                     OriginalLayoutPath = LegacyYunyinRoot + "layout",
-                    HasPlan2_16K = true,
-                    Plan2_16KPrefix = Plan2_16KRootPrefix + "yunyin-estate/",
-                    Plan2_16KWorldScale = 1f,
+                    HasCharStyle_16K = true,
+                    CharStyle_16KPrefix = Plan2_16KCharStyleRootPrefix + "yunyin-estate/",
+                    CharStyle_16KWorldScale = 1f,
                 });
             }
         }
@@ -290,74 +268,6 @@ namespace MmorpgClient.World.CurrentMaps
         {
             if (def == null || string.IsNullOrEmpty(def.Key)) return null;
             string key = def.Key;
-
-            bool hasPlan2_16K = false;
-            string p2_16kPrefix = null;
-            float p2_16kWorldScale = 1f;
-            var p2_16kJson = Resources.Load<TextAsset>(Plan2_16KRootPrefix + key + "/scene");
-            if (p2_16kJson != null)
-            {
-                hasPlan2_16K = true;
-                p2_16kPrefix = Plan2_16KRootPrefix + key + "/";
-                try
-                {
-                    var doc16k = JsonUtility.FromJson<Hd2dSceneDoc>(p2_16kJson.text);
-                    if (doc16k != null && doc16k.worldScaleFactor > 0.01f)
-                        p2_16kWorldScale = doc16k.worldScaleFactor;
-                }
-                catch { /* keep default 1x */ }
-            }
-
-            bool hasPlan2_32K = false;
-            string p2_32kPrefix = null;
-            float p2_32kWorldScale = 2f;
-            var p2_32kJson = Resources.Load<TextAsset>(Plan2_32KRootPrefix + key + "/scene");
-            if (p2_32kJson != null)
-            {
-                hasPlan2_32K = true;
-                p2_32kPrefix = Plan2_32KRootPrefix + key + "/";
-                try
-                {
-                    var doc32k = JsonUtility.FromJson<Hd2dSceneDoc>(p2_32kJson.text);
-                    if (doc32k != null && doc32k.worldScaleFactor > 0.01f)
-                        p2_32kWorldScale = doc32k.worldScaleFactor;
-                }
-                catch { /* keep default 2x */ }
-            }
-
-            bool hasPureQ_16K = false;
-            string pq_16kPrefix = null;
-            float pq_16kWorldScale = 1f;
-            var pq_16kJson = Resources.Load<TextAsset>(Plan2_16KPureQRootPrefix + key + "/scene");
-            if (pq_16kJson != null)
-            {
-                hasPureQ_16K = true;
-                pq_16kPrefix = Plan2_16KPureQRootPrefix + key + "/";
-                try
-                {
-                    var docPq16 = JsonUtility.FromJson<Hd2dSceneDoc>(pq_16kJson.text);
-                    if (docPq16 != null && docPq16.worldScaleFactor > 0.01f)
-                        pq_16kWorldScale = docPq16.worldScaleFactor;
-                }
-                catch { /* keep default 1x */ }
-            }
-
-            bool hasPureQ_32K = false;
-            string pq_32kPrefix = null;
-            float pq_32kWorldScale = 2f;
-            var pq_32kJson = Resources.Load<TextAsset>(Plan2_32KPureQRootPrefix + key + "/scene");
-            if (pq_32kJson != null)
-            {
-                hasPureQ_32K = true;
-                pq_32kPrefix = Plan2_32KPureQRootPrefix + key + "/";
-                try
-                {
-                    var docPq32 = JsonUtility.FromJson<Hd2dSceneDoc>(pq_32kJson.text);
-                    if (docPq32 != null && docPq32.worldScaleFactor > 0.01f)
-                        pq_32kWorldScale = docPq32.worldScaleFactor;
-                }
-                catch { /* keep default 2x */ }
-            }
 
             bool hasCharStyle_16K = false;
             string cs_16kPrefix = null;
@@ -403,18 +313,6 @@ namespace MmorpgClient.World.CurrentMaps
                 SourcePath = def.SourcePath,
                 MaskPath = def.MaskPath,
                 OriginalLayoutPath = def.TexturePath,
-                HasPlan2_16K = hasPlan2_16K,
-                Plan2_16KPrefix = p2_16kPrefix,
-                Plan2_16KWorldScale = p2_16kWorldScale,
-                HasPlan2_32K = hasPlan2_32K,
-                Plan2_32KPrefix = p2_32kPrefix,
-                Plan2_32KWorldScale = p2_32kWorldScale,
-                HasPureQ_16K = hasPureQ_16K,
-                PureQ_16KPrefix = pq_16kPrefix,
-                PureQ_16KWorldScale = pq_16kWorldScale,
-                HasPureQ_32K = hasPureQ_32K,
-                PureQ_32KPrefix = pq_32kPrefix,
-                PureQ_32KWorldScale = pq_32kWorldScale,
                 HasCharStyle_16K = hasCharStyle_16K,
                 CharStyle_16KPrefix = cs_16kPrefix,
                 CharStyle_16KWorldScale = cs_16kWorldScale,
@@ -432,87 +330,24 @@ namespace MmorpgClient.World.CurrentMaps
         private static bool IsPlan2_16KMode(PreviewMode mode)
             => mode == PreviewMode.Plan2_16KSpring || mode == PreviewMode.Plan2_16KMidAutumn;
 
-        private static bool HasAnyPureQ(CandidateMap map)
-            => map != null && (map.HasPureQ_16K || map.HasPureQ_32K);
-
         private static bool HasAnyCharStyle(CandidateMap map)
             => map != null && (map.HasCharStyle_16K || map.HasCharStyle_32K);
 
-        private bool UseCharStyleActive(CandidateMap map)
-            => _preferCharStyle && HasAnyCharStyle(map);
+        private static bool Use32KActive(CandidateMap map)
+            => map != null && map.HasCharStyle_32K;
 
-        private bool UsePureQActive(CandidateMap map)
-            => !UseCharStyleActive(map) && _preferPureQ && HasAnyPureQ(map);
-
-        private bool Use32KActive(CandidateMap map)
-        {
-            if (map == null) return false;
-            if (UseCharStyleActive(map)) return map.HasCharStyle_32K && (_prefer32K || !map.HasCharStyle_16K);
-            if (UsePureQActive(map)) return map.HasPureQ_32K && (_prefer32K || !map.HasPureQ_16K);
-            return map.HasPlan2_32K && (_prefer32K || !map.HasPlan2_16K);
-        }
-
-        private string ResolveActivePlan2Prefix(CandidateMap map)
-        {
-            if (UseCharStyleActive(map))
-                return Use32KActive(map) ? map.CharStyle_32KPrefix : map.CharStyle_16KPrefix;
-            if (UsePureQActive(map))
-                return Use32KActive(map) ? map.PureQ_32KPrefix : map.PureQ_16KPrefix;
-            return Use32KActive(map) ? map.Plan2_32KPrefix : map.Plan2_16KPrefix;
-        }
+        private static string ResolveActivePlan2Prefix(CandidateMap map)
+            => Use32KActive(map) ? map.CharStyle_32KPrefix : map.CharStyle_16KPrefix;
 
         private float ResolveWorldScale(CandidateMap map, PreviewMode mode)
         {
             if (_force1xDensity) return 1f;
             if (IsPlan2_16KMode(mode) && map != null)
             {
-                if (UseCharStyleActive(map))
-                {
-                    if (Use32KActive(map) && map.CharStyle_32KWorldScale > 0.01f) return map.CharStyle_32KWorldScale;
-                    if (map.CharStyle_16KWorldScale > 0.01f) return map.CharStyle_16KWorldScale;
-                }
-                if (UsePureQActive(map))
-                {
-                    if (Use32KActive(map) && map.PureQ_32KWorldScale > 0.01f) return map.PureQ_32KWorldScale;
-                    if (map.PureQ_16KWorldScale > 0.01f) return map.PureQ_16KWorldScale;
-                }
-                if (Use32KActive(map) && map.Plan2_32KWorldScale > 0.01f) return map.Plan2_32KWorldScale;
-                if (map.Plan2_16KWorldScale > 0.01f) return map.Plan2_16KWorldScale;
+                if (Use32KActive(map) && map.CharStyle_32KWorldScale > 0.01f) return map.CharStyle_32KWorldScale;
+                if (map.CharStyle_16KWorldScale > 0.01f) return map.CharStyle_16KWorldScale;
             }
             return 1f;
-        }
-
-        private void TogglePreferCharStyle()
-        {
-            _preferCharStyle = !_preferCharStyle;
-            if (_preferCharStyle) _preferPureQ = false;
-            RebuildActivePlan2Layer();
-        }
-
-        private void TogglePreferPureQ()
-        {
-            _preferPureQ = !_preferPureQ;
-            if (_preferPureQ) _preferCharStyle = false;
-            RebuildActivePlan2Layer();
-        }
-
-        private void RebuildActivePlan2Layer()
-        {
-            for (int i = 0; i < _plan2_16kTiles.Count; i++) UnloadStreamingSlot(_plan2_16kTiles[i]);
-            _plan2_16kTiles.Clear();
-            _plan2_16kActiveTiles = 0;
-            if (_plan2_16kRoot != null) { DestroyOwned(_plan2_16kRoot); _plan2_16kRoot = null; _plan2_16kSpringObjects.Clear(); _plan2_16kMidAutumnObjects.Clear(); }
-            SetMode(_activeMode);
-        }
-
-        private void TogglePrefer32K()
-        {
-            _prefer32K = !_prefer32K;
-            for (int i = 0; i < _plan2_16kTiles.Count; i++) UnloadStreamingSlot(_plan2_16kTiles[i]);
-            _plan2_16kTiles.Clear();
-            _plan2_16kActiveTiles = 0;
-            if (_plan2_16kRoot != null) { DestroyOwned(_plan2_16kRoot); _plan2_16kRoot = null; _plan2_16kSpringObjects.Clear(); _plan2_16kMidAutumnObjects.Clear(); }
-            SetMode(_activeMode);
         }
 
         private void ToggleForce1xDensity()
@@ -538,7 +373,7 @@ namespace MmorpgClient.World.CurrentMaps
         {
             if (mat == null) return;
             if (_microDetailTex == null)
-                _microDetailTex = Resources.Load<Texture2D>(Plan2_16KRootPrefix + "shared_props/ground_micro_detail");
+                _microDetailTex = Resources.Load<Texture2D>(Plan2_16KCharStyleRootPrefix + "shared_props/ground_micro_detail");
             if (mat.HasProperty("_SharpenStrength"))
                 mat.SetFloat("_SharpenStrength", _enableHdClarity ? 0.55f : 0f);
             if (mat.HasProperty("_DetailTex") && _microDetailTex != null)
@@ -603,21 +438,21 @@ namespace MmorpgClient.World.CurrentMaps
             _groundCollider = BuildGroundCollider(_mapContainer.transform, _currentMapData.WorldRect);
             ApplyWorldScaleBinding(ResolveWorldScale(_currentMap, resolved), null);
             SetMode(resolved);
-            Debug.Log($"[YunyinComparisonPreview] Loaded map={_currentMap.Key} ({_currentMap.Name}) mode={resolved} scale={_activeWorldScale}x has16K={_currentMap.HasPlan2_16K} has32K={_currentMap.HasPlan2_32K}");
+            Debug.Log($"[YunyinComparisonPreview] Loaded map={_currentMap.Key} ({_currentMap.Name}) mode={resolved} scale={_activeWorldScale}x has16K={_currentMap.HasCharStyle_16K} has32K={_currentMap.HasCharStyle_32K}");
         }
 
         private static PreviewMode ResolveAvailableMode(CandidateMap map, PreviewMode preferred)
         {
-            if (IsPlan2_16KMode(preferred) && (map.HasPlan2_16K || map.HasPlan2_32K)) return preferred;
+            if (IsPlan2_16KMode(preferred) && HasAnyCharStyle(map)) return preferred;
             if (preferred == PreviewMode.Original) return preferred;
-            if (map.HasPlan2_16K || map.HasPlan2_32K) return PreviewMode.Plan2_16KSpring;
+            if (HasAnyCharStyle(map)) return PreviewMode.Plan2_16KSpring;
             return PreviewMode.Original;
         }
 
         public void SetMode(PreviewMode mode)
         {
             if (_currentMap == null || _currentMapData == null || _mapContainer == null) return;
-            if (IsPlan2_16KMode(mode) && !_currentMap.HasPlan2_16K && !_currentMap.HasPlan2_32K) return;
+            if (IsPlan2_16KMode(mode) && !HasAnyCharStyle(_currentMap)) return;
 
             var desiredData = (mode == PreviewMode.Original || _plan2MapData == null) ? _originalMapData : _plan2MapData;
             bool navChanged = desiredData != _currentMapData;
@@ -641,17 +476,13 @@ namespace MmorpgClient.World.CurrentMaps
             else if (IsPlan2_16KMode(mode) && _plan2_16kRoot == null)
             {
                 string hiPrefix = ResolveActivePlan2Prefix(_currentMap);
-                string rootPrefix = UseCharStyleActive(_currentMap)
-                    ? Plan2_16KCharStyleRootPrefix
-                    : (UsePureQActive(_currentMap)
-                        ? (Use32KActive(_currentMap) ? Plan2_32KPureQRootPrefix : Plan2_16KPureQRootPrefix)
-                        : Plan2_16KRootPrefix);
+                string rootPrefix = Plan2_16KCharStyleRootPrefix;
                 _plan2_16kRoot = BuildPlan2Layer(
                     _mapContainer.transform, _currentMap, rootPrefix, hiPrefix,
                     ScaleRect(_currentMapData.WorldRect, targetScale), ScaleRect(_currentMapData.EffectiveWorldRect, targetScale),
                     _plan2_16kSpringObjects, _plan2_16kMidAutumnObjects,
                     out _plan2_16kSpawnedProps, out _plan2_16kDisplayLabel, out _plan2_16kPlateSize,
-                    UseCharStyleActive(_currentMap) ? "[Plan2_CharStyle_Root]" : (UsePureQActive(_currentMap) ? "[Plan2_PureQ_Root]" : (Use32KActive(_currentMap) ? "[Plan2_32K_Root]" : "[Plan2_16K_Root]")), _plan2_16kTiles);
+                    "[Plan2_CharStyle_Root]", _plan2_16kTiles);
             }
 
             if (_originalRoot != null) _originalRoot.SetActive(mode == PreviewMode.Original);
@@ -691,13 +522,9 @@ namespace MmorpgClient.World.CurrentMaps
             if (maskAsset == null)
                 throw new InvalidOperationException("Missing original walkmask.txt: " + map.MaskPath);
 
-            // 直接解析原版 source + walkmask，绕开 ModularMaps 并发覆盖。
+            // 直接解析原版 source + walkmask（已四端同步正式导航）。
             var orig = CurrentMapData.Parse(map.AssetKey, map.AssetSceneId, sourceAsset.text, maskAsset.text);
-            var plan2Mask = Resources.Load<TextAsset>(Plan2_16KRootPrefix + map.Key + "/walkmask_plan2")
-                ?? Resources.Load<TextAsset>(Plan2_32KRootPrefix + map.Key + "/walkmask_plan2");
-            plan2ExpandedData = plan2Mask != null
-                ? CurrentMapData.Parse(map.AssetKey, map.AssetSceneId, sourceAsset.text, plan2Mask.text)
-                : null;
+            plan2ExpandedData = null;
             return orig;
         }
 
@@ -763,11 +590,11 @@ namespace MmorpgClient.World.CurrentMaps
             if (string.IsNullOrEmpty(relPath)) return null;
             if (relPath.StartsWith("shared_props/", StringComparison.OrdinalIgnoreCase))
                 return Resources.Load<Texture2D>(rootPrefix + relPath)
-                    ?? Resources.Load<Texture2D>(Plan2_16KRootPrefix + relPath)
+                    ?? Resources.Load<Texture2D>(Plan2_16KCharStyleRootPrefix + relPath)
                     ?? Resources.Load<Texture2D>(mapPrefix + relPath);
             return Resources.Load<Texture2D>(mapPrefix + relPath)
                 ?? Resources.Load<Texture2D>(rootPrefix + relPath)
-                ?? Resources.Load<Texture2D>(Plan2_16KRootPrefix + relPath);
+                ?? Resources.Load<Texture2D>(Plan2_16KCharStyleRootPrefix + relPath);
         }
 
         private GameObject BuildPlan2Layer(
@@ -1254,15 +1081,10 @@ namespace MmorpgClient.World.CurrentMaps
                         badgeColor = new Color(0.92f, 0.92f, 0.92f);
                         break;
                     default:
-                        string qTag = UseCharStyleActive(_currentMap)
-                            ? "角色画风·"
-                            : (UsePureQActive(_currentMap) ? "V5纯Q·" : "方案2·");
                         badgeText = Use32KActive(_currentMap)
-                            ? $"【{qTag}真32K大主城({_activeWorldScale:0.##}×流式) · 双节合版】{_currentMap.Name}  (ID {_currentMap.SceneId} · {_currentMap.Key})"
-                            : $"【{qTag}真16K极清({_activeWorldScale:0.##}×流式) · 双节合版】{_currentMap.Name}  (ID {_currentMap.SceneId} · {_currentMap.Key})";
-                        badgeColor = UseCharStyleActive(_currentMap)
-                            ? new Color(0.50f, 0.96f, 1.0f)
-                            : (UsePureQActive(_currentMap) ? new Color(0.62f, 1.0f, 0.72f) : new Color(1.0f, 0.92f, 0.40f));
+                            ? $"【角色画风·真32K大主城({_activeWorldScale:0.##}×流式) · 双节合版】{_currentMap.Name}  (ID {_currentMap.SceneId} · {_currentMap.Key})"
+                            : $"【角色画风·真16K极清({_activeWorldScale:0.##}×流式) · 双节合版】{_currentMap.Name}  (ID {_currentMap.SceneId} · {_currentMap.Key})";
+                        badgeColor = new Color(0.50f, 0.96f, 1.0f);
                         break;
                 }
                 float bw = Mathf.Min(Screen.width - 40f, 820f);
@@ -1272,20 +1094,14 @@ namespace MmorpgClient.World.CurrentMaps
                 GUI.contentColor = prevColor;
             }
 
-            // 2. 左上角对比切换与目录路径标注面板（保留原版 + 旧版 16K/32K + V5 纯 Q + 角色同款画风 16K）
-            bool canToggle32K = _currentMap != null && _currentMap.HasPlan2_32K && _currentMap.HasPlan2_16K;
-            bool canTogglePureQ = HasAnyPureQ(_currentMap);
-            bool canToggleCharStyle = HasAnyCharStyle(_currentMap);
-            float panelHeight = 282f + (canToggle32K ? 32f : 0f) + (canTogglePureQ ? 34f : 0f) + (canToggleCharStyle ? 34f : 0f);
-            GUI.Box(new Rect(16f, 64f, 540f, panelHeight), "地图方案对比台（原版 vs 16K/32K vs V5纯Q vs 角色画风）");
+            // 2. 左上角对比切换与目录路径标注面板（仅保留角色同款极清正式版 + 原版基线）
+            GUI.Box(new Rect(16f, 64f, 540f, 282f), "地图离线预览台（原版 vs 角色同款极清版 16K/32K）");
 
             if (_maps.Count > 0 && _currentMap != null)
             {
-                string avail = "原版"
-                    + (_currentMap.HasPlan2_16K ? " | 16K" : "")
-                    + (_currentMap.HasPlan2_32K ? $" | 32K({_currentMap.Plan2_32KWorldScale:0.##}×)" : "")
-                    + (canTogglePureQ ? " | V5纯Q" : "")
-                    + (canToggleCharStyle ? " | 角色画风" : "");
+                string avail = Use32KActive(_currentMap)
+                    ? $"原版 | 角色画风·真32K({_currentMap.CharStyle_32KWorldScale:0.##}×)"
+                    : "原版 | 角色画风·真16K";
 
                 bool prevEnabled = GUI.enabled;
                 GUI.enabled = _maps.Count > 1;
@@ -1299,16 +1115,16 @@ namespace MmorpgClient.World.CurrentMaps
                     $"[{_currentMapIndex + 1}/{_maps.Count}] {_currentMap.Name}（{_currentMap.Key}）可用：{avail}");
 
                 GUI.Label(new Rect(28f, 124f, 516f, 22f),
-                    "0原版 8=16K(32K) · C切角色画风 · Q切V5纯Q · K切32K · T切1× · H微纹 · [/]切图");
+                    "0=原版 · 8=角色画风极清版 · T切1× · H微纹 · [/]切图 · F5换角色");
 
                 if (GUI.Button(new Rect(28f, 150f, 130f, 34f),
                     _activeMode == PreviewMode.Original ? "▶ [0] 原版" : "[0] 原版"))
                     SetMode(PreviewMode.Original);
 
-                GUI.enabled = _currentMap.HasPlan2_16K || _currentMap.HasPlan2_32K;
+                GUI.enabled = HasAnyCharStyle(_currentMap);
                 string tierLabel = Use32KActive(_currentMap) ? "真32K" : "真16K";
                 if (GUI.Button(new Rect(164f, 150f, 380f, 34f),
-                    IsPlan2_16KMode(_activeMode) ? $"▶ [8] {tierLabel}·双节合版（春节+中秋常驻）" : $"[8] {tierLabel}·双节合版（春节+中秋常驻）"))
+                    IsPlan2_16KMode(_activeMode) ? $"▶ [8] 角色画风·{tierLabel}（双节合版）" : $"[8] 角色画风·{tierLabel}（双节合版）"))
                     SetMode(PreviewMode.Plan2_16KSpring);
 
                 GUI.enabled = prevEnabled;
@@ -1325,34 +1141,6 @@ namespace MmorpgClient.World.CurrentMaps
                     ToggleHdClarity();
 
                 float statusY = 258f;
-                if (canToggleCharStyle)
-                {
-                    string csTier = Use32KActive(_currentMap) ? "真32K" : "真16K";
-                    if (GUI.Button(new Rect(28f, statusY - 2f, 516f, 28f),
-                        UseCharStyleActive(_currentMap)
-                            ? $"[C] 画风：当前 角色同款极清版 {csTier}（按 C 实时切回原版对比）"
-                            : $"[C] 画风：点击或按 C 切换 角色同款极清版 {csTier}"))
-                        TogglePreferCharStyle();
-                    statusY += 34f;
-                }
-                if (canTogglePureQ)
-                {
-                    if (GUI.Button(new Rect(28f, statusY - 2f, 516f, 28f),
-                        UsePureQActive(_currentMap)
-                            ? "[Q] 画风：当前 V5 纯 Q 零光污染版（按 Q 实时切回旧版 16K/32K 对比）"
-                            : "[Q] 画风：当前非纯 Q（按 Q 实时切换 V5 纯 Q 零光污染版）"))
-                        TogglePreferPureQ();
-                    statusY += 34f;
-                }
-                if (canToggle32K)
-                {
-                    if (GUI.Button(new Rect(28f, statusY - 2f, 516f, 28f),
-                        _prefer32K
-                            ? $"[K] {_currentMap.Name}专属：当前 真32K {_currentMap.Plan2_32KWorldScale:0.##}×大主城（按 K 实时切回 16K 1×原尺寸对比）"
-                            : $"[K] {_currentMap.Name}专属：当前 16K 1×原尺寸（按 K 切回 真32K {_currentMap.Plan2_32KWorldScale:0.##}×大主城）"))
-                        TogglePrefer32K();
-                    statusY += 34f;
-                }
 
                 float zoom = _worldCamera != null ? _worldCamera.orthographicSize : 0f;
                 float effW = _currentMapData != null ? (_currentMapData.EffectiveWorldRect.width * _activeWorldScale) : 1f;

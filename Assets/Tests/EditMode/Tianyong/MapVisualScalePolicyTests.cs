@@ -102,11 +102,11 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
             }
         }
 
-        [TestCase("main", CurrentMapPlan2Scene.Plan2_32KRootPrefix)]
-        [TestCase("map40140", CurrentMapPlan2Scene.Plan2_32KRootPrefix)]
-        [TestCase("waterfall-town", CurrentMapPlan2Scene.Plan2_32KRootPrefix)]
-        [TestCase("yunyin-estate", CurrentMapPlan2Scene.Plan2_16KRootPrefix)]
-        [TestCase("map09000", CurrentMapPlan2Scene.Plan2_16KRootPrefix)]
+        [TestCase("main", CurrentMapPlan2Scene.Plan2_32KCharStyleRootPrefix)]
+        [TestCase("map40140", CurrentMapPlan2Scene.Plan2_32KCharStyleRootPrefix)]
+        [TestCase("waterfall-town", CurrentMapPlan2Scene.Plan2_32KCharStyleRootPrefix)]
+        [TestCase("yunyin-estate", CurrentMapPlan2Scene.Plan2_16KCharStyleRootPrefix)]
+        [TestCase("map09000", CurrentMapPlan2Scene.Plan2_16KCharStyleRootPrefix)]
         public void FormalGameLoader_NeverLoadsPureQAndPrefers32KWhenPresent(string mapKey, string expectedRootPrefix)
         {
             Assert.That(CurrentMapPlan2Scene.TryResolveTier(mapKey, out var rootPrefix, out var mapPrefix, out var sceneAsset), Is.True, mapKey);
