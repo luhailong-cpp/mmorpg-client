@@ -7,7 +7,6 @@ using MmorpgClient.Game.Battle;
 using MmorpgClient.Game.FestivalBeast;
 using MmorpgClient.Game.Jianghu;
 using MmorpgClient.Game.Pet;
-using MmorpgClient.Game.PetFlip;
 using MmorpgClient.Game.PlayerFeatures;
 using MmorpgClient.Game.Ranked;
 using MmorpgClient.Game.Tournament;
@@ -242,12 +241,6 @@ namespace MmorpgClient.Game
         /// 本身无定时器(纯请求-响应 + 一条 S2C 推送),不需要 Tick。
         /// </summary>
         public PetClient Pets { get; }
-
-        /// <summary>
-        /// 灵宠翻牌本地休闲小游戏控制器（纯本地逻辑，不新增服务端业务接口；设计见 Docs/design/pet-flip-minigame.md）。
-        /// 随 GameClient 存活于当前进程：暂关面板/切后台/临时断线同角色保留盘面，登出/换角/切服/进程销毁丢弃未完成盘。
-        /// </summary>
-        public PetFlipClient PetFlip { get; }
 
         /// <summary>
         /// 主角表现层层级状态机（基于 Inspiaaa/UnityHFSM）：仅承载客户端动画/特效/防误触预判，
@@ -592,7 +585,6 @@ namespace MmorpgClient.Game
                 () => InGame, () => Time.realtimeSinceStartup,
                 new PlayerPrefsSyncDigestStore(PlayerPrefsSyncDigestStore.NamespaceForGateway(gatewayBaseUrl)),
                 s => Log($"[sync] {s}"));
-            PetFlip = PetFlipClient.Attach(new PlayerPrefsPetFlipBestRecordStore());
             Presentation = new ProtagonistPresentationHfsm();
             Presentation.Bind(this);
             Presentation.OnCastPresentationEnded += HandleCastPresentationEnded;
@@ -713,26 +705,10 @@ namespace MmorpgClient.Game
                 Log("[travel] no redirect or failure tip before the deadline; clearing the pending travel");
                 Status(UiText.Get(UiTextIds.GAME_GAMECLIENT_0001));
             }
-            SyncPetFlipHostState();
             var nowRealtime = Time.realtimeSinceStartup;
             float presentationDt = _lastPresentationTickTime < 0f ? 0f : Math.Max(0f, nowRealtime - _lastPresentationTickTime);
             _lastPresentationTickTime = nowRealtime;
             Presentation?.Tick(presentationDt);
-        }
-
-        private void SyncPetFlipHostState()
-        {
-            if (PetFlip == null || PetFlip.IsDisposed) return;
-            bool isInGameConnected = InGame && IsGateReady && PlayerId != 0 && CurrentZoneId != 0;
-            bool isInBattle = Battle != null && (Battle.HasActiveBattle
-                || Battle.Phase == BattlePhase.Preparing
-                || Battle.Phase == BattlePhase.WaitingAction
-                || Battle.Phase == BattlePhase.Resolving
-                || Battle.Phase == BattlePhase.Ended);
-            bool isSpectating = Spectate != null && Spectate.Phase != SpectatePhase.None;
-            bool isLoading = _redirecting || _travelPending || _awaitingSceneEntry;
-            PetFlip.SyncHostState(PlayerId, CurrentZoneId, isInGameConnected, _reconnecting,
-                isInBattle, isSpectating, isLoading);
         }
 
         /// <summary>
@@ -1636,7 +1612,6 @@ namespace MmorpgClient.Game
                     _awaitingSceneEntry = false;
                     PlayerId = 0;
                     OwnerRevision = 0;
-                    PetFlip?.NotifyLoggedOut();
                     onReselect(EnterRejectedReselectHint);
                     yield break;
                 }
@@ -1660,7 +1635,6 @@ namespace MmorpgClient.Game
 
             _awaitingSceneEntry = false;
             InGame = true;
-            SyncPetFlipHostState();
             Log($"[enter] entered game player_id={PlayerId}");
             Status(UiText.Get(UiTextIds.GAME_GAMECLIENT_0035));
             onSuccess();
@@ -3204,7 +3178,6 @@ namespace MmorpgClient.Game
             Pets?.Dispose();
             Features?.Dispose();
             LandingSync?.Dispose();
-            PetFlip?.Dispose();
             _notifyHandlers.Clear();
         }
 
@@ -3260,10 +3233,6 @@ namespace MmorpgClient.Game
                 World.Clear();
                 ResetTeamFollowState();
                 ResetSelfActorStateFlags();
-                if (notify || (!_reconnecting && !_redirecting))
-                    PetFlip?.NotifyLoggedOut();
-                else
-                    SyncPetFlipHostState();
             }
             catch
             {

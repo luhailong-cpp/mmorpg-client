@@ -212,7 +212,7 @@ namespace MmorpgClient.UI.Ugui
                 error == PassportSignInErrors.PortInUse)
             {
                 ShowAccountDialog(UiText.Get(UiTextIds.UI_QDAOSERVERSELECTVIEWPASSPORT_0007), message,
-                    UiText.Get(UiTextIds.UI_PETFLIP_0025), () =>
+                    UiText.Get(UiTextIds.COMMON_RETRY), () =>
                     {
                         CloseAccountDialog();
                         if (forDeletion) RequestChannelDeletion(LoginAuthTypes.Passport);

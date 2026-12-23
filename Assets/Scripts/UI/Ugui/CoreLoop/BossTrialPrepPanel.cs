@@ -439,7 +439,7 @@ namespace MmorpgClient.UI.Ugui.CoreLoop
                 TextAlignmentOptions.TopLeft, wrap: true, autoSize: true, minFontSize: 12f);
 
             // 6. 右侧难度选择（普通 / 困难同源双态行卡，选中态自带翠玉边+对勾）
-            QdaoMaster1to1.CreateStyledText(frame, "DiffHeading", UiText.Get(UiTextIds.UI_PETFLIP_0036),
+            QdaoMaster1to1.CreateStyledText(frame, "DiffHeading", UiText.Get(UiTextIds.COMMON_SWITCH_DIFFICULTY_MODE),
                 1222f, 410f, 320f, 38f, 24f, QdaoUguiTheme.GuildRichInk, QdaoUiTypographyRole.Heading,
                 TextAlignmentOptions.MidlineLeft, autoSize: true, minFontSize: 15f);
 

@@ -45,7 +45,6 @@ namespace MmorpgClient.Tests.EditMode.Localization
                 [("UI/Ugui/Mail/MailWindow.cs", "：")] = "recognises the salutation line of Chinese letters",
                 [("UI/Ugui/QdaoServerSelectView.Visuals.cs", "〈")] = "page arrow glyph",
                 [("UI/Ugui/QdaoServerSelectView.Visuals.cs", "〉")] = "page arrow glyph",
-                [("UI/Ugui/PetFlip/PetFlipPanelView.cs", "！")] = "status icon glyph",
             };
 
         [Test]
