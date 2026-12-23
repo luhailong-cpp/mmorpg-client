@@ -1,21 +1,22 @@
 {
   "mapKey": "map23007",
   "cnName": "海岛渔村",
-  "tier": "Plan2_16K_CharStyle",
+  "dstTier": "Plan2_16K_CharStyle",
+  "outputTiles": 56,
+  "generatedWindows": 56,
   "master": [
     13056,
     16384
   ],
-  "outputTiles": 56,
-  "generatedWindows": 56,
-  "maxCenterShiftPx": 8.7,
-  "meanSharpnessGain": 79.57,
-  "hSeamMAE": 3.79,
-  "hInteriorMAE": 3.79,
+  "stitchMethod": "9-patch_affine_alignment + 2-band_Burt-Adelson_blending",
+  "maxCenterShiftPx": 18.74,
+  "meanSharpnessGain": 49.73,
+  "hSeamMAE": 3.97,
+  "hInteriorMAE": 3.96,
   "hSeamExcess": 0.01,
-  "vSeamMAE": 3.24,
-  "vInteriorMAE": 3.21,
-  "vSeamExcess": 0.03,
+  "vSeamMAE": 3.48,
+  "vInteriorMAE": 3.46,
+  "vSeamExcess": 0.02,
   "routes": {
     "local_codex_cli:gpt-6.3-astra": 56
   },

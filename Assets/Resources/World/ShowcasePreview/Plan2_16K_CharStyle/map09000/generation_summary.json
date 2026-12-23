@@ -10,12 +10,12 @@
   ],
   "stitchMethod": "9-patch_affine_alignment + 2-band_Burt-Adelson_blending",
   "maxCenterShiftPx": 41.62,
-  "meanSharpnessGain": 80.05,
-  "hSeamMAE": 2.83,
-  "hInteriorMAE": 2.83,
+  "meanSharpnessGain": 35.34,
+  "hSeamMAE": 2.82,
+  "hInteriorMAE": 2.82,
   "hSeamExcess": 0.0,
-  "vSeamMAE": 2.22,
-  "vInteriorMAE": 2.18,
+  "vSeamMAE": 2.24,
+  "vInteriorMAE": 2.2,
   "vSeamExcess": 0.04,
   "routes": {
     "local_codex_cli:gpt-6.3-astra": 56
