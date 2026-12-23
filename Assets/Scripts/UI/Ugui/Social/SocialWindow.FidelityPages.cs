@@ -227,9 +227,8 @@ namespace MmorpgClient.UI.Ugui.Social
         {
             // Display only related names explicitly present in the actual message text.
             string text=rumor.Text??"";
-            int quote=text.IndexOf('「');
-            int end=quote>=0?text.IndexOf('」',quote+1):-1;
-            if(quote>=0&&end>quote+1)return text.Substring(quote+1,end-quote-1);
+            string quoted=FQuoted(text,'「','」')??FQuoted(text,'"','"'); // 英文文案的引号是直引号
+            if(quoted!=null)return quoted;
             if(rumor.Category==RumorCategory.Victory)
             {
                 string marker=UiText.Get(UiTextIds.UI_QDAOSERVERSELECTVIEWLOGINUTILITIES_0008);
@@ -237,11 +236,17 @@ namespace MmorpgClient.UI.Ugui.Social
                 if(start>=0)
                 {
                     start+=marker.Length;
-                    end=text.IndexOfAny(new[]{'，','。',',','！','!'},start);
+                    int end=text.IndexOfAny(new[]{'，','。',',','！','!'},start);
                     if(end>start)return text.Substring(start,end-start);
                 }
             }
             return FRumorStateLabel(rumor);
+        }
+        private static string FQuoted(string text,char open,char close)
+        {
+            int start=text.IndexOf(open);
+            int end=start>=0?text.IndexOf(close,start+1):-1;
+            return end>start+1?text.Substring(start+1,end-start-1):null;
         }
         private string FRumorStateLabel(SocialRumor rumor,bool numeric=false)
         {

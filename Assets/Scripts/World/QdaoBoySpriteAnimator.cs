@@ -150,6 +150,8 @@ namespace MmorpgClient.World
         private Vector3 _lastPosition;
         private float _animationClock;
         private float _settleBudget;
+        private float _smoothedSkeletalSpeed;
+        private bool _wasSkeletalRunning;
         private int _lastDirection = FacingCameraIndex;
         private bool _explicitOriginalRequest;
         private string _unavailableCharacterId;
@@ -313,11 +315,12 @@ namespace MmorpgClient.World
                 {
                     if (direction == "E" || direction == "SE" || direction == "NE") _actionFacesEast = true;
                     else if (direction == "W" || direction == "SW" || direction == "NW") _actionFacesEast = false;
-                    _skeletalRig.SetFacingEast(_actionFacesEast);
+                    if (_skeletalRig.SupportsEightDirections) _skeletalRig.SetBattleFacingEast(_actionFacesEast);
+                    else _skeletalRig.SetFacingEast(_actionFacesEast);
                 }
                 ActiveAction = action;
-                if (action == "attack") _skeletalRig.PlayAttack(() => { if (ActiveAction == "attack") ActiveAction = null; });
-                else if (action == "cast") _skeletalRig.PlayCast(() => { if (ActiveAction == "cast") ActiveAction = null; });
+                if (action == "attack") _skeletalRig.PlayAttack();
+                else if (action == "cast") _skeletalRig.PlayCast();
                 else _skeletalRig.PlayHit();
                 return true;
             }
@@ -345,6 +348,8 @@ namespace MmorpgClient.World
             _action = null;
             _actionSeconds = 0f;
             ActiveAction = null;
+            if (_skeletalRig != null && State == LocomotionState.Idle)
+                _skeletalRig.PlayIdle();
             if (_renderer != null && _frames != null && State == LocomotionState.Idle)
                 _renderer.sprite = _frames.Idle?[_lastDirection];
             ApplyBillboardScale();
@@ -594,7 +599,8 @@ namespace MmorpgClient.World
             _skeletalRigId = characterId;
             _lastPosition = transform.position;
             State = LocomotionState.Idle;
-            _skeletalRig.SetFacingEast(_actionFacesEast);
+            if (_skeletalRig.SupportsEightDirections) _skeletalRig.SetDirection8(_lastDirection);
+            else _skeletalRig.SetFacingEast(_actionFacesEast);
             _skeletalRig.PlayIdle();
             RefreshSkeletalRendererCache();
             if (!string.IsNullOrEmpty(resumeMountId)) TryMount(resumeMountId);
@@ -654,7 +660,8 @@ namespace MmorpgClient.World
             }
             if (_skeletalRig != null)
             {
-                _skeletalRig.SetFacingEast(_actionFacesEast);
+                if (_skeletalRig.SupportsEightDirections) _skeletalRig.SetDirection8(_lastDirection);
+                else _skeletalRig.SetFacingEast(_actionFacesEast);
                 _skeletalRig.PlayIdle();
             }
             UpdateShadowWidthForMount(false);
@@ -941,6 +948,8 @@ namespace MmorpgClient.World
             _shadowRenderer.color = ShadowColor;
 
             _lastPosition = transform.position;
+            _smoothedSkeletalSpeed = 0f;
+            _wasSkeletalRunning = false;
             _animationClock = _frames != null ? _frames.ContactFrame(_lastDirection) : IdleFrame(_lastDirection);
             State = LocomotionState.Idle;
         }
@@ -1080,6 +1089,10 @@ namespace MmorpgClient.World
 
             if (running)
             {
+                _smoothedSkeletalSpeed = _wasSkeletalRunning
+                    ? Mathf.Lerp(_smoothedSkeletalSpeed, speed, 1f - Mathf.Exp(-16f * dt))
+                    : speed;
+                _wasSkeletalRunning = true;
                 var movementYaw = Mathf.Atan2(delta.x, delta.z) * Mathf.Rad2Deg;
                 var relativeYaw = Mathf.Repeat(movementYaw - cameraYaw, 360f);
                 _lastDirection = SelectDirection(relativeYaw, _lastDirection);
@@ -1088,21 +1101,33 @@ namespace MmorpgClient.World
                 if (_mountRig != null)
                 {
                     _mountRig.SetFacingEast(_actionFacesEast);
-                    _mountRig.SetMoveSpeed(speed);
+                    _mountRig.SetMoveSpeed(_smoothedSkeletalSpeed);
                     _skeletalRig.SetMoveSpeed(0f);
                 }
                 else
                 {
-                    _skeletalRig.SetFacingEast(_actionFacesEast);
-                    _skeletalRig.SetMoveSpeed(speed);
+                    if (!_skeletalRig.IsPlayingCombatOneShot)
+                    {
+                        if (_skeletalRig.SupportsEightDirections) _skeletalRig.SetDirection8(_lastDirection);
+                        else _skeletalRig.SetFacingEast(_actionFacesEast);
+                    }
+                    else if (_skeletalRig.SupportsEightDirections)
+                    {
+                        _skeletalRig.SetBattleFacingEast(_actionFacesEast);
+                    }
+                    _skeletalRig.SetMoveSpeed(_smoothedSkeletalSpeed);
                 }
             }
             else
             {
+                _wasSkeletalRunning = false;
+                _smoothedSkeletalSpeed = 0f;
                 State = LocomotionState.Idle;
                 if (_mountRig != null) _mountRig.SetMoveSpeed(0f);
                 _skeletalRig.SetMoveSpeed(0f);
             }
+            if (ActiveAction != null && !_skeletalRig.IsPlayingCombatOneShot)
+                ActiveAction = null;
 
             bool hasDepthOcclusion = MapOcclusionRenderer.TryResolveTopDownDepthY(position, worldCamera, out float depthY);
             _billboard.rotation = cameraRotation;

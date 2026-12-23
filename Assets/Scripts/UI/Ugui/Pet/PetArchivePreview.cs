@@ -54,7 +54,7 @@ namespace MmorpgClient.UI.Ugui.Pet
                 if (entry == null) continue;
                 var id = entry.id;
                 int row = index / 4, col = index % 4;
-                var item = Button("Pet_" + id, 36f + col * 238f, 94f + row * 132f, 222f, 116f, entry.displayName);
+                var item = Button("Pet_" + id, 36f + col * 238f, 94f + row * 132f, 222f, 116f, entry.PlayerFacingName);
                 item.Label.rectTransform.anchoredPosition = new Vector2(42f, 0f);
                 item.Label.rectTransform.sizeDelta = new Vector2(164f, 116f);
                 item.Label.fontSize = 26f;
@@ -98,7 +98,7 @@ namespace MmorpgClient.UI.Ugui.Pet
             Clear();
             _id = id;
             _notice = null;
-            if (_title != null) _title.text = entry.displayName;
+            if (_title != null) _title.text = entry.PlayerFacingName;
             RefreshActions();
             RefreshAcquisition();
             Play("idle");

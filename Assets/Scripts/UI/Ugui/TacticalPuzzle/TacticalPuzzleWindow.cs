@@ -345,7 +345,7 @@ namespace MmorpgClient.UI.Ugui.TacticalPuzzle
             var profile = client?.Profile;
             if (profile != null)
             {
-                string honor = TacticalPuzzleModels.DeriveHonorTitle(profile.HonorTier, profile.HonorTitle);
+                string honor = profile.HonorTitle;
                 _honorText.text = UiText.Format(UiTextIds.UI_TACTICALPUZZLE_0031,honor,profile.TotalClearedCount,profile.PublishedCount,TacticalPuzzleModels.MaxPuzzlesPerAuthor,profile.TotalLikesReceived);
             }
             else

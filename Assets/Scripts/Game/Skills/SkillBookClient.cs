@@ -116,7 +116,27 @@ namespace MmorpgClient.Game.Skills
             _connection = _connectionIdentity();
             _player = _net.PlayerId;
             _net.Disconnected += HandleDisconnected;
+            UiText.LanguageChanged += HandleLanguageChanged;
         }
+
+        /// <summary>
+        /// 快照里的技能名、描述是拷贝（战斗技能按钮也读它），切语种后就地换成新语种再通知界面重画。
+        /// 读的 Skill 表此时已换好：TableLocalizationApplier 在启动时（AppBootstrap 建 GameClient 之前）就订阅了，先于这里执行。
+        /// </summary>
+        private void HandleLanguageChanged(string _)
+        {
+            if (_disposed) return;
+            foreach (var definition in _battlePresentation.Values) SkillBookMapper.RelocalizeTableText(definition);
+            var state = State;
+            if (state?.Snapshot == null) return;
+            foreach (var entry in state.Snapshot.Entries) SkillBookMapper.RelocalizeTableText(entry.Definition);
+            if (state.Context != null) state.Snapshot.Title = BookTitle(state.Context);
+            Changed?.Invoke();
+        }
+
+        private static string BookTitle(Ui.SkillBookContext context) => context.IsPet
+            ? (context.DisplayName ?? UiText.Get(UiTextIds.GAME_SKILLS_0047)) + UiText.Get(UiTextIds.GAME_SKILLS_0048)
+            : SkillBookMapper.CharacterTitle;
 
         /// <summary>生产入口:创建实例并登记为单例(GameClient 构造时调用)。</summary>
         public static SkillBookClient Attach(IBattleTransport transport, IRpcChannel rpc, Func<object> connectionIdentity = null,
@@ -592,7 +612,7 @@ namespace MmorpgClient.Game.Skills
                 if (_pendingSwitchLoadout?.RequestId == requestId) _pendingSwitchLoadout = null;
             }
             CachePresentation(response, snapshot);
-            if (context.IsPet) snapshot.Title = (context.DisplayName ?? UiText.Get(UiTextIds.GAME_SKILLS_0047)) + UiText.Get(UiTextIds.GAME_SKILLS_0048);
+            snapshot.Title = BookTitle(context);
             Publish(new Ui.SkillBookViewState
             {
                 Context = context,
@@ -700,6 +720,7 @@ namespace MmorpgClient.Game.Skills
             if (_disposed) return;
             _disposed = true;
             _net.Disconnected -= HandleDisconnected;
+            UiText.LanguageChanged -= HandleLanguageChanged;
             ++_epoch;
             _activeRead = _activeWrite = 0;
             Changed = null;

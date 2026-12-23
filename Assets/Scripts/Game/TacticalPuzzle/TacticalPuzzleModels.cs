@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.Text;
 using MmorpgClient.Localization;
+using MmorpgClient.Table;
 
 namespace MmorpgClient.Game.TacticalPuzzle
 {
@@ -58,29 +59,23 @@ namespace MmorpgClient.Game.TacticalPuzzle
             TournamentLeylineElement.TournamentLeylineEarth,
         };
 
+        /// <summary>可禁的技能 = 所选人物、灵宠预设带着的技能（去重），读 RankedPreset 表；服务端按同一张表校验。</summary>
         public static List<uint> GetAvailableBanSkills(uint charPresetId, uint petPresetId)
         {
             var result = new List<uint>();
-            void AddRange(params uint[] ids)
-            {
-                for (int i = 0; i < ids.Length; i++)
-                {
-                    if (!result.Contains(ids[i])) result.Add(ids[i]);
-                }
-            }
-            switch (charPresetId)
-            {
-                case 101u: AddRange(10002u, 10039u, 10025u, 10035u); break;
-                case 102u: AddRange(10006u, 10020u, 10034u, 10041u); break;
-                case 103u: AddRange(10010u, 10033u, 10040u, 10026u); break;
-            }
-            switch (petPresetId)
-            {
-                case 201u: AddRange(10002u, 10018u, 10016u, 13005u); break;
-                case 202u: AddRange(10006u, 10019u, 10034u, 13006u); break;
-                case 203u: AddRange(10014u, 10010u, 11006u, 11005u); break;
-            }
+            AddPresetSkills(result, charPresetId);
+            AddPresetSkills(result, petPresetId);
             return result;
+        }
+
+        private static void AddPresetSkills(List<uint> result, uint presetId)
+        {
+            var preset = RankedPresetTableManager.Instance?.FindById(presetId);
+            if (preset == null) return;
+            foreach (uint skillId in preset.SkillIds)
+            {
+                if (!result.Contains(skillId)) result.Add(skillId);
+            }
         }
 
         public static bool IsAllowedPresetSkill(uint charPresetId, uint petPresetId, uint skillId)
@@ -102,33 +97,12 @@ namespace MmorpgClient.Game.TacticalPuzzle
             };
         }
 
+        /// <summary>技能名读 Skill 表（已按当前语种替换）；查不到时按编号显示。</summary>
         public static string PresetSkillName(uint skillId)
         {
-            return skillId switch
-            {
-                0u => UiText.Get(UiTextIds.UI_TACTICALPUZZLE_0072),
-                10002u => UiText.Get(UiTextIds.GAME_TACTICALPUZZLE_0019),
-                10006u => UiText.Get(UiTextIds.GAME_TACTICALPUZZLE_0020),
-                10010u => UiText.Get(UiTextIds.UI_ATTRIBUTE_0126),
-                10014u => UiText.Get(UiTextIds.GAME_TACTICALPUZZLE_0021),
-                10016u => UiText.Get(UiTextIds.GAME_TACTICALPUZZLE_0022),
-                10018u => UiText.Get(UiTextIds.GAME_TACTICALPUZZLE_0023),
-                10019u => UiText.Get(UiTextIds.GAME_TACTICALPUZZLE_0024),
-                10020u => UiText.Get(UiTextIds.GAME_TACTICALPUZZLE_0025),
-                10025u => UiText.Get(UiTextIds.GAME_TACTICALPUZZLE_0026),
-                10026u => UiText.Get(UiTextIds.GAME_CORELOOP_0360),
-                10033u => UiText.Get(UiTextIds.GAME_TACTICALPUZZLE_0027),
-                10034u => UiText.Get(UiTextIds.GAME_TACTICALPUZZLE_0028),
-                10035u => UiText.Get(UiTextIds.GAME_TACTICALPUZZLE_0029),
-                10039u => UiText.Get(UiTextIds.GAME_TACTICALPUZZLE_0030),
-                10040u => UiText.Get(UiTextIds.UI_ATTRIBUTE_0125),
-                10041u => UiText.Get(UiTextIds.GAME_TACTICALPUZZLE_0031),
-                11005u => UiText.Get(UiTextIds.GAME_TACTICALPUZZLE_0032),
-                11006u => UiText.Get(UiTextIds.GAME_TACTICALPUZZLE_0033),
-                13005u => UiText.Get(UiTextIds.GAME_TACTICALPUZZLE_0034),
-                13006u => UiText.Get(UiTextIds.GAME_TACTICALPUZZLE_0035),
-                _ => UiText.Format(UiTextIds.GAME_TACTICALPUZZLE_0036,skillId),
-            };
+            if (skillId == 0u) return UiText.Get(UiTextIds.UI_TACTICALPUZZLE_0072);
+            string name = SkillTableManager.Instance?.FindById(skillId)?.Name;
+            return string.IsNullOrEmpty(name) ? UiText.Format(UiTextIds.GAME_TACTICALPUZZLE_0036, skillId) : name;
         }
 
         private static readonly UiLocalizationCache<string[]> __TagNamesLocCache = new UiLocalizationCache<string[]>(() => new string[] {
@@ -464,7 +438,7 @@ namespace MmorpgClient.Game.TacticalPuzzle
             return UiText.Format(UiTextIds.GAME_TACTICALPUZZLE_0098,pct,clampedClears,attempts);
         }
 
-        public static string DeriveHonorTitle(uint tier, string serverTitle = null) => Match.TacticalPuzzleProfileView.FormatHonorTitle(tier, serverTitle);
+        public static string DeriveHonorTitle(uint tier) => Match.TacticalPuzzleProfileView.FormatHonorTitle(tier);
 
         public static string DescribeSpecBrief(global::TacticalPuzzleSpec spec)
         {

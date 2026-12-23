@@ -92,12 +92,22 @@ namespace MmorpgClient.World
         {
             _audio = GetComponent<CityCelebrationAudio>();
             if (_audio == null) _audio = gameObject.AddComponent<CityCelebrationAudio>();
+            UiText.LanguageChanged += HandleLanguageChanged;
+        }
+
+        /// <summary>舞狮名牌与自身增益标签是拼出来的，切语种时重写。</summary>
+        private void HandleLanguageChanged(string _)
+        {
+            _localBuffRenderedId = 0u; // 下一次同步按新语种重写自身增益标签
+            foreach (var slot in _slots.Values)
+                if (slot.OverheadLabel != null) slot.OverheadLabel.text = LionDanceCaption(slot.ItemConfigId);
         }
 
         private void OnDisable() => ClearAllStageObjects();
 
         private void OnDestroy()
         {
+            UiText.LanguageChanged -= HandleLanguageChanged;
             ClearAllStageObjects();
             for (int i = 0; i < _sparkPool.Count; i++)
             {
@@ -307,11 +317,13 @@ namespace MmorpgClient.World
             bodyGo.transform.localScale = new Vector3(2.4f, 2.4f, 1f);
             slot.PropRenderer = sr;
 
-            string caption = $"{CityCelebrationModels.GetItemDisplayName(slot.ItemConfigId)} · {UiText.Get(UiTextIds.UI_CELEBRATION_0012)}";
-            slot.OverheadLabel = WorldNameplate.Create(slot.Root.transform, caption, new Color(1f, 0.88f, 0.42f, 1f));
+            slot.OverheadLabel = WorldNameplate.Create(slot.Root.transform, LionDanceCaption(slot.ItemConfigId), new Color(1f, 0.88f, 0.42f, 1f));
             if (slot.OverheadLabel != null)
                 WorldLabelBillboard.Attach(slot.OverheadLabel.gameObject, offsetBelowFeet: -4.2f);
         }
+
+        private static string LionDanceCaption(uint itemConfigId) =>
+            $"{CityCelebrationModels.GetItemDisplayName(itemConfigId)} · {UiText.Get(UiTextIds.UI_CELEBRATION_0012)}";
 
         private void BuildFestivePropActor(ActiveShowSlot slot)
         {

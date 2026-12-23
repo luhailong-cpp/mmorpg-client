@@ -39,6 +39,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             _input = _root.gameObject.AddComponent<EquipWishDialogInput>();
             _input.CancelRequested = Cancel;
             _frame = QdaoUguiFactory.CreateCenteredRect("WishPanel", _root, Width, Height);
+            QdaoMaster1to1.AttachSafeFit(_frame, Width, Height);
             EquipUiSkin.Art(_frame, "wish_panel", 0, 0, Width, Height, QdaoUguiTheme.PanelPaper, true);
             _title = Text(_frame, UiText.Get(UiTextIds.UI_GAMEPLAY_0852), 260, 54, 960, 74, 44, Cream,
                 alignment: TextAlignmentOptions.Center);

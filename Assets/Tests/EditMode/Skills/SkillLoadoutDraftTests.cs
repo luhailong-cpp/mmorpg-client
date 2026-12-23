@@ -1,3 +1,6 @@
+using System.Collections.Generic;
+using System.IO;
+using MmorpgClient.Table;
 using MmorpgClient.UI.Ugui.Skills;
 using NUnit.Framework;
 
@@ -68,6 +71,35 @@ namespace MmorpgClient.Tests.EditMode.Skills
             {
                 Assert.That(draft.ApplyTemplate(i), Is.True);
                 Assert.That(draft.AttributeUsedPoints, Is.EqualTo(53u), SkillBuildTemplates.All[i].Label);
+            }
+        }
+
+        /// <summary>前四套模板就是四个门派的推荐加点，用随包的真实表核对，免得表改了模板还是旧的。</summary>
+        [Test]
+        public void ClassTemplatesMatchTheRecommendedAllocationTable()
+        {
+            AttributeAutoPlanTableManager.Instance.Load(
+                Path.Combine(UnityEngine.Application.streamingAssetsPath, ClientTableBootstrap.StreamingTablesFolder), useBinary: true);
+            uint[] classIds = { 1u, 2u, 4u, 3u }; // 模板的排列顺序：破军、玄霄、逐风、丹心
+            for (int i = 0; i < classIds.Length; i++)
+            {
+                var template = SkillBuildTemplates.All[i];
+                var weights = new Dictionary<uint, uint>
+                {
+                    [SkillBuildTemplates.DimCon] = template.WeightCon,
+                    [SkillBuildTemplates.DimMag] = template.WeightMag,
+                    [SkillBuildTemplates.DimStr] = template.WeightStr,
+                    [SkillBuildTemplates.DimAgi] = template.WeightAgi,
+                };
+                var plan = AttributeAutoPlanTableManager.Instance.GetByClassId(classIds[i])[0];
+                for (int slot = 0; slot < plan.Dimension.Count; slot++)
+                {
+                    uint dimension = plan.Dimension[slot];
+                    if (dimension == 0u) continue;
+                    Assert.That(weights[dimension], Is.EqualTo(plan.Weight[slot]), template.Label);
+                    weights[dimension] = 0u;
+                }
+                Assert.That(weights.Values, Is.All.EqualTo(0u), template.Label);
             }
         }
 

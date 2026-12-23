@@ -27,6 +27,7 @@ namespace MmorpgClient.UI.Ugui
 
         private RectTransform _rect;
         private Vector2 _lastParentSize = new Vector2(-1f, -1f);
+        internal bool SuppressAutoFit;
 
         private void Awake() { _rect = (RectTransform)transform; Fit(force: true); }
         private void OnEnable() => Fit(force: true);
@@ -42,16 +43,27 @@ namespace MmorpgClient.UI.Ugui
             Fit(force: true);
         }
 
+        public float CurrentTargetScale()
+        {
+            if (_rect == null) _rect = transform as RectTransform;
+            if (_rect == null || !(_rect.parent is RectTransform parent)) return 1f;
+            var parentSize = parent.rect.size;
+            return ComputeScale(parentSize.x, parentSize.y, nativeWidth, nativeHeight, visibleWidth, visibleHeight);
+        }
+
         public void Fit(bool force = false)
         {
             if (_rect == null) _rect = transform as RectTransform;
             if (_rect == null || !(_rect.parent is RectTransform parent)) return;
+            if (!force && SuppressAutoFit) return;
             var parentSize = parent.rect.size;
-            if (!force && parentSize == _lastParentSize) return;
+            float scale = ComputeScale(parentSize.x, parentSize.y, nativeWidth, nativeHeight, visibleWidth, visibleHeight);
+            bool scaleMatches = Mathf.Abs(_rect.localScale.x - scale) <= 0.0001f
+                && Mathf.Abs(_rect.localScale.y - scale) <= 0.0001f;
+            if (!force && parentSize == _lastParentSize && scaleMatches) return;
             _lastParentSize = parentSize;
 
-            float scale = ComputeScale(parentSize.x, parentSize.y, nativeWidth, nativeHeight, visibleWidth, visibleHeight);
-            if (Mathf.Abs(_rect.localScale.x - scale) > 0.0001f || Mathf.Abs(_rect.localScale.y - scale) > 0.0001f)
+            if (!scaleMatches)
                 _rect.localScale = new UnityEngine.Vector3(scale, scale, 1f);
         }
 

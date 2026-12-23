@@ -23,6 +23,11 @@
   string tip = UiText.FormatTip(tipId, parameters);
   ```
 - **诊断日志和异常文案不走本地化表**，直接写英文，见 [日志英文约定与守卫](../rules/naming-and-boundaries.md#中文协作与英文日志约定)。
+- **新文案怎么入表**（2026-12-18 补）：现在按目录分工作簿（`UI/` → `UiText_Ui.xlsx`，`Game/` → `UiText_Game.xlsx`，`World/`、`Net/` → `UiText_WorldAndCore.xlsx`），在服务端仓 `tools/scripts/client_hardcoded_text_xlsx_patch.py` 的 `ADDITIONS` 里加一行再运行；ID 写表时才取，多个窗口同时加文案不抢号。
+- **判断状态不比较界面文字**：颜色、去重、是否选中、是否同一状态，一律看业务字段（如冷却看 `BlockReason`，未选中用空值表示、显示时再取文字）。切语种后文字变了，按文字判断就会错。
+- **守卫**：`Assets/Tests/EditMode/Localization/PlayerTextLiteralTests.cs` 列出 `Assets/Scripts` 里所有含中文的字符串和字符字面量（注释、`[Tooltip]`/`[Header]` 参数不算）。
+  - 谁跑、何时跑：客户端代码有改动，Gemini 就跑 `pwsh -File tools/run_localization_tests.ps1`（只查这条加 `-Filter PlayerText`）；Unity EditMode 全量里也有。客户端 CI 没有 Unity 作业（12-18 删了，原因写在 `.github/workflows/ci.yml` 的注释里），不会替你跑。
+  - 红了怎么办：玩家看得见的，按上一条入表，代码改成 `UiText.Get` / `UiText.Format`；确实不给玩家看的（开发工具、沙盒、与表数据比对的关键字、解析输入用的分隔符、图标字形），登记到测试里的 `ExemptFiles` / `ExemptLiterals` 并写理由。登记过期（源码里已经没有）也会红，删掉登记。
 - **禁止手改生成目录**：
   - `Assets/Scripts/Localization/Generated/`（`LocalePack.cs`、`UiTextIds.cs`、`UiLanguageCatalog.cs`）
   - `Assets/StreamingAssets/Localization/`（`locale_*.pb`、`locale_manifest.json`）
@@ -35,9 +40,11 @@
   ```
   - 桌面/Editor/iOS 同步切换，WebGL2（微信/抖音小游戏）/Android 走单线程 `UnityWebRequest` 协程（内置代次防连点竞态）；
   - 切换成功后原子替换 `UiLocalizationStore` 不可变快照，并触发 `UiText.LanguageChanged`。
-- **窗口刷新约定**：
-  - 静态文本组件可挂载 `LocalizedTmpText`，`OnEnable` 自动绑定并订阅、`OnDisable` 对称退订；
-  - 动态窗口/托管弹窗在宿主 `MonoBehaviour` 的 `OnEnable` 订阅 `UiText.LanguageChanged`、`OnDisable`/`OnDestroy` 对称退订，回调先判存活状态后刷新全部可见文本。
+- **窗口刷新约定**（2026-12-18 修订）：
+  - 固定标签（`label.text = UiText.Get(id)` 赋一次值）不用做任何事：切语种时 `ClientLocalizationBootstrap` 拿 `UiLocalizationStore.SwitchActivePackBytes` 返回的「旧文字对象 → 新文字」对照表，把场景里全部 `TMP_Text`（含隐藏的）就地换掉，UI 文案、Tip、配置表文字三类都在内。按字符串对象认条目，不按内容：两条中文都是「关闭」的条目，英文一个 Close、一个 Off，各换各的。例外：TMP 赋同内容的字符串时保留旧对象，同一标签先后显示两条中文相同的条目，会按先显示的那条换；这种标签请按下一条自己重画。
+  - 拼接出来的、带参数的、或缓存了文字副本的，由宿主自己订阅 `UiText.LanguageChanged` 重画：`MonoBehaviour` 在 `Awake` 订阅、`OnDestroy` 退订，普通类在构造时订阅、`Dispose` 退订。现有例子：主界面 HUD、队伍条、任务卡、切线面板、组队窗口、NPC 名牌、庆典头顶字、技能书快照（战斗技能按钮读它）、宠物翻牌资源包。
+  - 与设置面板互斥的城内全屏窗口（登记在 `CityPanelRegistry`）切语种时一定已经关掉，重新打开时整体重画或重新请求即可，不用订阅。新窗口要保证打开时整体重画。
+  - `LocalizedTmpText` 已没有使用者（固定标签改由上面的统一替换覆盖），新代码不要再挂。
 
 ### 1.3 双形态平台与测试纪律
 - **纯 C# 可测性**：`UiText` 与 `UiLocalizationStore` 不依赖 `UnityEngine`，`Game/*Model` 与 `Game/*Client` 可直接调用；非 WebGL/Android 环境下若测试未显式初始化，首次取词自动同步加载 `Assets/StreamingAssets/Localization/locale_zh_cn.pb`，隔离单测可调用 `UiText.ResetForTests(disableAutoProbe: true)` 验证空态与降级链。

@@ -8,14 +8,21 @@ namespace MmorpgClient.Game
 {
     public sealed partial class GameClient
     {
-        // 断线保留只有 25 秒；恢复有 20 秒总期限，失败后交回现有选服流程。
+        // 恢复要在 20 秒内连上新 gate（断线保留只有 25 秒），失败后交回现有选服流程。连上之后不再受它限制：登录与进场按首登
+        // 同样的各步超时等。场景服崩溃时新落点要等约 20 秒的再入屏障，login 在服务端替玩家等着，这里到点就断会让他白等一场
+        // （服务端 docs/design/scene-node-loss-player-recovery.md）。
         private const double ReconnectBudgetSeconds = 20;
         // 期限内只重试「还没连上新 gate」的暂时故障：gate 崩溃重启后，网关在旧注册过期前仍可能把玩家分到
         // 已停的 gate，连接被拒或验票前断线。退避 0.5s 起翻倍、封顶 4s、±20% 抖动，避免一批玩家同时重试。
         private const double ReconnectInitialBackoffSeconds = 0.5;
         private const double ReconnectMaxBackoffSeconds = 4;
         private readonly Random _reconnectJitter = new Random();
-        // ConnectAndEnter 写：本次连接的 gate 已接受票据、进入登录阶段。之后的失败是登录 / 进场的服务端结论，不重试。
+        // 游戏里没有界面接 Status（只有选服界面在听），恢复期间靠公共提示条告诉玩家正在重连。提示条约 2.7 秒后淡出，
+        // 恢复可能要几十秒，所以每 2 秒续一次，直到恢复结束。
+        private const double ReconnectNoticeIntervalSeconds = 2;
+        private double _nextReconnectNoticeAt;
+        // ConnectAndEnter 写、恢复开始时清：本次连接的 gate 已接受票据、进入登录阶段。之后的失败是登录 / 进场的服务端结论，
+        // 不重试，也不再按 ReconnectBudgetSeconds 计时。
         private bool _pipelineTicketAccepted;
         private bool _reconnecting, _applicationPaused;
         private ulong _reconnectPlayerId;
@@ -43,6 +50,7 @@ namespace MmorpgClient.Game
             _reconnectPlayerId = PlayerId;
             _reconnecting = true;
             _reconnectDeadline = MonotonicSeconds + ReconnectBudgetSeconds;
+            _pipelineTicketAccepted = false; // 上一条连接留下的 true 会让领票那一段没有期限
             int gen = ++_pipelineGen;
             ResetConnectionState();
             Log($"[gate] reconnecting player_id={_reconnectPlayerId} zone={zoneId}");
@@ -146,10 +154,18 @@ namespace MmorpgClient.Game
             r.code == AssignGateResult.CodeZoneUnavailable ||
             (r.code == AssignGateResult.CodeQueueing && r.queue_source == "ratelimit");
 
-        private void CheckReconnectDeadline()
+        private void TickReconnect()
         {
-            if (_reconnecting && MonotonicSeconds >= _reconnectDeadline)
-                FailReconnect(_pipelineGen, "reconnect deadline exceeded");
+            if (!_reconnecting) return;
+            double now = MonotonicSeconds;
+            if (!_pipelineTicketAccepted && now >= _reconnectDeadline)
+            {
+                FailReconnect(_pipelineGen, "no gate accepted the connection before the reconnect deadline");
+                return;
+            }
+            if (now < _nextReconnectNoticeAt) return;
+            _nextReconnectNoticeAt = now + ReconnectNoticeIntervalSeconds;
+            UiDomainEvents.PublishToast(UiText.Get(UiTextIds.GAME_GAMECLIENTRECONNECT_0001));
         }
 
         private void FailReconnect(int gen, string detail)

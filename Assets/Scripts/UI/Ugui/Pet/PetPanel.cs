@@ -274,9 +274,10 @@ namespace MmorpgClient.UI.Ugui.Pet
             {
                 string label = names[i];
                 bool selected = i == 1;
+                // 页签随后由 ApplyFidelityLayout 收进「更多」菜单横排显示，所以直接用完整名字（英文名不能只取前两个字母）。
                 var tab = CreateAction("Tab" + label, _root,
                     FidelityPetGeometry.WindowW - 6f, 124f + i * 158f, 106f, 150f,
-                    label[0] + "\n" + label[1], selected);
+                    label, selected);
                 tab.Label.fontSize = 39f;
                 SkinPainted(tab.Plate, selected ? "tab_vertical_selected" : "tab_vertical_normal");
                 if (i == 0) tab.Button.onClick.AddListener(ShowDetails);

@@ -25,6 +25,7 @@
 | 命名与权限边界 | 见名知意+带单位、分层命名（`*Client` / `*Model` / `*Window`）、中文协作+英文诊断日志、`.meta` 守护与硬禁令 | [Docs/rules/naming-and-boundaries.md](Docs/rules/naming-and-boundaries.md) |
 | 工程设计与生命周期 | SRP 三层解耦（纯 C# `*Model` 脱离 `UnityEngine`）、**系统/模块间 Actor/事件消息通信（不可变消息、禁过度拆内部函数）**、KISS/YAGNI、**实例与布局分层**、**连接唯一所有权+对称退订+回调先验存活与会话代次** | [Docs/rules/engineering-principles.md](Docs/rules/engineering-principles.md) |
 | AI 协作与模型档位 | Claude 改代码 vs Gemini 跑编译/生成/测试、Codex 仅负责作图、无运行证据禁称已验证、草稿 `git merge-file` 安全写回、强制高低档模型切换、设计方案强制落盘 `.md` | [Docs/rules/ai-workflow.md](Docs/rules/ai-workflow.md) |
+| **2D 纸片骨骼八方向角色规范** | **锁死 2D 纸片骨骼、24° 俯视、8 方向独立跑步 + 仅 SE/NW 战斗、SIFT+RANSAC 1:1 反推装配、下巴竖带定位与 `SpriteSkin` 尺寸刷新门禁** | [Docs/rules/2d-skeletal-8dir-character-pipeline.md](Docs/rules/2d-skeletal-8dir-character-pipeline.md) |
 
 ---
 

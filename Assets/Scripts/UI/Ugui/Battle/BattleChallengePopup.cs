@@ -1,5 +1,6 @@
 using MmorpgClient.Game.Battle;
 using MmorpgClient.Game.CoreLoop;
+using MmorpgClient.Game.Ranked;
 using MmorpgClient.Localization;
 using MmorpgClient.UI.Ugui.Gameplay;
 using TMPro;
@@ -54,7 +55,7 @@ namespace MmorpgClient.UI.Ugui.Battle
         private bool _useFreePreset;
         private bool _isSkillClone;
         private uint _responderCharPreset = 101u;
-        private uint _responderPetPreset = 203u;
+        private uint _responderPetPreset = RankedFormatting.DefaultPetPresetId;
 
         public bool IsVisible => _root != null && _root.gameObject.activeSelf;
 
@@ -125,8 +126,14 @@ namespace MmorpgClient.UI.Ugui.Battle
             _useFreePreset = invite.CustomRules != null && invite.CustomRules.UseFreePreset;
             _isSkillClone = invite.CustomRules != null && invite.CustomRules.SkillCloneRule != SkillCloneRuleKind.SkillCloneNone;
             _isRankedRematch = invite.CustomRules != null && invite.CustomRules.RematchSourceBattleId != 0UL;
-            _responderCharPreset = 101u;
-            _responderPetPreset = 203u;
+            _responderCharPreset = RankedFormatting.DefaultCharacterPresetId;
+            _responderPetPreset = RankedFormatting.DefaultPetPresetId;
+            // 切磋坊每侧 1 人：支援预设（守心、护主）只在每侧 3 人及以上的对局提供，不摆出来。
+            for (int i = 0; i < 3; ++i)
+            {
+                _charButtons[i]?.Rect?.gameObject.SetActive(RankedFormatting.IsPresetOfferedForPvpTeamSize(CharPresetIds[i], 1u));
+                _petButtons[i]?.Rect?.gameObject.SetActive(RankedFormatting.IsPresetOfferedForPvpTeamSize(PetPresetIds[i], 1u));
+            }
             if (_rematchIcon != null) _rematchIcon.gameObject.SetActive(_isRankedRematch);
             if (_countdownText != null) _countdownText.text = string.Empty;
             if (_presetRowRoot != null) _presetRowRoot.SetActive(_useFreePreset && !_isSkillClone);

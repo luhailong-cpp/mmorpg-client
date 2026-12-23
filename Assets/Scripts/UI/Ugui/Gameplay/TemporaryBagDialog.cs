@@ -52,6 +52,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             _input = _root.gameObject.AddComponent<EquipWishDialogInput>();
             _input.CancelRequested = Close;
             var frame = QdaoUguiFactory.CreateCenteredRect("TemporaryBagPanel", _root, 1000, 780);
+            QdaoMaster1to1.AttachSafeFit(frame, 1394f, 920f);
             var shell = QdaoWindowShellV3.MountCenteredOnFrame(
                 frame, 1000f, 780f, QdaoWindowShellKind.CoreHub, 920f,
                 UiText.Get(UiTextIds.UI_GAMEPLAY_1092), Close,

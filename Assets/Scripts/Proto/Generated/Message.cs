@@ -67,14 +67,14 @@ public static partial class MessageReflection {
           "YXlsb2FkEhQKDGdhdGVfbm9kZV9pZBgBIAEoDRIPCgd6b25lX2lkGAIgASgN",
           "EhgKEGV4cGlyZV90aW1lc3RhbXAYAyABKAMSGAoQaG1hY19zZXNzaW9uX2tl",
           "eRgEIAEoDBIRCglwbGF5ZXJfaWQYBSABKAQSFgoOdGFyZ2V0X3pvbmVfaWQY",
-          "BiABKA0SFgoOYWNjb3VudF9kaWdlc3QYByABKAwiPgoYQ2xpZW50VG9rZW5W",
+          "BiABKA0SFgoOYWNjb3VudF9kaWdlc3QYByABKAwiUQoYQ2xpZW50VG9rZW5W",
           "ZXJpZnlSZXF1ZXN0Eg8KB3BheWxvYWQYASABKAwSEQoJc2lnbmF0dXJlGAIg",
-          "ASgMIngKGUNsaWVudFRva2VuVmVyaWZ5UmVzcG9uc2USDwoHc3VjY2VzcxgB",
-          "IAEoCBINCgVlcnJvchgCIAEoCRIdChVoZWFydGJlYXRfaW50ZXJ2YWxfbXMY",
-          "AyABKA0SHAoUaGVhcnRiZWF0X3RpbWVvdXRfbXMYBCABKA0iJQoWQ2xpZW50",
-          "SGVhcnRiZWF0UmVxdWVzdBILCgNzZXEYASABKAQiJgoXQ2xpZW50SGVhcnRi",
-          "ZWF0UmVzcG9uc2USCwoDc2VxGAEgASgEQg1aC2NvbW1vbi9iYXNlYgZwcm90",
-          "bzM="));
+          "ASgMEhEKCWRldmljZV9pZBgDIAEoCSJ4ChlDbGllbnRUb2tlblZlcmlmeVJl",
+          "c3BvbnNlEg8KB3N1Y2Nlc3MYASABKAgSDQoFZXJyb3IYAiABKAkSHQoVaGVh",
+          "cnRiZWF0X2ludGVydmFsX21zGAMgASgNEhwKFGhlYXJ0YmVhdF90aW1lb3V0",
+          "X21zGAQgASgNIiUKFkNsaWVudEhlYXJ0YmVhdFJlcXVlc3QSCwoDc2VxGAEg",
+          "ASgEIiYKF0NsaWVudEhlYXJ0YmVhdFJlc3BvbnNlEgsKA3NlcRgBIAEoBEIN",
+          "Wgtjb21tb24vYmFzZWIGcHJvdG8z"));
     descriptor = pbr::FileDescriptor.FromGeneratedCode(descriptorData,
         new pbr::FileDescriptor[] { global::CommonReflection.Descriptor, global::SessionReflection.Descriptor, global::TipReflection.Descriptor, },
         new pbr::GeneratedClrTypeInfo(null, null, new pbr::GeneratedClrTypeInfo[] {
@@ -98,7 +98,7 @@ public static partial class MessageReflection {
           new pbr::GeneratedClrTypeInfo(typeof(global::NodeHandshakeRequest), global::NodeHandshakeRequest.Parser, new[]{ "Version", "Token", "SelfNode", "ExpectedPeerUuid" }, null, null, null, null),
           new pbr::GeneratedClrTypeInfo(typeof(global::NodeHandshakeResponse), global::NodeHandshakeResponse.Parser, new[]{ "ErrorMessage", "PeerNode" }, null, null, null, null),
           new pbr::GeneratedClrTypeInfo(typeof(global::GateTokenPayload), global::GateTokenPayload.Parser, new[]{ "GateNodeId", "ZoneId", "ExpireTimestamp", "HmacSessionKey", "PlayerId", "TargetZoneId", "AccountDigest" }, null, null, null, null),
-          new pbr::GeneratedClrTypeInfo(typeof(global::ClientTokenVerifyRequest), global::ClientTokenVerifyRequest.Parser, new[]{ "Payload", "Signature" }, null, null, null, null),
+          new pbr::GeneratedClrTypeInfo(typeof(global::ClientTokenVerifyRequest), global::ClientTokenVerifyRequest.Parser, new[]{ "Payload", "Signature", "DeviceId" }, null, null, null, null),
           new pbr::GeneratedClrTypeInfo(typeof(global::ClientTokenVerifyResponse), global::ClientTokenVerifyResponse.Parser, new[]{ "Success", "Error", "HeartbeatIntervalMs", "HeartbeatTimeoutMs" }, null, null, null, null),
           new pbr::GeneratedClrTypeInfo(typeof(global::ClientHeartbeatRequest), global::ClientHeartbeatRequest.Parser, new[]{ "Seq" }, null, null, null, null),
           new pbr::GeneratedClrTypeInfo(typeof(global::ClientHeartbeatResponse), global::ClientHeartbeatResponse.Parser, new[]{ "Seq" }, null, null, null, null)
@@ -5621,6 +5621,7 @@ public sealed partial class ClientTokenVerifyRequest : pb::IMessage<ClientTokenV
   public ClientTokenVerifyRequest(ClientTokenVerifyRequest other) : this() {
     payload_ = other.payload_;
     signature_ = other.signature_;
+    deviceId_ = other.deviceId_;
     _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
   }
 
@@ -5660,6 +5661,24 @@ public sealed partial class ClientTokenVerifyRequest : pb::IMessage<ClientTokenV
     }
   }
 
+  /// <summary>Field number for the "device_id" field.</summary>
+  public const int DeviceIdFieldNumber = 3;
+  private string deviceId_ = "";
+  /// <summary>
+  /// 客户端自报的设备标识:平台给的设备号;平台不给时是客户端生成并存在本机的随机号。gate 只算它的摘要放进
+  /// SessionDetails.client_device_digest,原文不出 gate、不落库、不进日志。空 = 客户端没报。
+  /// 不放进签名载荷:它本来就是客户端自己说的,签了名也不更可信。改过的客户端能报任何值,只能用来认没有伪装的换设备
+  /// (docs/design/jubaozhai-market.md §15.13)。
+  /// </summary>
+  [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+  [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+  public string DeviceId {
+    get { return deviceId_; }
+    set {
+      deviceId_ = pb::ProtoPreconditions.CheckNotNull(value, "value");
+    }
+  }
+
   [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
   [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
   public override bool Equals(object other) {
@@ -5677,6 +5696,7 @@ public sealed partial class ClientTokenVerifyRequest : pb::IMessage<ClientTokenV
     }
     if (Payload != other.Payload) return false;
     if (Signature != other.Signature) return false;
+    if (DeviceId != other.DeviceId) return false;
     return Equals(_unknownFields, other._unknownFields);
   }
 
@@ -5686,6 +5706,7 @@ public sealed partial class ClientTokenVerifyRequest : pb::IMessage<ClientTokenV
     int hash = 1;
     if (Payload.Length != 0) hash ^= Payload.GetHashCode();
     if (Signature.Length != 0) hash ^= Signature.GetHashCode();
+    if (DeviceId.Length != 0) hash ^= DeviceId.GetHashCode();
     if (_unknownFields != null) {
       hash ^= _unknownFields.GetHashCode();
     }
@@ -5712,6 +5733,10 @@ public sealed partial class ClientTokenVerifyRequest : pb::IMessage<ClientTokenV
       output.WriteRawTag(18);
       output.WriteBytes(Signature);
     }
+    if (DeviceId.Length != 0) {
+      output.WriteRawTag(26);
+      output.WriteString(DeviceId);
+    }
     if (_unknownFields != null) {
       _unknownFields.WriteTo(output);
     }
@@ -5730,6 +5755,10 @@ public sealed partial class ClientTokenVerifyRequest : pb::IMessage<ClientTokenV
       output.WriteRawTag(18);
       output.WriteBytes(Signature);
     }
+    if (DeviceId.Length != 0) {
+      output.WriteRawTag(26);
+      output.WriteString(DeviceId);
+    }
     if (_unknownFields != null) {
       _unknownFields.WriteTo(ref output);
     }
@@ -5745,6 +5774,9 @@ public sealed partial class ClientTokenVerifyRequest : pb::IMessage<ClientTokenV
     }
     if (Signature.Length != 0) {
       size += 1 + pb::CodedOutputStream.ComputeBytesSize(Signature);
+    }
+    if (DeviceId.Length != 0) {
+      size += 1 + pb::CodedOutputStream.ComputeStringSize(DeviceId);
     }
     if (_unknownFields != null) {
       size += _unknownFields.CalculateSize();
@@ -5763,6 +5795,9 @@ public sealed partial class ClientTokenVerifyRequest : pb::IMessage<ClientTokenV
     }
     if (other.Signature.Length != 0) {
       Signature = other.Signature;
+    }
+    if (other.DeviceId.Length != 0) {
+      DeviceId = other.DeviceId;
     }
     _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
   }
@@ -5791,6 +5826,10 @@ public sealed partial class ClientTokenVerifyRequest : pb::IMessage<ClientTokenV
           Signature = input.ReadBytes();
           break;
         }
+        case 26: {
+          DeviceId = input.ReadString();
+          break;
+        }
       }
     }
   #endif
@@ -5816,6 +5855,10 @@ public sealed partial class ClientTokenVerifyRequest : pb::IMessage<ClientTokenV
         }
         case 18: {
           Signature = input.ReadBytes();
+          break;
+        }
+        case 26: {
+          DeviceId = input.ReadString();
           break;
         }
       }

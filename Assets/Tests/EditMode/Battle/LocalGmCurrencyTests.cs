@@ -163,6 +163,31 @@ namespace MmorpgClient.Tests.EditMode.Battle
             }
             finally { UnityEngine.Object.DestroyImmediate(root); }
         }
+
+        [Test]
+        public void UpdateRecoversCleanlyAfterDomainReloadResetsNonSerializedFields()
+        {
+            var root = new UnityEngine.GameObject("LocalGmReloadTest");
+            try
+            {
+                var view = root.AddComponent<LocalGmCurrencyDebugUi>();
+                var flags = System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic;
+                var type = typeof(LocalGmCurrencyDebugUi);
+                if (type.GetField("_client", flags).GetValue(view) == null)
+                    type.GetMethod("Awake", flags).Invoke(view, null);
+
+                // 模拟 Play Mode Domain Reload：非序列化字段被清空，但子 Canvas 仍在层级中。
+                type.GetField("_client", flags).SetValue(view, null);
+                type.GetField("_canvasObject", flags).SetValue(view, null);
+                type.GetField("_add", flags).SetValue(view, null);
+                type.GetField("_notice", flags).SetValue(view, null);
+
+                Assert.DoesNotThrow(() => type.GetMethod("Update", flags).Invoke(view, null));
+                Assert.That(type.GetField("_client", flags).GetValue(view), Is.Not.Null);
+                Assert.That(root.GetComponentsInChildren<UnityEngine.UI.Button>(true).Length, Is.EqualTo(1));
+            }
+            finally { UnityEngine.Object.DestroyImmediate(root); }
+        }
     }
 }
 #endif

@@ -516,6 +516,10 @@ namespace MmorpgClient.Game.TrialJournal
             {
                 case 101u:
                 case 103u:
+                    bossMonsterId = 101u;
+                    guardMonsterId = 102u;
+                    return true;
+                // 护卫救援（各季同一副本 109）用独立怪物行 117/118（外观同 101/102），数值按入场等级缩放，不分普通与困难。
                 case 301u:
                 case 3021u:
                 case 3031u:
@@ -526,8 +530,8 @@ namespace MmorpgClient.Game.TrialJournal
                 case 3081u:
                 case 3091u:
                 case 3101u:
-                    bossMonsterId = 101u;
-                    guardMonsterId = 102u;
+                    bossMonsterId = 117u;
+                    guardMonsterId = 118u;
                     return true;
                 case 102u:
                 case 104u:

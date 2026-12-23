@@ -42,6 +42,7 @@ namespace MmorpgClient.Game.Tournament
         private bool _mutating;
         private bool _cheerLoading;
         private bool _cheerSending;
+        private int _cheerEpoch;
 
         public ulong PlayerId => _net.PlayerId;
         public TournamentOverviewSnapshot Overview { get; private set; }
@@ -59,6 +60,8 @@ namespace MmorpgClient.Game.Tournament
         public string LastError { get; private set; } = string.Empty;
         /// <summary>最近一次服务端业务错误对应的结构化 Tip ID（0 表示无服务端 Tip 错误），供 UI 精准决策恢复路径。</summary>
         public uint LastErrorTipId { get; private set; }
+        /// <summary>观战喝彩条自己的失败提示。不并进 <see cref="LastError"/>：那是赛事窗口的，混用会互相显示对方的错误。</summary>
+        public string SpectateCheerError { get; private set; } = string.Empty;
 
         public event Action Changed;
         public event Action<ulong> MatchBattleLaunched;
@@ -129,6 +132,7 @@ namespace MmorpgClient.Game.Tournament
             _mutating = false;
             _cheerLoading = false;
             _cheerSending = false;
+            SpectateCheerError = string.Empty;
             Status = string.Empty;
             LastError = string.Empty;
             LastErrorTipId = 0u;
@@ -139,8 +143,10 @@ namespace MmorpgClient.Game.Tournament
         public void ClearSpectateCheer()
         {
             if (_disposed) return;
-            if (SpectateCheer == null && !_cheerLoading && !_cheerSending) return;
+            if (SpectateCheer == null && !_cheerLoading && !_cheerSending && SpectateCheerError.Length == 0) return;
+            ++_cheerEpoch; // 作废上一场的在途应答：迟到的会把上一场的人气写回来，还会提前放开这一场的在途标记
             SpectateCheer = null;
+            SpectateCheerError = string.Empty;
             _cheerLoading = false;
             _cheerSending = false;
             SpectateCheerChanged?.Invoke();
@@ -584,22 +590,27 @@ namespace MmorpgClient.Game.Tournament
             ObserveConnection();
             if (!_net.IsReady || PlayerId == 0UL)
             {
-                FailLocal(NotInGameMessage);
+                FailCheer(NotInGameMessage);
                 return false;
             }
             if (battleId == 0UL || phraseId < 1u || phraseId > 6u || side > 1u)
             {
-                FailLocal(UiText.Get(UiTextIds.GAME_TOURNAMENT_0046));
+                FailCheer(UiText.Get(UiTextIds.GAME_TOURNAMENT_0046));
                 return false;
             }
             if (_cheerSending) return false;
-            if (!TryConsumeBudget(MatchServiceRpc.SendTournamentSpectateCheerMessageId)) return false;
+            string refusal = BudgetRefusal(MatchServiceRpc.SendTournamentSpectateCheerMessageId);
+            if (refusal != null)
+            {
+                FailCheer(refusal);
+                return false;
+            }
 
             int gen = _generation;
+            int cheerEpoch = _cheerEpoch;
             ulong player = PlayerId;
             _cheerSending = true;
-            LastError = string.Empty;
-            LastErrorTipId = 0u;
+            SpectateCheerError = string.Empty;
             SpectateCheerChanged?.Invoke();
 
             _net.Call(MatchServiceRpc.SendTournamentSpectateCheerMessageId,
@@ -607,7 +618,7 @@ namespace MmorpgClient.Game.Tournament
                 SendTournamentSpectateCheerResponse.Parser,
                 resp =>
                 {
-                    if (!IsCurrent(gen, player)) return;
+                    if (!IsCurrent(gen, player) || cheerEpoch != _cheerEpoch) return;
                     _cheerSending = false;
                     if (resp != null && resp.BattleId != 0UL)
                     {
@@ -615,26 +626,14 @@ namespace MmorpgClient.Game.Tournament
                             SpectateCheer, resp.BattleId, resp.CountA, resp.CountB,
                             resp.CooldownUntilMs, resp.RecentCheers, resp.ServerTimeMs, _clock());
                     }
-                    if (HasTip(resp?.ErrorMessage))
-                    {
-                        LastErrorTipId = resp.ErrorMessage.Id;
-                        LastError = DescribeTip(resp.ErrorMessage);
-                        Status = LastError;
-                        SpectateCheerChanged?.Invoke();
-                        return;
-                    }
-                    LastError = string.Empty;
-                    LastErrorTipId = 0u;
+                    SpectateCheerError = DescribeTip(resp?.ErrorMessage);
                     SpectateCheerChanged?.Invoke();
                 },
                 err =>
                 {
-                    if (!IsCurrent(gen, player)) return;
+                    if (!IsCurrent(gen, player) || cheerEpoch != _cheerEpoch) return;
                     _cheerSending = false;
-                    LastErrorTipId = TryExtractServerTipId(err);
-                    LastError = DescribeTransport(UiText.Get(UiTextIds.GAME_TOURNAMENT_0047), err);
-                    Status = LastError;
-                    SpectateCheerChanged?.Invoke();
+                    FailCheer(DescribeTransport(UiText.Get(UiTextIds.GAME_TOURNAMENT_0047), err));
                 });
             return true;
         }
@@ -646,9 +645,10 @@ namespace MmorpgClient.Game.Tournament
             ObserveConnection();
             if (!_net.IsReady || PlayerId == 0UL) return false;
             if (_cheerLoading) return false;
-            if (!TryConsumeBudget(MatchServiceRpc.GetTournamentSpectateCheerMessageId)) return false;
+            if (BudgetRefusal(MatchServiceRpc.GetTournamentSpectateCheerMessageId) != null) return false; // 后台轮询被挡住就等下一拍，不打扰玩家
 
             int gen = _generation;
+            int cheerEpoch = _cheerEpoch;
             ulong player = PlayerId;
             _cheerLoading = true;
             ulong effAfter = afterSeq;
@@ -660,7 +660,7 @@ namespace MmorpgClient.Game.Tournament
                 GetTournamentSpectateCheerResponse.Parser,
                 resp =>
                 {
-                    if (!IsCurrent(gen, player)) return;
+                    if (!IsCurrent(gen, player) || cheerEpoch != _cheerEpoch) return;
                     _cheerLoading = false;
                     if (HasTip(resp?.ErrorMessage)) return;
                     if (resp != null)
@@ -674,7 +674,7 @@ namespace MmorpgClient.Game.Tournament
                 },
                 _ =>
                 {
-                    if (!IsCurrent(gen, player)) return;
+                    if (!IsCurrent(gen, player) || cheerEpoch != _cheerEpoch) return;
                     _cheerLoading = false;
                 });
             return true;
@@ -975,9 +975,19 @@ namespace MmorpgClient.Game.Tournament
                     return UiText.Get(UiTextIds.GAME_TOURNAMENT_0086);
                 case (uint)match_error.KMatchTournamentWarmupUnavailable:
                     return UiText.Get(UiTextIds.GAME_TOURNAMENT_0087);
+                // 下面四条是服务端借用组队、邮件的提示码（tournamentErrorTip、领奖投递），各自的文字已有，直接用
+                case (uint)team_error.KTeamMemberNotReady:
+                    return UiText.Get(UiTextIds.GAME_TEAM_0069);
+                case (uint)team_error.KTeamPlayerNotFound:
+                    return UiText.Get(UiTextIds.GAME_TEAM_0157); // 组队界面这个码写的是「对方不在线」，战队邀请不要求在线
+                case (uint)team_error.KTeamInviteLimit:
+                    return UiText.Get(UiTextIds.GAME_TEAM_0066);
+                case (uint)mail_error.KMailRecipientBoxFull:
+                    return UiText.Get(UiTextIds.GAME_MAIL_0012);
                 case (uint)common_error.KRateLimitExceeded:
                     return UiText.Get(UiTextIds.GAME_JIANGHU_0079);
                 case (uint)common_error.KServiceUnavailable:
+                case (uint)match_error.KMatchInternal:
                     return UiText.Get(UiTextIds.GAME_TOURNAMENT_0088);
                 case (uint)common_error.KInvalidParameter:
                     return UiText.Get(UiTextIds.GAME_RANKED_0015);
@@ -1036,22 +1046,19 @@ namespace MmorpgClient.Game.Tournament
 
         private bool TryConsumeBudget(uint messageId)
         {
-            if (_guard.IsCircuitOpen(messageId))
-            {
-                FailLocal(UiText.Get(UiTextIds.GAME_TOURNAMENT_0088));
-                return false;
-            }
-            if (_guard.IsRateLimited(messageId))
-            {
-                FailLocal(UiText.Get(UiTextIds.GAME_JIANGHU_0079));
-                return false;
-            }
-            if (_ownsGuard && !_guard.TryBeginCall(messageId, out _))
-            {
-                FailLocal(UiText.Get(UiTextIds.GAME_JIANGHU_0079));
-                return false;
-            }
-            return true;
+            string refusal = BudgetRefusal(messageId);
+            if (refusal == null) return true;
+            FailLocal(refusal);
+            return false;
+        }
+
+        /// <summary>熔断或限流挡住这次调用时返回给玩家看的原因，放行返回 null。</summary>
+        private string BudgetRefusal(uint messageId)
+        {
+            if (_guard.IsCircuitOpen(messageId)) return UiText.Get(UiTextIds.GAME_TOURNAMENT_0088);
+            if (_guard.IsRateLimited(messageId)) return UiText.Get(UiTextIds.GAME_JIANGHU_0079);
+            if (_ownsGuard && !_guard.TryBeginCall(messageId, out _)) return UiText.Get(UiTextIds.GAME_JIANGHU_0079);
+            return null;
         }
 
         private string FindSquadName(ulong squadId)
@@ -1082,6 +1089,12 @@ namespace MmorpgClient.Game.Tournament
             LastError = message ?? string.Empty;
             Status = LastError;
             Changed?.Invoke();
+        }
+
+        private void FailCheer(string message)
+        {
+            SpectateCheerError = message ?? string.Empty;
+            SpectateCheerChanged?.Invoke();
         }
 
         private void FailServer(TipInfoMessage tip)

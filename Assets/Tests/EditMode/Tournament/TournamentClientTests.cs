@@ -4,6 +4,7 @@ using Google.Protobuf;
 using Match;
 using MmorpgClient.Game.Battle;
 using MmorpgClient.Game.Tournament;
+using MmorpgClient.Localization;
 using MmorpgClient.Net;
 using MmorpgClient.Net.Generated;
 using NUnit.Framework;
@@ -277,18 +278,73 @@ namespace MmorpgClient.Tests.EditMode.Tournament
             var getResp = new GetTournamentSpectateCheerResponse
             {
                 BattleId = 77701UL,
-                CountA = 1UL,
+                CountA = 0UL, // 这一次轮询落到缓存略旧的副本上：人气不得回退
                 CountB = 2UL,
                 ServerTimeMs = 112_000UL,
             };
             getResp.RecentCheers.Add(new TournamentSpectateCheerItem { Seq = 2UL, PhraseId = 6u, Side = 1u, SenderName = "道友乙" });
             _net.Calls[2].Reply(getResp);
+            Assert.That(_client.SpectateCheer.CountA, Is.EqualTo(1UL));
             Assert.That(_client.SpectateCheer.CountB, Is.EqualTo(2UL));
             Assert.That(_client.SpectateCheer.RecentCheers.Count, Is.EqualTo(2));
             Assert.That(_client.SpectateCheer.LatestSeq, Is.EqualTo(2UL));
 
             _client.ClearSpectateCheer();
             Assert.That(_client.SpectateCheer, Is.Null);
+        }
+
+        [Test]
+        public void SpectateCheer_SwitchingBattleDropsRepliesInFlight()
+        {
+            Assert.That(_client.RequestSpectateCheer(77701UL), Is.True);
+            Assert.That(_client.SendSpectateCheer(77701UL, 1u, 0u), Is.True);
+
+            _client.ClearSpectateCheer(); // 换到下一场
+            _now += 2f;
+            Assert.That(_client.RequestSpectateCheer(77702UL), Is.True);
+
+            _net.Calls[0].Reply(new GetTournamentSpectateCheerResponse { BattleId = 77701UL, CountA = 9UL, ServerTimeMs = 100_000UL });
+            _net.Calls[1].Reply(new SendTournamentSpectateCheerResponse { BattleId = 77701UL, CountA = 9UL, ServerTimeMs = 100_000UL });
+            Assert.That(_client.SpectateCheer, Is.Null, "上一场的迟到应答不得写进这一场");
+            _now += 2f;
+            Assert.That(_client.RequestSpectateCheer(77702UL), Is.False, "这一场的拉取还在途，迟到应答不得提前放开它");
+
+            _net.Calls[2].Reply(new GetTournamentSpectateCheerResponse { BattleId = 77702UL, CountA = 2UL, ServerTimeMs = 104_000UL });
+            Assert.That(_client.SpectateCheer.BattleId, Is.EqualTo(77702UL));
+            Assert.That(_client.SpectateCheer.CountA, Is.EqualTo(2UL));
+        }
+
+        [Test]
+        public void SpectateCheer_ErrorsStayOnTheCheerBar()
+        {
+            Assert.That(_client.RequestOverview(false), Is.True);
+            _net.Calls[0].Fail("timeout");
+            string windowError = _client.LastError;
+            Assert.That(windowError, Is.Not.Empty);
+            Assert.That(_client.SpectateCheerError, Is.Empty, "赛事窗口的错误不得出现在喝彩条上");
+
+            Assert.That(_client.SendSpectateCheer(77701UL, 1u, 0u), Is.True);
+            _net.Calls[1].Reply(new SendTournamentSpectateCheerResponse
+            {
+                ErrorMessage = new TipInfoMessage { Id = (uint)match_error.KMatchTournamentSpectateCheerCooldown },
+            });
+            Assert.That(_client.SpectateCheerError, Is.Not.Empty);
+            Assert.That(_client.LastError, Is.EqualTo(windowError), "喝彩的错误不得改掉赛事窗口的");
+
+            _client.ClearSpectateCheer();
+            Assert.That(_client.SpectateCheerError, Is.Empty);
+        }
+
+        [TestCase((uint)team_error.KTeamMemberNotReady)]
+        [TestCase((uint)team_error.KTeamPlayerNotFound)]
+        [TestCase((uint)team_error.KTeamInviteLimit)]
+        [TestCase((uint)mail_error.KMailRecipientBoxFull)]
+        [TestCase((uint)match_error.KMatchInternal)]
+        public void DescribeTip_CoversTipsBorrowedFromOtherSystems(uint tipId)
+        {
+            string text = TournamentClient.DescribeTip(new TipInfoMessage { Id = tipId });
+            Assert.That(text, Is.Not.Empty);
+            Assert.That(text, Is.Not.EqualTo(UiText.Format(UiTextIds.GAME_TOURNAMENT_0089, tipId)), "不得只给玩家看一个数字");
         }
 
         [Test]
@@ -424,7 +480,11 @@ namespace MmorpgClient.Tests.EditMode.Tournament
             _now += 2f;
             Assert.That(_client.RequestStandings(1u, 1u, 20u), Is.True);
             var stResp = new ListTournamentStandingsResponse { Season = _client.Overview.Season.Clone(), TotalSquads = 4u };
-            stResp.KnockoutBracket.Add(_client.Overview.MyActiveMatch.Clone());
+            var bracketNode = _client.Overview.MyActiveMatch.Clone();
+            bracketNode.MyPredictedSquadId = 6001UL;
+            bracketNode.PredictCountA = 3u;
+            bracketNode.PredictCountB = 4u;
+            stResp.KnockoutBracket.Add(bracketNode);
             _net.Calls[1].Reply(stResp);
 
             // 1. 模块 H：非法参数本地拦截；合法禁选同步更新 Overview.MyActiveMatch 与 Standings.KnockoutBracket
@@ -449,6 +509,9 @@ namespace MmorpgClient.Tests.EditMode.Tournament
             Assert.That(_client.Overview.MyActiveMatch.BannedLeylineA, Is.EqualTo(TournamentLeylineElement.TournamentLeylineMetal));
             Assert.That(_client.Standings.KnockoutBracket[0].BannedLeylineA, Is.EqualTo(TournamentLeylineElement.TournamentLeylineMetal));
             Assert.That(_client.Standings.KnockoutBracket[0].LeylineSequence.Count, Is.EqualTo(3));
+            Assert.That(_client.Standings.KnockoutBracket[0].MyPredictedSquadId, Is.EqualTo(6001UL), "禁选应答不带竞猜，不得把已投的抹掉");
+            Assert.That(_client.Standings.KnockoutBracket[0].PredictCountA, Is.EqualTo(3u));
+            Assert.That(_client.Standings.KnockoutBracket[0].PredictCountB, Is.EqualTo(4u));
 
             // 2. 模块 I：拉取《本季名局录》Top 10 并在 Reset() 时清理干净
             _now += 2f;

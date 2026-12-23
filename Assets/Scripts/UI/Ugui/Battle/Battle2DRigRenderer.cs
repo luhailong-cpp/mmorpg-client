@@ -58,7 +58,8 @@ namespace MmorpgClient.UI.Ugui.Battle
             var stageRoot = new GameObject($"[Battle2DRigStage_{characterId}_{slot}]");
             stageRoot.transform.position = stageOrigin;
 
-            var rt = new RenderTexture(TextureSize, TextureSize, 0, RenderTextureFormat.ARGB32)
+            // URP Render Graph 要求挂到 Camera.targetTexture 的 RenderTexture 必须带深度缓冲，depth=0 会每帧报 Fake/uninitialized surface 与 EndRenderPass 错误。
+            var rt = new RenderTexture(TextureSize, TextureSize, 24, RenderTextureFormat.ARGB32)
             {
                 name = $"Battle2DRigRT_{characterId}_{slot}",
                 filterMode = FilterMode.Bilinear,
@@ -111,7 +112,7 @@ namespace MmorpgClient.UI.Ugui.Battle
             return new Battle2DRigRenderer(characterId, stageRoot, rt, rawImg, ctrl);
         }
 
-        public void SetFacingEast(bool facingEast) => Controller?.SetFacingEast(facingEast);
+        public void SetFacingEast(bool facingEast) => Controller?.SetBattleFacingEast(facingEast);
 
         public void SetPlaybackSpeed(float multiplier) => Controller?.SetPlaybackSpeed(multiplier);
 
@@ -125,7 +126,7 @@ namespace MmorpgClient.UI.Ugui.Battle
         public void SetMoving(bool moving, bool facingEast)
         {
             if (Controller == null) return;
-            Controller.SetFacingEast(facingEast);
+            Controller.SetBattleFacingEast(facingEast);
             Controller.SetMoveSpeed(moving ? 5f : 0f);
         }
 

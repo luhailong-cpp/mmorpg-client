@@ -97,13 +97,33 @@ namespace MmorpgClient.UI.Ugui
                 || font.name.IndexOf("SimKai", StringComparison.OrdinalIgnoreCase) >= 0;
         }
 
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        private static void InitializeRuntimeFontSafety()
+        {
+            ResetRuntimeCaches();
+            DisableOsFontFallbacks();
+        }
+
+        private static void DisableOsFontFallbacks()
+        {
+            // Unity 7 编辑器 TMP_OSFallbackFontAssetStore 跨 PlayMode 缓存动态 OS 字体，
+            // 其 m_AtlasTextures 卸载后失效会触发 MissingReferenceException 风暴；
+            // 项目已挂齐霞鹜文楷 + SimKai + QdaoBody 三级字库并在 TMP Settings 配好全局回退，禁用 OS 回退。
+            if (TMP_Settings.instance != null && TMP_Settings.useOSFontFallbacks)
+                TMP_Settings.useOSFontFallbacks = false;
+        }
+
         private static bool HasValidAtlas(TMP_FontAsset font)
         {
             if (font == null || font.atlasTexture == null) return false;
             var list = font.atlasTextures;
-            if (list == null || list.Length == 0) return false;
+            if (list == null || list.Length == 0 || list[0] == null) return false;
             for (int i = 0; i < list.Length; ++i)
-                if (list[i] == null) return false;
+            {
+                // TMP 多图集按 2 倍扩容会留出末尾真 null 槽位；仅当已分配槽位的原生纹理被销毁时才判为失效。
+                if (!ReferenceEquals(list[i], null) && list[i] == null)
+                    return false;
+            }
             return true;
         }
 
@@ -119,6 +139,8 @@ namespace MmorpgClient.UI.Ugui
 
         public static TMP_FontAsset ResolveFont()
         {
+            DisableOsFontFallbacks();
+
             if (_font != null && HasValidAtlas(_font))
             {
                 ProtectFontAtlas(_font);
@@ -239,12 +261,20 @@ namespace MmorpgClient.UI.Ugui
                 primary.fallbackFontAssetTable.Add(_symbolFallback);
         }
 
-        private static void DestroyMaterial(ref Material mat)
+        // 与 WorldNameplate 一致：不设 DontUnloadUnusedAsset，也不在切换字体或 Reset 时显式 Destroy，
+        // 避免仍在渲染的 TextMeshProUGUI 触发 TMP_MaterialManager.ComputeCRC() 的 MissingReferenceException；
+        // 旧材质在无引用后由 Resources.UnloadUnusedAssets 自动回收。
+        private const HideFlags SharedTypographyMaterialHideFlags =
+            HideFlags.HideInHierarchy | HideFlags.NotEditable | HideFlags.DontSaveInEditor | HideFlags.DontSaveInBuild;
+
+        private static void ReleaseMaterialCache()
         {
-            if (mat == null) return;
-            if (Application.isPlaying) UnityEngine.Object.Destroy(mat);
-            else UnityEngine.Object.DestroyImmediate(mat);
-            mat = null;
+            _matSmall = null;
+            _matBody = null;
+            _matHeading = null;
+            _matPrimarySmall = null;
+            _matPrimary = null;
+            _matTitle = null;
         }
 
         public static Material ResolveTypographyMaterial(TMP_FontAsset font, QdaoUiTypographyRole role, float fontSize = 26f)
@@ -253,29 +283,24 @@ namespace MmorpgClient.UI.Ugui
             if (!ReferenceEquals(_matBase, font.material) || _matSmall == null || _matBody == null ||
                 _matHeading == null || _matPrimarySmall == null || _matPrimary == null || _matTitle == null)
             {
-                DestroyMaterial(ref _matSmall);
-                DestroyMaterial(ref _matBody);
-                DestroyMaterial(ref _matHeading);
-                DestroyMaterial(ref _matPrimarySmall);
-                DestroyMaterial(ref _matPrimary);
-                DestroyMaterial(ref _matTitle);
+                ReleaseMaterialCache();
                 _matBase = font.material;
                 bool isWenKai = font.name != null && font.name.IndexOf("WenKai", StringComparison.OrdinalIgnoreCase) >= 0;
 
                 // 霞鹜文楷 Medium 自带手写笔锋与中粗字重，仅做轻度润笔防糊；回落 SimKai 时按细楷补厚
-                _matSmall = new Material(_matBase) { name = "QdaoKaiSmall", hideFlags = HideFlags.DontSave };
+                _matSmall = new Material(_matBase) { name = "QdaoKaiSmall", hideFlags = SharedTypographyMaterialHideFlags };
                 _matSmall.SetFloat("_FaceDilate", isWenKai ? 0.0f : 0.02f);
                 _matSmall.SetFloat("_OutlineSoftness", 0.01f);
 
-                _matBody = new Material(_matBase) { name = "QdaoKaiBody", hideFlags = HideFlags.DontSave };
+                _matBody = new Material(_matBase) { name = "QdaoKaiBody", hideFlags = SharedTypographyMaterialHideFlags };
                 _matBody.SetFloat("_FaceDilate", isWenKai ? 0.015f : 0.055f);
                 _matBody.SetFloat("_OutlineSoftness", isWenKai ? 0.012f : 0.015f);
 
-                _matHeading = new Material(_matBase) { name = "QdaoKaiHeading", hideFlags = HideFlags.DontSave };
+                _matHeading = new Material(_matBase) { name = "QdaoKaiHeading", hideFlags = SharedTypographyMaterialHideFlags };
                 _matHeading.SetFloat("_FaceDilate", isWenKai ? 0.045f : 0.115f);
                 _matHeading.SetFloat("_OutlineSoftness", isWenKai ? 0.015f : 0.02f);
 
-                _matPrimarySmall = new Material(_matBase) { name = "QdaoKaiPrimarySmall", hideFlags = HideFlags.DontSave };
+                _matPrimarySmall = new Material(_matBase) { name = "QdaoKaiPrimarySmall", hideFlags = SharedTypographyMaterialHideFlags };
                 _matPrimarySmall.SetFloat("_FaceDilate", isWenKai ? 0.02f : 0.04f);
                 _matPrimarySmall.EnableKeyword("UNDERLAY_ON");
                 _matPrimarySmall.SetColor("_UnderlayColor", new Color(0.01f, 0.09f, 0.045f, 0.78f));
@@ -284,7 +309,7 @@ namespace MmorpgClient.UI.Ugui
                 _matPrimarySmall.SetFloat("_UnderlayDilate", isWenKai ? 0.03f : 0.04f);
                 _matPrimarySmall.SetFloat("_UnderlaySoftness", 0.16f);
 
-                _matPrimary = new Material(_matBase) { name = "QdaoKaiPrimary", hideFlags = HideFlags.DontSave };
+                _matPrimary = new Material(_matBase) { name = "QdaoKaiPrimary", hideFlags = SharedTypographyMaterialHideFlags };
                 _matPrimary.SetFloat("_FaceDilate", isWenKai ? 0.055f : 0.12f);
                 _matPrimary.EnableKeyword("UNDERLAY_ON");
                 _matPrimary.SetColor("_UnderlayColor", new Color(0.01f, 0.09f, 0.045f, 0.82f));
@@ -293,7 +318,7 @@ namespace MmorpgClient.UI.Ugui
                 _matPrimary.SetFloat("_UnderlayDilate", isWenKai ? 0.06f : 0.08f);
                 _matPrimary.SetFloat("_UnderlaySoftness", 0.18f);
 
-                _matTitle = new Material(_matBase) { name = "QdaoKaiTitle", hideFlags = HideFlags.DontSave };
+                _matTitle = new Material(_matBase) { name = "QdaoKaiTitle", hideFlags = SharedTypographyMaterialHideFlags };
                 _matTitle.SetFloat("_FaceDilate", isWenKai ? 0.085f : 0.155f);
                 _matTitle.EnableKeyword("UNDERLAY_ON");
                 _matTitle.SetColor("_UnderlayColor", new Color(0.01f, 0.08f, 0.04f, 0.85f));
@@ -344,12 +369,7 @@ namespace MmorpgClient.UI.Ugui
             _cjkFallback = null;
             _symbolFallback = null;
             _matBase = null;
-            DestroyMaterial(ref _matSmall);
-            DestroyMaterial(ref _matBody);
-            DestroyMaterial(ref _matHeading);
-            DestroyMaterial(ref _matPrimarySmall);
-            DestroyMaterial(ref _matPrimary);
-            DestroyMaterial(ref _matTitle);
+            ReleaseMaterialCache();
             QdaoUguiTypography.ResetRuntimeCache();
         }
 

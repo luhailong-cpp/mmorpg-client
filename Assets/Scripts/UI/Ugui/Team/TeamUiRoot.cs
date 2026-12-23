@@ -67,6 +67,7 @@ namespace MmorpgClient.UI.Ugui.Team
             if (Instance != null && Instance != this) { Destroy(gameObject); return; }
             Instance = this;
             CityPanelRegistry.Register(this, HidePanel);
+            UiText.LanguageChanged += HandleLanguageChanged;
             var canvasObject = new GameObject("TeamCanvas", typeof(RectTransform), typeof(Canvas),
                 typeof(CanvasScaler), typeof(GraphicRaycaster));
             canvasObject.transform.SetParent(transform, false);
@@ -137,9 +138,15 @@ namespace MmorpgClient.UI.Ugui.Team
                 {
                     _client = new TeamClient(new GameClientBattleTransport(game), () => game.GateConnectionIdentity,
                         handler => game.OnTeamSnapshot += handler, handler => game.OnTeamSnapshot -= handler,
-                        () => Time.realtimeSinceStartup, game.RpcGuard);
+                        () => Time.realtimeSinceStartup, game.RpcGuard)
+                    {
+                        SubscriberErrorHandler = Debug.LogException
+                    };
                     _voice = new TeamVoiceClient(_client, new GameClientBattleTransport(game),
-                        TeamVoiceChannelFactory.CreateDefault(), () => game.GateConnectionIdentity, ownsChannel: true);
+                        TeamVoiceChannelFactory.CreateDefault(), () => game.GateConnectionIdentity, ownsChannel: true)
+                    {
+                        SubscriberErrorHandler = Debug.LogException
+                    };
                     _window?.SetVoice(_voice);
                     _client.PrepareMatchNetwork = (ready, failed) => game.Battle.RegionProbe.Prepare(_ => ready(), failed);
                     _client.MatchRecovery = game.TeamMatchRecovery;
@@ -320,6 +327,9 @@ namespace MmorpgClient.UI.Ugui.Team
 
         private static void ShowMatchNotice(string message) => BattleUiRoot.Instance?.ShowQueueNotice(message, false);
 
+        /// <summary>入口角标带申请数、组队窗口带成员信息，都是拼出来的，切语种时整份重画。</summary>
+        private void HandleLanguageChanged(string _) => RenderState();
+
         private void RenderState()
         {
             if (!HasView) return;
@@ -373,6 +383,7 @@ namespace MmorpgClient.UI.Ugui.Team
         private void OnDestroy()
         {
             CityPanelRegistry.Unregister(this);
+            UiText.LanguageChanged -= HandleLanguageChanged;
             DisposeClient();
             if (State != null) State.Changed -= RenderState;
             HidePanel();

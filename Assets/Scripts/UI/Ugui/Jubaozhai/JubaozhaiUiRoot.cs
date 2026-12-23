@@ -28,6 +28,7 @@ namespace MmorpgClient.UI.Ugui.Jubaozhai
         public JubaozhaiState State => _window?.State;
         public JubaozhaiClient Client => _client;
         public const float EntryX = 68, EntryY = 704;
+        private const ulong CreditClearedNoticeMs = 60_000;
         private GameClient _game;
         private JubaozhaiClient _client;
         private JubaozhaiWindow _window;
@@ -109,7 +110,11 @@ namespace MmorpgClient.UI.Ugui.Jubaozhai
             _payment?.ObserveConnection();
             bool inGame = _game != null && _game.InGame && _game.IsGateReady;
             ulong player = inGame ? _game.PlayerId : 0;
-            if (_player != player) { ResetSession(); _client?.Reset(); _payment?.Reset(); _player = player; }
+            if (_player != player)
+            {
+                ResetSession(); _client?.Reset(); _payment?.Reset(); _player = player;
+                if (player != 0) RecordSellerOrigin(_game);
+            }
             if (inGame && player != 0) _payment?.Tick(Time.unscaledTimeAsDouble); // 仅进场就绪后按间隔查服务端或补交商店凭证
             // 战斗层显示时只清窗口不 Reset client:在途请求被 Reset 会隔离到下次真实断线,
             // 而 State.Reset 已退出服务端模式,迟到回包会按版本丢弃。
@@ -183,6 +188,22 @@ namespace MmorpgClient.UI.Ugui.Jubaozhai
             if (!_available || _commerce == null || _commerce.Busy || _commerce.RequiresReconnect) return;
             _commerce.ListSkus(0ul);
         }
+        /// <summary>
+        /// 每次进游戏、重连查一次自己的店铺信用:服务端借这次查询登记来源网络与设备,常用的攒够了,在家换新设备才不会被当成异地换机
+        /// (服务端 docs/design/jubaozhai-market.md §15.13)。没查到不重试,下次进游戏还会查。
+        /// 不走 _commerce:它同时只发一条,会挡住玩家刚点开的页面,回包还会弹出信用页。
+        /// </summary>
+        private static void RecordSellerOrigin(GameClient game)
+        {
+            new GameClientBattleTransport(game).Call(MmorpgClient.Net.MessageIds.JubaozhaiGetSellerCredit,
+                new global::Trade.GetSellerCreditRequest(), global::Trade.SellerCreditResponse.Parser, reply =>
+                {
+                    var credit = reply.Profile;
+                    if (credit != null && credit.EnvCreditCleared && reply.ServerNowMs < credit.LastEnvChangedAtMs + CreditClearedNoticeMs)
+                        BattleUiRoot.Instance?.ShowToast(UiText.Get(UiTextIds.GAME_JUBAOZHAI_0047), true); // 就是这次进游戏清的,当场告诉玩家
+                }, _ => { });
+        }
+
         private void OnPaymentSettled(string _) => RefreshAssets();
         private void RefreshAssets()
         {

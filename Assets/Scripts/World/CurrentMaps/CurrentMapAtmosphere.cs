@@ -669,20 +669,26 @@ namespace MmorpgClient.World.CurrentMaps
                     pair.Key.sharedMaterial != _wholeForegroundMaterial)
                     continue;
 
-                if (pair.Value != null)
+                if (pair.Value != null && !MapOcclusionRenderer.IsBuiltInDefaultSpriteMaterial(pair.Value))
                 {
                     pair.Key.sharedMaterial = pair.Value;
                 }
                 else
                 {
-                    if (_sharedFallbackSpriteMaterial == null)
+                    var crispFallback = MapOcclusionRenderer.ResolveNeutralCrispActorMaterial();
+                    if (crispFallback != null)
+                        pair.Key.sharedMaterial = crispFallback;
+                    else
                     {
-                        var defaultShader = Shader.Find("Sprites/Default");
-                        if (defaultShader != null)
-                            _sharedFallbackSpriteMaterial = new Material(defaultShader) { name = "Sprites-Default-Restored" };
+                        if (_sharedFallbackSpriteMaterial == null)
+                        {
+                            var defaultShader = Shader.Find("Sprites/Default");
+                            if (defaultShader != null)
+                                _sharedFallbackSpriteMaterial = new Material(defaultShader) { name = "Sprites-Default-Restored" };
+                        }
+                        if (_sharedFallbackSpriteMaterial != null)
+                            pair.Key.sharedMaterial = _sharedFallbackSpriteMaterial;
                     }
-                    if (_sharedFallbackSpriteMaterial != null)
-                        pair.Key.sharedMaterial = _sharedFallbackSpriteMaterial;
                 }
             }
             _originalActorMaterials.Clear();

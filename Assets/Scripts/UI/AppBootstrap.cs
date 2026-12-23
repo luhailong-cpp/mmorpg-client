@@ -28,13 +28,23 @@ namespace MmorpgClient.UI
         [SerializeField] private Light directionalSun;
         [SerializeField] private TianyongMapConfig mapConfig;
 
+        /// <summary>离线沙盒或美术/骨骼展示场景自带摄像机与交互驱动，不应自动挂载登录 UI 与联网 AppRoot。</summary>
+        public static bool IsOfflinePreviewOrShowcaseScene()
+            => FindAnyObjectByType<TianyongSandboxBootstrap>() != null
+               || FindAnyObjectByType<Qdao2DRigShowcaseDriver>() != null
+               || FindAnyObjectByType<Qdao2DMountShowcaseDriver>() != null
+#if UNITY_EDITOR
+               || FindAnyObjectByType<NpcArtShowroom>() != null
+#endif
+               ;
+
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
         private static void AutoSpawn()
         {
-            // The sandbox owns its own camera, light and offline player. A
-            // production client root would cover it with login UI and make
-            // scene tests depend on network state.
-            if (FindAnyObjectByType<TianyongSandboxBootstrap>() != null) return;
+            // The sandbox and 2D rig/NPC showcase scenes own their own camera
+            // and offline controls; spawning AppBootstrap would cover them with
+            // login UI and make scene inspection depend on network state.
+            if (IsOfflinePreviewOrShowcaseScene()) return;
             if (FindAnyObjectByType<AppBootstrap>() != null) return;
             var go = new GameObject(GameObjectName);
             go.AddComponent<AppBootstrap>();

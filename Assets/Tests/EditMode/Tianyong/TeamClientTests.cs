@@ -402,6 +402,78 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
         }
 
         [Test]
+        public void ChangedThrowingDuringSend_StillDispatchesRpcAndSettlesBusy()
+        {
+            bool thrown = false;
+            _client.Changed += () =>
+            {
+                if (thrown || !_client.Busy) return;
+                thrown = true;
+                throw new InvalidOperationException("界面渲染失败");
+            };
+
+            Assert.Throws<InvalidOperationException>(() => _client.DrainQueued(false));
+            Assert.That(thrown, Is.True);
+            Assert.That(_net.Calls.Count, Is.EqualTo(1), "订阅者抛异常不得中断发包");
+            Assert.That(LastId, Is.EqualTo(MessageIds.GetMyTeam));
+
+            _net.Reply(new TeamResponse { Team = new TeamView { MembershipEpoch = 5 } });
+            Assert.That(_client.Busy, Is.False);
+            Assert.That(_client.HasLoaded, Is.True);
+            Assert.That(_client.HasFreshView, Is.True);
+        }
+
+        [Test]
+        public void ChangedThrowingDuringPrepareMatchNetwork_StillStartsPrepareAndSettles()
+        {
+            Loaded();
+            Action readyCallback = null;
+            _client.PrepareMatchNetwork = (onReady, _) => readyCallback = onReady;
+            bool thrown = false;
+            _client.Changed += () =>
+            {
+                if (thrown || !_client.MatchNetworkPreparing) return;
+                thrown = true;
+                throw new InvalidOperationException("界面渲染失败");
+            };
+
+            Assert.Throws<InvalidOperationException>(() => _client.StartMatch(1, 0));
+            Assert.That(thrown, Is.True);
+            Assert.That(readyCallback, Is.Not.Null, "订阅者抛异常不得跳过网络探测回调");
+
+            readyCallback();
+            Assert.That(_client.MatchNetworkPreparing, Is.False);
+            Assert.That(LastId, Is.EqualTo(MessageIds.StartTeamMatch));
+        }
+
+        [Test]
+        public void SubscriberErrorHandler_IsolatesFailingSubscriberAcrossResetSendAndReply()
+        {
+            var captured = new List<Exception>();
+            int healthyNotifications = 0;
+            _client.SubscriberErrorHandler = captured.Add;
+            _client.Changed += () => throw new InvalidOperationException("坏掉的面板渲染");
+            _client.Changed += () => healthyNotifications++;
+
+            Assert.DoesNotThrow(() => _client.Reset());
+            Assert.That(captured.Count, Is.EqualTo(1));
+            Assert.That(healthyNotifications, Is.EqualTo(1), "Reset 期间兄弟订阅者仍须收到通知");
+
+            Assert.DoesNotThrow(() => _client.DrainQueued(false));
+            Assert.That(_net.Calls.Count, Is.EqualTo(1));
+            Assert.That(LastId, Is.EqualTo(MessageIds.GetMyTeam));
+            Assert.That(captured.Count, Is.EqualTo(2));
+            Assert.That(healthyNotifications, Is.EqualTo(2));
+
+            Assert.DoesNotThrow(() => _net.Reply(new TeamResponse { Team = new TeamView { MembershipEpoch = 7 } }));
+            Assert.That(_client.Busy, Is.False);
+            Assert.That(_client.HasLoaded, Is.True);
+            Assert.That(_client.HasFreshView, Is.True);
+            Assert.That(captured.Count, Is.EqualTo(3));
+            Assert.That(healthyNotifications, Is.EqualTo(3));
+        }
+
+        [Test]
         public void TransportError_RequiresReconnectUntilConnectionChanges()
         {
             Loaded();

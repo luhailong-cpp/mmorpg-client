@@ -363,7 +363,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
 
         private void BuildCelebrationAndGiftPanelControls(RectTransform mainRoot, RectTransform fittedRoot)
         {
-            // 1) 人物详情页「赠予好友」图标按钮（受 M-8 GiftingEnabled 门控）
+            // 1) 人物详情页「赠予好友」图标按钮（受 M-8 门控，见 CosmeticGiftAvailable）
             _charGiftBtn = AppearanceUiArt.ActionButton(mainRoot, "AppearanceCharGiftBtn",
                 UiText.Get(UiTextIds.UI_GAMEPLAY_0051), 1978f, 594f, 114f, 56f, HandleGiftSelectedCharacterClicked, primary: false, fontSize: 20f);
             AttachGiftIcon(_charGiftBtn);
@@ -511,13 +511,16 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             _client?.ClaimCityCelebrationGift(_shownCelebrationId);
         }
 
+        /// <summary>能不能显示好友赠礼入口（衣柜与游历手记共用）。</summary>
+        public bool CosmeticGiftAvailable => _client?.CosmeticGiftAvailable ?? false;
+
         private void RefreshCelebrationAndGiftPanelState()
         {
-            bool allowGift = ClientDistributionPolicy.Current.GiftingEnabled && (_client?.IsGiftSupported ?? false);
+            bool allowGift = CosmeticGiftAvailable;
             if (_charGiftBtn != null)
             {
                 bool showCharGift = allowGift && _cosmeticState.ActiveCategory == WardrobeCategoryTab.Character
-                    && !string.IsNullOrWhiteSpace(_state.SelectedAppearanceId);
+                    && AppearanceModels.CharacterGiftPrice(_client?.Info, _state.SelectedAppearanceId) != 0ul;
                 _charGiftBtn.gameObject.SetActive(showCharGift);
             }
             if (_showcaseCelebrationCastBar != null)
@@ -530,7 +533,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             {
                 var sel = _cosmeticState.SyncSelectedRow(_cosmeticState.ActiveCategory, _currentCosmeticRowViews);
                 bool showCosmeticGift = allowGift && _cosmeticState.ActiveCategory != WardrobeCategoryTab.Character
-                    && sel != null && !sel.IsBaseDefault && sel.SpiritShopGoodsId != 0u;
+                    && sel != null && !sel.IsBaseDefault && sel.GiftPriceDiamond != 0ul;
                 _cosmeticGiftBtn.gameObject.SetActive(showCosmeticGift);
             }
         }
@@ -543,7 +546,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             string displayName,
             ulong expectedPriceDiamond)
         {
-            if (!ClientDistributionPolicy.Current.GiftingEnabled || _giftOverlay == null) return;
+            if (!CosmeticGiftAvailable || _giftOverlay == null) return;
             if (!IsPanelVisible && _window != null) ShowPanel();
             _giftTargetKind = targetKind;
             _giftTargetIdU32 = targetIdU32;
@@ -567,7 +570,8 @@ namespace MmorpgClient.UI.Ugui.Gameplay
         private void HandleGiftSelectedCharacterClicked()
         {
             string selId = _state.SelectedAppearanceId;
-            if (string.IsNullOrWhiteSpace(selId)) return;
+            ulong price = AppearanceModels.CharacterGiftPrice(_client?.Info, selId);
+            if (price == 0ul) return;
             string title = selId;
             if (_client?.Info != null)
             {
@@ -580,7 +584,6 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                     }
                 }
             }
-            ulong price = 100ul;
             OpenCosmeticGiftModal(global::CosmeticGiftTargetKind.CosmeticGiftTargetCharacter, 0u, selId, title, price);
         }
 
@@ -595,10 +598,8 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                 WardrobeCategoryTab.Showcase => global::CosmeticGiftTargetKind.CosmeticGiftTargetShowcase,
                 _ => global::CosmeticGiftTargetKind.CosmeticGiftTargetUnspecified,
             };
-            if (kind == global::CosmeticGiftTargetKind.CosmeticGiftTargetUnspecified) return;
-            ulong price = _cosmeticState.ActiveCategory == WardrobeCategoryTab.SkillEffect ? 180ul
-                : (_cosmeticState.ActiveCategory == WardrobeCategoryTab.Pet ? 120ul : 80ul);
-            OpenCosmeticGiftModal(kind, sel.ConfigId, string.Empty, sel.Name, price);
+            if (kind == global::CosmeticGiftTargetKind.CosmeticGiftTargetUnspecified || sel.GiftPriceDiamond == 0ul) return;
+            OpenCosmeticGiftModal(kind, sel.ConfigId, string.Empty, sel.Name, sel.GiftPriceDiamond);
         }
 
         private void HandleConfirmCosmeticGiftClicked()

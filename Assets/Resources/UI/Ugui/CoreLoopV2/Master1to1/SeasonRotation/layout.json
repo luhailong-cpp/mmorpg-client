@@ -1,0 +1,145 @@
+{
+  "schema": "qdao-ui-1to1-layout-v1",
+  "masterWidth": 1920,
+  "masterHeight": 1080,
+  "masterApprovedFiles": [
+    "designs/season-economy-ui-20261124/screens/02-season-rotating-modes.png"
+  ],
+  "masterSha256": "d0a775715288668ae0a87394ed862d43edf4aeaa366498d3dce18331f5a990ec",
+  "derivationMethod": "lossless_programmatic_connected_component_inpaint_plus_static_pixel_lock",
+  "aiModelUsed": "none (pure lossless derivation from approved master, zero AI redraw)",
+  "staticLockDiffMax": {
+    "topTaijiMedallion": 0,
+    "topRightCloseButton": 0,
+    "leftHeroIllustration": 0,
+    "rightHeroIllustrationLower": 0,
+    "leftRuleIcons": 0,
+    "rightRuleIcons": 0,
+    "bottomLeftCloud": 0,
+    "bottomRightCloud": 0
+  },
+  "rects": {
+    "titleMain": [
+      790,
+      54,
+      340,
+      76
+    ],
+    "titleSub": [
+      842,
+      136,
+      236,
+      34
+    ],
+    "closeHit": [
+      1754,
+      66,
+      98,
+      98
+    ],
+    "tab0": [
+      116,
+      138,
+      212,
+      72
+    ],
+    "tab0Label": [
+      188,
+      150,
+      132,
+      48
+    ],
+    "tab1": [
+      332,
+      138,
+      212,
+      72
+    ],
+    "tab1Label": [
+      402,
+      150,
+      134,
+      48
+    ],
+    "tab2": [
+      548,
+      138,
+      218,
+      72
+    ],
+    "tab2Label": [
+      620,
+      150,
+      138,
+      48
+    ],
+    "topNotice": [
+      1274,
+      144,
+      476,
+      60
+    ],
+    "leftCardTitle": [
+      396,
+      250,
+      298,
+      58
+    ],
+    "rightCardTitle": [
+      1222,
+      250,
+      322,
+      58
+    ],
+    "rightBannerPill": [
+      1180,
+      340,
+      400,
+      48
+    ],
+    "leftRuleRows": [
+      288,
+      638,
+      604,
+      248
+    ],
+    "rightRuleRows": [
+      1124,
+      638,
+      604,
+      248
+    ],
+    "btnLeft": [
+      345,
+      902,
+      395,
+      85
+    ],
+    "btnRight": [
+      1180,
+      902,
+      395,
+      85
+    ],
+    "bottomCenterPresetBar": [
+      746,
+      904,
+      428,
+      92
+    ]
+  },
+  "assets": {
+    "season_rotation_shell_empty": {
+      "file": "season_rotation_shell_empty.png",
+      "width": 1920,
+      "height": 1080,
+      "sha256": "e5e11d1a11b5a7c6062d07e00881d527b2730cbda60974a743eae642b8263f6a"
+    },
+    "btn_enter_jade": {
+      "file": "btn_enter_jade.png",
+      "width": 395,
+      "height": 85,
+      "sha256": "1232ae44b572440f9003190edb2d0e71d4f8e8f7d5c1678a9a0a7213faf7dff4"
+    }
+  }
+}

@@ -98,7 +98,8 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             _root.gameObject.AddComponent<GameplayInputBlocker>();
             var frame=QdaoUguiFactory.CreateCenteredRect("CityTravelFrame",_root,2560,1080);
             Tweening.UiInteractiveFeedback.AttachPopupReveal(frame);
-            var worldMapSprite = Resources.Load<Sprite>(WorldMapResourceRoot + "world_map_52_regions")
+            var worldMapSprite = Resources.Load<Sprite>(WorldMapV3ResourceRoot + "world_map_9cities_v3")
+                ?? Resources.Load<Sprite>(WorldMapResourceRoot + "world_map_52_regions")
                 ?? QdaoUguiTheme.RequireSprite(FidelityResourceRoot + "world_skin");
             QdaoUguiFactory.CreateImage("ApprovedWorldMap",frame,0,0,2560,1080,worldMapSprite);
             var close=QdaoUguiFactory.CreateHitButton("CloseCityTravel",frame,2435,12,93,93);close.onClick.AddListener(Hide);
@@ -158,19 +159,46 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             }, 22);
             _autoWalk.name = "AutoNavigateToSelectedCity";
             _travel=WorldMapButton("TravelToSelectedCity", UiText.Get(UiTextIds.UI_GAMEPLAY_0295), _travelPanel, 1120, 454, 248, 54,
-                "drawer_tab_active", Cream, 25, () =>
-            {
-                if(_selected==null||!_selected.Available||!_travel.interactable)return;var zone=SelectedZone;
-                if(zone!=null)
-                {
-                    if(AppearanceZoneTravelRequested!=null)AppearanceZoneTravelRequested(zone.ZoneId,_selected.SceneConfigId,_appearance);
-                    else if(_appearance=="normal"||_appearance=="spring")ZoneTravelRequested?.Invoke(zone.ZoneId,_selected.SceneConfigId,_festival);
-                }
-                else if(AppearanceTravelRequested!=null)AppearanceTravelRequested(_selected.SceneConfigId,_appearance);
-                else if(_appearance=="normal"||_appearance=="spring")TravelRequested?.Invoke(_selected.SceneConfigId,_festival);
-            });
+                "drawer_tab_active", Cream, 25, TriggerSelectedCityTravel);
             _travelLabel=_travel.GetComponentInChildren<TMP_Text>();
             _travelPanel.gameObject.SetActive(false);
+        }
+
+        private void TriggerSelectedCityTravel()
+        {
+            if (_selected == null || !_selected.Available || !CanTravelToSelected()) return;
+            var zone = SelectedZone;
+            if (zone != null)
+            {
+                if (AppearanceZoneTravelRequested != null) AppearanceZoneTravelRequested(zone.ZoneId, _selected.SceneConfigId, _appearance);
+                else if (_appearance == "normal" || _appearance == "spring") ZoneTravelRequested?.Invoke(zone.ZoneId, _selected.SceneConfigId, _festival);
+            }
+            else if (AppearanceTravelRequested != null) AppearanceTravelRequested(_selected.SceneConfigId, _appearance);
+            else if (_appearance == "normal" || _appearance == "spring") TravelRequested?.Invoke(_selected.SceneConfigId, _festival);
+        }
+
+        private bool CanTravelToSelected()
+        {
+            if (_busy || _selected == null || !_selected.Available || !_selected.OnlineAvailable) return false;
+            bool sameScene = _selected.SceneConfigId == _currentScene;
+            bool crossZone = SelectedZone != null;
+            return crossZone || !sameScene ||
+                (!string.IsNullOrEmpty(_selected.TexturePath(_currentAppearance)) && _appearance != _currentAppearance);
+        }
+
+        private static Texture2D ResolvePreviewTexture(CityTravelDestination destination, string appearance)
+        {
+            if (destination == null) return null;
+            string app = string.IsNullOrEmpty(appearance) ? "spring" : appearance;
+            var v3 = Resources.Load<Texture2D>(WorldMapV3ResourceRoot + "previews/preview_" + destination.SceneConfigId + "_" + app);
+            if (v3 != null) return v3;
+            if (!string.Equals(app, "spring", StringComparison.Ordinal))
+            {
+                var v3Spring = Resources.Load<Texture2D>(WorldMapV3ResourceRoot + "previews/preview_" + destination.SceneConfigId + "_spring");
+                if (v3Spring != null) return v3Spring;
+            }
+            string path = destination.TexturePath(app);
+            return string.IsNullOrEmpty(path) ? null : Resources.Load<Texture2D>(path);
         }
 
         private void OpenOptions(string message=null)
@@ -292,7 +320,8 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                 ? ResolveWorldMapName(currentScene)
                 : UiText.Get(UiTextIds.UI_GAMEPLAY_0296);
             _current.text = UiText.Format(UiTextIds.UI_GAMEPLAY_1235, currentName);
-            if(busy || !string.IsNullOrEmpty(status))_travelPanel.gameObject.SetActive(true);
+            if ((busy || !string.IsNullOrEmpty(status)) && !IsCityPreviewVisible)
+                _travelPanel.gameObject.SetActive(true);
             Refresh();
         }
 
@@ -356,8 +385,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                 : string.IsNullOrEmpty(_selected.Description)
                     ? habitatSummary
                     : _selected.Description + " · " + habitatSummary;
-            string path = _selected.TexturePath(_appearance);
-            _preview.texture = string.IsNullOrEmpty(path) ? null : Resources.Load<Texture2D>(path);
+            _preview.texture = ResolvePreviewTexture(_selected, _appearance);
             _preview.gameObject.SetActive(_preview.texture != null);
             if (_preview.texture != null) _previewAspect.aspectRatio = (float)_preview.texture.width / _preview.texture.height;
             for(int i=0;i<AppearanceIds.Length;i++)
@@ -387,13 +415,13 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             _travelLabel.text = _busy ? UiText.Get(UiTextIds.GAME_GAMECLIENT_0052)
                 : crossZone ? UiText.Format(UiTextIds.UI_GAMEPLAY_1251, zone.Name + " · " + selectedName)
                 : sameScene ? (_selected.HasFestival ? UiText.Get(UiTextIds.UI_GAMEPLAY_0304) : UiText.Get(UiTextIds.UI_GAMEPLAY_0305)) : UiText.Format(UiTextIds.UI_GAMEPLAY_1251, selectedName);
-            _travel.interactable = !_busy && _selected.Available && _selected.OnlineAvailable &&
-                (crossZone || !sameScene || !string.IsNullOrEmpty(_selected.TexturePath(_currentAppearance)) && _appearance != _currentAppearance);
+            _travel.interactable = CanTravelToSelected();
             if (_autoWalk != null)
             {
                 _autoWalk.gameObject.SetActive(!crossZone && _selected.OnlineAvailable);
                 _autoWalk.interactable = !_busy && _selected.Available && _selected.OnlineAvailable && !sameScene;
             }
+            RefreshCityPreviewPanel();
         }
 
         private const string FidelityResourceRoot="UI/Ugui/WorldMapOriginal/Fidelity20261016/";

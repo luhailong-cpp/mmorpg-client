@@ -497,9 +497,13 @@ namespace MmorpgClient.Tests.EditMode.Battle
             Assert.That(choice.HasExpectedPolishPityCount, Is.True);
             Assert.That(choice.ExpectedPolishPityCount, Is.EqualTo(7u));
 
-            Last.Respond(new PreviewEquipmentCraftResponse { Preview = Preview(choice) });
+            var quoted = Preview(choice);
+            quoted.ProxyMasterPlayerId = 5001UL;
+            quoted.ProxyFeeGold = 80;
+            Last.Respond(new PreviewEquipmentCraftResponse { Preview = quoted });
             _client.CommitEquipmentCraft(_client.CraftPreview);
             Assert.That(LastWrite.Choice, Is.EqualTo(choice));
+            Assert.That(LastWrite.MaxProxyFeeGold, Is.EqualTo(80UL), "提交带上预览里的每手代打费:服务器收得更贵就拒绝");
 
             // 返回错误的 item_id 不得误清未决打磨意图。
             var wrong = Receipt();

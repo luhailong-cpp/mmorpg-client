@@ -114,6 +114,7 @@ namespace MmorpgClient.UI.Ugui.Jianghu
 
             // 1:1 原生 1672×941 同源母壳（福字灯笼、太极顶匾、朱砂关闭钮、玉兔花灯、底部淡墨山水条全部像素锁死）
             _frame = QdaoUguiFactory.CreateCenteredRect("JianghuDuelFrame", _root, MasterWidth, MasterHeight);
+            QdaoMaster1to1.AttachSafeFit(_frame, MasterWidth, MasterHeight);
             var shellSprite = LoadMasterSprite("shell_master_1672x941") ?? LoadOptionalSkin("window_frame") ?? Load("main_frame");
             var shellImg = QdaoUguiFactory.CreateImage("JianghuFrameBg", _frame, 0f, 0f, MasterWidth, MasterHeight, shellSprite);
             shellImg.type = Image.Type.Simple;
@@ -878,7 +879,7 @@ namespace MmorpgClient.UI.Ugui.Jianghu
                     $"{JianghuModels.FormatWritShort(rec.WritTier)} · {rec.TeamSize}V{rec.TeamSize}",
                     19f, isGold ? GoldInk : DeepJade);
 
-                StyledText(row, "Captains", UiText.Format(UiTextIds.UI_JIANGHU_0066,rec.OurCaptainName,rec.RivalCaptainName),
+                StyledText(row, "Captains", UiText.Format(UiTextIds.UI_JIANGHU_0066,CaptainName(rec.OurCaptainName),CaptainName(rec.RivalCaptainName)),
                     406f, 28f, 272f, 40f, 20f, BodyInk, QdaoUiTypographyRole.Body, TextAlignmentOptions.Center);
 
                 StyledText(row, "Rounds", UiText.Format(UiTextIds.UI_BATTLE_0272,rec.TotalRounds),
@@ -1035,6 +1036,10 @@ namespace MmorpgClient.UI.Ugui.Jianghu
 
         private static string SafeName(string name, ulong id)
             => !string.IsNullOrWhiteSpace(name) ? name.Trim() : UiText.Format(UiTextIds.GAME_APPEARANCE_0163,id.ToString(CultureInfo.InvariantCulture));
+
+        // 服务端查不到队长昵称时发空串；恩怨墙记录里没有队长 ID，显示本地化的「无名道友」。
+        private static string CaptainName(string name)
+            => !string.IsNullOrWhiteSpace(name) ? name.Trim() : UiText.Get(UiTextIds.GAME_JIANGHU_0039);
 
         private static TextMeshProUGUI StyledText(
             UnityEngine.Transform parent,

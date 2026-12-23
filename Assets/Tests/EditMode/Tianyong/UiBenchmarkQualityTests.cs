@@ -183,6 +183,83 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
             Assert.That(QdaoMaster1to1Fit.ComputeScale(1080f, 1920f, 1920f, 1080f), Is.EqualTo(1080f / 1920f).Within(1e-4f));
         }
 
+        [Test]
+        public void UiPopupRevealFeedback_TracksDynamicFitScaleAcrossViewportResizeAndInactiveConstruction()
+        {
+            var host = CreateCanvasHost("DynamicFitRevealHost");
+            var viewport = QdaoUguiFactory.CreateCenteredRect("SimulatedViewport", host.transform, 0f, 0f);
+            var frame = QdaoUguiFactory.CreateCenteredRect("WideShellFrame", viewport, 1760f, 924f);
+            QdaoMaster1to1.AttachSafeFit(frame, 2228f, 1044f);
+            UiInteractiveFeedback.AttachPopupReveal(frame);
+            var reveal = frame.GetComponent<UiPopupRevealFeedback>();
+            Assert.That(reveal, Is.Not.Null);
+
+            // 模拟最大化到 1920×1080 后打开 2228px 宽壳：绝不能沿用未布局时的 1.0 造成左右溢出裁切
+            viewport.sizeDelta = new Vector2(1920f, 1080f);
+            reveal.PlayNow();
+            Assert.That(frame.localScale.x, Is.EqualTo(1920f / 2228f).Within(1e-4f));
+
+            // 模拟先在窄窗打开再放大到 2560×1080：必须恢复 1.0，绝不锁死在窄窗缩放值
+            viewport.sizeDelta = new Vector2(1100f, 1080f);
+            reveal.PlayNow();
+            Assert.That(frame.localScale.x, Is.EqualTo(1100f / 2228f).Within(1e-4f));
+
+            viewport.sizeDelta = new Vector2(2560f, 1080f);
+            reveal.PlayNow();
+            Assert.That(frame.localScale.x, Is.EqualTo(1f).Within(1e-4f));
+        }
+
+        [Test]
+        public void UiViewportHost_Explicit1920NativeDual_Preserves1920ReferenceResolution()
+        {
+            var go = new GameObject("NativeDual1920Host", typeof(RectTransform), typeof(Canvas), typeof(CanvasScaler));
+            _created.Add(go);
+            var scaler = go.GetComponent<CanvasScaler>();
+            var host = UiViewportHost.Attach(go, null, UiViewportLayoutKind.NativeDual, null, 1920f, 1080f, 1920f);
+            var landscape = ViewportSnapshot.Create(
+                UiOrientationMode.Landscape, UiOrientationPreference.Landscape,
+                1920, 1080, new Rect(0f, 0f, 1920f, 1080f), Rect.zero, true, false, 200);
+            host.Apply(landscape, force: true);
+            Assert.That(scaler.referenceResolution, Is.EqualTo(new Vector2(1920f, 1080f)));
+        }
+
+        [Test]
+        public void CoreLoopMaster1to1Assets_AllFourUpgradedKitsLoadWithValidLayouts()
+        {
+            var kits = new (string root, string[] sprites, string[] rectKeys)[]
+            {
+                (
+                    "UI/Ugui/CoreLoopV2/Master1to1/WuxingTower",
+                    new[] { "wuxing_tower_shell_empty", "floor_row_active", "floor_row_normal", "sigil_card_common", "sigil_card_rare", "sigil_card_immortal", "btn_primary_red", "btn_secondary_jade" },
+                    new[] { "titleMain", "closeHit", "btnPrimary", "btnSecondary" }
+                ),
+                (
+                    "UI/Ugui/CoreLoopV2/Master1to1/SeasonRotation",
+                    new[] { "season_rotation_shell_empty", "btn_enter_jade" },
+                    new[] { "titleMain", "closeHit", "btnLeft", "btnRight" }
+                ),
+                (
+                    "UI/Ugui/CoreLoopV2/Master1to1/FormalPvp",
+                    new[] { "formal_pvp_shell_empty", "scale_card_selected", "scale_card_normal", "btn_match_jade" },
+                    new[] { "titleMain", "closeHit", "rightScaleArea", "btnMatch" }
+                ),
+                (
+                    "UI/Ugui/CoreLoopV2/Master1to1/CustomDuel",
+                    new[] { "custom_duel_shell_empty", "toggle_on_jade", "toggle_off_gray", "pill_normal_paper", "pill_active_jade", "btn_invite_red" },
+                    new[] { "leftTitle", "rightTitle", "closeHit", "btnInvite" }
+                ),
+            };
+            foreach (var kit in kits)
+            {
+                foreach (string spriteKey in kit.sprites)
+                    Assert.That(QdaoMaster1to1.LoadOptionalSprite(kit.root, spriteKey), Is.Not.Null,
+                        $"Master1to1 sprite missing: {kit.root}/{spriteKey}");
+                foreach (string rectKey in kit.rectKeys)
+                    Assert.That(QdaoMaster1to1.TryGetLayoutRect(kit.root, rectKey, out var rect) && rect.width > 0f && rect.height > 0f,
+                        Is.True, $"Master1to1 layout rect missing: {kit.root}#{rectKey}");
+            }
+        }
+
         private GameObject CreateCanvasHost(string name)
         {
             var go = new GameObject(name, typeof(RectTransform), typeof(Canvas), typeof(CanvasScaler), typeof(GraphicRaycaster));

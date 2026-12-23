@@ -1,0 +1,203 @@
+{
+  "schema": "qdao-ui-1to1-layout-v1",
+  "masterWidth": 1920,
+  "masterHeight": 1080,
+  "masterApprovedFiles": [
+    "designs/wuxing-expansions-ui-20261125/screens/02-wuxing-formations-duel.png"
+  ],
+  "masterSha256": "fa3812243c5f2353fc9efc4ec9d2790eb458c0b1c210a413e6640fb5e941eff9",
+  "derivationMethod": "lossless_programmatic_connected_component_inpaint_plus_static_pixel_lock",
+  "aiModelUsed": "none (pure lossless derivation from approved master, zero AI redraw)",
+  "staticLockDiffMax": {
+    "topLeftTaiji": 0,
+    "topRightCloseButton": 0,
+    "formationBaguaWheel": 0,
+    "rightRuleIcons": 0,
+    "bottomLeftBlossoms": 0,
+    "bottomRightCloudScroll": 0
+  },
+  "rects": {
+    "leftTitle": [
+      416,
+      116,
+      496,
+      68
+    ],
+    "leftBadge": [
+      170,
+      200,
+      156,
+      46
+    ],
+    "leftCounterBox": [
+      842,
+      326,
+      232,
+      386
+    ],
+    "leftSynergyLeft": [
+      274,
+      870,
+      382,
+      48
+    ],
+    "leftSynergyRight": [
+      692,
+      870,
+      362,
+      48
+    ],
+    "rightTitle": [
+      1206,
+      96,
+      502,
+      74
+    ],
+    "rightSubPill": [
+      1394,
+      174,
+      124,
+      38
+    ],
+    "closeHit": [
+      1744,
+      102,
+      88,
+      88
+    ],
+    "targetLabel": [
+      1198,
+      232,
+      166,
+      46
+    ],
+    "targetInput": [
+      1380,
+      232,
+      344,
+      46
+    ],
+    "ruleRowLabel0": [
+      1278,
+      324,
+      346,
+      50
+    ],
+    "ruleRowToggle0": [
+      1636,
+      322,
+      130,
+      54
+    ],
+    "ruleRowLabel1": [
+      1278,
+      408,
+      346,
+      50
+    ],
+    "ruleRowToggle1": [
+      1636,
+      406,
+      130,
+      54
+    ],
+    "ruleRowLabel2": [
+      1278,
+      492,
+      346,
+      50
+    ],
+    "ruleRowToggle2": [
+      1636,
+      490,
+      130,
+      54
+    ],
+    "ruleRowLabel3": [
+      1278,
+      576,
+      346,
+      50
+    ],
+    "ruleRowToggle3": [
+      1636,
+      574,
+      130,
+      54
+    ],
+    "roundLimitLabel": [
+      1174,
+      666,
+      220,
+      42
+    ],
+    "roundPill0": [
+      1152,
+      718,
+      152,
+      64
+    ],
+    "roundPill1": [
+      1311,
+      718,
+      152,
+      64
+    ],
+    "roundPill2": [
+      1470,
+      718,
+      152,
+      64
+    ],
+    "roundPill3": [
+      1624,
+      718,
+      152,
+      64
+    ],
+    "btnInvite": [
+      1226,
+      820,
+      478,
+      106
+    ]
+  },
+  "assets": {
+    "custom_duel_shell_empty": {
+      "file": "custom_duel_shell_empty.png",
+      "width": 1920,
+      "height": 1080,
+      "sha256": "c24defc0d32af15b81011aeb16e8bd52d181c90b94fa1d3dcfe518dca74be441"
+    },
+    "toggle_on_jade": {
+      "file": "toggle_on_jade.png",
+      "width": 130,
+      "height": 54,
+      "sha256": "a26397b2a5bcf44b49c3dd5732094c6c171e7772cce26305d2d3b683e0d4b101"
+    },
+    "toggle_off_gray": {
+      "file": "toggle_off_gray.png",
+      "width": 130,
+      "height": 54,
+      "sha256": "af6d810a3a499528e1b45c4b5cbd82102755ad161df93473cbce3b7732625617"
+    },
+    "pill_normal_paper": {
+      "file": "pill_normal_paper.png",
+      "width": 152,
+      "height": 64,
+      "sha256": "feb7d1153de51380f865a57049ff7fb4a38f95b4c98b02f40e838ac27b7734d9"
+    },
+    "pill_active_jade": {
+      "file": "pill_active_jade.png",
+      "width": 152,
+      "height": 64,
+      "sha256": "0dc272a38ccf7516d25123bf1fbdc7f1d83f6a8748057ea1021ee0805252bb5d"
+    },
+    "btn_invite_red": {
+      "file": "btn_invite_red.png",
+      "width": 478,
+      "height": 106,
+      "sha256": "791ee967dd8109d2d30ed0d319c540762852969339a00e3d6ddd3a3c7f9e59ca"
+    }
+  }
+}

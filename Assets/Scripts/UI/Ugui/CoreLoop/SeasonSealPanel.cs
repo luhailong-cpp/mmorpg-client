@@ -846,9 +846,11 @@ namespace MmorpgClient.UI.Ugui.CoreLoop
         {
             if (!(transform is RectTransform rt)) return;
             var fit = GetComponent<QdaoMaster1to1Fit>();
+            var reveal = GetComponent<Tweening.UiPopupRevealFeedback>();
             if (masterMode)
             {
                 if (fit != null) fit.enabled = false;
+                if (reveal != null) reveal.enabled = false;
                 rt.anchorMin = Vector2.zero;
                 rt.anchorMax = Vector2.one;
                 rt.pivot = new Vector2(0.5f, 0.5f);
@@ -863,6 +865,7 @@ namespace MmorpgClient.UI.Ugui.CoreLoop
                 rt.sizeDelta = new Vector2(2560f, 1080f);
                 var safeFit = QdaoMaster1to1.AttachSafeFit(rt, 2560f, 1080f);
                 if (safeFit != null) safeFit.enabled = true;
+                if (reveal != null) reveal.enabled = true;
             }
         }
 

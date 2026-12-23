@@ -97,6 +97,20 @@ DEFAULT_RIG_LAYOUT = {
 BIPED_KNEE_NORM_Y = 0.48
 BIPED_KNEE_BLEND_HALF = 0.12
 
+# 3 骨柔性行波蒙皮映射（与 Unity Qdao2DSkeletalRigBuilder ConfigureThreeBoneSoftWaveSkinning 1:1 对齐）
+SOFT_WAVE_BONE_PAIRS: dict[str, tuple[str, str]] = {
+    "hair_back": ("Bone_HairBackMid", "Bone_HairBackTip"),
+    "hair_ribbon": ("Bone_HairRibbonMid", "Bone_HairRibbonTip"),
+    "hair_tassel": ("Bone_HairRibbonMid", "Bone_HairRibbonTip"),
+    "skirt_front": ("Bone_SkirtFrontMid", "Bone_SkirtFrontTip"),
+    "skirt_back": ("Bone_SkirtBackMid", "Bone_SkirtBackTip"),
+    "skirt_left": ("Bone_SkirtLeftMid", "Bone_SkirtLeftTip"),
+    "skirt_right": ("Bone_SkirtRightMid", "Bone_SkirtRightTip"),
+    "skirt_center": ("Bone_SkirtCenterMid", "Bone_SkirtCenterTip"),
+    "waist_ribbon": ("Bone_WaistRibbonMid", "Bone_WaistRibbonTip"),
+    "cape_back": ("Bone_CapeBackMid", "Bone_CapeBackTip"),
+}
+
 # 8 相位真跑步 30fps 模板（0.533s = 16 帧 @ 30fps）：
 # 蹬地腾空高点 → 落地缓冲压低 → 支撑蹬伸 + 对侧高抬屈膝 → 蹬离起跳，
 # 配对称骨盆扭胯、双骨屈膝，以及与双腿严格 180° 反相的双臂大摆幅 + 肩部扭转 + 武器顺势稳态控角
@@ -973,6 +987,102 @@ def deform_leg_two_bone(
     return Image.fromarray(canvas[cy0:cy1, cx0:cx1], mode="RGBA"), (pad + hip_px[0] - cx0, pad + hip_px[1] - cy0)
 
 
+def deform_soft_chain_three_bone(
+    image: Image.Image,
+    pivot_norm: tuple[float, float],
+    mid_deg: float,
+    tip_deg: float,
+) -> tuple[Image.Image, tuple[float, float]]:
+    """7×13 网格 3 骨链式行波蒙皮（SkinBone_WaveBase -> Mid -> Tip），与 Unity SpriteSkin 1:1 对齐。"""
+    w, h = image.size
+    px_n, py_n = float(pivot_norm[0]), float(pivot_norm[1])
+    p0 = (px_n * w, (1.0 - py_n) * h)
+    if (abs(mid_deg) < 0.05 and abs(tip_deg) < 0.05) or w < 4 or h < 4:
+        return image, p0
+    rgba = np.array(image.convert("RGBA"), dtype=np.uint8)
+    pad = max(w, h)
+    out_w, out_h = w + pad * 2, h + pad * 2
+
+    # PIL Y 向下空间下，终点 ((1 - px)*w, 0.90*h) 等价于 Unity Y 向上 ((1 - px)*w, 0.10*h)
+    dx = (1.0 - px_n) * w - p0[0]
+    dy = 0.90 * h - p0[1]
+    if dx * dx + dy * dy < 16.0:
+        dx, dy = 0.0, 0.80 * h
+    len_sq = max(16.0, dx * dx + dy * dy)
+
+    b1_x, b1_y = p0[0] + 0.45 * dx, p0[1] + 0.45 * dy
+    b2_x, b2_y = p0[0] + 0.78 * dx, p0[1] + 0.78 * dy
+
+    rad1 = math.radians(-mid_deg)
+    cos1, sin1 = math.cos(rad1), math.sin(rad1)
+    # 骨 2 中心先绕骨 1 旋转
+    v12x, v12y = b2_x - b1_x, b2_y - b1_y
+    b2w_x = b1_x + v12x * cos1 - v12y * sin1
+    b2w_y = b1_y + v12x * sin1 + v12y * cos1
+
+    rad2 = math.radians(-(mid_deg + tip_deg))
+    cos2, sin2 = math.cos(rad2), math.sin(rad2)
+
+    cols, rows = 7, 13
+    src_pts, dst_pts = [], []
+    for r in range(rows):
+        y_px = (r / (rows - 1)) * h
+        for c in range(cols):
+            x_px = (c / (cols - 1)) * w
+            s = ((x_px - p0[0]) * dx + (y_px - p0[1]) * dy) / len_sq
+            if s <= 0.12:
+                w0, w1, w2 = 1.0, 0.0, 0.0
+            elif s < 0.45:
+                u = (s - 0.12) / (0.45 - 0.12)
+                t = u * u * (3.0 - 2.0 * u)
+                w0, w1, w2 = 1.0 - t, t, 0.0
+            elif s < 0.82:
+                u = (s - 0.45) / (0.82 - 0.45)
+                t = u * u * (3.0 - 2.0 * u)
+                w0, w1, w2 = 0.0, 1.0 - t, t
+            else:
+                w0, w1, w2 = 0.0, 0.0, 1.0
+
+            p1x = b1_x + (x_px - b1_x) * cos1 - (y_px - b1_y) * sin1
+            p1y = b1_y + (x_px - b1_x) * sin1 + (y_px - b1_y) * cos1
+            p2x = b2w_x + (x_px - b2_x) * cos2 - (y_px - b2_y) * sin2
+            p2y = b2w_y + (x_px - b2_x) * sin2 + (y_px - b2_y) * cos2
+
+            src_pts.append((x_px, y_px))
+            dst_pts.append((
+                w0 * x_px + w1 * p1x + w2 * p2x + pad,
+                w0 * y_px + w1 * p1y + w2 * p2y + pad,
+            ))
+
+    canvas = np.zeros((out_h, out_w, 4), dtype=np.uint8)
+    for r in range(rows - 1):
+        for c in range(cols - 1):
+            i00, i10, i01, i11 = r * cols + c, r * cols + c + 1, (r + 1) * cols + c, (r + 1) * cols + c + 1
+            for tri in ((i00, i10, i11), (i00, i11, i01)):
+                s_tri = np.float32([src_pts[tri[0]], src_pts[tri[1]], src_pts[tri[2]]])
+                d_tri = np.float32([dst_pts[tri[0]], dst_pts[tri[1]], dst_pts[tri[2]]])
+                x0 = max(0, int(math.floor(d_tri[:, 0].min())))
+                y0 = max(0, int(math.floor(d_tri[:, 1].min())))
+                x1 = min(out_w, int(math.ceil(d_tri[:, 0].max())) + 1)
+                y1 = min(out_h, int(math.ceil(d_tri[:, 1].max())) + 1)
+                if x1 <= x0 or y1 <= y0:
+                    continue
+                d_local = d_tri - np.float32([x0, y0])
+                M = cv2.getAffineTransform(s_tri, d_local)
+                warped = cv2.warpAffine(rgba, M, (x1 - x0, y1 - y0), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT, borderValue=(0, 0, 0, 0))
+                mask = np.zeros((y1 - y0, x1 - x0), dtype=np.uint8)
+                cv2.fillConvexPoly(mask, np.int32(np.round(d_local)), 255)
+                roi = canvas[y0:y1, x0:x1]
+                sel = (mask > 0) & (warped[:, :, 3] > roi[:, :, 3])
+                roi[sel] = warped[sel]
+    ys, xs = np.where(canvas[:, :, 3] > 4)
+    if xs.size == 0:
+        return image, p0
+    cx0, cy0 = max(0, int(xs.min()) - 2), max(0, int(ys.min()) - 2)
+    cx1, cy1 = min(out_w, int(xs.max()) + 3), min(out_h, int(ys.max()) + 3)
+    return Image.fromarray(canvas[cy0:cy1, cx0:cx1], mode="RGBA"), (pad + p0[0] - cx0, pad + p0[1] - cy0)
+
+
 def render_rig_frame(
     layout: dict,
     part_images: dict[str, Image.Image],
@@ -982,6 +1092,8 @@ def render_rig_frame(
     draw_skeleton_overlay: bool = False,
     bg_color: tuple[int, int, int, int] = (0, 0, 0, 0),
     bone_pos_offsets: dict[str, tuple[float, float]] | None = None,
+    bone_scales: dict[str, tuple[float, float]] | None = None,
+    sprite_swaps: dict[str, str] | None = None,
 ) -> tuple[Image.Image, list[tuple[str, Image.Image, int, int]]]:
     """按严格骨骼层级与排序绘制 1 帧，同时返回每层在画布中的放置坐标（供导出多层 PSB）。"""
     size = int(layout["canvasSize"])
@@ -989,13 +1101,17 @@ def render_rig_frame(
     world_bones = evaluate_bone_world_transforms(layout, pelvis_offset, rot_deltas, bone_pos_offsets)
     psb_layers: list[tuple[str, Image.Image, int, int]] = []
     rot_deltas = rot_deltas or {}
+    bone_scales = bone_scales or {}
+    sprite_swaps = sprite_swaps or {}
 
     sorted_parts = sorted(layout["parts"], key=lambda p: p["order"])
     swaps = layout.get("expressionSwaps", {})
     for p in sorted_parts:
         pid = p["id"]
         sprite_key = pid
-        if pid in swaps:
+        if pid in sprite_swaps and sprite_swaps[pid] in part_images:
+            sprite_key = sprite_swaps[pid]
+        elif pid in swaps:
             entries = swaps[pid].get("entries", {})
             candidate = entries.get(expression)
             if candidate and candidate in part_images:
@@ -1005,17 +1121,28 @@ def render_rig_frame(
             continue
         bx, by, bang = world_bones[p["bone"]]
         angle_ccw = bang + float(p["restAngle"])
-        # 按部件目标高度等比缩放（仅用于单帧组装；真实导出 PNG 已提前归一化）
-        target_h = float(p["targetHeight"])
+        # 按部件目标高度等比缩放；spriteSwaps 变体图已按 Unity PPU 实像素落盘，保持 1:1 比例与 Unity 一致
+        is_sprite_swap = (pid in sprite_swaps and sprite_key == sprite_swaps[pid] and sprite_key != pid)
+        target_h = float(src.height) if is_sprite_swap else float(p["targetHeight"])
         scale = target_h / max(1.0, float(src.height))
-        sw = max(1, int(round(src.width * scale)))
-        sh = max(1, int(round(src.height * scale)))
+        bsx, bsy = bone_scales.get(p["bone"], (1.0, 1.0))
+        sw = max(1, int(round(src.width * scale * bsx)))
+        sh = max(1, int(round(src.height * scale * bsy)))
         scaled = src.resize((sw, sh), Image.Resampling.LANCZOS)
 
         px_norm, py_norm_bottom = float(p["pivot"][0]), float(p["pivot"][1])
         knee_key = "Bone_LegFrontKnee" if pid == "leg_front" else ("Bone_LegBackKnee" if pid == "leg_back" else None)
+        soft_pair = SOFT_WAVE_BONE_PAIRS.get(pid)
         if knee_key and abs(float(rot_deltas.get(knee_key, 0.0))) >= 0.1:
             scaled, (piv_x, piv_y) = deform_leg_two_bone(scaled, (px_norm, py_norm_bottom), float(rot_deltas[knee_key]))
+            sw, sh = scaled.size
+        elif soft_pair and (abs(float(rot_deltas.get(soft_pair[0], 0.0))) >= 0.05 or abs(float(rot_deltas.get(soft_pair[1], 0.0))) >= 0.05):
+            scaled, (piv_x, piv_y) = deform_soft_chain_three_bone(
+                scaled,
+                (px_norm, py_norm_bottom),
+                float(rot_deltas.get(soft_pair[0], 0.0)),
+                float(rot_deltas.get(soft_pair[1], 0.0)),
+            )
             sw, sh = scaled.size
         else:
             # pivot 在 scaled 图像中的像素坐标（左上为原点）
@@ -1072,7 +1199,7 @@ def render_30fps_clip_gif(
     loop = bool(clip_spec["loop"])
     kfs = clip_spec["keyframes"]
     times = [float(k["t"]) for k in kfs]
-    bone_names = list(kfs[0]["rot"].keys())
+    bone_names = list(dict.fromkeys(bn for k in kfs for bn in (k.get("rot") or {}).keys()))
 
     frame_count = max(2, int(round(duration * fps)))
     sample_times = [duration * (i / frame_count) for i in range(frame_count)] if loop else [
@@ -1096,6 +1223,7 @@ def render_30fps_clip_gif(
         p["offset"] = [p["offset"][0] * scale_ratio, p["offset"][1] * scale_ratio]
 
     pos_bone_names = sorted({bn for k in kfs for bn in (k.get("bonePos") or {}).keys()})
+    scale_bone_names = sorted({bn for k in kfs for bn in (k.get("boneScale") or {}).keys()})
     for idx, t in enumerate(sample_times):
         px = catmull_rom_eval(times, [float(k["pelvisPos"][0]) for k in kfs], t, loop) * scale_ratio
         py = catmull_rom_eval(times, [float(k["pelvisPos"][1]) for k in kfs], t, loop) * scale_ratio
@@ -1106,11 +1234,34 @@ def render_30fps_clip_gif(
             )
             for bn in pos_bone_names
         }
-        rots = {bn: catmull_rom_eval(times, [float(k["rot"][bn]) for k in kfs], t, loop) for bn in bone_names}
+        bscales = {
+            bn: (
+                max(0.25, catmull_rom_eval(times, [float((k.get("boneScale") or {}).get(bn, [1.0, 1.0])[0]) for k in kfs], t, loop)),
+                max(0.25, catmull_rom_eval(times, [float((k.get("boneScale") or {}).get(bn, [1.0, 1.0])[1]) for k in kfs], t, loop)),
+            )
+            for bn in scale_bone_names
+        }
+        rots = {bn: catmull_rom_eval(times, [float((k.get("rot") or {}).get(bn, 0.0)) for k in kfs], t, loop) for bn in bone_names}
+        # Evaluate step-wise SpriteSwap slot assignments at time t
+        active_swaps: dict[str, str] = {}
+        for k in kfs:
+            if float(k["t"]) <= t + 1e-5 and k.get("spriteSwaps"):
+                for pid, sp_id in k["spriteSwaps"].items():
+                    active_swaps[pid] = sp_id
         expr = clip_spec.get("expression", "Normal")
         if clip_name == "hit" and (idx == 0 or idx == len(sample_times) - 1):
             expr = "Normal"
-        frame_img, _ = render_rig_frame(small_layout, part_images, (px, py), rots, expression=expr, bg_color=bg, bone_pos_offsets=bpos)
+        frame_img, _ = render_rig_frame(
+            small_layout,
+            part_images,
+            (px, py),
+            rots,
+            expression=expr,
+            bg_color=bg,
+            bone_pos_offsets=bpos,
+            bone_scales=bscales,
+            sprite_swaps=active_swaps,
+        )
         rgba_frames.append(frame_img)
         gif_frames.append(frame_img.convert("P", palette=Image.Palette.ADAPTIVE))
 

@@ -177,6 +177,7 @@ namespace MmorpgClient.Game.Tournament
         private readonly List<ulong> _lineupDraft = new List<ulong>();
         private TournamentOverviewSnapshot _observedOverview;
         private float _overviewObservedRealtime;
+        private TournamentOverviewSnapshot _topStandingsPulledFor;
 
         public IReadOnlyList<ulong> LineupDraft => _lineupDraft;
 
@@ -191,6 +192,7 @@ namespace MmorpgClient.Game.Tournament
             ShowNotOpenState = false;
             _observedOverview = null;
             _overviewObservedRealtime = 0f;
+            _topStandingsPulledFor = null;
         }
 
         /// <summary>收到新 Overview 引用时记录对应单调秒表时刻，用于后续无漂移倒计时。</summary>
@@ -203,6 +205,31 @@ namespace MmorpgClient.Game.Tournament
             {
                 ShowNotOpenState = !overview.IsEnabled;
             }
+        }
+
+        /// <summary>海选总览卡「前 5 强」用的榜单：只认本季第 1 页。手上是往届或别的页时返回 null，不拿它顶数。</summary>
+        public static TournamentStandingsSnapshot TopStandings(
+            TournamentOverviewSnapshot overview, TournamentStandingsSnapshot standings) =>
+            standings != null && standings.Page == 1u && standings.IsOfSeason(overview?.Season?.SeasonId ?? 0u) ? standings : null;
+
+        public static bool NeedsTopStandings(TournamentOverviewSnapshot overview, TournamentStandingsSnapshot standings) =>
+            overview?.Season?.Stage == TournamentStage.Qualifier && TopStandings(overview, standings) == null;
+
+        /// <summary>总览变化时要不要自动补拉「前 5 强」。同一份总览只补一次：被限流、熔断或失败时客户端会当场再通知一次变化，
+        /// 不记住就会在原地反复拉，直到栈溢出。</summary>
+        public bool TryBeginTopStandingsPull(TournamentOverviewSnapshot overview, TournamentStandingsSnapshot standings)
+        {
+            if (!NeedsTopStandings(overview, standings) || ReferenceEquals(overview, _topStandingsPulledFor)) return false;
+            _topStandingsPulledFor = overview;
+            return true;
+        }
+
+        /// <summary>列表页用的榜单：不是所选赛季的（换赛季的请求没回来或失败了）返回 null，否则往届的队伍会顶着本季的标题，还亮着助威按钮。</summary>
+        public TournamentStandingsSnapshot SelectedStandings(
+            TournamentOverviewSnapshot overview, TournamentStandingsSnapshot standings)
+        {
+            uint seasonId = SelectedStandingsSeasonId != 0u ? SelectedStandingsSeasonId : overview?.Season?.SeasonId ?? 0u;
+            return standings != null && standings.IsOfSeason(seasonId) ? standings : null;
         }
 
         /// <summary>按 UNITY-HANDOFF §11 校准计算当前阶段剩余毫秒数。</summary>
@@ -603,37 +630,56 @@ namespace MmorpgClient.Game.Tournament
             return match.SquadAId == mySquad.SquadId || match.SquadBId == mySquad.SquadId;
         }
 
-        /// <summary>V3 模块 E：仅未开战且对阵双方已确定的淘汰赛对局允许提交/修改免费竞猜。</summary>
-        public static bool CanPredictMatch(TournamentMatchView match)
+        /// <summary>V3 模块 E：仅未开战且对阵双方已确定的淘汰赛对局允许提交/修改免费竞猜。首局开打即锁整个系列赛：
+        /// BO3 下一局就绪时也是 Ready，那时前面几局的结果已知（与服务端 PredictTournamentMatch 同一口径）。
+        /// 赛事总开关或竞猜开关关着时服务端一律拒，两个开关都看 season（与对局来自同一次积分榜应答）。</summary>
+        public static bool CanPredictMatch(TournamentSeasonView season, TournamentMatchView match)
         {
+            if (season == null || !season.Enabled || !season.PredictionEnabled) return false;
             if (match == null || match.Phase != TournamentMatchPhase.Knockout) return false;
             if (match.SquadAId == 0UL || match.SquadBId == 0UL) return false;
+            if (match.WinsA > 0u || match.WinsB > 0u) return false;
             return match.State == TournamentMatchState.WaitingOpponent || match.State == TournamentMatchState.Ready;
         }
 
-        /// <summary>V3 模块 D：仅报名期或海选期、满首发人数且由队长发起零积分热身约战。</summary>
+        /// <summary>现在能不能去助威：本季还没投，且服务端说这一季还收助威。收不收只认赛季视图的 CheerWindowOpen，
+        /// 由服务端与 CheerTournamentSquad 的拦截用同一个判定给出，客户端不自己推规则（自己推的那份漏了总览卡，封盘后仍显示「去选队助威」）。
+        /// 总览卡传总览里的赛季，列表页传积分榜应答里的赛季（与页上的对阵树来自同一次应答）。</summary>
+        public static bool CanCheer(TournamentSeasonView season, bool hasCheered)
+        {
+            return season != null && season.CheerWindowOpen && !hasCheered;
+        }
+
+        /// <summary>列表页这一行能不能助威：现在收助威，而且这支队还在比。淘汰赛开打前榜上也列着没进对阵树的队，
+        /// 它们已经出局，助威一定被拒（CheerTournamentSquad 只收已报名的队）。</summary>
+        public static bool CanCheerSquad(TournamentSeasonView season, bool hasCheered, TournamentSquadState squadState)
+        {
+            return CanCheer(season, hasCheered) && squadState == TournamentSquadState.Registered;
+        }
+
+        /// <summary>V3 模块 D：仅热身开关开着、报名期或海选期、满首发人数且由队长发起零积分热身约战。</summary>
         public static bool CanStartWarmup(TournamentOverviewSnapshot overview, ulong playerId)
         {
             if (overview == null || !overview.HasSeason || !overview.IsEnabled || !overview.HasSquad) return false;
-            if (!overview.IsCaptain(playerId)) return false;
+            if (!overview.Season.WarmupSparEnabled || !overview.IsCaptain(playerId)) return false;
             var stage = overview.Season.Stage;
             if (stage != TournamentStage.Registration && stage != TournamentStage.Qualifier) return false;
             uint need = overview.Season.BattleTeamSize == 0u ? 3u : overview.Season.BattleTeamSize;
             return overview.MySquad.MemberCount >= need;
         }
 
-        /// <summary>V4 模块 H：仅 BO3 淘汰赛首局开战前（0:0 且 WAITING/READY），且当前玩家为参战两队队长之一时允许禁选灵脉。</summary>
+        /// <summary>V4 模块 H：仅 BO3 淘汰赛首局双方就绪前（0:0 且 WAITING；双方一就绪就按当时的灵脉开局，服务端不再收禁选），
+        /// 且禁选开关开着、当前玩家为参战两队队长之一时允许禁选灵脉。</summary>
         public static bool CanBanLeyline(TournamentMatchView match, TournamentOverviewSnapshot overview, ulong playerId)
         {
             if (match == null || overview == null || !overview.HasSeason || !overview.IsEnabled || !overview.HasSquad)
                 return false;
-            if (overview.Season.Stage != TournamentStage.Knockout) return false;
+            if (overview.Season.Stage != TournamentStage.Knockout || !overview.Season.LeylineBanEnabled) return false;
             if (!overview.IsCaptain(playerId)) return false;
             if (match.Phase != TournamentMatchPhase.Knockout || match.BestOf < 3u) return false;
             if (match.WinsA > 0u || match.WinsB > 0u) return false;
             if (match.SquadAId == 0UL || match.SquadBId == 0UL) return false;
-            if (match.State != TournamentMatchState.WaitingOpponent && match.State != TournamentMatchState.Ready)
-                return false;
+            if (match.State != TournamentMatchState.WaitingOpponent) return false;
             ulong mySq = overview.MySquad.SquadId;
             return mySq == match.SquadAId || mySq == match.SquadBId;
         }

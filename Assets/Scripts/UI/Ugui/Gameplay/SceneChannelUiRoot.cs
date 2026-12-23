@@ -84,6 +84,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             if (Instance != null && Instance != this) { Destroy(gameObject); return; }
             Instance = this;
             CityPanelRegistry.Register(this, HidePanel);
+            UiText.LanguageChanged += HandleLanguageChanged;
             var canvasObject = new GameObject("SceneChannelCanvas", typeof(RectTransform), typeof(Canvas),
                 typeof(CanvasScaler), typeof(GraphicRaycaster));
             canvasObject.transform.SetParent(transform, false);
@@ -334,6 +335,9 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             _wasSwitchPending = pending;
         }
 
+        /// <summary>角标与面板里的线路名是拼出来的，切语种时整份重画。</summary>
+        private void HandleLanguageChanged(string _) => Render();
+
         private void RefreshEntry()
         {
             if (_entry == null) return;
@@ -373,6 +377,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
         private void OnDestroy()
         {
             CityPanelRegistry.Unregister(this);
+            UiText.LanguageChanged -= HandleLanguageChanged;
             Unbind();
             if (Instance == this) Instance = null;
         }

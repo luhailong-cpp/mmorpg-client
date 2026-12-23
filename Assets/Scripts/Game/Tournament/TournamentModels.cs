@@ -367,8 +367,9 @@ namespace MmorpgClient.Game.Tournament
         }
 
         /// <summary>
-        /// 本队此刻可能被拉进一局：还没出局，赛季在海选或淘汰赛。成局要求全员的地域探测没过期，界面层据此在后台续探测，
-        /// 报名期与结算后不探测（一季 42 天报名期里探测只是白耗服务端）。
+        /// 本队此刻可能被拉进一局：还没出局，赛季在海选或淘汰赛；或在报名期、人数够出战（可约热身）。
+        /// 开局要求阵容全员的地域探测没过期（热身挂单时就查），界面层据此在后台续探测；
+        /// 报名期人数不够的队与结算后不探测（一季 42 天报名期里白耗服务端）。
         /// 被动队员可能整局不开窗，快照停在报名期，所以报名期的快照按估算的服务端时刻判断海选是否已开始；
         /// 草稿队也算：海选开始时人数够的草稿队自动转为已报名。
         /// </summary>
@@ -377,10 +378,19 @@ namespace MmorpgClient.Game.Tournament
             if (!HasSquad || !HasSeason) return false;
             if (MySquad.State != TournamentSquadState.Draft && MySquad.State != TournamentSquadState.Registered) return false;
             if (Season.Stage == TournamentStage.Qualifier || Season.Stage == TournamentStage.Knockout) return true;
-            return Season.Stage == TournamentStage.Registration
-                && Season.QualifierStartMs != 0UL
-                && EstimateServerNowMs(nowLocalSeconds) >= Season.QualifierStartMs;
+            if (Season.Stage != TournamentStage.Registration) return false;
+            return !SquadShortOfMembers
+                || (Season.QualifierStartMs != 0UL && EstimateServerNowMs(nowLocalSeconds) >= Season.QualifierStartMs);
         }
+
+        /// <summary>
+        /// 报名期本队人数还不够出战。队长把人拉满时，不在操作的队员收不到通知（总览只靠拉取），
+        /// 界面层据此隔一阵重拉总览，拉满以后才开始续探测（见 SquadMayStartMatch）。
+        /// </summary>
+        public bool SquadShortOfMembers =>
+            HasSquad && HasSeason && Season.Stage == TournamentStage.Registration
+            && (MySquad.State == TournamentSquadState.Draft || MySquad.State == TournamentSquadState.Registered)
+            && MySquad.MemberCount < (Season.BattleTeamSize == 0u ? 3u : Season.BattleTeamSize);
 
         /// <summary>当前阶段剩余毫秒数（以服务端下发的四阶段边界为准）。</summary>
         public ulong CurrentStageRemainingMs(float nowLocalSeconds)
@@ -653,6 +663,9 @@ namespace MmorpgClient.Game.Tournament
             var seen = new HashSet<ulong>();
             if (previous != null && previous.BattleId == battleId)
             {
+                // 人气只增不减：服务端每个副本各缓存约 1 秒，下一次轮询落到另一个副本时答回来的可能略旧
+                countA = Math.Max(countA, previous.CountA);
+                countB = Math.Max(countB, previous.CountB);
                 for (int i = 0; i < previous.RecentCheers.Count; i++)
                 {
                     var item = previous.RecentCheers[i];
@@ -730,6 +743,9 @@ namespace MmorpgClient.Game.Tournament
                 pageSize == 0 ? 20u : pageSize);
         }
 
+        /// <summary>是不是这一季的榜单。换赛季的请求没回来或失败时，手上还是上一份，画之前要认清是哪一季的。</summary>
+        public bool IsOfSeason(uint seasonId) => (Season?.SeasonId ?? 0u) == seasonId;
+
         /// <summary>按淘汰赛轮次（1起）分列，方便 UI 动态渲染 2 / 4 / 8 / 16 强列数。</summary>
         public IReadOnlyList<IReadOnlyList<TournamentMatchView>> GroupKnockoutByRound()
         {
@@ -804,7 +820,7 @@ namespace MmorpgClient.Game.Tournament
                 PageSize);
         }
 
-        /// <summary>V4 模块 H：服务端确认 BO3 灵脉禁选后同步更新对阵树中的对应对局快照。</summary>
+        /// <summary>V4 模块 H：服务端确认 BO3 灵脉禁选后同步更新对阵树中的对应对局快照（禁选应答不带竞猜，沿用这一场现有的）。</summary>
         public TournamentStandingsSnapshot WithUpdatedMatch(TournamentMatchView updated)
         {
             if (updated == null || updated.MatchId == 0UL || KnockoutBracket.Count == 0) return this;
@@ -812,7 +828,16 @@ namespace MmorpgClient.Game.Tournament
             for (int i = 0; i < KnockoutBracket.Count; i++)
             {
                 var cur = KnockoutBracket[i];
-                nextBracket.Add(cur != null && cur.MatchId == updated.MatchId ? updated.Clone() : cur.Clone());
+                if (cur.MatchId != updated.MatchId)
+                {
+                    nextBracket.Add(cur.Clone());
+                    continue;
+                }
+                var next = updated.Clone();
+                next.MyPredictedSquadId = cur.MyPredictedSquadId;
+                next.PredictCountA = cur.PredictCountA;
+                next.PredictCountB = cur.PredictCountB;
+                nextBracket.Add(next);
             }
             return new TournamentStandingsSnapshot(
                 Season?.Clone(),

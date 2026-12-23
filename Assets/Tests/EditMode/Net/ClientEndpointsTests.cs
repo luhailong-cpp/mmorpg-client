@@ -72,6 +72,26 @@ namespace MmorpgClient.Tests.EditMode.Net
             Assert.That(PrivacyConsent.IsCurrent(PrivacyConsent.CurrentVersion), Is.True);
         }
 
+        [Test]
+        public void InstallIdIsGeneratedOnceAndKept()
+        {
+            // 平台给不出设备标识时顶替它;每次都变的话,服务端会把同一台机器当成一直在换设备。
+            const string key = "mmorpg.installid";
+            string saved = UnityEngine.PlayerPrefs.GetString(key, "");
+            UnityEngine.PlayerPrefs.DeleteKey(key);
+            try
+            {
+                string first = ClientSettings.InstallId;
+                Assert.That(first, Has.Length.EqualTo(32));
+                Assert.That(ClientSettings.InstallId, Is.EqualTo(first));
+            }
+            finally
+            {
+                if (saved.Length == 0) UnityEngine.PlayerPrefs.DeleteKey(key);
+                else UnityEngine.PlayerPrefs.SetString(key, saved);
+            }
+        }
+
         private static ClientEndpoints.Values Values(string gateway, string passport) =>
             new ClientEndpoints.Values
             {

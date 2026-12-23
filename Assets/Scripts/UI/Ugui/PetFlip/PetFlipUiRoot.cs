@@ -1,5 +1,6 @@
 using MmorpgClient.Game;
 using MmorpgClient.Game.PetFlip;
+using MmorpgClient.Localization;
 using MmorpgClient.UI.Ugui.Battle;
 using MmorpgClient.UI.Ugui.Gameplay;
 using MmorpgClient.UI.Ugui.Role;
@@ -62,7 +63,7 @@ namespace MmorpgClient.UI.Ugui.PetFlip
         private static void AutoSpawn()
         {
             if (Instance != null) return;
-            if (FindAnyObjectByType<TianyongSandboxBootstrap>() != null) return;
+            if (AppBootstrap.IsOfflinePreviewOrShowcaseScene()) return;
             var go = new GameObject("[PetFlipUi]");
             DontDestroyOnLoad(go);
             go.AddComponent<PetFlipUiRoot>();
@@ -79,12 +80,22 @@ namespace MmorpgClient.UI.Ugui.PetFlip
 
             Instance = this;
             CityPanelRegistry.Register(this, HidePanel);
+            UiText.LanguageChanged += HandleLanguageChanged;
             BuildUi();
+        }
+
+        /// <summary>牌面宠物名在资源包里按加载时的语种取好，切语种后重新解析资源包再重画；测试或预览注入的资源包不动。</summary>
+        private void HandleLanguageChanged(string _)
+        {
+            if (_assetState != PetFlipAssetLoadState.Ready || _usingInjectedClient) return;
+            EnsureAssetsLoaded(forceReload: true);
+            RenderCurrent();
         }
 
         private void OnDestroy()
         {
             CityPanelRegistry.Unregister(this);
+            UiText.LanguageChanged -= HandleLanguageChanged;
             _view?.CancelAnimations();
             DetachClientView(pausePanel: true);
             if (Instance == this) Instance = null;

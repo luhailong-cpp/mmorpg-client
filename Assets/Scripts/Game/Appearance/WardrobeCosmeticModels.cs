@@ -110,6 +110,8 @@ namespace MmorpgClient.Game.Appearance
         public uint SlotKind { get; }
         public string AssetKey { get; }
         public string SecondaryAssetKey { get; }
+        /// <summary>送给好友的价（真实灵石，服务端下发）；0 = 现在不能送。</summary>
+        public ulong GiftPriceDiamond { get; }
 
         public bool IsBaseDefault => ConfigId == 0u;
         public bool IsOwned => State == WardrobeCosmeticRowState.BaseDefault
@@ -141,7 +143,8 @@ namespace MmorpgClient.Game.Appearance
             uint spiritShopGoodsId = 0u,
             uint slotKind = 0u,
             string assetKey = "",
-            string secondaryAssetKey = "")
+            string secondaryAssetKey = "",
+            ulong giftPriceDiamond = 0ul)
         {
             Category = category;
             ConfigId = configId;
@@ -167,6 +170,7 @@ namespace MmorpgClient.Game.Appearance
             SlotKind = slotKind;
             AssetKey = assetKey ?? string.Empty;
             SecondaryAssetKey = secondaryAssetKey ?? string.Empty;
+            GiftPriceDiamond = giftPriceDiamond;
         }
     }
 
@@ -336,7 +340,8 @@ namespace MmorpgClient.Game.Appearance
                     cardItemId: entry.CardItemId,
                     cardItemCount: entry.CardItemCount,
                     ownedCardCount: entry.OwnedCardCount,
-                    spiritShopGoodsId: entry.SpiritShopGoodsId));
+                    spiritShopGoodsId: entry.SpiritShopGoodsId,
+                    giftPriceDiamond: entry.GiftPriceDiamond));
             }
             return rows;
         }
@@ -423,7 +428,8 @@ namespace MmorpgClient.Game.Appearance
                     cardItemId: entry.CardItemId,
                     cardItemCount: entry.CardItemCount,
                     ownedCardCount: entry.OwnedCardCount,
-                    spiritShopGoodsId: entry.SpiritShopGoodsId));
+                    spiritShopGoodsId: entry.SpiritShopGoodsId,
+                    giftPriceDiamond: entry.GiftPriceDiamond));
             }
             return rows;
         }
@@ -648,7 +654,8 @@ namespace MmorpgClient.Game.Appearance
                     spiritShopGoodsId: entry.SpiritShopGoodsId,
                     slotKind: entry.SlotKind,
                     assetKey: entry.AssetKey,
-                    secondaryAssetKey: entry.SecondaryAssetKey));
+                    secondaryAssetKey: entry.SecondaryAssetKey,
+                    giftPriceDiamond: entry.GiftPriceDiamond));
             }
             return rows;
         }

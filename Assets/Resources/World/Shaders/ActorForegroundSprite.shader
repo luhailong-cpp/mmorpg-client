@@ -1,6 +1,6 @@
-// 角色/宠物/NPC 单 Pass 前景分层着色器（URP HLSL、单变体、SRP Batcher / WebGL2 / IL2CPP 兼容）：
-// 用于暂无前景深度遮挡网格的当前交付地图，让角色、NPC 与宠物在不产生发光轮廓与光污染的前提下，
-// 保持略高于背景地面层的对比度与色彩鲜明度，并为单图立绘角色提供克制的内缘墨线轮廓分离。
+// 角色/宠物/NPC 单 Pass 前景分层着色器（URP HLSL、单变体、WebGL2 / IL2CPP 兼容）：
+// 1. 通过 ddx/ddy 像素足迹 4 档预乘二项式帐篷滤波，解决无 Mipmap 高清角色在远景/小窗缩放下的欠采样颗粒锯齿；
+// 2. 保持略高于背景地面层的对比度与色彩鲜明度，并为单图立绘角色提供克制的内缘墨线轮廓分离。
 Shader "World/ActorForegroundSprite"
 {
     Properties
@@ -30,7 +30,7 @@ Shader "World/ActorForegroundSprite"
         Cull Off
         ZWrite Off
         ZTest LEqual
-        Blend SrcAlpha OneMinusSrcAlpha
+        Blend SrcAlpha OneMinusSrcAlpha, One OneMinusSrcAlpha
 
         Pass
         {
@@ -38,7 +38,7 @@ Shader "World/ActorForegroundSprite"
             Tags { "LightMode"="SRPDefaultUnlit" }
 
             HLSLPROGRAM
-            #pragma target 3.0
+            #pragma target 3.5
             #pragma vertex vert
             #pragma fragment frag
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
@@ -61,7 +61,6 @@ Shader "World/ActorForegroundSprite"
             SAMPLER(sampler_MainTex);
             CBUFFER_START(UnityPerMaterial)
                 float4 _MainTex_ST;
-                float4 _MainTex_TexelSize;
                 half4  _Color;
                 half   _ForegroundSaturation;
                 half   _ForegroundContrast;
@@ -73,15 +72,114 @@ Shader "World/ActorForegroundSprite"
             Varyings vert(Attributes IN)
             {
                 Varyings OUT;
-                OUT.positionHCS = TransformObjectToHClip(IN.positionOS.xyz);
+                uint flipBits = asuint(unity_SpriteProps.x);
+                float3 posOS = IN.positionOS.xyz;
+                posOS.x *= (flipBits & 1u) != 0u ? -1.0f : 1.0f;
+                posOS.y *= (flipBits & 2u) != 0u ? -1.0f : 1.0f;
+                OUT.positionHCS = TransformObjectToHClip(posOS);
                 OUT.uv = TRANSFORM_TEX(IN.uv, _MainTex);
-                OUT.color = IN.color * _Color;
+                OUT.color = IN.color * _Color * half4(unity_SpriteColor);
                 return OUT;
+            }
+
+            half4 SampleActorSpriteCrisp(float2 uv, out float2 footprintUv, out float2 invTexSize)
+            {
+                // SpriteRenderer 通过 MaterialPropertyBlock 绑定 [PerRendererData] _MainTex，必须从绑定纹理直读真实宽高。
+                float texW = 1.0;
+                float texH = 1.0;
+                _MainTex.GetDimensions(texW, texH);
+                float2 texSize = max(float2(texW, texH), float2(1.0, 1.0));
+                invTexSize = 1.0 / texSize;
+
+                float2 duvdx = ddx(uv);
+                float2 duvdy = ddy(uv);
+                footprintUv = float2(
+                    length(float2(duvdx.x, duvdy.x)),
+                    length(float2(duvdx.y, duvdy.y)));
+                float2 texelFootprint = footprintUv * texSize;
+                float maxFootprint = max(texelFootprint.x, texelFootprint.y);
+
+                if (maxFootprint <= 1.25)
+                    return SAMPLE_TEXTURE2D_LOD(_MainTex, sampler_MainTex, uv, 0);
+
+                float2 stMin = min(_MainTex_ST.zw, _MainTex_ST.zw + _MainTex_ST.xy);
+                float2 stMax = max(_MainTex_ST.zw, _MainTex_ST.zw + _MainTex_ST.xy);
+                float2 halfTexel = 0.5 * invTexSize;
+                float2 uvMin = max(stMin, halfTexel);
+                float2 uvMax = min(stMax, 1.0 - halfTexel);
+                uvMin = min(uvMin, uvMax);
+
+                half3 rgbSum = 0.0h;
+                half alphaSum = 0.0h;
+                half invWeight = 1.0h;
+
+                if (maxFootprint <= 3.6)
+                {
+                    float2 dx = duvdx * 0.25;
+                    float2 dy = duvdy * 0.25;
+                    half4 s0 = SAMPLE_TEXTURE2D_LOD(_MainTex, sampler_MainTex, clamp(uv - dx - dy, uvMin, uvMax), 0);
+                    half4 s1 = SAMPLE_TEXTURE2D_LOD(_MainTex, sampler_MainTex, clamp(uv + dx - dy, uvMin, uvMax), 0);
+                    half4 s2 = SAMPLE_TEXTURE2D_LOD(_MainTex, sampler_MainTex, clamp(uv - dx + dy, uvMin, uvMax), 0);
+                    half4 s3 = SAMPLE_TEXTURE2D_LOD(_MainTex, sampler_MainTex, clamp(uv + dx + dy, uvMin, uvMax), 0);
+                    rgbSum = s0.rgb * s0.a + s1.rgb * s1.a + s2.rgb * s2.a + s3.rgb * s3.a;
+                    alphaSum = s0.a + s1.a + s2.a + s3.a;
+                    invWeight = 0.25h;
+                }
+                else if (maxFootprint <= 6.4)
+                {
+                    float2 sx = duvdx * (1.0 / 3.0);
+                    float2 sy = duvdy * (1.0 / 3.0);
+                    [unroll]
+                    for (int y = -1; y <= 1; y++)
+                    {
+                        half wy = (y == 0) ? 2.0h : 1.0h;
+                        [unroll]
+                        for (int x = -1; x <= 1; x++)
+                        {
+                            half wx = (x == 0) ? 2.0h : 1.0h;
+                            half w = wx * wy;
+                            float2 sampleUv = clamp(uv + sx * (float)x + sy * (float)y, uvMin, uvMax);
+                            half4 s = SAMPLE_TEXTURE2D_LOD(_MainTex, sampler_MainTex, sampleUv, 0);
+                            rgbSum += (s.rgb * s.a) * w;
+                            alphaSum += s.a * w;
+                        }
+                    }
+                    invWeight = 1.0h / 16.0h;
+                }
+                else
+                {
+                    float2 sx4 = duvdx * 0.25;
+                    float2 sy4 = duvdy * 0.25;
+                    [unroll]
+                    for (int j = 0; j < 4; j++)
+                    {
+                        half wy = (j == 1 || j == 2) ? 3.0h : 1.0h;
+                        float oy = (float)j - 1.5;
+                        [unroll]
+                        for (int i = 0; i < 4; i++)
+                        {
+                            half wx = (i == 1 || i == 2) ? 3.0h : 1.0h;
+                            half w = wx * wy;
+                            float ox = (float)i - 1.5;
+                            float2 sampleUv = clamp(uv + sx4 * ox + sy4 * oy, uvMin, uvMax);
+                            half4 s = SAMPLE_TEXTURE2D_LOD(_MainTex, sampler_MainTex, sampleUv, 0);
+                            rgbSum += (s.rgb * s.a) * w;
+                            alphaSum += s.a * w;
+                        }
+                    }
+                    invWeight = 1.0h / 64.0h;
+                }
+
+                half outAlpha = alphaSum * invWeight;
+                half3 outRgb = alphaSum > 1e-4h ? (rgbSum / alphaSum) : 0.0h;
+                return half4(outRgb, outAlpha);
             }
 
             half4 frag(Varyings IN) : SV_Target
             {
-                half4 tex = SAMPLE_TEXTURE2D(_MainTex, sampler_MainTex, IN.uv);
+                float2 footprintUv;
+                float2 invTexSize;
+                half4 tex = SampleActorSpriteCrisp(IN.uv, footprintUv, invTexSize);
                 half3 rgb = tex.rgb * IN.color.rgb;
                 half luma = dot(rgb, half3(0.2126h, 0.7152h, 0.0722h));
                 rgb = lerp(luma.xxx, rgb, _ForegroundSaturation);
@@ -90,8 +188,8 @@ Shader "World/ActorForegroundSprite"
 
                 if (_ContourStrength > 0.001h && tex.a > 0.12h)
                 {
-                    float2 stepUv = _MainTex_TexelSize.xy * 1.25;
-                    float2 uvMin = 0.5 * _MainTex_TexelSize.xy;
+                    float2 stepUv = max(invTexSize * 1.25, footprintUv * 0.65);
+                    float2 uvMin = 0.5 * invTexSize;
                     float2 uvMax = 1.0 - uvMin;
                     half aN = SAMPLE_TEXTURE2D_LOD(_MainTex, sampler_MainTex, clamp(IN.uv + float2(0, stepUv.y), uvMin, uvMax), 0).a;
                     half aS = SAMPLE_TEXTURE2D_LOD(_MainTex, sampler_MainTex, clamp(IN.uv - float2(0, stepUv.y), uvMin, uvMax), 0).a;

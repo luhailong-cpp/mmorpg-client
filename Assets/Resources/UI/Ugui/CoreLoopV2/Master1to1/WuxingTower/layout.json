@@ -1,0 +1,167 @@
+{
+  "schema": "qdao-ui-1to1-layout-v1",
+  "masterWidth": 1920,
+  "masterHeight": 1080,
+  "masterApprovedFiles": [
+    "designs/wuxing-expansions-ui-20261125/screens/01-wuxing-tower-sigil-pick.png"
+  ],
+  "masterSha256": "dba095efc819893ab54a3ef424b09e96dc5e24631ee1d61cea4b568ad1652de1",
+  "derivationMethod": "lossless_programmatic_connected_component_inpaint_plus_static_pixel_lock",
+  "aiModelUsed": "none (pure lossless derivation from approved master, zero AI redraw)",
+  "staticLockDiffMax": {
+    "outerTopLeftCloudAndTassel": 0,
+    "topTaijiMedallion": 0,
+    "topRightCloseButton": 0,
+    "bottomLeftBlossoms": 0,
+    "bottomRightCloudScroll": 0,
+    "emptySlot345": 0
+  },
+  "rects": {
+    "titleMain": [
+      760,
+      96,
+      400,
+      84
+    ],
+    "closeHit": [
+      1736,
+      112,
+      102,
+      102
+    ],
+    "subtitleBar": [
+      448,
+      198,
+      782,
+      48
+    ],
+    "ladderArea": [
+      134,
+      272,
+      332,
+      646
+    ],
+    "heldHeader": [
+      660,
+      268,
+      460,
+      38
+    ],
+    "heldSlots": [
+      572,
+      314,
+      666,
+      122
+    ],
+    "centerArchTitle": [
+      724,
+      464,
+      344,
+      50
+    ],
+    "centerArchSub": [
+      660,
+      522,
+      472,
+      34
+    ],
+    "centerArchBody": [
+      520,
+      558,
+      744,
+      372
+    ],
+    "card0": [
+      520,
+      586,
+      244,
+      344
+    ],
+    "card1": [
+      772,
+      586,
+      240,
+      344
+    ],
+    "card2": [
+      1016,
+      548,
+      248,
+      382
+    ],
+    "leaderboardTitle": [
+      1368,
+      282,
+      380,
+      48
+    ],
+    "leaderboardBody": [
+      1326,
+      344,
+      460,
+      372
+    ],
+    "btnPrimary": [
+      1358,
+      756,
+      404,
+      96
+    ],
+    "btnSecondary": [
+      1414,
+      862,
+      298,
+      72
+    ]
+  },
+  "assets": {
+    "wuxing_tower_shell_empty": {
+      "file": "wuxing_tower_shell_empty.png",
+      "width": 1920,
+      "height": 1080,
+      "sha256": "859eb902420536b63cd34c9b2e5186d45998972ff7f67a01cc9caacbe8fc5f17"
+    },
+    "floor_row_active": {
+      "file": "floor_row_active.png",
+      "width": 334,
+      "height": 60,
+      "sha256": "82d929441431cc5aa1a0a02b666bd149d2bc09131a309ce6f86db6d8de34d5d4"
+    },
+    "floor_row_normal": {
+      "file": "floor_row_normal.png",
+      "width": 318,
+      "height": 56,
+      "sha256": "19133efcb7e7e0e4b7999667b64650fe939119863ff19b54eeb42725927e73fd"
+    },
+    "sigil_card_common": {
+      "file": "sigil_card_common.png",
+      "width": 244,
+      "height": 344,
+      "sha256": "75b19416d84b45e10b410110135b998622e06f9f2c3b8c5fc35c65ba781290e8"
+    },
+    "sigil_card_rare": {
+      "file": "sigil_card_rare.png",
+      "width": 240,
+      "height": 344,
+      "sha256": "76b165c2d1ec48ad3727de4036dfa59e52094205573485a2055c8a39a6736aa0"
+    },
+    "sigil_card_immortal": {
+      "file": "sigil_card_immortal.png",
+      "width": 248,
+      "height": 382,
+      "sha256": "67ec332f34967568d1ca22b2c94df4b1e4736aa95b07d2de3531e00af1d0d5f5"
+    },
+    "btn_primary_red": {
+      "file": "btn_primary_red.png",
+      "width": 404,
+      "height": 96,
+      "sha256": "eed7c504149c405cf88c131e321b4ed4c04c1233833cc908a397a9675046e634"
+    },
+    "btn_secondary_jade": {
+      "file": "btn_secondary_jade.png",
+      "width": 298,
+      "height": 72,
+      "sha256": "0b37e0b32bd8a0167ba35f7608b75f08da34a73a65fb080ab474c2f8f82a5577"
+    }
+  }
+}

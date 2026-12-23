@@ -230,7 +230,7 @@ namespace MmorpgClient.Tests.EditMode.Role
             Assert.That(TrialJournalModels.TryGetEntryMonsterIds(204u, out uint b4, out uint g4), Is.True);
             Assert.That((b4, g4), Is.EqualTo((106u, 107u)));
             Assert.That(TrialJournalModels.TryGetEntryMonsterIds(301u, out uint b5, out uint g5), Is.True);
-            Assert.That((b5, g5), Is.EqualTo((101u, 102u)));
+            Assert.That((b5, g5), Is.EqualTo((117u, 118u)), "护卫救援用独立怪物行 117/118，不随普通与困难换怪");
             Assert.That(TrialJournalModels.TryGetEntryMonsterIds(302u, out _, out _), Is.False);
             Assert.That(TrialJournalModels.TryGetEntryMonsterIds(303u, out _, out _), Is.False);
 

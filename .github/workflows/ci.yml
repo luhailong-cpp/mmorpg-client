@@ -8,64 +8,13 @@ on:
   workflow_dispatch:
 
 jobs:
-  # ── Unity build ──────────────────────────────────────────────
-  # Requires three repository secrets to actually run a build:
-  #   UNITY_LICENSE  -- contents of your .ulf personal license, or a
-  #                     Unity Pro serial via UNITY_SERIAL/UNITY_EMAIL/UNITY_PASSWORD
-  #   UNITY_EMAIL
-  #   UNITY_PASSWORD
-  # Without them this job is skipped automatically.
-  unity-build:
-    name: Unity ${{ matrix.targetPlatform }} build
-    runs-on: ubuntu-latest
-    if: ${{ github.event_name == 'push' || github.event_name == 'pull_request' }}
-    strategy:
-      fail-fast: false
-      matrix:
-        unityVersion: [6000.6.0f1]
-        targetPlatform: [StandaloneWindows64, WebGL, Android]
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          lfs: true
-
-      # Cache Library/ to make incremental builds faster.
-      - uses: actions/cache@v4
-        with:
-          path: Library
-          key: Library-${{ matrix.targetPlatform }}-${{ hashFiles('Assets/**', 'Packages/**', 'ProjectSettings/**') }}
-          restore-keys: |
-            Library-${{ matrix.targetPlatform }}-
-            Library-
-
-      - name: Test
-        if: env.UNITY_LICENSE != ''
-        uses: game-ci/unity-test-runner@v4
-        env:
-          UNITY_LICENSE:  ${{ secrets.UNITY_LICENSE }}
-          UNITY_EMAIL:    ${{ secrets.UNITY_EMAIL }}
-          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
-        with:
-          unityVersion: ${{ matrix.unityVersion }}
-          githubToken:  ${{ secrets.GITHUB_TOKEN }}
-
-      - name: Build
-        if: env.UNITY_LICENSE != ''
-        uses: game-ci/unity-builder@v4
-        env:
-          UNITY_LICENSE:  ${{ secrets.UNITY_LICENSE }}
-          UNITY_EMAIL:    ${{ secrets.UNITY_EMAIL }}
-          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
-        with:
-          unityVersion:   ${{ matrix.unityVersion }}
-          targetPlatform: ${{ matrix.targetPlatform }}
-
-      - name: Upload artifact
-        if: env.UNITY_LICENSE != ''
-        uses: actions/upload-artifact@v4
-        with:
-          name: build-${{ matrix.targetPlatform }}
-          path: build
+  # ── Unity 测试与三端出包：2026-12-18 负责人定删掉，原写法见 git show f3cfd44bf:.github/workflows/ci.yml ──
+  # 原因：工程是 Unity 7 预览版（ProjectSettings/ProjectVersion.txt），GameCI 的出包镜像 unityci/editor 只到 Unity 6，
+  # 版本对不上；原作业的测试、出包两步每次都被跳过，作业却显示成功，三台机器每次各空跑十几分钟。
+  # 加回来的条件：unityci/editor 有了与 ProjectVersion.txt 同版本的镜像，或者工程换回 Unity 6；
+  # 没配 Unity 密钥的推送要显示跳过，不能显示成功。
+  # 在那之前：真机代码在本机跑 tools/client_compile_check.ps1 -Platform Android / WebGL / iOS，发版前在本机用 Unity 出包。
+  # 详见服务端仓 docs/design/smoke-only-defect-gates.md 第 7 节 A「客户端仓的 CI」。
 
   # ── Lightweight script lint (always runs) ────────────────────
   scripts-lint:

@@ -8,6 +8,7 @@ using MmorpgClient.Table;
 using MmorpgClient.UI.Ugui.Team;
 using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
 using MmorpgClient.Localization;
 
 namespace MmorpgClient.UI.Ugui.CoreLoop
@@ -15,6 +16,10 @@ namespace MmorpgClient.UI.Ugui.CoreLoop
     /// <summary>首季娱乐轮换；免费人物、灵宠预设只在本页出现（含 V2 4 技能预览与 5V5 排队条）。</summary>
     public sealed class SeasonRotationPanel : MonoBehaviour
     {
+        private const string MasterRoot = "UI/Ugui/CoreLoopV2/Master1to1/SeasonRotation";
+        private const float MasterW = 1920f;
+        private const float MasterH = 1080f;
+
         private CoreGameplayUiRoot _root;
         private CoreGameplayLoopClient _core;
         private GameClient _game;
@@ -24,6 +29,7 @@ namespace MmorpgClient.UI.Ugui.CoreLoop
         private uint _skillCloneDungeonId = CoreGameplayLoopModels.SkillCloneGlobalDungeonId;
         private uint _skillCloneSideSize = 1u;
         private bool _skillDetailOpen;
+        private bool _skillCloneOpen;
         private bool _queuePromptDismissed;
         private uint _lastQueuedSeconds;
         private float _nextQueueRefreshAt;
@@ -50,6 +56,7 @@ namespace MmorpgClient.UI.Ugui.CoreLoop
         public void Hide()
         {
             _skillDetailOpen = false;
+            _skillCloneOpen = false;
             gameObject.SetActive(false);
         }
 
@@ -70,6 +77,7 @@ namespace MmorpgClient.UI.Ugui.CoreLoop
             var profile = _game.Ranked?.Profile;
             ValidatePresetSelection(profile);
             CoreLoopUiArt.Clear(transform);
+            if (TryRenderMaster1to1(rotations, profile, hasAuthoritativeWeek, authoritativeWeek)) return;
             CoreLoopUiArt.Frame(transform, UiText.Get(UiTextIds.UI_CORELOOP_0178), _root.OpenHub);
             SeasonEconomyUiArt.DrawSeasonLobbyTabs(transform, 1,
                 _root.OpenBossTrials, _root.OpenRotations, _root.OpenFormalPvp);
@@ -557,6 +565,298 @@ namespace MmorpgClient.UI.Ugui.CoreLoop
                 names.Add(row != null && !string.IsNullOrEmpty(row.Name) ? row.Name : UiText.Format(UiTextIds.GAME_BATTLE_0169,sid));
             }
             return string.Join(" / ", names);
+        }
+
+        /// <summary>
+        /// 1:1 同源母图还原（02-season-rotating-modes.png 1920×1080 原像素装配，静态区 0 差，
+        /// 完整保留双轮换玩法入口、三页签切换、免费 3×3 预设与 4 技能详单、万法同源克隆入口及实时排队条）。
+        /// </summary>
+        private bool TryRenderMaster1to1(
+            IReadOnlyList<RotationCardView> rotations,
+            RankedProfileSnapshot profile,
+            bool hasAuthoritativeWeek,
+            uint authoritativeWeek)
+        {
+            var frame = QdaoMaster1to1.MountMasterFrame(
+                transform, "SeasonRotationMasterRoot", MasterRoot, "season_rotation_shell_empty", MasterW, MasterH, out _);
+            if (frame == null) return false;
+
+            // 1. 顶部居中玉匾主副标题 + 右上翡翠关闭钮热区
+            QdaoMaster1to1.CreateStyledText(frame, "TitleMain", UiText.Get(UiTextIds.UI_CORELOOP_0071),
+                790f, 54f, 340f, 76f, 44f, QdaoUguiTheme.GuildTabCream, QdaoUiTypographyRole.Title,
+                TextAlignmentOptions.Center, autoSize: true, minFontSize: 22f);
+            QdaoMaster1to1.CreateStyledText(frame, "TitleSub", UiText.Get(UiTextIds.UI_CORELOOP_0178),
+                842f, 136f, 236f, 34f, 20f, QdaoUguiTheme.GuildTabCream, QdaoUiTypographyRole.Heading,
+                TextAlignmentOptions.Center, autoSize: true, minFontSize: 13f);
+            var closeBtn = QdaoUguiFactory.CreateHitButton("CloseSeasonRotations", frame, 1754f, 66f, 98f, 98f);
+            closeBtn.onClick.AddListener(_root.OpenHub);
+
+            // 2. 左上三页签（图标与边框锁死在母壳，叠加点击热区与本地化标题）
+            var tab0 = QdaoUguiFactory.CreateHitButton("SeasonTab_0", frame, 116f, 138f, 212f, 72f);
+            tab0.onClick.AddListener(_root.OpenBossTrials);
+            QdaoMaster1to1.CreateStyledText(tab0.transform, "Label", UiText.Get(UiTextIds.UI_CORELOOP_0078),
+                72f, 12f, 132f, 48f, 25f, QdaoUguiTheme.GuildRichInk, QdaoUiTypographyRole.Heading,
+                TextAlignmentOptions.Center, autoSize: true, minFontSize: 14f);
+
+            var tab1 = QdaoUguiFactory.CreateHitButton("SeasonTab_1", frame, 332f, 138f, 212f, 72f);
+            tab1.onClick.AddListener(_root.OpenRotations);
+            QdaoMaster1to1.CreateStyledText(tab1.transform, "Label", UiText.Get(UiTextIds.UI_SEASONECONOMYUIART_0001),
+                70f, 12f, 134f, 48f, 25f, QdaoUguiTheme.GuildTabCream, QdaoUiTypographyRole.Primary,
+                TextAlignmentOptions.Center, autoSize: true, minFontSize: 14f);
+
+            var tab2 = QdaoUguiFactory.CreateHitButton("SeasonTab_2", frame, 548f, 138f, 218f, 72f);
+            tab2.onClick.AddListener(_root.OpenFormalPvp);
+            QdaoMaster1to1.CreateStyledText(tab2.transform, "Label", UiText.Get(UiTextIds.UI_CORELOOP_0081),
+                72f, 12f, 138f, 48f, 25f, QdaoUguiTheme.GuildRichInk, QdaoUiTypographyRole.Heading,
+                TextAlignmentOptions.Center, autoSize: true, minFontSize: 14f);
+
+            // 3. 右上权威周次与规则说明条
+            string introText = hasAuthoritativeWeek
+                ? UiText.Format(UiTextIds.UI_CORELOOP_0179, authoritativeWeek)
+                : UiText.Get(UiTextIds.UI_CORELOOP_0180);
+            QdaoMaster1to1.CreateStyledText(frame, "Intro", introText,
+                1274f, 144f, 476f, 60f, 18f, QdaoUguiTheme.GuildRichInk, QdaoUiTypographyRole.Body,
+                TextAlignmentOptions.Center, wrap: true, autoSize: true, minFontSize: 12f);
+
+            // 4. 左右双玩法大卡（双精绘大图与 10 枚圆图标 100% 锁死在母壳，按行精准灌入标题与实时规则）
+            var charPreset = FindPreset(profile?.CharacterPresets, _characterPresetId);
+            var petPreset = FindPreset(profile?.PetPresets, _petPresetId);
+            string presetBadge = (charPreset != null || petPreset != null)
+                ? $"{charPreset?.Name ?? "-"} · {petPreset?.Name ?? "-"}"
+                : UiText.Get(UiTextIds.UI_CORELOOP_0194);
+
+            if (rotations != null)
+            {
+                for (int i = 0; i < rotations.Count && i < 2; ++i)
+                {
+                    var card = rotations[i];
+                    if (card == null) continue;
+                    bool isLeft = i == 0;
+                    float titleX = isLeft ? 396f : 1222f;
+                    float titleW = isLeft ? 298f : 322f;
+                    QdaoMaster1to1.CreateStyledText(frame, "RotationTitle" + i, card.Title,
+                        titleX, 250f, titleW, 58f, 34f, QdaoUguiTheme.GuildTabCream, QdaoUiTypographyRole.Title,
+                        TextAlignmentOptions.Center, autoSize: true, minFontSize: 18f);
+
+                    if (!isLeft)
+                    {
+                        string pillText = card.IsPvp
+                            ? UiText.Format(UiTextIds.UI_CORELOOP_0181, card.FixedTeamSize, card.FixedTeamSize)
+                            : UiText.Get(UiTextIds.UI_CORELOOP_0182);
+                        QdaoMaster1to1.CreateStyledText(frame, "RightBannerPill", pillText,
+                            1180f, 340f, 400f, 48f, 24f, CoreLoopUiArt.DeepJade, QdaoUiTypographyRole.Heading,
+                            TextAlignmentOptions.Center, autoSize: true, minFontSize: 14f);
+                    }
+
+                    string availabilityText = hasAuthoritativeWeek
+                        ? (card.ActiveNow ? UiText.Get(UiTextIds.UI_CORELOOP_0183) : UiText.Get(UiTextIds.UI_CORELOOP_0184))
+                        : UiText.Get(UiTextIds.UI_CORELOOP_0185);
+                    string modeBadge = card.IsPvp
+                        ? UiText.Format(UiTextIds.UI_CORELOOP_0181, card.FixedTeamSize, card.FixedTeamSize)
+                        : UiText.Get(UiTextIds.UI_CORELOOP_0182);
+
+                    string[] rows =
+                    {
+                        $"{modeBadge} · {availabilityText}",
+                        card.WindowLabel,
+                        card.RulesSummary,
+                        card.RewardSummary,
+                        $"{UiText.Get(UiTextIds.UI_CORELOOP_0186)} · {presetBadge}",
+                    };
+                    float rx = isLeft ? 288f : 1124f;
+                    for (int r = 0; r < rows.Length; ++r)
+                    {
+                        float ry = 638f + r * 52f;
+                        QdaoMaster1to1.CreateStyledText(frame, $"RotationRow_{i}_{r}", rows[r],
+                            rx, ry, 604f, 42f, 22f,
+                            r == 0 && card.ActiveNow && hasAuthoritativeWeek ? CoreLoopUiArt.DeepJade : QdaoUguiTheme.GuildRichInk,
+                            r == 0 ? QdaoUiTypographyRole.Heading : QdaoUiTypographyRole.Body,
+                            TextAlignmentOptions.MidlineLeft, wrap: r == 2, autoSize: true, minFontSize: 13f);
+                    }
+                }
+            }
+
+            // 5. 底部行动区：左右「进入玩法」雕花主钮 + 中间免费预设/技能与万法同源入口（排队时切换实时排队条）
+            var phase = _game.Battle?.Phase ?? BattlePhase.None;
+            if (phase != BattlePhase.Queued) _queuePromptDismissed = false;
+            bool hasPresets = _characterPresetId != 0 && _petPresetId != 0;
+            bool inQueue = phase == BattlePhase.Queued;
+            bool cancelling = _core.FallbackSwitchState == QueueFallbackSwitchState.Cancelling
+                || (_game.Battle?.IsCancellingQueue ?? false);
+
+            if (inQueue || cancelling)
+            {
+                DrawMasterRotationQueueBar(frame, inQueue, cancelling);
+            }
+            else
+            {
+                QdaoMaster1to1.CreateMasterButton(frame, "EnterRescue", UiText.Get(UiTextIds.UI_CORELOOP_0189),
+                    345f, 902f, 395f, 85f, MasterRoot, "btn_enter_jade",
+                    () => _core.EnterGuardRescue(_characterPresetId, _petPresetId),
+                    primary: true, fontSize: 32f, enabled: hasPresets && phase == BattlePhase.None);
+
+                QdaoMaster1to1.CreateMasterButton(frame, "EnterPolarity", UiText.Get(UiTextIds.UI_CORELOOP_0190),
+                    1180f, 902f, 395f, 85f, MasterRoot, "btn_enter_jade",
+                    () => _core.EnterPolarity5v5(_characterPresetId, _petPresetId),
+                    primary: true, fontSize: 32f, enabled: hasPresets && phase == BattlePhase.None);
+
+                // 中间洁净留白带（x=754..1166）：免费预设切换/4技能详单 + 万法同源快捷入口
+                CoreLoopUiArt.Button("ToggleSkillSheet", frame, 756f, 916f, 200f, 56f,
+                    _skillDetailOpen ? UiText.Get(UiTextIds.UI_CORELOOP_0187) : UiText.Get(UiTextIds.UI_CORELOOP_0188),
+                    () => { _skillDetailOpen = !_skillDetailOpen; _skillCloneOpen = false; Refresh(); },
+                    profile != null, _skillDetailOpen, 17f);
+                CoreLoopUiArt.Button("OpenSkillCloneModal", frame, 968f, 916f, 198f, 56f,
+                    UiText.Get(UiTextIds.UI_CORELOOP_0377),
+                    () => { _skillCloneOpen = !_skillCloneOpen; _skillDetailOpen = false; Refresh(); },
+                    phase == BattlePhase.None, _skillCloneOpen, 17f);
+            }
+
+            if (_skillDetailOpen && profile != null)
+                DrawMasterPresetAndSkillsModal(frame, profile, !inQueue && !cancelling && phase == BattlePhase.None);
+            else if (_skillCloneOpen && !inQueue && !cancelling)
+                DrawMasterSkillCloneModal(frame, phase == BattlePhase.None);
+
+            return true;
+        }
+
+        private void DrawMasterRotationQueueBar(RectTransform frame, bool inQueue, bool cancelling)
+        {
+            var queue = _game.Battle?.LastQueueStatus;
+            _lastQueuedSeconds = queue?.QueuedSeconds ?? 0u;
+            uint waitPrompt = queue != null && queue.WaitPromptSeconds != 0u
+                ? queue.WaitPromptSeconds
+                : (_game.Ranked?.Profile?.WaitPromptSeconds ?? RankedFormatting.DefaultWaitPromptSeconds);
+            string spread = queue != null && queue.CurrentRatingSpread > 0u
+                ? UiText.Format(UiTextIds.UI_CORELOOP_0165, queue.CurrentRatingSpread) : string.Empty;
+            string headline = cancelling
+                ? UiText.Get(UiTextIds.UI_CORELOOP_0199)
+                : UiText.Format(UiTextIds.UI_CORELOOP_0200, RankedFormatting.FormatElapsedClock(_lastQueuedSeconds), RankedFormatting.FormatElapsedClock(waitPrompt), spread);
+
+            CoreLoopUiArt.Card(frame, "RotationQueueBar", 160f, 902f, 1600f, 84f, true);
+            QdaoMaster1to1.CreateStyledText(frame, "RotationQueueText", headline,
+                184f, 914f, 760f, 58f, 21f, CoreLoopUiArt.DeepJade, QdaoUiTypographyRole.Heading,
+                TextAlignmentOptions.MidlineLeft, wrap: true, autoSize: true, minFontSize: 13f);
+            bool timeoutReached = !cancelling && inQueue && _lastQueuedSeconds >= waitPrompt && !_queuePromptDismissed;
+            if (timeoutReached)
+            {
+                CoreLoopUiArt.Button("RotationContinueWait", frame, 960f, 916f, 168f, 54f,
+                    UiText.Get(UiTextIds.UI_CORELOOP_0170), () => { _queuePromptDismissed = true; Refresh(); }, true, false, 18f);
+            }
+            CoreLoopUiArt.Button("RotationSwitchBoss", frame, 1140f, 916f, 340f, 54f,
+                cancelling ? UiText.Get(UiTextIds.UI_CORELOOP_0201) : UiText.Get(UiTextIds.UI_CORELOOP_0172),
+                () => _core.CancelQueueAndSwitchToBossTrial(), !cancelling, timeoutReached, 18f);
+            CoreLoopUiArt.Button("RotationCancelQueue", frame, 1492f, 916f, 244f, 54f,
+                cancelling ? UiText.Get(UiTextIds.UI_CORELOOP_0201) : UiText.Get(UiTextIds.UI_CORELOOP_0176),
+                CancelQueue, !cancelling, false, 19f);
+        }
+
+        private void DrawMasterPresetAndSkillsModal(RectTransform frame, RankedProfileSnapshot profile, bool interactable)
+        {
+            var dim = QdaoUguiFactory.CreateImage("SkillSheetDim", frame, 0f, 0f, MasterW, MasterH, null, true);
+            dim.color = new Color(0.03f, 0.06f, 0.05f, 0.62f);
+            const float mx = 160f, my = 110f, mw = 1600f, mh = 860f;
+            CoreLoopUiArt.Card(frame, "SkillSheetCard", mx, my, mw, mh, true);
+            QdaoMaster1to1.CreateStyledText(frame, "SkillSheetTitle", UiText.Get(UiTextIds.UI_CORELOOP_0202),
+                mx + 32f, my + 18f, 1200f, 48f, 30f, CoreLoopUiArt.DeepJade, QdaoUiTypographyRole.Title);
+            CoreLoopUiArt.Button("SkillSheetClose", frame, mx + mw - 184f, my + 18f, 152f, 48f,
+                UiText.Get(UiTextIds.COMMON_CLOSE), () => { _skillDetailOpen = false; Refresh(); }, true, false, 20f);
+
+            // 顶部：人物 3 预设 + 灵宠 3 预设切换（切换时同步切检视技能页）
+            QdaoMaster1to1.CreateStyledText(frame, "CharacterKind", UiText.Get(UiTextIds.UI_CORELOOP_0191),
+                mx + 32f, my + 78f, 750f, 28f, 19f, CoreLoopUiArt.Muted, QdaoUiTypographyRole.Heading);
+            QdaoMaster1to1.CreateStyledText(frame, "PetKind", UiText.Get(UiTextIds.UI_CORELOOP_0192),
+                mx + 818f, my + 78f, 750f, 28f, 19f, CoreLoopUiArt.Muted, QdaoUiTypographyRole.Heading);
+            if (profile.CharacterPresets != null)
+            {
+                for (int i = 0; i < profile.CharacterPresets.Count && i < 3; ++i)
+                {
+                    var p = profile.CharacterPresets[i];
+                    if (p == null) continue;
+                    bool sel = p.PresetId == _characterPresetId;
+                    uint pid = p.PresetId;
+                    CoreLoopUiArt.Button("Character" + i + "Select", frame, mx + 32f + i * 252f, my + 110f, 240f, 54f,
+                        p.Name, () => { _characterPresetId = pid; _inspectedPresetId = pid; Refresh(); }, interactable, sel, 19f);
+                }
+            }
+            if (profile.PetPresets != null)
+            {
+                for (int i = 0; i < profile.PetPresets.Count && i < 3; ++i)
+                {
+                    var p = profile.PetPresets[i];
+                    if (p == null) continue;
+                    bool sel = p.PresetId == _petPresetId;
+                    uint pid = p.PresetId;
+                    CoreLoopUiArt.Button("Pet" + i + "Select", frame, mx + 818f + i * 252f, my + 110f, 240f, 54f,
+                        p.Name, () => { _petPresetId = pid; _inspectedPresetId = pid; Refresh(); }, interactable, sel, 19f);
+                }
+            }
+
+            var allPresets = new List<RankedPresetView>(6);
+            if (profile.CharacterPresets != null) allPresets.AddRange(profile.CharacterPresets);
+            if (profile.PetPresets != null) allPresets.AddRange(profile.PetPresets);
+            RankedPresetView active = FindPreset(allPresets, _inspectedPresetId)
+                ?? FindPreset(allPresets, _characterPresetId)
+                ?? (allPresets.Count > 0 ? allPresets[0] : null);
+            if (active != null) _inspectedPresetId = active.PresetId;
+            if (active == null) return;
+
+            QdaoMaster1to1.CreateStyledText(frame, "InspectedPresetMeta",
+                UiText.Format(UiTextIds.UI_CORELOOP_0204, active.Name, active.RoleTag),
+                mx + 32f, my + 178f, mw - 64f, 34f, 22f, CoreLoopUiArt.Gold, QdaoUiTypographyRole.Heading);
+
+            var skillIds = active.SkillIds;
+            int count = skillIds != null ? Mathf.Min(4, skillIds.Count) : 0;
+            for (int i = 0; i < count; ++i)
+            {
+                float rowY = my + 224f + i * 146f;
+                CoreLoopUiArt.Card(frame, "MasterSkillRowBg_" + i, mx + 32f, rowY, mw - 64f, 134f, false);
+                DrawSkillDetailRow(frame, i, mx + 44f, rowY + 12f, mw - 88f, 110f, skillIds[i]);
+            }
+        }
+
+        private void DrawMasterSkillCloneModal(RectTransform frame, bool interactable)
+        {
+            var dim = QdaoUguiFactory.CreateImage("SkillCloneDim", frame, 0f, 0f, MasterW, MasterH, null, true);
+            dim.color = new Color(0.03f, 0.06f, 0.05f, 0.62f);
+            const float mx = 390f, my = 270f, mw = 1140f, mh = 540f;
+            CoreLoopUiArt.Card(frame, "SkillCloneBar", mx, my, mw, mh, true);
+            QdaoMaster1to1.CreateStyledText(frame, "SkillCloneTitle", UiText.Get(UiTextIds.UI_CORELOOP_0377),
+                mx + 40f, my + 24f, 880f, 52f, 32f, CoreLoopUiArt.DeepJade, QdaoUiTypographyRole.Title);
+            CoreLoopUiArt.Button("SkillCloneClose", frame, mx + mw - 180f, my + 24f, 144f, 48f,
+                UiText.Get(UiTextIds.COMMON_CLOSE), () => { _skillCloneOpen = false; Refresh(); }, true, false, 20f);
+
+            uint[] dungeons =
+            {
+                CoreGameplayLoopModels.SkillCloneGlobalDungeonId,
+                CoreGameplayLoopModels.SkillCloneTeamSplitDungeonId,
+                CoreGameplayLoopModels.SkillCloneSingleDungeonId,
+            };
+            string[] modeNames =
+            {
+                BattleSkillBanModels.SkillCloneRuleTitle(global::SkillCloneRuleKind.SkillCloneGlobalSet),
+                BattleSkillBanModels.SkillCloneRuleTitle(global::SkillCloneRuleKind.SkillCloneTeamSplit),
+                BattleSkillBanModels.SkillCloneRuleTitle(global::SkillCloneRuleKind.SkillCloneSingleSkill),
+            };
+            for (int i = 0; i < dungeons.Length; ++i)
+            {
+                uint did = dungeons[i];
+                bool sel = _skillCloneDungeonId == did;
+                CoreLoopUiArt.Button("SkillCloneMode_" + did, frame, mx + 40f + i * 360f, my + 118f, 340f, 68f,
+                    modeNames[i], () => { _skillCloneDungeonId = did; Refresh(); }, interactable, sel, 22f);
+            }
+            uint[] sizes = { 1u, 3u };
+            for (int i = 0; i < sizes.Length; ++i)
+            {
+                uint sz = sizes[i];
+                bool sel = _skillCloneSideSize == sz;
+                CoreLoopUiArt.Button("SkillCloneSize_" + sz, frame, mx + 340f + i * 240f, my + 224f, 220f, 64f,
+                    $"{sz}V{sz}", () => { _skillCloneSideSize = sz; Refresh(); }, interactable, sel, 24f);
+            }
+            QdaoMaster1to1.CreateMasterButton(frame, "EnterSkillClone",
+                UiText.Format(UiTextIds.UI_CORELOOP_0383, _skillCloneSideSize),
+                mx + (mw - 395f) * 0.5f, my + 390f, 395f, 85f, MasterRoot, "btn_enter_jade",
+                () => { _skillCloneOpen = false; _core.EnterSkillClone(_skillCloneDungeonId, _skillCloneSideSize); },
+                primary: true, fontSize: 28f, enabled: interactable);
         }
 
         private void CancelQueue()

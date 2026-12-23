@@ -90,7 +90,8 @@ namespace MmorpgClient.Game
             _minorReminderNext++;
             if (remainingMs <= 0) return;
             Log($"[anti-addiction] play time reminder minutes_left={shown}");
-            Status(UiText.Format(UiTextIds.GAME_GAMECLIENTANTIADDICTION_0011,shown));
+            // 走公共提示条:游戏里没有界面接 Status(只有选服界面在听),发给它玩家看不到。
+            UiDomainEvents.PublishToast(UiText.Format(UiTextIds.GAME_GAMECLIENTANTIADDICTION_0011,shown));
         }
     }
 }

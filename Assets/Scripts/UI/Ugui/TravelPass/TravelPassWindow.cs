@@ -362,7 +362,8 @@ namespace MmorpgClient.UI.Ugui.TravelPass
             }
             if (_giftButton != null)
             {
-                bool showGift = distPolicy.GiftingEnabled && snap != null && snap.Available && snap.PassId != 0u;
+                // 赠礼价由服务端给，0 = 这一期现在不能送。
+                bool showGift = (AppearanceUiRoot.Instance?.CosmeticGiftAvailable ?? false) && snap != null && snap.PremiumGiftPriceDiamond != 0;
                 _giftButton.gameObject.SetActive(showGift);
                 _giftButton.interactable = showGift && !busy && !inBattle;
             }
@@ -710,17 +711,15 @@ namespace MmorpgClient.UI.Ugui.TravelPass
 
         private void HandleGiftTravelPassClicked()
         {
-            if (!ClientDistributionPolicy.Current.GiftingEnabled) return;
             var snap = _client?.State;
-            if (snap == null || !snap.Available || snap.PassId == 0u) return;
-            ulong price = snap.PremiumPrice > 0 ? snap.PremiumPrice : 180UL;
+            if (snap == null || snap.PremiumGiftPriceDiamond == 0) return;
             string name = !string.IsNullOrWhiteSpace(snap.Name) ? snap.Name : UiText.Format(UiTextIds.UI_TRAVELPASS_0037,snap.PassId);
             AppearanceUiRoot.Instance?.OpenCosmeticGiftModal(
                 global::CosmeticGiftTargetKind.CosmeticGiftTargetTravelPass,
                 snap.PassId,
                 string.Empty,
                 UiText.Format(UiTextIds.UI_TRAVELPASS_0038,name),
-                price);
+                snap.PremiumGiftPriceDiamond);
         }
 
         private void HandleRechargeClicked()

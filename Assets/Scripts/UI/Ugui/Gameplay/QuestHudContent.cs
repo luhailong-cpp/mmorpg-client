@@ -53,8 +53,12 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             auto.interactable = false;
             Label(Root, UiText.Get(UiTextIds.UI_GAMEPLAY_1065), 230, 514, 178, 32, 17, Muted);
             _status = Label(Root, UiText.Get(UiTextIds.UI_GAMEPLAY_1066), 44, 540, 328, 24, 17, Muted);
+            UiText.LanguageChanged += HandleLanguageChanged;
             RenderCards();
         }
+
+        /// <summary>任务卡片里的进度与目标是拼出来的，切语种时整份重画。</summary>
+        private void HandleLanguageChanged(string _) { if (!_disposed) RenderCards(); }
 
         public void SetData(GetMissionListResponse snapshot, bool loading, string error, bool busy,
             MissionTrackingState tracking)
@@ -221,6 +225,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
         {
             if (_disposed) return;
             _disposed = true;
+            UiText.LanguageChanged -= HandleLanguageChanged;
             if (_tracking != null) _tracking.OnChanged -= TrackingChanged;
             _tracking = null;
             if (Root != null)

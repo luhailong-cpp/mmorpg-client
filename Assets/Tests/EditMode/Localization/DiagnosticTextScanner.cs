@@ -7,7 +7,8 @@ using System.Text.RegularExpressions;
 namespace MmorpgClient.Tests.EditMode.Localization
 {
     /// <summary>
-    /// 在客户端源码里找出写进诊断日志、异常文案和校验问题描述的中文与本地化文本。
+    /// 在客户端源码里找出写进诊断日志、异常文案和校验问题描述的中文与本地化文本；
+    /// 也列出源码里所有含中文的字面量，供「玩家文字走本地化表」的检查用（PlayerTextLiteralTests）。
     /// 只拆词元、不编译，Unity EditMode 和离线测试脚本都能跑；哪些写法它看不见，
     /// 见 Docs/rules/naming-and-boundaries.md「中文协作与英文日志约定」。
     /// </summary>
@@ -23,6 +24,9 @@ namespace MmorpgClient.Tests.EditMode.Localization
 
         // UiText 里返回界面文本的方法；UiText.CurrentLanguage 之类不算。
         private static readonly Regex LocalizedTextMethod = new Regex("^(Get|TryGet|Format|Resolve)");
+
+        // 只在编辑器检视面板里显示说明文字的特性。
+        private static readonly HashSet<string> EditorOnlyAttributes = new HashSet<string> { "Tooltip", "Header" };
 
         // 后面同样跟着括号和大括号，但不是方法声明。
         private static readonly HashSet<string> NotMethodNames = new HashSet<string>
@@ -45,6 +49,26 @@ namespace MmorpgClient.Tests.EditMode.Localization
             scanner.MarkDiagnosticParameters();
             return scanner.FindLocalizedDiagnostics();
         }
+
+        /// <summary>含中文的字符串和字符字面量，逐个给出位置；注释和 [Tooltip("…")] 这类只给编辑器看的特性参数不算。</summary>
+        internal static IEnumerable<(string Path, int Line, string Literal)> ChineseLiterals(IEnumerable<(string Path, string Source)> sources)
+        {
+            foreach ((string path, string source) in sources)
+            {
+                List<Token> tokens = Lexer.Tokenize(source);
+                for (int index = 0; index < tokens.Count; index++)
+                {
+                    string literal = tokens[index].Literal;
+                    if (literal != null && Chinese.IsMatch(literal) && !IsEditorAttributeArgument(tokens, index))
+                        yield return (path, tokens[index].Line, literal);
+                }
+            }
+        }
+
+        // [Tooltip("…")] 与 [Header("…"), Tooltip("…")]：字面量前面依次是左括号、特性名、[ 或逗号。
+        private static bool IsEditorAttributeArgument(List<Token> tokens, int index) =>
+            index >= 3 && tokens[index - 1].Symbol == '(' && EditorOnlyAttributes.Contains(tokens[index - 2].Identifier) &&
+            (tokens[index - 3].Symbol == '[' || tokens[index - 3].Symbol == ',');
 
         // 方法把自己的字符串参数写进日志或异常，调用它就等于写日志。一层层往外传，直到不再有新的参数。
         private void MarkDiagnosticParameters()

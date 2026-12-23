@@ -514,6 +514,15 @@ namespace MmorpgClient.Game.Guild
                 Changed?.Invoke();
                 return;
             }
+            if (aboutMe && change.Kind == GuildChangeKind.EmblemUnlockRefunding)
+            {
+                // 与上一条相反:灵石确实扣走了,徽记却没能解锁(扣款途中帮会解散了),服务端正在原额退回。重拉背包看到的是扣过的数;
+                // 退款到账另有 DELIVERY_DONE,那时再重拉一次。帮会快照与这一笔无关,不排重拉,理由同上。
+                AssetsChanged?.Invoke();
+                Status = UiText.Get(UiTextIds.GAME_GUILD_0341);
+                Changed?.Invoke();
+                return;
+            }
             // 帮徽买断在后台扣到账:全帮都收 EMBLEM_CHANGED,target 是下单人 —— 他的灵石扣走了,重拉背包;提示与重拉帮会照下面的链走。
             if (aboutMe && change.Kind == GuildChangeKind.EmblemChanged) AssetsChanged?.Invoke();
             if (mine)
@@ -2057,10 +2066,13 @@ namespace MmorpgClient.Game.Guild
             }
             int generation = ++_generation;
             ulong player = PlayerId;
-            Busy = true; Status = LoadingMessage; Changed?.Invoke();
+            Busy = true; Status = LoadingMessage;
+            // 先发包再通知界面：订阅者抛异常时绝不中断 _net.Call，防止单飞 Busy 永久卡死。
+            bool settled = false;
             _net.Call(id, request, parser, response =>
             {
-                if (!Current(generation, player)) return;
+                if (settled || !Current(generation, player)) return;
+                settled = true;
                 Busy = false;
                 // 确认委托只在本次回调期间可见。保存再恢复:回调里嵌套发出的请求(同步回包的替身会在返回前就回调)
                 // 不会顶掉外层的委托,外层回调结束后也不会残留到别的回包上。
@@ -2071,7 +2083,8 @@ namespace MmorpgClient.Game.Guild
                 Changed?.Invoke();
             }, error =>
             {
-                if (!Current(generation, player)) return;
+                if (settled || !Current(generation, player)) return;
+                settled = true;
                 Busy = false;
                 if (DefinitelyNotExecuted(error))
                 {
@@ -2089,6 +2102,7 @@ namespace MmorpgClient.Game.Guild
                 }
                 Changed?.Invoke();
             });
+            if (!settled) Changed?.Invoke();
         }
 
         // GameClient.Call 经 RpcStatus.ToLegacyError 交来的错误串:信封错误是 "server tip=N",本地没发出(NotSent)只交出细节原文。
@@ -2148,9 +2162,14 @@ namespace MmorpgClient.Game.Guild
                 {
                     if (!Accept(response.ErrorMessage)) return;
                     if (response.Guild != null) Apply(response.Guild);
-                    Status = response.Status == GuildAssetOrderStatus.Applied ? UiText.Get(UiTextIds.GAME_GUILD_0201) : UiText.Get(UiTextIds.GAME_GUILD_0202);
-                    // 当场扣到账:灵石少了,scene 没有余额推送,重拉背包。还在结算的那一笔,结局另有推送(EMBLEM_CHANGED / EMBLEM_UNLOCK_NOT_CHARGED)。
-                    if (response.Status == GuildAssetOrderStatus.Applied) AssetsChanged?.Invoke();
+                    bool charged = response.Status == GuildAssetOrderStatus.Applied;
+                    if (!charged) Status = UiText.Get(UiTextIds.GAME_GUILD_0202);
+                    // 扣到了账却带着原因:徽记没能解锁(扣款途中帮会解散了),灵石正在原额退回,不能说"已解锁"。
+                    else if (response.ReasonTipId != 0) Status = UiText.Get(UiTextIds.GAME_GUILD_0341);
+                    else Status = UiText.Get(UiTextIds.GAME_GUILD_0201);
+                    // 当场扣到账:灵石少了,scene 没有余额推送,重拉背包。还在结算的那一笔,结局另有推送
+                    // (EMBLEM_CHANGED / EMBLEM_UNLOCK_NOT_CHARGED / EMBLEM_UNLOCK_REFUNDING)。
+                    if (charged) AssetsChanged?.Invoke();
                 });
         }
 

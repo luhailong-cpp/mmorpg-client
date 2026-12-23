@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Reflection;
 using System.Security.Cryptography;
 using System.Text;
 using MmorpgClient.World;
@@ -134,6 +135,8 @@ namespace MmorpgClient.Editor.Unity2DRig
             public float t;
             public float[] pelvisPos;
             public Dictionary<string, float[]> bonePos;
+            public Dictionary<string, float[]> boneScale;
+            public Dictionary<string, string> spriteSwaps;
             public Dictionary<string, float> rot;
         }
 #pragma warning restore 0649
@@ -142,6 +145,13 @@ namespace MmorpgClient.Editor.Unity2DRig
         private const float BipedKneeBlendHalf = 0.12f;
         private const int LegSkinGridCols = 5;
         private const int LegSkinGridRows = 11;
+        private const int SoftWaveGridCols = 7;
+        private const int SoftWaveGridRows = 13;
+        private const float SoftWaveRootLockS = 0.12f;
+        private const float SoftWaveMidBoneS = 0.45f;
+        private const float SoftWaveTipBoneS = 0.78f;
+        private const float SoftWaveTipBlendEndS = 0.82f;
+        private const float SoftWaveAxisEndNormY = 0.10f;
 
         [MenuItem("Tools/Qdao/2D Rig/Build All 2D Skeletal Rigs (30fps)")]
         public static void BuildAllMenu()
@@ -385,7 +395,7 @@ namespace MmorpgClient.Editor.Unity2DRig
             cam.orthographic = true;
             cam.orthographicSize = 11.8f;
             cam.clearFlags = CameraClearFlags.SolidColor;
-            cam.backgroundColor = new Color(0.918f, 0.890f, 0.839f, 1f);
+            cam.backgroundColor = new Color(0.42f, 0.43f, 0.45f, 1f);
             camGo.transform.position = new Vector3(0f, 1.0f, -10f);
 
             var defaultSpriteMat = AssetDatabase.GetBuiltinExtraResource<Material>("Sprites-Default.mat");
@@ -497,7 +507,7 @@ namespace MmorpgClient.Editor.Unity2DRig
             cam.orthographic = true;
             cam.orthographicSize = rows >= 5 ? 24.0f : (rows == 4 ? 19.2f : (rows == 3 ? 13.8f : 9.4f));
             cam.clearFlags = CameraClearFlags.SolidColor;
-            cam.backgroundColor = new Color(0.918f, 0.890f, 0.839f, 1f);
+            cam.backgroundColor = new Color(0.42f, 0.43f, 0.45f, 1f);
             camGo.transform.position = new Vector3(0f, rows >= 4 ? 2.8f : 3.2f, -10f);
 
             // 地面基准红棕细线（核验全员靴底 Root 贴地零悬空）
@@ -554,6 +564,17 @@ namespace MmorpgClient.Editor.Unity2DRig
 
         [MenuItem("Tools/Qdao/2D Rig/Play Sun Wukong in Tianyong City (天墉城实机预览)")]
         public static void PreviewSunWukongInTianyongMenu()
+            => OpenCharacterInTianyongSandbox("01_sun_wukong", "孙悟空 30fps 2D 骨骼");
+
+        [MenuItem("Tools/Qdao/2D Rig/Play Style 7 8-Dir Sun Wukong in Tianyong City (天墉城实机八方向 · 仙灵孙悟空)")]
+        public static void PreviewStyle7SunWukongInTianyongMenu()
+            => OpenCharacterInTianyongSandbox("xl_01_sun_wukong", "Style 7 仙灵·孙悟空 8方向真骨骼");
+
+        [MenuItem("Tools/Qdao/2D Rig/Play Style 7 8-Dir Zhao Yun in Tianyong City (天墉城实机八方向 · 仙灵赵云)")]
+        public static void PreviewStyle7ZhaoYunInTianyongMenu()
+            => OpenCharacterInTianyongSandbox("xl_02_zhao_yun", "Style 7 仙灵·赵云 8方向真骨骼");
+
+        private static void OpenCharacterInTianyongSandbox(string targetCharacterId, string displayLabel)
         {
             const string sandboxScenePath = "Assets/Scenes/World/TianyongSandbox.unity";
             if (!File.Exists(sandboxScenePath))
@@ -571,12 +592,12 @@ namespace MmorpgClient.Editor.Unity2DRig
                 var prop = so.FindProperty("characterId");
                 if (prop != null)
                 {
-                    prop.stringValue = "01_sun_wukong";
+                    prop.stringValue = targetCharacterId;
                     so.ApplyModifiedPropertiesWithoutUndo();
                 }
                 Selection.activeGameObject = bootstrap.gameObject;
             }
-            Debug.Log($"[Qdao2DRig] 已打开天墉城实机场景 {scene.path} 并预设 01_sun_wukong（孙悟空 30fps 2D 骨骼）。请直接点 Unity 顶部 ▶ Play，用 WASD/鼠标跑图，按 J/K/L 测试攻击/施法/受击，按 F6 随时切换孙悟空/冰剑少女！");
+            Debug.Log($"[Qdao2DRig] 已打开天墉城实机场景 {scene.path} 并预设 {targetCharacterId}（{displayLabel}）。请直接点 Unity 顶部 ▶ Play，用 WASD/鼠标八方向跑图，按 J/K/L 测试攻击/施法/受击！");
         }
 
         public static void BuildAllFromCommandLine()
@@ -783,6 +804,771 @@ namespace MmorpgClient.Editor.Unity2DRig
             }
             OpenP2LegacyRemainingShowcaseMenu();
             Debug.Log($"[Qdao2DRig] P2 batch build complete: {builtChars}/{Qdao2DSkeletalRigCatalog.LegacyRemainingCharacterIds.Length} legacy characters + 1 showcase scene saved.");
+        }
+
+        [MenuItem("Tools/Qdao/2D Rig/Showcase/21. Style 7 仙灵人形宠风 名著八方向全员 (200角 · 四大名著各50满员)")]
+        public static void OpenStyle7Xianling8DirShowcaseMenu()
+        {
+            OpenShowcaseSceneForIds(
+                "Assets/Scenes/World/Qdao2DRigShowcase_Style7_Xianling8Dir.unity",
+                Qdao2DSkeletalRigCatalog.Style7XianlingCharacterIds,
+                10,
+                "Style 7 · 仙灵人形宠风名著 200 主角全集（西游 50 + 封神 50 + 三国 50 + 水浒 50 · 完整八方向 30fps）",
+                PrefabOutputFolder);
+        }
+
+        [MenuItem("Tools/Qdao/2D Rig/Build Style 7 Xianling 200 Heroes (8 Directions @ 30fps)")]
+        public static void BuildStyle7FromCommandLine()
+        {
+            AssetDatabase.Refresh(ImportAssetOptions.ForceUpdate);
+            var sharedController = EnsureSharedEightDirAnimatorController();
+            int built = 0;
+            foreach (var id in Qdao2DSkeletalRigCatalog.Style7XianlingCharacterIds)
+            {
+                if (BuildEightDirectionCharacterRig(id, sharedController, saveAndRefresh: false) != null)
+                    built++;
+            }
+            AssetDatabase.SaveAssets();
+            AssetDatabase.Refresh();
+            OpenStyle7Xianling8DirShowcaseMenu();
+            Debug.Log($"[Qdao2DRig] Style 7 Xianling 8-dir batch build complete: {built}/{Qdao2DSkeletalRigCatalog.Style7XianlingCharacterIds.Length} prefabs + 1 showcase scene saved.");
+        }
+
+        private static AnimatorController EnsureSharedEightDirAnimatorController()
+        {
+            const string sharedFolder = "Assets/Art/Characters/2DRig/_Style7_8DirMotion";
+            const string controllerPath = sharedFolder + "/Style7_8Dir.controller";
+            EnsureFolder(sharedFolder);
+
+            const string motionPath = "RigFlipRoot/BodyMotionRoot";
+            var clips = new Dictionary<string, AnimationClip>
+            {
+                ["idle"] = BuildEightDirMotionClip(sharedFolder + "/style7_8dir_idle_30fps.anim", motionPath, true, 1.2f,
+                    new[] { 0f, 0.6f, 1.2f },
+                    new[] { 0f, 0f, 0f },
+                    new[] { 0f, 0.045f, 0f },
+                    new[] { 1f, 0.992f, 1f },
+                    new[] { 1f, 1.016f, 1f },
+                    new[] { 0f, 0f, 0f },
+                    null, -1f),
+                ["run"] = BuildEightDirMotionClip(sharedFolder + "/style7_8dir_run_30fps.anim", motionPath, true, 0.56f,
+                    new[] { 0f, 0.14f, 0.28f, 0.42f, 0.56f },
+                    new[] { 0f, 0.05f, 0f, -0.05f, 0f },
+                    new[] { 0f, 0.24f, 0.02f, 0.24f, 0f },
+                    new[] { 1.04f, 0.96f, 1.04f, 0.96f, 1.04f },
+                    new[] { 0.95f, 1.05f, 0.95f, 1.05f, 0.95f },
+                    new[] { -3.5f, 3.0f, -3.5f, 3.0f, -3.5f },
+                    null, -1f),
+                ["attack"] = BuildEightDirMotionClip(sharedFolder + "/style7_8dir_attack_30fps.anim", motionPath, false, 0.46f,
+                    new[] { 0f, 0.12f, 0.22f, 0.34f, 0.46f },
+                    new[] { 0f, -0.18f, 0.36f, 0.12f, 0f },
+                    new[] { 0f, 0.04f, 0.14f, 0.04f, 0f },
+                    new[] { 1f, 0.94f, 1.10f, 1.02f, 1f },
+                    new[] { 1f, 1.05f, 0.93f, 0.99f, 1f },
+                    new[] { 0f, 7f, -10f, -3f, 0f },
+                    "OnAttackImpact", 0.20f),
+                ["cast"] = BuildEightDirMotionClip(sharedFolder + "/style7_8dir_cast_30fps.anim", motionPath, false, 0.60f,
+                    new[] { 0f, 0.18f, 0.34f, 0.48f, 0.60f },
+                    new[] { 0f, 0f, 0f, 0f, 0f },
+                    new[] { 0f, -0.06f, 0.26f, 0.10f, 0f },
+                    new[] { 1f, 1.06f, 0.94f, 1.01f, 1f },
+                    new[] { 1f, 0.94f, 1.09f, 1.01f, 1f },
+                    new[] { 0f, 3f, -2f, 0f, 0f },
+                    "OnCastRelease", 0.32f),
+                ["hit"] = BuildEightDirMotionClip(sharedFolder + "/style7_8dir_hit_30fps.anim", motionPath, false, 0.36f,
+                    new[] { 0f, 0.08f, 0.20f, 0.36f },
+                    new[] { 0f, -0.24f, -0.08f, 0f },
+                    new[] { 0f, 0.08f, 0.02f, 0f },
+                    new[] { 1f, 1.08f, 1.02f, 1f },
+                    new[] { 1f, 0.91f, 0.98f, 1f },
+                    new[] { 0f, 11f, 4f, 0f },
+                    null, -1f),
+            };
+            return BuildAnimatorController(controllerPath, clips);
+        }
+
+        private static AnimationClip BuildEightDirMotionClip(
+            string clipPath,
+            string targetPath,
+            bool loop,
+            float durationSec,
+            float[] times,
+            float[] posX,
+            float[] posY,
+            float[] scaleX,
+            float[] scaleY,
+            float[] rotZ,
+            string eventName,
+            float eventTimeSec)
+        {
+            if (File.Exists(clipPath)) AssetDatabase.DeleteAsset(clipPath);
+            var clip = new AnimationClip { frameRate = 30f };
+            var settings = AnimationUtility.GetAnimationClipSettings(clip);
+            settings.loopTime = loop;
+            settings.stopTime = durationSec;
+            AnimationUtility.SetAnimationClipSettings(clip, settings);
+
+            AnimationCurve MakeCurve(float[] vals)
+            {
+                var c = new AnimationCurve();
+                for (int i = 0; i < times.Length; i++) c.AddKey(times[i], vals[i]);
+                ApplySmoothTangents(c, loop);
+                return c;
+            }
+
+            clip.SetCurve(targetPath, typeof(Transform), "localPosition.x", MakeCurve(posX));
+            clip.SetCurve(targetPath, typeof(Transform), "localPosition.y", MakeCurve(posY));
+            clip.SetCurve(targetPath, typeof(Transform), "localScale.x", MakeCurve(scaleX));
+            clip.SetCurve(targetPath, typeof(Transform), "localScale.y", MakeCurve(scaleY));
+            clip.SetCurve(targetPath, typeof(Transform), "localEulerAnglesRaw.z", MakeCurve(rotZ));
+
+            if (!string.IsNullOrEmpty(eventName) && eventTimeSec >= 0f)
+                AnimationUtility.SetAnimationEvents(clip, new[] { new AnimationEvent { time = eventTimeSec, functionName = eventName } });
+
+            AssetDatabase.CreateAsset(clip, clipPath);
+            EditorUtility.SetDirty(clip);
+            return clip;
+        }
+
+        [MenuItem("Tools/Qdao/2D Rig/Build & Verify xl_113_wudang_shengmu (无当圣母双刀全向重建+验真)")]
+        public static void BuildAndVerifyXl113FromCommandLine()
+        {
+            string targetId = "xl_113_wudang_shengmu";
+            var args = Environment.GetCommandLineArgs();
+            for (int i = 0; i < args.Length - 1; i++)
+            {
+                if (string.Equals(args[i], "-qdaoCharacterId", StringComparison.OrdinalIgnoreCase) && !string.IsNullOrWhiteSpace(args[i + 1]))
+                {
+                    targetId = args[i + 1].Trim();
+                    break;
+                }
+            }
+
+            AssetDatabase.Refresh(ImportAssetOptions.ForceUpdate);
+            var sharedController = EnsureSharedEightDirAnimatorController();
+            var prefab = BuildEightDirectionCharacterRig(targetId, sharedController, saveAndRefresh: true);
+            if (prefab == null)
+                throw new InvalidOperationException($"Failed to build 8-direction 2D rig prefab for {targetId}");
+
+            VerifyAndRenderEightDirRigInUnity(targetId, prefab);
+        }
+
+        private static void VerifyAndRenderEightDirRigInUnity(string characterId, GameObject prefab)
+        {
+            string verifyOutDir = Path.GetFullPath(Path.Combine(Directory.GetCurrentDirectory(), ".codex-artifacts", "xl_113_rig_verify"));
+            Directory.CreateDirectory(verifyOutDir);
+
+            var deformMethod = typeof(SpriteSkin).GetMethod("DeformForPreviewUpdate", BindingFlags.Instance | BindingFlags.NonPublic);
+            if (deformMethod == null)
+                throw new InvalidOperationException("Missing SpriteSkin.DeformForPreviewUpdate via reflection.");
+
+            EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
+            var instance = (GameObject)PrefabUtility.InstantiatePrefab(prefab);
+            instance.transform.position = Vector3.zero;
+            var actorCtrl = instance.GetComponent<Qdao2DSkeletalActorController>();
+            if (actorCtrl == null)
+                throw new InvalidOperationException($"Missing Qdao2DSkeletalActorController on {characterId}");
+
+            var camGo = new GameObject("VerifyCamera");
+            var cam = camGo.AddComponent<Camera>();
+            cam.orthographic = true;
+            cam.orthographicSize = 4.9f;
+            cam.clearFlags = CameraClearFlags.SolidColor;
+            cam.backgroundColor = new Color(0.93f, 0.92f, 0.89f, 1f);
+            camGo.transform.position = new Vector3(0f, 3.85f, -10f);
+
+            var defaultSpriteMat = AssetDatabase.GetBuiltinExtraResource<Material>("Sprites-Default.mat");
+            var lineGo = new GameObject("GroundLine");
+            var lr = lineGo.AddComponent<LineRenderer>();
+            lr.useWorldSpace = true;
+            lr.positionCount = 2;
+            lr.startWidth = 0.04f;
+            lr.endWidth = 0.04f;
+            lr.startColor = new Color(0.82f, 0.30f, 0.25f, 0.75f);
+            lr.endColor = new Color(0.82f, 0.30f, 0.25f, 0.75f);
+            lr.SetPosition(0, new Vector3(-3.8f, 0f, 0.2f));
+            lr.SetPosition(1, new Vector3(3.8f, 0f, 0.2f));
+            if (defaultSpriteMat != null) lr.sharedMaterial = defaultSpriteMat;
+
+            try
+            {
+                string[] canonTags = { "N", "NE", "E", "SE", "S" };
+                var viewMap = new Dictionary<string, GameObject>(StringComparer.Ordinal);
+                var clipMap = new Dictionary<string, Dictionary<string, AnimationClip>>(StringComparer.Ordinal);
+                foreach (var tag in canonTags)
+                {
+                    var viewTf = instance.transform.Find($"RigFlipRoot/View_{tag}");
+                    if (viewTf == null)
+                        throw new InvalidOperationException($"Missing View_{tag} on {characterId}");
+                    viewMap[tag] = viewTf.gameObject;
+                    clipMap[tag] = VerifyDirectionalViewAndCollectClips(characterId, tag, viewTf.gameObject, deformMethod);
+                }
+                actorCtrl.SetDirection8(3);
+
+                // Render 1: 8 directions x 3 idle phases (wave inspection)
+                RenderEightDirClipMatrix(
+                    actorCtrl, viewMap, clipMap, deformMethod, cam,
+                    new[] { 0.0f, 0.25f, 0.50f }, "idle",
+                    Path.Combine(verifyOutDir, "unity_8dir_idle_wave.png"));
+
+                // Render 2: 8 directions x 4 run phases
+                RenderEightDirClipMatrix(
+                    actorCtrl, viewMap, clipMap, deformMethod, cam,
+                    new[] { 0.0f, 0.25f, 0.50f, 0.75f }, "run",
+                    Path.Combine(verifyOutDir, "unity_8dir_run_phases.png"));
+
+                // Render 3: SE & NW combat clips (attack / cast / hit)
+                RenderCombatClipMatrix(
+                    actorCtrl, viewMap, clipMap, deformMethod, cam,
+                    Path.Combine(verifyOutDir, "unity_combat_SE_NW_phases.png"));
+
+                Debug.Log($"[Qdao2DRig] VERIFY PASS: {characterId} dual blades, hand bone tracking, and 3-bone soft-wave hair/skirt SpriteSkins verified across all 5 canonical views & 8 directions -> {verifyOutDir}");
+            }
+            finally
+            {
+                UnityEngine.Object.DestroyImmediate(lineGo);
+                UnityEngine.Object.DestroyImmediate(camGo);
+                UnityEngine.Object.DestroyImmediate(instance);
+            }
+        }
+
+        private static Dictionary<string, AnimationClip> VerifyDirectionalViewAndCollectClips(
+            string characterId,
+            string dirTag,
+            GameObject viewGo,
+            MethodInfo deformMethod)
+        {
+            // Activate temporarily so SpriteSkin validation & animation sampling execute cleanly
+            viewGo.SetActive(true);
+            var animator = viewGo.GetComponent<Animator>();
+            if (animator == null || animator.runtimeAnimatorController == null)
+                throw new InvalidOperationException($"Missing Animator/Controller on {characterId} View_{dirTag}");
+
+            var clips = new Dictionary<string, AnimationClip>(StringComparer.Ordinal);
+            foreach (var clip in animator.runtimeAnimatorController.animationClips)
+            {
+                if (clip == null) continue;
+                string prefix = $"{characterId}_{dirTag}_";
+                string suffix = "_30fps";
+                string key = clip.name;
+                if (key.StartsWith(prefix, StringComparison.Ordinal)) key = key.Substring(prefix.Length);
+                if (key.EndsWith(suffix, StringComparison.Ordinal)) key = key.Substring(0, key.Length - suffix.Length);
+                clips[key] = clip;
+            }
+
+            if (!clips.ContainsKey("idle") || !clips.ContainsKey("run"))
+                throw new InvalidOperationException($"Missing idle/run clips on {characterId} View_{dirTag}");
+            if ((dirTag == "SE" || dirTag == "NE") && (!clips.ContainsKey("attack") || !clips.ContainsKey("cast") || !clips.ContainsKey("hit")))
+                throw new InvalidOperationException($"Missing combat clips on {characterId} View_{dirTag}");
+
+            Transform weaponMainTf = FindChildRecursive(viewGo.transform, "Part_weapon_main");
+            Transform weaponOffTf = FindChildRecursive(viewGo.transform, "Part_weapon_offhand");
+            if (weaponMainTf == null || weaponOffTf == null)
+                throw new InvalidOperationException($"View_{dirTag} must contain both Part_weapon_main and Part_weapon_offhand.");
+
+            var mainSr = weaponMainTf.GetComponent<SpriteRenderer>();
+            var offSr = weaponOffTf.GetComponent<SpriteRenderer>();
+            if (mainSr == null || mainSr.sprite == null || offSr == null || offSr.sprite == null)
+                throw new InvalidOperationException($"View_{dirTag} dual weapon SpriteRenderers lack assigned Sprites.");
+
+            Transform mainWeaponBone = weaponMainTf.parent;
+            Transform offWeaponBone = weaponOffTf.parent;
+            Transform mainArmBone = mainWeaponBone != null ? mainWeaponBone.parent : null;
+            Transform offArmBone = offWeaponBone != null ? offWeaponBone.parent : null;
+            if (mainWeaponBone == null || offWeaponBone == null || mainArmBone == null || offArmBone == null ||
+                !mainWeaponBone.name.StartsWith("Bone_Weapon", StringComparison.Ordinal) ||
+                !offWeaponBone.name.StartsWith("Bone_Weapon", StringComparison.Ordinal) ||
+                !mainArmBone.name.StartsWith("Bone_Arm", StringComparison.Ordinal) ||
+                !offArmBone.name.StartsWith("Bone_Arm", StringComparison.Ordinal) ||
+                mainArmBone == offArmBone)
+            {
+                throw new InvalidOperationException(
+                    $"View_{dirTag} weapons must attach to two distinct hand/arm hierarchies (main={mainArmBone?.name}, off={offArmBone?.name}).");
+            }
+
+            // Check 3-bone soft-wave SpriteSkins on hair and skirts
+            var softSkins = new List<SpriteSkin>();
+            foreach (var skin in viewGo.GetComponentsInChildren<SpriteSkin>(true))
+            {
+                if (skin.gameObject.name.Contains("leg_")) continue;
+                var sr = skin.GetComponent<SpriteRenderer>();
+                var sprite = sr != null ? sr.sprite : null;
+                if (sprite == null || sprite.GetBones().Length != 3 || sprite.GetBindPoses().Length != 3)
+                    throw new InvalidOperationException($"View_{dirTag} soft-wave {skin.gameObject.name} missing 3-bone sprite data.");
+                if (skin.rootTransform == null || skin.boneTransforms == null || skin.boneTransforms.Length != 3)
+                    throw new InvalidOperationException($"View_{dirTag} soft-wave {skin.gameObject.name} invalid SpriteSkin boneTransforms.");
+                for (int bi = 0; bi < 3; bi++)
+                    if (skin.boneTransforms[bi] == null)
+                        throw new InvalidOperationException($"View_{dirTag} soft-wave {skin.gameObject.name} null bone at index {bi}.");
+                softSkins.Add(skin);
+            }
+            if (softSkins.Count < 3)
+                throw new InvalidOperationException($"View_{dirTag} expected at least 3 soft-wave SpriteSkin parts (hair + skirts), found {softSkins.Count}.");
+
+            float restMainDist = Vector3.Distance(mainWeaponBone.position, mainArmBone.position);
+            float restOffDist = Vector3.Distance(offWeaponBone.position, offArmBone.position);
+
+            foreach (var kv in clips)
+            {
+                var clip = kv.Value;
+                float dur = Mathf.Max(0.05f, clip.length);
+                float maxWaveAngle = 0f;
+                for (int s = 0; s <= 4; s++)
+                {
+                    float t = dur * (s / 4f);
+                    clip.SampleAnimation(viewGo, t);
+                    foreach (var skin in viewGo.GetComponentsInChildren<SpriteSkin>(true))
+                        deformMethod.Invoke(skin, null);
+
+                    float curMainDist = Vector3.Distance(mainWeaponBone.position, mainArmBone.position);
+                    float curOffDist = Vector3.Distance(offWeaponBone.position, offArmBone.position);
+                    if (Mathf.Abs(curMainDist - restMainDist) > 0.005f || Mathf.Abs(curOffDist - restOffDist) > 0.005f)
+                    {
+                        throw new InvalidOperationException(
+                            $"View_{dirTag} clip {kv.Key} t={t:F3}: weapon drifted from parent arm bone (main={curMainDist:F4} vs {restMainDist:F4}, off={curOffDist:F4} vs {restOffDist:F4}).");
+                    }
+
+                    foreach (var skin in softSkins)
+                    {
+                        for (int bi = 1; bi < 3; bi++)
+                        {
+                            float z = Mathf.DeltaAngle(0f, skin.boneTransforms[bi].localEulerAngles.z);
+                            if (Mathf.Abs(z) > maxWaveAngle) maxWaveAngle = Mathf.Abs(z);
+                        }
+                    }
+                }
+                if (maxWaveAngle < 1.0f)
+                    throw new InvalidOperationException($"View_{dirTag} clip {kv.Key} showed negligible soft-wave bone motion (max={maxWaveAngle:F2} deg).");
+            }
+
+            viewGo.SetActive(false);
+            return clips;
+        }
+
+        private static Transform FindChildRecursive(Transform root, string exactName)
+        {
+            foreach (var tf in root.GetComponentsInChildren<Transform>(true))
+                if (string.Equals(tf.name, exactName, StringComparison.Ordinal)) return tf;
+            return null;
+        }
+
+        private static void RenderEightDirClipMatrix(
+            Qdao2DSkeletalActorController actorCtrl,
+            Dictionary<string, GameObject> viewMap,
+            Dictionary<string, Dictionary<string, AnimationClip>> clipMap,
+            MethodInfo deformMethod,
+            Camera cam,
+            float[] normalizedSamples,
+            string clipKey,
+            string outputPngPath)
+        {
+            string[] dirs8 = { "N", "NE", "E", "SE", "S", "SW", "W", "NW" };
+            const int cellW = 280;
+            const int cellH = 280;
+            int rows = normalizedSamples.Length;
+            int cols = dirs8.Length;
+            var composite = new Texture2D(cols * cellW, rows * cellH, TextureFormat.RGBA32, false);
+            var rt = new RenderTexture(cellW, cellH, 24, RenderTextureFormat.ARGB32, RenderTextureReadWrite.sRGB);
+            rt.Create();
+            var cellTex = new Texture2D(cellW, cellH, TextureFormat.RGBA32, false);
+            var prevActive = RenderTexture.active;
+
+            try
+            {
+                cam.targetTexture = rt;
+                actorCtrl.SetDirection8(0);
+                clipMap["N"][clipKey].SampleAnimation(viewMap["N"], 0.001f);
+                foreach (var skin in viewMap["N"].GetComponentsInChildren<SpriteSkin>(true))
+                    deformMethod.Invoke(skin, null);
+                cam.Render();
+                for (int r = 0; r < rows; r++)
+                {
+                    int texRowY = (rows - 1 - r) * cellH; // top-to-bottom row ordering in composite
+                    for (int c = 0; c < cols; c++)
+                    {
+                        actorCtrl.SetDirection8(c);
+                        string canon = c == 5 ? "SE" : (c == 6 ? "E" : (c == 7 ? "NE" : dirs8[c]));
+                        var viewGo = viewMap[canon];
+                        var clip = clipMap[canon][clipKey];
+                        clip.SampleAnimation(viewGo, Mathf.Max(0.001f, clip.length) * normalizedSamples[r]);
+                        foreach (var skin in viewGo.GetComponentsInChildren<SpriteSkin>(true))
+                            deformMethod.Invoke(skin, null);
+
+                        cam.Render();
+                        RenderTexture.active = rt;
+                        cellTex.ReadPixels(new Rect(0, 0, cellW, cellH), 0, 0, false);
+                        cellTex.Apply(false, false);
+                        composite.SetPixels(c * cellW, texRowY, cellW, cellH, cellTex.GetPixels());
+                    }
+                }
+                composite.Apply(false, false);
+                File.WriteAllBytes(outputPngPath, composite.EncodeToPNG());
+            }
+            finally
+            {
+                cam.targetTexture = null;
+                RenderTexture.active = prevActive;
+                rt.Release();
+                UnityEngine.Object.DestroyImmediate(rt);
+                UnityEngine.Object.DestroyImmediate(cellTex);
+                UnityEngine.Object.DestroyImmediate(composite);
+            }
+        }
+
+        private static void RenderCombatClipMatrix(
+            Qdao2DSkeletalActorController actorCtrl,
+            Dictionary<string, GameObject> viewMap,
+            Dictionary<string, Dictionary<string, AnimationClip>> clipMap,
+            MethodInfo deformMethod,
+            Camera cam,
+            string outputPngPath)
+        {
+            var rowsSpec = new (int dir8, string canon, string clipKey, float[] norms)[]
+            {
+                (3, "SE", "attack", new[] { 0.0f, 0.27f, 0.47f, 0.72f }),
+                (7, "NE", "attack", new[] { 0.0f, 0.27f, 0.47f, 0.72f }),
+                (3, "SE", "cast",   new[] { 0.0f, 0.28f, 0.55f, 0.80f }),
+                (7, "NE", "cast",   new[] { 0.0f, 0.28f, 0.55f, 0.80f }),
+                (3, "SE", "hit",    new[] { 0.0f, 0.34f, 0.67f, 1.00f }),
+                (7, "NE", "hit",    new[] { 0.0f, 0.34f, 0.67f, 1.00f }),
+            };
+            const int cellW = 300;
+            const int cellH = 300;
+            int rows = rowsSpec.Length;
+            int cols = 4;
+            var composite = new Texture2D(cols * cellW, rows * cellH, TextureFormat.RGBA32, false);
+            var rt = new RenderTexture(cellW, cellH, 24, RenderTextureFormat.ARGB32, RenderTextureReadWrite.sRGB);
+            rt.Create();
+            var cellTex = new Texture2D(cellW, cellH, TextureFormat.RGBA32, false);
+            var prevActive = RenderTexture.active;
+
+            try
+            {
+                cam.targetTexture = rt;
+                for (int r = 0; r < rows; r++)
+                {
+                    var spec = rowsSpec[r];
+                    int texRowY = (rows - 1 - r) * cellH;
+                    actorCtrl.SetDirection8(spec.dir8);
+                    var viewGo = viewMap[spec.canon];
+                    var clip = clipMap[spec.canon][spec.clipKey];
+                    for (int c = 0; c < cols; c++)
+                    {
+                        float t = Mathf.Max(0.001f, clip.length) * spec.norms[c];
+                        if (spec.clipKey == "hit" && c >= 1 && c <= 2) actorCtrl.SetExpressionHit();
+                        else actorCtrl.SetExpressionNormal();
+                        clip.SampleAnimation(viewGo, t);
+                        foreach (var skin in viewGo.GetComponentsInChildren<SpriteSkin>(true))
+                            deformMethod.Invoke(skin, null);
+
+                        cam.Render();
+                        RenderTexture.active = rt;
+                        cellTex.ReadPixels(new Rect(0, 0, cellW, cellH), 0, 0, false);
+                        cellTex.Apply(false, false);
+                        composite.SetPixels(c * cellW, texRowY, cellW, cellH, cellTex.GetPixels());
+                    }
+                }
+                actorCtrl.SetExpressionNormal();
+                composite.Apply(false, false);
+                File.WriteAllBytes(outputPngPath, composite.EncodeToPNG());
+            }
+            finally
+            {
+                cam.targetTexture = null;
+                RenderTexture.active = prevActive;
+                rt.Release();
+                UnityEngine.Object.DestroyImmediate(rt);
+                UnityEngine.Object.DestroyImmediate(cellTex);
+                UnityEngine.Object.DestroyImmediate(composite);
+            }
+        }
+
+        [MenuItem("Tools/Qdao/2D Rig/Build Style 7 Pilot 2 Heroes (Sun Wukong + Zhao Yun · True 5-Rig 8-Dir)")]
+        public static void BuildStyle7Pilot2FromCommandLine()
+        {
+            AssetDatabase.Refresh(ImportAssetOptions.ForceUpdate);
+            var sharedController = EnsureSharedEightDirAnimatorController();
+            string[] pilotIds = { "xl_01_sun_wukong", "xl_02_zhao_yun" };
+            int built = 0;
+            foreach (var id in pilotIds)
+            {
+                if (BuildEightDirectionCharacterRig(id, sharedController, saveAndRefresh: false) != null)
+                    built++;
+            }
+            AssetDatabase.SaveAssets();
+            AssetDatabase.Refresh();
+            OpenShowcaseSceneForIds(
+                "Assets/Scenes/World/Qdao2DRigShowcase_Style7_Pilot2_TrueSkeletal8Dir.unity",
+                pilotIds,
+                2,
+                "Style 7 真骨骼八方向试样（孙悟空 + 赵云 · 8 方向屈膝真跑步 + SE/NW 双向战斗）",
+                PrefabOutputFolder);
+            Debug.Log($"[Qdao2DRig] Style 7 Pilot 2 true skeletal 8-dir build complete: {built}/{pilotIds.Length}");
+        }
+
+        private static bool BuildDirectionalSkeletalSubRig(
+            string characterId,
+            string dirTag,
+            string subRigRoot,
+            Transform viewGoTransform,
+            Qdao2DSkeletalActorController ownerCtrl,
+            out Animator subAnimator,
+            out SpriteRenderer headRenderer,
+            out Sprite normalHeadSprite,
+            out Sprite hitHeadSprite)
+        {
+            subAnimator = null;
+            headRenderer = null;
+            normalHeadSprite = null;
+            hitHeadSprite = null;
+
+            string blueprintAssetPath = $"{subRigRoot}/rig_blueprint.json";
+            if (!File.Exists(blueprintAssetPath)) return false;
+
+            var bp = JsonConvert.DeserializeObject<Blueprint>(File.ReadAllText(blueprintAssetPath));
+            if (bp == null || bp.layout == null || bp.layout.bones == null || bp.layout.parts == null) return false;
+
+            string partsFolder = $"{subRigRoot}/Parts";
+            string animFolder = $"{subRigRoot}/Animations30fps";
+            string subId = $"{characterId}_{dirTag}";
+            string spriteLibraryPath = $"{subRigRoot}/{subId}_SpriteLibrary.asset";
+            string controllerPath = $"{animFolder}/{subId}_2DRig.controller";
+            EnsureFolder(animFolder);
+
+            bool usesKneeBones = BlueprintUsesKneeBones(bp);
+            var usedRotBones = CollectUsedRotBones(bp);
+            var sprites = new Dictionary<string, Sprite>(StringComparer.Ordinal);
+            if (bp.partAssets != null)
+            {
+                foreach (var rec in bp.partAssets)
+                {
+                    var assetPath = $"{partsFolder}/{rec.id}.png";
+                    string kneeBoneName = usesKneeBones ? ResolveKneeBoneName(rec.id) : null;
+                    (string softMidBone, string softTipBone) = ResolveActiveSoftWaveBones(rec.id, usedRotBones);
+                    ConfigurePartSpriteImporter(assetPath, rec.pivot, bp.layout.pixelsPerUnit, kneeBoneName, softMidBone, softTipBone);
+                    var sprite = AssetDatabase.LoadAssetAtPath<Sprite>(assetPath);
+                    if (sprite != null) sprites[rec.id] = sprite;
+                }
+            }
+
+            var spriteLib = BuildOrUpdateSpriteLibrary(spriteLibraryPath, bp.layout.expressionSwaps, sprites);
+            float ppu = Mathf.Max(1f, bp.layout.pixelsPerUnit);
+
+            var bonesByName = new Dictionary<string, Transform>(StringComparer.Ordinal);
+            var boneSpecByName = new Dictionary<string, BoneSpec>(StringComparer.Ordinal);
+            var bonePaths = new Dictionary<string, string>(StringComparer.Ordinal);
+            var partPaths = new Dictionary<string, string>(StringComparer.Ordinal);
+            var restLocalPos = new Dictionary<string, Vector3>(StringComparer.Ordinal);
+
+            foreach (var b in bp.layout.bones) boneSpecByName[b.name] = b;
+            foreach (var b in bp.layout.bones)
+            {
+                var bGo = new GameObject(b.name);
+                var parentTf = string.IsNullOrEmpty(b.parent) ? viewGoTransform : bonesByName[b.parent];
+                bGo.transform.SetParent(parentTf, false);
+
+                Vector3 localPos = Vector3.zero;
+                if (!string.IsNullOrEmpty(b.parent))
+                {
+                    var pSpec = boneSpecByName[b.parent];
+                    localPos = new Vector3((b.pos[0] - pSpec.pos[0]) / ppu, (pSpec.pos[1] - b.pos[1]) / ppu, 0f);
+                }
+                bGo.transform.localPosition = localPos;
+                bGo.transform.localRotation = Quaternion.identity;
+                bonesByName[b.name] = bGo.transform;
+                restLocalPos[b.name] = localPos;
+                bonePaths[b.name] = AnimationUtility.CalculateTransformPath(bGo.transform, viewGoTransform);
+            }
+
+            foreach (var p in bp.layout.parts)
+            {
+                if (!sprites.TryGetValue(p.id, out var sprite)) continue;
+                var partGo = new GameObject($"Part_{p.id}");
+                partGo.transform.SetParent(bonesByName[p.bone], false);
+                float ox = (p.offset != null && p.offset.Length > 0 ? p.offset[0] : 0f) / ppu;
+                float oy = -(p.offset != null && p.offset.Length > 1 ? p.offset[1] : 0f) / ppu;
+                partGo.transform.localPosition = new Vector3(ox, oy, 0f);
+                partGo.transform.localRotation = Quaternion.Euler(0f, 0f, p.restAngle);
+
+                var sr = partGo.AddComponent<SpriteRenderer>();
+                sr.sprite = sprite;
+                sr.sortingOrder = p.order;
+                partPaths[p.id] = AnimationUtility.CalculateTransformPath(partGo.transform, viewGoTransform);
+
+                string kneeBoneName = usesKneeBones ? ResolveKneeBoneName(p.id) : null;
+                (string softMidBone, string softTipBone) = ResolveActiveSoftWaveBones(p.id, usedRotBones);
+                AttachSpriteSkinBonesIfPresent(partGo, viewGoTransform, sprite, kneeBoneName, softMidBone, softTipBone, bonesByName, restLocalPos, bonePaths);
+
+                if (bp.layout.expressionSwaps != null && bp.layout.expressionSwaps.TryGetValue(p.id, out var swapSpec))
+                {
+                    var category = string.IsNullOrEmpty(swapSpec.category) ? "Face" : swapSpec.category;
+                    var resolver = partGo.AddComponent<SpriteResolver>();
+                    resolver.SetCategoryAndLabel(category, "Normal");
+                    if (headRenderer == null)
+                    {
+                        headRenderer = sr;
+                        if (swapSpec.entries != null)
+                        {
+                            if (swapSpec.entries.TryGetValue("Normal", out var normId)) sprites.TryGetValue(normId, out normalHeadSprite);
+                            if (swapSpec.entries.TryGetValue("Hit", out var hitId)) sprites.TryGetValue(hitId, out hitHeadSprite);
+                        }
+                    }
+                }
+                else if (headRenderer == null && (p.id == "head_normal" || p.id == "head_back"))
+                {
+                    headRenderer = sr;
+                    normalHeadSprite = sprite;
+                    sprites.TryGetValue("head_hit", out hitHeadSprite);
+                }
+            }
+
+            if (spriteLib != null)
+            {
+                var libComp = viewGoTransform.gameObject.AddComponent<SpriteLibrary>();
+                libComp.spriteLibraryAsset = spriteLib;
+            }
+
+            var builtClips = new Dictionary<string, AnimationClip>(StringComparer.Ordinal);
+            if (bp.clips != null)
+            {
+                foreach (var kv in bp.clips)
+                    builtClips[kv.Key] = BuildSmooth30FpsClip(subId, animFolder, kv.Key, kv.Value, bonePaths, restLocalPos, ppu, partPaths, sprites);
+            }
+            var subController = BuildAnimatorController(controllerPath, builtClips);
+
+            subAnimator = viewGoTransform.gameObject.AddComponent<Animator>();
+            subAnimator.runtimeAnimatorController = subController;
+            subAnimator.updateMode = AnimatorUpdateMode.Normal;
+            subAnimator.cullingMode = AnimatorCullingMode.AlwaysAnimate;
+
+            var relay = viewGoTransform.gameObject.AddComponent<Qdao2DRigAnimationEventRelay>();
+            relay.Bind(ownerCtrl);
+            return true;
+        }
+
+        private static GameObject BuildEightDirectionCharacterRig(string characterId, AnimatorController sharedController, bool saveAndRefresh)
+        {
+            string dirsFolder = $"{RigArtBaseRoot}/{characterId}/directions";
+            string[] canonicalTags = { "N", "NE", "E", "SE", "S" };
+            var sprites5 = new Sprite[5];
+            var hasSubRig5 = new bool[5];
+            for (int i = 0; i < canonicalTags.Length; i++)
+            {
+                string subBp = $"{RigArtBaseRoot}/{characterId}/rig_{canonicalTags[i]}/rig_blueprint.json";
+                hasSubRig5[i] = File.Exists(subBp);
+                if (hasSubRig5[i]) continue;
+
+                string pngPath = $"{dirsFolder}/dir_{canonicalTags[i]}.png";
+                if (!File.Exists(pngPath))
+                {
+                    Debug.LogWarning($"[Qdao2DRig] Missing 8-dir sprite {pngPath}, skipping {characterId}");
+                    return null;
+                }
+                var ti = AssetImporter.GetAtPath(pngPath) as TextureImporter;
+                if (ti != null)
+                {
+                    bool changed = false;
+                    if (ti.textureType != TextureImporterType.Sprite) { ti.textureType = TextureImporterType.Sprite; changed = true; }
+                    if (ti.spriteImportMode != SpriteImportMode.Single) { ti.spriteImportMode = SpriteImportMode.Single; changed = true; }
+                    if (Mathf.Abs(ti.spritePixelsPerUnit - 104f) > 0.01f) { ti.spritePixelsPerUnit = 104f; changed = true; }
+                    if (ti.mipmapEnabled) { ti.mipmapEnabled = false; changed = true; }
+                    if (ti.alphaIsTransparency != true) { ti.alphaIsTransparency = true; changed = true; }
+                    if (ti.textureCompression != TextureImporterCompression.Uncompressed) { ti.textureCompression = TextureImporterCompression.Uncompressed; changed = true; }
+                    if (ti.maxTextureSize < 1024) { ti.maxTextureSize = 1024; changed = true; }
+                    var tis = new TextureImporterSettings();
+                    ti.ReadTextureSettings(tis);
+                    if (tis.spriteAlignment != (int)SpriteAlignment.Custom || Vector2.Distance(tis.spritePivot, new Vector2(0.5f, 0.045f)) > 0.002f)
+                    {
+                        tis.spriteAlignment = (int)SpriteAlignment.Custom;
+                        tis.spritePivot = new Vector2(0.5f, 0.045f);
+                        ti.SetTextureSettings(tis);
+                        changed = true;
+                    }
+                    if (changed) ti.SaveAndReimport();
+                }
+                sprites5[i] = AssetDatabase.LoadAssetAtPath<Sprite>(pngPath);
+                if (sprites5[i] == null)
+                {
+                    Debug.LogWarning($"[Qdao2DRig] Failed loading Sprite at {pngPath}");
+                    return null;
+                }
+            }
+
+            EnsureFolder(PrefabOutputFolder);
+            EnsureFolder(ResourcesPrefabOutputFolder);
+            string prefabOutputPath = $"{PrefabOutputFolder}/{characterId}_2DRig.prefab";
+            string resourcesPrefabOutputPath = $"{ResourcesPrefabOutputFolder}/{characterId}_2DRig.prefab";
+
+            var rootGo = new GameObject($"{characterId}_2DRig");
+            try
+            {
+                var sg = rootGo.AddComponent<SortingGroup>();
+                sg.sortingOrder = 0;
+
+                var flipRoot = new GameObject("RigFlipRoot").transform;
+                flipRoot.SetParent(rootGo.transform, false);
+
+                var motionRoot = new GameObject("BodyMotionRoot").transform;
+                motionRoot.SetParent(flipRoot, false);
+
+                var actorCtrl = rootGo.AddComponent<Qdao2DSkeletalActorController>();
+                bool anyStaticView = false;
+                var views5 = new Transform[5];
+                var animators5 = new Animator[5];
+                var headRenderers5 = new SpriteRenderer[5];
+                var normalHeads5 = new Sprite[5];
+                var hitHeads5 = new Sprite[5];
+
+                for (int i = 0; i < canonicalTags.Length; i++)
+                {
+                    var viewGo = new GameObject($"View_{canonicalTags[i]}");
+                    if (hasSubRig5[i])
+                    {
+                        viewGo.transform.SetParent(flipRoot, false);
+                        string subRoot = $"{RigArtBaseRoot}/{characterId}/rig_{canonicalTags[i]}";
+                        BuildDirectionalSkeletalSubRig(
+                            characterId, canonicalTags[i], subRoot, viewGo.transform, actorCtrl,
+                            out animators5[i], out headRenderers5[i], out normalHeads5[i], out hitHeads5[i]);
+                    }
+                    else
+                    {
+                        anyStaticView = true;
+                        viewGo.transform.SetParent(motionRoot, false);
+                        var sr = viewGo.AddComponent<SpriteRenderer>();
+                        sr.sprite = sprites5[i];
+                        sr.sortingOrder = 10;
+                    }
+                    views5[i] = viewGo.transform;
+                }
+
+                Animator rootAnimator = null;
+                if (anyStaticView)
+                {
+                    rootAnimator = rootGo.AddComponent<Animator>();
+                    rootAnimator.runtimeAnimatorController = sharedController;
+                    rootAnimator.updateMode = AnimatorUpdateMode.Normal;
+                    rootAnimator.cullingMode = AnimatorCullingMode.AlwaysAnimate;
+                    for (int i = 0; i < 5; i++)
+                        if (animators5[i] == null) animators5[i] = rootAnimator;
+                }
+
+                actorCtrl.ConfigureBindings(animators5[3] ?? rootAnimator, flipRoot, headRenderers5[3], normalHeads5[3], hitHeads5[3]);
+                actorCtrl.ConfigureEightDirectionViews(views5, animators5, headRenderers5, normalHeads5, hitHeads5);
+                actorCtrl.SetDirection8(3); // default SE
+
+                var prefab = PrefabUtility.SaveAsPrefabAsset(rootGo, prefabOutputPath);
+                PrefabUtility.SaveAsPrefabAsset(rootGo, resourcesPrefabOutputPath);
+                if (saveAndRefresh)
+                {
+                    AssetDatabase.SaveAssets();
+                    AssetDatabase.Refresh();
+                }
+                return prefab;
+            }
+            finally
+            {
+                UnityEngine.Object.DestroyImmediate(rootGo);
+            }
         }
 
         [MenuItem("Tools/Qdao/2D Rig/Showcase/20. P3 Style 6 厚涂绘本生态全员 (8灵宠 + 8怪物 + 6坐骑)")]
@@ -1001,6 +1787,7 @@ namespace MmorpgClient.Editor.Unity2DRig
 
             var effectiveId = string.IsNullOrWhiteSpace(bp.characterId) ? characterId : bp.characterId;
             bool usesKneeBones = BlueprintUsesKneeBones(bp);
+            var usedRotBones = CollectUsedRotBones(bp);
             EnsureFolder(animFolder);
             EnsureFolder(prefabOutputFolder);
             EnsureFolder(resourcesPrefabOutputFolder);
@@ -1013,7 +1800,8 @@ namespace MmorpgClient.Editor.Unity2DRig
                 {
                     var assetPath = $"{partsFolder}/{rec.id}.png";
                     string kneeBoneName = usesKneeBones ? ResolveKneeBoneName(rec.id) : null;
-                    ConfigurePartSpriteImporter(assetPath, rec.pivot, bp.layout.pixelsPerUnit, kneeBoneName);
+                    (string softMidBone, string softTipBone) = ResolveActiveSoftWaveBones(rec.id, usedRotBones);
+                    ConfigurePartSpriteImporter(assetPath, rec.pivot, bp.layout.pixelsPerUnit, kneeBoneName, softMidBone, softTipBone);
                     var sprite = AssetDatabase.LoadAssetAtPath<Sprite>(assetPath);
                     if (sprite != null) sprites[rec.id] = sprite;
                 }
@@ -1036,6 +1824,7 @@ namespace MmorpgClient.Editor.Unity2DRig
                 var bonesByName = new Dictionary<string, Transform>(StringComparer.Ordinal);
                 var boneSpecByName = new Dictionary<string, BoneSpec>(StringComparer.Ordinal);
                 var bonePaths = new Dictionary<string, string>(StringComparer.Ordinal);
+                var partPaths = new Dictionary<string, string>(StringComparer.Ordinal);
                 var restLocalPos = new Dictionary<string, Vector3>(StringComparer.Ordinal);
 
                 foreach (var b in bp.layout.bones) boneSpecByName[b.name] = b;
@@ -1083,36 +1872,11 @@ namespace MmorpgClient.Editor.Unity2DRig
                     var sr = partGo.AddComponent<SpriteRenderer>();
                     sr.sprite = sprite;
                     sr.sortingOrder = p.order;
+                    partPaths[p.id] = AnimationUtility.CalculateTransformPath(partGo.transform, rootGo.transform);
 
                     string kneeBoneName = usesKneeBones ? ResolveKneeBoneName(p.id) : null;
-                    if (!string.IsNullOrEmpty(kneeBoneName))
-                    {
-                        var spriteBones = sprite.GetBones();
-                        var bindPoses = sprite.GetBindPoses();
-                        if (spriteBones != null && spriteBones.Length == 2 && bindPoses.Length == 2)
-                        {
-                            var thighGo = new GameObject("SkinBone_Thigh");
-                            thighGo.transform.SetParent(partGo.transform, false);
-                            thighGo.transform.localPosition = spriteBones[0].position;
-                            thighGo.transform.localRotation = spriteBones[0].rotation;
-                            thighGo.transform.localScale = Vector3.one;
-
-                            var kneeGo = new GameObject(kneeBoneName);
-                            kneeGo.transform.SetParent(thighGo.transform, false);
-                            kneeGo.transform.localPosition = spriteBones[1].position;
-                            kneeGo.transform.localRotation = spriteBones[1].rotation;
-                            kneeGo.transform.localScale = Vector3.one;
-
-                            var skin = partGo.AddComponent<SpriteSkin>();
-                            skin.alwaysUpdate = true;
-                            skin.SetRootTransform(partGo.transform);
-                            skin.SetBoneTransforms(new[] { thighGo.transform, kneeGo.transform });
-
-                            bonesByName[kneeBoneName] = kneeGo.transform;
-                            restLocalPos[kneeBoneName] = kneeGo.transform.localPosition;
-                            bonePaths[kneeBoneName] = AnimationUtility.CalculateTransformPath(kneeGo.transform, rootGo.transform);
-                        }
-                    }
+                    (string softMidBone, string softTipBone) = ResolveActiveSoftWaveBones(p.id, usedRotBones);
+                    AttachSpriteSkinBonesIfPresent(partGo, rootGo.transform, sprite, kneeBoneName, softMidBone, softTipBone, bonesByName, restLocalPos, bonePaths);
 
                     if (bp.layout.expressionSwaps != null && bp.layout.expressionSwaps.TryGetValue(p.id, out var swapSpec))
                     {
@@ -1148,7 +1912,7 @@ namespace MmorpgClient.Editor.Unity2DRig
                 {
                     foreach (var kv in bp.clips)
                     {
-                        var clip = BuildSmooth30FpsClip(effectiveId, animFolder, kv.Key, kv.Value, bonePaths, restLocalPos, ppu);
+                        var clip = BuildSmooth30FpsClip(effectiveId, animFolder, kv.Key, kv.Value, bonePaths, restLocalPos, ppu, partPaths, sprites);
                         builtClips[kv.Key] = clip;
                     }
                 }
@@ -1199,6 +1963,132 @@ namespace MmorpgClient.Editor.Unity2DRig
             }
         }
 
+        private static (string midBone, string tipBone) ResolveSoftWaveBonePair(string partId)
+        {
+            return partId switch
+            {
+                "hair_back" => ("Bone_HairBackMid", "Bone_HairBackTip"),
+                "hair_ribbon" or "hair_tassel" => ("Bone_HairRibbonMid", "Bone_HairRibbonTip"),
+                "skirt_front" => ("Bone_SkirtFrontMid", "Bone_SkirtFrontTip"),
+                "skirt_back" => ("Bone_SkirtBackMid", "Bone_SkirtBackTip"),
+                "skirt_left" => ("Bone_SkirtLeftMid", "Bone_SkirtLeftTip"),
+                "skirt_right" => ("Bone_SkirtRightMid", "Bone_SkirtRightTip"),
+                "skirt_center" => ("Bone_SkirtCenterMid", "Bone_SkirtCenterTip"),
+                "waist_ribbon" => ("Bone_WaistRibbonMid", "Bone_WaistRibbonTip"),
+                "cape_back" => ("Bone_CapeBackMid", "Bone_CapeBackTip"),
+                _ => (null, null),
+            };
+        }
+
+        private static HashSet<string> CollectUsedRotBones(Blueprint bp)
+        {
+            var used = new HashSet<string>(StringComparer.Ordinal);
+            if (bp?.clips == null) return used;
+            foreach (var clip in bp.clips.Values)
+            {
+                if (clip?.keyframes == null) continue;
+                foreach (var kf in clip.keyframes)
+                {
+                    if (kf?.rot == null) continue;
+                    foreach (var bn in kf.rot.Keys)
+                    {
+                        if (!string.IsNullOrEmpty(bn)) used.Add(bn);
+                    }
+                }
+            }
+            return used;
+        }
+
+        private static (string midBone, string tipBone) ResolveActiveSoftWaveBones(string partId, HashSet<string> usedRotBones)
+        {
+            var pair = ResolveSoftWaveBonePair(partId);
+            if (string.IsNullOrEmpty(pair.midBone) || usedRotBones == null) return (null, null);
+            return (usedRotBones.Contains(pair.midBone) || usedRotBones.Contains(pair.tipBone))
+                ? pair
+                : (null, null);
+        }
+
+        private static void AttachSpriteSkinBonesIfPresent(
+            GameObject partGo,
+            Transform pathRootTf,
+            Sprite sprite,
+            string kneeBoneName,
+            string softMidBone,
+            string softTipBone,
+            Dictionary<string, Transform> bonesByName,
+            Dictionary<string, Vector3> restLocalPos,
+            Dictionary<string, string> bonePaths)
+        {
+            if (!string.IsNullOrEmpty(kneeBoneName))
+            {
+                var spriteBones = sprite.GetBones();
+                var bindPoses = sprite.GetBindPoses();
+                if (spriteBones != null && spriteBones.Length == 2 && bindPoses.Length == 2)
+                {
+                    var thighGo = new GameObject("SkinBone_Thigh");
+                    thighGo.transform.SetParent(partGo.transform, false);
+                    thighGo.transform.localPosition = spriteBones[0].position;
+                    thighGo.transform.localRotation = spriteBones[0].rotation;
+                    thighGo.transform.localScale = Vector3.one;
+
+                    var kneeGo = new GameObject(kneeBoneName);
+                    kneeGo.transform.SetParent(thighGo.transform, false);
+                    kneeGo.transform.localPosition = spriteBones[1].position;
+                    kneeGo.transform.localRotation = spriteBones[1].rotation;
+                    kneeGo.transform.localScale = Vector3.one;
+
+                    var skin = partGo.AddComponent<SpriteSkin>();
+                    skin.alwaysUpdate = true;
+                    skin.SetRootTransform(partGo.transform);
+                    skin.SetBoneTransforms(new[] { thighGo.transform, kneeGo.transform });
+
+                    bonesByName[kneeBoneName] = kneeGo.transform;
+                    restLocalPos[kneeBoneName] = kneeGo.transform.localPosition;
+                    bonePaths[kneeBoneName] = AnimationUtility.CalculateTransformPath(kneeGo.transform, pathRootTf);
+                }
+                return;
+            }
+
+            if (!string.IsNullOrEmpty(softMidBone) && !string.IsNullOrEmpty(softTipBone))
+            {
+                var spriteBones = sprite.GetBones();
+                var bindPoses = sprite.GetBindPoses();
+                if (spriteBones != null && spriteBones.Length == 3 && bindPoses.Length == 3)
+                {
+                    var baseGo = new GameObject("SkinBone_WaveBase");
+                    baseGo.transform.SetParent(partGo.transform, false);
+                    baseGo.transform.localPosition = spriteBones[0].position;
+                    baseGo.transform.localRotation = spriteBones[0].rotation;
+                    baseGo.transform.localScale = Vector3.one;
+
+                    var midGo = new GameObject(softMidBone);
+                    midGo.transform.SetParent(baseGo.transform, false);
+                    midGo.transform.localPosition = spriteBones[1].position;
+                    midGo.transform.localRotation = spriteBones[1].rotation;
+                    midGo.transform.localScale = Vector3.one;
+
+                    var tipGo = new GameObject(softTipBone);
+                    tipGo.transform.SetParent(midGo.transform, false);
+                    tipGo.transform.localPosition = spriteBones[2].position;
+                    tipGo.transform.localRotation = spriteBones[2].rotation;
+                    tipGo.transform.localScale = Vector3.one;
+
+                    var skin = partGo.AddComponent<SpriteSkin>();
+                    skin.alwaysUpdate = true;
+                    skin.SetRootTransform(partGo.transform);
+                    skin.SetBoneTransforms(new[] { baseGo.transform, midGo.transform, tipGo.transform });
+
+                    bonesByName[softMidBone] = midGo.transform;
+                    restLocalPos[softMidBone] = midGo.transform.localPosition;
+                    bonePaths[softMidBone] = AnimationUtility.CalculateTransformPath(midGo.transform, pathRootTf);
+
+                    bonesByName[softTipBone] = tipGo.transform;
+                    restLocalPos[softTipBone] = tipGo.transform.localPosition;
+                    bonePaths[softTipBone] = AnimationUtility.CalculateTransformPath(tipGo.transform, pathRootTf);
+                }
+            }
+        }
+
         private static string ResolveKneeBoneName(string partId)
         {
             return partId switch
@@ -1243,7 +2133,13 @@ namespace MmorpgClient.Editor.Unity2DRig
             return sb.ToString();
         }
 
-        private static void ConfigurePartSpriteImporter(string assetPath, float[] pivot, float ppu, string kneeBoneName = null)
+        private static void ConfigurePartSpriteImporter(
+            string assetPath,
+            float[] pivot,
+            float ppu,
+            string kneeBoneName = null,
+            string softWaveMidBone = null,
+            string softWaveTipBone = null)
         {
             var importer = AssetImporter.GetAtPath(assetPath) as TextureImporter;
             if (importer == null) return;
@@ -1283,16 +2179,215 @@ namespace MmorpgClient.Editor.Unity2DRig
             {
                 var existingSprite = AssetDatabase.LoadAssetAtPath<Sprite>(assetPath);
                 var existingBones = existingSprite != null ? existingSprite.GetBones() : null;
+                float expectedHipX = existingSprite != null ? px * existingSprite.rect.width : 0f;
+                float expectedHipY = existingSprite != null ? py * existingSprite.rect.height : 0f;
                 bool hasMatchingKneeSkin =
+                    importerUpToDate &&
+                    existingSprite != null &&
                     existingBones != null &&
                     existingBones.Length == 2 &&
                     string.Equals(existingBones[1].name, kneeBoneName, StringComparison.Ordinal) &&
-                    existingSprite.GetBindPoses().Length == 2;
+                    existingSprite.GetBindPoses().Length == 2 &&
+                    Mathf.Abs(existingBones[0].position.x - expectedHipX) < 1.5f &&
+                    Mathf.Abs(existingBones[0].position.y - expectedHipY) < 1.5f;
                 if (!hasMatchingKneeSkin)
                 {
                     ConfigureTwoBoneLegSkinning(importer, assetPath, px, py, kneeBoneName);
                 }
             }
+            else if (!string.IsNullOrEmpty(softWaveMidBone) && !string.IsNullOrEmpty(softWaveTipBone))
+            {
+                var existingSprite = AssetDatabase.LoadAssetAtPath<Sprite>(assetPath);
+                var existingBones = existingSprite != null ? existingSprite.GetBones() : null;
+                bool hasMatchingSoftSkin = false;
+                if (importerUpToDate && existingSprite != null && existingBones != null && existingBones.Length == 3 &&
+                    string.Equals(existingBones[1].name, softWaveMidBone, StringComparison.Ordinal) &&
+                    string.Equals(existingBones[2].name, softWaveTipBone, StringComparison.Ordinal) &&
+                    existingSprite.GetBindPoses().Length == 3)
+                {
+                    float w = existingSprite.rect.width;
+                    float h = existingSprite.rect.height;
+                    Vector2 axis = ComputeSoftWaveAxis(w, h, px, py);
+                    Vector3 expMid = new Vector3(SoftWaveMidBoneS * axis.x / ppu, SoftWaveMidBoneS * axis.y / ppu, 0f);
+                    Vector3 expTip = new Vector3((SoftWaveTipBoneS - SoftWaveMidBoneS) * axis.x / ppu, (SoftWaveTipBoneS - SoftWaveMidBoneS) * axis.y / ppu, 0f);
+                    hasMatchingSoftSkin =
+                        existingBones[0].position.magnitude < 0.02f &&
+                        Vector3.Distance(existingBones[1].position, expMid) < 0.02f &&
+                        Vector3.Distance(existingBones[2].position, expTip) < 0.02f;
+                }
+                if (!hasMatchingSoftSkin)
+                {
+                    ConfigureThreeBoneSoftWaveSkinning(importer, assetPath, px, py, softWaveMidBone, softWaveTipBone);
+                }
+            }
+        }
+
+        private static Vector2 ComputeSoftWaveAxis(float w, float h, float px, float py)
+        {
+            Vector2 p0 = new Vector2(px * w, py * h);
+            Vector2 pEnd = new Vector2((1f - px) * w, SoftWaveAxisEndNormY * h);
+            Vector2 delta = pEnd - p0;
+            if (delta.sqrMagnitude < 16f) delta = new Vector2(0f, -0.80f * h);
+            return delta;
+        }
+
+        /// <summary>
+        /// 为头发/发带/分片裙摆/腰间飘带写入 3 骨链式行波蒙皮（SkinBone_WaveBase → *Mid → *Tip）与 7×13 平滑权重网格，
+        /// 根部 s<=0.12 锁死零撕裂，中段与梢段按 SmoothStep C1 连续过渡实现自然 S 形飘动。
+        /// </summary>
+        private static void ConfigureThreeBoneSoftWaveSkinning(
+            TextureImporter importer,
+            string assetPath,
+            float px,
+            float py,
+            string midBoneName,
+            string tipBoneName)
+        {
+            var factories = new SpriteDataProviderFactories();
+            factories.Init();
+            var dataProvider = factories.GetSpriteEditorDataProviderFromObject(importer);
+            if (dataProvider == null) return;
+            dataProvider.InitSpriteEditorDataProvider();
+
+            var rects = dataProvider.GetSpriteRects();
+            if (rects == null || rects.Length == 0) return;
+
+            var rect = rects[0];
+            var spriteGuid = rect.spriteID;
+            float w = rect.rect.width;
+            float h = rect.rect.height;
+            if (w < 4f || h < 4f) return;
+
+            var boneProvider = dataProvider.GetDataProvider<ISpriteBoneDataProvider>();
+            var meshProvider = dataProvider.GetDataProvider<ISpriteMeshDataProvider>();
+            if (boneProvider == null || meshProvider == null) return;
+
+            Vector2 p0 = new Vector2(px * w, py * h);
+            Vector2 delta = ComputeSoftWaveAxis(w, h, px, py);
+            float lenSq = Mathf.Max(16f, delta.sqrMagnitude);
+            float totalLen = Mathf.Sqrt(lenSq);
+
+            var bones = new List<SpriteBone>(3)
+            {
+                new SpriteBone
+                {
+                    name = "SkinBone_WaveBase",
+                    guid = DeterministicHexGuid(assetPath + ":SkinBone_WaveBase"),
+                    parentId = -1,
+                    position = new Vector3(p0.x, p0.y, 0f),
+                    rotation = Quaternion.identity,
+                    length = Mathf.Max(4f, SoftWaveMidBoneS * totalLen),
+                    color = new Color32(72, 200, 255, 255),
+                },
+                new SpriteBone
+                {
+                    name = midBoneName,
+                    guid = DeterministicHexGuid(assetPath + ":" + midBoneName),
+                    parentId = 0,
+                    position = new Vector3(SoftWaveMidBoneS * delta.x, SoftWaveMidBoneS * delta.y, 0f),
+                    rotation = Quaternion.identity,
+                    length = Mathf.Max(4f, (SoftWaveTipBoneS - SoftWaveMidBoneS) * totalLen),
+                    color = new Color32(255, 196, 64, 255),
+                },
+                new SpriteBone
+                {
+                    name = tipBoneName,
+                    guid = DeterministicHexGuid(assetPath + ":" + tipBoneName),
+                    parentId = 1,
+                    position = new Vector3((SoftWaveTipBoneS - SoftWaveMidBoneS) * delta.x, (SoftWaveTipBoneS - SoftWaveMidBoneS) * delta.y, 0f),
+                    rotation = Quaternion.identity,
+                    length = Mathf.Max(4f, (1f - SoftWaveTipBoneS) * totalLen),
+                    color = new Color32(180, 120, 255, 255),
+                },
+            };
+            boneProvider.SetBones(spriteGuid, bones);
+
+            BuildGridMeshGeometry(
+                SoftWaveGridCols,
+                SoftWaveGridRows,
+                w,
+                h,
+                (x, y) =>
+                {
+                    float s = ((x - p0.x) * delta.x + (y - p0.y) * delta.y) / lenSq;
+                    if (s <= SoftWaveRootLockS)
+                        return new BoneWeight { boneIndex0 = 0, weight0 = 1f, boneIndex1 = 1, weight1 = 0f };
+                    if (s < SoftWaveMidBoneS)
+                    {
+                        float u = (s - SoftWaveRootLockS) / (SoftWaveMidBoneS - SoftWaveRootLockS);
+                        float t = u * u * (3f - 2f * u);
+                        return new BoneWeight { boneIndex0 = 0, weight0 = 1f - t, boneIndex1 = 1, weight1 = t };
+                    }
+                    if (s < SoftWaveTipBlendEndS)
+                    {
+                        float u = (s - SoftWaveMidBoneS) / (SoftWaveTipBlendEndS - SoftWaveMidBoneS);
+                        float t = u * u * (3f - 2f * u);
+                        return new BoneWeight { boneIndex0 = 1, weight0 = 1f - t, boneIndex1 = 2, weight1 = t };
+                    }
+                    return new BoneWeight { boneIndex0 = 2, weight0 = 1f, boneIndex1 = 1, weight1 = 0f };
+                },
+                out var vertices,
+                out var indices,
+                out var edges);
+
+            meshProvider.SetVertices(spriteGuid, vertices);
+            meshProvider.SetIndices(spriteGuid, indices);
+            meshProvider.SetEdges(spriteGuid, edges);
+
+            dataProvider.Apply();
+            importer.SaveAndReimport();
+        }
+
+        private static void BuildGridMeshGeometry(
+            int cols,
+            int rows,
+            float w,
+            float h,
+            Func<float, float, BoneWeight> weightSelector,
+            out Vertex2DMetaData[] vertices,
+            out int[] indices,
+            out Vector2Int[] edges)
+        {
+            vertices = new Vertex2DMetaData[cols * rows];
+            for (int r = 0; r < rows; r++)
+            {
+                float y = (r / (float)(rows - 1)) * h;
+                for (int c = 0; c < cols; c++)
+                {
+                    float x = (c / (float)(cols - 1)) * w;
+                    vertices[r * cols + c] = new Vertex2DMetaData
+                    {
+                        position = new Vector2(x, y),
+                        boneWeight = weightSelector(x, y),
+                    };
+                }
+            }
+
+            indices = new int[(cols - 1) * (rows - 1) * 6];
+            int idx = 0;
+            for (int r = 0; r < rows - 1; r++)
+            {
+                for (int c = 0; c < cols - 1; c++)
+                {
+                    int i00 = r * cols + c;
+                    int i10 = i00 + 1;
+                    int i01 = (r + 1) * cols + c;
+                    int i11 = i01 + 1;
+                    indices[idx++] = i00;
+                    indices[idx++] = i10;
+                    indices[idx++] = i11;
+                    indices[idx++] = i00;
+                    indices[idx++] = i11;
+                    indices[idx++] = i01;
+                }
+            }
+
+            var edgeList = new List<Vector2Int>((cols - 1) * 2 + (rows - 1) * 2);
+            for (int c = 0; c < cols - 1; c++) edgeList.Add(new Vector2Int(c, c + 1));
+            for (int r = 0; r < rows - 1; r++) edgeList.Add(new Vector2Int(r * cols + (cols - 1), (r + 1) * cols + (cols - 1)));
+            for (int c = cols - 1; c > 0; c--) edgeList.Add(new Vector2Int((rows - 1) * cols + c, (rows - 1) * cols + (c - 1)));
+            for (int r = rows - 1; r > 0; r--) edgeList.Add(new Vector2Int(r * cols, (r - 1) * cols));
+            edges = edgeList.ToArray();
         }
 
         /// <summary>
@@ -1355,62 +2450,31 @@ namespace MmorpgClient.Editor.Unity2DRig
             boneProvider.SetBones(spriteGuid, bones);
 
             // 构建 5×11 规则细分网格，在膝关节 [0.36..0.60] 区间用 smoothstep 线性平滑过渡权重
-            const int cols = LegSkinGridCols;
-            const int rows = LegSkinGridRows;
-            var vertices = new Vertex2DMetaData[cols * rows];
-            for (int r = 0; r < rows; r++)
-            {
-                float v = r / (float)(rows - 1);
-                float y = v * h;
-                float u = Mathf.Clamp01((BipedKneeNormY + BipedKneeBlendHalf - v) / (2f * BipedKneeBlendHalf));
-                float wShin = u * u * (3f - 2f * u);
-                float wThigh = 1f - wShin;
-                var bw = new BoneWeight
+            BuildGridMeshGeometry(
+                LegSkinGridCols,
+                LegSkinGridRows,
+                w,
+                h,
+                (_, y) =>
                 {
-                    boneIndex0 = 0,
-                    weight0 = wThigh,
-                    boneIndex1 = 1,
-                    weight1 = wShin,
-                };
-                for (int c = 0; c < cols; c++)
-                {
-                    float x = (c / (float)(cols - 1)) * w;
-                    vertices[r * cols + c] = new Vertex2DMetaData
+                    float v = y / h;
+                    float u = Mathf.Clamp01((BipedKneeNormY + BipedKneeBlendHalf - v) / (2f * BipedKneeBlendHalf));
+                    float wShin = u * u * (3f - 2f * u);
+                    return new BoneWeight
                     {
-                        position = new Vector2(x, y),
-                        boneWeight = bw,
+                        boneIndex0 = 0,
+                        weight0 = 1f - wShin,
+                        boneIndex1 = 1,
+                        weight1 = wShin,
                     };
-                }
-            }
-
-            var indices = new int[(cols - 1) * (rows - 1) * 6];
-            int idx = 0;
-            for (int r = 0; r < rows - 1; r++)
-            {
-                for (int c = 0; c < cols - 1; c++)
-                {
-                    int i00 = r * cols + c;
-                    int i10 = i00 + 1;
-                    int i01 = (r + 1) * cols + c;
-                    int i11 = i01 + 1;
-                    indices[idx++] = i00;
-                    indices[idx++] = i10;
-                    indices[idx++] = i11;
-                    indices[idx++] = i00;
-                    indices[idx++] = i11;
-                    indices[idx++] = i01;
-                }
-            }
-
-            var edges = new List<Vector2Int>((cols - 1) * 2 + (rows - 1) * 2);
-            for (int c = 0; c < cols - 1; c++) edges.Add(new Vector2Int(c, c + 1));
-            for (int r = 0; r < rows - 1; r++) edges.Add(new Vector2Int(r * cols + (cols - 1), (r + 1) * cols + (cols - 1)));
-            for (int c = cols - 1; c > 0; c--) edges.Add(new Vector2Int((rows - 1) * cols + c, (rows - 1) * cols + (c - 1)));
-            for (int r = rows - 1; r > 0; r--) edges.Add(new Vector2Int(r * cols, (r - 1) * cols));
+                },
+                out var vertices,
+                out var indices,
+                out var edges);
 
             meshProvider.SetVertices(spriteGuid, vertices);
             meshProvider.SetIndices(spriteGuid, indices);
-            meshProvider.SetEdges(spriteGuid, edges.ToArray());
+            meshProvider.SetEdges(spriteGuid, edges);
 
             dataProvider.Apply();
             importer.SaveAndReimport();
@@ -1460,7 +2524,9 @@ namespace MmorpgClient.Editor.Unity2DRig
             ClipSpec spec,
             Dictionary<string, string> bonePaths,
             Dictionary<string, Vector3> restLocalPos,
-            float ppu)
+            float ppu,
+            Dictionary<string, string> partPaths = null,
+            Dictionary<string, Sprite> sprites = null)
         {
             var clipPath = $"{animFolder}/{characterId}_{clipName}_30fps.anim";
             var clip = AssetDatabase.LoadAssetAtPath<AnimationClip>(clipPath);
@@ -1492,8 +2558,8 @@ namespace MmorpgClient.Editor.Unity2DRig
                     curveX.AddKey(kf.t, pelvisRest.x + dx);
                     curveY.AddKey(kf.t, pelvisRest.y + dy);
                 }
-                ApplySmoothTangents(curveX);
-                ApplySmoothTangents(curveY);
+                ApplySmoothTangents(curveX, spec.loop);
+                ApplySmoothTangents(curveY, spec.loop);
                 clip.SetCurve(pelvisPath, typeof(Transform), "localPosition.x", curveX);
                 clip.SetCurve(pelvisPath, typeof(Transform), "localPosition.y", curveY);
             }
@@ -1521,17 +2587,61 @@ namespace MmorpgClient.Editor.Unity2DRig
                         curveX.AddKey(kf.t, rest.x + dx);
                         curveY.AddKey(kf.t, rest.y + dy);
                     }
-                    ApplySmoothTangents(curveX);
-                    ApplySmoothTangents(curveY);
+                    ApplySmoothTangents(curveX, spec.loop);
+                    ApplySmoothTangents(curveY, spec.loop);
                     clip.SetCurve(path, typeof(Transform), "localPosition.x", curveX);
                     clip.SetCurve(path, typeof(Transform), "localPosition.y", curveY);
                 }
             }
 
-            // 全部驱动骨骼的 Z 轴平滑旋转曲线（ClampedAuto Hermite，30fps 下平滑无顿挫）
-            if (spec.keyframes != null && spec.keyframes.Count > 0 && spec.keyframes[0].rot != null)
+            // 额外局部骨骼缩放曲线（2.5D 透视近大远小 / 正面背面屈膝前伸压缩）
+            if (spec.keyframes != null && spec.keyframes.Count > 0)
             {
-                foreach (var boneName in spec.keyframes[0].rot.Keys)
+                var scaleBones = new HashSet<string>(StringComparer.Ordinal);
+                foreach (var kf in spec.keyframes)
+                {
+                    if (kf?.boneScale == null) continue;
+                    foreach (var bn in kf.boneScale.Keys) scaleBones.Add(bn);
+                }
+                foreach (var bn in scaleBones)
+                {
+                    if (!bonePaths.TryGetValue(bn, out var path)) continue;
+                    var curveSx = new AnimationCurve();
+                    var curveSy = new AnimationCurve();
+                    var curveSz = new AnimationCurve();
+                    foreach (var kf in spec.keyframes)
+                    {
+                        float[] sc = null;
+                        kf.boneScale?.TryGetValue(bn, out sc);
+                        float sx = sc != null && sc.Length > 0 ? sc[0] : 1f;
+                        float sy = sc != null && sc.Length > 1 ? sc[1] : 1f;
+                        curveSx.AddKey(kf.t, sx);
+                        curveSy.AddKey(kf.t, sy);
+                        curveSz.AddKey(kf.t, 1f);
+                    }
+                    ApplySmoothTangents(curveSx, spec.loop);
+                    ApplySmoothTangents(curveSy, spec.loop);
+                    ApplySmoothTangents(curveSz, spec.loop);
+                    clip.SetCurve(path, typeof(Transform), "localScale.x", curveSx);
+                    clip.SetCurve(path, typeof(Transform), "localScale.y", curveSy);
+                    clip.SetCurve(path, typeof(Transform), "localScale.z", curveSz);
+                }
+            }
+
+            // 全部驱动骨骼的 Z 轴平滑旋转曲线（收集全部关键帧骨骼并集，30fps ClampedAuto Hermite 平滑无顿挫）
+            if (spec.keyframes != null && spec.keyframes.Count > 0)
+            {
+                var rotBones = new List<string>();
+                var rotBoneSet = new HashSet<string>(StringComparer.Ordinal);
+                foreach (var kf in spec.keyframes)
+                {
+                    if (kf?.rot == null) continue;
+                    foreach (var bn in kf.rot.Keys)
+                    {
+                        if (rotBoneSet.Add(bn)) rotBones.Add(bn);
+                    }
+                }
+                foreach (var boneName in rotBones)
                 {
                     if (!bonePaths.TryGetValue(boneName, out var path)) continue;
                     var curveZ = new AnimationCurve();
@@ -1540,8 +2650,38 @@ namespace MmorpgClient.Editor.Unity2DRig
                         float deg = kf.rot != null && kf.rot.TryGetValue(boneName, out var v) ? v : 0f;
                         curveZ.AddKey(kf.t, deg);
                     }
-                    ApplySmoothTangents(curveZ);
+                    ApplySmoothTangents(curveZ, spec.loop);
                     clip.SetCurve(path, typeof(Transform), "localEulerAnglesRaw.z", curveZ);
+                }
+            }
+
+            // 部件槽位换图曲线（Spine 风格关键帧 SpriteSwap，用于 S/N 正背面迈步/抬膝/露鞋底真透视，零缩放压缩）
+            if (partPaths != null && sprites != null && spec.keyframes != null && spec.keyframes.Count > 0)
+            {
+                var swapParts = new HashSet<string>(StringComparer.Ordinal);
+                foreach (var kf in spec.keyframes)
+                {
+                    if (kf?.spriteSwaps == null) continue;
+                    foreach (var pid in kf.spriteSwaps.Keys) swapParts.Add(pid);
+                }
+                foreach (var pid in swapParts)
+                {
+                    if (!partPaths.TryGetValue(pid, out var pPath)) continue;
+                    var objKeys = new List<ObjectReferenceKeyframe>();
+                    for (int kIdx = 0; kIdx < spec.keyframes.Count; kIdx++)
+                    {
+                        // Omit loop-end sentinel key on PPtrCurve so Unity doesn't add +1/fps (0.0333s) dead freeze past durationSec!
+                        if (spec.loop && kIdx == spec.keyframes.Count - 1 && objKeys.Count > 0) continue;
+                        var kf = spec.keyframes[kIdx];
+                        if (kf?.spriteSwaps == null || !kf.spriteSwaps.TryGetValue(pid, out var spriteId)) continue;
+                        if (string.IsNullOrEmpty(spriteId) || !sprites.TryGetValue(spriteId, out var sp) || sp == null) continue;
+                        objKeys.Add(new ObjectReferenceKeyframe { time = kf.t, value = sp });
+                    }
+                    if (objKeys.Count > 0)
+                    {
+                        var binding = EditorCurveBinding.PPtrCurve(pPath, typeof(SpriteRenderer), "m_Sprite");
+                        AnimationUtility.SetObjectReferenceCurve(clip, binding, objKeys.ToArray());
+                    }
                 }
             }
 
@@ -1555,17 +2695,64 @@ namespace MmorpgClient.Editor.Unity2DRig
                 events.Add(new AnimationEvent { time = Mathf.Max(0.02f, spec.durationSec - 0.02f), functionName = "SetExpressionNormal" });
             }
             AnimationUtility.SetAnimationEvents(clip, events.ToArray());
+            float exactStop = (spec.keyframes != null && spec.keyframes.Count > 0)
+                ? spec.keyframes[spec.keyframes.Count - 1].t
+                : spec.durationSec;
+            if (exactStop > 0f)
+            {
+                var finalSettings = AnimationUtility.GetAnimationClipSettings(clip);
+                finalSettings.loopTime = spec.loop;
+                finalSettings.stopTime = exactStop;
+                AnimationUtility.SetAnimationClipSettings(clip, finalSettings);
+            }
             EditorUtility.SetDirty(clip);
             return clip;
         }
 
-        private static void ApplySmoothTangents(AnimationCurve curve)
+        private static void ApplySmoothTangents(AnimationCurve curve, bool isLoop = false)
         {
-            for (int i = 0; i < curve.length; i++)
+            int n = curve.length;
+            for (int i = 0; i < n; i++)
             {
                 AnimationUtility.SetKeyLeftTangentMode(curve, i, AnimationUtility.TangentMode.ClampedAuto);
                 AnimationUtility.SetKeyRightTangentMode(curve, i, AnimationUtility.TangentMode.ClampedAuto);
             }
+            if (!isLoop || n < 4) return;
+            var k0 = curve[0];
+            var kEnd = curve[n - 1];
+            if (Mathf.Abs(k0.value - kEnd.value) > 1e-3f) return;
+
+            // Periodic C1-continuous Unity ClampedAuto monotone tangent across loop seam (eliminates 0.467s endpoint flat-spot pause)
+            var kPrev = curve[n - 2];
+            var kNext = curve[1];
+            float dtPrev = Mathf.Max(1e-4f, kEnd.time - kPrev.time);
+            float dtNext = Mathf.Max(1e-4f, kNext.time - k0.time);
+            float dy1 = kEnd.value - kPrev.value;
+            float dy2 = kNext.value - k0.value;
+            float slope = 0f;
+            if (dy1 * dy2 > 0f)
+            {
+                float a = Mathf.Abs(dy1);
+                float b = Mathf.Abs(dy2);
+                float clampedDy = Mathf.Sign(dy1) * (Mathf.Min(a, 3f * b) + Mathf.Min(b, 3f * a));
+                slope = clampedDy / (dtPrev + dtNext);
+            }
+
+            AnimationUtility.SetKeyBroken(curve, 0, false);
+            AnimationUtility.SetKeyLeftTangentMode(curve, 0, AnimationUtility.TangentMode.Free);
+            AnimationUtility.SetKeyRightTangentMode(curve, 0, AnimationUtility.TangentMode.Free);
+            k0 = curve[0];
+            k0.inTangent = slope;
+            k0.outTangent = slope;
+            curve.MoveKey(0, k0);
+
+            AnimationUtility.SetKeyBroken(curve, n - 1, false);
+            AnimationUtility.SetKeyLeftTangentMode(curve, n - 1, AnimationUtility.TangentMode.Free);
+            AnimationUtility.SetKeyRightTangentMode(curve, n - 1, AnimationUtility.TangentMode.Free);
+            kEnd = curve[n - 1];
+            kEnd.inTangent = slope;
+            kEnd.outTangent = slope;
+            curve.MoveKey(n - 1, kEnd);
         }
 
         private static AnimatorController BuildAnimatorController(string controllerPath, Dictionary<string, AnimationClip> clips)
@@ -1607,24 +2794,29 @@ namespace MmorpgClient.Editor.Unity2DRig
             if (hasHit) hit.motion = hitClip;
             sm.defaultState = idle;
 
-            // 仅含跑步曲线的角色/坐骑/灵宠才建立 Idle <-> Run 0.10s 平滑融合；零空状态
+            // 仅含跑步曲线的角色/坐骑/灵宠才建立 Idle <-> Run 可打断平滑融合（起跑 offset=0.20 从着地蹬步帧切入，消除腾空劈叉起跑）
             if (hasRun)
             {
                 var toRun = idle.AddTransition(run);
                 toRun.hasExitTime = false;
-                toRun.duration = 0.10f;
+                toRun.hasFixedDuration = true;
+                toRun.duration = 0.08f;
+                toRun.offset = 0.20f;
+                toRun.interruptionSource = TransitionInterruptionSource.Destination;
                 toRun.AddCondition(AnimatorConditionMode.If, 0f, "IsMoving");
 
                 var toIdle = run.AddTransition(idle);
                 toIdle.hasExitTime = false;
-                toIdle.duration = 0.10f;
+                toIdle.hasFixedDuration = true;
+                toIdle.duration = 0.09f;
+                toIdle.interruptionSource = TransitionInterruptionSource.Destination;
                 toIdle.AddCondition(AnimatorConditionMode.IfNot, 0f, "IsMoving");
             }
 
-            // AnyState -> Attack / Cast / Hit（仅在存在对应曲线时建立，坐骑跑图版保持纯净 2 态）
-            if (hasAttack) BindOneShotTrigger(sm, attack, idle, "TriggerAttack", 0.06f);
-            if (hasCast) BindOneShotTrigger(sm, cast, idle, "TriggerCast", 0.08f);
-            if (hasHit) BindOneShotTrigger(sm, hit, idle, "TriggerHit", 0.04f);
+            // AnyState -> Attack / Cast / Hit（收招直连 Run 或 Idle，消除移动攻击后先停顿回 Idle 再起跑的双重顿挫）
+            if (hasAttack) BindOneShotTrigger(sm, attack, idle, run, "TriggerAttack", 0.06f);
+            if (hasCast) BindOneShotTrigger(sm, cast, idle, run, "TriggerCast", 0.08f);
+            if (hasHit) BindOneShotTrigger(sm, hit, idle, run, "TriggerHit", 0.04f);
 
             EditorUtility.SetDirty(controller);
             return controller;
@@ -1634,19 +2826,36 @@ namespace MmorpgClient.Editor.Unity2DRig
             AnimatorStateMachine sm,
             AnimatorState state,
             AnimatorState returnTo,
+            AnimatorState runState,
             string triggerParam,
             float enterBlendSec)
         {
             var enter = sm.AddAnyStateTransition(state);
             enter.hasExitTime = false;
+            enter.hasFixedDuration = true;
             enter.duration = enterBlendSec;
+            enter.interruptionSource = TransitionInterruptionSource.Destination;
             enter.canTransitionToSelf = true;
             enter.AddCondition(AnimatorConditionMode.If, 0f, triggerParam);
 
+            if (runState != null)
+            {
+                var exitToRun = state.AddTransition(runState);
+                exitToRun.hasExitTime = true;
+                exitToRun.exitTime = 0.85f;
+                exitToRun.hasFixedDuration = true;
+                exitToRun.duration = 0.08f;
+                exitToRun.offset = 0.20f;
+                exitToRun.interruptionSource = TransitionInterruptionSource.Destination;
+                exitToRun.AddCondition(AnimatorConditionMode.If, 0f, "IsMoving");
+            }
+
             var exit = state.AddTransition(returnTo);
             exit.hasExitTime = true;
-            exit.exitTime = 0.92f;
+            exit.exitTime = 0.90f;
+            exit.hasFixedDuration = true;
             exit.duration = 0.08f;
+            exit.interruptionSource = TransitionInterruptionSource.Destination;
         }
 
         private static void EnsureFolder(string assetPath)

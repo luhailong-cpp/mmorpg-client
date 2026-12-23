@@ -114,6 +114,7 @@ namespace MmorpgClient.UI.Ugui.Guild
             _frame = QdaoUguiFactory.CreateCenteredRect("GuildFrame", _root, 1932, 814);
             _frame.anchoredPosition = new Vector2(8f, 0f);
             _frame.localScale = UnityEngine.Vector3.one;
+            QdaoMaster1to1.AttachSafeFit(_frame, 1932f, 814f, 1915f, 814f);
             _frameInput = _frame.gameObject.AddComponent<CanvasGroup>();
             Tweening.UiInteractiveFeedback.AttachPopupReveal(_frame);
             // 使用透明去底正式底板 GuildFidelity20261016/guild_empty_shell，避免旧不透明外底遮挡场景。

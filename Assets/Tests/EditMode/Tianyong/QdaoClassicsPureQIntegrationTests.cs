@@ -415,7 +415,7 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
         }
 
         [Test]
-        public void P1BattleLegacyMonsters_All8Have30fps2DRigs_AndAll63MonsterTableIdsMapWithoutSilhouettes()
+        public void P1BattleLegacyMonsters_All8Have30fps2DRigs_AndAll67MonsterTableIdsMapWithoutSilhouettes()
         {
             var legacyMonsters = Qdao2DSkeletalRigCatalog.BattleLegacyMonsterRigIds;
             Assert.That(legacyMonsters.Length, Is.EqualTo(8));
@@ -435,19 +435,20 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
                 Assert.That(portraitTex.height, Is.EqualTo(1024), monId);
             }
 
-            // 校验 monster.json 全部 63 行表 ID 均已映射至有效 30fps 2D 骨骼怪物（1..6 & 109..110 为专属一对一）
-            uint[] all63MonsterIds =
+            // 校验 monster.json 全部 67 行表 ID 均已映射至有效 30fps 2D 骨骼怪物（1..6 & 109..110 为专属一对一；
+            // 17/18 是抓宠本 D4 抄自 1/2 的怪，117/118 是护卫救援抄自 101/102 的怪，2026-12-21 加）
+            uint[] all67MonsterIds =
             {
-                1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16,
-                101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116,
+                1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18,
+                101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118,
                 201, 202, 203, 204, 205, 206, 207, 208, 209,
                 211, 212, 213, 214, 215, 216, 217, 218, 219,
                 301, 302, 303, 304,
                 311, 312, 313, 314, 315, 316,
                 321, 322, 323,
             };
-            Assert.That(all63MonsterIds.Length, Is.EqualTo(63));
-            Assert.That(Qdao2DSkeletalRigCatalog.MappedMonsterTableIds.Count, Is.EqualTo(63));
+            Assert.That(all67MonsterIds.Length, Is.EqualTo(67));
+            Assert.That(Qdao2DSkeletalRigCatalog.MappedMonsterTableIds.Count, Is.EqualTo(67));
             Assert.That(Qdao2DSkeletalRigCatalog.TryResolveMonsterRigId(1u, out var r1) ? r1 : null, Is.EqualTo("bm01_wild_wolf"));
             Assert.That(Qdao2DSkeletalRigCatalog.TryResolveMonsterRigId(2u, out var r2) ? r2 : null, Is.EqualTo("bm02_mountain_imp"));
             Assert.That(Qdao2DSkeletalRigCatalog.TryResolveMonsterRigId(3u, out var r3) ? r3 : null, Is.EqualTo("bm03_fox_demon"));
@@ -457,7 +458,7 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
             Assert.That(Qdao2DSkeletalRigCatalog.TryResolveMonsterRigId(109u, out var r109) ? r109 : null, Is.EqualTo("bm109_vanguard_pojun"));
             Assert.That(Qdao2DSkeletalRigCatalog.TryResolveMonsterRigId(110u, out var r110) ? r110 : null, Is.EqualTo("bm110_drummer_guzao"));
 
-            foreach (var monsterTableId in all63MonsterIds)
+            foreach (var monsterTableId in all67MonsterIds)
             {
                 Assert.That(Qdao2DSkeletalRigCatalog.TryResolveMonsterRigId(monsterTableId, out var rigId), Is.True, $"MonsterTableId {monsterTableId} missing 2DRig mapping");
                 Assert.That(Qdao2DSkeletalRigCatalog.TryLoadMonsterPrefab(rigId), Is.Not.Null, $"MonsterTableId {monsterTableId} -> {rigId} prefab missing");
@@ -614,6 +615,85 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
             {
                 var tex = Resources.Load<Texture2D>($"World/Tianyong/Npcs/Sprites/{npcId}");
                 Assert.That(tex, Is.Not.Null, "Missing Style 5 City NPC sprite: " + npcId);
+            }
+        }
+
+        [Test]
+        public void SkeletalActorController_EightDirectionMapping_CoversAll8DirectionsAndMirrorsWestViews()
+        {
+            var expected = new (int dir8, int slot, bool flipX)[]
+            {
+                (0, 0, false), // N
+                (1, 1, false), // NE
+                (2, 2, false), // E
+                (3, 3, false), // SE
+                (4, 4, false), // S
+                (5, 3, true),  // SW -> mirror SE
+                (6, 2, true),  // W  -> mirror E
+                (7, 1, true),  // NW -> mirror NE
+            };
+
+            var rootGo = new GameObject("Test8DirActor");
+            try
+            {
+                var flipRoot = new GameObject("RigFlipRoot").transform;
+                flipRoot.SetParent(rootGo.transform, false);
+                var views = new UnityEngine.Transform[5];
+                for (int i = 0; i < 5; i++)
+                {
+                    views[i] = new GameObject($"View_{i}").transform;
+                    views[i].SetParent(flipRoot, false);
+                }
+                var ctrl = rootGo.AddComponent<Qdao2DSkeletalActorController>();
+                ctrl.ConfigureBindings(null, flipRoot, null, null, null);
+                ctrl.ConfigureEightDirectionViews(views);
+                Assert.That(ctrl.SupportsEightDirections, Is.True);
+
+                foreach (var (dir8, slot, flipX) in expected)
+                {
+                    Qdao2DSkeletalActorController.ResolveCanonicalDirectionView(dir8, out int actualSlot, out bool actualFlip);
+                    Assert.That(actualSlot, Is.EqualTo(slot), $"dir8={dir8}");
+                    Assert.That(actualFlip, Is.EqualTo(flipX), $"dir8={dir8}");
+
+                    ctrl.SetDirection8(dir8);
+                    Assert.That(ctrl.CurrentDirection8, Is.EqualTo(dir8));
+                    Assert.That(flipRoot.localScale.x < 0f, Is.EqualTo(flipX), $"flip dir8={dir8}");
+                    for (int i = 0; i < 5; i++)
+                        Assert.That(views[i].gameObject.activeSelf, Is.EqualTo(i == slot), $"view[{i}] dir8={dir8}");
+                }
+            }
+            finally
+            {
+                UnityEngine.Object.DestroyImmediate(rootGo);
+            }
+        }
+
+        [Test]
+        public void Style7XianlingThreeClassics_AllRegisteredHeroesHaveEightDirectionsAnd1024Portraits_AreReady()
+        {
+            var ids = Qdao2DSkeletalRigCatalog.Style7XianlingCharacterIds;
+            Assert.That(ids.Length, Is.EqualTo(200), "50 Journey to the West + 50 Fengshen + 50 Three Kingdoms + 50 Water Margin");
+
+            foreach (var id in ids)
+            {
+                Assert.That(Qdao2DSkeletalRigCatalog.IsPureSkeletalCharacter(id), Is.True, id);
+                Assert.That(Qdao2DSkeletalRigCatalog.IsStyle7XianlingCharacter(id), Is.True, id);
+                Assert.That(QdaoCharacterCatalog.Find(id), Is.Not.Null, id);
+
+                var prefab = Qdao2DSkeletalRigCatalog.TryLoadPrefab(id);
+                Assert.That(prefab, Is.Not.Null, "Missing Style 7 8-dir prefab: " + id);
+                var ctrl = prefab.GetComponent<Qdao2DSkeletalActorController>();
+                Assert.That(ctrl, Is.Not.Null, id);
+                Assert.That(ctrl.SupportsEightDirections, Is.True, "Style 7 prefab must support all 8 directions: " + id);
+                Assert.That(ctrl.RigAnimator?.runtimeAnimatorController, Is.Not.Null, id);
+                var clipNames = ctrl.RigAnimator.runtimeAnimatorController.animationClips.Select(c => c.name).ToArray();
+                Assert.That(clipNames.Length, Is.EqualTo(5), "Style 7 hero must have 5 clips: " + id);
+                Assert.That(clipNames.Any(n => n.EndsWith("_run_30fps")), Is.True, id);
+
+                var portrait = QdaoCharacterCatalog.LoadPortrait(id);
+                Assert.That(portrait, Is.Not.Null, "Missing Style 7 1024 portrait: " + id);
+                Assert.That(portrait.texture.width, Is.EqualTo(1024), id);
+                Assert.That(portrait.texture.height, Is.EqualTo(1024), id);
             }
         }
     }

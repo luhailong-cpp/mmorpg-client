@@ -34,6 +34,8 @@ namespace MmorpgClient.UI.Ugui.Tournament
         public event Action CloseRequested;
         public event Action RefreshOverviewRequested;
         public event Action<uint, uint> RequestStandingsRequested;
+        /// <summary>海选总览卡要本季第 1 页。与 <see cref="RequestStandingsRequested"/> 分开：这一拉不该改掉玩家在列表页选的赛季与页码。</summary>
+        public event Action TopStandingsRequested;
         public event Action<string, uint> CreateSquadSubmitted;
         public event Action<uint> UpdateEmblemSubmitted;
         public event Action<ulong, TournamentLeylineElement, IReadOnlyList<ulong>> StartWarmupSubmitted;
@@ -384,8 +386,11 @@ namespace MmorpgClient.UI.Ugui.Tournament
         {
             if (_model.ActiveTab == tab) return;
             _model.ActiveTab = tab;
-            if (tab == TournamentTab.Standings && _lastStandings == null)
+            // 进列表页总要重拉：手上那份可能是上个阶段读的，对阵树还是空的、已截止的助威按钮还亮着，也可能是总览卡拉的第 1 页。
+            if (tab == TournamentTab.Standings)
                 RequestStandingsRequested?.Invoke(_model.SelectedStandingsSeasonId, _model.StandingsPage);
+            else if (tab == TournamentTab.Overview && TournamentUiModel.NeedsTopStandings(_lastOverview, _lastStandings))
+                TopStandingsRequested?.Invoke();
             Render(_lastOverview, _lastStandings, _lastPlayerId, _lastBusy, _lastStatus, Time.realtimeSinceStartup,
                 _lastInviteCandidates, _lastInviteSourceStatus, _lastPredictionBoard, _lastHighlights);
         }
@@ -561,25 +566,26 @@ namespace MmorpgClient.UI.Ugui.Tournament
             else if (season.Stage == TournamentStage.Qualifier)
             {
                 TournamentArtCatalog.Label("LTitle", subLeft, 22f, 16f, subW - 44f, 34f, UiText.Get(UiTextIds.UI_TOURNAMENT_0086), 22f, TournamentArtCatalog.JadeDeep, bold: true);
-                if (standings == null)
+                var top = TournamentUiModel.TopStandings(overview, standings);
+                if (top == null)
                 {
                     TournamentArtCatalog.Label("LoadingTop", subLeft, 22f, 74f, subW - 44f, 40f,
                         UiText.Get(UiTextIds.UI_TOURNAMENT_0087), 16f, TournamentArtCatalog.Muted);
                     TournamentArtCatalog.FlatButton("LoadStandingsBtn", subLeft, 22f, 130f, 164f, 38f,
                         UiText.Get(UiTextIds.UI_TOURNAMENT_0088), TournamentArtCatalog.Ivory, TournamentArtCatalog.Line, TournamentArtCatalog.JadeDeep,
-                        () => RequestStandingsRequested?.Invoke(0u, 1u), interactable: !isBusy, fontSize: 16f);
+                        () => TopStandingsRequested?.Invoke(), interactable: !isBusy, fontSize: 16f);
                 }
-                else if (standings.Standings.Count == 0)
+                else if (top.Standings.Count == 0)
                 {
                     TournamentArtCatalog.Label("EmptyTop", subLeft, 22f, 76f, subW - 44f, 40f,
                         UiText.Get(UiTextIds.UI_TOURNAMENT_0089), 16f, TournamentArtCatalog.Muted);
                 }
                 else
                 {
-                    int limit = Math.Min(5, standings.Standings.Count);
+                    int limit = Math.Min(5, top.Standings.Count);
                     for (int i = 0; i < limit; i++)
                     {
-                        var sq = standings.Standings[i];
+                        var sq = top.Standings[i];
                         float rowY = 58f + i * 38f;
                         TournamentArtCatalog.Label($"TopName_{i}", subLeft, 22f, rowY, subW - 126f, 32f,
                             $"{i + 1}  {sq.Name}", 16f, TournamentArtCatalog.Ink, bold: i < 3);
@@ -1031,6 +1037,8 @@ namespace MmorpgClient.UI.Ugui.Tournament
 
         private void RenderStandingsTab(TournamentOverviewSnapshot overview, TournamentStandingsSnapshot standings, bool isBusy)
         {
+            standings = _model.SelectedStandings(overview, standings);
+
             // 双子页签 + 赛季切换
             bool isRanking = _model.BoardMode == TournamentBoardMode.Ranking;
             TournamentArtCatalog.FlatButton("SubRanking", _pageRoot, 0f, 0f, 156f, 44f, UiText.Get(UiTextIds.UI_TOURNAMENT_0148),
@@ -1101,7 +1109,7 @@ namespace MmorpgClient.UI.Ugui.Tournament
             {
                 RenderEmptyState(UiText.Get(UiTextIds.UI_TOURNAMENT_0153), UiText.Get(UiTextIds.UI_TOURNAMENT_0154));
                 TournamentArtCatalog.ArtButton("RetryStandingsBtn", _pageRoot, (InnerW - 180f) * 0.5f, 390f, 180f, 46f,
-                    UiText.Get(UiTextIds.UI_TOURNAMENT_0155), () => RequestStandingsRequested?.Invoke(_model.SelectedStandingsSeasonId, _model.StandingsPage),
+                    UiText.Get(UiTextIds.UI_TOURNAMENT_0155), () => RefreshOverviewRequested?.Invoke(), // 连总览一起重拉：换季之后是总览旧了，只重拉榜单永远对不上
                     primary: true, interactable: !isBusy, fontSize: 18f);
                 return;
             }
@@ -1130,9 +1138,7 @@ namespace MmorpgClient.UI.Ugui.Tournament
             TournamentArtCatalog.CreateScrollView("StandingsScroll", box, 2f, 46f, InnerW - 4f, 346f,
                 horizontal: false, vertical: true, out var content);
 
-            bool canCheerSeason = isCurrentSeason
-                && overview.Season.Stage != TournamentStage.Settled
-                && !overview.HasCheered;
+            bool canCheerSeason = isCurrentSeason && TournamentUiModel.CanCheer(standings.Season, overview.HasCheered);
             uint cut = standings.Season?.KnockoutTeamCount ?? 0u;
             uint baseRank = (standings.Page - 1u) * standings.PageSize;
             float y = 0f;
@@ -1173,7 +1179,7 @@ namespace MmorpgClient.UI.Ugui.Tournament
                         TournamentArtCatalog.Tag("Cheered", rowBg, InnerW - 144f, 10f, 114f, 30f, UiText.Get(UiTextIds.UI_TOURNAMENT_0166),
                             TournamentArtCatalog.GoldTagBg, TournamentArtCatalog.Gold, TournamentArtCatalog.GoldTagText, 14f);
                     }
-                    else if (canCheerSeason)
+                    else if (isCurrentSeason && TournamentUiModel.CanCheerSquad(standings.Season, overview.HasCheered, sq.State))
                     {
                         ulong sid = sq.SquadId;
                         TournamentArtCatalog.ArtButton("CheerBtn", rowBg, InnerW - 148f, 8f, 120f, 34f, UiText.Get(UiTextIds.UI_TOURNAMENT_0167),
@@ -1181,9 +1187,12 @@ namespace MmorpgClient.UI.Ugui.Tournament
                     }
                     else
                     {
+                        string readOnlyNote = !isCurrentSeason ? UiText.Get(UiTextIds.UI_TOURNAMENT_0169)
+                            : overview.HasCheered ? UiText.Get(UiTextIds.UI_TOURNAMENT_0168)
+                            : canCheerSeason ? TournamentFormatting.SquadStateDisplayName(sq.State) // 还收助威，是这支队已经出局
+                            : UiText.Get(UiTextIds.UI_RANKED_0094);
                         TournamentArtCatalog.Label("ReadOnly", rowBg, InnerW - 144f, 10f, 114f, 30f,
-                            isCurrentSeason ? (overview.HasCheered ? UiText.Get(UiTextIds.UI_TOURNAMENT_0168) : UiText.Get(UiTextIds.UI_RANKED_0094)) : UiText.Get(UiTextIds.UI_TOURNAMENT_0169),
-                            14f, TournamentArtCatalog.Muted, TextAlignmentOptions.Center);
+                            readOnlyNote, 14f, TournamentArtCatalog.Muted, TextAlignmentOptions.Center);
                     }
                     y += 50f;
 
@@ -1357,7 +1366,7 @@ namespace MmorpgClient.UI.Ugui.Tournament
                         13f, metaColor, TextAlignmentOptions.MidlineRight,
                         bold: m.State == TournamentMatchState.InBattle || m.State == TournamentMatchState.Intermission);
 
-                    bool canPredict = isCurrentSeason && TournamentUiModel.CanPredictMatch(m);
+                    bool canPredict = isCurrentSeason && TournamentUiModel.CanPredictMatch(standings.Season, m);
                     RenderBracketTeamLine(mCard, 32f, colW, m.SquadAId, m.SquadAName, m.SquadASeed, m.SquadAEmblemId,
                         m.ReadyA, m.WinnerSquadId, m.State, isByeSlot: m.SquadAId == 0UL && m.State == TournamentMatchState.Bye,
                         canPredict, isBusy, m.MatchId, m.MyPredictedSquadId, m.PredictCountA);
@@ -1715,18 +1724,21 @@ namespace MmorpgClient.UI.Ugui.Tournament
             TournamentArtCatalog.Label("Glyph", stamp, 0f, 0f, 66f, 66f, UiText.Get(UiTextIds.UI_TOURNAMENT_0205), 32f, TournamentArtCatalog.Jade, TextAlignmentOptions.Center, bold: true);
             TournamentArtCatalog.Label("CHead", cheer, 108f, 24f, 760f, 34f,
                 UiText.Get(UiTextIds.UI_TOURNAMENT_0206), 22f, TournamentArtCatalog.JadeDeep, bold: true);
+            // 「去选队助威」只在服务端说还收助威、本人还没投时显示；投过或已截止都换成「查看榜单」，没投的说明行也不再邀请去助威。
+            bool canCheer = TournamentUiModel.CanCheer(overview.Season, overview.HasCheered);
             string cheerDesc = overview.HasCheered
                 ? UiText.Format(UiTextIds.UI_TOURNAMENT_0207,(!string.IsNullOrEmpty(overview.MyCheeredSquadName) ? overview.MyCheeredSquadName : "#" + overview.MyCheeredSquadId))
-                : UiText.Get(UiTextIds.UI_TOURNAMENT_0208);
+                : canCheer ? UiText.Get(UiTextIds.UI_TOURNAMENT_0208) : UiText.Get(UiTextIds.UI_TOURNAMENT_0317);
             TournamentArtCatalog.Label("CDesc", cheer, 108f, 64f, InnerW - 360f, 48f, cheerDesc, 16f, TournamentArtCatalog.Muted, wrap: true);
             TournamentArtCatalog.ArtButton("GoCheerBtn", cheer, InnerW - 210f, 40f, 184f, 48f,
-                overview.HasCheered ? UiText.Get(UiTextIds.UI_TOURNAMENT_0209) : UiText.Get(UiTextIds.UI_TOURNAMENT_0210),
+                canCheer ? UiText.Get(UiTextIds.UI_TOURNAMENT_0210) : UiText.Get(UiTextIds.UI_TOURNAMENT_0209),
                 () =>
                 {
                     _model.BoardMode = TournamentBoardMode.Ranking;
                     _model.SelectedStandingsSeasonId = 0u;
-                    SwitchTab(TournamentTab.Standings);
-                }, primary: !overview.HasCheered, fontSize: 19f);
+                    _model.StandingsPage = 1u;
+                    SwitchTab(TournamentTab.Standings); // 切页时会重拉这一页
+                }, primary: canCheer, fontSize: 19f);
         }
 
         private static void RenderRewardTierRow(RectTransform parent, float y, float w, string tierName, string items, string honor)

@@ -28,7 +28,7 @@
 
 #### 日志英文守卫：`DiagnosticTextEnglishTests`
 - **位置**：`Assets/Tests/EditMode/Localization/`，扫描器是同目录的 `DiagnosticTextScanner.cs`，扫 `Assets/Scripts` 下除生成代码和 `ThirdParty` 以外的全部 C#。
-- **谁跑、何时跑**：客户端代码有改动，Gemini 就跑一次。只查这一条用下面的命令，不用开 Unity；EditMode 全量里也有它。
+- **谁跑、何时跑**：客户端代码有改动，Gemini 就跑一次。客户端 CI 没有 Unity 作业（12-18 删了，原因写在 `.github/workflows/ci.yml` 的注释里），不会替你跑。只查这一条用下面的命令，不用开 Unity；EditMode 全量里也有它。
   ```powershell
   pwsh -File tools/run_localization_tests.ps1 -Filter DiagnosticText
   ```

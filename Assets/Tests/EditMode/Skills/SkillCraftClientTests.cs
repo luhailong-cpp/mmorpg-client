@@ -128,6 +128,40 @@ namespace MmorpgClient.Tests.EditMode.Skills
         }
 
         [Test]
+        public void ProxiedCraftOffersAtMostTheQuotedFeeAndReloadsTheStallsWhenRefused()
+        {
+            LoadState(MakeState(revision: 5));
+            _client.RefreshProxyStalls();
+            var stalls = new ListCraftProxyStallsResponse();
+            stalls.Stalls.Add(new CraftProxyStallInfo { MasterPlayerId = 777, ScrollMasteryTier = 3, ProxyScrollFeeGold = 60 });
+            stalls.Stalls.Add(new CraftProxyStallInfo
+            {
+                MasterPlayerId = 888, ScrollMasteryTier = 3, ProxyScrollFeeGold = 70, TeamFreeProxy = true, ViewerGetsFreeProxy = true,
+            });
+            _net.Reply(stalls);
+            Assert.That(_client.QuotedScrollProxyFee(777), Is.EqualTo(60UL));
+            Assert.That(_client.QuotedScrollProxyFee(888), Is.Zero, "同队免费的宗师报价是 0");
+            Assert.That(_client.QuotedScrollProxyFee(999), Is.Zero, "不在列表里的宗师没有报价");
+            Assert.That(_client.QuotedScrollProxyFee(0), Is.Zero, "亲自制书没有代制费");
+
+            _client.CraftRegularTargeted(3, 12020, proxyMasterPlayerId: 777);
+            var craftReq = (CraftSkillBookRequest)_net.LastRequest;
+            Assert.That(craftReq.MaxProxyFeeGold, Is.EqualTo(60UL), "下单带上看到的报价:服务器收得更贵就拒绝");
+
+            // 宗师调了价:服务器拒绝、什么都不扣。客户端清掉这笔意图并重拉摊位列表,界面上的报价跟着更新。
+            int callsBefore = _net.Calls.Count;
+            _net.Reply(new CraftSkillBookResponse
+            {
+                ClientRequestId = craftReq.ClientRequestId,
+                ErrorMessage = new TipInfoMessage { Id = (uint)equip_error.KEquipProxyFeeChanged },
+                State = MakeState(revision: 5),
+            });
+            Assert.That(_client.HasPendingWrite, Is.False);
+            Assert.That(_net.Calls.Count, Is.EqualTo(callsBefore + 1));
+            Assert.That(_net.Calls[^1], Is.EqualTo(SceneSkillClientPlayerRpc.ListCraftProxyStallsMessageId));
+        }
+
+        [Test]
         public void CraftLearnAndDismantleFlowUsesRevisionAndUpdatesState()
         {
             LoadState(MakeState(revision: 5));

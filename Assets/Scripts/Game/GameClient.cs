@@ -660,7 +660,7 @@ namespace MmorpgClient.Game
         public void Tick()
         {
             _gate?.Poll();
-            CheckReconnectDeadline();
+            TickReconnect();
             _calls.ExpireDue(Time.realtimeSinceStartup);
             if (!InGame || !IsGateReady) _nextPetListRequestTime = 0f;
             else if (!Pets.HasList && !Pets.ListRequestPending && Time.realtimeSinceStartup >= _nextPetListRequestTime)
@@ -1280,6 +1280,7 @@ namespace MmorpgClient.Game
                 {
                     Payload = ByteString.CopyFrom(payload),
                     Signature = ByteString.CopyFrom(signature),
+                    DeviceId = _deviceId ?? "",
                 });
             }
             catch (Exception ex)

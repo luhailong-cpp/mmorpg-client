@@ -16,10 +16,27 @@ namespace MmorpgClient.UI.Ugui.Gameplay
         private RectTransform _rect;
         private bool _fitting;
         private bool _reportedInvalidReference;
+#if UNITY_EDITOR
+        private bool _pendingValidateFit;
+#endif
 
-        private void Awake() => Fit();
         private void OnEnable() => Fit();
-        private void OnValidate() => Fit();
+        private void OnValidate()
+        {
+#if UNITY_EDITOR
+            // OnValidate 期间修改 RectTransform.sizeDelta 会触发 SendMessage 报错，编辑器下延后到下一帧。
+            if (Application.isPlaying || _pendingValidateFit) return;
+            _pendingValidateFit = true;
+            UnityEditor.EditorApplication.delayCall += DeferredFit;
+#endif
+        }
+#if UNITY_EDITOR
+        private void DeferredFit()
+        {
+            _pendingValidateFit = false;
+            if (this != null && isActiveAndEnabled) Fit();
+        }
+#endif
         private void OnRectTransformDimensionsChange() => Fit();
         private void LateUpdate() => Fit();
 

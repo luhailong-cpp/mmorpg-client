@@ -173,6 +173,34 @@ namespace MmorpgClient.Game.Team
 
         public event Action Changed;
         /// <summary>
+        /// 可选的订阅者异常接收器（由宿主如 TeamUiRoot 注入 Debug.LogException）。
+        /// 注入后逐个派发 Changed，单个界面渲染异常绝不阻断其余订阅者、会话 Reset 或网络请求主干。
+        /// </summary>
+        public Action<Exception> SubscriberErrorHandler { get; set; }
+
+        private void NotifyChanged()
+        {
+            var handlers = Changed;
+            if (handlers == null) return;
+            var errorHandler = SubscriberErrorHandler;
+            if (errorHandler == null)
+            {
+                handlers.Invoke();
+                return;
+            }
+            foreach (Delegate entry in handlers.GetInvocationList())
+            {
+                try
+                {
+                    ((Action)entry)();
+                }
+                catch (Exception ex)
+                {
+                    errorHandler(ex);
+                }
+            }
+        }
+        /// <summary>
         /// 队伍补位匹配的推送提示(文案, 是否是「这次匹配已结束」)。Status 只显示在队伍面板里,而队员收到
         /// 「队长发起了匹配 / 某某取消了匹配 / 因为谁被撤单」时队伍面板通常没开 —— 界面层据此把它弹出来。
         /// 每条推送至多触发一次。
@@ -253,7 +281,7 @@ namespace MmorpgClient.Game.Team
             _lastRefreshAt = _readRetryAt = _recallAvailableAt = float.NegativeInfinity;
             _guard.RecordServiceSuccess(MessageIds.GetMyTeam);
             Status = RequiresReconnect ? RecoveryMessage : Suspended ? SuspendedMessage : ConnectingMessage;
-            Changed?.Invoke();
+            NotifyChanged();
         }
 
         public void ObserveConnection()
@@ -294,12 +322,12 @@ namespace MmorpgClient.Game.Team
             if (_disposed) return;
             float now = _clock();
             // 过期邀请即使 Busy 也照样剔除。
-            if (_invites.RemoveAll(invite => invite.ExpiresAt <= now) > 0) Changed?.Invoke();
+            if (_invites.RemoveAll(invite => invite.ExpiresAt <= now) > 0) NotifyChanged();
             if (Busy || MatchNetworkPreparing || RequiresReconnect || Suspended || !_net.IsReady || PlayerId == 0) return;
             if (Snapshot.TeamId != 0 && PrepareMatchNetwork != null && now >= _nextNetworkProbeAt)
             {
                 _nextNetworkProbeAt = now + 25;
-                PrepareMatchNetwork(() => { }, error => { Status = error; Changed?.Invoke(); });
+                PrepareMatchNetwork(() => { }, error => { Status = error; NotifyChanged(); });
             }
             if (TooSoon(now)) return;
             // 「应当在排、视图却没在排」的有界核实(见 ExpectQueuedView):到点排一次静默刷新。
@@ -433,19 +461,19 @@ namespace MmorpgClient.Game.Team
         public bool StartMatch(uint battleConfigId, uint targetTeamSize = 0, Match.MatchMode matchMode = Match.MatchMode.PveTeam,
                                uint rankedRuleVersion = 0, uint trialVowMask = 0)
         {
-            if (MatchNetworkPreparing) { Status = UiText.Get(UiTextIds.GAME_TEAM_0038); Changed?.Invoke(); return false; }
+            if (MatchNetworkPreparing) { Status = UiText.Get(UiTextIds.GAME_TEAM_0038); NotifyChanged(); return false; }
             if (matchMode == Match.MatchMode.Unspecified) matchMode = Match.MatchMode.PveTeam;
             RestoreStartIntent();
             DropRetiredStartIntent();
-            if(_startRecoveryBlocked){Status=UiText.Get(UiTextIds.GAME_TEAM_0039);Changed?.Invoke();return false;}
-            if(_pendingStart!=null&&(_pendingStart.BattleConfigId!=battleConfigId||_pendingStart.TargetTeamSize!=targetTeamSize||EffectiveMode(_pendingStart.MatchMode)!=matchMode||_pendingStart.TrialVowMask!=trialVowMask)){Status=UiText.Get(UiTextIds.GAME_TEAM_0040);Changed?.Invoke();return false;}
+            if(_startRecoveryBlocked){Status=UiText.Get(UiTextIds.GAME_TEAM_0039);NotifyChanged();return false;}
+            if(_pendingStart!=null&&(_pendingStart.BattleConfigId!=battleConfigId||_pendingStart.TargetTeamSize!=targetTeamSize||EffectiveMode(_pendingStart.MatchMode)!=matchMode||_pendingStart.TrialVowMask!=trialVowMask)){Status=UiText.Get(UiTextIds.GAME_TEAM_0040);NotifyChanged();return false;}
             // 旧补位分支忽略 UUID。未知结果只能先读权威队列，不能盲目重发成为第二次开局。
             if (_pendingStart != null && _pendingStart.TargetTeamSize > 0 && _startHadUncertainAttempt
                 && !_backfillIntentRecoverySupported)
             {
                 Status = UiText.Get(UiTextIds.GAME_TEAM_0041);
                 RefreshQueued = true;
-                Changed?.Invoke();
+                NotifyChanged();
                 return false;
             }
             if (PrepareMatchNetwork == null) return SendStartMatch(battleConfigId, targetTeamSize, matchMode, rankedRuleVersion, trialVowMask);
@@ -453,16 +481,17 @@ namespace MmorpgClient.Game.Team
             int prepareVersion = ++_matchPrepareVersion;
             MatchNetworkPreparing = true;
             Status = UiText.Get(UiTextIds.GAME_TEAM_0038);
-            Changed?.Invoke();
+            // 先启动探测再通知界面：界面订阅者抛异常时不得跳过回调，避免 MatchNetworkPreparing 永久卡死。
             PrepareMatchNetwork(() =>
                 {
                     if (_disposed || prepareVersion != _matchPrepareVersion) return;
                     MatchNetworkPreparing = false;
                     if (generation == _generation && Snapshot.TeamId == teamId && HasFreshView)
                         SendStartMatch(battleConfigId, targetTeamSize, matchMode, rankedRuleVersion, trialVowMask);
-                    else { Status = UiText.Get(UiTextIds.GAME_TEAM_0042); Changed?.Invoke(); }
+                    else { Status = UiText.Get(UiTextIds.GAME_TEAM_0042); NotifyChanged(); }
                 },
-                error => { if (!_disposed && prepareVersion == _matchPrepareVersion) { MatchNetworkPreparing = false; Status = error; Changed?.Invoke(); } });
+                error => { if (!_disposed && prepareVersion == _matchPrepareVersion) { MatchNetworkPreparing = false; Status = error; NotifyChanged(); } });
+            if (MatchNetworkPreparing && prepareVersion == _matchPrepareVersion) NotifyChanged();
             return true;
         }
 
@@ -875,7 +904,7 @@ namespace MmorpgClient.Game.Team
             var order = ApplyView(message.Team);
             if (order != TeamSnapshotOrder.Accept)
             {
-                if (order == TeamSnapshotOrder.Conflict) Changed?.Invoke();
+                if (order == TeamSnapshotOrder.Conflict) NotifyChanged();
                 return;
             }
             switch (message.Reason)
@@ -933,7 +962,7 @@ namespace MmorpgClient.Game.Team
                     break;
                 }
             }
-            Changed?.Invoke();
+            NotifyChanged();
         }
 
         /// <summary>215:收到组队邀请。同一队伍的邀请按 TeamId 覆盖。</summary>
@@ -950,7 +979,7 @@ namespace MmorpgClient.Game.Team
             _pushedInvites.Add(invite.TeamId);
             _revokedInvites.Remove(invite.TeamId);
             Status = TeamViewMapper.DisplayName(invite.Inviter) + UiText.Get(UiTextIds.GAME_TEAM_0091);
-            Changed?.Invoke();
+            NotifyChanged();
         }
 
         /// <summary>203:申请被拒 / 邀请被撤回。其他类型忽略。</summary>
@@ -964,7 +993,7 @@ namespace MmorpgClient.Game.Team
             {
                 case TeamEventType.ApplicationRejected:
                     Status = UiText.Get(UiTextIds.GAME_TEAM_0092);
-                    Changed?.Invoke();
+                    NotifyChanged();
                     break;
                 case TeamEventType.InviteRevoked:
                     // 不论本地有没有这条都记下:在途的 ListMyInvites 回包可能把它带回来。
@@ -973,7 +1002,7 @@ namespace MmorpgClient.Game.Team
                     if (RemoveInvite(message.TeamId))
                     {
                         Status = UiText.Get(UiTextIds.GAME_TEAM_0093);
-                        Changed?.Invoke();
+                        NotifyChanged();
                     }
                     break;
                 case TeamEventType.LeaderRecall:
@@ -981,7 +1010,7 @@ namespace MmorpgClient.Game.Team
                     {
                         Status = UiText.Get(UiTextIds.GAME_TEAM_0094);
                         LeaderRecalled?.Invoke(message.TeamId, message.ActorId);
-                        Changed?.Invoke();
+                        NotifyChanged();
                     }
                     break;
             }
@@ -1039,7 +1068,7 @@ namespace MmorpgClient.Game.Team
             if (!Snapshot.MatchQueued || Snapshot.TeamId != teamId || Snapshot.MatchQueuedAtMs != queuedAtMs) return;
             StripConsumedQueue(Snapshot);
             ViewSerial++;
-            Changed?.Invoke();
+            NotifyChanged();
         }
 
         /// <summary>
@@ -1126,7 +1155,7 @@ namespace MmorpgClient.Game.Team
 
         private bool RemoveInvite(ulong teamId) => _invites.RemoveAll(invite => invite.TeamId == teamId) > 0;
 
-        private void Reject(string message) { Status = message; Changed?.Invoke(); }
+        private void Reject(string message) { Status = message; NotifyChanged(); }
 
         // 缓存float32字段类型的下次可发时刻，避免内联相加在Mono评估栈上以双精度进行比较而误判恰好相隔0.4秒的发送。
         private bool TooSoon(float now) => now < _nextSendAt;
@@ -1307,7 +1336,7 @@ namespace MmorpgClient.Game.Team
                 _revokedInvites.Clear();
             }
             if (!silent) { Status = ProgressText(action, request); HighlightPlayerId = 0; }
-            Changed?.Invoke();
+            // 先发出请求再通知界面：订阅者渲染抛异常时不能中断 _net.Call，避免 Busy 永久为 true 锁死后续组队与战斗入口。
             // Call 可能同步回调(GameClientBattleTransport 在协程宿主未就绪时同步 onError,测试替身也可能),
             // 下面的写法对同步回调同样安全,依然返回 true。
             // 一个请求只结算一次:GameClient.Call 把 onResp 包在 try/catch 里,回包处理或 Changed 的订阅者
@@ -1327,15 +1356,16 @@ namespace MmorpgClient.Game.Team
                 onReply(reply);
                 // 权威视图仍需应用；但本机清理失败不能被普通成功/业务拒绝提示掩盖。
                 if (recoveryError != null) Status = recoveryError;
-                Changed?.Invoke();
+                NotifyChanged();
             }, error =>
             {
                 if (settled || !Current(generation, player)) return;
                 settled = true;
                 Busy = false; PendingAction = TeamAction.None; PendingTarget = 0;
                 OnTransportError(error, action, request, probe, silent);
-                Changed?.Invoke();
+                NotifyChanged();
             });
+            if (!settled) NotifyChanged();
             return true;
         }
 

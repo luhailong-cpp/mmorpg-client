@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.IO;
+using TMPro;
 using UnityEngine;
 using UnityEngine.Networking;
 
@@ -214,7 +215,7 @@ namespace MmorpgClient.Localization
             try
             {
                 byte[] bytes = File.ReadAllBytes(filePath);
-                UiText.LoadPackBytes(bytes, asFallback: false);
+                LoadPackAndReplaceShownTexts(bytes);
                 if (persistPreference)
                 {
                     SavedUiLanguage = UiText.CurrentLanguage;
@@ -229,6 +230,24 @@ namespace MmorpgClient.Localization
                 LastError = ex.Message;
                 Debug.LogError($"[ClientLocalizationBootstrap] Failed to load localization pack {filePath}: {ex}");
                 return false;
+            }
+        }
+
+        /// <summary>
+        /// 换上语种包，再把场景里（含未激活的）仍显示旧语种固定文案的文字控件就地换成新语种，
+        /// 这样各界面直接 <see cref="UiText.Get"/> 写上的固定标签不必各自订阅 <see cref="UiText.LanguageChanged"/>。
+        /// 带参数或拼接出来的文字不在旧语种包里，换不到，仍由所属界面在 <see cref="UiText.LanguageChanged"/> 里重绘
+        /// （该事件在换包时先触发，已重绘的标签显示的是新对象，这里自然跳过）。
+        /// </summary>
+        private static void LoadPackAndReplaceShownTexts(byte[] bytes)
+        {
+            var replacements = UiText.DefaultStore.SwitchActivePackBytes(bytes);
+            if (replacements.Count == 0) return; // 首次加载：屏上还没有旧语种文案
+            // shortcut: TMP 的 text 赋同内容的字符串时保留旧对象，同一标签先后显示两条中文相同的条目时按先显示的那条换；真遇到这种界面，让它订阅 LanguageChanged 重画。
+            foreach (var label in UnityEngine.Object.FindObjectsByType<TMP_Text>(FindObjectsInactive.Include, FindObjectsSortMode.None))
+            {
+                string shown = label.text;
+                if (shown != null && replacements.TryGetValue(shown, out string text)) label.text = text;
             }
         }
 
@@ -336,7 +355,7 @@ namespace MmorpgClient.Localization
 
                 try
                 {
-                    UiText.LoadPackBytes(bytes, asFallback: false);
+                    LoadPackAndReplaceShownTexts(bytes);
                     if (persistPreference)
                     {
                         SavedUiLanguage = UiText.CurrentLanguage;

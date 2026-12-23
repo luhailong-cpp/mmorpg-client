@@ -160,10 +160,11 @@ namespace MmorpgClient.UI.Ugui.Skills
 
         public static readonly uint[] AllDimensions = { DimCon, DimMag, DimStr, DimAgi };
 
+        // 前四套就是四个门派的推荐加点（AttributeAutoPlan 表的 11、21、41、31 行），表改了这里和按钮文字一起改；SkillLoadoutDraftTests 核对同值
         private static readonly UiLocalizationCache<SkillBuildTemplate[]> __AllLocCache = new UiLocalizationCache<SkillBuildTemplate[]>(() => new SkillBuildTemplate[] {
             new(UiText.Get(UiTextIds.UI_SKILLS_0005), UiText.Get(UiTextIds.UI_SKILLS_0006), 1u, 1, 0, 4, 0),
             new(UiText.Get(UiTextIds.UI_SKILLS_0007), UiText.Get(UiTextIds.UI_SKILLS_0008), 1u, 1, 4, 0, 0),
-            new(UiText.Get(UiTextIds.UI_SKILLS_0009), UiText.Get(UiTextIds.UI_SKILLS_0010), 2u, 1, 0, 1, 3),
+            new(UiText.Get(UiTextIds.UI_SKILLS_0009), UiText.Get(UiTextIds.UI_SKILLS_0010), 2u, 2, 0, 1, 2),
             new(UiText.Get(UiTextIds.UI_SKILLS_0011), UiText.Get(UiTextIds.UI_SKILLS_0012), 3u, 2, 2, 0, 1),
             new(UiText.Get(UiTextIds.UI_SKILLS_0013), UiText.Get(UiTextIds.UI_SKILLS_0014), 2u, 0, 0, 0, 5),
             new(UiText.Get(UiTextIds.UI_SKILLS_0015), UiText.Get(UiTextIds.UI_SKILLS_0016), 4u, 5, 0, 0, 0),

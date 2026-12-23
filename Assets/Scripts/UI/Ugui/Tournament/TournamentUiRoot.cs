@@ -128,7 +128,8 @@ namespace MmorpgClient.UI.Ugui.Tournament
             scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
             scaler.referenceResolution = new Vector2(TournamentArtCatalog.DesignWidth, TournamentArtCatalog.DesignHeight);
             scaler.screenMatchMode = CanvasScaler.ScreenMatchMode.Expand;
-            Viewport.UiViewportHost.Attach(canvasGo, null, Viewport.UiViewportLayoutKind.NativeDual);
+            Viewport.UiViewportHost.Attach(canvasGo, null, Viewport.UiViewportLayoutKind.NativeDual,
+                null, TournamentArtCatalog.DesignWidth, TournamentArtCatalog.DesignHeight, TournamentArtCatalog.DesignWidth);
 
             var hudDesign = QdaoUguiFactory.CreateCenteredRect("TournamentHudDesign", canvasGo.transform, 2560f, 1080f);
             _hud = QdaoUguiFactory.CreateStretch("TournamentHudRoot", hudDesign, Vector4.zero);
@@ -175,6 +176,7 @@ namespace MmorpgClient.UI.Ugui.Tournament
                 _model.StandingsPage = page;
                 _client?.RequestStandings(seasonId, page, TournamentUiModel.DefaultPageSize);
             };
+            _window.TopStandingsRequested += () => _client?.RequestStandings(0u, 1u, TournamentUiModel.DefaultPageSize);
             _window.CreateSquadSubmitted += (name, emblemId) => SubmitMutation(() => _client?.CreateSquad(name, emblemId) == true);
             _window.UpdateEmblemSubmitted += emblemId => SubmitMutation(() => _client?.UpdateSquadEmblem(emblemId) == true);
             _window.StartWarmupSubmitted += (targetSq, leyline, lineup) => SubmitMutation(() => _client?.StartWarmup(targetSq, leyline, lineup) == true);
@@ -403,6 +405,9 @@ namespace MmorpgClient.UI.Ugui.Tournament
                         {
                             _autoRefreshArmed = false;
                             _client.RequestOverview(includeHistory: true);
+                            // 列表页的助威、竞猜按钮按积分榜应答里的赛季与对阵树显示，只重拉总览它们还是旧的，点了照样被拒。
+                            if (_model.ActiveTab == TournamentTab.Standings)
+                                _client.RequestStandings(_model.SelectedStandingsSeasonId, _model.StandingsPage, TournamentUiModel.DefaultPageSize);
                         }
                     }
                 }
@@ -414,10 +419,9 @@ namespace MmorpgClient.UI.Ugui.Tournament
                 _window?.ShowToast(_client.LastError, isError: true, now);
             }
 
-            // 海选总览需要前 5 强：若切入总览且处于海选期尚无榜单快照，自动补拉一次
-            if (IsWindowVisible && _model.ActiveTab == TournamentTab.Overview
-                && _client.Overview?.Season?.Stage == Match.TournamentStage.Qualifier
-                && _client.Standings == null && !_client.IsLoading)
+            // 海选总览需要前 5 强：手上没有本季第 1 页时自动补拉一次
+            if (IsWindowVisible && _model.ActiveTab == TournamentTab.Overview && !_client.IsLoading
+                && _model.TryBeginTopStandingsPull(_client.Overview, _client.Standings))
             {
                 _client.RequestStandings(0u, 1u, TournamentUiModel.DefaultPageSize);
             }
@@ -653,11 +657,12 @@ namespace MmorpgClient.UI.Ugui.Tournament
             candidates = TournamentUiModel.FilterInviteCandidates(raw, selfId, _client?.Overview?.MySquad);
         }
 
-        // 锦标赛成局要阵容里每名队员的地域探测都没过期(match 的 buildGlobalDirect,默认 120 秒有效),
+        // 锦标赛开局要阵容里每名队员的地域探测都没过期(match 挂单、配对、开局前都查,默认 120 秒有效),
         // 可开局时多数队员不在操作:对方队长一就绪就开打,BO3 局间到点自动开下一局。所以本队可能被拉进一局时
-        // (TournamentOverviewSnapshot.SquadMayStartMatch:海选或淘汰赛期间、还没出局)后台续探测,同组队(TeamClient 每 25 秒);
+        // (TournamentOverviewSnapshot.SquadMayStartMatch:海选或淘汰赛期间、报名期人数够约热身,还没出局)后台续探测,同组队(TeamClient 每 25 秒);
         // RegionProbe 提交成功后缓存 30 秒,缓存期内的调用不发包,实际约 50 秒探测一次。
         // 不开赛事界面的队员没有总览,不知道自己在战队里:进游戏后先拉一次(不带历届),拉失败一分钟后再拉。
+        // 报名期本队人数不够时,队长把人拉满本人收不到通知(总览只靠拉取):界面没开就每分钟重拉一次总览,拉满以后开始续探测。
         private void KeepSquadRegionProbeFresh(float now, bool battleVisible)
         {
             if (_client == null || battleVisible) return;
@@ -670,9 +675,18 @@ namespace MmorpgClient.UI.Ugui.Tournament
                 _client.RequestOverview(includeHistory: false);
                 return;
             }
+            if (!overview.SquadMayStartMatch(now))
+            {
+                // 界面开着时由界面自己的刷新去拉,这里不动它的加载状态与报错。沿用快照带不带历届,不改城里冠军像的显示。
+                if (overview.SquadShortOfMembers && !IsWindowVisible && now >= _nextOverviewRequestAt)
+                {
+                    _nextOverviewRequestAt = now + 60f;
+                    _client.RequestOverview(includeHistory: overview.HallOfFame.Count > 0);
+                }
+                return;
+            }
             var probe = _game?.Battle?.RegionProbe;
             if (probe == null || probe.Busy || now < _nextRegionProbeAt) return;
-            if (!overview.SquadMayStartMatch(now)) return;
             _nextRegionProbeAt = now + 25f;
             probe.Prepare(_ => { }, _ => { });
         }

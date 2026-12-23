@@ -244,6 +244,7 @@ namespace MmorpgClient.UI.Ugui.Mail
             string greeting="",signature="";
             if(end>0&&paragraphs[0].Length<=40&&(paragraphs[0].EndsWith("：",StringComparison.Ordinal)||paragraphs[0].EndsWith(":",StringComparison.Ordinal)))
                 greeting=paragraphs[start++];
+            // 只认句末落款词（「仙盟司礼 敬上」）另起右对齐；英文落款词在句首（"Sincerely,\nName"），按西文书信习惯留在正文末尾左对齐。
             if(end>start&&paragraphs[end-1].Length<=48&&(paragraphs[end-1].EndsWith(UiText.Get(UiTextIds.UI_MAIL_0029),StringComparison.Ordinal)||paragraphs[end-1].EndsWith(UiText.Get(UiTextIds.UI_MAIL_0030),StringComparison.Ordinal)||paragraphs[end-1].EndsWith(UiText.Get(UiTextIds.UI_MAIL_0031),StringComparison.Ordinal)))
                 signature=paragraphs[--end];
             float top=string.IsNullOrEmpty(greeting)?32:85;

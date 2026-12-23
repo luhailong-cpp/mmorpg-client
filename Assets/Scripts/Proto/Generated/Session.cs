@@ -22,18 +22,20 @@ public static partial class SessionReflection {
   static SessionReflection() {
     byte[] descriptorData = global::System.Convert.FromBase64String(
         string.Concat(
-          "Ch9wcm90by9jb21tb24vYmFzZS9zZXNzaW9uLnByb3RvIqoCCg5TZXNzaW9u",
+          "Ch9wcm90by9jb21tb24vYmFzZS9zZXNzaW9uLnByb3RvItsCCg5TZXNzaW9u",
           "RGV0YWlscxISCgpzZXNzaW9uX2lkGAEgASgNEhEKCXBsYXllcl9pZBgCIAEo",
           "BBIUCgxnYXRlX25vZGVfaWQYAyABKA0SGAoQZ2F0ZV9pbnN0YW5jZV9pZBgE",
           "IAEoCRIYChB0aWNrZXRfcGxheWVyX2lkGAUgASgEEh0KFXRpY2tldF90YXJn",
           "ZXRfem9uZV9pZBgGIAEoDRIbChNzZXNzaW9uX2luY2FybmF0aW9uGAcgASgE",
           "EhUKDWdhdGVfY2FsbF9zZXEYCCABKAQSFgoOb3duZXJfcmV2aXNpb24YCSAB",
           "KAQSHQoVYXV0aGVudGljYXRlZF9hY2NvdW50GAogASgJEh0KFXRpY2tldF9h",
-          "Y2NvdW50X2RpZ2VzdBgLIAEoDEINWgtjb21tb24vYmFzZWIGcHJvdG8z"));
+          "Y2NvdW50X2RpZ2VzdBgLIAEoDBIRCgljbGllbnRfaXAYDCABKAkSHAoUY2xp",
+          "ZW50X2RldmljZV9kaWdlc3QYDSABKAlCDVoLY29tbW9uL2Jhc2ViBnByb3Rv",
+          "Mw=="));
     descriptor = pbr::FileDescriptor.FromGeneratedCode(descriptorData,
         new pbr::FileDescriptor[] { },
         new pbr::GeneratedClrTypeInfo(null, null, new pbr::GeneratedClrTypeInfo[] {
-          new pbr::GeneratedClrTypeInfo(typeof(global::SessionDetails), global::SessionDetails.Parser, new[]{ "SessionId", "PlayerId", "GateNodeId", "GateInstanceId", "TicketPlayerId", "TicketTargetZoneId", "SessionIncarnation", "GateCallSeq", "OwnerRevision", "AuthenticatedAccount", "TicketAccountDigest" }, null, null, null, null)
+          new pbr::GeneratedClrTypeInfo(typeof(global::SessionDetails), global::SessionDetails.Parser, new[]{ "SessionId", "PlayerId", "GateNodeId", "GateInstanceId", "TicketPlayerId", "TicketTargetZoneId", "SessionIncarnation", "GateCallSeq", "OwnerRevision", "AuthenticatedAccount", "TicketAccountDigest", "ClientIp", "ClientDeviceDigest" }, null, null, null, null)
         }));
   }
   #endregion
@@ -86,6 +88,8 @@ public sealed partial class SessionDetails : pb::IMessage<SessionDetails>
     ownerRevision_ = other.ownerRevision_;
     authenticatedAccount_ = other.authenticatedAccount_;
     ticketAccountDigest_ = other.ticketAccountDigest_;
+    clientIp_ = other.clientIp_;
+    clientDeviceDigest_ = other.clientDeviceDigest_;
     _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
   }
 
@@ -261,6 +265,40 @@ public sealed partial class SessionDetails : pb::IMessage<SessionDetails>
     }
   }
 
+  /// <summary>Field number for the "client_ip" field.</summary>
+  public const int ClientIpFieldNumber = 12;
+  private string clientIp_ = "";
+  /// <summary>
+  /// 这条连接的来源环境,gate 验签通过时各算一次,会话存续期内不变,gate 自己不据此判断。只给服务端做风控比对(现在是 trade 的卖家信用,
+  /// docs/design/jubaozhai-market.md §15.13:比是不是同一个地址、同一个网段、同一台设备),不下发给其他玩家,不进指标标签。
+  /// client_ip:公网来源地址。IPv4 是完整地址;IPv6 只留前 64 位、后 64 位清零(同一个家里每台设备的 IPv6 都不同,逐字比永远不等)。
+  /// 经小游戏边缘进来的取边缘看到的地址。看不到公网地址(代理、本机联调)时为空:那不是玩家的网络,后面可能有成千上万的人。
+  /// </summary>
+  [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+  [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+  public string ClientIp {
+    get { return clientIp_; }
+    set {
+      clientIp_ = pb::ProtoPreconditions.CheckNotNull(value, "value");
+    }
+  }
+
+  /// <summary>Field number for the "client_device_digest" field.</summary>
+  public const int ClientDeviceDigestFieldNumber = 13;
+  private string clientDeviceDigest_ = "";
+  /// <summary>
+  /// client_device_digest:客户端验签时自报的设备标识的摘要(SHA-256 前 16 字节的十六进制)。空 = 没报。
+  /// 改过的客户端能伪造它,只作风控信号,不作身份依据。
+  /// </summary>
+  [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+  [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+  public string ClientDeviceDigest {
+    get { return clientDeviceDigest_; }
+    set {
+      clientDeviceDigest_ = pb::ProtoPreconditions.CheckNotNull(value, "value");
+    }
+  }
+
   [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
   [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
   public override bool Equals(object other) {
@@ -287,6 +325,8 @@ public sealed partial class SessionDetails : pb::IMessage<SessionDetails>
     if (OwnerRevision != other.OwnerRevision) return false;
     if (AuthenticatedAccount != other.AuthenticatedAccount) return false;
     if (TicketAccountDigest != other.TicketAccountDigest) return false;
+    if (ClientIp != other.ClientIp) return false;
+    if (ClientDeviceDigest != other.ClientDeviceDigest) return false;
     return Equals(_unknownFields, other._unknownFields);
   }
 
@@ -305,6 +345,8 @@ public sealed partial class SessionDetails : pb::IMessage<SessionDetails>
     if (OwnerRevision != 0UL) hash ^= OwnerRevision.GetHashCode();
     if (AuthenticatedAccount.Length != 0) hash ^= AuthenticatedAccount.GetHashCode();
     if (TicketAccountDigest.Length != 0) hash ^= TicketAccountDigest.GetHashCode();
+    if (ClientIp.Length != 0) hash ^= ClientIp.GetHashCode();
+    if (ClientDeviceDigest.Length != 0) hash ^= ClientDeviceDigest.GetHashCode();
     if (_unknownFields != null) {
       hash ^= _unknownFields.GetHashCode();
     }
@@ -367,6 +409,14 @@ public sealed partial class SessionDetails : pb::IMessage<SessionDetails>
       output.WriteRawTag(90);
       output.WriteBytes(TicketAccountDigest);
     }
+    if (ClientIp.Length != 0) {
+      output.WriteRawTag(98);
+      output.WriteString(ClientIp);
+    }
+    if (ClientDeviceDigest.Length != 0) {
+      output.WriteRawTag(106);
+      output.WriteString(ClientDeviceDigest);
+    }
     if (_unknownFields != null) {
       _unknownFields.WriteTo(output);
     }
@@ -421,6 +471,14 @@ public sealed partial class SessionDetails : pb::IMessage<SessionDetails>
       output.WriteRawTag(90);
       output.WriteBytes(TicketAccountDigest);
     }
+    if (ClientIp.Length != 0) {
+      output.WriteRawTag(98);
+      output.WriteString(ClientIp);
+    }
+    if (ClientDeviceDigest.Length != 0) {
+      output.WriteRawTag(106);
+      output.WriteString(ClientDeviceDigest);
+    }
     if (_unknownFields != null) {
       _unknownFields.WriteTo(ref output);
     }
@@ -463,6 +521,12 @@ public sealed partial class SessionDetails : pb::IMessage<SessionDetails>
     }
     if (TicketAccountDigest.Length != 0) {
       size += 1 + pb::CodedOutputStream.ComputeBytesSize(TicketAccountDigest);
+    }
+    if (ClientIp.Length != 0) {
+      size += 1 + pb::CodedOutputStream.ComputeStringSize(ClientIp);
+    }
+    if (ClientDeviceDigest.Length != 0) {
+      size += 1 + pb::CodedOutputStream.ComputeStringSize(ClientDeviceDigest);
     }
     if (_unknownFields != null) {
       size += _unknownFields.CalculateSize();
@@ -508,6 +572,12 @@ public sealed partial class SessionDetails : pb::IMessage<SessionDetails>
     }
     if (other.TicketAccountDigest.Length != 0) {
       TicketAccountDigest = other.TicketAccountDigest;
+    }
+    if (other.ClientIp.Length != 0) {
+      ClientIp = other.ClientIp;
+    }
+    if (other.ClientDeviceDigest.Length != 0) {
+      ClientDeviceDigest = other.ClientDeviceDigest;
     }
     _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
   }
@@ -572,6 +642,14 @@ public sealed partial class SessionDetails : pb::IMessage<SessionDetails>
           TicketAccountDigest = input.ReadBytes();
           break;
         }
+        case 98: {
+          ClientIp = input.ReadString();
+          break;
+        }
+        case 106: {
+          ClientDeviceDigest = input.ReadString();
+          break;
+        }
       }
     }
   #endif
@@ -633,6 +711,14 @@ public sealed partial class SessionDetails : pb::IMessage<SessionDetails>
         }
         case 90: {
           TicketAccountDigest = input.ReadBytes();
+          break;
+        }
+        case 98: {
+          ClientIp = input.ReadString();
+          break;
+        }
+        case 106: {
+          ClientDeviceDigest = input.ReadString();
           break;
         }
       }

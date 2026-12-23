@@ -106,8 +106,12 @@ namespace MmorpgClient.UI.Ugui.Team
             _voiceSpeaker.name = "TeamHudVoiceSpeaker";
             _voiceSpeakerLabel = _voiceSpeaker.GetComponentInChildren<TMP_Text>(true);
             _voiceBar.gameObject.SetActive(false);
+            UiText.LanguageChanged += HandleLanguageChanged;
             Render();
         }
+
+        /// <summary>成员行、召回冷却和阵型名是拼出来的，切语种时整份重画。</summary>
+        private void HandleLanguageChanged(string _) => Render();
 
         /// <summary>同一宿主反复调用不会增加订阅；换宿主先解绑并清空旧主体显示。</summary>
         public void Bind(TeamUiRoot root)
@@ -468,6 +472,7 @@ namespace MmorpgClient.UI.Ugui.Team
         {
             if (_disposed) return;
             _disposed = true;
+            UiText.LanguageChanged -= HandleLanguageChanged;
             if (_state != null) _state.Changed -= StateChanged;
             if (_voice != null) _voice.Changed -= VoiceChanged;
             _state = null;

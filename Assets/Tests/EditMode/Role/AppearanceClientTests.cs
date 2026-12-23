@@ -4,6 +4,7 @@ using System.IO;
 using Google.Protobuf;
 using MmorpgClient.Game.Appearance;
 using MmorpgClient.Game.Battle;
+using MmorpgClient.Game.RewardedAd;
 using MmorpgClient.Net;
 using MmorpgClient.Table;
 using NUnit.Framework;
@@ -285,8 +286,8 @@ namespace MmorpgClient.Tests.EditMode.Role
                 byte[] realBytes = File.ReadAllBytes(pbPath);
                 CharacterAppearanceTableManager.Instance.LoadFromBytes(realBytes);
 
-                // 9 原有启用意象 + 32 名著纯Q 2D骨骼角色（16 基础 + 16 春节）= 41
-                Assert.That(AppearanceBiographyCatalog.All.Count, Is.EqualTo(41));
+                // 9 原有启用意象 + 32 名著纯Q 2D骨骼角色（16 基础 + 16 春节）+ 200 仙灵名著八方向角色 = 241
+                Assert.That(AppearanceBiographyCatalog.All.Count, Is.EqualTo(241));
                 foreach (string classicId in MmorpgClient.World.Qdao2DSkeletalRigCatalog.PureSkeletalCharacterIds)
                 {
                     Assert.That(AppearanceBiographyCatalog.TryGetByRawAppearanceId(classicId, out var cBio), Is.True,
@@ -294,6 +295,14 @@ namespace MmorpgClient.Tests.EditMode.Role
                     Assert.That(cBio.ArchiveName, Is.Not.Empty, $"{classicId} ArchiveName");
                     Assert.That(cBio.StoryTitle, Is.Not.Empty, $"{classicId} StoryTitle");
                     Assert.That(cBio.StoryBody, Is.Not.Empty, $"{classicId} StoryBody");
+                }
+                foreach (string style7Id in MmorpgClient.World.Qdao2DSkeletalRigCatalog.Style7XianlingCharacterIds)
+                {
+                    Assert.That(AppearanceBiographyCatalog.TryGetByRawAppearanceId(style7Id, out var s7Bio), Is.True,
+                        $"仙灵名著八方向角色应命中人物志：{style7Id}");
+                    Assert.That(s7Bio.ArchiveName, Is.Not.Empty, $"{style7Id} ArchiveName");
+                    Assert.That(s7Bio.StoryTitle, Is.Not.Empty, $"{style7Id} StoryTitle");
+                    Assert.That(s7Bio.StoryBody, Is.Not.Empty, $"{style7Id} StoryBody");
                 }
 
                 var expectedNine = new[]
@@ -668,7 +677,7 @@ namespace MmorpgClient.Tests.EditMode.Role
         [Test]
         public void ShowcaseCelebrationAndGift_EndToEndClientContractAndBattleChatProjection()
         {
-            var b2Ids = new AppearanceMessageIds(442, 443, 444, 445, 447, 530, 531, 592, 593, 594, 595, 596, 597);
+            var b2Ids = new AppearanceMessageIds(442, 443, 444, 445, 447, 530, 531, 592, 593, 594, 595, 596, 597, 598);
             var net = new FakeTransport();
             float now = 100f;
             var conn = new object();
@@ -681,6 +690,7 @@ namespace MmorpgClient.Tests.EditMode.Role
                 ServerNow = 2000,
                 CelebrationBindGoldWeeklyCap = 3000,
                 CosmeticGiftWeeklyLimit = 5,
+                CosmeticGiftSendEnabled = true,
             };
             info.ShowcaseCosmetics.Add(TableText.Describe(new ShowcaseCosmeticEntry
             {
@@ -866,6 +876,216 @@ namespace MmorpgClient.Tests.EditMode.Role
             Assert.That(msgList.Count, Is.EqualTo(1));
             Assert.That(msgList[0].BubbleSkinId, Is.EqualTo(9u));
             Assert.That(msgList[0].ShareCardSkinId, Is.EqualTo(11u));
+        }
+
+        [Test]
+        public void CosmeticGift_PendingWaitsForThePushedResultAndUnlicensedPackagesNeverSend()
+        {
+            // 服务端先回「已受理」(Pending)，问完好友服务再推结果(fair-monetization-v2-asset-seams.md §2.5)。
+            var giftIds = new AppearanceMessageIds(442, 443, 444, 445, 447, 530, 531, 592, 593, 594, 595, 596, 597, 598);
+            var net = new FakeTransport();
+            float now = 100f;
+            var conn = new object();
+            var savedChannel = ClientDistributionPolicy.ActiveChannel;
+            try
+            {
+                int giftCalls = 0;
+                int infoCalls = 0;
+                bool zoneSendEnabled = false;
+                SendCosmeticGiftRequest lastGift = null;
+                net.Responder = (msgId, req) =>
+                {
+                    if (msgId == giftIds.Get)
+                    {
+                        infoCalls++;
+                        return (new GetAppearanceInfoResponse
+                        {
+                            Info = new PlayerAppearanceInfo
+                            {
+                                DiamondBalance = 500,
+                                ServerNow = 2000,
+                                CosmeticGiftWeeklyLimit = 5,
+                                CosmeticGiftSendEnabled = zoneSendEnabled,
+                            },
+                        }, null);
+                    }
+                    if (msgId == giftIds.SendCosmeticGift)
+                    {
+                        giftCalls++;
+                        lastGift = (SendCosmeticGiftRequest)req;
+                        return (new SendCosmeticGiftResponse { Pending = true }, null);
+                    }
+                    throw new InvalidOperationException("unexpected msgId " + msgId);
+                };
+                using var client = new AppearanceClient(net, () => conn, () => now, giftIds);
+                Assert.That(client.IsGiftSupported, Is.True);
+                Assert.That(new AppearanceMessageIds(442, 443, 444, 445, 447, 530, 531, 592, 593, 594, 595, 596, 597).IsGiftSupported,
+                    Is.False, "没有结果推送的消息号就收不到结果，按不支持处理");
+
+                // 渠道开放、但本区没开放赠礼（区服发行开关）：没拿到快照与快照说不开放都一样，不显示入口，也不发请求(M-8)。
+                // 提示要分清：快照没回来是「稍后再试」，快照说不开放才是「没开放」。
+                ClientDistributionPolicy.ActiveChannel = ClientDistributionChannel.SteamPc;
+                Assert.That(client.CosmeticGiftAvailable, Is.False);
+                Assert.That(client.SendCosmeticGift(9002ul, CosmeticGiftTargetKind.CosmeticGiftTargetTravelPass, 2u, "", 180ul), Is.False);
+                Assert.That(client.Status, Is.EqualTo(AppearanceModels.DescribeTip((uint)appearance_error.KCosmeticGiftServiceUnavailable)));
+                client.RequestInfo(force: true);
+                net.Flush();
+                Assert.That(client.CosmeticGiftAvailable, Is.False);
+                Assert.That(client.SendCosmeticGift(9002ul, CosmeticGiftTargetKind.CosmeticGiftTargetTravelPass, 2u, "", 180ul), Is.False);
+                Assert.That(client.Status, Is.EqualTo(MmorpgClient.Localization.UiText.Get(
+                    MmorpgClient.Localization.UiTextIds.GAME_APPEARANCE_0160)));
+
+                // 本区开放：入口跟着新快照出现。
+                zoneSendEnabled = true;
+                client.RequestInfo(force: true);
+                net.Flush();
+                Assert.That(client.CosmeticGiftAvailable, Is.True);
+
+                // 无版号小游戏包：本区开放也本地就拒，不发请求(M-8)。
+                ClientDistributionPolicy.ActiveChannel = ClientDistributionChannel.WechatMinigameUnlicensed;
+                Assert.That(client.CosmeticGiftAvailable, Is.False);
+                Assert.That(client.SendCosmeticGift(9002ul, CosmeticGiftTargetKind.CosmeticGiftTargetTravelPass, 2u, "", 180ul), Is.False);
+                Assert.That(giftCalls, Is.EqualTo(0));
+                Assert.That(client.ActionPending, Is.False);
+
+                // Steam 包：请求带上渠道；服务端回 Pending，按钮保持等待。
+                ClientDistributionPolicy.ActiveChannel = ClientDistributionChannel.SteamPc;
+                now += 2f;
+                Assert.That(client.SendCosmeticGift(9002ul, CosmeticGiftTargetKind.CosmeticGiftTargetTravelPass, 2u, "", 180ul), Is.True);
+                net.Flush();
+                Assert.That(giftCalls, Is.EqualTo(1));
+                Assert.That(lastGift.ClientChannel, Is.EqualTo(CosmeticGiftClientChannel.SteamPc));
+                ulong firstId = lastGift.ClientRequestId;
+                Assert.That(client.ActionPending, Is.True);
+
+                // 结果推送迟迟不来：到点用同一个请求号重发。
+                now += AppearanceClient.GiftResultWaitSeconds;
+                client.Tick();
+                net.Flush();
+                Assert.That(giftCalls, Is.EqualTo(2));
+                Assert.That(lastGift.ClientRequestId, Is.EqualTo(firstId));
+
+                // 别的单的推送不是这一单的结果。
+                net.EmitNotify(giftIds.NotifyCosmeticGiftSendResult, new CosmeticGiftSendResultNotify
+                {
+                    ClientRequestId = firstId + 1,
+                    ErrorMessage = new TipInfoMessage { Id = (uint)appearance_error.KCosmeticGiftNotFriend7Days },
+                });
+                Assert.That(client.ActionPending, Is.True);
+
+                // 推送到了：成交，更新余额与本周次数，不再重发。
+                net.EmitNotify(giftIds.NotifyCosmeticGiftSendResult, new CosmeticGiftSendResultNotify
+                {
+                    ClientRequestId = firstId,
+                    GiftOrderId = 5001,
+                    SpentDiamond = 180,
+                    DiamondBalance = 320,
+                    SentThisWeek = 1,
+                    WeeklyLimit = 5,
+                });
+                Assert.That(client.ActionPending, Is.False);
+                Assert.That(client.StatusIsError, Is.False);
+                Assert.That(client.Info.DiamondBalance, Is.EqualTo(320ul));
+                Assert.That(client.Info.CosmeticGiftSentThisWeek, Is.EqualTo(1u));
+                now += AppearanceClient.GiftResultWaitSeconds;
+                client.Tick();
+                net.Flush();
+                Assert.That(giftCalls, Is.EqualTo(2));
+
+                // 好友校验没过：推送带 tip，报错收尾。
+                now += 2f;
+                Assert.That(client.SendCosmeticGift(9002ul, CosmeticGiftTargetKind.CosmeticGiftTargetTravelPass, 2u, "", 180ul), Is.True);
+                net.Flush();
+                ulong secondId = lastGift.ClientRequestId;
+                Assert.That(secondId, Is.Not.EqualTo(firstId));
+                net.EmitNotify(giftIds.NotifyCosmeticGiftSendResult, new CosmeticGiftSendResultNotify
+                {
+                    ClientRequestId = secondId,
+                    ErrorMessage = new TipInfoMessage { Id = (uint)appearance_error.KCosmeticGiftNotFriend7Days },
+                });
+                Assert.That(client.ActionPending, Is.False);
+                Assert.That(client.StatusIsError, Is.True);
+                Assert.That(client.Status, Is.EqualTo(AppearanceModels.DescribeTip((uint)appearance_error.KCosmeticGiftNotFriend7Days)));
+
+                // 一直等不到结果：重发到上限之后放开按钮，提示稍后再试。
+                now += 2f;
+                Assert.That(client.SendCosmeticGift(9002ul, CosmeticGiftTargetKind.CosmeticGiftTargetTravelPass, 2u, "", 180ul), Is.True);
+                net.Flush();
+                int callsBeforeGivingUp = giftCalls;
+                for (int i = 0; i <= AppearanceClient.MaxGiftResultResends; i++)
+                {
+                    now += AppearanceClient.GiftResultWaitSeconds;
+                    client.Tick();
+                    net.Flush();
+                }
+                Assert.That(giftCalls - callsBeforeGivingUp, Is.EqualTo(AppearanceClient.MaxGiftResultResends));
+                Assert.That(client.ActionPending, Is.False);
+                Assert.That(client.Status, Is.EqualTo(AppearanceModels.DescribeTip((uint)appearance_error.KCosmeticGiftServiceUnavailable)));
+
+                // 放弃等待之后成交推送才到：明说已经成交（不说清楚玩家会再付一次），并重拉快照对上余额。
+                string notice = null;
+                client.Notice += text => notice = text;
+                int infoCallsBefore = infoCalls;
+                net.EmitNotify(giftIds.NotifyCosmeticGiftSendResult, new CosmeticGiftSendResultNotify
+                {
+                    ClientRequestId = lastGift.ClientRequestId,
+                    GiftOrderId = 5002,
+                    SpentDiamond = 180,
+                    DiamondBalance = 140,
+                    SentThisWeek = 2,
+                    WeeklyLimit = 5,
+                });
+                net.Flush();
+                Assert.That(notice, Is.EqualTo(MmorpgClient.Localization.UiText.Format(
+                    MmorpgClient.Localization.UiTextIds.GAME_APPEARANCE_0162, 180ul, 2u, 5u)));
+                Assert.That(infoCalls, Is.EqualTo(infoCallsBefore + 1));
+            }
+            finally
+            {
+                ClientDistributionPolicy.ActiveChannel = savedChannel;
+            }
+        }
+
+        // 赠礼价由服务端按百宝阁现价算好下发，界面照着显示、下单原样回传；0 = 现在不能送，入口不出现。
+        [Test]
+        public void GiftPrices_ComeFromTheServerSnapshotAndZeroMeansNotGiftable()
+        {
+            var info = new PlayerAppearanceInfo { CharacterGiftPriceDiamond = 110 };
+            info.Appearances.Add(new CharacterAppearanceEntry { ConfigId = 1, AppearanceId = "by_card", CardUnlockable = true });
+            info.Appearances.Add(new CharacterAppearanceEntry { ConfigId = 2, AppearanceId = "exclusive", CardUnlockable = false });
+            info.PetCosmetics.Add(new PetCosmeticEntry { ConfigId = 1, CardItemId = 3411, CardItemCount = 1, GiftPriceDiamond = 130 });
+            info.SkillVfxCosmetics.Add(new SkillVfxCosmeticEntry { ConfigId = 1, CardItemId = 3412, CardItemCount = 1, GiftPriceDiamond = 190 });
+            info.ShowcaseCosmetics.Add(new ShowcaseCosmeticEntry { ConfigId = 1, SlotKind = 1, CardItemId = 3417, CardItemCount = 1, GiftPriceDiamond = 90 });
+            info.ShowcaseCosmetics.Add(new ShowcaseCosmeticEntry { ConfigId = 13, SlotKind = 1 });
+
+            Assert.That(AppearanceModels.CharacterGiftPrice(info, "by_card"), Is.EqualTo(110ul));
+            Assert.That(AppearanceModels.CharacterGiftPrice(info, "exclusive"), Is.Zero);
+            Assert.That(AppearanceModels.CharacterGiftPrice(info, "not_in_the_catalog"), Is.Zero);
+            Assert.That(AppearanceModels.CharacterGiftPrice(info, string.Empty), Is.Zero);
+            Assert.That(AppearanceModels.CharacterGiftPrice(null, "by_card"), Is.Zero);
+
+            ulong PriceOf(List<WardrobeCosmeticRowView> rows, uint configId) =>
+                rows.Find(row => row.ConfigId == configId).GiftPriceDiamond;
+            Assert.That(PriceOf(WardrobeCosmeticModels.BuildPetRows(info, null, _ => false), 1u), Is.EqualTo(130ul));
+            Assert.That(PriceOf(WardrobeCosmeticModels.BuildSkillEffectRows(info, 0u, _ => false), 1u), Is.EqualTo(190ul));
+            var showcase = WardrobeCosmeticModels.BuildShowcaseRows(info, 1u, isSpiritShopSupported: true);
+            Assert.That(PriceOf(showcase, 1u), Is.EqualTo(90ul));
+            Assert.That(PriceOf(showcase, 13u), Is.Zero);
+        }
+
+        [Test]
+        public void CosmeticGiftChannel_MatchesTheDistributionPolicyGiftingSwitch()
+        {
+            // 服务端按请求里的渠道判赠礼开不开(fail-closed)；客户端的 GiftingEnabled 与之同一张表，两边改要一起改。
+            foreach (ClientDistributionChannel channel in Enum.GetValues(typeof(ClientDistributionChannel)))
+            {
+                var wire = AppearanceModels.ToCosmeticGiftClientChannel(channel);
+                bool serverOpens = wire == CosmeticGiftClientChannel.GlobalIos
+                    || wire == CosmeticGiftClientChannel.GlobalAndroid
+                    || wire == CosmeticGiftClientChannel.SteamPc;
+                Assert.That(serverOpens, Is.EqualTo(ClientDistributionPolicy.Resolve(channel).GiftingEnabled), channel.ToString());
+            }
+            Assert.That(AppearanceModels.ToCosmeticGiftClientChannel((ClientDistributionChannel)99), Is.EqualTo(CosmeticGiftClientChannel.Unspecified));
         }
 
         [Test]

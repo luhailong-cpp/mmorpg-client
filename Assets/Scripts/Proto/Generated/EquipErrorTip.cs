@@ -23,7 +23,7 @@ public static partial class EquipErrorTipReflection {
     byte[] descriptorData = global::System.Convert.FromBase64String(
         string.Concat(
           "Ci5nZW5lcmF0ZWQvY29kZS9wcm90by90aXAvZXF1aXBfZXJyb3JfdGlwLnBy",
-          "b3RvKqkJCgtlcXVpcF9lcnJvchISCg5rRXF1aXBfZXJyb3JPSxAAEhgKEmtF",
+          "b3RvKsYJCgtlcXVpcF9lcnJvchISCg5rRXF1aXBfZXJyb3JPSxAAEhgKEmtF",
           "cXVpcEl0ZW1Ob3RGb3VuZBDg2gESGAoSa0VxdWlwTm90RXF1aXBtZW50EOHa",
           "ARIaChRrRXF1aXBMZXZlbE5vdEVub3VnaBDi2gESGQoTa0VxdWlwQ2xhc3NN",
           "aXNtYXRjaBDj2gESEgoMa0VxdWlwTm9TbG90EOTaARIXChFrRXF1aXBOb3RF",
@@ -49,8 +49,9 @@ public static partial class EquipErrorTipReflection {
           "b3V0RGlhbW9uZE5vdEVub3VnaBCC2wESHgoYa0VxdWlwTG9hZG91dE5hbWVJ",
           "bnZhbGlkEIPbARIgChprRXF1aXBMb2Fkb3V0RHVwbGljYXRlSXRlbRCE2wES",
           "Igoca0VxdWlwTG9hZG91dFNsb3RVbmF2YWlsYWJsZRCF2wESJQofa0VxdWlw",
-          "TG9hZG91dFVubG9ja0NvdW50Q2hhbmdlZBCG2wFCJAoOY29tLmdhbWUudGFi",
-          "bGVaEmdlbmVyYXRlZC9wYi90YWJsZWIGcHJvdG8z"));
+          "TG9hZG91dFVubG9ja0NvdW50Q2hhbmdlZBCG2wESGwoVa0VxdWlwUHJveHlG",
+          "ZWVDaGFuZ2VkEIfbAUIkCg5jb20uZ2FtZS50YWJsZVoSZ2VuZXJhdGVkL3Bi",
+          "L3RhYmxlYgZwcm90bzM="));
     descriptor = pbr::FileDescriptor.FromGeneratedCode(descriptorData,
         new pbr::FileDescriptor[] { },
         new pbr::GeneratedClrTypeInfo(new[] {typeof(global::equip_error), }, null, null));
@@ -100,6 +101,7 @@ public enum equip_error {
   [pbr::OriginalName("kEquipLoadoutDuplicateItem")] KEquipLoadoutDuplicateItem = 28036,
   [pbr::OriginalName("kEquipLoadoutSlotUnavailable")] KEquipLoadoutSlotUnavailable = 28037,
   [pbr::OriginalName("kEquipLoadoutUnlockCountChanged")] KEquipLoadoutUnlockCountChanged = 28038,
+  [pbr::OriginalName("kEquipProxyFeeChanged")] KEquipProxyFeeChanged = 28039,
 }
 
 #endregion

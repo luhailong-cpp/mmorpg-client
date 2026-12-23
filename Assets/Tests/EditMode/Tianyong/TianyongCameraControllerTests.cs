@@ -220,7 +220,7 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
         private TianyongCameraController CreateCharacter(bool topDown, float zoom,
             out SpriteRenderer body, out SpriteRenderer nameplate)
         {
-            _viewport = new RenderTexture(1920, 1080, 0);
+            _viewport = new RenderTexture(1920, 1080, 24);
             _camera.targetTexture = _viewport;
             var controller = new TianyongCameraController(_camera, 5f, 30f, zoom);
             controller.SetTheme(TianyongTheme.City, topDown);

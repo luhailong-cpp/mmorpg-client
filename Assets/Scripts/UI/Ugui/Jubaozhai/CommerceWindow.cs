@@ -42,7 +42,8 @@ namespace MmorpgClient.UI.Ugui.Jubaozhai
         private string _cursor = "", _nextCursor = "";
         private ulong _afterSku, _nextSku;
         private TradeAssetSelection _selection = new();
-        private string _selectedName = UiText.Get(UiTextIds.UI_JUBAOZHAI_0001);
+        private string _selectedName = string.Empty; // 空表示尚未选择资产；占位文字显示时再取，切语种后不会留下旧语种
+        private string SelectedNameText => string.IsNullOrEmpty(_selectedName) ? UiText.Get(UiTextIds.UI_JUBAOZHAI_0001) : _selectedName;
         private TradeMarketView _market;
         private GetMarketDepthResponse _lastDepth;
         private int _marketPage;
@@ -116,7 +117,7 @@ namespace MmorpgClient.UI.Ugui.Jubaozhai
             _client = client; _payment = payment;
             if (client != null) { client.Changed += Changed; client.Response += OnResponse; }
             if (payment != null) { payment.Changed += PaymentChanged; payment.Settled += PaymentSettled; }
-            _selection = new TradeAssetSelection(); _selectedName = UiText.Get(UiTextIds.UI_JUBAOZHAI_0001);
+            _selection = new TradeAssetSelection(); _selectedName = string.Empty;
             _selectedOfficialSkuId = 0UL;
             _countdownHandles = default; _lastCountdownSecond = -1;
             _officialSkus.Clear(); _lastDepth = null;
@@ -745,7 +746,7 @@ namespace MmorpgClient.UI.Ugui.Jubaozhai
                 _client.GetPlayerTradeQuota(0u);
             }
 
-            Text(UiText.Get(UiTextIds.UI_JUBAOZHAI_0071) + _selectedName + "  |  " + MarketP50DisplayModel.DescribeNoticeTier(_selection.ItemUuids.Count > 0 || _selection.PetId != 0), 24, 4, 1520, 44, 23);
+            Text(UiText.Get(UiTextIds.UI_JUBAOZHAI_0071) + SelectedNameText + "  |  " + MarketP50DisplayModel.DescribeNoticeTier(_selection.ItemUuids.Count > 0 || _selection.PetId != 0), 24, 4, 1520, 44, 23);
             Action(UiText.Get(UiTextIds.UI_JUBAOZHAI_0072), 1560, 0, 260, () => OpenSellerCredit(_game()?.PlayerId ?? 0, () => { Clear(); ShowSellForm(); Changed(); }));
             Action(UiText.Get(UiTextIds.UI_JUBAOZHAI_0073), 1840, 0, 240, () => { _quotaRequested = true; _client?.GetPlayerTradeQuota(0u); });
 
@@ -777,7 +778,7 @@ namespace MmorpgClient.UI.Ugui.Jubaozhai
                 string noticeNote = MarketP50DisplayModel.DescribeNoticeTier(assets.ItemUuids.Count > 0 || assets.PetId != 0);
                 string loadoutWarn = FormatSelectedLoadoutWarning(assets, auction ? UiText.Get(UiTextIds.UI_JUBAOZHAI_0085) : UiText.Get(UiTextIds.GAME_JUBAOZHAI_0085));
                 string priceText = UiText.Format(auction ? UiTextIds.UI_JUBAOZHAI_0087 : UiTextIds.UI_JUBAOZHAI_0088, EconomyFormat.FormatSilver(amount));
-                Confirm(UiText.Format(UiTextIds.UI_JUBAOZHAI_0086, _selectedName, priceText, hour, designatedNote, noticeNote, loadoutWarn),
+                Confirm(UiText.Format(UiTextIds.UI_JUBAOZHAI_0086, SelectedNameText, priceText, hour, designatedNote, noticeNote, loadoutWarn),
                     () => { if (auction) _client.CreateLot(assets, 0, amount, step, duration); else _client.Consign(assets, 0, amount, duration, designatedId); });
             };
             Action(UiText.Get(UiTextIds.UI_JUBAOZHAI_0092), 24, 296, 440, () => publish(false), true);
@@ -792,7 +793,7 @@ namespace MmorpgClient.UI.Ugui.Jubaozhai
                 if (!Positive(target, out var buyer) || !Positive(wanted, out var gold)) return;
                 var seller = _selection.Clone();
                 string loadoutWarn = FormatSelectedLoadoutWarning(seller, UiText.Get(UiTextIds.UI_JUBAOZHAI_0097));
-                Confirm(UiText.Format(UiTextIds.UI_JUBAOZHAI_0098, buyer, _selectedName, EconomyFormat.FormatSilver(gold), loadoutWarn),
+                Confirm(UiText.Format(UiTextIds.UI_JUBAOZHAI_0098, buyer, SelectedNameText, EconomyFormat.FormatSilver(gold), loadoutWarn),
                     () => _client.CreateTrade(buyer, seller, new TradeAssetSelection { CurrencyType = 0, CurrencyAmount = gold }));
             }, true);
         }
@@ -809,11 +810,11 @@ namespace MmorpgClient.UI.Ugui.Jubaozhai
             EconomyTradeUiViews.DrawPanelBackdrop(_body, "panel_08_zhenbaoge_rmb", 0.30f);
             EconomyTradeUiViews.RenderRmbSubTabs(_body, RmbConsignmentSubTab.Publish, SelectRmbSubTab);
             bool uniqueValuable = _selection.ItemUuids.Count > 0 || _selection.PetId != 0;
-            Text(UiText.Get(UiTextIds.UI_JUBAOZHAI_0102) + _selectedName, 24, 68, 1200, 44, 24);
+            Text(UiText.Get(UiTextIds.UI_JUBAOZHAI_0102) + SelectedNameText, 24, 68, 1200, 44, 24);
             Action(UiText.Get(UiTextIds.UI_JUBAOZHAI_0075), 1360, 66, 330, () => ShowAssets(false, 0));
             Action(UiText.Get(UiTextIds.UI_JUBAOZHAI_0076), 1720, 66, 330, () => ShowAssets(true, 0));
 
-            var titleField = Input(UiText.Get(UiTextIds.UI_JUBAOZHAI_0103), 24, 146, 520, _selectedName == UiText.Get(UiTextIds.UI_JUBAOZHAI_0001) ? "" : _selectedName);
+            var titleField = Input(UiText.Get(UiTextIds.UI_JUBAOZHAI_0103), 24, 146, 520, _selectedName);
             var priceFenField = Input(UiText.Get(UiTextIds.UI_JUBAOZHAI_0104), 574, 146, 460, "1000");
             var designatedBuyer = Input(UiText.Get(UiTextIds.UI_JUBAOZHAI_0105), 1064, 146, 520);
 

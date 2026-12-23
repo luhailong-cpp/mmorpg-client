@@ -301,6 +301,19 @@ namespace MmorpgClient.Game.Skills
                 });
         }
 
+        /// <summary>
+        /// 摊位列表里这位宗师此刻给本人的代制报价:同队免费为 0;亲自制书、或列表里没有这位宗师也是 0。
+        /// 界面显示和下单时带给服务器的「愿付上限」都取这里:服务器实际收得比它贵就拒绝,不会多扣。
+        /// </summary>
+        public ulong QuotedScrollProxyFee(ulong masterPlayerId)
+        {
+            if (masterPlayerId == 0) return 0;
+            foreach (var stall in _proxyStalls)
+                if (stall.MasterPlayerId == masterPlayerId)
+                    return stall.ViewerGetsFreeProxy ? 0UL : stall.ProxyScrollFeeGold;
+            return 0;
+        }
+
         public void CraftRegularRandom(uint scrollId, ulong proxyMasterPlayerId = 0)
             => SubmitCraft(CraftSkillBookRequest.Types.CraftMode.RandomRegular, scrollId, 0, proxyMasterPlayerId);
 
@@ -665,6 +678,7 @@ namespace MmorpgClient.Game.Skills
                 ExpectedRevision = _state.ScrollCraftRevision,
                 ClientRequestId = key,
                 ProxyMasterPlayerId = proxyMasterPlayerId,
+                MaxProxyFeeGold = QuotedScrollProxyFee(proxyMasterPlayerId),
             };
             StartIdempotentWrite(playerId, new PendingRequest { Kind = PendingKind.Craft, Craft = request });
         }
@@ -777,6 +791,8 @@ namespace MmorpgClient.Game.Skills
             if (HasTip(response.ErrorMessage))
             {
                 Notice(SkillBookMapper.DescribeTip(UiText.Get(UiTextIds.GAME_SKILLS_0146), response.ErrorMessage));
+                // 找宗师代制被拒,多半是摊位变了(收费高过看到的报价、收摊、已经不同队):重拉列表,界面上的报价跟着更新。
+                if (pending.Craft != null && pending.Craft.ProxyMasterPlayerId != 0) RefreshProxyStalls();
                 return;
             }
             Error = string.Empty;

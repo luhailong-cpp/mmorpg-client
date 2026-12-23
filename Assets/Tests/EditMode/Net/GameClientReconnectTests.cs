@@ -10,6 +10,7 @@ using System.Text;
 using Google.Protobuf;
 using MmorpgClient.Game;
 using MmorpgClient.Game.Battle;
+using MmorpgClient.Localization;
 using MmorpgClient.Net;
 using NUnit.Framework;
 using UnityEngine.TestTools;
@@ -120,6 +121,44 @@ namespace MmorpgClient.Tests.EditMode.Net
             Assert.That(_disconnected, Is.EqualTo(1));
             Assert.That(_game.DisconnectReason, Is.EqualTo("重新连接失败，请重新进入游戏"));
             Assert.That(_routines[0].MoveNext(), Is.False);
+        }
+
+        [Test]
+        public void DeadlineOnlyCoversReachingANewGate()
+        {
+            Set("_pipelineTicketAccepted", true); // 上一条连接进场时留下的
+            PeerEof(); _game.Tick();
+            Assert.That(Get("_pipelineTicketAccepted"), Is.EqualTo(false), "恢复一开始就要清掉，否则领票那一段没有期限");
+
+            Set("_pipelineTicketAccepted", true); // 新 gate 接受了票据
+            Set("_reconnectDeadline", 0d);
+            _game.Tick();
+            Assert.That(_game.IsReconnecting, Is.True, "场景服崩溃后 login 要等约 20 秒的再入屏障，到点就断会让玩家白等一场");
+            Assert.That(_disconnected, Is.Zero);
+        }
+
+        [Test]
+        public void ReconnectNoticeStaysOnScreenUntilRecoveryEnds()
+        {
+            string text = UiText.Get(UiTextIds.GAME_GAMECLIENTRECONNECT_0001);
+            int notices = 0;
+            Action<ToastNoticeEvent> listener = e => { if (e.Message == text) notices++; };
+            UiDomainEvents.ToastRequested += listener;
+            try
+            {
+                PeerEof(); _game.Tick();
+                Assert.That(notices, Is.EqualTo(1), "游戏里没有界面听 OnFlowStatus，重连提示要走公共提示条");
+                _game.Tick();
+                Assert.That(notices, Is.EqualTo(1), "不能逐帧重发");
+                Set("_nextReconnectNoticeAt", 0d); _game.Tick();
+                Assert.That(notices, Is.EqualTo(2), "提示条约 2.7 秒后淡出，恢复没结束就要续上");
+
+                Set("_reconnectDeadline", 0d); _game.Tick();
+                Assert.That(_game.IsReconnecting, Is.False);
+                Set("_nextReconnectNoticeAt", 0d); _game.Tick();
+                Assert.That(notices, Is.EqualTo(2), "恢复结束后不再提示");
+            }
+            finally { UiDomainEvents.ToastRequested -= listener; }
         }
 
         [Test]
@@ -294,6 +333,7 @@ namespace MmorpgClient.Tests.EditMode.Net
                     var verify = (ClientTokenVerifyRequest)ReadFrame(stream, codec);
                     Assert.That(verify.Payload.ToByteArray(), Is.EqualTo(new byte[] { 1, 2, 3 }));
                     Assert.That(verify.Signature.ToByteArray(), Is.EqualTo(new byte[] { 4, 5, 6 }));
+                    Assert.That(verify.DeviceId, Is.EqualTo("dev-1"), "重连也报设备标识,卖家信用按它认常用设备");
                     WriteFrame(stream, codec, new ClientTokenVerifyResponse { Success = true, HeartbeatIntervalMs = 50, HeartbeatTimeoutMs = 1000 });
                     ClientRequest ReadRequest()
                     {
@@ -329,6 +369,7 @@ namespace MmorpgClient.Tests.EditMode.Net
             try
             {
                 _game.PlayerChooser = (_, __, ___) => throw new InvalidOperationException("恢复时不能重新选角");
+                Set("_deviceId", "dev-1");
                 PeerEof(); _game.Tick();
                 yield return PumpRecovery(_routines[0]);
                 Assert.That(ready.Wait(1000), Is.True, string.Join("\n", logs));

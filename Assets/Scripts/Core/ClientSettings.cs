@@ -38,6 +38,7 @@ namespace MmorpgClient.Core
         private const string K_PassportClientId = "mmorpg.passport.clientid";
         private const string K_PassportRedirectUri = "mmorpg.passport.redirecturi";
         private const string K_UiOrientation = "mmorpg.ui.orientation";
+        private const string K_InstallId = "mmorpg.installid";
 
         /// <summary>
         /// 网关与官方通行证的地址:正式包只认构建时写进包里的 <see cref="ClientEndpoints"/>;启动参数(-gateway / -passport-origin /
@@ -147,6 +148,20 @@ namespace MmorpgClient.Core
                     : (int)UiOrientationPreference.Auto;
                 PlayerPrefs.SetInt(K_UiOrientation, clamped);
                 PlayerPrefs.Save();
+            }
+        }
+
+        /// <summary>本机的安装标识:第一次用到时随机生成并保存,重装后会变。网页、小游戏与给不出设备标识的平台用它(SessionModel.DeviceId)。</summary>
+        public static string InstallId
+        {
+            get
+            {
+                string id = PlayerPrefs.GetString(K_InstallId, "");
+                if (id.Length != 0) return id;
+                id = System.Guid.NewGuid().ToString("N");
+                PlayerPrefs.SetString(K_InstallId, id);
+                PlayerPrefs.Save();
+                return id;
             }
         }
 

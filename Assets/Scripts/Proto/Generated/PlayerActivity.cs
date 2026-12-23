@@ -151,7 +151,7 @@ public static partial class PlayerActivityReflection {
           "ASgNEhIKCm1heF9wb2ludHMYCSABKA0SGAoQcHJlbWl1bV91bmxvY2tlZBgK",
           "IAEoCBIXCg9jbGFpbWFibGVfY291bnQYCyABKA0SGQoRb3Blbl9mb3JfcHJv",
           "Z3Jlc3MYDCABKAgSFwoPb3Blbl9mb3JfdW5sb2NrGA0gASgISgQIAhADUgRu",
-          "YW1lIpYHChJUcmF2ZWxQYXNzU25hcHNob3QSEQoJYXZhaWxhYmxlGAEgASgI",
+          "YW1lIroHChJUcmF2ZWxQYXNzU25hcHNob3QSEQoJYXZhaWxhYmxlGAEgASgI",
           "EhoKEnVuYXZhaWxhYmxlX3JlYXNvbhgCIAEoCRIVCg1zZXJ2ZXJfbm93X21z",
           "GAMgASgEEhUKDXBhc3NfcmV2aXNpb24YBCABKAQSDwoHcGFzc19pZBgFIAEo",
           "DRIXCg9jb25maWdfcmV2aXNpb24YBiABKA0SEAoIaWNvbl9rZXkYCSABKAkS",
@@ -170,106 +170,106 @@ public static partial class PlayerActivityReflection {
           "cmF2ZWxQYXNzVGllclZpZXcSHgoWdW5sb2NrZWRfY29zbWV0aWNfa2V5cxge",
           "IAMoCRIaChJlcXVpcHBlZF9mcmFtZV9rZXkYHyABKAkSGgoSZXF1aXBwZWRf",
           "dGl0bGVfa2V5GCAgASgJEhYKDmFjdGl2ZV9wYXNzX2lkGCEgASgNEioKCWJv",
-          "b2tzaGVsZhgiIAMoCzIXLlRyYXZlbFBhc3NDYXRhbG9nRW50cnlKBAgHEAhK",
-          "BAgIEAlSBG5hbWVSC2Rlc2NyaXB0aW9uIiwKGUdldFRyYXZlbFBhc3NTdGF0",
-          "ZVJlcXVlc3QSDwoHcGFzc19pZBgBIAEoDSJrChpHZXRUcmF2ZWxQYXNzU3Rh",
-          "dGVSZXNwb25zZRImCg1lcnJvcl9tZXNzYWdlGAEgASgLMg8uVGlwSW5mb01l",
-          "c3NhZ2USJQoIc25hcHNob3QYAiABKAsyEy5UcmF2ZWxQYXNzU25hcHNob3Qi",
-          "pgEKHlVubG9ja1RyYXZlbFBhc3NQcmVtaXVtUmVxdWVzdBIZChFjbGllbnRf",
-          "cmVxdWVzdF9pZBgBIAEoBBIPCgdwYXNzX2lkGAIgASgNEh4KFmV4cGVjdGVk",
-          "X2N1cnJlbmN5X3R5cGUYAyABKA0SFgoOZXhwZWN0ZWRfcHJpY2UYBCABKAQS",
-          "IAoYZXhwZWN0ZWRfY29uZmlnX3JldmlzaW9uGAUgASgNIoIBCh9VbmxvY2tU",
-          "cmF2ZWxQYXNzUHJlbWl1bVJlc3BvbnNlEiYKDWVycm9yX21lc3NhZ2UYASAB",
-          "KAsyDy5UaXBJbmZvTWVzc2FnZRIlCghzbmFwc2hvdBgCIAEoCzITLlRyYXZl",
-          "bFBhc3NTbmFwc2hvdBIQCghyZXBsYXllZBgDIAEoCCJ1ChxDbGFpbVRyYXZl",
-          "bFBhc3NSZXdhcmRSZXF1ZXN0EhkKEWNsaWVudF9yZXF1ZXN0X2lkGAEgASgE",
-          "Eg8KB3Bhc3NfaWQYAiABKA0SEgoKdGllcl9pbmRleBgDIAEoDRIVCg1wcmVt",
-          "aXVtX3RyYWNrGAQgASgIIq4BCh1DbGFpbVRyYXZlbFBhc3NSZXdhcmRSZXNw",
-          "b25zZRImCg1lcnJvcl9tZXNzYWdlGAEgASgLMg8uVGlwSW5mb01lc3NhZ2US",
-          "JQoIc25hcHNob3QYAiABKAsyEy5UcmF2ZWxQYXNzU25hcHNob3QSFQoDYmFn",
-          "GAMgASgLMgguQmFnSW5mbxIQCghyZXBsYXllZBgEIAEoCBIVCg1jbGFpbWVk",
-          "X2NvdW50GAUgASgNIk0KHkVxdWlwVHJhdmVsUGFzc0Nvc21ldGljUmVxdWVz",
-          "dBIVCg1jb3NtZXRpY19zbG90GAEgASgNEhQKDGNvc21ldGljX2tleRgCIAEo",
-          "CSJwCh9FcXVpcFRyYXZlbFBhc3NDb3NtZXRpY1Jlc3BvbnNlEiYKDWVycm9y",
-          "X21lc3NhZ2UYASABKAsyDy5UaXBJbmZvTWVzc2FnZRIlCghzbmFwc2hvdBgC",
-          "IAEoCzITLlRyYXZlbFBhc3NTbmFwc2hvdCIwCh1TZWxlY3RBY3RpdmVUcmF2",
-          "ZWxQYXNzUmVxdWVzdBIPCgdwYXNzX2lkGAEgASgNIm8KHlNlbGVjdEFjdGl2",
-          "ZVRyYXZlbFBhc3NSZXNwb25zZRImCg1lcnJvcl9tZXNzYWdlGAEgASgLMg8u",
-          "VGlwSW5mb01lc3NhZ2USJQoIc25hcHNob3QYAiABKAsyEy5UcmF2ZWxQYXNz",
-          "U25hcHNob3QqigEKFFBsYXllckFjdGl2aXR5U3RhdHVzEh8KG1BMQVlFUl9B",
-          "Q1RJVklUWV9VTlNDSEVEVUxFRBAAEhwKGFBMQVlFUl9BQ1RJVklUWV9VUENP",
-          "TUlORxABEhgKFFBMQVlFUl9BQ1RJVklUWV9PUEVOEAISGQoVUExBWUVSX0FD",
-          "VElWSVRZX0VOREVEEAMq1gEKFlBsYXllckFjdGl2aXR5Q2F0ZWdvcnkSKAok",
-          "UExBWUVSX0FDVElWSVRZX0NBVEVHT1JZX1VOU1BFQ0lGSUVEEAASIgoeUExB",
-          "WUVSX0FDVElWSVRZX0NBVEVHT1JZX0RBSUxZEAESJAogUExBWUVSX0FDVElW",
-          "SVRZX0NBVEVHT1JZX0xJTUlURUQQAhIkCiBQTEFZRVJfQUNUSVZJVFlfQ0FU",
-          "RUdPUllfQkVORUZJVBADEiIKHlBMQVlFUl9BQ1RJVklUWV9DQVRFR09SWV9P",
-          "VEhFUhAEKvABChhQbGF5ZXJBY3Rpdml0eVJld2FyZFR5cGUSJgoiUExBWUVS",
-          "X0FDVElWSVRZX1JFV0FSRF9VTlNQRUNJRklFRBAAEiUKIVBMQVlFUl9BQ1RJ",
-          "VklUWV9SRVdBUkRfRVhQRVJJRU5DRRABEh4KGlBMQVlFUl9BQ1RJVklUWV9S",
-          "RVdBUkRfVEFPEAISHwobUExBWUVSX0FDVElWSVRZX1JFV0FSRF9JVEVNEAMS",
-          "JAogUExBWUVSX0FDVElWSVRZX1JFV0FSRF9FUVVJUE1FTlQQBBIeChpQTEFZ",
-          "RVJfQUNUSVZJVFlfUkVXQVJEX1BFVBAFKpMCChdQbGF5ZXJBY3Rpdml0eUVu",
-          "dHJ5S2luZBIlCiFQTEFZRVJfQUNUSVZJVFlfRU5UUllfVU5TUEVDSUZJRUQQ",
-          "ABIhCh1QTEFZRVJfQUNUSVZJVFlfRU5UUllfTUlTU0lPThABEigKJFBMQVlF",
-          "Ul9BQ1RJVklUWV9FTlRSWV9GRVNUSVZBTF9CRUFTVBACEiUKIVBMQVlFUl9B",
-          "Q1RJVklUWV9FTlRSWV9UUkFWRUxfUEFTUxADEi0KKVBMQVlFUl9BQ1RJVklU",
-          "WV9FTlRSWV9BUFBFQVJBTkNFX1NIT1dDQVNFEAQSLgoqUExBWUVSX0FDVElW",
-          "SVRZX0VOVFJZX1NQSVJJVF9TSE9QX1NIT1dDQVNFEAUq7QEKEkZlc3RpdmFs",
-          "QmVhc3RQaGFzZRIkCiBGRVNUSVZBTF9CRUFTVF9QSEFTRV9VTlNQRUNJRklF",
-          "RBAAEiQKIEZFU1RJVkFMX0JFQVNUX1BIQVNFX1VOU0NIRURVTEVEEAESIQod",
-          "RkVTVElWQUxfQkVBU1RfUEhBU0VfVVBDT01JTkcQAhIdChlGRVNUSVZBTF9C",
-          "RUFTVF9QSEFTRV9PUEVOEAMSJwojRkVTVElWQUxfQkVBU1RfUEhBU0VfQ0xB",
-          "SU1fU0hPV0NBU0UQBBIgChxGRVNUSVZBTF9CRUFTVF9QSEFTRV9ISVNUT1JZ",
-          "EAUqnwQKHEZlc3RpdmFsQmVhc3RBY3Rpb25CbG9ja0NvZGUSHQoZRkVTVElW",
-          "QUxfQkVBU1RfQkxPQ0tfTk9ORRAAEiEKHUZFU1RJVkFMX0JFQVNUX0JMT0NL",
-          "X05PVF9PUEVOEAESJwojRkVTVElWQUxfQkVBU1RfQkxPQ0tfQ09ORklHX0lO",
-          "VkFMSUQQAhIfChtGRVNUSVZBTF9CRUFTVF9CTE9DS19GUk9aRU4QAxIiCh5G",
-          "RVNUSVZBTF9CRUFTVF9CTE9DS19JTl9CQVRUTEUQBBIlCiFGRVNUSVZBTF9C",
-          "RUFTVF9CTE9DS19QRVRfUkVRVUlSRUQQBRIhCh1GRVNUSVZBTF9CRUFTVF9C",
-          "TE9DS19QRVRfREVBRBAGEikKJUZFU1RJVkFMX0JFQVNUX0JMT0NLX0xBVU5D",
-          "SF9JTl9GTElHSFQQBxIlCiFGRVNUSVZBTF9CRUFTVF9CTE9DS19OT1RfRUxJ",
-          "R0lCTEUQCBIoCiRGRVNUSVZBTF9CRUFTVF9CTE9DS19BTFJFQURZX0NMQUlN",
-          "RUQQCRIpCiVGRVNUSVZBTF9CRUFTVF9CTE9DS19DTEFJTV9DT05GSVJNSU5H",
-          "EAoSMAosRkVTVElWQUxfQkVBU1RfQkxPQ0tfRVhDTFVTSVZFX1NMT1RfT0ND",
-          "VVBJRUQQCxIsCihGRVNUSVZBTF9CRUFTVF9CTE9DS19TRVJWSUNFX1VOQVZB",
-          "SUxBQkxFEAwq0QEKGEZlc3RpdmFsQmVhc3RMYXVuY2hTdGF0ZRIlCiFGRVNU",
-          "SVZBTF9CRUFTVF9MQVVOQ0hfVU5TUEVDSUZJRUQQABIjCh9GRVNUSVZBTF9C",
-          "RUFTVF9MQVVOQ0hfTEFVTkNISU5HEAESIgoeRkVTVElWQUxfQkVBU1RfTEFV",
-          "TkNIX0FETUlUVEVEEAISIgoeRkVTVElWQUxfQkVBU1RfTEFVTkNIX1JFSkVD",
-          "VEVEEAMSIQodRkVTVElWQUxfQkVBU1RfTEFVTkNIX1VOS05PV04QBCrSAQoZ",
-          "RmVzdGl2YWxCZWFzdENsYWltT3V0Y29tZRIkCiBGRVNUSVZBTF9CRUFTVF9D",
-          "TEFJTV9VTlNQRUNJRklFRBAAEiAKHEZFU1RJVkFMX0JFQVNUX0NMQUlNX0FQ",
-          "UExJRUQQARIoCiRGRVNUSVZBTF9CRUFTVF9DTEFJTV9BTFJFQURZX0NMQUlN",
-          "RUQQAhIhCh1GRVNUSVZBTF9CRUFTVF9DTEFJTV9SRUpFQ1RFRBADEiAKHEZF",
-          "U1RJVkFMX0JFQVNUX0NMQUlNX1VOS05PV04QBCrLAQoeRmVzdGl2YWxCZWFz",
-          "dE1hdGVyaWFsUXVvdGFNb2RlEicKI0ZFU1RJVkFMX01BVEVSSUFMX1FVT1RB",
-          "X1VOU1BFQ0lGSUVEEAASKwonRkVTVElWQUxfTUFURVJJQUxfUVVPVEFfU1RB",
-          "R0UxX0xJRkVUSU1FEAESKQolRkVTVElWQUxfTUFURVJJQUxfUVVPVEFfU1RB",
-          "R0UyX1dFRUtMWRACEigKJEZFU1RJVkFMX01BVEVSSUFMX1FVT1RBX0RBSUxZ",
-          "X0xFR0FDWRADMrsHChlTY2VuZUFjdGl2aXR5Q2xpZW50UGxheWVyEkQKD0dl",
-          "dEFjdGl2aXR5TGlzdBIXLkdldEFjdGl2aXR5TGlzdFJlcXVlc3QaGC5HZXRB",
-          "Y3Rpdml0eUxpc3RSZXNwb25zZRJoChtDbGFpbUFjdGl2aXR5Vml0YWxpdHlS",
-          "ZXdhcmQSIy5DbGFpbUFjdGl2aXR5Vml0YWxpdHlSZXdhcmRSZXF1ZXN0GiQu",
-          "Q2xhaW1BY3Rpdml0eVZpdGFsaXR5UmV3YXJkUmVzcG9uc2USWQoWR2V0RmVz",
-          "dGl2YWxCZWFzdERldGFpbBIeLkdldEZlc3RpdmFsQmVhc3REZXRhaWxSZXF1",
-          "ZXN0Gh8uR2V0RmVzdGl2YWxCZWFzdERldGFpbFJlc3BvbnNlEmgKG1N0YXJ0",
-          "RmVzdGl2YWxCZWFzdENoYWxsZW5nZRIjLlN0YXJ0RmVzdGl2YWxCZWFzdENo",
-          "YWxsZW5nZVJlcXVlc3QaJC5TdGFydEZlc3RpdmFsQmVhc3RDaGFsbGVuZ2VS",
-          "ZXNwb25zZRJfChhDbGFpbUZlc3RpdmFsQmVhc3RSZXdhcmQSIC5DbGFpbUZl",
-          "c3RpdmFsQmVhc3RSZXdhcmRSZXF1ZXN0GiEuQ2xhaW1GZXN0aXZhbEJlYXN0",
-          "UmV3YXJkUmVzcG9uc2USTQoSR2V0VHJhdmVsUGFzc1N0YXRlEhouR2V0VHJh",
-          "dmVsUGFzc1N0YXRlUmVxdWVzdBobLkdldFRyYXZlbFBhc3NTdGF0ZVJlc3Bv",
-          "bnNlElwKF1VubG9ja1RyYXZlbFBhc3NQcmVtaXVtEh8uVW5sb2NrVHJhdmVs",
-          "UGFzc1ByZW1pdW1SZXF1ZXN0GiAuVW5sb2NrVHJhdmVsUGFzc1ByZW1pdW1S",
-          "ZXNwb25zZRJWChVDbGFpbVRyYXZlbFBhc3NSZXdhcmQSHS5DbGFpbVRyYXZl",
-          "bFBhc3NSZXdhcmRSZXF1ZXN0Gh4uQ2xhaW1UcmF2ZWxQYXNzUmV3YXJkUmVz",
-          "cG9uc2USXAoXRXF1aXBUcmF2ZWxQYXNzQ29zbWV0aWMSHy5FcXVpcFRyYXZl",
-          "bFBhc3NDb3NtZXRpY1JlcXVlc3QaIC5FcXVpcFRyYXZlbFBhc3NDb3NtZXRp",
-          "Y1Jlc3BvbnNlElkKFlNlbGVjdEFjdGl2ZVRyYXZlbFBhc3MSHi5TZWxlY3RB",
-          "Y3RpdmVUcmF2ZWxQYXNzUmVxdWVzdBofLlNlbGVjdEFjdGl2ZVRyYXZlbFBh",
-          "c3NSZXNwb25zZRoKgKjDAQGIqMMBAUIOWgVzY2VuZYABAZjUYQNiBnByb3Rv",
-          "Mw=="));
+          "b2tzaGVsZhgiIAMoCzIXLlRyYXZlbFBhc3NDYXRhbG9nRW50cnkSIgoacHJl",
+          "bWl1bV9naWZ0X3ByaWNlX2RpYW1vbmQYIyABKARKBAgHEAhKBAgIEAlSBG5h",
+          "bWVSC2Rlc2NyaXB0aW9uIiwKGUdldFRyYXZlbFBhc3NTdGF0ZVJlcXVlc3QS",
+          "DwoHcGFzc19pZBgBIAEoDSJrChpHZXRUcmF2ZWxQYXNzU3RhdGVSZXNwb25z",
+          "ZRImCg1lcnJvcl9tZXNzYWdlGAEgASgLMg8uVGlwSW5mb01lc3NhZ2USJQoI",
+          "c25hcHNob3QYAiABKAsyEy5UcmF2ZWxQYXNzU25hcHNob3QipgEKHlVubG9j",
+          "a1RyYXZlbFBhc3NQcmVtaXVtUmVxdWVzdBIZChFjbGllbnRfcmVxdWVzdF9p",
+          "ZBgBIAEoBBIPCgdwYXNzX2lkGAIgASgNEh4KFmV4cGVjdGVkX2N1cnJlbmN5",
+          "X3R5cGUYAyABKA0SFgoOZXhwZWN0ZWRfcHJpY2UYBCABKAQSIAoYZXhwZWN0",
+          "ZWRfY29uZmlnX3JldmlzaW9uGAUgASgNIoIBCh9VbmxvY2tUcmF2ZWxQYXNz",
+          "UHJlbWl1bVJlc3BvbnNlEiYKDWVycm9yX21lc3NhZ2UYASABKAsyDy5UaXBJ",
+          "bmZvTWVzc2FnZRIlCghzbmFwc2hvdBgCIAEoCzITLlRyYXZlbFBhc3NTbmFw",
+          "c2hvdBIQCghyZXBsYXllZBgDIAEoCCJ1ChxDbGFpbVRyYXZlbFBhc3NSZXdh",
+          "cmRSZXF1ZXN0EhkKEWNsaWVudF9yZXF1ZXN0X2lkGAEgASgEEg8KB3Bhc3Nf",
+          "aWQYAiABKA0SEgoKdGllcl9pbmRleBgDIAEoDRIVCg1wcmVtaXVtX3RyYWNr",
+          "GAQgASgIIq4BCh1DbGFpbVRyYXZlbFBhc3NSZXdhcmRSZXNwb25zZRImCg1l",
+          "cnJvcl9tZXNzYWdlGAEgASgLMg8uVGlwSW5mb01lc3NhZ2USJQoIc25hcHNo",
+          "b3QYAiABKAsyEy5UcmF2ZWxQYXNzU25hcHNob3QSFQoDYmFnGAMgASgLMggu",
+          "QmFnSW5mbxIQCghyZXBsYXllZBgEIAEoCBIVCg1jbGFpbWVkX2NvdW50GAUg",
+          "ASgNIk0KHkVxdWlwVHJhdmVsUGFzc0Nvc21ldGljUmVxdWVzdBIVCg1jb3Nt",
+          "ZXRpY19zbG90GAEgASgNEhQKDGNvc21ldGljX2tleRgCIAEoCSJwCh9FcXVp",
+          "cFRyYXZlbFBhc3NDb3NtZXRpY1Jlc3BvbnNlEiYKDWVycm9yX21lc3NhZ2UY",
+          "ASABKAsyDy5UaXBJbmZvTWVzc2FnZRIlCghzbmFwc2hvdBgCIAEoCzITLlRy",
+          "YXZlbFBhc3NTbmFwc2hvdCIwCh1TZWxlY3RBY3RpdmVUcmF2ZWxQYXNzUmVx",
+          "dWVzdBIPCgdwYXNzX2lkGAEgASgNIm8KHlNlbGVjdEFjdGl2ZVRyYXZlbFBh",
+          "c3NSZXNwb25zZRImCg1lcnJvcl9tZXNzYWdlGAEgASgLMg8uVGlwSW5mb01l",
+          "c3NhZ2USJQoIc25hcHNob3QYAiABKAsyEy5UcmF2ZWxQYXNzU25hcHNob3Qq",
+          "igEKFFBsYXllckFjdGl2aXR5U3RhdHVzEh8KG1BMQVlFUl9BQ1RJVklUWV9V",
+          "TlNDSEVEVUxFRBAAEhwKGFBMQVlFUl9BQ1RJVklUWV9VUENPTUlORxABEhgK",
+          "FFBMQVlFUl9BQ1RJVklUWV9PUEVOEAISGQoVUExBWUVSX0FDVElWSVRZX0VO",
+          "REVEEAMq1gEKFlBsYXllckFjdGl2aXR5Q2F0ZWdvcnkSKAokUExBWUVSX0FD",
+          "VElWSVRZX0NBVEVHT1JZX1VOU1BFQ0lGSUVEEAASIgoeUExBWUVSX0FDVElW",
+          "SVRZX0NBVEVHT1JZX0RBSUxZEAESJAogUExBWUVSX0FDVElWSVRZX0NBVEVH",
+          "T1JZX0xJTUlURUQQAhIkCiBQTEFZRVJfQUNUSVZJVFlfQ0FURUdPUllfQkVO",
+          "RUZJVBADEiIKHlBMQVlFUl9BQ1RJVklUWV9DQVRFR09SWV9PVEhFUhAEKvAB",
+          "ChhQbGF5ZXJBY3Rpdml0eVJld2FyZFR5cGUSJgoiUExBWUVSX0FDVElWSVRZ",
+          "X1JFV0FSRF9VTlNQRUNJRklFRBAAEiUKIVBMQVlFUl9BQ1RJVklUWV9SRVdB",
+          "UkRfRVhQRVJJRU5DRRABEh4KGlBMQVlFUl9BQ1RJVklUWV9SRVdBUkRfVEFP",
+          "EAISHwobUExBWUVSX0FDVElWSVRZX1JFV0FSRF9JVEVNEAMSJAogUExBWUVS",
+          "X0FDVElWSVRZX1JFV0FSRF9FUVVJUE1FTlQQBBIeChpQTEFZRVJfQUNUSVZJ",
+          "VFlfUkVXQVJEX1BFVBAFKpMCChdQbGF5ZXJBY3Rpdml0eUVudHJ5S2luZBIl",
+          "CiFQTEFZRVJfQUNUSVZJVFlfRU5UUllfVU5TUEVDSUZJRUQQABIhCh1QTEFZ",
+          "RVJfQUNUSVZJVFlfRU5UUllfTUlTU0lPThABEigKJFBMQVlFUl9BQ1RJVklU",
+          "WV9FTlRSWV9GRVNUSVZBTF9CRUFTVBACEiUKIVBMQVlFUl9BQ1RJVklUWV9F",
+          "TlRSWV9UUkFWRUxfUEFTUxADEi0KKVBMQVlFUl9BQ1RJVklUWV9FTlRSWV9B",
+          "UFBFQVJBTkNFX1NIT1dDQVNFEAQSLgoqUExBWUVSX0FDVElWSVRZX0VOVFJZ",
+          "X1NQSVJJVF9TSE9QX1NIT1dDQVNFEAUq7QEKEkZlc3RpdmFsQmVhc3RQaGFz",
+          "ZRIkCiBGRVNUSVZBTF9CRUFTVF9QSEFTRV9VTlNQRUNJRklFRBAAEiQKIEZF",
+          "U1RJVkFMX0JFQVNUX1BIQVNFX1VOU0NIRURVTEVEEAESIQodRkVTVElWQUxf",
+          "QkVBU1RfUEhBU0VfVVBDT01JTkcQAhIdChlGRVNUSVZBTF9CRUFTVF9QSEFT",
+          "RV9PUEVOEAMSJwojRkVTVElWQUxfQkVBU1RfUEhBU0VfQ0xBSU1fU0hPV0NB",
+          "U0UQBBIgChxGRVNUSVZBTF9CRUFTVF9QSEFTRV9ISVNUT1JZEAUqnwQKHEZl",
+          "c3RpdmFsQmVhc3RBY3Rpb25CbG9ja0NvZGUSHQoZRkVTVElWQUxfQkVBU1Rf",
+          "QkxPQ0tfTk9ORRAAEiEKHUZFU1RJVkFMX0JFQVNUX0JMT0NLX05PVF9PUEVO",
+          "EAESJwojRkVTVElWQUxfQkVBU1RfQkxPQ0tfQ09ORklHX0lOVkFMSUQQAhIf",
+          "ChtGRVNUSVZBTF9CRUFTVF9CTE9DS19GUk9aRU4QAxIiCh5GRVNUSVZBTF9C",
+          "RUFTVF9CTE9DS19JTl9CQVRUTEUQBBIlCiFGRVNUSVZBTF9CRUFTVF9CTE9D",
+          "S19QRVRfUkVRVUlSRUQQBRIhCh1GRVNUSVZBTF9CRUFTVF9CTE9DS19QRVRf",
+          "REVBRBAGEikKJUZFU1RJVkFMX0JFQVNUX0JMT0NLX0xBVU5DSF9JTl9GTElH",
+          "SFQQBxIlCiFGRVNUSVZBTF9CRUFTVF9CTE9DS19OT1RfRUxJR0lCTEUQCBIo",
+          "CiRGRVNUSVZBTF9CRUFTVF9CTE9DS19BTFJFQURZX0NMQUlNRUQQCRIpCiVG",
+          "RVNUSVZBTF9CRUFTVF9CTE9DS19DTEFJTV9DT05GSVJNSU5HEAoSMAosRkVT",
+          "VElWQUxfQkVBU1RfQkxPQ0tfRVhDTFVTSVZFX1NMT1RfT0NDVVBJRUQQCxIs",
+          "CihGRVNUSVZBTF9CRUFTVF9CTE9DS19TRVJWSUNFX1VOQVZBSUxBQkxFEAwq",
+          "0QEKGEZlc3RpdmFsQmVhc3RMYXVuY2hTdGF0ZRIlCiFGRVNUSVZBTF9CRUFT",
+          "VF9MQVVOQ0hfVU5TUEVDSUZJRUQQABIjCh9GRVNUSVZBTF9CRUFTVF9MQVVO",
+          "Q0hfTEFVTkNISU5HEAESIgoeRkVTVElWQUxfQkVBU1RfTEFVTkNIX0FETUlU",
+          "VEVEEAISIgoeRkVTVElWQUxfQkVBU1RfTEFVTkNIX1JFSkVDVEVEEAMSIQod",
+          "RkVTVElWQUxfQkVBU1RfTEFVTkNIX1VOS05PV04QBCrSAQoZRmVzdGl2YWxC",
+          "ZWFzdENsYWltT3V0Y29tZRIkCiBGRVNUSVZBTF9CRUFTVF9DTEFJTV9VTlNQ",
+          "RUNJRklFRBAAEiAKHEZFU1RJVkFMX0JFQVNUX0NMQUlNX0FQUExJRUQQARIo",
+          "CiRGRVNUSVZBTF9CRUFTVF9DTEFJTV9BTFJFQURZX0NMQUlNRUQQAhIhCh1G",
+          "RVNUSVZBTF9CRUFTVF9DTEFJTV9SRUpFQ1RFRBADEiAKHEZFU1RJVkFMX0JF",
+          "QVNUX0NMQUlNX1VOS05PV04QBCrLAQoeRmVzdGl2YWxCZWFzdE1hdGVyaWFs",
+          "UXVvdGFNb2RlEicKI0ZFU1RJVkFMX01BVEVSSUFMX1FVT1RBX1VOU1BFQ0lG",
+          "SUVEEAASKwonRkVTVElWQUxfTUFURVJJQUxfUVVPVEFfU1RBR0UxX0xJRkVU",
+          "SU1FEAESKQolRkVTVElWQUxfTUFURVJJQUxfUVVPVEFfU1RBR0UyX1dFRUtM",
+          "WRACEigKJEZFU1RJVkFMX01BVEVSSUFMX1FVT1RBX0RBSUxZX0xFR0FDWRAD",
+          "MrsHChlTY2VuZUFjdGl2aXR5Q2xpZW50UGxheWVyEkQKD0dldEFjdGl2aXR5",
+          "TGlzdBIXLkdldEFjdGl2aXR5TGlzdFJlcXVlc3QaGC5HZXRBY3Rpdml0eUxp",
+          "c3RSZXNwb25zZRJoChtDbGFpbUFjdGl2aXR5Vml0YWxpdHlSZXdhcmQSIy5D",
+          "bGFpbUFjdGl2aXR5Vml0YWxpdHlSZXdhcmRSZXF1ZXN0GiQuQ2xhaW1BY3Rp",
+          "dml0eVZpdGFsaXR5UmV3YXJkUmVzcG9uc2USWQoWR2V0RmVzdGl2YWxCZWFz",
+          "dERldGFpbBIeLkdldEZlc3RpdmFsQmVhc3REZXRhaWxSZXF1ZXN0Gh8uR2V0",
+          "RmVzdGl2YWxCZWFzdERldGFpbFJlc3BvbnNlEmgKG1N0YXJ0RmVzdGl2YWxC",
+          "ZWFzdENoYWxsZW5nZRIjLlN0YXJ0RmVzdGl2YWxCZWFzdENoYWxsZW5nZVJl",
+          "cXVlc3QaJC5TdGFydEZlc3RpdmFsQmVhc3RDaGFsbGVuZ2VSZXNwb25zZRJf",
+          "ChhDbGFpbUZlc3RpdmFsQmVhc3RSZXdhcmQSIC5DbGFpbUZlc3RpdmFsQmVh",
+          "c3RSZXdhcmRSZXF1ZXN0GiEuQ2xhaW1GZXN0aXZhbEJlYXN0UmV3YXJkUmVz",
+          "cG9uc2USTQoSR2V0VHJhdmVsUGFzc1N0YXRlEhouR2V0VHJhdmVsUGFzc1N0",
+          "YXRlUmVxdWVzdBobLkdldFRyYXZlbFBhc3NTdGF0ZVJlc3BvbnNlElwKF1Vu",
+          "bG9ja1RyYXZlbFBhc3NQcmVtaXVtEh8uVW5sb2NrVHJhdmVsUGFzc1ByZW1p",
+          "dW1SZXF1ZXN0GiAuVW5sb2NrVHJhdmVsUGFzc1ByZW1pdW1SZXNwb25zZRJW",
+          "ChVDbGFpbVRyYXZlbFBhc3NSZXdhcmQSHS5DbGFpbVRyYXZlbFBhc3NSZXdh",
+          "cmRSZXF1ZXN0Gh4uQ2xhaW1UcmF2ZWxQYXNzUmV3YXJkUmVzcG9uc2USXAoX",
+          "RXF1aXBUcmF2ZWxQYXNzQ29zbWV0aWMSHy5FcXVpcFRyYXZlbFBhc3NDb3Nt",
+          "ZXRpY1JlcXVlc3QaIC5FcXVpcFRyYXZlbFBhc3NDb3NtZXRpY1Jlc3BvbnNl",
+          "ElkKFlNlbGVjdEFjdGl2ZVRyYXZlbFBhc3MSHi5TZWxlY3RBY3RpdmVUcmF2",
+          "ZWxQYXNzUmVxdWVzdBofLlNlbGVjdEFjdGl2ZVRyYXZlbFBhc3NSZXNwb25z",
+          "ZRoKgKjDAQGIqMMBAUIOWgVzY2VuZYABAZjUYQNiBnByb3RvMw=="));
     descriptor = pbr::FileDescriptor.FromGeneratedCode(descriptorData,
         new pbr::FileDescriptor[] { global::ProtoOptionReflection.Descriptor, global::TipReflection.Descriptor, global::PlayerBagReflection.Descriptor, },
         new pbr::GeneratedClrTypeInfo(new[] {typeof(global::PlayerActivityStatus), typeof(global::PlayerActivityCategory), typeof(global::PlayerActivityRewardType), typeof(global::PlayerActivityEntryKind), typeof(global::FestivalBeastPhase), typeof(global::FestivalBeastActionBlockCode), typeof(global::FestivalBeastLaunchState), typeof(global::FestivalBeastClaimOutcome), typeof(global::FestivalBeastMaterialQuotaMode), }, null, new pbr::GeneratedClrTypeInfo[] {
@@ -291,7 +291,7 @@ public static partial class PlayerActivityReflection {
           new pbr::GeneratedClrTypeInfo(typeof(global::ClaimFestivalBeastRewardResponse), global::ClaimFestivalBeastRewardResponse.Parser, new[]{ "ErrorMessage", "Outcome", "Replayed", "Durable", "ClientRequestId", "RewardIdentity", "RewardDefinitionVersion", "RewardPetTableId", "PetId", "ClaimedAtMs" }, null, null, null, null),
           new pbr::GeneratedClrTypeInfo(typeof(global::TravelPassTierView), global::TravelPassTierView.Parser, new[]{ "TierId", "TierIndex", "RequiredPoints", "Reached", "FreeItemId", "FreeItemCount", "FreeItemIconKey", "FreeGold", "FreeCosmeticKey", "FreeClaimed", "FreeCanClaim", "PremiumItemId", "PremiumItemCount", "PremiumItemIconKey", "PremiumGold", "PremiumCosmeticKey", "PremiumClaimed", "PremiumCanClaim" }, null, null, null, null),
           new pbr::GeneratedClrTypeInfo(typeof(global::TravelPassCatalogEntry), global::TravelPassCatalogEntry.Parser, new[]{ "PassId", "IconKey", "BannerAssetKey", "SortOrder", "IsArchived", "IsActive", "ProgressPoints", "MaxPoints", "PremiumUnlocked", "ClaimableCount", "OpenForProgress", "OpenForUnlock" }, null, null, null, null),
-          new pbr::GeneratedClrTypeInfo(typeof(global::TravelPassSnapshot), global::TravelPassSnapshot.Parser, new[]{ "Available", "UnavailableReason", "ServerNowMs", "PassRevision", "PassId", "ConfigRevision", "IconKey", "BannerAssetKey", "StartsAtMs", "EndsAtMs", "OpenForProgress", "OpenForUnlock", "ProgressPoints", "MaxPoints", "PveWinPoints", "HardOrPvpWinPoints", "PvpQualifiedOtherPoints", "PremiumUnlocked", "PremiumUnlockedAtMs", "PremiumCurrencyType", "PremiumPrice", "DiamondBalance", "BindDiamondBalance", "ClaimableFreeCount", "ClaimablePremiumCount", "RetroactivePremiumCount", "Tiers", "UnlockedCosmeticKeys", "EquippedFrameKey", "EquippedTitleKey", "ActivePassId", "Bookshelf" }, null, null, null, null),
+          new pbr::GeneratedClrTypeInfo(typeof(global::TravelPassSnapshot), global::TravelPassSnapshot.Parser, new[]{ "Available", "UnavailableReason", "ServerNowMs", "PassRevision", "PassId", "ConfigRevision", "IconKey", "BannerAssetKey", "StartsAtMs", "EndsAtMs", "OpenForProgress", "OpenForUnlock", "ProgressPoints", "MaxPoints", "PveWinPoints", "HardOrPvpWinPoints", "PvpQualifiedOtherPoints", "PremiumUnlocked", "PremiumUnlockedAtMs", "PremiumCurrencyType", "PremiumPrice", "DiamondBalance", "BindDiamondBalance", "ClaimableFreeCount", "ClaimablePremiumCount", "RetroactivePremiumCount", "Tiers", "UnlockedCosmeticKeys", "EquippedFrameKey", "EquippedTitleKey", "ActivePassId", "Bookshelf", "PremiumGiftPriceDiamond" }, null, null, null, null),
           new pbr::GeneratedClrTypeInfo(typeof(global::GetTravelPassStateRequest), global::GetTravelPassStateRequest.Parser, new[]{ "PassId" }, null, null, null, null),
           new pbr::GeneratedClrTypeInfo(typeof(global::GetTravelPassStateResponse), global::GetTravelPassStateResponse.Parser, new[]{ "ErrorMessage", "Snapshot" }, null, null, null, null),
           new pbr::GeneratedClrTypeInfo(typeof(global::UnlockTravelPassPremiumRequest), global::UnlockTravelPassPremiumRequest.Parser, new[]{ "ClientRequestId", "PassId", "ExpectedCurrencyType", "ExpectedPrice", "ExpectedConfigRevision" }, null, null, null, null),
@@ -10224,6 +10224,7 @@ public sealed partial class TravelPassSnapshot : pb::IMessage<TravelPassSnapshot
     equippedTitleKey_ = other.equippedTitleKey_;
     activePassId_ = other.activePassId_;
     bookshelf_ = other.bookshelf_.Clone();
+    premiumGiftPriceDiamond_ = other.premiumGiftPriceDiamond_;
     _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
   }
 
@@ -10623,6 +10624,21 @@ public sealed partial class TravelPassSnapshot : pb::IMessage<TravelPassSnapshot
     get { return bookshelf_; }
   }
 
+  /// <summary>Field number for the "premium_gift_price_diamond" field.</summary>
+  public const int PremiumGiftPriceDiamondFieldNumber = 35;
+  private ulong premiumGiftPriceDiamond_;
+  /// <summary>
+  /// 把这一期的典藏送给好友的价（真实灵石）；0 = 现在不能送（停用、不在售卖期、不收真实灵石）。客户端照着显示、下单原样回传。
+  /// </summary>
+  [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+  [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+  public ulong PremiumGiftPriceDiamond {
+    get { return premiumGiftPriceDiamond_; }
+    set {
+      premiumGiftPriceDiamond_ = value;
+    }
+  }
+
   [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
   [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
   public override bool Equals(object other) {
@@ -10670,6 +10686,7 @@ public sealed partial class TravelPassSnapshot : pb::IMessage<TravelPassSnapshot
     if (EquippedTitleKey != other.EquippedTitleKey) return false;
     if (ActivePassId != other.ActivePassId) return false;
     if(!bookshelf_.Equals(other.bookshelf_)) return false;
+    if (PremiumGiftPriceDiamond != other.PremiumGiftPriceDiamond) return false;
     return Equals(_unknownFields, other._unknownFields);
   }
 
@@ -10709,6 +10726,7 @@ public sealed partial class TravelPassSnapshot : pb::IMessage<TravelPassSnapshot
     if (EquippedTitleKey.Length != 0) hash ^= EquippedTitleKey.GetHashCode();
     if (ActivePassId != 0) hash ^= ActivePassId.GetHashCode();
     hash ^= bookshelf_.GetHashCode();
+    if (PremiumGiftPriceDiamond != 0UL) hash ^= PremiumGiftPriceDiamond.GetHashCode();
     if (_unknownFields != null) {
       hash ^= _unknownFields.GetHashCode();
     }
@@ -10846,6 +10864,10 @@ public sealed partial class TravelPassSnapshot : pb::IMessage<TravelPassSnapshot
       output.WriteUInt32(ActivePassId);
     }
     bookshelf_.WriteTo(output, _repeated_bookshelf_codec);
+    if (PremiumGiftPriceDiamond != 0UL) {
+      output.WriteRawTag(152, 2);
+      output.WriteUInt64(PremiumGiftPriceDiamond);
+    }
     if (_unknownFields != null) {
       _unknownFields.WriteTo(output);
     }
@@ -10975,6 +10997,10 @@ public sealed partial class TravelPassSnapshot : pb::IMessage<TravelPassSnapshot
       output.WriteUInt32(ActivePassId);
     }
     bookshelf_.WriteTo(ref output, _repeated_bookshelf_codec);
+    if (PremiumGiftPriceDiamond != 0UL) {
+      output.WriteRawTag(152, 2);
+      output.WriteUInt64(PremiumGiftPriceDiamond);
+    }
     if (_unknownFields != null) {
       _unknownFields.WriteTo(ref output);
     }
@@ -11075,6 +11101,9 @@ public sealed partial class TravelPassSnapshot : pb::IMessage<TravelPassSnapshot
       size += 2 + pb::CodedOutputStream.ComputeUInt32Size(ActivePassId);
     }
     size += bookshelf_.CalculateSize(_repeated_bookshelf_codec);
+    if (PremiumGiftPriceDiamond != 0UL) {
+      size += 2 + pb::CodedOutputStream.ComputeUInt64Size(PremiumGiftPriceDiamond);
+    }
     if (_unknownFields != null) {
       size += _unknownFields.CalculateSize();
     }
@@ -11177,6 +11206,9 @@ public sealed partial class TravelPassSnapshot : pb::IMessage<TravelPassSnapshot
       ActivePassId = other.ActivePassId;
     }
     bookshelf_.Add(other.bookshelf_);
+    if (other.PremiumGiftPriceDiamond != 0UL) {
+      PremiumGiftPriceDiamond = other.PremiumGiftPriceDiamond;
+    }
     _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
   }
 
@@ -11324,6 +11356,10 @@ public sealed partial class TravelPassSnapshot : pb::IMessage<TravelPassSnapshot
           bookshelf_.AddEntriesFrom(input, _repeated_bookshelf_codec);
           break;
         }
+        case 280: {
+          PremiumGiftPriceDiamond = input.ReadUInt64();
+          break;
+        }
       }
     }
   #endif
@@ -11469,6 +11505,10 @@ public sealed partial class TravelPassSnapshot : pb::IMessage<TravelPassSnapshot
         }
         case 274: {
           bookshelf_.AddEntriesFrom(ref input, _repeated_bookshelf_codec);
+          break;
+        }
+        case 280: {
+          PremiumGiftPriceDiamond = input.ReadUInt64();
           break;
         }
       }

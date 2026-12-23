@@ -23,7 +23,7 @@ public static partial class LoginErrorTipReflection {
     byte[] descriptorData = global::System.Convert.FromBase64String(
         string.Concat(
           "Ci5nZW5lcmF0ZWQvY29kZS9wcm90by90aXAvbG9naW5fZXJyb3JfdGlwLnBy",
-          "b3RvKoEMCgtsb2dpbl9lcnJvchISCg5rTG9naW5fZXJyb3JPSxAAEhoKFWtM",
+          "b3RvKssMCgtsb2dpbl9lcnJvchISCg5rTG9naW5fZXJyb3JPSxAAEhoKFWtM",
           "b2dpbkFjY291bnROb3RGb3VuZBDQDxIcChdrTG9naW5BY2NvdW50UGxheWVy",
           "RnVsbBDRDxIkCh9rTG9naW5DcmVhdGVQbGF5ZXJVbkxvYWRBY2NvdW50ENIP",
           "Ei4KKWtMb2dpbkNyZWF0ZVBsYXllckNvbm5lY3Rpb25IYXNOb3RBY2NvdW50",
@@ -57,8 +57,9 @@ public static partial class LoginErrorTipReflection {
           "TG9naW5Sb2xlVHJhZGVGcm96ZW4QiRASGAoTa0xvZ2luRW50ZXJHYW1lQnVz",
           "eRCKEBIkCh9rTG9naW5QYXNzcG9ydENyZWRlbnRpYWxDaGFuZ2VkEIsQEhsK",
           "FmtMb2dpbkNyZWF0ZVBsYXllckJ1c3kQjBASHgoZa0xvZ2luQWNjb3VudERl",
-          "bGV0aW9uQnVzeRCNEEIkCg5jb20uZ2FtZS50YWJsZVoSZ2VuZXJhdGVkL3Bi",
-          "L3RhYmxlYgZwcm90bzM="));
+          "bGV0aW9uQnVzeRCNEBIiCh1rTG9naW5MZWdhY3lHYXRlTG9naW5EaXNhYmxl",
+          "ZBCOEBIkCh9rTG9naW5HYXRlVGlja2V0QWNjb3VudE1pc21hdGNoEI8QQiQK",
+          "DmNvbS5nYW1lLnRhYmxlWhJnZW5lcmF0ZWQvcGIvdGFibGViBnByb3RvMw=="));
     descriptor = pbr::FileDescriptor.FromGeneratedCode(descriptorData,
         new pbr::FileDescriptor[] { },
         new pbr::GeneratedClrTypeInfo(new[] {typeof(global::login_error), }, null, null));
@@ -120,6 +121,8 @@ public enum login_error {
   [pbr::OriginalName("kLoginPassportCredentialChanged")] KLoginPassportCredentialChanged = 2059,
   [pbr::OriginalName("kLoginCreatePlayerBusy")] KLoginCreatePlayerBusy = 2060,
   [pbr::OriginalName("kLoginAccountDeletionBusy")] KLoginAccountDeletionBusy = 2061,
+  [pbr::OriginalName("kLoginLegacyGateLoginDisabled")] KLoginLegacyGateLoginDisabled = 2062,
+  [pbr::OriginalName("kLoginGateTicketAccountMismatch")] KLoginGateTicketAccountMismatch = 2063,
 }
 
 #endregion

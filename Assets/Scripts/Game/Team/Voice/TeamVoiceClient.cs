@@ -52,6 +52,33 @@ namespace MmorpgClient.Game.Team.Voice
         public IReadOnlyList<ulong> SpeakingPlayerIds => _speakingPlayerIds.Count == 0 ? EmptySpeakingPlayers : _speakingPlayerIds;
 
         public event Action Changed;
+        /// <summary>
+        /// 可选的订阅者异常接收器；注入后隔离单个界面回调异常，防止语音通知链中断 TeamClient 或其余面板刷新。
+        /// </summary>
+        public Action<Exception> SubscriberErrorHandler { get; set; }
+
+        private void NotifyChanged()
+        {
+            var handlers = Changed;
+            if (handlers == null) return;
+            var errorHandler = SubscriberErrorHandler;
+            if (errorHandler == null)
+            {
+                handlers.Invoke();
+                return;
+            }
+            foreach (Delegate entry in handlers.GetInvocationList())
+            {
+                try
+                {
+                    ((Action)entry)();
+                }
+                catch (Exception ex)
+                {
+                    errorHandler(ex);
+                }
+            }
+        }
 
         public TeamVoiceClient(
             TeamClient team,
@@ -89,7 +116,8 @@ namespace MmorpgClient.Game.Team.Voice
             ActiveTeamId = expectedTeamId;
             ActiveMembershipEpoch = expectedEpoch;
             _autoMutedOnPause = false;
-            SetState(TeamVoiceConnectionState.Preparing, TeamVoiceStrings.Preparing);
+            _state = TeamVoiceConnectionState.Preparing;
+            Status = TeamVoiceStrings.Preparing;
 
             _channel.PrepareJoinMetadata(
                 loginCode =>
@@ -105,6 +133,8 @@ namespace MmorpgClient.Game.Team.Voice
                     ResetActiveRoom();
                     SetState(TeamVoiceConnectionState.Failed, TeamVoiceStrings.PrepareFailed(error));
                 });
+            if (!_disposed && generation == _generation && _state == TeamVoiceConnectionState.Preparing)
+                NotifyChanged();
             return true;
         }
 
@@ -128,7 +158,7 @@ namespace MmorpgClient.Game.Team.Voice
             _autoMutedOnPause = false;
             _desiredMicMuted = !_desiredMicMuted;
             _channel.SetMicMuted(_desiredMicMuted);
-            Changed?.Invoke();
+            NotifyChanged();
         }
 
         public void ToggleSpeakerMuted()
@@ -136,7 +166,7 @@ namespace MmorpgClient.Game.Team.Voice
             if (_disposed) return;
             _desiredSpeakerMuted = !_desiredSpeakerMuted;
             _channel.SetSpeakerMuted(_desiredSpeakerMuted);
-            Changed?.Invoke();
+            NotifyChanged();
         }
 
         /// <summary>切后台自动临时闭麦（防隐私热麦泄露），回前台恢复先前状态。</summary>
@@ -149,14 +179,14 @@ namespace MmorpgClient.Game.Team.Voice
                 {
                     _autoMutedOnPause = true;
                     _channel.SetMicMuted(true);
-                    Changed?.Invoke();
+                    NotifyChanged();
                 }
             }
             else if (_autoMutedOnPause)
             {
                 _autoMutedOnPause = false;
                 _channel.SetMicMuted(_desiredMicMuted);
-                Changed?.Invoke();
+                NotifyChanged();
             }
         }
 
@@ -290,7 +320,7 @@ namespace MmorpgClient.Game.Team.Voice
                     return;
                 }
             }
-            Changed?.Invoke();
+            NotifyChanged();
         }
 
         private void HandleDisconnected()
@@ -329,7 +359,7 @@ namespace MmorpgClient.Game.Team.Voice
                         _speakingPlayerIds.Add(pid);
                 }
             }
-            Changed?.Invoke();
+            NotifyChanged();
         }
 
         private bool IsStillValidSession(int generation, ulong playerId, object connection, ulong teamId, ulong epoch)
@@ -358,7 +388,7 @@ namespace MmorpgClient.Game.Team.Voice
         {
             _state = next;
             Status = status ?? string.Empty;
-            Changed?.Invoke();
+            NotifyChanged();
         }
     }
 }

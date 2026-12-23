@@ -2881,6 +2881,9 @@ namespace MmorpgClient.UI.Ugui.Battle
             button.SetInteractable(canUse);
             button.Button.onClick.AddListener(() => OnSkillPicked(skillId));
             BattleFidelityArt.Button(button.Button);
+            // 冷却中的说明用琥珀色：按封锁原因判，不按说明文字判（英文说明不以「冷却」开头）。
+            if (!canUse && entry.BlockReason == eBattleSkillBlockReason.BattleSkillBlockCooldown)
+                caption.color = QdaoUguiTheme.Html("#92611D");
             _skillPanelRows.Add(button.Rect.gameObject);
         }
 

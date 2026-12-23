@@ -38,7 +38,7 @@ public static partial class PlayerAppearanceReflection {
           "aWFtb25kGA0gASgEEhsKE2J1bmRsZV9kaXNjb3VudF9icHMYDiABKA0SHgoW",
           "bWlzc2luZ19hcHBlYXJhbmNlX2lkcxgPIAMoCUoECAMQBEoECAgQCUoECAkQ",
           "ClIEbmFtZVIVY29tcGxldGlvbl9iYWRnZV9uYW1lUg5lcGlsb2d1ZV90aXRs",
-          "ZSKuCwoUUGxheWVyQXBwZWFyYW5jZUluZm8SHwoXcGVybWFuZW50X2FwcGVh",
+          "ZSL4CwoUUGxheWVyQXBwZWFyYW5jZUluZm8SHwoXcGVybWFuZW50X2FwcGVh",
           "cmFuY2VfaWQYASABKAkSHAoUYWN0aXZlX2FwcGVhcmFuY2VfaWQYAiABKAkS",
           "GwoTdHJpYWxfYXBwZWFyYW5jZV9pZBgDIAEoCRIYChB0cmlhbF9leHBpcmVz",
           "X2F0GAQgASgEEhIKCnNlcnZlcl9ub3cYBSABKAQSFAoMY2FyZF9pdGVtX2lk",
@@ -67,158 +67,177 @@ public static partial class PlayerAppearanceReflection {
           "DRIiChpjb3NtZXRpY19naWZ0X3dlZWtseV9saW1pdBggIAEoDRIiChpjZWxl",
           "YnJhdGlvbl9mb3J0dW5lX3BvaW50cxghIAEoBBIiChpjZWxlYnJhdGlvbl9j",
           "aGVlcl9yZWNlaXZlZBgiIAEoDRI2ChhhY3RpdmVfY2l0eV9jZWxlYnJhdGlv",
-          "bnMYIyADKAsyFC5DaXR5Q2VsZWJyYXRpb25WaWV3GjcKFUVxdWlwcGVkU2tp",
-          "bGxWZnhFbnRyeRILCgNrZXkYASABKA0SDQoFdmFsdWUYAiABKA06AjgBGkAK",
-          "HkVxdWlwcGVkU2hvd2Nhc2VDb3NtZXRpY3NFbnRyeRILCgNrZXkYASABKA0S",
-          "DQoFdmFsdWUYAiABKA06AjgBIrkCChVTaG93Y2FzZUNvc21ldGljRW50cnkS",
-          "EQoJY29uZmlnX2lkGAEgASgNEhQKDGNvc21ldGljX2tleRgCIAEoCRIRCglz",
-          "bG90X2tpbmQYAyABKA0SEQoJYXNzZXRfa2V5GAUgASgJEhsKE3NlY29uZGFy",
-          "eV9hc3NldF9rZXkYBiABKAkSEgoKc29ydF9vcmRlchgHIAEoDRINCgVvd25l",
-          "ZBgIIAEoCBIUCgxjYXJkX2l0ZW1faWQYCSABKA0SFwoPY2FyZF9pdGVtX2Nv",
-          "dW50GAogASgNEhgKEG93bmVkX2NhcmRfY291bnQYCyABKA0SHAoUc3Bpcml0",
-          "X3Nob3BfZ29vZHNfaWQYDCABKA1KBAgEEAVKBAgNEA5KBAgOEA9SBG5hbWVS",
-          "DGFjcXVpcmVfaGludFIEZGVzYyLYAgoQUGV0Q29zbWV0aWNFbnRyeRIRCglj",
-          "b25maWdfaWQYASABKA0SFAoMY29zbWV0aWNfa2V5GAIgASgJEhsKE3Rhcmdl",
-          "dF9wZXRfdGFibGVfaWQYBCABKA0SGwoTdmlzdWFsX3BldF90YWJsZV9pZBgF",
-          "IAEoDRIWCg52aXN1YWxfYXJ0X2tleRgGIAEoCRISCgpzb3J0X29yZGVyGAcg",
-          "ASgNEg0KBW93bmVkGAggASgIEhMKC21hbGxfc2t1X2lkGAkgASgEEhQKDGNh",
-          "cmRfaXRlbV9pZBgMIAEoDRIXCg9jYXJkX2l0ZW1fY291bnQYDSABKA0SGAoQ",
-          "b3duZWRfY2FyZF9jb3VudBgOIAEoDRIcChRzcGlyaXRfc2hvcF9nb29kc19p",
-          "ZBgPIAEoDUoECAMQBEoECAoQC0oECAsQDFIEbmFtZVIMYWNxdWlyZV9oaW50",
-          "UgRkZXNjIjoKE1BldEVxdWlwcGVkQ29zbWV0aWMSDgoGcGV0X2lkGAEgASgE",
-          "EhMKC2Nvc21ldGljX2lkGAIgASgNIvICChVTa2lsbFZmeENvc21ldGljRW50",
-          "cnkSEQoJY29uZmlnX2lkGAEgASgNEg8KB3ZmeF9rZXkYAiABKAkSFgoOc2tp",
-          "bGxfdGFibGVfaWQYBCABKA0SDQoFZnhfaWQYBSABKAkSGAoQcHJvamVjdGls",
-          "ZV9meF9pZBgGIAEoCRIXCg90ZWxlZ3JhcGhfZnhfaWQYByABKAkSEAoIdGlu",
-          "dF9oZXgYCCABKAkSEgoKc29ydF9vcmRlchgJIAEoDRINCgVvd25lZBgKIAEo",
-          "CBITCgttYWxsX3NrdV9pZBgLIAEoBBIUCgxjYXJkX2l0ZW1faWQYDiABKA0S",
-          "FwoPY2FyZF9pdGVtX2NvdW50GA8gASgNEhgKEG93bmVkX2NhcmRfY291bnQY",
-          "ECABKA0SHAoUc3Bpcml0X3Nob3BfZ29vZHNfaWQYESABKA1KBAgDEARKBAgM",
-          "EA1KBAgNEA5SBG5hbWVSDGFjcXVpcmVfaGludFIEZGVzYyJ0ChdFcXVpcFBl",
-          "dENvc21ldGljUmVxdWVzdBIZChFjbGllbnRfcmVxdWVzdF9pZBgBIAEoBBIO",
-          "CgZwZXRfaWQYAiABKAQSEwoLY29zbWV0aWNfaWQYAyABKA0SGQoRZXhwZWN0",
-          "X2ZyZWVfZXF1aXAYBCABKAgipwEKGEVxdWlwUGV0Q29zbWV0aWNSZXNwb25z",
-          "ZRImCg1lcnJvcl9tZXNzYWdlGAEgASgLMg8uVGlwSW5mb01lc3NhZ2USIwoE",
-          "aW5mbxgCIAEoCzIVLlBsYXllckFwcGVhcmFuY2VJbmZvEg4KBnBldF9pZBgD",
-          "IAEoBBIcChRlcXVpcHBlZF9jb3NtZXRpY19pZBgEIAEoDRIQCghyZXBsYXll",
-          "ZBgFIAEoCCJ5ChRFcXVpcFNraWxsVmZ4UmVxdWVzdBIZChFjbGllbnRfcmVx",
-          "dWVzdF9pZBgBIAEoBBIWCg5za2lsbF90YWJsZV9pZBgCIAEoDRITCgtjb3Nt",
-          "ZXRpY19pZBgDIAEoDRIZChFleHBlY3RfZnJlZV9lcXVpcBgEIAEoCCKsAQoV",
-          "RXF1aXBTa2lsbFZmeFJlc3BvbnNlEiYKDWVycm9yX21lc3NhZ2UYASABKAsy",
-          "Dy5UaXBJbmZvTWVzc2FnZRIjCgRpbmZvGAIgASgLMhUuUGxheWVyQXBwZWFy",
-          "YW5jZUluZm8SFgoOc2tpbGxfdGFibGVfaWQYAyABKA0SHAoUZXF1aXBwZWRf",
-          "Y29zbWV0aWNfaWQYBCABKA0SEAoIcmVwbGF5ZWQYBSABKAgiGgoYR2V0QXBw",
-          "ZWFyYW5jZUluZm9SZXF1ZXN0ImgKGUdldEFwcGVhcmFuY2VJbmZvUmVzcG9u",
-          "c2USJgoNZXJyb3JfbWVzc2FnZRgBIAEoCzIPLlRpcEluZm9NZXNzYWdlEiMK",
-          "BGluZm8YAiABKAsyFS5QbGF5ZXJBcHBlYXJhbmNlSW5mbyJnChdTd2l0Y2hB",
-          "cHBlYXJhbmNlUmVxdWVzdBIZChFjbGllbnRfcmVxdWVzdF9pZBgBIAEoBBIV",
-          "Cg1hcHBlYXJhbmNlX2lkGAIgASgJEhoKEmV4cGVjdF9mcmVlX3N3aXRjaBgD",
-          "IAEoCCJ5ChhTd2l0Y2hBcHBlYXJhbmNlUmVzcG9uc2USJgoNZXJyb3JfbWVz",
-          "c2FnZRgBIAEoCzIPLlRpcEluZm9NZXNzYWdlEiMKBGluZm8YAiABKAsyFS5Q",
-          "bGF5ZXJBcHBlYXJhbmNlSW5mbxIQCghyZXBsYXllZBgDIAEoCCJPChtTdGFy",
-          "dEFwcGVhcmFuY2VUcmlhbFJlcXVlc3QSGQoRY2xpZW50X3JlcXVlc3RfaWQY",
-          "ASABKAQSFQoNYXBwZWFyYW5jZV9pZBgCIAEoCSJ9ChxTdGFydEFwcGVhcmFu",
-          "Y2VUcmlhbFJlc3BvbnNlEiYKDWVycm9yX21lc3NhZ2UYASABKAsyDy5UaXBJ",
-          "bmZvTWVzc2FnZRIjCgRpbmZvGAIgASgLMhUuUGxheWVyQXBwZWFyYW5jZUlu",
-          "Zm8SEAoIcmVwbGF5ZWQYAyABKAgiHgocQ2FuY2VsQXBwZWFyYW5jZVRyaWFs",
-          "UmVxdWVzdCJsCh1DYW5jZWxBcHBlYXJhbmNlVHJpYWxSZXNwb25zZRImCg1l",
-          "cnJvcl9tZXNzYWdlGAEgASgLMg8uVGlwSW5mb01lc3NhZ2USIwoEaW5mbxgC",
-          "IAEoCzIVLlBsYXllckFwcGVhcmFuY2VJbmZvIoEBChlBY3RvckFwcGVhcmFu",
-          "Y2VDaGFuZ2VkUzJDEg4KBmVudGl0eRgBIAEoBBIRCglwbGF5ZXJfaWQYAiAB",
-          "KAQSFQoNYXBwZWFyYW5jZV9pZBgDIAEoCRIQCghpc190cmlhbBgEIAEoCBIY",
-          "ChB0cmlhbF9leHBpcmVzX2F0GAUgASgEIlMKFUFwcGVhcmFuY2VTdGF0ZU5v",
-          "dGlmeRIjCgRpbmZvGAEgASgLMhUuUGxheWVyQXBwZWFyYW5jZUluZm8SFQoN",
-          "dHJpYWxfZXhwaXJlZBgCIAEoCCKZAQogQnV5QXBwZWFyYW5jZVNlcmllc0J1",
-          "bmRsZVJlcXVlc3QSGQoRY2xpZW50X3JlcXVlc3RfaWQYASABKAQSEQoJc2Vy",
-          "aWVzX2lkGAIgASgNEicKH2V4cGVjdGVkX21pc3NpbmdfYXBwZWFyYW5jZV9p",
-          "ZHMYAyADKAkSHgoWZXhwZWN0ZWRfcHJpY2VfZGlhbW9uZBgEIAEoBCKxAQoh",
-          "QnV5QXBwZWFyYW5jZVNlcmllc0J1bmRsZVJlc3BvbnNlEiYKDWVycm9yX21l",
-          "c3NhZ2UYASABKAsyDy5UaXBJbmZvTWVzc2FnZRIjCgRpbmZvGAIgASgLMhUu",
-          "UGxheWVyQXBwZWFyYW5jZUluZm8SEAoIcmVwbGF5ZWQYAyABKAgSFgoOdW5s",
-          "b2NrZWRfY291bnQYBCABKA0SFQoNc3BlbnRfZGlhbW9uZBgFIAEoBCJ8ChxF",
-          "cXVpcFNob3djYXNlQ29zbWV0aWNSZXF1ZXN0EhkKEWNsaWVudF9yZXF1ZXN0",
-          "X2lkGAEgASgEEhEKCXNsb3Rfa2luZBgCIAEoDRITCgtjb3NtZXRpY19pZBgD",
-          "IAEoDRIZChFleHBlY3RfZnJlZV9lcXVpcBgEIAEoCCKvAQodRXF1aXBTaG93",
-          "Y2FzZUNvc21ldGljUmVzcG9uc2USJgoNZXJyb3JfbWVzc2FnZRgBIAEoCzIP",
-          "LlRpcEluZm9NZXNzYWdlEiMKBGluZm8YAiABKAsyFS5QbGF5ZXJBcHBlYXJh",
-          "bmNlSW5mbxIRCglzbG90X2tpbmQYAyABKA0SHAoUZXF1aXBwZWRfY29zbWV0",
-          "aWNfaWQYBCABKA0SEAoIcmVwbGF5ZWQYBSABKAgibQoaQ2FzdENpdHlDZWxl",
-          "YnJhdGlvblJlcXVlc3QSGQoRY2xpZW50X3JlcXVlc3RfaWQYASABKAQSFgoO",
-          "aXRlbV9jb25maWdfaWQYAiABKA0SHAoUYmxlc3NpbmdfdGVtcGxhdGVfaWQY",
-          "AyABKA0i2wIKE0NpdHlDZWxlYnJhdGlvblZpZXcSFgoOY2VsZWJyYXRpb25f",
-          "aWQYASABKAQSGAoQY2FzdGVyX3BsYXllcl9pZBgCIAEoBBITCgtjYXN0ZXJf",
-          "bmFtZRgDIAEoCRIWCg5pdGVtX2NvbmZpZ19pZBgEIAEoDRIYChBiaW5kX2dv",
-          "bGRfcmV3YXJkGAUgASgNEhYKDnN0YXJ0ZWRfYXRfc2VjGAYgASgEEhYKDmV4",
-          "cGlyZXNfYXRfc2VjGAcgASgEEhcKD3NjZW5lX2NvbmZpZ19pZBgIIAEoDRIV",
-          "Cg1jbGFpbWVkX2J5X21lGAkgASgIEhwKFGJsZXNzaW5nX3RlbXBsYXRlX2lk",
-          "GAogASgNEhgKEGNlbGVicmF0aW9uX2tpbmQYCyABKA0SEwoLY2hlZXJfY291",
-          "bnQYDCABKA0SHgoWZm9ydHVuZV9wb2ludHNfYXdhcmRlZBgNIAEoDSLFAQob",
-          "Q2FzdENpdHlDZWxlYnJhdGlvblJlc3BvbnNlEiYKDWVycm9yX21lc3NhZ2UY",
-          "ASABKAsyDy5UaXBJbmZvTWVzc2FnZRIpCgtjZWxlYnJhdGlvbhgCIAEoCzIU",
-          "LkNpdHlDZWxlYnJhdGlvblZpZXcSEAoIcmVwbGF5ZWQYAyABKAgSHAoUdG90",
-          "YWxfZm9ydHVuZV9wb2ludHMYBCABKAQSIwobbmV3bHlfdW5sb2NrZWRfc2hv",
-          "d2Nhc2VfaWRzGAUgAygNIlQKH0NsYWltQ2l0eUNlbGVicmF0aW9uR2lmdFJl",
-          "cXVlc3QSGQoRY2xpZW50X3JlcXVlc3RfaWQYASABKAQSFgoOY2VsZWJyYXRp",
-          "b25faWQYAiABKAQikgIKIENsYWltQ2l0eUNlbGVicmF0aW9uR2lmdFJlc3Bv",
-          "bnNlEiYKDWVycm9yX21lc3NhZ2UYASABKAsyDy5UaXBJbmZvTWVzc2FnZRIW",
-          "Cg5jZWxlYnJhdGlvbl9pZBgCIAEoBBIZChFncmFudGVkX2JpbmRfZ29sZBgD",
-          "IAEoDRIcChR3ZWVrbHlfY2xhaW1lZF90b3RhbBgEIAEoDRISCgp3ZWVrbHlf",
-          "Y2FwGAUgASgNEhAKCHJlcGxheWVkGAYgASgIEhYKDnZpc3VhbF9idWZmX2lk",
-          "GAcgASgNEiIKGnZpc3VhbF9idWZmX2V4cGlyZXNfYXRfc2VjGAggASgEEhMK",
-          "C2NoZWVyX2NvdW50GAkgASgNIn4KFUNpdHlDZWxlYnJhdGlvbk5vdGlmeRIp",
-          "CgtjZWxlYnJhdGlvbhgBIAEoCzIULkNpdHlDZWxlYnJhdGlvblZpZXcSHQoV",
-          "YWN0aXZlX2NvdW50X2luX3NjZW5lGAIgASgNEhsKE2xhdGVzdF9jaGVlcmVy",
-          "X25hbWUYAyABKAkiygEKF1NlbmRDb3NtZXRpY0dpZnRSZXF1ZXN0EhkKEWNs",
-          "aWVudF9yZXF1ZXN0X2lkGAEgASgEEhgKEHRhcmdldF9wbGF5ZXJfaWQYAiAB",
-          "KAQSLAoLdGFyZ2V0X2tpbmQYAyABKA4yFy5Db3NtZXRpY0dpZnRUYXJnZXRL",
-          "aW5kEhUKDXRhcmdldF9pZF91MzIYBCABKA0SFQoNdGFyZ2V0X2lkX3N0chgF",
-          "IAEoCRIeChZleHBlY3RlZF9wcmljZV9kaWFtb25kGAYgASgEIskBChhTZW5k",
-          "Q29zbWV0aWNHaWZ0UmVzcG9uc2USJgoNZXJyb3JfbWVzc2FnZRgBIAEoCzIP",
-          "LlRpcEluZm9NZXNzYWdlEhUKDWdpZnRfb3JkZXJfaWQYAiABKAQSFQoNc3Bl",
-          "bnRfZGlhbW9uZBgDIAEoBBIXCg9kaWFtb25kX2JhbGFuY2UYBCABKAQSFgoO",
-          "c2VudF90aGlzX3dlZWsYBSABKA0SFAoMd2Vla2x5X2xpbWl0GAYgASgNEhAK",
-          "CHJlcGxheWVkGAcgASgIKvYBChZDb3NtZXRpY0dpZnRUYXJnZXRLaW5kEiQK",
-          "IENPU01FVElDX0dJRlRfVEFSR0VUX1VOU1BFQ0lGSUVEEAASIgoeQ09TTUVU",
-          "SUNfR0lGVF9UQVJHRVRfQ0hBUkFDVEVSEAESJQohQ09TTUVUSUNfR0lGVF9U",
-          "QVJHRVRfUEVUX0NPU01FVElDEAISIgoeQ09TTUVUSUNfR0lGVF9UQVJHRVRf",
-          "U0tJTExfVkZYEAMSJAogQ09TTUVUSUNfR0lGVF9UQVJHRVRfVFJBVkVMX1BB",
-          "U1MQBBIhCh1DT1NNRVRJQ19HSUZUX1RBUkdFVF9TSE9XQ0FTRRAFMvcIChtT",
-          "Y2VuZUFwcGVhcmFuY2VDbGllbnRQbGF5ZXISSgoRR2V0QXBwZWFyYW5jZUlu",
-          "Zm8SGS5HZXRBcHBlYXJhbmNlSW5mb1JlcXVlc3QaGi5HZXRBcHBlYXJhbmNl",
-          "SW5mb1Jlc3BvbnNlEkcKEFN3aXRjaEFwcGVhcmFuY2USGC5Td2l0Y2hBcHBl",
-          "YXJhbmNlUmVxdWVzdBoZLlN3aXRjaEFwcGVhcmFuY2VSZXNwb25zZRJTChRT",
-          "dGFydEFwcGVhcmFuY2VUcmlhbBIcLlN0YXJ0QXBwZWFyYW5jZVRyaWFsUmVx",
-          "dWVzdBodLlN0YXJ0QXBwZWFyYW5jZVRyaWFsUmVzcG9uc2USVgoVQ2FuY2Vs",
-          "QXBwZWFyYW5jZVRyaWFsEh0uQ2FuY2VsQXBwZWFyYW5jZVRyaWFsUmVxdWVz",
-          "dBoeLkNhbmNlbEFwcGVhcmFuY2VUcmlhbFJlc3BvbnNlEkkKHE5vdGlmeUFj",
-          "dG9yQXBwZWFyYW5jZUNoYW5nZWQSGi5BY3RvckFwcGVhcmFuY2VDaGFuZ2Vk",
-          "UzJDGgYuRW1wdHkiBYiZyAECEj4KFU5vdGlmeUFwcGVhcmFuY2VTdGF0ZRIW",
-          "LkFwcGVhcmFuY2VTdGF0ZU5vdGlmeRoGLkVtcHR5IgWImcgBAhJHChBFcXVp",
-          "cFBldENvc21ldGljEhguRXF1aXBQZXRDb3NtZXRpY1JlcXVlc3QaGS5FcXVp",
-          "cFBldENvc21ldGljUmVzcG9uc2USPgoNRXF1aXBTa2lsbFZmeBIVLkVxdWlw",
-          "U2tpbGxWZnhSZXF1ZXN0GhYuRXF1aXBTa2lsbFZmeFJlc3BvbnNlEmIKGUJ1",
-          "eUFwcGVhcmFuY2VTZXJpZXNCdW5kbGUSIS5CdXlBcHBlYXJhbmNlU2VyaWVz",
-          "QnVuZGxlUmVxdWVzdBoiLkJ1eUFwcGVhcmFuY2VTZXJpZXNCdW5kbGVSZXNw",
-          "b25zZRJWChVFcXVpcFNob3djYXNlQ29zbWV0aWMSHS5FcXVpcFNob3djYXNl",
-          "Q29zbWV0aWNSZXF1ZXN0Gh4uRXF1aXBTaG93Y2FzZUNvc21ldGljUmVzcG9u",
-          "c2USUAoTQ2FzdENpdHlDZWxlYnJhdGlvbhIbLkNhc3RDaXR5Q2VsZWJyYXRp",
-          "b25SZXF1ZXN0GhwuQ2FzdENpdHlDZWxlYnJhdGlvblJlc3BvbnNlEl8KGENs",
-          "YWltQ2l0eUNlbGVicmF0aW9uR2lmdBIgLkNsYWltQ2l0eUNlbGVicmF0aW9u",
-          "R2lmdFJlcXVlc3QaIS5DbGFpbUNpdHlDZWxlYnJhdGlvbkdpZnRSZXNwb25z",
-          "ZRI+ChVOb3RpZnlDaXR5Q2VsZWJyYXRpb24SFi5DaXR5Q2VsZWJyYXRpb25O",
-          "b3RpZnkaBi5FbXB0eSIFiJnIAQISRwoQU2VuZENvc21ldGljR2lmdBIYLlNl",
-          "bmRDb3NtZXRpY0dpZnRSZXF1ZXN0GhkuU2VuZENvc21ldGljR2lmdFJlc3Bv",
-          "bnNlGgqAqMMBAYiowwEBQg5aBXNjZW5lgAEBmNRhA2IGcHJvdG8z"));
+          "bnMYIyADKAsyFC5DaXR5Q2VsZWJyYXRpb25WaWV3EiIKGmNvc21ldGljX2dp",
+          "ZnRfc2VuZF9lbmFibGVkGCQgASgIEiQKHGNoYXJhY3Rlcl9naWZ0X3ByaWNl",
+          "X2RpYW1vbmQYJSABKAQaNwoVRXF1aXBwZWRTa2lsbFZmeEVudHJ5EgsKA2tl",
+          "eRgBIAEoDRINCgV2YWx1ZRgCIAEoDToCOAEaQAoeRXF1aXBwZWRTaG93Y2Fz",
+          "ZUNvc21ldGljc0VudHJ5EgsKA2tleRgBIAEoDRINCgV2YWx1ZRgCIAEoDToC",
+          "OAEi1QIKFVNob3djYXNlQ29zbWV0aWNFbnRyeRIRCgljb25maWdfaWQYASAB",
+          "KA0SFAoMY29zbWV0aWNfa2V5GAIgASgJEhEKCXNsb3Rfa2luZBgDIAEoDRIR",
+          "Cglhc3NldF9rZXkYBSABKAkSGwoTc2Vjb25kYXJ5X2Fzc2V0X2tleRgGIAEo",
+          "CRISCgpzb3J0X29yZGVyGAcgASgNEg0KBW93bmVkGAggASgIEhQKDGNhcmRf",
+          "aXRlbV9pZBgJIAEoDRIXCg9jYXJkX2l0ZW1fY291bnQYCiABKA0SGAoQb3du",
+          "ZWRfY2FyZF9jb3VudBgLIAEoDRIcChRzcGlyaXRfc2hvcF9nb29kc19pZBgM",
+          "IAEoDRIaChJnaWZ0X3ByaWNlX2RpYW1vbmQYDyABKARKBAgEEAVKBAgNEA5K",
+          "BAgOEA9SBG5hbWVSDGFjcXVpcmVfaGludFIEZGVzYyL0AgoQUGV0Q29zbWV0",
+          "aWNFbnRyeRIRCgljb25maWdfaWQYASABKA0SFAoMY29zbWV0aWNfa2V5GAIg",
+          "ASgJEhsKE3RhcmdldF9wZXRfdGFibGVfaWQYBCABKA0SGwoTdmlzdWFsX3Bl",
+          "dF90YWJsZV9pZBgFIAEoDRIWCg52aXN1YWxfYXJ0X2tleRgGIAEoCRISCgpz",
+          "b3J0X29yZGVyGAcgASgNEg0KBW93bmVkGAggASgIEhMKC21hbGxfc2t1X2lk",
+          "GAkgASgEEhQKDGNhcmRfaXRlbV9pZBgMIAEoDRIXCg9jYXJkX2l0ZW1fY291",
+          "bnQYDSABKA0SGAoQb3duZWRfY2FyZF9jb3VudBgOIAEoDRIcChRzcGlyaXRf",
+          "c2hvcF9nb29kc19pZBgPIAEoDRIaChJnaWZ0X3ByaWNlX2RpYW1vbmQYECAB",
+          "KARKBAgDEARKBAgKEAtKBAgLEAxSBG5hbWVSDGFjcXVpcmVfaGludFIEZGVz",
+          "YyI6ChNQZXRFcXVpcHBlZENvc21ldGljEg4KBnBldF9pZBgBIAEoBBITCgtj",
+          "b3NtZXRpY19pZBgCIAEoDSKOAwoVU2tpbGxWZnhDb3NtZXRpY0VudHJ5EhEK",
+          "CWNvbmZpZ19pZBgBIAEoDRIPCgd2Znhfa2V5GAIgASgJEhYKDnNraWxsX3Rh",
+          "YmxlX2lkGAQgASgNEg0KBWZ4X2lkGAUgASgJEhgKEHByb2plY3RpbGVfZnhf",
+          "aWQYBiABKAkSFwoPdGVsZWdyYXBoX2Z4X2lkGAcgASgJEhAKCHRpbnRfaGV4",
+          "GAggASgJEhIKCnNvcnRfb3JkZXIYCSABKA0SDQoFb3duZWQYCiABKAgSEwoL",
+          "bWFsbF9za3VfaWQYCyABKAQSFAoMY2FyZF9pdGVtX2lkGA4gASgNEhcKD2Nh",
+          "cmRfaXRlbV9jb3VudBgPIAEoDRIYChBvd25lZF9jYXJkX2NvdW50GBAgASgN",
+          "EhwKFHNwaXJpdF9zaG9wX2dvb2RzX2lkGBEgASgNEhoKEmdpZnRfcHJpY2Vf",
+          "ZGlhbW9uZBgSIAEoBEoECAMQBEoECAwQDUoECA0QDlIEbmFtZVIMYWNxdWly",
+          "ZV9oaW50UgRkZXNjInQKF0VxdWlwUGV0Q29zbWV0aWNSZXF1ZXN0EhkKEWNs",
+          "aWVudF9yZXF1ZXN0X2lkGAEgASgEEg4KBnBldF9pZBgCIAEoBBITCgtjb3Nt",
+          "ZXRpY19pZBgDIAEoDRIZChFleHBlY3RfZnJlZV9lcXVpcBgEIAEoCCKnAQoY",
+          "RXF1aXBQZXRDb3NtZXRpY1Jlc3BvbnNlEiYKDWVycm9yX21lc3NhZ2UYASAB",
+          "KAsyDy5UaXBJbmZvTWVzc2FnZRIjCgRpbmZvGAIgASgLMhUuUGxheWVyQXBw",
+          "ZWFyYW5jZUluZm8SDgoGcGV0X2lkGAMgASgEEhwKFGVxdWlwcGVkX2Nvc21l",
+          "dGljX2lkGAQgASgNEhAKCHJlcGxheWVkGAUgASgIInkKFEVxdWlwU2tpbGxW",
+          "ZnhSZXF1ZXN0EhkKEWNsaWVudF9yZXF1ZXN0X2lkGAEgASgEEhYKDnNraWxs",
+          "X3RhYmxlX2lkGAIgASgNEhMKC2Nvc21ldGljX2lkGAMgASgNEhkKEWV4cGVj",
+          "dF9mcmVlX2VxdWlwGAQgASgIIqwBChVFcXVpcFNraWxsVmZ4UmVzcG9uc2US",
+          "JgoNZXJyb3JfbWVzc2FnZRgBIAEoCzIPLlRpcEluZm9NZXNzYWdlEiMKBGlu",
+          "Zm8YAiABKAsyFS5QbGF5ZXJBcHBlYXJhbmNlSW5mbxIWCg5za2lsbF90YWJs",
+          "ZV9pZBgDIAEoDRIcChRlcXVpcHBlZF9jb3NtZXRpY19pZBgEIAEoDRIQCghy",
+          "ZXBsYXllZBgFIAEoCCIaChhHZXRBcHBlYXJhbmNlSW5mb1JlcXVlc3QiaAoZ",
+          "R2V0QXBwZWFyYW5jZUluZm9SZXNwb25zZRImCg1lcnJvcl9tZXNzYWdlGAEg",
+          "ASgLMg8uVGlwSW5mb01lc3NhZ2USIwoEaW5mbxgCIAEoCzIVLlBsYXllckFw",
+          "cGVhcmFuY2VJbmZvImcKF1N3aXRjaEFwcGVhcmFuY2VSZXF1ZXN0EhkKEWNs",
+          "aWVudF9yZXF1ZXN0X2lkGAEgASgEEhUKDWFwcGVhcmFuY2VfaWQYAiABKAkS",
+          "GgoSZXhwZWN0X2ZyZWVfc3dpdGNoGAMgASgIInkKGFN3aXRjaEFwcGVhcmFu",
+          "Y2VSZXNwb25zZRImCg1lcnJvcl9tZXNzYWdlGAEgASgLMg8uVGlwSW5mb01l",
+          "c3NhZ2USIwoEaW5mbxgCIAEoCzIVLlBsYXllckFwcGVhcmFuY2VJbmZvEhAK",
+          "CHJlcGxheWVkGAMgASgIIk8KG1N0YXJ0QXBwZWFyYW5jZVRyaWFsUmVxdWVz",
+          "dBIZChFjbGllbnRfcmVxdWVzdF9pZBgBIAEoBBIVCg1hcHBlYXJhbmNlX2lk",
+          "GAIgASgJIn0KHFN0YXJ0QXBwZWFyYW5jZVRyaWFsUmVzcG9uc2USJgoNZXJy",
+          "b3JfbWVzc2FnZRgBIAEoCzIPLlRpcEluZm9NZXNzYWdlEiMKBGluZm8YAiAB",
+          "KAsyFS5QbGF5ZXJBcHBlYXJhbmNlSW5mbxIQCghyZXBsYXllZBgDIAEoCCIe",
+          "ChxDYW5jZWxBcHBlYXJhbmNlVHJpYWxSZXF1ZXN0ImwKHUNhbmNlbEFwcGVh",
+          "cmFuY2VUcmlhbFJlc3BvbnNlEiYKDWVycm9yX21lc3NhZ2UYASABKAsyDy5U",
+          "aXBJbmZvTWVzc2FnZRIjCgRpbmZvGAIgASgLMhUuUGxheWVyQXBwZWFyYW5j",
+          "ZUluZm8igQEKGUFjdG9yQXBwZWFyYW5jZUNoYW5nZWRTMkMSDgoGZW50aXR5",
+          "GAEgASgEEhEKCXBsYXllcl9pZBgCIAEoBBIVCg1hcHBlYXJhbmNlX2lkGAMg",
+          "ASgJEhAKCGlzX3RyaWFsGAQgASgIEhgKEHRyaWFsX2V4cGlyZXNfYXQYBSAB",
+          "KAQiUwoVQXBwZWFyYW5jZVN0YXRlTm90aWZ5EiMKBGluZm8YASABKAsyFS5Q",
+          "bGF5ZXJBcHBlYXJhbmNlSW5mbxIVCg10cmlhbF9leHBpcmVkGAIgASgIIpkB",
+          "CiBCdXlBcHBlYXJhbmNlU2VyaWVzQnVuZGxlUmVxdWVzdBIZChFjbGllbnRf",
+          "cmVxdWVzdF9pZBgBIAEoBBIRCglzZXJpZXNfaWQYAiABKA0SJwofZXhwZWN0",
+          "ZWRfbWlzc2luZ19hcHBlYXJhbmNlX2lkcxgDIAMoCRIeChZleHBlY3RlZF9w",
+          "cmljZV9kaWFtb25kGAQgASgEIrEBCiFCdXlBcHBlYXJhbmNlU2VyaWVzQnVu",
+          "ZGxlUmVzcG9uc2USJgoNZXJyb3JfbWVzc2FnZRgBIAEoCzIPLlRpcEluZm9N",
+          "ZXNzYWdlEiMKBGluZm8YAiABKAsyFS5QbGF5ZXJBcHBlYXJhbmNlSW5mbxIQ",
+          "CghyZXBsYXllZBgDIAEoCBIWCg51bmxvY2tlZF9jb3VudBgEIAEoDRIVCg1z",
+          "cGVudF9kaWFtb25kGAUgASgEInwKHEVxdWlwU2hvd2Nhc2VDb3NtZXRpY1Jl",
+          "cXVlc3QSGQoRY2xpZW50X3JlcXVlc3RfaWQYASABKAQSEQoJc2xvdF9raW5k",
+          "GAIgASgNEhMKC2Nvc21ldGljX2lkGAMgASgNEhkKEWV4cGVjdF9mcmVlX2Vx",
+          "dWlwGAQgASgIIq8BCh1FcXVpcFNob3djYXNlQ29zbWV0aWNSZXNwb25zZRIm",
+          "Cg1lcnJvcl9tZXNzYWdlGAEgASgLMg8uVGlwSW5mb01lc3NhZ2USIwoEaW5m",
+          "bxgCIAEoCzIVLlBsYXllckFwcGVhcmFuY2VJbmZvEhEKCXNsb3Rfa2luZBgD",
+          "IAEoDRIcChRlcXVpcHBlZF9jb3NtZXRpY19pZBgEIAEoDRIQCghyZXBsYXll",
+          "ZBgFIAEoCCJtChpDYXN0Q2l0eUNlbGVicmF0aW9uUmVxdWVzdBIZChFjbGll",
+          "bnRfcmVxdWVzdF9pZBgBIAEoBBIWCg5pdGVtX2NvbmZpZ19pZBgCIAEoDRIc",
+          "ChRibGVzc2luZ190ZW1wbGF0ZV9pZBgDIAEoDSLbAgoTQ2l0eUNlbGVicmF0",
+          "aW9uVmlldxIWCg5jZWxlYnJhdGlvbl9pZBgBIAEoBBIYChBjYXN0ZXJfcGxh",
+          "eWVyX2lkGAIgASgEEhMKC2Nhc3Rlcl9uYW1lGAMgASgJEhYKDml0ZW1fY29u",
+          "ZmlnX2lkGAQgASgNEhgKEGJpbmRfZ29sZF9yZXdhcmQYBSABKA0SFgoOc3Rh",
+          "cnRlZF9hdF9zZWMYBiABKAQSFgoOZXhwaXJlc19hdF9zZWMYByABKAQSFwoP",
+          "c2NlbmVfY29uZmlnX2lkGAggASgNEhUKDWNsYWltZWRfYnlfbWUYCSABKAgS",
+          "HAoUYmxlc3NpbmdfdGVtcGxhdGVfaWQYCiABKA0SGAoQY2VsZWJyYXRpb25f",
+          "a2luZBgLIAEoDRITCgtjaGVlcl9jb3VudBgMIAEoDRIeChZmb3J0dW5lX3Bv",
+          "aW50c19hd2FyZGVkGA0gASgNIsUBChtDYXN0Q2l0eUNlbGVicmF0aW9uUmVz",
+          "cG9uc2USJgoNZXJyb3JfbWVzc2FnZRgBIAEoCzIPLlRpcEluZm9NZXNzYWdl",
+          "EikKC2NlbGVicmF0aW9uGAIgASgLMhQuQ2l0eUNlbGVicmF0aW9uVmlldxIQ",
+          "CghyZXBsYXllZBgDIAEoCBIcChR0b3RhbF9mb3J0dW5lX3BvaW50cxgEIAEo",
+          "BBIjChtuZXdseV91bmxvY2tlZF9zaG93Y2FzZV9pZHMYBSADKA0iVAofQ2xh",
+          "aW1DaXR5Q2VsZWJyYXRpb25HaWZ0UmVxdWVzdBIZChFjbGllbnRfcmVxdWVz",
+          "dF9pZBgBIAEoBBIWCg5jZWxlYnJhdGlvbl9pZBgCIAEoBCKSAgogQ2xhaW1D",
+          "aXR5Q2VsZWJyYXRpb25HaWZ0UmVzcG9uc2USJgoNZXJyb3JfbWVzc2FnZRgB",
+          "IAEoCzIPLlRpcEluZm9NZXNzYWdlEhYKDmNlbGVicmF0aW9uX2lkGAIgASgE",
+          "EhkKEWdyYW50ZWRfYmluZF9nb2xkGAMgASgNEhwKFHdlZWtseV9jbGFpbWVk",
+          "X3RvdGFsGAQgASgNEhIKCndlZWtseV9jYXAYBSABKA0SEAoIcmVwbGF5ZWQY",
+          "BiABKAgSFgoOdmlzdWFsX2J1ZmZfaWQYByABKA0SIgoadmlzdWFsX2J1ZmZf",
+          "ZXhwaXJlc19hdF9zZWMYCCABKAQSEwoLY2hlZXJfY291bnQYCSABKA0ifgoV",
+          "Q2l0eUNlbGVicmF0aW9uTm90aWZ5EikKC2NlbGVicmF0aW9uGAEgASgLMhQu",
+          "Q2l0eUNlbGVicmF0aW9uVmlldxIdChVhY3RpdmVfY291bnRfaW5fc2NlbmUY",
+          "AiABKA0SGwoTbGF0ZXN0X2NoZWVyZXJfbmFtZRgDIAEoCSL+AQoXU2VuZENv",
+          "c21ldGljR2lmdFJlcXVlc3QSGQoRY2xpZW50X3JlcXVlc3RfaWQYASABKAQS",
+          "GAoQdGFyZ2V0X3BsYXllcl9pZBgCIAEoBBIsCgt0YXJnZXRfa2luZBgDIAEo",
+          "DjIXLkNvc21ldGljR2lmdFRhcmdldEtpbmQSFQoNdGFyZ2V0X2lkX3UzMhgE",
+          "IAEoDRIVCg10YXJnZXRfaWRfc3RyGAUgASgJEh4KFmV4cGVjdGVkX3ByaWNl",
+          "X2RpYW1vbmQYBiABKAQSMgoOY2xpZW50X2NoYW5uZWwYByABKA4yGi5Db3Nt",
+          "ZXRpY0dpZnRDbGllbnRDaGFubmVsItoBChhTZW5kQ29zbWV0aWNHaWZ0UmVz",
+          "cG9uc2USJgoNZXJyb3JfbWVzc2FnZRgBIAEoCzIPLlRpcEluZm9NZXNzYWdl",
+          "EhUKDWdpZnRfb3JkZXJfaWQYAiABKAQSFQoNc3BlbnRfZGlhbW9uZBgDIAEo",
+          "BBIXCg9kaWFtb25kX2JhbGFuY2UYBCABKAQSFgoOc2VudF90aGlzX3dlZWsY",
+          "BSABKA0SFAoMd2Vla2x5X2xpbWl0GAYgASgNEhAKCHJlcGxheWVkGAcgASgI",
+          "Eg8KB3BlbmRpbmcYCCABKAgi1gEKHENvc21ldGljR2lmdFNlbmRSZXN1bHRO",
+          "b3RpZnkSGQoRY2xpZW50X3JlcXVlc3RfaWQYASABKAQSJgoNZXJyb3JfbWVz",
+          "c2FnZRgCIAEoCzIPLlRpcEluZm9NZXNzYWdlEhUKDWdpZnRfb3JkZXJfaWQY",
+          "AyABKAQSFQoNc3BlbnRfZGlhbW9uZBgEIAEoBBIXCg9kaWFtb25kX2JhbGFu",
+          "Y2UYBSABKAQSFgoOc2VudF90aGlzX3dlZWsYBiABKA0SFAoMd2Vla2x5X2xp",
+          "bWl0GAcgASgNKvYBChZDb3NtZXRpY0dpZnRUYXJnZXRLaW5kEiQKIENPU01F",
+          "VElDX0dJRlRfVEFSR0VUX1VOU1BFQ0lGSUVEEAASIgoeQ09TTUVUSUNfR0lG",
+          "VF9UQVJHRVRfQ0hBUkFDVEVSEAESJQohQ09TTUVUSUNfR0lGVF9UQVJHRVRf",
+          "UEVUX0NPU01FVElDEAISIgoeQ09TTUVUSUNfR0lGVF9UQVJHRVRfU0tJTExf",
+          "VkZYEAMSJAogQ09TTUVUSUNfR0lGVF9UQVJHRVRfVFJBVkVMX1BBU1MQBBIh",
+          "Ch1DT1NNRVRJQ19HSUZUX1RBUkdFVF9TSE9XQ0FTRRAFKswCChlDb3NtZXRp",
+          "Y0dpZnRDbGllbnRDaGFubmVsEiwKKENPU01FVElDX0dJRlRfQ0xJRU5UX0NI",
+          "QU5ORUxfVU5TUEVDSUZJRUQQABI7CjdDT1NNRVRJQ19HSUZUX0NMSUVOVF9D",
+          "SEFOTkVMX1dFQ0hBVF9NSU5JR0FNRV9VTkxJQ0VOU0VEEAESOwo3Q09TTUVU",
+          "SUNfR0lGVF9DTElFTlRfQ0hBTk5FTF9ET1VZSU5fTUlOSUdBTUVfVU5MSUNF",
+          "TlNFRBACEisKJ0NPU01FVElDX0dJRlRfQ0xJRU5UX0NIQU5ORUxfR0xPQkFM",
+          "X0lPUxADEi8KK0NPU01FVElDX0dJRlRfQ0xJRU5UX0NIQU5ORUxfR0xPQkFM",
+          "X0FORFJPSUQQBBIpCiVDT1NNRVRJQ19HSUZUX0NMSUVOVF9DSEFOTkVMX1NU",
+          "RUFNX1BDEAUyxQkKG1NjZW5lQXBwZWFyYW5jZUNsaWVudFBsYXllchJKChFH",
+          "ZXRBcHBlYXJhbmNlSW5mbxIZLkdldEFwcGVhcmFuY2VJbmZvUmVxdWVzdBoa",
+          "LkdldEFwcGVhcmFuY2VJbmZvUmVzcG9uc2USRwoQU3dpdGNoQXBwZWFyYW5j",
+          "ZRIYLlN3aXRjaEFwcGVhcmFuY2VSZXF1ZXN0GhkuU3dpdGNoQXBwZWFyYW5j",
+          "ZVJlc3BvbnNlElMKFFN0YXJ0QXBwZWFyYW5jZVRyaWFsEhwuU3RhcnRBcHBl",
+          "YXJhbmNlVHJpYWxSZXF1ZXN0Gh0uU3RhcnRBcHBlYXJhbmNlVHJpYWxSZXNw",
+          "b25zZRJWChVDYW5jZWxBcHBlYXJhbmNlVHJpYWwSHS5DYW5jZWxBcHBlYXJh",
+          "bmNlVHJpYWxSZXF1ZXN0Gh4uQ2FuY2VsQXBwZWFyYW5jZVRyaWFsUmVzcG9u",
+          "c2USSQocTm90aWZ5QWN0b3JBcHBlYXJhbmNlQ2hhbmdlZBIaLkFjdG9yQXBw",
+          "ZWFyYW5jZUNoYW5nZWRTMkMaBi5FbXB0eSIFiJnIAQISPgoVTm90aWZ5QXBw",
+          "ZWFyYW5jZVN0YXRlEhYuQXBwZWFyYW5jZVN0YXRlTm90aWZ5GgYuRW1wdHki",
+          "BYiZyAECEkcKEEVxdWlwUGV0Q29zbWV0aWMSGC5FcXVpcFBldENvc21ldGlj",
+          "UmVxdWVzdBoZLkVxdWlwUGV0Q29zbWV0aWNSZXNwb25zZRI+Cg1FcXVpcFNr",
+          "aWxsVmZ4EhUuRXF1aXBTa2lsbFZmeFJlcXVlc3QaFi5FcXVpcFNraWxsVmZ4",
+          "UmVzcG9uc2USYgoZQnV5QXBwZWFyYW5jZVNlcmllc0J1bmRsZRIhLkJ1eUFw",
+          "cGVhcmFuY2VTZXJpZXNCdW5kbGVSZXF1ZXN0GiIuQnV5QXBwZWFyYW5jZVNl",
+          "cmllc0J1bmRsZVJlc3BvbnNlElYKFUVxdWlwU2hvd2Nhc2VDb3NtZXRpYxId",
+          "LkVxdWlwU2hvd2Nhc2VDb3NtZXRpY1JlcXVlc3QaHi5FcXVpcFNob3djYXNl",
+          "Q29zbWV0aWNSZXNwb25zZRJQChNDYXN0Q2l0eUNlbGVicmF0aW9uEhsuQ2Fz",
+          "dENpdHlDZWxlYnJhdGlvblJlcXVlc3QaHC5DYXN0Q2l0eUNlbGVicmF0aW9u",
+          "UmVzcG9uc2USXwoYQ2xhaW1DaXR5Q2VsZWJyYXRpb25HaWZ0EiAuQ2xhaW1D",
+          "aXR5Q2VsZWJyYXRpb25HaWZ0UmVxdWVzdBohLkNsYWltQ2l0eUNlbGVicmF0",
+          "aW9uR2lmdFJlc3BvbnNlEj4KFU5vdGlmeUNpdHlDZWxlYnJhdGlvbhIWLkNp",
+          "dHlDZWxlYnJhdGlvbk5vdGlmeRoGLkVtcHR5IgWImcgBAhJHChBTZW5kQ29z",
+          "bWV0aWNHaWZ0EhguU2VuZENvc21ldGljR2lmdFJlcXVlc3QaGS5TZW5kQ29z",
+          "bWV0aWNHaWZ0UmVzcG9uc2USTAocTm90aWZ5Q29zbWV0aWNHaWZ0U2VuZFJl",
+          "c3VsdBIdLkNvc21ldGljR2lmdFNlbmRSZXN1bHROb3RpZnkaBi5FbXB0eSIF",
+          "iJnIAQIaCoCowwEBiKjDAQFCDloFc2NlbmWAAQGY1GEDYgZwcm90bzM="));
     descriptor = pbr::FileDescriptor.FromGeneratedCode(descriptorData,
         new pbr::FileDescriptor[] { global::ProtoOptionReflection.Descriptor, global::TipReflection.Descriptor, global::EmptyReflection.Descriptor, },
-        new pbr::GeneratedClrTypeInfo(new[] {typeof(global::CosmeticGiftTargetKind), }, null, new pbr::GeneratedClrTypeInfo[] {
+        new pbr::GeneratedClrTypeInfo(new[] {typeof(global::CosmeticGiftTargetKind), typeof(global::CosmeticGiftClientChannel), }, null, new pbr::GeneratedClrTypeInfo[] {
           new pbr::GeneratedClrTypeInfo(typeof(global::CharacterAppearanceEntry), global::CharacterAppearanceEntry.Parser, new[]{ "ConfigId", "AppearanceId", "SortOrder", "TrialUsed", "Owned", "CardUnlockable", "SeriesId" }, null, null, null, null),
           new pbr::GeneratedClrTypeInfo(typeof(global::CharacterAppearanceSeriesProgress), global::CharacterAppearanceSeriesProgress.Parser, new[]{ "SeriesId", "SeriesKey", "SortOrder", "OwnedCount", "TotalCount", "Completed", "MemberAppearanceIds", "MissingUnlockableCount", "BundleOriginalDiamond", "BundleDiscountDiamond", "BundleDiscountBps", "MissingAppearanceIds" }, null, null, null, null),
-          new pbr::GeneratedClrTypeInfo(typeof(global::PlayerAppearanceInfo), global::PlayerAppearanceInfo.Parser, new[]{ "PermanentAppearanceId", "ActiveAppearanceId", "TrialAppearanceId", "TrialExpiresAt", "ServerNow", "CardItemId", "CardItemCount", "OwnedCardCount", "TrialDurationSeconds", "MallSkuId", "MallPriceFen", "TrialUsedBits", "Appearances", "OwnedBits", "SeriesProgress", "PetCosmeticOwnedBits", "PetCosmetics", "EquippedPetCosmetics", "SkillVfxOwnedBits", "SkillVfxCosmetics", "EquippedSkillVfx", "LightCardTrialQuota", "LightCardTrialUsed", "DiamondBalance", "BindDiamondBalance", "ShowcaseCosmeticOwnedBits", "ShowcaseCosmetics", "EquippedShowcaseCosmetics", "CelebrationBindGoldClaimed", "CelebrationBindGoldWeeklyCap", "CosmeticGiftSentThisWeek", "CosmeticGiftWeeklyLimit", "CelebrationFortunePoints", "CelebrationCheerReceived", "ActiveCityCelebrations" }, null, null, null, new pbr::GeneratedClrTypeInfo[] { null, null, }),
-          new pbr::GeneratedClrTypeInfo(typeof(global::ShowcaseCosmeticEntry), global::ShowcaseCosmeticEntry.Parser, new[]{ "ConfigId", "CosmeticKey", "SlotKind", "AssetKey", "SecondaryAssetKey", "SortOrder", "Owned", "CardItemId", "CardItemCount", "OwnedCardCount", "SpiritShopGoodsId" }, null, null, null, null),
-          new pbr::GeneratedClrTypeInfo(typeof(global::PetCosmeticEntry), global::PetCosmeticEntry.Parser, new[]{ "ConfigId", "CosmeticKey", "TargetPetTableId", "VisualPetTableId", "VisualArtKey", "SortOrder", "Owned", "MallSkuId", "CardItemId", "CardItemCount", "OwnedCardCount", "SpiritShopGoodsId" }, null, null, null, null),
+          new pbr::GeneratedClrTypeInfo(typeof(global::PlayerAppearanceInfo), global::PlayerAppearanceInfo.Parser, new[]{ "PermanentAppearanceId", "ActiveAppearanceId", "TrialAppearanceId", "TrialExpiresAt", "ServerNow", "CardItemId", "CardItemCount", "OwnedCardCount", "TrialDurationSeconds", "MallSkuId", "MallPriceFen", "TrialUsedBits", "Appearances", "OwnedBits", "SeriesProgress", "PetCosmeticOwnedBits", "PetCosmetics", "EquippedPetCosmetics", "SkillVfxOwnedBits", "SkillVfxCosmetics", "EquippedSkillVfx", "LightCardTrialQuota", "LightCardTrialUsed", "DiamondBalance", "BindDiamondBalance", "ShowcaseCosmeticOwnedBits", "ShowcaseCosmetics", "EquippedShowcaseCosmetics", "CelebrationBindGoldClaimed", "CelebrationBindGoldWeeklyCap", "CosmeticGiftSentThisWeek", "CosmeticGiftWeeklyLimit", "CelebrationFortunePoints", "CelebrationCheerReceived", "ActiveCityCelebrations", "CosmeticGiftSendEnabled", "CharacterGiftPriceDiamond" }, null, null, null, new pbr::GeneratedClrTypeInfo[] { null, null, }),
+          new pbr::GeneratedClrTypeInfo(typeof(global::ShowcaseCosmeticEntry), global::ShowcaseCosmeticEntry.Parser, new[]{ "ConfigId", "CosmeticKey", "SlotKind", "AssetKey", "SecondaryAssetKey", "SortOrder", "Owned", "CardItemId", "CardItemCount", "OwnedCardCount", "SpiritShopGoodsId", "GiftPriceDiamond" }, null, null, null, null),
+          new pbr::GeneratedClrTypeInfo(typeof(global::PetCosmeticEntry), global::PetCosmeticEntry.Parser, new[]{ "ConfigId", "CosmeticKey", "TargetPetTableId", "VisualPetTableId", "VisualArtKey", "SortOrder", "Owned", "MallSkuId", "CardItemId", "CardItemCount", "OwnedCardCount", "SpiritShopGoodsId", "GiftPriceDiamond" }, null, null, null, null),
           new pbr::GeneratedClrTypeInfo(typeof(global::PetEquippedCosmetic), global::PetEquippedCosmetic.Parser, new[]{ "PetId", "CosmeticId" }, null, null, null, null),
-          new pbr::GeneratedClrTypeInfo(typeof(global::SkillVfxCosmeticEntry), global::SkillVfxCosmeticEntry.Parser, new[]{ "ConfigId", "VfxKey", "SkillTableId", "FxId", "ProjectileFxId", "TelegraphFxId", "TintHex", "SortOrder", "Owned", "MallSkuId", "CardItemId", "CardItemCount", "OwnedCardCount", "SpiritShopGoodsId" }, null, null, null, null),
+          new pbr::GeneratedClrTypeInfo(typeof(global::SkillVfxCosmeticEntry), global::SkillVfxCosmeticEntry.Parser, new[]{ "ConfigId", "VfxKey", "SkillTableId", "FxId", "ProjectileFxId", "TelegraphFxId", "TintHex", "SortOrder", "Owned", "MallSkuId", "CardItemId", "CardItemCount", "OwnedCardCount", "SpiritShopGoodsId", "GiftPriceDiamond" }, null, null, null, null),
           new pbr::GeneratedClrTypeInfo(typeof(global::EquipPetCosmeticRequest), global::EquipPetCosmeticRequest.Parser, new[]{ "ClientRequestId", "PetId", "CosmeticId", "ExpectFreeEquip" }, null, null, null, null),
           new pbr::GeneratedClrTypeInfo(typeof(global::EquipPetCosmeticResponse), global::EquipPetCosmeticResponse.Parser, new[]{ "ErrorMessage", "Info", "PetId", "EquippedCosmeticId", "Replayed" }, null, null, null, null),
           new pbr::GeneratedClrTypeInfo(typeof(global::EquipSkillVfxRequest), global::EquipSkillVfxRequest.Parser, new[]{ "ClientRequestId", "SkillTableId", "CosmeticId", "ExpectFreeEquip" }, null, null, null, null),
@@ -243,8 +262,9 @@ public static partial class PlayerAppearanceReflection {
           new pbr::GeneratedClrTypeInfo(typeof(global::ClaimCityCelebrationGiftRequest), global::ClaimCityCelebrationGiftRequest.Parser, new[]{ "ClientRequestId", "CelebrationId" }, null, null, null, null),
           new pbr::GeneratedClrTypeInfo(typeof(global::ClaimCityCelebrationGiftResponse), global::ClaimCityCelebrationGiftResponse.Parser, new[]{ "ErrorMessage", "CelebrationId", "GrantedBindGold", "WeeklyClaimedTotal", "WeeklyCap", "Replayed", "VisualBuffId", "VisualBuffExpiresAtSec", "CheerCount" }, null, null, null, null),
           new pbr::GeneratedClrTypeInfo(typeof(global::CityCelebrationNotify), global::CityCelebrationNotify.Parser, new[]{ "Celebration", "ActiveCountInScene", "LatestCheererName" }, null, null, null, null),
-          new pbr::GeneratedClrTypeInfo(typeof(global::SendCosmeticGiftRequest), global::SendCosmeticGiftRequest.Parser, new[]{ "ClientRequestId", "TargetPlayerId", "TargetKind", "TargetIdU32", "TargetIdStr", "ExpectedPriceDiamond" }, null, null, null, null),
-          new pbr::GeneratedClrTypeInfo(typeof(global::SendCosmeticGiftResponse), global::SendCosmeticGiftResponse.Parser, new[]{ "ErrorMessage", "GiftOrderId", "SpentDiamond", "DiamondBalance", "SentThisWeek", "WeeklyLimit", "Replayed" }, null, null, null, null)
+          new pbr::GeneratedClrTypeInfo(typeof(global::SendCosmeticGiftRequest), global::SendCosmeticGiftRequest.Parser, new[]{ "ClientRequestId", "TargetPlayerId", "TargetKind", "TargetIdU32", "TargetIdStr", "ExpectedPriceDiamond", "ClientChannel" }, null, null, null, null),
+          new pbr::GeneratedClrTypeInfo(typeof(global::SendCosmeticGiftResponse), global::SendCosmeticGiftResponse.Parser, new[]{ "ErrorMessage", "GiftOrderId", "SpentDiamond", "DiamondBalance", "SentThisWeek", "WeeklyLimit", "Replayed", "Pending" }, null, null, null, null),
+          new pbr::GeneratedClrTypeInfo(typeof(global::CosmeticGiftSendResultNotify), global::CosmeticGiftSendResultNotify.Parser, new[]{ "ClientRequestId", "ErrorMessage", "GiftOrderId", "SpentDiamond", "DiamondBalance", "SentThisWeek", "WeeklyLimit" }, null, null, null, null)
         }));
   }
   #endregion
@@ -276,6 +296,20 @@ public enum CosmeticGiftTargetKind {
   /// target_id_u32 = CosmeticShowcase.id
   /// </summary>
   [pbr::OriginalName("COSMETIC_GIFT_TARGET_SHOWCASE")] CosmeticGiftTargetShowcase = 5,
+}
+
+/// <summary>
+/// 发起赠礼的客户端是哪个发行包（取值与客户端 ClientDistributionPolicy 的发行形态一一对应，公平商业化 V2 的 M-8 矩阵）。
+/// 国内无版号小游戏不开放赠礼（AGENTS §9）：客户端在这两种包里不显示任何赠礼入口，服务端再按本字段拒收；
+/// 不认识的取值按不开放处理。只有官方商店（iOS / Android）与 Steam PC 包开放。
+/// </summary>
+public enum CosmeticGiftClientChannel {
+  [pbr::OriginalName("COSMETIC_GIFT_CLIENT_CHANNEL_UNSPECIFIED")] Unspecified = 0,
+  [pbr::OriginalName("COSMETIC_GIFT_CLIENT_CHANNEL_WECHAT_MINIGAME_UNLICENSED")] WechatMinigameUnlicensed = 1,
+  [pbr::OriginalName("COSMETIC_GIFT_CLIENT_CHANNEL_DOUYIN_MINIGAME_UNLICENSED")] DouyinMinigameUnlicensed = 2,
+  [pbr::OriginalName("COSMETIC_GIFT_CLIENT_CHANNEL_GLOBAL_IOS")] GlobalIos = 3,
+  [pbr::OriginalName("COSMETIC_GIFT_CLIENT_CHANNEL_GLOBAL_ANDROID")] GlobalAndroid = 4,
+  [pbr::OriginalName("COSMETIC_GIFT_CLIENT_CHANNEL_STEAM_PC")] SteamPc = 5,
 }
 
 #endregion
@@ -1414,6 +1448,8 @@ public sealed partial class PlayerAppearanceInfo : pb::IMessage<PlayerAppearance
     celebrationFortunePoints_ = other.celebrationFortunePoints_;
     celebrationCheerReceived_ = other.celebrationCheerReceived_;
     activeCityCelebrations_ = other.activeCityCelebrations_.Clone();
+    cosmeticGiftSendEnabled_ = other.cosmeticGiftSendEnabled_;
+    characterGiftPriceDiamond_ = other.characterGiftPriceDiamond_;
     _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
   }
 
@@ -1939,6 +1975,36 @@ public sealed partial class PlayerAppearanceInfo : pb::IMessage<PlayerAppearance
     get { return activeCityCelebrations_; }
   }
 
+  /// <summary>Field number for the "cosmetic_gift_send_enabled" field.</summary>
+  public const int CosmeticGiftSendEnabledFieldNumber = 36;
+  private bool cosmeticGiftSendEnabled_;
+  /// <summary>
+  /// 本区是否开放好友赠礼（区服发行开关）；false 时客户端不显示任何赠礼入口，硬发也会被拒
+  /// </summary>
+  [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+  [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+  public bool CosmeticGiftSendEnabled {
+    get { return cosmeticGiftSendEnabled_; }
+    set {
+      cosmeticGiftSendEnabled_ = value;
+    }
+  }
+
+  /// <summary>Field number for the "character_gift_price_diamond" field.</summary>
+  public const int CharacterGiftPriceDiamondFieldNumber = 37;
+  private ulong characterGiftPriceDiamond_;
+  /// <summary>
+  /// 把一个 card_unlockable 的形象送给好友的价（真实灵石）；0 = 现在不能送。算法同各目录项的 gift_price_diamond
+  /// </summary>
+  [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+  [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+  public ulong CharacterGiftPriceDiamond {
+    get { return characterGiftPriceDiamond_; }
+    set {
+      characterGiftPriceDiamond_ = value;
+    }
+  }
+
   [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
   [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
   public override bool Equals(object other) {
@@ -1989,6 +2055,8 @@ public sealed partial class PlayerAppearanceInfo : pb::IMessage<PlayerAppearance
     if (CelebrationFortunePoints != other.CelebrationFortunePoints) return false;
     if (CelebrationCheerReceived != other.CelebrationCheerReceived) return false;
     if(!activeCityCelebrations_.Equals(other.activeCityCelebrations_)) return false;
+    if (CosmeticGiftSendEnabled != other.CosmeticGiftSendEnabled) return false;
+    if (CharacterGiftPriceDiamond != other.CharacterGiftPriceDiamond) return false;
     return Equals(_unknownFields, other._unknownFields);
   }
 
@@ -2031,6 +2099,8 @@ public sealed partial class PlayerAppearanceInfo : pb::IMessage<PlayerAppearance
     if (CelebrationFortunePoints != 0UL) hash ^= CelebrationFortunePoints.GetHashCode();
     if (CelebrationCheerReceived != 0) hash ^= CelebrationCheerReceived.GetHashCode();
     hash ^= activeCityCelebrations_.GetHashCode();
+    if (CosmeticGiftSendEnabled != false) hash ^= CosmeticGiftSendEnabled.GetHashCode();
+    if (CharacterGiftPriceDiamond != 0UL) hash ^= CharacterGiftPriceDiamond.GetHashCode();
     if (_unknownFields != null) {
       hash ^= _unknownFields.GetHashCode();
     }
@@ -2162,6 +2232,14 @@ public sealed partial class PlayerAppearanceInfo : pb::IMessage<PlayerAppearance
       output.WriteUInt32(CelebrationCheerReceived);
     }
     activeCityCelebrations_.WriteTo(output, _repeated_activeCityCelebrations_codec);
+    if (CosmeticGiftSendEnabled != false) {
+      output.WriteRawTag(160, 2);
+      output.WriteBool(CosmeticGiftSendEnabled);
+    }
+    if (CharacterGiftPriceDiamond != 0UL) {
+      output.WriteRawTag(168, 2);
+      output.WriteUInt64(CharacterGiftPriceDiamond);
+    }
     if (_unknownFields != null) {
       _unknownFields.WriteTo(output);
     }
@@ -2285,6 +2363,14 @@ public sealed partial class PlayerAppearanceInfo : pb::IMessage<PlayerAppearance
       output.WriteUInt32(CelebrationCheerReceived);
     }
     activeCityCelebrations_.WriteTo(ref output, _repeated_activeCityCelebrations_codec);
+    if (CosmeticGiftSendEnabled != false) {
+      output.WriteRawTag(160, 2);
+      output.WriteBool(CosmeticGiftSendEnabled);
+    }
+    if (CharacterGiftPriceDiamond != 0UL) {
+      output.WriteRawTag(168, 2);
+      output.WriteUInt64(CharacterGiftPriceDiamond);
+    }
     if (_unknownFields != null) {
       _unknownFields.WriteTo(ref output);
     }
@@ -2382,6 +2468,12 @@ public sealed partial class PlayerAppearanceInfo : pb::IMessage<PlayerAppearance
       size += 2 + pb::CodedOutputStream.ComputeUInt32Size(CelebrationCheerReceived);
     }
     size += activeCityCelebrations_.CalculateSize(_repeated_activeCityCelebrations_codec);
+    if (CosmeticGiftSendEnabled != false) {
+      size += 2 + 1;
+    }
+    if (CharacterGiftPriceDiamond != 0UL) {
+      size += 2 + pb::CodedOutputStream.ComputeUInt64Size(CharacterGiftPriceDiamond);
+    }
     if (_unknownFields != null) {
       size += _unknownFields.CalculateSize();
     }
@@ -2481,6 +2573,12 @@ public sealed partial class PlayerAppearanceInfo : pb::IMessage<PlayerAppearance
       CelebrationCheerReceived = other.CelebrationCheerReceived;
     }
     activeCityCelebrations_.Add(other.activeCityCelebrations_);
+    if (other.CosmeticGiftSendEnabled != false) {
+      CosmeticGiftSendEnabled = other.CosmeticGiftSendEnabled;
+    }
+    if (other.CharacterGiftPriceDiamond != 0UL) {
+      CharacterGiftPriceDiamond = other.CharacterGiftPriceDiamond;
+    }
     _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
   }
 
@@ -2638,6 +2736,14 @@ public sealed partial class PlayerAppearanceInfo : pb::IMessage<PlayerAppearance
         }
         case 282: {
           activeCityCelebrations_.AddEntriesFrom(input, _repeated_activeCityCelebrations_codec);
+          break;
+        }
+        case 288: {
+          CosmeticGiftSendEnabled = input.ReadBool();
+          break;
+        }
+        case 296: {
+          CharacterGiftPriceDiamond = input.ReadUInt64();
           break;
         }
       }
@@ -2799,6 +2905,14 @@ public sealed partial class PlayerAppearanceInfo : pb::IMessage<PlayerAppearance
           activeCityCelebrations_.AddEntriesFrom(ref input, _repeated_activeCityCelebrations_codec);
           break;
         }
+        case 288: {
+          CosmeticGiftSendEnabled = input.ReadBool();
+          break;
+        }
+        case 296: {
+          CharacterGiftPriceDiamond = input.ReadUInt64();
+          break;
+        }
       }
     }
   }
@@ -2855,6 +2969,7 @@ public sealed partial class ShowcaseCosmeticEntry : pb::IMessage<ShowcaseCosmeti
     cardItemCount_ = other.cardItemCount_;
     ownedCardCount_ = other.ownedCardCount_;
     spiritShopGoodsId_ = other.spiritShopGoodsId_;
+    giftPriceDiamond_ = other.giftPriceDiamond_;
     _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
   }
 
@@ -3008,6 +3123,21 @@ public sealed partial class ShowcaseCosmeticEntry : pb::IMessage<ShowcaseCosmeti
     }
   }
 
+  /// <summary>Field number for the "gift_price_diamond" field.</summary>
+  public const int GiftPriceDiamondFieldNumber = 15;
+  private ulong giftPriceDiamond_;
+  /// <summary>
+  /// 送给好友的价（真实灵石）；0 = 现在不能送。服务端按百宝阁单卖解锁券的现价算，客户端照着显示、下单原样回传
+  /// </summary>
+  [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+  [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+  public ulong GiftPriceDiamond {
+    get { return giftPriceDiamond_; }
+    set {
+      giftPriceDiamond_ = value;
+    }
+  }
+
   [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
   [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
   public override bool Equals(object other) {
@@ -3034,6 +3164,7 @@ public sealed partial class ShowcaseCosmeticEntry : pb::IMessage<ShowcaseCosmeti
     if (CardItemCount != other.CardItemCount) return false;
     if (OwnedCardCount != other.OwnedCardCount) return false;
     if (SpiritShopGoodsId != other.SpiritShopGoodsId) return false;
+    if (GiftPriceDiamond != other.GiftPriceDiamond) return false;
     return Equals(_unknownFields, other._unknownFields);
   }
 
@@ -3052,6 +3183,7 @@ public sealed partial class ShowcaseCosmeticEntry : pb::IMessage<ShowcaseCosmeti
     if (CardItemCount != 0) hash ^= CardItemCount.GetHashCode();
     if (OwnedCardCount != 0) hash ^= OwnedCardCount.GetHashCode();
     if (SpiritShopGoodsId != 0) hash ^= SpiritShopGoodsId.GetHashCode();
+    if (GiftPriceDiamond != 0UL) hash ^= GiftPriceDiamond.GetHashCode();
     if (_unknownFields != null) {
       hash ^= _unknownFields.GetHashCode();
     }
@@ -3114,6 +3246,10 @@ public sealed partial class ShowcaseCosmeticEntry : pb::IMessage<ShowcaseCosmeti
       output.WriteRawTag(96);
       output.WriteUInt32(SpiritShopGoodsId);
     }
+    if (GiftPriceDiamond != 0UL) {
+      output.WriteRawTag(120);
+      output.WriteUInt64(GiftPriceDiamond);
+    }
     if (_unknownFields != null) {
       _unknownFields.WriteTo(output);
     }
@@ -3168,6 +3304,10 @@ public sealed partial class ShowcaseCosmeticEntry : pb::IMessage<ShowcaseCosmeti
       output.WriteRawTag(96);
       output.WriteUInt32(SpiritShopGoodsId);
     }
+    if (GiftPriceDiamond != 0UL) {
+      output.WriteRawTag(120);
+      output.WriteUInt64(GiftPriceDiamond);
+    }
     if (_unknownFields != null) {
       _unknownFields.WriteTo(ref output);
     }
@@ -3210,6 +3350,9 @@ public sealed partial class ShowcaseCosmeticEntry : pb::IMessage<ShowcaseCosmeti
     }
     if (SpiritShopGoodsId != 0) {
       size += 1 + pb::CodedOutputStream.ComputeUInt32Size(SpiritShopGoodsId);
+    }
+    if (GiftPriceDiamond != 0UL) {
+      size += 1 + pb::CodedOutputStream.ComputeUInt64Size(GiftPriceDiamond);
     }
     if (_unknownFields != null) {
       size += _unknownFields.CalculateSize();
@@ -3255,6 +3398,9 @@ public sealed partial class ShowcaseCosmeticEntry : pb::IMessage<ShowcaseCosmeti
     }
     if (other.SpiritShopGoodsId != 0) {
       SpiritShopGoodsId = other.SpiritShopGoodsId;
+    }
+    if (other.GiftPriceDiamond != 0UL) {
+      GiftPriceDiamond = other.GiftPriceDiamond;
     }
     _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
   }
@@ -3317,6 +3463,10 @@ public sealed partial class ShowcaseCosmeticEntry : pb::IMessage<ShowcaseCosmeti
         }
         case 96: {
           SpiritShopGoodsId = input.ReadUInt32();
+          break;
+        }
+        case 120: {
+          GiftPriceDiamond = input.ReadUInt64();
           break;
         }
       }
@@ -3382,6 +3532,10 @@ public sealed partial class ShowcaseCosmeticEntry : pb::IMessage<ShowcaseCosmeti
           SpiritShopGoodsId = input.ReadUInt32();
           break;
         }
+        case 120: {
+          GiftPriceDiamond = input.ReadUInt64();
+          break;
+        }
       }
     }
   }
@@ -3439,6 +3593,7 @@ public sealed partial class PetCosmeticEntry : pb::IMessage<PetCosmeticEntry>
     cardItemCount_ = other.cardItemCount_;
     ownedCardCount_ = other.ownedCardCount_;
     spiritShopGoodsId_ = other.spiritShopGoodsId_;
+    giftPriceDiamond_ = other.giftPriceDiamond_;
     _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
   }
 
@@ -3628,6 +3783,21 @@ public sealed partial class PetCosmeticEntry : pb::IMessage<PetCosmeticEntry>
     }
   }
 
+  /// <summary>Field number for the "gift_price_diamond" field.</summary>
+  public const int GiftPriceDiamondFieldNumber = 16;
+  private ulong giftPriceDiamond_;
+  /// <summary>
+  /// 送给好友的价(真实灵石);0 = 现在不能送(同 ShowcaseCosmeticEntry.gift_price_diamond)
+  /// </summary>
+  [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+  [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+  public ulong GiftPriceDiamond {
+    get { return giftPriceDiamond_; }
+    set {
+      giftPriceDiamond_ = value;
+    }
+  }
+
   [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
   [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
   public override bool Equals(object other) {
@@ -3655,6 +3825,7 @@ public sealed partial class PetCosmeticEntry : pb::IMessage<PetCosmeticEntry>
     if (CardItemCount != other.CardItemCount) return false;
     if (OwnedCardCount != other.OwnedCardCount) return false;
     if (SpiritShopGoodsId != other.SpiritShopGoodsId) return false;
+    if (GiftPriceDiamond != other.GiftPriceDiamond) return false;
     return Equals(_unknownFields, other._unknownFields);
   }
 
@@ -3674,6 +3845,7 @@ public sealed partial class PetCosmeticEntry : pb::IMessage<PetCosmeticEntry>
     if (CardItemCount != 0) hash ^= CardItemCount.GetHashCode();
     if (OwnedCardCount != 0) hash ^= OwnedCardCount.GetHashCode();
     if (SpiritShopGoodsId != 0) hash ^= SpiritShopGoodsId.GetHashCode();
+    if (GiftPriceDiamond != 0UL) hash ^= GiftPriceDiamond.GetHashCode();
     if (_unknownFields != null) {
       hash ^= _unknownFields.GetHashCode();
     }
@@ -3740,6 +3912,10 @@ public sealed partial class PetCosmeticEntry : pb::IMessage<PetCosmeticEntry>
       output.WriteRawTag(120);
       output.WriteUInt32(SpiritShopGoodsId);
     }
+    if (GiftPriceDiamond != 0UL) {
+      output.WriteRawTag(128, 1);
+      output.WriteUInt64(GiftPriceDiamond);
+    }
     if (_unknownFields != null) {
       _unknownFields.WriteTo(output);
     }
@@ -3798,6 +3974,10 @@ public sealed partial class PetCosmeticEntry : pb::IMessage<PetCosmeticEntry>
       output.WriteRawTag(120);
       output.WriteUInt32(SpiritShopGoodsId);
     }
+    if (GiftPriceDiamond != 0UL) {
+      output.WriteRawTag(128, 1);
+      output.WriteUInt64(GiftPriceDiamond);
+    }
     if (_unknownFields != null) {
       _unknownFields.WriteTo(ref output);
     }
@@ -3843,6 +4023,9 @@ public sealed partial class PetCosmeticEntry : pb::IMessage<PetCosmeticEntry>
     }
     if (SpiritShopGoodsId != 0) {
       size += 1 + pb::CodedOutputStream.ComputeUInt32Size(SpiritShopGoodsId);
+    }
+    if (GiftPriceDiamond != 0UL) {
+      size += 2 + pb::CodedOutputStream.ComputeUInt64Size(GiftPriceDiamond);
     }
     if (_unknownFields != null) {
       size += _unknownFields.CalculateSize();
@@ -3891,6 +4074,9 @@ public sealed partial class PetCosmeticEntry : pb::IMessage<PetCosmeticEntry>
     }
     if (other.SpiritShopGoodsId != 0) {
       SpiritShopGoodsId = other.SpiritShopGoodsId;
+    }
+    if (other.GiftPriceDiamond != 0UL) {
+      GiftPriceDiamond = other.GiftPriceDiamond;
     }
     _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
   }
@@ -3959,6 +4145,10 @@ public sealed partial class PetCosmeticEntry : pb::IMessage<PetCosmeticEntry>
           SpiritShopGoodsId = input.ReadUInt32();
           break;
         }
+        case 128: {
+          GiftPriceDiamond = input.ReadUInt64();
+          break;
+        }
       }
     }
   #endif
@@ -4024,6 +4214,10 @@ public sealed partial class PetCosmeticEntry : pb::IMessage<PetCosmeticEntry>
         }
         case 120: {
           SpiritShopGoodsId = input.ReadUInt32();
+          break;
+        }
+        case 128: {
+          GiftPriceDiamond = input.ReadUInt64();
           break;
         }
       }
@@ -4329,6 +4523,7 @@ public sealed partial class SkillVfxCosmeticEntry : pb::IMessage<SkillVfxCosmeti
     cardItemCount_ = other.cardItemCount_;
     ownedCardCount_ = other.ownedCardCount_;
     spiritShopGoodsId_ = other.spiritShopGoodsId_;
+    giftPriceDiamond_ = other.giftPriceDiamond_;
     _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
   }
 
@@ -4548,6 +4743,21 @@ public sealed partial class SkillVfxCosmeticEntry : pb::IMessage<SkillVfxCosmeti
     }
   }
 
+  /// <summary>Field number for the "gift_price_diamond" field.</summary>
+  public const int GiftPriceDiamondFieldNumber = 18;
+  private ulong giftPriceDiamond_;
+  /// <summary>
+  /// 送给好友的价(真实灵石);0 = 现在不能送(同 ShowcaseCosmeticEntry.gift_price_diamond)
+  /// </summary>
+  [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+  [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+  public ulong GiftPriceDiamond {
+    get { return giftPriceDiamond_; }
+    set {
+      giftPriceDiamond_ = value;
+    }
+  }
+
   [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
   [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
   public override bool Equals(object other) {
@@ -4577,6 +4787,7 @@ public sealed partial class SkillVfxCosmeticEntry : pb::IMessage<SkillVfxCosmeti
     if (CardItemCount != other.CardItemCount) return false;
     if (OwnedCardCount != other.OwnedCardCount) return false;
     if (SpiritShopGoodsId != other.SpiritShopGoodsId) return false;
+    if (GiftPriceDiamond != other.GiftPriceDiamond) return false;
     return Equals(_unknownFields, other._unknownFields);
   }
 
@@ -4598,6 +4809,7 @@ public sealed partial class SkillVfxCosmeticEntry : pb::IMessage<SkillVfxCosmeti
     if (CardItemCount != 0) hash ^= CardItemCount.GetHashCode();
     if (OwnedCardCount != 0) hash ^= OwnedCardCount.GetHashCode();
     if (SpiritShopGoodsId != 0) hash ^= SpiritShopGoodsId.GetHashCode();
+    if (GiftPriceDiamond != 0UL) hash ^= GiftPriceDiamond.GetHashCode();
     if (_unknownFields != null) {
       hash ^= _unknownFields.GetHashCode();
     }
@@ -4672,6 +4884,10 @@ public sealed partial class SkillVfxCosmeticEntry : pb::IMessage<SkillVfxCosmeti
       output.WriteRawTag(136, 1);
       output.WriteUInt32(SpiritShopGoodsId);
     }
+    if (GiftPriceDiamond != 0UL) {
+      output.WriteRawTag(144, 1);
+      output.WriteUInt64(GiftPriceDiamond);
+    }
     if (_unknownFields != null) {
       _unknownFields.WriteTo(output);
     }
@@ -4738,6 +4954,10 @@ public sealed partial class SkillVfxCosmeticEntry : pb::IMessage<SkillVfxCosmeti
       output.WriteRawTag(136, 1);
       output.WriteUInt32(SpiritShopGoodsId);
     }
+    if (GiftPriceDiamond != 0UL) {
+      output.WriteRawTag(144, 1);
+      output.WriteUInt64(GiftPriceDiamond);
+    }
     if (_unknownFields != null) {
       _unknownFields.WriteTo(ref output);
     }
@@ -4789,6 +5009,9 @@ public sealed partial class SkillVfxCosmeticEntry : pb::IMessage<SkillVfxCosmeti
     }
     if (SpiritShopGoodsId != 0) {
       size += 2 + pb::CodedOutputStream.ComputeUInt32Size(SpiritShopGoodsId);
+    }
+    if (GiftPriceDiamond != 0UL) {
+      size += 2 + pb::CodedOutputStream.ComputeUInt64Size(GiftPriceDiamond);
     }
     if (_unknownFields != null) {
       size += _unknownFields.CalculateSize();
@@ -4843,6 +5066,9 @@ public sealed partial class SkillVfxCosmeticEntry : pb::IMessage<SkillVfxCosmeti
     }
     if (other.SpiritShopGoodsId != 0) {
       SpiritShopGoodsId = other.SpiritShopGoodsId;
+    }
+    if (other.GiftPriceDiamond != 0UL) {
+      GiftPriceDiamond = other.GiftPriceDiamond;
     }
     _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
   }
@@ -4919,6 +5145,10 @@ public sealed partial class SkillVfxCosmeticEntry : pb::IMessage<SkillVfxCosmeti
           SpiritShopGoodsId = input.ReadUInt32();
           break;
         }
+        case 144: {
+          GiftPriceDiamond = input.ReadUInt64();
+          break;
+        }
       }
     }
   #endif
@@ -4992,6 +5222,10 @@ public sealed partial class SkillVfxCosmeticEntry : pb::IMessage<SkillVfxCosmeti
         }
         case 136: {
           SpiritShopGoodsId = input.ReadUInt32();
+          break;
+        }
+        case 144: {
+          GiftPriceDiamond = input.ReadUInt64();
           break;
         }
       }
@@ -12694,6 +12928,7 @@ public sealed partial class SendCosmeticGiftRequest : pb::IMessage<SendCosmeticG
     targetIdU32_ = other.targetIdU32_;
     targetIdStr_ = other.targetIdStr_;
     expectedPriceDiamond_ = other.expectedPriceDiamond_;
+    clientChannel_ = other.clientChannel_;
     _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
   }
 
@@ -12784,6 +13019,21 @@ public sealed partial class SendCosmeticGiftRequest : pb::IMessage<SendCosmeticG
     }
   }
 
+  /// <summary>Field number for the "client_channel" field.</summary>
+  public const int ClientChannelFieldNumber = 7;
+  private global::CosmeticGiftClientChannel clientChannel_ = global::CosmeticGiftClientChannel.Unspecified;
+  /// <summary>
+  /// 不开放赠礼的发行包一律拒收
+  /// </summary>
+  [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+  [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+  public global::CosmeticGiftClientChannel ClientChannel {
+    get { return clientChannel_; }
+    set {
+      clientChannel_ = value;
+    }
+  }
+
   [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
   [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
   public override bool Equals(object other) {
@@ -12805,6 +13055,7 @@ public sealed partial class SendCosmeticGiftRequest : pb::IMessage<SendCosmeticG
     if (TargetIdU32 != other.TargetIdU32) return false;
     if (TargetIdStr != other.TargetIdStr) return false;
     if (ExpectedPriceDiamond != other.ExpectedPriceDiamond) return false;
+    if (ClientChannel != other.ClientChannel) return false;
     return Equals(_unknownFields, other._unknownFields);
   }
 
@@ -12818,6 +13069,7 @@ public sealed partial class SendCosmeticGiftRequest : pb::IMessage<SendCosmeticG
     if (TargetIdU32 != 0) hash ^= TargetIdU32.GetHashCode();
     if (TargetIdStr.Length != 0) hash ^= TargetIdStr.GetHashCode();
     if (ExpectedPriceDiamond != 0UL) hash ^= ExpectedPriceDiamond.GetHashCode();
+    if (ClientChannel != global::CosmeticGiftClientChannel.Unspecified) hash ^= ClientChannel.GetHashCode();
     if (_unknownFields != null) {
       hash ^= _unknownFields.GetHashCode();
     }
@@ -12860,6 +13112,10 @@ public sealed partial class SendCosmeticGiftRequest : pb::IMessage<SendCosmeticG
       output.WriteRawTag(48);
       output.WriteUInt64(ExpectedPriceDiamond);
     }
+    if (ClientChannel != global::CosmeticGiftClientChannel.Unspecified) {
+      output.WriteRawTag(56);
+      output.WriteEnum((int) ClientChannel);
+    }
     if (_unknownFields != null) {
       _unknownFields.WriteTo(output);
     }
@@ -12894,6 +13150,10 @@ public sealed partial class SendCosmeticGiftRequest : pb::IMessage<SendCosmeticG
       output.WriteRawTag(48);
       output.WriteUInt64(ExpectedPriceDiamond);
     }
+    if (ClientChannel != global::CosmeticGiftClientChannel.Unspecified) {
+      output.WriteRawTag(56);
+      output.WriteEnum((int) ClientChannel);
+    }
     if (_unknownFields != null) {
       _unknownFields.WriteTo(ref output);
     }
@@ -12921,6 +13181,9 @@ public sealed partial class SendCosmeticGiftRequest : pb::IMessage<SendCosmeticG
     }
     if (ExpectedPriceDiamond != 0UL) {
       size += 1 + pb::CodedOutputStream.ComputeUInt64Size(ExpectedPriceDiamond);
+    }
+    if (ClientChannel != global::CosmeticGiftClientChannel.Unspecified) {
+      size += 1 + pb::CodedOutputStream.ComputeEnumSize((int) ClientChannel);
     }
     if (_unknownFields != null) {
       size += _unknownFields.CalculateSize();
@@ -12951,6 +13214,9 @@ public sealed partial class SendCosmeticGiftRequest : pb::IMessage<SendCosmeticG
     }
     if (other.ExpectedPriceDiamond != 0UL) {
       ExpectedPriceDiamond = other.ExpectedPriceDiamond;
+    }
+    if (other.ClientChannel != global::CosmeticGiftClientChannel.Unspecified) {
+      ClientChannel = other.ClientChannel;
     }
     _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
   }
@@ -12993,6 +13259,10 @@ public sealed partial class SendCosmeticGiftRequest : pb::IMessage<SendCosmeticG
         }
         case 48: {
           ExpectedPriceDiamond = input.ReadUInt64();
+          break;
+        }
+        case 56: {
+          ClientChannel = (global::CosmeticGiftClientChannel) input.ReadEnum();
           break;
         }
       }
@@ -13038,6 +13308,10 @@ public sealed partial class SendCosmeticGiftRequest : pb::IMessage<SendCosmeticG
           ExpectedPriceDiamond = input.ReadUInt64();
           break;
         }
+        case 56: {
+          ClientChannel = (global::CosmeticGiftClientChannel) input.ReadEnum();
+          break;
+        }
       }
     }
   }
@@ -13045,6 +13319,12 @@ public sealed partial class SendCosmeticGiftRequest : pb::IMessage<SendCosmeticG
 
 }
 
+/// <summary>
+/// 送礼要先向好友服务核对「满 7 天好友、互不拉黑」，这一步是异步的：
+///   pending=true：本地校验都过了、好友核对已发出，这时一分没扣；结局随后经 NotifyCosmeticGiftSendResult 推送。
+///     同一 client_request_id 在核对期间重发，仍回 pending=true，不会再发起一次。
+///   pending=false 且 error_message 为空：这一单已经扣过灵石（replayed=true 是重放），下面的字段是结果。
+/// </summary>
 [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
 public sealed partial class SendCosmeticGiftResponse : pb::IMessage<SendCosmeticGiftResponse>
 #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
@@ -13087,6 +13367,7 @@ public sealed partial class SendCosmeticGiftResponse : pb::IMessage<SendCosmetic
     sentThisWeek_ = other.sentThisWeek_;
     weeklyLimit_ = other.weeklyLimit_;
     replayed_ = other.replayed_;
+    pending_ = other.pending_;
     _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
   }
 
@@ -13180,6 +13461,18 @@ public sealed partial class SendCosmeticGiftResponse : pb::IMessage<SendCosmetic
     }
   }
 
+  /// <summary>Field number for the "pending" field.</summary>
+  public const int PendingFieldNumber = 8;
+  private bool pending_;
+  [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+  [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+  public bool Pending {
+    get { return pending_; }
+    set {
+      pending_ = value;
+    }
+  }
+
   [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
   [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
   public override bool Equals(object other) {
@@ -13202,6 +13495,7 @@ public sealed partial class SendCosmeticGiftResponse : pb::IMessage<SendCosmetic
     if (SentThisWeek != other.SentThisWeek) return false;
     if (WeeklyLimit != other.WeeklyLimit) return false;
     if (Replayed != other.Replayed) return false;
+    if (Pending != other.Pending) return false;
     return Equals(_unknownFields, other._unknownFields);
   }
 
@@ -13216,6 +13510,7 @@ public sealed partial class SendCosmeticGiftResponse : pb::IMessage<SendCosmetic
     if (SentThisWeek != 0) hash ^= SentThisWeek.GetHashCode();
     if (WeeklyLimit != 0) hash ^= WeeklyLimit.GetHashCode();
     if (Replayed != false) hash ^= Replayed.GetHashCode();
+    if (Pending != false) hash ^= Pending.GetHashCode();
     if (_unknownFields != null) {
       hash ^= _unknownFields.GetHashCode();
     }
@@ -13262,6 +13557,10 @@ public sealed partial class SendCosmeticGiftResponse : pb::IMessage<SendCosmetic
       output.WriteRawTag(56);
       output.WriteBool(Replayed);
     }
+    if (Pending != false) {
+      output.WriteRawTag(64);
+      output.WriteBool(Pending);
+    }
     if (_unknownFields != null) {
       _unknownFields.WriteTo(output);
     }
@@ -13300,6 +13599,10 @@ public sealed partial class SendCosmeticGiftResponse : pb::IMessage<SendCosmetic
       output.WriteRawTag(56);
       output.WriteBool(Replayed);
     }
+    if (Pending != false) {
+      output.WriteRawTag(64);
+      output.WriteBool(Pending);
+    }
     if (_unknownFields != null) {
       _unknownFields.WriteTo(ref output);
     }
@@ -13329,6 +13632,9 @@ public sealed partial class SendCosmeticGiftResponse : pb::IMessage<SendCosmetic
       size += 1 + pb::CodedOutputStream.ComputeUInt32Size(WeeklyLimit);
     }
     if (Replayed != false) {
+      size += 1 + 1;
+    }
+    if (Pending != false) {
       size += 1 + 1;
     }
     if (_unknownFields != null) {
@@ -13366,6 +13672,9 @@ public sealed partial class SendCosmeticGiftResponse : pb::IMessage<SendCosmetic
     }
     if (other.Replayed != false) {
       Replayed = other.Replayed;
+    }
+    if (other.Pending != false) {
+      Pending = other.Pending;
     }
     _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
   }
@@ -13417,6 +13726,10 @@ public sealed partial class SendCosmeticGiftResponse : pb::IMessage<SendCosmetic
           Replayed = input.ReadBool();
           break;
         }
+        case 64: {
+          Pending = input.ReadBool();
+          break;
+        }
       }
     }
   #endif
@@ -13465,6 +13778,446 @@ public sealed partial class SendCosmeticGiftResponse : pb::IMessage<SendCosmetic
         }
         case 56: {
           Replayed = input.ReadBool();
+          break;
+        }
+        case 64: {
+          Pending = input.ReadBool();
+          break;
+        }
+      }
+    }
+  }
+  #endif
+
+}
+
+/// <summary>
+/// 一单赠礼在好友核对之后的结局（只推给送礼方本人）。error_message 为空 = 已扣灵石、礼单已落进待投递，
+/// 其余字段与 SendCosmeticGiftResponse 同义；非空 = 没扣任何东西。
+/// </summary>
+[global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
+public sealed partial class CosmeticGiftSendResultNotify : pb::IMessage<CosmeticGiftSendResultNotify>
+#if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+    , pb::IBufferMessage
+#endif
+{
+  private static readonly pb::MessageParser<CosmeticGiftSendResultNotify> _parser = new pb::MessageParser<CosmeticGiftSendResultNotify>(() => new CosmeticGiftSendResultNotify());
+  private pb::UnknownFieldSet _unknownFields;
+  [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+  [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+  public static pb::MessageParser<CosmeticGiftSendResultNotify> Parser { get { return _parser; } }
+
+  [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+  [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+  public static pbr::MessageDescriptor Descriptor {
+    get { return global::PlayerAppearanceReflection.Descriptor.MessageTypes[33]; }
+  }
+
+  [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+  [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+  pbr::MessageDescriptor pb::IMessage.Descriptor {
+    get { return Descriptor; }
+  }
+
+  [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+  [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+  public CosmeticGiftSendResultNotify() {
+    OnConstruction();
+  }
+
+  partial void OnConstruction();
+
+  [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+  [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+  public CosmeticGiftSendResultNotify(CosmeticGiftSendResultNotify other) : this() {
+    clientRequestId_ = other.clientRequestId_;
+    errorMessage_ = other.errorMessage_ != null ? other.errorMessage_.Clone() : null;
+    giftOrderId_ = other.giftOrderId_;
+    spentDiamond_ = other.spentDiamond_;
+    diamondBalance_ = other.diamondBalance_;
+    sentThisWeek_ = other.sentThisWeek_;
+    weeklyLimit_ = other.weeklyLimit_;
+    _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
+  }
+
+  [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+  [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+  public CosmeticGiftSendResultNotify Clone() {
+    return new CosmeticGiftSendResultNotify(this);
+  }
+
+  /// <summary>Field number for the "client_request_id" field.</summary>
+  public const int ClientRequestIdFieldNumber = 1;
+  private ulong clientRequestId_;
+  /// <summary>
+  /// 对应哪一次 SendCosmeticGift
+  /// </summary>
+  [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+  [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+  public ulong ClientRequestId {
+    get { return clientRequestId_; }
+    set {
+      clientRequestId_ = value;
+    }
+  }
+
+  /// <summary>Field number for the "error_message" field.</summary>
+  public const int ErrorMessageFieldNumber = 2;
+  private global::TipInfoMessage errorMessage_;
+  [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+  [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+  public global::TipInfoMessage ErrorMessage {
+    get { return errorMessage_; }
+    set {
+      errorMessage_ = value;
+    }
+  }
+
+  /// <summary>Field number for the "gift_order_id" field.</summary>
+  public const int GiftOrderIdFieldNumber = 3;
+  private ulong giftOrderId_;
+  [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+  [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+  public ulong GiftOrderId {
+    get { return giftOrderId_; }
+    set {
+      giftOrderId_ = value;
+    }
+  }
+
+  /// <summary>Field number for the "spent_diamond" field.</summary>
+  public const int SpentDiamondFieldNumber = 4;
+  private ulong spentDiamond_;
+  [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+  [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+  public ulong SpentDiamond {
+    get { return spentDiamond_; }
+    set {
+      spentDiamond_ = value;
+    }
+  }
+
+  /// <summary>Field number for the "diamond_balance" field.</summary>
+  public const int DiamondBalanceFieldNumber = 5;
+  private ulong diamondBalance_;
+  [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+  [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+  public ulong DiamondBalance {
+    get { return diamondBalance_; }
+    set {
+      diamondBalance_ = value;
+    }
+  }
+
+  /// <summary>Field number for the "sent_this_week" field.</summary>
+  public const int SentThisWeekFieldNumber = 6;
+  private uint sentThisWeek_;
+  [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+  [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+  public uint SentThisWeek {
+    get { return sentThisWeek_; }
+    set {
+      sentThisWeek_ = value;
+    }
+  }
+
+  /// <summary>Field number for the "weekly_limit" field.</summary>
+  public const int WeeklyLimitFieldNumber = 7;
+  private uint weeklyLimit_;
+  [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+  [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+  public uint WeeklyLimit {
+    get { return weeklyLimit_; }
+    set {
+      weeklyLimit_ = value;
+    }
+  }
+
+  [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+  [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+  public override bool Equals(object other) {
+    return Equals(other as CosmeticGiftSendResultNotify);
+  }
+
+  [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+  [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+  public bool Equals(CosmeticGiftSendResultNotify other) {
+    if (ReferenceEquals(other, null)) {
+      return false;
+    }
+    if (ReferenceEquals(other, this)) {
+      return true;
+    }
+    if (ClientRequestId != other.ClientRequestId) return false;
+    if (!object.Equals(ErrorMessage, other.ErrorMessage)) return false;
+    if (GiftOrderId != other.GiftOrderId) return false;
+    if (SpentDiamond != other.SpentDiamond) return false;
+    if (DiamondBalance != other.DiamondBalance) return false;
+    if (SentThisWeek != other.SentThisWeek) return false;
+    if (WeeklyLimit != other.WeeklyLimit) return false;
+    return Equals(_unknownFields, other._unknownFields);
+  }
+
+  [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+  [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+  public override int GetHashCode() {
+    int hash = 1;
+    if (ClientRequestId != 0UL) hash ^= ClientRequestId.GetHashCode();
+    if (errorMessage_ != null) hash ^= ErrorMessage.GetHashCode();
+    if (GiftOrderId != 0UL) hash ^= GiftOrderId.GetHashCode();
+    if (SpentDiamond != 0UL) hash ^= SpentDiamond.GetHashCode();
+    if (DiamondBalance != 0UL) hash ^= DiamondBalance.GetHashCode();
+    if (SentThisWeek != 0) hash ^= SentThisWeek.GetHashCode();
+    if (WeeklyLimit != 0) hash ^= WeeklyLimit.GetHashCode();
+    if (_unknownFields != null) {
+      hash ^= _unknownFields.GetHashCode();
+    }
+    return hash;
+  }
+
+  [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+  [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+  public override string ToString() {
+    return pb::JsonFormatter.ToDiagnosticString(this);
+  }
+
+  [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+  [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+  public void WriteTo(pb::CodedOutputStream output) {
+  #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+    output.WriteRawMessage(this);
+  #else
+    if (ClientRequestId != 0UL) {
+      output.WriteRawTag(8);
+      output.WriteUInt64(ClientRequestId);
+    }
+    if (errorMessage_ != null) {
+      output.WriteRawTag(18);
+      output.WriteMessage(ErrorMessage);
+    }
+    if (GiftOrderId != 0UL) {
+      output.WriteRawTag(24);
+      output.WriteUInt64(GiftOrderId);
+    }
+    if (SpentDiamond != 0UL) {
+      output.WriteRawTag(32);
+      output.WriteUInt64(SpentDiamond);
+    }
+    if (DiamondBalance != 0UL) {
+      output.WriteRawTag(40);
+      output.WriteUInt64(DiamondBalance);
+    }
+    if (SentThisWeek != 0) {
+      output.WriteRawTag(48);
+      output.WriteUInt32(SentThisWeek);
+    }
+    if (WeeklyLimit != 0) {
+      output.WriteRawTag(56);
+      output.WriteUInt32(WeeklyLimit);
+    }
+    if (_unknownFields != null) {
+      _unknownFields.WriteTo(output);
+    }
+  #endif
+  }
+
+  #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+  [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+  [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+  void pb::IBufferMessage.InternalWriteTo(ref pb::WriteContext output) {
+    if (ClientRequestId != 0UL) {
+      output.WriteRawTag(8);
+      output.WriteUInt64(ClientRequestId);
+    }
+    if (errorMessage_ != null) {
+      output.WriteRawTag(18);
+      output.WriteMessage(ErrorMessage);
+    }
+    if (GiftOrderId != 0UL) {
+      output.WriteRawTag(24);
+      output.WriteUInt64(GiftOrderId);
+    }
+    if (SpentDiamond != 0UL) {
+      output.WriteRawTag(32);
+      output.WriteUInt64(SpentDiamond);
+    }
+    if (DiamondBalance != 0UL) {
+      output.WriteRawTag(40);
+      output.WriteUInt64(DiamondBalance);
+    }
+    if (SentThisWeek != 0) {
+      output.WriteRawTag(48);
+      output.WriteUInt32(SentThisWeek);
+    }
+    if (WeeklyLimit != 0) {
+      output.WriteRawTag(56);
+      output.WriteUInt32(WeeklyLimit);
+    }
+    if (_unknownFields != null) {
+      _unknownFields.WriteTo(ref output);
+    }
+  }
+  #endif
+
+  [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+  [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+  public int CalculateSize() {
+    int size = 0;
+    if (ClientRequestId != 0UL) {
+      size += 1 + pb::CodedOutputStream.ComputeUInt64Size(ClientRequestId);
+    }
+    if (errorMessage_ != null) {
+      size += 1 + pb::CodedOutputStream.ComputeMessageSize(ErrorMessage);
+    }
+    if (GiftOrderId != 0UL) {
+      size += 1 + pb::CodedOutputStream.ComputeUInt64Size(GiftOrderId);
+    }
+    if (SpentDiamond != 0UL) {
+      size += 1 + pb::CodedOutputStream.ComputeUInt64Size(SpentDiamond);
+    }
+    if (DiamondBalance != 0UL) {
+      size += 1 + pb::CodedOutputStream.ComputeUInt64Size(DiamondBalance);
+    }
+    if (SentThisWeek != 0) {
+      size += 1 + pb::CodedOutputStream.ComputeUInt32Size(SentThisWeek);
+    }
+    if (WeeklyLimit != 0) {
+      size += 1 + pb::CodedOutputStream.ComputeUInt32Size(WeeklyLimit);
+    }
+    if (_unknownFields != null) {
+      size += _unknownFields.CalculateSize();
+    }
+    return size;
+  }
+
+  [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+  [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+  public void MergeFrom(CosmeticGiftSendResultNotify other) {
+    if (other == null) {
+      return;
+    }
+    if (other.ClientRequestId != 0UL) {
+      ClientRequestId = other.ClientRequestId;
+    }
+    if (other.errorMessage_ != null) {
+      if (errorMessage_ == null) {
+        ErrorMessage = new global::TipInfoMessage();
+      }
+      ErrorMessage.MergeFrom(other.ErrorMessage);
+    }
+    if (other.GiftOrderId != 0UL) {
+      GiftOrderId = other.GiftOrderId;
+    }
+    if (other.SpentDiamond != 0UL) {
+      SpentDiamond = other.SpentDiamond;
+    }
+    if (other.DiamondBalance != 0UL) {
+      DiamondBalance = other.DiamondBalance;
+    }
+    if (other.SentThisWeek != 0) {
+      SentThisWeek = other.SentThisWeek;
+    }
+    if (other.WeeklyLimit != 0) {
+      WeeklyLimit = other.WeeklyLimit;
+    }
+    _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
+  }
+
+  [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+  [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+  public void MergeFrom(pb::CodedInputStream input) {
+  #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+    input.ReadRawMessage(this);
+  #else
+    uint tag;
+    while ((tag = input.ReadTag()) != 0) {
+    if ((tag & 7) == 4) {
+      // Abort on any end group tag.
+      return;
+    }
+    switch(tag) {
+        default:
+          _unknownFields = pb::UnknownFieldSet.MergeFieldFrom(_unknownFields, input);
+          break;
+        case 8: {
+          ClientRequestId = input.ReadUInt64();
+          break;
+        }
+        case 18: {
+          if (errorMessage_ == null) {
+            ErrorMessage = new global::TipInfoMessage();
+          }
+          input.ReadMessage(ErrorMessage);
+          break;
+        }
+        case 24: {
+          GiftOrderId = input.ReadUInt64();
+          break;
+        }
+        case 32: {
+          SpentDiamond = input.ReadUInt64();
+          break;
+        }
+        case 40: {
+          DiamondBalance = input.ReadUInt64();
+          break;
+        }
+        case 48: {
+          SentThisWeek = input.ReadUInt32();
+          break;
+        }
+        case 56: {
+          WeeklyLimit = input.ReadUInt32();
+          break;
+        }
+      }
+    }
+  #endif
+  }
+
+  #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+  [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+  [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+  void pb::IBufferMessage.InternalMergeFrom(ref pb::ParseContext input) {
+    uint tag;
+    while ((tag = input.ReadTag()) != 0) {
+    if ((tag & 7) == 4) {
+      // Abort on any end group tag.
+      return;
+    }
+    switch(tag) {
+        default:
+          _unknownFields = pb::UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
+          break;
+        case 8: {
+          ClientRequestId = input.ReadUInt64();
+          break;
+        }
+        case 18: {
+          if (errorMessage_ == null) {
+            ErrorMessage = new global::TipInfoMessage();
+          }
+          input.ReadMessage(ErrorMessage);
+          break;
+        }
+        case 24: {
+          GiftOrderId = input.ReadUInt64();
+          break;
+        }
+        case 32: {
+          SpentDiamond = input.ReadUInt64();
+          break;
+        }
+        case 40: {
+          DiamondBalance = input.ReadUInt64();
+          break;
+        }
+        case 48: {
+          SentThisWeek = input.ReadUInt32();
+          break;
+        }
+        case 56: {
+          WeeklyLimit = input.ReadUInt32();
           break;
         }
       }

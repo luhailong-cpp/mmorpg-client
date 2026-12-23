@@ -4,6 +4,7 @@ using Google.Protobuf;
 using Mailpb;
 using MmorpgClient.Game.Battle;
 using MmorpgClient.Game.Mail;
+using MmorpgClient.Localization;
 using MmorpgClient.Net;
 using NUnit.Framework;
 
@@ -30,6 +31,16 @@ namespace MmorpgClient.Tests.EditMode.Mail
         {
             _state.Refresh();_net.Reply(new ListMailsResponse{Mails={View(10)},NextBeforeMailId=10});Assert.That(_state.IsBusy,Is.True);Assert.That(_state.Messages,Is.Empty);
             Assert.That(((ListMailsRequest)_net.Requests[1]).BeforeMailId,Is.EqualTo(10));_net.Reply(new ListMailsResponse{Mails={View(9)}});Assert.That(_state.Messages.Count,Is.EqualTo(2));Assert.That(_state.Selected.Rewards[0].Count,Is.EqualTo(1L<<40));Assert.That(_state.IsBusy,Is.False);
+        }
+        [Test]public void PersonalMailWithoutAttachmentsIsFiledAsSystemNotice()
+        {
+            var withReward=View(10);withReward.Kind=MailKind.Personal;var reward=MailClient.Map(withReward);
+            Assert.That(reward.Category,Is.EqualTo(MailCategory.Reward));Assert.That(reward.SenderTextId,Is.EqualTo(UiTextIds.SERVER_MAIL_SENDER_REWARD));
+            foreach(var attachments in new[]{null,new MailAttachments()})
+            {
+                var bare=View(11,MailClaimState.MailClaimNone);bare.Kind=MailKind.Personal;bare.Attachments=attachments;var notice=MailClient.Map(bare);
+                Assert.That(notice.Category,Is.EqualTo(MailCategory.System));Assert.That(notice.SenderTextId,Is.EqualTo(UiTextIds.SERVER_MAIL_SENDER_SYSTEM));
+            }
         }
         [Test]public void PendingClaimNeverLooksClaimedOrBecomesDeletableAfterExpiry()
         {

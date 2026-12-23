@@ -14,7 +14,7 @@ using UnityEngine.UI;
 /// <summary>离线渲染正式地图窗口，不创建账号、连接或传送请求。</summary>
 public static class WorldMapFidelityVerification
 {
-    public static string OutputDirectory { get; set; } = "E:/work/image/designs/world-map-original-20260925/fidelity-20261016/qa";
+    public static string OutputDirectory { get; set; } = ".codex-artifacts/world-map-v3-qa";
 
     [MenuItem("MMORPG/UI/World Map/Capture fidelity")]
     public static void Capture()
@@ -23,6 +23,86 @@ public static class WorldMapFidelityVerification
         CaptureResolution(1920, 1080);
         File.WriteAllText(Path.Combine(OutputDirectory, "capture-status.txt"),
             "地图窗口离线截图完成。这里没有创建网络连接；服务端传送及场景行走另行验证。\n");
+    }
+
+    [MenuItem("MMORPG/UI/World Map/Capture V3 9-City & Preview")]
+    public static void CaptureV3Quick()
+    {
+        CaptureV3Resolution(2560, 1080);
+    }
+
+    private static void CaptureV3Resolution(int width, int height)
+    {
+        if (EditorApplication.isPlayingOrWillChangePlaymode || EditorApplication.isCompiling || EditorApplication.isUpdating)
+            throw new InvalidOperationException("地图窗口截图需要编辑模式。");
+        Directory.CreateDirectory(OutputDirectory);
+        var previousScene = SceneManager.GetActiveScene();
+        var scene = EditorSceneManager.NewPreviewScene();
+        var previousTarget = RenderTexture.active;
+        RenderTexture target = null;
+        Texture2D pixels = null;
+        try
+        {
+            var camera = new GameObject("CityTravelCaptureCamera").AddComponent<Camera>();
+            SceneManager.MoveGameObjectToScene(camera.gameObject, scene); camera.scene = scene;
+            camera.enabled = false;
+            camera.transform.position = new UnityEngine.Vector3(0, 0, -10);
+            camera.orthographic = true;
+            camera.nearClipPlane = .1f;
+            camera.farClipPlane = 100f;
+            camera.cullingMask = 1 << 31;
+            camera.clearFlags = CameraClearFlags.SolidColor;
+            camera.backgroundColor = QdaoUguiTheme.Letterbox;
+            target = new RenderTexture(width, height, 24, RenderTextureFormat.ARGB32, RenderTextureReadWrite.sRGB);
+            target.Create();
+            camera.targetTexture = target;
+            pixels = new Texture2D(width, height, TextureFormat.RGB24, false, false);
+            var canvasObject = new GameObject("CityTravelCaptureCanvas", typeof(RectTransform), typeof(Canvas), typeof(CanvasScaler));
+            SceneManager.MoveGameObjectToScene(canvasObject, scene);
+            var canvas = canvasObject.GetComponent<Canvas>();
+            canvas.renderMode = RenderMode.ScreenSpaceCamera;
+            canvas.worldCamera = camera;
+            canvas.planeDistance = 2f;
+            var scaler = canvasObject.GetComponent<CanvasScaler>();
+            scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
+            scaler.referenceResolution = new Vector2(2560, 1080);
+            scaler.screenMatchMode = CanvasScaler.ScreenMatchMode.Expand;
+            var root = QdaoUguiFactory.CreateCenteredRect("DesignRoot", canvasObject.transform, 2560, 1080);
+            var window = new CityTravelWindow(root);
+            window.SetDestinations(CityTravelUiRoot.CreateDestinations());
+
+            void Shoot(string name)
+            {
+                foreach (var go in scene.GetRootGameObjects())
+                    foreach (var child in go.GetComponentsInChildren<UnityEngine.Transform>(true)) child.gameObject.layer = 31;
+                Canvas.ForceUpdateCanvases();
+                foreach (var go in scene.GetRootGameObjects())
+                    foreach (var label in go.GetComponentsInChildren<TMP_Text>(true)) label.ForceMeshUpdate(true, true);
+                Canvas.ForceUpdateCanvases();
+                camera.Render();
+                RenderTexture.active = target;
+                pixels.ReadPixels(new Rect(0, 0, width, height), 0, 0, false);
+                pixels.Apply(false, false);
+                File.WriteAllBytes(Path.Combine(OutputDirectory, name + "_" + width + "x" + height + ".png"), pixels.EncodeToPNG());
+            }
+
+            window.Show(1u, "spring");
+            Shoot("v3-world-map-9cities");
+            window.OpenCityPreview(1u);
+            Shoot("v3-city-preview-1-guiyuan");
+            window.OpenCityPreview(34u);
+            Shoot("v3-city-preview-34-waterfall");
+            window.Hide();
+            Debug.Log("WORLD_MAP_V3_CAPTURE_OK|" + width + "x" + height + "|" + OutputDirectory);
+        }
+        finally
+        {
+            RenderTexture.active = previousTarget;
+            if (pixels != null) UnityEngine.Object.DestroyImmediate(pixels);
+            if (target != null) { target.Release(); UnityEngine.Object.DestroyImmediate(target); }
+            if (scene.IsValid()) EditorSceneManager.ClosePreviewScene(scene);
+            if (SceneManager.GetActiveScene() != previousScene) throw new InvalidOperationException("Active scene changed during fidelity capture.");
+        }
     }
 
     private static void CaptureResolution(int width, int height)

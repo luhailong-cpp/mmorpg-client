@@ -873,6 +873,7 @@ namespace MmorpgClient.Game.PlayerFeatures
                 (uint)equip_error.KEquipPolishPityChanged => UiText.Get(UiTextIds.GAME_PLAYERFEATURES_0119),
                 (uint)equip_error.KEquipCraftGoldNotEnough => UiText.Get(UiTextIds.GAME_PLAYERFEATURES_0120),
                 (uint)equip_error.KEquipProxyMasterUnavailable => UiText.Get(UiTextIds.GAME_PLAYERFEATURES_0121),
+                (uint)equip_error.KEquipProxyFeeChanged => UiText.Get(UiTextIds.GAME_PLAYERFEATURES_0186),
                 (uint)equip_error.KEquipLoadoutSchemeInvalid => UiText.Get(UiTextIds.GAME_PLAYERFEATURES_0122),
                 (uint)equip_error.KEquipLoadoutMaxUnlocked => UiText.Get(UiTextIds.GAME_PLAYERFEATURES_0123),
                 (uint)equip_error.KEquipLoadoutVersionChanged => UiText.Get(UiTextIds.GAME_PLAYERFEATURES_0124),

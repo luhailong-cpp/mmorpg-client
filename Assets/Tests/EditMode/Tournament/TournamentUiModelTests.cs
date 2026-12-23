@@ -31,6 +31,9 @@ namespace MmorpgClient.Tests.EditMode.Tournament
                     KnockoutStartMs = 300_000UL,
                     SettleStartMs = 400_000UL,
                     EndMs = 500_000UL,
+                    WarmupSparEnabled = true,
+                    PredictionEnabled = true,
+                    LeylineBanEnabled = true,
                 },
                 MySquad = mySquad,
                 MyActiveMatch = activeMatch,
@@ -293,15 +296,53 @@ namespace MmorpgClient.Tests.EditMode.Tournament
             Assert.That(TournamentFormatting.FormatMvpMetrics(thirdMatch), Does.Contain("980").And.Contain("45,000").And.Contain("4 次"));
 
             // 3. 免费竞猜资格仅放行未开战且双队齐备的淘汰赛
-            Assert.That(TournamentUiModel.CanPredictMatch(thirdMatch), Is.True);
+            var knockoutSeason = MakeOverview(TournamentStage.Knockout).Season;
+            Assert.That(TournamentUiModel.CanPredictMatch(knockoutSeason, thirdMatch), Is.True);
             thirdMatch.State = TournamentMatchState.InBattle;
-            Assert.That(TournamentUiModel.CanPredictMatch(thirdMatch), Is.False);
+            Assert.That(TournamentUiModel.CanPredictMatch(knockoutSeason, thirdMatch), Is.False);
+            thirdMatch.State = TournamentMatchState.Ready;
+            thirdMatch.WinsB = 1u;
+            Assert.That(TournamentUiModel.CanPredictMatch(knockoutSeason, thirdMatch), Is.False); // BO3 下一局就绪：前面几局的结果已知，整个系列赛已锁
+            thirdMatch.WinsB = 0u;
+            // 服务端关了竞猜或整个赛事：一律不收，不给按钮
+            knockoutSeason.PredictionEnabled = false;
+            Assert.That(TournamentUiModel.CanPredictMatch(knockoutSeason, thirdMatch), Is.False);
+            Assert.That(TournamentUiModel.CanPredictMatch(MakeOverview(TournamentStage.Knockout, enabled: false).Season, thirdMatch), Is.False);
+
+            // 3b. 免费助威：收不收只认服务端给的 CheerWindowOpen（封盘后总览卡不再显示「去选队助威」），投过的不再给按钮
+            var openSeason = new TournamentSeasonView { Stage = TournamentStage.Knockout, CheerWindowOpen = true };
+            var closedSeason = new TournamentSeasonView { Stage = TournamentStage.Knockout, CheerWindowOpen = false };
+            Assert.That(TournamentUiModel.CanCheer(openSeason, hasCheered: false), Is.True);
+            Assert.That(TournamentUiModel.CanCheer(closedSeason, hasCheered: false), Is.False);
+            Assert.That(TournamentUiModel.CanCheer(openSeason, hasCheered: true), Is.False);
+            Assert.That(TournamentUiModel.CanCheer(null, hasCheered: false), Is.False);
+            // 列表页逐行再看这支队还在不在比：没进对阵树的队已经出局，服务端不收，不给按钮
+            Assert.That(TournamentUiModel.CanCheerSquad(openSeason, false, TournamentSquadState.Registered), Is.True);
+            Assert.That(TournamentUiModel.CanCheerSquad(openSeason, false, TournamentSquadState.Eliminated), Is.False);
+            Assert.That(TournamentUiModel.CanCheerSquad(closedSeason, false, TournamentSquadState.Registered), Is.False);
 
             // 4. 热身约战入口仅在报名/海选期且队长满首发人数时开放
             var sq = MakeSquad(TournamentSquadState.Draft, memberCount: 3u);
             Assert.That(TournamentUiModel.CanStartWarmup(MakeOverview(TournamentStage.Registration, sq), 1001UL), Is.True);
             Assert.That(TournamentUiModel.CanStartWarmup(MakeOverview(TournamentStage.Registration, sq), 1002UL), Is.False);
             Assert.That(TournamentUiModel.CanStartWarmup(MakeOverview(TournamentStage.Knockout, sq), 1001UL), Is.False);
+            var warmupOff = MakeOverview(TournamentStage.Registration, sq);
+            warmupOff.Season.WarmupSparEnabled = false;
+            Assert.That(TournamentUiModel.CanStartWarmup(warmupOff, 1001UL), Is.False); // 服务端关了热身
+
+            // 4.1 后台续探测:报名期人数够出战的队就要探测(热身挂单时服务端查全员探测),人数不够的等海选开始;结算后不探测
+            Assert.That(MakeOverview(TournamentStage.Registration, sq).SquadMayStartMatch(12f), Is.True);
+            var shortSquad = MakeSquad(TournamentSquadState.Draft, memberCount: 2u);
+            Assert.That(MakeOverview(TournamentStage.Registration, shortSquad).SquadMayStartMatch(12f), Is.False);
+            Assert.That(MakeOverview(TournamentStage.Registration, shortSquad).SquadMayStartMatch(70f), Is.True); // 估算已过海选开始
+            Assert.That(MakeOverview(TournamentStage.Qualifier, shortSquad).SquadMayStartMatch(12f), Is.True);
+            Assert.That(MakeOverview(TournamentStage.Settled, sq).SquadMayStartMatch(12f), Is.False);
+            Assert.That(MakeOverview(TournamentStage.Registration, MakeSquad(TournamentSquadState.Eliminated, memberCount: 3u)).SquadMayStartMatch(12f), Is.False);
+            // 报名期人数不够的队要隔一阵重拉总览(队长拉满人时不在操作的队员收不到通知);够了、过了报名期、出局都不用
+            Assert.That(MakeOverview(TournamentStage.Registration, shortSquad).SquadShortOfMembers, Is.True);
+            Assert.That(MakeOverview(TournamentStage.Registration, sq).SquadShortOfMembers, Is.False);
+            Assert.That(MakeOverview(TournamentStage.Qualifier, shortSquad).SquadShortOfMembers, Is.False);
+            Assert.That(MakeOverview(TournamentStage.Registration, MakeSquad(TournamentSquadState.Eliminated, memberCount: 2u)).SquadShortOfMembers, Is.False);
 
             // 5. V3 弹窗生命周期与 Tip 恢复
             var model = new TournamentUiModel();
@@ -320,6 +361,43 @@ namespace MmorpgClient.Tests.EditMode.Tournament
             Assert.That(TournamentUiModel.ClassifyTipRecovery((uint)match_error.KMatchTournamentEmblemInvalid).KeepCreateModalInline, Is.True);
             Assert.That(TournamentUiModel.ClassifyTipRecovery((uint)match_error.KMatchTournamentPredictionClosed).AutoRefreshOverviewOnce, Is.True);
             Assert.That(TournamentUiModel.ClassifyTipRecovery((uint)match_error.KMatchTournamentWarmupUnavailable).AutoRefreshOverviewOnce, Is.True);
+        }
+
+        private static TournamentStandingsSnapshot MakeStandings(uint seasonId, uint page) =>
+            TournamentStandingsSnapshot.FromResponse(
+                new ListTournamentStandingsResponse { Season = new TournamentSeasonView { SeasonId = seasonId } },
+                page, TournamentUiModel.DefaultPageSize);
+
+        [Test]
+        public void Standings_ServeOnlyTheirOwnSeasonAndPage()
+        {
+            var qualifier = MakeOverview(TournamentStage.Qualifier); // 本季是第 2 季
+            var top = MakeStandings(2u, 1u);
+            Assert.That(TournamentUiModel.TopStandings(qualifier, top), Is.SameAs(top));
+            Assert.That(TournamentUiModel.TopStandings(qualifier, MakeStandings(2u, 3u)), Is.Null, "第 3 页不是前 5 强");
+            Assert.That(TournamentUiModel.TopStandings(qualifier, MakeStandings(1u, 1u)), Is.Null, "往届第 1 页不是本季前 5 强");
+
+            var model = new TournamentUiModel();
+            Assert.That(model.SelectedStandings(qualifier, MakeStandings(2u, 3u)), Is.Not.Null);
+            Assert.That(model.SelectedStandings(qualifier, MakeStandings(1u, 1u)), Is.Null, "往届的队伍不能顶着本季的标题");
+            model.SelectedStandingsSeasonId = 1u;
+            Assert.That(model.SelectedStandings(qualifier, MakeStandings(1u, 1u)), Is.Not.Null);
+            Assert.That(model.SelectedStandings(qualifier, top), Is.Null);
+        }
+
+        [Test]
+        public void TopStandingsPull_RunsOncePerOverviewSnapshot()
+        {
+            var model = new TournamentUiModel();
+            var qualifier = MakeOverview(TournamentStage.Qualifier);
+            Assert.That(model.TryBeginTopStandingsPull(qualifier, null), Is.True);
+            // 被限流拒绝时客户端当场再通知一次变化，手上还是同一份总览：再拉就是原地递归
+            Assert.That(model.TryBeginTopStandingsPull(qualifier, null), Is.False);
+            Assert.That(model.TryBeginTopStandingsPull(qualifier, MakeStandings(2u, 3u)), Is.False);
+            Assert.That(model.TryBeginTopStandingsPull(MakeOverview(TournamentStage.Qualifier), null), Is.True, "新的总览可以再补一次");
+            Assert.That(model.TryBeginTopStandingsPull(MakeOverview(TournamentStage.Qualifier), MakeStandings(2u, 1u)), Is.False, "已经有本季第 1 页");
+            Assert.That(model.TryBeginTopStandingsPull(MakeOverview(TournamentStage.Knockout), null), Is.False, "只有海选总览卡要前 5 强");
+            Assert.That(model.TryBeginTopStandingsPull(null, null), Is.False);
         }
 
         [Test]
@@ -363,8 +441,13 @@ namespace MmorpgClient.Tests.EditMode.Tournament
             bo3.BestOf = 1u;
             Assert.That(TournamentUiModel.CanBanLeyline(bo3, ov, 1001UL), Is.False); // BO1 无禁选
             bo3.BestOf = 3u;
+            bo3.State = TournamentMatchState.Ready;
+            Assert.That(TournamentUiModel.CanBanLeyline(bo3, ov, 1001UL), Is.False); // 双方已就绪,正按当时的灵脉开局
             bo3.State = TournamentMatchState.InBattle;
             Assert.That(TournamentUiModel.CanBanLeyline(bo3, ov, 1001UL), Is.False); // 已开战
+            bo3.State = TournamentMatchState.WaitingOpponent;
+            ov.Season.LeylineBanEnabled = false;
+            Assert.That(TournamentUiModel.CanBanLeyline(bo3, ov, 1001UL), Is.False); // 服务端关了禁选
 
             // 4. V4 弹窗状态生命周期
             var model = new TournamentUiModel();

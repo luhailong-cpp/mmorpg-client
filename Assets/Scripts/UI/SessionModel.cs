@@ -26,7 +26,21 @@ namespace MmorpgClient.UI
         /// Stable per-device id for risk control / queue reconnect bypass. 第一次进区时才读:SessionModel 在启动时就建好,
         /// 同意《隐私政策》之前不能读设备标识(安卓上是 Android ID,国内应用商店的合规检测会查,服务端设计稿 §3.9)。
         /// </summary>
-        public string DeviceId => _deviceId ??= SystemInfo.deviceUniqueIdentifier;
+        public string DeviceId => _deviceId ??= ReadDeviceId();
+
+        /// <summary>
+        /// 网页与小游戏构建一律用本机生成的安装标识:引擎文档没写它在网页上给什么,万一所有人拿到同一个占位值,服务端会当成同一台设备。
+        /// 别的平台给不出标识时也用它。
+        /// </summary>
+        private static string ReadDeviceId()
+        {
+#if UNITY_WEBGL && !UNITY_EDITOR
+            return ClientSettings.InstallId;
+#else
+            string id = SystemInfo.deviceUniqueIdentifier;
+            return string.IsNullOrEmpty(id) || id == SystemInfo.unsupportedIdentifier ? ClientSettings.InstallId : id;
+#endif
+        }
 
         public readonly List<ServerListZone> Zones = new();
 

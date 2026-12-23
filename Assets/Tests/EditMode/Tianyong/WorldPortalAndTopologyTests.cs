@@ -216,9 +216,9 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
         }
 
         [Test]
-        public void WorldMapRegions_AllSevenModulesOpenSubMaps_AndClickEntersOrAutoNavigates()
+        public void WorldMapNineCities_IrregularButtonsOpenMapPreview_AndSupportTravelNeighborAndAutoWalk()
         {
-            var root = new GameObject("WorldMapRegionUiTest", typeof(RectTransform));
+            var root = new GameObject("WorldMapNineCitiesUiTest", typeof(RectTransform));
             try
             {
                 var design = QdaoUguiFactory.CreateCenteredRect("Design", root.transform, 2560, 1080);
@@ -226,43 +226,45 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
                 window.SetDestinations(CityTravelUiRoot.CreateDestinations());
                 window.Show(1u, "spring");
 
-                // 确认新版世界地图已加载并存在全部 5 个地理模块入口按钮
-                var regions = WorldPortalCatalog.Graph.Regions;
-                Assert.That(regions.Count, Is.EqualTo(5));
-                var seenSubMaps = new HashSet<uint>();
-                foreach (var region in regions)
+                // 确认新版世界总地图覆盖全部 9 座正式开放小城市的不规则按钮，且每个点进去都是地图预览图
+                var catalogIds = CurrentMapCatalog.All.Select(m => m.SceneConfigId).ToArray();
+                Assert.That(catalogIds.Length, Is.EqualTo(9));
+                foreach (uint sid in catalogIds)
                 {
-                    var regionBtn = FindButton(root.transform, "WorldMapRegion_" + region.Id);
-                    Assert.That(regionBtn.gameObject.activeInHierarchy, Is.True);
-                    regionBtn.onClick.Invoke();
-                    Assert.That(window.IsRegionPanelVisible, Is.True);
-                    Assert.That(window.ActiveRegionId, Is.EqualTo(region.Id));
-                    foreach (uint sid in region.SceneIds)
-                    {
-                        var subCard = FindButton(root.transform, "WorldMapSubMap_" + sid);
-                        Assert.That(subCard.gameObject.activeInHierarchy, Is.True, "模块内小地图卡片应可见：" + sid);
-                        seenSubMaps.Add(sid);
-                    }
-                }
-                Assert.That(seenSubMaps.Count, Is.EqualTo(9), "5 个模块点击展开应覆盖全部 9 张小地图");
+                    var cityBtn = FindButton(root.transform, "WorldMapPin_" + sid);
+                    Assert.That(cityBtn.gameObject.activeInHierarchy, Is.True, "小城市不规则按钮应可见：" + sid);
+                    var poly = cityBtn.GetComponent<IrregularPolygonImage>();
+                    Assert.That(poly, Is.Not.Null);
+                    Assert.That(poly.NormalizedPolygon, Is.Not.Null.And.Length.GreaterThanOrEqualTo(6));
 
-                // 点击模块内小地图直接进入目标图
+                    cityBtn.onClick.Invoke();
+                    Assert.That(window.IsCityPreviewVisible, Is.True);
+                    Assert.That(window.PreviewSceneConfigId, Is.EqualTo(sid));
+                    var previewImg = root.GetComponentsInChildren<RawImage>(true).Single(r => r.name == "CityPreviewImage");
+                    Assert.That(previewImg.texture, Is.Not.Null, "城市地图预览图不应为空：" + sid);
+                    window.CloseCityPreview();
+                    Assert.That(window.IsCityPreviewVisible, Is.False);
+                }
+
+                // 在地图预览图内点击邻城按钮可直接切换预览，点击前往触发正式传送
                 uint directScene = 0u;
                 string directAppearance = null;
                 window.AppearanceTravelRequested += (s, a) => { directScene = s; directAppearance = a; };
-                window.OpenRegionPanel("east_sea");
-                FindButton(root.transform, "WorldMapSubMap_23007").onClick.Invoke();
+                FindButton(root.transform, "WorldMapPin_9000").onClick.Invoke();
+                Assert.That(window.PreviewSceneConfigId, Is.EqualTo(9000u));
+                FindButton(root.transform, "CityPreviewNeighbor_23007").onClick.Invoke();
+                Assert.That(window.PreviewSceneConfigId, Is.EqualTo(23007u));
+                FindButton(root.transform, "CityPreviewTravelBtn").onClick.Invoke();
                 Assert.That(directScene, Is.EqualTo(23007u));
                 Assert.That(directAppearance, Is.EqualTo("spring"));
-                Assert.That(window.IsRegionPanelVisible, Is.False);
 
-                // 点击模块内「寻路前往」触发无缝跨图自动寻路事件
+                // 点击地图预览图内「自动寻路前往」触发无缝跨图寻路事件并关闭预览
                 uint navScene = 0u;
                 window.CrossMapAutoNavigateRequested += s => navScene = s;
-                window.OpenRegionPanel("north_snow");
-                FindButton(root.transform, "WorldMapSubMapWalk_18000").onClick.Invoke();
+                FindButton(root.transform, "WorldMapPin_18000").onClick.Invoke();
+                FindButton(root.transform, "CityPreviewAutoWalkBtn").onClick.Invoke();
                 Assert.That(navScene, Is.EqualTo(18000u));
-                Assert.That(window.IsRegionPanelVisible, Is.False);
+                Assert.That(window.IsCityPreviewVisible, Is.False);
             }
             finally
             {
@@ -307,6 +309,30 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
                 0, 0, -9.0, 0.0, new[] { eastPortal, westPortal });
             Assert.That(predictedEast, Is.EqualTo(101u), "向东跑动应提前 25m 预测预热东门目标图");
             Assert.That(predictedWest, Is.EqualTo(102u), "向西跑动应提前 25m 预测预热西门目标图");
+        }
+
+        [Test]
+        public void EveryMapAndRegionInTheTopologyHasATranslatedName()
+        {
+            string enPack = System.IO.Path.Combine(Application.dataPath, "StreamingAssets", "Localization",
+                MmorpgClient.Localization.UiLanguageCatalog.BinaryFileName(MmorpgClient.Localization.UiLanguageCatalog.En));
+            MmorpgClient.Localization.UiText.LoadPackBytes(System.IO.File.ReadAllBytes(enPack));
+            try
+            {
+                // 没在 WorldPortalCatalog 的 SceneNameTextIds / RegionTextIds 登记的，退回拓扑里的中文名。
+                var graph = WorldPortalCatalog.Graph;
+                var chinese = new System.Text.RegularExpressions.Regex("[\u3400-\u9fff]");
+                string[] untranslated = graph.AllSceneIds
+                    .Select(sceneId => (Id: sceneId.ToString(), Name: WorldPortalCatalog.ResolveFriendlyName(sceneId, null)))
+                    .Concat(graph.Regions.Select(region => (Id: region.Id, Name: WorldPortalCatalog.ResolveRegionName(region))))
+                    .Where(entry => string.IsNullOrEmpty(entry.Name) || chinese.IsMatch(entry.Name))
+                    .Select(entry => $"{entry.Id}: {entry.Name}").ToArray();
+                Assert.That(untranslated, Is.Empty, "Register a UiText id for these maps or regions in WorldPortalCatalog");
+            }
+            finally
+            {
+                MmorpgClient.Localization.UiText.ResetForTests(disableAutoProbe: false);
+            }
         }
 
         private static WorldPortalEdge MakeEdge(

@@ -377,10 +377,12 @@ namespace MmorpgClient.UI.Ugui.Jubaozhai
 
             ulong completed = profile?.CompletedOrders ?? 0UL;
             ulong violations = profile?.ViolationCount ?? 0UL;
+            uint listingLimit = profile?.ListingLimit ?? 0u; // 只有看自己的店铺时服务端才给,看别人的是 0
             GameplayUiArt.Text(card,
                 UiText.Format(UiTextIds.UI_JUBAOZHAI_0197,EconomyFormat.FormatInteger(completed),model.PositiveRateText)
                 + UiText.Format(UiTextIds.UI_JUBAOZHAI_0198,model.ReviewCountsText,EconomyFormat.FormatInteger(violations))
-                + UiText.Format(UiTextIds.UI_JUBAOZHAI_0199,model.HolderSinceText,profile?.OwnerRevision ?? 0),
+                + UiText.Format(UiTextIds.UI_JUBAOZHAI_0199,model.HolderSinceText,profile?.OwnerRevision ?? 0)
+                + (listingLimit > 0u ? UiText.Format(UiTextIds.UI_JUBAOZHAI_0341, listingLimit) : string.Empty),
                 188f, 156f, 1820f, 124f, 24f, GameplayUiArt.Ink, wrap: true);
 
             // 运行时按实际状态单显高危警示横幅（绝不同时并排展示伪状态）
@@ -388,7 +390,8 @@ namespace MmorpgClient.UI.Ugui.Jubaozhai
             {
                 bool remoteClear = model.AlertMode == SellerCreditAlertMode.RemoteNewDevice;
                 DrawAlertBanner(card, "SellerCreditRiskBanner", 28f, 294f, 2016f, 82f, model.AlertBannerText, highDanger: remoteClear);
-                GameplayUiArt.Text(card, model.AlertDetailText, 36f, 388f, 1996f, 108f, 22f,
+                string howToRestore = remoteClear && listingLimit > 0u ? UiText.Get(UiTextIds.UI_JUBAOZHAI_0342) : string.Empty;
+                GameplayUiArt.Text(card, model.AlertDetailText + howToRestore, 36f, 388f, 1996f, 108f, 22f,
                     remoteClear ? CinnabarText : AmberText, wrap: true);
             }
             else

@@ -1,4 +1,6 @@
 using MmorpgClient.Game.CityNpc;
+using MmorpgClient.Localization;
+using MmorpgClient.UI.Ugui;
 using MmorpgClient.World.Occlusion;
 using TMPro;
 using UnityEngine;
@@ -21,6 +23,7 @@ namespace MmorpgClient.World.Tianyong
         private const float DedicatedVisibleHeight = 8.4f;
 
         private CityNpcDefinition _definition;
+        private TMP_Text _nameplate;
         private Transform _dedicatedVisual;
         private SpriteRenderer _dedicatedRenderer;
         private Material _dedicatedDefaultMaterial;
@@ -47,11 +50,12 @@ namespace MmorpgClient.World.Tianyong
             if (parent != null) go.transform.SetParent(parent, false);
             go.transform.position = new Vector3(definition.WorldX, 0f, definition.WorldZ);
 
-            var label = WorldNameplate.Create(go.transform, $"{definition.Name} · {definition.RoleTitle}", WorldNameplate.NpcColor);
+            var label = WorldNameplate.Create(go.transform, NameplateText(definition), WorldNameplate.NpcColor);
             WorldLabelBillboard.Attach(label.gameObject);
 
             var actor = go.AddComponent<GuiyuanCityNpcActor>();
             actor._definition = definition;
+            actor._nameplate = label;
             actor.CreateBubbleLabel();
 
             if (Application.isPlaying)
@@ -67,6 +71,20 @@ namespace MmorpgClient.World.Tianyong
                 }
             }
             return actor;
+        }
+
+        private static string NameplateText(CityNpcDefinition definition) => $"{definition.Name} · {definition.RoleTitle}";
+
+        private void Awake() => UiText.LanguageChanged += HandleLanguageChanged;
+
+        private void OnDestroy() => UiText.LanguageChanged -= HandleLanguageChanged;
+
+        /// <summary>名牌与问候气泡取自 NPC 定义，切语种后换成新语种的定义（目录按语种重建）再写名牌。</summary>
+        private void HandleLanguageChanged(string _)
+        {
+            if (_definition == null) return;
+            _definition = CityNpcCatalog.FindNpc(_definition.Id) ?? _definition;
+            if (_nameplate != null) _nameplate.text = NameplateText(_definition);
         }
 
         private void AttachDedicatedSprite(GameObject host, Sprite sprite)
@@ -118,6 +136,8 @@ namespace MmorpgClient.World.Tianyong
             textGo.transform.SetParent(_bubbleRoot.transform, false);
             textGo.transform.localPosition = new Vector3(0f, bgSprite != null ? 0.14f : 0f, -0.02f);
             _bubbleText = textGo.AddComponent<TextMeshPro>();
+            var bubbleFont = QdaoUguiTheme.ResolveFont();
+            if (bubbleFont != null) _bubbleText.font = bubbleFont;
             _bubbleText.fontSize = 2.6f;
             _bubbleText.alignment = TextAlignmentOptions.Center;
             _bubbleText.textWrappingMode = TextWrappingModes.Normal;

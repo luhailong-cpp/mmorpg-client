@@ -439,6 +439,97 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
             }
         }
 
+        [Test]
+        public void Resources_ContainNeutralActorForegroundMaterialWithCrispDefaults()
+        {
+            var mat = Resources.Load<Material>(MapOcclusionRenderer.ActorForegroundMaterialResourcePath);
+            Assert.That(mat, Is.Not.Null, "ActorForegroundSprite.mat 必须存在于 Resources 防止构建裁剪");
+            Assert.That(mat.shader, Is.Not.Null);
+            Assert.That(mat.shader.name, Is.EqualTo(MapOcclusionRenderer.ActorForegroundShaderName));
+            Assert.That(mat.GetFloat("_ForegroundSaturation"), Is.EqualTo(1f).Within(0.001f));
+            Assert.That(mat.GetFloat("_ForegroundContrast"), Is.EqualTo(1f).Within(0.001f));
+            Assert.That(mat.GetFloat("_ForegroundBrightness"), Is.EqualTo(1f).Within(0.001f));
+            Assert.That(mat.GetFloat("_ContourStrength"), Is.EqualTo(0f).Within(0.001f));
+        }
+
+        [Test]
+        public void SyncSpriteMaterial_UpgradesDefaultSpriteMaterialWithoutOcclusion_AndRestoresCrispAfterDispose()
+        {
+            var previousResolver = MapOcclusionRenderer.ForegroundMaterialResolver;
+            MapOcclusionRenderer.ForegroundMaterialResolver = null;
+            var actorGo = new GameObject("CrispSyncTestActor");
+            var sr = actorGo.AddComponent<SpriteRenderer>();
+            var builtInDefault = new Material(Shader.Find("Sprites/Default"));
+            sr.sharedMaterial = builtInDefault;
+            var mapRoot = new GameObject("CrispSyncOcclusionRoot");
+            try
+            {
+                Material cachedDefault = null;
+                MapOcclusionRenderer.SyncSpriteMaterial(sr, _topDownCamera, ref cachedDefault);
+                Assert.That(sr.sharedMaterial, Is.Not.Null);
+                Assert.That(sr.sharedMaterial.shader.name, Is.EqualTo(MapOcclusionRenderer.ActorForegroundShaderName));
+                Assert.That(MapOcclusionRenderer.IsBuiltInDefaultSpriteMaterial(sr.sharedMaterial), Is.False);
+
+                var occlusion = MapOcclusionRenderer.Attach(mapRoot, CreateSampleData(), MapRect);
+                MapOcclusionRenderer.SyncSpriteMaterial(sr, _topDownCamera, ref cachedDefault);
+                Assert.That(sr.sharedMaterial.shader.name, Is.EqualTo(MapOcclusionRenderer.ActorSpriteShaderName));
+
+                occlusion.DisposeOwnedResources();
+                MapOcclusionRenderer.SyncSpriteMaterial(sr, _topDownCamera, ref cachedDefault);
+                Assert.That(sr.sharedMaterial.shader.name, Is.EqualTo(MapOcclusionRenderer.ActorForegroundShaderName));
+            }
+            finally
+            {
+                MapOcclusionRenderer.ForegroundMaterialResolver = previousResolver;
+                UnityEngine.Object.DestroyImmediate(mapRoot);
+                UnityEngine.Object.DestroyImmediate(actorGo);
+                UnityEngine.Object.DestroyImmediate(builtInDefault);
+            }
+        }
+
+        [Test]
+        public void SkeletalActorController_EnsureCrispSpriteMaterials_UpgradesPartsAndSkipsShadow()
+        {
+            var rootGo = new GameObject("SkeletalCrispMatTestRoot");
+            var flipGo = new GameObject("RigFlipRoot");
+            flipGo.transform.SetParent(rootGo.transform, false);
+
+            var partHead = new GameObject("Part_head");
+            partHead.transform.SetParent(flipGo.transform, false);
+            var headSr = partHead.AddComponent<SpriteRenderer>();
+            var builtInMat = new Material(Shader.Find("Sprites/Default"));
+            headSr.sharedMaterial = builtInMat;
+
+            var shadowGo = new GameObject("shadow");
+            shadowGo.transform.SetParent(flipGo.transform, false);
+            var shadowSr = shadowGo.AddComponent<SpriteRenderer>();
+            shadowSr.sharedMaterial = builtInMat;
+
+            var customPart = new GameObject("Part_customFx");
+            customPart.transform.SetParent(flipGo.transform, false);
+            var customSr = customPart.AddComponent<SpriteRenderer>();
+            var customMat = new Material(Shader.Find(MapOcclusionRenderer.DepthMaskShaderName));
+            customSr.sharedMaterial = customMat;
+
+            try
+            {
+                var ctrl = rootGo.AddComponent<Qdao2DSkeletalActorController>();
+                ctrl.ConfigureBindings(null, flipGo.transform, headSr, null, null);
+                ctrl.EnsureCrispSpriteMaterials();
+
+                Assert.That(headSr.sharedMaterial, Is.Not.Null);
+                Assert.That(headSr.sharedMaterial.shader.name, Is.EqualTo(MapOcclusionRenderer.ActorForegroundShaderName));
+                Assert.That(shadowSr.sharedMaterial, Is.SameAs(builtInMat));
+                Assert.That(customSr.sharedMaterial, Is.SameAs(customMat));
+            }
+            finally
+            {
+                UnityEngine.Object.DestroyImmediate(rootGo);
+                UnityEngine.Object.DestroyImmediate(builtInMat);
+                UnityEngine.Object.DestroyImmediate(customMat);
+            }
+        }
+
         private static MapOcclusionData CreateSampleData()
         {
             return new MapOcclusionData

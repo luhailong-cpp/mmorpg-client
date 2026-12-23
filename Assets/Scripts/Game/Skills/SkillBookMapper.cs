@@ -83,7 +83,7 @@ namespace MmorpgClient.Game.Skills
                         className = local?.className,
                         name = row.Name,
                         type = row.Passive ? "passive" : "active",
-                        originLabel = row.AbilityKind == 3 ? UiText.Get(UiTextIds.GAME_SKILLS_0055) : row.AbilityKind == 4 ? UiText.Get(UiTextIds.GAME_SKILLS_0056) : null,
+                        originLabel = OriginLabel(row.AbilityKind),
                         actionTags = row.ActionTags,
                         unlockLevel = row.UnlockLevel,
                         maxRank = row.MaxRank,
@@ -107,6 +107,22 @@ namespace MmorpgClient.Game.Skills
             }
             snapshot.Entries.Sort((a, b) => a.Id.CompareTo(b.Id));
             return snapshot;
+        }
+
+        private static string OriginLabel(uint abilityKind) =>
+            abilityKind == 3 ? UiText.Get(UiTextIds.GAME_SKILLS_0055) : abilityKind == 4 ? UiText.Get(UiTextIds.GAME_SKILLS_0056) : null;
+
+        /// <summary>
+        /// 切语种后把快照里从配置表拷来的文字（技能名、描述、来源角标）换成新语种；其余字段是服务端数据，不动。
+        /// 与 <see cref="ToSnapshot"/> 同源：回包里的技能名、描述本来就按 id 读 Skill 配置表。
+        /// </summary>
+        public static void RelocalizeTableText(Ui.SkillDefinition definition)
+        {
+            if (definition == null) return;
+            var row = MmorpgClient.Table.SkillTableManager.Instance.FindById(definition.id);
+            definition.name = row?.Name ?? string.Empty;
+            definition.description = row?.Description ?? string.Empty;
+            definition.originLabel = OriginLabel(definition.abilityKind);
         }
 
         private static Ui.SkillLoadoutView ToLoadoutView(SkillLoadoutSnapshot proto)
@@ -196,6 +212,7 @@ namespace MmorpgClient.Game.Skills
             (uint)skill_error.KSkillLoadoutAttributeResetRequired => UiText.Get(UiTextIds.GAME_SKILLS_0082),
             (uint)attribute_error.KAttributeGoldNotEnough => UiText.Get(UiTextIds.GAME_SKILLS_0083),
             (uint)equip_error.KEquipProxyMasterUnavailable => UiText.Get(UiTextIds.GAME_PLAYERFEATURES_0121),
+            (uint)equip_error.KEquipProxyFeeChanged => UiText.Get(UiTextIds.GAME_PLAYERFEATURES_0186),
             (uint)season_error.KSeasonSkillNoUpgrade => UiText.Get(UiTextIds.GAME_SKILLS_0084),
             (uint)common_error.KInvalidTableId => UiText.Get(UiTextIds.GAME_SKILLS_0085),
             (uint)common_error.KServiceUnavailable => UiText.Get(UiTextIds.GAME_SKILLS_0086),

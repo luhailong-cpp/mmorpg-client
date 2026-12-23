@@ -280,20 +280,34 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
         }
 
         [Test]
-        public void MapPins_OnlyCoverOnlineLandmarksAndOpenTheTravelDrawer()
+        public void MapPins_CoverAllNineOnlineCitiesAsIrregularButtonsAndOpenMapPreview()
         {
-            _window.Show(1, "normal");
+            _window.Show(1, "spring");
             _window.SetOverview(TideOverview(true));
             var onlinePins = _window.Root.GetComponentsInChildren<Button>(false)
                 .Where(button => button.name.StartsWith("WorldMapPin_")).Select(button => button.name).ToArray();
-            var expected = new[] { "WorldMapPin_1", "WorldMapPin_6", "WorldMapPin_34" };
-            if (CurrentMapCatalog.FindForOnline(3)?.CanTravelOnline == true)
-                expected = expected.Append("WorldMapPin_3").ToArray();
+            var expected = CurrentMapCatalog.All
+                .Where(m => m.CanTravelOnline)
+                .Select(m => "WorldMapPin_" + m.SceneConfigId)
+                .ToArray();
             Assert.That(onlinePins, Is.EquivalentTo(expected));
 
+            // 确认每个小城市按钮挂载了不规则多边形精确命中组件
+            foreach (string pinName in expected)
+            {
+                var polyImage = FindButton(pinName).GetComponent<IrregularPolygonImage>();
+                Assert.That(polyImage, Is.Not.Null, "小城市按钮应使用 IrregularPolygonImage：" + pinName);
+                Assert.That(polyImage.NormalizedPolygon, Is.Not.Null.And.Length.GreaterThanOrEqualTo(6), pinName);
+            }
+
+            // 点击小城市不规则按钮 -> 直接打开该城市的「地图预览图」弹窗并展示预览贴图
             Click("WorldMapPin_34");
-            Assert.That(FindRect(_root.transform, "WorldTravelOptions").gameObject.activeInHierarchy, Is.True);
-            Assert.That(_window.SelectedSceneConfigId, Is.EqualTo(34));
+            Assert.That(_window.IsCityPreviewVisible, Is.True);
+            Assert.That(_window.PreviewSceneConfigId, Is.EqualTo(34u));
+            Assert.That(_window.SelectedSceneConfigId, Is.EqualTo(34u));
+            var previewImage = _root.GetComponentsInChildren<RawImage>(true).Single(r => r.name == "CityPreviewImage");
+            Assert.That(previewImage.gameObject.activeInHierarchy, Is.True);
+            Assert.That(previewImage.texture, Is.Not.Null, "点进小城市必须展示真实地图预览图");
 
             var pin = FindButton("WorldMapPin_34").transform;
             var badges = new[] { "WorldMapPinHeat", "WorldMapPinTide", "WorldMapPinHotspot", "WorldMapPinMerchant" };
@@ -302,6 +316,20 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
             _window.SetOverview(TideOverview(null));
             foreach (string badge in badges)
                 Assert.That(FindRect(pin, badge).gameObject.activeInHierarchy, Is.False, badge);
+        }
+
+        [Test]
+        public void IrregularPolygonHitTest_DistinguishesInteriorAndTransparentCorners()
+        {
+            // 菱形不规则轮廓：中心 (0.5, 0.5) 命中，四个外接矩形透明角 (0.05, 0.05) 等必须穿透
+            float[] diamond = { 0.5f, 0.05f, 0.95f, 0.5f, 0.5f, 0.95f, 0.05f, 0.5f };
+            Assert.That(WorldMapIrregularPolygonHitTest.ContainsPoint(0.5f, 0.5f, diamond), Is.True);
+            Assert.That(WorldMapIrregularPolygonHitTest.ContainsPoint(0.65f, 0.5f, diamond), Is.True);
+            Assert.That(WorldMapIrregularPolygonHitTest.ContainsPoint(0.05f, 0.05f, diamond), Is.False);
+            Assert.That(WorldMapIrregularPolygonHitTest.ContainsPoint(0.95f, 0.05f, diamond), Is.False);
+            Assert.That(WorldMapIrregularPolygonHitTest.ContainsPoint(0.95f, 0.95f, diamond), Is.False);
+            Assert.That(WorldMapIrregularPolygonHitTest.ContainsPoint(0.05f, 0.95f, diamond), Is.False);
+            Assert.That(WorldMapIrregularPolygonHitTest.ContainsPoint(-0.1f, 0.5f, diamond), Is.False);
         }
 
         [TestCase(false)]

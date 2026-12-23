@@ -1,5 +1,6 @@
 using System;
 using MmorpgClient.Audio;
+using MmorpgClient.World.Occlusion;
 using UnityEngine;
 
 namespace MmorpgClient.World
@@ -52,10 +53,18 @@ namespace MmorpgClient.World
         [SerializeField] private Sprite _normalHeadSprite;
         [SerializeField] private Sprite _hitHeadSprite;
         [SerializeField] private float _moveThreshold = 0.05f;
+        // 可选 5 视角子根节点（对应 8 方向中的 5 个基础朝向：0=N, 1=NE, 2=E, 3=SE, 4=S；SW/W/NW 由 SE/E/NE 水平镜像驱动）
+        [SerializeField] private Transform[] _directionalViewRoots;
+        [SerializeField] private Animator[] _directionalAnimators;
+        [SerializeField] private SpriteRenderer[] _directionalHeadRenderers;
+        [SerializeField] private Sprite[] _directionalNormalHeadSprites;
+        [SerializeField] private Sprite[] _directionalHitHeadSprites;
 
         private Action _pendingAttackImpact;
         private Action _pendingCastRelease;
         private bool _facingEast = true;
+        private int _currentDirection8 = 3; // 3 = SE
+        private float _lastPlanarSpeed;
         private bool _useHitExpression;
         private bool _isMountedPose;
         private float _mountedLegFrontAngle = 34f;
@@ -66,8 +75,10 @@ namespace MmorpgClient.World
         private Transform _boneLegFrontKnee;
         private Transform _boneLegBackKnee;
         private bool _legBonesResolved;
-        private bool _runSpeedParamChecked;
-        private bool _hasRunSpeedParam;
+        private bool _eightDirInitialized;
+        private int _activeCanonicalSlot = -1;
+        private int _runSpeedCheckedMask;
+        private int _hasRunSpeedMask;
 
         private QdaoFeelStage _feelStage;
         private FeelActionKind _feelAction;
@@ -75,6 +86,8 @@ namespace MmorpgClient.World
         private float _requestedPlaybackSpeed = 1f;
         private float _hitStopRemaining;
         private float _hitFlashRemaining;
+        private float _hitExpressionRemaining;
+        private float _combatOneShotRemaining;
         private float _knockDirX;
         private bool _isCritHit;
         private Vector2 _appliedScaleMul = Vector2.one;
@@ -83,12 +96,19 @@ namespace MmorpgClient.World
         private Color[] _baseRendererColors;
 
         public bool FacingEast => _facingEast;
+        public int CurrentDirection8 => _currentDirection8;
+        public bool SupportsEightDirections =>
+            _directionalViewRoots != null
+            && _directionalViewRoots.Length == 5
+            && _directionalViewRoots[0] != null
+            && _directionalViewRoots[3] != null;
         public Animator RigAnimator => _animator;
         public bool IsHitExpression => _useHitExpression;
         public bool IsMountedPose => _isMountedPose;
         public QdaoFeelStage CurrentFeelStage => _feelStage;
         public bool IsHitFlashActive => _hitFlashRemaining > 0f;
         public bool IsHitStopActive => _hitStopRemaining > 0f;
+        public bool IsPlayingCombatOneShot => _combatOneShotRemaining > 0f;
 
         public void ConfigureBindings(
             Animator animator,
@@ -102,7 +122,149 @@ namespace MmorpgClient.World
             _headRenderer = headRenderer;
             _normalHeadSprite = normalHeadSprite;
             _hitHeadSprite = hitHeadSprite;
+            _eightDirInitialized = false;
+            _activeCanonicalSlot = -1;
+            _runSpeedCheckedMask = 0;
+            _hasRunSpeedMask = 0;
             SetExpressionNormal();
+        }
+
+        public void ConfigureEightDirectionViews(
+            Transform[] viewRoots5,
+            Animator[] animators5 = null,
+            SpriteRenderer[] headRenderers5 = null,
+            Sprite[] normalHeadSprites5 = null,
+            Sprite[] hitHeadSprites5 = null)
+        {
+            _directionalViewRoots = viewRoots5;
+            _directionalAnimators = animators5;
+            _directionalHeadRenderers = headRenderers5;
+            _directionalNormalHeadSprites = normalHeadSprites5;
+            _directionalHitHeadSprites = hitHeadSprites5;
+            _bodyRenderers = null;
+            _baseRendererColors = null;
+            _eightDirInitialized = false;
+            _activeCanonicalSlot = -1;
+            _runSpeedCheckedMask = 0;
+            _hasRunSpeedMask = 0;
+            SetDirection8(_currentDirection8);
+        }
+
+        /// <summary>将 8 方向索引（0=N,1=NE,2=E,3=SE,4=S,5=SW,6=W,7=NW）映射为 5 基础视角索引与水平镜像标记。</summary>
+        public static void ResolveCanonicalDirectionView(int direction8, out int canonicalSlot, out bool flipX)
+        {
+            int d = ((direction8 % 8) + 8) % 8;
+            switch (d)
+            {
+                case 0: canonicalSlot = 0; flipX = false; break; // N
+                case 1: canonicalSlot = 1; flipX = false; break; // NE
+                case 2: canonicalSlot = 2; flipX = false; break; // E
+                case 3: canonicalSlot = 3; flipX = false; break; // SE
+                case 4: canonicalSlot = 4; flipX = false; break; // S
+                case 5: canonicalSlot = 3; flipX = true;  break; // SW -> mirror SE
+                case 6: canonicalSlot = 2; flipX = true;  break; // W  -> mirror E
+                default: canonicalSlot = 1; flipX = true; break; // NW -> mirror NE
+            }
+        }
+
+        /// <summary>战斗专属双朝向：敌方（左上朝右下）使用 SE(3) 正面 3/4 骨骼，我方（右下朝左上）使用 NW(7=NE镜像) 背面 3/4 骨骼；旧双视角骨骼自动回落至东西翻转。</summary>
+        public void SetBattleFacingEast(bool facingEast)
+        {
+            if (SupportsEightDirections)
+                SetDirection8(facingEast ? 3 : 7); // 3=SE (敌方朝右下), 7=NW (我方朝左上)
+            else
+                SetFacingEast(facingEast);
+        }
+
+        /// <summary>切换 8 方向（0=N..7=NW）；单视角旧骨骼自动回落至东西翻转，零破坏兼容。</summary>
+        public void SetDirection8(int direction8)
+        {
+            int d = ((direction8 % 8) + 8) % 8;
+            if (!SupportsEightDirections)
+            {
+                _currentDirection8 = d;
+                if (d == 1 || d == 2 || d == 3) SetFacingEast(true);
+                else if (d == 5 || d == 6 || d == 7) SetFacingEast(false);
+                return;
+            }
+
+            ResolveCanonicalDirectionView(d, out int slot, out bool flipX);
+            bool targetFacingEast = !flipX;
+            if (_eightDirInitialized
+                && d == _currentDirection8
+                && _activeCanonicalSlot == slot
+                && _facingEast == targetFacingEast
+                && slot < _directionalViewRoots.Length
+                && _directionalViewRoots[slot] != null
+                && _directionalViewRoots[slot].gameObject.activeSelf
+                && (_directionalAnimators == null || slot >= _directionalAnimators.Length || _directionalAnimators[slot] == _animator))
+            {
+                return;
+            }
+
+            _currentDirection8 = d;
+            _eightDirInitialized = true;
+            _activeCanonicalSlot = slot;
+
+            // Capture current Run/Idle cycle phase before swapping sub-rig so turning across 8 directions never stalls or snaps!
+            bool wasMoving = _lastPlanarSpeed > _moveThreshold;
+            float preservedNormTime = 0f;
+            bool preservePhase = false;
+            bool switchedSlot = _directionalAnimators != null
+                                && slot < _directionalAnimators.Length
+                                && _directionalAnimators[slot] != _animator;
+            if (Application.isPlaying && switchedSlot && _animator != null && _animator.isActiveAndEnabled && _animator.isInitialized)
+            {
+                if (_animator.IsInTransition(0))
+                {
+                    var nextSt = _animator.GetNextAnimatorStateInfo(0);
+                    if (wasMoving ? nextSt.IsName("Run") : nextSt.IsName("Idle"))
+                    {
+                        preservedNormTime = Mathf.Repeat(nextSt.normalizedTime, 1f);
+                        preservePhase = true;
+                    }
+                }
+                else
+                {
+                    var st = _animator.GetCurrentAnimatorStateInfo(0);
+                    if (wasMoving ? st.IsName("Run") : st.IsName("Idle"))
+                    {
+                        preservedNormTime = Mathf.Repeat(st.normalizedTime, 1f);
+                        preservePhase = true;
+                    }
+                }
+            }
+
+            for (int i = 0; i < _directionalViewRoots.Length; i++)
+            {
+                if (_directionalViewRoots[i] != null)
+                    _directionalViewRoots[i].gameObject.SetActive(i == slot);
+            }
+
+            if (_directionalAnimators != null && slot < _directionalAnimators.Length && _directionalAnimators[slot] != null)
+            {
+                _animator = _directionalAnimators[slot];
+                if (_hitStopRemaining <= 0f) _animator.speed = _requestedPlaybackSpeed;
+                if (Application.isPlaying && !_animator.isInitialized && _animator.isActiveAndEnabled)
+                    _animator.Update(0f);
+                SetMoveSpeed(_lastPlanarSpeed);
+                if (Application.isPlaying && switchedSlot && _animator.isActiveAndEnabled)
+                {
+                    _animator.Play(wasMoving ? "Run" : "Idle", 0, preservePhase ? preservedNormTime : 0f);
+                    _animator.Update(0f);
+                }
+            }
+            if (_directionalHeadRenderers != null && slot < _directionalHeadRenderers.Length)
+            {
+                _headRenderer = _directionalHeadRenderers[slot];
+                _normalHeadSprite = _directionalNormalHeadSprites != null && slot < _directionalNormalHeadSprites.Length
+                    ? _directionalNormalHeadSprites[slot] : null;
+                _hitHeadSprite = _directionalHitHeadSprites != null && slot < _directionalHitHeadSprites.Length
+                    ? _directionalHitHeadSprites[slot] : null;
+                ApplyExpressionSprite();
+            }
+
+            SetFacingEast(targetFacingEast);
         }
 
         public void SetFacingEast(bool facingEast)
@@ -123,8 +285,9 @@ namespace MmorpgClient.World
 
         public void SetMoveSpeed(float planarSpeed)
         {
-            if (_animator == null) return;
             float clamped = Mathf.Max(0f, planarSpeed);
+            _lastPlanarSpeed = clamped;
+            if (_animator == null) return;
             _animator.SetFloat(HashSpeed, clamped);
             _animator.SetBool(HashIsMoving, clamped > _moveThreshold);
             if (HasRunSpeedMultiplierParameter())
@@ -133,19 +296,20 @@ namespace MmorpgClient.World
 
         private bool HasRunSpeedMultiplierParameter()
         {
-            if (_runSpeedParamChecked) return _hasRunSpeedParam;
+            int bit = 1 << Mathf.Clamp(_activeCanonicalSlot + 1, 0, 15);
+            if ((_runSpeedCheckedMask & bit) != 0) return (_hasRunSpeedMask & bit) != 0;
             if (_animator == null || !_animator.isInitialized || _animator.runtimeAnimatorController == null) return false;
-            _runSpeedParamChecked = true;
+            _runSpeedCheckedMask |= bit;
             var parameters = _animator.parameters;
             for (int i = 0; i < parameters.Length; i++)
             {
                 if (parameters[i].nameHash == HashRunSpeedMultiplier)
                 {
-                    _hasRunSpeedParam = true;
+                    _hasRunSpeedMask |= bit;
                     break;
                 }
             }
-            return _hasRunSpeedParam;
+            return (_hasRunSpeedMask & bit) != 0;
         }
 
         public void SetPlaybackSpeed(float tempoMultiplier)
@@ -159,14 +323,28 @@ namespace MmorpgClient.World
         {
             _pendingAttackImpact = null;
             _pendingCastRelease = null;
+            _combatOneShotRemaining = 0f;
+            _hitExpressionRemaining = 0f;
             ResetFeelImmediate();
             SetExpressionNormal();
             SetMoveSpeed(0f);
         }
 
+        private void EnsureCombatDirectionIfEightDir()
+        {
+            // 战斗动作（攻/施法/受击）仅使用 SE(3 敌方朝右下) 与 NW(7 我方朝左上) 两个战斗视角
+            if (!SupportsEightDirections) return;
+            if (_currentDirection8 == 3 || _currentDirection8 == 7) return;
+            bool useEnemySe = _currentDirection8 == 2 || _currentDirection8 == 3 || _currentDirection8 == 4;
+            SetDirection8(useEnemySe ? 3 : 7);
+        }
+
         public void PlayAttack(Action onImpact = null)
         {
+            EnsureCombatDirectionIfEightDir();
             _pendingAttackImpact = onImpact;
+            _combatOneShotRemaining = 0.46f;
+            _hitExpressionRemaining = 0f;
             SetExpressionNormal();
             StartActionFeel(FeelActionKind.Attack, QdaoFeelStage.Anticipation);
             if (_animator != null) _animator.SetTrigger(HashTriggerAttack);
@@ -174,7 +352,10 @@ namespace MmorpgClient.World
 
         public void PlayCast(Action onRelease = null)
         {
+            EnsureCombatDirectionIfEightDir();
             _pendingCastRelease = onRelease;
+            _combatOneShotRemaining = 0.68f;
+            _hitExpressionRemaining = 0f;
             SetExpressionNormal();
             StartActionFeel(FeelActionKind.Cast, QdaoFeelStage.Anticipation);
             if (_animator != null) _animator.SetTrigger(HashTriggerCast);
@@ -185,10 +366,13 @@ namespace MmorpgClient.World
         /// <summary>受击 4 段反馈：0.08s 克制闪白 + 方向击退 + 45-60ms 命中定帧 + 缓冲回弹。</summary>
         public void PlayHit(bool isCrit, float knockbackDirX)
         {
+            EnsureCombatDirectionIfEightDir();
             _isCritHit = isCrit;
             _knockDirX = Mathf.Abs(knockbackDirX) > 0.01f
                 ? Mathf.Sign(knockbackDirX)
                 : (_facingEast ? -1f : 1f);
+            _combatOneShotRemaining = 0.30f;
+            _hitExpressionRemaining = 0.30f;
             _hitFlashRemaining = HitFlashDurationSeconds;
             _hitStopRemaining = isCrit ? CritHitStopSeconds : HitImpactStopSeconds;
             if (_animator != null) _animator.speed = 0f;
@@ -227,6 +411,7 @@ namespace MmorpgClient.World
         public void SetExpressionNormal()
         {
             _useHitExpression = false;
+            _hitExpressionRemaining = 0f;
             ApplyExpressionSprite();
         }
 
@@ -256,7 +441,33 @@ namespace MmorpgClient.World
             }
         }
 
+        private void Awake()
+        {
+            if (Application.isPlaying) EnsureCrispSpriteMaterials();
+        }
+
+        private void OnEnable()
+        {
+            if (Application.isPlaying) EnsureCrispSpriteMaterials();
+        }
+
         private void OnDisable() => ResetFeelImmediate();
+
+        /// <summary>将骨骼下所有使用内置默认 1-tap 材质的部件升级为带 ddx/ddy 抗锯齿的精灵材质。</summary>
+        public void EnsureCrispSpriteMaterials()
+        {
+            var crispMat = MapOcclusionRenderer.ResolveNeutralCrispActorMaterial();
+            if (crispMat == null) return;
+            var searchRoot = _rigFlipRoot != null ? _rigFlipRoot : transform;
+            var renderers = searchRoot.GetComponentsInChildren<SpriteRenderer>(true);
+            for (int i = 0; i < renderers.Length; i++)
+            {
+                var sr = renderers[i];
+                if (sr == null || string.Equals(sr.name, "shadow", StringComparison.OrdinalIgnoreCase)) continue;
+                if (MapOcclusionRenderer.IsBuiltInDefaultSpriteMaterial(sr.sharedMaterial))
+                    sr.sharedMaterial = crispMat;
+            }
+        }
 
         private void Update()
         {
@@ -268,10 +479,30 @@ namespace MmorpgClient.World
         {
             if (unscaledDelta <= 0f) return;
 
+            if (_combatOneShotRemaining > 0f)
+                _combatOneShotRemaining = Mathf.Max(0f, _combatOneShotRemaining - unscaledDelta);
+
+            if (_hitExpressionRemaining > 0f)
+            {
+                _hitExpressionRemaining = Mathf.Max(0f, _hitExpressionRemaining - unscaledDelta);
+                if (_hitExpressionRemaining <= 0f && _useHitExpression)
+                    SetExpressionNormal();
+            }
+
             if (_hitFlashRemaining > 0f)
             {
                 _hitFlashRemaining = Mathf.Max(0f, _hitFlashRemaining - unscaledDelta);
-                if (_hitFlashRemaining > 0f)
+                if (_combatOneShotRemaining > 0f)
+                _combatOneShotRemaining = Mathf.Max(0f, _combatOneShotRemaining - unscaledDelta);
+
+            if (_hitExpressionRemaining > 0f)
+            {
+                _hitExpressionRemaining = Mathf.Max(0f, _hitExpressionRemaining - unscaledDelta);
+                if (_hitExpressionRemaining <= 0f && _useHitExpression)
+                    SetExpressionNormal();
+            }
+
+            if (_hitFlashRemaining > 0f)
                     ApplyHitFlash(_hitFlashRemaining / HitFlashDurationSeconds);
                 else
                     RestoreBaseRendererColors();
@@ -415,6 +646,8 @@ namespace MmorpgClient.World
             _feelElapsed = 0f;
             _hitStopRemaining = 0f;
             _hitFlashRemaining = 0f;
+            _hitExpressionRemaining = 0f;
+            _combatOneShotRemaining = 0f;
             if (_animator != null) _animator.speed = _requestedPlaybackSpeed;
             RestoreBaseRendererColors();
             ApplyTransformFeel(Vector2.one, Vector3.zero);

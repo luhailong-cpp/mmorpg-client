@@ -13,7 +13,12 @@ namespace MmorpgClient.Game.Battle
     {
         public ulong Seq { get; }
         public ulong SenderPlayerId { get; }
-        public string SenderName { get; }
+        private readonly string _senderName;
+
+        // 服务端查不到名字时发空串，这里按读取时的语种显示「参战道友」或「观战道友」，切语种后已收到的消息也跟着变。
+        public string SenderName => _senderName.Length > 0 ? _senderName
+            : (Role == BattleSpectateChatRole.Participant ? UiText.Get(UiTextIds.GAME_BATTLE_0176) : UiText.Get(UiTextIds.GAME_BATTLE_0177));
+
         public BattleSpectateChatRole Role { get; }
         public string Content { get; }
         public ulong CreatedMs { get; }
@@ -28,9 +33,7 @@ namespace MmorpgClient.Game.Battle
         {
             Seq = seq;
             SenderPlayerId = senderPlayerId;
-            SenderName = string.IsNullOrWhiteSpace(senderName)
-                ? (role == BattleSpectateChatRole.Participant ? UiText.Get(UiTextIds.GAME_BATTLE_0176) : UiText.Get(UiTextIds.GAME_BATTLE_0177))
-                : senderName.Trim();
+            _senderName = string.IsNullOrWhiteSpace(senderName) ? string.Empty : senderName.Trim();
             Role = role;
             Content = content ?? string.Empty;
             CreatedMs = createdMs;
@@ -494,11 +497,15 @@ namespace MmorpgClient.Game.Battle
 
         // ── 内部工具 ────────────────────────────────────────
 
+        // 自己那条由发送应答先到，它前面可能还有别人的消息没拉过来：按序号插到该在的位置，拉取水位只在没有空档时跟着走，
+        // 否则下一次从自己这条之后拉起，空档里别人的消息就再也看不到了。
         private void AppendMessage(BattleSpectateChatEntry entry)
         {
             if (entry == null || !_seenSeqs.Add(entry.Seq)) return;
-            _messages.Add(entry);
-            if (entry.Seq > LatestSeq) LatestSeq = entry.Seq;
+            int at = _messages.Count;
+            while (at > 0 && _messages[at - 1].Seq > entry.Seq) at--;
+            _messages.Insert(at, entry);
+            if (entry.Seq == LatestSeq + 1UL) LatestSeq = entry.Seq;
             if (_messages.Count > MaxRetainedMessages)
             {
                 int remove = _messages.Count - MaxRetainedMessages;

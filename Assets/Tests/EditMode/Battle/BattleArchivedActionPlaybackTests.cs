@@ -322,6 +322,57 @@ namespace MmorpgClient.Tests.EditMode.Battle
             Assert.That(QdaoActionResources.ResidentClipCount, Is.EqualTo(baseline));
         }
 
+        [Test]
+        public void SkeletalRigSkipsArchivedStripsFlashAndAfterimages()
+        {
+            int baselineClips = QdaoActionResources.ResidentClipCount;
+            var rigField = typeof(BattleUnitView).GetField("_skeletalRig", HiddenInstance);
+            var dummyRig = System.Runtime.CompilerServices.RuntimeHelpers.GetUninitializedObject(rigField.FieldType);
+            typeof(BattleUnitView).GetProperty("CharacterId").SetValue(_view, "00_reference_topright_boy");
+            Body.sprite = null;
+            Body.enabled = false;
+            var flash = _view.Root.Find("Body/Flash").GetComponent<Image>();
+            flash.sprite = null;
+            flash.color = new Color(1f, 1f, 1f, 0f);
+            rigField.SetValue(_view, dummyRig);
+
+            var ghosts = new BattleAfterimagePool(_layer.GetComponent<RectTransform>());
+            _view.Fx = new BattleFxPlayer(null);
+            _view.Ghosts = ghosts;
+            try
+            {
+                Assert.That(_view.ActionDurationSeconds("attack"), Is.EqualTo(BattleUnitView.AttackActionSeconds).Within(.0001f));
+                Assert.That(_view.ActionDurationSeconds("cast"), Is.EqualTo(BattleUnitView.CastActionSeconds).Within(.0001f));
+
+                int attackHits = 0;
+                _view.PlayAttackLunge(new Vector2(700f, 250f), () => attackHits++);
+                Advance(BattleUnitView.AttackActionSeconds + .05f);
+                Assert.That(attackHits, Is.EqualTo(1));
+                Assert.That(Body.sprite, Is.Null);
+                Assert.That(flash.sprite, Is.Null);
+                Assert.That(ghosts.ActiveCount, Is.Zero);
+                Assert.That(QdaoActionResources.ResidentClipCount, Is.EqualTo(baselineClips));
+
+                int castReleases = 0;
+                _view.PlayCast(() => castReleases++);
+                Advance(BattleUnitView.CastActionSeconds + .05f);
+                Assert.That(castReleases, Is.EqualTo(1));
+                Assert.That(QdaoActionResources.ResidentClipCount, Is.EqualTo(baselineClips));
+
+                _view.PlayHit(true);
+                Advance(.02f);
+                Assert.That(Body.sprite, Is.Null);
+                Assert.That(flash.sprite, Is.Null);
+                Assert.That(flash.color.a, Is.Zero);
+                Assert.That(QdaoActionResources.ResidentClipCount, Is.EqualTo(baselineClips));
+            }
+            finally
+            {
+                rigField.SetValue(_view, null);
+                ghosts.Dispose();
+            }
+        }
+
         private Image Body => _view.Root.Find("Body").GetComponent<Image>();
         private object Invoke(string method, params object[] args)
             => typeof(BattleUnitView).GetMethod(method, HiddenInstance).Invoke(_view, args);

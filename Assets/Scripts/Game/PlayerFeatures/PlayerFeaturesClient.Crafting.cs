@@ -165,6 +165,8 @@ namespace MmorpgClient.Game.PlayerFeatures
             {
                 Choice = preview.Choice.Clone(), RulesFingerprint = preview.RulesFingerprint,
                 ExpectedForgeRevision = preview.ExpectedForgeRevision, ClientRequestId = key,
+                // 愿付的每手代打费上限 = 玩家确认的这份预览的报价:提交时宗师收得更贵(调了价、已经不同队),服务器拒绝、什么都不扣。
+                MaxProxyFeeGold = preview.ProxyFeeGold,
             };
             string record = Convert.ToBase64String(request.ToByteArray());
             try { EquipmentCraftRecovery.Save(playerId, record); }

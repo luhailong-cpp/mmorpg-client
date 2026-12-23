@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Runtime.CompilerServices;
 using MmorpgClient.Localization.Generated;
 
 namespace MmorpgClient.Localization
@@ -158,6 +159,49 @@ namespace MmorpgClient.Localization
 
             var pack = LocalePack.Parser.ParseFrom(bytes);
             LoadPack(pack, asFallback);
+        }
+
+        /// <summary>
+        /// 换上新的活动语种包，返回「换之前查得到的每条文案对象 → 同一条目在新语种下的文案」，
+        /// 供界面把仍显示旧语种的标签就地换掉（UI 文案、Tip 文案、配置表文字三类都在内）。
+        /// 对照按字符串对象本身建立，不按内容：不同编号可能中文相同、英文不同，按内容会换错；
+        /// <see cref="TryGetUiText"/> 每次返回快照里的同一个对象，所以标签上的对象认得出是哪一条。
+        /// 首次加载（之前没有任何快照）返回空表。
+        /// </summary>
+        public IReadOnlyDictionary<string, string> SwitchActivePackBytes(byte[] bytes)
+        {
+            Snapshot previousActive = _active;
+            Snapshot previousFallback = _fallback;
+            LoadPackBytes(bytes, asFallback: false);
+
+            var replacements = new Dictionary<string, string>(SameStringObject.Instance);
+            AddReplacements(previousActive, replacements);
+            if (previousFallback != previousActive) AddReplacements(previousFallback, replacements);
+            return replacements;
+        }
+
+        private void AddReplacements(Snapshot previous, Dictionary<string, string> replacements)
+        {
+            if (previous == null) return;
+            foreach (var entry in previous.UiTexts)
+                if (entry.Value.Length > 0 && TryGetUiText(entry.Key, out string text) && !ReferenceEquals(text, entry.Value))
+                    replacements[entry.Value] = text;
+            foreach (var entry in previous.TipTexts)
+                if (entry.Value.Length > 0 && TryGetTipText(entry.Key, out string text) && !ReferenceEquals(text, entry.Value))
+                    replacements[entry.Value] = text;
+            foreach (var entry in previous.TableTexts)
+                if (entry.Value.Length > 0
+                    && TryGetTableText(entry.Key.TableName, entry.Key.RowId, entry.Key.FieldName, out string text)
+                    && !ReferenceEquals(text, entry.Value))
+                    replacements[entry.Value] = text;
+        }
+
+        /// <summary>按对象身份比较字符串（Unity 的 .NET Standard 2.1 没有 <c>ReferenceEqualityComparer</c>）。</summary>
+        private sealed class SameStringObject : IEqualityComparer<string>
+        {
+            public static readonly SameStringObject Instance = new SameStringObject();
+            public bool Equals(string x, string y) => ReferenceEquals(x, y);
+            public int GetHashCode(string text) => RuntimeHelpers.GetHashCode(text);
         }
 
         /// <summary>按常量 ID 查询 UI 文案（当前语种 → 默认语种兜底）。</summary>

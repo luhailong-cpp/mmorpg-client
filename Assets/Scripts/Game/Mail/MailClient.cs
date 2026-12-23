@@ -108,11 +108,14 @@ namespace MmorpgClient.Game.Mail
         private void Disconnected(){if(_disposed)return;++_generation;_waiting=false;_state.Reset();}
         public static MailMessage Map(MailView value)
         {
+            // 没有附件的个人邮件是通知(例如赠礼收回、赠礼退款),不是奖励:归到「系统」,寄件人写「系统来信」。
+            bool isReward = value.Kind == MailKind.Personal &&
+                (value.Attachments?.Currencies.Count > 0 || value.Attachments?.Items.Count > 0);
             uint senderTextId = value.Kind == MailKind.Guild
                 ? UiTextIds.SERVER_MAIL_SENDER_GUILD
-                : value.Kind == MailKind.System
-                    ? UiTextIds.SERVER_MAIL_SENDER_SYSTEM
-                    : UiTextIds.SERVER_MAIL_SENDER_REWARD;
+                : isReward
+                    ? UiTextIds.SERVER_MAIL_SENDER_REWARD
+                    : UiTextIds.SERVER_MAIL_SENDER_SYSTEM;
             var result = new MailMessage
             {
                 Id = value.MailId.ToString(CultureInfo.InvariantCulture),
@@ -122,7 +125,7 @@ namespace MmorpgClient.Game.Mail
                 Body = UiText.ResolveServerText(value.Body, allowLocalizedToken: true),
                 SenderTextId = senderTextId,
                 Sender = UiText.Get(senderTextId),
-                Category = value.Kind == MailKind.Personal ? MailCategory.Reward : MailCategory.System,
+                Category = isReward ? MailCategory.Reward : MailCategory.System,
                 SentAt = (long)Math.Min(value.SentMs / 1000, (ulong)long.MaxValue),
                 ExpiresAt = (long)Math.Min(value.ExpireMs / 1000, (ulong)long.MaxValue),
                 IsRead = value.IsRead,

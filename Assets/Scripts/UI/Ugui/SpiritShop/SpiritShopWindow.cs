@@ -772,7 +772,8 @@ namespace MmorpgClient.UI.Ugui.SpiritShop
                 else if (focused)
                     pDisplayName += UiText.Get(UiTextIds.UI_SPIRITSHOP_0019);
                 string pDiscountTag = SpiritShopModels.ComputeDiscountLabel(goods.UnitPrice, goods.OriginalPrice);
-                if (!string.IsNullOrEmpty(pDiscountTag) && !pDisplayName.Contains(UiText.Get(UiTextIds.GAME_MYSTERYMERCHANT_0016), StringComparison.Ordinal))
+                // 角标里已写着同样的折扣就不再重复（按算出的折扣文字判，不按「折」字判：英文没有这个字，商品名里也可能有）。
+                if (!string.IsNullOrEmpty(pDiscountTag) && !pDisplayName.Contains(pDiscountTag, StringComparison.Ordinal))
                     pDisplayName += $"  [{pDiscountTag}]";
 
                 var pTitle = Text(card.transform, pDisplayName, pTextX, 10f, pTextW, 34f, 23f, featured ? GoldAccent : Ink);
@@ -857,7 +858,7 @@ namespace MmorpgClient.UI.Ugui.SpiritShop
             else if (focused)
                 displayName += UiText.Get(UiTextIds.UI_SPIRITSHOP_0019);
             string discountTag = SpiritShopModels.ComputeDiscountLabel(goods.UnitPrice, goods.OriginalPrice);
-            if (!string.IsNullOrEmpty(discountTag) && !displayName.Contains(UiText.Get(UiTextIds.GAME_MYSTERYMERCHANT_0016), StringComparison.Ordinal))
+            if (!string.IsNullOrEmpty(discountTag) && !displayName.Contains(discountTag, StringComparison.Ordinal))
                 displayName += $"  [{discountTag}]";
 
             var title = Text(card.transform, displayName, textX, 12f, textW, 38f, 28f, featured ? GoldAccent : Ink);

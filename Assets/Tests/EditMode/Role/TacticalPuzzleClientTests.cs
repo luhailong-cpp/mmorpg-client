@@ -6,6 +6,7 @@ using Google.Protobuf;
 using MmorpgClient.Game.Battle;
 using MmorpgClient.Game.TacticalPuzzle;
 using MmorpgClient.Net.Generated;
+using MmorpgClient.Table;
 using NUnit.Framework;
 
 namespace MmorpgClient.Tests.EditMode.Role
@@ -47,6 +48,15 @@ namespace MmorpgClient.Tests.EditMode.Role
             }
         }
 
+        /// <summary>可禁技能与技能名读 RankedPreset、Skill 两张表，用随包的真实表。</summary>
+        [OneTimeSetUp]
+        public void LoadPresetTables()
+        {
+            string tablesDir = Path.Combine(UnityEngine.Application.streamingAssetsPath, ClientTableBootstrap.StreamingTablesFolder);
+            RankedPresetTableManager.Instance.Load(tablesDir, useBinary: true);
+            SkillTableManager.Instance.Load(tablesDir, useBinary: true);
+        }
+
         [Test]
         public void Models_ValidateDraft_EnforcesAllBoundsAndWhitelists()
         {
@@ -61,8 +71,11 @@ namespace MmorpgClient.Tests.EditMode.Role
             Assert.That(TacticalPuzzleModels.DescribeSpecBrief(spec), Does.Contain("火灵脉").And.Contain("禁:天崩裂岳"));
 
             // V1.5 非所选预设携带技能禁止设为禁招
-            var badBan = spec.Clone(); badBan.BannedSkillId = 10020u; // 属于 102 控场，不在 101 预设内
+            var badBan = spec.Clone(); badBan.BannedSkillId = 10023u; // 102 控场带着，所选的 101 破阵没带
             Assert.That(TacticalPuzzleModels.ValidateSpec(badBan, out _), Is.False);
+            // 可禁名单就是预设表行里的技能，不另抄一份：预设换技能后跟着变
+            Assert.That(TacticalPuzzleModels.GetAvailableBanSkills(102u, 0u),
+                Is.EqualTo(RankedPresetTableManager.Instance.FindById(102u).SkillIds));
             var badLeyline = spec.Clone(); badLeyline.LeylineElement = (TournamentLeylineElement)9;
             Assert.That(TacticalPuzzleModels.ValidateSpec(badLeyline, out _), Is.False);
 
@@ -110,7 +123,11 @@ namespace MmorpgClient.Tests.EditMode.Role
 
             Assert.That(TacticalPuzzleModels.TryParsePuzzleCardId("#PUZ:0#", out _), Is.False);
             Assert.That(TacticalPuzzleModels.TryParsePuzzleCardId("#TJC:123#", out _), Is.False);
-            Assert.That(TacticalPuzzleModels.DeriveHonorTitle(3u), Is.EqualTo("万象棋圣"));
+            // 档位与服务端 puzzle.DeriveHonor 对齐：1 初试棋局、2 妙手破局、3 破局国手、4 奇局宗师。
+            Assert.That(TacticalPuzzleModels.DeriveHonorTitle(1u), Is.EqualTo("初试棋局"));
+            Assert.That(TacticalPuzzleModels.DeriveHonorTitle(2u), Is.EqualTo("妙手破局"));
+            Assert.That(TacticalPuzzleModels.DeriveHonorTitle(3u), Is.EqualTo("破局国手"));
+            Assert.That(TacticalPuzzleModels.DeriveHonorTitle(4u), Is.EqualTo("奇局宗师"));
             Assert.That(TacticalPuzzleModels.FormatClearRate(10u, 3u), Is.EqualTo("破局率 30%（3/10）"));
             Assert.That(TacticalPuzzleModels.EnemyBuffName(4u), Does.Contain("反震"));
             for (uint tip = 16064u; tip <= 16072u; tip++)
@@ -187,7 +204,7 @@ namespace MmorpgClient.Tests.EditMode.Role
             Assert.That(client.RequestList(Match.TacticalPuzzleListTab.MyCreated, 0u, 0u, 20u, force: true), Is.True);
             net.Flush();
             Assert.That(client.Puzzles.Count, Is.EqualTo(1));
-            Assert.That(client.Profile?.HonorTitle, Is.EqualTo("破局国手"));
+            Assert.That(client.Profile?.HonorTitle, Is.EqualTo("初试棋局"));
 
             // 2. Save draft
             now = 20f;

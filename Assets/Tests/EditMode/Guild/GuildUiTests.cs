@@ -570,6 +570,27 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
             Assert.That(_client.RefreshQueued, Is.False);
             Assert.That(assets, Is.EqualTo(0));
         }
+        [Test] public void EmblemUnlockRefundingPushReachesTheBuyerEvenAfterTheGuildIsGone()
+        {
+            // 帮会就是在扣款途中解散的,推送到的时候本人多半已经没有帮会。
+            Empty(); int assets = 0; _client.AssetsChanged += () => assets++;
+            _net.Push(MessageIds.NotifyGuildChanged, new GuildChangedS2C
+                { GuildId = 555, Kind = GuildChangeKind.EmblemUnlockRefunding, TargetPlayerId = 1 });
+            Assert.That(_client.Status, Is.EqualTo(UiText.Get(UiTextIds.GAME_GUILD_0341)));
+            Assert.That(_client.RefreshQueued, Is.False);
+            Assert.That(assets, Is.EqualTo(1), "灵石已扣走,重拉背包");
+        }
+        [TestCase(GuildAssetOrderStatus.Applied, 0u, UiTextIds.GAME_GUILD_0201, 1)]
+        [TestCase(GuildAssetOrderStatus.Applied, (uint)guild_error.KGuildNotFound, UiTextIds.GAME_GUILD_0341, 1)]
+        [TestCase(GuildAssetOrderStatus.Pending, 0u, UiTextIds.GAME_GUILD_0202, 0)]
+        public void EmblemUnlockReplySaysUnlockedOnlyWhenItWasPlaced(GuildAssetOrderStatus status, uint reason, uint text, int bagReloads)
+        {
+            Load(); int assets = 0; _client.AssetsChanged += () => assets++;
+            _client.UnlockGuildEmblem(2, 180);
+            _net.Reply(new UnlockGuildEmblemResponse { OpId = 9, EmblemId = 2, CostDiamond = 180, Status = status, ReasonTipId = reason });
+            Assert.That(_client.Status, Is.EqualTo(UiText.Get(text)));
+            Assert.That(assets, Is.EqualTo(bagReloads));
+        }
         [Test] public void BackgroundEmblemUnlockReloadsOnlyTheBuyersBag()
         {
             Load(); int assets = 0; _client.AssetsChanged += () => assets++;

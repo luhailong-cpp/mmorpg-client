@@ -24,6 +24,7 @@ namespace MmorpgClient.UI.Ugui.TravelPass
         private TravelPassClient _client;
         private TravelPassWindow _window;
         private bool _available;
+        private bool _giftAvailable;
 
         public TravelPassWindow Window => _window;
         public TravelPassClient Client => _client;
@@ -61,6 +62,13 @@ namespace MmorpgClient.UI.Ugui.TravelPass
                 _window.Hide();
                 return;
             }
+            // 赠礼按钮看角色形象快照（本区开不开放），它可能比手记的状态晚到：变了就重画。
+            bool giftAvailable = AppearanceUiRoot.Instance?.CosmeticGiftAvailable ?? false;
+            if (_window.IsVisible && giftAvailable != _giftAvailable)
+            {
+                _giftAvailable = giftAvailable;
+                _window.Render();
+            }
             if (!_window.IsVisible || CityPanelRegistry.IsTyping()) return;
             bool esc = false;
 #if ENABLE_INPUT_SYSTEM
@@ -87,6 +95,9 @@ namespace MmorpgClient.UI.Ugui.TravelPass
             _available = _game != null && _game.InGame && _game.IsGateReady && !battleLayer && (_client?.IsSupported ?? false);
             if (!_available || _window == null) return;
             CityPanelRegistry.HideOthers(this);
+            // 进场时那次形象快照没拉到的话在这里补拉，否则赠礼按钮一直不出现。
+            var appearance = AppearanceUiRoot.Instance?.Client;
+            if (appearance != null && appearance.Info == null) appearance.RequestInfo();
             _window.Show();
         }
 

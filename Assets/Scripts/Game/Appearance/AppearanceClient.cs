@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using Google.Protobuf;
 using MmorpgClient.Game.Battle;
+using MmorpgClient.Game.RewardedAd;
 using MmorpgClient.Net;
 using MmorpgClient.Net.Generated;
 using MmorpgClient.Localization;
@@ -24,18 +25,20 @@ namespace MmorpgClient.Game.Appearance
         public uint ClaimCityCelebrationGift { get; }
         public uint NotifyCityCelebration { get; }
         public uint SendCosmeticGift { get; }
+        public uint NotifyCosmeticGiftSendResult { get; }
 
         public bool IsSupported => Get != 0 && Switch != 0 && StartTrial != 0 && CancelTrial != 0;
         public bool IsCosmeticsSupported => IsSupported && EquipPetCosmetic != 0 && EquipSkillVfx != 0;
         public bool IsSeriesBundleSupported => IsSupported && BuySeriesBundle != 0;
         public bool IsShowcaseSupported => IsSupported && EquipShowcaseCosmetic != 0;
         public bool IsCelebrationSupported => IsSupported && CastCityCelebration != 0 && ClaimCityCelebrationGift != 0;
-        public bool IsGiftSupported => IsSupported && SendCosmeticGift != 0;
+        // 送礼先回「已受理」、结果随后推送：没有推送的消息号就收不到结果，按不支持处理。
+        public bool IsGiftSupported => IsSupported && SendCosmeticGift != 0 && NotifyCosmeticGiftSendResult != 0;
 
         public AppearanceMessageIds(uint get, uint @switch, uint startTrial, uint cancelTrial, uint notifyState,
             uint equipPetCosmetic = 0, uint equipSkillVfx = 0, uint buySeriesBundle = 0,
             uint equipShowcaseCosmetic = 0, uint castCityCelebration = 0, uint claimCityCelebrationGift = 0,
-            uint notifyCityCelebration = 0, uint sendCosmeticGift = 0)
+            uint notifyCityCelebration = 0, uint sendCosmeticGift = 0, uint notifyCosmeticGiftSendResult = 0)
         {
             Get = get;
             Switch = @switch;
@@ -50,6 +53,7 @@ namespace MmorpgClient.Game.Appearance
             ClaimCityCelebrationGift = claimCityCelebrationGift;
             NotifyCityCelebration = notifyCityCelebration;
             SendCosmeticGift = sendCosmeticGift;
+            NotifyCosmeticGiftSendResult = notifyCosmeticGiftSendResult;
         }
 
         public static AppearanceMessageIds Generated => new AppearanceMessageIds(
@@ -65,13 +69,43 @@ namespace MmorpgClient.Game.Appearance
             SceneAppearanceClientPlayerRpc.CastCityCelebrationMessageId,
             SceneAppearanceClientPlayerRpc.ClaimCityCelebrationGiftMessageId,
             SceneAppearanceClientPlayerRpc.NotifyCityCelebrationMessageId,
-            SceneAppearanceClientPlayerRpc.SendCosmeticGiftMessageId);
+            SceneAppearanceClientPlayerRpc.SendCosmeticGiftMessageId,
+            SceneAppearanceClientPlayerRpc.NotifyCosmeticGiftSendResultMessageId);
     }
 
     /// <summary>角色形象系统的纯规则与文案函数（不引用 UnityEngine，EditMode 测试直接调用）。</summary>
     public static class AppearanceModels
     {
         public static string TrialExpiredText => UiText.Get(UiTextIds.GAME_APPEARANCE_0076);
+
+        /// <summary>
+        /// 本包的发行渠道写进送礼请求。服务端按同一张表（ClientDistributionPolicy.Resolve 的 GiftingEnabled）拒收不开放赠礼的渠道，
+        /// 认不出的渠道报 Unspecified，服务端一律拒收（fail-closed）。
+        /// </summary>
+        public static global::CosmeticGiftClientChannel ToCosmeticGiftClientChannel(ClientDistributionChannel channel) => channel switch
+        {
+            ClientDistributionChannel.WechatMinigameUnlicensed => global::CosmeticGiftClientChannel.WechatMinigameUnlicensed,
+            ClientDistributionChannel.DouyinMinigameUnlicensed => global::CosmeticGiftClientChannel.DouyinMinigameUnlicensed,
+            ClientDistributionChannel.GlobalIos => global::CosmeticGiftClientChannel.GlobalIos,
+            ClientDistributionChannel.GlobalAndroid => global::CosmeticGiftClientChannel.GlobalAndroid,
+            ClientDistributionChannel.SteamPc => global::CosmeticGiftClientChannel.SteamPc,
+            _ => global::CosmeticGiftClientChannel.Unspecified,
+        };
+
+        /// <summary>
+        /// 把某个形象送给好友的价（真实灵石）；0 = 现在不能送（不开放卡换、百宝阁没在单卖形象卡、目录里没有）。
+        /// 价只认服务端下发的，本端不另记一份。
+        /// </summary>
+        public static ulong CharacterGiftPrice(global::PlayerAppearanceInfo info, string appearanceId)
+        {
+            if (info == null || string.IsNullOrWhiteSpace(appearanceId)) return 0ul;
+            foreach (var item in info.Appearances)
+            {
+                if (string.Equals(item.AppearanceId, appearanceId, StringComparison.Ordinal))
+                    return item.CardUnlockable ? info.CharacterGiftPriceDiamond : 0ul;
+            }
+            return 0ul;
+        }
 
         /// <summary>按与服务端一致的低位在前紧凑位图读取第 bitIndex 位（越界返回 false）。</summary>
         public static bool IsBitSet(byte[] bits, int bitIndex)
@@ -152,6 +186,10 @@ namespace MmorpgClient.Game.Appearance
     {
         public const float MinInfoIntervalSeconds = 2.0f;
         public const float MinActionIntervalSeconds = 0.8f;
+        // 好友赠礼回「已受理」之后，这么久没收到结果推送就用同一个请求号重发（服务端问好友服务的截止是 6.5 秒）；
+        // 重发这么多次还没有结果就放开按钮、提示稍后再试；之后才到的成交推送会补一条成交提示并重拉快照。
+        public const float GiftResultWaitSeconds = 10f;
+        public const int MaxGiftResultResends = 6;
 
         public static string UnsupportedMessage => UiText.Get(UiTextIds.GAME_APPEARANCE_0113);
         public static string NotConnectedMessage => UiText.Get(UiTextIds.GAME_AFKPASS_0032);
@@ -179,6 +217,10 @@ namespace MmorpgClient.Game.Appearance
         private float _nextInfoAt = float.NegativeInfinity;
         private float _nextActionAt = float.NegativeInfinity;
         private bool _infoQueued;
+        private int _giftAttempt;
+        private global::SendCosmeticGiftRequest _awaitingGift;
+        private float _awaitingGiftResendAt;
+        private int _awaitingGiftResends;
 
         public event Action Changed;
         public event Action<string> Notice;
@@ -208,6 +250,14 @@ namespace MmorpgClient.Game.Appearance
         public bool IsShowcaseSupported => _messageIds.IsShowcaseSupported;
         public bool IsCelebrationSupported => _messageIds.IsCelebrationSupported;
         public bool IsGiftSupported => _messageIds.IsGiftSupported;
+
+        /// <summary>
+        /// 能不能显示、能不能发起好友赠礼（M-8，所有入口共用这一个判断）：协议齐全，本包的发行渠道开放，
+        /// 并且服务端说本区开放（区服发行开关，随快照下发；还没拿到快照按不开放）。
+        /// </summary>
+        public bool CosmeticGiftAvailable => IsGiftSupported && ClientDistributionPolicy.Current.GiftingEnabled
+            && (Info?.CosmeticGiftSendEnabled ?? false);
+
         public bool Ready => IsSupported && !_disposed && _net.IsReady && _net.PlayerId != 0;
 
         public ulong ServerNowSec
@@ -240,6 +290,8 @@ namespace MmorpgClient.Game.Appearance
                 _net.RegisterNotify(_messageIds.NotifyState, HandleAppearanceStateNotify);
             if (_messageIds.NotifyCityCelebration != 0)
                 _net.RegisterNotify(_messageIds.NotifyCityCelebration, HandleCityCelebrationNotify);
+            if (_messageIds.NotifyCosmeticGiftSendResult != 0)
+                _net.RegisterNotify(_messageIds.NotifyCosmeticGiftSendResult, HandleCosmeticGiftSendResultNotify);
             if (!IsSupported) SetStatus(UnsupportedMessage, false);
         }
 
@@ -882,9 +934,12 @@ namespace MmorpgClient.Game.Appearance
         {
             if (_disposed) return false;
             ObserveConnection();
-            if (!IsGiftSupported) return RejectLocally(UiText.Get(UiTextIds.GAME_APPEARANCE_0160));
             if (!Ready) return RejectLocally(NotConnectedMessage);
             if (RequiresReconnect) return RejectLocally(RecoveryMessage);
+            // 刚重连、快照还没回来时不知道本区开没开（弹窗可能还开着），说「稍后再试」，别说成「没开放」。
+            if (Info == null) return RejectLocally(AppearanceModels.DescribeTip((uint)appearance_error.KCosmeticGiftServiceUnavailable));
+            // 无版号国内小游戏包、没开放赠礼的区（M-8）：界面本就不显示入口，这里再挡一次；服务端按本区开关与请求里的渠道同样拒收。
+            if (!CosmeticGiftAvailable) return RejectLocally(UiText.Get(UiTextIds.GAME_APPEARANCE_0160));
             if (ActionPending) return false;
             if (targetPlayerId == 0ul || targetPlayerId == _net.PlayerId)
                 return RejectLocally(AppearanceModels.DescribeTip((uint)appearance_error.KCosmeticGiftInvalidTarget));
@@ -908,46 +963,63 @@ namespace MmorpgClient.Game.Appearance
                 TargetIdU32 = targetIdU32,
                 TargetIdStr = targetIdStr ?? string.Empty,
                 ExpectedPriceDiamond = expectedPriceDiamond,
+                ClientChannel = AppearanceModels.ToCosmeticGiftClientChannel(ClientDistributionPolicy.Current.Channel),
             };
-            int attempt = 0;
-            bool resent = false;
-            void Send()
-            {
-                int mine = ++attempt;
-                _net.Call(_messageIds.SendCosmeticGift, request, global::SendCosmeticGiftResponse.Parser,
-                    response =>
-                    {
-                        if (!IsCurrent(generation) || mine != attempt) return;
-                        ActionPending = false;
-                        uint tipId = response.ErrorMessage?.Id ?? 0;
-                        if (tipId != 0)
-                        {
-                            HandleWriteTip("SendCosmeticGift", tipId);
-                            return;
-                        }
-                        if (Info != null)
-                        {
-                            Info.DiamondBalance = response.DiamondBalance;
-                            Info.CosmeticGiftSentThisWeek = response.SentThisWeek;
-                            if (response.WeeklyLimit > 0u) Info.CosmeticGiftWeeklyLimit = response.WeeklyLimit;
-                        }
-                        SetStatus(UiText.Format(UiTextIds.GAME_APPEARANCE_0162,response.SpentDiamond,response.SentThisWeek,response.WeeklyLimit), false);
-                        Changed?.Invoke();
-                    },
-                    error =>
-                    {
-                        if (!IsCurrent(generation) || mine != attempt) return;
-                        if (!resent && ClientRequestKeys.ShouldResendOnce(error))
-                        {
-                            resent = true;
-                            Send();
-                            return;
-                        }
-                        HandleWriteTransportError(error, resent);
-                    });
-            }
-            Send();
+            _awaitingGiftResends = 0;
+            SendGiftAttempt(request, generation, resent: false);
             return true;
+        }
+
+        // 发一次送礼请求。服务端要先问好友服务（7 天好友、无拉黑），所以通常先回 Pending：结果随后由
+        // HandleCosmeticGiftSendResultNotify 收到；推送没来，Tick 到点用同一个请求号重发（服务端按请求号去重，不会扣两次）。
+        private void SendGiftAttempt(global::SendCosmeticGiftRequest request, int generation, bool resent)
+        {
+            int mine = ++_giftAttempt;
+            _net.Call(_messageIds.SendCosmeticGift, request, global::SendCosmeticGiftResponse.Parser,
+                response =>
+                {
+                    if (!IsCurrent(generation) || mine != _giftAttempt) return;
+                    uint tipId = response.ErrorMessage?.Id ?? 0;
+                    if (tipId == 0 && response.Pending)
+                    {
+                        _awaitingGift = request;
+                        _awaitingGiftResendAt = _clock() + GiftResultWaitSeconds;
+                        return;
+                    }
+                    FinishGift(tipId, response.SpentDiamond, response.DiamondBalance, response.SentThisWeek, response.WeeklyLimit);
+                },
+                error =>
+                {
+                    if (!IsCurrent(generation) || mine != _giftAttempt) return;
+                    if (!resent && ClientRequestKeys.ShouldResendOnce(error))
+                    {
+                        SendGiftAttempt(request, generation, resent: true);
+                        return;
+                    }
+                    _awaitingGift = null;
+                    HandleWriteTransportError(error, resent);
+                });
+        }
+
+        // 一单送礼有了结论（同步应答或结果推送）：放开按钮，成交就更新余额与本周次数。还在路上的重发应答从此不再作数。
+        private void FinishGift(uint tipId, ulong spentDiamond, ulong diamondBalance, uint sentThisWeek, uint weeklyLimit)
+        {
+            ++_giftAttempt;
+            _awaitingGift = null;
+            ActionPending = false;
+            if (tipId != 0)
+            {
+                HandleWriteTip("SendCosmeticGift", tipId);
+                return;
+            }
+            if (Info != null)
+            {
+                Info.DiamondBalance = diamondBalance;
+                Info.CosmeticGiftSentThisWeek = sentThisWeek;
+                if (weeklyLimit > 0u) Info.CosmeticGiftWeeklyLimit = weeklyLimit;
+            }
+            SetStatus(UiText.Format(UiTextIds.GAME_APPEARANCE_0162,spentDiamond,sentThisWeek,weeklyLimit), false);
+            Changed?.Invoke();
         }
 
         public void HandleSceneEntered()
@@ -970,6 +1042,19 @@ namespace MmorpgClient.Game.Appearance
             ObserveConnection();
             float now = _clock();
             if (_infoQueued && Ready && !InfoPending && now >= _nextInfoAt) SendInfo(now);
+            if (_awaitingGift != null && Ready && now >= _awaitingGiftResendAt)
+            {
+                if (_awaitingGiftResends >= MaxGiftResultResends)
+                {
+                    FinishGift((uint)appearance_error.KCosmeticGiftServiceUnavailable, 0ul, 0ul, 0u, 0u);
+                }
+                else
+                {
+                    ++_awaitingGiftResends;
+                    _awaitingGiftResendAt = now + GiftResultWaitSeconds;
+                    SendGiftAttempt(_awaitingGift, _generation, resent: false);
+                }
+            }
             ulong serverNow = ServerNowSec;
             if (serverNow > 0ul)
             {
@@ -1008,6 +1093,29 @@ namespace MmorpgClient.Game.Appearance
                 Notice?.Invoke(AppearanceModels.TrialExpiredText);
             }
             Changed?.Invoke();
+        }
+
+        private void HandleCosmeticGiftSendResultNotify(MessageContent mc)
+        {
+            if (_disposed || mc == null) return;
+            ObserveConnection();
+            if (!Ready) return;
+            global::CosmeticGiftSendResultNotify notify;
+            try { notify = global::CosmeticGiftSendResultNotify.Parser.ParseFrom(mc.SerializedMessage); }
+            catch (InvalidProtocolBufferException) { return; }
+            uint tipId = notify.ErrorMessage?.Id ?? 0;
+            if (_awaitingGift == null || notify.ClientRequestId != _awaitingGift.ClientRequestId)
+            {
+                // 不是正在等的那一单（本端已放弃等待，或断线重连过）：成交了就重拉快照，对上灵石余额与本周次数。
+                // 还要明说成交了：之前提示的是「稍后再试」，不说清楚玩家会再付一次。
+                if (tipId == 0)
+                {
+                    Notice?.Invoke(UiText.Format(UiTextIds.GAME_APPEARANCE_0162, notify.SpentDiamond, notify.SentThisWeek, notify.WeeklyLimit));
+                    RequestInfo(force: true);
+                }
+                return;
+            }
+            FinishGift(tipId, notify.SpentDiamond, notify.DiamondBalance, notify.SentThisWeek, notify.WeeklyLimit);
         }
 
         private void HandleCityCelebrationNotify(MessageContent mc)
@@ -1113,6 +1221,7 @@ namespace MmorpgClient.Game.Appearance
                 || tipId == (uint)appearance_error.KCityCelebrationNoItem
                 || tipId == (uint)appearance_error.KCityCelebrationWeeklyCapReached
                 || tipId == (uint)appearance_error.KCosmeticGiftPriceChanged
+                || tipId == (uint)appearance_error.KCosmeticGiftInvalidTarget
                 || tipId == (uint)appearance_error.KCosmeticGiftWeeklyLimitReached
                 || tipId == (uint)pet_error.KPetNotFound)
                 RequestInfo(force: true);
@@ -1175,6 +1284,7 @@ namespace MmorpgClient.Game.Appearance
             ActionPending = false;
             RequiresReconnect = false;
             _infoQueued = false;
+            _awaitingGift = null;
             SetStatus(IsSupported ? "" : UnsupportedMessage, false);
         }
 

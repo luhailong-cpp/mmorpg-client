@@ -439,8 +439,8 @@ namespace MmorpgClient.UI.Ugui.CoreLoop
                 TextAlignmentOptions.TopLeft, wrap: true, autoSize: true, minFontSize: 12f);
 
             // 6. 右侧难度选择（普通 / 困难同源双态行卡，选中态自带翠玉边+对勾）
-            QdaoMaster1to1.CreateStyledText(frame, "DiffHeading", UiText.Get(UiTextIds.UI_CORELOOP_0040).TrimEnd(' ', '·', '+'),
-                1222f, 410f, 220f, 38f, 24f, QdaoUguiTheme.GuildRichInk, QdaoUiTypographyRole.Heading,
+            QdaoMaster1to1.CreateStyledText(frame, "DiffHeading", UiText.Get(UiTextIds.UI_PETFLIP_0036),
+                1222f, 410f, 320f, 38f, 24f, QdaoUguiTheme.GuildRichInk, QdaoUiTypographyRole.Heading,
                 TextAlignmentOptions.MidlineLeft, autoSize: true, minFontSize: 15f);
 
             var rowSelSprite = QdaoMaster1to1.LoadOptionalSprite(MasterRoot, "diff_row_selected");
@@ -454,12 +454,12 @@ namespace MmorpgClient.UI.Ugui.CoreLoop
             normalImg.color = selectedCard.IsHardOnly ? new Color(0.82f, 0.82f, 0.80f, 0.65f) : Color.white;
             normalBtn.interactable = !selectedCard.IsHardOnly;
             normalBtn.onClick.AddListener(() => Select(_selectedIndex, false));
-            QdaoMaster1to1.CreateStyledText(normalBtn.transform, "NormalTag", UiText.Get(UiTextIds.UI_CORELOOP_0040),
+            QdaoMaster1to1.CreateStyledText(normalBtn.transform, "NormalTag", UiText.Get(UiTextIds.GAME_JIANGHU_0046),
                 96f, 26f, 84f, 42f, 24f, normalSelected ? QdaoUguiTheme.GuildTabCream : QdaoUguiTheme.GuildRichInk,
                 QdaoUiTypographyRole.Heading, TextAlignmentOptions.Center, autoSize: true, minFontSize: 14f);
             string normalDesc = selectedCard.IsHardOnly
                 ? UiText.Get(UiTextIds.UI_CORELOOP_0053)
-                : $"{UiText.Get(UiTextIds.UI_CORELOOP_0040)}+{selectedCard.NormalRewardUnits} · {UiText.Get(UiTextIds.UI_CORELOOP_0055)}";
+                : $"{UiText.Get(UiTextIds.UI_CORELOOP_0040)}{selectedCard.NormalRewardUnits} · {UiText.Get(UiTextIds.UI_CORELOOP_0055)}";
             QdaoMaster1to1.CreateStyledText(normalBtn.transform, "NormalDesc", normalDesc,
                 238f, 14f, 314f, 66f, 18f, QdaoUguiTheme.GuildRichInk, QdaoUiTypographyRole.Body,
                 TextAlignmentOptions.MidlineLeft, wrap: true, autoSize: true, minFontSize: 12f);
@@ -471,7 +471,7 @@ namespace MmorpgClient.UI.Ugui.CoreLoop
             hardImg.type = Image.Type.Simple;
             hardImg.color = selectedCard.HardUnlocked ? Color.white : new Color(0.88f, 0.86f, 0.82f, 0.85f);
             hardBtn.onClick.AddListener(() => Select(_selectedIndex, true));
-            QdaoMaster1to1.CreateStyledText(hardBtn.transform, "HardTag", UiText.Get(UiTextIds.UI_CORELOOP_0041),
+            QdaoMaster1to1.CreateStyledText(hardBtn.transform, "HardTag", UiText.Get(UiTextIds.UI_TRIALJOURNAL_0061),
                 96f, 26f, 84f, 42f, 24f, hardSelected ? QdaoUguiTheme.GuildTabCream : QdaoUguiTheme.GuildRichInk,
                 QdaoUiTypographyRole.Heading, TextAlignmentOptions.Center, autoSize: true, minFontSize: 14f);
             string hardDesc = selectedCard.HardUnlocked

@@ -37,8 +37,23 @@ namespace MmorpgClient.App
 
         private void Awake()
         {
+            EnsureInitialized();
+        }
+
+        private void EnsureInitialized()
+        {
+            if (_client != null && _canvasObject != null && _add != null && _notice != null) return;
             if (_instance != null && _instance != this) { Destroy(gameObject); return; }
             _instance = this;
+            if (_client != null) _client.Changed -= RefreshText;
+            var existingCanvas = transform.Find("LocalGmCurrencyCanvas");
+            if (existingCanvas != null)
+            {
+                existingCanvas.gameObject.SetActive(false);
+                existingCanvas.SetParent(null, false);
+                if (Application.isPlaying) Destroy(existingCanvas.gameObject);
+                else DestroyImmediate(existingCanvas.gameObject);
+            }
             _client = new LocalGmCurrencyClient(CurrentSession, session =>
             { _refreshSession = session; _refreshBag = _refreshShop = true; });
             _client.Changed += RefreshText;
@@ -73,6 +88,9 @@ namespace MmorpgClient.App
 
         private void Update()
         {
+            // 编辑器 Play Mode 触发 Domain Reload 后 Awake 不会重跑，非序列化字段会变空，此处按需重建。
+            if (_client == null || _canvasObject == null || _add == null) EnsureInitialized();
+            if (_client == null || _canvasObject == null || _add == null) return;
             _client.SynchronizeSession();
             var current = CurrentSession();
             // 面板只在当前会话中按需打开；断线、退出或切换角色后恢复隐藏。

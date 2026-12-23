@@ -41,6 +41,7 @@ try {
         'Assets/Tests/EditMode/Localization/LocalizationTests.cs',
         'Assets/Tests/EditMode/Localization/DiagnosticTextScanner.cs',
         'Assets/Tests/EditMode/Localization/DiagnosticTextEnglishTests.cs',
+        'Assets/Tests/EditMode/Localization/PlayerTextLiteralTests.cs',
         'Assets/Tests/EditMode/Role/RoleRenameClientTests.cs',
         'Assets/Tests/EditMode/Role/RewardedAdModelAndComplianceTests.cs'
     ) | ForEach-Object { Join-Path $ProjectPath $_ }
@@ -70,6 +71,7 @@ try {
         $fixtureSpecs = @(
             @{ Type = 'MmorpgClient.Tests.EditMode.Localization.LocalizationTests'; ExcludeMethods = @() },
             @{ Type = 'MmorpgClient.Tests.EditMode.Localization.DiagnosticTextEnglishTests'; ExcludeMethods = @() },
+            @{ Type = 'MmorpgClient.Tests.EditMode.Localization.PlayerTextLiteralTests'; ExcludeMethods = @() },
             @{ Type = 'MmorpgClient.Tests.EditMode.Role.RoleRenameClientTests'; ExcludeMethods = @('RequestRoleRenameRejectsWhenNotInGameAndPublishesOutcome') },
             @{ Type = 'MmorpgClient.Tests.EditMode.Role.RewardedAdModelAndComplianceTests'; ExcludeMethods = @() }
         )

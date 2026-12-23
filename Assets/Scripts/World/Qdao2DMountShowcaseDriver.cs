@@ -23,6 +23,7 @@ namespace MmorpgClient.World
             "sp_25_zhou_yu",
         };
 
+        private static readonly Rect HudAreaRect = new Rect(16f, 16f, 650f, 215f);
         private readonly List<Qdao2DSkeletalActorController> _riders = new List<Qdao2DSkeletalActorController>();
         private readonly List<Transform> _dismountAnchors = new List<Transform>();
         private bool _isMounted = true;
@@ -30,6 +31,12 @@ namespace MmorpgClient.World
         private float _playbackSpeed = 1.0f;
         private int _riderCycleOffset;
         private string _statusLabel = "Idle (已上马)";
+        private Camera _mainCamera;
+        private Vector3 _initialCamPos;
+        private float _initialOrthoSize = 11.8f;
+        private int _focusIndex;
+        private bool _isDraggingCamera;
+        private Vector3 _lastDragMousePos;
 
         public void SetMounts(List<Qdao2DMountController> mounts)
         {
@@ -38,8 +45,19 @@ namespace MmorpgClient.World
 
         private void Start()
         {
-            QualitySettings.vSyncCount = 0;
-            Application.targetFrameRate = 30;
+            QualitySettings.vSyncCount = 1;
+            Application.targetFrameRate = -1;
+            _mainCamera = Camera.main;
+            if (_mainCamera != null)
+            {
+                _mainCamera.clearFlags = CameraClearFlags.SolidColor;
+                _mainCamera.backgroundColor = new Color(0.42f, 0.43f, 0.45f, 1f);
+                if (_mainCamera.orthographic)
+                {
+                    _initialCamPos = _mainCamera.transform.position;
+                    _initialOrthoSize = _mainCamera.orthographicSize;
+                }
+            }
             if (_mounts.Count == 0)
             {
                 _mounts.AddRange(FindObjectsByType<Qdao2DMountController>());
@@ -56,6 +74,12 @@ namespace MmorpgClient.World
             else if (Input.GetKeyDown(KeyCode.F)) FlipAll();
             else if (Input.GetKeyDown(KeyCode.M)) ToggleMountAll();
             else if (Input.GetKeyDown(KeyCode.C)) CycleRiders();
+            else if (Input.GetKeyDown(KeyCode.Z)) FocusMount(_focusIndex, 5.5f);
+            else if (Input.GetKeyDown(KeyCode.LeftBracket)) StepFocusMount(-1);
+            else if (Input.GetKeyDown(KeyCode.RightBracket)) StepFocusMount(1);
+            else if (Input.GetKeyDown(KeyCode.Alpha0) || Input.GetKeyDown(KeyCode.Home)) ResetCameraView();
+
+            HandleCameraInspectionInput();
         }
 
         private void SpawnAndMountRiders()
@@ -169,7 +193,7 @@ namespace MmorpgClient.World
             var btnStyle = new GUIStyle(GUI.skin.button) { fontSize = 14 };
             var labelStyle = new GUIStyle(GUI.skin.label) { fontSize = 14 };
 
-            GUILayout.BeginArea(new Rect(16, 16, 650, 175), "Style 5 古彩坐骑骑乘 30fps 验收台 (6 坐骑 × 动态换骑手)", boxStyle);
+            GUILayout.BeginArea(HudAreaRect, "Style 5 古彩坐骑骑乘 30fps 验收台 (6 坐骑 × 动态换骑手)", boxStyle);
             GUILayout.Space(22);
 
             GUILayout.BeginHorizontal();
@@ -188,8 +212,138 @@ namespace MmorpgClient.World
             GUILayout.EndHorizontal();
 
             GUILayout.Space(6);
+            GUILayout.BeginHorizontal();
+            if (GUILayout.Button("单骑特写(Z)", btnStyle, GUILayout.Height(26))) FocusMount(_focusIndex, 5.5f);
+            if (GUILayout.Button("< 上一匹", btnStyle, GUILayout.Height(26))) StepFocusMount(-1);
+            if (GUILayout.Button("下一匹 >", btnStyle, GUILayout.Height(26))) StepFocusMount(1);
+            if (GUILayout.Button("全景复位(0)", btnStyle, GUILayout.Height(26))) ResetCameraView();
+            string zoomText = _mainCamera != null
+                ? $"Zoom:{_mainCamera.orthographicSize:F1} [{_focusIndex + 1}/{Mathf.Max(1, _mounts.Count)}]"
+                : "Zoom:--";
+            GUILayout.Label(zoomText, labelStyle, GUILayout.Width(160));
+            GUILayout.EndHorizontal();
+
+            GUILayout.Space(6);
             GUILayout.Label($"状态：{_statusLabel} | 播放倍率：{_playbackSpeed:F1}x | 坐骑数：{_mounts.Count}", labelStyle);
             GUILayout.EndArea();
+        }
+
+        private void HandleCameraInspectionInput()
+        {
+            if (_mainCamera == null)
+            {
+                _mainCamera = Camera.main;
+                if (_mainCamera != null && _mainCamera.orthographic)
+                {
+                    _initialCamPos = _mainCamera.transform.position;
+                    _initialOrthoSize = _mainCamera.orthographicSize;
+                }
+            }
+            if (_mainCamera == null || !_mainCamera.orthographic) return;
+
+            var guiMouse = new Vector2(Input.mousePosition.x, Screen.height - Input.mousePosition.y);
+            bool pointerOverHud = HudAreaRect.Contains(guiMouse);
+
+            if (!pointerOverHud)
+            {
+                float wheel = Input.mouseScrollDelta.y;
+                if (Mathf.Abs(wheel) > 0.01f)
+                    ZoomCameraAtPointer(wheel);
+
+                if (Input.GetMouseButtonDown(1) || Input.GetMouseButtonDown(2))
+                {
+                    _isDraggingCamera = true;
+                    _lastDragMousePos = Input.mousePosition;
+                }
+            }
+
+            if (!Input.GetMouseButton(1) && !Input.GetMouseButton(2))
+                _isDraggingCamera = false;
+
+            if (_isDraggingCamera)
+            {
+                Vector3 curr = Input.mousePosition;
+                Vector3 deltaScreen = curr - _lastDragMousePos;
+                _lastDragMousePos = curr;
+                if (deltaScreen.sqrMagnitude > 0.0001f)
+                {
+                    float unitsPerPx = (2f * _mainCamera.orthographicSize) / Mathf.Max(1, _mainCamera.pixelHeight);
+                    Vector3 pos = _mainCamera.transform.position;
+                    pos.x -= deltaScreen.x * unitsPerPx;
+                    pos.y -= deltaScreen.y * unitsPerPx;
+                    pos.z = _initialCamPos.z;
+                    _mainCamera.transform.position = pos;
+                }
+            }
+
+            float panX = (Input.GetKey(KeyCode.RightArrow) ? 1f : 0f) - (Input.GetKey(KeyCode.LeftArrow) ? 1f : 0f);
+            float panY = (Input.GetKey(KeyCode.UpArrow) ? 1f : 0f) - (Input.GetKey(KeyCode.DownArrow) ? 1f : 0f);
+            if (panX != 0f || panY != 0f)
+            {
+                float panSpeed = Mathf.Max(4f, _mainCamera.orthographicSize * 1.4f);
+                Vector3 pos = _mainCamera.transform.position;
+                pos.x += panX * panSpeed * Time.unscaledDeltaTime;
+                pos.y += panY * panSpeed * Time.unscaledDeltaTime;
+                pos.z = _initialCamPos.z;
+                _mainCamera.transform.position = pos;
+            }
+        }
+
+        private void ZoomCameraAtPointer(float wheelDelta)
+        {
+            const float minSize = 2.5f;
+            const float maxSize = 18f;
+            float oldSize = _mainCamera.orthographicSize;
+            float factor = Mathf.Pow(0.86f, wheelDelta);
+            float nextSize = Mathf.Clamp(oldSize * factor, minSize, maxSize);
+            if (Mathf.Abs(nextSize - oldSize) < 1e-4f) return;
+
+            Vector3 before = _mainCamera.ScreenToWorldPoint(Input.mousePosition);
+            _mainCamera.orthographicSize = nextSize;
+            Vector3 after = _mainCamera.ScreenToWorldPoint(Input.mousePosition);
+            Vector3 pos = _mainCamera.transform.position + (before - after);
+            pos.z = _initialCamPos.z;
+            _mainCamera.transform.position = pos;
+        }
+
+        private void FocusMount(int index, float? targetOrthoSize)
+        {
+            if (_mainCamera == null || !_mainCamera.orthographic || _mounts.Count == 0) return;
+            int count = _mounts.Count;
+            _focusIndex = ((index % count) + count) % count;
+            Qdao2DMountController target = null;
+            for (int step = 0; step < count; step++)
+            {
+                int candidateIndex = (_focusIndex + step) % count;
+                if (_mounts[candidateIndex] != null)
+                {
+                    _focusIndex = candidateIndex;
+                    target = _mounts[candidateIndex];
+                    break;
+                }
+            }
+            if (target == null) return;
+
+            if (targetOrthoSize.HasValue)
+                _mainCamera.orthographicSize = targetOrthoSize.Value;
+            else if (_mainCamera.orthographicSize > 7.5f)
+                _mainCamera.orthographicSize = 5.5f;
+
+            Vector3 mountPos = target.transform.position;
+            _mainCamera.transform.position = new Vector3(mountPos.x, mountPos.y + 3.2f, _initialCamPos.z);
+        }
+
+        private void StepFocusMount(int delta)
+        {
+            if (_mounts.Count == 0) return;
+            FocusMount(_focusIndex + delta, null);
+        }
+
+        private void ResetCameraView()
+        {
+            if (_mainCamera == null || !_mainCamera.orthographic) return;
+            _mainCamera.orthographicSize = _initialOrthoSize > 0.01f ? _initialOrthoSize : _mainCamera.orthographicSize;
+            _mainCamera.transform.position = _initialCamPos;
         }
     }
 }

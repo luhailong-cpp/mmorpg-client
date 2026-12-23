@@ -2,7 +2,6 @@ using System;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
-using MmorpgClient.Localization;
 namespace MmorpgClient.UI.Ugui.Battle
 {
     // Battle-only presentation skin. Actors, turn state, hit rectangles and protocol gates are untouched.
@@ -26,7 +25,6 @@ namespace MmorpgClient.UI.Ugui.Battle
             foreach(var text in button.GetComponentsInChildren<TMP_Text>(true))
             {
                 text.fontStyle=FontStyles.Normal;text.color=primary||command?QdaoRefreshArt.Ivory:Ink;
-                if(text.name=="Detail"&&text.text.StartsWith(UiText.Get(UiTextIds.UI_BATTLE_0009),StringComparison.Ordinal))text.color=QdaoUguiTheme.Html("#92611D");
                 QdaoUguiTheme.ApplyTypography(text, primary||command ? QdaoUiTypographyRole.Primary : QdaoUiTypographyRole.Heading);
             }
             if(close&&label!=null)label.gameObject.SetActive(false);

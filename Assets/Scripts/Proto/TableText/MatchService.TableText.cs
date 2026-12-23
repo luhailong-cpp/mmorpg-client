@@ -44,18 +44,16 @@ namespace Match
 
     public sealed partial class TacticalPuzzleProfileView
     {
-        public string HonorTitle => FormatHonorTitle(HonorTier, string.Empty);
+        public string HonorTitle => FormatHonorTitle(HonorTier);
 
-        public static string FormatHonorTitle(uint tier, string serverTitle = null)
+        // 档位与服务端 puzzle.DeriveHonor 一一对应：1=初试棋局 2=妙手破局 3=破局国手 4=奇局宗师，0 是还没上档。
+        public static string FormatHonorTitle(uint tier) => tier switch
         {
-            if (!string.IsNullOrWhiteSpace(serverTitle)) return serverTitle.Trim();
-            return tier switch
-            {
-                >= 3u => UiText.Get(UiTextIds.GAME_TACTICALPUZZLE_0099),
-                2u => UiText.Get(UiTextIds.GAME_TACTICALPUZZLE_0100),
-                1u => UiText.Get(UiTextIds.GAME_TACTICALPUZZLE_0101),
-                _ => UiText.Get(UiTextIds.GAME_TACTICALPUZZLE_0102),
-            };
-        }
+            >= 4u => UiText.Get(UiTextIds.GAME_TACTICALPUZZLE_0100),
+            3u => UiText.Get(UiTextIds.GAME_TACTICALPUZZLE_0101),
+            2u => UiText.Get(UiTextIds.GAME_TACTICALPUZZLE_0125),
+            1u => UiText.Get(UiTextIds.GAME_TACTICALPUZZLE_0126),
+            _ => UiText.Get(UiTextIds.GAME_TACTICALPUZZLE_0102),
+        };
     }
 }

@@ -11,7 +11,7 @@ namespace MmorpgClient.Game.Ranked
     {
         public const uint DefaultBattleConfigId = 5;
         public const uint DefaultCharacterPresetId = 101;
-        public const uint DefaultPetPresetId = 203;
+        public const uint DefaultPetPresetId = 201;
         public const uint DefaultTeamSize = 1;
         public const uint DefaultWaitPromptSeconds = 120;
         public const uint MilestoneAvatarMatches = 4;
@@ -22,6 +22,16 @@ namespace MmorpgClient.Game.Ranked
         public const uint DefaultTierYunzhangCenti = 160000;
         public const uint DefaultTierTianshuCenti = 172000;
         public const uint DefaultTierWushuangCenti = 185000;
+
+        /// <summary>
+        /// 预设能否用在每侧 pvpTeamSize 人的对人局（RankedPreset.min_pvp_team_size：守心、护主只在 3 人及以上提供；0 = 打怪不限）。
+        /// 服务端按同一规则校验，这里只管不把选不了的预设摆给玩家；查不到表行时照常显示，交服务端判。
+        /// </summary>
+        public static bool IsPresetOfferedForPvpTeamSize(uint presetId, uint pvpTeamSize)
+        {
+            var row = MmorpgClient.Table.RankedPresetTableManager.Instance?.FindById(presetId);
+            return row == null || pvpTeamSize == 0 || row.MinPvpTeamSize <= pvpTeamSize;
+        }
 
         /// <summary>
         /// 服务端段位枚举转中文名。客户端绝不自行按分数推算段位，始终展示服务端下发的段位枚举。

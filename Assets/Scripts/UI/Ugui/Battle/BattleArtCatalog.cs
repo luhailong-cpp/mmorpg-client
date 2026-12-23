@@ -70,6 +70,14 @@ namespace MmorpgClient.UI.Ugui.Battle
             int i = Chars.IndexOf(c);
             return i >= 0 && i < Cells.Length ? Cells[i] : null;
         }
+
+        /// <summary>每个字都有字格才算能画；缺一个就整串改用文字（如英文 "CRIT-123"），不能悄悄丢字。</summary>
+        public bool CanRender(string text)
+        {
+            if (string.IsNullOrEmpty(text)) return false;
+            foreach (char c in text) if (Lookup(c) == null) return false;
+            return true;
+        }
     }
 
     /// <summary>技能演出提示(客户端表 skill_presentation.json;缺表用启发式缺省)。</summary>
@@ -356,6 +364,8 @@ namespace MmorpgClient.UI.Ugui.Battle
             {
                 case 101: return 12; // 破阵首领 → 苍嶂麟
                 case 102: return 17; // 回春护卫 → 露华灵
+                case 117: return 12; // 护卫救援的破阵首领（外观同 101）
+                case 118: return 17; // 护卫救援的回春护卫（外观同 102）
                 case 103: return 8;  // 护势护卫 → 桂灯童
                 case 104: return 10; // 灵障首领 → 岚铎仙
                 case 105: return 18; // 灵障护卫 → 绯耳灵
@@ -395,6 +405,8 @@ namespace MmorpgClient.UI.Ugui.Battle
             {
                 case 101: return UiText.Get(UiTextIds.UI_BATTLE_0474);
                 case 102: return UiText.Get(UiTextIds.GAME_CORELOOP_0043);
+                case 117: return UiText.Get(UiTextIds.UI_BATTLE_0474);    // 护卫救援的破阵首领（外观同 101）
+                case 118: return UiText.Get(UiTextIds.GAME_CORELOOP_0043); // 护卫救援的回春护卫（外观同 102）
                 case 103: return UiText.Get(UiTextIds.GAME_CORELOOP_0047);
                 case 104: return UiText.Get(UiTextIds.UI_BATTLE_0475);
                 case 105: return UiText.Get(UiTextIds.GAME_CORELOOP_0051);
@@ -721,7 +733,8 @@ namespace MmorpgClient.UI.Ugui.Battle
             if (tex != null)
             {
                 int cellW = 48, cellH = 64;
-                string chars = UiText.Get(UiTextIds.UI_BATTLE_0483);
+                // 字集贴图的字格顺序（与 digits_meta.json 的 chars_string 一致），是贴图布局不是文案，不随语种变。
+                string chars = "0123456789-+闪暴击";
                 var meta = LoadJson<DigitsMeta>(DigitsMetaPath);
                 if (meta != null)
                 {

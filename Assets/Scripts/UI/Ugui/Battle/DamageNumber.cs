@@ -279,6 +279,7 @@ namespace MmorpgClient.UI.Ugui.Battle
         private bool LayoutGlyphs(Entry entry, DigitFont font, string text, float scale, Color tint, out float width)
         {
             width = 0f;
+            if (!font.CanRender(text)) return false;
             float cellW = font.CellWidth * scale, cellH = font.CellHeight * scale;
             float advance = cellW * DamageNumberLayout.GlyphAdvance;
             int used = 0;

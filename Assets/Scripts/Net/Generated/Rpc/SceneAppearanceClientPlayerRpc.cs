@@ -114,5 +114,19 @@ namespace MmorpgClient.Net.Generated
         public static void SendCosmeticGift(IRpcChannel channel, global::SendCosmeticGiftRequest request,
             RpcDone<global::SendCosmeticGiftResponse> done)
             => channel.CallMethod(SendCosmeticGiftMessageId, request, global::SendCosmeticGiftResponse.Parser, done);
+
+        public const uint NotifyCosmeticGiftSendResultMessageId = 609;
+        public static void OnNotifyCosmeticGiftSendResult(IRpcChannel channel, Action<global::CosmeticGiftSendResultNotify> handler,
+            Action<InvalidProtocolBufferException> onMalformed = null)
+        {
+            if (handler == null) throw new ArgumentNullException(nameof(handler));
+            channel.RegisterNotify(NotifyCosmeticGiftSendResultMessageId, mc =>
+            {
+                global::CosmeticGiftSendResultNotify message;
+                try { message = global::CosmeticGiftSendResultNotify.Parser.ParseFrom(mc.SerializedMessage); }
+                catch (InvalidProtocolBufferException ex) { onMalformed?.Invoke(ex); return; }
+                handler(message);
+            });
+        }
     }
 }

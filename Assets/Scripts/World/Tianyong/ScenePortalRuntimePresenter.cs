@@ -4,6 +4,7 @@ using MmorpgClient.Game;
 using MmorpgClient.Game.Battle;
 using MmorpgClient.Game.WorldTravel;
 using MmorpgClient.Localization;
+using MmorpgClient.UI.Ugui;
 using MmorpgClient.UI.Ugui.Battle;
 using MmorpgClient.UI.Ugui.Gameplay;
 using MmorpgClient.World.CurrentMaps;
@@ -514,6 +515,8 @@ namespace MmorpgClient.World.Tianyong
                 labelGo.transform.localPosition = new Vector3(0f, 0.6f, 0.8f);
                 labelGo.transform.localRotation = Quaternion.Euler(90f, 0f, 0f);
                 var tmp = labelGo.AddComponent<TextMeshPro>();
+                var font = QdaoUguiTheme.ResolveFont();
+                if (font != null) tmp.font = font;
                 tmp.text = UiText.Format(UiTextIds.WORLD_TIANYONG_0048,
                     WorldPortalCatalog.ResolveFriendlyName(edge.ToSceneId, edge.ToSceneId.ToString()));
                 tmp.fontSize = 11f;

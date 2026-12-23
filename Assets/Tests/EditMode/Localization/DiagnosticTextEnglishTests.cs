@@ -79,7 +79,7 @@ namespace MmorpgClient.Tests.EditMode.Localization
             Assert.That(findings.Count, Is.EqualTo(expected), string.Join("\n", findings));
         }
 
-        private static IEnumerable<(string Path, string Source)> ClientSources()
+        internal static IEnumerable<(string Path, string Source)> ClientSources()
         {
             string root = Path.Combine(Directory.GetCurrentDirectory(), "Assets", "Scripts");
             foreach (string file in Directory.GetFiles(root, "*.cs", SearchOption.AllDirectories))

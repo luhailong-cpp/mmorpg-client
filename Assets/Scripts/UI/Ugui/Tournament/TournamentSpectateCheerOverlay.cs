@@ -17,6 +17,7 @@ namespace MmorpgClient.UI.Ugui.Tournament
     /// - 仅在 BattleUiRoot.IsSpectating 且 BattleStateS2C.TournamentContext.MatchId != 0 时显示；
     /// - 底部喝彩条严格遵循 UNITY-HANDOFF：单行横向布局、逻辑高度 <= 76px、底部安全区锚定、避让右侧「退出观战」；
     /// - phrase-01..06 为包含胶囊底色与毛笔字的完整按钮图，绝不叠字；c-cheer-title 与 cheer-float 同理绝不叠字；
+    ///   这些字稿写的是中文，只在中文界面用图，其它语种换成当前语种的文字（ApplyLettering、SpawnSingleFloat）；
     /// - 人气对推条严格绑定服务端 CountA/CountB（0:0 中性均衡，绝不在本地伪造累计）；
     /// - 仅在可见时按 2.5s 周期增量拉取 GetTournamentSpectateCheer，退出/切号/销毁时对称退订并清理动效。
     /// </summary>
@@ -58,6 +59,12 @@ namespace MmorpgClient.UI.Ugui.Tournament
         private readonly Button[] _phraseButtons = new Button[6];
         private readonly Image[] _phraseImages = new Image[6];
         private readonly Image[] _phraseSelectionRings = new Image[6];
+        private readonly Sprite[] _phraseArt = new Sprite[6];
+        private readonly TMP_Text[] _phraseLabels = new TMP_Text[6];
+        private readonly Image _titleArt;
+        private readonly Sprite _titleArtSprite;
+        private readonly TMP_Text _titleLabel;
+        private int _letteringVersion = -1;
         private readonly Image _jadeFill;
         private readonly Image _coralFill;
         private readonly TMP_Text _popularityLabel;
@@ -95,7 +102,8 @@ namespace MmorpgClient.UI.Ugui.Tournament
             scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
             scaler.referenceResolution = new Vector2(DesignW, DesignH);
             scaler.screenMatchMode = CanvasScaler.ScreenMatchMode.Expand;
-            Viewport.UiViewportHost.Attach(canvasGo, null, Viewport.UiViewportLayoutKind.NativeDual);
+            Viewport.UiViewportHost.Attach(canvasGo, null, Viewport.UiViewportLayoutKind.NativeDual,
+                null, DesignW, DesignH, DesignW);
 
             _safeRoot = QdaoUguiFactory.CreateStretch("SafeRoot", canvasGo.transform, Vector4.zero);
 
@@ -186,11 +194,11 @@ namespace MmorpgClient.UI.Ugui.Tournament
             barBg.raycastTarget = true;
             if (barBg.sprite == null) barBg.color = new Color(0.95f, 0.91f, 0.82f, 0.96f);
 
-            // 1. 左侧标题原生毛笔字稿（300×48 等比缩放，严禁叠字）
-            var titleImg = TournamentArtCatalog.SpriteBox("CheerTitle", _barRoot, 16f, 18f, 150f, 24f,
+            // 1. 左侧标题原生毛笔字稿（300×48 等比缩放，严禁叠字）；非中文界面换成文字，见 ApplyLettering
+            _titleArt = TournamentArtCatalog.SpriteBox("CheerTitle", _barRoot, 16f, 18f, 150f, 24f,
                 "v2-title-cheer", preserveAspect: true);
-            if (titleImg.sprite == null)
-                TournamentArtCatalog.Label("CheerTitleFallback", _barRoot, 16f, 18f, 120f, 26f, UiText.Get(UiTextIds.UI_TOURNAMENT_0011), 17f, TournamentArtCatalog.JadeDeep, bold: true);
+            _titleArtSprite = _titleArt.sprite;
+            _titleLabel = TournamentArtCatalog.Label("CheerTitleFallback", _barRoot, 16f, 18f, 120f, 26f, UiText.Get(UiTextIds.UI_TOURNAMENT_0011), 17f, TournamentArtCatalog.JadeDeep, bold: true);
 
             // 2. 支持阵营切换胶囊（玉绿 A 队 / 朱砂 B 队）
             var sideOuter = TournamentArtCatalog.Box("SideToggle", _barRoot, 174f, 16f, 146f, 40f, TournamentArtCatalog.Gold, true);
@@ -227,12 +235,9 @@ namespace MmorpgClient.UI.Ugui.Tournament
                 var btn = QdaoUguiFactory.CreateArtButton($"PhraseBtn_{preset.PhraseId}", phraseContent,
                     px, 8f, pillW, pillH, sprite, out var pImg);
                 pImg.preserveAspect = true;
-                if (sprite == null)
-                {
-                    pImg.color = TournamentArtCatalog.JadeSoft;
-                    TournamentArtCatalog.Label("Fallback", btn.transform, 4f, 0f, pillW - 8f, pillH,
-                        preset.Label, 13f, TournamentArtCatalog.JadeDeep, TextAlignmentOptions.Center, bold: true);
-                }
+                _phraseArt[i] = sprite;
+                _phraseLabels[i] = TournamentArtCatalog.Label("Fallback", btn.transform, 4f, 0f, pillW - 8f, pillH,
+                    preset.Label, 13f, TournamentArtCatalog.JadeDeep, TextAlignmentOptions.Center, bold: true);
                 uint phraseId = preset.PhraseId;
                 btn.onClick.AddListener(() => OnPhraseClicked(phraseId));
                 _phraseButtons[i] = btn;
@@ -331,6 +336,7 @@ namespace MmorpgClient.UI.Ugui.Tournament
             }
 
             ApplySafeArea();
+            ApplyLettering();
 
             if (!IsVisible || _activeBattleId != state.BattleId)
             {
@@ -364,6 +370,31 @@ namespace MmorpgClient.UI.Ugui.Tournament
             }
 
             AnimateFloats(nowRealtimeSeconds);
+        }
+
+        private static bool IsChineseUi() =>
+            string.Equals(UiText.CurrentLanguage, UiLanguageCatalog.ZhCn, StringComparison.OrdinalIgnoreCase);
+
+        // 标题与短语按钮的字稿写的是中文：中文界面用图，其它语种用文字。语种切换后在下一次 Tick 里换过来。
+        private void ApplyLettering()
+        {
+            if (_letteringVersion == UiText.SnapshotVersion) return;
+            _letteringVersion = UiText.SnapshotVersion;
+            bool chinese = IsChineseUi();
+
+            bool titleArt = chinese && _titleArtSprite != null;
+            _titleArt.enabled = titleArt;
+            _titleLabel.text = UiText.Get(UiTextIds.UI_TOURNAMENT_0011);
+            _titleLabel.gameObject.SetActive(!titleArt);
+
+            var presets = TournamentFormatting.SpectateCheerPresets;
+            for (int i = 0; i < _phraseImages.Length && i < presets.Length; i++)
+            {
+                bool art = chinese && _phraseArt[i] != null;
+                _phraseImages[i].sprite = art ? _phraseArt[i] : null;
+                _phraseLabels[i].text = presets[i].Label;
+                _phraseLabels[i].gameObject.SetActive(!art);
+            }
         }
 
         private void HandleCheerChanged()
@@ -467,7 +498,9 @@ namespace MmorpgClient.UI.Ugui.Tournament
             {
                 uint pid = (uint)(i + 1);
                 _phraseButtons[i].interactable = !disabled;
-                _phraseImages[i].color = disabled ? new Color(1f, 1f, 1f, 0.52f) : Color.white;
+                Color face = _phraseImages[i].sprite != null ? Color.white : TournamentArtCatalog.JadeSoft;
+                if (disabled) face.a *= 0.52f;
+                _phraseImages[i].color = face;
                 _phraseSelectionRings[i].color = pid == _lastClickedPhraseId
                     ? TournamentArtCatalog.Gold : new Color(0.85f, 0.75f, 0.52f, 0f);
             }
@@ -476,8 +509,8 @@ namespace MmorpgClient.UI.Ugui.Tournament
                 _statusHintLabel.text = UiText.Get(UiTextIds.UI_TOURNAMENT_0023);
             else if (cdMs > 0UL)
                 _statusHintLabel.text = UiText.Format(UiTextIds.UI_TOURNAMENT_0024,Mathf.CeilToInt(cdMs / 1000f));
-            else if (!string.IsNullOrEmpty(_client?.LastError))
-                _statusHintLabel.text = _client.LastError;
+            else if (!string.IsNullOrEmpty(_client?.SpectateCheerError))
+                _statusHintLabel.text = _client.SpectateCheerError;
             else
                 _statusHintLabel.text = UiText.Get(UiTextIds.UI_TOURNAMENT_0025);
         }
@@ -523,7 +556,7 @@ namespace MmorpgClient.UI.Ugui.Tournament
             float startY = 8f + (_floats.Count * 28f);
             rect.anchoredPosition = new Vector2(offsetX, startY);
 
-            var floatSprite = preset.HasNativeFloatArt ? TournamentArtCatalog.Load("v2-c-cheer-float") : null;
+            var floatSprite = preset.HasNativeFloatArt && IsChineseUi() ? TournamentArtCatalog.Load("v2-c-cheer-float") : null;
             if (floatSprite != null)
             {
                 // cheer-float.png (280×44) 已含原生轻金「妙法天成」字稿，严禁重复叠字
@@ -541,8 +574,9 @@ namespace MmorpgClient.UI.Ugui.Tournament
                     ? new Color(0.13f, 0.36f, 0.27f, 0.88f)
                     : new Color(0.62f, 0.26f, 0.20f, 0.88f);
                 bg.raycastTarget = false;
-                string text = string.IsNullOrEmpty(item.SenderName) ? preset.Label
-                    : UiText.Format(UiTextIds.COMMON_LABEL_VALUE_FMT, item.SenderName, preset.Label);
+                // 服务端查不到名字时发空串（不发兜底文字），这里显示本地化的「观战道友」。
+                string sender = string.IsNullOrEmpty(item.SenderName) ? UiText.Get(UiTextIds.GAME_BATTLE_0177) : item.SenderName;
+                string text = UiText.Format(UiTextIds.COMMON_LABEL_VALUE_FMT, sender, preset.Label);
                 TournamentArtCatalog.Label("Txt", rect, 8f, 0f, 224f, 32f,
                     text, 15f, TournamentArtCatalog.PrimaryBtnText, TextAlignmentOptions.Center, bold: true);
             }

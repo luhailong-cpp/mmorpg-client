@@ -50,7 +50,7 @@ CPP 远端契约的查询、购买、公告消息号为 264、265、266；本地
 
 - `GateTcpClient` 在网络读线程处理成功验签通告，立即启动独立心跳线程。`GateHeartbeat` 用单调时钟按通告间隔发包，不依赖渲染、`Time.timeScale`、`Poll` 或业务流量；默认间隔 10000ms、超时 30000ms。间隔为 0 不启动心跳，重复验签不重复启动。
 - 任何入站字节都刷新判活时间；`ClientHeartbeatResponse` 由网络层认领，匹配的最新序号用于 RTT，不进入业务队列。超时关闭 socket，读线程统一派发一次断线；EOF、显式关闭、换连接都会结束心跳线程。战斗直连使用另一种验签消息，不会误启 gate 心跳。
-- `GameClient.Reconnect.cs` 对游戏内意外断线发起一次总预算 20 秒的恢复：重新 AssignGate 领取新票据，使用已有 access token 登录，沿用原角色进入，不保存密码、不重新选角或建角。需要时先用 refresh token 换新令牌。失败、排队或超时回到原选服流程；显式登出、顶号和切服不自动抢回会话，旧管线靠代次失效。
+- `GameClient.Reconnect.cs` 对游戏内意外断线发起一次恢复，20 秒期限只管「连上一个新 gate」，之后登录、进场按各自原有的超时（2026-12-22 改；场景服崩溃后服务端要等 20 秒再入屏障，原来的总预算每次都在快进去时放弃），期间每 2 秒续一次「正在重连」提示条：重新 AssignGate 领取新票据，使用已有 access token 登录，沿用原角色进入，不保存密码、不重新选角或建角。需要时先用 refresh token 换新令牌。失败、排队或超时回到原选服流程；显式登出、顶号和切服不自动抢回会话，旧管线靠代次失效。
 - 两个宿主 `AppBootstrap` / `Core.Bootstrap` 转发 `OnApplicationPause`。恢复前台先处理已收到的踢线/重定向，然后关闭旧连接并走上述恢复。连接恢复仍使用原有断线清理、在途调用失败、场景重建及战斗补签路径。
 
 自定义改动文件：`Assets/Scripts/Net/GateHeartbeat.cs`、`GateTcpClient.cs`，`Assets/Scripts/Game/GameClient.Reconnect.cs`、`GameClient.cs`，两个宿主，以及 `Assets/Tests/EditMode/Net/GateHeartbeatTests.cs`、`GateTcpClientHeartbeatTests.cs`、`GameClientReconnectTests.cs`（新增文件均含 `.meta`）。同期组队跟随改动由另一会话负责，本项未改动其实现。

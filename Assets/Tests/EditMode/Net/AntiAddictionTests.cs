@@ -1,4 +1,6 @@
 using System;
+using System.Collections.Generic;
+using System.Reflection;
 using MmorpgClient.Game;
 using MmorpgClient.Net;
 using NUnit.Framework;
@@ -54,6 +56,36 @@ namespace MmorpgClient.Tests.EditMode.Net
             Assert.AreEqual(GameClient.MinorNotInPlayTimeMessage, GameClient.DescribeAntiAddictionTip((uint)login_error.KLoginMinorNotInPlayTime));
             Assert.IsNull(GameClient.DescribeAntiAddictionTip((uint)login_error.KLoginAccountNotFound));
             Assert.AreEqual(GameClient.MinorPlayTimeOverMessage, GameClient.DescribeKickReason((uint)login_error.KLoginMinorPlayTimeOver));
+        }
+
+        [Test]
+        public void PlayTimeReminderReachesThePlayerDuringPlay()
+        {
+            // 游戏里没有界面听 OnFlowStatus:提醒只发给它的话,未成年人到点前什么都看不到就被踢下线。
+            const BindingFlags hidden = BindingFlags.Instance | BindingFlags.NonPublic;
+            var toasts = new List<string>();
+            Action<ToastNoticeEvent> listener = e => toasts.Add(e.Message);
+            var game = new GameClient("http://127.0.0.1:1");
+            UiDomainEvents.ToastRequested += listener;
+            try
+            {
+                typeof(GameClient).GetMethod("ApplyAntiAddiction", hidden).Invoke(game, new object[]
+                {
+                    new GatewayAntiAddiction { minor = true, play_deadline_ms = DateTimeOffset.UtcNow.AddMinutes(9).ToUnixTimeMilliseconds() },
+                });
+                typeof(GameClient).GetField("<InGame>k__BackingField", hidden).SetValue(game, true);
+                var tick = typeof(GameClient).GetMethod("TickMinorPlayTimeReminder", hidden);
+                tick.Invoke(game, null);
+                tick.Invoke(game, null);
+                Assert.AreEqual(1, toasts.Count, "10 分钟这一档只提醒一次");
+                StringAssert.Contains("9", toasts[0]);
+            }
+            finally
+            {
+                UiDomainEvents.ToastRequested -= listener;
+                game.Disconnect();
+                if (game.World.Root != null) UnityEngine.Object.DestroyImmediate(game.World.Root.gameObject);
+            }
         }
 
         [Test]

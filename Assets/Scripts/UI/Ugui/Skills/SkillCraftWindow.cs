@@ -1208,13 +1208,8 @@ namespace MmorpgClient.UI.Ugui.Skills
             Render();
         }
 
-        private ulong SelectedScrollProxyFee()
-        {
-            if (_selectedProxyMasterId == 0 || _client == null) return 0;
-            var stall = _client.ProxyStalls.FirstOrDefault(s => s.MasterPlayerId == _selectedProxyMasterId);
-            if (stall == null) return 0;
-            return stall.ViewerGetsFreeProxy ? 0UL : stall.ProxyScrollFeeGold;
-        }
+        // 与下单时带给服务器的愿付上限同一个来源(SkillCraftClient.QuotedScrollProxyFee),显示多少就最多付多少。
+        private ulong SelectedScrollProxyFee() => _client?.QuotedScrollProxyFee(_selectedProxyMasterId) ?? 0;
 
         private bool SelectedScrollProxyIsTeamFree()
         {

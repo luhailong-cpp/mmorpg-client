@@ -257,6 +257,55 @@ namespace MmorpgClient.World
             "pb_33_qingyi_huashi",
         };
 
+        /// <summary>风格线 7：仙灵人形宠风四大名著八方向主角全集（全量 200 位：西游 50 + 封神 50 + 三国 50 + 水浒 50，含完整 N/NE/E/SE/S/SW/W/NW 八方向跑步与 SE/NW 双向战斗 30fps 5 动作）。</summary>
+        public static readonly string[] Style7XianlingCharacterIds =
+        {
+            // 西游记 50 位（满员）
+            "xl_01_sun_wukong", "xl_04_nezha", "xl_05_tieshan_gongzhu", "xl_15_erlangshen", "xl_16_sha_wujing",
+            "xl_33_tang_seng", "xl_34_zhu_bajie", "xl_35_baigujing", "xl_36_yutu_jing", "xl_37_hong_haier",
+            "xl_38_guanyin", "xl_39_rulai_fo", "xl_40_bailongma", "xl_41_niumowang", "xl_42_taibai_jinxing",
+            "xl_43_yuhuang_dadi", "xl_44_puti_zushi", "xl_58_taishang_laojun", "xl_59_wangmu_niangniang", "xl_60_zhenyuan_daxian",
+            "xl_61_tuota_tianwang", "xl_62_juling_shen", "xl_63_donghai_longwang", "xl_64_yanluo_wang", "xl_65_chang_e",
+            "xl_66_zi_xia", "xl_67_nverguo_guowang", "xl_68_jinjiao_dawang", "xl_69_yinjiao_dawang", "xl_70_huangfeng_guai",
+            "xl_71_heixiong_jing", "xl_72_liuer_mihou", "xl_73_dPeng_jinchi", "xl_74_qingshi_wang", "xl_75_baixiang_wang",
+            "xl_76_huangmei_laofo", "xl_77_baoyan_mojun", "xl_78_zhizhu_jing", "xl_79_xiezi_jing", "xl_80_laoshu_jing",
+            "xl_81_kui_mulang", "xl_82_jiutou_chong", "xl_83_dujiao_si", "xl_84_linggan_dawang", "xl_85_huli_daxian",
+            "xl_86_luli_daxian", "xl_87_yangli_daxian", "xl_88_mile_fo", "xl_89_deng_chanyue", "xl_90_puxian_pusa",
+            // 封神演义 50 位（满员）
+            "xl_45_taiyi_zhenren", "xl_46_jiang_ziya", "xl_47_su_daji", "xl_48_shen_gongbao", "xl_49_leizhenzi",
+            "xl_50_wen_zhong", "xl_51_yuanshi_tianzun", "xl_52_tongtian_jiaozhu", "xl_91_ji_fa", "xl_92_zhou_wang",
+            "xl_93_huang_feihu", "xl_94_huang_tianhua", "xl_95_tu_xingsun", "xl_96_deng_chanyu", "xl_97_longji_gongzhu",
+            "xl_98_yun_xiao", "xl_99_qiong_xiao", "xl_100_bi_xiao", "xl_101_zhao_gongming", "xl_102_randeng_daoren",
+            "xl_103_guangchengzi", "xl_104_chijingzi", "xl_105_yuding_zhenren", "xl_106_daoxing_tianzun", "xl_107_juxian_zhenren",
+            "xl_108_yunzhongzi", "xl_109_luya_daoren", "xl_110_nanjixianweng", "xl_111_duobao_daoren", "xl_112_jinling_shengmu",
+            "xl_113_wudang_shengmu", "xl_114_guiling_shengmu", "xl_115_kong_xuan", "xl_116_zhang_kui", "xl_117_gao_lanying",
+            "xl_118_jin_zha", "xl_119_mu_zha", "xl_120_wei_hu", "xl_121_li_jing_fs", "xl_122_bi_gan",
+            "xl_123_ji_chang", "xl_124_bo_yikao", "xl_125_mo_liqing", "xl_126_mo_lihong", "xl_127_mo_lihai",
+            "xl_128_mo_lishou", "xl_129_yu_hua", "xl_130_yuan_hong", "xl_131_yin_jiao", "xl_132_hu_ximei",
+            // 三国演义 50 位（满员）
+            "xl_02_zhao_yun", "xl_06_diao_chan", "xl_09_lv_bu", "xl_10_guan_yu", "xl_11_zhuge_liang",
+            "xl_17_liu_bei", "xl_18_zhang_fei", "xl_19_cao_cao", "xl_20_sun_shangxiang", "xl_25_zhou_yu",
+            "xl_26_ma_chao", "xl_27_huang_zhong", "xl_28_sima_yi", "xl_53_da_qiao", "xl_54_xiao_qiao",
+            "xl_55_sun_quan", "xl_133_huang_yueying", "xl_134_zhen_ji", "xl_135_cai_wenji", "xl_136_guojia",
+            "xl_137_xun_yu", "xl_138_jia_xu", "xl_139_pang_tong", "xl_140_xu_shu", "xl_141_fa_zheng",
+            "xl_142_jiang_wei", "xl_143_wei_yan", "xl_144_xiahou_dun", "xl_145_xiahou_yuan", "xl_146_zhang_liao",
+            "xl_147_xu_chu", "xl_148_dian_wei", "xl_149_xu_huang", "xl_150_zhang_he", "xl_151_pang_de",
+            "xl_152_cao_pi", "xl_153_cao_zhi", "xl_154_cao_ren", "xl_155_lu_su", "xl_156_lv_meng",
+            "xl_157_lu_xun", "xl_158_gan_ning", "xl_159_taishi_ci", "xl_160_huang_gai", "xl_161_zhou_tai",
+            "xl_162_ling_tong", "xl_163_sun_ce", "xl_164_yuan_shao", "xl_165_dong_zhuo", "xl_166_meng_huo",
+            // 水浒传 50 位（满员）
+            "xl_03_wu_song", "xl_07_hu_sanniang", "xl_12_lin_chong", "xl_13_lu_zhishen", "xl_14_li_kui",
+            "xl_21_song_jiang", "xl_22_wu_yong", "xl_23_lu_junyi", "xl_24_yan_qing", "xl_29_hua_rong",
+            "xl_30_shi_jin", "xl_31_qin_ming", "xl_32_ruan_xiaoqi", "xl_56_gongsun_sheng", "xl_57_dai_zong",
+            "xl_167_chai_jin", "xl_168_li_ying", "xl_169_zhu_tong", "xl_170_huyan_zhuo", "xl_171_guan_sheng",
+            "xl_172_dong_ping", "xl_173_zhang_qing", "xl_174_yang_zhi", "xl_175_xu_ning", "xl_176_suo_chao",
+            "xl_177_liu_tang", "xl_178_lei_heng", "xl_179_li_jun", "xl_180_ruan_xiaoer", "xl_181_ruan_xiaowu",
+            "xl_182_zhang_heng", "xl_183_zhang_shun", "xl_184_yang_xiong", "xl_185_shi_xiu", "xl_186_xie_zhen",
+            "xl_187_xie_bao", "xl_188_zhu_wu", "xl_189_huang_xin", "xl_190_sun_li", "xl_191_xuan_zan",
+            "xl_192_hao_siwen", "xl_193_han_tao", "xl_194_peng_qi", "xl_195_shan_tinggui", "xl_196_wei_dingguo",
+            "xl_197_xiao_rang", "xl_198_an_daoquan", "xl_199_shi_qian", "xl_200_gu_dasao", "xl_201_sun_erniang",
+        };
+
         /// <summary>风格线 6：精致厚涂绘本国风 Q 版首批 8 只灵宠（30fps 5 动作 2D 骨骼）。</summary>
         public static readonly string[] Style6PainterlyPetRigIds =
         {
@@ -412,13 +461,14 @@ namespace MmorpgClient.World
         private static readonly HashSet<string> WuxiaJadeSet = BuildHashSet(WuxiaJadeCharacterIds, Wave3WuxiaJadeCharacterIds, Wave4WuxiaJadeCharacterIds);
         private static readonly HashSet<string> SoftPastelSet = BuildHashSet(Style5SoftPastelCharacterIds);
         private static readonly HashSet<string> PainterlyStorybookSet = BuildHashSet(Style6PainterlyStorybookCharacterIds);
+        private static readonly HashSet<string> Style7XianlingSet = BuildHashSet(Style7XianlingCharacterIds);
         private static readonly HashSet<string> LegacyOriginalSet = BuildHashSet(LegacyOriginalCharacterIds);
         private static readonly HashSet<string> LegacyRemainingSet = BuildHashSet(LegacyRemainingCharacterIds);
         private static readonly HashSet<string> LegacyHumanoidPetSet = BuildHashSet(LegacyHumanoidPetRigIds);
         private static readonly HashSet<string> PetRigSet = BuildHashSet(RegisteredPetRigIds, Wave3BattlePetRigIds, Wave4BattlePetRigIds, LegacyHumanoidPetRigIds, LegacyQuadrupedPetRigIds, Style6PainterlyPetRigIds, Style5SoftPastelPetRigIds);
         private static readonly HashSet<string> MonsterRigSet = BuildHashSet(RegisteredMonsterRigIds, Wave4MonsterRigIds, BattleLegacyMonsterRigIds, Style6PainterlyMonsterRigIds, Style5SoftPastelMonsterRigIds);
         private static readonly HashSet<string> MountRigSet = BuildHashSet(Style5MountRigIds, Style6MountRigIds);
-        // 覆盖 monster.json 全部 63 行表 ID -> 30fps 2D 骨骼怪物映射（不修改永久 Monster.xlsx ID，彻底消灭战斗色块剪影）
+        // 覆盖 monster.json 全部 67 行表 ID -> 30fps 2D 骨骼怪物映射（不修改永久 Monster.xlsx ID，彻底消灭战斗色块剪影）
         private static readonly Dictionary<uint, string> MonsterTableToRigId = new()
         {
             // 1..6 原生战斗怪物 1:1 专属 2DRig
@@ -439,6 +489,9 @@ namespace MmorpgClient.World
             [14u] = "m16_shi_wengong",
             [15u] = "m12_zhu_rong",
             [16u] = "m03_dong_zhuo",
+            // 17/18 抓宠本 D4 的野狼与山魈（抄自 1/2，同一套骨骼）
+            [17u] = "bm01_wild_wolf",
+            [18u] = "bm02_mountain_imp",
             // 101..116 试炼首领与护卫（109/110 专属破军/鼓噪 2DRig）
             [101u] = "m04_hua_xiong",
             [102u] = "m01_huangjin_soldier",
@@ -456,6 +509,9 @@ namespace MmorpgClient.World
             [114u] = "bm110_drummer_guzao",
             [115u] = "m11_meng_huo",
             [116u] = "m15_zhu_biao",
+            // 117/118 护卫救援的首领与护卫（抄自 101/102，同一套骨骼）
+            [117u] = "m04_hua_xiong",
+            [118u] = "m01_huangjin_soldier",
             // 201..209 / 211..219 野外可遇敌（非捕捉态亦走 2DRig 零剪影）
             [201u] = "bm01_wild_wolf",
             [202u] = "bm03_fox_demon",
@@ -521,6 +577,7 @@ namespace MmorpgClient.World
             list.AddRange(Wave4WuxiaJadeCharacterIds);
             list.AddRange(Style5SoftPastelCharacterIds);
             list.AddRange(Style6PainterlyStorybookCharacterIds);
+            list.AddRange(Style7XianlingCharacterIds);
             return list.ToArray();
         }
 
@@ -569,6 +626,7 @@ namespace MmorpgClient.World
                    || WuxiaJadeSet.Contains(characterId)
                    || SoftPastelSet.Contains(characterId)
                    || PainterlyStorybookSet.Contains(characterId)
+                   || Style7XianlingSet.Contains(characterId)
                    || LegacyOriginalSet.Contains(characterId)
                    || LegacyRemainingSet.Contains(characterId));
 
@@ -595,6 +653,9 @@ namespace MmorpgClient.World
 
         public static bool IsPainterlyStorybookCharacter(string characterId)
             => !string.IsNullOrWhiteSpace(characterId) && PainterlyStorybookSet.Contains(characterId);
+
+        public static bool IsStyle7XianlingCharacter(string characterId)
+            => !string.IsNullOrWhiteSpace(characterId) && Style7XianlingSet.Contains(characterId);
 
         public static bool HasPetRig(string petArtKey)
             => !string.IsNullOrWhiteSpace(petArtKey) && PetRigSet.Contains(petArtKey);
@@ -887,6 +948,206 @@ namespace MmorpgClient.World
                 case "pb_31_qin_ming": return "绘本·秦明";
                 case "pb_32_ruan_xiaoqi": return "绘本·阮小七";
                 case "pb_33_qingyi_huashi": return "绘本·青衣画师";
+                case "xl_01_sun_wukong": return "仙灵·孙悟空";
+                case "xl_04_nezha": return "仙灵·哪吒";
+                case "xl_05_tieshan_gongzhu": return "仙灵·铁扇公主";
+                case "xl_15_erlangshen": return "仙灵·二郎神";
+                case "xl_16_sha_wujing": return "仙灵·沙悟净";
+                case "xl_33_tang_seng": return "仙灵·唐僧";
+                case "xl_34_zhu_bajie": return "仙灵·猪八戒";
+                case "xl_35_baigujing": return "仙灵·白骨精";
+                case "xl_36_yutu_jing": return "仙灵·玉兔精";
+                case "xl_37_hong_haier": return "仙灵·红孩儿";
+                case "xl_38_guanyin": return "仙灵·观音菩萨";
+                case "xl_39_rulai_fo": return "仙灵·如来佛祖";
+                case "xl_40_bailongma": return "仙灵·白龙马";
+                case "xl_41_niumowang": return "仙灵·牛魔王";
+                case "xl_42_taibai_jinxing": return "仙灵·太白金星";
+                case "xl_43_yuhuang_dadi": return "仙灵·玉皇大帝";
+                case "xl_44_puti_zushi": return "仙灵·菩提祖师";
+                case "xl_58_taishang_laojun": return "仙灵·太上老君";
+                case "xl_59_wangmu_niangniang": return "仙灵·王母娘娘";
+                case "xl_60_zhenyuan_daxian": return "仙灵·镇元大仙";
+                case "xl_61_tuota_tianwang": return "仙灵·托塔天王";
+                case "xl_62_juling_shen": return "仙灵·巨灵神";
+                case "xl_63_donghai_longwang": return "仙灵·东海龙王";
+                case "xl_64_yanluo_wang": return "仙灵·阎罗王";
+                case "xl_65_chang_e": return "仙灵·嫦娥仙子";
+                case "xl_66_zi_xia": return "仙灵·紫霞仙子";
+                case "xl_67_nverguo_guowang": return "仙灵·女儿国国王";
+                case "xl_68_jinjiao_dawang": return "仙灵·金角大王";
+                case "xl_69_yinjiao_dawang": return "仙灵·银角大王";
+                case "xl_70_huangfeng_guai": return "仙灵·黄风怪";
+                case "xl_71_heixiong_jing": return "仙灵·黑熊精";
+                case "xl_72_liuer_mihou": return "仙灵·六耳猕猴";
+                case "xl_73_dPeng_jinchi": return "仙灵·金翅大鹏雕";
+                case "xl_74_qingshi_wang": return "仙灵·青狮王";
+                case "xl_75_baixiang_wang": return "仙灵·白象王";
+                case "xl_76_huangmei_laofo": return "仙灵·黄眉老佛";
+                case "xl_77_baoyan_mojun": return "仙灵·百眼魔君";
+                case "xl_78_zhizhu_jing": return "仙灵·蜘蛛精";
+                case "xl_79_xiezi_jing": return "仙灵·蝎子精";
+                case "xl_80_laoshu_jing": return "仙灵·白毛老鼠精";
+                case "xl_81_kui_mulang": return "仙灵·奎木狼";
+                case "xl_82_jiutou_chong": return "仙灵·九头虫";
+                case "xl_83_dujiao_si": return "仙灵·独角兕大王";
+                case "xl_84_linggan_dawang": return "仙灵·灵感大王";
+                case "xl_85_huli_daxian": return "仙灵·虎力大仙";
+                case "xl_86_luli_daxian": return "仙灵·鹿力大仙";
+                case "xl_87_yangli_daxian": return "仙灵·羊力大仙";
+                case "xl_88_mile_fo": return "仙灵·弥勒佛";
+                case "xl_89_deng_chanyue": return "仙灵·文殊菩萨";
+                case "xl_90_puxian_pusa": return "仙灵·普贤菩萨";
+                case "xl_45_taiyi_zhenren": return "仙灵·太乙真人";
+                case "xl_46_jiang_ziya": return "仙灵·姜子牙";
+                case "xl_47_su_daji": return "仙灵·苏妲己";
+                case "xl_48_shen_gongbao": return "仙灵·申公豹";
+                case "xl_49_leizhenzi": return "仙灵·雷震子";
+                case "xl_50_wen_zhong": return "仙灵·闻仲";
+                case "xl_51_yuanshi_tianzun": return "仙灵·元始天尊";
+                case "xl_52_tongtian_jiaozhu": return "仙灵·通天教主";
+                case "xl_91_ji_fa": return "仙灵·姬发";
+                case "xl_92_zhou_wang": return "仙灵·商纣王";
+                case "xl_93_huang_feihu": return "仙灵·黄飞虎";
+                case "xl_94_huang_tianhua": return "仙灵·黄天化";
+                case "xl_95_tu_xingsun": return "仙灵·土行孙";
+                case "xl_96_deng_chanyu": return "仙灵·邓婵玉";
+                case "xl_97_longji_gongzhu": return "仙灵·龙吉公主";
+                case "xl_98_yun_xiao": return "仙灵·云霄仙子";
+                case "xl_99_qiong_xiao": return "仙灵·琼霄仙子";
+                case "xl_100_bi_xiao": return "仙灵·碧霄仙子";
+                case "xl_101_zhao_gongming": return "仙灵·赵公明";
+                case "xl_102_randeng_daoren": return "仙灵·燃灯道人";
+                case "xl_103_guangchengzi": return "仙灵·广成子";
+                case "xl_104_chijingzi": return "仙灵·赤精子";
+                case "xl_105_yuding_zhenren": return "仙灵·玉鼎真人";
+                case "xl_106_daoxing_tianzun": return "仙灵·道行天尊";
+                case "xl_107_juxian_zhenren": return "仙灵·惧留孙";
+                case "xl_108_yunzhongzi": return "仙灵·云中子";
+                case "xl_109_luya_daoren": return "仙灵·陆压道人";
+                case "xl_110_nanjixianweng": return "仙灵·南极仙翁";
+                case "xl_111_duobao_daoren": return "仙灵·多宝道人";
+                case "xl_112_jinling_shengmu": return "仙灵·金灵圣母";
+                case "xl_113_wudang_shengmu": return "仙灵·无当圣母";
+                case "xl_114_guiling_shengmu": return "仙灵·龟灵圣母";
+                case "xl_115_kong_xuan": return "仙灵·孔宣";
+                case "xl_116_zhang_kui": return "仙灵·张奎";
+                case "xl_117_gao_lanying": return "仙灵·高兰英";
+                case "xl_118_jin_zha": return "仙灵·金吒";
+                case "xl_119_mu_zha": return "仙灵·木吒";
+                case "xl_120_wei_hu": return "仙灵·韦护";
+                case "xl_121_li_jing_fs": return "仙灵·李靖(封神)";
+                case "xl_122_bi_gan": return "仙灵·比干";
+                case "xl_123_ji_chang": return "仙灵·姬昌";
+                case "xl_124_bo_yikao": return "仙灵·伯邑考";
+                case "xl_125_mo_liqing": return "仙灵·魔礼青";
+                case "xl_126_mo_lihong": return "仙灵·魔礼红";
+                case "xl_127_mo_lihai": return "仙灵·魔礼海";
+                case "xl_128_mo_lishou": return "仙灵·魔礼寿";
+                case "xl_129_yu_hua": return "仙灵·余化";
+                case "xl_130_yuan_hong": return "仙灵·袁洪";
+                case "xl_131_yin_jiao": return "仙灵·殷郊";
+                case "xl_132_hu_ximei": return "仙灵·胡喜媚";
+                case "xl_02_zhao_yun": return "仙灵·赵云";
+                case "xl_06_diao_chan": return "仙灵·貂蝉";
+                case "xl_09_lv_bu": return "仙灵·吕布";
+                case "xl_10_guan_yu": return "仙灵·关羽";
+                case "xl_11_zhuge_liang": return "仙灵·诸葛亮";
+                case "xl_17_liu_bei": return "仙灵·刘备";
+                case "xl_18_zhang_fei": return "仙灵·张飞";
+                case "xl_19_cao_cao": return "仙灵·曹操";
+                case "xl_20_sun_shangxiang": return "仙灵·孙尚香";
+                case "xl_25_zhou_yu": return "仙灵·周瑜";
+                case "xl_26_ma_chao": return "仙灵·马超";
+                case "xl_27_huang_zhong": return "仙灵·黄忠";
+                case "xl_28_sima_yi": return "仙灵·司马懿";
+                case "xl_53_da_qiao": return "仙灵·大乔";
+                case "xl_54_xiao_qiao": return "仙灵·小乔";
+                case "xl_55_sun_quan": return "仙灵·孙权";
+                case "xl_133_huang_yueying": return "仙灵·黄月英";
+                case "xl_134_zhen_ji": return "仙灵·甄姬";
+                case "xl_135_cai_wenji": return "仙灵·蔡文姬";
+                case "xl_136_guojia": return "仙灵·郭嘉";
+                case "xl_137_xun_yu": return "仙灵·荀彧";
+                case "xl_138_jia_xu": return "仙灵·贾诩";
+                case "xl_139_pang_tong": return "仙灵·庞统";
+                case "xl_140_xu_shu": return "仙灵·徐庶";
+                case "xl_141_fa_zheng": return "仙灵·法正";
+                case "xl_142_jiang_wei": return "仙灵·姜维";
+                case "xl_143_wei_yan": return "仙灵·魏延";
+                case "xl_144_xiahou_dun": return "仙灵·夏侯惇";
+                case "xl_145_xiahou_yuan": return "仙灵·夏侯渊";
+                case "xl_146_zhang_liao": return "仙灵·张辽";
+                case "xl_147_xu_chu": return "仙灵·许褚";
+                case "xl_148_dian_wei": return "仙灵·典韦";
+                case "xl_149_xu_huang": return "仙灵·徐晃";
+                case "xl_150_zhang_he": return "仙灵·张郃";
+                case "xl_151_pang_de": return "仙灵·庞德";
+                case "xl_152_cao_pi": return "仙灵·曹丕";
+                case "xl_153_cao_zhi": return "仙灵·曹植";
+                case "xl_154_cao_ren": return "仙灵·曹仁";
+                case "xl_155_lu_su": return "仙灵·鲁肃";
+                case "xl_156_lv_meng": return "仙灵·吕蒙";
+                case "xl_157_lu_xun": return "仙灵·陆逊";
+                case "xl_158_gan_ning": return "仙灵·甘宁";
+                case "xl_159_taishi_ci": return "仙灵·太史慈";
+                case "xl_160_huang_gai": return "仙灵·黄盖";
+                case "xl_161_zhou_tai": return "仙灵·周泰";
+                case "xl_162_ling_tong": return "仙灵·凌统";
+                case "xl_163_sun_ce": return "仙灵·孙策";
+                case "xl_164_yuan_shao": return "仙灵·袁绍";
+                case "xl_165_dong_zhuo": return "仙灵·董卓";
+                case "xl_166_meng_huo": return "仙灵·孟获";
+                case "xl_03_wu_song": return "仙灵·武松";
+                case "xl_07_hu_sanniang": return "仙灵·扈三娘";
+                case "xl_12_lin_chong": return "仙灵·林冲";
+                case "xl_13_lu_zhishen": return "仙灵·鲁智深";
+                case "xl_14_li_kui": return "仙灵·李逵";
+                case "xl_21_song_jiang": return "仙灵·宋江";
+                case "xl_22_wu_yong": return "仙灵·吴用";
+                case "xl_23_lu_junyi": return "仙灵·卢俊义";
+                case "xl_24_yan_qing": return "仙灵·燕青";
+                case "xl_29_hua_rong": return "仙灵·花荣";
+                case "xl_30_shi_jin": return "仙灵·史进";
+                case "xl_31_qin_ming": return "仙灵·秦明";
+                case "xl_32_ruan_xiaoqi": return "仙灵·阮小七";
+                case "xl_56_gongsun_sheng": return "仙灵·公孙胜";
+                case "xl_57_dai_zong": return "仙灵·戴宗";
+                case "xl_167_chai_jin": return "仙灵·柴进";
+                case "xl_168_li_ying": return "仙灵·李应";
+                case "xl_169_zhu_tong": return "仙灵·朱仝";
+                case "xl_170_huyan_zhuo": return "仙灵·呼延灼";
+                case "xl_171_guan_sheng": return "仙灵·关胜";
+                case "xl_172_dong_ping": return "仙灵·董平";
+                case "xl_173_zhang_qing": return "仙灵·张清";
+                case "xl_174_yang_zhi": return "仙灵·杨志";
+                case "xl_175_xu_ning": return "仙灵·徐宁";
+                case "xl_176_suo_chao": return "仙灵·索超";
+                case "xl_177_liu_tang": return "仙灵·刘唐";
+                case "xl_178_lei_heng": return "仙灵·雷横";
+                case "xl_179_li_jun": return "仙灵·李俊";
+                case "xl_180_ruan_xiaoer": return "仙灵·阮小二";
+                case "xl_181_ruan_xiaowu": return "仙灵·阮小五";
+                case "xl_182_zhang_heng": return "仙灵·张横";
+                case "xl_183_zhang_shun": return "仙灵·张顺";
+                case "xl_184_yang_xiong": return "仙灵·杨雄";
+                case "xl_185_shi_xiu": return "仙灵·石秀";
+                case "xl_186_xie_zhen": return "仙灵·解珍";
+                case "xl_187_xie_bao": return "仙灵·解宝";
+                case "xl_188_zhu_wu": return "仙灵·朱武";
+                case "xl_189_huang_xin": return "仙灵·黄信";
+                case "xl_190_sun_li": return "仙灵·孙立";
+                case "xl_191_xuan_zan": return "仙灵·宣赞";
+                case "xl_192_hao_siwen": return "仙灵·郝思文";
+                case "xl_193_han_tao": return "仙灵·韩滔";
+                case "xl_194_peng_qi": return "仙灵·彭玘";
+                case "xl_195_shan_tinggui": return "仙灵·单廷珪";
+                case "xl_196_wei_dingguo": return "仙灵·魏定国";
+                case "xl_197_xiao_rang": return "仙灵·萧让";
+                case "xl_198_an_daoquan": return "仙灵·安道全";
+                case "xl_199_shi_qian": return "仙灵·时迁";
+                case "xl_200_gu_dasao": return "仙灵·顾大嫂";
+                case "xl_201_sun_erniang": return "仙灵·孙二娘";
                 case "00_reference_topright_boy": return "发带小道童";
                 case "01_ice_sword_girl": return "冰剑少女";
                 case "02_fire_talisman_boy": return "火符少年";

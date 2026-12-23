@@ -1,0 +1,229 @@
+{
+  "schema": "qdao-ui-1to1-layout-v1",
+  "masterWidth": 1920,
+  "masterHeight": 1080,
+  "masterApprovedFiles": [
+    "designs/season-economy-ui-20261124/screens/03-season-pvp-arena.png"
+  ],
+  "masterSha256": "523a8ddf870ac385ea6c46c30c14d37dd5ba38120c1eddde8fb6f3d30a9c16db",
+  "derivationMethod": "lossless_programmatic_connected_component_inpaint_plus_static_pixel_lock",
+  "aiModelUsed": "none (pure lossless derivation from approved master, zero AI redraw)",
+  "staticLockDiffMax": {
+    "topTaijiMedallion": 0,
+    "leftHeroAndFoxArt": 0,
+    "leftFourGearIcons": 0,
+    "centerRankCrest": 0,
+    "milestoneIcons": 0,
+    "materialChestIcon": 0,
+    "bottomLeftCloud": 0,
+    "bottomRightCloud": 0
+  },
+  "rects": {
+    "titleMain": [
+      616,
+      90,
+      688,
+      78
+    ],
+    "topLeftBrand": [
+      156,
+      140,
+      180,
+      44
+    ],
+    "topRightDrawers": [
+      1284,
+      140,
+      372,
+      44
+    ],
+    "closeHit": [
+      1664,
+      140,
+      102,
+      46
+    ],
+    "tab0": [
+      194,
+      198,
+      502,
+      88
+    ],
+    "tab0Label": [
+      410,
+      212,
+      200,
+      58
+    ],
+    "tab1": [
+      706,
+      198,
+      504,
+      88
+    ],
+    "tab1Label": [
+      920,
+      212,
+      200,
+      58
+    ],
+    "tab2": [
+      1218,
+      198,
+      504,
+      88
+    ],
+    "tab2Label": [
+      1430,
+      212,
+      200,
+      58
+    ],
+    "leftSubTitle": [
+      174,
+      326,
+      260,
+      42
+    ],
+    "leftProgressionBody": [
+      176,
+      738,
+      526,
+      124
+    ],
+    "leftGearStrip": [
+      176,
+      874,
+      526,
+      44
+    ],
+    "centerRankTitle": [
+      790,
+      344,
+      286,
+      44
+    ],
+    "centerTierName": [
+      790,
+      624,
+      286,
+      62
+    ],
+    "centerTierScore": [
+      790,
+      688,
+      286,
+      56
+    ],
+    "centerNextHint": [
+      778,
+      756,
+      308,
+      78
+    ],
+    "rightScaleHeading": [
+      1132,
+      318,
+      370,
+      46
+    ],
+    "rightScaleSubHint": [
+      1504,
+      320,
+      266,
+      42
+    ],
+    "rightScaleArea": [
+      1132,
+      376,
+      640,
+      120
+    ],
+    "rightSeasonTitle": [
+      1132,
+      524,
+      320,
+      42
+    ],
+    "rightSeasonPill": [
+      1568,
+      524,
+      196,
+      42
+    ],
+    "rightProgressTrack": [
+      1166,
+      584,
+      572,
+      18
+    ],
+    "rightMilestone0": [
+      1152,
+      696,
+      180,
+      32
+    ],
+    "rightMilestone1": [
+      1374,
+      696,
+      176,
+      32
+    ],
+    "rightMilestone2": [
+      1596,
+      696,
+      168,
+      32
+    ],
+    "rightMatTitle": [
+      1132,
+      744,
+      300,
+      38
+    ],
+    "rightMatBody": [
+      1316,
+      788,
+      442,
+      98
+    ],
+    "btnMatch": [
+      744,
+      920,
+      432,
+      96
+    ],
+    "btnTeamSide": [
+      1232,
+      940,
+      224,
+      56
+    ]
+  },
+  "assets": {
+    "formal_pvp_shell_empty": {
+      "file": "formal_pvp_shell_empty.png",
+      "width": 1920,
+      "height": 1080,
+      "sha256": "ee09011807329c3eb809c7cd3d6d146a45dbc6348155a6443c8326ee033dde1f"
+    },
+    "scale_card_selected": {
+      "file": "scale_card_selected.png",
+      "width": 316,
+      "height": 120,
+      "sha256": "f3e23ef2430ef4722a822ae1e2c517a69644075a18b94b12f9c8f45b2434d3f9"
+    },
+    "scale_card_normal": {
+      "file": "scale_card_normal.png",
+      "width": 316,
+      "height": 120,
+      "sha256": "374b4ece59806eedba341cd8bcd148f7a87e8ebdc382a2a78ad8cf2e47788da4"
+    },
+    "btn_match_jade": {
+      "file": "btn_match_jade.png",
+      "width": 502,
+      "height": 130,
+      "sha256": "b7fdd2b983c8ff6081a9eedbdf4c07890ebbdd85bc6a8ed8ea17dc0130a3cac8"
+    }
+  }
+}

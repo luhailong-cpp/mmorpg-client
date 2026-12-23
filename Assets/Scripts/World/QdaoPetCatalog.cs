@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using MmorpgClient.Table;
 using UnityEngine;
 
 namespace MmorpgClient.World
@@ -16,6 +17,15 @@ namespace MmorpgClient.World
         {
             public string id, displayName;
             public uint[] petTableIds, modelIds;
+
+            /// <summary>
+            /// 给玩家看的名字：有宠物编号就取 Pet 配置表的名字（随语种），目录里的 displayName 是美术整理用的中文名；
+            /// 没有编号的换装条目只用于骨骼与立绘，不单独显示。
+            /// </summary>
+            public string PlayerFacingName =>
+                petTableIds != null && petTableIds.Length > 0
+                    ? PetTableManager.Instance.FindById(petTableIds[0])?.Name ?? displayName
+                    : displayName;
         }
         [Serializable] private sealed class Catalog { public int schemaVersion; public Entry[] pets; }
         private static Entry[] _entries;

@@ -591,7 +591,7 @@ namespace MmorpgClient.UI.Ugui.Battle
             PetTableId = state.PetTableId;
             MonsterTableId = state.MonsterTableId;
             CharacterId = BattleArtCatalog.CharacterIdFor(state, playerId => AppBootstrap.Instance?.GameClient?.ResolveCharacterId(playerId));
-            if (_idleSprite == null || wasMonster != IsMonster || prevMonster != MonsterTableId || prevPet != PetTableId || previousCharacterId != CharacterId)
+            if ((_idleSprite == null && _skeletalRig == null) || wasMonster != IsMonster || prevMonster != MonsterTableId || prevPet != PetTableId || previousCharacterId != CharacterId)
             {
                 RealtimeTween.Kill(_idleToken);
                 ResolveAppearance();
@@ -603,7 +603,7 @@ namespace MmorpgClient.UI.Ugui.Battle
                 ? (IsMonster ? UiText.Format(UiTextIds.UI_BATTLE_0301,state.MonsterTableId) : IsPet ? UiText.Format(UiTextIds.UI_BATTLE_0511,state.PetTableId) : UiText.Format(UiTextIds.COMMON_PLAYER_FALLBACK_FMT,state.ActorId))
                 : resolvedActorName;
             if (IsMonster && state.CapturePetTableId != 0)
-                name = MmorpgClient.World.QdaoPetCatalog.Resolve(state.CapturePetTableId)?.displayName ?? name;
+                name = MmorpgClient.World.QdaoPetCatalog.Resolve(state.CapturePetTableId)?.PlayerFacingName ?? name;
             else if (IsMonster && BattleArtCatalog.IsGenericMonsterName(state.Name))
                 name = BattleArtCatalog.ResolveMonsterDisplayName(state.MonsterTableId) ?? name;
             _name.text = IsSelf ? $"★{name}" : name;
@@ -791,9 +791,12 @@ namespace MmorpgClient.UI.Ugui.Battle
             var dir = targetFoot - from;
             float dist = dir.magnitude;
             var dest = dist > 1f ? targetFoot - dir / dist * LungeStopDistance : from;
-            var strip = UsesMonsterArt
-                ? BattleArtCatalog.LoadMonsterAction(MonsterTableId, "attack", _facingEast)
-                : BattleArtCatalog.LoadCharacterAction(CharacterId, "attack", _facingEast);
+            // 2D 骨骼启用时禁止加载旧版序列帧，避免拐进 PlayArchivedAttack 改写 _bodyRect 或叠画旧图/残影。
+            var strip = _skeletalRig != null
+                ? null
+                : UsesMonsterArt
+                    ? BattleArtCatalog.LoadMonsterAction(MonsterTableId, "attack", _facingEast)
+                    : BattleArtCatalog.LoadCharacterAction(CharacterId, "attack", _facingEast);
             _actionStrip = strip; // Retain while approaching; cancellation must release the pending swing too.
             float swingSeconds = strip?.UseWorldGeometry == true ? strip.DurationSeconds : 0.3f;
             float returnStart = AttackReturnStart(swingSeconds);
@@ -937,9 +940,6 @@ namespace MmorpgClient.UI.Ugui.Battle
             if (_root == null || IsDead) return;
             BeginAction();
 
-            var strip = UsesMonsterArt
-                ? BattleArtCatalog.LoadMonsterAction(MonsterTableId, "cast", _facingEast)
-                : BattleArtCatalog.LoadCharacterAction(CharacterId, "cast", _facingEast);
             SpawnFx("cast_charge", true, 300f);
 
             if (_skeletalRig != null)
@@ -952,6 +952,10 @@ namespace MmorpgClient.UI.Ugui.Battle
                 Delay(CastActionSeconds, () => EndAction());
                 return;
             }
+
+            var strip = UsesMonsterArt
+                ? BattleArtCatalog.LoadMonsterAction(MonsterTableId, "cast", _facingEast)
+                : BattleArtCatalog.LoadCharacterAction(CharacterId, "cast", _facingEast);
 
             if (strip != null && strip.Count > 0)
             {
@@ -996,11 +1000,13 @@ namespace MmorpgClient.UI.Ugui.Battle
             if (_root == null || IsDead || Fled) return;
             BeginAction();
 
-            var strip = UsesMonsterArt
-                ? BattleArtCatalog.LoadMonsterAction(MonsterTableId, "hit", _facingEast)
-                : BattleArtCatalog.LoadCharacterAction(CharacterId, "hit", _facingEast);
+            var strip = _skeletalRig != null
+                ? null
+                : UsesMonsterArt
+                    ? BattleArtCatalog.LoadMonsterAction(MonsterTableId, "hit", _facingEast)
+                    : BattleArtCatalog.LoadCharacterAction(CharacterId, "hit", _facingEast);
 
-            FlashWhite(isCrit ? 0.22f : 0.16f, isCrit ? 1f : 0.85f);
+            if (_skeletalRig == null) FlashWhite(isCrit ? 0.22f : 0.16f, isCrit ? 1f : 0.85f);
             SpawnFx("hit_star", false, isCrit ? 320f : 240f);
             if (_skeletalRig != null)
             {
@@ -1072,9 +1078,11 @@ namespace MmorpgClient.UI.Ugui.Battle
             IsDead = true;
             HideBadge();
 
-            var strip = UsesMonsterArt
-                ? BattleArtCatalog.LoadMonsterAction(MonsterTableId, "die", _facingEast)
-                : BattleArtCatalog.LoadCharacterAction(CharacterId, "die", _facingEast);
+            var strip = _skeletalRig != null
+                ? null
+                : UsesMonsterArt
+                    ? BattleArtCatalog.LoadMonsterAction(MonsterTableId, "die", _facingEast)
+                    : BattleArtCatalog.LoadCharacterAction(CharacterId, "die", _facingEast);
             if (IsPet) SpawnFx("death_dissolve", true, 300f);
 
             if (strip != null && strip.Count > 0)
@@ -1086,13 +1094,15 @@ namespace MmorpgClient.UI.Ugui.Battle
 
             float fall = TeamIsMine ? -75f : 75f;
             var startColor = _body.color;
+            var deadTint = new Color(0.45f, 0.45f, 0.5f, 1f);
             Tween(0f, 1f, 0.5f, RealtimeEase.QuadIn, t =>
             {
                 if (_bodyRect == null) return;
                 float k = t.Value.x;
                 _bodyRect.localRotation = Quaternion.Euler(0f, 0f, fall * k);
                 _bodyRect.anchoredPosition = new Vector2(RootWidth * 0.5f, _bodyBaseY - 12f * k);
-                _body.color = Color.Lerp(startColor, new Color(0.45f, 0.45f, 0.5f, 1f), k);
+                if (_skeletalRig != null) _skeletalRig.SetTint(Color.Lerp(Color.white, deadTint, k));
+                else _body.color = Color.Lerp(startColor, deadTint, k);
             }, () =>
             {
                 if (IsPet)
@@ -1256,7 +1266,7 @@ namespace MmorpgClient.UI.Ugui.Battle
         {
             if (_root == null || IsDead || Fled) return;
             BeginAction();
-            var strip = UsesMonsterArt ? null : BattleArtCatalog.LoadCharacterAction(CharacterId, "win", _facingEast);
+            var strip = (_skeletalRig != null || UsesMonsterArt) ? null : BattleArtCatalog.LoadCharacterAction(CharacterId, "win", _facingEast);
             if (strip != null && strip.Count > 0)
             {
                 PlayStrip(strip, 0.8f, null, () => EndAction());
@@ -1306,7 +1316,7 @@ namespace MmorpgClient.UI.Ugui.Battle
             var font = BattleArtCatalog.LoadDigits(variant);
             string text = DamageNumberLayout.FormatText(value, kind, focus);
 
-            if (font == null)
+            if (font == null || !font.CanRender(text))
             {
                 Color color = kind == NumberKind.Heal ? BattleUiStyle.HealText
                     : kind == NumberKind.Miss ? BattleUiStyle.BuffCutText : BattleUiStyle.DamageText;
@@ -1439,10 +1449,20 @@ namespace MmorpgClient.UI.Ugui.Battle
                 if (_skeletalRig != null)
                 {
                     _renderedCharacterId = rigKey;
+                    _idleSprite = null;
                     _bodyHeight = PlayerHeight;
                     _mirrored = false;
                     _bodyBaseY = -GroundY - PlayerHeight * 0.06f;
-                    if (_body != null) _body.enabled = false;
+                    if (_body != null) { _body.sprite = null; _body.enabled = false; }
+                    if (_flash != null)
+                    {
+                        RealtimeTween.Kill(_flash);
+                        _flash.sprite = null;
+                        _flash.color = new Color(1f, 1f, 1f, 0f);
+                        _flash.enabled = false;
+                    }
+                    _artLeaseOwner?.Clear();
+                    _idleActionLeaseOwner?.Clear();
                     _bodyRect.sizeDelta = new Vector2(PlayerHeight, PlayerHeight);
                     _hitArea.rectTransform.sizeDelta = new Vector2(160f, PlayerHeight);
                     _hitArea.rectTransform.anchoredPosition = new Vector2(RootWidth * 0.5f - 80f, -(GroundY - PlayerHeight));
@@ -1460,6 +1480,7 @@ namespace MmorpgClient.UI.Ugui.Battle
                 _skeletalRig = null;
             }
             if (_body != null) _body.enabled = true;
+            if (_flash != null) _flash.enabled = true;
             Sprite sprite = null;
             StripAnim acquired = null;
             bool mirrored = false;
@@ -1591,6 +1612,13 @@ namespace MmorpgClient.UI.Ugui.Battle
         /// <summary>Metadata-only duration lookup, used before choosing the round's playback speed.</summary>
         public float ActionDurationSeconds(string action)
         {
+            if (_skeletalRig != null)
+            {
+                if (action == "attack") return AttackReturnStart(0.3f) + AttackReturnSeconds;
+                if (action == "cast") return CastActionSeconds;
+                if (action == "hit") return 0.25f;
+                return 0f;
+            }
             var resourceRoot = UsesPetArt ? MmorpgClient.World.QdaoActionResources.PetResourceRoot : MmorpgClient.World.QdaoActionResources.ResourceRoot;
             var direction = UsesPetArt ? (_facingEast ? "E" : "W") : MmorpgClient.World.QdaoActionResources.ResolveBattleDirection(CharacterId, _facingEast, resourceRoot);
             float authored = UsesMonsterArt ? 0f : MmorpgClient.World.QdaoActionResources.GetDurationSeconds(
@@ -1603,6 +1631,8 @@ namespace MmorpgClient.UI.Ugui.Battle
 
         public float ActionEventDelaySeconds(string action)
         {
+            if (_skeletalRig != null)
+                return action == "attack" ? AttackHitDelaySeconds : CastReleaseDelaySeconds;
             var resourceRoot = UsesPetArt ? MmorpgClient.World.QdaoActionResources.PetResourceRoot : MmorpgClient.World.QdaoActionResources.ResourceRoot;
             var direction = UsesPetArt ? (_facingEast ? "E" : "W") : MmorpgClient.World.QdaoActionResources.ResolveBattleDirection(CharacterId, _facingEast, resourceRoot);
             float authored = UsesMonsterArt ? -1f : MmorpgClient.World.QdaoActionResources.GetEventTimeSeconds(
@@ -1756,7 +1786,7 @@ namespace MmorpgClient.UI.Ugui.Battle
 
         private void FlashTint(Color color, float seconds, float peak)
         {
-            if (_flash == null) return;
+            if (_flash == null || !_flash.enabled || _skeletalRig != null) return;
             var target = _flash;
             bool additive = _flash.material != null && _flash.material.shader != null
                             && _flash.material.shader.name == "Battle/UiAdditive";
@@ -1779,7 +1809,7 @@ namespace MmorpgClient.UI.Ugui.Battle
 
         private void SpawnAfterimage()
         {
-            if (_parent == null || _root == null || _body == null || _body.sprite == null) return;
+            if (_skeletalRig != null || _parent == null || _root == null || _body == null || _body.sprite == null) return;
             var pos = _root.anchoredPosition;
             float w = _bodyRect.sizeDelta.x * Scale, h = _bodyRect.sizeDelta.y * Scale;
             bool mirrored = _bodyRect.localScale.x < 0f;

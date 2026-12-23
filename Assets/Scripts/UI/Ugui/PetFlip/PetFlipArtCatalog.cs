@@ -172,7 +172,7 @@ namespace MmorpgClient.UI.Ugui.PetFlip
                 string petId = PetFlipUiPresentation.GetPetCatalogId(pattern);
                 QdaoPetCatalog.Entry entry = QdaoPetCatalog.Find(petId);
                 Sprite portrait = QdaoPetCatalog.LoadPortrait(petId);
-                string displayName = entry?.displayName;
+                string displayName = entry?.PlayerFacingName;
                 object portraitToken = portrait != null ? (object)(portrait.texture != null ? (UnityEngine.Object)portrait.texture : portrait) : null;
 
                 descriptors[i] = new PetFlipFaceDescriptor(pattern, petId, displayName, portraitToken);

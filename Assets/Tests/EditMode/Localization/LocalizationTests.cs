@@ -636,6 +636,73 @@ namespace MmorpgClient.Tests.EditMode.Localization
             Assert.That(TeamVoiceStrings.FormatServerTip(987654u), Is.EqualTo("Voice credential error (987654)"));
         }
 
+        [Test]
+        public void SwitchingPacksMapsEachShownTextObjectToItsOwnEntry()
+        {
+            byte[] zhBytes = File.ReadAllBytes(Path.Combine(_localizationDir, UiLanguageCatalog.BinaryFileName(UiLanguageCatalog.ZhCn)));
+            byte[] enBytes = File.ReadAllBytes(Path.Combine(_localizationDir, UiLanguageCatalog.BinaryFileName(UiLanguageCatalog.En)));
+            UiLocalizationStore store = UiText.DefaultStore;
+            Assert.That(store.SwitchActivePackBytes(zhBytes), Is.Empty); // 首次加载：界面上还没有旧语种的文字
+
+            // 两条中文都是「关闭」，英文一个 Close、一个 Off：认的是标签上的字符串对象，不是内容。
+            string shownClose = UiText.Get(UiTextIds.COMMON_CLOSE);
+            string shownOff = UiText.Get(UiTextIds.UI_CORELOOP_0378);
+            string shownTip = UiText.GetTip((uint)common_error.KSuccess);
+            Assert.That(shownOff, Is.EqualTo(shownClose));
+
+            IReadOnlyDictionary<string, string> toEnglish = store.SwitchActivePackBytes(enBytes);
+            Assert.That(toEnglish[shownClose], Is.EqualTo("Close"));
+            Assert.That(toEnglish[shownOff], Is.EqualTo("Off"));
+            Assert.That(toEnglish[shownTip], Is.EqualTo("Success"));
+            Assert.That(toEnglish.ContainsKey(new string('关', 1) + "闭"), Is.False); // 内容相同、不是表里取出的文字，不换
+
+            string shownEnglish = toEnglish[shownOff];
+            IReadOnlyDictionary<string, string> backToChinese = store.SwitchActivePackBytes(zhBytes);
+            Assert.That(ReferenceEquals(backToChinese[shownEnglish], UiText.Get(UiTextIds.UI_CORELOOP_0378)), Is.True);
+            Assert.That(backToChinese[shownEnglish], Is.EqualTo("关闭"));
+        }
+
+        [Test]
+        public void PetArtNamesAndCopiedSkillTextFollowTheLanguage()
+        {
+            string tablesDir = Path.Combine(Path.GetDirectoryName(_localizationDir), "Tables");
+            PetTableManager.Instance.Load(tablesDir, useBinary: true);
+            SkillTableManager.Instance.Load(tablesDir, useBinary: true);
+            byte[] zhBytes = File.ReadAllBytes(Path.Combine(_localizationDir, UiLanguageCatalog.BinaryFileName(UiLanguageCatalog.ZhCn)));
+            byte[] enBytes = File.ReadAllBytes(Path.Combine(_localizationDir, UiLanguageCatalog.BinaryFileName(UiLanguageCatalog.En)));
+            UiText.LoadPackBytes(zhBytes);
+            TableLocalizationApplier.ApplyToLoadedTables();
+
+            // 美术目录里的中文名只在没有宠物编号时才用；有编号就跟 Pet 表走。
+            var pet = new QdaoPetCatalog.Entry { displayName = "绛铃", petTableIds = new[] { 6u } };
+            var costume = new QdaoPetCatalog.Entry { displayName = "绛铃·春装" };
+            // 技能书快照把表里的名字、说明和来源角标抄了一份，切语种后要换掉。
+            var copied = new SkillDefinition
+            {
+                id = 1101u, abilityKind = 3u,
+                name = SkillTableManager.Instance.FindById(1101u).Name,
+                description = SkillTableManager.Instance.FindById(1101u).Description,
+                originLabel = UiText.Get(UiTextIds.GAME_SKILLS_0055),
+            };
+            string chineseOrigin = copied.originLabel;
+
+            UiText.LoadPackBytes(enBytes);
+            TableLocalizationApplier.ApplyToLoadedTables();
+            Assert.That(pet.PlayerFacingName, Is.EqualTo("Crimson Bell"));
+            Assert.That(costume.PlayerFacingName, Is.EqualTo("绛铃·春装"));
+            MmorpgClient.Game.Skills.SkillBookMapper.RelocalizeTableText(copied);
+            Assert.That(copied.name, Is.EqualTo("Breaker's Edge"));
+            Assert.That(copied.description, Is.EqualTo(SkillTableManager.Instance.FindById(1101u).Description));
+            Assert.That(copied.originLabel, Is.EqualTo(UiText.Get(UiTextIds.GAME_SKILLS_0055)).And.Not.EqualTo(chineseOrigin));
+
+            UiText.LoadPackBytes(zhBytes);
+            TableLocalizationApplier.ApplyToLoadedTables();
+            MmorpgClient.Game.Skills.SkillBookMapper.RelocalizeTableText(copied);
+            Assert.That(pet.PlayerFacingName, Is.EqualTo("绛铃"));
+            Assert.That(copied.name, Is.EqualTo("破阵惊锋"));
+            Assert.That(copied.originLabel, Is.EqualTo(chineseOrigin));
+        }
+
         private void LoadEnglishPack()
         {
             byte[] enBytes = File.ReadAllBytes(Path.Combine(_localizationDir, UiLanguageCatalog.BinaryFileName(UiLanguageCatalog.En)));

@@ -40,7 +40,7 @@ namespace MmorpgClient.Tests.EditMode.Battle
         public void BossTrialMonstersReuseDeliveredPetArtWithoutEnablingCapture()
         {
             // 401–403 是帮战灵脉没人驻守时的守卫，同样借宝宝立绘。
-            foreach (uint monsterId in new uint[] { 101, 102, 103, 104, 105, 106, 107, 401, 402, 403 })
+            foreach (uint monsterId in new uint[] { 101, 102, 103, 104, 105, 106, 107, 117, 118, 401, 402, 403 })
             {
                 uint mappedPetId = BattleArtCatalog.ResolveMonsterVisualPetTableId(monsterId);
                 Assert.That(mappedPetId, Is.GreaterThan(0u), $"试炼怪物 {monsterId} 必须映射到已交付宝宝图");

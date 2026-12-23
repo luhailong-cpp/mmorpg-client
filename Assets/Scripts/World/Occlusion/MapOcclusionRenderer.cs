@@ -17,15 +17,23 @@ namespace MmorpgClient.World.Occlusion
         public const string ChildObjectName = "[MapOcclusion]";
         public const string DepthMaskMaterialResourcePath = "World/Shaders/OcclusionDepthMask";
         public const string ActorSpriteMaterialResourcePath = "World/Shaders/ActorOcclusionSprite";
+        public const string ActorForegroundMaterialResourcePath = "World/Shaders/ActorForegroundSprite";
         public const string PropSpriteMaterialResourcePath = "World/Shaders/MapPropOcclusionSprite";
         public const string GroundOverlaySpriteMaterialResourcePath = "World/Shaders/MapGroundOverlaySprite";
         public const string DepthMaskShaderName = "World/OcclusionDepthMask";
         public const string ActorSpriteShaderName = "World/ActorOcclusionSprite";
+        public const string ActorForegroundShaderName = "World/ActorForegroundSprite";
         public const string PropSpriteShaderName = "World/MapPropOcclusionSprite";
         public const string GroundOverlaySpriteShaderName = "World/MapGroundOverlaySprite";
 
+        private static readonly int ForegroundSaturationId = Shader.PropertyToID("_ForegroundSaturation");
+        private static readonly int ForegroundContrastId = Shader.PropertyToID("_ForegroundContrast");
+        private static readonly int ForegroundBrightnessId = Shader.PropertyToID("_ForegroundBrightness");
+        private static readonly int ContourStrengthId = Shader.PropertyToID("_ContourStrength");
+
         private static readonly List<MapOcclusionRenderer> Registered = new();
         private static Material _fallbackActorMaterial;
+        private static Material _fallbackNeutralActorMaterial;
         private static Material _fallbackPropMaterial;
         private static Material _fallbackGroundOverlayMaterial;
         private static Material _fallbackDefaultSpriteMaterial;
@@ -148,12 +156,55 @@ namespace MmorpgClient.World.Occlusion
 
         public static Func<SpriteRenderer, Material> ForegroundMaterialResolver { get; set; }
 
+        /// <summary>Returns true when <paramref name="material"/> is null or uses Unity's single-tap default sprite shader.</summary>
+        public static bool IsBuiltInDefaultSpriteMaterial(Material material)
+        {
+            if (material == null || material.shader == null) return true;
+            string shaderName = material.shader.name;
+            return string.Equals(shaderName, "Sprites/Default", StringComparison.Ordinal) ||
+                   string.Equals(shaderName, "Universal Render Pipeline/2D/Sprite-Lit-Default", StringComparison.Ordinal) ||
+                   string.Equals(shaderName, "Universal Render Pipeline/2D/Sprite-Unlit-Default", StringComparison.Ordinal);
+        }
+
+        /// <summary>
+        /// Returns the shared neutral-graded adaptive-filtering sprite material (color-identical to Sprites/Default
+        /// with ddx/ddy anti-aliasing), falling back to Sprites/Default only if the shader is unsupported.
+        /// </summary>
+        public static Material ResolveNeutralCrispActorMaterial()
+        {
+            var resourceMaterial = Resources.Load<Material>(ActorForegroundMaterialResourcePath);
+            if (resourceMaterial != null && resourceMaterial.shader != null && resourceMaterial.shader.isSupported)
+                return resourceMaterial;
+
+            if (_fallbackNeutralActorMaterial == null)
+            {
+                var shader = Resources.Load<Shader>(ActorForegroundMaterialResourcePath) ?? Shader.Find(ActorForegroundShaderName);
+                if (shader != null && shader.isSupported)
+                {
+                    _fallbackNeutralActorMaterial = new Material(shader) { name = "ActorForegroundNeutralFallback" };
+                    if (_fallbackNeutralActorMaterial.HasProperty(ForegroundSaturationId))
+                        _fallbackNeutralActorMaterial.SetFloat(ForegroundSaturationId, 1f);
+                    if (_fallbackNeutralActorMaterial.HasProperty(ForegroundContrastId))
+                        _fallbackNeutralActorMaterial.SetFloat(ForegroundContrastId, 1f);
+                    if (_fallbackNeutralActorMaterial.HasProperty(ForegroundBrightnessId))
+                        _fallbackNeutralActorMaterial.SetFloat(ForegroundBrightnessId, 1f);
+                    if (_fallbackNeutralActorMaterial.HasProperty(ContourStrengthId))
+                        _fallbackNeutralActorMaterial.SetFloat(ContourStrengthId, 0f);
+                }
+            }
+            return _fallbackNeutralActorMaterial != null
+                ? _fallbackNeutralActorMaterial
+                : ResolveFallbackDefaultSpriteMaterial();
+        }
+
         /// <summary>Applies or restores the sprite material for an actor/pet/NPC without per-frame allocations.</summary>
         public static void SyncSpriteMaterial(SpriteRenderer spriteRenderer, Camera worldCamera, ref Material defaultMaterial)
         {
             if (spriteRenderer == null) return;
             if (defaultMaterial == null)
-                defaultMaterial = spriteRenderer.sharedMaterial ?? ResolveFallbackDefaultSpriteMaterial();
+                defaultMaterial = spriteRenderer.sharedMaterial;
+            if (IsBuiltInDefaultSpriteMaterial(defaultMaterial))
+                defaultMaterial = ResolveNeutralCrispActorMaterial() ?? spriteRenderer.sharedMaterial ?? ResolveFallbackDefaultSpriteMaterial();
 
             var occlusionMaterial = ResolveActorMaterial(worldCamera);
             var target = occlusionMaterial != null
@@ -411,10 +462,12 @@ namespace MmorpgClient.World.Occlusion
         public static void ResetSharedFallbackMaterialsForTests()
         {
             DestroyOwned(_fallbackActorMaterial);
+            DestroyOwned(_fallbackNeutralActorMaterial);
             DestroyOwned(_fallbackPropMaterial);
             DestroyOwned(_fallbackGroundOverlayMaterial);
             DestroyOwned(_fallbackDefaultSpriteMaterial);
             _fallbackActorMaterial = null;
+            _fallbackNeutralActorMaterial = null;
             _fallbackPropMaterial = null;
             _fallbackGroundOverlayMaterial = null;
             _fallbackDefaultSpriteMaterial = null;

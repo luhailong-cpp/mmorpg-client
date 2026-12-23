@@ -172,7 +172,7 @@ namespace MmorpgClient.Tests.PlayMode
             var cameraObject = new GameObject("QdaoScalerTestCamera", typeof(Camera));
             var canvasObject = new GameObject(
                 "QdaoScalerTestCanvas", typeof(RectTransform), typeof(Canvas), typeof(CanvasScaler));
-            var target = new RenderTexture(2560, 1080, 0);
+            var target = new RenderTexture(2560, 1080, 24);
             try
             {
                 var camera = cameraObject.GetComponent<Camera>();

@@ -1,5 +1,6 @@
 using Match;
 using MmorpgClient.Game.Battle;
+using MmorpgClient.Localization;
 using MmorpgClient.Net.Generated;
 using NUnit.Framework;
 
@@ -143,6 +144,42 @@ namespace MmorpgClient.Tests.EditMode.Battle
             Assert.AreEqual(2, net.CallsOf(MatchServiceRpc.PullBattleSpectateChatMessageId).Count);
         }
 
+        private static BattleSpectateChatMessage ChatMessage(ulong seq, ulong senderPlayerId) => new BattleSpectateChatMessage
+        {
+            Seq = seq, SenderPlayerId = senderPlayerId, SenderName = "道友", Role = BattleSpectateChatRole.Spectator, Content = "妙", CreatedMs = 1UL,
+        };
+
+        [Test]
+        public void OwnMessageAheadOfPulls_DoesNotSkipWhatOthersSaidInBetween()
+        {
+            var net = new FakeBattleTransport { PlayerId = 3003UL, IsReady = true };
+            double now = 100.0;
+            using var client = new BattleSpectateChatClient(net, () => "conn-1", () => now);
+            client.SyncBattleContext(9901UL, chatEnabled: true, pollingActive: true);
+            net.CallsOf(MatchServiceRpc.PullBattleSpectateChatMessageId)[0].Respond(new PullBattleSpectateChatResponse
+            {
+                Enabled = true, LatestSeq = 1UL, ServerTimeMs = 100000UL, Messages = { ChatMessage(1UL, 4004UL) },
+            });
+
+            // 上次拉取之后别人先说了第 2 条，自己这条是第 3 条，它的发送应答先到
+            Assert.IsTrue(client.Send(9901UL, "下回合控主"));
+            net.CallsOf(MatchServiceRpc.SendBattleSpectateChatMessageId)[0].Respond(new SendBattleSpectateChatResponse
+            {
+                Enabled = true, ServerTimeMs = 101000UL, Message = ChatMessage(3UL, 3003UL),
+            });
+
+            now = 103.0;
+            client.Tick(now);
+            var pulls = net.CallsOf(MatchServiceRpc.PullBattleSpectateChatMessageId);
+            Assert.AreEqual(1UL, ((PullBattleSpectateChatRequest)pulls[1].Request).AfterSeq);
+            pulls[1].Respond(new PullBattleSpectateChatResponse
+            {
+                Enabled = true, LatestSeq = 3UL, ServerTimeMs = 103000UL, Messages = { ChatMessage(2UL, 4004UL), ChatMessage(3UL, 3003UL) },
+            });
+            Assert.AreEqual(3, client.Messages.Count);
+            for (int i = 0; i < 3; i++) Assert.AreEqual((ulong)(i + 1), client.Messages[i].Seq);
+        }
+
         [Test]
         public void BattleSwitchAndDisconnect_ResetMessagesAndIgnoreStaleCallback()
         {
@@ -204,6 +241,29 @@ namespace MmorpgClient.Tests.EditMode.Battle
             // 取消静音：立即恢复一次拉取
             client.SetPollingActive(true);
             Assert.AreEqual(2, net.CallsOf(MatchServiceRpc.PullBattleSpectateChatMessageId).Count);
+        }
+
+        [Test]
+        public void EmptySenderName_ShowsLocalizedPlaceholderByRole()
+        {
+            // 服务端查不到名字时发空串；占位文字由客户端读取时按角色取当前语种，不存进消息。
+            var participant = BattleSpectateChatEntry.FromProto(new BattleSpectateChatMessage
+            {
+                Seq = 1UL, SenderPlayerId = 7001UL, SenderName = "", Role = BattleSpectateChatRole.Participant, Content = "好",
+            });
+            var spectator = BattleSpectateChatEntry.FromProto(new BattleSpectateChatMessage
+            {
+                Seq = 2UL, SenderPlayerId = 7002UL, SenderName = "  ", Role = BattleSpectateChatRole.Spectator, Content = "妙",
+            });
+            var named = BattleSpectateChatEntry.FromProto(new BattleSpectateChatMessage
+            {
+                Seq = 3UL, SenderPlayerId = 7003UL, SenderName = " 局外看客 ", Role = BattleSpectateChatRole.Spectator, Content = "妙",
+            });
+
+            Assert.AreEqual(UiText.Get(UiTextIds.GAME_BATTLE_0176), participant.SenderName);
+            Assert.AreEqual(UiText.Get(UiTextIds.GAME_BATTLE_0177), spectator.SenderName);
+            Assert.IsNotEmpty(spectator.SenderName);
+            Assert.AreEqual("局外看客", named.SenderName);
         }
     }
 }
