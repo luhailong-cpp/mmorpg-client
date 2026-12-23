@@ -8,7 +8,7 @@
     16384,
     14720
   ],
-  "stitchMethod": "9-patch_affine_alignment + 2-band_Burt-Adelson_blending",
+  "stitchMethod": "v2_border_safe_affine + symmetric_DIS_optical_flow + DP_optimal_seam + 2band_blend",
   "maxCenterShiftPx": 41.62,
   "meanSharpnessGain": 35.34,
   "hSeamMAE": 2.82,
@@ -20,5 +20,44 @@
   "routes": {
     "local_codex_cli:gpt-6.3-astra": 56
   },
-  "destDir": "F:\\work\\xuanming-ai-workspace\\mmorpg-client\\Assets\\Resources\\World\\ShowcasePreview\\Plan2_16K_CharStyle\\map09000"
+  "destDir": "F:\\work\\xuanming-ai-workspace\\mmorpg-client\\Assets\\Resources\\World\\ShowcasePreview\\Plan2_16K_CharStyle\\map09000",
+  "v2ResidualHotspots": 4,
+  "v2TopHotspots": [
+    {
+      "axis": "V",
+      "a": "r01_c02",
+      "b": "r01_c03",
+      "cx": 4096,
+      "cy": 1600,
+      "meanErr": 27.05,
+      "p90Err": 76.25
+    },
+    {
+      "axis": "V",
+      "a": "r01_c02",
+      "b": "r01_c03",
+      "cx": 4096,
+      "cy": 2240,
+      "meanErr": 32.98,
+      "p90Err": 76.01
+    },
+    {
+      "axis": "H",
+      "a": "wy3840",
+      "b": "wy5888",
+      "cx": 1280,
+      "cy": 6144,
+      "meanErr": 24.24,
+      "p90Err": 61.42
+    },
+    {
+      "axis": "V",
+      "a": "r05_c03",
+      "b": "r05_c04",
+      "cx": 6144,
+      "cy": 8256,
+      "meanErr": 26.28,
+      "p90Err": 57.56
+    }
+  ]
 }

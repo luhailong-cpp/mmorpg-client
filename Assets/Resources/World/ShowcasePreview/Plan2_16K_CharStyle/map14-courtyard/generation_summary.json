@@ -8,7 +8,7 @@
     16384,
     12288
   ],
-  "stitchMethod": "9-patch_affine_alignment + 2-band_Burt-Adelson_blending",
+  "stitchMethod": "v2_border_safe_affine + symmetric_DIS_optical_flow + DP_optimal_seam + 2band_blend",
   "maxCenterShiftPx": 26.51,
   "meanSharpnessGain": 46.18,
   "hSeamMAE": 2.98,
@@ -20,5 +20,89 @@
   "routes": {
     "local_codex_cli:gpt-6.3-astra": 48
   },
-  "destDir": "F:\\work\\xuanming-ai-workspace\\mmorpg-client\\Assets\\Resources\\World\\ShowcasePreview\\Plan2_16K_CharStyle\\map14-courtyard"
+  "destDir": "F:\\work\\xuanming-ai-workspace\\mmorpg-client\\Assets\\Resources\\World\\ShowcasePreview\\Plan2_16K_CharStyle\\map14-courtyard",
+  "v2ResidualHotspots": 9,
+  "v2TopHotspots": [
+    {
+      "axis": "V",
+      "a": "r03_c04",
+      "b": "r03_c05",
+      "cx": 8192,
+      "cy": 6080,
+      "meanErr": 28.7,
+      "p90Err": 83.93
+    },
+    {
+      "axis": "V",
+      "a": "r03_c04",
+      "b": "r03_c05",
+      "cx": 8192,
+      "cy": 5440,
+      "meanErr": 26.2,
+      "p90Err": 69.93
+    },
+    {
+      "axis": "V",
+      "a": "r05_c01",
+      "b": "r05_c02",
+      "cx": 2048,
+      "cy": 10176,
+      "meanErr": 36.26,
+      "p90Err": 69.01
+    },
+    {
+      "axis": "H",
+      "a": "wy7936",
+      "b": "wy9728",
+      "cx": 2304,
+      "cy": 10112,
+      "meanErr": 37.06,
+      "p90Err": 66.8
+    },
+    {
+      "axis": "H",
+      "a": "wy7936",
+      "b": "wy9728",
+      "cx": 2816,
+      "cy": 10112,
+      "meanErr": 24.78,
+      "p90Err": 66.31
+    },
+    {
+      "axis": "V",
+      "a": "r04_c04",
+      "b": "r04_c05",
+      "cx": 8192,
+      "cy": 6208,
+      "meanErr": 22.03,
+      "p90Err": 60.98
+    },
+    {
+      "axis": "V",
+      "a": "r04_c05",
+      "b": "r04_c06",
+      "cx": 10240,
+      "cy": 6848,
+      "meanErr": 22.02,
+      "p90Err": 58.19
+    },
+    {
+      "axis": "V",
+      "a": "r06_c01",
+      "b": "r06_c02",
+      "cx": 2048,
+      "cy": 10688,
+      "meanErr": 28.64,
+      "p90Err": 56.63
+    },
+    {
+      "axis": "H",
+      "a": "wy7936",
+      "b": "wy9728",
+      "cx": 1792,
+      "cy": 10112,
+      "meanErr": 29.93,
+      "p90Err": 55.1
+    }
+  ]
 }
