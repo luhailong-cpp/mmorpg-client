@@ -194,8 +194,8 @@ namespace MmorpgClient.UI.Ugui.Team
             if (!state.IsLeader) return UiText.Get(UiTextIds.UI_TEAM_0067);
             if (state.IsFull) return UiText.Get(UiTextIds.UI_TEAM_0068);
             if (state.MatchStarting) return UiText.Get(UiTextIds.UI_TEAM_0069);
-            if (state.IsBusy) return state.PendingAction == TeamAction.Invite && state.PendingTarget == role.PlayerId ? UiText.Get(UiTextIds.UI_BATTLE_0418) : UiText.Get(UiTextIds.UI_PETFLIP_0005);
-            if (state.InvitationCoolingDown) return UiText.Get(UiTextIds.UI_PETFLIP_0005);
+            if (state.IsBusy) return state.PendingAction == TeamAction.Invite && state.PendingTarget == role.PlayerId ? UiText.Get(UiTextIds.UI_BATTLE_0418) : UiText.Get(UiTextIds.COMMON_PLEASE_WAIT);
+            if (state.InvitationCoolingDown) return UiText.Get(UiTextIds.COMMON_PLEASE_WAIT);
             return null;
         }
 

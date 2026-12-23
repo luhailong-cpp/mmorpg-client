@@ -20,7 +20,6 @@ namespace MmorpgClient.UI.Ugui
         BattleReport, // PVP 战报回放(BattleUiRoot);未单独归类,落在「历练」
         Appearance, // 角色形象切换与 1 小时免费试用(AppearanceUiRoot);落在「修行」
         Ranked, // 论剑排位首发 V1(RankedUiRoot);落在「历练」
-        PetFlip, // 灵宠翻牌休闲小游戏(PetFlipUiRoot);落在「历练」
         Tournament, // 全服赛季战队锦标赛《群仙问道赛》V1(TournamentUiRoot);落在「历练」
         SkillCraft, // 率土式分卷宗技能制书与未学书架(SkillUiRoot.OpenCrafting);落在「修行」
         ProxyCraft, // 主城西市名匠代打摊位(SkillUiRoot.OpenProxyStalls);落在「交易」
@@ -816,10 +815,6 @@ namespace MmorpgClient.UI.Ugui
                 if (v3Sprite != null) return v3Sprite;
             }
 
-            if (id == WorldHudEntry.PetFlip)
-                return PetFlip.PetFlipArtCatalog.LoadUiSprite("hud-entry-petflip")
-                    ?? PetFlip.PetFlipArtCatalog.LoadUiSprite("card-back")
-                    ?? QdaoUguiTheme.RequireSprite("UI/Ugui/RefreshV8/round_badge_taiji");
             if (id == WorldHudEntry.Tournament)
                 return Resources.Load<Sprite>("UI/Ugui/MailV1/round_badge_taiji")
                     ?? QdaoUguiTheme.RequireSprite("UI/Ugui/RefreshV8/round_badge_taiji");
@@ -853,7 +848,6 @@ namespace MmorpgClient.UI.Ugui
             WorldHudEntry.BattleReport => UiText.Get(UiTextIds.UI_WORLDHUDNAVIGATION_0021),
             WorldHudEntry.Appearance => UiText.Get(UiTextIds.UI_WORLDHUDNAVIGATION_0022),
             WorldHudEntry.Ranked => UiText.Get(UiTextIds.UI_WORLDHUDNAVIGATION_0023),
-            WorldHudEntry.PetFlip => PetFlip.PetFlipUiPresentation.EntryPurposeText,
             WorldHudEntry.Tournament => UiText.Get(UiTextIds.GAME_TOURNAMENT_0246),
             WorldHudEntry.SkillCraft => UiText.Get(UiTextIds.UI_WORLDHUDNAVIGATION_0024),
             WorldHudEntry.ProxyCraft => UiText.Get(UiTextIds.UI_WORLDHUDNAVIGATION_0025),
