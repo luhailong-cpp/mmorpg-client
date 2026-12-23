@@ -6,7 +6,9 @@ using UnityEngine.EventSystems;
 using UnityEngine.UI;
 using MmorpgClient.UI.Ugui;
 using MmorpgClient.UI.Ugui.Battle;
+using MmorpgClient.Game;
 using MmorpgClient.Game.Battle;
+using MmorpgClient.World.Tianyong;
 using NUnit.Framework;
 using UnityEngine;
 
@@ -501,6 +503,8 @@ namespace MmorpgClient.Tests.EditMode.Battle
         {
             var fixture = new GameObject("BattleGroundAlignmentTest");
             var navigationBefore = WorldHudNavigation.Instance;
+            bool keyboardBefore = GameplayInputGate.IsKeyboardBlocked;
+            bool pointerBefore = GameplayInputGate.IsPointerBlocked;
             try
             {
                 new GameObject("EventSystem", typeof(EventSystem)).transform.SetParent(fixture.transform, false);
@@ -517,15 +521,47 @@ namespace MmorpgClient.Tests.EditMode.Battle
                 canvas.renderMode = RenderMode.WorldSpace;
                 var canvasRect = (RectTransform)canvas.transform;
                 var layer = canvas.transform.Find("BattleLayer");
-                layer.gameObject.SetActive(true);
-                var stage = (RectTransform)layer.Find("BattleRoot/BattleScreen/World/Stage");
-                Image art = null;
+                Assert.NotNull(layer);
+                Assert.IsNull(layer.Find("BattleLetterbox"), "实景战斗不得铺设不透明黑边");
+                Image arenaArt = null;
                 foreach (var image in layer.GetComponentsInChildren<Image>(true))
-                    if (image.name == "BattleArenaArt") art = image;
+                    if (image.name == "BattleArenaArt") arenaArt = image;
+                Assert.IsNull(arenaArt, "实景战斗不得切出专用战斗背景图");
+
+                var shadeTransform = layer.Find("BattleBackdropShade");
+                Assert.NotNull(shadeTransform, "BattleLayer 下必须挂载全屏暗色蒙皮");
+                Assert.AreEqual(0, shadeTransform.GetSiblingIndex(), "暗色蒙皮必须位于 BattleRoot 之前");
+                var shade = shadeTransform.GetComponent<Image>();
+                Assert.NotNull(shade);
+                Assert.NotNull(shade.sprite, "暗色蒙皮应挂接径向暗角贴图");
+                Assert.IsTrue(shade.raycastTarget, "暗色蒙皮必须吸收空白点击防止误触寻路");
+                Assert.AreEqual(Vector2.zero, shade.rectTransform.anchorMin);
+                Assert.AreEqual(Vector2.one, shade.rectTransform.anchorMax);
+                Assert.AreEqual(BattleUiStyle.BattleBackdropEdgeAlpha, shade.color.a, 0.0001f);
+                var vignetteTex = shade.sprite.texture;
+                float centerAlpha = vignetteTex.GetPixel(vignetteTex.width / 2, vignetteTex.height / 2).a * shade.color.a;
+                float cornerAlpha = vignetteTex.GetPixel(0, 0).a * shade.color.a;
+                Assert.That(centerAlpha, Is.EqualTo(BattleUiStyle.BattleBackdropShade.a).Within(0.03f));
+                Assert.That(cornerAlpha, Is.EqualTo(BattleUiStyle.BattleBackdropEdgeAlpha).Within(0.03f));
+                Assert.That(cornerAlpha, Is.GreaterThan(centerAlpha + 0.10f), "四周暗角必须明显深于中心区域");
+                Assert.NotNull(layer.GetComponent<GameplayInputBlocker>(), "BattleLayer 激活期间必须锁住大世界输入");
+
+                var baguaTransform = layer.Find("BattleRoot/BattleSceneBagua");
+                var screenTransform = layer.Find("BattleRoot/BattleScreen");
+                Assert.NotNull(baguaTransform, "BattleRoot 下必须挂载地面八卦祥云阵");
+                Assert.NotNull(screenTransform);
+                Assert.Less(baguaTransform.GetSiblingIndex(), screenTransform.GetSiblingIndex(), "八卦阵必须位于战斗单位与 HUD 之下");
+                var bagua = baguaTransform.GetComponent<Image>();
+                Assert.NotNull(bagua);
+                Assert.IsFalse(bagua.raycastTarget);
+                Assert.NotNull(bagua.sprite, "地面八卦祥云阵贴图必须可加载");
+                Assert.AreEqual(BattleUiStyle.BattleBaguaTint, bagua.color);
+
+                layer.gameObject.SetActive(true);
+                Assert.IsTrue(GameplayInputGate.IsKeyboardBlocked);
+                Assert.IsTrue(GameplayInputGate.IsPointerBlocked);
+                var stage = (RectTransform)layer.Find("BattleRoot/BattleScreen/World/Stage");
                 Assert.NotNull(stage);
-                Assert.NotNull(art);
-                Assert.NotNull(art.sprite);
-                Assert.AreEqual(2560f / 1080f, art.sprite.rect.width / art.sprite.rect.height, 0.0001f);
                 layer.Find("BattleRoot/BattleScreen").gameObject.SetActive(true);
 
                 foreach (var (width, height) in Resolutions)
@@ -534,18 +570,15 @@ namespace MmorpgClient.Tests.EditMode.Battle
                     canvasRect.sizeDelta = visible.size;
                     Canvas.ForceUpdateCanvases();
                     LayoutRebuilder.ForceRebuildLayoutImmediate(canvasRect);
-                    var picture = art.rectTransform;
                     foreach (bool mine in new[] { false, true })
                     for (int slot = 0; slot < BattleStage.SlotsPerTeam; slot++)
                     {
                         var foot = BattleStage.SlotPosition(mine, slot);
-                        var groundPixel = picture.TransformPoint(new UnityEngine.Vector3(
-                            picture.rect.xMin + foot.x / 2560f * picture.rect.width,
-                            picture.rect.yMax - foot.y / 1080f * picture.rect.height, 0f));
-                        var actorFoot = stage.TransformPoint(new UnityEngine.Vector3(
+                        var worldFoot = stage.TransformPoint(new UnityEngine.Vector3(
                             stage.rect.xMin + foot.x, stage.rect.yMax - foot.y, 0f));
-                        Assert.Less(UnityEngine.Vector3.Distance(groundPixel, actorFoot), 0.01f,
-                            $"{width}x{height}: team={mine} slot={slot} ground drifted under the unit");
+                        var localInCanvas = canvasRect.InverseTransformPoint(worldFoot);
+                        Assert.IsTrue(canvasRect.rect.Contains(new Vector2(localInCanvas.x, localInCanvas.y)),
+                            $"{width}x{height}: team={mine} slot={slot} foot escaped visible battle area");
                     }
                 }
             }
@@ -555,6 +588,8 @@ namespace MmorpgClient.Tests.EditMode.Battle
                 if (WorldHudNavigation.Instance != null && WorldHudNavigation.Instance != navigationBefore)
                     UnityEngine.Object.DestroyImmediate(WorldHudNavigation.Instance.gameObject);
             }
+            Assert.That(GameplayInputGate.IsKeyboardBlocked, Is.EqualTo(keyboardBefore));
+            Assert.That(GameplayInputGate.IsPointerBlocked, Is.EqualTo(pointerBefore));
         }
     }
 
@@ -783,6 +818,79 @@ namespace MmorpgClient.Tests.EditMode.Battle
             finally
             {
                 MmorpgClient.Game.UiDomainEvents.UnregisterRankedSettlementHandlers(onEnd, onRec);
+            }
+        }
+
+        [Test]
+        public void BattleOpen_HidesWorldActorsAndCityPanels_AndBattleEnd_RestoresWorldActors()
+        {
+            Invoke("BuildCanvas");
+            bool keyboardBefore = GameplayInputGate.IsKeyboardBlocked;
+            var transport = new FakeBattleTransport { PlayerId = 10002UL };
+            var client = new BattleClient(transport);
+            var game = new GameClient("http://127.0.0.1:1");
+            game.World.SetRootParent(_fixture.transform);
+            var panelOwner = new object();
+            bool panelHidden = false;
+            CityPanelRegistry.Register(panelOwner, () => panelHidden = true);
+            try
+            {
+                Invoke("BindSources", client, null, game);
+                transport.PushNotify(MmorpgClient.Net.MessageIds.NotifyBattleStart, new BattleStartS2C
+                {
+                    BattleId = 3003UL,
+                    State = new BattleStateS2C
+                    {
+                        BattleId = 3003UL,
+                        RoundIndex = 1u,
+                        Outcome = eBattleOutcome.BattleOutcomeOngoing,
+                        Actors =
+                        {
+                            new BattleActorState
+                            {
+                                ActorId = 10002UL,
+                                ActorType = eBattleActorType.BattleActorTypePlayer,
+                                TeamIndex = 0u,
+                                MaxHealth = 1000UL,
+                                Attributes = new BaseAttributesComp { Health = 1000UL },
+                            },
+                        },
+                        PendingActorIds = { 10002UL },
+                    },
+                });
+
+                var battleLayer = Get<GameObject>("_battleLayerGo");
+                Assert.That(battleLayer.activeSelf, Is.True);
+                var shade = battleLayer.transform.Find("BattleBackdropShade")?.GetComponent<Image>();
+                Assert.That(shade, Is.Not.Null);
+                Assert.That(shade.color.a, Is.InRange(0.55f, 0.90f));
+                Assert.That(battleLayer.transform.Find("BattleRoot/BattleSceneBagua"), Is.Not.Null);
+                Assert.That(panelHidden, Is.True, "进战应先收起已注册主城弹窗，防止透过蒙皮露底");
+                Assert.That(game.World.Root.gameObject.activeSelf, Is.False, "进战应隐藏大世界实体根");
+                Assert.That(GameplayInputGate.IsKeyboardBlocked, Is.True, "进战应锁住大世界输入");
+
+                transport.PushNotify(MmorpgClient.Net.MessageIds.NotifyBattleEnd, new BattleEndS2C
+                {
+                    BattleId = 3003UL,
+                    Outcome = eBattleOutcome.BattleOutcomeSideAWin,
+                    Settlement = new BattleSettlementData
+                    {
+                        BattleId = 3003UL,
+                        Outcome = eBattleOutcome.BattleOutcomeSideAWin,
+                        PlayerTeamIndex = 0u,
+                        TotalRounds = 1u,
+                    },
+                });
+
+                Assert.That(battleLayer.activeSelf, Is.False);
+                Assert.That(game.World.Root.gameObject.activeSelf, Is.True, "战后应立即恢复大世界实体根");
+                Assert.That(GameplayInputGate.IsKeyboardBlocked, Is.EqualTo(keyboardBefore));
+            }
+            finally
+            {
+                Invoke("BindSources", null, null, null);
+                CityPanelRegistry.Unregister(panelOwner);
+                game.Dispose();
             }
         }
 

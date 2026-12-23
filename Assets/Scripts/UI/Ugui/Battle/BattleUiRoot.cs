@@ -12,6 +12,8 @@ using MmorpgClient.Localization;
 using MmorpgClient.UI.Ugui.CoreLoop;
 using MmorpgClient.UI.Ugui.Gameplay;
 using MmorpgClient.UI.Ugui.TrialJournal;
+using MmorpgClient.UI.Ugui.Tweening;
+using MmorpgClient.World.Tianyong;
 
 namespace MmorpgClient.UI.Ugui.Battle
 {
@@ -58,7 +60,9 @@ namespace MmorpgClient.UI.Ugui.Battle
         private RectTransform _windowRoot;
         private GameObject _battleLayerGo;   // 全屏底 + 战斗屏
         private RectTransform _battleRoot;
-        private Image _arenaArtImage;
+        private Image _sceneDimImage;
+        private Image _sceneBaguaImage;
+        private UnityEngine.Transform _hiddenActorWorldRoot;
         private RectTransform _bannerRoot;   // 场景非阻断轻量战果浮条层（无暗罩、不挡场景操作）
         private RectTransform _modalResultRoot;
         private RectTransform _modalPopupRoot;
@@ -218,6 +222,9 @@ namespace MmorpgClient.UI.Ugui.Battle
         {
             _stopping = true;
             UiText.LanguageChanged -= HandleLanguageChanged;
+            if (_sceneDimImage != null) RealtimeTween.Kill(_sceneDimImage.gameObject);
+            if (_sceneBaguaImage != null) RealtimeTween.Kill(_sceneBaguaImage.gameObject);
+            SyncWorldActorsForBattle(false);
             UnbindClient();
             if (_spectate?.Phase == SpectatePhase.Ended) _spectate.AckEnd();
             UnbindSpectate();
@@ -262,6 +269,7 @@ namespace MmorpgClient.UI.Ugui.Battle
             if (_boundGameClient != null)
             {
                 _boundGameClient.OnDisconnected -= HandleDisconnected;
+                SyncWorldActorsForBattle(false);
                 _boundGameClient = null;
             }
         }
@@ -320,6 +328,7 @@ namespace MmorpgClient.UI.Ugui.Battle
                         _boundFeatures.OnChanged += HandleFeaturesChanged;
                         _boundFeatures.OnEquipLoadoutSwitched += HandleEquipLoadoutSwitched;
                     }
+                    if (IsBattleLayerVisible) SyncWorldActorsForBattle(true);
                 }
             }
         }
@@ -475,24 +484,18 @@ namespace MmorpgClient.UI.Ugui.Battle
             var battleLayerRect = (RectTransform)_battleLayerGo.transform;
             battleLayerRect.SetParent(_canvasGo.transform, false);
             Stretch(battleLayerRect);
-            BattleUiWidgets.CreateStretchPanel("BattleLetterbox", battleLayerRect, QdaoUguiTheme.Letterbox);
+            // 问道式实景战斗：保留当前大世界地图，铺全屏径向暗角暖黑蒙皮并吸收空白点击，不切专用战斗底图也不加黑边。
+            var dimColor = new Color(
+                BattleUiStyle.BattleBackdropShade.r,
+                BattleUiStyle.BattleBackdropShade.g,
+                BattleUiStyle.BattleBackdropShade.b,
+                BattleUiStyle.BattleBackdropEdgeAlpha);
+            _sceneDimImage = BattleUiWidgets.CreateStretchPanel(
+                "BattleBackdropShade", battleLayerRect, dimColor, raycastTarget: true);
+            _sceneDimImage.sprite = BattleUiStyle.ResolveSceneDimVignetteSprite();
+            _sceneDimImage.type = Image.Type.Simple;
+            _sceneDimImage.preserveAspect = false;
             _battleRoot = CreateDesignRoot("BattleRoot", battleLayerRect);
-            var arenaBackground = BattleUiStyle.ResolveArenaBackground();
-            if (arenaBackground != null)
-            {
-                // Ground pixels and unit feet share this fixed design rectangle.
-                // Filling the expanding screen instead would move the platforms
-                // beneath the units at aspect ratios other than 2560:1080.
-                _arenaArtImage = QdaoUguiFactory.CreateImage("BattleArenaArt", _battleRoot,
-                    0f, 0f, QdaoUguiTheme.DesignWidth, QdaoUguiTheme.DesignHeight, arenaBackground);
-                _arenaArtImage.preserveAspect = true;
-                BattleUiWidgets.CreateStretchPanel(
-                    "BattleBackdropShade", _battleRoot, BattleUiStyle.BattleBackdropShade);
-            }
-            else
-            {
-                BattleUiWidgets.CreateStretchPanel("BattleBg", _battleRoot, BattleUiStyle.BattleBg);
-            }
 
             _bannerRoot = CreateDesignRoot("BannerRoot", _canvasGo.transform);
 
@@ -537,6 +540,12 @@ namespace MmorpgClient.UI.Ugui.Battle
             _queuePanel = new BattleQueuePanel(this, _windowRoot);
             _spectatePanel = new SpectatePanel(this, _windowRoot);
             _reportPanel = new BattleReportPanel(this, _windowRoot);
+            var baguaSprite = BattleArtCatalog.LoadSceneBaguaOverlay();
+            _sceneBaguaImage = QdaoUguiFactory.CreateImage(
+                "BattleSceneBagua", _battleRoot, 310f, 185f, 1900f, 790f, baguaSprite, raycastTarget: false);
+            _sceneBaguaImage.preserveAspect = true;
+            _sceneBaguaImage.color = BattleUiStyle.BattleBaguaTint;
+            if (baguaSprite == null) _sceneBaguaImage.gameObject.SetActive(false);
             _battleScreen = new BattleScreen(this, _battleRoot);
             _characterDetailsButton = CreateDetailsButton("BattleCharacterDetails", CharacterDetailsRect, UiText.Get(UiTextIds.UI_BATTLE_0018), () =>
             {
@@ -559,6 +568,7 @@ namespace MmorpgClient.UI.Ugui.Battle
                 string.Empty, 26f, QdaoUguiTheme.Cream, TextAlignmentOptions.Center);
 
             _battleLayerGo.SetActive(false);
+            _battleLayerGo.AddComponent<GameplayInputBlocker>();
             Viewport.UiViewportHost.Attach(_canvasGo, null, Viewport.UiViewportLayoutKind.NativeDual, HandleBattleViewportApplied);
             RefreshModalDim();
         }
@@ -573,20 +583,18 @@ namespace MmorpgClient.UI.Ugui.Battle
             _battleRoot.sizeDelta = new Vector2(w, h);
             _battleRoot.localScale = UnityEngine.Vector3.one;
 
-            if (_arenaArtImage != null)
+            if (_sceneBaguaImage != null)
             {
-                var rt = _arenaArtImage.rectTransform;
+                var rt = _sceneBaguaImage.rectTransform;
                 if (portrait)
                 {
-                    // 竖屏下按高度等比铺满全屏（左右外延不露黑边），居中展示云台核心战斗区
-                    float fillW = h * (QdaoUguiTheme.DesignWidth / QdaoUguiTheme.DesignHeight);
-                    rt.anchoredPosition = new Vector2((w - fillW) * 0.5f, 0f);
-                    rt.sizeDelta = new Vector2(fillW, h);
+                    rt.anchoredPosition = new Vector2(30f, -570f);
+                    rt.sizeDelta = new Vector2(1020f, 510f);
                 }
                 else
                 {
-                    rt.anchoredPosition = Vector2.zero;
-                    rt.sizeDelta = new Vector2(QdaoUguiTheme.DesignWidth, QdaoUguiTheme.DesignHeight);
+                    rt.anchoredPosition = new Vector2(310f, -185f);
+                    rt.sizeDelta = new Vector2(1900f, 790f);
                 }
             }
 
@@ -1019,7 +1027,7 @@ namespace MmorpgClient.UI.Ugui.Battle
             _spectatePanel?.Hide();
             _reportPanel?.Hide();
             _queuePanel?.Hide();
-            _battleLayerGo.SetActive(true);
+            SetBattleLayerActive(true);
             _battleScreen.OpenSpectate(state, observerCount);
         }
 
@@ -1032,7 +1040,7 @@ namespace MmorpgClient.UI.Ugui.Battle
             _spectateOpen = false;
             _battleScreen?.Close();
             // 战斗层与参战 / 回放流程共用:仅都没占用时才熄灯
-            if (_battleLayerGo != null && !_battleOpen && !_replayOpen) _battleLayerGo.SetActive(false);
+            if (_battleLayerGo != null && !_battleOpen && !_replayOpen) SetBattleLayerActive(false);
             ShowNextRecoveredResult(); // 观战收屏也是回到空闲
         }
 
@@ -1108,7 +1116,7 @@ namespace MmorpgClient.UI.Ugui.Battle
             var startState = _replayPlayer.SeekToRound(1);
 
             _replayOpen = true;
-            _battleLayerGo.SetActive(true);
+            SetBattleLayerActive(true);
             _battleScreen.OpenReplay(startState, myId, viewerTeam, FormatReplayHeader(_replayPlayer), _replayPlayer.TableVersionWarning, analysis);
             if (!string.IsNullOrEmpty(_replayPlayer.TableVersionWarning))
                 ShowToast(_replayPlayer.TableVersionWarning);
@@ -1160,7 +1168,7 @@ namespace MmorpgClient.UI.Ugui.Battle
             if (!_replayOpen) return;
             _replayOpen = false;
             _battleScreen?.Close();
-            if (_battleLayerGo != null && !_battleOpen && !_spectateOpen) _battleLayerGo.SetActive(false);
+            if (_battleLayerGo != null && !_battleOpen && !_spectateOpen) SetBattleLayerActive(false);
             ShowNextRecoveredResult();
         }
 
@@ -1273,6 +1281,7 @@ namespace MmorpgClient.UI.Ugui.Battle
             if (_stopping || !HasLiveCanvas)
             {
                 _battleOpen = _spectateOpen = _replayOpen = false;
+                SyncWorldActorsForBattle(false);
                 return;
             }
             _battleScreen?.AbortPlayback();
@@ -1324,7 +1333,7 @@ namespace MmorpgClient.UI.Ugui.Battle
             if (_replayOpen) CloseReplay();
             HideResultBannerOnly();
             _battleOpen = true;
-            _battleLayerGo.SetActive(true);
+            SetBattleLayerActive(true);
             _battleScreen.Open(state, _client?.MyPlayerId ?? 0);
             _battleScreen.OnPhaseChanged(_client?.Phase ?? BattlePhase.None);
             GameAudioService.NotifyBattleStarted(IsBossOrRankedBattle(state));
@@ -1355,7 +1364,101 @@ namespace MmorpgClient.UI.Ugui.Battle
             _battleOpen = false;
             _battleScreen?.Close();
             GameAudioService.NotifyBattleEnded();
-            if (_battleLayerGo != null) _battleLayerGo.SetActive(false);
+            if (_battleLayerGo != null) SetBattleLayerActive(false);
+        }
+
+        private void SetBattleLayerActive(bool active)
+        {
+            if (_battleLayerGo != null && _battleLayerGo.activeSelf != active)
+            {
+                if (active) CityPanelRegistry.HideOthers(null);
+                _battleLayerGo.SetActive(active);
+                if (active) AnimateSceneDimIn();
+                else
+                {
+                    if (_sceneDimImage != null) RealtimeTween.Kill(_sceneDimImage.gameObject);
+                    if (_sceneBaguaImage != null) RealtimeTween.Kill(_sceneBaguaImage.gameObject);
+                }
+            }
+            SyncWorldActorsForBattle(active);
+        }
+
+        private void AnimateSceneDimIn()
+        {
+            var targetDim = new Color(
+                BattleUiStyle.BattleBackdropShade.r,
+                BattleUiStyle.BattleBackdropShade.g,
+                BattleUiStyle.BattleBackdropShade.b,
+                BattleUiStyle.BattleBackdropEdgeAlpha);
+            var targetBagua = BattleUiStyle.BattleBaguaTint;
+
+            if (_sceneDimImage != null)
+            {
+                var go = _sceneDimImage.gameObject;
+                RealtimeTween.Kill(go);
+                if (!Application.isPlaying)
+                {
+                    _sceneDimImage.color = targetDim;
+                }
+                else
+                {
+                    _sceneDimImage.color = new Color(targetDim.r, targetDim.g, targetDim.b, 0f);
+                    RealtimeTween.To(0f, targetDim.a, 0.22f).SetEase(RealtimeEase.CubicOut).SetIgnoreEngineTimeScale(true)
+                        .SetTarget(go)
+                        .OnUpdate((RealtimeTweenCallback1)(t =>
+                        {
+                            if (_sceneDimImage == null) { RealtimeTween.Kill(go); return; }
+                            _sceneDimImage.color = new Color(targetDim.r, targetDim.g, targetDim.b, t.Value.x);
+                        }));
+                }
+            }
+
+            if (_sceneBaguaImage != null && _sceneBaguaImage.sprite != null)
+            {
+                var baguaGo = _sceneBaguaImage.gameObject;
+                RealtimeTween.Kill(baguaGo);
+                if (!Application.isPlaying)
+                {
+                    _sceneBaguaImage.color = targetBagua;
+                }
+                else
+                {
+                    _sceneBaguaImage.color = new Color(targetBagua.r, targetBagua.g, targetBagua.b, 0f);
+                    RealtimeTween.To(0f, targetBagua.a, 0.26f).SetEase(RealtimeEase.CubicOut).SetIgnoreEngineTimeScale(true)
+                        .SetTarget(baguaGo)
+                        .OnUpdate((RealtimeTweenCallback1)(t =>
+                        {
+                            if (_sceneBaguaImage == null) { RealtimeTween.Kill(baguaGo); return; }
+                            _sceneBaguaImage.color = new Color(targetBagua.r, targetBagua.g, targetBagua.b, t.Value.x);
+                        }));
+                }
+            }
+        }
+
+        private void SyncWorldActorsForBattle(bool battleActive)
+        {
+            if (battleActive)
+            {
+                var worldRoot = _boundGameClient?.World?.Root;
+                if (worldRoot == null) return;
+                if (_hiddenActorWorldRoot != null && !ReferenceEquals(_hiddenActorWorldRoot, worldRoot))
+                {
+                    _hiddenActorWorldRoot.gameObject.SetActive(true);
+                    _hiddenActorWorldRoot = null;
+                }
+                if (_hiddenActorWorldRoot == null && worldRoot.gameObject.activeSelf)
+                {
+                    worldRoot.gameObject.SetActive(false);
+                    _hiddenActorWorldRoot = worldRoot;
+                }
+                return;
+            }
+
+            if (_hiddenActorWorldRoot != null)
+            {
+                _hiddenActorWorldRoot.gameObject.SetActive(true);
+                _hiddenActorWorldRoot = null;
+            }
         }
 
         /// <summary>

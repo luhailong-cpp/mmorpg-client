@@ -441,7 +441,7 @@ namespace MmorpgClient.UI.Ugui.Battle
                 string.Empty, 24f, BattleUiStyle.WarnText, TextAlignmentOptions.MidlineLeft);
             _pendingText = QdaoUguiFactory.CreateText("Pending", _hudRoot,
                 PendingTextRect.x, PendingTextRect.y, PendingTextRect.width, PendingTextRect.height,
-                string.Empty, 18f, QdaoUguiTheme.MutedBrown, TextAlignmentOptions.MidlineLeft);
+                string.Empty, 18f, QdaoUguiTheme.StatusCream, TextAlignmentOptions.MidlineLeft);
             _pendingText.overflowMode = TextOverflowModes.Ellipsis;
 
             // ── 顶部:行动预告条,从中央倒计时两侧依次排开 ──

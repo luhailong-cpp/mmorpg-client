@@ -1,0 +1,48 @@
+{
+  "ok": true,
+  "used_openai_api_key": false,
+  "used_local_codex": true,
+  "route": "local_codex_cli",
+  "codex_exe": "C:\\Program Files\\WindowsApps\\OpenAI.Codex_26.1218.5643.0_x64__2p2nqsd0c76g0\\app\\resources\\codex.exe",
+  "codex_login": "Logged in using ChatGPT",
+  "codex_model": "gpt-6.3-astra",
+  "codex_reasoning_effort": "ultra",
+  "model_requested": "gpt-image-2.6-sunburst",
+  "quality_requested": "max",
+  "size_requested": "1536x1024",
+  "background_requested": "transparent",
+  "references": [
+    "F:\\work\\xuanming-ai-workspace\\mmorpg-client\\Assets\\Resources\\UI\\Ugui\\TournamentV3\\g\\emblem-07-bagua.png"
+  ],
+  "output_path": "f:\\work\\xuanming-ai-workspace\\mmorpg-client\\Assets\\Resources\\UI\\Ugui\\Battle\\Overlays\\qdao_battle_scene_bagua_overlay_v1.png",
+  "sha256": "f2527c29db2068c4b10b1c32c99eb8f2a21cd2693a1940bcbaeb5eab9903db33",
+  "bytes": 1821678,
+  "created_utc": "2026-12-23T13:04:17Z",
+  "api_attempts": [
+    {
+      "source": "dpapi_slot_1",
+      "slot": 1,
+      "label": "account-1",
+      "masked": "sk-proj-...crkA",
+      "http_status": 429,
+      "error_snippet": "{\n  \"error\": {\n    \"message\": \"You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.\",\n    \"type\": \"insufficient_quota\",\n    \"param\": null,\n    \"code\": \"credit_balance_exhausted\"\n  }\n}"
+    },
+    {
+      "source": "dpapi_slot_2",
+      "slot": 2,
+      "label": "account-2",
+      "masked": "sk-proj-...pQEA",
+      "http_status": 401,
+      "error_snippet": "{\n  \"error\": {\n    \"message\": \"Incorrect API key provided: sk-proj-********************************************************************************************************************************************************pQEA. You can find your API key at https://platform.openai.com/account/api-keys.\""
+    },
+    {
+      "source": "dpapi_slot_3",
+      "slot": 3,
+      "label": "account-3",
+      "masked": "sk-proj-...O_MA",
+      "http_status": 429,
+      "error_snippet": "{\n  \"error\": {\n    \"message\": \"You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.\",\n    \"type\": \"insufficient_quota\",\n    \"param\": null,\n    \"code\": \"credit_balance_exhausted\"\n  }\n}"
+    }
+  ],
+  "codex_summary": "已保存并验证 `F:\\work\\xuanming-ai-workspace\\mmorpg-client\\Assets\\Resources\\UI\\Ugui\\Battle\\Overlays\\qdao_battle_scene_bagua_overlay_v1.png`（1840×855，透明 PNG，内置 ImageGen，模型及 max 质量档位未公开）。"
+}

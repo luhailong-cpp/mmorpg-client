@@ -271,7 +271,9 @@ namespace MmorpgClient.World.Tianyong
 
         public void TickRuntime(TianyongPlayerController controller, GameClient client)
         {
-            if (_activeSceneId == 0u || controller == null) return;
+            if (_activeSceneId == 0u) return;
+            SyncPortalVisualVisibility(!(BattleUiRoot.Instance?.IsBattleLayerVisible ?? false));
+            if (controller == null) return;
             UpdateCompletedPrewarms();
 
             double now = Time.realtimeSinceStartupAsDouble;
@@ -526,7 +528,18 @@ namespace MmorpgClient.World.Tianyong
                 tmp.outlineColor = new Color(0.08f, 0.22f, 0.17f, 0.92f);
                 tmp.sortingOrder = 15;
 
+                root.SetActive(!(BattleUiRoot.Instance?.IsBattleLayerVisible ?? false));
                 _portalVisuals.Add(root);
+            }
+        }
+
+        private void SyncPortalVisualVisibility(bool visible)
+        {
+            for (int i = 0; i < _portalVisuals.Count; ++i)
+            {
+                var visual = _portalVisuals[i];
+                if (visual != null && visual.activeSelf != visible)
+                    visual.SetActive(visible);
             }
         }
 

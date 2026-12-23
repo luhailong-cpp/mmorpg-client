@@ -12,6 +12,7 @@ namespace MmorpgClient.UI.Ugui.Battle
         private const string ArenaBackgroundResourcePath =
             "UI/Ugui/Battle/Backgrounds/qdao_battle_arena_cloud_terrace_2560x1080_v1";
         private static Sprite _arenaBackground;
+        private static Sprite _sceneDimVignette;
 
         // ── 可配的战斗配置常量(表数据接入前先用常量,见任务 open_issues) ──
 
@@ -59,7 +60,9 @@ namespace MmorpgClient.UI.Ugui.Battle
         public static readonly Color PanelBg      = WithAlpha(QdaoUguiTheme.Html("#163E34"), 0.94f);
         public static readonly Color PanelBgLight = WithAlpha(QdaoUguiTheme.Html("#225044"), 0.96f);
         public static readonly Color BattleBg     = WithAlpha(QdaoUguiTheme.Html("#17100A"), 0.97f);
-        public static readonly Color BattleBackdropShade = new Color(0.02f, 0.015f, 0.01f, 0.12f);
+        public static readonly Color BattleBackdropShade = new Color(0.03f, 0.025f, 0.02f, 0.52f);
+        public const float BattleBackdropEdgeAlpha = 0.68f;
+        public static readonly Color BattleBaguaTint = new Color(1f, 1f, 1f, 0.48f);
         public static readonly Color ModalDim     = new Color(0f, 0f, 0f, 0.6f);
 
         // ── 控件颜色 ──
@@ -150,6 +153,49 @@ namespace MmorpgClient.UI.Ugui.Battle
                 SpriteMeshType.FullRect);
             _arenaBackground.name = "QdaoBattleArenaBackground";
             return _arenaBackground;
+        }
+
+        /// <summary>生成并缓存问道式径向暗角蒙皮贴图（中心 alpha 为 BattleBackdropShade.a，四周平滑压暗至 BattleBackdropEdgeAlpha）。</summary>
+        public static Sprite ResolveSceneDimVignetteSprite()
+        {
+            if (_sceneDimVignette != null && _sceneDimVignette.texture != null) return _sceneDimVignette;
+
+            const int size = 128;
+            var texture = new Texture2D(size, size, TextureFormat.RGBA32, false)
+            {
+                name = "QdaoBattleSceneDimVignette",
+                filterMode = FilterMode.Bilinear,
+                wrapMode = TextureWrapMode.Clamp,
+                hideFlags = HideFlags.DontSave,
+            };
+
+            float centerRatio = Mathf.Clamp01(BattleBackdropShade.a / BattleBackdropEdgeAlpha);
+            var pixels = new Color32[size * size];
+            for (int y = 0; y < size; y++)
+            {
+                float dy = (y + 0.5f) / size * 2f - 1f;
+                for (int x = 0; x < size; x++)
+                {
+                    float dx = (x + 0.5f) / size * 2f - 1f;
+                    float r = Mathf.Sqrt(dx * dx + dy * dy * 1.15f);
+                    float alpha = Mathf.Lerp(centerRatio, 1f, Mathf.SmoothStep(0.32f, 1.24f, r));
+                    byte a = (byte)Mathf.RoundToInt(Mathf.Clamp01(alpha) * 255f);
+                    pixels[y * size + x] = new Color32(255, 255, 255, a);
+                }
+            }
+            texture.SetPixels32(pixels);
+            texture.Apply(false, false);
+
+            _sceneDimVignette = Sprite.Create(
+                texture,
+                new Rect(0f, 0f, size, size),
+                new Vector2(0.5f, 0.5f),
+                100f,
+                0u,
+                SpriteMeshType.FullRect);
+            _sceneDimVignette.name = "QdaoBattleSceneDimVignetteSprite";
+            _sceneDimVignette.hideFlags = HideFlags.DontSave;
+            return _sceneDimVignette;
         }
 
         private static Color WithAlpha(Color color, float alpha)

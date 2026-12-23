@@ -135,6 +135,7 @@ namespace MmorpgClient.UI.Ugui.Battle
         public const string ArenaBackgroundPath = "UI/Ugui/Battle/Backgrounds/qdao_battle_arena_cloud_terrace_2560x1080_v1";
         public const string EntryLoadingPath = "UI/Ugui/Battle/Backgrounds/qdao_battle_entry_loading_2560x1080_v1";
         public const string EntryCloudsPath = "UI/Ugui/Battle/Overlays/qdao_battle_entry_clouds_fg_2560x1080_v1";
+        public const string SceneBaguaOverlayPath = "UI/Ugui/Battle/Overlays/qdao_battle_scene_bagua_overlay_v1";
         public const string SpawnRingFriendlyPath = "UI/Ugui/Battle/Fx/qdao_battle_spawn_ring_friendly_1024_v1";
         public const string SpawnRingEnemyPath = "UI/Ugui/Battle/Fx/qdao_battle_spawn_ring_enemy_1024_v1";
 
@@ -828,6 +829,9 @@ namespace MmorpgClient.UI.Ugui.Battle
 
         /// <summary>入场云层前景(开场扫过);缺图 null。</summary>
         public static Sprite LoadEntryClouds() => LoadSprite(EntryCloudsPath);
+
+        /// <summary>实景战斗地面八卦祥云阵半透明叠加层;缺图 null。</summary>
+        public static Sprite LoadSceneBaguaOverlay() => LoadSprite(SceneBaguaOverlayPath);
 
         /// <summary>Known players use their approved role portrait; other actors retain the existing portrait fallback.</summary>
         public static Sprite LoadPlayerPortrait(BattleActorState actor, Func<ulong, string> resolveCharacterId)

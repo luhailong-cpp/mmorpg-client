@@ -96,7 +96,16 @@ namespace MmorpgClient.UI.Ugui.Battle
                     if(!hasArenaRoundBase)label.color=QdaoRefreshArt.Ivory;
                     QdaoUguiTheme.ApplyTypographyAuto(label);
                 }
-                if(label.name=="Hint"||label.name=="TargetHint"||label.name=="Phase")label.color=Ink;
+                if(label.name=="Phase"||label.name=="TargetHint")
+                {
+                    label.color=BattleUiStyle.WarnText;
+                    BattleUiWidgets.ApplyOutline(label,0.22f,new Color32(0,0,0,220));
+                }
+                else if(label.name=="Hint"||label.name=="Pending"||label.name=="SpectateInfo")
+                {
+                    label.color=QdaoUguiTheme.StatusCream;
+                    BattleUiWidgets.ApplyOutline(label,0.22f,new Color32(0,0,0,220));
+                }
             }
         }
     }
