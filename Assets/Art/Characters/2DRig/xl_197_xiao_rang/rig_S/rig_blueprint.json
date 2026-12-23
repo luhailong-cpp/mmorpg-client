@@ -1,0 +1,830 @@
+{
+  "schemaVersion": 2,
+  "characterId": "xl_197_xiao_rang_S",
+  "targetFps": 30,
+  "layout": {
+    "canvasSize": 1024,
+    "pixelsPerUnit": 104.0,
+    "feetGroundY": 945.0,
+    "rootX": 512.0,
+    "bones": [
+      {
+        "name": "Root",
+        "parent": null,
+        "pos": [
+          512.0,
+          945.0
+        ],
+        "length": 80.0
+      },
+      {
+        "name": "Bone_Pelvis",
+        "parent": "Root",
+        "pos": [
+          522.3,
+          688.7
+        ],
+        "length": 70.0
+      },
+      {
+        "name": "Bone_Spine",
+        "parent": "Bone_Pelvis",
+        "pos": [
+          512.0,
+          680.7
+        ],
+        "length": 130.0
+      },
+      {
+        "name": "Bone_Head",
+        "parent": "Bone_Spine",
+        "pos": [
+          512.0,
+          406.7
+        ],
+        "length": 230.0
+      },
+      {
+        "name": "Bone_CapeBack",
+        "parent": "Bone_Spine",
+        "pos": [
+          551.8,
+          434.6
+        ],
+        "length": 250.0
+      },
+      {
+        "name": "Bone_ArmFront",
+        "parent": "Bone_Spine",
+        "pos": [
+          430.2,
+          422.9
+        ],
+        "length": 160.0
+      },
+      {
+        "name": "Bone_ArmBack",
+        "parent": "Bone_Spine",
+        "pos": [
+          593.8,
+          422.9
+        ],
+        "length": 160.0
+      },
+      {
+        "name": "Bone_WeaponSword",
+        "parent": "Bone_ArmBack",
+        "pos": [
+          686.8,
+          589.9
+        ],
+        "length": 280.0
+      },
+      {
+        "name": "Bone_SkirtFront",
+        "parent": "Bone_Pelvis",
+        "pos": [
+          512.0,
+          562.6
+        ],
+        "length": 180.0
+      },
+      {
+        "name": "Bone_LegFront",
+        "parent": "Bone_Pelvis",
+        "pos": [
+          461.5,
+          718.8
+        ],
+        "length": 240.0
+      },
+      {
+        "name": "Bone_LegBack",
+        "parent": "Bone_Pelvis",
+        "pos": [
+          583.2,
+          718.8
+        ],
+        "length": 240.0
+      }
+    ],
+    "parts": [
+      {
+        "id": "cape_back",
+        "bone": "Bone_CapeBack",
+        "order": 10,
+        "pivot": [
+          0.58,
+          0.88
+        ],
+        "targetHeight": 404,
+        "restAngle": 0.0,
+        "offset": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "id": "leg_front",
+        "bone": "Bone_LegFront",
+        "order": 36,
+        "pivot": [
+          0.5,
+          0.9
+        ],
+        "targetHeight": 258,
+        "restAngle": 0.0,
+        "offset": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "id": "leg_back",
+        "bone": "Bone_LegBack",
+        "order": 38,
+        "pivot": [
+          0.5,
+          0.9
+        ],
+        "targetHeight": 258,
+        "restAngle": 0.0,
+        "offset": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "id": "torso",
+        "bone": "Bone_Spine",
+        "order": 50,
+        "pivot": [
+          0.5,
+          0.16
+        ],
+        "targetHeight": 374,
+        "restAngle": 0.0,
+        "offset": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "id": "skirt_front",
+        "bone": "Bone_SkirtFront",
+        "order": 56,
+        "pivot": [
+          0.5,
+          0.9
+        ],
+        "targetHeight": 300,
+        "restAngle": 0.0,
+        "offset": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "id": "arm_front",
+        "bone": "Bone_ArmFront",
+        "order": 62,
+        "pivot": [
+          0.72,
+          0.84
+        ],
+        "targetHeight": 225,
+        "restAngle": 0.0,
+        "offset": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "id": "arm_back",
+        "bone": "Bone_ArmBack",
+        "order": 64,
+        "pivot": [
+          0.28,
+          0.84
+        ],
+        "targetHeight": 225,
+        "restAngle": 0.0,
+        "offset": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "id": "head_normal",
+        "bone": "Bone_Head",
+        "order": 74,
+        "pivot": [
+          0.5385,
+          0.0516
+        ],
+        "targetHeight": 329,
+        "restAngle": 0.0,
+        "offset": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "id": "weapon_main",
+        "bone": "Bone_WeaponSword",
+        "order": 68,
+        "pivot": [
+          0.5,
+          0.26
+        ],
+        "targetHeight": 455,
+        "restAngle": -24.0,
+        "offset": [
+          0.0,
+          0.0
+        ]
+      }
+    ],
+    "expressionSwaps": {}
+  },
+  "partAssets": [
+    {
+      "id": "cape_back",
+      "file": "parts/cape_back.png",
+      "width": 496,
+      "height": 404,
+      "pivot": [
+        0.58,
+        0.88
+      ]
+    },
+    {
+      "id": "leg_front",
+      "file": "parts/leg_front.png",
+      "width": 105,
+      "height": 258,
+      "pivot": [
+        0.5,
+        0.9
+      ]
+    },
+    {
+      "id": "leg_back",
+      "file": "parts/leg_back.png",
+      "width": 110,
+      "height": 258,
+      "pivot": [
+        0.5,
+        0.9
+      ]
+    },
+    {
+      "id": "torso",
+      "file": "parts/torso.png",
+      "width": 417,
+      "height": 374,
+      "pivot": [
+        0.5,
+        0.16
+      ]
+    },
+    {
+      "id": "skirt_front",
+      "file": "parts/skirt_front.png",
+      "width": 324,
+      "height": 300,
+      "pivot": [
+        0.5,
+        0.9
+      ]
+    },
+    {
+      "id": "arm_front",
+      "file": "parts/arm_front.png",
+      "width": 167,
+      "height": 225,
+      "pivot": [
+        0.72,
+        0.84
+      ]
+    },
+    {
+      "id": "arm_back",
+      "file": "parts/arm_back.png",
+      "width": 168,
+      "height": 225,
+      "pivot": [
+        0.28,
+        0.84
+      ]
+    },
+    {
+      "id": "head_normal",
+      "file": "parts/head_normal.png",
+      "width": 378,
+      "height": 329,
+      "pivot": [
+        0.5385,
+        0.0516
+      ]
+    },
+    {
+      "id": "weapon_main",
+      "file": "parts/weapon_main.png",
+      "width": 78,
+      "height": 455,
+      "pivot": [
+        0.5,
+        0.26
+      ]
+    },
+    {
+      "id": "leg_front_forward",
+      "file": "parts/leg_front_forward.png",
+      "width": 108,
+      "height": 268,
+      "pivot": [
+        0.5,
+        0.9
+      ]
+    },
+    {
+      "id": "leg_front_lift",
+      "file": "parts/leg_front_lift.png",
+      "width": 145,
+      "height": 217,
+      "pivot": [
+        0.5,
+        0.9
+      ]
+    },
+    {
+      "id": "leg_back_forward",
+      "file": "parts/leg_back_forward.png",
+      "width": 106,
+      "height": 268,
+      "pivot": [
+        0.5,
+        0.9
+      ]
+    },
+    {
+      "id": "leg_back_lift",
+      "file": "parts/leg_back_lift.png",
+      "width": 139,
+      "height": 217,
+      "pivot": [
+        0.5,
+        0.9
+      ]
+    }
+  ],
+  "clips": {
+    "idle": {
+      "fps": 30,
+      "durationSec": 1.2,
+      "loop": true,
+      "eventName": "",
+      "eventTimeSec": -1.0,
+      "expression": "Normal",
+      "keyframes": [
+        {
+          "t": 0.0,
+          "pelvisPos": [
+            0.0,
+            0.0
+          ],
+          "rot": {
+            "Bone_Spine": 0.0,
+            "Bone_Head": 0.0,
+            "Bone_CapeBack": 0.0,
+            "Bone_ArmFront": 0.0,
+            "Bone_ArmBack": 0.0,
+            "Bone_WeaponSword": 0.0,
+            "Bone_SkirtFront": 0.0,
+            "Bone_LegFront": 0.0,
+            "Bone_LegBack": 0.0
+          },
+          "spriteSwaps": {
+            "leg_front": "leg_front",
+            "leg_back": "leg_back"
+          }
+        },
+        {
+          "t": 0.6,
+          "pelvisPos": [
+            0.0,
+            5.0
+          ],
+          "rot": {
+            "Bone_Spine": 0.0,
+            "Bone_Head": 1.2,
+            "Bone_CapeBack": -3.15,
+            "Bone_ArmFront": -4.0,
+            "Bone_ArmBack": 4.0,
+            "Bone_WeaponSword": 2.5,
+            "Bone_SkirtFront": -3.15,
+            "Bone_LegFront": 0.0,
+            "Bone_LegBack": 0.0
+          },
+          "spriteSwaps": {
+            "leg_front": "leg_front",
+            "leg_back": "leg_back"
+          }
+        },
+        {
+          "t": 1.2,
+          "pelvisPos": [
+            0.0,
+            0.0
+          ],
+          "rot": {
+            "Bone_Spine": 0.0,
+            "Bone_Head": 0.0,
+            "Bone_CapeBack": 0.0,
+            "Bone_ArmFront": 0.0,
+            "Bone_ArmBack": 0.0,
+            "Bone_WeaponSword": 0.0,
+            "Bone_SkirtFront": 0.0,
+            "Bone_LegFront": 0.0,
+            "Bone_LegBack": 0.0
+          },
+          "spriteSwaps": {
+            "leg_front": "leg_front",
+            "leg_back": "leg_back"
+          }
+        }
+      ]
+    },
+    "run": {
+      "fps": 30,
+      "durationSec": 0.467,
+      "loop": true,
+      "eventName": "",
+      "eventTimeSec": -1.0,
+      "expression": "Normal",
+      "keyframes": [
+        {
+          "t": 0.0,
+          "pelvisPos": [
+            3,
+            9.2
+          ],
+          "bonePos": {
+            "Bone_LegFront": [
+              -3,
+              31.8
+            ],
+            "Bone_LegBack": [
+              3,
+              9.8
+            ],
+            "Bone_ArmFront": [
+              -2,
+              -6
+            ],
+            "Bone_ArmBack": [
+              2,
+              6
+            ]
+          },
+          "spriteSwaps": {
+            "leg_front": "leg_front_lift",
+            "leg_back": "leg_back_forward"
+          },
+          "rot": {
+            "Bone_Spine": 2.2,
+            "Bone_Head": -1.0,
+            "Bone_CapeBack": -14.0,
+            "Bone_ArmFront": -22.0,
+            "Bone_ArmBack": 22.0,
+            "Bone_WeaponSword": -12.0,
+            "Bone_SkirtFront": 10.0,
+            "Bone_LegFront": 4.5,
+            "Bone_LegBack": -4.0
+          }
+        },
+        {
+          "t": 0.0583,
+          "pelvisPos": [
+            2,
+            4.8
+          ],
+          "bonePos": {
+            "Bone_LegFront": [
+              -2,
+              13.2
+            ],
+            "Bone_LegBack": [
+              2,
+              7.2
+            ],
+            "Bone_ArmFront": [
+              -1,
+              -3
+            ],
+            "Bone_ArmBack": [
+              1,
+              3
+            ]
+          },
+          "spriteSwaps": {
+            "leg_front": "leg_front",
+            "leg_back": "leg_back_forward"
+          },
+          "rot": {
+            "Bone_Spine": 1.4,
+            "Bone_Head": -0.6,
+            "Bone_CapeBack": -9.0,
+            "Bone_ArmFront": -13.0,
+            "Bone_ArmBack": 13.0,
+            "Bone_WeaponSword": -7.0,
+            "Bone_SkirtFront": 6.5,
+            "Bone_LegFront": 2.5,
+            "Bone_LegBack": -2.5
+          }
+        },
+        {
+          "t": 0.1167,
+          "pelvisPos": [
+            0,
+            -0.8
+          ],
+          "bonePos": {
+            "Bone_LegFront": [
+              2,
+              9.8
+            ],
+            "Bone_LegBack": [
+              -2,
+              13.8
+            ],
+            "Bone_ArmFront": [
+              1,
+              3
+            ],
+            "Bone_ArmBack": [
+              -1,
+              -3
+            ]
+          },
+          "spriteSwaps": {
+            "leg_front": "leg_front_forward",
+            "leg_back": "leg_back"
+          },
+          "rot": {
+            "Bone_Spine": -1.2,
+            "Bone_Head": 0.5,
+            "Bone_CapeBack": 7.5,
+            "Bone_ArmFront": 10.0,
+            "Bone_ArmBack": -10.0,
+            "Bone_WeaponSword": 5.5,
+            "Bone_SkirtFront": -5.5,
+            "Bone_LegFront": -2.5,
+            "Bone_LegBack": 2.5
+          }
+        },
+        {
+          "t": 0.175,
+          "pelvisPos": [
+            -2,
+            4.8
+          ],
+          "bonePos": {
+            "Bone_LegFront": [
+              3,
+              8.2
+            ],
+            "Bone_LegBack": [
+              -3,
+              24.2
+            ],
+            "Bone_ArmFront": [
+              2,
+              5
+            ],
+            "Bone_ArmBack": [
+              -2,
+              -5
+            ]
+          },
+          "spriteSwaps": {
+            "leg_front": "leg_front_forward",
+            "leg_back": "leg_back_lift"
+          },
+          "rot": {
+            "Bone_Spine": -1.9,
+            "Bone_Head": 0.8,
+            "Bone_CapeBack": 12.0,
+            "Bone_ArmFront": 18.0,
+            "Bone_ArmBack": -18.0,
+            "Bone_WeaponSword": 9.5,
+            "Bone_SkirtFront": -8.5,
+            "Bone_LegFront": -3.5,
+            "Bone_LegBack": 4.0
+          }
+        },
+        {
+          "t": 0.2333,
+          "pelvisPos": [
+            -3,
+            9.2
+          ],
+          "bonePos": {
+            "Bone_LegFront": [
+              3,
+              8.8
+            ],
+            "Bone_LegBack": [
+              -3,
+              30.8
+            ],
+            "Bone_ArmFront": [
+              2,
+              6
+            ],
+            "Bone_ArmBack": [
+              -2,
+              -6
+            ]
+          },
+          "spriteSwaps": {
+            "leg_front": "leg_front_forward",
+            "leg_back": "leg_back_lift"
+          },
+          "rot": {
+            "Bone_Spine": -2.2,
+            "Bone_Head": 1.0,
+            "Bone_CapeBack": 14.0,
+            "Bone_ArmFront": 22.0,
+            "Bone_ArmBack": -22.0,
+            "Bone_WeaponSword": 12.0,
+            "Bone_SkirtFront": -10.0,
+            "Bone_LegFront": -4.0,
+            "Bone_LegBack": 4.5
+          }
+        },
+        {
+          "t": 0.2917,
+          "pelvisPos": [
+            -2,
+            4.8
+          ],
+          "bonePos": {
+            "Bone_LegFront": [
+              2,
+              -3.8
+            ],
+            "Bone_LegBack": [
+              -2,
+              2.2
+            ],
+            "Bone_ArmFront": [
+              1,
+              3
+            ],
+            "Bone_ArmBack": [
+              -1,
+              -3
+            ]
+          },
+          "spriteSwaps": {
+            "leg_front": "leg_front",
+            "leg_back": "leg_back_lift"
+          },
+          "rot": {
+            "Bone_Spine": -1.4,
+            "Bone_Head": 0.6,
+            "Bone_CapeBack": 9.0,
+            "Bone_ArmFront": 13.0,
+            "Bone_ArmBack": -13.0,
+            "Bone_WeaponSword": 7.0,
+            "Bone_SkirtFront": -6.5,
+            "Bone_LegFront": -2.5,
+            "Bone_LegBack": 2.5
+          }
+        },
+        {
+          "t": 0.35,
+          "pelvisPos": [
+            0,
+            -0.8
+          ],
+          "bonePos": {
+            "Bone_LegFront": [
+              -2,
+              4.8
+            ],
+            "Bone_LegBack": [
+              2,
+              0.8
+            ],
+            "Bone_ArmFront": [
+              -1,
+              -3
+            ],
+            "Bone_ArmBack": [
+              1,
+              3
+            ]
+          },
+          "spriteSwaps": {
+            "leg_front": "leg_front_lift",
+            "leg_back": "leg_back"
+          },
+          "rot": {
+            "Bone_Spine": 1.2,
+            "Bone_Head": -0.5,
+            "Bone_CapeBack": -7.5,
+            "Bone_ArmFront": -10.0,
+            "Bone_ArmBack": 10.0,
+            "Bone_WeaponSword": -5.5,
+            "Bone_SkirtFront": 5.5,
+            "Bone_LegFront": 2.5,
+            "Bone_LegBack": -2.5
+          }
+        },
+        {
+          "t": 0.4083,
+          "pelvisPos": [
+            2,
+            4.8
+          ],
+          "bonePos": {
+            "Bone_LegFront": [
+              -3,
+              25.2
+            ],
+            "Bone_LegBack": [
+              3,
+              9.2
+            ],
+            "Bone_ArmFront": [
+              -2,
+              -5
+            ],
+            "Bone_ArmBack": [
+              2,
+              5
+            ]
+          },
+          "spriteSwaps": {
+            "leg_front": "leg_front_lift",
+            "leg_back": "leg_back_forward"
+          },
+          "rot": {
+            "Bone_Spine": 1.9,
+            "Bone_Head": -0.8,
+            "Bone_CapeBack": -12.0,
+            "Bone_ArmFront": -18.0,
+            "Bone_ArmBack": 18.0,
+            "Bone_WeaponSword": -9.5,
+            "Bone_SkirtFront": 8.5,
+            "Bone_LegFront": 4.0,
+            "Bone_LegBack": -3.5
+          }
+        },
+        {
+          "t": 0.4667,
+          "pelvisPos": [
+            3,
+            9.2
+          ],
+          "bonePos": {
+            "Bone_LegFront": [
+              -3,
+              31.8
+            ],
+            "Bone_LegBack": [
+              3,
+              9.8
+            ],
+            "Bone_ArmFront": [
+              -2,
+              -6
+            ],
+            "Bone_ArmBack": [
+              2,
+              6
+            ]
+          },
+          "spriteSwaps": {
+            "leg_front": "leg_front_lift",
+            "leg_back": "leg_back_forward"
+          },
+          "rot": {
+            "Bone_Spine": 2.2,
+            "Bone_Head": -1.0,
+            "Bone_CapeBack": -14.0,
+            "Bone_ArmFront": -22.0,
+            "Bone_ArmBack": 22.0,
+            "Bone_WeaponSword": -12.0,
+            "Bone_SkirtFront": 10.0,
+            "Bone_LegFront": 4.5,
+            "Bone_LegBack": -4.0
+          }
+        }
+      ]
+    }
+  }
+}
